@@ -4,7 +4,7 @@
 
 ## 相同轨迹的五种实现
 
-按[事前约定](../experiments/stage39cost/README.md)轮换顺序，每项 20 次，先分别预热。默认与实验使用相同原生 XDL，手写旁路在 XDL 中实现。每档的输入镜像、激励和沿前、沿后预期相同。实际导出的字节与器件实验对照。原生计划为 2 条指令和 11 个槽，手写为 15 条指令和 32 个槽。只对照同深度的结果。
+按[事前约定](../experiments/stage39cost/README.md)轮换顺序，每项 20 次，先分别预热。默认与实验使用相同原生 Xumi，手写旁路在 Xumi 中实现。每档的输入镜像、激励和沿前、沿后预期相同。实际导出的字节与器件实验对照。原生计划为 2 条指令和 11 个槽，手写为 15 条指令和 32 个槽。只对照同深度的结果。
 
 下表取[原始 300 个样本](../experiments/stage39cost/samples.csv)的中位数。[计时程序](../examples/forward_cost.rs)分开测首次工程构建、首次导出、改镜像第一字后的增量构建含导出。首拍从已建好的解释器开始，含结果分配和校验。吞吐按全程拍数除以采样时长中位数计算，输入已解码，包含双相输出收集，逐拍校验另做。两个 CLI 列各含启动与全部输入输出。峰值为另起进程仿真的 RSS。完整分布、计划、建模、切回、诊断和恢复见[归档](../experiments/stage39cost/report.json)。
 
@@ -39,9 +39,9 @@
 ```sh
 mkdir -p target
 base=$(mktemp -d target/measure39.XXXXXXXX)
-cargo build --locked --release --bin xdl --example forward_cost --target-dir "$base/default"
-cargo build --locked --release --bin xdl --example forward_cost --target-dir "$base/forward" --features experimental-ram-forwarding
-cargo build --locked --release --bin xdl --example forward_cost --target-dir "$base/word" --features experimental-rtlil-forwarding
+cargo build --locked --release --bin xumi --example forward_cost --target-dir "$base/default"
+cargo build --locked --release --bin xumi --example forward_cost --target-dir "$base/forward" --features experimental-ram-forwarding
+cargo build --locked --release --bin xumi --example forward_cost --target-dir "$base/word" --features experimental-rtlil-forwarding
 taskset -c 12 python3 -m experiments.stage39cost --default "$base/default/release" --forward "$base/forward/release" --word "$base/word/release" --out "$base/main"
 taskset -c 12 python3 -m experiments.stage39cost.control --default "$base/default/release" --word "$base/word/release" --out "$base/control"
 python3 -m unittest discover -s experiments/stage39cost -t .

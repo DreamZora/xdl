@@ -5,12 +5,12 @@ import json
 from pathlib import Path
 import re
 
-from xdl_tools.properties import Response, replay
-from xdl_tools.properties.formal import check
-from xdl_tools.verify.formal import READ, interface, run
-from xdl_tools.verify.trials import simulate
+from xumi_tools.properties import Response, replay
+from xumi_tools.properties.formal import check
+from xumi_tools.verify.formal import READ, interface, run
+from xumi_tools.verify.trials import simulate
 
-from .answers import explicit, property
+from .monitors import monitors
 from .oracle import ARCHIVES, RESERVATIONS, archive, booking, expected, requests
 
 
@@ -59,9 +59,9 @@ def formal(commands, target):
     report = {}
     for name, cmd, rule, status in [
         ("original", ok, RULE, "proved"),
-        ("permit_high", [ok[0], HERE / "always_permit.xdl", "--lib", faulty[1]],
+        ("permit_high", [ok[0], HERE / "always_permit.xum", "--lib", faulty[1]],
          Response("admit", "ticket", 1), "proved"),
-        ("no_booking", [ok[0], HERE / "idle.xdl", "--lib", faulty[1]], RULE, "not_triggered"),
+        ("no_booking", [ok[0], HERE / "idle.xum", "--lib", faulty[1]], RULE, "not_triggered"),
     ]:
         result = check(cmd, rule, target=target, depth=8)
         equal(result["status"], status, result)
@@ -82,14 +82,15 @@ def formal(commands, target):
 
 
 def paired(cmd):
+    submissions = monitors(HERE)
     report = {}
     for case, text in ARCHIVES.items():
         rows = list(archive(text))
         verify_pins(cmd, rows)
         gold = expected(rows, "accepted", "saved")
-        for submission in (property, explicit):
-            result = submission.monitor(cmd, [pins for pins, _ in rows])
-            score((submission.__name__, case), result, gold)
+        for submission in submissions:
+            result = submission(cmd, [pins for pins, _ in rows])
+            score((submission.__module__, case), result, gold)
         report[case] = gold["status"]
     return report
 
@@ -100,11 +101,11 @@ def outputs(cmd):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", default="target/release/xdl")
+    cli.add_argument("--compiler", default="target/release/xumi")
     compiler = cli.parse_args().compiler
-    commands = {variant: [compiler, HERE / sub / "booking.xdl"]
+    commands = {variant: [compiler, HERE / sub / "booking.xum"]
                 for variant, sub in [("ok", ""), ("broken", "broken"), ("delayed", "delayed")]}
-    designs = dict(commands, archive=[compiler, HERE / "edit/archive.xdl"])
+    designs = dict(commands, archive=[compiler, HERE / "edit/archive.xum"])
     before = {key: outputs(cmd) for key, cmd in designs.items()}
     simulations = {}
     for variant, cmd in commands.items():

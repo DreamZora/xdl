@@ -8,15 +8,15 @@ from experiments.stage39c import require
 from .oracle import SEAT, THERMAL, seat_trace, thermal
 
 
-def outputs(xdl, path, text):
+def outputs(xumi, path, text):
     path.write_text(text)
-    return {fmt: check_output([xdl, path.name, "--emit", fmt], cwd=path.parent)
+    return {fmt: check_output([xumi, path.name, "--emit", fmt], cwd=path.parent)
             for fmt in ("ir", *FORMATS)}
 
 
-def monitored(xdl, path, plain, annotated):
-    reference = outputs(xdl, path, plain)
-    generated = outputs(xdl, path, annotated)
+def monitored(xumi, path, plain, annotated):
+    reference = outputs(xumi, path, plain)
+    generated = outputs(xumi, path, annotated)
     for fmt in reference:
         require(reference[fmt] == generated[fmt], f"{path.name} {fmt} changed")
 
@@ -43,7 +43,7 @@ def thermal_trace(inputs):
         yield dict(sample=row, before=before, after=dict(hot=hot, lamp=lamp))
 
 
-def synthesize(xdl, path):
+def synthesize(xumi, path):
     if path.stem == "reservations":
         vs = [v for rows, *_ in SEAT.values() for v in rows]
         case = pins(path.stem, vs, seat_trace(vs),
@@ -58,7 +58,7 @@ def synthesize(xdl, path):
         ff = 1
     report = {}
     for fmt in FORMATS:
-        _, stats = hardware(path.parent, [xdl, path.name], case, fmt)
+        _, stats = hardware(path.parent, [xumi, path.name], case, fmt)
         require(stats["ff"] == ff, f"{path.name} {fmt} changed state: {stats}")
         report[fmt] = stats
     return dict(rows=len(vs), formats=report)

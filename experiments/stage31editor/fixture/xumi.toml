@@ -1,0 +1,9 @@
+version = 1
+top = "Pair"
+source = "Pair.xum"
+
+[images]
+CODE = "code.hex"
+
+[dependencies]
+table = { path = "table/xumi.toml", version = "1.0.0" }

@@ -27,7 +27,7 @@ class Contract(unittest.TestCase):
 
         def verify(code, out, err):
             return check_fault(SimpleNamespace(returncode=code, stdout=out, stderr=err),
-                               ["xdl", "Test.xdl"], self.case, fault)
+                               ["xumi", "Test.xdl"], self.case, fault)
 
         self.assertEqual(verify(1, line, msg), [12, 9])
         for code, out, err in [(0, line, msg), (1, "", msg), (1, line+line, msg),

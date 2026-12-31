@@ -4,7 +4,7 @@
 
 ## 从报错到修复
 
-1. 在 [检测单元](../experiments/stage99/editor/window/limit.xdl) 故意破坏缩进和间距。格式化恢复原文，再请求无修改。将模块改成保留字 `accept` 时，预览返回 `-32602` 和 `E_NAME`，没有编辑操作。重新准备后换成 `threshold`，预览只改模块声明和[唯一模板调用](../experiments/stage99/editor/window/watch.xdl#L6)，两处注释都保留，误改 0 处。先通知调用方时暂报 `E_MODULE`，再通知定义方即清空。重新跳转指向原叶文件中的新声明。
+1. 在 [检测单元](../experiments/stage99/editor/window/limit.xum) 故意破坏缩进和间距。格式化恢复原文，再请求无修改。将模块改成保留字 `accept` 时，预览返回 `-32602` 和 `E_NAME`，没有编辑操作。重新准备后换成 `threshold`，预览只改模块声明和[唯一模板调用](../experiments/stage99/editor/window/watch.xum#L6)，两处注释都保留，误改 0 处。先通知调用方时暂报 `E_MODULE`，再通知定义方即清空。重新跳转指向原叶文件中的新声明。
 2. 记录改名为 `Measure`，`level` 从 `uint[W]` 改成 `uint[W + 1]`。直接传入原字段时，`E_TYPE` 在叶文件第 4 行第 46 列提示需要 4 位、得到 3 位，关联顶层第 6 行的 `probe`。用定宽 `let zero: uint[W] = 0` 和 `src.value +& zero` 显式扩位。映射中的记录确有 4 位，接口仍为 3 位。
 3. 把输入接口的 `value` 改为 `payload`，旧调用报 `E_PORT`。同步改调用并将顶层 `N` 改成 3、生成实例由 `probe[i]` 改为 `scan[i]`。展开得到三个独立路径，共用 `threshold$W$3`。再把 `check.level` 错写成 `check.lavel`，`E_FIELD` 指向第 7 行第 23 列，实例 `watch.scan$gen$0`。修回后完整结果与出错前相同。
 4. 重复 101 组旧端口、修为三路、撤回两路。最后逐步撤销接口、实例和模块改名。完整恢复后及空闲唤醒时的产物与初始结果相同。模块重命名用 LSP 的版本化编辑；类型、字段、参数和生成实例由客户端直接修改文本，没有将它们计作自动重命名。
@@ -25,4 +25,4 @@
 
 空闲 1 秒后编辑服务 PSS 为 12,417 KiB，常驻编译器为 1,951 KiB。该秒内各自的描述符、私有脏页和 CPU 滴答数没有增长。取样范围限于这两个 PID，长驻留另见[第 90 阶段](stage-90resident.md)。
 
-[预登记与复测命令](../experiments/stage99/editor/README.md) `c860d93a`、[电路及独立预期](../experiments/stage99/editor/__init__.py) `f08b226f`、[执行脚本](../experiments/stage99/editor/__main__.py) `3fa2634c`、[逐步结果和原始计时](measurements/stage-99/editor/live.json)。本轮使用 Linux、Python 3.14.4 和执行前已构建的 `target/release/xdl`（自报 1.0.1）。与第 99 阶段同时开发的其他编译器修改须按相同命令指定合并候选复测。
+[预登记与复测命令](../experiments/stage99/editor/README.md) `c860d93a`、[电路及独立预期](../experiments/stage99/editor/__init__.py) `f08b226f`、[执行脚本](../experiments/stage99/editor/__main__.py) `3fa2634c`、[逐步结果和原始计时](measurements/stage-99/editor/live.json)。本轮使用 Linux、Python 3.14.4 和执行前已构建的 `target/release/xumi`（自报 1.0.1）。与第 99 阶段同时开发的其他编译器修改须按相同命令指定合并候选复测。

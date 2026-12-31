@@ -1,1 +1,1 @@
-"""Compare XDL event outputs to independent per-pin, per-bit expectations."""
+"""Compare Xumi event outputs to independent per-pin, per-bit expectations."""

@@ -1,11 +1,11 @@
 # 第 146 阶段：用上一拍的输出驱动下一拍
 
-两个执行器先后接受 17 和 34，处理时间不同，34 先完成。接收者只在看到完成信号后才送回应答，并附上刚看到的结果。用 [`xdl bench`](../src/commands/bench/mod.rs) 可以直接在运行期间驱动这类测试，无需预先生成整段输入：
+两个执行器先后接受 17 和 34，处理时间不同，34 先完成。接收者只在看到完成信号后才送回应答，并附上刚看到的结果。用 [`xumi bench`](../src/commands/bench/mod.rs) 可以直接在运行期间驱动这类测试，无需预先生成整段输入：
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage146
-"$x" bench "$d/dispatcher.xdl" --plan "$d/return.toml"
+"$x" bench "$d/dispatcher.xum" --plan "$d/return.toml"
 ```
 
 [公开计划](../experiments/stage146/return.toml)以种子 146 跑 155 拍。51 笔受理，49 笔交付，清空和复位各取消 1 笔。查看 `trace`，第 11 拍沿后出现 `done=1, reply=34`，第 12 拍的输入是 `ack=1, ticket=34`。在启用 LLVM 的程序上追加 `--engine orc`，同一计划、相同初态应生成同样的输入和观测。
@@ -60,8 +60,8 @@ bins = [[0,0], [0,1], [1,0], [1,1]]
 ```sh
 out=$(mktemp -d)
 sed 's/order = "any"/order = "fifo"/' "$d/return.toml" > "$out/fifo.toml"
-"$x" bench "$d/dispatcher.xdl" --plan "$out/fifo.toml" --shrink > "$out/failure.json"
-"$x" bench "$d/dispatcher.xdl" --plan "$out/fifo.toml" --replay "$out/failure.json"
+"$x" bench "$d/dispatcher.xum" --plan "$out/fifo.toml" --shrink > "$out/failure.json"
+"$x" bench "$d/dispatcher.xum" --plan "$out/fifo.toml" --replay "$out/failure.json"
 ```
 
 第一次运行退出 1，第 12 拍应交付 17，实际为 34。`trace` 保留原始前缀，`reduced.trace` 只保留源步 1、10、11、12。错误在缩减后第 4 拍重现；`step` 是当前轨迹的序号，`source_step` 和 `accepted_at` 始终是原始步号，从 1 开始。

@@ -1,7 +1,7 @@
 version = 1
 top = "Dual"
-source = "../../hierarchy_probe/rig/lanes/Dual.xdl"
-libs = ["../../hierarchy_probe/rig/lanes/Sender.xdl", "../../../examples/edge_detect/next.xdl"]
+source = "../../hierarchy_probe/rig/lanes/Dual.xum"
+libs = ["../../hierarchy_probe/rig/lanes/Sender.xum", "../../../examples/edge_detect/next.xum"]
 
 [package]
 name = "lanes"

@@ -1,0 +1,14 @@
+version = 1
+top = "Pair"
+source = "Pair.xum"
+libs = ["Lane.xum", "../counter/next.xum"]
+timing = ["../timing/Pair.xumt", "../timing/wide.xumt"]
+tests = { enables = "short.jsonl" }
+
+[[config]]
+name = "default"
+
+[[config]]
+name = "wrap"
+params = { W = 1 }
+tests = { enables = "wrap.jsonl" }

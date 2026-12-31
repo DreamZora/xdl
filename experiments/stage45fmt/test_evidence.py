@@ -5,8 +5,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.editor.syntax import format_text
-from xdl_tools.project import digest, encoded
+from xumi_tools.editor.syntax import format_text
+from xumi_tools.project import digest, encoded
 from .__main__ import CASES, HERE, TARGETS, normalize, prepare
 
 
@@ -48,9 +48,9 @@ class RoundTrip(unittest.TestCase):
                 self.assertEqual(formats["sv"] == formats["v"], fixture == "stage15")
 
     def test_keep_line_paths_and_hardware_changes(self):
-        a = {"at": dict(column=2, end_column=8, line=3, file="a.xdl", kind="input"), "op": "and"}
+        a = {"at": dict(column=2, end_column=8, line=3, file="a.xum", kind="input"), "op": "and"}
         b = dict(a, at=dict(a["at"], column=4, end_column=10))
         self.assertEqual(normalize(a), normalize(b))
-        for change in (dict(file="b.xdl"), dict(line=4), dict(kind="output")):
+        for change in (dict(file="b.xum"), dict(line=4), dict(kind="output")):
             self.assertNotEqual(normalize(a), normalize(dict(b, at=dict(b["at"], **change))))
         self.assertNotEqual(normalize(a), normalize(dict(b, op="or")))

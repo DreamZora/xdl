@@ -122,7 +122,7 @@ def check(work, compiler, w, k, n):
     expected = consensus(rows, w, k, n)
     (work/"inputs.bin").write_text("\n".join(rows)+"\n")
     (work/"tb.sv").write_text(bench(w, k, n, len(rows)))
-    file = top+".xdl"
+    file = top+".xum"
     base = (LIB.parent/file).read_text()
     cmd = [compiler, file, "-P", f"W={w}", "-P", f"K={k}"]
     if n:
@@ -148,14 +148,14 @@ def check(work, compiler, w, k, n):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xumi")
     parser.add_argument("--json", type=Path)
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     result = dict(compiler=digest(compiler), cases={})
     for w, k, n in ((1, 2, 0), (1, 2, 1), (3, 3, 0), (3, 3, 2)):
-        with TemporaryDirectory(prefix="xdl-ternary-") as temp:
+        with TemporaryDirectory(prefix="xumi-ternary-") as temp:
             key = f"W{w}_K{k}_N{n}"
             record = check(Path(temp), compiler, w, k, n)
             result["cases"][key] = record

@@ -1,8 +1,8 @@
 //! A synchronized reset can inhibit synchronous writes without assigning
 //! anything to the array. Raw asynchronous inputs stop at the root.
 use std::collections::BTreeMap;
-use xdl::project::Project;
-use xdl::sim::Values;
+use xumi::project::Project;
+use xumi::sim::Values;
 
 const TOP: &str = "module Pins(in clk:clock, in rst_n:reset, in pad:bit @async,
     out data:uint[8] @sys, out sense:bit @sys) {
@@ -26,7 +26,7 @@ const CHILD:&str="module Store(in c:clock, in r:reset, in x:bit @local, out q:ui
     }
 }";
 
-fn build(top: &str, child: &str) -> xdl::Result<xdl::project::Build> {
+fn build(top: &str, child: &str) -> xumi::Result<xumi::project::Build> {
     Project::default().build_with_images(
         &BTreeMap::from([("a".into(), top.into()), ("b".into(), child.into())]),
         "a",
@@ -132,7 +132,7 @@ fn async_assertion_at_the_write_edge_has_priority_before_release_flops_update() 
             let map = d.netmap(false).unwrap();
             let unit = &map["definitions"]["Store"];
             let reset = &unit["domains"]["local"]["reset"];
-            assert_eq!(reset["signal"], if top { "r" } else { "xdl$local$reset" });
+            assert_eq!(reset["signal"], if top { "r" } else { "xumi$local$reset" });
             assert_eq!(reset["release_stages"], if top { 2 } else { 0 });
             assert_eq!(reset["active_high"], high || !top);
             let raw = &unit["memories"]["mem"]["write"]["async_assertion"];
@@ -142,10 +142,10 @@ fn async_assertion_at_the_write_edge_has_priority_before_release_flops_update() 
             for target in ["v", "sv"] {
                 let rtl = d.rtl(target, false, false).unwrap();
                 assert!(
-                    rtl.contains(&format!("if ({raw} && xdl$mem$ram$write)")),
+                    rtl.contains(&format!("if ({raw} && xumi$mem$ram$write)")),
                     "{rtl}"
                 );
-                assert!(rtl.contains("!xdl$local$reset && xdl$mem$ram$we"));
+                assert!(rtl.contains("!xumi$local$reset && xumi$mem$ram$we"));
             }
             for target in ["rtlil", "gates"] {
                 let il = d.rtl(target, false, false).unwrap();
@@ -153,7 +153,7 @@ fn async_assertion_at_the_write_edge_has_priority_before_release_flops_update() 
                     il.contains("connect \\A \\r\n") || il.contains("connect \\B \\r\n"),
                     "{il}"
                 );
-                assert!(il.contains("connect \\A \\xdl$local$reset\n"));
+                assert!(il.contains("connect \\A \\xumi$local$reset\n"));
             }
         }
     }
@@ -176,8 +176,8 @@ fn combinational_rom_does_not_need_a_reset_event_or_a_release_pin() {
     for d in [d, build(TOP, &rom).unwrap()] {
         for target in ["sv", "v", "rtlil", "gates"] {
             let text = d.rtl(target, false, false).unwrap();
-            assert!(!text.contains("xdl$local$release"));
-            assert!(!text.contains("xdl$local$reset"));
+            assert!(!text.contains("xumi$local$release"));
+            assert!(!text.contains("xumi$local$reset"));
         }
     }
 }

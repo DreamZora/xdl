@@ -102,8 +102,8 @@ class Case:
         return (dict(rst=1, re=1, raddr=address, we=1, waddr=address,
                      wdata=self.width, mask=self.width), dict(q=self.width))
 
-    def source(self, folder=SOURCES):
-        source = (folder / f"{self.top.lower()}.xdl").read_text()
+    def source(self, folder=SOURCES, *, suffix=".xum"):
+        source = (folder / f"{self.top.lower()}{suffix}").read_text()
         return source if self.mode == "fifo" else check_ram.select_mode(source, self.mode)
 
     def rows(self):
@@ -128,7 +128,7 @@ def cases():
 def export(root, case, rows):
     path = root / case.name
     path.mkdir(exist_ok=True, parents=True)
-    (path / f"{case.top}.xdl").write_text(case.source())
+    (path / f"{case.top}.xum").write_text(case.source())
     inputs, outputs = case.ports
     meta = dict(top=case.top, params=case.params, inputs=inputs, outputs=outputs,
                 clock="clk", edge="rising", samples=len(rows))

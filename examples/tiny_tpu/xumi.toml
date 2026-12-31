@@ -1,0 +1,29 @@
+version = 1
+top = "TinyTpu"
+source = "TinyTpu.xum"
+libs = ["Input4.xum", "Controller4.xum", "Array4.xum", "Result4.xum", "Pe.xum", "../mac/Mul8.xum"]
+tests = { signed_product = "matrix.jsonl" }
+
+[[config]]
+name = "array"
+
+[[config]]
+name = "cell"
+top = "Pe"
+source = "Pe.xum"
+libs = ["../mac/Mul8.xum"]
+tests = { reload = "short.jsonl" }
+
+[[config]]
+name = "row"
+top = "PeRow"
+source = "PeRow.xum"
+libs = ["Pe.xum", "../mac/Mul8.xum"]
+tests = { pass_activation = "row.jsonl" }
+
+[[config]]
+name = "column"
+top = "PeColumn"
+source = "PeColumn.xum"
+libs = ["Pe.xum", "../mac/Mul8.xum"]
+tests = { pass_sum = "column.jsonl" }

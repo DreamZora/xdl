@@ -3,14 +3,14 @@
 输入一条两拍的包，第二拍带 `LAST=1`、`KEEP=0`。传输每组三项，工程主动补一项；输出保留两次真实交付，不能丢末拍或多交付一次填充。运行[短例](short.jsonl)只需原生程序和显式试用根：
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage140stream
-"$x" "$d/packets.xdl" --lib "$d/transport.xdl" --library-root "$d/lib" --events "$d/short.jsonl"
+"$x" "$d/packets.xum" --lib "$d/transport.xum" --library-root "$d/lib" --events "$d/short.jsonl"
 ```
 
 按上升沿前的握手判断接受与交付。`after` 表示当前输入事件生效后的引脚。第 9、11 个事件接受 12、42；第 13 个事件后补齐，`batch_in = 1292 + 1578 × 2048 = 3233036`。第 23 个事件停顿，25 和 27 分别交付首、末项。第 27 个事件后输出无效。
 
-[分包工程](packets.xdl)在单字节接口上用 `present` 区分填充和真实拍。[音频工程](audio.xdl)跨域保留补码样本；接收时累计负样本，停顿期间不重复计数。两者共用[同一传输模块](transport.xdl)。按 `Batch[N]` 从低位到高位成组，接收端按相同顺序取回。不使用标准组件时，可将上面命令的 `--lib` 参数改为 `"$d/plain/transport.xdl"` 并省略库根。
+[分包工程](packets.xum)在单字节接口上用 `present` 区分填充和真实拍。[音频工程](audio.xum)跨域保留补码样本；接收时累计负样本，停顿期间不重复计数。两者共用[同一传输模块](transport.xum)。按 `Batch[N]` 从低位到高位成组，接收端按相同顺序取回。不使用标准组件时，可将上面命令的 `--lib` 参数改为 `"$d/plain/transport.xum"` 并省略库根。
 
 ## 完整复测
 
@@ -31,7 +31,7 @@ python3 -m experiments.stage140stream "$x" --library-root stdlib
 
 ```sh
 timeout 120 taskset -c 10,12 python3 -m experiments.stage140stream.measure \
-  target/debug/xdl target/stream-samples.json
+  target/debug/xumi target/stream-samples.json
 ```
 
 [计时脚本](measure.py)为每种实现开一个常驻进程，单列首次三项请求。其后在 2 和 3 之间切换，共 101 次，每次使用各自深度 4 的前 240 个事件。两种实现轮换次序，新进程与常驻程序逆序。计时含启动（新进程或首次请求）、读源、展开、解释、传输与完整 JSON 比对；不含向量生成和退出。保存每次耗时、常驻程序峰值及开始与结束时负载。见[原始记录](samples.json)。

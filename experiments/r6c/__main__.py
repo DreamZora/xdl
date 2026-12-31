@@ -112,13 +112,13 @@ def main():
     args = cli.parse_args()
     compiler = args.compiler.resolve(strict=True)
     orc = args.orc.resolve(strict=True) if args.orc else None
-    tools = dict(xdl=version(compiler, "--version"), xdl_sha256=digest(compiler))
+    tools = dict(xumi=version(compiler, "--version"), xumi_sha256=digest(compiler))
     if orc:
         tools["orc_sha256"] = digest(orc)
     projects, faults = {}, {}
     for core in CORES:
         for profile in firmware.PROFILES:
-            with TemporaryDirectory(prefix="xdl-dma-") as tmp:
+            with TemporaryDirectory(prefix="xumi-dma-") as tmp:
                 record, failures = verify(Path(tmp), core, profile, compiler=compiler,
                                           rebuild=not args.quick, orc=orc)
                 name = f"{core}/{profile}"
@@ -129,7 +129,7 @@ def main():
     report = dict(tools=tools, rebuilt=not args.quick, engine="interpreter",
                   outputs=len(OUTPUTS), bits=sum(OUTPUTS.values()), projects=projects,
                   pairs=pair(projects), mutations=faults)
-    if digest(compiler) != tools["xdl_sha256"] or (orc and digest(orc) != tools["orc_sha256"]):
+    if digest(compiler) != tools["xumi_sha256"] or (orc and digest(orc) != tools["orc_sha256"]):
         raise ValueError("compiler changed during replay")
     if args.json:
         if args.json.resolve() in (compiler, orc):

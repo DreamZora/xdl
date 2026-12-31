@@ -22,7 +22,7 @@ EMIT = ["ir", "map", "v", "sv"]
 
 def project(label):
     bus, profile = label.split("-")
-    with TemporaryDirectory(prefix="xdl-r5-build-") as tmp:
+    with TemporaryDirectory(prefix="xumi-r5-build-") as tmp:
         work = Path(tmp)
         case = prepare(work, bus, profile)
         files = {p.name: p.read_text() for p in work.iterdir() if p.is_file()}
@@ -127,15 +127,15 @@ def run(work, compiler, warm):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--json", type=Path)
     args = cli.parse_args()
     compiler = args.compiler.resolve(strict=True)
-    with TemporaryDirectory(prefix="xdl-r5-edits-") as tmp:
+    with TemporaryDirectory(prefix="xumi-r5-edits-") as tmp:
         work = Path(tmp)
         with session(work, compiler, errors=True) as warm:
             report = run(work, compiler, warm)
-    report["tools"] = dict(xdl=version(compiler, "--version"), xdl_sha256=digest(compiler))
+    report["tools"] = dict(xumi=version(compiler, "--version"), xumi_sha256=digest(compiler))
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(report, indent=2, sort_keys=True)+"\n")

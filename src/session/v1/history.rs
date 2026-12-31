@@ -4,7 +4,7 @@ use super::{libraries, Request};
 use crate::vectors::ReplayCache;
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
-use xdl::project::Build;
+use xumi::project::Build;
 
 #[derive(Default)]
 pub(super) struct Cache {
@@ -158,8 +158,8 @@ impl Cache {
         build: &Build,
         bindings: &libraries::Paths,
         req: &Request,
-        run: impl FnOnce(&Build, Option<&mut ReplayCache>) -> xdl::Result<bool>,
-    ) -> xdl::Result<(bool, Box<Report>)> {
+        run: impl FnOnce(&Build, Option<&mut ReplayCache>) -> xumi::Result<bool>,
+    ) -> xumi::Result<(bool, Box<Report>)> {
         let mut fresh = std::mem::take(&mut self.ordinary);
         let (origin, selected, inputs) = if let Some(slot) = self
             .current

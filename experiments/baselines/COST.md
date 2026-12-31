@@ -5,8 +5,8 @@
 ```sh
 cargo build --locked --release
 python3 -m unittest experiments.baselines.test_measure
-python3 -m experiments.baselines.measure fir --compiler target/release/xdl --rounds 2 --cold-rounds 1
-python3 -m experiments.baselines.measure fir --compiler target/release/xdl --json target/fir-cost.json
+python3 -m experiments.baselines.measure fir --compiler target/release/xumi --rounds 2 --cold-rounds 1
+python3 -m experiments.baselines.measure fir --compiler target/release/xumi --json target/fir-cost.json
 ```
 
 ## 配对请求

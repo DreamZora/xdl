@@ -1,5 +1,5 @@
 //! Resolve declarative target packages. Only [files] entries named in libs
-//! become XDL sources; tools and all other inputs are data in the lock.
+//! become Xumi sources; tools and all other inputs are data in the lock.
 use super::{digest, hash, relative, valid_version, Error, Result};
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -150,11 +150,11 @@ impl Loader {
         for key in pkg.libs {
             let file = paths
                 .remove(&key)
-                .filter(|p| p.extension().is_some_and(|ext| ext == "xdl"))
+                .filter(|p| p.extension().is_some_and(|ext| ext == "xum"))
                 .ok_or_else(|| {
                     invalid(
                         &path,
-                        format!("libs must be distinct .xdl keys from [files], got {key:?}"),
+                        format!("libs must be distinct .xum keys from [files], got {key:?}"),
                     )
                 })?;
             libs.push(relative(base, &file));

@@ -4,8 +4,8 @@
 
 ```sh
 d=examples/local_bus
-xdl project "$d/xdl.toml"
-xdl "$d/LocalBus.xdl" --lib "$d/LocalDevice.xdl" --sim "$d/short.jsonl"
+xumi project "$d/xumi.toml"
+xumi "$d/LocalBus.xum" --lib "$d/LocalDevice.xum" --sim "$d/short.jsonl"
 ```
 
 `LocalDevice` 把 32 位字看成四个小端字节，用同一组选通位合并写入、屏蔽读出。

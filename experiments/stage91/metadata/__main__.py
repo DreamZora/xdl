@@ -11,8 +11,8 @@ from . import chain, grant, pipe, uart
 EXAMPLES = Path(__file__).resolve().parents[3] / "examples"
 EMIT = ["ir", "signature", "v", "sv", "rtlil", "gates"]
 ATTRS = {
-    "BusGrant.xdl": "@verified(MODE == 1)",
-    "UartTx.xdl": "@verified(DIV == 3)",
+    "BusGrant.xum": "@verified(MODE == 1)",
+    "UartTx.xum": "@verified(DIV == 3)",
     pipe.TOP: "@verified(N == 1, W == 1) @verified(N == 3, W == 3)",
     pipe.STAGE: "@verified(W >= 1, W <= 4)",
 }
@@ -39,10 +39,10 @@ def run_pair(exe, top, params, vectors, *, notices=(), error=None, mutation=None
         if top == pipe.TOP:
             shutil.copytree(pipe.FIXTURE, cwd, dirs_exist_ok=True)
             req["library_roots"] = ["blocks", "storage"]
-        elif top == "UartTx.xdl":
+        elif top == "UartTx.xum":
             shutil.copy(EXAMPLES / "uart" / top, cwd)
-            shutil.copy(EXAMPLES / "fifo2/next.xdl", cwd / "Fifo2.xdl")
-            req["libs"] = ["Fifo2.xdl"]
+            shutil.copy(EXAMPLES / "fifo2/next.xum", cwd / "Fifo2.xum")
+            req["libs"] = ["Fifo2.xum"]
         else:
             shutil.copy(EXAMPLES / "interconnect" / top, cwd)
         if mutation:
@@ -124,9 +124,9 @@ def invalid_metadata(exe):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     exe = parser.parse_args().compiler.resolve()
-    grant_file, uart_file = "BusGrant.xdl", "UartTx.xdl"
+    grant_file, uart_file = "BusGrant.xum", "UartTx.xum"
     run_pair(exe, grant_file, dict(MODE=1), grant(1))
     run_pair(exe, grant_file, dict(MODE=2), grant(2),
              notices=[("BusGrant", grant_file, dict(MODE=2))])

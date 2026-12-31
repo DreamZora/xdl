@@ -1,0 +1,6 @@
+version = 1
+top = "RestartMeter"
+source = "RestartMeter.xum"
+libs = ["RestartFence.xum", "../stage64/EventQueue.xum", "../stage61/Toggle.xum"]
+timing = ["budgets.xumt"]
+tests = { restart = "short.jsonl" }

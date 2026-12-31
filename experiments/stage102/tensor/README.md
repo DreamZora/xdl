@@ -2,7 +2,7 @@
 
 冻结对照为仓库 `cedfa971` 的 [N3](../../../docs/stage-n3.md)、[N5](../../../docs/stage-n5.md) 及[独立卷积](../../n5/reference/README.md)。使用 [nvdla/hw](https://github.com/nvdla/hw/tree/1a65f1f5b48268accaa47c95f95c2601918be095) 的 `nv_small/dc_24x33x55_5x5x55x25_int8_0`，按 [N5 取数规则](../../n5/README.md)核验配置、原始特征与权重，只在本地使用已准备好的输入。上游适用 [NVIDIA Open NVDLA License and Agreement v1.0](https://github.com/nvdla/hw/blob/1a65f1f5b48268accaa47c95f95c2601918be095/LICENSE)，不分发上游数据、生成物和轨迹。本工程自写源码适用[仓库权利声明](../../../RIGHTS.md)。
 
-**替换边界。** 用同一份 XDL 实现从带毒尾项的双流输入、流水、二维有状态阵列、写回控制到多银行 RAM 和读回口。与 N3 固定 4×4 及 N5 嵌入上游控制器的片段替换分开。新整机不接 NVDLA 总线、固件、SDP 或中断。N5 只提供原始负载和独立参考，整机交付完整 INT32 卷积，另用软件适配 N5 量化和带间隙的 24,576 字节布局。局部替换只计入该整机的单点修改对照。
+**替换边界。** 用同一份 Xumi 实现从带毒尾项的双流输入、流水、二维有状态阵列、写回控制到多银行 RAM 和读回口。与 N3 固定 4×4 及 N5 嵌入上游控制器的片段替换分开。新整机不接 NVDLA 总线、固件、SDP 或中断。N5 只提供原始负载和独立参考，整机交付完整 INT32 卷积，另用软件适配 N5 量化和带间隙的 24,576 字节布局。局部替换只计入该整机的单点修改对照。
 
 | 任务 | M×K×N | 阵列 R×C | 银行数 × 每字行数 | 输入流水深度 P |
 | --- | --- | --- | --- | --- |
@@ -16,21 +16,21 @@
 
 ## 补充同题对照
 
-两份小任务的矩阵本身不同，不能从两次完成拍号推算换阵列的收益。保留以上三组输入与判据，另将同一 N5 负载切到 6×5、3 银行、每字 2 行、P=2，使用同一份 XDL、未重排的原始图像和权重。此时 84 和 25 恰能分块，与 8×7 的两维尾部作对照。两边分别检查全部部分和、INT32 和量化后的字节，比较握手数、有效乘积占比、完成拍号和逻辑存储。拍数含预登记的气泡、重启和阻塞，不外推器件频率。
+两份小任务的矩阵本身不同，不能从两次完成拍号推算换阵列的收益。保留以上三组输入与判据，另将同一 N5 负载切到 6×5、3 银行、每字 2 行、P=2，使用同一份 Xumi、未重排的原始图像和权重。此时 84 和 25 恰能分块，与 8×7 的两维尾部作对照。两边分别检查全部部分和、INT32 和量化后的字节，比较握手数、有效乘积占比、完成拍号和逻辑存储。拍数含预登记的气泡、重启和阻塞，不外推器件频率。
 
 ## 复测
 
-需要 Python 3.10+ 作为独立审计程序。XDL 编译和仿真在临时工程内单独运行，`PATH` 为空。从仓库根执行：
+需要 Python 3.10+ 作为独立审计程序。Xumi 编译和仿真在临时工程内单独运行，`PATH` 为空。从仓库根执行：
 
 ```sh
-cargo build --release --locked --bin xdl
-xdl=target/release/xdl
+cargo build --release --locked --bin xumi
+xumi=target/release/xumi
 p=experiments/stage102/tensor/design
-"$xdl" "$p/engine.xdl" --library-root "$p/grid" --library-root "$p/spill" \
+"$xumi" "$p/engine.xum" --library-root "$p/grid" --library-root "$p/spill" \
   --library-root stdlib --emit sv
-python3 -m experiments.stage102.tensor --compiler "$xdl" --suite small
-python3 -m experiments.stage102.tensor --compiler "$xdl" --suite hardware
-python3 -m experiments.stage102.tensor --compiler "$xdl" --suite n5
+python3 -m experiments.stage102.tensor --compiler "$xumi" --suite small
+python3 -m experiments.stage102.tensor --compiler "$xumi" --suite hardware
+python3 -m experiments.stage102.tensor --compiler "$xumi" --suite n5
 ```
 
 - `small` 包含两档的独立参考、逐拍解释、四种输出及映射、隔离编辑、注错与回退。用 `-P M=19 -P K=31 -P N=17 -P B=8 -P U=1 -P C=7 -P P=4 -P X=3 -P Y=3` 可将上面的编译命令切到宽阵列。

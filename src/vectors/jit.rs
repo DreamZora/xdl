@@ -1,7 +1,7 @@
 //! Bound read-ahead for files and V1 snapshots. Stdin must work with a
 //! producer that waits for each response before sending its next line.
 use super::*;
-use xdl::sim::{Orc, OrcInputs};
+use xumi::sim::{Orc, OrcInputs};
 
 pub(super) struct Batch {
     inputs: OrcInputs<'static>,

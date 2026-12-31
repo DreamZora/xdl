@@ -22,10 +22,10 @@ class Contracts(unittest.TestCase):
     def test_package_fingerprint_does_not_hide_changed_compiler(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            package, test = root / "xdl-linux-x86_64.tar.gz", root / "xdl"
+            package, test = root / "xumi-linux-x86_64.tar.gz", root / "xumi"
             test.write_bytes(b"candidate bytes")
             with tarfile.open(package, "w:gz") as stream:
-                stream.add(test, "xdl")
+                stream.add(test, "xumi")
             good = digest(test)
             receipt_path = root / "report.json"
             report = dict(commit="a"*64, sha256=digest(package), compiler=good, channel="test", version="test")
@@ -35,7 +35,7 @@ class Contracts(unittest.TestCase):
                 receipt(receipt_path, "0"*64)
             other = sha256(b"different bytes").hexdigest()
             save(receipt_path, dict(report, compiler=other))
-            with self.assertRaisesRegex(ValueError, "packaged xdl"):
+            with self.assertRaisesRegex(ValueError, "packaged xumi"):
                 receipt(receipt_path, other)
 
     def test_no_slack_for_unqualified_paths(self):

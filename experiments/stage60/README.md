@@ -12,12 +12,12 @@
 
 ## 用当前程序重建八份算术网表
 
-从仓库根执行。需要包含 `06d2a175` 的 Git 历史、Python 3.11+、已构建的 XDL、Yosys 0.52、Icarus Verilog 12.0 及固定的 iCE40 模型。
+从仓库根执行。需要包含 `06d2a175` 的 Git 历史、Python 3.11+、已构建的 Xumi、Yosys 0.52、Icarus Verilog 12.0 及固定的 iCE40 模型。
 
 ```sh
 out=$(mktemp -d)/replay
-python3 -m experiments.stage60 --compiler target/release/xdl \
-  --model-root "${XDL_ICE_ROOT:-/usr}/share/yosys/ice40" --out "$out" --compare
+python3 -m experiments.stage60 --compiler target/release/xumi \
+  --model-root "${XUMI_ICE_ROOT:-/usr}/share/yosys/ice40" --out "$out" --compare
 ```
 
 两份设计从原验收修订提取到 `$out/inputs`。映射和复建都从该目录按原相对路径读入，避免随机临时目录进入网表的 `src` 属性。用当前扩展验锁，核对每份网表的 196,702 个事件；`--compare` 只允许编译器身份变化，网表摘要、首差与其他报告字段须完整匹配。

@@ -7,7 +7,7 @@ from math import ceil
 from pathlib import Path
 from statistics import median
 
-from xdl_tools.coverage import require, unique
+from xumi_tools.coverage import require, unique
 from ..stage90reuse import CPU, MODES, PROGRAM, ROUNDS, STEPS, schedule, tree, update
 from ..stage90reuse.review import compare
 from . import Fixture
@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 
 def identities():
     return {name: tree(Path(name), "*.py") for name in (
-        "xdl_tools/editor", "xdl_tools/project", "experiments/stage90reuse",
+        "xumi_tools/editor", "xumi_tools/project", "experiments/stage90reuse",
         "experiments/stage90systems", "experiments/stage86edits", "experiments/editor")}
 
 

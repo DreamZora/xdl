@@ -33,7 +33,7 @@ def synthesize(work, case, core, profile, target):
 def verify(compiler, name, target):
     from ..system import prepare
     core, profile = name.split("/")
-    with TemporaryDirectory(prefix="xdl-dma-hw-") as tmp:
+    with TemporaryDirectory(prefix="xumi-dma-hw-") as tmp:
         work = Path(tmp)
         case = prepare(work, core, profile)
         stimulus = inputs(work, case, core, profile)

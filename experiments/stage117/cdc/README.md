@@ -1,17 +1,17 @@
 # 两路事件与时间戳一起跨时钟域
 
-[事件日志](event_log.xdl)从两个 8 位来源轮询取一项，把来源位放在最高位，再与独立到达的 5 位时间戳按接收顺序配对。只把完整的 14 位记录发入深度 4 的原生 `async_fifo`。接收端在上升沿前 `consume & present` 时取走队首，沿后在 `logged` 看到实际写入的记录。
+[事件日志](event_log.xum)从两个 8 位来源轮询取一项，把来源位放在最高位，再与独立到达的 5 位时间戳按接收顺序配对。只把完整的 14 位记录发入深度 4 的原生 `async_fifo`。接收端在上升沿前 `consume & present` 时取走队首，沿后在 `logged` 看到实际写入的记录。
 
 ```sh
-target/release/xdl experiments/stage117/cdc/event_log.xdl \
+target/release/xumi experiments/stage117/cdc/event_log.xum \
   --library-root experiments/stage117/cdc/lib --emit sv
 ```
 
 ## 两种复位策略不能直接混接
 
-[同步前端](ingress.xdl)直接使用 `f1feaedc` 的 `trial.flow.merge` 和 `trial.flow.join`。两个模块都要求同步高复位；原生跨域队列要求两端共享异步断言、同步释放的复位。即使极性相同，把同步版任一模块直接接入事件日志的 `tx` 域也会被拒绝。[负例](__main__.py)逐个换入同步版，在额外导入后分别定位到 `arb.rst`（19:33）和 `pair.rst`（22:33），四种输出均报 `E_RESET`。
+[同步前端](ingress.xum)直接使用 `f1feaedc` 的 `trial.flow.merge` 和 `trial.flow.join`。两个模块都要求同步高复位；原生跨域队列要求两端共享异步断言、同步释放的复位。即使极性相同，把同步版任一模块直接接入事件日志的 `tx` 域也会被拒绝。[负例](__main__.py)逐个换入同步版，在额外导入后分别定位到 `arb.rst`（19:33）和 `pair.rst`（22:33），四种输出均报 `E_RESET`。
 
-工程因此显式接入本地 [log.flow](lib/log/flow.xdl)。[仲裁](lib/log/merge.xdl)和[配对](lib/log/join.xdl)是可单独编译的完整 XDL 模块，控制部分改成具名 `async_sync` 域，寄存器、握手和数据方程逐字与原件比对。两个子实例共用发送域已同步释放的内部复位，没有各自再加两拍。若修改库版的数据方程，需同步复核本地版本；检查脚本会在两者漂移时中止。普通编译不需要代码生成或预处理。
+工程因此显式接入本地 [log.flow](lib/log/flow.xum)。[仲裁](lib/log/merge.xum)和[配对](lib/log/join.xum)是可单独编译的完整 Xumi 模块，控制部分改成具名 `async_sync` 域，寄存器、握手和数据方程逐字与原件比对。两个子实例共用发送域已同步释放的内部复位，没有各自再加两拍。若修改库版的数据方程，需同步复核本地版本；检查脚本会在两者漂移时中止。普通编译不需要代码生成或预处理。
 
 - `rst` 置高立即取消全部在途项。撤销后各域经过本地两级释放。发送端再用一个 `awake` 位屏蔽外部就绪和内部请求，第三个发送沿后才开放，最早第四沿接收。
 - 即使接收钟停住，前端也能收下一个事件和一个时间戳；`room` 尚未有效时不能把这一对计作入队。释放或出队信息需要跨域传回。各输入各自保持到实际握手，已选来源阻塞时不能让后来者抢占。
@@ -22,7 +22,7 @@ target/release/xdl experiments/stage117/cdc/event_log.xdl \
 在仓库根准备 Python 3.11+、Icarus 12.0、Yosys 0.52 以及默认 release 编译器。输出对照采用开发基线 `90e451d3`。
 
 ```sh
-python3 -m experiments.stage117.cdc target/release/xdl > target/event-log.json
+python3 -m experiments.stage117.cdc target/release/xumi > target/event-log.json
 cmp experiments/stage117/cdc/results.json target/event-log.json
 ```
 

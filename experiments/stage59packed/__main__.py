@@ -14,7 +14,7 @@ from ..stage59dsp.replay import BENCH, MODEL, vectors
 from ..stage59source.__main__ import ROWS, events, interpret
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "Product.xdl"
+SOURCE = HERE / "Product.xum"
 CASES = [(mode, depth) for mode in (1, 2) for depth in (2, 3)]
 CHECKS = 3 * ROWS + 1
 
@@ -89,8 +89,8 @@ def probe(work, program, variant, model, rows, depth):
 
 def trial(work, compiler, updated, model, mode, depth):
     work.mkdir()
-    shutil.copyfile(SOURCE, work / "Product.xdl")
-    cmd = [compiler, "Product.xdl", "-P", f"MODE={mode}", "-P", f"STAGES={depth}"]
+    shutil.copyfile(SOURCE, work / "Product.xum")
+    cmd = [compiler, "Product.xum", "-P", f"MODE={mode}", "-P", f"STAGES={depth}"]
     (work / "dut.il").write_text(run(*cmd, "--emit", "rtlil", cwd=work))
     rows = list(vectors(mode == 2, depth))
     (work / "vectors.hex").write_text("".join(rows))
@@ -112,7 +112,7 @@ def main():
     out = args.out.resolve()
     out.mkdir(parents=True)
     compiler, updated = (p.resolve(strict=True) for p in (args.compiler, args.updated))
-    model = Path(os.environ.get("XDL_ICE_ROOT", "/usr")).resolve() / "share/yosys/ice40/cells_sim.v"
+    model = Path(os.environ.get("XUMI_ICE_ROOT", "/usr")).resolve() / "share/yosys/ice40/cells_sim.v"
     require(digest(model) == MODEL, "unexpected model")
     tools = {k: digest(Path(shutil.which(k))) for k in ("yosys", "iverilog", "vvp")}
     tools.update(compiler=digest(compiler), model=MODEL, stock=run("yosys", "-V").strip(),

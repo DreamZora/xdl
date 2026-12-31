@@ -1,6 +1,6 @@
 # 两条独立数据通道的接线与时序
 
-公开对照基线 `b9e43c1a`。两条 3 位通道分别通过[已有单级寄存器](../../stage91/composition/fixture/blocks/demo/Stage.xdl)。每路均有正向数据、有效位和反向就绪。默认左入左出、右入右出。上升沿同步高复位先清空，非复位且对应下游就绪时同时采入本路数据与有效位，否则保持；即使有效位为零也检查数据。上游就绪组合返回，没有额外延迟。
+公开对照基线 `b9e43c1a`。两条 3 位通道分别通过[已有单级寄存器](../../stage91/composition/fixture/blocks/demo/Stage.xum)。每路均有正向数据、有效位和反向就绪。默认左入左出、右入右出。上升沿同步高复位先清空，非复位且对应下游就绪时同时采入本路数据与有效位，否则保持；即使有效位为零也检查数据。上游就绪组合返回，没有额外延迟。
 
 - 对照普通顶层引脚和方向接口，保持外部顺序、实例和状态路径。使用不同数据、非对称停顿、空拍与二次复位，逐沿独立计算接受、保持和反向就绪。四种硬件输出分别综合前后核对。
 - 反向连接、遗漏实参、双驱动应由编译器拒绝。另用双域接口将同步后的电平误改为异域直连。记录实际错误与源码位置。
@@ -14,12 +14,12 @@
 ```sh
 d=experiments/stage106/ports
 f=experiments/stage91/composition/fixture
-python3 -m xdl_tools wiring check "$d/pair.json" "$d/pair.xdl" \
-  --library-root "$f/blocks" --library-root "$f/storage" --compiler target/release/xdl
-python3 -m experiments.stage106.ports --compiler target/release/xdl
+python3 -m xumi_tools wiring check "$d/pair.json" "$d/pair.xum" \
+  --library-root "$f/blocks" --library-root "$f/storage" --compiler target/release/xumi
+python3 -m experiments.stage106.ports --compiler target/release/xumi
 ```
 
-[逐字段合同](flat.json)写 12 条，检查[平铺顶层](flat/pair.xdl)；[四组连接](pair.json)在[方向接口顶层](pair.xdl)展开成 12 个接收端，还追到两个中间别名。两者的外部 14 个引脚顺序、5 条实例路径和 `pair.x.bank.saved`、`pair.y.bank.saved` 各 4 位寄存器不变。两版加上具名重排、合法交叉配置，各跑 24 拍，每拍核对沿后，除初始复位拍外另核对沿前。每版均为 8 个触发器、0 个组合单元。
+[逐字段合同](flat.json)写 12 条，检查[平铺顶层](flat/pair.xum)；[四组连接](pair.json)在[方向接口顶层](pair.xum)展开成 12 个接收端，还追到两个中间别名。两者的外部 14 个引脚顺序、5 条实例路径和 `pair.x.bank.saved`、`pair.y.bank.saved` 各 4 位寄存器不变。两版加上具名重排、合法交叉配置，各跑 24 拍，每拍核对沿后，除初始复位拍外另核对沿前。每版均为 8 个触发器、0 个组合单元。
 
 | 改动 | 首个拒绝或定位 | 与直连预期的首次差异 |
 | --- | --- | --- |
@@ -29,6 +29,6 @@ python3 -m experiments.stage106.ports --compiler target/release/xdl
 | 交换整组输入及反向就绪 | 直连合同追至第 12 行第 32 列；改交叉合同后通过，反向套用也拒绝 | 第 2 拍沿前 `left_ready` 1 → 0 |
 | 调换具名实参顺序 | 原合同通过 | 无 |
 
-[双域电平](levels.xdl)用 14 个显式事件检查初态未知、同沿采旧值及两级同步。改成异域直连时，在第 15 行第 35 列报 `E_CDC`。同步版本共 3 个触发器、0 个组合单元；数字回放不证明亚稳态安全。
+[双域电平](levels.xum)用 14 个显式事件检查初态未知、同沿采旧值及两级同步。改成异域直连时，在第 15 行第 35 列报 `E_CDC`。同步版本共 3 个触发器、0 个组合单元；数字回放不证明亚稳态安全。
 
 五份有效实现各自比较 Verilog、SystemVerilog、字级及门级 RTLIL 综合前后行为，共 40 次。每次编辑撤回后都核对解释轨迹和产物；结果中的 `undo` 为撤回时重建的定义，空列表表示复用原有效快照。

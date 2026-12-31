@@ -1,4 +1,4 @@
-"""Build one XDL snapshot and prove the identity of every timed control pin."""
+"""Build one Xumi snapshot and prove the identity of every timed control pin."""
 import json
 from pathlib import Path
 import re
@@ -10,21 +10,21 @@ from ...stage10 import FORMATS, ROOT
 from ...syntax.verify_rtl import run
 
 HERE = Path(__file__).resolve().parent
-SOURCE = ROOT / "examples/async_hierarchy/Stage.xdl"
+SOURCE = ROOT / "examples/async_hierarchy/Stage.xum"
 ICG = "sg13g2_lgcp_1"
 DFF = "sg13g2_dfrbpq_1"
 
 
 def compile_design(work, compiler):
     shutil.copyfile(SOURCE, work / SOURCE.name)
-    base = (HERE / "board.xdlt").read_text()
-    command = [compiler, SOURCE.name, "--timing", "board.xdlt"]
+    base = (HERE / "board.xumt").read_text()
+    command = [compiler, SOURCE.name, "--timing", "board.xumt"]
     scenarios = dict(base=base, gate=base.replace("min 2ns max 3ns", "min -1ns max 11ns", 1),
                      short_high=base.replace("5ns)", "0.25ns)"),
                      short_low=base.replace("5ns)", "9.75ns)"))
     timing = {}
     for scene, text in scenarios.items():
-        (work / "board.xdlt").write_text(text)
+        (work / "board.xumt").write_text(text)
         meta = json.loads(success(invoke(work, command, "--emit", "netmap")))
         timing[scene] = json.loads(success(invoke(work, command, "--emit", "timing")))
         if meta["timing"] != timing[scene]:
@@ -43,16 +43,16 @@ def compile_design(work, compiler):
             raise ValueError("E_CTRL_INPUT: timing edit changed hardware")
         name = f"{scene}.netmap"
         (work / name).write_text(json.dumps(meta, indent=2)+"\n")
-        (work / f"{scene}.xdlt").write_text(text)
+        (work / f"{scene}.xumt").write_text(text)
         verified = json.loads(success(invoke(work, command, "--verify-map", name,
                                             "--verify-v", "design.v", "--verify-rtlil", "design.rtlil")))
         if not verified["ok"] or sorted(verified["verified"]) != ["map", "rtlil", "v"]:
             raise ValueError("E_CTRL_INPUT: unverified artifact")
-    (work / "board.xdlt").write_text(base)
-    # A reset cannot silently be converted to an ordinary XDL data input.
-    (work / "invalid.xdlt").write_text(
+    (work / "board.xumt").write_text(base)
+    # A reset cannot silently be converted to an ordinary Xumi data input.
+    (work / "invalid.xumt").write_text(
         "timing for Stage { input clear_n relative rising(c) min 2ns max 3ns }\n")
-    bad = invoke(work, command, "--timing", "invalid.xdlt", "--emit", "timing")
+    bad = invoke(work, command, "--timing", "invalid.xumt", "--emit", "timing")
     if not bad.returncode or "E_TIMING_TARGET" not in bad.stderr or "clear_n" not in bad.stderr:
         raise ValueError("E_CTRL_INPUT: invalid reset declaration was not rejected")
     sources = {p: reference[p]["source"] for p in ("held", "enable", "clear_n", "c")}

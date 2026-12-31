@@ -289,7 +289,7 @@ def run(compiler, library_root):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     parser.add_argument("--library-root", type=Path, default=CANDIDATE)
     parser.add_argument("--record", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()

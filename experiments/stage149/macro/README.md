@@ -8,13 +8,13 @@
 
 ## 选定一个映射结果
 
-从仓库根开始。本例需带选择入口的单个 `xdl`、Yosys 0.52 及同目录 ABC、其随附的 QuickLogic qlf_k6n10f 模型、Icarus 12 和 vvp。以下假定外部工具位于 `/usr/bin`、模型位于 `/usr/share/yosys`。其他安装位置请先修改副本中的[显式路径](model.toml)。所有相对路径和扩展锁均相对这份配置所在的目录。审阅[包任务](../../stage138macro/quicklogic/package.toml)、工具与外部文件后才可加 `--trust`，运行时不会自动搜索芯片包。
+从仓库根开始。本例需带选择入口的单个 `xumi`、Yosys 0.52 及同目录 ABC、其随附的 QuickLogic qlf_k6n10f 模型、Icarus 12 和 vvp。以下假定外部工具位于 `/usr/bin`、模型位于 `/usr/share/yosys`。其他安装位置请先修改副本中的[显式路径](model.toml)。所有相对路径和扩展锁均相对这份配置所在的目录。审阅[包任务](../../stage138macro/quicklogic/package.toml)、工具与外部文件后才可加 `--trust`，运行时不会自动搜索芯片包。
 
 ```sh
-x="$PWD/target/release/xdl"
+x="$PWD/target/release/xumi"
 w=$(mktemp -d)
 cp -R experiments/stage138macro/quicklogic "$w/package"
-cp experiments/stage132/physical/dual_port.xdl experiments/stage132/physical/macro/xc7_pair.v "$w"
+cp experiments/stage132/physical/dual_port.xum experiments/stage132/physical/macro/xc7_pair.v "$w"
 d=experiments/stage149/macro
 cp "$d/model.toml" "$d/table.toml" "$d/requests.jsonl" "$w"
 (
@@ -27,12 +27,12 @@ cp "$d/model.toml" "$d/table.toml" "$d/requests.jsonl" "$w"
 )
 ```
 
-读取 `chosen/selection.lock` 中的 `candidate.macro`，按 `top` 将 `mapped.v` 交给下游。XDL 侧调试用同一目录的 `dual_port.xdl`。二者端口一致，顶层名与内部存储结构不同。查看[资格范围和拒绝项](../../../docs/stage-149-macro.md)。
+读取 `chosen/selection.lock` 中的 `candidate.macro`，按 `top` 将 `mapped.v` 交给下游。Xumi 侧调试用同一目录的 `dual_port.xum`。二者端口一致，顶层名与内部存储结构不同。查看[资格范围和拒绝项](../../../docs/stage-149-macro.md)。
 
 ## 含故障和恢复的隔离复测
 
 宿主另需 Python 3.11+、bubblewrap、用户命名空间、ldd 和 Debian x86-64 布局的 EDA 工具。宿主用 PATH 选取上述工具并映射到测试用的固定路径，验证环境不挂载 Python 和仓库。用现有命令重建任务和网表，不读取已有任务里的命令执行。
 
 ```sh
-python3 -m experiments.stage149.macro target/release/xdl
+python3 -m experiments.stage149.macro target/release/xumi
 ```

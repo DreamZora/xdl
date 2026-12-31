@@ -10,7 +10,7 @@
 
 离线运行 `python3 -m unittest discover -s experiments/stage53db -t .`。完整核验需要 Python 3.11+、Git、CMake、Ninja、C++、Eigen3、Boost 和 [51 的 UP5K 工具环境](../../docs/stage-51timing.md)。实测 GCC 15、Eigen 3.4 和 Boost 1.90。补丁移除了 Boost 1.90 中已无需独立链接的 system 组件。使用本地依赖前缀时给 build 增加 `--prefix "$d/deps/usr"`。安装在标准搜索路径下可省略。
 
-准备前述两个上游修订的本地 Git 工作树。构建只在新目录复制并修改 nextpnr。通过 `XDL_ICE_ROOT` 指向已有的 iCE40 工具前缀，默认 `/usr`。覆盖工具会检查 5k 数据库、时序表和 Icarus 所用模型。实验读取可信输入并运行外部工具。
+准备前述两个上游修订的本地 Git 工作树。构建只在新目录复制并修改 nextpnr。通过 `XUMI_ICE_ROOT` 指向已有的 iCE40 工具前缀，默认 `/usr`。覆盖工具会检查 5k 数据库、时序表和 Icarus 所用模型。实验读取可信输入并运行外部工具。
 
 ```bash
 d=target/p53/db
@@ -18,7 +18,7 @@ python3 -m experiments.stage53db.build --nextpnr "$d/nextpnr" \
   --icestorm "$d/icestorm" --out "$d/rebuild" --jobs 10
 python3 -m experiments.stage53db --icestorm "$d/icestorm" \
   --patched "$d/rebuild/build/nextpnr-ice40" \
-  --compiler target/release/xdl --out "$d/check" --compare
+  --compiler target/release/xumi --out "$d/check" --compare
 ```
 
 输出目录须尚未创建。每个模式保留映射网表、回放程序、三套 ASC、SDF、实际布线、报告和日志。跨构建核验只允许编译器与补丁版可执行文件的二进制摘要变化，补丁、生成器、源数据及测量结果仍须匹配。参见[实测和覆盖边界](../../docs/stage-53db.md)。

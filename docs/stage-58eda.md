@@ -4,27 +4,27 @@
 
 ## 直接运行
 
-[Tagged](../examples/stage58/Tagged.xdl) 将两个信号一起延迟两个有效上升沿。以下例子在第 2 拍送入数据 1 和标签 0，第 3 拍暂停，到第 4 拍同时交付。第 5 拍再次关使能并复位，输出立即在该上升沿变回 0 和 1。
+[Tagged](../examples/stage58/Tagged.xum) 将两个信号一起延迟两个有效上升沿。以下例子在第 2 拍送入数据 1 和标签 0，第 3 拍暂停，到第 4 拍同时交付。第 5 拍再次关使能并复位，输出立即在该上升沿变回 0 和 1。
 
 ```sh
-xdl=target/release/xdl
-set -- examples/stage58/Tagged.xdl --extension examples/stage58/local --device lab
-"$xdl" "$@" --sim - <<'EOF'
+xumi=target/release/xumi
+set -- examples/stage58/Tagged.xum --extension examples/stage58/local --device lab
+"$xumi" "$@" --sim - <<'EOF'
 {"inputs":{"rst":1,"ce":0,"d":0,"tag":0},"expect":{"q":0,"tag_q":1}}
 {"inputs":{"rst":0,"ce":1,"d":1,"tag":0},"expect":{"q":0,"tag_q":1}}
 {"inputs":{"rst":0,"ce":0,"d":0,"tag":1},"expect":{"q":0,"tag_q":1}}
 {"inputs":{"rst":0,"ce":1,"d":0,"tag":1},"expect":{"q":1,"tag_q":0}}
 {"inputs":{"rst":1,"ce":0,"d":1,"tag":0},"expect":{"q":0,"tag_q":1}}
 EOF
-"$xdl" "$@" --emit sv
-"$xdl" "$@" --emit binding
+"$xumi" "$@" --emit sv
+"$xumi" "$@" --emit binding
 ```
 
-[包](../examples/stage58/local/package.toml)另有 [Falling](../examples/stage58/Falling.xdl)。它每个下降沿移动一个两位字，经过三个下降沿交付。同步复位为低有效，两位初值为 2。外部单元使用高有效同步复位引脚，绑定把复位取反。Falling 的时钟没有周期约束，报告保留 `unconstrained`。
+[包](../examples/stage58/local/package.toml)另有 [Falling](../examples/stage58/Falling.xum)。它每个下降沿移动一个两位字，经过三个下降沿交付。同步复位为低有效，两位初值为 2。外部单元使用高有效同步复位引脚，绑定把复位取反。Falling 的时钟没有周期约束，报告保留 `unconstrained`。
 
 ## 核对方法
 
-[工程与模型](../examples/stage58/local/)分别用 XDL 的独立寄存器和 Verilog 的打包寄存器实现。[独立预期](../experiments/stage58/__init__.py)以队列存储来自输入的字，不读取绑定的延迟或连线。先观察首次同步复位前的未知输出，再复位。对每组转移，从最老到最新装入全部旧值，施加一次输入，再用已知输入把内部结果逐级移出。每次周期分别观察非活动电平、采样沿、停钟期间翻转数据和控制、回沿。未在相邻转移测试之间重复清空，以便保留在途状态。
+[工程与模型](../examples/stage58/local/)分别用 Xumi 的独立寄存器和 Verilog 的打包寄存器实现。[独立预期](../experiments/stage58/__init__.py)以队列存储来自输入的字，不读取绑定的延迟或连线。先观察首次同步复位前的未知输出，再复位。对每组转移，从最老到最新装入全部旧值，施加一次输入，再用已知输入把内部结果逐级移出。每次周期分别观察非活动电平、采样沿、停钟期间翻转数据和控制、回沿。未在相邻转移测试之间重复清空，以便保留在途状态。
 
 | 工程 | 旧状态与新输入 | 事件数 | 正常物理网表 |
 | --- | --- | ---: | --- |

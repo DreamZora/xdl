@@ -12,7 +12,7 @@ from .traffic import model, pins
 HERE = Path(__file__).resolve().parent
 CONFIGS = ((8, 5), (1, 1), (13, 7))
 TOP = 'switchboard'
-SOURCES = [TOP+'.xdl', *(v for p in sorted((HERE/'project').glob('*.xdl'))
+SOURCES = [TOP+'.xum', *(v for p in sorted((HERE/'project').glob('*.xum'))
                         if p.stem != TOP for v in ('--lib', p.name))]
 
 
@@ -100,7 +100,7 @@ def inventory(work, cmd, task, w, cw):
 
 
 def probe_priority(work, exe):
-    cmd = [exe, 'endpoint.xdl', '--lib', 'schedule.xdl', '--lib', 'outbox.xdl']
+    cmd = [exe, 'endpoint.xum', '--lib', 'schedule.xum', '--lib', 'outbox.xum']
     sig = json.loads(call(work, [*cmd, '--emit', 'signature']))
     require(sig['parameters']['MODE'] == 1, 'MODE default')
     call(work, [*cmd, '-P', 'MODE=3'], reject=True)
@@ -128,7 +128,7 @@ def probe_priority(work, exe):
                     cursor = winner.bit_length() % 3
                 row['expect'] = dict(pick=choice())
                 rows.append(row)
-    replay(work, [exe, 'schedule.xdl'], rows)
+    replay(work, [exe, 'schedule.xum'], rows)
     return len(rows)
 
 
@@ -149,7 +149,7 @@ def probe_outbox(work, exe, w):
                 held = word if push else None if pop else held
             row['expect'] = state()
             rows.append(row)
-    replay(work, [exe, 'outbox.xdl', '-P', f'W={w}'], rows)
+    replay(work, [exe, 'outbox.xum', '-P', f'W={w}'], rows)
     return len(rows)
 
 

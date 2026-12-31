@@ -1,10 +1,10 @@
 # 65　双时钟子系统的单侧热重启
 
-**任一侧可以清零本地业务计数，已接受的事件继续交付。** [原工程](stage-64.md)只有联合冷复位。只清除一侧的翻转位，即使队列已排空，也可能让上次交付重现。[新工程](../examples/stage65/RestartMeter.xdl)保留队列、业务握手与重启控制，增加两根同步请求 `tx_restart`、`rx_restart` 和两根忙指示。两根冷复位仍要一起使用。需要独立断电的系统不能直接采用此合同。
+**任一侧可以清零本地业务计数，已接受的事件继续交付。** [原工程](stage-64.md)只有联合冷复位。只清除一侧的翻转位，即使队列已排空，也可能让上次交付重现。[新工程](../examples/stage65/RestartMeter.xum)保留队列、业务握手与重启控制，增加两根同步请求 `tx_restart`、`rx_restart` 和两根忙指示。两根冷复位仍要一起使用。需要独立断电的系统不能直接采用此合同。
 
 ## 重启时谁还能工作
 
-[事先约定](../experiments/stage65/README.md) `fd878277` 和[双向握手](../examples/stage65/RestartFence.xdl) `6e03ee1e` 采用现有 XDL 语义。每侧都能发起四相请求、等待对端确认、撤销并等待确认返回零。双方同时发起时，暂停的是业务，确认和同步链继续工作。返回零途中再次采到请求会保存并重发。重启本身可以合并，已接受的业务逐项保留。
+[事先约定](../experiments/stage65/README.md) `fd878277` 和[双向握手](../examples/stage65/RestartFence.xum) `6e03ee1e` 采用现有 Xumi 语义。每侧都能发起四相请求、等待对端确认、撤销并等待确认返回零。双方同时发起时，暂停的是业务，确认和同步链继续工作。返回零途中再次采到请求会保存并重发。重启本身可以合并，已接受的业务逐项保留。
 
 | 情形 | 行为 |
 | --- | --- |
@@ -33,11 +33,11 @@
 使用默认 release、Python 3.11+、Icarus、Yosys 0.52、OpenSTA 2.0.17 与[三份固定 Liberty](stage-57.md)。输出目录必须是新目录。
 
 ```sh
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 work=$(mktemp -d)
-python3 -m experiments.stage65flow --compiler target/release/xdl --out "$work/flow" --compare
-python3 -m experiments.stage65safety --compiler target/release/xdl --out "$work/safety" --compare
-python3 -m experiments.stage65sta --compiler target/release/xdl --liberty "$XDL_LIBERTY" --out "$work/sta" --compare
+python3 -m experiments.stage65flow --compiler target/release/xumi --out "$work/flow" --compare
+python3 -m experiments.stage65safety --compiler target/release/xumi --out "$work/safety" --compare
+python3 -m experiments.stage65sta --compiler target/release/xumi --liberty "$XUMI_LIBERTY" --out "$work/sta" --compare
 ```
 
 [联合复测](stage-66.md#从仓库根复测)还需要 HX1K 对应的固定模型和布线工具。

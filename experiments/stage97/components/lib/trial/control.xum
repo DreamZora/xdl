@@ -1,0 +1,7 @@
+library control {
+    export modulo from "modulo.xum"
+    export bounded_counter from "bounded_counter.xum"
+    export edges from "edges.xum"
+    export pulse_stretch from "pulse_stretch.xum"
+    export sticky_bits from "sticky_bits.xum"
+}

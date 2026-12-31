@@ -5,6 +5,7 @@ import unittest
 from . import KINDS, reference, witness, workload
 from .__main__ import REPORT, ROOT, sha
 from ...legacy_patch import release_tree
+from ...example_history import ROOT as HISTORY
 
 
 class FlowAudit(unittest.TestCase):
@@ -20,7 +21,7 @@ class FlowAudit(unittest.TestCase):
             self.assertEqual(archive["interface"]["outputs"]["data_out"]["width"], width)
             for name, (_, slots, bypass) in KINDS.items():
                 item = archive["cases"][name]
-                source = stored if name == "XStored" else sha(ROOT / "experiments/stdlib/std" / f"{name}.xdl")
+                source = stored if name == "XStored" else sha(HISTORY / "experiments/stdlib/std" / f"{name}.xdl")
                 self.assertEqual(item["source"], source)
                 rows = reference(name, workload(width, name))
                 self.assertEqual(item["edges"], len(rows))

@@ -1,6 +1,6 @@
 # 8b.3　一次编辑怎样影响存储与组合逻辑
 
-[F18](../../../docs/language-feedback.md) 的这组试验只改一个输入。使用 [Ram](../../../examples/storage/ram.xdl) 的 8 位同步旧值读端口，两条轨迹分别在一个常驻进程里运行。结果见 [原始记录](results.json)，编译器对应 `a3907c7`。
+[F18](../../../docs/language-feedback.md) 的这组试验只改一个输入。使用 [Ram](../../../examples/storage/ram.xum) 的 8 位同步旧值读端口，两条轨迹分别在一个常驻进程里运行。结果见 [原始记录](results.json)，编译器对应 `a3907c7`。
 
 - 变深度。无镜像，参数 `D` 依次取 3、5、3。读写地址由 2 位变 3 位再恢复。每次分别重放原有 114、120、114 拍。
 - 换内容。固定深度 3，临时源码只在 `depth D` 后加 `init CODE`。三次都绑定同一 `code.hex`，按地址排列的 0a、00、3c 中只把第二字改成 ff 再恢复。每次 7 拍，查全部初值、同址写低四位时读到的旧字，以及复位后的 05 或 f5。
@@ -29,7 +29,7 @@
 ```sh
 cargo build --release --locked
 python3 -m unittest discover -s experiments/stage8b/resources -t .
-python3 -m experiments.stage8b.resources --compiler target/release/xdl --revision "$(git rev-parse HEAD)" --json target/resources.json
+python3 -m experiments.stage8b.resources --compiler target/release/xumi --revision "$(git rev-parse HEAD)" --json target/resources.json
 ```
 
 `report_ns` 按三次快照逐项记录墙钟耗时。`estimate` 包含对已解码 IR、映射和文件摘要的检查及源级计数。各目标包含重新读取综合前后 JSON、核对端口和统计的耗时。编译、综合、仿真、最终 JSON 格式化均在计时范围外。每个快照仅测一次，保留实测值供复核，无法据此比较性能。

@@ -99,7 +99,7 @@ fn standalone(d: &Design, target: &str, comments: bool, simulation: bool) -> Res
     emit_definition(d, &d.module, target, path.as_deref(), simulation)
 }
 
-/// The top retains its XDL name. Each child is emitted once per specialization.
+/// The top retains its Xumi name. Each child is emitted once per specialization.
 pub(crate) fn emit_definition(
     d: &Design,
     symbol: &str,
@@ -235,7 +235,7 @@ impl Rtl {
 
     fn end_line(&mut self, at: Span) {
         if self.comments {
-            write!(self.text, "  // xdl:{}:{}", at.line, at.column).unwrap();
+            write!(self.text, "  // xumi:{}:{}", at.line, at.column).unwrap();
         }
         self.text.push('\n');
     }
@@ -245,7 +245,12 @@ impl Rtl {
         self.name(symbol, || Site::Module);
         self.text.push('(');
         if let Some(path) = path.filter(|p| !p.is_empty()) {
-            writeln!(self.text, "  // xdl:{}:{}:{}", path, d.at.line, d.at.column).unwrap();
+            writeln!(
+                self.text,
+                "  // xumi:{}:{}:{}",
+                path, d.at.line, d.at.column
+            )
+            .unwrap();
         } else {
             self.end_line(d.at);
         }
@@ -357,7 +362,7 @@ impl Rtl {
         let node = &d.nodes[id];
         let width = node.ty.width();
         let sv = self.aliases.is_none();
-        // Preserve XDL's result width before any surrounding operation can
+        // Preserve Xumi's result width before any surrounding operation can
         // change the evaluation width, e.g. wrapping add inside widening add.
         if let Some(aliases) = &self.aliases {
             if let Some(name) = &aliases[id] {

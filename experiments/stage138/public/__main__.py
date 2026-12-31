@@ -19,15 +19,15 @@ HERE = Path(__file__).resolve().parent
 def isolated(work, compiler):
     # replay() invokes this prefix for the events and each of the four exports.
     # Only the host can run the HDL tools. No interpreter, scripts or repository
-    # enter the namespace that runs xdl.
+    # enter the namespace that runs xumi.
     args = [shutil.which("bwrap"), "--unshare-all", "--die-with-parent", "--clearenv"]
     if "INTERP" in subprocess.check_output(["readelf", "-Wl", compiler], text=True):
         for name in RUNTIME:
             path = Path("/lib/x86_64-linux-gnu") / name
             dest = Path("/lib64") / name if name.startswith("ld-") else path
             args.extend(["--ro-bind", path.resolve(strict=True), dest])
-    return args + ["--ro-bind", compiler, "/xdl", "--bind", work, "/data",
-                   "--chdir", "/data", "/xdl"]
+    return args + ["--ro-bind", compiler, "/xumi", "--bind", work, "/data",
+                   "--chdir", "/data", "/xumi"]
 
 
 def generate(work, cmd, top, rgb, parallel):
@@ -49,15 +49,15 @@ def generate(work, cmd, top, rgb, parallel):
     bits = banks * 3 * (24 if rgb else 12)
     require((plan["format"], plan["top"], plan["banks"], plan["ram_bits"],
              plan["policy"], plan["status"])
-            == ("xdl-memory-plan-v1", top, banks, bits, policy, "generated"), plan)
-    design, contract = (Path(dest) / f"{top}.{ext}" for ext in ("xdl", "json"))
+            == ("xumi-memory-plan-v1", top, banks, bits, policy, "generated"), plan)
+    design, contract = (Path(dest) / f"{top}.{ext}" for ext in ("xumi", "json"))
     require(set((work / dest).iterdir()) == {work / design, work / contract}, plan)
 
     # The generated pair is checked for both source drift and a stale logical
     # port description. A failed check must preserve the offending files.
     for path in (work / design, work / contract):
         actual = path.read_text()
-        if path.suffix == ".xdl":
+        if path.suffix == ".xum":
             broken = actual + "// edited externally\n"
         else:
             changed = json.loads(actual)
@@ -107,7 +107,7 @@ def exercise(work, compiler, rgb):
         item["wrong_policy"] = fault
         item["generated"] = replay(root, cmd + [design], top, inputs, outputs, rows)
         if parallel == rgb:
-            reference = top + ".xdl"
+            reference = top + ".xum"
             shutil.copyfile(HERE / "explicit" / reference, root / reference)
             item["explicit"] = replay(root, cmd + [reference], top, inputs, outputs, rows)
 

@@ -1,13 +1,13 @@
 //! Sharing must be observable even when each instance starts with fresh state.
 use std::{collections::BTreeMap, ptr};
-use xdl::{project::Project, sim::Values};
+use xumi::{project::Project, sim::Values};
 
-const COUNTER: &str = include_str!("../examples/counter/next.xdl");
+const COUNTER: &str = include_str!("../examples/counter/next.xum");
 
 fn sources() -> BTreeMap<String, String> {
     [
         ("counter", COUNTER),
-        ("lane", include_str!("../examples/hierarchy/Lane.xdl")),
+        ("lane", include_str!("../examples/hierarchy/Lane.xum")),
         ("other", "module Other(in x:bit,out y:bit){drive y=!x}"),
         (
             "top",
@@ -117,7 +117,7 @@ fn changing_a_leaf_replaces_its_callers_and_preserves_other_plans() {
 fn explicit_replays_have_independent_clocks_and_unknown_masks() {
     let files = BTreeMap::from([(
         "top".into(),
-        include_str!("../examples/clocks/phases.xdl").into(),
+        include_str!("../examples/clocks/phases.xum").into(),
     )]);
     let build = Project::default()
         .build(&files, "top", &Default::default())

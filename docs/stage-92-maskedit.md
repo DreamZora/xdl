@@ -13,7 +13,7 @@
 
 首稿和终稿逐字节相同，每份只计一次。原始命令、诊断均为仓库相对路径。手写日志展示件仅移除末尾空行，检查时还原该换行后与 `70d5f511` 逐字节比较。用同一程序重建，分别核对首次导出 IR 的 SHA-256。行数排除了空行和整行注释，不含库实现。每组只有一次作答，无法判断何者让人或 AI 更快。
 
-手写稿在屏蔽后的两项之外保留 `stored & data`，防止新旧同为 1 且掩码未知时丢失确定位。复用稿使用 `patch.merged` 和 `patch.changed`。两者都在上升沿同步更新，复位优先。空闲时保持原字、清掉变化回执。源码映射逐一反查寄存器、输出以及手写中间量或实例输入在 XDL 和双 RTL 中的位置。复用稿另核对来源摘要、第 12 行的三个实参及两个返回值各自驱动的寄存器。
+手写稿在屏蔽后的两项之外保留 `stored & data`，防止新旧同为 1 且掩码未知时丢失确定位。复用稿使用 `patch.merged` 和 `patch.changed`。两者都在上升沿同步更新，复位优先。空闲时保持原字、清掉变化回执。源码映射逐一反查寄存器、输出以及手写中间量或实例输入在 Xumi 和双 RTL 中的位置。复用稿另核对来源摘要、第 12 行的三个实参及两个返回值各自驱动的寄存器。
 
 ## 逐沿判据
 
@@ -24,7 +24,7 @@
 | 8 | 722 | 43 | 163 | 111 | 63 |
 | 65 | 1,292 | 91 | 348 | 163 | 240 |
 
-每稿 2,014 个事件，含首次复位前的未知输出。[解释器观察模块](../experiments/stage92/maskedit/Observe.xdl)用从未写入的 RAM 产生 X，逐事件核对注入后的实际数据和掩码。硬件回放直接向原端口注入 X，不综合观察模块。解释器和原始 Verilog、SystemVerilog、字级 RTLIL、门级 RTLIL 均符合预期。RTLIL 经 Yosys 转写为 Verilog 后回放。
+每稿 2,014 个事件，含首次复位前的未知输出。[解释器观察模块](../experiments/stage92/maskedit/Observe.xum)用从未写入的 RAM 产生 X，逐事件核对注入后的实际数据和掩码。硬件回放直接向原端口注入 X，不综合观察模块。解释器和原始 Verilog、SystemVerilog、字级 RTLIL、门级 RTLIL 均符合预期。RTLIL 经 Yosys 转写为 Verilog 后回放。
 
 ## 为什么只有部分综合网表出现偏差
 
@@ -57,5 +57,5 @@ always @(posedge clk)
 
 ```sh
 python3 -m unittest discover -s experiments/stage92/maskedit -t .
-python3 -m experiments.stage92.maskedit --compiler target/stage92/post/release/xdl
+python3 -m experiments.stage92.maskedit --compiler target/stage92/post/release/xumi
 ```

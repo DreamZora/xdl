@@ -17,7 +17,7 @@ from experiments.stage5.runner import edit
 from experiments.stage8b.simulation.trace import compare, stimuli
 from experiments.video import oracle as pixels
 from experiments.video.__main__ import FAULTS as VIDEO_FAULTS
-from xdl_tools.trace import Graph, mismatch, word
+from xumi_tools.trace import Graph, mismatch, word
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -150,9 +150,10 @@ def repair_runs(compiler, work):
         fixed, edits = files.copy(), {}
         answer = repair.HERE/"answers"/f"{name}-plain"
         for path in (answer/"first").glob("*.xdl"):
-            fixed[path.name] = path.read_text()
-            lines = zip(files[path.name].splitlines(), fixed[path.name].splitlines(), strict=True)
-            edits[path.name] = [i for i, (a, b) in enumerate(lines, 1) if a != b]
+            key = path.with_suffix(".xum").name
+            fixed[key] = path.read_text()
+            lines = zip(files[key].splitlines(), fixed[key].splitlines(), strict=True)
+            edits[key] = [i for i, (a, b) in enumerate(lines, 1) if a != b]
         rows = list(repair.vectors(name, False))
         data = "".join(json.dumps(row)+"\n" for row in rows)
         cmd, _ = build(compiler, work, fixed)
@@ -168,7 +169,7 @@ def repair_runs(compiler, work):
                 or query != mismatch(json.loads((answer/"session.json").read_text())["feedback"])):
             raise ValueError(f"{name} changed public failure")
         first = tuple(query[k] for k in ("sample", "phase", "path", "expected", "actual"))
-        field = {"Dot.xdl": [".right", 1 << 16], "Tile.xdl": [".lower.a", 255]} if name == "sign" else None
+        field = {"Dot.xum": [".right", 1 << 16], "Tile.xum": [".lower.a", 255]} if name == "sign" else None
         record, reached = inspect(graph, first, edits, require=field)
         if name == "sign" and any(path.startswith("Tile.upper.") for path, _, _ in reached):
             raise ValueError("upper and lower instance paths aliased")
@@ -180,7 +181,7 @@ def repair_runs(compiler, work):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     mode = cli.add_mutually_exclusive_group()
     mode.add_argument("--verify", action="store_true")
     mode.add_argument("--record", type=new_report, metavar="NEW_FILE")

@@ -13,8 +13,8 @@ from experiments.verified_system.check import cells
 from . import oracle, pins
 
 
-SOURCE = Path(__file__).resolve().parents[1]/'dual_capture.xdl'
-SHARE = Path(os.environ.get('XDL_ICE_ROOT', '/usr'), 'share').resolve()
+SOURCE = Path(__file__).resolve().parents[1]/'dual_capture.xum'
+SHARE = Path(os.environ.get('XUMI_ICE_ROOT', '/usr'), 'share').resolve()
 MODEL = SHARE/'yosys/ice40/cells_sim.v'
 FORMATS = dict(v=('capture.v', 'read_verilog'), sv=('capture.sv', 'read_verilog -sv'),
                rtlil=('capture.il', 'read_rtlil'), gates=('gates.il', 'read_rtlil'))

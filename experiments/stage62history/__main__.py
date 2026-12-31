@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from shutil import copyfile
 
+from ..stage52.fixtures import copy_source
 from ..stage54bind import require, run
 from . import DEPTHS, FORMS, HERE, SOURCE, events, oracle
 
@@ -120,12 +121,12 @@ def faults(work, files, command, form, wanted):
 def exercise(root, compiler, form, n):
     work = root / f"{form}-{n}"
     work.mkdir()
-    command = [compiler, "Filter.xdl"]
+    command = [compiler, "Filter.xum"]
     sources = {}
-    for path in sorted((SOURCE / form).glob("*.xdl")):
-        copyfile(path, work/path.name)
+    for src in sorted((SOURCE / form).glob("*.xdl")):
+        path = copy_source(src, work)
         sources[path.name] = path.read_text()
-        if path.name != "Filter.xdl":
+        if path.name != "Filter.xum":
             command.extend(["--lib", path.name])
     if n == max(DEPTHS):
         for bad in [1, 6]:

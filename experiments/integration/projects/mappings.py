@@ -8,8 +8,8 @@ from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest
+from xumi_tools.coverage import require
+from xumi_tools.project import digest
 from ..build import binary, identity
 from ...stage72 import encode
 from ...stage87counter.__main__ import child
@@ -60,7 +60,7 @@ def collect(root, *, production=False):
     compiler = identity(root, production=production)["programs"]["B"]
     with TemporaryDirectory(dir=root) as tmp:
         work = Path(tmp)
-        first, control = work / "xdl", work / "other"
+        first, control = work / "xumi", work / "other"
         for path in (first, control):
             copyfile(binary(root, "B"), path)
             path.chmod(0o500)

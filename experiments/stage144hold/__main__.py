@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.holdout import submitted
 from experiments.iteration.standalone import isolated_run
 from experiments.stage5.runner import edit
 from experiments.stage78lang import require
@@ -88,7 +89,7 @@ def check_program(args, source, top, counts, arm):
     data = board if top == "board" else panel
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        path = work / (top + ".xdl")
+        path = work / (top + ".xum")
         path.write_text(source)
         requests = []
         for n in counts:
@@ -131,7 +132,7 @@ def check_program(args, source, top, counts, arm):
                         before, after, code = FAULTS["identity"]
                         malformed = edit(source, before, after)
                     else:
-                        malformed = (HERE / "edit/panel.xdl").read_text()
+                        malformed = (HERE / "edit/panel.xum").read_text()
                         code = "E_MISMATCH"
                     bad = dict(req, overlays={"/project/" + path.name: malformed})
                     batch = "".join(json.dumps(item) + "\n" for item in (req, bad, req))
@@ -153,9 +154,9 @@ def check_program(args, source, top, counts, arm):
 
 
 def review(args, arm):
-    start = (HERE / "edit/panel.xdl").read_text()
-    folder = HERE / "answers" / arm
-    end = (folder / "first.xdl").read_text()
+    start = (HERE / "edit/panel.xum").read_text()
+    folder = submitted(HERE / "answers") / arm
+    end = (folder / "first.xum").read_text()
     elapsed = int((folder / "end").read_text()) - int((folder / "start").read_text())
     require(0 < elapsed <= 900_000_000_000, (arm, elapsed))
     required = "array_set(" if arm == "original" else "array_collect("
@@ -165,7 +166,7 @@ def review(args, arm):
     require(end.startswith(prefix) and end.endswith(suffix), (arm, "edit outside scope"))
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        path = work / "panel.xdl"
+        path = work / "panel.xum"
         path.write_text(start)
         rows = panel(5, public=True)[2]
         write_rows(work, rows, "public.jsonl")
@@ -201,7 +202,7 @@ def main():
         equal([json.loads(line) for line in (HERE / filename).read_text().splitlines()], rows, filename)
     reports = {}
     for arm in (["original"] if args.baseline else ["original", "parallel"]):
-        text = (HERE / arm / "board.xdl").read_text()
+        text = (HERE / arm / "board.xum").read_text()
         reports[arm] = check_program(args, text, "board", [1, 5, 9, 17], arm)
     if not args.baseline:
         reports["edits"] = {arm: review(args, arm) for arm in ("original", "parallel")}

@@ -2,10 +2,10 @@
 from ...stage102.tensor.project import HERE, prepare
 from ...stage78lang import require
 
-ORIGINAL = (HERE / "design/engine.xdl").read_text()
-TOP = "engine.xdl"
+ORIGINAL = (HERE / "design/engine.xum").read_text()
+TOP = "engine.xum"
 ROOTS = ["grid", "spill", "stdlib"]
-PRODUCT = "grid/tensor/product.xdl"
+PRODUCT = "grid/tensor/product.xum"
 
 HEADER = """              const R = B * U,
               const X = $ceil_div(N, C),

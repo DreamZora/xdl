@@ -7,24 +7,24 @@
 ```sh
 d=experiments/stage98/properties/unknown
 o=$(mktemp -d)
-target/release/xdl "$d/PatchRegister.xdl" --library-root stdlib --emit sv > "$o/dut.sv"
+target/release/xumi "$d/PatchRegister.xum" --library-root stdlib --emit sv > "$o/dut.sv"
 (cd "$o" && yosys -p 'read_verilog -sv dut.sv; synth -top PatchRegister -flatten -noabc; abc -lut 4; clean; write_json mapped.json; write_verilog -noattr mapped.v; lut2mux; dffunmap; write_verilog -noattr replay.v')
 ```
 
-## 先用 XDL 找到第一个差异
+## 先用 Xumi 找到第一个差异
 
-[第 92 阶段的状态参考](../experiments/stage92/maskedit/__init__.py)逐位枚举可能的旧值、新值与写选通，独立判断值和变化。当前[寄存器](../experiments/stage98/properties/unknown/PatchRegister.xdl)与[组合模块](../experiments/stage98/properties/unknown/Unit.xdl)均显式导入正式根的 `bit_ops.mask_merge`。以下命令无需外部仿真器。前者用未写 RAM、后者用首沿前寄存器注入 X，综合被测电路时直接驱动引脚。
+[第 92 阶段的状态参考](../experiments/stage92/maskedit/__init__.py)逐位枚举可能的旧值、新值与写选通，独立判断值和变化。当前[寄存器](../experiments/stage98/properties/unknown/PatchRegister.xum)与[组合模块](../experiments/stage98/properties/unknown/Unit.xum)均显式导入正式根的 `bit_ops.mask_merge`。以下命令无需外部仿真器。前者用未写 RAM、后者用首沿前寄存器注入 X，综合被测电路时直接驱动引脚。
 
 ```sh
 d=experiments/stage98/properties/unknown
-x=target/release/xdl
-"$x" experiments/stage92/maskedit/Observe.xdl --lib "$d/PatchRegister.xdl" \
+x=target/release/xumi
+"$x" experiments/stage92/maskedit/Observe.xum --lib "$d/PatchRegister.xum" \
   --library-root stdlib --events "$d/PatchRegister.jsonl" --known-bits
-"$x" "$d/Unknown.xdl" --library-root stdlib --events "$d/Unit.jsonl" --known-bits
+"$x" "$d/Unknown.xum" --library-root stdlib --events "$d/Unit.jsonl" --known-bits
 ```
 
-- **LUT 地址**：组合例旧值和新值都是 0，掩码全 X。XDL 的 `merged` 为 0、已知掩码为 255，`changed` 确定为 0。LUT 模型以未知地址右移真值表，给出全 X。寄存器例的第 6 个事件同样写入与旧值相同的数据，LUT 模型将 `changed` 从 0 变成 X。用选择树展开 LUT 后，未知选择两侧相同的位仍确定。
-- **使能**：第 8 个事件是第 4 个上升沿后。把全 1 按全 X 掩码写入 10101010，XDL 的 `word` 值和已知掩码均为 170，即 1x1x1x1x。通用网表的 8 个反馈触发器各以 `apply & mask[i]` 使能。Verilog 的过程语句 `if (E)` 遇 X 时不写，因此读到 10101010。只把独立参考的未知使能改成保持，复现了这一路全部 722 个事件，包括第 46 个事件才出现的 `changed` 首差。展开 LUT 不会改变这种保持行为。
+- **LUT 地址**：组合例旧值和新值都是 0，掩码全 X。Xumi 的 `merged` 为 0、已知掩码为 255，`changed` 确定为 0。LUT 模型以未知地址右移真值表，给出全 X。寄存器例的第 6 个事件同样写入与旧值相同的数据，LUT 模型将 `changed` 从 0 变成 X。用选择树展开 LUT 后，未知选择两侧相同的位仍确定。
+- **使能**：第 8 个事件是第 4 个上升沿后。把全 1 按全 X 掩码写入 10101010，Xumi 的 `word` 值和已知掩码均为 170，即 1x1x1x1x。通用网表的 8 个反馈触发器各以 `apply & mask[i]` 使能。Verilog 的过程语句 `if (E)` 遇 X 时不写，因此读到 10101010。只把独立参考的未知使能改成保持，复现了这一路全部 722 个事件，包括第 46 个事件才出现的 `changed` 首差。展开 LUT 不会改变这种保持行为。
 
 ## 分别还原两类模型
 
@@ -52,6 +52,6 @@ x=target/release/xdl
 
 ```sh
 python3 -m unittest discover -s experiments/stage98/properties/unknown -t .
-python3 -m experiments.stage98.properties.unknown --compiler target/release/xdl --compare
-python3 -m experiments.stage98.properties.unknown.widths --compiler target/release/xdl --compare
+python3 -m experiments.stage98.properties.unknown --compiler target/release/xumi --compare
+python3 -m experiments.stage98.properties.unknown.widths --compiler target/release/xumi --compare
 ```

@@ -3,7 +3,7 @@
 **在本次 Yosys 0.52 转写、Icarus 12.0 回放中，将复位和时钟拼成一条赋值会让两级 RTLIL 的回放误写 RAM。** 把异步复位断言放在同一仿真时刻的前一个调度步骤，等组合逻辑更新再送时钟，即可分辨真实的写门控缺失。提前一个完整时间单位断言复位会掩盖故障。
 
 - 采用 rc.1 修订 `ef9672ee2ea4bc830055faf1f48d13fc9f275b70bc3a4a0076bc79f4e9865007` 的静态候选，程序 SHA-256 为 `3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a`。见[判据](../experiments/stage78state/README.md)、[完整归档](../experiments/stage78state/results.json)和[此前的跨层复位核对](stage-r8.md)。这次新增外部调度反例及写门控删除对照。
-- [顶层](../experiments/stage78state/Pair.xdl)的上升沿域高有效同步复位，对两份 RAM 同时执行旧值读和新值读。下降沿域低有效异步断言，父寄存器采样[子 RAM](../experiments/stage78state/NegBank.xdl)组合口的旧值。父子共用两级释放，撤销后前两个下降沿保持复位，第三个才允许写。每块深度 3、宽 9 位，无初始镜像，读写地址、使能和掩码均为已知值。
+- [顶层](../experiments/stage78state/Pair.xum)的上升沿域高有效同步复位，对两份 RAM 同时执行旧值读和新值读。下降沿域低有效异步断言，父寄存器采样[子 RAM](../experiments/stage78state/NegBank.xum)组合口的旧值。父子共用两级释放，撤销后前两个下降沿保持复位，第三个才允许写。每块深度 3、宽 9 位，无初始镜像，读写地址、使能和掩码均为已知值。
 - [逐位独立模型](../experiments/stage78state/oracle.py)用每位的 0、1 或未知状态计算掩码更新。61 个事件覆盖 23 次双有效沿、2 次仅上升沿、2 次仅下降沿和 34 次无采样沿。包括停钟释放、中途重新断言、同址冲突、写入时读禁止、越界地址 3、零掩码、逐位补写和全部三字的再次读取。候选 `--events --known-bits` 的 244 个端口样本逐位匹配，其中 80 个含部分未知位。
 - 另取 9 个事件，只推进下降沿域。复位后第 3、5 个事件是保持沿，第 7 个事件写入 414。第 9 个事件写数据为 0、使能和所有掩码位均有效，同时断言外部复位并出现下降沿。组合读仍应为 414，父寄存器应清零。独立解释器通过，外部回放重现下表差异。
 
@@ -30,12 +30,12 @@
 
 ## 复测
 
-从仓库根将 `xdl` 设为解出的静态候选。实际运行需 Python 3.11+、Yosys 0.52、Icarus 12.0 及 vvp。`--compare` 连同工具摘要一并核验，更换环境可去掉此参数保留新结果。离线单测重新计算向量、位掩码、正常硬件轨迹及测试台摘要，不会启动候选。
+从仓库根将 `xumi` 设为解出的静态候选。实际运行需 Python 3.11+、Yosys 0.52、Icarus 12.0 及 vvp。`--compare` 连同工具摘要一并核验，更换环境可去掉此参数保留新结果。离线单测重新计算向量、位掩码、正常硬件轨迹及测试台摘要，不会启动候选。
 
 ```sh
 python3 -m unittest discover -s experiments/stage78state -t .
 work="$(mktemp -d)"
-python3 -m experiments.stage78state --compiler "$xdl" --out "$work" --compare
+python3 -m experiments.stage78state --compiler "$xumi" --out "$work" --compare
 (
   cd "$work/reduced"
   yosys -q -p 'read_rtlil Pair.rtlil; hierarchy -check -top Pair; check -assert; write_verilog -noattr translated.v'

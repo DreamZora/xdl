@@ -5,11 +5,12 @@ from pathlib import Path
 
 from ...patch_migration import POINTS
 from ...legacy_patch import release_tree
+from ...example_history import ROOT as HISTORY
 from ...patch_release import COMPILER, digest, encode, require
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-EXPERIMENT = ROOT / "experiments/stdlib"
+EXPERIMENT = HISTORY / "experiments/stdlib"
 REPORT = HERE / "results.json"
 STAMP = "b5d4351d6872ce7ca52c7f7c76dc6b7ab319c19f82cdb20342d6bcec71dba15c"
 BUILD = json.loads((ROOT / "experiments/patch_release/build.json").read_bytes())

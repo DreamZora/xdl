@@ -21,7 +21,8 @@ DIGEST = "dacf86ba9b00bc6b2297edda2850cf4ecdc5d86ca383ce807eea139d7f362b16"
 
 
 def jobs():
-    data = [(c.name, str(c.source.relative_to(ROOT)), c.top, c.inputs, c.outputs, c.events)
+    # Preserve the original reference coordinates in the signed-off corpus.
+    data = [(c.name, str(c.source.relative_to(ROOT).with_suffix(".xdl")), c.top, c.inputs, c.outputs, c.events)
             for c in CASES]
     payload = json.dumps(data, sort_keys=True, separators=(",", ":")).encode()
     if sha256(payload).hexdigest() != DIGEST:
@@ -90,7 +91,7 @@ def vectors(case, checks):
 def verify_sim(case, proc, checks, fault):
     lines = proc.stdout.splitlines()
     if fault:
-        prefix = f"input.xdl:7:19: E_MISMATCH: {FAULT_DETAIL} inputs="
+        prefix = f"input.xum:7:19: E_MISMATCH: {FAULT_DETAIL} inputs="
         if (proc.returncode != 1 or len(lines) != FAULT_EVENT - 1 or
                 not proc.stderr.startswith(prefix)):
             raise ValueError(f"expected {prefix} and exit 1, got {proc.returncode}, {proc.stderr!r}")
@@ -108,7 +109,7 @@ def verify_sim(case, proc, checks, fault):
 
 
 def invoke(work, binary, args, stdin=""):
-    return subprocess.run([str(binary), "input.xdl", *args], cwd=work, env={"PATH": ""},
+    return subprocess.run([str(binary), "input.xum", *args], cwd=work, env={"PATH": ""},
                           capture_output=True, text=True, input=stdin, timeout=15)
 
 
@@ -119,14 +120,14 @@ def exercise(work, binary, target, test, case):
         source = edit(source, "enable ? d : sample", "enable ? !d : sample")
     if test == "cdc":
         source = edit(source, "drive seen_out = sampled", "drive seen_out = held")
-    (work / "input.xdl").write_text(source)
+    (work / "input.xum").write_text(source)
     sim = target == "interpreter"
     args = ["--events", "-"] if sim else ["--emit", target]
     if test in ("cdc", "synthesis_refusal"):
         proc = invoke(work, binary, args, vectors(case, False) if sim else "")
         code = "E_CDC" if test == "cdc" else "E_TARGET"
         loc = "17:26" if test == "cdc" else r"\d+:\d+"
-        match = re.match(rf"input\.xdl:{loc}: {code}: (.*)", proc.stderr)
+        match = re.match(rf"input\.xum:{loc}: {code}: (.*)", proc.stderr)
         if proc.returncode != 1 or proc.stdout or not match:
             raise ValueError(f"expected {code} and exit 1, got {proc.returncode}: {proc.stderr}")
         if test == "cdc" and not {"src", "dst", "held"} <= set(re.findall(r"\w+", match[1])):
@@ -142,7 +143,7 @@ def exercise(work, binary, target, test, case):
         if case.name == "both":
             args.append("--sim-rtl")
         proc = invoke(work, binary, args)
-        if proc.returncode or proc.stderr or not re.search(r"// xdl:input\.xdl:\d+:\d+", proc.stdout):
+        if proc.returncode or proc.stderr or not re.search(r"// xumi:input\.xum:\d+:\d+", proc.stdout):
             raise ValueError(f"missing annotated RTL or exit {proc.returncode}: {proc.stderr}")
         write_dut(work, proc.stdout, target)
         (work / "tb.sv").write_text(bench(case))

@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 from unittest import TestCase
 
-from xdl_tools.records import Catalog
-from xdl_tools.records.connect import Plan
+from xumi_tools.records import Catalog
+from xumi_tools.records.connect import Plan
 from ..stage21.cases import FIRST, intent
 
 
@@ -45,7 +45,7 @@ class Report(TestCase):
             self.assertEqual(current["plan"], plan.digest)
             self.assertEqual(current["members"], len(plan.wires))
             self.assertEqual(current["links"], len(plan.links))
-            template = ROOT.parent / "stage21/templates" / (name + ".xdl.in")
+            template = ROOT.parent / "stage21/templates" / (name + ".xum.in")
             self.assertEqual(current["template"], digest(template))
             expanded = plan._render(template.read_text())
             self.assertEqual(current["generated"], sha256(expanded.encode()).hexdigest())

@@ -289,7 +289,7 @@ pub(in crate::commands::coverage) fn assess(
     let mapping: Value = decode("mapping", &raw["mapping"])?;
     let source: Value = decode("source", &raw["source"])?;
     let unit = &source["definitions"][&plan.top];
-    if mapping["format"] != "xdl-mapping-v1"
+    if mapping["format"] != "xumi-mapping-v1"
         || mapping["top"] != plan.top
         || mapping["artifacts"]["mapped.json"] != digest(&raw["netlist"])
         || source["top"] != plan.top

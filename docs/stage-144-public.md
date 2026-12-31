@@ -1,8 +1,8 @@
 # 第 144 阶段：按坐标生成像素窗口与告警出口
 
-**需要每个坐标都恰好有一项时，用 `array_collect`。** [图像窗口](../experiments/stage144public/collect/window.xdl)每次从右侧纳入一列，最新列来自输入，其余像素来自当前寄存器的右邻。将三列改成五列只需改参数 C，旧数据仍同时采样，列号增加最快。状态只由最后一条 `next` 改变。
+**需要每个坐标都恰好有一项时，用 `array_collect`。** [图像窗口](../experiments/stage144public/collect/window.xum)每次从右侧纳入一列，最新列来自输入，其余像素来自当前寄存器的右邻。将三列改成五列只需改参数 C，旧数据仍同时采样，列号增加最快。状态只由最后一条 `next` 改变。
 
-```xdl
+```xumi
 for r in R {
     for c in C {
         if c + 1 == C {
@@ -15,9 +15,9 @@ for r in R {
 next history = take ? array_collect(Tile, tap) : history
 ```
 
-[逐项更新](../experiments/stage144public/plain/window.xdl)也能改参数，但还要把二维坐标变成 `r * C + c`，同时维护初始项、递推和最终下标。[模板](../experiments/stage144public/templates/window.xdl.in)能生成一次 `array_of`，需要为每档重新运行展开，模板用一组循环算像素，再用另一组循环列举坐标。若多个写者可能同址，仍要用有顺序的 `array_set` 或显式仲裁，不应把覆盖顺序改成坐标收集。
+[逐项更新](../experiments/stage144public/plain/window.xum)也能改参数，但还要把二维坐标变成 `r * C + c`，同时维护初始项、递推和最终下标。[模板](../experiments/stage144public/templates/window.xum.in)能生成一次 `array_of`，需要为每档重新运行展开，模板用一组循环算像素，再用另一组循环列举坐标。若多个写者可能同址，仍要用有顺序的 `array_set` 或显式仲裁，不应把覆盖顺序改成坐标收集。
 
-[告警分发](../experiments/stage144public/collect/switchboard.xdl)不移动历史。六个来源更新同一份快照，N 个出口按静态表选取记录再独立屏蔽；第 3、4 号出口都取 1 号来源，2 号来源不外送。合法的重复是取同一输入，输出坐标仍各有一项。用 `array_collect(Recorders, selected)` 保留记录身份，后续读取 `routed[0].offset` 仍是 W 位补码。
+[告警分发](../experiments/stage144public/collect/switchboard.xum)不移动历史。六个来源更新同一份快照，N 个出口按静态表选取记录再独立屏蔽；第 3、4 号出口都取 1 号来源，2 号来源不外送。合法的重复是取同一输入，输出坐标仍各有一项。用 `array_collect(Recorders, selected)` 保留记录身份，后续读取 `routed[0].offset` 仍是 W 位补码。
 
 ## 两种错误在展开期被拒绝，两种要看行为
 

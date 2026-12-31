@@ -1,7 +1,7 @@
 #!/bin/bash
 # Host-side verifier. The sandbox receives no repository, Python, jq or nextpnr.
 set -euo pipefail
-xdl=$(realpath "${1:?xdl path required}")
+xumi=$(realpath "${1:?xumi path required}")
 base=$(realpath "${2:?build directory required}")
 yosys=$(command -v yosys)
 iverilog=$(command -v iverilog)
@@ -9,10 +9,10 @@ ivl=$(dirname "$(dirname "$iverilog")")/lib/x86_64-linux-gnu/ivl
 models=$(dirname "$(dirname "$yosys")")/share/yosys
 
 sandbox=(bwrap --unshare-all --die-with-parent --clearenv --proc /proc --dev /dev --tmpfs /tmp
-    --ro-bind "$xdl" /xdl --ro-bind /bin/sh /bin/sh
+    --ro-bind "$xumi" /xumi --ro-bind /bin/sh /bin/sh
     --ro-bind "$iverilog" /usr/bin/iverilog --ro-bind "$ivl" /usr/lib/x86_64-linux-gnu/ivl
     --ro-bind "$yosys" /usr/bin/yosys)
-libs=$(ldd "$xdl" "$yosys" "$iverilog" "$ivl"/{ivl,ivlpp,vvp.tgt,*.vpi} /bin/sh |
+libs=$(ldd "$xumi" "$yosys" "$iverilog" "$ivl"/{ivl,ivlpp,vvp.tgt,*.vpi} /bin/sh |
     awk '/^\t/ {if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' | sort -u)
 for lib in $libs; do
     [[ $lib != *python* ]]
@@ -44,7 +44,7 @@ audit() {
         --ro-bind "$dir/contract.toml" /input/contract.toml --ro-bind "$dir/mapped.json" /input/mapped.json \
         --ro-bind "$dir/routed.json" /input/routed.json --ro-bind "$dir/receipt.json" /input/receipt.json \
         --ro-bind "${report:-$dir/report.json}" /input/report.json --chdir /input \
-        -- /xdl coverage contract.toml --netlist mapped.json --routed routed.json --report report.json "$@" \
+        -- /xumi coverage contract.toml --netlist mapped.json --routed routed.json --report report.json "$@" \
         >"$tmp/audit.json" 2>"$tmp/log" || code=$?
     if [[ $code != "$expected" ]]; then
         cat "$tmp/log" "$tmp/audit.json" >&2

@@ -7,10 +7,10 @@ import shutil
 import sys
 from tempfile import TemporaryDirectory
 
-from xdl_tools.properties import Response, replay
-from xdl_tools.properties.formal import check
-from xdl_tools.verify.formal import READ, run
-from xdl_tools.verify.trials import simulate
+from xumi_tools.properties import Response, replay
+from xumi_tools.properties.formal import check
+from xumi_tools.verify.formal import READ, run
+from xumi_tools.verify.trials import simulate
 from .broadcast import vectors
 
 
@@ -80,21 +80,21 @@ def hardware(cmd):
 
 
 def investigate(compiler, temp):
-    guard = [compiler, HERE / "guard.xdl"]
-    split = [compiler, STREAM / "split.xdl", "--library-root", STREAM / "lib"]
+    guard = [compiler, HERE / "guard.xum"]
+    split = [compiler, STREAM / "split.xum", "--library-root", STREAM / "lib"]
     before = [hardware(cmd) for cmd in (guard, split)]
     report = dict(guard=guard_trace(guard), split=split_traces(split), formal={})
 
     # Fault 1: turn off protection once the enabled count gets large enough.
-    source = (HERE / "guard.xdl").read_text()
-    bad_guard = temp / "guard.xdl"
+    source = (HERE / "guard.xum").read_text()
+    bad_guard = temp / "guard.xum"
     bad_guard.write_text(source.replace("        next sensed", """        reg count: uint[3] = 0
         next count = count +% 1
         next sensed""").replace("drive closed = isolated", "drive closed = isolated & (count < 5)"))
     # Fault 2: the broadcast only stores the new copies if A is already ready.
     root = temp / "lib"
     shutil.copytree(STREAM / "lib", root)
-    child = root / "trial/broadcast.xdl"
+    child = root / "trial/broadcast.xum"
     child.write_text(child.read_text().replace("repeat(push, N)",
                                                "repeat(push & bit_at(ready_out, 0), N)"))
     for fmt in READ:
@@ -112,7 +112,7 @@ def investigate(compiler, temp):
         checks["late_trip"] = failure([compiler, bad_guard], GUARD,
                                       guard, GUARD, fmt, "guard.isolated")
         checks["late_trip"]["driver"]["file"] = bad_guard.name
-        checks["lost_accept"] = failure([compiler, STREAM / "split.xdl", "--library-root", root],
+        checks["lost_accept"] = failure([compiler, STREAM / "split.xum", "--library-root", root],
                                         STREAM_RULE, split, STREAM_RULE, fmt, "split.fanout.pending")
         checks["missing_premise"] = failure(guard, replace(GUARD, enable=None),
                                             guard, GUARD, fmt, "guard.isolated")
@@ -126,7 +126,7 @@ def investigate(compiler, temp):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", default="target/release/xdl")
+    cli.add_argument("--compiler", default="target/release/xumi")
     args = cli.parse_args()
     with TemporaryDirectory() as folder:
         report = investigate(args.compiler, Path(folder))

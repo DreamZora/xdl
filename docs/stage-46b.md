@@ -1,6 +1,6 @@
 # 第 46b 阶段　编解码、计数与数据选择
 
-[试用库 `std.coding`](../experiments/stdlib/std/coding.xdl) 提供八个普通 XDL 组合模块。每项无时钟、复位、存储、握手和副作用，额外周期为零，输入变化后需等待组合路径稳定。试验采用显式逻辑键，调用方可以自行绑定工程库。见[三路选择和复测命令](../experiments/stage46b/README.md)。
+[试用库 `std.coding`](../experiments/stdlib/std/coding.xum) 提供八个普通 Xumi 组合模块。每项无时钟、复位、存储、握手和副作用，额外周期为零，输入变化后需等待组合路径稳定。试验采用显式逻辑键，调用方可以自行绑定工程库。见[三路选择和复测命令](../experiments/stage46b/README.md)。
 
 ## 接口
 
@@ -8,18 +8,18 @@
 
 | 组件与参数 | 输入 | 输出及边界 |
 | --- | --- | --- |
-| [XBinaryToGray](../experiments/stdlib/std/XBinaryToGray.xdl) W 默认 8 | W 位 binary | W 位 gray，反射格雷码。无库内上限，实际测试至 65 位。编码器本身不能完成跨域同步 |
-| [XGrayToBinary](../experiments/stdlib/std/XGrayToBinary.xdl) W 默认 8，至 64 | W 位 gray | W 位 binary，自最高位向低位做前缀异或。任一格雷字均可转换 |
-| [XOneHotDecode](../experiments/stdlib/std/XOneHotDecode.xdl) N 默认 8，至 64 | index | N 位 one_hot 仅下标处为 1。越界时全零。bit 型 valid 指示下标合法 |
-| [XOneHotEncode](../experiments/stdlib/std/XOneHotEncode.xdl) N 默认 8，至 64 | N 位 one_hot | 仅恰好一位置位时 valid 为 1，index 为它的下标。空字或多选时 valid 和 index 为零，多选时 multiple 为 1。两标记均为 bit。需要优先选择时另用 [XFirstOne](../experiments/stdlib/std/XFirstOne.xdl) |
-| [XMux](../experiments/stdlib/std/XMux.xdl) N 默认 4，至 16，W 默认 8 | N×W 位 words、index | W 位 data_out 选取下标对应字，最低 W 位为零号字。越界时输出零且 valid 为 0，合法时 valid 为 1。valid 为 bit |
-| [XPopCount](../experiments/stdlib/std/XPopCount.xdl) W 默认 8，至 64 | W 位 data_in | count 为置位总数，宽 `bits(W)`，全一时精确保留 W |
-| [XZeroCount](../experiments/stdlib/std/XZeroCount.xdl) W 默认 8，至 64 | W 位 data_in | leading、trailing 分别为最高端和最低端连续零数，各宽 `bits(W)`。全零时均为 W |
-| [XReduce](../experiments/stdlib/std/XReduce.xdl) W 默认 8，至 64 | W 位 data_in | any_set、all_set、parity 均为 bit，分别表示至少一位为 1、全部为 1、置位数为奇数。附加 parity 位产生偶校验 |
+| [XBinaryToGray](../experiments/stdlib/std/XBinaryToGray.xum) W 默认 8 | W 位 binary | W 位 gray，反射格雷码。无库内上限，实际测试至 65 位。编码器本身不能完成跨域同步 |
+| [XGrayToBinary](../experiments/stdlib/std/XGrayToBinary.xum) W 默认 8，至 64 | W 位 gray | W 位 binary，自最高位向低位做前缀异或。任一格雷字均可转换 |
+| [XOneHotDecode](../experiments/stdlib/std/XOneHotDecode.xum) N 默认 8，至 64 | index | N 位 one_hot 仅下标处为 1。越界时全零。bit 型 valid 指示下标合法 |
+| [XOneHotEncode](../experiments/stdlib/std/XOneHotEncode.xum) N 默认 8，至 64 | N 位 one_hot | 仅恰好一位置位时 valid 为 1，index 为它的下标。空字或多选时 valid 和 index 为零，多选时 multiple 为 1。两标记均为 bit。需要优先选择时另用 [XFirstOne](../experiments/stdlib/std/XFirstOne.xum) |
+| [XMux](../experiments/stdlib/std/XMux.xum) N 默认 4，至 16，W 默认 8 | N×W 位 words、index | W 位 data_out 选取下标对应字，最低 W 位为零号字。越界时输出零且 valid 为 0，合法时 valid 为 1。valid 为 bit |
+| [XPopCount](../experiments/stdlib/std/XPopCount.xum) W 默认 8，至 64 | W 位 data_in | count 为置位总数，宽 `bits(W)`，全一时精确保留 W |
+| [XZeroCount](../experiments/stdlib/std/XZeroCount.xum) W 默认 8，至 64 | W 位 data_in | leading、trailing 分别为最高端和最低端连续零数，各宽 `bits(W)`。全零时均为 W |
+| [XReduce](../experiments/stdlib/std/XReduce.xum) W 默认 8，至 64 | W 位 data_in | any_set、all_set、parity 均为 bit，分别表示至少一位为 1、全部为 1、置位数为奇数。附加 parity 位产生偶校验 |
 
 ## 工程替换
 
-保留两个原工程。[RV32 字节通路](../examples/rv32/Lane32.xdl)的[库版](../experiments/stage46b/Lane32.xdl)按字节和半字分别选出数据，并将单字节使能改为独热译码。对齐、符号扩展、错误访问和存储数据移位仍由工程处理。[CORDIC](../examples/dsp/Cordic.xdl)的[库版](../experiments/stage46b/Cordic.xdl)用独热译码选择象限，以两级四路选择读取 16 个角度常量。保留 16 次旋转、增益补偿、忙时等待和复位中止。
+保留两个原工程。[RV32 字节通路](../examples/rv32/Lane32.xum)的[库版](../experiments/stage46b/Lane32.xum)按字节和半字分别选出数据，并将单字节使能改为独热译码。对齐、符号扩展、错误访问和存储数据移位仍由工程处理。[CORDIC](../examples/dsp/Cordic.xum)的[库版](../experiments/stage46b/Cordic.xum)用独热译码选择象限，以两级四路选择读取 16 个角度常量。保留 16 次旋转、增益补偿、忙时等待和复位中止。
 
 用 Yosys 0.52 执行 `synth -flatten -noabc`。以下列出触发器位数、组合单元数、最长组合门级数。SV、Verilog-2001 和字级 RTLIL 各自实测结果一致，合列展示。组合门级只计单元数，不表示实际时钟周期、面积或功耗。
 
@@ -47,9 +47,9 @@
 | XReduce | 30 / 5 | 30 / 5 | 254 / 8 | 254 / 8 |
 | XMux | 27 / 3 | 30 / 4 | 980 / 4 | 987 / 5 |
 
-**独热编码的取舍。** [初版](../experiments/stage46b/ref/XOneHotEncode.xdl)用首尾零数之和判断是否单选。单独综合 64 位时，双 RTL 和字级需要 313 个单元、35 级，门级为 292 个单元、34 级。新实现按每个索引位把输入分为两组。只要有两处不同的置位下标，一定有某一位使两组都非空。将这个冲突条件与下标分别归约，四种输出均降至 196 个单元、11 级。附加验证覆盖宽度 2 到 64 的所有 43,680 对不同下标。
+**独热编码的取舍。** [初版](../experiments/stage46b/ref/XOneHotEncode.xum)用首尾零数之和判断是否单选。单独综合 64 位时，双 RTL 和字级需要 313 个单元、35 级，门级为 292 个单元、34 级。新实现按每个索引位把输入分为两组。只要有两处不同的置位下标，一定有某一位使两组都非空。将这个冲突条件与下标分别归约，四种输出均降至 196 个单元、11 级。附加验证覆盖宽度 2 到 64 的所有 43,680 对不同下标。
 
-**组合使用有退化。** [Word](../experiments/stage46b/Word.xdl) 同时输出首尾零数，[原写法](../experiments/stage46b/prior.json)可与独热编码器共享计数。换用分组判断后，64 位双 RTL 和字级从 1,260 个单元、35 级变为 1,334 个单元、26 级，门级从 1,163 个单元、34 级变为 1,258 个单元、22 级。选用单独使用时代价较低的公开实现。需要相同计数且资源紧张时，可对照现成计数再组合的方案，求和须用保留进位的 `+&`。
+**组合使用有退化。** [Word](../experiments/stage46b/Word.xum) 同时输出首尾零数，[原写法](../experiments/stage46b/prior.json)可与独热编码器共享计数。换用分组判断后，64 位双 RTL 和字级从 1,260 个单元、35 级变为 1,334 个单元、26 级，门级从 1,163 个单元、34 级变为 1,258 个单元、22 级。选用单独使用时代价较低的公开实现。需要相同计数且资源紧张时，可对照现成计数再组合的方案，求和须用保留进位的 `+&`。
 
 ## 展开与执行边界
 

@@ -10,7 +10,7 @@ from . import INPUTS, OUTPUTS, plan
 
 TOP = "PipeCore32"
 GRAPH = {TOP if name == "IrqCore32" else name: edges for name, edges in BASELINE.items()}
-SOURCES = [f"examples/rv32/{name}.xdl" for name in GRAPH]
+SOURCES = [f"examples/rv32/{name}.xum" for name in GRAPH]
 VECTORS = "b238b3e8afda347d86ffa0a8ed972caced40149e0049b62974755d445f8025b5"
 FIRST = {
     "no_prefetch_irq": (16, "before", "pc", 0x80000014, 0),
@@ -64,7 +64,7 @@ def positive(engines, quick):
 
 
 def faults(engines):
-    core, csr = TOP+".xdl", "IrqCsr.xdl"
+    core, csr = TOP+".xum", "IrqCsr.xum"
     changes = {
         "no_prefetch_irq": (core, "boundary = fresh | arbitrate", "boundary = fresh"),
         "consume_old_error": (core, "let discard = killed | (arbitrate & csr.interrupt)",

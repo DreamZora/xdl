@@ -14,15 +14,15 @@ import tomllib
 import unittest
 
 from experiments.constraints.relations import CHAINS, HERE as P0
-from xdl_tools.clockpaths import model, sta
-from xdl_tools.timing import LIBRARIES, TYPICAL
+from xumi_tools.clockpaths import model, sta
+from xumi_tools.timing import LIBRARIES, TYPICAL
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-LEVEL = ROOT/"examples/clocks/level.xdl"
-EVENT = ROOT/"examples/storage/event.xdl"
-COMPILER = Path(os.getenv("XDL_COMPILER", "target/release/xdl")).resolve()
-LIBERTY = os.getenv("XDL_LIBERTY")
+LEVEL = ROOT/"examples/clocks/level.xum"
+EVENT = ROOT/"examples/storage/event.xum"
+COMPILER = Path(os.getenv("XUMI_COMPILER", "target/release/xumi")).resolve()
+LIBERTY = os.getenv("XUMI_LIBERTY")
 FAST, TYP, SLOW = LIBRARIES
 
 
@@ -32,21 +32,21 @@ def load(path):
 
 def level(name):
     relation = "unknown" if name == "level" else "generated"
-    return [LEVEL, "--timing", HERE/f"{name}.xdlt", "--relation", HERE/f"{relation}.toml"]
+    return [LEVEL, "--timing", HERE/f"{name}.xumt", "--relation", HERE/f"{relation}.toml"]
 
 
 def event(kind):
     file = "divided" if kind == "generated" else "inputs"
-    return [EVENT, "--timing", P0/f"{file}.xdlt", "--relation", HERE/f"{kind}.toml"]
+    return [EVENT, "--timing", P0/f"{file}.xumt", "--relation", HERE/f"{kind}.toml"]
 
 
 def imported():
-    return [HERE/"Pair.xdl", "--timing", HERE/"pair.xdlt", "--relation", HERE/"pair.toml",
-            "--library", f"local.links={HERE/'Links.xdl'}"]
+    return [HERE/"Pair.xum", "--timing", HERE/"pair.xumt", "--relation", HERE/"pair.toml",
+            "--library", f"local.links={HERE/'Links.xum'}"]
 
 
 def invoke(command, *args, status=0):
-    proc = subprocess.run([sys.executable, "-m", "xdl_tools.clockpaths", "--compiler", COMPILER,
+    proc = subprocess.run([sys.executable, "-m", "xumi_tools.clockpaths", "--compiler", COMPILER,
                            "--liberty", LIBERTY, *command, *args], text=True, capture_output=True, timeout=120)
     if proc.returncode != status:
         raise AssertionError(f"expected {status}, got {proc.returncode}: {proc.stderr} {proc.stdout}")
@@ -88,8 +88,8 @@ def table(reports):
 class Inputs(unittest.TestCase):
     def test_stage15_still_rejects_two_clocks(self):
         with TemporaryDirectory() as tmp:
-            args = [sys.executable, "-m", "xdl_tools.timing", LEVEL, "--compiler", COMPILER,
-                    "--target", ROOT/"examples/stage10/xdl.toml", "--timing", HERE/"level.xdlt",
+            args = [sys.executable, "-m", "xumi_tools.timing", LEVEL, "--compiler", COMPILER,
+                    "--target", ROOT/"examples/stage10/xumi.toml", "--timing", HERE/"level.xumt",
                     "--export-only", "--out", tmp]
             proc = subprocess.run(args, text=True, capture_output=True, timeout=30)
             self.assertEqual(proc.returncode, 2)
@@ -97,7 +97,7 @@ class Inputs(unittest.TestCase):
             self.assertFalse((Path(tmp)/"report.json").exists())
 
     def test_wrong_ratio_and_missing_clock(self):
-        meta = json.loads(subprocess.check_output([COMPILER, LEVEL, "--timing", HERE/"generated.xdlt",
+        meta = json.loads(subprocess.check_output([COMPILER, LEVEL, "--timing", HERE/"generated.xumt",
                                                    "--emit", "netmap"]))
         spec = tomllib.loads((HERE/"generated.toml").read_text())
         self.assertEqual(model.clocks(meta, spec)["clk_dst"]["period"], "20")
@@ -109,18 +109,18 @@ class Inputs(unittest.TestCase):
             model.clocks(meta, spec)
 
     def test_exact_waiver(self):
-        command = [COMPILER, EVENT, "--timing", P0/"inputs.xdlt"]
+        command = [COMPILER, EVENT, "--timing", P0/"inputs.xumt"]
         meta, graph = (json.loads(subprocess.check_output([*command, "--emit", fmt])) for fmt in ("netmap", "ir"))
         spec = tomllib.loads((HERE/"asynchronous.toml").read_text())
         clocks = model.clocks(meta, spec)
         bad = (dict(waive=["*"]), dict(reason=" "), dict(waive=spec["waive"]*2),
-               dict(waive=["EventBridge.xdl$link$req_sync$meta -> EventBridge.link$req_sync"]))
+               dict(waive=["EventBridge.xum$link$req_sync$meta -> EventBridge.link$req_sync"]))
         for change in bad:
             with self.assertRaisesRegex(ValueError, "E_WAIVER"):
                 model.chains(meta, graph, clocks, spec | change)
 
 
-@unittest.skipUnless(LIBERTY, "set XDL_LIBERTY to run mapping, OpenSTA and Icarus")
+@unittest.skipUnless(LIBERTY, "set XUMI_LIBERTY to run mapping, OpenSTA and Icarus")
 class Hardware(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -195,7 +195,7 @@ class Hardware(unittest.TestCase):
         for chain in report["chains"]:
             self.assertEqual(chain["instance"], "Pair.crossing")
             self.assertEqual(set(chain["clocks"]), {"ws", "rd"})
-            self.assertEqual(Path(chain["file"]).name, "event.xdl")
+            self.assertEqual(Path(chain["file"]).name, "event.xum")
         self.assertEqual(logical(report), logical(self.reports["generated"]))
         row = invoke(imported()[:-2], "--out", self.work/"no-library", status=2)
         self.assertIn("local.links", row["error"])
@@ -240,7 +240,7 @@ class Hardware(unittest.TestCase):
     def test_physical_guardrails(self):
         path = self.work/"divide"
         report = self.reports["divide"]
-        board = load(path/"board.json")["modules"]["XdlClockBoard"]
+        board = load(path/"board.json")["modules"]["XumiClockBoard"]
         module = load(path/"cells.json")["modules"]["LevelBridge"]
         board["cells"]["divider"]["connections"]["D"] = board["cells"]["divider"]["connections"]["Q"]
         with self.assertRaisesRegex(ValueError, "E_BOARD"):

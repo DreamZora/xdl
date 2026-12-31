@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 from ....stage78lang import word, require
 from ....stage80validseal import judge
-from .. import HERE, LIB, ROOT, compile_xdl
+from .. import HERE, LIB, ROOT, compile_xumi
 from ..select import NEW, outputs, options
 
 SEAL = "bc7f2eec"
@@ -29,14 +29,16 @@ def verify_files(key, lib, compiler, jit):
     for line in seal.decode().splitlines():
         expected, name = line.split()
         require(sha256((judge.HERE / name).read_bytes()).hexdigest() == expected, name)
-    manifest = lib / key / "coding.xdl"
-    files = {"coding.xdl": manifest.read_bytes()}
-    for path in (lib / key).glob("*.xdl"):
+    manifest = lib / key / "coding.xum"
+    files = {"coding.xum": manifest.read_bytes()}
+    for path in (lib / key).glob("*.xum"):
         if ('from "' + path.name + '"') in manifest.read_text():
             files[path.name] = path.read_bytes()
     for name, data in files.items():
         if key == "trial" or name[:-4] in ("mux", "one_hot_decode", "index_valid"):
-            require(data == git("show", FREEZE + ":" + str((LIB / "trial" / name).relative_to(ROOT))), name)
+            original = (LIB / "trial" / name).relative_to(ROOT).with_suffix(".xdl")
+            frozen = git("show", f"{FREEZE}:{original}")
+            require(data == frozen.replace(b'.xdl"', b'.xum"'), name)
     return {name: sha256(data).hexdigest() for name, data in
             dict(files, compiler=compiler.read_bytes(), jit=jit.read_bytes()).items()}
 
@@ -47,25 +49,26 @@ def check_legacy(work, compiler, variant, text, lib, key):
     files.mkdir()
     name = "XMux" if variant == "select" else "XOneHotDecode"
     old = text.replace(f"import {key}.coding", "import std.coding as C").replace("coding." + NEW[name], "C." + name)
-    path = files / "Task.xdl"
+    path = files / "Task.xum"
     path.write_text(old)
     entries = ["library coding {"]
     for source, export, kind in [(NEW[name], name, "export"), ("index_valid", "index_valid", "private")]:
-        code = (lib / key / (source + ".xdl")).read_text()
+        code = (lib / key / (source + ".xum")).read_text()
         (files / (export + ".xdl")).write_text(code.replace("module " + source, "module " + export))
         entries.append(f'    {kind} {export} from "{export}.xdl"')
+    # The sealed structural judge fixes these legacy filenames.
     catalog = files / "coding.xdl"
     catalog.write_text("\n".join([*entries, "}", ""]))
     judge.verify_structure([compiler, path, "--library", f"std.coding={catalog}"], old, variant, catalog)
 
 
 def inspect(work, cmd, variant, key, lib, text):
-    ir = json.loads(compile_xdl(work, *cmd, "--emit", "ir"))
+    ir = json.loads(compile_xumi(work, *cmd, "--emit", "ir"))
     defs = ir.get("definitions", {"Task": ir})
     top = defs["Task"]
     for unit in defs.values():
         require(not unit.get("domains") and not unit.get("latch"), unit["module"])
-    signature = json.loads(compile_xdl(work, *cmd, "--emit", "signature"))
+    signature = json.loads(compile_xumi(work, *cmd, "--emit", "signature"))
     for group, pins in [("inputs", judge.INPUTS), ("outputs", judge.OUTPUTS)]:
         require({k: p["width"] for k, p in signature[group].items()} == pins, group)
     if variant == "explicit":
@@ -78,7 +81,7 @@ def inspect(work, cmd, variant, key, lib, text):
         require(child["parameters"] == (dict(N=6, W=6) if pick else dict(N=5)), child["parameters"])
         helper = defs[child["instances"]["check"]["definition"]]
         for name, unit in [(expected, child), ("index_valid", helper)]:
-            require(Path(unit["source"]) == lib / key / (name + ".xdl"), unit["source"])
+            require(Path(unit["source"]) == lib / key / (name + ".xum"), unit["source"])
 
         def ref(i):
             node = top["nodes"][i]
@@ -141,7 +144,7 @@ def run(compiler, jit, key, lib):
     for variant in ("explicit", "select", "decode"):
         with TemporaryDirectory() as tmp:
             work = Path(tmp)
-            cmd = [compiler, work / "Task.xdl"]
+            cmd = [compiler, work / "Task.xum"]
             if variant != "explicit":
                 cmd.extend(["--library-root", lib])
             report[variant] = check(work, cmd, jit, variant, key, lib, rows, answers)

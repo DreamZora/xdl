@@ -1,4 +1,4 @@
-"""Replay the hierarchical interrupt fabric as XDL, RTL and synthesized netlists."""
+"""Replay the hierarchical interrupt fabric as Xumi, RTL and synthesized netlists."""
 import argparse
 import json
 from pathlib import Path
@@ -30,7 +30,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", type=Path, required=True)
     parser.add_argument("--orc", type=Path)
-    parser.add_argument("--quick", action="store_true", help="nine XDL samples at 32 banks")
+    parser.add_argument("--quick", action="store_true", help="nine Xumi samples at 32 banks")
     parser.add_argument("--banks", type=int, choices=range(1, 33), help="only this configuration")
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()

@@ -20,8 +20,8 @@ def audit(exe, library):
         directory = HERE / version
         seconds = int((directory / "end").read_text()) - int((directory / "start").read_text())
         require(0 < seconds <= 600, version)
-        source = (directory / "first.xdl").read_text()
-        require(source == (directory / "final.xdl").read_text(), "unexpected repair")
+        source = (directory / "first.xum").read_text()
+        require(source == (directory / "final.xum").read_text(), "unexpected repair")
         for draft in ("first", "final"):
             require((directory / f"{draft}.log").read_text() == "", (version, draft))
         attempts = result["attempts"]
@@ -35,15 +35,15 @@ def audit(exe, library):
         case = Case(version, "conveyor", source, inputs, outputs, {}, events(trace, outputs), {})
         with TemporaryDirectory() as tmp:
             work = Path(tmp)
-            (work / "conveyor.xdl").write_text(source)
-            cmd = [exe, "conveyor.xdl", "--library-root", library]
+            (work / "conveyor.xum").write_text(source)
+            cmd = [exe, "conveyor.xum", "--library-root", library]
             result[version] = dict(seconds=seconds, costs=hardware(work, cmd, case))
     return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     parser.add_argument("--library-root", type=Path, default=LIBRARY)
     args = parser.parse_args()
     print(json.dumps(audit(args.compiler.resolve(), args.library_root.resolve()),

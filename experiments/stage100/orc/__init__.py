@@ -6,9 +6,9 @@ from ...stage7d import engine_errors as edges
 from ...stage72 import require
 from ...stage74 import encoded
 from ...stage94 import spec
-from ...stage94.xdl.native import design
+from ...stage94.xumi.native import design
 
-HERE = Path(__file__).resolve().parents[2] / "stage94" / "xdl"
+HERE = Path(__file__).resolve().parents[2] / "stage94" / "xumi"
 CASES = {
     "mac1": dict(W=9, S=4, L=2),
     "fifo2": dict(W=17, D=3, POLICY=2),
@@ -55,7 +55,7 @@ def error(name, row, src):
 def prepare(root, name):
     stem, params = design(name)
     require(params == CASES[name], "stage 94 parameter drift")
-    src = HERE / f"{stem}.xdl"
+    src = HERE / f"{stem}.xum"
     (root / src.name).write_bytes(src.read_bytes())
     vectors = bytearray()
     views = []
@@ -96,8 +96,8 @@ def cdc():
         rows.append(dict(inputs=pins | dict(clk_src=0, clk_dst=0), expect=before))
         rows.append(dict(inputs=pins, expect=after))
     require(len(rows) == 3072, "changed CDC clocks")
-    return ("cdc94", {"cdc.xdl": (HERE / "cdc.xdl").read_text()}, rows, "events",
-            "events", edges.EVENTS, edges.span("cdc.xdl", 1, 8, "Trial"), "Trial", {}, {})
+    return ("cdc94", {"cdc.xum": (HERE / "cdc.xum").read_text()}, rows, "events",
+            "events", edges.EVENTS, edges.span("cdc.xum", 1, 8, "Trial"), "Trial", {}, {})
 
 
 def memory():
@@ -126,9 +126,9 @@ def memory():
         require(0 <= used <= depth, "RAM queue count")
         rows.append(row | dict(expect=visible(after)))
     require(used == 0 and replacements, "missing full replacement or drain")
-    return ("memory", {"fifo.xdl": Path("examples/storage/fifo.xdl").read_text()}, rows,
+    return ("memory", {"fifo.xum": Path("examples/storage/fifo.xum").read_text()}, rows,
             "sim", "sim", "LLVM ORC does not support memory cells. Use the interpreter",
-            edges.span("fifo.xdl", 11, 13, "cells"), "Fifo", params, params)
+            edges.span("fifo.xum", 11, 13, "cells"), "Fifo", params, params)
 
 
 def controls(plain, jit):

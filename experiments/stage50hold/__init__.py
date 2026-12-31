@@ -30,7 +30,7 @@ def case(a, b):
 
 
 def inject(design, mode, fault):
-    src = (HERE / mode / "Ledger.xdl").read_text()
+    src = (HERE / mode / "Ledger.xum").read_text()
     if not fault:
         return src, None
     a, b = design.params.values()

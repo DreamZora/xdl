@@ -4,11 +4,11 @@
 
 ## 同一个调用怎样写
 
-[现有 Clip](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/imports/samples/detail/Clip.xdl) 用 Trial 的补码饱和组件。让工程把 `common.math` 绑定到 `stdlib/trial.xdl`。库声明仍为 `Trial`。下表前三个候选借用语法思路，由小型适配器读回候选文本、解析绑定，再生成第 19 阶段的文件导入。只有文件写法和最后一行直接由 XDL 编译器解析。
+[现有 Clip](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/imports/samples/detail/Clip.xdl) 用 Trial 的补码饱和组件。让工程把 `common.math` 绑定到 `stdlib/trial.xum`。库声明仍为 `Trial`。下表前三个候选借用语法思路，由小型适配器读回候选文本、解析绑定，再生成第 19 阶段的文件导入。只有文件写法和最后一行直接由 Xumi 编译器解析。
 
 | 方案 | 文件头 | 调用目标 |
 | --- | --- | --- |
-| 原文件路径 | `import Trial from "../../../../stdlib/trial.xdl"` | `Trial.XNarrow` |
+| 原文件路径 | `import Trial from "../../../../stdlib/trial.xum"` | `Trial.XNarrow` |
 | [Rust 风格路径](../experiments/stage20a/rust.py) | `use common::math as Trial` | `Trial.XNarrow` |
 | [Zig 风格命名绑定](../experiments/stage20a/zig.py) | `const Trial = @import("common.math")` | `Trial.XNarrow` |
 | [Veryl 风格工程空间](../experiments/stage20a/direct.py) | 无 | `common::math::XNarrow` |
@@ -18,7 +18,7 @@
 
 ## 编辑和阅读成本
 
-[预先登记的判据](../experiments/stage20a/README.md)优先考虑来源可追踪、硬件不变和移动后少改调用代码。选取[第 19 阶段五个工程](stage-19.md#把已有工程改为只传顶层文件)，另加两库各有一个 Channel 的 [AudioMeter](../examples/imports/AudioMeter.xdl)。按原文件中被替换或删除的整行计编辑量。改键实验统一替换键的前段，保留末段，重新编译并对照结果。
+[预先登记的判据](../experiments/stage20a/README.md)优先考虑来源可追踪、硬件不变和移动后少改调用代码。选取[第 19 阶段五个工程](stage-19.md#把已有工程改为只传顶层文件)，另加两库各有一个 Channel 的 [AudioMeter](../examples/imports/AudioMeter.xum)。按原文件中被替换或删除的整行计编辑量。改键实验统一替换键的前段，保留末段，重新编译并对照结果。
 
 | 方案 | 五工程字节 | AudioMeter 字节 | 六工程总计 | 另需映射字节 | 迁移改动行 | 改键再动源码行 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -38,11 +38,11 @@
 
 | 改动 | 旧文件路径 | 原生逻辑导入 |
 | --- | --- | --- |
-| 移动私有 Clip，成员清单未更新 | `samples.xdl:3:23` 报 `E_IO` | 同位置拒绝 |
-| 只修成员清单 | 新目录下 `Clip.xdl:1:19` 仍报 `E_IO`，还要修一行相对路径 | 通过，Clip 内容未改 |
-| 取走 Trial 文件或移除键 | `alerts/Channel.xdl:1:19` 报 `E_IO` | 同文件第 1 行第 8 列报 `E_IMPORT`，磁盘文件仍在 |
-| 两个局部名都写 Samples | `AudioMeter.xdl:2:8` 报 `E_IMPORT` | 别名位置第 2 行第 24 列报 `E_IMPORT` |
-| 顶层跨库访问私有 Clip | `AudioMeter.xdl:11:22` 报 `E_VISIBILITY` | 同位置拒绝 |
+| 移动私有 Clip，成员清单未更新 | `samples.xum:3:23` 报 `E_IO` | 同位置拒绝 |
+| 只修成员清单 | 新目录下 `Clip.xum:1:19` 仍报 `E_IO`，还要修一行相对路径 | 通过，Clip 内容未改 |
+| 取走 Trial 文件或移除键 | `alerts/Channel.xum:1:19` 报 `E_IO` | 同文件第 1 行第 8 列报 `E_IMPORT`，磁盘文件仍在 |
+| 两个局部名都写 Samples | `AudioMeter.xum:2:8` 报 `E_IMPORT` | 别名位置第 2 行第 24 列报 `E_IMPORT` |
+| 顶层跨库访问私有 Clip | `AudioMeter.xum:11:22` 报 `E_VISIBILITY` | 同位置拒绝 |
 
 按 [F26](language-feedback.md#f26-逻辑导入与库身份) 将 Clip 上移一级，再从初始布局独立试验下移一级。三个适配原型也只改清单。它们的缺键及局部重名由适配器检出，越权和清单失效由旧编译器在转换后的源码上检出，无法据此评价原型的原始源码定位。
 

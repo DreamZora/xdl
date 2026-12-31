@@ -57,7 +57,7 @@ def _module(lib, text):
     raw = lib.LLVMContextCreate()
     ctx = lib.LLVMOrcCreateNewThreadSafeContextFromLLVMContext(raw)
     try:
-        buf = lib.LLVMCreateMemoryBufferWithMemoryRangeCopy(text, len(text), b"xdl")
+        buf = lib.LLVMCreateMemoryBufferWithMemoryRangeCopy(text, len(text), b"xumi")
         module, msg = c.c_void_p(), c.c_void_p()
         # ParseIRInContext consumes the memory buffer, even on error.
         if lib.LLVMParseIRInContext(raw, buf, c.byref(module), c.byref(msg)):
@@ -89,7 +89,7 @@ class Kernel:
             module = _module(lib, text.encode("ascii"))
             _check(lib, lib.LLVMOrcLLJITAddLLVMIRModule(self.jit, dylib, module))
             addr = c.c_uint64()
-            _check(lib, lib.LLVMOrcLLJITLookup(self.jit, c.byref(addr), b"xdl_step"))
+            _check(lib, lib.LLVMOrcLLJITLookup(self.jit, c.byref(addr), b"xumi_step"))
             self._run = c.CFUNCTYPE(None, c.POINTER(c.c_uint64))(addr.value)
         except BaseException:
             self.close()

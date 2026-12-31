@@ -45,7 +45,7 @@ def verify(work, cmd, rows, notices, rejection=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     parser.add_argument("--root", type=Path, default=CANDIDATE)
     args = parser.parse_args()
     exe, root = args.compiler.resolve(), args.root.resolve()
@@ -53,7 +53,7 @@ def main():
     with TemporaryDirectory() as d:
         work = Path(d)
         for w, f, n in POINTS:
-            cmd = [exe, HERE / "Pair.xdl", "--library-root", root,
+            cmd = [exe, HERE / "Pair.xum", "--library-root", root,
                    "-P", f"W={w}", "-P", f"F={f}", "-P", f"N={n}"]
             rows = vectors(w, f, n)
             rejection = ("XRoundEven.xdl:4:8: E_TARGET: LLVM ORC supports values up to 128 bits, "

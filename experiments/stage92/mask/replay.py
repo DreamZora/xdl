@@ -115,12 +115,12 @@ def component(work, exe, root, w):
     flags = ["--library-root", root, "-P", f"W={w}"]
     rows = [(ins, expected(*ins)) for ins in words(w)]
     notice = w not in (8, 32)
-    events(work, [exe, HERE/"Unknown.xdl", *flags], rows, w, notice)
+    events(work, [exe, HERE/"Unknown.xum", *flags], rows, w, notice)
     inputs = dict(prior=w, replacement=w, mask=w)
     outputs = dict(merged=w, changed=1)
     (work / "bench.v").write_text(bench(inputs, outputs, "Unit", len(rows)))
     (work / "rows.txt").write_text("".join("".join(ins)+"\n" for ins, _ in rows))
-    mapping = json.loads(run(work, exe, HERE/"Unit.xdl", *flags, "--emit", "map", notice=notice))
+    mapping = json.loads(run(work, exe, HERE/"Unit.xum", *flags, "--emit", "map", notice=notice))
     unit = mapping["definitions"]["Unit"]["instances"]["unit"]
     module = mapping["definitions"][unit["definition"]]
     src = root / "std/XMaskMerge.xdl"
@@ -136,12 +136,12 @@ def component(work, exe, root, w):
     sizes = {}
     lut_diff = {}
     for fmt in FORMATS:
-        costs[fmt], sources = gate_cost(work, [exe, HERE/"Unit.xdl", *flags], "Unit", fmt,
+        costs[fmt], sources = gate_cost(work, [exe, HERE/"Unit.xum", *flags], "Unit", fmt,
                                         inputs, outputs, notice, lut=True)
         prove_binary_lut(work, w)
         artifact = (work / ("dut." + fmt)).read_text()
         sizes[fmt] = len(artifact.replace(str(src), "std/XMaskMerge.xdl").replace(
-            str(HERE / "Unit.xdl"), "Unit.xdl").encode())
+            str(HERE / "Unit.xum"), "Unit.xum").encode())
         if fmt in ("v", "sv"):
             lines = (work / ("dut." + fmt)).read_text().splitlines()
             for pin in unit["pins"]:
@@ -169,17 +169,17 @@ def component(work, exe, root, w):
 
 
 def diagnostics(work, exe, root):
-    bad = (HERE / "Unit.xdl").read_text().replace("mask = mask", "mask = bit_at(mask, 0)")
-    (work / "Unit.xdl").write_text(bad)
+    bad = (HERE / "Unit.xum").read_text().replace("mask = mask", "mask = bit_at(mask, 0)")
+    (work / "Unit.xum").write_text(bad)
     flags = ["--library-root", root]
     result = {}
     for name, expected_code, source, options in (
-        ("zero", "E_PARAM", HERE / "Unit.xdl", [*flags, "-P", "W=0"]),
-        ("width", "E_TYPE", "Unit.xdl", flags),
-        ("unbound", "E_IMPORT", HERE / "Unit.xdl", []),
+        ("zero", "E_PARAM", HERE / "Unit.xum", [*flags, "-P", "W=0"]),
+        ("width", "E_TYPE", "Unit.xum", flags),
+        ("unbound", "E_IMPORT", HERE / "Unit.xum", []),
     ):
         err = call(work, exe, source, *options, "--emit", "v", fails=True)
-        match = re.search(r"Unit.xdl:(\d+):(\d+): (E_\w+):", err)
+        match = re.search(r"Unit.xum:(\d+):(\d+): (E_\w+):", err)
         require(match and match[3] == expected_code, err)
         result[name] = [expected_code, int(match[1]), int(match[2])]
     return result

@@ -21,7 +21,7 @@ python3 -m unittest discover -s experiments/window -t .
 
 ## 复测实现与四种输出
 
-归档的 `Window.xdl` 使用两个深度 W 的独立 1R1W RAM。接收一个像素时，从当前列组合读出前一行和前两行的旧像素，同时把前一行移入较老的缓存，把新像素写入较新的缓存。每行另保留最近两个像素。新帧的前两行屏蔽未写位置，前两列覆盖行尾历史，输出不依赖上电值。暂停时行存储、列号、行号和窗口保持。无停顿下每拍可接收一个像素，默认 63 个输入产生 35 个窗口。
+归档的 `Window.xum` 使用两个深度 W 的独立 1R1W RAM。接收一个像素时，从当前列组合读出前一行和前两行的旧像素，同时把前一行移入较老的缓存，把新像素写入较新的缓存。每行另保留最近两个像素。新帧的前两行屏蔽未写位置，前两列覆盖行尾历史，输出不依赖上电值。暂停时行存储、列号、行号和窗口保持。无停顿下每拍可接收一个像素，默认 63 个输入产生 35 个窗口。
 
 从仓库根执行。硬件回放需要 Icarus、vvp 和 Yosys。短测只跑默认与最小帧，完整回放还加三个配置及四个源码故障。旧版 `--orc` 判据是拒绝含 RAM 的工程，仅重建原归档时使用。当前 ORC 支持 RAM，直接用下方的 `--engine orc` 命令检查新窗口。
 
@@ -30,7 +30,7 @@ cargo build --release --locked
 python3 -m experiments.window --quick
 python3 -m experiments.window --json target/window.json
 cargo build --release --locked --features llvm-orc --target-dir target/8b-orc
-target/8b-orc/release/xdl examples/window/Window.xdl -P W=4 -P H=3 \
+target/8b-orc/release/xumi examples/window/Window.xum -P W=4 -P H=3 \
   --engine orc --sim examples/window/raster.jsonl
 ```
 
@@ -38,7 +38,7 @@ target/8b-orc/release/xdl examples/window/Window.xdl -P W=4 -P H=3 \
 
 ## 通过范围
 
-[功能归档](results.json)保留源文件、编译器、输入与预期、仿真响应和各目标产物的 SHA-256，以及 Yosys 0.52 和 Icarus 12.0 下的资源分类。摘要对应临时目录中的 `Window.xdl`。其他目录名会改变源码注释和摘要。8 项离线测试重建参考，查停顿、故障、端口、行存储独立性及两份归档的产物一致性。各路径独立回放 2,287 拍，输入共 1,235 次接受，交付 517 个窗口，25 个帧尾，10 个未交付窗口被复位取消。输出数含复位前已交付的部分帧。四个故障的 36 次重放都命中预定的首差，另计于正常样本之外。
+[功能归档](results.json)保留源文件、编译器、输入与预期、仿真响应和各目标产物的 SHA-256，以及 Yosys 0.52 和 Icarus 12.0 下的资源分类。摘要对应临时目录中的 `Window.xum`。其他目录名会改变源码注释和摘要。8 项离线测试重建参考，查停顿、故障、端口、行存储独立性及两份归档的产物一致性。各路径独立回放 2,287 拍，输入共 1,235 次接受，交付 517 个窗口，25 个帧尾，10 个未交付窗口被复位取消。输出数含复位前已交付的部分帧。四个故障的 36 次重放都命中预定的首差，另计于正常样本之外。
 
 | 高×宽×像素位数 | 拍数 | 接收 / 交付 | 输入受阻拍 | 帧尾受阻拍 | 两行存储位 | 综合后触发器，SV / V / 字级 / 门级 |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |

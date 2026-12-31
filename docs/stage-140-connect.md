@@ -1,8 +1,8 @@
 # 把 connect 写在端点所属的时钟域
 
-多时钟实例只需声明一次。接线按端口实际使用的时钟域组织。[批量传输](../examples/std/transport.xdl)的 `path` 在发送域声明，输入在发送域连接，输出在接收域连接：
+多时钟实例只需声明一次。接线按端口实际使用的时钟域组织。[批量传输](../examples/std/transport.xum)的 `path` 在发送域声明，输入在发送域连接，输出在接收域连接：
 
-```xdl
+```xumi
 sync tx {
     inst make = stream.gather[T = Item, N = N](clk = clk_src, rst = rst)
     inst path = stream.crossing[T = Batch, D = D](
@@ -32,8 +32,8 @@ sync rx {
 ```sh
 cargo test --locked --test interface_connect --test interface_payloads \
   --test multiclock_hierarchy --test async_hierarchy
-cargo build --locked --release --bin xdl
-target/release/xdl examples/std/transport.xdl --library-root stdlib \
+cargo build --locked --release --bin xumi
+target/release/xumi examples/std/transport.xum --library-root stdlib \
   --events examples/std/transport.jsonl
 ```
 

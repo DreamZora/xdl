@@ -4,7 +4,7 @@
 
 ## 先按工程行为核对
 
-[BufferedMeter](../examples/stage64/BufferedMeter.xdl) 由两侧计数、[三项等待队列](../examples/stage64/EventQueue.xdl)和[单项在途握手](../examples/stage61/Toggle.xdl)构成。队列存的是无载荷事件，用两位表示占用量。两根同步复位同时断言，等两边都看见有效沿，再允许分别释放。跨域传递时，采样和交付以各自时钟的沿前状态决定。
+[BufferedMeter](../examples/stage64/BufferedMeter.xum) 由两侧计数、[三项等待队列](../examples/stage64/EventQueue.xum)和[单项在途握手](../examples/stage61/Toggle.xum)构成。队列存的是无载荷事件，用两位表示占用量。两根同步复位同时断言，等两边都看见有效沿，再允许分别释放。跨域传递时，采样和交付以各自时钟的沿前状态决定。
 
 | 验收 | 观测 | 能说明的范围 |
 | --- | --- | --- |
@@ -14,18 +14,18 @@
 | [64d 联合复位](stage-64guard.md) | 四组单边清零均在请求时拒绝，两组联合清零通过 | 交付奇数项后单独清任一侧，事件 34 违反约定，事件 41 出现额外待交付项，事件 44 虚假交付。偶数相位会掩盖问题 |
 | [64e 存储变体](stage-64ram.md) | 接收域记录本地样本。解释器 21,248 项，硬 RAM 与寄存器展开各查 21,243 项 | 复位后读遍 256 个地址。iCE40 直接 RTLIL 映射为 1 个硬块，位级路径用 4,096 个存储触发器。前五项等待两域完成首次复位，未计入物理回放 |
 
-[复位预算复测](stage-63.md#交付复核)另把两根预算迁入[同一份约束](../examples/stage63/buffered.xdlt)。两域各有 8、6 位受控寄存器。只收紧发送侧预算，三角各 8 项建立检查转为违例。该组与上表中的发送复位反例使用同一设计，不重复计数。
+[复位预算复测](stage-63.md#交付复核)另把两根预算迁入[同一份约束](../examples/stage63/buffered.xumt)。两域各有 8、6 位受控寄存器。只收紧发送侧预算，三角各 8 项建立检查转为违例。该组与上表中的发送复位反例使用同一设计，不重复计数。
 
-[存储变体](../experiments/stage64ram/BufferedMeter.xdl)的采样总线在接收域本地，没有把多位数据直接跨域。两种实际映射只计数字行为，未执行布线或容量验收。SG13G2 任务没有对应的存储时序弧，明确报 `E_UNMODELED`。上表 77 对端点只适用于无 RAM 工程。
+[存储变体](../experiments/stage64ram/BufferedMeter.xum)的采样总线在接收域本地，没有把多位数据直接跨域。两种实际映射只计数字行为，未执行布线或容量验收。SG13G2 任务没有对应的存储时序弧，明确报 `E_UNMODELED`。上表 77 对端点只适用于无 RAM 工程。
 
 ## 从仓库根复测
 
-按[时序包](stage-57.md)准备三个 Liberty 角和 OpenSTA，按[硬 RAM](stage-60ram.md)准备 iCE40 模型、Yosys 和 Icarus。设置 `XDL_LIBERTY` 和 `XDL_ICE_ROOT` 后，仅在可信工程、包和工具环境下运行。
+按[时序包](stage-57.md)准备三个 Liberty 角和 OpenSTA，按[硬 RAM](stage-60ram.md)准备 iCE40 模型、Yosys 和 Icarus。设置 `XUMI_LIBERTY` 和 `XUMI_ICE_ROOT` 后，仅在可信工程、包和工具环境下运行。
 
 ```sh
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 cargo test --locked --test reset_budget --test io_budget --test timing_hierarchy
-sh experiments/stage63/recheck.sh target/release/xdl
+sh experiments/stage63/recheck.sh target/release/xumi
 ```
 
 [脚本](../experiments/stage63/recheck.sh)输出新的交付目录。它会复核 63 的默认写法及首稿、64 的所有子项。历史编译器对照和新进程计时按 [63](stage-63.md) 另跑。单独检查一次交付时，把打印的目录赋给 `work`。

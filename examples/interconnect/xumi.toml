@@ -1,0 +1,7 @@
+version = 1
+top = "Bank"
+source = "Bank.xum"
+libs = ["../axi_lite/AxiDevice.xum"]
+
+[tests]
+read_clear = "bank.jsonl"

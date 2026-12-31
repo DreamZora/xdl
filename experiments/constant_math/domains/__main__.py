@@ -17,7 +17,7 @@ from . import bank, uart
 def command(work, exe, top, files, params):
     for path, text in files.items():
         (work / path).write_text(text)
-    entry = top + ".xdl"
+    entry = top + ".xum"
     args = [exe, entry]
     for path in files:
         if path != entry:
@@ -141,8 +141,8 @@ def diagnostics(work, exe):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("baseline", type=Path, help="pre-migration xdl")
-    p.add_argument("compiler", type=Path, help="candidate xdl")
+    p.add_argument("baseline", type=Path, help="pre-migration xumi")
+    p.add_argument("compiler", type=Path, help="candidate xumi")
     args = p.parse_args()
     old, exe = args.baseline.resolve(strict=True), args.compiler.resolve(strict=True)
     with TemporaryDirectory() as tmp:

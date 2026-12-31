@@ -3,9 +3,9 @@ name = "local.stages"
 version = "1.0.0"
 
 [files]
-index = "Logic.xdl"
-tagged = "TagPipe.xdl"
-falling = "Delay3.xdl"
+index = "Logic.xum"
+tagged = "TagPipe.xum"
+falling = "Delay3.xum"
 up = "LabTagged.v"
 down = "LabFalling.v"
 

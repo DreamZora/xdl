@@ -15,7 +15,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
-use xdl::project::Build;
+use xumi::project::Build;
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -76,7 +76,7 @@ impl Plan {
         let base = crate::containing_dir(Path::new(file));
         let text = read_source(file).map_err(invalid)?;
         let spec: Spec = serde_json::from_value(
-            xdl::strict_json(&text).map_err(|e| invalid(format!("{file}: {e}")))?,
+            xumi::strict_json(&text).map_err(|e| invalid(format!("{file}: {e}")))?,
         )
         .map_err(|e| invalid(format!("{file}: {e}")))?;
         if spec.tests.is_empty() {
@@ -130,7 +130,7 @@ impl Plan {
             identity["wiring"] = json!(digest(&text));
             Some((
                 path.display().to_string(),
-                xdl::strict_json(&text).map_err(invalid)?,
+                xumi::strict_json(&text).map_err(invalid)?,
             ))
         } else {
             None

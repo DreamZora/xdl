@@ -12,8 +12,8 @@ use std::collections::BTreeSet;
 use std::process::ExitCode;
 
 const HELP: &str = "\
-Usage: xdl contracts SOURCE (--sim FILE | --events FILE) [DESIGN] [CHECKS] [--capture FILE]
-       xdl contracts SOURCE --replay FILE [DESIGN] [--sim FILE | --events FILE]
+Usage: xumi contracts SOURCE (--sim FILE | --events FILE) [DESIGN] [CHECKS] [--capture FILE]
+       xumi contracts SOURCE --replay FILE [DESIGN] [--sim FILE | --events FILE]
 DESIGN: [-P NAME=VALUE] [--lib FILE] [--library KEY=FILE] [--library-root DIR]
         [--engine interpreter|orc]
 CHECKS: --field OUTPUT ... [--valid VALID_OUT] [--ready READY_OUT] [--reset-valid 0|1]

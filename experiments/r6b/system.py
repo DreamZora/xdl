@@ -192,10 +192,10 @@ def main():
     cli.add_argument("bus", choices=board.BUSES)
     cli.add_argument("profile", choices=("poll", "irq"))
     cli.add_argument("directory", type=Path)
-    cli.add_argument("--compiler", type=Path, help="path to the XDL binary, default xdl from PATH")
+    cli.add_argument("--compiler", type=Path, help="path to the Xumi binary, default xumi from PATH")
     cli.add_argument("--rebuild", action="store_true", help="rebuild and verify the firmware")
     args = cli.parse_args()
-    compiler = str(args.compiler.resolve(strict=True)) if args.compiler else "xdl"
+    compiler = str(args.compiler.resolve(strict=True)) if args.compiler else "xumi"
     args.directory.mkdir(exist_ok=True, parents=True)
     if any(args.directory.iterdir()):
         cli.error("expected an empty output directory")

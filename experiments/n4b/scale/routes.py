@@ -37,7 +37,7 @@ def one(w, compiler, n):
     report = {}
     for swap in (False, True):
         if swap:
-            (w/"Fabric.xdl").write_text(group(TOP, layout(n), swap=True))
+            (w/"Fabric.xum").write_text(group(TOP, layout(n), swap=True))
         sv, source = run(w, [compiler, *args, "--emit", "sv"])
         (w/"check.sv").write_text(bench(sv.decode(), n))
         _, compile_cost = run(w, ["iverilog", "-g2012", "-s", "tb", "-o", "tb", "check.sv"])
@@ -51,7 +51,7 @@ def one(w, compiler, n):
 
 def main():
     cli = argparse.ArgumentParser()
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--json", type=Path, required=True)
     cli.add_argument("--quick", action="store_true")
     args = cli.parse_args()

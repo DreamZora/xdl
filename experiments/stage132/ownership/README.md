@@ -7,10 +7,10 @@
 
 这是 `read_disjoint` 候选 `e4d88b48` **冻结后追加**的独立迁移题，不能补作第三轮
 预登记。未参与设计的会话在 `fa81f576` 先固定[任务](task.md)、[显式 SV](scan_lut.sv)、
-[逐事件判据](oracle.py)和三种故障，再查看 [dual_capture](../dual_capture.xdl)
-并迁移到 [XDL](scan_lut.xdl)。实测编译器为 `71af9ffb` 的调试构建。
+[逐事件判据](oracle.py)和三种故障，再查看 [dual_capture](../dual_capture.xum)
+并迁移到 [Xumi](scan_lut.xum)。实测编译器为 `71af9ffb` 的调试构建。
 旧版 `d45a5c3b` 不认 `read_disjoint`（17:22 `E_RAM`），换成 `read_old`
-仍在声明处报缺读口（13:13）。显式 SV 是外部硬件对照，不是旧 XDL 中可用的等价实现。
+仍在声明处报缺读口（13:13）。显式 SV 是外部硬件对照，不是旧 Xumi 中可用的等价实现。
 
 ## 复测
 
@@ -20,8 +20,8 @@ Icarus Verilog 12.0、Yosys 0.52；需在 PATH 提供 `iverilog`、`vvp` 和 `yo
 
 ```sh
 cargo build --locked
-target/debug/xdl experiments/stage132/ownership/edited/scan_lut.xdl --emit sv
-python3 -m experiments.stage132.ownership target/debug/xdl
+target/debug/xumi experiments/stage132/ownership/edited/scan_lut.xum --emit sv
+python3 -m experiments.stage132.ownership target/debug/xumi
 ```
 
 参考模型分别保存两个长度为 8 的列表，按扫描方向取序，不拼接物理地址。
@@ -55,15 +55,15 @@ SV、Verilog-2001、字级 RTLIL、门级 RTLIL 和手写 SV。逐个检查综�
 
 | 首稿 | 开始 / 首稿 / 交付（2026-12-29 UTC） | 编译等待 | 增 / 删行 |
 | --- | --- | ---: | ---: |
-| [XDL](edited/scan_lut.xdl) | 17:02:27 / 17:02:39.438 / 17:02:58.163 | 导出 SV 3 ms | 8 / 5 |
+| [Xumi](edited/scan_lut.xum) | 17:02:27 / 17:02:39.438 / 17:02:58.163 | 导出 SV 3 ms | 8 / 5 |
 | [手写 SV](edited/scan_lut.sv) | 17:02:34.394 / 17:02:45.578 / 17:03:05.638 | Icarus 9 ms | 8 / 7 |
 
-XDL 会话还查了语法和命令帮助；SV 会话仅读题和起点。使用默认模型设置，模型修订和
+Xumi 会话还查了语法和命令帮助；SV 会话仅读题和起点。使用默认模型设置，模型修订和
 token 未测。编译等待的终点不同，仅记录作答过程；一对样本不作效率推断。
 
 Yosys `synth -flatten -noabc` 后按「触发器 / 组合单元 / 最长组合级数」计。
 原表四种输出与手写 SV 均为 **136 / 166 / 4**。修改后四种输出均为
 **272 / 291 / 5**，手写 SV 为 **272 / 294 / 6**；表占 256 位，读寄存器 16 位。
-将手写 SV 的条件减法单独换为与 XDL 相同的按位异或，再跑同一输入，得到
+将手写 SV 的条件减法单独换为与 Xumi 相同的按位异或，再跑同一输入，得到
 **272 / 291 / 5**。差异来自地址表达式，不能归为存储语义的收益。
 这是通用门级比较，未测器件块 RAM、物理时序或亚稳态。

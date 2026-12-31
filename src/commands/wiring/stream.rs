@@ -161,7 +161,7 @@ pub(super) fn plan(
             continue;
         }
         let evaluate = || {
-            let snapshot = snapshot(&format!("{top}.xdl"), Some(&source), design.clone())?;
+            let snapshot = snapshot(&format!("{top}.xum"), Some(&source), design.clone())?;
             let report = stream.evaluate(&snapshot)?;
             Ok::<_, String>((report, snapshot.notices))
         };

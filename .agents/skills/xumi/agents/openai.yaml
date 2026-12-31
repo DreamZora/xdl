@@ -1,0 +1,4 @@
+interface:
+  display_name: "Xumi 电路设计与验证"
+  short_description: "编写参数化 Xumi 电路，运行原生编译与仿真，追踪首差并检查硬件代价"
+  default_prompt: "用 $xumi 修改当前电路，按独立预期验证行为并说明生成硬件的变化。"

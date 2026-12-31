@@ -2,11 +2,11 @@
 from pathlib import Path
 import shutil
 
-from xdl_tools.project import ProjectError, build
+from xumi_tools.project import ProjectError, build
 from ..editor.test_server import COMPILER, LspClient, span
 
 PIPE = Path(__file__).resolve().parents[1] / "logical_project/workspace"
-PIN = '"basic.ops" = "../normal/ops.xdl"'
+PIN = '"basic.ops" = "../normal/ops.xum"'
 
 
 class Packages(LspClient):
@@ -19,22 +19,22 @@ class Packages(LspClient):
     def setUp(self):
         super().setUp()
         shutil.copytree(PIPE, self.root, dirs_exist_ok=True)
-        self.manifest = self.root / "xdl.toml"
-        self.lock = self.root / "xdl.lock"
+        self.manifest = self.root / "xumi.toml"
+        self.lock = self.root / "xumi.lock"
         self.lock.unlink()
-        self.top = self.root / "PipeAdd.xdl"
-        self.leaf = self.root / "lib/Leaf.xdl"
-        self.index = self.root / "srcroot/basic/ops.xdl"
-        self.add = self.index.with_name("Add.xdl")
+        self.top = self.root / "PipeAdd.xum"
+        self.leaf = self.root / "lib/Leaf.xum"
+        self.index = self.root / "srcroot/basic/ops.xum"
+        self.add = self.index.with_name("Add.xum")
         shutil.copytree(self.root / "normal", self.index.parent)
         for package in ("high", "low"):
             self.scope(package, "srcroot")
 
     def scope(self, package, *roots, pin=False):
-        relative = f"{package}/xdl.toml"
+        relative = f"{package}/xumi.toml"
         text = (PIPE / relative).read_text()
         self.assertIn(PIN, text)
-        binding = '"basic.ops" = "../srcroot/basic/ops.xdl"' if pin else ""
+        binding = '"basic.ops" = "../srcroot/basic/ops.xum"' if pin else ""
         dirs = ", ".join(f'"../{name}"' for name in roots)
         (self.root / relative).write_text(f"library_roots = [{dirs}]\n" + text.replace(PIN, binding))
 
@@ -84,7 +84,7 @@ class Packages(LspClient):
         for package in ("low", "high"):
             self.scope(package, "srcroot")
         via_roots = build(self.manifest, COMPILER, write_lock=True)
-        self.assertEqual(via_roots.report["libraries"]["basic.ops"], "srcroot/basic/ops.xdl")
+        self.assertEqual(via_roots.report["libraries"]["basic.ops"], "srcroot/basic/ops.xum")
         for kind in ("sv", "v"):
             self.assertEqual(pinned.artifacts[kind], via_roots.artifacts[kind])
         self.begin()
@@ -97,7 +97,7 @@ class Packages(LspClient):
         self.begin()
         issue, = self.refresh()[self.leaf.as_uri()]["diagnostics"]
         self.assertEqual((issue["code"], issue["range"]), ("E_IMPORT", span(0, 7, 16)))
-        self.assertIn("low/xdl.toml", issue["message"])
+        self.assertIn("low/xumi.toml", issue["message"])
         self.shutdown()
 
     def test_same_key_different_origins_even_with_identical_bytes(self):
@@ -116,18 +116,18 @@ class Packages(LspClient):
         # Remove every exact binding, including the root project's own library.
         shutil.copytree(self.root / "lib", self.root / "srcroot/common")
         for package in ("low", "high"):
-            path = self.root / package / "xdl.toml"
+            path = self.root / package / "xumi.toml"
             path.write_text(path.read_text().partition("[libraries]")[0])
         text = self.manifest.read_text()
         self.manifest.write_text('library_roots = ["srcroot"]\n' +
                                  text.partition("[libraries]")[0] + "[dependencies]" +
                                  text.partition("[dependencies]")[2])
-        self.leaf = self.root / "srcroot/common/Leaf.xdl"
+        self.leaf = self.root / "srcroot/common/Leaf.xum"
         result = build(self.manifest, COMPILER, write_lock=True)
         self.assertEqual(result.report["libraries"], {
-            "common.pack": "srcroot/common/pack.xdl",
-            "common.math": "srcroot/common/math.xdl",
-            "basic.ops": "srcroot/basic/ops.xdl",
+            "common.pack": "srcroot/common/pack.xum",
+            "common.math": "srcroot/common/math.xum",
+            "basic.ops": "srcroot/basic/ops.xum",
         })
         self.begin()
         self.clean()
@@ -137,12 +137,12 @@ class Packages(LspClient):
         self.shutdown()
 
     def test_explicit_pin_shadows_only_local_candidates(self):
-        shadow = self.root / "other/basic/ops.xdl"
+        shadow = self.root / "other/basic/ops.xum"
         shadow.parent.mkdir(parents=True)
         shadow.write_text("broken")
         self.scope("low", "other", "srcroot", pin=True)
         result = build(self.manifest, COMPILER, write_lock=True)
-        self.assertEqual(result.report["libraries"]["basic.ops"], "srcroot/basic/ops.xdl")
+        self.assertEqual(result.report["libraries"]["basic.ops"], "srcroot/basic/ops.xum")
         self.begin()
         self.clean()
         self.open(self.leaf.as_uri(), self.leaf.read_text())
@@ -152,10 +152,10 @@ class Packages(LspClient):
 
     def test_memory_only_candidate_conflicts_in_unpinned_scope(self):
         # high pins the same index that low resolves by directory. The pin must
-        # not hide low's ambiguity, even when both packages share Leaf.xdl.
+        # not hide low's ambiguity, even when both packages share Leaf.xum.
         self.scope("high", pin=True)
         self.scope("low", "srcroot", "other")
-        candidate = self.root / "other/basic/ops.xdl"
+        candidate = self.root / "other/basic/ops.xum"
         candidate.parent.mkdir(parents=True)
         candidate.write_text(self.index.read_text())
         self.build_rejected("E_LIBRARY")

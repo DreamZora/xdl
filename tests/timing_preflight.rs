@@ -1,7 +1,7 @@
 //! A path summary must never change the first failure of the ordinary walk.
 use std::collections::BTreeMap;
-use xdl::project::Project;
-use xdl::Error;
+use xumi::project::Project;
+use xumi::Error;
 
 type Files = BTreeMap<String, String>;
 const BOARD: (&str, &str) = ("board", "timing for Top { clock a=10ns }");

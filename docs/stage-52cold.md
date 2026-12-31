@@ -55,7 +55,7 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage52cold -t .
-python3 -m experiments.stage52cold --model "${XDL_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v" --out target/cold-pin
+python3 -m experiments.stage52cold --model "${XUMI_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v" --out target/cold-pin
 ```
 
 全量对照先按 [52R 重建命令](../experiments/stage52ram/README.md#从仓库根复现)生成可信的 `"$p/rebuild"`，复用相同环境。以下命令会先复现单脚行为，再执行两版全量仿真。

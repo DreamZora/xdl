@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.coverage import decode
+from xumi_tools.coverage import decode
 from ..stage64flow import DUT, export, reference
 from ..stage64flow.reset import stimulus
 from ..stage64map.reset import expected
@@ -37,7 +37,7 @@ class Matrix(unittest.TestCase):
     def test_missing_or_stale_evidence(self):
         stats = self.archive["normal"]
         for view in self.map["views"].values():
-            report = dict(view, format="xdl-replay-v1", top=DUT.top, outputs=DUT.outputs,
+            report = dict(view, format="xumi-replay-v1", top=DUT.top, outputs=DUT.outputs,
                           events=13052, warmup=0, first=None, mismatches=0, functional_replay="passed")
             self.assertEqual(bind(stats, report), view["inputs"])
             for key, value in (("checked", 13051), ("warmup", 1), ("binding", "unchecked"),

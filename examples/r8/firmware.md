@@ -1,6 +1,6 @@
 # R8 启动与串口验收
 
-在仓库根运行 `target/release/xdl project examples/r8/system.toml --events`。通过时，`done` 置位、`fault` 始终为零，串口逐位发完 `52 38 0a`（`R8\n`）。固件写入第三个字节后就能报告成功，不能在 `done` 处停止仿真。
+在仓库根运行 `target/release/xumi project examples/r8/system.toml --events`。通过时，`done` 置位、`fault` 始终为零，串口逐位发完 `52 38 0a`（`R8\n`）。固件写入第三个字节后就能报告成功，不能在 `done` 处停止仿真。
 
 ## 两份镜像
 

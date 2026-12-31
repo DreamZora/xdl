@@ -1,6 +1,6 @@
 # 8 位采集、16 位回放：两路时钟如何落到一块 RAM
 
-[采集缓冲](../dual_capture.xdl)把相邻两个字节并成一行。写端地址最低位选择半字，逐位掩码只开放选中半字；读端一次读出整行，偶地址在低位。两路独立上升沿，读口停用时保持，复位清读结果且不清存储。需要跨时钟传递“哪一行已经可读”时，另行交接所有权。禁止同一行的读写窗口相交，仿真只能检查同时沿。
+[采集缓冲](../dual_capture.xum)把相邻两个字节并成一行。写端地址最低位选择半字，逐位掩码只开放选中半字；读端一次读出整行，偶地址在低位。两路独立上升沿，读口停用时保持，复位清读结果且不清存储。需要跨时钟传递“哪一行已经可读”时，另行交接所有权。禁止同一行的读写窗口相交，仿真只能检查同时沿。
 
 默认参数 `W=8, D=256`。在 iCE40 HX8K-CT256 上，[四种输出的实测](results.json)如下。先按 Verilog 2005、SystemVerilog 2012 分别解析，两个网表由 Yosys 转为可重放的 Verilog。每种输出都比较映射前和映射后的引脚行为。
 
@@ -21,11 +21,11 @@
 
 ## 从仓库根复测
 
-用户可直接运行 `target/debug/xdl experiments/stage132/dual_capture.xdl --emit rtlil`。以下是宿主验收，需要 Python 3.11+、Yosys 0.52、Icarus 12.0、nextpnr-ice40 0.9-3 及 IceStorm。重定位安装时将 `XDL_ICE_ROOT` 指到含 `share/yosys` 的工具根并提供 bubblewrap。IceStorm 的 `icebox_vlog` 只用于此处外部位流交叉检查。
+用户可直接运行 `target/debug/xumi experiments/stage132/dual_capture.xum --emit rtlil`。以下是宿主验收，需要 Python 3.11+、Yosys 0.52、Icarus 12.0、nextpnr-ice40 0.9-3 及 IceStorm。重定位安装时将 `XUMI_ICE_ROOT` 指到含 `share/yosys` 的工具根并提供 bubblewrap。IceStorm 的 `icebox_vlog` 只用于此处外部位流交叉检查。
 
 ```sh
 out=$(mktemp -d)
-python3 -m experiments.stage132.device --compiler target/debug/xdl --out "$out/run"
+python3 -m experiments.stage132.device --compiler target/debug/xumi --out "$out/run"
 diff -u experiments/stage132/device/results.json "$out/run/results.json"
 ```
 

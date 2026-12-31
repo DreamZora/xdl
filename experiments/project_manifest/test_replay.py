@@ -12,12 +12,12 @@ from .__main__ import snapshot, check_trace
 from .fixtures import HERE, ROOT, pipeline
 from ..hierarchy_probe import rig
 
-COMPILER = Path(os.environ.get("XDL_COMPILER", ROOT / "target/release/xdl")).resolve()
+COMPILER = Path(os.environ.get("XUMI_COMPILER", ROOT / "target/release/xumi")).resolve()
 MANIFEST = '''version = 1
 top = "UartTx"
-source = "UartTx.xdl"
-libs = ["../Fifo2.xdl"]
-timing = ["clock.xdlt"]
+source = "UartTx.xum"
+libs = ["../Fifo2.xum"]
+timing = ["clock.xumt"]
 [params]
 DIV = 3
 [tests]
@@ -31,25 +31,25 @@ class Manifest(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.base = Path(directory.name) / "app"
         self.base.mkdir()
-        self.path = self.base / "xdl.toml"
+        self.path = self.base / "xumi.toml"
         self.path.write_text(MANIFEST)
-        for target, source in [("UartTx.xdl", "uart/UartTx.xdl"), ("short.jsonl", "uart/short.jsonl"),
-                               ("../Fifo2.xdl", "fifo2/next.xdl")]:
+        for target, source in [("UartTx.xum", "uart/UartTx.xum"), ("short.jsonl", "uart/short.jsonl"),
+                               ("../Fifo2.xum", "fifo2/next.xum")]:
             (self.base / target).write_bytes((ROOT / "examples" / source).read_bytes())
-        (self.base / "clock.xdlt").write_text("timing for UartTx { clock clk = 10ns }")
+        (self.base / "clock.xumt").write_text("timing for UartTx { clock clk = 10ns }")
 
     def inputs(self):
         with TemporaryDirectory() as tmp:
             work, inputs = snapshot(self.path, Path(tmp))
-            self.assertEqual((work / "../Fifo2.xdl").read_bytes(), (self.base / "../Fifo2.xdl").read_bytes())
-            self.assertFalse((work / "Other.xdl").exists())
+            self.assertEqual((work / "../Fifo2.xum").read_bytes(), (self.base / "../Fifo2.xum").read_bytes())
+            self.assertFalse((work / "Other.xum").exists())
             return inputs
 
     def test_isolation_and_dependency_categories(self):
         initial = self.inputs()
-        (self.base / "Other.xdl").write_text("module Other")
+        (self.base / "Other.xum").write_text("module Other")
         self.assertEqual(self.inputs(), initial)
-        for path, role in [("short.jsonl", "tests"), ("clock.xdlt", "timing"), ("../Fifo2.xdl", "hardware")]:
+        for path, role in [("short.jsonl", "tests"), ("clock.xumt", "timing"), ("../Fifo2.xum", "hardware")]:
             file = self.base / path
             original = file.read_bytes()
             file.write_bytes(original + b" ")
@@ -61,13 +61,13 @@ class Manifest(unittest.TestCase):
     def test_malformed_or_ambiguous_inputs(self):
         for before, after in [("version = 1", "version = true"), ("DIV = 3", "DIV = false"),
                               ("libs =", "lib ="), ("[tests]", "[missing]"),
-                              ('"../Fifo2.xdl"', '"../Fifo2.xdl", "./UartTx.xdl"'),
+                              ('"../Fifo2.xum"', '"../Fifo2.xum", "./UartTx.xum"'),
                               ('"short.jsonl"', '"/short.jsonl"')]:
             with self.subTest(after=after), self.assertRaises(ValueError):
                 self.path.write_text(MANIFEST.replace(before, after))
                 self.inputs()
         self.path.write_text(MANIFEST)
-        (self.base / "../Fifo2.xdl").unlink()
+        (self.base / "../Fifo2.xum").unlink()
         with self.assertRaises(FileNotFoundError):
             self.inputs()
 
@@ -106,40 +106,40 @@ class Manifest(unittest.TestCase):
         self.assertEqual(result, self.cli())
 
     def test_duplicate_module_and_wrong_top(self):
-        (self.base / "duplicate.xdl").write_bytes((self.base / "../Fifo2.xdl").read_bytes())
-        self.path.write_text(MANIFEST.replace('["../Fifo2.xdl"]', '["../Fifo2.xdl", "duplicate.xdl"]'))
+        (self.base / "duplicate.xum").write_bytes((self.base / "../Fifo2.xum").read_bytes())
+        self.path.write_text(MANIFEST.replace('["../Fifo2.xum"]', '["../Fifo2.xum", "duplicate.xum"]'))
         self.cli(failure="E_MODULE")
         self.path.write_text(MANIFEST.replace('top = "UartTx"', 'top = "Fifo2"'))
         self.cli(failure="expected top Fifo2")
 
     def test_rig_relocated_reordered_and_unrelated_file(self):
-        path = rig.FIXTURE / "xdl.toml"
+        path = rig.FIXTURE / "xumi.toml"
         report = self.cli(path)
         self.assertEqual(report["status"], "passed")
         self.assertEqual(report["traces"]["first_frames"]["samples"], 96)
         self.assertEqual({k: v["instances"] for k, v in report["hierarchy"].items()}, rig.GRAPH)
         work, data = snapshot(path, self.base / "clone")
-        copied = work / "xdl.toml"
+        copied = work / "xumi.toml"
         copied.write_text(
-            'version = 1\ntop = "Rig"\nsource = "Rig.xdl"\n'
+            'version = 1\ntop = "Rig"\nsource = "Rig.xum"\n'
             f'libs = {json.dumps(data["libs"][::-1])}\n'
             f'timing = {json.dumps(data["timing"][::-1])}\n'
             '[tests]\nfirst_frames = "../../project_manifest/rig.jsonl"\n'
         )
-        (work / "junk.xdl").write_text("invalid")
+        (work / "junk.xum").write_text("invalid")
         self.assertEqual(self.cli(copied), report)
 
     def test_unresolved_instance_cannot_be_accepted_as_success(self):
-        source = self.base / "UartTx.xdl"
+        source = self.base / "UartTx.xum"
         source.write_text(source.read_text().replace("queue.ready_in", "missing.ready_in"))
         self.cli(failure="E_NAME")
 
     def test_pipe_replays_all_frozen_samples(self):
-        work, data = snapshot(HERE / "pipe/xdl.toml", self.base / "clone")
+        work, data = snapshot(HERE / "pipe/xumi.toml", self.base / "clone")
         vectors = (work / data["tests"]["backpressure"]).read_text().splitlines()
         self.assertEqual(len(vectors), len(pipeline()))
         self.assertEqual(data["top"], "Pipe")
-        report = self.cli(HERE / "pipe/xdl.toml")
+        report = self.cli(HERE / "pipe/xumi.toml")
         self.assertEqual(report["status"], "passed")
         self.assertEqual(report["traces"]["backpressure"]["samples"], 101)
         self.assertEqual(report["hierarchy"]["Pipe"]["instances"],

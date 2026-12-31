@@ -1,3 +1,0 @@
-library arrays {
-    export sum_tree from "sum_tree.xdl"
-}

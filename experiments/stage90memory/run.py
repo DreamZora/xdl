@@ -11,7 +11,7 @@ import sys
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..editor import test_server
 from ..stage90resident import STEPS, diagnostic_digest
 from ..stage90resident.run import Client
@@ -55,7 +55,7 @@ def run(compiler, mode, rounds):
         log_rows = [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
     return dict(mode=mode, cpu=cpu, rounds=rounds, program=digest(compiler),
                 python=platform.python_version(), system=platform.platform(), sources={
-                    p: tree(Path(p), "*.py") for p in ("xdl_tools/editor", "xdl_tools/project",
+                    p: tree(Path(p), "*.py") for p in ("xumi_tools/editor", "xumi_tools/project",
                     "experiments/stage90resident", "experiments/stage90reuse")},
                 workspace=tree(WORKSPACE), diagnostics=run["diagnostics"],
                 executions=executions.hexdigest(), samples=samples, log=log_rows)

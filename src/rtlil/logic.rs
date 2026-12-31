@@ -13,7 +13,7 @@ impl Writer<'_> {
             _ => (),
         }
         let y = Sig {
-            text: format!("$xdl$n{}", values.len()),
+            text: format!("$xumi$n{}", values.len()),
             width,
         };
         self.operation(at, &node.op, |id| &values[id], y)
@@ -123,7 +123,7 @@ struct Gates<'b, 'a>(&'b mut Writer<'a>, Span);
 impl Gates<'_, '_> {
     fn output(&mut self) -> String {
         let sig = Sig {
-            text: format!("$xdl$w{}", self.0.serial),
+            text: format!("$xumi$w{}", self.0.serial),
             width: 1,
         };
         self.0.internal_wire(&sig, self.1, false);
@@ -176,7 +176,7 @@ mod tests {
                 drive s=cat(a,b)
             }}"
         );
-        let mut d = compile("p.xdl", &text, &Default::default()).unwrap();
+        let mut d = compile("p.xum", &text, &Default::default()).unwrap();
         let mut ops = [Bin::UMul, Bin::SMul].into_iter();
         for node in &mut d.nodes {
             if let Op::Binary(op @ Bin::Cat, ..) = &mut node.op {

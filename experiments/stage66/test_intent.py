@@ -7,7 +7,7 @@ from extensions.ice40.ram.timing import intent
 class TimingInput(TestCase):
     def setUp(self):
         self.top = dict(
-            format="xdl-ir-v1", module="log", latch=False,
+            format="xumi-ir-v1", module="log", latch=False,
             domains={"main": dict(edge="rising", reset=None, clock="clk")},
             memories={"store": dict(kind="ram", domain="main", width=16, depth=256,
                                      read=dict(mode="read_old"))},
@@ -23,8 +23,8 @@ class TimingInput(TestCase):
 
     def test_module_and_project(self):
         for version in (1, 2):
-            unit = dict(self.top, format=f"xdl-ir-v{version}")
-            project = dict(format=f"xdl-project-v{version}", top="log",
+            unit = dict(self.top, format=f"xumi-ir-v{version}")
+            project = dict(format=f"xumi-project-v{version}", top="log",
                            definitions={"log": unit, "leaf": dict(self.top, module="leaf")})
             self.assertEqual(intent(unit, self.timing), intent(project, self.timing))
             self.assertEqual(intent(unit, self.timing)["periods"], {"clk": 40000})
@@ -34,6 +34,6 @@ class TimingInput(TestCase):
 
     def test_no_implicit_conversion(self):
         with self.assertRaisesRegex(ValueError, "IR"):
-            intent(dict(self.top, format="xdl-ir-unknown"), self.timing)
+            intent(dict(self.top, format="xumi-ir-unknown"), self.timing)
         with self.assertRaisesRegex(ValueError, "timing constraints"):
             intent(self.top, dict(self.timing, module="other"))

@@ -1,10 +1,10 @@
 # 第 148 阶段：先预留位置，再按请求顺序交付
 
-三个请求按 0、1、2 发出，响应按 2、1、0 返回。普通 FIFO 会先交付 2；若等 0 到达才收其他响应，返回通路又可能被 2 堵住。[试用模块 `reorder`](../experiments/stage148credit/lib/trial/reorder.xdl)在发出时就预留一个位置，按标签接收，按发出次序交付。响应本来就有序时，优先用普通队列。
+三个请求按 0、1、2 发出，响应按 2、1、0 返回。普通 FIFO 会先交付 2；若等 0 到达才收其他响应，返回通路又可能被 2 堵住。[试用模块 `reorder`](../experiments/stage148credit/lib/trial/reorder.xum)在发出时就预留一个位置，按标签接收，按发出次序交付。响应本来就有序时，优先用普通队列。
 
-在[读回例](../experiments/stage148credit/readback.xdl)中，数据和错误标志不能错位。调用方只在真正发出请求时取走相应标签：
+在[读回例](../experiments/stage148credit/readback.xum)中，数据和错误标志不能错位。调用方只在真正发出请求时取走相应标签：
 
-```xdl
+```xumi
 let reply = Reply(failed = fault, data = value)
 inst window = credit.reorder[T = Reply, D = D](
     clk = clk, rst = rst, issue_valid = req,
@@ -31,10 +31,10 @@ D 是正整数，默认 4，可为 1 或非二次幂。三处标签宽均为 `$u
 
 | 实现 | Verilog | SV | 字级 RTLIL | 门级 RTLIL |
 | --- | ---: | ---: | ---: | ---: |
-| [固定三槽读回](../experiments/stage148credit/explicit/readback.xdl) | 40 / 161 / 14 | 40 / 161 / 14 | 37 / 124 / 13 | 37 / 128 / 12 |
+| [固定三槽读回](../experiments/stage148credit/explicit/readback.xum) | 40 / 161 / 14 | 40 / 161 / 14 | 37 / 124 / 13 | 37 / 128 / 12 |
 | 具名读回 | 41 / 122 / 10 | 41 / 122 / 10 | 41 / 122 / 10 | 41 / 119 / 9 |
-| [固定三槽反馈](../experiments/stage148credit/explicit/audio.xdl) | 45 / 209 / 15 | 45 / 207 / 15 | 42 / 170 / 17 | 42 / 149 / 16 |
-| [补码反馈](../experiments/stage148credit/audio.xdl) | 46 / 167 / 13 | 46 / 167 / 13 | 46 / 167 / 13 | 46 / 139 / 13 |
+| [固定三槽反馈](../experiments/stage148credit/explicit/audio.xum) | 45 / 209 / 15 | 45 / 207 / 15 | 42 / 170 / 17 | 42 / 149 / 16 |
+| [补码反馈](../experiments/stage148credit/audio.xum) | 46 / 167 / 13 | 46 / 167 / 13 | 46 / 167 / 13 | 46 / 139 / 13 |
 
 固定版从三个槽位状态组合计算信用和等待数。泛型版直接寄存两个计数器，字级 RTLIL 多用 4 位触发器；同一配置的读回少 2 个组合单元，反馈少 3 个。把深度改成 4 时，固定版还要同步改状态表、选择器、计数和环回条件，两个泛型工程只需传参。对照不是抽象本身的固定收益。
 

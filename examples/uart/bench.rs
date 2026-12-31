@@ -1,6 +1,6 @@
 //! Shared inputs for the library replay test and the in-memory UART measurement.
 use std::{collections::BTreeMap, sync::Arc};
-use xdl::{
+use xumi::{
     project::{Build, Project},
     sim::{Sample, Values},
 };
@@ -13,7 +13,7 @@ pub struct Snapshot {
 }
 
 pub fn snapshots() -> [Snapshot; 6] {
-    let top = include_str!("UartTx.xdl");
+    let top = include_str!("UartTx.xum");
     let comment = format!("// UART TX, 8N1.\n{top}");
     let fault = comment.replace(
         "(symbol == STOP) & tick",
@@ -32,8 +32,8 @@ pub fn snapshots() -> [Snapshot; 6] {
         name,
         div,
         sources: BTreeMap::from([
-            ("UartTx.xdl".into(), text.into()),
-            ("Fifo2.xdl".into(), include_str!("../fifo2/next.xdl").into()),
+            ("UartTx.xum".into(), text.into()),
+            ("Fifo2.xum".into(), include_str!("../fifo2/next.xum").into()),
         ]),
         params: BTreeMap::from([("DIV".into(), div.into())]),
     })
@@ -42,7 +42,7 @@ pub fn snapshots() -> [Snapshot; 6] {
 impl Snapshot {
     pub fn build(&self, project: &mut Project) -> Build {
         project
-            .build(&self.sources, "UartTx.xdl", &self.params)
+            .build(&self.sources, "UartTx.xum", &self.params)
             .unwrap()
     }
 

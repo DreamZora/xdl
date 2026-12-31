@@ -1,12 +1,12 @@
 # 80　XNarrow 截位、补码饱和与范围标志
 
-**建议 9→8 和 13→8 进入下一版已知输入兼容讨论。** 26→8 在数值与卷积上通过，暂未单独验证另一用途，保留试用。默认 10→8、其他合法参数和四态精度不纳入本次建议。这里评估普通库模块 [std.numeric.XNarrow](../experiments/stdlib/trial/XNarrow.xdl)，未改语言或 [RC1 的兼容范围](stage-75.md)。
+**建议 9→8 和 13→8 进入下一版已知输入兼容讨论。** 26→8 在数值与卷积上通过，暂未单独验证另一用途，保留试用。默认 10→8、其他合法参数和四态精度不纳入本次建议。这里评估普通库模块 [std.numeric.XNarrow](../experiments/stdlib/trial/XNarrow.xum)，未改语言或 [RC1 的兼容范围](stage-75.md)。
 
 [事前范围](../experiments/stage80narrow/README.md)来自[第 78 阶段](stage-78lib.md)。`data_in` 为 W 位，`low_bits` 给出低 N 位，`saturated` 把补码值夹到 N 位补码范围，`clipped` 在夹限时置一。三个结果为同相位组合输出，无额外时钟、复位、状态、握手或副作用。调用方决定怎样舍入、提交及处理越界。申请的三档 N 均为 8，−128 到 127 可直接表示。+128 时低位为 128，饱和值为 127，标志为 1。−129 的对应结果为 127、128、1。
 
 ## 逐位结果
 
-开发程序 `f80900b2`、可选 ORC `9893c6b1`，Icarus 12、Yosys 0.52。用[原始实现](../experiments/narrow_fix/before/XNarrow.xdl)和当前实现逐一重跑[独立算术和四态判据](../experiments/stage80narrow/limits.py)。[完整记录](../experiments/stage80narrow/results.json)包含工具、输入与首差。组合成本为四种输出各自展平综合后的结果，这三档的四路计数相同。
+开发程序 `f80900b2`、可选 ORC `9893c6b1`，Icarus 12、Yosys 0.52。用[原始实现](../experiments/narrow_fix/before/XNarrow.xum)和当前实现逐一重跑[独立算术和四态判据](../experiments/stage80narrow/limits.py)。[完整记录](../experiments/stage80narrow/results.json)包含工具、输入与首差。组合成本为四种输出各自展平综合后的结果，这三档的四路计数相同。
 
 | W→N | 二态输入 | 四态向量，含部分二态 | 饱和值保守丢失的已知位 / 涉及向量 | 组合单元 / 深度 |
 | --- | ---: | ---: | ---: | ---: |
@@ -31,13 +31,13 @@
 
 - FFT 只丢一位。直接比较输入和保留符号，单体从 13 个单元、4 级降至 10 个、2 级。[历史多出的 48 个单元](narrow-fix.md)未再现。16 个窄化实例不增加逻辑深度，误截断在第 5 拍改变频谱，定位到 `Fft4.rr.sub_lane.clipper.saturated`。
 - FIR 仅换窄化时保留原舍入，把 12 位舍入结果补一个符号位后接入。组合版一并用 XExtend 和保留进位的 XRoundEven。Verilog 组合版多出的 11 个单元不能归给单独窄化。卷积和 FFT 的组合版另换 XExtend。FIR 第 10 拍误截断时输出 128 变为 45。卷积第 144 拍从 127 变为 66，定位到 `Conv.back.convert.clipper.saturated`。这三组只计为定点量化一种用途。
-- [短跳编码](../experiments/stage80narrow/Relocate.xdl)对同页字节地址求差，保存试编码的低八位，依据 `!clipped` 判断可用性。使用饱和值会把超距分支误编成另一地址。测试 −4095 至 +4095 全部差值，另查保持、同步复位和提交。第 2 拍 +128 不能标为可用，强制放行使 `short_ok` 从 0 变为 1。组合版另换地址补零。
+- [短跳编码](../experiments/stage80narrow/Relocate.xum)对同页字节地址求差，保存试编码的低八位，依据 `!clipped` 判断可用性。使用饱和值会把超距分支误编成另一地址。测试 −4095 至 +4095 全部差值，另查保持、同步复位和提交。第 2 拍 +128 不能标为可用，强制放行使 `short_ok` 从 0 变为 1。组合版另换地址补零。
 
 ## 独立任务、首稿和切回
 
 [保留工程](../experiments/stage80narrow/hold/README.md)在试换前独立固定信用差额拆包规则，9→8 饱和值决定本次字节，标志决定续包。三版各 1,918 拍，包含 511 种差额、636 拍暂停、复位取消两字。八位限值分支首次编译遇到 `E_TYPE`，显式给局部值标出位宽后通过。正常三版成本全部相同。第 2 拍错接低位使 127 变为 255。
 
-[独立首次修改](../experiments/stage80narrow/paired/README.md)要求把上述两个输入分别扩到 12 位。两个独立上下文均只看原模块、限定写法和接口提示，均不使用工具。保存[直写首稿](../experiments/stage80narrow/paired/direct.xdl)和[库首稿](../experiments/stage80narrow/paired/library.xdl)后执行隐藏验收。各自一次通过、零次修正，2,539 拍内接收 548 批、交付 1,133 字、停顿 856 拍。两引擎与四路综合前后均符合预期。两版均为 25 行，直写 1,049 字节、库版 905 字节，功能与握手无误改。模型修订、独立答题时间和 token 未测，不推断人类或 AI 的普遍效率。
+[独立首次修改](../experiments/stage80narrow/paired/README.md)要求把上述两个输入分别扩到 12 位。两个独立上下文均只看原模块、限定写法和接口提示，均不使用工具。保存[直写首稿](../experiments/stage80narrow/paired/direct.xum)和[库首稿](../experiments/stage80narrow/paired/library.xum)后执行隐藏验收。各自一次通过、零次修正，2,539 拍内接收 548 批、交付 1,133 字、停顿 856 拍。两引擎与四路综合前后均符合预期。两版均为 25 行，直写 1,049 字节、库版 905 字节，功能与握手无误改。模型修订、独立答题时间和 token 未测，不推断人类或 AI 的普遍效率。
 
 两份首稿均保留 14 个触发器。直写在前三路有 228 个组合单元、21 级，门级有 140 个、22 级。库首稿按 `clipped` 重复选择，前三路 235 个、21 级，门级 155 个、23 级。另测只保留 `narrow.saturated` 的简化版，门级降至 147 个、22 级，前三路不变。这是成本对照，不计作答题修复。即使移除重复选择也有 7 个单元差距。对面积敏感的调用应实测后取舍。
 
@@ -49,9 +49,9 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage80narrow -t .
-cargo build --release --locked --features llvm-orc --target-dir target/p80/narrow/jit --bin xdl
-python3 -m experiments.stage80narrow --compiler target/release/xdl \
-  --orc target/p80/narrow/jit/release/xdl --out target/p80/narrow/replay --compare
+cargo build --release --locked --features llvm-orc --target-dir target/p80/narrow/jit --bin xumi
+python3 -m experiments.stage80narrow --compiler target/release/xumi \
+  --orc target/p80/narrow/jit/release/xumi --out target/p80/narrow/replay --compare
 ```
 
 `--compare` 固定实测程序和结果。换版时省略它，在新目录检查行为和硬件成本。RC2 验收须用实际交付文件重做锁、边界和硬件比较。如要扩展 26→8 的承诺，另补独立非量化调用。

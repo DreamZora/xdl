@@ -19,7 +19,7 @@ class Pairs(unittest.TestCase):
             self.assertLess(session["elapsed_ms"], 300000)
             self.assertEqual((session["end_ns"]-session["start_ns"])//1000000, session["elapsed_ms"])
             self.assertGreater(session["elapsed_ms"], 0)
-            draft = HERE/"answers"/task/next(iter(material(task)))
+            draft = HERE/"answers"/task/Path(next(iter(material(task)))).with_suffix(".xdl")
             self.assertEqual(sha256(draft.read_bytes()).hexdigest(), item["first_sha256"])
             self.assertEqual(changes(task, draft.read_text()), item["changes"])
             self.assertTrue(item["passed"])

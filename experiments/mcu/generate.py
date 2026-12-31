@@ -1,4 +1,4 @@
-"""Generate a self-contained multi-file XDL project from the R4b fabric."""
+"""Generate a self-contained multi-file Xumi project from the R4b fabric."""
 import argparse
 from hashlib import sha256
 import json
@@ -107,10 +107,10 @@ def materialize(work, name, *, trace=TRACE, cpu_sources=None, firmware_source="p
                                   **(firmware_options or {})),
                     sources={p.name: sha256(p.read_bytes()).hexdigest() for p in sorted(work.glob("*.xdl"))})
     (work / "project.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    header = ["#ifndef XDL_MAP_H", "#define XDL_MAP_H"]
+    header = ["#ifndef XUMI_MAP_H", "#define XUMI_MAP_H"]
     for w in cfg.targets:
-        header.extend([f"#define XDL_{w.name}_BASE 0x{w.base:08x}u", f"#define XDL_{w.name}_SIZE {w.size}u"])
-    header.extend(f"#define XDL_{k.upper()}_BASE 0x{v:08x}u" for k, v in addresses.items())
+        header.extend([f"#define XUMI_{w.name}_BASE 0x{w.base:08x}u", f"#define XUMI_{w.name}_SIZE {w.size}u"])
+    header.extend(f"#define XUMI_{k.upper()}_BASE 0x{v:08x}u" for k, v in addresses.items())
     (work / "addresses.h").write_text("\n".join([*header, "#endif", ""]))
     return "Mcu"
 

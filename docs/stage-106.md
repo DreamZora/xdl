@@ -1,10 +1,10 @@
 # 第 106 阶段：成组检查方向接口，追到中间量的来源
 
-在两个同宽通道之间，交换数据、有效位和反向就绪仍可能通过编译。**原样相连的方向接口用 `links` 指定整组去向；额外加工过的信号用 `checks` 指定表达式。** 两者都是[可选接线工具](../xdl_tools/wiring/check.py)的检查规则，不改 XDL 源码，也不自动连接端口。普通工程仍可只用一个 `xdl` 编译和仿真。
+在两个同宽通道之间，交换数据、有效位和反向就绪仍可能通过编译。**原样相连的方向接口用 `links` 指定整组去向；额外加工过的信号用 `checks` 指定表达式。** 两者都是[可选接线工具](../xumi_tools/wiring/check.py)的检查规则，不改 Xumi 源码，也不自动连接端口。普通工程仍可只用一个 `xumi` 编译和仿真。
 
 ## 四组连接覆盖十二个接收端
 
-[双路工程](../experiments/stage106/ports/pair.xdl)的左路经过寄存级 x 到 north，右路经过 y 到 south。把下面的[接线合同](../experiments/stage106/ports/pair.json)与工程一同保存：
+[双路工程](../experiments/stage106/ports/pair.xum)的左路经过寄存级 x 到 north，右路经过 y 到 south。把下面的[接线合同](../experiments/stage106/ports/pair.json)与工程一同保存：
 
 ```json
 {
@@ -23,8 +23,8 @@
 ```sh
 d=experiments/stage106/ports
 f=experiments/stage91/composition/fixture
-python3 -m xdl_tools wiring check "$d/pair.json" "$d/pair.xdl" \
-  --library-root "$f/blocks" --library-root "$f/storage" --compiler target/release/xdl
+python3 -m xumi_tools wiring check "$d/pair.json" "$d/pair.xum" \
+  --library-root "$f/blocks" --library-root "$f/storage" --compiler target/release/xumi
 ```
 
 - `links` 的每个键是接线所在的完整实例路径。每对按数据流方向写：左端是本模块的 `sink` 或直接子实例的 `source`，右端相反。可写[展开坐标](../experiments/stage106/pipeline.json)，如 `["u[0].b", "u[1].a"]`。
@@ -49,11 +49,11 @@ python3 -m xdl_tools wiring check "$d/pair.json" "$d/pair.xdl" \
 
 ```sh
 d=experiments/stage93/boundary/fresh
-python3 -m xdl_tools wiring check experiments/stage106/inspection.json \
-  "$d/inspection.xdl" --library-root "$d/lib" --compiler target/release/xdl
+python3 -m xumi_tools wiring check experiments/stage106/inspection.json \
+  "$d/inspection.xum" --library-root "$d/lib" --compiler target/release/xumi
 ```
 
-[回归](../experiments/stage106/test_links.py)把 `west.ack` 改为 `east.ack`。省去西侧 `bind` 的原合同 32 项仍通过，独立回放到第 5 拍才发现 `west_saved` 应为 2、实得 3。新合同报 `E_WIRING`，从第 19 行的实参追至 `inspection.xdl:13:31–34`，列出预期与实际工位。再插入两个等价别名可通过，原样撤销后恢复初始报告。
+[回归](../experiments/stage106/test_links.py)把 `west.ack` 改为 `east.ack`。省去西侧 `bind` 的原合同 32 项仍通过，独立回放到第 5 拍才发现 `west_saved` 应为 2、实得 3。新合同报 `E_WIRING`，从第 19 行的实参追至 `inspection.xum:13:31–34`，列出预期与实际工位。再插入两个等价别名可通过，原样撤销后恢复初始报告。
 
 `origin` 和 `links` 仅穿透当前调用域的局部组合绑定。遇到寄存器或子实例输出即停止；要继续核对子实例内部或下一拍逻辑，另用 `drive`、`bind`、`next`。运算符和操作数顺序仍须符合合同。即使交换按位或的两侧结果相同，结构检查仍会报告差异。用没有 `origin` 的旧写法可固定中间量名称。
 
@@ -63,16 +63,16 @@ python3 -m xdl_tools wiring check experiments/stage106/inspection.json \
 
 | 改动 | 最先定位的位置 | 与直连预期的首差 |
 | --- | --- | --- |
-| 反向、漏传、重复驱动 | `pair.xdl` 第 14、13、18 行分别报 `E_PORT`、`E_PORT`、`E_DUP` | 编译拒绝 |
-| 异域直连绕过同步器 | `levels.xdl:15:35` 报 `E_CDC` | 编译拒绝 |
-| 左路中间量读取右路 | 从 `x.a.data` 追至 `pair.xdl:11:31` | 第 2 拍沿后数据 1 → 6 |
-| 左路就绪误接右路 | `pair.xdl:17:30` | 第 2 拍沿前就绪 1 → 0 |
-| 两路整组交换 | 从 `x.a.data` 追至 `pair.xdl:12:32` | 第 2 拍沿前就绪 1 → 0 |
+| 反向、漏传、重复驱动 | `pair.xum` 第 14、13、18 行分别报 `E_PORT`、`E_PORT`、`E_DUP` | 编译拒绝 |
+| 异域直连绕过同步器 | `levels.xum:15:35` 报 `E_CDC` | 编译拒绝 |
+| 左路中间量读取右路 | 从 `x.a.data` 追至 `pair.xum:11:31` | 第 2 拍沿后数据 1 → 6 |
+| 左路就绪误接右路 | `pair.xum:17:30` | 第 2 拍沿前就绪 1 → 0 |
+| 两路整组交换 | 从 `x.a.data` 追至 `pair.xum:12:32` | 第 2 拍沿前就绪 1 → 0 |
 | 调换具名实参顺序 | 原合同通过 | 无 |
 
 这三处可编译错接全部检出。交叉配置有意交换两组时，更新来源合同和独立预期后通过；反过来将交叉合同套到直连工程也被拒绝。成组检查不能证明交付次序、采样拍号或算法正确。
 
-[逐字段顶层](../experiments/stage106/ports/flat/pair.xdl)、方向接口、具名实参换序、合法交叉四版各跑 24 拍，逐拍查沿后，从第 2 拍起另查沿前。14 个外部引脚顺序、5 条实例路径及 `pair.x.bank.saved`、`pair.y.bank.saved` 各 4 位不变。每路接收后寄存一级，就绪组合返回。四个版本综合后均为 8 个触发器、0 个组合单元。[双时钟电平同步](../experiments/stage106/ports/levels.xdl)另跑 14 个事件，含初始未知和同时沿，使用 3 个触发器。
+[逐字段顶层](../experiments/stage106/ports/flat/pair.xum)、方向接口、具名实参换序、合法交叉四版各跑 24 拍，逐拍查沿后，从第 2 拍起另查沿前。14 个外部引脚顺序、5 条实例路径及 `pair.x.bank.saved`、`pair.y.bank.saved` 各 4 位不变。每路接收后寄存一级，就绪组合返回。四个版本综合后均为 8 个触发器、0 个组合单元。[双时钟电平同步](../experiments/stage106/ports/levels.xum)另跑 14 个事件，含初始未知和同时沿，使用 3 个触发器。
 
 五版各跑四格式综合前后，共 40 次硬件回放。逐次对照新进程与 V1 常驻编辑的首错或来源、签名、IR、映射、四种输出和轨迹，并撤回重放。可编译的通道编辑只重建 `pair`，复用子级和寄存器两个定义。这里检查增量一致性和逻辑代价，不推断器件时序或亚稳态安全。
 
@@ -88,6 +88,6 @@ python3 -m xdl_tools wiring check experiments/stage106/inspection.json \
 
 ```sh
 python3 -m unittest discover -s experiments/stage106 -t .
-python3 -m experiments.stage106.ports --compiler target/release/xdl
-python3 -B -m experiments.iteration.shape target/release/xdl --verify
+python3 -m experiments.stage106.ports --compiler target/release/xumi
+python3 -B -m experiments.iteration.shape target/release/xumi --verify
 ```

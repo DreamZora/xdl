@@ -31,15 +31,15 @@ def run(work, exe, root, w, d, n):
         short = list(map(json.loads, (HERE / "short.jsonl").read_text().splitlines()))
         require(rows[:len(short)] == short, "audio example drift")
     write_rows(work, rows, "trace.jsonl")
-    top = work / "monitor.xdl"
-    key = "std" if (root / "std/stream.xdl").is_file() else "trial"
+    top = work / "monitor.xum"
+    key = "std" if (root / "std/stream.xum").is_file() else "trial"
     text = (HERE / top.name).read_text().replace("trial.stream", key + ".stream")
     top.write_text(text)
     req = dict(version=1, top=top.name, params=dict(W=w, D=d, N=n), emit=EMIT,
                sim="trace.jsonl", library_roots=[str(root)])
     old = dict(req, library_roots=[str(STD)],
-               libs=[str(HERE.parents[1] / f) for f in ("stage116/pipeline.xdl", "stage96/slot.xdl")],
-               overlays={str(top): (HERE / "legacy/monitor.xdl").read_text()})
+               libs=[str(HERE.parents[1] / f) for f in ("stage116/pipeline.xum", "stage96/slot.xum")],
+               overlays={str(top): (HERE / "legacy/monitor.xum").read_text()})
     requests = [("legacy", old, None)]
     for label, content, typ in variants(text):
         if typ != "bit" or w == 1:

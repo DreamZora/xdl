@@ -144,7 +144,7 @@ def score(exe, task, work, *, orc=False, hardware=False):
     assert task == "create", task
     checks = {}
     for w, t in SHAPES:
-        cmd = [exe, TOP + ".xdl"]
+        cmd = [exe, TOP + ".xum"]
         if (w, t) != SHAPES[0]:
             cmd.extend(["-P", f"W={w}", "-P", f"T={t}"])
         rows, report = model(stimuli(w, t))

@@ -1,4 +1,4 @@
-"""Elaborated module, storage and trigger information for every XDL frontend."""
+"""Elaborated module, storage and trigger information for every Xumi frontend."""
 
 from dataclasses import dataclass, field
 from itertools import chain
@@ -55,7 +55,7 @@ class Signature:
 
     @property
     def symbol(self):
-        # '$' separates fields and cannot appear in an XDL identifier.
+        # '$' separates fields and cannot appear in a Xumi identifier.
         return self.name + "".join(f"${key}${value}" for key, value in self.params)
 
 
@@ -111,7 +111,7 @@ class Design:
     def sync_level(self, name, source):
         # '$' cannot occur in a user identifier. Only the second stage is visible.
         key = self.owners[name]
-        meta = f"xdl${name}$meta"
+        meta = f"xumi${name}$meta"
         at = self.locations[name]
         self.locations[meta] = at
         self.synchronizers[name] = LevelSync(source.text, meta, source)

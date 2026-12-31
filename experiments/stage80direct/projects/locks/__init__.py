@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 import shutil
 
-from xdl_tools.coverage import require
-from xdl_tools.project import ProjectError, build, digest, encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import ProjectError, build, digest, encoded
 from ....stage6a.oracle import vectors_text
 from ....stage7a.runner import check_hierarchy
 from ....stage76 import inventory
@@ -14,7 +14,9 @@ from ....stage80second import CORDIC_SHIFT, hierarchy, source
 
 from .. import graph, second_input
 
-HERE = Path(__file__).resolve().parent
+from experiments.holdout import original
+
+HERE = original(Path(__file__).resolve().parents[2]) / "projects/locks"
 PRIVATE = "stdlib/std/XIndexValid.xdl"
 
 

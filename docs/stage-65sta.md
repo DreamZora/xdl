@@ -4,7 +4,7 @@
 
 ## 对比条件
 
-按[事前判据](../experiments/stage65sta/README.md) `3c4928ae`，用同一份 `xdl`、显式制锁的 [ihp.sg13g2 1.2.0](../extensions/ihp/sg13g2/package.toml) 和三角 Liberty，复测[第 64 阶段](stage-64sta.md)与 [RestartMeter](../examples/stage65/RestartMeter.xdl)。前者的网表、物理资源表和逐项计时与历史归档一致。后者所有时序场景的 `cells.json` 和 `mapped.v` 字节分别相同，摘要前缀为 `894bce78` 和 `5cd0ec08`。每组用 `--verify-report` 重建后比对交付物。
+按[事前判据](../experiments/stage65sta/README.md) `3c4928ae`，用同一份 `xumi`、显式制锁的 [ihp.sg13g2 1.2.0](../extensions/ihp/sg13g2/package.toml) 和三角 Liberty，复测[第 64 阶段](stage-64sta.md)与 [RestartMeter](../examples/stage65/RestartMeter.xum)。前者的网表、物理资源表和逐项计时与历史归档一致。后者所有时序场景的 `cells.json` 和 `mapped.v` 字节分别相同，摘要前缀为 `894bce78` 和 `5cd0ec08`。每组用 `--verify-report` 重建后比对交付物。
 
 | 映射结果 | 原缓冲工程 | 支持热重启 |
 | --- | ---: | ---: |
@@ -22,7 +22,7 @@
 
 ## 三角观测
 
-[约束](../examples/stage65/budgets.xdlt)为发送时钟 10 ns，接收时钟 20 ns，输入转换 0.1 ns，输出负载 0.05 pF。按[时序归档](../experiments/stage65sta/timing.json) `eabf3feb`，两种时钟关系的最差路径及裕量相同。每对端点各检查建立和保持。
+[约束](../examples/stage65/budgets.xumt)为发送时钟 10 ns，接收时钟 20 ns，输入转换 0.1 ns，输出负载 0.05 pF。按[时序归档](../experiments/stage65sta/timing.json) `eabf3feb`，两种时钟关系的最差路径及裕量相同。每对端点各检查建立和保持。
 
 | 工艺角 | 建立裕量 ns | 保持裕量 ns | 最差建立路径 |
 | --- | ---: | ---: | --- |
@@ -55,12 +55,12 @@
 
 ## 从仓库根复测
 
-按[固定模型](stage-57.md)准备 SG13G2 的三份 Liberty、Yosys 0.52、OpenSTA 2.0.17 和 Icarus。使用 Python 3.11+。输出须为新目录，仅运行可信包、Tcl 与网表。比较时允许候选 `xdl` 二进制摘要变化，其他已归档证据逐项核对。
+按[固定模型](stage-57.md)准备 SG13G2 的三份 Liberty、Yosys 0.52、OpenSTA 2.0.17 和 Icarus。使用 Python 3.11+。输出须为新目录，仅运行可信包、Tcl 与网表。比较时允许候选 `xumi` 二进制摘要变化，其他已归档证据逐项核对。
 
 ```sh
 python3 -m unittest discover -s experiments/stage65sta -t .
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 work=$(mktemp -d)
-python3 -m experiments.stage65sta --compiler target/release/xdl \
-    --liberty "$XDL_LIBERTY" --out "$work/sta" --compare
+python3 -m experiments.stage65sta --compiler target/release/xumi \
+    --liberty "$XUMI_LIBERTY" --out "$work/sta" --compare
 ```

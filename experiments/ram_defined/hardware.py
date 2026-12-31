@@ -20,7 +20,7 @@ def check_raw(case, module, target, initial):
         raise ValueError("uncollected memories")
     cells = module["cells"]
     if target == "gates":
-        net = "xdl$seen$0"
+        net = "xumi$seen$0"
         state = module["netnames"][net]
         if state["attributes"].get("init") != "0":
             raise ValueError("read visibility did not start low")
@@ -31,7 +31,7 @@ def check_raw(case, module, target, initial):
         if case.top == "ScaleLog":
             words = {name: net["attributes"]["init"] for name, net in module["netnames"].items()
                      if "init" in net["attributes"]}
-            expected = {f"xdl$entries${i}": "0" * 8 for i in range(16)}
+            expected = {f"xumi$entries${i}": "0" * 8 for i in range(16)}
             if words != expected | {net: "0"}:
                 raise ValueError("wrong log image")
             lanes = [bit for name in words for bit in module["netnames"][name]["bits"]]

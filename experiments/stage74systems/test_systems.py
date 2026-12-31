@@ -15,7 +15,7 @@ class Workloads(unittest.TestCase):
     def setUpClass(cls):
         tmp = TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
-        # Generation must not depend on executing XDL.
+        # Generation must not depend on executing Xumi.
         cls.cases = build(Path(tmp.name), Path(sys.executable))
 
     def test_schema_and_files(self):

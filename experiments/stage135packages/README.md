@@ -1,10 +1,10 @@
 # 原生扩展任务隔离验收
 
-日常调用从[包任务示例](../../docs/stage-135-packages.md)开始；[乘法](product/README.md)与 [RAM](ram/README.md)各有单独命令。这里的 Python 仅在宿主准备试验目录、注错和核对结果。受测程序通过同一份 `xdl extensions` 入口完成任务。
+日常调用从[包任务示例](../../docs/stage-135-packages.md)开始；[乘法](product/README.md)与 [RAM](ram/README.md)各有单独命令。这里的 Python 仅在宿主准备试验目录、注错和核对结果。受测程序通过同一份 `xumi extensions` 入口完成任务。
 
 ## 从仓库根复测
 
-需 Linux x86-64、Python 3.11+、bubblewrap、ldd 和本次构建的 `xdl`。以下参数指向实际工具和数据库的安装根；不要使用含空格的临时目录，RAM 镜像名需嵌入 EDA 参数。
+需 Linux x86-64、Python 3.11+、bubblewrap、ldd 和本次构建的 `xumi`。以下参数指向实际工具和数据库的安装根；不要使用含空格的临时目录，RAM 镜像名需嵌入 EDA 参数。
 
 - `--ice-root`：`bin/yosys`、同目录 `yosys-abc`、`icepack`，以及 `share/yosys`、`share/nextpnr/ice40` 和 `share/fpga-icestorm/chipdb`。使用 Yosys 0.52 的原版模型。
 - `--eda-root`：`bin/iverilog`、`bin/vvp`、`x86_64-linux-gnu/ivl`（Icarus 12.0）、`bin/sta`（OpenSTA 2.0.17）。还需系统 Tcl 8.6。
@@ -14,8 +14,8 @@
 ```bash
 cargo test --locked --test clock_model
 python3 -m experiments.stage135packages.isolate \
-  --exe target/release/xdl --ice-root "$XDL_ICE_ROOT" --eda-root "$EDA_ROOT" \
-  --nextpnr "$NEXTPNR" --icestorm "$ICESTORM" --liberty "$XDL_LIBERTY"
+  --exe target/release/xumi --ice-root "$XUMI_ICE_ROOT" --eda-root "$EDA_ROOT" \
+  --nextpnr "$NEXTPNR" --icestorm "$ICESTORM" --liberty "$XUMI_LIBERTY"
 ```
 
 [验收器](isolate.py)逐组建立无网络、无仓库、无 Python 的临时根。只挂载新工程、显式工具及运行库、模型与器件文件。Icarus 自身的原生预处理流水使用 `/bin/sh`。工具或共享库含 Python 依赖时拒绝运行。未把宿主的 IceStorm 源码、旧实验归档或 Python 参考实现装入受测环境。

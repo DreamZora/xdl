@@ -1,3 +1,0 @@
-library Storage {
-    export XFifo from "../trial/XFifo.xdl"
-}

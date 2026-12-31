@@ -38,7 +38,7 @@ def before(work, design, builds, initial):
         refusal(proc, "E_RESET: reset used as data")
         require(proc.stderr == report["error"], "first diagnostic changed")
     exe = builds["interpreter"]
-    (work / FILE).write_bytes((HERE / "first/Inline.xdl").read_bytes())
+    (work / FILE).write_bytes((HERE / "first/Inline.xum").read_bytes())
     inline = refusal(invoke(work, [exe, *args]), "E_SYNTAX: expected high or low")
     (work / FILE).write_bytes((HERE / FILE).read_bytes())
     implicit = refusal(invoke(work, [exe, *args]), "E_TARGET: interpreter requires")
@@ -104,8 +104,8 @@ def run_one(work, design, mode, binary, pool, quick):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/p48/word/release/xdl"))
-    parser.add_argument("--jit", type=Path, default=Path("target/p48/jit/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/p48/word/release/xumi"))
+    parser.add_argument("--jit", type=Path, default=Path("target/p48/jit/release/xumi"))
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--quick", action="store_true")
     parser.add_argument("--jobs", type=int, choices=range(1, 9), default=3)

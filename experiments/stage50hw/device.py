@@ -48,11 +48,11 @@ def raw_shape(module, fmt, signed):
 
 
 def candidate(exe, model, fmt, signed, dsp):
-    with TemporaryDirectory(prefix="xdl-50-u-") as tmp:
+    with TemporaryDirectory(prefix="xumi-50-u-") as tmp:
         work = Path(tmp)
         op = "smul" if signed else "umul"
-        (work/"Mul8.xdl").write_text(SOURCE.format(op=op))
-        source = success(invoke(work, [exe, "Mul8.xdl"], "--emit", fmt))
+        (work/"Mul8.xum").write_text(SOURCE.format(op=op))
+        source = success(invoke(work, [exe, "Mul8.xum"], "--emit", fmt))
         if fmt in DIRECT:
             (work/"dut.il").write_text(source)
             read, path = "read_rtlil dut.il", work/"dut.il"
@@ -97,10 +97,10 @@ def main():
     exe = opts.compiler.resolve(strict=True)
     binaries = {k: Path(shutil.which(k)).resolve(strict=True) for k in ("yosys", "yosys-abc", "iverilog", "vvp")}
     model = (opts.model or binaries["yosys"].parents[1]/"share/yosys/ice40/cells_sim.v").resolve(strict=True)
-    files = dict(binaries, xdl=exe, model=model)
+    files = dict(binaries, xumi=exe, model=model)
     hashes = tool_hashes(files)
     old = read_json(REVISION, REF/"device.json")
-    require(dict(old["hashes"], xdl=hashes["xdl"]) == hashes, "46h tool or model mismatch")
+    require(dict(old["hashes"], xumi=hashes["xumi"]) == hashes, "46h tool or model mismatch")
 
     def verify(plan):
         kind, signed, dsp = plan
@@ -121,7 +121,7 @@ def main():
     if opts.compare:
         reference = "device-optimized.json" if opts.optimized else "device.json"
         saved = json.loads((ROOT/HERE/reference).read_bytes())
-        saved["hashes"]["xdl"] = hashes["xdl"]
+        saved["hashes"]["xumi"] = hashes["xumi"]
         require(saved == report, "changed device results")
     if opts.json:
         save_report(opts.json, json.dumps(report, sort_keys=True, indent=2)+"\n")

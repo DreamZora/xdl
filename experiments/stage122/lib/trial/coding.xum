@@ -1,0 +1,4 @@
+library coding {
+    export pop_count from "pop_count.xum"
+    export priority_encoder from "priority_encoder.xum"
+}

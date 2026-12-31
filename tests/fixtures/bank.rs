@@ -10,5 +10,5 @@ pub fn copy_package(sample: &Path, dir: &Path) {
         fs::copy(item.path(), dir.join(item.file_name())).unwrap();
     }
     #[cfg(not(feature = "full-product"))]
-    fs::write(dir.join("Multiply.xdl"), include_str!("Multiply.xdl")).unwrap();
+    fs::write(dir.join("Multiply.xum"), include_str!("Multiply.xum")).unwrap();
 }

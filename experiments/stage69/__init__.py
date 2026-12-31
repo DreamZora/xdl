@@ -23,10 +23,10 @@ def load(path):
 def task(args, mode, key, legacy=False, wrong=False):
     package = OLD if legacy else NEW
     lock = "legacy.lock" if legacy != wrong else "current.lock"
-    return [sys.executable, "-m", "xdl_tools", "extensions", "--extension", package,
+    return [sys.executable, "-m", "xumi_tools", "extensions", "--extension", package,
             "--locked", HERE/lock, "--run", NAME+":dual", "--", SOURCE,
             "-P", f"MODE={mode}", "--compiler", args.compiler, "--liberty", args.liberty,
-            "--timing", BASE/"budgets.xdlt", "--relation", BASE/f"{key}.toml"]
+            "--timing", BASE/"budgets.xumt", "--relation", BASE/f"{key}.toml"]
 
 
 def verify_inventory(mode, proof):
@@ -63,9 +63,9 @@ def verify_trial(args, mode, key):
     fresh = invoke([*command, "--out", folder])
     require(invoke([*command, "--verify-report", path]) == fresh, "different rebuild")
     data = load(path)
-    require(data["format"] == "xdl-dual-v2" and data["top"] == TOP and data["parameters"] == {"MODE": mode}
+    require(data["format"] == "xumi-dual-v2" and data["top"] == TOP and data["parameters"] == {"MODE": mode}
             and data["status"] == fresh["status"] == "met" and not data["unresolved"]
-            and data["tools"]["xdl"]["sha256"] == digest(args.compiler)
+            and data["tools"]["xumi"]["sha256"] == digest(args.compiler)
             and data["extension"]["packages"][NAME]["files"] == load(HERE/"current.lock")["packages"][NAME]["files"],
             "wrong public delivery")
     require(all(digest(folder/file) == value for file, value in data["artifacts"].items())

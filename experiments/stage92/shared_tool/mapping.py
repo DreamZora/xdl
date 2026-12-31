@@ -3,11 +3,11 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from xdl_tools.topology.source import locate_line
+from xumi_tools.topology.source import locate_line
 
 
 def map_digest(report):
-    """Catch accidental sidecar edits independently of the generated XDL digest."""
+    """Catch accidental sidecar edits independently of the generated Xumi digest."""
     payload = {k: v for k, v in report.items() if k != "map_sha256"}
     raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return sha256(raw.encode()).hexdigest()

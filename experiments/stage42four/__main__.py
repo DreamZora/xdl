@@ -61,9 +61,9 @@ def summarize(observations, events, raw, ff, build, patterns, *, forwarded_z_dep
 def replay(work, compiler, build, args, simlib, old, patterns):
     work.mkdir()
     mode, writes, depth = args
-    (work/"Ram.xdl").write_text(source(mode, writes))
-    run(work, compiler, "Ram.xdl", "-P", "W=4", "-P", f"D={depth}", "--emit", "rtlil", "-o", "ram.il")
-    require(digest(work/"Ram.xdl") == old["Ram.xdl"] and digest(work/"ram.il") == old[BUILDS[build]],
+    (work/"Ram.xum").write_text(source(mode, writes))
+    run(work, compiler, "Ram.xum", "-P", "W=4", "-P", f"D={depth}", "--emit", "rtlil", "-o", "ram.il")
+    require(digest(work/"Ram.xum") == old["Ram.xum"] and digest(work/"ram.il") == old[BUILDS[build]],
             "source or input netlist changed since 39a")
     return observe(work, build, args, simlib, patterns)
 
@@ -100,8 +100,8 @@ def observe(work, build, args, simlib, patterns, *, forwarded_z=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--baseline", type=Path, default=Path("target/release/xdl"))
-    parser.add_argument("--candidate", type=Path, default=Path("target/word/release/xdl"))
+    parser.add_argument("--baseline", type=Path, default=Path("target/release/xumi"))
+    parser.add_argument("--candidate", type=Path, default=Path("target/word/release/xumi"))
     parser.add_argument("--out", type=Path, required=True, help="new directory")
     parser.add_argument("--compare", action="store_true")
     opts = parser.parse_args()
@@ -121,7 +121,7 @@ def main():
         old = historic["cases"][name]["sha256"]
         rows, raw, _ = vectors(*args)
         cycles = sum(len(txt.splitlines()) for txt in rows.values())
-        cases[name] = case = dict(source=old["Ram.xdl"], cycles=cycles, vectors=fingerprint(rows),
+        cases[name] = case = dict(source=old["Ram.xum"], cycles=cycles, vectors=fingerprint(rows),
                                   oracle=fingerprint(raw))
         for build, compiler in compilers.items():
             result = replay(out/(name+"-"+build), compiler, build, args, tools["simlib.v"], old, patterns)

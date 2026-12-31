@@ -2,7 +2,7 @@
 
 use num_bigint::BigUint;
 use std::collections::BTreeMap;
-use xdl::{compile, project::Project, sim::Values};
+use xumi::{compile, project::Project, sim::Values};
 
 fn reject(text: &str, code: &str, token: &str) {
     let error = compile("numeric", text, &Values::new()).unwrap_err();
@@ -85,7 +85,7 @@ fn sign_width_and_forwarded_carries_survive_hot_edits() {
 #[cfg(feature = "full-product")]
 #[test]
 fn mixed_width_full_product_requires_a_common_sign() {
-    let source = include_str!("../experiments/stage145/triple.xdl");
+    let source = include_str!("../experiments/stage145/triple.xum");
     reject(
         &source.replace("product(i,j)", "product(x,j)"),
         "E_TYPE",
@@ -98,7 +98,7 @@ fn mixed_width_full_product_requires_a_common_sign() {
     );
     reject(&source.replace("sint[7]", "sint[6]"), "E_TYPE", "product");
     let d = compile("triple", source, &Values::new()).unwrap();
-    let mut sim = xdl::sim::Interpreter::new(&d).unwrap();
+    let mut sim = xumi::sim::Interpreter::new(&d).unwrap();
     for x in 0..8u32 {
         for y in 0..16u32 {
             let row = Values::from([
@@ -143,7 +143,7 @@ fn map_and_balanced_reduce_handle_odd_lengths_and_singletons() {
         drive difference=array_reduce(d,sub)
     }";
     let d = compile("t", text, &Values::new()).unwrap();
-    let mut sim = xdl::sim::Interpreter::new(&d).unwrap();
+    let mut sim = xumi::sim::Interpreter::new(&d).unwrap();
     let got = sim
         .step(&Values::from([("d".into(), 0x54321u32.into())]))
         .unwrap()
@@ -193,7 +193,7 @@ fn mapped_records_keep_nominal_identity_and_callbacks_cannot_capture_inputs() {
         drive y=array_map(Dest,x,relay)
     }";
     let d = compile("t", text, &Values::new()).unwrap();
-    let mut sim = xdl::sim::Interpreter::new(&d).unwrap();
+    let mut sim = xumi::sim::Interpreter::new(&d).unwrap();
     let bits = BigUint::from(0x23456u32);
     assert_eq!(
         sim.step(&Values::from([("x".into(), bits.clone())]))

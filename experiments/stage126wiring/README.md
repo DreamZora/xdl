@@ -4,9 +4,9 @@
 
 ```sh
 cargo test --locked --test wiring_cli
-cargo test --locked --bin xdl wiring
+cargo test --locked --bin xumi wiring
 cargo build --locked --release
-python3 -m experiments.stage126wiring target/release/xdl
+python3 -m experiments.stage126wiring target/release/xumi
 ```
 
 [验收器](__main__.py)在 Linux x86-64 宿主使用 Python 3.10+、标准库和 Bubblewrap。每次通过 [isolated_run](../iteration/standalone.py) 清空环境、隔离网络，只挂载本次构建、基础运行库和临时输入目录。旧 Python 命令只在宿主读同一份相对路径输入，比较完整 JSON、生成源码和错接定位。

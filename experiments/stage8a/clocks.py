@@ -51,9 +51,9 @@ def event(work, binary, target, case, *, fault=False, comments=True):
     source = case.source.read_text()
     if fault:
         source = edit(source, "enable ? d : sample", "enable ? !d : sample")
-    (work / "input.xdl").write_text(source)
+    (work / "input.xum").write_text(source)
     (work / "tb.sv").write_text(events.bench(case))
-    command = [binary, "input.xdl"]
+    command = [binary, "input.xum"]
     if not comments:
         command.append("--no-source-comments")
     result, stages = lower(work, command, case.top, target)
@@ -71,13 +71,13 @@ def event(work, binary, target, case, *, fault=False, comments=True):
 def pair(work, binary, target, sample, *, board=None):
     width = sample.case.params["W"]
     design = interface(width)
-    files = {"Pair.xdl": sample.source, "Lane.xdl": pairs.LANE.read_text(),
-             "Counter.xdl": sample.leaf}
-    args = [binary, "Pair.xdl", "--lib", "Lane.xdl", "--lib", "Counter.xdl", "-P", f"W={width}"]
+    files = {"Pair.xum": sample.source, "Lane.xum": pairs.LANE.read_text(),
+             "Counter.xum": sample.leaf}
+    args = [binary, "Pair.xum", "--lib", "Lane.xum", "--lib", "Counter.xum", "-P", f"W={width}"]
     checks = {}
     if board:
-        constraints = {"Pair.xdlt": board.board, **dict(board.extras)}
-        files = {"Pair.xdl": board.top, "Lane.xdl": board.lane, "Counter.xdl": board.leaf,
+        constraints = {"Pair.xumt": board.board, **dict(board.extras)}
+        files = {"Pair.xum": board.top, "Lane.xum": board.lane, "Counter.xum": board.leaf,
                  **constraints}
         args += board_args(constraints)
     for name, source in files.items():
@@ -109,10 +109,10 @@ def pair(work, binary, target, sample, *, board=None):
 
 
 def bank(work, binary, target):
-    (work / "Bank.xdl").write_text(pairs.bank())
-    (work / "Counter.xdl").write_text(pairs.COUNTER.read_text())
+    (work / "Bank.xum").write_text(pairs.bank())
+    (work / "Counter.xum").write_text(pairs.COUNTER.read_text())
     (work / "tb.sv").write_text(pairs.testbench())
-    args = [binary, "Bank.xdl", "--lib", "Counter.xdl"]
+    args = [binary, "Bank.xum", "--lib", "Counter.xum"]
     result, stages = lower(work, args, "Bank", target)
     for phase, modules in stages.items():
         if phase == "raw":
@@ -126,8 +126,8 @@ def bank(work, binary, target):
 
 def transmit(work, binary, target, div, fault):
     source = uart.TOP.read_text()
-    (work / "UartTx.xdl").write_text(uart.shorten(source) if fault else source)
-    (work / "Fifo2.xdl").write_text(uart.FIFO.read_text())
+    (work / "UartTx.xum").write_text(uart.shorten(source) if fault else source)
+    (work / "Fifo2.xum").write_text(uart.FIFO.read_text())
     cases = [uart.schedule(name, div) for name in uart.CASES if (name == "fault") == fault]
     result, stages = lower(work, uart.command(binary, div), "UartTx", target)
     for phase, modules in stages.items():

@@ -18,7 +18,7 @@ LOCK = "extensions.lock"
 
 def launch(root, *args, code=0, error=None, reverse=False):
     paths = (RAM, IO) if reverse else (IO, RAM)
-    cmd = [sys.executable, "-S", "-m", "xdl_tools", "extensions",
+    cmd = [sys.executable, "-S", "-m", "xumi_tools", "extensions",
            *[x for p in paths for x in ("--extension", p)], *args]
     env = dict(os.environ, PYTHONPATH=str(root/"private host"), PYTHONSAFEPATH="1",
                PYTHONDONTWRITEBYTECODE="1", PYTHONNOUSERSITE="1")
@@ -37,18 +37,18 @@ def execute(root, tool, *args, **kwargs):
 
 def install(out):
     root = out/"local workspace"
-    host = root/"private host"/"xdl_tools"
+    host = root/"private host"/"xumi_tools"
     host.mkdir(parents=True)
     for file in ("__init__.py", "__main__.py", "ir.py", "notices.py"):
-        copyfile(ROOT/"xdl_tools"/file, host/file)
+        copyfile(ROOT/"xumi_tools"/file, host/file)
     for name in ("project", "extensions", "mapping"):
-        copytree(ROOT/"xdl_tools"/name, host/name, ignore=ignore_patterns("__pycache__"))
+        copytree(ROOT/"xumi_tools"/name, host/name, ignore=ignore_patterns("__pycache__"))
     for source, target in (("ram", RAM), ("io", IO)):
         copytree(PACKAGES/source, root/target, ignore=ignore_patterns("__pycache__"))
     record = launch(root, "--write-lock", LOCK)
     moved = out/"other layout"
     root.rename(moved)
     require(launch(moved, "--locked", LOCK, reverse=True) == record, "relocation or order dependency")
-    require(not (moved/"private host"/"xdl_tools"/"iceio").exists() and set(record["packages"]) == {"ice40.ram", "ice40.io"},
+    require(not (moved/"private host"/"xumi_tools"/"iceio").exists() and set(record["packages"]) == {"ice40.ram", "ice40.io"},
             "unexpected built-in or package")
     return moved, record

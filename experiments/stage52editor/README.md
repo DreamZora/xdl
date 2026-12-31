@@ -5,7 +5,7 @@
 ```sh
 python3 -m unittest discover -s experiments/stage52editor -t .
 cargo build --locked --release --features experimental-native
-python3 -m experiments.stage52editor --compiler target/release/xdl --compare
+python3 -m experiments.stage52editor --compiler target/release/xumi --compare
 ```
 
 完整复测在临时目录中改写副本。以纯函数 `Pick` 的 64 对穷举输入、[两个公开工程](../stage52public) 的六种配置，共 1,970 组采样核对排版前后的解释执行和独立预期。每组先用新进程启动 V1，再运行两次 `editor fmt --write` 并重新启动 V1。保持行界、令牌和注释，第二次写回不变。要求源码位置确有变化，IR 与 timing 只忽略列号。关闭源码注释的双 RTL、RTLIL 和门级输出逐项相同。

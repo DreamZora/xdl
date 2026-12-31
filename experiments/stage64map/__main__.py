@@ -6,8 +6,8 @@ from pathlib import Path
 import shutil
 
 from extensions.ihp.sg13g2.engine.timing.sg13g2 import LIBRARIES, LIBRARY_PREFIX, TYPICAL
-from xdl_tools.coverage import decode, require
-from xdl_tools.replay.runner import replay, run
+from xumi_tools.coverage import decode, require
+from xumi_tools.replay.runner import replay, run
 from ..stage7d.measure import digest
 from . import DFF, HERE, TOP, delivery
 from .reset import probes

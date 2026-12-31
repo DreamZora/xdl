@@ -23,7 +23,7 @@ class Compiler:
         out = work / f"dut.{target}"
         if out.exists() or out.is_symlink():
             raise ValueError("stale output")
-        src = work / "input.xdl"
+        src = work / "input.xum"
         src.write_text(source)
         cmd = [str(self.executable)]
         if self.reference:
@@ -41,7 +41,7 @@ class Compiler:
         if error:
             if proc.returncode <= 0 or out.exists() or out.is_symlink():
                 raise ValueError(f"expected {error} with no output, exit {proc.returncode}")
-            if not re.search(r"input\.xdl:\d+:\d+: " + error + r"\b", proc.stderr):
+            if not re.search(r"input\.xum:\d+:\d+: " + error + r"\b", proc.stderr):
                 raise ValueError(f"expected {error} with location, got {proc.stderr}")
             return proc.stderr.strip(), elapsed
         if proc.returncode:
@@ -71,9 +71,9 @@ def exercise(compiler, case, target, *, source=None, fault=None, comments=True):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         rtl, ms = compiler.invoke(work, source, case.params, target, comments=comments)
-        if comments and not re.search(r"// xdl:[^\n]*input\.xdl:\d+:\d+", rtl):
+        if comments and not re.search(r"// xumi:[^\n]*input\.xum:\d+:\d+", rtl):
             raise ValueError("missing source filename and coordinates")
-        if not comments and "// xdl:" in rtl:
+        if not comments and "// xumi:" in rtl:
             raise ValueError("source comments not disabled")
         stats = {"compile_ms": ms, "sha256": sha256(rtl.encode()).hexdigest()}
         try:
@@ -90,11 +90,11 @@ def exercise(compiler, case, target, *, source=None, fault=None, comments=True):
 
 def trace_check(compiler, case, target):
     def locations(rtl):
-        found = re.findall(r"// xdl:(?:[^\n]*:)?(\d+):(\d+)", rtl)
+        found = re.findall(r"// xumi:(?:[^\n]*:)?(\d+):(\d+)", rtl)
         return [(int(line), int(column)) for line, column in found]
 
     def strip(rtl):
-        return re.sub(r"[ \t]*// xdl:.*", "", rtl)
+        return re.sub(r"[ \t]*// xumi:.*", "", rtl)
 
     stats, first = exercise(compiler, case, target)
     moved, second = exercise(compiler, case, target, source="// one\n// two\n" + case.source.read_text())
@@ -110,7 +110,7 @@ def trace_check(compiler, case, target):
 
 
 def check_domain(compiler):
-    source = (ROOT / "examples/clocks/level.xdl").read_text()
+    source = (ROOT / "examples/clocks/level.xum").read_text()
     with TemporaryDirectory() as tmp:
         data, _ = compiler.invoke(Path(tmp), source, {}, "ir")
     ir = json.loads(data)
@@ -132,7 +132,7 @@ def diagnostic(compiler, source, params, code, terms):
     with TemporaryDirectory() as tmp:
         error, _ = compiler.invoke(Path(tmp), source, params, "ir", error=code)
     location, *required = terms
-    match = re.search(r"input\.xdl:" + re.escape(location) + ": " + code + r": (.*)", error)
+    match = re.search(r"input\.xum:" + re.escape(location) + ": " + code + r": (.*)", error)
     if not match or any(not re.search(r"\b" + re.escape(term) + r"\b", match[1]) for term in required):
         raise ValueError(f"incomplete diagnostic: {error}")
     return {"diagnostic": code}

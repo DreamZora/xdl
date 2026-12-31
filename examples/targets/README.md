@@ -1,11 +1,11 @@
 # 同一电路，两个速度等级
 
-[demo](demo.xdl) 的 `fast` 经过一个缓冲器，`slow` 经过两个。先在仓库根检查两种输入和[传递依赖锁](xdl.lock)：
+[demo](demo.xum) 的 `fast` 经过一个缓冲器，`slow` 经过两个。先在仓库根检查两种输入和[传递依赖锁](xumi.lock)：
 
 ```sh
 d=examples/targets
-xdl project "$d/xdl.toml" --locked
-xdl wiring check "$d/chain.json" "$d/demo.xdl" --lib "$d/Buffer.xdl"
+xumi project "$d/xumi.toml" --locked
+xumi wiring check "$d/chain.json" "$d/demo.xum" --lib "$d/Buffer.xum"
 ```
 
 把第二级的 `data = a.y` 换成 `data = x`，两个输出仍与输入相同，仿真会通过。[接线检查](chain.json)能在 `demo.b.data` 指出旁路。
@@ -14,7 +14,7 @@ xdl wiring check "$d/chain.json" "$d/demo.xdl" --lib "$d/Buffer.xdl"
 
 ```sh
 out=$(mktemp -d)
-xdl project "$d/xdl.toml" --locked --emit v > "$out/logic.v"
+xumi project "$d/xumi.toml" --locked --emit v > "$out/logic.v"
 yosys -qp "read_verilog $out/logic.v; techmap -map $d/buffer_map.v; select -assert-count 2 demo/t:BUF; select demo; write_verilog -selected -noattr $out/mapped.v"
 for view in slow fast; do
     VIEW="$d/$view.lib" NETLIST="$out/mapped.v" sta -no_init -no_splash -exit "$d/paths.tcl"

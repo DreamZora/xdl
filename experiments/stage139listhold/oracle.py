@@ -1,4 +1,4 @@
-"""Use a connector pin schedule, not XDL's table expressions, as the oracle."""
+"""Use a connector pin schedule, not Xumi's table expressions, as the oracle."""
 from random import Random
 
 
@@ -35,7 +35,7 @@ def loom(w):
 
 def display(mode):
     # Two independent panels use the same raw connector. First expected outputs
-    # consume every possible 12-bit input, not a derived XDL layout.
+    # consume every possible 12-bit input, not a derived Xumi layout.
     low_to_high = {
         "start": (1, 2, 4, 7, 9, 11),
         "answer": (8, 10, 11, 2, 3, 6),

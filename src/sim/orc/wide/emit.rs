@@ -6,7 +6,7 @@ use crate::sim::plan::Instruction::{self, *};
 use std::fmt::Write;
 
 pub(super) fn compile(code: &[Instruction], slots: &[Slot], track: bool) -> String {
-    let mut ir = String::from("define void @xdl_replay(ptr noalias readonly %banks, ptr noalias %values, ptr noalias %unknown, i64 %count, i64 %init) {\nentry:\n");
+    let mut ir = String::from("define void @xumi_replay(ptr noalias readonly %banks, ptr noalias %values, ptr noalias %unknown, i64 %count, i64 %init) {\nentry:\n");
     for (i, slot) in slots.iter().enumerate() {
         for (prefix, plane) in [("v", "values"), ("x", "unknown")]
             .into_iter()

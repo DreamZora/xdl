@@ -1,5 +1,5 @@
 //! Shared expression lowering and the implicit-edge batch loop.
-//! Arithmetic wraps at the XDL width, independent of the ABI buffers.
+//! Arithmetic wraps at the Xumi width, independent of the ABI buffers.
 //! All identifiers are local counters; no source names enter the IR.
 use crate::{
     ir::Op,
@@ -141,7 +141,7 @@ pub(super) fn lower(sim: &Interpreter<'_>) -> (String, Layout) {
     }
     let mut b = Builder::default();
     b.ir.push_str(
-        "define void @xdl_replay(ptr noalias readonly %inputs, ptr noalias %outputs, \
+        "define void @xumi_replay(ptr noalias readonly %inputs, ptr noalias %outputs, \
          ptr noalias %state, i64 %count, i64 %initialized) {\nentry:\n",
     );
     // Keep registers in SSA for the original fast path. A fallible kernel

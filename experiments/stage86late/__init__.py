@@ -2,8 +2,8 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from xdl_tools.coverage import decode, require
-from xdl_tools.project import digest, encoded
+from xumi_tools.coverage import decode, require
+from xumi_tools.project import digest, encoded
 from ..stage86edges import FILES, REQUEST, fingerprint
 from ..stage86edges.__main__ import RESULTS, compilers
 from ..stage86edges.cases import CHANGES, ORDER, ROOT, Step

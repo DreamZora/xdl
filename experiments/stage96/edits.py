@@ -3,7 +3,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from xdl_tools.wiring.check import verify
+from xumi_tools.wiring.check import verify
 from ..stage6a.oracle import vectors_text
 from . import HERE, cases, pipeline
 from .runner import EMIT, MANUAL, equal, files, session
@@ -108,17 +108,17 @@ def mutations(name):
 
 def edited_inputs(work, compiler, case, texts, req):
     for label, old, new, expected in mutations(case.name):
-        file = "slot.xdl" if label == "priority" else req["top"]
+        file = "slot.xum" if label == "priority" else req["top"]
         equal(texts[file].count(old), 1, label)
         changed = texts[file].replace(old, new)
         yield label, dict(req, overlays={str(work / file): changed}), expected
     if case.domains:
         groups, _ = files(case, "grouped")
-        key = "slot.xdl"
+        key = "slot.xum"
         groups[key] = groups[key].replace("valid: bit, data: uint[W]", "data: uint[W], valid: bit")
         overlay = {str(work / file): body for file, body in groups.items()}
         yield "record_order", dict(req, overlays=overlay), "E_TYPE"
-        path = work / "domains.xdl"
+        path = work / "domains.xum"
         path.write_text((HERE / path.name).read_text())
         good = dict(version=1, top=path.name, emit=EMIT)
         baseline, = session(work, compiler, [good])
@@ -205,7 +205,7 @@ def run(compiler):
     for top in MANUAL:
         group = [c for c in all_cases if c.name == top]
         equal(group[0].params, MANUAL[top], top)
-        with TemporaryDirectory(prefix="xdl-96-") as folder:
+        with TemporaryDirectory(prefix="xumi-96-") as folder:
             work = Path(folder)
             results[top] = edit_cycle(work, compiler, group[0])
             results[top]["resize"] = resize(work, compiler, group)

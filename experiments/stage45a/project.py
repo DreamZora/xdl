@@ -33,7 +33,7 @@ def verify_sim(lines, rows, engine):
 
 
 def clean(work, args, source, rows, hold):
-    (work/"Qualifier.xdl").write_text(source)
+    (work/"Qualifier.xum").write_text(source)
     result = run(work, *args, "--sim", "rows.jsonl", "--batch-size", "37")
     verify_sim(list(map(json.loads, result.splitlines())), rows, "interpreter")
     artifacts = {fmt: run(work, *args, "--emit", fmt) for fmt in FORMATS}
@@ -47,7 +47,7 @@ def clean(work, args, source, rows, hold):
     require(reply["ok"] and set(reply["verified"]) == {"map", *FORMATS}, "file verification")
     info = summary(artifacts["ir"], hold)
     info.update(map=digest(work/"map.json"), bytes=len(source.encode()),
-                lines=len(source.splitlines()), source=digest(work/"Qualifier.xdl"))
+                lines=len(source.splitlines()), source=digest(work/"Qualifier.xum"))
     return artifacts, info
 
 
@@ -57,22 +57,22 @@ def inject(work, args, source, hold, engine):
         (">= limit", "> limit", 2*hold+3, 1),
     ):
         require(source.count(old) == 1, "ambiguous edit")
-        (work/"Qualifier.xdl").write_text(source.replace(old, new))
+        (work/"Qualifier.xum").write_text(source.replace(old, new))
         run(work, *args, "--sim", "rows.jsonl", "--engine", engine, "--batch-size", "37",
             status=1, log="fault.log")
         message = (work/"fault.log").read_text()
         require(f"E_MISMATCH: sample {sample} phase=after signal=a expected={want} actual={1-want}"
                 in message, message[:400])
-    (work/"Qualifier.xdl").write_text(source)
+    (work/"Qualifier.xum").write_text(source)
 
 
 def project(work, builds, hold, rows):
     work.mkdir()
     plain, typed, jit = builds
     regular, marked = sources()
-    (work/"DualFilter.xdl").write_text((HERE/"DualFilter.xdl").read_text())
+    (work/"DualFilter.xum").write_text((HERE/"DualFilter.xum").read_text())
     (work/"rows.jsonl").write_text(encoded(rows))
-    args = ("DualFilter.xdl", "--lib", "Qualifier.xdl", "-P", f"HOLD={hold}")
+    args = ("DualFilter.xum", "--lib", "Qualifier.xum", "-P", f"HOLD={hold}")
     results = dict(samples=len(rows), vectors=digest(work/"rows.jsonl"),
                    first_after_a=dict(early=hold, late=2*hold+3))
     snapshots = {}
@@ -89,12 +89,12 @@ def project(work, builds, hold, rows):
         else:
             snapshots[mode], results[mode] = artifacts, info
 
-    request = encoded([dict(version=1, top="DualFilter.xdl", libs=["Qualifier.xdl"],
+    request = encoded([dict(version=1, top="DualFilter.xum", libs=["Qualifier.xum"],
                             params=dict(HOLD=hold), sim="rows.jsonl", emit=[*FORMATS, "ir"])]).encode()
     warm = launch(work, [typed, "--session-v1"])
     try:
         for mode, reuse in (("ordinary", False), ("typed", False), ("typed", True), ("ordinary", False)):
-            (work/"Qualifier.xdl").write_text(marked if mode == "typed" else regular)
+            (work/"Qualifier.xum").write_text(marked if mode == "typed" else regular)
             warm.stdin.write(request)
             warm.stdin.flush()
             response = json.loads(warm.stdout.readline())

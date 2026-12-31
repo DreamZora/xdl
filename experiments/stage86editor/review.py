@@ -2,7 +2,7 @@
 from collections import Counter
 import re
 
-from xdl_tools.coverage import decode, require
+from xumi_tools.coverage import decode, require
 from ..stage86accept.__main__ import UNIT_TRAVERSAL
 from ..stage86edits import RC2
 from ..stage90resident import fingerprint

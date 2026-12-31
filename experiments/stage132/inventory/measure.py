@@ -38,7 +38,7 @@ def measure(root, compiler):
                      for i, row in enumerate(rows, 1)]
         traces[d].append(dict(status='ok', engine='interpreter', checked=14, samples=14))
         for arm in ARMS:
-            packet = dict(version=1, top=f'{arm}.xdl', params=dict(D=d), emit=[], sim=name)
+            packet = dict(version=1, top=f'{arm}.xum', params=dict(D=d), emit=[], sim=name)
             packets[arm, d] = (json.dumps(packet) + '\n').encode()
 
     def start():
@@ -55,7 +55,7 @@ def measure(root, compiler):
     with ExitStack() as stack:
         warm = {}
         for arm in ARMS:
-            (root / f'{arm}.xdl').write_bytes((HERE / f'{arm}.xdl').read_bytes())
+            (root / f'{arm}.xum').write_bytes((HERE / f'{arm}.xum').read_bytes())
             t = perf_counter_ns()
             warm[arm] = stack.enter_context(start())
             report['first_ns'][arm] = request(warm[arm], packets[arm, 8], traces[8]) - t

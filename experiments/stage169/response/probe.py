@@ -100,11 +100,11 @@ def exercise(work, box, engine, synth):
     require(result["blocked"]["held"] == 2, result)
     # Bypassing the second slot is legal and also preserves the short fabric
     # trace. The separate blocked test must reject the change on src_ready.
-    source = (work / "reply_path.xdl").read_text()
+    source = (work / "reply_path.xum").read_text()
     require(source.count("MODE = 2") == 1, "expected one explicit cut")
-    (work / "bypass.xdl").write_text(source.replace("MODE = 2", "MODE = 4"))
-    bypass = [*box, "bypass.xdl", *REPLY[1:]]
-    reason = call(work, *box, "wiring", "check", "reply.json", "bypass.xdl", *REPLY[1:], fails=True)
+    (work / "bypass.xum").write_text(source.replace("MODE = 2", "MODE = 4"))
+    bypass = [*box, "bypass.xum", *REPLY[1:]]
+    reason = call(work, *box, "wiring", "check", "reply.json", "bypass.xum", *REPLY[1:], fails=True)
     require("reply_path.spill.MODE: expected 2, got 4" in reason, reason)
     bad = subprocess.run([*bypass, "--events", "path.jsonl", "--engine", engine],
                          cwd=work, capture_output=True, text=True, timeout=30)

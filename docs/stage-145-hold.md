@@ -6,9 +6,9 @@
 
 ## 第三轮：并行表计
 
-[显式版](../experiments/stage145hold/explicit/calibrate.xdl)要维护两种乘积、两种累加。换成[泛型版](../experiments/stage145hold/generic/calibrate.xdl)，一个数值函数能算两种全积；具体的投影函数在本模块里从 `Lane` 取值并决定如何解释符号，泛型函数看不到记录字段。
+[显式版](../experiments/stage145hold/explicit/calibrate.xum)要维护两种乘积、两种累加。换成[泛型版](../experiments/stage145hold/generic/calibrate.xum)，一个数值函数能算两种全积；具体的投影函数在本模块里从 `Lane` 取值并决定如何解释符号，泛型函数看不到记录字段。
 
-```xdl
+```xumi
 fn product[A: type(int), B: type(int)](x: A, k: B) -> auto {
     return mul(x, k)
 }

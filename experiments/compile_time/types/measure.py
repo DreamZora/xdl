@@ -15,8 +15,8 @@ from .specialize import SOURCE, specialize
 
 
 def measure(work, exe):
-    source = (HERE / "flow/stream.xdl").read_text()
-    query = (PLAIN / "frame_mark.xdl").read_text().replace("uint[2 + K]", "uint[$packed_width(Mark) + K]")
+    source = (HERE / "flow/stream.xum").read_text()
+    query = (PLAIN / "frame_mark.xum").read_text().replace("uint[2 + K]", "uint[$packed_width(Mark) + K]")
     template = SOURCE.read_text()
     names = ("direct", "control", "generic")
     forms = {name: template if name == "generic" else query for name in names}
@@ -25,7 +25,7 @@ def measure(work, exe):
                 for i, row in enumerate(vectors, 1)]
     expected.append(dict(checked=len(vectors), engine="interpreter", samples=len(vectors), status="ok"))
     (work / "rows.jsonl").write_text("".join(json.dumps(v)+"\n" for v in vectors))
-    top, leaf = "stream.xdl", "frame_mark.xdl"
+    top, leaf = "stream.xum", "frame_mark.xum"
     req = dict(version=1, top=top, libs=[leaf], sim="rows.jsonl", emit=[])
     results = dict(cpu=sorted(sched_getaffinity(0)), initial_load=getloadavg()[0])
     for name in names:

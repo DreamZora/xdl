@@ -135,7 +135,7 @@ class Ledger(unittest.TestCase):
                     key = f"{design.key}/{mode}/{name or 'clean'}"
                     result = cases[key]
                     text, fault = inject(design, mode, name)
-                    self.assertEqual(result["files"]["Ledger.xdl"], sha256(text.encode()).hexdigest())
+                    self.assertEqual(result["files"]["Ledger.xum"], sha256(text.encode()).hexdigest())
                     self.assertEqual(result["vectors"], vector_hash)
                     self.assertEqual(result["samples"], len(design.vectors))
                     self.assertEqual(result["fault"], list(fault) if fault else None)

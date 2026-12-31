@@ -1,4 +1,4 @@
-"""Replay explicit and generated XDL, keeping independent endpoint and clock checks."""
+"""Replay explicit and generated Xumi, keeping independent endpoint and clock checks."""
 import argparse
 from dataclasses import replace
 from hashlib import sha256
@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from xdl_tools.wiring.check import verify
+from xumi_tools.wiring.check import verify
 from ..axi_lite.replay import simulation
 from ..baselines.runner import check_fault, hardware, project
 from ..stage5.runner import edit
@@ -85,7 +85,7 @@ def inject(work, command, fixture, wires):
         report["wrong_order"] = reject(lambda: verify(intent(top), {}, ir, mapping), "pair.left_valid")
         path.write_text(original)
     if top == "RoundRobinTx":
-        grant = work / "Grant.xdl"
+        grant = work / "Grant.xum"
         source = grant.read_text()
         old, new, cycle, pin, got = tx.FAULTS["ignored_backpressure"]
         grant.write_text(edit(source, old, new))
@@ -119,7 +119,7 @@ def evaluate(work, compiler, top, synth, logical):
         raise ValueError("duplicated field")
     report = dict(samples=len(rows), bits=bits, groups=len(LINKS[top]), connections=len(wires),
                   forms=dict(explicit=len(original.encode()), expanded=path.stat().st_size,
-                             template=(HERE / "templates" / (top + ".xdl.in")).stat().st_size),
+                             template=(HERE / "templates" / (top + ".xum.in")).stat().st_size),
                   origin=next(iter(origins.values())), inputs={p.name: digest(p) for p in spec.SOURCES},
                   vectors=digest(work / "vectors.jsonl"), candidate=digest(path),
                   faults=inject(work, command, fixture, wires))
@@ -147,7 +147,7 @@ def evaluate(work, compiler, top, synth, logical):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--hardware", action="store_true", help="also replay before and after Yosys synthesis")
     cli.add_argument("--logical", action="store_true", help="include 20b logical import and 20c manifest")
     args = cli.parse_args()

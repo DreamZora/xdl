@@ -1,4 +1,4 @@
-//! The xdl-stream-prefix-v1 wire format is independent of session failure bundles.
+//! The xumi-stream-prefix-v1 wire format is independent of session failure bundles.
 //! Rebuild from local arguments only, never from paths or commands in the witness.
 use super::{monitor, Options, Spec};
 use crate::{read_source, vectors, Files};
@@ -8,10 +8,10 @@ use serde::Serialize;
 use serde_json::{json, value::RawValue, Map, Value};
 use sha2::{Digest, Sha256};
 use std::{env, fs, io, num::NonZeroUsize};
-use xdl::project::{Build, Project};
-use xdl::sim::{ObservedBits, Values};
+use xumi::project::{Build, Project};
+use xumi::sim::{ObservedBits, Values};
 
-const FORMAT: &str = "xdl-stream-prefix-v1";
+const FORMAT: &str = "xumi-stream-prefix-v1";
 const LIMIT: usize = 100_000;
 
 // Keep arbitrary-width JSON integers exact. Reject duplicate keys even in
@@ -77,7 +77,7 @@ fn executable() -> Result<String, String> {
                 .filter(|p| p.components().count() > 1)
                 .ok_or(e)
         })
-        .map_err(|e| format!("cannot locate running xdl: {e}"))?;
+        .map_err(|e| format!("cannot locate running xumi: {e}"))?;
     let bytes = fs::read(&path).map_err(|e| format!("{}: {e}", path.display()))?;
     Ok(hex_digest(&bytes))
 }

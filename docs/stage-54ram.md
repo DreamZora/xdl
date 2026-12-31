@@ -1,23 +1,23 @@
 # 54d　通过独立扩展验证 HX1K RAM 和引脚
 
-**两个包都能随工程搬移。** [`ice40.ram`](../extensions/ice40/ram/package.toml)提供单块映射和初值反查，[`ice40.io`](../extensions/ice40/io/package.toml)提供原始模型的四态引脚回放。工程显式选择包、设计、仿真方言和预期。两个包不导入 `experiments`。旧 `xdl_tools.iceio` 仅保留导入及命令兼容，新调用使用扩展分发器。
+**两个包都能随工程搬移。** [`ice40.ram`](../extensions/ice40/ram/package.toml)提供单块映射和初值反查，[`ice40.io`](../extensions/ice40/io/package.toml)提供原始模型的四态引脚回放。工程显式选择包、设计、仿真方言和预期。两个包不导入 `experiments`。旧 `xumi_tools.iceio` 仅保留导入及命令兼容，新调用使用扩展分发器。
 
 ## 直接调用
 
-Python 3.11+，已构建的 `xdl`，按 [52m](stage-52mapping.md) 配置 Yosys 0.52 和 ABC。以下结构检查使用未指定镜像的标准库，`known_bits` 按实际配置计算。独立脚本与模型只在明确请求后运行，请使用可信输入。
+Python 3.11+，已构建的 `xumi`，按 [52m](stage-52mapping.md) 配置 Yosys 0.52 和 ABC。以下结构检查使用未指定镜像的标准库，`known_bits` 按实际配置计算。独立脚本与模型只在明确请求后运行，请使用可信输入。
 
 ```bash
 w=$(mktemp -d)
-python3 -m xdl_tools extensions --extension extensions/ice40/ram \
+python3 -m xumi_tools extensions --extension extensions/ice40/ram \
   --extension extensions/ice40/io --write-lock "$w/devices.lock"
-tools=(python3 -m xdl_tools extensions --extension extensions/ice40/io \
+tools=(python3 -m xumi_tools extensions --extension extensions/ice40/io \
        --extension extensions/ice40/ram --locked "$w/devices.lock")
-"${tools[@]}" --run ice40.ram:map -- stdlib/std/XMaskedReadOld.xdl \
-  -P W=16 -P D=256 --compiler target/release/xdl --out "$w/map"
+"${tools[@]}" --run ice40.ram:map -- experiments/stdlib/std/XMaskedReadOld.xum \
+  -P W=16 -P D=256 --compiler target/release/xumi --out "$w/map"
 "${tools[@]}" --run ice40.ram:inspect -- "$w/map/mapped.json" --top XMaskedReadOld
 ```
 
-`map` 固定[目标配置](../extensions/ice40/ram/hx1k.toml)和硬块请求，沿用[通用映射](../xdl_tools/mapping/__main__.py)的镜像、库、参数和 `--check` 重新构建。只接受一个 256×16 的 `read_old` 存储，要求映射到一个 `SB_RAM40_4K`。显式 `--logic` 选择普通门级对照。不自动回退，不替工程选择读新值旁路。
+`map` 固定[目标配置](../extensions/ice40/ram/hx1k.toml)和硬块请求，沿用[通用映射](../xumi_tools/mapping/__main__.py)的镜像、库、参数和 `--check` 重新构建。只接受一个 256×16 的 `read_old` 存储，要求映射到一个 `SB_RAM40_4K`。显式 `--logic` 选择普通门级对照。不自动回退，不替工程选择读新值旁路。
 
 `inspect` 读取平坦映射网表，检查块数、读写模式、共同的上升沿时钟、端口方向和位数，以及 16 个读数据网络是否独立。加 `--image 文件` 可将物理初始化字段逐位对照逻辑地址顺序的 256 行十六进制字，每行 1～4 位十六进制数字。缺少镜像时只计已知位，X 保持未知。上面的标准库实测为 `image_checked=false`、`known_bits=0`。该步骤不能单独证明源码绑定、掩码逻辑、功能或时序。
 
@@ -40,11 +40,11 @@ tools=(python3 -m xdl_tools extensions --extension extensions/ice40/io \
 在[52R 的重建步骤](../experiments/stage52ram/README.md#从仓库根复现)之后，复用同一个 `$p`、三份已构建编译器以及 `rebuild`、`check` 目录。52R 比对历史归档时单列编译器摘要差异，54d 首次复测使用的默认、SV 转发与字级转发程序分别为 `9078f48c`、`87039a38`、`2d3f5c5e` 开头。[54f](stage-54.md#合并复测)用 `d5135836`、`a8341516`、`8ea5633b` 重建 39b 并完整复跑，扩展报告逐字节一致。各步均需新输出目录。模型为原始 `cells_sim.v`。
 
 ```bash
-model="${XDL_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v"
+model="${XUMI_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v"
 python3 -m experiments.stage53io --build "$p/rebuild" --model "$model" \
   --out "$p/check-io" --jobs 6 --compare
 python3 -m experiments.stage54ram --build "$p/rebuild" --ram "$p/check" \
-  --io "$p/check-io" --compiler "$p/default/release/xdl" --model "$model" \
+  --io "$p/check-io" --compiler "$p/default/release/xumi" --model "$model" \
   --out "$p/moved" --jobs 6 --compare
 python3 -m unittest discover -s experiments/stage54ram -t .
 ```
@@ -53,7 +53,7 @@ python3 -m unittest discover -s experiments/stage54ram -t .
 
 ```bash
 d="$p/rebuild/256_forward_sv"
-python3 -m xdl_tools extensions --extension extensions/ice40/io \
+python3 -m xumi_tools extensions --extension extensions/ice40/io \
   --run ice40.io:replay -- --mode verilog-2005 --model "$model" \
   --netlist "$d/routed.v" --bench "$d/bench.sv" --input "$d/stimulus.txt" \
   --expected "$p/check-io/256_forward_sv/base/expected.log" --out "$p/one"

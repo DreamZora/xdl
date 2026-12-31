@@ -22,9 +22,9 @@ python3 -m experiments.stage52ai --packet "$task" --out "$packet"
 
 按 `a-native`、`b-plain`、`b-native` 和 `a-plain` 顺序分别创建不同题包，只发某一份目录给一个新会话。将下文的“目录”替换为对应绝对路径。
 
-> 你是一名独立作答者。题包位置为目录。仅可访问该目录，禁止读取其他材料、搜索、编译、测试、调用其他代理或提交 Git。请先用一个 shell 调用进入该目录并执行 `date +%s%N > start; cat TASK.txt *.xdl`，然后在 300 秒内依据题面修改目录内的指定 XDL 文件，保留其文件名。文件写完立刻执行 `date +%s%N > end`。不要修改或新增其他文件。首稿交出后不可再改，回复已交即可。
+> 你是一名独立作答者。题包位置为目录。仅可访问该目录，禁止读取其他材料、搜索、编译、测试、调用其他代理或提交 Git。请先用一个 shell 调用进入该目录并执行 `date +%s%N > start; cat TASK.txt *.xum`，然后在 300 秒内依据题面修改目录内的指定 Xumi 文件，保留其文件名。文件写完立刻执行 `date +%s%N > end`。不要修改或新增其他文件。首稿交出后不可再改，回复已交即可。
 
-收到作答后运行 `python3 -m experiments.stage52ai.receive "$task" "$packet" --candidate "$trial"`。该命令先封存首稿、时间戳与额外变更，再返回公开编译诊断。若失败，原会话仅可在收到首条诊断后重新计时，覆盖题包内的时间戳和 XDL，再运行相同接收命令并追加 `--repair`。统一评分前先提交接收的原始文件。
+收到作答后运行 `python3 -m experiments.stage52ai.receive "$task" "$packet" --candidate "$trial"`。该命令先封存首稿、时间戳与额外变更，再返回公开编译诊断。若失败，原会话仅可在收到首条诊断后重新计时，覆盖题包内的时间戳和 Xumi，再运行相同接收命令并追加 `--repair`。统一评分前先提交接收的原始文件。
 
 ```sh
 work=$(mktemp -d "$PWD/target/edits52-XXXXXXXX")

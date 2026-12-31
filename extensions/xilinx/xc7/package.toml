@@ -3,8 +3,8 @@ name = "xilinx.xc7"
 version = "1.0.0"
 
 [files]
-index = "Logic.xdl"
-mux = "Mux4.xdl"
+index = "Logic.xum"
+mux = "Mux4.xum"
 
 [libraries]
 logic = "index"

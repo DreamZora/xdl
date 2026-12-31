@@ -1,4 +1,4 @@
-"""Two pin-level oracles independent of XDL, exported monitors and the emitted RTL."""
+"""Two pin-level oracles independent of Xumi, exported monitors and the emitted RTL."""
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -19,11 +19,11 @@ class Case:
 
     @property
     def args(self):
-        return [self.top + ".xdl", "--lib", self.child.name]
+        return [self.top + ".xum", "--lib", self.child.name]
 
     @property
     def files(self):
-        return {self.top + ".xdl": (HERE / (self.top + ".xdl")).read_text(),
+        return {self.top + ".xum": (HERE / (self.top + ".xum")).read_text(),
                 self.child.name: self.child.read_text(),
                 "example.v": (HERE / (self.top + "_tb.v")).read_text()}
 
@@ -45,8 +45,8 @@ def echoes():
 
 
 def cases():
-    yield Case("capture", HERE.parent / "hdl_history/Trial.xdl",
+    yield Case("capture", HERE.parent / "hdl_history/Trial.xum",
                dict(rst=1, flush=1, en=1, valid=1, data=13), dict(frame=14),
                list(samples(13, 2, False)), ("low_tag", "cleared", "held"), 42)
-    yield Case("relay", HERE / "reverse_byte.xdl", dict(rst=1, code=8),
+    yield Case("relay", HERE / "reverse_byte.xum", dict(rst=1, code=8),
                dict(echo=8), list(echoes()), ("round_trip",), 16)

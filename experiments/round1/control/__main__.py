@@ -10,7 +10,7 @@ from ...stage7d.measure import digest, version
 from .priority import render
 from .reference import INPUTS, OUTPUTS, suite
 
-DUT = Path(__file__).with_name("Launch.xdl")
+DUT = Path(__file__).with_name("Launch.xum")
 FAULTS = {
     "busy_restart": (DUT.name, "start & !occupied", "start",
                      (4, "after", "launched", 0, 1)),

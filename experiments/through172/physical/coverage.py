@@ -1,4 +1,4 @@
-"""Count live LC timing checks and trace each XDL two-stage level synchronizer."""
+"""Count live LC timing checks and trace each Xumi two-stage level synchronizer."""
 from collections import Counter
 import re
 

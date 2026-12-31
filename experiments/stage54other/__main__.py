@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-TOP = Path("examples/stage54other/StatusMux.xdl")
+TOP = Path("examples/stage54other/StatusMux.xum")
 PACKAGE = Path("extensions/xilinx/xc7")
 BENCH = Path(__file__).with_name("scan.v").resolve()
 BINDING = "xilinx.xc7.mux"
@@ -40,7 +40,7 @@ def run(*args, cwd=None, code=0):
 def interpret(compiler, work):
     stimuli = work / "vectors.jsonl"
     stimuli.write_text("".join(json.dumps(v) + "\n" for v in VECTORS))
-    command = [compiler, TOP, "--library", f"xilinx.xc7.logic={PACKAGE}/Logic.xdl"]
+    command = [compiler, TOP, "--library", f"xilinx.xc7.logic={PACKAGE}/Logic.xum"]
     rows = [json.loads(line) for line in run(*command, "--sim", stimuli).splitlines()]
     summary = rows.pop()
     require(summary == dict(checked=64, samples=64, engine="interpreter", status="ok"), summary)
@@ -108,12 +108,12 @@ def check_verification(root, cells):
 
 def experiment(compiler, cells, work):
     def bind(name, package=PACKAGE, *, top=TOP, verify=True, code=0):
-        return run(sys.executable, "-m", "xdl_tools", "bind", top, "--compiler", compiler,
+        return run(sys.executable, "-m", "xumi_tools", "bind", top, "--compiler", compiler,
                    "--extension", package, "--device", "xc7", "--model", f"{BINDING}={cells}",
                    "--out", work / name, *(["--verify"] if verify else []), code=code)
 
     # Recreate the original authoring error without changing the checked-in project.
-    first = work / "StatusMux.xdl"
+    first = work / "StatusMux.xum"
     first.write_text(TOP.read_text().replace("index", "channel"))
     failure = bind("initial", top=first, code=2)
     require("E_NAME:" in failure and "channel (reserved word)" in failure, failure)

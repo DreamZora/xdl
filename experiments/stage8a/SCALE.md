@@ -4,12 +4,12 @@
 
 ## 从仓库根复测
 
-需 Python 3.10+、Yosys 和 Icarus。在空 PATH 中调用 release 版 XDL 生成两份 RTLIL，再由独立的 Yosys 进程读回。加 `--banks 32` 只复测最大配置。
+需 Python 3.10+、Yosys 和 Icarus。在空 PATH 中调用 release 版 Xumi 生成两份 RTLIL，再由独立的 Yosys 进程读回。加 `--banks 32` 只复测最大配置。
 
 ```sh
 cargo build --release --locked
 python3 -m unittest experiments.stage8a.test_scale
-python3 -m experiments.stage8a.scale --compiler target/release/xdl --json target/stage8a-scale.json
+python3 -m experiments.stage8a.scale --compiler target/release/xumi --json target/stage8a-scale.json
 ```
 
 ## 判据
@@ -21,7 +21,7 @@ python3 -m experiments.stage8a.scale --compiler target/release/xdl --json target
 
 ## 首测结果
 
-XDL 0.6.0、Yosys 0.52、Icarus 12.0。配对数值依次为字级和门级直出。
+Xumi 0.6.0、Yosys 0.52、Icarus 12.0。配对数值依次为字级和门级直出。
 
 | 组数 | 子实例 | 每快照拍数 | 两层状态位 | 原始单元 | 综合后总条数 | 其中层次元数据 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

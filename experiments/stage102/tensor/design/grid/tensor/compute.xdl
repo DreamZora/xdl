@@ -1,6 +1,0 @@
-library compute {
-    export panel from "panel.xdl"
-    private column from "column.xdl"
-    private mac from "mac.xdl"
-    private product from "product.xdl"
-}

@@ -6,7 +6,7 @@ mod common;
 use common::{build_case, check, decode, replay, Captures, Case, Vector};
 use serde_json::{json, Number};
 use std::{collections::BTreeMap, fs, time::Instant};
-use xdl::{ir::Role, sim::EventInterpreter};
+use xumi::{ir::Role, sim::EventInterpreter};
 
 #[derive(serde::Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -37,7 +37,7 @@ fn capture_events(sim: &mut EventInterpreter, rows: &[Vector]) -> Result<Capture
 }
 
 #[cfg(feature = "llvm-orc")]
-fn unpack(trace: &xdl::sim::OrcTrace) -> Captures {
+fn unpack(trace: &xumi::sim::OrcTrace) -> Captures {
     use num_bigint::BigUint;
     let mut values = Vec::new();
     let mut has_before = Vec::with_capacity(trace.len());

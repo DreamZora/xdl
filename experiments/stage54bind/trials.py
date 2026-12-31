@@ -15,7 +15,7 @@ def digest(path):
 
 
 def bind(compiler, source, out, device, extensions, *, model=None, select=(), error=None, verify=True):
-    args = [sys.executable, "-m", "xdl_tools", "bind", source, "--compiler", compiler,
+    args = [sys.executable, "-m", "xumi_tools", "bind", source, "--compiler", compiler,
             "--out", out, "--device", device]
     for package in extensions:
         args += ["--extension", package]
@@ -47,8 +47,8 @@ def origins(report, out, source, lanes, local, library, model, mapping, direct):
     manifest = package["bindings"]
     device = manifest["reg"]["device"]
     require(report["top"] == top and report["device"] == device and
-            report["format"] == "xdl-physical-bind-v1", "wrong binding target")
-    require(report["sources"] == mapping["sources"], "source lock differs from ordinary XDL")
+            report["format"] == "xumi-physical-bind-v1", "wrong binding target")
+    require(report["sources"] == mapping["sources"], "source lock differs from ordinary Xumi")
     rtl = (out/"bound.v").read_text().splitlines()
     defs, sites = report["definitions"], report["instances"]
     paths = {f"{top}.{lane}.stage": "reg" for lane in lanes}
@@ -66,7 +66,7 @@ def origins(report, out, source, lanes, local, library, model, mapping, direct):
         require(all(leaf[field] == spec[field] for field in
                     ("logical", "parameters", "cell", "input_pins", "output_pins", "behavior"))
                 and leaf.get("cell_parameters", {}) == spec.get("cell_parameters", {}), path)
-        origin = local/"Lane.xdl" if key == "reg" else source
+        origin = local/"Lane.xum" if key == "reg" else source
         parent, name = path.rsplit(".", 1)
         entry = mapping["definitions"][mapping["paths"][parent]]["instances"][name]
         require(Path(site["source"]).resolve() == origin and site["call"] == entry["source"]
@@ -90,15 +90,15 @@ def origins(report, out, source, lanes, local, library, model, mapping, direct):
 
 def design(work, compiler, model, *, renamed=False):
     work.mkdir()
-    source = EXAMPLE/"Bank.xdl"
+    source = EXAMPLE/"Bank.xum"
     lanes = ("left", "right")
     if renamed:
         content = source.read_text().replace("module Bank(", "module Rewired(")
-        source = work/"Rewired.xdl"
+        source = work/"Rewired.xum"
         lanes = ("first", "second")
         source.write_text(content.replace("left", lanes[0]).replace("right", lanes[1]))
     result = baseline(work, compiler, source, LOCAL)
-    mapping = json.loads(run(compiler, source, "--library", f"local.cells.logic={LOCAL/'Logic.xdl'}",
+    mapping = json.loads(run(compiler, source, "--library", f"local.cells.logic={LOCAL/'Logic.xum'}",
                              "--emit", "map"))
     for device, lib, prefix in (("lab", LOCAL, "local.cells"), ("ice40", ICE, "ice40.register")):
         physical = model if device == "ice40" else None
@@ -127,7 +127,7 @@ def design(work, compiler, model, *, renamed=False):
                                 **synth(out, source.stem, lanes, model, direct=True))
         error = bind(compiler, source, work/"invalid", "ice40", [LOCAL, faulty], model=model, error="E_SIM")
         require(all(part in error for part in ("ice40.register.reg", "Bank.left.stage", "Bank.right.stage",
-                                                "SampleReg.xdl", "case=", "expected=0 actual=1")), error)
+                                                "SampleReg.xum", "case=", "expected=0 actual=1")), error)
         result["direct"]["verification_error"] = "E_SIM"
     return result
 
@@ -146,22 +146,22 @@ def same_name(work, compiler):
 name = "other.cells"
 version = "1.0.0"
 [files]
-index = "Logic.xdl"
-sample = "SampleReg.xdl"
+index = "Logic.xum"
+sample = "SampleReg.xum"
 [libraries]
 logic = "index"
 """)
-    index = other/"Logic.xdl"
-    index.write_text('library Logic { export SampleReg from "SampleReg.xdl" }\n')
-    register = (LOCAL/"SampleReg.xdl").read_text()
-    (other/"SampleReg.xdl").write_text(register.replace("enable ? data", "enable ? !data"))
+    index = other/"Logic.xum"
+    index.write_text('library Logic { export SampleReg from "SampleReg.xum" }\n')
+    register = (LOCAL/"SampleReg.xum").read_text()
+    (other/"SampleReg.xum").write_text(register.replace("enable ? data", "enable ? !data"))
 
-    source = work/"Contrast.xdl"
-    top = (EXAMPLE/"Bank.xdl").read_text().replace("module Bank(", "module Contrast(")
+    source = work/"Contrast.xum"
+    top = (EXAMPLE/"Bank.xum").read_text().replace("module Bank(", "module Contrast(")
     source.write_text("import other.cells.logic as Other\n" + top.replace(
         "drive q_l =", "inst guard = Other.SampleReg(clk = clk, rst = rst, enable = en_r, data = !d_r)\n"
         "        drive q_l =").replace("drive q_r = right.q", "drive q_r = guard.q"))
-    command = (compiler, source, "--library", f"local.cells.logic={LOCAL/'Logic.xdl'}",
+    command = (compiler, source, "--library", f"local.cells.logic={LOCAL/'Logic.xum'}",
                "--library", f"other.cells.logic={index}")
     mapping = json.loads(run(*command, "--emit", "map"))
     out = work/"bound"

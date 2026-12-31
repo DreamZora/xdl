@@ -1,6 +1,6 @@
 # 97 存储与跨域组件验收
 
-用当前 `xdl` 检查三种调用。显式原生工程、`728c782b` 的旧试用键和小写试用键分别在独立目录编译。新调用者通过 `--library-root experiments/stage97/components/lib` 指定根。按实际源文件、特化参数、端口及触发关系检查来源。使用同一套独立输入和预期，不从任一被测版本采样产生参考值。
+用当前 `xumi` 检查三种调用。显式原生工程、`728c782b` 的旧试用键和小写试用键分别在独立目录编译。新调用者通过 `--library-root experiments/stage97/components/lib` 指定根。按实际源文件、特化参数、端口及触发关系检查来源。使用同一套独立输入和预期，不从任一被测版本采样产生参考值。
 
 | 调用者和输入 | 预期与反例 |
 | --- | --- |
@@ -12,15 +12,15 @@
 
 ## 从仓库根复测
 
-需要包含 `728c782b` 与历史样例的完整 Git 历史、Python 3.12+、Icarus、Yosys 及其 ABC 和原始数字模型，另建带 LLVM 21 的 ORC 程序。编译与解释仿真本身用单个 `xdl`。结果见[第 97 阶段记录](../../../../docs/stage-97-components-domain.md)。
+需要包含 `728c782b` 与历史样例的完整 Git 历史、Python 3.12+、Icarus、Yosys 及其 ABC 和原始数字模型，另建带 LLVM 21 的 ORC 程序。编译与解释仿真本身用单个 `xumi`。结果见[第 97 阶段记录](../../../../docs/stage-97-components-domain.md)。
 
 ```sh
 d=experiments/stage97/components
-target/release/xdl "$d/domain/Forward.xdl" --library-root "$d/lib" --emit rtlil -o target/forward.il
-cargo build --release --locked --features llvm-orc --bin xdl --target-dir target/domain-orc
-python3 -m experiments.stage97.components.domain --compiler target/release/xdl \
-  --orc target/domain-orc/release/xdl \
-  --model "${XDL_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v" --json target/domain.json
+target/release/xumi "$d/domain/Forward.xum" --library-root "$d/lib" --emit rtlil -o target/forward.il
+cargo build --release --locked --features llvm-orc --bin xumi --target-dir target/domain-orc
+python3 -m experiments.stage97.components.domain --compiler target/release/xumi \
+  --orc target/domain-orc/release/xumi \
+  --model "${Xumi_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v" --json target/domain.json
 cmp target/domain.json "$d/domain/results.json"
 ```
 

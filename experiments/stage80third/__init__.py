@@ -3,7 +3,9 @@ from dataclasses import dataclass
 from itertools import product
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+from experiments.holdout import original
+
+HERE = original(Path(__file__).resolve().parents[0])
 FROZEN = {
     "checked/XMux.xdl": "0b143726e35baa4d7cd97a9127565b1da1563547fda6431c47395df434e7f026",
     "checked/XOneHotDecode.xdl": "56816e90805b033d3d5bbaf178140960d9465555222cfce95dcec746e7ac42b6",

@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 
 from experiments.stage78lang.replay import bench, call, require
 from experiments.stage92.mask.replay import FORMATS, gate_cost, simulate
+from .. import migrate_snapshot
 from . import HERE, LIB, ROOT, CALL, INITIAL, LEGACY, binding, inject
 from . import vectors, unknown
 
@@ -35,7 +36,7 @@ def shapes():
 
 
 def prepare(work, top, compiler, params, keep, label="combined"):
-    path = work / (top + ".xdl")
+    path = work / (top + ".xum")
     text, extra, expected = binding(top, keep, label)
     path.write_text(text)
     cmd = [compiler, path.name, *extra]
@@ -131,7 +132,7 @@ def compare(work, compiler, jit, circuit, params, outputs, exhaustive, synthesiz
     shape = circuit(**params)
     rows = vectors.samples(shape, exhaustive)
     (work / "sim.jsonl").write_text("".join(json.dumps(row)+"\n" for row in rows))
-    modules = [m for _, _, m in CALL.findall((HERE / (top + ".xdl")).read_text())]
+    modules = [m for _, _, m in CALL.findall((HERE / (top + ".xum")).read_text())]
     if params.get("W", 0) > 64:
         # Only the legacy fixed barrel is limited to 64 bits.
         modules.remove("shift")
@@ -149,7 +150,7 @@ def compare(work, compiler, jit, circuit, params, outputs, exhaustive, synthesiz
         text, cmd, expected = prepare(work, dut, compiler, params, keep, label)
         signatures(work, dut, cmd, expected, shape[0], outputs)
         if synthesize and label == "combined":
-            result["faults"] = controls(work, work / (top + ".xdl"), text, cmd, keep)
+            result["faults"] = controls(work, work / (top + ".xum"), text, cmd, keep)
         checked = run_engine(work, cmd, rows, None)
         variant = dict(components=keep, interpreter=checked, orc=run_engine(work, cmd, rows, jit))
         if synthesize:
@@ -172,14 +173,14 @@ def boundaries(work, compiler):
     ]:
         _, cmd, _ = prepare(work, top, compiler, params, [name])
         error = call(work, *cmd, "--emit", "ir", fails=True)
-        require(f"E_CONSTRAINT: {rule} failed" in error and f"{name}.xdl:" in error, error)
+        require(f"E_CONSTRAINT: {rule} failed" in error and f"{name}.xum:" in error, error)
         yield dict(top=top, params=params, rejection=error.replace(str(LIB), "lib"))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
-    parser.add_argument("--orc", type=Path, default=ROOT / "target/stage92/finalorc/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
+    parser.add_argument("--orc", type=Path, default=ROOT / "target/stage92/finalorc/release/xumi")
     args = parser.parse_args()
     compiler, jit = (path.resolve(strict=True) for path in (args.compiler, args.orc))
     with TemporaryDirectory() as folder:
@@ -188,6 +189,7 @@ def main():
             archive = subprocess.check_output(["git", "archive", revision, path], cwd=ROOT)
             with tarfile.open(fileobj=BytesIO(archive)) as old:
                 old.extractall(path=work, filter="data")
+            migrate_snapshot(work / path)
         for shape in shapes():
             print(json.dumps(compare(work, compiler, jit, *shape)), flush=True)
         for result in boundaries(work, compiler):

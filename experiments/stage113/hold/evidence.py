@@ -26,18 +26,18 @@ def exercise(work, exe, top, w, edit, file):
     case = design(top, w, edit)
     args = command(exe, file, case.params)
     if top == "publish":
-        args += ["--lib", "station.xdl"]
+        args += ["--lib", "station.xum"]
     simulate(work, args, case)
     costs = {fmt: hardware(work, args, case, fmt)[1] for fmt in FORMATS}
     return dict(width=w, cycles=len(case.rows), costs=costs)
 
 
 def prepare(work):
-    (work/"station.xdl").write_bytes((HERE/"station/station.xdl").read_bytes())
+    (work/"station.xum").write_bytes((HERE/"station/station.xum").read_bytes())
     for edit in ("base", "extra", "rewire", "rename"):
-        (work/f"{edit}.xdl").write_text(station_source(edit))
+        (work/f"{edit}.xum").write_text(station_source(edit))
     for edit in ("old", "draft"):
-        (work/f"{edit}.xdl").write_bytes((HERE/f"edit/{edit}.xdl").read_bytes())
+        (work/f"{edit}.xum").write_bytes((HERE/f"edit/{edit}.xum").read_bytes())
 
 
 def known_cases(work, exe):
@@ -46,7 +46,7 @@ def known_cases(work, exe):
         top = "badge" if edit in ("old", "draft") else "publish"
         result[edit] = []
         for w in WIDTHS:
-            result[edit].append(exercise(work, exe, top, w, edit, f"{edit}.xdl"))
+            result[edit].append(exercise(work, exe, top, w, edit, f"{edit}.xum"))
     for edit in ("extra", "rewire", "old", "draft"):
         badge = edit in ("old", "draft")
         for w, report in zip(WIDTHS, result[edit], strict=True):
@@ -54,9 +54,9 @@ def known_cases(work, exe):
             actual = design(expected.top, w, edit)
             index = next(i for i, (a,b) in enumerate(zip(expected.rows, actual.rows), 1)
                          if a["expect"] != b["expect"])
-            args = command(exe, f"{edit}.xdl", expected.params)
+            args = command(exe, f"{edit}.xum", expected.params)
             if not badge:
-                args += ["--lib", "station.xdl"]
+                args += ["--lib", "station.xum"]
             inputs = "".join(json.dumps(row)+"\n" for row in expected.rows)
             mismatch = invoke(work, [*args, "--sim", "-"], inputs)
             require(mismatch.returncode == 1

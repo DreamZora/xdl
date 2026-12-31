@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 from unittest import TestCase
 
-from xdl_tools.iceio import MODEL
+from xumi_tools.iceio import MODEL
 from .routed import HERE, LEGACY, NATIVE, expected_differences, packed_pins, verilog_bench, vectors
 
 

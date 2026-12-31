@@ -1,9 +1,0 @@
-import Host from "host.xdl"
-import Math from "first.xdl"
-
-module Top(in d: bit, out direct: bit, out via: bit) {
-    inst wrapped = Host.Wrap(d=d)
-    inst leaf = Math.Cell(d=d)
-    drive direct = leaf.q
-    drive via = wrapped.q
-}

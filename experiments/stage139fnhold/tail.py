@@ -28,7 +28,7 @@ def main():
             root.mkdir()
             inputs = dict(cases(root, "original" if arm == "repeat" else arm))
             proc = stack.enter_context(launch(exe, root))
-            path = root / "selector.xdl"
+            path = root / "selector.xum"
             path.write_text(inputs["initial"][0])
             check(proc, inputs["initial"], False)
             sessions[arm] = (path, proc, inputs)

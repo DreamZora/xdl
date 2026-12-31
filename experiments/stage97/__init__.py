@@ -1,1 +1,1 @@
-"""Ordinary XDL components and explicit protocol packages."""
+"""Ordinary Xumi components and explicit protocol packages."""

@@ -50,14 +50,14 @@ def compare(folder):
             raise ValueError(f"changed evidence {name}")
     reports = [json.loads((p/"report.json").read_text()) for p in (folder, stored)]
     for report in reports:
-        del report["tools"]["xdl"]
+        del report["tools"]["xumi"]
     if reports[0] != reports[1]:
         raise ValueError("changed timing inputs, coverage or achieved delays")
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=ROOT/"target/release/xdl")
+    cli.add_argument("--compiler", type=Path, default=ROOT/"target/release/xumi")
     cli.add_argument("--libs", type=Path, required=True)
     cli.add_argument("--compare", action="store_true")
     args = cli.parse_args()

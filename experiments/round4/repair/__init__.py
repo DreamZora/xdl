@@ -3,6 +3,7 @@ from itertools import product
 from pathlib import Path
 from random import Random
 
+from ...evidence import read_bytes
 from ...example_history import ROOT as HISTORY
 
 HERE = Path(__file__).resolve().parent
@@ -22,19 +23,26 @@ MODULES = {
 }
 
 
-def material(task):
+# The sealed tasks are keyed by the filenames in the original submission.
+FREEZE_REVISION = "f44065b16e7acfdb68129aaf57cbf55a62d724684312e9b1c611839b92409356"
+
+
+def material(task, *, sealed=False):
     files = {}
     for name in MODULES[task]:
-        path = HERE/"sources"/(name+".xdl")
-        if name == "Mul8":
-            path = HISTORY/"examples/mac/Mul8.xdl"
-        files[path.name] = path.read_text()
+        if sealed:
+            path = "examples/mac" if name == "Mul8" else "experiments/round4/repair/sources"
+            files[name+".xdl"] = read_bytes(FREEZE_REVISION, f"{path}/{name}.xdl").decode()
+        else:
+            path = HISTORY/"examples/mac/Mul8.xdl" if name == "Mul8" else HERE/"sources"/(name+".xum")
+            files[name+".xum"] = path.read_text()
     return files
 
 
-def command(task):
+def command(task, *, sealed=False):
     top, *children = MODULES[task]
-    return [top+".xdl", *[x for name in children for x in ("--lib", name+".xdl")]]
+    suffix = ".xdl" if sealed else ".xum"
+    return [top+suffix, *[x for name in children for x in ("--lib", name+suffix)]]
 
 
 def mask(p):

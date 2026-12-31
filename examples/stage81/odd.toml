@@ -1,7 +1,7 @@
 version = 1
 top = "FrameCheck"
-source = "src/FrameCheck.xdl"
-libs = ["src/Fold.xdl"]
+source = "src/FrameCheck.xum"
+libs = ["src/Fold.xum"]
 library_roots = ["libs/odd"]
 extensions = ["status"]
 

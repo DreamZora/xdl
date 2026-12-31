@@ -66,7 +66,7 @@ def negative(compiler):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--json", type=Path)
     args = cli.parse_args()
     compiler = args.compiler.resolve(strict=True)

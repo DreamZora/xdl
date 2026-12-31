@@ -6,7 +6,7 @@
 
 [预登记](../experiments/stage148credithold/plan.md) `61782189`，候选 `08c602d7`，首次迁移前的[独立模型](../experiments/stage148credithold/oracle.py)与显式版本 `a01e9c24`，组件接入 `bad488f9`。每笔请求有递增的完整序号，对外标签取序号对容量的余数。独立队列保留序号，字典分别存放待核验标签和已返回的凭证。申请与核销都按沿前握手计账，复位优先。每拍检查接受数减去核销和取消数等于两份字典的总项数，最终排空。
 
-[手写版](../experiments/stage148credithold/plain/receipt.xdl)用占用和完成标志保存状态；[组件版](../experiments/stage148credithold/library/receipt.xdl)只实例化 `reorder[T = Fee]`，金额与标志作为同一份具名记录写入与读出。检查实际展开的组件、深度、两端记录布局和所有状态引脚。用第 143 阶段解包程序 `3f2e46a8` 的解释器与静态 ORC 分别检查同一份独立预期，另用 Icarus 和 Yosys 重放双 RTL、字级和门级 RTLIL 综合前后。四档各自通过：
+[手写版](../experiments/stage148credithold/plain/receipt.xum)用占用和完成标志保存状态；[组件版](../experiments/stage148credithold/library/receipt.xum)只实例化 `reorder[T = Fee]`，金额与标志作为同一份具名记录写入与读出。检查实际展开的组件、深度、两端记录布局和所有状态引脚。用第 143 阶段解包程序 `3f2e46a8` 的解释器与静态 ORC 分别检查同一份独立预期，另用 Icarus 和 Yosys 重放双 RTL、字级和门级 RTLIL 综合前后。四档各自通过：
 
 | 槽数 / 金额位宽 | 拍数 | 接受 = 核销 + 复位取消 | 非队首返回 | 满时换入 / 受阻 | 触发器位 | SV 组合单元 / 级数，显式 → 组件 |
 | --- | ---: | --- | ---: | --- | ---: | --- |

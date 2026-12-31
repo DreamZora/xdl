@@ -14,8 +14,8 @@ from .oracle import DIGEST, DIVISORS, fingerprint, schedule, shorten
 
 TARGETS = ("interpreter", "sv", "v")
 CASES = ("frames", "burst", "reset", "fault")
-SOURCES = {"UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d",
-           "Fifo2.xdl": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c"}
+SOURCES = {"UartTx.xum": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d",
+           "Fifo2.xum": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c"}
 
 
 def validate_inputs():
@@ -27,7 +27,7 @@ def validate_inputs():
 
 
 def command(binary, div):
-    return [binary, "UartTx.xdl", "--lib", "Fifo2.xdl", "-P", f"DIV={div}"]
+    return [binary, "UartTx.xum", "--lib", "Fifo2.xum", "-P", f"DIV={div}"]
 
 
 def vectors(case, *, checks=False):
@@ -90,7 +90,7 @@ def check_diagnostic(case, source, result):
     sample = 2 + 10 * case.div
     line, text = next((i, s) for i, s in enumerate(source.splitlines(), 1) if "drive tx =" in s)
     column = text.index("line") + 1
-    prefix = (f"UartTx.xdl:{line}:{column}: E_MISMATCH: sample {sample} phase=after "
+    prefix = (f"UartTx.xum:{line}:{column}: E_MISMATCH: sample {sample} phase=after "
               "signal=tx expected=1 actual=0 inputs=")
     if result.returncode != 1 or not result.stderr.startswith(prefix):
         raise ValueError(f"expected exit 1 and {prefix}, got {result.returncode} {result.stderr[:240]}")
@@ -121,7 +121,7 @@ def exercise(work, binary, target, case):
     source = TOP.read_text()
     if case.name == "fault":
         source = shorten(source)
-    (work / "UartTx.xdl").write_text(source)
+    (work / "UartTx.xum").write_text(source)
     cmd = command(binary, case.div)
     if target == "interpreter":
         return simulate(work, cmd, case, source)
@@ -175,7 +175,7 @@ def accept(binary):
         return report
     with TemporaryDirectory() as directory:
         work = Path(directory)
-        (work / "Fifo2.xdl").write_text(FIFO.read_text())
+        (work / "Fifo2.xum").write_text(FIFO.read_text())
         for div in DIVISORS:
             for name in CASES:
                 case = schedule(name, div)

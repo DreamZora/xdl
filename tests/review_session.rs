@@ -9,7 +9,7 @@ struct Work(PathBuf);
 
 impl Work {
     fn copy(name: &str, root: &str, inputs: &[&str]) -> Self {
-        let path = std::env::temp_dir().join(format!("xdl-review-{name}-{}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("xumi-review-{name}-{}", std::process::id()));
         fs::create_dir(&path).unwrap();
         for file in inputs {
             fs::copy(Path::new(root).join(file), path.join(file)).unwrap();
@@ -25,7 +25,7 @@ impl Drop for Work {
 }
 
 fn session(cwd: &Path, exercise: impl FnOnce(&mut dyn FnMut(&Value) -> Value)) {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .env_clear()
         .current_dir(cwd)
         .arg("--session-v1")
@@ -52,13 +52,13 @@ fn share_input_but_keep_checks_and_reject_incomplete_edits() {
     let root = Path::new("experiments/stage156hold/hub")
         .canonicalize()
         .unwrap();
-    let top = json!({"version":1, "top":"hub.xdl",
-        "libs":["frame.xdl","unframe.xdl","bypass.xdl"], "review":{"plan":"review.json"}});
+    let top = json!({"version":1, "top":"hub.xum",
+        "libs":["frame.xum","unframe.xum","bypass.xum"], "review":{"plan":"review.json"}});
     let answers = root.parent().unwrap().join("answers/hub/review/1");
     let mut drafts = json!({});
-    for name in ["frame.xdl", "unframe.xdl"] {
+    for name in ["frame.xum", "unframe.xum"] {
         drafts[root.join(name).to_str().unwrap()] =
-            json!(fs::read_to_string(answers.join(name)).unwrap());
+            json!(fs::read_to_string(answers.join(name).with_extension("xdl")).unwrap());
     }
     session(&root, |run| {
         let base = run(&top);
@@ -93,7 +93,7 @@ fn share_input_but_keep_checks_and_reject_incomplete_edits() {
         broken["overlays"]
             .as_object_mut()
             .unwrap()
-            .remove(root.join("unframe.xdl").to_str().unwrap());
+            .remove(root.join("unframe.xum").to_str().unwrap());
         let fail = run(&broken);
         assert_eq!(fail["ok"], false);
         assert_eq!(fail["review"]["status"], "rejected");
@@ -104,7 +104,7 @@ fn share_input_but_keep_checks_and_reject_incomplete_edits() {
             (event["expected"].as_u64(), event["actual"].as_u64()),
             (Some(2), Some(1))
         );
-        broken["overlays"][root.join("frame.xdl").to_str().unwrap()] = json!("module frame(");
+        broken["overlays"][root.join("frame.xum").to_str().unwrap()] = json!("module frame(");
         assert_eq!(run(&broken)["diagnostic"]["code"], "E_SYNTAX");
 
         let mut ordinary = top.clone();
@@ -143,10 +143,10 @@ fn modified_deferred_input_contract_and_source_invalidate_baseline() {
         "stale",
         "experiments/stage124/ports",
         &[
-            "readout.xdl",
-            "sample_stage.xdl",
-            "activity.xdl",
-            "xdl.toml",
+            "readout.xum",
+            "sample_stage.xum",
+            "activity.xum",
+            "xumi.toml",
         ],
     );
     for file in [
@@ -158,19 +158,19 @@ fn modified_deferred_input_contract_and_source_invalidate_baseline() {
         fs::copy(Path::new("experiments/stage156").join(file), w.0.join(file)).unwrap();
     }
     let request =
-        json!({"version":1, "top":"xdl.toml", "review":{"plan":"review.json","path":"left"}});
+        json!({"version":1, "top":"xumi.toml", "review":{"plan":"review.json","path":"left"}});
     session(&w.0, |run| {
         let base = run(&request);
         let mut edit = request.clone();
         edit["review"]["baseline"] = base["snapshot"].clone();
-        edit["overlays"] = json!({(w.0.join("sample_stage.xdl").to_str().unwrap()):include_str!("../experiments/stage156/add.xdl")});
+        edit["overlays"] = json!({(w.0.join("sample_stage.xum").to_str().unwrap()):include_str!("../experiments/stage156/add.xum")});
         let good = run(&edit);
         assert_eq!(good["review"]["selection"]["deferred"], json!(["activity"]));
         for (name, from, to, key) in [
             ("activity.jsonl", "\"left\":4", "\"left\":5", "review"),
             ("wiring.json", "first", "other", "review"),
             ("review.json", "14", "13", "review"),
-            ("readout.xdl", "din = first", "din = other", "sources"),
+            ("readout.xum", "din = first", "din = other", "sources"),
         ] {
             let path = w.0.join(name);
             rewrite(&path, from, to);
@@ -194,7 +194,7 @@ fn enforce_locks_and_compare_actual_image_contents() {
     let w = Work::copy(
         "rom",
         "examples/storage",
-        &["xdl.toml", "xdl.lock", "rom.xdl", "rom.hex", "rom.jsonl"],
+        &["xumi.toml", "xumi.lock", "rom.xum", "rom.hex", "rom.jsonl"],
     );
     fs::write(
         w.0.join("review.json"),
@@ -202,16 +202,16 @@ fn enforce_locks_and_compare_actual_image_contents() {
     )
     .unwrap();
     let image = w.0.join("rom.hex");
-    let lock = w.0.join("xdl.lock");
+    let lock = w.0.join("xumi.lock");
     session(&w.0, |run| {
-        let mut q = json!({"version":1,"top":"xdl.toml","review":{"plan":"review.json"}});
+        let mut q = json!({"version":1,"top":"xumi.toml","review":{"plan":"review.json"}});
         q["review"]["baseline"] = run(&q)["snapshot"].clone();
         rewrite(&lock, "rom.hex", "raw.hex");
         assert_eq!(run(&q)["diagnostic"]["code"], "E_LOCK");
         rewrite(&lock, "raw.hex", "rom.hex");
         assert_eq!(run(&q)["ok"], true);
 
-        let mut direct = json!({"version":1, "top":"rom.xdl", "images":{"CODE":"rom.hex"},
+        let mut direct = json!({"version":1, "top":"rom.xum", "images":{"CODE":"rom.hex"},
             "review":{"plan":"review.json"}});
         let base = run(&direct);
         assert_eq!(base["reuse"]["reason"], "inputs_changed");
@@ -219,7 +219,7 @@ fn enforce_locks_and_compare_actual_image_contents() {
         rewrite(&image, "0a", "0b");
         assert_eq!(run(&direct)["diagnostic"]["code"], "E_STALE");
         rewrite(&image, "0b", "0a");
-        direct["overlays"] = json!({(w.0.join("rom.xdl").to_str().unwrap()):include_str!("../examples/storage/rom.xdl")});
+        direct["overlays"] = json!({(w.0.join("rom.xum").to_str().unwrap()):include_str!("../examples/storage/rom.xum")});
         assert_eq!(run(&direct)["review"]["tests"]["read"]["checked"], 5);
     });
 }
@@ -234,7 +234,7 @@ fn reject_malformed_or_mixed_protocols() {
             json!({"plan":"missing","full":true}),
             json!({"plan":"missing","bad":true}),
         ] {
-            let response = run(&json!({"version":1,"top":"a.xdl","review":review}));
+            let response = run(&json!({"version":1,"top":"a.xum","review":review}));
             assert_eq!(response["diagnostic"]["code"], "E_REQUEST");
         }
         for extra in [
@@ -258,13 +258,13 @@ fn reject_malformed_or_mixed_protocols() {
 #[test]
 fn intent_does_not_trust_labels_or_equate_a_local_success_with_a_full_review() {
     let root = Path::new("experiments/stage164").canonicalize().unwrap();
-    let source = root.join("hold.xdl");
-    let query = json!({"version":1,"top":"hold.xdl","review":{"plan":"fix.json"}});
+    let source = root.join("hold.xum");
+    let query = json!({"version":1,"top":"hold.xum","review":{"plan":"fix.json"}});
     session(&root, |run| {
         let mut req = query.clone();
         req["review"]["baseline"] = run(&query)["snapshot"].take();
         req["overlays"] =
-            json!({source.to_str().unwrap():fs::read_to_string(root.join("partial.xdl")).unwrap()});
+            json!({source.to_str().unwrap():fs::read_to_string(root.join("partial.xum")).unwrap()});
         let partial = run(&req);
         let report = &partial["review"];
         assert_eq!(partial["ok"], false, "{partial}");
@@ -281,7 +281,7 @@ fn intent_does_not_trust_labels_or_equate_a_local_success_with_a_full_review() {
             "distinct_trace"
         );
         req["overlays"][source.to_str().unwrap()] =
-            json!(fs::read_to_string(root.join("fixed.xdl")).unwrap());
+            json!(fs::read_to_string(root.join("fixed.xum")).unwrap());
         let fixed = run(&req);
         let report = &fixed["review"];
         assert_eq!(fixed["ok"], true, "{fixed}");
@@ -308,9 +308,9 @@ fn independent_expectations_do_not_replace_a_fix_witness_or_refactor_comparison(
     let w = Work::copy(
         "intent",
         "experiments/stage164",
-        &["hold.xdl", "idle.jsonl"],
+        &["hold.xum", "idle.jsonl"],
     );
-    let top = w.0.join("hold.xdl");
+    let top = w.0.join("hold.xum");
     let draft = fs::read_to_string(&top)
         .unwrap()
         .replace("take ? data : saved", "take ? data : 0");
@@ -323,7 +323,7 @@ fn independent_expectations_do_not_replace_a_fix_witness_or_refactor_comparison(
         let mut compare = |intent: Value| {
             let plan = json!({"intent":intent, "tests":[{"name":"idle","sim":"all.jsonl"}]});
             fs::write(w.0.join("review.json"), plan.to_string()).unwrap();
-            let mut req = json!({"version":1,"top":"hold.xdl","review":{"plan":"review.json"}});
+            let mut req = json!({"version":1,"top":"hold.xum","review":{"plan":"review.json"}});
             let base = run(&req);
             if base["ok"] == false {
                 return base;
@@ -370,16 +370,16 @@ fn mutation_detectors_require_the_same_configuration_and_mode() {
     let root = Work::copy(
         "campaign",
         "experiments/stage158params",
-        &["count.xdl", "input.jsonl"],
+        &["count.xum", "input.jsonl"],
     );
     let plan = json!({"tests":[{"name":"invert","sim":"input.jsonl"}],
-        "mutants":[{"name":"drop", "file":"count.xdl", "changes":[[" ^ 255"," ^ 0"]]}]});
+        "mutants":[{"name":"drop", "file":"count.xum", "changes":[[" ^ 255"," ^ 0"]]}]});
     fs::write(root.0.join("campaign.json"), plan.to_string()).unwrap();
-    let out = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let out = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .current_dir(&root.0)
         .args([
             "mutants",
-            "count.xdl",
+            "count.xum",
             "-P",
             "INVERT=true",
             "-P",
@@ -396,13 +396,13 @@ fn mutation_detectors_require_the_same_configuration_and_mode() {
         json!({"N":3,"INVERT":true})
     );
     fs::write(root.0.join("history.json"), out.stdout).unwrap();
-    let source = root.0.join("count.xdl");
+    let source = root.0.join("count.xum");
     session(&root.0, |run| {
         for (mode, n) in [("sim", 3), ("events", 3), ("sim", 259)] {
             let policy = json!({"intent":{"kind":"refactor","mutations":"history.json"},
                 "tests":[{"name":"invert", (mode):"input.jsonl"}]});
             fs::write(root.0.join("plan.json"), policy.to_string()).unwrap();
-            let mut q = json!({"version":1,"top":"count.xdl","params":{"INVERT":true,"N":n},
+            let mut q = json!({"version":1,"top":"count.xum","params":{"INVERT":true,"N":n},
                 "review":{"plan":"plan.json"}});
             q["review"]["baseline"] = run(&q)["snapshot"].take();
             q["overlays"] = json!({source.to_str().unwrap():fs::read_to_string(&source).unwrap()});

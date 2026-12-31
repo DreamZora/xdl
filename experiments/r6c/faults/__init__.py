@@ -34,7 +34,7 @@ MUTATIONS = {
 FAULTS = {name: (file, old, changed, (n, "after", pin, expected, actual))
           for name, (file, old, changed, n, pin, expected, actual) in MUTATIONS.items()}
 
-# Distinguish an external missing reset from an incorrect XDL reset value.
+# Distinguish an external missing reset from an incorrect Xumi reset value.
 DROPPED_RESET = (1933, "after", "done", 0, 1)
 
 

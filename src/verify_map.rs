@@ -15,7 +15,7 @@ impl SavedMap {
 
     /// Whether the input declares the four-format netlist map.
     pub fn direct(&self) -> bool {
-        self.0["format"] == "xdl-netmap-v1"
+        self.0["format"] == "xumi-netmap-v1"
     }
 
     /// Consume the saved map and compare its full contents with the build.
@@ -249,10 +249,10 @@ mod tests {
     #[test]
     fn literal_keys_and_large_numbers_are_distinct() {
         let saved =
-            parse(r#"{"$xdl$c0":[{"$serde_json::private::Number":"4"},18446744073709551619]}"#)
+            parse(r#"{"$xumi$c0":[{"$serde_json::private::Number":"4"},18446744073709551619]}"#)
                 .unwrap();
-        assert!(saved["$xdl$c0"][0].is_object());
-        assert_eq!(saved["$xdl$c0"][1].to_string(), "18446744073709551619");
+        assert!(saved["$xumi$c0"][0].is_object());
+        assert_eq!(saved["$xumi$c0"][1].to_string(), "18446744073709551619");
     }
 
     #[test]

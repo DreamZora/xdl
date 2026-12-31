@@ -1,7 +1,0 @@
-version = 1
-top = "LocalBus"
-source = "LocalBus.xdl"
-libs = ["LocalDevice.xdl"]
-
-[tests]
-transactions = "short.jsonl"

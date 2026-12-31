@@ -3,8 +3,8 @@ from hashlib import sha256
 import json
 import unittest
 
-from xdl_tools.extensions import resolve
-from xdl_tools.project.manifest import digest, encoded
+from xumi_tools.extensions import resolve
+from xumi_tools.project.manifest import digest, encoded
 from ..evidence import read_json, snapshot
 from ..ram_evidence import RAM_1_0_0, RAM_1_1_0, RAM_1_1_1
 from ..stage60ram import MODEL

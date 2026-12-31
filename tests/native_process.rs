@@ -10,12 +10,12 @@ struct Project(PathBuf);
 
 impl Project {
     fn new(name: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!("xdl process {name} {}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("xumi process {name} {}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         Self(dir)
     }
     fn command(&self, args: &[&str]) -> Output {
-        Command::new(env!("CARGO_BIN_EXE_xdl"))
+        Command::new(env!("CARGO_BIN_EXE_xumi"))
             .current_dir(&self.0)
             .env_clear()
             .arg("process")

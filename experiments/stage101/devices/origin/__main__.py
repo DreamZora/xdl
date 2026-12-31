@@ -4,14 +4,14 @@ import json
 from pathlib import Path
 from shutil import copyfile
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ....stage11.flow import MANIFEST, resolve, tools
 from ....stage33b.__main__ import run
 from ....syntax.verify_rtl import check_language, yosys_read
 
 
 TOP = "tap_pair"
-SOURCE = Path(__file__).with_name(TOP + ".xdl")
+SOURCE = Path(__file__).with_name(TOP + ".xum")
 FORMATS = ("sv", "v", "rtlil", "gates")
 PINS = dict(a=1, b=2, c=3, d=4, y=7, z=8)
 TARGETS = {"y": ("left", "c"), "z": ("right", "d")}

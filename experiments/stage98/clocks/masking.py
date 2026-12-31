@@ -9,7 +9,7 @@ from experiments.stage91.state.replay import replay
 
 
 def reset_mask(work, exe):
-    name = "PatchFlow.xdl"
+    name = "PatchFlow.xum"
     source = (ROOT / "experiments/stage82patch/modified" / name).read_text()
     hidden = "0 0 0 0 000 0"
     pending = "0 0 1 1 101 1"

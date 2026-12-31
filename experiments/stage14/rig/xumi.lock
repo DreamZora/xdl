@@ -1,0 +1,69 @@
+{
+  "dependencies": [
+    "lanes",
+    "monitor"
+  ],
+  "format": "xumi-lock-v1",
+  "packages": {
+    "count": {
+      "dependencies": [],
+      "path": "count.toml",
+      "sha256": {
+        "../../../examples/counter/next.xum": "95fb9bd589748d6eb309652903da24bc3ffaca86af27e990a57037ac4bf21134",
+        "count.toml": "f3cf38beedf5303565730954df38609c7217e745c3b420e7d2aacf1f73182959"
+      },
+      "top": "Counter",
+      "version": "1.0.0"
+    },
+    "lanes": {
+      "dependencies": [
+        "count",
+        "serial"
+      ],
+      "path": "lanes.toml",
+      "sha256": {
+        "../../../examples/edge_detect/next.xum": "db61e38ad30c644892fe8382bd7cdd1bf591911280c2d0c0723a46f6cb315429",
+        "../../hierarchy_probe/rig/lanes/Dual.xum": "35c76e07afca87a677041c786653870ecb94c9a3c0e0521175bf8cede37afe9b",
+        "../../hierarchy_probe/rig/lanes/Sender.xum": "2b9aac8fe4b70cabda6dfc7ae2a5c483453ad8b2ad975f01ad295e67f37df771",
+        "lanes.toml": "4dde408ffedf2ae6f0bcd70415e0a8da85d4a9fceeb7b5b794e6fd7553115983"
+      },
+      "top": "Dual",
+      "version": "1.0.0"
+    },
+    "monitor": {
+      "dependencies": [
+        "count"
+      ],
+      "path": "monitor.toml",
+      "sha256": {
+        "../../hierarchy_probe/rig/monitor/Monitor.xum": "4f087fa1410cecb8ce9d20c9b7ebdeec404e3671e3a21080a7f27caff7f628e8",
+        "monitor.toml": "5dc8eded6f63e0f6f619a86e7f3ad50e4dca31ddb815fbc928a77c483a576dd3"
+      },
+      "top": "Monitor",
+      "version": "1.0.0"
+    },
+    "queue": {
+      "dependencies": [],
+      "path": "../queue.toml",
+      "sha256": {
+        "../../../examples/fifo2/next.xum": "a20b5ccb01baa84c2db143ce517df736f613f9791d33052a0f48bf6f3053d00c",
+        "../queue.toml": "94dc27b0d76ae919b6efd75890ea3a9d60c9a7e475ec1fde9e117631bc64e756"
+      },
+      "top": "Fifo2",
+      "version": "1.0.0"
+    },
+    "serial": {
+      "dependencies": [
+        "queue"
+      ],
+      "path": "../serial.toml",
+      "sha256": {
+        "../../../examples/uart/UartTx.xum": "72190d4c628481ac3adaaabf7565cfb691a34e7f0f66451578c4ab6289f446b4",
+        "../serial.toml": "43077b5be39b8de37e43d1d477bce2d734ed4a3da5cac04c19a3e51137349b56"
+      },
+      "top": "UartTx",
+      "version": "1.0.0"
+    }
+  },
+  "target": null
+}

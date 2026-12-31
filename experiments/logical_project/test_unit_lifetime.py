@@ -5,12 +5,12 @@ import sys
 import unittest
 from weakref import ref
 
-from xdl_tools.project.manifest import Project
+from xumi_tools.project.manifest import Project
 
 
 def package(name, *children):
-    return Project(manifest=Path(name, "xdl.toml"), name=name, version=None, top=name,
-                   source=Path(name, name+".xdl"), local_libs=(), timing=(), params={},
+    return Project(manifest=Path(name, "xumi.toml"), name=name, version=None, top=name,
+                   source=Path(name, name+".xum"), local_libs=(), timing=(), params={},
                    tests={}, dependencies={p.name: p for p in children}, target=None, target_files=())
 
 

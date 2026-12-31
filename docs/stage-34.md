@@ -20,9 +20,9 @@ python3 -m unittest discover -s experiments/stage33b -t .
 完整重建分别使用 [ECP5 工具环境](stage-33a.md#复测)和 [HX1K 工具环境](stage-33b.md#重放与独立重建)。两次运行之间应切换到对应目标的工具和数据库。使用相同程序、路径和工具时可用 `cmp` 核查报告。换工具时需要逐项核对来源、实测参数、原库失败和引脚序列。
 
 ```sh
-python3 -m experiments.stage33a --compiler target/release/xdl --work target/ecp5-fresh
+python3 -m experiments.stage33a --compiler target/release/xumi --work target/ecp5-fresh
 cmp target/ecp5-fresh/results.json experiments/stage33a/results.json
-python3 -m experiments.stage33b --compiler target/release/xdl --out target/hx-fresh
+python3 -m experiments.stage33b --compiler target/release/xumi --out target/hx-fresh
 cmp target/hx-fresh/results.json experiments/stage33b/results.json
 ```
 
@@ -48,19 +48,19 @@ cmp target/hx-fresh/results.json experiments/stage33b/results.json
 
 在两个干净代码状态分别复查。先在 `b6a00a4` 跑全部实验测试、采集工程、R8 镜像与多故障重放。再在 `1a94c5c` 使用[合并入口](../experiments/stage34/__main__.py)运行六组。两次均为 **427 个模块，1,796 项通过，零跳过**。见[分组记录](../experiments/stage34/results.json)。测试包含归档核对，器件重建、独立综合、完整工程运行另列。耗时样本沿用第 29 阶段登记的机器和修订。
 
-从有完整历史的仓库根运行。全量检查使用 Linux x86-64、Python 3.14.4、Git、OpenSSL、LLVM 21、Yosys 0.52、Icarus 12.0、OpenSTA 2.0.17 和 [SG13G2 模型](stage-15.md)。设置 `XDL_LIBERTY` 指向模型目录。合并入口把每组的模块名、日志、计数与编译器摘要写入新的 `target/stage34/run-*` 目录。漏装工具导致的跳过、空组、测试失败或编译器被换掉都不能通过。
+从有完整历史的仓库根运行。全量检查使用 Linux x86-64、Python 3.14.4、Git、OpenSSL、LLVM 21、Yosys 0.52、Icarus 12.0、OpenSTA 2.0.17 和 [SG13G2 模型](stage-15.md)。设置 `XUMI_LIBERTY` 指向模型目录。合并入口把每组的模块名、日志、计数与编译器摘要写入新的 `target/stage34/run-*` 目录。漏装工具导致的跳过、空组、测试失败或编译器被换掉都不能通过。
 
 ```sh
 set -eu
-cargo build --release --locked --bin xdl
-exe=target/release/xdl
+cargo build --release --locked --bin xumi
+exe=target/release/xumi
 python3 -m experiments.stage34 --compiler "$exe" --jobs 6
 work=$(mktemp -d target/merge34.XXXXXXXX)
 python3 -m experiments.stage30a --compiler "$exe" --jobs 3 --json "$work/fir.json"
 cmp "$work/fir.json" experiments/stage30a/results.json
 python3 -m experiments.stage30b --compiler "$exe" --jobs 3 --json "$work/pick.json"
 cmp "$work/pick.json" experiments/stage30b/results.json
-python3 -m experiments.stage30c --compiler "$exe" --liberty "$XDL_LIBERTY" --jobs 3 --compare
+python3 -m experiments.stage30c --compiler "$exe" --liberty "$XUMI_LIBERTY" --jobs 3 --compare
 python3 -m experiments.stage31 --compiler "$exe" --compare experiments/stage31/results.json --save "$work/hub.json"
 python3 -m experiments.stage31r8 --compiler "$exe" --compare --save "$work/r8.json"
 python3 -m experiments.stage32 --compiler "$exe" --verify

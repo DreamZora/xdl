@@ -22,7 +22,7 @@ def sandbox(root, exe, static):
         file = Path("/lib/x86_64-linux-gnu") / name
         dest = "/lib64/" + name if name.startswith("ld-") else file
         cmd += ["--ro-bind", file.resolve(strict=True), dest]
-    cmd += ["--ro-bind", exe, "/xdl", "--bind", root, "/data", "--chdir", "/data", "/xdl"]
+    cmd += ["--ro-bind", exe, "/xumi", "--bind", root, "/data", "--chdir", "/data", "/xumi"]
 
     def run(*args, error=None):
         out = subprocess.run([*cmd, *args], timeout=90, capture_output=True)
@@ -59,18 +59,18 @@ def hardware(root, run, doc, item, old):
     for lib in item.get("libs", doc["libs"]):
         args.extend(["--lib", lib])
     for fmt in ("v", "sv", "rtlil", "gates"):
-        selected = run("project", "xdl.toml", "--config", item["name"], "--emit", fmt)
+        selected = run("project", "xumi.toml", "--config", item["name"], "--emit", fmt)
         direct = subprocess.check_output([old, *args, "--emit", fmt], cwd=root, timeout=90)
         require(selected == direct, (item["name"], fmt, "hardware export changed"))
 
 
 def exercise(root, group, run, old):
-    doc = tomllib.loads((root/"xdl.toml").read_text())
-    command = ["project", "xdl.toml", "--matrix", "--cache", "cache"]
+    doc = tomllib.loads((root/"xumi.toml").read_text())
+    command = ["project", "xumi.toml", "--matrix", "--cache", "cache"]
     first = run(*command)
     expected = list(targets(group))
     names = [x[0] for x in expected]
-    require(first["format"] == "xdl-matrix-v1" and first["order"] == names
+    require(first["format"] == "xumi-matrix-v1" and first["order"] == names
             and first["baseline"] == names[0], names)
     cases = first["configs"]
     for (name, defs, children, text), item in zip(expected, doc["config"], strict=True):
@@ -85,7 +85,7 @@ def exercise(root, group, run, old):
         require(delta["changed"] == (name != names[0]), (name, delta["changed"]))
         require(unit["traces"][test[0]]["checked"] == tested and unit["state"] == "rebuilt", name)
         require(not (name != names[0] and not row["from_previous"]), name)
-        clean = run("project", "xdl.toml", "--config", name)["units"]["@root"]
+        clean = run("project", "xumi.toml", "--config", name)["units"]["@root"]
         require(unit == clean, (group, name, "clean mismatch"))
         if old:
             hardware(root, run, doc, item, old)
@@ -94,7 +94,7 @@ def exercise(root, group, run, old):
     if group == "control":
         require(cases["external"]["elaboration"]["reused"] == ["grant", "bucket"], "external reuse")
         # Only the last entry uses the IP implementation.
-        path = root/"ip/head_counter.xdl"
+        path = root/"ip/head_counter.xum"
         revision = path.read_text()
         path.write_text("// replacement revision\n" + revision)
         edited = run(*command)["configs"]
@@ -102,14 +102,14 @@ def exercise(root, group, run, old):
             state = row["units"]["@root"]["state"]
             require(state == ("rebuilt" if name == "external" else "reused"), (name, state))
         require(edited["external"]["since_last_pass"]["units"]["@root"]["files"]
-                == ["ip/head_counter.xdl"], "wrong invalidation")
+                == ["ip/head_counter.xum"], "wrong invalidation")
         path.write_text(revision)
         run(*command)
 
     fault, idx, signal, want, got, file, original, broken = {
-        "control": ("external", 5, "value", 9, 7, "ip/head_counter.xdl", "saved +%", "saved -%"),
-        "banks": ("default", 35, "total", 2985, 1111, "mac.xdl", "acc +%", "acc -%"),
-        "stream": ("default", 17, "dst_payload", 31, 15, "byte_stuff.xdl", "cat(tail,", "cat(zero,")
+        "control": ("external", 5, "value", 9, 7, "ip/head_counter.xum", "saved +%", "saved -%"),
+        "banks": ("default", 35, "total", 2985, 1111, "mac.xum", "acc +%", "acc -%"),
+        "stream": ("default", 17, "dst_payload", 31, 15, "byte_stuff.xum", "cat(tail,", "cat(zero,")
     }[group]
     history = root/"cache/matrix.json"
     previous = history.read_bytes()
@@ -143,7 +143,7 @@ if __name__ == "__main__":
         with TemporaryDirectory() as directory:
             root = Path(directory)
             for path in (HERE/group).rglob("*"):
-                if path.suffix in (".xdl", ".toml", ".jsonl"):
+                if path.suffix in (".xum", ".toml", ".jsonl"):
                     out = root / path.relative_to(HERE/group)
                     out.parent.mkdir(exist_ok=True)
                     shutil.copyfile(path, out)

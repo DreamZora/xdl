@@ -1,10 +1,10 @@
 # 第 95 阶段　动态取位的独立迁移与修改
 
-**建议保留显式写法，另提供可选的普通 XDL 组件。** [`select_range`](../experiments/stage95/range/lib/std/select_range.xdl) 把窗口合法性与读出的值放在同一接口。提花机上，五钩全部落下也能正常执行，越界则报告错误；两种情况的预览值同为零。迁移后执行结果和延迟不变，通用综合少 8～14 个组合单元，但两次计时中，改一行注释后等到 8 拍仿真结果都多用约 0.1 ms。现有表达式能实现相同行为，没有为此增加语言语义的必要。
+**建议保留显式写法，另提供可选的普通 Xumi 组件。** [`select_range`](../experiments/stage95/range/lib/std/select_range.xum) 把窗口合法性与读出的值放在同一接口。提花机上，五钩全部落下也能正常执行，越界则报告错误；两种情况的预览值同为零。迁移后执行结果和延迟不变，通用综合少 8～14 个组合单元，但两次计时中，改一行注释后等到 8 拍仿真结果都多用约 0.1 ms。现有表达式能实现相同行为，没有为此增加语言语义的必要。
 
 ## 提花机：换版当拍先看旧图样
 
-[独立登记](../experiments/stage95/hold/registration.md) `164d11d3` 早于候选冻结 `890cf455`。[完整题目](../experiments/stage95/hold/task.md)、[原写法](../experiments/stage95/hold/direct/loom.xdl)、[逐位预期](../experiments/stage95/hold/oracle.py)和第四轮修改题在 `42b731f1` 公开。[迁移首稿](../experiments/stage95/hold/reuse/loom.xdl) `900ea068` 只替换读取和合法性判断。首次解释执行通过，无需修改组件。
+[独立登记](../experiments/stage95/hold/registration.md) `164d11d3` 早于候选冻结 `890cf455`。[完整题目](../experiments/stage95/hold/task.md)、[原写法](../experiments/stage95/hold/direct/loom.xum)、[逐位预期](../experiments/stage95/hold/oracle.py)和第四轮修改题在 `42b731f1` 公开。[迁移首稿](../experiments/stage95/hold/reuse/loom.xum) `900ea068` 只替换读取和合法性判断。首次解释执行通过，无需修改组件。
 
 23 位花版、5 个钩位、6 位起点。第 3 拍在最后合法位置 18 执行，沿前图样 23 进入钩位，沿后新花版的预览已经是零。第 4 拍正常执行全零图样。第 5 拍位置 19 只有四个钩在界内，不能执行，也不能泄漏这四位。另用全零、全一、非对称和逐个单孔共 26 种花版，分别查 64 个起点。
 
@@ -20,7 +20,7 @@
 
 ## 故障报告：把固定低五位改成首尾可选的查询
 
-[修改题](../experiments/stage95/hold/edit/task.md)规定 `mark` 可指向五位字段的最低位或最高位。两份答案均以七位回绕减法求起点。末位编号不足 4 时得到 124～127，因 W ≤ 128，合法起点最大为 123，恰可由窗口检查挡住。[原写法](../experiments/stage95/hold/edit/direct/first.xdl)自行比较，[复用稿](../experiments/stage95/hold/edit/reuse/first.xdl)使用组件的两个输出。这个简化依赖调用方位宽约束。
+[修改题](../experiments/stage95/hold/edit/task.md)规定 `mark` 可指向五位字段的最低位或最高位。两份答案均以七位回绕减法求起点。末位编号不足 4 时得到 124～127，因 W ≤ 128，合法起点最大为 123，恰可由窗口检查挡住。[原写法](../experiments/stage95/hold/edit/direct/first.xum)自行比较，[复用稿](../experiments/stage95/hold/edit/reuse/first.xum)使用组件的两个输出。这个简化依赖调用方位宽约束。
 
 [收卷记录](../experiments/stage95/hold/edit/record.md) `8de49239` 保留首稿和首次诊断。两次独立会话并行，各有五分钟、同一题面、模板、语法文档和编译命令。原写法 24 秒，复用 19 秒；两组首次正确率各 1/1，均无修订或接口误改。原写法无诊断，复用在所有档位均提示 `N_UNVERIFIED_PARAMS`；提花机也收到此提示。候选只标注了 W/N/K = 8/3/3，提示不拒绝合法实例。模型修订与 token 未测；只有一对答案，不能据此推断稳定提速或真人效率。
 
@@ -62,7 +62,7 @@
 使用完整 Git 历史、默认 release 构建、Python 3.11+、Icarus 和 Yosys。本次用 xdl 1.0.1、Python 3.14.4、Icarus 12.0 和 Yosys 0.52。第一条命令核对历史版本、重建激励、实际回放并比较归档。第二条只读取两窗计时。重新计时另需 Linux，可指定可用逻辑 CPU。
 
 ```sh
-python3 -m experiments.stage95.hold --compiler target/release/xdl
+python3 -m experiments.stage95.hold --compiler target/release/xumi
 python3 -m experiments.stage95.hold.measure
 taskset -c 14 python3 -m experiments.stage95.hold.measure --out target/loom.json
 ```

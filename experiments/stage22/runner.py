@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from xdl_tools.observe import Stream, points
+from xumi_tools.observe import Stream, points
 
 from ..baselines.runner import check_fault
 from ..rtl_map.audit import require
@@ -74,7 +74,7 @@ def simulate(work, cmd, case, engine, fault):
 
 
 def trial(binary, orc, quick, case, variant, *, rc1=False):
-    with TemporaryDirectory(prefix="xdl-std-") as tmp:
+    with TemporaryDirectory(prefix="xumi-std-") as tmp:
         work = Path(tmp)
         cmd, sources, fault = prepare(work, binary, case, variant, rc1=rc1)
         result = audit(work, cmd, case, variant, sources)

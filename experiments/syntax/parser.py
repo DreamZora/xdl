@@ -1,4 +1,4 @@
-"""Shared expression parser and declaration checks for the XDL comparison."""
+"""Shared expression parser and declaration checks for the Xumi comparison."""
 
 import re
 

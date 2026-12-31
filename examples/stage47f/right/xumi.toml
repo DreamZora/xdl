@@ -1,0 +1,8 @@
+version = 1
+top = "Right"
+source = "Right.xum"
+library_roots = ["../libs", "../../../stdlib"]
+
+[package]
+name = "right"
+version = "1.0.0"

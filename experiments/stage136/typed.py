@@ -10,11 +10,11 @@ from .__main__ import exercise
 from .bench import ROOT
 from .framed import reorder
 
-TYPED = ROOT / "xdl" / "typed"
+TYPED = ROOT / "xumi" / "typed"
 
 
 def wrong_payload(work, compiler):
-    source = (TYPED / "Trial.xdl").read_text()
+    source = (TYPED / "Trial.xum").read_text()
     item, = (line for line in source.splitlines() if "struct Item " in line)
     old = "send link(occupied, stage)"
     other = "Other(data = stage.data, tag = stage.tag, error = stage.error, last = stage.last)"
@@ -23,7 +23,7 @@ def wrong_payload(work, compiler):
         ("raw", "pack(stage)", "expected Item instead of a raw value"),
         ("alias", other, "expected Item with matching layout, got Other"),
     ):
-        path = work / (name + ".xdl")
+        path = work / (name + ".xum")
         code = source.replace(old, f"send link(occupied, {payload})")
         if name == "alias":
             code = code.replace(item, item + "\n" + item.replace("Item", "Other"))
@@ -90,7 +90,7 @@ def main():
     parser.add_argument("--compiler", type=Path, required=True)
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
-    os.environ["XDL136"] = str(compiler)
+    os.environ["XUMI136"] = str(compiler)
     output = args.out.resolve()
     output.mkdir(parents=True)
     report = {}
@@ -98,12 +98,12 @@ def main():
         work = output / version
         work.mkdir()
         faults = wrong_payload(work, compiler) if version == "typed" else {}
-        result = exercise(work, "xdl", version)
+        result = exercise(work, "xumi", version)
         steps = result["device"]["bitstream_steps"]
         result["reordered"] = reorder(work, version, steps)
         if version == "typed":
             result["payload_faults"] = faults
-            for swapped, src in ((True, work / "reordered.xdl"), (False, TYPED / "Trial.xdl")):
+            for swapped, src in ((True, work / "reordered.xum"), (False, TYPED / "Trial.xum")):
                 result[src.stem + "_layout"] = check_layout(work, compiler, src, swapped)
                 other_outputs(work, compiler, src, steps)
         report[version] = result

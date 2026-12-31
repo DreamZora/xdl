@@ -148,7 +148,7 @@ impl Emitter {
             let var = ident(&axis);
             let control = format!("genvar {var} = 0; {var} < {count}; {var} = {var} + 1");
             self.body
-                .push((at, format!("  for ({control}) begin : xdl$family${base}")));
+                .push((at, format!("  for ({control}) begin : xumi$family${base}")));
             self.body.push((
                 at,
                 format!("    assign {out}[({var} + {n}) * {w} +: {w}] = {value};"),

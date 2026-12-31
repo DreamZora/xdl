@@ -1,4 +1,4 @@
-"""Compare the established designs byte for byte with a pre-fix XDL binary."""
+"""Compare the established designs byte for byte with a pre-fix Xumi binary."""
 
 import argparse
 from pathlib import Path
@@ -9,14 +9,14 @@ from ..syntax.suite import cases, corpus
 
 def designs():
     for name, params, _ in cases(("next",)):
-        args = [f"examples/{name}/next.xdl"]
+        args = [f"examples/{name}/next.xum"]
         for key, value in params.items():
             args.extend(("-P", f"{key}={value}"))
         yield args
     for d in (1, 3, 16):
-        yield ["examples/storage/ram.xdl", "-P", f"D={d}"]
-    yield ["examples/hierarchy/Pair.xdl", "--lib", "examples/hierarchy/Lane.xdl",
-           "--lib", "examples/counter/next.xdl"]
+        yield ["examples/storage/ram.xum", "-P", f"D={d}"]
+    yield ["examples/hierarchy/Pair.xum", "--lib", "examples/hierarchy/Lane.xum",
+           "--lib", "examples/counter/next.xum"]
 
 
 def main():

@@ -1,4 +1,4 @@
-"""Check XDL source locations, RTLIL memories and SG13G2 register connections."""
+"""Check Xumi source locations, RTLIL memories and SG13G2 register connections."""
 from collections import Counter
 import json
 import re
@@ -90,7 +90,7 @@ def memory_shapes(work, meta, raw):
                 raise ValueError(f"{module}.{name}: image mismatch")
             actual[module, name] = dict(width=32, depth=depth, reads=1, writes=int(ram), image=image)
     if actual.keys() != expected.keys():
-        raise ValueError("missing XDL memory")
+        raise ValueError("missing Xumi memory")
     return {f"{u}.{n}": row for (u, n), row in actual.items()}
 
 

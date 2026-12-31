@@ -29,7 +29,7 @@ def tools(compiler, orc, build, hardware):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--orc", type=Path, help="require explicit rejection from an LLVM build")
     parser.add_argument("--build", action="store_true", help="rebuild and audit the ELF images")
     parser.add_argument("--hardware", action="store_true",
@@ -57,7 +57,7 @@ def main():
         report["edits"], costs = edits.measure(compiler)
         print("r6a2/irq cold and warm image edits PASS", flush=True)
     for unit in ("BootRom", "ScratchRam"):
-        with TemporaryDirectory(prefix="xdl-target-") as tmp:
+        with TemporaryDirectory(prefix="xumi-target-") as tmp:
             result = run_endpoint(Path(tmp), compiler, unit == "BootRom", hardware=args.hardware)
             report["endpoints"][unit] = result
             print(unit, "interpreter", *result["targets"], "PASS", flush=True)

@@ -1,6 +1,6 @@
 # 64　缓冲子系统的双主钟静态时序
 
-[BufferedMeter](../examples/stage64/BufferedMeter.xdl) 增加了一个三项事件队列。**映射后有 77 对实际可达的时序端点。** 新队列的高位到发送计数器第二位成为三个工艺角的最差建立路径。明确两个主钟相关时，10 ns 和 20 ns 下最差建立裕量为 +7.798390 ns，最差保持裕量为 +0.137666 ns。
+[BufferedMeter](../examples/stage64/BufferedMeter.xum) 增加了一个三项事件队列。**映射后有 77 对实际可达的时序端点。** 新队列的高位到发送计数器第二位成为三个工艺角的最差建立路径。明确两个主钟相关时，10 ns 和 20 ns 下最差建立裕量为 +7.798390 ns，最差保持裕量为 +0.137666 ns。
 
 ## 端点怎样变了
 
@@ -43,10 +43,10 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage64sta -t .
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 work=$(mktemp -d)
-python3 -m experiments.stage64sta --compiler target/release/xdl \
-    --liberty "$XDL_LIBERTY" --out "$work/sta" --compare
+python3 -m experiments.stage64sta --compiler target/release/xumi \
+    --liberty "$XUMI_LIBERTY" --out "$work/sta" --compare
 python3 -m experiments.stage64sta.faults --design "$work/sta/related" \
-    --reviewed "$work/sta/reviewed" --liberty "$XDL_LIBERTY" --compare
+    --reviewed "$work/sta/reviewed" --liberty "$XUMI_LIBERTY" --compare
 ```

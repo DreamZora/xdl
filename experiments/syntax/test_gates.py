@@ -10,7 +10,7 @@ from .verify_rtl import ROOT
 
 
 def example(path, **params):
-    return emit(compile_source((ROOT / "examples" / f"{path}.xdl").read_text(), params))
+    return emit(compile_source((ROOT / "examples" / f"{path}.xum").read_text(), params))
 
 
 class GateTests(unittest.TestCase):
@@ -41,7 +41,7 @@ class GateTests(unittest.TestCase):
         self.assertEqual(text, emit(design, symbol="M$W$65"))
         self.assertIn(r"module \M$W$65", text)
         self.assertIn(r"connect \end { \wide [65] \wide [64]", text)
-        self.assertIn(r"attribute \xdl_at ", text)
+        self.assertIn(r"attribute \xumi_at ", text)
         self.assertIn("cell $_MUX_", text)
         self.assertIn("cell $_XOR_", text)
         self.assertNotIn("cell $add", text)
@@ -82,7 +82,7 @@ class GateTests(unittest.TestCase):
                 drive b = right.value
             }
         }"""
-        files = {"a": top, "b": (ROOT / "examples/counter/next.xdl").read_text()}
+        files = {"a": top, "b": (ROOT / "examples/counter/next.xum").read_text()}
         build = Project().build(files, "Pair")
         text = build.rtl(target="gates")
         self.assertEqual(text.count(r"module \Counter$W$4"), 1)

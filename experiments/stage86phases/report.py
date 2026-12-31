@@ -4,7 +4,7 @@ import gzip
 import json
 from statistics import median
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage74edits.report import distribution
 from ..stage86edits import Design, FORMAL, RC2, STEPS, SYSTEMS
 from ..stage86edits.report import audit

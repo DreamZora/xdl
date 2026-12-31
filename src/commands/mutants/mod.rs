@@ -9,10 +9,10 @@ use plan::{Models, Mutation, Plan};
 use serde_json::{json, Value};
 use std::process::ExitCode;
 use std::time::Duration;
-use xdl::project::Build;
+use xumi::project::Build;
 
-const FORMAT: &str = "xdl-mutants-v1";
-const HELP: &str = "Usage: xdl mutants SOURCE --plan FILE.json [design options]
+const FORMAT: &str = "xumi-mutants-v1";
+const HELP: &str = "Usage: xumi mutants SOURCE --plan FILE.json [design options]
        [--yosys PATH --depth N] [--timeout SECONDS] [--replay REPORT.json]
 Compare each mutant against tests, wiring and logical limits. Additional probes
 and optional Yosys SAT may expose missed faults, never increase detections.
@@ -30,7 +30,7 @@ struct Options {
 }
 
 fn read_json(file: &str) -> Result<Value, String> {
-    xdl::strict_json(&read_source(file)?).map_err(|e| format!("{file}: {e}"))
+    xumi::strict_json(&read_source(file)?).map_err(|e| format!("{file}: {e}"))
 }
 
 fn execute(top: String, mut args: impl Iterator<Item = String>) -> Result<Value, String> {

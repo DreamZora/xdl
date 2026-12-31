@@ -10,7 +10,7 @@ use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::Read;
 use std::process::ExitCode;
-use xdl::project::{Build, Project};
+use xumi::project::{Build, Project};
 
 type Texts = BTreeMap<String, String>;
 
@@ -31,7 +31,7 @@ struct Restore {
     overlays: Texts,
 }
 
-pub(super) fn diagnostic(e: xdl::Error) -> String {
+pub(super) fn diagnostic(e: xumi::Error) -> String {
     let instance = e
         .context
         .as_ref()
@@ -167,7 +167,7 @@ pub(super) fn preview(
     let wiring = validate_wiring(workspace, &candidate, plan.wiring, &draft.required)?;
     let diff = crate::diff::compare(build, &after)?;
     let report = json!({
-        "format":"xdl-edit-v1", "baseline":baseline, "snapshot":snapshot,
+        "format":"xumi-edit-v1", "baseline":baseline, "snapshot":snapshot,
         "undo":{"baseline":snapshot, "restore":{"target":baseline,"overlays":before}},
         "diff":diff, "wiring":wiring,"notices":after.notices()
     });
@@ -194,7 +194,7 @@ fn read(path: &str) -> Result<Value, String> {
     if data.len() > LIMIT {
         return Err("E_LIMIT: edit request exceeds 16 MiB".into());
     }
-    xdl::strict_json(&data).map_err(|e| format!("E_EDIT: {e}"))
+    xumi::strict_json(&data).map_err(|e| format!("E_EDIT: {e}"))
 }
 
 pub(super) fn run(workspace: Workspace, file: Option<&str>) -> Result<ExitCode, String> {
@@ -213,7 +213,7 @@ pub(super) fn run(workspace: Workspace, file: Option<&str>) -> Result<ExitCode, 
     let build = check(&workspace, &group, &mut Project::default())?;
     let report = match file {
         None => {
-            json!({"format":"xdl-edit-v1","snapshot":version(&group, &tracked),"root":group.root,"notices":build.notices()})
+            json!({"format":"xumi-edit-v1","snapshot":version(&group, &tracked),"root":group.root,"notices":build.notices()})
         }
         Some(file) => {
             let mut result = preview(&workspace, &docs, &group, &build, &tracked, read(file)?)?;

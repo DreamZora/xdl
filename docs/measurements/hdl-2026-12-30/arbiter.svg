@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="340" viewBox="0 0 920 340" role="img" aria-labelledby="title desc">
   <title id="title">Five-way arbiter: logic cells and worst internal setup path (ns)</title>
-  <desc id="desc">XDL std: 33, 10.539; XDL base: 34, 11.869; Chisel: 38, 8.859; Veryl: 43, 11.68; SpinalHDL: 46, 8.32</desc>
+  <desc id="desc">Xumi std: 33, 10.539; Xumi base: 34, 11.869; Chisel: 38, 8.859; Veryl: 43, 11.68; SpinalHDL: 46, 8.32</desc>
   <style>
     text { font: 600 22px -apple-system, "Segoe UI", Arial, sans-serif; fill: #ecf3fc }
     .mode { font: 17px "Liberation Mono", monospace; fill: #aabfd8; text-anchor: end }
@@ -21,11 +21,11 @@
   <text x="90" y="39">HX8K</text>
   <path d="M30 61h860M566 19v300" stroke="#344960"/>
   <g transform="translate(0 90)">
-    <text x="30" y="7">XDL</text>
+    <text x="30" y="7">Xumi</text>
     <text class="mode" x="208" y="6">std</text>
   </g>
   <g transform="translate(0 141)">
-    <text x="30" y="7">XDL</text>
+    <text x="30" y="7">Xumi</text>
     <text class="mode" x="208" y="6">base</text>
   </g>
   <g transform="translate(0 192)">

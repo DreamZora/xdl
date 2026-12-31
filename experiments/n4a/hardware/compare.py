@@ -1,4 +1,4 @@
-"""Byte-for-byte comparison of two XDL exporters on unchanged project files."""
+"""Byte-for-byte comparison of two Xumi exporters on unchanged project files."""
 from argparse import ArgumentParser
 from hashlib import sha256
 import json
@@ -35,7 +35,7 @@ def main(profiles, generate):
     old, new = options.baseline.resolve(), options.compiler.resolve()
     report = dict(baseline_sha256=digest(old), candidate_sha256=digest(new), profiles={})
     if report["baseline_sha256"] == report["candidate_sha256"]:
-        parser.error("expected distinct XDL binaries")
+        parser.error("expected distinct Xumi binaries")
     with TemporaryDirectory() as directory:
         for tag in profiles:
             stage = Path(directory)/tag

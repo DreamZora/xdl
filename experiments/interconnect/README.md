@@ -1,6 +1,6 @@
 # R4b 单时钟 AXI4-Lite 互连
 
-沿用 [R4a 的端口与复位](../axi_lite/README.md#端口和边界)，执行[系统计划](../../docs/rv32-plan.md#分步交付)的 R4b 和[规模计划](../../docs/scale-plan.md)的 S 档。此处的历史工程生成器从 [Alpha 1 输入](../example_history.py)重建端口和拓扑。使用开发版请看[原生展开与仿真示例](../../examples/interconnect/README.md)。每个配置都应能重建地址表、C 头文件和完整 XDL 工程。测试预期独立手写。
+沿用 [R4a 的端口与复位](../axi_lite/README.md#端口和边界)，执行[系统计划](../../docs/rv32-plan.md#分步交付)的 R4b 和[规模计划](../../docs/scale-plan.md)的 S 档。此处的历史工程生成器从 [Alpha 1 输入](../example_history.py)重建端口和拓扑。使用开发版请看[原生展开与仿真示例](../../examples/interconnect/README.md)。每个配置都应能重建地址表、C 头文件和完整 Xumi 工程。测试预期独立手写。
 
 ## 交付前固定的配置和判据
 
@@ -26,43 +26,43 @@
 
 ## 从仓库根复测
 
-短测需要 Python 3.10+ 和默认 Rust 版。生成器用 Python 标准库，输出工程不依赖 Python 运行时。`--quick` 在每种配置第一次向上游交付响应后结束，只做 XDL 仿真和源映射检查。`--only cpu` 等选项可单测一种配置。
+短测需要 Python 3.10+ 和默认 Rust 版。生成器用 Python 标准库，输出工程不依赖 Python 运行时。`--quick` 在每种配置第一次向上游交付响应后结束，只做 Xumi 仿真和源映射检查。`--only cpu` 等选项可单测一种配置。
 
 ```sh
 cargo build --release --locked
 python3 -m unittest discover -s experiments/interconnect -t .
-python3 -m experiments.interconnect --compiler target/release/xdl --quick
+python3 -m experiments.interconnect --compiler target/release/xumi --quick
 ```
 
-要检查生成结果，可以把 `dual` 换成 `single`、`fixed` 或 `moved`。四种裸互连的编译命令相同。其他顶层的库按 `project.json` 中的 `libraries` 分别传 `--lib 模块名.xdl`。输出目录必须为空，避免混用不同配置的源文件。
+要检查生成结果，可以把 `dual` 换成 `single`、`fixed` 或 `moved`。四种裸互连的编译命令相同。其他顶层的库按 `project.json` 中的 `libraries` 分别传 `--lib 模块名.xum`。输出目录必须为空，避免混用不同配置的源文件。
 
 ```sh
 work=$(mktemp -d)
 python3 -m experiments.interconnect.generate dual "$work"
 cat "$work/addresses.h"
-target/release/xdl "$work/Fabric.xdl" --lib "$work/AxiInbox.xdl" \
-    --lib "$work/BusGrant.xdl" --emit sv > "$work/Fabric.sv"
+target/release/xumi "$work/Fabric.xum" --lib "$work/AxiInbox.xum" \
+    --lib "$work/BusGrant.xum" --emit sv > "$work/Fabric.sv"
 ```
 
-完整验收用 Linux x86-64、Icarus、Yosys、GNU time 和 [LLVM 21](../stage7d/README.md#7d3-进程内-orc)。沿用 R4a 的独立 ORC 构建目录。两个接受 `--orc` 的命令都可去掉该选项，此时报告只有解释器路径参与 XDL 仿真。功能报告可在相同工具和二进制下逐字节比较，耗时和内存每次独立记录。
+完整验收用 Linux x86-64、Icarus、Yosys、GNU time 和 [LLVM 21](../stage7d/README.md#7d3-进程内-orc)。沿用 R4a 的独立 ORC 构建目录。两个接受 `--orc` 的命令都可去掉该选项，此时报告只有解释器路径参与 Xumi 仿真。功能报告可在相同工具和二进制下逐字节比较，耗时和内存每次独立记录。
 
 ```sh
 cargo build --release --locked --features llvm-orc --target-dir target/r4a-orc
-python3 -m experiments.interconnect --compiler target/release/xdl \
-    --orc target/r4a-orc/release/xdl --json target/rv32-r4b.json
+python3 -m experiments.interconnect --compiler target/release/xumi \
+    --orc target/r4a-orc/release/xumi --json target/rv32-r4b.json
 cmp docs/measurements/rv32-r4b.json target/rv32-r4b.json
-python3 -m experiments.interconnect.measure --compiler target/release/xdl \
-    --orc target/r4a-orc/release/xdl --json target/s-r4b.json
-python3 -m experiments.interconnect.edits --compiler target/release/xdl \
+python3 -m experiments.interconnect.measure --compiler target/release/xumi \
+    --orc target/r4a-orc/release/xumi --json target/s-r4b.json
+python3 -m experiments.interconnect.edits --compiler target/release/xumi \
     --steps 1000 --json target/s-edits.json
 ```
 
 ## 怎样判断结果
 
-- [生成器](generate.py)从配置生成普通 XDL 文件，`Fabric.xdl` 的状态机保留在[当时的模板](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/interconnect/Fabric.xdl.in)。[仲裁器](../../examples/interconnect/BusGrant.xdl)和[独立队列](../../examples/interconnect/AxiInbox.xdl)由 XDL 表达。默认错误端是互连内部的本地响应逻辑。互连只负责窗口译码，读写权限由目标实现。`moved` 只迁移裸互连窗口，没有迁移 CoreAxi 和读清地址。
+- [生成器](generate.py)从配置生成普通 Xumi 文件，`Fabric.xum` 的状态机保留在[当时的模板](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/interconnect/Fabric.xdl.in)。[仲裁器](../../examples/interconnect/BusGrant.xum)和[独立队列](../../examples/interconnect/AxiInbox.xum)由 Xumi 表达。默认错误端是互连内部的本地响应逻辑。互连只负责窗口译码，读写权限由目标实现。`moved` 只迁移裸互连窗口，没有迁移 CoreAxi 和读清地址。
 - [总线激励](traffic.py)独立指定输入采样点、目标、请求和预期顺序，[事务模型](model.py)给出全部引脚的沿前、沿后值。另一套[协议检查](../axi_lite/protocol.py)从实际记录重建各端口事件。在首次复位后开始检查沿前信号，复位沿不交付。等待统计从完整请求入槽到授权，只使用持续争用段。
 - [CPU 联调](cpu.py)复用 R4a 的三份指令和提交表。激励由参考握手生成，复查时从仿真轨迹重新计算目标日志、应答归属、提交、错误与最终字节。ROM/RAM 在仿真边界外。独立测试主机同样访问 ROM、RAM、外设和未映射地址。
-- [S 档](banks.py)由两个外部主机驱动真实的 XDL 互连和[寄存器组](../../examples/interconnect/Bank.xdl)，使用完整地址选择端点，低四位转为设备内偏移。所有端点写满后才读。交错掩码、向读清地址写入、清除偶数端点，再核对每个保留值。
+- [S 档](banks.py)由两个外部主机驱动真实的 Xumi 互连和[寄存器组](../../examples/interconnect/Bank.xum)，使用完整地址选择端点，低四位转为设备内偏移。所有端点写满后才读。交错掩码、向读清地址写入、清除偶数端点，再核对每个保留值。
 - [逐拍重放](replay.py)核对工程清单、固件头文件、实际层次、映射和独立引脚表。两种 RTL 各自单独解析后加载测试台，再分别展平综合、检查外部 AXI 端口间组合路径并重放。CPU 内部 m0 监视信号全部为输出，只参与行为与接线核对。裸互连覆盖全部主从接口。
-- [故障注入](faults.py)临时改写 XDL，保留原始预期。两个引擎和两种 RTL 都必须在指定拍和引脚看到指定错误值。每次验证旧映射被拒绝，恢复原文件后重新接受。五个接线变异还必须凭实例名和字段名定位。
+- [故障注入](faults.py)临时改写 Xumi，保留原始预期。两个引擎和两种 RTL 都必须在指定拍和引脚看到指定错误值。每次验证旧映射被拒绝，恢复原文件后重新接受。五个接线变异还必须凭实例名和字段名定位。
 - [规模统计](measure.py)独立枚举路径和检查主时钟绑定，记录每种产物的新进程成本、完整重放和常驻重放。[连续编辑](edits.py)先跨配置切换，再于 S 档重放确定性的十步编辑。短跑可用 `--steps 10`。按完整文件内容和请求缓存干净构建结果，逐次核对热构建的产物、轨迹或诊断。

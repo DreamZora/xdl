@@ -36,7 +36,7 @@ class MappingTests(unittest.TestCase):
         src = ["next c33 = diag6 ? south3 : c33", "next c32 = diag5 ? south2 : c32"]
         update = dict(source=span(1, src[0], "?"),
                       **{k: dict(line=1) for k in ("sv", "v", "rtlil", "gates")})
-        line = "c33 <= (diag6 ? south3 : c33);  // xdl:1:18"
+        line = "c33 <= (diag6 ? south3 : c33);  // xumi:1:18"
         rtl = dict(sv=[line], v=[line])
         check_update(src, rtl, "c33", update)
         for bad in (line.replace("c33", "c32"), line.replace("1:18", "2:18")):

@@ -1,4 +1,4 @@
-"""Fixed handwritten designs and a separate, flat XDL generator."""
+"""Fixed handwritten designs and a separate, flat Xumi generator."""
 from pathlib import Path
 
 MANUAL = {
@@ -85,12 +85,12 @@ def _pipeline(N, W):
 
 
 def sources(top, params, manual=False):
-    """Return only the sized top. Supply slot.xdl separately for the pipeline."""
+    """Return only the sized top. Supply slot.xum separately for the pipeline."""
     if top not in MANUAL or params.keys() != MANUAL[top].keys():
         raise ValueError(f"unexpected module or parameters: {top} {params}")
     if any(type(v) is not int or v <= 0 for v in params.values()):
         raise ValueError("expected positive integer dimensions")
-    filename = f"{top}.xdl"
+    filename = f"{top}.xum"
     if manual:
         if params != MANUAL[top]:
             raise ValueError(f"handwritten {top} has fixed dimensions {MANUAL[top]}")

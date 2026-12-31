@@ -1,4 +1,4 @@
-"""Materialize ordinary XDL files, plus their software-visible byte map."""
+"""Materialize ordinary Xumi files, plus their software-visible byte map."""
 import argparse
 from dataclasses import dataclass
 import json
@@ -8,7 +8,7 @@ from string import Template
 
 from ..example_history import ROOT
 
-# The archived generators share a string.Template schema, not xdl expand.
+# The archived generators share a string.Template schema, not xumi expand.
 EXAMPLES = ROOT / "examples"
 HERE = EXAMPLES / "interconnect"
 FORWARD = dict(awvalid=1, awaddr=32, awprot=3, wvalid=1, wdata=32, wstrb=4,
@@ -205,10 +205,10 @@ def materialize(work, name, *, trace=TRACE, cpu_sources=None, core_inputs=None):
                     clock="clk", reset="rst", masters=cfg.masters, policy=cfg.policy,
                     windows=[vars(w) for w in cfg.targets])
     (work / "project.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    header = ["#ifndef XDL_MAP_H", "#define XDL_MAP_H"]
+    header = ["#ifndef XUMI_MAP_H", "#define XUMI_MAP_H"]
     for w in cfg.targets:
-        header.extend([f"#define XDL_{w.name}_BASE 0x{w.base:08x}u",
-                       f"#define XDL_{w.name}_SIZE {w.size}u"])
+        header.extend([f"#define XUMI_{w.name}_BASE 0x{w.base:08x}u",
+                       f"#define XUMI_{w.name}_SIZE {w.size}u"])
     (work / "addresses.h").write_text("\n".join(header + ["#endif", ""]))
     return top
 

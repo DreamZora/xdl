@@ -3,8 +3,8 @@ from pathlib import Path
 import subprocess
 
 from experiments.legacy_release import ROOT as V1
-from xdl_tools.coverage import require
-from xdl_tools.project import digest
+from xumi_tools.coverage import require
+from xumi_tools.project import digest
 from ..stage76 import fingerprint, inventory
 from ..stage76.__main__ import identify
 from ..stage77.__main__ import package
@@ -29,7 +29,7 @@ def history():
 
 
 def old_and_new():
-    return (digest(HERE.parent / "stage78mask/before/XMaskMerge.xdl"), digest(V1 / MASK))
+    return (digest(HERE.parent / "stage78mask/before/XMaskMerge.xum"), digest(V1 / MASK))
 
 
 def library_delta(old, new):

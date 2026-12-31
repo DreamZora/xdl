@@ -73,17 +73,17 @@ class Case:
 def small(root, task):
     work = copytree(HERE/task, root/task)
     top, *libs = sources(task)
-    a = {p.name: p.read_text() for p in sorted(final(task, "review").glob("*.xdl"))}
+    a = {p.name: p.read_text() for p in sorted(final(task, "review").glob("*.xum"))}
     if task == "press":
         w, focus, bits, tests = 4, "yr", 17, ["right", "peers"]
         first_error = (3, "after", "yd", 4, 2)
-        fault = a | {"press.xdl": a["press.xdl"].replace("en = ed", "en = er")}
-        leaf, old, new = "press_lane.xdl", "en ? d : sample", "!en ? sample : d"
+        fault = a | {"press.xum": a["press.xum"].replace("en = ed", "en = er")}
+        leaf, old, new = "press_lane.xum", "en ? d : sample", "!en ? sample : d"
     else:
         w, focus, bits, tests = 5, "wire_a", 14, ["bus", "decoded", "bypass"]
         first_error = (2, "after", "left", 2, 1)
-        fault = {"frame.xdl": a["frame.xdl"]}
-        leaf, old, new = "frame.xdl", "take ? item : saved", "!take ? saved : item"
+        fault = {"frame.xum": a["frame.xum"]}
+        leaf, old, new = "frame.xum", "take ? item : saved", "!take ? saved : item"
     actual = [json.loads(line) for line in (work/"public.jsonl").read_text().splitlines()]
     require(actual == rows(task, w, public=True), task)
     b = a | {leaf: a[leaf].replace(old, new)}
@@ -95,7 +95,7 @@ def small(root, task):
 def control(root):
     work = root/"control"
     work.mkdir()
-    files = ["control.xdl", "head_counter.xdl", "grant.xdl", "bucket.xdl"]
+    files = ["control.xum", "head_counter.xum", "grant.xum", "bucket.xum"]
     for name in files:
         copy(Path(oracle.__file__).parent/name, work/name)
     tests = ["value", "owner", "ack", "fault"]
@@ -112,7 +112,7 @@ def control(root):
     finally:
         oracle.Random = Random
     (work/"review.json").write_text(json.dumps(dict(tests=cases)))
-    path = work/"bucket.xdl"
+    path = work/"bucket.xum"
     src = path.read_text()
     add = "count +% step_in"
     require(src.count(add) == 1, add)
@@ -146,8 +146,8 @@ def fixtures(root, exe):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("xdl", type=Path)
+    p.add_argument("xumi", type=Path)
     args = p.parse_args()
     with TemporaryDirectory() as tmp:
-        for design, checks in fixtures(Path(tmp), args.xdl.resolve(strict=True)):
+        for design, checks in fixtures(Path(tmp), args.xumi.resolve(strict=True)):
             print(design.task, design.bits, design.first_error, checks["edit"]["review"]["selection"])

@@ -96,8 +96,8 @@ def isolated_run(root, compiler, *, runtime=RUNTIME, trace=None):
         path = Path("/lib/x86_64-linux-gnu") / name
         dest = "/lib64" if name.startswith("ld-") else "/lib/x86_64-linux-gnu"
         prefix += ["--ro-bind", path.resolve(strict=True), f"{dest}/{name}"]
-    prefix += ["--ro-bind", compiler, "/xdl", "--ro-bind", root, "/project",
-               "--chdir", "/project", "/xdl"]
+    prefix += ["--ro-bind", compiler, "/xumi", "--ro-bind", root, "/project",
+               "--chdir", "/project", "/xumi"]
 
     if trace is not None:
         prefix = ["strace", "-f", "-qq", "-A", "-e", "trace=execve,execveat",
@@ -116,7 +116,7 @@ def isolated_run(root, compiler, *, runtime=RUNTIME, trace=None):
 
 
 def check_orc(run, top, stem, rows, mode):
-    cmd = (f"examples/std/{top}.xdl", "--library-root", "stdlib", "--engine", "orc",
+    cmd = (f"examples/std/{top}.xum", "--library-root", "stdlib", "--engine", "orc",
            "--" + mode, f"examples/std/{stem}.jsonl")
     require(run(*cmd) == complete(observations(rows, mode), "orc", mode),
             f"{top}: ORC output differs from the expected trace")
@@ -137,7 +137,7 @@ def wide_jobs(short, bits):
 
 
 def check_wide(root, run, engine):
-    source = "examples/std/dispatch.xdl"
+    source = "examples/std/dispatch.xum"
     good = "examples/std/dispatch512.jsonl"
     bad = "examples/std/dispatch512_fault.jsonl"
     short = (root / "examples/std/dispatch.jsonl").read_bytes()
@@ -185,12 +185,20 @@ def check_history(root, compiler, *, trace=None):
                 recovered=json.loads(repaired)["plan_reused"])
 
 
-def examples():
-    files = {}
+def example_paths(*, suffix=".xum"):
+    """Use the selected revision's filenames without renaming its archived data."""
+    paths = {}
     for top, (stem, *_) in CASES.items():
-        for name in (f"{top}.xdl", f"{stem}.jsonl"):
-            path = f"examples/std/{name}"
-            files[path] = Path(SHIPPED.get(path, path)).read_bytes()
+        # SHIPPED also specifies the immutable stage 103 release layout.
+        source = f"examples/std/{top}.xdl"
+        paths[f"examples/std/{top}{suffix}"] = SHIPPED.get(source, source).removesuffix(".xdl") + suffix
+        trace = f"examples/std/{stem}.jsonl"
+        paths[trace] = SHIPPED.get(trace, trace)
+    return paths
+
+
+def examples(*, suffix=".xum"):
+    files = {path: Path(source).read_bytes() for path, source in example_paths(suffix=suffix).items()}
     rows = wide_jobs(files["examples/std/dispatch.jsonl"], 512)
     files["examples/std/dispatch512.jsonl"] = lines(rows)
     rows[6]["expect"]["audit_data"] ^= 1 << 511
@@ -210,7 +218,7 @@ def exercise(root, compiler, *, static_orc=False, trace=None):
     run = isolated_run(root, compiler, runtime=() if static_orc else RUNTIME, trace=trace)
     for top, (stem, _, imports, paths, *_) in CASES.items():
         mode = "events" if top == "transport" else "sim"
-        rows, artifacts = standard(root, run, top, designs=CASES, mode=mode)
+        rows, artifacts = standard(root, run, top, designs=CASES, mode=mode, suffix=".xum")
         if static_orc:
             orc[top] = check_orc(run, top, stem, rows, mode)
         # standard() checks the imported roots and the instantiated paths.

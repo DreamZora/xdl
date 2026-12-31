@@ -50,10 +50,10 @@ def check(work, compiler, orc, case, historical, words, expected):
 def run(compiler, orc):
     tools = dict(compiler=digest(compiler), orc=digest(orc), yosys=version("yosys", "-V"),
                  iverilog=version("iverilog", "-V"))
-    hashes = dict(before=digest(BEFORE), after=digest(CURRENT), probe=digest(HERE / "Probe.xdl"))
+    hashes = dict(before=digest(BEFORE), after=digest(CURRENT), probe=digest(HERE / "Probe.xum"))
     records = {}
     for w, n in WIDTHS:
-        with TemporaryDirectory(prefix="xdl-narrow-") as tmp:
+        with TemporaryDirectory(prefix="xumi-narrow-") as tmp:
             work = Path(tmp)
             case = narrow(w, n)
             words = patterns(w)
@@ -79,7 +79,7 @@ def run(compiler, orc):
         events(work, compiler, 4, 2, ["0x10"], mutant=True)
     if (digest(compiler), digest(orc)) != (tools["compiler"], tools["orc"]):
         raise ValueError("compiler changed during replay")
-    if hashes != dict(before=digest(BEFORE), after=digest(CURRENT), probe=digest(HERE / "Probe.xdl")):
+    if hashes != dict(before=digest(BEFORE), after=digest(CURRENT), probe=digest(HERE / "Probe.xum")):
         raise ValueError("library or probe changed during replay")
     return dict(tools=tools, sources=hashes, cases=records,
                 rejected=dict(input="0x10", clipped="1", adjacent="x"))
@@ -93,7 +93,7 @@ def main():
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     orc = args.orc.resolve(strict=True)
-    if args.json.resolve() in (BEFORE, CURRENT, HERE / "Probe.xdl", compiler, orc):
+    if args.json.resolve() in (BEFORE, CURRENT, HERE / "Probe.xum", compiler, orc):
         parser.error("use a separate output path")
     data = run(compiler, orc)
     args.json.write_text(json.dumps(data, indent=2, sort_keys=True)+"\n")

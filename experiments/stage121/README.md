@@ -1,15 +1,15 @@
 # 第 121 阶段：由一份配置决定通道和实例
 
-在[像素解包](unpack_pixel.xdl)里，把 `[5, 6, 5]` 换成 `[5, 5, 5, 1]`，16 位输入不变，输出从 RGB888 变为 ARGB8888。编译器按列表长度增加一路实例，按前缀和移动切片边界。普通编译和解释只需要 `xdl`、顶层和显式传入的子模块。从仓库根试原配置：
+在[像素解包](unpack_pixel.xum)里，把 `[5, 6, 5]` 换成 `[5, 5, 5, 1]`，16 位输入不变，输出从 RGB888 变为 ARGB8888。编译器按列表长度增加一路实例，按前缀和移动切片边界。普通编译和解释只需要 `xumi`、顶层和显式传入的子模块。从仓库根试原配置：
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 p=experiments/stage121
-"$x" "$p/unpack_pixel.xdl" --lib "$p/expand8.xdl" --sim - <<'JSON'
+"$x" "$p/unpack_pixel.xum" --lib "$p/expand8.xum" --sim - <<'JSON'
 {"inputs":{"pixel":1},"expect":{"octets":8}}
 {"inputs":{"pixel":63488},"expect":{"octets":16711680}}
 JSON
-"$x" "$p/keys.xdl" --lib "$p/debounce.xdl" --sim - <<'JSON'
+"$x" "$p/keys.xum" --lib "$p/debounce.xum" --sim - <<'JSON'
 {"inputs":{"rst":1,"scan":1,"raw":15},"expect":{"filtered":0}}
 {"inputs":{"rst":0,"scan":1,"raw":15},"expect":{"filtered":0}}
 {"inputs":{"rst":0,"scan":1,"raw":15},"expect":{"filtered":4}}
@@ -19,8 +19,8 @@ JSON
 
 ## 两种独立的修改
 
-- **像素格式。** 列表从低位到高位依次给出蓝、绿、红和可选透明度的位宽。[expand8](expand8.xdl) 从分量最高位开始循环取位，取满 8 位；1 位透明度扩为 0 或 255。整个通路只接线。[原写法](explicit/unpack_pixel.xdl)要同时改分量数和边界函数：`[0, 5, 11, 16]` 变为 `[0, 5, 10, 15, 16]`。新写法只改顶层一份位宽表，`$offset(WIDTHS, i + 1)` 在最后一路正好给出总宽度。编辑后复用 5 位特化，只重建顶层和 1 位特化。
-- **键盘采样。** [keys](keys.xdl) 将各键所需的连续采样次数从 `[3, 8, 2, 8]` 改为 `[3, 5, 2, 8, 5]`。每个 [debounce](debounce.xdl) 只处理一个已同步的输入位；上升沿且 `scan=1` 才采样，连续 K 个有效样本一致时，在第 K 个采样沿后更新输出。高有效同步复位优先清除输出和未完成的计数。[原写法](explicit/keys.xdl)要同时修改键数与阈值条件；新写法只改顶层的次数表。键号 1 和 4（从 0 开始）共享新增的 K=5 定义，各自持有独立状态。K=2、3、8 的特化均复用。
+- **像素格式。** 列表从低位到高位依次给出蓝、绿、红和可选透明度的位宽。[expand8](expand8.xum) 从分量最高位开始循环取位，取满 8 位；1 位透明度扩为 0 或 255。整个通路只接线。[原写法](explicit/unpack_pixel.xum)要同时改分量数和边界函数：`[0, 5, 11, 16]` 变为 `[0, 5, 10, 15, 16]`。新写法只改顶层一份位宽表，`$offset(WIDTHS, i + 1)` 在最后一路正好给出总宽度。编辑后复用 5 位特化，只重建顶层和 1 位特化。
+- **键盘采样。** [keys](keys.xum) 将各键所需的连续采样次数从 `[3, 8, 2, 8]` 改为 `[3, 5, 2, 8, 5]`。每个 [debounce](debounce.xum) 只处理一个已同步的输入位；上升沿且 `scan=1` 才采样，连续 K 个有效样本一致时，在第 K 个采样沿后更新输出。高有效同步复位优先清除输出和未完成的计数。[原写法](explicit/keys.xum)要同时修改键数与阈值条件；新写法只改顶层的次数表。键号 1 和 4（从 0 开始）共享新增的 K=5 定义，各自持有独立状态。K=2、3、8 的特化均复用。
 
 两例的新旧修改都只涉及一个顶层文件。读取配置时，旧版需把数量与函数的条件、末支对照，新版可直接按序核对各项。独立判据仍须掌握像素格式或按键要求，不能仅根据列表生成期望。
 
@@ -35,8 +35,8 @@ JSON
 使用 Python 3.11+、Yosys 和 Icarus Verilog。从仓库根运行：
 
 ```sh
-cargo build --release --locked --bin xdl
-python3 -m experiments.stage121 --compiler target/release/xdl > target/constant-lists.json
+cargo build --release --locked --bin xumi
+python3 -m experiments.stage121 --compiler target/release/xumi > target/constant-lists.json
 cmp target/constant-lists.json experiments/stage121/results.json
 ```
 

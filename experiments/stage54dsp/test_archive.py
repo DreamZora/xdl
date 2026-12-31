@@ -6,7 +6,7 @@ from unittest import TestCase
 from extensions.ice40.product.engine import location
 from extensions.ice40.product.engine.driver import check_period, load
 from extensions.ice40.product.nextpnr.library import TIMING
-from xdl_tools.extensions import resolve
+from xumi_tools.extensions import resolve
 from .__main__ import CONTRACT, HERE, PACKAGE, ROOT, archive, digest
 
 

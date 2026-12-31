@@ -2,8 +2,8 @@
 //! word if it can also send a receipt through the single-slot event bridge.
 use num_bigint::BigUint;
 use std::collections::BTreeMap;
-use xdl::project::Project;
-use xdl::sim::{EventInterpreter, Observed, Values};
+use xumi::project::Project;
+use xumi::sim::{EventInterpreter, Observed, Values};
 
 const BOTH: &str = "module RoundTrip(in a:clock,in b:clock,in rst:reset,
     in offer:bit @sender,in payload:uint[257] @sender,
@@ -59,7 +59,7 @@ fn check(out: Observed, expected: [u32; 4], head: &BigUint) {
 
 #[test]
 fn wide_data_and_reverse_receipt_do_not_advance_on_the_same_sample() {
-    let d = xdl::compile("duplex", BOTH, &Default::default()).unwrap();
+    let d = xumi::compile("duplex", BOTH, &Default::default()).unwrap();
     let mut sim = EventInterpreter::new(&d).unwrap();
     let first = (BigUint::from(1u32) << 256usize) + 0x55u32;
     let second = (BigUint::from(1u32) << 129usize) + 0xaau32;
@@ -94,8 +94,8 @@ fn wide_data_and_reverse_receipt_do_not_advance_on_the_same_sample() {
 #[test]
 fn explicit_channels_cannot_select_an_implicit_engine_or_cache_a_fallback() {
     for source in [
-        include_str!("../examples/storage/event.xdl"),
-        include_str!("../examples/storage/async_fifo.xdl"),
+        include_str!("../examples/storage/event.xum"),
+        include_str!("../examples/storage/async_fifo.xum"),
         BOTH,
     ] {
         let files = BTreeMap::from([("top".into(), source.into())]);

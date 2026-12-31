@@ -1,4 +1,5 @@
 """Replay sorter edits with a temporal queue oracle and generic synthesis."""
+from experiments.holdout import submitted
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import argparse
@@ -26,7 +27,7 @@ def verify(report, cases, summary, mode):
     old = cases["old"]
     new = cases[mode]
     behavior = report["behavior"]
-    require(report["format"] == "xdl-diff-v1" and report["changed"], mode)
+    require(report["format"] == "xumi-diff-v1" and report["changed"], mode)
     for side, cost in (("old", w+3), ("new", 2*(w+3))):
         require(report[side]["metrics"]["register_bits"] == cost, side)
     require(behavior["rows"] == len(old.rows) and behavior["engine"] == "interpreter", mode)
@@ -74,30 +75,30 @@ def verify(report, cases, summary, mode):
 
 def exercise(exe, work, w):
     cases, summary = expectations(w)
-    for name in ("old.xdl", "draft.xdl"):
+    for name in ("old.xum", "draft.xum"):
         (work/name).write_bytes((PUBLIC/name).read_bytes())
     rows = cases["old"].rows
     (work/"traffic.jsonl").write_text("".join(json.dumps(dict(inputs=r["inputs"]))+"\n" for r in rows))
-    args = ["diff", "old.xdl", "draft.xdl", "--json", "-P", f"W={w}"]
+    args = ["diff", "old.xum", "draft.xum", "--json", "-P", f"W={w}"]
     replay = ["--replay-bundle", "case.json"]
     saved = json.loads(successful(work, [exe, *args, "--sim", "traffic.jsonl", "--state", "busy",
                                          "--transaction", ACCEPT, "--transaction", COMMIT,
                                          "--capture", "case.json"]))
     errors = verify(saved, cases, summary, "draft")
     (work/"traffic.jsonl").unlink()
-    (work/"old.xdl").unlink()
-    (work/"draft.xdl").unlink()
+    (work/"old.xum").unlink()
+    (work/"draft.xum").unlink()
     run = isolated_run(work, exe)
     offline = json.loads(run("diff", *replay, "--json"))
     require(offline["behavior"] == saved["behavior"] | dict(reproduced=True), "offline replay")
-    (work/"old.xdl").write_bytes((PUBLIC/"draft.xdl").read_bytes())
-    (work/"draft.xdl").write_bytes((PUBLIC/"old.xdl").read_bytes())
+    (work/"old.xum").write_bytes((PUBLIC/"draft.xum").read_bytes())
+    (work/"draft.xum").write_bytes((PUBLIC/"old.xum").read_bytes())
     run(*args, *replay, error="E_STALE")
-    (work/"old.xdl").write_bytes((PUBLIC/"old.xdl").read_bytes())
+    (work/"old.xum").write_bytes((PUBLIC/"old.xum").read_bytes())
     fixes = {}
     for arm in ("native", "sim"):
-        answer = HERE/"answers"/arm/"1.xdl"
-        (work/"draft.xdl").write_bytes(answer.read_bytes())
+        answer = submitted(HERE / "answers")/arm/"1.xum"
+        (work/"draft.xum").write_bytes(answer.read_bytes())
         repaired = json.loads(run(*args, *replay))
         require(repaired["behavior"]["baseline_verified"], arm)
         verify(repaired, cases, summary, "fixed")
@@ -109,9 +110,9 @@ def exercise(exe, work, w):
 def check(exe):
     baseline = json.loads((HERE/"baseline.json").read_text())
     require(json.loads(json.dumps(known(exe))) == baseline, "baseline changed")
-    before = (PUBLIC/"draft.xdl").read_text().splitlines()
+    before = (PUBLIC/"draft.xum").read_text().splitlines()
     for arm in ("native", "sim"):
-        after = (HERE/"answers"/arm/"1.xdl").read_text().splitlines()
+        after = (submitted(HERE / "answers")/arm/"1.xum").read_text().splitlines()
         edited = [a.split("=")[0].strip() for a, b in zip(before, after, strict=True) if a != b]
         require(edited == ["next pending", "next route", "next parcel", "next dest"], arm)
     results = []

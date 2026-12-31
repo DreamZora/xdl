@@ -1,12 +1,12 @@
 # 第 147 阶段：重用输入，重新执行电路
 
-反复在同一版设计上运行激励时，把带 LLVM 的 `xdl` 保持在 `--session-v1`。下面两次都检查同一组宽字运算。第一次为该特化编译机器码，第二次复用计划和已打包输入，但会从头重新执行。
+反复在同一版设计上运行激励时，把带 LLVM 的 `xumi` 保持在 `--session-v1`。下面两次都检查同一组宽字运算。第一次为该特化编译机器码，第二次复用计划和已打包输入，但会从头重新执行。
 
 ```sh
-jit=target/static-orc/x86_64-unknown-linux-gnu/release/xdl
+jit=target/static-orc/x86_64-unknown-linux-gnu/release/xumi
 "$jit" --session-v1 <<'JSON'
-{"version":1,"top":"experiments/stage143compute/lane.xdl","sim":"experiments/stage143compute/sample.jsonl","engine":"orc"}
-{"version":1,"top":"experiments/stage143compute/lane.xdl","sim":"experiments/stage143compute/sample.jsonl","engine":"orc"}
+{"version":1,"top":"experiments/stage143compute/lane.xum","sim":"experiments/stage143compute/sample.jsonl","engine":"orc"}
+{"version":1,"top":"experiments/stage143compute/lane.xum","sim":"experiments/stage143compute/sample.jsonl","engine":"orc"}
 JSON
 ```
 

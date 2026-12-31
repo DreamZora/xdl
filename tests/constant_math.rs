@@ -1,13 +1,13 @@
 //! Parameter arithmetic must disappear before any simulation or hardware lowering.
 use num_bigint::BigUint;
-use xdl::{compile, ir::Op, sim::Interpreter, syntax};
+use xumi::{compile, ir::Op, sim::Interpreter, syntax};
 
-fn check(text: &str) -> xdl::ir::Design {
-    compile("arithmetic.xdl", text, &Default::default()).unwrap()
+fn check(text: &str) -> xumi::ir::Design {
+    compile("arithmetic.xum", text, &Default::default()).unwrap()
 }
 
 fn reject(text: &str, code: &str, token: &str) {
-    let error = compile("arithmetic.xdl", text, &Default::default()).unwrap_err();
+    let error = compile("arithmetic.xum", text, &Default::default()).unwrap_err();
     assert_eq!(error.code, code, "{text}: {error:?}");
     let at = error.at;
     let line = text.lines().nth(at.line - 1).unwrap();

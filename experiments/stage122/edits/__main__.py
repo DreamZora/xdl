@@ -13,7 +13,7 @@ from experiments.stage7d.check_session import request
 from experiments.stage13.cases import Case
 from experiments.stage78lang import require
 from experiments.stage93.increment.replay import ALL
-from experiments.stage97.components import compile_xdl
+from experiments.stage97.components import compile_xumi
 
 HERE = Path(__file__).resolve().parent
 LEAVES = {"tally": "pop_count", "pick": "priority_encoder", "abs_word": "magnitude"}
@@ -52,14 +52,14 @@ def check_identity(case, artifacts, root, key):
         group = "numeric" if leaf == "magnitude" else "coding"
         require(module == f"{key}${group}$${leaf}$W${width}", module)
         unit = artifacts["ir"]["definitions"][module]
-        require(unit["source"] == f"{root}/{key}/{leaf}.xdl", unit["source"])
+        require(unit["source"] == f"{root}/{key}/{leaf}.xum", unit["source"])
         data = unit["signals"]["data_in"]
         kind = "sint" if leaf == "magnitude" else "uint"
         require(data["type"] == f"{kind}[{width}]", (module, data))
 
 
 def run(work, compiler, lib, key, jit):
-    top = work / "probe.xdl"
+    top = work / "probe.xum"
     source = (HERE / top.name).read_text().replace("import trial.", f"import {key}.")
     top.write_text(source)
     for folder in ("a", "b"):
@@ -112,7 +112,7 @@ def run(work, compiler, lib, key, jit):
                 and not report["repeat"]["rebuilt"], "no reuse")
         (work / "map.json").write_text(json.dumps(base["netmap"]))
         verify = [compiler, top.name, "--library-root", "a", "--verify-map", "map.json"]
-        compile_xdl(work, *verify)
+        compile_xumi(work, *verify)
         for width in (1, 17, 64, 65, 66, 129):
             pair(f"width_{width}", width)
         require(pair("restore_width") == base, "retargeted specialization")
@@ -130,18 +130,18 @@ def run(work, compiler, lib, key, jit):
         top.write_text(source)
         require(pair("restore_source") == base, "mismatch recovery")
         pair("change_root", root="b")
-        compile_xdl(work, compiler, top.name, "--library-root", "b", "--verify-map",
+        compile_xumi(work, compiler, top.name, "--library-root", "b", "--verify-map",
                     "map.json", error="E_STALE_MAP")
         require(pair("restore_root") == base, "source root")
         for site, leaf in LEAVES.items():
-            path = work / "a" / key / f"{leaf}.xdl"
+            path = work / "a" / key / f"{leaf}.xum"
             original = path.read_text()
             path.write_text("// Verify shifted source coordinates.\n" + original)
             pair(f"edit_{site}")
-            compile_xdl(work, *verify, error="E_STALE_MAP")
+            compile_xumi(work, *verify, error="E_STALE_MAP")
             path.write_text(original)
             require(pair(f"undo_{site}") == base, f"undo {site}")
-            compile_xdl(work, *verify)
+            compile_xumi(work, *verify)
             changed = {"probe", base["netmap"]["paths"]["probe." + site]}
             for step in ("edit_", "undo_"):
                 record = report[step + site]
@@ -157,10 +157,10 @@ def run(work, compiler, lib, key, jit):
             args = [jit, top.name, "--library-root", "a", "-P", f"W={width}",
                     "--sim", "vectors.jsonl", "--engine", "orc"]
             if width > 128:
-                compile_xdl(work, *args, error="E_TARGET: LLVM ORC supports values up to 128 bits")
+                compile_xumi(work, *args, error="E_TARGET: LLVM ORC supports values up to 128 bits")
                 scores[width] = "E_TARGET"
                 continue
-            lines = compile_xdl(work, *args).splitlines()
+            lines = compile_xumi(work, *args).splitlines()
             n = len(case.vectors)
             require(json.loads(lines.pop()) == dict(status="ok", engine="orc", samples=n, checked=n), width)
             _samples(case, lines)
@@ -171,7 +171,7 @@ def run(work, compiler, lib, key, jit):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--jit", type=Path)
     parser.add_argument("--standard", type=Path)
     args = parser.parse_args()

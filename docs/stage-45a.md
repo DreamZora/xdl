@@ -39,20 +39,20 @@
 
 ## 两路电平资格判定
 
-[顶层](../experiments/stage45a/DualFilter.xdl)的两路分别要求高电平连续 H 和 H+1 个
+[顶层](../experiments/stage45a/DualFilter.xum)的两路分别要求高电平连续 H 和 H+1 个
 有效样本，低电平各少一个。快档均为高 2、低 1。仅在使能的采样点推进，
 回到已确认电平时撤销待定记录。切换到较短门限并已满足时立即生效。
 同步高有效复位清零。变化脉冲只持续一个时钟周期，暂停也不会重复报告。
 
-[普通写法](../experiments/stage45a/Qualifier.xdl)和[局部标注](../experiments/stage45a/Typed.xdl)
+[普通写法](../experiments/stage45a/Qualifier.xum)和[局部标注](../experiments/stage45a/Typed.xum)
 只改动门限绑定。脚本核对两份叶文件的确切差异。
 
-```xdl
+```xumi
 let zero = run_q & 0
 let limit = fast ? (raw ? zero | 2 : 1) : (raw ? zero | HOLD : LOW)
 ```
 
-```xdl
+```xumi
 let limit: uint[bits(HOLD)] = fast ? (raw ? 2 : 1) : (raw ? HOLD : LOW)
 ```
 

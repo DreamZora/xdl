@@ -14,7 +14,7 @@ from experiments.stage97.components.state.traffic import dispatch
 
 HERE = Path(__file__).resolve().parent
 NAMES = {"a": "left", "b": "right", "arg": "arg", "unit": "unit", "log": "log"}
-ADAPTERS = ("with_source.xdl", "combine.xdl", "publish.xdl")
+ADAPTERS = ("with_source.xum", "combine.xum", "publish.xum")
 
 
 def ports(values):
@@ -35,8 +35,8 @@ def replay(work, compiler, root):
     rows = [tuple(map(ports, row)) for row in flat.vectors]
     case = Case("dispatch_links", flat.params, ports(flat.inputs), ports(flat.outputs), rows)
     (work / "vectors.jsonl").write_text(vectors_text(case))
-    cmd = [compiler, "dispatch_links.xdl", "--library-root", root]
-    key = "std" if (root / "std/flow.xdl").is_file() else "trial"
+    cmd = [compiler, "dispatch_links.xum", "--library-root", root]
+    key = "std" if (root / "std/flow.xum").is_file() else "trial"
     if key == "trial":
         cmd.extend(("--library-root", HERE.parents[2] / "stdlib"))
     for adapter in ADAPTERS:
@@ -51,14 +51,14 @@ def replay(work, compiler, root):
         "publish$W$14": {"copies": fan}, merge: {}, join: {}, fan: {},
     }
     result = dict(steps=len(rows))
-    for path in ("manual/dispatch_links.xdl", "dispatch_links.xdl"):
+    for path in ("manual/dispatch_links.xum", "dispatch_links.xum"):
         (work / cmd[1]).write_text((HERE / path).read_text())
         raw = success(invoke(work, cmd, "--emit", "netmap"))
         (work / "map.json").write_text(raw)
         check_hierarchy(json.loads(raw)["definitions"], graph)
         simulation(work, cmd, "interpreter", rows)
         result[path] = hardware(work, cmd, case, graph, None)
-    require(result["dispatch_links.xdl"] == result["manual/dispatch_links.xdl"], result)
+    require(result["dispatch_links.xum"] == result["manual/dispatch_links.xum"], result)
     bad = (HERE / cmd[1]).read_text().replace("left -> select_cmd.a", "left -> select_cmd.b")
     bad = bad.replace("right -> select_cmd.b", "right -> select_cmd.a")
     (work / cmd[1]).write_text(bad)

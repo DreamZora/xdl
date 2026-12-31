@@ -1,6 +1,6 @@
 # 59　UP5K 流水乘法的实现选择
 
-**要保持一拍接口，仍用[一拍组合 DSP 路径](stage-54dsp.md)。工程明确需要多级流水时，用普通 XDL 写出拍数，再显式运行 `ice40.product:external`。** 新任务把全积映射到一个组合 DSP，后续寄存器保留在普通逻辑中。不自动改变延迟，也不根据源码名或实例名匹配。
+**要保持一拍接口，仍用[一拍组合 DSP 路径](stage-54dsp.md)。工程明确需要多级流水时，用普通 Xumi 写出拍数，再显式运行 `ice40.product:external`。** 新任务把全积映射到一个组合 DSP，后续寄存器保留在普通逻辑中。不自动改变延迟，也不根据源码名或实例名匹配。
 
 ## 如何使用
 
@@ -11,18 +11,18 @@
 ```sh
 out=$(mktemp -d)
 pkg=extensions/ice40/product
-target/release/xdl --extension "$pkg" --emit extension-lock -o "$out/up5k.lock"
-set -- python3 -m xdl_tools extensions --extension "$pkg" --locked "$out/up5k.lock" \
-    --run ice40.product:external -- examples/stage59/Product.xdl \
-    -P MODE=2 -P STAGES=3 --compiler target/release/xdl --out "$out/map"
+target/release/xumi --extension "$pkg" --emit extension-lock -o "$out/up5k.lock"
+set -- python3 -m xumi_tools extensions --extension "$pkg" --locked "$out/up5k.lock" \
+    --run ice40.product:external -- examples/stage59/Product.xum \
+    -P MODE=2 -P STAGES=3 --compiler target/release/xumi --out "$out/map"
 "$@" > "$out/first.json"
 "$@" --check > "$out/rebuilt.json"
 cmp "$out/first.json" "$out/rebuilt.json"
 ```
 
-`$out/map/mapped.json` 可交给布线工具。`report.json` 列出 XDL 来源、映射命令、模型依赖、物理单元和有效输出。重建一致时 `--check` 才通过。此时仿真和时序仍标为 `not_run`。原单拍 `place` 的端点合同不适用于增加的中间级。
+`$out/map/mapped.json` 可交给布线工具。`report.json` 列出 Xumi 来源、映射命令、模型依赖、物理单元和有效输出。重建一致时 `--check` 才通过。此时仿真和时序仍标为 `not_run`。原单拍 `place` 的端点合同不适用于增加的中间级。
 
-[适配器](../extensions/ice40/product/map_external.py) `86073ac2` 使用 Yosys 随附的 `mul2dsp.v` 和 `ice40/dsp_map.v`，跳过 `ice40_dsp` 寄存器合并，复查旁路参数。它复用[通用映射检查](../xdl_tools/mapping/__main__.py)的全积来源、符号、形状、单元数与结果连通性。仍限制为 8×8 全积，使用 16×16 旁路模式。目标脚本只能通过显式调用可信包启用，普通 TOML 和 CLI 不接收综合脚本。旧 `map`、`place`、`build` 选择保持不变。原有 4 个映射和 30 份布线结果已复现，包含 10 份自动布局违例。
+[适配器](../extensions/ice40/product/map_external.py) `86073ac2` 使用 Yosys 随附的 `mul2dsp.v` 和 `ice40/dsp_map.v`，跳过 `ice40_dsp` 寄存器合并，复查旁路参数。它复用[通用映射检查](../xumi_tools/mapping/__main__.py)的全积来源、符号、形状、单元数与结果连通性。仍限制为 8×8 全积，使用 16×16 旁路模式。目标脚本只能通过显式调用可信包启用，普通 TOML 和 CLI 不接收综合脚本。旧 `map`、`place`、`build` 选择保持不变。原有 4 个映射和 30 份布线结果已复现，包含 10 份自动布局违例。
 
 ## 为什么保留独立路径
 
@@ -35,7 +35,7 @@ cmp "$out/first.json" "$out/rebuilt.json"
 
 ## 直接从扩展任务产物复测
 
-[实测程序](../experiments/stage59external/__main__.py) `63eb170e` 对[逐级声明](../examples/stage59/Product.xdl)和[移位写法](../experiments/stage59packed/Product.xdl)都从原生制锁开始。各自用 `--check` 重建，原样复制映射 JSON 接入独立布线器。对每份映射与每份布线后连接分别运行 65,567 拍，覆盖全部 65,536 对输入、运行中复位和非采样沿，每路 196,702 个观察点。两次全流程[归档](../experiments/stage59external/results.json)一致。刻意改坏映射会在重建时拒绝。
+[实测程序](../experiments/stage59external/__main__.py) `63eb170e` 对[逐级声明](../examples/stage59/Product.xum)和[移位写法](../experiments/stage59packed/Product.xum)都从原生制锁开始。各自用 `--check` 重建，原样复制映射 JSON 接入独立布线器。对每份映射与每份布线后连接分别运行 65,567 拍，覆盖全部 65,536 对输入、运行中复位和非采样沿，每路 196,702 个观察点。两次全流程[归档](../experiments/stage59external/results.json)一致。刻意改坏映射会在重建时拒绝。
 
 | 符号 | 中间级 | 第 n 沿输入交付时刻 | 中间触发器 | 每份逻辑单元 | 逐级写法建立裕量 | 移位写法建立裕量 |
 | --- | ---: | --- | ---: | ---: | ---: | ---: |
@@ -52,7 +52,7 @@ cmp "$out/first.json" "$out/rebuilt.json"
 python3 -m unittest discover -s experiments/stage59external -t .
 d=target/p53/db
 work=$(mktemp -d)
-python3 -m experiments.stage59external --compiler target/release/xdl \
+python3 -m experiments.stage59external --compiler target/release/xumi \
     --icestorm "$d/icestorm" --patched "$d/rebuild/build/nextpnr-ice40" \
     --out "$work/replay" --compare
 ```

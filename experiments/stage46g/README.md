@@ -1,6 +1,6 @@
 # 46g · 同步流控的跨领域复用约定
 
-本轮把 46a 的 XSkid、XFork2、XJoin2、XDelay 逐项带进两个不同的应用。普通 XDL 使用显式 `std.queues` 绑定。保留全部原例、库接口和已有归档。先固定下表，禁止通过改写握手、缩小输入空间或忽略无效引脚来适配新版本。
+本轮把 46a 的 XSkid、XFork2、XJoin2、XDelay 逐项带进两个不同的应用。普通 Xumi 使用显式 `std.queues` 绑定。保留全部原例、库接口和已有归档。先固定下表，禁止通过改写握手、缩小输入空间或忽略无效引脚来适配新版本。
 
 | 原始合同 | 对照与风险 |
 | --- | --- |
@@ -21,11 +21,11 @@
 ```sh
 work=$(mktemp -d)
 git archive abea642 Cargo.toml Cargo.lock build.rs src examples | tar -x -C "$work"
-cargo build --manifest-path "$work/Cargo.toml" --release --locked --bin xdl --target-dir "$work/default"
+cargo build --manifest-path "$work/Cargo.toml" --release --locked --bin xumi --target-dir "$work/default"
 LLVM_CONFIG=llvm-config-21 cargo build --manifest-path "$work/Cargo.toml" --release --locked \
-  --features llvm-orc --bin xdl --target-dir "$work/jit"
-compiler="$work/default/release/xdl"
-jit="$work/jit/release/xdl"
+  --features llvm-orc --bin xumi --target-dir "$work/jit"
+compiler="$work/default/release/xumi"
+jit="$work/jit/release/xumi"
 python3 -m unittest discover -s experiments/stage46g -t .
 python3 -m experiments.stage46g --compiler "$compiler" --orc "$jit" --quick
 python3 -m experiments.stage46g.inbox --compiler "$compiler" --orc "$jit"
@@ -34,7 +34,7 @@ python3 -m experiments.stage46g --compiler "$compiler" --orc "$jit" --jobs 4 --c
 
 `--quick` 只省略 HDL 工具。未传 `--orc` 时不运行或对比 ORC。`--compare` 允许重建的二进制摘要不同，核对其他归档内容。另存结果时换成 `--json "$work/queues-uses.json"`，指定尚不存在的文件。输入摘要、各实例、实际引擎、资源与覆盖在[结果](results.json)。分析见[阶段报告](../../docs/stage-46g.md)。
 
-每个 `runs` 键都可导出工程。指定未使用的新目录，程序会复制完整 XDL 工程和输入，打印该目录下的独立复测命令。故障版预期在报告列明的第一处差异退出。
+每个 `runs` 键都可导出工程。指定未使用的新目录，程序会复制完整 Xumi 工程和输入，打印该目录下的独立复测命令。故障版预期在报告列明的第一处差异退出。
 
 ```sh
 python3 -m experiments.stage46g --compiler "$compiler" --export EdgeMask.all target/edge-mask

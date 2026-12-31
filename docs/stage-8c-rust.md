@@ -27,6 +27,6 @@ cargo fmt --all -- --check
 cargo test --locked --all-targets
 cargo test --locked --all-targets --features llvm-orc
 cargo clippy --locked --all-targets --features llvm-orc -- -D warnings
-XDL_STORAGE_DIR="$PWD/target/stage8b/storage" XDL_STORAGE_MCU="$PWD/target/stage8b/mcu.json" \
+XUMI_STORAGE_DIR="$PWD/target/stage8b/storage" XUMI_STORAGE_MCU="$PWD/target/stage8b/mcu.json" \
   cargo test --locked --release --test expansion_limits --test storage_vectors --test storage_mcu -- --ignored --test-threads=1
 ```

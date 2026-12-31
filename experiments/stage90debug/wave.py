@@ -4,8 +4,8 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
-from xdl_tools.project import encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import encoded
 
 
 def simulate(work, verilog, rows, ivl):

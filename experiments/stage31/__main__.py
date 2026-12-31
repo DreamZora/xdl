@@ -6,8 +6,8 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
-from xdl_tools.project.build import build
-from xdl_tools.project.manifest import library_flags, resolve
+from xumi_tools.project.build import build
+from xumi_tools.project.manifest import library_flags, resolve
 
 from ..r8.hardware.runner import tools
 from ..stage7d.measure import digest
@@ -17,7 +17,7 @@ from . import PROJECT, coverage, hardware, reference, scenarios
 def workspace(base, compiler, cases):
     project = base/"hub"
     shutil.copytree(PROJECT, project)
-    manifest = project/"xdl.toml"
+    manifest = project/"xumi.toml"
     tests = ["", "[tests]"]
     for name, rows in cases.items():
         (project/f"{name}.jsonl").write_text(coverage.encoded(rows))
@@ -27,7 +27,7 @@ def workspace(base, compiler, cases):
     unit = resolve(manifest, compiler=compiler)
     unit.verify_lock()
     if set(unit.units()) != {"capture", "storage", "@root"} or unit.library_paths() != {
-            "sample.codec": "codec/entry.xdl"}:
+            "sample.codec": "codec/entry.xum"}:
         raise ValueError("wrong package inputs")
     batches = []
     for state in ("rebuilt", "reused"):
@@ -39,8 +39,8 @@ def workspace(base, compiler, cases):
             raise ValueError("project did not check every event")
         bindings = report["bindings"]
         if {(r["source"], r["local"], r["path"]) for r in bindings} != {
-            ("capture/Capture.xdl", "Format", "codec/entry.xdl"),
-            ("storage/Latest.xdl", "codec", "codec/entry.xdl")
+            ("capture/Capture.xum", "Format", "codec/entry.xum"),
+            ("storage/Latest.xum", "codec", "codec/entry.xum")
         }:
             raise ValueError("wrong sample.codec binding")
         batches.append(dict(bindings=bindings, traces=root["traces"], hashes=root["sha256"]))
@@ -124,14 +124,14 @@ def run(base, compiler, quick, jobs, export=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--quick", action="store_true", help="omit Yosys and Icarus")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--save", type=Path)
     parser.add_argument("--compare", type=Path)
     parser.add_argument("--export", type=Path, help="write six reference JSONL files in a new directory")
     args = parser.parse_args()
-    with TemporaryDirectory(prefix="xdl-stage31-") as tmp:
+    with TemporaryDirectory(prefix="xumi-stage31-") as tmp:
         report = run(Path(tmp), args.compiler.resolve(strict=True), args.quick, args.jobs, args.export)
     if args.compare:
         old = json.loads(args.compare.read_bytes())

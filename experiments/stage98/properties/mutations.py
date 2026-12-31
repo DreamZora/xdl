@@ -1,4 +1,4 @@
-"""One hardware fault per XDL edit. Transform only the pristine design."""
+"""One hardware fault per Xumi edit. Transform only the pristine design."""
 
 FAULTS = {
     "double": ("cat(choose_b, !choose_b)", "req"),

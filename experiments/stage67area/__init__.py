@@ -6,11 +6,11 @@ from extensions.ihp.sg13g2.engine.dual import inventory
 from ..stage57sta.reference import require
 
 HERE = Path("experiments/stage67area")
-SOURCE = Path("examples/stage67/Recovery.xdl")
+SOURCE = Path("examples/stage67/Recovery.xum")
 TOP = "Recovery"
-TX = ("request", "confirmed", "xdl$confirmed$meta", "issued")
-RX = ("answer", "visible", "xdl$visible$meta", "prepared", "committed", "unknown_result", "effects")
-CROSS = {("answer", "xdl$confirmed$meta"), ("request", "xdl$visible$meta")}
+TX = ("request", "confirmed", "xumi$confirmed$meta", "issued")
+RX = ("answer", "visible", "xumi$visible$meta", "prepared", "committed", "unknown_result", "effects")
+CROSS = {("answer", "xumi$confirmed$meta"), ("request", "xumi$visible$meta")}
 COUNTERS = {"issued": "serial", "effects": "total"}
 
 

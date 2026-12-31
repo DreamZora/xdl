@@ -1,4 +1,4 @@
-"""Validate address overlap, split writes and explicit error phases without XDL."""
+"""Validate address overlap, split writes and explicit error phases without Xumi."""
 from collections import Counter
 from hashlib import sha256
 from types import SimpleNamespace

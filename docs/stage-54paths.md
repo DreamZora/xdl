@@ -4,21 +4,21 @@
 
 ## 从使用者看
 
-同一条 `import common.math as M` 在不同项目中都可以使用。源码无新语法。下表记录 54a 选型时的分工，当时只有精确绑定可运行。54b 已提供源码根和工程包目录。[第 55 阶段](stage-55.md)起 `xdl` 也直接接收包目录。
+同一条 `import common.math as M` 在不同项目中都可以使用。源码无新语法。下表记录 54a 选型时的分工，当时只有精确绑定可运行。54b 已提供源码根和工程包目录。[第 55 阶段](stage-55.md)起 `xumi` 也直接接收包目录。
 
 | 用户传入 | 由此确定的入口 | 用途 |
 | --- | --- | --- |
-| 源码输入 `--library-root libs` | `libs/common/math.xdl` | 一个目录供应多个命名空间。文件是库索引，公开与私有成员仍由它声明 |
-| `--library common.math=/cache/build-7/index.xdl` | 调用者给出的唯一文件 | **现有接口**，适用于任意文件名、锁定产物和外部构建工具 |
+| 源码输入 `--library-root libs` | `libs/common/math.xum` | 一个目录供应多个命名空间。文件是库索引，公开与私有成员仍由它声明 |
+| `--library common.math=/cache/build-7/index.xum` | 调用者给出的唯一文件 | **现有接口**，适用于任意文件名、锁定产物和外部构建工具 |
 | 工程层 `--extension ./local_cells` | `./local_cells/package.toml` | 一个显式选择的包，可提供多个原语、模型或工具。54b 由工程层读清单 |
 
-每个源码根只检查 `根/完整点分名转路径.xdl`。例如 `--library-root stdlib` 可定位 `std.bits` 与 `std.words`，新增库只需增加索引。库的逻辑键仍由导入者指定，局部别名不影响路径。没有目录清单、隐式通配符或文件名回退。包目录则只查固定清单，不能当库根。命令行路径相对调用目录，清单内路径相对该清单。外部工具可以直接交付精确映射，跳过目录解析。
+每个源码根只检查 `根/完整点分名转路径.xum`。例如 `--library-root stdlib` 可定位 `std.bits` 与 `std.words`，新增库只需增加索引。库的逻辑键仍由导入者指定，局部别名不影响路径。没有目录清单、隐式通配符或文件名回退。包目录则只查固定清单，不能当库根。命令行路径相对调用目录，清单内路径相对该清单。外部工具可以直接交付精确映射，跳过目录解析。
 
 第一轮的 `-I` 和 `-I 前缀=目录` 均不进入首版。前者容易和 Verilog 文本包含目录混淆。后者在现有 19 条清单映射里可多覆盖 7 条，但仍无法覆盖任意文件名，且要额外定义重叠前缀、根与前缀之间的优先级。已有文件绑定能覆盖这些布局。保留原 `--lib FILE` 传单模块，不按路径是文件还是目录改变参数含义。
 
 ## 哪些相对位置参与查找
 
-- **源文件旁边。** 保留[现有相对导入](source-libraries.md)，例如 `import Trial from "./trial.xdl"`。库索引内的成员相对索引。逻辑名不自动尝试同目录。若当前工程希望使用旁边的库，可显式把相应目录列为根。
+- **源文件旁边。** 保留[现有相对导入](source-libraries.md)，例如 `import Trial from "./trial.xum"`。库索引内的成员相对索引。逻辑名不自动尝试同目录。若当前工程希望使用旁边的库，可显式把相应目录列为根。
 - **进程工作目录。** 只有调用者明确传 `--library-root .` 才作为库根。此时只尝试由逻辑名算出的路径，不遍历目录或按同名模块收集文件。
 - **工具安装目录。** 仅随版本交付的标准库可以有约定位置。安装目录旁出现的第三方库、扩展、脚本均不自动加载。`std.*` 前缀本身不能证明来源。当前标准库仍显式绑定。
 - **扩展包。** 指定包目录只认该目录的入口清单，缺失时报告具体路径。旧工程按清单中的具体文件继续工作。不能自动选择同目录内的首个 TOML 文件或执行其中的程序。
@@ -31,8 +31,8 @@
 
 ## 导入与硬件实现分别验收
 
-1. **从已有声明头得到依赖。** [原有加载器](../src/project/imports.rs)沿模块导入和库成员读入可达文件。[44c 顶层](../experiments/stage44c/fixture/Top.xdl)只显式导入相对文件，但下层 `WrapCell.xdl` 还需 `common.src`。实跑不提供该键的 `--emit sources` 在第 1 行第 8 列报 `E_IMPORT`。指定 `common.src=experiments/stage44c/fixture/first.xdl` 后才能得到完整来源图。54b 在现有声明头遍历中按需向输入层请求绑定，禁止以正则重写语法、遍历猜测或解析错误文本来发现键。核心只消费确定的源码图。
-2. **无包管理器也可用。** 目标是同一个 `xdl` 命令的源码输入层可接收显式根，只做上述路径计算，不选版、不安装、不读取工程包。第三方构建系统直接传确定的文件时，结果应一致。工程层单独选择 `--extension DIR`。不让扩展包的私有模型目录进入全局源码根。
+1. **从已有声明头得到依赖。** [原有加载器](../src/project/imports.rs)沿模块导入和库成员读入可达文件。[44c 顶层](../experiments/stage44c/fixture/Top.xum)只显式导入相对文件，但下层 `WrapCell.xum` 还需 `common.src`。实跑不提供该键的 `--emit sources` 在第 1 行第 8 列报 `E_IMPORT`。指定 `common.src=experiments/stage44c/fixture/first.xum` 后才能得到完整来源图。54b 在现有声明头遍历中按需向输入层请求绑定，禁止以正则重写语法、遍历猜测或解析错误文本来发现键。核心只消费确定的源码图。
+2. **无包管理器也可用。** 目标是同一个 `xumi` 命令的源码输入层可接收显式根，只做上述路径计算，不选版、不安装、不读取工程包。第三方构建系统直接传确定的文件时，结果应一致。工程层单独选择 `--extension DIR`。不让扩展包的私有模型目录进入全局源码根。
 3. **一次绑定，按任务选文件。** 工程对同一原语实例和参数先选唯一实现，再从其清单取仿真、综合和时序视图。文件可以不同，接口、位序、触发沿、复位优先级、可见状态与延迟必须遵守同一契约。核对外部实际读到的文件及映射引脚，报告额外补偿逻辑。拒绝缺失视图和错绑，禁止自动寻找另一份同名单元补缺。
 4. **生成与重放。** 显式生成任务先产出文件并记录输入与产物身份，编译导入不触发生成。更换输出目录不改变解析基准。独立回放只使用捕获的文件和绑定。编辑器覆盖层带来的同名候选也要检测，旧的离线回放不受磁盘增删影响。首版不引入新的导入语法、包版本语法或模型搜索顺序。
 
@@ -40,21 +40,21 @@
 
 | 参考 | 可以借鉴的行为 |
 | --- | --- |
-| [GCC 的 C/C++ 头文件搜索](https://gcc.gnu.org/onlinedocs/gcc/Directory-Options.html) | `-I` 指定目录，源文件给出相对文件名。引号形式优先检查当前文件目录。XDL 可借用目录参数，但逻辑名对应的实现不宜依赖搜索顺序 |
-| [Verilator 的库目录](https://verilator.org/guide/latest/exe_verilator.html#cmdoption-y) | `-y` 和 `-I` 支持目录输入，还默认考虑工作目录。XDL 可保持熟悉的传参方式，并显式选择工作目录 |
+| [GCC 的 C/C++ 头文件搜索](https://gcc.gnu.org/onlinedocs/gcc/Directory-Options.html) | `-I` 指定目录，源文件给出相对文件名。引号形式优先检查当前文件目录。Xumi 可借用目录参数，但逻辑名对应的实现不宜依赖搜索顺序 |
+| [Verilator 的库目录](https://verilator.org/guide/latest/exe_verilator.html#cmdoption-y) | `-y` 和 `-I` 支持目录输入，还默认考虑工作目录。Xumi 可保持熟悉的传参方式，并显式选择工作目录 |
 | [Rust 编译器参数](https://doc.rust-lang.org/rustc/command-line-arguments.html) | `-L` 传目录，`--extern` 可以绑定具体文件，支持不同精度的工具集成 |
-| [Go 模块中的包定位](https://go.dev/ref/mod#resolve-pkg-mod) | 根据导入路径前缀与目录后缀定位，在构建列表中有两个模块提供同一包时报告错误。XDL 只借鉴唯一性规则，版本与获取交给外部工具 |
+| [Go 模块中的包定位](https://go.dev/ref/mod#resolve-pkg-mod) | 根据导入路径前缀与目录后缀定位，在构建列表中有两个模块提供同一包时报告错误。Xumi 只借鉴唯一性规则，版本与获取交给外部工具 |
 
 ## 仓库实测
 
 以 `3bd6db3` 受 Git 管理的 `stdlib/`、`examples/`、`experiments/` 为范围，按单行导入和索引声明统计。以下计数是既有布局对候选规则的适配程度，包含测试夹具，不代表一般项目的比例。
 
 - 共 63 条逻辑导入。假设默认从引用文件旁拼出完整逻辑路径，命中 0 条。仅取末段文件名也只找到 3 条，且未证明三者的身份正确。
-- 33 份库索引中有 5 个目录各自包含多个索引。[第一份 Math](../experiments/stage44c/fixture/first.xdl) 与[同名的第二份](../experiments/stage44c/fixture/second.xdl)还使用不同实现。只给目录后自动扫描全部声明无法可靠决定库身份。
-- 10 份清单共 19 条映射，去重后 12 种。其中 7 条路径结尾符合完整点分名，14 条符合绑定前缀后按末段取文件名，只有 2 条入口恰好叫 `library.xdl`。其余布局可用现有精确映射，避免强制搬迁。单独看 `stdlib/std/`，14 个索引全部符合以 `stdlib/` 为根的 `std.<名称>` 规则。
+- 33 份库索引中有 5 个目录各自包含多个索引。[第一份 Math](../experiments/stage44c/fixture/first.xum) 与[同名的第二份](../experiments/stage44c/fixture/second.xum)还使用不同实现。只给目录后自动扫描全部声明无法可靠决定库身份。
+- 10 份清单共 19 条映射，去重后 12 种。其中 7 条路径结尾符合完整点分名，14 条符合绑定前缀后按末段取文件名，只有 2 条入口恰好叫 `library.xum`。其余布局可用现有精确映射，避免强制搬迁。单独看 `stdlib/std/`，14 个索引全部符合以 `stdlib/` 为根的 `std.<名称>` 规则。
 - 9 处目标选择中已有原语入口名 `cells.toml` 和 `buffer.toml`。固定入口仅作为新包目录的约定，原有显式入口兼容。
 
-[对照脚本](../experiments/stage54/paths.py)在临时目录把 [normal](../experiments/logical_project/workspace/normal/Add.xdl) 和 [alternate](../experiments/logical_project/workspace/alternate/Add.xdl) 放入两个根下的相同位置。**查找策略由实验脚本模拟**，选中的文件通过现有 `--library` 交给真实解释器。枚举两个 4 位输入的 256 种组合，逐项核对普通加法与额外加一后低 4 位的独立预期。
+[对照脚本](../experiments/stage54/paths.py)在临时目录把 [normal](../experiments/logical_project/workspace/normal/Add.xum) 和 [alternate](../experiments/logical_project/workspace/alternate/Add.xum) 放入两个根下的相同位置。**查找策略由实验脚本模拟**，选中的文件通过现有 `--library` 交给真实解释器。枚举两个 4 位输入的 256 种组合，逐项核对普通加法与额外加一后低 4 位的独立预期。
 
 | 试验 | 结果 |
 | --- | --- |
@@ -66,8 +66,8 @@
 以上是[54a 初始归档](../experiments/stage54/paths.json)。[54f 复测](../experiments/stage54/paths-current.json)加入 3 份扩展导出的索引，共 36 份索引、66 条逻辑导入。工程清单存索引路径，包清单存文件 ID，分开盘点。另用实际 `--library-root` 执行同一反例。单根不受相邻实现影响，两个根的两种顺序均在编译与仿真时报告 `E_LIBRARY` 和两份文件，精确绑定仍可明确选择。以下从仓库根复核，需要 Git、Python 3.11+ 和默认 Rust 程序。新增库时库存统计会变化。
 
 ```sh
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 out=$(mktemp)
-python3 -m experiments.stage54.paths --compiler target/release/xdl > "$out"
+python3 -m experiments.stage54.paths --compiler target/release/xumi > "$out"
 cmp experiments/stage54/paths-current.json "$out"
 ```

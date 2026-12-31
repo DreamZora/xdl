@@ -1,0 +1,10 @@
+version = 1
+top = "Latest"
+source = "Latest.xum"
+
+[package]
+name = "storage"
+version = "1.0.0"
+
+[libraries]
+"sample.codec" = "../codec/entry.xum"

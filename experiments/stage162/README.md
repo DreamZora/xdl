@@ -3,9 +3,9 @@
 起点 `becf9812`。使用第 156 阶段普通程序 `4a0af7b5`，从本目录执行：
 
 ```sh
-"$x" panel.xdl --lib capture.xdl --lib monitor.xdl --sim start.jsonl
-"$x" panel.xdl --lib capture.xdl --lib monitor.xdl --sim local.jsonl
-"$x" panel.xdl --lib capture.xdl --lib monitor.xdl --sim shared.jsonl
+"$x" panel.xum --lib capture.xum --lib monitor.xum --sim start.jsonl
+"$x" panel.xum --lib capture.xum --lib monitor.xum --sim local.jsonl
+"$x" panel.xum --lib capture.xum --lib monitor.xum --sim shared.jsonl
 ```
 
 原工程通过 4 拍。第二、三条均在第 2 拍沿后失败：分别是 `right`、`left` 应为 0，实际 1。旧 `editor` 只有排版和 LSP，没有按实例或端口生成这些草稿的入口。
@@ -16,7 +16,7 @@
 
 ## 在只读工程中复验
 
-在仓库根运行。宿主需 Linux、Bash、jq、bubblewrap 和 ldd。只给隔离环境挂载所选的一个 `xdl`、必要运行库和只读工程，不挂载仓库或 Python。第二条命令需要带 LLVM ORC 的程序。
+在仓库根运行。宿主需 Linux、Bash、jq、bubblewrap 和 ldd。只给隔离环境挂载所选的一个 `xumi`、必要运行库和只读工程，不挂载仓库或 Python。第二条命令需要带 LLVM ORC 的程序。
 
 ```sh
 bash experiments/stage162/recheck.sh "$x"

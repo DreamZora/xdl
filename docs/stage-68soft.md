@@ -4,12 +4,12 @@
 
 ## 如何从门级网表观察写入
 
-[事前判据](../experiments/stage68soft/README.md) `28d258b4` 固定 [BufferedMeter](../experiments/stage64ram/BufferedMeter.xdl)、两份依赖和原来的 21,248 项输入。[重建程序](../experiments/stage68soft/__main__.py) `3a71ad99` 给同一个 `xdl` 显式传入 `extensions/ice40/ram` 制锁，使用 `ice40.ram:map --logic` 生成门级映射。IR、原始与映射后网表及 Verilog 等摘要逐一核对 64e。
+[事前判据](../experiments/stage68soft/README.md) `28d258b4` 固定 [BufferedMeter](../experiments/stage64ram/BufferedMeter.xum)、两份依赖和原来的 21,248 项输入。[重建程序](../experiments/stage68soft/__main__.py) `3a71ad99` 给同一个 `xumi` 显式传入 `extensions/ice40/ram` 制锁，使用 `ice40.ram:map --logic` 生成门级映射。IR、原始与映射后网表及 Verilog 等摘要逐一核对 64e。
 
 1. 从 [Q 网号](../experiments/stage68soft/__init__.py)反查实际触发器。256 行各 16 位，4,096 个 `SB_DFFE` 均用接收上升沿。每行只有一根共享使能，各行互相独立。每位 D 直接连接输入样本的对应位。
 2. Icarus 使用真实映射后的 Verilog 和固定的 iCE40 数字单元模型。每个接收上升沿前采集 256 行实际使能与共享 D，另采集故障目标行 D。拒绝多行同时写、错时钟、位序或不完整字使能。沿后采集全部 4,096 位 Q，按采到的物理命令更新独立数组再对照每一位，包括所有本应保持的位置。共 3,088 沿，每份检查 12,648,448 个 Q 位样本。
 3. [判据](../experiments/stage68soft/audit.py)从原参考的沿前 `pending` 和 `cursor`，结合 `take`、复位和输入样本生成接受记录。再以实际输出重建一次接受记录。读使能有效时按沿前物理数组读旧字，复位优先。正常轨迹含 2,577 次读、498 次保持和 13 次复位，其中读写同址 149 次。
-4. 逐事件核对 722,286 个源级已知输出位。最初五项的 146 个未知位在数字模型中有具体值，单列。该模型的触发器初始化为零，不能据此增加 XDL 上电保证。
+4. 逐事件核对 722,286 个源级已知输出位。最初五项的 146 个未知位在数字模型中有具体值，单列。该模型的触发器初始化为零，不能据此增加 Xumi 上电保证。
 
 ## 三次故障注入
 
@@ -30,13 +30,13 @@
 
 ## 从仓库根复测
 
-使用 Python 3.11+、Yosys 0.52、Icarus 和 `XDL_ICE_ROOT` 指定的安装前缀，其中 `share/yosys/ice40/cells_sim.v` 应与 [64e](stage-64ram.md) 的模型一致。仅运行可信的扩展与网表。
+使用 Python 3.11+、Yosys 0.52、Icarus 和 `XUMI_ICE_ROOT` 指定的安装前缀，其中 `share/yosys/ice40/cells_sim.v` 应与 [64e](stage-64ram.md) 的模型一致。仅运行可信的扩展与网表。
 
 ```sh
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 python3 -m unittest discover -s experiments/stage68soft -t .
 work=$(mktemp -d)
-python3 -m experiments.stage68soft --compiler target/release/xdl --out "$work/soft" --compare
+python3 -m experiments.stage68soft --compiler target/release/xumi --out "$work/soft" --compare
 ```
 
 输出目录内的 `ledger.json` 含输入摘要、逐项接受记录、四组物理写及各组外部首差。`normal.log`、`drop.log`、`repeat.log` 和 `reset.log` 记录完整轨迹。每个接收上升沿额外保留一行 `q`，依次为沿前使能位图、共享数据、第 255 行数据和沿后全阵列，右侧低位对应较小地址。

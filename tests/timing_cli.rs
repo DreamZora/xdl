@@ -2,12 +2,12 @@ use serde_json::Value;
 use std::fs;
 use std::process::{Command, Output};
 
-const BLINK: &str = "examples/blink/next.xdl";
-const BOARD: &str = "examples/timing/board50.xdlt";
-const FAST: &str = "examples/timing/board100.xdlt";
+const BLINK: &str = "examples/blink/next.xum";
+const BOARD: &str = "examples/timing/board50.xumt";
+const FAST: &str = "examples/timing/board100.xumt";
 
 fn command() -> Command {
-    let mut cmd = Command::new(env!("CARGO_BIN_EXE_xdl"));
+    let mut cmd = Command::new(env!("CARGO_BIN_EXE_xumi"));
     cmd.env_clear();
     cmd
 }
@@ -33,8 +33,8 @@ fn timing_is_a_separate_json_target() {
         failure(run(&["--emit", "timing", mode, "-"]), mode);
     }
     failure(run(&["--timing"]), "--timing");
-    let error = failure(run(&["--timing", "absent.xdlt"]), "E_TIMING_FILE");
-    assert!(error.contains("absent.xdlt"));
+    let error = failure(run(&["--timing", "absent.xumt"]), "E_TIMING_FILE");
+    assert!(error.contains("absent.xumt"));
 }
 
 #[test]
@@ -85,30 +85,30 @@ fn repeated_selection_of_one_file_preserves_one_source() {
 
 #[test]
 fn explicit_files_only_and_output_does_not_truncate_inputs() {
-    let dir = std::env::temp_dir().join(format!("xdl-timing-cli-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("xumi-timing-cli-{}", std::process::id()));
     fs::create_dir(&dir).unwrap();
     let run = |options: &[&str]| {
         command()
             .current_dir(&dir)
-            .args(["top.xdl", "--emit", "timing"])
+            .args(["top.xum", "--emit", "timing"])
             .args(options)
             .output()
             .unwrap()
     };
-    fs::copy(BLINK, dir.join("top.xdl")).unwrap();
-    fs::copy(BOARD, dir.join("top.xdlt")).unwrap();
+    fs::copy(BLINK, dir.join("top.xum")).unwrap();
+    fs::copy(BOARD, dir.join("top.xumt")).unwrap();
     let out = run(&[]);
     assert!(out.status.success(), "{out:?}");
     let report: Value = serde_json::from_slice(&out.stdout).unwrap();
     assert_eq!(report["clocks"], serde_json::json!([]));
 
-    let out = run(&["--timing", "top.xdlt", "-o", "report.json"]);
+    let out = run(&["--timing", "top.xumt", "-o", "report.json"]);
     assert!(out.status.success() && out.stdout.is_empty(), "{out:?}");
     let report: Value =
         serde_json::from_slice(&fs::read(dir.join("report.json")).unwrap()).unwrap();
     assert_eq!(report["clocks"][0]["period_ns"], "20");
 
-    let out = run(&["--timing", "top.xdlt", "--timing", "./top.xdlt"]);
+    let out = run(&["--timing", "top.xumt", "--timing", "./top.xumt"]);
     assert!(out.status.success(), "{out:?}");
     let aliases: Value = serde_json::from_slice(&out.stdout).unwrap();
     assert_eq!(aliases["clocks"][0]["sources"].as_array().unwrap().len(), 1);
@@ -116,37 +116,37 @@ fn explicit_files_only_and_output_does_not_truncate_inputs() {
 
     let protected = |name| {
         failure(
-            run(&["--timing", "top.xdlt", "-o", name]),
+            run(&["--timing", "top.xumt", "-o", name]),
             "overwrite input",
         );
     };
-    protected("top.xdl");
-    protected("./top.xdlt");
+    protected("top.xum");
+    protected("./top.xumt");
     #[cfg(unix)]
     {
-        fs::hard_link(dir.join("top.xdlt"), dir.join("alias")).unwrap();
+        fs::hard_link(dir.join("top.xumt"), dir.join("alias")).unwrap();
         protected("alias");
-        std::os::unix::fs::symlink("top.xdl", dir.join("redirect")).unwrap();
+        std::os::unix::fs::symlink("top.xum", dir.join("redirect")).unwrap();
         protected("redirect");
     }
-    for (copy, original) in [("top.xdl", BLINK), ("top.xdlt", BOARD)] {
+    for (copy, original) in [("top.xum", BLINK), ("top.xumt", BOARD)] {
         assert_eq!(
             fs::read(dir.join(copy)).unwrap(),
             fs::read(original).unwrap()
         );
     }
     fs::write(
-        dir.join("bad.xdlt"),
+        dir.join("bad.xumt"),
         "timing for Blink {
   clock clk =
 }",
     )
     .unwrap();
     let error = failure(
-        run(&["--timing", "bad.xdlt", "-o", "report.json"]),
-        "bad.xdlt:",
+        run(&["--timing", "bad.xumt", "-o", "report.json"]),
+        "bad.xumt:",
     );
-    assert!(error.starts_with("bad.xdlt:"), "{error}");
+    assert!(error.starts_with("bad.xumt:"), "{error}");
     assert_eq!(
         serde_json::from_slice::<Value>(&fs::read(dir.join("report.json")).unwrap()).unwrap(),
         report

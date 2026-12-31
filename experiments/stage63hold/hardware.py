@@ -10,13 +10,13 @@ from experiments.stage8c import bench
 from experiments.stage8c.hardware import FILES
 from experiments.stage61cdc.__main__ import replay
 from experiments.syntax.verify_rtl import check_language, run, yosys_read
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from .oracle import trace
 
 HERE = Path(__file__).resolve().parent
 DUT = SimpleNamespace(top="FaultLog", inputs=dict(sense=1, display=1, clear_n=1, blank=1, fault=1, erase=1),
                       outputs=dict(latched=1, alarm=1))
-PROJECT = ["FaultLog.xdl", "--lib", "Indicator.xdl", "--timing", "board.xdlt"]
+PROJECT = ["FaultLog.xum", "--lib", "Indicator.xum", "--timing", "board.xumt"]
 
 
 def logic(work, command, fmt, expected):
@@ -42,16 +42,16 @@ def logic(work, command, fmt, expected):
 
 def simulate(work, compiler, candidate, fault=None):
     work.mkdir()
-    for source in ("FaultLog.xdl", "Indicator.xdl", "board.xdlt"):
+    for source in ("FaultLog.xum", "Indicator.xum", "board.xumt"):
         shutil.copyfile(HERE/source, work/source)
     command = [compiler, *PROJECT]
     if candidate:
-        shutil.copyfile(HERE/"resets.xdlt", work/"resets.xdlt")
-        command.extend(["--timing", "resets.xdlt"])
+        shutil.copyfile(HERE/"resets.xumt", work/"resets.xumt")
+        command.extend(["--timing", "resets.xumt"])
     if fault:
-        edits = {"priority": [("Indicator.xdl", "trip | (active & !dismiss)", "(trip | active) & !dismiss")],
-                 "polarity": [("FaultLog.xdl", "low(clear_n)", "high(clear_n)"),
-                              ("Indicator.xdl", "low(init_n)", "high(init_n)")]}
+        edits = {"priority": [("Indicator.xum", "trip | (active & !dismiss)", "(trip | active) & !dismiss")],
+                 "polarity": [("FaultLog.xum", "low(clear_n)", "high(clear_n)"),
+                              ("Indicator.xum", "low(init_n)", "high(init_n)")]}
         for name, old, new in edits[fault]:
             source = (work/name).read_text()
             require(source.count(old) == 1, old)

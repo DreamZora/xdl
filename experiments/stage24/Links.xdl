@@ -1,3 +1,0 @@
-library Links {
-    export EventBridge from "../../examples/storage/event.xdl"
-}

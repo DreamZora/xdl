@@ -85,21 +85,21 @@ def build(work, binary, factory, quick):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--quick", action="store_true", help="first Conv layer, no Yosys")
     cli.add_argument("--json", type=Path)
     args = cli.parse_args()
     binary = args.compiler.resolve(strict=True)
-    report = dict(xdl=digest(binary), quick=args.quick, designs={},
+    report = dict(xumi=digest(binary), quick=args.quick, designs={},
                   yosys=None if args.quick else version("yosys", "-V"))
     for factory in (tile, window, scratch):
-        with TemporaryDirectory(prefix="xdl-layout-") as tmp:
+        with TemporaryDirectory(prefix="xumi-layout-") as tmp:
             name = factory().path.stem
             result = build(Path(tmp), binary, factory, args.quick)
             report["designs"][name] = result
             print(name, result["generated_lines"], "lines,", result["interpreter_samples"],
                   "samples, four hashes and", len(result["banks"]), "banks checked", flush=True)
-    if digest(binary) != report["xdl"]:
+    if digest(binary) != report["xumi"]:
         raise ValueError("compiler changed during replay")
     if args.json:
         args.json.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")

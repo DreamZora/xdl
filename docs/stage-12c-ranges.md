@@ -1,6 +1,6 @@
 # 12c　离线核对范围与取偶精度
 
-[反馈 F07、F16](language-feedback.md)在[第三轮分段缩放](../experiments/round3/scaling/README.md)留下了两个未知项。正式版导出的 IR 足以在有限输入域内求出分子范围并定位尾段进位。[范围工具](../xdl_tools/ranges/__init__.py)只读已检查的 JSON，保留显式补码扩展、取偶与限幅。选用穷举以保留比较分支与数据的关联。过大的输入域仍返回未知。
+[反馈 F07、F16](language-feedback.md)在[第三轮分段缩放](../experiments/round3/scaling/README.md)留下了两个未知项。正式版导出的 IR 足以在有限输入域内求出分子范围并定位尾段进位。[范围工具](../xumi_tools/ranges/__init__.py)只读已检查的 JSON，保留显式补码扩展、取偶与限幅。选用穷举以保留比较分支与数据的关联。过大的输入域仍返回未知。
 
 ## 查一个信号
 
@@ -8,18 +8,18 @@
 
 ```sh
 cargo build --release --locked
-target/release/xdl experiments/round3/scaling/Strip.xdl --emit ir -o target/strip.json
-python3 -m xdl_tools.ranges target/strip.json rounded --signed --unsigned phase_q \
+target/release/xumi experiments/round3/scaling/Strip.xum --emit ir -o target/strip.json
+python3 -m xumi_tools.ranges target/strip.json rounded --signed --unsigned phase_q \
   --assume phase_q=0:9 --bits 9 --round-even n:2
-python3 -m xdl_tools.ranges target/strip.json rounded --signed --unsigned phase_q \
+python3 -m xumi_tools.ranges target/strip.json rounded --signed --unsigned phase_q \
   --assume phase_q=9:9 --bits 8 --round-even n:2
-python3 -m xdl_tools.ranges target/strip.json advance --assume addr=15:15 --intentional-wrap
+python3 -m xumi_tools.ranges target/strip.json advance --assume addr=15:15 --intentional-wrap
 ```
 
-选顶层的局部绑定、输出驱动或寄存器更新。读寄存器时取当前值，不跟随反馈。检查寄存器更新时只看 `next` 表达式，前提是更新沿有效且复位未生效。接受 `xdl-ir-v1` 和 `xdl-project-v1` 顶层，路径 `-` 表示标准输入。
+选顶层的局部绑定、输出驱动或寄存器更新。读寄存器时取当前值，不跟随反馈。检查寄存器更新时只看 `next` 表达式，前提是更新沿有效且复位未生效。接受 `xumi-ir-v1` 和 `xumi-project-v1` 顶层，路径 `-` 表示标准输入。
 
 - `--assume 名称=下界:上界` 可重复，每个输入或寄存器旧值一个闭区间。未指定则取该类型的所有二态编码。各来源独立组合，不自动加入跨信号关系或复位可达性。报告的 `domains` 区分调用者前提和类型范围。
-- `--signed` 按补码解释数据、等宽加减和结果。控制位仍为 0 或 1。`--unsigned phase_q` 让该来源用无符号数标记输入域。比较始终按 XDL 原始无符号编码执行，拼接、切片和位逻辑按位执行。显式切掉的位不会自动恢复。检查限幅与缩位前的范围时，应选择缩位之前的信号。
+- `--signed` 按补码解释数据、等宽加减和结果。控制位仍为 0 或 1。`--unsigned phase_q` 让该来源用无符号数标记输入域。比较始终按 Xumi 原始无符号编码执行，拼接、切片和位逻辑按位执行。显式切掉的位不会自动恢复。检查限幅与缩位前的范围时，应选择缩位之前的信号。
 - `--bits` 指定候选位宽，默认取原位宽。`--allowed` 可进一步限制合法结果区间。末级加减经过别名与条件选择仍保留数学值 `exact`，同时检查原宽度的 `actual` 和候选宽度的 `encoded`。加宽候选不能消除已经发生的溢出。`--intentional-wrap` 只接受原位宽的回绕，不能与额外区间或取偶要求混用。
 - `--round-even n:2` 要求同一表达式里的 `n / 4` 就近舍入，恰半时取偶。用整数商和余数检查半值，分别记录取偶、原宽编码与候选宽编码对精确分数的最大绝对误差。每项以 `[分子, 分母]` 表示。舍入方式和小数位由调用者指定。
 - 默认 `--limit 262144`，先数完整组合数，超限时不采样。中间加减已回绕、依赖子实例或存储读口、补码模式遇到无符号扩位加法等情况也返回未知。分析不跨越实例、未知位和时钟历史，不能代替独立功能检查。
@@ -38,10 +38,10 @@ python3 -m xdl_tools.ranges target/strip.json advance --assume addr=15:15 --inte
 
 | 位置和前提 | 结果 |
 | --- | --- |
-| [Strip 分子与取偶](../experiments/round3/scaling/Strip.xdl#L20-L27)，相位 0～9 | W=4 和 5 各 2,560 组，分子 −510～510，取偶后 −128～128，限幅后 −128～127。1,024 个半值均取偶，误差最多 2/4 |
+| [Strip 分子与取偶](../experiments/round3/scaling/Strip.xum#L20-L27)，相位 0～9 | W=4 和 5 各 2,560 组，分子 −510～510，取偶后 −128～128，限幅后 −128～127。1,024 个半值均取偶，误差最多 2/4 |
 | Strip 相位 9，字节 127 | 第 26 行第 39 列加法将 127 进至 128。9 位正确，8 位译为 −128，相对 510/4 的误差为 1022/4。相位 9 的 256 种输入仅此一项越界 |
-| [Strip 更新](../experiments/round3/scaling/Strip.xdl#L28-L32) | 任意四位相位会找到 15 加 1 得 16。只允许 0～9 时，暂停和前进共 20 组均保持合法。地址 15 加 5 在四位回到 4，五位可表示 20。五位完整地址域仍存在回绕 |
-| [Counter](../examples/counter/next.xdl#L7)，清零、使能与 16 个旧值交叉 | 共 64 组，仅旧值 15、未清零且使能时发生回绕。清零时 32 组均为零。故意将使能放在清零之前，旧值 0 且同时置位时得到 1 |
+| [Strip 更新](../experiments/round3/scaling/Strip.xum#L28-L32) | 任意四位相位会找到 15 加 1 得 16。只允许 0～9 时，暂停和前进共 20 组均保持合法。地址 15 加 5 在四位回到 4，五位可表示 20。五位完整地址域仍存在回绕 |
+| [Counter](../examples/counter/next.xum#L7)，清零、使能与 16 个旧值交叉 | 共 64 组，仅旧值 15、未清零且使能时发生回绕。清零时 32 组均为零。故意将使能放在清零之前，旧值 0 且同时置位时得到 1 |
 | [FixedPipe](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/dsp/FixedPipe.xdl#L29-L34)，任意 17 位旧值 | 131,072 组中的 64 个值溢出十位。65,471 得 511，65,472 得 512 并编码成 −512。取偶的最大误差为 64/128，写入后的最大误差达 131071/128 |
 | FixedPipe 限定为有符号字节乘积加 16 位数 | 旧值 −49,024～49,151 的 98,176 组得到 −383～384。这个输入界由独立算术给出，跨实例的 `total` 仍为未知 |
 | [Quant](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/conv/Quant.xdl#L8-L18) | 完整域共 34,359,738,368 组，超限未执行。零偏置通道 4、输入 −128 时精确值 −1.5，输出 −2。大域区间推理另见[第二轮试验](../experiments/round2/ranges/README.md) |
@@ -66,6 +66,6 @@ python3 -m unittest discover -s experiments/range_checks -t .
 python3 -m unittest discover -s experiments/round2/ranges -t .
 python3 -m unittest discover -s experiments/round3/scaling -t .
 cargo build --release --locked
-python3 -m experiments.range_checks --compiler target/release/xdl --json target/ranges.json
+python3 -m experiments.range_checks --compiler target/release/xumi --json target/ranges.json
 diff -u experiments/range_checks/results.json target/ranges.json
 ```

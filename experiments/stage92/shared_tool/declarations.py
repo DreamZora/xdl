@@ -1,4 +1,4 @@
-"""Explicit, source-mapped declaration fragments for the XDL template tool."""
+"""Explicit, source-mapped declaration fragments for the Xumi template tool."""
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
@@ -24,7 +24,7 @@ class Shared:
 
 
 def locate(key, roots, base):
-    relative = Path(*key.split(".")).with_suffix(".xdld")
+    relative = Path(*key.split(".")).with_suffix(".xumd")
     found = []
     for directory in roots:
         source = directory / relative

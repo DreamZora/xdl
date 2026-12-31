@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 from experiments.stage78lang import require
 from experiments.stage78lang.replay import interpreter
-from experiments.stage97.components import FORMATS, compile_xdl
+from experiments.stage97.components import FORMATS, compile_xumi
 from experiments.stage97.components.select import outputs
 
 HERE = Path(__file__).resolve().parent
@@ -37,21 +37,21 @@ def reference(name, data):
 
 
 def check(work, compiler, name, width, direct=False):
-    top = (HERE / "direct" if direct else HERE) / (name + ".xdl")
+    top = (HERE / "direct" if direct else HERE) / (name + ".xum")
     args = ["-P", f"W={width}"]
     if not direct:
         args += ["--library-root", LIB]
     case = SimpleNamespace(name=name, key=(name, width, direct),
                            inputs={"data_in": width}, outputs={"data_out": width})
     rows = [(data, reference(name, data)) for data in patterns(width)]
-    cold = (HERE / "cold.xdl").read_text().replace("scanline", name)
-    (work / "cold.xdl").write_text(cold)
+    cold = (HERE / "cold.xum").read_text().replace("scanline", name)
+    (work / "cold.xum").write_text(cold)
     vectors = []
     for bits, wanted in rows:
         pins = dict(clk=0, rst=0, data=int(bits.replace("x", "0"), 2),
                     mask=int("".join("1" if b == "x" else "0" for b in bits), 2))
         vectors.append((pins, {"data_out": wanted}))
-    trace = interpreter(work, [compiler, "cold.xdl", "--lib", top, *args], case.outputs, vectors)
+    trace = interpreter(work, [compiler, "cold.xum", "--lib", top, *args], case.outputs, vectors)
     for got, (data, wanted) in zip(trace, rows, strict=True):
         require(got["data_out"] == wanted, (case.key, data, got, wanted))
     costs = outputs(work, [compiler, top, *args], case, rows)
@@ -63,7 +63,7 @@ def check(work, compiler, name, width, direct=False):
 def faults(work, compiler):
     records = {}
     for name, width, wrong in [("scanline", 5, "G = W"), ("frame", 27, "G = 1")]:
-        top = name + ".xdl"
+        top = name + ".xum"
         src = (HERE / top).read_text()
         right = "G = 1" if name == "scanline" else "G = 8"
         (work / top).write_text(src.replace(right, wrong))
@@ -71,14 +71,14 @@ def faults(work, compiler):
                       expect=dict(data_out=int(reference(name, f"{x:0{width}b}"), 2))) for x in (0, 1)]
         (work / "fault.jsonl").write_text("".join(json.dumps(row) + "\n" for row in tests))
         cmd = [compiler, top, "--library-root", LIB, "--sim", "fault.jsonl"]
-        msg = compile_xdl(work, *cmd, error="E_MISMATCH: sample 2 phase=after signal=data_out")
+        msg = compile_xumi(work, *cmd, error="E_MISMATCH: sample 2 phase=after signal=data_out")
         records[name] = msg.strip()
         (work / top).write_text(src)
-        require(json.loads(compile_xdl(work, *cmd).splitlines()[-1])["checked"] == 2, name)
-    msg = compile_xdl(work, compiler, "frame.xdl", "--library-root", LIB, "-P", "W=14",
+        require(json.loads(compile_xumi(work, *cmd).splitlines()[-1])["checked"] == 2, name)
+    msg = compile_xumi(work, compiler, "frame.xum", "--library-root", LIB, "-P", "W=14",
                       "--emit", "signature", error="E_DIV: expected exact division, got 11 / 8")
-    require("frame.endian" in msg and "reverse_groups.xdl:3:17" in msg, msg)
-    records["partial_byte"] = "E_DIV at frame.endian, reverse_groups.xdl:3:17"
+    require("frame.endian" in msg and "reverse_groups.xum:3:17" in msg, msg)
+    records["partial_byte"] = "E_DIV at frame.endian, reverse_groups.xum:3:17"
     return records
 
 

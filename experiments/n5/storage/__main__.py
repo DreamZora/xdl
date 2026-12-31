@@ -157,8 +157,8 @@ def suite(binary, orc, pool, quick):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--compiler", type=Path, default=Path("target/n4a-tools/xdl"))
-    p.add_argument("--orc", type=Path, default=Path("target/n4a-tools/orc/release/xdl"))
+    p.add_argument("--compiler", type=Path, default=Path("target/n4a-tools/xumi"))
+    p.add_argument("--orc", type=Path, default=Path("target/n4a-tools/orc/release/xumi"))
     p.add_argument("--jobs", type=int, default=2)
     p.add_argument("--quick", action="store_true")
     p.add_argument("--json", type=Path)
@@ -168,7 +168,7 @@ def main():
         p.error("report would overwrite a binary")
     oracle.TMP.mkdir(parents=True, exist_ok=True)
     stamps = dict(compiler=digest(binary), orc=digest(orc))
-    tools = dict(xdl=version(binary, "--version"))
+    tools = dict(xumi=version(binary, "--version"))
     if not args.quick:
         tools.update(yosys=version("yosys", "-V"), iverilog=version("iverilog", "-V"))
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:

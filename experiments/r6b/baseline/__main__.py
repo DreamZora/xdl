@@ -23,7 +23,7 @@ def check(work, engines, scenario):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--orc", type=Path, help="also require explicit ORC in this LLVM build")
     cli.add_argument("--json", type=Path)
     args = cli.parse_args()
@@ -33,7 +33,7 @@ def main():
     tools = {k: dict(sha256=digest(v), version=version(v, "--version")) for k, v in engines.items()}
     projects = {}
     for scenario in ("dependencies", "load_irq"):
-        with TemporaryDirectory(prefix="xdl-r6b-") as path:
+        with TemporaryDirectory(prefix="xumi-r6b-") as path:
             report = check(Path(path), engines, scenario)
         events = report["observations"]
         print(scenario, report["samples"], "cycles", len(events["commits"]), "commits",

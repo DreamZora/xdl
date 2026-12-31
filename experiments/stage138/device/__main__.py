@@ -136,13 +136,13 @@ def exercise(work, compiler, policy):
     blocks = {f"bank_{w}_{r}": (w if parallel else None, r)
               for w in range(2 if parallel else 1) for r in range(2)}
     run(work, compiler, "memory", "generate", HERE / (policy + ".toml"), "--out", "generated")
-    source = "generated/capture.xdl"
+    source = "generated/capture.xum"
     inventory = json.loads(run(work, compiler, "memory", source))
     require({b["path"] for b in inventory["banks"]} == {"capture." + k for k in blocks}, inventory)
     trace = run(work, compiler, source, "--events", "events.jsonl").splitlines()
     events = 2 * len(rows)
     complete = dict(status="ok", events=events, checked=events - 1, engine="interpreter")
-    require(len(trace) == events + 1 and json.loads(trace[-1]) == complete, "XDL events")
+    require(len(trace) == events + 1 and json.loads(trace[-1]) == complete, "Xumi events")
 
     report = json.loads(run(work, compiler, "mapping", source, "--target", HERE / "hx8k.toml",
                             "--require", "ram", "--yosys", which("yosys"), "--abc", which("yosys-abc"),

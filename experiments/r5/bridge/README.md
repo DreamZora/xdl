@@ -1,6 +1,6 @@
 # R5.2　阻塞式 AHB-Lite 主机
 
-[AhbBridge](../../../examples/ahb/AhbBridge.xdl)（`0cb51fb`）复用 [AxiBridge](../../../examples/axi_lite/AxiBridge.xdl) 的本地引脚，单笔在途。按[换总线边界](../contract.md)实现单主、32 位小端、SINGLE、非锁定。独立从端只按[预置计划](__init__.py)（`bec2dbb`）产生应答，不读取候选电路输出。主机测试单独核对每拍全部 12 个输出引脚，包括无效期与等待期。下一地址与上笔数据重叠、跨目标响应路由由[目标侧](../targets/README.md)另验。
+[AhbBridge](../../../examples/ahb/AhbBridge.xum)（`0cb51fb`）复用 [AxiBridge](../../../examples/axi_lite/AxiBridge.xum) 的本地引脚，单笔在途。按[换总线边界](../contract.md)实现单主、32 位小端、SINGLE、非锁定。独立从端只按[预置计划](__init__.py)（`bec2dbb`）产生应答，不读取候选电路输出。主机测试单独核对每拍全部 12 个输出引脚，包括无效期与等待期。下一地址与上笔数据重叠、跨目标响应路由由[目标侧](../targets/README.md)另验。
 
 ## 本地接口和时序
 
@@ -49,10 +49,10 @@
 
 ```sh
 python3 -m unittest discover -s experiments/r5/bridge -t .
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 python3 -m experiments.r5.bridge --quick
-cargo build --release --locked --bin xdl --features llvm-orc --target-dir target/8b-orc
-python3 -m experiments.r5.bridge --orc target/8b-orc/release/xdl --json target/r5-bridge.json
+cargo build --release --locked --bin xumi --features llvm-orc --target-dir target/8b-orc
+python3 -m experiments.r5.bridge --orc target/8b-orc/release/xumi --json target/r5-bridge.json
 diff -u experiments/r5/bridge/results.json target/r5-bridge.json
 ```
 

@@ -2,8 +2,8 @@
 //! A hardware fault may occur before a commit or after it. The next
 //! invocation must resume in exactly the last committed state.
 use std::collections::BTreeMap;
-use xdl::project::{Build, Project};
-use xdl::sim::Values;
+use xumi::project::{Build, Project};
+use xumi::sim::Values;
 
 fn build(source: &str) -> Build {
     let files = BTreeMap::from([("top".into(), source.into())]);

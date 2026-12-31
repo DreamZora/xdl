@@ -13,35 +13,35 @@ use std::io::{self, Write};
 use std::num::NonZeroUsize;
 use std::path::{Component, Path, PathBuf};
 use std::process::ExitCode;
-use xdl::project::{Build, Project};
-use xdl::SavedMap;
+use xumi::project::{Build, Project};
+use xumi::SavedMap;
 
 const USAGE: &str =
-    "Usage: xdl FILE [OPTIONS] [--emit sv|v|rtlil|gates|ir|verification|signature|timing|map|netmap|sources|source-graph|extension-lock|binding] [--sim-rtl] [--no-source-comments] [-o FILE]
-       xdl catalog list|show|check|select [--catalog FILE] [--library KEY=FILE] [--json]
-       xdl diff OLD NEW [--json] [OPTIONS] [--old OPTIONS] [--new OPTIONS]
-       xdl FILE [OPTIONS] --verify-map MAP.json [--verify-sv FILE.sv] [--verify-v FILE.v]
+    "Usage: xumi FILE [OPTIONS] [--emit sv|v|rtlil|gates|ir|verification|signature|timing|map|netmap|sources|source-graph|extension-lock|binding] [--sim-rtl] [--no-source-comments] [-o FILE]
+       xumi catalog list|show|check|select [--catalog FILE] [--library KEY=FILE] [--json]
+       xumi diff OLD NEW [--json] [OPTIONS] [--old OPTIONS] [--new OPTIONS]
+       xumi FILE [OPTIONS] --verify-map MAP.json [--verify-sv FILE.sv] [--verify-v FILE.v]
                 [--verify-rtlil FILE.il] [--verify-gates FILE.gates.il]
                 [--sim-rtl] [--no-source-comments]
-       xdl FILE [OPTIONS] --sim VECTORS.jsonl [--verify | --probe TOP.PATH] [--engine interpreter|orc] [--batch-size N]
-       xdl FILE [OPTIONS] --events EVENTS.jsonl [--verify | --probe TOP.PATH] [--known-bits] [--engine interpreter|orc] [--batch-size N]
-       xdl FILE [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]... [--timing FILE.xdlt]... [--image NAME=FILE]... --session
-       xdl --session-v1
-       xdl --replay-bundle FILE [--verify-files]
-       xdl --extension DIR ... --emit extension-lock [-o FILE]
-OPTIONS: [--extension DIR]... [--extension-lock FILE] [--device ID] [--select PACKAGE.BINDING]... [-P NAME=VALUE]... [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]... [--timing FILE.xdlt]... [--image NAME=FILE]...
-import Blocks from \"lib/blocks.xdl\" loads an XDL library relative to the importing source.
+       xumi FILE [OPTIONS] --sim VECTORS.jsonl [--verify | --probe TOP.PATH] [--engine interpreter|orc] [--batch-size N]
+       xumi FILE [OPTIONS] --events EVENTS.jsonl [--verify | --probe TOP.PATH] [--known-bits] [--engine interpreter|orc] [--batch-size N]
+       xumi FILE [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]... [--timing FILE.xumt]... [--image NAME=FILE]... --session
+       xumi --session-v1
+       xumi --replay-bundle FILE [--verify-files]
+       xumi --extension DIR ... --emit extension-lock [-o FILE]
+OPTIONS: [--extension DIR]... [--extension-lock FILE] [--device ID] [--select PACKAGE.BINDING]... [-P NAME=VALUE]... [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]... [--timing FILE.xumt]... [--image NAME=FILE]...
+import Blocks from \"lib/blocks.xum\" loads a Xumi library relative to the importing source.
 --extension DIR reads DIR/package.toml and its explicit dependencies as data.
 --extension-lock FILE checks the complete package closure before compilation.
 --device ID binds physical leaves in sv or v. Use --select PACKAGE.BINDING to
 disambiguate, --emit binding for pin and clock provenance. --sim and --events
-validate requested bindings but run XDL models, never external HDL or scripts.
+validate requested bindings but run Xumi models, never external HDL or scripts.
 In --session-v1 use extensions and optional extension_lock. Package inputs
 are incompatible with capture. Physical output requires a one-shot command.
---library common.math=lib/math.xdl binds import common.math or import common.math as M.
+--library common.math=lib/math.xum binds import common.math or import common.math as M.
 Keys are dot-separated ASCII identifiers. Entry paths are relative to the working directory
 or absolute. Only imported entries are read. No implicit directory search is performed.
---library-root DIR checks DIR/common/math.xdl for common.math. Repeat for more
+--library-root DIR checks DIR/common/math.xum for common.math. Repeat for more
 roots. Ambiguous keys fail. An explicit --library for the key overrides roots.
 --emit sources lists module and library headers and hashes without elaborating a design.
 --emit source-graph also lists relative import edges and each member's owning index.
@@ -56,13 +56,13 @@ Use images in session-v1 requests, e.g. {\"images\":{\"CODE\":\"program.hex\"}}.
 --verify-map checks a saved map against the current project and options.
 --verify-sv, --verify-v, --verify-rtlil and --verify-gates also compare files.
 --session-v1 reads one complete request per line, e.g.
-  {\"version\":1,\"top\":\"Top.xdl\",\"libs\":[],\"timing\":[],\"params\":{},\"emit\":[\"ir\",\"sv\",\"v\",\"timing\"],\"sim\":\"test.jsonl\"}
-Use libraries for logical imports, e.g. {\"libraries\":{\"common.math\":\"lib/math.xdl\"}}.
+  {\"version\":1,\"top\":\"Top.xum\",\"libs\":[],\"timing\":[],\"params\":{},\"emit\":[\"ir\",\"sv\",\"v\",\"timing\"],\"sim\":\"test.jsonl\"}
+Use libraries for logical imports, e.g. {\"libraries\":{\"common.math\":\"lib/math.xum\"}}.
 Use library_roots for explicit source roots, e.g. {\"library_roots\":[\"libs\"]}.
 Only version and top are required. Use events instead of sim for explicit clock levels.
 edit_history=true keeps one undo point with sim or events and reports plan and input reuse in edit.
 stream_trace=true writes the trace array first with sim or events. Wait for the complete line.
-overlays maps source paths to unsaved XDL text and cannot be used with capture.
+overlays maps source paths to unsaved Xumi text and cannot be used with capture.
 Use review={\"plan\":\"review.json\"} for a resident assist snapshot. To preview edits
 send its snapshot token as review.baseline along with absolute-path overlays.
 capture=true embeds source, timing, image and stimulus files on failure. seed records a u64.
@@ -141,7 +141,7 @@ fn import_guard<'a>(
 
 // A graph can also be supplied entirely by explicit inputs or a bundle.
 fn check_source_aliases(sources: &BTreeMap<String, String>) -> Result<(), String> {
-    if sources.len() < 2 || !xdl::project::has_imports(sources) {
+    if sources.len() < 2 || !xumi::project::has_imports(sources) {
         return Ok(());
     }
     let mut check = import_guard(std::iter::empty());
@@ -213,7 +213,7 @@ type Members = BTreeMap<String, String>;
 type Loaded<'a> = (libraries::Paths, libraries::Selection<'a>, Members);
 
 impl Files {
-    fn diagnostic(&self, e: xdl::Error) -> String {
+    fn diagnostic(&self, e: xumi::Error) -> String {
         let path = images::source(&self.images, &self.top, &e);
         format!(
             "{path}:{}:{}: {}: {} (end column {})",
@@ -283,18 +283,18 @@ impl Files {
     fn build<'a>(
         &'a self,
         project: &mut Project,
-        params: &xdl::Parameters,
+        params: &xumi::Parameters,
         other_inputs: impl Iterator<Item = &'a String>,
     ) -> Result<(Build, Members), String> {
         self.build_with_overlay(project, params, other_inputs, None)
     }
 
     /// Resolve imports relative to the intended source, without publishing
-    /// generated XDL until it has passed the caller's checks.
+    /// generated Xumi until it has passed the caller's checks.
     fn build_with_overlay<'a>(
         &'a self,
         project: &mut Project,
-        params: &xdl::Parameters,
+        params: &xumi::Parameters,
         other_inputs: impl Iterator<Item = &'a String>,
         top_text: Option<&str>,
     ) -> Result<(Build, Members), String> {
@@ -344,7 +344,7 @@ impl Files {
         target: &str,
         comments: bool,
         simulation: bool,
-    ) -> xdl::Result<Value> {
+    ) -> xumi::Result<Value> {
         let root = build.root();
         Ok(match target {
             "ir" if single_file && build.source_files().nth(1).is_none() => root.dump(),
@@ -503,7 +503,7 @@ fn verify_rtl(target: &str, path: &str, expected: &[u8]) -> Result<(), String> {
 /// side of a diff. Operation-specific output and simulation flags stay separate.
 #[derive(Default, Clone)]
 struct DesignArgs {
-    params: xdl::Parameters,
+    params: xumi::Parameters,
     timing: BTreeSet<String>,
     libs: Vec<String>,
     libraries: libraries::Paths,
@@ -607,7 +607,7 @@ impl DesignArgs {
                 }
                 let value = raw
                     .replace('_', "")
-                    .parse::<xdl::Parameter>()
+                    .parse::<xumi::Parameter>()
                     .map_err(|e| e.to_string())?;
                 params.insert(name.to_owned(), value);
             }
@@ -680,7 +680,7 @@ fn run() -> Result<ExitCode, String> {
                 return Ok(ExitCode::SUCCESS);
             }
             "--version" => {
-                println!("xdl {}", env!("CARGO_PKG_VERSION"));
+                println!("xumi {}", env!("CARGO_PKG_VERSION"));
                 return Ok(ExitCode::SUCCESS);
             }
             "-o" | "--output" => out = Some(take()?),
@@ -941,7 +941,7 @@ fn run() -> Result<ExitCode, String> {
         };
         let artifact = files.bind(&build, &members, &device, &selected, dialect, comments)?;
         if vectors.is_some() {
-            eprintln!("xdl: checked bindings for {device}. Running XDL behavior models. Physical verification not run.");
+            eprintln!("xumi: checked bindings for {device}. Running Xumi behavior models. Physical verification not run.");
         }
         Some(artifact)
     } else {

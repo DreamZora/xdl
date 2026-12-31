@@ -17,7 +17,7 @@ def editor(exe, folder, name):
     try:
         copytree(HERE / folder, client.root, dirs_exist_ok=True)
         client.top = client.root / name
-        client.start("--project", client.root / "xdl.toml", "--compiler-session", "persistent",
+        client.start("--project", client.root / "xumi.toml", "--compiler-session", "persistent",
                      compiler=exe)
         client.open(client.top.as_uri(), client.top.read_text())
         notices = Packages.refresh(client)
@@ -44,14 +44,14 @@ def edit(client, version, source):
 
 
 def capture(client):
-    reply = client.request("xdl/hardwareBaseline", textDocument=doc(client, 1))
+    reply = client.request("xumi/hardwareBaseline", textDocument=doc(client, 1))
     token = reply["baseline"]
     equal(isinstance(token, str) and bool(token), True, "baseline ID")
     return token
 
 
 def stale(client, token, version):
-    client.send("xdl/hardwareDiff", dict(textDocument=doc(client, version), baseline=token), id=7)
+    client.send("xumi/hardwareDiff", dict(textDocument=doc(client, version), baseline=token), id=7)
     reply = client.receive()
     equal((reply["id"], reply["error"]["code"]), (7, -32801), "stale request")
     equal("result" in reply, False, "unexpected result on stale request")
@@ -63,7 +63,7 @@ def fault(client, name, result, notice):
     equal(issue["range"], span(2 if name == "reject" else 4, 2, 7), name)
     equal(issue["data"], dict(instance="rain.harbor.probe", params={"W": 7}), name)
     call, = issue["relatedInformation"]
-    equal(call["location"], dict(uri=(client.root / "reach.xdl").as_uri(), range=span(4, 13, 18)),
+    equal(call["location"], dict(uri=(client.root / "reach.xum").as_uri(), range=span(4, 13, 18)),
           name)
     equal(result["status"], "invalid", name)
     equal("diff" in result, False, "stale hardware")
@@ -75,7 +75,7 @@ def impact(client, name, result, changed):
     equal(result["status"], "ok", name)
     equal(result["diagnostics"], [], name)
     diff = result["diff"]
-    equal(diff["format"], "xdl-diff-v1", name)
+    equal(diff["format"], "xumi-diff-v1", name)
     equal(diff["changed"], changed, name)
     old, new = [diff[side]["metrics"]["register_bits"] for side in ("old", "new")]
     equal((old, new), (18, 33 if changed else 18), name)
@@ -107,17 +107,17 @@ def impact(client, name, result, changed):
 
 def survey(exe, history):
     report = {}
-    with editor(exe, "rain", "gauge.xdl") as client:
+    with editor(exe, "rain", "gauge.xum") as client:
         token = capture(client)
         for version, (name, source) in enumerate(CHANGES.items(), 1):
             if version > 1:
                 notice = edit(client, version, source)
                 stale(client, token, version - 1)
-            result = client.request("xdl/hardwareDiff", textDocument=doc(client, version),
+            result = client.request("xumi/hardwareDiff", textDocument=doc(client, version),
                                     baseline=token)
             uri = client.top.as_uri()
             equal(result["baseline"], token, name)
-            equal(result["root"], (client.root / "rain.xdl").as_uri(), name)
+            equal(result["root"], (client.root / "rain.xum").as_uri(), name)
             equal(result["baselineVersions"], {uri: 1}, name)
             equal(result["versions"], {uri: version}, name)
             if name in ("reject", "moved"):
@@ -128,21 +128,21 @@ def survey(exe, history):
                 for key in ("rebuilt", "reused"):
                     equal(result["edit"][key], history[name][key], (name, key))
                 report[name] = impact(client, name, result, source == DELAYED)
-        watch = client.root / "watch.xdl"
+        watch = client.root / "watch.xum"
         watch.write_text(watch.read_text().replace("elapsed +% 1", "elapsed +% 2"))
         stale(client, token, version)
     return report
 
 
 def packet(exe, diff):
-    with editor(exe, "edit", "lot.xdl") as client:
+    with editor(exe, "edit", "lot.xum") as client:
         if diff:
             token = capture(client)
-        notice = edit(client, 2, (HERE / "edit/draft.xdl").read_text())
+        notice = edit(client, 2, (HERE / "edit/draft.xum").read_text())
         equal(notice["diagnostics"], [], "draft")
         result = {"publishDiagnostics": notice}
         if diff:
-            response = client.request("xdl/hardwareDiff", textDocument=doc(client, 2), baseline=token)
+            response = client.request("xumi/hardwareDiff", textDocument=doc(client, 2), baseline=token)
             equal(response["status"], "ok", "draft diff")
             result["hardwareDiff"] = response["diff"]
         # The only normalization in the two question packets is the disposable root.

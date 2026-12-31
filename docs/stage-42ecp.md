@@ -4,7 +4,7 @@
 
 ## 模型来源和首差
 
-[39b](stage-39ecp.md) 的手写 SV、试验 SV、试验字级 RTLIL 各有深度 256 和 512 两种。使用同一套 Yosys 0.52、nextpnr-ecp5 0.9-3 和 Icarus 12.0 重建。三套 XDL 程序的 SHA-256 前缀为 `d7c506d0`、`03e4d25d`、`001777a7`。逐组复核输入、单元、布线路径与分布式仿真结果，均和 39b 归档对应。核对 0.72 时只换仿真库，未用 0.72 重新综合。
+[39b](stage-39ecp.md) 的手写 SV、试验 SV、试验字级 RTLIL 各有深度 256 和 512 两种。使用同一套 Yosys 0.52、nextpnr-ecp5 0.9-3 和 Icarus 12.0 重建。三套 Xumi 程序的 SHA-256 前缀为 `d7c506d0`、`03e4d25d`、`001777a7`。逐组复核输入、单元、布线路径与分布式仿真结果，均和 39b 归档对应。核对 0.72 时只换仿真库，未用 0.72 重新综合。
 
 - [0.52 源码](https://github.com/YosysHQ/yosys/blob/v0.52/techlibs/ecp5/cells_sim.v#L459)和[0.72 源码](https://github.com/YosysHQ/yosys/blob/fef57373cb4dd79fa27f5f4d1e8e0fcbf8502026/techlibs/lattice/cells_sim_ecp5.v#L4)都将 DP16KD 声明为黑盒。本机按[第 37 阶段的固定修订和摘要](../experiments/stage37/models.json)核实模型及包含文件。另核对 [Yosys 主线](https://github.com/YosysHQ/yosys/blob/main/techlibs/lattice/cells_sim_ecp5.v#L4)的声明，主线未计入实测。未找到能独立核实这些配置的本机厂商库或公开可执行实现。
 - 按 [Yosys 上游对模型缺失的说明](https://github.com/YosysHQ/yosys/discussions/5641)，[实跑检查](../experiments/stage42ecp/models.py)分别用两版原库对映射后 Verilog 执行 `hierarchy -simcheck -top Ram`。12 次原始组合均命中 DP16KD 黑盒，12 次分布式对照均无黑盒。另在 Icarus 确认实际例化数和类型。两版原库能编译这六份网表，运行却出现相同的首差。

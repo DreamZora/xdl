@@ -1,10 +1,10 @@
 import shutil
 
 from .test_navigation import Session
-from xdl_tools.editor.text import Document, apply_changes, path_of
-from xdl_tools.editor.server import Server
-from xdl_tools.editor.rename import rename
-from xdl_tools.project import build
+from xumi_tools.editor.text import Document, apply_changes, path_of
+from xumi_tools.editor.server import Server
+from xumi_tools.editor.rename import rename
+from xumi_tools.project import build
 from experiments.editor import COMPILER
 from experiments.logical_project.__main__ import VECTORS
 from experiments.stage45fmt.__main__ import snapshot
@@ -215,8 +215,8 @@ class Rename(Session):
         self.assertEqual(server.docs[self.top].text, self.source)
 
     def test_unused_member_may_still_reference_renamed_export(self):
-        self.index.write_text('library Blocks { export Cell from "Cell.xdl" private Spare from "Spare.xdl" }')
-        (self.root / "Spare.xdl").write_text("module Spare(in x:bit){inst t = Cell(d=x)}")
+        self.index.write_text('library Blocks { export Cell from "Cell.xum" private Spare from "Spare.xum" }')
+        (self.root / "Spare.xum").write_text("module Spare(in x:bit){inst t = Cell(d=x)}")
         self.start_top()
         self.open_members()
         self.failure(self.use, "unchecked potential")
@@ -227,8 +227,8 @@ class Rename(Session):
         shutil.copytree("experiments/logical_project/workspace", folder)
         shutil.copyfile(VECTORS, folder / "inputs.jsonl")
         baseline, _ = snapshot(COMPILER, folder, True)
-        self.start("--project", folder/"xdl.toml")
-        root = folder / "PipeAdd.xdl"
+        self.start("--project", folder/"xumi.toml")
+        root = folder / "PipeAdd.xum"
         self.open(root.as_uri(), root.read_text())
         self.clean((root, 1))
         updated = self.preview(self.at(root, 0, 22), "Pack", "JoinLib", {root: (1, root.read_text())})
@@ -257,21 +257,21 @@ class Rename(Session):
         self.change(root.as_uri(), 6, {"text": changed})
         self.clean((root, 6))
         self.assertEqual(self.request("textDocument/definition", **self.at(root, 14, 31)),
-                         self.loc(folder/"lib/Join.xdl", 0, 7, 11))
+                         self.loc(folder/"lib/Join.xum", 0, 7, 11))
         self.shutdown()
         # Simulate accepting the complete client edit in a new empty workspace.
         moved = self.root / "replay"
         shutil.copytree(folder, moved)
         (moved / root.name).write_text(changed)
-        build(moved / "xdl.toml", COMPILER, locked=True)
+        build(moved / "xumi.toml", COMPILER, locked=True)
         final, _ = snapshot(COMPILER, moved, True)
         self.assertEqual(baseline, final)
         self.assertEqual(final["checked"], 6)
 
     def test_private_helper_multiple_calls_and_no_caller_edits(self):
-        helper = self.root / "Internal.xdl"
+        helper = self.root / "Internal.xum"
         helper.write_text('module H(in d:bit,out q:bit){drive q=!d}')
-        self.index.write_text('library Blocks { export Cell from "Cell.xdl" private H from "Internal.xdl" }')
+        self.index.write_text('library Blocks { export Cell from "Cell.xum" private H from "Internal.xum" }')
         self.body = 'module Cell(in d:bit,out q:bit){inst a=H(d=d) inst b=H(d=a.q) drive q=b.q}'
         self.leaf.write_text(self.body)
         self.start_top()
@@ -285,7 +285,7 @@ class Rename(Session):
 
     def test_multiple_open_roots_and_implicit_key(self):
         self.start("--library", f"vendor.first={self.index}", "--library", f"other.first={self.left}")
-        caller = self.root / "Caller.xdl"
+        caller = self.root / "Caller.xum"
         text = ('import vendor.first\nmodule Caller(in x:bit,out q:bit){'
                 'inst c=first.Cell(d=x) drive q=c.q}')
         self.open(self.top.as_uri(), self.source)

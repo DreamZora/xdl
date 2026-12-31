@@ -6,11 +6,11 @@ use serde_json::{json, Value};
 use std::io::{BufRead, BufReader, Write};
 use std::process::{Command, Stdio};
 
-const TOP: &str = "experiments/constant_math/session/top.xdl";
-const TAG: &str = "experiments/constant_math/session/tag.xdl";
-const TEXT: &str = include_str!("../experiments/constant_math/session/tag.xdl");
+const TOP: &str = "experiments/constant_math/session/top.xum";
+const TAG: &str = "experiments/constant_math/session/tag.xum";
+const TEXT: &str = include_str!("../experiments/constant_math/session/tag.xum");
 const MASK: &str = "std$bits$$mask_merge$W$8";
-const USER: &str = include_str!("../experiments/constant_math/session/named/tag.xdl");
+const USER: &str = include_str!("../experiments/constant_math/session/named/tag.xum");
 
 fn request(engine: &str, n: u32, edit: &str) -> Value {
     json!({
@@ -22,7 +22,7 @@ fn request(engine: &str, n: u32, edit: &str) -> Value {
 }
 
 fn session(requests: &[Value]) -> Vec<Value> {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .env_clear()
         .arg("--session-v1")
         .stdin(Stdio::piped())
@@ -71,7 +71,7 @@ fn success(reply: &Value, engine: &str, text: &str, mask: u8, tag: [u8; 3]) {
     let edge = &a["source-graph"]["bindings"][0];
     assert_eq!(edge["key"], "std.bits");
     assert_eq!(edge["local"], "bits");
-    assert_eq!(edge["path"], "stdlib/std/bits.xdl");
+    assert_eq!(edge["path"], "stdlib/std/bits.xum");
     let name = a["map"]["paths"]["top.labels"].as_str().unwrap();
     let def = &a["map"]["definitions"][name];
     assert_eq!(def["source"], TAG);

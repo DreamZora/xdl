@@ -9,7 +9,7 @@ from .targets import resolve
 
 TARGET = '''version = 1
 top = "Demo"
-source = "demo.xdl"
+source = "demo.xum"
 [tests]
 test = "demo.jsonl"
 [target]
@@ -25,17 +25,17 @@ class Selection(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.base = Path(tmp.name) / "app"
         self.base.mkdir()
-        self.manifest = self.write("xdl.toml", TARGET)
+        self.manifest = self.write("xumi.toml", TARGET)
         self.write("demo.jsonl", "")
-        self.write("demo.xdl", "")
-        self.write("cell.xdl", "module Buffer")
+        self.write("demo.xum", "")
+        self.write("cell.xum", "module Buffer")
         self.write("timing.lib", "library")
         self.board = self.package("device", "board", '''
 [requires]
 library = {path="library.toml", version="1.0.0"}
 ''')
         self.library = self.package("support", "library", '[files]\nmodel = "timing.lib"')
-        self.package("primitive", "cell", 'libs = ["model"]\n[files]\nmodel = "cell.xdl"')
+        self.package("primitive", "cell", 'libs = ["model"]\n[files]\nmodel = "cell.xum"')
         self.package("toolchain", "sta", '[config]\nbackend = "unused"')
 
     def write(self, name, text):
@@ -55,12 +55,12 @@ version = "1.0.0"
         with TemporaryDirectory() as tmp:
             work, inputs = snapshot(self.manifest, Path(tmp))
             self.assertFalse((work / "ignored").exists())
-            self.assertEqual(resolve(work / "xdl.toml").lock(), inputs["target"])
+            self.assertEqual(resolve(work / "xumi.toml").lock(), inputs["target"])
             return inputs
 
     def test_relocation_order_isolation_and_implicit_libraries(self):
         before = self.capture()
-        self.assertEqual(before["libs"], ["cell.xdl"])
+        self.assertEqual(before["libs"], ["cell.xum"])
         self.write("ignored", "irrelevant")
         self.manifest.write_text(TARGET.replace('device = "board.toml"\n', '') + 'device = "board.toml"')
         self.assertEqual(before, self.capture())
@@ -75,7 +75,7 @@ version = "1.0.0"
         self.assertNotEqual(initial.lock(), second["target"])
         self.assertEqual([k for k, v in second["digests"].items() if first["digests"][k] != v],
                          ["device"])
-        self.write("cell.xdl", "module EditedBuffer")
+        self.write("cell.xum", "module EditedBuffer")
         third = self.capture()
         self.assertEqual({k for k, v in third["digests"].items() if second["digests"][k] != v},
                          {"primitive", "hardware"})
@@ -98,10 +98,10 @@ version = "1.0.0"
                 self.board.write_text(board.replace(old, new))
                 resolve(self.manifest)
         self.board.write_text(board)
-        self.write("xdl.toml", TARGET + 'other = "cell.toml"')
+        self.write("xumi.toml", TARGET + 'other = "cell.toml"')
         with self.assertRaisesRegex(ValueError, "requires exactly"):
             resolve(self.manifest)
-        self.write("xdl.toml", TARGET)
+        self.write("xumi.toml", TARGET)
         self.library.unlink()
         with self.assertRaises(FileNotFoundError):
             resolve(self.manifest)

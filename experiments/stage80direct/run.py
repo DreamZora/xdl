@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require, unique
+from xumi_tools.coverage import require, unique
 from ..stage75 import check_catalog
 from ..stage78lang.replay import call, digest, fingerprint
 from ..stage80select.__main__ import component, faults, identify, tools

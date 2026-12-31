@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from ....stage13.cases import Case
 from ....stage78lang import require
 from ....stage80second import cases
-from .. import HERE, LIB, compile_xdl
+from .. import HERE, LIB, compile_xumi
 from ..projects import project
 from ..select import options
 
@@ -29,7 +29,7 @@ def run(compiler, jit, key, lib):
     for case in [lane, interrupt()]:
         with TemporaryDirectory() as tmp:
             work = Path(tmp)
-            file = case.name + ".xdl"
+            file = case.name + ".xum"
             original = (HERE / "coding" / file).read_text()
             entry = lib
             if case == lane:
@@ -44,10 +44,10 @@ def run(compiler, jit, key, lib):
             require(source in original, file)
             cmd = [compiler, file, "--library-root", entry, "--sim", "vectors.jsonl"]
             (work / file).write_text(original.replace(source, mutant))
-            diag = compile_xdl(work, *cmd, error="E_MISMATCH")
+            diag = compile_xumi(work, *cmd, error="E_MISMATCH")
             require(expected in diag, diag)
             (work / file).write_text(original)
-            ok = json.loads(compile_xdl(work, *cmd).splitlines()[-1])
+            ok = json.loads(compile_xumi(work, *cmd).splitlines()[-1])
             require(ok["checked"] == len(case.vectors), ok)
             out["fault"] = diag.split("E_MISMATCH: ")[1].strip()
             report[case.name] = out

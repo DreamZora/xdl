@@ -2,15 +2,15 @@ use serde_json::{json, Value};
 use std::io::Write;
 use std::process::{Command, Output, Stdio};
 
-const BLINK: &str = "examples/blink/next.xdl";
-const ADDER: &str = "examples/adder/next.xdl";
+const BLINK: &str = "examples/blink/next.xum";
+const ADDER: &str = "examples/adder/next.xum";
 
 fn run(source: &str, options: &[&str], rows: &str) -> Output {
     replay(source, options, "--sim", rows)
 }
 
 fn replay(source: &str, options: &[&str], mode: &str, rows: &str) -> Output {
-    let mut proc = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let mut proc = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .env_clear()
         .arg(source)
         .args(options)
@@ -103,7 +103,7 @@ INVALID
         ),
         "E_MISMATCH",
     );
-    assert!(msg.contains("next.xdl:13:21:"), "{msg}");
+    assert!(msg.contains("next.xum:13:21:"), "{msg}");
     assert!(
         msg.contains("sample 2 phase=before signal=led expected=1 actual=0 inputs="),
         "{msg}"
@@ -140,7 +140,7 @@ fn bad_rows_are_never_successful() {
         "E_UNINITIALIZED",
     );
     failure(
-        run("examples/clocks/level.xdl", &[], r#"{"inputs":{}}"#),
+        run("examples/clocks/level.xum", &[], r#"{"inputs":{}}"#),
         "E_TARGET",
     );
 }
@@ -159,7 +159,7 @@ fn simulation_and_export_are_mutually_exclusive() {
     }
 }
 
-const HIGH: &str = "examples/clocks/high.xdl";
+const HIGH: &str = "examples/clocks/high.xum";
 
 #[test]
 fn unknown_event_is_observed_and_checked() {
@@ -252,10 +252,10 @@ fn explicit_clocks_are_a_separate_mode() {
 #[test]
 fn event_file_in_an_empty_environment() {
     let result = success(
-        Command::new(env!("CARGO_BIN_EXE_xdl"))
+        Command::new(env!("CARGO_BIN_EXE_xumi"))
             .env_clear()
             .args([
-                "examples/clocks/level.xdl",
+                "examples/clocks/level.xum",
                 "--events",
                 "examples/clocks/level.jsonl",
             ])

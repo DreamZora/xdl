@@ -118,8 +118,8 @@ pub(super) fn validate(
 ) -> Result<BTreeMap<String, String>, String> {
     let graph = Graph::deserialize(graph)
         .map_err(|e| format!("E_EXTENSION: expected source graph: {e}"))?;
-    if graph.format != "xdl-source-graph-v1" {
-        return Err("E_EXTENSION: expected xdl-source-graph-v1".into());
+    if graph.format != "xumi-source-graph-v1" {
+        return Err("E_EXTENSION: expected xumi-source-graph-v1".into());
     }
     let mut owners = BTreeMap::new();
     let mut exports = BTreeMap::new();
@@ -242,7 +242,7 @@ pub(super) fn validate(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use xdl::project::{load_mapped_imports_at, source_graph_with_libraries};
+    use xumi::project::{load_mapped_imports_at, source_graph_with_libraries};
 
     fn probe(import: &str, edit: bool) -> (Registry, Value) {
         let mut bindings = BTreeMap::new();
@@ -250,12 +250,12 @@ mod tests {
             .unwrap()
             .unwrap();
         let mut sources = BTreeMap::from([(
-            "Buffer.xdl".to_owned(),
+            "Buffer.xum".to_owned(),
             format!("{import}\nmodule Buffer(in d: bit, out y: bit) {{ drive y = d }}"),
         )]);
         load_mapped_imports_at(&mut sources, &bindings, |path, _, _| {
             let mut source = std::fs::read_to_string(path)?;
-            if edit && path.ends_with("SampleReg.xdl") {
+            if edit && path.ends_with("SampleReg.xum") {
                 source.push_str("\n// modified in an editor");
             }
             Ok::<_, std::io::Error>(source)
@@ -272,10 +272,10 @@ mod tests {
         assert_eq!(members.len(), 4);
         assert!(members
             .iter()
-            .any(|(path, name)| path.ends_with("SampleReg.xdl")
+            .any(|(path, name)| path.ends_with("SampleReg.xum")
                 && name == "local.cells.logic.SampleReg"));
         let (registry, graph) = probe(
-            r#"import Logic from "examples/stage54bind/local/Logic.xdl""#,
+            r#"import Logic from "examples/stage54bind/local/Logic.xum""#,
             false,
         );
         assert!(validate(&registry, &graph).unwrap().is_empty());
@@ -285,14 +285,14 @@ mod tests {
     fn changed_unused_package_members_are_detected_in_the_snapshot() {
         let (registry, graph) = probe("import local.cells.logic as L", true);
         let error = validate(&registry, &graph).unwrap_err();
-        assert!(error.contains("SampleReg.xdl: E_CHANGED"), "{error}");
+        assert!(error.contains("SampleReg.xum: E_CHANGED"), "{error}");
     }
 
     #[cfg(unix)]
     #[test]
     fn exact_spelling_required_even_if_the_path_key_is_equal() {
         let base = std::env::current_dir().unwrap();
-        let original = base.join("examples/stage54bind/local/Logic.xdl");
+        let original = base.join("examples/stage54bind/local/Logic.xum");
         let owners = BTreeMap::from([(original.as_path(), "local.cells")]);
         let spelling = original.to_str().unwrap();
         assert_eq!(physical(spelling, &base, &owners).unwrap(), original);
@@ -310,7 +310,7 @@ mod tests {
         use std::fs;
         use std::os::unix::fs::symlink;
 
-        let root = std::env::temp_dir().join(format!("xdl-scope-changed-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("xumi-scope-changed-{}", std::process::id()));
         fs::create_dir(&root).unwrap();
         let package = root.join("models");
         fs::create_dir(&package).unwrap();
@@ -320,20 +320,20 @@ mod tests {
 name="sample"
 version="1.0.0"
 [files]
-model="Cell.xdl"
-index="Ops.xdl"
+model="Cell.xum"
+index="Ops.xum"
 [libraries]
 ops="index"
 "#,
         )
         .unwrap();
         fs::write(
-            package.join("Ops.xdl"),
-            r#"library Ops { export Cell from "Cell.xdl" }"#,
+            package.join("Ops.xum"),
+            r#"library Ops { export Cell from "Cell.xum" }"#,
         )
         .unwrap();
         fs::write(
-            package.join("Cell.xdl"),
+            package.join("Cell.xum"),
             "module Cell(in d:bit,out y:bit) { drive y=d }",
         )
         .unwrap();
@@ -344,13 +344,13 @@ ops="index"
         let moved = root.join("moved");
         fs::rename(&package, &moved).unwrap();
         fs::write(
-            moved.join("Cell.xdl"),
+            moved.join("Cell.xum"),
             "module Cell(in d:bit,out y:bit) { drive y=!d }",
         )
         .unwrap();
         symlink(&moved, &package).unwrap();
         let mut sources = BTreeMap::from([(
-            "Buffer.xdl".to_owned(),
+            "Buffer.xum".to_owned(),
             "import sample.ops as M
 module Buffer(in d: bit, out y: bit) { drive y=d }"
                 .to_owned(),

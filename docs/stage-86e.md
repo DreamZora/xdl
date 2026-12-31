@@ -8,10 +8,10 @@
 
 ```sh
 python3 -m experiments.stage86session.build target/session-first
-trial=target/session-first/target/x86_64-unknown-linux-gnu/release/xdl
+trial=target/session-first/target/x86_64-unknown-linux-gnu/release/xumi
 "$trial" --session-v1 <<'EOF'
-{"version":1,"top":"examples/blink/next.xdl","params":{"CLK_HZ":18,"BLINK_HZ":3},"sim":"examples/blink/short.jsonl"}
-{"version":1,"top":"examples/blink/next.xdl","params":{"CLK_HZ":18,"BLINK_HZ":3},"sim":"examples/blink/short.jsonl"}
+{"version":1,"top":"examples/blink/next.xum","params":{"CLK_HZ":18,"BLINK_HZ":3},"sim":"examples/blink/short.jsonl"}
+{"version":1,"top":"examples/blink/next.xum","params":{"CLK_HZ":18,"BLINK_HZ":3},"sim":"examples/blink/short.jsonl"}
 EOF
 ```
 
@@ -59,4 +59,4 @@ EOF
 
 ## 整仓对照
 
-在 `2d6395f3` 的两个干净克隆中分别使用 RC2 静态程序 `d3f70c13` 和常驻试验版 `f09eac1e`。每次把对应程序复制到 `target/release/xdl`，另用同一程序的外部绝对路径执行 `python3 -m experiments.stage34 --compiler "$exe" --jobs 6`。每份程序均通过相同的 768 个测试模块、3,163 项测试，无跳过。结束后复核内外两份程序字节相同，受跟踪文件无修改。两处 `python3 -m experiments.stage83 --check` 也通过，该命令只复核原候选 `4332b874` 的六组存档证据。
+在 `2d6395f3` 的两个干净克隆中分别使用 RC2 静态程序 `d3f70c13` 和常驻试验版 `f09eac1e`。每次把对应程序复制到 `target/release/xumi`，另用同一程序的外部绝对路径执行 `python3 -m experiments.stage34 --compiler "$exe" --jobs 6`。每份程序均通过相同的 768 个测试模块、3,163 项测试，无跳过。结束后复核内外两份程序字节相同，受跟踪文件无修改。两处 `python3 -m experiments.stage83 --check` 也通过，该命令只复核原候选 `4332b874` 的六组存档证据。

@@ -54,13 +54,13 @@ def compare_storage(reports, compilers):
 
 def compare_systems(paths, compilers):
     bindings = {
-        "36c": ("inputs", dict(xdl=compilers["default"])),
-        "39a": ("inputs", dict(xdl=compilers["default"], candidate=compilers["word"],
+        "36c": ("inputs", dict(xumi=compilers["default"])),
+        "39a": ("inputs", dict(xumi=compilers["default"], candidate=compilers["word"],
                                 reference=digest(paths["36c"]))),
         "39c": ("tools", dict(default=compilers["default"], rtl=compilers["forward"],
                               word=compilers["word"])),
-        "40a": ("tools", dict(xdl=compilers["default"])),
-        "40b": ("tools", dict(xdl=compilers["default"])),
+        "40a": ("tools", dict(xumi=compilers["default"])),
+        "40b": ("tools", dict(xumi=compilers["default"])),
     }
     for stage, (field, updates) in bindings.items():
         path = paths[stage]
@@ -79,7 +79,7 @@ def main():
     args = parser.parse_args()
     paths = {key[5:]: path / ("report.json" if key == "stage40a" else "results.json")
              for key, path in vars(args).items() if key.startswith("stage")}
-    compilers = {b: digest(args.root / b / "release/xdl") for b in BUILDS}
+    compilers = {b: digest(args.root / b / "release/xumi") for b in BUILDS}
     storage = {b: args.root / (b + "-storage.json") for b in BUILDS}
     changes = compare_storage({b: json.loads(f.read_text()) for b, f in storage.items()}, compilers)
     results = dict(compilers=compilers, storage={b: digest(f) for b, f in storage.items()},

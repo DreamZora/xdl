@@ -2,7 +2,7 @@
 from collections import Counter, deque
 from functools import cache
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from . import ACK, ARRIVED, CHOICES, COLS, CONFIRMED, FENCE, LINK, MASK, ONES, REQUEST
 
 TX, RX, BOTH = 1, 2, 3

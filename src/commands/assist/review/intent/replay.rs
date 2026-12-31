@@ -7,10 +7,10 @@ use num_traits::One;
 use serde::Deserialize;
 use serde_json::{json, Number, Value};
 use std::collections::BTreeMap;
-use xdl::ir::Role;
-use xdl::sim::{ClockAction, SamplingClock};
+use xumi::ir::Role;
+use xumi::sim::{ClockAction, SamplingClock};
 
-fn simulation_error(e: xdl::Error) -> Value {
+fn simulation_error(e: xumi::Error) -> Value {
     error(e.code, e.message)
 }
 

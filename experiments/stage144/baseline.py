@@ -53,7 +53,7 @@ def run(exe, path, n, engine):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('compiler', type=Path)
-    parser.add_argument('--source', type=Path, default=HERE / 'Trial.xdl')
+    parser.add_argument('--source', type=Path, default=HERE / 'Trial.xum')
     args = parser.parse_args()
     for count in (16, 64, 65):
         for mode in ('interpreter', 'orc'):

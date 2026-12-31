@@ -4,7 +4,7 @@
 
 ## 条件端口本身就有类型
 
-```xdl
+```xumi
 module Condition(in s:bit, out q:uint[3]) {
     drive q = (s ? 1 : 0) ? 7 : 2
 }
@@ -35,10 +35,10 @@ cargo test --locked --features experimental-local-types \
     --test adder --test clock_front --test storage_front --test channel_front
 cargo clippy --locked --all-targets -- -D warnings
 cargo clippy --locked --all-targets --features experimental-local-types -- -D warnings
-cargo build --locked --release --bin xdl
-export XDL_COMPILER="$CARGO_TARGET_DIR/release/xdl"
+cargo build --locked --release --bin xumi
+export XUMI_COMPILER="$CARGO_TARGET_DIR/release/xumi"
 python3 -m unittest discover -s experiments/stage44b -t .
-python3 -m experiments.stage5.check_extra --compiler "$XDL_COMPILER"
+python3 -m experiments.stage5.check_extra --compiler "$XUMI_COMPILER"
 ```
 
 [原始产物对照](../experiments/stage44b/compare.py)比较 36 组已有设计、三种深度的 RAM 和一份三层工程。IR、签名、网表映射与四种输出共 280 份逐字节一致。基线使用修复前的 `2298f53`，候选含 44a 和 44c 的前端改动。此项只核对这些输入上的产物，不衡量性能。
@@ -49,5 +49,5 @@ git archive 2298f53 Cargo.toml Cargo.lock build.rs src examples | tar -x -C "$ol
 cargo build --locked --release --bin xdl --manifest-path "$old/Cargo.toml" \
     --target-dir "$CARGO_TARGET_DIR/old"
 python3 -m experiments.stage44b.compare --baseline "$CARGO_TARGET_DIR/old/release/xdl" \
-    --compiler "$XDL_COMPILER"
+    --compiler "$XUMI_COMPILER"
 ```

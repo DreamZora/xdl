@@ -1,7 +1,7 @@
 """F51: diagnose the same transitive user library as the compiler."""
 import subprocess
 
-from xdl_tools.project import build
+from xumi_tools.project import build
 from ..editor.test_server import COMPILER, LspClient, span
 from . import CELL, INDEX, INNER, LEAF, MANIFEST, OTHER, PIN, ROOTS, TOP, prepare
 
@@ -16,14 +16,14 @@ class Roots(LspClient):
     def setUp(self):
         super().setUp()
         prepare(self.root)
-        self.manifest = self.root / "xdl.toml"
-        self.top = (self.root / "Top.xdl").as_uri()
+        self.manifest = self.root / "xumi.toml"
+        self.top = (self.root / "Top.xum").as_uri()
         self.leaf = (self.root / LEAF).as_uri()
         self.inner = (self.root / INNER).as_uri()
         self.other = (self.root / OTHER).as_uri()
 
     def test_transitive_overlay_and_conflict(self):
-        subprocess.run([COMPILER, "Top.xdl", "--library-root", ROOTS[0], "--library-root", ROOTS[1],
+        subprocess.run([COMPILER, "Top.xum", "--library-root", ROOTS[0], "--library-root", ROOTS[1],
                         "--emit", "sv"], cwd=self.root, capture_output=True, check=True, timeout=10)
         self.start("--project", self.manifest)
         self.open(self.top, TOP)
@@ -90,4 +90,4 @@ class Roots(LspClient):
         self.assertEqual(edit["textDocument"], dict(uri=self.top, version=1))
         self.assertEqual([change["newText"] for change in edit["edits"]], ["Blue", "Blue"])
         self.shutdown()
-        self.assertEqual((lock.read_bytes(), (self.root / "Top.xdl").read_text()), (original, TOP))
+        self.assertEqual((lock.read_bytes(), (self.root / "Top.xum").read_text()), (original, TOP))

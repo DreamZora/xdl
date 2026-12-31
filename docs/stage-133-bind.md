@@ -1,25 +1,25 @@
-# 用 xdl bind 交付物理实现和模型
+# 用 xumi bind 交付物理实现和模型
 
-把同一份 [Bank](../examples/stage54bind/Bank.xdl) 交给 RTL 使用者和数字验证人员时，用 `xdl bind` 一次生成逻辑与绑定后的 Verilog、SystemVerilog、实际选中的模型副本和来源报告。命令复用编译器的[扩展可见性、选择和硬件契约](stage-55.md#55c-物理绑定)，按公开成员、器件和完整特化参数选择；同一特化的两个实例共享实现，寄存器状态各自独立。
+把同一份 [Bank](../examples/stage54bind/Bank.xum) 交给 RTL 使用者和数字验证人员时，用 `xumi bind` 一次生成逻辑与绑定后的 Verilog、SystemVerilog、实际选中的模型副本和来源报告。命令复用编译器的[扩展可见性、选择和硬件契约](stage-55.md#55c-物理绑定)，按公开成员、器件和完整特化参数选择；同一特化的两个实例共享实现，寄存器状态各自独立。
 
 ## 交付与验证
 
 从仓库根运行。输出必须是新目录，成功时打印其中的 `binding.json`。只交付文件不需要外部工具。包清单中的 `model` 必须引用已登记的文件；如果清单用 `model_sha256` 固定了外部文件，即使不仿真也要传入匹配的 `--model 包名.绑定名=文件`。
 
 ```sh
-xdl=target/release/xdl
-set -- examples/stage54bind/Bank.xdl --extension examples/stage54bind/local
-"$xdl" bind "$@" --device lab --out target/bank-design
+xumi=target/release/xumi
+set -- examples/stage54bind/Bank.xum --extension examples/stage54bind/local
+"$xumi" bind "$@" --device lab --out target/bank-design
 
 # 仅对可信模型和工具做数字回放。两个程序都必须显式指定。
 iv=$(command -v iverilog)
 vvp=$(command -v vvp)
-"$xdl" bind "$@" --device lab --out target/bank-checked \
+"$xumi" bind "$@" --device lab --out target/bank-checked \
     --verify --iverilog "$iv" --vvp "$vvp"
 
 # 两个单元由同一份外部模型提供。按每个绑定校验，编译时只加载一次。
-cells="$XDL_ICE_ROOT/share/yosys/ice40/cells_sim.v"
-"$xdl" bind "$@" --extension extensions/ice40/register --device ice40 \
+cells="$XUMI_ICE_ROOT/share/yosys/ice40/cells_sim.v"
+"$xumi" bind "$@" --extension extensions/ice40/register --device ice40 \
     --model "ice40.register.reg=$cells" --model "ice40.register.gate=$cells" \
     --verify --iverilog "$iv" --vvp "$vvp" --out target/bank-ice
 ```
@@ -28,13 +28,13 @@ cells="$XDL_ICE_ROOT/share/yosys/ice40/cells_sim.v"
 
 ## 从实例定位到真正的连线
 
-[旧工具](stage-54bind.md#怎样定位)的 `xdl-physical-bind-v1` 报告仍按 `instances` 查询。以 `Bank.left.stage` 为例：
+[旧工具](stage-54bind.md#怎样定位)的 `xumi-physical-bind-v1` 报告仍按 `instances` 查询。以 `Bank.left.stage` 为例：
 
 - `definition` 指向 `definitions` 中的绑定、参数、时序行为和 `pins`。其中 `model.path` 是模型原路径，`model.sha256` 是所用内容摘要，`model.file` 指向交付目录下实际用于验证的副本。模型须能独立编译。
 - `connections` 追溯调用点及 `model.v`、`model.sv` 的原始端口位置。`bound_connections` 则定位到 `bound.v`、`bound.sv`，不能把替换前后的行号混用。`rtl_line` 与 `sv_line` 标明物理单元的实例行。
 - `sha256` 保留两份 Verilog 文件，新增 `sv_sha256` 记录两份 SystemVerilog 文件。`physical_verification` 和每项 `verification.status` 默认是 `not_run`。两个格式都实际通过才写 `passed`。每项 `cases` 是每个格式分别跑过的用例数。
 
-单独使用 `xdl TOP --device … --emit binding` 仍得到 `xdl-cell-bindings-v1` 静态报告。带 `--device` 的 `--sim` 和 `--events` 仍执行 XDL 行为，均未启动物理模型。
+单独使用 `xumi TOP --device … --emit binding` 仍得到 `xumi-cell-bindings-v1` 静态报告。带 `--device` 的 `--sim` 和 `--events` 仍执行 Xumi 行为，均未启动物理模型。
 
 ## 怎样读回放结果
 
@@ -46,7 +46,7 @@ cells="$XDL_ICE_ROOT/share/yosys/ice40/cells_sim.v"
 
 ```sh
 for name in Tagged Falling; do
-    "$xdl" bind "examples/stage58/$name.xdl" --extension examples/stage58/local \
+    "$xumi" bind "examples/stage58/$name.xum" --extension examples/stage58/local \
         --device lab --out "target/bind-$name" --verify --iverilog "$iv" --vvp "$vvp"
 done
 cargo test --locked --test native_bind --test extension_binding --test extension_scope --test extension_session

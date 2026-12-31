@@ -17,7 +17,7 @@ from ..stage74 import encoded
 from ..stage141ram.measure import sample
 
 HERE = Path(__file__).resolve().parent
-TOP = "accumulate.xdl"
+TOP = "accumulate.xum"
 ROUNDS = 12
 CASES = ((64, "sim"), (64, "events"), (512, "sim"), (512, "events"), (2048, "sim"))
 
@@ -155,7 +155,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("baseline", type=Path)
     parser.add_argument("--run", nargs=4, type=Path,
-                        metavar=("OLD_PROBE", "XDL", "PROBE", "CSV"))
+                        metavar=("OLD_PROBE", "XUMI", "PROBE", "CSV"))
     args = parser.parse_args()
     old = args.baseline.resolve(strict=True)
     with TemporaryDirectory() as tmp:

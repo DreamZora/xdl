@@ -1,6 +1,6 @@
 version = 1
 top = "Counter"
-source = "../../../examples/counter/next.xdl"
+source = "../../../examples/counter/next.xum"
 
 [package]
 name = "count"

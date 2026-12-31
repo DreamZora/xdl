@@ -4,14 +4,14 @@ import json
 from pathlib import Path
 import subprocess
 
-from xdl_tools.project import ProjectError
+from xumi_tools.project import ProjectError
 
 from . import Choice, DEPTHS, EVIDENCE, IMAGES, TARGETS, VARIANTS, config
 from .project import Catalog, check, select
 
 
-DEFAULTS = dict(default=Path("target/release/xdl"), forward=Path("target/forward/release/xdl"),
-                word=Path("target/word/release/xdl"))
+DEFAULTS = dict(default=Path("target/release/xumi"), forward=Path("target/forward/release/xumi"),
+                word=Path("target/word/release/xumi"))
 
 
 def main():

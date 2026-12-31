@@ -46,27 +46,27 @@ def vectors():
 
 def variants():
     # Change just one rule between neighboring runs, keeping the datapath intact.
-    design = (HERE / "manual.xdl").read_text()
+    design = (HERE / "manual.xum").read_text()
     yield "manual", design
     design = design.replace("Item(head = Header(op = Operation.idle, index = 0), value = 0)", "Item.zero")
     yield "record_zero", design
     design = design.replace("History(0)", "History.zero")
     yield "array_zero", design
-    yield "decoder", (HERE / "decoder.xdl").read_text()
+    yield "decoder", (HERE / "decoder.xum").read_text()
 
 
 def run(work, compiler, design):
-    source = "decoder.xdl"
+    source = "decoder.xum"
     (work / source).write_text(design)
     rows = list(vectors())
     (work / "events.jsonl").write_text("".join(json.dumps(dict(inputs=p)) + "\n" for p, _ in rows))
-    xdl = isolated_run(work, compiler)
+    xumi = isolated_run(work, compiler)
     lookalike = design.replace(
         "    sync", "    struct Reply { head: Header, value: uint[4] }\n    sync"
     ).replace("unpack(Item, raw)", "unpack(Reply, raw)").replace("Slots[1]: Item", "Slots[1]: Reply")
-    (work / "wrong.xdl").write_text(lookalike)
-    xdl("wrong.xdl", "--emit", "sv", error="E_TYPE")
-    lines = xdl(source, "--events", "events.jsonl", "--known-bits").splitlines()
+    (work / "wrong.xum").write_text(lookalike)
+    xumi("wrong.xum", "--emit", "sv", error="E_TYPE")
+    lines = xumi(source, "--events", "events.jsonl", "--known-bits").splitlines()
     summary = json.loads(lines.pop())
     require(summary == dict(checked=0, engine="interpreter", events=len(rows), status="ok"), summary)
     for i, (line, (_, bits)) in enumerate(zip(lines, rows, strict=True), 1):

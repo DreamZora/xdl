@@ -21,7 +21,7 @@ from . import bridge_case, stalled, truth
 
 HERE = Path(__file__).resolve().parent
 AXI = HERE.parent / "axi_lite"
-XDL = Path(os.environ.get("XDL_COMPILER", "target/release/xdl")).resolve()
+XUMI = Path(os.environ.get("XUMI_COMPILER", "target/release/xumi")).resolve()
 LIB = HERE / "lib"
 V2 = HERE / "v2"
 
@@ -49,7 +49,7 @@ def hardware(work, cmd, top, inputs, outputs, rows):
 
 
 def versions(work, top, rows):
-    base = [XDL, HERE / (top + ".xdl")]
+    base = [XUMI, HERE / (top + ".xum")]
     first = [*base, "--library-root", LIB]
     second = [*base, "--library-root", V2]
     for cmd, code in ((base, "E_IMPORT"), ([*first, "--library-root", V2], "E_LIBRARY")):
@@ -62,7 +62,7 @@ def versions(work, top, rows):
     for cmd, root in ((second, V2), (first, LIB)):
         files = json.loads(call(work, *cmd, "--emit", "sources"))["files"]
         selected, = (f for f in files if f["name"] == "endpoint")
-        require(selected["path"] == str(root / "io/endpoint.xdl") and selected["key"] == "io.apb", top)
+        require(selected["path"] == str(root / "io/endpoint.xum") and selected["key"] == "io.apb", top)
         replay(work, cmd, rows)
     require("E_STALE_MAP" in call(work, *first, "--verify-map", "new.json", fails=True), top)
     call(work, *first, "--verify-map", "prior.json")
@@ -88,9 +88,9 @@ def mutations(work, top, rows):
 
     root = work / "fault"
     shutil.copytree(LIB, root)
-    path = root / "io/endpoint.xdl"
+    path = root / "io/endpoint.xum"
     original = path.read_text()
-    cmd = [XDL, HERE / (top + ".xdl"), "--library-root", root]
+    cmd = [XUMI, HERE / (top + ".xum"), "--library-root", root]
     first = {}
     for name, old, new in (("setup", "psel & penable & ready_in", "psel & ready_in"),
                            ("waiting", "psel & penable & ready_in", "psel & penable"),
@@ -113,7 +113,7 @@ def inline(work, source, inputs, outputs, rows):
     body = edit(body, "let access = psel & penable", "let access = psel & penable & ready_in")
     body = edit(body, "drive pready = 1", "drive pready = ready_in")
     (work / source.name).write_text(body)
-    cmd = [XDL, source.name]
+    cmd = [XUMI, source.name]
     replay(work, cmd, rows)
     return hardware(work, cmd, source.stem, inputs, outputs, rows)
 
@@ -130,8 +130,8 @@ def interop(work, cls, target):
     drives = [f"        drive {p} = {'dev' if p in cls.OUTPUTS else 'bus'}.{p}" for p in outputs]
     text = ["module paired(", "    in clk: clock,", header, ") {",
             "    sync rising(clk) reset high(rst) {", bus, dev, *drives, "    }", "}"]
-    (work / "paired.xdl").write_text("\n".join(text) + "\n")
-    cmd = [XDL, "paired.xdl", "--lib", AXI / "apb_bridge.xdl", "--lib", HERE / (target + ".xdl"),
+    (work / "paired.xum").write_text("\n".join(text) + "\n")
+    cmd = [XUMI, "paired.xum", "--lib", AXI / "apb_bridge.xum", "--lib", HERE / (target + ".xum"),
            "--library-root", LIB, "--library-root", AXI / "lib"]
     replay(work, cmd, rows)
     return dict(counts, costs=hardware(work, cmd, "paired", inputs, outputs, rows))
@@ -140,11 +140,11 @@ def interop(work, cls, target):
 def consumer(work, cls):
     rows, zero = cls.suite()
     old_top, = cls.GRAPH
-    original = [XDL, HERE.parents[3] / "examples/mcu" / (old_top + ".xdl")]
+    original = [XUMI, HERE.parents[3] / "examples/mcu" / (old_top + ".xum")]
     zero["samples"] = replay(work, original, rows)
     zero["original"] = hardware(work, original, old_top, cls.INPUTS, cls.OUTPUTS, rows)
     top = cls.__name__.lower() + "_target"
-    cmd = [XDL, HERE / (top + ".xdl"), "--library-root", LIB]
+    cmd = [XUMI, HERE / (top + ".xum"), "--library-root", LIB]
     replay(work, cmd, [(dict(p, ready_in=1), after, before) for p, after, before in rows])
 
     inputs = dict(cls.INPUTS, ready_in=1)
@@ -167,7 +167,7 @@ def main():
         work = Path(tmp)
         for root in LIB, V2:
             results[root.name] = {
-                w: replay(work, [XDL, root / "io/endpoint.xdl", "-P", f"W={w}"],
+                w: replay(work, [XUMI, root / "io/endpoint.xum", "-P", f"W={w}"],
                           list(truth(w, root == V2))) for w in (1, 17, 32, 65)}
         for cls in (basic.Gpio, basic.Timer):
             folder = work / cls.__name__

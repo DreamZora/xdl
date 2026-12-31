@@ -1,6 +1,6 @@
 # 第 26 阶段 · R8 跨库与脏行重启的事前判据
 
-输入来自本仓库修订 `7ddbd01` 的 [R8 生成器](../r8/generate.py)、[原固件](../r8/firmware/)和 [R7 缓存](../../examples/r7/WordCache.xdl)。固定默认旧程序 `target/release/xdl` 的 SHA-256 为 `f163f4f81ec4898567095dcb112255d43b22291ce9fd4aa846a8453ff7ed13bb`。新程序独立指定。原固件、原设计与档案只读。无需外部处理器或新语言语义。
+输入来自本仓库修订 `7ddbd01` 的 [R8 生成器](../r8/generate.py)、[原固件](../r8/firmware/)和 [R7 缓存](../../examples/r7/WordCache.xum)。固定默认旧程序 `target/release/xumi` 的 SHA-256 为 `f163f4f81ec4898567095dcb112255d43b22291ce9fd4aa846a8453ff7ed13bb`。新程序独立指定。原固件、原设计与档案只读。无需外部处理器或新语言语义。
 
 - 按核、运算、存储、缓存、DMA、总线、串口和系统装配拆包。顶层显式导入，两个配置物理共用除装配、缓存以外的库。同库私有成员保留短名，跨库同时覆盖默认短名和显式别名。逐实例核对旧清单与点分逻辑库的实际定义，核对全路径、复位域、源文件和四种输出。保留一条缺少必需逻辑库的失败路径。
 - 原固件在 off 与 handoff 上重放。每组比较旧、新程序的完整逐事件输出，另用原有独立指令、总线、UART 及最终存储检查。要求真实的中断、253 字节 DMA 和连续三帧，不能只查 done。
@@ -19,10 +19,10 @@ mkdir -p target
 work=$(mktemp -d "$PWD/target/review26.XXXXXXXX")
 mkdir "$work/old"
 git archive fe1fd44 Cargo.toml Cargo.lock src build.rs examples | tar -x -C "$work/old"
-cargo build --manifest-path "$work/old/Cargo.toml" --locked --release --bin xdl --target-dir "$work/base"
-cargo build --locked --release --bin xdl --target-dir "$work/new"
-old="$work/base/release/xdl"
-exe="$work/new/release/xdl"
+cargo build --manifest-path "$work/old/Cargo.toml" --locked --release --bin xumi --target-dir "$work/base"
+cargo build --locked --release --bin xumi --target-dir "$work/new"
+old="$work/base/release/xumi"
+exe="$work/new/release/xumi"
 python3 -m unittest discover -s experiments/stage26cpu -t .
 python3 -m experiments.stage26cpu --baseline "$old" --compiler "$exe" --rebuild \
   --compare experiments/stage26cpu/results.json --save "$work/full.json"

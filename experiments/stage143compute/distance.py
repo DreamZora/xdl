@@ -12,8 +12,8 @@ from .arithmetic import lane
 def verify(compiler):
     with TemporaryDirectory() as root:
         work = Path(root)
-        original = Path(__file__).with_name("lane.xdl").read_text()
-        (work / "lane.xdl").write_text(original.replace("distance: uint[13]", "distance: uint[W]"))
+        original = Path(__file__).with_name("lane.xum").read_text()
+        (work / "lane.xum").write_text(original.replace("distance: uint[13]", "distance: uint[W]"))
         cmd = sandbox(compiler, work)
         for w in (129, 512, 8193):
             samples = []
@@ -26,7 +26,7 @@ def verify(compiler):
                 samples.append(dict(inputs=inputs, expect=expected))
             for engine in ("interpreter", "orc"):
                 for mode in ("sim", "events"):
-                    command = [*cmd, "lane.xdl", "-P", f"W={w}", "--engine", engine, "--" + mode, "-"]
+                    command = [*cmd, "lane.xum", "-P", f"W={w}", "--engine", engine, "--" + mode, "-"]
                     got = run(work, command, encode(samples))
                     compare(got, trace(samples, mode, engine))
                     print(w, engine, mode, got[-1]["checked"])

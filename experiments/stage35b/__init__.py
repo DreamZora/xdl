@@ -1,4 +1,4 @@
-"""Ordinary XDL generated at a fixed width and a fixed pipeline schedule."""
+"""Ordinary Xumi generated at a fixed width and a fixed pipeline schedule."""
 from pathlib import Path
 
 

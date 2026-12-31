@@ -81,7 +81,7 @@ def session(work, cmd, req, source, width, rows, engine, variant):
 
 def inference(work, cmd, req, source, rows, engine):
     # Invent a zero in the disabled branch: its arguments have no type.
-    if req["top"] == "energy.xdl":
+    if req["top"] == "energy.xum":
         call, enabled, typ = "plus(errors[0], errors[2])", "sample", "sint"
     else:
         call, enabled, typ = "plus(payload, header)", "issue", "uint"
@@ -146,7 +146,7 @@ def widen(work, cmd, req, source, rows, variant, engine):
 
 def replay(exe, variant, case, jit, synth):
     top, width, inputs, outputs, rows = case
-    filename = top + ".xdl"
+    filename = top + ".xum"
     source = (HERE / variant / filename).read_text().replace("W: pos = 3", f"W: pos = {width}")
     req = dict(version=1, top=filename, libs=[], emit=EMIT, sim="sample.jsonl", no_source_comments=True)
     with TemporaryDirectory() as directory:
@@ -185,16 +185,16 @@ def switch(exe, engine):
     with TemporaryDirectory() as directory:
         work = Path(directory)
         cmd = [*sandbox(exe, work), "--session-v1"]
-        sources = {name: (HERE / "generic" / (name + ".xdl")).read_text()
+        sources = {name: (HERE / "generic" / (name + ".xum")).read_text()
                    for name in ("energy", "reserve")}
-        (work / "active.xdl").write_text(sources["energy"])
+        (work / "active.xum").write_text(sources["energy"])
         requests, wanted = [], []
         schedule = list(cases())
         for top, width, _, _, rows in schedule + schedule[:1]:
             filename = f"{top}{width}.jsonl"
             (work / filename).write_text(encode(rows))
-            req = dict(version=1, top="active.xdl", emit=EMIT, engine=engine, sim=filename,
-                       overlays={"/case/active.xdl": sources[top]}, params={"W": width})
+            req = dict(version=1, top="active.xum", emit=EMIT, engine=engine, sim=filename,
+                       overlays={"/case/active.xum": sources[top]}, params={"W": width})
             requests.extend([req, req])
             wanted.append(trace(rows, "sim", engine))
 

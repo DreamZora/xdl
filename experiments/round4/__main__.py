@@ -26,7 +26,7 @@ def replay(task, path, compiler):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    p.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     p.add_argument("--widths", type=Path, default=Path("target/round4/widths/release/xdl"))
     p.add_argument("--task", choices=TASKS)
     p.add_argument("--prepare", type=Path)
@@ -43,7 +43,7 @@ def main():
         if args.task and args.task != task:
             continue
         compiler = args.widths if task.startswith("width") else args.compiler
-        draft = args.answer or HERE/"answers"/task/next(iter(material(task)))
+        draft = args.answer or HERE/"answers"/task/Path(next(iter(material(task)))).with_suffix(".xdl")
         result[task] = replay(task, draft, compiler)
     print(json.dumps(result, indent=2))
     if not all(row["passed"] for row in result.values()):

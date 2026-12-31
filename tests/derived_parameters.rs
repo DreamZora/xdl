@@ -1,7 +1,7 @@
 //! Signature constants exist once per specialization, never as extra knobs.
 use num_bigint::BigUint;
 use std::collections::BTreeMap;
-use xdl::{compile, ir::Type, sim::Interpreter, syntax};
+use xumi::{compile, ir::Type, sim::Interpreter, syntax};
 
 const PAGE: &str = "module Page[N:pos=13,W:pos=32,
     const BYTES=W/8, const DEPTH=$ceil_div(N,BYTES), const AW=$uint_bits(DEPTH-1)

@@ -39,7 +39,7 @@ fn inventory(header: &str, tag: &str, expected: impl IntoIterator<Item = String>
 impl Analysis<'_> {
     pub fn corner(&self, exe: &Path, name: &str, seed: &str) -> Result<Value> {
         let top = if self.intent.crossing {
-            "XdlClockBoard"
+            "XumiClockBoard"
         } else {
             &self.intent.top
         };

@@ -1,4 +1,4 @@
-"""Post-study XDL comparison: change the Item layout without changing the pins."""
+"""Post-study Xumi comparison: change the Item layout without changing the pins."""
 import argparse
 import json
 import os
@@ -12,15 +12,15 @@ from .faults import difference
 
 
 def reorder(work, version, steps):
-    code = (ROOT / "xdl" / version / "Trial.xdl").read_text()
+    code = (ROOT / "xumi" / version / "Trial.xum").read_text()
     fields = "error: bit, last: bit"
     if code.count(fields) != 1:
         raise ValueError("Item layout changed")
-    (work / "reordered.xdl").write_text(code.replace(fields, "last: bit, error: bit"))
-    compiler = os.environ["XDL136"]
-    proc = subprocess.run([compiler, "reordered.xdl", "--events", "events.jsonl"],
+    (work / "reordered.xum").write_text(code.replace(fields, "last: bit, error: bit"))
+    compiler = os.environ["XUMI136"]
+    proc = subprocess.run([compiler, "reordered.xum", "--events", "events.jsonl"],
                           cwd=work, capture_output=True, text=True, timeout=90)
-    run(work, compiler, "reordered.xdl", "--emit", "sv", "-o", "reordered.sv")
+    run(work, compiler, "reordered.xum", "--emit", "sv", "-o", "reordered.sv")
     run(work, "iverilog", "-g2012", "-s", "Trial", "-tnull", "reordered.sv")
     if version == "after":
         failure = "E_MISMATCH: event 40 signal=error expected=0 actual=1"
@@ -46,12 +46,12 @@ def main():
     args = parser.parse_args()
     output = args.out.resolve()
     output.mkdir(parents=True)
-    os.environ["XDL136"] = str(args.compiler.resolve(strict=True))
+    os.environ["XUMI136"] = str(args.compiler.resolve(strict=True))
     report = {}
     for version in ("after", "framed"):
         work = output / version
         work.mkdir()
-        result = exercise(work, "xdl", version)
+        result = exercise(work, "xumi", version)
         result["reordered"] = reorder(work, version, result["device"]["bitstream_steps"])
         report[version] = result
         print(version, result["synthesis"], result["reordered"])

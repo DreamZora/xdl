@@ -1,7 +1,0 @@
-library control {
-    export modulo from "modulo.xdl"
-    export bounded_counter from "bounded_counter.xdl"
-    export edges from "edges.xdl"
-    export pulse_stretch from "pulse_stretch.xdl"
-    export sticky_bits from "sticky_bits.xdl"
-}

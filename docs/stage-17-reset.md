@@ -33,13 +33,13 @@
 - [硬件测试台](../experiments/reset_review/hardware.py)遵守 [8c 的采样顺序](../experiments/stage8c/README.md)，同一仿真时刻先驱动复位等输入，再用 `#0` 同时送两钟。另用 `+packed` 把时钟和复位放进同一个阻塞赋值。这个对照会让零延迟的组合写使能与时钟竞争。外部断言提前一个事件后再送两钟，可区分这种竞争与稳定输入下的真实写错误。直接合并驱动的 `external-frame` 在两份原始 RTL 上吻合。两份 RTLIL 经 Yosys 转回 Verilog、以及四路综合后共六条路径都在零起算的第 738 号事件读到 RAM 偏移 `0x224` 为 `0xc9894909`，期望为 `0x3cc3a55a`。提前断言的 `external-first` 八路均吻合。两组额外对照只重放到重启后的全量扫描结束。数字回放没有验证器件的恢复、移除和建立保持时间。
 - 原三组 R8 固件、8 次会话编辑及 ORC 拒绝检查按[原归档](stage-r8.md)复测，结果未变。这里未测试脏缓存行持久化、重放被打断的剩余 DMA、单侧异步复位、跨域多位快照或实物引脚。没有引入新的复位语义。
 
-从仓库根运行。短测只需 Python 和默认 XDL，包含两次故障及八份输出摘要。全测需 Icarus 与 Yosys。`--rebuild` 额外用 Clang、llvm-readelf 与 llvm-objcopy 核验两份冻结镜像。
+从仓库根运行。短测只需 Python 和默认 Xumi，包含两次故障及八份输出摘要。全测需 Icarus 与 Yosys。`--rebuild` 额外用 Clang、llvm-readelf 与 llvm-objcopy 核验两份冻结镜像。
 
 ```sh
 python3 -m unittest discover -s experiments/reset_review -t .
 python3 -m unittest discover -s experiments/r8 -t .
-python3 -m experiments.reset_review --compiler target/release/xdl --quick \
+python3 -m experiments.reset_review --compiler target/release/xumi --quick \
     --compare experiments/reset_review/results.json
-python3 -m experiments.reset_review --compiler target/release/xdl --rebuild \
+python3 -m experiments.reset_review --compiler target/release/xumi --rebuild \
     --jobs 4 --save target/reset-review.json
 ```

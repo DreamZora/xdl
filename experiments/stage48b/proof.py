@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from xdl_tools.resources.synthesis import mapped_counts
+from xumi_tools.resources.synthesis import mapped_counts
 from ..stage7a.runner import invoke, success
 from ..syntax.verify_rtl import run
 from . import check

@@ -1,6 +1,6 @@
 # 分块归约器的打包宽度与带编号采样槽
 
-**输出位宽跟着记录变化，字段含义仍须逐项核对。** [BlockFold](../examples/native/BlockFold.xdl) 每次在 N 个 W 位整数中选择最小值、最大值或逐位异或。低位装数值，最高位报错。结果由 `pack(result)` 输出为普通位串。把 `Reply.data` 改成 `uint[$packed_width(Result)]` 就能从实际记录布局求宽，既不需要另传结果位宽，也不用为一次查询定义函数。
+**输出位宽跟着记录变化，字段含义仍须逐项核对。** [BlockFold](../examples/native/BlockFold.xum) 每次在 N 个 W 位整数中选择最小值、最大值或逐位异或。低位装数值，最高位报错。结果由 `pack(result)` 输出为普通位串。把 `Reply.data` 改成 `uint[$packed_width(Result)]` 就能从实际记录布局求宽，既不需要另传结果位宽，也不用为一次查询定义函数。
 
 ## 改宽与换序是两种修改
 
@@ -11,9 +11,9 @@
 
 ## 多个采样源出现串位时
 
-将输入扩展为两种布局，单独对照相同的功能改动。[显式版](../experiments/compile_time/domains/fold/plain/BlockFold.xdl)用 `LAYOUT - 1` 作为 0 或 1 的系数，在紧排宽度上加可选开销。[编译期函数版](../experiments/compile_time/domains/fold/typed/BlockFold.xdl)只允许外部传 N、W 和 LAYOUT；签名里的派生量 TAG 是容纳 N−1 的无符号位数，SLOT 是每个槽的总位数。
+将输入扩展为两种布局，单独对照相同的功能改动。[显式版](../experiments/compile_time/domains/fold/plain/BlockFold.xum)用 `LAYOUT - 1` 作为 0 或 1 的系数，在紧排宽度上加可选开销。[编译期函数版](../experiments/compile_time/domains/fold/typed/BlockFold.xum)只允许外部传 N、W 和 LAYOUT；签名里的派生量 TAG 是容纳 N−1 的无符号位数，SLOT 是每个槽的总位数。
 
-```xdl
+```xumi
 const fn slot_bits(width: pos, tag_bits: nat, numbered: bool) -> pos {
     let bytes = $ceil_div(width + tag_bits, 8)
     return numbered ? bytes * 8 : width

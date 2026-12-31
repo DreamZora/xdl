@@ -2,7 +2,7 @@
 
 **直接声明 `ram bins: Location depth D`。** 这样写入同样位宽、字段和顺序的另一种记录，会在写入处报错。原先用 `uint[10]` 存放 `pack(change)` 时同样的错误会通过，甚至每一拍的位值都相同。具名写法省去写入打包和读出后三处字段切片，但不能替代对掩码和外部位序的核对。
 
-[库位表和命令](../experiments/stage132/inventory/README.md)可独立运行。若模块内所有端口和 RAM 一起换序，类型检查仍可通过；用 `xdl memory … --check contract.json` 对照[固定的位序](../experiments/stage132/inventory/contract.json)。把 busy 与 aisle 换序、改为读旧或删除掩码，分别在 `inventory.bins` 的 word、read、write 项发现差异，退出码 2。逐项撤回后恢复匹配。掩码逐位生效，即便在同一个补码字段内也可只改符号位。
+[库位表和命令](../experiments/stage132/inventory/README.md)可独立运行。若模块内所有端口和 RAM 一起换序，类型检查仍可通过；用 `xumi memory … --check contract.json` 对照[固定的位序](../experiments/stage132/inventory/contract.json)。把 busy 与 aisle 换序、改为读旧或删除掩码，分别在 `inventory.bins` 的 word、read、write 项发现差异，退出码 2。逐项撤回后恢复匹配。掩码逐位生效，即便在同一个补码字段内也可只改符号位。
 
 ## 四轮各自证明了什么
 
@@ -10,7 +10,7 @@
 
 | 轮次 | 对照和实际结果 |
 | --- | --- |
-| 1 最小电路 | [单行 3 位记录](../experiments/stage132/inventory/public/minimal.xdl)与[位串](../experiments/stage132/inventory/public/explicit.xdl)穷举旧值、新值和掩码的 512 种组合，各 4,098 个事件。掩码全开首差在事件 70。另见[错类型、非法掩码和镜像](../tests/storage_ports.rs) |
+| 1 最小电路 | [单行 3 位记录](../experiments/stage132/inventory/public/minimal.xum)与[位串](../experiments/stage132/inventory/public/explicit.xum)穷举旧值、新值和掩码的 512 种组合，各 4,098 个事件。掩码全开首差在事件 70。另见[错类型、非法掩码和镜像](../tests/storage_ports.rs) |
 | 2 不同用途 | 保留端口、采样、实例结构与掩码，只替换存储字。路由表 538 个事件，误将负信用判断改为正值在事件 18 出错。滤波系数 540 个事件，错选奇偶项在事件 10 出错。两组都有[位串对照](../experiments/stage132/inventory/public/) |
 | 3 新保留工程 | 库位表深度 5、8 分别 370、375 拍。传入 `Copy` 而非 `Location` 仅在具名写入点 11:24–30 报 `E_TYPE`。硬件 IR 中入端、RAM、读结果和出端一致；隔离进程验证端口合同、仿真、首错、撤销及常驻改参 |
 | 4 独立修改 | [配额表两份首稿](../experiments/stage132/hold/README.md#独立修改给配额表补标签和部分写)原修订 `42000334`。只复用相同的具名字语义，重放不是新作答。两份各 619 拍、零修复；新候选重新核对三档位宽和深度、错型拒绝、四格式与默认档 HX8K 结果，均与[原记录](../experiments/stage132/hold/results.json)相同。未测 token，不推断真人效率 |

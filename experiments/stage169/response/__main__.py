@@ -12,13 +12,13 @@ from . import probe, variants
 
 
 def check_pin_order(work, box):
-    # Named XDL bindings would miss an accidental change for positional RTL users.
+    # Named Xumi bindings would miss an accidental change for positional RTL users.
     for fmt in ("v", "sv"):
         def pins(module, *args):
             rtl = call(work, *box, *args, "--emit", fmt, "--no-source-comments")
             return rtl.split("module " + module + "(", 1)[1].split(");", 1)[0].split()
 
-        old = pins("mailbox", "lib/io/mailbox.xdl", "-P", "W=33")
+        old = pins("mailbox", "lib/io/mailbox.xum", "-P", "W=33")
         require(old == pins("reply_path", *variants.REPLY), (fmt, "changed reply interface"))
 
 
@@ -40,7 +40,7 @@ def exercise(work, compiler, engine, variant, synth):
         require(actual["tickets"] == former["tickets"], "frozen transaction timing changed")
         # The single-outstanding fabric never needs both slots. A system-only
         # acceptance trial would therefore fail to expose this wrong cut.
-        bypass = ["bypass.xdl" if a == "reply_path.xdl" else a for a in args]
+        bypass = ["bypass.xum" if a == "reply_path.xum" else a for a in args]
         require(actual == check.simulate(work, [*box, *bypass], engine, host, device, rows),
                 "bypass unexpectedly changed single-outstanding traffic")
         result["clocks"].append(actual | {"tickets": len(actual["tickets"])})

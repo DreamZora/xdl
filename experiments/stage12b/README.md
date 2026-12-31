@@ -20,5 +20,5 @@
 ```sh
 cargo build --release --locked
 python3 -m unittest discover -s experiments/stage12b -t .
-python3 -m experiments.stage12b --compiler target/release/xdl --verify
+python3 -m experiments.stage12b --compiler target/release/xumi --verify
 ```

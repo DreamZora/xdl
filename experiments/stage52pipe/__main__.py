@@ -27,7 +27,7 @@ def interpreter(work, cmd, mode):
             previous = result
     rows = run(work, *cmd, "--sim", path, "--batch-size", "256").splitlines()
     require(len(rows) == SAMPLES+1 and json.loads(rows[-1]) ==
-            dict(engine="interpreter", status="ok", samples=SAMPLES, checked=SAMPLES), "short XDL replay")
+            dict(engine="interpreter", status="ok", samples=SAMPLES, checked=SAMPLES), "short Xumi replay")
 
 
 def evidence(work):
@@ -51,8 +51,8 @@ def evidence(work):
 
 
 def trial(work, exe, model, share, name, mode, fmt):
-    shutil.copyfile(SOURCES[name], work/"Product.xdl")
-    cmd = [exe, "Product.xdl", "-P", f"MODE={mode}"]
+    shutil.copyfile(SOURCES[name], work/"Product.xum")
+    cmd = [exe, "Product.xum", "-P", f"MODE={mode}"]
     t = json.loads(run(work, *cmd, "--emit", "timing"))
     clock, = t["clocks"]
     require(clock["port"] == "clk" and clock["frequency_hz"] == "50000000" and not t["unconstrained_clocks"]
@@ -80,7 +80,7 @@ def trial(work, exe, model, share, name, mode, fmt):
     run(work, "iverilog", "-g2012", "-s", "bench", "-o", "sim", model, HERE/"bench.sv", "net.v")
     require(run(work, "vvp", "sim", timeout=120).strip() == f"PASS {SAMPLES}", "short mapped replay")
     prefix = []
-    if "XDL_ICE_ROOT" in os.environ:
+    if "XUMI_ICE_ROOT" in os.environ:
         prefix = ["bwrap", "--ro-bind", "/", "/", "--bind", work, work, "--ro-bind", share, "/usr/share"]
     # Retain the failed decomposition. The selected implementation must pass unaided.
     relax = ["--timing-allow-fail"] if name == "nibbles" else []
@@ -111,13 +111,13 @@ def main():
     cli.add_argument("--jobs", type=int, default=4, choices=range(1, 9))
     opts = cli.parse_args()
     exe = opts.compiler.resolve(strict=True)
-    share = Path(os.environ.get("XDL_ICE_ROOT", "/usr")).resolve()/"share"
+    share = Path(os.environ.get("XUMI_ICE_ROOT", "/usr")).resolve()/"share"
     model = (opts.model or Path(shutil.which("yosys")).resolve().parents[1]/
              "share/yosys/ice40/cells_sim.v").resolve(strict=True)
     tools = {k: digest(Path(shutil.which(k))) for k in ("yosys", "yosys-abc", "nextpnr-ice40", "iverilog", "vvp")}
-    tools.update(chipdb=digest(share/"nextpnr/ice40/chipdb-5k.bin"), model=digest(model), xdl=digest(exe))
+    tools.update(chipdb=digest(share/"nextpnr/ice40/chipdb-5k.bin"), model=digest(model), xumi=digest(exe))
     known = json.loads(BASE.read_bytes())["tools"]
-    require(all(known[k] == v for k, v in tools.items() if k != "xdl"), "unverified reference tools or model")
+    require(all(known[k] == v for k, v in tools.items() if k != "xumi"), "unverified reference tools or model")
     files = inventory()
 
     def worker(key):
@@ -139,7 +139,7 @@ def main():
         (opts.out/"reports.json.gz").write_bytes(gzip.compress(raw, mtime=0))
     else:
         prior, records = load()
-        prior["tools"]["xdl"] = tools["xdl"]
+        prior["tools"]["xumi"] = tools["xumi"]
         require(prior == data and records == evidence, "changed timing archive")
 
 

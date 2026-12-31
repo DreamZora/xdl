@@ -5,8 +5,14 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-from xdl_tools.ranges import check
-from xdl_tools.records import Catalog
+# tools.sh runs this file inside the pinned pre-migration Python probe.
+# Current callers import the helpers from the installed Xumi tool package.
+if __name__ == "__main__":
+    from xdl_tools.ranges import check
+    from xdl_tools.records import Catalog
+else:
+    from xumi_tools.ranges import check
+    from xumi_tools.records import Catalog
 
 HERE = Path(__file__).resolve().parent
 EXE = HERE.parents[2] / "target/stage95signed/probe/target/release/xdl"
@@ -23,7 +29,7 @@ def expect(got, wanted):
 
 
 def bounds():
-    graph = json.loads(build(HERE / "typed/Control.xdl", "--lib", HERE / "typed/multiply.xdl",
+    graph = json.loads(build(HERE / "typed/Control.xum", "--lib", HERE / "typed/multiply.xum",
                              "--emit", "ir"))
     for signal, misses in (("sum", 0), ("wrapped", 16)):
         report = check(graph, signal)
@@ -34,9 +40,9 @@ def bounds():
     report = check(graph, "below", assume=dict(value=[-4, -1], limit=[0, 3]))
     expect(report["bound"], [1, 1])
     expect(report["signed"], False)
-    graph = json.loads(build(HERE / "typed/multiply.xdl", "--emit", "ir"))
+    graph = json.loads(build(HERE / "typed/multiply.xum", "--emit", "ir"))
     expect(check(graph, "result")["bound"], [-6, 8])
-    graph = json.loads(build(HERE / "plain/multiply.xdl", "--emit", "ir"))
+    graph = json.loads(build(HERE / "plain/multiply.xum", "--emit", "ir"))
     expect(check(graph, "result", signed=True)["bound"], [-6, 8])
     expect(check(graph, "result")["bound"], [0, 31])
 
@@ -50,7 +56,7 @@ def codecs(work):
             fields.append(["flag", w, "bit"])
         spec = dict(records=dict(pair=dict(width=w + int(extra), fields=fields)))
         catalog.write_text(json.dumps(spec))
-        path = work / "pair.xdl"
+        path = work / "pair.xum"
         path.write_text(Catalog(catalog).codec("pair"))
         sig = json.loads(build(path, "--emit", "signature"))
         expect(sig["outputs"]["read_delta"]["type"], f"sint[{w}]")

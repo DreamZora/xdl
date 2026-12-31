@@ -17,7 +17,7 @@
 
 ## 两份独立首稿
 
-[原证件电路](edit/old.xdl)的三个输出均为一级。[草稿](edit/draft.xdl)给 `issue` 插了一级，却没有同时延迟 `grant`，还把 `board` 的来源从 `status` 接到 `token`。两个新会话使用同样的默认模型设置、可见的任务和两份输入（合计 2,346 字节），先发 diff 臂，后发 IR 臂。分别只允许对应的比较入口和首稿后编译检查，15 分钟、编译拒绝最多两次修订；不反馈隐藏判据。
+[原证件电路](edit/old.xum)的三个输出均为一级。[草稿](edit/draft.xum)给 `issue` 插了一级，却没有同时延迟 `grant`，还把 `board` 的来源从 `status` 接到 `token`。两个新会话使用同样的默认模型设置、可见的任务和两份输入（合计 2,346 字节），先发 diff 臂，后发 IR 臂。分别只允许对应的比较入口和首稿后编译检查，15 分钟、编译拒绝最多两次修订；不反馈隐藏判据。
 
 | 入口 | 读到的工具输出 | 首稿 | 作答时间 | 增行 / 删行 | 越界修改 |
 | --- | ---: | --- | ---: | ---: | ---: |
@@ -31,7 +31,7 @@
 从仓库根使用 Python、Icarus、vvp 和 Yosys。判据覆盖 24 个配置（含两份原始修改输入及两个首稿），每种分别执行解释器和四种硬件输出综合前后的核对。硬件代价按 Yosys `synth -flatten -noabc` 后的通用单元统计。保留[原版重放和首差](baseline.json)及[候选结果](results.json)。试验不使用公开工程中的算例。
 
 ```sh
-cargo build --locked --release --bin xdl
-python3 -B -m experiments.stage113.hold.check target/release/xdl > target/station-diff.json
+cargo build --locked --release --bin xumi
+python3 -B -m experiments.stage113.hold.check target/release/xumi > target/station-diff.json
 cmp experiments/stage113/hold/results.json target/station-diff.json
 ```

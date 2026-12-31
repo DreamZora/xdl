@@ -6,10 +6,10 @@
 
 ## 输入与边界
 
-[判据](../experiments/stage82t2/README.md)先于映射固定。用 `f80900b2` 分别从两组三文件 XDL 导出 Verilog，逐文件核对 82 的原始来源和产物摘要。在 Yosys 展平后用典型角做触发器映射和 ABC 映射，每稿固定同一份网表切换三个 Liberty 角。三份库的摘要沿用[独立库检查](../experiments/sta_probe/ihp/check.py)。
+[判据](../experiments/stage82t2/README.md)先于映射固定。用 `f80900b2` 分别从两组三文件 Xumi 导出 Verilog，逐文件核对 82 的原始来源和产物摘要。在 Yosys 展平后用典型角做触发器映射和 ABC 映射，每稿固定同一份网表切换三个 Liberty 角。三份库的摘要沿用[独立库检查](../experiments/sta_probe/ihp/check.py)。
 
 - 数据输入相对同一上升沿最早 0.10 ns、最晚 0.20 ns。输出最小 −0.05 ns、最大 0.15 ns。输入转换 0.05 ns，输出负载 0.01 pF。该预算是实验假设，未与外部芯片匹配。逐位核对 OpenSTA 写回的有效约束与实际路径报告中的外部延迟。
-- 功能检查用典型 Liberty 转出的单元模型和实际映射文件，Icarus 在原版、修改版、修改版关闭旁路各验 2,103 次观察。另查每个触发器 Q 的实际连线和 XDL 状态对应关系。六行各 12 位 RAM 全部展开为触发器，本实验没有采用 SRAM 宏。
+- 功能检查用典型 Liberty 转出的单元模型和实际映射文件，Icarus 在原版、修改版、修改版关闭旁路各验 2,103 次观察。另查每个触发器 Q 的实际连线和 Xumi 状态对应关系。六行各 12 位 RAM 全部展开为触发器，本实验没有采用 SRAM 宏。
 - 从网表逐个沿 D 和输出反向查组合驱动，遇到 Q 或数据输入即止。独立得到每个结构可达的起止点对，包括本位反馈，不依赖约束或 STA 提供的路径清单。每对查询最坏 min 与 max，核对实际两端、时钟、边沿、外部延迟、库的建立与保持检查、裕量和违例标志。统计不涵盖同一对之间的每条内部支路，也不证明每条路径都能被逻辑激活。
 
 ## 正常预算
@@ -47,8 +47,8 @@
 python3 -m unittest experiments.stage82t2.test_archive
 . target/p38/env.sh
 work=$(mktemp -d)
-python3 -m experiments.stage82t2 --compiler target/release/xdl \
-    --libs "$XDL_LIBERTY" --out "$work" --compare
+python3 -m experiments.stage82t2 --compiler target/release/xumi \
+    --libs "$XUMI_LIBERTY" --out "$work" --compare
 ```
 
-实跑从新目录开始，保留每个场景的 `sta.log`、Tcl、SDC、有效约束和实际映射文件。比较只允许 XDL 程序摘要变化，另核对实跑的 `results.json` 中 `identity.compiler`。离线测试核对既有硬件轨迹、端点及故障分类，不代替重新映射。
+实跑从新目录开始，保留每个场景的 `sta.log`、Tcl、SDC、有效约束和实际映射文件。比较只允许 Xumi 程序摘要变化，另核对实跑的 `results.json` 中 `identity.compiler`。离线测试核对既有硬件轨迹、端点及故障分类，不代替重新映射。

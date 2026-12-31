@@ -4,7 +4,7 @@ from pathlib import Path
 from random import Random
 
 ROOT = Path(__file__).resolve().parents[2] / "examples" / "mac"
-SOURCES = tuple(ROOT / f"{top}.xdl" for top in ("Mac2", "Mac1", "Mul8"))
+SOURCES = tuple(ROOT / f"{top}.xum" for top in ("Mac2", "Mac1", "Mul8"))
 INPUTS = dict(rst=1, load0=1, load1=1, w0=8, w1=8, act=8, psum=32)
 OUTPUTS = dict(weight0=8, weight1=8, act0=8, act1=8, sum0=32, sum1=32)
 SEED = 192837

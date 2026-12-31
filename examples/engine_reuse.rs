@@ -14,7 +14,7 @@ use std::{
     io::{self, Write},
     time::Instant,
 };
-use xdl::ir::Role;
+use xumi::ir::Role;
 
 #[derive(serde::Serialize)]
 struct Run {
@@ -135,7 +135,7 @@ fn measure(
         });
     }
     Ok(json!({
-        "engine": engine, "llvm": env!("XDL_LLVM_VERSION"),
+        "engine": engine, "llvm": env!("XUMI_LLVM_VERSION"),
         "instrumented": cfg!(feature = "profile-replay"),
         "samples": rows.len(), "repeats": repeats, "nodes": design.nodes.len(),
         "build_ns": (built - start).as_nanos(), "model_ns": (ready - built).as_nanos(),
@@ -177,7 +177,7 @@ mod tests {
         Case {
             images: Default::default(),
             sources: vec![format!(
-                "{}/examples/counter/next.xdl",
+                "{}/examples/counter/next.xum",
                 env!("CARGO_MANIFEST_DIR")
             )],
             params: [("W".into(), 8u32.into())].into(),
@@ -252,7 +252,7 @@ mod tests {
     fn multi_limb_result_preserves_the_following_port() {
         let case = Case {
             sources: vec![format!(
-                "{}/examples/adder/next.xdl",
+                "{}/examples/adder/next.xum",
                 env!("CARGO_MANIFEST_DIR")
             )],
             params: [("W".into(), 129u32.into())].into(),

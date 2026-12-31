@@ -43,17 +43,17 @@ tar -xzf target/xdl-trial.tar.gz -C "$work"
 
 - [跨版本故障包](../experiments/stage18/bundles.py)在移除原文件后运行十次，六次重现原故障，四次预期拒绝。未添加字段的 Blink 首差包可双向使用。显式传 `stream_trace` 时，即便为 false，旧程序也不认识新键。将 `channel` 用作端口时，两版均报 `E_NAME`，改名建议改变诊断文字，交叉重放按完整诊断拒绝。保存原可执行文件或其构建修订。
 - [长轨迹复测](stage-16-session.md)在最终合并版另跑七对，默认响应与旧版逐字节相同，先写数组时只有字段次序不同。[解释器 RSS 中位数](../experiments/stage18/check-interpreter.json)从 28,096 降至 12,848 KiB，[ORC](../experiments/stage18/check-orc.json)从 94,872 降至 79,376 KiB。不能由此推断持续交互延迟或所有工程的内存开销。
-- 工程工具使用 Python 3.11+。从源码树运行 `python3 -m xdl_tools --help`，其中进程监督需 Linux 与 procfs。STA、综合、试验特性及 LLVM 各自使用独立依赖，未打入静态包。
+- 工程工具使用 Python 3.11+。从源码树运行 `python3 -m xumi_tools --help`，其中进程监督需 Linux 与 procfs。STA、综合、试验特性及 LLVM 各自使用独立依赖，未打入静态包。
 
-[复测清单](../experiments/stage18/README.md)给出从 `f3d6050` 构建、四种新程序和八项对照的完整命令。测试可在干净仓库中按下列方式枚举。若没有指定实际工具和模型，检查跳过数。Rust 的额外七项另需按 [8b](stage-8b.md) 导出 `XDL_STORAGE_DIR` 和 `XDL_STORAGE_MCU` 对应的夹具。
+[复测清单](../experiments/stage18/README.md)给出从 `f3d6050` 构建、四种新程序和八项对照的完整命令。测试可在干净仓库中按下列方式枚举。若没有指定实际工具和模型，检查跳过数。Rust 的额外七项另需按 [8b](stage-8b.md) 导出 `XUMI_STORAGE_DIR` 和 `XUMI_STORAGE_MCU` 对应的夹具。
 
 ```sh
 cargo build --locked --release
 cargo fmt --all -- --check
 cargo test --locked --all-targets
 cargo clippy --locked --all-targets -- -D warnings
-export XDL_COMPILER=target/release/xdl XDL=target/release/xdl XDL_EDITOR_COMPILER=target/release/xdl
-export XDL_LIBERTY="$libs"
+export XUMI_COMPILER=target/release/xumi XUMI=target/release/xumi XUMI_EDITOR_COMPILER=target/release/xumi
+export XUMI_LIBERTY="$libs"
 git ls-files 'experiments/**/test*.py' | sed 's/\.py$//; s|/|.|g' | xargs python3 -m unittest
 cargo test --locked --release --test expansion_limits --test storage_vectors --test storage_mcu \
   --test timing_scale --test hierarchy_perf -- --ignored --test-threads=1

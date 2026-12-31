@@ -1,22 +1,22 @@
-# XDL 语法与硬件行为
+# Xumi 语法与硬件行为
 
 **开发版采用 `next`。** 一个寄存器只有一条下一拍方程，一个输出只有一个具名驱动。下文记录首轮单模块对照，新增的 `where`、`inst` 与 `实例名.端口名` 见[第二阶段模块规则](modules.md)。类型化 RAM、独立读写时钟与跨域通道见[存储端口与冲突](storage.md#ram-端口与冲突)。设计内检查用 [`verify`](#沿前和沿后验证)。[现行示例](../examples/README.md)只使用 `next`；另外两种候选语法见[历史选型记录](syntax-results.md)。
 
-**[源码库](source-libraries.md)** 在 Rust 默认构建中可用。独立的 `library` 声明列出 `export` 和 `private` 模块。模块文件在 `module` 前可写[逻辑导入](logical-libraries.md) `import common.blocks as Blocks`，或按相对路径写 `import Blocks from "blocks.xdl"`。实例写作 `inst u = Blocks.Buffer(d = d)`。这些位置的关键字不占用原来合法的普通信号名。
+**[源码库](source-libraries.md)** 在 Rust 默认构建中可用。独立的 `library` 声明列出 `export` 和 `private` 模块。模块文件在 `module` 前可写[逻辑导入](logical-libraries.md) `import common.blocks as Blocks`，或按相对路径写 `import Blocks from "blocks.xum"`。实例写作 `inst u = Blocks.Buffer(d = d)`。这些位置的关键字不占用原来合法的普通信号名。
 
 **模块内的声明。** 记录、枚举、数组、方向接口、常量和函数的作用域限于定义它们的模块。库只导出模块，`import` 不会把其他文件的声明带入当前作用域。多个模块确实需要复用同一段逻辑时，可把它封装成带具名端口的[私有模块](source-libraries.md#从零创建库)。
 
 **[局部类型](stage-43.md)已在 Rust 默认构建启用。** 局部绑定可写作 `let name = expr`，或在名字后指定结果类型，例如 `let stride: uint[W] = 5` 和 `let ready: bit = busy ? 0 : 1`。标注可传给嵌套选择的分支，`let x: uint[8] = 1 +% 2` 仍因两个操作数均未定宽而被拒绝。检查常量范围与表达式宽度，参数改窄可能报错。没有新增定宽后缀或从下游使用点反推宽度。见[完整规则和正反例](stage-12c.md)。
 
-Rust 版已用[时钟属性、`timing` 声明和独立 `.xdlt` 约束](timing.md#三种入口怎样选择)实现[单模块主钟检查](stage-6c.md)。`in clk: clock @period(20ns)` 约束周期，数据端口的 `@src` 仍指时钟域。`//` 始终是注释，`where` 只检查展开参数。下文的编译期除法与带前缀函数使用开发版语法。
+Rust 版已用[时钟属性、`timing` 声明和独立 `.xumt` 约束](timing.md#三种入口怎样选择)实现[单模块主钟检查](stage-6c.md)。`in clk: clock @period(20ns)` 约束周期，数据端口的 `@src` 仍指时钟域。`//` 始终是注释，`where` 只检查展开参数。下文的编译期除法与带前缀函数使用开发版语法。
 
 ## 在当前程序上查语法
 
-运行 [`xdl explain`](stage-157.md) 列出本构建支持的主题。比如 `xdl explain sync` 给出一个可直接保存的电路，并在注释中附上复位、采样、保持三拍的输入和预期。
+运行 [`xumi explain`](stage-157.md) 列出本构建支持的主题。比如 `xumi explain sync` 给出一个可直接保存的电路，并在注释中附上复位、采样、保持三拍的输入和预期。
 
 **独立语句可交错，时钟语义不变。** 在组合模块和同步块中，局部 `let`、`inst` 和静态 `if`、`for` 可以与 `drive` 交错；同步块还可交错写 `next`。寄存器仍要在块首声明。下例第二条更新读的是旧的 a，并不读取前一行计划写入的 b：
 
-```xdl
+```xumi
 reg a: bit = 0
 reg b: bit = 1
 next a = b
@@ -49,9 +49,9 @@ next b = prior
 
 ## 编译期函数与类型宽度
 
-[完整设计和验收](compile-time.md) · [可运行的字节对齐例](../examples/compile_time/frame.xdl)
+[完整设计和验收](compile-time.md) · [可运行的字节对齐例](../examples/compile_time/frame.xum)
 
-```xdl
+```xumi
 module shape[BYTES: pos = 23, WORD_BITS: pos = 32,
              const STRIDE = WORD_BITS / 8,
              const TOTAL = $ceil_div(BYTES, STRIDE)](
@@ -71,11 +71,11 @@ module shape[BYTES: pos = 23, WORD_BITS: pos = 32,
 
 一组宽度决定多少段、如何切片时，在参数列表末尾写 `const WIDTHS = [5, 6, 5]`。此时 `$len(WIDTHS)` 为 3，`$sum(WIDTHS)` 为 16。第 i 段宽 `$at(WIDTHS, i)` 位，起始位为 `$offset(WIDTHS, i)`。下标从零开始；只有 `$offset` 还允许传入长度，表示结束边界。
 
-[列表](stage-121.md)只保存非负编译期整数，非空、一维、最多 65,536 项。元素按声明顺序求值，能引用先前参数。模块体也能定义列表，但普通端口引用的列表要在签名声明。不可用运行时信号索引列表；运行时按坐标读数用[定长数组](#定长硬件数组)。见[配置驱动的多段拆分](../experiments/stage121/unpack_pixel.xdl)。
+[列表](stage-121.md)只保存非负编译期整数，非空、一维、最多 65,536 项。元素按声明顺序求值，能引用先前参数。模块体也能定义列表，但普通端口引用的列表要在签名声明。不可用运行时信号索引列表；运行时按坐标读数用[定长数组](#定长硬件数组)。见[配置驱动的多段拆分](../experiments/stage121/unpack_pixel.xum)。
 
 **多列一起变化时用记录表。** 例如引脚编号与宽度成对出现，先按编号找到整行，再为每一路增加一位：
 
-```xdl
+```xumi
 module columns[
     const PINS = [{id=7, width=3}, {id=9, width=5}],
     const ORDER = [$index(PINS.id, 9), $index(PINS.id, 7)],
@@ -102,20 +102,20 @@ module columns[
 
 ## Rust 具名数据与参数化结构
 
-[第 52 阶段](stage-52.md)起默认提供下列写法。可运行的[归约器](../examples/native/BlockFold.xdl)把一个输入字分成 N 个 W 位数，按枚举选择最小值、最大值或逐位异或。没有寄存器，反压直接传给上游。命令行用展开后的引脚名。输入 `0xc72` 在默认参数下对应三个数 2、7、12，三种结果依次为 2、12、9。第四个编码未分配，由工程输出故障位和零载荷，即十进制 16。
+[第 52 阶段](stage-52.md)起默认提供下列写法。可运行的[归约器](../examples/native/BlockFold.xum)把一个输入字分成 N 个 W 位数，按枚举选择最小值、最大值或逐位异或。没有寄存器，反压直接传给上游。命令行用展开后的引脚名。输入 `0xc72` 在默认参数下对应三个数 2、7、12，三种结果依次为 2、12、9。第四个编码未分配，由工程输出故障位和零载荷，即十进制 16。
 
 ```sh
 cargo build --locked --release
-target/release/xdl examples/native/BlockFold.xdl --sim examples/native/short.jsonl
-target/release/xdl examples/native/BlockFold.xdl -P N=1 -P W=8 --emit signature
-target/release/xdl examples/native/BlockFold.xdl --emit sv
+target/release/xumi examples/native/BlockFold.xum --sim examples/native/short.jsonl
+target/release/xumi examples/native/BlockFold.xum -P N=1 -P W=8 --emit signature
+target/release/xumi examples/native/BlockFold.xum --emit sv
 ```
 
 模块头可以引用本模块的类型和接口。正文依次写常量、数据声明、接口和组合函数，再写硬件。类型和函数不隐式导入其他模块。以下片段取自同一用法。
 
 ### 记录和枚举
 
-```xdl
+```xumi
 module Report(in op: Mode, in sample: uint[4], out code: uint[5]) {
     enum Mode { Minimum, Maximum, Xor }
     struct Result { fault: bit, value: uint[4] }
@@ -131,7 +131,7 @@ module Report(in op: Mode, in sample: uint[4], out code: uint[5]) {
 
 ### 组合纯函数
 
-```xdl
+```xumi
 fn checked(v: uint[W], op: Mode) -> Result {
     let ok = enum_valid(op)
     return Result(fault = !ok, value = ok ? v : 0)
@@ -142,21 +142,21 @@ fn checked(v: uint[W], op: Mode) -> Result {
 
 多种载荷共用一条组合规则时，定义[局部泛型函数](stage-139-functions.md)。值实参按位置传入，带类型的输入可[唯一推导函数的类型实参](stage-145.md)。有歧义时按名显式指定。模块类型实参仍须显式指定。`T` 只代表整体值；函数不能猜测字段。同宽的另一种记录也不能替代 `Reading`。
 
-```xdl
+```xumi
 fn hold[T: type](take: bit, fresh: T, prior: T) -> T {
     return take ? fresh : prior
 }
 ```
 
-[测量记录器](../experiments/through142/measurement/after/meter.xdl)用 `hold[T = Reading](capture, update, latest)` 选择记录，用 `hold[T = uint[3]](capture & cal.clipped, cfg.tag, alarm)` 保留告警标签。状态在调用方的 `next` 中更新。
+[测量记录器](../experiments/through142/measurement/after/meter.xum)用 `hold[T = Reading](capture, update, latest)` 选择记录，用 `hold[T = uint[3]](capture & cal.clipped, cfg.tag, alarm)` 保留告警标签。状态在调用方的 `next` 中更新。
 
-读取函数返回的记录字段，先用 `let r = checked(v, op)` 绑定结果，再写 `r.value`。1.0.1 不接受 `checked(v, op).value`。参见[有嵌套记录的完整例子](../experiments/stage91/types/Fold.xdl)。跨模块的补码比较可用[具名记录限制实参](stage-95-packed.md)，在需要位串时再显式 `pack`。
+读取函数返回的记录字段，先用 `let r = checked(v, op)` 绑定结果，再写 `r.value`。1.0.1 不接受 `checked(v, op).value`。参见[有嵌套记录的完整例子](../experiments/stage91/types/Fold.xum)。跨模块的补码比较可用[具名记录限制实参](stage-95-packed.md)，在需要位串时再显式 `pack`。
 
 同一数值规则需要适配不同宽度时，可写 `fn plus[T: type(int)](a: T, b: T) -> auto { return a +& b }`。两个输入必须同型，结果保留符号并多一位。用 `plus[T = uint[3]](0, 0)` 消除无类型字面量的歧义。两个实参同符号但可不同宽时，为它们分别声明数值类型形参，用 `mul(a, b)` 求全积。见[公开对照](stage-145-public.md)。
 
 ### 静态生成和索引
 
-```xdl
+```xumi
 for i in N {
     let lane[i] = slice(src.data, W * (i + 1) - 1, W * i)
     if i == 0 {
@@ -167,7 +167,7 @@ for i in N {
 }
 ```
 
-`for i in N` 依次取 0 到 N−1。零次不展开。静态 `if` 可使用编译期比较、布尔参数或返回布尔值的常量函数，只展开所选分支，未选段仍须通过语法检查。上例首项不会求值 `i - 1`。运行期选择用 `?`。块中可以生成 `let`、`inst`、`connect` 和嵌套静态块。每个坐标按定义顺序解析，索引可多维。见[相邻实例](../experiments/stage52hold/native/Peak.xdl)与[静态计数树](../experiments/stdlib/native/README.md)。
+`for i in N` 依次取 0 到 N−1。零次不展开。静态 `if` 可使用编译期比较、布尔参数或返回布尔值的常量函数，只展开所选分支，未选段仍须通过语法检查。上例首项不会求值 `i - 1`。运行期选择用 `?`。块中可以生成 `let`、`inst`、`connect` 和嵌套静态块。每个坐标按定义顺序解析，索引可多维。见[相邻实例](../experiments/stage52hold/native/Peak.xum)与[静态计数树](../experiments/stdlib/native/README.md)。
 
 生成集合的索引和 `bit_at(x, i)` 的下标都必须在展开时确定。对 `uint[W]` 信号 x 按硬件输入 k 动态选位，用 `bit_at(shr(x, k), 0)`。已知的 k 达到或超过 W 时结果为零。要区分越界与选中零位，用[标准库的 select_range](../stdlib/README.md#从一字中读出动态位段)同时取得数据与有效信号。整字选路可用 [coding.mux](../stdlib/README.md#按编号选择一路)。有状态存储见[RAM 和 FIFO](storage.md)。
 
@@ -177,7 +177,7 @@ for i in N {
 
 ### 定长硬件数组
 
-```xdl
+```xumi
 module lookup(in raw: uint[24], in row: uint[1], in col: uint[2],
               out value: sint[4], out present: bit) {
     array Grid[2, 3]: sint[4]
@@ -191,7 +191,7 @@ module lookup(in raw: uint[24], in row: uint[1], in col: uint[2],
 
 需给出每一维的坐标。静态越界报 `E_RANGE`；动态下标用 `uint`，确定越界时读零、更新保持原数组。用 `in_bounds` 区别有效零与非法坐标。例如第 0 行第 3 列无效，不指向下一行。
 
-```xdl
+```xumi
 module patch(in a: Cell, in b: Cell, in index: uint[2],
              out updated: Row, out valid: bit) {
     struct Cell { valid: bit, value: uint[3] }
@@ -210,7 +210,7 @@ module patch(in a: Cell, in b: Cell, in index: uint[2],
 
 ### 显式传入载荷类型
 
-```xdl
+```xumi
 module choose[T: type](in pick_b: bit, in a: T, in b: T, out data: T) {
     drive data = pick_b ? b : a
 }
@@ -226,7 +226,7 @@ module choose[T: type](in pick_b: bit, in a: T, in b: T, out data: T) {
 
 ### 方向接口
 
-```xdl
+```xumi
 module LinkPass[W: pos = 8](sink src: Link, source dst: Link) {
     interface Link { out valid: bit, out data: uint[W], in ready: bit }
     connect src -> dst
@@ -245,7 +245,7 @@ module LinkPass[W: pos = 8](sink src: Link, source dst: Link) {
 
 把 `verify` 放在模块内所有硬件块之后。下例输出是输入延迟一拍的值，沿前比较上一拍的请求；若改为沿后检查，应直接比较本拍的 `req`。
 
-```xdl
+```xumi
 module receiver(in clk: clock, in rst: bit, in req: bit, out ack: bit) {
     sync rising(clk) reset high(rst) {
         reg accepted: bit = 0
@@ -260,10 +260,10 @@ module receiver(in clk: clock, in rst: bit, in req: bit, out ack: bit) {
 }
 ```
 
-保存为 `receiver.xdl`。以下三拍依次复位、发起、应答。`--verify` 的激励每行只给出 `inputs`，不能混入 `expect`。
+保存为 `receiver.xum`。以下三拍依次复位、发起、应答。`--verify` 的激励每行只给出 `inputs`，不能混入 `expect`。
 
 ```sh
-xdl receiver.xdl --verify --sim - <<'JSON'
+xumi receiver.xum --verify --sim - <<'JSON'
 {"inputs":{"rst":1,"req":0}}
 {"inputs":{"rst":0,"req":1}}
 {"inputs":{"rst":0,"req":0}}
@@ -282,7 +282,7 @@ JSON
 
 负数需要参与比较或宽加时，用 `sint[W]` 明确补码语义。输入、寄存器、记录、函数与端口都保留类型。以下两个输入位型为 7 和 1 时，乘积是 −1，`positive` 为 0，`raw` 为 31。
 
-```xdl
+```xumi
 module polarity(in sample: sint[3], in gain: sint[2],
                 out positive: bit, out raw: uint[5]) {
     let product = smul(sample, gain)
@@ -299,7 +299,7 @@ module polarity(in sample: sint[3], in gain: sint[2],
 
 `shl(x,k)` 左移，`shr(x,k)` 逻辑右移，`sar(x,k)` 按原符号位填充右移。三者都接受定宽 uint。`shl` 和 `sar` 也接受 sint，结果同宽同类型。sint 做逻辑右移前须先用 `as_uint`。k 是硬件 uint 或编译期自然数。完整距离达到字宽后全部填充。需要截取低位时调用方显式切片。`repeat(x,N)` 将硬件 bit、uint 或 sint 拼接 N 份，N 必须是编译期正整数，结果为 uint。四个名字仍可作普通标识符。见[四轮验证及硬件取舍](stage-48.md)。
 
-```xdl
+```xumi
 module Align[W: pos = 8](in data: uint[W], in distance: uint[$uint_bits(W)],
     in enable: bit, out aligned: uint[W]) {
     let mask = repeat(enable, W)
@@ -311,22 +311,22 @@ module Align[W: pos = 8](in data: uint[W], in distance: uint[$uint_bits(W)],
 
 `umul(a,b)` 将两个输入解释为无符号数，`smul(a,b)` 将两个输入分别按自己的最高位解释为补码。两者都要求已定宽的硬件字，位宽 A、B 可以不同。两个 `sint` 只可用 `smul`，得到 `sint[A+B]`。两个 `uint` 使用任一运算都得到 `uint[A+B]`；此时补码解释仅用于这次乘法，后续比较仍按无符号数处理。不能直接混用两种类型。例如，3 位的 7 与 5 位的 2 用 `smul` 得到 8 位的 254，即 −2 的位型。混合符号时先给无符号一侧补一个高位零，用 `as_sint` 重解后再和另一侧的 `sint` 相乘。
 
-```xdl
+```xumi
 module Gain(in sample: uint[12], out product: uint[20]) {
     let gain: uint[8] = 155
     drive product = smul(sample, gain)
 }
 ```
 
-此例系数为 −101。裸常量没有操作数宽度，`smul(sample,155)` 会报错。`*` 仍用于静态求值。两个内置名仍可用作普通标识符。见[四轮证据和目标选择](stage-50.md)以及[结合移位与标准库的完整示例](../examples/word_view/ProductView.xdl)。
+此例系数为 −101。裸常量没有操作数宽度，`smul(sample,155)` 会报错。`*` 仍用于静态求值。两个内置名仍可用作普通标识符。见[四轮证据和目标选择](stage-50.md)以及[结合移位与标准库的完整示例](../examples/word_view/ProductView.xum)。
 
 [Rust 默认特性](../Cargo.toml)为 `local-types`、`word-ops`、`full-product`、`native` 和 `reset-budgets`。`native` 同时启用 `named-data`、`pure-functions`、`static-generate` 和 `interfaces`。`reset-budgets` 启用[同步复位预算](stage-63.md#试用)。用 `--no-default-features` 对照旧入口，分别加 `--features` 启用子集。旧开关 `experimental-local-types`、`experimental-word-ops` 和 `experimental-product` 仍可用。
 
 ## 从分频 Blink 看差别
 
-以下是[50 MHz 到 2 Hz 的 Blink](../examples/blink/compare/Blink.xdl)。[复位示例](../examples/blink/next.xdl)默认 1 Hz，两者都用编译期精确除法。模块声明中的两个正整数在展开时求值，端口传输的是电路信号。
+以下是[50 MHz 到 2 Hz 的 Blink](../examples/blink/compare/Blink.xum)。[复位示例](../examples/blink/next.xum)默认 1 Hz，两者都用编译期精确除法。模块声明中的两个正整数在展开时求值，端口传输的是电路信号。
 
-```xdl
+```xumi
 module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
     in clk: clock, in rst: bit, out led: bit
 ) {
@@ -353,13 +353,13 @@ module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
 | count | 0 | 1 | 2 | 0 | 1 | 2 | 0 | 1 |
 | led | 0 | 0 | 0 | 1 | 1 | 1 | 0 | 0 |
 
-从仓库根运行 `xdl project examples/xdl.toml --config blink` 检查前七个采样点。改用 `--config blink_reset` 检查亮灯后的复位。
+从仓库根运行 `xumi project examples/xumi.toml --config blink` 检查前七个采样点。改用 `--config blink_reset` 检查亮灯后的复位。
 
 `next` 读取边沿前的寄存器，统一提交新值。输出是组合连接，放在时钟域内也不额外增加一拍。复位优先于普通更新，声明中的常量是同步复位值。上电到首次有效复位前的寄存器值没有保证。
 
 ## 首轮三种方案的公共语法
 
-时序预算可以写在顶层 `timing` 块或外部 `.xdlt` 文件里。同步复位例如 `reset rst relative rising(clk) min 100ps max 0.2ns`，要求使用实际控制域的主钟与有效沿。详见[约束语法和使用范围](timing.md#同步复位的输入预算)。
+时序预算可以写在顶层 `timing` 块或外部 `.xumt` 文件里。同步复位例如 `reset rst relative rising(clk) min 100ps max 0.2ns`，要求使用实际控制域的主钟与有效沿。详见[约束语法和使用范围](timing.md#同步复位的输入预算)。
 
 以下是三种方案评测时使用的单域子集。历史文法中的正整数参数和分段语句顺序不限制当前 Rust 实现，现行规则见[模块值参数](#开发版的参数约束与提示)和[独立语句](#在当前程序上查语法)。新增的正负沿、同一状态双沿仿真、高低电平锁存、具名域、复位与电平同步器见[时钟设计与可运行样例](clocking.md)。
 
@@ -437,9 +437,9 @@ outputs   = "emit" tuple ;
 
 模块先收集所有实例的特化签名，再按各端口所属域检查具名输入和表达式。`u.y` 可读取稍后声明的实例输出，也能在 `u` 自己的输入表达式里使用。`let` 仍从声明后可见。读取子实例输入、未知输出或尚未声明的 `let` 报 `E_NAME`。端口方向和位宽按 [7a 的规则](stage-7a.md)检查。时钟与复位按[单钟层次复位](clocking.md#单钟层次复位)和[多域映射](clocking.md#多时钟层次与同步释放)检查。跨域数据连接仍报 `E_CDC`。
 
-[两个队列串联](../experiments/hierarchy_probe/Pipe.xdl)时，`a` 读 `b.ready_in`，`b` 读 `a.valid_out` 和 `a.data_out`。交换下面两句不改变传输或延迟。
+[两个队列串联](../experiments/hierarchy_probe/Pipe.xum)时，`a` 读 `b.ready_in`，`b` 读 `a.valid_out` 和 `a.data_out`。交换下面两句不改变传输或延迟。
 
-```xdl
+```xumi
 inst a = Fifo2(clk = clk, rst = rst, valid_in = valid_in, data_in = data_in, ready_out = b.ready_in)
 inst b = Fifo2(clk = clk, rst = rst, valid_in = a.valid_out, data_in = a.data_out, ready_out = ready_out)
 ```
@@ -450,4 +450,4 @@ inst b = Fifo2(clk = clk, rst = rst, valid_in = a.valid_out, data_in = a.data_ou
 
 ## 范围
 
-开发版支持定长数组动态索引、有符号字、显式独立读写时钟和跨域队列。仍须显式设计状态更新、握手与调度；逐位未知值不等于完整的四态语义。现有[输出器](compiler-evaluation.md#第四阶段输出规划)支持两种 RTL、字级 RTLIL 和通用门网表。解释仿真和可选的 [LLVM ORC](stage-7d3.md) 共用同一 `xdl` 入口。
+开发版支持定长数组动态索引、有符号字、显式独立读写时钟和跨域队列。仍须显式设计状态更新、握手与调度；逐位未知值不等于完整的四态语义。现有[输出器](compiler-evaluation.md#第四阶段输出规划)支持两种 RTL、字级 RTLIL 和通用门网表。解释仿真和可选的 [LLVM ORC](stage-7d3.md) 共用同一 `xumi` 入口。

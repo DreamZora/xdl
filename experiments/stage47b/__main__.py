@@ -1,4 +1,4 @@
-"""Replay explicit XDL, checked record bindings, negative cases and generated codecs."""
+"""Replay explicit Xumi, checked record bindings, negative cases and generated codecs."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
@@ -26,7 +26,7 @@ from .hardware import hardware
 
 ROOT = Path("experiments/stage47b")
 CATALOG = ROOT / "records.json"
-TOOL = [sys.executable, "-m", "xdl_tools.records"]
+TOOL = [sys.executable, "-m", "xumi_tools.records"]
 WORDS = {
     "Pixel": dict(strength=8, axis_0_pos=3, axis_1_pos=3, last=1),
     "Flags": dict(valid=1, code=1),
@@ -38,7 +38,7 @@ WORDS = {
 def codecs(work, compiler, synth):
     summary = {}
     for name, fields in WORDS.items():
-        path = work / (name + ".xdl")
+        path = work / (name + ".xum")
         path.write_text(run([*TOOL, "codec", CATALOG, name]).stdout)
         rows = list(vectors(fields))
         raw = "".join(json.dumps(row) + "\n" for row in rows)
@@ -56,7 +56,7 @@ def video(work, compiler):
     work.mkdir()
     for filename in SOURCES:
         (work / Path(filename).name).write_bytes(Path(filename).read_bytes())
-    top = work / "VideoEdge.xdl"
+    top = work / "VideoEdge.xum"
     cmd = command(compiler, top)
     rows = oracle.suite()[0]
     baseline = events(work, cmd, rows, PORTS[1])
@@ -65,7 +65,7 @@ def video(work, compiler):
         for index, field in enumerate("xy"):
             source = edit(source, prefix + field, f"{prefix}axis_{index}_pos")
     top.write_text(source)
-    if baseline != events(work, [*cmd, "--lib", work.parent / "Pixel.xdl"], rows, PORTS[1]):
+    if baseline != events(work, [*cmd, "--lib", work.parent / "Pixel.xum"], rows, PORTS[1]):
         raise ValueError("nested coordinates changed the stream")
     return dict(samples=len(rows), events=2 * len(rows), source=digest(top),
                 trace=sha256(baseline.encode()).hexdigest())
@@ -137,7 +137,7 @@ def evaluate(work, compiler, jit, top, synth, jobs):
     cmd = project(work, compiler, spec)
     path = work / cmd[1]
     contract, plan = ROOT / (top + ".intent.json"), ROOT / (top + ".json")
-    template_path = Path("experiments/stage21/templates") / (top + ".xdl.in")
+    template_path = Path("experiments/stage21/templates") / (top + ".xum.in")
     if json.loads(contract.read_text()) != intent(top):
         raise ValueError("independent wiring contract changed")
     params = ["--intent", contract, "--compiler", compiler]
@@ -193,7 +193,7 @@ def evaluate(work, compiler, jit, top, synth, jobs):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--orc", type=Path, required=True)
     cli.add_argument("--hardware", action="store_true")
     cli.add_argument("--jobs", type=int, default=2)

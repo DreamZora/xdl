@@ -12,14 +12,14 @@ iverilog = "$(command -v iverilog)"
 vvp = "$(command -v vvp)"
 pack = "$(command -v icepack)"
 unpack = "$(command -v iceunpack)"
-model = "$XDL_ICE_ROOT/share/yosys/ice40/cells_sim.v"
+model = "$XUMI_ICE_ROOT/share/yosys/ice40/cells_sim.v"
 EOF
-x=target/release/xdl
+x=target/release/xumi
 for board in hx1k hx8k; do
     t=experiments/stage135/$board.toml
     "$x" physical check "$t" --toolchain "$work/tools.toml"
-    "$x" diff experiments/stage112/before/try1.xdl experiments/stage112/after/try1.xdl \
-      --image DATA=experiments/stage36a/data.hex --timing experiments/stage112/ports.xdlt \
+    "$x" diff experiments/stage112/before/try1.xum experiments/stage112/after/try1.xum \
+      --image DATA=experiments/stage36a/data.hex --timing experiments/stage112/ports.xumt \
       --target "$t" --toolchain "$work/tools.toml" --physical-out "$work/$board"
 done
 ```
@@ -34,9 +34,9 @@ Rust 快测不要求 EDA。随后用宿主 Python 3.11+、Linux x86-64、bubblew
 
 ```sh
 cargo test --locked --test physical_diff --test diff_cli --test diff_paths
-cargo test --locked --bin xdl commands::physical
+cargo test --locked --bin xumi commands::physical
 python3 -m experiments.stage135.recheck --compiler "$x" --tools "$work/tools.toml" \
-    --chipdb "$XDL_ICE_ROOT/share/nextpnr" --out "$work/isolated"
+    --chipdb "$XUMI_ICE_ROOT/share/nextpnr" --out "$work/isolated"
 ```
 
 隔离运行的输入在 `isolated/project`，各次实现和归档在 `isolated/runs`。注错使用[原始模型](../../docs/stage-112.md)中 `INIT_A` 的指定初始化语句；更换模型版本后须先核对该语句、布局和独立预期。当前对照锁定目标、布线方法与版本，不跨工具版本沿用时序结论。

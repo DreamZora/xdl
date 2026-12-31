@@ -8,7 +8,7 @@ from ..stage7a.runner import invoke, success
 from . import generate, replay, wiring
 
 
-COMPILER = Path("target/release/xdl").resolve()
+COMPILER = Path("target/release/xumi").resolve()
 
 
 class Contracts(unittest.TestCase):

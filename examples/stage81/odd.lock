@@ -1,15 +1,15 @@
 {
   "dependencies": [],
   "extensions": {
-    "format": "xdl-extensions-v2",
+    "format": "xumi-extensions-v2",
     "packages": {
       "lab.status": {
         "dependencies": [],
         "files": {
           "StatusCell.v": "276c0c04eab850d89b6107a8a4856cad1d3312a36dcb3e7f1dbc29068b1f81e5",
-          "held_bit.xdl": "604120b8180f08908da0d7b6268385e6c9f11c7b149cab5030c69026e22a6299",
-          "package.toml": "c3281651ff0c987ef03cc6be22ac49435706068e0bb69277095b75e48ed49afc",
-          "storage.xdl": "1990bcb7b229f6ceb29f6f427a69dedf6e6e7c996e21d13f8a365048e23d5de1"
+          "held_bit.xum": "604120b8180f08908da0d7b6268385e6c9f11c7b149cab5030c69026e22a6299",
+          "package.toml": "5f8fbc02726846d9676e949b9a118b2710e6c7b86f5207d6e7b471569c5a4251",
+          "storage.xum": "b49e6ac703d0ab0e58fa0bf3046f26535e5fe92f2250ce69d8fcbe0f4fc0a890"
         },
         "path": "status",
         "schema": 2,
@@ -21,17 +21,17 @@
       "lab.status": "lab.status"
     }
   },
-  "format": "xdl-lock-v1",
+  "format": "xumi-lock-v1",
   "imports": {
-    "libs/odd/demo/parity.xdl": {
+    "libs/odd/demo/parity.xum": {
       "key": "demo.parity",
       "kind": "library",
       "library": "parity",
       "name": "parity",
       "public": true,
-      "sha256": "87083d675aa442f3ad800468140508d7c680efb7e59967b3c37968beb52ad620"
+      "sha256": "3e0f78b04f005bda85765d1d047b96c495d8db05d2fda02abe2d36d6fa067a4b"
     },
-    "libs/odd/demo/rule.xdl": {
+    "libs/odd/demo/rule.xum": {
       "key": "demo.parity",
       "kind": "module",
       "library": "parity",
@@ -39,7 +39,7 @@
       "public": true,
       "sha256": "e3ecbb434beef33831c8474c0def6a5dd57127729f99e863f61a496ef79144c4"
     },
-    "status/held_bit.xdl": {
+    "status/held_bit.xum": {
       "key": "lab.status.storage",
       "kind": "module",
       "library": "storage",
@@ -47,24 +47,24 @@
       "public": true,
       "sha256": "604120b8180f08908da0d7b6268385e6c9f11c7b149cab5030c69026e22a6299"
     },
-    "status/storage.xdl": {
+    "status/storage.xum": {
       "key": "lab.status.storage",
       "kind": "library",
       "library": "storage",
       "name": "storage",
       "public": true,
-      "sha256": "1990bcb7b229f6ceb29f6f427a69dedf6e6e7c996e21d13f8a365048e23d5de1"
+      "sha256": "b49e6ac703d0ab0e58fa0bf3046f26535e5fe92f2250ce69d8fcbe0f4fc0a890"
     }
   },
   "libraries": {
     "demo.parity": {
-      "path": "libs/odd/demo/parity.xdl",
-      "sha256": "87083d675aa442f3ad800468140508d7c680efb7e59967b3c37968beb52ad620",
+      "path": "libs/odd/demo/parity.xum",
+      "sha256": "3e0f78b04f005bda85765d1d047b96c495d8db05d2fda02abe2d36d6fa067a4b",
       "used": true
     },
     "lab.status.storage": {
-      "path": "status/storage.xdl",
-      "sha256": "1990bcb7b229f6ceb29f6f427a69dedf6e6e7c996e21d13f8a365048e23d5de1",
+      "path": "status/storage.xum",
+      "sha256": "b49e6ac703d0ab0e58fa0bf3046f26535e5fe92f2250ce69d8fcbe0f4fc0a890",
       "used": true
     }
   },

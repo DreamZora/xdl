@@ -6,8 +6,8 @@ import json
 import shutil
 import subprocess
 
-from xdl_tools.coverage import require
-from xdl_tools.project import build, digest, encoded, ProjectError
+from xumi_tools.coverage import require
+from xumi_tools.project import build, digest, encoded, ProjectError
 from . import apply, cases, command, EVEN, HOLDOUT, reference, TIE
 
 

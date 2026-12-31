@@ -1,8 +1,8 @@
 # 第 143 阶段：把一整帧送过异步 FIFO
 
-[采集模块](../experiments/stage143fifo/acquire.xdl)将八个测点同时锁入 512 位帧。每个测点有 4 位通道号、56 位有符号偏移和 4 位标签。跨到另一个时钟域后，显示端既能读取整帧，也能直接取最后一个测点的标签和第一个测点的偏移。用[19 个事件的例子](../experiments/stage143fifo/README.md)观察接收端阻塞和恢复。
+[采集模块](../experiments/stage143fifo/acquire.xum)将八个测点同时锁入 512 位帧。每个测点有 4 位通道号、56 位有符号偏移和 4 位标签。跨到另一个时钟域后，显示端既能读取整帧，也能直接取最后一个测点的标签和第一个测点的偏移。用[19 个事件的例子](../experiments/stage143fifo/README.md)观察接收端阻塞和恢复。
 
-```xdl
+```xumi
 struct Sample { sensor: uint[4], offset: sint[W], tag: uint[4] }
 array Frame[N]: Sample
 // 在采集域实例化，显示域按端点的实际时钟域连接。
@@ -10,7 +10,7 @@ inst path = stream.crossing[T = Frame, D = D](
     clk_src = clk_src, clk_dst = clk_dst, rst = rst)
 ```
 
-[判据](../experiments/stage143fifo/plan.md)登记于 `0d746def`，电路及复测入口为 `885798f2`。三种配置（8 个 24 位偏移、8 个 56 位偏移、9 个 49 位偏移）在第 142 阶段的静态程序中都能编译，指定 ORC 时均在 `stdlib/std/stream/crossing.xdl:4:10` 返回 `E_TARGET`。在第 143 阶段程序上，三个配置切到 ORC 都不需要改电路或拆开端口。
+[判据](../experiments/stage143fifo/plan.md)登记于 `0d746def`，电路及复测入口为 `885798f2`。三种配置（8 个 24 位偏移、8 个 56 位偏移、9 个 49 位偏移）在第 142 阶段的静态程序中都能编译，指定 ORC 时均在 `stdlib/std/stream/crossing.xum:4:10` 返回 `E_TARGET`。在第 143 阶段程序上，三个配置切到 ORC 都不需要改电路或拆开端口。
 
 ## 端口宽度不能代替交付判据
 

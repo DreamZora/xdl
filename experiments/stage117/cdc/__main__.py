@@ -20,14 +20,14 @@ from .traffic import DATA, LOG, RESULT, calendar
 
 HERE = Path(__file__).resolve().parent
 FAULTS = {
-    "early_admit": ("event_log.xdl", "valid_a = awake & valid_a", "valid_a = valid_a",
+    "early_admit": ("event_log.xum", "valid_a = awake & valid_a", "valid_a = valid_a",
                     (10, "ready_a", 1, 0)),
-    "swap_source": ("event_log.xdl", "cat(arb.source_b, arb.data_out)", "cat(!arb.source_b, arb.data_out)",
+    "swap_source": ("event_log.xum", "cat(arb.source_b, arb.data_out)", "cat(!arb.source_b, arb.data_out)",
                     (13, "encoded", 67, 8259)),
-    "pop_on_stall": ("event_log.xdl", "accept link(consume)", "accept link(1)", (43, "head", 67, 134)),
-    "lose_lock": ("lib/log/merge.xdl", "(ready_out ? !choose_b : choose_b)", "!choose_b",
+    "pop_on_stall": ("event_log.xum", "accept link(consume)", "accept link(1)", (43, "head", 67, 134)),
+    "lose_lock": ("lib/log/merge.xum", "(ready_out ? !choose_b : choose_b)", "!choose_b",
                   (92, "ready_a", 0, 1)),
-    "skip_transfer": ("event_log.xdl", "send link(pair.valid_out, pair.data_out)",
+    "skip_transfer": ("event_log.xum", "send link(pair.valid_out, pair.data_out)",
                       "send link(pair.valid_out & valid_a, pair.data_out)", (773, "room", 0, 1)),
 }
 
@@ -38,7 +38,7 @@ def graph(top, family):
 
 
 def synchronous(work, compiler, root, family, rows):
-    path = work / "ingress.xdl"
+    path = work / "ingress.xum"
     path.write_text(edit((HERE / path.name).read_text(), "import trial.flow", f"import {family}.flow"))
     cmd = [compiler, path.name, "--library-root", root]
     case = Case("ingress", {}, dict(clk=1, rst=1, **DATA, room=1), RESULT, rows)
@@ -52,14 +52,14 @@ def synchronous(work, compiler, root, family, rows):
 
 
 def reset_policy(work, compiler, root, family):
-    source = work / "event_log.xdl"
+    source = work / "event_log.xum"
     original = source.read_text()
     failures = {}
 
     # Both reset policies use complete modules. Verify the application retains
     # the state, data and handshake equations of the library version.
     def body(base, module):
-        return (base / f"{module}.xdl").read_text().split("        reg ", 1)[1]
+        return (base / f"{module}.xum").read_text().split("        reg ", 1)[1]
 
     for module, site, line in (("join", "pair", 22), ("merge", "arb", 19)):
         require(body(root / family, module) == body(work / "lib/log", module),
@@ -69,7 +69,7 @@ def reset_policy(work, compiler, root, family):
         for fmt in FILES:
             bad = invoke(work, [compiler, source.name, "--library-root", "lib", "--library-root", root],
                          "--emit", fmt)
-            prefix = f"event_log.xdl:{line}:33: E_RESET: {site}.rst requires reset sync high(rst)"
+            prefix = f"event_log.xum:{line}:33: E_RESET: {site}.rst requires reset sync high(rst)"
             require(bad.returncode == 1 and not bad.stdout and bad.stderr.startswith(prefix), bad.stderr)
             failures[module] = prefix
     source.write_text(original)
@@ -90,7 +90,7 @@ def asynchronous(work, cmd, rows, fault=None):
                 reset = info["reset"]
                 require(reset["mode"] == ("async_sync" if parent else "async")
                         and reset["active_high"] and reset["release_stages"] == (2 if parent else 0)
-                        and reset["signal"] == ("rst" if parent else "xdl$tx$reset")
+                        and reset["signal"] == ("rst" if parent else "xumi$tx$reset")
                         and info["clock"] == (name+"_clk" if parent else "clk") and info["edge"] == "rising",
                         (name, info))
     bench.prepare(work, LOG, rows)
@@ -106,14 +106,14 @@ def asynchronous(work, cmd, rows, fault=None):
 
 def run(compiler, root):
     events, rows, result = calendar()
-    family = "std" if (root / "std/flow.xdl").is_file() else "trial"
+    family = "std" if (root / "std/flow.xum").is_file() else "trial"
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         copytree(HERE / "lib", work / "lib")
-        (work / "event_log.xdl").write_text((HERE / "event_log.xdl").read_text())
+        (work / "event_log.xum").write_text((HERE / "event_log.xum").read_text())
         result["sync"] = synchronous(work, compiler, root, family, rows)
         result["reset_rejected"] = reset_policy(work, compiler, root, family)
-        cmd = [compiler, "event_log.xdl", "--library-root", "lib"]
+        cmd = [compiler, "event_log.xum", "--library-root", "lib"]
         result["first"] = {}
         for key, (file, old, new, fault) in FAULTS.items():
             target = work / file

@@ -8,7 +8,7 @@
 | [典型角](https://raw.githubusercontent.com/IHP-GmbH/IHP-Open-PDK/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib) | 1.20 V、25 °C | +0.26799 | +0.00601 | 满足 |
 | [慢角](https://raw.githubusercontent.com/IHP-GmbH/IHP-Open-PDK/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_slow_1p08V_125C.lib) | 1.08 V、125 °C | +0.41389 | −0.14624 | 违例 |
 
-三次进程都返回 0。典型角尚余 6.01 ps，慢角已经违例。XDL 的时序报告应列出预期角、实际运行角和每个角的最小与最大检查，缓存键包含库内容和约束。这里逐角运行 OpenSTA，使用手写组合网表和假定的接口预算，没有实际布局布线、提取寄生或板级测量，无法由此推断芯片可用频率。
+三次进程都返回 0。典型角尚余 6.01 ps，慢角已经违例。Xumi 的时序报告应列出预期角、实际运行角和每个角的最小与最大检查，缓存键包含库内容和约束。这里逐角运行 OpenSTA，使用手写组合网表和假定的接口预算，没有实际布局布线、提取寄生或板级测量，无法由此推断芯片可用频率。
 
 ## 复现
 

@@ -23,7 +23,7 @@ def inventory():
     for lane, inst in [('a', 'left'), ('b', 'right')]:
         req, ack, arr, conf, first, back = [
             f'two_lane.{inst}.{name}[0]' for name in
-            ('req', 'ack', 'arrived', 'confirmed', 'xdl$arrived$meta', 'xdl$confirmed$meta')
+            ('req', 'ack', 'arrived', 'confirmed', 'xumi$arrived$meta', 'xumi$confirmed$meta')
         ]
         clocks.update({req: TX, ack: RX, arr: RX, conf: TX, first: RX, back: TX})
         chains[arr[:-3]] = [req, first, arr]

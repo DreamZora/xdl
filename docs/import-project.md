@@ -1,4 +1,4 @@
-# 从 XDL 导入本地库的工程构建
+# 从 Xumi 导入本地库的工程构建
 
 ## 接口和验收条件
 
@@ -10,29 +10,29 @@
 
 ## 如何使用
 
-[PipeAdd 工程](../experiments/import_project/design/xdl.toml) 只列顶层和两份约束。[顶层](../experiments/import_project/design/PipeAdd.xdl) 导入 [Arithmetic](../experiments/import_project/design/math/arithmetic.xdl)，其中的 Sum 通过私有 Leaf 做加法，另导入 [Bits](../experiments/import_project/design/bits.xdl) 组合进位与低四位。两层索引、四个成员与顶层共七个 XDL 文件。Spare 没有实例，仍是构建输入。声明语法见[源码库](source-libraries.md)，工程工具需 Python 3.11+ 和支持导入的 Rust XDL。
+[PipeAdd 工程](../experiments/import_project/design/xumi.toml) 只列顶层和两份约束。[顶层](../experiments/import_project/design/PipeAdd.xum) 导入 [Arithmetic](../experiments/import_project/design/math/arithmetic.xum)，其中的 Sum 通过私有 Leaf 做加法，另导入 [Bits](../experiments/import_project/design/bits.xum) 组合进位与低四位。两层索引、四个成员与顶层共七个 Xumi 文件。Spare 没有实例，仍是构建输入。声明语法见[源码库](source-libraries.md)，工程工具需 Python 3.11+ 和支持导入的 Rust Xumi。
 
 ```sh
 cargo build --release --locked
-export XDL_COMPILER=target/release/xdl
-manifest=experiments/import_project/design/xdl.toml
-python3 -m xdl_tools.project "$manifest" --inputs --compiler "$XDL_COMPILER" --locked
-python3 -m xdl_tools.project "$manifest" --compiler "$XDL_COMPILER" --locked --cache target/import-cache
-python3 -m xdl_tools.project "$manifest" --compiler "$XDL_COMPILER" --emit sv > target/PipeAdd.sv
-python3 -m xdl_tools.resources "$manifest" --compiler "$XDL_COMPILER"
-python3 -m xdl_tools.timing "$manifest" --compiler "$XDL_COMPILER" --target examples/stage10/xdl.toml --export-only --out target/import-sdc
+export XUMI_COMPILER=target/release/xumi
+manifest=experiments/import_project/design/xumi.toml
+python3 -m xumi_tools.project "$manifest" --inputs --compiler "$XUMI_COMPILER" --locked
+python3 -m xumi_tools.project "$manifest" --compiler "$XUMI_COMPILER" --locked --cache target/import-cache
+python3 -m xumi_tools.project "$manifest" --compiler "$XUMI_COMPILER" --emit sv > target/PipeAdd.sv
+python3 -m xumi_tools.resources "$manifest" --compiler "$XUMI_COMPILER"
+python3 -m xumi_tools.timing "$manifest" --compiler "$XUMI_COMPILER" --target examples/stage10/xumi.toml --export-only --out target/import-sdc
 ```
 
 最后一行需要新的或空的输出目录。只导出 SDC 时 STA 状态为 `not_run`。实际分析的工具和模型见[时序复测](stage-15.md)。[资源报告](stage-15-resources.md)可另加 `--synth all`。
 
 - `--inputs` 仅枚举与校验输入。有导入时须带 `--compiler` 读取 Rust 的头部图。Python 用 `resolve(path, compiler=compiler)`，可从 `project.imports` 读取去重后的导入路径，`project.libs` 仍只列需要传给 `--lib` 的模块。原来的 `resolve(path)` 可读编辑中的清单，有导入却未指定编译器时，取完整记录会报 `E_SOURCES`。
-- `--write-lock` 用于首次固定或有意更新依赖。单纯从源码导入允许在尚无锁时直接构建。已有锁、显式 `--locked` 或存在 `[dependencies]` 时校验锁。根的导入项记录在 [xdl.lock](../experiments/import_project/design/xdl.lock) 的 `imports`，各依赖包分别记录自己的导入。路径相对根清单，锁包含内容摘要、库名、成员名、类型与公开性。旧工程无需重写锁。
+- `--write-lock` 用于首次固定或有意更新依赖。单纯从源码导入允许在尚无锁时直接构建。已有锁、显式 `--locked` 或存在 `[dependencies]` 时校验锁。根的导入项记录在 [xumi.lock](../experiments/import_project/design/xumi.lock) 的 `imports`，各依赖包分别记录自己的导入。路径相对根清单，锁包含内容摘要、库名、成员名、类型与公开性。旧工程无需重写锁。
 - 工具只在顶层或显式库的首个有效词为 `import` 时调用 Rust 的 `--emit sources`。按单元收集全部文件，核对实际字节、复制到临时目录、再次解析，再按已核对的输入查缓存。导入图错误直接报出。独立包的私有文件不能通过其他库索引暴露。复制前核对文件身份，防止硬链接在复制后变成两个互不相关的文件。只使用可信本地工程、编译器和缓存。
 - 缓存按整个单元的传递输入失效，包括未实例化的成员。命中时仍要检查文件与依赖图。库声明允许引用相邻目录，搬移时应保留相对布局。清单没有声明的目录不会被扫描。未使用模块的头部与字节被记录，不能据此断言它的实现通过了展开或仿真。
 
 ## 验证记录
 
-实现 `66faa84`、私有别名复查 `b1c6e97`、资源与时序接入 `c78c472`。Linux 上以 Python 3.14.4、XDL 0.6.0（SHA-256 为 `232f83e4cd8e2ea932051c7f20b742b1de314ee5851e39032c6b1d89f689195e`）、Yosys 0.52 和 OpenSTA 2.0.17 复测。设置 `XDL_LIBERTY` 指向[固定版本](stage-15.md)的三角 SG13G2 Liberty 目录后，以下四组分别通过 13、16、12 和 11 项。未设置该变量时，导入组跳过外部综合与 STA 联测，原时序组也会跳过模型测试。
+实现 `66faa84`、私有别名复查 `b1c6e97`、资源与时序接入 `c78c472`。Linux 上以 Python 3.14.4、XDL 0.6.0（SHA-256 为 `232f83e4cd8e2ea932051c7f20b742b1de314ee5851e39032c6b1d89f689195e`）、Yosys 0.52 和 OpenSTA 2.0.17 复测。设置 `XUMI_LIBERTY` 指向[固定版本](stage-15.md)的三角 SG13G2 Liberty 目录后，以下四组分别通过 13、16、12 和 11 项。未设置该变量时，导入组跳过外部综合与 STA 联测，原时序组也会跳过模型测试。
 
 ```sh
 python3 -m unittest discover -s experiments/import_project -t .

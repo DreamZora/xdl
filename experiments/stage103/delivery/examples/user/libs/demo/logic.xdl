@@ -1,3 +1,0 @@
-library logic {
-    export probe from "probe.xdl"
-}

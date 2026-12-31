@@ -1,3 +1,0 @@
-library credit {
-    export reorder from "reorder.xdl"
-}

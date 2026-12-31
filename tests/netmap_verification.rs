@@ -1,9 +1,9 @@
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
-use xdl::project::{Build, Project};
-use xdl::SavedMap;
+use xumi::project::{Build, Project};
+use xumi::SavedMap;
 
-const INPUT: &str = "源\\\"unit.xdl";
+const INPUT: &str = "源\\\"unit.xum";
 const XOR: &str = "module X(in a:uint[3], in b:uint[3], out q:uint[3]) { drive q = a ^ b }";
 
 fn build(text: &str) -> Build {
@@ -34,7 +34,7 @@ fn compact_serialization_matches_full_json_with_empty_and_large_trace_tables() {
     for text in [
         "module Pass(in x:bit, out y:bit) { drive y = x }",
         XOR,
-        include_str!("../examples/storage/ram.xdl"),
+        include_str!("../examples/storage/ram.xum"),
     ] {
         let project = build(text);
         for comments in [true, false] {

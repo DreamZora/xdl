@@ -11,7 +11,7 @@ from ...stage78lang.replay import bench, call
 from ...stage80select import HERE as OLD, Case, unpack
 from ...stage80select.faults import SOURCES
 from ...stage80select.parameterized import ALL
-from . import BASE, FORMATS, LIB, ROOT, compile_xdl
+from . import BASE, FORMATS, LIB, ROOT, compile_xumi
 
 POINTS = (*ALL, Case(17, 6), Case(3, 65), Case(65), Case(129))
 NEW = {"XMux": "mux", "XOneHotDecode": "one_hot_decode"}
@@ -26,10 +26,10 @@ def migrate(text, key):
 def engine(work, exe, args, known, engine, widest):
     cmd = [exe, *args, "--engine", engine, "--sim", "known.jsonl"]
     if engine == "orc" and widest > 128:
-        msg = compile_xdl(work, *cmd, error="E_TARGET:")
+        msg = compile_xumi(work, *cmd, error="E_TARGET:")
         require("LLVM ORC supports values up to 128 bits" in msg, msg)
         return "E_TARGET"
-    actual = list(map(json.loads, compile_xdl(work, *cmd).splitlines()))
+    actual = list(map(json.loads, compile_xumi(work, *cmd).splitlines()))
     require(actual.pop() == dict(status="ok", samples=len(known), checked=len(known),
                                  engine=engine), cmd)
     for i, (obs, row) in enumerate(zip(actual, known, strict=True), 1):
@@ -43,7 +43,7 @@ def cold(work, compiler, args, case, rows):
                     payload=int(bits.replace("x", "0"), 2),
                     mask=int("".join("1" if b == "x" else "0" for b in bits), 2)))) + "\n"
                             for bits, _ in rows))
-    raw = compile_xdl(work, compiler, "Cold" + args[0], *args[1:], "--events", path, "--known-bits")
+    raw = compile_xumi(work, compiler, "Cold" + args[0], *args[1:], "--events", path, "--known-bits")
     events = list(map(json.loads, raw.splitlines()))
     require(events.pop() == dict(status="ok", events=len(rows), checked=0, engine="interpreter"), args)
     for i, (record, (bits, expect)) in enumerate(zip(events, rows, strict=True), 1):
@@ -64,7 +64,7 @@ def outputs(work, cmd, case, rows):
     result = {}
     for fmt, read in FORMATS.items():
         source = "dut." + fmt
-        (work / source).write_text(compile_xdl(work, *cmd, "--emit", fmt))
+        (work / source).write_text(compile_xumi(work, *cmd, "--emit", fmt))
         if fmt in ("v", "sv"):
             call(work, "iverilog", "-g2012" if fmt == "sv" else "-g2005", "-tnull", source)
         call(work, "yosys", "-q", "-p", f"{read} {source}; hierarchy -check -top {case.name}; "
@@ -97,9 +97,9 @@ def faults(work, compiler, args, case, src):
         require(src.count(old) == 1, old)
         (work / args[0]).write_text(src.replace(old, new))
         marker = f"E_MISMATCH: sample {first} phase=after signal={pin} "
-        errors[tag] = compile_xdl(work, *cmd, error=marker).strip()
+        errors[tag] = compile_xumi(work, *cmd, error=marker).strip()
         (work / args[0]).write_text(src)
-        require(json.loads(compile_xdl(work, *cmd).splitlines()[-1])["checked"] == 4, cmd)
+        require(json.loads(compile_xumi(work, *cmd).splitlines()[-1])["checked"] == 4, cmd)
     return errors
 
 
@@ -111,17 +111,17 @@ def point(work, compiler, jit, key, lib, case):
         args += ["-P", f"{p}={value}"]
     if case.n > (16 if case.w else 64):
         path.write_text(src.read_text())
-        compile_xdl(work, compiler, src.name, "--library-root", BASE,
+        compile_xumi(work, compiler, src.name, "--library-root", BASE,
                     *args[3:], "--emit", "ir", error="E_CONSTRAINT")
     text = migrate(src.read_text(), key)
     path.write_text(text)
     cold_name = "Cold" + src.name
     (work / cold_name).write_text(migrate((OLD / cold_name).read_text(), key))
-    definitions = json.loads(compile_xdl(work, compiler, *args, "--emit", "ir"))["definitions"]
+    definitions = json.loads(compile_xumi(work, compiler, *args, "--emit", "ir"))["definitions"]
     inst = definitions[definitions[case.name]["instances"]["pick"]["definition"]]
     sub = definitions[inst["instances"]["check"]["definition"]]
     require(inst["parameters"] == case.params and sub["parameters"] == {"N": case.n} and
-            Path(sub["source"]) == lib / key / "index_valid.xdl", inst["source"])
+            Path(sub["source"]) == lib / key / "index_valid.xum", inst["source"])
     widest = max(node["width"] for unit in definitions.values() for node in unit["nodes"])
     rows = [(bits, case.expect(bits)) for bits in case.inputs_text()]
     known = [dict(inputs=unpack(case.inputs, b), expect=unpack(case.outputs, want))
@@ -139,7 +139,7 @@ def point(work, compiler, jit, key, lib, case):
 
 
 def protection(work, compiler, key, lib):
-    private = work / "Private.xdl"
+    private = work / "Private.xum"
     private.write_text(f"""import {key}.coding
 module Private(in idx: uint[2], out ok: bit) {{
     inst probe = coding.index_valid(index = idx)
@@ -147,22 +147,22 @@ module Private(in idx: uint[2], out ok: bit) {{
 }}
 """)
     for args, code in [([], "E_IMPORT"), (["--library-root", lib], "E_VISIBILITY")]:
-        compile_xdl(work, compiler, private.name, *args, "--emit", "ir", error=code)
+        compile_xumi(work, compiler, private.name, *args, "--emit", "ir", error=code)
     for top, assignments in [("Select", ("W=0", "N=0")), ("Decode", ("N=0",))]:
         entry = SOURCES[top]
         (work / entry.name).write_text(migrate(entry.read_text(), key))
         for p in assignments:
-            compile_xdl(work, compiler, entry.name, "--library-root", lib, "-P", p, "--emit",
+            compile_xumi(work, compiler, entry.name, "--library-root", lib, "-P", p, "--emit",
                         "signature", error="E_PARAM")
-    info = subprocess.run([compiler, "Select.xdl", "--library-root", lib, "-P", "N=18", "--emit",
+    info = subprocess.run([compiler, "Select.xum", "--library-root", lib, "-P", "N=18", "--emit",
                            "signature"], cwd=work, text=True, capture_output=True, check=True, timeout=30)
     require("NOTICE N_UNVERIFIED_PARAMS" in info.stderr and "Select.pick" in info.stderr, info.stderr)
 
 
 def options():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
-    parser.add_argument("--jit", type=Path, default=ROOT / "target/stage92/finalorc/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
+    parser.add_argument("--jit", type=Path, default=ROOT / "target/stage92/finalorc/release/xumi")
     parser.add_argument("--standard", type=Path, help="replay with an explicitly selected std.coding root")
     args = parser.parse_args()
     return (args.compiler.resolve(), args.jit.resolve(), "std" if args.standard else "trial",

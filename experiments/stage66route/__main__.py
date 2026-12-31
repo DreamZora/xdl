@@ -8,8 +8,8 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import decode, require
-from xdl_tools.project.manifest import digest
+from xumi_tools.coverage import decode, require
+from xumi_tools.project.manifest import digest
 from . import HERE, PCF, PERIODS, SEEDS, prepare, route
 from .audit import CLOCK_NET, RESOURCES, fixture, hardware, measure, mismatches
 
@@ -75,7 +75,7 @@ def controls(work, sites):
 
 def rebuild(work, compiler):
     artifacts = prepare(work, compiler)
-    share = Path(os.environ["XDL_ICE_ROOT"]) / "share"
+    share = Path(os.environ["XUMI_ICE_ROOT"]) / "share"
     chipdb = share / "fpga-icestorm/chipdb/chipdb-1k.txt"
     version = subprocess.check_output(["nextpnr-ice40", "--version"], stderr=subprocess.STDOUT, text=True).strip()
     require("(Version 0.9-3)" in version, version)
@@ -101,11 +101,11 @@ def rebuild(work, compiler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--out", type=Path, help="empty output directory, otherwise use a temporary directory")
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
-    with TemporaryDirectory(prefix="xdl-66route-") as tmp:
+    with TemporaryDirectory(prefix="xumi-66route-") as tmp:
         result = rebuild(args.out or Path(tmp), args.compiler)
     summary = json.dumps(result, sort_keys=True, indent=2)
     if args.out:

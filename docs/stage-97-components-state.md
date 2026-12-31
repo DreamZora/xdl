@@ -17,9 +17,9 @@
 | `trial.queues.join2` | 各一路单槽，先到先存，按顺序配对，A 为高位。A+B+2 位状态。交付时可补任一槽，无标签匹配 | A/B=1/1、5/12。提前丢掉落单输入，第 3 沿后 `ready_a` 0→1 |
 | `trial.queues.fork2` | 共享 W 位载荷及两位确认，每端独立消费。末次确认可同沿换项，不会撤回已交付副本 | W=1、11。用另一端确认，第 3 沿后 `valid_a` 0→1 |
 
-前五项沿用[独立控制模型与手写工程](stage-46c.md)。[采样器](../experiments/stage46c/SampleMeter.xdl)以分频脉冲取样，下一沿消费寄存的上升标志。[分组监测器](../experiments/stage46c/BurstMonitor.xdl)以实际接受闭合一组，当沿计数而非等待下一拍。复测分别导入小写根、`728c782b` 实验根并与手写版同测。N、LIMIT、LENGTH 均取 1、工程默认以及 17/8/16 三组。六档各自四格式下，触发器、组合单元和最长组合级数在三种实现间全部一致。两工程针对合同构造，只算公开迁移。
+前五项沿用[独立控制模型与手写工程](stage-46c.md)。[采样器](../experiments/stage46c/SampleMeter.xum)以分频脉冲取样，下一沿消费寄存的上升标志。[分组监测器](../experiments/stage46c/BurstMonitor.xum)以实际接受闭合一组，当沿计数而非等待下一拍。复测分别导入小写根、`728c782b` 实验根并与手写版同测。N、LIMIT、LENGTH 均取 1、工程默认以及 17/8/16 三组。六档各自四格式下，触发器、组合单元和最长组合级数在三种实现间全部一致。两工程针对合同构造，只算公开迁移。
 
-后三项新增[双源命令分发](../experiments/stage97/components/state/dispatch.xdl)，另有[手写对照](../experiments/stage97/components/state/direct/dispatch.xdl)。两个请求源竞争命令通道。命令带来源位，与独立到达的参数按顺序配对，再向执行端和日志端分别交付。无直通，命令与参数同时被接收后最快两拍交付。各输入和分支允许独立停顿，反压可组合返回。持续竞争且持续获准时交替接收；参数永不到达或下游停顿时不能保证响应时间。
+后三项新增[双源命令分发](../experiments/stage97/components/state/dispatch.xum)，另有[手写对照](../experiments/stage97/components/state/direct/dispatch.xum)。两个请求源竞争命令通道。命令带来源位，与独立到达的参数按顺序配对，再向执行端和日志端分别交付。无直通，命令与参数同时被接收后最快两拍交付。各输入和分支允许独立停顿，反压可组合返回。持续竞争且持续获准时交替接收；参数永不到达或下游停顿时不能保证响应时间。
 
 [独立模型](../experiments/stage97/components/state/traffic.py)按源维护优先顺序，用两份队列分别记账。每档 512 沿，两源各接受 124 次，配好 245 项，执行端交付 244 项、取消 1 项，日志端交付 242 项、取消 3 项。单侧已交付的差异保留到结束，两个队列均排空。每端 164 次交付与换项同沿。初稿手写版用了保留字 `send`，收到 `E_NAME`，改用 `publish`。不传实验根时缺少 `trial.arb` 报 `E_IMPORT`。
 
@@ -45,8 +45,8 @@ Yosys 0.52，`synth -flatten -noabc`，下表为分发工程触发器 / 组合�
 
 ```sh
 d=experiments/stage97/components
-target/release/xdl "$d/state/dispatch.xdl" --library-root "$d/lib" --emit sv
-python3 -m experiments.stage97.components.state --compiler target/release/xdl \
-  --orc target/stage92/finalorc/release/xdl > target/stage97-state.json
+target/release/xumi "$d/state/dispatch.xum" --library-root "$d/lib" --emit sv
+python3 -m experiments.stage97.components.state --compiler target/release/xumi \
+  --orc target/stage92/finalorc/release/xumi > target/stage97-state.json
 cmp target/stage97-state.json "$d/state/results.json"
 ```

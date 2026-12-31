@@ -1,7 +1,0 @@
-version = 1
-top = "Slot"
-source = "Slot.xdl"
-library_roots = ["lib", "stdlib"]
-
-[images]
-CODE = "code.hex"

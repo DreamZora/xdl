@@ -1,4 +1,4 @@
-"""Re-read an explicit XDL project on each JSON line, reusing checked definitions."""
+"""Re-read an explicit Xumi project on each JSON line, reusing checked definitions."""
 
 import argparse
 import json

@@ -1,6 +1,6 @@
 //! Regression cases where an alias denotes an old state, not a writable slot.
 use std::collections::BTreeMap;
-use xdl::{
+use xumi::{
     compile,
     project::Project,
     sim::{EventInterpreter, Interpreter, Values},
@@ -16,7 +16,7 @@ fn pins<const N: usize>(pairs: [(&str, u32); N]) -> Values {
 #[test]
 fn direct_and_chained_aliases_rotate_without_any_arithmetic_nodes() {
     let d = compile(
-        "rotate.xdl",
+        "rotate.xum",
         "module Rotate(out z:uint[3], in c:clock, in spare:bit,
         out a:uint[3], in r:bit, out b:uint[3], out copy:uint[3]) {
         sync rising(c) reset high(r) {
@@ -121,7 +121,7 @@ fn sibling_feedback_replays_independently_even_when_a_shared_leaf_changes() {
 #[test]
 fn coincident_edges_preserve_unknowns_and_sample_before_source_reset() {
     let d = compile(
-        "bridge.xdl",
+        "bridge.xum",
         "module Bridge(in a:clock,out x:bit @src,in b:clock,
         in r:reset,out y:bit @dst,in d:bit @src,out z:bit @dst){
         domain src=rising(a) reset sync high(r)

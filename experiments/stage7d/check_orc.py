@@ -112,10 +112,10 @@ def historical(check):
         raise ValueError("ORC coverage changed")
     faults = set()
     for c in cases:
-        cmd = [check.compiler, "input.xdl"]
+        cmd = [check.compiler, "input.xum"]
         for key, value in c.params.items():
             cmd.extend(("-P", f"{key}={value}"))
-        source = check.work / "input.xdl"
+        source = check.work / "input.xum"
         source.write_text(c.source.read_text())
         vectors = vectors_text(c)
         (check.work / "checked.jsonl").write_text(vectors)
@@ -140,9 +140,9 @@ def historical(check):
 
 
 def boundaries(check):
-    (check.work / "Word.xdl").write_text(WORD)
+    (check.work / "Word.xum").write_text(WORD)
     for width in (128, 129):
-        cmd = [check.compiler, "Word.xdl", "-P", f"W={width}"]
+        cmd = [check.compiler, "Word.xum", "-P", f"W={width}"]
         rows = list(word_vectors(width))
         (check.work / "checked.jsonl").write_bytes(b"".join(
             encoded(dict(inputs=pins, expect=after)) for pins, after in rows))
@@ -163,8 +163,8 @@ def boundaries(check):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", required=True, type=Path, help="xdl with llvm-orc")
-    parser.add_argument("--standalone", required=True, type=Path, help="xdl without LLVM")
+    parser.add_argument("--compiler", required=True, type=Path, help="xumi with llvm-orc")
+    parser.add_argument("--standalone", required=True, type=Path, help="xumi without LLVM")
     args = parser.parse_args()
     binaries = [p.resolve(strict=True) for p in (args.compiler, args.standalone)]
     before = list(map(digest, binaries))

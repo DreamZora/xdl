@@ -6,7 +6,7 @@
 
 [原翻转握手](stage-67history.md)在发送端未见确认时，接收端分别执行和不执行最后一项。只清接收端，两个历史的六位状态和接口都可以完全相同。此后给相同的输入，硬件只能作相同的选择。恢复第 1、9 项会在其中一条历史重复交付，恢复第 2、8 项则在另一条历史漏交付。272 次试验共 12,576 个事件，包含每个恢复状态的 64 种单步输入与时钟组合。这个反例有意违反原工程约定。
 
-[Recovery](../examples/stage67/Recovery.xdl) `9779ee0c` 采用一次一项的四相握手。发送端保持请求，接收端同步后准备，允许时执行。执行使外部观察计数 `total` 加一，后一接收沿才发出应答，留出能造成歧义的窗口。双方撤回请求与应答后，才可接受下一项。计数和三位序号只用于观察。以下策略在同一源码中通过 `-P MODE=1`、`2`、`3` 选择。
+[Recovery](../examples/stage67/Recovery.xum) `9779ee0c` 采用一次一项的四相握手。发送端保持请求，接收端同步后准备，允许时执行。执行使外部观察计数 `total` 加一，后一接收沿才发出应答，留出能造成歧义的窗口。双方撤回请求与应答后，才可接受下一项。计数和三位序号只用于观察。以下策略在同一源码中通过 `-P MODE=1`、`2`、`3` 选择。
 
 | 策略 | 失去服务状态时 | 使用条件 |
 | --- | --- | --- |
@@ -38,13 +38,13 @@
 使用 Python 3.11+、默认 release、Yosys 0.52、Icarus、OpenSTA 2.0.17 和 [SG13G2 三份 Liberty](stage-57.md)。传新目录。仅跑策略对照时可单独运行循环中的 `experiments.stage67`。
 
 ```sh
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 work=$(mktemp -d)
 for suite in stage67history stage67 stage67proof; do
-    python3 -m "experiments.$suite" --compiler target/release/xdl --out "$work/$suite" --compare
+    python3 -m "experiments.$suite" --compiler target/release/xumi --out "$work/$suite" --compare
 done
-python3 -m experiments.stage67area --compiler target/release/xdl \
-    --liberty "$XDL_LIBERTY" --out "$work/area" --compare
+python3 -m experiments.stage67area --compiler target/release/xumi \
+    --liberty "$XUMI_LIBERTY" --out "$work/area" --compare
 ```
 
 每个正确模式目录中有按事件号排列的 `events.jsonl` 以及按接受顺序排列的 `tickets.jsonl`。联合复测见[第 68 阶段](stage-68.md#从仓库根复测)。

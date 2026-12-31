@@ -11,7 +11,7 @@
 | 逐位掩码 | X10/Y3 | 123 | 127 | 235 | 68 | 68 | 164.88 |
 | 整字 | X10/Y5 | 78 | 67 | 145 | 68 | 52 | 164.26 |
 
-- 候选仅启用 `experimental-rtlil-forwarding`。使用 [36c 的生成器](../experiments/stage36c/__init__.py)生成两份普通 XDL。逐项检查镜像、`netmap` 和 `--verify-rtlil`。独立 Yosys 进程读入原始 RTLIL 执行 `synth_ice40`，另一个进程导出供 Icarus 重放的原始 Verilog。两份字级输入和对应的映射结果均与 [39a 器件矩阵](../experiments/stage39a/results.json)中的文件摘要相同。
+- 候选仅启用 `experimental-rtlil-forwarding`。使用 [36c 的生成器](../experiments/stage36c/__init__.py)生成两份普通 Xumi。逐项检查镜像、`netmap` 和 `--verify-rtlil`。独立 Yosys 进程读入原始 RTLIL 执行 `synth_ice40`，另一个进程导出供 Icarus 重放的原始 Verilog。两份字级输入和对应的映射结果均与 [39a 器件矩阵](../experiments/stage39a/results.json)中的文件摘要相同。
 - [物理核对](../experiments/stage39chip/__init__.py)沿用 [36a 的位序与解码](../experiments/stage36a/audit.py)。核对仅一个 RAM 块、全部 4,096 位初值、读写时钟、逻辑位置及打包解包往返。IceStorm 导出的逻辑连接使用原始 `SB_RAM40_4K` 模型。每次从实际二进制配置重建。
 - 整字写保留 `mask` 顶层输入。nextpnr 放置 68 个 SB_IO，16 个掩码输入在映射与布线后均无逻辑使用者。IceStorm 解码时仅还原其余 52 个脚。两个配置均使用[独立封装插座](../experiments/stage36a/bench.sv)驱动，整字配置只从解码端口连接中去掉这 16 项。输入文件仍逐拍读取同样的掩码，原始与映射、布线模型的输入也仍含这些位。缺其他引脚、方向不符或掩码意外接入均使验收失败。
 - 与 [36d 的掩码双 RTL](stage-36d.md) 在相同设置下相比，掩码字级方案多用 28 个 LC，估计频率从 226.55 降至 164.88 MHz。该对照包含两种不同的寄存结构和映射输入，不能把差异单独归因于输出格式。整字方案的语义不同，不能用其较低占用代替有掩码的需求。
@@ -34,10 +34,10 @@ set -eu
 python3 -m unittest discover -s experiments/stage39chip -t .
 mkdir -p target
 work=$(mktemp -d target/chip39.XXXXXXXX)
-python3 -m experiments.stage39chip --replay "${XDL_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v" \
+python3 -m experiments.stage39chip --replay "${XUMI_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v" \
     --out "$work/replay"
-cargo build --locked --release --bin xdl --features experimental-rtlil-forwarding --target-dir target/word
-python3 -m experiments.stage39chip --compiler target/word/release/xdl --out "$work/build" --compare
+cargo build --locked --release --bin xumi --features experimental-rtlil-forwarding --target-dir target/word
+python3 -m experiments.stage39chip --compiler target/word/release/xumi --out "$work/build" --compare
 ```
 
 [判据](../experiments/stage39chip/README.md)预登记于 `de6773e`，[重建与故障注入](../experiments/stage39chip/__main__.py)见 `69463e3`，[离线核对](../experiments/stage39chip/test_chip.py)见 `2267f1b`。使用 SHA-256 前缀 `001777a7` 的候选，两次独立构建的压缩位流与完整报告逐字节一致。更换编译器后，`--compare` 单列程序摘要变化，其他归档内容仍须相等。

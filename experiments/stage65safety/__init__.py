@@ -1,8 +1,8 @@
-"""Extract one simultaneous D evaluation from the flattened XDL Verilog."""
+"""Extract one simultaneous D evaluation from the flattened Xumi Verilog."""
 from graphlib import TopologicalSorter
 from operator import and_, or_, xor
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 
 TOP = "RestartMeter"
 DATA = ("offer", "take", "tx_restart", "rx_restart")
@@ -12,12 +12,12 @@ LEVEL = ("ready", "pending", "tx_busy", "rx_busy")
 PORTS = dict.fromkeys(DATA + CLOCKS + RESETS + LEVEL, 1) | dict(queued=2, sent=3, received=3)
 # One entry per register bit. Within each domain use the actual checked clock pin.
 NAMES = ["queue.count"] * 2 + ["link." + name for name in
-    ("req", "xdl$arrived$meta", "arrived", "ack", "xdl$confirmed$meta", "confirmed")]
+    ("req", "xumi$arrived$meta", "arrived", "ack", "xumi$confirmed$meta", "confirmed")]
 OWNERS = "TTTRRRTT"
 for side in ("tx", "rx"):
     NAMES += ["fence." + name for name in (
-        side+"_request", side+"_retry", side+"_response", "xdl$"+side+"_peer$meta",
-        side+"_peer", "xdl$"+side+"_confirmed$meta", side+"_confirmed")]
+        side+"_request", side+"_retry", side+"_response", "xumi$"+side+"_peer$meta",
+        side+"_peer", "xumi$"+side+"_confirmed$meta", side+"_confirmed")]
     OWNERS += side[0].upper()*7
 WIDTH = len(NAMES)
 NAMES += ["accepted"] * 3 + ["delivered"] * 3

@@ -8,7 +8,7 @@ from .verify_ir import verify
 from .verify_rtl import ROOT
 
 
-SOURCE = (ROOT / "examples/storage/ram.xdl").read_text()
+SOURCE = (ROOT / "examples/storage/ram.xum").read_text()
 
 
 class MemoryTests(unittest.TestCase):
@@ -20,7 +20,7 @@ class MemoryTests(unittest.TestCase):
             for depth, bits in [(1, 1), (5, 3), (8, 3), (9, 4)]:
                 with self.subTest(mode=mode, depth=depth):
                     d = compile_source(text, {"D": depth})
-                    ir = module_ir(d, "ram.xdl")
+                    ir = module_ir(d, "ram.xum")
                     ram = ir["memories"]["cells"]
                     self.assertEqual((ram["depth"], ram["address_width"]), (depth, bits))
                     self.assertEqual(ir["signals"]["result"]["domain"], ram["domain"])

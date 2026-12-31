@@ -8,25 +8,25 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-COMPILER = os.environ.get("XDL_COMPILER", "target/release/xdl")
+COMPILER = os.environ.get("XUMI_COMPILER", "target/release/xumi")
 BLINK = Path("examples/blink")
-TOP = BLINK / "compare/Blink.xdl"
+TOP = BLINK / "compare/Blink.xum"
 SV = BLINK / "compare/Blink.sv"
 
 
 @unittest.skipUnless(all(map(shutil.which, [COMPILER, "iverilog", "vvp", "yosys"])),
-                     "requires XDL, Yosys, Icarus and vvp")
+                     "requires Xumi, Yosys, Icarus and vvp")
 class RtlIp(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory(prefix="IP 外部 ")
         self.addCleanup(tmp.cleanup)
         self.work = Path(tmp.name)
         self.rtl = self.work / "existing design.sv"
-        self.model = self.work / "model.xdl"
+        self.model = self.work / "model.xum"
         self.out = self.work / "bound.v"
 
     def invoke(self, code, *args, module="ip"):
-        proc = subprocess.run([sys.executable, "-m", "xdl_tools", "rtl_ip", "--compiler", COMPILER,
+        proc = subprocess.run([sys.executable, "-m", "xumi_tools", "rtl_ip", "--compiler", COMPILER,
                                "--module", module, "--rtl", self.rtl, *args],
                               check=False, capture_output=True, text=True, timeout=30)
         self.assertEqual(proc.returncode, code, proc.stderr + proc.stdout)
@@ -40,7 +40,7 @@ class RtlIp(unittest.TestCase):
         args = (TOP, "-P", "CLK_HZ=12", "--sim", BLINK / "cycle.jsonl", "--out", self.out)
         report = self.invoke(0, *args, module="Blink")
         self.assertEqual((report["status"], report["samples"], report["top"]),
-                         ("sampled", 7, "xdl_bound_Blink"))
+                         ("sampled", 7, "xumi_bound_Blink"))
         lines = self.out.read_text().splitlines()
         self.assertIn("Blink #(.BLINK_HZ(2), .CLK_HZ(12)) physical", lines[report["binding_line"]-1])
         self.assertFalse(any("always" in line for line in lines))
@@ -64,7 +64,7 @@ class RtlIp(unittest.TestCase):
         self.model.write_text("module leaf(in a:Word,out y:Word){struct Word{x:uint[8]} drive y=a}")
         self.assertIn("E_PORT", self.invoke(2, self.model)["error"])
         self.model.write_text("module leaf(in a:uint[8],out y:uint[8]){drive y=a}")
-        parent = self.work / "double.xdl"
+        parent = self.work / "double.xum"
         parent.write_text("module double(in d:uint[8],out q:uint[8]){inst m=leaf(a=d) "
                           "inst n=leaf(a=m.y) drive q=n.y}")
         for site in ("double", "double.m", "double.missing"):

@@ -22,7 +22,7 @@ module bench;
   wire [271:0] wd, rd;
   assign {re,ra,we,wa,wd} = tx;
 
-`ifdef XDL
+`ifdef Xumi
   N5Partial ram(.clk(clk),.rst(row==0),.re(re),.we(we),.ra(ra),.wa(wa),.di(wd),.dout(rd));
 `elsif FPGA
   nv_ram_rws_16x272 ram(.clk(clk),.re(re),.we(we),.ra(ra),.wa(wa),.di(wd),.dout(rd),.pwrbus_ram_pd(32'b0));

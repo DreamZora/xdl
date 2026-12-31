@@ -6,22 +6,22 @@ use std::sync::mpsc;
 use std::thread;
 use std::time::Duration;
 
-const PAIR: &str = "examples/hierarchy/Pair.xdl";
-const LANE: &str = "examples/hierarchy/Lane.xdl";
-const COUNTER: &str = "examples/counter/next.xdl";
-const BOARD: &str = "examples/timing/Pair.xdlt";
-const WIDE: &str = "examples/timing/wide.xdlt";
-const BLINK: &str = "examples/blink/next.xdl";
+const PAIR: &str = "examples/hierarchy/Pair.xum";
+const LANE: &str = "examples/hierarchy/Lane.xum";
+const COUNTER: &str = "examples/counter/next.xum";
+const BOARD: &str = "examples/timing/Pair.xumt";
+const WIDE: &str = "examples/timing/wide.xumt";
+const BLINK: &str = "examples/blink/next.xum";
 const SHORT: &str = "examples/blink/short.jsonl";
 
-fn xdl() -> Command {
-    let mut command = Command::new(env!("CARGO_BIN_EXE_xdl"));
+fn xumi() -> Command {
+    let mut command = Command::new(env!("CARGO_BIN_EXE_xumi"));
     command.env_clear();
     command
 }
 
 fn exchange(requests: &[&str], exit: i32) -> Vec<Value> {
-    let mut child = xdl()
+    let mut child = xumi()
         .arg("--session-v1")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -63,7 +63,7 @@ fn exchange(requests: &[&str], exit: i32) -> Vec<Value> {
 }
 
 fn standalone(args: &[&str]) -> String {
-    let out = xdl().args(args).output().unwrap();
+    let out = xumi().args(args).output().unwrap();
     assert!(out.status.success() && out.stderr.is_empty(), "{out:?}");
     String::from_utf8(out.stdout).unwrap()
 }
@@ -87,7 +87,7 @@ fn session_has_no_implicit_files_or_cli_overrides() {
         &["--session-v1", "--session"],
         &["--session-v1", "--lib", LANE],
     ] {
-        let out = xdl().args(args).output().unwrap();
+        let out = xumi().args(args).output().unwrap();
         assert_eq!(out.status.code(), Some(1), "{args:?} {out:?}");
         assert!(out.stdout.is_empty() && !out.stderr.is_empty());
     }
@@ -98,7 +98,7 @@ fn rejects_invalid_json_and_duplicate_fields_then_accepts_exact_wide_integers() 
     let lines = [
         "{",
         "null",
-        r#"[1,"examples/blink/next.xdl"]"#,
+        r#"[1,"examples/blink/next.xum"]"#,
         r#"{"top":"missing"}"#,
         r#"{"version":1}"#,
         r#"{"version":2,"top":"missing"}"#,
@@ -129,10 +129,10 @@ fn rejects_invalid_json_and_duplicate_fields_then_accepts_exact_wide_integers() 
         r#"{"version":1,"top":"missing","params":{"W":"8"}}"#,
         r#"{"version":1,"top":"missing","params":{"W":null}}"#,
         r#"{"version":1,"top":"missing","params":null}"#,
-        r#"{"version":1,"top":"examples/blink/next.xdl","capture":true,"params":{"$serde_json::private::Number":1}}"#,
-        r#"{"version":1,"top":"examples/blink/next.xdl","params":{"1W":1}}"#,
-        r#"{"version":1,"top":"examples/blink/next.xdl","params":{"CLK_HZ":1237940039285380274899124224},"emit":["ir"]}"#,
-        r#"{"version":1,"top":"examples/blink/next.xdl"}"#,
+        r#"{"version":1,"top":"examples/blink/next.xum","capture":true,"params":{"$serde_json::private::Number":1}}"#,
+        r#"{"version":1,"top":"examples/blink/next.xum","params":{"1W":1}}"#,
+        r#"{"version":1,"top":"examples/blink/next.xum","params":{"CLK_HZ":1237940039285380274899124224},"emit":["ir"]}"#,
+        r#"{"version":1,"top":"examples/blink/next.xum"}"#,
     ];
     let replies = exchange(&lines, 1);
     for (request, reply) in lines.iter().zip(&replies[..lines.len() - 2]) {
@@ -163,14 +163,14 @@ fn timing_aliases_are_rejected_and_missing_constraints_keep_their_own_code() {
     let replies = exchange(
         &[
             &request(json!([BOARD, format!("./{BOARD}")])),
-            &request(json!(["missing.xdlt"])),
+            &request(json!(["missing.xumt"])),
             &request(json!([BOARD])),
         ],
         1,
     );
     assert_eq!(replies[0]["diagnostic"]["code"], "E_REQUEST");
     assert_eq!(replies[1]["diagnostic"]["code"], "E_TIMING_FILE");
-    assert_eq!(replies[1]["diagnostic"]["primary"]["file"], "missing.xdlt");
+    assert_eq!(replies[1]["diagnostic"]["primary"]["file"], "missing.xumt");
     assert!(replies.iter().all(|r| r.get("bundle").is_none()));
     assert_eq!(replies[2]["ok"], true);
 }
@@ -277,7 +277,7 @@ fn step_replay_starts_at_reset_and_reports_only_the_good_prefix_on_mismatch() {
 
 #[test]
 fn repeated_explicit_events_preserve_initial_unknowns_and_restart_clock_history() {
-    let top = "examples/clocks/level.xdl";
+    let top = "examples/clocks/level.xum";
     let events = "examples/clocks/level.jsonl";
     let request = json!({"version":1,"top":top,"events":events}).to_string();
     let replies = exchange(&[&request, &request], 0);
@@ -296,8 +296,8 @@ fn repeated_explicit_events_preserve_initial_unknowns_and_restart_clock_history(
 fn edit_history_replays_an_exact_undo_without_restoring_registers_or_artifacts() {
     let root = "experiments/stage147edit";
     let base = json!({
-        "version":1, "top":format!("{root}/sample.xdl"),
-        "libs":[format!("{root}/register.xdl"),format!("{root}/lookup.xdl")],
+        "version":1, "top":format!("{root}/sample.xum"),
+        "libs":[format!("{root}/register.xum"),format!("{root}/lookup.xum")],
         "images":{"CODE":format!("{root}/code.hex")},
         "sim":format!("{root}/rows.jsonl"), "edit_history":true, "emit":["ir","sv"]
     });
@@ -353,7 +353,7 @@ fn history_only_accepts_simulations_and_keeps_clocking_modes_separate() {
     let initial = json!({"version":1,"top":PAIR,"edit_history":true});
     let sim = json!({"version":1,"top":BLINK,"params":{"CLK_HZ":18,"BLINK_HZ":3},
                    "sim":SHORT,"edit_history":true});
-    let other = json!({"version":1,"top":"examples/clocks/level.xdl",
+    let other = json!({"version":1,"top":"examples/clocks/level.xum",
                      "events":"examples/clocks/level.jsonl","edit_history":true});
     let result = exchange(
         &[
@@ -376,14 +376,14 @@ fn history_only_accepts_simulations_and_keeps_clocking_modes_separate() {
 #[test]
 fn bool_parameters_participate_in_validation_and_undo() {
     let request = |flag: Value| {
-        json!({"version":1,"top":"experiments/stage158params/count.xdl",
+        json!({"version":1,"top":"experiments/stage158params/count.xum",
             "params":{"INVERT":flag,"N":0},"sim":"experiments/stage158params/d.jsonl",
             "emit":["signature","netmap"],"edit_history":true})
         .to_string()
     };
     let mut lines = vec![
         r#"{"version":1,"top":"missing","params":{"W":true}}"#.to_owned(),
-        r#"{"version":1,"top":"examples/adder/next.xdl","params":{"W":true}}"#.to_owned(),
+        r#"{"version":1,"top":"examples/adder/next.xum","params":{"W":true}}"#.to_owned(),
     ];
     lines.extend([json!(false), json!(true), json!(1), json!(false)].map(request));
     let replies = exchange(&lines.iter().map(String::as_str).collect::<Vec<_>>(), 1);

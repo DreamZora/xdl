@@ -3,7 +3,7 @@ from collections import Counter
 from itertools import product
 from random import Random
 
-SOURCES = tuple(f"examples/sortnet/{name}.xdl" for name in ("Sort8", "Record", "Exchange"))
+SOURCES = tuple(f"examples/sortnet/{name}.xum" for name in ("Sort8", "Record", "Exchange"))
 RECORD, EXCHANGE = "Record$KEY$4$TAG$4", "Exchange$KEY$4$TAG$4"
 CHILDREN = {f"lane$gen${i}": RECORD for i in range(8)}
 CHILDREN.update({f"cmp$gen${level}${pair}": EXCHANGE for level in range(6) for pair in range(4)})
@@ -12,9 +12,9 @@ INPUTS = dict(rst=1, valid_in=1, size_in=4, keys_in=32, tags_in=32)
 OUTPUTS = dict(valid_out=1, size_out=4, keys_out=32, tags_out=32)
 SEED = 82731
 FAULTS = {
-    "reverse_ties": ("Record.xdl", "rank = rank,", "rank = rank ^ 7,",
+    "reverse_ties": ("Record.xum", "rank = rank,", "rank = rank ^ 7,",
                      (4, "after", "tags_out", 0x01234567, 0x76543210)),
-    "pad_leak": ("Sort8.xdl", "pad = size_in <= i", "pad = size_in < i",
+    "pad_leak": ("Sort8.xum", "pad = size_in <= i", "pad = size_in < i",
                  (5, "after", "keys_out", 0x000ffc31, 0x000fc310)),
 }
 

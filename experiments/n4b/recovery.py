@@ -188,7 +188,7 @@ def main():
     compiler = args.compiler.resolve(strict=True)
     if args.json and args.json.resolve() == compiler:
         cli.error("choose a separate results path")
-    with TemporaryDirectory(prefix="xdl-recover-") as tmp:
+    with TemporaryDirectory(prefix="xumi-recover-") as tmp:
         report = run(Path(tmp), compiler)
     text = json.dumps(report, indent=2, sort_keys=True)+"\n"
     if args.json:

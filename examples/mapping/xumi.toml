@@ -1,0 +1,14 @@
+version = 1
+top = "TraceTop"
+source = "TraceTop.xum"
+libs = ["TraceLane.xum"]
+timing = ["board.xumt", "right.xumt"]
+tests = { copies = "shared.jsonl" }
+
+[[config]]
+name = "shared"
+
+[[config]]
+name = "split"
+params = { RIGHT_STEP = 3 }
+tests = { copies = "split.jsonl" }

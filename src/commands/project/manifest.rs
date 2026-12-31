@@ -2,7 +2,7 @@
 //! All subsequent compilation uses these bytes, never a second disk lookup.
 use super::*;
 use serde::Deserialize;
-use xdl::project::valid_library_key;
+use xumi::project::valid_library_key;
 
 #[derive(Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -26,7 +26,7 @@ struct Config {
     source: Option<String>,
     libs: Option<Vec<String>>,
     tests: Option<BTreeMap<String, String>>,
-    params: xdl::Parameters,
+    params: xumi::Parameters,
 }
 
 #[derive(Clone, Deserialize, Default)]
@@ -42,7 +42,7 @@ struct Manifest {
     timing: Vec<String>,
     tests: BTreeMap<String, String>,
     images: BTreeMap<String, String>,
-    params: xdl::Parameters,
+    params: xumi::Parameters,
     libraries: BTreeMap<String, String>,
     library_roots: Vec<String>,
     extensions: Option<toml::Value>,
@@ -115,7 +115,7 @@ pub(super) struct Unit {
     pub libs: Vec<PathBuf>,
     pub timing: Vec<PathBuf>,
     pub tests: Paths,
-    pub params: xdl::Parameters,
+    pub params: xumi::Parameters,
     pub dependencies: BTreeSet<String>,
     pub images: Paths,
     pub libraries: Paths,
@@ -336,9 +336,9 @@ impl Loader {
             files.sort();
             Ok(files)
         };
-        let source = select(base, &doc.source, "xdl")?;
-        let mut libs = paths(doc.libs, "xdl")?;
-        let timing = paths(doc.timing, "xdlt")?;
+        let source = select(base, &doc.source, "xum")?;
+        let mut libs = paths(doc.libs, "xum")?;
+        let timing = paths(doc.timing, "xumt")?;
         let tests = doc
             .tests
             .into_iter()
@@ -405,7 +405,7 @@ impl Loader {
                 ));
             }
             if libraries
-                .insert(key.clone(), select(base, &raw, "xdl")?)
+                .insert(key.clone(), select(base, &raw, "xum")?)
                 .is_some()
             {
                 return Err(Error::at(
@@ -641,7 +641,7 @@ impl Closure<'_> {
             .unwrap()
             .remove(&self.root.name)
             .unwrap();
-        let mut lock = json!({"format":"xdl-lock-v1","dependencies":self.root.dependencies,"packages":packages,"target":self.root.target});
+        let mut lock = json!({"format":"xumi-lock-v1","dependencies":self.root.dependencies,"packages":packages,"target":self.root.target});
         for key in ["images", "libraries", "library_roots", "extensions"] {
             if let Some(value) = root.get(key) {
                 lock[key] = value.clone();

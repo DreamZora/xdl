@@ -1,7 +1,7 @@
 //! Repeated specializations still have distinct roots, targets and failure sites.
 use std::collections::BTreeMap;
 use std::sync::Arc;
-use xdl::project::{Build, Project};
+use xumi::project::{Build, Project};
 
 type Sources = BTreeMap<String, String>;
 
@@ -25,7 +25,7 @@ const ALL: (&str, &str) = (
 const ONE: (&str, &str) = ("b", "timing for Top.one { clock clk=10ns }");
 const ALSO: (&str, &str) = ("c", "timing for Leaf { clock clk=hz(HZ) }");
 
-fn check(p: &mut Project, src: &Sources, files: &[(&str, &str)]) -> xdl::Result<Build> {
+fn check(p: &mut Project, src: &Sources, files: &[(&str, &str)]) -> xumi::Result<Build> {
     p.build_with_timing(src, "top", &Default::default(), files)
 }
 

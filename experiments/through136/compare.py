@@ -29,7 +29,7 @@ def check(compiler, tools, chipdb):
             require(result.returncode == code and not result.stderr, (args, result))
             return json.loads(result.stdout)
 
-        old, new = "through136/encoder/before.xdl", "through136/encoder/after.xdl"
+        old, new = "through136/encoder/before.xum", "through136/encoder/after.xum"
         budget = "through136/encoder/budget.toml"
         rules = (project / budget).read_text()
         design = (project / new).read_text()
@@ -38,7 +38,7 @@ def check(compiler, tools, chipdb):
                            for row in (project / vectors).read_text().splitlines())
         (project / "check.jsonl").write_text(stimulus)
         monitor = (new, "--verify", "--sim", "check.jsonl")
-        command = ("diff", old, new, "--sim", vectors, "--timing", "through136/encoder/ports.xdlt",
+        command = ("diff", old, new, "--sim", vectors, "--timing", "through136/encoder/ports.xumt",
                    "--synth", "sv", "--yosys", "/eda/bin/yosys", "--budget", budget,
                    "--equiv", "--equiv-yosys", "/eda/bin/yosys", "--json")
         physical = ("--target", "through136/encoder/device.toml", "--toolchain", "tools.toml",

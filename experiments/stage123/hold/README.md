@@ -7,7 +7,7 @@
 需 Python 3.11+、C11、C++17、Rust 2021、Yosys、Icarus 和 vvp。从仓库根运行。验收使用 `90e451d3` 构建的 release 编译器、Yosys 0.52 和 Icarus 12.0。开销是 `synth -flatten -noabc` 后的通用组合单元数，不是器件 LUT 数。
 
 ```sh
-compiler=target/release/xdl
+compiler=target/release/xumi
 python3 -m experiments.stage123.hold "$compiler" > target/meter.json
 diff -u experiments/stage123/hold/results.json target/meter.json
 python3 -m experiments.stage123.hold.diagnose "$compiler" > target/meter-cost.json

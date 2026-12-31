@@ -49,7 +49,7 @@ def replay(compiler, engine):
         for name, outputs in (("good", legal), ("equivalent", legal), ("bad", faulty)):
             data = "".join(json.dumps(dict(inputs=p, expect=q)) + "\n"
                            for p, q in zip(inputs, outputs, strict=True))
-            proc = subprocess.run([compiler, HERE / (name + ".xdl"), "--engine", engine,
+            proc = subprocess.run([compiler, HERE / (name + ".xum"), "--engine", engine,
                                    "--events", "-"], input=data, capture_output=True,
                                   text=True, check=True, timeout=20)
             *rows, summary = map(json.loads, proc.stdout.splitlines())

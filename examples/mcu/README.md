@@ -1,11 +1,11 @@
 # AXI4-Lite 转 APB 与七个外设
 
-从仓库根运行。每个配置都是独立顶层；[清单](xdl.toml)列出桥的 `AxiInbox`、UART 的 `UartTx` 和 `Fifo2` 源文件。
+从仓库根运行。每个配置都是独立顶层；[清单](xumi.toml)列出桥的 `AxiInbox`、UART 的 `UartTx` 和 `Fifo2` 源文件。
 
 ```sh
-x=target/release/xdl
-"$x" project examples/mcu/xdl.toml --matrix
-"$x" project examples/mcu/xdl.toml --config bridge --emit sv > target/bridge.sv
+x=target/release/xumi
+"$x" project examples/mcu/xumi.toml --matrix
+"$x" project examples/mcu/xumi.toml --config bridge --emit sv > target/bridge.sv
 ```
 
 APB 地址为设备内字节偏移。第 1 拍同步复位；其余各拍的 `before` 检查上升沿前的交付，`expect` 检查更新后的输出。八组共 205 拍。

@@ -3,7 +3,7 @@ from pathlib import Path
 
 from .bind import bind
 
-SOURCE = (Path(__file__).parent / "templates/buffer.xdl.in").read_text()
+SOURCE = (Path(__file__).parent / "templates/buffer.xum.in").read_text()
 
 
 class BinderTests(unittest.TestCase):

@@ -1,6 +1,6 @@
 # 业务计数重启时，已经排队的命令由谁执行？
 
-[双时钟命令队列](dispatch_queue.xdl)允许任一端独立重启本地业务计数。**已接受的命令归队列，已执行的命令归接收端。** 两端不需要等待对方完成计数清零。使用[试用异步队列](../../stage97/components/lib/trial/async_queue.xdl)传送 8 位命令，深度 4。跨域队列没有独立断电、单侧清指针或回滚已执行动作的能力。
+[双时钟命令队列](dispatch_queue.xum)允许任一端独立重启本地业务计数。**已接受的命令归队列，已执行的命令归接收端。** 两端不需要等待对方完成计数清零。使用[试用异步队列](../../stage97/components/lib/trial/async_queue.xum)传送 8 位命令，深度 4。跨域队列没有独立断电、单侧清指针或回滚已执行动作的能力。
 
 - 在发送上升沿前，`issue & ready` 为真才接受。上游保持未接受的命令。同步 `restart_tx` 禁止该沿写入并清零 `sent`，不妨碍另一端取出旧命令。
 - 在接收上升沿前，`commit` 为真才取队首并更新 `applied`。同步 `restart_rx` 只清零 `completed`，禁止该沿取出，保留队首和已生效值。两个 8 位计数器各自回绕，不能相减推断在途数量。
@@ -20,15 +20,15 @@
 
 ## 选用边界
 
-[现有跨域对照](../../../docs/stage-97-components-domain.md)中，稳定单比特可用两级电平同步；停钟期间的短脉冲可能丢失。无载荷事件若发送方能等待，可用 `event_bridge`；不可反压的连续脉冲要先确定最大积压并在源端记录。多位、有序、可反压的数据用 `async_fifo`，不用多条独立电平同步线。启动延时只能作使能，不能代替域复位同步。若重启还要求双方都暂停，须另按[双向确认合同](../../../docs/stage-65.md)协调。单端重启保留哪些状态是工程选择，继续使用普通 XDL 和显式试用根。
+[现有跨域对照](../../../docs/stage-97-components-domain.md)中，稳定单比特可用两级电平同步；停钟期间的短脉冲可能丢失。无载荷事件若发送方能等待，可用 `event_bridge`；不可反压的连续脉冲要先确定最大积压并在源端记录。多位、有序、可反压的数据用 `async_fifo`，不用多条独立电平同步线。启动延时只能作使能，不能代替域复位同步。若重启还要求双方都暂停，须另按[双向确认合同](../../../docs/stage-65.md)协调。单端重启保留哪些状态是工程选择，继续使用普通 Xumi 和显式试用根。
 
 ## 从仓库根复测
 
 基线 `b9e43c1a` 默认 release，Python 3.14.4、Icarus 12.0、Yosys 0.52。命令行的文件名参数可换成候选编译器。
 
 ```sh
-target/release/xdl experiments/stage108/cdc/dispatch_queue.xdl \
+target/release/xumi experiments/stage108/cdc/dispatch_queue.xum \
   --library-root experiments/stage97/components/lib --emit sv
-python3 -m experiments.stage108.cdc target/release/xdl > target/stage108-cdc.json
+python3 -m experiments.stage108.cdc target/release/xumi > target/stage108-cdc.json
 cmp experiments/stage108/cdc/results.json target/stage108-cdc.json
 ```

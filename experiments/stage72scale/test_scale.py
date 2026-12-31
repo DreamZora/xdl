@@ -50,10 +50,10 @@ class CapacityTest(unittest.TestCase):
         ir = dict(top="Circuit", definitions=dict(Circuit=dict(
             module="Circuit",
             signals={"in": dict(role="input", width=1),
-                     "xdl$q$meta": dict(role="register", width=1, next=0),
+                     "xumi$q$meta": dict(role="register", width=1, next=0),
                      "q": dict(role="register", width=1, next=1)},
-            nodes=[dict(op="ref", signal="in"), dict(op="ref", signal="xdl$q$meta")],
-            sync_level=dict(q=dict(stages=["xdl$q$meta", "q"], source="in")),
+            nodes=[dict(op="ref", signal="in"), dict(op="ref", signal="xumi$q$meta")],
+            sync_level=dict(q=dict(stages=["xumi$q$meta", "q"], source="in")),
         )))
         cost = inventory(ir)
         self.assertEqual((cost["charged"], cost["naive_export_charge"], cost["register_bits"]), (3, 6, 2))

@@ -97,7 +97,7 @@ class StorageTests(unittest.TestCase):
                 rows = case.rows()
                 export(Path(tmp), case, rows)
                 path = Path(tmp) / case.name
-                self.assertEqual((path / f"{case.top}.xdl").read_text(), case.source())
+                self.assertEqual((path / f"{case.top}.xum").read_text(), case.source())
                 meta = json.loads((path / "case.json").read_text())
                 self.assertEqual(meta["params"], case.params)
                 self.assertEqual(meta["samples"], len(rows))

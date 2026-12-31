@@ -48,7 +48,7 @@ impl Builder {
             return Ok(bind);
         }
         let ty = node.ty;
-        let text = format!("xdl${label}${}", self.design.signals.len());
+        let text = format!("xumi${label}${}", self.design.signals.len());
         self.signal(
             &Name {
                 text: text.clone(),
@@ -585,7 +585,7 @@ impl Builder {
                 let mut error = invalid_call(at, name, args);
                 error
                     .message
-                    .push_str("; for a bit selector use sel ? a : b; see xdl explain mux");
+                    .push_str("; for a bit selector use sel ? a : b; see xumi explain mux");
                 return Err(error);
             }
             _ => return Err(invalid_call(at, name, args)),

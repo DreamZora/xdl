@@ -353,7 +353,7 @@ mod tests {
 
     fn compile_image(source: &str, data: &str) -> Result<Design> {
         let m = syntax::parse(source)?;
-        let mut b = Builder::start("m.xdl", &m, &BTreeMap::new())?;
+        let mut b = Builder::start("m.xum", &m, &BTreeMap::new())?;
         b.images = Arc::new(BTreeMap::from([("seed".into(), data.into())]));
         b.prepare(&m)?;
         Ok(b.finish(&m, "M", &BTreeMap::new(), false)?.design)
@@ -381,7 +381,7 @@ mod tests {
             assert_eq!(e.at.line, line);
             assert_eq!(
                 e.context.unwrap().secondary,
-                Some(("m.xdl".into(), m.init_at.unwrap()))
+                Some(("m.xum".into(), m.init_at.unwrap()))
             );
         }
     }

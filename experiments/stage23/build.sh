@@ -14,11 +14,11 @@ for name in base new; do
         cd "$p/$name"
         export CARGO_TARGET_DIR="$PWD/target"
         cargo test --locked --release --test hierarchy_perf
-        cp target/release/xdl "$p/$name-cli"
+        cp target/release/xumi "$p/$name-cli"
         cp target/release/deps/hierarchy_perf-???????????????? "$p/$name-probe"
         if [ "$name" = new ]; then
-            cargo build --locked --release --features llvm-orc --bin xdl
-            cp target/release/xdl "$p/orc"
+            cargo build --locked --release --features llvm-orc --bin xumi
+            cp target/release/xumi "$p/orc"
         fi
     )
 done

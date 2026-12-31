@@ -26,7 +26,7 @@ impl Drop for Work {
 }
 
 fn assist(code: i32, args: &[&str]) -> Value {
-    let out = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let out = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .arg("assist")
         .args(args)
         .output()
@@ -56,7 +56,7 @@ fn fused_array_views_keep_their_own_driver_lines() {
     let result = assist(
         0,
         &[
-            "experiments/stage144/Trial.xdl",
+            "experiments/stage144/Trial.xum",
             "-P",
             "N=4",
             "--review",
@@ -79,7 +79,7 @@ fn compact_context_can_be_expanded_or_replaced_without_changing_checks() {
     let w = Work::new("compact");
     let plan = "experiments/stage156/review.json";
     let args = [
-        "experiments/stage124/ports/xdl.toml",
+        "experiments/stage124/ports/xumi.toml",
         "--review",
         plan,
         "--compact",
@@ -115,7 +115,7 @@ fn compact_context_can_be_expanded_or_replaced_without_changing_checks() {
         .flat_map(|lines| lines.as_array().unwrap())
         .any(|row| row[0] == 4 && row[1].as_str().unwrap().contains("next sample = din")));
 
-    let patch = "experiments/stage124/ports/sample_stage.xdl=experiments/stage156/add.xdl";
+    let patch = "experiments/stage124/ports/sample_stage.xum=experiments/stage156/add.xum";
     let fixed = assist(
         0,
         &[resume.as_slice(), &["--replace", patch, "--limit", "1"]].concat(),
@@ -125,7 +125,7 @@ fn compact_context_can_be_expanded_or_replaced_without_changing_checks() {
     assert_eq!(preview["selection"]["deferred"], json!(["activity"]));
     assert_eq!(preview["wiring"]["checked"], 2);
     let changes = &preview["diff"]["changes"];
-    assert_eq!(preview["diff"]["format"], "xdl-diff-compact-v1");
+    assert_eq!(preview["diff"]["format"], "xumi-diff-compact-v1");
     assert_eq!(
         changes[0]["paths"],
         json!(["readout.a.sample", "readout.b.sample"])
@@ -134,7 +134,7 @@ fn compact_context_can_be_expanded_or_replaced_without_changing_checks() {
         0,
         &[&args[..3], &["--baseline", &base, "--replace", patch]].concat(),
     );
-    assert_eq!(plain["review"]["diff"]["format"], "xdl-diff-v1");
+    assert_eq!(plain["review"]["diff"]["format"], "xumi-diff-v1");
     assert_eq!(
         plain["review"]["diff"]["changes"].as_array().unwrap().len(),
         2
@@ -148,8 +148,8 @@ fn compact_context_can_be_expanded_or_replaced_without_changing_checks() {
 fn first_is_bound_to_the_actual_draft_and_plan_order_not_sorted_test_names() {
     let w = Work::new("draft");
     let src = "module gate(in sel:bit,in data:bit,out q:bit){ drive q = sel ? data : 0 }";
-    let top = w.write("gate.xdl", src);
-    let wrong = w.write("bad.xdl", &src.replace("sel ? data : 0", "sel ? 0 : data"));
+    let top = w.write("gate.xum", src);
+    let wrong = w.write("bad.xum", &src.replace("sel ? data : 0", "sel ? 0 : data"));
     let plan = w.write(
         "plan.json",
         r#"{"tests":[{"name":"z","sim":"both"},{"name":"a","sim":"low"}]}"#,
@@ -188,7 +188,7 @@ fn event_history_distinguishes_unknown_and_does_not_advance_on_idle_clocks() {
     );
     let event = r#"{"inputs":{"clk":0,"rst_n":1,"enable":1,"d":1},"expect":{"q":0}}"#;
     w.write("events", event);
-    let args = ["examples/clocks/rising.xdl", "--review", &plan, "--compact"];
+    let args = ["examples/clocks/rising.xum", "--review", &plan, "--compact"];
     let unknown = assist(0, &args);
     let first = &unknown["review"]["context"]["first"];
     assert_eq!(first["kind"], "event");
@@ -214,10 +214,10 @@ fn event_history_distinguishes_unknown_and_does_not_advance_on_idle_clocks() {
 fn resident_review_consumes_the_same_snapshot_and_reports_invalid_history() {
     use std::io::Write;
     use std::process::Stdio;
-    let project = "experiments/stage124/ports/xdl.toml";
+    let project = "experiments/stage124/ports/xumi.toml";
     let plan = "experiments/stage156/review.json";
     let cli = assist(0, &[project, "--review", plan, "--compact"]);
-    let mut child = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .arg("--session-v1")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())

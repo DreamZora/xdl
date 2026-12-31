@@ -12,8 +12,8 @@ class Library(TestCase):
         expected = old.replace('from "', 'from "../std/')
         for module in ("XCount8.xdl", "XPopCount.xdl"):
             expected = expected.replace("../std/" + module, module)
-            source = Path("experiments/stage52public/library") / module
+            source = Path("experiments/stage52public/library") / Path(module).with_suffix(".xum")
             self.assertEqual((trial / module).read_bytes(), source.read_bytes())
         self.assertEqual((trial / "coding.xdl").read_text(), expected)
         self.assertEqual((V1 / "examples/native/CountTop.xdl").read_bytes(),
-                         Path("experiments/stage52public/library/CountTop.xdl").read_bytes())
+                         Path("experiments/stage52public/library/CountTop.xum").read_bytes())

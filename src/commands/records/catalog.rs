@@ -268,7 +268,7 @@ impl<'a> Catalog<'a> {
                 "origin":format!("{}#/interfaces/{name}",self.document.path)}),
             );
         }
-        json!({"format":"xdl-records-v1","source":self.document.path,"sha256":self.document.digest(),
+        json!({"format":"xumi-records-v1","source":self.document.path,"sha256":self.document.digest(),
                "records":self.records,"interfaces":interfaces})
     }
 

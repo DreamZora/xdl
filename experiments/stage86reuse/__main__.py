@@ -4,7 +4,7 @@ import gzip
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage72 import encode
 from ..stage86edits import sha, wire
 from . import CHANGES, CPUS, PATCH

@@ -4,7 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 import re
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..evidence import read_json
 from ..ram_evidence import RAM_1_0_0
 from ..stage64ram import INPUTS, OUTPUTS, WARMUP, encode, vectors

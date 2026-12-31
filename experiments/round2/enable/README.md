@@ -12,13 +12,13 @@
 
 ## 试验结果
 
-**保留直写**。组件只接收使能、新数据和旧值，返回本拍组合选择，时钟、复位、清零及唯一的寄存器仍在原模块。[WordEnable.xdl](WordEnable.xdl) 共 5 行、141 字节。以下是 [check.py](check.py) 在临时副本中替换的受阻更新，两行分别放在第一条 `next` 前和 `limited` 原位置。
+**保留直写**。组件只接收使能、新数据和旧值，返回本拍组合选择，时钟、复位、清零及唯一的寄存器仍在原模块。[WordEnable.xum](WordEnable.xum) 共 5 行、141 字节。以下是 [check.py](check.py) 在临时副本中替换的受阻更新，两行分别放在第一条 `next` 前和 `limited` 原位置。
 
-```xdl
+```xumi
         next limited = move3 ? bounded : limited
 ```
 
-```xdl
+```xumi
         inst hold = WordEnable[W = 8](en = move3, data = bounded, old = limited)
         next limited = hold.value
 ```
@@ -68,6 +68,6 @@
 ```sh
 python3 -m unittest discover -s experiments/round2/enable -t .
 python3 -m experiments.round2.enable --quick
-python3 -m experiments.round2.enable --orc target/8b-orc/release/xdl --json /tmp/enable-results.json
+python3 -m experiments.round2.enable --orc target/8b-orc/release/xumi --json /tmp/enable-results.json
 python3 -m experiments.round2.enable --cost --json /tmp/enable-cost.json
 ```

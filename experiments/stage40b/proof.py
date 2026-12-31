@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import shutil
 
-from xdl_tools.project import digest, encoded
+from xumi_tools.project import digest, encoded
 from ..stage30c.measure import load, run
 from . import HERE, require
 

@@ -1,4 +1,4 @@
-//! The legacy declaration, line map and generated XDL are separate contracts.
+//! The legacy declaration, line map and generated Xumi are separate contracts.
 use serde_json::{json, Value};
 mod table_cli;
 use table_cli::Work;
@@ -28,7 +28,7 @@ fn both_modes_decode_all_queue_events_and_reject_stale_products() {
         let source = dir.ok(&args);
         let map = dir.ok(&[&args[..], &["--map"]].concat());
         let trace: Value = serde_json::from_str(&map).unwrap();
-        assert_eq!(trace["format"], "xdl.enum.v1");
+        assert_eq!(trace["format"], "xumi.enum.v1");
         assert_eq!(trace["compact"].as_bool(), compact.then_some(true));
         let last = source.lines().count();
         let mut origins = vec!["/invalid/as", "/arms/0/value"];
@@ -36,15 +36,15 @@ fn both_modes_decode_all_queue_events_and_reject_stale_products() {
             origins.extend(["/arms/0", "/members/Peek", "/members/Hold"]);
         }
         assert_eq!(trace["lines"][(last - 1).to_string()], json!(origins));
-        dir.write("queue.xdl", &source);
+        dir.write("queue.xum", &source);
         dir.write("map", &map);
-        dir.simulate("queue.xdl", 8);
+        dir.simulate("queue.xum", 8);
 
-        args.extend(["--check", "queue.xdl", "map"]);
+        args.extend(["--check", "queue.xum", "map"]);
         assert!(dir.ok(&args).is_empty());
-        dir.write("queue.xdl", &source.replace("== 2", "== 0"));
+        dir.write("queue.xum", &source.replace("== 2", "== 0"));
         dir.reject(&args, "E_STALE_SOURCE #");
-        dir.write("queue.xdl", &source);
+        dir.write("queue.xum", &source);
         dir.write("map", &map.replace("/members/Pop", "/members/Push"));
         dir.reject(&args, "E_STALE_MAP #");
         dir.write("map", &map);
@@ -118,10 +118,10 @@ fn compact_sparse_codes_use_the_full_unsigned_domain_without_enumerating_it() {
     });
     dir.write("spec", &spec.to_string());
     let source = dir.ok(&["enums", "spec", "--compact"]);
-    dir.write("wide.xdl", &source);
+    dir.write("wide.xum", &source);
     dir.write("vectors", concat!(
         "{\"inputs\":{\"code\":18446744073709551615},\"expect\":{\"value\":18446744073709551615,\"invalid\":0}}\n",
         "{\"inputs\":{\"code\":0},\"expect\":{\"value\":0,\"invalid\":1}}\n"
     ));
-    dir.simulate("wide.xdl", 2);
+    dir.simulate("wide.xum", 2);
 }

@@ -7,7 +7,9 @@ from time import perf_counter_ns
 
 from ..oracle import ports, require
 
-HERE = Path(__file__).resolve().parent
+from experiments.holdout import original
+
+HERE = original(Path(__file__).resolve().parents[1]) / "check"
 TOP = "PatchTop"
 FILES = ("PatchTop.xdl", "PatchBank.xdl", "PatchFlow.xdl")
 FORMATS = ("sv", "v", "rtlil", "gates")

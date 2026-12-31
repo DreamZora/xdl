@@ -9,8 +9,8 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 FORMATS = ("ir", "netmap", "sv", "v", "rtlil", "gates")
-GOOD = ("examples/adder/next.xdl", "examples/blink/next.xdl", "examples/clocks/level.xdl",
-        "examples/storage/ram.xdl", "examples/imports/Widen.xdl")
+GOOD = ("examples/adder/next.xum", "examples/blink/next.xum", "examples/clocks/level.xum",
+        "examples/storage/ram.xum", "examples/imports/Widen.xum")
 
 
 def cases():
@@ -46,14 +46,14 @@ def measure(exe):
             report["outputs"][path+"/"+fmt] = hashlib.sha256(out).hexdigest()
     with TemporaryDirectory() as temp:
         for name, source, *_ in cases():
-            path = Path(temp)/"T.xdl"
+            path = Path(temp)/"T.xum"
             path.write_bytes(source.encode())
             proc = subprocess.run([exe, path.name, "--emit", "ir"], capture_output=True, cwd=temp, timeout=20)
             if proc.returncode == 0 and not proc.stderr:
                 json.loads(proc.stdout)
                 record = dict(accepted=True)
             elif proc.returncode == 1 and not proc.stdout:
-                match = re.fullmatch(r"T.xdl:(\d+):(\d+): (E_\w+): (.+) \(end column (\d+)\)\n",
+                match = re.fullmatch(r"T.xum:(\d+):(\d+): (E_\w+): (.+) \(end column (\d+)\)\n",
                                      proc.stderr.decode())
                 if not match:
                     raise ValueError(proc.stderr)

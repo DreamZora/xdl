@@ -43,9 +43,9 @@ def check_output(snapshot, maximum, width=8):
 def check_target(snapshot, target):
     bindings = snapshot["timing"]["clock_bindings"]
     sources = [(b["instance"], b["root_port"]) for b in bindings
-               for source in b["sources"] if source["file"] == "wide.xdlt"]
+               for source in b["sources"] if source["file"] == "wide.xumt"]
     if sources != [(target, "clk")]:
-        raise ValueError(f"expected wide.xdlt on {target}, got {sources}")
+        raise ValueError(f"expected wide.xumt on {target}, got {sources}")
 
 
 def unchanged(left, right):
@@ -56,8 +56,8 @@ def unchanged(left, right):
 
 def edits(process, command, work):
     checked = []
-    board = (work / "Pair.xdlt").read_text()
-    wide = (work / "wide.xdlt").read_text()
+    board = (work / "Pair.xumt").read_text()
+    wide = (work / "wide.xumt").read_text()
     conflict = edit(wide, "20ns", "10ns")
     top = PAIR.read_text()
     inverted = edit(top, "run = en_a", "run = !en_a")
@@ -84,35 +84,35 @@ def edits(process, command, work):
     if step("unchanged", set()) != baseline:
         raise ValueError("unchanged session did not reproduce the baseline")
 
-    (work / "Pair.xdlt").write_text(edit(board, "max 0.6ns", "max 0.7ns"))
+    (work / "Pair.xumt").write_text(edit(board, "max 0.6ns", "max 0.7ns"))
     budget = step("budget", set(), True)
     unchanged(baseline, budget)
     check_output(budget, "17/10")
 
-    (work / "wide.xdlt").write_text(edit(wide, "Pair.wide", "Pair.narrow"))
+    (work / "wide.xumt").write_text(edit(wide, "Pair.wide", "Pair.narrow"))
     retarget = step("retarget", set(), True)
     unchanged(budget, retarget)
     check_target(budget, "Pair.wide")
     check_target(retarget, "Pair.narrow")
-    (work / "wide.xdlt").write_text(wide)
+    (work / "wide.xumt").write_text(wide)
     if step("restore_wide", set(), True) != budget:
         raise ValueError("restored requirement did not reproduce the earlier report")
 
     # Check an isolated conflict, then the same error with a simultaneous
     # hardware edit. Neither failure can overwrite the previous snapshot.
-    details = ("E_TIMING_CONFLICT", "Pair.wide", "wide.xdlt:2:5", "Pair.xdlt:2:5", "10ns", "20ns")
-    (work / "wide.xdlt").write_text(conflict)
+    details = ("E_TIMING_CONFLICT", "Pair.wide", "wide.xumt:2:5", "Pair.xumt:2:5", "10ns", "20ns")
+    (work / "wide.xumt").write_text(conflict)
     step("wide_conflict", error=details)
     (work / PAIR.name).write_text(inverted)
     step("mixed_failure", error=details)
     (work / PAIR.name).write_text(top)
-    (work / "wide.xdlt").write_text(wide)
+    (work / "wide.xumt").write_text(wide)
     if step("rollback", set()) != budget:
         raise ValueError("mixed failure replaced a previous good snapshot")
 
-    (work / "Pair.xdlt").unlink()
-    step("removed", error=("E_TIMING_FILE", "Pair.xdlt"))
-    (work / "Pair.xdlt").write_text(board)
+    (work / "Pair.xumt").unlink()
+    step("removed", error=("E_TIMING_FILE", "Pair.xumt"))
+    (work / "Pair.xumt").write_text(board)
     if step("restore_board", set(), True) != baseline:
         raise ValueError("restored board did not reproduce the baseline")
 
@@ -132,13 +132,13 @@ def verify(compiler: Path):
             (work / path.name).write_text(path.read_text())
         # Use 50% duty at 20 ns on both constraints. The documentation's
         # original 10 ns board uses a non-default falling edge at 4 ns.
-        board = (EXAMPLES / "timing/Pair.xdlt").read_text()
+        board = (EXAMPLES / "timing/Pair.xumt").read_text()
         board = edit(board, "period(10ns, rise = 0ns, fall = 4ns)", "20ns")
-        (work / "Pair.xdlt").write_text(board)
-        wide = (EXAMPLES / "timing/wide.xdlt").read_text()
-        (work / "wide.xdlt").write_text(edit(wide, "10ns", "20ns"))
+        (work / "Pair.xumt").write_text(board)
+        wide = (EXAMPLES / "timing/wide.xumt").read_text()
+        (work / "wide.xumt").write_text(edit(wide, "10ns", "20ns"))
         command = [compiler.resolve(), PAIR.name, "--lib", LANE.name, "--lib", COUNTER.name,
-                   "--timing", "Pair.xdlt", "--timing", "wide.xdlt"]
+                   "--timing", "Pair.xumt", "--timing", "wide.xumt"]
         with subprocess.Popen([*command, "--session"], cwd=work, stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE) as process:
             try:

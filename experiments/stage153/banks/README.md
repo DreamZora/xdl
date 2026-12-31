@@ -12,14 +12,14 @@
 
 ## 从仓库根直接运行
 
-[工程清单](xdl.toml)只需一个 `xdl`。用矩阵入口验证三个配置；查第一项结果可直接给原生仿真器传三个独立源文件。
+[工程清单](xumi.toml)只需一个 `xumi`。用矩阵入口验证三个配置；查第一项结果可直接给原生仿真器传三个独立源文件。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage153/banks
-"$x" project "$d/xdl.toml" --matrix
-"$x" "$d/correlator.xdl" --lib "$d/bank.xdl" --lib "$d/mac.xdl" --sim "$d/default.jsonl"
-"$x" "$d/correlator.xdl" --lib "$d/bank.xdl" --lib "$d/mac.xdl" -P D=256 --sim "$d/device.jsonl"
+"$x" project "$d/xumi.toml" --matrix
+"$x" "$d/correlator.xum" --lib "$d/bank.xum" --lib "$d/mac.xum" --sim "$d/default.jsonl"
+"$x" "$d/correlator.xum" --lib "$d/bank.xum" --lib "$d/mac.xum" -P D=256 --sim "$d/device.jsonl"
 ```
 
 默认档、非规则档和压力档的读写序列均随清单交付。第三条命令使用[器件复测输入](device.jsonl)，两银行各 256 字、广播，614 拍。它另计，不属于矩阵前三档。
@@ -33,7 +33,7 @@ python3 -m experiments.stage153.banks "$jit" --jit
 
 ## 哪个银行真的更新了
 
-判据冻结在 `acc21978`，电路与三档预期在 `7cd0b7be`。先用 `3f2e46a8` 检查清单各项的原始电路。三档均从同一组顶层、[银行](bank.xdl)、[乘加器](mac.xdl)定义展开。每个银行有自己的系数表、读寄存器、样本与地址流水和累计值。独立预期检查两引擎的顶层输出；另用解释器的 `--probe` 观察每个乘加实例的 total 和 valid，防止错误在银行选通前被复位掩盖。
+判据冻结在 `acc21978`，电路与三档预期在 `7cd0b7be`。先用 `3f2e46a8` 检查清单各项的原始电路。三档均从同一组顶层、[银行](bank.xum)、[乘加器](mac.xum)定义展开。每个银行有自己的系数表、读寄存器、样本与地址流水和累计值。独立预期检查两引擎的顶层输出；另用解释器的 `--probe` 观察每个乘加实例的 total 和 valid，防止错误在银行选通前被复位掩盖。
 
 | 配置 N / D / S | 子实例 | RAM 位 | 普通寄存器位 + 读寄存器位 | 采样拍 | 实际累计项 | 首差拍 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

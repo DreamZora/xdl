@@ -144,14 +144,14 @@ def verify(work, exe, root, key):
         ("sum_tree", [(dict(N=n, W=w), reduction(n, w)) for n, w in TREES]),
         ("sat_add", [(dict(W=w), addition(w)) for w in ADDS]),
     ):
-        result[name] = run(work, exe, root, key, root / key / (name+".xdl"), cases, True)
+        result[name] = run(work, exe, root, key, root / key / (name+".xum"), cases, True)
     for top, folders, cases in (
         ("quota", ["manual", "partial", ""],
          [(dict(N=n, W=w), quota(n, w)) for n, w in [(3, 4), (1, 1), (5, 7), (9, 8)]]),
         ("calibrate", ["sensors/plain", "sensors/tree", "sensors"],
          [(dict(W=w), sensor(w)) for w in [4, 1, 65]]),
     ):
-        result[top] = {label: run(work, exe, root, key, HERE / folder / (top+".xdl"),
+        result[top] = {label: run(work, exe, root, key, HERE / folder / (top+".xum"),
                                   cases, label == "both")
                        for label, folder in zip(("manual", "one", "both"), folders, strict=True)}
     return result
@@ -160,7 +160,7 @@ def verify(work, exe, root, key):
 def isolated(work, exe, root, key, static_orc):
     copytree(root / key, work / key)
     call = isolated_run(work, exe, runtime=() if static_orc else RUNTIME)
-    for path, rows in ((HERE / "quota.xdl", quota(3, 4)[2]), (HERE / "sensors/calibrate.xdl", sensor(4)[2])):
+    for path, rows in ((HERE / "quota.xum", quota(3, 4)[2]), (HERE / "sensors/calibrate.xum", sensor(4)[2])):
         (work / path.name).write_text(path.read_text().replace("trial.numeric", key + ".numeric"))
         write_rows(work, rows, "inputs.jsonl")
         cmd = (path.name, "--library-root", ".")
@@ -186,7 +186,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     root = args.library_root.resolve(strict=True)
     exe = args.compiler.resolve(strict=True)
-    key = "std" if (root / "std/numeric.xdl").is_file() else "trial"
+    key = "std" if (root / "std/numeric.xum").is_file() else "trial"
     with TemporaryDirectory() as tmp:
         if args.isolated or args.static_orc:
             isolated(Path(tmp), exe, root, key, args.static_orc)

@@ -1,10 +1,10 @@
 # 46c 计数与同步控制
 
-[std.control](../experiments/stdlib/std/control.xdl) 试用五个普通 XDL 组件。分频和循环地址都用“第 N 次使能”的行为，调用方选择使能条件。计数上下限、事件保持优先级和脉冲时长由组件定义，报警、丢弃、背压和分组策略留给工程。没有新增语法、编译器内建或跨域机制。
+[std.control](../experiments/stdlib/std/control.xum) 试用五个普通 Xumi 组件。分频和循环地址都用“第 N 次使能”的行为，调用方选择使能条件。计数上下限、事件保持优先级和脉冲时长由组件定义，报警、丢弃、背压和分组策略留给工程。没有新增语法、编译器内建或跨域机制。
 
 ```sh
-target/release/xdl experiments/stage46c/SampleMeter.xdl \
-  --library std.control=stdlib/std/control.xdl --emit sv
+target/release/xumi experiments/stage46c/SampleMeter.xum \
+  --library std.control=experiments/stdlib/std/control.xum --emit sv
 ```
 
 文件内写 `import std.control` 后，模块名使用 `control.` 前缀。五个源文件相对声明定位，无第三方依赖。每个实例使用同域 `clk` 上升沿、同步高有效 `rst`，复位沿优先清零全部状态。除时钟和下表列明的无符号向量外，所有引脚都是 `bit`。参数为正整数，`bits(0)` 取 1。以下行为按已知输入计算，所有组件均可每拍采样，无握手、隐藏队列或派生时钟。
@@ -13,20 +13,20 @@ target/release/xdl experiments/stage46c/SampleMeter.xdl \
 
 | 组件和参数默认值 | 输入、优先级与输出 | 状态与主要代价 |
 | --- | --- | --- |
-| [XModulo](../experiments/stdlib/std/XModulo.xdl) `N=8` | `clear` 优先回到 0，否则 `enable` 为 1 时循环前进。当前地址 `index` 的范围是 0 到 N−1。组合 `wrap` 仅在未清零、使能且处于末项时为 1，同沿消费 | `index` 与寄存器同为 `bits(N - 1)` 位。递增、末项比较和选择。N=1 时每次有效使能即回绕，综合可消掉寄存器 |
-| [XBoundedCounter](../experiments/stdlib/std/XBoundedCounter.xdl) `LIMIT=15` | `clear` 优先清零。否则 `up` 加一、`down` 减一，同时请求相消，即使在两端也保持。超出 0 到 LIMIT 的请求被丢弃。输出 `value`、等零 `empty`、等上限 `full` | `value` 与寄存器同为 `bits(LIMIT)` 位。加减、比较与选择。需要无损记账的工程须在上游限制请求 |
-| [XEdges](../experiments/stdlib/std/XEdges.xdl) | `enable` 有效时比较 `level` 与上次有效样本，初始为低。沿后 `rise` 或 `fall` 指示一拍，停采清指示、保持历史。首个高样本产生上升指示 | 历史及两个输出共 3 位。只检测两次样本间的净变化，不能捕获采样间的所有脉冲。异步输入须先解决跨域 |
-| [XPulseStretch](../experiments/stdlib/std/XPulseStretch.xdl) `LENGTH=3` | `cancel` 优先于 `trigger`。触发沿后 `active` 立即为 1，连续 LENGTH 拍。重触发从当前沿重新计时。持续触发会持续有效 | `bits(LENGTH)` 位剩余拍数，装载、递减与非零比较。重叠事件合并，不累计触发次数 |
-| [XStickyBits](../experiments/stdlib/std/XStickyBits.xdl) `W=8` | `set_bits`、`clear_bits` 与输出 `pending` 各 W 位。逐位置位胜过同位清除，其余保持。读取不清除 | W 位寄存器和逐位逻辑。重复事件合并。只需一次普通寄存器赋值时直接写 `next` 即可 |
+| [XModulo](../experiments/stdlib/std/XModulo.xum) `N=8` | `clear` 优先回到 0，否则 `enable` 为 1 时循环前进。当前地址 `index` 的范围是 0 到 N−1。组合 `wrap` 仅在未清零、使能且处于末项时为 1，同沿消费 | `index` 与寄存器同为 `bits(N - 1)` 位。递增、末项比较和选择。N=1 时每次有效使能即回绕，综合可消掉寄存器 |
+| [XBoundedCounter](../experiments/stdlib/std/XBoundedCounter.xum) `LIMIT=15` | `clear` 优先清零。否则 `up` 加一、`down` 减一，同时请求相消，即使在两端也保持。超出 0 到 LIMIT 的请求被丢弃。输出 `value`、等零 `empty`、等上限 `full` | `value` 与寄存器同为 `bits(LIMIT)` 位。加减、比较与选择。需要无损记账的工程须在上游限制请求 |
+| [XEdges](../experiments/stdlib/std/XEdges.xum) | `enable` 有效时比较 `level` 与上次有效样本，初始为低。沿后 `rise` 或 `fall` 指示一拍，停采清指示、保持历史。首个高样本产生上升指示 | 历史及两个输出共 3 位。只检测两次样本间的净变化，不能捕获采样间的所有脉冲。异步输入须先解决跨域 |
+| [XPulseStretch](../experiments/stdlib/std/XPulseStretch.xum) `LENGTH=3` | `cancel` 优先于 `trigger`。触发沿后 `active` 立即为 1，连续 LENGTH 拍。重触发从当前沿重新计时。持续触发会持续有效 | `bits(LENGTH)` 位剩余拍数，装载、递减与非零比较。重叠事件合并，不累计触发次数 |
+| [XStickyBits](../experiments/stdlib/std/XStickyBits.xum) `W=8` | `set_bits`、`clear_bits` 与输出 `pending` 各 W 位。逐位置位胜过同位清除，其余保持。读取不清除 | W 位寄存器和逐位逻辑。重复事件合并。只需一次普通寄存器赋值时直接写 `next` 即可 |
 
 **沿前的使能与沿后的指示要分开使用。** 比如 N=3 且持续使能时，第三个上升沿前 `index=2, wrap=1`，沿后变为 `index=0, wrap=0`。`wrap` 是当前请求的组合条件，复位信号只作用于状态更新。复位有效时也可能观测到 `wrap=1`，下游应采用相同同步复位并忽略该沿的交付。设计初稿尝试将 `rst` 混进组合表达式，编译器按禁止把复位当数据的现有规则报 `E_RESET`。若需要独立屏蔽，使用 `clear` 或 `enable`。
 
 ## 两组调用与基线
 
-* [SampleMeter](../experiments/stage46c/SampleMeter.xdl) 按 `run` 计时，每 N 次采样一次同步输入。`tick` 同沿使能检测，`rise` 和 `fall` 在沿后可见。下一拍锁存高低变化标志，以上升事件点灯并增加待处理数，`drain` 同拍可抵消。默认轨迹第 4 拍停在末项，第 5 拍确认上升，第 6 拍确认新标志胜过清除，点灯被取消，增减相消。`restart` 对齐周期并清计数，保留采样历史。
-* [BurstMonitor](../experiments/stage46c/BurstMonitor.xdl) 按 `offer & ready` 的成功传输推进地址，末字同沿产生 `commit`、计入未结组并点灯。`abort` 丢弃当前部分组，保留已完成组数。堵塞起止沿由每拍采样给出，开始堵塞的标志延后一拍锁存。默认轨迹第 5 拍停在末地址，第 6 拍同沿计入第一组，第 8 拍出现堵塞。该监测器不阻挡输入，饱和后无法用于精确流量控制。
+* [SampleMeter](../experiments/stage46c/SampleMeter.xum) 按 `run` 计时，每 N 次采样一次同步输入。`tick` 同沿使能检测，`rise` 和 `fall` 在沿后可见。下一拍锁存高低变化标志，以上升事件点灯并增加待处理数，`drain` 同拍可抵消。默认轨迹第 4 拍停在末项，第 5 拍确认上升，第 6 拍确认新标志胜过清除，点灯被取消，增减相消。`restart` 对齐周期并清计数，保留采样历史。
+* [BurstMonitor](../experiments/stage46c/BurstMonitor.xum) 按 `offer & ready` 的成功传输推进地址，末字同沿产生 `commit`、计入未结组并点灯。`abort` 丢弃当前部分组，保留已完成组数。堵塞起止沿由每拍采样给出，开始堵塞的标志延后一拍锁存。默认轨迹第 5 拍停在末地址，第 6 拍同沿计入第一组，第 8 拍出现堵塞。该监测器不阻挡输入，饱和后无法用于精确流量控制。
 
-两个例子分别保留[显式采样](../experiments/stage46c/ref/SampleMeter.xdl)和[显式传输监测](../experiments/stage46c/ref/BurstMonitor.xdl)。[独立参考](../experiments/stage46c/cases.py)按累计传输次数取模、历史样本作差、截止时间和饱和整数推导输出。首个同步复位后逐拍核对沿后，第二拍起也核对沿前。两组都覆盖停顿、同时事件、运行中复位和恢复。
+两个例子分别保留[显式采样](../experiments/stage46c/ref/SampleMeter.xum)和[显式传输监测](../experiments/stage46c/ref/BurstMonitor.xum)。[独立参考](../experiments/stage46c/cases.py)按累计传输次数取模、历史样本作差、截止时间和饱和整数推导输出。首个同步复位后逐拍核对沿后，第二拍起也核对沿前。两组都覆盖停顿、同时事件、运行中复位和恢复。
 
 ## 结果与边界
 
@@ -59,7 +59,7 @@ cargo build --release --locked
 python3 -m experiments.stage46c --quick
 LLVM_CONFIG=llvm-config-21 cargo build --release --locked --target-dir target/control-orc \
   --features llvm-orc,experimental-ram-forwarding,experimental-rtlil-forwarding
-python3 -m experiments.stage46c --orc target/control-orc/release/xdl --json target/control.json
+python3 -m experiments.stage46c --orc target/control-orc/release/xumi --json target/control.json
 ```
 
 去掉 `--orc` 时单列未运行。短测省略硬件回放。不同构建的可执行文件摘要和不同工具版本的综合统计可能改变，应按同次运行配对比较。

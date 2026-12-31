@@ -3,8 +3,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.mapping import choose, inspect, operations, profile
-from xdl_tools.mapping.__main__ import compare
+from xumi_tools.mapping import choose, inspect, operations, profile
+from xumi_tools.mapping.__main__ import compare
 
 
 HERE = Path(__file__).resolve().parent
@@ -15,7 +15,7 @@ class MappingTests(unittest.TestCase):
         self.text = (HERE/"up5k.toml").read_text()
         self.target = profile(self.text.encode())
         self.cap = self.target["capabilities"]
-        self.unit = dict(format="xdl-ir-v1", module="Child", source="Child.xdl", nodes=[
+        self.unit = dict(format="xumi-ir-v1", module="Child", source="Child.xum", nodes=[
             dict(op="ref", width=8), dict(op="ref", width=8),
             dict(op="umul", args=[0, 1], at={}, width=16)])
         self.rows = operations(self.unit, self.cap)[1]
@@ -51,8 +51,8 @@ class MappingTests(unittest.TestCase):
                 profile(self.text.replace(a, b).encode())
 
     def test_shared_definition_has_separate_instances(self):
-        project = dict(format="xdl-project-v1", top="Root", definitions=dict(
-            Root=dict(format="xdl-ir-v1", nodes=[], instances=dict(
+        project = dict(format="xumi-project-v1", top="Root", definitions=dict(
+            Root=dict(format="xumi-ir-v1", nodes=[], instances=dict(
                 a=dict(definition="Child"), b=dict(definition="Child"))), Child=self.unit))
         top, rows = operations(project, self.cap)
         self.assertEqual(top, "Root")
@@ -96,7 +96,7 @@ class MappingTests(unittest.TestCase):
 
     def test_materials_and_paired_observations(self):
         import json
-        from xdl_tools.project.manifest import digest
+        from xumi_tools.project.manifest import digest
         from .__main__ import MULT
         archive = json.loads((HERE/"results.json").read_bytes())
         self.assertEqual(len(archive["cases"]), 6)

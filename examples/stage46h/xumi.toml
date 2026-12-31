@@ -1,0 +1,12 @@
+version = 1
+top = "Products"
+source = "Products.xum"
+tests = { bytes = "short.jsonl" }
+
+[[config]]
+name = "bytes"
+
+[[config]]
+name = "asymmetric"
+params = { A = 4, B = 3 }
+tests = { mixed = "mixed.jsonl" }

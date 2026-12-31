@@ -4,7 +4,7 @@ from string import Template
 
 from .oracle import BUFFERS
 
-TEMPLATE = Template(Path(__file__).with_name("tape_punch.xdl.in").read_text())
+TEMPLATE = Template(Path(__file__).with_name("tape_punch.xum.in").read_text())
 FAULTS = {
     "drop_on_jam": ("ready_out = gate", "ready_out = permit"),
     "double_punch": ("feed.valid_out & gate", "feed.valid_out & permit"),

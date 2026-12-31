@@ -8,8 +8,8 @@ import sys
 import tempfile
 
 from experiments.stage25.models import CASES
-from xdl_tools.verify.formal import interface
-from xdl_tools.verify.trials import Frame, score, stimulus
+from xumi_tools.verify.formal import interface
+from xumi_tools.verify.trials import Frame, score, stimulus
 
 
 def compare(binary, name, case, seed, trials):

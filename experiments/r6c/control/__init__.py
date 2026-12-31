@@ -1,7 +1,7 @@
 """Cycle oracle for the four DMA registers. No dependence on the transfer engine."""
 from collections import deque
 
-SOURCES = ["examples/dma/DmaControl.xdl"]
+SOURCES = ["examples/dma/DmaControl.xum"]
 GRAPH = {"DmaControl": {}}
 INPUTS = dict(rst=1, awvalid=1, awaddr=32, awprot=3, wvalid=1, wdata=32, wstrb=4,
               bready=1, arvalid=1, araddr=32, arprot=3, rready=1, busy=1, done=1, error=1)

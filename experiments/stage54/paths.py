@@ -14,7 +14,7 @@ FIXTURE = ROOT / "experiments/logical_project/workspace"
 
 
 def relative(key):
-    return Path(*key.split(".")).with_suffix(".xdl")
+    return Path(*key.split(".")).with_suffix(".xum")
 
 
 def inventory():
@@ -26,7 +26,7 @@ def inventory():
     manifests = 0
     exports = []
     for path in files:
-        if path.suffix == ".xdl":
+        if path.suffix == ".xum":
             body = path.read_text()
             if re.search(r"^\s*library\s+\w+\s*\{", body, re.M):
                 indices.add(path)
@@ -67,7 +67,7 @@ def inventory():
         root_suffix=sum(path.relative_to(ROOT).as_posix().endswith("/" + relative(key).as_posix())
                         for key, path in entries),
         prefix_suffix=sum(path.name == relative(key).name for key, path in entries),
-        fixed_library_entry=sum(path.name == "library.xdl" for _, path in entries),
+        fixed_library_entry=sum(path.name == "library.xum" for _, path in entries),
         target_selections=len(targets),
         primitive_entries=sorted({Path(t["primitive"]).name for t in targets}),
     )
@@ -82,13 +82,13 @@ def replay(exe, work):
     shutil.copytree(FIXTURE / "lib", roots[0] / "common")
     src = work / "src"
     src.mkdir()
-    shutil.copy(FIXTURE / "low/Lower.xdl", src)
+    shutil.copy(FIXTURE / "low/Lower.xum", src)
     path = relative("basic.ops")
     vectors = [(a, b) for a in range(16) for b in range(16)]
     (work / "in.jsonl").write_text("".join(
         json.dumps({"inputs": {"a": a, "b": b}}) + "\n" for a, b in vectors
     ))
-    cmd = [exe, "src/Lower.xdl", "--library", f"common.math={roots[0] / relative('common.math')}"]
+    cmd = [exe, "src/Lower.xum", "--library", f"common.math={roots[0] / relative('common.math')}"]
 
     def run(index, delta, *extra):
         binding = ["--library", f"basic.ops={index}"] if index else []
@@ -112,7 +112,7 @@ def replay(exe, work):
         raise ValueError("expected two candidates")
     first = run(choices[0], 0)
     reverse = run(candidates(reversed(roots))[0], 1)
-    # Leaf.xdl imports basic.ops. Add a matching path next to that source.
+    # Leaf.xum imports basic.ops. Add a matching path next to that source.
     adjacent = roots[0] / "common/basic"
     shutil.copytree(FIXTURE / "alternate", adjacent)
     shadow = run(candidates([adjacent.parent, *roots])[0], 1)
@@ -141,9 +141,9 @@ def replay(exe, work):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    cli.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     args = cli.parse_args()
-    with TemporaryDirectory(prefix="xdl paths ") as folder:
+    with TemporaryDirectory(prefix="xumi paths ") as folder:
         report = dict(inventory=inventory(), replay=replay(args.compiler.resolve(strict=True), Path(folder)))
     print(json.dumps(report, indent=2, sort_keys=True))
 

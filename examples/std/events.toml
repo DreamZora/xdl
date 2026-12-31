@@ -1,6 +1,6 @@
 version = 1
 top = "transport"
-source = "transport.xdl"
+source = "transport.xum"
 library_roots = ["../../stdlib"]
 tests = { groups = "transport.jsonl" }
 
@@ -10,6 +10,6 @@ name = "transport"
 [[config]]
 name = "level_monitor"
 top = "LevelMonitor"
-source = "LevelMonitor.xdl"
-libs = ["../clocks/level.xdl"]
+source = "LevelMonitor.xum"
+libs = ["../clocks/level.xum"]
 tests = { level = "../clocks/level.jsonl" }

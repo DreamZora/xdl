@@ -19,7 +19,7 @@ ROUNDS = tuple(permutations(("old", "control", "new"))) * 17
 
 
 def packets(work):
-    top = "plot.xdl"
+    top = "plot.xum"
     for i, case in enumerate(PLOT[:2]):
         (work/f"{i}.jsonl").write_text("".join(json.dumps(r)+"\n" for r in case.rows))
 
@@ -42,7 +42,7 @@ def measure(compiler, work, baseline=None):
         folder = work/arm
         folder.mkdir()
         name = "new" if baseline or arm == "new" else "old"
-        (folder/"plot.xdl").write_bytes((HERE/"plot"/f"{name}.xdl").read_bytes())
+        (folder/"plot.xum").write_bytes((HERE/"plot"/f"{name}.xum").read_bytes())
         sources[arm] = packets(folder)
     raw = {arm: {key: [] for key in (*requests, "peak_kib")} for arm, requests in sources.items()}
     reference = {}

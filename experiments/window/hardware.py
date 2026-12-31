@@ -34,7 +34,7 @@ def audit_gates(case, module):
     bits = []
     for name in BANKS:
         for i in range(case.width):
-            wire = wires[f"xdl${name}${i}"]
+            wire = wires[f"xumi${name}${i}"]
             if "init" in wire["attributes"] or len(wire["bits"]) != case.bits:
                 raise ValueError("unexpected initialization or size of a line buffer")
             bits.extend(wire["bits"])
@@ -71,7 +71,7 @@ def placement(source, code, case, target, mapping):
         loc = m[target]
         if target == "gates":
             for i, entry in zip(range(case.width), loc["words"], strict=True):
-                if lines[entry["line"] - 1].split()[-1] != f"\\xdl${name}${i}":
+                if lines[entry["line"] - 1].split()[-1] != f"\\xumi${name}${i}":
                     raise ValueError(f"missing {name}[{i}] in gates")
         elif target == "rtlil":
             if lines[loc["line"] - 1].strip() != "cell $mem_v2 " + loc["name"]:

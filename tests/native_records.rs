@@ -12,7 +12,7 @@ fn repeated_signed_fields_keep_bit_positions_types_and_source_chain() {
         include_str!("../experiments/stage130records/fields.json"),
     );
     let export: Value = serde_json::from_str(&dir.ok(&["records", "export", path])).unwrap();
-    assert_eq!(export["format"], "xdl-records-v1");
+    assert_eq!(export["format"], "xumi-records-v1");
     assert_eq!(
         export["records"]["Pair"]["members"][2],
         json!({
@@ -21,9 +21,9 @@ fn repeated_signed_fields_keep_bit_positions_types_and_source_chain() {
         })
     );
     let code = dir.ok(&["records", "codec", path, "Pair"]);
-    dir.write("pair.xdl", &code);
+    dir.write("pair.xum", &code);
     let signature: Value =
-        serde_json::from_str(&dir.ok(&["pair.xdl", "--emit", "signature"])).unwrap();
+        serde_json::from_str(&dir.ok(&["pair.xum", "--emit", "signature"])).unwrap();
     for (pin, ty) in [
         ("packed_word", "uint[9]"),
         ("read_lane_1_delta", "sint[3]"),
@@ -36,15 +36,15 @@ fn repeated_signed_fields_keep_bit_positions_types_and_source_chain() {
         "vectors",
         include_str!("../experiments/stage130records/pair.jsonl"),
     );
-    dir.simulate("pair.xdl", 2);
+    dir.simulate("pair.xum", 2);
 
     dir.write(
         path,
         r#"{"records":{"One":{"width":1,"fields":[["delta",0,"sint[1]"]]}}}"#,
     );
-    dir.write("one.xdl", &dir.ok(&["records", "codec", path, "One"]));
+    dir.write("one.xum", &dir.ok(&["records", "codec", path, "One"]));
     dir.write("vectors",r#"{"inputs":{"raw_word":0,"value_delta":1},"expect":{"read_delta":0,"packed_word":1,"mask_delta":1}}"#);
-    dir.simulate("one.xdl", 1);
+    dir.simulate("one.xum", 1);
 }
 
 #[test]
@@ -89,26 +89,26 @@ fn actual_pin_sources_and_independent_intent_must_both_match_the_plan() {
     let spec = include_str!("../experiments/stage47b/records.json");
     let plan = include_str!("../experiments/stage47b/RoundRobinTx.json");
     let intent = include_str!("../experiments/stage47b/RoundRobinTx.intent.json");
-    let template = include_str!("../experiments/stage21/templates/RoundRobinTx.xdl.in");
+    let template = include_str!("../experiments/stage21/templates/RoundRobinTx.xum.in");
     dir.write("spec", spec);
     dir.write("plan", plan);
     dir.write("intent", intent);
     dir.write("template", template);
     dir.write(
-        "grant.xdl",
-        include_str!("../examples/round_robin/Grant.xdl"),
+        "grant.xum",
+        include_str!("../examples/round_robin/Grant.xum"),
     );
-    dir.write("fifo.xdl", include_str!("../examples/fifo2/next.xdl"));
-    dir.write("uart.xdl", include_str!("../examples/uart/UartTx.xdl"));
+    dir.write("fifo.xum", include_str!("../examples/fifo2/next.xum"));
+    dir.write("uart.xum", include_str!("../examples/uart/UartTx.xum"));
     let args = [
         "--intent",
         "intent",
         "--lib",
-        "grant.xdl",
+        "grant.xum",
         "--lib",
-        "fifo.xdl",
+        "fifo.xum",
         "--lib",
-        "uart.xdl",
+        "uart.xum",
     ];
     let connect = [
         &["records", "connect", "spec", "plan", "template"][..],
@@ -116,29 +116,29 @@ fn actual_pin_sources_and_independent_intent_must_both_match_the_plan() {
     ]
     .concat();
     let check = [
-        &["records", "check", "spec", "plan", "caller.xdl"][..],
+        &["records", "check", "spec", "plan", "caller.xum"][..],
         &args,
     ]
     .concat();
 
     let generated = dir.ok(&connect);
-    dir.write("caller.xdl", &generated);
+    dir.write("caller.xum", &generated);
     let report: Value = serde_json::from_str(&dir.ok(&check)).unwrap();
-    assert_eq!(report["format"], "xdl-connections-v1");
+    assert_eq!(report["format"], "xumi-connections-v1");
     assert_eq!(report["members"].as_object().unwrap().len(), 9);
     assert_eq!(report["members"]["a.ready_out"]["direction"], "reverse");
     assert_eq!(report["members"]["a.ready_out"]["source"], "grant.take_a");
     assert_eq!(
         report["checked"]["RoundRobinTx.grant.valid_a"]["expression"],
-        "caller.xdl:16:40-49"
+        "caller.xum:16:40-49"
     );
 
     dir.write(
-        "caller.xdl",
+        "caller.xum",
         &generated.replace("data_a = a.data_out", "data_a = b.data_out"),
     );
     dir.reject(&check, "expected RoundRobinTx.a.data_out");
-    dir.write("caller.xdl", &generated);
+    dir.write("caller.xum", &generated);
     let mut swapped: Value = serde_json::from_str(plan).unwrap();
     swapped["links"][0][0] = "b.Queue".into();
     swapped["links"][1][0] = "a.Queue".into();
@@ -200,36 +200,36 @@ fn a_named_pair_is_not_its_physical_word() {
         r#"{"top":"top","checks":{"top.b.recv":["input",4,"a.sent"]}}"#,
     );
     dir.write(
-        "top.xdl",
+        "top.xum",
         "module top(in data:uint[4],out q:uint[4]) {
         inst a=src(data=data) inst b=dst(recv=a.sent) drive q=b.word
     }",
     );
     dir.write(
-        "src.xdl",
+        "src.xum",
         "module src(in data:uint[4],out sent:Pair) {
         struct Pair { y:uint[2],x:uint[2] }
         drive sent=Pair(y=slice(data,1,0),x=slice(data,3,2))
     }",
     );
     dir.write(
-        "dst.xdl",
+        "dst.xum",
         "module dst(in recv:Pair,out word:uint[4]) {
         struct Pair { y:uint[2],x:uint[2] }
         drive word=pack(recv)
     }",
     );
     let args = [
-        "records", "check", "catalog", "plan", "top.xdl", "--intent", "intent", "--lib", "src.xdl",
-        "--lib", "dst.xdl",
+        "records", "check", "catalog", "plan", "top.xum", "--intent", "intent", "--lib", "src.xum",
+        "--lib", "dst.xum",
     ];
     dir.reject(&args, "expected data uint[4], got named layout \"Pair\"");
     dir.write(
-        "src.xdl",
+        "src.xum",
         "module src(in data:uint[4],out sent:uint[4]) { drive sent=data }",
     );
     dir.write(
-        "dst.xdl",
+        "dst.xum",
         "module dst(in recv:uint[4],out word:uint[4]) { drive word=recv }",
     );
     dir.ok(&args);

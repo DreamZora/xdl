@@ -9,7 +9,7 @@
 ```sh
 cargo build --locked --release
 python3 -m unittest discover -s experiments/rv32/parts -t .
-python3 -m experiments.rv32.parts --compiler target/release/xdl --json target/rv32-r1.json
+python3 -m experiments.rv32.parts --compiler target/release/xumi --json target/rv32-r1.json
 ```
 
 每个模块的 [独立预期](oracle.py)或[寄存器堆模型](registers.py)用相同输入分别核对 Rust 解释器、SystemVerilog、Verilog-2001 和从两种 RTL 综合的通用网表。设计单独以对应语言模式解析后再接入测试台。Yosys 使用 `synth -noabc`、`check -assert` 和 `ltp -noff`。逐一检查网表端口方向、位宽、寄存器数和输出值。没有直接网表输出或器件延迟结论。
@@ -27,16 +27,16 @@ python3 -m experiments.rv32.parts --compiler target/release/xdl --json target/rv
 
 [结果记录](../../../docs/measurements/rv32-r1.json)含候选、源码与激励的 SHA-256、工具版本、诊断和两种输出的字节数。五个部件每条路径共 8,847 个样本，线性读口对照另计 1,187 个。两种 RTL 的单元数、触发器数及逻辑深度在下面配置中一致。逻辑深度是综合后最长组合路径上的单元级数。
 
-| 部件 | 样本 | XDL 行 | IR 节点 | 通用单元 | 触发器 | 深度 | 首次故障样本与信号 |
+| 部件 | 样本 | Xumi 行 | IR 节点 | 通用单元 | 触发器 | 深度 | 首次故障样本与信号 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| [Imm32](../../../examples/rv32/Imm32.xdl) | 117 | 21 | 96 | 185 | 0 | 10 | 36，B 型立即数第 11 位接错 |
-| [Decode32](../../../examples/rv32/Decode32.xdl) | 3,063 | 41 | 278 | 276 | 0 | 23 | 783，SRAI 高七位误判 |
-| [Alu32](../../../examples/rv32/Alu32.xdl) | 4,160 | 35 | 180 | 1,175 | 0 | 29 | 174，SRA 控制码错误 |
-| [Lane32](../../../examples/rv32/Lane32.xdl) | 320 | 24 | 133 | 316 | 0 | 9 | 241，最高字节写使能错误 |
-| [RegFile](../../../examples/rv32/RegFile.xdl) | 1,187 | 142 | 591 | 3,098 | 992 | 6 | 34，沿前 q1 将 x0 读成 x1 |
+| [Imm32](../../../examples/rv32/Imm32.xum) | 117 | 21 | 96 | 185 | 0 | 10 | 36，B 型立即数第 11 位接错 |
+| [Decode32](../../../examples/rv32/Decode32.xum) | 3,063 | 41 | 278 | 276 | 0 | 23 | 783，SRAI 高七位误判 |
+| [Alu32](../../../examples/rv32/Alu32.xum) | 4,160 | 35 | 180 | 1,175 | 0 | 29 | 174，SRA 控制码错误 |
+| [Lane32](../../../examples/rv32/Lane32.xum) | 320 | 24 | 133 | 316 | 0 | 9 | 241，最高字节写使能错误 |
+| [RegFile](../../../examples/rv32/RegFile.xum) | 1,187 | 142 | 591 | 3,098 | 992 | 6 | 34，沿前 q1 将 x0 读成 x1 |
 | RegFile 线性读口对照 | 1,187 | 142 | 653 | 3,218 | 992 | 35 | 与平衡版核对相同正常轨迹 |
 
-五个故障均修改独立的 XDL 副本，在解释器和双 RTL 检查首个失配样本、信号与实际值。解释器还需命中预期观察阶段并给出驱动位置。例如寄存器堆错误在第 34 拍上升沿前读到 2，预期为 0。第一个复位沿前无定义，后续每拍都检查沿前与沿后，包括再次复位的那一拍。
+五个故障均修改独立的 Xumi 副本，在解释器和双 RTL 检查首个失配样本、信号与实际值。解释器还需命中预期观察阶段并给出驱动位置。例如寄存器堆错误在第 34 拍上升沿前读到 2，预期为 0。第一个复位沿前无定义，后续每拍都检查沿前与沿后，包括再次复位的那一拍。
 
 ## 供后续核心复用的约定
 

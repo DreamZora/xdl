@@ -48,7 +48,7 @@ def main():
             for pos, version in enumerate(rng.sample(list(paths), 3), 1):
                 with TemporaryDirectory() as tmp:
                     work = Path(tmp)
-                    (work / "input.xdl").write_text(case.source.read_text())
+                    (work / "input.xum").write_text(case.source.read_text())
                     (work / "tb.sv").write_text(bench(case))
                     cold, reuse, peak = timed(paths[version], case, engine, work, prepared[job])
                     rows.append(dict(round=r, top=top, engine=engine, repeats=count,

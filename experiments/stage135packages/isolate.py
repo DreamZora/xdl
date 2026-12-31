@@ -1,4 +1,4 @@
-"""Host fixture. Run only the installed XDL and explicitly selected EDA binaries in bwrap."""
+"""Host fixture. Run only the installed Xumi and explicitly selected EDA binaries in bwrap."""
 import argparse
 import json
 from pathlib import Path
@@ -26,12 +26,12 @@ def runtimes(programs):
     return libs
 
 
-def isolate(xdl, work, tools, ice_root):
+def isolate(xumi, work, tools, ice_root):
     work.mkdir(parents=True, exist_ok=True)
     ivl = tools["iverilog"].parents[1] / "x86_64-linux-gnu/ivl"
     yosys = ice_root / "share/yosys"
     # The Icarus driver uses /bin/sh to connect its native preprocessor and compiler.
-    native = {xdl, Path("/bin/sh"), *tools.values()}
+    native = {xumi, Path("/bin/sh"), *tools.values()}
     libs = runtimes([*native, *(ivl / name for name in ("ivl", "ivlpp", "vvp.tgt", "system.vpi"))])
     files = native | libs | {ivl, ice_root / "share/nextpnr/ice40", Path("/usr/share/tcltk/tcl8.6")}
     for directory in (yosys, yosys / "ice40"):
@@ -43,7 +43,7 @@ def isolate(xdl, work, tools, ice_root):
     custom = {str(p.parent) for p in libs if not str(p).startswith(("/usr/lib/", "/lib"))}
     if custom:
         cmd.extend(["--setenv", "LD_LIBRARY_PATH", ":".join(sorted(custom))])
-    return [*cmd, "--bind", work, work, "--chdir", work, xdl]
+    return [*cmd, "--bind", work, work, "--chdir", work, xumi]
 
 
 def invoke(cmd, *args, error=None):
@@ -56,11 +56,11 @@ def invoke(cmd, *args, error=None):
         raise AssertionError((args, error, result.returncode, result.stderr))
 
 
-def task(xdl, work, tools, folder, *names):
+def task(xumi, work, tools, folder, *names):
     package = work / "package"
     shutil.copytree(ROOT / "extensions" / folder, package)
     lock = work / "lock.json"
-    command = [*xdl, "extensions", "--extension", package]
+    command = [*xumi, "extensions", "--extension", package]
     invoke(command, "--write-lock", lock)
     command += ["--locked", lock, "--trust"]
     for name in names:
@@ -90,8 +90,8 @@ def task(xdl, work, tools, folder, *names):
     return run
 
 
-def io_check(xdl, work, tools):
-    run = task(xdl, work, tools, "ice40/io_native", "iverilog", "vvp")
+def io_check(xumi, work, tools):
+    run = task(xumi, work, tools, "ice40/io_native", "iverilog", "vvp")
     shutil.copytree(HERE / "io", work / "io")
     source = work / "io"
     design = dict(model=tools["yosys"].parents[1] / "share/yosys/ice40/cells_sim.v",
@@ -125,11 +125,11 @@ def io_check(xdl, work, tools):
     return outputs
 
 
-def pll_check(xdl, work, tools):
-    run = task(xdl, work, tools, "lab/pll_native", "iverilog", "vvp", "sta")
+def pll_check(xumi, work, tools):
+    run = task(xumi, work, tools, "lab/pll_native", "iverilog", "vvp", "sta")
     shutil.copytree(ROOT / "examples/stage54pll", work / "pll tests")
     (work / "stage9b").mkdir()
-    for stem in ("SampleReg.xdl", "SampleTop.xdl", "FastToggle.xdl"):
+    for stem in ("SampleReg.xum", "SampleTop.xum", "FastToggle.xum"):
         shutil.copyfile(ROOT / "examples/stage9b" / stem, work / "stage9b" / stem)
     project = work / "pll tests/project.toml"
     contents = project.read_text()
@@ -154,7 +154,7 @@ def pll_check(xdl, work, tools):
                 raise AssertionError(f"{case}: STA {attr}")
         summary[case] = {"edges": len(actual["events"]["RISE"]), "locks": actual["events"]["LOCK"],
                          "clock_check": actual["clock_check"]}
-    verify = [*xdl, "clock_model", project, "--primitive", work / "package/primitive.toml",
+    verify = [*xumi, "clock_model", project, "--primitive", work / "package/primitive.toml",
               "--verify", work / "project/clock"]
     for file, before, after, error in [
         ("actual.sdc", "pll/FAST", "pll/LOCK", "E_CLOCK_BINDING"),
@@ -171,16 +171,16 @@ def pll_check(xdl, work, tools):
     return summary
 
 
-def ihp_check(xdl, work, tools, liberty):
+def ihp_check(xumi, work, tools, liberty):
     cases = {
-        "timing": ("PipeAdd", 82, dict(source="examples/stage10/PipeAdd.xdl",
-                                      clock="examples/stage10/p10.xdlt", ports="examples/stage10/ports.xdlt")),
-        "clockpaths": ("LevelBridge", 4, dict(source="examples/clocks/level.xdl",
-                                               clock="experiments/stage24/generated.xdlt",
+        "timing": ("PipeAdd", 82, dict(source="examples/stage10/PipeAdd.xum",
+                                      clock="examples/stage10/p10.xumt", ports="examples/stage10/ports.xumt")),
+        "clockpaths": ("LevelBridge", 4, dict(source="examples/clocks/level.xum",
+                                               clock="experiments/stage24/generated.xumt",
                                                relation="experiments/stage24/generated.toml")),
-        "dual": ("EventMeter", 124, dict(source="examples/stage61/EventMeter.xdl",
-                                         lib="examples/stage61/Toggle.xdl",
-                                         budgets="examples/stage63/budgets.xdlt",
+        "dual": ("EventMeter", 124, dict(source="examples/stage61/EventMeter.xum",
+                                         lib="examples/stage61/Toggle.xum",
+                                         budgets="examples/stage63/budgets.xumt",
                                          relation="examples/stage63/related.toml")),
     }
     models = {}
@@ -191,9 +191,9 @@ def ihp_check(xdl, work, tools, liberty):
     prior = None
     for suffix, version in [("", "1.2.0"), ("_v13", "1.3.0"), ("_v131", "1.3.1")]:
         package = work / version
-        run = task(xdl, package, tools, f"ihp/sg13g2{suffix}_native", "yosys", "abc", "sta")
+        run = task(xumi, package, tools, f"ihp/sg13g2{suffix}_native", "yosys", "abc", "sta")
         if prior:
-            invoke(xdl, "extensions", "--extension", package / "package", "--locked", prior,
+            invoke(xumi, "extensions", "--extension", package / "package", "--locked", prior,
                    error="E_LOCK")
         prior = package / "lock.json"
         results[version] = {}
@@ -255,7 +255,7 @@ def check(exe, ice_root, eda_root, nextpnr, icestorm, liberty):
     tools.update(yosys=ice_root / "bin/yosys", abc=ice_root / "bin/yosys-abc",
                  nextpnr=nextpnr, icepack=ice_root / "bin/icepack")
     report = {}
-    with tempfile.TemporaryDirectory(prefix="xdl-native-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="xumi-native-") as tmp:
         for name, fn, extra in [("io", io_check, []), ("pll", pll_check, []),
                                 ("product", product, [icestorm]), ("ram", ram, []),
                                 ("ihp", ihp_check, [liberty])]:

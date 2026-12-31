@@ -11,13 +11,13 @@ from .workloads import workloads
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--quick", action="store_true", help="subset without mutations")
     parser.add_argument("--json", type=Path)
     parser.add_argument("--cost", type=Path, help="also measure 101 alternating pairs")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
-    tools = dict(compiler=digest(compiler), xdl=version(compiler, "--version"),
+    tools = dict(compiler=digest(compiler), xumi=version(compiler, "--version"),
                  python=platform.python_version())
     result = dict(quick=args.quick, tools=tools, designs={})
     samples = dict(tools=tools, columns=["pins_ns", "named_ns"], pairs={})

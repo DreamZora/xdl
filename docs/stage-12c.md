@@ -13,7 +13,7 @@
 仅凭两个常量无法知道要构造多宽的线。下游的使用点可能有不同类型，不反推位宽。
 以下三种写法分别给出有效的目标、缺失的目标和试验标注。
 
-```xdl
+```xumi
 // 三个片段分别替换同一模块的主体。cond 是 bit，q 是 uint[W] 输出。
 drive q = cond ? 128 : 127
 
@@ -46,7 +46,7 @@ drive q = v
 | 对照输入 | 基线首错 | 本版结果 |
 | --- | --- | --- |
 | [第二轮 26 题](../experiments/round2/widths/front.py) | 全部拒绝 | 默认版错误码、词元和区间全部相同。试验版只接受 `local` 与 `branches`，其余 24 题按码和词元拒绝，包括原版补丁接受的 `128u8` |
-| [Strip](../experiments/round3/scaling/Strip.xdl) 将内层零改成无类型常量 | 22 行 53 列的内层 `?` 报 `E_TYPE` | 指出选择缺少目标。标注 11 位后，偏置写 2048 在 21 行 44 列报 `E_RANGE` |
+| [Strip](../experiments/round3/scaling/Strip.xum) 将内层零改成无类型常量 | 22 行 53 列的内层 `?` 报 `E_TYPE` | 指出选择缺少目标。标注 11 位后，偏置写 2048 在 21 行 44 列报 `E_RANGE` |
 | Strip 步长改成 `let stride: uint[W] = 5` | 不接受标注 | 同一源码适应 W=4 和 5。改宽到 5 却把步长固定为 4 位，在 28 行 28 列的 `+%` 报 `E_TYPE`。W=2 时在 27 行 31 列的 5 报 `E_RANGE` |
 | [四个命名冲突](../experiments/round2/names/README.md)与 Strip 的 `step`、`pos` | `E_NAME`，只说明需要标识符 | 六个原区间保持不变。提示保留字和可用名字，按建议替换的硬件图仅名称和对应列位置变化 |
 | Strip 第一个 `next` 后插入 `let` | 32 行 9 列报 `E_SYNTAX`，只说期望右花括号 | 同一位置补充应移至 31 行 9 列的 `next` 前。另验 `drive` 后插入 `inst`、`let` 和 `next` |

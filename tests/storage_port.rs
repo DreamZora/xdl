@@ -1,5 +1,5 @@
 use num_bigint::BigUint;
-use xdl::sim::memory::{Bits, Memory, MemoryError, Read, Write};
+use xumi::sim::memory::{Bits, Memory, MemoryError, Read, Write};
 
 #[test]
 fn masked_old_new_hold_and_reset() {

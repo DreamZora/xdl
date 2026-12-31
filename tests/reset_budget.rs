@@ -1,16 +1,16 @@
 #![cfg(feature = "reset-budgets")]
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
-use xdl::{compile_with_timing, dump, project::Project};
+use xumi::{compile_with_timing, dump, project::Project};
 
-const COUNTER: &str = include_str!("../examples/counter/next.xdl");
+const COUNTER: &str = include_str!("../examples/counter/next.xum");
 const RESET: &str = "reset rst relative rising(clk) min -1ps max 200ps";
 
 fn board(top: &str, clause: &str) -> String {
     format!("timing for {top} {{\n {clause}\n clock clk = 10ns\n}}")
 }
 
-fn report(src: &str, file: &str) -> xdl::Result<Value> {
+fn report(src: &str, file: &str) -> xumi::Result<Value> {
     Ok(compile_with_timing("top", src, &Default::default(), &[("board", file)])?.timing_json())
 }
 
@@ -48,7 +48,7 @@ fn signed_window_merges_origins_and_preserves_hardware() {
 
 #[test]
 fn require_the_actual_clock_and_edge_independent_of_polarity() {
-    let src = include_str!("../examples/clocks/level.xdl").replace("async_sync", "sync");
+    let src = include_str!("../examples/clocks/level.xum").replace("async_sync", "sync");
     let file = "timing for LevelBridge { clock clk_src=10ns clock clk_dst=10ns
         reset rst_dst_n relative falling(clk_dst) min 0ns max 2ns }";
     let result = report(&src, file).unwrap();
@@ -87,7 +87,7 @@ fn reject_an_unused_or_misclassified_endpoint_and_two_active_edges() {
     let file = board("Counter", RESET);
     let err = report(&COUNTER.replace("rising(clk)", "both(clk)"), &file).unwrap_err();
     assert!(err.message.contains("single active"), "{err:?}");
-    let unused = include_str!("../experiments/stage63scope/Unused.xdl");
+    let unused = include_str!("../experiments/stage63scope/Unused.xum");
     for target in ["wipe", "spare"] {
         let err = report(unused, &board("Unused", &RESET.replace("rst", target))).unwrap_err();
         assert_eq!(err.code, "E_TIMING_TARGET");
@@ -98,7 +98,7 @@ fn reject_an_unused_or_misclassified_endpoint_and_two_active_edges() {
 
 #[test]
 fn memory_control_is_not_array_initialization() {
-    let ram = include_str!("../examples/storage/ram.xdl");
+    let ram = include_str!("../examples/storage/ram.xum");
     let t = report(ram, &board("Ram", RESET)).unwrap();
     let row = &t["io_budgets"][0];
     assert_eq!(row["register_bits"], 0);
@@ -107,7 +107,7 @@ fn memory_control_is_not_array_initialization() {
 
 #[test]
 fn propagate_through_aliases_and_recount_shared_children_after_edits() {
-    let src = include_str!("../examples/hierarchy/Pair.xdl")
+    let src = include_str!("../examples/hierarchy/Pair.xum")
         .replace("2 * W", "W")
         .replace("in rst:", "in flush:")
         .replace("high(rst)", "high(flush)")
@@ -116,7 +116,7 @@ fn propagate_through_aliases_and_recount_shared_children_after_edits() {
         ("pair".into(), src.clone()),
         (
             "child".into(),
-            include_str!("../examples/hierarchy/Lane.xdl").into(),
+            include_str!("../examples/hierarchy/Lane.xum").into(),
         ),
         ("leaf".into(), COUNTER.into()),
     ]);
@@ -206,10 +206,10 @@ fn repeated_children_cannot_wrap_the_parent_load_count() {
             &files,
             "top",
             &Default::default(),
-            &[("load.xdlt", &board("Double", RESET))],
+            &[("load.xumt", &board("Double", RESET))],
         )
         .unwrap_err();
     assert_eq!(error.code, "E_LIMIT");
-    assert_eq!(error.source.as_deref(), Some("load.xdlt"));
+    assert_eq!(error.source.as_deref(), Some("load.xumt"));
     assert!(error.message.contains("Double.rst"));
 }

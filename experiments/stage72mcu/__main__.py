@@ -10,7 +10,7 @@ import subprocess
 import sys
 from time import perf_counter_ns
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage7d.measure import digest, version
 from . import INPUTS, PINS, ROOT, check, irq_sv, read
 from .cost import measure

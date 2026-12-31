@@ -1,10 +1,11 @@
-"""Call unmodified candidates, keeping project policy outside the selectors."""
+"""Recheck the frozen inputs and exercise the corresponding live selectors."""
 import json
 from hashlib import sha256
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+from ...evidence import read_bytes
 from ...round2.banks import Group, Index
 from ...round2.layout import Plan, View, pack
 from ...round2.resources.report import collect
@@ -16,17 +17,25 @@ from . import SOURCE, Case
 from .oracle import rows
 
 FROZEN = "217f01f3c012c75eddc6501f059434628860239916d16f02e808df733fd1044f"
+FIRST = "7b5c310cf892081f06f5dd67747c54a9a835914ba3125bf2b03831df5323a152"
+TASK = "11bfb5da4c35d7d028a88ec6afae3fcec2082237bfb8e70785789e4447079039"
 MESSAGE = dict(version=1, top=SOURCE.name, emit=EMIT)
 PARTS = (("a", 4), ("b", 3))
 
 
 def freeze():
+    # Check the original submission against the registered candidates, not
+    # against later tools trained on a different naming convention.
     paths = ["experiments/round2/" + x for x in ("layout", "banks", "resources", "known")]
     paths.append("experiments/round1/indices/layout.py")
-    subprocess.run(["git", "diff", "--exit-code", FROZEN, "--", *paths], check=True)
-    subprocess.run(["git", "diff", "--exit-code", "11bfb5da4c35", "--",
-                    *(str(SOURCE.parent / p) for p in ("Allocator.xdl", "oracle.py", "__init__.py"))],
-                   check=True)
+    subprocess.run(["git", "diff", "--exit-code", FROZEN, FIRST, "--", *paths], check=True)
+    folder = "experiments/round3/allocator/"
+    subprocess.run(["git", "diff", "--exit-code", TASK, FIRST, "--",
+                    *(folder + p for p in ("Allocator.xdl", "oracle.py", "__init__.py"))], check=True)
+    if SOURCE.read_bytes() != read_bytes(TASK, folder+"Allocator.xdl"):
+        raise ValueError("allocator input differs from the original")
+    if (SOURCE.parent/"first.json").read_bytes() != read_bytes(FIRST, folder+"first.json"):
+        raise ValueError("first migration result changed")
 
 
 def expand():
@@ -68,14 +77,17 @@ def try_call(fn):
 def probe(binary):
     freeze()
     result = dict(frozen=FROZEN, task="11bfb5da4c35", compiler=sha256(binary.read_bytes()).hexdigest())
-    result["plan"] = try_call(lambda: Plan(SOURCE.name).expand())
+    # Neither the archived name nor its new spelling is in the frozen selector.
+    result["plan"] = try_call(lambda: Plan("Allocator.xdl").expand())
+    if try_call(lambda: Plan(SOURCE.name).expand()) != dict(error="KeyError", message=repr(SOURCE.name)):
+        raise ValueError("unexpected allocator selector result")
     result["unequal"] = try_call(lambda: Group((4, 3), "chain").source())
     result["uniform_leaf"] = Group(2, "chain").topology
     result["fragments"] = try_call(lambda: expand()[1])
     vector = list(rows())
     result["samples"] = len(vector)
     result["rows_sha256"] = sha256(json.dumps(vector, sort_keys=True).encode()).hexdigest()
-    with TemporaryDirectory(prefix="xdl-holdout-") as tmp:
+    with TemporaryDirectory(prefix="xumi-holdout-") as tmp:
         work = Path(tmp)
         files = {SOURCE.name: SOURCE.read_text()}
         (work / SOURCE.name).write_text(files[SOURCE.name])
@@ -100,4 +112,4 @@ def probe(binary):
 
 
 if __name__ == "__main__":
-    print(json.dumps(probe(Path("target/release/xdl").resolve()), indent=2, sort_keys=True))
+    print(json.dumps(probe(Path("target/release/xumi").resolve()), indent=2, sort_keys=True))

@@ -179,7 +179,7 @@ pub(super) fn bench(plan: &Plan) -> String {
     }
     format!(
         r#"`timescale 1ns/1ps
-module xdl_replay_bench;
+module xumi_replay_bench;
   reg [{hi}:0] stimulus;
   reg [{hi}:0] data [0:{last}];
   wire [{out}:0] observed;

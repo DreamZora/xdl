@@ -118,12 +118,12 @@ def verify(work, rtl, target="sv"):
 def check_pair(work, target="sv"):
     """Replay the same stimuli after edits without reusing simulator state."""
     files = {name: (ROOT / "examples" / name).read_text() for name in (
-        "hierarchy/Pair.xdl", "hierarchy/Lane.xdl", "counter/next.xdl"
+        "hierarchy/Pair.xum", "hierarchy/Lane.xum", "counter/next.xum"
     )}
     project = Project()
     for width, stride in ((4, 1), (8, 1), (8, 2), (4, 1)):
         snapshot = files.copy()
-        snapshot["counter/next.xdl"] = files["counter/next.xdl"].replace(
+        snapshot["counter/next.xum"] = files["counter/next.xum"].replace(
             "count +% 1", f"count +% {stride}")
         build = project.build(snapshot, "Pair", {"W": width})
         rtl = build.rtl(target=target)
@@ -163,8 +163,8 @@ endmodule
 
 
 def main(target="sv"):
-    counter = (ROOT / "examples/counter/next.xdl").read_text()
-    build = Project().build({"bank.xdl": bank(), "counter.xdl": counter}, "Bank")
+    counter = (ROOT / "examples/counter/next.xum").read_text()
+    build = Project().build({"bank.xum": bank(), "counter.xum": counter}, "Bank")
     if set(build.definitions) != {"Bank", *EXPECTED}:
         raise AssertionError(f"unexpected specializations: {sorted(build.definitions)}")
     with TemporaryDirectory() as tmp:

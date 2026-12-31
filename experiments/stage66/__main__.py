@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage64ram.__main__ import DESIGN, TIMING, host, run
 from ..stage66route import PACKAGE, PCF, SEEDS
 from . import ARCHIVE, read, validate
@@ -14,7 +14,7 @@ from . import ARCHIVE, read, validate
 def check(work, compiler):
     work.mkdir(parents=True, exist_ok=True)
     require(not any(work.iterdir()), "expected empty workspace")
-    share = Path(os.environ["XDL_ICE_ROOT"])/"share"
+    share = Path(os.environ["XUMI_ICE_ROOT"])/"share"
     task = [*host(work, PACKAGE, compiler), "ice40.ram:timing", "--", *DESIGN, "--compiler", compiler]
     lock = read(work/"ram.lock")
     cases, rejected = {}, {}
@@ -23,7 +23,7 @@ def check(work, compiler):
         return run(*task, "--timing", timing, "--pcf", pcf, "--share", models, "--seed", str(seed),
                    "--out", out, *(["--check"] if compare else []), code=code)
 
-    tight = work/"tight.xdlt"
+    tight = work/"tight.xumt"
     tight.write_text(TIMING.read_text().replace("10ns", "1ns"))
     for seed, timing in [(s, TIMING) for s in SEEDS] + [(41, tight)]:
         name = f"seed{seed}" if timing == TIMING else "violated"
@@ -46,7 +46,7 @@ def check(work, compiler):
         ("missing", "    input offer relative rising(tx_clk) min 0.1ns max 0.2ns\n", "", "incomplete"),
         ("fraction", "10ns", "10.0005ns", "unsupported clock"),
     ):
-        path = work/f"{name}.xdlt"
+        path = work/f"{name}.xumt"
         path.write_text(TIMING.read_text().replace(old, new))
         reject(name, reason, timing=path)
     pins = work/"bad.pcf"
@@ -73,7 +73,7 @@ def check(work, compiler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--out", type=Path)
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()

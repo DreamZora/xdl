@@ -6,10 +6,9 @@ from tempfile import TemporaryDirectory
 import tomllib
 
 from experiments.iteration.standalone import CASES, MEMBERS, PUBLIC
-from experiments.release.__main__ import INDEX, SUMMARY, sums
-from experiments.release_bom import LIBC, SOURCES
+from experiments.release_bom import INDEX, LIBC, SOURCES, SUMMARY, sums
 from experiments.stage72 import TARGET, digest, encode, read_members, require
-from . import RIGHTS, addon, hashes, inputs, manifest
+from . import addon, hashes, inputs, manifest, rights
 
 
 def vendor(files, locked):
@@ -30,7 +29,7 @@ def vendor(files, locked):
 def review(release, kit, materials):
     with TemporaryDirectory() as temp:
         fixed, code, config = inputs(release, Path(temp))
-    require(kit.keys() == fixed.keys() | {"dependencies.json", "release.json", "xdl"}, "kit membership")
+    require(kit.keys() == fixed.keys() | {"dependencies.json", "release.json", release.compiler}, "kit membership")
     for group, given in ((fixed, kit), (code, materials)):
         for name, data in group.items():
             require(given.get(name) == data, f"wrong source or notice: {name}")
@@ -59,7 +58,7 @@ def review(release, kit, materials):
 
     links = report["link"]
     deps = json.loads(kit["dependencies.json"])
-    require(report["compiler"] == meta["sha256"]["xdl"] and meta["rustc"] == links["rustc"].splitlines()[0],
+    require(report["compiler"] == meta["sha256"][release.compiler] and meta["rustc"] == links["rustc"].splitlines()[0],
             "compiler identity")
     require(deps == {key: {field: data[field] for field in ("source", "license", "checksum")}
                      for key, data in links["cargo"].items()}, "target dependency graph")
@@ -89,8 +88,8 @@ def verify(release, reference, dist):
     require(raw == encode(report) and report["archives"].keys() == set(release.archives)
             and sums(report) == trusted and report["commit"] == release.commit and report["builds"] == 2
             and report["version"] == release.version and report["tag"] == release.tag
-            and report["rights"] == RIGHTS and report["relink"]["version"] == release.version
-            and report["isolation"]["version"] == "xdl " + release.version,
+            and report["rights"] == rights(release) and report["relink"]["version"] == release.version
+            and report["isolation"]["version"] == release.compiler + " " + release.version,
             "wrong verification record")
     archives = {k: (dist / k).read_bytes() for k in release.archives}
     require(hashes(archives) == report["archives"], "unrecognized download")

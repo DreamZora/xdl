@@ -1,34 +1,34 @@
 use serde_json::json;
 use std::collections::BTreeMap;
-use xdl::project::Project;
+use xumi::project::Project;
 
 #[test]
 fn pair_follows_local_nodes_to_two_levels_of_specialization() {
     let sources = BTreeMap::from([
         (
             "main".into(),
-            include_str!("../examples/hierarchy/Pair.xdl").into(),
+            include_str!("../examples/hierarchy/Pair.xum").into(),
         ),
         (
             "lane".into(),
-            include_str!("../examples/hierarchy/Lane.xdl").into(),
+            include_str!("../examples/hierarchy/Lane.xum").into(),
         ),
         (
             "leaf".into(),
-            include_str!("../examples/counter/next.xdl").into(),
+            include_str!("../examples/counter/next.xum").into(),
         ),
     ]);
     let build = Project::default()
         .build(&sources, "main", &Default::default())
         .unwrap();
     let project = build.dump();
-    assert_eq!(project["format"], "xdl-project-v1");
+    assert_eq!(project["format"], "xumi-project-v1");
     assert_eq!(project["top"], "Pair");
     let defs = &project["definitions"];
     assert_eq!(defs.as_object().unwrap().len(), 5);
     let top = &defs["Pair"];
     assert_eq!(top["signature"], build.signature());
-    assert_eq!(top["signature"]["format"], "xdl-signature-v1");
+    assert_eq!(top["signature"]["format"], "xumi-signature-v1");
     assert_eq!(top["signature"]["parameters"], json!({"W":8}));
     assert!(top["signature"].get("nodes").is_none());
     assert_eq!(top["signature"]["inputs"]["clk"]["type"], "clock");

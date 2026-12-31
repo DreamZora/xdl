@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 import shutil
 
-from xdl_tools.coverage import require
-from xdl_tools.replay import pack
+from xumi_tools.coverage import require
+from xumi_tools.replay import pack
 from ..stage5.runner import edit
 from ..stage7a.runner import check_hierarchy, invoke
 from ..stage7d.measure import digest
@@ -18,13 +18,13 @@ from ..syntax.verify_rtl import check_language, run, yosys_read
 from . import DUT, HERE, SOURCES, export, reference
 
 FAULTS = {
-    "lose_retry": ("RestartFence.xdl", "next tx_retry = tx_confirmed & !tx_request & (tx_restart | tx_retry)",
+    "lose_retry": ("RestartFence.xum", "next tx_retry = tx_confirmed & !tx_request & (tx_restart | tx_retry)",
                    "next tx_retry = 0"),
-    "early_resume": ("RestartFence.xdl", "rx_retry | rx_confirmed | rx_peer", "rx_retry | rx_peer"),
-    "push_paused": ("RestartMeter.xdl", "offer = offer & !fence.tx_busy", "offer = offer"),
-    "pop_paused": ("RestartMeter.xdl", "consume = link.ready & !fence.tx_busy", "consume = link.ready"),
-    "take_paused": ("RestartMeter.xdl", "take = take & !fence.rx_busy", "take = take"),
-    "repeat": ("Toggle.xdl", "(waiting & take)", "(waiting & !take)"),
+    "early_resume": ("RestartFence.xum", "rx_retry | rx_confirmed | rx_peer", "rx_retry | rx_peer"),
+    "push_paused": ("RestartMeter.xum", "offer = offer & !fence.tx_busy", "offer = offer"),
+    "pop_paused": ("RestartMeter.xum", "consume = link.ready & !fence.tx_busy", "consume = link.ready"),
+    "take_paused": ("RestartMeter.xum", "take = take & !fence.rx_busy", "take = take"),
+    "repeat": ("Toggle.xum", "(waiting & take)", "(waiting & !take)"),
 }
 GRAPH = {DUT.top: dict(fence="RestartFence", queue="EventQueue", link="Toggle"),
          "RestartFence": {}, "EventQueue": {}, "Toggle": {}}
@@ -117,7 +117,7 @@ def trial(root, compiler, name, events):
     bench.prepare(work, DUT, events)
     hardware_results = {key: hardware(work, command, key, samples) for key in FILES}
     if name == "original":
-        fence = work/"RestartFence.xdl"
+        fence = work/"RestartFence.xum"
         original = fence.read_text()
         try:
             fence.write_text(edit(original, "next tx_response = tx_peer", "next tx_response = rx_request"))
@@ -131,7 +131,7 @@ def trial(root, compiler, name, events):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()

@@ -45,7 +45,7 @@ class Builder:
 
     def internal(self):
         self.serial += 1
-        return f"$xdl${self.serial}"
+        return f"$xumi${self.serial}"
 
     def wire(self, width, name=None, *, sync=False, direction=None):
         # User-visible names get RTLIL's leading backslash, including names

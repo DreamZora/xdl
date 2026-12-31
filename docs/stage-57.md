@@ -1,23 +1,23 @@
 # 57　把 SG13G2 时序分析装入独立扩展包
 
-**构建系统传入一个目录，`xdl` 校验并锁定内容。** 运行静态时序分析时，调用方再显式选择可信的外部任务。[ihp.sg13g2](../extensions/ihp/sg13g2/package.toml) 登记器件、寄存器、工具与分析程序。编译器和解释器不依赖工艺库，不自动执行包内代码。没有新增时钟语法。
+**构建系统传入一个目录，`xumi` 校验并锁定内容。** 运行静态时序分析时，调用方再显式选择可信的外部任务。[ihp.sg13g2](../extensions/ihp/sg13g2/package.toml) 登记器件、寄存器、工具与分析程序。编译器和解释器不依赖工艺库，不自动执行包内代码。没有新增时钟语法。
 
 ## 两个任务
 
-在仓库根构建 `cargo build --locked --release --bin xdl`。使用 Python 3.11+、Yosys 0.52、ABC 和 OpenSTA 2.0.17。先[准备三个固定版本的 Liberty 文件](../experiments/sta_probe/ihp/README.md#复现)，将目录设为环境变量 `XDL_LIBERTY`。包只记录库的要求和摘要，不分发这些文件。
+在仓库根构建 `cargo build --locked --release --bin xumi`。使用 Python 3.11+、Yosys 0.52、ABC 和 OpenSTA 2.0.17。先[准备三个固定版本的 Liberty 文件](../experiments/sta_probe/ihp/README.md#复现)，将目录设为环境变量 `XUMI_LIBERTY`。包只记录库的要求和摘要，不分发这些文件。
 
 ```sh
 out=$(mktemp -d)
 pkg=extensions/ihp/sg13g2
-target/release/xdl --extension "$pkg" --emit extension-lock -o "$out/sg.lock"
-set -- python3 -m xdl_tools extensions --extension "$pkg" --locked "$out/sg.lock"
-"$@" --run ihp.sg13g2:timing -- examples/stage10/PipeAdd.xdl \
-  --timing examples/stage10/p10.xdlt --timing examples/stage10/ports.xdlt \
-  --liberty "$XDL_LIBERTY" --out "$out/add"
-"$@" --run ihp.sg13g2:clockpaths -- examples/clocks/level.xdl \
-  --timing experiments/stage24/generated.xdlt --relation experiments/stage24/generated.toml \
+target/release/xumi --extension "$pkg" --emit extension-lock -o "$out/sg.lock"
+set -- python3 -m xumi_tools extensions --extension "$pkg" --locked "$out/sg.lock"
+"$@" --run ihp.sg13g2:timing -- examples/stage10/PipeAdd.xum \
+  --timing examples/stage10/p10.xumt --timing examples/stage10/ports.xumt \
+  --liberty "$XUMI_LIBERTY" --out "$out/add"
+"$@" --run ihp.sg13g2:clockpaths -- examples/clocks/level.xum \
+  --timing experiments/stage24/generated.xumt --relation experiments/stage24/generated.toml \
   --corner fast_1p32V_m40C --corner typ_1p20V_25C --corner slow_1p08V_125C \
-  --liberty "$XDL_LIBERTY" --out "$out/paths"
+  --liberty "$XUMI_LIBERTY" --out "$out/paths"
 ```
 
 分别查看 `$out/add/report.json` 和 `$out/paths/report.json`。重验时将对应的 `--out DIR` 换成 `--verify-report DIR/report.json`。两条命令在上述输入都满足约束。前者每角检查 41 对起止点的 min 和 max。后者每角只查两级同步链的 4 项，整机保留 `full_design: not_run`。单钟默认查三角，双钟默认只查典型角。
@@ -43,5 +43,5 @@ set -- python3 -m xdl_tools extensions --extension "$pkg" --locked "$out/sg.lock
 ```sh
 python3 -m unittest discover -s experiments/stage57precision -t .
 python3 -m unittest discover -s experiments/stage57sta -t .
-python3 -m experiments.stage57sta --compiler target/release/xdl --liberty "$XDL_LIBERTY" --compare
+python3 -m experiments.stage57sta --compiler target/release/xumi --liberty "$XUMI_LIBERTY" --compare
 ```

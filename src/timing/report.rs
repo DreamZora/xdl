@@ -70,7 +70,7 @@ fn report(d: &Design, timing: &TimingIr) -> Value {
         }
     }
     let mut result = json!({
-        "format":"xdl-timing-v1", "level":"L0", "scenario":"default",
+        "format":"xumi-timing-v1", "level":"L0", "scenario":"default",
         "module":d.module, "instance":d.module, "source":d.source, "parameters":parameters,
         "clocks":clocks, "requirements":requirements,
         "io_budgets":timing.io.values().map(|b|b.json()).collect::<Vec<_>>(),

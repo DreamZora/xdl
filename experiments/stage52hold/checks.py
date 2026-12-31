@@ -11,7 +11,7 @@ from .oracle import FAULTS
 
 
 def sources(style):
-    return {p.name: digest(p.read_bytes()) for p in sorted((HERE/style).glob("*.xdl"))}
+    return {p.name: digest(p.read_bytes()) for p in sorted((HERE/style).glob("*.xum"))}
 
 
 def check_structure(top, params, style, exe):
@@ -77,8 +77,8 @@ def mutations(top, style):
 
 
 def faults(style, top, params, programs):
-    originals = {p.name: p.read_text() for p in (HERE/style).glob("*.xdl")}
-    name = top+".xdl"
+    originals = {p.name: p.read_text() for p in (HERE/style).glob("*.xum")}
+    name = top+".xum"
     results = {}
     with TemporaryDirectory() as directory:
         path = Path(directory)

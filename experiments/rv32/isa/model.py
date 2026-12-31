@@ -1,4 +1,4 @@
-"""Architectural RV32I interpreter. No timing, XDL or R1 decoder dependencies."""
+"""Architectural RV32I interpreter. No timing, Xumi or R1 decoder dependencies."""
 
 from dataclasses import dataclass
 from struct import unpack_from

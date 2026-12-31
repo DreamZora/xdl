@@ -5,8 +5,8 @@ from pathlib import Path
 from shutil import copyfile, copytree
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
-from xdl_tools.project import ProjectError, build, digest
+from xumi_tools.coverage import require
+from xumi_tools.project import ProjectError, build, digest
 from ..stage76 import inventory
 
 

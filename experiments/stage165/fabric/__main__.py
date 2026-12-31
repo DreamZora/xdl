@@ -38,7 +38,7 @@ def review(work, exe, folder):
         initial = {k: event[k] for k in ('index', 'phase', 'signal', 'expected', 'actual')}
         expected = [2, 'before', 'accepted', 2, 1] if task == 'feature' else [5, 'after', 'count_a', 3, 2]
         require(list(initial.values()) == expected, initial)
-    for path in (folder/'solution').glob('*.xdl'):
+    for path in (folder/'solution').glob('*.xum'):
         require(path.name in spec['edit'], ('out of scope', path.name))
         copy(path, work/('ref-'+path.name))
     for test in ('solution', 'mutant'):
@@ -64,14 +64,14 @@ def main():
         with TemporaryDirectory() as directory:
             work = Path(directory)
             for src in [HERE/'project', folder/'start']:
-                for path in src.glob('*.xdl'):
+                for path in src.glob('*.xum'):
                     copy(path, work)
             initial, fault = review(work, exe, folder)
             if task == 'refactor':
                 original = results['feature']['start']  # Same exact files in both starts.
             else:
                 original = evaluate(exe, task, work, original=True, **options)
-            for path in (folder/'solution').glob('*.xdl'):
+            for path in (folder/'solution').glob('*.xum'):
                 copy(path, work)
             final = score(exe, task, work, **options)
             results[task] = dict(initial=initial, start=original, solution=final, mutation=fault)

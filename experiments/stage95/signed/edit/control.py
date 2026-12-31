@@ -29,7 +29,7 @@ def main():
 
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        (work / SOURCE).write_text((HERE / "sint.xdl").read_text())
+        (work / SOURCE).write_text((HERE / "sint.xum").read_text())
         error = simulate(work, [baseline, SOURCE], list(vectors(3, 2, original=True)))
         equal(error.startswith(f"{SOURCE}:2:17: E_SYNTAX:") and "got sint" in error, True, error)
         print("baseline:", error)

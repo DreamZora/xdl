@@ -1,4 +1,4 @@
-"""Compare original XDL outputs to separate enable and LUT simulation views."""
+"""Compare original Xumi outputs to separate enable and LUT simulation views."""
 
 import argparse
 from collections import Counter
@@ -34,16 +34,16 @@ endmodule
 
 def check_reference(work, exe, top, rows):
     flags = ["--library-root", STDLIB]
-    cmd = [exe, HERE / (top + ".xdl"), *flags]
+    cmd = [exe, HERE / (top + ".xum"), *flags]
     sources = json.loads(call(work, *cmd, "--emit", "sources"))
     module, = [m for m in sources["files"] if m["name"] == "mask_merge"]
-    require(module["key"] == "std.bits" and module["path"] == str(STDLIB / "std/mask_merge.xdl"), module)
+    require(module["key"] == "std.bits" and module["path"] == str(STDLIB / "std/mask_merge.xum"), module)
     if top == "PatchRegister":
         interpreted(work, exe, 8, cmd[1], flags, rows, False)
         prefix = (work / "stimuli.jsonl").read_text().splitlines()[:8]
     else:
         samples = [(list(inputs.values()), outputs) for inputs, outputs in rows]
-        events(work, [exe, HERE / "Unknown.xdl", *flags], samples, 8)
+        events(work, [exe, HERE / "Unknown.xum", *flags], samples, 8)
         prefix = (work / "inputs.jsonl").read_text().splitlines()[2:3]
     require([json.loads(s) for s in prefix] ==
             [json.loads(s) for s in (HERE / (top + ".jsonl")).read_text().splitlines()], top)
@@ -135,7 +135,7 @@ def replay(work, exe, top):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
     exe = args.compiler.resolve(strict=True)

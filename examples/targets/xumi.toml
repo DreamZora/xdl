@@ -1,0 +1,11 @@
+version = 1
+top = "demo"
+source = "demo.xum"
+
+[tests]
+both = "both.jsonl"
+
+[target]
+device = "slow.toml"
+primitive = "buffer.toml"
+toolchain = "opensta.toml"

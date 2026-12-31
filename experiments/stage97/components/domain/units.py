@@ -20,7 +20,7 @@ def decode(work, compiler, engine):
                     inputs.append((addr, enable))
                     text.append(json.dumps(dict(inputs=dict(addr=addr, enable=enable))))
             (work / "pins.jsonl").write_text("\n".join(text) + "\n")
-            cmd = [compiler, LIB / "trial/bank_split.xdl", "-P", f"L={low}", "-P", f"H={high}"]
+            cmd = [compiler, LIB / "trial/bank_split.xum", "-P", f"L={low}", "-P", f"H={high}"]
             result = invoke(work, cmd, "--engine", engine, "--sim", "pins.jsonl")
             replies = [json.loads(line) for line in success(result).splitlines()]
             require(replies.pop() == dict(samples=len(inputs), checked=0, status="ok", engine=engine),
@@ -54,7 +54,7 @@ def release(work, compiler, n):
     payload = [dict(inputs=dict(clk=clock, rst_n=rst), expect=dict(ready=ready))
                for clock, rst, ready in levels()]
     (work / "steps.jsonl").write_text("".join(json.dumps(p) + "\n" for p in payload))
-    cmd = [compiler, LIB / "trial/reset_ready.xdl", "-P", f"N={n}"]
+    cmd = [compiler, LIB / "trial/reset_ready.xum", "-P", f"N={n}"]
     result = invoke(work, cmd, "--events", "steps.jsonl")
     lines = success(result).splitlines()
     require(json.loads(lines.pop()) == dict(engine="interpreter", status="ok", checked=len(payload),

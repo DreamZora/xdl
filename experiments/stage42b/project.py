@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from xdl_tools.project import build, digest, encoded, resolve
+from xumi_tools.project import build, digest, encoded, resolve
 
 from ..stage39b.shared import require
 from ..stage39cost.__main__ import command
@@ -14,7 +14,7 @@ from . import Choice, hexdigest, inputs
 
 MANIFEST = b'''version = 1
 top = "Ram"
-source = "Ram.xdl"
+source = "Ram.xum"
 
 [images]
 DATA = "data.hex"
@@ -71,7 +71,7 @@ class Catalog:
                     result["trace_sha256"] == context["trace_sha256"], "incomplete digital evidence")
         measurement = dict(tools=tools, input=context, target=choice.target, result=result)
         files.update({
-            "xdl.toml": MANIFEST,
+            "xumi.toml": MANIFEST,
             "device.toml": package("device", choice.target, placement=result["placement"]),
             "primitive.toml": package("primitive", "memory", model=result["model"]),
             "toolchain.toml": package("toolchain", choice.variant, emit=choice.emit,
@@ -94,14 +94,14 @@ def select(catalog, choice, compiler, output, cache=None):
         files, trace, evidence = catalog.identify(choice, digest(compiler))
         for name, contents in files.items():
             (work / name).write_bytes(contents)
-        manifest = work / "xdl.toml"
+        manifest = work / "xumi.toml"
         built = build(manifest, compiler, cache=cache, write_lock=True)
         resolve(manifest).verify_lock()
         unit = built.report["units"]["@root"]
         require(unit["traces"] == {"readback": trace}, "incorrect cached trace")
         # Common project artifacts omit RTLIL. Always generate the selected file
         # via the actual CLI, even on a cache hit. SV has a second in-project copy.
-        data, _ = command(work, compiler, "Ram.xdl", "--image", "DATA=data.hex", "--emit", choice.emit)
+        data, _ = command(work, compiler, "Ram.xum", "--image", "DATA=data.hex", "--emit", choice.emit)
         require(digest(compiler) == built.report["compiler_sha256"] == evidence["input"]["compiler_sha256"],
                 "changed compiler")
         require(hexdigest(data) == evidence["input"]["output_sha256"], "incorrect selected output")
@@ -112,7 +112,7 @@ def select(catalog, choice, compiler, output, cache=None):
         summary = dict(choice=asdict(choice), emit=choice.emit, file=filename,
                        archive_sha256=catalog.sha256,
                        compiler_sha256=built.report["compiler_sha256"], artifacts=unit["sha256"],
-                       trace=trace, key=unit["key"], lock=digest(work / "xdl.lock"),
+                       trace=trace, key=unit["key"], lock=digest(work / "xumi.lock"),
                        output_sha256=hexdigest(data), measurement_sha256=digest(work / "measurement.json"),
                        device=evidence["result"])
         (work / "selection.json").write_bytes(encoded(summary))

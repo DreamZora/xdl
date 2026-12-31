@@ -15,8 +15,8 @@ from .native import budget
 
 def message(work, n):
     project(work, n)
-    files = sorted(p.name for p in work.glob("*.xdl") if p.stem != TOP)
-    return dict(version=1, top="Fabric.xdl", libs=files, images=IMAGES, emit=["sv"])
+    files = sorted(p.name for p in work.glob("*.xum") if p.stem != TOP)
+    return dict(version=1, top="Fabric.xum", libs=files, images=IMAGES, emit=["sv"])
 
 
 def boundary(w, compiler, counts, timing):
@@ -27,7 +27,7 @@ def boundary(w, compiler, counts, timing):
                 f.unlink()
             msg = message(w, n)
             if timing:
-                msg.update(timing=["clock.xdlt"])
+                msg.update(timing=["clock.xumt"])
             else:
                 msg.update(sim="vectors.jsonl")
                 stimulus(w, n, 4)
@@ -49,7 +49,7 @@ def cycle(w, compiler, n, edits):
     msg = message(w, n)
     stimulus(w, n, 4)
     sim = msg | dict(sim="vectors.jsonl")
-    path = w/"Fabric.xdl"
+    path = w/"Fabric.xum"
     normal = path.read_text()
     swapped = group(TOP, layout(n), swap=True)
     broken = group(TOP, layout(n), broken=True)
@@ -96,7 +96,7 @@ def cycle(w, compiler, n, edits):
 
 def main():
     cli = argparse.ArgumentParser()
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--quick", action="store_true")
     cli.add_argument("--legacy-records", action="store_true",
                      help="check the pre-stage-23 expansion guard with a historical compiler")

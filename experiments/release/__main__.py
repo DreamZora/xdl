@@ -4,7 +4,7 @@ from pathlib import Path
 
 from .. import release_migration as migration
 from .. import release_tools as tools
-from ..release_bom import PACKAGE as MATERIALS, review as materials
+from ..release_bom import INDEX, SUMMARY, PACKAGE as MATERIALS, review as materials, sums
 from ..release_perf import report as perf
 from ..release_perf.diagnose import diagnose
 from ..release_std import archive as library
@@ -15,8 +15,6 @@ from .acceptance import REPORT, audit, verify_matrix
 from .build import HERE, pair
 
 KIT = "xdl-1.0.0-linux-x86_64.tar.gz"
-SUMMARY = "verification.json"
-INDEX = "SHA256SUMS"
 
 
 def library_scope(catalog):
@@ -83,11 +81,6 @@ def audit_release():
                 platform="x86_64-unknown-linux-gnu", compiler=sha, checks=checks,
                 archives={KIT: meta["sha256"], MATERIALS: companion["archive"]},
                 receipts={str(p.relative_to(HERE.parents[1])): digest(p.read_bytes()) for p in receipts})
-
-
-def sums(report):
-    items = {**report["archives"], SUMMARY: digest(encode(report))}
-    return "".join(f"{sha}  {name}\n" for name, sha in sorted(items.items())).encode()
 
 
 def verify_assets(root, report):

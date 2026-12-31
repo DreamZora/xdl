@@ -19,11 +19,11 @@ endmodule
 
 module Monitor(input clk, rst, valid_in, ready_out, input [7:0] data_in,
                input ready_in, valid_out, input [7:0] data_out,
-               output reg xdl_trigger, output xdl_ok);
+               output reg xumi_trigger, output xumi_ok);
     reg [7:0] offered;
     always @(posedge clk) begin
-        xdl_trigger <= !rst && valid_out && !ready_out;
+        xumi_trigger <= !rst && valid_out && !ready_out;
         offered <= data_out;
     end
-    assign xdl_ok = valid_out && data_out == offered;
+    assign xumi_ok = valid_out && data_out == offered;
 endmodule

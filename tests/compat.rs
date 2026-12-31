@@ -8,7 +8,7 @@ struct Fixture(PathBuf);
 
 impl Fixture {
     fn new(name: &str) -> Self {
-        let root = std::env::temp_dir().join(format!("xdl compat {name} {}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("xumi compat {name} {}", std::process::id()));
         fs::create_dir(&root).unwrap();
         Self(root)
     }
@@ -20,7 +20,7 @@ impl Fixture {
     }
 
     fn invoke(&self, args: &[&str], code: Option<&str>) -> Value {
-        let output = Command::new(env!("CARGO_BIN_EXE_xdl"))
+        let output = Command::new(env!("CARGO_BIN_EXE_xumi"))
             .current_dir(&self.0)
             .env_clear()
             .args(args)
@@ -105,7 +105,7 @@ version="2.0.0"
 [dependencies]
 old="../old"
 [[tasks.describe.steps]]
-tool="xdl"
+tool="xumi"
 args=["${input.source}", "--emit", "signature"]
 stdout="text"
 "#,
@@ -161,7 +161,7 @@ const MIGRATE: &[&str] = &[
     "migrate",
     "v1",
     "v2",
-    "app/xdl.toml",
+    "app/xumi.toml",
     "--out",
     "installed",
 ];
@@ -171,12 +171,12 @@ const VECTOR: &str = r#"{"inputs":{"x":9,"en":1},"expect":{"y":9}}"#;
 fn build_pair(name: &str) -> Fixture {
     let f = Fixture::new(name);
     for root in ["v1", "v2"] {
-        let file = format!("{root}/app/xdl.toml");
+        let file = format!("{root}/app/xumi.toml");
         f.write(
             &file,
             r#"version=1
 top="sample"
-source="top.xdl"
+source="top.xum"
 library_roots=["../deps"]
 [tests]
 suite="pins.jsonl"
@@ -184,7 +184,7 @@ suite="pins.jsonl"
         );
         f.write(&format!("{root}/app/pins.jsonl"), VECTOR);
         f.write(
-            &format!("{root}/app/top.xdl"),
+            &format!("{root}/app/top.xum"),
             &format!("// {root}\n{SOURCE}"),
         );
         f.write(
@@ -200,7 +200,7 @@ suite="pins.jsonl"
 fn do_not_publish_a_pin_reorder_or_changed_expectations() {
     let f = build_pair("interface");
     f.write(
-        "v2/app/top.xdl",
+        "v2/app/top.xum",
         &SOURCE.replace("in x:uint[8],in en:bit", "in en:bit,in x:uint[8]"),
     );
     let e = f.invoke(MIGRATE, Some("E_COMPAT"));
@@ -209,11 +209,11 @@ fn do_not_publish_a_pin_reorder_or_changed_expectations() {
     // Both altered test and design pass on their own, but they no longer
     // establish the same contract.
     f.write(
-        "v2/app/top.xdl",
+        "v2/app/top.xum",
         &SOURCE.replace("en ? x : 0", "en ? 7 : 0"),
     );
     f.write("v2/app/pins.jsonl", &VECTOR.replace("\"y\":9", "\"y\":7"));
-    f.invoke(&["project", "v2/app/xdl.toml", "--locked"], None);
+    f.invoke(&["project", "v2/app/xumi.toml", "--locked"], None);
     f.invoke(MIGRATE, Some("E_COMPAT"));
     assert!(!f.0.join("installed").exists());
     f.write("v2/app/pins.jsonl", VECTOR);
@@ -229,9 +229,9 @@ fn do_not_copy_outside_an_explicit_root() {
     let mut short = MIGRATE.to_vec();
     short[2] = "v1/app";
     short[3] = "v2/app";
-    short[4] = "xdl.toml";
+    short[4] = "xumi.toml";
     f.invoke(&short, Some("E_INPUT"));
-    short[4] = "../v1/app/xdl.toml";
+    short[4] = "../v1/app/xumi.toml";
     f.invoke(&short, Some("E_REQUEST"));
     assert!(!f.0.join("installed").exists());
 }
@@ -246,9 +246,9 @@ fn rollback_checks_standby_even_when_the_new_tree_is_broken() {
     assert!(install.join("active/deps").is_dir());
     assert!(!install.join("active/deps/private").exists());
     f.invoke(MIGRATE, Some("E_OUTPUT"));
-    let old = fs::read_to_string(f.0.join("v1/app/top.xdl")).unwrap();
-    let current = "installed/active/app/top.xdl";
-    let previous = "installed/standby/app/top.xdl";
+    let old = fs::read_to_string(f.0.join("v1/app/top.xum")).unwrap();
+    let current = "installed/active/app/top.xum";
+    let previous = "installed/standby/app/top.xum";
     f.write(current, "bad edit");
     f.write(previous, &format!("// same behavior, but edited\n{old}"));
     let undo = ["compat", "rollback", "installed"];
@@ -259,7 +259,7 @@ fn rollback_checks_standby_even_when_the_new_tree_is_broken() {
     assert_eq!(fs::read_to_string(f.0.join(current)).unwrap(), old);
     assert_eq!(fs::read_to_string(f.0.join(previous)).unwrap(), "bad edit");
     f.invoke(
-        &["project", "installed/active/app/xdl.toml", "--locked"],
+        &["project", "installed/active/app/xumi.toml", "--locked"],
         None,
     );
 }
@@ -268,14 +268,14 @@ fn rollback_checks_standby_even_when_the_new_tree_is_broken() {
 fn task_input_renames_block_an_otherwise_valid_migration() {
     let f = build_pair("tasks");
     for root in ["v1", "v2"] {
-        let manifest = format!("{root}/app/xdl.toml");
+        let manifest = format!("{root}/app/xumi.toml");
         let text = fs::read_to_string(f.0.join(&manifest)).unwrap();
         f.write(&manifest, &format!("extensions=[\"pkg\"]\n{text}"));
         let task = r#"schema=2
 name="toolbox"
 version="1.0.0"
 [[tasks.emit.steps]]
-tool="xdl"
+tool="xumi"
 args=["${input.source}", "--emit", "signature"]
 stdout="pins.json"
 "#;

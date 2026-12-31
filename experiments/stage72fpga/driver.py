@@ -1,4 +1,4 @@
-"""Launch each independent execution with the same explicitly selected xdl."""
+"""Launch each independent execution with the same explicitly selected xumi."""
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import os
 from pathlib import Path
@@ -27,11 +27,11 @@ def identity(program, development):
 
 def task(work, name, program, ecp_root):
     args = ["--compiler", program]
-    env = dict(os.environ, XDL=str(program), XDL_COMPILER=str(program))
+    env = dict(os.environ, XUMI=str(program), XUMI_COMPILER=str(program))
     modules = dict(short="stage72fpga.logical", machine="stage72fpga.logical",
                    hardware="stage72fpga.hardware", ecp="stage33a", ice="stage33b")
     if name == "ecp":
-        env.update(XDL_ECP_ROOT=str(ecp_root), PATH=str(ecp_root / "bin") + os.pathsep + env["PATH"])
+        env.update(XUMI_ECP_ROOT=str(ecp_root), PATH=str(ecp_root / "bin") + os.pathsep + env["PATH"])
         args.extend(["--work", work / name])
     else:
         args.extend(["--out", work / name])
@@ -51,7 +51,7 @@ def run(work, program, root, quick=False, development=False):
     save(work / "invocation.json", dict(compiler=str(program), program=binary, harness=source,
                                          harness_git=version("git", "-C", ROOT, "rev-parse", "HEAD"),
                                          argv=sys.argv, ecp_root=str(root.resolve()),
-                                         ice_root=os.environ.get("XDL_ICE_ROOT", "/usr")))
+                                         ice_root=os.environ.get("XUMI_ICE_ROOT", "/usr")))
     costs = {"short": task(work, "short", program, None)}
     if not quick:
         root = root.resolve(strict=True)

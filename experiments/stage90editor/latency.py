@@ -10,7 +10,7 @@ from statistics import median
 import sys
 from time import perf_counter_ns
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..editor.test_server import LspClient
 from ..stage86projects import IMAGE, LEAF, WORKSPACE
 
@@ -25,13 +25,13 @@ def sample(compiler, cpu):
     try:
         root = client.root
         shutil.copytree(WORKSPACE, root, dirs_exist_ok=True)
-        paths = [root / name for name in ("Capture.xdl", LEAF, IMAGE)]
+        paths = [root / name for name in ("Capture.xum", LEAF, IMAGE)]
         top, leaf, image = [p.as_uri() for p in paths]
         original = {p.as_uri(): p.read_text() for p in paths}
         bad = {leaf: original[leaf].replace(">= limit", ">= missing"),
                image: original[image].replace("20", "zz")}
         versions = {}
-        client.start("--project", root / "xdl.toml", compiler=compiler)
+        client.start("--project", root / "xumi.toml", compiler=compiler)
         for uri, text in original.items():
             client.open(uri, text)
             versions[uri] = 1
@@ -65,7 +65,7 @@ def sample(compiler, cpu):
             client.assertEqual(p.read_text(), original[p.as_uri()])
         return dict(cpu=cpu, load=[load, os.getloadavg()[0]], python=sys.version.split()[0],
                     program=sha256(compiler.read_bytes()).hexdigest(), editor_peak_kib=peak,
-                    editor=sha256(Path("xdl_tools/editor/diagnostics.py").read_bytes()).hexdigest(),
+                    editor=sha256(Path("xumi_tools/editor/diagnostics.py").read_bytes()).hexdigest(),
                     samples_ns=samples)
     finally:
         client.doCleanups()

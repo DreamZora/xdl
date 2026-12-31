@@ -20,9 +20,9 @@ def invoke(cmd, *args, code=0):
 
 
 def exercise(root, cmd, engine):
-    source = (HERE / 'dispatcher.xdl').read_text()
+    source = (HERE / 'dispatcher.xum').read_text()
     plan = (HERE / 'return.toml').read_text()
-    dut = root / 'dispatcher.xdl'
+    dut = root / 'dispatcher.xum'
     script = root / 'return.toml'
     saved = root / 'report.json'
     dut.write_text(source)
@@ -130,7 +130,7 @@ def compare_hardware(compiler, root, trace):
             expected = ({k: word(pins[k], w) for k, w in outputs.items()} if pins else
                         dict(ready='x', done='x', reply='x'*8, retired='0'))
             rows.append((dict(sample['inputs'], clk=clock), expected))
-    source = root / 'dispatcher.xdl'
+    source = root / 'dispatcher.xum'
     case = Case('feedback', 'dispatcher', source.read_text(), inputs, outputs, {}, rows, {})
     for fmt, language in [('v', '-g2005'), ('sv', '-g2012')]:
         design = invoke([compiler], source, '--emit', fmt)

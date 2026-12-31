@@ -1,0 +1,4 @@
+library tables {
+    export dual_rw from "dual_rw.xum"
+    private table_word from "table_word.xum"
+}

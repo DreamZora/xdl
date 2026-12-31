@@ -94,7 +94,7 @@ def read_design(target):
 
 
 def build(folder, compiler, case, target, *, synthesize=True, check_rtl=True):
-    """Measure cold XDL and Yosys separately. Re-read and replay the same bytes."""
+    """Measure cold Xumi and Yosys separately. Re-read and replay the same bytes."""
     cmd = ["/usr/bin/env", "PATH=", compiler, *command(case.folder, "Mcu"), "--emit", target]
     source, stats = cold(case.folder, cmd)
     # The CLI uses source-relative paths. Every output is produced in isolation.

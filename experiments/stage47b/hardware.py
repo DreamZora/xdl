@@ -2,7 +2,7 @@
 from hashlib import sha256
 import json
 
-from xdl_tools.resources.synthesis import mapped_counts
+from xumi_tools.resources.synthesis import mapped_counts
 from ..baselines.runner import DIRECT, check_cells, replay_hw
 from ..stage7a.runner import check_hierarchy, check_ports
 from ..syntax.verify_rtl import check_language, run, write_dut, yosys_read

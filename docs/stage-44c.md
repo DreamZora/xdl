@@ -1,14 +1,14 @@
 # 44c · 同名库的绑定顺序与增量恢复
 
-**已修复一个会拒绝合法工程的缺陷。** 两个库都声明 `library Math`，各自导出 `Cell`。给第一份库绑定逻辑键的 `import` 恰好在第二份库的成员中。此前仅交换顶层两行导入就会改变编译成败。修复沿用[既有的名字规则](logical-libraries.md#名字身份与边界)，没有改变 XDL 语法、硬件行为或可见性。
+**已修复一个会拒绝合法工程的缺陷。** 两个库都声明 `library Math`，各自导出 `Cell`。给第一份库绑定逻辑键的 `import` 恰好在第二份库的成员中。此前仅交换顶层两行导入就会改变编译成败。修复沿用[既有的名字规则](logical-libraries.md#名字身份与边界)，没有改变 Xumi 语法、硬件行为或可见性。
 
 ## 为什么旧版会漏读
 
-[七文件用例](../experiments/stage44c/fixture/Top.xdl)只有一路输入和两路输出。顶层直接调用第一份库，又通过 Host.Wrap 调用第二份库。第二份库的 [WrapCell](../experiments/stage44c/fixture/WrapCell.xdl) 写 `import common.src as First`，实际指向第一份库。两个调用共用定义 `common$src$$Cell`，第二份库自身是 `Math$$Cell`。
+[七文件用例](../experiments/stage44c/fixture/Top.xum)只有一路输入和两路输出。顶层直接调用第一份库，又通过 Host.Wrap 调用第二份库。第二份库的 [WrapCell](../experiments/stage44c/fixture/WrapCell.xum) 写 `import common.src as First`，实际指向第一份库。两个调用共用定义 `common$src$$Cell`，第二份库自身是 `Math$$Cell`。
 
 | 顶层源码顺序 | 修复前从顶层加载 | 修复后 |
 | --- | --- | --- |
-| Host、Math | 只收集 6 份源码。漏掉 WrapCell，报 `second.xdl` 第 1 行第 9 列 `E_LIBRARY` | 7 份，两个输入均通过 |
+| Host、Math | 只收集 6 份源码。漏掉 WrapCell，报 `second.xum` 第 1 行第 9 列 `E_LIBRARY` | 7 份，两个输入均通过 |
 | Math、Host | 7 份，两个输入均通过 | 7 份，两个输入均通过 |
 
 旧加载器把同名索引的后续成员推迟到发现消歧键之后读取。该键偏偏来自被推迟的成员。[修复 58ad454](../src/project/imports.rs)以逻辑路径去重，依次读取实际引用的索引和成员头，最后统一检查名字、公开性和环。未引用的映射仍不读取。导入图不完整时，实际缺件可能早于重名错误被发现。命令行和 V1 在展开前检查物理文件身份，遇到指回原目录的符号链接在首次重复即停止。纯内存加载不访问主机，使用文件系统回调的宿主也要按身份拒绝别名。
@@ -26,9 +26,9 @@
 export CARGO_TARGET_DIR="$PWD/target/p44c"
 cargo test --locked --test library_regressions --test logical_libraries --test logical_session \
   --test source_libraries --test import_session --test replay_bundle --test project_cache
-cargo build --release --locked --bin xdl
-export XDL_COMPILER="$CARGO_TARGET_DIR/release/xdl"
-( cd experiments/stage44c/fixture && "$XDL_COMPILER" Top.xdl --library common.src=first.xdl --sim both.jsonl )
+cargo build --release --locked --bin xumi
+export XUMI_COMPILER="$CARGO_TARGET_DIR/release/xumi"
+( cd experiments/stage44c/fixture && "$XUMI_COMPILER" Top.xum --library common.src=first.xum --sim both.jsonl )
 for suite in stage44c logical_project import_project stage14; do
     python3 -m unittest discover -s "experiments/$suite" -t .
 done

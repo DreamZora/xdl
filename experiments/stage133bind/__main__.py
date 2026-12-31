@@ -10,7 +10,7 @@ from .sandbox import isolate
 
 EXAMPLE = Path("examples/stage54bind")
 IV, VVP = "/usr/bin/iverilog", "/usr/bin/vvp"
-BIND = ["/xdl", "bind", "Bank.xdl", "--extension", "local", "--device", "lab"]
+BIND = ["/xumi", "bind", "Bank.xum", "--extension", "local", "--device", "lab"]
 VERIFY = ["--verify", "--iverilog", IV, "--vvp", VVP]
 
 
@@ -32,7 +32,7 @@ def run(cmd, *args, error=None):
 def inspect(out, checked):
     report = json.loads((out / "binding.json").read_text())
     status = "passed" if checked else "not_run"
-    require(report["format"] == "xdl-physical-bind-v1" and report["top"] == "Bank"
+    require(report["format"] == "xumi-physical-bind-v1" and report["top"] == "Bank"
             and report["device"] == "lab" and report["physical_verification"] == status, report)
     expect = {"Bank.left.stage": "LabReg", "Bank.right.stage": "LabReg", "Bank.choose": "LabGate"}
     require(report["instances"].keys() == expect.keys() and len(report["definitions"]) == 2, report)
@@ -61,7 +61,7 @@ def inspect(out, checked):
 
 
 def replay(cmd, work, report):
-    """Check the top and both independent lanes, in addition to xdl's leaf checks."""
+    """Check the top and both independent lanes, in addition to xumi's leaf checks."""
     stimulus, expected = [], []
     for row in (EXAMPLE / "short.jsonl").read_text().splitlines():
         sample = json.loads(row)
@@ -92,9 +92,9 @@ initial begin
 
 
 def check(args, work):
-    shutil.copy(EXAMPLE / "Bank.xdl", work)
+    shutil.copy(EXAMPLE / "Bank.xum", work)
     local = shutil.copytree(EXAMPLE / "local", work / "local")
-    basic = isolate(args.xdl, work)
+    basic = isolate(args.xumi, work)
     path = run(basic, *BIND, "--out", "static")
     require(path.strip() == "static/binding.json", path)
     static = inspect(work / "static", False)
@@ -102,7 +102,7 @@ def check(args, work):
     out = work / "checked"
     run(basic, *verify, error=("E_TOOL", IV))
     require(not out.exists(), "partial output with no Icarus installation")
-    cmd = isolate(args.xdl, work, iverilog=args.iverilog, vvp=args.vvp)
+    cmd = isolate(args.xumi, work, iverilog=args.iverilog, vvp=args.vvp)
     # 0011: old=0, reset=0, enabled write of 1. 01: only the low flag is active.
     for path, before, after, first in [
         (local / "LabReg.v", "posedge CK", "negedge CK",
@@ -130,7 +130,7 @@ def check(args, work):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for arg in ("xdl", "iverilog", "vvp"):
+    for arg in ("xumi", "iverilog", "vvp"):
         parser.add_argument(arg, type=Path)
     with TemporaryDirectory() as tmp:
         check(parser.parse_args(), Path(tmp))

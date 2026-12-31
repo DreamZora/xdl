@@ -30,16 +30,16 @@
 
 ## 复测与结果
 
-从仓库根目录运行。离线单测使用 Python 标准库和 Git，快速回放另需 XDL，完整回放还需 Yosys、Icarus Verilog 和 vvp。
+从仓库根目录运行。离线单测使用 Python 标准库和 Git，快速回放另需 Xumi，完整回放还需 Yosys、Icarus Verilog 和 vvp。
 
 ```sh
 python3 -m unittest discover -s experiments/video -t .
 cargo build --release --locked
-python3 -m experiments.video --compiler target/release/xdl --quick
-python3 -m experiments.video --compiler target/release/xdl --json target/video.json
+python3 -m experiments.video --compiler target/release/xumi --quick
+python3 -m experiments.video --compiler target/release/xumi --json target/video.json
 ```
 
-本次用 `target/fix-r8/release/xdl`、Yosys 0.52 和 Icarus 12.0。[归档](results.json)含工具版本、编译器及输入摘要、各版本源码与输出摘要、注入点和实际核对通过的首差。更换工具版本后重新比较功能与首差，生成文件摘要和门数可能变化。
+本次用 `target/fix-r8/release/xumi`、Yosys 0.52 和 Icarus 12.0。[归档](results.json)含工具版本、编译器及输入摘要、各版本源码与输出摘要、注入点和实际核对通过的首差。更换工具版本后重新比较功能与首差，生成文件摘要和门数可能变化。
 
 - 508 拍共接收 368 个像素，其中 18 个属于复位取消的半帧。10 帧交付 150 个像素、30 个行尾、10 个帧尾。76 拍输入气泡，62 拍输入受阻，89 拍输出受阻，其中 9 拍停在帧尾。7 个交付值达到 255。
 - 正常电路同时通过隐式逐拍解释和显式事件解释。六个故障各自在独立临时目录改一处源码，事件解释及四路综合前后共 54 次故障回放均命中预登记首差。首个复位沿前无需假定存储初值，此后比较沿前沿后全部输出，包括无效期。
@@ -52,7 +52,7 @@ python3 -m experiments.video --compiler target/release/xdl --json target/video.j
 | RTLIL 字级 | 43770 | 1354 | 257 |
 | RTLIL 门级 | 415194 | 1084 | 254 |
 
-## 对 XDL 的反馈
+## 对 Xumi 的反馈
 
 - 归档的 `VideoEdge` 只新增一个文件，直接复用两行窗口与单槽缓冲。8 处像素切片、8 处显式补零和一套 15 位打包布局仍需人工维护。帧尾在第 14 位，y、x 和强度各占 13 至 11、10 至 8、7 至 0 位。第 37 拍两个故障只有观察有效位与标记才能区分。后续优先试验通用的具名载荷布局、显式扩位和可追踪字段诊断，保持卷积及裁剪策略在工程中。
 - F10 流控与 F13 断言可用第 158 拍作正例。输出受阻且前级仍空，接收一个新像素后 `ready_in` 从 1 变 0，已呈现的强度 147 与坐标保持。保持断言应只绑定该通道的有效位和载荷。第 94 拍反例还说明，仅检查停顿当下的引脚会漏掉内部窗口错误推进，应核对恢复后的交付序列。

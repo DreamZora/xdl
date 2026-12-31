@@ -103,7 +103,7 @@ impl Scratch {
         #[cfg(unix)]
         std::os::unix::fs::DirBuilderExt::mode(&mut builder, 0o700);
         for sequence in 0u64.. {
-            let path = parent.join(format!(".xdl-{purpose}-{}-{sequence}", std::process::id()));
+            let path = parent.join(format!(".xumi-{purpose}-{}-{sequence}", std::process::id()));
             match builder.create(&path) {
                 Err(e) if e.kind() == io::ErrorKind::AlreadyExists => continue,
                 result => return result.map(|_| Self(path)),

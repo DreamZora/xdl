@@ -8,10 +8,18 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+from ...evidence import read_bytes
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 ARCHIVE = HERE / "results.json"
 FORMATS = ("v", "sv", "rtlil", "gates")
+
+
+def original(file):
+    # Reproducing compiler diagnostics requires the original file names too.
+    revision = "ac3731a0f7ba27294e54f940df066fd5a1ce89c999be0686063659a3c4f2b961"
+    return read_bytes(revision, "experiments/stage91/types/" + file)
 
 
 def equal(actual, expected, context):
@@ -98,7 +106,7 @@ def replay(work, source, standard, expected):
 def check_point(work, exe, top, n):
     param, inputs, outputs, rows = circuit(top, n)
     name = top + ".xdl"
-    (work / name).write_bytes((HERE / name).read_bytes())
+    (work / name).write_bytes(original(name))
     cli = [exe, name, "-P", f"{param}={n}"]
     signature = json.loads(run(work, *cli, "--emit", "signature"))
     equal(signature["parameters"], {param: n}, top)
@@ -184,7 +192,7 @@ def check_edits(work, exe):
     result = {}
     for name, top, params, old, new, code, token in edits():
         file = top + ".xdl"
-        source = (HERE / file).read_text()
+        source = original(file).decode()
         if old and old not in source:
             raise ValueError(name)
         source = source.replace(old, new, 1)

@@ -1,0 +1,5 @@
+library axi_burst {
+    export target from "target.xum"
+    export response_watch from "response_watch.xum"
+    private descriptor from "descriptor.xum"
+}

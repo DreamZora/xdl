@@ -1,4 +1,4 @@
-"""Scripted software-visible effects, independent of device and XDL timing."""
+"""Scripted software-visible effects, independent of device and Xumi timing."""
 from struct import unpack_from
 import unittest
 

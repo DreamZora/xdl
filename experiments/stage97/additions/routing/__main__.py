@@ -14,7 +14,7 @@ from experiments.stage7a.runner import check_ports
 from experiments.stage13.hardware import logic
 from experiments.stage62mul.__main__ import inventory
 from experiments.stage78lang import require
-from experiments.stage91.widths.cost import FORMATS, run_xdl
+from experiments.stage91.widths.cost import FORMATS, run_xumi
 from experiments.syntax.verify_rtl import check_language, run, write_dut
 from . import collector, window
 
@@ -45,23 +45,23 @@ def hardware(work, case, fmt, reader, source, fault=None):
 
 
 def project(work, exe, case, explicit):
-    stem = case.name + ".xdl"
+    stem = case.name + ".xum"
     text = (HERE / stem).read_text()
     cmd = [exe, stem]
     notice = False
     if case.name == "pair":
-        cmd += ["--lib", ROOT / "experiments/stdlib/trial/XRoundRobin.xdl"]
+        cmd += ["--lib", ROOT / "experiments/stdlib/trial/XRoundRobin.xum"]
     elif case.name == "collector":
         shutil.copytree(HERE / "lib", work / "lib")
         cmd += ["--library-root", "lib"]
     else:
         for name in ("crossbar", "sum_tree", "pipeline", "slot"):
-            shutil.copy(SHAPES / (name + ".xdl"), work)
-            cmd += ["--lib", name + ".xdl"]
+            shutil.copy(SHAPES / (name + ".xum"), work)
+            cmd += ["--lib", name + ".xum"]
         if explicit:
             text = edit(text, "import std.numeric\n", "")
             code = text[text.index("        inst boundary"):text.index("        let frame")]
-            text = edit(text, code, (HERE / "explicit.xdl.in").read_text())
+            text = edit(text, code, (HERE / "explicit.xum.in").read_text())
         else:
             cmd += ["--library-root", ROOT / "stdlib"]
             p = case.params
@@ -76,20 +76,20 @@ def project(work, exe, case, explicit):
 def faults(work, cmd, case, notice):
     if case.name == "collector":
         changes = [
-            ("early", "lib/demo/arbitrate.xdl", "ready ? following : inclusive", "following",
+            ("early", "lib/demo/arbitrate.xum", "ready ? following : inclusive", "following",
              (3, "before", "winner", 16, 1)),
-            ("reversed", "collector.xdl", "bit_at(mux.winner, i)", "bit_at(mux.winner, N-1-i)",
+            ("reversed", "collector.xum", "bit_at(mux.winner, i)", "bit_at(mux.winner, N-1-i)",
              (2, "before", "payload", 155, 0)),
         ]
     else:
         changes = [
-            ("wrap", "window_sum.xdl", "boundary.saturated", "boundary.low_bits",
+            ("wrap", "window_sum.xum", "boundary.saturated", "boundary.low_bits",
              (4, "after", "delta", 127, 189)),
-            ("omit_last", "sum_tree.xdl", "let node[N + i] = cat(zeros, slice(words, W * (i + 1) - 1, W * i))",
+            ("omit_last", "sum_tree.xum", "let node[N + i] = cat(zeros, slice(words, W * (i + 1) - 1, W * i))",
              "if i == N-1 { let node[N + i]: uint[W + bits(N - 1)] = 0 } "
              "else { let node[N + i] = cat(zeros, slice(words, W * (i + 1) - 1, W * i)) }",
              (4, "after", "clipped", 1, 0)),
-            ("ignore_stop", "window_sum.xdl", "stop = stop", "stop = 0",
+            ("ignore_stop", "window_sum.xum", "stop = stop", "stop = 0",
              (12, "before", "space", 0, 1)),
         ]
     found = {}
@@ -110,7 +110,7 @@ def faults(work, cmd, case, notice):
         found[name] = dict(file=path, line=source[:source.index(old)].count("\n") + 1,
                            mismatch=mismatch.group())
         for fmt, reader in FORMATS.items():
-            artifact = run_xdl(work, *cmd, "--emit", fmt, notice=notice)
+            artifact = run_xumi(work, *cmd, "--emit", fmt, notice=notice)
             hardware(work, case, fmt, reader, artifact, fault)
         file.write_text(source)
     return found
@@ -119,17 +119,17 @@ def faults(work, cmd, case, notice):
 def exercise(work, exe, case, counts, explicit, inject):
     cmd, notice = project(work, exe, case, explicit)
     (work / "vectors.jsonl").write_text(vectors_text(case))
-    ir = json.loads(run_xdl(work, *cmd, "--emit", "ir", notice=notice))
+    ir = json.loads(run_xumi(work, *cmd, "--emit", "ir", notice=notice))
     data = inventory(ir)
     require(data["state_bits"] == case.state_bits, (case.key, data["registers"]))
     result = dict(params=case.params, samples=len(case.vectors), state=data["state_bits"],
                   instances=len(data["instances"]), notice=notice, coverage=counts)
     if inject:
         result["faults"] = faults(work, cmd, case, notice)
-    verify_trace(case, run_xdl(work, *cmd, "--sim", "vectors.jsonl", notice=notice))
+    verify_trace(case, run_xumi(work, *cmd, "--sim", "vectors.jsonl", notice=notice))
     result["cost"] = {
         fmt: hardware(work, case, fmt, reader,
-                      run_xdl(work, *cmd, "--emit", fmt, notice=notice))
+                      run_xumi(work, *cmd, "--emit", fmt, notice=notice))
         for fmt, reader in FORMATS.items()
     }
     return result
@@ -142,7 +142,7 @@ def rejects(exe):
         ("empty", ["--library-root", "lib", "-P", "N=0"], "E_PARAM"),
         ("policy", ["--library-root", "lib", "-P", "P=3"], "E_CONSTRAINT"),
     ):
-        p = subprocess.run([exe, "collector.xdl", *args, "--emit", "v"], cwd=HERE,
+        p = subprocess.run([exe, "collector.xum", *args, "--emit", "v"], cwd=HERE,
                            capture_output=True, timeout=30, text=True)
         require(p.returncode == 1 and not p.stdout and expected in p.stderr, (name, p))
         found[name] = p.stderr.strip()
@@ -161,11 +161,11 @@ def projects():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()
     exe = args.compiler.resolve()
-    run_xdl(HERE, exe, "collector.xdl", "--library-root", "lib", "-P", "N=6", "--emit", "v",
+    run_xumi(HERE, exe, "collector.xum", "--library-root", "lib", "-P", "N=6", "--emit", "v",
             notice=True)
     report = dict(rejected=rejects(exe), coverage_notice="N=6", cases={})
     for case, counts, explicit, inject in projects():

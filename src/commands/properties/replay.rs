@@ -1,7 +1,7 @@
 use super::*;
 use crate::commands::trace::{Graph, Options};
 use std::io::{self, BufRead};
-use xdl::sim::{ClockAction, SamplingClock};
+use xumi::sim::{ClockAction, SamplingClock};
 
 #[derive(serde::Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -114,7 +114,7 @@ pub(super) fn check(
         }
     } else {
         let mut run =
-            |step: &mut dyn FnMut(&Values) -> xdl::Result<xdl::sim::Sample>| -> Result<()> {
+            |step: &mut dyn FnMut(&Values) -> xumi::Result<xumi::sim::Sample>| -> Result<()> {
                 for (i, inputs) in rows.iter().enumerate() {
                     let index = i + 1;
                     let result =

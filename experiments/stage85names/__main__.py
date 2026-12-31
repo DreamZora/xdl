@@ -29,8 +29,8 @@ def declarations(exe):
     cases = {}
     for key, (old, word, row, start, count) in CASES.items():
         text = load(key)
-        top = Path(key).name+".xdl"
-        libs = {"CordicShift.xdl": load("dsp/CordicShift")} if key == "dsp/Cordic" else {}
+        top = Path(key).name+".xum"
+        libs = {"CordicShift.xum": load("dsp/CordicShift")} if key == "dsp/Cordic" else {}
         bad = conflict(text, old, word)
         raw = hint(exe, top, {top: bad, **libs})
         diag = raw["first"]
@@ -57,7 +57,7 @@ def channels(exe):
     cases = {}
     for name in ("event", "async_fifo"):
         text = load("storage/"+name)
-        top = name+".xdl"
+        top = name+".xum"
         current = parse(text)
         for policy in ("context", "reduced"):
             other = parse(text, policy)
@@ -98,11 +98,11 @@ def channels(exe):
 def logical(exe):
     with TemporaryDirectory() as d:
         root = Path(d)
-        (root/"Top.xdl").write_text("import sample.send as M\nmodule Top(in x:bit, out y:bit) { "
+        (root/"Top.xum").write_text("import sample.send as M\nmodule Top(in x:bit, out y:bit) { "
                                    "inst u = M.Leaf(x=x) drive y = u.y }")
-        (root/"Leaf.xdl").write_text("module Leaf(in x:bit, out y:bit) { drive y=x }")
-        (root/"index.xdl").write_text('library L { export Leaf from "Leaf.xdl" }')
-        output = subprocess.check_output([exe, "Top.xdl", "--library", "sample.send=index.xdl",
+        (root/"Leaf.xum").write_text("module Leaf(in x:bit, out y:bit) { drive y=x }")
+        (root/"index.xum").write_text('library L { export Leaf from "Leaf.xum" }')
+        output = subprocess.check_output([exe, "Top.xum", "--library", "sample.send=index.xum",
                                           "--emit", "netmap"], cwd=root, timeout=15)
         check(json.loads(output)["top"] == "Top", "changed logical key")
         return sha256(output).hexdigest()

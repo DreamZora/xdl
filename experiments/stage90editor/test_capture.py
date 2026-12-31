@@ -1,7 +1,7 @@
 """Project and LSP should agree across two private roots and a package-owned ROM."""
 import shutil
 
-from xdl_tools.project import ProjectError, build
+from xumi_tools.project import ProjectError, build
 from ..editor.test_server import COMPILER, LspClient, span
 from ..stage86projects import IMAGE, WORKSPACE
 
@@ -10,17 +10,17 @@ class Capture(LspClient):
     def setUp(self):
         super().setUp()
         shutil.copytree(WORKSPACE, self.root, dirs_exist_ok=True)
-        self.manifest = self.root / "xdl.toml"
-        self.top = self.root / "Capture.xdl"
-        self.events = self.root / "events/Events.xdl"
+        self.manifest = self.root / "xumi.toml"
+        self.top = self.root / "Capture.xum"
+        self.events = self.root / "events/Events.xum"
 
     def compare(self, path, edited, code, where):
         original = path.read_text()
-        lock = self.root / "xdl.lock"
+        lock = self.root / "xumi.lock"
         before = lock.read_bytes()
         baseline = build(self.manifest, COMPILER, locked=True)
         self.assertEqual(baseline.report["libraries"], {
-            "signal.level": "measure/lib/signal/level.xdl", "stream.slot": "events/lib/stream/slot.xdl",
+            "signal.level": "measure/lib/signal/level.xum", "stream.slot": "events/lib/stream/slot.xum",
         })
         # Ask the project tool to validate the candidate independently of the editor.
         path.write_text(edited)
@@ -51,13 +51,13 @@ class Capture(LspClient):
         issue = self.compare(image, image.read_text().replace("20", "zz"), "E_IMAGE", span(1, 0, 2))
         self.assertEqual(issue["data"]["instance"], "Capture.filter")
         related, = issue["relatedInformation"]
-        self.assertEqual(related["location"], dict(uri=(self.root / "measure/Measure.xdl").as_uri(),
+        self.assertEqual(related["location"], dict(uri=(self.root / "measure/Measure.xum").as_uri(),
                                                    range=span(7, 41, 47)))
 
     def test_cannot_borrow_sibling_directory(self):
         edited = "import signal.level as Hidden\n" + self.events.read_text()
         issue = self.compare(self.events, edited, "E_IMPORT", span(0, 7, 19))
-        self.assertIn("events/xdl.toml", issue["message"])
+        self.assertIn("events/xumi.toml", issue["message"])
 
     def test_cannot_borrow_sibling_image(self):
         # The linked program has LIMITS. Only an independent package check catches this.
@@ -65,4 +65,4 @@ class Capture(LspClient):
                "        port query = read_now(checkTable, slice(data_in, 1, 0))\n")
         edited = self.events.read_text().replace("        inst buf", rom + "        inst buf")
         issue = self.compare(self.events, edited, "E_IMAGE", span(8, 45, 51))
-        self.assertIn("events/xdl.toml", issue["message"])
+        self.assertIn("events/xumi.toml", issue["message"])

@@ -1,13 +1,13 @@
 # 第 26 阶段 · FIR 与视频边缘检测的跨库迁移
 
-[登记](../experiments/stage26dsp/README.md) `3b44033`，改写 `820752e`，回放 `e439b0e`、`2cd589d`。选择未参与 20a 导入对照的两个公开工程。每个顶层各有一份工程清单，共享 [std.numeric](../experiments/stdlib/std/numeric.xdl)。原有功能和已知故障都用历史独立输入与预期，未修改历史文件。
+[登记](../experiments/stage26dsp/README.md) `3b44033`，改写 `820752e`，回放 `e439b0e`、`2cd589d`。选择未参与 20a 导入对照的两个公开工程。每个顶层各有一份工程清单，共享 [std.numeric](../experiments/stdlib/std/numeric.xum)。原有功能和已知故障都用历史独立输入与预期，未修改历史文件。
 
 ## 实际编辑
 
 | 工程 | 逻辑库与边界 | 顶层物理行，增／删 |
 | --- | --- | --- |
-| [Fir5](../experiments/stage26dsp/fir/Fir5.xdl) | 五个 `dsp.multiply` 实例保留系数顺序。五个 `XExtend` 用符号位把 16 位积扩到 19 位。以 `XRoundEven` 丢弃 7 位小数并另留 1 位进位，13 位结果接入 `XNarrow` 饱和到 8 位 | 53→47，18／24 |
-| [VideoEdge](../experiments/stage26dsp/video/VideoEdge.xdl) | `video.rows` 负责两行窗口，`stream.flow` 保存数据、坐标和帧标。八个 `XExtend` 使用零扩展，8 位像素先扩到 11 位。水平、垂直梯度和正半值向上规则留在工程 | 47→50，18／15 |
+| [Fir5](../experiments/stage26dsp/fir/Fir5.xum) | 五个 `dsp.multiply` 实例保留系数顺序。五个 `XExtend` 用符号位把 16 位积扩到 19 位。以 `XRoundEven` 丢弃 7 位小数并另留 1 位进位，13 位结果接入 `XNarrow` 饱和到 8 位 | 53→47，18／24 |
+| [VideoEdge](../experiments/stage26dsp/video/VideoEdge.xum) | `video.rows` 负责两行窗口，`stream.flow` 保存数据、坐标和帧标。八个 `XExtend` 使用零扩展，8 位像素先扩到 11 位。水平、垂直梯度和正半值向上规则留在工程 | 47→50，18／15 |
 
 顶层合计少 3 行。含空行和注释，新增三份库声明 9 行、两份工程清单 15 行。数值库入口和三个共享模块另计 51 行，若全量随两工程分发并去重，合计多 72 行。已有乘法、窗口与弹性槽源码保持原样。两套工程直接绑定多个逻辑库，未做外部仓库获取或传递依赖版本求解。
 
@@ -50,10 +50,10 @@ FIR 的 Verilog-2001 路径多 11 个单元，其余路径少 4～6 个。未分
 [验收记录](../experiments/stage26dsp/results.json)包括源码与程序摘要、测试输入及独立预期摘要、故障修改点、四路产物和综合计数。以 `fe1fd44` 的旧程序（SHA-256 前缀 `f163f4f8`）与本轮冻结的默认候选 `de6bf6ba` 进行比较。根目录运行，需 Python 3.11+、Icarus Verilog 和 Yosys。单个工程构建只需候选与 Python。旧程序路径、候选程序路径按实际构建指定。
 
 ```sh
-python3 -m xdl_tools.project experiments/stage26dsp/fir/xdl.toml --compiler target/p20/default/release/xdl
-python3 -m xdl_tools.project experiments/stage26dsp/video/xdl.toml --compiler target/p20/default/release/xdl
+python3 -m xumi_tools.project experiments/stage26dsp/fir/xumi.toml --compiler target/p20/default/release/xumi
+python3 -m xumi_tools.project experiments/stage26dsp/video/xumi.toml --compiler target/p20/default/release/xumi
 python3 -m experiments.stage26dsp --baseline target/p20/baseline \
-  --compiler target/p20/default/release/xdl --jobs 3 --json target/p20/dsp.json
+  --compiler target/p20/default/release/xumi --jobs 3 --json target/p20/dsp.json
 python3 -m unittest discover -s experiments/stage26dsp -t .
 python3 -m unittest experiments.baselines.test_fir experiments.video.test_video
 ```

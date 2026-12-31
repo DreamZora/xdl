@@ -22,4 +22,4 @@
 python3 -m experiments.stage100.applications "$baseline" "$candidate"
 ```
 
-其中 `baseline` 和 `candidate` 各指向相应修订以 `cargo build --locked --release --bin xdl` 构建的可执行文件。复测时使用同一套工程输入，包括当时的正式库和显式传入的试验根。
+其中 `baseline` 和 `candidate` 各指向相应修订以 `cargo build --locked --release --bin xumi` 构建的可执行文件。复测时使用同一套工程输入，包括当时的正式库和显式传入的试验根。

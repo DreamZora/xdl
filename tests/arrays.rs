@@ -1,17 +1,17 @@
 //! Array layouts preserve shape and signedness until an explicit pack.
 #![cfg(all(feature = "named-data", feature = "static-generate"))]
 use std::collections::BTreeMap;
-use xdl::{compile, project::Project, sim::Interpreter, sim::Values};
+use xumi::{compile, project::Project, sim::Interpreter, sim::Values};
 
-fn reject(text: &str, code: &str) -> xdl::Error {
-    let e = compile("view.xdl", text, &Values::new()).unwrap_err();
+fn reject(text: &str, code: &str) -> xumi::Error {
+    let e = compile("view.xum", text, &Values::new()).unwrap_err();
     assert_eq!(e.code, code, "{e:?}");
     e
 }
 
 #[test]
 fn signed_matrix_checks_rows_and_columns_before_flattening() {
-    let design = compile("read.xdl", "module read_grid[R:pos=2,C:pos=3](in raw:uint[$packed_width(Grid)],
+    let design = compile("read.xum", "module read_grid[R:pos=2,C:pos=3](in raw:uint[$packed_width(Grid)],
       in r:uint[2],in c:uint[3],out cell:sint[3],out neg:bit,out ok:bit,out last:sint[3],out copy:uint[18]){
       array Grid[R,C]:sint[3]
       let view=Grid(raw)
@@ -19,7 +19,7 @@ fn signed_matrix_checks_rows_and_columns_before_flattening() {
       drive cell=v drive neg=v < 0 drive ok=in_bounds(view,r,c)
       drive last=view[R-1][C-1] drive copy=pack(view)
     }", &Values::new()).unwrap();
-    let ir = xdl::dump(&design);
+    let ir = xumi::dump(&design);
     assert_eq!(
         ir["signals"]["view"]["layout"],
         serde_json::json!({"name":"Grid","width":18,"shape":[2,3],"element":"sint[3]"})
@@ -120,7 +120,7 @@ fn array_in_record_reset_and_partial_index_widths() {
         drive q=flags[i][j] drive ok=in_bounds(flags,i,j)
       }
     }";
-    let d = compile("t.xdl", text, &Values::new()).unwrap();
+    let d = compile("t.xum", text, &Values::new()).unwrap();
     let mut sim = Interpreter::new(&d).unwrap();
     for (i, j) in [(0u8, 0u8), (0, 1), (1, 0), (1, 1)] {
         let row = Values::from([

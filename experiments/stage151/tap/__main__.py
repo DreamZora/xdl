@@ -83,10 +83,10 @@ def readings(bus, block):
 def check(work, compiler, jit, library, std, synth):
     with TemporaryDirectory() as directory:
         fabric, actual = exercise(Path(directory), compiler, jit, False, False)
-    copyfile(HERE/'audit.xdl', work/'audit.xdl')
+    copyfile(HERE/'audit.xum', work/'audit.xum')
     copytree(library, work/'lib')
     copytree(std, work/'std')
-    cmd = ['audit.xdl', '--library-root', 'std', '--library-root', 'lib']
+    cmd = ['audit.xum', '--library-root', 'std', '--library-root', 'lib']
     report = {}
     for side in ('left', 'right'):
         name = f'{side}.json'

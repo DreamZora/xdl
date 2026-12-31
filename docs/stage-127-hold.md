@@ -1,6 +1,6 @@
 # 第 127 阶段：同一拍到场和换座，期限算谁的？
 
-[预约器](../experiments/stage127hold/seat/reservations.xdl)在第 2 拍接受 53，第 3 拍为 53 登记到场，同时接受 14。到第 5 拍，14 还在等待，但 `response` 已记录两次按时响应。**一次到场能满足两个期限，不能证明两位预约者都已到场。** 需要逐笔核销时要另查编号和交付次序，参见[有序检查](stage-134-properties.md)。这个反例对应[逐组结果](../experiments/stage127hold/results.json)中的 `exchange`。
+[预约器](../experiments/stage127hold/seat/reservations.xum)在第 2 拍接受 53，第 3 拍为 53 登记到场，同时接受 14。到第 5 拍，14 还在等待，但 `response` 已记录两次按时响应。**一次到场能满足两个期限，不能证明两位预约者都已到场。** 需要逐笔核销时要另查编号和交付次序，参见[有序检查](stage-134-properties.md)。这个反例对应[逐组结果](../experiments/stage127hold/results.json)中的 `exchange`。
 
 ## 第三轮：暂停期间仍能撤销
 

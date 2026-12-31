@@ -62,7 +62,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("issued", type=Path)
     cli.add_argument("answers", type=Path)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     args = cli.parse_args()
     for name in ORDER:
         collect(name, args.issued/name, args.answers/name, args.compiler.resolve(strict=True))

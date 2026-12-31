@@ -26,7 +26,7 @@ def provenance(project: Path, compiler, args, expected=None):
                        stdout=output, check=True, timeout=300)
     netmap = json.loads(file.read_bytes())
     top = manifest["top"]
-    if (netmap["format"] != "xdl-netmap-v1" or netmap["top"] != top or netmap["images"] != images
+    if (netmap["format"] != "xumi-netmap-v1" or netmap["top"] != top or netmap["images"] != images
             or netmap["sources"] != manifest["sources"] or netmap["outputs"].keys() != set(TARGETS)):
         raise ValueError("netmap does not match the selected project")
     graph = {name: {k: inst["definition"] for k, inst in unit["instances"].items()}

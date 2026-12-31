@@ -34,10 +34,12 @@ def prepare(work, compiler, *, revision=None):
     require((work / "boot.bin").read_bytes() == b"".join(x.to_bytes(4, "little") for x in CODE),
             "firmware differs from reference")
     stimulus(work)
-    cmd = [compiler, "Board.xdl", *(opt for f in LIBS for opt in ("--lib", f.name)), "--image", "BOOT=boot.hex"]
+    suffix = ".xdl" if revision is not None else ".xum"
+    cmd = [compiler, "Board" + suffix, *(opt for f in LIBS for opt in ("--lib", f.stem + suffix)),
+           "--image", "BOOT=boot.hex"]
     reply = run(work, *cmd, "--sim", "checks.jsonl")
     require(len(reply.splitlines()) == 313 and json.loads(reply.splitlines()[-1]) ==
-            dict(checked=312, engine="interpreter", samples=312, status="ok"), "incomplete XDL run")
+            dict(checked=312, engine="interpreter", samples=312, status="ok"), "incomplete Xumi run")
     (work / "simulation.log").write_text(reply)
     run(work, *cmd, "--emit", "v", "-o", "board.v")
     run(work, *cmd, "--emit", "map", "-o", "map.json")
@@ -123,7 +125,7 @@ def decode(work, model, case, asc, sites, carry):
 
 def build(work, compiler, carry, *, revision=None):
     work.mkdir(parents=True)
-    share = Path(os.environ.get("XDL_ICE_ROOT", "/usr")).resolve() / "share"
+    share = Path(os.environ.get("XUMI_ICE_ROOT", "/usr")).resolve() / "share"
     model = share / "yosys/ice40/cells_sim.v"
     database = share / "nextpnr/ice40/chipdb-8k.bin"
     require(digest(model) == MODEL and digest(database) == DATABASE, "wrong model or chip database")

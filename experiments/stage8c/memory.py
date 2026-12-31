@@ -40,7 +40,7 @@ class Case:
 
     def project(self, work, compiler):
         (work / "data.hex").write_text("03\nb4\n")
-        command = [compiler, self.top + ".xdl", "--image", "DATA=data.hex"]
+        command = [compiler, self.top + ".xum", "--image", "DATA=data.hex"]
         for module, domain in [("Store", "local"), ("Wrapper", "parent")]:
             ports = ["in clk: clock", "in rst: reset", f"in addr: uint[1] @{domain}"]
             if self.kind != "rom":
@@ -59,8 +59,8 @@ class Case:
             else:
                 args = ", ".join(f"{pin} = {pin}" for pin in self.inputs)
                 body = [f"inst store = Store({args})", "drive q = store.q"]
-                command += ["--lib", "Store.xdl"]
-            (work / f"{module}.xdl").write_text(
+                command += ["--lib", "Store.xum"]
+            (work / f"{module}.xum").write_text(
                 f"module {module}({', '.join(ports)}) {{\n"
                 f"    domain {domain} = {self.edge}(clk) reset async_sync {self.active}(rst)\n"
                 f"    sync {domain} {{\n" + "".join(f"        {line}\n" for line in body)
@@ -116,7 +116,7 @@ def check_release(work, case, target):
     chains = [(name, net["bits"]) for name, module in modules.items()
               for net in module["netnames"].values()
               if net["attributes"].get("ASYNC_REG") == "TRUE"]
-    private = "xdl$local$reset"
+    private = "xumi$local$reset"
     if case.kind == "rom":
         if chains or private in modules["Store"]["ports"]:
             raise ValueError(f"{case.name} {target}: combinational ROM has a release chain")
@@ -163,7 +163,7 @@ def check(work, compiler, case):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     for params in product(("ram", "masked", "rom"), ("rising", "falling"),

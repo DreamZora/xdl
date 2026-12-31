@@ -1,6 +1,6 @@
 # 7c 独立验收约定
 
-在仓库根运行 `python3 -m unittest experiments.stage7c.test_oracle` 核对预期。完整验收入口为 `python3 -m experiments.stage7c --compiler target/release/xdl`，使用 Icarus 与 Yosys。
+在仓库根运行 `python3 -m unittest experiments.stage7c.test_oracle` 核对预期。完整验收入口为 `python3 -m experiments.stage7c --compiler target/release/xumi`，使用 Icarus 与 Yosys。
 
 输入为 `UartTx[DIV]` 和现有 `Fifo2[W=8]`。上升沿同步高复位，复位沿不接收。其余沿前 `valid_in && ready_in` 时接收一个字节，首字节经队列于下一拍沿后开始。满队若正要取走队首，允许同拍接收。串行线 `tx` 空闲高，一个起始低，8 位低位先发，一个停止高，每位 DIV 拍。排队字节无额外帧间空拍。禁止取用队列及发送器的内部状态作测试台判据。
 
@@ -17,9 +17,9 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage7c -t .
-python3 -m experiments.stage7c --compiler target/release/xdl --json target/uart.json
+python3 -m experiments.stage7c --compiler target/release/xumi --json target/uart.json
 cargo run --locked --release --example measure_uart > target/uart-edits.csv
-python3 -m experiments.stage7c.measure --compiler target/release/xdl --rounds 1 --bursts 1 --csv target/uart-smoke.csv
+python3 -m experiments.stage7c.measure --compiler target/release/xumi --rounds 1 --bursts 1 --csv target/uart-smoke.csv
 ```
 
 首条验收检查固定的源文件和激励摘要。调整预期需要先核对握手、逐位序列、复位与失败位置，再更新摘要。计时工具每轮对三条路径做相同的引脚核对，另起进程测峰值，需 GNU time。

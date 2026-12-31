@@ -53,7 +53,7 @@ def fault_edit(data, fault, migrated):
         elif fault == "wrap":
             old, new = "clip.saturated", "clip.low_bits"
         elif fault == "round_half_up":
-            src, old, new = "XRoundEven.xdl", "sticky | bit_at(whole, 0)", "1"
+            src, old, new = "XRoundEven.xum", "sticky | bit_at(whole, 0)", "1"
     return src, old, new, expected
 
 
@@ -83,4 +83,4 @@ def edits(data):
                 added=sum(line.startswith("+ ") for line in changes),
                 removed=sum(line.startswith("- ") for line in changes),
                 manifests={p.name: len(p.read_text().splitlines()) for p in sorted(path.iterdir())
-                           if p.name.endswith((".xdl", ".toml")) and p.stem != data.case.top})
+                           if p.name.endswith((".xum", ".toml")) and p.stem != data.case.top})

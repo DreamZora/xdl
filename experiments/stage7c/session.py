@@ -37,7 +37,7 @@ def check_sources(snapshot, artifacts):
     check_hierarchy(definitions, HIERARCHY)
     top = definitions[TOP]
     signature = artifacts["signature"]
-    if (top["source"] != "UartTx.xdl" or top["signature"] != signature
+    if (top["source"] != "UartTx.xum" or top["signature"] != signature
             or top["parameters"] != {"DIV": snapshot.div}
             or signature["parameters"] != top["parameters"]):
         raise ValueError(f"{snapshot.name}: stale UART signature or divider")
@@ -47,11 +47,11 @@ def check_sources(snapshot, artifacts):
         if (not 1 <= line <= len(lines)
                 or lines[line - 1][column - 1:loc["end_column"] - 1] != name):
             raise ValueError(f"{snapshot.name}: stale {name} IR span")
-        marker = f"UartTx.xdl:{line}:{column}" if name == TOP else f"{line}:{column}"
+        marker = f"UartTx.xum:{line}:{column}" if name == TOP else f"{line}:{column}"
         prefix = f"module {TOP}(" if name == TOP else f"{FIFO} queue("
         for mode in ("sv", "v"):
             hits = [s for s in artifacts[mode].splitlines() if s.strip().startswith(prefix)]
-            if len(hits) != 1 or not hits[0].endswith(f"// xdl:{marker}"):
+            if len(hits) != 1 or not hits[0].endswith(f"// xumi:{marker}"):
                 raise ValueError(f"{snapshot.name}: stale {name} source in {mode}")
 
 
@@ -62,7 +62,7 @@ def edits(process, command, work, replay):
     for name, snapshot in zip(REBUILT, snapshots(), strict=True):
         if name != snapshot.name:
             raise ValueError(f"expected {name} edit, got {snapshot.name}")
-        (work / "UartTx.xdl").write_text(snapshot.source)
+        (work / "UartTx.xum").write_text(snapshot.source)
         artifacts = {}
         modes = ["sv", "v", "ir", "signature"]
         if name in ("divider", "comment"):
@@ -85,7 +85,7 @@ def edits(process, command, work, replay):
             raise ValueError("unchanged UART edit changed an artifact")
         if name == "comment":
             for mode in ("plain_sv", "plain_v"):
-                if "// xdl:" in artifacts[mode] or artifacts[mode] != results["divider"][mode]:
+                if "// xumi:" in artifacts[mode] or artifacts[mode] != results["divider"][mode]:
                     raise ValueError(f"comment edit changed {mode}")
         if name == "repair" and any(v != results["comment"][k] for k, v in artifacts.items()):
             raise ValueError("UART repair did not restore pre-fault artifacts")
@@ -97,8 +97,8 @@ def edits(process, command, work, replay):
 def verify(compiler: Path, replay):
     with TemporaryDirectory() as directory:
         work = Path(directory)
-        (work / "Fifo2.xdl").write_text(FIFO_PATH.read_text())
-        command = [compiler.resolve(), "UartTx.xdl", "--lib", "Fifo2.xdl"]
+        (work / "Fifo2.xum").write_text(FIFO_PATH.read_text())
+        command = [compiler.resolve(), "UartTx.xum", "--lib", "Fifo2.xum"]
         with subprocess.Popen([*command, "--session"], cwd=work, env={"PATH": ""},
                               stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                               stderr=subprocess.PIPE) as process:

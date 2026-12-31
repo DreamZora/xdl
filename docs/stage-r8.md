@@ -1,6 +1,6 @@
 # R8　多时钟 MCU 与 FPGA
 
-**完整配置的外部收发、复位与 GPIO 已通过 [ECP5 整机数字仿真](stage-33a.md)。另对 [HX1K 外设位流](stage-33b.md)做了独立解码验证。** [完整配置](../examples/r8/R8Top.xdl)在同一份 RV32I/Zicsr 固件下启动两次，经历看门狗恢复、GPIO 回读、253 字节 DMA 和一次机器外部中断，最终从串行引脚模型读到 `52 38 0a`。关闭缓存或在三次发送请求期间停掉串行域时钟，最终 RAM 和串行字节仍然相同。外设停钟会推迟物理发送。固件写成功标志时，第二帧甚至还没有开始，因此必须独立检查线上的每一位。
+**完整配置的外部收发、复位与 GPIO 已通过 [ECP5 整机数字仿真](stage-33a.md)。另对 [HX1K 外设位流](stage-33b.md)做了独立解码验证。** [完整配置](../examples/r8/R8Top.xum)在同一份 RV32I/Zicsr 固件下启动两次，经历看门狗恢复、GPIO 回读、253 字节 DMA 和一次机器外部中断，最终从串行引脚模型读到 `52 38 0a`。关闭缓存或在三次发送请求期间停掉串行域时钟，最终 RAM 和串行字节仍然相同。外设停钟会推迟物理发送。固件写成功标志时，第二帧甚至还没有开始，因此必须独立检查线上的每一位。
 
 ## 集成前约定
 
@@ -29,11 +29,11 @@
 cargo build --locked --release --target-dir target/r8
 cargo build --locked --release --features llvm-orc --target-dir target/r8/orc
 python3 -m experiments.r8.generate --out target/r8/project --mode handoff --div 25
-python3 -m experiments.r8 --compiler target/r8/release/xdl --orc target/r8/orc/release/xdl --verify
+python3 -m experiments.r8 --compiler target/r8/release/xumi --orc target/r8/orc/release/xumi --verify
 python3 -m unittest discover -s experiments/r8 -t .
 ```
 
-[生成器](../experiments/r8/generate.py)从 R7 和现有串口、同步队列工程导出源码，接入 [BoardIo](../examples/r8/BoardIo.xdl) 与顶层。选 `--mode off` 关闭缓存。串行分频参数至少为 2，验收取 25。生成目录内的 `project.json` 固定源文件、镜像摘要、时钟频率和完整参数。独立复核每个产物时以该目录为工作目录，例如导出 SystemVerilog。
+[生成器](../experiments/r8/generate.py)从 R7 和现有串口、同步队列工程导出源码，接入 [BoardIo](../examples/r8/BoardIo.xum) 与顶层。选 `--mode off` 关闭缓存。串行分频参数至少为 2，验收取 25。生成目录内的 `project.json` 固定源文件、镜像摘要、时钟频率和完整参数。独立复核每个产物时以该目录为工作目录，例如导出 SystemVerilog。
 
 ```sh
 python3 - <<'PY'
@@ -43,7 +43,7 @@ from subprocess import run
 
 work = Path("target/r8/project")
 args = json.loads((work / "project.json").read_text())["args"]
-run([Path("target/r8/release/xdl").resolve(), *args, "--emit", "sv", "-o", "R8Top.sv"],
+run([Path("target/r8/release/xumi").resolve(), *args, "--emit", "sv", "-o", "R8Top.sv"],
     cwd=work, check=True)
 PY
 ```

@@ -4,12 +4,12 @@
 
 ## 从整宽写回改为一次并行构造
 
-对照[原稿](Trial.xdl)和[集合写法](collected.xdl)。在 `for i in N` 里为 `lane[i]` 单独选择保留或覆盖；退出循环后一次收齐 `array_collect(Bytes, lane)`，再统一提交。支持该候选的程序可直接运行：
+对照[原稿](Trial.xum)和[集合写法](collected.xum)。在 `for i in N` 里为 `lane[i]` 单独选择保留或覆盖；退出循环后一次收齐 `array_collect(Bytes, lane)`，再统一提交。支持该候选的程序可直接运行：
 
 ```sh
 d=experiments/stage144
-"$jit" "$d/collected.xdl" -P N=65 --emit sv
-python3 -m experiments.stage144.baseline "$jit" --source "$d/collected.xdl"
+"$jit" "$d/collected.xum" -P N=65 --emit sv
+python3 -m experiments.stage144.baseline "$jit" --source "$d/collected.xum"
 ```
 
 [固定列举](variants.py)只做 64 字节对照，手列 `array_of(Bytes, lane[0], …, lane[63])`。原稿和集合写法用同一份源码切换任意合法 N。前四拍复位、装满、禁写字节但产生进位、再只覆盖首尾。第三拍 q 与上一拍相同而 carry 必须为 1，能检出只禁止进位的错误。
@@ -30,7 +30,7 @@ python3 -m experiments.stage144.structure "$old" "$jit" > target/f74-layout.json
 python3 -m experiments.stage144.hardware "$old" "$jit" > target/f74-cost.json
 ```
 
-- [结构](structure.py)按 IR 的 `role=wire` 统计具名临时位数，不把它算成触发器位。核对双 RTL 和映射、每个字节的来源、计划写入的最后一个字节以及旧链中途的整行。显式观察中途行时，必须恢复该快照。常规导出只允许保留 `row[0]` 与 `row[N]` 两个端点。另用 `xdl diff` 对照掩码为零时不采进位的错误实现。
+- [结构](structure.py)按 IR 的 `role=wire` 统计具名临时位数，不把它算成触发器位。核对双 RTL 和映射、每个字节的来源、计划写入的最后一个字节以及旧链中途的整行。显式观察中途行时，必须恢复该快照。常规导出只允许保留 `row[0]` 与 `row[N]` 两个端点。另用 `xumi diff` 对照掩码为零时不采进位的错误实现。
 - [硬件](hardware.py)每种输出检查复位前未知位、各拍沿前和沿后，包含两种 RTL 独立解析。Yosys 通用综合为 `synth -flatten -noabc`；综合网表导出前用 `clean -purge; splitnets` 仅拆内部连线，拆前后核对引脚、单元及路径级数。相同输入下同一格式的产物逐字节相同时只回放一次，后续项注明来源。
 
 ## 实测迭代与回放

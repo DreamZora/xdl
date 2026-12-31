@@ -39,12 +39,12 @@ def check_success(reply, expected, reuse):
 
 def masked(root, send):
     path = root / 'rows'
-    source = root / 'Trial.xdl'
+    source = root / 'Trial.xum'
     original = (HERE / 'stage144' / source.name).read_text()
     source.write_text(original)
     rows = list(vectors(64))
     expect = trace(rows, 'sim', 'orc')
-    request = dict(top='Trial.xdl', sim=path.name)
+    request = dict(top='Trial.xum', sim=path.name)
     replace(path, encode(rows))
     check_success(send(request), expect, False)
     check_success(send(request, stream_trace=True), expect, True)
@@ -81,9 +81,9 @@ def masked(root, send):
 
 
 def dual(root, send):
-    copyfile(HERE / 'stage143memory/snapshot.xdl', root / 'snapshot.xdl')
+    copyfile(HERE / 'stage143memory/snapshot.xum', root / 'snapshot.xum')
     path = root / 'rows'
-    request = dict(top='snapshot.xdl', events=path.name)
+    request = dict(top='snapshot.xum', events=path.name)
     rows = [dict(inputs=pins, expect=values(bits)) for pins, bits in snapshot()]
     expect = trace(rows, 'events', 'orc')
     replace(path, encode(rows))
@@ -101,7 +101,7 @@ def dual(root, send):
 
 def edits(root, send):
     # A leaf consumes an image and its parent exposes a single output pin.
-    (root / 'top.xdl').write_text('''module top(in clk:clock,in r:bit,in a:uint[1],out y:uint[8]){
+    (root / 'top.xum').write_text('''module top(in clk:clock,in r:bit,in a:uint[1],out y:uint[8]){
       sync rising(clk) reset high(r) {
         inst u=leaf(clk=clk,r=r,a=a)
         drive y=u.y
@@ -114,9 +114,9 @@ def edits(root, send):
         drive y=q +% 1
       }
     }'''
-    source = root / 'leaf.xdl'
+    source = root / 'leaf.xum'
     image = root / 'image'
-    request = dict(top='top.xdl', libs=[source.name], sim='rows', images={'DOC': image.name})
+    request = dict(top='top.xum', libs=[source.name], sim='rows', images={'DOC': image.name})
     rows = [dict(inputs=dict(r=1-i, a=i)) for i in range(2)]
     (root / 'rows').write_text(encode(rows))
     for first, sign, hit in [(1, '+', False), (1, '+', True), (7, '+', False),
@@ -133,8 +133,8 @@ def edits(root, send):
 
 def verify(root, exe):
     command = ['bwrap', '--die-with-parent', '--unshare-all', '--clearenv',
-               '--ro-bind', exe, '/xdl', '--ro-bind', root, '/project',
-               '--chdir', '/project', '/xdl', '--session-v1']
+               '--ro-bind', exe, '/xumi', '--ro-bind', root, '/project',
+               '--chdir', '/project', '/xumi', '--session-v1']
     with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                           stderr=subprocess.PIPE, text=True) as proc:
         def send(req, **options):

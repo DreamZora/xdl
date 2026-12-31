@@ -263,7 +263,7 @@ impl External {
         work.write(
             "tb.v",
             &format!(
-                "module xdl_probe;
+                "module xumi_probe;
     reg clk;
     reg [{msb}:0] data;
     reg [{msb}:0] rows[0:{last}];
@@ -287,7 +287,7 @@ endmodule
         let timeout = Duration::from_secs(60);
         work.command(
             iverilog,
-            &["-g2005", "-s", "xdl_probe", "-o", "sim", "dut.v", "tb.v"],
+            &["-g2005", "-s", "xumi_probe", "-o", "sim", "dut.v", "tb.v"],
             timeout,
         )?;
         let output = work.command(vvp, &["sim"], timeout)?;

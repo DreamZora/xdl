@@ -32,7 +32,7 @@ def material(task):
         raise ValueError(task)
     kind, style = task.split("-")
     name = FILES[kind]
-    text = (HERE/name).read_text()
+    text = (HERE / Path(name).with_suffix(".xum")).read_text()
     if style == "native":
         text = text.removeprefix("import std.product as P\n")
         start = text.index("        inst ")

@@ -5,7 +5,7 @@ from ...rv32.contract import BASE
 
 CHILDREN = dict(dec="Decode32", imm="Imm32", regs="RegFile", alu="Alu32", lane="Lane32", csr="IrqCsr")
 GRAPH = {"PipeCore32": CHILDREN, **{v: {} for v in CHILDREN.values()}}
-SOURCES = [f"examples/rv32/{name}.xdl" for name in GRAPH]
+SOURCES = [f"examples/rv32/{name}.xum" for name in GRAPH]
 QUIET = dict.fromkeys(OUTPUTS, 0) | dict(mstatus=0x1800, mtvec=BASE)
 RX, TX = 0x1004, 0x1000
 FENCE = 0x0FF0000F

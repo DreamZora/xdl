@@ -122,7 +122,7 @@ pub(super) struct Plan {
 impl Plan {
     pub(super) fn parse(raw: &[u8]) -> Result<Self, String> {
         let plan: Self = object(raw)?;
-        if plan.format != "xdl-replay-v1" || !identifier(&plan.top) {
+        if plan.format != "xumi-replay-v1" || !identifier(&plan.top) {
             return Err("invalid replay format or top".into());
         }
         if plan.cells.is_empty() || plan.cells.iter().any(|(k, v)| k.is_empty() || *v == 0) {

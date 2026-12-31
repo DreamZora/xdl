@@ -1,8 +1,8 @@
 //! Renamed clock pins cross two module boundaries. Both ancestors consume
 //! child outputs from a different block, before the instance declaration.
 use std::collections::BTreeMap;
-use xdl::project::{Build, Project};
-use xdl::sim::Values;
+use xumi::project::{Build, Project};
+use xumi::sim::Values;
 
 const TOP: &str = "module Top(in clkA:clock,in clkB:clock,in rst_n:reset,
     in data:bit @tx,out held:bit @tx,out seen:bit @rx) {
@@ -34,7 +34,7 @@ const LEAF: &str = "module Leaf(in c1:clock,in c2:clock,in n:reset,
     sync from_domain { reg src:bit=0 next src=d drive a=src }
 }";
 
-fn build(p: &mut Project, top: &str, timing: &[(&str, &str)]) -> xdl::Result<Build> {
+fn build(p: &mut Project, top: &str, timing: &[(&str, &str)]) -> xumi::Result<Build> {
     let sources = BTreeMap::from([
         ("t".into(), top.into()),
         ("m".into(), LAYER.into()),
@@ -188,7 +188,7 @@ fn opposite_edges_of_one_physical_input_are_two_domains_but_one_clock_pin() {
         ("root".into(), source.into()),
         (
             "leaf".into(),
-            include_str!("../examples/clocks/phases.xdl").into(),
+            include_str!("../examples/clocks/phases.xum").into(),
         ),
     ]);
     let build = Project::default()

@@ -11,19 +11,19 @@
 
 ## 先用十一拍定位接线问题
 
-以下命令从仓库根运行，`xdl` 为本次构建。需要 Yosys 0.52、相邻的 yosys-abc 和 Icarus 12.0，`XDL_ICE_ROOT` 指向含 `share/yosys/ice40/cells_sim.v` 的安装前缀。
+以下命令从仓库根运行，`xumi` 为本次构建。需要 Yosys 0.52、相邻的 yosys-abc 和 Icarus 12.0，`XUMI_ICE_ROOT` 指向含 `share/yosys/ice40/cells_sim.v` 的安装前缀。
 
 ```sh
 d=experiments/stage138/device
 out=$(mktemp -d)
-xdl=target/release/xdl
-"$xdl" memory generate "$d/parallel.toml" --out "$out/parallel"
-src="$out/parallel/capture.xdl"
-"$xdl" "$src" --events "$d/capture.jsonl"
-"$xdl" mapping "$src" --require ram --target "$d/hx8k.toml" \
+xumi=target/release/xumi
+"$xumi" memory generate "$d/parallel.toml" --out "$out/parallel"
+src="$out/parallel/capture.xum"
+"$xumi" "$src" --events "$d/capture.jsonl"
+"$xumi" mapping "$src" --require ram --target "$d/hx8k.toml" \
   --yosys "$(command -v yosys)" --abc "$(command -v yosys-abc)" \
   --replay "$d/capture.json" --vectors "$d/capture.jsonl" \
-  --model-root "$XDL_ICE_ROOT/share/yosys/ice40" \
+  --model-root "$XUMI_ICE_ROOT/share/yosys/ice40" \
   --iverilog "$(command -v iverilog)" --vvp "$(command -v vvp)" --out "$out/map"
 ```
 
@@ -43,7 +43,7 @@ src="$out/parallel/capture.xdl"
 使用相同的 95 脚分配、`synth_ice40 -nocarry`、heap、router1 和种子 41。并行版对每字节维护最近写者，地址选择和更新需要额外逻辑。两版均以字为单位存入 256×16 硬 RAM；读结果用沿上采样的字节地址最低位选半字，独立停读时须一并保持。LUT 和 FF 在映射网表上统计，LC 是实际打包单元数。单种子估计不含保持、I/O 和板级验证。
 
 - 每个版本分别检查解释器、原始 iCE40 模型下的映射网表、布线网表和位流反解。仲裁版每路 3,369 个观察点，并行版每路 2,535 个观察点。Icarus 对布线网表的 `q`、`grant` 报双向端口，测试台只读取这两项。未加 SDF。
-- 位流回读按实际块位置核对时钟、读地址和使能，将写地址、反序写数据和低有效掩码还原为逻辑位序后交给 `xdl replay writes`。每版共 2,308 次物理写、24,640 个有效位。仲裁版 4 次、并行版 8 次在复位沿落地，均为上一拍已接受的写。重复登记第 6 事件的落地，两版都在第 6 事件报 `duplicate`，指向第 4 事件的接受。
+- 位流回读按实际块位置核对时钟、读地址和使能，将写地址、反序写数据和低有效掩码还原为逻辑位序后交给 `xumi replay writes`。每版共 2,308 次物理写、24,640 个有效位。仲裁版 4 次、并行版 8 次在复位沿落地，均为上一拍已接受的写。重复登记第 6 事件的落地，两版都在第 6 事件报 `duplicate`，指向第 4 事件的接受。
 - 仅将目标配置后缀改为 `.0.1`，实际 RAM 数不变，但无法对应声明，拒绝发布。恢复后用 `--check` 从输入重建并核对原交付。
 
 ## 将读有效位的复位和使能显式分开后
@@ -57,8 +57,8 @@ src="$out/parallel/capture.xdl"
 [隔离验收](check.sh)需要 Linux、Bash、bubblewrap、jq 和前述工具。仅挂入临时工程、编译器、选定的 EDA 工具、模型及运行文件，不挂载仓库或 Python。[完整器件复测](__main__.py)另需宿主 Python 3.11+、nextpnr-ice40 0.9-3、IceStorm（含 `icebox_vlog`），工具环境见[第 119 阶段](../../stage119/device/README.md)。运行目录下的 `chip.trace`、`bank_*.json` 分别保留引脚读数和逐块写沿。
 
 ```sh
-bash "$d/check.sh" "$xdl" "$(command -v yosys)" "$(command -v yosys-abc)" \
-  "$(command -v iverilog)" "$(command -v vvp)" "$XDL_ICE_ROOT/share/yosys"
-python3 -m experiments.stage138.device --compiler "$xdl" --out "$out/run"
+bash "$d/check.sh" "$xumi" "$(command -v yosys)" "$(command -v yosys-abc)" \
+  "$(command -v iverilog)" "$(command -v vvp)" "$XUMI_ICE_ROOT/share/yosys"
+python3 -m experiments.stage138.device --compiler "$xumi" --out "$out/run"
 diff -u "$d/results.json" "$out/run/results.json"
 ```

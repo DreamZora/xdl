@@ -21,20 +21,20 @@ def remote():
 
 def build(work, compiler, key):
     run(work, compiler, 'regmap', PANEL, '--out', 'banks')
-    flags = ['--lib', 'banks/panel.xdl', '--library-root', HERE/'lib', '--library-root', INGRESS]
+    flags = ['--lib', 'banks/panel.xum', '--library-root', HERE/'lib', '--library-root', INGRESS]
     if key == 'hand':
-        source = HERE/'two_windows.xdl'
+        source = HERE/'two_windows.xum'
         top = 'two_windows'
     else:
-        source = 'fabric.xdl'
+        source = 'fabric.xum'
         top = 'fabric'
         d = ROOT/'experiments/stage166'
         config = d/(key+'.toml')
         if key == 'remote':
             bridge = ROOT/'experiments/stage167'
-            flags.extend(('--lib', bridge/'remote.xdl', '--library-root', bridge/'lib'))
+            flags.extend(('--lib', bridge/'remote.xum', '--library-root', bridge/'lib'))
             config = bridge/'cross.toml'
-        run(work, compiler, 'expand', d/'fabric.xdl.in', '--root', ROOT, '--config', config,
+        run(work, compiler, 'expand', d/'fabric.xum.in', '--root', ROOT, '--config', config,
             '-o', source, *flags)
     run(work, compiler, source, *flags, '--emit', 'sv', '-o', 'dut.sv')
     if key == 'remote':

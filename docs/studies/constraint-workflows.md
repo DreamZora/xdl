@@ -10,21 +10,21 @@
 
 现成的三种做法可以组合。
 
-| 现有方案 | 借到 XDL 的做法 | 仍需避免的成本 |
+| 现有方案 | 借到 Xumi 的做法 | 仍需避免的成本 |
 | --- | --- | --- |
 | [Quartus 实体级 SDC](https://docs.altera.com/r/docs/683243/25.3/quartus-prime-pro-edition-user-guide-timing-analyzer/using-entity-bound-sdc-files)和[加载次序](https://docs.altera.com/r/docs/683243/25.3/quartus-prime-pro-edition-user-guide-timing-analyzer/sdc-file-precedence) | 模块内用相对对象，支持随组件附带独立文件。列出处理顺序、作用实例和实际效果 | 嵌入 HDL、RTL 约束与网表约束可能在不同阶段生效。要检查目标工具最后采用了哪条 |
-| [tsfpga 模块组织](https://tsfpga.com/module_structure.html#scoped-constraints)自动收集局部约束，并以同名实体和源文件配对 | 将约束声明为库依赖，实例化即纳入构建 | XDL 可用显式模块符号连接到文件，移动文件或重命名时给出断开的依赖 |
+| [tsfpga 模块组织](https://tsfpga.com/module_structure.html#scoped-constraints)自动收集局部约束，并以同名实体和源文件配对 | 将约束声明为库依赖，实例化即纳入构建 | Xumi 可用显式模块符号连接到文件，移动文件或重命名时给出断开的依赖 |
 | [Taxi 异步 FIFO 的 Vivado 脚本](https://github.com/fpganinja/taxi/blob/master/src/axis/syn/vivado/taxi_axis_async_fifo.tcl#L9-L32)逐实例查读写时钟、限制指针延迟和偏斜 | 每个方向用自身的时钟、协议、实际端点生成检查清单 | Tcl 中的寄存器名依赖具体 RTL。公共接口应保留指针和同步级的逻辑角色，映射后逐位回查 |
 
 ## 内联注释值得保留什么
 
-对 [Blink](../../examples/blink/next.xdl) 试了两条伪指令。原型[词法器](../../experiments/syntax/parser.py#L28-L37)跳过 `//` 到行末。下列复查在仓库根运行，三种输入得到相同的 108 个词元文本（含结束标记，未比较位置）。
+对 [Blink](../../examples/blink/next.xum) 试了两条伪指令。原型[词法器](../../experiments/syntax/parser.py#L28-L37)跳过 `//` 到行末。下列复查在仓库根运行，三种输入得到相同的 108 个词元文本（含结束标记，未比较位置）。
 
 ```sh
 python3 - <<'PY'
 from pathlib import Path
 from experiments.syntax.parser import tokenize
-src = Path("examples/blink/next.xdl").read_text()
+src = Path("examples/blink/next.xum").read_text()
 a = src.replace("    const HALF", "    //% clock clk period 20ns\n    const HALF")
 b = a.replace("20ns", "10ns")
 streams = [[t.text for t in tokenize(s)] for s in (src, a, b)]

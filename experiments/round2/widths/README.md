@@ -8,7 +8,7 @@
 
 ```sh
 python3 -m unittest discover -s experiments/round2/widths -t .
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 python3 -m experiments.round2.widths.build --check
 python3 -m experiments.round2.widths --quick
 LLVM_CONFIG=llvm-config-21 python3 -m experiments.round2.widths.build --orc --check

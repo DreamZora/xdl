@@ -35,13 +35,13 @@ class Build:
         return self.case.key + "." + self.variant
 
     def exercise(self, binary, quick, orc):
-        with TemporaryDirectory(prefix="xdl-queues-") as temp:
+        with TemporaryDirectory(prefix="xumi-queues-") as temp:
             work = Path(temp)
             case, cmd, graph, paths = project(work, binary, self.case, self.variant)
             fault = None
             if self.variant == "fault":
                 old, new, fault = FAULTS[self.case.name]
-                source = work / STD / (self.case.name + ".xdl")
+                source = work / STD / (self.case.name + ".xum")
                 source.write_text(edit(source.read_text(), old, new))
             sources = audit(work, cmd, case, graph, paths)
             vectors = work / "vectors.jsonl"
@@ -93,7 +93,7 @@ def builds():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     parser.add_argument("--orc", type=Path, help="additional LLVM-enabled binary")
     parser.add_argument("--jobs", type=int, default=3)
     parser.add_argument("--quick", action="store_true", help="omit all HDL tools")

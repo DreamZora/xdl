@@ -82,7 +82,7 @@ class Evidence(unittest.TestCase):
         self.assertEqual(sha256(trace.encode()).hexdigest(), result["trace"])
         for key, folder in (("candidate", HERE), ("explicit", HERE/"library")):
             design = result["designs"][key]
-            self.assertEqual(design["source"], digest(ROOT/folder/"Unknown.xdl"))
+            self.assertEqual(design["source"], digest(ROOT/folder/"Unknown.xum"))
             self.assertEqual(design["hw"], {
                 fmt: dict(raw=result["trace"], mapped=result["trace"]) for fmt in FORMATS})
         self.assertEqual(result["designs"]["candidate"]["interpreter"],

@@ -1,0 +1,5 @@
+version = 1
+top = "Pipeline"
+source = "Pipeline.xum"
+libs = ["Stage.xum"]
+tests = { reset = "short.jsonl" }

@@ -8,7 +8,7 @@
 
 下表各格均通过 SystemVerilog、通用综合网表和 iCE40 映射模型。数字为**通用触发器位数 / HX8K 的 SB_LUT4 数**，来自不同视图，不能相加。处理器题仅统计外设实现。每档的轨迹步数、四语言首差、Fmax 估计、关键路径时间和裕量见[原始结果](measurements/stage-94/baseline.json)，复测命令在[公共入口](../experiments/stage94/README.md#复测完整矩阵)。
 
-| 规格和步数 | [XDL](../experiments/stage94/xdl/README.md) `4a5e4b75` | [Chisel](../experiments/stage94/chisel/README.md) `b85f9cdf` | [SpinalHDL](../experiments/stage94/spinal/README.md) `7b955907` | [Veryl](../experiments/stage94/veryl/README.md) `64914718` |
+| 规格和步数 | [XDL](https://github.com/DreamZora/xdl/blob/v0.1.0a1/experiments/stage94/xdl/README.md) `4a5e4b75` | [Chisel](../experiments/stage94/chisel/README.md) `b85f9cdf` | [SpinalHDL](../experiments/stage94/spinal/README.md) `7b955907` | [Veryl](../experiments/stage94/veryl/README.md) `64914718` |
 |---|---|---|---|---|
 | fifo0/1/2　768 | 18/33 · 53/78 · 53/78 | 18/24 · 53/61 · 53/61 | 18/26 · 53/63 · 53/63 | 18/25 · 53/62 · 53/62 |
 | mac0/1　512 | 8/78 · 24/228 | 8/78 · 24/228 | 8/78 · 24/228 | 8/78 · 24/231 |
@@ -24,7 +24,7 @@
 
 ## 为什么 XDL 移位队列多用 17 个 LUT
 
-[冻结实现](../experiments/stage94/xdl/fifo.xdl)用 `shr(slots, W)` 弹出队头，同时把最高槽清零。弹出后最高槽必为空或由新入队覆盖，填零值不会被读到。[保持尾槽对照](../experiments/stage94/hold_tail.py)只改这个值，保留旧尾槽，读空仍输出零。空到非空之前必须写入，被锁定的旧值不会泄漏。该理由只适用于未公开空槽、也不要求擦除数据的队列。
+[冻结实现](https://github.com/DreamZora/xdl/blob/v0.1.0a1/experiments/stage94/xdl/fifo.xdl)用 `shr(slots, W)` 弹出队头，同时把最高槽清零。弹出后最高槽必为空或由新入队覆盖，填零值不会被读到。[保持尾槽对照](../experiments/stage94/hold_tail.py)只改这个值，保留旧尾槽，读空仍输出零。空到非空之前必须写入，被锁定的旧值不会泄漏。该理由只适用于未公开空槽、也不要求擦除数据的队列。
 
 | 档位 | 通用单元 | 同量触发器 | HX8K LUT4 |
 |---|---:|---:|---:|

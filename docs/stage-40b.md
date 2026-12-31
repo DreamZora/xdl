@@ -4,7 +4,7 @@
 
 ## 输入、保持与清空
 
-[Dispatch.xdl](../experiments/stage40b/Dispatch.xdl) 实例化原样的 65 位 Probe。两拍用 8×9 合并，三拍用八路合并。40a 与 35b 的两拍核心源码逐字节相同，只计一次。两端均为上升沿握手。
+[Dispatch.xum](../experiments/stage40b/Dispatch.xum) 实例化原样的 65 位 Probe。两拍用 8×9 合并，三拍用八路合并。40a 与 35b 的两拍核心源码逐字节相同，只计一次。两端均为上升沿握手。
 
 - `offer & ready_in` 接受 `req` 和 16 位 `tag_in`。当输入受阻时，源保持该请求，直至被接受或清空。每次接受占一个名额，含管线中、已到达和缓存中尚未交付的请求。名额满时，若当沿也有输出交付，允许同时接受新输入。
 - `present` 表示有响应。`grant` 是最低置位的独热结果，`nonempty` 表示输入非零，`multiple` 表示至少两位置位。零请求仍携带标签，必须有一次有效响应。只有 `present & ready_out` 才交付。没有响应时，所有响应字段为零。
@@ -15,18 +15,18 @@
 
 ## 生成绑定后的工程
 
-使用[工程生成入口](../experiments/stage40b/project.py)只选一次归约方案。以下命令分别生成到两个新目录。依赖核心保持原文，外层通过现有 `where` 将参数固定到同一个推导值，主体原样保留。`xdl.toml` 的 `[params]` 写入同一值，`xdl.lock` 绑定独立核心包。每套工程默认附 72 拍、144 个事件的短测，包括零、全一、所有单置位和双置位序列开头。加 `--full` 可生成完整 4,396 拍。完整四格式回放使用原始可选参数的模板。生成工程另用解释器在写锁、带锁读取和注错恢复后核对短测和全部 8,792 个事件。见[带锁结果摘要](../experiments/stage40b/locked.json)。两种长度的激励得到相同的硬件产物，测试覆盖率需另查事件数和轨迹摘要。
+使用[工程生成入口](../experiments/stage40b/project.py)只选一次归约方案。以下命令分别生成到两个新目录。依赖核心保持原文，外层通过现有 `where` 将参数固定到同一个推导值，主体原样保留。`xumi.toml` 的 `[params]` 写入同一值，`xumi.lock` 绑定独立核心包。每套工程默认附 72 拍、144 个事件的短测，包括零、全一、所有单置位和双置位序列开头。加 `--full` 可生成完整 4,396 拍。完整四格式回放使用原始可选参数的模板。生成工程另用解释器在写锁、带锁读取和注错恢复后核对短测和全部 8,792 个事件。见[带锁结果摘要](../experiments/stage40b/locked.json)。两种长度的激励得到相同的硬件产物，测试覆盖率需另查事件数和轨迹摘要。
 
 ```sh
 mkdir -p target
 base=$(mktemp -d target/dispatch.XXXXXXXX)
 python3 -m experiments.stage40b.project --radix 8x9 --full --out "$base/two"
 python3 -m experiments.stage40b.project --radix 8 --full --out "$base/three"
-python3 -m xdl_tools project "$base/two/xdl.toml" --compiler target/release/xdl --events --locked
-python3 -m xdl_tools project "$base/three/xdl.toml" --compiler target/release/xdl --events --locked
+python3 -m xumi_tools project "$base/two/xumi.toml" --compiler target/release/xumi --events --locked
+python3 -m xumi_tools project "$base/three/xumi.toml" --compiler target/release/xumi --events --locked
 ```
 
-两个方向都在副本中注错并重建。只把根清单的 L 改成另一方案的拍数，在展开时得到 `E_CONSTRAINT`。只把子包源码替换成另一实现，锁校验在 `probe/Probe.xdl` 返回 `E_LOCK`。再显式尝试重锁，根测试报 `E_MISMATCH`。两拍调用者在事件 8、三拍调用者在事件 10 期望授权为零，实际均为 1。旧锁不变，恢复原核心后带锁重建的全部产物与原工程相同。锁只固定依赖内容，错误重锁由独立事件判据拦截。该保护适用于这个生成流程，手动组合任意两个同接口文件仍需核对延迟。
+两个方向都在副本中注错并重建。只把根清单的 L 改成另一方案的拍数，在展开时得到 `E_CONSTRAINT`。只把子包源码替换成另一实现，锁校验在 `probe/Probe.xum` 返回 `E_LOCK`。再显式尝试重锁，根测试报 `E_MISMATCH`。两拍调用者在事件 8、三拍调用者在事件 10 期望授权为零，实际均为 1。旧锁不变，恢复原核心后带锁重建的全部产物与原工程相同。锁只固定依赖内容，错误重锁由独立事件判据拦截。该保护适用于这个生成流程，手动组合任意两个同接口文件仍需核对延迟。
 
 ## 同一条 4,396 拍轨迹
 

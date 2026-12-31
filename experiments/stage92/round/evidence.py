@@ -42,7 +42,7 @@ def prove(work, exe, root):
     tested = []
     for w, f, n in POINTS:
         notices = expected_notices(w, f, n)
-        cmd = [exe, HERE / "Pair.xdl", "--library-root", root, "-P", f"W={w}", "-P", f"F={f}",
+        cmd = [exe, HERE / "Pair.xum", "--library-root", root, "-P", f"W={w}", "-P", f"F={f}",
                "-P", f"N={n}"]
         dut = execute(work, cmd, "--emit", "v", notices=notices)
         (work / "proof.v").write_text(dut + proof(w, f, n))
@@ -74,10 +74,10 @@ def errors(work, exe, root):
         require(msg.startswith(str(module) + ":" + diagnostic), msg)
         bad[p] = msg.removeprefix(str(module.parent) + "/")
     # Remove the extra carry bit in the consumer. No implicit width conversion.
-    (work / "Pair.xdl").write_text(edit((HERE / "Pair.xdl").read_text(),
+    (work / "Pair.xum").write_text(edit((HERE / "Pair.xum").read_text(),
                                         "W - F + 1], out inexact", "W - F], out inexact"))
-    msg = call(work, exe, "Pair.xdl", "--library-root", root, "--emit", "ir", fails=True)
-    require(msg.startswith("Pair.xdl:9:27: E_TYPE: expected Uint(7), got Uint(8)"), msg)
+    msg = call(work, exe, "Pair.xum", "--library-root", root, "--emit", "ir", fails=True)
+    require(msg.startswith("Pair.xum:9:27: E_TYPE: expected Uint(7), got Uint(8)"), msg)
     bad["carry"] = msg
     return bad
 

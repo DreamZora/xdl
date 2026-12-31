@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 from experiments.evidence_output import new_report, save_report
 from experiments.round4 import repair
-from xdl_tools.assist import assess, Diagnostic, digest
+from xumi_tools.assist import assess, Diagnostic, digest
 from ..legacy_release import ROOT as V1
 from . import fixture
 
@@ -41,18 +41,19 @@ def repairs(compiler, work, task):
     record.update(patches={}, drivers=len(sim["possible_drivers"]), groups=len(sim["witnesses"]),
                   stimulus=first["stimulus"])
     for file, patch in patches.items():
+        archived = patch.name
         report = assess(compiler, **args, replace={file: patch})
         candidate = report["candidate"]
         if (report["simulation"] != sim or not candidate["resolved"]["count"] or not candidate["differences"]
-                or digest(patch) != previous["corrected"][file.name]):
+                or digest(patch) != previous["corrected"][archived]):
             raise ValueError(f"{file.name} wrong partial repair")
         fixed = candidate["resolved"]["first"]
-        name, bit = SITES[file.name]
+        name, bit = SITES[archived]
         driver = sim["possible_drivers"][name]
         witness = [int(i) for i, bits in driver["witness_bits"].items()
                    if int(i) in candidate["resolved_witnesses"] and int(bits, 16) & (1 << bit)]
         if (not witness or Path(driver["driver"]["file"]) != file
-                or not set(fault["edits"][file.name]) & set(driver["expression_lines"])):
+                or not set(fault["edits"][archived]) & set(driver["expression_lines"])):
             raise ValueError(f"{task}: missing corresponding path or field for {file}")
         record["patches"][file.name] = dict(
             signal=name, bit=bit, group=witness[0], expression_lines=driver["expression_lines"],
@@ -158,7 +159,7 @@ def imports(compiler, work):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     mode = cli.add_mutually_exclusive_group()
     mode.add_argument("--verify", action="store_true")
     mode.add_argument("--record", type=new_report, metavar="NEW_FILE")

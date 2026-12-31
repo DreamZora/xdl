@@ -4,7 +4,7 @@
 
 ```sh
 python3 -m unittest discover -s experiments/round2 -t .
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 python3 -m experiments.round2.widths.build
 python3 -m experiments.round2 --quick --jobs 3
 ```
@@ -13,9 +13,9 @@ python3 -m experiments.round2 --quick --jobs 3
 
 ```sh
 export LLVM_CONFIG=llvm-config-21
-cargo build --locked --release --features llvm-orc --bin xdl --target-dir target/8b-orc
+cargo build --locked --release --features llvm-orc --bin xumi --target-dir target/8b-orc
 python3 -m experiments.round2.widths.build --orc
-python3 -m experiments.round2 --orc target/8b-orc/release/xdl --jobs 3 --out target/round2-run
+python3 -m experiments.round2 --orc target/8b-orc/release/xumi --jobs 3 --out target/round2-run
 python3 -m experiments.round2.verify target/round2-run
 ```
 

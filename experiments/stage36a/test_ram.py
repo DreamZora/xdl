@@ -74,8 +74,8 @@ class Evidence(unittest.TestCase):
                     self.assertEqual(sha256(path.read_bytes()).hexdigest(), pins["sha256"][name])
                     self.assertEqual(counts["observations"], 10899)
                     self.assertEqual(report["phases"], counts["phases"])
-            source = (HERE/"bypass" if case == "bypass" else HERE)/"Ram.xdl"
-            self.assertEqual(sha256(source.read_bytes()).hexdigest(), report["source_sha256"]["Ram.xdl"])
+            source = (HERE/"bypass" if case == "bypass" else HERE)/"Ram.xum"
+            self.assertEqual(sha256(source.read_bytes()).hexdigest(), report["source_sha256"]["Ram.xum"])
             raw = waveform(case == "bypass", case == "flip")
             self.assertEqual(sha256(raw.encode()).hexdigest(), pins["trace"]["sha256"])
             for layer in ("rtl", "mapped_sim", "routed_sim"):
@@ -92,7 +92,7 @@ class Evidence(unittest.TestCase):
     def test_lock_and_physical_change(self):
         raw = (HERE/"data.hex").read_bytes()
         self.assertEqual([int(v, 16) for v in raw.splitlines()], oracle.image())
-        lock = json.loads((HERE/"xdl.lock").read_bytes())
+        lock = json.loads((HERE/"xumi.lock").read_bytes())
         self.assertEqual(lock["images"], dict(DATA=dict(path="data.hex", sha256=sha256(raw).hexdigest())))
         first, second = audit.expected_init(False), audit.expected_init(True)
         self.assertEqual([k for k in first if first[k] != second[k]], ["INIT_A"])

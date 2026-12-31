@@ -1,3 +1,0 @@
-library streams {
-    export gearbox from "gearbox.xdl"
-}

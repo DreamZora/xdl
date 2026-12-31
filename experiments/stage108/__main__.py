@@ -74,20 +74,20 @@ def project(case, family, reference):
                         pair=f"trial$queues$$join2$A${w+1}$B${p}")
         if reference:
             children["copies"] = f"trial$queues$$fork2$W${w+p+1}"
-            return COMPONENTS / "state/dispatch.xdl", roots, children
+            return COMPONENTS / "state/dispatch.xum", roots, children
         site, count, width = "copies", 2, w+p+1
     elif case.name == "sample_group":
         n = case.params["N"]
         roots.append(SCATTER / "lib")
         children["gather"] = f"trial$distribution$$rendezvous$N${n}$W${w}"
         if reference:
-            return HERE / "inline/sample_group.xdl", roots, children
+            return HERE / "inline/sample_group.xum", roots, children
         site, count, width = "fanout", n, n*w
     else:
         site, count, width = "fanout", 2, w
     children[site] = f"{family}$flow$$broadcast$N${count}$W${width}"
     roots.append("lib")
-    return HERE / f"{case.name}.xdl", roots, children
+    return HERE / f"{case.name}.xum", roots, children
 
 
 def exercise(work, engines, case, family, reference=False, mutation=None):
@@ -106,7 +106,7 @@ def exercise(work, engines, case, family, reference=False, mutation=None):
     (work / "map.json").write_text(json.dumps(mapping))
     if not reference:
         symbol, = (name for name in children.values() if "$$broadcast$" in name)
-        require(mapping["definitions"][symbol]["source"] == f"lib/{family}/broadcast.xdl", symbol)
+        require(mapping["definitions"][symbol]["source"] == f"lib/{family}/broadcast.xum", symbol)
 
     (work / "vectors.jsonl").write_text(vectors_text(case))
     state = {}
@@ -139,7 +139,7 @@ def exercise(work, engines, case, family, reference=False, mutation=None):
 
 
 def run(engines, root):
-    family = "std" if (root / "std/flow.xdl").is_file() else "trial"
+    family = "std" if (root / "std/flow.xum").is_file() else "trial"
     out = dict(key=f"{family}.flow", cases={}, faults={})
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -151,7 +151,7 @@ def run(engines, root):
                 entry["reference"] = exercise(work, engines, case, family, reference=True)
             entry["candidate"] = exercise(work, engines, case, family)
             out["cases"][case.key] = entry
-        leaf = work / "lib" / family / "broadcast.xdl"
+        leaf = work / "lib" / family / "broadcast.xum"
         original = leaf.read_text()
         case, _ = split(8)
         for name, (old, new, fault) in FAULTS.items():
@@ -163,7 +163,7 @@ def run(engines, root):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--orc", type=Path, required=True)
     parser.add_argument("--library-root", type=Path, default=HERE / "lib")
     args = parser.parse_args()

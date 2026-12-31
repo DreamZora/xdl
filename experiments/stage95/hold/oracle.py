@@ -1,4 +1,4 @@
-"""Expected physical hook positions and fault codes, independent of XDL shifts."""
+"""Expected physical hook positions and fault codes, independent of Xumi shifts."""
 from itertools import product
 
 WIDTHS = (5, 17, 67, 128)

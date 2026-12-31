@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from experiments.legacy_release import ROOT as V1
-from xdl_tools.project import ProjectError, digest
+from xumi_tools.project import ProjectError, digest
 from . import HERE, MASK, library_delta, old_and_new, read
 from .audit import cross
 from .library import rows, stored_reference

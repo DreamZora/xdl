@@ -10,7 +10,7 @@ from ..stage6a.oracle import vectors_text
 from . import board, control, firmware
 from .generate import OUTPUTS, materialize
 
-DEFAULT = Path(__file__).resolve().parents[2] / "target/release/xdl"
+DEFAULT = Path(__file__).resolve().parents[2] / "target/release/xumi"
 
 
 @dataclass

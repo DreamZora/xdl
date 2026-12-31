@@ -23,23 +23,23 @@ MATH = ("XAddCarry", "XSubBorrow", "XMagnitude", "XSignedOrder", "XShiftBy", "XS
 FFT = Path("examples/fft")
 # Each change is made in an isolated source tree. The pin values are unsigned encodings.
 FAULTS = {
-    "wrap": ("Arithmetic_W8", LIB/"XAddCarry.xdl", "over ? (sign ? low_limit : high_limit) : wrapped",
+    "wrap": ("Arithmetic_W8", LIB/"XAddCarry.xum", "over ? (sign ? low_limit : high_limit) : wrapped",
              "wrapped", (1, "after", "sum_s", 127, 254)),
-    "borrow": ("Arithmetic_W1", LIB/"XSubBorrow.xdl", "drive borrow_out = !", "drive borrow_out = ",
+    "borrow": ("Arithmetic_W1", LIB/"XSubBorrow.xum", "drive borrow_out = !", "drive borrow_out = ",
                (1, "after", "borrow", 0, 1)),
-    "order": ("Arithmetic_W3", LIB/"XSignedOrder.xdl", "drive less = lt", "drive less = a < b",
+    "order": ("Arithmetic_W3", LIB/"XSignedOrder.xum", "drive less = lt", "drive less = a < b",
               (9, "after", "less", 0, 1)),
-    "magnitude": ("Arithmetic_W4", LIB/"XMagnitude.xdl", "drive magnitude = sign ?", "drive magnitude = !sign ?",
+    "magnitude": ("Arithmetic_W4", LIB/"XMagnitude.xum", "drive magnitude = sign ?", "drive magnitude = !sign ?",
                   (33, "after", "magnitude", 1, 15)),
-    "fill": ("Shifts_W3_N3", LIB/"XShiftBy.xdl", "arithmetic & bit_at", "!arithmetic & bit_at",
+    "fill": ("Shifts_W3_N3", LIB/"XShiftBy.xum", "arithmetic & bit_at", "!arithmetic & bit_at",
              (33, "after", "fixed_right", 0, 7)),
-    "mask": ("Shifts_W64_N64", LIB/"XShift.xdl", "drive left = bit_at(sel, 6)", "drive left = 0",
+    "mask": ("Shifts_W64_N64", LIB/"XShift.xum", "drive left = bit_at(sel, 6)", "drive left = 0",
              (385, "after", "left", 0, 1)),
-    "logical": ("Alu32", HERE/"Alu32.xdl", "arithmetic = arith", "arithmetic = 0",
+    "logical": ("Alu32", HERE/"Alu32.xum", "arithmetic = arith", "arithmetic = 0",
                 (350, "after", "y", 4294967295, 2147483647)),
-    "fft": ("Fft4", HERE/"Butterfly8.xdl", "add_lane.signed_sat", "add_lane.sum",
+    "fft": ("Fft4", HERE/"Butterfly8.xum", "add_lane.signed_sat", "add_lane.sum",
             (6, "after", "spectrum", 0x7F7F, 0xFCFC)),
-    "no_round": ("Fft4", HERE/"wide/Narrow8.xdl", "half ? rounded.rounded : value", "value",
+    "no_round": ("Fft4", HERE/"wide/Narrow8.xum", "half ? rounded.rounded : value", "value",
                  (3, "after", "spectrum", 0x0002000200020002, 0x0003000300030003)),
 }
 
@@ -51,22 +51,22 @@ def prepare(work, exe, case, variant):
         folder = FFT
     elif explicit:
         folder = HERE/"ref" if case.name == "Saturate" else Path("examples/rv32")
-    top = folder/(case.name+".xdl")
+    top = folder/(case.name+".xum")
     cmd = [exe, str(top)]
     paths = [top]
     if case.name == "Fft4":
         directory = FFT if explicit else HERE/"wide" if variant in ("wide", "no_round") else HERE
-        members = ["Butterfly8.xdl"] if directory == HERE else ["Butterfly8.xdl", "Narrow8.xdl"]
+        members = ["Butterfly8.xum"] if directory == HERE else ["Butterfly8.xum", "Narrow8.xum"]
         for child in (directory/name for name in members):
             paths.append(child)
             cmd += ["--lib", str(child)]
     if (case.name == "Fft4" and not explicit) or (case.name == "Saturate" and explicit):
-        cmd += ["--library", f"std.numeric={LIB}/numeric.xdl"]
-        paths += [LIB/"numeric.xdl", LIB/"XRoundEven.xdl",
-                  LIB.parent/"trial/XNarrow.xdl", LIB.parent/"trial/XExtend.xdl"]
+        cmd += ["--library", f"std.numeric={LIB}/numeric.xum"]
+        paths += [LIB/"numeric.xum", LIB/"XRoundEven.xum",
+                  LIB.parent/"trial/XNarrow.xum", LIB.parent/"trial/XExtend.xum"]
     if not explicit:
-        cmd += ["--library", f"std.math={LIB}/math.xdl"]
-        paths += [LIB/(name+".xdl") for name in ("math", *MATH)]
+        cmd += ["--library", f"std.math={LIB}/math.xum"]
+        paths += [LIB/(name+".xum") for name in ("math", *MATH)]
     for path in paths:
         (work/path).parent.mkdir(parents=True, exist_ok=True)
         (work/path).write_bytes(v1_source(path).read_bytes())
@@ -94,7 +94,7 @@ def simulate(work, cmd, case, engine, fault=None):
 
 
 def run(exe, orc, case, variant, quick):
-    with TemporaryDirectory(prefix="xdl-math-") as tmp:
+    with TemporaryDirectory(prefix="xumi-math-") as tmp:
         work = Path(tmp)
         cmd, files = prepare(work, exe, case, variant)
         fault = FAULTS[variant][-1] if variant in FAULTS else None
@@ -125,7 +125,7 @@ def run(exe, orc, case, variant, quick):
 
 
 def boundaries(exe, orc):
-    with TemporaryDirectory(prefix="xdl-math-bad-") as tmp:
+    with TemporaryDirectory(prefix="xumi-math-bad-") as tmp:
         work = Path(tmp)
         case = arithmetic_case(127)
         cmd, _ = prepare(work, exe, case, "library")
@@ -135,7 +135,7 @@ def boundaries(exe, orc):
         if orc:
             errors["orc"] = refusal(work, [orc, *cmd[1:], "--sim", "pins.jsonl", "--engine", "orc"],
                                     "E_TARGET", "129 bits")
-        shift = HERE/"Shifts.xdl"
+        shift = HERE/"Shifts.xum"
         (work/shift).write_bytes((ROOT/shift).read_bytes())
         base = [exe, str(shift), *cmd[2:4], "-P"]
         for param, detail in [("W=65", "W <= 64 failed"), ("N=9", "N <= W failed")]:

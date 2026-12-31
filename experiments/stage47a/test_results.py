@@ -3,7 +3,7 @@ from hashlib import sha256
 import json
 import unittest
 
-from xdl_tools.expand import expand
+from xumi_tools.expand import expand
 from ..stage39c.hardware import expected
 from ..stage39c.project import encoded
 from .oracle import CONFIGS, trace
@@ -31,11 +31,11 @@ class CallerTests(unittest.TestCase):
                 info = self.record["cases"][key]
                 self.assertEqual(info["params"], params)
                 if hand:
-                    text = (HERE/(top+".xdl")).read_text()
+                    text = (HERE/(top+".xum")).read_text()
                 else:
-                    result = expand(HERE/(top+".xdl.in"), params, root=HERE)
+                    result = expand(HERE/(top+".xum.in"), params, root=HERE)
                     text = result.text
-                    self.assertEqual(digest(result.sidecar(top+".xdl")), info["sidecar"])
+                    self.assertEqual(digest(result.sidecar(top+".xum")), info["sidecar"])
                     self.assertGreater(info["coordinates"], 0)
                     total += info["samples"]
                 d, rows, counts, state = trace(top, params)

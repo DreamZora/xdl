@@ -1,4 +1,4 @@
-"""Compare registered XDL and mapped iCE40 circuits against the same edge sequence."""
+"""Compare registered Xumi and mapped iCE40 circuits against the same edge sequence."""
 import json
 from pathlib import Path
 
@@ -21,7 +21,7 @@ def interpreter(work, cmd, mode):
             previous = result
     rows = run(work, *cmd, "--sim", path, "--batch-size", "256").splitlines()
     require(len(rows) == COUNT+1 and json.loads(rows[-1]) ==
-            dict(engine="interpreter", status="ok", samples=COUNT, checked=COUNT), "short XDL replay")
+            dict(engine="interpreter", status="ok", samples=COUNT, checked=COUNT), "short Xumi replay")
 
 
 def mapped(work, model, mode, file="net.v"):

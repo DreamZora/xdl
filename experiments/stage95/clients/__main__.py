@@ -20,7 +20,7 @@ from .circuits import HERE
 ARCHIVE = HERE / "results.json"
 
 
-def compile_xdl(work, cmd, *options):
+def compile_xumi(work, cmd, *options):
     proc = subprocess.run([*cmd, *options], cwd=work, capture_output=True, text=True, timeout=90)
     require(proc.returncode == 0, (cmd, options, proc.stderr[:600]))
     notices = proc.stderr.splitlines()
@@ -30,7 +30,7 @@ def compile_xdl(work, cmd, *options):
 
 
 def check_map(work, cmd, top, root, shape):
-    defs = json.loads(compile_xdl(work, cmd, "--emit", "map"))["definitions"]
+    defs = json.loads(compile_xumi(work, cmd, "--emit", "map"))["definitions"]
     instances = defs[top]["instances"]
     if "--library-root" not in cmd:
         require(not instances, instances)
@@ -40,7 +40,7 @@ def check_map(work, cmd, top, root, shape):
     require(set(instances) == expected, (top, instances))
     for item in instances.values():
         child = defs[item["definition"]]
-        require(child["source"] == str(root / "std/select_range.xdl"), child["source"])
+        require(child["source"] == str(root / "std/select_range.xum"), child["source"])
         require(item["pins"]["offset"]["references"] == ["offset"], item)
 
 
@@ -50,7 +50,7 @@ def interpreter(work, cmd, rows, edges):
                for row in rows for clk in ((0, 1) if edges else (None,))]
     (work / "vectors.jsonl").write_text("".join(json.dumps(v) + "\n" for v in vectors))
     mode, unit = ("--events", "event") if edges else ("--sim", "sample")
-    text = compile_xdl(work, cmd, mode, "vectors.jsonl", "--batch-size", "128")
+    text = compile_xumi(work, cmd, mode, "vectors.jsonl", "--batch-size", "128")
     trace = [json.loads(line) for line in text.splitlines()]
     require(trace.pop() == {"status": "ok", "engine": "interpreter", "checked": 0,
                             unit + "s": len(vectors)}, "incomplete interpreter replay")
@@ -60,7 +60,7 @@ def interpreter(work, cmd, rows, edges):
 
 def hardware(work, cmd, top, fmt, inputs, outputs):
     path = "dut." + fmt
-    (work / path).write_text(compile_xdl(work, cmd, "--emit", fmt))
+    (work / path).write_text(compile_xumi(work, cmd, "--emit", fmt))
     script = (f"{FORMATS[fmt]} {path}; hierarchy -check -top {top}; proc; check -assert; "
               "write_verilog -noattr raw.v; synth -flatten -noabc; scc -expect 0; check -assert; "
               "write_verilog -noattr mapped.v; write_json generic.json")
@@ -113,7 +113,7 @@ def run(work, exe, root, key):
         shape, opts = (0, 0), []
         top, pins = "Admission", (admission.INPUTS, admission.OUTPUTS)
         variants, rows = circuits.admissions(), list(admission.rows())
-    source = work / (top + ".xdl")
+    source = work / (top + ".xum")
     cmd = [exe, source.name, *opts]
     lib = ["--library-root", root]
     result = dict(samples=len(rows), observations=sum(1 + ("before" in row) for row in rows),
@@ -138,13 +138,19 @@ def run(work, exe, root, key):
     require(pos and "Bind the result with let" in message, message)
     line, col = map(int, pos.groups())
     require(text.splitlines()[line-1][col-1:].startswith("." + field), message)
+    require(message.startswith(source.name + ":"), message)
     result["direct_field"] = message
     return result
 
 
+def archived_fields(entry):
+    """Compare the original diagnostic including position under its archived filename."""
+    return dict(entry, direct_field=entry["direct_field"].replace(".xum:", ".xdl:", 1))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    p.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     p.add_argument("--library-root", type=Path, default=HERE.parent / "range/lib")
     p.add_argument("--write", type=new_report, metavar="NEW_FILE")
     args = p.parse_args()
@@ -157,7 +163,8 @@ def main():
     if args.write:
         save_report(args.write, json.dumps(results, sort_keys=True, indent=2) + "\n")
     else:
-        require(results == json.loads(ARCHIVE.read_text()), "caller evidence differs from archive")
+        observed = {k: archived_fields(entry) for k, entry in results.items()}
+        require(observed == json.loads(ARCHIVE.read_text()), "caller evidence differs from archive")
 
 
 if __name__ == "__main__":

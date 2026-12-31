@@ -83,16 +83,16 @@ def capture():
 def run(directory, compiler):
     smoke = {}
     for name in ("panel", "capture"):
-        subprocess.run([sys.executable, "-m", "xdl_tools", "regmap",
+        subprocess.run([sys.executable, "-m", "xumi_tools", "regmap",
                         HERE / f"{name}.toml", "--out", directory / name], check=True)
         work = directory / name
-        cmd = [compiler, f"{name}.xdl"]
+        cmd = [compiler, f"{name}.xum"]
         trace = call(work, *cmd, "--sim", f"{name}.jsonl")
         summary = json.loads(trace.splitlines()[-1])
         require(summary["status"] == "ok" and summary["checked"] == summary["samples"], name)
         smoke[name] = summary["checked"]
     work = directory / "capture"
-    cmd = [compiler, "capture.xdl"]
+    cmd = [compiler, "capture.xum"]
     rows = capture()
     samples = replay(work, cmd, rows)
     mapped = hardware(work, cmd, "capture", INPUTS, OUTPUTS, rows)
@@ -101,7 +101,7 @@ def run(directory, compiler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
         print(json.dumps(run(Path(tmp), args.compiler.resolve(strict=True)), indent=2))

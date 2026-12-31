@@ -1,15 +1,15 @@
 # 第 97 阶段　掩码存储、跨域与启动等待
 
-**在 HX1K 上需要同址返回合并值时，优先保留字级存储，显式转发被写的位。** 16 位、256 行的[工程示例](../experiments/stage97/components/domain/Forward.xdl)用一块 RAM、105 个触发器和 116 个 LUT4。直接用 `masked_read_new`，相同字级流程展开为 4,112 个触发器和 8,023 个 LUT4，超出器件容量。七个组件均由普通 XDL 实现，继续通过[单独目录](../experiments/stage97/components/lib/trial/)试用。
+**在 HX1K 上需要同址返回合并值时，优先保留字级存储，显式转发被写的位。** 16 位、256 行的[工程示例](../experiments/stage97/components/domain/Forward.xum)用一块 RAM、105 个触发器和 116 个 LUT4。直接用 `masked_read_new`，相同字级流程展开为 4,112 个触发器和 8,023 个 LUT4，超出器件容量。七个组件均由普通 Xumi 实现，继续通过[单独目录](../experiments/stage97/components/lib/trial/)试用。
 
 ## 各自适合什么场景
 
 | 组件 | 电路与使用限制 | 正反例和决定 |
 | --- | --- | --- |
 | `trial.memory.bank_split` | 两段连续正长度 L、H 的组合译码。越界或禁用均不选中，只有选中的局部行号有意义。无状态 | L、H 各 1～8，64 档 1,548 个使能和地址组合在解释器、ORC 一致。两个应用漏选高段首行均在第 5 拍暴露。可用于不等长银行，不解决多主机争用 |
-| `trial.memory.masked_read_old` | W×D 位存储和 W 位同步读口。同沿同址取原字。每拍最多一读一写 | [上一行像素](../experiments/stage97/components/domain/LineTap.xdl)碰撞 744 次。误取新值第 3 拍检出，忽略掩码第 4 拍检出。适用于原值反馈及显式旁路 |
-| `trial.memory.masked_read_new` | 同样的端口和状态，同址时取合并字，增加地址比较和逐位选择 | [路由修补](../experiments/stage97/components/domain/RouteLookup.xdl)碰撞 8,220 次，含部分掩码 8,210 次。两种错误在第 3 拍都检出。小表可用，硬 RAM 见下方 |
-| `trial.cdc.level_sync` | 稳定单比特，源上升沿保存，目的下降沿两级采样。源同步高复位，目的异步低断言、两级释放。含释放链共 5 位状态 | [LevelBridge](../experiments/stage97/components/domain/LevelBridge.xdl) 59 个事件，源和目的可独立复位，同时沿采旧值。翻转输入第 6 个事件检出，绕过同步报 E_CDC。目的停钟时会漏掉短脉冲 |
+| `trial.memory.masked_read_old` | W×D 位存储和 W 位同步读口。同沿同址取原字。每拍最多一读一写 | [上一行像素](../experiments/stage97/components/domain/LineTap.xum)碰撞 744 次。误取新值第 3 拍检出，忽略掩码第 4 拍检出。适用于原值反馈及显式旁路 |
+| `trial.memory.masked_read_new` | 同样的端口和状态，同址时取合并字，增加地址比较和逐位选择 | [路由修补](../experiments/stage97/components/domain/RouteLookup.xum)碰撞 8,220 次，含部分掩码 8,210 次。两种错误在第 3 拍都检出。小表可用，硬 RAM 见下方 |
+| `trial.cdc.level_sync` | 稳定单比特，源上升沿保存，目的下降沿两级采样。源同步高复位，目的异步低断言、两级释放。含释放链共 5 位状态 | [LevelBridge](../experiments/stage97/components/domain/LevelBridge.xum) 59 个事件，源和目的可独立复位，同时沿采旧值。翻转输入第 6 个事件检出，绕过同步报 E_CDC。目的停钟时会漏掉短脉冲 |
 | `trial.crossing.event_sync` | 无载荷，最多一件在途。请求、应答各一位，往返采样和启动观察各四位，另需域释放链 | 强制消费的首差分别为事件 179、191。须保持到接受，不适用不可反压的脉冲计数 |
 | `trial.crossing.async_queue` | 深度 D ≥ 2 且为二次幂，W×D 位存储，二进制、格雷指针及采样共 `8 × bits(D)` 位，另有启动观察。输出无效时返回零 | 翻转载荷最低位的首差为事件 176、109。D=3 报 E_CHANNEL。单侧热重启保留业务需由工程实现 |
 | `trial.crossing.reset_ready` | 释放链后的本域等待位，正整数 N，额外 `bits(N)` 位饱和计数。解除外部复位后第 2+N 个上升沿结束才为真 | N=1、2、3、7、16，共 274 个事件。提前启动于事件 18、68 暴露。作为普通使能，不能当作域复位 |
@@ -20,8 +20,8 @@
 
 | 工程 | 事件 / 同时沿 | 队列接受 / 交付 / 取消 | 事件接受 / 交付 / 取消 |
 | --- | ---: | ---: | ---: |
-| [采集和告警](../experiments/stage97/components/domain/SensorHub.xdl) | 23,500 / 2,007 | 1,546 / 1,540 / 6 | 291 / 288 / 3 |
-| [面板灯态和反向按键](../experiments/stage97/components/domain/LampBank.xdl) | 37,447 / 3,142 | 1,543 / 1,539 / 4 | 290 / 288 / 2 |
+| [采集和告警](../experiments/stage97/components/domain/SensorHub.xum) | 23,500 / 2,007 | 1,546 / 1,540 / 6 | 291 / 288 / 3 |
+| [面板灯态和反向按键](../experiments/stage97/components/domain/LampBank.xum) | 37,447 / 3,142 | 1,543 / 1,539 / 4 | 290 / 288 / 2 |
 
 ## 迁移与硬件代价
 
@@ -41,7 +41,7 @@
 
 ## 同址转发和冷启动
 
-[Forward](../experiments/stage97/components/domain/Forward.xdl) 用 `masked_read_old` 同拍读取原字，另存 W 位写数据和 W 位实际碰撞掩码。无读时两者都保持。同址还须地址有效。去掉有效条件时，8 位、深度 3 的第 15 拍非法写被误转发，输出从 0 变成 255。114 拍正例和该故障均经解释器、四格式综合前后复核。初次编写时局部 `let` 放在 `next` 后收到 E_SYNTAX，按提示移到更新前。LevelBridge 首稿实例名 `state` 触发 E_NAME，改用 `flag`。
+[Forward](../experiments/stage97/components/domain/Forward.xum) 用 `masked_read_old` 同拍读取原字，另存 W 位写数据和 W 位实际碰撞掩码。无读时两者都保持。同址还须地址有效。去掉有效条件时，8 位、深度 3 的第 15 拍非法写被误转发，输出从 0 变成 255。114 拍正例和该故障均经解释器、四格式综合前后复核。初次编写时局部 `let` 放在 `next` 后收到 E_SYNTAX，按提示移到更新前。LevelBridge 首稿实例名 `state` 触发 E_NAME，改用 `flag`。
 
 [实际映射](../experiments/stage97/components/domain/ram.py)使用 `synth_ice40 -device hx`、原始 `ice40/cells_sim.v` 和 Icarus 12.0。下表为 **SB_RAM40_4K / 触发器 / LUT4**。试验只到映射网表数字回放，不代表布局、布线或器件时序。
 
@@ -51,7 +51,7 @@
 | `masked_read_new` | 0 / 4,112 / 8,023 | 0 / 4,112 / 8,013 |
 | Forward | 1 / 105 / 116 | 0 / 4,144 / 8,088 |
 
-619 拍冷启动中，两个块 RAM 实现与逐位模型一致。四个触发器阵列各有 518 个字观察与 XDL 的未知位预期不同。首差在第 2 拍沿后，未写字的 16 位 X 被物理触发器模型初始化为零，随后关读保持使差异延续。按该模型的零初值逐位复查，全部匹配；四份结果仍不计作未知位一致。改为先通过真正的写口逐行写满 256 行，875 拍中六份网表全部符合相同的 XDL 预期。需要跨实现的确定冷启动值时，应先覆盖待用位或另配有效状态，不能依赖复位擦除数组。
+619 拍冷启动中，两个块 RAM 实现与逐位模型一致。四个触发器阵列各有 518 个字观察与 Xumi 的未知位预期不同。首差在第 2 拍沿后，未写字的 16 位 X 被物理触发器模型初始化为零，随后关读保持使差异延续。按该模型的零初值逐位复查，全部匹配；四份结果仍不计作未知位一致。改为先通过真正的写口逐行写满 256 行，875 拍中六份网表全部符合相同的 Xumi 预期。需要跨实现的确定冷启动值时，应先覆盖待用位或另配有效状态，不能依赖复位擦除数组。
 
 ## 收录决定与复测
 

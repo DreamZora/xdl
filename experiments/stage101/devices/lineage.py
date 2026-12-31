@@ -4,7 +4,7 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from .boot import INPUTS
 from .memory import FORMATS, REFERENCE, TOPS, load
 
@@ -84,7 +84,7 @@ if __name__ == "__main__":
     args = cli.parse_args()
     memory = load(args.hx / "results.json")
     system = load(args.boot / "results.json")
-    require(memory["compiler"] == system["compiler"]["sha256"], "mixed XDL binaries")
+    require(memory["compiler"] == system["compiler"]["sha256"], "mixed Xumi binaries")
     data = {name: inspect(args.hx / name, name) for name in TOPS}
     data["boot"] = inspect(args.boot, "boot")
     print(json.dumps(data, indent=2, sort_keys=True))

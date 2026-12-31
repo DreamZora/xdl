@@ -1,6 +1,6 @@
 # 7c　带两槽队列的 UART 发送器
 
-**[UartTx](../examples/uart/UartTx.xdl) 复用 [Fifo2](../examples/fifo2/next.xdl)，用一个时钟发送 8N1 帧。** 在每位 3 拍和 8 拍两种配置下，Rust 解释器、SystemVerilog、Verilog-2001 和两份综合后通用网表都通过正常流量和故障定位。7c 使用 7b 交付的 XDL 0.6.0，编译器和语言没有变更。
+**[UartTx](../examples/uart/UartTx.xum) 复用 [Fifo2](../examples/fifo2/next.xum)，用一个时钟发送 8N1 帧。** 在每位 3 拍和 8 拍两种配置下，Rust 解释器、SystemVerilog、Verilog-2001 和两份综合后通用网表都通过正常流量和故障定位。7c 使用 7b 交付的 XDL 0.6.0，编译器和语言没有变更。
 
 ## 先看一帧
 
@@ -8,11 +8,11 @@
 
 ```sh
 cargo build --locked --release
-target/release/xdl examples/uart/UartTx.xdl --lib examples/fifo2/next.xdl \
+target/release/xumi examples/uart/UartTx.xum --lib examples/fifo2/next.xum \
   --sim examples/uart/short.jsonl
-target/release/xdl examples/uart/UartTx.xdl --lib examples/fifo2/next.xdl \
+target/release/xumi examples/uart/UartTx.xum --lib examples/fifo2/next.xum \
   -P DIV=8 --emit sv -o target/UartTx.sv
-target/release/xdl examples/uart/UartTx.xdl --lib examples/fifo2/next.xdl \
+target/release/xumi examples/uart/UartTx.xum --lib examples/fifo2/next.xum \
   -P DIV=8 --emit v -o target/UartTx.v
 ```
 
@@ -41,7 +41,7 @@ target/release/xdl examples/uart/UartTx.xdl --lib examples/fifo2/next.xdl \
 | 3 | 32 | 第 1 帧，停止位第 3/3 拍 | 1 / 0 |
 | 8 | 82 | 第 1 帧，停止位第 8/8 拍 | 1 / 0 |
 
-[验收程序](../experiments/stage7c/runner.py)将拍号解读为帧、位及位内位置，核对先前所有样本。带预期的 `--sim` 另须退出 1，给出 `E_MISMATCH`、输入和 `UartTx.xdl:32:20` 的输出驱动位置。添加一行注释后位置应为 `33:20`。驱动位置帮助沿信号回溯，故障实际注入在原第 17 行的 `finish`。
+[验收程序](../experiments/stage7c/runner.py)将拍号解读为帧、位及位内位置，核对先前所有样本。带预期的 `--sim` 另须退出 1，给出 `E_MISMATCH`、输入和 `UartTx.xum:32:20` 的输出驱动位置。添加一行注释后位置应为 `33:20`。驱动位置帮助沿信号回溯，故障实际注入在原第 17 行的 `finish`。
 
 ## 验收结果
 
@@ -61,7 +61,7 @@ target/release/xdl examples/uart/UartTx.xdl --lib examples/fifo2/next.xdl \
 | 3 | 3,354 / 3,996 | 112 | 33 |
 | 8 | 3,354 / 3,996 | 117 | 34 |
 
-统计包括 FIFO，使用临时文件名 `UartTx.xdl` 和 `Fifo2.xdl`，路径长度会影响注释字节数。这里验证的是经 Yosys 综合的通用网表。尚未使用 XDL 直接门级输出、实际器件映射、布局布线或 STA。
+统计包括 FIFO，使用临时文件名 `UartTx.xum` 和 `Fifo2.xum`，路径长度会影响注释字节数。这里验证的是经 Yosys 综合的通用网表。尚未使用 Xumi 直接门级输出、实际器件映射、布局布线或 STA。
 
 ### 编辑后从复位重放
 
@@ -130,18 +130,18 @@ cargo build --locked --release
 out=target/stage7c
 mkdir -p "$out"
 python3 -m unittest discover -s experiments/stage7c -t .
-python3 -m experiments.stage7c --compiler target/release/xdl --json "$out/release.json"
+python3 -m experiments.stage7c --compiler target/release/xumi --json "$out/release.json"
 ```
 
 以下使用 Linux x86-64 静态版，沿用上方的 `out`。按本机可用核心调整 CPU 编号。只检查计时工具可以在末条命令追加 `--rounds 1 --bursts 1`。
 
 ```sh
 RUSTFLAGS="-C target-feature=+crt-static" cargo build --locked --release \
-  --target x86_64-unknown-linux-gnu --bin xdl --example measure_uart
+  --target x86_64-unknown-linux-gnu --bin xumi --example measure_uart
 dir=target/x86_64-unknown-linux-gnu/release
-python3 -m experiments.stage7c --compiler "$dir/xdl" --json "$out/static.json"
+python3 -m experiments.stage7c --compiler "$dir/xumi" --json "$out/static.json"
 taskset -c 13 "$dir/examples/measure_uart" > "$out/edits.csv"
-taskset -c 13 python3 -m experiments.stage7c.measure --compiler "$dir/xdl" --csv "$out/latency.csv"
+taskset -c 13 python3 -m experiments.stage7c.measure --compiler "$dir/xumi" --csv "$out/latency.csv"
 ```
 
 [测量脚本](../experiments/stage7c/measure.py)每次完整执行保留 1,254 行计时及另跑的 126 个进程组峰值。CSV 中时间为纳秒，峰值列留空表示该轮未另测内存。验收不依赖固定耗时阈值。跨版本复测需要保持源文件、编辑、观察点和检查强度一致。

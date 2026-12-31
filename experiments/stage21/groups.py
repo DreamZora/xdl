@@ -1,9 +1,9 @@
-"""Expand only named instance inputs. All state and routing stay in the XDL template."""
+"""Expand only named instance inputs. All state and routing stay in the Xumi template."""
 from dataclasses import dataclass
 import re
 
-from xdl_tools.wiring import identifier, require
-from xdl_tools.wiring.check import location, verify
+from xumi_tools.wiring import identifier, require
+from xumi_tools.wiring.check import location, verify
 
 
 @dataclass(frozen=True)

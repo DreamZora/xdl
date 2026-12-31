@@ -1,16 +1,16 @@
 //! Coverage is local to one specialization, not the definition's previous owner.
 use std::collections::BTreeMap;
-use xdl::{compile_with_timing, project::Project};
+use xumi::{compile_with_timing, project::Project};
 
 #[test]
 fn coverage_uses_effective_values_and_checks_unused_alternatives() {
-    fn compile(coverage: &str) -> xdl::Result<xdl::Compilation> {
+    fn compile(coverage: &str) -> xumi::Result<xumi::Compilation> {
         let text = format!(
             "module M[A: pos = 2, B: pos = A + 1](in d: bit, out q: bit)
             where B > A {coverage} {{
                 drive q = d }}"
         );
-        compile_with_timing("Unit.xdl", &text, &BTreeMap::new(), &[])
+        compile_with_timing("Unit.xum", &text, &BTreeMap::new(), &[])
     }
     let plain = compile("").unwrap();
     assert!(plain.notices.is_empty());
@@ -23,10 +23,10 @@ fn coverage_uses_effective_values_and_checks_unused_alternatives() {
     let notice = &missed.notices[0];
     assert_eq!(notice.module, "M");
     assert_eq!(notice.instance, "M");
-    assert_eq!(notice.source, "Unit.xdl");
+    assert_eq!(notice.source, "Unit.xum");
     assert_eq!(notice.parameters["B"], 3u32.into());
     assert_eq!(notice.code, "N_UNVERIFIED_PARAMS");
-    assert_eq!(xdl::dump(&plain.design), xdl::dump(&missed.design));
+    assert_eq!(xumi::dump(&plain.design), xumi::dump(&missed.design));
 
     for typo in [
         "@verified(A == 2) @verified(C == 3)",
@@ -43,13 +43,13 @@ fn retained_child_reports_its_current_path_and_coverage() {
     let mut project = Project::default();
     let mut sources = BTreeMap::from([
         (
-            "Leaf.xdl".into(),
+            "Leaf.xum".into(),
             "module Leaf[W: pos = 1](in d:bit, out q:bit)
             @verified(W == 2) { drive q = d }"
                 .to_string(),
         ),
         (
-            "Stage.xdl".into(),
+            "Stage.xum".into(),
             "module Stage(in d:bit, out q:bit) {
             inst leaf = Leaf(d=d)
             drive q = leaf.q
@@ -57,7 +57,7 @@ fn retained_child_reports_its_current_path_and_coverage() {
             .into(),
         ),
         (
-            "Top.xdl".into(),
+            "Top.xum".into(),
             "module Top(in d:bit, out q:bit) {
             inst orig = Stage(d=d)
             drive q = orig.q
@@ -66,22 +66,22 @@ fn retained_child_reports_its_current_path_and_coverage() {
         ),
     ]);
     let first = project
-        .build(&sources, "Top.xdl", &BTreeMap::new())
+        .build(&sources, "Top.xum", &BTreeMap::new())
         .unwrap();
     sources.insert(
-        "Top.xdl".into(),
-        sources["Top.xdl"].replace("orig", "changed"),
+        "Top.xum".into(),
+        sources["Top.xum"].replace("orig", "changed"),
     );
     let moved = project
-        .build(&sources, "Top.xdl", &BTreeMap::new())
+        .build(&sources, "Top.xum", &BTreeMap::new())
         .unwrap();
     assert_eq!(moved.reused.len(), 2);
     assert_eq!(moved.notices()[0].instance, "Top.changed.leaf");
 
-    let update = sources["Leaf.xdl"].replace("W == 2", "W == 1");
-    sources.insert("Leaf.xdl".into(), update);
+    let update = sources["Leaf.xum"].replace("W == 2", "W == 1");
+    sources.insert("Leaf.xum".into(), update);
     let covered = project
-        .build(&sources, "Top.xdl", &BTreeMap::new())
+        .build(&sources, "Top.xum", &BTreeMap::new())
         .unwrap();
     assert!(covered.notices().is_empty());
     assert_eq!(first.notices()[0].instance, "Top.orig.leaf");

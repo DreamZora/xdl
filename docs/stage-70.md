@@ -4,7 +4,7 @@
 
 ## 从接受到写脚
 
-[事前约定](../experiments/stage70/README.md) `2426d327` 冻结输入、掩码极性、读结果和物理延迟。[通用对照](../xdl_tools/replay/writes.py) `7b637ed5` 增加 `compare_masked_writes`，保留 68 的整字入口。归属回放工具。编译器与解释器不包含目标的写入延迟、物理位序和使能规则。
+[事前约定](../experiments/stage70/README.md) `2426d327` 冻结输入、掩码极性、读结果和物理延迟。[通用对照](../xumi_tools/replay/writes.py) `7b637ed5` 增加 `compare_masked_writes`，保留 68 的整字入口。归属回放工具。编译器与解释器不包含目标的写入延迟、物理位序和使能规则。
 
 | 工程与物理实现 | 接受含零掩码 | 生效次数 | 写入位数 | 从接受到生效 |
 | --- | ---: | ---: | ---: | --- |
@@ -23,11 +23,11 @@
 
 ## 256×16 转发 RAM
 
-[运行程序](../experiments/stage70/__main__.py) `dd923c3f` 先复用 [60 的镜像与参考](../experiments/stage60ram/__init__.py)，核验 `xdl` 的逐事件解释结果和实际交付物。显式扩展使用 `ice40.ram:map`，只接受与归档相同的网表和模型。沿前、沿后及下降沿共 28,638 个事件。首个低电平的两个 XDL 输出均未知，余下 28,637 项对照全部 32 位。数字模型初值另查，不推断器件上电值。
+[运行程序](../experiments/stage70/__main__.py) `dd923c3f` 先复用 [60 的镜像与参考](../experiments/stage60ram/__init__.py)，核验 `xumi` 的逐事件解释结果和实际交付物。显式扩展使用 `ice40.ram:map`，只接受与归档相同的网表和模型。沿前、沿后及下降沿共 28,638 个事件。首个低电平的两个 Xumi 输出均未知，余下 28,637 项对照全部 32 位。数字模型初值另查，不推断器件上电值。
 
 - **接受。** 9,546 个上升沿中，`we && !rst` 的有效请求按输入顺序编号。共 258 条整字、65 条八位、4,096 条单独一位和 1 条零掩码。复位取消当沿新请求 4 条，先前接受的写仍需执行。
 - **生效。** [监测台](../experiments/stage70/monitor.sv) `437d7873` 在硬块实际 WCLK 上升沿采集命令，核对读写时钟、使能和地址。归一化低有效 MASK 以及器件引脚位序。对每次采样的写地址，在沿前和沿后逐位核对模型中的阵列字。本例全部 4,096 位都有指定初值，正常轨迹累计检查 143,992 个未写位样本和 8,744 个实际写位。
-- **读回。** 硬块执行 9,288 次读，其中 4,099 次同址物理冲突。独立保留硬块读旧值、待落地旧写的旁路和 XDL 当前接受写的显式转发。后两项各有 4,098 次命中。还核对读关闭时的保持、复位清读出和一级延迟输出。[分段工程](stage-70soft.md)另对照未初始化位，此处不从完整镜像外推。
+- **读回。** 硬块执行 9,288 次读，其中 4,099 次同址物理冲突。独立保留硬块读旧值、待落地旧写的旁路和 Xumi 当前接受写的显式转发。后两项各有 4,098 次命中。还核对读关闭时的保持、复位清读出和一级延迟输出。[分段工程](stage-70soft.md)另对照未初始化位，此处不从完整镜像外推。
 
 ## 实际故障
 
@@ -50,13 +50,13 @@
 
 ## 从仓库根复测
 
-使用 Python 3.11+、Yosys 0.52、Icarus 12.0 和 [68 的 HX1K 布线与数字模型环境](stage-68hard.md#从仓库根复测)，由 `XDL_ICE_ROOT` 指定安装根。只执行可信的扩展和模型。两份重建均允许指定已构建的候选程序。
+使用 Python 3.11+、Yosys 0.52、Icarus 12.0 和 [68 的 HX1K 布线与数字模型环境](stage-68hard.md#从仓库根复测)，由 `XUMI_ICE_ROOT` 指定安装根。只执行可信的扩展和模型。两份重建均允许指定已构建的候选程序。
 
 ```sh
 python3 -m unittest discover -s experiments/stage70 -t .
 python3 -m unittest discover -s experiments/stage70soft -t .
 work=$(mktemp -d)
-compiler=target/release/xdl
+compiler=target/release/xumi
 python3 -m experiments.stage70 --compiler "$compiler" --out "$work/forward" --compare
 python3 -m experiments.stage70soft --compiler "$compiler" \
     --stdlib stdlib/std --extension extensions/ice40/ram --out "$work/banked" --compare

@@ -2,16 +2,16 @@
 # Run from the repository root. HX1K products must come from the same compiler.
 set -eu
 if [ "$#" != 4 ]; then
-    echo "usage: sh $0 xdl hx1k-rebuild ram-check io-check" >&2
+    echo "usage: sh $0 xumi hx1k-rebuild ram-check io-check" >&2
     exit 2
 fi
 exe=$1
 hx=$2
 ram=$3
 io=$4
-model="${XDL_ICE_ROOT:-/usr}/share/yosys"
+model="${XUMI_ICE_ROOT:-/usr}/share/yosys"
 test -x "$exe" && test -f "$model/ice40/cells_sim.v" && test -f "$model/xilinx/cells_sim.v" || {
-    echo "Check compiler and XDL_ICE_ROOT for the pinned iCE40 and Xilinx models." >&2
+    echo "Check compiler and XUMI_ICE_ROOT for the pinned iCE40 and Xilinx models." >&2
     exit 2
 }
 for dir in "$hx" "$ram" "$io"; do
@@ -20,8 +20,8 @@ done
 mkdir -p target
 work=$(mktemp -d "$PWD/target/check54-XXXXXXXX")
 echo "$work"
-XDL_COMPILER=$(realpath "$exe")
-export XDL_COMPILER XDL="$XDL_COMPILER" XDL_EDITOR_COMPILER="$XDL_COMPILER"
+XUMI_COMPILER=$(realpath "$exe")
+export XUMI_COMPILER XUMI="$XUMI_COMPILER" XUMI_EDITOR_COMPILER="$XUMI_COMPILER"
 for group in experiments/stage54*/; do
     python3 -m unittest discover -s "$group" -t .
 done

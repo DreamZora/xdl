@@ -12,7 +12,7 @@
 
 [最小反例](../experiments/process_review/test_evidence.py)在 Icarus 12.0 上同时得到 `ERROR: tb.v:…`、`PASS` 和进程退出码 0。Yosys 未执行导出命令时，旧目录中的同名报告仍然存在。两者都可能让只看退出码或文件存在性的流程误判。
 
-[执行器](../xdl_tools/process/__init__.py)要求明确给出输入名单与记录目录。每次单独保存输入字节和 SHA-256，再复制到空工作目录执行。检查返回码、两个日志、必需输出和可选的完整 stdout。检查通过后才向调用者交付文件。状态和原始观测分开保存。
+[执行器](../xumi_tools/process/__init__.py)要求明确给出输入名单与记录目录。每次单独保存输入字节和 SHA-256，再复制到空工作目录执行。检查返回码、两个日志、必需输出和可选的完整 stdout。检查通过后才向调用者交付文件。状态和原始观测分开保存。
 
 | 状态 | 证据 |
 | --- | --- |
@@ -23,7 +23,7 @@
 | `signal` | 直接子进程因信号终止。GNU time 包装时还须有独立信号记录与退出码匹配，单独 `exit(139)` 按普通退出处理 |
 | `missing_output`、`invalid_output` | 缺文件、空文件、符号链接或缺必需文本，或完整输出与约定不同。N4 保留第一个失配样本、相位、信号和位值 |
 
-每次调用启动独立的 [Linux 监护进程](../xdl_tools/process/_supervisor.py)。工具单独建会话。超时终止进程组，监护进程作为子收割者回收被遗留或另建会话的后代。并发任务各自等待自己的子进程。上级退出时内核通知监护进程清理。需要 Linux 与可读的 procfs，只供可信命令和可信本地记录使用。工作目录隔离不限制命令访问主机其他位置。
+每次调用启动独立的 [Linux 监护进程](../xumi_tools/process/_supervisor.py)。工具单独建会话。超时终止进程组，监护进程作为子收割者回收被遗留或另建会话的后代。并发任务各自等待自己的子进程。上级退出时内核通知监护进程清理。需要 Linux 与可读的 procfs，只供可信命令和可信本地记录使用。工作目录隔离不限制命令访问主机其他位置。
 
 ## 重跑与复核
 
@@ -33,7 +33,7 @@ N4 在 `target/n4-process/attempt-…` 下保留失败的输入、工作产物�
 
 ```sh
 record=$(python3 - <<'PY'
-from xdl_tools.process import execute
+from xumi_tools.process import execute
 import sys
 trial = execute(".", sys.executable, "-c", "import time; time.sleep(.25); print('PASS')",
                 records="target/process-review", inputs=(), timeout=.05, expected_stdout="PASS")
@@ -41,14 +41,14 @@ assert trial.status == "timeout"
 print(trial.directory)
 PY
 )
-python3 -m xdl_tools.process "$record" --timeout 5
+python3 -m xumi_tools.process "$record" --timeout 5
 ```
 
-完整测试需 Linux、GNU time、Icarus、vvp、Yosys 与 XDL。此次用 Python 3.14.4、Icarus 12.0、Yosys 0.52、XDL 0.6.0，冻结二进制 SHA-256 为 `86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f`。
+完整测试需 Linux、GNU time、Icarus、vvp、Yosys 与 Xumi。此次用 Python 3.14.4、Icarus 12.0、Yosys 0.52、XDL 0.6.0，冻结二进制 SHA-256 为 `86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f`。
 
 ```sh
 cargo build --release --locked
-XDL_COMPILER=target/release/xdl python3 -m unittest discover -s experiments/process_review -t . -v
+XUMI_COMPILER=target/release/xumi python3 -m unittest discover -s experiments/process_review -t . -v
 python3 -m unittest discover -s experiments/n4a/hardware -t .
 python3 -m unittest discover -s experiments/n4b/hardware -t .
 python3 -m experiments.n4a.hardware --check
@@ -57,6 +57,6 @@ python3 -m experiments.n4b.hardware --check
 
 - [12 项新测试](../experiments/process_review/)通过，无跳过。包括真实的错误加成功标志、Yosys 正常和缺报告、普通退出和信号、超时、主动中断、并发回收与拒绝改动过的快照。
 - [小型工程](../experiments/process_review/test_replay.py)使用 N4 共用执行器，SV、Verilog、字级和门级 RTLIL 在综合前后均完成三拍回放。把位索引从 0 改为 1，首次和保存后重跑均在第 2 拍沿后得到 `value` 应为 1、实际 0。
-- N4a、N4b 的原有 12 项和 2 项测试通过，分别离线核对 1 份和 4 份归档。本阶段未重跑两套完整长轨迹。[第 18 阶段](stage-18.md)随后按 8 MiB 栈软限额重跑 N4b 的 SV 中断重试，未复现历史崩溃。N5 独立运行、XDL 编译与版本查询沿用旧入口。新增的复制、摘要与监护开销包含在对应调用的墙钟时间内，不能直接与旧档推算工具性能变化。
+- N4a、N4b 的原有 12 项和 2 项测试通过，分别离线核对 1 份和 4 份归档。本阶段未重跑两套完整长轨迹。[第 18 阶段](stage-18.md)随后按 8 MiB 栈软限额重跑 N4b 的 SV 中断重试，未复现历史崩溃。N5 独立运行、Xumi 编译与版本查询沿用旧入口。新增的复制、摘要与监护开销包含在对应调用的墙钟时间内，不能直接与旧档推算工具性能变化。
 
 可追溯提交为最小复现 `25d2d24e41c0`、进程隔离 `6703a481a7a2`、N4 接入 `53987fe8704a` 及中断与包装器检查 `5c1c83b45774`。

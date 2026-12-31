@@ -6,11 +6,11 @@ use serde::de::{self, MapAccess, Visitor};
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{json, value::RawValue, Value};
 use std::{collections::BTreeMap, fmt, marker::PhantomData};
-use xdl::project::Build;
-use xdl::sim::{Sample, Values};
+use xumi::project::Build;
+use xumi::sim::{Sample, Values};
 
-pub(super) const HELP: &str = "xdl verify stimulus SOURCE --seed U64 --count N
-xdl verify score SOURCE --trials FILE
+pub(super) const HELP: &str = "xumi verify stimulus SOURCE --seed U64 --count N
+xumi verify score SOURCE --trials FILE
 Both use the design's implicit-edge inputs; score runs the interpreter.";
 
 // MT19937 with integer-array seeding, for replay of the existing Python trials.
@@ -408,7 +408,7 @@ fn score(build: &Build, top: &Interface, file: Trials) -> Result<Value, String> 
                 ))
             }
         };
-        let error = |e: xdl::Error| format!("step {step}: {}: {}", e.code, e.message);
+        let error = |e: xumi::Error| format!("step {step}: {}: {}", e.code, e.message);
         let sample = sim.step(&inputs).map_err(error)?;
         let now = Observed { inputs, sample };
         let before = row.before.map(pins).transpose()?;

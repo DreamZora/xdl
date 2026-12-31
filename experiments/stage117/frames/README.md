@@ -1,14 +1,14 @@
 # 两路压缩符号和独立元数据怎样组成完整帧
 
-[拼帧器](code_frames.xdl)先用 `flow.merge` 仲裁两路符号，再用 `flow.join` 把第 n 个获选符号与第 n 个元数据配对。两路生产者各自保持请求和载荷，直到自己的 `taken` 位在沿前有效。元数据独立保持到 `meta_valid & ready_meta`。所有交易在同步高复位未生效的上升沿登记。
+[拼帧器](code_frames.xum)先用 `flow.merge` 仲裁两路符号，再用 `flow.join` 把第 n 个获选符号与第 n 个元数据配对。两路生产者各自保持请求和载荷，直到自己的 `taken` 位在沿前有效。元数据独立保持到 `meta_valid & ready_meta`。所有交易在同步高复位未生效的上升沿登记。
 
 从仓库根运行[十一拍示例](demo.jsonl)：
 
 ```sh
 d=experiments/stage117
-target/release/xdl "$d/frames/code_frames.xdl" --sim "$d/frames/demo.jsonl" \
+target/release/xumi "$d/frames/code_frames.xum" --sim "$d/frames/demo.jsonl" \
   --library-root "$d/lib" --library-root experiments/stage97/additions/gear/lib \
-  --lib experiments/stage96/pipeline.xdl --lib experiments/stage96/slot.xdl
+  --lib experiments/stage96/pipeline.xum --lib experiments/stage96/slot.xum
 ```
 
 第 2～4 拍分别接收 A 的 3、B 的 2 和 A 的 6。第一项使用字典 1，编码为 `3×4+1=13`。第二项被过滤。第三项是不可丢弃的尾项，三位按位取反得到 1，使用字典 3，编码为 7。每个编码贡献 5 位，低位在先得到 `13+7×32=237`。第 7 拍沿后已能看到第一个七位字 109，第 10 拍上升沿才交付；第 11 拍交付末尾三位，数值为 1。
@@ -16,16 +16,16 @@ target/release/xdl "$d/frames/code_frames.xdl" --sim "$d/frames/demo.jsonl" \
 ## 接口和取消语义
 
 - 两路 W 位符号紧排，A 在低位。同步复位后两路同时有效时先取 A；阻塞后保持已选来源，只有实际接受才轮到另一方。配对槽允许弹出一对时同时补入两个新项。每次仲裁只维护一个来源选择，后续数据按全局顺序拼帧，不按来源分帧。
-- 五位 `meta` 从高到低为末项、抑制、取反和两位字典编号。抑制只作用于非末项，已消费一次仲裁和一次元数据，算一次 `filtered`，即使变宽器暂时没有空间也能丢弃。每个保留项的 W+2 位从字典低位开始交给[变宽器](../../stage97/additions/gear/lib/trial/gearbox.xdl)。未到末项时不自动补尾。
-- [弹性流水](../../stage96/pipeline.xdl)用 N 个独立槽传递 O 位数据、有效位数和尾标。第 i 个 `stop` 位只阻止该槽接收新项。仅在 `valid & take_data` 时交付低 `count` 位；末字 `last=1`，不得与下一帧混装。
+- 五位 `meta` 从高到低为末项、抑制、取反和两位字典编号。抑制只作用于非末项，已消费一次仲裁和一次元数据，算一次 `filtered`，即使变宽器暂时没有空间也能丢弃。每个保留项的 W+2 位从字典低位开始交给[变宽器](../../stage97/additions/gear/lib/trial/gearbox.xum)。未到末项时不自动补尾。
+- [弹性流水](../../stage96/pipeline.xum)用 N 个独立槽传递 O 位数据、有效位数和尾标。第 i 个 `stop` 位只阻止该槽接收新项。仅在 `valid & take_data` 时交付低 `count` 位；末字 `last=1`，不得与下一帧混装。
 - `flush` 只撤回发布槽里的一帧：本例调用者必须先停发、确认配对槽和变宽器已空，且该帧完整进入流水、尚未交付任何位。它不是上游复位。撤销时 `valid` 立即屏蔽，沿前仍可能看见旧的数据和尾标。任意位置取消用共同同步复位，上下游都丢弃未完成的工作，已经交付的半帧需由接收者放弃。首次复位沿前不作数值判定。
 
 ## 同一批激励对照两种接法
 
-先 `cargo build --locked --release --bin xdl`，再用 Python 3.11+、Yosys 0.52、Icarus 12.0 复核：
+先 `cargo build --locked --release --bin xumi`，再用 Python 3.11+、Yosys 0.52、Icarus 12.0 复核：
 
 ```sh
-python3 -m experiments.stage117.frames --compiler target/release/xdl > target/code-frames.json
+python3 -m experiments.stage117.frames --compiler target/release/xumi > target/code-frames.json
 cmp experiments/stage117/frames/results.json target/code-frames.json
 ```
 
@@ -48,15 +48,15 @@ Yosys `synth -flatten -noabc` 后从 `take_data` 到两个 `taken` 位的组合�
 
 ## 使用方向接口串联过滤、变宽与流水
 
-[成组接线版](links/code_frames.xdl)用第 116 阶段的 `connect` 直接连接两处接口。可单独复用的[组合过滤器](links/filter.xdl)让被丢弃的输入直接完成握手，不等下游恢复；未被丢弃的项按下游就绪反压。生产者须保持被阻塞的数据、有效位、丢弃条件和尾标。是否允许丢弃尾项由调用方决定，拼帧器对尾项强制保留。[变宽适配器](links/repack.xdl)把每个输出节拍的尾标、有效长度和数据打成一个完整的流水项。两端口协议不同，因此不能只用一条 `connect` 越过变宽器。
+[成组接线版](links/code_frames.xum)用第 116 阶段的 `connect` 直接连接两处接口。可单独复用的[组合过滤器](links/filter.xum)让被丢弃的输入直接完成握手，不等下游恢复；未被丢弃的项按下游就绪反压。生产者须保持被阻塞的数据、有效位、丢弃条件和尾标。是否允许丢弃尾项由调用方决定，拼帧器对尾项强制保留。[变宽适配器](links/repack.xum)把每个输出节拍的尾标、有效长度和数据打成一个完整的流水项。两端口协议不同，因此不能只用一条 `connect` 越过变宽器。
 
 ```sh
 d=experiments/stage117/frames
-"$xdl" "$d/links/code_frames.xdl" --lib "$d/links/filter.xdl" --lib "$d/links/repack.xdl" \
-  --lib experiments/stage96/slot.xdl --lib experiments/stage96/pipeline.xdl \
+"$xumi" "$d/links/code_frames.xum" --lib "$d/links/filter.xum" --lib "$d/links/repack.xum" \
+  --lib experiments/stage96/slot.xum --lib experiments/stage96/pipeline.xum \
   --library-root experiments/stage117/lib --library-root experiments/stage97/additions/gear/lib \
   --sim "$d/demo.jsonl"
-python3 -m experiments.stage117.frames.links "$xdl" > target/frames-linked.json
+python3 -m experiments.stage117.frames.links "$xumi" > target/frames-linked.json
 cmp "$d/links/results.json" target/frames-linked.json
 ```
 

@@ -48,21 +48,21 @@ def grouped(run, source, dual, widening, engine):
 def exercise(root, exe, lib, static):
     run = isolated_run(root, exe, runtime=()) if static else isolated_run(root, exe)
     copytree(lib, root / "lib")
-    for filename in ["local.json", "cross.json", "pair.json", "pair.xdl", "physical/one.jsonl"]:
+    for filename in ["local.json", "cross.json", "pair.json", "pair.xum", "physical/one.jsonl"]:
         copyfile(HERE / filename, root / Path(filename).name)
 
     def call(*args, error=None):
         return run("wiring", *args, *LIBRARY, error=error)
 
     # Pin checks alone are identical for N=2 and N=3.
-    pair = ("check", "pair.json", "pair.xdl")
+    pair = ("check", "pair.json", "pair.xum")
     original = call(*pair)
     report = json.loads(original)
     require(len(report["checked"]) == 9 and report["stream"]["sampled"]["latency"] == 3,
             "incorrect three-stage check")
     call(*pair, "-P", "N=2", error="capacity >= 3, accepted 2")
     call(*pair, "-P", "N=4", error="got 4 target edges")
-    source = root / "pair.xdl"
+    source = root / "pair.xum"
     text = source.read_text()
     for before, after in [("a.data", "b.data"), ("x.ready", "y.ready")]:
         source.write_text(text.replace(before, after))
@@ -84,21 +84,21 @@ def exercise(root, exe, lib, static):
             name = item["choice"]
             require((item["sampled"]["latency"], item["estimate"]["state_bits"]) == choices[name],
                     (name, item))
-            path = name + ".xdl"
+            path = name + ".xum"
             (root / path).write_bytes(call("emit", contract, name))
             result = json.loads(call("check", contract, path))["stream"]
             for key in ["sampled", "estimate"]:
                 require(result[key] == item[key], (name, key))
 
-    diff = json.loads(run("diff", "fifo.xdl", "pipeline.xdl", *LIBRARY, "--sim", "one.jsonl",
+    diff = json.loads(run("diff", "fifo.xum", "pipeline.xum", *LIBRARY, "--sim", "one.jsonl",
                           "--transaction", "dst_valid&dst_ready:dst_data", "--json"))
     transfer, = diff["behavior"]["transactions"]
     require(transfer["status"] == "matching" and transfer["first_shift"] == [3, 5], transfer)
     clocks = json.loads((root / "cross.json").read_text())
     clocks["stream"]["to"]["clock"] = "clk_src"
     (root / "fault.json").write_text(json.dumps(clocks))
-    call("check", "fault.json", "crossing.xdl", error="expected rising(clk_src)")
-    call("check", "cross.json", "crossing.xdl")
+    call("check", "fault.json", "crossing.xum", error="expected rising(clk_src)")
+    call("check", "cross.json", "crossing.xum")
 
     for dual, widen, name, latency in [(False, True, "gather", 3), (False, False, "scatter", 1),
                                        (True, True, "gather_crossing", 6),
@@ -110,7 +110,7 @@ def exercise(root, exe, lib, static):
         req.update(capacity=4 if dual else (3 if widen else 1),
                    latency=[latency, latency], mode="async_sync")
         (root / "group.json").write_text(json.dumps(plan))
-        source = name + ".xdl"
+        source = name + ".xum"
         (root / source).write_bytes(call("emit", "group.json", name))
         call("check", "group.json", source)
         for engine in ["interpreter", "orc"] if static else ["interpreter"]:

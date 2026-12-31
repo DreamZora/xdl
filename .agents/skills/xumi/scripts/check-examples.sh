@@ -1,0 +1,142 @@
+#!/bin/sh
+# Host-side checks for the bundled circuits and inline examples.
+set -eu
+if [ "$#" -lt 2 ] || [ "$#" -gt 3 ]; then
+    echo "usage: sh check-examples.sh PATH_TO_XUMI STDLIB_ROOT [interpreter|orc]" >&2
+    exit 2
+fi
+case "$1" in
+    /*) x=$1 ;;
+    */*) x=$PWD/$1 ;;
+    *) x=$(command -v "$1") || { echo "Cannot find $1" >&2; exit 2; } ;;
+esac
+std=$(CDPATH= cd -P "$2" && pwd)
+engine=${3:-interpreter}
+tmp=$(mktemp -d)
+tmp=$(CDPATH= cd -P "$tmp" && pwd)
+trap 'rm -rf "$tmp"' EXIT
+cd "$(dirname "$0")/../assets"
+
+check() {
+    circuit=$1; mode=$2; rows=$3; shift 3
+    "$x" "$circuit" "$@" "$mode" "$rows" --engine "$engine" > "$tmp/run"
+    count=$(awk 'END {print NR}' "$rows")
+    summary=$(tail -n 1 "$tmp/run")
+    if ! printf '%s\n' "$summary" | grep -Eq "\"checked\":$count[,}]" ||
+       ! printf '%s\n' "$summary" | grep -Fq "\"engine\":\"$engine\""; then
+        echo "$circuit: expected $count checked rows on $engine, got $summary" >&2
+        exit 1
+    fi
+    printf '%s: %s\n' "$rows" "$summary"
+}
+
+# Compile what readers see, not a separate copy of each example.
+if [ "$(wc -c < ../SKILL.md)" -gt 2000 ]; then
+    echo "Move detailed Xumi guidance to a focused reference (SKILL.md exceeds 2000 bytes)." >&2
+    exit 1
+fi
+inline() {
+    source=$1; name=$2; shift 2
+    sed -n "/^module $name\[/,/^}/p" "$source" > "$tmp/$name.xum"
+    cat > "$tmp/$name.jsonl"
+    check "$tmp/$name.xum" --sim "$tmp/$name.jsonl" "$@"
+}
+
+inline ../SKILL.md tag_word <<'JSONL'
+{"inputs":{"d":9},"expect":{"q":25}}
+JSONL
+inline ../SKILL.md tag_word -P MARK=false <<'JSONL'
+{"inputs":{"d":9},"expect":{"q":9}}
+JSONL
+inline ../references/language.md pick -P INDEX=3 <<'JSONL'
+{"inputs":{"data":8},"expect":{"q":1}}
+{"inputs":{"data":128},"expect":{"q":0}}
+JSONL
+inline ../references/language.md word_ops <<'JSONL'
+{"inputs":{"d":250},"expect":{"inverted":5,"half":253}}
+{"inputs":{"d":3},"expect":{"inverted":252,"half":1}}
+JSONL
+
+inline ../references/language.md optional_sample <<'JSONL'
+{"inputs":{"rst":1,"en":1,"d":255},"expect":{"q":0}}
+{"inputs":{"rst":0,"en":1,"d":71},"expect":{"q":71}}
+{"inputs":{"rst":0,"en":0,"d":84},"expect":{"q":71}}
+JSONL
+inline ../references/language.md optional_sample -P KEEP=false <<'JSONL'
+{"inputs":{"rst":1,"en":1,"d":255},"expect":{"q":0}}
+{"inputs":{"rst":0,"en":1,"d":71},"expect":{"q":0}}
+JSONL
+
+check adder/adder.xum --sim adder/test.jsonl
+check blink/blink.xum --sim blink/eight_hz.jsonl -P CLK_HZ=8
+"$x" blink/blink.xum --timing blink/board.xumt --emit timing > "$tmp/timing"
+grep -Eq '"period_ns":[[:space:]]*"20"' "$tmp/timing"
+if "$x" blink/blink.xum --timing blink/board.xumt --emit timing -P CLK_HZ=8 2>"$tmp/error"; then exit 1; fi
+grep -Fq 'E_TIMING_CONFLICT' "$tmp/error"
+check lanes/lanes.xum --sim lanes/test.jsonl
+check lanes/lanes.xum --sim lanes/reverse.jsonl -P REVERSE=true
+check signed/scale.xum --sim signed/test.jsonl --library-root signed/lib
+check ram/masked_store.xum --sim ram/masked_store.jsonl
+check crossing/alarm_bridge.xum --events crossing/alarm_bridge.jsonl
+check stream/pixel_pipe.xum --sim stream/pixel_pipe.jsonl --library-root "$std"
+check pair/counter_pair.xum --sim pair/test.jsonl --lib pair/counter.xum
+
+"$x" project lanes/xumi.toml --matrix > "$tmp/matrix"
+for fmt in v sv rtlil gates; do
+    "$x" blink/blink.xum --emit "$fmt" -o "$tmp/blink.$fmt"
+    test -s "$tmp/blink.$fmt"
+done
+
+# The table and path used by readers are the fixtures for the native tools.
+sed -n '/^#param N$/,/^#end$/p' ../references/compiler.md > "$tmp/windows.in"
+printf 'N=2\nBASE=[32,128]\n' > "$tmp/values.toml"
+set -- expand "$tmp/windows.in" --root "$tmp" --config "$tmp/values.toml" -o "$tmp/windows.h"
+"$x" "$@" > "$tmp/receipt"
+grep -Fxq '#define WINDOW_1 128u' "$tmp/windows.h"
+printf 'N=2\nBASE=[32,129]\n' > "$tmp/values.toml"
+if "$x" "$@" --check > "$tmp/receipt" 2>"$tmp/error"; then exit 1; fi
+grep -Fq 'windows.in:4: E_REQUIRE:' "$tmp/error"
+grep -Fq 'i=1' "$tmp/error"
+sed -n '/^{$/,/^}$/p' ../references/chains.md > "$tmp/path.json"
+"$x" wiring emit "$tmp/path.json" chain --library-root "$std" > "$tmp/relay.xum"
+"$x" wiring check "$tmp/path.json" "$tmp/relay.xum" --library-root "$std" > "$tmp/path-check"
+sed -n '/^module framer\[/,/^}/p' ../references/parametric.md > "$tmp/framer.xum"
+set -- export "$tmp/framer.xum" --format sv --parametric --out "$tmp/ip"
+"$x" "$@" > "$tmp/export"
+"$x" "$@" --check > "$tmp/recheck"
+cmp "$tmp/export" "$tmp/recheck"
+test -s "$tmp/ip/params.json"
+test -s "$tmp/ip/design.sv"
+
+# Keep source 1 across an empty cycle and a stalled tail. Observe the
+# combinational grant on each side of the edge that transfers ownership.
+sed -n '/^import std.stream$/,/^}/p' ../references/chains.md > "$tmp/grouped.xum"
+cat > "$tmp/grouped.jsonl" <<'JSONL'
+{"inputs":{"rst":1,"valid":0,"last":0,"take":0,"words":0},"expect":{"accepted":0,"data":0,"active":0,"tail":0}}
+{"inputs":{"rst":0,"valid":2,"last":0,"take":1,"words":512},"expect":{"accepted":2,"data":2,"active":1,"tail":0}}
+{"inputs":{"rst":0,"valid":1,"last":3,"take":1,"words":7},"expect":{"accepted":0,"data":0,"active":0,"tail":0}}
+{"inputs":{"rst":0,"valid":3,"last":3,"take":0,"words":775},"expect":{"accepted":0,"data":3,"active":1,"tail":1}}
+{"inputs":{"rst":0,"valid":3,"last":3,"take":1,"words":775},"before":{"accepted":2,"data":3,"active":1,"tail":1},"expect":{"accepted":1,"data":7,"active":1,"tail":1}}
+JSONL
+check "$tmp/grouped.xum" --sim "$tmp/grouped.jsonl" --library-root "$std"
+
+# The basic check alone misses a dropped clear. Confirm that the stronger
+# vector catches the intended failure before accepting the replacement.
+cd pair
+check counter_pair.xum --sim smoke.jsonl --lib fault/counter.xum
+set -- counter_pair.xum --lib fault/counter.xum
+rc=0
+"$x" "$@" --sim test.jsonl --engine "$engine" >"$tmp/out" 2>"$tmp/error" || rc=$?
+test "$rc" = 1
+grep -Fq 'sample 4 phase=after signal=a expected=0 actual=1' "$tmp/error"
+echo "Expected fault reproduced: sample 4, after, a=1 instead of 0."
+"$x" trace "$@" --sim test.jsonl --mismatch "$tmp/error" --history 3 --json > "$tmp/trace"
+"$x" assist "$@" --review review.json --compact > "$tmp/base"
+"$x" assist "$@" --review review.json --compact --baseline "$tmp/base" \
+    --replace fault/counter.xum=counter.xum --full > "$tmp/preview"
+set -- mutants counter_pair.xum --lib counter.xum --plan mutants.json
+rc=0
+"$x" "$@" >"$tmp/report" || rc=$?
+test "$rc" = 1
+"$x" "$@" --replay "$tmp/report"
+echo "All eight examples passed, including fault detection and the corrected preview."

@@ -7,7 +7,7 @@ use serde::Deserialize;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
-use xdl::project::{Build, Project};
+use xumi::project::{Build, Project};
 
 type Texts = BTreeMap<String, String>;
 
@@ -98,7 +98,7 @@ impl Plan {
         let dir = crate::containing_dir(Path::new(path));
         let raw = read_source(path)?;
         let plan: Spec =
-            serde_json::from_value(xdl::strict_json(&raw).map_err(|e| format!("{path}: {e}"))?)
+            serde_json::from_value(xumi::strict_json(&raw).map_err(|e| format!("{path}: {e}"))?)
                 .map_err(|e| format!("{path}: {e}"))?;
         if plan.mutants.is_empty() || plan.tests.is_empty() {
             return Err(format!("{path}: expected nonempty tests and mutants lists"));
@@ -146,7 +146,7 @@ impl Plan {
         let wiring = if let Some(name) = plan.wiring {
             let (path, text) = load(dir, &name)?;
             identity["wiring"] = json!(digest(&text));
-            let data = xdl::strict_json(&text).map_err(|e| format!("{path}: {e}"))?;
+            let data = xumi::strict_json(&text).map_err(|e| format!("{path}: {e}"))?;
             Some((path, data))
         } else {
             None
@@ -179,7 +179,7 @@ impl Plan {
             let input = match mode {
                 "bench" => Input::Bench(text),
                 "calendar" => {
-                    Input::Calendar(xdl::strict_json(&text).map_err(|e| format!("{path}: {e}"))?)
+                    Input::Calendar(xumi::strict_json(&text).map_err(|e| format!("{path}: {e}"))?)
                 }
                 _ => Input::vectors(text, mode == "events").map_err(|e| format!("{path}: {e}"))?,
             };

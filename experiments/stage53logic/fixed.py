@@ -35,7 +35,7 @@ def trial(work, key, exe, share, model, reference, reports):
             and digest(work/"net.v") == reference["mapped"] and digest(work/"dut.il") == reference["source"],
             "different mapped circuit")
     prefix = []
-    if "XDL_ICE_ROOT" in os.environ:
+    if "XUMI_ICE_ROOT" in os.environ:
         prefix = ["bwrap", "--ro-bind", "/", "/", "--bind", work, work, "--ro-bind", share, "/usr/share"]
     first, report = route(work, prefix, 41, temp)
     nominal = "default" if temp is None else "seed41"
@@ -108,12 +108,12 @@ def main():
     cli.add_argument("--out", type=Path)
     args = cli.parse_args()
     exe = args.compiler.resolve(strict=True)
-    share = Path(os.environ.get("XDL_ICE_ROOT", "/usr")).resolve()/"share"
+    share = Path(os.environ.get("XUMI_ICE_ROOT", "/usr")).resolve()/"share"
     model = Path(shutil.which("yosys")).resolve().parents[1]/"share/yosys/ice40/cells_sim.v"
     data, reports = load()
     tools = {k: digest(Path(shutil.which(k))) for k in ("yosys", "yosys-abc", "nextpnr-ice40", "iverilog", "vvp")}
     tools.update(chipdb=digest(share/"nextpnr/ice40/chipdb-5k.bin"), model=digest(model))
-    require(dict(tools, xdl=data["tools"]["xdl"]) == data["tools"], "unverified tool or model")
+    require(dict(tools, xumi=data["tools"]["xumi"]) == data["tools"], "unverified tool or model")
 
     def worker(key):
         with TemporaryDirectory() as tmp:

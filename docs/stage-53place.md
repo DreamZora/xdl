@@ -2,7 +2,7 @@
 
 **原版 8×8 全积在 UP5K-SG48 达到 50 MHz 内部建立目标。** 无符号和补码的最小裕量分别只有 **98 ps 和 375 ps**。这个结果依赖特定映射和布局。允许布局器自由移动单元时，15 个种子中分别只有 1 个和 5 个达标。固定种子 41 的内部逻辑位置后，各复测 15 个种子，全部达标。
 
-从[阶段 51 的源码](../experiments/stage51timing/Product.xdl)直接生成字级 RTLIL。补码仍只将 `umul` 改成 `smul`。两份 RTLIL 的摘要均与 [51 归档](../experiments/stage51timing/results.json)相同。上升沿 n 采样两个 8 位输入，n+1 沿后输出完整 16 位乘积，允许连续采样。同步高复位清空全部 32 个寄存器并丢弃在途结果。保持 20 ns 周期、自动分配引脚，全程禁用 DSP，没有增加状态、重定时或时序例外。
+从[阶段 51 的源码](../experiments/stage51timing/Product.xum)直接生成字级 RTLIL。补码仍只将 `umul` 改成 `smul`。两份 RTLIL 的摘要均与 [51 归档](../experiments/stage51timing/results.json)相同。上升沿 n 采样两个 8 位输入，n+1 沿后输出完整 16 位乘积，允许连续采样。同步高复位清空全部 32 个寄存器并丢弃在途结果。保持 20 ns 周期、自动分配引脚，全程禁用 DSP，没有增加状态、重定时或时序例外。
 
 ## 种子 41 上的对照
 
@@ -14,9 +14,9 @@
 | 专用组合映射，默认布局 | 47.468 | 155 | 47.232 | 147 |
 | 同一映射，模拟退火布局 | **50.246** | **155** | **50.955** | **147** |
 
-[实验映射](../experiments/stage53place/map.v)在 Yosys `techmap` 中处理同符号、8×8 输入和 16 位结果的 `$mul`。不匹配的单元保留给原流程。本实验额外断言该乘法确实已替换。作用范围限于目标映射试验，XDL 编译器、语言语义和标准库不依赖它。
+[实验映射](../experiments/stage53place/map.v)在 Yosys `techmap` 中处理同符号、8×8 输入和 16 位结果的 `$mul`。不匹配的单元保留给原流程。本实验额外断言该乘法确实已替换。作用范围限于目标映射试验，Xumi 编译器、语言语义和标准库不依赖它。
 
-每两个乘数位和前一位组成基 4 Booth 编码，选择 0、±A 或 ±2A。负行用逐位取反和独立校正位表示。无符号最高位还需要补回一行 `A × B[7] × 256`。参考[普通 XDL 结构试验](../experiments/stage53logic/)的分组思路，在综合阶段比较五行相加的顺序及进位处理。无符号先压缩 0、1、3 行，将和与 2、4 行再压缩，最后三项交给 Yosys，加 `-abc2`。补码先压缩 0、3、4 行，将移位进位与 1、2 行再压缩，最后三项继续压为两项。两套结构的符号语义均由原单元参数指定。模拟退火使用 `--placer sa --starttemp 200` 和 `--placer sa --starttemp 150`。
+每两个乘数位和前一位组成基 4 Booth 编码，选择 0、±A 或 ±2A。负行用逐位取反和独立校正位表示。无符号最高位还需要补回一行 `A × B[7] × 256`。参考[普通 Xumi 结构试验](../experiments/stage53logic/)的分组思路，在综合阶段比较五行相加的顺序及进位处理。无符号先压缩 0、1、3 行，将和与 2、4 行再压缩，最后三项交给 Yosys，加 `-abc2`。补码先压缩 0、3、4 行，将移位进位与 1、2 行再压缩，最后三项继续压为两项。两套结构的符号语义均由原单元参数指定。模拟退火使用 `--placer sa --starttemp 200` 和 `--placer sa --starttemp 150`。
 
 | 模式 | LUT4 / CARRY | DFFSR | 覆盖输出寄存器 / 引脚 | 关键路径 ps | 其中布线 ps | 裕量 ps |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -40,7 +40,7 @@
 
 ## 功能和重跑
 
-两种原始 XDL 的解释结果、八份综合网表与布线后按 Verilog 摘要去重的八份打包网表均使用[同一逐拍整数模型](../experiments/stage53logic/__init__.py)。每份 65,546 拍，覆盖 65,536 对输入、首拍、连续传输、在途复位和排空。逐拍核对沿前和沿后。各自由布局、固定位置及默认布局的同一映射导出的打包逻辑相同。
+两种原始 Xumi 的解释结果、八份综合网表与布线后按 Verilog 摘要去重的八份打包网表均使用[同一逐拍整数模型](../experiments/stage53logic/__init__.py)。每份 65,546 拍，覆盖 65,536 对输入、首拍、连续传输、在途复位和排空。逐拍核对沿前和沿后。各自由布局、固定位置及默认布局的同一映射导出的打包逻辑相同。
 
 综合网表用 Icarus 12.0 的 `-g2012` 通过。布线后从 nextpnr 的 JSON 经 Yosys 导出 Verilog，使用未修改的 `cells_sim.v`，两个方言都显式连接相同五个端口。八份在 `-g2005` 全量通过，`-g2012` 均于第一个复位沿后观测到 `xxxx`，期望 `0000`。保留此[冷启动差异](stage-52cold.md)，没有跳过初始检查或强制引脚翻转。这些数字模型回放不含布线延迟，也没有从 ASC 反解配置。
 
@@ -49,8 +49,8 @@
 ```sh
 python3 -m experiments.stage53place --check
 python3 -m unittest discover -s experiments/stage53place -t .
-cargo build --locked --release --bin xdl
-python3 -m experiments.stage53place --compiler target/release/xdl --jobs 6
+cargo build --locked --release --bin xumi
+python3 -m experiments.stage53place --compiler target/release/xumi --jobs 6
 ```
 
 `--out 新目录` 单独导出本次检查通过的证据。九个负例覆盖隐藏违例种子、交换位置、重复 ASC、混入 DSP、截短回放、遗漏引脚、放宽时钟、篡改路径和关闭严格判定。
@@ -63,4 +63,4 @@ python3 -m experiments.stage53place.export --op umul --seed 71 --out target/soft
 python3 -m experiments.stage53place.export --op smul --seed 71 --out target/soft-s
 ```
 
-以无符号为例，`umul-mapped/` 含原始 XDL、RTLIL 和技术映射结果。`umul-fixed-71/` 含实际 `routed.json`、`routed.v`、`report.json` 和 `test.asc`。自动分配的引脚仅用于数字实验，勿直接烧录。
+以无符号为例，`umul-mapped/` 含原始 Xumi、RTLIL 和技术映射结果。`umul-fixed-71/` 含实际 `routed.json`、`routed.v`、`report.json` 和 `test.asc`。自动分配的引脚仅用于数字实验，勿直接烧录。

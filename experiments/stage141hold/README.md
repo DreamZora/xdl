@@ -3,15 +3,15 @@
 用同一个带 LLVM ORC 的程序跑[预登记的两题](plan.md)。从仓库根执行：
 
 ```sh
-python3 -m experiments.stage141hold /path/to/kit/xdl
+python3 -m experiments.stage141hold /path/to/kit/xumi
 ```
 
 主机检查器使用 Python 3.10+ 标准库、Icarus Verilog 及 Yosys；工具目录须在 PATH。
-解释和 ORC 都由传入的 `xdl` 原生执行，无需安装 Python 工具或加载仓库库根。
+解释和 ORC 都由传入的 `xumi` 原生执行，无需安装 Python 工具或加载仓库库根。
 单独试跑原生命令时，用第一个时钟电平初始化历史，再同时给两个上升沿：
 
 ```sh
-xdl experiments/stage141hold/meters.xdl --events - --engine orc --known-bits <<'DATA'
+xumi experiments/stage141hold/meters.xum --events - --engine orc --known-bits <<'DATA'
 {"inputs":{"ca":0,"cb":0,"clear_a":1,"clear_b":1,"run_a":1,"run_b":1,"delta_a":9,"delta_b":12},"expect":{"a":null,"b":null,"old_a":null,"old_b":null}}
 {"inputs":{"ca":1,"cb":1,"clear_a":1,"clear_b":1,"run_a":1,"run_b":1,"delta_a":9,"delta_b":12},"expect":{"a":0,"b":0,"old_a":0,"old_b":0}}
 DATA

@@ -1,21 +1,21 @@
-# 从 XDL 到可核对的实际映射
+# 从 Xumi 到可核对的实际映射
 
-[256×16 转发存储](../experiments/stage39b/Manual.xdl)在同一目标上有两种结果。要求一块硬 RAM 时，映射用了 121 个触发器、120 个 LUT4。先展开成直接门图后，实际是 4,160 个触发器、8,099 个 LUT4，没有硬 RAM。两种写法声明的存储位数相同，不能用它判断器件资源或能否放下。
+[256×16 转发存储](../experiments/stage39b/Manual.xum)在同一目标上有两种结果。要求一块硬 RAM 时，映射用了 121 个触发器、120 个 LUT4。先展开成直接门图后，实际是 4,160 个触发器、8,099 个 LUT4，没有硬 RAM。两种写法声明的存储位数相同，不能用它判断器件资源或能否放下。
 
 ## 要求硬块并回放
 
-从仓库根运行，使用 Linux、procfs、可信的本地 Yosys 0.52 及其相邻的 yosys-abc、Icarus 12.0。以下用 `XDL_ICE_ROOT` 指定含 `share/yosys/ice40/cells_sim.v` 的安装前缀。
+从仓库根运行，使用 Linux、procfs、可信的本地 Yosys 0.52 及其相邻的 yosys-abc、Icarus 12.0。以下用 `XUMI_ICE_ROOT` 指定含 `share/yosys/ice40/cells_sim.v` 的安装前缀。
 
 ```sh
-xdl=target/release/xdl
+xumi=target/release/xumi
 work=$(mktemp -d)
 case_dir=experiments/stage135mapping
-set -- "$xdl" mapping experiments/stage39b/Manual.xdl \
+set -- "$xumi" mapping experiments/stage39b/Manual.xum \
   --image DATA=experiments/stage36a/data.hex \
   --target experiments/stage52mapping/hx1k.toml --require ram \
   --yosys "$(command -v yosys)" --abc "$(command -v yosys-abc)" \
   --replay "$case_dir/ram.json" --vectors "$case_dir/events.jsonl" \
-  --model-root "$XDL_ICE_ROOT/share/yosys/ice40" \
+  --model-root "$XUMI_ICE_ROOT/share/yosys/ice40" \
   --iverilog "$(command -v iverilog)" --vvp "$(command -v vvp)" \
   --out "$work/ram"
 "$@"
@@ -43,6 +43,6 @@ set -- "$xdl" mapping experiments/stage39b/Manual.xdl \
 - [多银行映射](stage-138.md)在 `capabilities.ram` 下指定 `bank_suffix`，如 [HX8K 配置](../experiments/stage138/device/hx8k.toml)的 `".0.0"`。逐一核对展开路径、字级 `MEMID` 和附加后缀后的物理实例；要求每个逻辑银行对应一个硬块。各端口的实际接线和读写行为仍需单独核验。
 - `parameters` 以物理参数名列出必须匹配的整数值，逐个硬块核对。乘法的两个符号参数仍由实际运算决定。
 
-[外寄存器乘法](../examples/stage59/Product.xdl)使用独立的乘法降级映射，避免把流水寄存器合并进乘法单元。以两级无符号配置实际得到一个硬乘法、32 个同步复位触发器和 32 个普通触发器，按[旧合同](../examples/stage60/product.json)核对了 22 个事件中的 21 个。首个低电平只作启动。该例的 `links` 为空，未核验直连引脚。
+[外寄存器乘法](../examples/stage59/Product.xum)使用独立的乘法降级映射，避免把流水寄存器合并进乘法单元。以两级无符号配置实际得到一个硬乘法、32 个同步复位触发器和 32 个普通触发器，按[旧合同](../examples/stage60/product.json)核对了 22 个事件中的 21 个。首个低电平只作启动。该例的 `links` 为空，未核验直连引脚。
 
 [隔离复测与实际写沿](../experiments/stage135mapping/README.md)给出最小运行命令、依赖、独立预期、首错和恢复条件。

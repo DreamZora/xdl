@@ -25,7 +25,7 @@ class Reports(unittest.TestCase):
         required = set()
         for level in CELLS:
             design = self.report["designs"][level]
-            self.assertEqual(design["sha256"], digest(ROOT/"examples/clocks"/(level+".xdl")))
+            self.assertEqual(design["sha256"], digest(ROOT/"examples/clocks"/(level+".xum")))
             self.assertEqual((design["events"], design["driver"]["line"]), (9, 3))
             self.assertEqual(set(design["exports"]), set(FORMATS))
             self.assertEqual(len({r["netlist_sha256"] for r in design["exports"].values()}), 1)

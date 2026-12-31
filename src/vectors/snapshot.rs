@@ -210,7 +210,7 @@ pub(crate) fn orc_snapshot(
 #[cfg(all(test, feature = "llvm-orc"))]
 mod tests {
     use super::*;
-    use xdl::project::{Build, Project};
+    use xumi::project::{Build, Project};
 
     fn build(width: usize, op: &str) -> Build {
         let file =

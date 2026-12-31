@@ -1,4 +1,4 @@
-"""The oracle and scripted faults use the frozen ROM without invoking XDL."""
+"""The oracle and scripted faults use the frozen ROM without invoking Xumi."""
 from struct import unpack_from
 import unittest
 

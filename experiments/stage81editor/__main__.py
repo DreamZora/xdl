@@ -8,7 +8,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from . import CELL, INDEX, INNER, LEAF, OTHER, ROOTS, prepare
 
 HERE = Path(__file__).resolve().parent
@@ -29,21 +29,21 @@ def inputs(root):
     prepare(root)
     # Adjacent decoy must never be read, even when no root is supplied.
     (root / "demo").mkdir()
-    (root / "demo/panels.xdl").write_text("broken")
+    (root / "demo/panels.xum").write_text("broken")
     (root / "inputs.jsonl").write_text(lines(dict(inputs=dict(d=d, m=m)) for d, m in VECTORS))
 
 
 def cases(root):
-    base = dict(version=1, top="Top.xdl", library_roots=ROOTS, sim="inputs.jsonl", emit=FORMATS)
+    base = dict(version=1, top="Top.xum", library_roots=ROOTS, sim="inputs.jsonl", emit=FORMATS)
     missing = CELL.replace("d ^ m", "d ^ missing")
     clash = {OTHER: INDEX}
     changed = {LEAF: CHANGED}
-    pin = {"demo.ops": "甲 目录/demo/ops.xdl"}
+    pin = {"demo.ops": "甲 目录/demo/ops.xum"}
     alternate = {"乙 目录/demo/" + f.name: f.read_text() for f in (root / "甲 目录/demo").iterdir()}
-    alternate["乙 目录/demo/Mix.xdl"] = CHANGED
+    alternate["乙 目录/demo/Mix.xum"] = CHANGED
     bad_name = ("E_NAME", LEAF, 2, 19, 26)
     ambiguous = ("E_LIBRARY", INNER, 1, 8, 16)
-    no_key = ("E_IMPORT", "Top.xdl", 1, 8, 19)
+    no_key = ("E_IMPORT", "Top.xum", 1, 8, 19)
     for name, edits, expected, options in (
         ("first", {}, "^", {}), ("warm", {}, "^", {}),
         ("name", {LEAF: missing}, bad_name, {}),
@@ -71,7 +71,7 @@ def check_cold(exe, root, case, live):
         (root / path).write_text(text)
     bad = isinstance(expected, tuple)
     cold = json.loads(invoke([exe, "--session-v1"], root, data=lines([request]), code=int(bad)).stdout)
-    cli = [exe, "Top.xdl"]
+    cli = [exe, "Top.xum"]
     for directory in request["library_roots"]:
         cli.extend(["--library-root", directory])
     for key, path in request.get("libraries", {}).items():
@@ -97,14 +97,14 @@ def check_cold(exe, root, case, live):
     graph = live["artifacts"]["source-graph"]
     selected = request["library_roots"][0]
     require({row["key"]: row["path"] for row in graph["bindings"]} ==
-            {f"demo.{key}": f"{selected}/demo/{key}.xdl" for key in ("panels", "ops")}, name)
+            {f"demo.{key}": f"{selected}/demo/{key}.xum" for key in ("panels", "ops")}, name)
     hashes = {}
     for kind in FORMATS:
         text = invoke([*cli, "--emit", kind], root).stdout
         value = json.loads(text) if kind == "source-graph" else text
         require(value == live["artifacts"][kind], (name, kind))
         if kind != "source-graph":
-            require(f"assign q = (d {expected} m);  // xdl:2:17" in text.splitlines()[5], name)
+            require(f"assign q = (d {expected} m);  // xumi:2:17" in text.splitlines()[5], name)
         hashes[kind] = digest(text.encode())
     return dict(rebuilt=live["rebuilt"], plan_reused=live["plan_reused"], operator=expected,
                 samples=len(reference), sha256=hashes)
@@ -132,10 +132,10 @@ def session(exe, work):
 def locks(exe, work):
     root = work / "锁检查"
     prepare(root)
-    command = [sys.executable, "-m", "xdl_tools", "project", root / "xdl.toml", "--compiler", exe]
+    command = [sys.executable, "-m", "xumi_tools", "project", root / "xumi.toml", "--compiler", exe]
     cache = ["--cache", work / "cache"]
     invoke([*command, *cache, "--write-lock"], HERE.parents[1])
-    lock = (root / "xdl.lock").read_bytes()
+    lock = (root / "xumi.lock").read_bytes()
     history = {}
     for name, text, expected in (("hot", CELL, None), ("save", CHANGED, "E_LOCK"),
                                  ("undo", CELL, None), ("add", CELL, "E_LIBRARY"),
@@ -158,14 +158,14 @@ def locks(exe, work):
                 unit = json.loads(result.stdout)["units"]["@root"]
                 require(unit.pop("state") == ("reused" if flags else "rebuilt"), name)
                 pair.append(unit)
-            require((root / "xdl.lock").read_bytes() == lock, name)
+            require((root / "xumi.lock").read_bytes() == lock, name)
         require(pair[0] == pair[1], name)
         history[name] = expected or "reused=rebuilt"
     return history
 
 
 def audit(exe):
-    env = dict(os.environ, XDL_EDITOR_COMPILER=str(exe))
+    env = dict(os.environ, XUMI_EDITOR_COMPILER=str(exe))
     subprocess.run([sys.executable, "-m", "unittest", "experiments.stage81editor.test_workspace"],
                    env=env, cwd=HERE.parents[1], check=True, timeout=60)
     with TemporaryDirectory(prefix="编辑 # ") as tmp:

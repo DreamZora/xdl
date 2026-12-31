@@ -3,9 +3,9 @@
 从仓库根运行。两份清单分别独立核对源端、接收端，未接入外部时钟模型。
 
 ```sh
-x=target/release/xdl
-"$x" project examples/stage9b/xdl.toml --matrix
-"$x" project examples/stage54pll/xdl.toml --matrix
+x=target/release/xumi
+"$x" project examples/stage9b/xumi.toml --matrix
+"$x" project examples/stage54pll/xumi.toml --matrix
 ```
 
 审阅并信任[任务与模型](../../extensions/lab/pll_native/package.toml)后，用 Icarus 和 OpenSTA 核对派生钟、停钟失锁与重新锁定：

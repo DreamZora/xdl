@@ -1,5 +1,6 @@
 """Post-submission comparison of the indicator and gating structures."""
 
+from experiments.holdout import submitted
 from argparse import ArgumentParser
 import json
 from pathlib import Path
@@ -15,8 +16,8 @@ def controls(exe):
     case = reference(True)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)/'test'
-        materialize(HERE/'answers'/'source'/'1'/'energy.toml', work)
-        path = work/'energy.xdl'
+        materialize(submitted(HERE / "answers")/'source'/'1'/'energy.toml', work)
+        path = work/'energy.xum'
         original = path.read_text()
         rd = ('(read_capture | (read_scale | read_fault))',
               '(at_capture ? hw_capture : (at_scale ? r_scale : read_fault))')

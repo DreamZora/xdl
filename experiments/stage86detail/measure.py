@@ -8,8 +8,8 @@ import platform
 import signal
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest
+from xumi_tools.coverage import require
+from xumi_tools.project import digest
 from ..stage74edits.measure import finish, launch, timeout
 from ..stage86edits import RC2, SYSTEMS, Design
 from ..stage86edits.measure import compare, populate

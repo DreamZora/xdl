@@ -1,13 +1,13 @@
 # 第 100 阶段　缩短同时取回硬件和来源映射的等待
 
-**保留 `01bb0902` 的 V1 映射优化，解释器继续默认。** 在 [94 的乘加、双域事件桥](../experiments/stage94/README.md)和[两路计数器](../examples/hierarchy/Pair.xdl)上，常驻会话同时返回四种硬件文本及 `netmap` 的完整等待 P95 降低 22.57%～36.63%。[五个实际工程](stage-100-applications.md)的轨迹、硬件文本、图和诊断与基线一致。对独立的换激励任务，[ORC](stage-100-orc.md) 到 16,384 拍仍没有摊平首次编译成本。
+**保留 `01bb0902` 的 V1 映射优化，解释器继续默认。** 在 [94 的乘加、双域事件桥](../experiments/stage94/README.md)和[两路计数器](../examples/hierarchy/Pair.xum)上，常驻会话同时返回四种硬件文本及 `netmap` 的完整等待 P95 降低 22.57%～36.63%。[五个实际工程](stage-100-applications.md)的轨迹、硬件文本、图和诊断与基线一致。对独立的换激励任务，[ORC](stage-100-orc.md) 到 16,384 拍仍没有摊平首次编译成本。
 
 需要从波形追到逻辑和源码时，可在一个会话中这样交付。每行是一份完整请求，第二行仍会核对工程输入。只取文本时省去 `netmap`。
 
 ```sh
-target/release/xdl --session-v1 <<'REQUESTS'
-{"version":1,"top":"experiments/stage94/xdl/mac.xdl","params":{"W":9,"S":4,"L":2},"emit":["sv","v","rtlil","gates"]}
-{"version":1,"top":"experiments/stage94/xdl/mac.xdl","params":{"W":9,"S":4,"L":2},"emit":["sv","v","rtlil","gates","netmap"]}
+target/release/xumi --session-v1 <<'REQUESTS'
+{"version":1,"top":"experiments/stage94/xumi/mac.xum","params":{"W":9,"S":4,"L":2},"emit":["sv","v","rtlil","gates"]}
+{"version":1,"top":"experiments/stage94/xumi/mac.xum","params":{"W":9,"S":4,"L":2},"emit":["sv","v","rtlil","gates","netmap"]}
 REQUESTS
 ```
 
@@ -30,7 +30,7 @@ REQUESTS
 
 ## 编辑、仿真与风险
 
-- [常驻编辑](../experiments/stage100/workloads.py)中，叶计数步长从 1 改 2 触发 5 个特化重建；公开宽度从 8 变 16 只重建 3 个，复用原有 16 位的两层定义。用错名字在 `Counter.xdl:7:44` 报 `E_NAME`，实例为 `Pair.narrow.counter`。两窗合并版首次诊断 P50 为 70.98、70.11 µs，纠正到收到完整 32 拍为 73.04、70.95 µs。分别检查状态、修复回滚和重建范围，延续 F57～F59 的错误路径和[显式换库检查](../tests/session_reuse.rs)。大规模依赖摘要、32,768 个闲置绑定的峰值仍用[原有范围](language-feedback.md#f58-重复请求保存整张库绑定表)。
+- [常驻编辑](../experiments/stage100/workloads.py)中，叶计数步长从 1 改 2 触发 5 个特化重建；公开宽度从 8 变 16 只重建 3 个，复用原有 16 位的两层定义。用错名字在 `Counter.xum:7:44` 报 `E_NAME`，实例为 `Pair.narrow.counter`。两窗合并版首次诊断 P50 为 70.98、70.11 µs，纠正到收到完整 32 拍为 73.04、70.95 µs。分别检查状态、修复回滚和重建范围，延续 F57～F59 的错误路径和[显式换库检查](../tests/session_reuse.rs)。大规模依赖摘要、32,768 个闲置绑定的峰值仍用[原有范围](language-feedback.md#f58-重复请求保存整张库绑定表)。
 - 首次仿真和复用分开看。乘加初次两拍 P50 为 61.69、60.05 µs，复用两拍 31.17、30.92 µs。长回放 4,096 拍 P95 两窗分别 +4.19%、−3.83%，没有一致方向。双域 3,072 事件 P95 降低 3.22%、1.42%，不能由完整回包推断纯事件内核加速。两条长轨迹在第 1,025 项改错，首差均为沿后实际 0、预期 1，保留前 1,024 项。CLI 的 1 行和 256 行批次均在后续坏行前报告相同首错。
 - **合并版 58 个位置及同程序负对照均无 P95 或峰值超过 5%。** 单项版有两处。CPU 12 乘加首次源码检查 748.484 → 787.007 µs（+38.523，+5.15%），CPU 10 为 −0.11%；合并版两个窗口为 −0.72%、−1.96%。CPU 10 双域首次两事件 89.268 → 95.319 µs（+6.051，+6.78%），CPU 12 为 +3.11%；合并版为 +2.52%、−2.16%。这两条请求尚未执行映射代码，单项版进程 CPU 中位数分别 +1.02%、−0.47%，两处均未在另一窗或合并版重复超线，功能结果一致。无法将单窗尾部差异归给具体代码或调度。
 

@@ -10,4 +10,4 @@ input_transition_ns = "0.1"
 output_load_pf = "0.05"
 
 [files]
-tight = "p1.xdlt"
+tight = "p1.xumt"

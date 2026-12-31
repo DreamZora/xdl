@@ -103,15 +103,15 @@ def verify(work, cmd, engine):
             require(report['engine'] == engine and report['seed'] == 146, report.keys())
         return report
 
-    good = bench('desk.xdl', 'desk.toml', 0)
+    good = bench('desk.xum', 'desk.toml', 0)
     audit(good)
     print(engine, good['steps'], good['scores'], flush=True)
-    idle = bench('desk.xdl', 'idle.toml', 3)
+    idle = bench('desk.xum', 'idle.toml', 3)
     require(idle['status'] == 'uncovered' and idle['first'] is None and
             idle['steps'] == 286 and not any(idle['scores']['tickets'].values()), idle['scores'])
 
     for fault in FAULTS:
-        source = 'desk.xdl' if fault == 'fifo' else fault+'.xdl'
+        source = 'desk.xum' if fault == 'fifo' else fault+'.xum'
         plan = 'fifo.toml' if fault == 'fifo' else 'desk.toml'
         bad = bench(source, plan, 1, '--shrink')
         audit(bad, fault)
@@ -127,18 +127,18 @@ def verify(work, cmd, engine):
         witness.write_text(json.dumps(bad))
         restored = bench(source, plan, 0, '--replay', 'report.json')
         require(restored == dict(bad, reproduced=True), restored.keys())
-        bench('desk.xdl', 'desk.toml', 2, '--replay', 'report.json')
+        bench('desk.xum', 'desk.toml', 2, '--replay', 'report.json')
         reduced['trace'][-1]['inputs']['receipt'] ^= 1
         witness.write_text(json.dumps(bad))
         bench(source, plan, 2, '--replay', 'report.json')
-    require(bench('desk.xdl', 'desk.toml', 0) == good, 'same-seed recovery')
+    require(bench('desk.xum', 'desk.toml', 0) == good, 'same-seed recovery')
     return good['trace']
 
 
 def prepare(work):
-    dut = (HERE/'desk.xdl').read_text()
+    dut = (HERE/'desk.xum').read_text()
     plan = (HERE/'desk.toml').read_text()
-    (work/'desk.xdl').write_text(dut)
+    (work/'desk.xum').write_text(dut)
     (work/'desk.toml').write_text(plan)
     (work/'fifo.toml').write_text(plan.replace('"any"', '"fifo"'))
     # Remove crosses too so zero delivery alone must rule out success.
@@ -146,7 +146,7 @@ def prepare(work):
     (work/'idle.toml').write_text(idle.replace('send_job={choose=[0,1]}', 'send_job=0'))
     for fault, condition in [('late', '(visible & !rush)'), ('rare', '(tag == 29)')]:
         value = f'drive result = (completed & {condition}) ? tag ^ 1 : tag'
-        (work/f'{fault}.xdl').write_text(dut.replace('drive result = tag', value))
+        (work/f'{fault}.xum').write_text(dut.replace('drive result = tag', value))
 
 
 if __name__ == '__main__':

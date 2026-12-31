@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import re
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage64ram import DEPTH, INPUTS, OUTPUTS
 
 HERE = Path(__file__).resolve().parent
@@ -19,7 +19,7 @@ def identify(module):
     require(len(q) == len(cells) == DEPTH * 16, "duplicate or missing storage cell")
     sites, seen = [], set()
     for address in range(DEPTH):
-        bus = module["netnames"][f"xdl$history${address}"]["bits"]
+        bus = module["netnames"][f"xumi$history${address}"]["bits"]
         require(len(bus) == len(set(bus)) == 16 and all(bit in q for bit in bus), "invalid Q bus")
         names = [q.pop(bit) for bit in bus]
         for bit, name in enumerate(names):
@@ -64,7 +64,7 @@ def bench(sites):
     enables = ", ".join(f"dut.\\{row[0]} .E" for row in reversed(sites))
     last = ", ".join(f"dut.\\{name} .D" for name in reversed(sites[-1]))
     common = ", ".join(f"dut.\\{name} .D" for name in reversed(sites[0]))
-    state = ", ".join(f"dut.\\xdl$history${i} " for i in reversed(range(DEPTH)))
+    state = ", ".join(f"dut.\\xumi$history${i} " for i in reversed(range(DEPTH)))
     return "\n".join(["module tb;", *declarations, f"""    reg [{sum(INPUTS.values())-1}:0] drive, stimulus;
     reg [255:0] active;
     reg [15:0] data, sample255, shared;

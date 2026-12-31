@@ -4,9 +4,9 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from xdl_tools.expand import expand
-from xdl_tools.expand.__main__ import build, overrides
-from xdl_tools.topology import origin
+from xumi_tools.expand import expand
+from xumi_tools.expand.__main__ import build, overrides
+from xumi_tools.topology import origin
 
 
 class ExpansionTest(unittest.TestCase):
@@ -14,9 +14,9 @@ class ExpansionTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        self.input = self.root/"code.xdl.in"
-        self.output = self.root/"code.xdl"
-        self.sidecar = self.root/"code.xdl.json"
+        self.input = self.root/"code.xum.in"
+        self.output = self.root/"code.xum"
+        self.sidecar = self.root/"code.xum.json"
 
     def render(self, text, **params):
         self.input.write_text(text)

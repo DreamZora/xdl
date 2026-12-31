@@ -8,7 +8,7 @@ from ...stage5.runner import edit
 from ...stage7a.runner import invoke
 from ..parts.oracle import PATTERNS, decode
 
-ERROR = (r"Core32\.xdl:(\d+):\d+: E_MISMATCH: sample (\d+) phase=after "
+ERROR = (r"Core32\.xum:(\d+):\d+: E_MISMATCH: sample (\d+) phase=after "
          r"signal=(rd_data|next_pc|wdata|addr) expected=(\d+) actual=(\d+) "
          r"inputs=(\{.*\}) in Core32 \{\} \(end column \d+\)\n")
 
@@ -39,7 +39,7 @@ def consumed(rows, sample, kind):
 
 
 def check(work: Path, command: list) -> dict:
-    top = work / "Core32.xdl"
+    top = work / "Core32.xum"
     text = top.read_text()
     rows = [json.loads(line) for line in (work / "vectors.jsonl").read_text().splitlines()]
     expected = [json.dumps(dict(sample=i, before=r.get("before"), after=r["expect"]),

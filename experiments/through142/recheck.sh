@@ -5,8 +5,8 @@ d=${1:?default kit directory}
 j=${2:?static ORC kit directory}
 out=${3:?fresh report directory}
 mkdir "$out"
-x=$d/xdl
-jit=$j/xdl
+x=$d/xumi
+jit=$j/xumi
 check() {
     name=$1
     shift
@@ -30,7 +30,7 @@ if [ "$group" = all ] || [ "$group" = memory ]; then
     run stage138.public --compiler "$x"
     check device bash experiments/stage138/device/check.sh "$x" "$(command -v yosys)" \
         "$(command -v yosys-abc)" "$(command -v iverilog)" "$(command -v vvp)" \
-        "${XDL_ICE_ROOT:-/usr}/share/yosys"
+        "${XUMI_ICE_ROOT:-/usr}/share/yosys"
     run stage138macro "$x"
 fi
 if [ "$group" = all ] || [ "$group" = language ]; then

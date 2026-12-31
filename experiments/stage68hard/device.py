@@ -3,7 +3,7 @@ from pathlib import Path
 import os
 import re
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..evidence import read_json
 from ..stage33b.__main__ import digest, run
 from ..stage36a.audit import elaborated
@@ -18,7 +18,7 @@ RAM = "ram40_3_5"
 def rebuild(work, compiler, rows):
     prepare(work, compiler)
     layout = route(work, "seed41", 41)
-    model = Path(os.environ["XDL_ICE_ROOT"]) / "share/yosys/ice40/cells_sim.v"
+    model = Path(os.environ["XUMI_ICE_ROOT"]) / "share/yosys/ice40/cells_sim.v"
     run(work, "icepack", layout / "design.asc", "chip.bin")
     evidence, baseline = replay(work, model, rows)
     evidence["route"] = audit_route(layout, work, evidence["site"])

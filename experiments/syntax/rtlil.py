@@ -33,7 +33,7 @@ def timing(b, key, domain):
     if not raw.asynchronous:
         return raw
     # One release chain per domain, shared by registers, memories and channels.
-    release = b.wire(2, f"xdl${key}$release", sync=True)
+    release = b.wire(2, f"xumi${key}$release", sync=True)
     b.ff(release, cat(b.part(release, 0, 1), const(0)), raw, initial=3)
     return Timing(raw.clock, raw.rising, b.part(release, 1, 1), True, True)
 

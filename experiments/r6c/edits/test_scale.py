@@ -13,7 +13,7 @@ class TestScale(unittest.TestCase):
             good, graph = generate(n)
             bad, other = generate(n, exchange=True)
             self.assertEqual(graph, other)
-            self.assertEqual([name for name in good if good[name] != bad[name]], ["DmaMatrix.xdl"])
+            self.assertEqual([name for name in good if good[name] != bad[name]], ["DmaMatrix.xum"])
 
     def test_every_leaf_has_its_own_address_and_selection_history(self):
         # Read each scalar port in temporal order without using the packed oracle.
@@ -44,6 +44,20 @@ class TestScale(unittest.TestCase):
 
 class TestCapacity(unittest.TestCase):
     def test_compiler_archive(self):
+        from importlib.util import module_from_spec, spec_from_file_location
+
+        from ...evidence import snapshot
+
+        # The capacity record covers the original generator, including its file names.
+        revision = "0496c7391714ada5fe491c87c66ce7e74896452c13dd9fba32948229537e3953"
+        folder = Path("experiments/r6c/edits")
+        with snapshot(revision, folder/"scale.py", folder/"Turn.xdl", folder/"capacity.json") as root:
+            spec = spec_from_file_location(f"{__package__}.original_scale", root/folder/"scale.py")
+            generator = module_from_spec(spec)
+            spec.loader.exec_module(generator)
+            self._check_archive(generator, root/folder/"capacity.json")
+
+    def _check_archive(self, generator, archive):
         import json
 
         from ...r5.edits import fingerprint
@@ -51,12 +65,12 @@ class TestCapacity(unittest.TestCase):
         from ...stage7d.measure import digest
         from . import capacity
 
-        report = json.loads(capacity.ARCHIVE.read_text())
-        self.assertEqual(report["generator_sha256"], digest(Path(capacity.scale.__file__)))
+        report = json.loads(archive.read_text())
+        self.assertEqual(report["generator_sha256"], digest(Path(generator.__file__)))
         self.assertEqual(set(report["projects"]), set(map(str, capacity.SIZES)))
         for size in capacity.SIZES:
             result = report["projects"][str(size)]
-            files, _, manifest, want = capacity.inputs(size)
+            files, _, manifest, want = capacity.inputs(size, generator=generator)
             self.assertEqual(result["records"], capacity.check_cost(size, result["counts"]))
             self.assertEqual(result["manifest_sha256"], fingerprint(files["project.json"]))
             self.assertEqual(result["sources"], manifest["sources"])

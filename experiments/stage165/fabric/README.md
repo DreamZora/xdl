@@ -1,26 +1,26 @@
 # 交换机：仲裁、同时交付和来源压缩
 
-[三进三出交换机](project/switchboard.xdl)的每个出口各有轮转仲裁与单字缓冲。三个来源按独立目的码发起请求；某个出口停顿时，另两个出口仍可接纳或交付。一个来源每拍只能送入一字，但可以连续把三个字送往不同出口，同一拍全部交付。用按来源的三个计数器核对这一点，而不是只看最终总数。
+[三进三出交换机](project/switchboard.xum)的每个出口各有轮转仲裁与单字缓冲。三个来源按独立目的码发起请求；某个出口停顿时，另两个出口仍可接纳或交付。一个来源每拍只能送入一字，但可以连续把三个字送往不同出口，同一拍全部交付。用按来源的三个计数器核对这一点，而不是只看最终总数。
 
-题目起点是 `project/` 中六份 XDL，若题目有 `start/` 就用它覆盖同名文件。每份参考解只包含允许修改的源码。共 15 个子实例：三份译码、三个含仲裁和缓冲的出口、三个计数器。原工程有六个共享定义，开启东口单独特化后有七个。
+题目起点是 `project/` 中六份 Xumi，若题目有 `start/` 就用它覆盖同名文件。每份参考解只包含允许修改的源码。共 15 个子实例：三份译码、三个含仲裁和缓冲的出口、三个计数器。原工程有六个共享定义，开启东口单独特化后有七个。
 
 ## 在仓库根复现记账错误和修复
 
-指定当前优化版程序的绝对路径；这里只需要一个 `xdl`。原稿在第 5 拍沿后 `count_a` 应为 3、实际 2。用未落盘修改审阅时应得到 `checked`，再模拟原稿仍复现同一个错误。
+指定当前优化版程序的绝对路径；这里只需要一个 `xumi`。原稿在第 5 拍沿后 `count_a` 应为 3、实际 2。用未落盘修改审阅时应得到 `checked`，再模拟原稿仍复现同一个错误。
 
 ```sh
-x="$PWD/target/release/xdl"
+x="$PWD/target/release/xumi"
 d=experiments/stage165/fabric
 w=$(mktemp -d)
-cp "$d"/project/*.xdl "$w"
-cp "$d"/fix/start/tally.xdl "$d"/fix/*.json "$d"/fix/public.jsonl "$w"
-cp "$d"/fix/solution/tally.xdl "$w/fixed.xdl"
+cp "$d"/project/*.xum "$w"
+cp "$d"/fix/start/tally.xum "$d"/fix/*.json "$d"/fix/public.jsonl "$w"
+cp "$d"/fix/solution/tally.xum "$w/fixed.xum"
 (
     cd "$w" || exit 1
-    set -- switchboard.xdl --lib endpoint.xdl --lib outbox.xdl --lib schedule.xdl --lib tally.xdl --lib unicast.xdl
+    set -- switchboard.xum --lib endpoint.xum --lib outbox.xum --lib schedule.xum --lib tally.xum --lib unicast.xum
     "$x" "$@" --sim public.jsonl || test "$?" = 1
     "$x" assist "$@" --review review.json --path count_a > base.json
-    "$x" assist "$@" --review review.json --path count_a --baseline base.json --replace tally.xdl=fixed.xdl --full
+    "$x" assist "$@" --review review.json --path count_a --baseline base.json --replace tally.xum=fixed.xum --full
     "$x" "$@" --sim public.jsonl || test "$?" = 1
 )
 ```

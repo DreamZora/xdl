@@ -41,7 +41,7 @@ class Qualifier(unittest.TestCase):
     def test_archive(self):
         report = json.loads((HERE/"results.json").read_bytes())
         self.assertEqual(report["seeds"], list(SEEDS))
-        self.assertEqual(report["top"], sha((HERE/"DualFilter.xdl").read_text()))
+        self.assertEqual(report["top"], sha((HERE/"DualFilter.xum").read_text()))
         self.assertEqual(set(report["cases"]), set(map(str, HOLDS)))
         for hold in HOLDS:
             case = report["cases"][str(hold)]

@@ -2,15 +2,15 @@
 
 ## 用七拍区分冲突与等待
 
-两个写者同时修改一个 12 位字中相邻、不重叠的 2 位分量。两笔都不冲突，但落在同一银行，一拍只能接受其中一笔。下列操作从仓库根运行，只需一个启用默认功能的 `xdl`：
+两个写者同时修改一个 12 位字中相邻、不重叠的 2 位分量。两笔都不冲突，但落在同一银行，一拍只能接受其中一笔。下列操作从仓库根运行，只需一个启用默认功能的 `xumi`：
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage149/layouts
 out=$(mktemp -d)/table
 "$x" memory generate "$d/banked.toml" --out "$out"
-"$x" memory "$out/banked_3.xdl" --check "$out/banked_3.json"
-"$x" "$out/banked_3.xdl" --events "$d/banked.jsonl"
+"$x" memory "$out/banked_3.xum" --check "$out/banked_3.json"
+"$x" "$out/banked_3.xum" --events "$d/banked.jsonl"
 ```
 
 [合同](banked.toml)的两份副本各有深度 2 和 1 的银行，共 72 个数据位。看[输入](banked.jsonl)第 9 个事件：第 5 个上升沿前 `grant=1`、`collision=0`，沿后轮到 1 号优先，读回更新前的 `0x642531`。下一拍只有 1 号重试，读口停读。最后一拍读到 `0x64253C`。总共 14 个事件，除首次复位前的低电平外均核对输出。
@@ -22,12 +22,12 @@ out=$(mktemp -d)/table
 ```sh
 single=$(mktemp -d)/table
 "$x" memory generate "$d/single.toml" --out "$single"
-"$x" memory "$single/single_3.xdl" --check "$single/single_3.json"
+"$x" memory "$single/single_3.xum" --check "$single/single_3.json"
 ```
 
 ## 预先登记的判据
 
-用 `18f0c1b2` 为旧入口基线。所有请求和输出独立按逻辑粒度编号，地址 *i* 从第 *i × 本端字宽 ÷ 掩码粒度* 个粒度起算。低位为第 0 个端口和第 0 个粒度。参考表不复制、不分银行，不读取生成的 XDL 推算预期。
+用 `18f0c1b2` 为旧入口基线。所有请求和输出独立按逻辑粒度编号，地址 *i* 从第 *i × 本端字宽 ÷ 掩码粒度* 个粒度起算。低位为第 0 个端口和第 0 个粒度。参考表不复制、不分银行，不读取生成的 Xumi 推算预期。
 
 | 策略 | 宽行深度 | 写宽 → 读宽 | 掩码粒度 | 写者 / 读者 | 需要区分的情况 |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -58,7 +58,7 @@ single=$(mktemp -d)/table
 
 深度 5 的 24 次重试中，9 次属于掩码相交，1 次同一行不同粒度，14 次不同行但银行相同。只看 `collision` 会丢掉后 15 次重试。
 
-在 Linux x86-64 主机使用 Python 3.10+ 标准库、bubblewrap、readelf、Yosys、Icarus Verilog 和 vvp 执行。XDL 生成、查错、核对、仿真和导出在不挂载仓库和 Python 的环境中运行，外部硬件工具从宿主执行：
+在 Linux x86-64 主机使用 Python 3.10+ 标准库、bubblewrap、readelf、Yosys、Icarus Verilog 和 vvp 执行。Xumi 生成、查错、核对、仿真和导出在不挂载仓库和 Python 的环境中运行，外部硬件工具从宿主执行：
 
 ```sh
 python3 -m experiments.stage149.layouts "$x"

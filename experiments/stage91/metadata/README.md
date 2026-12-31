@@ -11,7 +11,7 @@ cargo build --release --locked
 python3 -m experiments.stage91.metadata
 ```
 
-如已构建调试版，也可用 `python3 -m experiments.stage91.metadata --compiler target/debug/xdl`。脚本逐项打印参数、采样数和收到提示的实例路径，失败时直接报出差异。两份构建均已实跑。旧版 1.0.1 没有该属性。
+如已构建调试版，也可用 `python3 -m experiments.stage91.metadata --compiler target/debug/xumi`。脚本逐项打印参数、采样数和收到提示的实例路径，失败时直接报出差异。两份构建均已实跑。旧版 1.0.1 没有该属性。
 
 ## 验证内容与结果
 
@@ -21,11 +21,11 @@ python3 -m experiments.stage91.metadata
 
 | 公开来源 | 观察目标 | 配置与结果 |
 | --- | --- | --- |
-| [串口发送](../../../examples/uart/UartTx.xdl)和[两项 FIFO](../../../examples/fifo2/next.xdl) | 用四字节串行帧和独立队列判断低位先发、相位、反压及停止位结束时再接收。控制线不因增加属性改变 | 仅声明 DIV=3。3 和 2 各 128、88 个样本。后者提示 UartTx |
-| [三层用户库](../composition/fixture/Top.xdl) | 从两个显式库根导入，沿用[记录与接线对照](../composition/__init__.py)。核对向前数据、反向使能、暂停和复位 | 顶层声明 (N,W) 为 (1,1) 或 (3,3)。这两项静默。交叉组合 (3,1) 只提示 Top。第 4 项 (3,6) 提示 Top 和下述两个库特化。各 15 个样本 |
-| [总线仲裁小例](../../../examples/interconnect/BusGrant.xdl) | 双方争用时切换轮次，禁止授予期间保持，另查复位优先级。保留原来的 `where MODE <= 2` | 仅声明 MODE=1。轮询 1、固定优先级 2 各 9 个样本。后者提示 BusGrant |
+| [串口发送](../../../examples/uart/UartTx.xum)和[两项 FIFO](../../../examples/fifo2/next.xum) | 用四字节串行帧和独立队列判断低位先发、相位、反压及停止位结束时再接收。控制线不因增加属性改变 | 仅声明 DIV=3。3 和 2 各 128、88 个样本。后者提示 UartTx |
+| [三层用户库](../composition/fixture/Top.xum) | 从两个显式库根导入，沿用[记录与接线对照](../composition/__init__.py)。核对向前数据、反向使能、暂停和复位 | 顶层声明 (N,W) 为 (1,1) 或 (3,3)。这两项静默。交叉组合 (3,1) 只提示 Top。第 4 项 (3,6) 提示 Top 和下述两个库特化。各 15 个样本 |
+| [总线仲裁小例](../../../examples/interconnect/BusGrant.xum) | 双方争用时切换轮次，禁止授予期间保持，另查复位优先级。保留原来的 `where MODE <= 2` | 仅声明 MODE=1。轮询 1、固定优先级 2 各 9 个样本。后者提示 BusGrant |
 
-用户库 [Stage](../composition/fixture/blocks/demo/Stage.xdl) 添加 `@verified(W >= 1, W <= 4)`。W=6 时，三个同宽实例只提示一次，指向 `Top.u[0]`。镜像支路的实际参数为 W=7，单独提示 `Top.mirror`。上层参数不替代库成员自身的特化参数。装入同一个库的调用方可按实例路径检查接线。
+用户库 [Stage](../composition/fixture/blocks/demo/Stage.xum) 添加 `@verified(W >= 1, W <= 4)`。W=6 时，三个同宽实例只提示一次，指向 `Top.u[0]`。镜像支路的实际参数为 W=7，单独提示 `Top.mirror`。上层参数不替代库成员自身的特化参数。装入同一个库的调用方可按实例路径检查接线。
 
 **7 对原有错误均保留相同诊断。** MODE=3 和 DIV=0 分别触发 `E_CONSTRAINT` 和 `E_PARAM`。缩窄 UART 队列到 7 位、调换跨文件记录字段各触发 `E_TYPE`。接反接口方向触发 `E_PORT`，使能环触发 `E_COMB_LOOP`。同宽使能误接通过编译，仿真按独立预期触发 `E_MISMATCH`。失败请求均不附带成功提示。
 

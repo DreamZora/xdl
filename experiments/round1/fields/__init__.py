@@ -1,4 +1,4 @@
-"""First-round experiment. Lower ranked partial writes to one explicit XDL next."""
+"""First-round experiment. Lower ranked partial writes to one explicit Xumi next."""
 from dataclasses import dataclass
 
 
@@ -11,7 +11,7 @@ class Write:
 
 
 def merge(width, old, guard, mask, value):
-    """Library form. Operands are already aligned XDL expressions over old state."""
+    """Library form. Operands are already aligned Xumi expressions over old state."""
     if type(width) is not int or width < 1:
         raise ValueError(f"expected positive width, got {width!r}")
     full = (1 << width) - 1
@@ -19,7 +19,7 @@ def merge(width, old, guard, mask, value):
         if not 0 < mask <= full:
             raise ValueError(f"mask {mask} outside 1..{full}")
     elif not isinstance(mask, str) or not mask.strip():
-        raise ValueError(f"expected integer mask or XDL expression, got {mask!r}")
+        raise ValueError(f"expected integer mask or Xumi expression, got {mask!r}")
     if mask == full:
         new = value
     else:

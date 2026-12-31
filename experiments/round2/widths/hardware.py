@@ -88,11 +88,11 @@ def memories(work, original, binary, orc, quick):
     for width, high, primed in ((8, 128, False), (9, 128, False), (9, 128, True), (9, 384, False)):
         case = Case("read_old", width, 3)
         rows = ram_vectors(case, high, primed)
-        cmd = ["input.xdl", "-P", f"W={width}", "-P", "D=3"]
+        cmd = ["input.xum", "-P", f"W={width}", "-P", "D=3"]
         (work / "events.jsonl").write_text(trace.stimuli(rows))
         for variant in VARIANTS:
             source = ram_source(case, variant, high)
-            (work / "input.xdl").write_text(source)
+            (work / "input.xum").write_text(source)
             item = dict(samples=len(rows), source=checksum(source), vectors=digest(work/"events.jsonl"))
             if variant == "current":
                 item["identical"] = unaffected(work, original, binary, cmd)
@@ -122,8 +122,8 @@ def memories(work, original, binary, orc, quick):
             results[f"{width}/{high}/{int(primed)}/{variant}"] = item
     # Keep W=8 sources fixed. An operand suffix is not a parameter reference.
     fixed = ram_source(Case("read_old", 8, 3), "literal")
-    (work / "input.xdl").write_text(fixed)
-    error = rejection(invoke(work, [binary, "input.xdl", "-P", "W=9"], "--emit", "ir"), fixed)
+    (work / "input.xum").write_text(fixed)
+    error = rejection(invoke(work, [binary, "input.xum", "-P", "W=9"], "--emit", "ir"), fixed)
     if error["code"] != "E_TYPE" or "Uint(9)" not in error["message"]:
         raise ValueError(error)
     return dict(cases=results, frozen_suffix=error)

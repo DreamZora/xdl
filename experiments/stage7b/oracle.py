@@ -5,8 +5,8 @@ import json
 
 from ..stage7a.oracle import COUNTER, EXAMPLES, LANE, PAIR
 
-BOARD = (EXAMPLES / "timing/Pair.xdlt").read_text()
-WIDE = (EXAMPLES / "timing/wide.xdlt").read_text()
+BOARD = (EXAMPLES / "timing/Pair.xumt").read_text()
+WIDE = (EXAMPLES / "timing/wide.xumt").read_text()
 TOP, MID, LEAF = PAIR.read_text(), LANE.read_text(), COUNTER.read_text()
 CLOCK = "    clock clk = period(10ns, rise = 0ns, fall = 4ns)\n"
 DIRECT = "    output a relative rising(clk) min -300ps max 1.6ns\n"
@@ -17,10 +17,10 @@ SKEWED = BOARD.replace("0.2ns max 0.6ns", "125ps max 700ps").replace(
     "min 0ns max 0ns", "min -250ps max +150ps")
 DIRECT_BOARD = BOARD.replace(DETAIL, DIRECT)
 WIDE_LEAF = WIDE.replace("Pair.wide", "Pair.wide.counter")
-WIDE_ORIGIN = ("wide.xdlt", 2, 5)
-BOARD_ORIGIN = ("Pair.xdlt", 2, 5)
-LANE_ORIGIN = ("Lane.xdlt", 2, 5)
-LEAF_ORIGIN = ("leaf.xdlt", 2, 5)
+WIDE_ORIGIN = ("wide.xumt", 2, 5)
+BOARD_ORIGIN = ("Pair.xumt", 2, 5)
+LANE_ORIGIN = ("Lane.xumt", 2, 5)
+LEAF_ORIGIN = ("leaf.xumt", 2, 5)
 DIGEST = "07909edbea694ba3cd358219c697cefb27dd2295e2ebea383e4d8d121f40d561"
 
 
@@ -37,8 +37,8 @@ class Budget:
     terms: tuple = ()
 
 
-EN_A = Budget("en_a", "input", 1, "rising", "1/5", "11/10", (("Pair.xdlt", 3, 5),))
-A = Budget("a", "output", 8, "rising", "-3/10", "8/5", (("Pair.xdlt", 4, 5),),
+EN_A = Budget("en_a", "input", 1, "rising", "1/5", "11/10", (("Pair.xumt", 3, 5),))
+A = Budget("a", "output", 8, "rising", "-3/10", "8/5", (("Pair.xumt", 4, 5),),
            ("1/5", "3/5", "1", "1/2", "0", "0"))
 SKEW_A = replace(A, min_ns="-3/8", max_ns="37/20",
                  terms=("1/8", "7/10", "9/10", "7/20", "-1/4", "3/20"))
@@ -61,18 +61,18 @@ class Case:
 
 
 def invalid(name, code, *details, board=BOARD, extra=""):
-    return Case(name, board, (("extra.xdlt", extra),) if extra else (),
+    return Case(name, board, (("extra.xumt", extra),) if extra else (),
                 code="E_TIMING_" + code, details=details)
 
 
 def io_error(name, before, after, code, *details):
     if BOARD.count(before) != 1:
         raise ValueError(f"ambiguous 7b edit {before!r}")
-    return invalid(name, code, "Pair.xdlt:", *details, board=BOARD.replace(before, after))
+    return invalid(name, code, "Pair.xumt:", *details, board=BOARD.replace(before, after))
 
 
 def conflict(name, declaration):
-    return invalid(name, "CONFLICT", "Pair.xdlt:4:5", "extra.xdlt:2:5",
+    return invalid(name, "CONFLICT", "Pair.xumt:4:5", "extra.xumt:2:5",
                    extra="timing for Pair {\n" + declaration + "}\n")
 
 
@@ -85,32 +85,32 @@ CASES = (
                                    "min -0.000000000000000001ns max 1fs\n"),
          budgets=(replace(EN_A, port="en_b", edge="falling",
                           min_ns="-1/1000000000000000000", max_ns="1/1000000"), A)),
-    Case("equivalent", extras=(("same.xdlt", BOARD.replace(CLOCK, "").replace("0.2ns", "200ps")),),
-         budgets=(replace(EN_A, sources=EN_A.sources + (("same.xdlt", 2, 5),)),
-                  replace(A, sources=A.sources + (("same.xdlt", 3, 5),)))),
-    Case("wide", extras=(("wide.xdlt", WIDE),), requirements=(("Pair.wide", WIDE_ORIGIN),)),
-    Case("shared", top=TOP.replace("2 * W", "W"), extras=(("wide.xdlt", WIDE),),
+    Case("equivalent", extras=(("same.xumt", BOARD.replace(CLOCK, "").replace("0.2ns", "200ps")),),
+         budgets=(replace(EN_A, sources=EN_A.sources + (("same.xumt", 2, 5),)),
+                  replace(A, sources=A.sources + (("same.xumt", 3, 5),)))),
+    Case("wide", extras=(("wide.xumt", WIDE),), requirements=(("Pair.wide", WIDE_ORIGIN),)),
+    Case("shared", top=TOP.replace("2 * W", "W"), extras=(("wide.xumt", WIDE),),
          requirements=(("Pair.wide", WIDE_ORIGIN),)),
-    Case("paths", extras=(("wide.xdlt", WIDE), ("leaf.xdlt", WIDE_LEAF),
-                          ("Lane.xdlt", WIDE.replace("Pair.wide", "Lane").replace("10ns", "100MHz"))),
+    Case("paths", extras=(("wide.xumt", WIDE), ("leaf.xumt", WIDE_LEAF),
+                          ("Lane.xumt", WIDE.replace("Pair.wide", "Lane").replace("10ns", "100MHz"))),
          requirements=(("Pair.wide", WIDE_ORIGIN), ("Pair.narrow", LANE_ORIGIN),
                        ("Pair.wide", LANE_ORIGIN), ("Pair.wide.counter", LEAF_ORIGIN))),
     Case("renamed", leaf=LEAF.replace("clk", "sys"),
          lane=MID.replace("clk = clk", "sys = clk"),
-         extras=(("leaf.xdlt", WIDE_LEAF.replace("clock clk", "clock sys")),),
+         extras=(("leaf.xumt", WIDE_LEAF.replace("clock clk", "clock sys")),),
          requirements=(("Pair.wide.counter", LEAF_ORIGIN),)),
     Case("inline", lane=MID.replace("clk: clock", "clk: clock @period(10ns)"),
-         requirements=(("Pair.narrow", ("Lane.xdl", 2, 19)), ("Pair.wide", ("Lane.xdl", 2, 19)))),
-    invalid("wrong_instance", "TARGET", "extra.xdlt:", "Pair.lost",
+         requirements=(("Pair.narrow", ("Lane.xum", 2, 19)), ("Pair.wide", ("Lane.xum", 2, 19)))),
+    invalid("wrong_instance", "TARGET", "extra.xumt:", "Pair.lost",
             extra=WIDE.replace("Pair.wide", "Pair.lost")),
-    invalid("wrong_leaf", "TARGET", "extra.xdlt:", "Pair.wide.counter",
+    invalid("wrong_leaf", "TARGET", "extra.xumt:", "Pair.wide.counter",
             extra=WIDE_LEAF.replace("clock clk", "clock en_b")),
-    invalid("no_master", "TARGET", "extra.xdlt:", "Pair.wide", board="", extra=WIDE),
-    invalid("wide_conflict", "CONFLICT", "Pair.wide", "extra.xdlt:2:5",
-            "Pair.xdlt:2:5", "10ns", "20ns", extra=WIDE.replace("10ns", "20ns")),
-    invalid("waveform_conflict", "CONFLICT", "Pair.wide.counter", "Pair.xdlt:2:5",
-            "extra.xdlt:2:5", extra=WIDE_LEAF.replace("10ns", "period(10ns, rise = 0ns, fall = 5ns)")),
-    invalid("local_io", "UNSUPPORTED", "extra.xdlt:",
+    invalid("no_master", "TARGET", "extra.xumt:", "Pair.wide", board="", extra=WIDE),
+    invalid("wide_conflict", "CONFLICT", "Pair.wide", "extra.xumt:2:5",
+            "Pair.xumt:2:5", "10ns", "20ns", extra=WIDE.replace("10ns", "20ns")),
+    invalid("waveform_conflict", "CONFLICT", "Pair.wide.counter", "Pair.xumt:2:5",
+            "extra.xumt:2:5", extra=WIDE_LEAF.replace("10ns", "period(10ns, rise = 0ns, fall = 5ns)")),
+    invalid("local_io", "UNSUPPORTED", "extra.xumt:",
             extra=WIDE.replace("clock clk = 10ns", "input run relative rising(clk) min 0ns max 1ns")),
     io_error("missing_port", "input en_a", "input enable", "TARGET", "enable"),
     io_error("wrong_direction", "input en_a", "input b", "TARGET"),
@@ -133,4 +133,5 @@ CASES = (
 
 def fingerprint():
     data = json.dumps([asdict(c) for c in CASES], sort_keys=True, separators=(",", ":"))
-    return sha256(data.encode()).hexdigest()
+    # Retain the frozen inventory's spelling of source coordinates.
+    return sha256(data.replace(".xum", ".xdl").encode()).hexdigest()

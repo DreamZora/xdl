@@ -16,9 +16,9 @@ from .reference import (ADD, BASE, BRIDGE, HERE, NAME, PKG, PROJECT, ROOT, STATU
                         corners, digest, fingerprint, require, verify)
 
 PACKAGE = "external package"
-DRIVER = [sys.executable, "-E", "-S", "-m", "xdl_tools"]
+DRIVER = [sys.executable, "-E", "-S", "-m", "xumi_tools"]
 TOOLS = [*DRIVER, "extensions", "--extension", PACKAGE, "--locked", "lock.json"]
-ENV = {k: v for k, v in os.environ.items() if not k.startswith(("PYTHON", "XDL"))}
+ENV = {k: v for k, v in os.environ.items() if not k.startswith(("PYTHON", "XDL", "XUMI"))}
 ENV.update(PYTHONNOUSERSITE="1", PYTHONDONTWRITEBYTECODE="1")
 
 
@@ -37,13 +37,13 @@ def install(base, exe):
     old.mkdir()
     archive = subprocess.check_output(["git", "archive", BASE, "xdl_tools"], cwd=ROOT)
     subprocess.run(["tar", "-xf", "-"], cwd=old, input=archive, check=True)
-    shutil.copytree(ROOT/"xdl_tools", new/"xdl_tools", ignore=shutil.ignore_patterns(
+    shutil.copytree(ROOT/"xumi_tools", new/"xumi_tools", ignore=shutil.ignore_patterns(
         "__pycache__", "timing", "clockpaths", "iceio", "iceproduct", "legacy.py"))
     # Do not deploy any target selection manifests to the new installation.
     for folder in (old, new):
-        for src in [PROJECT/"PipeAdd.xdl", PROJECT/"p1.xdlt", PROJECT/"p10.xdlt", PROJECT/"ports.xdlt",
-                    HERE.parent/"constraints/modes/peripheral.xdlt", ROOT/"examples/clocks/level.xdl",
-                    *(HERE.parent/"stage24"/s for s in ("generated.xdlt", "tight.xdlt", "level.xdlt",
+        for src in [PROJECT/"PipeAdd.xum", PROJECT/"p1.xumt", PROJECT/"p10.xumt", PROJECT/"ports.xumt",
+                    HERE.parent/"constraints/modes/peripheral.xumt", ROOT/"examples/clocks/level.xum",
+                    *(HERE.parent/"stage24"/s for s in ("generated.xumt", "tight.xumt", "level.xumt",
                                                        "generated.toml", "level-async.toml", "unknown.toml"))]:
             shutil.copyfile(src, folder/src.name)
     for config in PROJECT.glob("*.toml"):
@@ -63,13 +63,13 @@ def command(name, exe, libs, old=False):
     if name in ADD:
         clock, ports = ADD[name]
         task = "timing"
-        args = ["PipeAdd.xdl", "--timing", clock+".xdlt", "--timing", ports+".xdlt"]
+        args = ["PipeAdd.xum", "--timing", clock+".xumt", "--timing", ports+".xumt"]
         if old:
-            args.extend(["--target", "xdl.toml"])
+            args.extend(["--target", "xumi.toml"])
     else:
         clock, relation = BRIDGE[name]
         task = "clockpaths"
-        args = ["level.xdl", "--timing", clock+".xdlt", "--relation", relation+".toml"]
+        args = ["level.xum", "--timing", clock+".xumt", "--relation", relation+".toml"]
         for corner in corners(name):
             args.extend(["--corner", corner])
     tool = [*DRIVER, task] if old else [*TOOLS, "--run", NAME+":"+task, "--"]
@@ -135,7 +135,7 @@ def exercise(base, exe, libs):
                            constraints=digest(new/name/"design.sdc"), normalized=fingerprint(report))
         print(name, cases[name]["status"], sum(v["observed"] for v in views.values()), flush=True)
     errors, empty = exercise_faults(new, exe, libs, command, run, ENV, TOOLS, lock, PACKAGE)
-    require(digest(exe) == tools["xdl"]["sha256"], "compiler changed")
+    require(digest(exe) == tools["xumi"]["sha256"], "compiler changed")
     return dict(baseline=BASE, tools=tools, models=models, lock=lock, cases=cases,
                 old_error=rejection, errors=errors, empty_replay=empty)
 
@@ -154,10 +154,10 @@ def main():
         (work/"results.json").write_text(json.dumps(result, indent=2, sort_keys=True)+"\n")
         if args.compare:
             previous = json.loads((HERE/"results.json").read_bytes())
-            actual = result["tools"]["xdl"]["sha256"]
-            if previous["tools"]["xdl"]["sha256"] != actual:
-                print("Both deployments used rebuilt xdl", actual)
-                previous["tools"]["xdl"]["sha256"] = actual
+            actual = result["tools"]["xumi"]["sha256"]
+            if previous["tools"]["xumi"]["sha256"] != actual:
+                print("Both deployments used rebuilt xumi", actual)
+                previous["tools"]["xumi"]["sha256"] = actual
             require(result == previous, "archive changed")
 
 

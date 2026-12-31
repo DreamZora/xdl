@@ -1,0 +1,25 @@
+version = 1
+top = "capture"
+source = "capture.xum"
+library_roots = ["../../../stdlib", "../../stage167/lib"]
+libs = ["receiver.xum", "generated/direct.xum"]
+tests = { frames = "direct.jsonl" }
+
+[[config]]
+name = "direct"
+
+[[config]]
+name = "cut"
+libs = ["receiver.xum", "generated/cut.xum"]
+tests = { frames = "cut.jsonl" }
+
+[[config]]
+name = "lanes"
+libs = ["receiver.xum", "generated/lanes.xum"]
+tests = { frames = "lanes.jsonl" }
+
+[[config]]
+name = "cross"
+source = "capture_cross.xum"
+libs = ["receiver.xum", "generated/cross.xum"]
+tests = { frames = "cross.jsonl" }

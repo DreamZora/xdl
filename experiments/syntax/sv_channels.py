@@ -28,7 +28,7 @@ def synchronize(name, value, timing, origin, width=1):
 
 def emit(name, ch, timing, expression, *, mark):
     src, dst = timing[ch.source], timing[ch.destination]
-    prefix = f"xdl${name}$cdc$"
+    prefix = f"xumi${name}$cdc$"
     src_up, dst_up = prefix + "src_up", prefix + "dst_up"
     ready, valid = name + "$ready", name + "$valid"
     push, pop = prefix + "push", prefix + "pop"

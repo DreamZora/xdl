@@ -2,7 +2,7 @@
 
 **常驻编辑的私有页增长未再触及 10% 复核线。** 两窗第 101 至 404 轮分别增长 0.13%、0.15%。空闲 60 秒后仍比逐请求服务多占约 4.5 MiB PSS。保留 `process` 默认，连续修改 Capture 时可显式选择 `persistent`。
 
-[开发版](../xdl_tools/project/manifest.py) `91c4fac9` 把依赖递归移到模块级，每次仍新建字典、按后序访问、按名称去重。[原测量](stage-90d.md)中曾用服务进程内的替换函数验证原因。这次按[采集前登记](../experiments/stage90active/README.md) `4738aab4` 复测工作树里的实现，静态编译器继续用 [RC2 实包](stage-83.md) `d3f70c13`。开发版 `manifest.py` 摘要为 `52f6be23`，原版为 `00db7826`。
+[开发版](../xumi_tools/project/manifest.py) `91c4fac9` 把依赖递归移到模块级，每次仍新建字典、按后序访问、按名称去重。[原测量](stage-90d.md)中曾用服务进程内的替换函数验证原因。这次按[采集前登记](../experiments/stage90active/README.md) `4738aab4` 复测工作树里的实现，静态编译器继续用 [RC2 实包](stage-83.md) `d3f70c13`。开发版 `manifest.py` 摘要为 `52f6be23`，原版为 `00db7826`。
 
 ## 连续 4,040 轮
 

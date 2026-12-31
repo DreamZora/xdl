@@ -1,4 +1,4 @@
-"""Exact rational rounding and a bit-mask model, without decoding any XDL."""
+"""Exact rational rounding and a bit-mask model, without decoding any Xumi."""
 from fractions import Fraction
 
 from . import ports

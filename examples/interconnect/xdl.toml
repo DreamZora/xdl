@@ -1,7 +1,0 @@
-version = 1
-top = "Bank"
-source = "Bank.xdl"
-libs = ["../axi_lite/AxiDevice.xdl"]
-
-[tests]
-read_clear = "bank.jsonl"

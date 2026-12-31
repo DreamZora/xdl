@@ -2,16 +2,16 @@
 
 [验收约定](contract.md) · [测量结果与取舍](../../docs/stage-r6c.md) · [整机归档](results.json)
 
-## 生成可运行的 XDL 工程
+## 生成可运行的 Xumi 工程
 
 在仓库根运行。仅生成工程需要 Python 3.10+ 标准库。加 `--compiler` 会额外用给定的解释器运行固件，逐拍核对全部引脚。输出目录必须为空。
 
 ```sh
-cargo build --locked --release --bin xdl
-python3 -m experiments.r6c.system pipe race target/dma-demo --compiler target/release/xdl
+cargo build --locked --release --bin xumi
+python3 -m experiments.r6c.system pipe race target/dma-demo --compiler target/release/xumi
 ```
 
-运行打印的两行命令即可在新目录重放。保留第二行的库和镜像参数，将末尾的 `--sim vectors.jsonl --batch-size 64` 替换为 `--emit sv`、`--emit v`、`--emit rtlil` 或 `--emit gates` 可检查四种硬件输出。顶层 `DmaSoc.xdl` 连接 13 个子实例。`project.json` 包含窗口、配置和输入摘要，两块镜像各 256 个 32 位字。`--rebuild` 用 LLVM 21 重建并比对[已审阅的固件](firmware/README.md)。
+运行打印的两行命令即可在新目录重放。保留第二行的库和镜像参数，将末尾的 `--sim vectors.jsonl --batch-size 64` 替换为 `--emit sv`、`--emit v`、`--emit rtlil` 或 `--emit gates` 可检查四种硬件输出。顶层 `DmaSoc.xdl`（[归档工程](../example_history.py)保留原文件名） 连接 13 个子实例。`project.json` 包含窗口、配置和输入摘要，两块镜像各 256 个 32 位字。`--rebuild` 用 LLVM 21 重建并比对[已审阅的固件](firmware/README.md)。
 
 - `pipe` 选择两级核，`old` 选择多周期核。两者通过同一 AXI4-Lite 桥访问 ROM、控制寄存器和共享 RAM。DMA 数据侧走 AXI4 子集。`irq` 直接连接 MEIP。
 - `quiet` 在等待中断期间仅读控制状态。`race` 循环读改写共享 RAM 中独立的暂存字。`retry` 令首个写响应报错，保留已落地的四个字，固件确认中断后重启一次。
@@ -22,8 +22,8 @@ python3 -m experiments.r6c.system pipe race target/dma-demo --compiler target/re
 ```sh
 python3 -m unittest discover -s experiments/r6c -t .
 python3 -m experiments.r6c --quick
-cargo build --locked --release --bin xdl --features llvm-orc --target-dir target/8b-orc
-python3 -m experiments.r6c --orc target/8b-orc/release/xdl --json target/r6c.json
+cargo build --locked --release --bin xumi --features llvm-orc --target-dir target/8b-orc
+python3 -m experiments.r6c --orc target/8b-orc/release/xumi --json target/r6c.json
 diff -u experiments/r6c/results.json target/r6c.json
 ```
 

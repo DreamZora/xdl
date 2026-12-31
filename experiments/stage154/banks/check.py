@@ -43,7 +43,7 @@ def mapped(root):
     design = json.loads((root / 'mapped/mapped.json').read_bytes())
     module = design['modules']['correlator']
     data = json.loads((root / 'mapped/report.json').read_bytes())
-    for op, width, line, file in [('ram', 8, 12, 'bank.xdl'), ('product', 12, 9, 'mac.xdl')]:
+    for op, width, line, file in [('ram', 8, 12, 'bank.xum'), ('product', 12, 9, 'mac.xum')]:
         rows = data['operations'][op]
         require(len(rows) == 2 and len(data['matches'][op]) == 2, op)
         for item in rows:

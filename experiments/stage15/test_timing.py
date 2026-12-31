@@ -12,18 +12,18 @@ from experiments.constraints.modes import FAST, HERE as MODES, SLOW, TYP
 from experiments.constraints.modes.analysis import load
 from experiments.constraints.modes.measure import fs
 from experiments.stage10 import PROJECT
-from xdl_tools.timing import mapping, opensta, settings
-from xdl_tools.timing.constraints import lower
-from xdl_tools.project import resolve
+from xumi_tools.timing import mapping, opensta, settings
+from xumi_tools.timing.constraints import lower
+from xumi_tools.project import resolve
 
 HERE = Path(__file__).resolve().parent
 ADD = PROJECT.parent
-XDL = Path(os.getenv("XDL_COMPILER", "target/release/xdl")).resolve()
-LIBERTY = os.getenv("XDL_LIBERTY")
+XUMI = Path(os.getenv("XUMI_COMPILER", "target/release/xumi")).resolve()
+LIBERTY = os.getenv("XUMI_LIBERTY")
 
 
-def source(clock="p10.xdlt", ports=ADD/"ports.xdlt"):
-    return [ADD/"PipeAdd.xdl", "--target", PROJECT, "--timing", ADD/clock, "--timing", ports]
+def source(clock="p10.xumt", ports=ADD/"ports.xumt"):
+    return [ADD/"PipeAdd.xum", "--target", PROJECT, "--timing", ADD/clock, "--timing", ports]
 
 
 def logical(report, name):
@@ -70,7 +70,7 @@ class _Cli:
         self.work = Path(self.tmp.name)
 
     def invoke(self, *args, result=0, diagnostic=None):
-        proc = subprocess.run([sys.executable, "-m", "xdl_tools.timing", *args, "--compiler", XDL],
+        proc = subprocess.run([sys.executable, "-m", "xumi_tools.timing", *args, "--compiler", XUMI],
                               text=True, capture_output=True, timeout=120)
         self.assertEqual(proc.returncode, result, proc.stderr or proc.stdout)
         row = json.loads(proc.stderr if result == 2 else proc.stdout)
@@ -95,19 +95,19 @@ class Integration(_Cli, unittest.TestCase):
 
     def test_uncovered_inputs(self):
         error = ["--export-only", "--out", self.work/"error"]
-        self.invoke(ADD/"PipeAdd.xdl", "--target", PROJECT, *error, result=2, diagnostic="E_CLOCK")
+        self.invoke(ADD/"PipeAdd.xum", "--target", PROJECT, *error, result=2, diagnostic="E_CLOCK")
         self.invoke(*source()[:-2], *error, result=2, diagnostic="E_BUDGET")
-        wrong = self.work/"ports.xdlt"
-        wrong.write_text((ADD/"ports.xdlt").read_text().replace("rising", "falling"))
+        wrong = self.work/"ports.xumt"
+        wrong.write_text((ADD/"ports.xumt").read_text().replace("rising", "falling"))
         self.invoke(*source(ports=wrong), *error, result=2, diagnostic="E_BUDGET")
-        clock = self.work/"clock.xdlt"
+        clock = self.work/"clock.xumt"
         clock.write_text("timing for Counter { clock clk = 10ns }\n")
-        self.invoke(ADD.parent/"counter/next.xdl", "--target", PROJECT, "--timing", clock,
+        self.invoke(ADD.parent/"counter/next.xum", "--target", PROJECT, "--timing", clock,
                     *error, result=2, diagnostic="E_UNSUPPORTED")
         self.assertFalse((self.work/"error").exists())
 
 
-@unittest.skipUnless(LIBERTY, "set XDL_LIBERTY for Yosys, OpenSTA and mapped simulation")
+@unittest.skipUnless(LIBERTY, "set XUMI_LIBERTY for Yosys, OpenSTA and mapped simulation")
 class Hardware(_Cli, unittest.TestCase):
     def build(self, name, *args, result=0):
         dest = self.work/name
@@ -120,8 +120,8 @@ class Hardware(_Cli, unittest.TestCase):
     def test_three_scenarios(self):
         expected = load(MODES/"evidence/rtlil")
         actual = {}
-        for mode, args in (("control", [PROJECT]), ("speed", source("p1.xdlt")),
-                           ("peripheral", source(ports=MODES/"peripheral.xdlt"))):
+        for mode, args in (("control", [PROJECT]), ("speed", source("p1.xumt")),
+                           ("peripheral", source(ports=MODES/"peripheral.xumt"))):
             report = self.build(mode, *args, result=int(mode != "control"))
             for corner, view in report["views"].items():
                 self.assertEqual((view["expected"], view["observed"]), (82, 82))
@@ -133,7 +133,7 @@ class Hardware(_Cli, unittest.TestCase):
         self.assertEqual(actual, expected)
 
     def test_ram(self):
-        report = self.build("ram", HERE/"xdl.toml")
+        report = self.build("ram", HERE/"xumi.toml")
         self.assertEqual(report["resources"]["registers"], 6)
         memory = report["resources"]["memories"]["Ram.cells"]
         self.assertEqual([memory[k] for k in ("read", "latency", "masked", "read_ports", "write_ports",
@@ -143,7 +143,7 @@ class Hardware(_Cli, unittest.TestCase):
             actual = {(logical(report, r["start"]), logical(report, r["end"]), r["mode"])
                       for r in view["checks"]}
             self.assertEqual(actual, {(a, b, m) for a, b in ram_pairs() for m in ("min", "max")})
-        trace = subprocess.check_output([XDL, HERE/"Ram.xdl", "-P", "D=2", "-P", "W=2",
+        trace = subprocess.check_output([XUMI, HERE/"Ram.xum", "-P", "D=2", "-P", "W=2",
                                          "--events", HERE/"events.jsonl"], text=True)
         self.assertEqual(json.loads(trace.splitlines()[-1])["checked"], 12)
         directory = self.work/"ram"
@@ -157,8 +157,8 @@ class Hardware(_Cli, unittest.TestCase):
         self.assertIn("checked six reads", output)
 
     def test_hierarchy_and_reselection(self):
-        command = [HERE/"User.xdl", "--target", PROJECT, "--timing", HERE/"user.xdlt",
-                   "--lib", ADD/"PipeAdd.xdl", "--corner"]
+        command = [HERE/"User.xum", "--target", PROJECT, "--timing", HERE/"user.xumt",
+                   "--lib", ADD/"PipeAdd.xum", "--corner"]
         fast = self.build("fast", *command, FAST)
         slow = self.build("slow", *command, SLOW)
         self.assertEqual(fast["clock"], "root")
@@ -171,7 +171,7 @@ class Hardware(_Cli, unittest.TestCase):
         self.assertTrue(self.invoke(*command, FAST, *old)["verified"])
 
     def test_nondefault_waveform(self):
-        clock = self.work/"wave.xdlt"
+        clock = self.work/"wave.xumt"
         clock.write_text("timing for PipeAdd { clock clk = period(10.125ns, rise = 0.025ns, fall = 5.125ns) }\n")
         report = self.build("wave", *source(clock), "--corner", TYP)
         self.assertEqual(report["waveform_ns"], ["10.125", "0.025", "5.125"])
@@ -188,7 +188,7 @@ class Hardware(_Cli, unittest.TestCase):
         self.build("base", *source(), "--corner", TYP)
         path = self.work/"base/report.json"
         old = ["--corner", TYP, "--liberty", LIBERTY, "--verify-report", path]
-        self.invoke(*source("p1.xdlt"), *old, result=2, diagnostic="E_STALE_REPORT")
+        self.invoke(*source("p1.xumt"), *old, result=2, diagnostic="E_STALE_REPORT")
         self.assertTrue(self.invoke(*source(), *old)["verified"])
         log = path.with_name(TYP+".log")
         log.write_text(log.read_text()[:-80])
@@ -202,7 +202,7 @@ class Hardware(_Cli, unittest.TestCase):
         report = self.build("cut", PROJECT, "--corner", TYP)
         folder = self.work/"cut"
         meta = json.loads((folder/"design.netmap").read_bytes())
-        graph = json.loads(subprocess.check_output([XDL, ADD/"PipeAdd.xdl", "--emit", "ir"]))
+        graph = json.loads(subprocess.check_output([XUMI, ADD/"PipeAdd.xum", "--emit", "ir"]))
         constraints = lower(meta, graph, settings(report["target"]))
         view = report["views"][TYP]
         pairs = [(r["start"], r["end"]) for r in view["checks"] if r["mode"] == "min"]

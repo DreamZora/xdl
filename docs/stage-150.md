@@ -7,17 +7,17 @@
 从仓库根运行。配置给出两端的名称、时钟和宽度，以及共同高有效复位。无须为编译器或仿真器另装脚本。
 
 ```sh
-x=target/debug/xdl
+x=target/debug/xumi
 d=experiments/stage150
 out=$(mktemp -d)
 "$x" wiring plan "$d/local.json" --library-root stdlib
-"$x" wiring emit "$d/local.json" pipeline --library-root stdlib >"$out/pipeline.xdl"
-"$x" wiring check "$d/local.json" "$out/pipeline.xdl" --library-root stdlib
-"$x" wiring emit "$d/cross.json" crossing --library-root stdlib >"$out/crossing.xdl"
+"$x" wiring emit "$d/local.json" pipeline --library-root stdlib >"$out/pipeline.xum"
+"$x" wiring check "$d/local.json" "$out/pipeline.xum" --library-root stdlib
+"$x" wiring emit "$d/cross.json" crossing --library-root stdlib >"$out/crossing.xum"
 ```
 
 - `plan` 在内存生成候选，按显式传入的源码根编译，实际探测通过才列入 `candidates`。不改工程。缺库、时钟配置不合、时延或容量不符的方案列入 `rejected`。无解时指出两端并以 `E_WIRING` 退出 1。
-- `emit` 只对指定的 `choice` 重新编译并核对，成功后向标准输出写普通 XDL，失败不输出模块。用新文件接收；shell 会在命令执行前清空重定向目标。已有时钟、额外缓冲和适配不会被工具自动接入工程。
+- `emit` 只对指定的 `choice` 重新编译并核对，成功后向标准输出写普通 Xumi，失败不输出模块。用新文件接收；shell 会在命令执行前清空重定向目标。已有时钟、额外缓冲和适配不会被工具自动接入工程。
 - `check` 可以直接检查手写模块。给现有的[来源合同](stage-126-wiring.md)增加一个 `stream`，同一编译快照核对正向、反向来源及实际行为。仅写 `stream` 不要求内部使用某种实现，不自动限制内部路径名。要约束这些路径应同时写 `links`、`instances` 或 `checks`，见[双路示例](../experiments/stage150/pair.json)。规划文件只需 `top` 和 `stream`，不含特定实现的路径规则。
 
 ## 一条合同约束哪些行为
@@ -53,7 +53,7 @@ out=$(mktemp -d)
 | 同钟整倍宽，`async_sync` | `gather`、`scatter` | 整组收发，出口打包或入口解包 |
 | 双钟整倍宽，`async_sync` | `gather_crossing`、`crossing_scatter` | 先变宽再跨域，或先跨域再变窄；跨域传完整一组 |
 
-生成器针对无符号位串使用[公开源码组件](../stdlib/README.md)，不向硬件 IR 注入特殊节点。跨域候选的 FIFO 深度按输入容量换算为完整组，再向上取二次幂，至少为 2；两端转换器还会保留分组状态。没有定义非整倍宽、尾包填充和任意复位转换策略，需由工程明确处理。已有手写方案可以单独用 `check`。成本 `estimate` 取自同一次展开的[资源清单](stage-129.md)，含同步链、复位释放和存储位，是整个被查模块的声明量，不是综合单元数。对比两个选择时以 `xdl diff` 分开看逐拍、事务和实际综合成本。
+生成器针对无符号位串使用[公开源码组件](../stdlib/README.md)，不向硬件 IR 注入特殊节点。跨域候选的 FIFO 深度按输入容量换算为完整组，再向上取二次幂，至少为 2；两端转换器还会保留分组状态。没有定义非整倍宽、尾包填充和任意复位转换策略，需由工程明确处理。已有手写方案可以单独用 `check`。成本 `estimate` 取自同一次展开的[资源清单](stage-129.md)，含同步链、复位释放和存储位，是整个被查模块的声明量，不是综合单元数。对比两个选择时以 `xumi diff` 分开看逐拍、事务和实际综合成本。
 
 ## 复现旧问题与修复
 

@@ -248,7 +248,7 @@ pub(super) fn migrate(mut args: impl Iterator<Item = String>) -> Result<Value> {
         return Err(incompatible("identical project inputs; no migration"));
     }
     let receipt = Receipt {
-        format: "xdl-migration-v1".into(),
+        format: "xumi-migration-v1".into(),
         manifest,
         events,
         previous_inputs,
@@ -274,8 +274,8 @@ pub(super) fn rollback(out: &Path) -> Result<Value> {
     let file = fs::File::open(record).map_err(input)?;
     file.try_lock().map_err(output)?;
     let receipt: Receipt = serde_json::from_reader(&file).map_err(input)?;
-    if receipt.format != "xdl-migration-v1" {
-        return Err(incompatible("expected xdl-migration-v1"));
+    if receipt.format != "xumi-migration-v1" {
+        return Err(incompatible("expected xumi-migration-v1"));
     }
     entry(&receipt.manifest)?;
     let active = directory(&out.join("active"))?;

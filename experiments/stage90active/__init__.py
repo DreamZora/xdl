@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require, unique
+from xumi_tools.coverage import require, unique
 from ..stage90memory import HERE as MEMORY
 from ..stage90memory.review import check
 from ..stage90resident import fingerprint

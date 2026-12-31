@@ -1,17 +1,17 @@
 # 掩码写入后的旧值、新值与未知位
 
-从仓库根使用支持 LLVM ORC 的 `xdl`。下面两例直接运行，不需要 Python。把 `--engine orc` 换成 `--engine interpreter` 即可改用解释器。
+从仓库根使用支持 LLVM ORC 的 `xumi`。下面两例直接运行，不需要 Python。把 `--engine orc` 换成 `--engine interpreter` 即可改用解释器。
 
 ```sh
 d=experiments/stage141ram
-x=target/release/xdl
-"$x" "$d/palette.xdl" --image "COLORS=$d/colors.hex" --image "LEVELS=$d/levels.hex" \
+x=target/release/xumi
+"$x" "$d/palette.xum" --image "COLORS=$d/colors.hex" --image "LEVELS=$d/levels.hex" \
   --engine orc --sim "$d/short.jsonl"
-"$x" "$d/capture.xdl" --engine orc --sim "$d/samples.jsonl"
+"$x" "$d/capture.xum" --engine orc --sim "$d/samples.jsonl"
 ```
 
-- [调色表](palette.xdl)：两个 13 字 RAM 接收相同的逐位写入，一个读旧值，一个读新值。另有同步和组合 ROM。第二拍对第 0 项写低两位，沿后 `prior=1`、`preview=2`、`intensity=9`、`delayed=5`。
-- [分段采样](capture.xdl)：7 字无镜像 RAM，下降沿独立更新两个 6 位半字。第三拍写高半字前，低半字已知，读回 35。改用 [trouble.jsonl](trouble.jsonl) 在该沿前读整字，必须在返回两拍后报 `E_UNINITIALIZED`。第五拍复位禁止新写入，不清空存储。
+- [调色表](palette.xum)：两个 13 字 RAM 接收相同的逐位写入，一个读旧值，一个读新值。另有同步和组合 ROM。第二拍对第 0 项写低两位，沿后 `prior=1`、`preview=2`、`intensity=9`、`delayed=5`。
+- [分段采样](capture.xum)：7 字无镜像 RAM，下降沿独立更新两个 6 位半字。第三拍写高半字前，低半字已知，读回 35。改用 [trouble.jsonl](trouble.jsonl) 在该沿前读整字，必须在返回两拍后报 `E_UNINITIALIZED`。第五拍复位禁止新写入，不清空存储。
 
 ## 复测
 

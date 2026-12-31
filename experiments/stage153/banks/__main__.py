@@ -13,7 +13,7 @@ from experiments.stage143memory.hardware import hardware
 from .oracle import CASES, output, rows, trace
 
 HERE = Path(__file__).resolve().parent
-FILES = ("correlator.xdl", "bank.xdl", "mac.xdl")
+FILES = ("correlator.xum", "bank.xum", "mac.xum")
 
 
 def compile_args(compiler, n, d, span):

@@ -1,14 +1,14 @@
 # 定种子激励与独立计分
 
-在仓库根执行。只需当前 `xdl`、设计源码和试验表；计分使用内置解释器。
+在仓库根执行。只需当前 `xumi`、设计源码和试验表；计分使用内置解释器。
 
 ```sh
-xdl=target/debug/xdl
+xumi=target/debug/xumi
 dir=experiments/stage134equiv/trials
-"$xdl" verify stimulus examples/adder/next.xdl --seed 2501 --count 5
-"$xdl" verify score examples/adder/next.xdl --trials "$dir/adder.json"
-"$xdl" verify score examples/elastic/next.xdl --trials "$dir/elastic.json"
-"$xdl" verify score examples/imports/AlarmPanel.xdl --library-root examples/imports --trials "$dir/alarmpanel.json"
+"$xumi" verify stimulus examples/adder/next.xum --seed 2501 --count 5
+"$xumi" verify score examples/adder/next.xum --trials "$dir/adder.json"
+"$xumi" verify score examples/elastic/next.xum --trials "$dir/elastic.json"
+"$xumi" verify score examples/imports/AlarmPanel.xum --library-root examples/imports --trials "$dir/alarmpanel.json"
 ```
 
 [加法器](adder.json)从同一种子重建这五组输入。输入进位在第 2、5 组触发监测，
@@ -51,7 +51,7 @@ dir=experiments/stage134equiv/trials
 
 ```sh
 cargo test --locked --test verify_trials
-python3 -m experiments.stage134equiv.trials.compare target/debug/xdl
+python3 -m experiments.stage134equiv.trials.compare target/debug/xumi
 ```
 
 第二条仅在开发机用 Python 3.10+ 对照历史序列和独立模型。种子 2501、2502、2503

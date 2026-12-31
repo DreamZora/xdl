@@ -38,11 +38,11 @@ def history():
 
 def vectors(name):
     if name == "history":
-        files = {f: (HERE / f).read_text() for f in ("history.xdl", "hold_bit.xdl")}
+        files = {f: (HERE / f).read_text() for f in ("history.xum", "hold_bit.xum")}
         return files, {}, list(history()), ["hold_bit", "history"]
     if name in orc.CASES:
         stem, params = orc.design(name)
-        src = orc.HERE / f"{stem}.xdl"
+        src = orc.HERE / f"{stem}.xum"
         return {src.name: src.read_text()}, params, [r for r, _ in orc.stream(name)], ["Trial"]
     _, files, block, *_, top, params, _ = orc.memory() if name == "ram" else orc.cdc()
     rows = []
@@ -98,9 +98,9 @@ class Workload:
         self.event = dict(kind="event" if events else "sample", inputs=row["inputs"], index=1025,
                           signal=pin, phase="after" if events else "before", expected=value ^ 1, actual=value)
         self.origin = {
-            "mac1": ("mac.xdl", 22, 22), "fifo2": ("fifo.xdl", 31, 28),
-            "ram": ("fifo.xdl", 26, 22), "cdc": ("cdc.xdl", 14, 25),
-            "history": ("history.xdl", 17, 25),
+            "mac1": ("mac.xum", 22, 22), "fifo2": ("fifo.xum", 31, 28),
+            "ram": ("fifo.xum", 26, 22), "cdc": ("cdc.xum", 14, 25),
+            "history": ("history.xum", 17, 25),
         }[name]
 
     def verify_fault(self, response):

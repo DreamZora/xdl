@@ -22,7 +22,7 @@ def testbench(case):
     decl = [f"reg [{width - 1}:0] {p};" for p, width in ports.items()]
     for p, q in zip(outputs, case.events[0][1].split(), strict=True):
         decl.append(f"wire [{len(q) - 1}:0] {p};")
-    module = re.search(r"module (\w+)", case.xdl)[1]
+    module = re.search(r"module (\w+)", case.xumi)[1]
     pins = ", ".join(f".{name}({name})" for name in [*ports, *outputs])
     lines = ["module tb;", *decl, f"{module} dut({pins});", "initial begin"]
     if case.name == "phases":

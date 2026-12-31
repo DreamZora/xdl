@@ -22,7 +22,7 @@ def sweep(work, exe, width):
     (work / "rows.txt").write_text("".join("".join(pins) + "\n" for pins, _ in rows))
     reports = {}
     for fmt, read in FORMATS.items():
-        cmd = [exe, HERE / "Unit.xdl", "--library-root", STDLIB, "-P", f"W={width}", "--emit", fmt]
+        cmd = [exe, HERE / "Unit.xum", "--library-root", STDLIB, "-P", f"W={width}", "--emit", fmt]
         result = subprocess.run(cmd, cwd=work, capture_output=True, text=True, check=True, timeout=120)
         notices = result.stderr.splitlines()
         require(len(notices) == int(width not in (8, 32)) and all(
@@ -49,7 +49,7 @@ def sweep(work, exe, width):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
     exe = args.compiler.resolve(strict=True)

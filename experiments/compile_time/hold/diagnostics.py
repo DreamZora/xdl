@@ -14,14 +14,14 @@ from .timing import HERE, packets
 
 
 def variants():
-    source = (HERE/"plot"/"new.xdl").read_text()
+    source = (HERE/"plot"/"new.xum").read_text()
     inline = source.replace("if multiple(Y_LAST)", "if Y_LAST > 0")
     for axis in ("X", "Y"):
         inline = inline.replace(f"last_index({axis} - 1, PITCH, with_end(MODE))",
                                 f"$floor_div({axis} - 1 + (MODE - 1) * (PITCH - 1), PITCH)")
     layout = inline[:inline.index("    const fn")] + inline[inline.index("    struct Point"):]
     width = layout.replace("$packed_width(Point)", "2 + YW + XW")
-    return dict(old=(HERE/"plot"/"old.xdl").read_text(), derived=width, layout=layout,
+    return dict(old=(HERE/"plot"/"old.xum").read_text(), derived=width, layout=layout,
                 unused=inline, called=source)
 
 
@@ -39,7 +39,7 @@ def main(compiler):
         for key, source in sources.items():
             folder = Path(tmp)/key
             folder.mkdir()
-            (folder/"plot.xdl").write_text(source)
+            (folder/"plot.xum").write_text(source)
             proc = stack.enter_context(session(compiler, folder, "error"))
             processes[key] = proc
             for phase in ("open", "change"):

@@ -89,7 +89,7 @@ class Replay(unittest.TestCase):
         self.assertEqual(proof["dsp"]["direct"]["isolated"], proof["dsp"]["explicit"]["isolated"])
 
     def test_unequal_alias_is_an_error(self):
-        name = "xdl$repeat$9"
+        name = "xumi$repeat$9"
         wire = dict(source={"line": 5}, msb=1, lsb=0)
         sig = dict(wire, gates={"line": 50}, rtlil={"line": 40})
         nets = {fmt: {"wires": {name: dict(wire, line=sig[fmt]["line"])}} for fmt in DIRECT}

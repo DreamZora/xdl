@@ -4,7 +4,7 @@
 
 ## 第三轮：零标签不能当作空项
 
-[保留题](../experiments/stage148flowhold/plan.md)在 `63e394e0` 登记。先完成[手写版](../experiments/stage148flowhold/plain/carton.xdl)和逐项判据，打开 `a39c9e68` 的试用库后，在 `a25596fc` 接入[真实实例](../experiments/stage148flowhold/typed/carton.xdl)。标记来源的最高位来自上游，不在转换处重做仲裁。输入每拍按低位在先交付 I 个字节，包尾可少于 I 项；输出每箱 O 项。末箱保留 `present` 与 `end_box`，不能跨包补足。未选中的输入以 0xaf 填充，不能泄漏到输出。
+[保留题](../experiments/stage148flowhold/plan.md)在 `63e394e0` 登记。先完成[手写版](../experiments/stage148flowhold/plain/carton.xum)和逐项判据，打开 `a39c9e68` 的试用库后，在 `a25596fc` 接入[真实实例](../experiments/stage148flowhold/typed/carton.xum)。标记来源的最高位来自上游，不在转换处重做仲裁。输入每拍按低位在先交付 I 个字节，包尾可少于 I 项；输出每箱 O 项。末箱保留 `present` 与 `end_box`，不能跨包补足。未选中的输入以 0xaf 填充，不能泄漏到输出。
 
 [独立模型](../experiments/stage148flowhold/oracle.py)将实际接受的每个字节和包尾分别入队，按 `vo & ro` 出队。逐拍核对每条引脚与接收、交付、取消、积压的守恒关系。每档传完 57 包，其中有 210 个真实的零标签。第三轮原始设计每次传完一包才更新 `amount`，中间停顿不变。
 

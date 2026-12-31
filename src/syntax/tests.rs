@@ -8,7 +8,7 @@ mod verified;
 
 #[test]
 fn stage5_examples_keep_locations_and_domains() {
-    let adder = parse(include_str!("../../examples/adder/next.xdl")).unwrap();
+    let adder = parse(include_str!("../../examples/adder/next.xum")).unwrap();
     assert!(!adder.named && adder.domains.is_empty());
     assert_eq!(
         adder.params[0].0.at,
@@ -31,21 +31,21 @@ fn stage5_examples_keep_locations_and_domains() {
         }
     );
 
-    let blink = parse(include_str!("../../examples/blink/next.xdl")).unwrap();
+    let blink = parse(include_str!("../../examples/blink/next.xum")).unwrap();
     assert!(matches!(&blink.params[0].1.kind, ExprKind::Number(n) if n == "50000000"));
     assert_eq!(blink.domains[0].name.text, "default");
     assert_eq!(blink.blocks[0].domain.as_ref().unwrap().text, "default");
     assert_eq!(blink.blocks[0].end.line, 14);
     assert_eq!(blink.end.line, 15);
 
-    let fifo = parse(include_str!("../../examples/fifo2/next.xdl")).unwrap();
+    let fifo = parse(include_str!("../../examples/fifo2/next.xum")).unwrap();
     let block = &fifo.blocks[0];
     assert_eq!(
         (block.regs.len(), block.next.len(), block.drives.len()),
         (4, 4, 3)
     );
 
-    let bridge = parse(include_str!("../../examples/clocks/level.xdl")).unwrap();
+    let bridge = parse(include_str!("../../examples/clocks/level.xum")).unwrap();
     assert!(bridge.named);
     let dst = &bridge.domains[1];
     assert_eq!(dst.edge.text, "falling");
@@ -292,7 +292,7 @@ fn project_index_reads_only_the_declaration_name() {
 
 #[test]
 fn pair_and_lane_keep_calls_and_constraints() {
-    let pair = parse(include_str!("../../examples/hierarchy/Pair.xdl")).unwrap();
+    let pair = parse(include_str!("../../examples/hierarchy/Pair.xum")).unwrap();
     let [Binding::Instance(narrow), Binding::Instance(wide)] = &pair.blocks[0].bindings[..] else {
         panic!("missing Pair instances");
     };
@@ -302,7 +302,7 @@ fn pair_and_lane_keep_calls_and_constraints() {
     assert!(matches!(&wide.params[0].1.kind, ExprKind::Binary(op, ..) if op == "*"));
     let pins: Vec<_> = wide.inputs.iter().map(|(n, _)| n.text.as_str()).collect();
     assert_eq!(pins, ["run", "rst", "clk"]);
-    let lane = parse(include_str!("../../examples/hierarchy/Lane.xdl")).unwrap();
+    let lane = parse(include_str!("../../examples/hierarchy/Lane.xum")).unwrap();
     assert_eq!(lane.constraints.len(), 1);
     assert_eq!(
         (lane.constraints[0].at.line, lane.constraints[0].at.column),
@@ -539,7 +539,7 @@ fn parse_memory_ports_in_binding_order() {
 
 #[test]
 fn channel_order_and_endpoint_spans() {
-    let fifo = include_str!("../../examples/storage/async_fifo.xdl");
+    let fifo = include_str!("../../examples/storage/async_fifo.xum");
     let m = parse(fifo).unwrap();
     let ch = &m.channels[0];
     assert!(matches!(ch.protocol, Protocol::AsyncFifo { .. }));

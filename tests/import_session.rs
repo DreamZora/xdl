@@ -6,14 +6,14 @@ use std::io::Write;
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
 
-const TOP: &str = r#"import Blocks from "lib/blocks.xdl"
+const TOP: &str = r#"import Blocks from "lib/blocks.xum"
 module Top(in d: bit, out y: bit) {
     inst x = Blocks.Buffer(d = d)
     drive y = x.y
 }"#;
 const LIB: &str = r#"library Blocks {
-    export Buffer from "Buffer.xdl"
-    private Leaf from "Leaf.xdl"
+    export Buffer from "Buffer.xum"
+    private Leaf from "Leaf.xum"
 }"#;
 const BUFFER: &str = "module Buffer(in d: bit, out y: bit) {
     inst leaf = Leaf(d = d)
@@ -26,14 +26,14 @@ struct Fixture(PathBuf);
 
 impl Fixture {
     fn new(name: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!("xdl-imports-{}-{name}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("xumi-imports-{}-{name}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         fs::create_dir(dir.join("lib")).unwrap();
         for (file, text) in [
-            ("Top.xdl", TOP),
-            ("lib/blocks.xdl", LIB),
-            ("lib/Buffer.xdl", BUFFER),
-            ("lib/Leaf.xdl", LEAF),
+            ("Top.xum", TOP),
+            ("lib/blocks.xum", LIB),
+            ("lib/Buffer.xum", BUFFER),
+            ("lib/Leaf.xum", LEAF),
             ("run.jsonl", RUN),
         ] {
             fs::write(dir.join(file), text).unwrap();
@@ -46,7 +46,7 @@ impl Fixture {
     }
 
     fn command(&self) -> Command {
-        let mut command = Command::new(env!("CARGO_BIN_EXE_xdl"));
+        let mut command = Command::new(env!("CARGO_BIN_EXE_xumi"));
         command.env_clear().current_dir(&self.0);
         command
     }
@@ -103,11 +103,11 @@ impl Drop for Fixture {
 #[test]
 fn imports_and_editor_inputs_are_request_local_and_restore_the_original_design() {
     let p = Fixture::new("overlay");
-    let request = json!({"version":1,"top":"Top.xdl","emit":["ir"],"sim":"run.jsonl"});
+    let request = json!({"version":1,"top":"Top.xum","emit":["ir"],"sim":"run.jsonl"});
     let mut edit = request.clone();
     edit["overlays"] = json!({
-        (p.path("lib/Leaf.xdl")): LEAF.replace("= d", "= !d"),
-        (p.path("unrelated.xdl")): "invalid",
+        (p.path("lib/Leaf.xum")): LEAF.replace("= d", "= !d"),
+        (p.path("unrelated.xum")): "invalid",
         (p.path("run.jsonl")): "not a simulation vector"
     });
     let replies = p.send(&[request.clone(), edit.clone(), edit, request]);
@@ -127,21 +127,21 @@ fn imports_and_editor_inputs_are_request_local_and_restore_the_original_design()
     }
     assert_eq!(replies[0]["artifacts"], replies[3]["artifacts"]);
     assert_eq!(replies[2]["rebuilt"], json!([]));
-    assert_eq!(fs::read_to_string(p.path("lib/Leaf.xdl")).unwrap(), LEAF);
+    assert_eq!(fs::read_to_string(p.path("lib/Leaf.xum")).unwrap(), LEAF);
 }
 
 #[test]
 fn missing_sources_can_live_in_editor_memory_but_not_in_a_capture() {
     let p = Fixture::new("missing");
-    for name in ["Top.xdl", "lib/blocks.xdl", "lib/Leaf.xdl"] {
+    for name in ["Top.xum", "lib/blocks.xum", "lib/Leaf.xum"] {
         fs::remove_file(p.path(name)).unwrap();
     }
-    let request = json!({"version":1,"top":"Top.xdl","sim":"run.jsonl","overlays":{
-        (p.path("Top.xdl")):TOP, (p.path("lib/blocks.xdl")):LIB, (p.path("lib/Leaf.xdl")):LEAF
+    let request = json!({"version":1,"top":"Top.xum","sim":"run.jsonl","overlays":{
+        (p.path("Top.xum")):TOP, (p.path("lib/blocks.xum")):LIB, (p.path("lib/Leaf.xum")):LEAF
     }});
     let mut capture = request.clone();
     capture["capture"] = json!(true);
-    let results = p.send(&[request, capture, json!({"version":1,"top":"Top.xdl"})]);
+    let results = p.send(&[request, capture, json!({"version":1,"top":"Top.xum"})]);
     assert_eq!(results[0]["trace"][0]["after"]["y"], 1, "{results:?}");
     assert_eq!(results[1]["diagnostic"]["code"], "E_REQUEST");
     assert!(results[1].get("bundle").is_none());
@@ -172,20 +172,20 @@ fn replay_requires_exactly_the_transitive_inputs_and_verifies_live_files_only_on
     )
     .unwrap();
     let request =
-        json!({"version":1,"top":"Top.xdl","sim":"run.jsonl","stream_trace":true,"capture":true});
+        json!({"version":1,"top":"Top.xum","sim":"run.jsonl","stream_trace":true,"capture":true});
     let reply = p.send(&[request]).pop().unwrap();
     assert_eq!(reply["diagnostic"]["code"], "E_MISMATCH", "{reply}");
     let bundle = &reply["bundle"];
     assert_eq!(bundle["files"].as_array().unwrap().len(), 5);
     assert_eq!(p.replay(bundle, true)["reproduced"], true);
-    for path in ["lib/Leaf.xdl", "lib/blocks.xdl"] {
+    for path in ["lib/Leaf.xum", "lib/blocks.xum"] {
         let text = fs::read(p.path(path)).unwrap();
         fs::write(p.path(path), "changed").unwrap();
         assert_eq!(p.replay(bundle, true)["diagnostic"]["code"], "E_STALE");
         fs::write(p.path(path), text).unwrap();
     }
     fs::remove_dir_all(p.path("lib")).unwrap();
-    fs::remove_file(p.path("Top.xdl")).unwrap();
+    fs::remove_file(p.path("Top.xum")).unwrap();
     fs::remove_file(p.path("run.jsonl")).unwrap();
     assert_eq!(p.replay(bundle, false)["reproduced"], true);
     assert_eq!(p.replay(bundle, true)["diagnostic"]["code"], "E_STALE");
@@ -194,10 +194,10 @@ fn replay_requires_exactly_the_transitive_inputs_and_verifies_live_files_only_on
         let files = modified["files"].as_array_mut().unwrap();
         if extra {
             let mut unrelated = files[0].clone();
-            unrelated["path"] = json!("unused.xdl");
+            unrelated["path"] = json!("unused.xum");
             files.push(unrelated);
         } else {
-            files.retain(|f| f["path"] != "lib/Leaf.xdl");
+            files.retain(|f| f["path"] != "lib/Leaf.xum");
         }
         update_manifest_digest(&mut modified);
         assert_eq!(p.replay(&modified, false)["diagnostic"]["code"], "E_BUNDLE");
@@ -210,13 +210,13 @@ fn invalid_editor_buffers_are_rejected_and_never_become_data_files() {
     let buffers = [
         Value::Null,
         json!([]),
-        json!({"Top.xdl":TOP}),
+        json!({"Top.xum":TOP}),
         json!({"":TOP}),
-        json!({(p.path("Top.xdl")):true}),
-        json!({(p.path("lib/Leaf.xdl")): LEAF, (p.path("lib/./Leaf.xdl")): LEAF}),
+        json!({(p.path("Top.xum")):true}),
+        json!({(p.path("lib/Leaf.xum")): LEAF, (p.path("lib/./Leaf.xum")): LEAF}),
     ];
     for input in buffers {
-        let request = json!({"version":1,"top":"Top.xdl","overlays":input});
+        let request = json!({"version":1,"top":"Top.xum","overlays":input});
         let reply = p.send(&[request]).pop().unwrap();
         assert_eq!(reply["diagnostic"]["code"], "E_REQUEST", "{reply}");
     }
@@ -227,7 +227,7 @@ fn invalid_editor_buffers_are_rejected_and_never_become_data_files() {
         ("events", json!("file")),
     ] {
         requests.push(
-            json!({"version":1, "top":"Top.xdl", key:value, "overlays":{(p.path("file")):"draft"}}),
+            json!({"version":1, "top":"Top.xum", key:value, "overlays":{(p.path("file")):"draft"}}),
         );
     }
     for (reply, code) in p
@@ -243,32 +243,32 @@ fn invalid_editor_buffers_are_rejected_and_never_become_data_files() {
 #[test]
 fn replayable_header_errors_and_missing_imports_are_distinct() {
     let p = Fixture::new("header");
-    let request = json!({"version":1,"top":"Top.xdl","capture":true});
-    fs::remove_file(p.path("lib/Leaf.xdl")).unwrap();
+    let request = json!({"version":1,"top":"Top.xum","capture":true});
+    fs::remove_file(p.path("lib/Leaf.xum")).unwrap();
     let missing = p.send(std::slice::from_ref(&request)).pop().unwrap();
     assert_eq!(missing["diagnostic"]["code"], "E_IO", "{missing}");
-    assert_eq!(missing["diagnostic"]["primary"]["file"], "lib/Leaf.xdl");
+    assert_eq!(missing["diagnostic"]["primary"]["file"], "lib/Leaf.xum");
     assert_eq!(
         missing["diagnostic"]["secondary"],
         json!({
-            "file": "lib/blocks.xdl", "line": 3, "column": 23, "end_column": 33
+            "file": "lib/blocks.xum", "line": 3, "column": 23, "end_column": 33
         })
     );
     assert!(missing.get("bundle").is_none());
-    fs::remove_file(p.path("lib/blocks.xdl")).unwrap();
+    fs::remove_file(p.path("lib/blocks.xum")).unwrap();
     let missing = p.send(std::slice::from_ref(&request)).pop().unwrap();
     assert_eq!(missing["diagnostic"]["code"], "E_IO");
-    assert_eq!(missing["diagnostic"]["primary"]["file"], "lib/blocks.xdl");
+    assert_eq!(missing["diagnostic"]["primary"]["file"], "lib/blocks.xum");
     assert_eq!(
         missing["diagnostic"]["secondary"],
         json!({
-            "file": "Top.xdl", "line": 1, "column": 20, "end_column": 36
+            "file": "Top.xum", "line": 1, "column": 20, "end_column": 36
         })
     );
-    fs::write(p.path("lib/blocks.xdl"), "library Blocks {}").unwrap();
+    fs::write(p.path("lib/blocks.xum"), "library Blocks {}").unwrap();
     let bad = p.send(&[request]).pop().unwrap();
     assert_eq!(bad["diagnostic"]["code"], "E_LIBRARY", "{bad}");
-    assert_eq!(bad["diagnostic"]["primary"]["file"], "lib/blocks.xdl");
+    assert_eq!(bad["diagnostic"]["primary"]["file"], "lib/blocks.xum");
     fs::remove_dir_all(p.path("lib")).unwrap();
     assert_eq!(p.replay(&bad["bundle"], false)["reproduced"], true);
 }
@@ -276,12 +276,12 @@ fn replayable_header_errors_and_missing_imports_are_distinct() {
 #[test]
 fn source_paths_cannot_double_as_timing_images_or_stimuli() {
     let p = Fixture::new("collision");
-    for path in ["lib/blocks.xdl", "./lib/Buffer.xdl", "lib/Leaf.xdl"] {
+    for path in ["lib/blocks.xum", "./lib/Buffer.xum", "lib/Leaf.xum"] {
         let requests = [
-            json!({"version":1,"top":"Top.xdl","timing":[path]}),
-            json!({"version":1,"top":"Top.xdl","images":{"ROM":path}}),
-            json!({"version":1,"top":"Top.xdl","sim":path}),
-            json!({"version":1,"top":"Top.xdl","events":path}),
+            json!({"version":1,"top":"Top.xum","timing":[path]}),
+            json!({"version":1,"top":"Top.xum","images":{"ROM":path}}),
+            json!({"version":1,"top":"Top.xum","sim":path}),
+            json!({"version":1,"top":"Top.xum","events":path}),
         ];
         for reply in p.send(&requests) {
             assert_eq!(reply["diagnostic"]["code"], "E_REQUEST", "{reply}");
@@ -294,12 +294,12 @@ fn source_paths_cannot_double_as_timing_images_or_stimuli() {
 fn verify_rechecks_hard_links_for_imported_sources() {
     let p = Fixture::new("alias");
     fs::write(p.path("run.jsonl"), LEAF).unwrap();
-    let request = json!({"version":1,"top":"Top.xdl","capture":true,"sim":"run.jsonl"});
+    let request = json!({"version":1,"top":"Top.xum","capture":true,"sim":"run.jsonl"});
     let reply = p.send(std::slice::from_ref(&request)).pop().unwrap();
     let bundle = &reply["bundle"];
     assert_eq!(p.replay(bundle, true)["reproduced"], true, "{reply}");
     fs::remove_file(p.path("run.jsonl")).unwrap();
-    fs::hard_link(p.path("lib/Leaf.xdl"), p.path("run.jsonl")).unwrap();
+    fs::hard_link(p.path("lib/Leaf.xum"), p.path("run.jsonl")).unwrap();
     assert_eq!(p.replay(bundle, true)["diagnostic"]["code"], "E_STALE");
     assert_eq!(p.replay(bundle, false)["reproduced"], true);
     assert_eq!(p.send(&[request])[0]["diagnostic"]["code"], "E_REQUEST");
@@ -308,9 +308,9 @@ fn verify_rechecks_hard_links_for_imported_sources() {
 #[test]
 fn relative_inputs_above_the_working_directory_still_find_absolute_overlays() {
     let p = Fixture::new("parent");
-    let top = format!("../{}/Top.xdl", p.0.file_name().unwrap().to_str().unwrap());
+    let top = format!("../{}/Top.xum", p.0.file_name().unwrap().to_str().unwrap());
     let edit = json!({"version":1,"top":top,"sim":"run.jsonl","overlays":{
-        (p.path("lib/Leaf.xdl")):LEAF.replace("= d", "= !d")
+        (p.path("lib/Leaf.xum")):LEAF.replace("= d", "= !d")
     }});
     let reply = p.send(&[edit]).pop().unwrap();
     assert_eq!(reply["trace"][0]["after"]["y"], 0, "{reply}");
@@ -321,7 +321,7 @@ fn verification_applies_the_same_path_checks_as_capture_to_a_legacy_request() {
     // Legacy V1 does not stat explicit source and simulation paths against
     // each other. A malformed vector must reproduce with unchanged files.
     let p = Fixture::new("legacy");
-    let request = json!({"version":1,"top":"lib/Leaf.xdl","sim":"./lib/Leaf.xdl","capture":true});
+    let request = json!({"version":1,"top":"lib/Leaf.xum","sim":"./lib/Leaf.xum","capture":true});
     let reply = p.send(&[request]).pop().unwrap();
     assert_eq!(reply["diagnostic"]["code"], "E_VECTOR", "{reply}");
     assert_eq!(p.replay(&reply["bundle"], true)["reproduced"], true);
@@ -330,19 +330,19 @@ fn verification_applies_the_same_path_checks_as_capture_to_a_legacy_request() {
 #[test]
 fn unused_import_still_needs_a_graph_and_has_one_ir_shape() {
     let p = Fixture::new("unused");
-    let text = "// module documentation\nimport Blocks from \"lib/blocks.xdl\"\nmodule Top(in d:bit, out y:bit) { drive y=d }";
-    fs::write(p.0.join("Top.xdl"), text).unwrap();
+    let text = "// module documentation\nimport Blocks from \"lib/blocks.xum\"\nmodule Top(in d:bit, out y:bit) { drive y=d }";
+    fs::write(p.0.join("Top.xum"), text).unwrap();
     let cli = p
         .command()
-        .args(["Top.xdl", "--emit", "ir"])
+        .args(["Top.xum", "--emit", "ir"])
         .output()
         .unwrap();
     assert!(cli.status.success());
-    let replies = p.send(&[json!({"version":1,"top":"Top.xdl","emit":["ir"]})]);
+    let replies = p.send(&[json!({"version":1,"top":"Top.xum","emit":["ir"]})]);
     let ir: Value = serde_json::from_slice(&cli.stdout).unwrap();
     assert_eq!(ir, replies[0]["artifacts"]["ir"]);
     assert_eq!(ir["definitions"].as_object().unwrap().len(), 1);
-    let err = xdl::compile("Top.xdl", text, &Default::default()).unwrap_err();
+    let err = xumi::compile("Top.xum", text, &Default::default()).unwrap_err();
     assert_eq!((err.code, err.at.line), ("E_IMPORT", 2));
 }
 
@@ -350,47 +350,47 @@ fn unused_import_still_needs_a_graph_and_has_one_ir_shape() {
 #[test]
 fn a_private_member_cannot_be_loaded_as_a_global_through_a_hard_link() {
     let p = Fixture::new("private-alias");
-    fs::write(p.path("Top.xdl"), TOP.replace("Blocks.Buffer", "Leaf")).unwrap();
-    fs::write(p.path("Public.xdl"), LEAF).unwrap();
+    fs::write(p.path("Top.xum"), TOP.replace("Blocks.Buffer", "Leaf")).unwrap();
+    fs::write(p.path("Public.xum"), LEAF).unwrap();
     fs::write(
         p.path("run.jsonl"),
         r#"{"inputs":{"d":1},"expect":{"y":0}}"#,
     )
     .unwrap();
     // An independent global copy with the same name and bytes is legal.
-    let request = json!({"version":1,"top":"Top.xdl","libs":["Public.xdl"],
+    let request = json!({"version":1,"top":"Top.xum","libs":["Public.xum"],
                          "capture":true,"sim":"run.jsonl"});
     let original = p.send(std::slice::from_ref(&request)).pop().unwrap();
     assert_eq!(original["diagnostic"]["code"], "E_MISMATCH", "{original}");
     let bundle = &original["bundle"];
     assert_eq!(p.replay(bundle, true)["reproduced"], true);
 
-    fs::remove_file(p.path("Public.xdl")).unwrap();
-    fs::hard_link(p.path("lib/Leaf.xdl"), p.path("Public.xdl")).unwrap();
+    fs::remove_file(p.path("Public.xum")).unwrap();
+    fs::hard_link(p.path("lib/Leaf.xum"), p.path("Public.xum")).unwrap();
     assert_eq!(p.replay(bundle, false)["reproduced"], true);
     assert_eq!(p.replay(bundle, true)["diagnostic"]["code"], "E_STALE");
     let mut explicit = request.clone();
     explicit["libs"] = json!([
-        "Public.xdl",
-        "lib/blocks.xdl",
-        "lib/Buffer.xdl",
-        "lib/Leaf.xdl"
+        "Public.xum",
+        "lib/blocks.xum",
+        "lib/Buffer.xum",
+        "lib/Leaf.xum"
     ]);
     for reply in p.send(&[request, explicit]) {
         assert_eq!(reply["diagnostic"]["code"], "E_REQUEST", "{reply}");
         assert!(reply.get("bundle").is_none());
         let message = reply["diagnostic"]["message"].as_str().unwrap();
-        assert!(message.contains("lib/Leaf.xdl") && message.contains("Public.xdl"));
+        assert!(message.contains("lib/Leaf.xum") && message.contains("Public.xum"));
     }
     for target in ["ir", "sources"] {
         let result = p
             .command()
-            .args(["Top.xdl", "--lib", "Public.xdl", "--emit", target])
+            .args(["Top.xum", "--lib", "Public.xum", "--emit", target])
             .output()
             .unwrap();
         assert!(!result.status.success() && result.stdout.is_empty());
         let message = String::from_utf8(result.stderr).unwrap();
-        for required in ["E_LIBRARY", "Public.xdl", "lib/Leaf.xdl"] {
+        for required in ["E_LIBRARY", "Public.xum", "lib/Leaf.xum"] {
             assert!(message.contains(required), "{message}");
         }
     }
@@ -398,7 +398,7 @@ fn a_private_member_cannot_be_loaded_as_a_global_through_a_hard_link() {
     // The legacy no-import path still reports a duplicate global module.
     let duplicate = p
         .command()
-        .args(["lib/Leaf.xdl", "--lib", "Public.xdl"])
+        .args(["lib/Leaf.xum", "--lib", "Public.xum"])
         .output()
         .unwrap();
     assert!(String::from_utf8(duplicate.stderr)
@@ -411,27 +411,27 @@ fn a_private_member_cannot_be_loaded_as_a_global_through_a_hard_link() {
 fn a_second_library_cannot_reexport_a_private_member_via_symlink() {
     let p = Fixture::new("library-alias");
     fs::write(
-        p.path("Top.xdl"),
+        p.path("Top.xum"),
         format!(
-            "import More from \"More.xdl\"\n{}",
+            "import More from \"More.xum\"\n{}",
             TOP.replace("Blocks.Buffer", "More.Leaf")
         ),
     )
     .unwrap();
     fs::write(
-        p.path("More.xdl"),
-        r#"library More { export Leaf from "Other.xdl" }"#,
+        p.path("More.xum"),
+        r#"library More { export Leaf from "Other.xum" }"#,
     )
     .unwrap();
-    std::os::unix::fs::symlink("lib/Leaf.xdl", p.path("Other.xdl")).unwrap();
+    std::os::unix::fs::symlink("lib/Leaf.xum", p.path("Other.xum")).unwrap();
     let reply = p
-        .send(&[json!({"version":1,"top":"Top.xdl"})])
+        .send(&[json!({"version":1,"top":"Top.xum"})])
         .pop()
         .unwrap();
     assert_eq!(reply["diagnostic"]["code"], "E_REQUEST", "{reply}");
     let out = p
         .command()
-        .args(["Top.xdl", "--emit", "sources"])
+        .args(["Top.xum", "--emit", "sources"])
         .output()
         .unwrap();
     assert!(!out.status.success() && out.stdout.is_empty());

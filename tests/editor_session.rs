@@ -35,7 +35,7 @@ fn replace(c: &mut Client, uri: &str, version: i64, text: &str) -> Value {
 }
 
 fn baseline(c: &mut Client, uri: &str, version: i64) -> Value {
-    let response = c.request("xdl/hardwareBaseline", document(uri, version));
+    let response = c.request("xumi/hardwareBaseline", document(uri, version));
     let token = &response["result"]["baseline"];
     assert!(token.is_string(), "{response}");
     token.clone()
@@ -44,13 +44,13 @@ fn baseline(c: &mut Client, uri: &str, version: i64) -> Value {
 fn diff(c: &mut Client, uri: &str, version: i64, token: &Value) -> Value {
     let mut params = document(uri, version);
     params["baseline"] = token.clone();
-    c.request("xdl/hardwareDiff", params)
+    c.request("xumi/hardwareDiff", params)
 }
 
 struct Temp(PathBuf);
 impl Temp {
     fn new(name: &str) -> Self {
-        let path = std::env::temp_dir().join(format!("xdl-session-{name}-{}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("xumi-session-{name}-{}", std::process::id()));
         fs::create_dir(&path).unwrap();
         Self(path)
     }
@@ -61,7 +61,7 @@ impl Temp {
         format!("file://{}", self.0.join(name).display())
     }
     fn server(&self) -> Client {
-        Client::start(&["--project", self.0.join("xdl.toml").to_str().unwrap()])
+        Client::start(&["--project", self.0.join("xumi.toml").to_str().unwrap()])
     }
 }
 impl Drop for Temp {
@@ -73,9 +73,9 @@ impl Drop for Temp {
 #[test]
 fn unsaved_leaf_cost_stale_edits_failure_recovery_and_undo() {
     let files = Temp::new("leaf");
-    let leaf = "sample_stage.xdl";
+    let leaf = "sample_stage.xum";
     let dir = PathBuf::from("experiments/stage124/ports");
-    for name in [leaf, "readout.xdl", "activity.xdl", "xdl.toml"] {
+    for name in [leaf, "readout.xum", "activity.xum", "xumi.toml"] {
         fs::copy(dir.join(name), files.0.join(name)).unwrap();
     }
     let original = fs::read_to_string(files.0.join(leaf)).unwrap();
@@ -127,7 +127,7 @@ fn unsaved_leaf_cost_stale_edits_failure_recovery_and_undo() {
     );
     assert_eq!(
         invalid[0]["relatedInformation"][0]["location"]["uri"],
-        files.uri("readout.xdl")
+        files.uri("readout.xum")
     );
     let bad = diff(&mut c, &uri, 3, &token);
     assert_eq!(bad["result"]["status"], "invalid");
@@ -142,7 +142,7 @@ fn unsaved_leaf_cost_stale_edits_failure_recovery_and_undo() {
     );
     let second = baseline(&mut c, &uri, 5);
     assert_eq!(diff(&mut c, &uri, 5, &token)["error"]["code"], -32801);
-    for path in [leaf, "activity.xdl", "xdl.toml", "xdl.lock"] {
+    for path in [leaf, "activity.xum", "xumi.toml", "xumi.lock"] {
         let p = files.0.join(path);
         let bytes = fs::read(&p).ok();
         files.put(path, "\n");
@@ -175,16 +175,16 @@ fn utf16_partial_changes_range_format_and_frame_recovery() {
     assert_eq!(c.receive()["error"]["code"], -32600);
     assert_eq!(c.request("unknown", Value::Null)["error"]["code"], -32601);
     for bad in [
-        "file:///tmp/%ff.xdl",
-        "file://remote/reject.xdl",
-        "file:///tmp/%00.xdl",
-        "https://a.xdl",
+        "file:///tmp/%ff.xum",
+        "file://remote/reject.xum",
+        "file:///tmp/%00.xum",
+        "https://a.xum",
     ] {
         c.open(bad, "");
         assert_eq!(c.receive()["method"], "window/logMessage");
     }
     let dir = Temp::new("utf16");
-    let uri = &dir.uri("%E8%AF%BB%20%23%25.xdl");
+    let uri = &dir.uri("%E8%AF%BB%20%23%25.xum");
     c.open(
         uri,
         "module M(in x:bit,out y:bit){\r\n// 😀abc\r\ndrive y=😀\r\n}",
@@ -256,7 +256,7 @@ fn invalid_frame_boundary_is_fatal() {
         "Content-Length: 20000000",
         "Content-Length: 2",
     ] {
-        let mut child = Command::new(env!("CARGO_BIN_EXE_xdl"))
+        let mut child = Command::new(env!("CARGO_BIN_EXE_xumi"))
             .args(["editor", "lsp"])
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -273,10 +273,10 @@ fn invalid_frame_boundary_is_fatal() {
 #[test]
 fn project_keeps_imports_and_timing_in_their_original_files() {
     let root = fs::canonicalize("experiments/logical_project/workspace").unwrap();
-    let mut c = Client::start(&["--project", root.join("xdl.toml").to_str().unwrap()]);
+    let mut c = Client::start(&["--project", root.join("xumi.toml").to_str().unwrap()]);
     for (file, old, new, kind, paths) in [
         (
-            "normal/Add.xdl",
+            "normal/Add.xum",
             "a +& b",
             "a +& a",
             "driver",
@@ -286,7 +286,7 @@ fn project_keeps_imports_and_timing_in_their_original_files() {
             ],
         ),
         (
-            "io.xdlt",
+            "io.xumt",
             "10ns",
             "8ns",
             "clock_constraint",
@@ -318,17 +318,17 @@ fn project_keeps_imports_and_timing_in_their_original_files() {
 fn scoped_library_roots_and_live_memory_images() {
     let files = Temp::new("rom");
     files.put(
-        "xdl.toml",
+        "xumi.toml",
         r#"version=1
 top="play"
-source="play.xdl"
+source="play.xum"
 library_roots=["lib","extras"]
 [images]
 CODE="body.hex"
 "#,
     );
     files.put(
-        "play.xdl",
+        "play.xum",
         "import util.bits as B
 module play(in clk: clock, in rst: bit, in addr: uint[2], out q: bit) {
     sync rising(clk) reset high(rst) {
@@ -343,9 +343,9 @@ module play(in clk: clock, in rst: bit, in addr: uint[2], out q: bit) {
     for base in ["lib/util", "extras/util"] {
         fs::create_dir_all(files.0.join(base)).unwrap()
     }
-    let library = "library bits { export pick from \"pick.xdl\" }";
-    files.put("lib/util/bits.xdl", library);
-    let leaf = "lib/util/pick.xdl";
+    let library = "library bits { export pick from \"pick.xum\" }";
+    files.put("lib/util/bits.xum", library);
+    let leaf = "lib/util/pick.xum";
     let code = "module pick(in word:uint[8],out q:bit){drive q=bit_at(word,0)}";
     files.put(leaf, code);
     let words = "00\n01\n02\n";
@@ -368,9 +368,9 @@ module play(in clk: clock, in rst: bit, in addr: uint[2], out q: bit) {
         .unwrap()
         .iter()
         .any(|change| change["path"] == "play.reader.q"));
-    files.put("extras/util/bits.xdl", library);
+    files.put("extras/util/bits.xum", library);
     assert_eq!(diff(&mut c, uri, 2, &token)["error"]["code"], -32801);
-    fs::remove_file(files.0.join("extras/util/bits.xdl")).unwrap();
+    fs::remove_file(files.0.join("extras/util/bits.xum")).unwrap();
     c.open(image, "00\nZZ\n02\n");
     let issues = diagnostics(&mut c, image, Some(1));
     assert_eq!(issues[0]["code"], "E_IMAGE");
@@ -398,13 +398,13 @@ fn stale_rename_preparations_and_repaired_closed_dependencies() {
     let top = "module top(out q:uint[4]) { const N=3 inst u=child(d=N) drive q=u.q }";
     let leaf = "module child(in d:uint[4],out q:uint[4]) { drive q=d }";
     files.put(
-        "xdl.toml",
-        "version=1\ntop=\"top\"\nsource=\"top.xdl\"\nlibs=[\"child.xdl\"]\n",
+        "xumi.toml",
+        "version=1\ntop=\"top\"\nsource=\"top.xum\"\nlibs=[\"child.xum\"]\n",
     );
-    files.put("top.xdl", top);
-    files.put("child.xdl", leaf);
+    files.put("top.xum", top);
+    files.put("child.xum", leaf);
     let mut c = files.server();
-    let uri = &files.uri("top.xdl");
+    let uri = &files.uri("top.xum");
     c.open(uri, top);
     assert_eq!(diagnostics(&mut c, uri, Some(1)), json!([]));
     let site = json!({"textDocument":{"uri":uri},"position":{"line":0,"character":top.find("N=").unwrap()}});
@@ -418,7 +418,7 @@ fn stale_rename_preparations_and_repaired_closed_dependencies() {
         if test == 0 {
             assert_eq!(replace(&mut c, uri, 2, top), json!([]))
         } else {
-            files.put("child.xdl", &leaf.replace("q=d", "q=missing"));
+            files.put("child.xum", &leaf.replace("q=d", "q=missing"));
         }
         assert_eq!(
             c.request("textDocument/rename", rename.clone())["error"]["code"],
@@ -427,11 +427,11 @@ fn stale_rename_preparations_and_repaired_closed_dependencies() {
     }
     edit(&mut c, uri, 3, json!([{"text":top}]));
     assert_eq!(
-        diagnostics(&mut c, &files.uri("child.xdl"), None)[0]["code"],
+        diagnostics(&mut c, &files.uri("child.xum"), None)[0]["code"],
         "E_NAME"
     );
     assert_eq!(diagnostics(&mut c, uri, Some(3)), json!([]));
-    files.put("child.xdl", leaf);
+    files.put("child.xum", leaf);
     let pin = baseline(&mut c, uri, 3);
     let answer = diff(&mut c, uri, 3, &pin);
     assert_eq!(answer["result"]["diagnostics"], json!([]));

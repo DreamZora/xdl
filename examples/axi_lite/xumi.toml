@@ -1,0 +1,7 @@
+version = 1
+top = "AxiLoop"
+source = "AxiLoop.xum"
+libs = ["AxiBridge.xum", "AxiDevice.xum"]
+
+[tests]
+transactions = "short.jsonl"

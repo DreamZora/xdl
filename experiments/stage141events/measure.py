@@ -17,7 +17,7 @@ ROUNDS = 12
 
 def fixtures(name, rows, libs):
     jobs = {}
-    top = name + ".xdl"
+    top = name + ".xum"
     units = [Path(lib).stem for lib in libs] + [name]
     for engine in ENGINES:
         req = dict(version=1, top=top, libs=libs, events=name, engine=engine)
@@ -44,7 +44,7 @@ def collect(root, exe, probe, cpu):
                 _, libs = cases[name]
                 for engine in (ENGINES if (i + window) % 2 == 0 else reversed(ENGINES)):
                     times = sample(root, exe, engine, jobs[name])
-                    run = subprocess.run([probe, engine, name, name + ".xdl", *libs], cwd=root,
+                    run = subprocess.run([probe, engine, name, name + ".xum", *libs], cwd=root,
                                          check=True, stdout=subprocess.PIPE, timeout=60)
                     raw = json.loads(run.stdout)
                     require(raw["engine"] == engine and raw["events"] == COUNT, raw)

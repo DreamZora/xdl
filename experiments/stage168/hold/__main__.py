@@ -5,6 +5,7 @@ from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
 
+from experiments.holdout import submitted
 from experiments.iteration.standalone import RUNTIME, isolated_run
 from experiments.stage78lang.replay import require
 from experiments.stage107.__main__ import expected, write_rows
@@ -83,8 +84,8 @@ def replay(work, exe, req, rows, engine, faults):
 
 
 def check(work, exe, jit, arm, n, cancel):
-    base = HERE / arm / "scanner.xdl"
-    source = (HERE / "answers" / arm / "1" / "scanner.xdl" if cancel else base).read_text()
+    base = HERE / arm / "scanner.xum"
+    source = (submitted(HERE / "answers") / arm / "1" / "scanner.xum" if cancel else base).read_text()
     require(source.partition("{")[0] == base.read_text().partition("{")[0], "changed signature")
     (work / base.name).write_text(source)
     req = request(arm, n)
@@ -97,7 +98,7 @@ def check(work, exe, jit, arm, n, cancel):
     if arm == "library" and n == 3:
         for name, old, new, witness in MUTATIONS[cancel]:
             require(source.count(old) == 1, name)
-            change = dict(overlays={"/project/scanner.xdl": source.replace(old, new)})
+            change = dict(overlays={"/project/scanner.xum": source.replace(old, new)})
             faults.append((name, change, witness))
 
     good, *mutants = replay(work, exe, req, rows, "interpreter", faults)

@@ -133,7 +133,7 @@ endmodule
 
 
 def hardware(work, command, rows, target):
-    """Each target is first parsed alone. No synthesis is needed for XDL export."""
+    """Each target is first parsed alone. No synthesis is needed for Xumi export."""
     if target not in TARGETS:
         raise ValueError(target)
     prepare(work, rows)

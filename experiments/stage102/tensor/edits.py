@@ -50,9 +50,9 @@ def failures(work, args, job, case):
                 let a[r] = slice(values, r * 8 + 7, r * 8)
             }"""
     faults = [
-        ("swap_activations", "grid/tensor/column.xdl", original, swapped, "partial"),
-        ("skip_last", "engine.xdl", "put = take,", "put = take & !final_word,", "read_data"),
-        ("early_done", "engine.xdl", "(final_word & take)", "final_word", "finished"),
+        ("swap_activations", "grid/tensor/column.xum", original, swapped, "partial"),
+        ("skip_last", "engine.xum", "put = take,", "put = take & !final_word,", "read_data"),
+        ("early_done", "engine.xum", "(final_word & take)", "final_word", "finished"),
     ]
     records = {}
     for name, source, old, new, signal in faults:
@@ -87,20 +87,20 @@ def edits(work, args, job, case, paths):
     let left = bit_at(a, 7) ? b : zero
     let right = bit_at(b, 7) ? a : zero
     let pair = umul(a, b) -% cat(left +% right, zero)"""
-    with replace(work / "grid/tensor/product.xdl", "let pair = smul(a, b)", alternative):
+    with replace(work / "grid/tensor/product.xum", "let pair = smul(a, b)", alternative):
         stats["local_substitution"] = simulate(work, args, job, case)["samples"]
         if build(work, args, "--emit", "sv") == (work / paths["sv"]).read_text():
             raise ValueError("the edited product did not reach RTL")
-        stats["stale_leaf"] = rejected(work, args, "E_STALE_MAP", "product.xdl",
+        stats["stale_leaf"] = rejected(work, args, "E_STALE_MAP", "product.xum",
                                        "--verify-map", paths["netmap"])
 
-    with replace(work / "spill/tensor/image.xdl", "row_data", "stripe", count=2):
+    with replace(work / "spill/tensor/image.xum", "row_data", "stripe", count=2):
         stats["unmigrated_port"] = rejected(work, args, "E_PORT", "row_data", "--emit", "ir")
-        with replace(work / "engine.xdl", "row_data", "stripe"):
+        with replace(work / "engine.xum", "row_data", "stripe"):
             stats["renamed_port"] = simulate(work, args, job, case)["samples"]
             if ".stripe(" not in build(work, args, "--emit", "sv"):
                 raise ValueError("renamed port missing in RTL")
-            stats["stale_interface"] = rejected(work, args, "E_STALE_MAP", "engine.xdl",
+            stats["stale_interface"] = rejected(work, args, "E_STALE_MAP", "engine.xum",
                                                 "--verify-map", paths["netmap"])
     stats["faults"] = failures(work, args, job, case)
     for target, path in paths.items():

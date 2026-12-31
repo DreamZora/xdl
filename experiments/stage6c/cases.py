@@ -6,7 +6,7 @@ from ..example_history import ROOT
 EXAMPLES = ROOT / "examples"
 PLAIN = (EXAMPLES / "blink/next.xdl").read_text()
 MERGED = (EXAMPLES / "timing/Blink.xdl").read_text()
-BOARDS = {f"board{n}.xdlt": (EXAMPLES / f"timing/board{n}.xdlt").read_text() for n in (50, 100)}
+BOARDS = {f"board{n}.xumt": (EXAMPLES / f"timing/board{n}.xdlt").read_text() for n in (50, 100)}
 BOARD50, BOARD100 = BOARDS
 ATTR = MERGED.replace("    timing clock clk = hz(CLK_HZ)\n", "")
 MODULE = MERGED.replace(" @period(20ns)", "")
@@ -19,8 +19,8 @@ BRIDGE = BRIDGE.replace("in clk_src: clock, in clk_dst: clock,",
                         "in clk_src: clock @period(20ns), in clk_dst: clock @period(20ns),")
 # Three exact values in ns and one in Hz. Fractions are reduced.
 DEFAULT = ("20", "0", "10", "50000000")
-ATTRIBUTE = ("attribute", "input.xdl", 2, 19)
-INLINE = ("module", "input.xdl", 5, 12)
+ATTRIBUTE = ("attribute", "input.xum", 2, 19)
+INLINE = ("module", "input.xum", 5, 12)
 FILE50 = ("file", BOARD50, 2, 5)
 FILE100 = ("file", BOARD100, 2, 5)
 
@@ -59,18 +59,18 @@ CASES = (
          sources=(INLINE,)),
     Case("waveform", inline("period(10ns, rise = 0ns, fall = 4ns)").replace(
         "timing clock", "timing { clock").replace("4ns)", "4ns) }"),
-        waveform=("10", "0", "4", "100000000"), sources=(("module", "input.xdl", 5, 14),)),
-    Case("independent", BRIDGE, sources=(("attribute", "input.xdl", 2, 23),
-                                        ("attribute", "input.xdl", 2, 56))),
+        waveform=("10", "0", "4", "100000000"), sources=(("module", "input.xum", 5, 14),)),
+    Case("independent", BRIDGE, sources=(("attribute", "input.xum", 2, 23),
+                                        ("attribute", "input.xum", 2, 56))),
     Case("cdc", BRIDGE.replace("drive seen_out = sampled", "drive seen_out = held"),
          code="E_CDC", details=("period", "timing", "held")),
     Case("board_mismatch", PLAIN, (BOARD100,), code="E_TIMING_CONFLICT",
-         details=("Blink", "CLK_HZ", "50000000Hz", "100000000Hz", "board100.xdlt:3:5", "input.xdl:1:")),
+         details=("Blink", "CLK_HZ", "50000000Hz", "100000000Hz", "board100.xumt:3:5", "input.xum:1:")),
     Case("attribute_conflict", ATTR, (BOARD100,), code="E_TIMING_CONFLICT",
-         details=("Blink", "clk", "10ns", "20ns", "input.xdl:2:19", "board100.xdlt:2:5")),
+         details=("Blink", "clk", "10ns", "20ns", "input.xum:2:19", "board100.xumt:2:5")),
     Case("file_conflict", PLAIN, (BOARD50, BOARD100), code="E_TIMING_CONFLICT",
-         details=("Blink", "clk", "10ns", "20ns", "board50.xdlt:2:5", "board100.xdlt:2:5")),
-    Case("missing_file", PLAIN, ("missing.xdlt",), code="E_TIMING_FILE", details=("missing.xdlt",)),
+         details=("Blink", "clk", "10ns", "20ns", "board50.xumt:2:5", "board100.xumt:2:5")),
+    Case("missing_file", PLAIN, ("missing.xumt",), code="E_TIMING_FILE", details=("missing.xumt",)),
     Case("typo", ATTR.replace("@period", "@peroid"), code="E_TIMING_ATTRIBUTE"),
     Case("empty", attribute(""), code="E_TIMING_ATTRIBUTE"),
     Case("dimension", attribute("50MHz"), code="E_TIMING_UNIT"),

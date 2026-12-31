@@ -4,9 +4,9 @@
 
 | 输入与源位置 | 应检查的交付 |
 | --- | --- |
-| [TraceTop](../../examples/mapping/TraceTop.xdl#L7-L12) | `left` 和 `right` 共用 `TraceLane$STEP$1`，两条完整路径有各自的 `count[7:0]`。输入 `data_a/b` 对应左右 `data`。输出 `a/b` 分别由 `left.value/right.value` 驱动，对应父级 `left$value/right$value`。副本走 `twin` |
-| [TraceLane](../../examples/mapping/TraceLane.xdl#L6-L12) | 名为 `count` 的寄存器在复位后从 0 开始，每拍模 256 加 STEP。两个加法 `add_a`、`add_b` 各自连接到输出，同一实例内可合并，不得混用左右状态。`unused` 的异或无消费者，可删除。在两种原始 RTL 中三者均应存在 |
-| [顶层](../../examples/mapping/board.xdlt)与[右路](../../examples/mapping/right.xdlt) | 默认场景只有一个 10 ns 主钟。两路 `clk` 均接顶层，只有右路带外置子约束。只改 `data_a` 的最大输入预算要拒绝旧映射，RTL 和硬件保持不变 |
+| [TraceTop](../../examples/mapping/TraceTop.xum#L7-L12) | `left` 和 `right` 共用 `TraceLane$STEP$1`，两条完整路径有各自的 `count[7:0]`。输入 `data_a/b` 对应左右 `data`。输出 `a/b` 分别由 `left.value/right.value` 驱动，对应父级 `left$value/right$value`。副本走 `twin` |
+| [TraceLane](../../examples/mapping/TraceLane.xum#L6-L12) | 名为 `count` 的寄存器在复位后从 0 开始，每拍模 256 加 STEP。两个加法 `add_a`、`add_b` 各自连接到输出，同一实例内可合并，不得混用左右状态。`unused` 的异或无消费者，可删除。在两种原始 RTL 中三者均应存在 |
+| [顶层](../../examples/mapping/board.xumt)与[右路](../../examples/mapping/right.xumt) | 默认场景只有一个 10 ns 主钟。两路 `clk` 均接顶层，只有右路带外置子约束。只改 `data_a` 的最大输入预算要拒绝旧映射，RTL 和硬件保持不变 |
 | [Core32](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/rv32/Core32.xdl#L2-L29) | 核实 `clk`、`req_valid`、`addr[31:0]`、`pc[31:0]`、`phase[2:0]`、`ip[31:0]`、`instruction[31:0]` 的声明、位与角色。`dec.insn` 和 `imm.insn` 均读 `instruction`，`regs` 接同一根时钟 |
 
 ## 基线复测
@@ -15,12 +15,12 @@
 
 ```sh
 cargo build --release --locked
-set -- examples/mapping/TraceTop.xdl --lib examples/mapping/TraceLane.xdl \
-    --timing examples/mapping/board.xdlt --timing examples/mapping/right.xdlt
-target/release/xdl "$@" --emit timing
-target/release/xdl "$@" --emit sv
-target/release/xdl "$@" --emit v --no-source-comments
-target/release/xdl "$@" -P RIGHT_STEP=2 --emit ir
+set -- examples/mapping/TraceTop.xum --lib examples/mapping/TraceLane.xum \
+    --timing examples/mapping/board.xumt --timing examples/mapping/right.xumt
+target/release/xumi "$@" --emit timing
+target/release/xumi "$@" --emit sv
+target/release/xumi "$@" --emit v --no-source-comments
+target/release/xumi "$@" -P RIGHT_STEP=2 --emit ir
 ```
 
 ## 首错与恢复
@@ -37,7 +37,7 @@ target/release/xdl "$@" -P RIGHT_STEP=2 --emit ir
 cargo build --release --locked
 cargo test --locked --test rtl_map --test map_cli
 python3 -m unittest discover -s experiments/rtl_map -t .
-python3 -m experiments.rtl_map --compiler target/release/xdl --json target/rtl-map.json
+python3 -m experiments.rtl_map --compiler target/release/xumi --json target/rtl-map.json
 cmp docs/measurements/rtl-map.json target/rtl-map.json
 ```
 

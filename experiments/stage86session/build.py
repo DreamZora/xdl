@@ -4,8 +4,8 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest
+from xumi_tools.coverage import require
+from xumi_tools.project import digest
 from ..stage86joint import HERE as JOINT
 from ..stage86bounded import HERE as DEPENDENCIES
 from ..stage86reuse.build import build

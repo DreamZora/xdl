@@ -1,11 +1,21 @@
-"""Build the materials companion for the private Linux release."""
+"""Shared release manifest checks and the private 1.0.x materials inventory."""
 from pathlib import Path
 from urllib.request import urlopen
 
-from ..stage72 import digest, require
+from ..stage72 import digest, encode, require
 from ..stage84bom import output
 
+# The last XDL tree fixes both the historical package-name boundary and the
+# pre-rename build tools embedded in private 1.0.x materials.
+LAST_XDL = "7eaade1561958400400f575d9ec6ba538c078b1ab2cece05d7929679ddc88bf1"
+SUMMARY = "verification.json"
+INDEX = "SHA256SUMS"
 VERSIONS = ("1.0.0", "1.0.1")
+
+
+def sums(report):
+    items = {**report["archives"], SUMMARY: digest(encode(report))}
+    return "".join(f"{sha}  {name}\n" for name, sha in sorted(items.items())).encode()
 
 
 def package_name(version):

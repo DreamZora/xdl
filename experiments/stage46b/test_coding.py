@@ -83,7 +83,7 @@ class Coding(unittest.TestCase):
                 self.assertEqual(row["vectors"], self.rows[case.key+"/group"]["vectors"])
 
     def test_cost_in_isolation(self):
-        self.assertEqual(self.cost["reference"], digest(ROOT/HERE/"ref/XOneHotEncode.xdl"))
+        self.assertEqual(self.cost["reference"], digest(ROOT/HERE/"ref/XOneHotEncode.xum"))
         self.assertEqual(self.cost["compiler"], self.report["tools"]["compiler"])
         self.assertEqual(self.cost["yosys"], self.report["tools"]["yosys"])
         records = self.cost["results"]
@@ -104,8 +104,8 @@ class Coding(unittest.TestCase):
         self.assertEqual(old["tools"], self.report["tools"])
         for path, value in old["library"].items():
             current = self.report["files"][path]
-            self.assertEqual(current != value, path.endswith("/XOneHotEncode.xdl"))
-        self.assertEqual(self.cost["reference"], old["library"]["stdlib/std/XOneHotEncode.xdl"])
+            self.assertEqual(current != value, path.endswith("/XOneHotEncode.xum"))
+        self.assertEqual(self.cost["reference"], old["library"]["stdlib/std/XOneHotEncode.xum"])
         for key, before in old["cases"].items():
             after = self.rows[key]
             if key.startswith("Word"):

@@ -5,6 +5,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.holdout import submitted
 from experiments.stage78lang import require
 from experiments.stage96.runner import equal
 from experiments.stage107.__main__ import expected
@@ -28,20 +29,20 @@ def review(arm, draft):
 
 
 def check(args, arm, record, work):
-    folder = HERE / "answers" / arm
+    folder = submitted(HERE / "answers") / arm
     require(record["start"] < record["saved1"] < record["end1"] < record["start"] + 900_000_000_000,
             record)
     equal(record["exit1"], 0, arm)
     public = list(rows(*CONFIGS[0], True))[:7]
     equal([json.loads(r) for r in (folder / "out1").read_text().splitlines()], expected(public), arm)
-    draft = (folder / "draft1.xdl").read_text()
+    draft = (folder / "draft1.xum").read_text()
     delta = review(arm, draft)
     (work / LEAF).write_bytes((HERE / LEAF).read_bytes())
     run = isolated_run(args.compiler, work)
     results, req, cold = evaluate(work, run, args, draft, True, not args.simulation_only)
     # Load exactly the same answer without writing through to the starting source.
     (work / TOP).write_bytes((HERE / arm / TOP).read_bytes())
-    overlay = dict(req, overlays={"/case/sensor.xdl": draft})
+    overlay = dict(req, overlays={"/case/sensor.xum": draft})
     first, changed, undo = session(run, [req, overlay, req], 1)
     equal(first["diagnostic"], undo["diagnostic"], "rollback")
     equal(first["diagnostic"]["code"], "E_MISMATCH", arm)
@@ -57,7 +58,7 @@ if __name__ == "__main__":
     parser.add_argument("--simulation-only", action="store_true")
     args = parser.parse_args()
     args.compiler = args.compiler.resolve(strict=True)
-    answers = json.loads((HERE / "answers/attempts.json").read_text())
+    answers = json.loads((submitted(HERE / "answers") / "attempts.json").read_text())
     report = {}
     for arm in ("explicit", "interleaved"):
         with TemporaryDirectory() as tmp:

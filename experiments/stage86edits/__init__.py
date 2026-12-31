@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage74edits import FORMAL, sha, wire
 from ..stage74systems import _materialize, _project
 

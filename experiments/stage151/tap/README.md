@@ -1,13 +1,13 @@
 # 同一拍两笔读完成，怎样从一条链路取出
 
-两个源分别观察 [寄存器窗口](../fabric/README.md) 的成功读完成，按 `{绝对字节地址, 读数据}` 形成 64 位记录，地址在高位。两路各有一个 [`std.stream.slot`](../../../stdlib/std/stream/slot.xdl)，再用[第 148 阶段的仲裁器](../../stage148arb/README.md)轮选。使用冻结试用根 `33ec2e65`，不把它打进标准库。
+两个源分别观察 [寄存器窗口](../fabric/README.md) 的成功读完成，按 `{绝对字节地址, 读数据}` 形成 64 位记录，地址在高位。两路各有一个 [`std.stream.slot`](../../../stdlib/std/stream/slot.xum)，再用[第 148 阶段的仲裁器](../../stage148arb/README.md)轮选。使用冻结试用根 `33ec2e65`，不把它打进标准库。
 
 从仓库根运行。用 `wiring check` 指定物理上同一段电路的两个不同入口，各自检查无竞争时的时延、背压容量与正反接线。第三条命令示范两个窗口同时完成的路径。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage151/tap
-set -- "$d/audit.xdl" --library-root stdlib --library-root experiments/stage148arb/lib
+set -- "$d/audit.xum" --library-root stdlib --library-root experiments/stage148arb/lib
 "$x" wiring check "$d/left.json" "$@"
 "$x" wiring check "$d/right.json" "$@"
 "$x" "$@" --sim "$d/short.jsonl"

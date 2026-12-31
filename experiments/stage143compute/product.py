@@ -18,7 +18,7 @@ def cases():
 
 
 def direct_gates(source, inputs, outputs, rows):
-    """Read only the scalar, topologically ordered RTLIL emitted for product.xdl.
+    """Read only the scalar, topologically ordered RTLIL emitted for product.xum.
 
     As in stage50hw.wide, each wire packs all test cases. Here a cell is
     evaluated immediately to avoid materializing a second, million-cell graph.
@@ -39,7 +39,7 @@ def direct_gates(source, inputs, outputs, rows):
     widths = {}
 
     def wire(name):
-        require(name.startswith("$xdl$w") and name[6:].isdigit(), name)
+        require(name.startswith("$xumi$w") and name[6:].isdigit(), name)
         return gates[int(name[6:])]
 
     with source.open() as lines:
@@ -72,7 +72,7 @@ def direct_gates(source, inputs, outputs, rows):
                 require(target not in widths, target)
                 widths[target] = int(width)
                 continue
-            require(target == f"$xdl$w{len(gates)}", target)
+            require(target == f"$xumi$w{len(gates)}", target)
             kind, op, _ = next(lines).split()
             require(kind == "cell", kind)
             pins, evaluate = ops[op]
@@ -102,7 +102,7 @@ def direct_gates(source, inputs, outputs, rows):
 
 def hardware(work, compiler, inputs, outputs, rows):
     params = dict(A=inputs["a"], B=inputs["b"])
-    commands = [compiler, "product.xdl", "-P", f'A={params["A"]}', "-P", f'B={params["B"]}']
+    commands = [compiler, "product.xum", "-P", f'A={params["A"]}', "-P", f'B={params["B"]}']
     case = Case("product", params, inputs, outputs, [(r["inputs"], r["expect"]) for r in rows])
     (work / "bench.v").write_text(bench(inputs, outputs, "product", len(rows)))
     (work / "rows.txt").write_text("".join("".join(pack(r["inputs"], inputs)) + "\n" for r in rows))

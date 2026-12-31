@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 整字或掩码写，要求同址读新值 | [39a 的 16 组矩阵](stage-39a.md)中，256 × 16 位的两份字级输出都由 4,112 个触发器变成一块 RAM 加外围逻辑。另 14 份产物逐字节不变 | 先查目标综合结果。默认双 RTL 已能推断整字 RAM，带掩码时可另试双 RTL 开关。直接门级按定义展开 |
 | 关读、部分未知与初始化 | [四态](stage-39four.md)覆盖 931,242 拍。[两份解码位流](stage-39chip.md)各通过 10,899 个样本，单比特初值错误能被发现 | 保留完整选择表达式。用数字模型验证实际配置，未知控制另用四态测试台。见 [F31](language-feedback.md#f31-读使能未知时的综合差异) |
-| 小存储和跨块存储 | [HX1K](stage-39b.md) 深度 8 的字级转发从 460 LC 降为 224 LC，用掉一块 RAM，下游路径从 2.975 增至 6.065 ns。深度 256、512 的四组默认配置放不下，其他 11 组完成布线和位流回放 | 不能只按深度选择。要把现有 RAM 占用和下游寄存器纳入预算，另测普通 XDL 手写旁路 |
+| 小存储和跨块存储 | [HX1K](stage-39b.md) 深度 8 的字级转发从 460 LC 降为 224 LC，用掉一块 RAM，下游路径从 2.975 增至 6.065 ns。深度 256、512 的四组默认配置放不下，其他 11 组完成布线和位流回放 | 不能只按深度选择。要把现有 RAM 占用和下游寄存器纳入预算，另测普通 Xumi 手写旁路 |
 | 换器件 | [ECP5](stage-39ecp.md) 的 19 组原映射与 6 组禁用块 RAM 后的映射通过数字仿真。深度 512 时字级转发减少 178 个组合单元，增加 34 个触发器 | 另外 6 份原始块 RAM 映射中的 `DP16KD` 是黑盒，只有资源和路径数据。不能据替代映射宣称这 6 份功能已验证 |
 | 换调用者 | [采集查询和波表合成](stage-39c.md)共 4,368 拍，错读旧值分别在第 258 和 259 拍检出。[独立组包器](stage-39hold.md)在 4,735 拍中完成 1,122 项，六份解码位流通过 | 两个调用者只做映射。组包器实测少用 402～455 LC，CRC 数据路径慢 1.085～1.820 ns。保留显式选择，见 [F30](language-feedback.md#f30-同步读口的推断与硬件代价) |
 | 改善编辑反馈 | [本机 300 个样本及补测](stage-39cost.md)显示字级试验多输出 2,129 字节，首次导出配对差值中位数增加 12～16 µs。解释器计划不随输出器切换 | 仿真与后端独立决策。不可把两套二进制之间的时间波动归因于硬件模型变化 |
@@ -47,9 +47,9 @@ set -eu
 mkdir -p target
 d=$(mktemp -d target/merge40.XXXXXXXX)
 both=experimental-ram-forwarding,experimental-rtlil-forwarding,llvm-orc
-export XDL_STORAGE_MCU="$d/mcu.json" XDL_STORAGE_DIR="$d/inputs"
-python3 -m experiments.stage8b.mcu --export "$XDL_STORAGE_MCU"
-python3 -m experiments.stage8b.storage --export "$XDL_STORAGE_DIR"
+export XUMI_STORAGE_MCU="$d/mcu.json" XUMI_STORAGE_DIR="$d/inputs"
+python3 -m experiments.stage8b.mcu --export "$XUMI_STORAGE_MCU"
+python3 -m experiments.stage8b.storage --export "$XUMI_STORAGE_DIR"
 for name in default forward word combined
 do
   case "$name" in
@@ -60,7 +60,7 @@ do
   esac
   (
     export CARGO_TARGET_DIR="$PWD/$d/$name"
-    cargo build --locked --release --bin xdl --features "$features"
+    cargo build --locked --release --bin xumi --features "$features"
     cargo test --locked --all-targets --features "$features"
     cargo clippy --locked --all-targets --features "$features" -- -D warnings
     cargo test --locked --release --features "$features" --test hierarchy_perf --test expansion_limits \
@@ -69,22 +69,22 @@ do
   )
   extra=''
   case "$name" in word|combined) extra=--rtlil-forwarding ;; esac
-  python3 -m experiments.stage8b.hardware --compiler "$d/$name/release/xdl" --jobs 4 \
+  python3 -m experiments.stage8b.hardware --compiler "$d/$name/release/xumi" --jobs 4 \
     --json "$d/$name-storage.json" $extra
 done
-exe="$d/default/release/xdl"
-word="$d/word/release/xdl"
+exe="$d/default/release/xumi"
+word="$d/word/release/xumi"
 for name in default word
 do
-  python3 -m experiments.stage5 --compiler "$d/$name/release/xdl" --json "$d/$name-5.json"
-  python3 -m experiments.stage5.check_extra --compiler "$d/$name/release/xdl"
+  python3 -m experiments.stage5 --compiler "$d/$name/release/xumi" --json "$d/$name-5.json"
+  python3 -m experiments.stage5.check_extra --compiler "$d/$name/release/xumi"
 done
 python3 -m experiments.stage36c --compiler "$exe" --jobs 5 > "$d/36c.log"
 python3 -m experiments.stage39a --baseline "$exe" --candidate "$word" --jobs 5 \
   --reference "$(tail -1 "$d/36c.log")" > "$d/39a.log"
 python3 -m experiments.stage39c --compiler "$exe" --word "$word" --jobs 4 \
-  --rtl "$d/forward/release/xdl" > "$d/39c.log"
-python3 -m experiments.stage40a --compiler "$exe" --liberty "$XDL_LIBERTY" --jobs 3 > "$d/40a.log"
+  --rtl "$d/forward/release/xumi" > "$d/39c.log"
+python3 -m experiments.stage40a --compiler "$exe" --liberty "$XUMI_LIBERTY" --jobs 3 > "$d/40a.log"
 python3 -m experiments.stage40b --compiler "$exe" --jobs 4 --compare > "$d/40b.log"
 python3 -m experiments.stage40b.proof "$(head -1 "$d/40b.log")" --compare
 python3 -m experiments.stage40.verify "$d" --stage36c "$(head -1 "$d/36c.log")" \

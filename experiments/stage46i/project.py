@@ -13,7 +13,7 @@ from . import BIND, EXAMPLES, FILES, HERE, LIB, LINE
 
 
 def prepare(work, compiler, c, library):
-    top = c.name+".xdl"
+    top = c.name+".xum"
     source = EXAMPLES if library else HERE/"reference"
     (work/top).write_bytes((source/top).read_bytes())
     if library:
@@ -46,7 +46,7 @@ def export(work, cmd, c, library, fault=None):
     for site, name in expected[c.name].items():
         child = defs[name]
         member = name.split("$$")[1].split("$")[0]
-        require(child["source"] == str(LIB/(member+".xdl")), "wrong library member")
+        require(child["source"] == str(LIB/(member+".xum")), "wrong library member")
         call = defs[c.name]["instances"][site]
         require(token((work/cmd[1]).read_bytes().splitlines(), call["source"]).decode() == site,
                 "wrong call site")
@@ -80,7 +80,7 @@ def export(work, cmd, c, library, fault=None):
 
 
 def invalid(work, cmd, c):
-    member = work/LIB/(c.member+".xdl")
+    member = work/LIB/(c.member+".xum")
     write = "write cells(waddr, wdata, we, mask)"
     failures = {}
     for name, old, new, code in (

@@ -45,7 +45,7 @@ def build(work, depth, variant, compilers, base, model):
     compiler = compilers[variant if kind == "forward" else "default"]
     counts = prepare(work, depth, kind == "manual")
     pinout(work, depth)
-    cmd = [compiler, "Ram.xdl", "--image", "DATA=data.hex"]
+    cmd = [compiler, "Ram.xum", "--image", "DATA=data.hex"]
     log = run(work, *cmd, "--sim", "checks.jsonl")
     require(json.loads(log.splitlines()[-1]) == dict(status="ok", engine="interpreter",
             samples=counts["cycles"], checked=counts["cycles"]), "interpreter mismatch")
@@ -65,7 +65,7 @@ def build(work, depth, variant, compilers, base, model):
     mapped = dict(Counter(c["type"] for c in cells.values()))
     require(replay(work, "mapped", depth, model, mapped) == src, "mapped trace changed")
     result = dict(mapped=mapped, trace=src, sha256={f: digest(work/f) for f in (
-        "Ram.xdl", "data.hex", "pins.pcf", "bench.sv", "checks.jsonl", "stimulus.txt", design)})
+        "Ram.xum", "data.hex", "pins.pcf", "bench.sv", "checks.jsonl", "stimulus.txt", design)})
     require(counts["observations"] == src["observations"], "wrong sample count")
     over = sum(v for k,v in mapped.items() if k.startswith("SB_DFF")) > 1280
     run(work, *base, "--pcf", "pins.pcf", "--json", "mapped.json", "--seed", "41", "--placer", "heap",

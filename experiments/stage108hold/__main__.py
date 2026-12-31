@@ -1,5 +1,6 @@
 """Score the calibration holdout and both independent dispatch edits."""
 
+from experiments.holdout import submitted
 import argparse
 from difflib import SequenceMatcher
 import json
@@ -32,7 +33,7 @@ def inject(work, source, fault):
                 "let tag_b = bit_at(fan.valid_out, 1) ? revision : 0")
     elif fault == "lose_replacement":
         lib = copytree(LIBRARY, work / "fault")
-        replace(lib / "trial" / "broadcast.xdl", "let push = valid_in & ready",
+        replace(lib / "trial" / "broadcast.xum", "let push = valid_in & ready",
                 "let push = valid_in & ready & (pending == 0)")
         return lib
     else:
@@ -42,16 +43,16 @@ def inject(work, source, fault):
 
 def case(exe, top, arm, width, fault=None):
     if top == "calibrate":
-        source = HERE / "calibration" / (arm + ".xdl")
+        source = HERE / "calibration" / (arm + ".xum")
     elif arm == "original":
-        source = HERE / "edit" / "dispatch.xdl"
+        source = HERE / "edit" / "dispatch.xum"
     else:
-        source = HERE / "answers" / arm / "dispatch.xdl"
+        source = submitted(HERE / "answers") / arm / "dispatch.xum"
     inputs, outputs = ports(top, width)
     rows, counts = trace(top, width)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        design = work / f"{top}.xdl"
+        design = work / f"{top}.xum"
         design.write_text(source.read_text())
         args = [exe, design.name, "-P", f"W={width}"]
         if arm == "library":
@@ -73,15 +74,15 @@ def case(exe, top, arm, width, fault=None):
 
 
 def score(exe, arm):
-    base = (HERE / "edit" / "dispatch.xdl").read_text()
-    final = (HERE / "answers" / arm / "dispatch.xdl").read_text()
+    base = (HERE / "edit" / "dispatch.xum").read_text()
+    final = (submitted(HERE / "answers") / arm / "dispatch.xum").read_text()
     header = base.split("    sync")[0]
     require(header in final and final.count("module ") == 1, arm)
     require(("flow.broadcast" in final) == (arm == "library"), arm)
     change = SequenceMatcher(None, base.splitlines(), final.splitlines()).get_opcodes()
     added = sum(b - a for kind, _, _, a, b in change if kind != "equal")
     removed = sum(b - a for kind, a, b, _, _ in change if kind != "equal")
-    times = json.loads((HERE / "answers" / "times.json").read_text())[arm]
+    times = json.loads((submitted(HERE / "answers") / "times.json").read_text())[arm]
     seconds = (times["end"] - times["start"]) / 1e9
     require(0 < seconds <= 900, times)
     return dict(seconds=seconds, added=added, removed=removed,
@@ -89,7 +90,7 @@ def score(exe, arm):
 
 
 def check(exe):
-    error = call(HERE, exe, "initial/dispatch.xdl", "--emit", "signature", fails=True)
+    error = call(HERE, exe, "initial/dispatch.xum", "--emit", "signature", fails=True)
     require(": E_RESET:" in error, error)
     original = case(exe, "dispatch", "original", 5)
     return dict(initial=error, before_edit=original,

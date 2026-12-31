@@ -2,9 +2,9 @@
 
 本页的 Python 适配器和目标包属于历史实验，以下命令在 `v0.1.0a1` 修订执行。当前示例用 [寄存器绑定](../examples/stage54bind/README.md)和 [PLL 扩展](../examples/stage54pll/README.md)。
 
-**同一个 XDL 寄存器实例可以按目标包切换实现。** 使用 iCE40 开源模型时，按同名端口直连只通过 14/16 组二态组合。由包生成 `E = enable | rst` 后通过 16/16，Yosys 综合后再跑也通过 16/16。另一组虚构 PLL 模型与 OpenSTA 分别核对了仿真边沿和一个 20 ns 主钟、一个 5 ns 派生钟。
+**同一个 Xumi 寄存器实例可以按目标包切换实现。** 使用 iCE40 开源模型时，按同名端口直连只通过 14/16 组二态组合。由包生成 `E = enable | rst` 后通过 16/16，Yosys 综合后再跑也通过 16/16。另一组虚构 PLL 模型与 OpenSTA 分别核对了仿真边沿和一个 20 ns 主钟、一个 5 ns 派生钟。
 
-[验收约定](../experiments/stage9b/README.md)和[本次归档](../experiments/stage9b/results.json)分开记录功能、物理连接、时钟及缺项。9b 在工程层使用 [9a 清单与版本锁](stage-9a.md)以及真实 Rust 编译产物。XDL 核心、语言和编译器 CLI 未增加厂商分支。当前实现仅覆盖这个接口的一次叶模块替换、指定模型和精确整数倍频的测试工程。
+[验收约定](../experiments/stage9b/README.md)和[本次归档](../experiments/stage9b/results.json)分开记录功能、物理连接、时钟及缺项。9b 在工程层使用 [9a 清单与版本锁](stage-9a.md)以及真实 Rust 编译产物。Xumi 核心、语言和编译器 CLI 未增加厂商分支。当前实现仅覆盖这个接口的一次叶模块替换、指定模型和精确整数倍频的测试工程。
 
 ## 寄存器怎样替换
 
@@ -28,7 +28,7 @@ Yosys 0.52 采用 `synth_ice40 -noabc -noabc9`。去除作用域记录后，实�
 
 [时钟适配器](../experiments/stage9b/clocks.py)读取两个真实 L0 报告。顶层 `clk` 的 20 ns 是源，[FastToggle](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage9b/FastToggle.xdl) 的 5 ns 是接收端要求。适配器以精确时间单位核对输入 50 MHz、4 倍、输出 200 MHz、0° 和占空比。组合后保留一个主钟及一个派生钟。接收端要求不会再创建主钟。它们是工程层关系，原有 Rust Timing IR 仍按原模块输出。
 
-1. **行为仿真。** [LabPll](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage9b/packages/LabPll.sv) 是独立实验模型。连续三个参考上升沿后锁定，每个有效参考沿产生四个完整输出周期。超过预期参考沿 1 ps 仍无新边沿就失锁。50 ns 和 230 ns 两次锁定，130.001 ns 和 290.001 ns 两次失锁。[测试台](../experiments/stage9b/clock.sv)逐个检查 28 个输出上升沿、28 个下降沿与 28 次 XDL 接收器更新，停钟期间无输出边沿。复位由测试台在有效时钟采样后释放。将第二个上升沿延后 1 ps 即报首差。
+1. **行为仿真。** [LabPll](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage9b/packages/LabPll.sv) 是独立实验模型。连续三个参考上升沿后锁定，每个有效参考沿产生四个完整输出周期。超过预期参考沿 1 ps 仍无新边沿就失锁。50 ns 和 230 ns 两次锁定，130.001 ns 和 290.001 ns 两次失锁。[测试台](../experiments/stage9b/clock.sv)逐个检查 28 个输出上升沿、28 个下降沿与 28 次 Xumi 接收器更新，停钟期间无输出边沿。复位由测试台在有效时钟采样后释放。将第二个上升沿延后 1 ps 即报首差。
 2. **工具回读。** OpenSTA 2.0.17 加载同名同接线的结构视图与无延迟弧的引脚库。由 `report_clock_properties` 和 `write_sdc` 读回 `main` 的周期与波形 20 / 0 / 10 ns，`derived` 为 5 / 0 / 2.5 ns，后者源于端口 `clk`，4 倍作用于 `pll/FAST`。这只验证对象、时钟和约束。没有执行路径 STA。LabPll 没有厂商 VCO、抖动或物理锁定模型，不表示 iCE40 能实现该频率。
 
 ## L1 覆盖和故障
@@ -45,7 +45,7 @@ A 的[虚构弧数据](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/s
 cargo build --release --locked
 python3 -m unittest discover -s experiments/project_manifest -t .
 python3 -m unittest discover -s experiments/stage9b -t .
-python3 -m experiments.project_manifest examples/stage9b/xdl.toml --compiler target/release/xdl
+python3 -m experiments.project_manifest examples/stage9b/xumi.toml --compiler target/release/xumi
 ice=/usr/share/yosys/ice40/cells_sim.v
 python3 -m experiments.stage9b --ice40 "$ice" --sta sta --json target/stage9b.json
 python3 -m experiments.stage9b --ice40 "$ice" --sta sta --check experiments/stage9b/results.json

@@ -18,7 +18,7 @@ pub(crate) const LIST_LIMIT: usize = 65_536;
 
 pub(crate) fn inversion_hint() -> &'static str {
     if cfg!(feature = "word-ops") {
-        "; ! negates a bit. Invert with word ^ mask (all ones); see xdl explain invert"
+        "; ! negates a bit. Invert with word ^ mask (all ones); see xumi explain invert"
     } else {
         "; ! negates a bit. Invert with word ^ mask (all ones)"
     }

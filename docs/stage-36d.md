@@ -1,12 +1,12 @@
 # 36d　保留同步 RAM 读口的掩码旁路
 
-**在同一个 256×16 的 `read_new` 工程上，实验后端把超出 HX1K 容量的实现变成了 1 块 RAM 和 207 个逻辑单元。** 不改 XDL、时钟和可观察的读延迟。生成代码多了寄存器和读口后的组合路径，因此暂时通过 Cargo 特性 `experimental-ram-forwarding` 单独提供。默认编译器关闭它，语法、标准库与硬件 IR 不变。
+**在同一个 256×16 的 `read_new` 工程上，实验后端把超出 HX1K 容量的实现变成了 1 块 RAM 和 207 个逻辑单元。** 不改 Xumi、时钟和可观察的读延迟。生成代码多了寄存器和读口后的组合路径，因此暂时通过 Cargo 特性 `experimental-ram-forwarding` 单独提供。默认编译器关闭它，语法、标准库与硬件 IR 不变。
 
 ## 实现与代价
 
 [原始失败](stage-36c.md)发生在 Yosys 尝试合并读寄存器时。将掩码和数据先与旧字合并，会使旧字同时流向两个组合单元。按[试验约定](../experiments/stage36d/README.md)，[Rust 输出器](../src/rtl/memory.rs)改为在有效读沿一起锁存旧字、写入命中条件、写数据和掩码。在寄存器之后按原来的条件选择和按位运算产生读值。没有用只在已知输入上等价的表达式替换四态逻辑。
 
-- 读关闭时四项同时保持，写口可以独立写入。同步复位清读口并禁止该沿写入，数组保留。无复位时不额外初始化。读口新增的 `old_q`、`hit_q` 回指 XDL 第 10 行，`data_q`、`mask_q` 回指第 11 行。切换构建后复用旧产物映射会报 `E_STALE_MAP`。
+- 读关闭时四项同时保持，写口可以独立写入。同步复位清读口并禁止该沿写入，数组保留。无复位时不额外初始化。读口新增的 `old_q`、`hit_q` 回指 Xumi 第 10 行，`data_q`、`mask_q` 回指第 11 行。切换构建后复用旧产物映射会报 `E_STALE_MAP`。
 - 只改 SystemVerilog 和 Verilog-2001 的带掩码同步 `read_new`。组合读、读旧字和整字写走原路径。工程签名、IR、时序、字级 RTLIL 和直接门级在本例逐项一致。选择试验版会影响所有符合条件的双 RTL 输出，不按项目、模块或厂商名称选择。
 - 原读口锁存 W 位结果，新结构锁存 3W+1 位。W=16 时额外 33 位。IR 资源表仍计算源级状态，实际资源看目标映射。沿后输出要等待组合传播，以下核对沿前和沿后的稳定值。未检查毛刺、同一仿真时间步内的瞬态或任意下游时序。
 
@@ -35,10 +35,10 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage36d -t .
-python3 -m experiments.stage36d.bitstream "${XDL_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v"
+python3 -m experiments.stage36d.bitstream "${XUMI_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v"
 
-cargo build --release --locked --bin xdl
-cargo build --release --locked --bin xdl --features experimental-ram-forwarding --target-dir target/forward
-python3 -m experiments.stage36d --baseline target/release/xdl \
-    --candidate target/forward/release/xdl --out target/check36d --compare
+cargo build --release --locked --bin xumi
+cargo build --release --locked --bin xumi --features experimental-ram-forwarding --target-dir target/forward
+python3 -m experiments.stage36d --baseline target/release/xumi \
+    --candidate target/forward/release/xumi --out target/check36d --compare
 ```

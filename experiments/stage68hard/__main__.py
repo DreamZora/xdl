@@ -4,8 +4,8 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require
-from xdl_tools.project.manifest import digest
+from xumi_tools.coverage import require
+from xumi_tools.project.manifest import digest
 from ..stage66replay import stimulus
 from . import CASES, HERE, audit, canonical, ledger
 from .device import monitor, rebuild, simulate
@@ -40,7 +40,7 @@ def check(work, compiler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()

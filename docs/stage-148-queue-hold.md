@@ -4,7 +4,7 @@
 
 ## 第三轮：五段分别对账
 
-[预登记](../experiments/stage148queuehold/plan.md) `b4272902` 先于候选 `61eb8d2f`。独立队列模型与[显式起点](../experiments/stage148queuehold/plain/desk.xdl)在 `84dd6c17` 固定；候选冻结后，`f9c43dba` 将[五段都迁移到具名组件](../experiments/stage148queuehold/typed/desk.xdl)。所有测试均使用 `3f2e46a8` 的程序。入队和出队看上升沿前的信号；沿后用原输入重新观察输出，不再把它算成一次传输。独立队列保存完整整数标签，不计算 RAM 地址。
+[预登记](../experiments/stage148queuehold/plan.md) `b4272902` 先于候选 `61eb8d2f`。独立队列模型与[显式起点](../experiments/stage148queuehold/plain/desk.xum)在 `84dd6c17` 固定；候选冻结后，`f9c43dba` 将[五段都迁移到具名组件](../experiments/stage148queuehold/typed/desk.xum)。所有测试均使用 `3f2e46a8` 的程序。入队和出队看上升沿前的信号；沿后用原输入重新观察输出，不再把它算成一次传输。独立队列保存完整整数标签，不计算 RAM 地址。
 
 每份 11 位设计各跑 1,499 拍（D=3、5、8）。下表为三档总计，所有段末尾排空。满队机会指沿前已满、请求有效且接收端同意交付。表中每一行都满足接受数等于交付数加复位取消数。
 

@@ -1,4 +1,4 @@
-"""Check xdl in a fresh mount namespace with no project tool, interpreter or SDK."""
+"""Check xumi in a fresh mount namespace with no project tool, interpreter or SDK."""
 import argparse
 from contextlib import chdir, redirect_stdout
 from hashlib import sha256
@@ -9,8 +9,8 @@ from shutil import copy2, copytree
 import subprocess
 from tempfile import TemporaryDirectory
 
-from xdl_tools.extensions import resolve
-from xdl_tools.extensions.__main__ import command
+from xumi_tools.extensions import resolve
+from xumi_tools.extensions.__main__ import command
 from ..stage54bind import EXAMPLE, ICE, LOCAL, predict, stimuli
 from ..stage54perf.fixture import LIBS, LONG, PACKAGES, expected, line, require, sources
 
@@ -30,10 +30,10 @@ def runtimes(exe):
 
 def isolated(work, exe, paths):
     prefix = ["bwrap", "--unshare-all", "--die-with-parent", "--clearenv",
-              "--ro-bind", exe, "/xdl", "--ro-bind", work, "/work"]
+              "--ro-bind", exe, "/xumi", "--ro-bind", work, "/work"]
     for path in paths:
         prefix += ["--ro-bind", path, path]
-    prefix += ["--chdir", "/work", "/xdl"]
+    prefix += ["--chdir", "/work", "/xumi"]
 
     def invoke(*args, error=None, model_notice=False):
         run = subprocess.run([*prefix, *args], capture_output=True, timeout=60)
@@ -41,7 +41,7 @@ def isolated(work, exe, paths):
             require(run.returncode != 0 and error.encode() in run.stderr and not run.stdout,
                     (error, args, run.returncode, run.stderr[:500]))
         else:
-            expected = (b"XDL behavior" in run.stderr and b"Physical verification not run" in run.stderr
+            expected = (b"Xumi behavior" in run.stderr and b"Physical verification not run" in run.stderr
                         if model_notice else not run.stderr)
             require(run.returncode == 0 and run.stdout and expected,
                     (args, run.returncode, run.stderr[:500]))
@@ -50,7 +50,7 @@ def isolated(work, exe, paths):
 
 
 def bank(work):
-    copy2(EXAMPLE / "Bank.xdl", work)
+    copy2(EXAMPLE / "Bank.xum", work)
     copytree(LOCAL, work / "local cells")
     copytree(ICE, work / "器件 𠀀")
     vectors = stimuli()
@@ -66,14 +66,14 @@ def bank(work):
     rows.append(dict(checked=48, engine="interpreter", samples=48, status="ok"))
     edges = [dict(after=e["expect"], event=i) for i, e in enumerate(events, 1)]
     edges.append(dict(checked=96, engine="interpreter", events=96, status="ok"))
-    return "Bank.xdl", ["local cells", "器件 𠀀"], {"local.cells.logic": "local cells/Logic.xdl"}, {
+    return "Bank.xum", ["local cells", "器件 𠀀"], {"local.cells.logic": "local cells/Logic.xum"}, {
         "sim": rows, "events": edges}, work / "local cells/LabReg.v"
 
 
 def product(work):
     leaf = sources(work, True)
     (work / "long.jsonl").rename(work / "sim.jsonl")
-    return "Product.xdl", PACKAGES[:1], LIBS, {"sim": expected(LONG)}, leaf
+    return "Product.xum", PACKAGES[:1], LIBS, {"sim": expected(LONG)}, leaf
 
 
 def exercise(work, compiler, paths, prepare, jit):
@@ -82,7 +82,7 @@ def exercise(work, compiler, paths, prepare, jit):
     exact = [s for k, v in files.items() for s in ("--library", f"{k}=/work/{v}")]
     packages = [s for folder in roots for s in ("--extension", folder)]
     lock = work / "extensions.lock"
-    # Host-side Python reference. No Python files or tools are mounted for xdl.
+    # Host-side Python reference. No Python files or tools are mounted for xumi.
     content = json.dumps(resolve(roots, base=work).lock(), sort_keys=True, indent=2) + "\n"
     lock.write_bytes(content.encode())
     invoke(top, "--emit", "sv", error="E_IMPORT")
@@ -111,13 +111,13 @@ def exercise(work, compiler, paths, prepare, jit):
             actual = [json.loads(row) for row in model.splitlines()]
             require(json.dumps(actual, sort_keys=True) == json.dumps(traces[key], sort_keys=True),
                     f"{top} {key}: independent trace mismatch")
-            if top == "Bank.xdl":
+            if top == "Bank.xum":
                 invoke(top, *locked, "--device", "missing", *mode, error="E_SELECT")
                 for device in ("lab", "ice40"):
                     requested = invoke(top, *locked, "--device", device, *mode, model_notice=True)
-                    require(requested == model, f"{device}: XDL model drift")
+                    require(requested == model, f"{device}: Xumi model drift")
                     record["checked_models"].append([device, key])
-        if top == "Bank.xdl" and key in ("v", "sv"):
+        if top == "Bank.xum" and key in ("v", "sv"):
             physical = invoke(top, *locked, "--device", "lab", *mode)
             for cell in (b"LabReg", b"LabGate"):
                 require(cell not in model and physical.count(cell) == 1, (key, cell))
@@ -139,7 +139,7 @@ def check(compiler, jit):
     result = dict(sha256=digest(compiler.read_bytes()), size=compiler.stat().st_size,
                   runtime=sorted(Path(p).name for p in paths))
     for prepare in (bank, product):
-        with TemporaryDirectory(prefix="xdl install ") as tmp:
+        with TemporaryDirectory(prefix="xumi install ") as tmp:
             result[prepare.__name__] = exercise(Path(tmp), compiler, paths, prepare, jit)
     return result
 

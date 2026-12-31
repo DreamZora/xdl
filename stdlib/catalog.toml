@@ -1,12 +1,12 @@
-# The same opt-in mapping format is available for any collection of XDL libraries.
+# The same opt-in mapping format is available for any collection of Xumi libraries.
 [libraries]
-"std.bits" = "std/bits.xdl"
-"std.coding" = "std/coding.xdl"
-"std.flow" = "std/flow.xdl"
-"std.memory" = "std/memory.xdl"
-"std.numeric" = "std/numeric.xdl"
-"std.queues" = "std/queues.xdl"
-"std.stream" = "std/stream.xdl"
+"std.bits" = "std/bits.xum"
+"std.coding" = "std/coding.xum"
+"std.flow" = "std/flow.xum"
+"std.memory" = "std/memory.xum"
+"std.numeric" = "std/numeric.xum"
+"std.queues" = "std/queues.xum"
+"std.stream" = "std/stream.xum"
 
 # Example payloads for signature checks only, not module defaults.
 [samples]

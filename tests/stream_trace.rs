@@ -5,7 +5,7 @@ use std::io::Write;
 use std::process::{Command, Stdio};
 
 fn exchange(requests: &[Value], status: i32) -> Vec<Value> {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .env_clear()
         .arg("--session-v1")
         .stdin(Stdio::piped())
@@ -30,11 +30,11 @@ fn exchange(requests: &[Value], status: i32) -> Vec<Value> {
 
 #[test]
 fn errors_omit_unstarted_traces_and_preserve_successful_prefixes() {
-    let req = json!({"version":1,"top":"examples/clocks/level.xdl",
+    let req = json!({"version":1,"top":"examples/clocks/level.xum",
                      "events":"examples/clocks/level.jsonl","emit":["signature"]});
     let mut requests = vec![
-        json!({"version":1,"top":"missing.xdl","sim":"missing.rows"}),
-        json!({"version":1,"top":"examples/blink/next.xdl","sim":"examples/blink/short.jsonl"}),
+        json!({"version":1,"top":"missing.xum","sim":"missing.rows"}),
+        json!({"version":1,"top":"examples/blink/next.xum","sim":"examples/blink/short.jsonl"}),
         req.clone(),
         req,
     ];
@@ -47,17 +47,17 @@ fn errors_omit_unstarted_traces_and_preserve_successful_prefixes() {
     }
     assert_eq!(ordinary, exchange(&requests, 1));
     for invalid in [json!(true), json!(1), json!(null)] {
-        let bad = json!({"version":1,"top":"examples/blink/next.xdl","stream_trace":invalid});
+        let bad = json!({"version":1,"top":"examples/blink/next.xum","stream_trace":invalid});
         assert_eq!(exchange(&[bad], 1)[0]["diagnostic"]["code"], "E_REQUEST");
     }
 }
 
 #[test]
 fn large_prefix_capture_replays_after_deleting_stimulus() {
-    let dir = std::env::temp_dir().join(format!("xdl-prefix-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("xumi-prefix-{}", std::process::id()));
     fs::create_dir(&dir).unwrap();
     let rows = dir.join("stim");
-    let mut request = json!({"version":1,"top":"examples/blink/next.xdl","sim":rows,
+    let mut request = json!({"version":1,"top":"examples/blink/next.xum","sim":rows,
                            "capture":true,"stream_trace":true});
     for count in [0usize, 1, 2049] {
         fs::write(
@@ -91,7 +91,7 @@ fn large_prefix_capture_replays_after_deleting_stimulus() {
             fs::write(&bundle, r["bundle"].to_string()).unwrap();
             let text = fs::read_to_string(&rows).unwrap();
             fs::remove_file(&rows).unwrap();
-            let replay = Command::new(env!("CARGO_BIN_EXE_xdl"))
+            let replay = Command::new(env!("CARGO_BIN_EXE_xumi"))
                 .env_clear()
                 .arg("--replay-bundle")
                 .arg(&bundle)

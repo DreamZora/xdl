@@ -1,18 +1,26 @@
 """Offline reconciliation of the independent edits, timing pairs and hardware."""
-import json
 from pathlib import Path
 import unittest
 
+from ...evidence import read_json
 from .hold.case import snapshots
 from .public import conv, irq
 from .replay import TARGETS
 
-DATA = Path(__file__).resolve().parents[3] / 'docs/measurements/stage-93/increment'
+REVISION = '3ab5b59ecb79bbafc2335db05b22b48416b9061576d3406ad3ee997e02ce6f27'
+DATA = Path('docs/measurements/stage-93/increment')
 TASKS = {'irq': irq, 'conv': conv, 'hold': snapshots}
 
 
 def load(name):
-    return json.loads((DATA / f'{name}.json').read_bytes())
+    return read_json(REVISION, DATA / f'{name}.json')
+
+
+def recorded_name(name):
+    # The archived lock and diagnostic use the original file suffix.
+    if not name.endswith('.xum'):
+        raise ValueError(f'expected a Xumi input: {name}')
+    return name.removesuffix('.xum') + '.xdl'
 
 
 class Increment(unittest.TestCase):
@@ -38,7 +46,7 @@ class Increment(unittest.TestCase):
                         self.assertEqual(row['outcome'], s.get('error', 'ok'))
                         if s.get('error') == 'E_NAME':
                             self.assertEqual(row['samples'], 0)
-                            self.assertEqual(row['diagnostic']['primary']['file'], s['primary'])
+                            self.assertEqual(row['diagnostic']['primary']['file'], recorded_name(s['primary']))
                         elif s.get('error') == 'E_MISMATCH':
                             event = s['event']
                             self.assertEqual(row['samples'], event['index'] - 1)
@@ -56,7 +64,7 @@ class Increment(unittest.TestCase):
                 row = report[s['name']]
                 lock = row['lock']
                 if pinned:
-                    changed = [p for p, text in s['files'].items()
+                    changed = [recorded_name(p) for p, text in s['files'].items()
                                if p != s['top'] and pinned[p] != text]
                     self.assertEqual(lock['changed'], sorted(changed))
                     self.assertEqual(lock['stale'], bool(changed))

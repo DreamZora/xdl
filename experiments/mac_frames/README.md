@@ -1,6 +1,6 @@
 # 固定帧长 Ethernet MAC 收发子集
 
-[预登记](protocol.md) · [顶层 MacFrames](../../examples/mac_frames/MacFrames.xdl) · [组合 CRC](../../examples/mac_frames/CrcByte.xdl) · [独立判据](oracle.py) · [归档](results.json)
+[预登记](protocol.md) · [顶层 MacFrames](../../examples/mac_frames/MacFrames.xum) · [组合 CRC](../../examples/mac_frames/CrcByte.xum) · [独立判据](oracle.py) · [归档](results.json)
 
 这一通信样本检验同一字节时钟下的独立全双工收发。解释器及四种输出综合前后均通过。1,496 拍中完整发送 15 帧，接收提交 5 帧，丢弃 10 帧。另有两次同步复位同时取消收发。三处真实源码变异均命中预登记的首差。
 
@@ -26,7 +26,7 @@
 3. 解释器 `--events --known-bits` 每次检查 2,992 个事件，首拍沿前未初始化不判。其余各拍比对 8 个输出的沿前、沿后值。正例还用 `--sim` 验证隐式时钟并按实际有效信号组帧，核对 1,185 个发送字节和 943 个暂存字节，均含复位前的有效前缀。
 4. Verilog-2001 和 SystemVerilog 先单独解析，直接字级与门级 RTLIL 由 Yosys 读入并导出 Verilog 供 Icarus 仿真。四路均核对 netmap 摘要、真实两份子实例、接口和 99 个状态位，分别对原始逻辑及 `synth -flatten -noabc` 后的网表执行同一完整激励。门数统计不含层级元数据。仿真没有布线延迟。
 
-每处故障均单独改动临时 XDL 源码，重新编译、综合和仿真。下表均为从 1 开始的沿后首差，解释器与八条硬件回放结果相同。取消 FCS 检查后同拍两种判定都反转，按声明顺序首先报告 rx_good。
+每处故障均单独改动临时 Xumi 源码，重新编译、综合和仿真。下表均为从 1 开始的沿后首差，解释器与八条硬件回放结果相同。取消 FCS 检查后同拍两种判定都反转，按声明顺序首先报告 rx_good。
 
 | 改动 | 顶层行 | 拍 | 输出 | 应有值 → 实测 |
 | --- | ---: | ---: | --- | --- |
@@ -41,19 +41,19 @@
 | rtlil | 36,791 | 645 | 99 |
 | gates | 331,758 | 605 | 99 |
 
-## 对 XDL 的反馈
+## 对 Xumi 的反馈
 
 - **F13 采样和撤销。** 第 84 拍错误发生时线上没有有效字节。只看最终完整帧会漏掉提前开放请求。只查暂存字节也无法知道第 158 拍是否错误提交。通用检查应显式记录采样沿、触发条件、最后判定和取消次数。相邻帧间隔与 CRC 决策归工程协议。
 - **F16 范围与资源。** 7 位计数能覆盖正常帧长，无法表达对输入最长持续时间的假设。饱和到 73 保留“太长”状态。范围分析应说明结论所依赖的输入上界，并给出最先回绕的反例。取消 RX 余数判断后综合触发器从 99 降至 67，整个 32 位接收 CRC 状态被优化掉。面积变化需要同时核对协议结果。
-- **F17 与块内诊断。** 在两个文件同时把 `crc_in` 改为 `state`，xdl 0.6.0 在顶层 29:32 报 `E_NAME: expected an identifier, got state`。提示可明确说明名字被保留。单独把第 54 行 `drive tx_ready = idle` 移至接收实例前，37:9 报 `E_SYNTAX: expected }, got inst`。建议说明实例和组合绑定必须置于更新、驱动之前，并标出触发分段的首个驱动位置。两项都可独立于协议改进。
+- **F17 与块内诊断。** 在两个文件同时把 `crc_in` 改为 `state`，xumi 0.6.0 在顶层 29:32 报 `E_NAME: expected an identifier, got state`。提示可明确说明名字被保留。单独把第 54 行 `drive tx_ready = idle` 移至接收实例前，37:9 报 `E_SYNTAX: expected }, got inst`。建议说明实例和组合绑定必须置于更新、驱动之前，并标出触发分段的首个驱动位置。两项都可独立于协议改进。
 - **复用边界。** 同一组合子模块在两个实例复用，已有实例名足以区分输入和输出。CRC 多项式、位序、初值和最终余数保留在工程。若后续抽取通用定长组合链，需另用非通信样本检验展开规模、逐级定位与性能。本次没有评估新语法、ORC 或增量性能。
 
 ## 从仓库根复测
 
-[当前示例](../../examples/mac_frames/README.md)可以直接用 `xdl` 验证。下列开发测试用 Python 3.11+ 标准库核对示例向量与独立预期，用 Git 读取翻新前的源码核对归档。实际回放用当前参数化示例默认的 60 字节帧体，另需 Rust 编译器、Icarus 和 Yosys。表中的行号与面积对应 xdl 0.6.0、Icarus 12.0、Yosys 0.52 的原归档；新版在具名边界处注错，仍要求命中相同首差。
+[当前示例](../../examples/mac_frames/README.md)可以直接用 `xumi` 验证。下列开发测试用 Python 3.11+ 标准库核对示例向量与独立预期，用 Git 读取翻新前的源码核对归档。实际回放用当前参数化示例默认的 60 字节帧体，另需 Rust 编译器、Icarus 和 Yosys。表中的行号与面积对应 xumi 0.6.0、Icarus 12.0、Yosys 0.52 的原归档；新版在具名边界处注错，仍要求命中相同首差。
 
 ```sh
 python3 -m unittest discover -s experiments/mac_frames -t .
-cargo build --locked --release --bin xdl
-python3 -m experiments.mac_frames --compiler target/release/xdl --json target/mac_frames.json
+cargo build --locked --release --bin xumi
+python3 -m experiments.mac_frames --compiler target/release/xumi --json target/mac_frames.json
 ```

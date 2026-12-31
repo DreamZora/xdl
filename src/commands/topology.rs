@@ -1,4 +1,4 @@
-//! Layout and runtime selection emit explicit ordinary XDL. Neither operation
+//! Layout and runtime selection emit explicit ordinary Xumi. Neither operation
 //! inspects a caller's signal declarations or gives an index implicit validity.
 use super::expand::{self, Generated, Template, MAX_OUTPUT, MAX_WORK};
 use serde::Deserialize;
@@ -8,10 +8,10 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use toml::Spanned;
 
-pub(super) const HELP: &str = "Usage: xdl topology FILE.xdl LINE [--root DIR]
-       xdl topology generate PLAN.toml -o FILE.xdl [--root DIR] [--check] [--compile]
+pub(super) const HELP: &str = "Usage: xumi topology FILE.xum LINE [--root DIR]
+       xumi topology generate PLAN.toml -o FILE.xum [--root DIR] [--check] [--compile]
                             [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]...
-Locate a generated line (one-based), or emit XDL from layout, index and emit tables.";
+Locate a generated line (one-based), or emit Xumi from layout, index and emit tables.";
 
 pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
     let mut positional = Vec::new();
@@ -217,7 +217,7 @@ impl RuntimeIndex {
         if self.bits == 0 {
             return Err("E_STATIC: expected positive index width".into());
         }
-        if self.signal.contains('.') || !xdl::project::valid_library_key(&self.signal) {
+        if self.signal.contains('.') || !xumi::project::valid_library_key(&self.signal) {
             return Err(format!(
                 "E_SIGNAL: expected a simple signal name, got {:?}",
                 self.signal
@@ -252,7 +252,7 @@ impl RuntimeIndex {
         let full = self.valid(values.len() as u32)? == "1";
         let fallback = match default {
             Some(s) if s.trim().is_empty() => {
-                return Err("E_DEFAULT: expected a nonempty XDL expression".into())
+                return Err("E_DEFAULT: expected a nonempty Xumi expression".into())
             }
             Some(s) => s.to_owned(),
             None if full => values.pop().unwrap(),
@@ -316,7 +316,7 @@ impl Plan {
                 return Err("E_QUOTA: entry list exceeds output budget");
             }
             if value.trim().is_empty() {
-                return Err("E_SHAPE: expected nonempty XDL expressions");
+                return Err("E_SHAPE: expected nonempty Xumi expressions");
             }
             values.push(value);
             Ok(())

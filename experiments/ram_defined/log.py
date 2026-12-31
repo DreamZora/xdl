@@ -8,7 +8,7 @@ from . import HERE
 
 
 def source(lost=False):
-    text = (HERE / "ScaleLog.xdl").read_text()
+    text = (HERE / "ScaleLog.xum").read_text()
     if lost:
         before, after, _ = oracle.LOG_FAULTS["lost"]
         return edit(text, before, after)

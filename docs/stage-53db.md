@@ -7,7 +7,7 @@
 - 本机 IceStorm 的 `timings_up5k.txt` 与[上游原始文件](https://github.com/YosysHQ/icestorm/blob/3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7/icefuzz/timings_up5k.txt) 摘要相同。库按[具体乘法配置](https://github.com/YosysHQ/icestorm/blob/3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7/icefuzz/make_dsp.py#L19-L31)保存了组合延迟和部分模式的时钟边界。这里的 8×8 和 16×16 是原语工作模式，工程中始终只有 8 位输入、16 位输出。
 - [nextpnr 0.9 的数据库生成器](https://github.com/YosysHQ/nextpnr/blob/9715a1d56580d0652b4a90d58eb4096ba537e3ce/ice40/chipdb.py#L1035-L1041) 没有导入 MAC16。其[端口分类](https://github.com/YosysHQ/nextpnr/blob/9715a1d56580d0652b4a90d58eb4096ba537e3ce/ice40/arch.cc#L1022-L1031)一律按寄存器处理。组合模式没有时钟连接，自然没有贯通路径。注册模式虽能输出频率，[缺失的时钟到输出延迟与建立时间](https://github.com/YosysHQ/nextpnr/blob/9715a1d56580d0652b4a90d58eb4096ba537e3ce/ice40/arch.cc#L1189-L1200)却会落到 100 ps 占位值。上游 [main 的对应分支](https://github.com/YosysHQ/nextpnr/blob/1d2a49346db65bf8dbf1214d7a60606c9fd3c002/ice40/arch.cc#L1036-L1045) 在本轮查阅时也未区分组合模式。
 - [生成器](../experiments/stage53db/library.py)校验源文件摘要，从器件库提取十组同符号纯乘法模式。[补丁](../experiments/stage53db/up5k.patch)核对全部 25 个配置位和时钟极性，用精确匹配的表向布局器、布线器、时序分析和 SDF 导出提供数据。两种宽度的单个符号配置分别有 408、792 条 A/B 到 O 的物理弧，包含数学依赖之外的 B 奇数位到前一输出位。保留这些弧，逐脚核对。未给出的弧不补零。负沿、混合符号、参数含未知位、缺时钟和另一器件 UP3K 五项实测均拒绝。
-- 仍使用原版 [UP5K 逻辑单元时序模型](https://github.com/YosysHQ/nextpnr/blob/9715a1d56580d0652b4a90d58eb4096ba537e3ce/ice40/arch.cc#L1114-L1138)，其中寄存器数据脚建立时间来自 LUT 延迟减 50 ps，保持时间设为 0。这里没有补齐器件角、保持、外部接口、复位恢复和物理签核。实验不改变 XDL、默认工具、系统文件或原始数据库。
+- 仍使用原版 [UP5K 逻辑单元时序模型](https://github.com/YosysHQ/nextpnr/blob/9715a1d56580d0652b4a90d58eb4096ba537e3ce/ice40/arch.cc#L1114-L1138)，其中寄存器数据脚建立时间来自 LUT 延迟减 50 ps，保持时间设为 0。这里没有补齐器件角、保持、外部接口、复位恢复和物理签核。实验不改变 Xumi、默认工具、系统文件或原始数据库。
 
 ## 固定布线与重新实现
 
@@ -28,6 +28,6 @@
 
 [厂商数据手册第 4.20 节表 4.17](https://www.latticesemi.com/api/document/download?id=51968#page=35)对有符号 8×8 和 16×16 旁路乘法给出了 50 MHz 上限。[技术库配置表 7.21](https://www.latticesemi.com/-/media/LatticeSemi/Documents/TechnicalBriefs/FPGA-TN-02026-3-3-iCE40-Technology-Library.ashx?document_id=52206#page=131)定义不同寄存器组合。频率表没有按这些配置逐项给出内部寄存器之间的延迟，也没有列无符号配置。不得从该表反推内部弧，或把典型电路性能作为最小周期。后续 [53d](stage-53dsp.md) 对有符号组合旁路另查手册上限。
 
-十个配置各用 Icarus 与固定 Yosys 模型对照 65,536 对输入。16×16 组合模式使用原 XDL 直出字级 RTLIL 的映射，另外八组是为检验器件模式而修改的目标网表。注册试验内部使能常开、保持与复位控制固定，按新增延迟填充、排空。该数字回放验证映射后乘积和流水延迟，不代表已在 XDL 增加自动流水、复位时清空在途数据或厂商原语语义。
+十个配置各用 Icarus 与固定 Yosys 模型对照 65,536 对输入。16×16 组合模式使用原 Xumi 直出字级 RTLIL 的映射，另外八组是为检验器件模式而修改的目标网表。注册试验内部使能常开、保持与复位控制固定，按新增延迟填充、排空。该数字回放验证映射后乘积和流水延迟，不代表已在 Xumi 增加自动流水、复位时清空在途数据或厂商原语语义。
 
 [预登记](../experiments/stage53db/README.md) `ca0f080`，隔离构建 `e66c428`，[十组结果与五项反例](../experiments/stage53db/results.json) `0872660`。两次完整运行的归档一致。

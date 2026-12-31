@@ -36,7 +36,7 @@ def minimal():
         cycle(0, new, mask, 1, 1, updated)
         cycle(1, 7, 7, 1, 1, 0)
         cycle(0, 7, 7, 0, 1, updated)
-    return Case('minimal', 'minimal', (PUBLIC/'minimal.xdl').read_text(), inputs, dict(q=3),
+    return Case('minimal', 'minimal', (PUBLIC/'minimal.xum').read_text(), inputs, dict(q=3),
                 {}, rows, dict(initial_data_mask=512))
 
 
@@ -55,10 +55,10 @@ def paired(compiler, job, kind, width, faulty):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         for arm, text, root in (
-            ('packed', (PUBLIC/f'{plain}.xdl').read_text(), PUBLIC),
+            ('packed', (PUBLIC/f'{plain}.xum').read_text(), PUBLIC),
             ('typed', job.source, HERE.parent/'lib'),
         ):
-            file = work/f'{job.top}.xdl'
+            file = work/f'{job.top}.xum'
             file.write_text(text)
             cmd = [compiler, file.name]
             if job.top == 'routing':

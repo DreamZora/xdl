@@ -14,8 +14,8 @@ from ..syntax.check import simulate
 from ..syntax.verify_rtl import ROOT, ToolFailure, run, write_dut, yosys_read
 from .oracle import FAULTS, INPUTS, OUTPUTS, vectors
 
-TOP = "LocalBus.xdl"
-LEAF = "LocalDevice.xdl"
+TOP = "LocalBus.xum"
+LEAF = "LocalDevice.xum"
 GRAPH = {"LocalBus": {"device": "LocalDevice"}, "LocalDevice": {}}
 DOMAIN = SimpleNamespace(reset="rst", clock="clk", edge="rising", active_high=True,
                          async_sync=False)
@@ -86,7 +86,7 @@ def replay(work, compiler):
         bad = invoke(work, command, "--sim", "vectors.jsonl")
         marker = f"E_MISMATCH: sample {FAULTS[name]} phase=after signal={signal} "
         if (bad.returncode != 1 or len(bad.stdout.splitlines()) != FAULTS[name]-1
-                or not re.match(r"LocalBus\.xdl:\d+:\d+: " + marker, bad.stderr)):
+                or not re.match(r"LocalBus\.xum:\d+:\d+: " + marker, bad.stderr)):
             raise ValueError(f"{name}: expected {marker}, got {bad.stderr}")
         for target in ("sv", "v"):
             rtl_check(work, command, case.vectors, target, name, signal)
@@ -97,7 +97,7 @@ def replay(work, compiler):
         (work / TOP).write_text(edit(sources[TOP], old, new))
         bad = invoke(work, command, "--emit", "ir")
         if (bad.returncode != 1 or bad.stdout or code not in bad.stderr or reason not in bad.stderr
-                or "LocalBus.device" not in bad.stderr or "LocalDevice.xdl:" not in bad.stderr):
+                or "LocalBus.device" not in bad.stderr or "LocalDevice.xum:" not in bad.stderr):
             raise ValueError(f"{name}: wrong diagnostic: {bad.stderr}")
         report["invalid"][name] = bad.stderr.strip()
     return report

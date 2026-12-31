@@ -1,0 +1,4 @@
+version = 1
+top = "rain"
+source = "rain.xum"
+libs = ["reach.xum", "gauge.xum", "watch.xum"]

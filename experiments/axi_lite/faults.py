@@ -74,7 +74,7 @@ def decoded_failure(fn, marker):
 def connections(work, binaries):
     commands, _, _ = prepare(work, "AxiLoop", binaries)
     command = commands["interpreter"]
-    top = work / "AxiLoop.xdl"
+    top = work / "AxiLoop.xum"
     source = top.read_text()
     errors = {}
     for old, new, detail in (
@@ -84,8 +84,8 @@ def connections(work, binaries):
     ):
         top.write_text(edit(source, old, new))
         bad = invoke(work, command, "--emit", "map")
-        if (bad.returncode != 1 or bad.stdout or not bad.stderr.startswith("AxiLoop.xdl:")
-                or not all(s in bad.stderr for s in ("AxiLoop.device", "AxiDevice.xdl:", detail))):
+        if (bad.returncode != 1 or bad.stdout or not bad.stderr.startswith("AxiLoop.xum:")
+                or not all(s in bad.stderr for s in ("AxiLoop.device", "AxiDevice.xum:", detail))):
             raise ValueError(f"{old}: unexpected diagnostic {bad.stderr}")
         errors[old] = bad.stderr.strip()
 
@@ -119,7 +119,7 @@ def mutations(work, top, binaries):
     rows = list(TOPS[top][0].vectors())
     results = {}
     for name, fault in FAULTS[top].items():
-        path = work / f"{fault.unit}.xdl"
+        path = work / f"{fault.unit}.xum"
         original = path.read_text()
         modified = edit(original, fault.old, fault.new)
         path.write_text(modified)
@@ -132,14 +132,14 @@ def mutations(work, top, binaries):
         for engine, args in commands.items():
             bad = invoke(work, args, "--engine", engine, "--sim", "fault.jsonl")
             if (bad.returncode != 1 or len(bad.stdout.splitlines()) != n - 1
-                    or marker not in bad.stderr or not bad.stderr.startswith(top + ".xdl:")):
+                    or marker not in bad.stderr or not bad.stderr.startswith(top + ".xum:")):
                 raise ValueError(f"{engine} {name}: expected {marker}, got {bad.stderr[:350]}")
         line = original[:original.index(fault.old)].count("\n") + 1
         result = dict(sample=n, phase=fault.phase, signal=pin, expected=want, actual=fault.actual,
                       injected_at=f"{path.name}:{line}")
         mapping = json.loads(success(invoke(work, command, "--emit", "map")))
         output = mapping["definitions"][top]["signals"][pin]["drivers"]["drive"]
-        result["observed_at"] = dict(file=top + ".xdl", references=output["references"],
+        result["observed_at"] = dict(file=top + ".xum", references=output["references"],
                                      source=output["source"])
         if fault.transaction:
             event = cpu.records()[fault.transaction - 1]

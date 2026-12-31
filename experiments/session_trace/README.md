@@ -12,9 +12,9 @@ Linux、GNU time、Python 3.10+、Rust。将 `base` 指向 `f3d6050` 的默认 r
 cargo build --locked --release
 cargo test --locked --test stream_trace
 python3 -m unittest experiments.session_trace.test_trace
-python3 -m experiments.session_trace --compiler target/release/xdl --baseline "$base" --json target/stream.json
+python3 -m experiments.session_trace --compiler target/release/xumi --baseline "$base" --json target/stream.json
 CARGO_TARGET_DIR=target/jit LLVM_CONFIG=llvm-config-21 cargo build --release --locked --features llvm-orc
-python3 -m experiments.session_trace --orc --compiler target/jit/release/xdl --baseline "$basejit" --json target/stream-orc.json
+python3 -m experiments.session_trace --orc --compiler target/jit/release/xumi --baseline "$basejit" --json target/stream-orc.json
 ```
 
 后两条另需 LLVM 21 开发包。每次试验交错七对新进程，包含启动、打开快照、编译、仿真和写文件。计时结束后，父进程读回全部内容并逐字节对照。详见[实测记录](../../docs/stage-16-session.md)。

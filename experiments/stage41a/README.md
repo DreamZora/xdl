@@ -11,9 +11,9 @@
 使用典型、慢、快三角 [SG13G2](../sta_probe/ihp/README.md#复现)、Yosys 0.52、OpenSTA 2.0.17 和 Icarus 12。归档使用 `bd5a2d6` 的默认程序。重新编译时只允许程序摘要变化。脚本在全新目录里生成 12 组映射、36 份逐端点表、12 份反压故障和 12 份映射后功能结果。逐角只读各自的 `view.lib` 与同一网表的副本。
 
 ```sh
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 python3 -m unittest discover -s experiments/stage41a -t .
-python3 -m experiments.stage41a --compiler target/release/xdl --liberty "$XDL_LIBERTY" --jobs 6 --compare
+python3 -m experiments.stage41a --compiler target/release/xumi --liberty "$XUMI_LIBERTY" --jobs 6 --compare
 ```
 
 [实测和限制](../../docs/stage-41.md)另列切断的路径、新增违例、消失端点和对照工程。复测队列另验[单步证明](../stage41proof/README.md)和[定点流水](../stage41bind/README.md)。

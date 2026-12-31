@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def run(name, orc, quick):
     command = [sys.executable, "-m", f"experiments.round1.{name.split('-')[0]}"]
     if name != "interfaces":
-        command.extend(["--compiler", "target/release/xdl"])
+        command.extend(["--compiler", "target/release/xumi"])
         if orc and name != "fields.system":
             command.extend(["--orc", str(orc)])
         if quick and name not in ("fields.system", "monitor"):
@@ -27,14 +27,14 @@ def run(name, orc, quick):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--quick", action="store_true", help="unit tests and selected XDL replays")
+    cli.add_argument("--quick", action="store_true", help="unit tests and selected Xumi replays")
     cli.add_argument("--orc", type=Path, help="LLVM ORC compiler, required for the full run")
     cli.add_argument("--jobs", type=int, default=1)
     args = cli.parse_args()
     if args.jobs < 1 or (not args.quick and not args.orc):
         cli.error("positive --jobs and a separate --orc build for the full run are required")
     orc = args.orc.resolve(strict=True) if args.orc else None
-    files = [ROOT / "target/release/xdl"] + ([orc] if orc else [])
+    files = [ROOT / "target/release/xumi"] + ([orc] if orc else [])
 
     def identity():
         return [sha256(f.read_bytes()).hexdigest() for f in files]

@@ -3,8 +3,8 @@ import csv
 from decimal import Decimal
 import re
 
-from xdl_tools.project import digest
-from xdl_tools.timing import LIBRARIES, require
+from xumi_tools.project import digest
+from xumi_tools.timing import LIBRARIES, require
 from ..stage35a.paths import HEADER, MODES
 from ..stage35b.support import pairs
 from . import WIDTH, RADIX

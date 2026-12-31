@@ -6,8 +6,8 @@ use num_bigint::BigUint;
 use num_traits::{One, Zero};
 use serde_json::{json, Value};
 use std::collections::VecDeque;
-use xdl::ir::Role;
-use xdl::sim::{EventInterpreter, Observed, SimulationPlan, Values};
+use xumi::ir::Role;
+use xumi::sim::{EventInterpreter, Observed, SimulationPlan, Values};
 
 struct Pins {
     data: String,
@@ -78,7 +78,7 @@ struct Path<'a> {
     dst: Pins,
 }
 
-fn diagnostic(e: xdl::Error) -> String {
+fn diagnostic(e: xumi::Error) -> String {
     format!(
         "{}:{}:{}: {}: {}",
         e.source.as_deref().unwrap_or("<design>"),

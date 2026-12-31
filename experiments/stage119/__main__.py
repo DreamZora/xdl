@@ -23,7 +23,7 @@ SIZES = ((1, 1, 1), (2, 3, 3), (2, 8, 4), (3, 5, 7))
 
 
 def args(compiler, name, r, w, d, policy):
-    cmd = [compiler, name + ".xdl", "-P", f"R={r}", "-P", f"W={w}", "-P", f"D={d}",
+    cmd = [compiler, name + ".xum", "-P", f"R={r}", "-P", f"W={w}", "-P", f"D={d}",
            "-P", f"POLICY={policy}"]
     if name == "bank":
         cmd.extend(["--library-root", "lib"])
@@ -31,11 +31,11 @@ def args(compiler, name, r, w, d, policy):
 
 
 def project(root, path):
-    family = "std" if (root / "std/memory.xdl").exists() else "trial"
+    family = "std" if (root / "std/memory.xum").exists() else "trial"
     copytree(root, path / "lib")
-    top = (HERE / "bank.xdl").read_text().replace("import trial.memory", f"import {family}.memory")
-    (path / "bank.xdl").write_text(top)
-    (path / "registers.xdl").write_text((HERE / "registers.xdl").read_text())
+    top = (HERE / "bank.xum").read_text().replace("import trial.memory", f"import {family}.memory")
+    (path / "bank.xum").write_text(top)
+    (path / "registers.xum").write_text((HERE / "registers.xum").read_text())
     return family
 
 
@@ -105,15 +105,15 @@ def main(compiler, root):
                 for impl in ("bank", "registers"):
                     stats[impl] = exercise(work, compiler, impl, r, w, d, policy, rows)
                 result[name] = stats
-        for file in ("unsafe_clock.xdl", "dual_client.xdl"):
+        for file in ("unsafe_clock.xum", "dual_client.xum"):
             text = (HERE / file).read_text().replace("import trial.memory", f"import {family}.memory")
             (work / file).write_text(text)
-        cmd = [compiler, "dual_client.xdl", "--library-root", "lib"]
+        cmd = [compiler, "dual_client.xum", "--library-root", "lib"]
         inputs = dict(rst=1, re=2, raddr=4, requests=2, addresses=4, data=16, masks=16)
         rows, counts = arbitration()
         costs = replay(work, cmd, "dual_client", inputs, dict(grant=2, q=16), rows)
         result["dual_client"] = dict(cycles=len(rows), counts=counts, costs=costs)
-        cdc = invoke(work, [compiler, "unsafe_clock.xdl", "--library-root", "lib"], "--emit", "sv")
+        cdc = invoke(work, [compiler, "unsafe_clock.xum", "--library-root", "lib"], "--emit", "sv")
         require(cdc.returncode == 1 and "E_CDC: offer belongs to sender" in cdc.stderr
                 and "table.we" in cdc.stderr and not cdc.stdout, cdc.stderr)
         result["cross_domain"] = cdc.stderr.split("offer")[0].strip()
@@ -123,7 +123,7 @@ def main(compiler, root):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--library-root", type=Path, default=HERE / "lib")
     opts = parser.parse_args()
     print(json.dumps(main(opts.compiler.resolve(strict=True), opts.library_root.resolve(strict=True)),

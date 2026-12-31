@@ -9,7 +9,7 @@ import re
 import shutil
 import subprocess
 
-from xdl_tools.project import build, ProjectError
+from xumi_tools.project import build, ProjectError
 from ..stage11.flow import MANIFEST, resolve, tools
 from ..stage33b.__main__ import digest, run
 from . import audit, oracle
@@ -26,14 +26,14 @@ SYNTH = ("read_verilog -sv ram.sv; synth_ice40 -top Ram -device hx -json mapped.
 def project(work, compiler, case):
     flip = case == "flip"
     new = case in ("new", "bypass")
-    for name in ("Ram.xdl", "data.hex", "xdl.toml", "xdl.lock", "pins.pcf"):
+    for name in ("Ram.xum", "data.hex", "xumi.toml", "xumi.lock", "pins.pcf"):
         shutil.copyfile(HERE/name, work/name)
-    source, image, manifest = (work/k for k in ("Ram.xdl", "data.hex", "xdl.toml"))
+    source, image, manifest = (work/k for k in ("Ram.xum", "data.hex", "xumi.toml"))
     require(image.read_text().splitlines() == [f"{w:04x}" for w in oracle.image()], "stale fixture")
     if case == "new":
         source.write_text(source.read_text().replace("read_old", "read_new"))
     if case == "bypass":
-        shutil.copyfile(HERE/"bypass/Ram.xdl", source)
+        shutil.copyfile(HERE/"bypass/Ram.xum", source)
     lock_status = "locked"
     if flip:
         image.write_text("".join(f"{w:04x}\n" for w in oracle.image(True)))
@@ -47,7 +47,7 @@ def project(work, compiler, case):
             raise ValueError("bit change did not invalidate lock")
         build(manifest, compiler, write_lock=True)
     compiled = build(manifest, compiler, locked=True)
-    cmd = (compiler, "Ram.xdl", "--image", "DATA=data.hex")
+    cmd = (compiler, "Ram.xum", "--image", "DATA=data.hex")
     (work/"ram.sv").write_text(compiled.artifacts["sv"])
     run(work, *cmd, "--emit", "netmap", "-o", "map.json")
     verify = json.loads(run(work, *cmd, "--verify-map", "map.json", "--verify-sv", "ram.sv"))
@@ -80,7 +80,7 @@ def project(work, compiler, case):
         require(checked.returncode == 0 and json.loads(checked.stdout.splitlines()[-1])["checked"]
                 == counts["cycles"], checked.stderr)
     return dict(lock=lock_status, **counts, source_sha256={name: digest(work/name) for name in
-                ("Ram.xdl", "data.hex", "xdl.lock", "xdl.toml", "ram.sv", "pins.pcf", "checks.jsonl")})
+                ("Ram.xum", "data.hex", "xumi.lock", "xumi.toml", "ram.sv", "pins.pcf", "checks.jsonl")})
 
 
 def simulate(work, label, model, counts, case):

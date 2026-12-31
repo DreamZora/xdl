@@ -8,7 +8,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from experiments.stage55install.__main__ import runtimes
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from .apps.calibrator import oracle as calibration
 from .apps.ledger import oracle as billing
 from .physical import physical
@@ -23,7 +23,7 @@ APPS = {"calibrator": ("sensor.scaling", calibration), "ledger": ("meter.tariff"
 def install(top, root):
     app = HERE / "apps" / top
     root.mkdir()
-    for name in (top + ".xdl", "short.jsonl"):
+    for name in (top + ".xum", "short.jsonl"):
         copy2(app / name, root)
     if top == "calibrator":
         copy2(app / "levels.hex", root)
@@ -32,7 +32,7 @@ def install(top, root):
     copytree(PROTOCOL, root / "protocol")
     copytree(HERE / "cells", root / "cells")
     # Decoys have matching logical paths but are outside every declared root.
-    for name in ("io/apb.xdl", "panel/cells/flags.xdl", "package.toml"):
+    for name in ("io/apb.xum", "panel/cells/flags.xum", "package.toml"):
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("unselected\n")
@@ -41,13 +41,13 @@ def install(top, root):
 def isolated(root, compiler, paths):
     # Keep the working directory at the same absolute location for source maps.
     command = ["bwrap", "--unshare-all", "--die-with-parent", "--clearenv",
-               "--ro-bind", compiler, "/xdl", "--dir", root]
+               "--ro-bind", compiler, "/xumi", "--dir", root]
     for path in paths:
         command += ["--ro-bind", path, path]
     for path in root.iterdir():
         if path.name not in {"Makefile", "out"}:
             command += ["--ro-bind", path, path]
-    return [*command, "--chdir", root, "/xdl"]
+    return [*command, "--chdir", root, "/xumi"]
 
 
 def check_trace(output, vectors):
@@ -62,7 +62,7 @@ def check_trace(output, vectors):
 
 def failures(root, run, compiler, top, key, make):
     """Inject one fault at a time and restore the same inputs and lock."""
-    source = [top + ".xdl", "--library-root", "lib/1", "--library-root", "protocol"]
+    source = [top + ".xum", "--library-root", "lib/1", "--library-root", "protocol"]
     flags = [*source, "--extension", "cells/1"]
     image = ["--image", "LEVELS=levels.hex"] if top == "calibrator" else []
     records = {}
@@ -114,7 +114,7 @@ def consumer(base, top, compiler, paths):
     staged = base / "prepared"
     root = base / "outside project"
     install(top, staged)
-    make = ["make", "-s", f"XDL={compiler}", f"TOP={top}"]
+    make = ["make", "-s", f"XUMI={compiler}", f"TOP={top}"]
 
     def run(*args, error=None, cwd=root):
         proc = subprocess.run(args, cwd=cwd, env=dict(os.environ, LC_ALL="C"),
@@ -155,9 +155,9 @@ def consumer(base, top, compiler, paths):
         check_trace(trace, vectors)
         graph = json.loads((root / lock / "sources.json").read_text())
         selected = {item["key"]: item["path"] for item in graph["bindings"]}
-        require(selected == {key: f"lib/{lib}/" + key.replace(".", "/") + ".xdl",
-                             "io.apb": "protocol/io/apb.xdl",
-                             "panel.cells.flags": f"cells/{cell}/flags.xdl"}, selected)
+        require(selected == {key: f"lib/{lib}/" + key.replace(".", "/") + ".xum",
+                             "io.apb": "protocol/io/apb.xum",
+                             "panel.cells.flags": f"cells/{cell}/flags.xum"}, selected)
         artifacts = {k: (root / "out" / k).read_text() for k in OUTPUTS}
         package = json.loads((root / lock / "cells.lock").read_text())
         require(package == json.loads(artifacts["panel.binding"])["lock"], "wrong cell lock")
@@ -168,7 +168,7 @@ def consumer(base, top, compiler, paths):
                     "original lock changed")
             break
 
-        command = [*isolated(root, compiler, paths), top + ".xdl", "--library-root", f"lib/{lib}",
+        command = [*isolated(root, compiler, paths), top + ".xum", "--library-root", f"lib/{lib}",
                    "--library-root", "protocol", "--extension", f"cells/{cell}",
                    "--extension-lock", f"{lock}/cells.lock"]
         if top == "calibrator":
@@ -202,6 +202,11 @@ if __name__ == "__main__":
         with TemporaryDirectory(dir="/tmp") as tmp:
             results[design] = consumer(Path(tmp), design, binary, shared)
     if options.check:
-        require(results == json.loads(REPORT.read_text()), "off-tree evidence changed")
+        # The historical lock and diagnostics use the original source suffix.
+        # Reject any stale filename in the current output before comparison.
+        observed = json.dumps(results)
+        require(".xdl" not in observed, "legacy source in current output")
+        archived_names = json.loads(observed.replace(".xum", ".xdl"))
+        require(archived_names == json.loads(REPORT.read_text()), "off-tree evidence changed")
     else:
         print(json.dumps(results, ensure_ascii=False, sort_keys=True, indent=2))

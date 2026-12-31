@@ -16,12 +16,12 @@
 
 ## 复测入口
 
-从仓库根执行。输入单测只需 Python 3.10+，完整回放需要当前构建的 XDL、Icarus 和 Yosys。外部参考工具与固定版本见 [R0](../README.md)。
+从仓库根执行。输入单测只需 Python 3.10+，完整回放需要当前构建的 Xumi、Icarus 和 Yosys。外部参考工具与固定版本见 [R0](../README.md)。
 
 ```sh
 python3 -m unittest discover -s experiments/rv32 -t .
 cargo build --release --locked
-python3 -m experiments.rv32.core --compiler target/release/xdl --json target/r2.json
+python3 -m experiments.rv32.core --compiler target/release/xumi --json target/r2.json
 ```
 
 默认使用已核对的装载字节，在本地跑解释器、两种 RTL 和两份综合网表。运行器用 POSIX 计时器限制交互时间。完整复测在 Linux 进行，需 LLVM 21、`llvm-config` 和 [R0](../README.md) 的固定工具。以下假定 `PICO` 指向指定修订，`sail_riscv_sim` 及 `ld.lld-21` 已在 PATH。
@@ -30,9 +30,9 @@ python3 -m experiments.rv32.core --compiler target/release/xdl --json target/r2.
 set -e
 out=$(mktemp -d)
 cargo build --release --locked
-cp target/release/xdl "$out/default"
+cp target/release/xumi "$out/default"
 cargo build --release --locked --features llvm-orc
-cp target/release/xdl "$out/jit"
+cp target/release/xumi "$out/jit"
 python3 -m experiments.rv32 --pico "$PICO" --keep "$out/r0" --json "$out/r0.json"
 python3 -m experiments.rv32.core.references --pico "$PICO"
 python3 -m experiments.rv32.core --compiler "$out/default" --orc "$out/jit" \

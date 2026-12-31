@@ -7,7 +7,7 @@ from ...round1.indices.layout import Index, pack
 from ...syntax.verify_rtl import ROOT
 
 RAM = FROZEN_ROOT / "examples/storage/ram.xdl"
-MANUAL = Path(__file__).with_name("manual.xdl")
+MANUAL = Path(__file__).with_name("manual.xum")
 LEAF = "Ram$W$8$D$3"
 COUNTS = (1, 3, 4)
 MODES = ("fixed", "chain", "tree")

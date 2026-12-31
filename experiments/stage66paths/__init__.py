@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 
 from extensions.ice40.ram import paths
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage66route import PERIODS
 
 PERIODS_PS = {k: v*1000 for k, v in PERIODS.items()}

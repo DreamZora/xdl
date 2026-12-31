@@ -1,28 +1,28 @@
 //! Elaborate fresh source snapshots. The expectations are independent of RTL and simulation.
 use std::collections::BTreeMap;
-use xdl::project::{Build, Project};
+use xumi::project::{Build, Project};
 
-const PAIR: &str = include_str!("../examples/hierarchy/Pair.xdl");
-const LANE: &str = include_str!("../examples/hierarchy/Lane.xdl");
-const COUNTER: &str = include_str!("../examples/counter/next.xdl");
+const PAIR: &str = include_str!("../examples/hierarchy/Pair.xum");
+const LANE: &str = include_str!("../examples/hierarchy/Lane.xum");
+const COUNTER: &str = include_str!("../examples/counter/next.xum");
 const GATE: &str = "module Gate[W:pos=8, X:pos=W*2](in a:uint[W], out y:uint[W])
     where W <= 16
     where X == W * 2
     { drive y = a }";
 
-fn build(top: &str, libs: &[(&str, &str)], params: &[(&str, u32)]) -> xdl::Result<Build> {
-    let mut files = BTreeMap::from([("top.xdl".into(), top.into())]);
+fn build(top: &str, libs: &[(&str, &str)], params: &[(&str, u32)]) -> xumi::Result<Build> {
+    let mut files = BTreeMap::from([("top.xum".into(), top.into())]);
     for &(path, text) in libs {
         files.insert(path.into(), text.into());
     }
     let overrides = params.iter().map(|&(k, v)| (k.into(), v.into())).collect();
-    Project::default().build(&files, "top.xdl", &overrides)
+    Project::default().build(&files, "top.xum", &overrides)
 }
 
-fn pair(top: &str, lane: &str, width: u32) -> xdl::Result<Build> {
+fn pair(top: &str, lane: &str, width: u32) -> xumi::Result<Build> {
     build(
         top,
-        &[("lane.xdl", lane), ("leaf.xdl", COUNTER)],
+        &[("lane.xum", lane), ("leaf.xum", COUNTER)],
         &[("W", width)],
     )
 }
@@ -43,9 +43,9 @@ fn forwarded_parameter_is_checked_at_the_child_with_the_call_path() {
     }
     let e = pair(PAIR, LANE, 33).unwrap_err();
     assert_eq!(e.code, "E_CONSTRAINT");
-    assert_eq!(e.source.as_deref(), Some("lane.xdl"));
+    assert_eq!(e.source.as_deref(), Some("lane.xum"));
     assert_eq!((e.at.line, e.at.column), (3, 3));
-    for part in ["Pair.wide", "top.xdl:8:14", "W <= 64", "66 <= 64"] {
+    for part in ["Pair.wide", "top.xum:8:14", "W <= 64", "66 <= 64"] {
         assert!(e.message.contains(part), "missing {part}: {e:?}");
     }
 }
@@ -115,7 +115,7 @@ fn pins_and_parameters_are_bound_by_name_and_checked_at_the_call() {
     let nested = LANE.replace("clear = 0", "typo = 0");
     let e = pair(PAIR, &nested, 8).unwrap_err();
     assert_eq!(e.code, "E_PORT");
-    assert_eq!(e.source.as_deref(), Some("lane.xdl"));
+    assert_eq!(e.source.as_deref(), Some("lane.xum"));
     assert_eq!(e.at.line, 5);
     assert!(e.message.contains("Pair.narrow.counter"), "{e:?}");
     assert!(e.message.contains("Counter$W$8"), "{e:?}");
@@ -151,7 +151,7 @@ fn caller_scope_defaults_and_formal_order_determine_the_specialization() {
 #[test]
 fn combinational_children_use_the_enclosing_domain_even_with_release_chains() {
     let comb = "module Gate(in x:bit,out y:bit){drive y=!x}";
-    let phases = include_str!("../examples/clocks/phases.xdl");
+    let phases = include_str!("../examples/clocks/phases.xum");
     let async_reset = "module T(in c:clock, in r:reset, in x:bit @d, out q:bit @d){
         domain d=rising(c) reset async high(r)
         sync d { reg v:bit=0 next v=x drive q=v }
@@ -198,9 +198,9 @@ fn unreachable_bodies_are_skipped_but_all_module_names_must_be_unique() {
 fn cycles_are_rejected_even_if_the_parameter_would_change() {
     let a = "module A[W:pos=1](out q:bit){inst b=B[W=W]() drive q=b.q}";
     let b = "module B[W:pos=1](out q:bit){inst a=A[W=W+1]() drive q=a.q}";
-    let e = build(a, &[("b.xdl", b)], &[]).unwrap_err();
+    let e = build(a, &[("b.xum", b)], &[]).unwrap_err();
     assert_eq!(e.code, "E_CYCLE");
-    assert_eq!(e.source.as_deref(), Some("b.xdl"));
+    assert_eq!(e.source.as_deref(), Some("b.xum"));
     assert!(e.message.contains("A.b.a"), "{e:?}");
 }
 
@@ -210,7 +210,7 @@ fn a_clocked_child_requires_a_compatible_parent_even_with_all_pins_supplied() {
         domain a=rising(c) reset none
         sync a { reg v:bit next v=d drive q=v }
     }";
-    let libs = [("delay.xdl", delay)];
+    let libs = [("delay.xum", delay)];
     for (body, code) in [
         ("inst u=Delay(c=clk,d=x) drive y=u.q", "E_CLOCK"),
         (

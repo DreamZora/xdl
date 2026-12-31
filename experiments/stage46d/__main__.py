@@ -26,7 +26,7 @@ def jobs():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xumi")
     parser.add_argument("--orc", type=Path)
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--quick", action="store_true")

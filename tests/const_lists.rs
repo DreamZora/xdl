@@ -1,14 +1,14 @@
 //! Configuration lists exist before elaboration; unlike hardware arrays,
 //! selecting an item cannot introduce registers or muxes.
 use std::collections::BTreeMap;
-use xdl::{
+use xumi::{
     compile,
     ir::{Op, Type},
     sim::{Interpreter, Values},
 };
 
 fn reject(source: &str, code: &str, token: &str) {
-    let e = compile("test.xdl", source, &Values::new()).unwrap_err();
+    let e = compile("test.xum", source, &Values::new()).unwrap_err();
     assert_eq!(e.code, code, "{e:?}");
     let line = source.lines().nth(e.at.line - 1).unwrap();
     assert_eq!(&line[e.at.column - 1..e.at.end_column - 1], token, "{e:?}");
@@ -26,7 +26,7 @@ fn parameterized_table_and_nested_prefixes_are_static() {
         drive count=N
     }";
     for b in [2u32, 8, 33] {
-        let d = compile("w.xdl", source, &BTreeMap::from([("B".into(), b.into())])).unwrap();
+        let d = compile("w.xum", source, &BTreeMap::from([("B".into(), b.into())])).unwrap();
         assert_eq!(d.parameters.len(), 1);
         assert_eq!(d.signals[0].ty, Type::Uint(4 * b as usize));
         assert_eq!(d.nodes.len(), 3);
@@ -39,7 +39,7 @@ fn parameterized_table_and_nested_prefixes_are_static() {
     }
     let overrides = Values::from([("L".into(), 1u8.into())]);
     assert_eq!(
-        compile("w.xdl", source, &overrides).unwrap_err().code,
+        compile("w.xum", source, &overrides).unwrap_err().code,
         "E_PARAM"
     );
 }
@@ -99,11 +99,11 @@ fn table_references_obey_layout_order_and_header_scope() {
         struct Tag { data:uint[$at(W,1)] }
         drive x=$at(L,0)
     }";
-    let d = compile("tag.xdl", source, &Values::new()).unwrap();
+    let d = compile("tag.xum", source, &Values::new()).unwrap();
     assert_eq!(d.signals[0].ty, Type::Uint(4));
     reject(&source.replace("$sum(L)", "$sum(W)"), "E_CONST", "W");
     let cycle = source.replace("$at(W,1)", "$at(L,1)");
-    let e = compile("tag.xdl", &cycle, &Values::new()).unwrap_err();
+    let e = compile("tag.xum", &cycle, &Values::new()).unwrap_err();
     assert_eq!(e.code, "E_CONST_CYCLE");
     assert!(e.message.contains("Tag") && e.message.contains("L"));
 }
@@ -111,7 +111,7 @@ fn table_references_obey_layout_order_and_header_scope() {
 #[cfg(feature = "static-generate")]
 #[test]
 fn specialization_edits_and_dead_branches_retain_correct_constants() {
-    use xdl::project::Project;
+    use xumi::project::Project;
     let template = "module T[const W=[1,2,3]](in a:uint[$sum(W)],out b:uint[$sum(W)]) {
         for i in $len(W) {
             let part[i]=slice(a,$offset(W,i+1)-1,$offset(W,i))

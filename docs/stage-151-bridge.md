@@ -4,12 +4,12 @@
 
 ## 接线与约束
 
-用显式库根导入 [`io.ahb_apb`](../experiments/stage151/bridge/lib/io/ahb_apb.xdl)。[桥](../experiments/stage151/bridge/lib/io/bridge.xdl)按接受地址保存方向、字地址和掩码，写数据用当前数据相位的 HWDATA。相较第 97 阶段的[固定拍数适配](stage-97-protocols-ahb.md)，完成由目标的 PREADY 决定。每笔一次准备、一次或多次访问。首个成功访问沿也是 AHB-Lite 完成沿。发生目标错误时，在 APB 完成沿返回第一拍 ERROR，下一拍 PSEL 已撤销，返回第二拍 ERROR。桥内拒绝则不启动 APB，也分两拍返回错误。
+用显式库根导入 [`io.ahb_apb`](../experiments/stage151/bridge/lib/io/ahb_apb.xum)。[桥](../experiments/stage151/bridge/lib/io/bridge.xum)按接受地址保存方向、字地址和掩码，写数据用当前数据相位的 HWDATA。相较第 97 阶段的[固定拍数适配](stage-97-protocols-ahb.md)，完成由目标的 PREADY 决定。每笔一次准备、一次或多次访问。首个成功访问沿也是 AHB-Lite 完成沿。发生目标错误时，在 APB 完成沿返回第一拍 ERROR，下一拍 PSEL 已撤销，返回第二拍 ERROR。桥内拒绝则不启动 APB，也分两拍返回错误。
 
 - 单一返回路径、同一上升沿和同步高复位，复位优先取消未完成事务。无 HSEL 多路复用、异步复位转换、突发或跨钟。主机仅发 IDLE、NONSEQ，非锁定 SINGLE、HPROT=3，APB PPROT=1。等待时保持地址请求和本笔写数据。
 - 32 位小端。读仅支持对齐整字，避免窄读影响整字读清。写可按字节、半字和整字自然对齐；地址低两位决定 PSTRB，保留其余 30 位。窄写由主机将数据放到对应字节。桥不保存地址表，也不确定哪个寄存器有副作用。
-- [工程](../experiments/stage151/bridge/window.xdl)复用 [APB 适配器](../experiments/stage123/bus/apb_panel.xdl)与 [APB 端点](../experiments/stage97/protocols/apb/lib/io/endpoint.xdl)。从 [panel.toml](../experiments/stage123/panel.toml) 同时生成电路和 C、Rust 访问定义。把增益从 0 移至 16 后，两个软件偏移跟随变化，高位别名、旧地址和写只读寄存器均失败，桥不需要改动。
-- [可复用监测器](../experiments/stage151/bridge/lib/io/monitor.xdl)只采样引脚，用 `--verify` 检查准备、等待中的命令稳定性、响应时点、读掩码和两拍错误。它不推断寄存器值或主机意图。七条断言和三条覆盖均在每份完整轨迹命中。
+- [工程](../experiments/stage151/bridge/window.xum)复用 [APB 适配器](../experiments/stage123/bus/apb_panel.xum)与 [APB 端点](../experiments/stage97/protocols/apb/lib/io/endpoint.xum)。从 [panel.toml](../experiments/stage123/panel.toml) 同时生成电路和 C、Rust 访问定义。把增益从 0 移至 16 后，两个软件偏移跟随变化，高位别名、旧地址和写只读寄存器均失败，桥不需要改动。
+- [可复用监测器](../experiments/stage151/bridge/lib/io/monitor.xum)只采样引脚，用 `--verify` 检查准备、等待中的命令稳定性、响应时点、读掩码和两拍错误。它不推断寄存器值或主机意图。七条断言和三条覆盖均在每份完整轨迹命中。
 
 ## 从真实引脚查首差
 
@@ -19,7 +19,7 @@
 
 | 注错 | 首个可见差异 |
 | --- | --- |
-| version 与 pending 重叠 | `xdl regmap` 报 `E_REGMAP`，定位 0x8 两个条目，未发布文件 |
+| version 与 pending 重叠 | `xumi regmap` 报 `E_REGMAP`，定位 0x8 两个条目，未发布文件 |
 | 缺少桥库根 | `E_IMPORT` 指向 `io.ahb_apb`，恢复显式路径后编译 |
 | 等待中翻转 HWDATA 最低位 | 监测器在第 5 拍沿前报 `command` |
 | 复用下一笔地址 | 第 7 拍沿前 PADDR 应为 0，实为 12 |

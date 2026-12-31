@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.replay import pack, prepare
+from xumi_tools.replay import pack, prepare
 from . import DUT, export, reference
 
 

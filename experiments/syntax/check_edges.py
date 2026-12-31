@@ -127,7 +127,7 @@ endmodule
 
 
 def phases(work, target="sv"):
-    design = compile_source((ROOT / "examples/clocks/phases.xdl").read_text())
+    design = compile_source((ROOT / "examples/clocks/phases.xum").read_text())
     write_dut(work, design.rtl(target=target), target)
     (work / "tb.sv").write_text(PHASES_TB)
     run_tb(work, target)
@@ -141,7 +141,7 @@ def main(target="sv"):
     with TemporaryDirectory() as tmp:
         phases(Path(tmp), target)
         for mode in ("rising", "falling", "both", "high", "low"):
-            source = ROOT / "examples/clocks" / f"{mode}.xdl"
+            source = ROOT / "examples/clocks" / f"{mode}.xum"
             verify(Path(tmp), mode, compile_source(source.read_text()), target)
             result = "synthesis rejected as expected" if mode == "both" else "synthesis passed"
             print(f"{mode}: simulation passed, {result}")

@@ -38,8 +38,8 @@ pub(crate) fn distinct<'a>(
 }
 
 // Image contents carry a logical source name and the init declaration as
-// secondary context. Missing bindings instead point directly at XDL text.
-pub(crate) fn source<'a>(paths: &'a Paths, top: &'a str, e: &'a xdl::Error) -> &'a str {
+// secondary context. Missing bindings instead point directly at Xumi text.
+pub(crate) fn source<'a>(paths: &'a Paths, top: &'a str, e: &'a xumi::Error) -> &'a str {
     let file = e.source.as_deref().unwrap_or(top);
     if e.code == "E_IMAGE" && e.context.as_ref().is_some_and(|c| c.secondary.is_some()) {
         if let Some(path) = paths.get(file) {

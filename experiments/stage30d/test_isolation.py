@@ -9,14 +9,14 @@ import tempfile
 import unittest
 
 from experiments.legacy_release import ROOT as V1
-from xdl_tools.resources.difference import compare
-from xdl_tools.timing import TYPICAL, mapping
+from xumi_tools.resources.difference import compare
+from xumi_tools.timing import TYPICAL, mapping
 
 ROOT = Path(__file__).resolve().parents[2]
-COMPILER = Path(os.environ.get("XDL_COMPILER", ROOT / "target/release/xdl")).resolve()
-LIBERTY = os.environ.get("XDL_LIBERTY")
+COMPILER = Path(os.environ.get("XUMI_COMPILER", ROOT / "target/release/xumi")).resolve()
+LIBERTY = os.environ.get("XUMI_LIBERTY")
 PROBE = ROOT / "experiments/stage30c"
-PICK = V1 / "stdlib/std/XFirstOne.xdl"
+PICK = V1 / "stdlib/std/XFirstOne.xum"
 
 
 class Isolation(unittest.TestCase):
@@ -25,10 +25,10 @@ class Isolation(unittest.TestCase):
         self.assertTrue(script.startswith(mapping.read_design("Probe") + "synth "))
         self.assertNotIn("raw.json", script)
 
-    @unittest.skipUnless(COMPILER.is_file(), "build xdl or set XDL_COMPILER")
+    @unittest.skipUnless(COMPILER.is_file(), "build xumi or set XUMI_COMPILER")
     def test_resource_commands_and_incompatible_reports(self):
         result = json.loads(subprocess.check_output(
-            [sys.executable, "-m", "xdl_tools", "resources", "examples/storage/rom.xdl",
+            [sys.executable, "-m", "xumi_tools", "resources", "examples/storage/rom.xum",
              "--image", "CODE=examples/storage/rom.hex", "--synth", "all", "--compiler", COMPILER],
             cwd=ROOT, timeout=90))
         self.assertEqual(set(result["generic"]), {"sv", "v", "rtlil", "gates"})
@@ -42,16 +42,16 @@ class Isolation(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "different synthesis commands"):
                 compare(legacy, result)
 
-    @unittest.skipUnless(LIBERTY and COMPILER.is_file(), "set XDL_LIBERTY and build xdl")
+    @unittest.skipUnless(LIBERTY and COMPILER.is_file(), "set XUMI_LIBERTY and build xumi")
     def test_public_timing_matches_isolated_65bit_netlist(self):
         evidence = json.loads((PROBE / "report.json").read_bytes())
         expected = next(row for row in evidence["rows"] if row["name"] == "original"
                         and row["width"] == 65 and row["fmt"] == "rtlil")
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
-            args = [sys.executable, "-m", "xdl_tools", "timing", PROBE / "Probe.xdl",
-                    "--compiler", COMPILER, "--lib", PICK, "--timing", PROBE / "probe.xdlt",
-                    "-P", "W=65", "--target", ROOT / "examples/stage10/xdl.toml",
+            args = [sys.executable, "-m", "xumi_tools", "timing", PROBE / "Probe.xum",
+                    "--compiler", COMPILER, "--lib", PICK, "--timing", PROBE / "probe.xumt",
+                    "-P", "W=65", "--target", ROOT / "examples/stage10/xumi.toml",
                     "--liberty", LIBERTY, "--corner", TYPICAL]
 
             def invoke(*extra):

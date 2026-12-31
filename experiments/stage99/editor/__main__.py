@@ -10,8 +10,8 @@ import sys
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns, sleep
 
-from xdl_tools.coverage import require
-from xdl_tools.editor.text import apply_changes, path_of, line_range
+from xumi_tools.coverage import require
+from xumi_tools.editor.text import apply_changes, path_of, line_range
 from ...stage74edits import wire
 from ...stage74edits.measure import launch, finish, timeout
 from ...stage86edits import CACHE
@@ -64,7 +64,7 @@ class Workspace(Editor):
             for folder in (self.root, self.saved):
                 (folder / f"{n}.jsonl").write_bytes(vectors)
         self.original = self.files_on_disk()
-        self.start("--compiler-session", "persistent", "--project", self.root/"xdl.toml",
+        self.start("--compiler-session", "persistent", "--project", self.root/"xumi.toml",
                    compiler=compiler)
         self.update(TOP)
         self.update(LEAF)
@@ -254,5 +254,5 @@ def exercise(compiler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     print(json.dumps(exercise(parser.parse_args().compiler.resolve()), indent=2, ensure_ascii=False))

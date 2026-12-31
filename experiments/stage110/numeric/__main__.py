@@ -20,7 +20,7 @@ from experiments.stage46c.cases import bounded, modulo, width
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 TRIAL = ROOT / "experiments/stage97/components/lib"
-QUANTIZE = ROOT / "experiments/stage95/signed/Quantize.xdl"
+QUANTIZE = ROOT / "experiments/stage95/signed/Quantize.xum"
 
 
 def clamp(value, bits):
@@ -100,14 +100,14 @@ def reversible(n):
 
 def plans():
     for w in (1, 3, 5, 17, 65, 129):
-        yield balance(w), HERE / "balance.xdl", TRIAL
+        yield balance(w), HERE / "balance.xum", TRIAL
     for params in [(2, 1, 1), (5, 1, 4), (6, 2, 3), (10, 3, 7), (34, 8, 13), (129, 3, 64)]:
         yield quantize(*params), QUANTIZE, ROOT / "stdlib"
     for n in (1, 2, 5, 8, 17):
-        yield reversible(n), HERE / "reversible.xdl", None
-        yield replace(modulo(n), name="modulo"), TRIAL / "trial/modulo.xdl", None
+        yield reversible(n), HERE / "reversible.xum", None
+        yield replace(modulo(n), name="modulo"), TRIAL / "trial/modulo.xum", None
         if n > 1:
-            yield replace(bounded(n-1), name="bounded_counter"), TRIAL / "trial/bounded_counter.xdl", None
+            yield replace(bounded(n-1), name="bounded_counter"), TRIAL / "trial/bounded_counter.xum", None
 
 
 # Mutate only the temporary source. Every fault must pass elaboration.
@@ -173,7 +173,7 @@ def exercise(work, exe, case, path, library):
                     if case.name == "balance" else {"round_even", "narrow"})
         sources = {Path(v["source"]) for k, v in mapping.items() if k != case.name}
         folder = library / ("trial" if case.name == "balance" else "std")
-        require(sources == {folder / f"{name}.xdl" for name in expected}, sources)
+        require(sources == {folder / f"{name}.xum" for name in expected}, sources)
     costs = {}
     for target in FORMATS:
         text = run("--emit", target)

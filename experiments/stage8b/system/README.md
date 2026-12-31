@@ -1,6 +1,6 @@
 # 8b.4 原生存储整机
 
-[NativeMcu 生成器](__init__.py)把 [BootRom](../../../examples/storage/mcu/BootRom.xdl) 与 [ScratchRam](../../../examples/storage/mcu/ScratchRam.xdl) 接到原 Mcu 的两路存储接口。CPU 的请求、ROM 取指数据、RAM 写入和响应都在 XDL 内闭环。参考侧继续运行原系统模型，外设和第二主机的输入按原轨迹重放。逐拍比较在第一个偏差处停止，未检验新的外部输入序列。
+[NativeMcu 生成器](__init__.py)把 [BootRom](../../../examples/storage/mcu/BootRom.xdl) 与 [ScratchRam](../../../examples/storage/mcu/ScratchRam.xdl) 接到原 Mcu 的两路存储接口。CPU 的请求、ROM 取指数据、RAM 写入和响应都在 Xumi 内闭环。参考侧继续运行原系统模型，外设和第二主机的输入按原轨迹重放。逐拍比较在第一个偏差处停止，未检验新的外部输入序列。
 
 ## 复现
 
@@ -9,11 +9,11 @@
 ```sh
 python3 -m unittest experiments.stage8b.system.test_system
 python3 -m experiments.stage8b.system.report
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 python3 -m experiments.stage8b.system --only r4c/basic
 ```
 
-若要保留工程并检查生成的 XDL，在仓库根用以下脚本创建新的空目录。原工程的 `project.json` 保留给 Mcu，运行 NativeMcu 需使用 `case.args` 里的完整源文件和镜像绑定。
+若要保留工程并检查生成的 Xumi，在仓库根用以下脚本创建新的空目录。原工程的 `project.json` 保留给 Mcu，运行 NativeMcu 需使用 `case.args` 里的完整源文件和镜像绑定。
 
 ```sh
 python3 - <<'PYTHON'
@@ -23,15 +23,15 @@ from experiments.stage8b.system import prepare
 work = Path(mkdtemp(prefix="native-mcu-", dir="target")).resolve()
 case = prepare(work, "r6a2", "irq")
 print(work)
-print(" ".join([str(Path("target/release/xdl").resolve()), *case.args, "--emit", "sv"]))
+print(" ".join([str(Path("target/release/xumi").resolve()), *case.args, "--emit", "sv"]))
 PYTHON
 ```
 
 在所打印的目录下执行第二行命令即可查看 SV。复跑完整[解释器与端点报告](../../../docs/measurements/storage-system.json)需要[固件工具链](../mcu/README.md#复现)、Icarus、Yosys 和带 [LLVM ORC](../simulation/README.md) 的第二个二进制。加 `--build` 重新构建并审核 ELF。加 `--hardware` 对独立端点执行四种输出检查。整机综合和重放使用 [system_hw](../system_hw/README.md) 的单独入口。
 
 ```sh
-cargo build --locked --release --bin xdl --features llvm-orc --target-dir target/8b-orc
-python3 -m experiments.stage8b.system --build --hardware --orc target/8b-orc/release/xdl \
+cargo build --locked --release --bin xumi --features llvm-orc --target-dir target/8b-orc
+python3 -m experiments.stage8b.system --build --hardware --orc target/8b-orc/release/xumi \
   --json target/8b-system.json --cost target/8b-edits.json
 python3 -m experiments.stage8b.system.report --json target/8b-system.json
 diff -u docs/measurements/storage-system.json target/8b-system.json
@@ -61,6 +61,6 @@ python3 -m experiments.stage8b.system.report --hardware docs/measurements/storag
 
 ## 迭代检查
 
-[常驻会话](edits.py)在同一套 R6a.2 源文件上连续执行八步。先启动 IRQ，再重复，切换轮询程序并还原。随后修改 RAM 最后一个保护字，故意破坏第 256 行，修复，再恢复全零镜像。仅单独的编辑用例允许非零保护字。每步与新进程逐字节比较双 RTL 和完整仿真响应，失败时比较诊断。有效镜像变更必须使旧映射失效，重建范围只含对应存储和顶层。坏行要同时指向镜像文件和 XDL 声明，修复至上一个合法版本应复用仿真计划。
+[常驻会话](edits.py)在同一套 R6a.2 源文件上连续执行八步。先启动 IRQ，再重复，切换轮询程序并还原。随后修改 RAM 最后一个保护字，故意破坏第 256 行，修复，再恢复全零镜像。仅单独的编辑用例允许非零保护字。每步与新进程逐字节比较双 RTL 和完整仿真响应，失败时比较诊断。有效镜像变更必须使旧映射失效，重建范围只含对应存储和顶层。坏行要同时指向镜像文件和 Xumi 声明，修复至上一个合法版本应复用仿真计划。
 
 单次 `--cost` 只记录每步从写入两个镜像至读完响应的纳秒数。冷路径包括进程启动，暖路径保持同一进程，两者交替先后。计时排除向量生成、响应解码和进程退出。机器并发负载可能影响结果，不据此推断加速比。

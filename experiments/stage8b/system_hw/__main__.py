@@ -13,7 +13,7 @@ from .structure import DEPTH
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, help="XDL binary. With --check, also reproduce all exports")
+    parser.add_argument("--compiler", type=Path, help="Xumi binary. With --check, also reproduce all exports")
     parser.add_argument("--only", choices=CASES, action="append")
     parser.add_argument("--target", choices=TARGETS, action="append")
     parser.add_argument("--jobs", type=int, default=1)
@@ -31,7 +31,7 @@ def main():
         parser.error("--jobs must be positive")
     if args.json and args.cost and args.json.resolve() == args.cost.resolve():
         parser.error("--json and --cost require separate files")
-    compiler = (args.compiler or Path("target/release/xdl")).resolve(strict=True)
+    compiler = (args.compiler or Path("target/release/xumi")).resolve(strict=True)
     cases = list(dict.fromkeys(args.only or CASES))
     targets = list(dict.fromkeys(args.target or TARGETS))
     inputs, results, costs = {}, {n: {} for n in cases}, {n: {} for n in cases}

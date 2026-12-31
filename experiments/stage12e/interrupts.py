@@ -3,7 +3,7 @@ from hashlib import sha256
 import json
 from types import SimpleNamespace
 
-from xdl_tools.topology import origin
+from xumi_tools.topology import origin
 
 from ..baselines.runner import execute, interface
 from ..conv.edits.session import session
@@ -22,10 +22,10 @@ def check_coordinates(folder, mapping, groups):
     if len(mapping["paths"]) != 1 + groups * 33:
         raise ValueError("incomplete IRQ hierarchy")
     for unit, role, count in (("IrqTree", "group", groups), ("IrqBank", "line", 32)):
-        path = folder / (unit + ".xdl")
+        path = folder / (unit + ".xum")
         if (mapping["definitions"][unit]["source"] != path.name
                 or mapping["sources"][path.name] != digest(path)):
-            raise ValueError(f"stale XDL map for {unit}")
+            raise ValueError(f"stale Xumi map for {unit}")
         for i in range(count):
             item = mapping["definitions"][unit]["instances"][role + str(i)]
             point = origin(path, item["source"]["line"])
@@ -50,8 +50,8 @@ def irq(work, binary, groups, quick):
     interrupt_project(work, groups)
     top, graph, _ = model.design(groups)
     rows, events = model.suite(groups, quick=False)
-    sources = tuple(work / f"{name}.xdl" for name in graph)
-    cmd = [binary, "IrqTree.xdl", "--lib", "IrqBank.xdl", "--lib", "IrqCell.xdl"]
+    sources = tuple(work / f"{name}.xum" for name in graph)
+    cmd = [binary, "IrqTree.xum", "--lib", "IrqBank.xum", "--lib", "IrqCell.xum"]
     mapping = json.loads(success(invoke(work, cmd, "--emit", "netmap")))
     check_coordinates(work, mapping, groups)
     faults = {}
@@ -95,9 +95,9 @@ def walk(work, binary):
             interrupt_project(work, groups)
             rows, _ = model.suite(groups, quick=False)
             (work / "read.jsonl").write_text(vectors(rows))
-            files = {path.name: path.read_text() for path in work.glob("*.xdl")}
+            files = {path.name: path.read_text() for path in work.glob("*.xum")}
             files["read.jsonl"] = (work / "read.jsonl").read_text()
-            req = message("IrqTree.xdl", files, ["map", "sv", "v", "rtlil", "gates"])
+            req = message("IrqTree.xum", files, ["map", "sv", "v", "rtlil", "gates"])
             reply = request(warm, req)
             definitions = {"IrqTree", "IrqBank", "IrqCell"}
             rebuilt = {"IrqTree"} if history else definitions

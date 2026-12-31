@@ -2,7 +2,7 @@
 
 主机在 `host_clk` 上升沿接受命令，现场在 `zone_clk` 下降沿更新各区阀门。两个异步 FIFO 分别携带订单与回执。只有现场实际执行订单，才应从请求队列取出订单并排入带标签的回执。现场可暂停发单或跳闸，主机可停止取回执。两域共用低有效异步复位，分别同步释放；复位会清除现场计时并取消两条队列中尚未交付的记录。
 
-[工程](project/)含五份 XDL。三题独立，从同一工程覆盖各自的 `start/` 文件开始，不能把上一题的改动带入下一题。每题 `case.json` 列明顶层、查询起点和允许改动的文件，`solution/` 只放改动文件。
+[工程](project/)含五份 Xumi。三题独立，从同一工程覆盖各自的 `start/` 文件开始，不能把上一题的改动带入下一题。每题 `case.json` 列明顶层、查询起点和允许改动的文件，`solution/` 只放改动文件。
 
 | 任务 | 公开输入如何区分起点和参考解 |
 | --- | --- |
@@ -15,17 +15,17 @@
 从仓库根运行，`x` 是解包程序的绝对路径。起点先报事件 34 首差，审阅参考稿通过 42 个事件，再次运行原稿仍有相同首差。无需改写原文件。
 
 ```sh
-x="$PWD/target/release/xdl"
+x="$PWD/target/release/xumi"
 d="$PWD/experiments/stage165/control"
 base=$(mktemp)
 (
     cd "$d/project" || exit 1
-    set -- ../fix/start/station.xdl --lib zone_row.xdl --lib lane.xdl \
-        --lib countdown.xdl --lib indicator.xdl
+    set -- ../fix/start/station.xum --lib zone_row.xum --lib lane.xum \
+        --lib countdown.xum --lib indicator.xum
     "$x" "$@" --events ../fix/public.jsonl || test "$?" = 1
     "$x" assist "$@" --review ../fix/review.json --path ready > "$base"
     "$x" assist "$@" --review ../fix/review.json --path ready --full --baseline "$base" \
-        --replace ../fix/start/station.xdl=../fix/solution/station.xdl
+        --replace ../fix/start/station.xum=../fix/solution/station.xum
     "$x" "$@" --events ../fix/public.jsonl || test "$?" = 1
 )
 rm "$base"

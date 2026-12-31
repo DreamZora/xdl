@@ -45,7 +45,7 @@ def hardware(work, command, data, graph, target, mapping, fault):
     check_ports(raw[top], dict(clk=1, **case.ports[0]), case.ports[1])
     if data.name == "video":
         window = SimpleNamespace(top=graph[top]["window"], width=7, bits=8)
-        file = next(p for p in mapping["sources"] if p.endswith("Window.xdl"))
+        file = next(p for p in mapping["sources"] if p.endswith("Window.xum"))
         placement((work / file).read_text(), text, window, target, mapping)
         (audit_gates if target == "gates" else audit_banks)(window, raw[window.top])
     if target in ALLOWED:

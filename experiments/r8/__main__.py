@@ -44,7 +44,7 @@ def main():
     options = parser.parse_args()
     if options.verify and options.orc is None:
         parser.error("--verify requires the ORC build to reproduce the unsupported-engine check")
-    with TemporaryDirectory(prefix="xdl-r8-") as work:
+    with TemporaryDirectory(prefix="xumi-r8-") as work:
         report = run(options.compiler.resolve(), options.orc.resolve() if options.orc else None, Path(work))
     data = json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
     if options.verify and data != Path(__file__).with_name("results.json").read_text():

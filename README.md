@@ -1,4 +1,4 @@
-<h1 align="center">XDL</h1>
+<h1 align="center">Xumi</h1>
 
 <p align="center">
   <strong>简体中文</strong> ·
@@ -28,6 +28,7 @@
   <a href="stdlib/README.md">标准库</a> ·
   <a href="examples/">示例</a> ·
   <a href="integrations/xmake/README.md">Xmake</a> ·
+  <a href="docs/xumi-migration.md">改名迁移</a> ·
   <a href="docs/roadmap.md">路线图</a>
 </p>
 
@@ -37,11 +38,11 @@
 
 ![复位释放后，LED 在 250 ms 和 750 ms 点亮，在 500 ms 和 1000 ms 熄灭](examples/blink/cycle.svg)
 
-[LED](examples/blink/compare/Blink.xdl) 每 **12,500,000** 个上升沿翻转一次，亮、灭各 250 ms。
+[LED](examples/blink/compare/Blink.xum) 每 **12,500,000** 个上升沿翻转一次，亮、灭各 250 ms。
 
-<a name="blink-xdl"></a>
+<a name="blink-xumi"></a>
 
-```xdl
+```xumi
 module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
     in clk: clock, in rst: bit, out led: bit
 ) {
@@ -63,17 +64,17 @@ module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
 
 <a name="hardware-diff"></a>
 
-在仓库根目录构建 `xdl`，导出 RTL 和网表并仿真，[无需 Scala 或 Python](docs/python-independence.md)：
+在仓库根目录构建 `xumi`，导出 RTL 和网表并仿真，[无需 Scala 或 Python](docs/python-independence.md)：
 
 ```sh
-cargo build --release --locked --bin xdl
-f=examples/blink/compare/Blink.xdl
-target/release/xdl "$f" --emit sv    -o target/Blink.sv
-target/release/xdl "$f" --emit v     -o target/Blink.v
-target/release/xdl "$f" --emit rtlil -o target/Blink.il
-target/release/xdl "$f" --emit gates -o target/Blink.gates.il
-target/release/xdl "$f" -P CLK_HZ=12 --sim examples/blink/cycle.jsonl
-target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
+cargo build --release --locked --bin xumi
+f=examples/blink/compare/Blink.xum
+target/release/xumi "$f" --emit sv    -o target/Blink.sv
+target/release/xumi "$f" --emit v     -o target/Blink.v
+target/release/xumi "$f" --emit rtlil -o target/Blink.il
+target/release/xumi "$f" --emit gates -o target/Blink.gates.il
+target/release/xumi "$f" -P CLK_HZ=12 --sim examples/blink/cycle.jsonl
+target/release/xumi diff "$f" "$f" --new -P BLINK_HZ=1
 ```
 
 [12 Hz 短测](examples/blink/cycle.jsonl)：第 4 拍亮，第 7 拍灭。[闪烁频率减半](docs/stage-113.md)：计数器从 24 位增至 25 位。
@@ -180,49 +181,49 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 ### 漏接 `last`，什么时候能发现？
 
-![XDL 和 SpinalHDL 在生成 RTL 前分别报字段缺失、寄存器未赋值；Chisel 和 Veryl 生成了 RTL，仿真第 45 步才发现 last 应为 1、实际为 0。](docs/measurements/hdl-2026-12-30/language.svg)
+![Xumi 和 SpinalHDL 在生成 RTL 前分别报字段缺失、寄存器未赋值；Chisel 和 Veryl 生成了 RTL，仿真第 45 步才发现 last 应为 1、实际为 0。](docs/measurements/hdl-2026-12-30/language.svg)
 
 在[双时钟记录器](experiments/stage136/README.md)中故意漏接 A 路的帧尾标志。两份 Scala 实现原本整组连接，[注错时](experiments/stage136/faults.py#L82-L89)先拆成逐字段赋值。
 
 ### 迭代性能：从改参到验证通过
 
-[9 位乘加器](experiments/stage94/README.md)，101 次改参的中位数。左列是生成 SV 的时间，右列包含生成、Icarus 编译和 256 步验证。XDL V1 和 JVM 常驻，CLI 每次重启。
+[9 位乘加器](experiments/stage94/README.md)，101 次改参的中位数。左列是生成 SV 的时间，右列包含生成、Icarus 编译和 256 步验证。Xumi V1 和 JVM 常驻，CLI 每次重启。
 
-![XDL 常驻生成 SV 用 0.248 ms，验完共 8.966 ms。常驻 SpinalHDL、Chisel 验完为 14.394、21.410 ms；重启 CLI 时 XDL、Veryl 为 10.354、15.732 ms。](docs/measurements/hdl-2026-12-30/mac.svg)
+![Xumi 常驻生成 SV 用 0.248 ms，验完共 8.966 ms。常驻 SpinalHDL、Chisel 验完为 14.394、21.410 ms；重启 CLI 时 Xumi、Veryl 为 10.354、15.732 ms。](docs/measurements/hdl-2026-12-30/mac.svg)
 
 [5 位乘加器](docs/measurements/hdl-2026-12-30/warm.csv)验 256 步，[双时钟记录器](docs/measurements/hdl-2026-12-30/recorder.csv)改回 6 位标签后验 3,120 步。两列分别取 101 次、11 次中位数，均为总耗时。
 
-![5 位乘加 / 双钟记录器（ms）：XDL 常驻 8.628 / 25.249，SpinalHDL 13.645 / 44.058，Chisel 21.131 / 51.139，XDL CLI 9.944 / 26.396，Veryl CLI 15.627 / 35.927。](docs/measurements/hdl-2026-12-30/workloads.svg)
+![5 位乘加 / 双钟记录器（ms）：Xumi 常驻 8.628 / 25.249，SpinalHDL 13.645 / 44.058，Chisel 21.131 / 51.139，Xumi CLI 9.944 / 26.396，Veryl CLI 15.627 / 35.927。](docs/measurements/hdl-2026-12-30/workloads.svg)
 
 ### 冷启动、常驻首次请求与峰值内存
 
 [冷启动](docs/measurements/hdl-2026-12-30/edits.csv)取 7 轮中位数，横轴为对数刻度。构建、交换乘数、端口改名和修复均计到验证通过；诊断只计到首次报出未定义变量。Scala 每轮重新编译。
 
-![冷启动（ms），依图中行序： XDL 10.869 / 10.587 / 10.807 / 3.526 / 10.916；Veryl 16.052 / 16.298 / 16.117 / 7.889 / 16.519；SpinalHDL 2439.354 / 2425.987 / 2554.429 / 1198.863 / 2488.262；Chisel 2529.648 / 2535.706 / 2547.176 / 1238.122 / 2552.429。](docs/measurements/hdl-2026-12-30/cold.svg)
+![冷启动（ms），依图中行序： Xumi 10.869 / 10.587 / 10.807 / 3.526 / 10.916；Veryl 16.052 / 16.298 / 16.117 / 7.889 / 16.519；SpinalHDL 2439.354 / 2425.987 / 2554.429 / 1198.863 / 2488.262；Chisel 2529.648 / 2535.706 / 2547.176 / 1238.122 / 2552.429。](docs/measurements/hdl-2026-12-30/cold.svg)
 
 [常驻首次请求](docs/measurements/hdl-2026-12-30/warm.csv)计到验证通过，只测一次。CLI 每次重启，不适用（—）。右列为改参生成 SV 时的峰值内存。
 
-![常驻首次请求（ms）：XDL 8.931，SpinalHDL 554.512，Chisel 476.660。峰值 RSS（MiB）依次为 8.14、182.26、168.23；XDL CLI 7.50，Veryl CLI 24.08。](docs/measurements/hdl-2026-12-30/session.svg)
+![常驻首次请求（ms）：Xumi 8.931，SpinalHDL 554.512，Chisel 476.660。峰值 RSS（MiB）依次为 8.14、182.26、168.23；Xumi CLI 7.50，Veryl CLI 24.08。](docs/measurements/hdl-2026-12-30/session.svg)
 
 ### 五路仲裁：面积与时序
 
-[XDL 标准库版](experiments/hdl_stream/README.md)（std）比[手写版](experiments/stage94/xdl/arb.xdl)（base）少用 1 个逻辑单元。按三个布线种子的最差值比较，SpinalHDL 的同域建立路径最短。
+[Xumi 标准库版](experiments/hdl_stream/README.md)（std）比[手写版](experiments/stage94/xumi/arb.xum)（base）少用 1 个逻辑单元。按三个布线种子的最差值比较，SpinalHDL 的同域建立路径最短。
 
-![五路仲裁：XDL 标准库版 33 LC、10.539 ns，手写版 34 LC、11.869 ns；Chisel 38 LC、8.859 ns；Veryl 43 LC、11.680 ns；SpinalHDL 46 LC、8.320 ns。](docs/measurements/hdl-2026-12-30/arbiter.svg)
+![五路仲裁：Xumi 标准库版 33 LC、10.539 ns，手写版 34 LC、11.869 ns；Chisel 38 LC、8.859 ns；Veryl 43 LC、11.680 ns；SpinalHDL 46 LC、8.320 ns。](docs/measurements/hdl-2026-12-30/arbiter.svg)
 
-[完整报告与原始数据 · 2026-12-30](docs/hdl-comparison-2026-12-30.md) · XDL 1.0.1 开发版 (`abe0b15f`) · Chisel 7.17.0 · SpinalHDL 1.15.1 · Veryl 0.23.0
+[完整报告与原始数据 · 2026-12-30](docs/hdl-comparison-2026-12-30.md) · 更名前的 XDL 1.0.1 开发版 (`abe0b15f`) · Chisel 7.17.0 · SpinalHDL 1.15.1 · Veryl 0.23.0
 
 [Alpha · 四语独立修改](docs/hdl-comparison-alpha-172.md)
 
 ## 继续探索
 
-[同宽错接示例](experiments/hdl_history/README.md)：输出第 4 拍才出错，`xdl diff` 在第 2 拍就能查到状态差异。用 [`xdl trace`](docs/stage-161.md) 追到写入源头。
+[同宽错接示例](experiments/hdl_history/README.md)：输出第 4 拍才出错，`xumi diff` 在第 2 拍就能查到状态差异。用 [`xumi trace`](docs/stage-161.md) 追到写入源头。
 
 [时钟与复位](docs/clocking.md) · [存储与跨域](docs/storage.md) · [流式接口](stdlib/README.md#传递带类型的数据) · [多文件工程](docs/stage-153.md)<br>
-[静态 LLVM ORC](docs/stage-7d3.md#静态单文件构建) · [外部 RTL](docs/stage-133.md) · [编辑器](docs/stage-162.md) · [XDL 技能](.agents/skills/xdl/SKILL.md)
+[静态 LLVM ORC](docs/stage-7d3.md#静态单文件构建) · [外部 RTL](docs/stage-133.md) · [编辑器](docs/stage-162.md) · [Xumi 技能](.agents/skills/xumi/SKILL.md)
 
 ---
 
-[0.1.0 Alpha 1 · Linux x86-64](docs/0.1.0-alpha.md) · [固定 RTL 包](docs/stage-170.md) · [可改参 SV](docs/stage-171.md) · [旧版迁移](docs/stage-103-delivery-upgrade.md)
+[历史版 XDL 0.1.0 Alpha 1 · Linux x86-64](docs/0.1.0-alpha.md) · [固定 RTL 包](docs/stage-170.md) · [可改参 SV](docs/stage-171.md) · [旧版迁移](docs/stage-103-delivery-upgrade.md)
 
-XDL 自有材料采用 [NCRL 1.0 Draft 12](LICENSE)（源码可用） · [中文译本](LICENSE.zh-CN.md) · [许可范围](RIGHTS.md) · [修改版与编译产物](docs/licensing/README.md)
+Xumi 自有材料采用 [NCRL 1.0 Draft 12](LICENSE)（源码可用） · [中文译本](LICENSE.zh-CN.md) · [许可范围](RIGHTS.md) · [修改版与编译产物](docs/licensing/README.md)

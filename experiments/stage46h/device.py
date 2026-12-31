@@ -17,7 +17,7 @@ from ..stage7d.measure import digest, version
 from ..syntax.verify_rtl import run
 from .runner import HERE, IMPORT, MAC, prepare, source as original_source
 
-XDL = """import std.product as P
+XUMI = """import std.product as P
 module Mul8(in a: uint[8], in b: uint[8], out product: uint[16]) {{
     inst core = P.{component}(a = a, b = b)
     drive product = core.product
@@ -44,7 +44,7 @@ def design(work, exe, kind, complement):
     else:
         prepare(work, exe, "Products")
         component = "XSignedProduct" if complement else "XUnsignedProduct"
-        source = XDL.format(component=component)
+        source = XUMI.format(component=component)
         extra = ["--library", IMPORT]
     (work/"Mul8.xdl").write_text(source)
     return success(invoke(work, [exe, "Mul8.xdl", *extra], "--emit", "v"))
@@ -63,7 +63,7 @@ def tool_hashes(files):
 
 
 def measure(exe, model, kind, complement, dsp):
-    with TemporaryDirectory(prefix="xdl-product-ice-") as tmp:
+    with TemporaryDirectory(prefix="xumi-product-ice-") as tmp:
         work = Path(tmp)
         (work/"source.v").write_text(design(work, exe, kind, complement))
         flag = "-dsp" if dsp else ""
@@ -116,7 +116,7 @@ def plans():
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--jobs", type=int, default=2, choices=range(1, 8))
     cli.add_argument("--compare", action="store_true")
     cli.add_argument("--model", type=Path)
@@ -125,7 +125,7 @@ def main():
     exe = opts.compiler.resolve(strict=True)
     tools = {k: Path(shutil.which(k)).resolve(strict=True) for k in ("yosys", "yosys-abc", "iverilog", "vvp")}
     model = (opts.model or tools["yosys"].parents[1]/"share/yosys/ice40/cells_sim.v").resolve(strict=True)
-    files = dict(tools, xdl=exe, model=model)
+    files = dict(tools, xumi=exe, model=model)
     hashes = tool_hashes(files)
 
     def check(plan):

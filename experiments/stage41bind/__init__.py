@@ -3,7 +3,7 @@ from pathlib import Path
 from textwrap import indent
 import re
 
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from ..baselines.fixed import SOURCES
 from ..evidence import read_bytes, snapshot
 

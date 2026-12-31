@@ -1,4 +1,4 @@
-"""Measure actual XDL compilation, exports and guards, including runnable M."""
+"""Measure actual Xumi compilation, exports and guards, including runnable M."""
 import argparse
 from hashlib import sha256
 import json
@@ -25,7 +25,7 @@ def measure(work, compiler, n, legacy_records=False):
         stats["simulation_records"] = simulation_records(stats, paths, ir)
     del ir, raw
     beyond = stats["children"] > 65536
-    raw, costs["timing"] = run(work, [*cmd, "--timing", "clock.xdlt", "--emit", "timing"],
+    raw, costs["timing"] = run(work, [*cmd, "--timing", "clock.xumt", "--emit", "timing"],
                                "E_LIMIT" if beyond else None)
     if not beyond:
         timing = json.loads(raw)
@@ -35,7 +35,7 @@ def measure(work, compiler, n, legacy_records=False):
         del timing
     raw, costs["map"] = run(work, [*cmd, "--emit", "map"])
     mapping = json.loads(raw)
-    sources = {p.name: digest(p) for p in work.glob("*.xdl")}
+    sources = {p.name: digest(p) for p in work.glob("*.xum")}
     if (mapping["sources"] != sources or mapping["definitions"].keys() != set(paths.values())
             or mapping["paths"] != (None if beyond else paths)
             or mapping["images"] != {k: digest(work/v) for k, v in IMAGES.items()}):
@@ -56,7 +56,7 @@ def measure(work, compiler, n, legacy_records=False):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--quick", action="store_true")
     cli.add_argument("--legacy-records", action="store_true",
                      help="check the pre-stage-23 expansion guard with a historical compiler")

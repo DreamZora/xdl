@@ -5,9 +5,9 @@ from pathlib import Path
 from ...stage92.mask.clients import edit
 
 HERE = Path(__file__).resolve().parent
-ARRAY = HERE.parents[1] / "stage94/xdl/array.xdl"
-TRIAL = (HERE / "Trial.xdl").read_text()
-ADMISSION = (HERE / "Admission.xdl").read_text()
+ARRAY = HERE.parents[1] / "stage94/xumi/array.xum"
+TRIAL = (HERE / "Trial.xum").read_text()
+ADMISSION = (HERE / "Admission.xum").read_text()
 
 
 def arrays():

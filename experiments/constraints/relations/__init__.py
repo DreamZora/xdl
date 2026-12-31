@@ -6,10 +6,10 @@ HERE = Path(__file__).resolve().parent
 SCENARIOS = tomllib.loads((HERE / "scenarios.toml").read_text())
 # Each triple names the physical launch alias and two synchronization stages.
 CHAINS = {
-    "request": ("link$req", "xdl$link$req_sync$meta", "link$req_sync"),
-    "acknowledge": ("link$ack", "xdl$link$ack_sync$meta", "link$ack_sync"),
-    "writer_up": ("link$writer_up", "xdl$link$writer_seen$meta", "link$writer_seen"),
-    "reader_up": ("link$reader_up", "xdl$link$reader_seen$meta", "link$reader_seen"),
+    "request": ("link$req", "xumi$link$req_sync$meta", "link$req_sync"),
+    "acknowledge": ("link$ack", "xumi$link$ack_sync$meta", "link$ack_sync"),
+    "writer_up": ("link$writer_up", "xumi$link$writer_seen$meta", "link$writer_seen"),
+    "reader_up": ("link$reader_up", "xumi$link$reader_seen$meta", "link$reader_seen"),
 }
 WAIVABLE = {"request", "acknowledge"}
 CHECKS = [(name, stage, kind) for name in CHAINS for stage in (1, 2) for kind in ("min", "max")]
@@ -27,7 +27,7 @@ def bind(name, spec, timing):
               "generated": {"source_pin", "output_pin", "divide_by"}}
     require(name in extras and set(spec) == shared | extras[name], "SCHEMA", name)
     board = "divided" if name == "generated" else "inputs"
-    require(spec["board"] == board and spec["timing"] == board+".xdlt", "BOARD", name)
+    require(spec["board"] == board and spec["timing"] == board+".xumt", "BOARD", name)
     require((spec["source"], spec["target"]) == ("clk_src", "clk_dst"), "SOURCE", name)
     require(timing["level"] == "L0" and timing["instance"] == "EventBridge"
             and timing["clock_relations"] == "unverified" and timing["sta"] == "not_run"

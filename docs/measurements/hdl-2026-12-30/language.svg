@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="242" viewBox="0 0 920 242" role="img" aria-labelledby="title desc">
   <title id="title">漏接 last：何时发现？</title>
-  <desc id="desc">XDL · SpinalHDL: 生成 RTL 前. Chisel · Veryl: 仿真第 45 步. last 应为 1，实际为 0.</desc>
+  <desc id="desc">Xumi · SpinalHDL: 生成 RTL 前. Chisel · Veryl: 仿真第 45 步. last 应为 1，实际为 0.</desc>
   <style>
     text { font: 600 29px -apple-system, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #ecf3fc }
     .stage { font-size: 35px; font-weight: 700; fill: currentColor }
@@ -14,7 +14,7 @@
   <rect width="920" height="242" rx="14" fill="#101b2c"/>
   <path d="M40 98H880m-12 -9 12 9-12 9" fill="none" stroke="#607690" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <g transform="translate(230 0)" color="#b3fc69">
-    <text y="56">XDL · SpinalHDL</text>
+    <text y="56">Xumi · SpinalHDL</text>
     <circle cy="98" r="22" fill="#101b2c" stroke="currentColor" stroke-width="3"/>
     <rect x="-8" y="90" width="16" height="16" rx="2" fill="currentColor"/>
     <text class="stage" y="169">生成 RTL 前</text>

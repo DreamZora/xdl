@@ -9,12 +9,12 @@
 
 ## 复测
 
-从仓库根按 [66a](../../docs/stage-66route.md#从仓库根复测) 先重建三份布线，保留同一终端的 `work` 和 `XDL_ICE_ROOT`。
+从仓库根按 [66a](../../docs/stage-66route.md#从仓库根复测) 先重建三份布线，保留同一终端的 `work` 和 `XUMI_ICE_ROOT`。
 
 ```sh
 python3 -m unittest discover -s experiments/stage66paths -t .
 python3 -m experiments.stage66paths --routes "$work" \
-  --library "$XDL_ICE_ROOT/share/fpga-icestorm/chipdb/timings_hx1k.txt" --compare
+  --library "$XUMI_ICE_ROOT/share/fpga-icestorm/chipdb/timings_hx1k.txt" --compare
 ```
 
 [逐脚核对](./__init__.py)限定于本工程。通用的 [HX1K 路径计算](../../extensions/ice40/ram/paths.py)只按连接与模式识别时钟和数据。去掉 `--compare` 会向标准输出写入可与[归档](results.json)对照的结果。详见[计算与限制](../../docs/stage-66paths.md)。

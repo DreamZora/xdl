@@ -1,5 +1,5 @@
 """Review semantic expectations and all four recorded streams without an executable."""
-from xdl_tools.coverage import decode, require, table
+from xumi_tools.coverage import decode, require, table
 from ..stage86edges.__main__ import compilers
 from ..stage86edits import sha, wire
 from ..stage86first import PATCH

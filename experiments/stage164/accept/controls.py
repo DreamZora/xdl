@@ -3,36 +3,37 @@ import json
 from pathlib import Path
 from shutil import copyfile
 
+from experiments.holdout import submitted
 from experiments.iteration.standalone import RUNTIME, isolated_run
 from experiments.stage72 import require
 from experiments.stage156hold.oracle import HERE as HOLD, rows
 
 
 HERE = Path(__file__).resolve().parent
-HUB_LIBS = ("--lib", "frame.xdl", "--lib", "unframe.xdl", "--lib", "bypass.xdl")
-UPDATED = ("--lib", "new_frame.xdl", "--lib", "new_unframe.xdl", "--lib", "bypass.xdl")
-FORMAT = ("frame.xdl=new_frame.xdl", "unframe.xdl=new_unframe.xdl")
-TAIL = "hub.xdl=swapped.xdl"
+HUB_LIBS = ("--lib", "frame.xum", "--lib", "unframe.xum", "--lib", "bypass.xum")
+UPDATED = ("--lib", "new_frame.xum", "--lib", "new_unframe.xum", "--lib", "bypass.xum")
+FORMAT = ("frame.xum=new_frame.xum", "unframe.xum=new_unframe.xum")
+TAIL = "hub.xum=swapped.xum"
 
 
 def setup(work, compiler, static):
-    for source in (*HERE.parent.glob("*.xdl"), *HERE.parent.glob("*.jsonl"),
+    for source in (*HERE.parent.glob("*.xum"), *HERE.parent.glob("*.jsonl"),
                    HERE / "edges.jsonl", HERE.parent / "legacy.json"):
         copyfile(source, work / source.name)
-    good = (work / "fixed.xdl").read_text()
-    (work / "falling.xdl").write_text(good.replace("rising(clk)", "falling(clk)"))
-    (work / "truncated.xdl").write_text(good.replace("take ? data", "take ? (data & 15)"))
-    (work / "grouped.xdl").write_text(good.replace(
+    good = (work / "fixed.xum").read_text()
+    (work / "falling.xum").write_text(good.replace("rising(clk)", "falling(clk)"))
+    (work / "truncated.xum").write_text(good.replace("take ? data", "take ? (data & 15)"))
+    (work / "grouped.xum").write_text(good.replace(
         "flush ? 0 : (take ? data : saved)", "(take | flush) ? (flush ? 0 : data) : saved"))
     wide = list(map(json.loads, (work / "drop.jsonl").read_text().splitlines()))
     wide[1]["inputs"]["data"] = wide[1]["expect"]["value"] = wide[2]["before"]["value"] = 257
     (work / "wide.jsonl").write_text("".join(json.dumps(row) + "\n" for row in wide))
     for source in (HOLD / "hub").iterdir():
-        if source.suffix in (".xdl", ".json", ".jsonl"):
+        if source.suffix in (".xum", ".json", ".jsonl"):
             copyfile(source, work / source.name)
-    for source in (HOLD / "answers/hub/review/1").glob("*.xdl"):
+    for source in (submitted(HOLD / "answers") / "hub/review/1").glob("*.xum"):
         copyfile(source, work / ("new_" + source.name))
-    (work / "swapped.xdl").write_text((work / "hub.xdl").read_text().replace(
+    (work / "swapped.xum").write_text((work / "hub.xum").read_text().replace(
         "tail = tail_b", "tail = mark_b"))
     (work / "separate.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows("hub", 5)))
     return isolated_run(work, compiler, runtime=() if static else RUNTIME)
@@ -62,32 +63,32 @@ def observe(run, work, design, filename, expected=None, *, args=(), events=False
 
 
 def baseline(run, work):
-    stall = observe(run, work, "hold.xdl", "drop.jsonl", (3, "after", "value", 0, 9))
-    priority = observe(run, work, "partial.xdl", "conflict.jsonl", (2, "after", "value", 0, 5))
-    for draft in ("fixed.xdl", "grouped.xdl"):
+    stall = observe(run, work, "hold.xum", "drop.jsonl", (3, "after", "value", 0, 9))
+    priority = observe(run, work, "partial.xum", "conflict.jsonl", (2, "after", "value", 0, 5))
+    for draft in ("fixed.xum", "grouped.xum"):
         for stimulus in ("drop.jsonl", "conflict.jsonl", "idle.jsonl"):
             observe(run, work, draft, stimulus)
-    observe(run, work, "truncated.xdl", "drop.jsonl")
-    wide = observe(run, work, "truncated.xdl", "wide.jsonl", (2, "after", "value", 257, 1),
+    observe(run, work, "truncated.xum", "drop.jsonl")
+    wide = observe(run, work, "truncated.xum", "wide.jsonl", (2, "after", "value", 257, 1),
                    args=("-P", "W=9"))
-    observe(run, work, "fixed.xdl", "wide.jsonl", args=("-P", "W=9"))
-    observe(run, work, "fixed.xdl", "edges.jsonl", events=True)
-    clock = observe(run, work, "falling.xdl", "edges.jsonl", (2, "after", "value", 0, None),
+    observe(run, work, "fixed.xum", "wide.jsonl", args=("-P", "W=9"))
+    observe(run, work, "fixed.xum", "edges.jsonl", events=True)
+    clock = observe(run, work, "falling.xum", "edges.jsonl", (2, "after", "value", 0, None),
                     events=True)
-    observe(run, work, "swapped.xdl", "public.jsonl", args=UPDATED)
-    tail = observe(run, work, "swapped.xdl", "separate.jsonl", (10, "after", "wire_b", 82, 83),
+    observe(run, work, "swapped.xum", "public.jsonl", args=UPDATED)
+    tail = observe(run, work, "swapped.xum", "separate.jsonl", (10, "after", "wire_b", 82, 83),
                    args=UPDATED)
-    observe(run, work, "hub.xdl", "separate.jsonl", args=UPDATED)
-    args = ("assist", "hold.xdl", "--review", "legacy.json")
+    observe(run, work, "hub.xum", "separate.jsonl", args=UPDATED)
+    args = ("assist", "hold.xum", "--review", "legacy.json")
     (work / "base.json").write_bytes(run(*args))
-    args += ("--baseline", "base.json", "--replace", "hold.xdl=partial.xdl")
+    args += ("--baseline", "base.json", "--replace", "hold.xum=partial.xum")
     local = json.loads(run(*args))["review"]
     full = json.loads(run(*args, "--full", status=1))["review"]
     diff = full["tests"]["priority"]["diagnostic"]["event"]
     require(local["selection"]["selected"] == ["stall"] and
             tuple(diff[k] for k in ("index", "phase", "signal", "expected", "actual")) == priority,
             (local["selection"], diff))
-    args = ("assist", "hub.xdl", *HUB_LIBS, "--review", "review.json")
+    args = ("assist", "hub.xum", *HUB_LIBS, "--review", "review.json")
     (work / "base.json").write_bytes(run(*args))
     changes = [arg for item in (*FORMAT, TAIL) for arg in ("--replace", item)]
     unchecked = json.loads(run(*args, "--baseline", "base.json", *changes, "--full"))["review"]

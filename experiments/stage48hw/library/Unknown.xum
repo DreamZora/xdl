@@ -1,0 +1,36 @@
+// Ordinary Xumi. Use one mux per low distance bit, then a high-bit guard.
+module Unknown(
+    in clk: clock, in rst: bit, in enable: bit, in seed: uint[1],
+    in data_in: uint[3], in data_mask: uint[3],
+    in distance: uint[4], in distance_mask: uint[4],
+    out left: uint[3], out logical_right: uint[3], out signed_right: uint[3],
+    out doubled: uint[6], out sign_word: uint[3], out fixed_right: uint[3]
+) {
+    sync rising(clk) reset high(rst) {
+        ram mem: uint[1] depth 1
+        port raw = read_now(mem, 0)
+        let u = bit_at(raw, 0)
+        let pair = cat(u, u)
+        let value = (data_in & data_mask) | (cat(pair, u) & (data_mask ^ 7))
+        let k = (distance & distance_mask) | (cat(pair, pair) & (distance_mask ^ 15))
+        let sign = bit_at(value, 2)
+        let fill = cat(sign, sign)
+        let ones_or_zeros = cat(fill, sign)
+        let zero = bit_at(value, 0) & 0
+        let zeros = cat(zero, zero)
+        let l1 = bit_at(k, 0) ? cat(slice(value, 1, 0), zero) : value
+        let r1 = bit_at(k, 0) ? cat(zero, slice(value, 2, 1)) : value
+        let s1 = bit_at(k, 0) ? cat(sign, slice(value, 2, 1)) : value
+        let l2 = bit_at(k, 1) ? cat(bit_at(l1, 0), zeros) : l1
+        let r2 = bit_at(k, 1) ? cat(zeros, bit_at(r1, 2)) : r1
+        let s2 = bit_at(k, 1) ? cat(fill, bit_at(s1, 2)) : s1
+        let high_bits = slice(k, 3, 2) != 0
+        write mem(0, seed, enable)
+        drive left = high_bits ? 0 : l2
+        drive logical_right = high_bits ? 0 : r2
+        drive signed_right = high_bits ? ones_or_zeros : s2
+        drive doubled = cat(value, value)
+        drive sign_word = ones_or_zeros
+        drive fixed_right = cat(sign, slice(value, 2, 1))
+    }
+}

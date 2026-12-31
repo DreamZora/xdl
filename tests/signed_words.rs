@@ -1,16 +1,16 @@
 //! Signedness is a source type; external samples remain unsigned bit patterns.
-use xdl::{
+use xumi::{
     compile, dump,
     ir::Design,
     sim::{Interpreter, Values},
 };
 
 fn design(source: &str) -> Design {
-    compile("signed.xdl", source, &Default::default()).unwrap()
+    compile("signed.xum", source, &Default::default()).unwrap()
 }
 
 fn reject(source: &str, code: &str) {
-    let error = compile("signed.xdl", source, &Default::default()).unwrap_err();
+    let error = compile("signed.xum", source, &Default::default()).unwrap_err();
     assert_eq!(error.code, code, "{source}: {error:?}");
     assert!(error.at.column < error.at.end_column);
 }
@@ -60,7 +60,7 @@ fn signed_order_and_carry_across_the_sign_boundary() {
 fn signed_literal_bounds_and_compile_time_naturals_are_distinct() {
     let source = "module T(out q:sint[3]) { drive q=-4 }";
     let d = design(source);
-    assert_eq!(dump(&d)["format"], "xdl-ir-v2");
+    assert_eq!(dump(&d)["format"], "xumi-ir-v2");
     assert_eq!(dump(&d)["nodes"][0]["value"], 4);
     for (mutation, code) in [
         ("4", "E_RANGE"),
@@ -129,7 +129,7 @@ fn named_types_and_cast_names_do_not_break_legacy_modules() {
         drive result=point.field
     }";
     let d = design(s);
-    assert_eq!(dump(&d)["format"], "xdl-ir-v1");
+    assert_eq!(dump(&d)["format"], "xumi-ir-v1");
     let mut sim = Interpreter::new(&d).unwrap();
     assert_eq!(
         sim.step(&Values::from([("data".into(), 6u8.into())]))

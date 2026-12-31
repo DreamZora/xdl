@@ -1,4 +1,4 @@
-"""Pack a local XDL acceptance kit and verify the extracted binary, libraries and examples."""
+"""Pack a local Xumi acceptance kit and verify the extracted binary, libraries and examples."""
 
 import argparse
 import json
@@ -9,16 +9,16 @@ from experiments.iteration.standalone import MEMBERS, PUBLIC, RUNTIME, examples,
 from experiments.stage72 import archive, dependencies, digest, encode, install, read_members, require
 from experiments.stage84bom import check_tree
 
-KIT = "xdl-local-linux-x86_64.tar.gz"
+KIT = "xumi-local-linux-x86_64.tar.gz"
 NOTICES = ("LICENSE", "LICENSE.zh-CN.md", "RIGHTS.md")
 SOURCE_COUNT = 55
 
 
-def sources():
+def sources(*, suffix=".xum"):
     # The directory is intentionally recursive: equally named stream and
     # word components live in different files. Exclude all other materials.
     root = Path("stdlib")
-    files = {p for p in root.rglob("*.xdl")}
+    files = {p for p in root.rglob("*" + suffix)}
     require(len(files) == SOURCE_COUNT and all(
         p.is_file() and p.resolve().is_relative_to(root.resolve()) for p in files
     ), f"expected {SOURCE_COUNT} local standard-library sources")
@@ -65,7 +65,7 @@ def catalog(run):
 def launches(path):
     """Only bubblewrap and the installed program may run in the traced command chain."""
     lines = path.read_text().splitlines()
-    expected = (shutil.which("bwrap"), "/xdl")
+    expected = (shutil.which("bwrap"), "/xumi")
     require(lines and len(lines) % 2 == 0, "incomplete process record")
     for i, line in enumerate(lines):
         require(f'execve("{expected[i % 2]}",' in line and line.endswith("= 0"), line)
@@ -78,7 +78,7 @@ def build(compiler, out, static_orc):
     notices = {name: Path(name).read_bytes() for name in NOTICES}
     for name, data in notices.items():
         require(b"LicenseRef-NCRL-1.0-draft.12" in data, f"missing Draft 12 notice: {name}")
-    files = {"xdl": compiler.read_bytes(), **notices,
+    files = {"xumi": compiler.read_bytes(), **notices,
              "START.md": Path(__file__).with_name("START.md").read_bytes(),
              "dependencies.json": encode(dependencies()), **sources(), **examples()}
     package = out / KIT
@@ -91,7 +91,7 @@ def build(compiler, out, static_orc):
 
     # Record the exact binary and process chain actually used, not just the
     # semantic version (shared with earlier packages).
-    executable = root / "xdl"
+    executable = root / "xumi"
     trace = out / "exec.log"
     run = isolated_run(root, executable, runtime=() if static_orc else RUNTIME, trace=trace)
     report = {"archive": KIT, "channel": "local-acceptance", "compiler_sha256": digest(executable.read_bytes()),

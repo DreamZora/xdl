@@ -4,13 +4,13 @@ import json
 from statistics import median
 
 from .__main__ import grade
-from .cases import HERE, TASKS
+from .cases import HERE, TASKS, saved
 
 
 def run():
     observations = {}
     for task in TASKS:
-        first = (HERE / "answers" / f"{task}.1.xdl").read_text()
+        first = saved(task)
         # These deliberate errors are controls only. Never count them as submissions.
         if task == "generate":
             needle = "sticky | (enable & carry)"

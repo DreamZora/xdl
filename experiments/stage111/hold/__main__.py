@@ -1,4 +1,5 @@
 """Run the log and both sealed tag edits; keep replay and timing separate."""
+from experiments.holdout import submitted
 from argparse import ArgumentParser
 from difflib import ndiff
 import json
@@ -16,8 +17,8 @@ HERE = Path(__file__).resolve().parent
 
 def reject(work, exe, source, rows, step, signal, expected, observed):
     """An injected behavioral failure must not pass as a syntax or engine rejection."""
-    (work / "fault.xdl").write_text(source)
-    proc = subprocess.run([exe, "fault.xdl", "--sim", "-"], capture_output=True,
+    (work / "fault.xum").write_text(source)
+    proc = subprocess.run([exe, "fault.xum", "--sim", "-"], capture_output=True,
                           cwd=work, input=edges.lines(rows), timeout=30)
     equal(proc.returncode, 1, "fault status")
     message = (f"E_MISMATCH: sample {step} phase=after signal={signal} "
@@ -101,7 +102,7 @@ endmodule
 
     results = {}
     for fmt in FORMATS:
-        run(work, exe, top + ".xdl", "--emit", fmt, "-o", "design")
+        run(work, exe, top + ".xum", "--emit", fmt, "-o", "design")
         read = {"sv": "read_verilog -sv", "v": "read_verilog"}.get(fmt, "read_rtlil")
         if read == "read_rtlil":
             run(work, "yosys", "-qp", "read_rtlil design; write_verilog -noattr raw.v")
@@ -121,8 +122,8 @@ endmodule
 def assess(plain, jit, arm):
     log = arm == "journal"
     top = "journal" if log else "marker"
-    src = top + ".xdl"
-    project = HERE if log else HERE / "answers" / arm
+    src = top + ".xum"
+    project = HERE if log else submitted(HERE / "answers") / arm
     source = (project / src).read_text()
     rows = list(vectors(log))
     memory = {"journal": "log_data", "memory": "words", "regs": None}[arm]

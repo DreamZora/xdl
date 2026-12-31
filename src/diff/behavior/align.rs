@@ -9,8 +9,8 @@ use num_bigint::BigUint;
 use num_traits::{One, Zero};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
-use xdl::ir::{Design, Domain, Role, Type};
-use xdl::sim::{memory::Bits, ClockAction, ObservedBits, SamplingClock, Values};
+use xumi::ir::{Design, Domain, Role, Type};
+use xumi::sim::{memory::Bits, ClockAction, ObservedBits, SamplingClock, Values};
 
 type Word = Bits<BigUint>;
 

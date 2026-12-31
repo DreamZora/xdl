@@ -3,13 +3,13 @@
 mod mac;
 
 use std::{collections::BTreeMap, fs, ptr};
-use xdl::{
+use xumi::{
     project::{Build, Project},
     sim::{Sample, Values},
 };
 
-const FIFO: &str = "examples/fifo2/next.xdl";
-const UART: &str = "examples/uart/UartTx.xdl";
+const FIFO: &str = "examples/fifo2/next.xum";
+const UART: &str = "examples/uart/UartTx.xum";
 
 // First file is the top. Last file is the edited leaf (both for Alu32).
 fn replay_edit<const N: usize>(
@@ -75,14 +75,14 @@ fn replay_edit<const N: usize>(
 fn rig_counter_edit_invalidates_both_widths_and_paths() {
     let (old, new) = replay_edit(
         &[
-            "experiments/hierarchy_probe/rig/Rig.xdl",
-            "experiments/hierarchy_probe/rig/lanes/Dual.xdl",
-            "experiments/hierarchy_probe/rig/lanes/Sender.xdl",
-            "experiments/hierarchy_probe/rig/monitor/Monitor.xdl",
-            "examples/edge_detect/next.xdl",
+            "experiments/hierarchy_probe/rig/Rig.xum",
+            "experiments/hierarchy_probe/rig/lanes/Dual.xum",
+            "experiments/hierarchy_probe/rig/lanes/Sender.xum",
+            "experiments/hierarchy_probe/rig/monitor/Monitor.xum",
+            "examples/edge_detect/next.xum",
             FIFO,
             UART,
-            "examples/counter/next.xdl",
+            "examples/counter/next.xum",
         ],
         ("count +% 1", "count +% 2"),
         &["Rig", "Dual", "Sender", "Monitor", "Counter"],
@@ -96,7 +96,7 @@ fn rig_counter_edit_invalidates_both_widths_and_paths() {
 #[test]
 fn pipe_release_reaches_the_input_before_the_edge() {
     let (old, new) = replay_edit(
-        &["experiments/hierarchy_probe/Pipe.xdl", FIFO],
+        &["experiments/hierarchy_probe/Pipe.xum", FIFO],
         ("!full | ready_out", "!full"),
         &["Pipe", "Fifo2"],
         ["rst", "valid_in", "data_in", "ready_out"],
@@ -118,10 +118,10 @@ fn pipe_release_reaches_the_input_before_the_edge() {
 fn round_robin_grant_reset_changes_first_winner() {
     let (old, new) = replay_edit(
         &[
-            "examples/round_robin/RoundRobinTx.xdl",
+            "examples/round_robin/RoundRobinTx.xum",
             FIFO,
             UART,
-            "examples/round_robin/Grant.xdl",
+            "examples/round_robin/Grant.xum",
         ],
         ("prefer_b: bit = 0", "prefer_b: bit = 1"),
         &["RoundRobinTx", "Grant"],
@@ -135,9 +135,9 @@ fn round_robin_grant_reset_changes_first_winner() {
 #[test]
 fn alu_operator_edit_changes_combinational_result() {
     let alu = if cfg!(feature = "word-ops") {
-        "examples/rv32/Alu32.xdl"
+        "examples/rv32/Alu32.xum"
     } else {
-        "tests/fixtures/Alu32.xdl"
+        "tests/fixtures/Alu32.xum"
     };
     let (old, new) = replay_edit(
         &[alu],
@@ -153,7 +153,7 @@ fn alu_operator_edit_changes_combinational_result() {
 #[test]
 fn mac_product_edit_reaches_both_pipeline_stages() {
     let (old, new) = replay_edit(
-        &["examples/mac/Mac2.xdl", mac::STAGE, mac::PRODUCT],
+        &["examples/mac/Mac2.xum", mac::STAGE, mac::PRODUCT],
         if cfg!(feature = "full-product") {
             ("smul(a, b)", "smul(a, b +% (b & 1))")
         } else {

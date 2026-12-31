@@ -24,7 +24,7 @@ def request(root, suite, params, *, inclusive=False):
     rows = list(stimuli(suite, params, inclusive=inclusive))
     path = root / "stim.jsonl"
     path.write_text("".join(json.dumps(row) + "\n" for row in rows))
-    req = dict(version=1, top="Top.xdl" if suite == "pipe" else "Monitor.xdl",
+    req = dict(version=1, top="Top.xum" if suite == "pipe" else "Monitor.xum",
                params=params, library_roots=ROOTS[suite],
                emit=[*FORMATS, "signature", "netmap", "ir"], sim=path.name)
     return req, rows
@@ -182,7 +182,7 @@ def audit(compiler, suite, params):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--save", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)

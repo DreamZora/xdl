@@ -44,7 +44,7 @@ class CoordinateLayout(unittest.TestCase):
 class DynamicCoverage(unittest.TestCase):
     def test_old_head_and_fourth_bank_mask(self):
         # The independent oracle supplies expected pin values. The full command
-        # checks the corresponding before/after samples on generated XDL.
+        # checks the corresponding before/after samples on generated Xumi.
         from ...conv.oracle import corpus
         rows, _ = corpus()
         collisions = []

@@ -7,9 +7,9 @@ from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 
-from xdl_tools.iceproduct import prepare, require
-from xdl_tools.iceproduct.__main__ import load, run
-from xdl_tools.iceproduct.timing import check
+from xumi_tools.iceproduct import prepare, require
+from xumi_tools.iceproduct.__main__ import load, run
+from xumi_tools.iceproduct.timing import check
 
 HERE = Path(__file__).resolve().parent
 
@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 def mutations(work):
     target = (HERE/"product.toml").read_bytes()
     cfg = load(target)
-    vendor = Path(os.getenv("XDL_ICE_ROOT", "/usr"))/"share/fpga-icestorm/chipdb/timings_up5k.txt"
+    vendor = Path(os.getenv("XUMI_ICE_ROOT", "/usr"))/"share/fpga-icestorm/chipdb/timings_up5k.txt"
     lib = vendor.read_bytes()
     netlist = (work/"smul/net.json").read_bytes()
     root = work/"smul/cluster-41"

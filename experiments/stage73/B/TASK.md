@@ -1,1 +1,1 @@
-修复单槽分发器的标签。仅可改 Dispatch.xdl 中 next stamp 和 drive tagged 的右侧。握手沿前 space 与 present 都有效才写入，新字的标签取本次 mark。未接受新字时保持 stamp。满且背压时即使外部继续改变 present 和 mark，也必须保持输出标签。空槽时 tagged 恒为 0。允许同拍送出并换入新字。其余逻辑、时序、参数和端口均不变。XDL 的 next 读沿前值，drive 为组合连接，三元式为 条件 ? 真值 : 假值。
+修复单槽分发器的标签。仅可改 Dispatch.xum 中 next stamp 和 drive tagged 的右侧。握手沿前 space 与 present 都有效才写入，新字的标签取本次 mark。未接受新字时保持 stamp。满且背压时即使外部继续改变 present 和 mark，也必须保持输出标签。空槽时 tagged 恒为 0。允许同拍送出并换入新字。其余逻辑、时序、参数和端口均不变。Xumi 的 next 读沿前值，drive 为组合连接，三元式为 条件 ? 真值 : 假值。

@@ -3,7 +3,7 @@
 [F24](stage-12a.md) 的新选项仅影响 `--session-v1` 中带 `sim` 或 `events` 的请求。省略或传 `false` 保持原回复。示例从仓库根执行。
 
 ```sh
-printf '%s\n' '{"version":1,"top":"examples/clocks/level.xdl","events":"examples/clocks/level.jsonl","stream_trace":true}' | target/release/xdl --session-v1
+printf '%s\n' '{"version":1,"top":"examples/clocks/level.xum","events":"examples/clocks/level.jsonl","stream_trace":true}' | target/release/xumi --session-v1
 ```
 
 有轨迹时先写 `trace` 数组，其他字段在其后。仍然一行一个 JSON 对象，只在读到完整回复并检查 `ok` 后判定结果。建立轨迹之前失败时省略该字段。已建立轨迹但引擎不可用时返回空数组。运行中失败保留原前缀，捕获包按原始 CLI JSONL 增量计算摘要。写出失败则终止该会话，残行无效。大于 64 KiB 的完整轨迹可以分段到达。客户端按整行解码仍需存放一行。
@@ -14,7 +14,7 @@ printf '%s\n' '{"version":1,"top":"examples/clocks/level.xdl","events":"examples
 
 ## 七轮交错对照
 
-使用 [Fifo2](../examples/fifo2/next.xdl)，131,072 拍，输入 8,070,144 字节。Linux x86-64，Rust 1.93.1，LLVM 21.1.8，Python 3.14.4。基线 `f3d6050`，候选 Rust 源码截至 `24321f7`。按单进程统计，P50 与 P95 取排序后第 4 和第 7 个样本。下表比较候选的两种模式。
+使用 [Fifo2](../examples/fifo2/next.xum)，131,072 拍，输入 8,070,144 字节。Linux x86-64，Rust 1.93.1，LLVM 21.1.8，Python 3.14.4。基线 `f3d6050`，候选 Rust 源码截至 `24321f7`。按单进程统计，P50 与 P95 取排序后第 4 和第 7 个样本。下表比较候选的两种模式。
 
 | 引擎与输出 | 总字节 | 峰值 RSS 中位数 / P95，KiB | 墙钟中位数 / P95，ms |
 | --- | ---: | ---: | ---: |

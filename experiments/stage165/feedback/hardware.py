@@ -6,14 +6,19 @@ from pathlib import Path
 
 from experiments.stage72 import require
 from ..judge import verify
+from experiments.holdout import archived
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("compiler", type=Path, help="absolute or relative path to the ORC kit's xdl")
+    parser.add_argument("compiler", type=Path, help="absolute or relative path to the ORC kit's xumi")
     args = parser.parse_args()
     exe = args.compiler.resolve(strict=True)
-    here = Path(__file__).resolve().parent
+    with archived(Path(__file__).resolve().parent) as here:
+        replay(exe, here)
+
+
+def replay(exe, here):
     groups = {}
     for edition in ("original", "revised"):
         for line in (here / edition / "attempts.jsonl").read_text().splitlines():
@@ -22,7 +27,7 @@ def main():
                 if event["action"] != "submit" or not event["passed"] or not event["independent"]["ok"]:
                     continue
                 path = Path(edition) / job["id"] / str(event["number"])
-                files = tuple((f.name, f.read_bytes()) for f in sorted((here / path).glob("*.xdl")))
+                files = tuple((f.name, f.read_bytes()) for f in sorted((here / path).glob("*.xum")))
                 require(files, path)
                 groups.setdefault((job["domain"], job["task"], files), []).append(str(path))
 

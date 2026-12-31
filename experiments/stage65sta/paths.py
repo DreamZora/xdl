@@ -1,4 +1,4 @@
-"""Derive the complete one-step support independently of XDL or the STA adapter."""
+"""Derive the complete one-step support independently of Xumi or the STA adapter."""
 
 from collections import Counter
 from functools import cache
@@ -14,7 +14,7 @@ SIDES = ("tx", "rx")
 def fence(side):
     return tuple(f"fence.{signal}[0]" for signal in (
         side+"_request", side+"_retry", side+"_response",
-        f"xdl${side}_peer$meta", side+"_peer", f"xdl${side}_confirmed$meta", side+"_confirmed"))
+        f"xumi${side}_peer$meta", side+"_peer", f"xumi${side}_confirmed$meta", side+"_confirmed"))
 
 
 STATE = {"tx": old.TX + fence("tx"), "rx": old.RX + fence("rx")}

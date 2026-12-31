@@ -1,13 +1,13 @@
 # 第 92 阶段　跨文件共享声明的工程对照
 
-**评审结论为放弃原生共享声明。** `#use` 已从正式工具移除。[实验工具](stage-92-declarations.md)只用于复现本页对照。两个工程的五个模板都能生成与手写版逐字节相同的普通 XDL。改动一份共享声明后，工具能查出两处未更新的输出，但无法判断使用方是否应该同时采用新规则。见[反向试验](#反向试验)。
+**评审结论为放弃原生共享声明。** `#use` 已从正式工具移除。[实验工具](stage-92-declarations.md)只用于复现本页对照。两个工程的五个模板都能生成与手写版逐字节相同的普通 Xumi。改动一份共享声明后，工具能查出两处未更新的输出，但无法判断使用方是否应该同时采用新规则。见[反向试验](#反向试验)。
 
 ## 实验中的共享内容
 
 | 工程 | 共同声明与消费位置 | 保留给工程的选择 |
 | --- | --- | --- |
-| 参数化流水线 | [Top](../experiments/stage92/sharing/pipe/Top.xdl.in) 与 [Stage](../experiments/stage92/sharing/pipe/Stage.xdl.in) 引入 [Link](../experiments/stage92/sharing/decls/demo/link.xdld)。Stage 与 [Register](../experiments/stage92/sharing/pipe/Register.xdl.in) 引入 [Word](../experiments/stage92/sharing/decls/demo/word.xdld) 和 [choose](../experiments/stage92/sharing/decls/demo/choose.xdld) | 同步复位、全局使能、停顿时保持与镜像支路的额外一位 |
-| 区间监测与译码 | [Band](../experiments/stage92/sharing/monitor/Band.xdl.in) 和 [Window](../experiments/stage92/sharing/monitor/Window.xdl.in) 都调用 [inside](../experiments/stage92/sharing/decls/demo/range.xdld)，[顶层](../experiments/stage92/sharing/monitor/Monitor.xdl)分别接入读数和地址 | 传感器在区间外报警。地址译码器在命中时计算相对偏移，未命中时输出零 |
+| 参数化流水线 | [Top](../experiments/stage92/sharing/pipe/Top.xum.in) 与 [Stage](../experiments/stage92/sharing/pipe/Stage.xum.in) 引入 [Link](../experiments/stage92/sharing/decls/demo/link.xumd)。Stage 与 [Register](../experiments/stage92/sharing/pipe/Register.xum.in) 引入 [Word](../experiments/stage92/sharing/decls/demo/word.xumd) 和 [choose](../experiments/stage92/sharing/decls/demo/choose.xumd) | 同步复位、全局使能、停顿时保持与镜像支路的额外一位 |
+| 区间监测与译码 | [Band](../experiments/stage92/sharing/monitor/Band.xum.in) 和 [Window](../experiments/stage92/sharing/monitor/Window.xum.in) 都调用 [inside](../experiments/stage92/sharing/decls/demo/range.xumd)，[顶层](../experiments/stage92/sharing/monitor/Monitor.xum)分别接入读数和地址 | 传感器在区间外报警。地址译码器在命中时计算相对偏移，未命中时输出零 |
 
 流水线以[第 91 阶段原工程](../experiments/stage91/composition/fixture/)为基础，手写与模板两版都在 Stage 增加一次 `choose` 调用。暂停时把寄存器输入置零，Register 仍用原使能保持旧值。逐拍预期沿用原工程，区分有效位、无效拍的数据、沿前输出和沿后状态。区间工程是为本轮新写的小型组合电路，枚举下界、上界、读数和地址，包含反向区间与相等端点。
 
@@ -34,7 +34,7 @@
 ## 漏改和错误定位
 
 - 只改手写 Register 的 Word 会在 Stage 第 8 行拒绝记录连接，诊断为 `E_TYPE`。只改 Band 的区间规则仍能展开。最早的差异出现在第一组全零输入，新规则要求 `hit=1`，沿用旧规则的 Window 给出 0。另把整条轨迹按混用两套规则的独立预期重放，确认表中的错误组数。
-- 分别在两个共享函数内引用不存在的 `absent`，验证 `E_NAME` 回指片段第 1 行和两个消费者各自的 `#use` 行。每次失败后，原有 XDL 和映射文件的摘要均不变，修正后再次检查通过。这验证单个输出对的失败保护。跨文件同时发布仍需工程构建工具协调。
+- 分别在两个共享函数内引用不存在的 `absent`，验证 `E_NAME` 回指片段第 1 行和两个消费者各自的 `#use` 行。每次失败后，原有 Xumi 和映射文件的摘要均不变，修正后再次检查通过。这验证单个输出对的失败保护。跨文件同时发布仍需工程构建工具协调。
 
 ## 反向试验
 
@@ -51,13 +51,13 @@
 
 **类型与方向检查的取舍。** 原流水线只有 Register 调用 choose，[第二处调用](../experiments/stage92/sharing/layout.py)为复用试验增加。补测保留 Stage 和 Register 层次，让 Link 只属于 Top，Word 与 choose 只属于 Register，中间按字段接线。三种配置共 45 拍，顶层签名、实例路径、首级 bank.saved 和 2、12、136 个触发器均保留。内部端口改名，Stage 的 6 项接口字段元数据消失。显式字段仍有输入输出方向，但缺少原接口分组信息。需要保留这类检查时，可以继续用具名接口并接受少量局部重复。
 
-**设计判断。** 不以重复行数作为新增语言机制的依据。实验中的 `#use` 限制了嵌套与条件展开，但片段仍按顺序进入调用方作用域，且依赖同名参数。限制在同一库也无法消除这些依赖。XDL 保持模块局部定义和显式模块导入，不引入头文件、前置声明、隐式工程共享或单独维护的声明副本。
+**设计判断。** 不以重复行数作为新增语言机制的依据。实验中的 `#use` 限制了嵌套与条件展开，但片段仍按顺序进入调用方作用域，且依赖同名参数。限制在同一库也无法消除这些依赖。Xumi 保持模块局部定义和显式模块导入，不引入头文件、前置声明、隐式工程共享或单独维护的声明副本。
 
 [复测脚本](../experiments/stage92/sharing/ownership.py) `366a4532` 使用临时目录。每份实现用解释器、Verilog、SystemVerilog 和两级 RTLIL 对照相应预期。错配数由解释轨迹对照两份需求统计。通用成本按 Verilog 的 Yosys `synth -flatten -noabc` 计数。以上均为公开复测，未测试器件时序、独立编辑效率或新语言语义。
 
 ## 复测
 
-[脚本和归档](../experiments/stage92/sharing/results.json)见提交 `609c0faa`。在仓库根使用 Python 3.11、Icarus 12 和 Yosys 0.52。实跑按归档核对编译器摘要，默认选择 `target/release/xdl`。更换编译器后只改变程序摘要，增加映射自校验后仅映射摘要改变。60 次回放与各项诊断均一致。换程序需要单独保存新结果。
+[脚本和归档](../experiments/stage92/sharing/results.json)见提交 `609c0faa`。在仓库根使用 Python 3.11、Icarus 12 和 Yosys 0.52。实跑按归档核对编译器摘要，默认选择 `target/release/xumi`。更换编译器后只改变程序摘要，增加映射自校验后仅映射摘要改变。60 次回放与各项诊断均一致。换程序需要单独保存新结果。
 
 ```sh
 source target/p38/env.sh

@@ -8,8 +8,9 @@ import sys
 from xml.sax.saxutils import escape
 
 
-LANES = (("xdl-v1", "XDL", "V1"), ("spinal", "SpinalHDL", "JVM"),
-         ("chisel", "Chisel", "JVM"), ("xdl", "XDL", "CLI"),
+# Historical CSV and JSON keys keep the tool name used at measurement time.
+LANES = (("xdl-v1", "Xumi", "V1"), ("spinal", "SpinalHDL", "JVM"),
+         ("chisel", "Chisel", "JVM"), ("xdl", "Xumi", "CLI"),
          ("veryl", "Veryl", "CLI"))
 
 
@@ -29,7 +30,7 @@ def cold_chart(path, rows):
     """Five cold-build scenarios on a shared logarithmic time scale."""
     operations = (("initial", "Build"), ("leaf", "Swap"), ("port", "Rename"),
                   ("bad", "Diagnostic"), ("restore", "Restore"))
-    languages = (("xdl", "XDL"), ("veryl", "Veryl"), ("spinal", "SpinalHDL"), ("chisel", "Chisel"))
+    languages = (("xdl", "Xumi"), ("veryl", "Veryl"), ("spinal", "SpinalHDL"), ("chisel", "Chisel"))
     times = []
     for phase, _ in operations:
         field = "generate_us" if phase == "bad" else "checked_us"
@@ -38,7 +39,7 @@ def cold_chart(path, rows):
     desc = "; ".join(label + ": " + ", ".join(f"{v:.3f}" for v in values)
                      for (_, label), values in zip(operations, times))
     svg = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="920" height="390" viewBox="0 0 920 390" role="img" aria-labelledby="title desc">
-  <title id="title">Cold edits: median milliseconds for XDL, Veryl, SpinalHDL and Chisel (log scale)</title>
+  <title id="title">Cold edits: median milliseconds for Xumi, Veryl, SpinalHDL and Chisel (log scale)</title>
   <desc id="desc">{desc}</desc>
   <style>
     text {{ font: 600 22px -apple-system, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #ecf3fc }}
@@ -110,8 +111,8 @@ def arbiters(path, baseline):
     library = json.loads(path.read_text())["arb1"]
     frozen = json.loads(baseline.read_text())
     for name, kind, record in (
-        ("XDL", "std", library),
-        ("XDL", "base", frozen["xdl"]["arb1"]),
+        ("Xumi", "std", library),
+        ("Xumi", "base", frozen["xdl"]["arb1"]),
         ("Chisel", "", frozen["chisel"]["arb1"]),
         ("Veryl", "", frozen["veryl"]["arb1"]),
         ("SpinalHDL", "", frozen["spinal"]["arb1"]),
@@ -193,7 +194,7 @@ def detection_chart(path, recorder, *, title, before, errors, replay, mismatch):
     """Group the four faulty recorder variants by the first observable failure."""
     early, late = {}, []
     differences = set()
-    for key, name in (("xdl", "XDL"), ("spinal", "SpinalHDL"),
+    for key, name in (("xdl", "Xumi"), ("spinal", "SpinalHDL"),
                       ("chisel", "Chisel"), ("veryl", "Veryl")):
         fault = recorder[key]["after"]["omit"]
         if fault["rejected"]:
@@ -203,7 +204,7 @@ def detection_chart(path, recorder, *, title, before, errors, replay, mismatch):
             differences.add(tuple(fault["first"]))
 
     # The labels name the two diagnostics in order and share a single replay step.
-    if (not early.get("XDL", "").startswith("E_FIELD: missing field Item.last")
+    if (not early.get("Xumi", "").startswith("E_FIELD: missing field Item.last")
             or not early.get("SpinalHDL", "").startswith("UNASSIGNED REGISTER")
             or len(late) != 2 or len(differences) != 1):
         raise ValueError("Recorder results changed; review the detection chart and README captions")

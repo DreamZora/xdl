@@ -1,6 +1,6 @@
 # 第二轮 C　单级弹性缓冲
 
-**保留显式基线。** [预登记](../../../docs/round2-protocol.md)中的两条三级流水都能用现有 [Elastic](../../../examples/elastic/next.xdl) 保持外部行为，内部每级的无效数据归零会增加组合逻辑。把归零移到可见边界后，三级链恢复原规模，定点流水仍多 3 个组合单元。保留后一方案做库试验，尚未收录。无效期输出、停顿与取消仍按原合同检查。
+**保留显式基线。** [预登记](../../../docs/round2-protocol.md)中的两条三级流水都能用现有 [Elastic](../../../examples/elastic/next.xum) 保持外部行为，内部每级的无效数据归零会增加组合逻辑。把归零移到可见边界后，三级链恢复原规模，定点流水仍多 3 个组合单元。保留后一方案做库试验，尚未收录。无效期输出、停顿与取消仍按原合同检查。
 
 ## 复测
 
@@ -11,16 +11,16 @@ python3 -m unittest discover -s experiments/round2/elastic -t .
 cargo build --locked --release
 python3 -m experiments.round2.elastic --quick
 cargo build --locked --release --features llvm-orc --target-dir target/8b-orc
-python3 -m experiments.round2.elastic --orc target/8b-orc/release/xdl --json target/elastic.json
+python3 -m experiments.round2.elastic --orc target/8b-orc/release/xumi --json target/elastic.json
 diff -u experiments/round2/elastic/results.json target/elastic.json
 ```
 
 ## 同一组外部引脚
 
-- **三级链。** [手写对照](Chain.xdl)与[第一轮生成的调用](../../round1/generate/__main__.py)均为 8 位。手写版补作显式基线。前 9 拍的激励与沿前后预期摘要必须与第一轮相同。另加 10 拍检查有效零字节、无效非零输入、满时复位和重启。[独立队列](cases.py)按最早交付拍计算是否可见。接受 8、交付 5、复位取消 3 项。
-- **定点乘加。** [手写对照](../../../examples/dsp/FixedPipe.xdl)和[替换版](FixedPipe.xdl)复用相同乘法器和算术表达式。三个宽度依次为 33、26、24 位，高 16 位一直携带序号。[定点参考](../../baselines/fixed.py)独立按整数计算舍入、饱和与交付。1,767 拍中接受 1,222、交付 1,207、取消 15 项。输出受阻 427 拍，同时收发 1,065 拍。
+- **三级链。** [手写对照](Chain.xum)与[第一轮生成的调用](../../round1/generate/__main__.py)均为 8 位。手写版补作显式基线。前 9 拍的激励与沿前后预期摘要必须与第一轮相同。另加 10 拍检查有效零字节、无效非零输入、满时复位和重启。[独立队列](cases.py)按最早交付拍计算是否可见。接受 8、交付 5、复位取消 3 项。
+- **定点乘加。** [手写对照](../../../examples/dsp/FixedPipe.xum)和[替换版](FixedPipe.xum)复用相同乘法器和算术表达式。三个宽度依次为 33、26、24 位，高 16 位一直携带序号。[定点参考](../../baselines/fixed.py)独立按整数计算舍入、饱和与交付。1,767 拍中接受 1,222、交付 1,207、取消 15 项。输出受阻 427 拍，同时收发 1,065 拍。
 - 每级容纳一项，空时无直通，满时可同拍出入。第 t 拍接受的项最早在 t+2 拍沿后可见，t+3 拍沿前交付。同步高有效复位优先于传输，检查复位沿前的旧状态与沿后清空。无效期全部输出载荷和序号必须为零。
-- **补充位置对照。** 基线定点模块会在空拍更新内部数据，[Elastic](../../../examples/elastic/next.xdl) 只在接收时更新且空拍返回零。[Stored 试验](trial.py)保留接收使能，将同一归零操作放到顶层输出，内部无效数据为旧值。每个中间算术结果和标签都有同级有效位控制。这个方案只在内部无效数据不会被使用者观察或提交时成立。边界少一处归零就能漏出旧值。
+- **补充位置对照。** 基线定点模块会在空拍更新内部数据，[Elastic](../../../examples/elastic/next.xum) 只在接收时更新且空拍返回零。[Stored 试验](trial.py)保留接收使能，将同一归零操作放到顶层输出，内部无效数据为旧值。每个中间算术结果和标签都有同级有效位控制。这个方案只在内部无效数据不会被使用者观察或提交时成立。边界少一处归零就能漏出旧值。
 
 ## 可追溯成本
 

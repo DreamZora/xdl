@@ -4,7 +4,7 @@ use std::path::Path;
 // Escape the union of Verilog and SystemVerilog keywords in both dialects.
 // The trailing space ends an escaped identifier even before punctuation.
 pub(super) fn ident(name: &str) -> Cow<'_, str> {
-    // XDL does not allow '$' in source identifiers. Instance outputs therefore
+    // Xumi does not allow '$' in source identifiers. Instance outputs therefore
     // get a distinct local net without emitting a hierarchical reference.
     if let Some((instance, port)) = name.split_once('.') {
         Cow::Owned(format!("{instance}${port}"))
@@ -90,8 +90,8 @@ mod tests {
     #[test]
     fn source_path_stays_on_one_line() {
         assert_eq!(
-            source_path("folder/line\nendmodule\r.xdl"),
-            "folder/line\\nendmodule\\r.xdl"
+            source_path("folder/line\nendmodule\r.xum"),
+            "folder/line\\nendmodule\\r.xum"
         );
     }
 }

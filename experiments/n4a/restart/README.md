@@ -1,6 +1,6 @@
 # N4a.2　可重启卷积的验收约定
 
-把 [N3 的 Conv](../../../examples/conv/Conv.xdl) 接入[连续任务](../../../docs/npu-plan.md#n4a-容量与轮询验收)前，先独立核对任务清空。沿用 [N4a.2 归档时记录的十二份 N3 输入](https://github.com/DreamZora/xdl/blob/da64e38bb54af7a634754419df658f192b3a48df7ba3441a87511cccc2672221/experiments/conv/results.json)、同步阵列和量化参数。新顶层 `ReConv` 仅在 `rst` 之后增加 `in clear: bit`。
+把 [N3 的 Conv](../../../examples/conv/Conv.xum) 接入[连续任务](../../../docs/npu-plan.md#n4a-容量与轮询验收)前，先独立核对任务清空。沿用 [N4a.2 归档时记录的十二份 N3 输入](https://github.com/DreamZora/xdl/blob/da64e38bb54af7a634754419df658f192b3a48df7ba3441a87511cccc2672221/experiments/conv/results.json)、同步阵列和量化参数。新顶层 `ReConv` 仅在 `rst` 之后增加 `in clear: bit`。
 
 1. `clk` 与 `rst` 逐层直连。高电平的 `clear` 在上升沿把每个寄存器恢复为原初值，优先于普通更新。八个存储写口禁止写入，已写数据保留，队列计数和游标清空。沿前仍可看到旧任务及有效载荷，清空沿不计交付。沿后可以接收下一任务。仅变更工程源码，无编译器扩展。
 2. 从受检的原始文件生成，必须核对逐文件摘要、所有寄存器与更新的一一对应、所有时序子实例的清空引脚和八个写使能。保留纯组合乘法、量化和上游许可。不允许覆盖不同内容的已有工程。可重启版本与原版同名子模块应分目录物化。
@@ -9,7 +9,7 @@
 
 ## 从仓库根复测
 
-[生成入口](__init__.py) 的 `stage_sources(work)` 返回 [ReConv.xdl](../../../examples/n4a/restart/ReConv.xdl) 和十一份库文件，同时复制上游许可。`work` 为 `pathlib.Path`。原版同步阵列、队列等部分库文件同名且端口不同，生成器会检查所有已有文件再写入。生成后的 43 条寄存器更新均以清空选择原初值，包含阵列列选择器的 1。原乘法器与量化器不变。顶层文件须与生成结果逐字节相同。
+[生成入口](__init__.py) 的 `stage_sources(work)` 返回归档顶层 `ReConv.xdl`（[当前示例](../../../examples/n4a/restart/ReConv.xum)） 和十一份库文件，同时复制上游许可。`work` 为 `pathlib.Path`。原版同步阵列、队列等部分库文件同名且端口不同，生成器会检查所有已有文件再写入。生成后的 43 条寄存器更新均以清空选择原初值，包含阵列列选择器的 1。原乘法器与量化器不变。顶层文件须与生成结果逐字节相同。
 
 离线单测使用 Python 3.10+ 标准库。短测需默认 release。全量另需 Yosys 和 Icarus，执行四种导出、结构复核和综合前后回放。重现[结果](results.json)时单独核对编译器和工具版本。
 

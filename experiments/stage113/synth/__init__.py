@@ -2,7 +2,7 @@
 import json
 import subprocess
 
-from xdl_tools.resources.synthesis import combinational_depth
+from xumi_tools.resources.synthesis import combinational_depth
 
 
 # No caller-supplied paths or names are interpolated into the Yosys script.
@@ -49,8 +49,8 @@ def compare(work, compiler, old, new, options):
     # Native CLI validates options, shared assignments and each scoped binding.
     native = run(compiler, "diff", old, new, "--json", *options)
     structure = json.loads(native.stdout)
-    if structure["format"] != "xdl-diff-v1":
-        raise ValueError("expected xdl-diff-v1")
+    if structure["format"] != "xumi-diff-v1":
+        raise ValueError("expected xumi-diff-v1")
     groups = {"shared": [], "--old": [], "--new": []}
     scope = "shared"
     args = iter(options)

@@ -5,7 +5,7 @@ use std::{
 };
 
 fn run(args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_xdl"))
+    Command::new(env!("CARGO_BIN_EXE_xumi"))
         .args(args)
         .output()
         .unwrap()
@@ -42,7 +42,7 @@ fn row<'a>(value: &'a Value, name: &str, sample: usize, phase: &str) -> &'a Valu
 
 #[test]
 fn observations_before_and_after_do_not_alias() {
-    let src = "experiments/stage109/guard.xdl";
+    let src = "experiments/stage109/guard.xum";
     let r = success(&[
         "trace",
         src,
@@ -70,7 +70,7 @@ fn observations_before_and_after_do_not_alias() {
     assert_eq!(r["stopped"], json!(["history"]));
     let dispatch = success(&[
         "trace",
-        "experiments/stage118/cases/dispatch.xdl",
+        "experiments/stage118/cases/dispatch.xum",
         "--path",
         "retire_id",
         "--sample",
@@ -90,7 +90,7 @@ fn observations_before_and_after_do_not_alias() {
 
 #[test]
 fn projected_bits_carry_and_memory_boundary() {
-    let adder = "examples/adder/next.xdl";
+    let adder = "examples/adder/next.xum";
     let r = success(&[
         "trace", adder, "-P", "W=129", "--path", "sum_out", "--sample", "1", "--bit", "128",
         "--json",
@@ -114,7 +114,7 @@ fn projected_bits_carry_and_memory_boundary() {
     ]);
     assert_eq!(row(&r, "Adder.sum_out", 1, "after")["bits"], "0xf0");
     assert_eq!(row(&r, "Adder.carry", 1, "after")["bits"], "0x1");
-    let ram = "examples/storage/ram.xdl";
+    let ram = "examples/storage/ram.xum";
     let r = success(&[
         "trace",
         ram,
@@ -175,11 +175,11 @@ fn parent_child_and_gate_origins_reject_modified_maps() {
         path.into_os_string().into_string().unwrap()
     };
     let pair = [
-        "experiments/round4/repair/sources/Pair.xdl",
+        "experiments/round4/repair/sources/Pair.xum",
         "--lib",
-        "experiments/round4/repair/sources/Slot.xdl",
+        "experiments/round4/repair/sources/Slot.xum",
         "--lib",
-        "experiments/round4/repair/sources/Join.xdl",
+        "experiments/round4/repair/sources/Join.xum",
     ];
     let ir = write(
         "pair.ir",
@@ -242,7 +242,7 @@ fn debug_views_retain_origins_without_inventing_a_gate_name() {
         fs::write(&path, data.to_string()).unwrap();
         path.into_os_string().into_string().unwrap()
     };
-    let source = ["experiments/stage144/Trial.xdl", "-P", "N=4"];
+    let source = ["experiments/stage144/Trial.xum", "-P", "N=4"];
     let mut data = success(&[&source[..], &["--emit", "ir"]].concat());
     let ir = write("view.json", &data);
     let map = write(

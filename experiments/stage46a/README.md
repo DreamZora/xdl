@@ -1,6 +1,6 @@
 # 46a 单时钟流与队列的验收约定
 
-在实现前固定以下范围。普通 XDL，显式绑定 `std.queues`，不加语法、预置导入、内建 IR 或专用优化。已有的组合读 FIFO、单槽寄存和双槽切反压、轮询合流各保留原语义。
+在实现前固定以下范围。普通 Xumi，显式绑定 `std.queues`，不加语法、预置导入、内建 IR 或专用优化。已有的组合读 FIFO、单槽寄存和双槽切反压、轮询合流各保留原语义。
 
 | 新模块 | 必须区分的行为 | 反例 |
 | --- | --- | --- |
@@ -20,16 +20,16 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage46a -t .
-python3 -m experiments.stage46a --compiler target/release/xdl --quick
-python3 -m experiments.stage46a --compiler target/release/xdl --compare
+python3 -m experiments.stage46a --compiler target/release/xumi --quick
+python3 -m experiments.stage46a --compiler target/release/xumi --compare
 ```
 
-可额外传入启用 LLVM 21 ORC 的二进制。归档使用既有的 `target/p45a/release/xdl`，也可另目录构建。此项显式要求实际使用 ORC 或报告预定的 RAM 拒绝。
+可额外传入启用 LLVM 21 ORC 的二进制。归档使用既有的 `target/p45a/release/xumi`，也可另目录构建。此项显式要求实际使用 ORC 或报告预定的 RAM 拒绝。
 
 ```sh
 LLVM_CONFIG=llvm-config-21 cargo build --locked --release --features llvm-orc --target-dir target/queues-jit
-python3 -m experiments.stage46a --compiler target/release/xdl \
-  --orc target/queues-jit/release/xdl --jobs 4 --compare
+python3 -m experiments.stage46a --compiler target/release/xumi \
+  --orc target/queues-jit/release/xumi --jobs 4 --compare
 ```
 
 `--compare` 不要求重建程序的文件摘要相等，核对其余记录。未给 `--orc` 时仅比较默认引擎和硬件。要保留新结果可把 `--compare` 换成 `--json target/queues.json`。修改库后同步核实独立预期与代价变化，保留原始工程。接口边界、代价表与保留项见[阶段报告](../../docs/stage-46a.md)。

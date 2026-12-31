@@ -12,7 +12,7 @@ from extensions.ihp.sg13g2.engine.dual.report import check_environment
 from extensions.ihp.sg13g2.engine.timing.common import binary32
 from extensions.ihp.sg13g2.engine.timing.sg13g2 import LIBRARIES, LIBRARY_PREFIX
 
-LIBERTY = os.getenv("XDL_LIBERTY")
+LIBERTY = os.getenv("XUMI_LIBERTY")
 
 
 def environment(slew, load):

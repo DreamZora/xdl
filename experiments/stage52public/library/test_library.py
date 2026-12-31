@@ -53,8 +53,8 @@ class Library(TestCase):
                 snapshots, commands = [], []
                 for native in (False, True):
                     work = Path(directory)/str(native)
-                    commands.append(cmd("xdl", work, case, native))
-                    snapshots.append({p.relative_to(work): p.read_bytes() for p in work.rglob("*.xdl")})
+                    commands.append(cmd("xumi", work, case, native))
+                    snapshots.append({p.relative_to(work): p.read_bytes() for p in work.rglob("*.xum")})
                     for path, old, new, _ in faults(case, native).values():
                         source = (work/path).read_text()
                         self.assertNotEqual(edit(source, old, new), source)

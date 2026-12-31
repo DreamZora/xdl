@@ -60,7 +60,7 @@ def summarize(result, sources):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     parser.add_argument("--library-root", type=Path, help="stage 92 library root (default: Git at e7146ae8)")
     parser.add_argument("--record", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()

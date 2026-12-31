@@ -23,20 +23,20 @@ def server(root, compiler, expect_failure=False):
 
 def save(work, edit, broken=False):
     model = SOURCE.replace("left +& right", "left +& wrong") if broken else edit.source()
-    (work/"PipeAdd.xdl").write_text(model)
-    (work/"period.xdlt").write_text((PROJECT.parent/f"p{edit.period}.xdlt").read_text())
-    (work/"ports.xdlt").write_text((PROJECT.parent/"ports.xdlt").read_text())
+    (work/"PipeAdd.xum").write_text(model)
+    (work/"period.xumt").write_text((PROJECT.parent/f"p{edit.period}.xumt").read_text())
+    (work/"ports.xumt").write_text((PROJECT.parent/"ports.xumt").read_text())
     (work/"events.jsonl").write_text(VECTORS[edit.flip])
 
 
 def frontend(child, edit, broken=False):
-    reply = request(child, dict(version=1, top="PipeAdd.xdl", params=dict(W=4),
-                                timing=["period.xdlt", "ports.xdlt"], events="events.jsonl",
+    reply = request(child, dict(version=1, top="PipeAdd.xum", params=dict(W=4),
+                                timing=["period.xumt", "ports.xumt"], events="events.jsonl",
                                 emit=["v", "timing", "netmap"]))
     if broken:
         fault = reply["diagnostic"]
         if (reply["ok"] or "artifacts" in reply or fault["code"] != "E_NAME"
-                or fault["primary"] != dict(file="PipeAdd.xdl", line=13, column=30, end_column=35)):
+                or fault["primary"] != dict(file="PipeAdd.xum", line=13, column=30, end_column=35)):
             raise ValueError(f"unexpected error: {fault}")
         return fault, {}
     if not reply["ok"]:

@@ -13,10 +13,10 @@ use text::{offset, range, uri};
 use workspace::Workspace;
 
 const LIMIT: usize = 16 * 1024 * 1024;
-const HELP: &str = "Usage: xdl editor fmt [FILE|-] [--check | --write [OPTIONS]]
-       xdl editor edit --project xdl.toml [PLAN.json|-] [--library KEY=FILE]...
-       xdl editor lsp [OPTIONS]
-OPTIONS: [--project xdl.toml] [--library KEY=FILE]...
+const HELP: &str = "Usage: xumi editor fmt [FILE|-] [--check | --write [OPTIONS]]
+       xumi editor edit --project xumi.toml [PLAN.json|-] [--library KEY=FILE]...
+       xumi editor lsp [OPTIONS]
+OPTIONS: [--project xumi.toml] [--library KEY=FILE]...
 fmt previews to stdout. --check exits 1 when formatting would change the source.
 --write checks both layouts before replacing one named file. Errors exit 2.
 edit without a plan returns a snapshot. Supply baseline, edits and optional wiring
@@ -26,7 +26,7 @@ Imports may read relative paths including ../. No compiler subprocess is needed.
 
 pub(crate) fn run(args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
     execute(args).or_else(|message| {
-        eprintln!("xdl editor: {message}");
+        eprintln!("xumi editor: {message}");
         Ok(ExitCode::from(2))
     })
 }

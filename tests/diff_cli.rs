@@ -8,7 +8,7 @@ struct Inputs(PathBuf);
 
 impl Inputs {
     fn new(name: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!("xdl-diff-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("xumi-diff-{name}-{}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         Self(dir)
     }
@@ -27,7 +27,7 @@ impl Drop for Inputs {
 }
 
 fn run(args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_xdl"))
+    Command::new(env!("CARGO_BIN_EXE_xumi"))
         .arg("diff")
         .args(args)
         .output()
@@ -42,7 +42,7 @@ fn report(args: &[&str]) -> Value {
         String::from_utf8_lossy(&output.stderr)
     );
     let result: Value = serde_json::from_slice(&output.stdout).unwrap();
-    assert_eq!(result["format"], "xdl-diff-v1");
+    assert_eq!(result["format"], "xumi-diff-v1");
     result
 }
 
@@ -50,7 +50,7 @@ fn report(args: &[&str]) -> Value {
 fn rename_comment_and_order_of_local_aliases_do_not_change_wiring() {
     let files = Inputs::new("aliases");
     let old = files.write(
-        "old.xdl",
+        "old.xum",
         "module A(in a:bit,in b:bit,out y:bit){let left=a let right=b drive y=left & right}",
     );
     let new=files.write("diff","// new source\nmodule B(in a:bit,in b:bit,out y:bit){let rhs=b let lhs=a drive y=lhs & rhs}");
@@ -58,7 +58,7 @@ fn rename_comment_and_order_of_local_aliases_do_not_change_wiring() {
     assert_eq!(result["changed"], false);
     assert_eq!(result["changes"], json!([]));
     // A file named "diff" was already a valid positional input.
-    let plain = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let plain = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .current_dir(&files.0)
         .args(["diff", "--emit", "signature"])
         .output()
@@ -74,14 +74,14 @@ fn rename_comment_and_order_of_local_aliases_do_not_change_wiring() {
 fn comparison_follows_shared_leaves_and_respects_per_side_files() {
     let files = Inputs::new("shared");
     let top = files.write(
-        "main.xdl",
+        "main.xum",
         "module T(in a:bit, in b:bit,out y:bit){
         inst p = pick(x=a,z=b) inst q = pick(x=b,z=a) drive y=p.y & q.y
     }",
     );
     let leaf = "module pick(in x:bit,in z:bit,out y:bit){drive y=x}";
-    let left = files.write("a.xdl", leaf);
-    let right = files.write("b.xdl", &leaf.replace("y=x", "y=z"));
+    let left = files.write("a.xum", leaf);
+    let right = files.write("b.xum", &leaf.replace("y=x", "y=z"));
     let r = report(&[
         &top, &top, "--old", "--lib", &left, "--new", "--lib", &right,
     ]);
@@ -96,7 +96,7 @@ fn comparison_follows_shared_leaves_and_respects_per_side_files() {
         assert_ne!(change["old"]["drive"], change["new"]["drive"]);
     }
     let swapped = files.write(
-        "swap.xdl",
+        "swap.xum",
         &fs::read_to_string(&top)
             .unwrap()
             .replace("x=a,z=b", "z=a,x=b"),
@@ -119,8 +119,8 @@ fn long_expression_keeps_the_difference_even_if_both_previews_are_truncated() {
         text.push_str("drive y=t48}");
         text
     };
-    let x = files.write("x.xdl", &design("x"));
-    let z = files.write("z.xdl", &design("z"));
+    let x = files.write("x.xum", &design("x"));
+    let z = files.write("z.xum", &design("z"));
     let result = report(&[&x, &z]);
     let change = &result["changes"][0];
     assert_eq!(change["kind"], "driver");
@@ -130,25 +130,25 @@ fn long_expression_keeps_the_difference_even_if_both_previews_are_truncated() {
 
 #[test]
 fn clock_edge_external_period_and_first_changed_rom_word_are_reported() {
-    let edge = report(&["examples/clocks/rising.xdl", "examples/clocks/falling.xdl"]);
+    let edge = report(&["examples/clocks/rising.xum", "examples/clocks/falling.xum"]);
     assert_eq!(edge["changes"][0]["kind"], "clock");
-    let top = "examples/blink/next.xdl";
+    let top = "examples/blink/next.xum";
     let periods = report(&[
         top,
         top,
         "--old",
         "--timing",
-        "examples/timing/board50.xdlt",
+        "examples/timing/board50.xumt",
         "--new",
         "--timing",
-        "examples/timing/board100.xdlt",
+        "examples/timing/board100.xumt",
         "-P",
         "CLK_HZ=100_000_000",
     ]);
     assert_eq!(periods["changes"][0]["kind"], "clock_constraint");
     assert_eq!(periods["changes"][0]["new"]["period_ns"], "10");
     let files = Inputs::new("rom");
-    let rom = "examples/storage/rom.xdl";
+    let rom = "examples/storage/rom.xum";
     let selected = |hex: &str| {
         report(&[
             rom,
@@ -175,7 +175,7 @@ fn clock_edge_external_period_and_first_changed_rom_word_are_reported() {
 fn no_partial_report_on_failure_and_no_implicit_project_discovery() {
     let project = Inputs::new("project");
     let path = project.write(
-        "top.xdl",
+        "top.xum",
         "import std.flow
         module T(in clk:clock,in rst:bit,in v:bit,in d:uint[8],out q:uint[8]){
             sync rising(clk) reset high(rst){
@@ -208,7 +208,7 @@ fn no_partial_report_on_failure_and_no_implicit_project_discovery() {
 #[test]
 #[cfg(feature = "full-product")]
 fn extension_behavior_is_part_of_the_logical_graph() {
-    let bank = "examples/stage54bind/Bank.xdl";
+    let bank = "examples/stage54bind/Bank.xum";
     assert_eq!(
         report(&[bank, bank, "--extension", "examples/stage54bind/local"])["changed"],
         false
@@ -218,10 +218,10 @@ fn extension_behavior_is_part_of_the_logical_graph() {
 #[test]
 fn display_highlights_differing_register_shifts() {
     let out = run(&[
-        "experiments/stage113/synth/axis/old.xdl",
-        "experiments/stage113/synth/axis/new.xdl",
+        "experiments/stage113/synth/axis/old.xum",
+        "experiments/stage113/synth/axis/new.xum",
         "--lib",
-        "experiments/stage113/synth/axis/sample_word.xdl",
+        "experiments/stage113/synth/axis/sample_word.xum",
     ]);
     assert!(out.status.success());
     let text = String::from_utf8(out.stdout).unwrap();

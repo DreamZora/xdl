@@ -6,7 +6,7 @@ from pathlib import Path
 import shutil
 from tempfile import mkdtemp
 
-from xdl_tools.project import digest, encoded
+from xumi_tools.project import digest, encoded
 from ..stage30c.measure import load
 from . import HERE, require, schedule
 from .run import FAULTS, SYNTH, measure
@@ -14,7 +14,7 @@ from .run import FAULTS, SYNTH, measure
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
@@ -23,7 +23,7 @@ def main():
     root = Path(mkdtemp(dir=root, prefix="run-")).resolve()
     print(root, flush=True)
     compiler = args.compiler.resolve(strict=True)
-    tools = dict(xdl=compiler, **{k: Path(shutil.which(k)) for k in ("iverilog", "vvp", "yosys")})
+    tools = dict(xumi=compiler, **{k: Path(shutil.which(k)) for k in ("iverilog", "vvp", "yosys")})
     identities = {k: digest(p) for k, p in tools.items()}
     rows = schedule()
 
@@ -43,8 +43,8 @@ def main():
     (root/"results.json").write_bytes(encoded(report))
     if args.compare:
         prior = load(HERE/"results.json")
-        print("different compiler build", prior["tools"]["xdl"] != identities["xdl"])
-        prior["tools"]["xdl"] = identities["xdl"]
+        print("different compiler build", prior["tools"]["xumi"] != identities["xumi"])
+        prior["tools"]["xumi"] = identities["xumi"]
         require(report == prior, "different compiler outputs, simulations, resources or hardware tools")
 
 

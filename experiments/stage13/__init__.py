@@ -1,4 +1,4 @@
-"""Independent checks of ordinary XDL trial library components."""
+"""Independent checks of ordinary Xumi trial library components."""
 
 from pathlib import Path
 

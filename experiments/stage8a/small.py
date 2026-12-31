@@ -67,13 +67,13 @@ def nested():
 def source(name):
     if name == "sizing":
         return verilog_probes.SIZING
-    return (ROOT / "examples" / name / "next.xdl").read_text()
+    return (ROOT / "examples" / name / "next.xum").read_text()
 
 
 def emit(work, binary, target, text, params):
     # Run the Rust compiler with an empty PATH, before starting any EDA tool.
-    (work / "input.xdl").write_text(text)
-    args = [binary, "input.xdl", "--emit", target]
+    (work / "input.xum").write_text(text)
+    args = [binary, "input.xum", "--emit", target]
     for key, value in params.items():
         args.extend(("-P", f"{key}={value}"))
     code = success(invoke(work, args))

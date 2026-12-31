@@ -9,13 +9,14 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from experiments.legacy_release import ROOT as V1
-from xdl_tools.coverage import require
-from xdl_tools.project.manifest import digest, encoded
+from xumi_tools.coverage import require
+from xumi_tools.project.manifest import digest, encoded
 from ..evidence import read_json
 from ..stage8b.simulation.runner import edit, events
 from ..stage46i import BIND, CASES, EXAMPLES, FILES, LIB
 from ..stage46i.__main__ import mistakes
 from ..stage46i.oracle import generate
+from ..stage52.fixtures import copy_source
 from ..stage60ram import MODEL
 from . import ARCHIVE_REVISION, HERE, accepted, injections, stimulus
 from .audit import audit
@@ -24,11 +25,12 @@ from .device import build
 
 def check(work, c, compiler, library, extension, model):
     work.mkdir()
-    top = c.name+".xdl"
-    shutil.copyfile(EXAMPLES/top, work/top)
+    top = c.name+".xum"
+    copy_source(EXAMPLES/(c.name+".xdl"), work)
     (work/LIB).mkdir(parents=True)
     for file in FILES:
-        shutil.copyfile(library/file.name, work/file)
+        src = file.with_suffix(".xdl") if library == V1 / LIB else file
+        copy_source(library/src.name, work/LIB)
     cmd = [compiler, top, *BIND]
     rows, source = generate(c)
     previous = read_json(ARCHIVE_REVISION, "experiments/stage46i/results.json")
@@ -39,7 +41,7 @@ def check(work, c, compiler, library, extension, model):
                    cwd=work, check=True, timeout=120)
     package = json.loads((work/"ram.lock").read_text())["packages"]["ice40.ram"]
     versions = {}
-    file = work/LIB/(c.member+".xdl")
+    file = work/LIB/(c.member+".xum")
     text = file.read_text()
     _, old, new, first = mistakes(c)["policy"]
     for variant in ("normal", "policy"):
@@ -72,13 +74,13 @@ def check(work, c, compiler, library, extension, model):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--stdlib", type=Path, default=V1 / LIB)
     cli.add_argument("--extension", type=Path, default=Path("extensions/ice40/ram"))
     cli.add_argument("--out", type=Path)
     cli.add_argument("--compare", action="store_true")
     args = cli.parse_args()
-    model = Path(os.environ["XDL_ICE_ROOT"]).resolve()/"share/yosys/ice40/cells_sim.v"
+    model = Path(os.environ["XUMI_ICE_ROOT"]).resolve()/"share/yosys/ice40/cells_sim.v"
     require(digest(model) == MODEL, "different iCE40 simulation model")
     compiler = args.compiler.resolve(strict=True)
     extension = args.extension.resolve(strict=True)

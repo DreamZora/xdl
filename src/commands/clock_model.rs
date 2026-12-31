@@ -13,11 +13,11 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 use std::process::ExitCode;
-use xdl::project::Project;
+use xumi::project::Project;
 
 type Result<T> = std::result::Result<T, String>;
-const HELP: &str = "Usage: xdl clock_model PROJECT --primitive SPEC (--out NEW_DIR | --verify DIR)
-Prepare two XDL designs, a multiplying clock model harness and an OpenSTA pin view.
+const HELP: &str = "Usage: xumi clock_model PROJECT --primitive SPEC (--out NEW_DIR | --verify DIR)
+Prepare two Xumi designs, a multiplying clock model harness and an OpenSTA pin view.
 --verify checks those files, events.log, clocks.log and actual.sdc against the inputs.
 Use the extension task to run the external simulator and STA in between.";
 const PS_PER_SECOND: u64 = 1_000_000_000_000;
@@ -382,7 +382,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode> {
         )?;
         println!(
             "{}",
-            json!({"format":"xdl-clock-model-v1","pair":model.pair(),"events":events,"clock_check":clocks,
+            json!({"format":"xumi-clock-model-v1","pair":model.pair(),"events":events,"clock_check":clocks,
             "view":"digital","physical":"not_run","synthesis":"not_run"})
         );
     } else {

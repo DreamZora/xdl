@@ -6,15 +6,15 @@ import re
 import shutil
 import subprocess
 
-from ..n5.build import BASE, BLOCKS, FIXTURE, OUT, ROOT, XDL, digest, unit, verify
+from ..n5.build import BASE, BLOCKS, FIXTURE, OUT, ROOT, Xumi, digest, unit, verify
 from ..n5.overlay import PARTS, create, extend, fetch, one
 from ..n5.units import FAULTS
 from .system import compile_system, probe, simulate
 
 HERE = Path(__file__).resolve().parent
-CANDIDATE = ROOT / "target/p20/default/release/xdl"
+CANDIDATE = ROOT / "target/p20/default/release/xumi"
 VECTORS = BASE / "units/dot/vectors.jsonl"
-TOP = "N5Dot.xdl"
+TOP = "N5Dot.xum"
 NAMES = ["compute$product$$N5Product", "math$mul$$Mul8"]
 
 
@@ -23,16 +23,16 @@ def project(work):
     primitives = work / "primitives"
     products.mkdir()
     primitives.mkdir()
-    (products / "entry.xdl").write_text('library Products { export N5Product from "N5Product.xdl" }\n')
-    (primitives / "entry.xdl").write_text('library Arithmetic { export Mul8 from "Mul8.xdl" }\n')
-    shutil.copyfile(FIXTURE / "examples/mac/Mul8.xdl", primitives / "Mul8.xdl")
-    product = (FIXTURE / "examples/n5/N5Product.xdl").read_text()
-    (products / "N5Product.xdl").write_text("import math.mul\n" + one(product, "= Mul8(", "= mul.Mul8("))
+    (products / "entry.xum").write_text('library Products { export N5Product from "N5Product.xum" }\n')
+    (primitives / "entry.xum").write_text('library Arithmetic { export Mul8 from "Mul8.xum" }\n')
+    shutil.copyfile(FIXTURE / "examples/mac/Mul8.xum", primitives / "Mul8.xum")
+    product = (FIXTURE / "examples/n5/N5Product.xum").read_text()
+    (products / "N5Product.xum").write_text("import math.mul\n" + one(product, "= Mul8(", "= mul.Mul8("))
     top = (FIXTURE / "examples/n5" / TOP).read_text()
     if top.count("= N5Product(") != 8:
         raise ValueError("unexpected dot hierarchy")
     (work / TOP).write_text("import compute.product as P\n" + top.replace("= N5Product(", "= P.N5Product("))
-    return [TOP, "--library", "compute.product=products/entry.xdl", "--library", "math.mul=primitives/entry.xdl"]
+    return [TOP, "--library", "compute.product=products/entry.xum", "--library", "math.mul=primitives/entry.xum"]
 
 
 def execute(work, args, *, fault=False):
@@ -54,7 +54,7 @@ def check(work, binary, label, args, original):
     count = original["samples_per_engine"]
     if result != dict(checked=count, engine="interpreter", samples=count, status="ok"):
         raise ValueError(result)
-    fault = work / f"{label}-fault.xdl"
+    fault = work / f"{label}-fault.xum"
     fault.write_text(one((work / args[0]).read_text(), *FAULTS["dot"]))
     failure = execute(work, [binary, fault, *args[1:], *simulation], fault=True)
     expected = original["fault"]
@@ -93,7 +93,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--compiler", type=Path, default=CANDIDATE)
-    parser.add_argument("--baseline", type=Path, default=XDL)
+    parser.add_argument("--baseline", type=Path, default=Xumi)
     parser.add_argument("--jobs", type=int, choices=range(1, 7), default=4)
     parser.add_argument("--units-only", action="store_true")
     args = parser.parse_args()

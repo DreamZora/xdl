@@ -40,7 +40,7 @@ def compare(work, compiler, groups, target):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/p48/word/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/p48/word/release/xumi"))
     cli.add_argument("--out", type=Path, required=True)
     args = cli.parse_args()
     sealed()

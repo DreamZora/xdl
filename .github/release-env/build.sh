@@ -15,7 +15,7 @@ fi
 
 rust=$(rustc --print sysroot)
 test -s "$rust/share/doc/rust/COPYRIGHT-library.html"
-work=$(mktemp -d "${RUNNER_TEMP:-/tmp}/xdl-release.XXXXXXXX")
+work=$(mktemp -d "${RUNNER_TEMP:-/tmp}/xumi-release.XXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 mkdir -p "$work"/{context,glibc,tmp/home}
 cp /etc/ssl/certs/ca-certificates.crt "$work/context/"
@@ -51,14 +51,14 @@ docker build --build-arg SNAPSHOT="$snapshot" --build-arg GLIBC="$libc" \
 docker run --rm --network none --read-only --user "$(id -u):$(id -g)" \
     --cap-drop ALL --security-opt no-new-privileges \
     --security-opt seccomp=unconfined --security-opt apparmor=unconfined \
-    --mount "type=bind,src=$work/source,dst=/xdl-release-checkout,readonly" \
+    --mount "type=bind,src=$work/source,dst=/xumi-release-checkout,readonly" \
     --mount "type=bind,src=$work/glibc,dst=/glibc,readonly" \
     --mount "type=bind,src=$rust,dst=/opt/rust,readonly" \
     --mount "type=bind,src=$work/cargo,dst=/cargo" \
     --mount "type=bind,src=$work/tmp,dst=/tmp" \
     -e PATH=/opt/rust/bin:/usr/bin:/bin -e HOME=/tmp/home -e RUSTUP_HOME=/opt/rust \
     -e CARGO_HOME=/cargo -e CARGO_NET_OFFLINE=true -e PYTHONDONTWRITEBYTECODE=1 \
-    -w /xdl-release-checkout "$(cat "$work/image")" \
+    -w /xumi-release-checkout "$(cat "$work/image")" \
     python3 -B -m experiments.alpha build "$rev" /tmp/release --glibc /glibc
 
 mkdir -- "$out"

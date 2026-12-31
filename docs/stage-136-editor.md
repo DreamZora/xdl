@@ -1,23 +1,23 @@
 # 第 136 阶段：在编辑器里检查未保存的电路
 
-在[读数工程](../experiments/stage124/ports/xdl.toml)里给共享叶模块加一级寄存器，顶层的两路数据都晚一拍，组合标志 `busy` 不变。用同一个 `xdl` 进程可以在保存前看到两处变化、对应的源位置和新的状态位数。
+在[读数工程](../experiments/stage124/ports/xumi.toml)里给共享叶模块加一级寄存器，顶层的两路数据都晚一拍，组合标志 `busy` 不变。用同一个 `xumi` 进程可以在保存前看到两处变化、对应的源位置和新的状态位数。
 
 ## 启动与排版
 
-在仓库根运行；安装版将 `target/release/xdl` 换为已安装的程序路径。只打开可信工程，导入的相对路径可以包含 `../`。
+在仓库根运行；安装版将 `target/release/xumi` 换为已安装的程序路径。只打开可信工程，导入的相对路径可以包含 `../`。
 
 ```sh
-xdl=target/release/xdl
+xumi=target/release/xumi
 dir=experiments/stage124/ports
-"$xdl" editor fmt "$dir/sample_stage.xdl"
-"$xdl" editor fmt --check "$dir/sample_stage.xdl"
-"$xdl" editor lsp --project "$dir/xdl.toml"
+"$xumi" editor fmt "$dir/sample_stage.xum"
+"$xumi" editor fmt --check "$dir/sample_stage.xum"
+"$xumi" editor lsp --project "$dir/xumi.toml"
 ```
 
-编辑器插件只需按 LSP 在标准输入输出收发带 `Content-Length` 的 JSON-RPC 消息。原来的 `python3 -m xdl_tools editor` 改用 `xdl editor`，去掉 `--compiler` 和 `--compiler-session`；服务直接保留各顶层上次成功编译的工程。独立模块无需清单。可以重复传入 `--library KEY=FILE` 补充根工程的显式绑定；清单内各依赖包仍各自解析本地库和库根。
+编辑器插件只需按 LSP 在标准输入输出收发带 `Content-Length` 的 JSON-RPC 消息。原来的 `python3 -m xumi_tools editor` 改用 `xumi editor`，去掉 `--compiler` 和 `--compiler-session`；服务直接保留各顶层上次成功编译的工程。独立模块无需清单。可以重复传入 `--library KEY=FILE` 补充根工程的显式绑定；清单内各依赖包仍各自解析本地库和库根。
 
 - `fmt` 不给路径或给 `-` 时从标准输入读取，默认输出排版后的文本。预览和 `--check` 只检查排版。检查一致退出 0，需要调整退出 1，输入或操作失败退出 2。
-- `xdl editor fmt --write source.xdl --project xdl.toml` 检查原文和候选，确认排版幂等后只替换这个文件。模块正文必须实际展开；索引核对库声明，`.xdlt` 必须属于清单。拒绝镜像、链接和会导致记号变化的写回。新文件在同目录写入，替换前重查原文与身份。若其他程序同时写入，最后检查与替换之间仍有竞争窗口。依赖文件变化后按工程流程复核并显式更新锁。
+- `xumi editor fmt --write source.xum --project xumi.toml` 检查原文和候选，确认排版幂等后只替换这个文件。模块正文必须实际展开；索引核对库声明，`.xumt` 必须属于清单。拒绝镜像、链接和会导致记号变化的写回。新文件在同目录写入，替换前重查原文与身份。若其他程序同时写入，最后检查与替换之间仍有竞争窗口。依赖文件变化后按工程流程复核并显式更新锁。
 - LSP 的 `formatting` 与 `rangeFormatting` 返回编辑预览，不写文件。选区按半开区间扩展到触及的行，使用全文计算缩进，保留 LF、CRLF、注释和引号内路径。
 
 ## 从诊断跳到调用方
@@ -30,11 +30,11 @@ dir=experiments/stage124/ports
 
 ## 固定基线，插拍，再撤销
 
-只打开 `sample_stage.xdl`，以版本 1 发送下列第一个请求的参数。编辑后把回复的 `baseline` 令牌和当前版本传给第二个请求。将示意 URI 换为实际绝对文件 URI。
+只打开 `sample_stage.xum`，以版本 1 发送下列第一个请求的参数。编辑后把回复的 `baseline` 令牌和当前版本传给第二个请求。将示意 URI 换为实际绝对文件 URI。
 
 ```json
-{"jsonrpc":"2.0","id":1,"method":"xdl/hardwareBaseline","params":{"textDocument":{"uri":"file:///work/sample_stage.xdl","version":1}}}
-{"jsonrpc":"2.0","id":2,"method":"xdl/hardwareDiff","params":{"textDocument":{"uri":"file:///work/sample_stage.xdl","version":2},"baseline":"<baseline>"}}
+{"jsonrpc":"2.0","id":1,"method":"xumi/hardwareBaseline","params":{"textDocument":{"uri":"file:///work/sample_stage.xum","version":1}}}
+{"jsonrpc":"2.0","id":2,"method":"xumi/hardwareDiff","params":{"textDocument":{"uri":"file:///work/sample_stage.xum","version":2},"baseline":"<baseline>"}}
 ```
 
 | 未保存操作 | 实际回复 |

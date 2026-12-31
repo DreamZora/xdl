@@ -1,4 +1,4 @@
-"""Independent queue and byte model. Build the whole timeline before running XDL."""
+"""Independent queue and byte model. Build the whole timeline before running Xumi."""
 from collections import deque
 from dataclasses import dataclass
 

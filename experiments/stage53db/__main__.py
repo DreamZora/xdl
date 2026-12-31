@@ -8,7 +8,7 @@ from pathlib import Path
 import shutil
 import subprocess
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage7d.measure import digest
 from ..stage46h.device import vectors
 from ..syntax.verify_rtl import run
@@ -25,9 +25,9 @@ FLAGS = ("--up5k --package sg48 --seed 41 --freq 50 --timing-allow-fail --detail
 
 def mapped(work, compiler, signed):
     work.mkdir()
-    source = (PRODUCT/"Product.xdl").read_text()
-    (work/"Product.xdl").write_text(source.replace("umul(", "smul(") if signed else source)
-    (work/"dut.il").write_text(run(work, compiler, "Product.xdl", "--emit", "rtlil"))
+    source = (PRODUCT/"Product.xum").read_text()
+    (work/"Product.xum").write_text(source.replace("umul(", "smul(") if signed else source)
+    (work/"dut.il").write_text(run(work, compiler, "Product.xum", "--emit", "rtlil"))
     run(work, "yosys", "-qp", "read_rtlil dut.il; synth_ice40 -device u -top Product -dsp; "
         "check -assert; write_json original.json")
     return json.loads((work/"original.json").read_bytes())
@@ -141,13 +141,13 @@ def main():
     base.mkdir(parents=True)
     patched = args.patched.resolve(strict=True)
     codes, library = read(args.icestorm)
-    share = Path(os.environ.get("XDL_ICE_ROOT","/usr")).resolve()/"share"
+    share = Path(os.environ.get("XUMI_ICE_ROOT","/usr")).resolve()/"share"
     model = share/"yosys/ice40/cells_sim.v"
     pinned(model, MODEL)
     pinned(share/"nextpnr/ice40/chipdb-5k.bin", CHIP)
     pinned(share/"fpga-icestorm/chipdb/timings_up5k.txt", TIMING)
     stock = ["nextpnr-ice40"]
-    if "XDL_ICE_ROOT" in os.environ:
+    if "XUMI_ICE_ROOT" in os.environ:
         stock = ["bwrap", "--ro-bind", "/", "/", "--bind", base, base, "--ro-bind", share, "/usr/share", *stock]
     compiler = args.compiler.resolve(strict=True)
     designs = {k: mapped(base/k, compiler, k=="S") for k in "US"}

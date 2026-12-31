@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.project import encoded, resolve
+from xumi_tools.project import encoded, resolve
 
 from . import Choice, EVIDENCE, HERE, hexdigest
 from .project import Catalog
@@ -27,8 +27,8 @@ class Switches(unittest.TestCase):
                 files, trace, _ = self.catalog.identify(choice, ref["compiler"])
                 for name, data in files.items():
                     (Path(tmp) / name).write_bytes(data)
-                project = resolve(Path(tmp) / "xdl.toml")
-                key = ["xdl-unit-v1", ref["compiler"], False, "@root", project.records(), project.target]
+                project = resolve(Path(tmp) / "xumi.toml")
+                key = ["xumi-unit-v1", ref["compiler"], False, "@root", project.records(), project.target]
                 self.assertEqual(ref["key"], hexdigest(encoded(key)))
                 self.assertEqual(ref["lock"], hexdigest(encoded(project.lock())))
                 self.assertEqual(ref["trace"], trace["sha256"])

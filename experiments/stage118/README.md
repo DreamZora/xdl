@@ -1,13 +1,13 @@
 # 检查引脚和观察内部寄存器
 
-从仓库根使用 Python 3.11+，`bin` 指定开发版 `xdl`。独立公开验收用 `90e451d3` 的默认 release。触发、交付、比较和覆盖都读上升沿前的值；记录从复位拍 1 开始。默认同步高复位 `rst`，可用 `--reset` 改名。所有激励是只含 `inputs` 的 JSONL；首拍必须复位。数据使用已知的非负位型，`sint` 也不转为负整数。
+从仓库根使用 Python 3.11+，`bin` 指定开发版 `xumi`。独立公开验收用 `90e451d3` 的默认 release。触发、交付、比较和覆盖都读上升沿前的值；记录从复位拍 1 开始。默认同步高复位 `rst`，可用 `--reset` 改名。所有激励是只含 `inputs` 的 JSONL；首拍必须复位。数据使用已知的非负位型，`sint` 也不转为负整数。
 
 ```sh
-bin=target/release/xdl
+bin=target/release/xumi
 d=experiments/stage118/cases
-python3 -m xdl_tools properties "$d/dispatch.xdl" --compiler "$bin" \
+python3 -m xumi_tools properties "$d/dispatch.xum" --compiler "$bin" \
   --stable offered grant retire_id --cancel clear --formal sv
-python3 -m xdl_tools properties "$d/pixel_delay.xdl" --compiler "$bin" \
+python3 -m xumi_tools properties "$d/pixel_delay.xum" --compiler "$bin" \
   --past code pixel --cycles 2 --trigger good --cancel clear --formal gates
 ```
 
@@ -16,9 +16,9 @@ python3 -m xdl_tools properties "$d/pixel_delay.xdl" --compiler "$bin" \
 ```python
 import json
 from pathlib import Path
-from xdl_tools.properties import Ordered, replay
+from xumi_tools.properties import Ordered, replay
 
-command = ["target/release/xdl", "experiments/stage118/cases/dispatch.xdl"]
+command = ["target/release/xumi", "experiments/stage118/cases/dispatch.xum"]
 rule = Ordered("issue_id", "retire_id", accept="accepted", deliver="retired",
                within=3, cancel="clear")
 data = Path("experiments/stage118/tickets.jsonl").read_text()

@@ -1,1 +1,1 @@
-"""F09/F12 bounded expansion trial. All outputs are ordinary XDL."""
+"""F09/F12 bounded expansion trial. All outputs are ordinary Xumi."""

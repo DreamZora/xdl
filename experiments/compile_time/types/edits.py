@@ -8,21 +8,21 @@ REORDER = ("upper: uint[5], lower: uint[3]", "lower: uint[3], upper: uint[5]")
 
 def mutations(name):
     if name == "sort":
-        swap = ("frame_pair.xdl", *REORDER)
+        swap = ("frame_pair.xum", *REORDER)
         yield "leaf-order", [swap], ("E_TYPE", "Pair field 1")
-        yield "both-orders", [swap, ("Exchange.xdl", *REORDER)], (4, "after", "keys_out", 0xffffffff, 0xbbbb3333)
-        yield "tag", [("Exchange.xdl", "ta = ta", "ta = tb")], (4, "after", "tags_out", 0x01234567, 0)
-        yield "padding", [("Sort8.xdl", "pad = size_in <= 5", "pad = size_in < 5")], (
+        yield "both-orders", [swap, ("Exchange.xum", *REORDER)], (4, "after", "keys_out", 0xffffffff, 0xbbbb3333)
+        yield "tag", [("Exchange.xum", "ta = ta", "ta = tb")], (4, "after", "tags_out", 0x01234567, 0)
+        yield "padding", [("Sort8.xum", "pad = size_in <= 5", "pad = size_in < 5")], (
             5, "after", "keys_out", 0x000ffc31, 0x000fc310)
     elif name == "stream4":
-        yield "enum-name", [("frame_mark.xdl", "Mark", "Kind")], ("E_TYPE", "expected Kind")
-        yield "enum-order", [("frame_mark.xdl", "Start, Data", "Data, Start")], ("E_TYPE", "Mark code 0")
-        yield "payload", [("stream.xdl", "tb = tb", "tb = ta")], (4, "after", "frame", 63, 55)
-        yield "priority", [("stream.xdl", "push ? !take_b", "(req != 0) ? !take_b")], (
+        yield "enum-name", [("frame_mark.xum", "Mark", "Kind")], ("E_TYPE", "expected Kind")
+        yield "enum-order", [("frame_mark.xum", "Start, Data", "Data, Start")], ("E_TYPE", "Mark code 0")
+        yield "payload", [("stream.xum", "tb = tb", "tb = ta")], (4, "after", "frame", 63, 55)
+        yield "priority", [("stream.xum", "push ? !take_b", "(req != 0) ? !take_b")], (
             4, "before", "grant", 2, 1)
     elif name == "mixed":
-        yield "equal-width", [("mixed.xdl", "a = x", "a = a")], ("E_TYPE", "expected Flags")
-        yield "order", [("frame_flags.xdl", "ok: bit, fresh: bit", "fresh: bit, ok: bit")], (
+        yield "equal-width", [("mixed.xum", "a = x", "a = a")], ("E_TYPE", "expected Flags")
+        yield "order", [("frame_flags.xum", "ok: bit, fresh: bit", "fresh: bit, ok: bit")], (
             "E_TYPE", "Flags field 1")
 
 

@@ -1,4 +1,4 @@
-"""Recreate selected existing XDL blocks without parsing the baseline to derive coordinates."""
+"""Recreate selected existing Xumi blocks without parsing the baseline to derive coordinates."""
 from ...example_history import ROOT
 from ...interrupts import controller
 from ...irq_scale import generate

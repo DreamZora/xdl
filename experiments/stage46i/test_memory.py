@@ -54,12 +54,12 @@ class BankTests(unittest.TestCase):
             for mode in ("inline", "first", "library"):
                 result = self.results[c.top][mode]
                 folder = HERE/"reference" if mode == "inline" else EXAMPLES
-                source = folder/(c.top+".xdl")
+                source = folder/(c.top+".xum")
                 expected = {source.name: digest(source)}
                 if mode != "inline":
                     expected.update({str(f): digest(v1_source(f)) for f in FILES})
                 if mode == "first":
-                    expected[str(LIB/"XBankSplit.xdl")] = digest(HERE/"reference/XBankSplit.xdl")
+                    expected[str(LIB/"XBankSplit.xum")] = digest(HERE/"reference/XBankSplit.xum")
                 self.assertEqual(result["build"]["sources"], expected)
                 self.assertEqual(set(result["build"]["outputs"]), set(FORMATS))
                 self.assertEqual(result["simulation"]["events"], 2*len(self.oracle[c.top][0]))

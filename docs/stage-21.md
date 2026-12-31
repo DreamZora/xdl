@@ -13,15 +13,15 @@
 
 ## 尝试一组接口
 
-用 Python 3.10+ 从仓库根运行。生成器只输出普通 XDL。以下命令生成桥与设备间的
+用 Python 3.10+ 从仓库根运行。生成器只输出普通 Xumi。以下命令生成桥与设备间的
 19 条接线，并用现有短测完成一次写和一次读清零。
 
 ```sh
 cargo build --release --locked
 mkdir -p target/stage21
-python3 -m experiments.stage21.emit AxiLoop > target/stage21/AxiLoop.xdl
-target/release/xdl target/stage21/AxiLoop.xdl \
-  --lib examples/axi_lite/AxiBridge.xdl --lib examples/axi_lite/AxiDevice.xdl \
+python3 -m experiments.stage21.emit AxiLoop > target/stage21/AxiLoop.xum
+target/release/xumi target/stage21/AxiLoop.xum \
+  --lib examples/axi_lite/AxiBridge.xum --lib examples/axi_lite/AxiDevice.xum \
   --sim examples/axi_lite/short.jsonl
 ```
 
@@ -41,7 +41,7 @@ print(render("{{pair}}\n{{core}}", pins))
 ```
 
 得到 `ready = core.take_left`、`left_valid = pair.active` 和
-`left_data = pair.packet`。前一项填入 [pair 的实参](../experiments/stage21/templates/Fabric.xdl.in)，
+`left_data = pair.packet`。前一项填入 [pair 的实参](../experiments/stage21/templates/Fabric.xum.in)，
 后两项填入 core 的实参。与手写版一样，允许先写反压引用再声明另一个实例。
 数据前进和就绪返回在同一周期传递，工具不插入队列或增加延迟。
 
@@ -68,10 +68,10 @@ Verilog-2001、字级 RTLIL 和直接门级 RTLIL。对应产物相同，每份�
 
 | 工程 | 组数 / 接线数 | 拍数 | 展开状态位 | 综合后通用单元 SV / V / 字级 / 门级 |
 | --- | ---: | ---: | ---: | --- |
-| [AxiLoop](../examples/axi_lite/AxiLoop.xdl) | 1 / 19 | 69 | 231 | 950 / 950 / 950 / 918 |
-| [RoundRobinTx](../examples/round_robin/RoundRobinTx.xdl) | 3 / 9 | 4,104 | 70 | 234 / 234 / 234 / 236 |
-| [Fabric](../examples/noc/Fabric.xdl) | 1 / 3 | 296 | 80 | 232 / 232 / 232 / 232 |
-| [Mac2](../examples/mac/Mac2.xdl) | 1 / 2 | 4,096 | 96 | 1,490 / 1,486 / 1,490 / 918 |
+| [AxiLoop](../examples/axi_lite/AxiLoop.xum) | 1 / 19 | 69 | 231 | 950 / 950 / 950 / 918 |
+| [RoundRobinTx](../examples/round_robin/RoundRobinTx.xum) | 3 / 9 | 4,104 | 70 | 234 / 234 / 234 / 236 |
+| [Fabric](../examples/noc/Fabric.xum) | 1 / 3 | 296 | 80 | 232 / 232 / 232 / 232 |
+| [Mac2](../examples/mac/Mac2.xum) | 1 / 2 | 4,096 | 96 | 1,490 / 1,486 / 1,490 / 918 |
 
 串口从实际串行引脚重建两路各 68 字节，复位取消 4 和 3 字节，最长停顿 29 拍。
 路由端口记账为接受 229、交付 223、复位取消 6。AXI 综合后触发器为 226 个，
@@ -101,17 +101,17 @@ Verilog-2001、字级 RTLIL 和直接门级 RTLIL。对应产物相同，每份�
 ## 逻辑库与工程复查
 
 [乘加工程](../experiments/stage21/library.py)在临时目录建 `Arithmetic` 库，公开
-`Mac1`，私有 `Mul8`。对照 `import Arithmetic from "math.xdl"` 与
-`import common.math as M` 配 `--library common.math=math.xdl`。核对两个实例和各自的
+`Mac1`，私有 `Mul8`。对照 `import Arithmetic from "math.xum"` 与
+`import common.math as M` 配 `--library common.math=math.xum`。核对两个实例和各自的
 私有乘法器路径，检查实际绑定，再消除这两组已核对的库名前缀，比较 IR 和四种硬件输出。
 两种导入均与原版 4,096 拍一致。缺键报 `E_IMPORT`，尝试直接实例化私有成员报
 `E_VISIBILITY`，恢复后 IR 和回放一致。[工程清单](logical-project.md)写锁和锁定构建
 均执行同一任务，结果相同并与独立命令的 IR 相符。导入版未另做四路硬件回放。
 
 ```sh
-XDL=target/release/xdl python3 -m unittest discover -s experiments/stage21 -t .
-python3 -m experiments.stage21 --compiler target/release/xdl
-python3 -m experiments.stage21 --compiler target/release/xdl --hardware --logical \
+XUMI=target/release/xumi python3 -m unittest discover -s experiments/stage21 -t .
+python3 -m experiments.stage21 --compiler target/release/xumi
+python3 -m experiments.stage21 --compiler target/release/xumi --hardware --logical \
   > target/stage21/replay.json
 ```
 

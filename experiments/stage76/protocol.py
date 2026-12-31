@@ -2,9 +2,9 @@
 import json
 import tomllib
 
-from xdl_tools.catalog import STANDARD, select
-from xdl_tools.coverage import require
-from xdl_tools.project import encoded
+from xumi_tools.catalog import STANDARD, select
+from xumi_tools.coverage import require
+from xumi_tools.project import encoded
 from . import ARGS, REQUEST, WIDTHS, fingerprint, lines, samples
 
 FORMATS = ("sv", "v", "rtlil", "gates")

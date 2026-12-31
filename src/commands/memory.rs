@@ -7,16 +7,16 @@ use crate::DesignArgs;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, HashMap};
 use std::process::ExitCode;
-use xdl::ir::{Design, Id, Op, ReadMode, Role, Type};
-use xdl::project::Build;
+use xumi::ir::{Design, Id, Op, ReadMode, Role, Type};
+use xumi::project::Build;
 
-const HELP: &str = "Usage: xdl memory FILE [OPTIONS] [--check EXPECT.json]
-       xdl memory generate PLAN.toml --out DIR [--check]
-       xdl memory select PLAN.toml --requests FILE [--select STRATEGY --out DIR [--check]]
+const HELP: &str = "Usage: xumi memory FILE [OPTIONS] [--check EXPECT.json]
+       xumi memory generate PLAN.toml --out DIR [--check]
+       xumi memory select PLAN.toml --requests FILE [--select STRATEGY --out DIR [--check]]
 Report logical banks, clocks, read latency, masks and shared write buses as JSON.
 Accepts -P NAME=VALUE, --lib FILE, --library KEY=FILE, --library-root DIR,
 --image NAME=FILE, --timing FILE, --extension DIR and --extension-lock FILE.
-Use --check with an xdl-memory-contract-v1 inventory of paths and logical ports.
+Use --check with an xumi-memory-contract-v1 inventory of paths and logical ports.
 Exit 0 for a match, 1 for invalid inputs, 2 for a mismatch, 3 for uncovered banks.
 No target mapping is implied. Compare mapped RAMs and registers separately.";
 
@@ -104,7 +104,7 @@ fn report(build: &Build, d: &Design) -> Value {
         let word = json!({"type":kind});
         #[cfg(feature = "named-data")]
         let word = match d.layouts.get(&read.name) {
-            Some(layout) => json!({"type":layout.name,"layout":xdl::data_layout(layout)}),
+            Some(layout) => json!({"type":layout.name,"layout":xumi::data_layout(layout)}),
             None => word,
         };
         banks.push(json!({
@@ -115,7 +115,7 @@ fn report(build: &Build, d: &Design) -> Value {
         }));
     }
     let buses: Vec<_> = shared.into_values().filter(|v| v.len() > 1).collect();
-    json!({"format":"xdl-memory-v1","top":build.top,"scope":"logical",
+    json!({"format":"xumi-memory-v1","top":build.top,"scope":"logical",
         "ram_bits":ram,"rom_bits":rom,"read_register_bits":reads,
         "register_bits":registers,"banks":banks,"shared_write_buses":buses})
 }

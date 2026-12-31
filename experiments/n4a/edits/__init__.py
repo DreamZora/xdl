@@ -55,7 +55,7 @@ def expected_trace(rows, label):
 
 
 def fixture(compiler, old):
-    with TemporaryDirectory(prefix="xdl-n4a-base-") as tmp:
+    with TemporaryDirectory(prefix="xumi-n4a-base-") as tmp:
         work = Path(tmp)
         if old:
             case = prepare(work, "r4c", "basic")

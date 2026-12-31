@@ -1,7 +1,7 @@
 //! An edit can reuse a compiled FIFO, but both models must start with fresh state.
 #[path = "../examples/uart/bench.rs"]
 mod bench;
-use xdl::{project::Project, sim::Interpreter};
+use xumi::{project::Project, sim::Interpreter};
 
 #[test]
 fn divider_comment_fault_and_repair_replay_from_reset() {

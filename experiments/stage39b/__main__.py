@@ -25,8 +25,8 @@ def faults(out, depth, compiler):
     changes = [("early", "drive delayed = sink", "drive delayed = value", 2, "delayed"),
                ("old", "read_new", "read_old", depth+5, "q")]
     for name, old, new, step, signal in changes:
-        (work/"Ram.xdl").write_text(source.replace(old, new))
-        run(work, compiler, "Ram.xdl", "--image", "DATA=data.hex", "--sim", "checks.jsonl",
+        (work/"Ram.xum").write_text(source.replace(old, new))
+        run(work, compiler, "Ram.xum", "--image", "DATA=data.hex", "--sim", "checks.jsonl",
             log=name+".err", status=1)
         line = (work/(name+".err")).read_text().splitlines()[0]
         require(f"E_MISMATCH: sample {step} phase=after signal={signal} " in line, line)
@@ -58,7 +58,7 @@ def finish(out, compilers, versions, model):
         require(all(row["trace"] == rows[0]["trace"] for row in rows), "different q/delayed traces")
         for key in ("data.hex", "pins.pcf", "bench.sv", "checks.jsonl", "stimulus.txt"):
             require(len({row["sha256"][key] for row in rows}) == 1, f"changed {key}")
-        require(len({row["sha256"]["Ram.xdl"] for row in rows}) == 2, "changed source count")
+        require(len({row["sha256"]["Ram.xum"] for row in rows}) == 2, "changed source count")
         for i, fmt in ((0, "sv"), (1, "il")):
             key = "ram."+fmt
             require(rows[i]["sha256"][key] != rows[i+3]["sha256"][key], f"inactive {fmt} flag")
@@ -118,7 +118,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--replay", type=Path, metavar="CELLS_SIM")
-    parser.add_argument("--baseline", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--baseline", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--forward-sv", type=Path)
     parser.add_argument("--forward-il", type=Path)
     parser.add_argument("--jobs", type=int, default=1)

@@ -26,9 +26,9 @@ class Contract(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
             leaf = sources(root, True)
-            self.assertEqual(leaf, root / PACKAGES[1] / "Multiply.xdl")
+            self.assertEqual(leaf, root / PACKAGES[1] / "Multiply.xum")
             for key, path in LIBS.items():
-                matches = [root / folder / Path(*key.split(".")).with_suffix(".xdl") for folder in ROOTS]
+                matches = [root / folder / Path(*key.split(".")).with_suffix(".xum") for folder in ROOTS]
                 self.assertEqual([p for p in matches if p.is_file()], [root / path])
             _, exact = requests("exact", leaf)
             _, roots = requests("roots", leaf)

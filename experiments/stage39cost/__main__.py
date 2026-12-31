@@ -1,4 +1,4 @@
-"""Run with three independent release directories containing xdl and examples/forward_cost."""
+"""Run with three independent release directories containing xumi and examples/forward_cost."""
 import argparse
 import csv
 from hashlib import sha256
@@ -22,8 +22,8 @@ def command(work, *argv):
 
 
 def sample(work, directory, fmt, expected):
-    program = directory/"xdl"
-    opts = (program, "Ram.xdl", "--image", "DATA=data.hex")
+    program = directory/"xumi"
+    opts = (program, "Ram.xum", "--image", "DATA=data.hex")
     simulation = (*opts, "--sim", "checks.jsonl", "--batch-size", "256")
     probe = json.loads(command(work, directory/"examples/forward_cost", fmt)[0])
     ns = probe.pop("ns")
@@ -56,7 +56,7 @@ def main():
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     roots = {mode: getattr(args, mode).resolve(strict=True) for mode in FEATURES}
-    programs = {f"{k}/{name}": p/name for k, p in roots.items() for name in ("xdl", "examples/forward_cost")}
+    programs = {f"{k}/{name}": p/name for k, p in roots.items() for name in ("xumi", "examples/forward_cost")}
     hashes = {k: digest(p) for k, p in programs.items()}
     require(len(set(hashes.values())) == len(programs), "reused executable")
     cpu = sorted(os.sched_getaffinity(0))
@@ -72,7 +72,7 @@ def main():
             expected[key] = expected_output(work)
             build, fmt = config(label)
             warm, _ = sample(work, roots[build], fmt, expected[key])
-            cases[key] = warm | dict(trace=digest(work/"checks.jsonl"), source=digest(work/"Ram.xdl"),
+            cases[key] = warm | dict(trace=digest(work/"checks.jsonl"), source=digest(work/"Ram.xum"),
                                      image=digest(work/"data.hex"),
                                      cli_output=sha256(expected[key]).hexdigest())
     rounds = 1 if args.smoke else ROUNDS

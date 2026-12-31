@@ -25,15 +25,15 @@ def run(directory, compiler, writable):
         return subprocess.run(args, cwd=directory, check=True, text=True, timeout=30,
                               input=inputs, stdout=subprocess.PIPE).stdout
 
-    source = (HERE / "Hidden.xdl").read_text()
+    source = (HERE / "Hidden.xum").read_text()
     if not writable:
         source = source.replace("write pointer(0, p, en)", "write pointer(0, 0, 0)")
-    (directory / "Hidden.xdl").write_text(source)
+    (directory / "Hidden.xum").write_text(source)
     (directory / "tb.v").write_text(bench())
-    xdl = (compiler, "Hidden.xdl", "--image", "CODE=" + str(HERE / "code.hex"))
+    xumi = (compiler, "Hidden.xum", "--image", "CODE=" + str(HERE / "code.hex"))
     events = "".join(json.dumps({"inputs": dict(c=c, r=r, en=en, p=p)}) + "\n"
                      for r, en, p, _ in ROWS for c in (0, 1))
-    lines = command(*xdl, "--events", "-", "--known-bits", inputs=events)
+    lines = command(*xumi, "--events", "-", "--known-bits", inputs=events)
     *trace, summary = map(json.loads, lines.splitlines())
     if len(trace) != 2 * len(ROWS) or summary.get("status") != "ok":
         raise ValueError("incomplete interpreter trace")
@@ -48,7 +48,7 @@ def run(directory, compiler, writable):
 
     for target in ("sv", "v", "rtlil", "gates"):
         rtl = target in ("sv", "v")
-        (directory / "raw").write_text(command(*xdl, "--emit", target))
+        (directory / "raw").write_text(command(*xumi, "--emit", target))
         read = "read_verilog -sv raw" if rtl else "read_rtlil raw"
         if not rtl:
             command("yosys", "-qp", read + "; write_verilog -noattr direct")
@@ -68,7 +68,7 @@ def run(directory, compiler, writable):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", default="target/release/xdl", type=Path)
+    parser.add_argument("--compiler", default="target/release/xumi", type=Path)
     args = parser.parse_args()
     for active in (False, True):
         with tempfile.TemporaryDirectory() as temp:

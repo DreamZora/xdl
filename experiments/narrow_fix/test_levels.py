@@ -28,7 +28,7 @@ class TestNarrow(unittest.TestCase):
     def test_levels(self):
         data = json.loads((HERE / "results.json").read_bytes())
         self.assertEqual(data["sources"], dict(before=digest(BEFORE), after=digest(CURRENT),
-                                               probe=digest(HERE / "Probe.xdl")))
+                                               probe=digest(HERE / "Probe.xum")))
         self.assertEqual(data["rejected"], dict(input="0x10", clipped="1", adjacent="x"))
         self.assertEqual(len(data["cases"]), len(WIDTHS))
         for w, n in WIDTHS:

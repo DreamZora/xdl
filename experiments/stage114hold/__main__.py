@@ -1,4 +1,5 @@
 """Cross-check typed and packed lookups against coordinate and signed-number oracles."""
+from experiments.holdout import submitted
 import argparse
 from difflib import SequenceMatcher
 import json
@@ -39,7 +40,7 @@ def faults(work, exe, req, expected):
     }
     results = {}
     for name, (old, new, code) in oracle.FAULTS.items():
-        file = work / ("inventory.xdl" if name == "shape" else "locator.xdl")
+        file = work / ("inventory.xum" if name == "shape" else "locator.xum")
         bad = dict(req, overlays={str(file): edit(file.read_text(), old, new)})
         start, fail, restored = session(work, exe, [req, bad, req])
         cold, = session(work, exe, [bad])
@@ -62,8 +63,8 @@ def faults(work, exe, req, expected):
 def replay(exe, case, folder, *, mutations=False):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        top = case.name + ".xdl"
-        libs = ["locator.xdl"] if case.name == "inventory" else []
+        top = case.name + ".xum"
+        libs = ["locator.xum"] if case.name == "inventory" else []
         for file in [top, *libs]:
             (work / file).write_text((folder / file).read_text())
         (work / "rows.jsonl").write_text(vectors_text(case))
@@ -92,7 +93,7 @@ def edits(original, changed):
 def check_seed(exe, case):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        source = "inspect.xdl"
+        source = "inspect.xum"
         (work / source).write_text((HERE / "edit" / source).read_text())
         (work / "rows.jsonl").write_text(vectors_text(case))
         reply, = session(work, exe, [dict(version=1, top=source, sim="rows.jsonl")])
@@ -107,11 +108,11 @@ def check(exe):
     probe = Case("inspect", {}, dict(values=48, sample=2, lane=2, active=1),
                  dict(ok=1, reading=4, colder=1), list(oracle.thermometry()))
     report = {"inventory": {}, "thermometry": {}, "starter": check_seed(exe, probe)}
-    original = (HERE / "edit/inspect.xdl").read_text()
+    original = (HERE / "edit/inspect.xum").read_text()
     for arm in ("plain", "array"):
         report["inventory"][arm] = replay(exe, stock, HERE / "inventory" / arm, mutations=arm == "array")
-        folder = HERE / "answers" / arm
-        submissions = sorted(folder.glob("*/inspect.xdl"))
+        folder = submitted(HERE / "answers") / arm
+        submissions = sorted(folder.glob("*/inspect.xum"))
         result = replay(exe, probe, submissions[-1].parent)
         result["drafts"] = len(submissions)
         result.update(edits(original, submissions[-1].read_text()))

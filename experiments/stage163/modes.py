@@ -14,10 +14,10 @@ def audit(work, compiler, solver):
 
     def plan(old, new, tests, probes=()):
         spec = dict(tests=tests, probes=probes,
-                    mutants=[dict(name='fault', file='top.xdl', changes=[[old, new]])])
+                    mutants=[dict(name='fault', file='top.xum', changes=[[old, new]])])
         (work/'plan.json').write_text(json.dumps(spec))
 
-    args = ['mutants', 'top.xdl', '--plan', 'plan.json']
+    args = ['mutants', 'top.xum', '--plan', 'plan.json']
 
     def replay(code, status):
         result = run(*args, codes=(code,))
@@ -31,7 +31,7 @@ def audit(work, compiler, solver):
     # The feedback follows the corrupted B payload. A pre-recorded echo of
     # the old ticket (34) would instead leave the transaction outstanding.
     bench = Path('experiments/stage146')
-    (work/'top.xdl').write_bytes((bench/'dispatcher.xdl').read_bytes())
+    (work/'top.xum').write_bytes((bench/'dispatcher.xum').read_bytes())
     (work/'return.toml').write_bytes((bench/'return.toml').read_bytes())
     plan('done_b ? b :', 'done_b ? b ^ 1 :', [dict(name='feedback', bench='return.toml')])
     fail = replay(0, 'detected')['tests']['feedback']
@@ -43,7 +43,7 @@ def audit(work, compiler, solver):
     # Start with 2, overwrite only the low bit with 1. After the read edge
     # the result must be 3. An unmasked write stores 1, still correct on bit 0.
     ram = Path('experiments/stage152')
-    (work/'top.xdl').write_bytes((ram/'cell.xdl').read_bytes())
+    (work/'top.xum').write_bytes((ram/'cell.xum').read_bytes())
     calendar = json.loads((ram/'cell.json').read_text())
     (work/'whole').write_text(json.dumps(calendar))
     events = []
@@ -68,7 +68,7 @@ def audit(work, compiler, solver):
 
     if solver:
         solve = sandbox(work, compiler, solver=solver)
-        (work/'top.xdl').write_text('module check_bit(in a: bit, out q: bit) { drive q = a }')
+        (work/'top.xum').write_text('module check_bit(in a: bit, out q: bit) { drive q = a }')
         (work/'zero').write_text('{"inputs":{"a":0},"expect":{"q":0}}')
         plan('= a', '= !(!a)', [dict(name='zero', sim='zero')])
         equal(json.loads(run(*args, codes=(3,)))['mutants']['fault']['status'], 'unknown', 'sample')

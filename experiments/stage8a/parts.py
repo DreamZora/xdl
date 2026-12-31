@@ -58,7 +58,7 @@ def run(binary):
     for case in cases():
         with TemporaryDirectory() as tmp:
             work = Path(tmp)
-            label = case.name + ".xdl"
+            label = case.name + ".xum"
             (work / label).write_bytes((PARTS / label).read_bytes())
             results[case.name] = verify(work, binary, case, {case.name: {}}, dict(part=case.vectors))
     with TemporaryDirectory() as tmp:

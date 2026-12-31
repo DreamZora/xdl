@@ -18,7 +18,7 @@ class OutputTests(unittest.TestCase):
                               cwd=ROOT, capture_output=True, text=True, timeout=10)
 
     def test_default_and_explicit_dialects(self):
-        path = ROOT / "examples/blink/next.xdl"
+        path = ROOT / "examples/blink/next.xum"
         d = compile_source(path.read_text())
         self.assertNotEqual(d.rtl(target="v"), d.rtl())
         for target in ("rtl", "sv", "v"):
@@ -29,13 +29,13 @@ class OutputTests(unittest.TestCase):
                 self.assertEqual(result.stdout, d.rtl(source=path))
 
     def test_plain_rtl_is_explicit_and_only_available_for_rtl(self):
-        path = ROOT / "examples/blink/next.xdl"
+        path = ROOT / "examples/blink/next.xum"
         design = compile_source(path.read_text())
         for target in ("v", "sv"):
             run = self.cli(path, "--emit", target, "--no-source-comments")
             self.assertEqual(run.returncode, 0, run.stderr)
             self.assertEqual(run.stdout, design.rtl(target=target, comments=False))
-            self.assertNotIn("// xdl:", run.stdout)
+            self.assertNotIn("// xumi:", run.stdout)
         result = self.cli(path, "--emit", "ir", "--no-source-comments")
         self.assertEqual(result.returncode, 2)
         self.assertIn("--no-source-comments only applies to RTL", result.stderr)
@@ -60,7 +60,7 @@ class OutputTests(unittest.TestCase):
             self.assertEqual(cold, cmd.stdout)
 
     def test_simulation_flag_and_unsupported_output(self):
-        path = ROOT / "examples/clocks/both.xdl"
+        path = ROOT / "examples/clocks/both.xum"
         b = Project().build_files(path, [])
         for target in ("sv", "v"):
             self.assertIn("or negedge", b.rtl(simulation=True, target=target))
@@ -86,7 +86,7 @@ class OutputTests(unittest.TestCase):
                                           "--emit", target).stdout, cold)
 
     def test_rejected_export_preserves_valid_output(self):
-        path = ROOT / "examples/clocks/both.xdl"
+        path = ROOT / "examples/clocks/both.xum"
         b = Project().build_files(path, [])
         expected = b.rtl(simulation=True)
         for target in ("rtlil", "gates"):

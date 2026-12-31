@@ -2,7 +2,7 @@
 import gzip
 import unittest
 
-from xdl_tools.coverage import decode
+from xumi_tools.coverage import decode
 from . import ARCHIVE, GATE1, verify
 
 

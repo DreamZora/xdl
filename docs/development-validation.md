@@ -1,6 +1,6 @@
 # 开发版使用与验收
 
-[开发版修订](../experiments/integration/production.json) `61333101` 已把增量编辑、仿真输入和网表处理直接合入 Rust 源码。默认构建使用这些实现，一个 `xdl` 就能编译、导出和解释仿真。原 [RC2](stage-83.md) 仍固定在 `4332b874`，现有安装包不会随源码变化。没有新增语法、模块名特例或厂商依赖。
+[开发版修订](../experiments/integration/production.json) `61333101` 已把增量编辑、仿真输入和网表处理直接合入 Rust 源码。默认构建使用这些实现，一个 `xumi` 就能编译、导出和解释仿真。原 [RC2](stage-83.md) 仍固定在 `4332b874`，现有安装包不会随源码变化。没有新增语法、模块名特例或厂商依赖。
 
 ## 日常操作
 
@@ -8,23 +8,23 @@
 
 ```sh
 cargo build --release --locked
-xdl=target/release/xdl
-"$xdl" --session-v1 <<'EOF'
-{"version":1,"top":"examples/blink/next.xdl","params":{"CLK_HZ":18,"BLINK_HZ":3},"sim":"examples/blink/short.jsonl"}
-{"version":1,"top":"examples/blink/next.xdl","params":{"CLK_HZ":18,"BLINK_HZ":3},"sim":"examples/blink/short.jsonl"}
+xumi=target/release/xumi
+"$xumi" --session-v1 <<'EOF'
+{"version":1,"top":"examples/blink/next.xum","params":{"CLK_HZ":18,"BLINK_HZ":3},"sim":"examples/blink/short.jsonl"}
+{"version":1,"top":"examples/blink/next.xum","params":{"CLK_HZ":18,"BLINK_HZ":3},"sim":"examples/blink/short.jsonl"}
 EOF
 ```
 
 核对已有工程的四种输出时，使用相同的源码、参数、镜像和注释选项。这里在临时目录生成实体和映射，一次检查全部文件。
 
 ```sh
-xdl=target/release/xdl
+xumi=target/release/xumi
 work=$(mktemp -d)
 for fmt in sv v rtlil gates netmap
 do
-    "$xdl" examples/blink/next.xdl --emit "$fmt" -o "$work/blink.$fmt"
+    "$xumi" examples/blink/next.xum --emit "$fmt" -o "$work/blink.$fmt"
 done
-"$xdl" examples/blink/next.xdl --verify-map "$work/blink.netmap" \
+"$xumi" examples/blink/next.xum --verify-map "$work/blink.netmap" \
     --verify-sv "$work/blink.sv" --verify-v "$work/blink.v" \
     --verify-rtlil "$work/blink.rtlil" --verify-gates "$work/blink.gates"
 ```
@@ -47,7 +47,7 @@ Linux x86-64 静态版 A 由 RC2 源码重建，与原实包逐字节一致。�
 
 表中为首次源码请求的进程 CPU 中位数，单位微秒。采用的配置在三例上的次缺页次数也从 47、63、80 降至 40、55、74。这组[诊断记录](../experiments/integration/profiles.json.gz)能说明结果与编译配置有关，无法仅靠缺页数确定原因。单纯优化大小的方案拖慢了长请求。
 
-当前 Cargo 发布配置选用 ThinLTO、二级优化和单个代码生成单元。重新从真实修订编译的静态程序与选中样本逐字节一致。代价是构建 XDL 自身的 release 可能更慢。开发调试配置不变。
+当前 Cargo 发布配置选用 ThinLTO、二级优化和单个代码生成单元。重新从真实修订编译的静态程序与选中样本逐字节一致。代价是构建 Xumi 自身的 release 可能更慢。开发调试配置不变。
 
 [正式交错复测](replay-validation.md)在两种发送方式下分别执行 3,060 个进程，逐项检查 42,840 份回复。两种方式的 140 项请求 P95、140 项累计峰值和 40 项含创建进程的首字节或完整回复 P95 均通过。直发方式最不利的含启动 P95 仍高 3.97%，低于 5% 风险线。首次请求没有逐项提速。
 
@@ -97,4 +97,4 @@ Linux x86-64 静态版 A 由 RC2 源码重建，与原实包逐字节一致。�
 - [首版验收](stage-5.md) 52 项通过。双 RTL 各核对 15 组 1,116 个向量，扩充集各 36 组 3,746 个向量、190 个嵌套样本，以及 38 个打包位宽样本综合前后。显式事件的 89 例共 26,718 个事件，26,640 个有独立预期，七条一批和逐条回复一致。
 - [预解码对照](../experiments/integration/README.md#仿真与存储边界)核对 14 组共 157,147 行观测和 14 行汇总，其中 R8 为 2,048 个显式事件。25 项原拒绝检查与 53 项补充负例均通过。两份独立目录重建的探针均为 `549b3bd3`，逐项核对输出和首差。此项只验行为。
 - [数字器件重验](hardware-validation.md#最终构建的器件与时序复验)重建 HX1K 双时钟的六份常规位流，复核正常、错接和还原轨迹。保持、复位、跨域等检查仍有模型与覆盖缺口。SG13G2 配置表三个工艺角的 11,388 项检查复现，采用理想时钟，未做布线后签核。
-- 在修订 `34ef035a` 的三份干净克隆中，分别将原 RC2 实包 `d3f70c13`、开发静态版 `3aaec237` 和普通 release `9f42fe43` 放在各自的 `target/release/xdl`，并把相同程序的绝对路径传给 `python3 -m experiments.stage34 --compiler "$exe" --jobs 6`。三份均运行 789 个模块、通过 3,281 项测试。程序前后逐字节相同，跟踪文件无变化。`python3 -m experiments.stage83 --check` 另行复核 RC2 原有六组证据。开发版联合验收的 46 项单测已单独复跑。
+- 在修订 `34ef035a` 的三份干净克隆中，分别将原 RC2 实包 `d3f70c13`、开发静态版 `3aaec237` 和普通 release `9f42fe43` 放在各自的 `target/release/xumi`，并把相同程序的绝对路径传给 `python3 -m experiments.stage34 --compiler "$exe" --jobs 6`。三份均运行 789 个模块、通过 3,281 项测试。程序前后逐字节相同，跟踪文件无变化。`python3 -m experiments.stage83 --check` 另行复核 RC2 原有六组证据。开发版联合验收的 46 项单测已单独复跑。

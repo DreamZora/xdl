@@ -1,4 +1,5 @@
 """Blind movement dispatch, tag upgrade and typed-link regression checks."""
+from experiments.holdout import submitted
 import argparse
 from difflib import SequenceMatcher
 import json
@@ -16,10 +17,10 @@ HERE = Path(__file__).resolve().parent
 
 
 def prepare(work, exe, folder, case):
-    files = sorted((HERE / folder).glob("*.xdl"))
+    files = sorted((HERE / folder).glob("*.xum"))
     for path in files:
         (work / path.name).write_bytes(path.read_bytes())
-    args = [exe, case.top + ".xdl"]
+    args = [exe, case.top + ".xum"]
     for path in files:
         if path.name != args[1]:
             args.extend(["--lib", path.name])
@@ -81,7 +82,7 @@ def faults(work, args, arm, case):
         for fault, (module, old, new) in FAULTS.items():
             if arm == "bits" and fault != "swap":
                 continue
-            path = work / (module + ".xdl")
+            path = work / (module + ".xum")
             original = path.read_text()
             require(original.count(old) == 1, fault)
             path.write_text(original.replace(old, new))
@@ -96,7 +97,7 @@ def faults(work, args, arm, case):
                 pin = diagnostic["primary"]
                 token = (work / pin["file"]).read_text().splitlines()[pin["line"]-1][
                     pin["column"]-1:pin["end_column"]-1]
-                require(token == "a" and pin["file"] == "depot.xdl", diagnostic)
+                require(token == "a" and pin["file"] == "depot.xum", diagnostic)
                 detail = {"shape": "Move.cells", "enum": "Move.route", "order": "Move field",
                           "reverse": "Feedback field", "raw": "(raw)"}
                 require(detail[fault] in diagnostic["message"], diagnostic)
@@ -113,7 +114,7 @@ def faults(work, args, arm, case):
 def changes(folder, answer):
     added = removed = 0
     modified = []
-    for file in sorted(folder.glob("*.xdl")):
+    for file in sorted(folder.glob("*.xum")):
         before, after = file.read_text(), (answer / file.name).read_text()
         if before == after:
             continue
@@ -128,7 +129,7 @@ def changes(folder, answer):
 
 def misplaced_flag(work, args, arm, case):
     """Leave the physical width intact but read the flag at the wrong end."""
-    path = work / "report.xdl"
+    path = work / "report.xum"
     text = path.read_text()
     if arm == "typed":
         old, new = "fault: bit, value: uint[5]", "value: uint[5], fault: bit"
@@ -162,7 +163,7 @@ def run(exe, orc):
             init = report(original=True)
             args = prepare(work, exe, before, init)
             initial = check(work, args, init, 8, orc)
-        submissions = sorted((HERE / "answers" / arm).iterdir())
+        submissions = sorted((submitted(HERE / "answers") / arm).iterdir())
         attempts = []
         for idx, draft in enumerate(submissions, 1):
             require(int(draft.name) == idx, "missing draft")

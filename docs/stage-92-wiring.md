@@ -1,6 +1,6 @@
 # 第 92 阶段　同宽接线的工程检查
 
-宽度和类型一致只能说明一条连接能承载这份数据。[第 91 阶段的流水线](../experiments/stage91/composition/fixture/Top.xdl)中，镜像级的 `b.ready` 必须由 `dst.ready` 控制。误接 `src.valid` 仍能编译，停顿时会覆盖镜像数据。工程可以独立指定端点和预期来源，交给[接线工具](../xdl_tools/wiring/check.py)核对。编译器保持原有类型规则，工具也不根据 `ready`、`valid` 等名字猜测协议。
+宽度和类型一致只能说明一条连接能承载这份数据。[第 91 阶段的流水线](../experiments/stage91/composition/fixture/Top.xum)中，镜像级的 `b.ready` 必须由 `dst.ready` 控制。误接 `src.valid` 仍能编译，停顿时会覆盖镜像数据。工程可以独立指定端点和预期来源，交给[接线工具](../xumi_tools/wiring/check.py)核对。编译器保持原有类型规则，工具也不根据 `ready`、`valid` 等名字猜测协议。
 
 ## 一份最小合同
 
@@ -20,18 +20,18 @@
 
 ```sh
 d=experiments/stage91/composition/fixture
-python3 -m xdl_tools wiring check experiments/stage92/wiring/pipeline.json \
-  "$d/Top.xdl" --library-root "$d/blocks" --library-root "$d/storage" \
-  -P W=3 -P N=3 --compiler target/release/xdl
+python3 -m xumi_tools wiring check experiments/stage92/wiring/pipeline.json \
+  "$d/Top.xum" --library-root "$d/blocks" --library-root "$d/storage" \
+  -P W=3 -P N=3 --compiler target/release/xumi
 ```
 
 - 可重复传入 `--library-root`，工程入口、两个库清单与两个实现共 5 份文件由编译器解析。保留 `--lib` 和 `--library KEY=FILE`。先用 `--emit sources` 核对指定库的来源，再把参数和镜像传给 IR 与 RTL 映射的两次展开。编译前后和映射里的源码摘要必须一致。成功时每条超出 `@verified` 的提示只在标准错误输出一次。
 - 按实例路径和编译器给出的接口字段身份解析 `a.valid` 等端点。允许 `u[1]` 和 `cell_value[1][0]` 这样的实际坐标。保留展开后的内部名称，同一端点的两种写法不能重复登记。校对 IR 和映射里的方向、位宽、绑定、引用以及源码位置。一般表达式与 `complete` 的含义见[原合同](stage-12d.md)。
-- 成功时标准输出为 JSON，包含声明、接口字段、实参绑定、表达式与引用位置。错接时退出码为 1，标准错误给出 `E_WIRING`。例如把第 17 行的 `b.ready=dst.ready` 改成 `b.ready=src.valid`，会定位到 `Top.mirror.b.ready` 的实参 `Top.xdl:17:76-81`，并列出预期的 `Top.dst.ready` 和实际的 `Top.src.valid` 各自的声明与字段位置。
+- 成功时标准输出为 JSON，包含声明、接口字段、实参绑定、表达式与引用位置。错接时退出码为 1，标准错误给出 `E_WIRING`。例如把第 17 行的 `b.ready=dst.ready` 改成 `b.ready=src.valid`，会定位到 `Top.mirror.b.ready` 的实参 `Top.xum:17:76-81`，并列出预期的 `Top.dst.ready` 和实际的 `Top.src.valid` 各自的声明与字段位置。
 
 ## 如何表达有意改接
 
-[Route](../experiments/stage92/wiring/Route.xdl) 的 `left` 和 `right` 共用同一个 4 位 `Word` 定义。默认[工程合同](../experiments/stage92/wiring/route.json)要求 `Route.saved.d` 接 `right`。另一种配置允许接 `left` 时，该配置单独写 `"Route.saved.d": ["input", 4, "left"]`，同时更新功能预期。两种配置互换合同均被拒绝。无需对整类同宽连接关闭检查。
+[Route](../experiments/stage92/wiring/Route.xum) 的 `left` 和 `right` 共用同一个 4 位 `Word` 定义。默认[工程合同](../experiments/stage92/wiring/route.json)要求 `Route.saved.d` 接 `right`。另一种配置允许接 `left` 时，该配置单独写 `"Route.saved.d": ["input", 4, "left"]`，同时更新功能预期。两种配置互换合同均被拒绝。无需对整类同宽连接关闭检查。
 
 [回放](../experiments/stage92/wiring/__main__.py)对两种配置分别从 IR 核对类型、从映射核对 `saved.d` 的实际来源，重新导出 Verilog 与 SystemVerilog 并执行 `--verify-map`、`--verify-sv`、`--verify-v`。正反切换均拒绝旧映射。日常 `wiring check` 只核对本次展开，已有 RTL 文件的核验需另用[映射验证命令](stage-rtl-map.md)。
 
@@ -53,7 +53,7 @@ python3 -m xdl_tools wiring check experiments/stage92/wiring/pipeline.json \
 
 ```sh
 cargo build --release --locked
-python3 -m experiments.stage92.wiring --compiler target/release/xdl
+python3 -m experiments.stage92.wiring --compiler target/release/xumi
 python3 -m unittest discover -s experiments/stage92/wiring -t .
 python3 -m unittest discover -s experiments/stage12d -t .
 python3 -m unittest discover -s experiments/stage21 -t .

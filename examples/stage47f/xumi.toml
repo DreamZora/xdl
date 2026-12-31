@@ -1,0 +1,8 @@
+version = 1
+top = "Twin"
+source = "Twin.xum"
+tests = { lanes = "lanes.jsonl" }
+
+[dependencies]
+left = { path = "left/xumi.toml", version = "1.0.0" }
+right = { path = "right/xumi.toml", version = "1.0.0" }

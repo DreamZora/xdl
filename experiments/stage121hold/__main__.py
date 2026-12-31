@@ -1,4 +1,5 @@
 """Recover the crop migration, inject failures and verify both independent frame edits."""
+from experiments.holdout import submitted
 import argparse
 from difflib import SequenceMatcher
 import json
@@ -18,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def check_all(work, exe, source, cases):
-    name = cases[0].top + ".xdl"
+    name = cases[0].top + ".xum"
     (work / name).write_text(source)
     session(work, exe, name, [c.params for c in cases], cases)
     report = []
@@ -41,7 +42,7 @@ def check_all(work, exe, source, cases):
 
 def crop_edits(work, exe, source):
     case = CROPS[0]
-    path = work / "crop.xdl"
+    path = work / "crop.xum"
     vectors = "".join(json.dumps(row)+"\n" for row in case.rows)
     (work / "sim.jsonl").write_text(vectors)
     request = dict(version=1, top=path.name, sim="sim.jsonl",
@@ -114,8 +115,8 @@ def crop_edits(work, exe, source):
 
 
 def score(work, exe, arm):
-    start = (HERE / "edit" / f"{arm}.xdl").read_text()
-    original = work / "framer.xdl"
+    start = (submitted(HERE / "edit") / f"{arm}.xum").read_text()
+    original = work / "framer.xum"
     original.write_text(start)
     for case in EDIT:
         old = line(case.params["BASE"], False)
@@ -130,7 +131,7 @@ def score(work, exe, arm):
                 text[text.index("]("):text.index("        let") if arm == "scalar" else text.index("        for")],
                 text[text.index("        next saved"):])
 
-    folders = sorted((HERE / "answers" / arm).iterdir())
+    folders = sorted((submitted(HERE / "answers") / arm).iterdir())
     require(1 <= len(folders) <= 3, folders)
     results, elapsed = [], 0
     for n, folder in enumerate(folders, 1):
@@ -175,12 +176,12 @@ def main():
     base, exe = args.baseline.resolve(strict=True), args.candidate.resolve(strict=True)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        old = (HERE / "crop/scalar.xdl").read_text()
-        new = (HERE / "crop/list.xdl").read_text()
+        old = (HERE / "crop/scalar.xum").read_text()
+        new = (HERE / "crop/list.xum").read_text()
         report = dict()
         for arm, src in (("scalar", old), ("list", new)):
             report[arm] = check_all(work, exe, src, CROPS)
-        name = "crop.xdl"
+        name = "crop.xum"
         (work / name).write_text(old)
         for case in CROPS:
             a = [*command(base, name, case.params), "--emit", "ir"]

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from xdl_tools.project.manifest import ProjectError, encoded, library_flags, resolve
+from xumi_tools.project.manifest import ProjectError, encoded, library_flags, resolve
 
 from ..r8 import system
 from ..stage5.runner import edit
@@ -15,19 +15,19 @@ from .stimulus import CASES, Stimulus, pack, trace_digest
 
 CPU = """version = 1
 top = "PipeCore32"
-source = "lib/soc/cpu/core/PipeCore32.xdl"
-libs = ["lib/soc/cpu/core/RegFile.xdl", "lib/soc/cpu/core/IrqCsr.xdl"]
+source = "lib/soc/cpu/core/PipeCore32.xum"
+libs = ["lib/soc/cpu/core/RegFile.xum", "lib/soc/cpu/core/IrqCsr.xum"]
 
 [package]
 name = "pipeline"
 version = "1.0.0"
 
 [libraries]
-"soc.cpu.ops" = "lib/soc/cpu/ops/entry.xdl"
+"soc.cpu.ops" = "lib/soc/cpu/ops/entry.xum"
 """
 MACHINE = """version = 1
 top = "DmaSoc"
-source = "boards/{mode}/System.xdl"
+source = "boards/{mode}/System.xum"
 
 [package]
 name = "machine"
@@ -37,19 +37,19 @@ version = "1.0.0"
 pipeline = {{ path = "pipeline.toml", version = "1.0.0" }}
 
 [libraries]
-"soc.bus.lite" = "lib/soc/bus/lite/entry.xdl"
-"soc.mem.store" = "lib/soc/mem/store/entry.xdl"
-"soc.dma" = "lib/soc/dma/entry.xdl"
+"soc.bus.lite" = "lib/soc/bus/lite/entry.xum"
+"soc.mem.store" = "lib/soc/mem/store/entry.xum"
+"soc.dma" = "lib/soc/dma/entry.xum"
 """
 ROOT = """version = 1
 top = "R8Top"
-source = "tops/{mode}/Top.xdl"
+source = "tops/{mode}/Top.xum"
 
 [dependencies]
 machine = {{ path = "machine-{mode}.toml", version = "1.0.0" }}
 
 [libraries]
-"io.serial" = "lib/io/serial/entry.xdl"
+"io.serial" = "lib/io/serial/entry.xum"
 """
 
 
@@ -59,14 +59,14 @@ def materialize(work, mode, dirty):
     board = work/"boards"/mode
     top = work/"tops"/mode
     # The package sources call each other directly. All other edges remain explicit imports.
-    soc = edit((board/"DmaSoc.xdl").read_text(), "import soc.cpu.core\n", "")
-    root = edit((top/"R8Top.xdl").read_text(), "import soc.board\n", "")
-    (board/"System.xdl").write_text(edit(soc, "core.PipeCore32(", "PipeCore32("))
-    (top/"Top.xdl").write_text(edit(root, "board.DmaSoc(", "DmaSoc("))
+    soc = edit((board/"DmaSoc.xum").read_text(), "import soc.cpu.core\n", "")
+    root = edit((top/"R8Top.xum").read_text(), "import soc.board\n", "")
+    (board/"System.xum").write_text(edit(soc, "core.PipeCore32(", "PipeCore32("))
+    (top/"Top.xum").write_text(edit(root, "board.DmaSoc(", "DmaSoc("))
     project.install(work/"pipeline.toml", CPU)
     machine = MACHINE.format(mode=mode)
     if mode == "handoff":
-        machine += '"soc.mem.cache" = "lib/soc/mem/cache/entry.xdl"\n'
+        machine += '"soc.mem.cache" = "lib/soc/mem/cache/entry.xum"\n'
     (work/f"machine-{mode}.toml").write_text(machine)
     manifest = work/f"{mode}.toml"
     manifest.write_text(ROOT.format(mode=mode))
@@ -85,7 +85,7 @@ def locked(path, compiler, *, create=False):
     for file in unit.libs:
         args.extend(["--lib", unit.relative(file)])
     args += library_flags(unit.library_paths())
-    # xdl.toml does not carry ROM or RAM images. Supply them explicitly to the simulator.
+    # xumi.toml does not carry ROM or RAM images. Supply them explicitly to the simulator.
     args += ["--image", "CODE=code.hex", "--image", "DATA=data.hex"]
     return Build(path.parent, args)
 
@@ -101,7 +101,7 @@ def rejections(work, compiler):
         raise ValueError(f"invalid {mode} workspace accepted, expected {expected}")
 
     # Even changed whitespace in private source invalidates the cached board, but not the direct one.
-    cache = work/"lib/soc/mem/cache/CacheLine.xdl"
+    cache = work/"lib/soc/mem/cache/CacheLine.xum"
     line = cache.read_text()
     try:
         cache.write_text(line+"\n")
@@ -110,7 +110,7 @@ def rejections(work, compiler):
     finally:
         cache.write_text(line)
     # Both configurations refer to the very same implementation of the CPU.
-    alu = work/"lib/soc/cpu/ops/Alu32.xdl"
+    alu = work/"lib/soc/cpu/ops/Alu32.xum"
     original = alu.read_text()
     try:
         alu.write_text(original+"\n")
@@ -179,13 +179,13 @@ def review(base, compiler, archive):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--archive", type=Path, default=HERE/"results.json")
     cli.add_argument("--out", type=Path, help="keep generated projects in a new directory")
     cli.add_argument("--save", type=Path)
     cli.add_argument("--compare", type=Path)
     args = cli.parse_args()
-    with TemporaryDirectory(prefix="xdl-stage26workspace-") as tmp:
+    with TemporaryDirectory(prefix="xumi-stage26workspace-") as tmp:
         base = Path(tmp)
         if args.out:
             args.out.mkdir(parents=True)

@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def command(compiler, width, depth):
-    return [compiler, "framed.xdl", "--lib", "buffer.xdl", "--lib", "byte_stuff.xdl",
+    return [compiler, "framed.xum", "--lib", "buffer.xum", "--lib", "byte_stuff.xum",
             "-P", f"L={depth}", "-P", f"W={width}"]
 
 
@@ -35,7 +35,7 @@ def replay(cmd, name, width, depth, rows):
             observed = {key: word(row[phase][key], size) if phase in row else "x"*size
                         for key, size in outputs.items()}
             edges.append((dict(clk=clk, **row["inputs"]), observed))
-    case = Case(name, "framed", (HERE/"framed.xdl").read_text(), inputs, outputs,
+    case = Case(name, "framed", (HERE/"framed.xum").read_text(), inputs, outputs,
                 dict(W=width, L=depth), edges, {})
     return hardware(HERE, cmd, case)
 

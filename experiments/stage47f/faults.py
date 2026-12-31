@@ -34,14 +34,14 @@ def probe(work, engines):
     args = command(exe, "user")
     faults = {}
     for label, (expected, body) in SOURCES.items():
-        (work/"T.xdl").write_text(body+"\n")
-        msg = failure(work, exe, "T.xdl", *args[6:], "--emit", "ir")
-        m = re.match(r"T\.xdl:(\d+):(\d+): (\w+):", msg)
+        (work/"T.xum").write_text(body+"\n")
+        msg = failure(work, exe, "T.xum", *args[6:], "--emit", "ir")
+        m = re.match(r"T\.xum:(\d+):(\d+): (\w+):", msg)
         require(m and m[3] == expected, msg)
         faults[label] = dict(line=int(m[1]), column=int(m[2]), code=m[3])
-    bridge = json.loads(run(work, exe, "std/XEventBridge.xdl", "--emit", "ir"))
+    bridge = json.loads(run(work, exe, "std/XEventBridge.xum", "--emit", "ir"))
     faults["cross"] = rejection({"bridge": bridge}, "bridge", "multiple domains")
-    top = work/"Twin.xdl"
+    top = work/"Twin.xum"
     text = top.read_text()
     try:
         top.write_text(text.replace("bit_at(advance, 1)", "bit_at(advance, 0)"))

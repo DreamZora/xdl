@@ -1,8 +1,8 @@
 # 语法选型记录 · 第一轮
 
-**采用 `next` 作为 XDL 初始核心语法。** 三套写法都通过了功能与等价检查。决定性差别出现在修改电路时。删掉状态更新后，`next` 能点名缺少定义的寄存器。只调整两个同类型输出的声明顺序，它也能保持原有接线。实现这些约束的代价很小，14 个电路的词法单元总数在本次样例里最低。
+**采用 `next` 作为 Xumi 初始核心语法。** 三套写法都通过了功能与等价检查。决定性差别出现在修改电路时。删掉状态更新后，`next` 能点名缺少定义的寄存器。只调整两个同类型输出的声明顺序，它也能保持原有接线。实现这些约束的代价很小，14 个电路的词法单元总数在本次样例里最低。
 
-这个选择限于[初始文法](syntax.md)中的组合逻辑和单时钟寄存器。`clocked` 和 `step` 只在历史对照中使用。[当前示例](../examples/README.md)由原生 `xdl` 执行；复测本页时，[历史入口](../experiments/example_history.py)从 Git 读取同一修订的三套源码。
+这个选择限于[初始文法](syntax.md)中的组合逻辑和单时钟寄存器。`clocked` 和 `step` 只在历史对照中使用。[当前示例](../examples/README.md)由原生 `xumi` 执行；复测本页时，[历史入口](../experiments/example_history.py)从 Git 读取同一修订的三套源码。
 
 ## 哪些修改改变了判断
 
@@ -51,7 +51,7 @@
 
 环境为 Linux x86-64、AMD Ryzen 9 7945HX、Python 3.14.4、Icarus Verilog 12.0、Yosys 0.52。耗时来自同一个 Python 进程、单线程顺序执行，[测量脚本](../experiments/syntax/measure.py)中没有复用已解析的电路。词法单元取自本实验分词器，模型分词、排版行数和硬件代价是不同指标。
 
-每格为有效行 / XDL 词法单元 / 编译中位数（µs）。默认参数，每份预热 1 次，交错测量 21 轮，种子 42。
+每格为有效行 / Xumi 词法单元 / 编译中位数（µs）。默认参数，每份预热 1 次，交错测量 21 轮，种子 42。
 计时含解析、展开和 RTL 生成，排除进程启动、文件读写、仿真与综合。合计耗时取每轮全部电路用时之和的中位数。
 
 | 电路 | next | clocked | step |
@@ -87,4 +87,4 @@ python3 -m experiments.syntax.probes
 python3 -m experiments.syntax.measure
 ```
 
-单独复查一个方案可把前三个方案名换成一个。历史修订可用 `git show a36331d88cfe:examples/blink/next.xdl` 等方式查阅。
+单独复查一个方案可把前三个方案名换成一个。历史修订可用 `git show a36331d88cfe:examples/blink/next.xum` 等方式查阅。

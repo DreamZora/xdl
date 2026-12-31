@@ -1,4 +1,4 @@
-"""Recreate all inputs and expected edits without launching xdl or EDA tools."""
+"""Recreate all inputs and expected edits without launching xumi or EDA tools."""
 import json
 from pathlib import Path
 import unittest

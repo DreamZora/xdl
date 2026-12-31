@@ -46,7 +46,7 @@ pub(super) fn view(
 
     let path = cfg.path.as_deref().or_else(|| first["signal"].as_str());
     let mut out = context::excerpt(graph, design, path, cfg)?;
-    out["format"] = json!("xdl-context-compact-v1");
+    out["format"] = json!("xumi-context-compact-v1");
     out["first"] = first;
     out["history"] = history;
     if let Some(error) = blocked {
@@ -153,5 +153,5 @@ pub(super) fn fold(diff: &mut Value) {
         entry["paths"] = Value::Array(paths);
         changes.push(entry);
     }
-    diff["format"] = json!("xdl-diff-compact-v1");
+    diff["format"] = json!("xumi-diff-compact-v1");
 }

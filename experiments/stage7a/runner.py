@@ -90,7 +90,7 @@ def bank_rtl(work, rtl, target):
 
 
 def check_fault(result, case):
-    prefix = f"Pair.xdl:9:26: E_MISMATCH: {FAULT} inputs="
+    prefix = f"Pair.xum:9:26: E_MISMATCH: {FAULT} inputs="
     lines = result.stdout.splitlines()
     if result.returncode != 1 or len(lines) != 1 or not result.stderr.startswith(prefix):
         raise ValueError(f"expected {prefix} after one sample, got exit {result.returncode} "
@@ -144,23 +144,23 @@ def exercise(work, binary, target, name, snapshot):
     is_bank = snapshot is None
     fault = name == "fault"
     top = "Bank" if is_bank else "Pair"
-    command = [binary, f"{top}.xdl", "--lib", "Counter.xdl"]
+    command = [binary, f"{top}.xum", "--lib", "Counter.xum"]
     if is_bank:
-        (work / "Bank.xdl").write_text(bank())
-        (work / "Counter.xdl").write_text(COUNTER.read_text())
+        (work / "Bank.xum").write_text(bank())
+        (work / "Counter.xum").write_text(COUNTER.read_text())
         width = None
     else:
         width = snapshot.case.params["W"]
         source = snapshot.source
         if fault:
             source = edit(source, "run = en_a", "run = en_b")
-        (work / "Pair.xdl").write_text(source)
-        (work / "Lane.xdl").write_text(LANE.read_text())
-        (work / "Counter.xdl").write_text(snapshot.leaf)
-        command.extend(["--lib", "Lane.xdl", "-P", f"W={width}"])
+        (work / "Pair.xum").write_text(source)
+        (work / "Lane.xum").write_text(LANE.read_text())
+        (work / "Counter.xum").write_text(snapshot.leaf)
+        command.extend(["--lib", "Lane.xum", "-P", f"W={width}"])
     if target == "interpreter":
         ir = json.loads(success(invoke(work, command, "--emit", "ir")), object_pairs_hook=_unique_object)
-        if ir["format"] != "xdl-project-v1" or ir["top"] != top:
+        if ir["format"] != "xumi-project-v1" or ir["top"] != top:
             raise ValueError(f"expected project IR for {top}")
         check_hierarchy(ir["definitions"], hierarchy(width))
         if is_bank:

@@ -23,9 +23,9 @@ python3 -m experiments.round2.resources --json target/round2-resources.json
 
 | 公开单点编辑 | 直接涉及的路径及重建范围 | 源级结果 |
 | --- | --- | --- |
-| [Ram](../../../examples/storage/ram.xdl) 深度 3 → 5 | `Ram.cells` 第 9 行，重建 Ram | 地址 2 → 3 位，阵列 24 → 40 位，读寄存器仍为 8 位 |
+| [Ram](../../../examples/storage/ram.xum) 深度 3 → 5 | `Ram.cells` 第 9 行，重建 Ram | 地址 2 → 3 位，阵列 24 → 40 位，读寄存器仍为 8 位 |
 | 同名 CODE 镜像只改地址 1 的内容 | 重建 Ram，四份输出摘要均变 | 记录初值摘要变化，状态、端口均不增减 |
-| [TileQueue](../../../examples/conv/TileQueue.xdl) 复制 act0 | 临时版 `Conv.queue.mirror` 第 17 行第 13 列，重建 TileQueue 和 Conv | 只增加一个 2×32 位 1R1W 银行，另有 7 个银行只移动了行号 |
+| [TileQueue](../../../examples/conv/TileQueue.xum) 复制 act0 | 临时版 `Conv.queue.mirror` 第 17 行第 13 列，重建 TileQueue 和 Conv | 只增加一个 2×32 位 1R1W 银行，另有 7 个银行只移动了行号 |
 | 交换 Mul8 末级两个加数 | 16 条实例路径，重建 Mul8、Pe、Array4、TinyTpu 和 Conv 五个定义 | 估计状态不变。没有新增该编辑的单独综合数据 |
 
 复制后将读口改接不存在的银行，必须在 `Conv.queue` 的 `TileQueue.xdl:43:31` 报 `E_RAM` 且不返回产物。修复后复用全部定义，输出恢复到出错前。当前失效预测限于固定实例图下的文件、顶层参数与已绑定镜像。变更模块名、实例迁移、新建或移除文件、时序文件与锁存器均未纳入。源位置移动按同名对象判定，无法证明重命名的对象身份。

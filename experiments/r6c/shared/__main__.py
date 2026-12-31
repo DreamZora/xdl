@@ -142,7 +142,7 @@ def mutations(work, cmd, case):
 def check(compiler, orc, quick):
     trace = list(rows())
     case = SimpleNamespace(vectors=trace, rows=trace, ports=PORTS)
-    with TemporaryDirectory(prefix="xdl-r6c-ram-") as tmp:
+    with TemporaryDirectory(prefix="xumi-r6c-ram-") as tmp:
         work = Path(tmp)
         (work / SOURCE.name).write_bytes(SOURCE.read_bytes())
         (work / "data.hex").write_text(image_text(IMAGE))
@@ -151,7 +151,7 @@ def check(compiler, orc, quick):
         cmd = [compiler, SOURCE.name, "--image", "DATA=data.hex"]
         simulation(work, cmd, "interpreter", trace)
         report = dict(source_sha256=digest(work / SOURCE.name), image_sha256=sha256(IMAGE).hexdigest(),
-                      vectors_sha256=digest(vec), tools=dict(xdl=version(compiler, "--version")),
+                      vectors_sha256=digest(vec), tools=dict(xumi=version(compiler, "--version")),
                       coverage=coverage(trace), orc="unchecked", hardware={})
         if orc:
             result = invoke(work, [orc, *cmd[1:]], "--sim", vec.name, "--engine", "orc")
@@ -172,7 +172,7 @@ def check(compiler, orc, quick):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--orc", type=Path)
     cli.add_argument("--quick", action="store_true", help="skip synthesis and hardware")
     cli.add_argument("--json", type=Path)

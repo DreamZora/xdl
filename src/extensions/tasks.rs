@@ -123,40 +123,40 @@ impl Task {
         let mut inputs = BTreeSet::new();
         let mut params = BTreeSet::new();
         for step in &self.steps {
-            if !tool_id(&step.tool) || (step.parameters || step.libraries) && step.tool != "xdl" {
+            if !tool_id(&step.tool) || (step.parameters || step.libraries) && step.tool != "xumi" {
                 return Err(format!(
-                    "invalid tool or XDL option forwarding: {}",
+                    "invalid tool or Xumi option forwarding: {}",
                     step.tool
                 ));
             }
-            if step.tool == "xdl"
+            if step.tool == "xumi"
                 && !step.args.first().is_some_and(|op| {
                     !matches!(op.as_str(), "extensions" | "process") && !op.starts_with('-')
                 })
             {
                 return Err(
-                    "expected an XDL design or operation, not another task or process".into(),
+                    "expected a Xumi design or operation, not another task or process".into(),
                 );
             }
-            if step.tool == "xdl" {
+            if step.tool == "xumi" {
                 if self
                     .identifiers
                     .keys()
                     .any(|id| step.args[0].contains(&format!("${{param.{id}}}")))
                 {
-                    return Err("an identifier cannot select an XDL operation".into());
+                    return Err("an identifier cannot select a Xumi operation".into());
                 }
                 for arg in step.args.windows(2) {
                     if matches!(arg[0].as_str(), "-o" | "--out")
                         && arg[1] != "."
                         && !arg[1].split('/').all(local_name)
                     {
-                        return Err(format!("XDL output must be local to the task: {}", arg[1]));
+                        return Err(format!("Xumi output must be local to the task: {}", arg[1]));
                     }
                 }
             }
             for key in step.env.keys() {
-                if !key.starts_with("XDL_TASK_")
+                if !key.starts_with("XUMI_TASK_")
                     || !identifier(key)
                     || key.bytes().any(|c| c.is_ascii_lowercase())
                 {

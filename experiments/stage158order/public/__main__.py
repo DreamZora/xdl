@@ -57,8 +57,8 @@ def replay(work, exe, request, mixed, rows, top, width, engine, baseline):
 
 def check(case, exe, jit, baseline, synth):
     top, width, inputs, outputs, rows = case
-    filename = top + ".xdl"
-    libs = ["weight.xdl"] if top == "smooth" else []
+    filename = top + ".xum"
+    libs = ["weight.xum"] if top == "smooth" else []
     request = dict(version=1, top=filename, libs=libs, emit=EMIT, sim="inputs.jsonl",
                    no_source_comments=True)
     texts = [(HERE / style / filename).read_text().replace("W: pos = 4", f"W: pos = {width}")

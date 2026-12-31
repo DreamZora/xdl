@@ -7,7 +7,7 @@ from .clocks import relation, verify_events
 
 
 def timing(period, hz, fall):
-    return dict(source="test.xdl", clocks=[dict(port="clk", frequency_hz=hz, period_ns=period,
+    return dict(source="test.xum", clocks=[dict(port="clk", frequency_hz=hz, period_ns=period,
                                                rise_ns="0", fall_ns=fall, sources=[])])
 
 

@@ -38,9 +38,9 @@
 
 - **拼接。** 互连重构 6 份均先误写 `concat`，实际拼接是 `cat`。[13 号第二稿](../experiments/stage165/answers/13/2/endpoint.xdl)还把 `slice` 的高低端写反。修改后都通过三种宽度。
 - **按位取数。** 分区许可 5 份误把整数的 `permit[i]` 当作按位读取；该处可写 `bit_at(permit, i)`。唯一未完成的 [18 号](../experiments/stage165/answers/18/)先尝试方括号，再尝试对数组调用 `unpack`、直接写 `>>`，均被拒绝。用完两次公开修正后收卷，计入失败。
-- **编译期分支。** 互连新功能的 3 份辅助组首稿都把 [`MODE == 2`](../experiments/stage165/answers/12/1/endpoint.xdl) 写在硬件选择表达式的条件中，两个操作数都没有定宽类型。用[静态分支](../experiments/stage165/fabric/feature/solution/endpoint.xdl)可在展开时选中绑定。
+- **编译期分支。** 互连新功能的 3 份辅助组首稿都把 [`MODE == 2`](../experiments/stage165/answers/12/1/endpoint.xdl) 写在硬件选择表达式的条件中，两个操作数都没有定宽类型。用[静态分支](../experiments/stage165/fabric/feature/solution/endpoint.xum)可在展开时选中绑定。
 
-两组分别查询 `xdl explain` 55 次，合计有 54 次未命中。原请求包括 `concat` 8 次、`bits` 7 次、`ram`、`where` 和 `bit` 各 6 次。应让常见词找到能直接运行的例子，并在错误处说明拼接、取位和静态分支的区别。后续版本对原题的复测不改变这批首稿和耗时。
+两组分别查询 `xumi explain` 55 次，合计有 54 次未命中。原请求包括 `concat` 8 次、`bits` 7 次、`ram`、`where` 和 `bit` 各 6 次。应让常见词找到能直接运行的例子，并在错误处说明拼接、取位和静态分支的区别。后续版本对原题的复测不改变这批首稿和耗时。
 
 ## 首屏减半，补读后只少了 9.3%
 

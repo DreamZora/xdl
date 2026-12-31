@@ -20,12 +20,12 @@ def events(top, command, stimulus_text, expected):
     require(summary == dict(checked=len(expected), events=len(expected), status="ok", engine="interpreter"),
             summary)
     require(rows == [dict(event=i, after=logical(top, value)) for i, value in enumerate(expected, 1)],
-            f"{top}: XDL events changed")
+            f"{top}: Xumi events changed")
 
 
 def trial(compiler, work, top, fault):
     local = copytree(EXAMPLE / "local", work / "local")
-    source = EXAMPLE / (top + ".xdl")
+    source = EXAMPLE / (top + ".xum")
     args = [compiler, source, "--extension", local]
     lock = work / "pipeline.lock"
     lock.write_text(native(args, "--emit", "extension-lock"))

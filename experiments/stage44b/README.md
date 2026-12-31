@@ -1,9 +1,9 @@
 # 44b　Rust 展开器最小回归
 
-按[复测命令](../../docs/stage-44b.md#从仓库根复测)构建基线。用 Rust 1.99.0 对 `2298f53` 默认构建运行。复现输入为 [Condition.xdl](Condition.xdl)，按[现有条件类型规则](../../docs/syntax.md#首轮三种方案的公共语法)，外层条件必须是 `bit`，与输出 `uint[3]` 的宽度无关。
+按[复测命令](../../docs/stage-44b.md#从仓库根复测)构建基线。用 Rust 1.99.0 对 `2298f53` 默认构建运行。复现输入为 [Condition.xum](Condition.xum)，按[现有条件类型规则](../../docs/syntax.md#首轮三种方案的公共语法)，外层条件必须是 `bit`，与输出 `uint[3]` 的宽度无关。
 
 ```sh
-target/p44b/old/release/xdl experiments/stage44b/Condition.xdl --emit ir
+target/p44b/old/release/xumi experiments/stage44b/Condition.xum --emit ir
 ```
 
 | 第二行的条件 | 原展开器 | 判据 |
@@ -19,9 +19,9 @@ target/p44b/old/release/xdl experiments/stage44b/Condition.xdl --emit ir
 同一构建再运行以下两条命令。两者必须拒绝，原因是运行期输入不能充当实例参数或整型宽度。更换时钟域不能改变常量性。
 
 ```sh
-target/p44b/old/release/xdl experiments/stage44b/Parent.xdl --lib experiments/stage44b/Leaf.xdl --emit ir
-target/p44b/old/release/xdl experiments/stage44b/ClockWidth.xdl --emit ir
+target/p44b/old/release/xumi experiments/stage44b/Parent.xum --lib experiments/stage44b/Leaf.xum --emit ir
+target/p44b/old/release/xumi experiments/stage44b/ClockWidth.xum --emit ir
 ```
 
-- [Parent](Parent.xdl) 在同步块内把 `1 + n` 传给 [Leaf](Leaf.xdl)。`n` 就在该域内，原版却在第 3 行第 29 列的 `+` 上报 `E_CONST`，详情为 `n belongs to default, accessed from outside sync`。应指向第 31 列的 `n`，保留 `Parent.u` 和 `W`。
-- [ClockWidth](ClockWidth.xdl) 的 `reg count:uint[n]` 原报 `E_CDC`，将输入的 `@up` 改成 `@down` 就变为 `E_CONST`。两种声明均应在第 6 行第 24 列拒绝非展开期常量。另以真实数据跨域验证 `E_CDC` 不受影响。
+- [Parent](Parent.xum) 在同步块内把 `1 + n` 传给 [Leaf](Leaf.xum)。`n` 就在该域内，原版却在第 3 行第 29 列的 `+` 上报 `E_CONST`，详情为 `n belongs to default, accessed from outside sync`。应指向第 31 列的 `n`，保留 `Parent.u` 和 `W`。
+- [ClockWidth](ClockWidth.xum) 的 `reg count:uint[n]` 原报 `E_CDC`，将输入的 `@up` 改成 `@down` 就变为 `E_CONST`。两种声明均应在第 6 行第 24 列拒绝非展开期常量。另以真实数据跨域验证 `E_CDC` 不受影响。

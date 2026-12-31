@@ -2,7 +2,7 @@
 
 ## 预登记
 
-在 [9b 单独 PLL](stage-9b.md) 和 [10a 实际网表 STA](stage-10.md) 基础上，用 [8c EventBridge](../examples/storage/event.xdl) 验证双向跨时钟数据路径。工程适配器读取 Rust 的真实时序绑定与映射，不更改 XDL 语法。源域采上升沿、目的域采下降沿。同步链的一级和二级分别定位到实际 D 和 Q 引脚。
+在 [9b 单独 PLL](stage-9b.md) 和 [10a 实际网表 STA](stage-10.md) 基础上，用 [8c EventBridge](../examples/storage/event.xum) 验证双向跨时钟数据路径。工程适配器读取 Rust 的真实时序绑定与映射，不更改 Xumi 语法。源域采上升沿、目的域采下降沿。同步链的一级和二级分别定位到实际 D 和 Q 引脚。
 
 | 工程关系 | 时钟与预期 |
 | --- | --- |
@@ -16,9 +16,9 @@
 
 **两种映射各核对 16 个候选检查。** 未知关系保留全部 16 个并记录 `unresolved=true`。显式异步关系只扣除指定 4 个，其他 12 个仍由工具返回。二分频场景保留全部 16 个。六种错误约束都在两份网表上实际运行并被识别。[归档](../experiments/constraints/relations/results.json)记录声明、逻辑链、物理单元、波形、SDC、逐对参考沿与裕量以及完整日志摘要。
 
-- [两路 100 MHz](../experiments/constraints/relations/inputs.xdlt)和 [100 MHz 与 50 MHz](../experiments/constraints/relations/divided.xdlt)均由 Rust 读取，检查 `--emit timing` 与 `--emit netmap` 对应，并以 `--verify-map` 对照 Verilog、直接 RTLIL。只改时序文件，硬件两份输出都与原先逐字节相同。L0 中仍为 `clock_relations=unverified`、`sta=not_run`。关系来自[显式工程场景](../experiments/constraints/relations/scenarios.toml)。缺字段、来源错位、不同波形、扩大端点集合都要拒绝。
+- [两路 100 MHz](../experiments/constraints/relations/inputs.xumt)和 [100 MHz 与 50 MHz](../experiments/constraints/relations/divided.xumt)均由 Rust 读取，检查 `--emit timing` 与 `--emit netmap` 对应，并以 `--verify-map` 对照 Verilog、直接 RTLIL。只改时序文件，硬件两份输出都与原先逐字节相同。L0 中仍为 `clock_relations=unverified`、`sta=not_run`。关系来自[显式工程场景](../experiments/constraints/relations/scenarios.toml)。缺字段、来源错位、不同波形、扩大端点集合都要拒绝。
 - [板级适配器](../experiments/constraints/relations/mapping.py)核对两种接线。[独立输入](../experiments/constraints/relations/inputs.v)直达桥两端。[分频板](../experiments/constraints/relations/divided.v)用 `sg13g2_dfrbpq_1` 的 Q 经过反相器反馈到 D，并检查 CLK、Q、复位和接收端的实际位号。用同一 Liberty 生成单元逻辑模型后，Icarus 在两份映射上各测 8 个源上升沿。复位释放后，派生钟上升沿是 15、35、55、75 ns，下降沿是 25、45、65、85 ns。
-- 物理映射逐位核对请求、应答、写端就绪、读端就绪四条链。每条链分别看跨域至第一级、同域第一级至第二级的最小和最大检查。按实际 Q 位和必要的缓冲器回溯，两份网表不能复用单元名。例如请求的三枚触发器，Verilog 为 `g66 → g67 → g68`，RTLIL 为 `g67 → g68 → g69`。逐寄存器证明源端 CLK 直连或同相，目标端 CLK 经反相，对应 XDL 的下降沿。检查两级 `ASYNC_REG` 标记。
+- 物理映射逐位核对请求、应答、写端就绪、读端就绪四条链。每条链分别看跨域至第一级、同域第一级至第二级的最小和最大检查。按实际 Q 位和必要的缓冲器回溯，两份网表不能复用单元名。例如请求的三枚触发器，Verilog 为 `g66 → g67 → g68`，RTLIL 为 `g67 → g68 → g69`。逐寄存器证明源端 CLK 直连或同相，目标端 CLK 经反相，对应 Xumi 的下降沿。检查两级 `ASYNC_REG` 标记。
 - [生成与读回](../experiments/constraints/relations/analyze.py)按每对引脚分别查询，核对发射和捕获时钟、相位、边沿间隔、检查类型和实际 Q、D。派生时钟创建在 `divider/Q`，源引脚为 `divider/CLK`。工具输出的 `clk_dst'` 是目标网表经过反相的有效上升沿。举例说，请求的第二级在 10 ns 发射，同沿检查保持，30 ns 检查建立。
 
 | 请求链，典型角 | 一级 min / max 裕量，ns | 二级 min / max 裕量，ns |
@@ -48,7 +48,7 @@
 
 ```sh
 python3 -m unittest discover -s experiments/constraints/relations -t .
-python3 -m experiments.constraints.relations --compiler target/release/xdl --libs "$libs" --compare
+python3 -m experiments.constraints.relations --compiler target/release/xumi --libs "$libs" --compare
 ```
 
 首条命令离线检查报告与五组输入、范围和端点反例。第二条将工程输入和 `v/`、`rtlil/` 两路网表、SDC、Tcl、完整日志放在输出的 `target/clock-relations/run-*` 目录。每路三份审阅场景加六项故障，共 18 次 OpenSTA。显式 `--compare` 复核归档，允许本地重新构建的编译器二进制摘要不同，其输出仍须一致。未启用比较时仍核对全部行为判据。

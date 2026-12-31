@@ -3,8 +3,8 @@ import argparse
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest
+from xumi_tools.coverage import require
+from xumi_tools.project import digest
 from ..stage86phases.build import binary
 from ..stage86reuse.build import build
 from ..stage86session import HERE as SESSION

@@ -6,10 +6,11 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.release_bom import INDEX, SUMMARY, sums
 from experiments.release_bom.replay import replay_verified
 from experiments.stage72 import encode, install, read_members, require
 from experiments.stage84bom import check_tree, output
-from . import BLINK, RIGHTS, SHORT, addon, build_once, hashes
+from . import BLINK, SHORT, addon, build_once, hashes, rights
 from .identity import resolve
 
 
@@ -17,10 +18,10 @@ def exercise_kit(root, trace, release):
     from experiments.iteration.standalone import exercise, isolated_run
     from experiments.stage136delivery.__main__ import catalog, launches
 
-    exe = root / "xdl"
+    exe = root / release.compiler
     run = isolated_run(root, exe, runtime=(), trace=trace)
     version = run("--version").decode().strip()
-    require(version == "xdl " + release.version, "wrong compiler version")
+    require(version == release.compiler + " " + release.version, "wrong compiler version")
     run(BLINK, "-P", "CLK_HZ=13", "--sim", SHORT, error="E_DIV")
     rows = list(map(json.loads, run(BLINK, "-P", "CLK_HZ=12", "--sim", SHORT).splitlines()))
     require([row["after"]["led"] for row in rows[:-1]] == [0, 0, 0, 1, 0]
@@ -34,7 +35,6 @@ def exercise_kit(root, trace, release):
 
 
 def accept(release, first, second, out):
-    from experiments.release.__main__ import INDEX, SUMMARY, sums
     from .verify import review
 
     archives = {k: (first / k).read_bytes() for k in release.archives}
@@ -44,13 +44,14 @@ def accept(release, first, second, out):
         addon.check(release, archives[release.addon])
     kit, materials = (read_members(archives[name]) for name in (release.kit, release.materials))
     inventory = review(release, kit, materials)
-    relink = replay_verified(kit, materials, release.version, Path("/usr/lib/x86_64-linux-gnu"))
+    relink = replay_verified(kit, materials, release.version, Path("/usr/lib/x86_64-linux-gnu"),
+                             compiler=release.compiler)
     root = out / "kit"
     install(kit, root)
     check_tree(root, kit)
     isolation = exercise_kit(root, out / "exec.log", release)
     check_tree(root, kit)
-    report = dict(version=release.version, tag=release.tag, commit=release.commit, rights=RIGHTS,
+    report = dict(version=release.version, tag=release.tag, commit=release.commit, rights=rights(release),
                   builds=2, archives=hashes(archives),
                   inventory=inventory, relink=relink, isolation=isolation,
                   tools={"yosys": output("yosys", "-V"), "iverilog": output("iverilog", "-V").splitlines()[0]})
@@ -102,6 +103,8 @@ def main():
             parser.error(str(exc))
         report = release.describe()
     elif args.action == "build":
+        if release.compiler != "xumi":
+            parser.error("rebuild historical XDL releases from the original checkout")
         report = build(release, args.out.resolve(), args.glibc.resolve(strict=True))
     else:
         from .verify import verify

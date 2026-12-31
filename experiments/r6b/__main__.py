@@ -85,7 +85,7 @@ def run(profile, compiler=None, *, rebuild=False, orc=None):
     for bus, mode in zip(BUSES, paired.MODES, strict=True):
         record = records[mode]
         old_trace = baseline(bus, profile, record)
-        with TemporaryDirectory(prefix="xdl-r6b-") as tmp:
+        with TemporaryDirectory(prefix="xumi-r6b-") as tmp:
             work = Path(tmp)
             case = prepare(work, bus, profile, rebuild=rebuild)
             if bus == "axi":
@@ -118,14 +118,14 @@ def run(profile, compiler=None, *, rebuild=False, orc=None):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--orc", type=Path, help="require explicit rejection for boards with memories")
     cli.add_argument("--quick", action="store_true", help="use reviewed bytes instead of rebuilding the ELF")
     cli.add_argument("--json", type=Path)
     args = cli.parse_args()
     compiler = args.compiler.resolve(strict=True)
     orc = args.orc.resolve(strict=True) if args.orc else None
-    tools = dict(xdl=version(compiler, "--version"), xdl_sha256=digest(compiler))
+    tools = dict(xumi=version(compiler, "--version"), xumi_sha256=digest(compiler))
     if orc:
         tools["orc_sha256"] = digest(orc)
     projects = {}
@@ -135,7 +135,7 @@ def main():
             print(profile, bus, stat["r5_samples"], "->", stat["samples"], "cycles,",
                   stat["checks"]["overlap"], "overlaps,", len(stat["checks"]["discarded"]),
                   "discarded, same useful events as R5", flush=True)
-    if digest(compiler) != tools["xdl_sha256"] or (orc and digest(orc) != tools["orc_sha256"]):
+    if digest(compiler) != tools["xumi_sha256"] or (orc and digest(orc) != tools["orc_sha256"]):
         raise ValueError("compiler changed during replay")
     report = dict(projects=projects, tools=tools, rebuilt=not args.quick, engine="interpreter",
                   r5_sha256=digest(paired.RESULTS))

@@ -11,7 +11,7 @@ from . import check_formats as formats
 class Formats(unittest.TestCase):
     def test_source_removal_preserves_all_non_comment_bytes(self):
         plain = b"module X(\n  input a\n);\nendmodule\n"
-        annotated = b"module X(  // xdl:path/X.xdl:1:8\n  input a  // xdl:2:7\n);\nendmodule\n"
+        annotated = b"module X(  // xumi:path/X.xum:1:8\n  input a  // xumi:2:7\n);\nendmodule\n"
         self.assertEqual(formats.without_comments(annotated), plain)
         for data in (plain, annotated + plain, annotated.replace(b":1:8", b":0:8")):
             with self.assertRaises(ValueError):
@@ -26,7 +26,7 @@ class Formats(unittest.TestCase):
         def check(second):
             responses = b"\n".join(json.dumps(r).encode() for r in (first, second, row, row, row, row, row))
             with patch.object(formats, "invoke", return_value=responses):
-                return formats.warm_exports(None, "xdl", case)
+                return formats.warm_exports(None, "xumi", case)
 
         self.assertEqual(list(check(row).values()),
                          [b"SV", b"V", b"SV", b"V", '{"bits":1}', '{}', '{"sta":"not_run"}'])

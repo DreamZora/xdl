@@ -9,7 +9,7 @@
 ```sh
 python3 -m unittest discover -s experiments/round2/banks -t .
 python3 -m experiments.round2.banks --quick
-python3 -m experiments.round2.banks --orc target/8b-orc/release/xdl --json target/banks.json
+python3 -m experiments.round2.banks --orc target/8b-orc/release/xumi --json target/banks.json
 cmp experiments/round2/banks/results.json target/banks.json
 ```
 
@@ -17,10 +17,10 @@ cmp experiments/round2/banks/results.json target/banks.json
 
 ## 什么随参数变动
 
-- 每个静态下标对应一个显式 `inst bN`，所有实例共用 [Ram](../../../examples/storage/ram.xdl) 的 `W=8,D=3` 特化。每银行三行、一个独立掩码写口，一个同步 `read_old` 读口。所有银行共享读地址和读使能。上升沿读取写前字节，读使能为零时保留输出。复位优先，清读出、取消写入、保留存储。
+- 每个静态下标对应一个显式 `inst bN`，所有实例共用 [Ram](../../../examples/storage/ram.xum) 的 `W=8,D=3` 特化。每银行三行、一个独立掩码写口，一个同步 `read_old` 读口。所有银行共享读地址和读使能。上升沿读取写前字节，读使能为零时保留输出。复位优先，清读出、取消写入、保留存储。
 - `wb` 译码后只写选中银行。无效银行号或行号不写。行号 3 的有效读请求在沿后得到零。`lanes` 的低八位是 b0 的输出，所有配置均观察全部银行。这样固定读出时综合器也不能裁掉其他银行。
 - `tap` 采用固定 b0、等值链或按位平衡树。后两者从已寄存的输出组合选择，沿前改变 `rb` 即可换银行，非法值返回零。固定 b0 忽略 `rb`，只作为计算选择器额外成本的基准。选择宽度取 `N.bit_length()`，特意保留无效编码，四银行用三位。树的空叶用 `b0.q & 0` 给零提供类型。
-- [手写三银行](manual.xdl) 与 [生成器](__init__.py) 的链式三银行输出逐字节相同，硬件只算一次。手写顶层 17 行，每个新增银行还须修改拼接、选择和宽度。生成器文件共 64 行，含参数约束、接口和拓扑，复用[首轮布局工具](../../round1/indices/layout.py) 79 行，另共享 Ram 14 行。固化参数后按表中行数生成顶层，生成器本身仍需维护。没有证明单个小设计采用生成器能减少工作量。
+- [手写三银行](manual.xum) 与 [生成器](__init__.py) 的链式三银行输出逐字节相同，硬件只算一次。手写顶层 17 行，每个新增银行还须修改拼接、选择和宽度。生成器文件共 64 行，含参数约束、接口和拓扑，复用[首轮布局工具](../../round1/indices/layout.py) 79 行，另共享 Ram 14 行。固化参数后按表中行数生成顶层，生成器本身仍需维护。没有证明单个小设计采用生成器能减少工作量。
 - 展开接受 1 到 8 的静态整数，本轮仅验 1、3、4。IR 与 netmap 核对唯一特化、实例路径、源行、文件和输出摘要。归档 `instances` 记录每个实例在 Banks.xdl 的行号，下一行是写使能。Ram 的声明、读、写分别在 ram.xdl 第 9、10、11 行。
 
 ## 结果与代价

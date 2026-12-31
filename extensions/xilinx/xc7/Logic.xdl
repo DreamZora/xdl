@@ -1,3 +1,0 @@
-library Logic {
-    export Mux4 from "Mux4.xdl"
-}

@@ -2,11 +2,11 @@
 
 ## 从五拍 Blink 开始
 
-在仓库根目录构建 Rust 版。用 [Blink](../examples/blink/next.xdl) 和 [短测向量](../examples/blink/short.jsonl) 验证第三个非复位上升沿翻转、下一拍同步复位清零。
+在仓库根目录构建 Rust 版。用 [Blink](../examples/blink/next.xum) 和 [短测向量](../examples/blink/short.jsonl) 验证第三个非复位上升沿翻转、下一拍同步复位清零。
 
 ```sh
 cargo build --locked --release
-target/release/xdl examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 --sim examples/blink/short.jsonl
+target/release/xumi examples/blink/next.xum -P CLK_HZ=18 -P BLINK_HZ=3 --sim examples/blink/short.jsonl
 ```
 
 每个输入行对应一个组合样本或一个有效沿。时钟由域声明确定，向量提供该沿之前稳定的全部非时钟输入。状态电路第一拍须有效复位。第一拍没有可观察的旧值，此后每拍以本次输入和旧状态计算沿前结果，所有寄存器同时更新，再用同一输入计算沿后结果。复位优先于更新。以上只支持单模块、组合或单时钟单沿、同步复位的二态子集。
@@ -15,7 +15,7 @@ target/release/xdl examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 --sim exam
 
 - `--sim 路径` 读取 JSON Lines，`--sim -` 从标准输入读取。与 `--emit`、`--no-source-comments`、`-o` 互斥。每行必须有 `inputs`。可加 `expect` 比较组合或沿后输出，可加 `before` 比较沿前输出。每个对象都按名字提供该方向的全部端口。数值为非负十进制 JSON 整数，必须适合相应位宽。组合电路和首次复位不接受 `before`。
 - 每个成功样本在标准输出产生一行 `{"sample":1,"before":null,"after":{"led":0}}` 这样的记录。首次复位前和组合电路的 `before` 为 `null`。结束行形如 `{"engine":"interpreter","status":"ok","samples":5,"checked":5}`，`checked` 只统计带 `expect` 的行数。自动验收还需检查退出码、清单和实际每一项输出。
-- 将上面命令中的 CLK_HZ 改成 12，预期第 3 项的 `led` 沿后实际为 1，向量要求 0。首次差异须报告 `E_MISMATCH`、从 1 开始计数的样本号、采样时刻、信号、期望与实值、本次输入以及输出驱动表达式的 XDL 源位置。先比较沿前，再比较沿后。出错立即停止，退出非零，无成功汇总。
+- 将上面命令中的 CLK_HZ 改成 12，预期第 3 项的 `led` 沿后实际为 1，向量要求 0。首次差异须报告 `E_MISMATCH`、从 1 开始计数的样本号、采样时刻、信号、期望与实值、本次输入以及输出驱动表达式的 Xumi 源位置。先比较沿前，再比较沿后。出错立即停止，退出非零，无成功汇总。
 - 空文件、重复键、缺项、未知端口、越界、X 或 Z 报 `E_VECTOR`。未复位就要求状态报 `E_UNINITIALIZED`。超出能力的硬件必须拒绝。多域、显式时钟、锁存与异步事件使用 [6b 的 `--events`](stage-6b.md)。
 
 ## 验收依据
@@ -49,7 +49,7 @@ Rust 和 Cargo 1.93.1，Python 3.14.4，Icarus 和 vvp 12.0，Yosys 0.52。外�
 ```sh
 cargo test --locked
 RUSTFLAGS="-C target-feature=+crt-static" cargo build --release --locked --target x86_64-unknown-linux-gnu
-bin=target/x86_64-unknown-linux-gnu/release/xdl
+bin=target/x86_64-unknown-linux-gnu/release/xumi
 python3 -m unittest discover -s experiments/stage6a -t .
 python3 -m experiments.stage6a --compiler "$bin" --json target/6a.json
 python3 -m experiments.stage6a.check_extra --compiler "$bin"

@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import shutil
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage7d.measure import digest
 from ..stage53db.__main__ import MODEL, mapped
 from ..stage53db.library import PARAMS, TIMING, parameters, pinned, read
@@ -87,7 +87,7 @@ def main():
     root = args.out.resolve()
     root.mkdir(parents=True)
     compiler, patched, ice = (p.resolve(strict=True) for p in (args.compiler, args.patched, args.icestorm))
-    model = Path(os.environ.get("XDL_ICE_ROOT", "/usr")).resolve() / "share/yosys/ice40/cells_sim.v"
+    model = Path(os.environ.get("XUMI_ICE_ROOT", "/usr")).resolve() / "share/yosys/ice40/cells_sim.v"
     pinned(model, MODEL)
     codes, table = read(ice)
     prior = json.loads((HERE.parent / "stage53db/results.json").read_bytes())["cases"]

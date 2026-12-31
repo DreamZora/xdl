@@ -2,10 +2,10 @@
 
 **如果有四块 RAM 且允许重试，优先试奇偶分银行。** 在这张 256×16 表的两个负载中，它和最快方案最多相差两拍，却比全并行少用 2,224 个 LC。若只有两块 RAM，两组都能用轮转完成。若要求同一行互补字节一定能同拍写入，则只有全并行满足，不能只按请求总拍数选。
 
-在仓库根用一个 `xdl` 试 [`memory select`](stage-149.md)。[合同](../experiments/stage149/device/capture.toml)规定两路按字节屏蔽的 16 位写入、两路独立寻址的 8 位读出。两个请求文件只有写地址不同：
+在仓库根用一个 `xumi` 试 [`memory select`](stage-149.md)。[合同](../experiments/stage149/device/capture.toml)规定两路按字节屏蔽的 16 位写入、两路独立寻址的 8 位读出。两个请求文件只有写地址不同：
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage149/device
 "$x" memory select "$d/capture.toml" --requests "$d/sparse.jsonl"
 "$x" memory select "$d/capture.toml" --requests "$d/dense.jsonl"
@@ -31,8 +31,8 @@ d=experiments/stage149/device
 
 每个策略在 HX8K-CT256、相同 95 脚和 25 MHz 下只布线一次，再对两组请求分别重放。工具为 Yosys 0.52、`synth_ice40 -nocarry`、nextpnr-ice40 0.9-3（heap、router1、种子 41）、IceStorm 以及 Icarus 12.0。网表和位流用原始 iCE40 数字模型。布线网表中 Icarus 提示部分输出转成双向口，测试台只读。以上为单种子建立估计，不含保持、I/O 余量或实板结果。
 
-1. 先核对 XDL、映射网表、布线网表和位流解码网表。首个低电平建立时钟历史，随后逐沿核对授权、冲突和读值。末次复位后再读回本组涉及的全部 16 个字节，三种策略结果相同。
+1. 先核对 Xumi、映射网表、布线网表和位流解码网表。首个低电平建立时钟历史，随后逐沿核对授权、冲突和读值。末次复位后再读回本组涉及的全部 16 个字节，三种策略结果相同。
 2. 由布局位置定位每个 RAM，在位流反解模型中核对读使能、行号和落地的写沿、地址、位序、数据与低有效掩码，并读回该沿实际更新的 16 位字。每组每个策略都落地 112 次物理写、1,280 个有效位；末次复位沿分别有 2、4、4 次写入，它们都是前一拍已接受的写。
-3. 将第 6 个事件的落地重复登记一次，`xdl replay writes` 返回 `duplicate` 并指向第 4 个事件的接受。恢复原观测后再次匹配。只查最后的读值无法检出这次重复。
+3. 将第 6 个事件的落地重复登记一次，`xumi replay writes` 返回 `duplicate` 并指向第 4 个事件的接受。恢复原观测后再次匹配。只查最后的读值无法检出这次重复。
 
 [逐块结果](../experiments/stage149/device/results.json)包括各物理地址、写次数、有效位数和三类关键路径。器件成本只适用于这些配置。

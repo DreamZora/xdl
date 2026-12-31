@@ -2,23 +2,23 @@
 # Host-side acceptance only. Every tool sees just a temporary project, the
 # requested executables and their runtime files, without a checkout or network.
 set -euo pipefail
-source experiments/stage135replay/isolate.sh "${1:?pass xdl}" "${2:?pass yosys}" "${4:?pass iverilog}" "${5:?pass vvp}"
+source experiments/stage135replay/isolate.sh "${1:?pass xumi}" "${2:?pass yosys}" "${4:?pass iverilog}" "${5:?pass vvp}"
 abc=${3:?pass yosys-abc}
 data=${6:?pass Yosys data directory}
 add_runtime "$abc"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 src=experiments/stage135mapping
-cp experiments/stage39b/Manual.xdl experiments/stage36a/data.hex \
-   experiments/stage52mapping/{up5k,hx1k}.toml experiments/stage51timing/Product.xdl \
+cp experiments/stage39b/Manual.xum experiments/stage36a/data.hex \
+   experiments/stage52mapping/{up5k,hx1k}.toml experiments/stage51timing/Product.xum \
    "$src"/{ram.json,events.jsonl,probe.v} "$work"
 box=("${BWRAP[@]}" --ro-bind "$abc" /usr/bin/yosys-abc --bind "$work" /project --chdir /project)
 for support in "$data"/*.v "$data"/ice40/*.{v,txt}; do
     box+=(--ro-bind "$support" "/usr/share/yosys/${support#"$data"/}")
 done
-run=("${box[@]}" /xdl)
+run=("${box[@]}" /xumi)
 map=("${run[@]}" mapping --yosys /usr/bin/yosys --abc /usr/bin/yosys-abc)
-ram=("${map[@]}" Manual.xdl --image DATA=data.hex --target hx1k.toml --require ram)
+ram=("${map[@]}" Manual.xum --image DATA=data.hex --target hx1k.toml --require ram)
 replay=(--replay ram.json --vectors events.jsonl --model-root /usr/share/yosys/ice40
         --iverilog /usr/bin/iverilog --vvp /usr/bin/vvp)
 reject() {
@@ -29,7 +29,7 @@ reject() {
     test ! -s "$work/out"
     grep -Fq "$expected" "$work/error"
 }
-"${run[@]}" Manual.xdl --image DATA=data.hex --events events.jsonl |
+"${run[@]}" Manual.xum --image DATA=data.hex --events events.jsonl |
     tail -n1 | jq -e '.checked==19 and .events==20 and .status=="ok"'
 "${ram[@]}" --out plain | jq -e '.functional_replay=="not_run" and .cells.SB_RAM40_4K==1'
 # The independent reviewer binds all three inputs, not just the contract.
@@ -83,7 +83,7 @@ cp "$work/plain/mapped.json" "$work/delivered"
 cmp "$work/report" "$work/again"
 
 # Select direct gates and hard multiplication independently on the same source.
-product=("${map[@]}" Product.xdl --target up5k.toml)
+product=("${map[@]}" Product.xum --target up5k.toml)
 "${product[@]}" --logic --out gates | jq -e '
     .backend=="gates" and .cells.SB_MAC16==null and .cells.SB_LUT4==147'
 sed -i 's/\["-dsp"\]/[]/' "$work/up5k.toml"

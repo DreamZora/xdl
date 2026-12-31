@@ -28,7 +28,7 @@ def verify(work, compiler, case, request):
             continue
         path = work / req["top"]
         if label == "drop_tail":
-            path = work / "sum_tree.xdl"
+            path = work / "sum_tree.xum"
         body = path.read_text()
         require(body.count(old) == 1, (path.name, label))
         changed = dict(req, overlays={str(path): body.replace(old, new)})

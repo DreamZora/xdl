@@ -1,4 +1,4 @@
-"""Check the archived mutant matrix independently of xdl mutants."""
+"""Check the archived mutant matrix independently of xumi mutants."""
 import argparse
 import csv
 import json
@@ -26,6 +26,7 @@ def prepare(task, work):
         if change.pop('task') == task:
             name = change.pop('case')
             if name in expected:
+                change["file"] = Path(change["file"]).with_suffix(".xum").as_posix()
                 cases[name] = change
     equal(set(cases), set(expected) - {'correct'}, task)
     place(work, task, final(task, 'review'))

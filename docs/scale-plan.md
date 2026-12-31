@@ -1,4 +1,4 @@
-# XDL 大型工程规模验收
+# Xumi 大型工程规模验收
 
 **[首组边界复测](scale-baseline.md)、[S 档互连](stage-r4b.md#s-档成本)、[S 档 MCU](stage-r4c.md#s-档成本)和 [M 档独立中断集中器](stage-r6a2.md#m-档成本)已完成首测。[L 档独立仲裁矩阵](../experiments/r6c/edits/CAPACITY.md)已完成解释与导出。[规则树和混合位宽树](stage-scale.md)已覆盖 XL、XXL 的导出和外部回放，另验[真实系统层次](stage-n4b-scale.md)。** [R3](stage-r3.md)证明同一个六模块设计可以执行多份程序。增加执行拍数可以检验长仿真，工程规模还要单独改变层次、实例、连接、状态和约束数量。按[主路线图](roadmap.md#实施顺序与依赖)逐步加入真实工程，分别报告功能正确性、工具容量和具体器件能容纳的配置。
 

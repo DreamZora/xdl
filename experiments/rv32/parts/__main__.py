@@ -41,7 +41,7 @@ def cases():
 
 
 def hardware(work, case, target, rtl):
-    if f"xdl:{case.name}.xdl:" not in rtl:
+    if f"xumi:{case.name}.xum:" not in rtl:
         raise ValueError("missing RTL source information")
     write_dut(work, rtl, target)
     simulate(work, case, case.vectors, target)
@@ -68,7 +68,7 @@ def fault(work, cmd, case, path):
     want = case.vectors[n-1][2 if case.domains else 1][pin]
     message = f"sample {n} phase={phase} signal={pin} expected={want} actual={value}"
     failed = invoke(work, cmd, "--sim", "vectors.jsonl")
-    prefix = rf"{case.name}\.xdl:\d+:\d+: E_MISMATCH: "
+    prefix = rf"{case.name}\.xum:\d+:\d+: E_MISMATCH: "
     if (failed.returncode != 1 or len(failed.stdout.splitlines()) != n-1
             or not re.match(prefix + re.escape(message) + " ", failed.stderr)):
         raise ValueError(f"{case.name}: expected {message}, got {failed.stderr[:240]}")
@@ -95,17 +95,17 @@ def probe(work, compiler):
                              ("shift", "x >> i", "E_SYNTAX")):
         y = "bit" if name == "variable_bit" else "uint[32]"
         text = f"module Probe(in x: uint[32], in i: uint[5], out y: {y}) {{ drive y = {expr} }}"
-        (work / "Probe.xdl").write_text(text)
-        result = invoke(work, [compiler, "Probe.xdl"])
+        (work / "Probe.xum").write_text(text)
+        result = invoke(work, [compiler, "Probe.xum"])
         if (result.returncode != 1 or result.stdout or
-                not re.match(rf"Probe\.xdl:1:\d+: {code}: ", result.stderr)):
+                not re.match(rf"Probe\.xum:1:\d+: {code}: ", result.stderr)):
             raise ValueError(f"unexpected {name} diagnostic: {result.stderr}")
         errors[name] = result.stderr.strip()
     # A malformed host-side address must be rejected, not silently wrapped to x0.
-    (work / "RegFile.xdl").write_bytes((PARTS / "RegFile.xdl").read_bytes())
+    (work / "RegFile.xum").write_bytes((PARTS / "RegFile.xum").read_bytes())
     bad = dict(rst=1, we=0, rd=32, wd=0, rs1=0, rs2=0)
     (work / "invalid.jsonl").write_text(json.dumps(dict(inputs=bad)) + "\n")
-    result = invoke(work, [compiler, "RegFile.xdl"], "--sim", "invalid.jsonl")
+    result = invoke(work, [compiler, "RegFile.xum"], "--sim", "invalid.jsonl")
     if (result.returncode != 1 or result.stdout or
             "E_VECTOR: sample 1: input rd=32 does not fit 5 bits" not in result.stderr):
         raise ValueError(f"bad register index accepted or misdiagnosed: {result.stderr}")
@@ -114,7 +114,7 @@ def probe(work, compiler):
 
 
 def check(work, compiler, case, *, linear=False):
-    path = work / f"{case.name}.xdl"
+    path = work / f"{case.name}.xum"
     text = registers.source(linear=True) if linear else (PARTS / path.name).read_text()
     path.write_text(text)
     cmd = [compiler, path.name]
@@ -123,7 +123,7 @@ def check(work, compiler, case, *, linear=False):
     verify_trace(case, success(invoke(work, cmd, "--sim", "vectors.jsonl")))
     ir = json.loads(success(invoke(work, cmd, "--emit", "ir")))
     result = dict(samples=len(case.vectors), vectors_sha256=sha256(vectors.encode()).hexdigest(),
-                  source_sha256=sha256(text.encode()).hexdigest(), xdl_lines=len(text.splitlines()),
+                  source_sha256=sha256(text.encode()).hexdigest(), xumi_lines=len(text.splitlines()),
                   nodes=len(ir["nodes"]))
     for fmt in ("sv", "v"):
         result[fmt] = hardware(work, case, fmt, success(invoke(work, cmd, "--emit", fmt)))

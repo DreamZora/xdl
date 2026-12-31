@@ -1,8 +1,8 @@
 # 第 97 阶段　APB 写入必须等到真正完成
 
-GPIO 写入既不能在准备拍发生，也不能在等待时发生。可选库 [io.apb.endpoint](../experiments/stage97/protocols/apb/lib/io/endpoint.xdl) 把总线响应和本地读写使能放在同一个组合模块中。外设仍决定地址、权限、掩码、读值、等待与复位。用[四拍写入例](../experiments/stage97/protocols/apb/README.md#直接使用)直接运行。
+GPIO 写入既不能在准备拍发生，也不能在等待时发生。可选库 [io.apb.endpoint](../experiments/stage97/protocols/apb/lib/io/endpoint.xum) 把总线响应和本地读写使能放在同一个组合模块中。外设仍决定地址、权限、掩码、读值、等待与复位。用[四拍写入例](../experiments/stage97/protocols/apb/README.md#直接使用)直接运行。
 
-```xdl
+```xumi
 import io.apb
 
 // 放在外设内部，与地址译码和寄存器更新同域。
@@ -12,7 +12,7 @@ inst bus = apb.endpoint(
 )
 ```
 
-[GPIO](../experiments/stage97/protocols/apb/gpio_target.xdl) 用 `bus.write_fire` 更新被选字节，[定时器](../experiments/stage97/protocols/apb/timer_target.xdl) 用它改周期或清除中断。读有副作用时按 `bus.read_fire` 处理。两个信号均为**本拍**使能，不存储事务。同步高复位在外设内优先。上升沿前的返回值属于这次交付，沿后读值可能已经变化。主端负责建立准备拍，持有请求直到就绪，然后撤销 PENABLE。违规连续保持访问时，此无状态组件不会去重。
+[GPIO](../experiments/stage97/protocols/apb/gpio_target.xum) 用 `bus.write_fire` 更新被选字节，[定时器](../experiments/stage97/protocols/apb/timer_target.xum) 用它改周期或清除中断。读有副作用时按 `bus.read_fire` 处理。两个信号均为**本拍**使能，不存储事务。同步高复位在外设内优先。上升沿前的返回值属于这次交付，沿后读值可能已经变化。主端负责建立准备拍，持有请求直到就绪，然后撤销 PENABLE。违规连续保持访问时，此无状态组件不会去重。
 
 ## 结果与取舍
 
@@ -30,11 +30,11 @@ inst bus = apb.endpoint(
 | GPIO | 123 / 12 → 122 / 13 | 123 / 12 → 122 / 13 |
 | 定时器 | 420 / 29 → 419 / 31 | 280 / 26 → 279 / 26 |
 
-**两库互操作。** 由[组合脚本](../experiments/stage97/protocols/apb/__main__.py)把 [AXI4-Lite 桥](../experiments/stage97/protocols/axi_lite/apb_bridge.xdl) 与两个外设分别接成完整电路。每个 124 拍，6 次读和 5 次写完成，另一次写在等待中复位取消。GPIO 3 次错误、定时器 2 次错误，均核对回到 AXI 的响应。B、R 通道分别受阻 20、10 拍。仿真和四种输出逐拍核对两侧接口与实际外设引脚。
+**两库互操作。** 由[组合脚本](../experiments/stage97/protocols/apb/__main__.py)把 [AXI4-Lite 桥](../experiments/stage97/protocols/axi_lite/apb_bridge.xum) 与两个外设分别接成完整电路。每个 124 拍，6 次读和 5 次写完成，另一次写在等待中复位取消。GPIO 3 次错误、定时器 2 次错误，均核对回到 AXI 的响应。B、R 通道分别受阻 20、10 拍。仿真和四种输出逐拍核对两侧接口与实际外设引脚。
 
 **检查边界。** [APB 轨迹检查](../experiments/mcu/bridge.py)用于单一被观察主端，在这里要求空闲时命令归零，读时没有写选通和写数据。漏准备、等待中改地址和跳过下一次准备，分别在第 2、3、5 拍检出。它不适合把共享总线的未选中外设单独当作主端来检查。另用原工程的负例测试未选中时 PENABLE 仍高、读时选通非零等情况。
 
-**升级。** [初版](../experiments/stage97/protocols/apb/lib/io/apb.xdl)（`b9c5dff8`）和[增加完成指示的版本](../experiments/stage97/protocols/apb/v2/io/endpoint.xdl)按各自显式根接入。后者多一个 `completed` 输出，成功与失败都计入。两个版本分别在解释器验证 W=1、17、32、65 共 352 组，穷举所有选择、使能、读写、就绪和错误组合。任意正 W 合法，这里仅说明本地数据宽度。两个外设只用 32 位。升级与回退时复核真实来源及行为，双向拒绝过期映射，回退后原映射逐字一致。缺根和双根分别触发 `E_IMPORT` 和 `E_LIBRARY`。升级版只核对解释、来源和映射。
+**升级。** [初版](../experiments/stage97/protocols/apb/lib/io/apb.xum)（`b9c5dff8`）和[增加完成指示的版本](../experiments/stage97/protocols/apb/v2/io/endpoint.xum)按各自显式根接入。后者多一个 `completed` 输出，成功与失败都计入。两个版本分别在解释器验证 W=1、17、32、65 共 352 组，穷举所有选择、使能、读写、就绪和错误组合。任意正 W 合法，这里仅说明本地数据宽度。两个外设只用 32 位。升级与回退时复核真实来源及行为，双向拒绝过期映射，回退后原映射逐字一致。缺根和双根分别触发 `E_IMPORT` 和 `E_LIBRARY`。升级版只核对解释、来源和映射。
 
 ## 复测
 

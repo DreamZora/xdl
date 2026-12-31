@@ -1,4 +1,0 @@
-library capture {
-    export sampler from "sampler.xdl"
-    private bucket from "bucket.xdl"
-}

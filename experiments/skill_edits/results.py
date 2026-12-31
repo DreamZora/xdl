@@ -7,6 +7,7 @@ from pathlib import Path
 from statistics import median
 
 from experiments.stage72 import require
+from experiments.holdout import recorded
 from experiments.stage165.replay import metrics
 from .study import HERE, assignments
 
@@ -50,7 +51,7 @@ def measured(row, followup):
 
 def records(followup=False):
     folder = "followup" if followup else "answers"
-    data = (HERE / folder / "attempts.jsonl").read_text().splitlines()
+    data = recorded(HERE / folder / "attempts.jsonl").splitlines()
     groups = defaultdict(dict)
     for raw, job in zip(data, assignments(followup), strict=True):
         row = json.loads(raw)

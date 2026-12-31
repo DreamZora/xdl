@@ -1,27 +1,27 @@
 # 27　从首差到修改后复查
 
-[验收登记](../experiments/stage27/README.md) 在 `d3481f4`，[查询工具](../xdl_tools/assist/__init__.py) 在 `ef4c2bb`，[修补对照和逻辑库回放](../experiments/stage27/__main__.py) 在 `f7b5f50`。用支持 20b 的同一编译器复测 [12b](stage-12b.md) 与本组，[逐项记录](../experiments/stage27/results.json) 保留程序摘要、首差、各组观测和编辑效果。
+[验收登记](../experiments/stage27/README.md) 在 `d3481f4`，[查询工具](../xumi_tools/assist/__init__.py) 在 `ef4c2bb`，[修补对照和逻辑库回放](../experiments/stage27/__main__.py) 在 `f7b5f50`。用支持 20b 的同一编译器复测 [12b](stage-12b.md) 与本组，[逐项记录](../experiments/stage27/results.json) 保留程序摘要、首差、各组观测和编辑效果。
 
 **四道双故障题的公开首差仍只覆盖 5/8 处改动。** 保留首差并补查整段后，8/8 处改动各自出现在至少一个实际消除的差异的候选路径中。每次只换一个文件，八次均有剩余错误。每题两份修补一起应用后公开回放通过，切回原始版本恢复相同差异，写入临时副本后重新构建与内存修补结果相同。旧题只作回归，没有新增独立作答，也没有测得修复速度收益。
 
 ## 在工程上使用
 
-从仓库根使用 Python 3.10+ 和 Rust release。命令输出一份 `xdl-assist-v1` JSON，便于编辑器和 AI 读取。默认只读。以下第一条查询私有状态及其影响，第二条在原始四字节帧读取题上试一次单文件修改。
+从仓库根使用 Python 3.10+ 和 Rust release。命令输出一份 `xumi-assist-v1` JSON，便于编辑器和 AI 读取。默认只读。以下第一条查询私有状态及其影响，第二条在原始四字节帧读取题上试一次单文件修改。
 
 ```sh
 cargo build --release --locked
-python3 -m xdl_tools.assist examples/imports/AudioMeter.xdl \
+python3 -m xumi_tools.assist examples/imports/AudioMeter.xum \
   --path AudioMeter.meter.flags.held --bit 0 --sample 4 --phase after \
   --sim examples/imports/AudioMeter.jsonl
 
 p=experiments/round4/repair
 python3 -c 'import json; from experiments.round4.repair import vectors; print(*map(json.dumps, vectors("last",False)),sep="\n")' > target/last-public.jsonl
-python3 -m xdl_tools.assist "$p/sources/Readout.xdl" --lib "$p/sources/Cursor.xdl" \
-  --lib "$p/sources/SelectByte.xdl" --sim target/last-public.jsonl \
-  --replace "$p/sources/Cursor.xdl=$p/answers/last-plain/first/Cursor.xdl"
+python3 -m xumi_tools.assist "$p/sources/Readout.xum" --lib "$p/sources/Cursor.xum" \
+  --lib "$p/sources/SelectByte.xum" --sim target/last-public.jsonl \
+  --replace "$p/sources/Cursor.xum=$p/answers/last-plain/first/Cursor.xum"
 ```
 
-第二条预期退出 1。再加 `--replace "$p/sources/Readout.xdl=$p/answers/last-plain/first/Readout.xdl"` 应退出 0。工具按最终检查对象决定状态，未指定修补时以原版为准。0 表示查询成功或给定预期全部匹配，1 表示仍有观测差异，2 表示诊断、运行错误或输入不合要求。始终复查 JSON 中的原始诊断和未覆盖项。
+第二条预期退出 1。再加 `--replace "$p/sources/Readout.xum=$p/answers/last-plain/first/Readout.xum"` 应退出 0。工具按最终检查对象决定状态，未指定修补时以原版为准。0 表示查询成功或给定预期全部匹配，1 表示仍有观测差异，2 表示诊断、运行错误或输入不合要求。始终复查 JSON 中的原始诊断和未覆盖项。
 
 - **查对象。** `--path` 指定顶层信号或完整实例信号，`-P W=9` 等参数传给编译器。返回声明与驱动位置、特化参数、同一声明的其他实例、经过的源文件和符合调用方与库身份的逻辑绑定。使用 `--library KEY=PATH` 明确指定逻辑库。若同一文件用多个别名指向同一库，匹配结果可能有多条。原始绑定包含源位置，供复查具体写法。
 - **查影响。** `upstream` 列出候选来源，`downstream` 和 `possible_outputs` 列出对应位可能影响的内部路径与顶层观测。查 D 输入在某拍的作用应选 `--phase before`。沿用 12b 的同步单钟或组合范围，经过寄存器时区分旧值和同时提交。存储读口停止，无法据此排除跨存储影响。未使用实际运行值筛选分支。
@@ -45,13 +45,13 @@ python3 -m xdl_tools.assist "$p/sources/Readout.xdl" --lib "$p/sources/Cursor.xd
 | Cursor | 4 后 last | 92 | 92 | 0 | 14 | 15 前 done |
 | Readout | 5 前 done | 92 | 6 | 86 | 0 | 4 后 last |
 
-先前遗漏的三项各有不同的检查依据。第 28 个写掩码样本应为 12，实得 6，异或为 `0xa`。这次查到 [Mask](../experiments/round4/repair/sources/Mask.xdl) 第 6 至 7 行的整个选择式。第 6 个阵列样本在 row0 的第 16 位有差异，可以检查 [Dot](../experiments/round4/repair/sources/Dot.xdl) 的扩展位。第 5 个帧读取样本在沿前的 done 上暴露 [Readout](../experiments/round4/repair/sources/Readout.xdl) 未检查 ready。只修 Cursor 消除了原先所有差异，仍有 14 个新的 done 差异。
+先前遗漏的三项各有不同的检查依据。第 28 个写掩码样本应为 12，实得 6，异或为 `0xa`。这次查到 [Mask](../experiments/round4/repair/sources/Mask.xum) 第 6 至 7 行的整个选择式。第 6 个阵列样本在 row0 的第 16 位有差异，可以检查 [Dot](../experiments/round4/repair/sources/Dot.xum) 的扩展位。第 5 个帧读取样本在沿前的 done 上暴露 [Readout](../experiments/round4/repair/sources/Readout.xum) 未检查 ready。只修 Cursor 消除了原先所有差异，仍有 14 个新的 done 差异。
 
 静态候选集合仍然很大。写掩码、双通道、阵列与帧读取各有 10、39、104、21 个候选信号。默认预算下双通道和阵列另有 16、3 组没有展开。单次替换能改变观测，也不能排除掩盖另一处错误或改变下游时序的可能。这里未用隐藏输入筛选候选，未复测 RTL、硬件时序、显式事件和未知值。整段重放最多接受 100,000 个样本，当前会话回包留在内存中。
 
 ## 逻辑库与反例重放
 
-在临时副本把 [AudioMeter](../examples/imports/AudioMeter.xdl) 改成 `import audio.dsp as Sd`、`import events.notices as Alarm`。两个 Channel 和私有 Clip 分别用 `import common.prims as Trial`。用三项 `--library` 选择本地声明，并交叉核对 `--emit sources` 和 V1 的五条绑定、实际库名、源码行列。10 个样本共 95 次观测相符。
+在临时副本把 [AudioMeter](../examples/imports/AudioMeter.xum) 改成 `import audio.dsp as Sd`、`import events.notices as Alarm`。两个 Channel 和私有 Clip 分别用 `import common.prims as Trial`。用三项 `--library` 选择本地声明，并交叉核对 `--emit sources` 和 V1 的五条绑定、实际库名、源码行列。10 个样本共 95 次观测相符。
 
 `AudioMeter.audio.clip.limit.saturated` 经 Samples 的 Channel 和 Clip 到达 Trial.XNarrow，参数 W=10、N=8。`AudioMeter.meter.flags.held` 经 Alerts 的 Channel 到达私有 Flags，查第 0 位只得到 pending 第 0 位。删去传递绑定得到 `E_IMPORT`。将 Flags 的更新改为恒零后，第 4 拍沿后 pending 从期望 1 变成 0。内存替换消除 6 处差异。恢复磁盘后旧包检查报 `E_STALE`，删除临时工程后仅用嵌入的文件仍可重现相同诊断。
 
@@ -61,7 +61,7 @@ python3 -m xdl_tools.assist "$p/sources/Readout.xdl" --lib "$p/sources/Cursor.xd
 
 ```sh
 python3 -m unittest discover -s experiments/stage12b -t .
-python3 -m experiments.stage12b --compiler target/release/xdl --verify
+python3 -m experiments.stage12b --compiler target/release/xumi --verify
 python3 -m unittest discover -s experiments/stage27 -t .
-python3 -m experiments.stage27 --compiler target/release/xdl --verify
+python3 -m experiments.stage27 --compiler target/release/xumi --verify
 ```

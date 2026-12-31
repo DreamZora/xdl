@@ -5,7 +5,7 @@
 ```sh
 cargo build --release --locked
 python3 -m unittest experiments.orc.test_orc
-python3 -m experiments.orc --compiler target/release/xdl
+python3 -m experiments.orc --compiler target/release/xumi
 ```
 
 [校验程序](__main__.py)在独立目录中调用待测二进制的 `--emit ir`。每次只给模型输入，按 [6a 独立向量](../stage6a/oracle.py)比较所有沿前、沿后输出。首拍沿前及纯组合的沿前观测为空。首拍必须复位有状态设计。程序在编译前后校验二进制摘要。清单与预期如下。
@@ -20,7 +20,7 @@ python3 -m experiments.orc --compiler target/release/xdl
 
 ## 原理与边界
 
-- [图转换](lower.py)只读 Rust 已检查的单模块 `xdl-ir-v1`。每个特化生成一个 LLVM 函数。只按图中操作生成代码，不按模块名匹配。使用 1～128 位无符号整数，扩位加先零扩展，回绕加不加溢出假设。支持常量、引用、按位与或非、选择、两种加法、切片与取位。
+- [图转换](lower.py)只读 Rust 已检查的单模块 `xumi-ir-v1`。每个特化生成一个 LLVM 函数。只按图中操作生成代码，不按模块名匹配。使用 1～128 位无符号整数，扩位加先零扩展，回绕加不加溢出假设。支持常量、引用、按位与或非、选择、两种加法、切片与取位。
 - 组合电路计算一次。寄存器仅支持单域上升沿、高有效同步复位和常量初值。每次 `step` 隐含一个有效沿。先用当前输入和旧寄存器计算全部沿前输出与下一状态，再用新状态重算输出。拒绝多域、锁存、跨域同步器及其他复位方式。6b 的多钟事件仍由 Rust 解释器和双格式 RTL 验证。
 - [LLVM-C 接口](lljit.py)从 `llvm-config --link-shared --libfiles` 加载共享库，解析并验证 LLVM IR，用 ORC LLJIT 查找机器码入口。每个信号占两个小端 64 位字，函数只接收一个缓冲区指针。模型独占状态和 JIT，用 `with compile_ir(graph) as model` 管理生命周期。`model.restart()` 要求下一拍重新复位。
 - 实验只接受可信编译器的产物。逐拍 Python 调用、字典转换、进程与文本传输都会产生开销。计时只能说明当前实验路径的成本，不能据此决定 Rust 内嵌 ORC 的切换点。

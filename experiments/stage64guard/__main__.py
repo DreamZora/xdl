@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import decode
+from xumi_tools.coverage import decode
 from . import Violation, bind, inspect
 
 

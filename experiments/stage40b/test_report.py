@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 from pathlib import Path
 import unittest
 
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from ..stage30c.measure import load
 from . import HERE, OUTPUTS, reference, schedule
 from .proof import FAULT, script

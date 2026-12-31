@@ -17,7 +17,7 @@ from .oracle import project
 
 HERE = Path(__file__).resolve().parent
 EXPERIMENTS = HERE.parents[1]
-TOP = "code_frames.xdl"
+TOP = "code_frames.xum"
 LEGACY = EXPERIMENTS / "stage97/components/lib"
 GEAR = EXPERIMENTS / "stage97/additions/gear/lib"
 PIPE = EXPERIMENTS / "stage96"
@@ -41,14 +41,14 @@ def adapt(text, root):
                          ("arb.data_out", "arb.payload"), ("arb.ready_a", "arb.take_a"),
                          ("arb.ready_b", "arb.take_b")):
             text = edit(text, old, new)
-    elif (root / "std/flow.xdl").exists():
+    elif (root / "std/flow.xum").exists():
         text = edit(text, "import trial.flow", "import std.flow")
     return text
 
 
 def command(exe, root, case):
     cmd = [exe, TOP, "--library-root", root, "--library-root", GEAR,
-           "--lib", PIPE / "pipeline.xdl", "--lib", PIPE / "slot.xdl"]
+           "--lib", PIPE / "pipeline.xum", "--lib", PIPE / "slot.xum"]
     for key, value in case.params.items():
         cmd += ["-P", f"{key}={value}"]
     return cmd
@@ -65,7 +65,7 @@ def check(work, exe, case, root, change=None, *, links=False):
     (work / TOP).write_text(adapt(top, root))
     cmd = command(exe, root, case)
     if links:
-        cmd.extend(("--lib", folder / "filter.xdl", "--lib", folder / "repack.xdl"))
+        cmd.extend(("--lib", folder / "filter.xum", "--lib", folder / "repack.xum"))
     expected = 0 if root == LEGACY else {3: 0, 1: 1, 6: 2}[case.params["W"]]
 
     def run(*args):
@@ -92,10 +92,10 @@ def check(work, exe, case, root, change=None, *, links=False):
 
 def price_idle(work, exe, case, root):
     # Private probes: change just one idle-output contract at a time.
-    family = "std" if (root / "std/flow.xdl").exists() else "trial"
+    family = "std" if (root / "std/flow.xum").exists() else "trial"
     lib = work / "probe"
     copytree(root, lib)
-    leaf = lib / family / "merge.xdl"
+    leaf = lib / family / "merge.xum"
     original = leaf.read_text()
     versions = {
         "unmasked_data": ("valid ? (choose_b ? data_b : data_a) : 0", "choose_b ? data_b : data_a"),
@@ -131,7 +131,7 @@ def replay(exe, root):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--library-root", type=Path, default=HERE.parent / "lib")
     args = parser.parse_args()
     print(json.dumps(replay(args.compiler.resolve(strict=True),

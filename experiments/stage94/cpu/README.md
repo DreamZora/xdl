@@ -1,6 +1,6 @@
 # 同核、同固件运行两档地址窗
 
-各语言共用 [Core32](../../../examples/rv32/Core32.xdl) 与每档一份 [RV32I 固件](window.S)。[预期](expected.py)按人工核对的指令序列和寄存器、访存结果展开，复用 [R2](../../rv32/core/README.md) 的单笔请求、响应和提交时序。只用输入和预期状态推演，不读取参赛设计。仅总线和外设属于参赛实现，CPU、指令 ROM、结果 RAM 和接线测试台另计。
+各语言共用 [Core32](../../../examples/rv32/Core32.xum) 与每档一份 [RV32I 固件](window.S)。[预期](expected.py)按人工核对的指令序列和寄存器、访存结果展开，复用 [R2](../../rv32/core/README.md) 的单笔请求、响应和提交时序。只用输入和预期状态推演，不读取参赛设计。仅总线和外设属于参赛实现，CPU、指令 ROM、结果 RAM 和接线测试台另计。
 
 第 0 拍同步高复位，此后从 `0x80000000` 取指。指令和独立的 32 位结果 RAM（地址 `0x100`，初值 `0xdeadbeef`）立即接受请求。其余数据请求接到 `Trial` 的低地址和低字节，拍号模 5 为 0、1、4 时才给 `allow`。在接受沿寄存读值和错误位，下一拍交给处理器。每个上升沿前后检查取指、请求（含等待）、应答、提交、寄存器写回、访存掩码和数据、RAM、故障及外设输出，只跳过首次复位前。中断查 `irq` 电平，Core32 不执行中断服务。
 
@@ -15,7 +15,7 @@
 
 ## 单独复测
 
-从仓库根运行，需 Python 3.10+、Icarus 12 及[公共合同](../README.md)指定的基线 XDL。以已生成两档设计的目录为参数。只编译一次公共核，每档的 `cpu.log` 按[测试台](bench.sv)的信号顺序记录拍号、沿前（0）或沿后（1）及引脚值。
+从仓库根运行，需 Python 3.10+、Icarus 12 及[公共合同](../README.md)指定的基线 Xumi。以已生成两档设计的目录为参数。只编译一次公共核，每档的 `cpu.log` 按[测试台](bench.sv)的信号顺序记录拍号、沿前（0）或沿后（1）及引脚值。
 
 ```sh
 python3 - target/stage94/chisel/sv <<'PY'
@@ -24,7 +24,7 @@ from pathlib import Path
 from experiments.stage94.cpu import build, run
 out = Path("target/stage94/cpu")
 out.mkdir(parents=True, exist_ok=True)
-core = build(Path("target/stage94/xdl/target/release/xdl"), out)
+core = build(Path("target/stage94/xumi/target/release/xdl"), out)
 for key in ("bus0", "bus1"):
     work = out / key
     work.mkdir(exist_ok=True)

@@ -52,7 +52,7 @@ def gate_banks(module):
     remaining = set(q)
     names = Counter()
     for name, wire in module["netnames"].items():
-        match = re.fullmatch(r"xdl\$(\w+)\$([01])", name)
+        match = re.fullmatch(r"xumi\$(\w+)\$([01])", name)
         if not match:
             continue
         names[match[1]] += 1
@@ -80,7 +80,7 @@ def slots(module, names, gates):
             if cell["type"] == "$_MUX_" and p["S"] == rd:
                 reads.add((p["A"][0], p["B"][0]))
         for name in names:
-            a, b = [module["netnames"][f"xdl${name}${i}"]["bits"] for i in range(2)]
+            a, b = [module["netnames"][f"xumi${name}${i}"]["bits"] for i in range(2)]
             if not all(pair in reads for pair in zip(a, b)):
                 raise ValueError(f"TileQueue.{name}: gate read order differs from rd_slot")
         return

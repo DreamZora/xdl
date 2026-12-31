@@ -26,11 +26,11 @@ const CHILD: &str = "module delay[W:pos=4](in clk:clock,in rst:bit,in d:uint[W],
 struct Work(PathBuf);
 impl Work {
     fn new(case: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!("xdl export {} {case}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("xumi export {} {case}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         let w = Work(dir);
-        w.write("top.xdl", TOP);
-        w.write("delay.xdl", CHILD);
+        w.write("top.xum", TOP);
+        w.write("delay.xum", CHILD);
         w.write("fixture.v", "module tb; initial $finish; endmodule\n");
         w
     }
@@ -44,7 +44,7 @@ impl Work {
     }
 
     fn cli(&self, args: &str, error: Option<&str>) -> String {
-        let out = Command::new(env!("CARGO_BIN_EXE_xdl"))
+        let out = Command::new(env!("CARGO_BIN_EXE_xumi"))
             .current_dir(&self.0)
             .env_clear()
             .args(args.split_whitespace())
@@ -73,7 +73,7 @@ impl Drop for Work {
 #[test]
 fn fixed_export_binds_both_dialects_to_the_real_specialization() {
     let w = Work::new("dialects");
-    let args = "top.xdl --lib delay.xdl -P W=9";
+    let args = "top.xum --lib delay.xum -P W=9";
     for format in ["v", "sv"] {
         let cmd = format!(
             "export {args} --out {format} --format {format} --example fixture.v --require pipeline"
@@ -106,7 +106,7 @@ fn fixed_export_binds_both_dialects_to_the_real_specialization() {
         assert_eq!(rules.len(), 6);
         for rule in rules {
             if rule["name"] == "pipeline" {
-                assert_eq!(rule["module"], "XdlCheck_pipeline");
+                assert_eq!(rule["module"], "XumiCheck_pipeline");
             } else {
                 assert_eq!(rule["status"], "unsupported");
                 assert!(rule["reason"].is_string());
@@ -120,7 +120,7 @@ fn fixed_export_binds_both_dialects_to_the_real_specialization() {
 #[test]
 fn missing_required_checks_fail_before_publication() {
     let w = Work::new("rules");
-    let export = "export top.xdl --lib delay.xdl --format v --out kit";
+    let export = "export top.xum --lib delay.xum --format v --out kit";
     for name in [
         "child_check",
         "internal",
@@ -139,7 +139,7 @@ fn missing_required_checks_fail_before_publication() {
 #[test]
 fn stale_checks_are_read_only_and_never_trust_the_delivered_manifest() {
     let w = Work::new("stale");
-    let cmd = "export delay.xdl --out kit --format sv";
+    let cmd = "export delay.xum --out kit --format sv";
     w.cli(cmd, None);
     let check = format!("{cmd} --check");
     for file in [
@@ -167,10 +167,10 @@ fn stale_checks_are_read_only_and_never_trust_the_delivered_manifest() {
 fn symbolic_mode_cannot_mix_fixed_inputs_or_reuse_a_fixed_map() {
     let w = Work::new("symbolic");
     w.write(
-        "blink.xdl",
-        include_str!("../examples/blink/compare/Blink.xdl"),
+        "blink.xum",
+        include_str!("../examples/blink/compare/Blink.xum"),
     );
-    let base = "export blink.xdl --out ip --parametric --format";
+    let base = "export blink.xum --out ip --parametric --format";
     for flags in ["v", "sv -P CLK_HZ=12", "sv --require toggles"] {
         w.cli(&format!("{base} {flags}"), Some("E_PARAMETRIC"));
         assert!(!w.0.join("ip").exists());
@@ -182,13 +182,13 @@ fn symbolic_mode_cannot_mix_fixed_inputs_or_reuse_a_fixed_map() {
         assert_eq!(manifest["signature_scope"], "default");
         assert_eq!(manifest["parameters_file"], "params.json");
         let map: Value = serde_json::from_str(&w.read("ip/map.json")).unwrap();
-        assert_eq!(map["format"], "xdl-parametric-map-v1");
+        assert_eq!(map["format"], "xumi-parametric-map-v1");
         assert_eq!(
             map["lines"].as_array().unwrap().len(),
             w.read("ip/design.sv").lines().count()
         );
         w.cli(
-            "export blink.xdl --out ip --format sv --check",
+            "export blink.xum --out ip --format sv --check",
             Some("E_STALE"),
         );
         w.cli(&format!("{base} sv --check"), None);

@@ -28,7 +28,7 @@ MUTATIONS = [
 
 def source(top, key, variant="library"):
     directory = HERE if variant == "library" else HERE / variant
-    text = (directory / f"{top}.xdl").read_text()
+    text = (directory / f"{top}.xum").read_text()
     return text if key == "trial.arb" else text.replace("trial.arb", "std.stream as arb")
 
 
@@ -70,11 +70,11 @@ def faults(work, compiler, key, top, request, good, pins, simulation_only):
     source_dir = work / "lib" / ("std/stream" if key == "std.stream" else "trial")
     changes = {}
     for module, old, new, witnesses in MUTATIONS:
-        path = source_dir / (module + ".xdl")
+        path = source_dir / (module + ".xum")
         text = path.read_text()
         require(text.count(old) == 1, module)
         changes[module] = dict(overlays={str(path): text.replace(old, new)}), witnesses[TOPS.index(top)]
-    join = source_dir / "join_many.xdl"
+    join = source_dir / "join_many.xum"
     changes["wrong_type"] = dict(overlays={
         str(join): join.read_text().replace("Lanes", "Other")}), "E_TYPE"
     changes["zero_lanes"] = dict(params=dict(N=0)), "E_PARAM"
@@ -105,7 +105,7 @@ def faults(work, compiler, key, top, request, good, pins, simulation_only):
 
 
 def exercise(work, compiler, top, key, simulation_only):
-    name = f"{top}.xdl"
+    name = f"{top}.xum"
     requests = []
     for n, w in CASES:
         filename = f"in-{n}-{w}.jsonl"
@@ -143,7 +143,7 @@ def exercise(work, compiler, top, key, simulation_only):
 
 def isolated(work, compiler, key, top, static):
     run = isolated_run(work, compiler, runtime=() if static else RUNTIME)
-    name = f"{top}.xdl"
+    name = f"{top}.xum"
     (work / name).write_text(source(top, key))
     cmd = (name, "--library-root", "lib")
     run(name, "--emit", "sv", error="E_IMPORT")
@@ -175,7 +175,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     root = args.library_root.resolve(strict=True)
     exe = args.compiler.resolve(strict=True)
-    key = "std.stream" if (root / "std/stream.xdl").is_file() else "trial.arb"
+    key = "std.stream" if (root / "std/stream.xum").is_file() else "trial.arb"
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         copytree(root, work / "lib")

@@ -181,7 +181,7 @@ unsafe fn diagnostic(failed: c_int, msg: *mut c_char) -> Result<(), String> {
     }
 }
 
-const SYMBOL: &CStr = c"xdl_replay";
+const SYMBOL: &CStr = c"xumi_replay";
 
 unsafe fn verify_entry(ctx: Handle, module: Handle) -> Result<(), String> {
     // LLVM types are uniqued within a context. Check the C ABI, including
@@ -197,7 +197,7 @@ unsafe fn verify_entry(ctx: Handle, module: Handle) -> Result<(), String> {
             || LLVMGetFunctionCallConv(function) != 0
             || LLVMGlobalGetValueType(function) != signature
         {
-            return Err("missing or incompatible xdl_replay entry point".into());
+            return Err("missing or incompatible xumi_replay entry point".into());
         }
         Ok(())
     }
@@ -246,7 +246,7 @@ pub(super) fn compile(ir: &str) -> Result<Kernel, String> {
         let buf = LLVMCreateMemoryBufferWithMemoryRangeCopy(
             ir.as_ptr().cast(),
             ir.len(),
-            c"xdl".as_ptr(),
+            c"xumi".as_ptr(),
         );
         diagnostic(LLVMParseIRInContext(ctx, buf, &mut raw, &mut msg), msg)?;
         let module = Owned(raw, LLVMDisposeModule);
@@ -283,7 +283,7 @@ pub(super) fn compile(ir: &str) -> Result<Kernel, String> {
         let mut address = 0;
         status(LLVMOrcLLJITLookup(jit.raw, &mut address, SYMBOL.as_ptr()))?;
         if address == 0 {
-            return Err("null xdl_replay address".into());
+            return Err("null xumi_replay address".into());
         }
         // 64-bit in-process executor. Kernel keeps the executable code alive.
         Ok(Kernel {
@@ -301,7 +301,7 @@ pub(super) fn compile(ir: &str) -> Result<Kernel, String> {
 mod tests {
     use super::*;
 
-    const COPY: &str = "define void @xdl_replay(ptr %i, ptr %o, ptr %s, i64 %n, i64 %init) {
+    const COPY: &str = "define void @xumi_replay(ptr %i, ptr %o, ptr %s, i64 %n, i64 %init) {
         %input = load i128, ptr %i
         store i128 %input, ptr %o
         store i64 %init, ptr %s
@@ -334,8 +334,8 @@ mod tests {
             "br label %exit\nexit: %bad = phi i64 [0, %exit]\nret void",
         );
         assert!(compile(&bad).unwrap_err().contains("PHI"));
-        assert!(compile("define void @xdl_replay() {ret void}").is_err());
-        assert!(compile(&COPY.replace("xdl_replay", "other")).is_err());
+        assert!(compile("define void @xumi_replay() {ret void}").is_err());
+        assert!(compile(&COPY.replace("xumi_replay", "other")).is_err());
         assert!(compile(&COPY.replace("define void", "define fastcc void")).is_err());
         assert!(compile(COPY).is_ok());
     }

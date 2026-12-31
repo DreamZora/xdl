@@ -65,7 +65,7 @@ pub(in crate::sim::orc) fn lower(c: &Circuit<'_>) -> String {
     let p = &c.program;
     let mut b = Builder::default();
     b.ir.push_str(
-        "define void @xdl_replay(ptr noalias readonly %ports, ptr noalias %values, \
+        "define void @xumi_replay(ptr noalias readonly %ports, ptr noalias %values, \
          ptr noalias %unknown, i64 %count, i64 %initialized) {\nentry:\n",
     );
     let mut values = vec![Value::default(); p.slots];

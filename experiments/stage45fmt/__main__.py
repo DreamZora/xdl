@@ -8,18 +8,18 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from xdl_tools.editor.syntax import TOKEN, format_text
-from xdl_tools.project import build, digest, encoded, ProjectError, resolve
+from xumi_tools.editor.syntax import TOKEN, format_text
+from xumi_tools.project import build, digest, encoded, ProjectError, resolve
 from ..logical_project.__main__ import VECTORS
 from ..stage39hold import oracle
 
 
 HERE = Path(__file__).resolve().parent
 CASES = {
-    "logical_project/workspace": ("PipeAdd.xdl", "low/Lower.xdl", "lib/math.xdl",
-                                  "lib/Leaf.xdl", "normal/Add.xdl", "io.xdlt"),
-    "stage15": ("Ram.xdl", "ram.xdlt"),
-    "stage39hold/project": ("Join.xdl", "Crc8Byte.xdl"),
+    "logical_project/workspace": ("PipeAdd.xum", "low/Lower.xum", "lib/math.xum",
+                                  "lib/Leaf.xum", "normal/Add.xum", "io.xumt"),
+    "stage15": ("Ram.xum", "ram.xumt"),
+    "stage39hold/project": ("Join.xum", "Crc8Byte.xum"),
 }
 TARGETS = ["ir", "timing", "sv", "v", "rtlil", "gates"]
 
@@ -41,7 +41,7 @@ def normalize(obj):
 
 
 def snapshot(compiler, work, events):
-    project = resolve(work/"xdl.toml")
+    project = resolve(work/"xumi.toml")
     mode = "events" if events else "sim"
     req = dict(version=1, top=project.relative(project.source), params=project.params, emit=TARGETS,
                libs=[project.relative(p) for p in project.libs], timing=[project.relative(p) for p in project.timing],
@@ -85,7 +85,7 @@ def prepare(work, fixture, names):
 
 def compare(compiler, work, fixture, names):
     prepare(work, fixture, names)
-    manifest = work/"xdl.toml"
+    manifest = work/"xumi.toml"
     logical, events = fixture.startswith("logical_project"), fixture != "stage39hold/project"
     if logical:
         build(manifest, compiler, write_lock=True)
@@ -95,7 +95,7 @@ def compare(compiler, work, fixture, names):
     for name in names:
         path = work/name
         raw = path.read_bytes()
-        cmd = [sys.executable, "-m", "xdl_tools", "editor", "fmt", "--compiler", compiler,
+        cmd = [sys.executable, "-m", "xumi_tools", "editor", "fmt", "--compiler", compiler,
                "--project", manifest, "--write", path]
         subprocess.run(cmd, check=True, timeout=30)
         final = path.read_bytes()
@@ -117,13 +117,13 @@ def compare(compiler, work, fixture, names):
             original["stale"] = exc.code
         else:
             raise ValueError("accepted stale dependency lock")
-        require(untouched[work/"xdl.lock"] == digest(work/"xdl.lock"), "lock was overwritten")
+        require(untouched[work/"xumi.lock"] == digest(work/"xumi.lock"), "lock was overwritten")
     return dict(**original, edits=edits)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--compare", action="store_true")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()

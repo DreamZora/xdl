@@ -19,7 +19,7 @@ from .runner import HERE, LIB
 
 def probe(work, compiler, library, timeout):
     case = meter(65, 9)
-    cmd = [compiler, HERE/"CircularMeter.xdl", "--library", f"std.words={library}"]
+    cmd = [compiler, HERE/"CircularMeter.xum", "--library", f"std.words={library}"]
     write_dut(work, success(invoke(work, cmd, "--emit", "sv")), "sv")
     run(work, "yosys", "-q", "-p",
         "read_verilog -sv dut.sv; proc; hierarchy -check -top CircularMeter; check -assert; "
@@ -50,11 +50,11 @@ def probe(work, compiler, library, timeout):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xumi")
     parser.add_argument("--library", type=Path, default=LIB)
     parser.add_argument("--timeout", type=int, default=15)
     args = parser.parse_args()
-    with TemporaryDirectory(prefix="xdl-alias-") as temp:
+    with TemporaryDirectory(prefix="xumi-alias-") as temp:
         result = probe(Path(temp), args.compiler.resolve(), args.library.resolve(), args.timeout)
         print(json.dumps(result, indent=2))
 

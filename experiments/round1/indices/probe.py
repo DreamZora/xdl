@@ -52,6 +52,6 @@ def vectors(mode):
 def faults():
     expr = column("dynamic")
     return {
-        "reversed": ("Column.xdl", expr, column("dynamic", "msb"), (2, "after", "q", 1, 0)),
-        "alias": ("Column.xdl", expr, expr[:-1] + column("static"), (5, "after", "q", 0, 1)),
+        "reversed": ("Column.xum", expr, column("dynamic", "msb"), (2, "after", "q", 1, 0)),
+        "alias": ("Column.xum", expr, expr[:-1] + column("static"), (5, "after", "q", 0, 1)),
     }

@@ -2,8 +2,8 @@
 
 两个组件都用同步高复位、上升沿，按非复位沿前的 `valid & ready` 交付。复位沿取消在途项，沿前引脚不额外屏蔽。生产者不能等到 ready 再置 valid；阻塞时保持 valid 和数据，直到握手或复位。使用 `import trial.flow`，编译时加 `--library-root experiments/stage117/lib`。
 
-- [`flow.join[A = 8, B = 8]`](lib/trial/join.xdl) 两路各一个槽，第 n 个 A 和第 n 个 B 配成一项。A 在高 A 位，B 在低 B 位，A 和 B 都是正整数。没有直通，最早在较晚的输入被接受的下一沿交付。弹出一对的同沿可独立换入任一端或两端。空槽可接收数据，满槽仅在本对交付时就绪。复位取消已接收的半对或整对。共 A+B+2 位状态。
-- [`flow.merge[W = 8]`](lib/trial/merge.xdl) 两路正整数宽度 W 相同的输入，零附加周期；`source_b` 为 1 表示选中 B。复位后同时请求时 A 优先；每次实际交付后另一路优先。阻塞期间锁定已选来源，后来者不得抢占。无输入有效时两路就绪都跟随 `ready_out`，`source_b=0`；至少一路有效时仅选中端的 ready 跟随下游。长期竞争且下游能前进时，每路最多等对手先交付一次。只有 1 位仲裁状态，不保存数据。
+- [`flow.join[A = 8, B = 8]`](lib/trial/join.xum) 两路各一个槽，第 n 个 A 和第 n 个 B 配成一项。A 在高 A 位，B 在低 B 位，A 和 B 都是正整数。没有直通，最早在较晚的输入被接受的下一沿交付。弹出一对的同沿可独立换入任一端或两端。空槽可接收数据，满槽仅在本对交付时就绪。复位取消已接收的半对或整对。共 A+B+2 位状态。
+- [`flow.merge[W = 8]`](lib/trial/merge.xum) 两路正整数宽度 W 相同的输入，零附加周期；`source_b` 为 1 表示选中 B。复位后同时请求时 A 优先；每次实际交付后另一路优先。阻塞期间锁定已选来源，后来者不得抢占。无输入有效时两路就绪都跟随 `ready_out`，`source_b=0`；至少一路有效时仅选中端的 ready 跟随下游。长期竞争且下游能前进时，每路最多等对手先交付一次。只有 1 位仲裁状态，不保存数据。
 - 两者的无效 `data_out` 为零。均有从下游 ready 到输入 ready 的组合路径，禁止接成组合环。使用 `std.flow.cut_ready` 可切断反压，需另计两槽空间和满槽交付时的换入限制。两个组件都不能单独跨时钟域。
 
 ## 用同一批握手试跑
@@ -13,24 +13,24 @@
 ```sh
 d=experiments/stage117
 for name in pair_words alternate; do
-  target/release/xdl "$d/$name.xdl" --library-root "$d/lib" --sim "$d/$name.jsonl"
+  target/release/xumi "$d/$name.xum" --library-root "$d/lib" --sim "$d/$name.jsonl"
 done
-target/release/xdl "$d/dispatch.xdl" --library-root "$d/lib" --library-root stdlib --emit sv
+target/release/xumi "$d/dispatch.xum" --library-root "$d/lib" --library-root stdlib --emit sv
 ```
 
-[派发示例](dispatch.xdl)把两个命令源合并，与下一份参数配对，再用 `std.flow.broadcast` 逐路送到处理单元和日志端。空闲时按既有命令接口只使 A 端就绪，因此 B 端的就绪与有效相与。这个额外兼容动作不属于合并器内部。
+[派发示例](dispatch.xum)把两个命令源合并，与下一份参数配对，再用 `std.flow.broadcast` 逐路送到处理单元和日志端。空闲时按既有命令接口只使 A 端就绪，因此 B 端的就绪与有效相与。这个额外兼容动作不属于合并器内部。
 
 ## 验收与代价
 
 需要 Python 3.11+、默认 release 和启用 `llvm-orc` 的 release，以及 Yosys、Icarus、vvp。先按 [ORC 构建方法](../../docs/stage-7d3.md)准备 `jit`，按实际路径调整。Python 仅用于测试，不参与编译和解释。
 
 ```sh
-xdl=target/release/xdl
-jit=target/static-orc/x86_64-unknown-linux-gnu/release/xdl
+xumi=target/release/xumi
+jit=target/static-orc/x86_64-unknown-linux-gnu/release/xumi
 d=experiments/stage117
-python3 -m experiments.stage117 --compiler "$xdl" --orc "$jit" > target/flow-check.json
+python3 -m experiments.stage117 --compiler "$xumi" --orc "$jit" > target/flow-check.json
 cmp "$d/results.json" target/flow-check.json
-python3 -m experiments.stage117.cost "$xdl" "$jit" > target/flow-cost.json
+python3 -m experiments.stage117.cost "$xumi" "$jit" > target/flow-cost.json
 cmp "$d/cost.json" target/flow-cost.json
 ```
 
@@ -40,20 +40,20 @@ cmp "$d/cost.json" target/flow-cost.json
 
 ## 按接口成组接线和逐项编辑
 
-[带方向的派发工程](links/dispatch_links.xdl)使用第 116 阶段的 `connect`。顶层七个连接各包含正向数据、正向有效和反向就绪。以下接法明确指出相邻两个子实例的边界：
+[带方向的派发工程](links/dispatch_links.xum)使用第 116 阶段的 `connect`。顶层七个连接各包含正向数据、正向有效和反向就绪。以下接法明确指出相邻两个子实例的边界：
 
-```xdl
+```xumi
 connect select_cmd.dst -> add_arg.a
 connect add_arg.dst -> send_both.src
 ```
 
-[选择器](links/with_source.xdl)在数据上方增加一位来源，[配对器](links/combine.xdl)把参数拼在低位，[发布器](links/publish.xdl)输出两条相互独立确认的记录。三个完整适配模块都用普通 XDL 例化配套组件。平坦端口的组件本身不会自动获得方向接口。和[逐字段接线](links/manual/dispatch_links.xdl)相比，顶层要人工维护的跨接口绑定从 21 条变为 7 条；时钟复位和适配器内部的字段仍需显式连接。
+[选择器](links/with_source.xum)在数据上方增加一位来源，[配对器](links/combine.xum)把参数拼在低位，[发布器](links/publish.xum)输出两条相互独立确认的记录。三个完整适配模块都用普通 Xumi 例化配套组件。平坦端口的组件本身不会自动获得方向接口。和[逐字段接线](links/manual/dispatch_links.xum)相比，顶层要人工维护的跨接口绑定从 21 条变为 7 条；时钟复位和适配器内部的字段仍需显式连接。
 
 ```sh
 d=experiments/stage117
-python3 -m experiments.stage117.links "$xdl" >target/links.json
+python3 -m experiments.stage117.links "$xumi" >target/links.json
 cmp "$d/links/results.json" target/links.json
-python3 -m experiments.stage117.edits "$xdl" >target/flow-edits.json
+python3 -m experiments.stage117.edits "$xumi" >target/flow-edits.json
 cmp "$d/edits.json" target/flow-edits.json
 ```
 
@@ -66,7 +66,7 @@ cmp "$d/edits.json" target/flow-edits.json
 从仓库根运行第 113 阶段的命令，将库根按两侧分开传入。旧工程使用当时的三项试用组件，新工程按冻结输入使用本轮试用组件和标准广播。
 
 ```sh
-target/release/xdl diff experiments/stage108/dispatch.xdl experiments/stage117/dispatch.xdl \
+target/release/xumi diff experiments/stage108/dispatch.xum experiments/stage117/dispatch.xum \
   --json --old --library-root experiments/stage97/components/lib \
   --library-root experiments/stage108/lib --new --library-root experiments/stage117/lib \
   --library-root stdlib

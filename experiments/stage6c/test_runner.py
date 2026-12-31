@@ -15,7 +15,7 @@ class CheckTiming(unittest.TestCase):
         self.assertEqual(sum(bool(c.code) for c in CASES), 12)
         for c in CASES:
             for kind, name, line, col in c.sources:
-                text = c.source if name == "input.xdl" else BOARDS[name]
+                text = c.source if name == "input.xum" else BOARDS[name]
                 token = "@" if kind == "attribute" else "clock"
                 self.assertTrue(text.splitlines()[line-1][col-1:].startswith(token), c.name)
         for invalid in (CASES[:-1], CASES + CASES[:1]):
@@ -23,7 +23,7 @@ class CheckTiming(unittest.TestCase):
                 runner.inventory()
 
     def test_missing_binary_never_passes(self):
-        report = runner.accept(Path("/nonexistent/xdl"))
+        report = runner.accept(Path("/nonexistent/xumi"))
         self.assertEqual(report["status"], "tool_error")
         self.assertEqual({r["status"] for r in report["results"]}, {"not_run"})
 
@@ -32,7 +32,7 @@ class CheckTiming(unittest.TestCase):
         sources = [dict(kind=k, file=f, line=l, column=c) for k, f, l, c in case.sources]
         clock = dict(port="clk", sources=sources, period_ns="20", rise_ns="0", fall_ns="10",
                      frequency_hz="50000000")
-        result = dict(format="xdl-timing-v1", level="L0", module="Blink",
+        result = dict(format="xumi-timing-v1", level="L0", module="Blink",
                       parameters=dict(CLK_HZ=50000000, BLINK_HZ=1),
                       clocks=[clock], clock_relations="unverified", exceptions=[],
                       requirements=[dict(port="clk")], unconstrained_clocks=[], sta="not_run")
@@ -51,7 +51,7 @@ class CheckTiming(unittest.TestCase):
 
     def test_conflict_needs_both_origins_and_values(self):
         case = next(c for c in CASES if c.name == "attribute_conflict")
-        stderr = "input.xdl:2:19: E_TIMING_CONFLICT: Blink.clk 20ns vs 10ns at board100.xdlt:2:5"
+        stderr = "input.xum:2:19: E_TIMING_CONFLICT: Blink.clk 20ns vs 10ns at board100.xumt:2:5"
 
         def check(rc=1, out="", error=stderr):
             runner.verify_error(case, CompletedProcess([], rc, out, error))

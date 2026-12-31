@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from xdl_tools.replay.writes import compare_writes
+from xumi_tools.replay.writes import compare_writes
 
 
 class Writes(TestCase):

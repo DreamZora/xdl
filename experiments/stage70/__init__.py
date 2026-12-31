@@ -4,8 +4,8 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import decode, require
-from xdl_tools.replay.writes import compare_masked_writes
+from xumi_tools.coverage import decode, require
+from xumi_tools.replay.writes import compare_masked_writes
 from ..evidence import read_bytes
 from ..ram_evidence import approved_package
 from ..stage36a.oracle import FULL, image

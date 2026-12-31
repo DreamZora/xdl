@@ -11,7 +11,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
-from xdl_tools.ranges import check
+from xumi_tools.ranges import check
 from ..legacy_release import source as v1_source
 from ..round2.resources.report import TARGETS, digest
 from ..round3.scaling import ports
@@ -20,10 +20,10 @@ from ..round3.scaling.oracle import FAULTS, scale, strip
 from ..stage5.runner import edit
 from ..stage7a.runner import invoke, success
 
-STRIP = "experiments/round3/scaling/Strip.xdl"
-COUNTER = "examples/counter/next.xdl"
-FIXED = "examples/dsp/FixedPipe.xdl"
-QUANT = "examples/conv/Quant.xdl"
+STRIP = "experiments/round3/scaling/Strip.xum"
+COUNTER = "examples/counter/next.xum"
+FIXED = "examples/dsp/FixedPipe.xum"
+QUANT = "examples/conv/Quant.xum"
 COUNT_FAULT = ("clear ? 0 : (enable ? count +% 1 : count)",
                "enable ? count +% 1 : (clear ? 0 : count)", (170, "value", 0, 1))
 
@@ -199,7 +199,7 @@ def counters(compiler, results):
 
 
 def precision(compiler, results):
-    with design(compiler, results, "fixed", FIXED, lib="examples/mac/Mul8.xdl") as probe:
+    with design(compiler, results, "fixed", FIXED, lib="examples/mac/Mul8.xum") as probe:
         kw = dict(signed=True, round_even=("wide", 7))
         r = probe("nearest", "counterexample", (-512, 512), **kw)
         w = r["witness"]
@@ -226,7 +226,7 @@ def precision(compiler, results):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)

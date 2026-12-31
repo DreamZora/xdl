@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def check(exe, work):
-    for name in ('count.xdl', 'd.jsonl', 'identity.jsonl', 'input.jsonl', 'xdl.toml'):
+    for name in ('count.xum', 'd.jsonl', 'identity.jsonl', 'input.jsonl', 'xumi.toml'):
         copy(HERE / name, work)
     cmd = sandbox(exe, work)
     kinds = dict(N='nat', INVERT='bool')
@@ -23,12 +23,12 @@ def check(exe, work):
         params = dict(N=count, INVERT=invert)
         rows = [dict(inputs=dict(d=d), expect=dict(q=((d+count) % 256) ^ (255 if invert else 0)))
                 for d in range(256)]
-        output = run(work, [*cmd, 'count.xdl', '-P', f'N={count}', '-P',
+        output = run(work, [*cmd, 'count.xum', '-P', f'N={count}', '-P',
                             f'INVERT={str(invert).lower()}', '--sim', '-'], encode(rows))
         require(output[-1]['checked'] == 256, output[-1])
         requests.append(dict(params=params, emit='signature'))
     bad = dict(params=dict(INVERT=1))
-    answers = run(work, [*cmd, 'count.xdl', '--session'],
+    answers = run(work, [*cmd, 'count.xum', '--session'],
                   encode([*requests, bad, requests[0]]), 1)
     require('E_PARAM' in answers[-2]['error'], answers[-2])
     for request, response in zip(requests + requests[:1], answers[:-2] + answers[-1:], strict=True):
@@ -38,7 +38,7 @@ def check(exe, work):
                 json.dumps(request['params'], sort_keys=True), signature)
 
     def edit(enabled):
-        return dict(version=1, top='count.xdl', params=dict(N=0, INVERT=enabled),
+        return dict(version=1, top='count.xum', params=dict(N=0, INVERT=enabled),
                     sim='d.jsonl', edit_history=True, emit=['map', 'netmap', 'v', 'sv', 'rtlil', 'gates'])
 
     a, b, failure, restored = run(work, [*cmd, '--session-v1'],
@@ -47,9 +47,9 @@ def check(exe, work):
     require(failure['diagnostic']['code'] == 'E_PARAM', failure)
     require(restored['edit']['plan'] == 'undo' and a['artifacts'] == restored['artifacts'], restored)
 
-    manifest = work / 'xdl.toml'
+    manifest = work / 'xumi.toml'
     text = manifest.read_text()
-    matrix = [*cmd, 'project', 'xdl.toml', '--matrix']
+    matrix = [*cmd, 'project', 'xumi.toml', '--matrix']
     initial = json.loads(subprocess.check_output(matrix, timeout=60))
     for name, samples, ops in [('identity', 3, 0), ('inverted', 4, 4), ('restored', 3, 0)]:
         cfg = initial['configs'][name]

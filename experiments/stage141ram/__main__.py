@@ -25,7 +25,7 @@ def check(run, root, project, case, engine):
     # Compare both CLI and V1 with the external model, not against one another.
     records = rows(case, 2053)
     (root / "long").write_bytes(lines(records))
-    args = [case + ".xdl", "--engine", engine]
+    args = [case + ".xum", "--engine", engine]
     if case == "palette":
         for key, path in IMAGES.items():
             args += ["--image", f"{key}={path}"]
@@ -54,8 +54,8 @@ def check(run, root, project, case, engine):
                     request(case, engine, "earlier"), demo_request]
     else:
         # A stale JIT plan would continue producing the correct new shade.
-        mutant = (root / "palette.xdl").read_text().replace("read_new", "read_old")
-        overlay = {str(project / "palette.xdl"): mutant}
+        mutant = (root / "palette.xum").read_text().replace("read_new", "read_old")
+        overlay = {str(project / "palette.xum"): mutant}
         queries += [demo_request | dict(overlays=overlay), demo_request]
     replies = list(map(json.loads, run("--session-v1", data=lines(queries), status=1).splitlines()))
     require(len(replies) == len(queries), (case, engine, "reply count"))
@@ -64,14 +64,14 @@ def check(run, root, project, case, engine):
     want = dict(kind="sample", index=1026, phase="before", signal=signal, inputs=edge["inputs"],
                 actual=value, expected=value ^ 1)
     require(replies[1]["ok"] is False and d["code"] == "E_MISMATCH" and d["event"] == want
-            and d["primary"]["file"] == case + ".xdl" and d["secondary"]["line"] == 1026
+            and d["primary"]["file"] == case + ".xum" and d["secondary"]["line"] == 1026
             and replies[1]["trace"] == observations(records[:1025]), (case, engine, d))
     require(replies[2] == success(case, engine, demo, True), (case, engine, "recovery"))
     d = replies[3]["diagnostic"]
     if case == "capture":
         require(replies[3]["ok"] is False and d["code"] == "E_UNINITIALIZED"
                 and d["event"] == dict(kind="sample", index=3)
-                and "reading" in d["message"] and d["primary"]["file"] == "capture.xdl"
+                and "reading" in d["message"] and d["primary"]["file"] == "capture.xum"
                 and d["secondary"]["line"] == 3 and replies[3]["trace"] == observations(demo[:2]),
                 (case, engine, d))
         require(replies[4] == success(case, engine, demo, True), (case, engine, "unknown recovery"))

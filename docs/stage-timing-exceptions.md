@@ -2,7 +2,7 @@
 
 ## 预登记
 
-沿用[第 10 阶段](stage-10.md)的 [PipeAdd](../examples/stage10/PipeAdd.xdl) 和工程层适配器。基线修订 `4ed179e`。按[时序意图](timing.md#让例外只作用于正确的实例)与[架构优先级](architecture.md#时序与器件扩展路线)验证时钟不确定度、最大和最小延迟、假路径和多周期。本轮不增加语言语法、修改 Timing IR 或向普通工程自动发放豁免。
+沿用[第 10 阶段](stage-10.md)的 [PipeAdd](../examples/stage10/PipeAdd.xum) 和工程层适配器。基线修订 `4ed179e`。按[时序意图](timing.md#让例外只作用于正确的实例)与[架构优先级](architecture.md#时序与器件扩展路线)验证时钟不确定度、最大和最小延迟、假路径和多周期。本轮不增加语言语法、修改 Timing IR 或向普通工程自动发放豁免。
 
 重建 Rust 的 Verilog 与直接字级 RTLIL。经 Yosys 和 ABC 在 SG13G2 典型角分别映射，检查源位与真实引脚关系。OpenSTA 2.0.17 在快、典型、慢角分别分析，沿用 10 ns 主钟、上升沿、输入转换时间、输出负载和 I/O 预算。每项都从独立的 41 个算术关联起止对出发，每对查 min 与 max，各得一条最差路径，共 82 项。仅查这组方向、边沿和检查类型，不能推断所有组合分支已穷举。
 
@@ -19,10 +19,10 @@
 
 ## 结果与判定
 
-**适配器能核实这四类约束在本工程的效果。0.55 ns 的最大延迟预算在三个角均违例。** 允许加入工程层逐对审计，不扩大 Rust 与 XDL 语言承诺。第 10 阶段 10 ns 基线的全部已归档裕量均逐项复现。承接 P0 对时钟关系的限制，只有已绑定同一明确主钟和上升沿的设计进入本试验。未知、异步、派生或下降沿关系在本入口明确拒绝，不能由本试验推断这些关系可以放宽。
+**适配器能核实这四类约束在本工程的效果。0.55 ns 的最大延迟预算在三个角均违例。** 允许加入工程层逐对审计，不扩大 Rust 与 Xumi 语言承诺。第 10 阶段 10 ns 基线的全部已归档裕量均逐项复现。承接 P0 对时钟关系的限制，只有已绑定同一明确主钟和上升沿的设计进入本试验。未知、异步、派生或下降沿关系在本入口明确拒绝，不能由本试验推断这些关系可以放宽。
 
 - `c9ab601` 固定判据，`56d6510` 增加[场景审查表](../experiments/constraints/exceptions/review.toml)和[模式测试台](../experiments/constraints/exceptions/modes.sv)。[适配器](../experiments/constraints/exceptions/__init__.py)按本工程预审范围检查角色、方向、预算、参考端、条件和理由。表中值为整数 ps，只对本项目四个受限场景有效。缺项、扩权、空理由、歧义、无路径或不支持的请求拒绝导出。
-- `232da67` 逐对比较实际生效范围和裕量。`ae796f2` 归档[汇总与例外回读](../experiments/constraints/exceptions/results.json)、[逐场景目标路径](../experiments/constraints/exceptions/paths.tsv)与[典型角报告节选](../experiments/constraints/exceptions/examples.txt)。两条源输出分别映射，按逻辑位重绑起止。Verilog 的 `left[0]` 至 `total[4]` 对应 `g33/Q → g32/D`，字级 RTLIL 对应 `g32/Q → g44/D`。源寄存器在 [第 8 行与第 10 行](../examples/stage10/PipeAdd.xdl#L8)声明。跨输出直接复用单元编号会认错方向或对象。
+- `232da67` 逐对比较实际生效范围和裕量。`ae796f2` 归档[汇总与例外回读](../experiments/constraints/exceptions/results.json)、[逐场景目标路径](../experiments/constraints/exceptions/paths.tsv)与[典型角报告节选](../experiments/constraints/exceptions/examples.txt)。两条源输出分别映射，按逻辑位重绑起止。Verilog 的 `left[0]` 至 `total[4]` 对应 `g33/Q → g32/D`，字级 RTLIL 对应 `g32/Q → g44/D`。源寄存器在 [第 8 行与第 10 行](../examples/stage10/PipeAdd.xum#L8)声明。跨输出直接复用单元编号会认错方向或对象。
 - 每种输出、每个角独立运行基线、4 个受审场景与 12 个故障。共 102 个 OpenSTA 进程，8,364 次查询、8,280 次返回路径。未返回的 84 项包含正确豁免和故障注入，不一律视作允许缺失。分别查实际时钟、全部对象、起止配对、例外回写、裕量与违例。每个组都识别了 12 个故障。次数不代表独立设计数。
 
 ### 同一对寄存器上的实测

@@ -3,7 +3,7 @@
 
 def mutations(case, variant):
     native = variant.startswith("native")
-    top = case.name+".xdl"
+    top = case.name+".xum"
     src = "src.valid" if native else "src_valid"
     saved = f"next status_q = (ready & {src})"
     updates = {"stall": (top, saved, f"next status_q = {src}", (3, "after", "dst_status", 2, 1))}

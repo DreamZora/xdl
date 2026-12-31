@@ -125,15 +125,15 @@ def first_difference(diag, want):
 def edits(work, exe, req, top):
     if top == "bank":
         cases = [
-            ("patch.xdl", "ai, a), bi, b", "bi, b), ai, a", "E_MISMATCH"),
-            ("patch.xdl", "bi, b)", "3, b)", "E_RANGE"),
-            ("bank.xdl", "a = a,", "a = pack(a),", "E_TYPE"),
+            ("patch.xum", "ai, a), bi, b", "bi, b), ai, a", "E_MISMATCH"),
+            ("patch.xum", "bi, b)", "3, b)", "E_RANGE"),
+            ("bank.xum", "a = a,", "a = pack(a),", "E_TYPE"),
         ]
     else:
         cases = [
-            ("window.xdl", "first[0], first[1]", "first[1], first[0]", "E_MISMATCH"),
-            ("window.xdl", "Crop[2,3]", "Crop[3,2]", "E_RANGE"),
-            ("window.xdl", "Columns[4,3]", "Columns[3,4]", "E_TYPE"),
+            ("window.xum", "first[0], first[1]", "first[1], first[0]", "E_MISMATCH"),
+            ("window.xum", "Crop[2,3]", "Crop[3,2]", "E_RANGE"),
+            ("window.xum", "Columns[4,3]", "Columns[3,4]", "E_TYPE"),
         ]
     result = []
     for filename, old, new, code in cases:
@@ -168,8 +168,8 @@ def ice40(work, top):
 
 def migration(work, exe, req, cmd, typed):
     # Add a low-bit parity flag to every stored word; locked and value keep their meanings.
-    bank_path = work / "bank.xdl"
-    patch_path = work / "patch.xdl"
+    bank_path = work / "bank.xum"
+    patch_path = work / "patch.xum"
     text = bank_path.read_text().replace("word: uint[W]", "word: uint[W], parity: bit")
     inputs, outputs, rows = bank(3, extra=1)
     write_rows(work, rows, "parity.jsonl")
@@ -205,14 +205,14 @@ def migration(work, exe, req, cmd, typed):
 
 
 def project(work, exe, top, typed):
-    libs = ["patch.xdl"] if top == "bank" else []
-    for name in [top + ".xdl", *libs]:
+    libs = ["patch.xum"] if top == "bank" else []
+    for name in [top + ".xum", *libs]:
         (work / name).write_text((HERE / ("typed" if typed else "plain") / name).read_text())
     result = {}
     for w in (1, 3, 43 if top == "bank" else 10):
         inputs, outputs, rows = (bank if top == "bank" else window)(w)
         write_rows(work, rows, "rows.jsonl")
-        req = dict(version=1, top=top+".xdl", libs=libs, params=dict(W=w), emit=EMIT, sim="rows.jsonl")
+        req = dict(version=1, top=top+".xum", libs=libs, params=dict(W=w), emit=EMIT, sim="rows.jsonl")
         cold, warm = session(work, exe, [req, req])
         require(cold["ok"] and warm["ok"], cold.get("diagnostic"))
         require(warm["plan_reused"] and not warm["rebuilt"] and
@@ -254,8 +254,8 @@ def unknown(work, exe):
         lhs, rhs = masks(ai), masks(bi)
         events.append((dict(clk=0, rst=0, prior=prior, ai=lhs["value"], ax=3 ^ lhs["known"],
                             a=a, bi=rhs["value"], bx=3 ^ rhs["known"], b=b), None))
-    overlay = [HERE / "overlay.xdl", "--lib", HERE / "typed/patch.xdl"]
-    cmd = [exe, HERE / "probe.xdl", "--lib", *overlay]
+    overlay = [HERE / "overlay.xum", "--lib", HERE / "typed/patch.xum"]
+    cmd = [exe, HERE / "probe.xum", "--lib", *overlay]
     actual = interpreter(work, cmd, outputs, events)
     for v, want, got in zip(vectors, answers, actual, strict=True):
         require(got["planned"] == want, ("interpreter", v, want, got))
@@ -286,7 +286,7 @@ def main():
                 if "parity" in old:
                     require(old["parity"]["costs"] == new["parity"]["costs"], "parity cost")
         report["index_x"] = unknown(work, exe)
-        ram = HERE.parents[2] / "examples/storage/ram.xdl"
+        ram = HERE.parents[2] / "examples/storage/ram.xum"
         (work / "dut.sv").write_text(call(work, exe, ram, "-P", "D=256", "-P", "W=16", "--emit", "sv"))
         report["ram_256x16_ice40_sv"] = ice40(work, "Ram")
     print(json.dumps(report, indent=2))

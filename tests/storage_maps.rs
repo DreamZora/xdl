@@ -1,9 +1,9 @@
-//! Follow storage from local expression IDs to XDL names and output locations.
+//! Follow storage from local expression IDs to Xumi names and output locations.
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
-use xdl::project::{Build, Project};
+use xumi::project::{Build, Project};
 
-const RAM: &str = include_str!("../examples/storage/ram.xdl");
+const RAM: &str = include_str!("../examples/storage/ram.xum");
 
 fn unit(text: &str) -> Build {
     Project::default()
@@ -68,7 +68,7 @@ fn roots_are_local_in_ir_and_navigable_in_both_rtl_files() {
                     ("data_q", "wdata", 7),
                     ("mask_q", "mask", 7),
                 ] {
-                    let name = format!("xdl$cells$ram${reg}");
+                    let name = format!("xumi$cells$ram${reg}");
                     let node = &def["generated"][&name];
                     if cfg!(feature = "experimental-ram-forwarding") && mode == "read_new" {
                         assert_eq!(node["role"], reg);
@@ -102,7 +102,7 @@ fn roots_are_local_in_ir_and_navigable_in_both_rtl_files() {
 
 #[test]
 fn absent_ports_and_storage_free_modules_remain_distinct() {
-    let fifo = unit(include_str!("../examples/storage/fifo.xdl"));
+    let fifo = unit(include_str!("../examples/storage/fifo.xum"));
     let map = fifo.rtl_map(false, false).unwrap();
     let bank = &map["definitions"]["Fifo"]["memories"]["cells"];
     assert_eq!(bank["read"]["mode"], "read_now");
@@ -199,7 +199,7 @@ fn direct_outputs_locate_the_cell_and_each_physical_word() {
             let words = bank["gates"]["words"].as_array().unwrap();
             assert_eq!(words.len(), depth);
             for (i, word) in words.iter().enumerate() {
-                let name = format!("xdl$cells${i}");
+                let name = format!("xumi$cells${i}");
                 assert_eq!(word["name"], name);
                 assert!(line(&gates, word).trim().ends_with(&name));
             }
@@ -248,7 +248,7 @@ fn word_forwarding_has_named_state_only_for_new_reads() {
                     ("previous_q", "read_new", 8),
                     ("re_q", "read_new", 1),
                 ] {
-                    let name = format!("xdl$cells$ram${field}");
+                    let name = format!("xumi$cells$ram${field}");
                     let wire = &net["rtlil"]["wires"][&name];
                     if !(enabled && eligible) {
                         assert!(wire.is_null());
@@ -276,11 +276,11 @@ fn word_forwarding_has_named_state_only_for_new_reads() {
 // absorb the output FF, or whether the port forwards a simultaneous write.
 #[cfg(not(feature = "experimental-rtlil-forwarding"))]
 #[test]
-#[ignore = "set XDL_YOSYS to an explicit Yosys executable"]
+#[ignore = "set XUMI_YOSYS to an explicit Yosys executable"]
 fn whole_word_read_new_is_a_clocked_transparent_port_after_memory_dff() {
     use std::{env, fs, path::PathBuf, process::Command};
 
-    let yosys = PathBuf::from(env::var_os("XDL_YOSYS").unwrap())
+    let yosys = PathBuf::from(env::var_os("XUMI_YOSYS").unwrap())
         .canonicalize()
         .unwrap();
     for depth in [255, 256] {
@@ -295,7 +295,7 @@ fn whole_word_read_new_is_a_clocked_transparent_port_after_memory_dff() {
             ("sv", "read_verilog -sv"),
             ("rtlil", "read_rtlil"),
         ] {
-            let dir = env::temp_dir().join(format!("xdl-whole-word-{}", std::process::id()));
+            let dir = env::temp_dir().join(format!("xumi-whole-word-{}", std::process::id()));
             fs::create_dir(&dir).unwrap();
             fs::write(dir.join("ram"), build.rtl(target, true, false).unwrap()).unwrap();
             let script = format!("{reader} ram; proc; opt; memory_dff; opt_clean; memory_collect; check -assert; write_json");

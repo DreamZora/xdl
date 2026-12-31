@@ -8,9 +8,9 @@ use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
 use std::fs::File;
 use std::io::Write;
-use xdl::project::{Build, Project};
+use xumi::project::{Build, Project};
 
-const FORMAT: &str = "xdl-diff-bundle-v1";
+const FORMAT: &str = "xumi-diff-bundle-v1";
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 type Texts = BTreeMap<String, String>;
 

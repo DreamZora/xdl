@@ -12,7 +12,7 @@ from .syntax import PROTOTYPES, cost
 
 
 def compare(top, old, native=None, full=False):
-    with TemporaryDirectory(prefix="xdl-20-") as tmp:
+    with TemporaryDirectory(prefix="xumi-20-") as tmp:
         base = Path(tmp)
         entry, files, keys, case, vectors = fixture(base, top)
         metrics, reference = {}, None

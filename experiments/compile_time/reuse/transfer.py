@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from experiments.stage78lang.replay import require
 from experiments.stage92.sharing.__main__ import cold, hot
 from experiments.stage93.boundary.__main__ import edits
-from xdl_tools.project import build
+from xumi_tools.project import build
 from . import DECODER, TIMER, TOP, changes
 
 
@@ -17,12 +17,12 @@ def relocate(work, compiler, roots):
     with TemporaryDirectory() as tmp:
         dst = Path(tmp) / "moved project"
         dst.mkdir()
-        for path in (TOP, "xdl.toml", "xdl.lock", "stim.jsonl"):
+        for path in (TOP, "xumi.toml", "xumi.lock", "stim.jsonl"):
             copyfile(work / path, dst / path)
         for path in roots:
             copytree(work / path, dst / path)
-        original = build(work / "xdl.toml", compiler, locked=True)
-        moved = build(dst / "xdl.toml", compiler, locked=True)
+        original = build(work / "xumi.toml", compiler, locked=True)
+        moved = build(dst / "xumi.toml", compiler, locked=True)
         require(moved.artifacts == original.artifacts, "relocation changed project outputs")
         require(moved.report["units"]["@root"]["traces"] == original.report["units"]["@root"]["traces"],
                 "relocation changed the checked trace")
@@ -42,7 +42,7 @@ def isolated(work, compiler, roots, rows):
             if "common" in roots:
                 copytree(work / "common", dst / "common")
                 dependencies.append("common")
-                expected.update(("common/blocks/compare.xdl", "common/blocks/bound.xdl"))
+                expected.update(("common/blocks/compare.xum", "common/blocks/bound.xum"))
             samples = []
             for row in rows:
                 sample = dict(inputs={k: row["inputs"][k] for k in pins},

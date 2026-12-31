@@ -1,6 +1,6 @@
 //! Resource and source-position boundaries for shared hierarchy reads.
 use std::collections::BTreeMap;
-use xdl::{
+use xumi::{
     ir::{Op, Role},
     project::{Build, Project},
     sim::Values,
@@ -85,7 +85,7 @@ fn unknown_write_enable_points_to_the_write_operand_after_repeated_reads() {
     }",
     );
     let plan = b.simulation_plan().unwrap();
-    let check = |mut sim: xdl::sim::EventInterpreter<'_>| {
+    let check = |mut sim: xumi::sim::EventInterpreter<'_>| {
         assert_eq!(sim.event(&pins([("c", 0), ("r", 0)])).unwrap()["y"], None);
         for _ in 0..2 {
             let error = sim.event(&pins([("c", 1), ("r", 0)])).unwrap_err();
@@ -310,7 +310,7 @@ fn probes_sample_the_same_commit_and_leave_the_delivery_graph_alone() {
 
 #[test]
 fn event_phases_retain_partial_unknowns_across_the_reset_edge() {
-    let d = xdl::compile(
+    let d = xumi::compile(
         "main",
         "module Root(in c:clock,in r:bit,in d:bit,out y:uint[2]){
         sync rising(c) reset high(r){reg q:bit=1 next q=d drive y=cat(q,d)}
@@ -318,7 +318,7 @@ fn event_phases_retain_partial_unknowns_across_the_reset_edge() {
         &Values::new(),
     )
     .unwrap();
-    let mut sim = xdl::sim::EventInterpreter::new(&d).unwrap();
+    let mut sim = xumi::sim::EventInterpreter::new(&d).unwrap();
     sim.event(&pins([("c", 0), ("r", 1), ("d", 0)])).unwrap();
     let (before, after) = sim
         .event_bits_phases(&pins([("c", 1), ("r", 1), ("d", 1)]))

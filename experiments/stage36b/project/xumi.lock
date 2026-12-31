@@ -1,0 +1,26 @@
+{
+  "dependencies": [
+    "palette"
+  ],
+  "format": "xumi-lock-v1",
+  "packages": {
+    "palette": {
+      "dependencies": [],
+      "images": {
+        "PALETTE": {
+          "path": "table/colors.hex",
+          "sha256": "96e9c71c2c283885b37639e5b1c13fbc9a1a280e86d4dc13a496214f01dac88b"
+        }
+      },
+      "path": "table/xumi.toml",
+      "sha256": {
+        "table/Palette.xum": "8d496bbe867963132100978f19092ebe30b8a21d4775520598821324e1d7c398",
+        "table/colors.hex": "96e9c71c2c283885b37639e5b1c13fbc9a1a280e86d4dc13a496214f01dac88b",
+        "table/xumi.toml": "2044cdea5bb012f9d6ef91c5594cbcdb442847d33565e2f8ee56d754eed7760c"
+      },
+      "top": "Palette",
+      "version": "1.0.0"
+    }
+  },
+  "target": null
+}

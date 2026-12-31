@@ -40,7 +40,7 @@ def exercise(work, compiler, native):
     lock = work / "original.lock"
     lock.write_text(json.dumps(reference["lock"], sort_keys=True, indent=2) + "\n")
     model = local / "LabReg.v"
-    command = [compiler, work / "Top.xdl", "--extension", local, "--device", "lab"]
+    command = [compiler, work / "Top.xum", "--extension", local, "--device", "lab"]
     run(*command, "--extension-lock", lock, "--emit", "v", error="E_LOCK")
 
     rows = events()

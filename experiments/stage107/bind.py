@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import re
 
-from xdl_tools.editor.syntax import IDENT, TOKEN
+from xumi_tools.editor.syntax import IDENT, TOKEN
 
 HEADER = re.compile(r"module ([a-z][a-z_0-9]*)\[T: type\]\(")
 LAYOUT = re.compile(rf"\s*(struct|enum)\s+({IDENT})\s*\{{([^{{}}]+)\}}\s*")

@@ -35,7 +35,7 @@ def combinational(definitions, root):
             reject("multiple domains")
         if d["latch"] or d["sync_level"]:
             reject("level-sensitive")
-        if d["format"] != "xdl-ir-v1" or set(d) - BASE:
+        if d["format"] != "xumi-ir-v1" or set(d) - BASE:
             reject("unsupported structure")
         for site, child in d.get("instances", {}).items():
             walk(child["definition"], path+"."+site, stack | {key})
@@ -72,7 +72,7 @@ def check_graph(mode, result, paths):
     expected = {"Twin": "Twin"}
     aliases = []
     for lane, (name, alias) in zip(("Twin.a", "Twin.b"), LANES, strict=True):
-        source = name.lower()+"/"+name+".xdl"
+        source = name.lower()+"/"+name+".xum"
         expected[lane] = name
         history = lane+".hold"
         if user:
@@ -106,7 +106,7 @@ def check_graph(mode, result, paths):
             key = (ENCODE if user else GRAY)+str(width)
             clean[key] = combinational(defs, key)
     bad = rejection(defs, HOLD if user else DELAY, "non-combinational signal")
-    require(bad["source"] == "std/XDelay.xdl", bad)
+    require(bad["source"] == "std/XDelay.xum", bad)
     state = {}
     for path, key in paths.items():
         for name, signal in defs[key]["signals"].items():

@@ -47,7 +47,7 @@ def trace(work, cmd, group, source, ram, fault):
     for obj in ir, net:
         check_hierarchy(obj["definitions"], group.topology)
     paths = {"Banks": "Banks"} | {f"Banks.b{i}": LEAF for i in range(group.n)}
-    if net["paths"] != paths or net["sources"] != {"Banks.xdl": digest(source), "ram.xdl": digest(ram)}:
+    if net["paths"] != paths or net["sources"] != {"Banks.xum": digest(source), "ram.xum": digest(ram)}:
         raise ValueError("untraceable instance path or source file")
     cells = ir["definitions"][LEAF]["memories"]
     cell = cells["cells"]
@@ -72,14 +72,14 @@ def rejected(work, cmd):
     ram = RAM.read_text()
     cases = {
         "second_read": (src, edit(ram, "        write", "        port extra = read_now(cells, raddr)\n        write"),
-                        "ram.xdl:11:22: E_RAM: duplicate read port for cells", "Banks.b0 called from Banks.xdl:8:14"),
+                        "ram.xum:11:22: E_RAM: duplicate read port for cells", "Banks.b0 called from Banks.xum:8:14"),
         "signal_parameter": (edit(src, "b0 = Ram[W = 8", "b0 = Ram[W = wdata"), ram,
-                             "Banks.xdl:8:27: E_CONST: b0.W requires an elaboration constant", "Banks.b0"),
+                             "Banks.xum:8:27: E_CONST: b0.W requires an elaboration constant", "Banks.b0"),
     }
     messages = {}
     for name, (top, leaf, error, hint) in cases.items():
-        (work / "Banks.xdl").write_text(top)
-        (work / "ram.xdl").write_text(leaf)
+        (work / "Banks.xum").write_text(top)
+        (work / "ram.xum").write_text(leaf)
         for target in ("ir", *TARGETS):
             p = invoke(work, cmd, "--emit", target)
             if p.returncode != 1 or p.stdout or not p.stderr.startswith(error) or hint not in p.stderr:
@@ -90,8 +90,8 @@ def rejected(work, cmd):
 
 def verify(work, cmd, group, fault, quick, orc):
     source, ram, expected = design(group, fault)
-    (work / "Banks.xdl").write_text(source)
-    (work / "ram.xdl").write_text(ram)
+    (work / "Banks.xum").write_text(source)
+    (work / "ram.xum").write_text(ram)
     lines, outputs = trace(work, cmd, group, source, ram, fault)
     vector = rows(group)
     widths = group.ports[1]
@@ -124,15 +124,15 @@ def verify(work, cmd, group, fault, quick, orc):
 
 def run(binary, quick, orc):
     if Group(3, "chain").source().encode() != MANUAL.read_bytes():
-        raise ValueError("three-bank expansion differs from manual.xdl")
+        raise ValueError("three-bank expansion differs from manual.xum")
     report = dict(baseline="be5cfb157fbe", protocol="fc39b75", orc="E_TARGET" if orc else "unchecked",
                   hardware=not quick, configs={}, faults={})
     if not quick:
         report["tools"] = dict(yosys=version("yosys", "-V"), iverilog=version("iverilog", "-V"),
                                vvp=version("vvp", "-V"))
-    with TemporaryDirectory(prefix="xdl-round2-banks-") as tmp:
+    with TemporaryDirectory(prefix="xumi-round2-banks-") as tmp:
         work = Path(tmp)
-        cmd = [binary, "Banks.xdl", "--lib", "ram.xdl"]
+        cmd = [binary, "Banks.xum", "--lib", "ram.xum"]
         report["rejected"] = rejected(work, cmd)
         for n, mode in product(COUNTS, MODES):
             g = Group(n, mode)

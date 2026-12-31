@@ -6,22 +6,22 @@
 
 [原选择器](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/sampling/compact/pick.xdl#L16)将 24 位输入恢复为 2 行、3 列、每项 4 位的数组。若改成 3 行 2 列，前两个列号都存在，[第 6 拍](../examples/sampling/short.jsonl#L6)首次读取 (0,2)。错误版本把该地址当成越界，沿后 `reply_value` 从 6 变为 0。
 
-[新顶层](../examples/sampling/typed/readout.xdl#L6)和[新叶模块](../examples/sampling/typed/pick.xdl#L5)在各自模块中完整声明 `Grid` 和 `Cursor`。坐标按记录字段读取，取消 `$at`、`$offset` 和手动切片；行列及符号解释在例化时比较。原本已有的泛型保持槽不变。
+[新顶层](../examples/sampling/typed/readout.xum#L6)和[新叶模块](../examples/sampling/typed/pick.xum#L5)在各自模块中完整声明 `Grid` 和 `Cursor`。坐标按记录字段读取，取消 `$at`、`$offset` 和手动切片；行列及符号解释在例化时比较。原本已有的泛型保持槽不变。
 
 | 单侧改动 | 实际结果 |
 | --- | --- |
 | 位串版只把叶的 `Grid[ROWS, COLS]` 换成 `Grid[COLS, ROWS]` | `E_MISMATCH`，第 6 拍沿后。解释、四种硬件输出综合前后均为 6 → 0 |
-| 具名版交换同一处维度 | `E_TYPE`，主位置 [readout.xdl:14:35](../examples/sampling/typed/readout.xdl#L14)，关联 [pick.xdl:8:13](../examples/sampling/typed/pick.xdl#L8)，两端分别为 [2,3] 和 [3,2] |
+| 具名版交换同一处维度 | `E_TYPE`，主位置 [readout.xum:14:35](../examples/sampling/typed/readout.xum#L14)，关联 [pick.xum:8:13](../examples/sampling/typed/pick.xum#L8)，两端分别为 [2,3] 和 [3,2] |
 | 仅把顶层 `Grid` 元素由 `sint[W]` 改成 `uint[W]` | 同一连接位置拒绝；轴都等于 [2,3]，但元素符号不同 |
 
 物理脚 `request_words` 仍是 24 位，`request_cursor` 仍是 3 位。若两端同步换序但外部引脚布局不变，类型匹配不能证明调用者排布正确，需保留独立坐标预期。
 
 ## 回执也需要保留布局
 
-[命令顶层](../experiments/stage125/public/queue/typed/queue.xdl)将包含标签、操作码及补码修正量的 `Job` 传给[泛型槽](../experiments/stage125/public/queue/typed/slot.xdl)。槽只保存正向的 `T`，不再依赖命令字长如何计算。反向 `Receipt` 的决定码影响事务能否离开，票号只原样传回。因此槽和调用者都明确声明该协议。
+[命令顶层](../experiments/stage125/public/queue/typed/queue.xum)将包含标签、操作码及补码修正量的 `Job` 传给[泛型槽](../experiments/stage125/public/queue/typed/slot.xum)。槽只保存正向的 `T`，不再依赖命令字长如何计算。反向 `Receipt` 的决定码影响事务能否离开，票号只原样传回。因此槽和调用者都明确声明该协议。
 
-- [位串版](../experiments/stage125/public/queue/plain/slot.xdl#L8)误从最低两位而非最高两位读决定码，仍能生成四种硬件。第 2 拍沿后 `src_status` 应为 1，实际为 5，解释与所有硬件路径一致。
-- 具名版将槽内 `Decision` 的 `Take` 和 `Drop` 对调，诊断指出 `Receipt.mode` 编码 1 不同。另把 `Receipt` 的两个字段对调，诊断指出首个字段为 `mode` 而非 `ticket`。都在 [queue.xdl:12:30](../experiments/stage125/public/queue/typed/queue.xdl#L12) 报 `E_TYPE`，关联到 [slot.xdl:5:58](../experiments/stage125/public/queue/typed/slot.xdl#L5)。
+- [位串版](../experiments/stage125/public/queue/plain/slot.xum#L8)误从最低两位而非最高两位读决定码，仍能生成四种硬件。第 2 拍沿后 `src_status` 应为 1，实际为 5，解释与所有硬件路径一致。
+- 具名版将槽内 `Decision` 的 `Take` 和 `Drop` 对调，诊断指出 `Receipt.mode` 编码 1 不同。另把 `Receipt` 的两个字段对调，诊断指出首个字段为 `mode` 而非 `ticket`。都在 [queue.xum:12:30](../experiments/stage125/public/queue/typed/queue.xum#L12) 报 `E_TYPE`，关联到 [slot.xum:5:58](../experiments/stage125/public/queue/typed/slot.xum#L5)。
 - W=5 的 512 拍中接受 201 项，交付 123 项、丢弃 74 项、复位取消 4 项，118 次同沿换入。保留的决定编码 3 不能消费旧项。每档均覆盖四种操作编码与全部 16 种反向位型的组合。
 - 两个源文件共从 31 行增至 38 行（含空行）。增加的是本地类型声明。正向载荷只在调用者定义，原来的位宽计算、符号位位置、操作码和回执编码不再由调用者或槽手工拆解。反向协议变化仍须同步修改两端。
 
@@ -40,4 +40,4 @@
 
 每版合计 2,307 拍。首次复位只检查沿后，其余检查沿前和沿后。通过 Icarus 12.0 分别执行两版、六档、四格式综合前后共 96 次正常回放，两个位串故障另有 16 次回放。逐项核对输入输出方向和位宽、综合前顶层端口顺序、生成文件内的实例引脚和正反向来源。每版轮换参数后切回原配置，再次请求命中仿真计划；错误编辑、撤销均与相应干净构建比较诊断、返回轨迹与全部工件。
 
-静态 ORC 对具名版另验同一批 2,307 拍。W=124 时命令加上五位标签共 129 位，ORC 按预期报 `E_TARGET`，显式改用解释器通过 512 拍，切回 W=5 的 ORC 后恢复。将静态程序与各自来源文件和短激励只读挂入空命名空间，不挂载系统库、仓库、Python 或外部 EDA 时，两例分别完成四格式导出和双引擎的九拍、十二拍检查。测试机上的脚本用于额外验证和比较，用户运行两个工程的命令仅使用 `xdl`。
+静态 ORC 对具名版另验同一批 2,307 拍。W=124 时命令加上五位标签共 129 位，ORC 按预期报 `E_TARGET`，显式改用解释器通过 512 拍，切回 W=5 的 ORC 后恢复。将静态程序与各自来源文件和短激励只读挂入空命名空间，不挂载系统库、仓库、Python 或外部 EDA 时，两例分别完成四格式导出和双引擎的九拍、十二拍检查。测试机上的脚本用于额外验证和比较，用户运行两个工程的命令仅使用 `xumi`。

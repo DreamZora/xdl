@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import median
 
 
-LANGUAGES = ("xdl", "chisel", "spinal", "veryl")
+OTHER_LANGUAGES = ("chisel", "spinal", "veryl")
 BUDGET_NS = 900_000_000_000
 
 
@@ -103,11 +103,11 @@ def compare(rows, left, right):
     return result
 
 
-def group(rows):
+def group(rows, languages):
     return {
         "by_language": {lang: summarize([r for r in rows if r["lang"] == lang])
-                        for lang in LANGUAGES},
-        "pairs": {f"{a}/{b}": compare(rows, a, b) for a, b in combinations(LANGUAGES, 2)},
+                        for lang in languages},
+        "pairs": {f"{a}/{b}": compare(rows, a, b) for a, b in combinations(languages, 2)},
     }
 
 
@@ -116,20 +116,24 @@ def report(root: Path):
     rows = [metrics(json.loads(line)) for line in records]
     if not rows or len({r["id"] for r in rows}) != len(rows):
         raise ValueError("empty archive or duplicate session id")
+    # Keep the historical language key and pair order in old measurements.
+    # Reject sessions mixing the pre- and post-rename identifiers.
+    primary = "xdl" if any(r["lang"] == "xdl" for r in rows) else "xumi"
+    languages = (primary, *OTHER_LANGUAGES)
     slots = set()
     tasks = {}
     for row in rows:
         task, lang = row["task"], row["lang"]
         slot = (task, lang, row["repetition"])
-        if slot in slots or lang not in LANGUAGES or tasks.setdefault(task, row["kind"]) != row["kind"]:
+        if slot in slots or lang not in languages or tasks.setdefault(task, row["kind"]) != row["kind"]:
             raise ValueError(f"duplicate or inconsistent assignment: {slot}")
         slots.add(slot)
     for task, _, repetition in slots:
-        if any((task, lang, repetition) not in slots for lang in LANGUAGES):
+        if any((task, lang, repetition) not in slots for lang in languages):
             raise ValueError(f"missing session record: {task} round {repetition}; keep unanswered rows")
 
-    summary = dict(budget_ns=BUDGET_NS, **group(rows))
-    summary["by_task"] = {task: group([r for r in rows if r["task"] == task]) for task in sorted(tasks)}
+    summary = dict(budget_ns=BUDGET_NS, **group(rows, languages))
+    summary["by_task"] = {task: group([r for r in rows if r["task"] == task], languages) for task in sorted(tasks)}
     with (root / "samples.csv").open("w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()

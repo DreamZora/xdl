@@ -25,7 +25,7 @@ def read_members(blob):
             path = PurePosixPath(name)
             require(entry.isfile() and not path.is_absolute() and ".." not in path.parts
                     and name and path.as_posix() == name and name not in files, name)
-            require(entry.mode == (0o755 if name == "xdl" else 0o644), name)
+            require(entry.mode == (0o755 if name in ("xdl", "xumi") else 0o644), name)
             files[name] = stream.extractfile(entry).read()
     return files
 
@@ -106,4 +106,4 @@ def install(files, root):
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("xb") as out:
             out.write(data)
-        path.chmod(0o755 if name == "xdl" else 0o644)
+        path.chmod(0o755 if name in ("xdl", "xumi") else 0o644)

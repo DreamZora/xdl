@@ -35,11 +35,11 @@ FIELDS = ("step", "edit", "first", "snapshot_sha256", "outcome", "samples",
           "cold_ns", "warm_ns", "rss_kib", "hwm_kib")
 # Primary location, secondary location, instance and effective parameters.
 CONTEXT = {
-    "E_IO": (("Moved.xdl", 1), None, None, {}),
-    "E_MODULE": (("Pair.xdl", 7), None, "Pair.inv", {}),
-    "E_NAME": (("Moved.xdl", 8), ("Lane.xdl", 5), "Pair.narrow.counter", {"W": 8}),
-    "E_TIMING_CONFLICT": (("wide.xdlt", 2), ("Pair.xdlt", 2), "Pair.narrow", {"W": 8}),
-    "E_MISMATCH": (("Pair.xdl", 10), ("run.jsonl", FAULT), "Pair", {"W": 8}),
+    "E_IO": (("Moved.xum", 1), None, None, {}),
+    "E_MODULE": (("Pair.xum", 7), None, "Pair.inv", {}),
+    "E_NAME": (("Moved.xum", 8), ("Lane.xum", 5), "Pair.narrow.counter", {"W": 8}),
+    "E_TIMING_CONFLICT": (("wide.xumt", 2), ("Pair.xumt", 2), "Pair.narrow", {"W": 8}),
+    "E_MISMATCH": (("Pair.xum", 10), ("run.jsonl", FAULT), "Pair", {"W": 8}),
 }
 INVERT = "module Invert(in x: bit, out y: bit) { drive y = !x }\n"
 
@@ -56,7 +56,7 @@ class Snapshot:
     count: int = 32
     invert: bool = False
     stride: int = 1
-    leaf: str = "Counter.xdl"
+    leaf: str = "Counter.xum"
 
     def vectors(self, phase, engine=None):
         text, trace = [], []
@@ -85,11 +85,11 @@ class Snapshot:
 
     def inputs(self, phase, engine=None):
         vectors, trace, mismatch = self.vectors(phase, engine)
-        libs = ["Lane.xdl", self.leaf]
-        if "Invert.xdl" in self.files:
-            libs.append("Invert.xdl")
-        message = dict(version=1, top="Pair.xdl", libs=libs, params=dict(W=self.width), emit=EMIT,
-                       timing=["Pair.xdlt", "wide.xdlt"], sim="run.jsonl")
+        libs = ["Lane.xum", self.leaf]
+        if "Invert.xum" in self.files:
+            libs.append("Invert.xum")
+        message = dict(version=1, top="Pair.xum", libs=libs, params=dict(W=self.width), emit=EMIT,
+                       timing=["Pair.xumt", "wide.xumt"], sim="run.jsonl")
         if engine is not None:
             message["engine"] = engine
         return self.files | {"run.jsonl": vectors}, message, trace, mismatch
@@ -118,13 +118,13 @@ class Step:
 def sequence(rounds):
     """Every round starts from the prior round's final successful build."""
     top, leaf = PAIR.read_text(), COUNTER.read_text()
-    board = (EXAMPLES / "timing/Pair.xdlt").read_text()
-    wide = (EXAMPLES / "timing/wide.xdlt").read_text()
+    board = (EXAMPLES / "timing/Pair.xumt").read_text()
+    wide = (EXAMPLES / "timing/wide.xumt").read_text()
     invert = edit(top, "inst narrow", "inst inv = Invert(x = en_a)\n        inst narrow")
     invert = edit(invert, "run = en_a", "run = inv.y")
     active = definitions(8)
-    initial = Snapshot({"Pair.xdl": top, "Lane.xdl": LANE.read_text(), "Counter.xdl": leaf,
-                        "Pair.xdlt": board, "wide.xdlt": wide})
+    initial = Snapshot({"Pair.xum": top, "Lane.xum": LANE.read_text(), "Counter.xum": leaf,
+                        "Pair.xumt": board, "wide.xumt": wide})
     yield Step("initial", initial, definitions(4))
     for r in range(rounds):
         s = replace(initial, width=8)
@@ -132,27 +132,27 @@ def sequence(rounds):
         s = replace(s, count=33 + r % 12)
         yield Step("stimulus", s)
         budget = edit(board, "max 0.6ns", "max 0.7ns")
-        s = replace(s, files=s.files | {"Pair.xdlt": budget})
+        s = replace(s, files=s.files | {"Pair.xumt": budget})
         yield Step("budget", s, timing=True)
         narrow = edit(wide, "Pair.wide", "Pair.narrow")
-        s = replace(s, files=s.files | {"wide.xdlt": narrow})
+        s = replace(s, files=s.files | {"wide.xumt": narrow})
         yield Step("retarget", s, timing=True)
         conflict = edit(narrow, "10ns", "11ns")
-        yield Step("conflict", replace(s, files=s.files | {"wide.xdlt": conflict}),
+        yield Step("conflict", replace(s, files=s.files | {"wide.xumt": conflict}),
                    outcome="E_TIMING_CONFLICT")
         yield Step("fix_clock", s)
         moved = f"// revision {r}\n" + leaf
         s = replace(s, files=s.files | {s.leaf: moved})
         yield Step("comment", s, active)
         renamed = s.files.copy()
-        renamed["Moved.xdl"] = renamed.pop(s.leaf)
-        s = replace(s, files=renamed, leaf="Moved.xdl")
+        renamed["Moved.xum"] = renamed.pop(s.leaf)
+        s = replace(s, files=renamed, leaf="Moved.xum")
         yield Step("rename", s, active)
         missing = renamed.copy()
         del missing[s.leaf]
         yield Step("delete", replace(s, files=missing), outcome="E_IO")
         yield Step("restore", s)
-        s = replace(s, files=s.files | {"Pair.xdl": invert, "Invert.xdl": INVERT}, invert=True)
+        s = replace(s, files=s.files | {"Pair.xum": invert, "Invert.xum": INVERT}, invert=True)
         yield Step("add_dependency", s, {"Pair", "Invert"})
         double = edit(moved, "count +% 1", "count +% 2")
         s = replace(s, files=s.files | {s.leaf: double}, stride=2)
@@ -164,13 +164,13 @@ def sequence(rounds):
             yield Step(phase, s, outcome="E_MISMATCH", phase=phase)
             yield Step("fix_" + phase, s)
         removed = s.files.copy()
-        del removed["Invert.xdl"]
+        del removed["Invert.xum"]
         yield Step("missing_module", replace(s, files=removed), outcome="E_MODULE")
-        s = replace(s, files=removed | {"Pair.xdl": top}, invert=False)
+        s = replace(s, files=removed | {"Pair.xum": top}, invert=False)
         yield Step("remove_dependency", s, {"Pair"})
-        s = replace(s, files=missing | {"Counter.xdl": leaf}, leaf="Counter.xdl", stride=1)
+        s = replace(s, files=missing | {"Counter.xum": leaf}, leaf="Counter.xum", stride=1)
         yield Step("undo_leaf", s, active)
-        s = replace(s, files=s.files | {"Pair.xdlt": board})
+        s = replace(s, files=s.files | {"Pair.xumt": board})
         yield Step("undo_budget", s, timing=True)
         s = replace(s, files=initial.files)
         yield Step("undo_target", s, timing=True)
@@ -225,14 +225,14 @@ def check(step, reply, trace, mismatch, cold):
             or encode(reply["trace"]) != encode(trace)):
         raise ValueError("unexpected artifacts or replay")
     s = step.snapshot
-    check_output(artifacts, "17/10" if "0.7ns" in s.files["Pair.xdlt"] else "8/5", s.width)
-    check_target(artifacts, "Pair.narrow" if "narrow" in s.files["wide.xdlt"] else "Pair.wide")
+    check_output(artifacts, "17/10" if "0.7ns" in s.files["Pair.xumt"] else "8/5", s.width)
+    check_target(artifacts, "Pair.narrow" if "narrow" in s.files["wide.xumt"] else "Pair.wide")
     definitions_ir = artifacts["ir"]["definitions"]
     leaf = definitions_ir[f"Counter$W${s.width}"]
     location = 2 if s.files[s.leaf].startswith("//") else 1
     if (set(definitions_ir) != set(expected["rebuilt"] + expected["reused"])
             or leaf["source"] != s.leaf or leaf["at"]["line"] != location
-            or any(f"xdl:{s.leaf}:{location}:8" not in artifacts[fmt] for fmt in ("sv", "v"))):
+            or any(f"xumi:{s.leaf}:{location}:8" not in artifacts[fmt] for fmt in ("sv", "v"))):
         raise ValueError("stale definitions or source mapping")
     return {k: v for k, v in reply.items() if k not in expected}
 

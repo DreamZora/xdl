@@ -23,4 +23,4 @@ CASES = {
     "drop_successor": ("predict ? (successor != fallthrough)", "predict ? taken",
                        (318, "after", "addr", BASE+20, BASE+16)),
 }
-FAULTS = {name: ("PipeCore32.xdl", *case) for name, case in CASES.items()}
+FAULTS = {name: ("PipeCore32.xum", *case) for name, case in CASES.items()}

@@ -1,1 +1,1 @@
-"""Executable XDL syntax proposals, independent of the production toolchain."""
+"""Executable Xumi syntax proposals, independent of the production toolchain."""

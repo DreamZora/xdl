@@ -20,7 +20,7 @@ from .oracle import difference, reference
 
 HERE = Path(__file__).resolve().parent
 TOP = "HexScan"
-FILE = TOP + ".xdl"
+FILE = TOP + ".xum"
 SEAL = "cb483ddac6e10d8de0ccc4eb8656523b2275749676a5778d4f65d16611f7785e"
 ARMS = {"legacy": ("legacy", "baseline"), "ordinary": ("default", "baseline"),
         "typed": ("default", "typed")}
@@ -135,14 +135,14 @@ def main():
     parser.add_argument("--quick", action="store_true")
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()
-    builds = {key: (args.base / key / "release/xdl").resolve(strict=True)
+    builds = {key: (args.base / key / "release/xumi").resolve(strict=True)
               for key in ("legacy", "default", "jit")}
     case = sealed()
     report = dict(builds={key: digest(binary) for key, binary in builds.items()},
                   samples=len(case.vectors), seal=SEAL, arms={})
     if not args.quick:
         report["tools"] = dict(yosys=version("yosys", "-V"), iverilog=version("iverilog", "-V"))
-    with TemporaryDirectory(prefix="xdl-scan-") as tmp:
+    with TemporaryDirectory(prefix="xumi-scan-") as tmp:
         work = Path(tmp)
         (work / "vectors.jsonl").write_text(vectors_text(case))
         report["refusals"] = negatives(work, builds)

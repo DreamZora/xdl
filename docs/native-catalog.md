@@ -1,14 +1,14 @@
-# 用 xdl 查看库并生成绑定
+# 用 xumi 查看库并生成绑定
 
-要知道一次例化的真实端口宽度，直接把参数交给 `xdl catalog show`。它用当前程序的 Rust 前端展开模块及其依赖，不调用第二个编译器，也不需要 Python、临时源码文件或网络。
+要知道一次例化的真实端口宽度，直接把参数交给 `xumi catalog show`。它用当前程序的 Rust 前端展开模块及其依赖，不调用第二个编译器，也不需要 Python、临时源码文件或网络。
 
 ```sh
-cargo build --release --locked --bin xdl
-xdl=target/release/xdl
-"$xdl" catalog show std.queues.fifo --library-root stdlib -P W=17
-"$xdl" catalog list --catalog stdlib/catalog.toml
-"$xdl" catalog check --std --library-root stdlib
-"$xdl" catalog select std.flow std.bits --library-root stdlib --json
+cargo build --release --locked --bin xumi
+xumi=target/release/xumi
+"$xumi" catalog show std.queues.fifo --library-root stdlib -P W=17
+"$xumi" catalog list --catalog stdlib/catalog.toml
+"$xumi" catalog check --std --library-root stdlib
+"$xumi" catalog select std.flow std.bits --library-root stdlib --json
 ```
 
 第一行查询的 FIFO 有 17 位输入和输出，深度沿用 3。批量检查直接读取[标准库清单](../stdlib/catalog.toml)。当前结果为 `Checked 40 public signatures in 7 libraries (55 files)`，文件数含库索引和私有模块。24 项按模块默认值展开，另 16 项列出实际使用的类型样例。
@@ -16,8 +16,8 @@ xdl=target/release/xdl
 ## 给泛型组件指定载荷
 
 ```sh
-"$xdl" catalog show std.stream.fifo --library-root stdlib --type 'T=sint[17]' -P D=5
-"$xdl" catalog show std.stream.fifo --std --library-root stdlib --json
+"$xumi" catalog show std.stream.fifo --library-root stdlib --type 'T=sint[17]' -P D=5
+"$xumi" catalog show std.stream.fifo --std --library-root stdlib --json
 ```
 
 第一条显示 `src_data` 与 `dst_data` 都是 `sint[17]`，`used` 是 `uint[3]`。`--type 名称=类型` 可重复传入不同形参，支持 `bit`、`uint[N]` 和 `sint[N]`，N 为十进制正整数。要查询调用者的记录、枚举和数组，请在该工程中实际例化并查看 `--emit ir` 中的 `type_parameters`。
@@ -28,7 +28,7 @@ xdl=target/release/xdl
 
 ```toml
 [libraries]
-"local.packet" = "packet.xdl"
+"local.packet" = "packet.xum"
 
 [samples]
 "local.packet.buffer" = { T = "uint[8]", Reply = "bit" }
@@ -38,18 +38,18 @@ xdl=target/release/xdl
 
 ## 同宽引脚也能看出布局
 
-从明确给出的[用户库索引](../examples/sampling/samples.xdl)查询：
+从明确给出的[用户库索引](../examples/sampling/samples.xum)查询：
 
 ```sh
-target/release/xdl catalog show demo.samples.readout \
-  --library demo.samples=examples/sampling/samples.xdl
+target/release/xumi catalog show demo.samples.readout \
+  --library demo.samples=examples/sampling/samples.xum
 ```
 
 `request_words` 的物理类型是 `uint[24]`，同一行还列出 `request.words: Grid[2,3]: sint[4]`。另传 `-P ROWS=3 -P COLS=2` 时仍是 24 位，但两轴已变。具名类型的文本提示在 `be9e8d3a` 加入；机器调用仍从 `--json` 的 `signature.inputs.request_words.layout` 取得完整结构。查询者不必导入库里的声明。
 
 ## 选择作用域
 
-- `--library-root DIR` 配合显式键使用。如 `show std.queues.fifo` 先查 `DIR/std/queues.xdl`，再按它的声明加载成员。允许传多个根，歧义和精确绑定规则与[普通源码库](logical-libraries.md)相同。只有根而没有键时不扫描目录。
+- `--library-root DIR` 配合显式键使用。如 `show std.queues.fifo` 先查 `DIR/std/queues.xum`，再按它的声明加载成员。允许传多个根，歧义和精确绑定规则与[普通源码库](logical-libraries.md)相同。只有根而没有键时不扫描目录。
 - `--catalog FILE` 读取含 `[libraries]` 和可选 `[samples]` 的 TOML 文件。键含点时用引号；索引路径相对清单所在目录，不能是绝对路径。可以多次传入不同清单。
 - `--std --library-root DIR` 是 `--catalog DIR/catalog.toml` 的简写，只接受一个明确的目录。只传 `--std` 会报错，不会隐式查找可执行文件旁或源码旁的目录。
 - `--library KEY=FILE` 直接绑定一个键。相对路径从工作目录起算。精确绑定之间不能重复，包括与清单重复。
@@ -59,14 +59,14 @@ target/release/xdl catalog show demo.samples.readout \
 
 ```toml
 [libraries]
-"local.math" = "blocks/math.xdl"
-"common.words" = "common/words.xdl"
+"local.math" = "blocks/math.xum"
+"common.words" = "common/words.xum"
 ```
 
 ```sh
 # 库的实际例子和定义见 stdlib/。只读操作，不会写入工程文件。
-"$xdl" catalog list --catalog stdlib/catalog.toml std.flow
-"$xdl" catalog select --catalog stdlib/catalog.toml std.flow --toml examples/std
+"$xumi" catalog list --catalog stdlib/catalog.toml std.flow
+"$xumi" catalog select --catalog stdlib/catalog.toml std.flow --toml examples/std
 ```
 
 第二条命令打印可用于 `examples/std` 内清单的片段。若选中库还导入其他逻辑库，片段也包括这些绑定；只按相对路径导入的依赖不另造键。若索引名经过符号链接，输出 TOML 可能改变成员路径的解析基准，因此拒绝这种转换，需显式提供实际路径。
@@ -86,7 +86,7 @@ target/release/xdl catalog show demo.samples.readout \
 
 ## 兼容与隔离验证
 
-[原生命令](../src/catalog.rs)初版为 `62a44538`，支持类型样例始于 `fef1aa7d`。原 Python 入口保留，开发树也读取标准库根中的同一份清单。[旧路径](../xdl_tools/catalog/std.toml)保留供显式旧调用和历史材料使用。新增、移除或移动索引时同步更新两个目录的相对路径，执行：
+[原生命令](../src/catalog.rs)初版为 `62a44538`，支持类型样例始于 `fef1aa7d`。原 Python 入口保留，开发树也读取标准库根中的同一份清单。[旧路径](../xumi_tools/catalog/std.toml)保留供显式旧调用和历史材料使用。新增、移除或移动索引时同步更新两个目录的相对路径，执行：
 
 ```sh
 cargo test --locked --test catalog_cli --test source_graph --test library_roots --test diff_cli

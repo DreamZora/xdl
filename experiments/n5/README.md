@@ -5,7 +5,7 @@
 - [NVIDIA Open NVDLA License and Agreement v1.0](https://github.com/nvdla/hw/blob/1a65f1f5b48268accaa47c95f95c2601918be095/LICENSE) 第 1～4 节定义覆盖范围、授权和再分发要求。使用前核对协议全文，分发覆盖材料须随附协议、标示修改并保留相应声明。第三方依赖另核许可。此处以独立工具在外部目录构建，不取受限 DesignWare、VCS 或商业模型。
 - [官方验证指南](https://nvdla.org/hw/v2/verif_guide.html)给出该用例的 nvdla_utb 调用。[环境指南](https://nvdla.org/hw/v2/environment_setup_guide.html)说明无 DesignWare 的生成选项。优先采用同修订自带的 Verilator 路径，分开记录 UVM、C 模型、原始 RTL、适配与替代项。生成失败、工具退出、超时均不能记为功能通过。
 - 使用配置中的实际写寄存器序列、特征和权重字节。固定 8×8 原子 MAC、32 个缓冲银行、8 字节原子、64 位主存口。完成以 SDP 中断及原始 `0x80000000` 起 `0x6000` 字节 CRC `0x3d870ff3` 为判据。留存地址、握手、有效数据、响应和完成的拍级轨迹，独立核对输出与输入保护区。
-- 先锁定未经替换的上游路径，按实际模块接口捕获激励与结果，再试分段 XDL 复测或替换。用地址、掩码及末通道反例核对首差与漏检。逐项报告是否在整机重新接入。未覆盖模块和工具留空，不以独立片段或缩小阵列签收整条路径。
+- 先锁定未经替换的上游路径，按实际模块接口捕获激励与结果，再试分段 Xumi 复测或替换。用地址、掩码及末通道反例核对首差与漏检。逐项报告是否在整机重新接入。未覆盖模块和工具留空，不以独立片段或缩小阵列签收整条路径。
 
 ## 复测
 
@@ -36,7 +36,7 @@ cmp experiments/n5/inputs.json target/n5/inputs.json
 - `plain` 保持上游的 C++ 和 Verilog 源码。生成树中 Makefile 使用默认 `NV_USE_DESIGNWARE=1`，实际 Verilator 文件列表显式定义 `DESIGNWARE_NOEXIST` 和 `SYNTHESIS`，未加载商业库。上游文件列表缺少部分 RAM 模型和 FIFO，补 `-I.../vmod/rams/model`、`-v .../vmod/fifos/*.v` 及 `--no-timing`。保留 Verilator 警告。未跑 VCS、UVM、SystemC、商业综合或布局布线。
 - `fpga_plain` 只优先加载同修订的 `vmod/rams/fpga/model/nv_ram_rws_16x272.v`。这个名字描述仿真模型来源，没有运行物理 FPGA。
 - `obs` 和 `fpga` 在各自原版上增加观测。[overlay.py](overlay.py)生成单独目录的临时文件。C++ 观测副本按元素宽度限制空闲数据填充，在队列弹出或删除前保存写事务和同步点值。该用例只发单拍请求。剔除 `N5` 观测行后，要求日志与各自未修补驱动逐字节相同。多拍请求需要独立验证。
-- `joined` 和 `fpga_joined` 在对应观测版实接 [四个片段](../../examples/n5)。`extended` 以 XDL 接替 64 个 CBUF RAM、一个 CACC RAM、读选择和权重游标。`fetched` 再接入两种主存地址发生器和特征读调度。最后两版直接用 XDL 的部分和存储，均不依赖 FPGA 宏。核对 Verilator 读入清单，并比较完整日志。
+- `joined` 和 `fpga_joined` 在对应观测版实接 [四个片段](../../examples/n5)。`extended` 以 Xumi 接替 64 个 CBUF RAM、一个 CACC RAM、读选择和权重游标。`fetched` 再接入两种主存地址发生器和特征读调度。最后两版直接用 Xumi 的部分和存储，均不依赖 FPGA 宏。核对 Verilator 读入清单，并比较完整日志。
 - [inputs.py](inputs.py)复用 `fetched` 可执行文件，将三个不同特征副本分别装入独立目录。保持原写寄存器序列、权重、CRC 目标及拍数。每组再次用软件卷积和传输地址表核对，不回写原始文件。
 
 ## 片段复测
@@ -45,10 +45,10 @@ cmp experiments/n5/inputs.json target/n5/inputs.json
 
 ```sh
 LLVM_CONFIG=llvm-config-21 cargo build --locked --release --features llvm-orc --target-dir target/n5/orc
-python3 -m experiments.n5.units --compiler target/release/xdl --orc target/n5/orc/release/xdl
+python3 -m experiments.n5.units --compiler target/release/xumi --orc target/n5/orc/release/xumi
 (
     ulimit -s 131072
-    python3 -m experiments.n5.storage --compiler target/release/xdl --orc target/n5/orc/release/xdl \
+    python3 -m experiments.n5.storage --compiler target/release/xumi --orc target/n5/orc/release/xumi \
         --jobs 4 --json target/n5/storage.json
 )
 ```

@@ -86,7 +86,7 @@ def main():
     case = prepare(args.directory, args.profile, fast=args.fast)
     audit(case, case.rows)
     print(shlex.join(["cd", str(args.directory)]))
-    print(shlex.join(["xdl", *case.args, "--sim", "vectors.jsonl", "--batch-size", "64"]))
+    print(shlex.join(["xumi", *case.args, "--sim", "vectors.jsonl", "--batch-size", "64"]))
 
 
 if __name__ == "__main__":

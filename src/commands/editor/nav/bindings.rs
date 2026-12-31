@@ -2,9 +2,9 @@ use super::super::operand_after;
 use super::{Call, Definition, File, Index, Links, Role, Site};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
-use xdl::ir::Op;
-use xdl::project::{source_path, Build};
-use xdl::syntax::{self, Header};
+use xumi::ir::Op;
+use xumi::project::{source_path, Build};
+use xumi::syntax::{self, Header};
 
 #[derive(Default)]
 struct Checked {
@@ -71,7 +71,7 @@ fn graph(
             if design
                 .layouts
                 .get(&signal.name)
-                .is_some_and(|layout| matches!(layout.body, xdl::ir::LayoutBody::Array { .. }))
+                .is_some_and(|layout| matches!(layout.body, xumi::ir::LayoutBody::Array { .. }))
             {
                 if let Some(i) = src.index(signal.at).filter(|&i| src.word(i) == signal.name) {
                     info.arrays.insert(i);

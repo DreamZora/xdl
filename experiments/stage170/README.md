@@ -1,17 +1,17 @@
 # 在只有 Verilog 工具的目录复验收到的 RTL
 
-[采样历史](capture.xdl)把[公开的 Trial](../hdl_history/Trial.xdl)固定在 13 位、三级、标志在低位。断言只对这组参数成立，写在持有该配置的模块中。[字节中继](relay.xdl)串联两次[寄存器反序](reverse_byte.xdl)，输出应原样延迟两拍。
+[采样历史](capture.xum)把[公开的 Trial](../hdl_history/Trial.xum)固定在 13 位、三级、标志在低位。断言只对这组参数成立，写在持有该配置的模块中。[字节中继](relay.xum)串联两次[寄存器反序](reverse_byte.xum)，输出应原样延迟两拍。
 
-从仓库根运行。生产者只用一个 `xdl`。交付前先审阅[随包测试台](capture_tb.v)，它由调用方独立提供，不从生成的 RTL 推导期望。
+从仓库根运行。生产者只用一个 `xumi`。交付前先审阅[随包测试台](capture_tb.v)，它由调用方独立提供，不从生成的 RTL 推导期望。
 
 ```sh
 d=experiments/stage170
-x=target/release/xdl
+x=target/release/xumi
 out=$(mktemp -d)
-"$x" export "$d/capture.xdl" --lib experiments/hdl_history/Trial.xdl \
+"$x" export "$d/capture.xum" --lib experiments/hdl_history/Trial.xum \
     --format sv --out "$out/history" --example "$d/capture_tb.v" \
     --require low_tag --require cleared --require held
-"$x" export "$d/relay.xdl" --lib "$d/reverse_byte.xdl" \
+"$x" export "$d/relay.xum" --lib "$d/reverse_byte.xum" \
     --format v --out "$out/relay" --example "$d/relay_tb.v" --require round_trip
 ```
 
@@ -25,7 +25,7 @@ set -- -g2012 design.sv  # relay 改成 set -- -g2005 design.v
 iverilog "$@" -tnull
 iverilog "$@" -s tb -o "$sim/plain" example.v
 vvp "$sim/plain"
-iverilog "$@" -DXDL_CHECK -s tb -o "$sim/observed" checks.v example.v
+iverilog "$@" -DXUMI_CHECK -s tb -o "$sim/observed" checks.v example.v
 vvp "$sim/observed"
 ```
 

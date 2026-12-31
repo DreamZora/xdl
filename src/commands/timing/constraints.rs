@@ -152,7 +152,7 @@ impl Intent {
         let top = id(string(&meta["top"])?)?.to_owned();
         let timing = &meta["timing"];
         ensure!(
-            timing["format"] == "xdl-timing-v1"
+            timing["format"] == "xumi-timing-v1"
                 && timing["level"] == "L0"
                 && timing["scenario"] == "default"
                 && timing["instance"] == top
@@ -425,7 +425,7 @@ impl Intent {
             }
         };
         let top = if self.crossing {
-            "XdlClockBoard"
+            "XumiClockBoard"
         } else {
             &self.top
         };

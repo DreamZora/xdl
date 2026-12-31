@@ -12,9 +12,9 @@ SHORT = [(0, 0, 1, 0, 31), (0, 0, 1, 1, 52), (1, 0, 0, 0, 0), (1, 1, 0, 0, 0),
          (1, 0, 0, 0, 0), (1, 1, 1, 1, 78), (1, 1, 0, 0, 0)]
 
 
-def model(root, name, xdl):
-    if name == "xdl":
-        return ["-DXDL", xdl]
+def model(root, name, xumi):
+    if name == "xumi":
+        return ["-DXumi", xumi]
     if name == "fpga":
         return ["-DFPGA", MODELS / "fpga/model" / MODULE]
     if name in ("collapsed", "no-pulse", "no-1ps", "no-10ps"):
@@ -33,8 +33,8 @@ def model(root, name, xdl):
     return [RAM]
 
 
-def build(root, engine, name, xdl, jobs):
-    bench = ["-DSYNTHESIS", HERE / "bench.sv", *model(root, name, xdl)]
+def build(root, engine, name, xumi, jobs):
+    bench = ["-DSYNTHESIS", HERE / "bench.sv", *model(root, name, xumi)]
     if engine == "icarus":
         invoke(root, ["iverilog", "-g2012", "-s", "bench", "-o", "sim", *bench], root, "build.log")
         return ["vvp", root / "sim"]
@@ -107,7 +107,7 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--jobs", type=int, choices=range(1, 7), default=4)
     parser.add_argument("engine", choices=["icarus", "timed", "notiming"])
-    parser.add_argument("model", choices=["bank", "collapsed", "no-pulse", "no-1ps", "no-10ps", "fpga", "xdl"])
+    parser.add_argument("model", choices=["bank", "collapsed", "no-pulse", "no-1ps", "no-10ps", "fpga", "xumi"])
     args = parser.parse_args()
     path = args.root.resolve()
     replay(path / f"{args.engine}-{args.model}", path, args.engine, args.model, args.jobs)

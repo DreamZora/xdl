@@ -73,23 +73,23 @@ def cost(libs, records):
 
 
 def build(compiler, libs, out):
-    lock = out/"xdl.lock"
+    lock = out/"xumi.lock"
     invoke([compiler, "--extension", PKG, "--emit", "extension-lock", "-o", lock])
-    task = [sys.executable, "-m", "xdl_tools", "extensions", "--extension", PKG, "--locked", lock,
+    task = [sys.executable, "-m", "xumi_tools", "extensions", "--extension", PKG, "--locked", lock,
             "--run", "ihp.sg13g2:dual", "--"]
-    timing = (PROJECT/"budgets.xdlt").read_text()
+    timing = (PROJECT/"budgets.xumt").read_text()
     line, = (x for x in timing.splitlines() if "input tx_restart " in x)
-    late = out/"late.xdlt"
+    late = out/"late.xumt"
     late.write_text(timing.replace(line, line.replace("max 0.2ns", "max 10ns")))
 
     def rebuild(case):
         control = case == "control"
         top, project = ("BufferedMeter", CONTROL) if control else (TOP, PROJECT)
         relation = project/("reviewed.toml" if case == "reviewed" else "related.toml")
-        budget = late if case == "late" else project/"budgets.xdlt"
-        extra = [] if control else ["--lib", PROJECT/"RestartFence.xdl"]
-        command = [*task, project/(top+".xdl"), "--lib", CONTROL/"EventQueue.xdl",
-                   "--lib", "examples/stage61/Toggle.xdl", *extra, "--compiler", compiler,
+        budget = late if case == "late" else project/"budgets.xumt"
+        extra = [] if control else ["--lib", PROJECT/"RestartFence.xum"]
+        command = [*task, project/(top+".xum"), "--lib", CONTROL/"EventQueue.xum",
+                   "--lib", "examples/stage61/Toggle.xum", *extra, "--compiler", compiler,
                    "--liberty", libs, "--relation", relation, "--timing", budget]
         folder = out/case
         status = int(case == "late")
@@ -97,7 +97,7 @@ def build(compiler, libs, out):
         path = folder/"report.json"
         report = json.loads(path.read_bytes())
         require(invoke([*command, "--verify-report", path], status) == brief, case)
-        require(report["format"] == "xdl-dual-v1" and report["top"] == top and not report["unresolved"]
+        require(report["format"] == "xumi-dual-v1" and report["top"] == top and not report["unresolved"]
                 and report["status"] == brief["status"] == ("violated" if status else "met")
                 and report["relation"] == tomllib.loads(relation.read_text())
                 and report["timing_files"] == [{"file": str(budget), "sha256": digest(budget)}]

@@ -1,6 +1,6 @@
 # 67a　接收端失去记录后还知道什么
 
-**一次操作已经发生和一次操作尚未发生，在恢复时可以留下完全相同的链路状态。** [Toggle](../examples/stage61/Toggle.xdl) 只有一项在途。令发送钟停在最后一次接受之后，接收端在交付与否的选择之后单独清零。即使恢复时能看到两端所有寄存器，也无法判断外部计数器是否已加一。外部计数器由测试台独立记录，链路无法查询它。
+**一次操作已经发生和一次操作尚未发生，在恢复时可以留下完全相同的链路状态。** [Toggle](../examples/stage61/Toggle.xum) 只有一项在途。令发送钟停在最后一次接受之后，接收端在交付与否的选择之后单独清零。即使恢复时能看到两端所有寄存器，也无法判断外部计数器是否已加一。外部计数器由测试台独立记录，链路无法查询它。
 
 [事前判据](../experiments/stage67history/README.md) `2a831fe6`、[轨迹与网表核对](../experiments/stage67history/__main__.py) `bb2267cb`、[发送侧检查和结果](../experiments/stage67history/results.json) `c7d439cf`。此处有意违反[联合冷复位合同](stage-64guard.md)。[保留链路的热重启](stage-65.md)不会擦除这段确认记录。
 
@@ -49,8 +49,8 @@
 使用 Python 3.11+、默认 release、Yosys 0.52 和 Icarus。指定新的输出目录，保留逐事件解释器轨迹、四种输出、综合网表、测试台和单步探针。
 
 ```sh
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 python3 -m unittest discover -s experiments/stage67history -t .
 work=$(mktemp -d)
-python3 -m experiments.stage67history --compiler target/release/xdl --out "$work/history" --compare
+python3 -m experiments.stage67history --compiler target/release/xumi --out "$work/history" --compare
 ```

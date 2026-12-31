@@ -28,7 +28,7 @@ def count(resources):
 
 def inspect(unit, mapped, files, path):
     file = mapped["source"]
-    if (unit.get("latch") or unit["format"] != "xdl-ir-v1" or unit["module"] != mapped["module"]
+    if (unit.get("latch") or unit["format"] != "xumi-ir-v1" or unit["module"] != mapped["module"]
             or unit.get("source", file) != file or unit["parameters"] != mapped["parameters"]):
         raise ValueError(f"unsupported or inconsistent definition: {path}")
     lines = files[file].splitlines()
@@ -69,13 +69,13 @@ def collect(art, files, images, params, enabled=True):
     m, ir = art["netmap"], art["ir"]
     top = m["top"]
     outputs = digest({t: art[t] for t in TARGETS})
-    if (m["format"] != "xdl-netmap-v1" or m["timing_files"] or m["sources"] != digest(files)
+    if (m["format"] != "xumi-netmap-v1" or m["timing_files"] or m["sources"] != digest(files)
             or m.get("images", {}) != digest(images) or m["definitions"][top]["parameters"] != params
             or outputs != {t: rec["sha256"] for t, rec in m["outputs"].items()}):
         raise ValueError("stale input, map, parameter or hardware output")
     if not enabled:
         return outputs, None
-    units = ir["definitions"] if ir["format"] == "xdl-project-v1" else {top: ir}
+    units = ir["definitions"] if ir["format"] == "xumi-project-v1" else {top: ir}
     if ir.get("top", top) != top or set(units) != set(m["definitions"]):
         raise ValueError("inconsistent project roots")
     paths, inventory, sources = {}, {}, {}

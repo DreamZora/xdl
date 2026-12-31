@@ -5,17 +5,17 @@ import shutil
 
 from experiments.stage30c import HERE as REFERENCE
 from experiments.stage30c.measure import READ, GENERIC, MAPPING, load, run
-from xdl_tools.resources.synthesis import combinational_depth, mapped_counts
-from xdl_tools.timing import REGISTER, mapping, require
-from xdl_tools.timing.constraints import lower
+from xumi_tools.resources.synthesis import combinational_depth, mapped_counts
+from xumi_tools.timing import REGISTER, mapping, require
+from xumi_tools.timing.constraints import lower
 from . import source
 from .support import pairs
 
 
 def export(work, compiler, width, radix, fused, fmt):
-    (work/"Probe.xdl").write_text(source(width, radix, fused))
-    shutil.copyfile(REFERENCE/"probe.xdlt", work/"probe.xdlt")
-    cmd = [compiler, "Probe.xdl", "-P", f"W={width}", "--timing", "probe.xdlt"]
+    (work/"Probe.xum").write_text(source(width, radix, fused))
+    shutil.copyfile(REFERENCE/"probe.xumt", work/"probe.xumt")
+    cmd = [compiler, "Probe.xum", "-P", f"W={width}", "--timing", "probe.xumt"]
     for kind, file in (("netmap", "map.json"), ("ir", "ir.json"), (fmt, "design.il")):
         (work/file).write_text(run(work, *cmd, "--emit", kind))
     meta = load(work/"map.json")

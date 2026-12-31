@@ -1,4 +1,4 @@
-"""External reference for the XDL palette, independent of image and stimulus files."""
+"""External reference for the Xumi palette, independent of image and stimulus files."""
 
 import json
 from pathlib import Path

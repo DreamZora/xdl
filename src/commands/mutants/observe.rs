@@ -5,7 +5,7 @@ use crate::commands::{bench::Bench, verify::calendar};
 use crate::{vectors, Files};
 use serde_json::{json, Value};
 use std::time::Duration;
-use xdl::sim::SimulationPlan;
+use xumi::sim::SimulationPlan;
 
 pub(super) enum Input {
     Vectors { text: String, events: bool },
@@ -20,7 +20,7 @@ impl Input {
             if i >= 100_000 {
                 return Err("too many rows".into());
             }
-            let row = xdl::strict_json(line).map_err(|e| format!("row {}: {e}", i + 1))?;
+            let row = xumi::strict_json(line).map_err(|e| format!("row {}: {e}", i + 1))?;
             checked += usize::from(row.get("expect").is_some() || row.get("before").is_some());
         }
         if checked == 0 {

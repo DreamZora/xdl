@@ -6,7 +6,7 @@
 
 ## 可组合的电路
 
-[Top](../experiments/stage91/composition/fixture/Top.xdl) 用 `import demo.pipe as P` 引入 [Stage](../experiments/stage91/composition/fixture/blocks/demo/Stage.xdl)，后者用 `import parts.regbank as R` 引入 [Register](../experiments/stage91/composition/fixture/storage/parts/Register.xdl)。来源图核对两个索引、三个模块的文件摘要和归属。库根传 `blocks` 和 `storage`，颠倒顺序后产物逐项相等。没有显式指定的另一份同名库不参与构建。
+[Top](../experiments/stage91/composition/fixture/Top.xum) 用 `import demo.pipe as P` 引入 [Stage](../experiments/stage91/composition/fixture/blocks/demo/Stage.xum)，后者用 `import parts.regbank as R` 引入 [Register](../experiments/stage91/composition/fixture/storage/parts/Register.xum)。来源图核对两个索引、三个模块的文件摘要和归属。库根传 `blocks` 和 `storage`，颠倒顺序后产物逐项相等。没有显式指定的另一份同名库不参与构建。
 
 - 上升沿同步高复位。每级把 `valid` 和 W 位数据组成一个 `Word` 保存。数据向后传，`ready` 从末端组合回传。每次允许推进时整链同时采样旧值，即使无效数据位也移入。暂停期间全链保持，复位优先。这里使用统一使能，每级没有独立排空策略。
 - 静态循环生成 N 个实例，首末项用静态分支，N=1 时不会访问越界邻居。旁路复用同一个模块的 W+1 位特化，保存当前 `valid` 与数据的拼接值。三个参数点 (N,W) 为 (1,1)、(3,3)、(4,33)，网表映射含顶层在内分别有 5、9、11 条路径，均只有 5 个定义。共享定义的各级仍应呈现逐级延迟。
@@ -32,7 +32,7 @@
 ## 后续取舍与证据边界
 
 - [F25](language-feedback.md#f25-自定义源码库) 和 [F26](language-feedback.md#f26-逻辑导入与库身份) 的路径、所有者和私有性在本例成立。命令行 `--emit source-graph` 只读源码头，带 `-P` 会退出 1。V1 可在同一个含参数的请求里同时生成来源图、签名和网表映射，图与单独去掉参数的命令行输出一致。这个差异属于驱动接口。未测编辑器或包管理器。
-- [F35](language-feedback.md#f35-原生数据身份与组合复用) 可先改进未知类型与错序提示。若评估共享声明，应比较手写两份、由同一输入生成普通 XDL、库导出单一声明三种方案，验证同名异构、参数特化、公开身份、失效范围和出错位置。此次只实测第一种。
+- [F35](language-feedback.md#f35-原生数据身份与组合复用) 可先改进未知类型与错序提示。若评估共享声明，应比较手写两份、由同一输入生成普通 Xumi、库导出单一声明三种方案，验证同名异构、参数特化、公开身份、失效范围和出错位置。此次只实测第一种。
 - [F36](language-feedback.md#f36-原生静态生成与方向接口) 已能表达该拓扑。建议先用引脚映射核对预期端点，并以暂停、复位和实际交付验证协议。整组连接能否减少漏接或同宽错接还需独立工程验证，不能根据这一次错误引入协议特例。
 
 本次核对解释器和映射，未独立仿真网表、测量综合代价或验证物理时序。两份构建共用实现，独立行为判据来自 Python 队列。没有把相同输入在两份构建、会话、恢复和单独命令下的回放累加为独立工程数。

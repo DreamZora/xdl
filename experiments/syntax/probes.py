@@ -149,7 +149,7 @@ def enable_pipeline(work, variant):
 
 
 def storage_faults(work):
-    # Run the same independent benches against well-typed but incorrect XDL.
+    # Run the same independent benches against well-typed but incorrect XUMI.
     fifo = source("storage", "fifo")
     for edit, replacement, mismatch in (
         ("count != D", "count != 0 | count == 0", "sample 4: ready_in=1 expected_ready_in=0"),

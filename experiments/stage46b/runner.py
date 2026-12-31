@@ -17,25 +17,25 @@ from ..syntax.verify_rtl import ROOT, run
 
 HERE = Path("experiments/stage46b")
 LIB = Path("stdlib/std")
-KEY = "std.coding=stdlib/std/coding.xdl"
+KEY = "std.coding=stdlib/std/coding.xum"
 PUBLIC = ("XBinaryToGray", "XGrayToBinary", "XOneHotDecode", "XOneHotEncode", "XMux",
           "XZeroCount", "XPopCount", "XReduce")
 MEMBERS = (*PUBLIC, "XCount8", "XPad64")
-EXPLICIT = dict(Lane32=Path("examples/rv32/Lane32.xdl"), Cordic=Path("examples/dsp/Cordic.xdl"))
-SHIFT = Path("examples/dsp/CordicShift.xdl")
+EXPLICIT = dict(Lane32=Path("examples/rv32/Lane32.xum"), Cordic=Path("examples/dsp/Cordic.xum"))
+SHIFT = Path("examples/dsp/CordicShift.xum")
 FAULTS = {
-    "Word_W8": (LIB/"XReduce.xdl", "drive parity = ", "drive parity = !", (1, "after", "parity", 0, 1)),
-    "Select_N3_W2": (LIB/"XMux.xdl", "sel <= (N - 1)", "1", (4, "after", "valid", 0, 1)),
-    "Lane32": (HERE/"Lane32.xdl", "N = 4](index = offset)", "N = 4](index = offset ^ 1)",
+    "Word_W8": (LIB/"XReduce.xum", "drive parity = ", "drive parity = !", (1, "after", "parity", 0, 1)),
+    "Select_N3_W2": (LIB/"XMux.xum", "sel <= (N - 1)", "1", (4, "after", "valid", 0, 1)),
+    "Lane32": (HERE/"Lane32.xum", "N = 4](index = offset)", "N = 4](index = offset ^ 1)",
                (1, "after", "byte_en", 1, 2)),
-    "Cordic": (HERE/"Cordic.xdl", "bit_at(axis.one_hot, 3) ? opposite", "bit_at(axis.one_hot, 3) ? radius",
+    "Cordic": (HERE/"Cordic.xum", "bit_at(axis.one_hot, 3) ? opposite", "bit_at(axis.one_hot, 3) ? radius",
                (19, "after", "dbg_y", 3557553, 636751)),
 }
 UNKNOWN = {"Word_W8": "unknown_word", "Select_N3_W2": "unknown_select"}
 
 
 def prepare(work, exe, name, explicit=False):
-    top = EXPLICIT[name] if explicit else HERE/f"{name}.xdl"
+    top = EXPLICIT[name] if explicit else HERE/f"{name}.xum"
     cmd = [exe, str(top)]
     paths = [top]
     if name == "Cordic":
@@ -43,7 +43,7 @@ def prepare(work, exe, name, explicit=False):
         paths.append(SHIFT)
     if not explicit:
         cmd += ["--library", KEY]
-        paths += [LIB/f"{n}.xdl" for n in ("coding", *MEMBERS)]
+        paths += [LIB/f"{n}.xum" for n in ("coding", *MEMBERS)]
     for path in paths:
         (work/path).parent.mkdir(parents=True, exist_ok=True)
         (work/path).write_bytes(v1_source(path).read_bytes())
@@ -121,7 +121,7 @@ def simulate(work, cmd, case, engine, fault):
 
 
 def execute(exe, orc, case, variant, quick):
-    with TemporaryDirectory(prefix="xdl-code-") as tmp:
+    with TemporaryDirectory(prefix="xumi-code-") as tmp:
         work = Path(tmp)
         explicit = variant == "explicit"
         cmd, paths = prepare(work, exe, case.name, explicit)
@@ -158,19 +158,19 @@ def execute(exe, orc, case, variant, quick):
 
 
 def boundaries(exe):
-    with TemporaryDirectory(prefix="xdl-code-bad-") as tmp:
+    with TemporaryDirectory(prefix="xumi-code-bad-") as tmp:
         work = Path(tmp)
         cmd, _ = prepare(work, exe, "Word")
         errors = {"unbound": refusal(work, cmd[:2], "E_IMPORT", "std.coding"),
                   "zero": refusal(work, [*cmd, "-P", "W=0"], "E_PARAM", "positive W")}
-        invalid = [exe, "Bad.xdl", "--library", KEY]
+        invalid = [exe, "Bad.xum", "--library", KEY]
         for name in MEMBERS:
             if name == "XBinaryToGray":
                 continue
             param = "N" if name.startswith("XOneHot") or name == "XMux" else "W"
             limit = 16 if name == "XMux" else 64
             extra = f"[{param}={limit+1}]" if name in PUBLIC else ""
-            (work/"Bad.xdl").write_text("import std.coding as C\nmodule Bad(in d: bit, out q: bit) { "
+            (work/"Bad.xum").write_text("import std.coding as C\nmodule Bad(in d: bit, out q: bit) { "
                 f"inst x = C.{name}{extra}() drive q = d }}\n")
             if name in PUBLIC:
                 errors[name] = refusal(work, invalid, "E_CONSTRAINT", f"{param} <= {limit} failed")
@@ -182,7 +182,7 @@ def boundaries(exe):
         text = (work/path).read_text()
         (work/path).write_text(edit(text, old, new))
         verify = [*cmd, "--verify-map", "map.json"]
-        errors["stale"] = refusal(work, verify, "E_STALE_MAP", "XReduce.xdl")
+        errors["stale"] = refusal(work, verify, "E_STALE_MAP", "XReduce.xum")
         (work/path).write_text(text)
         success(invoke(work, verify))
         require(original == success(invoke(work, cmd, "--emit", "netmap")), "failed map recovery")

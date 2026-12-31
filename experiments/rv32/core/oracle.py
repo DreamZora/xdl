@@ -1,4 +1,4 @@
-"""Single-issue pin schedule from audited commits, independent of XDL and instruction decode."""
+"""Single-issue pin schedule from audited commits, independent of Xumi and instruction decode."""
 
 from dataclasses import dataclass
 from hashlib import sha256

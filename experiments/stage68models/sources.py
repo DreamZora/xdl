@@ -3,8 +3,8 @@ from decimal import Decimal
 import subprocess
 
 from extensions.ice40.ram.arcs import DATABASE
-from xdl_tools.coverage import require
-from xdl_tools.project.manifest import digest
+from xumi_tools.coverage import require
+from xumi_tools.project.manifest import digest
 
 ICE = "https://raw.githubusercontent.com/YosysHQ/icestorm/3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7/icefuzz/"
 PNR = "https://raw.githubusercontent.com/YosysHQ/nextpnr/9715a1d56580d0652b4a90d58eb4096ba537e3ce/ice40/"

@@ -3,15 +3,15 @@
 **先看改动影响谁，再决定能不能合入。** 以下示例有两路采样共用一个叶模块。只改叶模块，两路都必须更新；若只查输出是否加一，会漏掉重复寄存的代价。用同一份原始快照分别检查两份草稿，不覆盖工程。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage124/ports
 e=experiments/stage156
 w=$(mktemp -d)
-"$x" assist "$d/xdl.toml" --review "$e/review.json" --path left > "$w/base.json"
-"$x" assist "$d/xdl.toml" --review "$e/review.json" --path left \
-  --baseline "$w/base.json" --replace "$d/sample_stage.xdl=$e/add.xdl" --full
-"$x" assist "$d/xdl.toml" --review "$e/review.json" --path left \
-  --baseline "$w/base.json" --replace "$d/sample_stage.xdl=$e/duplicate.xdl" --full
+"$x" assist "$d/xumi.toml" --review "$e/review.json" --path left > "$w/base.json"
+"$x" assist "$d/xumi.toml" --review "$e/review.json" --path left \
+  --baseline "$w/base.json" --replace "$d/sample_stage.xum=$e/add.xum" --full
+"$x" assist "$d/xumi.toml" --review "$e/review.json" --path left \
+  --baseline "$w/base.json" --replace "$d/sample_stage.xum=$e/duplicate.xum" --full
 ```
 
 第一份草稿返回 `checked`。第二份也通过功能检查，却把逻辑状态从 14 位增至 28 位，返回 `rejected`、退出 1。两次都用原文件的路径解析引用。若有人改过源码、锁、接线合同或激励，先重建基线。见[审阅字段和恢复](stage-156-assist.md)。
@@ -28,7 +28,7 @@ w=$(mktemp -d)
 | --- | --- |
 | 144 从生成项构造数组 | 原源码[合并独立写入](stage-144-ir.md)；新写法 `array_collect` 按坐标检查形状和类型。通过[像素窗口和告警](stage-144-public.md)、[检票牌和独立修改](stage-144-hold.md)。动态或同址写继续遵循源序 |
 | 145 复用数值计算 | [数值泛型、唯一推导、映射和归约](stage-145.md)通过[两类应用](stage-145-public.md)与[计量及配对修改](stage-145-hold.md)。五路表计的 SV 综合多 113 个组合单元，字级 RTLIL 不变；归约形式和生成路径要一起选 |
-| 146 复现反馈错误 | [`xdl bench`](stage-146.md)在同步单钟模型上执行反馈激励、计分和交叉覆盖。[错票](stage-146-hold.md)从 46 拍缩至 5 拍，按保留步骤重新计算回执，仍定位到同一笔错误 |
+| 146 复现反馈错误 | [`xumi bench`](stage-146.md)在同步单钟模型上执行反馈激励、计分和交叉覆盖。[错票](stage-146-hold.md)从 46 拍缩至 5 拍，按保留步骤重新计算回执，仍定位到同一笔错误 |
 | 147 反复验证修改 | [单函数编译](stage-147-compile.md)、[输入分片](stage-147-jit.md)和[可选撤回点](stage-147-edit.md)。21 次交错请求中计划命中从 4 到 9。原地改写、坏镜像和失败捕获都重新核对；每次从初态执行 |
 | 148 选择流组件 | [七项收录](stdlib-plan.md#第-148-阶段的收录决定)使标准库从 32 项增至 39 项。带缓存汇合不能替代组合汇合。[整字同步读新值](stage-148-ram-mapping.md)在深度 255、256 上，双 RTL 和字级 RTLIL 均能推断一块 RAM |
 | 149 选择存储 | [`memory select`](stage-149.md)在稀疏写下选出并行 46 拍，在密集冲突下选出分银行 64 拍。实际实现由用户指定；[外部宏](stage-149-macro.md)要求显式授权与有效模型 |

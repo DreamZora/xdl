@@ -32,7 +32,7 @@ impl Drop for Work {
 impl Work {
     fn new() -> Self {
         let path = std::env::temp_dir().join(format!(
-            "xdl-select-{}-{}",
+            "xumi-select-{}-{}",
             std::process::id(),
             std::thread::current().name().unwrap()
         ));
@@ -46,7 +46,7 @@ impl Work {
         fs::write(self.0.join(name), text).unwrap();
     }
     fn invoke(&self, args: &[&str], status: i32, reason: &str) -> Value {
-        let output = Command::new(env!("CARGO_BIN_EXE_xdl"))
+        let output = Command::new(env!("CARGO_BIN_EXE_xumi"))
             .current_dir(&self.0)
             .env_clear()
             .args(["memory", "select", "plan", "--requests", "requests"])
@@ -177,7 +177,7 @@ fn rebuild_detects_equal_cost_workload_changes_and_stale_deliveries() {
     work.save("requests", &REQUESTS.replace("305419896", "305419897"));
     work.invoke(&check, 1, "stale chosen/selection.lock");
     work.save("requests", REQUESTS);
-    for entry in ["table.xdl", "table.json", "selection.lock"] {
+    for entry in ["table.xum", "table.json", "selection.lock"] {
         let file = work.0.join("chosen").join(entry);
         let original = fs::read(&file).unwrap();
         fs::write(&file, "old").unwrap();

@@ -1,4 +1,4 @@
-"""Co-simulate the independent verilog-uart receiver and XDL SoC."""
+"""Co-simulate the independent verilog-uart receiver and Xumi SoC."""
 from pathlib import Path
 
 from experiments.r8.hardware import pins

@@ -1,1 +1,1 @@
-"""Host-side acceptance for xdl vendor."""
+"""Host-side acceptance for xumi vendor."""

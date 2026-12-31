@@ -1,4 +1,4 @@
-"""Move the leaf library physically without editing an importing XDL file."""
+"""Move the leaf library physically without editing an importing Xumi file."""
 import argparse
 from hashlib import sha256
 import json
@@ -42,7 +42,7 @@ def check(work, binary):
     original, old_hw = compile_at(work, binary, args, "old")
     (work / "relocated").mkdir()
     (work / "primitives").rename(work / "relocated/arith")
-    args[-1] = "math.mul=relocated/arith/entry.xdl"
+    args[-1] = "math.mul=relocated/arith/entry.xum"
     moved, new_hw = compile_at(work, binary, args, "new")
     if old_hw != new_hw or original["outputs"]["sv"] == moved["outputs"]["sv"]:
         raise ValueError("expected only source comments to change in SV")

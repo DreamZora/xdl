@@ -7,7 +7,7 @@ import re
 import shutil
 
 from extensions.ihp.sg13g2.engine.timing.sg13g2 import LIBRARIES, LIBRARY_PREFIX, REGISTER
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage5.runner import edit
 from ..stage7a.runner import invoke
 from ..stage7d.measure import digest
@@ -18,9 +18,9 @@ from . import DUT, HERE, PROJECT, reference
 
 
 FAULTS = {
-    "drop": ("Toggle.xdl", "waiting & take", "waiting & 1"),
-    "busy": ("Toggle.xdl", "drive ready = space", "drive ready = space | req"),
-    "count": ("EventMeter.xdl", "take & link.pending", "link.pending"),
+    "drop": ("Toggle.xum", "waiting & take", "waiting & 1"),
+    "busy": ("Toggle.xum", "drive ready = space", "drive ready = space | req"),
+    "count": ("EventMeter.xum", "take & link.pending", "link.pending"),
 }
 
 
@@ -97,13 +97,13 @@ def trial(root, compiler, name, events):
     work.mkdir()
     clean = name == "original"
     sources = {}
-    for src in ("EventMeter.xdl", "Toggle.xdl"):
+    for src in ("EventMeter.xum", "Toggle.xum"):
         body = (PROJECT / src).read_text()
         if not clean and FAULTS[name][0] == src:
             body = edit(body, *FAULTS[name][1:])
         (work / src).write_text(body)
         sources[src] = digest(work / src)
-    command = [compiler, "EventMeter.xdl", "--lib", "Toggle.xdl"]
+    command = [compiler, "EventMeter.xum", "--lib", "Toggle.xum"]
     observed = interpret(work, command, events, clean)
     mismatches = [dict(event=n, expected=outputs(want), actual=actual)
                   for n, ((_, want), actual) in enumerate(zip(events, observed, strict=True), 1)
@@ -112,11 +112,11 @@ def trial(root, compiler, name, events):
     bench.prepare(work, DUT, events)
     files = {key: hardware(work, command, key, observed) for key in FILES}
     if clean:
-        file = work / "Toggle.xdl"
+        file = work / "Toggle.xum"
         file.write_text(edit(file.read_text(), "arrived != ack", "req != ack"))
         failed = invoke(work, command, "--emit", "rtlil")
         require(failed.returncode == 1 and not failed.stdout and "E_CDC" in failed.stderr, failed.stderr)
-        shutil.copyfile(PROJECT / "Toggle.xdl", file)
+        shutil.copyfile(PROJECT / "Toggle.xum", file)
     return dict(sources=sources, first=mismatches[0] if mismatches else None, errors=len(mismatches),
                 stimuli=digest(work / "events.bin"), files=files), observed
 

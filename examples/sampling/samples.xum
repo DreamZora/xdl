@@ -1,0 +1,5 @@
+library samples {
+    export readout from "typed/readout.xum"
+    private pick from "typed/pick.xum"
+    private slot from "slot.xum"
+}

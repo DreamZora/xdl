@@ -1,0 +1,11 @@
+version = 1
+top = "Rig"
+source = "../../hierarchy_probe/rig/Rig.xum"
+timing = ["../../hierarchy_probe/rig/board.xumt", "../../hierarchy_probe/rig/one.xumt"]
+
+[tests]
+first_frames = "../../project_manifest/rig.jsonl"
+
+[dependencies]
+lanes = { path = "lanes.toml", version = "1.0.0" }
+monitor = { path = "monitor.toml", version = "1.0.0" }

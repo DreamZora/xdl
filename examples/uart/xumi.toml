@@ -1,0 +1,13 @@
+version = 1
+top = "UartTx"
+source = "UartTx.xum"
+libs = ["../fifo2/next.xum"]
+tests = { frames = "short.jsonl" }
+
+[[config]]
+name = "buffered"
+
+[[config]]
+name = "single"
+params = { DIV = 1 }
+tests = { frames = "single.jsonl" }

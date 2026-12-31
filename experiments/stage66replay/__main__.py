@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import shutil
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..evidence import read_bytes, read_json
 from ..stage33b.__main__ import digest, run
 from . import ARCHIVE_REVISION, PCF, SEEDS, stimulus
@@ -33,7 +33,7 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     require(not any(args.out.iterdir()), f"expected empty output directory: {args.out}")
     rows, reference = stimulus()
-    model = Path(os.environ["XDL_ICE_ROOT"]) / "share/yosys/ice40/cells_sim.v"
+    model = Path(os.environ["XUMI_ICE_ROOT"]) / "share/yosys/ice40/cells_sim.v"
     report = dict(reference=reference, tools=tools(model), images={})
     if args.compare or args.archive:
         expected = read_json(ARCHIVE_REVISION, "experiments/stage66replay/results.json")

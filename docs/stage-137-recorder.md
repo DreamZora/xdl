@@ -1,8 +1,8 @@
 # 第 137 阶段：双入口记录器不再手写跨域位号
 
-在[双入口记录器](../experiments/stage136/README.md#第-137-阶段直接跨域传递记录)里，错误标志和尾标都是 1 位。把记录定义里的这两项交换位置，[原稿](../experiments/stage136/xdl/after/Trial.xdl)仍能编译，却在第 40 个事件把正常数据标为错误。[类型化写法](../experiments/stage136/xdl/typed/Trial.xdl)让缓存、流水、跨域 FIFO 和目的端存储传递同一个 `Item`，不再需要单元素数组或接收端的四段手写位号。
+在[双入口记录器](../experiments/stage136/README.md#第-137-阶段直接跨域传递记录)里，错误标志和尾标都是 1 位。把记录定义里的这两项交换位置，[原稿](../experiments/stage136/xumi/after/Trial.xum)仍能编译，却在第 40 个事件把正常数据标为错误。[类型化写法](../experiments/stage136/xumi/typed/Trial.xum)让缓存、流水、跨域 FIFO 和目的端存储传递同一个 `Item`，不再需要单元素数组或接收端的四段手写位号。
 
-```xdl
+```xumi
 channel link: async_fifo[Item, 2] from src to dst
 // 源域
 reg stage: Item = Item.zero
@@ -18,7 +18,7 @@ next rear = append ? link.data : rear
 用开发版 `60baa571` 和示例 `f8a2689d` 重建两版。每版在原顺序均通过 6,240 个原生事件和 3,120 步 SV 回放，包含两域同时推进、停钟、背压和复位。两段轨迹合计接受 538 笔，交付 498 笔，复位取消 40 笔，末尾排空。
 
 - 只交换 `error` 与 `last` 声明。原稿的首差是第 19 步沿后（从零计）`error` 应为 0、实为 1，对应原生事件 40。类型化版重排前后各自通过 6,240 个事件，V、SV、RTLIL、门级 RTLIL 各通过 3,120 步。
-- [逻辑槽位合同](../experiments/stage136/xdl/typed/link.json)约定 `error` 在位 1、`last` 在位 0。重排后，外部行为不变，但按旧位号读内部槽位的探针必须调整。`xdl memory --check` 以状态码 2 指出 `Trial.link$slots` 的 `word` 不符；还原顺序后匹配。两种顺序都从 IR 检查五个寄存器、FIFO 读口及接收数据的字段布局，解引用五个复位节点确认值是 0。
+- [逻辑槽位合同](../experiments/stage136/xumi/typed/link.json)约定 `error` 在位 1、`last` 在位 0。重排后，外部行为不变，但按旧位号读内部槽位的探针必须调整。`xumi memory --check` 以状态码 2 指出 `Trial.link$slots` 的 `word` 不符；还原顺序后匹配。两种顺序都从 IR 检查五个寄存器、FIFO 读口及接收数据的字段布局，解引用五个复位节点确认值是 0。
 - 在发送端改传 `pack(stage)` 或另一同宽、同字段的 `Other`，均在发送行报 `E_TYPE`，不生成 SV。漏写 A 的尾标或访问不存在的字段报 `E_FIELD`。恢复后两版都能重建。
 - 同一类型内部交换两个输入标志仍合法。[七种引脚故障](../experiments/stage136/FAULTS.md)逐项与模型首差一致；其中对换标志在保留轨迹第 13 步沿后首次读错 `error`。恢复正确输入后均重新通过 3,000 步。
 

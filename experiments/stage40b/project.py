@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
-from xdl_tools.project import build, digest, ProjectError
+from xumi_tools.project import build, digest, ProjectError
 from ..stage35b import latency, source
 from ..stage40a import source as core40a
 from . import HERE, reference, require, schedule
@@ -13,20 +13,20 @@ from . import HERE, reference, require, schedule
 RADICES = ("8x9", "8")
 HEADER = '''version = 1
 top = "Dispatch"
-source = "Dispatch.xdl"
+source = "Dispatch.xum"
 
 [params]
 L = {lag}
 
 [dependencies]
-probe = {{ path = "probe/xdl.toml", version = "1.0.0" }}
+probe = {{ path = "probe/xumi.toml", version = "1.0.0" }}
 
 [tests]
 latency = "events.jsonl"
 '''
 CHILD = '''version = 1
 top = "Probe"
-source = "Probe.xdl"
+source = "Probe.xum"
 
 [package]
 name = "probe"
@@ -45,17 +45,17 @@ def group(radix):
 
 def generate(directory, radix, *, full=False):
     lag, probe = group(radix)
-    top = (HERE/"Dispatch.xdl").read_text()
+    top = (HERE/"Dispatch.xum").read_text()
     for old, new in (("L: pos = 2", f"L: pos = {lag}"),
                      ("where L >= 2 where L <= 3", f"where L == {lag}")):
         require(top.count(old) == 1, "updated Dispatch template needs a new binding")
         top = top.replace(old, new)
     directory.mkdir(parents=True, exist_ok=False)
     (directory/"probe").mkdir()
-    (directory/"probe/Probe.xdl").write_text(probe)
-    (directory/"probe/xdl.toml").write_text(CHILD)
-    (directory/"Dispatch.xdl").write_text(top)
-    manifest = directory/"xdl.toml"
+    (directory/"probe/Probe.xum").write_text(probe)
+    (directory/"probe/xumi.toml").write_text(CHILD)
+    (directory/"Dispatch.xum").write_text(top)
+    manifest = directory/"xumi.toml"
     manifest.write_text(HEADER.format(lag=lag))
     rows = schedule()
     expected, _ = reference(rows, lag)
@@ -80,13 +80,13 @@ def check_failure(manifest, compiler, code, *, repin=False):
 def verify(directory, radix, compiler, *, full=False):
     manifest = generate(directory, radix, full=full)
     normal = build(manifest, compiler, events=True, write_lock=True)
-    lock = directory/"xdl.lock"
+    lock = directory/"xumi.lock"
     locked = digest(lock)
     lag, _ = group(radix)
     alt, other = group(next(option for option in RADICES if option != radix))
     graph = normal.artifacts["ir"]
     require(graph["definitions"]["Dispatch"]["parameters"] == {"L": lag} and
-            graph["definitions"]["Probe$W$65"]["source"] == "probe/Probe.xdl", "unbound selector")
+            graph["definitions"]["Probe$W$65"]["source"] == "probe/Probe.xum", "unbound selector")
     result = normal.report["units"]["@root"]["traces"]["latency"]
     require(result["checked"] == (8792 if full else 144), result)
 
@@ -99,15 +99,15 @@ def verify(directory, radix, compiler, *, full=False):
         wrong = check_failure(local, compiler, "E_CONSTRAINT")
         require(f"L == {lag} failed" in str(wrong), str(wrong))
         local.write_bytes(manifest.read_bytes())
-        probe = bad/"probe/Probe.xdl"
+        probe = bad/"probe/Probe.xum"
         probe.write_text(other)
         stale = check_failure(local, compiler, "E_LOCK")
-        require(stale.context["changed"] == ["packages", "probe", "sha256", "probe/Probe.xdl"],
+        require(stale.context["changed"] == ["packages", "probe", "sha256", "probe/Probe.xum"],
                 stale.context)
         relock = check_failure(local, compiler, "E_MISMATCH", repin=True)
         require(f"event {2*(2+lag)} signal=grant expected=0 actual=1" in str(relock), str(relock))
         require(digest(bad/lock.name) == locked, "failed update changed lock")
-        probe.write_bytes((directory/"probe/Probe.xdl").read_bytes())
+        probe.write_bytes((directory/"probe/Probe.xum").read_bytes())
         restored = build(local, compiler, events=True, locked=True)
         require(restored.artifacts == normal.artifacts, "restore changed the design")
         require(restored.report["units"]["@root"]["traces"]["latency"] == result,
@@ -120,7 +120,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--radix", choices=RADICES, required=True)
     parser.add_argument("--out", type=Path, required=True, help="new directory")
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--full", action="store_true", help="include all 4,396 cycles")
     args = parser.parse_args()
     print(json.dumps(verify(args.out, args.radix, args.compiler, full=args.full), ensure_ascii=False))

@@ -1,10 +1,10 @@
-把 marker.xdl 从忽略编号的单槽标记器改为 4 槽。只改 sync 块内部，保持其他行和引脚不变。只用普通 XDL，不引入其他模块。
+把 marker.xum 从忽略编号的单槽标记器改为 4 槽。只改 sync 块内部，保持其他行和引脚不变。只用普通 Xumi，不引入其他模块。
 - 上升沿输入 put=1 时将 tag 写入 dst 指定的槽。get=1 时读取 src 指定槽在该沿**之前**的内容，即使同址有写入。
 - 读取的输出在该沿后立即给出。只有 get 且该槽自上次复位后已写，hit 才为 1，value 为对应标记（可为 0）。无读取或槽无效时，两输出为 0。
 - 同步高复位优先，屏蔽读写，使所有槽逻辑无效，输出都为 0。
 - 例：复位后依次在第 2 槽同时读写 7、同时读写 9、仅读第 2 槽、空闲，沿后依次应为 (0,0),(1,7),(1,9),(0,0)。
 
-XDL 语法：在 sync 内声明顺序 reg、ram、port、let、write、next、drive。每个 reg 用 next 且只写一次，右侧读取沿前值。bit 和 uint 是不同类型。无分号，不要声明保留字为变量名。比较可写 dst == 0，按位逻辑 & | !，选择 a ? b : c，嵌套条件显式加括号。寄存器按初始值同步复位；写四个独立 bit 有效标志时可写 next busy0 = busy0 | (put & (dst == 0))。不能用动态下标选普通寄存器，可用三元式多选一。RAM 写法示例：ram words: uint[5] depth 4；port readback = read_old(words, src, get) 得到当沿输出的旧值，未读时保持；write words(dst, tag, put) 复位期间禁止写，RAM 本体不清零，读端口清零。需自己处理有效信息与空闲屏蔽。
+Xumi 语法：在 sync 内声明顺序 reg、ram、port、let、write、next、drive。每个 reg 用 next 且只写一次，右侧读取沿前值。bit 和 uint 是不同类型。无分号，不要声明保留字为变量名。比较可写 dst == 0，按位逻辑 & | !，选择 a ? b : c，嵌套条件显式加括号。寄存器按初始值同步复位；写四个独立 bit 有效标志时可写 next busy0 = busy0 | (put & (dst == 0))。不能用动态下标选普通寄存器，可用三元式多选一。RAM 写法示例：ram words: uint[5] depth 4；port readback = read_old(words, src, get) 得到当沿输出的旧值，未读时保持；write words(dst, tag, put) 复位期间禁止写，RAM 本体不清零，读端口清零。需自己处理有效信息与空闲屏蔽。
 
 各自题包末尾只附以下两条中的一条：
 - 本臂唯一附加要求：4 个数据槽必须使用原生 ram 与 read_old。

@@ -16,7 +16,7 @@ def monitor_test(binary, rows, *, source_root=runner.ROOT):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         cmd = runner.project(work, binary, oracle, source_root=source_root)
-        path = work / "Batch.xdl"
+        path = work / "Batch.xum"
         original = path.read_text()
         expected = events.decode(rows)
         actual = monitor.trace(work, cmd, rows, oracle.OUTPUTS)
@@ -90,7 +90,7 @@ def check(mode, binaries, rows, quick):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--orc", type=Path)
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--quick", action="store_true")
@@ -104,7 +104,7 @@ def main():
     if set(files).intersection(binaries.values()) or len(set(files)) != len(files):
         parser.error("report paths must differ from each other and the executables")
     stamps = {k: digest(p) for k, p in binaries.items()}
-    tools = dict(xdl=version(binaries["interpreter"], "--version"))
+    tools = dict(xumi=version(binaries["interpreter"], "--version"))
     if not args.quick:
         tools.update(yosys=version("yosys", "-V"), iverilog=version("iverilog", "-V"),
                      vvp=version("vvp", "-V"))

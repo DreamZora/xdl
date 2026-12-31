@@ -6,10 +6,10 @@ from pathlib import Path
 from random import Random
 from types import SimpleNamespace
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parents[1]/"examples/stage67/Recovery.xdl"
+SOURCE = HERE.parents[1]/"examples/stage67/Recovery.xum"
 DUT = SimpleNamespace(top="Recovery",
                       inputs=dict.fromkeys("tx_clk rx_clk tx_rst rx_rst offer freeze take lost give_up".split(), 1),
                       outputs=dict(ready=1, safe=1, serial=3, effect=1, total=3, uncertain=1, abandoned=1))

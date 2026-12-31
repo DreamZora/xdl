@@ -1,9 +1,9 @@
-"""Model deadlines and capacity by transaction without inspecting any XDL register."""
+"""Model deadlines and capacity by transaction without inspecting any Xumi register."""
 from collections import Counter, deque
 from hashlib import sha256
 from random import Random
 
-from xdl_tools.project import encoded
+from xumi_tools.project import encoded
 from ..baselines.fixed import directed, result
 from . import STAGES, require
 

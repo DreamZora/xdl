@@ -5,19 +5,19 @@ import json
 import unittest
 from unittest.mock import patch
 
-from xdl_tools.project import digest, resolve
+from xumi_tools.project import digest, resolve
 from . import HERE, PROJECT, events, image, palette, trace
 from .audit import compare, expected_trace, verify_enable
 
 
 class Palette(unittest.TestCase):
     def test_fixture_and_archive(self):
-        resolve(PROJECT/"xdl.toml").verify_lock()
+        resolve(PROJECT/"xumi.toml").verify_lock()
         self.assertEqual((PROJECT/"preview.jsonl").read_text(), trace(list(events())[:24]))
         self.assertEqual((PROJECT/"table/colors.hex").read_text(), image())
         archive = json.loads((HERE/"results.json").read_bytes())
         self.assertEqual(archive["tools"]["bench.sv"], digest(HERE/"bench.sv"))
-        self.assertEqual(archive["base"]["lock"], digest(PROJECT/"xdl.lock"))
+        self.assertEqual(archive["base"]["lock"], digest(PROJECT/"xumi.lock"))
         self.assertEqual(archive["inverted"]["failures"], ["E_LOCK", "E_MISMATCH"])
         self.assertNotEqual(archive["base"]["lock"], archive["inverted"]["lock"])
         for alt, key in enumerate(("base", "inverted")):

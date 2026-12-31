@@ -151,7 +151,7 @@ def exercise(work, compiler, case, collisions, standard):
     top = case.name
     family = "std" if standard else "trial"
     root = standard or HERE.parent / "lib"
-    filename = f"{top}.xdl"
+    filename = f"{top}.xum"
     app = work / filename
     tool = [compiler, filename]
     command = [*tool, "--library-root", root]
@@ -187,7 +187,7 @@ def exercise(work, compiler, case, collisions, standard):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--standard", type=Path, help="explicit standard root containing std.memory")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)

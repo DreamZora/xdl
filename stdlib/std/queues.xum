@@ -1,0 +1,7 @@
+library queues {
+    export delay from "delay.xum"
+    export fifo from "fifo.xum"
+    private fifo_pair from "fifo_pair.xum"
+    private fifo_ring from "fifo_ring.xum"
+    export sync_fifo from "sync_fifo.xum"
+}

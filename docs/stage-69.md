@@ -1,6 +1,6 @@
 # 69　时序报告中的常量、未用输入和动态端点
 
-**同一份 [Recovery](../examples/stage67/Recovery.xdl) 现在可在三种模式下交付双时钟时序报告。** [F44](language-feedback.md#f44-常量输出与动态端点缺失) 的旧包会拒绝两种含固定输出的配置。新版保留每位的生效条件和原始工具告警，只计量有动态起止点的路径。另用[三文件工程](stage-69multi.md)验证同一个端口可以同时含固定、复位后固定和动态的数据位。
+**同一份 [Recovery](../examples/stage67/Recovery.xum) 现在可在三种模式下交付双时钟时序报告。** [F44](language-feedback.md#f44-常量输出与动态端点缺失) 的旧包会拒绝两种含固定输出的配置。新版保留每位的生效条件和原始工具告警，只计量有动态起止点的路径。另用[三文件工程](stage-69multi.md)验证同一个端口可以同时含固定、复位后固定和动态的数据位。
 
 ## 69a　复现与升级
 
@@ -10,7 +10,7 @@
 
 ## 69b　逐位判定和报告
 
-[位级证据](../extensions/ihp/sg13g2_v13/engine/dual/endpoints.py)将主钟之外的每个端口位分到一组。原来的主钟清单、时序预算、映射网表和 SDC 都保留。新版报告格式为 `xdl-dual-v2`。
+[位级证据](../extensions/ihp/sg13g2_v13/engine/dual/endpoints.py)将主钟之外的每个端口位分到一组。原来的主钟清单、时序预算、映射网表和 SDC 都保留。新版报告格式为 `xumi-dual-v2`。
 
 - `endpoint_inventory.ports` 逐位给出方向、位号、时钟、状态、固定值、生效条件和依据。动态位为 `timed`，必须实际出现在从管脚反向恢复的[动态路径表](../extensions/ihp/sg13g2_v13/engine/dual/inventory.py)中。
 - `constant` 位沿顶层 IR 的常量、别名、位选、切片和拼接逐位取证，再核对映射后的物理值。字面常量从初态就成立。若经过被优化掉的寄存器，`removed_registers` 还须给出同域同步复位值和下一状态均为相同常量的证明、真实时钟、有效电平和逻辑复位负载。只在首次有效复位沿后采用该证明，初值仍标为未知。寄存器即使在此之前已经碰巧写入该值，工具也不提前采用保证。
@@ -36,19 +36,19 @@
 
 ## 从仓库根复测
 
-使用 Python 3.11+、Yosys 0.52、OpenSTA 2.0.17 和[三份固定 SG13G2 Liberty](stage-57.md)。`XDL_LIBERTY` 指向工艺库目录。只执行可信本地工具。下面的单例显式选择新目录和新锁。
+使用 Python 3.11+、Yosys 0.52、OpenSTA 2.0.17 和[三份固定 SG13G2 Liberty](stage-57.md)。`XUMI_LIBERTY` 指向工艺库目录。只执行可信本地工具。下面的单例显式选择新目录和新锁。
 
 ```sh
 set -eu
-compiler=target/release/xdl
+compiler=target/release/xumi
 pkg=extensions/ihp/sg13g2_v13
 work=$(mktemp -d)
-"$compiler" --extension "$pkg" --emit extension-lock -o "$work/xdl.lock"
+"$compiler" --extension "$pkg" --emit extension-lock -o "$work/xumi.lock"
 run_recovery() {
-    python3 -m xdl_tools extensions --extension "$pkg" --locked "$work/xdl.lock" \
-        --run ihp.sg13g2:dual -- examples/stage67/Recovery.xdl -P MODE=1 \
-        --compiler "$compiler" --liberty "$XDL_LIBERTY" \
-        --timing experiments/stage67area/budgets.xdlt \
+    python3 -m xumi_tools extensions --extension "$pkg" --locked "$work/xumi.lock" \
+        --run ihp.sg13g2:dual -- examples/stage67/Recovery.xum -P MODE=1 \
+        --compiler "$compiler" --liberty "$XUMI_LIBERTY" \
+        --timing experiments/stage67area/budgets.xumt \
         --relation experiments/stage67area/related.toml "$@"
 }
 run_recovery --out "$work/layout"

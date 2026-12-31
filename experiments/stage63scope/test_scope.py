@@ -80,7 +80,7 @@ class Scope(unittest.TestCase):
         for port, s in data.items():
             clock = root["domains"][s["domain"]]["clock"]
             lines.append(f"    {s['role']} {port} relative rising({clock}) min 0.1ns max 0.2ns")
-        path = work / "base.xdlt"
+        path = work / "base.xumt"
         path.write_text("\n".join(lines + ["}", ""]))
         timed = [*cmd, "--timing", path.name]
         report = emit(work, timed, "timing")
@@ -97,7 +97,7 @@ class Scope(unittest.TestCase):
                 line = f"    input {pin} relative rising({clock}) min 0.1ns max 0.2ns"
                 path.write_text("\n".join(lines + [line, "}", ""]))
                 diagnostic = rejected(work, [*timed, "--emit", "timing"], "E_TIMING_TARGET")
-                self.assertIn(f"base.xdlt:{len(lines)+1}:11: E_TIMING_TARGET:", diagnostic)
+                self.assertIn(f"base.xumt:{len(lines)+1}:11: E_TIMING_TARGET:", diagnostic)
                 self.assertIn(f"expected a data input port, got {root['module']}.{pin} ", diagnostic)
 
     def test_illegal_sharing_and_hierarchy(self):
@@ -110,12 +110,12 @@ class Scope(unittest.TestCase):
             "same_edge": shared("rising(ca) reset async_sync high(rst)"),
         }.items():
             with self.subTest(name=name):
-                self.check_error({"Shared.xdl": text}, "incompatible sharing of reset rst")
+                self.check_error({"Shared.xum": text}, "incompatible sharing of reset rst")
         for reset in ("async low", "sync high"):
             with self.subTest(reset=reset):
-                self.check_error({"Pair.xdl": read("Pair"), "Lane.xdl": read("Lane").replace("sync low", reset)},
+                self.check_error({"Pair.xum": read("Pair"), "Lane.xum": read("Lane").replace("sync low", reset)},
                                  "a.clear_n requires reset " + reset)
-        self.check_error({"Short.xdl": read("Short").replace("drive q = held", "drive q = rst | held")},
+        self.check_error({"Short.xum": read("Short").replace("drive q = held", "drive q = rst | held")},
                          "reset used as data")
 
     def check_error(self, sources, reason):

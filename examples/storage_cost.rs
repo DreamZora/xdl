@@ -2,7 +2,7 @@
 //! stdout is raw CSV. Percentiles and plan details go to stderr.
 use num_bigint::BigUint;
 use std::{collections::BTreeMap, time::Instant};
-use xdl::{
+use xumi::{
     project::{Build, Project},
     sim::{Interpreter, SimulationPlan, Values},
 };
@@ -12,7 +12,7 @@ const WARMUP: usize = 1 + DEPTH;
 const ROUNDS: usize = 101;
 
 fn build(image: bool) -> Build {
-    let mut source = include_str!("storage/ram.xdl").to_owned();
+    let mut source = include_str!("storage/ram.xum").to_owned();
     let mut images = BTreeMap::new();
     if image {
         let decl = "ram cells: uint[W] depth D";
@@ -23,8 +23,8 @@ fn build(image: bool) -> Build {
     let params = [("W".into(), 32u32.into()), ("D".into(), DEPTH.into())].into();
     Project::default()
         .build_with_images(
-            &[("ram.xdl".into(), source)].into(),
-            "ram.xdl",
+            &[("ram.xum".into(), source)].into(),
+            "ram.xum",
             &params,
             &[],
             &images,

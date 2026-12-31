@@ -8,13 +8,18 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.evidence import snapshot
 from experiments.stage72 import require
 from experiments.stage165 import judge, packets
 from experiments.stage165.replay import packet
 from experiments.stage165.trial import Trial
 
 HERE = Path(__file__).resolve().parent
-VERSIONS = {"full": "bb8bf842", "lean": "b1a3b75f"}
+VERSIONS = {
+    "full": "bb8bf842a9e3d8b440dd08a9cf6318d8fec6929682c7eef9a0a8ef9136c5add3",
+    "lean": "b1a3b75facfaa8f5dcf72fc89b2cae73e1d2caef1db6890c7a357e8dea6d8293",
+}
+FOLLOWUP = "265ad250ff75e9c35dd807deae3e951fd04964abd518941be6beb7c54927cfa8"
 EXTRA = {"dsp": "feature", "queue": "fix", "layout": "refactor", "newdesign": "create"}
 
 
@@ -54,15 +59,12 @@ def assignments(followup):
 
 
 def freeze_skills(work, followup):
+    # These three skill editions predate Xumi. Retain their exact text and paths.
     directory = ".agents/skills/xdl"
-    versions = dict(VERSIONS, lean="265ad250") if followup else VERSIONS
+    versions = dict(VERSIONS, lean=FOLLOWUP) if followup else VERSIONS
     for arm, revision in versions.items():
-        tree = f"{revision}:{directory}"
-        paths = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", tree], text=True)
-        for name in paths.splitlines():
-            path = work / arm / name
-            path.parent.mkdir(exist_ok=True, parents=True)
-            path.write_bytes(subprocess.check_output(["git", "show", f"{tree}/{name}"]))
+        with snapshot(revision, directory) as root:
+            shutil.copytree(root / directory, work / arm)
 
 
 def create(exe, work, followup):
@@ -99,7 +101,7 @@ def preflight(exe, work, followup):
                 trial = Trial(spec, json.loads(Path("review.json").read_text()))
                 require(not trial.ordinary()[0], job)
                 solution = project(job["domain"]) / job["task"] / "solution"
-                for src in solution.glob("*.xdl"):
+                for src in solution.glob("*.xum"):
                     require(src.name in spec["edit"], src)
                     shutil.copyfile(src, Path("draft") / src.name)
                 ok, details = trial.ordinary()

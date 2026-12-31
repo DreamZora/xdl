@@ -3,8 +3,8 @@ name = "loom.local"
 version = "1.0.0"
 
 [files]
-index = "Wires.xdl"
-interleave = "Interleave.xdl"
+index = "Wires.xum"
+interleave = "Interleave.xum"
 switch = "LaneSwitch.v"
 
 [libraries]

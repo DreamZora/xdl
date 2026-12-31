@@ -11,13 +11,13 @@
 
 ## 直接发出三个请求
 
-只需 `xdl` 和 [试用库](lib/trial/credit.xdl)，从仓库根运行：
+只需 `xumi` 和 [试用库](lib/trial/credit.xum)，从仓库根运行：
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage148credit
-"$x" "$d/readback.xdl" --library-root "$d/lib" --sim "$d/short.jsonl"
-"$x" "$d/audio.xdl" --library-root "$d/lib" -P D=4 -P W=17 --emit sv
+"$x" "$d/readback.xum" --library-root "$d/lib" --sim "$d/short.jsonl"
+"$x" "$d/audio.xum" --library-root "$d/lib" -P D=4 -P W=17 --emit sv
 ```
 
 [十二拍](short.jsonl)中第 2～4 拍依次申请标签 0、1、2，第 5～7 拍反向返回。第 8 拍重复返回 0，拒绝覆盖。第 9 拍沿前虽然 `available=0`，已有结果 11 交付，因此仍能发出下一笔并重用标签 0。全部交付顺序为 11、12、13、255。只在非复位沿前检查握手；`after` 重新计算输入所对应的新状态，不能当成第二次接受。
@@ -29,7 +29,7 @@ d=experiments/stage148credit
 ```sh
 python3 -m experiments.stage148credit "$x"
 python3 -m experiments.stage148credit "$x" --isolated
-jit=target/static-orc/x86_64-unknown-linux-gnu/release/xdl
+jit=target/static-orc/x86_64-unknown-linux-gnu/release/xumi
 python3 -m experiments.stage148credit "$jit" --static-orc
 ```
 

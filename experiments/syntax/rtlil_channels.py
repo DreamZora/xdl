@@ -27,7 +27,7 @@ def pointer(b, name, bits, advance, timing):
 def emit(b, name, channel, clocks):
     src = clocks[channel.source]
     dst = clocks[channel.destination]
-    prefix = f"xdl${name}$cdc$"
+    prefix = f"xumi${name}$cdc$"
     ready, valid = b.ref(name + ".ready"), b.ref(name + ".valid")
     push = b.binary("$and", ready, b.expr(channel.offer))
     pop = b.binary("$and", valid, b.expr(channel.accept))

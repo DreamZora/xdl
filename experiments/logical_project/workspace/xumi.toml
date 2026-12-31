@@ -1,0 +1,11 @@
+version = 1
+top = "PipeAdd"
+source = "PipeAdd.xum"
+timing = ["io.xumt"]
+
+[libraries]
+"common.pack" = "lib/pack.xum"
+
+[dependencies]
+low = { path = "low/xumi.toml", version = "1.0.0" }
+high = { path = "high/xumi.toml", version = "1.0.0" }

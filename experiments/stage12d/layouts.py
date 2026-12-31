@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 HERE = Path("experiments/stage12d")
-TOOL = [sys.executable, "-m", "xdl_tools.wiring"]
+TOOL = [sys.executable, "-m", "xumi_tools.wiring"]
 # Independent, low lane first. Absolute offsets and masks are not read from the contract.
 WORDS = {
     "Pixel": ("video", dict(strength=8, x=3, y=3, last=1)),
@@ -72,7 +72,7 @@ def synthesize(work, compiler, name, fields):
     top = "Layout_" + name
     reads = dict(sv="read_verilog -sv", v="read_verilog", rtlil="read_rtlil", gates="read_rtlil")
     for fmt, read in reads.items():
-        run([compiler, name + ".xdl", "--emit", fmt, "-o", "dut." + fmt], cwd=work)
+        run([compiler, name + ".xum", "--emit", fmt, "-o", "dut." + fmt], cwd=work)
         run(["yosys", "-q", "-p", f"{read} dut.{fmt}; hierarchy -check -top {top}; "
              f"synth -top {top} -flatten -noabc; check -assert; write_json synth.json"], cwd=work)
         audit(json.loads((work / "synth.json").read_text())["modules"][top], fields)
@@ -82,7 +82,7 @@ def synthesize(work, compiler, name, fields):
 def exercise(work, compiler, hardware):
     result = {}
     for name, (group, fields) in WORDS.items():
-        path = work / (name + ".xdl")
+        path = work / (name + ".xum")
         text = run([*TOOL, "layout", HERE / (group + ".json"), name]).stdout
         for index in range(len(fields)):
             if f"#/layouts/{name}/fields/{index}" not in text:

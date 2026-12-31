@@ -1,12 +1,12 @@
 //! The compiled DAG stays small. Count expanded paths independently and vary
 //! one resource at a time, including the last legal byte/record/site/check.
 use std::collections::BTreeMap;
-use xdl::project::{Build, Project};
-use xdl::sim::EventInterpreter;
+use xumi::project::{Build, Project};
+use xumi::sim::EventInterpreter;
 
 type Sources = BTreeMap<String, String>;
-const TOP: &str = "top.xdl";
-const BOARD: (&str, &str) = ("board.xdlt", "timing for Top { clock c = 10ns }");
+const TOP: &str = "top.xum";
+const BOARD: (&str, &str) = ("board.xumt", "timing for Top { clock c = 10ns }");
 
 #[derive(Default)]
 struct Root {
@@ -29,7 +29,7 @@ fn tree(depth: usize, root: Root) -> Sources {
 }}"
         )
     }
-    let mut src = Sources::from([("L0.xdl".into(), wrap("L0", "y", "drive y=!!x"))]);
+    let mut src = Sources::from([("L0.xum".into(), wrap("L0", "y", "drive y=!!x"))]);
     let mut child = "L0".to_owned();
     for level in 1..=depth {
         let a = "a".repeat(if level == depth { 1 + root.extend_a } else { 1 });
@@ -37,7 +37,7 @@ fn tree(depth: usize, root: Root) -> Sources {
         if level < depth {
             child = format!("L{level}");
             body.push_str("drive y=b.y");
-            src.insert(format!("{child}.xdl"), wrap(&child, "y", &body));
+            src.insert(format!("{child}.xum"), wrap(&child, "y", &body));
             continue;
         }
         let mut input = "b.y".to_owned();
@@ -82,7 +82,7 @@ fn controlled_tree_has_distinct_paths_and_a_shared_leaf() {
 }
 
 // Avoid dumping a million records if a guard stops working.
-fn rejection<T>(result: xdl::Result<T>) -> xdl::Error {
+fn rejection<T>(result: xumi::Result<T>) -> xumi::Error {
     let Err(error) = result else {
         panic!("one over the limit was accepted")
     };
@@ -227,7 +227,7 @@ fn timing_sites_names_and_constraints() {
                     "timing for Top.b.b.b.b.b.b.b.b {{\n{}}}",
                     checks((256 + offset) as usize)
                 );
-                files.extend([("all.xdlt", all.as_str()), ("last.xdlt", extra.as_str())]);
+                files.extend([("all.xumt", all.as_str()), ("last.xumt", extra.as_str())]);
             }
             let (src, sites) = budget.input(offset);
             let plain = Project::default()
@@ -240,7 +240,7 @@ fn timing_sites_names_and_constraints() {
                 let err = rejection(result);
                 assert_eq!(err.code, "E_LIMIT");
                 if matches!(budget, Budget::Checks) {
-                    assert_eq!(err.source.as_deref(), Some("last.xdlt"));
+                    assert_eq!(err.source.as_deref(), Some("last.xumt"));
                     assert_eq!(
                         err.context.unwrap().instance.as_deref(),
                         Some("Top.b.b.b.b.b.b.b.b")

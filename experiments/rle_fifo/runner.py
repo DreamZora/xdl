@@ -18,7 +18,7 @@ from ..syntax.verify_rtl import check_language, run, write_dut, yosys_read
 from .oracle import audit, suite
 
 TARGETS = ("sv", "v", "rtlil", "gates")
-WRAPPER = "examples/rle_fifo/BufferedRle.xdl"
+WRAPPER = "examples/rle_fifo/BufferedRle.xum"
 # The short pair of identical frames does not expose the boundary mutation
 # after adding a FIFO. Six adjacent one-byte frames force both queues full.
 DIFFERENCES = {
@@ -40,9 +40,9 @@ DIFFERENCES = {
                         3: (5, "after", "valid_out", 1, 0)},
 }
 EXTRA = {
-    "wrap": ("Rle.xdl", "(count0 != MAX_RUN)", "(count0 != 0)"),
-    "flag_bypass": ("BufferedRle.xdl", "drive last_out = front.last", "drive last_out = encoder.last_out"),
-    "advance_blocked": ("fifo.xdl", "let pop = valid & ready_out", "let pop = valid"),
+    "wrap": ("Rle.xum", "(count0 != MAX_RUN)", "(count0 != 0)"),
+    "flag_bypass": ("BufferedRle.xum", "drive last_out = front.last", "drive last_out = encoder.last_out"),
+    "advance_blocked": ("fifo.xum", "let pop = valid & ready_out", "let pop = valid"),
 }
 
 
@@ -51,7 +51,7 @@ def spec(depth):
         return rle
     fifo = f"Fifo$W$17$D${depth}"
     graph = {"BufferedRle": dict(encoder="Rle", queue=fifo), "Rle": {}, fifo: {}}
-    files = (WRAPPER, *rle.SOURCES, "examples/storage/fifo.xdl")
+    files = (WRAPPER, *rle.SOURCES, "examples/storage/fifo.xum")
     return SimpleNamespace(SOURCES=files, GRAPH=graph, INPUTS=rle.INPUTS, OUTPUTS=rle.OUTPUTS)
 
 
@@ -131,7 +131,7 @@ def verify(binary, depth, name=None, quick=False):
     case = interface(circuit, rows)
     text = vectors_text(case)
     fault, stats = None, {}
-    with TemporaryDirectory(prefix="xdl-rle-fifo-") as tmp:
+    with TemporaryDirectory(prefix="xumi-rle-fifo-") as tmp:
         work = Path(tmp)
         command = project(work, binary, circuit)
         if depth:

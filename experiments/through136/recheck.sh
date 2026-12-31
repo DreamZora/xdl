@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Host-side tests. Pass the unpacked program, never a command that builds it.
 set -euo pipefail
-x=$(realpath "${1:?usage: recheck.sh KIT/xdl GROUP OUT}")
+x=$(realpath "${1:?usage: recheck.sh KIT/xumi GROUP OUT}")
 group=${2:?choose a group from README.md}
 out=${3:?use a fresh results directory}
 mkdir "$out"
 out=$(realpath "$out")
-export PYTHONDONTWRITEBYTECODE=1 XDL_COMPILER="$x" XDL="$x" XDL_EDITOR_COMPILER="$x"
+export PYTHONDONTWRITEBYTECODE=1 XUMI_COMPILER="$x" XUMI="$x" XUMI_EDITOR_COMPILER="$x"
 check() {
     local name=$1
     shift
@@ -82,25 +82,25 @@ case "$group" in
         ;;
     physical)
         check placement python3 -m experiments.stage135.recheck --compiler "$x" \
-            --tools "${XDL_PHYSICAL_TOOLS:?supply a toolchain TOML}" \
-            --chipdb "$XDL_ICE_ROOT/share/nextpnr" --out "$out/placement"
-        check joint python3 -m experiments.through136.compare "$x" "$XDL_PHYSICAL_TOOLS" "$XDL_ICE_ROOT/share/nextpnr"
-        check recorder python3 -m experiments.stage136 "$out/recorder" --compiler "$x" --language xdl
+            --tools "${XUMI_PHYSICAL_TOOLS:?supply a toolchain TOML}" \
+            --chipdb "$XUMI_ICE_ROOT/share/nextpnr" --out "$out/placement"
+        check joint python3 -m experiments.through136.compare "$x" "$XUMI_PHYSICAL_TOOLS" "$XUMI_ICE_ROOT/share/nextpnr"
+        check recorder python3 -m experiments.stage136 "$out/recorder" --compiler "$x" --language xumi
         check framed python3 -m experiments.stage136.framed "$out/framed" --compiler "$x"
         ;;
     devices)
         check mapping bash experiments/stage135mapping/check.sh "$x" "$(command -v yosys)" \
-            "$(command -v yosys-abc)" "$(command -v iverilog)" "$(command -v vvp)" "$XDL_ICE_ROOT/share/yosys"
+            "$(command -v yosys-abc)" "$(command -v iverilog)" "$(command -v vvp)" "$XUMI_ICE_ROOT/share/yosys"
         check replay bash experiments/stage135replay/check.sh "$x" "$(command -v yosys)" \
             "$(command -v iverilog)" "$(command -v vvp)"
         check timing bash experiments/stage135timing/recheck.sh "$x"
         check packages python3 -m experiments.stage135packages.isolate --exe "$x" \
-            --ice-root "$XDL_ICE_ROOT" --eda-root "$EDA_ROOT" --nextpnr "$NEXTPNR" \
-            --icestorm "$ICESTORM" --liberty "$XDL_LIBERTY"
+            --ice-root "$XUMI_ICE_ROOT" --eda-root "$EDA_ROOT" --nextpnr "$NEXTPNR" \
+            --icestorm "$ICESTORM" --liberty "$XUMI_LIBERTY"
         ;;
     coverage)
         check coverage bash experiments/stage135timing/coverage/audit.sh "$x" \
-            "${XDL_COVERAGE_INPUTS:?supply the four routed coverage cases}"
+            "${XUMI_COVERAGE_INPUTS:?supply the four routed coverage cases}"
         ;;
     static)
         check catalog sh experiments/stage125/standalone.sh "$x"

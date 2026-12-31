@@ -36,7 +36,7 @@ def digest(path):
 
 def package_files(package):
     return {name: digest(package / name) for name in
-            ("package.toml", "Wires.xdl", "Interleave.xdl", "LaneSwitch.v")}
+            ("package.toml", "Wires.xum", "Interleave.xum", "LaneSwitch.v")}
 
 
 def inputs(i):
@@ -68,11 +68,11 @@ def replay(directory, *sources):
 
 
 def ordinary(compiler, top):
-    # Copy only the two ordinary XDL library files, without manifest or cell.
+    # Copy only the two ordinary Xumi library files, without manifest or cell.
     directory = top.parent
-    for name in ("Interleave.xdl", "Wires.xdl"):
+    for name in ("Interleave.xum", "Wires.xum"):
         shutil.copy(PACKAGE / name, directory)
-    command = [compiler, top.name, "--library", "loom.local.wires=Wires.xdl"]
+    command = [compiler, top.name, "--library", "loom.local.wires=Wires.xum"]
     isolated = dict(cwd=directory, env={"PATH": "/nonexistent"})
     rtl = run(*command, "--emit", "v", **isolated)
     (directory / "plain.v").write_text(rtl)
@@ -128,7 +128,7 @@ def hardware(directory, package, wrong):
 
 
 def bind(compiler, top, package, directory, *, select=False, wrong=False):
-    command = [sys.executable, "-m", "xdl_tools", "bind", top, "--compiler", compiler,
+    command = [sys.executable, "-m", "xumi_tools", "bind", top, "--compiler", compiler,
                "--extension", package, "--device", "loom4"]
     if select:
         command.extend(["--select", BINDING])
@@ -166,12 +166,12 @@ def bind(compiler, top, package, directory, *, select=False, wrong=False):
 
 def exercise(compiler, root):
     results = {"package_sha256": package_files(PACKAGE)}
-    original = (EXAMPLE / "Braid.xdl").read_text()
+    original = (EXAMPLE / "Braid.xum").read_text()
     require(original.count("Lanes") == 2, "missing caller alias")
     for alias in ("Lanes", "Alternate"):
         directory = root / alias
         directory.mkdir()
-        top = directory / "Braid.xdl"
+        top = directory / "Braid.xum"
         top.write_text(original.replace("Lanes", alias))
         results[alias] = ordinary(compiler, top)
         for mode in ("auto", "selected"):
@@ -183,13 +183,13 @@ def exercise(compiler, root):
     manifest = faulty / "package.toml"
     manifest.write_text(manifest.read_text().replace("P =", "TEMP =")
                         .replace("Q =", "P =").replace("TEMP =", "Q ="))
-    results["crossed"] = bind(compiler, root / "Lanes/Braid.xdl", faulty, root / "fault", wrong=True)
+    results["crossed"] = bind(compiler, root / "Lanes/Braid.xum", faulty, root / "fault", wrong=True)
     return results
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
@@ -197,7 +197,7 @@ def main():
     with TemporaryDirectory() as work:
         results = exercise(compiler, Path(work))
     require(digest(compiler) == identity, "compiler changed during acceptance")
-    results["tools"] = {"xdl_sha256": identity, "yosys": run("yosys", "-V").strip(),
+    results["tools"] = {"xumi_sha256": identity, "yosys": run("yosys", "-V").strip(),
                         "icarus": run("iverilog", "-V").splitlines()[0]}
     text = json.dumps(results, indent=2, sort_keys=True) + "\n"
     if args.json:

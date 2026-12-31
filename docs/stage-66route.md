@@ -4,7 +4,7 @@
 
 ## 输入与核对
 
-[事前判据](../experiments/stage66route/README.md)固定了器件、引脚和种子。[重建入口](../experiments/stage66route/__init__.py)沿用 64e 的三个 XDL 文件和[时序预算](../experiments/stage64ram/budgets.xdlt)。给 `xdl` 显式传入 `extensions/ice40/ram`，生成锁。工具宿主验锁后调用 `ice40.ram:map`，核对来源、IR、字级 RTLIL、原始网表和两份映射输出与 64e 一致。六项摘要见[归档](../experiments/stage66route/results.json)。
+[事前判据](../experiments/stage66route/README.md)固定了器件、引脚和种子。[重建入口](../experiments/stage66route/__init__.py)沿用 64e 的三个 Xumi 文件和[时序预算](../experiments/stage64ram/budgets.xumt)。给 `xumi` 显式传入 `extensions/ice40/ram`，生成锁。工具宿主验锁后调用 `ice40.ram:map`，核对来源、IR、字级 RTLIL、原始网表和两份映射输出与 64e 一致。六项摘要见[归档](../experiments/stage66route/results.json)。
 
 - 两个时钟分别约束到发送端口 `tx_clk` 的 10 ns 和接收端口 `rx_clk` 的 20 ns。只把这两条主钟意图写入 SDC。此处的频率不包括输入输出预算、复位窗口、保持、跨域关系或亚稳性分析。
 - 每次由 nextpnr-ice40 0.9-3 的 heap 布局和 router1 布线。按 IceStorm TQ144 引脚表反查 [PCF](../experiments/stage66route/design.pcf) 规定的 65 个位置，并核对每一位的外部连接。52 脚接发送时钟，61 脚接接收时钟。这套试验分配没有对应的实板。
@@ -36,10 +36,10 @@ python3 -m unittest discover -s experiments/stage66route -t .
 cargo build --release --locked
 . target/p38/env.sh
 work=$(mktemp -d)
-python3 -m experiments.stage66route --compiler target/release/xdl --out "$work" --compare
+python3 -m experiments.stage66route --compiler target/release/xumi --out "$work" --compare
 ```
 
-离线四项测试使用 Python 3.11+。实际重建需要 Yosys、nextpnr-ice40 与 IceStorm，引脚表和二进制器件库位于 `$XDL_ICE_ROOT/share` 下。使用本地解包工具时由 bwrap 将该目录挂到工具的 `/usr/share`，只开放当前单次布线目录写入。省略 `--out` 时使用临时目录并在退出时清理。
+离线四项测试使用 Python 3.11+。实际重建需要 Yosys、nextpnr-ice40 与 IceStorm，引脚表和二进制器件库位于 `$XUMI_ICE_ROOT/share` 下。使用本地解包工具时由 bwrap 将该目录挂到工具的 `/usr/share`，只开放当前单次布线目录写入。省略 `--out` 时使用临时目录并在退出时清理。
 
 输出根保留源码快照、`ram.lock`、`timing.json`、`map/` 和 `map-summary.json`。三组 `seed41` 至 `seed43`、四组反例各保留 `mapped.json`、`design.sdc`、`design.pcf`、`routed.json`、`report.json`、`design.asc`、`design.sdf` 与 `route.log`。本机 `receipt.json` 记录编译器及这些输入输出文件的原始摘要。
 

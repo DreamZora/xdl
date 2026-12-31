@@ -13,7 +13,7 @@ from experiments.stage91.types.check import signed
 
 
 def names():
-    legacy = HERE / "plain/Names.xdl"
+    legacy = HERE / "plain/Names.xum"
     vectors = [(dict(data=i), None, dict(result=((i + 1) % 8) ^ 2)) for i in range(8)]
     for compiler in (BASE, PROBE):
         trace(ROOT, [compiler, legacy], vectors)
@@ -25,7 +25,7 @@ def names():
 def interface():
     result = {}
     for w in (1, 3, 65, 129):
-        cmd = [PROBE, HERE / "typed/Boundary.xdl", "-P", f"W={w}"]
+        cmd = [PROBE, HERE / "typed/Boundary.xum", "-P", f"W={w}"]
         sig = json.loads(run(ROOT, *cmd, "--emit", "signature"))
         equal(sig["parameters"]["W"], w, "specialization")
         for side, pin, path in (("inputs", "a_data", "a.data"), ("outputs", "b_data", "b.data")):
@@ -75,7 +75,7 @@ def memory():
         push(1, 0, 1, value, 0, 0, [value])
         push(0, 0, 0, 0, 7, 0, [value])
     raw = "".join(json.dumps(dict(inputs=i)) + "\n" for i in inputs)
-    cmd = [PROBE, HERE / "typed/Memory.xdl", "--events", "-", "--known-bits"]
+    cmd = [PROBE, HERE / "typed/Memory.xum", "--events", "-", "--known-bits"]
     rows = [json.loads(line) for line in run(ROOT, *cmd, stdin=raw).splitlines()]
     equal(rows.pop(), dict(status="ok", checked=0, events=len(inputs), engine="interpreter"), cmd)
     misses = Counter()
@@ -115,7 +115,7 @@ def mac_faults(work):
             for fault, a, b in (("high_only", old, new), ("zero", "smul(xa, xb)", wrong),
                                 ("late", "cat(vi,", "cat(old_vi,")):
                 equal(source.count(a), 1, (arm, fault))
-                cmd[1] = work / "Trial.xdl"
+                cmd[1] = work / "Trial.xum"
                 changed = source.replace(a, b)
                 if fault == "late":
                     changed = changed.replace("reg stages:", "reg old_vi: bit = 0\n        reg stages:")
@@ -141,7 +141,7 @@ def mac_faults(work):
 
 
 def edits(work):
-    names = ["Control.xdl", "multiply.xdl"]
+    names = ["Control.xum", "multiply.xum"]
     original = {name: (HERE / "typed" / name).read_text() for name in names}
     for name, source in original.items():
         (work / name).write_text(source)

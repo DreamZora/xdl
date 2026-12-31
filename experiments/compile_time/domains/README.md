@@ -4,7 +4,7 @@
 
 ## 先区分签名与实现
 
-原[字节分片控制器](../../constant_math/hold/answers/direct/1/fragment.xdl)在签名和模块体两次计算总拍数。节拍选择、两侧标志和复位行为沿用[按字节分配的独立参考](../../constant_math/hold/fixtures.py)。使用原有七档，另测 32 位总线的 20、32、33 字节。这三个输入覆盖恰好 5 拍、恰好 8 拍、刚进入第 9 拍。逐一访问所有地址，包含最大合法值、越界和暂停，逐沿对照两个输出。以可覆盖的派生参数替代重复计算时，外部把 32 字节的总拍数指定为 9，预期应能观测到最后标志错误；若只用末地址算位宽，在 8 拍档与完整拍数比较时须诊断常量装不下。
+原[字节分片控制器](../../constant_math/hold/answers/direct/1/fragment.xum)在签名和模块体两次计算总拍数。节拍选择、两侧标志和复位行为沿用[按字节分配的独立参考](../../constant_math/hold/fixtures.py)。使用原有七档，另测 32 位总线的 20、32、33 字节。这三个输入覆盖恰好 5 拍、恰好 8 拍、刚进入第 9 拍。逐一访问所有地址，包含最大合法值、越界和暂停，逐沿对照两个输出。以可覆盖的派生参数替代重复计算时，外部把 32 字节的总拍数指定为 9，预期应能观测到最后标志错误；若只用末地址算位宽，在 8 拍档与完整拍数比较时须诊断常量装不下。
 
 对照项按次序切换：
 
@@ -16,13 +16,13 @@
 
 ## 短测和全量复核
 
-令每拍 32 位、总长度 32 字节。第三拍接受下标 7，会同时置 complete 和 tail。第四拍在下标 8 停顿，保持两位；第五拍接收该无效下标后清零。这条路径只用到单个开发版 `xdl` 及显式输入。
+令每拍 32 位、总长度 32 字节。第三拍接受下标 7，会同时置 complete 和 tail。第四拍在下标 8 停顿，保持两位；第五拍接收该无效下标后清零。这条路径只用到单个开发版 `xumi` 及显式输入。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/compile_time/domains/fragment
-"$x" "$d/derived/fragment.xdl" -P BYTES=32 --sim "$d/short.jsonl"
-"$x" "$d/policy/fragment.xdl" -P BYTES=32 --sim "$d/short.jsonl"
+"$x" "$d/derived/fragment.xum" -P BYTES=32 --sim "$d/short.jsonl"
+"$x" "$d/policy/fragment.xum" -P BYTES=32 --sim "$d/short.jsonl"
 ```
 
 [完整对照](fragment/__main__.py)按组比较。原 `inline` 对照仅换 `$uint_bits` 的 `named` 和移到签名的 `derived`。旧版 `manual` 用两个预计算数是否相等作为静态条件，对照含编译期函数的 `policy`。最后，`record` 中的显式 `uint[2]` 对照 `packed` 中的 `uint[$packed_width(Marks)]`。后三种控制写法由原文件唯一匹配的源码替换产生。每组都保留原有硬件表达式和具名绑定。

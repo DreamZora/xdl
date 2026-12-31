@@ -1,4 +1,4 @@
-"""Replay a declarative xdl.toml using only its declared inputs and a Rust XDL binary."""
+"""Replay a declarative xumi.toml using only its declared inputs and a Rust Xumi binary."""
 
 import argparse
 from hashlib import sha256
@@ -10,7 +10,7 @@ import sys
 from tempfile import TemporaryDirectory
 import tomllib
 
-from .targets import ROLES, closure, resolve
+from .targets import ROLES, closure, resolve, source_suffix
 
 
 def canonical(value):
@@ -65,16 +65,17 @@ def snapshot(manifest, directory):
             raise ValueError(f"expected an array of {field}")
         return sorted(select(x, suffix) for x in names)
 
-    source = select(data.get("source"), ".xdl")
-    libs = paths("libs", ".xdl")
-    timing = paths("timing", ".xdlt")
+    suffix = source_suffix(data)
+    source = select(data.get("source"), suffix)
+    libs = paths("libs", suffix)
+    timing = paths("timing", suffix + "t")
     vectors = {name: select(file, ".jsonl") for name, file in sorted(tests.items())}
 
     target = resolve(manifest, data) if "target" in data else None
     if target:
         lock = target.lock()
         for package in target.packages.values():
-            libs.extend(select(os.path.relpath(path, base), ".xdl") for path in package.libs)
+            libs.extend(select(os.path.relpath(path, base), suffix) for path in package.libs)
         libs.sort()
         for package in target.packages.values():
             for path in [package.path, *package.files.values()]:
@@ -153,7 +154,7 @@ def replay(work, inputs, compiler):
                     sha256=sha256(compiler.read_bytes()).hexdigest())
     command = command_for(compiler, inputs)
     graph = json.loads(invoke(work, command, "--emit", "ir"))
-    if graph.get("format") == "xdl-project-v1":
+    if graph.get("format") == "xumi-project-v1":
         definitions, top = graph["definitions"], graph["top"]
     else:
         definitions, top = {graph["module"]: graph}, graph["module"]
@@ -178,12 +179,12 @@ def main():
     parser.add_argument("manifest", type=Path)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--inputs", action="store_true", help="resolve inputs only, no compilation")
-    group.add_argument("--compiler", type=Path, help="Rust xdl executable")
+    group.add_argument("--compiler", type=Path, help="Rust xumi executable")
     args = parser.parse_args()
     try:
         with TemporaryDirectory() as tmp:
             work, inputs = snapshot(args.manifest, Path(tmp))
-            report = dict(format="xdl-manifest-v1", inputs=inputs, status="not_run")
+            report = dict(format="xumi-manifest-v1", inputs=inputs, status="not_run")
             if args.compiler:
                 report.update(replay(work, inputs, args.compiler), status="passed")
             print(json.dumps(report, sort_keys=True, indent=2))

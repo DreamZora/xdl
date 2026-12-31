@@ -1,9 +1,9 @@
 //! Replay the independently exported 8b expectations through standalone RAM ports.
-//! This does not lower XDL. Only the test implements the FIFO's pointer logic.
+//! This does not lower Xumi. Only the test implements the FIFO's pointer logic.
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{collections::BTreeSet, env, fs, path::PathBuf};
-use xdl::sim::memory::{Bits, Memory, Read, Write};
+use xumi::sim::memory::{Bits, Memory, Read, Write};
 
 #[derive(Clone, Copy)]
 struct Case {
@@ -248,9 +248,9 @@ impl Fifo {
 }
 
 #[test]
-#[ignore = "export with python3 -m experiments.stage8b.storage --export $XDL_STORAGE_DIR"]
+#[ignore = "export with python3 -m experiments.stage8b.storage --export $XUMI_STORAGE_DIR"]
 fn exported_storage_vectors() {
-    let root = PathBuf::from(env::var_os("XDL_STORAGE_DIR").expect("set XDL_STORAGE_DIR"));
+    let root = PathBuf::from(env::var_os("XUMI_STORAGE_DIR").expect("set XUMI_STORAGE_DIR"));
     let cases = inventory();
     let names: BTreeSet<_> = fs::read_dir(&root)
         .unwrap()

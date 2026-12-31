@@ -1,6 +1,6 @@
 # 阶段 13 预登记
 
-基线为 `f3d6050`，沿用[分层约定](../../docs/stdlib-plan.md)。仅交付普通 XDL 的试用文件。新增库不依赖实验语法、生成器、项目 IP 或目标包，显式列出所需文件。先独立试验，集成时用当时的交付编译器重放。既有工程迁移及稳定性判断另记。
+基线为 `f3d6050`，沿用[分层约定](../../docs/stdlib-plan.md)。仅交付普通 Xumi 的试用文件。新增库不依赖实验语法、生成器、项目 IP 或目标包，显式列出所需文件。先独立试验，集成时用当时的交付编译器重放。既有工程迁移及稳定性判断另记。
 
 | 公开模块 | 预期与边界 | 注入故障与判据 |
 | --- | --- | --- |
@@ -20,17 +20,17 @@
 
 ```sh
 cargo build --release --locked
-python3 -m experiments.stage13 --compiler target/release/xdl --quick
+python3 -m experiments.stage13 --compiler target/release/xumi --quick
 python3 -m unittest discover -s experiments/stage13 -t .
-python3 -m experiments.stage13 --compiler target/release/xdl --json target/library.json
+python3 -m experiments.stage13 --compiler target/release/xumi --json target/library.json
 ```
 
 可选 ORC 在 Linux x86-64 按[运行环境](../../docs/stage-7d3.md)准备 LLVM 21 共享库与 llvm-config。保留默认编译器，另建一份支持 ORC 的程序。
 
 ```sh
 cargo build --locked --release --features llvm-orc --target-dir target/library-jit
-python3 -m experiments.stage13 --compiler target/release/xdl \
-  --orc target/library-jit/release/xdl --json target/library-orc.json
+python3 -m experiments.stage13 --compiler target/release/xumi \
+  --orc target/library-jit/release/xumi --json target/library-orc.json
 ```
 
 - [独立预期](cases.py)使用整数模型、服务顺序、现有 8b 双端队列和 6b 手写事件。首差从 1 起算。正例按完整样本计数，故障仅要求一致命中首差，不能把文件中的后续样本计作已验证。

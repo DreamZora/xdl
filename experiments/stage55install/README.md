@@ -2,10 +2,10 @@
 
 ## 隔离判据
 
-宿主端准备输入、生成独立预期、比较 54 的 Python 锁和启动子进程。每次只在空的 Linux 挂载命名空间里提供一个 `/xdl`、`ldd` 列出的 ELF 运行库和只读工程，用 bubblewrap 清空环境并隔离网络。没有 Python、PATH、工程工具、包缓存或 SDK。验证默认版，另换带 LLVM 21 共享库的 ORC 版。只接受可信的程序与输入。
+宿主端准备输入、生成独立预期、比较 54 的 Python 锁和启动子进程。每次只在空的 Linux 挂载命名空间里提供一个 `/xumi`、`ldd` 列出的 ELF 运行库和只读工程，用 bubblewrap 清空环境并隔离网络。没有 Python、PATH、工程工具、包缓存或 SDK。验证默认版，另换带 LLVM 21 共享库的 ORC 版。只接受可信的程序与输入。
 
-- [Bank 工程](../../examples/stage54bind/Bank.xdl)使用包含组合逻辑和寄存器的本地包，再显式指定另一个仅含物理绑定的包。对照精确文件入口、目录、锁及交换顺序。分别检查两个 RTL 和两级 RTLIL、48 拍沿前与沿后、96 次显式电平、默认版拒绝 ORC、可选版实际启用 ORC，以及显式选择 lab 后的两个物理 RTL。仿真执行普通 XDL。外部 Verilog 模型不进入解释器。只检查静态物理替换，数字网表回放另测。
-- [两层计算](../stage54perf/fixture.py)仅用普通 XDL 和包数据，显式指定根，私有依赖路径含空格。按 4,096 拍核对每个乘积、复位和延迟。无入口时须拒绝逻辑导入。两种工程均检查修改登记内容后旧锁失效、还原后可复用。
+- [Bank 工程](../../examples/stage54bind/Bank.xum)使用包含组合逻辑和寄存器的本地包，再显式指定另一个仅含物理绑定的包。对照精确文件入口、目录、锁及交换顺序。分别检查两个 RTL 和两级 RTLIL、48 拍沿前与沿后、96 次显式电平、默认版拒绝 ORC、可选版实际启用 ORC，以及显式选择 lab 后的两个物理 RTL。仿真执行普通 Xumi。外部 Verilog 模型不进入解释器。只检查静态物理替换，数字网表回放另测。
+- [两层计算](../stage54perf/fixture.py)仅用普通 Xumi 和包数据，显式指定根，私有依赖路径含空格。按 4,096 拍核对每个乘积、复位和延迟。无入口时须拒绝逻辑导入。两种工程均检查修改登记内容后旧锁失效、还原后可复用。
 
 ## 配对测量
 
@@ -27,15 +27,15 @@ mkdir "$work/old"
 git archive 8c1ce0ed Cargo.toml Cargo.lock build.rs src \
     examples/orc_edits.rs examples/orc_replay.rs examples/engine_reuse.rs |
     tar -xf - -C "$work/old"
-(cd "$work/old" && cargo build --locked --release --bin xdl)
-cargo build --locked --release --bin xdl --target-dir "$work/default"
-cargo build --locked --release --features llvm-orc --bin xdl --target-dir "$work/orc"
-exe="$work/default/release/xdl"
-python3 -m experiments.stage55install --compiler "$exe" --orc "$work/orc/release/xdl" \
+(cd "$work/old" && cargo build --locked --release --bin xumi)
+cargo build --locked --release --bin xumi --target-dir "$work/default"
+cargo build --locked --release --features llvm-orc --bin xumi --target-dir "$work/orc"
+exe="$work/default/release/xumi"
+python3 -m experiments.stage55install --compiler "$exe" --orc "$work/orc/release/xumi" \
     --out "$work/results.json"
 python3 -m experiments.stage55install.audit --compiler "$exe" > "$work/audit.json"
 for trial in main recheck; do
-    python3 -m experiments.stage55install.measure --old "$work/old/target/release/xdl" \
+    python3 -m experiments.stage55install.measure --old "$work/old/target/release/xumi" \
         --compiler "$exe" --cpu 8 --out "$work/$trial.json"
 done
 python3 -m unittest discover -s experiments/stage55install -t .

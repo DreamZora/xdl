@@ -4,16 +4,16 @@
 
 ## 从源码开始比较
 
-在[运行示例](../experiments/stage135/README.md)中填写独立的工具清单，再用下面的命令比较[原设计](../experiments/stage112/before/try1.xdl)和[改动版](../experiments/stage112/after/try1.xdl)。
+在[运行示例](../experiments/stage135/README.md)中填写独立的工具清单，再用下面的命令比较[原设计](../experiments/stage112/before/try1.xum)和[改动版](../experiments/stage112/after/try1.xum)。
 
 ```sh
-target/release/xdl diff experiments/stage112/before/try1.xdl experiments/stage112/after/try1.xdl \
-    --image DATA=experiments/stage36a/data.hex --timing experiments/stage112/ports.xdlt \
+target/release/xumi diff experiments/stage112/before/try1.xum experiments/stage112/after/try1.xum \
+    --image DATA=experiments/stage36a/data.hex --timing experiments/stage112/ports.xumt \
     --target experiments/stage135/hx1k.toml --toolchain "$work/tools.toml" \
     --physical-out "$work/compare" --json
 ```
 
-- `xdl physical check TARGET --toolchain TOOLS` 检查配置和文件，列出目标、引脚、种子与工具。实际设计检查、工具运行和预算判断由 `diff` 完成。未选 `--target` 的普通结构差异不需要 EDA。
+- `xumi physical check TARGET --toolchain TOOLS` 检查配置和文件，列出目标、引脚、种子与工具。实际设计检查、工具运行和预算判断由 `diff` 完成。未选 `--target` 的普通结构差异不需要 EDA。
 - [工程配置](../experiments/stage135/hx1k.toml)选择显式[目标包](../experiments/stage135/hx.toml)、管脚、共同参考和种子组。两个输入需顶层同名、端口相同、共用一个默认波形的上升沿主钟，周期为整数 ps；需完整且一致的外部时序预算。对每个引脚核对实际布线位置和约束结果。不从不同器件、约束或工具的历史报告拼接差异。
 - 两侧先分别用解释器核对共同的逐拍预期，再实际综合。对每个种子重新布局布线、打包、反解、重打包并核对位流。每条路径由用户选定的独立工具执行。输出目录必须新建；失败时保留已有日志用于排查。
 - 原有 `changed` 仍表示逻辑结构变化。新字段 `physical` 与输出目录内的 `comparison.json` 一致。`delta.mapped` 报告 LUT、FF、RAM、DSP 等映射单元数的变化；`delta.routes` 按同一颗器件的同一种子逐对列出打包单元、同域路径延迟与裕量、输入和输出片内延迟的差异，均为新减旧。原始物理引脚、源位置及每一侧的绝对值见 `old.routes` 和 `new.routes`。
@@ -34,7 +34,7 @@ target/release/xdl diff experiments/stage112/before/try1.xdl experiments/stage11
 
 字级 RTLIL 经过真实综合后，LUT4 为 60 → 45，FF 均为 59，硬 RAM 均为 1，DSP 均为 0。两份设计都用 104 个打包逻辑单元；HX1K 和 HX8K 可用量分别为 1,280 和 7,680。两者资源差异均未超过零增量限制；最大配对时延退化 630 ps，没有超过示例中的 700 ps。这里没有使用 DSP，不能据此判定 DSP 路径已经验证。
 
-**从关键引脚回到声明。** 三类路径各 12 条，72 个端点中 35 个可直接定位，37 个只能定位到相邻的逻辑锥。例如 HX1K 种子 41 的新设计从 RAM 的 `RDATA_11` 经[第 10 行读口](../experiments/stage112/after/try1.xdl#L10)的第 13 位，到[第 8 行寄存器](../experiments/stage112/after/try1.xdl#L8)的第 13 位。连接来自真实网表，源身份由名称、位宽、来源区间和引脚位校验。`cone` 表示相邻声明，不把推断状态冒认为一一对应的源寄存器；缺证据时标为 `unresolved`。追溯遇到寄存器停止。
+**从关键引脚回到声明。** 三类路径各 12 条，72 个端点中 35 个可直接定位，37 个只能定位到相邻的逻辑锥。例如 HX1K 种子 41 的新设计从 RAM 的 `RDATA_11` 经[第 10 行读口](../experiments/stage112/after/try1.xum#L10)的第 13 位，到[第 8 行寄存器](../experiments/stage112/after/try1.xum#L8)的第 13 位。连接来自真实网表，源身份由名称、位宽、来源区间和引脚位校验。`cone` 表示相邻声明，不把推断状态冒认为一一对应的源寄存器；缺证据时标为 `unresolved`。追溯遇到寄存器停止。
 
 **时序仍不完整。** `timing.status` 为 `incomplete`。同域数值是工具对关键建立路径的估算；I/O 段只统计片内部分，裕量为 `null`。未核准最小延迟、保持、时钟偏斜、控制脚时序弧和外部焊盘延迟。没有据此推断板级吞吐或时序签核。第 112 阶段使用的工具构建和另行计算的器件模型与本表不同，不能混用两次运行的路径与裕量。
 

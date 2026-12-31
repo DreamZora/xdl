@@ -10,7 +10,7 @@ from . import arbiter, board, cpu, firmware
 from .protocol import task
 from .generate import materialize
 
-DEFAULT = Path(__file__).resolve().parents[2] / "target/release/xdl"
+DEFAULT = Path(__file__).resolve().parents[2] / "target/release/xumi"
 
 
 @dataclass
@@ -63,7 +63,7 @@ def live(work, command, profile):
 
 
 def reference(core, profile):
-    """Derive every sample, including the reset-time scan, without executing XDL."""
+    """Derive every sample, including the reset-time scan, without executing Xumi."""
     rows = board.trace(core, profile)
     rom, ram = firmware.image(profile), bytearray(firmware.data())
     for pins, _, pre in rows:
@@ -157,7 +157,7 @@ def main():
     cli.add_argument("core", choices=CORES)
     cli.add_argument("profile", choices=firmware.PROFILES)
     cli.add_argument("directory", type=Path)
-    cli.add_argument("--compiler", type=Path, help="also verify with this XDL executable")
+    cli.add_argument("--compiler", type=Path, help="also verify with this Xumi executable")
     cli.add_argument("--rebuild", action="store_true", help="rebuild and verify the firmware")
     args = cli.parse_args()
     compiler = args.compiler.resolve(strict=True) if args.compiler else None
@@ -167,7 +167,7 @@ def main():
     case = prepare(args.directory, args.core, args.profile, rebuild=args.rebuild, compiler=compiler)
     audit(case, case.rows)
     print(shlex.join(["cd", "--", str(args.directory.resolve())]))
-    print(shlex.join([str(compiler or "xdl"), *case.args, "--sim", "vectors.jsonl", "--batch-size", "64"]))
+    print(shlex.join([str(compiler or "xumi"), *case.args, "--sim", "vectors.jsonl", "--batch-size", "64"]))
 
 
 if __name__ == "__main__":

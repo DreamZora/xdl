@@ -65,7 +65,7 @@ def events(work, command, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--orc", type=Path)
     parser.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
     parser.add_argument("--quick", action="store_true", help="skip hardware")
@@ -76,7 +76,7 @@ def main():
     if args.json and args.json.resolve() in (binary, orc, SOURCE):
         parser.error("choose a separate output")
     host = schedule()
-    with TemporaryDirectory(prefix="xdl-n4a-device-") as tmp:
+    with TemporaryDirectory(prefix="xumi-n4a-device-") as tmp:
         work = Path(tmp)
         files = stage_sources(work)
         command = [binary, files[0].name, *[a for p in files[1:] for a in ("--lib", p.name)]]

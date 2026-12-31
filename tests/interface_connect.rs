@@ -1,17 +1,17 @@
 //! Whole-interface links lower to pin-level drives before ordinary type and cycle checks.
-use xdl::compile;
+use xumi::compile;
 
 #[test]
 fn connect_stays_a_legal_identifier() {
     let src = "module M(in connect:bit, out ok:bit){drive ok=connect}";
-    compile("old.xdl", src, &Default::default()).unwrap();
+    compile("old.xum", src, &Default::default()).unwrap();
 }
 
 #[cfg(feature = "interfaces")]
 mod enabled {
     use super::*;
     use std::collections::BTreeMap;
-    use xdl::project::{Build, Project};
+    use xumi::project::{Build, Project};
 
     const PASS: &str = "module pass(sink a:A, source b:B) {
         interface A {out data:sint[5], in ack:bit}
@@ -19,18 +19,18 @@ mod enabled {
         connect a -> b
     }";
 
-    fn build(top: &str, child: &str) -> xdl::Result<Build> {
+    fn build(top: &str, child: &str) -> xumi::Result<Build> {
         let files = BTreeMap::from([
-            ("top.xdl".into(), top.into()),
-            ("pass.xdl".into(), child.into()),
+            ("top.xum".into(), top.into()),
+            ("pass.xum".into(), child.into()),
         ]);
-        Project::default().build(&files, "top.xdl", &Default::default())
+        Project::default().build(&files, "top.xum", &Default::default())
     }
 
     #[test]
     fn exact_fields_not_declaration_order_or_name() {
-        let d = compile("pass.xdl", PASS, &Default::default()).unwrap();
-        let mut sim = xdl::sim::Interpreter::new(&d).unwrap();
+        let d = compile("pass.xum", PASS, &Default::default()).unwrap();
+        let mut sim = xumi::sim::Interpreter::new(&d).unwrap();
         for data in 0u32..32 {
             let ack = data & 1;
             let values =
@@ -55,7 +55,7 @@ mod enabled {
             ("a -> b", "a -> b connect a -> b", "E_DUP"),
         ] {
             let err =
-                compile("pass.xdl", &PASS.replace(old, new), &Default::default()).unwrap_err();
+                compile("pass.xum", &PASS.replace(old, new), &Default::default()).unwrap_err();
             assert_eq!(err.code, code, "{old} -> {new}: {err:?}");
             assert_eq!(err.at.line, 4);
         }
@@ -158,7 +158,7 @@ mod enabled {
             sync up {}
             sync down {connect x -> y}
         }";
-        let e = compile("bad.xdl", text, &Default::default()).unwrap_err();
+        let e = compile("bad.xum", text, &Default::default()).unwrap_err();
         assert_eq!((e.code, e.at.line), ("E_CDC", 6));
     }
 
@@ -281,12 +281,12 @@ mod enabled {
         }";
         let mut project = Project::default();
         let mut files = BTreeMap::from([
-            ("top.xdl".into(), top.into()),
-            ("pass.xdl".into(), PASS.to_string()),
+            ("top.xum".into(), top.into()),
+            ("pass.xum".into(), PASS.to_string()),
         ]);
         for n in [1u32, 5, 1] {
             let params = BTreeMap::from([("N".into(), n.into())]);
-            let b = project.build(&files, "top.xdl", &params).unwrap();
+            let b = project.build(&files, "top.xum", &params).unwrap();
             let map = b.netmap(true).unwrap();
             assert_eq!(map["paths"].as_object().unwrap().len(), n as usize + 1);
             for i in 0..n {
@@ -299,13 +299,13 @@ mod enabled {
                 };
                 assert_eq!(pin["references"], serde_json::json!([expect]));
             }
-            files.insert("pass.xdl".into(), PASS.replace("sint[5]", "sint[6]"));
+            files.insert("pass.xum".into(), PASS.replace("sint[5]", "sint[6]"));
             assert_eq!(
-                project.build(&files, "top.xdl", &params).unwrap_err().code,
+                project.build(&files, "top.xum", &params).unwrap_err().code,
                 "E_TYPE"
             );
-            files.insert("pass.xdl".into(), PASS.into());
-            let restored = project.build(&files, "top.xdl", &params).unwrap();
+            files.insert("pass.xum".into(), PASS.into());
+            let restored = project.build(&files, "top.xum", &params).unwrap();
             assert_eq!(restored.netmap(true).unwrap(), map);
         }
     }

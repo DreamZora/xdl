@@ -55,12 +55,12 @@ def measure(work, exe, top, direct):
     pin = assignment.split()[0]
     files, sources, packets = {}, {}, {}
     for label, folder in zip(arms, paths, strict=True):
-        path = work / label / (top+".xdl")
+        path = work / label / (top+".xum")
         path.parent.mkdir()
         sources[label] = (HERE / folder / path.name).read_text()
-        req = dict(version=1, top=top+".xdl", emit=[], sim="sim.jsonl")
+        req = dict(version=1, top=top+".xum", emit=[], sim="sim.jsonl")
         if label.endswith("files"):
-            req["libs"] = [str(HERE/"lib"/"trial"/(k+".xdl")) for k in ("sum_tree", "sat_add")]
+            req["libs"] = [str(HERE/"lib"/"trial"/(k+".xum")) for k in ("sum_tree", "sat_add")]
             sources[label] = sources[label].replace("import trial.numeric", "").replace("numeric.", "")
         else:
             req["library_roots"] = [str(HERE/"lib")]

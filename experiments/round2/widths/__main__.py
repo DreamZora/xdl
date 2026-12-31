@@ -12,7 +12,7 @@ from .hardware import memories, quantizers
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--candidate", type=Path, default=compiler(False))
     parser.add_argument("--orc", type=Path, help="the candidate built by widths.build --orc")
     parser.add_argument("--json", type=Path)

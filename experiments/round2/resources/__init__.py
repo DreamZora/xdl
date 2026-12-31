@@ -1,1 +1,1 @@
-"""Optional reporting of XDL project resources. No circuit edits."""
+"""Optional reporting of Xumi project resources. No circuit edits."""

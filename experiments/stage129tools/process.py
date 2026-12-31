@@ -1,4 +1,4 @@
-"""Host-side acceptance of xdl process with trusted Linux tools, without Python inside."""
+"""Host-side acceptance of xumi process with trusted Linux tools, without Python inside."""
 import argparse
 import json
 from pathlib import Path
@@ -7,12 +7,12 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
-from xdl_tools.process import execute, replay
+from xumi_tools.process import execute, replay
 
 
 def isolated(root, compiler, yosys, iverilog, vvp):
     ivl = iverilog.parent.parent / "lib/x86_64-linux-gnu/ivl"
-    tools = {"/xdl": compiler, "/bin/yosys": yosys, "/bin/iverilog": iverilog, "/bin/vvp": vvp,
+    tools = {"/xumi": compiler, "/bin/yosys": yosys, "/bin/iverilog": iverilog, "/bin/vvp": vvp,
              "/bin/sh": Path("/bin/sh"), "/bin/sleep": Path("/bin/sleep"),
              "/usr/bin/time": Path("/usr/bin/time"), "/ivl": ivl}
     headers = subprocess.check_output(["readelf", "-lW", compiler], text=True)
@@ -25,7 +25,7 @@ def isolated(root, compiler, yosys, iverilog, vvp):
            "--dev", "/dev", "--tmpfs", "/tmp"]
     for dest, source in tools.items():
         cmd += ["--ro-bind", source.resolve(strict=True), dest]
-    cmd += ["--bind", root, "/project", "--chdir", "/project", "/xdl", "process"]
+    cmd += ["--bind", root, "/project", "--chdir", "/project", "/xumi", "process"]
 
     def run(*args, expected="ok"):
         result = subprocess.run([*cmd, *args], capture_output=True, timeout=20)
@@ -45,9 +45,9 @@ def isolated(root, compiler, yosys, iverilog, vvp):
 def check(root, options):
     run, directory = isolated(root, **options)
     start = ("run", "--records", "records")
-    shutil.copyfile("examples/adder/next.xdl", root / "design.xdl")
-    compile_v = run(*start, "--input", "design.xdl", "--output", "design.v",
-                    "--", "/xdl", "design.xdl", "--emit", "v", "-o", "design.v")
+    shutil.copyfile("examples/adder/next.xum", root / "design.xum")
+    compile_v = run(*start, "--input", "design.xum", "--output", "design.v",
+                    "--", "/xumi", "design.xum", "--emit", "v", "-o", "design.v")
     run("publish", compile_v["record"], "rtl")
     synth = (*start, "--directory", "rtl", "--input", "design.v", "--output", "net.json",
              "--", "/bin/yosys", "-q", "-p")
@@ -100,11 +100,11 @@ def check(root, options):
         raise ValueError(signal)
 
     # Produce and consume historical requests on the host only.
-    py = execute(root, "/bin/sh", "-c", "read a < design.xdl; echo ok", records=root / "records",
-                 inputs=["design.xdl"], expected_stdout="ok")
+    py = execute(root, "/bin/sh", "-c", "read a < design.xum; echo ok", records=root / "records",
+                 inputs=["design.xum"], expected_stdout="ok")
     run("replay", "/project/records/" + py.directory.name)
-    native = run(*start, "--input", "design.xdl", "--expected-stdout", "ok",
-                 "--", "/bin/sh", "-c", "read a < design.xdl; echo ok")
+    native = run(*start, "--input", "design.xum", "--expected-stdout", "ok",
+                 "--", "/bin/sh", "-c", "read a < design.xum; echo ok")
     if replay(directory(native)).status != "ok":
         raise ValueError(native)
     return {"sum": 257, "stale": "missing_output", "vvp_zero_exit": ["diagnostic", "ok"],

@@ -66,7 +66,7 @@ impl Emitter {
         if let Some(name) = self.locals.get(&expr) {
             return name.clone();
         }
-        let name = format!("xdl${role}{}", self.locals.len());
+        let name = format!("xumi${role}{}", self.locals.len());
         self.header
             .push((at, format!("localparam {name} = {expr}")));
         self.locals.insert(expr, name.clone());
@@ -77,13 +77,13 @@ impl Emitter {
         if let Some(t) = m.type_parameters().next() {
             return Err(unsupported(
                 t.at,
-                "type parameters require XDL layout checking",
+                "type parameters require Xumi layout checking",
             ));
         }
         if let Some(f) = m.const_functions.first() {
             return Err(unsupported(
                 f.name.at,
-                "constant functions require XDL evaluation",
+                "constant functions require Xumi evaluation",
             ));
         }
         #[cfg(feature = "pure-functions")]
@@ -248,7 +248,7 @@ impl Emitter {
             } else {
                 String::new()
             };
-            writeln!(text, "{line}  // xdl:{path}{}:{}", at.line, at.column).unwrap();
+            writeln!(text, "{line}  // xumi:{path}{}:{}", at.line, at.column).unwrap();
             lines.push(json!({"sv_line":lines.len()+1,"at":at}));
         };
         let mut list = |at, start: String, entries: &Lines| {
@@ -278,10 +278,10 @@ impl Emitter {
             if !guards.insert((reason, condition)) {
                 continue;
             }
-            let error = format!("XDL_INVALID_{reason}_L{}_C{}", at.line, at.column);
+            let error = format!("XUMI_INVALID_{reason}_L{}_C{}", at.line, at.column);
             push(
                 *at,
-                &format!("  if (({condition}) !== 1'b1) {error} xdl$guard{i}();"),
+                &format!("  if (({condition}) !== 1'b1) {error} xumi$guard{i}();"),
             );
             requirements.push(json!({"check":condition,"diagnostic":error,"at":at}));
         }
@@ -313,16 +313,15 @@ impl Emitter {
             })
             .collect::<Vec<_>>();
         let metadata = json!({
-            "format":"xdl-parameters-v1","top":build.top,"source":source,
+            "format":"xumi-parameters-v1","top":build.top,"source":source,
             "parameters":parameters,"derived":derived,"requirements":requirements,
             "limits":{"port_or_register_bits":i32::MAX,"packed_array_bits":1 << 20,"collected_lanes":65536},
             "where":m.constraints.iter().map(|e| json!({"expression":e.to_string(),"at":e.at})).collect::<Vec<_>>(),
             "verified": verified,
             "overrides":"Supply integral SV constant expressions; avoid narrowing or overflowing the expression before passing it.",
-            "reexport":["Changed XDL definitions, port or clock contracts", "Specialized monitors, timing and physical bindings"]
+            "reexport":["Changed Xumi definitions, port or clock contracts", "Specialized monitors, timing and physical bindings"]
         });
-        let map =
-            json!({"format":"xdl-parametric-map-v1","top":build.top,"source":source,"lines":lines});
+        let map = json!({"format":"xumi-parametric-map-v1","top":build.top,"source":source,"lines":lines});
         (text, metadata, map)
     }
 }

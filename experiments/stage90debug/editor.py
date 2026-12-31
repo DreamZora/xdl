@@ -1,13 +1,13 @@
 """Drive one real editor and retain the live buffers consumed by the debugger."""
 import sys
 
-from xdl_tools.editor.text import apply_changes, path_of, units
-from xdl_tools.project import digest
+from xumi_tools.editor.text import apply_changes, path_of, units
+from xumi_tools.project import digest
 from ..editor.test_server import LspClient, span
 from ..stage86projects import LEAF
 from . import MEASURE, PACK, TOP, fixture
 
-INDEX = "measure/lib/signal/level.xdl"
+INDEX = "measure/lib/signal/level.xum"
 
 
 class Editor(LspClient):
@@ -39,7 +39,7 @@ os.execv({str(compiler)!r}, sys.argv)
 """)
         wrapper.chmod(0o700)
         (self.root / "partial").touch()
-        self.start("--compiler-session", "persistent", "--project", self.root/"xdl.toml",
+        self.start("--compiler-session", "persistent", "--project", self.root/"xumi.toml",
                    compiler=wrapper)
         self.update(TOP, fault=(TOP, "E_EDITOR_CHECK"))
         self.update(TOP)

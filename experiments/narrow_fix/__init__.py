@@ -4,7 +4,7 @@ from pathlib import Path
 from ..legacy_release import ROOT as V1
 
 HERE = Path(__file__).resolve().parent
-BEFORE = HERE / "before" / "XNarrow.xdl"
+BEFORE = HERE / "before" / "XNarrow.xum"
 CURRENT = V1 / "stdlib/trial/XNarrow.xdl"
 
 

@@ -1,5 +1,0 @@
-library axi_burst {
-    export target from "target.xdl"
-    export response_watch from "response_watch.xdl"
-    private descriptor from "descriptor.xdl"
-}

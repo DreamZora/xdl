@@ -18,8 +18,8 @@ class Archive(TestCase):
         with TemporaryDirectory() as tmp:
             inputs = Path(tmp) / "inputs"
             stage_sources(inputs)
-            self.assertEqual({str(p.relative_to(inputs)) for p in inputs.rglob("*.xdl")},
-                             {"examples/stage59/Product.xdl", "experiments/stage59packed/Product.xdl"})
+            self.assertEqual({str(p.relative_to(inputs)) for p in inputs.rglob("*.xum")},
+                             {"examples/stage59/Product.xum", "experiments/stage59packed/Product.xum"})
             for depth in (2, 3):
                 for mode in (1, 2):
                     dest = Path(tmp) / f"{depth}-{mode}"

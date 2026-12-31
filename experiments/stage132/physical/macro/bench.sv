@@ -18,10 +18,10 @@ module bench;
     wire [3:0] byte_we = {`RAM .WEA, `RAM .WEBWE[1:0]};
     wire [31:0] payload = {`RAM .DIADI, `RAM .DIBDI};
 `else
-    wire [1:0] xdl_grant;
-    wire xdl_collision;
-    wire [31:0] xdl_q;
-    dual_port xdl(.grant(xdl_grant), .collision(xdl_collision), .q(xdl_q), .*);
+    wire [1:0] xumi_grant;
+    wire xumi_collision;
+    wire [31:0] xumi_q;
+    dual_port xumi(.grant(xumi_grant), .collision(xumi_collision), .q(xumi_q), .*);
 `endif
 
     task tick(input reset, input [1:0] read_en, write_en, input [15:0] address,
@@ -44,7 +44,7 @@ module bench;
                 if (strobes[lane] && payload[lane*8 +: 8] !== written[lane*8 +: 8])
                     $fatal(1, "cycle %0d: macro byte %0d", cycle, lane);
 `else
-            if ({xdl_collision, xdl_grant} !== status) $fatal(1, "cycle %0d: XDL decision", cycle);
+            if ({xumi_collision, xumi_grant} !== status) $fatal(1, "cycle %0d: Xumi decision", cycle);
 `endif
             clk = 1;
             #5;
@@ -52,7 +52,7 @@ module bench;
             if ({`RAM .CLKARDCLK, `RAM .CLKBWRCLK} !== 2'b11)
                 $fatal(1, "cycle %0d: macro clock high", cycle);
 `else
-            if (xdl_q !== result) $fatal(1, "cycle %0d: XDL read %h, expected %h", cycle, xdl_q, result);
+            if (xumi_q !== result) $fatal(1, "cycle %0d: Xumi read %h, expected %h", cycle, xumi_q, result);
 `endif
             if (!failed && q !== result) begin
                 failed = cycle;

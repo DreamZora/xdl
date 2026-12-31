@@ -26,7 +26,7 @@ def refuse(work, binary, source):
     for target in ("ir", *TARGETS):
         p = invoke(work, [binary, SOURCE.name], "--emit", target)
         if (p.returncode != 1 or p.stdout
-                or not p.stderr.startswith("Allocator.xdl:26:23: E_RAM: duplicate read port for notes_b")):
+                or not p.stderr.startswith("Allocator.xum:26:23: E_RAM: duplicate read port for notes_b")):
             raise ValueError(f"extra read {target}: {p.stderr}")
         errors.append(p.stderr.strip())
     if len(set(errors)) != 1:
@@ -101,7 +101,7 @@ def run(binary, quick, orc):
                   orc="unchecked")
     if not quick:
         report["tools"] = {tool: version(tool, "-V") for tool in ("yosys", "iverilog", "vvp")}
-    with TemporaryDirectory(prefix="xdl-allocation-") as tmp:
+    with TemporaryDirectory(prefix="xumi-allocation-") as tmp:
         work = Path(tmp)
         report["duplicate"] = refuse(work, binary, source)
         (work / "events.jsonl").write_text(stimuli(vector))
@@ -109,7 +109,7 @@ def run(binary, quick, orc):
         if orc:
             (work / "samples.jsonl").write_text(samples(vector))
             p = invoke(work, [orc, SOURCE.name], "--sim", "samples.jsonl", "--engine", "orc")
-            expected = ("Allocator.xdl:12:13: E_TARGET: LLVM ORC does not support memory notes_a. "
+            expected = ("Allocator.xum:12:13: E_TARGET: LLVM ORC does not support memory notes_a. "
                         "Use the interpreter (end column 20)")
             if p.returncode != 1 or p.stdout or p.stderr.strip() != expected:
                 raise ValueError(f"unexpected ORC result: {p.stderr}")
@@ -165,7 +165,7 @@ def check(report, quick, orc):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--orc", type=Path)
     cli.add_argument("--quick", action="store_true")
     cli.add_argument("--json", type=Path)

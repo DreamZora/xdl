@@ -15,9 +15,9 @@ from .runner import program, replay
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--orc", type=Path, help="also check the 512-bit engine boundary")
-    parser.add_argument("--quick", action="store_true", help="run both XDL versions without synthesis")
+    parser.add_argument("--quick", action="store_true", help="run both Xumi versions without synthesis")
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()

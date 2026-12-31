@@ -22,7 +22,7 @@
 
 | 观测点 | 读 | 写 | 同址读写 |
 | --- | ---: | ---: | ---: |
-| XDL 事务 | 2,577 | 405 | 149 |
+| Xumi 事务 | 2,577 | 405 | 149 |
 | 解包出的 RAM 引脚 | 2,586 | 405 | 322 |
 
 - 逻辑读使能关闭时共保持 498 拍。复位优先于读命令，硬块本身仍可读，因而多出 9 次读。逻辑写命令先存一拍，下一次接收上升沿才实际落入硬块。复位期间不得接受新写，同时必须保留此前已接受的写。
@@ -47,6 +47,6 @@ python3 -m experiments.stage66route --compare --out "$work/route"
 python3 -m experiments.stage66replay --routes "$work/route" --out "$work/rebuilt" --compare
 ```
 
-离线五项检查只需 Python 3.11+。`--archive` 从三份压缩位流开始，需 IceStorm、Yosys、Icarus 和 `$XDL_ICE_ROOT/share/yosys/ice40/cells_sim.v`，自动比对[归档](../experiments/stage66replay/results.json)中的位流、恢复代码、工具摘要和完整轨迹摘要。重新布线另需 66a 环境。每次使用空输出目录。每个种子目录和其中的 `fault/` 留下实际配置、原始和合并声明后的 Verilog、驱动检查日志、测试台及逐事件轨迹。
+离线五项检查只需 Python 3.11+。`--archive` 从三份压缩位流开始，需 IceStorm、Yosys、Icarus 和 `$XUMI_ICE_ROOT/share/yosys/ice40/cells_sim.v`，自动比对[归档](../experiments/stage66replay/results.json)中的位流、恢复代码、工具摘要和完整轨迹摘要。重新布线另需 66a 环境。每次使用空输出目录。每个种子目录和其中的 `fault/` 留下实际配置、原始和合并声明后的 Verilog、驱动检查日志、测试台及逐事件轨迹。
 
 这里验的是配置恢复后的零延迟数字行为。未施加 SDF 延迟，未验证时钟偏斜、亚稳态、器件电气特性或实板。建立时间、保持时间和 I/O 预算见单独的[时序弧](../experiments/stage66arcs/README.md)与[路径检查](../experiments/stage66paths/README.md)。

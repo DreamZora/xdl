@@ -5,8 +5,8 @@
 从仓库根运行：
 
 ```sh
-xdl project examples/rle/xdl.toml
-xdl examples/rle/Rle.xdl --verify --sim examples/rle/stall.jsonl
+xumi project examples/rle/xumi.toml
+xumi examples/rle/Rle.xum --verify --sim examples/rle/stall.jsonl
 ```
 
 - [逐拍预期](short.jsonl)按上升沿前的 `valid` 与 `ready` 判断交付。高电平同步复位优先，丢弃尚未交付的记录。

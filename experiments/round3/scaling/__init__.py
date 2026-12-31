@@ -3,8 +3,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
-STRIP = (HERE / "Strip.xdl").read_text()
-LOG = (HERE / "ScaleLog.xdl").read_text()
+STRIP = (HERE / "Strip.xum").read_text()
+LOG = (HERE / "ScaleLog.xum").read_text()
 
 
 def ports(width, log):

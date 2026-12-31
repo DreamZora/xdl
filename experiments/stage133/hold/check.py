@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 IP = (HERE / "sensor.sv").read_text()
 MANIFEST = (HERE / "ip.toml").read_text()
 OUTPUTS = {"left": "low_a", "right": "low_b"}
-LIBS = ["gauges.xdl", "--lib", "probe.xdl", "--lib", "valley.xdl"]
+LIBS = ["gauges.xum", "--lib", "probe.xum", "--lib", "valley.xum"]
 
 
 def vectors(bits):
@@ -100,13 +100,13 @@ def count_cells(work, design):
     return flops, len(gates) - flops
 
 
-def check(xdl, work):
-    for name in ("sensor.sv", "ip.toml", "gauges.xdl", "probe.xdl", "valley.xdl"):
+def check(xumi, work):
+    for name in ("sensor.sv", "ip.toml", "gauges.xum", "probe.xum", "valley.xum"):
         copy(HERE / name, work)
 
     def invoke(status, *args):
         code = {"error": 2, "mismatch": 1}.get(status, 0)
-        result = subprocess.run([xdl, "rtl_ip", "--yosys", which("yosys"), *args],
+        result = subprocess.run([xumi, "rtl_ip", "--yosys", which("yosys"), *args],
                                 cwd=work, text=True, capture_output=True, timeout=90)
         assert result.returncode == code, (args, result.stderr, result.stdout)
         report = json.loads(result.stdout)
@@ -134,7 +134,7 @@ def check(xdl, work):
         check_delivery(work, bits, side, rows)
         print(f"{site} BITS={bits}: {len(rows)} samples, normal and clamped")
         if width == 3 and side == "right":
-            model = run(work, xdl, *LIBS, "-P", "W=3", "--emit", "v")
+            model = run(work, xumi, *LIBS, "-P", "W=3", "--emit", "v")
             (work / "model.v").write_text(model)
             for files in ("model.v", "sensor.sv bound.v"):
                 ff, logic = count_cells(work, files)

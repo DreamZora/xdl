@@ -1,6 +1,6 @@
 version = 1
 top = "UartTx"
-source = "../../examples/uart/UartTx.xdl"
+source = "../../examples/uart/UartTx.xum"
 
 [package]
 name = "serial"

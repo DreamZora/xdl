@@ -17,8 +17,8 @@ def rejects(work, compiler):
     for name, expr in EXPRESSIONS.items():
         text = ("module Probe(in a: uint[8], in k: uint[3], out y: uint[8]) {\n"
                 f"    drive y = {expr}\n}}\n")
-        (work / "Probe.xdl").write_text(text)
-        proc = invoke(work, [compiler, "Probe.xdl"], "--emit", "ir")
+        (work / "Probe.xum").write_text(text)
+        proc = invoke(work, [compiler, "Probe.xum"], "--emit", "ir")
         detail = f"E_CALL: unknown function or wrong arity: {name}/2"
         if proc.returncode != 1 or proc.stdout or detail not in proc.stderr:
             raise ValueError(f"expected {detail}, observed exit {proc.returncode} {proc.stderr}")
@@ -35,7 +35,7 @@ def collect(root, compiler, linker):
         reference = simulate(work, command, case)
         if key == "cpu":
             reference["parts"] = simulate_parts(work, compiler)
-        reference["sources"] = {p.name: digest(p.read_bytes()) for p in work.glob("*.xdl")}
+        reference["sources"] = {p.name: digest(p.read_bytes()) for p in work.glob("*.xum")}
         bad = root / (key + "-bad")
         mutant = prepare(bad, compiler, key, "explicit", True)
         reference["fault"] = simulate(bad, mutant, case, FAULTS[key])

@@ -1,6 +1,6 @@
 # 12f 采样与断言回归
 
-只在临时目录修改 XDL。复用旧激励和独立参考，每条轨迹先检验行数、相位、端口和数值合法性。编译错误、缺项、超时和格式错误不得计为检出。各组先按独立全引脚判据核对实际首差，再检查新的具名断言。判定键为从 1 起的拍号、沿前或沿后、信号、期望和实值。检查器不得读取故障名或预期首差。只允许首次复位沿前不计分。后续复位沿前的值仍可见，但不能计作握手。
+只在临时目录修改 Xumi。复用旧激励和独立参考，每条轨迹先检验行数、相位、端口和数值合法性。编译错误、缺项、超时和格式错误不得计为检出。各组先按独立全引脚判据核对实际首差，再检查新的具名断言。判定键为从 1 起的拍号、沿前或沿后、信号、期望和实值。检查器不得读取故障名或预期首差。只允许首次复位沿前不计分。后续复位沿前的值仍可见，但不能计作握手。
 
 - [拆分重组](../round3/batches/FIRST.md)沿用修正后的八个[源码故障](../round3/batches/oracle.py)。旧保持策略误报第 9 拍，脉冲策略漏报 leak，permit、ghost 各晚一个观测点。新策略在 685 拍正常样本不能误报，8 次均须与全引脚首差完全一致。核对 294 字接受、292 字交付、2 字取消、101 次批尾完成。连续许可、下游就绪且无新接受时，未释放字节应在两拍内排空。
 - [N3 写回](../conv/oracle.py)完整 6,770 拍，包括计算和受阻中复位，完成保持至复位。应计 525 次交付、453 次停顿、1 次受阻取消、16 个待写字取消、3 次完成。用 2,236 拍混合符号层重放[五个源码故障](cases.py)，写回接口应命中前四个。第五个只改变乘法输入，保留写回接口的漏报并单独绑定输入观察口。
@@ -13,10 +13,10 @@
 
 ```sh
 cargo build --release --locked
-python3 -m experiments.stage12f.cases --compiler target/release/xdl
+python3 -m experiments.stage12f.cases --compiler target/release/xumi
 python3 -m unittest discover -s experiments/stage12f -t .
 out=$(mktemp -d)
-python3 -m experiments.stage12f --compiler target/release/xdl --verify --json "$out/12f.json"
+python3 -m experiments.stage12f --compiler target/release/xumi --verify --json "$out/12f.json"
 ```
 
 ## 补充 F04 异常字段

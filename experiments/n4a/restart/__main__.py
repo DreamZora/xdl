@@ -89,7 +89,7 @@ def run(binary, quick):
             raise ValueError("clear differs from a real Conv reset")
         sources = {p.name: digest(p) for p in sorted(work.iterdir()) if p.suffix == ".xdl"}
         runs = [audit.transfers(case, baseline[i:j], cancel) for case, i, j, cancel in sections]
-        info = dict(compiler_sha256=compiler, xdl=version(binary, "--version"), sources=sources,
+        info = dict(compiler_sha256=compiler, xumi=version(binary, "--version"), sources=sources,
                     license_sha256=digest(work / LICENSE.name), samples=length, extra=len(rows)-length,
                     runs=runs, faults=faults(binary, rows), baseline_sha256=audit.digest(baseline),
                     restarted_sha256=audit.digest(observed))
@@ -107,7 +107,7 @@ def run(binary, quick):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--quick", action="store_true", help="interpreter samples and fault probes")
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()

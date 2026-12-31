@@ -8,8 +8,8 @@ from ..stage74 import encoded
 from ..stage87decode import sha
 
 HERE = Path(__file__).resolve().parent
-TOP = (HERE / "Bucket.xdl").read_bytes()
-LEAF = (HERE / "Fold.xdl").read_bytes()
+TOP = (HERE / "Bucket.xum").read_bytes()
+LEAF = (HERE / "Fold.xum").read_bytes()
 INDEX = b'library Calc { export Fold from "Fold.xdl" }\n'
 ROUNDS = 101
 SIZE = 31

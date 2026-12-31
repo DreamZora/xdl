@@ -133,7 +133,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("target/n5"))
     parser.add_argument("--json", type=Path)
-    parser.add_argument("--joined", action="store_true", help="also inspect both XDL substitution runs")
+    parser.add_argument("--joined", action="store_true", help="also inspect both Xumi substitution runs")
     args = parser.parse_args()
     result = check(args.root, joined=args.joined)
     text = json.dumps(result, sort_keys=True, indent=2)+"\n"

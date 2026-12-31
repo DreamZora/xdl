@@ -9,16 +9,16 @@ from .check import HERE, PROBE, FORMATS, MEASURE, run, equal, save, shared
 
 
 def measure(work, w):
-    old = (HERE / "typed/Control.xdl").read_text()
+    old = (HERE / "typed/Control.xum").read_text()
     compare = "scaled.result > 0"
     sign_test = "!bit_at(scaled.result, W + 1) & (scaled.result != 0)"
     equal(old.count(compare), 1, "single selected expression")
-    top = work / "Control.xdl"
+    top = work / "Control.xum"
     top.write_text(old.replace(compare, sign_test))
-    cmd = [PROBE, top, "--lib", HERE / "typed/multiply.xdl", "-P", f"W={w}"]
+    cmd = [PROBE, top, "--lib", HERE / "typed/multiply.xum", "-P", f"W={w}"]
     # A product can only reach a subset of these bit patterns. Prove both
     # forms equal for *every* 2-state word of that width before counting cells.
-    proof = work / "Compare.xdl"
+    proof = work / "Compare.xum"
     proof.write_text(f"""module Compare(in p: sint[{w+2}], out diff: bit) {{
     drive diff = (p > 0) != (!bit_at(p, {w+1}) & (p != 0))
 }}

@@ -167,7 +167,7 @@ def measure(work, binaries, name=None):
 
 def main():
     cli = ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--orc", type=Path, help="also replay with the LLVM-enabled binary")
     cli.add_argument("--json", type=Path)
     args = cli.parse_args()
@@ -177,7 +177,7 @@ def main():
     report = dict(engines={k: digest(v) for k, v in binaries.items()},
                   yosys=version("yosys", "-V"), iverilog=version("iverilog", "-V"),
                   spec_sha256=digest(SPEC))
-    with TemporaryDirectory(prefix="xdl-quant-") as tmp:
+    with TemporaryDirectory(prefix="xumi-quant-") as tmp:
         work = Path(tmp)
         (work / SPEC.name).write_bytes(SPEC.read_bytes())
         report["diagnostics"] = diagnostics(work, binaries["interpreter"])

@@ -6,22 +6,22 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.project import ProjectError, build, resolve
+from xumi_tools.project import ProjectError, build, resolve
 
-EXE = Path(os.getenv("XDL_COMPILER", "target/release/xdl")).resolve()
+EXE = Path(os.getenv("XUMI_COMPILER", "target/release/xumi")).resolve()
 WORKSPACE = Path(__file__).resolve().parents[1] / "logical_project/workspace"
 
 
 class Roots(unittest.TestCase):
     def setUp(self):
-        tmp = TemporaryDirectory(prefix="xdl workspace ")
+        tmp = TemporaryDirectory(prefix="xumi workspace ")
         self.addCleanup(tmp.cleanup)
         self.work = Path(tmp.name)
         self.project = shutil.copytree(WORKSPACE, self.work / "project")
-        self.manifest = self.project / "xdl.toml"
-        self.low = self.project / "low/xdl.toml"
-        self.high = self.project / "high/xdl.toml"
-        self.lock = self.project / "xdl.lock"
+        self.manifest = self.project / "xumi.toml"
+        self.low = self.project / "low/xumi.toml"
+        self.high = self.project / "high/xumi.toml"
+        self.lock = self.project / "xumi.lock"
         self.cache = self.work / "cache"
         self.first = self.project / "source roots"
         self.other = self.work / "generated"
@@ -34,19 +34,19 @@ class Roots(unittest.TestCase):
             unit.write_text(self.roots + body)
 
     def test_transitive_ownership_relocation_and_legacy_lock(self):
-        legacy = build(WORKSPACE / "xdl.toml", EXE, locked=True)
+        legacy = build(WORKSPACE / "xumi.toml", EXE, locked=True)
         first = build(self.manifest, EXE, cache=self.cache, write_lock=True)
         self.assertEqual(legacy.artifacts["signature"], first.artifacts["signature"])
         lock = json.loads(self.lock.read_bytes())
         self.assertNotIn("library_roots", lock)
         for pkg in lock["packages"].values():
             self.assertEqual(pkg["library_roots"], ["../generated", "source roots"])
-            self.assertEqual(pkg["libraries"]["basic.ops"]["path"], "source roots/basic/ops.xdl")
-            self.assertIn("source roots/common/Leaf.xdl", pkg["imports"])
+            self.assertEqual(pkg["libraries"]["basic.ops"]["path"], "source roots/basic/ops.xum")
+            self.assertIn("source roots/common/Leaf.xum", pkg["imports"])
         relocated = self.work / "other"
         shutil.copytree(self.project, relocated / "project")
         (relocated / "generated").mkdir()
-        moved = build(relocated / "project/xdl.toml", EXE, cache=self.cache)
+        moved = build(relocated / "project/xumi.toml", EXE, cache=self.cache)
         self.assertEqual(moved.artifacts, first.artifacts)
         self.assertEqual({v["state"] for v in moved.report["units"].values()}, {"reused"})
 
@@ -68,9 +68,9 @@ class Roots(unittest.TestCase):
     def test_exact_key_wins_without_importing_a_sibling_mapping(self):
         shutil.copytree(self.project / "alternate", self.other / "basic")
         for unit in (self.low, self.high):
-            unit.write_text(unit.read_text() + '[libraries]\n"basic.ops"="../normal/ops.xdl"\n')
+            unit.write_text(unit.read_text() + '[libraries]\n"basic.ops"="../normal/ops.xum"\n')
         selected = build(self.manifest, EXE, write_lock=True)
-        self.assertEqual(selected.report["libraries"]["basic.ops"], "normal/ops.xdl")
+        self.assertEqual(selected.report["libraries"]["basic.ops"], "normal/ops.xum")
         self.low.write_text(self.low.read_text().replace(self.roots, ""))
         with self.assertRaisesRegex(ProjectError, "common.math"):
             build(self.manifest, EXE, write_lock=True)
@@ -78,7 +78,7 @@ class Roots(unittest.TestCase):
     def test_cross_package_disagreement_is_not_flattened(self):
         shutil.copytree(self.project / "alternate", self.other / "basic")
         self.high.write_text(self.high.read_text().replace(self.roots, 'library_roots=["../source roots"]\n'))
-        self.low.write_text(self.low.read_text() + '[libraries]\n"basic.ops"="../../generated/basic/ops.xdl"\n')
+        self.low.write_text(self.low.read_text() + '[libraries]\n"basic.ops"="../../generated/basic/ops.xum"\n')
         with self.assertRaisesRegex(ProjectError, "conflicting library basic.ops"):
             resolve(self.manifest, compiler=EXE)
 
@@ -92,8 +92,8 @@ class Roots(unittest.TestCase):
         self.assertEqual(edited.artifacts, first.artifacts)
 
     def test_malformed_roots(self):
-        for raw in ('"foo"', '[false]', '[""]', '["/"]', '["Lower.xdl"]', '["missing"]'):
+        for raw in ('"foo"', '[false]', '[""]', '["/"]', '["Lower.xum"]', '["missing"]'):
             with self.subTest(raw=raw), self.assertRaises(ProjectError):
-                old = (WORKSPACE / "low/xdl.toml").read_text()
+                old = (WORKSPACE / "low/xumi.toml").read_text()
                 self.low.write_text(f'library_roots={raw}\n{old}')
                 resolve(self.manifest)

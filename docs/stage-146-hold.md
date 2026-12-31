@@ -2,7 +2,7 @@
 
 **可以。在原始第 46 拍报错的随机样本，删到 5 拍后仍是第 43 拍接受的票 29，被错误确认为 28。** 两次回送的票号因先前状态改变而重新计算。若只摘取原来的几行输入，外部应答与显示的票会对不上。
 
-[保留判据](../experiments/stage146hold/plan.md)在 `77f2a67c` 固定。[快慢两槽](../experiments/stage146hold/desk.xdl)与[独立日期模型](../experiments/stage146hold/oracle.py)为 `87513049`，原静态程序 `3f2e46a8` 的解释器与 ORC 各通过 286 拍。测试台接入用 `1a91bcd4` 计划和 `0e2a1d7b` 检查器，按[复测命令](../experiments/stage146hold/README.md)在 `8dc5d9f5` 的动态 LLVM 程序上执行。主机负责检查，隔离程序中不挂载仓库或 Python。
+[保留判据](../experiments/stage146hold/plan.md)在 `77f2a67c` 固定。[快慢两槽](../experiments/stage146hold/desk.xum)与[独立日期模型](../experiments/stage146hold/oracle.py)为 `87513049`，原静态程序 `3f2e46a8` 的解释器与 ORC 各通过 286 拍。测试台接入用 `1a91bcd4` 计划和 `0e2a1d7b` 检查器，按[复测命令](../experiments/stage146hold/README.md)在 `8dc5d9f5` 的动态 LLVM 程序上执行。主机负责检查，隔离程序中不挂载仓库或 Python。
 
 ## 在闭环中计分
 

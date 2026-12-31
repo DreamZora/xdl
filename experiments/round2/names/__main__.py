@@ -8,7 +8,7 @@ from .runner import run
 
 def main():
     cli = ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--quick", action="store_true", help="omit four target and mapping checks")
     cli.add_argument("--json", type=Path)
     cli.add_argument("--check", action="store_true", help="compare archived results except compiler digest")

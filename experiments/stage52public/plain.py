@@ -1,4 +1,4 @@
-"""Ordinary XDL. Python only unrolls the chains, with the unexpanded idiom as a separate arm."""
+"""Ordinary Xumi. Python only unrolls the chains, with the unexpanded idiom as a separate arm."""
 from . import HERE
 
 
@@ -36,9 +36,9 @@ def irq(n, compact):
 
 def source(case, variant):
     if variant == "native-compact":
-        return (HERE/"ClaimCompact.xdl").read_text()
+        return (HERE/"ClaimCompact.xum").read_text()
     if variant == "native":
-        return (HERE/f"{case.name}.xdl").read_text()
+        return (HERE/f"{case.name}.xum").read_text()
     n = case.params["N"]
     compact = variant == "compact"
     if case.name == "PatchRange":

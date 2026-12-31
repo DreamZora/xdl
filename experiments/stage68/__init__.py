@@ -3,9 +3,9 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import decode, require
-from xdl_tools.project.manifest import digest
-from xdl_tools.replay.writes import compare_writes
+from xumi_tools.coverage import decode, require
+from xumi_tools.project.manifest import digest
+from xumi_tools.replay.writes import compare_writes
 from ..evidence import read_bytes
 from ..stage64ram import vectors
 

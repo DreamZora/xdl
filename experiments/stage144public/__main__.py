@@ -17,7 +17,7 @@ HERE = Path(__file__).parent.resolve()
 
 
 def materialize(work, compiler, top, variant, params):
-    source = top + '.xdl'
+    source = top + '.xum'
     flags = [item for key, value in params.items() for item in ('-P', f'{key}={value}')]
     if variant == 'templates':
         (work/(source + '.in')).write_text((HERE/variant/(source + '.in')).read_text())

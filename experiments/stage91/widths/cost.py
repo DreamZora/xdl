@@ -78,7 +78,7 @@ def vectors(top, params):
             for word in words]
 
 
-def run_xdl(work, *args, notice):
+def run_xumi(work, *args, notice):
     result = subprocess.run(args, cwd=work, capture_output=True, text=True, timeout=60)
     require(result.returncode == 0, (args, result.stderr[:800]))
     lines = result.stderr.splitlines()
@@ -96,7 +96,7 @@ def interpreter(work, exe, top, parameters, outputs, rows, notice):
     params = ", ".join(f"{k} = {v}" for k, v in parameters.items())
     pins = "clk = clk, rst = rst, valid_in = valid_in, ready_out = ready_out, " if extra else ""
     drives = "\n".join(f"        drive {pin} = unit.{pin}" for pin in outputs)
-    (work / "Probe.xdl").write_text(f"""module Probe(
+    (work / "Probe.xum").write_text(f"""module Probe(
     in clk: clock, in rst: bit, in store: bit, in payload: uint[{w}], in holes: uint[{w}]{extra},
     out observed: uint[{w}], {ports}
 ) {{
@@ -117,7 +117,7 @@ def interpreter(work, exe, top, parameters, outputs, rows, notice):
             values = dict(clk=0, rst=0, store=0, payload=data["value"], holes=(1 << w)-1-data["known"])
             values.update({k: int(v) for k, v in ins.items() if k != "data_in"})
             stream.write(json.dumps(dict(inputs=values))+"\n")
-    stream = run_xdl(work, exe, "Probe.xdl", "--lib", top+".xdl", "--events", "events.jsonl",
+    stream = run_xumi(work, exe, "Probe.xum", "--lib", top+".xum", "--events", "events.jsonl",
                      "--known-bits", "--batch-size", "64", notice=notice)
     trace = stream.splitlines()
     require(json.loads(trace.pop()) == dict(events=len(rows), status="ok", checked=0,
@@ -138,7 +138,7 @@ def hardware(work, exe, top, params, rows, notice):
     costs = {}
     for fmt, reader in FORMATS.items():
         dut = "dut." + fmt
-        text = run_xdl(work, exe, top+".xdl", *flags, "--emit", fmt, notice=notice)
+        text = run_xumi(work, exe, top+".xum", *flags, "--emit", fmt, notice=notice)
         (work / dut).write_text(text)
         call(work, "yosys", "-q", "-p",
              f"{reader} {dut}; hierarchy -check -top {top}; proc; check -assert; "
@@ -164,7 +164,7 @@ def source(top, location):
 
 
 def read_cost(work, compiler, top, params, rows, location, notice):
-    (work / (top + ".xdl")).write_bytes(source(top, location))
+    (work / (top + ".xum")).write_bytes(source(top, location))
     costs = hardware(work, compiler, top, params, rows, notice)
     require(all(cost == costs["sv"] for cost in costs.values()), (top, params, costs))
     return costs["sv"]

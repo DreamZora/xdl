@@ -20,9 +20,9 @@ MUTATIONS = {
     "width": (MANIFEST, 'flags = 2', 'flags = 1', "E_PIN"),
     "parameters": (MANIFEST, "W = 2", "W = 3", "E_SELECT"),
     "bit_order": (MANIFEST, '["flags[0]", "flags[1]"]', '["flags[1]", "flags[0]"]', "E_SIM"),
-    "inverted_enable": ("SampleReg.xdl", "enable ? data : stored", "enable ? stored : data", "E_CONTRACT"),
-    "bad_source": ("SampleReg.xdl", "drive q = stored", "drive q = missing", "E_COMPILE"),
-    "second_state": ("SampleReg.xdl", "next stored = enable ? data : stored\n        drive q = stored",
+    "inverted_enable": ("SampleReg.xum", "enable ? data : stored", "enable ? stored : data", "E_CONTRACT"),
+    "bad_source": ("SampleReg.xum", "drive q = stored", "drive q = missing", "E_COMPILE"),
+    "second_state": ("SampleReg.xum", "next stored = enable ? data : stored\n        drive q = stored",
                      "reg late: bit = 0\n        next stored = enable ? data : stored\n"
                      "        next late = stored\n        drive q = late", "E_CONTRACT"),
     "model_pin": ("LabGate.v", "[1:0] F", "[2:0] F", "E_PIN"),
@@ -33,7 +33,7 @@ MUTATIONS = {
 
 def faults(work, compiler, model):
     work.mkdir()
-    source = EXAMPLE/"Bank.xdl"
+    source = EXAMPLE/"Bank.xum"
     results = {}
 
     def reject(name, error, packages, device="lab", **kwargs):
@@ -41,15 +41,15 @@ def faults(work, compiler, model):
         if name in ("unknown_field", "reset_priority", "bad_pin", "width"):
             context = ("package.toml", "bindings.gate" if name == "width" else "bindings.reg")
         elif name in ("parameters", "bit_order", "model_pin", "dependencies") or device == "ice40":
-            context = ("Gate.xdl", "Bank.choose", "ice40.register.gate" if device == "ice40" else "local.cells.gate")
+            context = ("Gate.xum", "Bank.choose", "ice40.register.gate" if device == "ice40" else "local.cells.gate")
         elif name == "wrong_device":
             context = ("ice40.register.reg",)
         elif name == "unknown_binding":
             context = ("local.cells.missing",)
         elif name == "bad_source":
-            context = ("SampleReg.xdl", "Bank.left.stage", "E_NAME")
+            context = ("SampleReg.xum", "Bank.left.stage", "E_NAME")
         else:
-            context = ("SampleReg.xdl", "Bank.left.stage", "Bank.right.stage", "local.cells.reg")
+            context = ("SampleReg.xum", "Bank.left.stage", "Bank.right.stage", "local.cells.reg")
         require(all(item in message for item in context), f"{name}: incomplete diagnostic {message}")
         results[name] = error
 

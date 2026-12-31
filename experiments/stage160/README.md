@@ -4,17 +4,17 @@
 
 ```sh
 python3 -m experiments.stage160 "$base" --plain
-python3 -m experiments.stage160 "$xdl"
+python3 -m experiments.stage160 "$xumi"
 ```
 
-`base` 是第 156 阶段的普通优化程序 `4a0af7b5`。`xdl` 是支持 `assist --review --compact` 的候选。加 `--csv FILE` 保存逐项结果。[基线](baseline.csv)复用[调研原题](../../docs/measurements/ai-edits/README.md)：先用七文件流水核的[中断](../r6b/traps/check.py)与[本地握手](../r6b/local/faults.py)模型逐项验证 18 行上的 20 个单点故障的首差，再从第一个错误引脚查 64 个信号。命中必须包含文件、行号与改坏的表达式。表中 `plain_bytes` 统计整份审阅响应，含末尾换行，不含前置模拟。
+`base` 是第 156 阶段的普通优化程序 `4a0af7b5`。`xumi` 是支持 `assist --review --compact` 的候选。加 `--csv FILE` 保存逐项结果。[基线](baseline.csv)复用[调研原题](../../docs/measurements/ai-edits/README.md)：先用七文件流水核的[中断](../r6b/traps/check.py)与[本地握手](../r6b/local/faults.py)模型逐项验证 18 行上的 20 个单点故障的首差，再从第一个错误引脚查 64 个信号。命中必须包含文件、行号与改坏的表达式。表中 `plain_bytes` 统计整份审阅响应，含末尾换行，不含前置模拟。
 
 [98 地址控制工程](../stage153/control/README.md)改共享叶计数器为减法，应报告 98 条寄存器变化，第 5 拍沿后 `value` 应为 9、实际 7。反例另给首地址的计数器设置复位值 1，其他 97 个仍复位为 0，算术与源位置相同。多一条特化参数变化，首差提前到第 4 拍沿前，期望 0、实际 1。按每个实例的完整差异和顺序验收，不能仅比较变化总数。
 
 在 Linux x86-64 上用 Python 3.10+ 及 bubblewrap 做隔离检查。静态 ORC 包追加 `--static-orc`。
 
 ```sh
-python3 -m experiments.stage160.isolated "$xdl"
+python3 -m experiments.stage160.isolated "$xumi"
 ```
 
 ## 计量规则

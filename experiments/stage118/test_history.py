@@ -7,13 +7,13 @@ import subprocess
 import sys
 import unittest
 
-from xdl_tools.properties import AssertPin, Cover, Ordered, Past, Stable
-from xdl_tools.properties.formal import check
-from xdl_tools.verify.trials import Frame
+from xumi_tools.properties import AssertPin, Cover, Ordered, Past, Stable
+from xumi_tools.properties.formal import check
+from xumi_tools.verify.trials import Frame
 
 
 HERE = Path(__file__).parent
-XDL = os.environ.get("XDL_COMPILER", "target/release/xdl")
+XUMI = os.environ.get("XUMI_COMPILER", "target/release/xumi")
 ORDER = Ordered("seq", "word", accept=("req", "ready"), deliver="ack", within=2, cancel="flush")
 
 
@@ -88,11 +88,11 @@ class HistoryTests(unittest.TestCase):
             check([], ORDER)
 
 
-@unittest.skipUnless(shutil.which(XDL), "build xdl first")
+@unittest.skipUnless(shutil.which(XUMI), "build xumi first")
 class CliTests(unittest.TestCase):
     def execute(self, code, *args):
-        command = [sys.executable, "-m", "xdl_tools", "properties",
-                   HERE / "cases/dispatch.xdl", "--compiler", XDL, *args]
+        command = [sys.executable, "-m", "xumi_tools", "properties",
+                   HERE / "cases/dispatch.xum", "--compiler", XUMI, *args]
         result = subprocess.run(command, text=True, capture_output=True, timeout=60)
         self.assertEqual(result.returncode, code, result.stdout + result.stderr)
         return json.loads(result.stdout)

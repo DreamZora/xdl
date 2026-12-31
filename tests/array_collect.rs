@@ -1,6 +1,6 @@
 #![cfg(all(feature = "static-generate", feature = "named-data"))]
 
-use xdl::{
+use xumi::{
     compile,
     project::Project,
     sim::{Interpreter, Values},

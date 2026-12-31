@@ -5,7 +5,7 @@ from .verify_rtl import ROOT
 
 
 class NextTests(unittest.TestCase):
-    source = (ROOT / "examples/blink/next.xdl").read_text()
+    source = (ROOT / "examples/blink/next.xum").read_text()
 
     def test_blink(self):
         for n in (1, 2, 3, 4, 5, 25_000_000, 2**32 + 3):

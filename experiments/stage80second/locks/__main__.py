@@ -6,8 +6,8 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
-from xdl_tools.project import ProjectError, build, digest, encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import ProjectError, build, digest, encoded
 from ...stage76 import fingerprint, inventory, lines
 from ...stage76.__main__ import identify
 from ...stage76.recovery import edit

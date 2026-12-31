@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.coverage import decode
+from xumi_tools.coverage import decode
 from ..stage7d.measure import digest
 from ..stage64flow import export, reference
 from . import DFF, GATES, HERE, LIBRARIES, TOP, boundary

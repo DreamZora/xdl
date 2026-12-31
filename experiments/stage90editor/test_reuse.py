@@ -40,9 +40,9 @@ def switch_roots(client):
     """Resolve the same shared import through A, A+B, B, then A in one service."""
     for package in ("low", "high"):
         client.scope(package, "srcroot", "other")
-    other = client.root / "other/basic/ops.xdl"
+    other = client.root / "other/basic/ops.xum"
     other.parent.mkdir(parents=True)
-    second = other.with_name("Add.xdl")
+    second = other.with_name("Add.xum")
     second.write_bytes(client.add.read_bytes())
     index = client.index.read_text()
     leaf = client.leaf.as_uri()

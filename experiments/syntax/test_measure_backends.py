@@ -10,9 +10,9 @@ from .project import Project
 
 class MeasurementTests(unittest.TestCase):
     def test_yosys_timing_boundaries(self):
-        valid = "[00000.001000] XDL_READ\n[00000.001257] XDL_SYNTH\n[00000.100258] XDL_DONE\n"
+        valid = "[00000.001000] XUMI_READ\n[00000.001257] XUMI_SYNTH\n[00000.100258] XUMI_DONE\n"
         self.assertEqual(durations(valid), (257, 99001))
-        for broken in ("", valid + valid, valid.replace("XDL_DONE", "OTHER"),
+        for broken in ("", valid + valid, valid.replace("XUMI_DONE", "OTHER"),
                        valid.replace("001257", "000001")):
             with self.subTest(log=broken), self.assertRaises(RuntimeError):
                 durations(broken)

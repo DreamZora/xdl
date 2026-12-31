@@ -1,0 +1,8 @@
+version = 1
+top = "VideoEdge"
+source = "VideoEdge.xum"
+
+[libraries]
+"video.rows" = "rows.xum"
+"stream.flow" = "flow.xum"
+"std.numeric" = "../../../stdlib/std/numeric.xum"

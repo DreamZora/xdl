@@ -13,10 +13,10 @@ def check(exe, static):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         shutil.copytree("experiments/stage124/ports", work / "design")
-        for name in ("review.json", "wiring.json", "activity.jsonl", "adjustments.jsonl", "add.xdl"):
+        for name in ("review.json", "wiring.json", "activity.jsonl", "adjustments.jsonl", "add.xum"):
             shutil.copy(Path("experiments/stage156") / name, work)
         run = isolated_run(work, exe, runtime=() if static else RUNTIME)
-        top = "design/xdl.toml"
+        top = "design/xumi.toml"
         args = ["assist", top, "--review", "review.json", "--compact"]
         base = run(*args, "--limit", "1")
         (work / "base.json").write_bytes(base)
@@ -41,7 +41,7 @@ def check(exe, static):
         query = dict(version=1, top=top, review=dict(plan="review.json", baseline=start["snapshot"],
                                                    compact=True, history=4))
         draft = dict(query, review=dict(query["review"], full=True),
-                     overlays={"/project/design/sample_stage.xdl": (work / "add.xdl").read_text()})
+                     overlays={"/project/design/sample_stage.xum": (work / "add.xum").read_text()})
         data = "".join(json.dumps(q) + "\n" for q in (query, draft, query))
         resumed, fixed, undone = map(json.loads, run("--session-v1", data=data.encode()).splitlines())
         require(resumed["review"]["context"] == undone["review"]["context"] == expanded, "undo")

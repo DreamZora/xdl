@@ -2,11 +2,11 @@
 //! together. Per-bit observations distinguish untouched data from known zeros.
 use num_bigint::BigUint;
 use std::collections::BTreeMap;
-use xdl::sim::{memory::Bits, EventInterpreter, Interpreter, Values};
-use xdl::{compile, ir::Design, project::Project};
+use xumi::sim::{memory::Bits, EventInterpreter, Interpreter, Values};
+use xumi::{compile, ir::Design, project::Project};
 
 fn design(text: &str) -> Design {
-    compile("unit.xdl", text, &Default::default()).unwrap()
+    compile("unit.xum", text, &Default::default()).unwrap()
 }
 
 fn row(names: &str, values: &[u32]) -> Values {
@@ -27,7 +27,7 @@ fn bits(value: u32, known: u32) -> Bits<BigUint> {
 
 #[test]
 fn fifo_hides_unwritten_data_and_recomputes_the_head_after_commit() {
-    let d = design(include_str!("../examples/storage/fifo.xdl"));
+    let d = design(include_str!("../examples/storage/fifo.xum"));
     let mut sim = Interpreter::new(&d).unwrap();
     assert!(sim.tracks_unknown());
     let mut last = 0u32;
@@ -165,7 +165,7 @@ fn falling_edge_without_reset_retains_unwritten_high_bits_on_wide_words() {
 
 #[test]
 fn closed_latch_preserves_the_last_known_mask() {
-    let d = design(include_str!("../examples/clocks/high.xdl"));
+    let d = design(include_str!("../examples/clocks/high.xum"));
     let mut sim = EventInterpreter::new(&d).unwrap();
     for (g, d, expected) in [(0, 1, bits(0, 0)), (1, 1, bits(1, 1)), (0, 0, bits(1, 1))] {
         assert_eq!(

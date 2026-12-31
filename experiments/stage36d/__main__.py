@@ -1,9 +1,9 @@
-"""Check a default and opt-in XDL binary on exactly the same masked read_new design."""
+"""Check a default and opt-in Xumi binary on exactly the same masked read_new design."""
 import argparse
 import json
 from pathlib import Path
 
-from xdl_tools.project import build
+from xumi_tools.project import build
 from ..stage11.flow import MANIFEST, resolve, tools
 from ..stage33b.__main__ import digest, run
 from ..stage36a.__main__ import hardware, measure
@@ -12,9 +12,9 @@ from .replay import FORMATS, HERE, MODES, SIZES, four, known, parse
 
 
 def snapshot(work, baseline, candidate):
-    require((work/"Ram.xdl").read_text() == variant("new", "mask"), "unexpected source")
-    args = ("Ram.xdl", "--image", "DATA=data.hex")
-    original, trial = [build(work/"xdl.toml", exe, locked=True).artifacts
+    require((work/"Ram.xum").read_text() == variant("new", "mask"), "unexpected source")
+    args = ("Ram.xum", "--image", "DATA=data.hex")
+    original, trial = [build(work/"xumi.toml", exe, locked=True).artifacts
                        for exe in (baseline, candidate)]
     for artifact in ("ir", "timing", "signature"):
         require(trial[artifact] == original[artifact], f"unexpected {artifact} change")
@@ -37,7 +37,7 @@ def snapshot(work, baseline, candidate):
     generated = json.loads((work/"trial.json").read_bytes())["definitions"]["Ram"]["generated"]
     added = {}
     for reg, line in (("old_q", 10), ("hit_q", 10), ("data_q", 11), ("mask_q", 11)):
-        entry = generated["xdl$cells$ram$"+reg]
+        entry = generated["xumi$cells$ram$"+reg]
         require(entry["role"] == reg and entry["source"]["line"] == line, f"wrong source for {reg}")
         added[reg] = entry
     files = ("trial.sv", "trial.v", "map.json", "trial.json", "rtlil.il", "gates.il")
@@ -46,7 +46,7 @@ def snapshot(work, baseline, candidate):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--baseline", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--baseline", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--candidate", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--compare", action="store_true")

@@ -1,8 +1,8 @@
 """Complete package builds use only manifest inputs. Never pass image CLI flags here."""
 import json
 
-from xdl_tools.project import build, resolve
-from xdl_tools.project.manifest import digest
+from xumi_tools.project import build, resolve
+from xumi_tools.project.manifest import digest
 from .fixtures import ARCHIVE, IMAGES, LAYOUTS, require
 
 UNITS = {"pipeline", "machine", "@root"}

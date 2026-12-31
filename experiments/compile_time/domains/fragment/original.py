@@ -12,7 +12,7 @@ from . import CASES, SOURCE
 
 def baseline(work, exe):
     text = SOURCE.read_text()
-    path = work / "fragment.xdl"
+    path = work / "fragment.xum"
     path.write_text(text)
     for case in CASES:
         simulate(work, command(exe, path.name, case.params), case)

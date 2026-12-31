@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
-from xdl_tools.enums import generate, verify
+from xumi_tools.enums import generate, verify
 
 from ..baselines.runner import FORMATS, check_fault, hardware, mapping
 from ..rtl_map.audit import require
@@ -43,7 +43,7 @@ def extremes(work, compiler):
                     arms=[dict(when=[name], value=value) for name, value in members.items()],
                     invalid=dict(value=0))
         source, _ = generate(json.dumps(spec).encode())
-        path = work / "EdgeDecode.xdl"
+        path = work / "EdgeDecode.xum"
         path.write_bytes(source)
         probes = [0, 1, maximum - 1, maximum] if width == 64 else range(1 << width)
         rows = [(dict(code=n), dict(value=n if n in codes else 0, invalid=int(n not in codes)))
@@ -79,8 +79,8 @@ def compact_checks(work, compiler):
         for compact in (False, True):
             source, trace = generate(raw, compact=compact)
             verify(raw, source, trace, compact=compact)
-            (work / "Table.xdl").write_bytes(source)
-            counts[label] = run_sim(work, [compiler, "Table.xdl"], case)
+            (work / "Table.xum").write_bytes(source)
+            counts[label] = run_sim(work, [compiler, "Table.xum"], case)
     return counts
 
 
@@ -91,8 +91,8 @@ def trace_hits(work, cmd, raw, source, trace, compact):
     name = spec["module"]
     data = json.loads(success(invoke(work, cmd, "--emit", "netmap")))
     unit = data["definitions"][name]
-    require(data["sources"][unit["source"]] == metadata["xdl_sha256"], "wrong decoder")
-    require(unit["source"] == name + ".xdl", "wrong filename")
+    require(data["sources"][unit["source"]] == metadata["xumi_sha256"], "wrong decoder")
+    require(unit["source"] == name + ".xum", "wrong filename")
     members, folded = {}, {}
     pointers = metadata["lines"]
     arm_ids = {f"/arms/{i}" for i in range(len(spec["arms"]))}
@@ -109,7 +109,7 @@ def trace_hits(work, cmd, raw, source, trace, compact):
         signal = unit["signals"]["hit_" + label]
         line = signal["source"]["line"]
         require(pointers[str(line)] == [pointer], f"lost member {label}")
-        members[pointer] = dict(xdl=line, **{fmt: signal[fmt]["line"] for fmt in FORMATS})
+        members[pointer] = dict(xumi=line, **{fmt: signal[fmt]["line"] for fmt in FORMATS})
     muxes = {}
     for fmt, kind in (("rtlil", "$mux"), ("gates", "$_MUX_")):
         covered = set()
@@ -122,14 +122,14 @@ def trace_hits(work, cmd, raw, source, trace, compact):
                 require(compact and set(folded) >= arm_ids, "unexpected shared mux")
                 continue
             covered.add(pointer)
-            muxes.setdefault(pointer, dict(xdl=line)).setdefault(fmt, []).append(cell["line"])
+            muxes.setdefault(pointer, dict(xumi=line)).setdefault(fmt, []).append(cell["line"])
         require(covered == arm_ids - folded.keys(), "lost branch")
     return dict(spec_sha256=metadata["spec_sha256"], map_sha256=sha256(trace).hexdigest(),
                 members=members, arms=muxes, folded=folded)
 
 
 def trial(work, compiler, case, name, variant, quick):
-    top, sub = case.name + ".xdl", name + ".xdl"
+    top, sub = case.name + ".xum", name + ".xum"
     cmd = [compiler, top, "--lib", sub]
     (work / top).write_bytes((HERE / top).read_bytes())
     fault = None
@@ -190,7 +190,7 @@ def measure(compiler, quick):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/p43/default/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/p43/default/release/xumi"))
     mode = cli.add_mutually_exclusive_group()
     mode.add_argument("--quick", action="store_true", help="skip synthesis and hardware replay")
     mode.add_argument("--compare", action="store_true", help="rerun and compare the full archive")

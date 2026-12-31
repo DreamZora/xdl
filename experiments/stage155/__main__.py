@@ -1,4 +1,4 @@
-"""Check the external client and the actual xdl compatibility path offline."""
+"""Check the external client and the actual xumi compatibility path offline."""
 import argparse
 import json
 from pathlib import Path
@@ -26,7 +26,7 @@ def isolated(compiler, work, static):
     def run(*args, error=None, requests=None, task=False):
         mounts = ["--proc", "/proc", "--dev", "/dev"] if task else []
         data = "" if requests is None else "".join(json.dumps(r) + "\n" for r in requests)
-        result = subprocess.run([*prefix, *mounts, "/xdl", *args], text=True, input=data,
+        result = subprocess.run([*prefix, *mounts, "/xumi", *args], text=True, input=data,
                                 capture_output=True, timeout=60)
         # This suite sends one mixed V1 batch. Its first two requests must fail.
         expected = int(error is not None or requests is not None)
@@ -47,13 +47,13 @@ def isolated(compiler, work, static):
 
 def sessions(work, run):
     description = run("compat", "describe")
-    require(description["format"] == "xdl-compat-v1" and description["status"] == "available",
+    require(description["format"] == "xumi-compat-v1" and description["status"] == "available",
             description)
     (work / "future.toml").write_text("session = [8]\n")
     rejected = run("compat", "check", "future.toml", "--project", "absent.toml", error="E_COMPAT")
     require(rejected["interface"] == "session" and rejected["requested"] == [8], rejected)
 
-    request = dict(version=1, top="new/LimitStage.xdl", library_roots=["new/stdlib"],
+    request = dict(version=1, top="new/LimitStage.xum", library_roots=["new/stdlib"],
                    sim="new/short.jsonl")
     future, mixed, good = run("--session-v1", requests=[
         request | dict(version=8), request | dict(library_roots=["old/stdlib"]), request,
@@ -64,7 +64,7 @@ def sessions(work, run):
         require(set(description["diagnostic_fields"]) <= diag.keys(), diag)
     diag = mixed["diagnostic"]
     require(diag["instance"] == "LimitStage.limit" and diag["primary"] == {
-        "file": "new/LimitStage.xdl", "line": 11, "column": 22, "end_column": 36,
+        "file": "new/LimitStage.xum", "line": 11, "column": 22, "end_column": 36,
     }, diag)
     rows = list(map(json.loads, (work / request["sim"]).read_text().splitlines()))
     trace = [dict(sample=i, before=row.get("before"), after=row["expect"])
@@ -76,7 +76,7 @@ def sessions(work, run):
 def extensions(work, run):
     copytree("extensions/ice40/io", work / "legacy")
     copytree(SUITE / "recipe", work / "recipe")
-    for name in ("mask.xdl", "expected.jsonl"):
+    for name in ("mask.xum", "expected.jsonl"):
         copyfile(SUITE / name, work / name)
 
     def select(root, schema):
@@ -101,9 +101,9 @@ def extensions(work, run):
     site = work / "logic"
     require(not site.exists(), "inspection unexpectedly produced task files")
     result = run("extensions", "--extension", "recipe", "--locked", "recipe.lock", "--run", task,
-                 "--trust", "--input", "source=mask.xdl", "--input", "trace=expected.jsonl",
+                 "--trust", "--input", "source=mask.xum", "--input", "trace=expected.jsonl",
                  "-P", "M=1", "--out", "logic", task=True)
-    require(result["format"] == "xdl-task-v1" and result["task"] == task, result)
+    require(result["format"] == "xumi-task-v1" and result["task"] == task, result)
     require(json.loads((site / "task.json").read_bytes()) == result, "task report changed")
     require((site / "result.jsonl").read_bytes() == (work / "expected.jsonl").read_bytes(),
             "Mask(3, 1) did not return 2")
@@ -113,13 +113,13 @@ def snapshots(work, run):
     units = {}
     for name, modules in [("old", ["XExtend", "XNarrow", "XStored"]),
                           ("new", ["extend", "narrow", "stored"])]:
-        manifest = f"{name}/xdl.toml"
+        manifest = f"{name}/xumi.toml"
         run("project", manifest, "--write-lock")
         report = run(*CHECK, manifest)
         unit = run("project", manifest, "--locked", "--cache", "cache")["units"]["@root"]
         require(report["project"]["traces"] == unit["traces"], report)
         require(unit["traces"]["suite"]["checked"] == 10 and unit["state"] == "rebuilt", unit)
-        require(unit["instantiated"] == ["LimitStage.xdl", *(f"stdlib/std/{m}.xdl" for m in modules)],
+        require(unit["instantiated"] == ["LimitStage.xum", *(f"stdlib/std/{m}.xum" for m in modules)],
                 unit["instantiated"])
         units[name] = unit
         (work / name / "private.txt").write_text("unrelated input")
@@ -130,18 +130,18 @@ def snapshots(work, run):
 
 
 def broken(work, run):
-    migrate = ("compat", "migrate", "old", "new", "xdl.toml", "--out", "site")
-    lock = work / "new/xdl.lock"
+    migrate = ("compat", "migrate", "old", "new", "xumi.toml", "--out", "site")
+    lock = work / "new/xumi.lock"
     saved = lock.read_bytes()
-    copyfile(work / "old/xdl.lock", lock)
-    run(*CHECK, "new/xdl.toml", error="E_LOCK")
+    copyfile(work / "old/xumi.lock", lock)
+    run(*CHECK, "new/xumi.toml", error="E_LOCK")
     run(*migrate, error="E_LOCK")
     lock.write_bytes(saved)
     require(not (work / "site").exists(), "stale lock published")
     stimulus = work / "new/short.jsonl"
     raw = stimulus.read_bytes()
     stimulus.write_bytes(raw.replace(b'"data_out":127', b'"data_out":126', 1))
-    error = run(*CHECK, "new/xdl.toml", error="E_MISMATCH")
+    error = run(*CHECK, "new/xumi.toml", error="E_MISMATCH")
     event = error["diagnostic"]["event"]
     require((event["index"], event["signal"], event["expected"], event["actual"])
             == (2, "data_out", 126, 127), event)
@@ -156,11 +156,11 @@ def relocate(work, run, units):
     for name in ("new", "old"):
         (work / name).rename(work.parent / name)
     require(not list(install.rglob("private.txt")), "unexpected package files")
-    entry = "搬迁 A/active/xdl.toml"
+    entry = "搬迁 A/active/xumi.toml"
     active = install / "active"
-    require((active / "stdlib/std/round_even.xdl").is_file(), "uninstantiated member dropped")
-    require(not (active / "stdlib/std/stream.xdl").exists(), "unrelated library copied")
-    library = active / "stdlib/std/narrow.xdl"
+    require((active / "stdlib/std/round_even.xum").is_file(), "uninstantiated member dropped")
+    require(not (active / "stdlib/std/stream.xum").exists(), "unrelated library copied")
+    library = active / "stdlib/std/narrow.xum"
     saved = library.read_bytes()
     library.write_bytes(saved + b"\n")
     run(*CHECK, entry, error="E_LOCK")
@@ -177,7 +177,7 @@ def relocate(work, run, units):
         want = units[name]
         require(run("project", entry, "--locked")["units"]["@root"] == want, name)
         require(run(*cached)["units"]["@root"] == want | {"state": "reused"}, name)
-        for file in ("LimitStage.xdl", "xdl.lock"):
+        for file in ("LimitStage.xum", "xumi.lock"):
             require((active / file).read_bytes() == (work.parent / name / file).read_bytes(), file)
         if name == "new":
             require(run("compat", "rollback", install.name)["status"] == "rolled_back", "rollback")
@@ -191,28 +191,28 @@ def configured(work, run):
         root = work / version
         copytree(HERE.parent / "stage153/control", root)
         if version == "after":
-            copyfile(root / "head_counter.xdl", root / "ip/head_counter.xdl")
-        run("project", f"{version}/xdl.toml", "--write-lock")
+            copyfile(root / "head_counter.xum", root / "ip/head_counter.xum")
+        run("project", f"{version}/xumi.toml", "--write-lock")
     (work / "matrix.toml").write_text("project=[1]\nmatrix=[1]\n")
-    check = ("compat", "check", "matrix.toml", "--project", "after/xdl.toml")
+    check = ("compat", "check", "matrix.toml", "--project", "after/xumi.toml")
     result = run(*check)
     require(result["project"]["configs"] == sorted(names), result)
-    model = work / "after/ip/head_counter.xdl"
+    model = work / "after/ip/head_counter.xum"
     original = model.read_text()
     model.write_text(original.replace("drive q = count.q", "drive q = 0"))
     rejected = run(*check, error="E_MISMATCH")
     require(rejected["config"] == "external", rejected)
     model.write_text(original)
-    output = run("compat", "migrate", "before", "after", "xdl.toml", "--out", "counters")
+    output = run("compat", "migrate", "before", "after", "xumi.toml", "--out", "counters")
     require(output["configs"] == sorted(names), output)
     for version in ("before", "after"):
         (work / version).rename(work.parent / version)
     for current in ("after", "before"):
         active = work / "counters/active"
-        file = "ip/head_counter.xdl"
+        file = "ip/head_counter.xum"
         require((active / file).read_bytes() == (work.parent / current / file).read_bytes(), current)
         require(not (active / "ip/external.v").exists(), "unselected external input")
-        report = run("project", "counters/active/xdl.toml", "--locked", "--matrix")
+        report = run("project", "counters/active/xumi.toml", "--locked", "--matrix")
         require(report["order"] == names, "configuration order")
         steps = [report["configs"][name]["units"]["@root"]["traces"]["counters"]["checked"]
                  for name in names]
@@ -228,7 +228,7 @@ def main():
     parser.add_argument("--static", action="store_true", help="require a self-contained binary")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
-    with TemporaryDirectory(prefix="xdl compat ") as tmp:
+    with TemporaryDirectory(prefix="xumi compat ") as tmp:
         work = Path(tmp) / "pair"
         subprocess.run(["sh", HERE / "prepare.sh", work], check=True)
         for file in ("project.toml", "tasks.toml"):
@@ -238,11 +238,11 @@ def main():
         extensions(work, run)
         configured(work, run)
         units = snapshots(work, run)
-        # This external client runs on the build host, not inside xdl's namespace.
+        # This external client runs on the build host, not inside xumi's namespace.
         result = subprocess.run(["sh", HERE / "build.sh", compiler, work / "old", work / "new",
                                  Path(tmp) / "client"], capture_output=True, text=True, timeout=90)
         require(result.returncode == 0, result.stderr)
-        require(result.stdout == run("project", "new/xdl.toml", "--locked", "--emit", "sv"),
+        require(result.stdout == run("project", "new/xumi.toml", "--locked", "--emit", "sv"),
                 "external client changed SystemVerilog")
         broken(work, run)
         relocate(work, run, units)

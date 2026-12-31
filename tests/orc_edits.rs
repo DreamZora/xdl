@@ -6,7 +6,7 @@ mod scenario;
 
 use scenario::{edits, inputs, pins, Edit};
 use std::{ptr, sync::Arc};
-use xdl::{
+use xumi::{
     project::{Build, Project},
     sim::{OrcTrace, Values},
 };

@@ -26,7 +26,7 @@ CONFLICT, = (c for c in CASES if c.name == "board_mismatch")
 
 
 def invoke(binary, work, mode, args):
-    command = [binary, "input.xdl", *MODES[mode], *args]
+    command = [binary, "input.xum", *MODES[mode], *args]
     # Normal samples include process exit and capture. Stop the diagnostic clock
     # at the first complete line, then still require a clean failure with no RTL.
     start = perf_counter_ns()
@@ -58,7 +58,7 @@ def invoke(binary, work, mode, args):
 
 def check_conflict(code, out, err):
     line = err.partition(b"\n")[0].decode()
-    if not line.startswith("board100.xdlt:3:5: E_TIMING_CONFLICT:"):
+    if not line.startswith("board100.xumt:3:5: E_TIMING_CONFLICT:"):
         raise ValueError(f"unexpected first diagnostic: {line}")
     verify_error(CONFLICT, subprocess.CompletedProcess([], code, out.decode(), line))
 
@@ -70,7 +70,7 @@ def preflight(binary, work):
     for blink, leds in [(1, "00000000"), (12_500_000, "00110010")]:
         # Keep CLK_HZ at 50 MHz. Only change BLINK_HZ to observe toggles and reset.
         params = () if blink == 1 else ("-P", f"BLINK_HZ={blink}")
-        case = Case(work / "input.xdl", "Blink", {"BLINK_HZ": blink},
+        case = Case(work / "input.xum", "Blink", {"BLINK_HZ": blink},
                     tuple((dict(rst=int(r)), dict(led=int(y)))
                           for r, y in zip("10000001", leds, strict=True)))
         (work / "test.jsonl").write_text(vectors_text(case))
@@ -97,7 +97,7 @@ def measure(binary, rounds):
     rng = Random(42)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        (work / "input.xdl").write_text(PLAIN)
+        (work / "input.xum").write_text(PLAIN)
         for name, text in BOARDS.items():
             (work / name).write_text(text)
         reference = preflight(binary, work)

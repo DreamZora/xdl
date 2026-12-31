@@ -1,0 +1,13 @@
+library Coding {
+    export XBinaryToGray from "XBinaryToGray.xum"
+    export XGrayToBinary from "XGrayToBinary.xum"
+    export XOneHotDecode from "XOneHotDecode.xum"
+    export XOneHotEncode from "XOneHotEncode.xum"
+    export XMux from "XMux.xum"
+    export XPopCount from "XPopCount.xum"
+    export XZeroCount from "XZeroCount.xum"
+    export XReduce from "XReduce.xum"
+    private XPad64 from "XPad64.xum"
+    private XCount8 from "XCount8.xum"
+    private XIndexValid from "XIndexValid.xum"
+}

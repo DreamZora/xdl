@@ -12,7 +12,7 @@ from ...stage6a.oracle import vectors_text, verify_trace
 from ...stage13.cases import Case
 from ...stage22.hardware import replay
 from ...stage78lang import require
-from ...stage97.components import FORMATS, compile_xdl
+from ...stage97.components import FORMATS, compile_xumi
 
 HERE = Path(__file__).resolve().parent
 LEAVES = {"pop_count", "priority_encoder", "magnitude"}
@@ -94,20 +94,20 @@ def trim_batch(w):
 
 
 def hardware(work, cmd, case, fault=None):
-    meta = json.loads(compile_xdl(work, *cmd, "--emit", "netmap"))
+    meta = json.loads(compile_xumi(work, *cmd, "--emit", "netmap"))
     graph = {symbol: {k: v["definition"] for k, v in unit["instances"].items()}
              for symbol, unit in meta["definitions"].items()}
     costs = {}
     for fmt in FORMATS:
         out = work / fmt
         out.mkdir()
-        text = compile_xdl(work, *cmd, "--emit", fmt)
+        text = compile_xumi(work, *cmd, "--emit", fmt)
         costs[fmt] = replay(out, case, graph, fmt, text, fault, case.state_bits)
     return costs
 
 
 def verify(work, exe, case, lib=None, key=None):
-    file = case.name + ".xdl"
+    file = case.name + ".xum"
     path = work / file
     cmd = [str(exe), file, "-P", f"W={case.params['W']}"]
     if lib:
@@ -118,12 +118,12 @@ def verify(work, exe, case, lib=None, key=None):
     path.write_text(original)
     (work / "data.jsonl").write_text(vectors_text(case))
     sim = [*cmd, "--sim", "data.jsonl"]
-    verify_trace(case, compile_xdl(work, *sim))
+    verify_trace(case, compile_xumi(work, *sim))
     if lib:
-        meta = json.loads(compile_xdl(work, *cmd, "--emit", "netmap"))
+        meta = json.loads(compile_xumi(work, *cmd, "--emit", "netmap"))
         children = {Path(unit["source"]) for symbol, unit in meta["definitions"].items()
                     if symbol != case.name}
-        require(children == {lib / key / (name + ".xdl") for name in LEAVES}, children)
+        require(children == {lib / key / (name + ".xum") for name in LEAVES}, children)
     costs = hardware(work, cmd, case)
     if not lib or case.params["W"] != 8:
         return dict(costs=costs)
@@ -147,7 +147,7 @@ def verify(work, exe, case, lib=None, key=None):
         hardware(out, cmd, case, failure)
         errors[failure[2]] = dict(first=failure, position=position)
         path.write_text(original)
-        verify_trace(case, compile_xdl(work, *sim))
+        verify_trace(case, compile_xumi(work, *sim))
         recovered = work / (failure[2] + "_restored")
         recovered.mkdir()
         (recovered / file).write_text(original)
@@ -171,7 +171,7 @@ def run(exe, standard):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--standard", type=Path)
     opts = parser.parse_args()
     print(json.dumps(run(opts.compiler.resolve(strict=True), opts.standard), indent=2, sort_keys=True))

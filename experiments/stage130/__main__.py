@@ -19,7 +19,7 @@ def exercise(work, exe, n, w):
     width = w + (n - 1).bit_length()
     inputs = dict(samples=2*n*w, repair=w, column=addr)
     outputs = dict(total=width)
-    cmd = [exe, HERE / "row_sum.xdl", "--library-root", HERE / "lib", "-P", f"N={n}", "-P", f"W={w}"]
+    cmd = [exe, HERE / "row_sum.xum", "--library-root", HERE / "lib", "-P", f"N={n}", "-P", f"W={w}"]
     graph = json.loads(call(work, *cmd, "--emit", "ir"))["definitions"]
     tree = graph[graph["row_sum"]["instances"]["tree"]["definition"]]
     require(sum(node["op"] == "+&" for node in tree["nodes"]) == n-1, (n, w))
@@ -66,11 +66,11 @@ def isolated(exe):
         root = Path(tmp)
         copytree(HERE / "lib", root / "lib")
         copytree(HERE / "public/typed", root / "typed")
-        copyfile(HERE / "row_sum.xdl", root / "row_sum.xdl")
+        copyfile(HERE / "row_sum.xum", root / "row_sum.xum")
         run = isolated_run(root, exe)
-        bank = ("typed/bank.xdl", "--lib", "typed/patch.xdl")
-        window = ("typed/window.xdl",)
-        tree = ("row_sum.xdl", "--library-root", "lib")
+        bank = ("typed/bank.xum", "--lib", "typed/patch.xum")
+        window = ("typed/window.xum",)
+        tree = ("row_sum.xum", "--library-root", "lib")
         trace = [
             (bank, [dict(rst=1, ai=0, a=3, bi=0, b=9, rd=0),
                     dict(rst=0, ai=0, a=3, bi=0, b=9, rd=0)],
@@ -80,12 +80,12 @@ def isolated(exe):
             (tree, [dict(samples=6636321, repair=9, column=i) for i in (1, 3)],
              [dict(total=19), dict(total=15)]),
         ]
-        path = root / "typed/patch.xdl"
+        path = root / "typed/patch.xum"
         source = path.read_text()
         path.write_text(source.replace("bi, b)", "3, b)"))
         run(*bank, "--emit", "sv", error="E_RANGE")
         path.write_text(source)
-        run("row_sum.xdl", "--emit", "ir", error="trial.arrays")
+        run("row_sum.xum", "--emit", "ir", error="trial.arrays")
         for cmd, rows, results in trace:
             stream = "".join(json.dumps(dict(inputs=row)) + "\n" for row in rows)
             data = run(*cmd, "--sim", "-", data=stream.encode())

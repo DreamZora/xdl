@@ -12,16 +12,16 @@
 ## 在仓库根复跑
 
 ```sh
-xdl=target/release/xdl
+xumi=target/release/xumi
 src=experiments/stage138/public
 out=$(mktemp -d)/bank
-"$xdl" memory generate "$src/rgb_rows.toml" --out "$out"
-"$xdl" memory generate "$src/rgb_rows.toml" --out "$out" --check
-"$xdl" memory "$out/rgb_rows.xdl" --check "$out/rgb_rows.json"
-python3 -m experiments.stage138.public --compiler "$xdl"
+"$xumi" memory generate "$src/rgb_rows.toml" --out "$out"
+"$xumi" memory generate "$src/rgb_rows.toml" --out "$out" --check
+"$xumi" memory "$out/rgb_rows.xum" --check "$out/rgb_rows.json"
+python3 -m experiments.stage138.public --compiler "$xumi"
 ```
 
-前三个 XDL 命令只需 `xdl`。最后一条是 Linux x86-64 主机验收器，使用 Python 3.10+、Bubblewrap、readelf、Icarus Verilog 12 和 Yosys 0.52。在空命名空间内只挂载 `xdl`、所需系统运行库和一份临时工程。生成、查错、两类 `--check`、`--events --known-bits` 与四种导出都在其中执行。外部仿真与综合在宿主机运行。
+前三个 Xumi 命令只需 `xumi`。最后一条是 Linux x86-64 主机验收器，使用 Python 3.10+、Bubblewrap、readelf、Icarus Verilog 12 和 Yosys 0.52。在空命名空间内只挂载 `xumi`、所需系统运行库和一份临时工程。生成、查错、两类 `--check`、`--events --known-bits` 与四种导出都在其中执行。外部仿真与综合在宿主机运行。
 
 显式电路及预期冻结于 `5b968383` 和 `23804629`，生成器冻结于 `f16b60c0`。[独立预期](oracle.py)只维护逻辑地址上的最小掩码单元，不依赖银行拓扑。读同沿更新的地址时返回旧值，停读保持，越界读零，复位清读结果而不清存储。第一次低电平只用于建立时钟历史，其余沿前、沿后的已知位和未知位逐位比较。配置不整除、产物被手改和合同深度漂移必须在相应的检查入口失败并可恢复。误换调度策略不改变端口宽度，但第 2 拍沿前的 `grant` 就会出错。
 
@@ -31,10 +31,10 @@ python3 -m experiments.stage138.public --compiler "$xdl"
 
 | 电路 | SV / V / 字级 | 门级 |
 | --- | ---: | ---: |
-| [颜色行显式寄存器，并行](explicit/rgb_rows.xdl) | 120 / 506 / 14 | 120 / 498 / 12 |
+| [颜色行显式寄存器，并行](explicit/rgb_rows.xum) | 120 / 506 / 14 | 120 / 498 / 12 |
 | 颜色行生成，并行 | 257 / 543 / 37 | 257 / 617 / 27 |
 | 颜色行生成，轮转 | 123 / 314 / 30 | 123 / 351 / 20 |
-| [系数表显式寄存器，轮转](explicit/coefficients.xdl) | 45 / 212 / 12 | 45 / 214 / 12 |
+| [系数表显式寄存器，轮转](explicit/coefficients.xum) | 45 / 212 / 12 | 45 / 214 / 12 |
 | 系数表生成，轮转 | 67 / 263 / 23 | 67 / 278 / 15 |
 | 系数表生成，并行 | 156 / 478 / 23 | 156 / 516 / 16 |
 

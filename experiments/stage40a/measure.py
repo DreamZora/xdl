@@ -1,9 +1,9 @@
 """Isolated SG13G2 mapping, replay and timing of the original two-cycle Probe."""
 import re
 
-from xdl_tools.project import digest
-from xdl_tools.resources.synthesis import combinational_depth, mapped_counts
-from xdl_tools.timing import REGISTER, TYPICAL, mapping, require
+from xumi_tools.project import digest
+from xumi_tools.resources.synthesis import combinational_depth, mapped_counts
+from xumi_tools.timing import REGISTER, TYPICAL, mapping, require
 from ..stage30c.measure import GENERIC, READ, analyze, load, run
 from ..stage35a import DRIVE, script
 from ..stage35b.__main__ import negative
@@ -79,7 +79,7 @@ def measure(work, compiler, models, reference, profile):
     work.mkdir()
     fmt = reference["fmt"]
     meta, limits = export(work, compiler, WIDTH, RADIX, True, fmt)
-    require((work/"Probe.xdl").read_text() == source(), "E_SOURCE", work)
+    require((work/"Probe.xum").read_text() == source(), "E_SOURCE", work)
     (work/"map.lib").write_bytes(models[TYPICAL])
     generic, mapped, physical, support, aliases = synth(work, meta, limits, profile)
     tests = replay(work, compiler, WIDTH, RADIX, True, DELAY, fmt)

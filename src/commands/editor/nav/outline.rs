@@ -3,8 +3,8 @@
 use super::range;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
-use xdl::syntax::{self, Header, Token};
-use xdl::Span;
+use xumi::syntax::{self, Header, Token};
+use xumi::Span;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(super) enum Role {

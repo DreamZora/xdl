@@ -9,10 +9,10 @@
 ```sh
 python3 -m unittest discover -s experiments/r6c/hardware -t .
 python3 -m experiments.r6c.hardware --check
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 python3 -m experiments.r6c.hardware --core pipe --profile race --target rtlil
 python3 -m experiments.r6c.hardware --jobs 4 --json target/r6c-hw.json --cost target/r6c-cost.json
-python3 -m experiments.r6c.hardware --check target/r6c-hw.json --compiler target/release/xdl
+python3 -m experiments.r6c.hardware --check target/r6c-hw.json --compiler target/release/xumi
 ```
 
 可选 `--core old|pipe`、`--profile quiet|race|retry` 和 `--target sv|v|rtlil|gates`。部分检查不签收全量。默认单进程遍历 24 项。每个任务有独立临时工程。正式归档以 12 个进程并行。

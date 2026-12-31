@@ -1,4 +1,4 @@
-"""Rebuild and audit three real XDL designs at the 10a mapping corner."""
+"""Rebuild and audit three real Xumi designs at the 10a mapping corner."""
 import argparse
 import json
 from pathlib import Path
@@ -49,7 +49,7 @@ def compare(evidence):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xumi")
     parser.add_argument("--libs", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=ROOT/"target/stage10/paths")
     parser.add_argument("--compare", action="store_true")
@@ -61,7 +61,7 @@ def main():
     abc = shutil.which("yosys-abc")
     if not abc:
         parser.error("yosys-abc must be on PATH")
-    tools = dict(compiler=digest(compiler), xdl=version(compiler, "--version"),
+    tools = dict(compiler=digest(compiler), xumi=version(compiler, "--version"),
                  sta=version("sta", "-version"), yosys=version("yosys", "-V"), abc=digest(Path(abc)))
     if target.toolchain.config["sta_version"] != tools["sta"]:
         raise ValueError("unsupported report format")

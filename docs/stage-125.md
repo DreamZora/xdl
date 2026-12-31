@@ -4,9 +4,9 @@
 
 ## 用同一组引脚提前发现行列互换
 
-[顶层](../examples/sampling/typed/readout.xdl)和[选择器](../examples/sampling/typed/pick.xdl)分别定义数组和坐标。前向传递数据，反向返回就绪。两个模块各自声明本地类型，不共享声明文件。
+[顶层](../examples/sampling/typed/readout.xum)和[选择器](../examples/sampling/typed/pick.xum)分别定义数组和坐标。前向传递数据，反向返回就绪。两个模块各自声明本地类型，不共享声明文件。
 
-```xdl
+```xumi
 array Grid[ROWS, COLS]: sint[W]
 struct Cursor { row: uint[$uint_bits(ROWS - 1)], col: uint[$uint_bits(COLS - 1)] }
 interface Frame {
@@ -18,11 +18,11 @@ interface Frame {
 
 ```sh
 d=examples/sampling
-target/release/xdl "$d/typed/readout.xdl" --lib "$d/typed/pick.xdl" \
-  --lib "$d/slot.xdl" --sim "$d/short.jsonl"
+target/release/xumi "$d/typed/readout.xum" --lib "$d/typed/pick.xum" \
+  --lib "$d/slot.xum" --sim "$d/short.jsonl"
 ```
 
-默认 2×3，每格 4 位。第 6 拍读 (0,2)，沿后 `reply_value=6`。只把叶里的 `Grid[ROWS, COLS]` 改成 `Grid[COLS, ROWS]`，数据总宽仍为 24 位。[旧写法](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/sampling/compact/pick.xdl)在叶内恢复数组，进入叶前只有位串，四种输出都能生成，第 6 拍才得到错误的零。新写法在 [`connect` 处](../examples/sampling/typed/readout.xdl#L14)报 `E_TYPE`，同时给出[子模块字段声明](../examples/sampling/typed/pick.xdl#L8)和不同的维度。
+默认 2×3，每格 4 位。第 6 拍读 (0,2)，沿后 `reply_value=6`。只把叶里的 `Grid[ROWS, COLS]` 改成 `Grid[COLS, ROWS]`，数据总宽仍为 24 位。[旧写法](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/sampling/compact/pick.xdl)在叶内恢复数组，进入叶前只有位串，四种输出都能生成，第 6 拍才得到错误的零。新写法在 [`connect` 处](../examples/sampling/typed/readout.xum#L14)报 `E_TYPE`，同时给出[子模块字段声明](../examples/sampling/typed/pick.xum#L8)和不同的维度。
 
 ## 把载荷和回执按各自方向检查
 
@@ -50,8 +50,8 @@ target/release/xdl "$d/typed/readout.xdl" --lib "$d/typed/pick.xdl" \
 [原生目录](native-catalog.md)支持 `list`、`show`、`check`、`select`。从显式指定的根加载标准库清单，无需安装 Python 或生成中间文件。
 
 ```sh
-target/release/xdl catalog check --std --library-root stdlib
-target/release/xdl catalog show std.queues.fifo --library-root stdlib -P W=17
+target/release/xumi catalog check --std --library-root stdlib
+target/release/xumi catalog show std.queues.fifo --library-root stdlib -P W=17
 ```
 
 第 125 阶段的[隔离验收](../experiments/stage125/standalone.sh)在没有系统库和 Python 的环境中检查六个库、22 个公开签名、33 个来源文件，拒绝私有成员和缺根请求；再从同宽异形错误恢复并用静态程序完成四种硬件输出、九拍解释与 ORC 仿真。当前脚本按[标准库目录](native-catalog.md)检查 7 个库、40 个公开签名和 55 个来源文件。其他入口见[无 Python 清单](python-independence.md)。

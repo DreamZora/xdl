@@ -2,13 +2,13 @@
 use super::LIMIT;
 use serde_json::{json, Value};
 use std::{fmt::Write, path::Path};
-use xdl::Span;
+use xumi::Span;
 
 pub(super) fn absolute(path: &Path) -> Result<String, String> {
     let path = std::path::absolute(path).map_err(|e| e.to_string())?;
     let path = std::fs::canonicalize(&path).unwrap_or(path);
     path.to_str()
-        .map(xdl::project::source_path)
+        .map(xumi::project::source_path)
         .ok_or_else(|| "expected UTF-8 path".into())
 }
 

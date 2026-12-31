@@ -1,12 +1,12 @@
 //! Resolve each specialization once. The interpreter always consumes its
-//! original XDL state machine; the optional physical view affects only RTL.
+//! original Xumi state machine; the optional physical view affects only RTL.
 use super::{contract, hash, schema, Registry};
 use crate::{Files, Members};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
-use xdl::project::Build;
-use xdl::rtl::CellInstance;
+use xumi::project::Build;
+use xumi::rtl::CellInstance;
 
 struct Candidate<'a> {
     key: String,
@@ -293,9 +293,9 @@ impl Files {
                 bound_connections(site, path, &mapping, &starts, lang)?;
             }
         }
-        let report = json!({"format":"xdl-cell-bindings-v1","device":device,"top":build.top,
+        let report = json!({"format":"xumi-cell-bindings-v1","device":device,"top":build.top,
             "lock":registry.lock,"sources":mapping["sources"],"definitions":plan.definitions,
-            "instances":plan.instances,"sha256":checksums,"simulation":"xdl",
+            "instances":plan.instances,"sha256":checksums,"simulation":"xumi",
             "physical_verification":"not_run"});
         Ok(BindingBundle {
             report,

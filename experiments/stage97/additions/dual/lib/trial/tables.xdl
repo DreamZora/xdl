@@ -1,4 +1,0 @@
-library tables {
-    export dual_rw from "dual_rw.xdl"
-    private table_word from "table_word.xdl"
-}

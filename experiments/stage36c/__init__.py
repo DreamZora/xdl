@@ -15,7 +15,7 @@ def require(ok, detail):
 
 
 def variant(mode, writes):
-    src = (SOCKET/"Ram.xdl").read_text()
+    src = (SOCKET/"Ram.xum").read_text()
     require(src.count("read_old(") == src.count("wdata, we, mask)") == 1, "wrong fixture")
     if writes == "whole":
         src = src.replace("wdata, we, mask)", "wdata, we)")

@@ -1,15 +1,15 @@
-"""Application policies stay in these templates, outside xdl_tools.topology."""
+"""Application policies stay in these templates, outside xumi_tools.topology."""
 
 import argparse
 from pathlib import Path
 
-from xdl_tools.topology import Layout, RuntimeIndex, Source, pack, repeat
+from xumi_tools.topology import Layout, RuntimeIndex, Source, pack, repeat
 
 from ..irq_scale.generate import SOURCE as IRQ_DIR
 
 
 def allocator() -> Source:
-    """Reconstruct the published two-source policy without reading its XDL."""
+    """Reconstruct the published two-source policy without reading its Xumi."""
     shape = Layout((4, 3))
     names = ("a", "b")
     parts = tuple(enumerate(names))
@@ -135,9 +135,9 @@ def tree(groups: int) -> Source:
 
 
 def interrupt_project(folder: Path, groups: int):
-    tree(groups).write(folder / "IrqTree.xdl")
-    bank().write(folder / "IrqBank.xdl")
-    (folder / "IrqCell.xdl").write_bytes((IRQ_DIR / "IrqCell.xdl").read_bytes())
+    tree(groups).write(folder / "IrqTree.xum")
+    bank().write(folder / "IrqBank.xum")
+    (folder / "IrqCell.xum").write_bytes((IRQ_DIR / "IrqCell.xum").read_bytes())
 
 
 def main():
@@ -148,7 +148,7 @@ def main():
     args.directory.mkdir(parents=True, exist_ok=True)
     if any(args.directory.iterdir()):
         cli.error("expected an empty directory")
-    allocator().write(args.directory / "Allocator.xdl")
+    allocator().write(args.directory / "Allocator.xum")
     interrupt_project(args.directory, args.groups)
 
 

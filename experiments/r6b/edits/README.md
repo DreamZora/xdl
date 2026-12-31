@@ -4,11 +4,11 @@
 
 ## 复测
 
-在仓库根目录执行。离线单测用 Python 3.10+ 标准库，核对归档、输入、事件、绑定和故障判据。完整复测需 Linux 和 Rust 的 XDL 解释器。两次完整报告逐字一致。更换编译器时请单独核对 `tools`。
+在仓库根目录执行。离线单测用 Python 3.10+ 标准库，核对归档、输入、事件、绑定和故障判据。完整复测需 Linux 和 Rust 的 Xumi 解释器。两次完整报告逐字一致。更换编译器时请单独核对 `tools`。
 
 ```sh
 python3 -m unittest discover -s experiments/r6b/edits -t .
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 python3 -m experiments.r6b.edits --json target/r6b-edits.json
 diff -u experiments/r6b/edits/results.json target/r6b-edits.json
 ```
@@ -24,16 +24,16 @@ diff -u experiments/r6b/edits/results.json target/r6b-edits.json
 
 ## 修改与失效
 
-- **F01、F14**　[换核判据](__init__.py)只允许替换 CPU 库文件并改动 `CoreAxi` 或 `CoreAhb` 中的一行调用。整份 XDL 合计删除 188 行、增加 200 行。CPU 实例路径 `NativeMcu.board.soc.core.cpu`、子实例、端口与时钟复位契约不变。切入、切回和修复核内逻辑均只重建该核、调用模块、`CoreFabric`、`Mcu` 和 `NativeMcu`。复用集合按源文件和祖先关系独立计算。未计编辑耗时。
+- **F01、F14**　[换核判据](__init__.py)只允许替换 CPU 库文件并改动 `CoreAxi` 或 `CoreAhb` 中的一行调用。整份 Xumi 合计删除 188 行、增加 200 行。CPU 实例路径 `NativeMcu.board.soc.core.cpu`、子实例、端口与时钟复位契约不变。切入、切回和修复核内逻辑均只重建该核、调用模块、`CoreFabric`、`Mcu` 和 `NativeMcu`。复用集合按源文件和祖先关系独立计算。未计编辑耗时。
 - 每次先换库、暂留旧调用。应报 `E_MODULE` 并指出 CoreAxi 第 51 行或 CoreAhb 第 43 行。将 `req_ready` 错接 32 位 `rsp_data` 时，`E_TYPE` 指向各自第 53 或 45 行和**当前核**第 5 行的形参。切回后完整诊断必须恢复。类型错误不会污染已建计划，修复时可全部复用。
-- 36 次交付拒绝均通过。八次换核各试旧映射、旧 V、旧 SV，以及仅将映射中的 CPU 实例指向旧定义。另四次在同名 `PipeCore32.xdl` 内容改变后验证旧映射。逐次检查 `E_STALE_MAP` 的来源或路径、`E_STALE_RTL` 的格式。
+- 36 次交付拒绝均通过。八次换核各试旧映射、旧 V、旧 SV，以及仅将映射中的 CPU 实例指向旧定义。另四次在同名 `PipeCore32` 内容改变后验证旧映射。逐次检查 `E_STALE_MAP` 的来源或路径、`E_STALE_RTL` 的格式。
 - **F18**　核内直接声明的寄存位从 228 降至 197，IR 节点从 574 增至 636。以上统计仅包含核自身定义，排除子模块。综合与组合路径另见[硬件检查](../hardware/report.py)，此处不推断频率。
 
 ## 整机能发现什么
 
-**重定向。** [注入脚本](faults.py)令 [PipeCore32](../../../examples/rv32/PipeCore32.xdl) 第 141 行不再因跳转目标不同而标记顺序取指作废。两份固件均在 `0x80000070` 跳往 `0x8000007c`，跳过的 `0x80000074` 却已发出取指。该字 `0x34402373` 返回时，错误核沿后提前拉高 `retire`。诊断落在顶层观测点，脚本另核对实际跳转、取指接受和响应引脚。此处停止在首次错误电平，未继续推断后续写回。
+**重定向。** [注入脚本](faults.py)令 [PipeCore32](../../../examples/rv32/PipeCore32.xum) 第 141 行不再因跳转目标不同而标记顺序取指作废。两份固件均在 `0x80000070` 跳往 `0x8000007c`，跳过的 `0x80000074` 却已发出取指。该字 `0x34402373` 返回时，错误核沿后提前拉高 `retire`。诊断落在顶层观测点，脚本另核对实际跳转、取指接受和响应引脚。此处停止在首次错误电平，未继续推断后续写回。
 
-| 总线 | 分支提交 | ROM 接受 | 应答与首差 | NativeMcu.xdl 行 |
+| 总线 | 分支提交 | ROM 接受 | 应答与首差 | 原版 NativeMcu 行 |
 | --- | ---: | ---: | ---: | ---: |
 | AXI | 249 | 252 | 254 | 249 |
 | AHB | 213 | 215 | 217 | 192 |

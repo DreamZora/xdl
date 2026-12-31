@@ -1,4 +1,4 @@
-"""Run from the repository root with two independently built XDL binaries."""
+"""Run from the repository root with two independently built Xumi binaries."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
@@ -33,7 +33,7 @@ def firmware(work, mode, a, b, old, new):
 
 
 def fault(b, new, stimulus, baseline):
-    file = b.work/"lib/soc/mem/cache/CacheLine.xdl"
+    file = b.work/"lib/soc/mem/cache/CacheLine.xum"
     text = file.read_text()
     file.write_text(edit(text, "drive dirty = valid & modified", "drive dirty = valid & modified & 0"))
     try:
@@ -107,7 +107,7 @@ def run(base, old, new, jobs, quick):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--baseline", type=Path, required=True)
     cli.add_argument("--quick", action="store_true", help="skip Yosys and Icarus")
     cli.add_argument("--jobs", type=int, default=4)
@@ -115,7 +115,7 @@ def main():
     cli.add_argument("--save", type=Path)
     cli.add_argument("--compare", type=Path)
     args = cli.parse_args()
-    with TemporaryDirectory(prefix="xdl-stage26cpu-") as tmp:
+    with TemporaryDirectory(prefix="xumi-stage26cpu-") as tmp:
         work = Path(tmp)
         if args.rebuild:
             project.rebuild(work)

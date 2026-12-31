@@ -5,10 +5,11 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
-from xdl_tools.editor.session import CompilerSession
+from xumi_tools.coverage import require
+from xumi_tools.editor.session import CompilerSession
 from ..stage86accept import HOLDOUT
-from ..stage86projects import IMAGE, LEAF, WORKSPACE
+from ..stage86projects import IMAGE
+from ..stage86projects.frozen import LEAF, WORKSPACE
 from ..stage86projects.__main__ import session_request
 from ..stage90reuse import tree
 from . import SWITCHES, TEXT, expected, fingerprint, vectors

@@ -1,6 +1,6 @@
 # R6c.2　单笔复制引擎故障首差
 
-[变异表](__init__.py)（`9e03327`）给出 20 个独立的 XDL 单点替换。其中 [DmaPlan](../../../examples/dma/DmaPlan.xdl) 6 个，[DmaCopy](../../../examples/dma/DmaCopy.xdl) 14 个。另对原始电路漏送一次在途复位。所有变异都在临时目录运行，仓库中的设计和[判据](../single/README.md)不变。
+[变异表](__init__.py)（`9e03327`）给出 20 个独立的 Xumi 单点替换。其中 [DmaPlan](../../../examples/dma/DmaPlan.xum) 6 个，[DmaCopy](../../../examples/dma/DmaCopy.xum) 14 个。另对原始电路漏送一次在途复位。所有变异都在临时目录运行，仓库中的设计和[判据](../single/README.md)不变。
 
 [复测程序](__main__.py)（`0fe3837`）先跑原始工程 4,811 拍，对照[单笔引擎归档](../single/results.json)的源文件、向量和四种输出摘要。前 4,726 拍是正常握手下的任务、错误应答和复位，后 85 拍为违规对端测试。每次变异从第一次复位开始，逐拍重放到指定的首差拍。预期前缀必须全部通过，最后一拍必须在指定相位、引脚和数值上失败。预期首差缺失、提前出现或不同都判失败。各变异只核实到首差，之后的物理写入和最终镜像没有重建。
 
@@ -44,9 +44,9 @@
 
 ```sh
 python3 -m unittest discover -s experiments/r6c/faults -t .
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 python3 -m experiments.r6c.faults --quick
-cargo build --release --locked --bin xdl --features llvm-orc --target-dir target/8b-orc
-python3 -m experiments.r6c.faults --orc target/8b-orc/release/xdl --jobs 3 --json target/r6c-faults.json
+cargo build --release --locked --bin xumi --features llvm-orc --target-dir target/8b-orc
+python3 -m experiments.r6c.faults --orc target/8b-orc/release/xumi --jobs 3 --json target/r6c-faults.json
 diff -u experiments/r6c/faults/results.json target/r6c-faults.json
 ```

@@ -4,13 +4,13 @@ use std::{
     process::{Command, Stdio},
 };
 
-const QUEUE: &str = "experiments/stage118/cases/dispatch.xdl";
+const QUEUE: &str = "experiments/stage118/cases/dispatch.xum";
 const TICKETS: &str = include_str!("../experiments/stage118/tickets.jsonl");
 const ORDER: &str =
     "--ordered issue_id retire_id --accept accepted --deliver retired --cancel clear";
 
 fn run(design: &str, options: &str, input: &str, status: i32) -> Value {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .args(["properties", design])
         .args(options.split_ascii_whitespace())
         .env_clear()
@@ -102,7 +102,7 @@ fn pauses_preserve_obligations_while_low_enable_cancels_them() {
     assert_eq!(paused["first"]["sample"], 6);
     assert_eq!(paused["first"]["triggered_at"], 2);
     let rule = "--trigger trip --response closed --within 2 --sim experiments/stage109/guard.jsonl";
-    let guard = "experiments/stage109/guard.xdl";
+    let guard = "experiments/stage109/guard.xum";
     let fail = run(guard, rule, "", 1);
     assert_eq!(fail["first"]["sample"], 4);
     assert_eq!(fail["trace"]["rows"][0]["driver"]["line"], 8);
@@ -122,7 +122,7 @@ fn independent_domains_age_only_at_receipt_edges() {
             input.push_str(&format!("{row}\n"));
         }
     }
-    let fifo = "examples/storage/async_fifo.xdl";
+    let fifo = "examples/storage/async_fifo.xum";
     let base="--ordered data_in data_out --accept valid_in ready_in --deliver valid_out ready_out --events - --domain src";
     let bad = run(fifo, base, "", 2);
     assert!(bad["error"].as_str().unwrap().contains("domain dst"));
@@ -146,7 +146,7 @@ fn independent_domains_age_only_at_receipt_edges() {
 #[test]
 fn unknown_controls_are_not_coerced_to_zero() {
     let result = run(
-        "examples/clocks/phases.xdl",
+        "examples/clocks/phases.xum",
         "--events - --domain up --assert a_q --equals 0 --probe TwoPhases.first",
         "{\"inputs\":{\"clk\":0,\"a\":0,\"b\":1}}\n{\"inputs\":{\"clk\":1,\"a\":1,\"b\":1}}\n",
         5,
@@ -189,7 +189,7 @@ fn reject_unused_flags_ambiguous_input_and_stale_probe_coordinates() {
     }
     let row =
         r#"{"inputs":{"rst":1,"valid":0,"code":0,"offset":0,"ready_binary":0,"ready_gray":0}}"#;
-    let design = "examples/std/position_log.xdl";
+    let design = "examples/std/position_log.xum";
     let probe = "--library-root stdlib --sim - --probe position_log.readers.item[1]";
     let pass = run(design, probe, row, 0);
     assert_eq!(

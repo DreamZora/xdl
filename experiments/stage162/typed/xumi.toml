@@ -1,0 +1,8 @@
+version = 1
+source = "qualifier.xum"
+top = "qualifier"
+libs = ["input_gate.xum"]
+
+[params]
+COUNT = 0
+FLIP = false

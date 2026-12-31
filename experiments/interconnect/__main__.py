@@ -15,7 +15,7 @@ def main():
     parser.add_argument("--compiler", required=True, type=Path)
     parser.add_argument("--orc", type=Path, help="require explicit ORC in addition to interpreter")
     parser.add_argument("--quick", action="store_true",
-                        help="only check XDL through first response, no RTL or mutations")
+                        help="only check Xumi through first response, no RTL or mutations")
     parser.add_argument("--only", choices=CASES, help="run one configuration")
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()

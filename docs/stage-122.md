@@ -2,7 +2,7 @@
 
 **开发版已收录 `std.coding.pop_count`、`std.coding.priority_encoder` 和 `std.numeric.magnitude`。** 需要最低有效编号时，先看 `valid`，不要把 0 当成未命中。下面的调用同时接收一个掩码和一个有符号偏移，编译时显式传 `--library-root stdlib`。
 
-```xdl
+```xumi
 import std.coding
 import std.numeric
 
@@ -26,19 +26,19 @@ module probe[W: pos = 8](
 
 ## 接口与实现选择
 
-三个普通 XDL 组件都不增加周期、状态、时钟或存储，也没有副作用。W 为正整数，默认 8；声明的验证范围为 1～8、17、64、65、129。其余合法参数只提示。[标准库索引](../stdlib/README.md)列出正式接口。三份源码与 `c11cb008` 的[冻结实现](../experiments/stage122/lib/trial/)逐字节相同。原题仍从试用根回放，正式调用改为导入 `std.coding` 和 `std.numeric`。
+三个普通 Xumi 组件都不增加周期、状态、时钟或存储，也没有副作用。W 为正整数，默认 8；声明的验证范围为 1～8、17、64、65、129。其余合法参数只提示。[标准库索引](../stdlib/README.md)列出正式接口。三份源码与 `c11cb008` 的[冻结实现](../experiments/stage122/lib/trial/)逐字节相同。原题仍从试用根回放，正式调用改为导入 `std.coding` 和 `std.numeric`。
 
 | 组件 | 输入 → 输出 | 规则与取舍 |
 | --- | --- | --- |
-| [pop_count](../stdlib/std/pop_count.xdl) | `data_in: uint[W]` → `count: uint[$uint_bits(W)]` | W 个叶子、W−1 个加法节点。每个加法节点按三输入多数决计算进位，即使一个输入未知，另两个相同时仍能决定进位。全一时输出 W。只需判空时直接与零比较 |
-| [priority_encoder](../stdlib/std/priority_encoder.xdl) | `data_in: uint[W]` → `index: uint[$uint_bits(W - 1)]`、`valid: bit` | 多热时选最低置位。全零时输出 0 和无效。完全二叉树的叶节点按物理顺序排列，输入长度不是二次幂时从最左叶开始分配位编号。固定优先级，没有轮转、公平性或跨拍锁定 |
-| [magnitude](../stdlib/std/magnitude.xdl) | `data_in: sint[W]` → `magnitude: uint[W]`、`negative: bit` | 负数仅翻转最低置位以上的位。幅度的最高位单独检查最小负数。W=1 时 −1 的幅度是 1；不要把幅度重新解释为同宽有符号数 |
+| [pop_count](../stdlib/std/pop_count.xum) | `data_in: uint[W]` → `count: uint[$uint_bits(W)]` | W 个叶子、W−1 个加法节点。每个加法节点按三输入多数决计算进位，即使一个输入未知，另两个相同时仍能决定进位。全一时输出 W。只需判空时直接与零比较 |
+| [priority_encoder](../stdlib/std/priority_encoder.xum) | `data_in: uint[W]` → `index: uint[$uint_bits(W - 1)]`、`valid: bit` | 多热时选最低置位。全零时输出 0 和无效。完全二叉树的叶节点按物理顺序排列，输入长度不是二次幂时从最左叶开始分配位编号。固定优先级，没有轮转、公平性或跨拍锁定 |
+| [magnitude](../stdlib/std/magnitude.xum) | `data_in: sint[W]` → `magnitude: uint[W]`、`negative: bit` | 负数仅翻转最低置位以上的位。幅度的最高位单独检查最小负数。W=1 时 −1 的幅度是 1；不要把幅度重新解释为同宽有符号数 |
 
 首次编译把树节点的编号命名为保留字 `pos`，报 `E_NAME`。冻结前改为 `rank`，未新增保留字。模块用普通展开与逐位逻辑实现，不涉及核心特判。
 
 ## 64 位跨到 65 位
 
-[旧写法](../experiments/stage122/previous/monitor.xdl)采用第 110 阶段的宽加计数和尾随零计数，后者另接非零检测并把无效结果归零，保留相同的选中编号与有效信号；幅度由第 97 阶段的无符号输入模块按补码解释。[新写法](../experiments/stage122/monitor.xdl)逐项替换这三种操作。表中每次只把一项结果接到顶层，再从 SV 做 Yosys `synth -flatten -noabc`。数字为组合单元数 / 最长组合级数，全部 0 个触发器。
+[旧写法](../experiments/stage122/previous/monitor.xum)采用第 110 阶段的宽加计数和尾随零计数，后者另接非零检测并把无效结果归零，保留相同的选中编号与有效信号；幅度由第 97 阶段的无符号输入模块按补码解释。[新写法](../experiments/stage122/monitor.xum)逐项替换这三种操作。表中每次只把一项结果接到顶层，再从 SV 做 Yosys `synth -flatten -noabc`。数字为组合单元数 / 最长组合级数，全部 0 个触发器。
 
 | W | 置位计数：旧 → 新 | 优先编号：旧 → 新 | 幅度：旧 → 新 |
 | ---: | ---: | ---: | ---: |
@@ -47,7 +47,7 @@ module probe[W: pos = 8](
 | 65 | 369/25 → 481/23 | 262/30 → 239/8 | 313/13 → 320/8 |
 | 129 | 827/30 → 989/27 | 519/38 → 479/9 | 632/15 → 704/9 |
 
-**按使用场景选择计数器。** 65 位的计数多 112 个通用单元，只缩短 2 级；面积敏感且无需更精确的未知位传播时，可保留[宽加树](../experiments/stage110/bits/lib/counts/pop_count.xdl)。优先编号单独暴露最低编号和有效位，不需要同时计算前导零。这里的结果不代表器件频率或实际封装面积。
+**按使用场景选择计数器。** 65 位的计数多 112 个通用单元，只缩短 2 级；面积敏感且无需更精确的未知位传播时，可保留[宽加树](../experiments/stage110/bits/lib/counts/pop_count.xum)。优先编号单独暴露最低编号和有效位，不需要同时计算前导零。这里的结果不代表器件频率或实际封装面积。
 
 [逐位核对](../experiments/stage122/results.json)共 12 档 12,149 组输入，含 10,422 组有未知位的输入。1～8 位穷举 0、1、X；大位宽测边界、单热点、多热、固定种子的随机输入及各位置单独未知。解释器和四格式综合前后分别与所有二态补全的逐位共识对照。两种实现都没有错误确定位。新写法在九条路径中，各配置的保守未知位数一致，仍有以下取舍：
 

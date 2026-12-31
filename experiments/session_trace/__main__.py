@@ -50,7 +50,7 @@ def measure(args, work):
         raise ValueError("positive sample and pair counts required")
     stim = work / "rows.jsonl"
     write_stimulus(stim, args.samples)
-    req = {"version": 1, "top": "examples/fifo2/next.xdl", "sim": str(stim)}
+    req = {"version": 1, "top": "examples/fifo2/next.xum", "sim": str(stim)}
     if args.orc:
         req["engine"] = "orc"
     _, frozen = run(args.baseline, req, work)
@@ -81,7 +81,7 @@ def measure(args, work):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    p.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     p.add_argument("--baseline", type=Path, required=True)
     p.add_argument("--samples", type=int, default=131072)
     p.add_argument("--rounds", type=int, default=7)

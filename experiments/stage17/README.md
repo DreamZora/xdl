@@ -29,13 +29,13 @@ python3 -m unittest discover -s experiments/stage17 -t .
 ```sh
 python3 -m experiments.stage17.compatibility --baseline "$old" --compiler "$new"
 tmp=$(mktemp -d)
-git show f3d6050:examples/noc/Merge.xdl > "$tmp/Merge.xdl"
-"$new" experiments/stage17/trial/Fabric.xdl --lib "$tmp/Merge.xdl" \
-  --lib experiments/stdlib/trial/XStored.xdl --emit sv
+git show f3d6050:examples/noc/Merge.xum > "$tmp/Merge.xum"
+"$new" experiments/stage17/trial/Fabric.xum --lib "$tmp/Merge.xum" \
+  --lib experiments/stdlib/trial/XStored.xum --emit sv
 ```
 
 完整回放可加 `--jobs 1` 限制为串行。默认并行三个工程，每个 Conv 最多再并行三种格式。原工程和改写工程由各自临时目录中的文件编译。正常仿真只发输入，负例才给出预期并要求首个错误退出，静态追踪以三个历史采样间隔和 4,096 行为限。完整结果和未测项见[迁移报告](../../docs/stage-17.md)。
 
 给轻量命令加 `--fft-cost` 会额外启动 Icarus 和 Yosys。分别只换符号扩展、只换饱和、两项都换、维持原版，比较 SV 综合单元种类和数量，四种组合都核对综合前后的完整引脚轨迹。
 
-[单弃位饱和修正](../../docs/narrow-fix.md)后，完整命令和轻量命令都默认使用修正后的试用库。轻量复查锁定 `8589ee5e` 的[修正归档](../narrow_fix/current17.json)，FFT 组合单元增量为零。向 `experiments.stage17` 或 `experiments.stage17.compatibility` 加 `--historical` 可加载[原版 XNarrow](../narrow_fix/before/XNarrow.xdl)复现原 +48 个组合单元。两份归档都保留，命令只对选定的归档作判断。
+[单弃位饱和修正](../../docs/narrow-fix.md)后，完整命令和轻量命令都默认使用修正后的试用库。轻量复查锁定 `8589ee5e` 的[修正归档](../narrow_fix/current17.json)，FFT 组合单元增量为零。向 `experiments.stage17` 或 `experiments.stage17.compatibility` 加 `--historical` 可加载[原版 XNarrow](../narrow_fix/before/XNarrow.xum)复现原 +48 个组合单元。两份归档都保留，命令只对选定的归档作判断。

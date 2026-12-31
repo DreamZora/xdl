@@ -3,18 +3,18 @@ use serde_json::{json, Value};
 use std::io::{BufRead, Write};
 use std::process::{Command, Stdio};
 
-const BLINK: &str = "examples/blink/next.xdl";
+const BLINK: &str = "examples/blink/next.xum";
 const SHORT: &str = "examples/blink/short.jsonl";
 const DEMO: &[&str] = &[BLINK, "-P", "CLK_HZ=18", "-P", "BLINK_HZ=3", "--sim", SHORT];
 
-fn xdl(args: &[&str]) -> Command {
-    let mut cmd = Command::new(env!("CARGO_BIN_EXE_xdl"));
+fn xumi(args: &[&str]) -> Command {
+    let mut cmd = Command::new(env!("CARGO_BIN_EXE_xumi"));
     cmd.env_clear().args(args);
     cmd
 }
 
 fn session(requests: &[&Value]) -> Vec<Value> {
-    let mut child = xdl(&["--session-v1"])
+    let mut child = xumi(&["--session-v1"])
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -40,10 +40,10 @@ fn session(requests: &[&Value]) -> Vec<Value> {
 
 #[test]
 fn interpreter_is_the_default_and_selection_requires_one_valid_engine_and_vectors() {
-    let default = xdl(DEMO).output().unwrap();
+    let default = xumi(DEMO).output().unwrap();
     assert!(default.status.success(), "{default:?}");
     assert_eq!(
-        xdl(DEMO)
+        xumi(DEMO)
             .args(["--engine", "interpreter"])
             .output()
             .unwrap(),
@@ -55,7 +55,7 @@ fn interpreter_is_the_default_and_selection_requires_one_valid_engine_and_vector
         (DEMO, &["--engine", "interpreter", "--engine", "orc"]),
         (&[BLINK], &["--engine", "interpreter"]),
     ] {
-        let out = xdl(base).args(extra).output().unwrap();
+        let out = xumi(base).args(extra).output().unwrap();
         assert_eq!(out.status.code(), Some(1), "{extra:?}");
         assert!(out.stdout.is_empty());
         assert!(
@@ -75,10 +75,10 @@ fn interpreter_is_the_default_and_selection_requires_one_valid_engine_and_vector
 
 #[test]
 fn unsupported_orc_requests_fail_instead_of_running_another_engine() {
-    let top = "examples/clocks/level.xdl";
+    let top = "examples/clocks/level.xum";
     let events = "examples/clocks/level.jsonl";
     let reject = |args: &[&str], request: Value| {
-        let out = xdl(args).args(["--engine", "orc"]).output().unwrap();
+        let out = xumi(args).args(["--engine", "orc"]).output().unwrap();
         assert_eq!(out.status.code(), Some(1), "{out:?}");
         assert!(out.stdout.is_empty());
         assert!(
@@ -97,7 +97,7 @@ fn unsupported_orc_requests_fail_instead_of_running_another_engine() {
     reject(&[top, "--events", events], request);
     #[cfg(feature = "llvm-orc")]
     {
-        let cli = xdl(&[top, "--events", events, "--engine", "orc"])
+        let cli = xumi(&[top, "--events", events, "--engine", "orc"])
             .output()
             .unwrap();
         assert!(cli.status.success(), "{cli:?}");
@@ -129,11 +129,11 @@ mod native {
 
     #[test]
     fn a_129_bit_carry_survives_cli_and_session_recovery() {
-        let top = "examples/adder/next.xdl";
-        let path = std::env::temp_dir().join(format!("xdl-carry-{}.jsonl", std::process::id()));
+        let top = "examples/adder/next.xum";
+        let path = std::env::temp_dir().join(format!("xumi-carry-{}.jsonl", std::process::id()));
         let row = json!({"inputs":{"a":u128::MAX,"b":0,"cin":1},"expect":{"sum_out":0,"carry":1}});
         fs::write(&path, row.to_string()).unwrap();
-        let out = xdl(&[top, "-P", "W=128", "--engine", "orc", "--events"])
+        let out = xumi(&[top, "-P", "W=128", "--engine", "orc", "--events"])
             .arg(&path)
             .output()
             .unwrap();
@@ -170,7 +170,7 @@ mod native {
     }
 
     fn interact(path: &str) {
-        let mut child = xdl(&[BLINK, "--engine", "orc", "--sim", path])
+        let mut child = xumi(&[BLINK, "--engine", "orc", "--sim", path])
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
@@ -210,7 +210,7 @@ mod native {
 
     #[test]
     fn crossing_chunks_keeps_the_first_error_and_only_the_successful_prefix() {
-        let path = std::env::temp_dir().join(format!("xdl-orc-{}.jsonl", std::process::id()));
+        let path = std::env::temp_dir().join(format!("xumi-orc-{}.jsonl", std::process::id()));
         // At the 1024th edge the old count is 1022, then 1023. At the next
         // edge both phases are visible, including the transition at wrap.
         let mut rows = String::from("{\"inputs\":{\"rst\":1,\"enable\":0,\"clear\":0}}\n");
@@ -234,7 +234,7 @@ mod native {
             ] {
                 fs::write(&path, format!("{rows}{suffix}\n")).unwrap();
                 let run = |engine| {
-                    xdl(&["examples/counter/next.xdl", "-P", "W=10", "--sim"])
+                    xumi(&["examples/counter/next.xum", "-P", "W=10", "--sim"])
                         .arg(&path)
                         .args(["--batch-size", "256", "--engine", engine])
                         .output()
@@ -263,7 +263,7 @@ mod native {
         let reference = req.clone();
         req["engine"] = json!("orc");
         let failure = json!({"version":1,"top":BLINK,"sim":SHORT,"engine":"orc","capture":true});
-        let dir = std::env::temp_dir().join(format!("xdl-orc-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("xumi-orc-{}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         let stimulus = dir.join("no-reset.jsonl");
         fs::write(&stimulus, r#"{"inputs":{"rst":0}}"#).unwrap();
@@ -287,7 +287,7 @@ mod native {
         assert_eq!(bundle["diagnostic"]["code"], "E_MISMATCH");
         assert_eq!(bundle["diagnostic"]["event"]["index"], 4);
         fs::write(dir.join("bundle.json"), bundle.to_string()).unwrap();
-        let out = xdl(&["--replay-bundle", "bundle.json"])
+        let out = xumi(&["--replay-bundle", "bundle.json"])
             .current_dir(&dir)
             .output()
             .unwrap();

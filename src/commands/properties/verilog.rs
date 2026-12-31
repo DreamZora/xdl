@@ -6,7 +6,7 @@ pub(in crate::commands) fn id(name: &str) -> String {
     format!("\\{name} ")
 }
 
-pub(in crate::commands) const OUTPUTS: [&str; 3] = ["xdl_hit", "xdl_checked", "xdl_failed"];
+pub(in crate::commands) const OUTPUTS: [&str; 3] = ["xumi_hit", "xumi_checked", "xumi_failed"];
 
 pub(in crate::commands) fn header<'a>(
     module: &str,
@@ -22,7 +22,7 @@ pub(in crate::commands) fn header<'a>(
 pub(in crate::commands) fn gate(text: &mut String, live: &str, trigger: &str) {
     writeln!(
         text,
-        "wire xdl_live = {live};\nassign xdl_hit = xdl_live && {trigger};"
+        "wire xumi_live = {live};\nassign xumi_hit = xumi_live && {trigger};"
     )
     .unwrap();
 }
@@ -30,7 +30,7 @@ pub(in crate::commands) fn gate(text: &mut String, live: &str, trigger: &str) {
 pub(in crate::commands) fn assertion(text: &mut String, violation: &str) {
     writeln!(
         text,
-        "assign xdl_checked = xdl_hit;\nassign xdl_failed = xdl_hit && ({violation});"
+        "assign xumi_checked = xumi_hit;\nassign xumi_failed = xumi_hit && ({violation});"
     )
     .unwrap();
 }

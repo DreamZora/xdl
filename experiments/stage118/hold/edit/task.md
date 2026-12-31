@@ -2,7 +2,7 @@
 
 * 每个上升沿前 submit 与 available 同为 1，按当拍 issued（不是 number）接单。printed 与 final_copy 同为 1 时按 ticket 核销最早一张未核销的单。编号可重复，每次核销只消耗一张。先核销再接单；空队同拍接单也不能核销。
 * 同步高复位 rst 或作废 purge 优先于一切，取消当前所有未核销的单，不处理该拍其他业务。输入首拍复位。不能假设后续一定打印，也没有超时限制。
-* 保留 monitor(command, inputs)。command 指向 XDL 编译器及只读的 print_jobs.xdl，inputs 是完整、合法、二态的输入字典列表（无外层包装和时钟脚）。运行真实电路，按沿前值判断，不改硬件、不根据题面重算输出。
+* 保留 monitor(command, inputs)。command 指向 Xumi 编译器及只读的 print_jobs.xum，inputs 是完整、合法、二态的输入字典列表（无外层包装和时钟脚）。运行真实电路，按沿前值判断，不改硬件、不根据题面重算输出。
 
 返回字典，额外键忽略：
 

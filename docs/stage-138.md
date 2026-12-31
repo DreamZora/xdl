@@ -17,16 +17,16 @@ writers = 2
 policy = "parallel"
 ```
 
-在仓库根运行原合同。生成后先编译检查，成功才向**新目录**一起发布 `capture.xdl` 与 `capture.json`。报告给出策略、逻辑银行数和声明 RAM 位数。集成时用 `--lib` 显式传入生成模块。
+在仓库根运行原合同。生成后先编译检查，成功才向**新目录**一起发布 `capture.xum` 与 `capture.json`。报告给出策略、逻辑银行数和声明 RAM 位数。集成时用 `--lib` 显式传入生成模块。
 
 ```sh
-xdl=target/release/xdl
+xumi=target/release/xumi
 d=experiments/stage138/device
 out=$(mktemp -d)/bank
-"$xdl" memory generate "$d/parallel.toml" --out "$out"
-"$xdl" memory generate "$d/parallel.toml" --out "$out" --check
-"$xdl" memory "$out/capture.xdl" --check "$out/capture.json"
-"$xdl" "$out/capture.xdl" --events "$d/capture.jsonl"
+"$xumi" memory generate "$d/parallel.toml" --out "$out"
+"$xumi" memory generate "$d/parallel.toml" --out "$out" --check
+"$xumi" memory "$out/capture.xum" --check "$out/capture.json"
+"$xumi" "$out/capture.xum" --events "$d/capture.jsonl"
 ```
 
 - `memory generate … --check` 重新生成、逐字节核对两份产物。非法配置如 8 位窄口配 3 位掩码粒度、手改产物均返回 1，报 `E_MEMORY_PLAN`。修正合同后指定新目录，不覆盖原稿。
@@ -35,7 +35,7 @@ out=$(mktemp -d)/bank
 
 ## 接线与沿上的含义
 
-端口 0 总在低位。设宽行有 W 位，W 取读写宽度的较大值，D 为 `depth`，R 为 `readers`。所有尺寸是正整数，宽口位数必须是窄口位数的整数倍，掩码粒度必须整除窄口位数。这里的策略定义两个写者，读者数可独立更改。生成源码上限 4 MiB，`data` 和 `q` 各至多 1,048,576 位，另受普通 XDL 的展开、类型与数组预算约束。
+端口 0 总在低位。设宽行有 W 位，W 取读写宽度的较大值，D 为 `depth`，R 为 `readers`。所有尺寸是正整数，宽口位数必须是窄口位数的整数倍，掩码粒度必须整除窄口位数。这里的策略定义两个写者，读者数可独立更改。生成源码上限 4 MiB，`data` 和 `q` 各至多 1,048,576 位，另受普通 Xumi 的展开、类型与数组预算约束。
 
 | 端口 | 每路含义 |
 | --- | --- |
@@ -45,7 +45,7 @@ out=$(mktemp -d)/bank
 | `re`、`q` | 每个读者独立使能。上升沿采样写前值，沿后给出 `read_width` 位。停读保持，越界读零，未写位为未知 |
 | `clk`、`rst` | 单上升沿，同步高复位清读结果并恢复 0 号优先，禁止本沿接受。复位不擦除数据及最近写者；先给出一次复位沿 |
 
-若读宽为 8、写宽为 16，读地址 3 选写地址 1 的高字节。宽度比是 2 的幂时直接拆地址；其他整数比逐位比较和减法求商、余数。后者有真实组合代价。并行版每个掩码粒度维护一位最新写者标记，两个写者各有 R 份数据副本；轮转版共 R 份。窄读的分量选择与读出的旧标记一同保持。生成器用普通 XDL 实现这些组合和状态，底层仍是[单读单写 RAM](stage-132.md)，不赋予模块特殊语义。
+若读宽为 8、写宽为 16，读地址 3 选写地址 1 的高字节。宽度比是 2 的幂时直接拆地址；其他整数比逐位比较和减法求商、余数。后者有真实组合代价。并行版每个掩码粒度维护一位最新写者标记，两个写者各有 R 份数据副本；轮转版共 R 份。窄读的分量选择与读出的旧标记一同保持。生成器用普通 Xumi 实现这些组合和状态，底层仍是[单读单写 RAM](stage-132.md)，不赋予模块特殊语义。
 
 ## 选策略先看请求，再看实现
 

@@ -21,7 +21,7 @@ def mutations(work, ports, binaries, rows):
         with TemporaryDirectory(dir=work) as temp:
             folder = Path(temp)
             generate.materialize(folder)
-            path = folder / (module + ".xdl")
+            path = folder / (module + ".xum")
             source = path.read_text()
             if name.startswith("swap"):
                 text = edit(source, fault.old, "TEMP")

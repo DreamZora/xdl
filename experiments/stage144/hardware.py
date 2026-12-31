@@ -88,10 +88,10 @@ def evaluate(exe, *, baseline):
                 if baseline and variant != 'chain':
                     continue
                 arm = 'old' if baseline else variant
-                (work / 'Trial.xdl').write_text(text)
+                (work / 'Trial.xum').write_text(text)
                 outputs = {}
                 for fmt, name in FILES.items():
-                    subprocess.run([exe, 'Trial.xdl', '-P', f'N={n}', '--emit', fmt, '-o', name],
+                    subprocess.run([exe, 'Trial.xum', '-P', f'N={n}', '--emit', fmt, '-o', name],
                                    cwd=work, check=True, timeout=60)
                     artifact = (fmt, (work / name).read_bytes())
                     if artifact in cached:

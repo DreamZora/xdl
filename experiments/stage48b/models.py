@@ -60,7 +60,7 @@ def replacement(key, variant, name):
         name = "Shared"
     elif variant == "factored" and name == "Lane32":
         name = "Factored"
-    return HERE / key / (name + ".xdl")
+    return HERE / key / (name + ".xum")
 
 
 def prepare(work, compiler, key, variant, faulty=False):
@@ -68,10 +68,10 @@ def prepare(work, compiler, key, variant, faulty=False):
     command = runner.project(work, compiler, SPEC[key], source_root=ROOT)
     if variant != "explicit":
         for name in LEAVES[key]:
-            copyfile(replacement(key, variant, name), work / (name + ".xdl"))
+            copyfile(replacement(key, variant, name), work / (name + ".xum"))
     if faulty:
         if key == "cpu":
-            file = "Alu32.xdl"
+            file = "Alu32.xum"
             if variant == "explicit":
                 old, new = "op == 1 ? l16 :", "op == 1 ? ((b < 32) ? l16 : 0) :"
             else:
@@ -99,6 +99,6 @@ def simulate(work, command, case, fault=None):
 
 
 def simulate_parts(work, compiler):
-    return {name: simulate(work, [compiler, name+".xdl"], SimpleNamespace(vectors=list(generate())))
+    return {name: simulate(work, [compiler, name+".xum"], SimpleNamespace(vectors=list(generate())))
             for name, generate in (("Alu32", parts.alu_vectors), ("Lane32", parts.lane_vectors),
                                    ("Imm32", parts.imm_vectors))}

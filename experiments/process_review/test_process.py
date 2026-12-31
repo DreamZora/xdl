@@ -9,8 +9,8 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.process import ToolFailure, checked, execute, replay
-from xdl_tools.process.vvp import plugins
+from xumi_tools.process import ToolFailure, checked, execute, replay
+from xumi_tools.process.vvp import plugins
 from . import ERROR, GOOD
 
 
@@ -105,7 +105,7 @@ else:
     time.sleep(60)
 """
         launcher = """import os, signal, sys
-from xdl_tools.process import execute
+from xumi_tools.process import execute
 # Non-interactive shells may start background jobs with SIGINT ignored.
 signal.signal(signal.SIGINT, signal.default_int_handler)
 try:

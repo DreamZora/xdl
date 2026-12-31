@@ -6,23 +6,23 @@
 
 ## 实测怎样区分
 
-用[已发布归档及两份程序的摘要](../experiments/patch_release/build.json)核对 1.0.1 静态包、解包文件、冻结修订 `1957cad3` 的正式库源码和同修订普通程序。仓库配套的 `xdl_tools catalog list/check` 负责列公开名、查成员与来源。再为每个公开名生成导入方，完整连接输入、输出和时钟，实例不传参数。核对 IR 里实际子模块、来源路径和默认值，分别生成 Verilog、SystemVerilog、字级 RTLIL、门级 RTLIL。最后由解释器核对[独立引脚预期](../experiments/stage91/library/probes.py)。[逐项记录](../experiments/stage91/library/results.json)包含默认值、声明中的 `where`、实际文件、输入及预期摘要、四种输出归一化后的合并摘要。
+用[已发布归档及两份程序的摘要](../experiments/patch_release/build.json)核对 1.0.1 静态包、解包文件、冻结修订 `1957cad3` 的正式库源码和同修订普通程序。仓库配套的 `xumi_tools catalog list/check` 负责列公开名、查成员与来源。再为每个公开名生成导入方，完整连接输入、输出和时钟，实例不传参数。核对 IR 里实际子模块、来源路径和默认值，分别生成 Verilog、SystemVerilog、字级 RTLIL、门级 RTLIL。最后由解释器核对[独立引脚预期](../experiments/stage91/library/probes.py)。[逐项记录](../experiments/stage91/library/results.json)包含默认值、声明中的 `where`、实际文件、输入及预期摘要、四种输出归一化后的合并摘要。
 
 | 分别传入的入口 | 键数 | 清单、公开与私有文件合计 | 默认导入并展开 | 解释器样本与事件 |
 | --- | ---: | ---: | ---: | ---: |
 | [正式根](../stdlib/README.md) | 2 | 5 | 3 | 1,558 |
 | [实验分组](../experiments/stdlib/catalog.toml) | 14 | 64 | 45 | 25,615 |
-| [trial](../experiments/stdlib/trial.xdl) | 1 | 8 | 7 | 3,544 |
-| [native.coding](../experiments/stdlib/native/coding.xdl) | 1 | 12 | 8 | 1,808 |
+| [trial](../experiments/stdlib/trial.xum) | 1 | 8 | 7 | 3,544 |
+| [native.coding](../experiments/stdlib/native/coding.xum) | 1 | 12 | 8 | 1,808 |
 
 两份程序的结果一致。每份程序有 63 次默认调用、252 份输出、32,525 条行为检查，含重复入口。解释器逐条核对全部输出。队列、计数器和掩码 RAM 等还检查首次复位后的沿前值。异步复位或跨域的 4 项按事件检查，双域通道保留同时沿。RAM 先写满再比较全部 256 种掩码的同址冲突，分别读旧值或新值，复位阻止写入并保留数组。冷启动未知位、硬件回放、综合成本、时序和 ORC 均不从这张表推断，另查[时钟与存储实测](stage-91-state.md)和[工程替换](stage-91-projects.md)。
 
-- 分组根有 14 份声明、45 个公开实现和 5 个私有实现。旧 `trial` 入口复用其中 7 个公开文件，`native.coding` 复用 7 个，另有同接口的 [XPopCount](../experiments/stdlib/native/XPopCount.xdl) 和私有 XCount8 变体。合并同名同职责的调用后，实验目录为 45 个逻辑组件、46 份公开实现文件。变体的行为对照仅覆盖本次参数。
+- 分组根有 14 份声明、45 个公开实现和 5 个私有实现。旧 `trial` 入口复用其中 7 个公开文件，`native.coding` 复用 7 个，另有同接口的 [XPopCount](../experiments/stdlib/native/XPopCount.xum) 和私有 XCount8 变体。合并同名同职责的调用后，实验目录为 45 个逻辑组件、46 份公开实现文件。变体的行为对照仅覆盖本次参数。
 - 对照[1.0.0 公开实现摘要](../experiments/release_std/catalog.json)，分组根的 XMux、XOneHotDecode 已变更。两份编码声明都带上私有 XIndexValid。[F54 修复](f54-fix.md)单独检查部分未知下标，这里的已知默认向量无法重现原故障。原[逐项合同](../experiments/stage75/contracts.md)与[旧版套件](1.0-stdlib.md)可查历史证据。未打开封存任务。
 
 ## 导入与升级
 
-以同一份导入方做对照。裸 `xdl` 未指定根时，63 次逻辑导入都报 `E_IMPORT`。显式指定正式根时，42 个实验独有组件中 40 个缺少键，报 `E_IMPORT`。XCutReady 和 XRoundEven 的键存在但成员未公开，报 `E_VISIBILITY`。其余三个旧调用的迁移取决于参数。
+以同一份导入方做对照。裸 `xumi` 未指定根时，63 次逻辑导入都报 `E_IMPORT`。显式指定正式根时，42 个实验独有组件中 40 个缺少键，报 `E_IMPORT`。XCutReady 和 XRoundEven 的键存在但成员未公开，报 `E_VISIBILITY`。其余三个旧调用的迁移取决于参数。
 
 | 正式组件 | 正式范围 | 默认值与旧调用 | 拒绝反例 |
 | --- | --- | --- | --- |
@@ -32,13 +32,13 @@
 
 两次数值组件旧调用均报 `E_TYPE`。显式将顶层参数传入正式实例后，全部 20 个参数点另做 178 条[迁移向量](../experiments/patch_migration/__init__.py)检查。五个表内反例直接对正式模块传参，均报 `E_CONSTRAINT`。旧参数仍有需要的工程应按[迁移说明](1.0.1.md)固定依赖，核对实际接口和时钟。
 
-**只靠撞键诊断保护不了交付边界。** 工具合并正式和实验清单会因重复键报 `E_LIBRARY`。分组实验清单与另两个入口分别合并也会因一份源码有两个所有者而拒绝。给裸 `xdl` 同时传正式根与实验根时，碰到重复键的 5 个调用报 `E_LIBRARY`，另外 40 个只用实验键的调用仍能成功。只允许正式库的构建应只传正式根并核对实际来源，避免额外传入实验目录。
+**只靠撞键诊断保护不了交付边界。** 工具合并正式和实验清单会因重复键报 `E_LIBRARY`。分组实验清单与另两个入口分别合并也会因一份源码有两个所有者而拒绝。给裸 `xumi` 同时传正式根与实验根时，碰到重复键的 5 个调用报 `E_LIBRARY`，另外 40 个只用实验键的调用仍能成功。只允许正式库的构建应只传正式根并核对实际来源，避免额外传入实验目录。
 
 ## 42 个实验独有组件的证据
 
 下表只统计实验独有项，按[时钟合同](../experiments/stage75/contracts.md)归类为 23 个组合、15 个同步高复位、3 个异步复位同步释放、1 个异沿电平同步组件。本次这 42 项共检查 22,799 条样本和事件。14 项在头部有显式 `where`。其余项仍可能受正整数类型、通道深度、表达式宽度与展开资源限制，不能从默认值通过推及全部参数。
 
-从已跟踪的 `examples/**/*.xdl` 中筛出 20 个直接导入相关逻辑键或 `experiments/stdlib/` 相对路径的文件，分别按默认参数展开。两个 Channel 补齐各自 Clip 或 Flags 依赖。按顶层直接实例的实际实现路径统计，同文件重复实例只算一次。19 个逻辑名出现过，其中 16 个仅在实验目录提供。下表“引用”指其中至少出现一次的实验独有组件数。零表示这组文件未直接使用。该口径包含专门的库示例，与[公开工程抽样](stage-91-projects.md)各自统计。
+从已跟踪的 `examples/**/*.xum` 中筛出 20 个直接导入相关逻辑键或 `experiments/stdlib/` 相对路径的文件，分别按默认参数展开。两个 Channel 补齐各自 Clip 或 Flags 依赖。按顶层直接实例的实际实现路径统计，同文件重复实例只算一次。19 个逻辑名出现过，其中 16 个仅在实验目录提供。下表“引用”指其中至少出现一次的实验独有组件数。零表示这组文件未直接使用。该口径包含专门的库示例，与[公开工程抽样](stage-91-projects.md)各自统计。
 
 | std 下的键 | 实验独有 | 引用 | 逐项样本与事件合计 | 下次优先核对 |
 | --- | ---: | ---: | ---: | --- |
@@ -73,7 +73,7 @@
 python3 -m experiments.stage91.library
 python3 -m unittest experiments.stage91.library.test_audit
 python3 -m experiments.stage91.library \
-  --kit target/v101/revised/published-download/kit --default target/v101/revised/matrix/default/release/xdl
+  --kit target/v101/revised/published-download/kit --default target/v101/revised/matrix/default/release/xumi
 ```
 
 默认与[归档](../experiments/stage91/library/results.json)逐项比较。加 `--out target/stage91-library.json` 可将同一基线的新测结果单独保存。脚本和归档见提交 `da82d5fa`。

@@ -1,19 +1,19 @@
 # 第 97 阶段　复用 AXI4-Lite 入站缓冲
 
-一个主机的写地址、写数据和读地址可能分开到达。[可选库](../experiments/stage97/protocols/axi_lite/lib/io/axi_lite.xdl)用三个独立槽保存这些通道，让工程只在请求完整且下游空闲时授权。两个现有工程改为显式导入后，默认的交付顺序、延迟和各自四种输出的综合单元数都与原工程相同。
+一个主机的写地址、写数据和读地址可能分开到达。[可选库](../experiments/stage97/protocols/axi_lite/lib/io/axi_lite.xum)用三个独立槽保存这些通道，让工程只在请求完整且下游空闲时授权。两个现有工程改为显式导入后，默认的交付顺序、延迟和各自四种输出的综合单元数都与原工程相同。
 
 ## 在工程中使用
 
-把 `lib` 目录作为一个源码根。先写 `import io.axi_lite`，再按[桥的完整接线](../experiments/stage97/protocols/axi_lite/apb_bridge.xdl#L37)例化 `axi_lite.inbox`。直接试跑不需要工程生成器。
+把 `lib` 目录作为一个源码根。先写 `import io.axi_lite`，再按[桥的完整接线](../experiments/stage97/protocols/axi_lite/apb_bridge.xum#L37)例化 `axi_lite.inbox`。直接试跑不需要工程生成器。
 
 ```sh
 d=experiments/stage97/protocols/axi_lite
-target/release/xdl "$d/apb_bridge.xdl" --library-root "$d/lib" --sim "$d/short.jsonl"
+target/release/xumi "$d/apb_bridge.xum" --library-root "$d/lib" --sim "$d/short.jsonl"
 ```
 
 第 2 拍同时接收读写。默认先读，故第 3 拍沿后 APB 先进入读设置阶段。第 10 拍沿后写响应有效，第 11、12 拍受阻时缓冲仍满，第 13 拍响应交付后写槽才重新开放。
 
-- [inbox](../experiments/stage97/protocols/axi_lite/lib/io/inbox.xdl) 仅处理单时钟 32 位单拍子集。上升沿同步高复位，双方一起复位，复位沿不计握手。每个实例声明 110 位状态，含两个 32 位地址、两组 3 位保护属性、32 位写数据、4 位选通、三个占用位和一个轮转位。
+- [inbox](../experiments/stage97/protocols/axi_lite/lib/io/inbox.xum) 仅处理单时钟 32 位单拍子集。上升沿同步高复位，双方一起复位，复位沿不计握手。每个实例声明 110 位状态，含两个 32 位地址、两组 3 位保护属性、32 位写数据、4 位选通、三个占用位和一个轮转位。
 - AW、W、AR 可以分别到达。读写同时就绪时，`FIRST=1` 复位后先读，`FIRST=2` 先写。每次授权后偏向另一方向。它不仲裁不同主机。复位时没有同时可用的旧请求，首次有资格的若仅一方，就不必等另一方。
 - 调用方在空闲且 `pending` 时给出一次 `take`，在这个沿保存 `writing`、地址、保护属性及写入负载。授权后槽仍占用，`pending` 可能仍高，另一方向也可能变成可选。调用方必须按已经锁住的方向完成服务。
 - `return_read` 和 `return_write` 分别直接驱动 RVALID 和 BVALID。每次只返回一个方向，调用方用寄存器保持响应及有效负载到握手，不能从上游输入组合回送。缓冲不替工程生成应答，也不负责译码、锁存回复或取消另一时钟域的操作。

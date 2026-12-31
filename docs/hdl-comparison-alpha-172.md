@@ -87,8 +87,8 @@
 
 [首错记录器](../experiments/stage172/suite/rtl/add/task.md)要求在 `MONITOR=false` 时保留引脚、去掉额外硬件。[029](../experiments/stage172/answers/029/1/Trial.xdl)、[068](../experiments/stage172/answers/068/1/Trial.xdl)、[074](../experiments/stage172/answers/074/1/Trial.xdl) 都把 `reg` 放进静态 `if`。原诊断只说期望右花括号。三次修正过程又都尝试了并不存在的内建 `mux()`，029 第三稿改用 `?:` 才通过。068 第三稿仍在调用 `mux`；074 用常量减法给硬件信号做掩码。最后两份没有交付。
 
-[可行写法](../experiments/stage172/suite/rtl/add/solution/Trial.xdl)：先在 `sync` 开头声明寄存器，在静态分支里给对应的同型局部值绑定正常路径或零值，把 `next` 和 `drive` 留在外面。分支关闭时，是否已经去掉无用寄存器要看综合结果。正确解在 8、67、1 位启用档分别得到 10、69、3 位触发器；12 位关闭档只剩 1 位。
+[可行写法](https://github.com/DreamZora/xdl/blob/v0.1.0a1/experiments/stage172/suite/rtl/add/solution/Trial.xdl)：先在 `sync` 开头声明寄存器，在静态分支里给对应的同型局部值绑定正常路径或零值，把 `next` 和 `drive` 留在外面。分支关闭时，是否已经去掉无用寄存器要看综合结果。正确解在 8、67、1 位启用档分别得到 10、69、3 位触发器；12 位关闭档只剩 1 位。
 
-收卷 `83854318` 后才在 `bb43ba19` 改进错位状态、运行时选择和定宽运算提示，并为 [`xdl explain mux`](stage-157.md) 与[技能](../.agents/skills/xdl/references/language.md)补充写法。保留原有错误码、源区间和用户定义同名函数。没有给编译器增加新硬件运算，也没有把补测结果倒算成原试验成绩。
+收卷 `83854318` 后才在 `bb43ba19` 改进错位状态、运行时选择和定宽运算提示，并为 [`xdl explain mux`](stage-157.md) 与[技能](https://github.com/DreamZora/xdl/blob/v0.1.0a1/.agents/skills/xdl/references/language.md)补充写法。保留原有错误码、源区间和用户定义同名函数。没有给编译器增加新硬件运算，也没有把补测结果倒算成原试验成绩。
 
 **原稿重试。** 使用 `bb43ba19709e218f664e06621dffc061ab9b04ead723fce812b5a7133dea88d0` 的 XDL 0.1.0-alpha 重放，八份失败稿的首个错误码和区间均保留。再由三个新会话分别从三份出错的首稿开始，看到新的诊断后，029、074 第一次修正通过，068 第二次通过。每份最终修正在同题四档配置的 RTL 和网表上均通过。[补测记录](../experiments/stage172/README.md#收卷后复查诊断与修复)验证这三份错误能修复；不同会话且仅一道题，不能据此把 XDL 的原成绩改为 27/27 或断言其他题也会改善。

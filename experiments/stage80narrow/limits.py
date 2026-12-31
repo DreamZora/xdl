@@ -3,7 +3,7 @@ from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..narrow_fix import BEFORE, CURRENT
 from ..narrow_fix.__main__ import check
 from ..narrow_fix.levels import events, patterns, reference, write_bench

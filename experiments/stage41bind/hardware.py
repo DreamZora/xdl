@@ -5,8 +5,8 @@ from pathlib import Path
 import shutil
 from tempfile import mkdtemp
 
-from xdl_tools.project import build, digest, encoded
-from xdl_tools.resources.synthesis import mapped_counts
+from xumi_tools.project import build, digest, encoded
+from xumi_tools.resources.synthesis import mapped_counts
 from ..baselines.fixed import GRAPH, INPUTS, OUTPUTS, SOURCES
 from ..evidence import read_bytes
 from ..stage7a.runner import check_hierarchy, check_ports
@@ -100,20 +100,20 @@ def prepare(root, compiler, name):
         for source in SOURCES:
             (work/Path(source).name).write_bytes(read_bytes(REVISION, source))
         shutil.copyfile(root/"3/events.jsonl", work/"events.jsonl")
-        lib = "Mul8.xdl"
+        lib = "Mul8.xum"
     else:
         manifest = generate(work, stages)
         build(manifest, compiler, events=True, write_lock=True)
         project = build(manifest, compiler, events=True, locked=True)
-        lock = digest(work/"xdl.lock")
-        lib = "mul/Mul8.xdl"
-    cmd = [compiler, "FixedPipe.xdl", "--lib", lib]
+        lock = digest(work/"xumi.lock")
+        lib = "mul/Mul8.xum"
+    cmd = [compiler, "FixedPipe.xum", "--lib", lib]
     if not original:
         cmd += ["-P", f"STAGES={stages}"]
     run(work, *cmd, "--emit", "netmap", "-o", "map.json")
     meta = load(work/"map.json")
     check_hierarchy(meta["definitions"], GRAPH)
-    sources = {p: digest(work/p) for p in ("FixedPipe.xdl", lib)}
+    sources = {p: digest(work/p) for p in ("FixedPipe.xum", lib)}
     parameters = {} if original else {"STAGES": stages}
     if (meta["paths"] != {"FixedPipe": "FixedPipe", "FixedPipe.mul": "Mul8"}
             or meta["definitions"]["FixedPipe"]["parameters"] != parameters
@@ -138,7 +138,7 @@ def prepare(root, compiler, name):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
     base = Path("target/stage41bind")
@@ -146,7 +146,7 @@ def main():
     root = Path(mkdtemp(dir=base, prefix="run-")).resolve()
     print(root, flush=True)
     compiler = args.compiler.resolve(strict=True)
-    tools = dict(xdl=compiler, **{k: Path(shutil.which(k)) for k in ("iverilog", "vvp", "yosys")})
+    tools = dict(xumi=compiler, **{k: Path(shutil.which(k)) for k in ("iverilog", "vvp", "yosys")})
     inputs = {k: digest(p) for k, p in tools.items()}
     cases = {}
     for name in ("3", "4", "original"):
@@ -161,8 +161,8 @@ def main():
     (root/"hardware.json").write_bytes(encoded(report))
     if args.compare:
         prior = load(HERE/"hardware.json")
-        print("different compiler build", prior["tools"]["xdl"] != inputs["xdl"])
-        prior["tools"]["xdl"] = inputs["xdl"]
+        print("different compiler build", prior["tools"]["xumi"] != inputs["xumi"])
+        prior["tools"]["xumi"] = inputs["xumi"]
         if report != prior:
             raise ValueError("hardware, source, oracle, dependency lock or external tool changed")
 

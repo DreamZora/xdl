@@ -1,6 +1,6 @@
 # 第 169 阶段：先给每路加缓冲，还是先仲裁？
 
-**要同时接收两路的首项，缓冲放在仲裁前。要切断反压并缩短这份电路的逻辑链，先仲裁再接缓冲和流水。** 同一批 8 位采样帧，用 [`wiring` 步骤表](../experiments/stage169/frame/cut.json)指定组件、参数与先后顺序。生成器直接输出普通 XDL，不为满足预算自行换方案。
+**要同时接收两路的首项，缓冲放在仲裁前。要切断反压并缩短这份电路的逻辑链，先仲裁再接缓冲和流水。** 同一批 8 位采样帧，用 [`wiring` 步骤表](../experiments/stage169/frame/cut.json)指定组件、参数与先后顺序。生成器直接输出普通 Xumi，不为满足预算自行换方案。
 
 | 采样工程 | 长阻塞可收几项 | 首笔延迟 / 满载间隔（拍） | SV 综合触发器 / 组合单元 | 最长逻辑级数 |
 | --- | ---: | ---: | ---: | ---: |
@@ -9,7 +9,7 @@
 | [先给每路切反压、再仲裁](../experiments/stage169/frame/lanes.json) | 2 | 0 / 1 | 39 / 141 | 18 |
 | [先仲裁、单槽换钟](../experiments/stage169/frame/cross.json) | 1 | 4 / 7 | 44 / 113 | 12 |
 
-[分组仲裁器](../stdlib/std/stream/group_arbiter.xdl)来自标准根，三个同钟方案不再依赖试用根。相对 `de0d78c8` 的掩码实现，四档各少 8 个通用组合单元，直通和分路缓冲各缩短 2 级。触发器数、1,514 个事件的逐脚记录、各档容量和延迟不变。
+[分组仲裁器](../stdlib/std/stream/group_arbiter.xum)来自标准根，三个同钟方案不再依赖试用根。相对 `de0d78c8` 的掩码实现，四档各少 8 个通用组合单元，直通和分路缓冲各缩短 2 级。触发器数、1,514 个事件的逐脚记录、各档容量和延迟不变。
 
 时间从沿前接受算到沿前交付。换钟数字仅适用于两时钟同频同相，另以周期比 2:3 和 3:2 核对逐笔结果。面积与逻辑级数包含接收端的帧累加器和独立寄存器。每档[手写基线](../experiments/stage169/frame/hand)和[生成实现](../experiments/stage169/frame/generated)的同格式逻辑成本一致。只有直通档仍有从消费端 `take` 到入口 `ready` 的组合路径。最长链统计的是 Yosys 通用网表逻辑级数，器件上的最慢路径另按 [HX8K 引脚、时钟与回放合同](../experiments/through172/physical/plan.md)检查。
 
@@ -18,14 +18,14 @@
 从仓库根执行。以下调用只需一个程序和显式源码根。输出重定向到新文件；命令失败时不会交付部分源码。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage169/frame
 out=$(mktemp -d)
 set -- --library-root stdlib
 "$x" wiring plan "$d/cut.json" "$@"
-"$x" wiring emit "$d/cut.json" chain "$@" > "$out/frame_path.xdl"
-"$x" wiring check "$d/cut.json" "$out/frame_path.xdl" "$@"
-"$x" project "$d/xdl.toml" --matrix --events
+"$x" wiring emit "$d/cut.json" chain "$@" > "$out/frame_path.xum"
+"$x" wiring check "$d/cut.json" "$out/frame_path.xum" "$@"
+"$x" project "$d/xumi.toml" --matrix --events
 ```
 
 - `plan` 在内存展开完整链。首项 `candidates[0].steps` 按输入顺序给出步骤坐标、实际特化、来源、域和状态；`contract.checks` 列出具体接收端与预期驱动。它不是行为证明。`emit` 再次核对所选链；`check` 用原步骤表检查手写或修改后的同名结构。若只需比较可行的单段方案和有界行为探测，仍用 [`stream` 合同](stage-150.md)。
@@ -34,7 +34,7 @@ set -- --library-root stdlib
 - 有一个步骤显式指定 `"crossing":true` 时，必须同时给出独立的 `output_clock`、`output_reset`。该组件接 `clk_src/clk_dst`、`rst_src/rst_dst`；两侧均用上升沿、同步高复位。步骤可以排在仲裁前或后。复位须覆盖两边有效沿，单侧重启和任意跨域实现的正确性不能从接线检查推断。
 - 每步预算计入该步所有副本及子实例的[逻辑状态](stage-129.md)，整条路径另核对 `chain.max_state`。例如 `cut` 三段分别占 3、10、20 位；`lanes` 两个槽共 20 位，把槽预算降到 19 时，`plan` 和 `emit` 均拒绝。此时的 `frame_path.spill.src -> frame_path.spill.dst` 表示整步的逻辑边界，不是某一路出错；预算可行时在 `steps[0].instances` 分别查 `frame_path.spill_0` 和 `frame_path.spill_1` 的实际状态。状态不是综合后面积，也不代表物理时序。
 
-从直通改成切反压加两级流水，[手写路径](../experiments/stage169/frame/hand/cut.xdl)还要重接仲裁器的 `dst.ready`、两条输出驱动和相邻段。步骤表只新增两段并调整总上限，同钟三档的[调用方](../experiments/stage169/frame/capture.xdl)和独立支路不变。双域档显式选择[另一份调用方](../experiments/stage169/frame/capture_cross.xdl)，让接收端在新域采样。参数表与自动生成的检查器可能共享同一个错误，所以另设[独立事件模型](../experiments/stage169/frame/oracle.py)和[旁路合同](../experiments/stage169/frame/side.json)。
+从直通改成切反压加两级流水，[手写路径](../experiments/stage169/frame/hand/cut.xum)还要重接仲裁器的 `dst.ready`、两条输出驱动和相邻段。步骤表只新增两段并调整总上限，同钟三档的[调用方](../experiments/stage169/frame/capture.xum)和独立支路不变。双域档显式选择[另一份调用方](../experiments/stage169/frame/capture_cross.xum)，让接收端在新域采样。参数表与自动生成的检查器可能共享同一个错误，所以另设[独立事件模型](../experiments/stage169/frame/oracle.py)和[旁路合同](../experiments/stage169/frame/side.json)。
 
 ## 整机通过仍可能漏掉少一个槽
 

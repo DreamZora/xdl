@@ -5,13 +5,13 @@ use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use std::fmt::Write;
 use std::time::Duration;
-use xdl::project::Build;
-use xdl::sim::Values;
+use xumi::project::Build;
+use xumi::sim::Values;
 
 const GOALS: [(&str, &str); 3] = [
-    ("equivalence", "xdl_mismatch"),
-    ("assertion", "xdl_failed"),
-    ("activation", "xdl_hit"),
+    ("equivalence", "xumi_mismatch"),
+    ("assertion", "xumi_failed"),
+    ("activation", "xumi_hit"),
 ];
 
 pub(in crate::commands) enum Reference<'a> {
@@ -37,14 +37,14 @@ fn wrapper(top: &Interface, monitor: bool) -> String {
         .iter()
         .map(|(pin, width)| format!("input [{}:0] \\{pin} ", width - 1))
         .collect();
-    ports.push("output xdl_mismatch".into());
+    ports.push("output xumi_mismatch".into());
     if monitor {
-        ports.push("output xdl_hit, output xdl_ok, output xdl_failed".into());
+        ports.push("output xumi_hit, output xumi_ok, output xumi_failed".into());
     }
     let mut instances = String::new();
     let mut differences = Vec::new();
     for (module, role) in [
-        ("XdlActual", "actual"),
+        ("XumiActual", "actual"),
         ("Reference", "expected"),
         ("Monitor", "monitor"),
     ] {
@@ -59,29 +59,29 @@ fn wrapper(top: &Interface, monitor: bool) -> String {
         for (pin, width) in &top.outputs {
             let tag = if role == "monitor" { "actual" } else { role };
             if role != "monitor" {
-                ports.push(format!("output [{}:0] xdl_{tag}_{pin}", width - 1));
+                ports.push(format!("output [{}:0] xumi_{tag}_{pin}", width - 1));
             }
             if role == "actual" {
-                differences.push(format!("(xdl_actual_{pin} != xdl_expected_{pin})"));
+                differences.push(format!("(xumi_actual_{pin} != xumi_expected_{pin})"));
             }
-            pins.push(format!(".\\{pin} (xdl_{tag}_{pin})"));
+            pins.push(format!(".\\{pin} (xumi_{tag}_{pin})"));
         }
         if role == "monitor" {
-            pins.push(".xdl_trigger(xdl_hit)".into());
-            pins.push(".xdl_ok(xdl_ok)".into());
+            pins.push(".xumi_trigger(xumi_hit)".into());
+            pins.push(".xumi_ok(xumi_ok)".into());
         }
-        writeln!(instances, "{module} xdl_{role}({});", pins.join(", ")).unwrap();
+        writeln!(instances, "{module} xumi_{role}({});", pins.join(", ")).unwrap();
     }
-    let mut text = format!("module XdlCheck({});\n{instances}", ports.join(", "));
-    writeln!(text, "assign xdl_mismatch = {};", differences.join(" || ")).unwrap();
+    let mut text = format!("module XumiCheck({});\n{instances}", ports.join(", "));
+    writeln!(text, "assign xumi_mismatch = {};", differences.join(" || ")).unwrap();
     if monitor {
-        text.push_str("assign xdl_failed = xdl_hit && !xdl_ok;\n");
+        text.push_str("assign xumi_failed = xumi_hit && !xumi_ok;\n");
     }
     text.push_str("endmodule\n");
     text
 }
 
-// Each XDL build may contain the same module names with different behavior.
+// Each Xumi build may contain the same module names with different behavior.
 // Flatten them independently before copying the two tops into the checker.
 fn load(work: &Work, build: &Build, target: &str, file: &str) -> Result<String, String> {
     let loader = formal::read(target)?;
@@ -93,7 +93,7 @@ fn load(work: &Work, build: &Build, target: &str, file: &str) -> Result<String, 
 }
 
 fn validate_ports(top: &Interface, monitor: bool, design: &Value) -> Result<(), String> {
-    for module in ["XdlActual", "Reference", "Monitor"] {
+    for module in ["XumiActual", "Reference", "Monitor"] {
         if module == "Monitor" && !monitor {
             break;
         }
@@ -113,8 +113,8 @@ fn validate_ports(top: &Interface, monitor: bool, design: &Value) -> Result<(), 
                 .map(|(name, &width)| (name.as_str(), (direction, width))),
         );
         if module == "Monitor" {
-            expected.insert("xdl_trigger", ("output", 1));
-            expected.insert("xdl_ok", ("output", 1));
+            expected.insert("xumi_trigger", ("output", 1));
+            expected.insert("xumi_ok", ("output", 1));
         }
         let ports = design["modules"][module]["ports"]
             .as_object()
@@ -144,7 +144,7 @@ fn netlist(work: &Work, file: &str) -> Result<Value, String> {
     serde_json::from_str(&work.read(file)?).map_err(|e| format!("E_VERIFY: {file}: {e}"))
 }
 
-fn simulator(build: &Build) -> Result<xdl::sim::Interpreter<'_>, String> {
+fn simulator(build: &Build) -> Result<xumi::sim::Interpreter<'_>, String> {
     build
         .simulation_plan()
         .and_then(|plan| plan.interpreter())
@@ -152,7 +152,7 @@ fn simulator(build: &Build) -> Result<xdl::sim::Interpreter<'_>, String> {
 }
 
 fn sample(
-    sim: &mut xdl::sim::Interpreter<'_>,
+    sim: &mut xumi::sim::Interpreter<'_>,
     inputs: &Values,
     sequential: bool,
 ) -> Result<Option<Values>, String> {
@@ -169,7 +169,7 @@ fn sample(
 fn pins(top: &Interface, frame: &Values, side: &str) -> Values {
     top.outputs
         .keys()
-        .map(|name| (name.clone(), frame[&format!("xdl_{side}_{name}")].clone()))
+        .map(|name| (name.clone(), frame[&format!("xumi_{side}_{name}")].clone()))
         .collect()
 }
 
@@ -183,12 +183,12 @@ fn replay(
     let mut widths = BTreeMap::new();
     for (pin, width) in &top.outputs {
         for side in ["actual", "expected"] {
-            widths.insert(format!("xdl_{side}_{pin}"), *width);
+            widths.insert(format!("xumi_{side}_{pin}"), *width);
         }
     }
-    widths.insert("xdl_mismatch".into(), 1);
+    widths.insert("xumi_mismatch".into(), 1);
     if reference.monitor() {
-        for name in ["xdl_hit", "xdl_ok", "xdl_failed"] {
+        for name in ["xumi_hit", "xumi_ok", "xumi_failed"] {
             widths.insert(name.into(), 1);
         }
     }
@@ -215,16 +215,16 @@ fn replay(
                 "E_VERIFY: solver and interpreter disagree at step {step}"
             ));
         }
-        if (actual != expected) != frame["xdl_mismatch"].bit(0) {
+        if (actual != expected) != frame["xumi_mismatch"].bit(0) {
             return Err(format!(
                 "E_VERIFY: inconsistent equivalence witness at step {step}"
             ));
         }
         let mut row = json!({"step":step,"expected":formal::values(&expected),"actual":formal::values(&actual)});
         if reference.monitor() {
-            let hit = frame["xdl_hit"].bit(0);
-            let ok = frame["xdl_ok"].bit(0);
-            if (hit && !ok) != frame["xdl_failed"].bit(0) {
+            let hit = frame["xumi_hit"].bit(0);
+            let ok = frame["xumi_ok"].bit(0);
+            if (hit && !ok) != frame["xumi_failed"].bit(0) {
                 return Err(format!(
                     "E_VERIFY: inconsistent monitor witness at step {step}"
                 ));
@@ -280,12 +280,12 @@ pub(in crate::commands) fn check(
     }
     writeln!(
         script,
-        "design -copy-from actual -as XdlActual {}",
+        "design -copy-from actual -as XumiActual {}",
         build.top
     )
     .unwrap();
     work.write("check.sv", &wrapper(&top, reference.monitor()))?;
-    script.push_str("read_verilog -sv check.sv\nhierarchy -check -top XdlCheck\nproc\ncheck -assert\nwrite_json ports.json\nflatten\nopt_clean\nwrite_json flat.json\n");
+    script.push_str("read_verilog -sv check.sv\nhierarchy -check -top XumiCheck\nproc\ncheck -assert\nwrite_json ports.json\nflatten\nopt_clean\nwrite_json flat.json\n");
     let sequential = top.clock.is_some();
     let (first, last) = if sequential { (2, depth) } else { (1, 1) };
     let goals = &GOALS[..if reference.monitor() { 3 } else { 1 }];
@@ -360,7 +360,7 @@ pub(in crate::commands) fn check(
         pass
     };
     Ok(
-        json!({"format":"xdl-verify-v1","module":top.name,"reference":reference.design().map(|b|b.top.as_str()).unwrap_or("Reference"),
+        json!({"format":"xumi-verify-v1","module":top.name,"reference":reference.design().map(|b|b.top.as_str()).unwrap_or("Reference"),
         "target":target,"status":status,"first":first,"last":last,"reset":top.reset,"checks":checks,"solver":flat["creator"]}),
     )
 }

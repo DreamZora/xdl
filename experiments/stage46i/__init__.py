@@ -9,8 +9,8 @@ HERE = Path(__file__).resolve().parent
 # The archived instance graph and mutations require the original std.memory callers.
 EXAMPLES = V1 / "examples/stage46i"
 LIB = Path("stdlib/std")
-FILES = [LIB/(n+".xdl") for n in ("memory", "XBankSplit", "XMaskedReadOld", "XMaskedReadNew")]
-BIND = ["--library", "std.memory=stdlib/std/memory.xdl"]
+FILES = [LIB/(n+".xum") for n in ("memory", "XBankSplit", "XMaskedReadOld", "XMaskedReadNew")]
+BIND = ["--library", "std.memory=stdlib/std/memory.xum"]
 
 
 @dataclass(frozen=True)

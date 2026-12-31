@@ -1,6 +1,6 @@
 # R6b.3　精确异常与中断冲刷
 
-[时序合同](../contract.md)中的本地单端口核，保持 [PipeCore32](../../../examples/rv32/PipeCore32.xdl) 原始接口。这里按测试程序手排输入、应答和每拍可见值。[中断日程](./__init__.py)及[异常和复位日程](scenarios.py)不调用译码器或周期模型。另以 [Core](../model.py) 交叉核对同一组引脚，实际解释器、显式 ORC 和硬件重放都使用手排预期。首拍复位前不检查未定义值，其后在相同输入下分别核对沿前交付和沿后状态。
+[时序合同](../contract.md)中的本地单端口核，保持 [PipeCore32](../../../examples/rv32/PipeCore32.xum) 原始接口。这里按测试程序手排输入、应答和每拍可见值。[中断日程](./__init__.py)及[异常和复位日程](scenarios.py)不调用译码器或周期模型。另以 [Core](../model.py) 交叉核对同一组引脚，实际解释器、显式 ORC 和硬件重放都使用手排预期。首拍复位前不检查未定义值，其后在相同输入下分别核对沿前交付和沿后状态。
 
 ## 观测
 
@@ -23,7 +23,7 @@
 
 ## 故障
 
-[九处独立注入](check.py)每次只改一处 XDL 源码。解释器与 ORC 均须报告既定首差、相同输出驱动位置、正确输入和完整成功前缀。故障版本只跑软件引擎。
+[九处独立注入](check.py)每次只改一处 Xumi 源码。解释器与 ORC 均须报告既定首差、相同输出驱动位置、正确输入和完整成功前缀。故障版本只跑软件引擎。
 
 |改动|首差拍与输出，预期→实际|
 |---|---|
@@ -68,7 +68,7 @@
 ```sh
 python3 -m unittest discover -s experiments/r6b/traps -t .
 python3 -m experiments.r6b.traps --quick
-python3 -m experiments.r6b.traps --orc target/8b-orc/release/xdl --json /tmp/xdl-r6b-traps.json
+python3 -m experiments.r6b.traps --orc target/8b-orc/release/xumi --json /tmp/xumi-r6b-traps.json
 ```
 
 逐位复现上表时，`phase` 固定读取[归档示例](../../example_history.py)，并要求生成的四种硬件输出与原始字节一致。使用记录结果的修订 `70aa2c32` 构建 XDL 0.6.0，配合 Yosys 0.52、Icarus 12.0：

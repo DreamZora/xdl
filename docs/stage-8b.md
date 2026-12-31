@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 8b.1 已通过 | 独立 RAM 与 FIFO 预期、固件镜像与事务、Rust 端口执行器 | 45 组 RAM、21 组 FIFO 的底层存储、十组 MCU 事务及完整初末态一致。查复位、读写同址、未知位、越界、宽度和故障 |
 | 8b.2 已通过 | 解析、类型化硬件图与镜像依赖 | 存储、读写端口、时钟和位宽有各自源位置。拒绝多驱动、错误地址宽度、跨域和不完整初值。区分注册读和组合读的环。镜像内容变化触发必要重建并与干净构建一致。缺少实现的目标明确拒绝 |
-| 8b.3 已通过 | 层次仿真和四种输出 | 用相同 66 组样例直接编译 XDL。逐实例独立状态，沿前后与已知位一致。双 RTL 和字级保留端口，门级只含允许单元。复跑综合、变异和映射。未初始化位不能交给纯二态路径后假报一致 |
+| 8b.3 已通过 | 层次仿真和四种输出 | 用相同 66 组样例直接编译 Xumi。逐实例独立状态，沿前后与已知位一致。双 RTL 和字级保留端口，门级只含允许单元。复跑综合、变异和映射。未初始化位不能交给纯二态路径后假报一致 |
 | 8b.4 已通过 | R4c 与 R6a.2 整机 | [原地址与固件](rv32-plan.md#分步交付)不变。按原拍号或协议事件比对取指、响应、副作用、中断、保护区和全部 RAM。复测镜像更新、回滚、冷暖编辑和适用引擎。全部通过后进入 N3 |
 
 ## 8b.2 前端和镜像依赖
@@ -35,7 +35,7 @@
 
 ## 8b.4 原生存储整机
 
-[整机生成器](../experiments/stage8b/system/README.md)用 [BootRom](../examples/storage/mcu/BootRom.xdl) 和 [ScratchRam](../examples/storage/mcu/ScratchRam.xdl)接回原 MCU。控制器、取指、访存、写入与应答在 XDL 内闭环。保留原固件、地址、外部输入和观察拍号。两个端点各 256 × 32 位，复位不清 RAM。程序结束后附加 256 拍复位扫描，复用各自唯一的组合读口，覆盖所有未写位置和保护区。扫描逻辑计入硬件。
+[整机生成器](../experiments/stage8b/system/README.md)用 [BootRom](../examples/storage/mcu/BootRom.xum) 和 [ScratchRam](../examples/storage/mcu/ScratchRam.xum)接回原 MCU。控制器、取指、访存、写入与应答在 Xumi 内闭环。保留原固件、地址、外部输入和观察拍号。两个端点各 256 × 32 位，复位不清 RAM。程序结束后附加 256 拍复位扫描，复用各自唯一的组合读口，覆盖所有未写位置和保护区。扫描逻辑计入硬件。
 
 | 固件 | 原执行拍 | 额外扫描拍 | 取指 | RAM 读 / 写 | 第二主机错误 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -49,15 +49,15 @@
 
 ## 8b.2 至 8b.4 复测
 
-先构建默认版，另按 [7d.3](../experiments/stage7d/README.md#7d3-进程内-orc) 准备 LLVM 21。完整回放需要 Python、Icarus、Yosys、GNU time 和 RV32 固件工具链。可用下面的后两条命令检查已有归档。给最后一条加 `--compiler target/release/xdl` 可额外核对全部导出文件。检查归档不会重新综合或仿真。
+先构建默认版，另按 [7d.3](../experiments/stage7d/README.md#7d3-进程内-orc) 准备 LLVM 21。完整回放需要 Python、Icarus、Yosys、GNU time 和 RV32 固件工具链。可用下面的后两条命令检查已有归档。给最后一条加 `--compiler target/release/xumi` 可额外核对全部导出文件。检查归档不会重新综合或仿真。
 
 ```sh
 cargo build --release --locked
 cargo build --release --locked --features llvm-orc --target-dir target/8b-orc
-python3 -m experiments.stage8b.simulation --orc target/8b-orc/release/xdl
-python3 -m experiments.stage8b.hardware --compiler target/release/xdl --jobs 4
-python3 -m experiments.stage8b.system --build --hardware --orc target/8b-orc/release/xdl
-python3 -m experiments.stage8b.system_hw --compiler target/release/xdl --jobs 4
+python3 -m experiments.stage8b.simulation --orc target/8b-orc/release/xumi
+python3 -m experiments.stage8b.hardware --compiler target/release/xumi --jobs 4
+python3 -m experiments.stage8b.system --build --hardware --orc target/8b-orc/release/xumi
+python3 -m experiments.stage8b.system_hw --compiler target/release/xumi --jobs 4
 python3 -m experiments.stage8b.system.report --hardware docs/measurements/storage-system-hw.json
 python3 -m experiments.stage8b.system_hw --check docs/measurements/storage-system-hw.json
 ```

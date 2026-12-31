@@ -4,12 +4,12 @@ use std::{fs, process::Command};
 
 fn check(raw: impl ToString, exit: i32) -> Value {
     let file = std::env::temp_dir().join(format!(
-        "xdl-writes-{}-{}.json",
+        "xumi-writes-{}-{}.json",
         std::process::id(),
         std::thread::current().name().unwrap()
     ));
     fs::write(&file, raw.to_string()).unwrap();
-    let result = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let result = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .env_clear()
         .args(["replay", "writes"])
         .arg(&file)

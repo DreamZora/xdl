@@ -3,9 +3,9 @@
 `journal` 每三个字节组一项，跨过两格异步队列后再拆开。库的接入仅需要一个显式根：
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage140streamhold
-"$x" "$d/typed/journal.xdl" --library-root experiments/stage140stream/lib --emit sv
+"$x" "$d/typed/journal.xum" --library-root experiments/stage140stream/lib --emit sv
 ```
 
 `source_word`、`target_word` 是跨域队列两侧的宽口。首字节在低位。发送端 `sealed` 表示整组已凑齐，`stored` 是队列的就绪，两者在 `tx` 上升沿同时为 1 才入队。接收端 `posted` 表示队首可读；最终交付按 `rx` 上升沿的 `valid & take` 计。两域共用异步高有效复位。

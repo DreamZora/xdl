@@ -12,7 +12,7 @@ from experiments.stage62mul.__main__ import inventory
 from experiments.stage78lang.replay import call, compare, require
 from experiments.stage91.flow import witness
 from experiments.stage91.flow.__main__ import structure
-from experiments.stage91.widths.cost import run_xdl
+from experiments.stage91.widths.cost import run_xumi
 from experiments.stage92.delay import Case, word
 from experiments.stage92.delay.__main__ import interpreted, hardware, span
 from .hold import circuit, oracle
@@ -26,9 +26,9 @@ REPORT = ROOT / "docs/measurements/stage-93/flow/verification.json"
 
 def probe(kind):
     if kind in QUEUES:
-        template = HERE / "queue.xdl.in"
+        template = HERE / "queue.xum.in"
     else:
-        template = ROOT / "experiments/stage91/flow/Slot.xdl.in"
+        template = ROOT / "experiments/stage91/flow/Slot.xum.in"
     return template.read_text().replace("KEY", "flow").replace("COMPONENT", kind)
 
 
@@ -71,23 +71,23 @@ def matrix():
 
 
 def source_map(work, cmd, root, case, kind):
-    data = json.loads(run_xdl(work, *cmd, "--emit", "map", notice=case.notice))
+    data = json.loads(run_xumi(work, *cmd, "--emit", "map", notice=case.notice))
     definitions = data["definitions"]
     inst = "feed" if case.top == "tape_punch" else "slot"
     node = definitions[case.top]["instances"][inst]
     leaf = definitions[node["definition"]]
     expected = case.params or (dict(W=17, D=5) if kind in QUEUES else dict(W=17))
     require(leaf["parameters"] == expected, leaf)
-    path = root / "std" / f"{kind}.xdl"
+    path = root / "std" / f"{kind}.xum"
     require(leaf["source"] == str(path), leaf)
     actual = node["pins"]["ready_out"]["actual"]
     require(span(case.source.splitlines(), actual) == ("gate" if not case.params else "ready_out"), actual)
     if kind == "fifo":
         storage = leaf["instances"]["storage"]["definition"]
         nested = "fifo_pair" if expected["D"] == 2 else "fifo_ring"
-        require(definitions[storage]["source"] == str(root / "std" / f"{nested}.xdl"), storage)
+        require(definitions[storage]["source"] == str(root / "std" / f"{nested}.xum"), storage)
     for fmt in ("sv", "v"):
-        rtl = run_xdl(work, *cmd, "--emit", fmt, notice=case.notice).splitlines()
+        rtl = run_xumi(work, *cmd, "--emit", fmt, notice=case.notice).splitlines()
         require(span(rtl, node[fmt]) == inst, node)
         for pin, point in node["pins"].items():
             require(span(rtl, point[fmt]) == pin, point)
@@ -111,13 +111,13 @@ def check(exe, orc, library, item):
     lib = ROOT / "stdlib" if kind == "stored" else library
     with TemporaryDirectory() as t:
         work = Path(t)
-        source = work / (case.top + ".xdl")
+        source = work / (case.top + ".xum")
         source.write_text(case.source)
         cmd = [exe, source.name, "--library-root", lib]
         for param, value in case.params.items():
             cmd.extend(("-P", f"{param}={value}"))
         meta = source_map(work, cmd, lib, case, kind)
-        ir = json.loads(run_xdl(work, *cmd, "--emit", "ir", notice=case.notice))
+        ir = json.loads(run_xumi(work, *cmd, "--emit", "ir", notice=case.notice))
         inv = inventory(ir)
         ram = [m for module in ir["definitions"].values() for m in module.get("memories", {}).values()]
         memory = [(m["depth"], m["width"], m["read"]["mode"]) for m in ram]
@@ -141,7 +141,7 @@ def check(exe, orc, library, item):
                 require("E_TARGET: LLVM ORC does not support memory cells" in message, message)
                 result["orc"] = "E_TARGET: memory"
                 continue
-            lines = run_xdl(work, *args, notice=case.notice).splitlines()
+            lines = run_xumi(work, *args, notice=case.notice).splitlines()
             expected = [dict(sample=i, before=row.get("before"), after=row["expect"])
                         for i, row in enumerate(rows, 1)]
             expected.append(dict(samples=len(rows), checked=len(rows), engine=name, status="ok"))
@@ -159,7 +159,7 @@ def check(exe, orc, library, item):
 def diagnostics(exe, lib):
     errors = {}
     with TemporaryDirectory() as t:
-        path = Path(t) / "Queue.xdl"
+        path = Path(t) / "Queue.xum"
         for kind in ("skid", "cut_ready", "fifo", "sync_fifo"):
             source = probe(kind)
             checks = [("missing", "E_IMPORT", source),
@@ -178,8 +178,8 @@ def diagnostics(exe, lib):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
-    p.add_argument("--orc", type=Path, default=ROOT / "target/stage92/finalorc/release/xdl")
+    p.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
+    p.add_argument("--orc", type=Path, default=ROOT / "target/stage92/finalorc/release/xumi")
     p.add_argument("--library-root", type=Path, default=LIBRARY)
     p.add_argument("--write", type=new_report, metavar="NEW_FILE")
     args = p.parse_args()

@@ -16,7 +16,7 @@ def inventory(module, target):
         raise ValueError("unexpected latch")
     if target == "gates":
         bits = [b for name, size in (("a", 4), ("b", 3)) for i in range(size)
-                for b in module["netnames"][f"xdl$notes_{name}${i}"]["bits"]]
+                for b in module["netnames"][f"xumi$notes_{name}${i}"]["bits"]]
         pins = [c["connections"]["Q"][0] for c in cells if c["type"] == "$_DFFE_PP_"]
         if banks or len(set(bits)) != 28 or Counter(bits) != Counter(pins):
             raise ValueError("unexpected gate storage or aliased tags")

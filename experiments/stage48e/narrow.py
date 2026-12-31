@@ -34,7 +34,7 @@ def probe(compiler, orc, jobs):
             folder = Path(temp)/mode
             folder.mkdir()
             for name in ("XRotate", "XWindow"):
-                path = name+".xdl"
+                path = name+".xum"
                 source = (LIB.parent/path).read_text()
                 (folder/path).write_text(reduce_width(source, name == "XRotate", mode == "upper"))
             for case in cases():
@@ -43,7 +43,7 @@ def probe(compiler, orc, jobs):
 
         def check(item):
             case, folder = item
-            key, row = run((case, "library"), compiler, orc, folder/"words.xdl", False)
+            key, row = run((case, "library"), compiler, orc, folder/"words.xum", False)
             old = saved[key]
             for part in ("samples", "vectors", "engines"):
                 require(row[part] == old[part], f"{key} changed {part}")
@@ -56,7 +56,7 @@ def probe(compiler, orc, jobs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xumi")
     parser.add_argument("--orc", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--json", type=Path)

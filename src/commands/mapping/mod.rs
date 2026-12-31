@@ -13,10 +13,10 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use tools::{command, digest, file_digest, read, version, Scratch};
-use xdl::project::Project;
+use xumi::project::Project;
 
 const HELP: &str =
-    "Usage: xdl mapping SOURCE --target PROFILE.toml (--require product|ram ... | --logic)
+    "Usage: xumi mapping SOURCE --target PROFILE.toml (--require product|ram ... | --logic)
                    --yosys FILE --abc FILE --out DIR [--check]
                    [-P NAME=VALUE] [--lib FILE] [--library KEY=FILE] [--library-root DIR]
                    [--image NAME=FILE]
@@ -196,7 +196,7 @@ impl Request {
             *counts.entry(&c.kind).or_insert(0usize) += 1;
         }
         let mut report = json!({
-            "format":"xdl-mapping-v1", "top":top, "target":profile.target,
+            "format":"xumi-mapping-v1", "top":top, "target":profile.target,
             "profile_sha256":digest(&target),"request":compiled.request,
             "required":self.required, "backend":self.backend(), "operations":compiled.uses,
             "matches":matches, "image_sha256":compiled.image_hashes, "tools":tool_hashes,

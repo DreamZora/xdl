@@ -31,7 +31,7 @@ def rss(process):
 
 def request(work, arm, index, task):
     case = MEASURE[index]
-    obj = dict(version=1, top=arm+".xdl", params=params(case, arm), emit=[])
+    obj = dict(version=1, top=arm+".xum", params=params(case, arm), emit=[])
     if task == "sim":
         path = work/f"{index}.jsonl"
         path.write_text("".join(json.dumps(row)+"\n" for row in case.rows))
@@ -56,7 +56,7 @@ def run_pairs(compiler, work, task, writer):
     requests = {(arm, i): request(work, arm, i, task) for arm in ARMS for i in (0, 1)}
     reference = {}
     for arm in ARMS:
-        (work/(arm+".xdl")).write_bytes((HERE/"measured"/(arm+".xdl")).read_bytes())
+        (work/(arm+".xum")).write_bytes((HERE/"measured"/(arm+".xum")).read_bytes())
         for i in (0, 1):
             with session(compiler, work, task) as process:
                 row, _, _ = exchange(process, requests[arm, i], perf_counter_ns())

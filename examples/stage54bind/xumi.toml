@@ -1,0 +1,5 @@
+version = 1
+top = "Bank"
+source = "Bank.xum"
+extensions = ["local"]
+tests = { enables = "short.jsonl" }

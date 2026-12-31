@@ -1,12 +1,12 @@
-//! Match instantiated XDL operations to word-level cells and then to live
+//! Match instantiated Xumi operations to word-level cells and then to live
 //! technology cells. A resource count alone is not evidence of connectivity.
 use super::profile::{identifier, Capability, Profile};
 use crate::commands::replay::netlist::{Cell, Module};
 use serde::Serialize;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
-use xdl::ir::{Bin, Op, ReadMode};
-use xdl::project::Build;
+use xumi::ir::{Bin, Op, ReadMode};
+use xumi::project::Build;
 
 #[derive(Serialize)]
 pub(super) struct Operation {
@@ -16,7 +16,7 @@ pub(super) struct Operation {
     op: &'static str,
     shape: [usize; 2],
     source: String,
-    at: xdl::Span,
+    at: xumi::Span,
 }
 
 pub(super) type Uses = BTreeMap<String, Vec<Operation>>;
@@ -39,7 +39,7 @@ pub(super) fn operations(build: &Build, profile: &Profile) -> Result<Uses, Strin
         let mut add = |key: &str,
                        op: &'static str,
                        shape,
-                       at: xdl::Span,
+                       at: xumi::Span,
                        bank: Option<&str>|
          -> Result<(), String> {
             let cap = &caps[key];
@@ -93,7 +93,7 @@ pub(super) fn operations(build: &Build, profile: &Profile) -> Result<Uses, Strin
     }
     for key in caps.keys() {
         if !result.contains_key(key) {
-            return Err(format!("no {key} in XDL"));
+            return Err(format!("no {key} in Xumi"));
         }
     }
     // The memory packer can erase source positions. Do not assign a physical

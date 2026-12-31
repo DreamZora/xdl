@@ -5,7 +5,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.editor.syntax import format_text, symbols
+from xumi_tools.editor.syntax import format_text, symbols
 from . import COMPILER, EDITOR
 
 BEFORE = "module M(in x:bit,out y:bit){\ndrive y=x\n}"
@@ -46,7 +46,7 @@ class Layout(unittest.TestCase):
         self.assertEqual(format_text("let x=$1bits(1)"), "let x = $1bits(1)")
 
     def test_examples(self):
-        paths = sorted(Path("examples").rglob("*.xdl"))
+        paths = sorted(Path("examples").rglob("*.xum"))
         self.assertGreaterEqual(len(paths), 144)
         for path in paths:
             with self.subTest(path=path):
@@ -54,12 +54,12 @@ class Layout(unittest.TestCase):
                 self.assertEqual(format_text(text), text)
 
     def test_symbol_scopes(self):
-        text = Path("examples/clocks/level.xdl").read_text()
-        result = symbols("file:///level.xdl", text)
+        text = Path("examples/clocks/level.xum").read_text()
+        result = symbols("file:///level.xum", text)
         scopes = {s["name"]: s.get("containerName") for s in result}
         self.assertEqual((scopes["held"], scopes["sampled"]), ("LevelBridge.src", "LevelBridge.dst"))
         text = "module R(in rom: bit, out q: bit){ let a = rom drive q = a } // let hidden"
-        self.assertEqual([s["name"] for s in symbols("file:///r.xdl", text)], ["R", "rom", "q", "a"])
+        self.assertEqual([s["name"] for s in symbols("file:///r.xum", text)], ["R", "rom", "q", "a"])
 
 
 def strip_columns(obj):
@@ -82,10 +82,10 @@ class Compile(unittest.TestCase):
         ]
         for sources, params, mode, test, count in cases:
             with self.subTest(top=sources[0]), TemporaryDirectory() as tmp:
-                files = [Path(tmp) / f"{i}.xdl" for i in range(len(sources))]
+                files = [Path(tmp) / f"{i}.xum" for i in range(len(sources))]
                 args = [COMPILER, files[0], *params]
                 for path, source in zip(files, sources):
-                    text = Path(f"examples/{source}.xdl").read_text()
+                    text = Path(f"examples/{source}.xum").read_text()
                     path.write_text("\n".join(re.sub(r" +", "  ", line.lstrip())
                                               for line in text.split("\n")))
                     if path != files[0]:

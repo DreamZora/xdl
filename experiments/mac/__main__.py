@@ -82,16 +82,16 @@ def rtl_check(work, dut, target, case, fault=None):
     return dict(rtl_bytes=len(dut.encode()), cells=len(cells), dffs=dffs, depth=int(depth))
 
 
-def command(binary, top):
-    files = [p.name for p in SOURCES]
-    args = [binary, f"{top}.xdl"]
+def command(binary, top, *, suffix=".xum"):
+    files = [p.stem + suffix for p in SOURCES]
+    args = [binary, top + suffix]
     for lib in files[files.index(args[1])+1:]:
         args += ["--lib", lib]
     return args
 
 
 def validate(work, binary, case):
-    cmd = command(binary, case.name)
+    cmd = command(binary, case.name, suffix=".xdl")
     trace = vectors_text(case)
     (work / "vectors.jsonl").write_text(trace)
     verify_trace(case, success(invoke(work, cmd, "--sim", "vectors.jsonl")))
@@ -105,14 +105,14 @@ def validate(work, binary, case):
     for target in DIALECTS:
         text = success(invoke(work, cmd, "--emit", target))
         if case.name == "Mac2" and not all(token in text for token in
-                                           ("first$sum_out", "second$sum_out", "xdl:Mac2.xdl:")):
+                                           ("first$sum_out", "second$sum_out", "xumi:Mac2.xdl:")):
             raise ValueError(f"{target}: missing hierarchy or source name")
         result[target] = rtl_check(work, text, target, case)
     return result
 
 
 def fault_checks(work, binary, case):
-    cmd = command(binary, case.name)
+    cmd = command(binary, case.name, suffix=".xdl")
     records = {}
     for name, (module, before, after, fault) in FAULTS.items():
         path = work / f"{module}.xdl"
@@ -142,7 +142,7 @@ def rejected(work, binary):
     for name, bad, code in [("multiply", "a * b", "E_CONST"), ("narrow", "a", "E_TYPE"),
                             ("index", "bit_at(a, 8)", "E_RANGE")]:
         path.write_text(edit(source, expr, "    drive product = " + bad))
-        result = invoke(work, command(binary, "Mac2"), "--emit", "sv")
+        result = invoke(work, command(binary, "Mac2", suffix=".xdl"), "--emit", "sv")
         if (result.returncode != 1 or result.stdout or code not in result.stderr
                 or "Mul8.xdl:" not in result.stderr or "Mac2.first.mul" not in result.stderr):
             raise ValueError(f"bad diagnostic {name}: {result.stderr}")

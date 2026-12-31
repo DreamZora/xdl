@@ -4,7 +4,7 @@
 
 ## 结果
 
-沿用 [30c](stage-30c.md) 的输入、输出寄存器和独立进程。两种格式均取自同一份 XDL。表中为树形实现的单元面积、最差建立裕量（ns）。典型角映射，分别用三份 Liberty 查时序。面积含 32 位的 66 个或 65 位的 132 个触发器。组合单元、路径、违例和文件摘要见[逐组记录](../experiments/stage35a/report.json)。
+沿用 [30c](stage-30c.md) 的输入、输出寄存器和独立进程。两种格式均取自同一份 Xumi。表中为树形实现的单元面积、最差建立裕量（ns）。典型角映射，分别用三份 Liberty 查时序。面积含 32 位的 66 个或 65 位的 132 个触发器。组合单元、路径、违例和文件摘要见[逐组记录](../experiments/stage35a/report.json)。
 
 | 位宽 | 输出 | 映射 | 面积 | 快角 | 典型角 | 慢角 |
 |---:|---|---|---:|---:|---:|---:|
@@ -52,7 +52,7 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage35a -t .
-python3 -m experiments.stage35a --compiler target/release/xdl --liberty "$XDL_LIBERTY" --compare
+python3 -m experiments.stage35a --compiler target/release/xumi --liberty "$XUMI_LIBERTY" --compare
 ```
 
 将上一步首行打印的运行目录作为参数。复核只读原有 TSV 和报告，无需再运行综合或 STA。去掉 `--compare` 可在运行目录重建 `paths.json`。

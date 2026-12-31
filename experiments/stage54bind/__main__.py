@@ -1,4 +1,4 @@
-"""Replay the XDL, bound and mapped designs, or audit a saved summary."""
+"""Replay the Xumi, bound and mapped designs, or audit a saved summary."""
 import argparse
 import json
 from pathlib import Path
@@ -13,7 +13,7 @@ from .trials import design, digest, same_name
 
 
 def sources():
-    files = [EXAMPLE/"Bank.xdl", ICE/"package.toml", HERE/"bench.sv", LOCAL/"package.toml"]
+    files = [EXAMPLE/"Bank.xum", ICE/"package.toml", HERE/"bench.sv", LOCAL/"package.toml"]
     files += [LOCAL/file for file in tomllib.loads((LOCAL/"package.toml").read_text())["files"].values()]
     return {str(path.relative_to(ROOT)): digest(path) for path in files}
 
@@ -52,9 +52,9 @@ def audit(report):
                 site = test["sites"][path]
                 reg = key == "reg"
                 call = site["call"]
-                line = ((LOCAL/"Lane.xdl") if reg else EXAMPLE/"Bank.xdl").read_text().splitlines()[call["line"]-1]
+                line = ((LOCAL/"Lane.xum") if reg else EXAMPLE/"Bank.xum").read_text().splitlines()[call["line"]-1]
                 require(line[call["column"]-1:call["end_column"]-1] == path.split(".")[-1] and
-                        site["source"] == ("Lane.xdl" if reg else top+".xdl") and
+                        site["source"] == ("Lane.xum" if reg else top+".xum") and
                         site["binding"] == manifest["name"]+"."+key and
                         site["cell"] == manifest["bindings"][key]["cell"] and
                         site["cases"] == (0 if direct else 16 if reg else 4) and
@@ -73,7 +73,7 @@ def audit(report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xumi")
     parser.add_argument("--ice40", type=Path, help="trusted cells_sim.v pinned by the package")
     parser.add_argument("--json", type=Path, help="write evidence after a full run")
     parser.add_argument("--check", action="store_true", help="audit the archived run without EDA tools")
@@ -88,7 +88,7 @@ def main():
         model, compiler = args.ice40.resolve(), args.compiler.resolve()
         tools = dict(iverilog=run("iverilog", "-V").splitlines()[0], yosys=run("yosys", "-V").strip())
         report = dict(sources=sources(), compiler=digest(compiler), ice40=digest(model), tools=tools)
-        with TemporaryDirectory(prefix="xdl bind tests ") as tmp:
+        with TemporaryDirectory(prefix="xumi bind tests ") as tmp:
             work = Path(tmp)
             report["Bank"] = design(work/"original", compiler, model)
             report["Rewired"] = design(work/"renamed", compiler, model, renamed=True)

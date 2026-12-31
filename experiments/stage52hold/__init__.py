@@ -32,9 +32,9 @@ def design(top, params):
 
 
 def command(compiler, top, params):
-    cmd = [compiler, top+".xdl"]
+    cmd = [compiler, top+".xum"]
     if top == "Peak":
-        cmd.extend(["--lib", "PairMax.xdl", "-P", f"N={params[0]}"])
+        cmd.extend(["--lib", "PairMax.xum", "-P", f"N={params[0]}"])
     return [*cmd, "-P", f"W={params[-1]}"]
 
 

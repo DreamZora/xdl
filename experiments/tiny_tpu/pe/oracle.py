@@ -84,7 +84,7 @@ def mac(old, load, weight, activation, partial):
 
 
 def vectors(top, quick=False):
-    # Independent of XDL expansion. A horizontal and a vertical cut use
+    # Independent of Xumi expansion. A horizontal and a vertical cut use
     # different prior outputs of cell 0, never both on the same link.
     a = b = (0, 0, 0)
     previous = 0

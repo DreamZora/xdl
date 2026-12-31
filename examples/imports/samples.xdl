@@ -1,4 +1,0 @@
-library samples {
-    export lane from "samples/lane.xdl"
-    private clip from "samples/detail/clip.xdl"
-}

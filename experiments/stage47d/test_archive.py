@@ -4,8 +4,8 @@ from collections import Counter
 import json
 import unittest
 
-from xdl_tools.contracts.monitor import Contract, inspect
-from xdl_tools.contracts.replay import decode, digest, file_digest, read_capture
+from xumi_tools.contracts.monitor import Contract, inspect
+from xumi_tools.contracts.replay import decode, digest, file_digest
 from ..stage8c import Design
 from ..stage8c.oracle import workload
 from ..stage41bind.project import fault_targets
@@ -73,9 +73,13 @@ class Archive(unittest.TestCase):
         self.assertEqual(self.cases["unknown"]["first"]["bits"], dict(value=15, known=15))
 
     def test_standalone_prefix(self):
-        saved = read_capture(HERE / "replace.prefix.json")
-        source = (HERE / "Replace.xdl").relative_to(ROOT)
-        self.assertEqual(saved["revision"]["sources"], {str(source): file_digest(ROOT / source)})
+        capture = decode((HERE / "replace.prefix.json").read_text())
+        self.assertEqual(capture["format"], "xdl-stream-prefix-v1")
+        saved = capture["prefix"]
+        self.assertEqual(capture["sha256"], digest(saved))
+        self.assertIn(saved["mode"], ("sim", "events"))
+        source = (HERE / "Replace.xum").relative_to(ROOT)
+        self.assertEqual(saved["revision"]["sources"], {str(source.with_suffix(".xdl")): file_digest(ROOT / source)})
         expected = [decode(s) for s in (HERE / "elastic.jsonl").read_text().splitlines()]
         self.assertEqual(saved["stimulus"], digest(expected))
         self.assertEqual(saved["requests"], expected[:3])

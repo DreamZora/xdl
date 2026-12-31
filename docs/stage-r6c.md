@@ -1,6 +1,6 @@
 # R6c　DMA、AXI4 与共享存储
 
-**保留单笔引擎作为首个共享存储基线，双槽版用于并发回归。** 原生整机已由两款实际 RV32 核运行三个程序，完成复制、争用、写错后重试、中断返回和全量读回。[双槽版](../examples/dma/DmaPair.xdl)已经通过跨 ID 交错验证，但最长通用组合路径增加，当前整机目标也只支持单笔。接入 N4b 前需要按实际负载复测。
+**保留单笔引擎作为首个共享存储基线，双槽版用于并发回归。** 原生整机已由两款实际 RV32 核运行三个程序，完成复制、争用、写错后重试、中断返回和全量读回。[双槽版](../examples/dma/DmaPair.xum)已经通过跨 ID 交错验证，但最长通用组合路径增加，当前整机目标也只支持单笔。接入 N4b 前需要按实际负载复测。
 
 [可运行工程与命令](../experiments/r6c/README.md) · [验收合同](../experiments/r6c/contract.md) · [原始整机记录](../experiments/r6c/results.json) · [设计反馈](language-feedback.md#r6c-的复核结果)
 
@@ -8,13 +8,13 @@
 
 [复制模型](../experiments/r6c/bytespec/README.md)按完整字节范围构造结果，另按真实落地写检查掩码、顺序、字节和保护区。实现选用 16 KiB 普通存储窗口、互不重叠的四字节对齐起点、1～4,096 字节长度。每次 INCR 最多四个 32 位字，两端分别按 4 KiB 页界拆分。尾部只写有效的低位字节。该子集不含窄传输、非对齐首地址和独占操作。
 
-- 离线覆盖全部长度，重建 532,476 段。核对 3,252 份完整镜像、66 个错误或复位场景，17 个注入故障全部检出。[实际组合模块](../examples/dma/DmaPlan.xdl)另经 Rust 解释器运行 21,766 个输入，16,800 个合法样本核对四个输出，其余核对拒绝位。
+- 离线覆盖全部长度，重建 532,476 段。核对 3,252 份完整镜像、66 个错误或复位场景，17 个注入故障全部检出。[实际组合模块](../examples/dma/DmaPlan.xum)另经 Rust 解释器运行 21,766 个输入，16,800 个合法样本核对四个输出，其余核对拒绝位。
 - [通道检查器](../experiments/r6c/protocol/README.md)枚举了两笔同 ID 写、地址与数据分拍接受的 356 种顺序，另测同拍替换、513 拍受阻、应答提前和末拍错误。六种满足通道规则的错误仍可破坏任务，包括错误目标、少写或多写一个字节、改数据和提前完成。任务判据逐项拒绝。
 - 接受、物理写入、总线响应和软件确认是四个观察点。错误响应不保证已写数据回滚。仅凭同 ID、同码的两个 B 响应也无法识别交换，需目标端命令号和突发序号。未承诺任意背压下的有界完成。
 
 ## R6c.2　单笔复制
 
-[控制窗口](../experiments/r6c/control/README.md)用独立的 AXI4-Lite 写地址和数据槽，配齐后提交一次配置或命令。忙时拒绝写入，未确认的结果阻止重新启动。[DmaCopy](../examples/dma/DmaCopy.xdl)锁存命令，读完一块才发写。读错继续排空，整块禁止写。写地址和数据分别推进，只有末块成功 B 交付后才置成功。错误和成功都保持中断至确认。
+[控制窗口](../experiments/r6c/control/README.md)用独立的 AXI4-Lite 写地址和数据槽，配齐后提交一次配置或命令。忙时拒绝写入，未确认的结果阻止重新启动。[DmaCopy](../examples/dma/DmaCopy.xum)锁存命令，读完一块才发写。读错继续排空，整块禁止写。写地址和数据分别推进，只有末块成功 B 交付后才置成功。错误和成功都保持中断至确认。
 
 | 检查 | 实测 |
 | --- | --- |
@@ -33,7 +33,7 @@
 
 ## R6c.4　两种核与一块共享 RAM
 
-[生成器](../experiments/r6c/generate.py)使用 R6b 的处理器与 AXI4-Lite 桥，直接译码启动 ROM、配置页和共享 RAM。DMA 的 AXI4 端与 CPU 的 AXI4-Lite 端按字仲裁，共用 [SharedRam](../examples/dma/SharedRam.xdl)。首个整机选单 ID、单笔引擎、1 KiB ROM 和 1 KiB 共享 RAM，中断直连 MEIP。未引入缓存，也未在本顶层挂接原 APB 外设组。R6b 的六个无 DMA 配置另行回归。
+[生成器](../experiments/r6c/generate.py)使用 R6b 的处理器与 AXI4-Lite 桥，直接译码启动 ROM、配置页和共享 RAM。DMA 的 AXI4 端与 CPU 的 AXI4-Lite 端按字仲裁，共用 [SharedRam](../examples/dma/SharedRam.xum)。首个整机选单 ID、单笔引擎、1 KiB ROM 和 1 KiB 共享 RAM，中断直连 MEIP。未引入缓存，也未在本顶层挂接原 APB 外设组。R6b 的六个无 DMA 配置另行回归。
 
 [三份固件](../experiments/r6c/firmware/README.md)均复制 253 字节，最后一拍只写一个字节。处理器实际读回 64 对源和目标、四个保护字和任务状态。每轮另用 256 拍扫描 ROM、RAM。独立检查同时覆盖[每次退休写回、MRET、取指作废](../experiments/r6c/cpu/README.md)、[仲裁与物理读写](../experiments/r6c/arbiter/README.md)、[全部引脚](../experiments/r6c/board.py)。
 

@@ -4,7 +4,7 @@ from itertools import product
 from pathlib import Path
 import unittest
 
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from ..stage41replay import verify
 from ..stage30c import FORMATS
 from ..stage30c.measure import load
@@ -31,7 +31,7 @@ class Coverage(unittest.TestCase):
                     top, child, _ = create(work, lag)
                     row = self.runs[key]
                     self.assertEqual((row["top"], row["lag"], row["fmt"]), (top, lag, fmt))
-                    for file in (top+".xdl", child, "io.xdlt"):
+                    for file in (top+".xum", child, "io.xumt"):
                         self.assertEqual(row["sha256"][file], digest(work/file))
                     trace = row["replay"]
                     if group == "fixed":

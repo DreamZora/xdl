@@ -75,7 +75,7 @@ def faults(work, compiler, req, design, events, plain):
         ])
     errors = {}
     for module, before, after, want in cases:
-        src = work / (module + ".xdl")
+        src = work / (module + ".xum")
         text = src.read_text()
         edited = text.replace(before, after) if before == "Batch" else edit(text, before, after)
         require(edited != text, before)
@@ -101,14 +101,14 @@ def faults(work, compiler, req, design, events, plain):
 def run(work, compiler, key, top, params):
     design, events, report = calendar(top, **params)
     report.update(top=top, params=params)
-    name = f"{top}.xdl"
+    name = f"{top}.xum"
     copyfile(HERE / name, work / name)
     write_rows(work, (dict(inputs=i, expect=o) for i, o in events), "events.jsonl")
     want = [dict(event=i, after=signals) for i, (_, signals) in enumerate(events, 1)]
     want.append(dict(checked=len(events), engine="interpreter", events=len(events), status="ok"))
     for version in ("plain", key):
         plain = version == "plain"
-        src = "transport.xdl"
+        src = "transport.xum"
         if plain:
             copyfile(HERE / "plain" / src, work / src)
         else:
@@ -142,7 +142,7 @@ if __name__ == "__main__":
     parser.add_argument("--library-root", type=Path, default=HERE / "lib")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
-    key = "std" if (args.library_root / "std/stream.xdl").is_file() else "trial"
+    key = "std" if (args.library_root / "std/stream.xum").is_file() else "trial"
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         copytree(args.library_root / key, work / "lib" / key)

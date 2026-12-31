@@ -1,4 +1,4 @@
-"""Run two real XDL latch exports through three pinned libraries, one corner at a time."""
+"""Run two real Xumi latch exports through three pinned libraries, one corner at a time."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -34,13 +34,13 @@ def run_sta(folder, lib, level, scene):
 
 def run(compiler, libdir, jobs):
     models, typical = targets(libdir)
-    tools = dict(binary=digest(compiler), xdl=version(compiler, "--version"), sta=version("sta", "-version"),
+    tools = dict(binary=digest(compiler), xumi=version(compiler, "--version"), sta=version("sta", "-version"),
                  yosys=version("yosys", "-V"), iverilog=version("iverilog", "-V"), vvp=version("vvp", "-V"))
     require(tools["sta"] == "2.0.17", f"unsupported OpenSTA {tools['sta']}")
     logs = {}
     summary = dict(tools=tools, libraries={name: digest(p) for name, p in models.items()},
                    scripts={k: digest(HERE/k) for k in ("latch_map.v", "check.tcl")}, designs={}, sta_ns={})
-    with TemporaryDirectory(prefix="xdl-borrow-") as tmp, ThreadPoolExecutor(max_workers=jobs) as pool:
+    with TemporaryDirectory(prefix="xumi-borrow-") as tmp, ThreadPoolExecutor(max_workers=jobs) as pool:
         for level in CELLS:
             work = Path(tmp)/level
             work.mkdir()
@@ -74,7 +74,7 @@ def run(compiler, libdir, jobs):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--libs", type=Path, required=True)
     cli.add_argument("--jobs", type=int, default=1)
     cli.add_argument("--out", type=Path)

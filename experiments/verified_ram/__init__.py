@@ -3,7 +3,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..evidence import read_json
 from ..stage66replay import bits, packed
 

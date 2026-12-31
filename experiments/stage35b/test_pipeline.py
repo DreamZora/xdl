@@ -7,8 +7,8 @@ from itertools import product
 import unittest
 
 from experiments.stage30c import WIDTHS, FORMATS, vectors
-from xdl_tools.project import digest
-from xdl_tools.timing import LIBRARIES
+from xumi_tools.project import digest
+from xumi_tools.timing import LIBRARIES
 from . import CONFIGS, HERE, latency, source
 from .measure import REFERENCE, load
 from .replay import test_data as stimulus
@@ -31,13 +31,13 @@ class Pipeline(unittest.TestCase):
         refs = {(r["width"], r["fmt"]): r for r in self.old["rows"] if r["name"] == "tree"}
         for r in self.rows:
             prior = refs[r["width"], r["fmt"]]
-            for name in ("probe.xdlt", "design.sdc", "generic.ys", "map.ys", "vectors.txt"):
+            for name in ("probe.xumt", "design.sdc", "generic.ys", "map.ys", "vectors.txt"):
                 self.assertEqual(r["sha256"][name], prior["sha256"][name])
 
     def test_inputs_and_delayed_fault(self):
         for r in self.rows:
             key = r["width"], r["radix"], r["fused"]
-            for name, wrong in (("Probe.xdl", False), ("Early.xdl", True)):
+            for name, wrong in (("Probe.xum", False), ("Early.xum", True)):
                 self.assertEqual(r["sha256"][name], sha256(source(*key, early=wrong).encode()).hexdigest())
             for name in ("bench.sv", "check.v"):
                 self.assertEqual(r["sha256"][name], digest(HERE/name))

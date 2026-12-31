@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from ..stage30c.measure import load
 from . import MODES, prepare
 from .hardware import HERE, READ, SYNTH, check, observations

@@ -48,7 +48,7 @@ def replay(command, rows):
 
 
 def check_chain(work, binary, orc, quick):
-    path = work / "Chain.xdl"
+    path = work / "Chain.xum"
     cmd = [binary, path, "--lib", EXAMPLES / "elastic/next.xdl"]
     block = chain(3)
     path.write_text(block.text())
@@ -94,10 +94,10 @@ def check_chain(work, binary, orc, quick):
 
 
 def check_tree(work, binary, banks):
-    tree, bank = work / "IrqTree.xdl", work / "IrqBank.xdl"
+    tree, bank = work / "IrqTree.xum", work / "IrqBank.xum"
     for name, build, first, last, source in fragments(banks):
         if name.startswith("Irq"):
-            (work / (name+".xdl")).write_bytes(splice(name, build(), first, last, source))
+            (work / (name+".xum")).write_bytes(splice(name, build(), first, last, source))
     rows, stats = model.suite(banks, quick=False)
     replay([binary, tree, "--lib", bank, "--lib", EXAMPLES / "irq_scale/IrqCell.xdl"], rows)
     return dict(samples=len(rows), **stats)

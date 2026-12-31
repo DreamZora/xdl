@@ -1,16 +1,16 @@
 # 46e　跨时钟事件、载荷与复位后启动
 
-[试用库 `std.crossing`](../experiments/stdlib/std/crossing.xdl) 把 [8c](stage-8c.md) 的两种通道和本地启动等待封装成三个可用逻辑键导入的模块。两个双时钟工程改用库后，逐事件输出与显式写法一致。按相同输出格式比较，两种写法的综合单元数、最长组合级数和同步寄存器数都相同。沿用[标准库分工](stdlib-plan.md)，没有扩展语言、引擎或后端。
+[试用库 `std.crossing`](../experiments/stdlib/std/crossing.xum) 把 [8c](stage-8c.md) 的两种通道和本地启动等待封装成三个可用逻辑键导入的模块。两个双时钟工程改用库后，逐事件输出与显式写法一致。按相同输出格式比较，两种写法的综合单元数、最长组合级数和同步寄存器数都相同。沿用[标准库分工](stdlib-plan.md)，没有扩展语言、引擎或后端。
 
 ## 接口与取舍
 
-在工程中写 `import std.crossing as C`，用 `--library std.crossing=stdlib/std/crossing.xdl` 绑定。两域都用上升沿，外部共用 `reset async_sync low(rst_n)`，由顶层为每域各提供一条两级释放链。共享复位会同时取消两个方向的在途项。不能单端清空，也不提供独立复位协议。
+在工程中写 `import std.crossing as C`，用 `--library std.crossing=experiments/stdlib/std/crossing.xum` 绑定。两域都用上升沿，外部共用 `reset async_sync low(rst_n)`，由顶层为每域各提供一条两级释放链。共享复位会同时取消两个方向的在途项。不能单端清空，也不提供独立复位协议。
 
 | 模块 | 使用约定 | 新增状态，综合前、未计父域释放链 |
 | --- | --- | --- |
-| [C.XResetReady](../experiments/stdlib/std/XResetReady.xdl) | N 默认 1，须为正。复位无效后第 2+N 个本地上升沿结束时 `ready` 为 1，后续保持，消费逻辑最早在下一沿使用。复位在停钟期间也能清零 | `bits(N)` 位饱和计数器 |
-| [C.XEventBridge](../experiments/stdlib/std/XEventBridge.xdl) | 无载荷、最多一件在途。适合需确认的事件，目的端可长期停顿 | 请求和应答各 1 位，双向两级采样共 4 位，观察对端释放共 4 位 |
-| [C.XAsyncFifo](../experiments/stdlib/std/XAsyncFifo.xdl) | W 默认 8，D 默认 4。W 为正，D 至少 2 且为二次幂。允许 D 笔在途，按序交付。读口无效时为零，清空不擦除存储 | W×D 位存储，源时钟写、组合读。读写指针、格雷码与跨域采样共 `8 × bits(D)` 位，另有 4 位观察对端释放 |
+| [C.XResetReady](../experiments/stdlib/std/XResetReady.xum) | N 默认 1，须为正。复位无效后第 2+N 个本地上升沿结束时 `ready` 为 1，后续保持，消费逻辑最早在下一沿使用。复位在停钟期间也能清零 | `bits(N)` 位饱和计数器 |
+| [C.XEventBridge](../experiments/stdlib/std/XEventBridge.xum) | 无载荷、最多一件在途。适合需确认的事件，目的端可长期停顿 | 请求和应答各 1 位，双向两级采样共 4 位，观察对端释放共 4 位 |
+| [C.XAsyncFifo](../experiments/stdlib/std/XAsyncFifo.xum) | W 默认 8，D 默认 4。W 为正，D 至少 2 且为二次幂。允许 D 笔在途，按序交付。读口无效时为零，清空不擦除存储 | W×D 位存储，源时钟写、组合读。读写指针、格雷码与跨域采样共 `8 × bits(D)` 位，另有 4 位观察对端释放 |
 
 两种通道在本地完成释放后，还需两个本域有效沿采样对端的释放。源端在沿前 `valid_in & ready_in` 时提交，阻塞期间保持有效及载荷。目的端在沿前 `valid_out & ready_out` 时交付。两个上升沿同时到达时双方都采旧值，已接受项先经过后续两个目的沿，空闲队列才显示有效，最早再下一沿消费。返回可用空间同样需要两个源沿。停钟会推迟交付或空间返回。详见[交付规则](storage.md#两个时钟如何交付)。
 
@@ -18,10 +18,10 @@
 
 ## 两个使用方向
 
-- [SensorHub](../experiments/stage46e/SensorHub.xdl) 由传感域向主机分别送 12 位采样和告警，FIFO 深 4。源端等待 N=3，主机分别接受，按 12 位回绕累计并按 8 位计告警。
-- [LampBank](../experiments/stage46e/LampBank.xdl) 从总线送 8 位灯态，FIFO 深 2，按键事件反向送回总线并按 8 位计数。面板等 N=7 后才展示和消费队首。定向用例中已有图样到达，连续两个可消费沿均受启动门控，随后第一拍即更新灯态。
+- [SensorHub](../experiments/stage46e/SensorHub.xum) 由传感域向主机分别送 12 位采样和告警，FIFO 深 4。源端等待 N=3，主机分别接受，按 12 位回绕累计并按 8 位计告警。
+- [LampBank](../experiments/stage46e/LampBank.xum) 从总线送 8 位灯态，FIFO 深 2，按键事件反向送回总线并按 8 位计数。面板等 N=7 后才展示和消费队首。定向用例中已有图样到达，连续两个可消费沿均受启动门控，随后第一拍即更新灯态。
 
-每组与[各自显式通道](../experiments/stage46e/reference/)配对。独立预期使用[两套累积序号与队列](../experiments/stage46e/oracle.py)，在调用 XDL 前生成。复用 8c 的下降沿接收判据时，只有参考模型的目的时钟取反。测试含停掉任一时钟、打断释放、与两域上升沿同时断言复位、双钟停止时取消可见项、填满和空位返回、计数与地址回绕。另跑三组周期及相位 `(2,5,0)`、`(5,2,1)`、`(3,3,0)`，每组持续发送 512 笔数据和 96 个事件并排空。
+每组与[各自显式通道](../experiments/stage46e/reference/)配对。独立预期使用[两套累积序号与队列](../experiments/stage46e/oracle.py)，在调用 Xumi 前生成。复用 8c 的下降沿接收判据时，只有参考模型的目的时钟取反。测试含停掉任一时钟、打断释放、与两域上升沿同时断言复位、双钟停止时取消可见项、填满和空位返回、计数与地址回绕。另跑三组周期及相位 `(2,5,0)`、`(5,2,1)`、`(3,3,0)`，每组持续发送 512 笔数据和 96 个事件并排空。
 
 | 工程 | 输入事件 | 同时上升沿 | FIFO 接受 / 交付 / 复位取消 | 事件桥接受 / 交付 / 复位取消 | 同时写读 FIFO | 两通道同时交付 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 def run(root, compiler):
     sys.path.insert(0, str(root))
-    from xdl_tools import project
+    from xumi_tools import project
     from .fixtures import TABLE, require, workspace
 
     require(Path(project.__file__).resolve().is_relative_to(root), project.__file__)

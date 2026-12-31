@@ -8,10 +8,10 @@ use num_traits::Zero;
 use plan::{Event, Plan};
 use serde_json::{json, Number, Value};
 use std::time::{Duration, Instant};
-use xdl::project::Build;
-use xdl::sim::{ObservedBits, SimulationPlan, Values};
+use xumi::project::Build;
+use xumi::sim::{ObservedBits, SimulationPlan, Values};
 
-pub(super) const FORMAT: &str = "xdl-verify-calendar-v1";
+pub(super) const FORMAT: &str = "xumi-verify-calendar-v1";
 const EVENT_BUDGET: usize = 1 << 24;
 
 fn number(x: &BigUint) -> Number {
@@ -161,7 +161,7 @@ struct Problem<'a> {
     plan: Plan,
 }
 
-fn diagnostic(e: xdl::Error) -> String {
+fn diagnostic(e: xumi::Error) -> String {
     format!(
         "{}: {}:{}:{}: {}",
         e.code,
@@ -276,7 +276,7 @@ impl<'a> Problem<'a> {
                         .map(|s| s.event_bits(frame))
                         .transpose()
                         .map_err(|e| ("reference", e))?;
-                    Ok::<_, (&str, xdl::Error)>((a, b))
+                    Ok::<_, (&str, xumi::Error)>((a, b))
                 })();
                 let mut stopped = false;
                 let verdict = match observation {
@@ -357,7 +357,7 @@ pub(super) fn check(
     path: &str,
     timeout: Duration,
 ) -> Result<Value, String> {
-    let raw = xdl::strict_json(&crate::read_source(path)?)
+    let raw = xumi::strict_json(&crate::read_source(path)?)
         .map_err(|e| format!("E_VERIFY: {path}: {e}"))?;
     check_input(left, right, raw, timeout)
 }

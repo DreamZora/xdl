@@ -21,10 +21,10 @@ from .cases import DEFAULTS, plans
 
 LIB = Path("stdlib/std")
 HERE = Path("experiments/stage46c")
-DECL = LIB / "control.xdl"
+DECL = LIB / "control.xum"
 IMPORT = ["--library", f"std.control={DECL}"]
 COMPONENTS = ["XModulo", "XBoundedCounter", "XEdges", "XPulseStretch", "XStickyBits"]
-FILES = [DECL, *(LIB / (name + ".xdl") for name in COMPONENTS)]
+FILES = [DECL, *(LIB / (name + ".xum") for name in COMPONENTS)]
 FAULTS = {
     "XModulo_N3": ("!clear & enable & last", "enable & last", (36, "before", "wrap", 0, 1)),
     "XBoundedCounter_LIMIT5": ("!down & !at_max", "!down & (count != 2)",
@@ -39,7 +39,7 @@ FAULTS = {
 
 def source(case, variant):
     folder = {"library": HERE, "explicit": HERE / "ref"}.get(variant, LIB)
-    return folder / (case.name + ".xdl")
+    return folder / (case.name + ".xum")
 
 
 def graph(case, variant):
@@ -81,7 +81,7 @@ def audit(work, cmd, case, variant):
         instance = top["instances"][site]
         module = data["definitions"][kind]
         name = kind.split("$$")[1].split("$")[0]
-        path = LIB / (name + ".xdl")
+        path = LIB / (name + ".xum")
         require(module["source"] == str(path) and
                 token((work / path).read_bytes().splitlines(), module["at"]).decode() == name,
                 f"{kind} declaration")
@@ -96,14 +96,14 @@ def boundaries(work, binary):
     errors = {}
     for name, param in zip(COMPONENTS, ("N", "LIMIT", None, "LENGTH", "W"), strict=True):
         if param:
-            cmd = [binary, str(LIB / (name + ".xdl")), "-P", param + "=0"]
+            cmd = [binary, str(LIB / (name + ".xum")), "-P", param + "=0"]
             errors[name] = refusal(work, cmd, "E_PARAM", f"expected positive {param}")
     for name in DEFAULTS:
-        base = [binary, str(HERE / (name + ".xdl"))]
+        base = [binary, str(HERE / (name + ".xum"))]
         errors[name] = refusal(work, base, "E_IMPORT", "std.control")
         cmd = [*base, *IMPORT]
         declaration = (work / DECL).read_text()
-        (work / DECL).write_text(edit(declaration, '    export XModulo from "XModulo.xdl"\n', ''))
+        (work / DECL).write_text(edit(declaration, '    export XModulo from "XModulo.xum"\n', ''))
         errors[name + "_visibility"] = refusal(work, cmd, "E_VISIBILITY", "does not export XModulo")
         (work / DECL).write_text(declaration)
         inventory = json.loads(success(invoke(work, cmd, "--emit", "sources")))
@@ -115,7 +115,7 @@ def boundaries(work, binary):
         require(public == set(COMPONENTS), "export inventory")
         netmap = success(invoke(work, cmd, "--emit", "netmap"))
         (work / "old.json").write_text(netmap)
-        path = work / LIB / "XEdges.xdl"
+        path = work / LIB / "XEdges.xum"
         text = path.read_text()
         path.write_text("// moved\n" + text)
         errors[name + "_stale"] = refusal(work, [*cmd, "--verify-map", "old.json"],
@@ -178,7 +178,7 @@ def trial(work, binary, orc, quick, case, variant):
 
 
 def files():
-    return FILES + [folder / (name + ".xdl") for folder in (HERE, HERE / "ref") for name in DEFAULTS]
+    return FILES + [folder / (name + ".xum") for folder in (HERE, HERE / "ref") for name in DEFAULTS]
 
 
 def variants(case):
@@ -192,7 +192,7 @@ def session(work, binary, case):
     top = str(source(case, "library"))
     request = dict(version=1, top=top, libraries={"std.control": str(DECL)},
                    sim="vectors.jsonl", emit=[*FORMATS, "netmap"])
-    leaf = LIB / "XEdges.xdl"
+    leaf = LIB / "XEdges.xum"
     original = (work / leaf).read_text()
     swapped = edit(original, "enable & level & !previous", "enable & !previous & level")
     broken = edit(swapped, "drive rise = rose", "drive rise = missing_event")
@@ -242,7 +242,7 @@ def run(binary, orc, quick):
     report = dict(compiler=digest(binary), orc=digest(orc) if orc else None, sources={}, cases={})
     if not quick:
         report["tools"] = dict(yosys=version("yosys", "-V"), iverilog=version("iverilog", "-V"))
-    with TemporaryDirectory(prefix="xdl-control-") as tmp:
+    with TemporaryDirectory(prefix="xumi-control-") as tmp:
         work = Path(tmp)
         for path in files():
             (work / path).parent.mkdir(parents=True, exist_ok=True)
@@ -269,7 +269,7 @@ def run(binary, orc, quick):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--orc", type=Path)
     parser.add_argument("--quick", action="store_true", help="skip hardware checks")
     parser.add_argument("--json", type=Path)

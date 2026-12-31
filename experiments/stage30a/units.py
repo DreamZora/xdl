@@ -67,7 +67,7 @@ def replay(work, file, w, vectors, answers):
 def masked(work, compiler, w, vectors, original):
     # Top-level input pins require integers. Mask a never-clocked register instead.
     params = "" if original else f"[W = {w}]"
-    (work / "Probe.xdl").write_text(f"""module Probe(
+    (work / "Probe.xum").write_text(f"""module Probe(
         in clk: clock, in rst: bit, in mask: uint[{w+8}], in data: uint[{w+8}],
         out product: uint[{w+8}]) {{
         sync rising(clk) reset high(rst) {{
@@ -84,7 +84,7 @@ def masked(work, compiler, w, vectors, original):
         mask = 1 << next(i for i, c in enumerate(reversed(text)) if c in "xz")
         rows.append(json.dumps(dict(inputs=dict(clk=0, rst=0, data=data, mask=mask))))
     (work / "trace.jsonl").write_text("\n".join(rows)+"\n")
-    result = success(invoke(work, [compiler, "Probe.xdl", "--lib", "Mul8.xdl",
+    result = success(invoke(work, [compiler, "Probe.xum", "--lib", "Mul8.xum",
                                    "--events", "trace.jsonl", "--known-bits"]))
     lines = [json.loads(line) for line in result.splitlines()]
     if lines.pop() != dict(status="ok", events=len(rows), checked=0, engine="interpreter"):
@@ -126,8 +126,8 @@ def unit(compiler, w, t):
     with TemporaryDirectory(prefix="mul-") as tmp:
         work = Path(tmp)
         for key, source in (("double", MUL if w == 8 else DOUBLE), ("wired", WIRED)):
-            (work / "Mul8.xdl").write_text(source)
-            cmd = [compiler, "Mul8.xdl", "--emit", t]
+            (work / "Mul8.xum").write_text(source)
+            cmd = [compiler, "Mul8.xum", "--emit", t]
             if source != MUL:
                 cmd += ["-P", f"W={w}"]
             file = "dut." + (t if t in ("sv", "v") else "il")

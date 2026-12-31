@@ -7,10 +7,10 @@
 ```sh
 python3 -m unittest discover -s experiments/r5/hardware -t .
 python3 -m experiments.r5.hardware --check
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 python3 -m experiments.r5.hardware --bus axi --profile poll --target rtlil
 python3 -m experiments.r5.hardware --jobs 4 --json target/r5-hw.json --cost target/r5-cost.json
-python3 -m experiments.r5.hardware --check target/r5-hw.json --compiler target/release/xdl
+python3 -m experiments.r5.hardware --check target/r5-hw.json --compiler target/release/xumi
 ```
 
 - `--bus` 选原主干 `axi`、AHB 寄存返回 `ahb` 或 AHB 成功响应直通 `fast`，`--profile` 选 `poll` 或 `irq`，`--target` 选 `sv`、`v`、`rtlil` 或 `gates`。省略时覆盖所有组合。每项使用独立临时目录，默认按顺序运行。
@@ -60,7 +60,7 @@ python3 -m experiments.r5.hardware --check target/r5-hw.json --compiler target/r
 ### 额外的结构对照
 
 ```sh
-python3 -m experiments.r5.hardware.probe --compiler target/release/xdl --jobs 3
+python3 -m experiments.r5.hardware.probe --compiler target/release/xumi --jobs 3
 ```
 
 [对照脚本](probe.py)使用同一轮询工程，核验实际导出摘要，在原 Verilog、字级 RTLIL 和 Verilog 关闭状态机优化三种条件下重新综合。按触发器 Q 的位号核对具名状态，附加的 `-nofsm` 只查结构。
@@ -69,7 +69,7 @@ python3 -m experiments.r5.hardware.probe --compiler target/release/xdl --jobs 3
 
 ### 回归案例　直通仍保留一个数据字
 
-旧设计见 `ae05e9e` 的 [AhbFabric 模板](../../../examples/ahb/AhbFabric.xdl.in)和 `fc1472b` 的[整机生成器](../generate.py)。原始结果归档在 `c422924`，结构对照见 `03e44ca`。可用以下命令取回首版证据。
+旧设计见 `ae05e9e` 的 [AhbFabric 模板](../../../examples/ahb/AhbFabric.xum.in)和 `fc1472b` 的[整机生成器](../generate.py)。原始结果归档在 `c422924`，结构对照见 `03e44ca`。可用以下命令取回首版证据。
 
 ```sh
 git show ae05e9e:examples/ahb/AhbFabric.xdl.in

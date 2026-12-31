@@ -3,6 +3,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from ...baselines import fixed, rle, runner
+from ...example_history import ROOT as HISTORY
 from ...interconnect.generate import instance
 from ...mcu.generate import PROFILES, SLOTS
 from . import Pin, connect, load_ports
@@ -65,7 +66,7 @@ PAYLOAD = {
 
 
 def streams(spec, swap=None):
-    dut = load_ports(ROOT / spec.SOURCES[0], Path(spec.SOURCES[0]).stem)
+    dut = load_ports(HISTORY / spec.SOURCES[0], Path(spec.SOURCES[0]).stem)
     bench = {}
     for direction, widths in (("out", spec.INPUTS), ("in", spec.OUTPUTS)):
         for name, kind in types(widths).items():

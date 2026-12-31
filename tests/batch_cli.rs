@@ -7,7 +7,7 @@ use std::thread;
 use std::time::Duration;
 
 const BLINK: &[&str] = &[
-    "examples/blink/next.xdl",
+    "examples/blink/next.xum",
     "-P",
     "CLK_HZ=18",
     "-P",
@@ -15,10 +15,10 @@ const BLINK: &[&str] = &[
     "--sim",
 ];
 const SHORT: &str = "examples/blink/short.jsonl";
-const EVENTS: &[&str] = &["examples/clocks/high.xdl", "--events"];
+const EVENTS: &[&str] = &["examples/clocks/high.xum", "--events"];
 
 fn command(args: &[&str]) -> Command {
-    let mut cmd = Command::new(env!("CARGO_BIN_EXE_xdl"));
+    let mut cmd = Command::new(env!("CARGO_BIN_EXE_xumi"));
     cmd.env_clear().args(args);
     cmd
 }
@@ -69,7 +69,7 @@ fn file_replay_matches_unbatched_including_reset_partial_tail_and_completion() {
     for (args, file, count) in [
         (BLINK, SHORT, 5),
         (
-            &["examples/clocks/level.xdl", "--events"][..],
+            &["examples/clocks/level.xum", "--events"][..],
             "examples/clocks/level.jsonl",
             59,
         ),

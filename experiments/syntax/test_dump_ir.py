@@ -42,13 +42,13 @@ class DumpTests(unittest.TestCase):
                             self.assertEqual(root["type"], signal["type"])
 
     def test_cli(self):
-        src = "examples/adder/next.xdl"
+        src = "examples/adder/next.xum"
         result = cli(src, "--emit", "ir", "-P", "W=65")
         self.assertEqual(result.returncode, 0, result.stderr)
         ir = json.loads(result.stdout)
         self.assertEqual(ir["source"], src)
         self.assertEqual(ir["parameters"], {"W": 65})
-        self.assertEqual(ir["format"], "xdl-ir-v1")
+        self.assertEqual(ir["format"], "xumi-ir-v1")
         wide = ir["nodes"][ir["signals"]["wide"]["bind"]]
         self.assertEqual((wide["op"], wide["type"], wide["width"]), ("+&", "uint[66]", 66))
         self.assertEqual([ir["nodes"][i]["signal"] for i in wide["args"]], ["a", "b"])
@@ -64,14 +64,14 @@ class DumpTests(unittest.TestCase):
 
     def test_domains_and_storage(self):
         def load(name):
-            src = ROOT / "examples/clocks" / f"{name}.xdl"
+            src = ROOT / "examples/clocks" / f"{name}.xum"
             return json.loads(dump(compile_source(src.read_text()), src))
 
         ir = load("level")
         self.assertEqual(ir["domains"]["dst"]["reset"],
                          {"mode": "async_sync", "active_high": False,
                           "signal": "rst_dst_n", "release_stages": 2})
-        self.assertEqual(ir["sync_level"]["sampled"]["stages"], ["xdl$sampled$meta", "sampled"])
+        self.assertEqual(ir["sync_level"]["sampled"]["stages"], ["xumi$sampled$meta", "sampled"])
         self.assertEqual(ir["signals"]["sampled"]["domain"], "dst")
         self.assertEqual(ir["signals"]["held"]["domain"], "src")
         self.assertEqual(ir["nodes"][ir["signals"]["held"]["next"]]["signal"], "data_in")
@@ -82,7 +82,7 @@ class DumpTests(unittest.TestCase):
         self.assertNotIn("drive", latched["signals"]["q"])
 
     def test_ir_is_independent_of_rtl_target(self):
-        src = "examples/clocks/both.xdl"
+        src = "examples/clocks/both.xum"
         ir = cli(src, "--emit", "ir")
         self.assertEqual(ir.returncode, 0, ir.stderr)
         self.assertEqual(json.loads(ir.stdout)["domains"]["default"]["edge"], "both")

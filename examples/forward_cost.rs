@@ -7,7 +7,7 @@ mod common;
 use serde_json::json;
 use sha2::{Digest, Sha256};
 use std::{collections::BTreeMap, fs, time::Instant};
-use xdl::project::{Build, Project};
+use xumi::project::{Build, Project};
 
 fn timed<T>(f: impl FnOnce() -> T) -> (T, u128) {
     let start = Instant::now();
@@ -27,19 +27,19 @@ fn digest(text: &str) -> String {
 fn main() {
     let fmt = std::env::args().nth(1).expect("sv or rtlil");
     assert!(matches!(fmt.as_str(), "sv" | "rtlil"));
-    let text = fs::read_to_string("Ram.xdl").unwrap();
+    let text = fs::read_to_string("Ram.xum").unwrap();
     let image = fs::read_to_string("data.hex").unwrap();
     let rows = common::decode(&fs::read_to_string("checks.jsonl").unwrap()).unwrap();
     let broken = text.replace("drive delayed = sink", "drive delayed = missing");
     assert_ne!(text, broken);
-    let inputs = BTreeMap::from([("Ram.xdl".into(), text)]);
-    let invalid = BTreeMap::from([("Ram.xdl".into(), broken)]);
+    let inputs = BTreeMap::from([("Ram.xum".into(), text)]);
+    let invalid = BTreeMap::from([("Ram.xum".into(), broken)]);
     let images = BTreeMap::from([("DATA".into(), image)]);
     let mut edit = images.clone();
     edit.get_mut("DATA").unwrap().replace_range(0..4, "0000");
     assert_ne!(edit, images);
     let build = |project: &mut Project, sources, data| {
-        project.build_with_images(sources, "Ram.xdl", &Default::default(), &[], data)
+        project.build_with_images(sources, "Ram.xum", &Default::default(), &[], data)
     };
     let emit = |b: &Build| b.rtl(&fmt, true, false).unwrap();
     let mut project = Project::default();

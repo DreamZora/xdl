@@ -1,0 +1,13 @@
+version = 1
+top = "Sort8"
+source = "Sort8.xum"
+libs = ["Record.xum", "Exchange.xum"]
+tests = { packets = "short.jsonl" }
+
+[[config]]
+name = "default"
+
+[[config]]
+name = "asymmetric"
+params = { KEY = 3, TAG = 6 }
+tests = { packets = "asymmetric.jsonl" }

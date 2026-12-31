@@ -5,8 +5,8 @@ from pathlib import Path
 import shutil
 import subprocess
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest, encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import digest, encoded
 from . import HERE, PHASES, ROOT, Trial, fingerprint, inventory, stimulus
 from .protocol import artifacts, capture, catalog, replay, simulation
 from .recovery import edit, extension, processes, project, readonly

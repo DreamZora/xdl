@@ -24,7 +24,7 @@ def costs(binary):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--orc", type=Path)
     parser.add_argument("--json", type=Path)
     mode = parser.add_mutually_exclusive_group()

@@ -1,10 +1,10 @@
 # 在可变形状阵列中收回两个公开参数
 
-[原顶层](../experiments/stage102/tensor/design/engine.xdl)要求调用方把矩阵长宽、物理分组和流水档位连同两个分块数 X、Y 一并传入，再用四个 `where` 比较检查分块数既不短也不过长。**本例建议把分块数与存储深度写成签名可见的派生常量。** 它们都由输入尺寸决定，不是独立的结构选择。旧程序已有覆盖关系的保护，收益是调用方不再维护或传递该关系。
+[原顶层](../experiments/stage102/tensor/design/engine.xum)要求调用方把矩阵长宽、物理分组和流水档位连同两个分块数 X、Y 一并传入，再用四个 `where` 比较检查分块数既不短也不过长。**本例建议把分块数与存储深度写成签名可见的派生常量。** 它们都由输入尺寸决定，不是独立的结构选择。旧程序已有覆盖关系的保护，收益是调用方不再维护或传递该关系。
 
 [预登记](../experiments/compile_time/integration/README.md)为 `1dcb8fdb`，三版顶层和调用入口为 `c0a0b8d1`。保持 [102 的完整阵列、流水和多银行读写](stage-102-tensor.md)，只替换[顶层公式](../experiments/compile_time/integration/design.py)。调用方继续传 M、K、N、B、U、C、P，删去 X 和 Y。M×K 与 K×N 是矩阵形状，B 个存储银行各处理 U 行，阵列每次处理 C 列。派生量按依赖顺序排列：
 
-```xdl
+```xumi
 const R = B * U,
 const X = $ceil_div(N, C),
 const Y = $ceil_div(M, R),
@@ -16,7 +16,7 @@ const AW = $uint_bits(D - 1)
 
 尾项计算有两种选择。已知 X、Y 时，各写一条减法即可得到最后一行和最后一列的有效数量。若还有其他地方也要用到“整除时取满宽，否则取余数”的规则，可以把它写在同一模块中：
 
-```xdl
+```xumi
 const fn tail_count(extent: pos, span: pos) -> pos {
     let full = $floor_div(extent, span)
     let rest = extent - full * span
@@ -89,7 +89,7 @@ const HC = tail_count(N, C)
 
 ## 从仓库根复测
 
-需要 Git 历史、Rust 和 Cargo、Python 3.11+，完整硬件回放另需 [102 的工具](../experiments/stage102/tensor/README.md#复测)。在包含本次校验入口的检出目录运行。XDL 本身只读取工程和三个显式库根。Python 负责组装旧工程副本、施加编辑、执行基准和检查独立判据。
+需要 Git 历史、Rust 和 Cargo、Python 3.11+，完整硬件回放另需 [102 的工具](../experiments/stage102/tensor/README.md#复测)。在包含本次校验入口的检出目录运行。Xumi 本身只读取工程和三个显式库根。Python 负责组装旧工程副本、施加编辑、执行基准和检查独立判据。
 
 ```sh
 set -e
@@ -97,9 +97,9 @@ work=$(mktemp -d)
 mkdir "$work/old"
 git archive 5b30046c Cargo.toml Cargo.lock build.rs src examples | tar -x -C "$work/old"
 cargo build --locked --release --bin xdl --manifest-path "$work/old/Cargo.toml"
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 old="$work/old/target/release/xdl"
-new=target/release/xdl
+new=target/release/xumi
 d=experiments/compile_time/integration
 python3 -m experiments.compile_time.integration "$old" "$new" > "$work/results.json"
 diff -u "$d/results.json" "$work/results.json"

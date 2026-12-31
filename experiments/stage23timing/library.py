@@ -19,7 +19,7 @@ def check_library(work, compiler):
         module = Path(file).stem
         visibility = "export" if module in {"Bank15", "Bank16"} else "private"
         lines.append(f'    {visibility} {module} from "{file}"')
-    entry = work/"replicas.xdl"
+    entry = work/"replicas.xum"
     entry.write_text("\n".join([*lines, "}", ""]))
     results = {}
     with session(work, compiler, True) as warm:

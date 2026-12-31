@@ -1,8 +1,8 @@
 # 47c　枚举译码、漏分支与非法编码
 
-**工程工具可以先把声明遗漏和非法输入分开处理。** [生成器](../xdl_tools/enums/__init__.py)在生成前拒绝漏分支、重复覆盖和重码。生成的普通 XDL 模块在运行期同时输出动作和非法标志。两个调用者分别把错误锁存或只报一拍。默认逐分支译码保留可读性，显式 `--compact` 在本轮两例均把组合单元数降到手写水平，第二例门级仍多一级。
+**工程工具可以先把声明遗漏和非法输入分开处理。** [生成器](../xumi_tools/enums/__init__.py)在生成前拒绝漏分支、重复覆盖和重码。生成的普通 Xumi 模块在运行期同时输出动作和非法标志。两个调用者分别把错误锁存或只报一拍。默认逐分支译码保留可读性，显式 `--compact` 在本轮两例均把组合单元数降到手写水平，第二例门级仍多一级。
 
-这覆盖 [45c 第四项](stage-45c.md#有限验收范围)中的有限编码选择。适用已知二态输入和常量结果。没有修改 Rust、标准库或 XDL 语法。模块边界仍为 `uint` 与 `bit`，独立枚举间的同宽错接仍需另查。没有引入通用模式匹配、隐式类型转换、运行期异常或自动状态恢复。
+这覆盖 [45c 第四项](stage-45c.md#有限验收范围)中的有限编码选择。适用已知二态输入和常量结果。没有修改 Rust、标准库或 Xumi 语法。模块边界仍为 `uint` 与 `bit`，独立枚举间的同宽错接仍需另查。没有引入通用模式匹配、隐式类型转换、运行期异常或自动状态恢复。
 
 ## 使用方法
 
@@ -13,10 +13,10 @@ set -eu
 mkdir -p target
 w=$(mktemp -d "$PWD/target/enum.XXXXXXXX")
 src=experiments/stage47c
-python3 -m xdl_tools.enums "$src/AudioMode.json" > "$w/AudioMode.xdl"
-python3 -m xdl_tools.enums "$src/AudioMode.json" --map > "$w/origins.json"
-python3 -m xdl_tools.enums "$src/AudioMode.json" --check "$w/AudioMode.xdl" "$w/origins.json"
-target/p43/default/release/xdl "$src/AudioGate.xdl" --lib "$w/AudioMode.xdl" --emit sv
+python3 -m xumi_tools.enums "$src/AudioMode.json" > "$w/AudioMode.xum"
+python3 -m xumi_tools.enums "$src/AudioMode.json" --map > "$w/origins.json"
+python3 -m xumi_tools.enums "$src/AudioMode.json" --check "$w/AudioMode.xum" "$w/origins.json"
+target/p43/default/release/xumi "$src/AudioGate.xum" --lib "$w/AudioMode.xum" --emit sv
 ```
 
 选紧凑版时在三次生成器调用中都加 `--compact`。例如[队列事件声明](../experiments/stage47c/QueueOp.json)将两个不同名字放在同一个分支，另为所有未命名的物理编码借用保持动作。
@@ -48,15 +48,15 @@ target/p43/default/release/xdl "$src/AudioGate.xdl" --lib "$w/AudioMode.xdl" --e
 
 ## 追溯与反例
 
-[映射](../experiments/stage47c/results.json)用声明和 XDL 原文 SHA-256 关联。生成的 `lines` 从第 1 行开始，值是 JSON Pointer 列表。沿着 `xdl --emit netmap` 返回的实例、源文件摘要和行号，可继续定位到具体成员、分支或回退策略。默认输出中 `/members/Pop` 在 QueueOp 第 3 行，绑定了 SV、V 的第 7 行和两级 RTLIL 的第 12 行。这些行号来自复测时两个输入文件都在同一临时目录的输出，换路径应重查映射。
+[映射](../experiments/stage47c/results.json)用声明和 Xumi 原文 SHA-256 关联。生成的 `lines` 从第 1 行开始，值是 JSON Pointer 列表。沿着 `xumi --emit netmap` 返回的实例、源文件摘要和行号，可继续定位到具体成员、分支或回退策略。默认输出中 `/members/Pop` 在 QueueOp 第 3 行，绑定了 SV、V 的第 7 行和两级 RTLIL 的第 12 行。这些行号来自复测时两个输入文件都在同一临时目录的输出，换路径应重查映射。
 
 - [单测](../experiments/stage47c/test_enum.py)检验错误类别和指针。把合法分支 `Pass` 重复到第四项时，错误定位在 `/arms/3/when/0`，并说明前一个归属。原始 JSON 的重复键在构造对象阶段拒绝，只能定位到根和键名。
-- 只改 JSON 尾部空白，生成电路内容相同，旧映射仍报 `E_STALE_MAP`。篡改 XDL 比较值报 `E_STALE_SOURCE`。紧凑输出保留被折叠成员的声明路径，映射到共用表达式或回退常量，不伪造独立信号。
+- 只改 JSON 尾部空白，生成电路内容相同，旧映射仍报 `E_STALE_MAP`。篡改 Xumi 比较值报 `E_STALE_SOURCE`。紧凑输出保留被折叠成员的声明路径，映射到共用表达式或回退常量，不伪造独立信号。
 - 把音频反相动作改成透传，声明仍合法。第 2 拍沿后 `sample_out` 应为 255，实为 1。把队列非法策略改成清零，第 3 拍沿后 `slots` 应为 1，实为 0。两种生成方式在解释器和四种输出综合前后均命中对应首差。类型和穷尽性检查无法自行判断动作意图。
 
 ## 两种工程与成本
 
-[音频控制](../experiments/stage47c/AudioGate.xdl)覆盖使能和禁止、四个编码与全部 256 个样本，另加 7 拍定向序列，共 2,055 拍。反相按 8 位补码回绕。非法输入静音且锁存错误至同步复位。[队列占用统计](../experiments/stage47c/QueueMeter.xdl)覆盖 0～5 的每种起始占用量、8 个编码和两种使能，共 437 拍。非法事件保持计数且报告当拍错误。两例均由[独立参考](../experiments/stage47c/oracles.py)计算沿后和首次复位以外的沿前值。
+[音频控制](../experiments/stage47c/AudioGate.xum)覆盖使能和禁止、四个编码与全部 256 个样本，另加 7 拍定向序列，共 2,055 拍。反相按 8 位补码回绕。非法输入静音且锁存错误至同步复位。[队列占用统计](../experiments/stage47c/QueueMeter.xum)覆盖 0～5 的每种起始占用量、8 个编码和两种使能，共 437 拍。非法事件保持计数且报告当拍错误。两例均由[独立参考](../experiments/stage47c/oracles.py)计算沿后和首次复位以外的沿前值。
 
 手写版和两个生成版均逐码单验译码器，再对照调用者。额外检查位宽 1、6、64，包含 64 个合法成员和 64 位最大编码。六张三位试验表在两种模式下穷举，对照稀疏、稠密、满覆盖、恒定值和直通。边界表只跑解释器。
 

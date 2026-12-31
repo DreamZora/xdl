@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.extensions import resolve
+from xumi_tools.extensions import resolve
 from ..stage54perf.__main__ import ROUNDS, summarize
 from .__main__ import bank, digest, product
 from .measure import GROUPS

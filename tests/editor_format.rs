@@ -8,7 +8,7 @@ struct Workspace(PathBuf);
 
 impl Workspace {
     fn new(case: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!("xdl-fmt-{case}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("xumi-fmt-{case}-{}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         Self(dir)
     }
@@ -27,7 +27,7 @@ impl Drop for Workspace {
 }
 
 fn run(args: &[&str], input: &str, code: i32) -> Output {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .env_clear()
         .args(args)
         .stdin(Stdio::piped())
@@ -53,14 +53,14 @@ fn fmt(args: &[&str], input: &str, code: i32) -> Output {
 #[test]
 fn preserve_tokens_crlf_and_comment_text() {
     let raw = concat!(
-        "import A from \"📂//one two.xdl\"\r\n",
+        "import A from \"📂//one two.xum\"\r\n",
         "fn less(x:sint[5])->bit{\r\n",
         "return x< -1?1:0// 😀 }   \r\n}\n",
         "const A=$uint_bits(W-1)\nconnect a->u[0].a\n",
         "output y relative rising(clk) min - 0.5ns max+ 1_000ps",
     );
     let nice = concat!(
-        "import A from \"📂//one two.xdl\"\r\n",
+        "import A from \"📂//one two.xum\"\r\n",
         "fn less(x: sint[5]) -> bit {\r\n",
         "    return x < -1 ? 1 : 0 // 😀 }   \r\n}\n",
         "const A = $uint_bits(W - 1)\nconnect a -> u[0].a\n",
@@ -82,7 +82,7 @@ const NICE: &str = "module X(in x: bit, out q: bit) {\r\n    drive q = !x //😀
 #[test]
 fn checked_write_preserves_behavior_and_refuses_bad_sources() {
     let files = Workspace::new("write");
-    let file = files.put("模块.xdl", RAW);
+    let file = files.put("模块.xum", RAW);
     assert_eq!(fmt(&[&file], "", 0).stdout, NICE.as_bytes());
     fmt(&["--check", &file], "", 1);
     assert_eq!(fs::read_to_string(&file).unwrap(), RAW);
@@ -108,8 +108,8 @@ fn checked_write_preserves_behavior_and_refuses_bad_sources() {
 fn guard_aliases_permissions_and_unchanged_files() {
     use std::os::unix::fs::{symlink, MetadataExt, PermissionsExt};
     let files = Workspace::new("identity");
-    let file = files.put("x.xdl", RAW);
-    let alias = files.0.join("alias.xdl");
+    let file = files.put("x.xum", RAW);
+    let alias = files.0.join("alias.xum");
     symlink(&file, &alias).unwrap();
     fmt(&["--write", alias.to_str().unwrap()], "", 2);
     fs::remove_file(&alias).unwrap();
@@ -131,20 +131,20 @@ fn guard_aliases_permissions_and_unchanged_files() {
 fn project_checks_timing_and_only_instantiated_modules() {
     let files = Workspace::new("project");
     let manifest = files.put(
-        "xdl.toml",
+        "xumi.toml",
         r#"version=1
 top="sample_stage"
-source="sample_stage.xdl"
-libs=["unused.xdl"]
-timing=["clock.xdlt"]
+source="sample_stage.xum"
+libs=["unused.xum"]
+timing=["clock.xumt"]
 "#,
     );
     files.put(
-        "sample_stage.xdl",
-        include_str!("../experiments/stage124/ports/sample_stage.xdl"),
+        "sample_stage.xum",
+        include_str!("../experiments/stage124/ports/sample_stage.xum"),
     );
-    let unused = files.put("unused.xdl", RAW);
-    let clock = files.put("clock.xdlt", "timing for sample_stage{\nclock clk=10ns\n}");
+    let unused = files.put("unused.xum", RAW);
+    let clock = files.put("clock.xumt", "timing for sample_stage{\nclock clk=10ns\n}");
     fmt(&["--write", &clock], "", 2);
     fmt(&["--write", &clock, "--project", &manifest], "", 0);
     assert_eq!(

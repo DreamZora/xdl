@@ -6,11 +6,11 @@
 
 ```sh
 cargo build --release --locked
-target/release/xdl examples/async_hierarchy/Pipeline.xdl \
-  --lib examples/async_hierarchy/Stage.xdl --events examples/async_hierarchy/short.jsonl
+target/release/xumi examples/async_hierarchy/Pipeline.xum \
+  --lib examples/async_hierarchy/Stage.xum --events examples/async_hierarchy/short.jsonl
 ```
 
-[父模块](../examples/async_hierarchy/Pipeline.xdl)中，`domain pipe = rising(clk) reset async low(rst_n)` 负责末级。[子模块](../examples/async_hierarchy/Stage.xdl)中，`domain unit = rising(c) reset async low(clear_n)` 负责前两级的各自状态。两处调用都直接绑定 `c = clk, clear_n = rst_n`。两个实例共享定义，寄存器状态相互独立。`run` 为零时暂停传递，无法屏蔽复位。
+[父模块](../examples/async_hierarchy/Pipeline.xum)中，`domain pipe = rising(clk) reset async low(rst_n)` 负责末级。[子模块](../examples/async_hierarchy/Stage.xum)中，`domain unit = rising(c) reset async low(clear_n)` 负责前两级的各自状态。两处调用都直接绑定 `c = clk, clear_n = rst_n`。两个实例共享定义，寄存器状态相互独立。`run` 为零时暂停传递，无法屏蔽复位。
 
 | 事件 | 时钟与输入 | 沿后或事件稳定后的 first、second、data_out |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ target/release/xdl examples/async_hierarchy/Pipeline.xdl \
 | 11～13 | 高电平期间复位并释放，再回到低电平 | 立即恢复 0、0、3 并保持 |
 | 14 | 有效沿输入 2 | 2、0、0 |
 
-在 `5322130c4602` 的编译器中，短测在 `Pipeline.xdl:8:14` 拒绝首个实例，报 `E_DOMAIN`。限制在[层次接线检查](../src/elab/instances.rs)。[展开](../src/sim/hierarchy.rs)已能将子寄存器归入顶层同一域，[事件解释器](../src/sim/events.rs)在所有写入提交前读取旧值。此次复用这些能力和现有四个输出器，没有增加语法、额外同步级或按模块名分支。
+在 `5322130c4602` 的编译器中，短测在 `Pipeline.xum:8:14` 拒绝首个实例，报 `E_DOMAIN`。限制在[层次接线检查](../src/elab/instances.rs)。[展开](../src/sim/hierarchy.rs)已能将子寄存器归入顶层同一域，[事件解释器](../src/sim/events.rs)在所有写入提交前读取旧值。此次复用这些能力和现有四个输出器，没有增加语法、额外同步级或按模块名分支。
 
 ## 独立检查与反例
 
@@ -61,22 +61,22 @@ target/release/xdl examples/async_hierarchy/Pipeline.xdl \
 - [N1a](../experiments/mac/README.md) 的树形与逐位两组分别复测 Mul8 的 65,536 对输入、Mac1 和 Mac2 各 4,096 拍。此次未运行上游 PE、完整 MCU 或器件时序流程。
 
 ```sh
-python3 -m experiments.stage6b --compiler target/release/xdl
-python3 -m experiments.stage6b.check_extra --compiler target/release/xdl --batch-size 7
-python3 -m experiments.stage7a --compiler target/release/xdl
-python3 -m experiments.stage7b --compiler target/release/xdl
-python3 -m experiments.stage8a.clocks --compiler target/release/xdl
-python3 -m experiments.mac --compiler target/release/xdl
+python3 -m experiments.stage6b --compiler target/release/xumi
+python3 -m experiments.stage6b.check_extra --compiler target/release/xumi --batch-size 7
+python3 -m experiments.stage7a --compiler target/release/xumi
+python3 -m experiments.stage7b --compiler target/release/xumi
+python3 -m experiments.stage8a.clocks --compiler target/release/xumi
+python3 -m experiments.mac --compiler target/release/xumi
 ```
 
 另验引擎边界时，在 Linux x86-64 安装 LLVM 21 共享库并提供 `llvm-config`，单独构建，保留默认二进制。下方异步事件请求使用解释器。把它改为 `--engine orc` 应报 `E_TARGET`。将 `--events` 换成 `--sim` 后，两种引擎都拒绝该设计，不能悄悄转为事件解释。同步 Blink 可分别用两种引擎核对。
 
 ```sh
 cargo build --locked --release --features llvm-orc --target-dir target/n1b1/orc
-jit=target/n1b1/orc/release/xdl
-"$jit" examples/async_hierarchy/Pipeline.xdl --lib examples/async_hierarchy/Stage.xdl \
+jit=target/n1b1/orc/release/xumi
+"$jit" examples/async_hierarchy/Pipeline.xum --lib examples/async_hierarchy/Stage.xum \
   --events examples/async_hierarchy/short.jsonl --engine interpreter
-"$jit" examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 --sim examples/blink/short.jsonl --engine orc
+"$jit" examples/blink/next.xum -P CLK_HZ=18 -P BLINK_HZ=3 --sim examples/blink/short.jsonl --engine orc
 ```
 
 按提交追溯，`1c81e9bc1b66` 固定最小例，`c49d09516290` 实现层次检查，`111fadc1b9ff` 记录四种输出，`814f4d1ad329` 记录编辑回归。

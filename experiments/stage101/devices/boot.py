@@ -22,7 +22,7 @@ INPUTS = {
 
 def export(work, compiler):
     base = work / "v"
-    args = [compiler, "Board.xdl", *(a for f in LIBS for a in ("--lib", f.name)),
+    args = [compiler, "Board.xum", *(a for f in LIBS for a in ("--lib", f.name)),
             "--image", "BOOT=boot.hex"]
     verify = []
     run(base, *args, "--emit", "netmap", "-o", "netmap.json")
@@ -75,7 +75,7 @@ def gate_init(work):
                       if c["type"] == "$_DFFE_PP_")
     pins = []
     for i, word in enumerate(memory()):
-        net = nets[f"xdl$memory${i}"]
+        net = nets[f"xumi$memory${i}"]
         require(net["attributes"]["init"] == f"{word:032b}", f"gate RAM initial word {i}")
         pins.extend(net["bits"])
     require(len(set(pins)) == 8192 and Counter(pins) == outputs, "gate RAM storage flops")
@@ -178,7 +178,7 @@ def compare(work, compiler):
     baseline = build(work / "v", compiler, False, revision=REVISION)
     verified = export(work, compiler)
     formats = {}
-    share = Path(os.environ.get("XDL_ICE_ROOT", "/usr")).resolve() / "share"
+    share = Path(os.environ.get("XUMI_ICE_ROOT", "/usr")).resolve() / "share"
     for fmt, (name, reader) in INPUTS.items():
         path = work / fmt
         gates = generic(path, fmt)

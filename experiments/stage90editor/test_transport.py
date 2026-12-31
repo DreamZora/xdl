@@ -6,9 +6,9 @@ from tempfile import TemporaryDirectory
 import sys
 import unittest
 
-from xdl_tools.editor.diagnostics import Workspace
-from xdl_tools.editor.session import CompilerSession
-from xdl_tools.editor.text import Document
+from xumi_tools.editor.diagnostics import Workspace
+from xumi_tools.editor.session import CompilerSession
+from xumi_tools.editor.text import Document
 
 from ..editor import COMPILER
 from ..editor.test_server import LspClient
@@ -29,7 +29,7 @@ class Transport(unittest.TestCase):
         self.program.chmod(0o700)
 
     def check(self):
-        path = self.root / "Top.xdl"
+        path = self.root / "Top.xum"
         doc = Document(path.as_uri(), 1, "module Top(in x: bit, out y: bit) { drive y = x }")
         workspace = Workspace(None, {path: doc})
         return workspace.check(self.session, path, workspace.groups()[path])
@@ -46,15 +46,15 @@ class Transport(unittest.TestCase):
                 self.session.close()
 
     def test_bad_navigation_artifacts_are_not_reused(self):
-        from xdl_tools.editor.navigation import Index
-        from xdl_tools.editor.server import Server
+        from xumi_tools.editor.navigation import Index
+        from xumi_tools.editor.server import Server
 
         server = Server(self.program, compiler_session="persistent")
         self.addCleanup(server.session.close)
-        source = self.root / "Top.xdl"
+        source = self.root / "Top.xum"
         docs = {source: Document(source.as_uri(), 1, "module Top(in x: bit, out y: bit) { drive y = x }")}
         for bad in (dict(ir=None, sources=None),
-                    dict(ir={"format": "xdl-ir-v1"}, sources={"format": "xdl-sources-v1", "files": []})):
+                    dict(ir={"format": "xumi-ir-v1"}, sources={"format": "xumi-sources-v1", "files": []})):
             with self.subTest(bad=bad):
                 self.stub(f"""input()
 print(json.dumps(dict(version=1, ok=True, top='Top', artifacts={bad!r})), flush=True)
@@ -86,8 +86,8 @@ time.sleep(30)
             with self.subTest(script=script):
                 self.stub(script)
                 self.session.timeout = 0.2
-                path = self.root / "Top.xdl"
-                doc = Document(path.as_uri(), 1, 'import Vendor from "v.xdl"\n//' + "a" * size)
+                path = self.root / "Top.xum"
+                doc = Document(path.as_uri(), 1, 'import Vendor from "v.xum"\n//' + "a" * size)
                 workspace = Workspace(None, {path: doc})
                 issue = workspace.check(self.session, path, workspace.groups()[path])
                 self.assertEqual(issue[1]["code"], "E_EDITOR_CHECK")
@@ -110,7 +110,7 @@ class Lifetime(LspClient):
         from ..stage86projects import WORKSPACE
 
         shutil.copytree(WORKSPACE, self.root, dirs_exist_ok=True)
-        top = self.root / "Capture.xdl"
+        top = self.root / "Capture.xum"
         log = self.root / "children"
         wrapper = self.root / "compiler"
         wrapper.write_text(f"""#!{sys.executable}
@@ -123,7 +123,7 @@ os.execv({str(COMPILER)!r}, sys.argv)
         for mode, count in (("process", 10), ("snapshot", 2), ("persistent", 1)):
             with self.subTest(mode=mode):
                 log.write_text("")
-                self.start("--project", self.root / "xdl.toml", "--compiler-session", mode,
+                self.start("--project", self.root / "xumi.toml", "--compiler-session", mode,
                            compiler=wrapper)
                 self.open(top.as_uri(), top.read_text())
                 self.assertEqual(self.diagnostics(top.as_uri(), 1), [])

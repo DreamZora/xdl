@@ -21,8 +21,8 @@ OUT = HW/"outdir/nv_small"
 TEST = HW/"verif/tests/trace_tests/nv_small"/CASE
 TRACE = BASE/"trace"
 BLOB = TRACE/"trace.bin"
-RTL = BASE/"xdl"
-XDL = ROOT/"target/release/xdl"
+RTL = BASE/"xumi"
+XUMI = ROOT/"target/release/xumi"
 RUNS = ("plain", "fpga_plain", "obs", "joined", "fpga", "fpga_joined", "extended", "fetched")
 BLOCKS = dict(bank="N5Select", mask="N5Mask", dot="N5Dot", sum="N5Sum")
 
@@ -95,7 +95,7 @@ def prepare():
 
 
 def unit(name):
-    args = [XDL, f"examples/n5/{name}.xdl"]
+    args = [XUMI, f"examples/n5/{name}.xdl"]
     if name == "N5Dot":
         args += ["--lib", "examples/n5/N5Product.xdl", "--lib", "examples/mac/Mul8.xdl"]
     return args
@@ -117,9 +117,9 @@ def run(label, jobs):
     if label.endswith("plain"):
         shutil.copyfile(driver/"nvdla.cpp", folder/"nvdla.cpp")
     else:
-        use_xdl = label.endswith("joined") or label in ("extended", "fetched")
-        create(OUT, folder, PARTS if use_xdl else ())
-        if use_xdl:
+        use_xumi = label.endswith("joined") or label in ("extended", "fetched")
+        create(OUT, folder, PARTS if use_xumi else ())
+        if use_xumi:
             names = list(BLOCKS.values())
             if label in ("extended", "fetched"):
                 extend(OUT, folder)

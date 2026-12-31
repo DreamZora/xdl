@@ -16,7 +16,7 @@ python3 -m experiments.round1.interfaces > target/round1-interfaces.json
 
 - **MCU**　保留[原生成器](../../mcu/generate.py)的槽位表、实例排版与外围代码。用角色连接重建顶层从首个选择信号到全部响应合并之间的源文本，覆盖每槽 `psel` 与 `paddr`，显式选择三路返回。basic、full、moved、scale 和 scale_plus 五份顶层逐字节一致。83 槽的 830 项字段绑定中有 166 项显式覆盖。增至 84 槽时，两种生成方式都只需切换一次配置，生成代码同样从 1,546 行增至 1,561 行。已有脚本也能批量生成，候选多了一层预先核对两端引脚的检查。
 - **接线反例**　重建后的 scale 复跑[原来十项故障](../../mcu/wiring.py)。四项在编译时拒绝。六项能编译，旧映射均失效。两个 GPIO 连同返回值整组交换，类型仍成立，独立拓扑表检出 `extra0.psel` 错连 `select_extra1`。局部地址掩码由 15 改成 31 后字段和引用都没变，IR 数值检查才检出。故障在展开后注入，不能计作角色检查器自己发现。
-- **定长和变长流**　[FixedPipe](../../../examples/dsp/FixedPipe.xdl) 与 [Rle](../../../examples/rle/Rle.xdl) 各含输入、输出两个角色组，`ready` 均为反向。10 和 9 个字段分别接到模型，时钟与复位保留原路径。台架投影后的输入和沿前后预期与原 JSONL 逐字节一致。解释器重放 1,767 和 2,825 拍通过。芯片端 `seq_in` 与 `addend` 等宽交换仍能连接，第 4 拍沿后 `seq_out` 应为 1，实得 63。互换 `data_out` 与 `length_out` 时，第 2 拍沿后硬件 `data_out` 仍为 128，错接台架在此脚期待长度 1。交换只出现在台架投影中。
+- **定长和变长流**　[FixedPipe](../../../examples/dsp/FixedPipe.xum) 与 [Rle](../../../examples/rle/Rle.xum) 各含输入、输出两个角色组，`ready` 均为反向。10 和 9 个字段分别接到模型，时钟与复位保留原路径。台架投影后的输入和沿前后预期与原 JSONL 逐字节一致。解释器重放 1,767 和 2,825 拍通过。芯片端 `seq_in` 与 `addend` 等宽交换仍能连接，第 4 拍沿后 `seq_out` 应为 1，实得 63。互换 `data_out` 与 `length_out` 时，第 2 拍沿后硬件 `data_out` 仍为 128，错接台架在此脚期待长度 1。交换只出现在台架投影中。
 
 ## 成本与决定
 

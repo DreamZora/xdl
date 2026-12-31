@@ -10,7 +10,7 @@ import sys
 from experiments.stage66paths import PERIODS_PS
 from experiments.stage66route import SEEDS
 from extensions.ice40.ram import arcs, paths
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 
 
 # Independent of the timing adapter: maxima in the SB_RAM40_4K SETUP rows

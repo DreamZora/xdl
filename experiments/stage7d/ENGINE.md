@@ -39,19 +39,19 @@ mkdir -p "$jit" "$plain" "$data" "$out/old"
 git archive 49e92d918596 | tar -xC "$out/old"
 (
     cd "$out/old"
-    RUSTFLAGS='-C target-feature=+crt-static' cargo build --locked --release --target "$triple" --bin xdl
-    cp "target/$triple/release/xdl" .
+    RUSTFLAGS='-C target-feature=+crt-static' cargo build --locked --release --target "$triple" --bin xumi
+    cp "target/$triple/release/xumi" .
 )
-old="$out/old/xdl"
-cargo build --locked --release --features llvm-orc --bin xdl --example engine_reuse
-cp target/release/{xdl,examples/engine_reuse} "$jit/"
-LLVM_CONFIG=/missing RUSTFLAGS='-C target-feature=+crt-static' cargo build --locked --release --target "$triple" --bin xdl
-cp "target/$triple/release/xdl" "$plain/"
-python3 -m experiments.stage7d.engine_errors --compiler "$jit/xdl" --standalone "$plain/xdl" --json "$data/errors.json"
-python3 -m experiments.stage7d.check_orc --compiler "$jit/xdl" --standalone "$plain/xdl"
-python3 -m experiments.stage7d.check_formats --baseline "$old" --compiler "$plain/xdl"
+old="$out/old/xumi"
+cargo build --locked --release --features llvm-orc --bin xumi --example engine_reuse
+cp target/release/{xumi,examples/engine_reuse} "$jit/"
+LLVM_CONFIG=/missing RUSTFLAGS='-C target-feature=+crt-static' cargo build --locked --release --target "$triple" --bin xumi
+cp "target/$triple/release/xumi" "$plain/"
+python3 -m experiments.stage7d.engine_errors --compiler "$jit/xumi" --standalone "$plain/xumi" --json "$data/errors.json"
+python3 -m experiments.stage7d.check_orc --compiler "$jit/xumi" --standalone "$plain/xumi"
+python3 -m experiments.stage7d.check_formats --baseline "$old" --compiler "$plain/xumi"
 for test in check_session check_bundles widths; do
-    python3 -m "experiments.stage7d.$test" --compiler "$plain/xdl"
+    python3 -m "experiments.stage7d.$test" --compiler "$plain/xumi"
 done
 ```
 
@@ -60,15 +60,15 @@ done
 ```sh
 for suffix in '' -repeat; do
     taskset -c "$cpu" python3 -m experiments.stage7d.engine_packed --probe "$jit/engine_reuse" --rounds 8 --csv "$data/packed$suffix.csv"
-    taskset -c "$cpu" python3 -m experiments.stage7d.engine_paths --compiler "$jit/xdl" --standalone "$plain/xdl" --rounds 12 --short 102 --csv "$data/paths$suffix.csv"
+    taskset -c "$cpu" python3 -m experiments.stage7d.engine_paths --compiler "$jit/xumi" --standalone "$plain/xumi" --rounds 12 --short 102 --csv "$data/paths$suffix.csv"
 done
 taskset -c "$cpu" python3 -m experiments.stage7d.engine_packed --probe "$jit/engine_reuse" --short-only --rounds 102 --csv "$data/packed-short.csv"
-taskset -c "$cpu" python3 -m experiments.stage7d.short --baseline "$old" --candidate "$plain/xdl" --rounds 404 --csv "$data/short.csv"
+taskset -c "$cpu" python3 -m experiments.stage7d.short --baseline "$old" --candidate "$plain/xumi" --rounds 404 --csv "$data/short.csv"
 for engine in interpreter orc; do
-    taskset -c "$cpu" python3 -m experiments.stage7d.long_session --compiler "$jit/xdl" --engine "$engine" --rounds 40 --csv "$data/session-$engine.csv"
+    taskset -c "$cpu" python3 -m experiments.stage7d.long_session --compiler "$jit/xumi" --engine "$engine" --rounds 40 --csv "$data/session-$engine.csv"
 done
 for tag in extra extra-repeat; do
-    taskset -c "$cpu" python3 -m experiments.stage7d.engine_paths --extended --compiler "$jit/xdl" --standalone "$plain/xdl" --rounds 12 --csv "$data/paths-$tag.csv"
+    taskset -c "$cpu" python3 -m experiments.stage7d.engine_paths --extended --compiler "$jit/xumi" --standalone "$plain/xumi" --rounds 12 --csv "$data/paths-$tag.csv"
     taskset -c "$cpu" python3 -m experiments.stage7d.engine_packed --extended --probe "$jit/engine_reuse" --rounds 8 --csv "$data/packed-$tag.csv"
 done
 python3 -m experiments.stage7d.summary_4 "$data" --baseline "$old" --full

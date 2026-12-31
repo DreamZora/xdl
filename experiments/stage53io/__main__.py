@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from xdl_tools.iceio import MODEL, MODES, PIN, digest
+from xumi_tools.iceio import MODEL, MODES, PIN, digest
 from ..stage36a.audit import elaborated
 from ..stage36a.oracle import require
 from ..stage52cold.__main__ import CASES, base, difference, initial_window, vectors
@@ -17,7 +17,7 @@ WARNINGS = [f"bench.v:7: warning: output port {port} is coerced to inout." for p
 
 def execute(mode, model, netlist, source, work, status):
     path = work/mode
-    command = [sys.executable, "-m", "xdl_tools.iceio", "--mode", mode, "--model", model,
+    command = [sys.executable, "-m", "xumi_tools.iceio", "--mode", mode, "--model", model,
                "--netlist", netlist/"routed.v", "--bench", netlist/"bench.sv",
                "--input", source/"stimulus.txt", "--expected", source/"expected.log", "--out", path]
     proc = subprocess.run(command, capture_output=True, text=True, timeout=360)

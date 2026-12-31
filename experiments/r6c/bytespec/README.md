@@ -18,7 +18,7 @@
 
 ## 从仓库根复测
 
-仅需 Python 3.10+ 标准库。[归档](results.json)全部来自离线输入。这里的物理写是供检查器核对的模拟落地记录，不计作 XDL、RTL、网表或 AXI 通道回放。
+仅需 Python 3.10+ 标准库。[归档](results.json)全部来自离线输入。这里的物理写是供检查器核对的模拟落地记录，不计作 Xumi、RTL、网表或 AXI 通道回放。
 
 ```sh
 python3 -m unittest discover -s experiments/r6c/bytespec -t .
@@ -60,10 +60,10 @@ check(initial, src, dst, 7, writes[:1], copy(initial, src, dst, 4),
 
 ## DmaPlan 实际解释器回放
 
-另用[独立入口](planner.py)把组合模块 [DmaPlan](../../../examples/dma/DmaPlan.xdl) 单独交给默认 release。输入文件只有 `inputs`。组合回包须有完整字段、正确拍号和空的沿前值，末行须确认实际解释器、样本总数和成功状态。末行 `checked=0` 表示未向编译器提供预期，所有判值均在 Python 收到输出后完成。合法命令逐项核对 `legal`、首段有效字节数 `count`、拍数减一 `beats_m1` 与末拍低位 `mask`。非法命令只对 `legal` 判值。
+另用[独立入口](planner.py)把组合模块 [DmaPlan](../../../examples/dma/DmaPlan.xum) 单独交给默认 release。输入文件只有 `inputs`。组合回包须有完整字段、正确拍号和空的沿前值，末行须确认实际解释器、样本总数和成功状态。末行 `checked=0` 表示未向编译器提供预期，所有判值均在 Python 收到输出后完成。合法命令逐项核对 `legal`、首段有效字节数 `count`、拍数减一 `beats_m1` 与末拍低位 `mask`。非法命令只对 `legal` 判值。
 
 ```sh
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 python3 -m experiments.r6c.bytespec.planner --json target/r6c-planner.json
 diff -u experiments/r6c/bytespec/planner.json target/r6c-planner.json
 ```

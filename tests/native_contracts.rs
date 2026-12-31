@@ -2,7 +2,7 @@
 use serde_json::{json, Value};
 use std::{fs, path::PathBuf, process::Command};
 
-const SLOT: &str = "experiments/stage134contracts/slot.xdl";
+const SLOT: &str = "experiments/stage134contracts/slot.xum";
 const INPUT: &str = "experiments/stage134contracts/slot.jsonl";
 const STREAM: &[&str] = &[
     SLOT,
@@ -27,7 +27,8 @@ const STREAM: &[&str] = &[
 struct Temp(PathBuf);
 impl Temp {
     fn new(name: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!("xdl-contracts {name} {}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("xumi-contracts {name} {}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         Self(dir)
     }
@@ -42,7 +43,7 @@ impl Drop for Temp {
 }
 
 fn run(args: &[&str], status: i32) -> Value {
-    let result = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let result = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .arg("contracts")
         .args(args)
         .output()
@@ -137,7 +138,7 @@ fn event_observation_keeps_both_phases_even_when_inputs_change_on_the_edge() {
     )
     .unwrap();
     let args = [
-        "experiments/stage47d/UnknownRead.xdl",
+        "experiments/stage47d/UnknownRead.xum",
         "--observe",
         "default",
         "--events",

@@ -3,7 +3,7 @@
 use num_traits::ToPrimitive;
 use serde_json::json;
 use std::{collections::BTreeMap, fs, time::Instant};
-use xdl::{project::Project, sim::Values};
+use xumi::{project::Project, sim::Values};
 
 #[derive(serde::Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -15,7 +15,7 @@ struct Row {
 fn main() -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let [engine, stimulus, top, libs @ ..] = args.as_slice() else {
-        return Err("usage: orc_events interpreter|orc vectors top.xdl [lib.xdl ...]".into());
+        return Err("usage: orc_events interpreter|orc vectors top.xum [lib.xum ...]".into());
     };
     let native = match engine.as_str() {
         "interpreter" => false,

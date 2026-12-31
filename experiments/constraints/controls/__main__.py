@@ -110,15 +110,15 @@ def measure(work, compiler, libs):
             reference = result
         elif result != reference:
             raise ValueError("E_CTRL_DIFFERENCE: Verilog and RTLIL differ in reports or constraints")
-    return dict(tools=versions, xdl=str(SOURCE.relative_to(ROOT)), source=digest(SOURCE), sources=sources,
-                boards={key: digest(work/f"{key}.xdlt") for key in timing}, paths=paths,
+    return dict(tools=versions, xumi=str(SOURCE.relative_to(ROOT)), source=digest(SOURCE), sources=sources,
+                boards={key: digest(work/f"{key}.xumt") for key in timing}, paths=paths,
                 rejected={"ungated": "E_CTRL_BIND", "missing_removal": "E_CTRL_MODEL",
                           "reset_io_budget": "E_TIMING_TARGET"}, **reference)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xumi")
     parser.add_argument("--libs", type=Path, required=True)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--record", type=new_report, metavar="NEW_FILE")

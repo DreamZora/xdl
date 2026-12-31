@@ -1,11 +1,11 @@
 # 窗口移列与告警重排
 
-这是第 144 阶段的第二轮公开对照。原生运行只需一个 `xdl`。以下是预先确定的判据：
+这是第 144 阶段的第二轮公开对照。原生运行只需一个 `xumi`。以下是预先确定的判据：
 
-- [图像窗口](plain/window.xdl)由每行独立的移位队列组成。每个有效沿同时接收 R 个像素，把最新列放在每行右端。第 0 行第 0 列位于最低位。暂停时不前移；同步复位优先。用 1×1、2×3、3×5 窗口核对 113 拍，像素亮度宽 1、3、9 位，另有一位质量标志。前八拍不复位，检查冷填充后的每一位。错用当前列代替右邻时，原本应前移的内容滞留。
-- [告警重排](plain/switchboard.xdl)把六个来源的有符号修正、错误标志和源号锁存在同一快照中。记录端按 3、0、4、1、1、5 的顺序取前 N 项，各自独立屏蔽；2 号源禁止流出。激励包含所有掩码。用 1、5、6 个接收端核对 133 拍，修正值宽 1、4、19 位。将第一个输入改接 2 号源，不能靠同宽类型检查发现。
+- [图像窗口](plain/window.xum)由每行独立的移位队列组成。每个有效沿同时接收 R 个像素，把最新列放在每行右端。第 0 行第 0 列位于最低位。暂停时不前移；同步复位优先。用 1×1、2×3、3×5 窗口核对 113 拍，像素亮度宽 1、3、9 位，另有一位质量标志。前八拍不复位，检查冷填充后的每一位。错用当前列代替右邻时，原本应前移的内容滞留。
+- [告警重排](plain/switchboard.xum)把六个来源的有符号修正、错误标志和源号锁存在同一快照中。记录端按 3、0、4、1、1、5 的顺序取前 N 项，各自独立屏蔽；2 号源禁止流出。激励包含所有掩码。用 1、5、6 个接收端核对 133 拍，修正值宽 1、4、19 位。将第一个输入改接 2 号源，不能靠同宽类型检查发现。
 - [独立模型](oracle.py)按行队列和来源到接收者的反向路由计算结果，不读取生成的位段表达式。三种写法均须核对沿前、沿后、逐位未知和已知零、状态位、组合单元及逻辑级数。双 RTL 单独解析；与两级 RTLIL 分别做综合前后回放。硬件是通用网表，不推断器件时序。
-- [模板对照](templates/)由 `xdl expand` 生成一次 `array_of` 的完整列表；参数改变需重新生成再编译。两个模块的寄存器、采样时刻和引脚必须保持不变。
+- [模板对照](templates/)由 `xumi expand` 生成一次 `array_of` 的完整列表；参数改变需重新生成再编译。两个模块的寄存器、采样时刻和引脚必须保持不变。
 
 ## 直接运行
 
@@ -13,15 +13,15 @@
 
 ```sh
 d=experiments/stage144public
-target/release/xdl "$d/collect/switchboard.xdl" --sim - <<'JSON'
+target/release/xumi "$d/collect/switchboard.xum" --sim - <<'JSON'
 {"inputs":{"rst":1,"capture":1,"incoming":0,"permit":31},"expect":{"correction":0,"critical":0,"view":0}}
 {"inputs":{"rst":0,"capture":1,"incoming":4211129088,"permit":31},"expect":{"correction":15,"critical":1,"view":806296223995}}
 {"inputs":{"rst":0,"capture":0,"incoming":0,"permit":9},"expect":{"correction":15,"critical":1,"view":3137339643}}
 JSON
-target/release/xdl "$d/collect/window.xdl" -P R=3 -P C=5 -P W=9 --emit sv
+target/release/xumi "$d/collect/window.xum" -P R=3 -P C=5 -P W=9 --emit sv
 out=$(mktemp -d)
-target/release/xdl expand "$d/templates/window.xdl.in" -P R=3 -P C=5 -P W=9 \
-  -o "$out/window.xdl" --compile
+target/release/xumi expand "$d/templates/window.xum.in" -P R=3 -P C=5 -P W=9 \
+  -o "$out/window.xum" --compile
 ```
 
 ## 完整复测

@@ -5,7 +5,7 @@
 ```sh
 d=experiments/stage157
 for n in flag order sign; do
-    "$x" "$d/$n.xdl" --sim "$d/$n.jsonl"
+    "$x" "$d/$n.xum" --sim "$d/$n.jsonl"
 done
 "$x" explain syntax
 ```
@@ -14,9 +14,9 @@ done
 
 | 工程 | 基线首错 | 行为要求与可行修法 |
 | --- | --- | --- |
-| [flag](flag.xdl) | 1:19 `E_SYNTAX`，模块要求 `pos` | 默认直通，第二档取反。头部改成 `FLAG: pos = 1`，调用改用 `changed(FLAG - 1)`，常量函数仍可接收零 |
-| [order](order.xdl) | 5:9 `E_SYNTAX`，`let` 太晚 | 上升沿存一位，复位清零。把 `let` 移至 `next` 前，两个非复位沿的沿前和沿后读数应不同 |
-| [sign](sign.xdl) | 2:18 `E_TYPE`，同宽但异号 | 按四位补码比较，两侧位型保持不变。把右侧改为 `as_sint(b)`，0 小于 −1 为假，−1 小于 0 为真 |
+| [flag](flag.xum) | 1:19 `E_SYNTAX`，模块要求 `pos` | 默认直通，第二档取反。头部改成 `FLAG: pos = 1`，调用改用 `changed(FLAG - 1)`，常量函数仍可接收零 |
+| [order](order.xum) | 5:9 `E_SYNTAX`，`let` 太晚 | 上升沿存一位，复位清零。把 `let` 移至 `next` 前，两个非复位沿的沿前和沿后读数应不同 |
+| [sign](sign.xum) | 2:18 `E_TYPE`，同宽但异号 | 按四位补码比较，两侧位型保持不变。把右侧改为 `as_sint(b)`，0 小于 −1 为假，−1 小于 0 为真 |
 
 两套基线都用默认解释器核对了改稿：默认配置分别通过 2、3、3 拍。
 
@@ -25,10 +25,10 @@ done
 先试[电路作者入口](../../docs/stage-157.md)。开发机做回归时，从根目录运行：
 
 ```sh
-cargo test --locked --bin xdl --test explain
+cargo test --locked --bin xumi --test explain
 cargo test --locked --no-default-features --target-dir target/none --test explain
-python3 -B -m experiments.stage157 target/debug/xdl
-python3 -B -m experiments.stage157 target/none/debug/xdl --minimal
+python3 -B -m experiments.stage157 target/debug/xumi
+python3 -B -m experiments.stage157 target/none/debug/xumi --minimal
 ```
 
 复查历史结果时用对应程序和脚本：第 157 阶段程序 `590b34ba` 配 `9d7557ff` 的脚本，第 158 阶段程序 `047cd483` 配 `4779be98` 的脚本。第 165 阶段盲测用 `e5c589e8`，新查询入口另测。
@@ -52,7 +52,7 @@ for topic in concat bits ram where bit storage signed arithmetic array read_old 
     "$x" explain "$topic"
 done
 for n in concat bit mode; do
-    "$x" "experiments/stage157/missed/$n.xdl"
+    "$x" "experiments/stage157/missed/$n.xum"
 done
 ```
 
@@ -60,25 +60,25 @@ done
 
 | 原始错误 | 首条诊断 | 要验证的修正 |
 | --- | --- | --- |
-| [拼接](missed/concat.xdl) | 2:15 `E_CALL` | 三位高字与两位低字合成五位，结果为高字 × 4 加低字 |
-| [整数字取位](missed/bit.xdl) | 2:19 `E_NAME` | 第 3 位为 1 的字返回真，不能把整数位当成数组元素 |
-| [参数比较](missed/mode.xdl) | 2:21 `E_TYPE` | 两档配置分别直通和取反，配置不引入运行时选择器 |
+| [拼接](missed/concat.xum) | 2:15 `E_CALL` | 三位高字与两位低字合成五位，结果为高字 × 4 加低字 |
+| [整数字取位](missed/bit.xum) | 2:19 `E_NAME` | 第 3 位为 1 的字返回真，不能把整数位当成数组元素 |
+| [参数比较](missed/mode.xum) | 2:21 `E_TYPE` | 两档配置分别直通和取反，配置不引入运行时选择器 |
 
 `638fa9d6` 的普通调试构建现能用这 14 个词找到正确的示例，未知词返回本构建的索引，三个错误电路仍按原位置拒绝。隔离复验覆盖 11 个主题，21 组随程序提供的预期和 586 组独立输入。相对 158 的 287 组，新增 32 组拼接、256 组取位与切片、8 拍 RAM 和 3 组静态选择。两档 `MODE` 的 IR 分别只有引用和引用加取反，没有硬件比较器或选择器。
 
 最小构建通过 9 个主题、18 组示例预期和 563 组独立输入，不提供 `if`、`array_collect` 或指向它们的检索词。整数下标写法在这个构建中直接报 `E_SYNTAX`。新检查重放历史查询，不把结果计为新的 AI 作答。
 
-后续补验的 `unpack` 查询在 `638fa9d6` 仍未命中，复查该程序用 `8a62f94a` 的脚本。`861644a4` 增加[记录与数组对照](../../src/commands/explain/layout.xdl)。在普通调试程序中用 `pack` 和 `unpack` 取得同一份电路，遍历全部 16 个四位输入，同时检查高位首字段、低位首元素和两路重新打包结果，数组误传给 `unpack` 报 `E_TYPE`。隔离复验合计 12 个主题、22 组示例预期和 602 组独立输入。最小构建不列出也不接受这两个查询，仍通过 9 个主题、18 组示例预期和 563 组独立输入。
+后续补验的 `unpack` 查询在 `638fa9d6` 仍未命中，复查该程序用 `8a62f94a` 的脚本。`861644a4` 增加[记录与数组对照](../../src/commands/explain/layout.xum)。在普通调试程序中用 `pack` 和 `unpack` 取得同一份电路，遍历全部 16 个四位输入，同时检查高位首字段、低位首元素和两路重新打包结果，数组误传给 `unpack` 报 `E_TYPE`。隔离复验合计 12 个主题、22 组示例预期和 602 组独立输入。最小构建不列出也不接受这两个查询，仍通过 9 个主题、18 组示例预期和 563 组独立输入。
 
 ## 技能试验中的补码和保留字查询
 
-`9c9e57ec` 能查 `signed`，但查 `sint` 或 `E_NAME` 时返回 `E_REQUEST`。在仓库根用开发程序重放[原始误用](missed/reserved.xdl)，首条命令预期退出 1：
+`9c9e57ec` 能查 `signed`，但查 `sint` 或 `E_NAME` 时返回 `E_REQUEST`。在仓库根用开发程序重放[原始误用](missed/reserved.xum)，首条命令预期退出 1：
 
 ```sh
-"$x" experiments/stage157/missed/reserved.xdl
+"$x" experiments/stage157/missed/reserved.xum
 out=$(mktemp -d)
-"$x" explain E_NAME > "$out/swap_halves.xdl"
-echo '{"inputs":{"word":171},"expect":{"q":186}}' | "$x" "$out/swap_halves.xdl" --sim -
+"$x" explain E_NAME > "$out/swap_halves.xum"
+echo '{"inputs":{"word":171},"expect":{"q":186}}' | "$x" "$out/swap_halves.xum" --sim -
 "$x" explain sint
 ```
 
@@ -94,10 +94,10 @@ echo '{"inputs":{"word":171},"expect":{"q":186}}' | "$x" "$out/swap_halves.xdl" 
 "$x" explain '+&'
 "$x" explain struct
 out=$(mktemp -d)
-"$x" explain sar > "$out/shift_word.xdl"
-echo '{"inputs":{"d":13,"flip":1},"expect":{"half":14,"bits_out":2}}' | "$x" "$out/shift_word.xdl" --sim -
+"$x" explain sar > "$out/shift_word.xum"
+echo '{"inputs":{"d":13,"flip":1},"expect":{"half":14,"bits_out":2}}' | "$x" "$out/shift_word.xum" --sim -
 ```
 
-`db0b220f` 记录误用，`4a1ca2fa` 让前两条查询复用加法和布局示例。第三条返回[移位与掩码电路](../../src/commands/explain/shift_word.xdl)。同宽字取反不能写 `~word` 或 `!word`，分别在原位置报 `E_SYNTAX` 和 `E_TYPE`。改成 `word ^ mask`，例如四位无符号字异或 15；对一位信号仍可用 `!`。静态分支和 `sync` 并排时，诊断提示把绑定放入同步块中。
+`db0b220f` 记录误用，`4a1ca2fa` 让前两条查询复用加法和布局示例。第三条返回[移位与掩码电路](../../src/commands/explain/shift_word.xum)。同宽字取反不能写 `~word` 或 `!word`，分别在原位置报 `E_SYNTAX` 和 `E_TYPE`。改成 `word ^ mask`，例如四位无符号字异或 15；对一位信号仍可用 `!`。静态分支和 `sync` 并排时，诊断提示把绑定放入同步块中。
 
 [隔离复测](#复查当前程序)在默认调试构建中通过 14 个主题、25 组示例预期和 910 组独立输入。比上次多 16 组固定掩码、32 组补码移位与动态掩码、4 组同步块内静态选择。最小构建只增加固定掩码 16 组，合计 10 个主题、19 组预期、835 组独立输入；拒绝缺少字运算的查询，也不提示调用不可用的 `explain invert`。

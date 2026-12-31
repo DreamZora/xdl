@@ -3,7 +3,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage66replay import OUTPUTS, PORTS, WARMUP, bits, packed, split, word
 
 HERE = Path(__file__).resolve().parent
@@ -78,7 +78,7 @@ def audit(rows, trace, commands, name, expected_accepts):
             if command != clean:
                 changes.append(dict(event=step, expected=clean, actual=command))
             require(command == commands[name].get(step), f"unexpected landing at {step}")
-            # XDL observes the architectural write stage through a separate bypass.
+            # Xumi observes the architectural write stage through a separate bypass.
             # None of the three physical faults is wired to that bypass.
             if pins["read_en"]:
                 raw = storage[address]

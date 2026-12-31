@@ -8,8 +8,8 @@ import re
 from tempfile import TemporaryDirectory
 
 from extensions.ice40.ram import arcs, paths
-from xdl_tools.coverage import decode, require
-from xdl_tools.project.manifest import digest
+from xumi_tools.coverage import decode, require
+from xumi_tools.project.manifest import digest
 from ..stage66route import PERIODS, SEEDS, sdc
 from ..stage66route.__main__ import inspect, rebuild
 from ..stage66route.audit import fixture
@@ -105,7 +105,7 @@ def run(routes, share):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--routes", type=Path, help="complete stage66route output with the violated case")
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--sources", type=Path, help="optional original PDF and source directory")
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
@@ -116,7 +116,7 @@ def main():
             rebuilt = rebuild(Path(tmp), args.compiler)
             require(rebuilt == decode((HERE.parent/"stage66route/results.json").read_bytes()),
                     "different 66a version, inputs or outputs")
-        out = run(args.routes or Path(tmp), Path(os.environ["XDL_ICE_ROOT"])/"share")
+        out = run(args.routes or Path(tmp), Path(os.environ["XUMI_ICE_ROOT"])/"share")
     if args.compare:
         require(out == decode(ARCHIVE.read_bytes()), "changed model inventory")
         print("68c matched 3 incomplete layouts, 1 timing violation and 2 model rejections")

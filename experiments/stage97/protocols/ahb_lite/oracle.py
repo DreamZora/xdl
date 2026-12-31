@@ -92,12 +92,12 @@ def sensor_rows():
 
 
 SENSOR = SimpleNamespace(
-    SOURCES=("capture_loop.xdl",),
+    SOURCES=("capture_loop.xum",),
     INPUTS={k: v for k, v in INPUTS.items() if not k.startswith("h")} | dict(arrive=1, sample=32),
     OUTPUTS={k: v for k, v in OUTPUTS.items() if not k.startswith("h")} |
             dict(htrans=2, hready=1, hresp=1, hrdata=32, latest=32, pending=1, consumed=8),
 )
-DUAL = SimpleNamespace(SOURCES=("dual.xdl",), INPUTS=targets.INPUTS, OUTPUTS=targets.OUTPUTS)
+DUAL = SimpleNamespace(SOURCES=("dual.xum",), INPUTS=targets.INPUTS, OUTPUTS=targets.OUTPUTS)
 
 # 1-based first visible differences for a premature and a missed consumption.
 SENSOR_FIRST = {

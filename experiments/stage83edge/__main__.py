@@ -6,7 +6,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from experiments.stage79c.edge.__main__ import collect as blink, digest
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from . import NAME, adder_source, map_cases, syntax_cases
 
 

@@ -1,19 +1,19 @@
 //! Keep the original location when adding nested instance and timing context.
 use std::collections::BTreeMap;
-use xdl::{project::Project, Error};
+use xumi::{project::Project, Error};
 
-const TOP: &str = "project:1/Pair.xdl";
-const LANE: &str = "project:1/Lane.xdl";
-const LEAF: &str = "project:1/counter.xdl";
-const PAIR: &str = include_str!("../examples/hierarchy/Pair.xdl");
-const COUNTER: &str = include_str!("../examples/counter/next.xdl");
+const TOP: &str = "project:1/Pair.xum";
+const LANE: &str = "project:1/Lane.xum";
+const LEAF: &str = "project:1/counter.xum";
+const PAIR: &str = include_str!("../examples/hierarchy/Pair.xum");
+const COUNTER: &str = include_str!("../examples/counter/next.xum");
 
 fn files() -> BTreeMap<String, String> {
     BTreeMap::from([
         (TOP.into(), PAIR.into()),
         (
             LANE.into(),
-            include_str!("../examples/hierarchy/Lane.xdl").into(),
+            include_str!("../examples/hierarchy/Lane.xum").into(),
         ),
         (LEAF.into(), COUNTER.into()),
     ])
@@ -81,13 +81,13 @@ fn default_parameters_and_related_port_survive_parent_context() {
 #[test]
 fn duplicate_declarations_refer_to_the_first_source_span() {
     let mut sources = files();
-    sources.insert("z.xdl".into(), format!("// moved\n{COUNTER}"));
+    sources.insert("z.xum".into(), format!("// moved\n{COUNTER}"));
     let bad = Project::default()
         .build(&sources, TOP, &Default::default())
         .unwrap_err();
     assert_eq!(bad.code, "E_MODULE");
-    check(&bad, "z.xdl", 2, LEAF, 1);
-    sources.remove("z.xdl");
+    check(&bad, "z.xum", 2, LEAF, 1);
+    sources.remove("z.xum");
     sources.insert(LEAF.into(), COUNTER.replace("reg count", "reg enable"));
     let bad = Project::default()
         .build(&sources, TOP, &Default::default())
@@ -100,7 +100,7 @@ fn duplicate_declarations_refer_to_the_first_source_span() {
 #[test]
 fn timing_conflicts_keep_both_constraints_and_the_bound_instance() {
     let sources = files();
-    let board = ("clock.xdlt", "timing for Pair {\n clock clk = 20ns\n}");
+    let board = ("clock.xumt", "timing for Pair {\n clock clk = 20ns\n}");
     let mut project = Project::default();
     let args = Default::default();
     let baseline = project
@@ -110,10 +110,10 @@ fn timing_conflicts_keep_both_constraints_and_the_bound_instance() {
         let local = format!("timing for {path} {{ clock clk = 10ns }}");
         for p in [&mut project, &mut Project::default()] {
             let error = p
-                .build_with_timing(&sources, TOP, &args, &[("other.xdlt", &local), board])
+                .build_with_timing(&sources, TOP, &args, &[("other.xumt", &local), board])
                 .unwrap_err();
             assert_eq!(error.code, "E_TIMING_CONFLICT");
-            check(&error, "other.xdlt", 1, board.0, 2);
+            check(&error, "other.xumt", 1, board.0, 2);
             instance(&error, path, width);
         }
     }
@@ -127,21 +127,21 @@ fn timing_conflicts_keep_both_constraints_and_the_bound_instance() {
 
 #[test]
 fn timing_ports_and_requirements_point_to_the_conflicting_origin() {
-    let board = ("board.xdlt", "timing for Counter {\n clock clk = 20ns\n output value relative rising(clk) min 0ns max 5ns\n}");
+    let board = ("board.xumt", "timing for Counter {\n clock clk = 20ns\n output value relative rising(clk) min 0ns max 5ns\n}");
     for (requirement, line) in [
         ("require hz(100000000) == frequency(clk)", 2),
         ("output value relative rising(clk) min 0ns max 6ns", 3),
     ] {
         let other = format!("timing for Counter {{ {requirement} }}");
-        let error = xdl::compile_with_timing(
+        let error = xumi::compile_with_timing(
             LEAF,
             COUNTER,
             &Default::default(),
-            &[("z.xdlt", &other), board],
+            &[("z.xumt", &other), board],
         )
         .unwrap_err();
         assert_eq!(error.code, "E_TIMING_CONFLICT");
-        check(&error, "z.xdlt", 1, board.0, line);
+        check(&error, "z.xumt", 1, board.0, line);
         instance(&error, "Counter", 4);
     }
 }

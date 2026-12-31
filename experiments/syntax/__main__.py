@@ -1,4 +1,4 @@
-"""Elaborate an XDL top and its explicit module libraries."""
+"""Elaborate a Xumi top and its explicit module libraries."""
 
 import argparse
 from pathlib import Path
@@ -12,12 +12,12 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("source", type=Path)
     cli.add_argument("--lib", type=Path, action="append", default=[], metavar="FILE",
-                     help="additional XDL module (repeat for each source)")
+                     help="additional Xumi module (repeat for each source)")
     cli.add_argument("--emit", choices=(*TARGETS, "ir", "signature"), default="rtl",
                      help="SystemVerilog (rtl or sv, default), Verilog-2001 (v), "
                           "Yosys RTLIL (rtlil), structural cells (gates), or JSON IR / signature")
     cli.add_argument("--no-source-comments", dest="comments", action="store_false",
-                     help="omit XDL source locations from Verilog and SystemVerilog")
+                     help="omit Xumi source locations from Verilog and SystemVerilog")
     cli.add_argument("--sim-rtl", action="store_true", help="allow simulation-only dual-edge RTL")
     cli.add_argument("-P", dest="params", metavar="NAME=VALUE", action="append", default=[])
     cli.add_argument("-o", "--output", type=Path)

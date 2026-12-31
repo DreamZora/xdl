@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import shutil
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage5.runner import edit
 from ..stage7d.measure import digest
 from ..syntax.verify_rtl import run
@@ -13,8 +13,8 @@ from .closure import BOTH, DRAIN, RX, TX, closure, complete, delivered_all, flig
 
 HERE = Path(__file__).resolve().parent
 EXAMPLES = HERE.parents[1]/"examples"
-SOURCES = ["stage65/RestartMeter.xdl", "stage65/RestartFence.xdl",
-           "stage64/EventQueue.xdl", "stage61/Toggle.xdl"]
+SOURCES = ["stage65/RestartMeter.xum", "stage65/RestartFence.xum",
+           "stage64/EventQueue.xum", "stage61/Toggle.xum"]
 
 
 def prepare(work, compiler, case):
@@ -23,9 +23,9 @@ def prepare(work, compiler, case):
     for path in SOURCES:
         src = EXAMPLES/path
         text = src.read_text()
-        if case == "ghost" and src.name == "RestartMeter.xdl":
+        if case == "ghost" and src.name == "RestartMeter.xum":
             text = edit(text, "offer = offer & !fence.tx_busy", "offer = offer")
-        if case == "deadlock" and src.name == "RestartFence.xdl":
+        if case == "deadlock" and src.name == "RestartFence.xum":
             for side in ("tx", "rx"):
                 old = f"next {side}_response = {side}_peer"
                 text = edit(text, old, old + f" & !{side}_request")
@@ -52,7 +52,7 @@ def prepare(work, compiler, case):
 
 
 def replay(work, command, dut, label, steps, start=None):
-    """Compare every observable bit before and after each step with the XDL interpreter."""
+    """Compare every observable bit before and after each step with the Xumi interpreter."""
     vectors = []
     state = sent = received = accepted = delivered = 0
     history = [state]
@@ -147,7 +147,7 @@ def run_case(work, compiler, case):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()

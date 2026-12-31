@@ -19,7 +19,7 @@ def probes(top, fmt):
              if "DFF" in c["type"]}
     pins = {"Q": [], "D": [], "E": []}
     for address in range(5):
-        name = f"xdl$cache${address}" if fmt == "gates" else f"cache[{address}]"
+        name = f"xumi$cache${address}" if fmt == "gates" else f"cache[{address}]"
         bits = top["netnames"][name]["bits"]
         require(len(bits) == 13, (fmt, name))
         for bit in bits:

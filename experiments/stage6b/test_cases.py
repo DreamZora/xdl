@@ -13,7 +13,7 @@ class Traces(unittest.TestCase):
             "level_reversed": 59,
         }
         self.assertEqual([case.name for case in CASES], list(expected))
-        self.assertEqual({case.source for case in CASES[:7]}, set(CLOCKS.glob("*.xdl")))
+        self.assertEqual({case.source for case in CASES[:7]}, set(CLOCKS.glob("*.xum")))
         for case in CASES:
             with self.subTest(name=case.name):
                 self.assertIn(f"module {case.top}(", case.source.read_text())

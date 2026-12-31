@@ -5,8 +5,8 @@
 ```sh
 cargo build --release --locked
 python3 -m unittest experiments.orc.test_measure
-python3 -m experiments.orc.measure --compiler target/release/xdl --rounds 1 --repeats 1 2 --csv /tmp/smoke.csv
-taskset -c 13 python3 -m experiments.orc.measure --compiler target/release/xdl --csv /tmp/replay.csv
+python3 -m experiments.orc.measure --compiler target/release/xumi --rounds 1 --repeats 1 2 --csv /tmp/smoke.csv
+taskset -c 13 python3 -m experiments.orc.measure --compiler target/release/xumi --csv /tmp/replay.csv
 ```
 
 默认每档 7 轮。按电路和长度分组，组内每轮用种子 42 的伪随机序列打乱三条路径顺序。终端显示编译器路径、SHA-256 和各列中位数，CSV 保留全部逐轮数据。每轮每条路径使用独立目录，不清操作系统页缓存。退出码异常、超时、输出不符、缺行、多行、缺少结束记录或编译器摘要改变均中断汇总。
@@ -23,7 +23,7 @@ taskset -c 13 python3 -m experiments.orc.measure --compiler target/release/xdl -
 
 三条路径只接收输入。父进程逐字节核对统一的 JSONL 输出，含样本序号、沿前、沿后、结束记录。结束记录的 `checked=0` 表示模型自身没拿到预期。组合电路和有状态电路首拍的沿前值为空。每次重放都重新施加第一拍同步复位，保留复位沿前观测。特别是 Fifo2 要用前一组末尾的队列状态和当前 `ready_out` 计算 `ready_in`。第二组完整重放开头，队列满且下游暂停，沿前应见 `ready_in=0`、`valid_out=1`、`data_out=168`，沿后清空。编辑后第一条结果必须变化，若沿用旧模型会立刻失败。
 
-- `interpreter` 启动 `xdl --sim -`，从标准输入读 JSONL。
+- `interpreter` 启动 `xumi --sim -`，从标准输入读 JSONL。
 - `orc` 用同一编译器生成 IR，启动 Python，调用 LLVM ORC 编译，逐条读取 JSONL 并调用本机函数。
 - `rtl` 生成 SystemVerilog，先用 `iverilog -g2012 -tnull` 单独解析，再编译测试台并启动 `vvp`，读取打包的二进制数字串。测试台在上升沿前后各等待稳定，X/Z 不能匹配二态数值。本项只计一种 RTL，双格式正确性另验。
 
@@ -38,7 +38,7 @@ taskset -c 13 python3 -m experiments.orc.measure --compiler target/release/xdl -
 
 ## 6b 首轮结果
 
-2026-12-24 使用 [xdl 0.3.0 静态候选](../../docs/stage-6b.md)运行上述默认 7 轮，编译器源码为 `0c49232eab26`。Ryzen 9 7945HX，Linux x86-64，固定逻辑 CPU 13，Python 3.14.4，LLVM 21.1.8，Icarus 12.0。共 [189 条逐轮记录](../../docs/measurements/stage-6b-orc.csv)，所有原始、复用和编辑后结果均与独立预期相符。下表是各轮 `total_ms` 的中位数，单位 ms。样本列仅计复用段，计时包含最初两条和编译成本。
+2026-12-24 使用 [xumi 0.3.0 静态候选](../../docs/stage-6b.md)运行上述默认 7 轮，编译器源码为 `0c49232eab26`。Ryzen 9 7945HX，Linux x86-64，固定逻辑 CPU 13，Python 3.14.4，LLVM 21.1.8，Icarus 12.0。共 [189 条逐轮记录](../../docs/measurements/stage-6b-orc.csv)，所有原始、复用和编辑后结果均与独立预期相符。下表是各轮 `total_ms` 的中位数，单位 ms。样本列仅计复用段，计时包含最初两条和编译成本。
 
 | 负载 | 样本 | Rust 解释器 | ORC 实验 | SV + Icarus |
 | --- | ---: | ---: | ---: | ---: |

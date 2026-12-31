@@ -9,7 +9,7 @@ from . import DESIGN, PROJECT
 
 
 def observe(compiler):
-    command = [compiler, *PROJECT, "--timing", DESIGN/"resets.xdlt", "--emit", "timing"]
+    command = [compiler, *PROJECT, "--timing", DESIGN/"resets.xumt", "--emit", "timing"]
     row = subprocess.run(command, capture_output=True, text=True, timeout=30)
     record = dict(compiler=digest(compiler), args=[str(i) for i in command[1:]], status=row.returncode,
                   stderr=row.stderr, output=json.loads(row.stdout) if row.returncode == 0 else row.stdout)
@@ -31,7 +31,7 @@ def check(record):
         require(item["active_high"] is polarity and item["register_bits"] == count
                 and item["clocked_memories"] == 0, item)
         origin, = item["sources"]
-        require((origin["file"], origin["line"], origin["column"]) == (str(DESIGN/"resets.xdlt"), line, 5), origin)
+        require((origin["file"], origin["line"], origin["column"]) == (str(DESIGN/"resets.xumt"), line, 5), origin)
     return budgets
 
 

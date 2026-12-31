@@ -1,4 +1,4 @@
-"""Evaluate the bounded type argument before invoking the real XDL compiler."""
+"""Evaluate the bounded type argument before invoking the real Xumi compiler."""
 import argparse
 from collections import Counter
 from itertools import product
@@ -39,7 +39,7 @@ def prepare(work, name, variant):
     files = {}
     if name == "mixed":
         top = "mixed"
-        files["mixed.xdl"] = (HERE / "mixed.xdl").read_text()
+        files["mixed.xum"] = (HERE / "mixed.xum").read_text()
         kinds, extra, params = ["Mark", "Flags"], 1, {}
         inputs, outputs, rows = mixed()
     elif name == "sort":
@@ -49,15 +49,15 @@ def prepare(work, name, variant):
         inputs, outputs, rows = sorting()
     else:
         top = "stream"
-        file = "inline.xdl" if variant == "inline" else "stream.xdl"
-        files["stream.xdl"] = (HERE / "flow" / file).read_text()
+        file = "inline.xum" if variant == "inline" else "stream.xum"
+        files["stream.xum"] = (HERE / "flow" / file).read_text()
         kinds, extra = ["Mark"], int(name.removeprefix("stream"))
         params = dict(K=extra)
         inputs, outputs, rows = flow.inputs(extra), flow.outputs(extra), flow.vectors(extra)
     if variant == "inline":
         kinds = []
     for kind in kinds:
-        leaf = f"frame_{kind.lower()}.xdl"
+        leaf = f"frame_{kind.lower()}.xum"
         if variant == "generic":
             files[leaf] = render(kind)
         elif variant == "derived":
@@ -143,7 +143,7 @@ def resize(work, exe):
     reference = None
     for variant in ("plain", "query", "derived", "generic"):
         prepare(work, "sort", variant)
-        leaf = work / "frame_pair.xdl"
+        leaf = work / "frame_pair.xum"
         text = (SOURCE if variant == "generic" else leaf).read_text()
         wider = text.replace("upper: uint[5]", "upper: uint[6]")
         leaf.write_text(specialize(wider, "Pair") if variant == "generic" else wider)
@@ -177,11 +177,11 @@ def main():
         raw = call(work, exe, SOURCE, "--emit", "signature", fails=True)
         require("E_SYNTAX" in raw, raw)
         report["not_native"] = raw.replace(str(SOURCE), SOURCE.name)
-        (work / "frame_pair.xdl").write_text(render())
-        legacy = call(work, old, "frame_pair.xdl", "--emit", "signature", fails=True)
+        (work / "frame_pair.xum").write_text(render())
+        legacy = call(work, old, "frame_pair.xum", "--emit", "signature", fails=True)
         require("E_CALL" in legacy and "$packed_width" in legacy, legacy)
         report["old_query"] = legacy
-        invalid = call(work, exe, HERE / "derived/frame_pair.xdl", "-P", "SIZE=9",
+        invalid = call(work, exe, HERE / "derived/frame_pair.xum", "-P", "SIZE=9",
                        "--emit", "signature", fails=True)
         require("E_PARAM" in invalid and "SIZE" in invalid, invalid)
         report["override"] = invalid.replace(str(HERE), ".")

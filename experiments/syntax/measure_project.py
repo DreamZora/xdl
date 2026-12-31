@@ -13,7 +13,7 @@ ROUNDS = 101
 
 def snapshots():
     base = {file: (ROOT / file).read_text() for file in (
-        "examples/hierarchy/Pair.xdl", "examples/hierarchy/Lane.xdl", "examples/counter/next.xdl"
+        "examples/hierarchy/Pair.xum", "examples/hierarchy/Lane.xum", "examples/counter/next.xum"
     )}
     top, _, leaf = base
     swap = base[top].replace("run = en_a", "run = !en_a")

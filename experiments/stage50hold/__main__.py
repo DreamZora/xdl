@@ -20,14 +20,14 @@ from .oracle import FAULTS, WIDTHS
 
 
 def setup(work, design, mode, name):
-    paths = [Path("Ledger.xdl")]
+    paths = [Path("Ledger.xum")]
     text, fault = inject(design, mode, name)
     (work / paths[0]).write_text(text)
     cmd = [str(paths[0])]
     if mode == "ordinary":
         (work / LIB).mkdir(parents=True)
         for member in ("product", *MEMBERS):
-            path = LIB / (member + ".xdl")
+            path = LIB / (member + ".xum")
             (work / path).write_bytes((ROOT / path).read_bytes())
             paths.append(path)
         cmd += ["--library", IMPORT]
@@ -90,7 +90,7 @@ def run_one(design, mode, name, paths, first, quick):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--jit", type=Path, required=True)
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--jobs", type=int, choices=range(1, 9), default=4)

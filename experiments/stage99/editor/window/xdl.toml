@@ -1,4 +1,0 @@
-version = 1
-top = "watch"
-source = "watch.xdl"
-libs = ["limit.xdl"]

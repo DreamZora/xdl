@@ -13,8 +13,8 @@ from . import HERE, ORDER, command, material, vectors
 from .freeze import content, freeze
 
 PHASES = ("first", "final")
-TEMPLATE = {"mask": {"Mask.xdl", "Store.xdl"}, "bus": {"Join.xdl", "Slot.xdl"},
-            "sign": {"Dot.xdl", "Tile.xdl"}, "last": {"Cursor.xdl", "Readout.xdl"}}
+TEMPLATE = {"mask": {"Mask.xum", "Store.xum"}, "bus": {"Join.xum", "Slot.xum"},
+            "sign": {"Dot.xum", "Tile.xum"}, "last": {"Cursor.xum", "Readout.xum"}}
 
 
 def delta(base, proposal):
@@ -42,16 +42,17 @@ def shape(ir):
     return ir["top"], shape
 
 
-def score(task, draft, compiler):
-    base = material(task)
+def score(task, draft, compiler, *, sealed=False):
+    base = material(task, sealed=sealed)
     changed = delta(base, draft)
-    record = dict(files=changed, outside=sorted(changed.keys()-TEMPLATE[task]))
+    editable = {Path(p).with_suffix(".xdl").name for p in TEMPLATE[task]} if sealed else TEMPLATE[task]
+    record = dict(files=changed, outside=sorted(changed.keys()-editable))
     hidden = content(task, True)
-    with TemporaryDirectory(prefix="xdl-repair-") as tmp:
+    with TemporaryDirectory(prefix="xumi-repair-") as tmp:
         root = Path(tmp)
         inputs = root/"hidden.jsonl"
         inputs.write_text(hidden)
-        cmd = [compiler, *command(task)]
+        cmd = [compiler, *command(task, sealed=sealed)]
 
         def compile_ir(files):
             for path, value in files.items():
@@ -88,7 +89,8 @@ def score(task, draft, compiler):
 
 def grade(name, folder, compiler):
     task = name.split("-")[0]
-    base = material(task)
+    sealed = folder.resolve() == (HERE/"answers"/name).resolve()
+    base = material(task, sealed=sealed)
     session = json.loads((folder/"session.json").read_text())
     if session["extra_files"] or session["changed_tools"]:
         raise ValueError(f"unexpected files in {name}")
@@ -111,7 +113,7 @@ def grade(name, folder, compiler):
             grades[phase] = dict(result="timeout")
             continue
         try:
-            report, elapsed = score(task, answer, compiler)
+            report, elapsed = score(task, answer, compiler, sealed=sealed)
         except subprocess.TimeoutExpired:
             report, elapsed = dict(result="tool_timeout"), None
         grades[phase] = report | dict(score_wait_ns=elapsed)
@@ -120,7 +122,7 @@ def grade(name, folder, compiler):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--answers", type=Path, default=HERE/"answers")
     cli.add_argument("--json", type=Path)
     cli.add_argument("--verify", action="store_true", help="compare with sealed grades except timing and compiler ID")

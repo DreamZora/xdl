@@ -21,16 +21,16 @@ triple=x86_64-unknown-linux-gnu
 out=target/stage7d
 mkdir -p "$out"
 export RUSTFLAGS="-C target-feature=+crt-static"
-cargo build --locked --release --target "$triple" --bin xdl --example profile_replay --example measure_uart
+cargo build --locked --release --target "$triple" --bin xumi --example profile_replay --example measure_uart
 cargo build --locked --release --target "$triple" --features profile-replay --target-dir target/profiled --example profile_replay
 dir=target/$triple/release
 python3 -m unittest discover -s experiments/stage7d -t .
-python3 -m experiments.stage7c --compiler "$dir/xdl" --json "$out/uart-check.json"
+python3 -m experiments.stage7c --compiler "$dir/xumi" --json "$out/uart-check.json"
 taskset -c 13 "$dir/examples/measure_uart" > "$out/uart-edits.csv"
-taskset -c 13 python3 -m experiments.stage7c.measure --compiler "$dir/xdl" --csv "$out/uart-latency.csv"
-taskset -c 13 python3 -m experiments.stage7d.measure --compiler "$dir/xdl" --build-cpus 10-13 --csv "$out/replay.csv"
-taskset -c 13 python3 -m experiments.stage7d.edits --compiler "$dir/xdl" --csv "$out/edits.csv"
-taskset -c 13 python3 -m experiments.stage7d.profile --compiler "$dir/xdl" --ordinary "$dir/examples/profile_replay" --instrumented "target/profiled/$triple/release/examples/profile_replay" --csv "$out/profile.csv"
+taskset -c 13 python3 -m experiments.stage7c.measure --compiler "$dir/xumi" --csv "$out/uart-latency.csv"
+taskset -c 13 python3 -m experiments.stage7d.measure --compiler "$dir/xumi" --build-cpus 10-13 --csv "$out/replay.csv"
+taskset -c 13 python3 -m experiments.stage7d.edits --compiler "$dir/xumi" --csv "$out/edits.csv"
+taskset -c 13 python3 -m experiments.stage7d.profile --compiler "$dir/xumi" --ordinary "$dir/examples/profile_replay" --instrumented "target/profiled/$triple/release/examples/profile_replay" --csv "$out/profile.csv"
 ```
 
 快速检查时，三条 `stage7d` 命令分别加 `--rounds 1`，`stage7c.measure` 加 `--rounds 1 --bursts 1`。结果仅作冒烟。
@@ -52,14 +52,14 @@ taskset -c 13 python3 -m experiments.stage7d.profile --compiler "$dir/xdl" --ord
 set -e
 extra=target/stage7d-extended
 mkdir -p "$extra"
-taskset -c 13 python3 -m experiments.stage7d.measure --suite extended --compiler "$dir/xdl" --build-cpus 10-13 --csv "$extra/replay.csv"
-taskset -c 13 python3 -m experiments.stage7d.profile --suite extended --compiler "$dir/xdl" --ordinary "$dir/examples/profile_replay" --instrumented "target/profiled/$triple/release/examples/profile_replay" --csv "$extra/profile.csv"
+taskset -c 13 python3 -m experiments.stage7d.measure --suite extended --compiler "$dir/xumi" --build-cpus 10-13 --csv "$extra/replay.csv"
+taskset -c 13 python3 -m experiments.stage7d.profile --suite extended --compiler "$dir/xumi" --ordinary "$dir/examples/profile_replay" --instrumented "target/profiled/$triple/release/examples/profile_replay" --csv "$extra/profile.csv"
 python3 -m experiments.stage7d.summary --suite extended "$extra"
 ```
 
 ## 7d.2a 交互与批量输出
 
-本阶段仅比较 XDL CLI。Linux 上需要 Rust、Python 3.10+、GNU time、Git、taskset。沿用静态构建。旧版 `104d9be11075`、共用缓冲试验版 `595407600887` 与最终分开路径版 `c60232d7d34d` 分别保留。用空目录运行。交互及传输以 `--rounds 1` 冒烟，配对编辑用 `--rounds 4`。正式汇总会拒绝缩减样本。构建只需每版各做一次。
+本阶段仅比较 Xumi CLI。Linux 上需要 Rust、Python 3.10+、GNU time、Git、taskset。沿用静态构建。旧版 `104d9be11075`、共用缓冲试验版 `595407600887` 与最终分开路径版 `c60232d7d34d` 分别保留。用空目录运行。交互及传输以 `--rounds 1` 冒烟，配对编辑用 `--rounds 4`。正式汇总会拒绝缩减样本。构建只需每版各做一次。
 
 ```sh
 set -e
@@ -68,10 +68,10 @@ triple=x86_64-unknown-linux-gnu
 export RUSTFLAGS="-C target-feature=+crt-static"
 mkdir -p "$out/old"
 git archive 104d9be11075 | tar -xC "$out/old"
-(cd "$out/old" && cargo build --locked --release --target "$triple" --bin xdl)
-cargo build --locked --release --target "$triple" --bin xdl
-old="$out/old/target/$triple/release/xdl"
-new="$PWD/target/$triple/release/xdl"
+(cd "$out/old" && cargo build --locked --release --target "$triple" --bin xumi)
+cargo build --locked --release --target "$triple" --bin xumi
+old="$out/old/target/$triple/release/xumi"
+new="$PWD/target/$triple/release/xumi"
 taskset -c 13 python3 -m experiments.stage7d.interactive --baseline "$old" --candidate "$new" --csv "$out/interactive.csv"
 taskset -c 13 python3 -m experiments.stage7d.interactive --baseline "$old" --candidate "$new" --rounds 1010 --csv "$out/interactive-repeat.csv"
 taskset -c 13 python3 -m experiments.stage7d.transport --baseline "$old" --candidate "$new" --batch-size 256 --csv "$out/transport.csv"
@@ -105,10 +105,10 @@ for side in old new; do
     git archive "$rev" | tar -xC "$out/$side"
     (
         cd "$out/$side"
-        cargo build --release --locked --target "$triple" --bin xdl --example profile_replay
+        cargo build --release --locked --target "$triple" --bin xumi --example profile_replay
         cargo build --release --locked --target "$triple" --target-dir target/profiled \
             --features profile-replay --example profile_replay
-        cp "target/$triple/release/xdl" .
+        cp "target/$triple/release/xumi" .
         cp "target/$triple/release/examples/profile_replay" .
         cp "target/profiled/$triple/release/examples/profile_replay" profile_instrumented
     )
@@ -122,13 +122,13 @@ taskset -c 13 python3 -m experiments.stage7d.sampling \
 for rounds in 101 1010; do
     name=interactive
     if [ "$rounds" = 1010 ]; then name=interactive-repeat; fi
-    taskset -c 13 python3 -m experiments.stage7d.interactive --baseline "$old/xdl" \
-        --candidate "$new/xdl" --rounds "$rounds" --csv "$out/$name.csv"
+    taskset -c 13 python3 -m experiments.stage7d.interactive --baseline "$old/xumi" \
+        --candidate "$new/xumi" --rounds "$rounds" --csv "$out/$name.csv"
 done
-taskset -c 13 python3 -m experiments.stage7d.transport --baseline "$old/xdl" \
-    --candidate "$new/xdl" --batch-size 256 --rounds 7 --csv "$out/transport.csv"
-taskset -c 13 python3 -m experiments.stage7d.edits --baseline "$old/xdl" \
-    --compiler "$new/xdl" --rounds 404 --csv "$out/edits-paired.csv"
+taskset -c 13 python3 -m experiments.stage7d.transport --baseline "$old/xumi" \
+    --candidate "$new/xumi" --batch-size 256 --rounds 7 --csv "$out/transport.csv"
+taskset -c 13 python3 -m experiments.stage7d.edits --baseline "$old/xumi" \
+    --compiler "$new/xumi" --rounds 404 --csv "$out/edits-paired.csv"
 python3 -m experiments.stage7d.sampling --summary "$out/sampling.csv"
 python3 -m experiments.stage7d.summary_2a "$out"
 ```
@@ -145,7 +145,7 @@ python3 -m experiments.stage7d.summary_2a "$saved"
 
 ## 7d.2c 定宽运算
 
-先运行 `cargo test --locked --test fixed_width`，再运行 `python3 -m experiments.stage7d.widths --compiler target/release/xdl`。后者需要 Python 3.10+、Icarus 与已构建的 Rust release，使用独立整数预期核对隐式单步、显式事件及两种 RTL，并注入丢进位错误。
+先运行 `cargo test --locked --test fixed_width`，再运行 `python3 -m experiments.stage7d.widths --compiler target/release/xumi`。后者需要 Python 3.10+、Icarus 与已构建的 Rust release，使用独立整数预期核对隐式单步、显式事件及两种 RTL，并注入丢进位错误。
 
 [采样脚本](sampling.py)的 `--arithmetic` 要求两版都保留完整的槽位轨迹，另记录 `arithmetic` 并报告求值耗时。7d.2b 没有此字段，按其实现记作 `biguint`。普通版和插桩版的标记必须一致。十组固定电路里，Adder65 应走 `u128`，其余九组走 `u64`。复核[验收报告](../../docs/stage-7d2c.md)中的原始数据可用以下命令。
 
@@ -169,40 +169,40 @@ for side in old new; do
     git archive "$rev" | tar -xC "$out/$side"
     (
         cd "$out/$side"
-        cargo build --release --locked --target "$triple" --bin xdl --example profile_replay
+        cargo build --release --locked --target "$triple" --bin xumi --example profile_replay
         cargo build --release --locked --target "$triple" --target-dir target/profiled \
             --features profile-replay --example profile_replay
-        cp "target/$triple/release/xdl" .
+        cp "target/$triple/release/xumi" .
         cp "target/$triple/release/examples/profile_replay" .
         cp "target/profiled/$triple/release/examples/profile_replay" profile_instrumented
     )
 done
 old=$out/old
 new=$out/new
-python3 -m experiments.stage7d.widths --compiler "$old/xdl"
-python3 -m experiments.stage7d.widths --compiler "$new/xdl"
+python3 -m experiments.stage7d.widths --compiler "$old/xumi"
+python3 -m experiments.stage7d.widths --compiler "$new/xumi"
 for rounds in 101 1010; do
     name=interactive
     if [ "$rounds" = 1010 ]; then name=interactive-repeat; fi
-    taskset -c 13 python3 -m experiments.stage7d.interactive --baseline "$old/xdl" \
-        --candidate "$new/xdl" --rounds "$rounds" --csv "$out/$name.csv"
+    taskset -c 13 python3 -m experiments.stage7d.interactive --baseline "$old/xumi" \
+        --candidate "$new/xumi" --rounds "$rounds" --csv "$out/$name.csv"
 done
 taskset -c 13 python3 -m experiments.stage7d.sampling --arithmetic \
     --baseline "$old/profile_replay" --candidate "$new/profile_replay" \
     --baseline-profile "$old/profile_instrumented" --candidate-profile "$new/profile_instrumented" \
     --rounds 10 --csv "$out/sampling.csv"
-taskset -c 13 python3 -m experiments.stage7d.transport --baseline "$old/xdl" \
-    --candidate "$new/xdl" --batch-size 256 --rounds 7 --csv "$out/transport.csv"
-taskset -c 13 python3 -m experiments.stage7d.edits --baseline "$old/xdl" \
-    --compiler "$new/xdl" --rounds 404 --csv "$out/edits-paired.csv"
+taskset -c 13 python3 -m experiments.stage7d.transport --baseline "$old/xumi" \
+    --candidate "$new/xumi" --batch-size 256 --rounds 7 --csv "$out/transport.csv"
+taskset -c 13 python3 -m experiments.stage7d.edits --baseline "$old/xumi" \
+    --compiler "$new/xumi" --rounds 404 --csv "$out/edits-paired.csv"
 mkdir -p "$out/recheck"
-taskset -c 13 python3 -m experiments.stage7d.profile --compiler "$new/xdl" \
+taskset -c 13 python3 -m experiments.stage7d.profile --compiler "$new/xumi" \
     --ordinary "$new/profile_replay" --instrumented "$new/profile_instrumented" \
     --rounds 7 --csv "$out/recheck/profile.csv"
 taskset -c 13 python3 -m experiments.stage7d.paired --baseline "$old/profile_replay" \
     --candidate "$new/profile_replay" --csv "$out/recheck/paired.csv"
-taskset -c 13 python3 -m experiments.stage7d.edits --baseline "$old/xdl" \
-    --compiler "$new/xdl" --rounds 404 --csv "$out/recheck/edits-paired.csv"
+taskset -c 13 python3 -m experiments.stage7d.edits --baseline "$old/xumi" \
+    --compiler "$new/xumi" --rounds 404 --csv "$out/recheck/edits-paired.csv"
 python3 -m experiments.stage7d.summary_2c "$out"
 python3 -m experiments.stage7d.summary_2a "$out"
 ```
@@ -240,7 +240,7 @@ for side in old compact compiled nested new; do
     (
         cd "$out/$side"
         set -- --example profile_replay
-        if [ "$side" = old ] || [ "$side" = new ]; then set -- "$@" --bin xdl; fi
+        if [ "$side" = old ] || [ "$side" = new ]; then set -- "$@" --bin xumi; fi
         cargo build --release --locked --target "$triple" "$@"
         cp "target/$triple/release/examples/profile_replay" .
         if [ "$side" = compiled ] || [ "$side" = new ]; then
@@ -248,7 +248,7 @@ for side in old compact compiled nested new; do
                 -C link-arg=-Wl,--sort-section=name
             cp "target/$triple/release/examples/profile_replay" "$out/sorted-$side"
         fi
-        if [ "$side" = old ] || [ "$side" = new ]; then cp "target/$triple/release/xdl" .; fi
+        if [ "$side" = old ] || [ "$side" = new ]; then cp "target/$triple/release/xumi" .; fi
         if [ "$side" = new ]; then
             cargo build --release --locked --target "$triple" --target-dir target/profiled \
                 --features profile-replay --example profile_replay
@@ -259,14 +259,14 @@ done
 unset RUSTFLAGS
 old=$out/old
 new=$out/new
-for compiler in "$old/xdl" "$new/xdl"; do
+for compiler in "$old/xumi" "$new/xumi"; do
     python3 -m experiments.stage7d.widths --compiler "$compiler"
 done
 for rounds in 101 1010; do
     name=interactive
     if [ "$rounds" = 1010 ]; then name=interactive-repeat; fi
-    taskset -c 13 python3 -m experiments.stage7d.interactive --baseline "$old/xdl" \
-        --candidate "$new/xdl" --rounds "$rounds" --csv "$out/$name.csv"
+    taskset -c 13 python3 -m experiments.stage7d.interactive --baseline "$old/xumi" \
+        --candidate "$new/xumi" --rounds "$rounds" --csv "$out/$name.csv"
 done
 for name in layout-default layout-compiled layout-new layout-paired; do
     case "$name" in
@@ -292,13 +292,13 @@ for name in compact compiled cache dispatch retained overall; do
 done
 taskset -c 13 python3 -m experiments.stage7d.reuse --probe "$new/profile_replay" \
     --rounds 10 --csv "$out/reuse.csv"
-taskset -c 13 python3 -m experiments.stage7d.transport --baseline "$old/xdl" \
-    --candidate "$new/xdl" --rounds 7 --batch-size 256 --csv "$out/transport.csv"
-taskset -c 13 python3 -m experiments.stage7d.edits --baseline "$old/xdl" \
-    --compiler "$new/xdl" --rounds 404 --csv "$out/edits-paired.csv"
+taskset -c 13 python3 -m experiments.stage7d.transport --baseline "$old/xumi" \
+    --candidate "$new/xumi" --rounds 7 --batch-size 256 --csv "$out/transport.csv"
+taskset -c 13 python3 -m experiments.stage7d.edits --baseline "$old/xumi" \
+    --compiler "$new/xumi" --rounds 404 --csv "$out/edits-paired.csv"
 mkdir -p "$out/profile"
 for suite in base extended; do
-    taskset -c 13 python3 -m experiments.stage7d.profile --compiler "$new/xdl" \
+    taskset -c 13 python3 -m experiments.stage7d.profile --compiler "$new/xumi" \
         --ordinary "$new/profile_replay" --instrumented "$new/profile_instrumented" \
         --suite "$suite" --rounds 7 --csv "$out/profile/$suite.csv"
 done
@@ -318,8 +318,8 @@ python3 -m experiments.stage7d.summary_2e "$saved"
 python3 -m experiments.stage7d.summary_2a "$saved"
 python3 -m unittest experiments.stage7d.test_long_session
 cargo test --locked --test session_v1 --test replay_bundle --test error_context
-cargo build --locked --release --bin xdl
-python3 -m experiments.stage7d.check_bundles --compiler target/release/xdl
+cargo build --locked --release --bin xumi
+python3 -m experiments.stage7d.check_bundles --compiler target/release/xumi
 ```
 
 [错误包回归](check_bundles.py)独立于计时。在同一进程内编辑 150 次，保存实际失败输入，轮流改动一个源文件、约束或激励，核对 `E_STALE`，并换到空目录独立重放。[长会话](long_session.py)分别在两份独立目录执行同等写入和请求，每轮 25 次，初次构建单列。`--rounds` 取不小于 4 的偶数，保证同类编辑冷热在先次数相同。`--summary` 可单独检查任一长会话 CSV 和同名 JSON。
@@ -336,14 +336,14 @@ for rev in b5d739f36023 e91e22d59eba cbf390b34b09; do
     git archive "$rev" | tar -xC "$out/$rev"
     (
         cd "$out/$rev"
-        RUSTFLAGS="-C target-feature=+crt-static" cargo build --release --locked --target "$triple" --bin xdl
-        cp "target/$triple/release/xdl" .
+        RUSTFLAGS="-C target-feature=+crt-static" cargo build --release --locked --target "$triple" --bin xumi
+        cp "target/$triple/release/xumi" .
     )
 done
-old=$out/b5d739f36023/xdl
-new=$out/cbf390b34b09/xdl
+old=$out/b5d739f36023/xumi
+new=$out/cbf390b34b09/xumi
 python3 -m experiments.stage7d.check_bundles --compiler "$new"
-taskset -c "$cpu" python3 -m experiments.stage7d.interactive --baseline "$old" --candidate "$out/e91e22d59eba/xdl" --rounds 1010 --csv "$out/before.csv"
+taskset -c "$cpu" python3 -m experiments.stage7d.interactive --baseline "$old" --candidate "$out/e91e22d59eba/xumi" --rounds 1010 --csv "$out/before.csv"
 taskset -c "$cpu" python3 -m experiments.stage7d.long_session --compiler "$new" --rounds 6 --csv "$out/long-session.csv"
 taskset -c "$cpu" python3 -m experiments.stage7d.long_session --compiler "$new" --rounds 40 --csv "$out/long-repeat.csv"
 taskset -c "$cpu" python3 -m experiments.stage7d.interactive --baseline "$old" --candidate "$new" --rounds 101 --csv "$out/interactive.csv"
@@ -358,32 +358,32 @@ python3 -m experiments.stage7d.summary_2a "$out"
 
 本节用当前仓库的编译器。上面的 7d 历史版本和测量数据均不含镜像。运行 `cargo test --locked --test storage_session` 可复核[两种会话、镜像替换及错误包](../../tests/storage_session.rs)。
 
-- XDL 用 `init CODE` 引用逻辑名。命令行可重复指定 `--image CODE=code.hex`。固定文件会话 `--session` 在启动时绑定路径，每次构建重读文件。V1 每行给出完整的 `"images":{"CODE":"code.hex"}`，省略等于空对象。相对路径按进程工作目录解析。名称按 ASCII 标识符检查，镜像不能与其他输入指向同一文件。
+- Xumi 用 `init CODE` 引用逻辑名。命令行可重复指定 `--image CODE=code.hex`。固定文件会话 `--session` 在启动时绑定路径，每次构建重读文件。V1 每行给出完整的 `"images":{"CODE":"code.hex"}`，省略等于空对象。相对路径按进程工作目录解析。名称按 ASCII 标识符检查，镜像不能与其他输入指向同一文件。
 - ROM 必须初始化，RAM 可省略初值。镜像从地址 0 起，每行一个无 `0x` 前缀的十六进制字，允许空行与 `//` 注释，字数等于深度。缺少绑定、字数不符或超宽报 `E_IMAGE`。镜像内容出错时 V1 的 `primary` 指向镜像，`secondary` 指向引用处。读取失败报 `E_IO`，快照不完整时不会生成错误包。
 - 改动镜像文本会使使用它的特化和调用者失效。失败的构建保留上次成功快照。请求之间不延续仿真状态。解释器可用 `--events FILE --known-bits` 逐位查看 `value` 和 `known`。V1 保留整数或 `null` 的事件结果。ORC 暂不支持存储端口与显式事件。
 
-下面给[五字 RAM](../../examples/storage/ram.xdl) 加入镜像，将第二个字改成超出 8 位的 `100`，捕获首错后修复输入。用 Bash 在仓库根运行。
+下面给[五字 RAM](../../examples/storage/ram.xum) 加入镜像，将第二个字改成超出 8 位的 `100`，捕获首错后修复输入。用 Bash 在仓库根运行。
 
 ```sh
-cargo build --locked --bin xdl
+cargo build --locked --bin xumi
 (
     set -eu
-    xdl=$PWD/target/debug/xdl
+    xumi=$PWD/target/debug/xumi
     tmp=$(mktemp -d "$PWD/target/images.XXXXXXXX")
     trap 'rm -r "$tmp"' EXIT
-    sed 's/depth D$/depth D init CODE/' examples/storage/ram.xdl > "$tmp/Ram.xdl"
+    sed 's/depth D$/depth D init CODE/' examples/storage/ram.xum > "$tmp/Ram.xum"
     cd "$tmp"
     printf '12\n34\n56\n78\n9a\n' > code.hex
-    echo '{}' | "$xdl" Ram.xdl --image CODE=code.hex --session
+    echo '{}' | "$xumi" Ram.xum --image CODE=code.hex --session
 
     printf '12\n100\n56\n78\n9a\n' > code.hex
-    req='{"version":1,"top":"Ram.xdl","images":{"CODE":"code.hex"},"capture":true}'
-    if echo "$req" | "$xdl" --session-v1 > reply.json; then exit 1; fi
+    req='{"version":1,"top":"Ram.xum","images":{"CODE":"code.hex"},"capture":true}'
+    if echo "$req" | "$xumi" --session-v1 > reply.json; then exit 1; fi
     python3 -c 'import json,sys; print(json.dumps(json.load(sys.stdin)["bundle"]))' < reply.json > failure.json
-    "$xdl" --replay-bundle failure.json --verify-files
+    "$xumi" --replay-bundle failure.json --verify-files
     printf '12\n34\n56\n78\n9a\n' > code.hex
-    "$xdl" --replay-bundle failure.json
-    if "$xdl" --replay-bundle failure.json --verify-files; then exit 1; fi
+    "$xumi" --replay-bundle failure.json
+    if "$xumi" --replay-bundle failure.json --verify-files; then exit 1; fi
 )
 ```
 
@@ -420,13 +420,13 @@ for side in old new compiled; do
         export RUSTFLAGS="-C target-feature=+crt-static"
         dir=target/$triple/release
         set -- --example profile_replay
-        if [ "$side" != compiled ]; then set -- "$@" --bin xdl; fi
+        if [ "$side" != compiled ]; then set -- "$@" --bin xumi; fi
         cargo build --release --locked --target "$triple" "$@"
         cp "$dir/examples/profile_replay" .
         cargo rustc --release --locked --target "$triple" --example profile_replay -- -C link-arg=-Wl,--sort-section=name
         cp "$dir/examples/profile_replay" sorted
         if [ "$side" != compiled ]; then
-            cp "$dir/xdl" .
+            cp "$dir/xumi" .
             cargo build --release --locked --target "$triple" --features profile-replay --example profile_replay
             cp "$dir/examples/profile_replay" instrumented
         fi
@@ -437,14 +437,14 @@ done
 先核对单文件、双格式和诊断。`check_formats` 用空环境启动两版编译器，单独解析每种 RTL 后才加载测试台。`check_session` 在同一进程切换十个工程，逐个注入末行失配，核对离线重放和修复。`check_bundles` 覆盖变更中的多文件工程和过期依赖。
 
 ```sh
-python3 -m experiments.stage7d.check_formats --baseline "$old/xdl" --compiler "$new/xdl"
-python3 -m experiments.stage7d.check_session --compiler "$new/xdl"
+python3 -m experiments.stage7d.check_formats --baseline "$old/xumi" --compiler "$new/xumi"
+python3 -m experiments.stage7d.check_session --compiler "$new/xumi"
 for s in stage5 stage5.check_extra stage6a stage6b stage6b.check_extra stage6c stage7a stage7b stage7c \
          hierarchy_probe.rig hierarchy_probe.pipe round_robin local_bus rv32.parts mac stage7d.widths stage7d.check_bundles; do
-    python3 -m "experiments.$s" --compiler "$new/xdl"
+    python3 -m "experiments.$s" --compiler "$new/xumi"
 done
 for batch in 7 256; do
-    python3 -m experiments.stage6b.check_extra --compiler "$new/xdl" --batch-size "$batch"
+    python3 -m experiments.stage6b.check_extra --compiler "$new/xumi" --batch-size "$batch"
 done
 ```
 
@@ -452,23 +452,23 @@ done
 
 ```sh
 for suite in base extended; do
-    taskset -c 9 python3 -m experiments.stage7d.measure --suite "$suite" --compiler "$new/xdl" --build-cpus 8-11 --rounds 7 --csv "$out/$suite/replay.csv"
-    taskset -c 9 python3 -m experiments.stage7d.profile --suite "$suite" --compiler "$new/xdl" --ordinary "$new/profile_replay" --instrumented "$new/instrumented" --rounds 7 --csv "$out/$suite/profile.csv"
+    taskset -c 9 python3 -m experiments.stage7d.measure --suite "$suite" --compiler "$new/xumi" --build-cpus 8-11 --rounds 7 --csv "$out/$suite/replay.csv"
+    taskset -c 9 python3 -m experiments.stage7d.profile --suite "$suite" --compiler "$new/xumi" --ordinary "$new/profile_replay" --instrumented "$new/instrumented" --rounds 7 --csv "$out/$suite/profile.csv"
     dest=$out
     if [ "$suite" = extended ]; then dest=$out/extended; fi
-    taskset -c 13 python3 -m experiments.stage7d.edits --suite "$suite" --baseline "$old/xdl" --compiler "$new/xdl" --rounds 404 --csv "$dest/edits-paired.csv"
+    taskset -c 13 python3 -m experiments.stage7d.edits --suite "$suite" --baseline "$old/xumi" --compiler "$new/xumi" --rounds 404 --csv "$dest/edits-paired.csv"
 done
-taskset -c 13 python3 -m experiments.stage7d.transport --baseline "$old/xdl" --candidate "$new/xdl" --batch-size 256 --rounds 7 --csv "$out/transport.csv"
+taskset -c 13 python3 -m experiments.stage7d.transport --baseline "$old/xumi" --candidate "$new/xumi" --batch-size 256 --rounds 7 --csv "$out/transport.csv"
 for suffix in '' -repeat; do
     if [ -z "$suffix" ]; then
         stream=101 short=404 edits=6 feedback=12 kernels=20 long=long-session
     else
         stream=1010 short=1010 edits=40 feedback=16 kernels=10 long=long-repeat
     fi
-    taskset -c 13 python3 -m experiments.stage7d.interactive --baseline "$old/xdl" --candidate "$new/xdl" --rounds "$stream" --csv "$out/interactive$suffix.csv"
-    taskset -c 13 python3 -m experiments.stage7d.short --baseline "$old/xdl" --candidate "$new/xdl" --rounds "$short" --csv "$out/short$suffix.csv"
-    taskset -c 13 python3 -m experiments.stage7d.long_session --compiler "$new/xdl" --rounds "$edits" --csv "$out/$long.csv"
-    taskset -c 9 python3 -m experiments.stage7d.feedback --baseline "$old/xdl" --candidate "$new/xdl" --rounds "$feedback" --csv "$out/feedback$suffix.csv"
+    taskset -c 13 python3 -m experiments.stage7d.interactive --baseline "$old/xumi" --candidate "$new/xumi" --rounds "$stream" --csv "$out/interactive$suffix.csv"
+    taskset -c 13 python3 -m experiments.stage7d.short --baseline "$old/xumi" --candidate "$new/xumi" --rounds "$short" --csv "$out/short$suffix.csv"
+    taskset -c 13 python3 -m experiments.stage7d.long_session --compiler "$new/xumi" --rounds "$edits" --csv "$out/$long.csv"
+    taskset -c 9 python3 -m experiments.stage7d.feedback --baseline "$old/xumi" --candidate "$new/xumi" --rounds "$feedback" --csv "$out/feedback$suffix.csv"
     taskset -c 13 python3 -m experiments.stage7d.sampling --overall --rounds "$kernels" --baseline "$old/profile_replay" --baseline-profile "$old/instrumented" --candidate "$new/profile_replay" --candidate-profile "$new/instrumented" --csv "$out/overall$suffix.csv"
 done
 for name in default old new sorted recheck compiled-profile_replay compiled-sorted; do
@@ -513,40 +513,40 @@ plain="$out/static"
 data="$out/results"
 cargo test --locked --all-targets
 cargo test --locked --all-targets --features llvm-orc
-cargo build --locked --release --features llvm-orc --bin xdl --example orc_replay --example orc_edits
-cp target/release/{xdl,examples/orc_replay,examples/orc_edits} "$jit/"
-LLVM_CONFIG=/does/not/exist RUSTFLAGS='-C target-feature=+crt-static' cargo build --locked --release --target "$triple" --bin xdl
-cp "target/$triple/release/xdl" "$plain/"
+cargo build --locked --release --features llvm-orc --bin xumi --example orc_replay --example orc_edits
+cp target/release/{xumi,examples/orc_replay,examples/orc_edits} "$jit/"
+LLVM_CONFIG=/does/not/exist RUSTFLAGS='-C target-feature=+crt-static' cargo build --locked --release --target "$triple" --bin xumi
+cp "target/$triple/release/xumi" "$plain/"
 git archive b8b6317f251f | tar -xC "$out/old"
 (
     cd "$out/old"
-    RUSTFLAGS='-C target-feature=+crt-static' cargo build --locked --release --target "$triple" --bin xdl
-    cp "target/$triple/release/xdl" .
+    RUSTFLAGS='-C target-feature=+crt-static' cargo build --locked --release --target "$triple" --bin xumi
+    cp "target/$triple/release/xumi" .
 )
-if readelf -lW "$plain/xdl" | grep INTERP || readelf -dW "$plain/xdl" | grep NEEDED; then exit 1; fi
-readelf -dW "$jit/xdl" | grep LLVM
+if readelf -lW "$plain/xumi" | grep INTERP || readelf -dW "$plain/xumi" | grep NEEDED; then exit 1; fi
+readelf -dW "$jit/xumi" | grep LLVM
 (
     empty=$(mktemp -d)
-    cp "$plain/xdl" examples/blink/{next.xdl,short.jsonl} "$empty/"
+    cp "$plain/xumi" examples/blink/{next.xum,short.jsonl} "$empty/"
     cd "$empty"
-    env -i ./xdl next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 --sim short.jsonl
+    env -i ./xumi next.xum -P CLK_HZ=18 -P BLINK_HZ=3 --sim short.jsonl
 )
-python3 -m experiments.stage7d.check_orc --compiler "$jit/xdl" --standalone "$plain/xdl"
-python3 -m experiments.stage7d.check_formats --baseline "$out/old/xdl" --compiler "$plain/xdl"
+python3 -m experiments.stage7d.check_orc --compiler "$jit/xumi" --standalone "$plain/xumi"
+python3 -m experiments.stage7d.check_formats --baseline "$out/old/xumi" --compiler "$plain/xumi"
 for test in check_session check_bundles widths; do
-    python3 -m "experiments.stage7d.$test" --compiler "$plain/xdl"
+    python3 -m "experiments.stage7d.$test" --compiler "$plain/xumi"
 done
 ```
 
 同一 CPU 上顺序采集。`replay` 的首次及复用均执行整个批次，`feedback` 比较有预期的文件重放和真实 V1，`edits` 单独核对编辑后重建范围。`session6` 和 `session40` 每轮各 25 次变更，分别运行 6 和 40 轮。`short` 保留静态版原有的前两条结果口径。
 
 ```sh
-taskset -c "$cpu" python3 -m experiments.stage7d.orc_measure --compiler "$jit/xdl" --probe "$jit/orc_replay" --rounds 10 --csv "$data/replay.csv"
-taskset -c "$cpu" python3 -m experiments.stage7d.orc_feedback --compiler "$jit/xdl" --standalone "$plain/xdl" --rounds 12 --csv "$data/feedback.csv"
+taskset -c "$cpu" python3 -m experiments.stage7d.orc_measure --compiler "$jit/xumi" --probe "$jit/orc_replay" --rounds 10 --csv "$data/replay.csv"
+taskset -c "$cpu" python3 -m experiments.stage7d.orc_feedback --compiler "$jit/xumi" --standalone "$plain/xumi" --rounds 12 --csv "$data/feedback.csv"
 taskset -c "$cpu" python3 -m experiments.stage7d.orc_edits --probe "$jit/orc_edits" --rounds 10 --csv "$data/edits.csv"
-taskset -c "$cpu" python3 -m experiments.stage7d.short --baseline "$out/old/xdl" --candidate "$plain/xdl" --rounds 404 --csv "$data/short.csv"
+taskset -c "$cpu" python3 -m experiments.stage7d.short --baseline "$out/old/xumi" --candidate "$plain/xumi" --rounds 404 --csv "$data/short.csv"
 for rounds in 6 40; do
-    taskset -c "$cpu" python3 -m experiments.stage7d.long_session --compiler "$jit/xdl" --engine orc --rounds "$rounds" --csv "$data/session$rounds.csv"
+    taskset -c "$cpu" python3 -m experiments.stage7d.long_session --compiler "$jit/xumi" --engine orc --rounds "$rounds" --csv "$data/session$rounds.csv"
 done
 python3 -m experiments.stage7d.summary_3 "$data"
 ```

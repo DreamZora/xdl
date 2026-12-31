@@ -103,7 +103,7 @@ def run(profile, compiler=None, *, rebuild=False, orc=None):
     archived = json.loads(ARCHIVE.read_bytes())["projects"][profile]
     results = {}
     for mode in MODES:
-        with TemporaryDirectory(prefix="xdl-r5-pair-") as tmp:
+        with TemporaryDirectory(prefix="xumi-r5-pair-") as tmp:
             work = Path(tmp)
             if mode == "axi":
                 case = original.prepare(work, "r6a2", profile, rebuild=rebuild)
@@ -146,14 +146,14 @@ def run(profile, compiler=None, *, rebuild=False, orc=None):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--orc", type=Path, help="confirm the expected memory rejection")
     cli.add_argument("--quick", action="store_true", help="use the original reviewed machine words")
     cli.add_argument("--json", type=Path)
     args = cli.parse_args()
     compiler = args.compiler.resolve(strict=True)
     orc = args.orc.resolve(strict=True) if args.orc else None
-    tools = dict(xdl=version(compiler, "--version"), xdl_sha256=digest(compiler))
+    tools = dict(xumi=version(compiler, "--version"), xumi_sha256=digest(compiler))
     if orc:
         tools["orc_sha256"] = digest(orc)
     projects = {}
@@ -162,7 +162,7 @@ def main():
         for name, result in projects[profile].items():
             print(profile, name, result["samples"], "cycles", result["events"]["counts"],
                   "expected divergence at event 78" if name == "direct" else "PASS", flush=True)
-    if digest(compiler) != tools["xdl_sha256"] or (orc and digest(orc) != tools["orc_sha256"]):
+    if digest(compiler) != tools["xumi_sha256"] or (orc and digest(orc) != tools["orc_sha256"]):
         raise ValueError("compiler changed during replay")
     report = dict(projects=projects, tools=tools, rebuilt=not args.quick, engine="interpreter")
     if args.json:

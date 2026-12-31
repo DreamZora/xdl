@@ -15,9 +15,9 @@ build() {
     name=$1
     shift
     cargo build -j2 --locked --offline --release --manifest-path "$out/Cargo.toml" \
-        --target-dir "$out/target" --bin xdl --example kernel "$@"
+        --target-dir "$out/target" --bin xumi --example kernel "$@"
     mkdir "$out/$name"
-    cp "$out/target/release/xdl" "$out/target/release/examples/kernel" "$out/$name/"
+    cp "$out/target/release/xumi" "$out/target/release/examples/kernel" "$out/$name/"
 }
 
 build plain

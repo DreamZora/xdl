@@ -1,4 +1,4 @@
-"""Compare explicit XDL wrappers at the same top-level pins and edges."""
+"""Compare explicit Xumi wrappers at the same top-level pins and edges."""
 import argparse
 import json
 from pathlib import Path
@@ -163,7 +163,7 @@ def summary(form):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for option, profile in [("compiler", "default"), ("orc", "orc")]:
-        parser.add_argument("--"+option, type=Path, default=Path(f"target/stage92/{profile}/release/xdl"))
+        parser.add_argument("--"+option, type=Path, default=Path(f"target/stage92/{profile}/release/xumi"))
     parser.add_argument("--save", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     results = {form: dict(files=summary(form), sizes={}) for form in VARIANTS}

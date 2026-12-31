@@ -69,14 +69,14 @@ def mismatch(work, args, case, where):
 
 def template(compiler):
     work = HERE/"edit"
-    simulate(work, [compiler, "pulse.xdl"], PULSE[0])
-    args = command(compiler, "pulse.xdl", PULSE[1].params)
+    simulate(work, [compiler, "pulse.xum"], PULSE[0])
+    args = command(compiler, "pulse.xum", PULSE[1].params)
     return mismatch(work, args, PULSE[1], "sample 8 phase=after signal=stamp expected=3 actual=35")
 
 
 def faulty_rows(kind):
     # The sealed defaults have three bits per coordinate. Operate on the
-    # expected *wire* value, independently of how XDL computes the flags.
+    # expected *wire* value, independently of how Xumi computes the flags.
     rows = []
     for vector in PLOT[0].rows:
         pins = vector["inputs"]
@@ -92,7 +92,7 @@ def faulty_rows(kind):
 
 
 def faults(compiler, work):
-    original = (HERE/"plot"/"new.xdl").read_text()
+    original = (HERE/"plot"/"new.xum").read_text()
     mutations = {
         "fields": ("y: uint[YW], x: uint[XW]", "x: uint[XW], y: uint[YW]"),
         "endpoint": ("$ceil_div(", "$floor_div("),
@@ -101,14 +101,14 @@ def faults(compiler, work):
     first = {}
     for kind, (old, new) in mutations.items():
         require(original.count(old) == 1, old)
-        (work/"fault.xdl").write_text(original.replace(old, new))
+        (work/"fault.xum").write_text(original.replace(old, new))
         faulty = replace(PLOT[0], rows=faulty_rows(kind))
         index, want, got = next(
             (i, a["expect"]["stamp"], b["expect"]["stamp"])
             for i, (a, b) in enumerate(zip(PLOT[0].rows, faulty.rows, strict=True), 1)
             if a["expect"] != b["expect"]
         )
-        args = [compiler, "fault.xdl"]
+        args = [compiler, "fault.xum"]
         mark = f"sample {index} phase=after signal=stamp expected={want} actual={got}"
         first[kind] = mismatch(work, args, PLOT[0], mark)
         for fmt in FORMATS:
@@ -117,8 +117,8 @@ def faults(compiler, work):
 
 
 def draft_info(arm, folder):
-    initial = (HERE/"edit"/"pulse.xdl").read_text()
-    text = (folder/"pulse.xdl").read_text()
+    initial = (HERE/"edit"/"pulse.xum").read_text()
+    text = (folder/"pulse.xum").read_text()
     suffix = initial[initial.index("    struct Status"):]
     header = re.sub(r"//[^\n]*", "", text.split("    struct Status")[0])
     edits = SequenceMatcher(None, initial.splitlines(), text.splitlines()).get_opcodes()
@@ -143,13 +143,13 @@ def score(compiler, arm):
         draft = draft_info(arm, folder)
         history.append(draft)
         elapsed += draft["elapsed_ns"]
-        public = invoke(folder, [compiler, "pulse.xdl", "--emit", "ir"])
+        public = invoke(folder, [compiler, "pulse.xum", "--emit", "ir"])
         draft.update(public=public.returncode, diagnostic=public.stderr.strip(), passed=False)
         if public.returncode != 0:
             continue
         require(n == len(drafts), "repair after public success")
         try:
-            stats, outputs = evaluate(compiler, folder/"pulse.xdl", PULSE)
+            stats, outputs = evaluate(compiler, folder/"pulse.xum", PULSE)
         except ValueError as error:
             draft.update(failure=str(error))
             break

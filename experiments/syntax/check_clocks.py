@@ -97,7 +97,7 @@ def verify(work, rtl, target="sv"):
 
 
 def main(target="sv"):
-    source = ROOT / "examples/clocks/level.xdl"
+    source = ROOT / "examples/clocks/level.xum"
     with TemporaryDirectory() as tmp:
         verify(Path(tmp), compile_source(source.read_text()).rtl(target=target), target)
     print("LevelBridge: independent and simultaneous edges, missed pulse, reset and synthesis passed")

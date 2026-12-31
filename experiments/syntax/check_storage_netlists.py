@@ -21,7 +21,7 @@ def cases():
 
 
 def replay(work, name, width, depth, mode, target="sv"):
-    text = (ROOT / "examples/storage" / f"{name}.xdl").read_text()
+    text = (ROOT / "examples/storage" / f"{name}.xum").read_text()
     if name == "ram":
         text = check_ram.select_mode(text, mode)
     params = {} if name == "event" else {"W": width, "D": depth}

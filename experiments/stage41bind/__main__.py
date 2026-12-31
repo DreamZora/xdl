@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 from tempfile import mkdtemp
 
-from xdl_tools.project import digest, encoded
+from xumi_tools.project import digest, encoded
 from ..stage30c.measure import load
 from . import HERE, STAGES, require, source_digests
 from .project import verify
@@ -11,7 +11,7 @@ from .project import verify
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
     folder = Path("target/stage41bind")

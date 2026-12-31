@@ -6,9 +6,9 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
-from xdl_tools.project import ProjectError, build, digest, encoded
-from xdl_tools.trace import Graph
+from xumi_tools.coverage import require
+from xumi_tools.project import ProjectError, build, digest, encoded
+from xumi_tools.trace import Graph
 from ..stage86projects import LEAF, oracle
 from ..stage86projects.__main__ import check_reply, session_request
 from . import PACK, TOP
@@ -83,17 +83,17 @@ def inspect(editor, exe, ivl, *, strict=False, error=None, previous=None, probe=
             Path(file).write_text(text)
         saved = ask(root, exe, request, error)
         require(reply == saved, "V1 overlay and saved reply differ")
-        files = {str(p.relative_to(root)): digest(p) for p in root.rglob("*.xdl")}
+        files = {str(p.relative_to(root)): digest(p) for p in root.rglob("*.xum")}
         report = dict(versions=editor.versions.copy(), sources=files, stimulus=digest(stimuli),
                       inputs=fingerprint([row["inputs"] for row in rows]))
         if error:
             report["diagnostic"] = reply["diagnostic"]
             return report, None
 
-        manifest = root / "xdl.toml"
+        manifest = root / "xumi.toml"
         if strict:
             # Only this isolated checkout may repin the edited dependency.
-            lock = root / "xdl.lock"
+            lock = root / "xumi.lock"
             before = lock.read_bytes()
             with editor.assertRaises(ProjectError) as caught:
                 build(manifest, exe, locked=True)
@@ -114,7 +114,7 @@ def inspect(editor, exe, ivl, *, strict=False, error=None, previous=None, probe=
         verify(root, exe, request, mapping, artifacts["v"])
         wave = replay(root, artifacts, rows, ivl, strict=strict)
         report.update(guards=guards, trace=trace, wave=wave, netmap=fingerprint(mapping),
-                      verilog=mapping["outputs"]["v"]["sha256"], lock=digest(root/"xdl.lock"))
+                      verilog=mapping["outputs"]["v"]["sha256"], lock=digest(root/"xumi.lock"))
         return report, artifacts
 
 

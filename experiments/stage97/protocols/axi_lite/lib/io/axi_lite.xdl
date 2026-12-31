@@ -1,3 +1,0 @@
-library axi_lite {
-    export inbox from "inbox.xdl"
-}

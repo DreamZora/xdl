@@ -2,7 +2,7 @@
 //! search roots. Only exact, checked library bindings are merged for linking.
 use super::*;
 use crate::{extensions, libraries};
-use xdl::project::{has_imports, valid_library_key};
+use xumi::project::{has_imports, valid_library_key};
 
 pub(super) fn absolute(paths: &Paths) -> BTreeMap<String, String> {
     paths
@@ -62,7 +62,7 @@ impl Extensions {
         let mut lock = registry
             .as_ref()
             .map(|r| r.lock.clone())
-            .unwrap_or_else(|| json!({"format":"xdl-extensions-v1","roots":{},"packages":{}}));
+            .unwrap_or_else(|| json!({"format":"xumi-extensions-v1","roots":{},"packages":{}}));
         let mut files = BTreeMap::new();
         let mut public = Paths::new();
         let mut roots = BTreeMap::new();
@@ -243,7 +243,7 @@ fn inventory(
             snapshot(texts, path).map(str::to_owned)
         },
     )?;
-    let fail = |e: xdl::Error| {
+    let fail = |e: xumi::Error| {
         Error::new(
             e.code,
             format!(

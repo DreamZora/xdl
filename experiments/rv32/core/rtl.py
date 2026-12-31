@@ -19,15 +19,15 @@ PORTS = SimpleNamespace(name="Core32", inputs=dict(clk=1, **INPUTS), outputs=OUT
 def check(work, command, rows, target, fault=None):
     rtl = success(invoke(work, command, "--emit", target))
     for name in GRAPH:
-        header = rf"^module {name}\( +// xdl:(?:[^:\n]*/)?{name}\.xdl:(\d+):(\d+)$"
+        header = rf"^module {name}\( +// xumi:(?:[^:\n]*/)?{name}\.xum:(\d+):(\d+)$"
         match = re.search(header, rtl, re.M)
         if not match:
-            raise ValueError(f"{target}: missing XDL location for {name}")
+            raise ValueError(f"{target}: missing Xumi location for {name}")
         line, column = map(int, match.groups())
-        source = (work / f"{name}.xdl").read_text().splitlines()
+        source = (work / f"{name}.xum").read_text().splitlines()
         if not (1 <= line <= len(source) and column > 0 and
                 source[line-1][column-1:].startswith(name)):
-            raise ValueError(f"{target}: wrong source location {name}.xdl:{line}:{column}")
+            raise ValueError(f"{target}: wrong source location {name}.xum:{line}:{column}")
     # Use different working files for the RTL, its synthesized replacement
     # and the deliberately faulty variants. Keep only the accepted designs.
     with TemporaryDirectory(dir=work) as tmp:

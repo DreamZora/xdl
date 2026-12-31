@@ -18,7 +18,8 @@ TIMING = ("--emit", "timing")
 
 def inventory():
     data = json.dumps([BOARDS, *map(asdict, CASES)], sort_keys=True).encode()
-    if sha256(data).hexdigest() != DIGEST:
+    # The frozen inventory includes the original source filenames.
+    if sha256(data.replace(b".xum", b".xdl")).hexdigest() != DIGEST:
         raise ValueError("changed timing fixtures or reference expectations")
     return CASES
 
@@ -32,7 +33,7 @@ def equal(actual, expected, label):
 def verify_report(case, text):
     report = json.loads(text, object_pairs_hook=_unique_object)
     bridge = case.name == "independent"
-    fields = dict(format="xdl-timing-v1", module="LevelBridge" if bridge else "Blink",
+    fields = dict(format="xumi-timing-v1", module="LevelBridge" if bridge else "Blink",
                   parameters={} if bridge else dict(CLK_HZ=case.clk_hz, BLINK_HZ=1),
                   level="L0", sta="not_run", exceptions=[], clock_relations="unverified",
                   unconstrained_clocks=[] if case.sources else ["clk"])
@@ -85,7 +86,7 @@ def unchanged(work, binary, case):
     """Compare the original and triply constrained sources in the same location."""
     observed = []
     for source, options in ((PLAIN, ()), (case.source, board_args(case.boards))):
-        (work / "input.xdl").write_text(source)
+        (work / "input.xum").write_text(source)
 
         def emit(target, *flags):
             return success(events.invoke(work, binary, [*options, "--emit", target, *flags]))
@@ -93,7 +94,7 @@ def unchanged(work, binary, case):
         outputs = {"ir": hardware(emit("ir"))}
         for target in ("sv", "v"):
             outputs[target] = emit(target, "--no-source-comments")
-            if "module Blink(" not in outputs[target] or "// xdl:" in outputs[target]:
+            if "module Blink(" not in outputs[target] or "// xumi:" in outputs[target]:
                 raise ValueError(f"missing Blink or unexpected source comments in {target}")
         observed.append(outputs)
         # 50 MHz / (2 * 12.5 MHz) = 2. Keep the board clock unchanged.
@@ -114,7 +115,7 @@ def board_args(boards):
 
 
 def exercise(work, binary, case):
-    (work / "input.xdl").write_text(case.source)
+    (work / "input.xum").write_text(case.source)
     for name in case.boards:
         if name in BOARDS:
             (work / name).write_text(BOARDS[name])

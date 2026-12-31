@@ -84,7 +84,7 @@ def rows(task, width, upgraded=True, public=False):
 
 
 def sources(task):
-    return [name + ".xdl" for name in (task, *TASKS[task][0])]
+    return [name + ".xum" for name in (task, *TASKS[task][0])]
 
 
 def request(task, width):

@@ -11,8 +11,8 @@ import sys
 from tempfile import TemporaryDirectory
 import tomllib
 
-from xdl_tools.extensions import resolve as resolve_extensions
-from xdl_tools.project import digest, encoded
+from xumi_tools.extensions import resolve as resolve_extensions
+from xumi_tools.project import digest, encoded
 from ..timing import LIBRARIES, TYPICAL, require
 from ..timing.mapping import script
 from ..timing.sg13g2 import LIBRARY_PREFIX
@@ -44,12 +44,12 @@ def snapshot(args, work):
     verified = json.loads(run(*command, "--verify-map", work/"design.netmap",
                               "--verify-rtlil", work/"design.rtlil"))
     files = {row["path"]: row["sha256"] for row in sources["files"]}
-    require(sources["format"] == "xdl-sources-v1" and len(files) == len(sources["files"])
+    require(sources["format"] == "xumi-sources-v1" and len(files) == len(sources["files"])
             and verified == dict(ok=True, top=meta["top"], verified=["map", "rtlil"])
             and timing == meta["timing"] and files == meta["sources"]
             and all(digest(Path(path)) == value for path, value in files.items()),
             "E_STALE", "different source, timing, map or hardware snapshot")
-    tools = dict(xdl=dict(sha256=digest(compiler), version=run(compiler, "--version").strip()))
+    tools = dict(xumi=dict(sha256=digest(compiler), version=run(compiler, "--version").strip()))
     for name, flag in (("yosys", "-V"), ("yosys-abc", None), ("sta", "-version")):
         path = shutil.which(name)
         require(path, "E_TOOL", f"missing {name} in PATH")
@@ -67,7 +67,7 @@ def export(args, work):
     spec = tomllib.loads(relation.decode())
     clocks = model.clocks(meta, spec)
     chains = model.chains(meta, graph, clocks, spec)
-    return dict(format="xdl-clockpaths-v1", scope="two-stage synchronizers", top=meta["top"],
+    return dict(format="xumi-clockpaths-v1", scope="two-stage synchronizers", top=meta["top"],
                 parameters=timing["parameters"], sources=sources, timing_files=meta["timing_files"],
                 unconstrained_io=timing["unconstrained_io"], relation=spec, relation_sha256=sha256(relation).hexdigest(),
                 clocks=clocks, chains=chains,
@@ -84,7 +84,7 @@ def prepare(work, report, typical):
     wrapper = model.board(top, module, spec)
     (work/"board.v").write_text(wrapper)
     run("yosys", "-q", "-p", "read_verilog board.v; write_json board.json", cwd=work)
-    parsed = json.loads((work/"board.json").read_bytes())["modules"]["XdlClockBoard"]
+    parsed = json.loads((work/"board.json").read_bytes())["modules"]["XumiClockBoard"]
     model.verify_board(parsed, top, module["ports"], spec)
     text = sta.sdc(report["clocks"], report["chains"])
     (work/"design.sdc").write_text(text)
@@ -149,7 +149,7 @@ def analyze(args, work):
 def main(*, package=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--library", action="append", default=[], metavar="KEY=FILE")
     parser.add_argument("--lib", action="append", default=[])
     parser.add_argument("--timing", action="append", default=[])

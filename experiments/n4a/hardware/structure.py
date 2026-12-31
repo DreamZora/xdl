@@ -79,7 +79,7 @@ def gate_map(module, entries, readonly, image):
     found = {}
     for key, (size, width) in entries.items():
         for i in range(size):
-            net = module["netnames"][f"xdl${key}${i}"]
+            net = module["netnames"][f"xumi${key}${i}"]
             bits = net["bits"]
             expected = None
             if image is not None:

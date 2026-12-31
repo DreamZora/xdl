@@ -73,7 +73,7 @@ def hardware(work, exe, req, inputs, outputs, rows, artifacts):
 
 def switch(exe, top, engine):
     """Rebind the count and polarity under a single source identity."""
-    name = top + '.xdl'
+    name = top + '.xum'
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         (work / name).write_text((HERE / 'typed' / name).read_text())
@@ -108,7 +108,7 @@ def switch(exe, top, engine):
 
 def replay(exe, case, jit, synth, typed):
     top, count, flag, inputs, outputs, rows = case
-    name = top + '.xdl'
+    name = top + '.xum'
     source = (HERE / ('typed' if typed else 'encoded') / name).read_text()
     params = parameters(top, count, flag, typed)
     req = dict(version=1, top=name, params=params, sim='samples.jsonl', emit=EMIT,

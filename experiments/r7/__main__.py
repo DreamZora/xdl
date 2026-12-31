@@ -1,4 +1,4 @@
-"""Replay independent cache vectors on XDL."""
+"""Replay independent cache vectors on Xumi."""
 import argparse
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -18,7 +18,7 @@ def suite():
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     case, coverage = suite()
     with TemporaryDirectory() as tmp:
         work = Path(tmp)

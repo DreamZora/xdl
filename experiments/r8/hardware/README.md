@@ -24,9 +24,9 @@
 在仓库根运行，需要包含 R8 存储与异步输入修复的 Rust release、Python 3.11+、GNU time、Yosys 和 Icarus。实测使用 Python 3.14.4、Yosys 0.52、Icarus 12.0。下面使用独立构建目录。资源受限时可去掉 `--jobs 8` 串行运行。
 
 ```sh
-cargo build --release --locked --bin xdl --target-dir target/r8-hw
-python3 -m experiments.r8.hardware --compiler target/r8-hw/release/xdl --jobs 8 --json target/r8-hw/hardware.json
-python3 -m experiments.r8.hardware.faults --compiler target/r8-hw/release/xdl --json target/r8-hw/faults.json
+cargo build --release --locked --bin xumi --target-dir target/r8-hw
+python3 -m experiments.r8.hardware --compiler target/r8-hw/release/xumi --jobs 8 --json target/r8-hw/hardware.json
+python3 -m experiments.r8.hardware.faults --compiler target/r8-hw/release/xumi --json target/r8-hw/faults.json
 python3 -m unittest discover -s experiments/r8/hardware -t .
 ```
 
@@ -66,12 +66,12 @@ python3 -m unittest discover -s experiments/r8/hardware -t .
 [最终映射记录](final-map.json)保留两版编译器和映射摘要。写入保护修复后的四路交付和最终映射版本逐字节比较相同。最终映射版本仅重新导出和核验，硬件回放属于产生完全相同设计文件的前一版。若使用其他二进制，先重跑完整回放。可用以下命令对照本次归档，另有前一版二进制时加 `--previous` 及其路径做双版本字节比较。
 
 ```sh
-python3 -m experiments.r8.hardware.remap --compiler target/r8-hw/release/xdl --json target/r8-hw/map-check.json
+python3 -m experiments.r8.hardware.remap --compiler target/r8-hw/release/xumi --json target/r8-hw/map-check.json
 ```
 
 ### 写端保护结构核对
 
-另跑 `python3 -m experiments.r8.hardware.guards --compiler target/r8-hw/release/xdl --json target/r8-hw/guards.json`。这项检查只读[压平前的四份网表](guards.py)。先核对顶层、子系统、共享 RAM 的原始引脚直连。只把该引脚固定为低，释放级和其他状态全部保持未知。用 AND、OR、MUX 的保守常量传播逐位检查写使能必为零。再解除原始断言，拒绝仍能由相同规则推出常零的使能。不能单凭这一步证明所有地址可写。
+另跑 `python3 -m experiments.r8.hardware.guards --compiler target/r8-hw/release/xumi --json target/r8-hw/guards.json`。这项检查只读[压平前的四份网表](guards.py)。先核对顶层、子系统、共享 RAM 的原始引脚直连。只把该引脚固定为低，释放级和其他状态全部保持未知。用 AND、OR、MUX 的保守常量传播逐位检查写使能必为零。再解除原始断言，拒绝仍能由相同规则推出常零的使能。不能单凭这一步证明所有地址可写。
 
 [实测](guards.json)在 SV、V 和字级各核对 8 位跨域队列、32 位共享 RAM 写口。直接门级逐个检查 32 和 8,192 个数据触发器的使能。单测另将断言输入替为常量或其他状态，确保漏接线和恒零都不能冒充有效保护。实际同拍事件的行为由[核心定向回归](../../../tests/release_ports.rs)验证。
 

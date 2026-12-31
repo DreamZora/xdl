@@ -5,7 +5,7 @@ mod scenario;
 
 use scenario::{edits, inputs, Edit};
 use std::{env, time::Instant};
-use xdl::{
+use xumi::{
     project::{Build, Project},
     sim::Values,
 };
@@ -17,7 +17,7 @@ fn timed<T>(f: impl FnOnce() -> T) -> (T, u128) {
 }
 
 struct Run {
-    result: xdl::Result<Build>,
+    result: xumi::Result<Build>,
     hit: bool,
     samples: usize,
     ns: [u128; 6],

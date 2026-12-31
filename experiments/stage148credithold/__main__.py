@@ -7,6 +7,7 @@ from shutil import copytree
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
+from experiments.holdout import submitted
 from experiments.constant_math.hold.checks import trace
 from experiments.iteration.standalone import RUNTIME, isolated_run
 from experiments.stage13.hardware import logic
@@ -99,8 +100,8 @@ def request(run, obj, status=0):
 
 def exercise(work, opts, arm, depth, width, station, upgraded, public=False):
     top = "station" if station else "receipt"
-    filename = top + ".xdl"
-    folder = HERE / "answers" / arm / "1" if upgraded else HERE / arm
+    filename = top + ".xum"
+    folder = submitted(HERE / "answers") / arm / "1" if upgraded else HERE / arm
     source = (folder / filename).read_text()
     inputs, outputs = ports(depth, width, station, upgraded)
     rows, counts = generate(depth, width, station=station, upgraded=upgraded, public=public)

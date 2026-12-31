@@ -5,7 +5,7 @@ use super::formal::{values, Interface};
 use super::trials::{pins, Fields};
 use serde::Deserialize;
 use serde_json::{json, Value};
-use xdl::project::Build;
+use xumi::project::Build;
 
 #[derive(Deserialize)]
 struct Report {
@@ -52,7 +52,7 @@ pub(in crate::commands) fn run(build: &Build, text: &str) -> Result<Value, Strin
         (1, "after")
     };
     let witness = report.checks.equivalence;
-    if report.format != "xdl-verify-v1"
+    if report.format != "xumi-verify-v1"
         || report.module != top.name
         || report.reset != top.reset
         || report.first != first
@@ -75,7 +75,7 @@ pub(in crate::commands) fn run(build: &Build, text: &str) -> Result<Value, Strin
     for (i, fields) in witness.inputs.into_iter().enumerate() {
         let step = i + 1;
         let inputs = pins(fields).map_err(|e| format!("E_VERIFY: step {step}: {e}"))?;
-        let error = |e: xdl::Error| format!("{}: step {step}: {}", e.code, e.message);
+        let error = |e: xumi::Error| format!("{}: step {step}: {}", e.code, e.message);
         let row = sim.step(&inputs).map_err(error)?;
         let actual = if top.clock.is_some() {
             let Some(before) = row.before else {

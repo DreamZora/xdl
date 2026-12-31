@@ -1,11 +1,11 @@
-# 用 xdl properties 核对每笔交付
+# 用 xumi properties 核对每笔交付
 
-“有请求就要在三拍内响应”和“每个编号都要按序交付”需要两种不同的检查。[双槽派工器](../experiments/stage118/cases/dispatch.xdl)先后接受 3 和 9。若首次交付后误清两槽，交付 3 的一拍能同时满足两次响应期限，只有队列检查会发现少了 9。
+“有请求就要在三拍内响应”和“每个编号都要按序交付”需要两种不同的检查。[双槽派工器](../experiments/stage118/cases/dispatch.xum)先后接受 3 和 9。若首次交付后误清两槽，交付 3 的一拍能同时满足两次响应期限，只有队列检查会发现少了 9。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage118
-"$x" properties "$d/cases/dispatch.xdl" --sim "$d/tickets.jsonl" \
+"$x" properties "$d/cases/dispatch.xum" --sim "$d/tickets.jsonl" \
   --ordered issue_id retire_id --accept accepted --deliver retired \
   --within 3 --cancel clear --probe dispatch.count
 ```
@@ -33,12 +33,12 @@ d=experiments/stage118
 
 ```sh
 h=experiments/stage134properties/hold
-"$x" properties "$h/tickets.xdl" --events "$h/tickets.jsonl" \
+"$x" properties "$h/tickets.xum" --events "$h/tickets.jsonl" \
   --domain issue --deliver-domain claim --ordered ticket receipt \
   --accept push space --deliver valid take
 ```
 
-`--events` 每行还要给所有时钟电平，首行建立基准。用 `xdl FILE --emit signature` 查域名。第一组条件只在发送域有效沿评估，第二组只在交付域有效沿评估；省略 `--deliver-domain` 表示同域。用本行输入求稳，所有寄存器共同提交前采样。两个时钟同时有沿仍先处理旧项；交付时钟停走时不消耗交付期限。域复位及同步释放自动处理，任一端实际断言复位会取消整条受监测的事务队列。单侧重启需要保留在途项的协议应另给独立预期。
+`--events` 每行还要给所有时钟电平，首行建立基准。用 `xumi FILE --emit signature` 查域名。第一组条件只在发送域有效沿评估，第二组只在交付域有效沿评估；省略 `--deliver-domain` 表示同域。用本行输入求稳，所有寄存器共同提交前采样。两个时钟同时有沿仍先处理旧项；交付时钟停走时不消耗交付期限。域复位及同步释放自动处理，任一端实际断言复位会取消整条受监测的事务队列。单侧重启需要保留在途项的协议应另给独立预期。
 
 [65 行双钟轨迹](../experiments/stage134properties/hold/README.md)接受 9 笔、交付 7 笔、取消 2 笔。重复交付故障的首差分别在第 24、60 行。事件模式的 `first.sample` 和 `trace.event` 都是输入行号，不是某个域的沿数。轨迹包含源位置、同时动作的域和最近一次更新；驱动候选不代表该信号的实测值。
 
@@ -47,22 +47,22 @@ h=experiments/stage134properties/hold
 `--probe TOP.PATH` 可重复，保留逻辑实例路径、源位置和每行的沿前、沿后值。支持生成坐标，例如 `position_log.readers.item[1]`。探针只加入独立的仿真计划，不增加硬件引脚。隐式首拍没有沿前值；显式事件中未完全已知的信号为 null。需要逐位核对时用[合同的已知位预期](stage-134-contracts.md)。如需独立对照，在 `--sim` 探针命令中显式添加 `--iverilog PATH --vvp PATH`。程序按同一构建的映射生成测试台，逐相位比较所有公开引脚和内部探针，完全相符后才报告 `probes.engine=iverilog`。
 
 ```sh
-"$x" properties "$d/cases/pixel_delay.xdl" --past code pixel --cycles 2 \
+"$x" properties "$d/cases/pixel_delay.xum" --past code pixel --cycles 2 \
   --trigger good --cancel clear --formal sv --depth 8 --yosys "$(command -v yosys)"
 
 # 故意提出过强的同拍要求，两次均应返回 1。
 out=$(mktemp -d)
-"$x" properties "$d/cases/dispatch.xdl" --assert retired --trigger accepted \
+"$x" properties "$d/cases/dispatch.xum" --assert retired --trigger accepted \
   --formal gates --yosys "$(command -v yosys)" --capture "$out/first.jsonl"
-"$x" properties "$d/cases/dispatch.xdl" --assert retired --trigger accepted \
+"$x" properties "$d/cases/dispatch.xum" --assert retired --trigger accepted \
   --sim "$out/first.jsonl" --probe dispatch.count
 ```
 
 `--assert`、`--past`、`--stable`、`--response` 可用 `--emit-monitor` 向标准输出写出独立 Verilog 检查器，或用 `--formal sv|v|rtlil|gates` 调用显式提供的 Yosys。限单上升沿、同步高复位、可复位二态、无锁存及存储的设计。先从复位起点查触发、判定机会和违反条件，默认深度 8。再从任意二态初值走完整个历史窗口，仅检查窗口末端。复位出发的反例必须由解释器重放到同一首差。
 
 - 退出 0：`sampled`、`covered`、`observed` 只指当前输入。形式检查有触发和判定且在深度内无反例时，任意窗口也无反例才报 `proved`，否则为 `bounded`。
-- 退出 1：`counterexample` 或 `assumption_failed`。如需重放，用 `--capture FILE` 新建首差输入前缀，再传给 `--sim` 或 `--events`。这是可在修改后重新使用的普通 JSONL；若需要绑定版本和规则的故障包，用 [xdl contracts](stage-134-contracts.md#前缀与版本)。
+- 退出 1：`counterexample` 或 `assumption_failed`。如需重放，用 `--capture FILE` 新建首差输入前缀，再传给 `--sim` 或 `--events`。这是可在修改后重新使用的普通 JSONL；若需要绑定版本和规则的故障包，用 [xumi contracts](stage-134-contracts.md#前缀与版本)。
 - 退出 3：`not_triggered` 未触发、`unobserved` 有触发但没有实际判定、`pending` 轨迹末尾仍有未决项。
 - 退出 2 为输入或工具错误；4 为超时；5 为未知位影响判定或求解没有明确结论。
 
-从[原工具](stage-118.md)迁移时直接使用 `xdl properties`，去掉 `--compiler`。参数、库和镜像仍用 `-P`、`--lib`、`--library`、`--library-root`、`--image` 显式传入。原生入口和历史 JSONL 共用输入合同；[隔离复测](../experiments/stage134properties/README.md)另列四种求解格式、反例恢复及 ORC 的实际结果。
+从[原工具](stage-118.md)迁移时直接使用 `xumi properties`，去掉 `--compiler`。参数、库和镜像仍用 `-P`、`--lib`、`--library`、`--library-root`、`--image` 显式传入。原生入口和历史 JSONL 共用输入合同；[隔离复测](../experiments/stage134properties/README.md)另列四种求解格式、反例恢复及 ORC 的实际结果。

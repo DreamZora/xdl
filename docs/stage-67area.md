@@ -1,6 +1,6 @@
 # 67d　三种恢复策略的寄存器与时序
 
-[同一源例](../examples/stage67/Recovery.xdl) `9779ee0c` 的三种选择分别映射到 55、59、61 个 SG13G2 标准单元。**MODE 1 和 2 在公开时序任务中仍被拒绝。** 两者有被综合成常量的输出。下表对这两组只列独立核对的动态路径。MODE 3 通过公开任务及交付重建，独立复算的网表和全部逐项时间一致。
+[同一源例](../examples/stage67/Recovery.xum) `9779ee0c` 的三种选择分别映射到 55、59、61 个 SG13G2 标准单元。**MODE 1 和 2 在公开时序任务中仍被拒绝。** 两者有被综合成常量的输出。下表对这两组只列独立核对的动态路径。MODE 3 通过公开任务及交付重建，独立复算的网表和全部逐项时间一致。
 
 | 策略 | 公开任务 | 触发器 / 组合单元 | Liberty 单元面积合计 | 动态端点对 | 接收域最小建立裕量 |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -14,7 +14,7 @@
 
 [分类与复算](../experiments/stage67area/__main__.py) `8b97a4e8` 首先调用显式传入并制锁的 `ihp.sg13g2:dual`，记录两组拒绝，检查没有交付部分报告。再使用同一版映射脚本和原始网表单独调用 OpenSTA。没有修改扩展包或放宽公开任务的判据。
 
-- 前两种策略的 `abandoned` 来自单比特零常量。MODE 1 的 `uncertain` 还经过一个恒零的 `unknown_result` 寄存器。分别追踪 IR 的赋值、同步复位值和下一状态，核对映射端口位和寄存器网名已固定为零。**MODE 1 必须在首次接收复位沿后才能把该寄存器视为零。** 综合后的常量在此之前就有确定值，不能用来保证 XDL 上电值。接收域原先的 9 位逻辑复位负载只余 8 个实际触发器。另两种均保留 9 个。
+- 前两种策略的 `abandoned` 来自单比特零常量。MODE 1 的 `uncertain` 还经过一个恒零的 `unknown_result` 寄存器。分别追踪 IR 的赋值、同步复位值和下一状态，核对映射端口位和寄存器网名已固定为零。**MODE 1 必须在首次接收复位沿后才能把该寄存器视为零。** 综合后的常量在此之前就有确定值，不能用来保证 Xumi 上电值。接收域原先的 9 位逻辑复位负载只余 8 个实际触发器。另两种均保留 9 个。
 - MODE 1、2 的 `give_up` 在实际网表没有扇出。逐脚确认它不参与任何单元和顶层输出。只有计算动态端点时，才在独立副本中排除已证实的常量和未用输入。原网表、完整 SDC 端口及原始工具日志都保留。动态端点表仍要求每个起点和终点配对。
 - OpenSTA 的 `check_setup` 在两种配置中分别报告 2 个和 1 个未约束端点，恰好为上述固定输出。[归档](../experiments/stage67area/results.json) `9b95dda7` 逐角保存原文。仅当数量和名单与证明一致才单列该段诊断，其他诊断或漏路径仍拒绝。将已证实的 `abandoned` 从零改一时，两份都在分类环节失败。
 
@@ -34,8 +34,8 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage67area -t .
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 work=$(mktemp -d)
-python3 -m experiments.stage67area --compiler target/release/xdl \
-    --liberty "$XDL_LIBERTY" --out "$work/area" --compare
+python3 -m experiments.stage67area --compiler target/release/xumi \
+    --liberty "$XUMI_LIBERTY" --out "$work/area" --compare
 ```

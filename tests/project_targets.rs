@@ -5,10 +5,10 @@ use std::path::Path;
 use std::process::Command;
 
 fn project(dir: &Path, flag: &str, error: Option<&str>) -> Value {
-    let out = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let out = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .env_clear()
         .current_dir(dir)
-        .args(["project", "xdl.toml", flag])
+        .args(["project", "xumi.toml", flag])
         .output()
         .unwrap();
     if let Some(code) = error {
@@ -35,14 +35,14 @@ fn relocated_target_locks_support_files_and_replays_the_primitive_model() {
         })
     );
     let packages = &target["packages"];
-    assert_eq!(packages["demo-buffer"]["libs"], json!(["Buffer.xdl"]));
+    assert_eq!(packages["demo-buffer"]["libs"], json!(["Buffer.xum"]));
     assert_eq!(packages["family"]["requires"], json!({"views":"1.0.0"}));
     assert_eq!(packages["views"]["files"]["A"]["path"], "slow.lib");
     let tool = &packages["demo-opensta"]["files"];
     assert_eq!(tool["script"]["path"], "paths.tcl");
     assert_eq!(tool["mapping"]["path"], "buffer_map.v");
 
-    let root = std::env::temp_dir().join(format!("xdl target {}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("xumi target {}", std::process::id()));
     fs::create_dir(&root).unwrap();
     let copy = root.join(demo);
     fs::create_dir_all(&copy).unwrap();
@@ -57,7 +57,7 @@ fn relocated_target_locks_support_files_and_replays_the_primitive_model() {
     }
     let report = project(&copy, "--write-lock", None);
     assert_eq!(report["units"]["@root"]["traces"]["both"]["checked"], 2);
-    let lock = fs::read(copy.join("xdl.lock")).unwrap();
+    let lock = fs::read(copy.join("xumi.lock")).unwrap();
     assert_eq!(
         serde_json::from_slice::<Value>(&lock).unwrap(),
         inputs["lock"]
@@ -89,7 +89,7 @@ fn relocated_target_locks_support_files_and_replays_the_primitive_model() {
             error["message"].as_str().unwrap().contains(expected),
             "{error}"
         );
-        assert_eq!(fs::read(copy.join("xdl.lock")).unwrap(), lock);
+        assert_eq!(fs::read(copy.join("xumi.lock")).unwrap(), lock);
     }
     fs::write(path, original).unwrap();
     assert_eq!(project(&copy, "--locked", None), report);

@@ -3,9 +3,9 @@
 在本目录运行。默认工程执行五条指令，`--matrix` 另测三种控制器和七个独立部件。
 
 ```sh
-xdl project xdl.toml
-xdl project xdl.toml --matrix
-xdl project xdl.toml --config pipe --emit sv > PipeCore32.sv
+xumi project xumi.toml
+xumi project xumi.toml --matrix
+xumi project xumi.toml --config pipe --emit sv > PipeCore32.sv
 ```
 
 [默认用例](byte.jsonl)从 `0x80000000` 取指，依次执行：
@@ -24,9 +24,9 @@ lb   x4, 67(x1)
 
 | `--config` | 顶层 | 自检重点 |
 | --- | --- | --- |
-| `core` | [Core32](Core32.xdl) | 五条指令，30 拍 |
-| `machine` | [MachineCore32](MachineCore32.xdl) | 阻塞后读失败，`mcause=5`、`mtval=7`；MRET 后 x5 未被错误改写 |
-| `interrupt` | [IrqCore32](IrqCore32.xdl) | 三路同时挂起，先接收外部中断，`mcause=0x8000000b` |
-| `pipe` | [PipeCore32](PipeCore32.xdl) | 第 11、15 拍丢弃错误路径的取指错误；最终只向 `0x1000` 写一次 100 |
+| `core` | [Core32](Core32.xum) | 五条指令，30 拍 |
+| `machine` | [MachineCore32](MachineCore32.xum) | 阻塞后读失败，`mcause=5`、`mtval=7`；MRET 后 x5 未被错误改写 |
+| `interrupt` | [IrqCore32](IrqCore32.xum) | 三路同时挂起，先接收外部中断，`mcause=0x8000000b` |
+| `pipe` | [PipeCore32](PipeCore32.xum) | 第 11、15 拍丢弃错误路径的取指错误；最终只向 `0x1000` 写一次 100 |
 
-单独检查移位、指令分类、立即数、字节选通、同址读写或 CSR 时，选 `alu`、`decode`、`immediate`、`lanes`、`registers`、`csr` 或 `irq_csr`。也可以直接运行 `xdl RegFile.xdl --sim registers.jsonl`。
+单独检查移位、指令分类、立即数、字节选通、同址读写或 CSR 时，选 `alu`、`decode`、`immediate`、`lanes`、`registers`、`csr` 或 `irq_csr`。也可以直接运行 `xumi RegFile.xum --sim registers.jsonl`。

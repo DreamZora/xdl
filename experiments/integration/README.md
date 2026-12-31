@@ -42,7 +42,7 @@ python3 -m experiments.integration.profiles
 
 ## 仿真与存储边界
 
-[预解码探针](probe.py)只对已冻结开发版的副本插桩。编译和使用 XDL 本身不需要它。先按本文开头得到 `target/production`，再运行下列命令。探针源码变化、静态程序摘要不同、观察值、沿前值、错误位置或首差之前的输出不一致都会停止。第二条命令会用原目录再跑一遍，不改归档。四套系统使用 2,048 行前缀，其余十项见[原输入](../stage74probe/README.md)。
+[预解码探针](probe.py)只对已冻结开发版的副本插桩。编译和使用 Xumi 本身不需要它。先按本文开头得到 `target/production`，再运行下列命令。探针源码变化、静态程序摘要不同、观察值、沿前值、错误位置或首差之前的输出不一致都会停止。第二条命令会用原目录再跑一遍，不改归档。四套系统使用 2,048 行前缀，其余十项见[原输入](../stage74probe/README.md)。
 
 ```sh
 python3 -m experiments.integration.probe target/production target/production/probe-74
@@ -52,15 +52,15 @@ python3 -m experiments.integration.probe target/production target/production/pro
 常规 Rust 回归使用 `cargo test --locked --all-targets`，装有 LLVM 21 时另加 `--features llvm-orc` 再跑。下面导出存储输入，并补跑默认忽略的十项。层次探针在仓库根使用内置向量，只检验自身的功能。
 
 ```sh
-export XDL_STORAGE_DIR="$PWD/target/production/storage"
-export XDL_STORAGE_MCU="$PWD/target/production/storage-mcu.json"
-python3 -m experiments.stage8b.storage --export "$XDL_STORAGE_DIR"
-python3 -m experiments.stage8b.mcu --export "$XDL_STORAGE_MCU"
-check_ignored_xdl_tests() {
+export XUMI_STORAGE_DIR="$PWD/target/production/storage"
+export XUMI_STORAGE_MCU="$PWD/target/production/storage-mcu.json"
+python3 -m experiments.stage8b.storage --export "$XUMI_STORAGE_DIR"
+python3 -m experiments.stage8b.mcu --export "$XUMI_STORAGE_MCU"
+check_ignored_xumi_tests() {
     cargo test --locked "$@" --test expansion_limits --test hierarchy_perf \
         --test sim_expansion --test storage_mcu --test storage_vectors \
         --test timing_preflight --test timing_scale -- --ignored --test-threads=1
 }
-check_ignored_xdl_tests
-check_ignored_xdl_tests --features llvm-orc
+check_ignored_xumi_tests
+check_ignored_xumi_tests --features llvm-orc
 ```

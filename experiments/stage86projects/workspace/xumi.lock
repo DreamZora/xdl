@@ -1,0 +1,117 @@
+{
+  "dependencies": [
+    "events",
+    "measure"
+  ],
+  "format": "xumi-lock-v1",
+  "packages": {
+    "events": {
+      "bindings": [
+        {
+          "column": 8,
+          "key": "stream.slot",
+          "library": "Slot",
+          "line": 1,
+          "local": "S",
+          "path": "events/lib/stream/slot.xum",
+          "source": "events/Events.xum"
+        }
+      ],
+      "dependencies": [],
+      "imports": {
+        "events/lib/stream/Buffer.xum": {
+          "key": "stream.slot",
+          "kind": "module",
+          "library": "Slot",
+          "name": "Buffer",
+          "public": true
+        },
+        "events/lib/stream/slot.xum": {
+          "key": "stream.slot",
+          "kind": "library",
+          "library": "Slot",
+          "name": "Slot",
+          "public": true
+        }
+      },
+      "libraries": {
+        "stream.slot": {
+          "path": "events/lib/stream/slot.xum",
+          "sha256": "668e1b14c0d087d884b2a2e99b534a1bdb40f6ed7af22e608d98ad0b1648018f",
+          "used": true
+        }
+      },
+      "library_roots": [
+        "events/extra",
+        "events/lib"
+      ],
+      "path": "events/xumi.toml",
+      "sha256": {
+        "events/Events.xum": "e557a3641e4edc8f2a15518a7282ac84e3c9cdb98b08cdecc6fe532cc3d8bc0c",
+        "events/lib/stream/Buffer.xum": "3b6c9a063bb7d8967e6fac9fc123cf30b74286a6e3eb353c5be9d4162704240f",
+        "events/lib/stream/slot.xum": "668e1b14c0d087d884b2a2e99b534a1bdb40f6ed7af22e608d98ad0b1648018f",
+        "events/xumi.toml": "4a5f394f0c217e12a62c042f1397d31909f71e350181ac167664564316b0f426"
+      },
+      "top": "Events",
+      "version": "1.0.0"
+    },
+    "measure": {
+      "bindings": [
+        {
+          "column": 8,
+          "key": "signal.level",
+          "library": "Level",
+          "line": 1,
+          "local": "L",
+          "path": "measure/lib/signal/level.xum",
+          "source": "measure/Measure.xum"
+        }
+      ],
+      "dependencies": [],
+      "images": {
+        "LIMITS": {
+          "path": "measure/limits.hex",
+          "sha256": "30e46aecbeeee6c4f9ece8bbcdacfc608599d117fe7238098ef4e2d6d350aa0c"
+        }
+      },
+      "imports": {
+        "measure/lib/signal/Threshold.xum": {
+          "key": "signal.level",
+          "kind": "module",
+          "library": "Level",
+          "name": "Threshold",
+          "public": true
+        },
+        "measure/lib/signal/level.xum": {
+          "key": "signal.level",
+          "kind": "library",
+          "library": "Level",
+          "name": "Level",
+          "public": true
+        }
+      },
+      "libraries": {
+        "signal.level": {
+          "path": "measure/lib/signal/level.xum",
+          "sha256": "a240829b6f0090dacb371d8b2809f8e90d7e6b1e959f08753de0e92352c16450",
+          "used": true
+        }
+      },
+      "library_roots": [
+        "measure/extra",
+        "measure/lib"
+      ],
+      "path": "measure/xumi.toml",
+      "sha256": {
+        "measure/Measure.xum": "6cbec6769592d1717259baa9995081edb1d8ebd7163f3af77b5f88010bcb11bb",
+        "measure/lib/signal/Threshold.xum": "3e406a0de9222e17488a0daa924359bf5f30f204fa088e545161f7cbcd17f54a",
+        "measure/lib/signal/level.xum": "a240829b6f0090dacb371d8b2809f8e90d7e6b1e959f08753de0e92352c16450",
+        "measure/limits.hex": "30e46aecbeeee6c4f9ece8bbcdacfc608599d117fe7238098ef4e2d6d350aa0c",
+        "measure/xumi.toml": "b2d1d079ba436b0e4ad5597c96e45b7d3c62cfbb841a413885f25bc9b7cdd426"
+      },
+      "top": "Measure",
+      "version": "1.0.0"
+    }
+  },
+  "target": null
+}

@@ -2,8 +2,8 @@
 import argparse
 from pathlib import Path
 
-from xdl_tools.coverage import require
-from xdl_tools.project import encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import encoded
 from ..stage83build import read
 from ..stage83mig.library import exhaustive
 from . import BUILD, HERE, review

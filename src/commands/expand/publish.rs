@@ -29,7 +29,7 @@ struct Staged(PathBuf);
 impl Staged {
     fn write(dest: &Path, content: &[u8]) -> Result<Self, String> {
         let suffix = dest.extension().unwrap().to_str().unwrap();
-        let path = dest.with_file_name(format!(".xdl-generation-{}.{suffix}", std::process::id()));
+        let path = dest.with_file_name(format!(".xumi-generation-{}.{suffix}", std::process::id()));
         if path == dest {
             return Err(io_error(dest, "reserved staging name"));
         }
@@ -164,7 +164,7 @@ impl Generated {
         if check {
             if !matches {
                 return Err(format!(
-                    "{}: E_STALE: regenerate XDL and its source map",
+                    "{}: E_STALE: regenerate Xumi and its source map",
                     dest.display()
                 ));
             }

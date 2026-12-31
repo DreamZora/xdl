@@ -1,0 +1,9 @@
+version = 1
+top = "ConvDevice"
+source = "ConvDevice.xum"
+libs = [
+    "ConvEngine.xum", "restart/ReConv.xum", "../conv/TileQueue.xum",
+    "../conv/tile_bank.xum", "../conv/tile_engine.xum", "../conv/Accumulate.xum",
+    "../conv/Writeback.xum", "../conv/Quant.xum"
+]
+tests = { registers = "registers.jsonl" }

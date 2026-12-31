@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 from experiments.legacy_release import ROOT as V1
 from ..stage51.snippets import listing
+from .fixtures import copy_source, copy_fixture
 
 
 def check(root, exe, engine, source, samples, *options):
@@ -28,7 +29,7 @@ def check(root, exe, engine, source, samples, *options):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--jit", type=Path)
     args = parser.parse_args()
     reports = [(dict(op=op, sample=x), dict(code=x if op < 3 else 16))
@@ -38,16 +39,18 @@ def main():
     counts = [(dict(data_in=x), dict(count=x.bit_count())) for x in range(256)]
     with TemporaryDirectory() as work:
         root = Path(work)
+        count = copy_source(V1 / "examples/native/CountTop.xdl", root)
+        library = copy_fixture(V1 / "stdlib", root / "stdlib")
         for engine, exe in (("interpreter", args.compiler), ("orc", args.jit)):
             if exe is None:
                 continue
             for name, rows in (("Report", reports), ("LinkPass", links)):
-                source = root / (name + ".xdl")
+                source = root / (name + ".xum")
                 source.write_text(listing(name))
                 check(root, exe, engine, source, rows)
             for binding in ("std", "native"):
-                check(root, exe, engine, V1 / "examples/native/CountTop.xdl", counts,
-                      "--library", f"std.coding={V1}/stdlib/{binding}/coding.xdl")
+                check(root, exe, engine, count, counts,
+                      "--library", f"std.coding={library}/{binding}/coding.xum")
 
 
 if __name__ == "__main__":

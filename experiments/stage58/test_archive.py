@@ -60,7 +60,7 @@ class Acceptance(unittest.TestCase):
                     local = copytree(EXAMPLE / "local", Path(tmp) / "local")
                     mutate(local, top, fault)
                     self.assertEqual(case["package"], {p.name: digest(p) for p in local.iterdir() if p.is_file()})
-                self.assertEqual(case["source"], digest(EXAMPLE / (top + ".xdl")))
+                self.assertEqual(case["source"], digest(EXAMPLE / (top + ".xum")))
                 self.assertEqual(case["events"], len(rows))
                 self.assertEqual(case["trace"], sha256(trace.encode()).hexdigest())
                 bad = [i for i, (x, y) in enumerate(zip(truth, predict(top, rows, fault), strict=True), 1)

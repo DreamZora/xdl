@@ -1,17 +1,17 @@
 #![cfg(feature = "native")]
 
 use std::collections::BTreeMap;
-use xdl::{
+use xumi::{
     compile,
     sim::{Interpreter, Values},
 };
 
 #[test]
 fn block_fold_checks_spare_code_even_for_a_single_lane() {
-    let src = include_str!("../examples/native/BlockFold.xdl");
+    let src = include_str!("../examples/native/BlockFold.xum");
     for (n, w) in [(1u32, 1u32), (2, 3), (3, 2), (5, 1)] {
         let params = BTreeMap::from([("N".into(), n.into()), ("W".into(), w.into())]);
-        let d = compile("BlockFold.xdl", src, &params).unwrap();
+        let d = compile("BlockFold.xum", src, &params).unwrap();
         let mut sim = Interpreter::new(&d).unwrap();
         for word in 0..(1u32 << (n * w)) {
             let lanes = (0..n).map(|i| (word >> (i * w)) % (1 << w));

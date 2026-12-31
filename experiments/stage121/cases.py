@@ -1,4 +1,4 @@
-"""Independent pixel encodings and sample-window models, with no XDL input."""
+"""Independent pixel encodings and sample-window models, with no Xumi input."""
 
 from collections import deque
 from random import Random

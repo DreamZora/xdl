@@ -5,8 +5,8 @@ import json
 from pathlib import Path
 import shutil
 
-from xdl_tools.coverage import require
-from xdl_tools.replay import pack
+from xumi_tools.coverage import require
+from xumi_tools.replay import pack
 from ..stage5.runner import edit
 from ..stage7a.runner import check_hierarchy, invoke
 from ..stage7d.measure import digest
@@ -17,11 +17,11 @@ from . import DUT, HERE, SOURCES, export, reference
 
 
 FAULTS = {
-    "empty_bypass": ("EventQueue.xdl", "drive valid = present", "drive valid = present | offer"),
-    "replace_full": ("EventQueue.xdl", "let room = count != 3", "let room = (count != 3) | consume"),
-    "double_count": ("EventQueue.xdl", "(push & !pop)", "push"),
-    "count_blocked": ("BufferedMeter.xdl", "offer & queue.ready", "offer & 1"),
-    "drop_blocked": ("Toggle.xdl", "waiting & take", "waiting & 1"),
+    "empty_bypass": ("EventQueue.xum", "drive valid = present", "drive valid = present | offer"),
+    "replace_full": ("EventQueue.xum", "let room = count != 3", "let room = (count != 3) | consume"),
+    "double_count": ("EventQueue.xum", "(push & !pop)", "push"),
+    "count_blocked": ("BufferedMeter.xum", "offer & queue.ready", "offer & 1"),
+    "drop_blocked": ("Toggle.xum", "waiting & take", "waiting & 1"),
 }
 
 
@@ -82,7 +82,7 @@ def trial(root, compiler, name, events):
             body = edit(body, *FAULTS[name][1:])
         (work / source.name).write_text(body)
         sources[source.name] = digest(work / source.name)
-    command = [compiler, "BufferedMeter.xdl", "--lib", "EventQueue.xdl", "--lib", "Toggle.xdl"]
+    command = [compiler, "BufferedMeter.xum", "--lib", "EventQueue.xum", "--lib", "Toggle.xum"]
     vectors = root / ("vectors.jsonl" if original else "stimuli.jsonl")
     observed = interpret(work, command, vectors, len(events), original)
     wrong = []
@@ -94,7 +94,7 @@ def trial(root, compiler, name, events):
     bench.prepare(work, DUT, events)
     files = {target: hardware(work, command, target, observed) for target in FILES}
     if original:
-        link = work / "Toggle.xdl"
+        link = work / "Toggle.xum"
         link.write_text(edit(link.read_text(), "arrived != ack", "req != ack"))
         failed = invoke(work, command, "--emit", "rtlil")
         require(failed.returncode == 1 and "E_CDC" in failed.stderr and not failed.stdout, failed.stderr)

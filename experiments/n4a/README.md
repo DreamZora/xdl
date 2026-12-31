@@ -24,7 +24,7 @@
 
 首次固件联调得到第 34,906 个上升沿提交退出写入。复验固定此时刻，另以 1,024 个复位扫描沿核对两份完整存储。扫描时 ROM 地址截取低 8 位，连续核对四遍。输出共 61 个端口，首个同步复位前不检查。先验收 [独立退休与访存序列](firmware/README.md)、分块输入、回写和 TX 波形，再把这条轨迹用于回放。
 
-固定三处独立 XDL 故障。只用满足独立判据的正确轨迹检查首个偏差，并保留读地址、最近的取指 PC、响应相位和源码位置。
+固定三处独立 Xumi 故障。只用满足独立判据的正确轨迹检查首个偏差，并保留读地址、最近的取指 PC、响应相位和源码位置。
 
 1. 让第一次结果写入就宣布完成。首差应为第一次开始后、第一项落地后、最后一项落地前的状态读取，在目标的 RDATA 上从 1 变成 2。
 2. 锁存完成序号时少一。首差应为第一任务完成号从 1 变成 0。
@@ -35,11 +35,11 @@
 Python 3.10+，Rust release，镜像重建另需 LLVM 21。短测使用签入的固件，省略三个整机源码故障。输出目录须为空。四种输出回放还需 Icarus 与 Yosys。
 
 ```sh
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 python3 -m unittest discover -s experiments/n4a -t .
 python3 -m experiments.n4a --quick
 cargo build --release --locked --features llvm-orc --target-dir target/8b-orc
-python3 -m experiments.n4a --export target/poll-demo --orc target/8b-orc/release/xdl --json target/poll.json
+python3 -m experiments.n4a --export target/poll-demo --orc target/8b-orc/release/xumi --json target/poll.json
 ```
 
 [整机结果](results.json)含源文件、镜像、校验向量及编译器摘要。[生成器](project.py)在导出目录的 project.json 中保留独立编译所需的 args，追加 `--sim vectors.jsonl` 可查看所有实际引脚。向量只含输入，独立核对必须使用上面的整机命令。另见[固件重建](firmware/README.md)、[冷暖切换](edits/README.md)、[四路硬件](hardware/README.md)。

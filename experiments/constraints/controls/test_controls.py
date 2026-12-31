@@ -44,7 +44,7 @@ class Controls(unittest.TestCase):
     def test_saved_corners(self):
         saved = json.loads((HERE/"results.json").read_text())
         self.assertEqual(saved["source"], digest(SOURCE))
-        self.assertEqual(saved["boards"]["base"], digest(HERE/"board.xdlt"))
+        self.assertEqual(saved["boards"]["base"], digest(HERE/"board.xumt"))
         self.assertEqual(len(saved["corners"]), 3)
         self.assertEqual((len(RESET), len(GATE), len(PULSES), len(ALL)), (4, 4, 6, 14))
         for corner in saved["corners"].values():

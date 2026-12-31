@@ -1,6 +1,6 @@
 # R5.3　单独驱动 MCU 的 AHB 解码器
 
-[整机轨迹](../ahb.py)只检查固件实际产生的访问。本组直接实例化 [AhbFabric](../../../examples/ahb/AhbFabric.xdl.in)，同时驱动 AHB 地址相位、写数据和三个叶端的返回引脚，补测固件不发出的重叠、错误与独立背压。本组只验证解码器。ROM 和 APB 的错误码由测试脚本提供，未在本组内运行存储或外设实现。
+[整机轨迹](../ahb.py)只检查固件实际产生的访问。本组直接实例化 [AhbFabric](../../../examples/ahb/AhbFabric.xum.in)，同时驱动 AHB 地址相位、写数据和三个叶端的返回引脚，补测固件不发出的重叠、错误与独立背压。本组只验证解码器。ROM 和 APB 的错误码由测试脚本提供，未在本组内运行存储或外设实现。
 
 ## 日程与结果
 
@@ -22,9 +22,9 @@
 
 ## 复测
 
-在仓库根目录使用 Python 3.10+。第一条只需标准库，第二条需构建后的 XDL 解释器。可省略 `--json`。报告记录两版向量与源文件摘要、编译器指纹、故障注入行、首差及输出驱动诊断位置。本组没有单独评估 ORC、综合或器件时序。
+在仓库根目录使用 Python 3.10+。第一条只需标准库，第二条需构建后的 Xumi 解释器。可省略 `--json`。报告记录两版向量与源文件摘要、编译器指纹、故障注入行、首差及输出驱动诊断位置。本组没有单独评估 ORC、综合或器件时序。
 
 ```sh
 python3 -m unittest discover -s experiments/r5/router -t .
-python3 -m experiments.r5.router --compiler target/release/xdl --json /tmp/xdl-r5-router-report.json
+python3 -m experiments.r5.router --compiler target/release/xumi --json /tmp/xumi-r5-router-report.json
 ```

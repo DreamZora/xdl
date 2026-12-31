@@ -5,6 +5,7 @@ from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
 
+from experiments.holdout import submitted
 from experiments.iteration.standalone import isolated_run, RUNTIME
 from experiments.stage78lang import require, word
 from experiments.stage92.delay import Case
@@ -29,13 +30,13 @@ def exports(work, cmd, rows, i, o):
         bits = {key: word(v, outputs[key]) if v is not None else 'x' * outputs[key]
                 for key, v in row['expect'].items()}
         pins.append((row['inputs'], bits))
-    case = Case('carton', 'carton', (work/'carton.xdl').read_text(), inputs,
+    case = Case('carton', 'carton', (work/'carton.xum').read_text(), inputs,
                 outputs, dict(I=i, O=o), pins, {})
     return hardware(work, cmd, case)
 
 
 def inject(work, exe, run, cmd, engines, rows, simulate_only):
-    path = work/'carton.xdl'
+    path = work/'carton.xum'
     original = path.read_text()
     fault = original.replace('drive present = ', 'drive present = tail ? 0 : ')
     require(original != fault, 'lost fault site')
@@ -47,7 +48,7 @@ def inject(work, exe, run, cmd, engines, rows, simulate_only):
     # Compare failed CLI samples with the correct trace; also replay
     # the mutated pin timeline through all hardware paths.
     for engine in engines:
-        req = dict(version=1, top='carton.xdl', library_roots=['lib'], sim='rows.jsonl',
+        req = dict(version=1, top='carton.xum', library_roots=['lib'], sim='rows.jsonl',
                    params=dict(I=3, O=2), engine=engine)
         out = json.loads(run('--session-v1', data=encode([req]).encode(), status=1))
         diag = out['diagnostic']
@@ -67,9 +68,9 @@ def inject(work, exe, run, cmd, engines, rows, simulate_only):
 def check(work, args, arm, summary, i, o):
     compiler = args.compiler.resolve(strict=True)
     typed = arm == 'typed'
-    folder = HERE/'submissions'/arm/'1' if summary else HERE/('plain' if arm == 'equal' else arm)
-    cmd = ['carton.xdl', '-P', f'I={i}', '-P', f'O={o}']
-    source = (folder/'carton.xdl').read_text()
+    folder = submitted(HERE/'submissions')/arm/'1' if summary else HERE/('plain' if arm == 'equal' else arm)
+    cmd = ['carton.xum', '-P', f'I={i}', '-P', f'O={o}']
+    source = (folder/'carton.xum').read_text()
     if arm == 'equal':
         # A post-freeze control for the effect of buffer capacity alone.
         source = source.replace('C = I + O,', 'C = I + O - 1,').replace('left <= O', 'left < O')
@@ -79,7 +80,7 @@ def check(work, args, arm, summary, i, o):
         if args.library_root:
             source = source.replace('import trial.flows', 'import std.stream as flows')
         cmd.extend(['--library-root', 'lib'])
-    (work/'carton.xdl').write_text(source)
+    (work/'carton.xum').write_text(source)
     run = isolated_run(work, compiler, runtime=() if args.static_orc else RUNTIME)
     engines = ('interpreter', 'orc') if args.static_orc else ('interpreter',)
     if typed:

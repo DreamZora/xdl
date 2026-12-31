@@ -1,8 +1,8 @@
 """The same Mac2 composition, with a local source library and a logical binding."""
 import json
 
-from xdl_tools.project import build
-from xdl_tools.wiring.check import verify
+from xumi_tools.project import build
+from xumi_tools.wiring.check import verify
 from ..axi_lite.replay import simulation
 from ..stage7a.runner import invoke
 from ..stage7d.measure import digest
@@ -13,15 +13,15 @@ from .groups import verify_shape
 
 def imported(work, compiler, fixture, wires, baseline):
     # Keep both members unchanged. Mul8 is visible only to Mac1 in this library.
-    catalog = work / "math.xdl"
-    catalog.write_text('library Arithmetic {\n    export Mac1 from "Mac1.xdl"\n'
-                       '    private Mul8 from "Mul8.xdl"\n}\n')
-    path = work / "Mac2.xdl"
+    catalog = work / "math.xum"
+    catalog.write_text('library Arithmetic {\n    export Mac1 from "Mac1.xum"\n'
+                       '    private Mul8 from "Mul8.xum"\n}\n')
+    path = work / "Mac2.xum"
     source = path.read_text()
     report = {}
     for mode, header, alias, prefix, flags in (
-        ("path", 'import Arithmetic from "math.xdl"', "Arithmetic", "Arithmetic$$", []),
-        ("key", "import common.math as M", "M", "common$math$$", ["--library", "common.math=math.xdl"]),
+        ("path", 'import Arithmetic from "math.xum"', "Arithmetic", "Arithmetic$$", []),
+        ("key", "import common.math as M", "M", "common$math$$", ["--library", "common.math=math.xum"]),
     ):
         path.write_text(header + "\n" + source.replace(" = Mac1(", f" = {alias}.Mac1("))
         command = [compiler, path.name, *flags]
@@ -45,7 +45,7 @@ def imported(work, compiler, fixture, wires, baseline):
     sources = emit(work, command, "sources")
     binding, = sources["bindings"]
     if (binding["key"], binding["local"], binding["library"], binding["path"]) != (
-            "common.math", "M", "Arithmetic", "math.xdl"):
+            "common.math", "M", "Arithmetic", "math.xum"):
         raise ValueError("missing local alias")
     members = {f["name"]: f["public"] for f in sources["files"] if f.get("key") and f["kind"] == "module"}
     if members != {"Mac1": True, "Mul8": False}:
@@ -64,9 +64,9 @@ def imported(work, compiler, fixture, wires, baseline):
     path.write_text(healthy)
     if emit(work, command, "ir") != ir or simulation(work, command, "interpreter", fixture.vectors) != baseline:
         raise ValueError("failed to restore logical import")
-    manifest = work / "xdl.toml"
-    manifest.write_text('version = 1\ntop = "Mac2"\nsource = "Mac2.xdl"\n'
-                        '[libraries]\n"common.math" = "math.xdl"\n[tests]\nchain = "vectors.jsonl"\n')
+    manifest = work / "xumi.toml"
+    manifest.write_text('version = 1\ntop = "Mac2"\nsource = "Mac2.xum"\n'
+                        '[libraries]\n"common.math" = "math.xum"\n[tests]\nchain = "vectors.jsonl"\n')
     cold = build(manifest, compiler, write_lock=True)
     locked = build(manifest, compiler, locked=True)
     if cold != locked or locked.artifacts["ir"] != ir:
@@ -74,5 +74,5 @@ def imported(work, compiler, fixture, wires, baseline):
     trace = locked.report["units"]["@root"]["traces"]["chain"]
     if trace["checked"] != len(fixture.vectors):
         raise ValueError("incomplete locked trace")
-    report["manifest"] = dict(lock=digest(work / "xdl.lock"), trace=trace)
+    report["manifest"] = dict(lock=digest(work / "xumi.lock"), trace=trace)
     return report

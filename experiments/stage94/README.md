@@ -1,6 +1,6 @@
 # 94 与 103 的六题公共合同
 
-从仓库根运行。每种语言在自己的目录提供 `sh experiments/stage94/<lang>/build.sh OUT`，将每档一个独立可综合设计写到 `OUT/<id>.sv`，顶层名 `Trial`，用下列具名端口，输入输出按无符号位串传输。XDL 另接受环境变量 `XDL94` 指定二进制并输出同名的 .v、.il、.gates.il。参数在编译期确定。外部依赖和缓存放在 target/stage94/ 下，构建不许串读其他语言实现。每位作者独立完成参数变化，并在本目录各自的语言说明中记录原始失败、定位、修复和实现成本。按两种用途分别报告：固定下述结构时对照电路，用惯用机制完成相同需求时允许本语言库和生成器，标明与固定结构的差异。
+从仓库根运行。每种语言在自己的目录提供 `sh experiments/stage94/<lang>/build.sh OUT`，将每档一个独立可综合设计写到 `OUT/<id>.sv`，顶层名 `Trial`，用下列具名端口，输入输出按无符号位串传输。Xumi 另接受环境变量 `XUMI94` 指定二进制并输出同名的 .v、.il、.gates.il。参数在编译期确定。外部依赖和缓存放在 target/stage94/ 下，构建不许串读其他语言实现。每位作者独立完成参数变化，并在本目录各自的语言说明中记录原始失败、定位、修复和实现成本。按两种用途分别报告：固定下述结构时对照电路，用惯用机制完成相同需求时允许本语言库和生成器，标明与固定结构的差异。
 
 除 cdc、array 外，单钟输入 `clk,rst`，上升沿同步高复位，复位沿清零全部状态，不接受或交付。组合输出依赖当前状态和输入，不用 rst 额外屏蔽，所有变更读取旧值并同时生效。复位第一次采样前不查初值。每个输入步骤都查有效沿前和沿后，布尔端口 1 位，其余标位宽。数组的第 0 项放在最低位。
 
@@ -17,19 +17,19 @@
 
 注错按首差验收。FIFO 满槽替换漏接，仲裁受阻旋转或来源对调，乘加符号零扩展或标志错拍，跨域请求提前一级或重复，矩阵 B 布局错误、越界列别名或漏末项，窗口地址别名或写控制错接。独立模型只读取输入，不得读取任何候选输出作为答案。公开题用于回归，不能作为保留任务或独立 AI 效率统计。
 
-基线为 `728c782b` 的 XDL 和同修订库根，其他语言版本、许可证、依赖和重建命令随实现提交。本批功能测试允许并发，禁止由并行墙钟排速度名次。
+基线为 `728c782b` 的 Xumi 和同修订库根，其他语言版本、许可证、依赖和重建命令随实现提交。本批功能测试允许并发，禁止由并行墙钟排速度名次。
 
 ## 复测完整矩阵
 
-先按 [XDL](xdl/README.md)、[Chisel](chisel/README.md)、[SpinalHDL](spinal/README.md)、[Veryl](veryl/README.md) 准备离线依赖。Python 3.10+、Icarus 12.0、Yosys 0.52、nextpnr-ice40 0.9-3 与 [HX8K 数据和模型](../../docs/verified-system.md)需在本机可用。若 Yosys 与 nextpnr 的安装根不是 `/usr`，把 `XDL_ICE_ROOT` 指向含 `share/{nextpnr,yosys}` 的目录并安装 bubblewrap。以下目录须尚不存在。
+先按 [Xumi](xumi/README.md)、[Chisel](chisel/README.md)、[SpinalHDL](spinal/README.md)、[Veryl](veryl/README.md) 准备离线依赖。Python 3.10+、Icarus 12.0、Yosys 0.52、nextpnr-ice40 0.9-3 与 [HX8K 数据和模型](../../docs/verified-system.md)需在本机可用。若 Yosys 与 nextpnr 的安装根不是 `/usr`，把 `XUMI_ICE_ROOT` 指向含 `share/{nextpnr,yosys}` 的目录并安装 bubblewrap。以下目录须尚不存在。
 
 ```sh
 python3 -m experiments.stage94 target/stage94/baseline
 python3 -m experiments.stage94.hold_tail > target/stage94/holding.json
-python3 -m experiments.stage94 target/stage94/candidate --compiler target/release/xdl
+python3 -m experiments.stage94 target/stage94/candidate --compiler target/release/xumi
 python3 -m experiments.stage94.review target/stage94/candidate/report.json
 ```
 
-每次联合复测从源码重新生成四种实现。候选只替换 XDL 程序，包括共同 CPU、原生解释和四种导出。两组均传入原题的库根，六题未导入库。每个输出根的 `report.json` 包含 4×12 档和[故障与恢复](README-faults.md)。[处理器与固件](cpu/README.md)只统计实时联调，不与独立总线轨迹相加。CLI 失败或任何断言不满足时中止，只有所有语言完成才生成总表。首次故障与比较结果见[第 94 阶段报告](../../docs/stage-94.md)。
+每次联合复测从源码重新生成四种实现。候选只替换 Xumi 程序，包括共同 CPU、原生解释和四种导出。两组均传入原题的库根，六题未导入库。每个输出根的 `report.json` 包含 4×12 档和[故障与恢复](README-faults.md)。[处理器与固件](cpu/README.md)只统计实时联调，不与独立总线轨迹相加。CLI 失败或任何断言不满足时中止，只有所有语言完成才生成总表。首次故障与比较结果见[第 94 阶段报告](../../docs/stage-94.md)。
 
 [机械计时](measure/README.md)需要单独的测量窗口。

@@ -1,4 +1,4 @@
-//! Exhaust a bounded two-state domain of a checked XDL expression.
+//! Exhaust a bounded two-state domain of a checked Xumi expression.
 mod graph;
 
 use graph::{Cone, Fault, Graph};
@@ -9,7 +9,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::io::Read;
 use std::process::ExitCode;
 
-const USAGE: &str = "Usage: xdl ranges IR.json|- SIGNAL [OPTIONS]
+const USAGE: &str = "Usage: xumi ranges IR.json|- SIGNAL [OPTIONS]
   --assume NAME=LO:HI    constrain an input or old register (repeatable)
   --signed               interpret uint arithmetic as two's complement
   --unsigned NAME        enumerate unsigned source encodings (repeatable)

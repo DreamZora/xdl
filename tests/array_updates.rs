@@ -1,14 +1,14 @@
 //! The old packed pins remain usable, but layout checks now cover every element.
 #![cfg(all(feature = "named-data", feature = "static-generate"))]
 use std::collections::BTreeMap;
-use xdl::{
+use xumi::{
     compile,
     project::Project,
     sim::{EventInterpreter, Interpreter, Values},
 };
 
 fn reject(source: &str, code: &str) {
-    let e = compile("bad.xdl", source, &Values::new()).unwrap_err();
+    let e = compile("bad.xum", source, &Values::new()).unwrap_err();
     assert_eq!(e.code, code, "{source}: {e:?}");
     assert!(e.at.column < e.at.end_column);
 }
@@ -31,8 +31,8 @@ fn records_and_enums_survive_a_static_view_and_an_explicit_reset() {
         }
     }";
     let d = compile("bank", source, &Values::new()).unwrap();
-    let ir = xdl::dump(&d);
-    assert_eq!(ir["format"], "xdl-ir-v2");
+    let ir = xumi::dump(&d);
+    assert_eq!(ir["format"], "xumi-ir-v2");
     let item = &ir["signals"]["q"]["layout"]["element_layout"];
     assert_eq!(item, &ir["signals"]["d"]["layout"]);
     assert_eq!(item["fields"][1]["type"], "sint[3]");
@@ -91,9 +91,9 @@ fn slicing_and_axis_order_do_not_change_lane_bit_order() {
     assert_eq!(seen["block"], 0xb953u32.into());
     assert!(d.nodes.iter().all(|node| matches!(
         node.op,
-        xdl::ir::Op::Slice { .. }
-            | xdl::ir::Op::Ref(_)
-            | xdl::ir::Op::Binary(xdl::ir::Bin::Cat, ..)
+        xumi::ir::Op::Slice { .. }
+            | xumi::ir::Op::Ref(_)
+            | xumi::ir::Op::Binary(xumi::ir::Bin::Cat, ..)
     )));
 }
 

@@ -1,21 +1,21 @@
 # 47d　按实际时钟检查有限事务轨迹
 
-[验证工具](../xdl_tools/contracts/__main__.py)给同步输出做两项检查。接收方施加反压时，保持有效信号与指定字段。复位取消在途事务，输出有效必须撤销。可以额外核对请求序号、响应顺序和工程自带的数值预期。**只检查给定输入到指定时刻的观测。** `sampled` 表示本次两项前提都曾发生，受检义务在轨迹结束前完成。不表示所有输入成立，也不表示无界证明。
+[验证工具](../xumi_tools/contracts/__main__.py)给同步输出做两项检查。接收方施加反压时，保持有效信号与指定字段。复位取消在途事务，输出有效必须撤销。可以额外核对请求序号、响应顺序和工程自带的数值预期。**只检查给定输入到指定时刻的观测。** `sampled` 表示本次两项前提都曾发生，受检义务在轨迹结束前完成。不表示所有输入成立，也不表示无界证明。
 
-对应 [45c 第七项](stage-45c.md#有限验收范围)。[预登记](../experiments/stage47d/README.md) `a5375e4`，监视器 `97ff0d2`，命令和反例前缀 `1b7f67f`，真实工程 `02c4820`，未跟踪项与版本定位 `37352c7`，[结果及测试](../experiments/stage47d/results.json) `ef844f0`。复用已有 [Stream](../xdl_tools/observe/temporal.py) 的保持与取消规则、[验证工具](../xdl_tools/verify/trials.py)的输入检查和运行协议。新增域绑定、显式沿观测、可选序号核对、有限范围与首差版本复查。未改 XDL、仿真器或硬件。
+对应 [45c 第七项](stage-45c.md#有限验收范围)。[预登记](../experiments/stage47d/README.md) `a5375e4`，监视器 `97ff0d2`，命令和反例前缀 `1b7f67f`，真实工程 `02c4820`，未跟踪项与版本定位 `37352c7`，[结果及测试](../experiments/stage47d/results.json) `ef844f0`。复用已有 [Stream](../xumi_tools/observe/temporal.py) 的保持与取消规则、[验证工具](../xumi_tools/verify/trials.py)的输入检查和运行协议。新增域绑定、显式沿观测、可选序号核对、有限范围与首差版本复查。未改 Xumi、仿真器或硬件。
 
 ## 运行和重放
 
-从仓库根使用 Python 3.10+。以下为实测编译器路径，普通使用可替换为自己的 release。省略 `--compiler` 时使用 `target/release/xdl`。第一条检查[原单槽](../examples/elastic/next.xdl)，第二条重放已保存的[错误副本](../experiments/stage47d/Replace.xdl)，第三条观察部分初始化的真实 RAM。后两条分别预期退出 1 和 5。
+从仓库根使用 Python 3.10+。以下为实测编译器路径，普通使用可替换为自己的 release。省略 `--compiler` 时使用 `target/release/xumi`。第一条检查[原单槽](../examples/elastic/next.xum)，第二条重放已保存的[错误副本](../experiments/stage47d/Replace.xum)，第三条观察部分初始化的真实 RAM。后两条分别预期退出 1 和 5。
 
 ```sh
-xdl=target/p43/default/release/xdl
+xumi=target/p43/default/release/xumi
 d=experiments/stage47d
-python3 -m xdl_tools.contracts examples/elastic/next.xdl --compiler "$xdl" \
+python3 -m xumi_tools.contracts examples/elastic/next.xum --compiler "$xumi" \
   --sim "$d/elastic.jsonl" --field data_out --order valid_in ready_in data_in data_out
-python3 -m xdl_tools.contracts "$d/Replace.xdl" --compiler "$xdl" \
+python3 -m xumi_tools.contracts "$d/Replace.xum" --compiler "$xumi" \
   --replay "$d/replace.prefix.json" --sim "$d/elastic.jsonl"
-python3 -m xdl_tools.contracts "$d/UnknownRead.xdl" --compiler "$xdl" \
+python3 -m xumi_tools.contracts "$d/UnknownRead.xum" --compiler "$xumi" \
   --events "$d/partial.jsonl" --field data_out
 ```
 
@@ -24,10 +24,10 @@ python3 -m xdl_tools.contracts "$d/UnknownRead.xdl" --compiler "$xdl" \
 ```sh
 mkdir -p target
 out=$(mktemp -d "$PWD/target/stream.XXXXXX")
-python3 -m xdl_tools.contracts "$d/Replace.xdl" --compiler "$xdl" \
+python3 -m xumi_tools.contracts "$d/Replace.xum" --compiler "$xumi" \
   --sim "$d/elastic.jsonl" --field data_out --order valid_in ready_in data_in data_out \
   --capture "$out/bad.json"
-python3 -m xdl_tools.contracts "$d/Replace.xdl" --compiler "$xdl" --replay "$out/bad.json"
+python3 -m xumi_tools.contracts "$d/Replace.xum" --compiler "$xumi" --replay "$out/bad.json"
 ```
 
 `--replay` 只运行本地命令行指定的编译器和设计。它从文件读取合同和前缀，重新仿真，逐项比较实际观测、首差和运行身份。可再传入原完整刺激以复核语义摘要。使用同样的相对路径和 `--lib`、`--library`、`-P` 选项。工具在仿真前后复核源码清单、签名和程序文件。摘要用于发现输入变化，不提供来源认证。
@@ -71,7 +71,7 @@ python3 -m xdl_tools.contracts "$d/Replace.xdl" --compiler "$xdl" --replay "$out
 
 ```sh
 python3 -m unittest discover -s experiments/stage47d -t .
-python3 -m experiments.stage47d --compiler "$xdl" --json target/stream47.json
+python3 -m experiments.stage47d --compiler "$xumi" --json target/stream47.json
 ```
 
 [完整脚本](../experiments/stage47d/__main__.py)在临时副本生成正常与故障工程，逐次调用相同的公开命令。不同构建摘要会改变首差前缀版本。核对新结果时请分开比较运行身份、首差坐标与触发计数。

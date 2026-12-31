@@ -46,7 +46,7 @@ def setup(work, target):
     if [d["part"], d["speed"], d["package"], p["mapping"], t["seed"], t["placer"], t["router"]] != [
             "85k", "6", "CABGA381", "synth_ecp5", 41, "heap", "router1"]:
         raise ValueError("unknown board package")
-    root = Path(os.environ.get("XDL_ECP_ROOT", "/usr")).resolve(strict=True)
+    root = Path(os.environ.get("XUMI_ECP_ROOT", "/usr")).resolve(strict=True)
     runner = [] if root == Path("/usr") else [
         "bwrap", "--ro-bind", "/", "/", "--bind", work, work,
         "--ro-bind", root/"share", "/usr/share"]
@@ -76,7 +76,7 @@ def simulate(work, model):
     return out
 
 
-def compile_xdl(work, args, compiler, case):
+def compile_xumi(work, args, compiler, case):
     command = [compiler, *args]
     sv = "design.sv" if case == "mcu" else "uart.sv"
     for kind, file in (("sv", sv), ("map", "map.json"), ("timing", "timing.json")):
@@ -85,7 +85,7 @@ def compile_xdl(work, args, compiler, case):
     mapping = json.loads((work/"map.json").read_bytes())
     if (mapping["timing"] != json.loads((work/"timing.json").read_bytes())
             or mapping["outputs"]["sv"]["sha256"] != file_hash(work/sv)):
-        raise ValueError("XDL timing or RTL and map differ")
+        raise ValueError("Xumi timing or RTL and map differ")
     return mapping
 
 
@@ -118,7 +118,7 @@ def flow(base, case, compiler, seed=41):
     model, runner, pnr, ids = setup(work, data["target"])
     data["tools"] = ids
     ids["compiler"] = file_hash(compiler)
-    mapping = compile_xdl(work, args, compiler, case)
+    mapping = compile_xumi(work, args, compiler, case)
     if case == "mcu":
         data["simulation"] = simulate(work, model)
         design, top = "design.sv board.sv", "board"

@@ -64,8 +64,8 @@ Peak 手写版补零并固定六个子实例，候选版分别展开 0、1、2�
 (cd experiments/stage52hold && sha256sum -c SHA256SUMS)
 python3 -m unittest discover -s experiments/stage52hold -t .
 work=$(mktemp -d)
-exe=target/p52/frozen/release/xdl
-jit=target/p52/frozen-jit/release/xdl
+exe=target/p52/frozen/release/xumi
+jit=target/p52/frozen-jit/release/xumi
 python3 -m experiments.stage52hold --compiler "$exe" --jit "$jit" --out "$work/quick.json" --quick
 python3 -m experiments.stage52hold --compiler "$exe" --jit "$jit" --out "$work/results.json" --jobs 4 --compare
 ```

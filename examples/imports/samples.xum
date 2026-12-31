@@ -1,0 +1,4 @@
+library samples {
+    export lane from "samples/lane.xum"
+    private clip from "samples/detail/clip.xum"
+}

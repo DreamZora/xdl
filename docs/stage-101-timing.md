@@ -2,21 +2,21 @@
 
 **SG13G2 工程建议换用 [1.3.1](../extensions/ihp/sg13g2_v131/package.toml)，随包重制锁。** 第 101 阶段复现了 [F38](language-feedback.md#f38-时序报告的数值复核) 的另一个漏检。OpenSTA 的输入延迟从 0.2 改成 0.2000001 ns，已有 4 条路径的原始时间改变，六位小数的回写仍完全相同。新版在时钟周期、两个沿、同步复位、数据和逐位输出预算上检查实际十二位回写。原版发行锁仍对应各自的目录。
 
-## 由 XDL 到实际时序
+## 由 Xumi 到实际时序
 
-复用 [EventMeter](../examples/stage61/EventMeter.xdl) 和 [Toggle](../examples/stage61/Toggle.xdl)。时钟可用 `in tx_clk: clock @period(10000ps)`、`timing clock tx_clk = 100MHz` 或[外部声明](../examples/stage63/budgets.xdlt)中的 `clock tx_clk = 10ns`。保留外置端口预算时，前两种写法可去掉文件内相应的时钟声明。单独使用和三者叠加都得到两个主钟、两个子模块时钟绑定，同一份映射网表和相同的有效约束。叠加后每根主钟各有三个来源。L0 只说明绑定与预算，时钟关系要在扩展任务的场景中指定。
+复用 [EventMeter](../examples/stage61/EventMeter.xum) 和 [Toggle](../examples/stage61/Toggle.xum)。时钟可用 `in tx_clk: clock @period(10000ps)`、`timing clock tx_clk = 100MHz` 或[外部声明](../examples/stage63/budgets.xumt)中的 `clock tx_clk = 10ns`。保留外置端口预算时，前两种写法可去掉文件内相应的时钟声明。单独使用和三者叠加都得到两个主钟、两个子模块时钟绑定，同一份映射网表和相同的有效约束。叠加后每根主钟各有三个来源。L0 只说明绑定与预算，时钟关系要在扩展任务的场景中指定。
 
-下面从仓库根选择新版。使用 [SG13G2 三角 Liberty](../experiments/sta_probe/ihp/README.md)、Yosys 0.52、ABC 和 OpenSTA 2.0.17。Python 3.11+ 用于可选的包任务。工程检查与解释仿真仍由单个 `xdl` 完成。
+下面从仓库根选择新版。使用 [SG13G2 三角 Liberty](../experiments/sta_probe/ihp/README.md)、Yosys 0.52、ABC 和 OpenSTA 2.0.17。Python 3.11+ 用于可选的包任务。工程检查与解释仿真仍由单个 `xumi` 完成。
 
 ```sh
 source target/p38/env.sh
-x=target/release/xdl
+x=target/release/xumi
 pkg=extensions/ihp/sg13g2_v131
 work=$(mktemp -d)
 "$x" --extension "$pkg" --emit extension-lock -o "$work/sg.lock"
-set -- python3 -m xdl_tools extensions --extension "$pkg" --locked "$work/sg.lock" \
-    --run ihp.sg13g2:dual -- examples/stage61/EventMeter.xdl --lib examples/stage61/Toggle.xdl \
-    --compiler "$x" --liberty "$XDL_LIBERTY" --timing examples/stage63/budgets.xdlt \
+set -- python3 -m xumi_tools extensions --extension "$pkg" --locked "$work/sg.lock" \
+    --run ihp.sg13g2:dual -- examples/stage61/EventMeter.xum --lib examples/stage61/Toggle.xum \
+    --compiler "$x" --liberty "$XUMI_LIBERTY" --timing examples/stage63/budgets.xumt \
     --relation examples/stage63/related.toml
 "$@" --out "$work/dual"
 "$@" --verify-report "$work/dual/report.json"
@@ -67,6 +67,6 @@ set -- python3 -m xdl_tools extensions --extension "$pkg" --locked "$work/sg.loc
 source target/p38/env.sh
 python3 -m unittest discover -s experiments/stage101/timing -t .
 work=$(mktemp -d)
-python3 -m experiments.stage101.timing --compiler target/release/xdl \
-    --liberty "$XDL_LIBERTY" --out "$work/sta"
+python3 -m experiments.stage101.timing --compiler target/release/xumi \
+    --liberty "$XUMI_LIBERTY" --out "$work/sta"
 ```

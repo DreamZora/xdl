@@ -1,12 +1,12 @@
 //! Static record columns preserve order and source provenance through transforms.
-use xdl::{
+use xumi::{
     compile,
     ir::{Op, Type},
     sim::Values,
 };
 
-fn reject(source: &str, code: &str, word: &str) -> xdl::Error {
-    let e = compile("t.xdl", source, &Values::new()).unwrap_err();
+fn reject(source: &str, code: &str, word: &str) -> xumi::Error {
+    let e = compile("t.xum", source, &Values::new()).unwrap_err();
     assert_eq!(e.code, code, "{source}: {e:?}");
     let line = source.lines().nth(e.at.line - 1).unwrap();
     assert_eq!(&line[e.at.column - 1..e.at.end_column - 1], word, "{e:?}");
@@ -27,7 +27,7 @@ fn named_columns_reorder_and_repeat_without_hardware() {
     }";
     for p in [3u8, 7, 66] {
         let args = Values::from([("P".into(), p.into())]);
-        let d = compile("t.xdl", source, &args).unwrap();
+        let d = compile("t.xum", source, &args).unwrap();
         assert_eq!(d.parameters, args);
         assert_eq!(d.signals[0].ty, Type::Uint(10 + 4 * p as usize));
         assert_eq!(d.nodes.len(), 1);
@@ -100,7 +100,7 @@ fn gathered_cells_and_cached_calls_both_consume_budget() {
             const G=$gather(R,O) drive y=$len(G)
         }}"
     );
-    let d = compile("t.xdl", &source, &Values::new()).unwrap();
+    let d = compile("t.xum", &source, &Values::new()).unwrap();
     assert!(matches!(&d.nodes[0].op, Op::Const(n) if n == &32_768u32.into()));
     reject(&source.replace(",0]", ",0,0]"), "E_LIMIT", "$gather");
 
@@ -117,7 +117,7 @@ fn gathered_cells_and_cached_calls_both_consume_budget() {
         "drive y",
         &format!("const M=$map(G.a,f6) {functions} drive y"),
     );
-    let e = compile("t.xdl", &expensive, &Values::new()).unwrap_err();
+    let e = compile("t.xum", &expensive, &Values::new()).unwrap_err();
     assert_eq!(e.code, "E_LIMIT");
     assert!(e.message.contains("4194304 steps") && e.message.contains("mapping G.a["));
 }
@@ -126,9 +126,9 @@ fn gathered_cells_and_cached_calls_both_consume_budget() {
 #[test]
 fn failed_edits_keep_the_last_successful_specializations() {
     use std::collections::BTreeMap;
-    use xdl::project::Project;
+    use xumi::project::Project;
 
-    let source = include_str!("../experiments/stage131lists/samples.xdl");
+    let source = include_str!("../experiments/stage131lists/samples.xum");
     let edited = source.replace(
         "{id=12, width=3}, {id=4, width=5}, {id=16, width=2}",
         "{id=16, width=2}, {id=4, width=4}, {id=12, width=4}",
@@ -136,13 +136,13 @@ fn failed_edits_keep_the_last_successful_specializations() {
     let bad = edited.replace("id=4,", "id=12,");
     let build = |p: &mut Project, top: &str| {
         let files = BTreeMap::from([
-            ("samples.xdl".into(), top.into()),
+            ("samples.xum".into(), top.into()),
             (
-                "extend.xdl".into(),
-                include_str!("../experiments/stage131lists/extend.xdl").into(),
+                "extend.xum".into(),
+                include_str!("../experiments/stage131lists/extend.xum").into(),
             ),
         ]);
-        p.build(&files, "samples.xdl", &Values::new())
+        p.build(&files, "samples.xum", &Values::new())
     };
     let mut live = Project::default();
     let base = build(&mut live, source).unwrap();

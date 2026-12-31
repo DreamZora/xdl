@@ -1,4 +1,4 @@
-"""Schedule transfers by queue depth and UART reservations, independently of XDL."""
+"""Schedule transfers by queue depth and UART reservations, independently of XUMI."""
 
 from collections import deque
 import json
@@ -6,8 +6,8 @@ from pathlib import Path
 
 TOP = "RoundRobinTx"
 HERE = Path(__file__).resolve().parents[2] / "examples"
-SOURCES = (HERE / "round_robin" / "RoundRobinTx.xdl", HERE / "round_robin" / "Grant.xdl",
-           HERE / "fifo2" / "next.xdl", HERE / "uart" / "UartTx.xdl")
+SOURCES = (HERE / "round_robin" / "RoundRobinTx.xum", HERE / "round_robin" / "Grant.xum",
+           HERE / "fifo2" / "next.xum", HERE / "uart" / "UartTx.xum")
 INPUTS = dict(rst=1, valid_a=1, data_a=8, valid_b=1, data_b=8)
 OUTPUTS = dict(ready_a=1, ready_b=1, offer=1, source_b=1, payload=8, sink_ready=1, tx=1)
 PARAMS = {"DIV": 3}

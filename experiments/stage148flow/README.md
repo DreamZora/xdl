@@ -2,7 +2,7 @@
 
 ## 公开判据
 
-基线 `18f0c1b2` 的 `gather` 与 `scatter` 要求每组凑齐，调用者必须补尾并区分填充、真实的零和帧结束。这里测试一个用普通 XDL 写的候选：同一上升沿域，将每次最多 A 项的输入重新分成每次最多 B 项。A、B 均为正，互不要求整除。
+基线 `18f0c1b2` 的 `gather` 与 `scatter` 要求每组凑齐，调用者必须补尾并区分填充、真实的零和帧结束。这里测试一个用普通 Xumi 写的候选：同一上升沿域，将每次最多 A 项的输入重新分成每次最多 B 项。A、B 均为正，互不要求整除。
 
 - 低下标先到。输入掩码可稀疏，只保留置位的项，值本身可为零。输出掩码从低位连续置位，未用项为零。不满组只在帧尾交付。帧尾没有剩余项时仍交付一个 `keep=0,last=1` 的空结束拍；非尾的全零掩码不产生输出。不能跨帧拼组。
 - 每次上升沿前分别按两侧的有效和就绪判断接受与交付。输出没有直通；停顿时保持全部输出。沿上先交付旧项，若此后无待交付的尾标且剩余项少于 B，允许同沿接下一拍。同步高复位优先，清除在途帧，不记握手。
@@ -12,16 +12,16 @@
 
 ## 直接运行两个调用
 
-在仓库根，给 `x` 赋值为当前程序。每份 [12 拍记录](records.jsonl) 或 [12 拍样本](samples.jsonl) 直接由同一个 `xdl` 读取。
+在仓库根，给 `x` 赋值为当前程序。每份 [12 拍记录](records.jsonl) 或 [12 拍样本](samples.jsonl) 直接由同一个 `xumi` 读取。
 
 ```sh
 d=experiments/stage148flow
-"$x" "$d/records.xdl" --library-root "$d/lib" --sim "$d/records.jsonl"
-"$x" "$d/samples.xdl" --library-root "$d/lib" --sim "$d/samples.jsonl"
-"$x" "$d/plain/samples.xdl" --lib "$d/bit_buffer.xdl" --sim "$d/samples.jsonl"
+"$x" "$d/records.xum" --library-root "$d/lib" --sim "$d/records.jsonl"
+"$x" "$d/samples.xum" --library-root "$d/lib" --sim "$d/samples.jsonl"
+"$x" "$d/plain/samples.xum" --lib "$d/bit_buffer.xum" --sim "$d/samples.jsonl"
 ```
 
-在 [记录调用](records.xdl) 第 2 拍沿后，`dst_valid=1, dst_keep=0, dst_last=1`。第 3 拍停顿，第 4 拍交付空结束拍并接收一个值为零的真实项；此时沿后 `dst_keep=1`。[采样调用](samples.xdl) 第 10 拍阻塞，不能重复计入队首的两个负数。仅使用 `keep` 判断输出是否存在，或者仅用 `valid` 统计交付，都会出错。
+在 [记录调用](records.xum) 第 2 拍沿后，`dst_valid=1, dst_keep=0, dst_last=1`。第 3 拍停顿，第 4 拍交付空结束拍并接收一个值为零的真实项；此时沿后 `dst_keep=1`。[采样调用](samples.xum) 第 10 拍阻塞，不能重复计入队首的两个负数。仅使用 `keep` 判断输出是否存在，或者仅用 `valid` 统计交付，都会出错。
 
 ## 复测完整轨迹
 

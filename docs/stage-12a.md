@@ -36,4 +36,4 @@
 | F23 | [N4a 解析超时](../experiments/n4a/hardware/README.md)、[N4b 进程崩溃](../experiments/n4b/hardware/README.md)、[N5 工具异常](../experiments/n5/storage/README.md) | 先区分超时、信号终止、诊断与缺报告。保留原失败和同输入复测，不把栈限额调整当作根因修复 |
 | F24 | [V1 长轨迹](stage-7d2e.md)与[引擎边界](stage-7d4.md)。16 检查整批缓冲 | 比较相同字节响应、跨批首差、请求隔离和峰值内存，保持旧调用可用。大规模分拆回放不得计作原生容量 |
 
-[N5 默认模型的失败](stage-n5.md)保留在 F11，XDL 接口与上游通过配置独立核验。原始 RAM 或模拟器的单一根因未证实。[SG13G2 典型角违例](stage-10-paths.md)与 [UART 未布线估算差异](stage-11.md)保留在 F06，收紧或放宽预算均不能代替修复。外部依赖与人机试验按[路线图](roadmap.md)单列。
+[N5 默认模型的失败](stage-n5.md)保留在 F11，Xumi 接口与上游通过配置独立核验。原始 RAM 或模拟器的单一根因未证实。[SG13G2 典型角违例](stage-10-paths.md)与 [UART 未布线估算差异](stage-11.md)保留在 F06，收紧或放宽预算均不能代替修复。外部依赖与人机试验按[路线图](roadmap.md)单列。

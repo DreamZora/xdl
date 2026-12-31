@@ -1,6 +1,6 @@
 # R6c.4　争用、写错重试与常驻换核
 
-[八步会话](./__main__.py)在同一工作目录和一个常驻 `xdl --session-v1` 进程里换程序、改源文件、换核并恢复。每个请求另起一个全新进程对照。项目始终挂着两个主机。quiet 的 CPU 在复制期间避开共享 RAM，race 才会与 DMA 争用。retry 让第一块的写响应报错，并由软件确认和重启。
+[八步会话](./__main__.py)在同一工作目录和一个常驻 `xumi --session-v1` 进程里换程序、改源文件、换核并恢复。每个请求另起一个全新进程对照。项目始终挂着两个主机。quiet 的 CPU 在复制期间避开共享 RAM，race 才会与 DMA 争用。retry 让第一块的写响应报错，并由软件确认和重启。
 
 ## 复测
 
@@ -8,7 +8,7 @@
 
 ```sh
 python3 -m unittest discover -s experiments/r6c/edits -t .
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 python3 -m experiments.r6c.edits --json target/r6c-edits.json
 diff -u experiments/r6c/edits/results.json target/r6c-edits.json
 ```
@@ -30,10 +30,10 @@ diff -u experiments/r6c/edits/results.json target/r6c-edits.json
 
 - **F14**　换程序只重建 `BootRom` 和 `DmaSoc`。换核只重建目标核和 `DmaSoc`。每次仿真均从复位开始。恢复到 quiet 时再次核对代码、初始数据、物理写序列、末态、全部观察与产物摘要，并验证首次保存的原交付。
 - 首尾各把 DMA 读 ID 错接至 32 位地址，再破坏 `data.hex` 首字。两个时期的 `E_TYPE` 和 `E_IMAGE` 均定位到 `DmaSoc.shared`，分别指向实例接线与形参、镜像与存储声明。修复后原执行计划可复用，重建零个定义。
-- **F01、F05**　将 [SharedRam](../../../examples/dma/SharedRam.xdl) 在争用时的优先位反转。quiet 的四个产物全部改变，引脚仍完全相同。换 race 后，相同变异在两级核第 122 拍、多周期核第 196 拍沿后首次暴露，`grant_dma` 期望 0，实际 1。两者都是第一次同时申请。另一个[固定 CPU 优先的反例](../arbiter/priority.json)连 race 也漏检，仍需定向交替授权。
+- **F01、F05**　将 [SharedRam](../../../examples/dma/SharedRam.xum) 在争用时的优先位反转。quiet 的四个产物全部改变，引脚仍完全相同。换 race 后，相同变异在两级核第 122 拍、多周期核第 196 拍沿后首次暴露，`grant_dma` 期望 0，实际 1。两者都是第一次同时申请。另一个[固定 CPU 优先的反例](../arbiter/priority.json)连 race 也漏检，仍需定向交替授权。
 - retry 中让首次错误不再触发。两级核第 102 拍、多周期核第 161 拍沿后 `d_bresp` 首差，期望 2，实际 0。两类仿真错误均检查整段成功前缀、顶层观察点及向量行号，恢复后重建 `SharedRam` 和 `DmaSoc`，重放到全量扫描结束。
-- [29 次旧交付拒绝](session.py)均通过。七次切换各检查前一份映射和单独换入的旧 V、旧 SV。六次修改同名 `SharedRam.xdl` 都要求原映射指出变动源码。另验 DATA 末尾加换行、将映射中的共享 RAM 指向 BootRom。每次均核对失败退出、错误类型及对象。
+- [29 次旧交付拒绝](session.py)均通过。七次切换各检查前一份映射和单独换入的旧 V、旧 SV。六次修改同名 `SharedRam` 都要求原映射指出变动源码。另验 DATA 末尾加换行、将映射中的共享 RAM 指向 BootRom。每次均核对失败退出、错误类型及对象。
 
 ## 规模
 
-**F18**　两核配置均有 14 个 XDL 文件、14 个定义、13 个展开子实例，最深两层。1 KiB ROM 与 1 KiB RAM 单列，共 16,384 存储位。多周期核整机有 2,301 个声明寄存位、4,140 个展开 IR 节点，两级核对应 2,270 和 4,202。另给顶层加单个 10 ns 测试时钟，检查 L0 的 8 个绑定，未运行 STA。此处没有测量编辑加速比。独立规模实验覆盖至 24,407 个子实例的解释器重放与下一档拒绝，见[仲裁矩阵](CAPACITY.md)。
+**F18**　两核配置均有 14 个 Xumi 文件、14 个定义、13 个展开子实例，最深两层。1 KiB ROM 与 1 KiB RAM 单列，共 16,384 存储位。多周期核整机有 2,301 个声明寄存位、4,140 个展开 IR 节点，两级核对应 2,270 和 4,202。另给顶层加单个 10 ns 测试时钟，检查 L0 的 8 个绑定，未运行 STA。此处没有测量编辑加速比。独立规模实验覆盖至 24,407 个子实例的解释器重放与下一档拒绝，见[仲裁矩阵](CAPACITY.md)。

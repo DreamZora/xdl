@@ -15,11 +15,11 @@
 与有效沿重合。故障包括同址双写不拒 B、漏 B 写、错读新值及绕过同步释放。
 复用第 91 阶段 8×3 的单读单写旧值测试，单列原生 RAM 的复位保留、按位掩码和硬件成本。
 
-从仓库根使用已编译的 `target/release/xdl`：
+从仓库根使用已编译的 `target/release/xumi`：
 
 ```sh
 d=experiments/stage97/additions/dual
-target/release/xdl "$d/lookup_pair.xdl" --library-root "$d/lib" --emit sv
+target/release/xumi "$d/lookup_pair.xum" --library-root "$d/lib" --emit sv
 python3 -m experiments.stage97.additions.dual
 ```
 

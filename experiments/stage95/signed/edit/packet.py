@@ -18,7 +18,7 @@ def main():
     if not args.receive:
         folder.mkdir()
         (folder / "TASK.txt").write_text(task)
-        copyfile(HERE / f"{args.arm}.xdl", folder / SOURCE)
+        copyfile(HERE / f"{args.arm}.xum", folder / SOURCE)
         return
     answer = HERE / "answers" / args.arm / args.receive
     files = ("start", "end", SOURCE)

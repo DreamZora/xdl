@@ -27,7 +27,7 @@ done
 - `system`：协议监测与回放、控制、阵列和变长流三类配置的硬件验证。
 - `delivery`：接口协商与迁移、故障回退、草稿和未覆盖接线，另验普通构建的命令入口。
 
-`physical` 独立运行。先审阅[硬宏选择](../stage149/macro/README.md)和[目标包](../stage154/README.md)实际执行的任务。按[器件说明](../stage154/README.md)配置 `pnr`、`XDL_ICE_ROOT`、IceStorm 工具和模型，按[时序复测](../stage154/sta/README.md)配置 OpenSTA、`XDL_LIBERTY`。该组运行受信任任务，核对硬块映射、位流、组合多钟设计、银行和三工艺角时序。
+`physical` 独立运行。先审阅[硬宏选择](../stage149/macro/README.md)和[目标包](../stage154/README.md)实际执行的任务。按[器件说明](../stage154/README.md)配置 `pnr`、`XUMI_ICE_ROOT`、IceStorm 工具和模型，按[时序复测](../stage154/sta/README.md)配置 OpenSTA、`XUMI_LIBERTY`。该组运行受信任任务，核对硬块映射、位流、组合多钟设计、银行和三工艺角时序。
 
 ```sh
 sh experiments/through156/recheck.sh "$out/default/kit" "$out/orc/kit" "$out/physical" physical "$pnr"
@@ -35,7 +35,7 @@ sh experiments/through156/recheck.sh "$out/default/kit" "$out/orc/kit" "$out/phy
 
 ## 合并后计时
 
-`old` 与 `new` 分别指向 `3f2e46a8` 和 `4a0af7b5` 的静态构建目录，各含 `xdl` 和同修订的 `examples/engine_reuse`。沿用[交错协议](../stage147compile/README.md)，两个不同核心各一窗，勿并发其他计时。第一行重新测量；只复核[本次样本](replay.csv)用第二行。
+`old` 与 `new` 分别指向 `3f2e46a8` 和 `4a0af7b5` 的静态构建目录，各含 `xumi` 和同修订的 `examples/engine_reuse`。沿用[交错协议](../stage147compile/README.md)，两个不同核心各一窗，勿并发其他计时。第一行重新测量；只复核[本次样本](replay.csv)用第二行。
 
 ```sh
 taskset -c 18,20 python3 -m experiments.stage147compile target/combined.csv --builds "$old" "$new"

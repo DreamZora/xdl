@@ -1,1 +1,1 @@
-"""Integrated regression of the tracked XDL experiment tests."""
+"""Integrated regression of the tracked Xumi experiment tests."""

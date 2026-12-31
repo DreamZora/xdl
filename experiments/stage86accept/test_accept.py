@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from . import cases, HERE, HOLDOUT, reference
 from .__main__ import FIRST, MODES, RC2, SEAL, TOOLS, seal
 from .replay import compare_rows, DIFFERENCES, EMITS, FAILURES

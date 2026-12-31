@@ -10,7 +10,7 @@ class MergedReports(unittest.TestCase):
         for stage in FIELDS:
             path = HERE.parent/("stage"+stage)/("report.json" if stage.startswith("35") else "results.json")
             data = path.read_bytes()
-            old = json.loads((HERE.parent/"stage35a/report.json").read_bytes())["tools"]["xdl"]
+            old = json.loads((HERE.parent/"stage35a/report.json").read_bytes())["tools"]["xumi"]
             trial = data.replace(old.encode(), record["baseline"].encode())
             self.assertEqual(check(stage, trial, record["baseline"], record["candidate"]),
                              record["reports"][stage])
@@ -28,7 +28,7 @@ class MergedReports(unittest.TestCase):
 
     def test_changed_tool_is_not_a_compiler_change(self):
         report = json.loads((HERE.parent/"stage35b/report.json").read_bytes())
-        digest = report["tools"]["xdl"]["sha256"]
+        digest = report["tools"]["xumi"]["sha256"]
         report["tools"]["sta"]["sha256"] = "0"*64
         with self.assertRaisesRegex(ValueError, "tools"):
             check("35b", json.dumps(report).encode(), digest, "1"*64)

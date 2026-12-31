@@ -1,4 +1,4 @@
-"""Test one generated register window at two addresses with isolated native xdl."""
+"""Test one generated register window at two addresses with isolated native xumi."""
 import argparse
 import json
 from pathlib import Path
@@ -21,7 +21,7 @@ from .oracle import INPUTS, OUTPUTS, vectors
 HERE = Path(__file__).resolve().parent
 PANEL = HERE.parents[1] / 'stage123'
 APB = HERE.parents[1] / 'stage97/protocols/apb'
-ARGS = ['window.xdl', '--lib', 'panel.xdl', '--lib', 'apb_panel.xdl',
+ARGS = ['window.xum', '--lib', 'panel.xum', '--lib', 'apb_panel.xum',
         '--library-root', 'adapter', '--library-root', 'apb', '--library-root', 'lib']
 
 
@@ -43,7 +43,7 @@ def prepare(work, exe, gain):
     out.mkdir()
     # Mount only the new output directory writable, not the copied project.
     box = sandbox(exe, work)
-    cmd = [*box[:-1], '--bind', str(out), '/output', '/xdl', 'regmap', 'panel.toml',
+    cmd = [*box[:-1], '--bind', str(out), '/output', '/xumi', 'regmap', 'panel.toml',
            '--out', '/output/bank']
     failed = invoke(cmd, 1, 'E_REGMAP: panel.toml: register[2].offset: 0x8 overlaps register[1]')
     require(not failed.stdout and not any(out.iterdir()), 'publication after address conflict')
@@ -53,9 +53,9 @@ def prepare(work, exe, gain):
     for file in ('panel.h', 'panel.rs'):
         definition = next(s for s in (out/file).read_text().splitlines() if 'GAIN_OFFSET' in s)
         require(f'0x{gain:08x}' in definition, definition)
-    copyfile(out/'panel.xdl', work/'panel.xdl')
-    copyfile(PANEL/'bus/apb_panel.xdl', work/'apb_panel.xdl')
-    copyfile(HERE/'window.xdl', work/'window.xdl')
+    copyfile(out/'panel.xum', work/'panel.xum')
+    copyfile(PANEL/'bus/apb_panel.xum', work/'apb_panel.xum')
+    copyfile(HERE/'window.xum', work/'window.xum')
     copytree(PANEL/'bus/lib', work/'adapter')
     copytree(APB/'lib', work/'apb')
     copytree(HERE/'lib', work/'lib')
@@ -97,7 +97,7 @@ def observe(box, engine, rows, gain):
 
 
 def mutations(work, box, engine, rows, expected):
-    source = work/'lib/io/bridge.xdl'
+    source = work/'lib/io/bridge.xum'
     original = source.read_text()
     results = {}
     cmd = [*box, *ARGS, '--engine', engine]

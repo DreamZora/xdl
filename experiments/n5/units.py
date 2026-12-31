@@ -88,8 +88,8 @@ def hardware(binary, key, vectors, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT/"target/n4a-tools/xdl")
-    parser.add_argument("--orc", type=Path, default=ROOT/"target/n4a-tools/orc/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT/"target/n4a-tools/xumi")
+    parser.add_argument("--orc", type=Path, default=ROOT/"target/n4a-tools/orc/release/xumi")
     args = parser.parse_args()
     environment()
     counts = export()

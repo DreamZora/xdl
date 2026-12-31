@@ -18,21 +18,21 @@
 
 ## 试一次跨文件测量升级
 
-在仓库根用一个 `xdl` 和标准库重放六拍。`meter` 同步记录读数，`correct` 在五条物理线中选三条求和。新版把第 3 号线换成第 1 号线，控制字最低位由保留位变为偏置旁路。第二拍饱和到 63，第三拍旁路后应读到 45，告警标签仍为 1。
+在仓库根用一个 `xumi` 和标准库重放六拍。`meter` 同步记录读数，`correct` 在五条物理线中选三条求和。新版把第 3 号线换成第 1 号线，控制字最低位由保留位变为偏置旁路。第二拍饱和到 63，第三拍旁路后应读到 45，告警标签仍为 1。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/through142/measurement
-"$x" "$d/after/meter.xdl" --lib "$d/after/correct.xdl" --library-root stdlib --sim "$d/short.jsonl"
-"$x" diff "$d/before/meter.xdl" "$d/after/meter.xdl" --json --library-root stdlib \
-  --old --lib "$d/before/correct.xdl" --new --lib "$d/after/correct.xdl"
+"$x" "$d/after/meter.xum" --lib "$d/after/correct.xum" --library-root stdlib --sim "$d/short.jsonl"
+"$x" diff "$d/before/meter.xum" "$d/after/meter.xum" --json --library-root stdlib \
+  --old --lib "$d/before/correct.xum" --new --lib "$d/after/correct.xum"
 ```
 
 [完整验收](measurement/__main__.py)另需 Linux 隔离环境、Python 3.10+、Yosys、Icarus 和 vvp。用 `python3 -m experiments.through142.measurement "$x" --library stdlib`；换成静态 ORC 程序时加 `--static-orc`。参考模型按物理编号取值，不解析生成表。每档 257 拍，分别验证沿前和沿后、错误与修复、保存前的增量请求、撤回和新进程结果。四种输出各自综合前后回放。
 
 ## 用解包程序分组复测
 
-按[打包说明](../stage136delivery/README.md)在同一 `out` 下生成普通与静态 ORC 两个目录。从仓库根运行，最后一个参数可选 `memory`、`language`、`library`、`orc`、`meter`，省略时顺序执行全部。每次传入一个不存在的报告目录。宿主还需要 jq；运行 `memory` 或全部前先审阅 [QuickLogic 任务与外部输入](../stage138macro/README.md)，该组会在隔离目录内执行受信任任务。`XDL_ICE_ROOT` 指向含 `share/yosys` 的安装前缀，含 iCE40 与 QuickLogic 数字模型。
+按[打包说明](../stage136delivery/README.md)在同一 `out` 下生成普通与静态 ORC 两个目录。从仓库根运行，最后一个参数可选 `memory`、`language`、`library`、`orc`、`meter`，省略时顺序执行全部。每次传入一个不存在的报告目录。宿主还需要 jq；运行 `memory` 或全部前先审阅 [QuickLogic 任务与外部输入](../stage138macro/README.md)，该组会在隔离目录内执行受信任任务。`XUMI_ICE_ROOT` 指向含 `share/yosys` 的安装前缀，含 iCE40 与 QuickLogic 数字模型。
 
 ```sh
 sh experiments/through142/recheck.sh "$out/default/kit" "$out/orc/kit" "$out/results"

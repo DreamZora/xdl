@@ -54,14 +54,14 @@ impl Node {
 }
 
 fn module_format(v: &Value) -> bool {
-    matches!(v["format"].as_str(), Some("xdl-ir-v1" | "xdl-ir-v2"))
+    matches!(v["format"].as_str(), Some("xumi-ir-v1" | "xumi-ir-v2"))
 }
 
 impl Graph {
     pub fn read(mut v: Value) -> Result<Self, String> {
         if matches!(
             v["format"].as_str(),
-            Some("xdl-project-v1" | "xdl-project-v2")
+            Some("xumi-project-v1" | "xumi-project-v2")
         ) {
             let name = v["top"].as_str().ok_or("missing project top")?.to_owned();
             let units = v["definitions"]
@@ -75,7 +75,7 @@ impl Graph {
             v = units.remove(&name).ok_or("missing top definition")?;
         }
         if !module_format(&v) {
-            return Err("expected checked XDL module or project IR (v1 or v2)".into());
+            return Err("expected checked Xumi module or project IR (v1 or v2)".into());
         }
         serde_json::from_value(v).map_err(|e| e.to_string())
     }
@@ -119,7 +119,7 @@ impl Graph {
         let bits = n.width;
         let valid_type = (bits == 1 && matches!(n.ty.as_str(), "bit" | "clock" | "reset"))
             || n.ty == format!("uint[{bits}]")
-            || (self.format == "xdl-ir-v2" && n.ty == format!("sint[{bits}]"));
+            || (self.format == "xumi-ir-v2" && n.ty == format!("sint[{bits}]"));
         if n.id != id
             || !(1..=1_048_576).contains(&bits)
             || !valid_type

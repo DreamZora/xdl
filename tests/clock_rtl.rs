@@ -1,25 +1,25 @@
-use xdl::{compile, ir::Design, rtl};
+use xumi::{compile, ir::Design, rtl};
 
 fn design(src: &str) -> Design {
-    compile("clock.xdl", src, &Default::default()).unwrap()
+    compile("clock.xum", src, &Default::default()).unwrap()
 }
 
 #[test]
 fn simultaneous_updates_of_one_register_on_both_edges_require_simulation() {
-    let d = design(include_str!("../examples/clocks/both.xdl"));
+    let d = design(include_str!("../examples/clocks/both.xum"));
     for target in ["v", "sv"] {
         let error = rtl::emit(&d, target, true).unwrap_err();
         assert_eq!((error.code, error.at.line), ("E_TARGET", 4));
         assert!(error.message.contains("--sim-rtl"));
         let rtl = rtl::emit_sim(&d, target, true).unwrap();
         assert_eq!(rtl.matches("always @").count(), 1);
-        assert!(rtl.contains("always @(posedge clk or negedge clk) begin  // xdl:4:10"));
+        assert!(rtl.contains("always @(posedge clk or negedge clk) begin  // xumi:4:10"));
     }
 }
 
 #[test]
 fn unreset_states_have_one_driver_each_and_no_initial_value() {
-    let d = design(include_str!("../examples/clocks/phases.xdl"));
+    let d = design(include_str!("../examples/clocks/phases.xum"));
     for target in ["v", "sv"] {
         let rtl = rtl::emit(&d, target, false).unwrap();
         assert_eq!(rtl.matches("always @").count(), 2);
@@ -32,16 +32,16 @@ fn unreset_states_have_one_driver_each_and_no_initial_value() {
 #[test]
 fn transparent_outputs_are_procedural_and_hold_without_an_else() {
     for (src, gate) in [
-        (include_str!("../examples/clocks/high.xdl"), "gate"),
-        (include_str!("../examples/clocks/low.xdl"), "!gate"),
+        (include_str!("../examples/clocks/high.xum"), "gate"),
+        (include_str!("../examples/clocks/low.xum"), "!gate"),
     ] {
         let d = design(src);
         for target in ["v", "sv"] {
             let rtl = rtl::emit(&d, target, true).unwrap();
             assert!(rtl.contains("output reg q"));
-            assert!(rtl.contains("always @* begin  // xdl:2:"));
+            assert!(rtl.contains("always @* begin  // xumi:2:"));
             assert!(rtl.contains(&format!("if ({gate}) begin")));
-            assert!(rtl.contains("q <= d;  // xdl:3:20"));
+            assert!(rtl.contains("q <= d;  // xumi:3:20"));
             assert!(!rtl.contains("else"));
             assert!(!rtl.contains("assign q"));
         }
@@ -78,8 +78,8 @@ fn unreset_synchronizer_has_no_synthetic_reset() {
     for target in ["v", "sv"] {
         let rtl = rtl::emit(&d, target, false).unwrap();
         assert_eq!(rtl.matches("ASYNC_REG").count(), 2);
-        assert!(rtl.contains(r"xdl$logic$meta <= \input ;"));
-        assert!(rtl.contains(r"\logic  <= xdl$logic$meta;"));
+        assert!(rtl.contains(r"xumi$logic$meta <= \input ;"));
+        assert!(rtl.contains(r"\logic  <= xumi$logic$meta;"));
         assert!(!rtl.contains("if ("));
     }
 }
@@ -99,13 +99,15 @@ fn shared_reset_releases_independently_and_source_comments_are_optional() {
         assert_eq!(plain, rtl::emit(&moved, target, false).unwrap());
         for (name, edge) in [("p", "posedge"), ("n", "negedge")] {
             assert!(plain.contains(&format!("always @({edge} clk or posedge rst)")));
-            assert!(plain.contains(&format!("if (rst) xdl${name}$release <= 2'b11;")));
-            assert!(plain.contains(&format!("always @({edge} clk or posedge xdl${name}$reset)")));
+            assert!(plain.contains(&format!("if (rst) xumi${name}$release <= 2'b11;")));
+            assert!(plain.contains(&format!(
+                "always @({edge} clk or posedge xumi${name}$reset)"
+            )));
         }
         let rtl = rtl::emit(&d, target, true).unwrap();
         let stripped: String = rtl
             .lines()
-            .map(|line| format!("{}\n", line.split("  // xdl:").next().unwrap()))
+            .map(|line| format!("{}\n", line.split("  // xumi:").next().unwrap()))
             .collect();
         assert_eq!(plain, stripped);
     }

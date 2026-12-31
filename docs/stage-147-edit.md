@@ -1,6 +1,6 @@
 # 第 147 阶段：切回上一版时保留仿真计划
 
-在常驻 `xdl --session-v1` 的每个 `sim` 或 `events` 请求加 `"edit_history":true`。用[三次请求](../experiments/stage147edit/README.md#直接看镜像切换)切换 ROM 镜像再撤回。第 2 拍读数分别为 2321、3089、2321。最后一次 `edit.plan` 是 `undo`，`plan_reused` 是 `true`。启用 ORC 时 `edit.inputs` 同时为 `packed`，表示还复用了已核验的输入批次。
+在常驻 `xumi --session-v1` 的每个 `sim` 或 `events` 请求加 `"edit_history":true`。用[三次请求](../experiments/stage147edit/README.md#直接看镜像切换)切换 ROM 镜像再撤回。第 2 拍读数分别为 2321、3089、2321。最后一次 `edit.plan` 是 `undo`，`plan_reused` 是 `true`。启用 ORC 时 `edit.inputs` 同时为 `packed`，表示还复用了已核验的输入批次。
 
 ## 读哪个结果
 

@@ -1,4 +1,4 @@
-"""Predict every SoC pin from firmware and raw input bytes, without running XDL."""
+"""Predict every SoC pin from firmware and raw input bytes, without running Xumi."""
 from struct import pack, unpack_from
 
 from ..interconnect.generate import FORWARD, REVERSE

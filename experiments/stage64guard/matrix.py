@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import decode, require
+from xumi_tools.coverage import decode, require
 from ..stage64flow.reset import stimulus
 from ..stage64map.reset import expected
 from . import HERE, Violation, bind, inspect

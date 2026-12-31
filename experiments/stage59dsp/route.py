@@ -1,7 +1,7 @@
 """Compare explicit registered and bypass+fabric DSP implementations at equal latency."""
 import json
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage53db.__main__ import FLAGS, dsp_cell, modify
 from ..syntax.verify_rtl import run
 

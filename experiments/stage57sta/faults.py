@@ -45,7 +45,7 @@ def from_empty(root, exe, libs, command, run, env, package):
     cwd = root/"empty"
     cwd.mkdir()
     isolated = dict(env, PYTHONPATH=str(root))
-    driver = [sys.executable, "-S", "-m", "xdl_tools", "extensions", "--extension"]
+    driver = [sys.executable, "-S", "-m", "xumi_tools", "extensions", "--extension"]
     run(cwd, [*driver, "."], status=2, error="missing manifest", env=isolated)
     run(cwd, [*driver, root/package, "--locked", root/"lock.json"], status=2,
         error="changed extension lock", env=isolated)
@@ -55,7 +55,7 @@ def from_empty(root, exe, libs, command, run, env, package):
     observed = {}
     for case in ("control", "divide"):
         original = command(case, exe, libs)
-        args = [root/v if str(v).endswith((".xdl", ".xdlt", ".toml")) else v
+        args = [root/v if str(v).endswith((".xum", ".xumt", ".toml")) else v
                 for v in original[original.index("--run"):]]
         invocation = [*driver, root/package, "--locked", lock, *args]
         out = root/("absolute-"+case)

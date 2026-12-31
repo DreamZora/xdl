@@ -1,4 +1,4 @@
-"""Exercise the public CLI with actual XDL inputs and fresh temporary outputs."""
+"""Exercise the public CLI with actual Xumi inputs and fresh temporary outputs."""
 
 from copy import deepcopy
 import json
@@ -8,8 +8,8 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.resources.inventory import inventory
-from xdl_tools.resources.synthesis import combinational_depth, raw_counts
+from xumi_tools.resources.inventory import inventory
+from xumi_tools.resources.synthesis import combinational_depth, raw_counts
 
 from . import ALL, COMPILER, MAC, RAM, RELAY, ROM
 
@@ -26,7 +26,7 @@ class ResourceTests(unittest.TestCase):
         return path
 
     def cli(self, *args, error=None):
-        result = subprocess.run([sys.executable, "-m", "xdl_tools.resources",
+        result = subprocess.run([sys.executable, "-m", "xumi_tools.resources",
                                  "--compiler", COMPILER, *args], capture_output=True, timeout=90)
         if error is not None:
             self.assertEqual(result.returncode, 1, result)
@@ -82,7 +82,7 @@ class ResourceTests(unittest.TestCase):
         self.assertEqual(self.cli(*args), start)
 
     def test_shared_leaf_movement_and_affected_paths(self):
-        path = self.work / "Mac1.xdl"
+        path = self.work / "Mac1.xum"
         source = Path(MAC[2]).read_bytes()
         path.write_bytes(source)
         args = [*MAC[:2], path, *MAC[3:]]
@@ -98,7 +98,7 @@ class ResourceTests(unittest.TestCase):
         self.assertFalse(diff["edits"])
 
     def test_manifest(self):
-        rig = self.cli("experiments/hierarchy_probe/rig/xdl.toml")
+        rig = self.cli("experiments/hierarchy_probe/rig/xumi.toml")
         self.assertEqual(len(rig["paths"]), 25)
         self.assertEqual(len(rig["inputs"]["timing"]), 2)
         self.assertEqual(rig["estimate"]["register_bits"], 190)
@@ -109,10 +109,10 @@ class ResourceTests(unittest.TestCase):
         self.assertEqual(rig["device"], "not_run")
 
     def test_timing_change_and_specialization(self):
-        timing = self.work / "board.xdlt"
-        text = Path("examples/mapping/board.xdlt").read_text()
+        timing = self.work / "board.xumt"
+        text = Path("examples/mapping/board.xumt").read_text()
         timing.write_text(text)
-        args = ["examples/mapping/TraceTop.xdl", "--lib", "examples/mapping/TraceLane.xdl",
+        args = ["examples/mapping/TraceTop.xum", "--lib", "examples/mapping/TraceLane.xum",
                 "--timing", timing]
         prior = self.save(self.cli(*args))
         timing.write_text(text.replace("10ns", "9ns"))
@@ -133,12 +133,12 @@ class ResourceTests(unittest.TestCase):
             self.assertFalse(s["raw"]["bank_mismatches"])
             self.assertEqual(list(s["raw"]["banks"]), [] if t == "gates" else ["queue.link$slots"])
             self.assertEqual(s["mapped"]["flops"], 102)
-        latch = self.cli("examples/clocks/high.xdl", "--synth", "sv")
+        latch = self.cli("examples/clocks/high.xum", "--synth", "sv")
         self.assertEqual(latch["estimate"]["latch_bits"], 1)
         self.assertEqual(latch["generic"]["sv"]["mapped"]["latches"], 1)
 
     def test_bank_array(self):
-        report = self.cli("examples/conv/TileQueue.xdl", *ALL)
+        report = self.cli("examples/conv/TileQueue.xum", *ALL)
         self.assertEqual(report["estimate"]["state_bits"], 526)
         for t, s in report["generic"].items():
             self.assertFalse(s["raw"]["bank_mismatches"])
@@ -149,7 +149,7 @@ class ResourceTests(unittest.TestCase):
         from experiments.conv.edits import duplicate
         from experiments.example_history import ROOT as HISTORY
 
-        path = self.work / "TileQueue.xdl"
+        path = self.work / "TileQueue.xum"
         path.write_bytes((HISTORY / "examples/conv/TileQueue.xdl").read_bytes())
         before = self.cli(path, *ALL)
         edit = duplicate(path.read_text())
@@ -170,7 +170,7 @@ class ResourceTests(unittest.TestCase):
     def test_invalid_source_and_missing_tool(self):
         failure = self.cli(RAM, "-P", "D=0", error="E_PARAM")
         self.assertEqual(failure["diagnostic"]["primary"]["file"], RAM)
-        self.cli("examples/clocks/both.xdl", error="E_TARGET")
+        self.cli("examples/clocks/both.xum", error="E_TARGET")
         self.cli(RAM, "--synth", "sv", "--yosys", self.work / "none", error="E_TOOL")
         self.cli(RAM, "-P", "D=2", "-P", "D=3", error="E_INPUT")
 
@@ -181,7 +181,7 @@ class ResourceTests(unittest.TestCase):
         saved["paths"]["Ram"] = "WrongRoot"
         self.cli(RAM, "--verify-map", self.save(saved), error="E_STALE_MAP")
         result = self.cli(RAM)
-        self.cli("examples/storage/fifo.xdl", "--compare", self.save(result), error="E_RESOURCES")
+        self.cli("examples/storage/fifo.xum", "--compare", self.save(result), error="E_RESOURCES")
         self.cli(RAM, "--synth", "gates", "--compare", self.save(result), error="E_RESOURCES")
         result["estimate"]["storage_bits"] = 0
         failure = self.cli(RAM, "--compare", self.save(result), error="E_RESOURCES")

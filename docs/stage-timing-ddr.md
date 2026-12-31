@@ -4,11 +4,11 @@
 
 ## 约束对象与边界
 
-按[预登记](../experiments/constraints/ddr/README.md)使用[第十阶段](stage-10.md)的 [PipeAdd 工程](../examples/stage10/xdl.toml)。重跑 XDL 事件、双输出及来源核验，由 Verilog 和字级 RTLIL 独立完成 Yosys 映射。每份核对 13 个寄存器的 Q、D 和顶层接线，运行 256 项加法检查。IHP SG13G2 典型角 1.20 V、25 °C，理想主钟 10 ns，参考沿为 0 和 5 ns。输入转换时间 0.1 ns，输出逐位负载 0.01～0.05 pF。无提取寄生。
+按[预登记](../experiments/constraints/ddr/README.md)使用[第十阶段](stage-10.md)的 [PipeAdd 工程](../examples/stage10/xumi.toml)。重跑 Xumi 事件、双输出及来源核验，由 Verilog 和字级 RTLIL 独立完成 Yosys 映射。每份核对 13 个寄存器的 Q、D 和顶层接线，运行 256 项加法检查。IHP SG13G2 典型角 1.20 V、25 °C，理想主钟 10 ns，参考沿为 0 和 5 ns。输入转换时间 0.1 ns，输出逐位负载 0.01～0.05 pF。无提取寄生。
 
 这里 DDR 指外部延迟相对于两个时钟沿给定。内部算术流水仍然只用上升沿。试验验证接口约束，不证明每半周期能收发一笔数据，也未验证 DDR 原语、板级走线或厂商工具。按[时序分层](architecture.md#时序与器件扩展路线)保留在工程工具中，未修改 Rust 语言或目标包。
 
-- [原始预算](../examples/stage10/ports.xdlt)经 Timing IR 给出上升参考沿和数据上升的基值。输入最早和最晚为 100、200 ps，输出为 −50、150 ps。直接再传[下降沿声明](../experiments/constraints/ddr/duplicate.xdlt)得到 `E_TIMING_CONFLICT`，当前单沿限定仍然有效。
+- [原始预算](../examples/stage10/ports.xumt)经 Timing IR 给出上升参考沿和数据上升的基值。输入最早和最晚为 100、200 ps，输出为 −50、150 ps。直接再传[下降沿声明](../experiments/constraints/ddr/duplicate.xumt)得到 `E_TIMING_CONFLICT`，当前单沿限定仍然有效。
 - [板级对照](../experiments/constraints/ddr/board.toml)将参考沿改为下降时，输入、输出分别加 21、16 ps。数据下降再分别加 3、2 ps。四种组合各有 min、max。两条 4 位输入和一条 5 位输出共 13 位，每位 8 项。负的输出最早值保留原符号。
 - [生成器](../experiments/constraints/ddr/ports.py)用 `-clock_fall` 区分参考沿，用 `-rise`、`-fall` 区分数据转换，用 `-add_delay` 追加。[工具探针](../experiments/constraints/ddr/probe.tcl)通过 `write_sdc` 回读，再按独立端点枚举 min 和 max。每端点上限 32 条，达到上限即停止验收，当前完整结果每端点仅 8 条。不能依赖只返回最差路径的默认查询。
 - [核对器](../experiments/constraints/ddr/analyze.py)从路径正文读取物理引脚、数据转换、时钟参考沿、发射与接收周期、外部延迟和裕量。逐条比对[回写 SDC](../experiments/constraints/ddr/evidence/both.effective)及[路径原文](../experiments/constraints/ddr/evidence/both.log)。输出延迟从外部参考时刻扣除。按报告六位小数处理时间，算术复核容许 2 fs 的显示舍入。
@@ -42,4 +42,4 @@ cargo build --locked --release
 python3 -m experiments.constraints.ddr --libs "$libs" --compare
 ```
 
-每次创建独立 `target/constraints/ddr/run-*/project/{v,rtlil}/`，保存 SDC、Tcl、回写、完整日志、映射与函数测试。在同一目录可直接执行 `sta -no_init -no_splash -exit both.tcl`。报告按场景、约束、映射、库、板级数据及探针摘要绑定。加 `--compare` 时复核归档，允许 XDL 构建自身摘要不同，其余输入、产物和路径结果必须相同。
+每次创建独立 `target/constraints/ddr/run-*/project/{v,rtlil}/`，保存 SDC、Tcl、回写、完整日志、映射与函数测试。在同一目录可直接执行 `sta -no_init -no_splash -exit both.tcl`。报告按场景、约束、映射、库、板级数据及探针摘要绑定。加 `--compare` 时复核归档，允许 Xumi 构建自身摘要不同，其余输入、产物和路径结果必须相同。

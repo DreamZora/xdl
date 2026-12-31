@@ -15,7 +15,7 @@ from ..stage54perf.probe import ENV
 def inspect(compiler, work, native):
     kwargs = (dict(extensions=PACKAGES[:1]) if native else
               dict(libraries={k: str(work/v) for k, v in LIBS.items()}))
-    request = line(dict(version=1, top="Product.xdl", emit=["sv"], **kwargs))
+    request = line(dict(version=1, top="Product.xum", emit=["sv"], **kwargs))
     counts = []
     first = None
     for n in (1, 2):
@@ -35,7 +35,7 @@ def inspect(compiler, work, native):
             if op in ("statx", "newfstatat", "readlink", "readlinkat", "openat2"):
                 stats[op] += 1
             if op == "openat" and "O_RDONLY" in item:
-                if ".xdl\"" in item:
+                if ".xum\"" in item:
                     stats["source_opens"] += 1
                 if "package.toml\"" in item:
                     stats["manifest_opens"] += 1

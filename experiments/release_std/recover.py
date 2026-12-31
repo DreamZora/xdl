@@ -3,8 +3,8 @@ import argparse
 from pathlib import Path
 from unittest.mock import patch
 
-from xdl_tools.coverage import require
-from xdl_tools.project import encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import encoded
 from ..stage75 import fingerprint
 from ..stage83mig import audit, library, read
 from ..stage83mig.recover import retain

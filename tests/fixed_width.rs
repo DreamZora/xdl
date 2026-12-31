@@ -1,8 +1,8 @@
-//! Arithmetic oracles use unbounded integers and reduce only at XDL boundaries.
+//! Arithmetic oracles use unbounded integers and reduce only at Xumi boundaries.
 use num_bigint::BigUint;
 use num_traits::One;
 use std::collections::BTreeMap;
-use xdl::{
+use xumi::{
     compile,
     ir::Design,
     sim::{EventInterpreter, Interpreter, Values},
@@ -20,7 +20,7 @@ fn representation(max_width: usize) -> &'static str {
 
 fn design(source: &str, w: usize) -> Design {
     compile(
-        "width.xdl",
+        "width.xum",
         source,
         &BTreeMap::from([("W".into(), w.into())]),
     )

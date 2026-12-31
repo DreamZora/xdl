@@ -2,7 +2,7 @@
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TOP, LEAF = "array.xdl", "slot.xdl"
+TOP, LEAF = "array.xum", "slot.xum"
 
 
 def vectors(n, mode, count=4):

@@ -33,6 +33,8 @@ def main():
                            mapped=not args.simulation_only, orc=args.orc)
             for width, record in actual.items():
                 reference = expected[width]
+                # Preserve the exact set and order of edits across the suffix change.
+                reference = dict(reference, edited=[Path(f).with_suffix(".xum").name for f in reference["edited"]])
                 if args.simulation_only:
                     del reference["hardware"]
                 equal(record, reference, (task, mode, width))

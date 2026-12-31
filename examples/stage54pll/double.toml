@@ -2,13 +2,13 @@ schema = 1
 device = "lab.synthetic"
 
 [source]
-file = "Slow.xdl"
+file = "Slow.xum"
 libs = []
 clock = "reference"
 inputs = { clear = "reset" }
 
 [sink]
-file = "Delay.xdl"
+file = "Delay.xum"
 libs = []
 clock = "pulse"
 inputs = { clear = "reset", d = 1 }

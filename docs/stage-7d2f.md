@@ -54,8 +54,8 @@
 
 - 相对旧版，十组默认完整反馈缩短 43.4%～63.9%。相对同版默认路径，批量写出另降 61.2%～78.2%。[管道与文件分测](measurements/stage-7d2f/transport.csv)同样显示管道更受益。以上传输收益都未计入内核降幅。
 - 默认逐条模式八组完整耗时低于 Icarus。Counter 和 Fifo2 在 16 轮中分别慢 13.6%、18.8%。Counter 首轮方向有变化，Fifo2 两轮都慢。只改输出批量即可在十组上取得更低的完整耗时。逐条交互仍需优先保证首次响应。
-- [原六组](measurements/stage-7d2f/base/replay.csv)和[新增四组](measurements/stage-7d2f/extended/replay.csv)另做三引擎各七轮，共 3,128,055 个完整轨迹样本。短测含工具启动、构建、前两条和外部核对。XDL 各组中位数 2.557～5.246 ms，Icarus 21.857～49.753 ms，Verilator 2.61～5.23 s。Verilator 这里每轮都从源码编译，不能据此判断复用已编译模型时的速度。
-- [原六组内核](measurements/stage-7d2f/base/profile.csv)与[扩充组内核](measurements/stage-7d2f/extended/profile.csv)的 XDL 七轮中位数均低于 Icarus。Verilator 的内核在 Rig 和 Fifo2 上分别为 1.781 和 12.348 ms，XDL 为 5.968 和 19.797 ms。XDL 内核在单独的无插桩探针中测量，RTL 工具用定宽位串，XDL CLI 用 JSONL。采集期间机器负载有明显变化，不能把少量接近或反超的测点解释成整体超过 Verilator。
+- [原六组](measurements/stage-7d2f/base/replay.csv)和[新增四组](measurements/stage-7d2f/extended/replay.csv)另做三引擎各七轮，共 3,128,055 个完整轨迹样本。短测含工具启动、构建、前两条和外部核对。Xumi 各组中位数 2.557～5.246 ms，Icarus 21.857～49.753 ms，Verilator 2.61～5.23 s。Verilator 这里每轮都从源码编译，不能据此判断复用已编译模型时的速度。
+- [原六组内核](measurements/stage-7d2f/base/profile.csv)与[扩充组内核](measurements/stage-7d2f/extended/profile.csv)的 Xumi 七轮中位数均低于 Icarus。Verilator 的内核在 Rig 和 Fifo2 上分别为 1.781 和 12.348 ms，Xumi 为 5.968 和 19.797 ms。Xumi 内核在单独的无插桩探针中测量，RTL 工具用定宽位串，Xumi CLI 用 JSONL。采集期间机器负载有明显变化，不能把少量接近或反超的测点解释成整体超过 Verilator。
 
 **当前瓶颈随工作流变化。** Fifo2 探针的输入及预期解码中位数为 99.881 ms，编码 81.111 ms，内核 19.797 ms。Rig 对应为 16.277、16.591、5.968 ms。探针还读取独立预期，CLI 完整反馈实验只读输入，不能把各段中位数相加预测 CLI 耗时。长回归先合并写出。后续 JIT 须分别给出预解码内核和包含编译、输入、输出与核对的总时间。
 

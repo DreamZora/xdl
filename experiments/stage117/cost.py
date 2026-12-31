@@ -16,7 +16,7 @@ def compare(compiler, jit):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         copytree(HERE / "lib", work / "lib")
-        leaf = work / "lib/trial/merge.xdl"
+        leaf = work / "lib/trial/merge.xum"
         original = leaf.read_text()
         # This comparison is only valid behind the dispatch adapter. When both
         # inputs are idle it forces B.not_ready and never stores the output.

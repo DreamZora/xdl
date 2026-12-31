@@ -8,7 +8,7 @@ const SAFETY: &str = "/// # Safety
 
 pub(super) fn write(table: &Table, dir: &Path) -> io::Result<()> {
     let module = &table.module;
-    let guard = format!("XDL_{}_H", module.to_ascii_uppercase());
+    let guard = format!("XUMI_{}_H", module.to_ascii_uppercase());
     let mut header = format!(
         "#ifndef {guard}
 #define {guard}

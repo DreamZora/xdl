@@ -1,0 +1,14 @@
+version = 1
+top = "irq_bank"
+source = "irq_bank.xum"
+libs = ["IrqCell.xum"]
+library_roots = ["../../stdlib"]
+tests = { arbitration = "short.jsonl" }
+
+[[config]]
+name = "default"
+
+[[config]]
+name = "wide"
+params = { N = 65 }
+tests = { arbitration = "wide.jsonl" }

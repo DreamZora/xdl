@@ -1,4 +1,4 @@
-# Test-mode approvals for PipeAdd, not declarations in XDL or general waivers.
+# Test-mode approvals for PipeAdd, not declarations in Xumi or general waivers.
 [uncertainty]
 mode = "stream"
 reason = "Reserve setup and hold margin on the one ideal clock."

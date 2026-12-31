@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.holdout import submitted
 from experiments.stage78lang.replay import require
 from experiments.stage96.runner import session
 from experiments.stage107.__main__ import expected, write_rows
@@ -16,12 +17,12 @@ ARMS = ("library", "plain")
 
 
 def source(arm, join):
-    folder = HERE / "answers" / arm / "1" if join else HERE / arm
-    return folder / "encoder.xdl"
+    folder = submitted(HERE / "answers") / arm / "1" if join else HERE / arm
+    return folder / "encoder.xum"
 
 
 def request(arm, n):
-    return dict(version=1, top="encoder.xdl", params=dict(N=n),
+    return dict(version=1, top="encoder.xum", params=dict(N=n),
                 library_roots=[str(ROOT)] if arm == "library" else [])
 
 

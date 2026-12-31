@@ -2,31 +2,31 @@
 
 开发版已加入[原生载荷类型参数](stage-115.md)。下文是第 107 阶段的局部模板对照。
 
-**保留具名端口和寄存器，只有需要位串的边界才用 `pack`，用 `$packed_width` 跟踪位宽。** 这两类工程用普通 XDL 就能保留载荷身份。共同演进的选择器或队列可以试用[局部类型绑定](../experiments/stage107/README.md)，但它要另行生成源码，无法直接接收任意调用方类型。当时不将 `T: type` 作为原生语法。
+**保留具名端口和寄存器，只有需要位串的边界才用 `pack`，用 `$packed_width` 跟踪位宽。** 这两类工程用普通 Xumi 就能保留载荷身份。共同演进的选择器或队列可以试用[局部类型绑定](../experiments/stage107/README.md)，但它要另行生成源码，无法直接接收任意调用方类型。当时不将 `T: type` 作为原生语法。
 
 ## 一个真实的错接
 
-在[同宽对照](../experiments/stage107/clients/mixed.xdl)里，标签记录、命令枚举、无符号编号都是两位。每路先选一项，再放进自己的两项队列。带类型的端口能区分这些载荷；如果工程明确把命令转成位串，编译器就只能看到位宽。
+在[同宽对照](../experiments/stage107/clients/mixed.xum)里，标签记录、命令枚举、无符号编号都是两位。每路先选一项，再放进自己的两项队列。带类型的端口能区分这些载荷；如果工程明确把命令转成位串，编译器就只能看到位宽。
 
 | 接法 | 实际判据 |
 | --- | --- |
-| 命令队列误接 `ta.chosen`（标签）或 `ix.chosen`（编号） | 均在 `mixed.xdl:17:107` 报 `E_TYPE`，给出 `mixed.cmds` 和形参 `buffer_opcode.xdl:2:54` |
+| 命令队列误接 `ta.chosen`（标签）或 `ix.chosen`（编号） | 均在 `mixed.xum:17:107` 报 `E_TYPE`，给出 `mixed.cmds` 和形参 `buffer_opcode.xum:2:54` |
 | 编号队列误接 `pack(co.chosen)` | 通过静态检查。第 11 拍沿后，`num` 应为 2，实际为 3 |
-| 两个相同类型的队列都取 B 通道的命令 | 通过静态检查。[双引擎](../experiments/stage107/clients/dispatch.xdl)第 18 拍沿后 `code_a` 应为 0，实际为 3 |
+| 两个相同类型的队列都取 B 通道的命令 | 通过静态检查。[双引擎](../experiments/stage107/clients/dispatch.xum)第 18 拍沿后 `code_a` 应为 0，实际为 3 |
 
 最后两项分别丢失了类型和来源信息。类型参数不能判断两个相同类型的端点应该怎样分配，仍需接线意图或事务参考。
 
 ## 让什么一起变化
 
-[传感器切换](../experiments/stage107/clients/sensor.xdl)先比较两路告警，再按配置优先级选择。输出保留原始读数和可用标志。双引擎各自接收命令，读出时才解码动作和不属于枚举的保留码。两项工程各比较三版：
+[传感器切换](../experiments/stage107/clients/sensor.xum)先比较两路告警，再按配置优先级选择。输出保留原始读数和可用标志。双引擎各自接收命令，读出时才解码动作和不属于枚举的保留码。两项工程各比较三版：
 
 1. **手写位宽**。用[普通叶模块](../experiments/stage107/plain/)显式声明载荷类型，调用方用 4 或 2 表示打包宽度。
 2. **查询布局**。仍用同一叶模块，把上层打包宽度改成 `$packed_width(Sample)` 或 `$packed_width(Opcode)`。
-3. **绑定局部类型**。上层和第 2 版相同，显式选择[选择器](../experiments/stage107/templates/choose.xdl.in)和[队列](../experiments/stage107/templates/buffer.xdl.in)的载荷。只从每份模板自己的声明或明确的无符号位宽绑定；不导入声明片段。绑定产物是普通的自包含模块。
+3. **绑定局部类型**。上层和第 2 版相同，显式选择[选择器](../experiments/stage107/templates/choose.xum.in)和[队列](../experiments/stage107/templates/buffer.xum.in)的载荷。只从每份模板自己的声明或明确的无符号位宽绑定；不导入声明片段。绑定产物是普通的自包含模块。
 
-记录与枚举必须在两端完整声明。把传感器数值从 3 位增到 4 位，两端都更新字段后，第 1 版的读数端口仍为 4 位，在 `sensor.xdl:11:21` 报 `E_TYPE`（实际 5 位）。另两版自动跟随。只改一端的字段宽度、字段顺序或枚举顺序，三版均拒绝。**两端同时换序**会通过类型检查，但外部编码协议没有一起改：传感器第 4 组 `reading` 从 0 变成 1，命令第 33 拍沿前 `run_a` 从 0 变成 1。
+记录与枚举必须在两端完整声明。把传感器数值从 3 位增到 4 位，两端都更新字段后，第 1 版的读数端口仍为 4 位，在 `sensor.xum:11:21` 报 `E_TYPE`（实际 5 位）。另两版自动跟随。只改一端的字段宽度、字段顺序或枚举顺序，三版均拒绝。**两端同时换序**会通过类型检查，但外部编码协议没有一起改：传感器第 4 组 `reading` 从 0 变成 1，命令第 33 拍沿前 `run_a` 从 0 变成 1。
 
-同宽对照的三种载荷使用两个模板，生成六份独立的 XDL 定义。在常驻会话中，仅改选中的枚举成员名并同步两端，重建 `choose_opcode`、`buffer_opcode` 和 `mixed`，复用另外四份。只改未选中的 `Sample` 字段宽度，六份生成文件都不变，七份定义及仿真计划全部复用。[编辑和撤回](../experiments/stage107/edits.py)均对照干净构建的诊断、签名、IR、映射、四种输出与回放结果。
+同宽对照的三种载荷使用两个模板，生成六份独立的 Xumi 定义。在常驻会话中，仅改选中的枚举成员名并同步两端，重建 `choose_opcode`、`buffer_opcode` 和 `mixed`，复用另外四份。只改未选中的 `Sample` 字段宽度，六份生成文件都不变，七份定义及仿真计划全部复用。[编辑和撤回](../experiments/stage107/edits.py)均对照干净构建的诊断、签名、IR、映射、四种输出与回放结果。
 
 ## 硬件代价与验收范围
 
@@ -51,6 +51,6 @@
 
 ```sh
 python3 -m unittest experiments.stage107.test_bind
-python3 -m experiments.stage107 target/release/xdl > target/stage107.json
+python3 -m experiments.stage107 target/release/xumi > target/stage107.json
 diff -u experiments/stage107/results.json target/stage107.json
 ```

@@ -36,8 +36,8 @@
 ```sh
 cargo build --release --locked
 python3 -m unittest discover -s experiments/mcu -t .
-python3 -m experiments.mcu --compiler target/release/xdl --quick --only bridge
-python3 -m experiments.mcu --compiler target/release/xdl --quick
+python3 -m experiments.mcu --compiler target/release/xumi --quick --only bridge
+python3 -m experiments.mcu --compiler target/release/xumi --quick
 ```
 
 在空目录生成扩充版工程。`project.json` 记录顶层、源摘要、库、地址和固件参数，`addresses.h` 给出地址常量。可将输出格式换成 `v`、`map` 或 `ir`。生成器不写入固件，回归入口会单独编译 [poll.S](poll.S)、检查 ELF 并由行为 ROM 提供指令。
@@ -47,12 +47,12 @@ work=$(mktemp -d)
 python3 -m experiments.mcu.generate full "$work"
 (
     set --
-    for source in "$work"/*.xdl; do
-        if [ "$source" != "$work/Mcu.xdl" ]; then
+    for source in "$work"/*.xum; do
+        if [ "$source" != "$work/Mcu.xum" ]; then
             set -- "$@" --lib "$source"
         fi
     done
-    target/release/xdl "$work/Mcu.xdl" "$@" --emit sv > "$work/Mcu.sv"
+    target/release/xumi "$work/Mcu.xum" "$@" --emit sv > "$work/Mcu.sv"
 )
 ```
 
@@ -60,8 +60,8 @@ python3 -m experiments.mcu.generate full "$work"
 
 ```sh
 cargo build --release --locked --features llvm-orc --target-dir target/r4a-orc
-python3 -m experiments.mcu --compiler target/release/xdl --orc target/r4a-orc/release/xdl --json target/mcu-r4c.json
+python3 -m experiments.mcu --compiler target/release/xumi --orc target/r4a-orc/release/xumi --json target/mcu-r4c.json
 cmp docs/measurements/mcu-r4c.json target/mcu-r4c.json
-python3 -m experiments.mcu.measure --compiler target/release/xdl --orc target/r4a-orc/release/xdl --json target/mcu-r4c-scale.json
-python3 -m experiments.mcu.edits --compiler target/release/xdl --steps 1000 --json target/mcu-r4c-edits.json
+python3 -m experiments.mcu.measure --compiler target/release/xumi --orc target/r4a-orc/release/xumi --json target/mcu-r4c-scale.json
+python3 -m experiments.mcu.edits --compiler target/release/xumi --steps 1000 --json target/mcu-r4c-edits.json
 ```

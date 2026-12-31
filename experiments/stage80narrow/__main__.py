@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..narrow_fix import BEFORE, CURRENT
 from ..stage7d.measure import digest, version
 from ..stage17 import TARGETS

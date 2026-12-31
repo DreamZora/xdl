@@ -33,7 +33,7 @@ def main():
         (args.out/"reports.json.gz").write_bytes(gzip.compress(raw, mtime=0))
     else:
         prior, records = load()
-        prior["tools"]["xdl"] = data["tools"]["xdl"]
+        prior["tools"]["xumi"] = data["tools"]["xumi"]
         require(prior == data and records == reports, "changed placement evidence")
 
 

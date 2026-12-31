@@ -7,8 +7,8 @@
 ## 复跑
 
 [预登记](PLAN.md)（`d3e50fec`）后指定 `33ec2e65` 的 `trial.arb.join_many` 原样作为本次候选。
-在查看组件前先封存[显式版](plain/spectrum.xdl)、[队列预期与故障注入](check.py)
-及[第四轮公开输入](edit.jsonl)（`9df5b3ab`），再冻结[组件版](component/spectrum.xdl)
+在查看组件前先封存[显式版](plain/spectrum.xum)、[队列预期与故障注入](check.py)
+及[第四轮公开输入](edit.jsonl)（`9df5b3ab`），再冻结[组件版](component/spectrum.xum)
 与[改线题](EDIT.md)（`c98484ad`）。本次使用第 143 阶段解包的普通、静态 ORC 程序
 （`3f2e46a8`）、Python 3.10+ 标准库、Icarus Verilog 12.0 和 Yosys 0.52（含 ABC）。
 从仓库根分别指定普通程序与静态 ORC 程序：
@@ -17,16 +17,16 @@
 d=experiments/stage148arbhold/buffered
 tmp=$(mktemp -d)
 git archive 33ec2e65 experiments/stage148arb/lib | tar -x -C "$tmp"
-python3 "$d/check.py" "$xdl" "$jit" --library-root "$tmp/experiments/stage148arb/lib"
+python3 "$d/check.py" "$xumi" "$jit" --library-root "$tmp/experiments/stage148arb/lib"
 ```
 
 默认跑四份源码，可在命令末限定 `plain`、`component`、`edit_plain` 或 `edit_component`。
-检验正式根时改用 `python3 "$d/check.py" "$xdl" "$jit" --std`，脚本仅在临时副本中改为
+检验正式根时改用 `python3 "$d/check.py" "$xumi" "$jit" --std`，脚本仅在临时副本中改为
 `import std.stream as arb` 并绑定 `stdlib`。[本次结果](trial.jsonl)仅对应上述试用候选。
 
 ## 逐项判读
 
-XDL 禁止把同步复位用作数据（`E_RESET`）。将同一根高有效复位线分接至 `rst` 和
+Xumi 禁止把同步复位用作数据（`E_RESET`）。将同一根高有效复位线分接至 `rst` 和
 `isolate`，前者清槽，后者屏蔽输出；向量与 RTL 测试台均如此接线，不可独立驱动两脚。
 每个探头持有未接受读数，单独排队。先交付旧帧再入新件，复位丢弃残留。
 全枚举旧占用、来件掩码和消费许可，追加连续全换、随机质检与停顿、部分接收和重启。
@@ -67,11 +67,11 @@ XDL 禁止把同步复位用作数据（`E_RESET`）。将同一根高有效复�
 两份首稿均退出 0，7/7 通过；没有首差、误改、超时或修正。随后各自 3,095 拍完整验收通过，
 其中 3,088 拍未向作答会话公开。未把隐藏结果用于修正。
 
-- [组件首稿](edit_component/first.xdl)即[最终稿](edit_component/spectrum.xdl)。
+- [组件首稿](edit_component/first.xum)即[最终稿](edit_component/spectrum.xum)。
   UTC 2026-12-30 07:01:38–07:02:07，29 秒。读取共同输入、指南末 15 行、
   语法第 75、104、154、168–185、386 行与冻结组件全文。
   一份文件 +8/−6 行，改端口、阵列与一处实例特化，按物理坐标重排输出。
-- [显式首稿](edit_plain/first.xdl)即[最终稿](edit_plain/spectrum.xdl)。
+- [显式首稿](edit_plain/first.xum)即[最终稿](edit_plain/spectrum.xum)。
   UTC 07:01:50–07:02:16，26 秒。读取共同输入、首稿、指南第 150–166 行、
   语法第 75、138–139、148、185、276、386–387 行。
   一份文件 +12/−12 行，还需同步改两个寄存器、全满与腾空掩码、循环边界、切片和末项索引。

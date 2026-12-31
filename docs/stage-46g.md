@@ -2,7 +2,7 @@
 
 [std.queues](stage-46a.md) 的 XSkid、XFork2、XJoin2、XDelay 在两类工程中都能维持所测顶层的逐拍合同。**保留手写实现作为现有工程默认值。** 单级 XDelay 两处代价略低，另外三项在本批调用中增加了组合逻辑。XJoin2 的替换范围还取决于调用者会不会读取未配对的数据。没有改动库接口、语言规则、旧例或旧归档。
 
-[事前约定和复测命令](../experiments/stage46g/README.md) `73f092e`。[AXI 替换](../experiments/stage46g/bus.py) `74034b4`、[四格式检查](../experiments/stage46g/runner.py) `6cb227f`、[视频显式对照](../experiments/stage46g/EdgeMask.xdl) `436dd24`、[视频替换](../experiments/stage46g/video.py) `863ec04`、[结果](../experiments/stage46g/results.json) `6677b25`、[独立 Inbox 反例](../experiments/stage46g/inbox.py) `75f8a86`。
+[事前约定和复测命令](../experiments/stage46g/README.md) `73f092e`。[AXI 替换](../experiments/stage46g/bus.py) `74034b4`、[四格式检查](../experiments/stage46g/runner.py) `6cb227f`、[视频显式对照](../experiments/stage46g/EdgeMask.xum) `436dd24`、[视频替换](../experiments/stage46g/video.py) `863ec04`、[结果](../experiments/stage46g/results.json) `6677b25`、[独立 Inbox 反例](../experiments/stage46g/inbox.py) `75f8a86`。
 
 ## 事务控制
 
@@ -17,9 +17,9 @@
 
 ## 视频与同拍替换
 
-先用 [VideoEdge](../examples/video/VideoEdge.xdl) 现有 508 沿、10 帧、150 个内点检查 N=1 的 XDelay。输入是 7×5 灰度帧，每帧输出 5×3 个 Sobel 强度。把每个内点对应的最后一个输入像素被接受的沿记为 k，连续无阻塞时最早在 k+2 沿交付。
+先用 [VideoEdge](../examples/video/VideoEdge.xum) 现有 508 沿、10 帧、150 个内点检查 N=1 的 XDelay。输入是 7×5 灰度帧，每帧输出 5×3 个 Sobel 强度。把每个内点对应的最后一个输入像素被接受的沿记为 k，连续无阻塞时最早在 k+2 沿交付。
 
-[EdgeMask](../experiments/stage46g/EdgeMask.xdl) 新增独立阈值输入与两路可停顿输出，先写显式版本，再分别替换，再全部组合。阈值按内点顺序输入，每个内点消耗一项。坐标标签为 `{末点,y[3],x[3]}`，灰度路输出标签与 8 位强度，二值路输出标签与 `强度 ≥ 阈值`。阈值及时到达时两路最早 k+4 交付，连续内点可每拍一项。
+[EdgeMask](../experiments/stage46g/EdgeMask.xum) 新增独立阈值输入与两路可停顿输出，先写显式版本，再分别替换，再全部组合。阈值按内点顺序输入，每个内点消耗一项。坐标标签为 `{末点,y[3],x[3]}`，灰度路输出标签与 8 位强度，二值路输出标签与 `强度 ≥ 阈值`。阈值及时到达时两路最早 k+4 交付，连续内点可每拍一项。
 
 - XSkid 缓冲一个额外阈值，空时直通。XJoin2 独立接收 15 位带坐标强度和 8 位阈值。阈值侧连同旁路共容纳 2 项，提前到达不导致漏读。只等阈值 25 拍，只等强度 260 拍。配对交付时两槽同时补入 103 次，包含从旁路取出之前已收的阈值。
 - XFork2 保存 16 位共享字，各副本独立等待，最后一次确认与下一项接收同沿发生 114 次。两路分别受阻 50 和 57 拍，其中末点各 7 和 5 拍。分发后若复位，先前已交付的副本不会撤回。

@@ -1,13 +1,13 @@
 # 单座预约与过温继电器
 
-从仓库根运行。只需含第 127 阶段能力的 `xdl` 和下面的两份输入文件：
+从仓库根运行。只需含第 127 阶段能力的 `xumi` 和下面的两份输入文件：
 
 ```sh
 d=experiments/stage127hold/seat
-target/release/xdl "$d/reservations.xdl" --verify --sim "$d/edge.jsonl"
+target/release/xumi "$d/reservations.xum" --verify --sim "$d/edge.jsonl"
 ```
 
-第 2 拍接受 53；第 3、5 拍暂停；第 4 拍不能用 14 改写仍在等待的 53；第 6 拍恰好赶上第二个后继有效拍，第 7 拍暂停中撤销。把 [edge.jsonl](seat/edge.jsonl) 换成 [late.jsonl](seat/late.jsonl)，实际到场推迟到第 7 拍，`response` 应在第 6 拍就失败。还可用 `--emit verification` 代替 `--verify --sim 文件` 查看[预约器](seat/reservations.xdl)的验证规则。
+第 2 拍接受 53；第 3、5 拍暂停；第 4 拍不能用 14 改写仍在等待的 53；第 6 拍恰好赶上第二个后继有效拍，第 7 拍暂停中撤销。把 [edge.jsonl](seat/edge.jsonl) 换成 [late.jsonl](seat/late.jsonl)，实际到场推迟到第 7 拍，`response` 应在第 6 拍就失败。还可用 `--emit verification` 代替 `--verify --sim 文件` 查看[预约器](seat/reservations.xum)的验证规则。
 
 ## 独立复测
 
@@ -16,7 +16,7 @@ target/release/xdl "$d/reservations.xdl" --verify --sim "$d/edge.jsonl"
 开发端用 Python 3.11+、Icarus Verilog、vvp、Yosys、Bubblewrap 和 Linux 用户命名空间复测：
 
 ```sh
-python3 -B -m experiments.stage127hold target/release/xdl > target/hold127.json
+python3 -B -m experiments.stage127hold target/release/xumi > target/hold127.json
 cmp experiments/stage127hold/results.json target/hold127.json
 ```
 

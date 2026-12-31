@@ -53,7 +53,7 @@ def edits(work, binaries, rounds):
                     modes = ("cold", "warm") if i % 2 == 0 else ("warm", "cold")
                     for mode in modes:
                         start = perf_counter_ns()
-                        (work / "Fabric.xdl").write_text(source)
+                        (work / "Fabric.xum").write_text(source)
                         with (session(work, binaries[key], swap) if mode == "cold"
                               else nullcontext(warm[key])) as proc:
                             answer = request(proc, msg if swap else first)

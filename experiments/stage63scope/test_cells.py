@@ -61,7 +61,7 @@ class Cells(unittest.TestCase):
         for domain, owner in domains.items():
             reset, high = bits[owner.pin], owner.high
             if owner.mode == "async_sync":
-                chain = check_one(f"xdl${domain}$release", 2, owner, "async", reset, high, 3)
+                chain = check_one(f"xumi${domain}$release", 2, owner, "async", reset, high, 3)
                 self.assertEqual(chain["D"], ["0", chain["Q"][0]])
                 reset, high = [chain["Q"][1]], True
             for name, width in owner.registers.items():

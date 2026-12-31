@@ -5,7 +5,7 @@ from .verify_rtl import ROOT
 
 
 class DomainTests(unittest.TestCase):
-    source = (ROOT / "examples/clocks/phases.xdl").read_text()
+    source = (ROOT / "examples/clocks/phases.xum").read_text()
 
     def reject(self, text, code):
         with self.assertRaisesRegex(ValueError, code):
@@ -48,7 +48,7 @@ class DomainTests(unittest.TestCase):
         self.reject(source.replace("first = a", "first = rst"), "E_RESET")
         self.reject(source.replace("reset none", "reset sync low(rst)"), "E_RESET")
 
-    bridge = (ROOT / "examples/clocks/level.xdl").read_text()
+    bridge = (ROOT / "examples/clocks/level.xum").read_text()
 
     def test_deferred_level_source(self):
         header, body = self.bridge.split("    sync src")
@@ -56,9 +56,9 @@ class DomainTests(unittest.TestCase):
         reverse = header + "    sync dst" + dst.rstrip()[:-1] + "    sync src" + src + "}"
         for text in (self.bridge, reverse):
             d = compile_source(text)
-            self.assertEqual(d.async_regs, {"sampled", "xdl$sampled$meta"})
+            self.assertEqual(d.async_regs, {"sampled", "xumi$sampled$meta"})
             bridge = d.synchronizers["sampled"]
-            self.assertEqual((bridge.source, bridge.meta), ("held", "xdl$sampled$meta"))
+            self.assertEqual((bridge.source, bridge.meta), ("held", "xumi$sampled$meta"))
             self.assertEqual(d.updates["sampled"].value, bridge.meta)
             self.assertEqual(d.updates[bridge.meta].value, "held")
             self.assertTrue(d.domains["dst"].async_sync)

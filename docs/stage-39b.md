@@ -2,7 +2,7 @@
 
 **8 × 16 时，默认输出省一块 RAM，且到下游的路径更短。256 × 16 和 512 × 16 时，两个默认输出都超出容量。** 手写旁路、[36d 的 SV 转发](stage-36d.md)和[39a 的字级转发](stage-39a.md)在三档都完成了布线。三者中手写旁路占用最少的逻辑单元，同一布局种子下的下游最长路径也最短。这只支持对目标、容量和调用者分别测量，不宜据此给语言或编译器设深度阈值。
 
-[事前约定](../experiments/stage39b/README.md)和[共享输入](../experiments/stage39b/shared.py)也用于 [ECP5](stage-39ecp.md) 与[构建、编辑和仿真成本](../experiments/stage39cost/README.md)实验。此处只报告 HX1K。共用同一时钟、引脚顺序、镜像、轨迹与逐位预期，按深度增减地址线。[原生写法](../experiments/stage39b/Ram.xdl)与[手写旁路](../experiments/stage39b/Manual.xdl)都输出 `q` 并让 `sink` 每拍寄存沿前的 `q` 至 `delayed`。两个输出均接封装脚，能区分读口变化和消费时刻。
+[事前约定](../experiments/stage39b/README.md)和[共享输入](../experiments/stage39b/shared.py)也用于 [ECP5](stage-39ecp.md) 与[构建、编辑和仿真成本](../experiments/stage39cost/README.md)实验。此处只报告 HX1K。共用同一时钟、引脚顺序、镜像、轨迹与逐位预期，按深度增减地址线。[原生写法](../experiments/stage39b/Ram.xum)与[手写旁路](../experiments/stage39b/Manual.xum)都输出 `q` 并让 `sink` 每拍寄存沿前的 `q` 至 `delayed`。两个输出均接封装脚，能区分读口变化和消费时刻。
 
 ## 资源和路径
 
@@ -48,12 +48,12 @@ Python 3.11+ 可跑七项离线检查。按[阶段 11](stage-11.md#行为验证�
 
 ```sh
 python3 -m unittest discover -s experiments/stage39b -t .
-python3 -m experiments.stage39b --replay "${XDL_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v" --out target/hx39-replay
-cargo build --locked --release --bin xdl
-cargo build --locked --release --bin xdl --features experimental-ram-forwarding --target-dir target/forward
-cargo build --locked --release --bin xdl --features experimental-rtlil-forwarding --target-dir target/word
-python3 -m experiments.stage39b --forward-sv target/forward/release/xdl \
-  --forward-il target/word/release/xdl --jobs 4 --out target/hx39 --compare
+python3 -m experiments.stage39b --replay "${XUMI_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v" --out target/hx39-replay
+cargo build --locked --release --bin xumi
+cargo build --locked --release --bin xumi --features experimental-ram-forwarding --target-dir target/forward
+cargo build --locked --release --bin xumi --features experimental-rtlil-forwarding --target-dir target/word
+python3 -m experiments.stage39b --forward-sv target/forward/release/xumi \
+  --forward-il target/word/release/xumi --jobs 4 --out target/hx39 --compare
 ```
 
 [驱动](../experiments/stage39b/__main__.py)只分开报告编译器摘要差异，其余逐项核对。两轮实跑的 15 组报告及 11 份压缩配置均一致。输出目录中各组的 `mapped.log`、`routed.log`、`internal.log`、`chip.log` 分别对应映射、原始布线输出、封装内输入和位流解码。实际 SDF 与逐拍数字仿真分开检查。未做延迟反标仿真、保持和 I/O 签核或实板验证。

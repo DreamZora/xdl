@@ -11,7 +11,7 @@
 
 ## 整机与独立判据
 
-[顶层构建](generate.py)把 [IrqCore32](../../examples/rv32/IrqCore32.xdl)、单笔 AxiBridge、BootRom、AxiApb 与 ApbUart、[控制和共享页](control/README.md)、[卷积 DMA](dma/README.md) 一起展开。共 32 个模块定义，174 个顶层观察端口，1,694 位。调试引脚中 `rd_data` 始终是 CPU 写回，`mem_rd_data` 是物理存储读取。引脚按以下边界复查。
+[顶层构建](generate.py)把 [IrqCore32](../../examples/rv32/IrqCore32.xum)、单笔 AxiBridge、BootRom、AxiApb 与 ApbUart、[控制和共享页](control/README.md)、[卷积 DMA](dma/README.md) 一起展开。共 32 个模块定义，174 个顶层观察端口，1,694 位。调试引脚中 `rd_data` 始终是 CPU 写回，`mem_rd_data` 是物理存储读取。引脚按以下边界复查。
 
 - [独立 Python 周期模型](board.py)只读[程序镜像](firmware/README.md)和[初始字节](../n4a/layout.py)。每个上升沿以同一份沿前快照推进中断处理器、外设、共享页和 DMA。装载给 [N4a 引擎参考](../n4a/engine/model.py)的字节来自参考 RAM 实际授予的读，按 [N3 数学参考](../conv/reference/README.md)重算每个 INT32 和 INT8。写入以小端序独立打包。仿真器输出不参与预期生成。
 - [交互执行](system.py)让真实 CPU 运行到退出写退休。初始复位沿前未定义，其余每拍所有输出都比较沿前和沿后，包括空闲时的载荷。退出后同步复位保持高，每拍扫描一个 RAM 字。ROM 取同一序号低八位，四轮均检查。板级只用一个时钟域，无缓存。
@@ -53,10 +53,10 @@
 
 ```sh
 python3 -m unittest discover -s experiments/n4b -t .
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 python3 -m experiments.n4b --quick --profile poll
-cargo build --release --locked --bin xdl --features llvm-orc --target-dir target/n4b-orc
-python3 -m experiments.n4b --orc target/n4b-orc/release/xdl --json target/n4b.json
+cargo build --release --locked --bin xumi --features llvm-orc --target-dir target/n4b-orc
+python3 -m experiments.n4b --orc target/n4b-orc/release/xumi --json target/n4b.json
 diff -u experiments/n4b/results.json target/n4b.json
 ```
 

@@ -11,7 +11,7 @@ PATCH = Path(__file__).with_name("front.patch")
 
 def compiler(orc):
     folder = "widths-orc" if orc else "widths"
-    return ROOT / "target" / "round2" / folder / "release" / "xdl"
+    return ROOT / "target" / "round2" / folder / "release" / "xumi"
 
 
 def stage(work):
@@ -28,7 +28,7 @@ def build(orc, check):
     options = ["--locked", "--target-dir", result.parents[1]]
     if orc:
         options.extend(["--features", "llvm-orc"])
-    with TemporaryDirectory(prefix="xdl-widths-") as tmp:
+    with TemporaryDirectory(prefix="xumi-widths-") as tmp:
         work = Path(tmp)
         stage(work)
 
@@ -39,7 +39,7 @@ def build(orc, check):
             cargo("fmt", "--check")
             cargo("test", *options, "--all-targets")
             cargo("clippy", *options, "--all-targets", "--", "-D", "warnings")
-        cargo("build", *options, "--release", "--bin", "xdl")
+        cargo("build", *options, "--release", "--bin", "xumi")
     return result.resolve(strict=True)
 
 

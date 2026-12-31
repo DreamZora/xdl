@@ -6,7 +6,7 @@
 
 [登记](../experiments/stage48hold/README.md) `f55c130` 早于编译器冻结 `5f66564`。任务执行者没有参与语法或实现设计。冻结后在 `91b7636` 公开[合同](../experiments/stage48hold/contract.md)和[逐像素模型](../experiments/stage48hold/oracle.py)，文件摘要和清单摘要均与登记一致。位运算试验程序的 SHA-256 前缀为 `a385123b`，叠加 ORC 的版本为 `515bf3af`。
 
-[点阵行驱动](../experiments/stage48hold/Strip.xdl)每组三个像素，G 组共 W = 3G 位。最左像素在最高位。向左平移时右侧补黑。向右平移时左侧可补黑，也可复制最左像素。边界复制借用最高位填充，即使距离达到或超过 W 也保留整行边界色。清零和按行宽取模在这里都会出错。每组三位相位开关决定哪些像素点亮，最后统一处理输出引脚的有效极性。
+[点阵行驱动](../experiments/stage48hold/Strip.xum)每组三个像素，G 组共 W = 3G 位。最左像素在最高位。向左平移时右侧补黑。向右平移时左侧可补黑，也可复制最左像素。边界复制借用最高位填充，即使距离达到或超过 W 也保留整行边界色。清零和按行宽取模在这里都会出错。每组三位相位开关决定哪些像素点亮，最后统一处理输出引脚的有效极性。
 
 ```text
 let moving_left = shl(dots, offset)
@@ -20,8 +20,8 @@ let invert_mask = repeat(polarity, W)
 
 ## 第一次失败与修正
 
-1. [首稿](../experiments/stage48hold/first/Strip.xdl)声明专用同步复位，同时用 `rst | cancel` 立即遮蔽输出。两套程序在所有组数都报第 13 行第 21 列 `E_RESET`。首稿和[诊断](../experiments/stage48hold/first.json)在 `44c9157` 提交。没有据此改编译器。
-2. 改用[内联无复位写法](../experiments/stage48hold/first/Inline.xdl)时，`sync rising(clk) reset none` 在第 10 行报 `E_SYNTAX`。在 `d1e05c3` 改成具名域 `domain panel = rising(clk) reset none`，把复位作为普通控制信号，显式写入两个寄存器的清空条件。仍在同一上升沿同步清空，没有引入额外状态或延迟。
+1. [首稿](../experiments/stage48hold/first/Strip.xum)声明专用同步复位，同时用 `rst | cancel` 立即遮蔽输出。两套程序在所有组数都报第 13 行第 21 列 `E_RESET`。首稿和[诊断](../experiments/stage48hold/first.json)在 `44c9157` 提交。没有据此改编译器。
+2. 改用[内联无复位写法](../experiments/stage48hold/first/Inline.xum)时，`sync rising(clk) reset none` 在第 10 行报 `E_SYNTAX`。在 `d1e05c3` 改成具名域 `domain panel = rising(clk) reset none`，把复位作为普通控制信号，显式写入两个寄存器的清空条件。仍在同一上升沿同步清空，没有引入额外状态或延迟。
 3. 对具名无复位域，隐式 `--sim` 报 `E_TARGET`。改用低电平和上升沿成对的 `--events`，首次复位沿前的遮蔽值也逐位通过。ORC 明确拒绝显式事件，未计作 ORC 功能通过。零组数另报 `E_PARAM`。首次迁移与修正后的验收分开记录。
 
 ## 实测
@@ -35,7 +35,7 @@ let invert_mask = repeat(polarity, W)
 | 24 | 64 | 1,053 | 907 / 891 | 96 | 49 / 31 | 25 | 483 | 10 |
 | 69 | 256 | 3,358 | 3,221 / 3,205 | 103 | 55 / 31 | 70 | 1,706 | 12 |
 
-四档共 5,462 拍、10,924 个事件。接受 4,888 行，交付 4,820 行，复位清空 17 行，取消清空 51 行，同拍相遇时按复位优先计。每份正常产物均核对完整序列。69 位门级试跑的 `vvp` 在最初 30 秒限制下超时，将单次上限调至 180 秒后跑完相同输入。未缩短轨迹。行数只统计生成的 XDL，显式基线按组数生成，不能从行数推断修改效率。
+四档共 5,462 拍、10,924 个事件。接受 4,888 行，交付 4,820 行，复位清空 17 行，取消清空 51 行，同拍相遇时按复位优先计。每份正常产物均核对完整序列。69 位门级试跑的 `vvp` 在最初 30 秒限制下超时，将单次上限调至 180 秒后跑完相同输入。未缩短轨迹。行数只统计生成的 Xumi，显式基线按组数生成，不能从行数推断修改效率。
 
 [七项单改故障](../experiments/stage48hold/results.json)分别在四种宽度下验证。按原轨迹定位第一处 `pins` 偏差，硬件只回放到该项首差，核对之前每个事件及首差的实际位值。正常 32 份、故障 112 份产物均完成综合前后核对。
 

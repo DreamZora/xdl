@@ -9,7 +9,7 @@ from .verify_rtl import ROOT
 
 
 def example(name):
-    return compile_source((ROOT / "examples" / (name + ".xdl")).read_text())
+    return compile_source((ROOT / "examples" / (name + ".xum")).read_text())
 
 
 class NativeTests(unittest.TestCase):
@@ -47,7 +47,7 @@ class NativeTests(unittest.TestCase):
                               ("storage/async_fifo", "channel")):
             with self.subTest(example=name), self.assertRaisesRegex(ValueError, "E_TARGET.*" + message):
                 emit(example(name))
-        adder = (ROOT / "examples/adder/next.xdl").read_text()
+        adder = (ROOT / "examples/adder/next.xum").read_text()
         with self.assertRaisesRegex(ValueError, "E_TARGET.*4096"):
             emit(compile_source(adder, {"W": 4096}))  # Internal carry makes 4097 bits.
 

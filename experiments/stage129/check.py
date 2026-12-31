@@ -19,18 +19,18 @@ CASES = HERE.parent / "stage113"
 SV = ("--synth", "sv", "--yosys", "/usr/bin/yosys")
 ALL = ("--synth", "all", "--yosys", "/usr/bin/yosys")
 POLICY = ("--budget", "ram.toml")
-STATION = ("--lib", "station.xdl")
-RAM = ("ram.xdl", "-P", "D=3")
+STATION = ("--lib", "station.xum")
+RAM = ("ram.xum", "-P", "D=3")
 EXITS = {"ok": 0, "exceeded": 2, "tool_failed": 3, "incomparable": 4, "uncovered": 5}
 
 
 def prepare(root):
     for name in ("base", "rewire"):
-        (root / f"{name}.xdl").write_text(station_source(name))
-    shutil.copy(CASES / "hold/station/station.xdl", root)
+        (root / f"{name}.xum").write_text(station_source(name))
+    shutil.copy(CASES / "hold/station/station.xum", root)
     for name in ("old", "equivalent"):
-        shutil.copy(CASES / f"synth/address/{name}.xdl", root)
-    shutil.copy("examples/storage/ram.xdl", root)
+        shutil.copy(CASES / f"synth/address/{name}.xum", root)
+    shutil.copy("examples/storage/ram.xum", root)
     shutil.copy(HERE / "ram.toml", root)
 
 
@@ -39,7 +39,7 @@ def isolated(root, compiler, yosys):
     # Yosys's entire data directory, which can contain optional Python tools.
     base = ["bwrap", "--unshare-all", "--die-with-parent", "--clearenv", "--dev", "/dev",
             "--proc", "/proc", "--tmpfs", "/tmp", "--ro-bind", root, root,
-            "--chdir", root, "--ro-bind", compiler, "/xdl"]
+            "--chdir", root, "--ro-bind", compiler, "/xumi"]
     if "INTERP" in subprocess.check_output(["readelf", "-l", compiler], text=True):
         for path in runtimes(compiler):
             base += ["--ro-bind", path, path]
@@ -50,7 +50,7 @@ def isolated(root, compiler, yosys):
             eda += ["--ro-bind", path, path]
 
     def run(*args, status="ok", error=None):
-        cmd = [*base, *(eda if "--yosys" in args else []), "/xdl", *args]
+        cmd = [*base, *(eda if "--yosys" in args else []), "/xumi", *args]
         res = subprocess.run(cmd, capture_output=True, timeout=120)
         detail = args, res.returncode, res.stderr[:500], res.stdout[:300]
         if error:
@@ -65,7 +65,7 @@ def isolated(root, compiler, yosys):
         require(report["status"] == status, detail)
         return doc
 
-    return run, [*base, "/xdl"]
+    return run, [*base, "/xumi"]
 
 
 def station_hierarchy(work, yosys, hierarchy):
@@ -109,7 +109,7 @@ def reference(root, prefix, yosys, args, case, hierarchy=None):
 
 
 def compare(name, diff, references):
-    require(diff["format"] == "xdl-diff-v1" and diff["changed"], name)
+    require(diff["format"] == "xumi-diff-v1" and diff["changed"], name)
     report = diff["synthesis"]
     delta = report["comparison"]["generic"]["sv"]["mapped"]
     for side, ref in zip(("old", "new"), references, strict=True):
@@ -125,13 +125,13 @@ def exercise(root, run, prefix, yosys):
     def oracle(args, case, hierarchy=None):
         return reference(root, prefix, yosys, args, case, hierarchy)
 
-    station = run("diff", "base.xdl", "rewire.xdl", *STATION, *SV, "--json")
+    station = run("diff", "base.xum", "rewire.xum", *STATION, *SV, "--json")
     results = []
     for side, edit in (("old", "base"), ("new", "rewire")):
         case = ("publish", dict(clk=1, rst=1, west=5, east=5, north=5, good=1),
                 dict(a=5, b=5, c=5, valid=1), list(rows("publish", 5, edit)))
         src = station["synthesis"][side]
-        results.append(oracle((edit + ".xdl", *STATION), case, src["generic"]["sv"]["hierarchy"]))
+        results.append(oracle((edit + ".xum", *STATION), case, src["generic"]["sv"]["hierarchy"]))
         require(src["estimate"]["register_bits"] == station[side]["metrics"]["register_bits"] == 16,
                 "declared state")
         require(set(src["paths"]) == {"publish", "publish.x", "publish.y", "publish.z"}, side)
@@ -141,16 +141,16 @@ def exercise(root, run, prefix, yosys):
     require([c["path"] for c in station["changes"]] == ["publish.y.reading"], station["changes"])
     compare("rewire", station, results)
 
-    neutral = run("diff", "old.xdl", "equivalent.xdl", *SV, "--json")
-    address = [oracle((file,), addresses(False)) for file in ("old.xdl", "equivalent.xdl")]
+    neutral = run("diff", "old.xum", "equivalent.xum", *SV, "--json")
+    address = [oracle((file,), addresses(False)) for file in ("old.xum", "equivalent.xum")]
     require([neutral[s]["metrics"]["logic_ops"] for s in ("old", "new")] == [2, 3], "XOR")
     require(address[0] == address[1] and address[0]["comb_cells"] == 12
             and address[0]["comb_levels"] == 5, address)
     compare("neutral", neutral, address)
 
-    ram = [oracle(("ram.xdl", "-P", f"D={d}"), memory(d)) for d in (3, 4, 5)]
+    ram = [oracle(("ram.xum", "-P", f"D={d}"), memory(d)) for d in (3, 4, 5)]
     for depth, status in ((5, "exceeded"), (4, "ok")):
-        change = run("diff", "ram.xdl", "ram.xdl", *SV, "--json", *POLICY,
+        change = run("diff", "ram.xum", "ram.xum", *SV, "--json", *POLICY,
                      "--old", "-P", "D=3", "--new", "-P", f"D={depth}", status=status)
         compare("depth", change, [ram[0], ram[depth - 3]])
         rules = {r["metric"]: r["status"] for r in change["synthesis"]["budget"]}
@@ -162,7 +162,7 @@ def exercise(root, run, prefix, yosys):
 def inventory(root, run):
     baseline = run("resources", *RAM, *ALL)
     (root / "before.json").write_text(json.dumps(baseline))
-    changed = run("resources", "ram.xdl", "-P", "D=5", *ALL, "--compare", "before.json",
+    changed = run("resources", "ram.xum", "-P", "D=5", *ALL, "--compare", "before.json",
                   *POLICY, status="exceeded")
     delta = changed["comparison"]
     require(set(delta["generic"]) == {"sv", "v", "rtlil", "gates"}, "synthesis formats")
@@ -177,8 +177,8 @@ def inventory(root, run):
             actual = (raw["bank_check"], raw["storage_bits"], raw["read_ports"], raw["write_ports"])
             require(actual == wanted and raw["bank_mismatch_count"] == 0 and not raw["bank_mismatches"], (fmt, raw))
     run("resources", *RAM, *SV, "--compare", "before.json", status="incomparable")
-    run("diff", "old.xdl", "ram.xdl", "--json", *SV, status="incomparable")
-    failed = run("diff", "ram.xdl", "ram.xdl", "--json", "--synth", "sv",
+    run("diff", "old.xum", "ram.xum", "--json", *SV, status="incomparable")
+    failed = run("diff", "ram.xum", "ram.xum", "--json", "--synth", "sv",
                  "--yosys", "/missing", status="tool_failed")
     require(failed["synthesis"]["code"] == "E_TOOL", failed["synthesis"])
     absent = run("resources", *RAM, *POLICY, status="uncovered")
@@ -189,29 +189,29 @@ def inventory(root, run):
     (root / "map.json").write_bytes(run(*RAM, "--emit", "netmap"))
     current = run("resources", *RAM, "--verify-map", "map.json")
     (root / "source.json").write_text(json.dumps(current))
-    run("resources", "ram.xdl", "--verify-map", "map.json", error="E_STALE_MAP")
-    run("resources", "ram.xdl", "--verify-report", "source.json", error="E_STALE_REPORT")
+    run("resources", "ram.xum", "--verify-map", "map.json", error="E_STALE_MAP")
+    run("resources", "ram.xum", "--verify-report", "source.json", error="E_STALE_REPORT")
     require(run("resources", *RAM, "--verify-map", "map.json", "--verify-report", "source.json")
             == current, "logical recovery")
     return {fmt: data["mapped"]["comb_cells"] for fmt, data in delta["generic"].items()}
 
 
 def manifest(root, run):
-    files = ("experiments/stage14/xdl.toml", "experiments/stage14/xdl.lock",
+    files = ("experiments/stage14/xumi.toml", "experiments/stage14/xumi.lock",
              "experiments/stage14/queue.toml", "experiments/stage14/grant.toml",
-             "experiments/stage14/serial.toml", "examples/fifo2/next.xdl",
-             "examples/uart/UartTx.xdl", "examples/round_robin/Grant.xdl",
-             "examples/round_robin/RoundRobinTx.xdl", "examples/round_robin/first.jsonl",
-             "examples/round_robin/board.xdlt")
+             "experiments/stage14/serial.toml", "examples/fifo2/next.xum",
+             "examples/uart/UartTx.xum", "examples/round_robin/Grant.xum",
+             "examples/round_robin/RoundRobinTx.xum", "examples/round_robin/first.jsonl",
+             "examples/round_robin/board.xumt")
     for source in files:
         target = root / source
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
-    args = ("resources", "experiments/stage14/xdl.toml")
+    args = ("resources", "experiments/stage14/xumi.toml")
     prior = run(*args)
     require(prior["inputs"]["traces"]["first"]["checked"] == 35, "manifest test not run")
     require(prior["estimate"]["state_bits"] == 70, "unexpected project state")
-    changed = root / "examples/round_robin/Grant.xdl"
+    changed = root / "examples/round_robin/Grant.xum"
     data = changed.read_bytes()
     changed.write_bytes(b"// after lock\n" + data)
     run(*args, error="E_LOCK")

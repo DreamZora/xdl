@@ -1,5 +1,0 @@
-library memory {
-    export bank_split from "bank_split.xdl"
-    export masked_read_old from "masked_read_old.xdl"
-    export masked_read_new from "masked_read_new.xdl"
-}

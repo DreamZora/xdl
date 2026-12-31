@@ -84,7 +84,7 @@ def isolate(c, arm):
 def assess(exe, jit, ref, c, arm, faulty):
     with TemporaryDirectory(prefix="public52-") as d:
         path = Path(d)
-        name = c.name+".xdl"
+        name = c.name+".xum"
         cmd = [exe, name, "-P", f'N={c.params["N"]}']
         text = isolate(c, arm)
         fault = None

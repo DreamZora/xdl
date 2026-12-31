@@ -1,0 +1,5 @@
+version = 1
+top = "Mac2"
+source = "Mac2.xum"
+libs = ["Mac1.xum", "Mul8.xum"]
+tests = { pipeline = "short.jsonl" }

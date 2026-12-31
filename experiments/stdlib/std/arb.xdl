@@ -1,3 +1,0 @@
-library Arbitration {
-    export XRoundRobin from "../trial/XRoundRobin.xdl"
-}

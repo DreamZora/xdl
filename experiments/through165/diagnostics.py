@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.holdout import submitted
 from experiments.stage165.judge import inputs
 from experiments.stage165.packets import HERE
 from experiments.stage165.trial import design
@@ -53,6 +54,6 @@ if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('compiler', type=Path)
     program = parser.parse_args().compiler.resolve(strict=True)
-    check(program, HERE/'answers', 110, 18)
-    check(program, HERE/'feedback/original', 43, 6)
-    check(program, HERE/'feedback/revised', 19, 0)
+    check(program, submitted(HERE/'answers'), 110, 18)
+    check(program, submitted(HERE/'feedback/original'), 43, 6)
+    check(program, submitted(HERE/'feedback/revised'), 19, 0)

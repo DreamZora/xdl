@@ -63,7 +63,7 @@ class IRTests(unittest.TestCase):
     def test_verifier_checks_crossings_and_reset(self):
         d = compile_source((ROOT / "examples/clocks/level.xdl").read_text())
         root = d.drives["seen_out"]
-        for source, reason in (("held", "unchecked crossing"), ("xdl$sampled$meta", "escapes")):
+        for source, reason in (("held", "unchecked crossing"), ("xumi$sampled$meta", "escapes")):
             with self.subTest(source=source), self.assertRaisesRegex(ValueError, "E_IR.*" + reason):
                 d.drives["seen_out"] = replace(root, value=source)
                 verify(d)

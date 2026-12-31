@@ -67,18 +67,18 @@ def hardware(work, cmd, target, mapping, vectors, fault):
 
 
 def exercise(work, binary, vectors, fault=None):
-    text = (SOURCE/"MacFrames.xdl").read_text()
+    text = (SOURCE/"MacFrames.xum").read_text()
     first, location = None, None
     if fault:
         old, new, first = FAULTS[fault]
         location = text[:text.index(old)].count("\n")+1
         text = edit(text, old, new)
-    (work/"MacFrames.xdl").write_text(text)
-    (work/"CrcByte.xdl").write_bytes((SOURCE/"CrcByte.xdl").read_bytes())
-    command = [binary, "MacFrames.xdl", "--lib", "CrcByte.xdl"]
+    (work/"MacFrames.xum").write_text(text)
+    (work/"CrcByte.xum").write_bytes((SOURCE/"CrcByte.xum").read_bytes())
+    command = [binary, "MacFrames.xum", "--lib", "CrcByte.xum"]
     mapping = json.loads(success(invoke(work, command, "--emit", "netmap")))
     check_hierarchy(mapping["definitions"], HIERARCHY)
-    files = {name: digest(work/name) for name in ("MacFrames.xdl", "CrcByte.xdl")}
+    files = {name: digest(work/name) for name in ("MacFrames.xum", "CrcByte.xum")}
     if files != mapping["sources"]:
         raise ValueError("wrong input snapshot")
     trace = events(work, command, vectors, OUTPUTS, expected=first)
@@ -96,17 +96,17 @@ def exercise(work, binary, vectors, fault=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     vectors = list(rows())
-    result = dict(compiler=digest(compiler), xdl=version(compiler, "--version"),
+    result = dict(compiler=digest(compiler), xumi=version(compiler, "--version"),
                   iverilog=version("iverilog", "-V"), vvp=version("vvp", "-V"),
                   yosys=version("yosys", "-V"), cycles=len(vectors), runs={},
                   corpus=sha256(json.dumps(vectors, sort_keys=True).encode()).hexdigest())
     for fault in (None, *FAULTS):
-        with TemporaryDirectory(prefix="xdl-mac-") as temp:
+        with TemporaryDirectory(prefix="xumi-mac-") as temp:
             report = exercise(Path(temp), compiler, vectors, fault)
             result["runs"][fault or "reference"] = report
             print(fault or "reference", report.get("transactions", report["first_difference"]), flush=True)

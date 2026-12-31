@@ -1,4 +1,4 @@
-"""Observe the full XDL board without driving any internal response."""
+"""Observe the full Xumi board without driving any internal response."""
 import json
 
 from ...axi_lite.live import _finish, replay

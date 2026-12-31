@@ -1,4 +1,4 @@
-//! Bounded source generation. Both front ends publish ordinary XDL and a v1 map.
+//! Bounded source generation. Both front ends publish ordinary Xumi and a v1 map.
 mod expr;
 mod publish;
 mod template;
@@ -13,9 +13,9 @@ use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-const HELP: &str = "Usage: xdl expand TEMPLATE -o FILE.xdl [--root DIR] [--config VALUES.toml] [-P NAME=NUMBER]...
+const HELP: &str = "Usage: xumi expand TEMPLATE -o FILE.xum [--root DIR] [--config VALUES.toml] [-P NAME=NUMBER]...
                   [--check] [--compile] [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]...
-Generate FILE.xdl or FILE.h and a .json source map. --check compares both without writing.
+Generate FILE.xum or FILE.h and a .json source map. --check compares both without writing.
 Template values come from a flat TOML table of integers and integer arrays. -P overrides scalars.
 --compile or any explicit library checks the generated top before publication.";
 
@@ -177,7 +177,7 @@ impl Generated {
         let start = self.map.spans.last().map_or(1, |s| s.end + 1);
         let end = start - 1 + text.lines().count();
         if end < start || role.trim().is_empty() {
-            return Err("E_ORIGIN: expected XDL text and origin role".into());
+            return Err("E_ORIGIN: expected Xumi text and origin role".into());
         }
         if end > MAX_WORK
             || self.text.len() + text.len() + usize::from(!text.ends_with('\n')) > MAX_OUTPUT
@@ -329,11 +329,11 @@ pub(super) fn generate(
         }
     }
     let path = input.ok_or("E_TEMPLATE: missing input file")?;
-    let dest = output.ok_or("E_OUTPUT: missing -o FILE.xdl")?;
+    let dest = output.ok_or("E_OUTPUT: missing -o FILE.xum")?;
     match dest.extension().and_then(|s| s.to_str()) {
-        Some("xdl") => (),
+        Some("xum") => (),
         Some("h") if !plan && !compile => (),
-        _ => return Err("E_OUTPUT: expected .xdl (or .h for expand without compilation)".into()),
+        _ => return Err("E_OUTPUT: expected .xum (or .h for expand without compilation)".into()),
     }
     if let Some(path) = config {
         params = configured(&path, params)?;

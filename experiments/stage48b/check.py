@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
 
-from xdl_tools.editor.syntax import TOKEN
+from xumi_tools.editor.syntax import TOKEN
 from ..example_history import ROOT
 from ..stage8a.tracking import FORMATS
 from .baseline import EXPRESSIONS
@@ -28,7 +28,7 @@ def source(key, variant):
     sources = {Path(name).name: ROOT / name for name in SPEC[key].SOURCES}
     metrics = {}
     for stem in LEAVES[key]:
-        file = stem + ".xdl"
+        file = stem + ".xum"
         if variant != "explicit":
             sources[file] = replacement(key, variant, stem)
         tokens = Counter()
@@ -101,7 +101,7 @@ def verify(report):
             with TemporaryDirectory() as tmp:
                 work = Path(tmp) / "fault"
                 prepare(work, None, key, variant, True)
-                mutated = {p.name: digest(p.read_bytes()) for p in work.glob("*.xdl")}
+                mutated = {p.name: digest(p.read_bytes()) for p in work.glob("*.xum")}
             require(fault["mapping"]["sources"] == mutated != sources, "incorrect faulty source")
             hardware(current, prior[key]["explicit"], expected["samples"], False)
             hardware(fault, current, n, True)

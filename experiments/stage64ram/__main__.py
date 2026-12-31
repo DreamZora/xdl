@@ -7,8 +7,8 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
-from xdl_tools.project.manifest import digest
+from xumi_tools.coverage import require
+from xumi_tools.project.manifest import digest
 from ..stage52mapping.__main__ import portable_digests
 from ..stage60ram import MODEL
 from . import DUT, HERE, INPUTS, OUTPUTS, SOURCES, WARMUP, encode, vectors
@@ -16,12 +16,12 @@ from . import DUT, HERE, INPUTS, OUTPUTS, SOURCES, WARMUP, encode, vectors
 
 ROOT = HERE.parents[1]
 BASE = HERE.relative_to(ROOT)
-TOP = BASE / "BufferedMeter.xdl"
-TIMING = BASE / "budgets.xdlt"
+TOP = BASE / "BufferedMeter.xum"
+TIMING = BASE / "budgets.xumt"
 RELATED = BASE / "related.toml"
 LIBS = [p.relative_to(ROOT) for p in SOURCES[1:]]
 DESIGN = [TOP, "--lib", LIBS[0], "--lib", LIBS[1]]
-TOOLS = [sys.executable, "-m", "xdl_tools"]
+TOOLS = [sys.executable, "-m", "xumi_tools"]
 CELLS = {
     "rtlil": {"$scopeinfo": 2, "SB_CARRY": 8, "SB_DFF": 25, "SB_DFFE": 17, "SB_DFFESR": 11,
               "SB_DFFESS": 8, "SB_DFFSR": 4, "SB_LUT4": 52, "SB_RAM40_4K": 1},
@@ -61,14 +61,14 @@ def check_timing(work, compiler):
                                        clocked_memories=0, register_bits=8),
                            rx_rst=dict(clock="rx_clk", min_ns="3/20", max_ns="9/20",
                                        clocked_memories=1, register_bits=14)), resets)
-    wrong = work / "wrong.xdlt"
+    wrong = work / "wrong.xumt"
     wrong.write_text(TIMING.read_text().replace("reset rx_rst relative rising(rx_clk)",
                                                 "reset rx_rst relative rising(tx_clk)"))
     failure = run(compiler, *DESIGN, "--timing", wrong, "--emit", "timing", code=1)
     require("E_TIMING_TARGET: rx_rst: expected reset budget relative to rising(rx_clk)" in failure, failure)
     extension = host(work, Path("extensions/ihp/sg13g2"), compiler)
     blocked = json.loads(run(*extension, "ihp.sg13g2:dual", "--", *DESIGN, "--compiler", compiler,
-                             "--liberty", os.environ["XDL_LIBERTY"], "--timing", TIMING,
+                             "--liberty", os.environ["XUMI_LIBERTY"], "--timing", TIMING,
                              "--relation", RELATED, "--out", work / "sg", code=2))
     require(blocked == dict(status="error", code="E_UNMODELED",
                             error="E_UNMODELED: BufferedMeter: memory timing arcs")
@@ -89,7 +89,7 @@ def interpret(work, rows, compiler):
 
 
 def contract(kind, count):
-    return dict(format="xdl-replay-v1", top=DUT.top, inputs=INPUTS, outputs=OUTPUTS,
+    return dict(format="xumi-replay-v1", top=DUT.top, inputs=INPUTS, outputs=OUTPUTS,
                 cells=CELLS[kind], links=LINKS if kind == "rtlil" else [],
                 clocks=dict(tx_clk="rising", rx_clk="rising"), events=count, warmup=WARMUP,
                 model=dict(sources=["cells_sim.v"], defines=["NO_ICE40_DEFAULT_ASSIGNMENTS"],
@@ -101,7 +101,7 @@ def mapping(work, extension, kind, count, compiler):
     plan.write_text(json.dumps(contract(kind, count), sort_keys=True) + "\n")
     stimulus = work / "vectors.jsonl"
     target = work / kind
-    root = Path(os.environ["XDL_ICE_ROOT"]) / "share/yosys/ice40"
+    root = Path(os.environ["XUMI_ICE_ROOT"]) / "share/yosys/ice40"
     opts = ["--logic"] if kind == "gates" else []
     mapped = json.loads(run(*extension, "ice40.ram:map", "--", *DESIGN, "--compiler", compiler, *opts,
                             "--replay", plan, "--vectors", stimulus, "--model-root", root, "--out", target))
@@ -154,10 +154,10 @@ def rebuild(work, compiler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
-    with TemporaryDirectory(prefix="xdl-64ram-") as tmp:
+    with TemporaryDirectory(prefix="xumi-64ram-") as tmp:
         result = rebuild(Path(tmp), args.compiler)
     if args.compare:
         old = json.loads((HERE / "results.json").read_bytes())

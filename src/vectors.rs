@@ -9,9 +9,9 @@ use std::fmt;
 use std::io::{self, BufRead, Write};
 use std::marker::PhantomData;
 use std::num::NonZeroUsize;
-use xdl::ir::{Design, Role, Signal};
-use xdl::sim::{EventInterpreter, Interpreter, SimulationPlan, Values};
-use xdl::{Error, Result};
+use xumi::ir::{Design, Role, Signal};
+use xumi::sim::{EventInterpreter, Interpreter, SimulationPlan, Values};
+use xumi::{Error, Result};
 
 // Only event expectations can specify an unknown port. Inputs stay two-state.
 pub(crate) trait Pin: From<BigUint> + PartialEq {
@@ -706,12 +706,12 @@ mod snapshot;
 pub(crate) use snapshot::{orc_snapshot, ReplayCache};
 
 pub fn verify(
-    build: &xdl::project::Build,
+    build: &xumi::project::Build,
     reader: impl BufRead,
     events: bool,
     orc: bool,
 ) -> Result<Value> {
-    use xdl::verification::Sampling;
+    use xumi::verification::Sampling;
     #[derive(serde::Deserialize)]
     #[serde(deny_unknown_fields)]
     struct Stimulus {
@@ -739,16 +739,16 @@ pub fn verify(
 mod tests {
     use super::*;
 
-    fn build(source: &str) -> xdl::project::Build {
-        let files = BTreeMap::from([("top.xdl".into(), source.into())]);
-        xdl::project::Project::default()
-            .build(&files, "top.xdl", &Default::default())
+    fn build(source: &str) -> xumi::project::Build {
+        let files = BTreeMap::from([("top.xum".into(), source.into())]);
+        xumi::project::Project::default()
+            .build(&files, "top.xum", &Default::default())
             .unwrap()
     }
 
     #[test]
     fn planned_samples_keep_only_the_prefix_and_first_bad_phase() {
-        let project = build(include_str!("../examples/counter/next.xdl"));
+        let project = build(include_str!("../examples/counter/next.xum"));
         let plan = project.simulation_plan().unwrap();
         let inputs = json!({"rst":0,"clear":0,"enable":1});
         let reset = r#"{"inputs":{"rst":1,"clear":0,"enable":0}}"#;
@@ -786,7 +786,7 @@ mod tests {
 
     #[test]
     fn planned_events_restart_clock_history_and_track_unknown_ports() {
-        let project = build(include_str!("../examples/clocks/phases.xdl"));
+        let project = build(include_str!("../examples/clocks/phases.xum"));
         let plan = project.simulation_plan().unwrap();
         let start = r#"{"inputs":{"clk":0,"a":1,"b":0},"expect":{"a_q":null,"b_q":null}}"#;
         let rise = r#"{"inputs":{"clk":1,"a":1,"b":0},"expect":{"a_q":1,"b_q":null}}"#;
@@ -887,8 +887,8 @@ mod tests {
 
     #[test]
     fn input_and_output_failures_keep_the_first_error() {
-        let design = xdl::compile(
-            "T.xdl",
+        let design = xumi::compile(
+            "T.xum",
             "module T(in x:bit,out y:bit){drive y=x}",
             &Default::default(),
         )

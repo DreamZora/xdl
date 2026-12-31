@@ -5,8 +5,8 @@ import json
 from pathlib import Path
 import signal
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest, encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import digest, encoded
 from ..stage74edits.measure import timeout
 from ..stage86first import PATCH
 from ..stage86joint.__main__ import run, verify

@@ -1,12 +1,12 @@
 # 第 156 阶段：预览跨文件修改并选择验证
 
-共享采样级要在保存结果前加一，顶层有两个调用点。只检查第一路可能错过第二路接线，把寄存器写两遍则可能通过全部功能检查。用 `xdl assist --review` 先取一处信号的相关源码，再用独立接线和硬件预算检查整个草稿。运行[原生示例](../experiments/stage156/README.md)只需一个 `xdl`。
+共享采样级要在保存结果前加一，顶层有两个调用点。只检查第一路可能错过第二路接线，把寄存器写两遍则可能通过全部功能检查。用 `xumi assist --review` 先取一处信号的相关源码，再用独立接线和硬件预算检查整个草稿。运行[原生示例](../experiments/stage156/README.md)只需一个 `xumi`。
 
 当前开发版还可[复用常驻工程](stage-159.md)、[精简首差报告](stage-160.md)、[按修改意图决定验证范围](stage-164.md)。下面说明未启用这些选项时的基本用法。
 
 ## 一份快照，多个草稿
 
-1. `xdl assist TOP --review PLAN.json --path left > base.json`。TOP 可为源码或工程清单。读取原设计，不要求原设计满足新的功能预期。查看 `review.context.lines` 中的文件、行号和文本；`signals` 给出实例路径、声明、驱动和参数。省略 `--path` 从顶层输出开始。只列静态上游与下游的候选，不推断哪条路径在特定拍生效。
+1. `xumi assist TOP --review PLAN.json --path left > base.json`。TOP 可为源码或工程清单。读取原设计，不要求原设计满足新的功能预期。查看 `review.context.lines` 中的文件、行号和文本；`signals` 给出实例路径、声明、驱动和参数。省略 `--path` 从顶层输出开始。只列静态上游与下游的候选，不推断哪条路径在特定拍生效。
 2. 在同一条审阅命令中加入 `--baseline base.json --replace SOURCE=DRAFT`，每个改动文件指定一次。按原工程位置解析草稿，旧快照绑定工作目录、程序、工程锁、源码集合、原始内容、镜像、时序、计划、接线合同与**所有**测试输入。变化报 `E_STALE`，须重建基线。既有[工作区边界](stage-128-trace.md#显式双钟与工作区)对草稿仍生效。
 3. 查 `review.diff` 的逻辑结构、状态位与输出延迟，`review.edit` 的重建和复用单元，`selection` 的实际测试范围。加入 `--full` 验完计划，再决定是否采用这些修改。命令从不写回源码。编译失败或检查拒绝时直接丢弃内存覆盖层；原输入不变就能继续用同一基线重试。
 
@@ -17,7 +17,7 @@
 [计划](../experiments/stage156/review.json)中的测试都相对于计划路径加载。每项选择 `sim` 或 `events`，沿用现有 JSONL 和原生解释器，至少有一行预期。可选的 `outputs` 列出该组激励要特别检验的顶层引脚，未列则总是执行。**筛选只影响选哪些测试，不减少已选测试的比较范围。**
 
 - [影响分析](../src/commands/assist/review/context.rs)沿两版完整逻辑扇出求并集，不受 `--path` 和 `--limit` 影响。遇到 RAM 读口、时钟或接口合同变更、无法解析的变化或没有可达输出时采用全量检查。`impacted_outputs=null` 表示没有据此裁剪。若范围明确但没有选中任何测试，请加入覆盖项或使用 `--full`。
-- [接线合同](stage-126-wiring.md)通过 `wiring` 指定，`limits` 是 [`xdl diff`](stage-113.md) 中各项逻辑 `metrics` 的绝对上限。两者在筛选和全量模式下都检查候选的完整硬件。未提供接线合同则不推断意图；面积与物理约束需另做[综合](stage-129.md)和[布线检查](stage-135.md)。
+- [接线合同](stage-126-wiring.md)通过 `wiring` 指定，`limits` 是 [`xumi diff`](stage-113.md) 中各项逻辑 `metrics` 的绝对上限。两者在筛选和全量模式下都检查候选的完整硬件。未提供接线合同则不推断意图；面积与物理约束需另做[综合](stage-129.md)和[布线检查](stage-135.md)。
 - 退出 0：`context` 仅展示原设计；`checked` 通过本次选中的检查。退出 1：`rejected`，检查 `tests` 的首差、`wiring` 的诊断及 `budget.violations`。退出 2：请求、基线、编译或检查前提不合法，读取顶层 `diagnostic`。只有 `selection.scope=full` 且 `status=checked` 才表示整份计划通过，仍是采样结果。
 
 ### 接线合同检查了哪些改动

@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 CASES = {"base": (8, 0, True), "mix": (13, 2, False),
          "wide": (65, 1, True), "edge": (1, 0, False)}
 MUTATIONS = {
-    "xdl": ("Trial.xdl", "if TAG_MSB {", "if !TAG_MSB {"),
+    "xumi": ("Trial.xum", "if TAG_MSB {", "if !TAG_MSB {"),
     "chisel": ("Trial.scala", "if (tagMsb)", "if (!tagMsb)"),
     "spinal": ("Trial.scala", "if (tagMsb)", "if (!tagMsb)"),
     "veryl": ("history.veryl", "if TAG_MSB ?", "if !TAG_MSB ?"),
@@ -57,10 +57,10 @@ def samples(width, extra, high):
 
 def build(out, lang, exe):
     name, cond, flipped = MUTATIONS[lang]
-    src = HERE if lang == "xdl" else HERE / lang
+    src = HERE if lang == "xumi" else HERE / lang
     bad = out / "mutant"
     bad.mkdir()
-    if lang != "xdl":
+    if lang != "xumi":
         shutil.copytree(src, bad, dirs_exist_ok=True)
     text = (src / name).read_text()
     if text.count(cond) != 1:
@@ -68,7 +68,7 @@ def build(out, lang, exe):
     (bad / name).write_text(text.replace(cond, flipped))
     for root, dest in ((bad, out / "bad"), (src, out / "good")):
         dest.mkdir()
-        if lang == "xdl":
+        if lang == "xumi":
             for case, args in CASES.items():
                 sv = run(out, exe, root / name, *params(*args), "--emit", "sv")
                 (dest / (case + ".sv")).write_text(sv)
@@ -96,8 +96,8 @@ def check_trace(work, file, expected, fault=None):
         raise ValueError(f"Missed fault at sample {fault}: {work}/{file}")
 
 
-def check_xdl(work, exe, orc, args, rows, inputs, outputs, expected, flops):
-    source = [HERE / "Trial.xdl", *params(*args)]
+def check_xumi(work, exe, orc, args, rows, inputs, outputs, expected, flops):
+    source = [HERE / "Trial.xum", *params(*args)]
     (work / "stim.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     for binary, engine in ((exe, "interpreter"), (orc, "orc")):
         trace = run(work, binary, *source, "--engine", engine, "--sim", "stim.jsonl")
@@ -138,8 +138,8 @@ def check(out, lang, case, exe, orc):
     cost = logic(net)
     if cost["flops"] != (width + 1) * (extra + 1):
         raise ValueError((work, cost))
-    if lang == "xdl":
-        check_xdl(work, exe, orc, CASES[case], rows, inputs, outputs, expected, cost["flops"])
+    if lang == "xumi":
+        check_xumi(work, exe, orc, CASES[case], rows, inputs, outputs, expected, cost["flops"])
     return dict(language=lang, case=case, observations=len(expected), tag=tag, clear=clear, **cost)
 
 
@@ -152,7 +152,7 @@ def main():
     out, exe, orc = args.out.resolve(), args.compiler.resolve(), args.orc.resolve()
     out.mkdir(parents=True)
     for invalid in ("W=0", "EXTRA=-1", "TAG_MSB=1"):
-        result = subprocess.run([exe, HERE / "Trial.xdl", "-P", invalid, "--emit", "sv"],
+        result = subprocess.run([exe, HERE / "Trial.xum", "-P", invalid, "--emit", "sv"],
                                 text=True, capture_output=True, timeout=15)
         if result.returncode != 1 or "E_PARAM" not in result.stderr or result.stdout:
             raise ValueError((invalid, result))

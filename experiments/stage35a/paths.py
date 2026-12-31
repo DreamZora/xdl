@@ -5,8 +5,8 @@ from decimal import Decimal
 from itertools import product
 from pathlib import Path
 
-from xdl_tools.project import digest, encoded
-from xdl_tools.timing import LIBRARIES, require
+from xumi_tools.project import digest, encoded
+from xumi_tools.timing import LIBRARIES, require
 from ..stage30c import FORMATS, WIDTHS, pairs
 from ..stage30c.measure import load
 from . import HERE
@@ -76,7 +76,7 @@ def summarize(root):
             matches = [r for r in rows if (r["name"], r["width"], r["fmt"], r["profile"]) == case]
             require(len(matches) == 1 and matches[0]["model"] == LIBRARIES, "E_CASE", case)
             selected[profile] = matches[0]
-        for name in ("Probe.xdl", "XFirstOne.xdl", "design.il", "design.sdc"):
+        for name in ("Probe.xum", "XFirstOne.xum", "design.il", "design.sdc"):
             require(selected["base"]["sha256"][name] == selected["size"]["sha256"][name],
                     "E_INPUT", f"{width} {fmt} {name}")
         for corner in LIBRARIES:

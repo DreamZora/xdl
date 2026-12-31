@@ -1,6 +1,6 @@
 导入 `import trial.flow`，复用两份 flow.join 和一份 flow.merge，不得自写寄存器。实例在 sync 内使用，按名连接。例如：
 
-```xdl
+```xumi
 inst pair_x = flow.join[A = A, B = B](clk = clk, rst = rst,
     valid_a = va, data_a = a, valid_b = vb, data_b = b, ready_out = choose_x.ready_a)
 inst choose_x = flow.merge[W = A + B](clk = clk, rst = rst,

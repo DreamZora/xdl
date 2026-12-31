@@ -19,7 +19,7 @@ def main():
         subprocess.run(command, cwd=root, check=True, **kwargs)
 
     run(*python, "unittest", "discover", "-s", "experiments/stage8b", "-t", ".")
-    with TemporaryDirectory(prefix="xdl-storage-") as tmp:
+    with TemporaryDirectory(prefix="xumi-storage-") as tmp:
         path = Path(tmp)
         banks = path / "banks"
         mcu = path / "mcu.json"
@@ -34,7 +34,7 @@ def main():
                 raise ValueError("rebuilt firmware changes the exported memory cases")
         run("cargo", "test", "--locked", "--test", "storage_port", "--test", "storage_vectors",
             "--test", "storage_mcu", "--", "--include-ignored", "--nocapture",
-            env=dict(os.environ, XDL_STORAGE_DIR=str(banks), XDL_STORAGE_MCU=str(mcu)))
+            env=dict(os.environ, XUMI_STORAGE_DIR=str(banks), XUMI_STORAGE_MCU=str(mcu)))
 
 
 if __name__ == "__main__":

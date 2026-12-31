@@ -23,4 +23,4 @@
 - [独立局部类型修改](stage-45ai.md)用同一批首稿复跑。未追加独立作答次数。[处理器与坐标旋转](stage-48b.md)在冻结候选与默认版间复查产物，另跑[保留工程的证明](stage-48hold.md)和[位操作的硬件、四态对照](stage-48hw.md)。后者复用了冻结 ORC，最终版 ORC 对照见 51。
 - [第 45c 阶段](stage-45c.md)列出的八类问题在[最终表](stage-51.md)按责任层分别交代。这里未引入新的语法或隐式库绑定。
 
-复测时在完整副本切到上列修订。可从新版仓库取 [六组构建脚本](../experiments/stage51/rebuild.sh)在该副本中运行，历史版使用调试测试配置。另按各报告中的复测命令准备固定的 Liberty、Icarus、Yosys、LLVM 21 和冻结编译器。静态版在独立目标目录设置 `RUSTFLAGS="-C target-feature=+crt-static"`，并用 `cargo build --locked --release --target x86_64-unknown-linux-gnu --bin xdl` 构建。
+复测时在完整副本切到上列修订。可从新版仓库取 [六组构建脚本](../experiments/stage51/rebuild.sh)在该副本中运行，历史版使用调试测试配置。另按各报告中的复测命令准备固定的 Liberty、Icarus、Yosys、LLVM 21 和冻结编译器。静态版在独立目标目录设置 `RUSTFLAGS="-C target-feature=+crt-static"`，并用 `cargo build --locked --release --target x86_64-unknown-linux-gnu --bin xumi` 构建。

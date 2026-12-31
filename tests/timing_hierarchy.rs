@@ -2,25 +2,25 @@
 //! each instance, after following its actual control connections to the top.
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
-use xdl::project::{Build, Project};
+use xumi::project::{Build, Project};
 
-const PAIR: &str = include_str!("../examples/hierarchy/Pair.xdl");
-const LANE: &str = include_str!("../examples/hierarchy/Lane.xdl");
-const COUNTER: &str = include_str!("../examples/counter/next.xdl");
-const BOARD: (&str, &str) = ("board.xdlt", "timing for Pair {\n    clock clk = 20ns\n}");
+const PAIR: &str = include_str!("../examples/hierarchy/Pair.xum");
+const LANE: &str = include_str!("../examples/hierarchy/Lane.xum");
+const COUNTER: &str = include_str!("../examples/counter/next.xum");
+const BOARD: (&str, &str) = ("board.xumt", "timing for Pair {\n    clock clk = 20ns\n}");
 
 type Files = BTreeMap<String, String>;
 
 fn pair() -> Files {
     Files::from([
-        ("top.xdl".into(), PAIR.into()),
-        ("lane.xdl".into(), LANE.into()),
-        ("leaf.xdl".into(), COUNTER.into()),
+        ("top.xum".into(), PAIR.into()),
+        ("lane.xum".into(), LANE.into()),
+        ("leaf.xum".into(), COUNTER.into()),
     ])
 }
 
-fn check(p: &mut Project, src: &Files, files: &[(&str, &str)]) -> xdl::Result<Build> {
-    p.build_with_timing(src, "top.xdl", &Default::default(), files)
+fn check(p: &mut Project, src: &Files, files: &[(&str, &str)]) -> xumi::Result<Build> {
+    p.build_with_timing(src, "top.xum", &Default::default(), files)
 }
 
 fn binding<'a>(report: &'a Value, path: &str) -> &'a Value {
@@ -35,11 +35,11 @@ fn binding<'a>(report: &'a Value, path: &str) -> &'a Value {
 #[test]
 fn shared_definition_has_distinct_bindings_and_no_stale_file_selection() {
     let mut src = pair();
-    src.insert("top.xdl".into(), PAIR.replace("2 * W", "W"));
+    src.insert("top.xum".into(), PAIR.replace("2 * W", "W"));
     let mut p = Project::default();
-    let all = ("all.xdlt", "timing for Counter { clock clk = 50MHz }");
+    let all = ("all.xumt", "timing for Counter { clock clk = 50MHz }");
     let one = (
-        "one.xdlt",
+        "one.xumt",
         "timing for Pair.wide.counter {\n    clock clk = 20ns\n}",
     );
     let selected = check(&mut p, &src, &[one, BOARD, all, one]).unwrap();
@@ -51,15 +51,15 @@ fn shared_definition_has_distinct_bindings_and_no_stale_file_selection() {
     let wide = binding(&report, "Pair.wide.counter");
     assert_eq!(narrow["definition"], "Counter$W$8");
     assert_eq!(wide["definition"], narrow["definition"]);
-    assert_eq!(wide["call"]["file"], "lane.xdl");
+    assert_eq!(wide["call"]["file"], "lane.xum");
     assert_eq!(wide["call"]["line"], 5);
-    assert_eq!(wide["file"], "leaf.xdl");
+    assert_eq!(wide["file"], "leaf.xum");
     assert_eq!(wide["declared_at"]["line"], 2);
     assert_eq!(narrow["sources"].as_array().unwrap().len(), 1);
-    assert_eq!(narrow["sources"][0]["file"], "all.xdlt");
+    assert_eq!(narrow["sources"][0]["file"], "all.xumt");
     assert_eq!(wide["sources"].as_array().unwrap().len(), 2);
     assert_eq!(wide["sources"][0], narrow["sources"][0]);
-    assert_eq!(wide["sources"][1]["file"], "one.xdlt");
+    assert_eq!(wide["sources"][1]["file"], "one.xumt");
     let fresh = check(&mut Project::default(), &src, &[all, one, BOARD]).unwrap();
     assert_eq!(report, fresh.timing_json());
 
@@ -72,8 +72,8 @@ fn shared_definition_has_distinct_bindings_and_no_stale_file_selection() {
     assert_eq!((err.at.line, err.at.column), (2, 5));
     for part in [
         "Pair.wide.counter",
-        "lane.xdl:5:14",
-        "board.xdlt:2:5",
+        "lane.xum:5:14",
+        "board.xumt:2:5",
         "20ns",
         "10ns",
     ] {
@@ -108,12 +108,12 @@ fn child_declarations_never_create_a_primary_clock() {
             "timing require hz(50000000) == frequency(clk)\n    sync rising",
         ),
     ] {
-        src.insert("leaf.xdl".into(), leaf);
+        src.insert("leaf.xum".into(), leaf);
         let bound = check(&mut p, &src, &[BOARD]).unwrap().timing_json();
         assert_eq!(bound["requirements"], json!([]));
         let err = check(&mut p, &src, &[]).unwrap_err();
         assert_eq!(err.code, "E_TIMING_TARGET", "{err:?}");
-        assert_eq!(err.source.as_deref(), Some("leaf.xdl"));
+        assert_eq!(err.source.as_deref(), Some("leaf.xum"));
         assert!(err.message.contains("Pair.narrow.counter"), "{err:?}");
     }
 }
@@ -122,18 +122,18 @@ fn child_declarations_never_create_a_primary_clock() {
 fn renamed_pins_inherit_the_waveform_unless_explicitly_checked() {
     let src = Files::from([
         (
-            "top.xdl".into(),
+            "top.xum".into(),
             PAIR.replace("clk", "osc")
                 .replace("osc = osc", "lane_clk = osc"),
         ),
         (
-            "lane.xdl".into(),
+            "lane.xum".into(),
             LANE.replace("clk", "lane_clk")
                 .replace("lane_clk = lane_clk", "core_clk = lane_clk")
                 .replace(": clock", ": clock @period(20ns)"),
         ),
         (
-            "leaf.xdl".into(),
+            "leaf.xum".into(),
             COUNTER.replace("clk", "core_clk").replace(
                 "sync rising",
                 "timing clock core_clk = 50MHz\n    sync rising",
@@ -141,12 +141,12 @@ fn renamed_pins_inherit_the_waveform_unless_explicitly_checked() {
         ),
     ]);
     let board = (
-        "board.xdlt",
+        "board.xumt",
         "timing for Pair { clock osc = period(20ns, rise=2ns, fall=8ns) }",
     );
     let wave = "timing for Pair.wide.counter { clock core_clk = period(20ns, rise=2ns, fall=8ns) }";
     let mut p = Project::default();
-    let report = check(&mut p, &src, &[board, ("leaf.xdlt", wave)])
+    let report = check(&mut p, &src, &[board, ("leaf.xumt", wave)])
         .unwrap()
         .timing_json();
     assert_eq!(report["clocks"][0]["rise_ns"], "2");
@@ -166,7 +166,7 @@ fn renamed_pins_inherit_the_waveform_unless_explicitly_checked() {
     assert_eq!(checked["rise_ns"], "2");
     assert_eq!(checked["fall_ns"], "8");
     for bad in [wave.replace("2ns", "1ns"), wave.replace("8ns", "9ns")] {
-        let err = check(&mut p, &src, &[board, ("leaf.xdlt", &bad)]).unwrap_err();
+        let err = check(&mut p, &src, &[board, ("leaf.xumt", &bad)]).unwrap_err();
         assert_eq!(err.code, "E_TIMING_CONFLICT", "{err:?}");
         assert!(err.message.contains("Pair.wide.counter"), "{err:?}");
     }
@@ -176,28 +176,28 @@ fn renamed_pins_inherit_the_waveform_unless_explicitly_checked() {
 fn module_constraints_evaluate_constants_per_specialization() {
     let mut src = pair();
     src.insert(
-        "lane.xdl".into(),
+        "lane.xum".into(),
         LANE.replace("sync rising", "const HZ = W * 6_250_000\n    sync rising"),
     );
     let mut p = Project::default();
     for clause in ["require hz(HZ) == frequency(clk)", "clock clk = hz(HZ)"] {
         let text = format!("timing for Lane {{ {clause} }}");
         let narrow = text.replace("Lane", "Pair.narrow");
-        let report = check(&mut p, &src, &[BOARD, ("lane.xdlt", &narrow)])
+        let report = check(&mut p, &src, &[BOARD, ("lane.xumt", &narrow)])
             .unwrap()
             .timing_json();
         let source = &binding(&report, "Pair.narrow")["sources"][0];
         assert_eq!(source["operand"], "HZ");
         assert_eq!(source["defined_at"]["line"], 4);
         assert_eq!(source["expected_hz"], "50000000");
-        let err = check(&mut p, &src, &[BOARD, ("lane.xdlt", &text)]).unwrap_err();
+        let err = check(&mut p, &src, &[BOARD, ("lane.xumt", &text)]).unwrap_err();
         assert_eq!(err.code, "E_TIMING_CONFLICT", "{err:?}");
         for part in [
             "Pair.wide",
-            "top.xdl:8:14",
+            "top.xum:8:14",
             "100000000Hz",
             "50000000Hz",
-            "defined at lane.xdl:4:",
+            "defined at lane.xum:4:",
         ] {
             assert!(err.message.contains(part), "{err:?}");
         }
@@ -208,11 +208,11 @@ fn module_constraints_evaluate_constants_per_specialization() {
 fn changing_top_parameters_rechecks_even_an_unchanged_instance_file() {
     let mut src = pair();
     src.insert(
-        "top.xdl".into(),
+        "top.xum".into(),
         PAIR.replace("sync rising", "timing clock clk = 16Hz\n    sync rising"),
     );
     let files = [(
-        "leaf.xdlt",
+        "leaf.xumt",
         "timing for Pair.wide.counter { require hz(W) == frequency(clk) }",
     )];
     let mut p = Project::default();
@@ -225,13 +225,13 @@ fn changing_top_parameters_rechecks_even_an_unchanged_instance_file() {
     let params = BTreeMap::from([("W".into(), 4u32.into())]);
     let fail = |project: &mut Project| {
         project
-            .build_with_timing(&src, "top.xdl", &params, &files)
+            .build_with_timing(&src, "top.xum", &params, &files)
             .unwrap_err()
     };
     let warm = fail(&mut p);
     let cold = fail(&mut Project::default());
     assert_eq!(warm.code, "E_TIMING_CONFLICT", "{warm:?}");
-    assert_eq!(warm.source.as_deref(), Some("leaf.xdlt"));
+    assert_eq!(warm.source.as_deref(), Some("leaf.xumt"));
     assert_eq!(warm.message, cold.message);
     assert_eq!(warm.at, cold.at);
     for part in ["Pair.wide.counter", "16Hz", "8Hz"] {
@@ -243,7 +243,7 @@ fn changing_top_parameters_rechecks_even_an_unchanged_instance_file() {
 #[test]
 fn only_reachable_scopes_and_clock_input_pins_match() {
     let mut src = pair();
-    src.insert("unused.xdl".into(), COUNTER.replace("Counter", "Unused"));
+    src.insert("unused.xum".into(), COUNTER.replace("Counter", "Unused"));
     for clause in [
         "Unused { clock clk = 20ns }",
         "Pair.typo.counter { clock clk = 20ns }",
@@ -252,12 +252,12 @@ fn only_reachable_scopes_and_clock_input_pins_match() {
         "Pair.wide { require hz(50000000) == frequency(missing) }",
     ] {
         let text = format!("timing for {clause}");
-        let err = check(&mut Project::default(), &src, &[BOARD, ("bad.xdlt", &text)]).unwrap_err();
+        let err = check(&mut Project::default(), &src, &[BOARD, ("bad.xumt", &text)]).unwrap_err();
         assert_eq!(err.code, "E_TIMING_TARGET", "{clause}: {err:?}");
-        assert_eq!(err.source.as_deref(), Some("bad.xdlt"));
+        assert_eq!(err.source.as_deref(), Some("bad.xumt"));
     }
     let io = (
-        "lane.xdlt",
+        "lane.xumt",
         "timing for Pair.narrow { input run relative rising(clk) min 0ns max 1ns }",
     );
     let err = check(&mut Project::default(), &src, &[BOARD, io]).unwrap_err();
@@ -266,17 +266,17 @@ fn only_reachable_scopes_and_clock_input_pins_match() {
 
 #[test]
 fn single_module_project_reports_the_same_top_level_constraints() {
-    let blink = include_str!("../examples/timing/Blink.xdl");
+    let blink = include_str!("../examples/timing/Blink.xum");
     let files = [(
-        "board.xdlt",
-        include_str!("../examples/timing/board50.xdlt"),
+        "board.xumt",
+        include_str!("../examples/timing/board50.xumt"),
     )];
-    let src = Files::from([("top.xdl".into(), blink.into())]);
-    let flat = xdl::compile_with_timing("top.xdl", blink, &Default::default(), &files).unwrap();
+    let src = Files::from([("top.xum".into(), blink.into())]);
+    let flat = xumi::compile_with_timing("top.xum", blink, &Default::default(), &files).unwrap();
     let build = check(&mut Project::default(), &src, &files).unwrap();
     let report = build.timing_json();
     assert_eq!(report, flat.timing_json());
-    assert_eq!(report["format"], "xdl-timing-v1");
+    assert_eq!(report["format"], "xumi-timing-v1");
     assert_eq!(report["clock_bindings"], json!([]));
     assert_eq!(report["requirements"][0]["expected_hz"], "50000000");
     assert_eq!(report["clocks"][0]["sources"].as_array().unwrap().len(), 3);
@@ -302,20 +302,20 @@ fn repeated_constraints_are_bounded_across_instances_and_do_not_poison_the_cache
 }}"
         );
         let file = if depth == 8 {
-            "top.xdl".into()
+            "top.xum".into()
         } else {
-            format!("{name}.xdl")
+            format!("{name}.xum")
         };
         src.insert(file, parent);
         child = name;
     }
-    let board = ("top.xdlt", "timing for Branch8 { clock clk = 20ns }");
+    let board = ("top.xumt", "timing for Branch8 { clock clk = 20ns }");
     let many = format!("timing for Lane {{\n{}}}", "clock clk = 20ns\n".repeat(129));
     let mut project = Project::default();
     check(&mut project, &src, &[board]).unwrap();
-    let error = check(&mut project, &src, &[board, ("many.xdlt", &many)]).unwrap_err();
+    let error = check(&mut project, &src, &[board, ("many.xumt", &many)]).unwrap_err();
     assert_eq!(error.code, "E_LIMIT", "{error:?}");
-    assert_eq!(error.source.as_deref(), Some("many.xdlt"));
+    assert_eq!(error.source.as_deref(), Some("many.xumt"));
     assert!(error.message.contains("65536 child constraints"));
     assert!(!check(&mut project, &src, &[board]).unwrap().timing_rebound);
 }

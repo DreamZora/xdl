@@ -86,15 +86,15 @@ def checked_fault(top, width, typed, source):
 
 
 def replay(work, compiler, top, width, inputs, outputs, rows, typed):
-    source = top + ".xdl"
+    source = top + ".xum"
     folder = HERE if typed else HERE / "width"
     default = 5 if top == "tilt" else 1
     text = (folder / source).read_text().replace(f"W: pos = {default}]", f"W: pos = {width}]")
     (work / source).write_text(text)
-    (work / "tagged_word.xdl").write_text((folder / "tagged_word.xdl").read_text())
+    (work / "tagged_word.xum").write_text((folder / "tagged_word.xum").read_text())
     write_rows(work, rows, "samples.jsonl")
 
-    req = dict(version=1, top=source, libs=["tagged_word.xdl"], emit=EMIT, sim="samples.jsonl")
+    req = dict(version=1, top=source, libs=["tagged_word.xum"], emit=EMIT, sim="samples.jsonl")
     wrong, code = checked_fault(top, width, typed, text)
     edit = dict(req, overlays={"/project/" + source: wrong})
     commands = "".join(json.dumps(r) + "\n" for r in (req, req, edit, req))

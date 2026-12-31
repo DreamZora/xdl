@@ -6,12 +6,12 @@ source experiments/stage135replay/isolate.sh "$@"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 src=experiments/stage135replay
-cp "$src"/{events.jsonl,contract.json,writes.json} examples/stage58/Tagged.xdl "$work"
+cp "$src"/{events.jsonl,contract.json,writes.json} examples/stage58/Tagged.xum "$work"
 cp -R examples/stage58/local "$work/local"
 
 box=("${BWRAP[@]}" --bind "$work" /project --chdir /project)
 
-"${box[@]}" /xdl Tagged.xdl --extension local --device lab --emit v -o bound.v
+"${box[@]}" /xumi Tagged.xum --extension local --device lab --emit v -o bound.v
 map_design() {
     "${box[@]}" /usr/bin/yosys -qp 'read_verilog -lib local/LabTagged.v; read_verilog bound.v; hierarchy -check -top Tagged; proc; flatten; delete t:$scopeinfo; check -assert; write_json mapped.json'
 }
@@ -20,7 +20,7 @@ digest() { sha256sum "$work/$1" | cut -d' ' -f1; }
 printf '{"contract":"%s","vectors":"%s","netlist":"%s"}\n' \
     "$(digest contract.json)" "$(digest events.jsonl)" "$(digest mapped.json)" >"$work/receipt.json"
 run() {
-    "${box[@]}" /xdl replay contract.json --netlist mapped.json --vectors events.jsonl \
+    "${box[@]}" /xumi replay contract.json --netlist mapped.json --vectors events.jsonl \
         --model-root local --yosys /usr/bin/yosys --iverilog /usr/bin/iverilog --vvp /usr/bin/vvp "$@"
 }
 reject() {
@@ -77,7 +77,7 @@ mv "$work/original.json" "$work/mapped.json"
 cp examples/stage58/local/LabTagged.v "$work/local"
 cp "$src/contract.json" "$work"
 pass
-writes=("${box[@]}" /xdl replay writes writes.json)
+writes=("${box[@]}" /xumi replay writes writes.json)
 "${writes[@]}" | jq -e '.status == "matched" and .observed_bits == 4 and .fragments == 2'
 sed -i 's/\[15, 2, 67, 64\], //' "$work/writes.json"
 status=0

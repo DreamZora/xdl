@@ -1,12 +1,12 @@
-use xdl::compile;
+use xumi::compile;
 
 #[test]
 fn products_do_not_reserve_identifiers_or_redefine_static_math() {
     let p = "module P(in umul:uint[2*4],out smul:uint[8]) { drive smul=umul }";
-    compile("ok.xdl", p, &Default::default()).unwrap();
+    compile("ok.xum", p, &Default::default()).unwrap();
     let bad = "module P(in a:uint[8],out q:uint[16]) { drive q=a*a }";
     assert_eq!(
-        compile("bad.xdl", bad, &Default::default())
+        compile("bad.xum", bad, &Default::default())
             .unwrap_err()
             .code,
         "E_CONST"
@@ -59,7 +59,7 @@ fn reject_unsized_or_non_word_inputs_and_output_truncation() {
 #[cfg(feature = "full-product")]
 #[test]
 fn unequal_inputs_nested_and_unsigned_result() {
-    use xdl::sim::{Interpreter, Values};
+    use xumi::sim::{Interpreter, Values};
     let text =
         "module P(in a:uint[3],in b:uint[5],out s:uint[8],out u:uint[8],out r:bit,out y:uint[11]) {
         drive s=smul(a,b)
@@ -67,7 +67,7 @@ fn unequal_inputs_nested_and_unsigned_result() {
         drive r=smul(a,b)<smul(a,b +% 1)
         drive y=umul(smul(a,b),a)
     }";
-    let d = compile("p.xdl", text, &Default::default()).unwrap();
+    let d = compile("p.xum", text, &Default::default()).unwrap();
     let mut sim = Interpreter::new(&d).unwrap();
     for a in 0u32..8 {
         for b in 0u32..32 {
@@ -90,8 +90,8 @@ fn unequal_inputs_nested_and_unsigned_result() {
         }
     }
     for target in ["sv", "v", "rtlil", "gates"] {
-        let rtl = xdl::rtl::emit(&d, target, true).unwrap();
-        assert!(rtl.contains("p.xdl"));
+        let rtl = xumi::rtl::emit(&d, target, true).unwrap();
+        assert!(rtl.contains("p.xum"));
         assert_eq!(
             rtl.matches("cell $mul ").count(),
             if target == "rtlil" { 6 } else { 0 }

@@ -33,13 +33,13 @@ class HardwareAudit(unittest.TestCase):
         for i in range(6):
             gates["cells"][str(i)] = dict(type="$_DFFE_PP_", connections=dict(Q=[10+i], C=[5]))
         for i, word in enumerate(("01", "00", "11")):
-            gates["netnames"][f"xdl$cells${i}"] = dict(attributes=dict(init=word), bits=[10+2*i, 11+2*i])
+            gates["netnames"][f"xumi$cells${i}"] = dict(attributes=dict(init=word), bits=[10+2*i, 11+2*i])
         for target, module in (("rtlil", self.module), ("gates", gates)):
             direct(self.case, target, module, image)
             for bad in (None, (1, 0), (1, 0, 4), tuple(reversed(image))):
                 with self.subTest(target=target, bad=bad), self.assertRaises(ValueError):
                     direct(self.case, target, module, bad)
-        gates["netnames"]["xdl$cells$1"]["bits"][0] = 11
+        gates["netnames"]["xumi$cells$1"]["bits"][0] = 11
         with self.assertRaisesRegex(ValueError, "cover"):
             direct(self.case, "gates", gates, image)
 
@@ -95,7 +95,7 @@ class HardwareAudit(unittest.TestCase):
         for i, role in enumerate(("old", "same", "data", "lanes", "previous", "re")):
             width = 1 if role in ("same", "re") else case.width
             pins = [20+2*i+j for j in range(width)]
-            wires[f"xdl$cells$ram${role}_q"] = dict(bits=pins)
+            wires[f"xumi$cells$ram${role}_q"] = dict(bits=pins)
             module["cells"][role] = dict(type="$sdff", connections=dict(Q=pins, CLK=[5]))
         direct(case, "rtlil", module, forwarding=True)
         with self.assertRaisesRegex(ValueError, "before synthesis"):

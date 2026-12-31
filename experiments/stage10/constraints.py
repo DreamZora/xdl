@@ -17,7 +17,7 @@ def ns(value):
 def emit(timing, dialect, edges):
     if dialect not in ("sdc", "xdc"):
         raise ValueError(f"unknown dialect {dialect}")
-    if (timing["format"] != "xdl-timing-v1" or timing["scenario"] != "default"
+    if (timing["format"] != "xumi-timing-v1" or timing["scenario"] != "default"
             or timing["unconstrained_io"] or timing["unconstrained_clocks"]
             or timing["exceptions"] or timing["clock_bindings"] or len(timing["clocks"]) != 1):
         raise ValueError("expected one fully constrained clock and no exceptions or child bindings")

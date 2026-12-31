@@ -11,9 +11,9 @@ from .project import ARGS, ROOTS
 
 
 def project_edits(compiler, work, mode, rom, baseline):
-    tx = work/"packages/link/soc/link/uart_tx.xdl"
-    dev = work/"packages/devices/soc/devices/board_io.xdl"
-    ctl = work/"packages/fabric/soc/fabric/dma_control.xdl"
+    tx = work/"packages/link/soc/link/uart_tx.xum"
+    dev = work/"packages/devices/soc/devices/board_io.xum"
+    ctl = work/"packages/fabric/soc/fabric/dma_control.xum"
     before = {file: file.read_text() for file in (tx, dev, ctl)}
 
     def sources():
@@ -84,5 +84,5 @@ def project_edits(compiler, work, mode, rom, baseline):
     if capture(compiler, work) != baseline:
         raise ValueError("rollback did not restore the original execution")
     return dict(encoded_hex=bytes(b ^ 0x5a for b in MESSAGE).hex(), changed_files=[1, 2],
-                stale_binding=error, payload_error=first, driver=unit["source"], xdl_line=line,
+                stale_binding=error, payload_error=first, driver=unit["source"], xumi_line=line,
                 verilog_line=driver["v"]["line"], rollback=["source-graph", "map", "v", "trace"])

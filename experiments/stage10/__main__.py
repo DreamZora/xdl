@@ -75,7 +75,7 @@ def verify_design(work, fmt, project, views, target, base, evidence):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=ROOT/"target/release/xdl")
+    cli.add_argument("--compiler", type=Path, default=ROOT/"target/release/xumi")
     cli.add_argument("--libs", type=Path, required=True, help="three pinned SG13G2 Liberty views")
     cli.add_argument("--out", type=Path, default=ROOT/"target/stage10")
     cli.add_argument("--compare", action="store_true", help="also compare to the archived run")
@@ -84,7 +84,7 @@ def main():
     abc = shutil.which("yosys-abc")
     if not abc:
         cli.error("yosys-abc must be on PATH")
-    tools = dict(compiler=digest(compiler), xdl=version(compiler, "--version"),
+    tools = dict(compiler=digest(compiler), xumi=version(compiler, "--version"),
                  sta=version("sta", "-version"), yosys=version("yosys", "-V"),
                  abc=digest(Path(abc)), iverilog=version("iverilog", "-V"))
     args.out.mkdir(parents=True, exist_ok=True)

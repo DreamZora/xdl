@@ -1,12 +1,19 @@
-"""Independent Python oracles, with no dependency on XDL parsing or output."""
+"""Independent Python oracles, with no dependency on Xumi parsing or output."""
 
 from itertools import product
 from pathlib import Path
 from random import Random
 
+from experiments.holdout import recorded
+
 HERE = Path(__file__).parent
 TASKS = ("generate", "diagnostic", "behavior")
 WIDTHS = (1, 4, 8, 65)
+
+
+def saved(task):
+    """The three original first attempts were recorded before the rename."""
+    return recorded(HERE / "answers" / f"{task}.1.xdl").decode()
 
 
 def contract(task, w):

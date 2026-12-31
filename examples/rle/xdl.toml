@@ -1,4 +1,0 @@
-version = 1
-top = "Rle"
-source = "Rle.xdl"
-tests = { frames = "short.jsonl" }

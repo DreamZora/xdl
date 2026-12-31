@@ -1,6 +1,6 @@
 # 40a · 65 位最低置位选择，两拍与 2 ns
 
-**保留 [35b](stage-35b.md) 的 8×9 两拍 XDL，在映射时选择 `size`，字级与门级 RTLIL 都通过了 SG13G2 三角建立和保持检查。** 慢角最差建立裕量分别为 +0.290821 和 +0.249709 ns。两个格式与原两拍实现各自相比，单元面积增加 1.11% 和 0.13%，触发器数均为 205。工程可明确选择该映射方式，库和编译器默认值保持不变。
+**保留 [35b](stage-35b.md) 的 8×9 两拍 Xumi，在映射时选择 `size`，字级与门级 RTLIL 都通过了 SG13G2 三角建立和保持检查。** 慢角最差建立裕量分别为 +0.290821 和 +0.249709 ns。两个格式与原两拍实现各自相比，单元面积增加 1.11% 和 0.13%，触发器数均为 205。工程可明确选择该映射方式，库和编译器默认值保持不变。
 
 ## 使用边界
 
@@ -8,15 +8,15 @@
 
 ```sh
 mkdir -p target/stage40a
-python3 -c 'from experiments.stage40a import source; print(source(), end="")' > target/stage40a/Probe.xdl
-target/release/xdl target/stage40a/Probe.xdl --timing experiments/stage30c/probe.xdlt --emit rtlil
+python3 -c 'from experiments.stage40a import source; print(source(), end="")' > target/stage40a/Probe.xum
+target/release/xumi target/stage40a/Probe.xum --timing experiments/stage30c/probe.xumt --emit rtlil
 ```
 
 上例导出字级网表，换成 `--emit gates` 导出门级 RTLIL。复现时序结果还需按[完整脚本](../experiments/stage40a/README.md#复测)做指定映射及分析。
 
 ## 相同接口和时序预算
 
-沿用 [30c 的约束](../experiments/stage30c/probe.xdlt)，单上升沿、2 ns 理想时钟，输入预算 0.1/0.2 ns，输出预算 −0.05/0.15 ns，输入转换 0.1 ns，输出负载 0.05 pF。所有配置均用典型角做映射，同一份映射网表交给三个分析角。没有估算物理布线、时钟树和功耗。
+沿用 [30c 的约束](../experiments/stage30c/probe.xumt)，单上升沿、2 ns 理想时钟，输入预算 0.1/0.2 ns，输出预算 −0.05/0.15 ns，输入转换 0.1 ns，输出负载 0.05 pF。所有配置均用典型角做映射，同一份映射网表交给三个分析角。没有估算物理布线、时钟树和功耗。
 
 [35a 的三种脚本](../experiments/stage35a/__init__.py)中，`base` 复现 35b。`size` 给 ABC 的组合部分指定驱动 `sg13g2_buf_1` 和典型 D 脚负载 1.41954 fF，用于选择缓冲与单元尺寸。`tight` 再给 ABC 加 `-D 1000`，单位是 ps。OpenSTA 的外部负载、时钟和端点保持相同。表中面积含 10042.7040 的触发器面积，快、典型和慢角列为最差建立裕量，单位 ns。
 

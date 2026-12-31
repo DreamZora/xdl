@@ -16,8 +16,9 @@ PROJECTS = {"MeterTx": ("manual", "library"), "Conv": ("original", "narrow", "ma
 
 
 def inputs(root):
-    return {path.name: digest(path) for path in (
-        root / "std/XRoundEven.xdl", root / "std/XNarrow.xdl", HERE / "Pair.xdl", HERE / "Probe.xdl")}
+    # The experiment stores these exact archive keys, including the old filenames.
+    return {path.with_suffix(".xdl").name: digest(path) for path in (
+        root / "std/XRoundEven.xdl", root / "std/XNarrow.xdl", HERE / "Pair.xum", HERE / "Probe.xum")}
 
 
 def validate(data):
@@ -48,7 +49,7 @@ def validate(data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     parser.add_argument("--root", type=Path, default=CANDIDATE)
     parser.add_argument("--quick", action="store_true", help="omit full project replays")
     parser.add_argument("--write", type=Path, help="save results for comparison")

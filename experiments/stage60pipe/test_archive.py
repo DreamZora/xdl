@@ -15,7 +15,7 @@ class Pipeline(unittest.TestCase):
 
     def test_inputs(self):
         self.assertEqual(self.evidence["trace"], sha256(vectors().encode()).hexdigest())
-        self.assertEqual(self.evidence["source"], digest(EXAMPLE / "Tagged.xdl"))
+        self.assertEqual(self.evidence["source"], digest(EXAMPLE / "Tagged.xum"))
         self.assertEqual(set(self.evidence["results"]), set(CASES))
         for name in CASES:
             self.assertEqual(self.prior[name]["trace"], self.evidence["trace"])

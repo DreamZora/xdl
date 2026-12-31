@@ -19,7 +19,7 @@ def collisions(w):
 
 def sweep(exe):
     checks = {}
-    with TemporaryDirectory(prefix="xdl-code-width-") as tmp:
+    with TemporaryDirectory(prefix="xumi-code-width-") as tmp:
         work = Path(tmp)
         for name, examples in (
             ("Word", (word(w) for w in range(1, 65))),

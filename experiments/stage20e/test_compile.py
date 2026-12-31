@@ -10,10 +10,10 @@ from .test_git import Fixture, entry, repository
 
 
 class CompileTest(Fixture):
-    compiler = Path(os.environ.get("XDL_COMPILER", "target/release/xdl")).resolve()
+    compiler = Path(os.environ.get("XUMI_COMPILER", "target/release/xumi")).resolve()
 
     def project(self, action, *, fail=False):
-        command = [sys.executable, "-m", "xdl_tools.project", self.app / "xdl.toml",
+        command = [sys.executable, "-m", "xumi_tools.project", self.app / "xumi.toml",
                    "--compiler", self.compiler, action]
         result = subprocess.run(command, env=os.environ | {"PATH": ""}, capture_output=True, timeout=30)
         if fail:
@@ -24,7 +24,7 @@ class CompileTest(Fixture):
         return json.loads(result.stdout)["units"]["@root"]["sha256"]
 
     def compile(self, invert):
-        command = [self.compiler, "Top.xdl", "--library", "common.math=vendor/math/math.xdl"]
+        command = [self.compiler, "Top.xum", "--library", "common.math=vendor/math/math.xum"]
 
         def run(*args, data=None):
             return subprocess.check_output([*command, *args], cwd=self.app, input=data, env={}, timeout=15)

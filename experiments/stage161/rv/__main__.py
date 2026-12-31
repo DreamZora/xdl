@@ -120,7 +120,7 @@ def exercise(exe, work, baseline):
                 entry["before"] = before
             print(json.dumps(entry | dict(expect=after)), file=full)
 
-    prefix = [*isolate(exe, work), "/xdl"]
+    prefix = [*isolate(exe, work), "/xumi"]
 
     def run(*args, status=0):
         proc = subprocess.run([*prefix, *args], timeout=60, text=True, capture_output=True)

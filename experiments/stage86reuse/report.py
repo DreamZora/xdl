@@ -5,8 +5,8 @@ import json
 from math import exp, log, sqrt
 from statistics import median
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest
+from xumi_tools.coverage import require
+from xumi_tools.project import digest
 from ..stage74edits.report import distribution
 from ..stage86edits import RC2, STEPS, SYSTEMS, Design, sha
 from ..stage86phases import COMMIT

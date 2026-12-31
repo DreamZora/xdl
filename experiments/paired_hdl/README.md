@@ -4,10 +4,10 @@
 
 ## 先用公开例子验证环境
 
-在仓库根运行。宿主需 Linux x86-64、Python 3.10+、bubblewrap、JDK 21、Icarus 12、Yosys 0.52。按[Chisel](../stage94/chisel/README.md)、[SpinalHDL](../stage94/spinal/README.md)、[Veryl](../stage94/veryl/README.md)准备离线工具，缓存根默认 `target/stage94`，可用 `--cache DIR` 指定。使用 Chisel 7.17.0、Scala 2.13.18 和 firtool 1.162.0，SpinalHDL 1.15.1 和 Scala 2.13.12，Veryl 0.23.0。XDL 程序由主持人指定。Icarus 的配套程序目录为安装根下的 `lib/x86_64-linux-gnu/ivl`，Yosys 数据目录为 `share/yosys`。
+在仓库根运行。宿主需 Linux x86-64、Python 3.10+、bubblewrap、JDK 21、Icarus 12、Yosys 0.52。按[Chisel](../stage94/chisel/README.md)、[SpinalHDL](../stage94/spinal/README.md)、[Veryl](../stage94/veryl/README.md)准备离线工具，缓存根默认 `target/stage94`，可用 `--cache DIR` 指定。使用 Chisel 7.17.0、Scala 2.13.18 和 firtool 1.162.0，SpinalHDL 1.15.1 和 Scala 2.13.12，Veryl 0.23.0。Xumi 程序由主持人指定。Icarus 的配套程序目录为安装根下的 `lib/x86_64-linux-gnu/ivl`，Yosys 数据目录为 `share/yosys`。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 python3 -B -m experiments.paired_hdl.smoke "$x"
 ```
 
@@ -24,7 +24,7 @@ python3 -B -m experiments.paired_hdl.smoke "$x"
 
 | 文件 | 约定 |
 | --- | --- |
-| `Trial.xdl` | 原生 `-P NAME=VALUE --emit sv` |
+| `Trial.xum` | 原生 `-P NAME=VALUE --emit sv` |
 | `chisel.scala` | 无包名、无启动器，`class Trial(...) extends RawModule`；无参写 `Trial()` |
 | `spinal.scala` | 无包名、无启动器，`class Trial(...) extends Component`；同样按 JSON 顺序传构造参数 |
 | `Trial.veryl` | `$prop::NAME` 读取 Veryl.toml 属性，关闭项目名前缀和外部库 |
@@ -53,7 +53,7 @@ python3 -B -m experiments.paired_hdl check "$x" "$suite/$direction/$task"
 
 ## 主持与派题
 
-主持人先固定 XDL 修订及构建、具体工具链、任务、判据、可用文档、模型设置和预算。单独记录本次比较所用各版本和 XDL 源码提交，按[仓库指南](../../AGENTS.md)在 docs/ 留存 Markdown 报告。下面命令中的 `suite` 是题库根目录，`p` 和 `answers` 必须尚不存在。使用绝对路径，不要移动运行中的目录。
+主持人先固定 Xumi 修订及构建、具体工具链、任务、判据、可用文档、模型设置和预算。单独记录本次比较所用各版本和 Xumi 源码提交，按[仓库指南](../../AGENTS.md)在 docs/ 留存 Markdown 报告。下面命令中的 `suite` 是题库根目录，`p` 和 `answers` 必须尚不存在。使用绝对路径，不要移动运行中的目录。
 
 ```sh
 p="$(mktemp -d)/packets"

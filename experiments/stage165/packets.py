@@ -32,7 +32,7 @@ def prepare(project, task, work):
     start = work / "origin"
     start.mkdir()
     for layer in (project / "project", source / "start"):
-        for path in layer.glob("*.xdl"):
+        for path in layer.glob("*.xum"):
             shutil.copyfile(path, start / path.name)
     for name in PUBLIC:
         shutil.copyfile(source / name, work / name)
@@ -69,7 +69,7 @@ def collect(source, target, *, jobs=None, project=None):
         for name in PUBLIC:
             if (directory / name).read_bytes() != (folder / name).read_bytes():
                 raise ValueError(f"altered public material: {job['id']}/{name}")
-        for path in (directory.parent / "project").glob("*.xdl"):
+        for path in (directory.parent / "project").glob("*.xum"):
             start = directory / "start" / path.name
             if (folder / "origin" / path.name).read_bytes() != (start if start.exists() else path).read_bytes():
                 raise ValueError(f"altered original: {job['id']}/{path.name}")

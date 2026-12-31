@@ -9,9 +9,9 @@ from .project import Project
 from .verify_rtl import ROOT
 
 
-PAIR = "examples/hierarchy/Pair.xdl"
-LANE = "examples/hierarchy/Lane.xdl"
-COUNTER = "examples/counter/next.xdl"
+PAIR = "examples/hierarchy/Pair.xum"
+LANE = "examples/hierarchy/Lane.xum"
+COUNTER = "examples/counter/next.xum"
 
 
 def pair_sources():
@@ -30,7 +30,7 @@ class InstanceTests(unittest.TestCase):
         build = Project().build(sources, "Pair")
         self.assertEqual(run().stdout, build.rtl())
         doc = json.loads(run("--emit", "ir").stdout)
-        self.assertEqual(doc["format"], "xdl-project-v1")
+        self.assertEqual(doc["format"], "xumi-project-v1")
         definitions = doc["definitions"]
         self.assertEqual(len(definitions), 5)
         wide = definitions["Pair"]["instances"]["wide"]
@@ -70,7 +70,7 @@ class InstanceTests(unittest.TestCase):
                 Project().build(sources, "Pair")
 
     def test_crossing_via_instance(self):
-        phases = (ROOT / "examples/clocks/phases.xdl").read_text().replace(
+        phases = (ROOT / "examples/clocks/phases.xum").read_text().replace(
             "next first = a", "inst u = Gate(x = a) next first = u.y")
         files = {"g": "module Gate(in x: bit, out y: bit) { drive y = !x }", "top": phases}
         Project().build(files, "TwoPhases")

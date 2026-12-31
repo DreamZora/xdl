@@ -2,7 +2,7 @@
 
 ## 事前约定
 
-从 `cc77323` 的 [35b](../../docs/stage-35b.md) 取 65 位 8×9 两拍、8 路三拍两个 Probe。按 [40a](../stage40a/README.md) 的最终源码再查两拍。相同源码只计一次。Probe 保持原来的无复位、每拍采样结构，顶层用普通 XDL 传递独立的交易有效位和 16 位请求编号。全零请求也要返回响应，Probe 本身的 valid 只表示非空。
+从 `cc77323` 的 [35b](../../docs/stage-35b.md) 取 65 位 8×9 两拍、8 路三拍两个 Probe。按 [40a](../stage40a/README.md) 的最终源码再查两拍。相同源码只计一次。Probe 保持原来的无复位、每拍采样结构，顶层用普通 Xumi 传递独立的交易有效位和 16 位请求编号。全零请求也要返回响应，Probe 本身的 valid 只表示非空。
 
 - 在输入握手时预留名额。固定 4 个在途名额，包含管线内和已返回未交付的结果。下游满时保存返回，队列空时直接提供新返回的结果。不改内核时钟，不允许把下游停顿误当作内核停顿。满时恰好交付可同时接受下一笔。
 - 上升沿前同时有效才握手。每笔输入在接受沿 n 后进入管线。无停顿时，沿 n+L 后可见，沿 n+L+1 交付。连续输入和连续交付应各达到每拍一笔。启动时先给复位。复位或取消期间屏蔽两端握手并在上升沿清空所有在途交易，包含已经有效但未交付的响应。结束后紧接新请求，保留无效槽内的旧数据，核对对外无泄漏。
@@ -15,19 +15,19 @@
 
 ## 复测
 
-从仓库根执行。基线约定 `53f94cd`，工程 `4bf2bab`，四格式 `ee11381`，有界检查 `65baa47`，实测 `101da9d`，短测 `3073340`。离线测试用 Python 3.11+，短测加 XDL 0.6.0 release。完整复测另需 Yosys 0.52 和 Icarus 12.0。两次独立回放的结果和证明摘要逐字节相同。见[阶段报告](../../docs/stage-40b.md)。
+从仓库根执行。基线约定 `53f94cd`，工程 `4bf2bab`，四格式 `ee11381`，有界检查 `65baa47`，实测 `101da9d`，短测 `3073340`。离线测试用 Python 3.11+，短测加 Xumi 0.6.0 release。完整复测另需 Yosys 0.52 和 Icarus 12.0。两次独立回放的结果和证明摘要逐字节相同。见[阶段报告](../../docs/stage-40b.md)。
 
 ```sh
 set -eu
 python3 -m unittest discover -s experiments/stage40b -t .
-cargo build --release --locked --bin xdl
-python3 -m experiments.stage40b.short --compiler target/release/xdl
+cargo build --release --locked --bin xumi
+python3 -m experiments.stage40b.short --compiler target/release/xumi
 mkdir -p target/stage40b
-python3 -m experiments.stage35b.generate 65 8x9 --fused > target/stage40b/Probe.xdl
-target/release/xdl experiments/stage40b/Dispatch.xdl --lib target/stage40b/Probe.xdl \
+python3 -m experiments.stage35b.generate 65 8x9 --fused > target/stage40b/Probe.xum
+target/release/xumi experiments/stage40b/Dispatch.xum --lib target/stage40b/Probe.xum \
     --events experiments/stage40b/short.jsonl
 log=$(mktemp target/stage40b/summary.XXXXXXXX)
-python3 -m experiments.stage40b --compiler target/release/xdl --jobs 6 --compare > "$log"
+python3 -m experiments.stage40b --compiler target/release/xumi --jobs 6 --compare > "$log"
 python3 -m experiments.stage40b.proof "$(head -1 "$log")" --compare
 ```
 
@@ -40,6 +40,6 @@ python3 -m experiments.stage40b.proof "$(head -1 "$log")" --compare
 - 改外层清单到另一个合法延迟，要求编译期拒绝。仅换核心文件，要求旧锁拒绝。若绕过旧锁重建，事件预期仍须检出错配，失败后不能发布错误的锁。
 - 两种延迟分别从原始状态重放、注错、恢复确认。保留直接绕过生成器的原始失败。此项不修改编译器、清单格式或内核端口。
 
-[绑定与反例实现](project.py)见 `aa87ea6`。运行 `python3 -m experiments.stage40b.project --radix 8x9 --out target/dispatch2`，三拍选择 `--radix 8` 并另用空缺路径。只对临时副本换错参数与文件。新目录包含可用 `python3 -m xdl_tools project target/dispatch2/xdl.toml --compiler target/release/xdl --events --locked` 再查的带锁工程。
+[绑定与反例实现](project.py)见 `aa87ea6`。运行 `python3 -m experiments.stage40b.project --radix 8x9 --out target/dispatch2`，三拍选择 `--radix 8` 并另用空缺路径。只对临时副本换错参数与文件。新目录包含可用 `python3 -m xumi_tools project target/dispatch2/xumi.toml --compiler target/release/xumi --events --locked` 再查的带锁工程。
 
 保留默认短测。加 `--full` 另建工程，在写锁和恢复后检查完整 8,792 个事件，包含停顿、取消、复位和排空。[带锁命令归档](locked.json)仅省略两套工程的签名正文，保留其摘要。离线测试从独立预期重算完整事件报告摘要。

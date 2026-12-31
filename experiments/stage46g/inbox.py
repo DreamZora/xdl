@@ -55,7 +55,7 @@ def witness(binary, engine):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    cli.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     cli.add_argument("--orc", type=Path)
     args = cli.parse_args()
     for kind, binary in (("interpreter", args.compiler), ("orc", args.orc)):

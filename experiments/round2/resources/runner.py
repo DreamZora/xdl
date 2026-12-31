@@ -86,7 +86,7 @@ def run_ram(work, binary, name, edits, archive, rounds, quick):
     with session(work, binary) as warm:
         for label, (depth, initial) in zip(("before", "after", "undo"), (*edits, edits[0])):
             case = ram.Case("read_old", 8, depth)
-            msg = dict(version=1, top="ram.xdl", params=case.params, emit=EMIT)
+            msg = dict(version=1, top="ram.xum", params=case.params, emit=EMIT)
             source = RAM.read_text()
             images = {}
             if initial:
@@ -94,8 +94,8 @@ def run_ram(work, binary, name, edits, archive, rounds, quick):
                 msg["images"] = dict(CODE="code.hex")
                 images["CODE"] = "".join(f"{v:02x}\n" for v in initial)
                 (work / "code.hex").write_text(images["CODE"])
-            files = {"ram.xdl": source}
-            (work / "ram.xdl").write_text(source)
+            files = {"ram.xum": source}
+            (work / "ram.xum").write_text(source)
             art = compare(work, binary, warm, msg, {"Ram"})
             ram.verify_files(work, binary, case, art, initial, previous is not None)
             frozen = archive["edits"][name]["after" if label == "after" else "before"]
@@ -182,8 +182,8 @@ def run_conv(work, binary, archive, rounds, quick):
 def run(binary, archive, rounds, quick):
     results = {}
     for name, edits in ram.EDITS.items():
-        with TemporaryDirectory(prefix="xdl-res-") as tmp:
+        with TemporaryDirectory(prefix="xumi-res-") as tmp:
             results[name] = run_ram(Path(tmp), binary, name, edits, archive["ram"], rounds, quick)
-    with TemporaryDirectory(prefix="xdl-res-") as tmp:
+    with TemporaryDirectory(prefix="xumi-res-") as tmp:
         results["conv"] = run_conv(Path(tmp), binary, archive["conv"], rounds, quick)
     return results

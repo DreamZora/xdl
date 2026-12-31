@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[3]
 
 class Roles(unittest.TestCase):
     def setUp(self):
-        self.left = load_ports(ROOT / "examples/mcu/AxiApb.xdl", "bridge")
-        self.right = load_ports(ROOT / "examples/mcu/ApbGpio.xdl", "gpio")
+        self.left = load_ports(ROOT / "examples/mcu/AxiApb.xum", "bridge")
+        self.right = load_ports(ROOT / "examples/mcu/ApbGpio.xum", "gpio")
 
     def link(self, *changes):
         return connect({"pstrb": "uint[4]"}, {"pready": "bit"}, self.left, self.right, changes)
@@ -31,7 +31,7 @@ class Roles(unittest.TestCase):
         for pin in (replace(self.right["pstrb"], direction="out"),
                     replace(self.right["pstrb"], kind="uint[3]")):
             self.right["pstrb"] = pin
-            with self.assertRaisesRegex(ValueError, r"bridge.pstrb .+AxiApb.xdl:\d+:\d+.+gpio.pstrb .+ApbGpio.xdl:\d+:\d+"):
+            with self.assertRaisesRegex(ValueError, r"bridge.pstrb .+AxiApb.xum:\d+:\d+.+gpio.pstrb .+ApbGpio.xum:\d+:\d+"):
                 self.link(("pstrb", self.left["pstrb"]))
         del self.right["pstrb"]
         with self.assertRaisesRegex(ValueError, "bridge.pstrb .+missing gpio.pstrb"):

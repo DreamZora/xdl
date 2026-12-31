@@ -1,5 +1,5 @@
 {
-  "format":"xdl-replay-v1",
+  "format":"xumi-replay-v1",
   "top":"capture",
   "inputs":{"clk":1,"rst":1,"re":2,"we":2,"ra":18,"wa":16,"data":32,"mask":4},
   "outputs":{"grant":2,"collision":1,"q":16},

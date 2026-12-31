@@ -6,15 +6,15 @@ from pathlib import Path
 import shutil
 from tempfile import mkdtemp
 
-from xdl_tools.project import digest, encoded
-from xdl_tools.resources.synthesis import mapped_counts
+from xumi_tools.project import digest, encoded
+from xumi_tools.resources.synthesis import mapped_counts
 from ..stage30c.measure import load, run
 from ..stage40b import HERE as PRIOR, reference, require, schedule
 from ..stage40b.run import (FAULTS, READ, SYNTH, export, fault_target, inputs, interpreter, replay)
 from ..stage41b import HERE as CANDIDATE
 
 HERE = Path(__file__).resolve().parent
-DESIGN = CANDIDATE/"Dispatch.xdl"
+DESIGN = CANDIDATE/"Dispatch.xum"
 
 
 def caller(fault):
@@ -56,7 +56,7 @@ def hardware(work, fmt, expected, lag, target):
 def compare(case, prior):
     for key in ("lag", "cycles", "stats", "first"):
         require(case[key] == prior[key], f"changed 40b {key}")
-    for file in ("Probe.xdl", "bench.sv", "stim.txt", "events.jsonl"):
+    for file in ("Probe.xum", "bench.sv", "stim.txt", "events.jsonl"):
         require(case["files"][file] == prior["files"][file], f"changed 40b {file}")
     for fmt in READ:
         now, old = case["hardware"][fmt], prior["hardware"][fmt]
@@ -72,20 +72,20 @@ def measure(work, compiler, rows, expected, stats, lag, fault):
     if target:
         rows, expected = rows[:target["cycle"]], expected[:target["event"]]
     inputs(work, rows, lag, None)
-    (work/"Dispatch.xdl").write_text(caller(fault))
+    (work/"Dispatch.xum").write_text(caller(fault))
     cmd = export(work, compiler, lag)
     first = interpreter(work, cmd, expected)
     require(first == target, f"unexpected interpreter difference {lag} {fault} {first}")
     results = {fmt: hardware(work, fmt, expected, lag, target) for fmt in READ}
     files = {f: digest(work/f) for f in
-             ("Dispatch.xdl", "Probe.xdl", "bench.sv", "map.json", "stim.txt", "events.jsonl")}
+             ("Dispatch.xum", "Probe.xum", "bench.sv", "map.json", "stim.txt", "events.jsonl")}
     return dict(first=first, lag=lag, cycles=len(rows), stats=stats if not fault else None,
                 hardware=results, files=files)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--compare", action="store_true")
     parser.add_argument("--jobs", type=int, default=2)
     args = parser.parse_args()
@@ -94,7 +94,7 @@ def main():
     root = Path(mkdtemp(dir=base, prefix="run-")).resolve()
     print(root, flush=True)
     compiler = args.compiler.resolve(strict=True)
-    tools = dict(xdl=compiler, **{k: Path(shutil.which(k)) for k in ("iverilog", "vvp", "yosys")})
+    tools = dict(xumi=compiler, **{k: Path(shutil.which(k)) for k in ("iverilog", "vvp", "yosys")})
     identities = {k: digest(p) for k, p in tools.items()}
     prior = load(PRIOR/"results.json")
     rows = schedule()
@@ -115,8 +115,8 @@ def main():
     (root/"hardware.json").write_bytes(encoded(report))
     if args.compare:
         archived = load(HERE/"hardware.json")
-        print("different compiler build", archived["tools"]["xdl"] != identities["xdl"])
-        archived["tools"]["xdl"] = identities["xdl"]
+        print("different compiler build", archived["tools"]["xumi"] != identities["xumi"])
+        archived["tools"]["xumi"] = identities["xumi"]
         require(report == archived, "hardware, faults, pins, oracle or external tools changed")
 
 

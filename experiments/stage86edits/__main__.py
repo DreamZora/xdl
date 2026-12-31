@@ -4,8 +4,8 @@ import gzip
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest
+from xumi_tools.coverage import require
+from xumi_tools.project import digest
 from . import FORMAL, wire
 from .measure import measure
 from .report import summarize

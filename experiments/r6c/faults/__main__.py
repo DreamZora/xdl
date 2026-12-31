@@ -21,7 +21,7 @@ SPEC = SimpleNamespace(SOURCES=single.SOURCES, GRAPH=single.GRAPH, INPUTS=single
 
 
 def missed_reset(engines, quick, rows):
-    """Drive a missing reset on the last B. Keep the unmodified XDL and expectations."""
+    """Drive a missing reset on the last B. Keep the unmodified Xumi and expectations."""
     n = DROPPED_RESET[0]
     prefix = rows[:n]
     pins, after, before = prefix[-1]
@@ -32,7 +32,7 @@ def missed_reset(engines, quick, rows):
     text = vectors_text(case)
     result = dict(changed_input="rst", first_difference=DROPPED_RESET,
                   vectors_sha256=sha256(text.encode()).hexdigest())
-    with TemporaryDirectory(prefix="xdl-dma-reset-") as tmp:
+    with TemporaryDirectory(prefix="xumi-dma-reset-") as tmp:
         work = Path(tmp)
         command = runner.project(work, engines["interpreter"], single)
         (work / "vectors.jsonl").write_text(text)
@@ -53,7 +53,7 @@ def missed_reset(engines, quick, rows):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--orc", type=Path)
     parser.add_argument("--quick", action="store_true", help="skip hardware and source maps")
     parser.add_argument("--jobs", type=int, default=1, help="independent temporary mutation builds")
@@ -82,7 +82,7 @@ def main():
         for target in runner.FORMATS:
             if clean["hardware"][target]["sha256"] != reference["hardware"][target]["sha256"]:
                 raise ValueError(f"{target} differs from unmodified single engine")
-        with TemporaryDirectory(prefix="xdl-dma-mapping-") as tmp:
+        with TemporaryDirectory(prefix="xumi-dma-mapping-") as tmp:
             work = Path(tmp)
             command = runner.project(work, engines["interpreter"], single)
             mapping = json.loads(success(invoke(work, command, "--emit", "netmap")))

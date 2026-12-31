@@ -1,4 +1,4 @@
-"""Use only xdl, data and the Linux runtime inside the isolated project."""
+"""Use only xumi, data and the Linux runtime inside the isolated project."""
 import argparse
 import json
 from pathlib import Path
@@ -40,7 +40,7 @@ def codecs(root, run):
                   One=dict(code=1), Accept=dict(ready=1))
     samples = {}
     for name, layout in fields.items():
-        file = name + ".xdl"
+        file = name + ".xum"
         (root / file).write_bytes(run("records", "codec", "records.json", name))
         rows = "".join(json.dumps(row) + "\n" for row in vectors(layout)).encode()
         samples[name] = simulate(run, [file], rows)
@@ -50,25 +50,27 @@ def codecs(root, run):
     spec.write_text(text.replace('"tag", 8', '"tag", 7'))
     run(*args, error="expected low 8, got 7")
     spec.write_text(text)
-    (root / "pair.xdl").write_bytes(run(*args))
-    signature = json.loads(run("pair.xdl", "--emit", "signature"))
+    (root / "pair.xum").write_bytes(run(*args))
+    signature = json.loads(run("pair.xum", "--emit", "signature"))
     for name, kind in [("read_lane_1_delta", "sint[3]"), ("read_lane_1_valid", "bit"), ("read_tag", "uint[1]")]:
         require(signature["outputs"][name]["type"] == kind, name)
-    samples["Pair"] = simulate(run, ["pair.xdl"], (HERE / "pair.jsonl").read_bytes())
+    samples["Pair"] = simulate(run, ["pair.xum"], (HERE / "pair.jsonl").read_bytes())
     return samples
 
 
 def connections(root, run, name, binding, wrong):
     spec, fixture, _ = case(name)
-    caller = root / (name + ".xdl")
+    caller = root / (name + ".xum")
     libs = []
     for source in spec.SOURCES:
-        shutil.copyfile(source, root / source.name)
-        if source.name != caller.name:
-            libs.extend(["--lib", source.name])
+        # stage21 binds the original filenames in the frozen example tree.
+        filename = source.with_suffix(".xum").name
+        shutil.copyfile(source, root / filename)
+        if filename != caller.name:
+            libs.extend(["--lib", filename])
     plan = name + ".json"
     contract = name + ".intent.json"
-    template = name + ".xdl.in"
+    template = name + ".xum.in"
     for file in (plan, contract):
         shutil.copyfile(RECORDS / file, root / file)
     shutil.copyfile(Path("experiments/stage21/templates") / template, root / template)
@@ -103,23 +105,23 @@ def connections(root, run, name, binding, wrong):
 
 
 def rom(root, run):
-    for name in ("display.xdl.in", "display.json", "display.intent.json", "fields.json"):
+    for name in ("display.xum.in", "display.json", "display.intent.json", "fields.json"):
         shutil.copyfile(HERE / name, root / name)
     shutil.copytree(HERE / "lib", root / "lib")
-    for name in ("rom.xdl", "rom.hex", "rom.jsonl"):
+    for name in ("rom.xum", "rom.hex", "rom.jsonl"):
         shutil.copyfile(Path("examples/storage") / name, root / name)
-    args = ["--intent", "display.intent.json", "--lib", "rom.xdl"]
-    connect = ["records", "connect", "fields.json", "display.json", "display.xdl.in", *args]
-    library = ["--library", "demo.words=lib/demo/words.xdl"]
+    args = ["--intent", "display.intent.json", "--lib", "rom.xum"]
+    connect = ["records", "connect", "fields.json", "display.json", "display.xum.in", *args]
+    library = ["--library", "demo.words=lib/demo/words.xum"]
     image = ["--image", "CODE=rom.hex"]
     run(*connect, *image, error="E_IMPORT")
     run(*connect, *library, error="E_IMAGE")
-    (root / "display.xdl").write_bytes(run(*connect, *library, *image))
+    (root / "display.xum").write_bytes(run(*connect, *library, *image))
     inputs = ["--library-root", "lib", *image]
-    report = json.loads(run("records", "check", "fields.json", "display.json", "display.xdl", *args, *inputs))
-    require(set(report["sources"]) == {"display.xdl", "rom.xdl", "lib/demo/words.xdl", "lib/demo/tap.xdl"},
+    report = json.loads(run("records", "check", "fields.json", "display.json", "display.xum", *args, *inputs))
+    require(set(report["sources"]) == {"display.xum", "rom.xum", "lib/demo/words.xum", "lib/demo/tap.xum"},
             report["sources"])
-    events = run("display.xdl", "--lib", "rom.xdl", *inputs, "--events", "rom.jsonl")
+    events = run("display.xum", "--lib", "rom.xum", *inputs, "--events", "rom.jsonl")
     lines = list(map(json.loads, events.splitlines()))
     require(lines.pop() == dict(status="ok", engine="interpreter", events=5, checked=5), "ROM events")
     values = [event["after"]["q"] for event in lines]
@@ -128,8 +130,8 @@ def rom(root, run):
 
 
 def enum_case(root, run, name, client):
-    spec, source, trace = name + ".json", name + ".xdl", name + ".map"
-    top = client.name + ".xdl"
+    spec, source, trace = name + ".json", name + ".xum", name + ".map"
+    top = client.name + ".xum"
     shutil.copyfile(ENUMS / top, root / top)
     raw = (ENUMS / spec).read_bytes()
     (root / spec).write_bytes(raw)
@@ -154,7 +156,7 @@ def enum_case(root, run, name, client):
         (root / spec).write_bytes(raw)
         run(*check, empty_stdout=True)
         netmap = json.loads(run(top, "--lib", source, "--emit", "netmap"))
-        require(metadata["spec_sha256"] == digest(raw) and metadata["xdl_sha256"] == netmap["sources"][source],
+        require(metadata["spec_sha256"] == digest(raw) and metadata["xumi_sha256"] == netmap["sources"][source],
                 (name, "decoder identity"))
         signals = netmap["definitions"][name]["signals"]
         for label in json.loads(raw)["members"]:

@@ -4,7 +4,7 @@
 
 按[时序约束](timing.md#进一步的约束能力)和[能力顺序](architecture.md#时序与器件扩展路线)，本项只作独立研究。P1 仍在推进。保持核心、默认语法、默认约束与第 10 阶段适配器不变。仅以独立探针显式执行本实验，结果不能授权用户工程自动采用借时。
 
-- **起点与映射。** 采用已有 [高电平](../examples/clocks/high.xdl)和[低电平](../examples/clocks/low.xdl)锁存。Rust 显式事件检查打开、打开期间两次数据变化、关闭与继续保持。核实源位置、锁存极性和 D、Q、门控引脚连通性。用 Verilog 及直出字级 RTLIL 各做一次映射。高电平选 SG13G2 的 `sg13g2_dlhq_1`，低电平选 `sg13g2_dllrq_1` 且 `RESET_B` 固定为 1。调换极性、将锁存替为触发器或把复位接错都须拒绝。
+- **起点与映射。** 采用已有 [高电平](../examples/clocks/high.xum)和[低电平](../examples/clocks/low.xum)锁存。Rust 显式事件检查打开、打开期间两次数据变化、关闭与继续保持。核实源位置、锁存极性和 D、Q、门控引脚连通性。用 Verilog 及直出字级 RTLIL 各做一次映射。高电平选 SG13G2 的 `sg13g2_dlhq_1`，低电平选 `sg13g2_dllrq_1` 且 `RESET_B` 固定为 1。调换极性、将锁存替为触发器或把复位接错都须拒绝。
 - **窗口。** 同一主钟 10 ns，0 ns 上升、4 ns 下降。高电平透明区间 0～4 ns，低电平 4～10 ns。取数和开窗参考同一沿，建立和保持库弧相对关窗沿。相对开窗晚到 2 ns 时仍在窗口内。再使最晚数据超过关窗 1 ns，应见负裕量。只移动下降沿时，高、低窗口变化方向应相反。实际可借上限还受单元建立弧和时钟关系影响，不能直接照抄占空比。
 - **证据。** 复用[第 10 阶段](stage-10.md)的 IHP 库摘要和 OpenSTA 版本。分别查询 D 的 min/max 检查、后继输出路径、时钟沿和实际借时记录。查实际约束能力，单独试限制最大借时。故意漏约束或错误切断有效路径，即使工具成功退出也要检出覆盖缺口。真实路径违例、缺项、工具实际不支持、探针未实现分开报告。不得把解析到关键词或总裕量非负当作通过。
 - **边界。** 各角独立检查，记录模型、命令、单位、原始证据与独立手算关系。无提取互连、多级跨相反馈或联合多模式多角签核结论。若工具无法报告某项，保留最小复现和受影响对象，拒绝用触发器结果代替。
@@ -19,7 +19,7 @@
 
 [构建器](../experiments/constraints/borrow/build.py)用高、低电平两个源各跑 9 个显式事件，首次关闭时 Q 未知。核对第 2 行的透明电平和第 3 行的 `follow` 驱动。Rust 对 V、字级 IL 和映射执行 `--verify-map`。二者在 Yosys 中读回为极性正确的单比特 `$dlatch`。再用[映射表](../experiments/constraints/borrow/latch_map.v)绑定实际标准单元，检查 `slot0/D`、`slot0/Q`、`GATE` 或 `GATE_N` 及低电平单元禁用复位的常量。两路映射网表逐字节相同。原始 V 和基于典型角 Liberty 生成的四份零延迟模型都用 Icarus 重放了同一序列。
 
-两个 XDL 文件中的 `gate` 是普通位输入。实测 L0 报告没有时钟，`gate`、`d`、`q` 均未约束，STA 未执行。[实验脚本](../experiments/constraints/borrow/check.tcl)显式提供独立的外部时序条件。复用第 10 阶段器件选择、三角库摘要、转换时间、负载和版本校验，单独处理两种锁存和开关窗关系。外部网表无物理布线。时间单位 ns，输入和理想时钟转换 0.1 ns，负载 0.05 pF。数据输入相对开窗沿最早 0.25 ns、基准最晚 2 ns，输出相对同极性参考沿的最小、最大预算为 0 和 1 ns。
+两个 Xumi 文件中的 `gate` 是普通位输入。实测 L0 报告没有时钟，`gate`、`d`、`q` 均未约束，STA 未执行。[实验脚本](../experiments/constraints/borrow/check.tcl)显式提供独立的外部时序条件。复用第 10 阶段器件选择、三角库摘要、转换时间、负载和版本校验，单独处理两种锁存和开关窗关系。外部网表无物理布线。时间单位 ns，输入和理想时钟转换 0.1 ns，负载 0.05 pF。数据输入相对开窗沿最早 0.25 ns、基准最晚 2 ns，输出相对同极性参考沿的最小、最大预算为 0 和 1 ns。
 
 [独立核对](../experiments/constraints/borrow/analyze.py)要求正常场景有十条记录。每种数据跃迁各查五项，包括 D 的建立和保持，开窗时钟经 Q 至输出的最小和最大路径，透明传递时 D 经 Q 至输出的最大路径。高电平在上升沿开窗，下降沿关窗。低电平相反。保持检查直接核对关窗沿，建立报告以开窗沿和可借额度表示关窗限制。报告保留六位小数，路径加减允许累计 4 fs 舍入。每项都检查以下关系。
 
@@ -61,8 +61,8 @@
 准备[指定修订的三份 Liberty](../experiments/sta_probe/ihp/README.md#复现)，把目录赋给 `libs`。需要 Python 3.11+、Rust release、Yosys 0.52、Icarus 12.0 和 OpenSTA 2.0.17。归档使用 Python 3.14.4。单测只需 Python 标准库。
 
 ```sh
-cargo build --release --locked --bin xdl
-python3 -m experiments.constraints.borrow --compiler target/release/xdl --libs "$libs" --jobs 4 --out target/borrow
+cargo build --release --locked --bin xumi
+python3 -m experiments.constraints.borrow --compiler target/release/xumi --libs "$libs" --jobs 4 --out target/borrow
 python3 -m unittest discover -s experiments/constraints/borrow -t .
 python3 -c 'import gzip,json; print(json.load(gzip.open("target/borrow/reports.json.gz"))["high/typ_1p20V_25C/unsafe"])'
 ```

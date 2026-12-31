@@ -14,7 +14,7 @@ VARIANTS = {
 
 
 def sources(form):
-    files = {str(p.relative_to(FIXTURE)): p.read_text() for p in FIXTURE.rglob("*.xdl")}
+    files = {str(p.relative_to(FIXTURE)): p.read_text() for p in FIXTURE.rglob("*" + Path(TOP).suffix)}
     for file in VARIANTS[form]:
         files[file] = (HERE / form / Path(file).name).read_text()
     if form == "merged":

@@ -84,7 +84,7 @@ def simulate(work, top, rtl, *models, direct=False):
         controls_word = sum(v[k] << bit for bit, k in enumerate(("d_r", "d_l", "en_r", "en_l", "rst")))
         packed.append(f'{controls_word:02x}{v["a"]:02x}{v["b"]:02x}\n')
     (work/"vectors.hex").write_text("".join(packed))
-    run("iverilog", "-g2012", "-DNO_ICE40_DEFAULT_ASSIGNMENTS", f"-DXDL_BIND_DUT={top}",
+    run("iverilog", "-g2012", "-DNO_ICE40_DEFAULT_ASSIGNMENTS", f"-DXUMI_BIND_DUT={top}",
         "-s", "Test", "-o", "sim", *models, rtl, HERE/"bench.sv", cwd=work)
     lines = run("vvp", "sim", cwd=work).splitlines()
     rows = []
@@ -106,7 +106,7 @@ def simulate(work, top, rtl, *models, direct=False):
 def baseline(work, compiler, source, local):
     """No extension manifest or external model is passed to the compiler."""
     top = source.stem
-    command = compiler, source, "--library", f"local.cells.logic={local/'Logic.xdl'}"
+    command = compiler, source, "--library", f"local.cells.logic={local/'Logic.xum'}"
     inputs = stimuli()
     expected = predict(inputs)
     stimulus = work/"vectors.jsonl"
@@ -116,7 +116,7 @@ def baseline(work, compiler, source, local):
                                                 "--batch-size", "7").splitlines()]
     summary = observed.pop()
     require(summary == dict(checked=48, samples=48, engine="interpreter", status="ok"), str(summary))
-    require(observed == expected, f"{top}: XDL interpreter mismatch")
+    require(observed == expected, f"{top}: Xumi interpreter mismatch")
     rtl = work/"ordinary.v"
     rtl.write_text(run(*command, "--emit", "v"))
     return dict(interpreter=summary, original=simulate(work, top, rtl))

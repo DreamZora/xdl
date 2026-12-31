@@ -43,12 +43,12 @@ def prepare(work, case, native):
         mode = "lanes" if case.name == "transpose" else "mux"
         return explicit.prepare(work, case, mode)
     source = HERE if native else HERE / "plain"
-    top = case.name + ".xdl"
+    top = case.name + ".xum"
     files = [source / top]
     if case.name in ("interrupts", "profiles"):
-        files.append(source / "transpose.xdl")
+        files.append(source / "transpose.xum")
     if case.name == "profiles":
-        files.append(HERE.parent / "stage96/sum_tree.xdl")
+        files.append(HERE.parent / "stage96/sum_tree.xum")
     for file in files:
         (work / file.name).write_bytes(file.read_bytes())
     req = dict(version=1, params=case.params, top=top, libs=[p.name for p in files[1:]], emit=EMIT)

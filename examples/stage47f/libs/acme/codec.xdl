@@ -1,3 +1,0 @@
-library codec {
-    export lane from "codec/lane.xdl"
-}

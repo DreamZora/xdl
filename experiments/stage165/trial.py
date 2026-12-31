@@ -19,7 +19,7 @@ def encode(data):
 def design(spec, prefix, root=Path()):
     top = prefix / spec["top"]
     args = [str(top)]
-    for source in sorted((root / prefix).glob("*.xdl")):
+    for source in sorted((root / prefix).glob("*.xum")):
         if source.name != top.name:
             args.extend(["--lib", str(prefix / source.name)])
     return args
@@ -64,7 +64,7 @@ class Trial:
         return result
 
     def opening(self):
-        files = sorted(START.glob("*.xdl"))
+        files = sorted(START.glob("*.xum"))
         heading = [Path("task.md").read_text(), "公开约束：" + encode(self.plan),
                    "接线：" + encode(json.loads(Path("wiring.json").read_text())),
                    "文件：" + " ".join(x.name for x in files),
@@ -155,9 +155,9 @@ def record():
             context = json.loads(Path("snapshot.json").read_text())["review"]["context"]
             message = encode(context[files[0]])
         else:
-            names = {name.name for name in START.glob("*.xdl")}
+            names = {name.name for name in START.glob("*.xum")}
             if not files or not set(files) <= names | {"public.jsonl"}:
-                raise SystemExit("请用 more 文件名.xdl ... 或 more public.jsonl")
+                raise SystemExit("请用 more 文件名.xum ... 或 more public.jsonl")
             message = "".join(Path(name).read_text() if name == "public.jsonl"
                               else trial.source_text(DRAFT / name) for name in files)
     elif action == "explain" and len(files) == 1:

@@ -2,7 +2,7 @@
 
 import unittest
 
-from xdl_tools.observe import Completion, Difference, Drain, Point, Stream, points
+from xumi_tools.observe import Completion, Difference, Drain, Point, Stream, points
 
 
 def point(sample=2, phase="before", reset=0, ready=0, **signals):

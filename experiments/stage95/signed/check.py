@@ -12,7 +12,7 @@ from experiments.stage94.spec import MAC, cases, ports
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-BASE = ROOT / "target/stage94/xdl/target/release/xdl"
+BASE = ROOT / "target/stage94/xumi/target/release/xdl"
 PROBE = ROOT / "target/stage95signed/probe/target/release/xdl"
 MEASURE = ROOT / "docs/measurements/stage-95/signed"
 FORMATS = {"v": ".v", "sv": ".sv", "rtlil": ".il", "gates": ".gates.il"}
@@ -20,15 +20,15 @@ ARMS = ("plain", "library", "typed")
 
 
 def cli(arm, top, params):
-    path = HERE / arm / (top + ".xdl")
+    path = HERE / arm / (top + ".xum")
     if top == "Trial" and arm == "plain":
-        path = ROOT / "experiments/stage94/xdl/mac.xdl"
+        path = ROOT / "experiments/stage94/xumi/mac.xum"
     if top == "Quantize":
-        path = HERE / "Quantize.xdl"
+        path = HERE / "Quantize.xum"
     cmd = [PROBE if arm == "typed" else BASE, path]
     if top == "Control":
         child = "typed" if arm == "typed" else "plain"
-        cmd += ["--lib", HERE / child / "multiply.xdl"]
+        cmd += ["--lib", HERE / child / "multiply.xum"]
     if arm == "library":
         cmd += ["--library-root", ROOT / "stdlib"]
         if top == "Control":
@@ -179,7 +179,7 @@ def verify(top, params, data, arms, key=None):
 
 def legacy():
     # The old unsigned interpretation must be unchanged; compare artifacts byte for byte.
-    source = ROOT / "experiments/stage91/types/WordOps.xdl"
+    source = ROOT / "experiments/stage91/types/WordOps.xum"
     result = {}
     for w in (1, 3, 5):
         rows = [(r["inputs"], None, r["expect"]) for r in words(w)]

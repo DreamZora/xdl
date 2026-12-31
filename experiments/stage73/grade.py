@@ -7,8 +7,8 @@ from random import Random
 import shutil
 from types import SimpleNamespace
 
-from xdl_tools.coverage import require
-from xdl_tools.project.manifest import digest
+from xumi_tools.coverage import require
+from xumi_tools.project.manifest import digest
 from ..stage8c import bench
 from ..syntax.check import packed
 from ..syntax.verify_rtl import run
@@ -112,7 +112,7 @@ def hardware(work, cmd, ports, vectors, observed):
 def configuration(compiler, case, mode, root, source):
     work = root / str(mode)
     work.mkdir(parents=True)
-    for file in source.glob("*.xdl*"):
+    for file in source.glob("*.xum*"):
         shutil.copyfile(file, work/file.name)
     cmd = command(compiler, case, mode)
     ports = json.loads(run(work, *cmd, "--emit", "signature"))

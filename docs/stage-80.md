@@ -7,7 +7,7 @@
 | [std.numeric.XExtend](stage-80extend.md) | (W,E)=(8,3)、(16,3) | 输入 W 位。两个 W+E 位输出均保留低位，`zero_ext` 的高位接零，`sign_ext` 的高位复制最高输入位 | (8,1)、(32,2) 本次只在组件层复验。历史出现过的调用不足以代替这次工程与独立修改对照 |
 | [std.numeric.XNarrow](stage-80narrow.md) | (W,N)=(9,8)、(13,8) | `low_bits` 截低 8 位，`saturated` 将补码输入限制至 −128…127。`clipped` 仅在越界时置位 | 26→8 的独立工程证据集中于量化。未知输入下仍可能丢失理论上可确定的饱和位 |
 
-两个模块均用普通 XDL 实现。组合零拍，输入稳定后同相位可读，无时钟、复位、状态、握手或存储副作用。调用方负责采样与提交，须在实例上明确指定上表参数。**默认参数不在新增范围。** 未承诺四态精度、ORC 支持任意工程、具体面积、物理频率或使用库一定更快。
+两个模块均用普通 Xumi 实现。组合零拍，输入稳定后同相位可读，无时钟、复位、状态、握手或存储副作用。调用方负责采样与提交，须在实例上明确指定上表参数。**默认参数不在新增范围。** 未承诺四态精度、ORC 支持任意工程、具体面积、物理频率或使用库一定更快。
 
 ## 判定依据
 
@@ -16,7 +16,7 @@
 - 对[扩展](../experiments/stage80extend/README.md)、[窄化](../experiments/stage80narrow/README.md)分别保存错接、参数拒绝、逐位预期、解释器、适用 ORC、双 RTL 及两级 RTLIL 的通用综合前后证据。含行存储的 VideoEdge 和含存储的卷积均在 ORC 受控拒绝。使用解释器可验证这些工程。
 ## 迁移与撤销
 
-在工程中设置 `--library-root stdlib` 或准确绑定 `--library std.numeric=stdlib/std/numeric.xdl`，源内写 `import std.numeric as Q`，用 `Q.XExtend[W = 8, E = 3]` 等调用。只传明确选定的目录，旧工程不要同时按 `--lib` 装入同一实现。分别检查[扩位改宽](../experiments/stage80extend/modified/)和[限幅调用](../experiments/stage80narrow/locks/README.md)。
+在工程中设置 `--library-root stdlib` 或准确绑定 `--library std.numeric=stdlib/std/numeric.xum`，源内写 `import std.numeric as Q`，用 `Q.extend[W = 8, E = 3]` 等调用（当时的名称为 `XExtend`）。只传明确选定的目录，旧工程不要同时按 `--lib` 装入同一实现。分别检查[扩位改宽](../experiments/stage80extend/modified/)和[限幅调用](../experiments/stage80narrow/locks/README.md)。
 
 原 RC1 库与开发版的这两份实现未变。保留原库、程序和锁，先在副本迁移。实现与旧锁冲突须拒绝，不能自动重写锁。换为同签名错误实现后，即使主动重制锁仍会算错。切回原实现、原锁和原程序后应与干净构建一致。本次用同一套 Python 工程工具比较两版程序，未据此承诺任意历史工具组合可互换。
 

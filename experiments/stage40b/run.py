@@ -2,8 +2,8 @@
 import json
 import shutil
 
-from xdl_tools.project import digest
-from xdl_tools.resources.synthesis import mapped_counts
+from xumi_tools.project import digest
+from xumi_tools.resources.synthesis import mapped_counts
 from ..stage30c.measure import load, run
 from ..stage35b import source as prior
 from ..stage40a import source
@@ -20,16 +20,16 @@ FAULTS = {
 
 def inputs(work, rows, lag, fault):
     work.mkdir()
-    text = (HERE/"Dispatch.xdl").read_text()
+    text = (HERE/"Dispatch.xum").read_text()
     if fault:
         old, new = FAULTS[fault]
         require(text.count(old) == 1, "obsolete mutation")
         text = text.replace(old, new)
-    (work/"Dispatch.xdl").write_text(text)
+    (work/"Dispatch.xum").write_text(text)
     probe = source() if lag == 2 else prior(65, "8", True)
     if lag == 2:
         require(probe == prior(65, "8x9", True), "recheck 40a and 35b independently")
-    (work/"Probe.xdl").write_text(probe)
+    (work/"Probe.xum").write_text(probe)
     with (work/"events.jsonl").open("w") as events, (work/"stim.txt").open("w") as bench:
         for _, pins in rows:
             print(*(f"{pins[k]:x}" for k in PINS), file=bench)
@@ -39,12 +39,12 @@ def inputs(work, rows, lag, fault):
 
 
 def export(work, compiler, lag):
-    cmd = [compiler, "Dispatch.xdl", "--lib", "Probe.xdl", "-P", f"L={lag}"]
+    cmd = [compiler, "Dispatch.xum", "--lib", "Probe.xum", "-P", f"L={lag}"]
     run(work, *cmd, "--emit", "netmap", "-o", "map.json")
     meta = load(work/"map.json")
     require(meta["paths"] == {"Dispatch": "Dispatch", "Dispatch.core": "Probe$W$65"} and
             meta["definitions"]["Dispatch"]["parameters"] == {"L": lag} and
-            meta["sources"] == {name: digest(work/name) for name in ("Dispatch.xdl", "Probe.xdl")},
+            meta["sources"] == {name: digest(work/name) for name in ("Dispatch.xum", "Probe.xum")},
             "unverified source")
     verify = [*cmd, "--verify-map", "map.json"]
     for fmt in READ:
@@ -151,6 +151,6 @@ def measure(work, compiler, rows, lag, fault):
     require(first == target, f"wrong control {lag}, {fault}, {first}")
     results = {fmt: hardware(work, fmt, expected, target, lag) for fmt in READ}
     hashes = {name: digest(work/name) for name in
-              ("Dispatch.xdl", "Probe.xdl", "bench.sv", "map.json", "stim.txt", "events.jsonl")}
+              ("Dispatch.xum", "Probe.xum", "bench.sv", "map.json", "stim.txt", "events.jsonl")}
     return dict(first=first, lag=lag, cycles=len(rows), stats=counts if not fault else None,
                 hardware=results, files=hashes)

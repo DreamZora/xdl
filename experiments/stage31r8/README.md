@@ -15,12 +15,12 @@
 set -eu
 mkdir -p target
 work=$(mktemp -d "$PWD/target/review31.XXXXXXXX")
-cargo build --locked --release --bin xdl
-exe="$PWD/target/release/xdl"
+cargo build --locked --release --bin xumi
+exe="$PWD/target/release/xumi"
 python3 -m experiments.stage31r8 --compiler "$exe" --compare \
   --save "$work/check.json" --out "$work/layouts"
 python3 -m unittest discover -s experiments/stage31r8 -t .
-python3 -m xdl_tools.project "$work/layouts/original/off.toml" \
+python3 -m xumi_tools.project "$work/layouts/original/off.toml" \
   --compiler "$exe" --locked --events
 ```
 
@@ -30,7 +30,7 @@ python3 -m xdl_tools.project "$work/layouts/original/off.toml" \
 
 ```sh
 mkdir "$work/legacy"
-git archive 0c6e7f3 xdl_tools | tar -x -C "$work/legacy"
+git archive 0c6e7f3 xumi_tools | tar -x -C "$work/legacy"
 python3 -m experiments.stage31r8.legacy --tools "$work/legacy" --compiler "$exe" > "$work/old.json"
 cmp experiments/stage31r8/legacy.json "$work/old.json"
 ```

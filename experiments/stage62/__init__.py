@@ -2,6 +2,7 @@
 from itertools import permutations
 from pathlib import Path
 
+from ..stage52.fixtures import name
 from ..stage62history import SOURCE as HISTORY
 from ..stage62flow.__main__ import FLOW, FORMS, LIB
 from ..stage62mul.__main__ import FORMS as MUL
@@ -29,10 +30,10 @@ def inputs(task, form):
 
 def request(task, form, n, emit):
     top, *files = inputs(task, form)
-    query = dict(version=1, top=top.name, params={"STAGES" if task == "product" else "N": n},
+    query = dict(version=1, top=name(top), params={"STAGES" if task == "product" else "N": n},
                  emit=["sv"] if emit else [])
     if task == "frames" and files:
-        query["libraries"] = {"std.queues": "std/queues.xdl"}
+        query["libraries"] = {"std.queues": "std/queues.xum"}
     elif files:
-        query["libs"] = [p.name for p in files]
+        query["libs"] = [name(p) for p in files]
     return query

@@ -14,7 +14,7 @@ use std::io::{self, BufRead, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use vectors::Expectations;
-use xdl::{project::Project, Error, Span};
+use xumi::{project::Project, Error, Span};
 
 const VERSION: u32 = 1;
 type Texts = BTreeMap<String, String>;
@@ -52,7 +52,7 @@ struct Request {
     #[serde(default, deserialize_with = "images::deserialize")]
     images: images::Paths,
     #[serde(default, deserialize_with = "parameters")]
-    params: xdl::Parameters,
+    params: xumi::Parameters,
     #[serde(default)]
     emit: Vec<String>,
     #[serde(default)]
@@ -380,7 +380,7 @@ impl<'a> Snapshot<'a> {
         &self,
         project: &'p mut Project,
         req: &Request,
-    ) -> xdl::Result<&'p xdl::project::Build> {
+    ) -> xumi::Result<&'p xumi::project::Build> {
         let timing: Vec<_> = self
             .timing
             .iter()
@@ -404,7 +404,7 @@ impl<'a> Snapshot<'a> {
         expectations: Expectations,
         cache: Option<&mut history::Cache>,
         begin: impl FnOnce() -> W,
-    ) -> xdl::Result<Success<'p>> {
+    ) -> xumi::Result<Success<'p>> {
         if let Some(err) = &self.selection.error {
             return Err(err.clone());
         }
@@ -433,7 +433,7 @@ impl<'a> Snapshot<'a> {
             }
             if let Some(text) = &self.stimulus {
                 let events = req.events.is_some();
-                let run = |selected: &xdl::project::Build,
+                let run = |selected: &xumi::project::Build,
                            inputs: Option<&mut vectors::ReplayCache>| {
                     let plan = selected.simulation_plan()?;
                     let bytes = begin();
@@ -528,12 +528,12 @@ enum Artifact {
 struct Success<'a> {
     // Kept only for in-process inspection. Not part of the V1 response.
     #[serde(skip)]
-    build: &'a xdl::project::Build,
+    build: &'a xumi::project::Build,
     artifacts: BTreeMap<String, Artifact>,
     #[serde(skip_serializing_if = "Option::is_none")]
     edit: Option<Box<history::Report>>,
     #[serde(skip_serializing_if = "<[_]>::is_empty")]
-    notices: &'a [xdl::ParameterNotice],
+    notices: &'a [xumi::ParameterNotice],
     ok: bool,
     plan_reused: bool,
     rebuilt: &'a [String],
@@ -794,8 +794,8 @@ pub fn run() -> io::Result<ExitCode> {
 /// A single immutable load for the checked prefix, complete replay and bundle.
 /// No user-facing V1 request can disable expectation checks.
 pub(crate) struct Inspection {
-    pub wiring: Option<xdl::project::Build>,
-    pub build: xdl::project::Build,
+    pub wiring: Option<xumi::project::Build>,
+    pub build: xumi::project::Build,
     pub sources: Value,
     pub ir: Value,
     pub rows: Vec<Value>,

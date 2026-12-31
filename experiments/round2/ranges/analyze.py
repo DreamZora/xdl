@@ -1,4 +1,4 @@
-"""Read-only integer bounds on a subset of checked XDL IR expression DAGs."""
+"""Read-only integer bounds on a subset of checked Xumi IR expression DAGs."""
 from functools import lru_cache
 
 

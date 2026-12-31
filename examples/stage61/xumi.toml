@@ -1,0 +1,6 @@
+version = 1
+top = "EventMeter"
+source = "EventMeter.xum"
+libs = ["Toggle.xum"]
+timing = ["../stage63/budgets.xumt"]
+tests = { transfer = "short.jsonl" }

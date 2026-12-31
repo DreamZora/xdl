@@ -14,7 +14,7 @@ from experiments.stage5.runner import edit
 from . import CASES, HERE, SOURCE
 from .original import baseline
 
-ENTRY = "fragment.xdl"
+ENTRY = "fragment.xum"
 CONTROL = {"named": "inline", "derived": "inline", "policy": "manual", "packed": "record"}
 
 

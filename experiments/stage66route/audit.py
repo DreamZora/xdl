@@ -2,8 +2,8 @@
 from collections import Counter
 import re
 
-from xdl_tools.coverage import number, require
-from xdl_tools.coverage.paths import one, subset
+from xumi_tools.coverage import number, require
+from xumi_tools.coverage.paths import one, subset
 from . import PCF, PERIODS
 
 RESOURCES = dict(ICESTORM_LC=103, SB_GB=3, SB_IO=65, ICESTORM_RAM=1)

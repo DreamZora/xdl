@@ -1,7 +1,7 @@
 use super::emit;
 
 fn design(source: &str) -> crate::ir::Design {
-    crate::compile("test.xdl", source, &Default::default()).unwrap()
+    crate::compile("test.xum", source, &Default::default()).unwrap()
 }
 
 #[test]
@@ -34,15 +34,15 @@ fn source_edits_move_comments_without_renaming_keywords() {
     let shifted = design(&format!("// first\n// second\n{source}"));
     for target in ["v", "sv"] {
         let rtl = emit(&shifted, target, true).unwrap();
-        assert!(rtl.contains(r"module \always (  // xdl:test.xdl:3:8"));
+        assert!(rtl.contains(r"module \always (  // xumi:test.xum:3:8"));
         assert!(rtl.contains(r"input wire [7:0] \input ,"));
         assert!(rtl.contains(r"assign \output  = "));
-        assert!(rtl.contains("// xdl:4:24"));
+        assert!(rtl.contains("// xumi:4:24"));
         let plain = emit(&original, target, false).unwrap();
         assert_eq!(emit(&shifted, target, false).unwrap(), plain);
         let stripped = rtl
             .lines()
-            .map(|s| s.split("  // xdl:").next().unwrap())
+            .map(|s| s.split("  // xumi:").next().unwrap())
             .collect::<Vec<_>>()
             .join("\n");
         assert_eq!(stripped + "\n", plain);
@@ -51,7 +51,7 @@ fn source_edits_move_comments_without_renaming_keywords() {
 
 #[test]
 fn falling_edge_and_active_low_reset_do_not_change_dialect() {
-    let d = design(include_str!("../../examples/clocks/falling.xdl"));
+    let d = design(include_str!("../../examples/clocks/falling.xum"));
     for target in ["v", "sv"] {
         let rtl = emit(&d, target, true).unwrap();
         assert!(rtl.contains("always @(negedge clk) begin"));
@@ -85,7 +85,7 @@ fn concat_preserves_mux_and_mask_widths_after_slicing() {
 
 #[test]
 fn masked_forwarding_reuses_the_only_array_read() {
-    let source = include_str!("../../examples/storage/ram.xdl")
+    let source = include_str!("../../examples/storage/ram.xum")
         .replace("rising(clk) reset high(rst)", "falling(clk) reset low(rst)")
         .replace("read_old", "read_new")
         .replace("cells, raddr", "cells, raddr +% 1")
@@ -93,32 +93,36 @@ fn masked_forwarding_reuses_the_only_array_read() {
     let d = design(&source);
     for target in ["v", "sv"] {
         let rtl = emit(&d, target, true).unwrap();
-        assert!(rtl.contains("reg [7:0] cells [0:4];  // xdl:9:13"));
+        assert!(rtl.contains("reg [7:0] cells [0:4];  // xumi:9:13"));
         assert!(!rtl.contains("initial"));
         assert_eq!(rtl.matches("always @(negedge clk)").count(), 2);
-        assert!(rtl.contains("rst && xdl$cells$ram$we && (xdl$cells$ram$wa < 3'd5)"));
+        assert!(rtl.contains("rst && xumi$cells$ram$we && (xumi$cells$ram$wa < 3'd5)"));
         assert_eq!(rtl.matches("cells[").count(), 2); // one read plus one bit write
         if cfg!(feature = "experimental-ram-forwarding") {
             assert!(rtl.contains("if (!rst) begin"));
             assert!(rtl.contains("wire [7:0] result;"));
-            let prefix = "xdl$cells$ram$";
+            let prefix = "xumi$cells$ram$";
             let (clear, load) = rtl
-                .split_once("end else if (xdl$cells$ram$re) begin")
+                .split_once("end else if (xumi$cells$ram$re) begin")
                 .unwrap();
             for (reg, width, source) in [
                 ("old_q", 8, "word"),
-                ("hit_q", 1, "write && xdl$cells$ram$ra == xdl$cells$ram$wa"),
+                (
+                    "hit_q",
+                    1,
+                    "write && xumi$cells$ram$ra == xumi$cells$ram$wa",
+                ),
                 ("data_q", 8, "data"),
                 ("mask_q", 8, "mask"),
             ] {
                 assert!(clear.contains(&format!("{prefix}{reg} <= {width}'d0;")));
                 assert!(load.contains(&format!("{prefix}{reg} <= {prefix}{source};")));
             }
-            assert!(rtl.contains("assign result = xdl$cells$ram$hit_q ?"));
-            assert!(rtl.contains("xdl$cells$ram$old_q & ~xdl$cells$ram$mask_q"));
+            assert!(rtl.contains("assign result = xumi$cells$ram$hit_q ?"));
+            assert!(rtl.contains("xumi$cells$ram$old_q & ~xumi$cells$ram$mask_q"));
         } else {
             assert!(rtl.contains("if (!rst) result <= 8'd0;"));
-            assert!(rtl.contains("xdl$cells$ram$word & ~xdl$cells$ram$mask"));
+            assert!(rtl.contains("xumi$cells$ram$word & ~xumi$cells$ram$mask"));
         }
         if target == "v" {
             assert!(rtl.contains("wire [2:0] cells$ra$add = (raddr + 3'd1);"));
@@ -153,10 +157,10 @@ fn only_masked_new_data_uses_registered_bypass() {
             let forward = eligible
                 && matches!(fmt, "sv" | "v")
                 && cfg!(feature = "experimental-ram-forwarding");
-            assert_eq!(out.contains("xdl$cells$ram$hit_q"), forward);
+            assert_eq!(out.contains("xumi$cells$ram$hit_q"), forward);
             if forward {
-                assert!(out.contains(r"assign \output  = xdl$cells$ram$hit_q"));
-                assert!(out.contains("if (xdl$cells$ram$re) begin"));
+                assert!(out.contains(r"assign \output  = xumi$cells$ram$hit_q"));
+                assert!(out.contains("if (xumi$cells$ram$re) begin"));
                 assert!(!out.contains("initial") && !out.contains("hit_q <= 1'd0;"));
             }
         }
@@ -175,8 +179,8 @@ fn initialized_rom_is_self_contained_and_escapes_keywords() {
     }";
     let build = crate::project::Project::default()
         .build_with_images(
-            &[("T.xdl".into(), source.into())].into(),
-            "T.xdl",
+            &[("T.xum".into(), source.into())].into(),
+            "T.xum",
             &Default::default(),
             &[],
             &[("image".into(), "0a\nff\n".into())].into(),
@@ -187,8 +191,8 @@ fn initialized_rom_is_self_contained_and_escapes_keywords() {
         assert!(rtl.contains(r"reg [7:0] \table  [0:1];"));
         assert!(rtl.contains(r"\table [0] = 8'ha;"));
         assert!(rtl.contains(r"\table [1] = 8'hff;"));
-        assert!(rtl.contains(r"xdl$table$rom$word = \table [xdl$table$rom$ra];"));
-        assert!(rtl.contains(r"assign \output  = xdl$table$rom$word;"));
+        assert!(rtl.contains(r"xumi$table$rom$word = \table [xumi$table$rom$ra];"));
+        assert!(rtl.contains(r"assign \output  = xumi$table$rom$word;"));
         assert!(!rtl.contains("always") && !rtl.contains("$readmem"));
     }
 }

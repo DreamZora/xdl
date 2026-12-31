@@ -15,6 +15,6 @@
 Linux、Python 3.11+ 和 Rust 默认构建。从仓库根运行，短测去掉 `--quick` 后按上述次数采样，`--output` 指向新的原始记录目录。[实测结果](../../../docs/stage-93-increment.md)另列四路硬件回放、首次失败和依赖。
 
 ```sh
-cargo build --locked --release --bin xdl
-python3 -m experiments.stage93.increment --compiler target/release/xdl --quick irq conv hold
+cargo build --locked --release --bin xumi
+python3 -m experiments.stage93.increment --compiler target/release/xumi --quick irq conv hold
 ```

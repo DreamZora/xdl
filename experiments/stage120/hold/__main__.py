@@ -1,4 +1,5 @@
 """Replay the sealed migration, injected errors, and both preserved first drafts."""
+from experiments.holdout import submitted
 import argparse
 import json
 from pathlib import Path
@@ -16,7 +17,7 @@ def compare(work, compiler, model, rtl, params, rows, status="sampled"):
     vectors = work / "vectors.jsonl"
     vectors.write_text(inputs(rows))
     out = work / "bound.v"
-    cmd = [sys.executable, "-m", "xdl_tools", "rtl_ip", model, "--rtl", rtl,
+    cmd = [sys.executable, "-m", "xumi_tools", "rtl_ip", model, "--rtl", rtl,
            "--module", rtl.stem, "--compiler", compiler, "--sim", vectors, "--out", out]
     if params != {"W": 5, "T": 3}:
         cmd += specialize(params)
@@ -32,7 +33,7 @@ def compare(work, compiler, model, rtl, params, rows, status="sampled"):
                 signed = rtl.stem == "gated_delay" and pin in {"sample", "reading"}
                 expected[pin] = dict(direction=direction, width=width, signed=signed)
         assert report["ports"] == expected and report["parameters"] == params, report
-        assert report["samples"] == len(rows) and report["top"] == "xdl_bound_" + rtl.stem
+        assert report["samples"] == len(rows) and report["top"] == "xumi_bound_" + rtl.stem
         err = first_error(rows, rtl_trace(work, rtl, params, rows, out))
         assert err is None, err
         out.unlink()
@@ -69,7 +70,7 @@ def faults(work, compiler, rtl, model):
 
 def migrate(work, compiler):
     rtl = HERE / "delay/gated_delay.sv"
-    model = rtl.with_suffix(".xdl")
+    model = rtl.with_suffix(".xum")
     for w, t in DELAY_SIZES:
         params = dict(W=w, T=t)
         rows = list(delay(w, t))
@@ -78,14 +79,14 @@ def migrate(work, compiler):
             assert err is None, (params, err)
         compare(work, compiler, model, rtl, params, rows)
         print("gated_delay", params, len(rows))
-    print("gated_delay FF/logic (RTL, XDL)", costs(work, compiler, rtl, model))
+    print("gated_delay FF/logic (RTL, Xumi)", costs(work, compiler, rtl, model))
     faults(work, compiler, rtl, model)
 
 
 def edits(work, compiler):
     rtl = HERE / "edit/peak.v"
-    old = rtl.with_suffix(".xdl")
-    manual, tool = [HERE / "answers" / arm / "1/peak.xdl" for arm in ("manual", "tool")]
+    old = rtl.with_suffix(".xum")
+    manual, tool = [submitted(HERE / "answers") / arm / "1/peak.xum" for arm in ("manual", "tool")]
     source = old.read_text()
     for model in (manual, tool):
         assert model.read_text().startswith(source[:source.index("        next")])
@@ -107,7 +108,7 @@ def edits(work, compiler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", default="target/release/xdl")
+    parser.add_argument("--compiler", default="target/release/xumi")
     args = parser.parse_args()
     with TemporaryDirectory() as temp:
         migrate(Path(temp), args.compiler)

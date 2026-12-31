@@ -17,18 +17,18 @@ cargo test --locked --test syntax_regressions --test local_types
 cargo test --locked --features experimental-local-types --test syntax_regressions --test local_types
 ```
 
-[前后对照](../../docs/stage-44a.md)逐字节核验五个合法工程。必须使用 `db05971` 的示例和库（含当时的 `Widen.xdl`），不能用当前工作树替代。按下面的方式只替换词法与解析实现。源码和构建均写入新的临时目录。
+[前后对照](../../docs/stage-44a.md)逐字节核验五个合法工程。必须使用 `db05971` 的示例和库（含当时的 `Widen.xum`），不能用当前工作树替代。按下面的方式只替换词法与解析实现。源码和构建均写入新的临时目录。
 
 ```sh
 set -eu
 mkdir -p target
 d=$(mktemp -d "$PWD/target/syntax44a.XXXXXXXX")
 git archive db05971 Cargo.lock Cargo.toml build.rs src examples stdlib | tar -x -C "$d"
-cargo build --release --locked --manifest-path "$d/Cargo.toml" --target-dir "$d/old" --bin xdl
-(cd "$d" && PYTHONPATH="$OLDPWD" python3 -m experiments.stage44a --compiler "$d/old/release/xdl" --baseline > before.json)
+cargo build --release --locked --manifest-path "$d/Cargo.toml" --target-dir "$d/old" --bin xumi
+(cd "$d" && PYTHONPATH="$OLDPWD" python3 -m experiments.stage44a --compiler "$d/old/release/xumi" --baseline > before.json)
 git archive d964cd2 src/syntax | tar -x -C "$d"
-cargo build --release --locked --manifest-path "$d/Cargo.toml" --target-dir "$d/new" --bin xdl
-(cd "$d" && PYTHONPATH="$OLDPWD" python3 -m experiments.stage44a --compiler "$d/new/release/xdl" > after.json)
+cargo build --release --locked --manifest-path "$d/Cargo.toml" --target-dir "$d/new" --bin xumi
+(cd "$d" && PYTHONPATH="$OLDPWD" python3 -m experiments.stage44a --compiler "$d/new/release/xumi" > after.json)
 ```
 
 `--baseline` 只收集旧行为。常规运行会复查拒绝位置和提示、源文件摘要和五个合法工程的 30 个输出摘要。程序本身的摘要单列，不要求不同构建环境生成相同的可执行文件。

@@ -4,26 +4,26 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-const APP: &str = "experiments/stage14/xdl.toml";
+const APP: &str = "experiments/stage14/xumi.toml";
 
 struct Workspace(PathBuf);
 impl Workspace {
     fn new(name: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!("xdl project {name} {}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("xumi project {name} {}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         let project = Self(dir);
         for file in [
             APP,
-            "experiments/stage14/xdl.lock",
+            "experiments/stage14/xumi.lock",
             "experiments/stage14/serial.toml",
             "experiments/stage14/grant.toml",
             "experiments/stage14/queue.toml",
-            "examples/round_robin/Grant.xdl",
-            "examples/round_robin/RoundRobinTx.xdl",
-            "examples/round_robin/board.xdlt",
+            "examples/round_robin/Grant.xum",
+            "examples/round_robin/RoundRobinTx.xum",
+            "examples/round_robin/board.xumt",
             "examples/round_robin/first.jsonl",
-            "examples/fifo2/next.xdl",
-            "examples/uart/UartTx.xdl",
+            "examples/fifo2/next.xum",
+            "examples/uart/UartTx.xum",
         ] {
             let dest = project.0.join(file);
             fs::create_dir_all(dest.parent().unwrap()).unwrap();
@@ -33,7 +33,7 @@ impl Workspace {
     }
 
     fn run(&self, args: &[&str], error: Option<&str>) -> Value {
-        let out = Command::new(env!("CARGO_BIN_EXE_xdl"))
+        let out = Command::new(env!("CARGO_BIN_EXE_xumi"))
             .env_clear()
             .current_dir(&self.0)
             .args(["project", APP, "--cache", "cache"])
@@ -63,7 +63,7 @@ impl Drop for Workspace {
 #[test]
 fn selected_unit_excludes_unfinished_parent_and_cannot_publish_its_lock() {
     let work = Workspace::new("select");
-    let top = Path::new("examples/round_robin/RoundRobinTx.xdl");
+    let top = Path::new("examples/round_robin/RoundRobinTx.xum");
     fs::write(work.0.join(top), "unfinished").unwrap();
     let result = work.run(&["--unit", "serial"], None);
     assert_eq!(
@@ -103,7 +103,7 @@ fn replay_failure_preserves_lock_and_cache_and_reports_first_difference() {
     let lock = work.0.join(APP).with_extension("lock");
     let old = fs::read(&lock).unwrap();
     let cache = work.0.join("cache");
-    let file = work.0.join("examples/round_robin/Grant.xdl");
+    let file = work.0.join("examples/round_robin/Grant.xum");
     let grant = fs::read_to_string(&file).unwrap();
     fs::write(
         &file,
@@ -116,7 +116,7 @@ fn replay_failure_preserves_lock_and_cache_and_reports_first_difference() {
             "packages",
             "grant",
             "sha256",
-            "../../examples/round_robin/Grant.xdl"
+            "../../examples/round_robin/Grant.xum"
         ])
     );
     let mismatch = work.run(&["--write-lock"], Some("E_MISMATCH"));

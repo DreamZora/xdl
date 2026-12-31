@@ -18,8 +18,8 @@ TOP = "scan_lut"
 
 
 def faults(work, exe, old, rows):
-    baseline = (HERE / "scan_lut.xdl").read_text()
-    path = work / "scan_lut.xdl"
+    baseline = (HERE / "scan_lut.xum").read_text()
+    path = work / "scan_lut.xum"
     if old:
         for mode, error in (("read_disjoint", ":17:22: E_RAM: expected read_old"),
                             ("read_old", ":13:13: E_RAM: missing read port for entries")):
@@ -66,7 +66,7 @@ def probes(work, fmt, design, width):
     bits = []
     enables = []
     for i in range(16):
-        name = f"xdl$entries${i}" if fmt == "gates" else f"entries[{i}]"
+        name = f"xumi$entries${i}" if fmt == "gates" else f"entries[{i}]"
         q = top["netnames"][name]["bits"]
         require(len(q) == width, name)
         bits.extend(q)
@@ -143,7 +143,7 @@ def verify(work, exe, old, edited):
     rows, counts = vectors(edited)
     if not edited:
         faults(work, exe, old, rows)
-    cmd = [exe, folder / "scan_lut.xdl"]
+    cmd = [exe, folder / "scan_lut.xum"]
     result = interpreter(work, cmd, outputs, rows)
     diff = compare(rows, result)
     require(not diff, (folder, diff))

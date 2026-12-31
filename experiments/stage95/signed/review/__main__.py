@@ -18,7 +18,7 @@ def chain(work, n):
     width = n + 3
     expr = "x" + " +& 1" * n
     source = f"module Chain(in x: sint[3], out z: sint[{width}]) {{\n    drive z = {expr}\n}}\n"
-    top = f"Chain{n}.xdl"
+    top = f"Chain{n}.xum"
     (work / top).write_text(source)
     rows = [(dict(x=v), None, dict(z=(signed(v, 3) + n) % (1 << width))) for v in range(8)]
     trace(work, [FIX, top], rows)
@@ -58,7 +58,7 @@ def errors(work):
         ("BitProduct", "E_TYPE", "y", "bit is not a word"),
         ("NegShift", "E_TYPE", "-1", "natural or uint"),
         ("StateCast", "E_CONST", "as_sint", "integer constant")]:
-        path = name + ".xdl"
+        path = name + ".xum"
         source = (HERE_REVIEW / path).read_text()
         (work / path).write_text(source)
         req = json.dumps(dict(version=1, top=path)) + "\n"
@@ -75,19 +75,19 @@ def errors(work):
 
 
 def compare():
-    ordinary = HERE / "plain/Names.xdl"
+    ordinary = HERE / "plain/Names.xum"
     for fmt in ("ir", "signature", "map", "netmap", *FORMATS):
         equal(run(ROOT, FIX, ordinary, "--emit", fmt), run(ROOT, BASE, ordinary, "--emit", fmt), fmt)
     names = [(dict(data=i), None, dict(result=((i + 1) % 8) ^ 2)) for i in range(8)]
     trace(ROOT, [FIX, ordinary], names)
-    control_cast = HERE_REVIEW / "NoConflict.xdl"
+    control_cast = HERE_REVIEW / "NoConflict.xum"
     casts = [(dict(a=i), None, dict(raw=i, negative=i >> 2)) for i in range(8)]
     trace(ROOT, [FIX, control_cast], casts)
     # A colliding function that returns a constant formerly masqueraded as a cast.
-    trace(ROOT, [PROBE, HERE_REVIEW / "Ambiguous.xdl"],
+    trace(ROOT, [PROBE, HERE_REVIEW / "Ambiguous.xum"],
           [(dict(a=7), None, dict(raw=0, negative=0))])
-    examples = [[HERE / "typed/Memory.xdl"], [HERE / "typed/Boundary.xdl"],
-                [HERE / "hold/typed/orientation.xdl"],
+    examples = [[HERE / "typed/Memory.xum"], [HERE / "typed/Boundary.xum"],
+                [HERE / "hold/typed/orientation.xum"],
                 [HERE / "edit/answers/sint/repair/limit_drive.xdl"]]
     for width in (1, 3, 17, 65, 129):
         args = cli("typed", "Control", {"W": width})[1:]

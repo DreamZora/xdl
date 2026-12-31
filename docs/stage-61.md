@@ -7,23 +7,23 @@
 按 [57](stage-57.md) 准备三个固定角 Liberty、OpenSTA 2.0.17 和 Yosys 0.52。新任务对三个角全部重建。只有显式选择的外部任务会运行这些工具。
 
 ```sh
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 d=examples/stage61
 pkg=extensions/ihp/sg13g2
 out=$(mktemp -d)
-target/release/xdl --extension "$pkg" --emit extension-lock -o "$out/sg.lock"
-set -- python3 -m xdl_tools extensions --extension "$pkg" --locked "$out/sg.lock" \
-  --run ihp.sg13g2:dual -- "$d/EventMeter.xdl" --lib "$d/Toggle.xdl" \
-  --timing "$d/budgets.xdlt" --relation "$d/related.toml" --liberty "$XDL_LIBERTY"
+target/release/xumi --extension "$pkg" --emit extension-lock -o "$out/sg.lock"
+set -- python3 -m xumi_tools extensions --extension "$pkg" --locked "$out/sg.lock" \
+  --run ihp.sg13g2:dual -- "$d/EventMeter.xum" --lib "$d/Toggle.xum" \
+  --timing "$d/budgets.xumt" --relation "$d/related.toml" --liberty "$XUMI_LIBERTY"
 "$@" --out "$out/run"
 "$@" --verify-report "$out/run/report.json"
 ```
 
 `report.json` 按工艺角记录每个实际端点、时钟、检查类型、裕量或审阅豁免。通过返回 0，真实违例返回 1，输入错误或缺检查返回 2，时钟关系未决返回 3。未决优先于违例，实测违例仍逐角计数。报告与交付文件均须可重建。
 
-- [工程](../examples/stage61/EventMeter.xdl)包含两个三位计数器和 [Toggle](../examples/stage61/Toggle.xdl) 双向握手。12 位状态分别由两个真实上升沿时钟控制。数据与接口预算来自 [.xdlt](../examples/stage61/budgets.xdlt)。L0 拒绝把 `reset` 当成普通数据口设置预算，实测 `E_TIMING_TARGET`。本包要求在显式场景文件的 `[resets.端口]` 中给定参考时钟和以 ns 为单位的字符串 `min_ns`、`max_ns`。同步复位被映射到 D 前的逻辑，纳入 12 对复位启动路径。错钟或漏项均拒绝。
+- [工程](../examples/stage61/EventMeter.xum)包含两个三位计数器和 [Toggle](../examples/stage61/Toggle.xum) 双向握手。12 位状态分别由两个真实上升沿时钟控制。数据与接口预算来自 [.xumt](../examples/stage61/budgets.xumt)。L0 拒绝把 `reset` 当成普通数据口设置预算，实测 `E_TIMING_TARGET`。本包要求在显式场景文件的 `[resets.端口]` 中给定参考时钟和以 ns 为单位的字符串 `min_ns`、`max_ns`。同步复位被映射到 D 前的逻辑，纳入 12 对复位启动路径。错钟或漏项均拒绝。
 - [related](../examples/stage61/related.toml) 由测试场景明确保证两个主钟共享相位参考，沿时刻由波形给出。没有从周期比推断同源，也没有插入物理分频器。[unknown](../examples/stage61/unknown.toml) 保留全部数值计算，同时标明两条未决关系。[asynchronous](../examples/stage61/reviewed.toml) 要求写明审阅理由和逐条源寄存器到第一级的逻辑路径。第二级、同步复位和本域路径不能切除。只授权一条时另一条仍未决。
-- [支持范围](../extensions/ihp/sg13g2/engine/dual/intent.py)限两个直连主时钟、上升沿、无复位或同步复位、可追溯到物理 Q 的逐位状态和明确的两级同步链。时钟网络理想，固定输入转换时间 0.1 ns 和输出负载 0.05 pF。实测 [RAM](../examples/storage/ram.xdl) 缺完整存储模型，[异步复位和下降沿](../examples/clocks/level.xdl) 缺恢复、移除及相关钟路检查，均按 `E_UNMODELED` 阻断。任务不支持锁存器、生成钟、任意门控时钟，不计算布线寄生或硅片亚稳态。
+- [支持范围](../extensions/ihp/sg13g2/engine/dual/intent.py)限两个直连主时钟、上升沿、无复位或同步复位、可追溯到物理 Q 的逐位状态和明确的两级同步链。时钟网络理想，固定输入转换时间 0.1 ns 和输出负载 0.05 pF。实测 [RAM](../examples/storage/ram.xum) 缺完整存储模型，[异步复位和下降沿](../examples/clocks/level.xum) 缺恢复、移除及相关钟路检查，均按 `E_UNMODELED` 阻断。任务不支持锁存器、生成钟、任意门控时钟，不计算布线寄生或硅片亚稳态。
 
 ## 逐项核对
 
@@ -68,10 +68,10 @@ for suite in stage61 stage61inventory stage61cdc stage61faults; do
     python3 -m unittest discover -s "experiments/$suite" -t .
 done
 work=$(mktemp -d)
-python3 -m experiments.stage61 --compiler target/release/xdl --liberty "$XDL_LIBERTY" \
+python3 -m experiments.stage61 --compiler target/release/xumi --liberty "$XUMI_LIBERTY" \
   --out "$work/sta" --compare
 python3 -m experiments.stage61faults --design "$work/sta/related" --reviewed "$work/sta/reviewed" \
-  --liberty "$XDL_LIBERTY" --compare
-python3 -m experiments.stage61cdc --compiler target/release/xdl --out "$work/cdc" \
-  --mapped "$work/sta/related/mapped.v" --liberty "$XDL_LIBERTY" --compare
+  --liberty "$XUMI_LIBERTY" --compare
+python3 -m experiments.stage61cdc --compiler target/release/xumi --out "$work/cdc" \
+  --mapped "$work/sta/related/mapped.v" --liberty "$XUMI_LIBERTY" --compare
 ```

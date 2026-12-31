@@ -7,11 +7,11 @@ import unittest
 
 from experiments import fft
 from experiments.round4.repair import HERE
-from xdl_tools.trace import Graph, mismatch, word
+from xumi_tools.trace import Graph, mismatch, word
 
 
-COMPILER = Path(os.environ.get("XDL", "target/release/xdl")).resolve()
-PAIR = [HERE/"sources"/(k + ".xdl") for k in ("Pair", "Slot", "Join")]
+COMPILER = Path(os.environ.get("XUMI", "target/release/xumi")).resolve()
+PAIR = [HERE/"sources"/(k + ".xum") for k in ("Pair", "Slot", "Join")]
 
 
 def emit(sources, kind="ir"):
@@ -40,12 +40,12 @@ class Values(unittest.TestCase):
             mismatch(msg.replace("actual=0", "actual=null"))
 
 
-@unittest.skipUnless(COMPILER.is_file(), "build target/release/xdl or set XDL")
+@unittest.skipUnless(COMPILER.is_file(), "build target/release/xumi or set XUMI")
 class ActualIR(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.pair = Graph(emit(PAIR), emit(PAIR, "netmap"))
-        cls.adder = Graph(emit(["examples/adder/next.xdl"]))
+        cls.adder = Graph(emit(["examples/adder/next.xum"]))
 
     def test_parent_and_sibling(self):
         r = self.pair.trace("offer", 3, history=0)
@@ -97,7 +97,7 @@ class ActualIR(unittest.TestCase):
         self.assertEqual(bits(r, "Fft4.orr.a", 3, "after"), 0)
 
     def test_ram_unknown_and_storage_boundary(self):
-        path = "examples/storage/ram.xdl"
+        path = "examples/storage/ram.xum"
         data = "".join(json.dumps(dict(inputs=dict(clk=clk, rst=rst, re=re, we=we, raddr=0,
                                                    waddr=0, wdata=255, mask=85)))+"\n"
                        for rst, we, re in [(1, 0, 0), (0, 1, 0), (0, 0, 1)] for clk in (0, 1))
@@ -136,8 +136,8 @@ class ActualIR(unittest.TestCase):
     def test_nonsynchronous_edges(self):
         for name in ("level", "both", "low", "phases"):
             with self.subTest(name=name), self.assertRaises(ValueError):
-                Graph(emit([f"examples/clocks/{name}.xdl"]))
-        g = Graph(emit(["examples/clocks/falling.xdl"]))
+                Graph(emit([f"examples/clocks/{name}.xum"]))
+        g = Graph(emit(["examples/clocks/falling.xum"]))
         r = g.trace("q", 3, edge="falling")
         self.assertEqual(bits(r, "EdgeSample.d", 3, "before"), 1)
         self.assertFalse(r["rows"][1]["reset"]["active_high"])
@@ -153,7 +153,7 @@ class ActualIR(unittest.TestCase):
             ir, err = Path(tmp)/"ir.json", Path(tmp)/"err.txt"
             ir.write_text(json.dumps(emit(PAIR)))
             err.write_text(json.loads((HERE/"answers/bus-plain/session.json").read_text())["feedback"])
-            cmd = ["python3", "-m", "xdl_tools.trace", ir, "--mismatch", err, "--json"]
+            cmd = ["python3", "-m", "xumi_tools.trace", ir, "--mismatch", err, "--json"]
             r = json.loads(subprocess.check_output(cmd, timeout=30))
             self.assertEqual(r["query"]["path"], "Pair.offer")
             self.assertEqual(r["query"]["data_diff"], "0x1")

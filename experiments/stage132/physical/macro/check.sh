@@ -1,9 +1,9 @@
 #!/bin/sh
 set -eu
 here=$(dirname "$0")
-out=${3:?usage: check.sh XDL XILINX_CELLS_SIM_V NEW_OUTPUT_DIRECTORY}
+out=${3:?usage: check.sh Xumi XILINX_CELLS_SIM_V NEW_OUTPUT_DIRECTORY}
 mkdir "$out"
-"$1" "$here/../dual_port.xdl" --emit v -o "$out/dual_port.v"
+"$1" "$here/../dual_port.xum" --emit v -o "$out/dual_port.v"
 cp "$here/xc7_pair.v" "$here/bench.sv" "$out/"
 cp "$2" "$out/cells_sim.v"
 cd "$out"

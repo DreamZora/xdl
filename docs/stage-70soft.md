@@ -1,12 +1,12 @@
 # 70　从两段存储的逐位写脚查同址冲突
 
-**两种映射中，所有有效位都在接受沿落地。** [LineTap](../examples/stage46i/LineTap.xdl) 读同址旧像素，[RouteLookup](../examples/stage46i/RouteLookup.xdl) 的查询返回同拍补丁合并后的值。两者都可能出现无输出差异的错误写入。读策略互换时，实际写脚全部正确，读值仍会出错。
+**两种映射中，所有有效位都在接受沿落地。** [LineTap](../examples/stage46i/LineTap.xum) 读同址旧像素，[RouteLookup](../examples/stage46i/RouteLookup.xum) 的查询返回同拍补丁合并后的值。两者都可能出现无输出差异的错误写入。读策略互换时，实际写脚全部正确，读值仍会出错。
 
 ## 如何核对
 
 [验收约定](../experiments/stage70soft/README.md) `79a9768e` 沿用 [46i](stage-46i.md) 的标准库、两组完整输入和[扁平逐位参考](../experiments/stage46i/oracle.py)。[驱动](../experiments/stage70soft/__main__.py) `bd0e4aa0` 把调用方指定的程序、标准库和 iCE40 包带入各自的工作目录。每拍使用解释器检查上升沿前后全部已知位和未知位，另由显式任务 `ice40.ram:map --logic` 将位级 RTLIL 映射到真实 iCE40 数字单元。
 
-[引脚探针](../experiments/stage70soft/device.py)从每个存储字的 Q 网找到所有 `SB_DFFE`，核对每位的时钟、数据来源和独立使能。上升沿前采集每个触发器的 E、D，按实际使能还原物理更新。沿后核对全部 Q 与外部端口。[判错程序](../experiments/stage70soft/audit.py)单独核对读旧、同沿转发、部分位保持、关读、复位、越界与末尾各地址读回。复位优先于本沿新写，已写的数组内容保留。零掩码请求仍有接受编号，物理写入数不含这种请求。延迟事先固定为 0 个上升沿，两个端口都接入[共用写入对照](../xdl_tools/replay/writes.py)。
+[引脚探针](../experiments/stage70soft/device.py)从每个存储字的 Q 网找到所有 `SB_DFFE`，核对每位的时钟、数据来源和独立使能。上升沿前采集每个触发器的 E、D，按实际使能还原物理更新。沿后核对全部 Q 与外部端口。[判错程序](../experiments/stage70soft/audit.py)单独核对读旧、同沿转发、部分位保持、关读、复位、越界与末尾各地址读回。复位优先于本沿新写，已写的数组内容保留。零掩码请求仍有接受编号，物理写入数不含这种请求。延迟事先固定为 0 个上升沿，两个端口都接入[共用写入对照](../xumi_tools/replay/writes.py)。
 
 | 观测 | LineTap | RouteLookup |
 | --- | ---: | ---: |
@@ -24,7 +24,7 @@
 
 ## 实际故障
 
-所有物理变异都在存储触发器的 D 或 E 输入前选择故障值，输入给顶层的激励不变。读新值旁路保留原始连接。下表为[归档](../experiments/stage70soft/results.json) `4a6a5fd3` 的首差上升沿，计数从 1 开始。外部差异只按原始 XDL 可确定的位判定。
+所有物理变异都在存储触发器的 D 或 E 输入前选择故障值，输入给顶层的激励不变。读新值旁路保留原始连接。下表为[归档](../experiments/stage70soft/results.json) `4a6a5fd3` 的首差上升沿，计数从 1 开始。外部差异只按原始 Xumi 可确定的位判定。
 
 | 故障 | LineTap 写脚 / 外部 | RouteLookup 写脚 / 外部 |
 | --- | --- | --- |
@@ -45,12 +45,12 @@
 
 ## 从仓库根复测
 
-使用 Python 3.11+、Yosys 0.52、Icarus 12.0 和 `XDL_ICE_ROOT` 指定的 iCE40 数字单元库。只运行可信包。替换程序时只允许编译器摘要变化，实际工具、模型、网表、命令与首差摘要均须匹配。已用复制到独立中文路径的程序、库与扩展再验一次，报告逐字节一致。
+使用 Python 3.11+、Yosys 0.52、Icarus 12.0 和 `XUMI_ICE_ROOT` 指定的 iCE40 数字单元库。只运行可信包。替换程序时只允许编译器摘要变化，实际工具、模型、网表、命令与首差摘要均须匹配。已用复制到独立中文路径的程序、库与扩展再验一次，报告逐字节一致。
 
 ```sh
 python3 -m unittest discover -s experiments/stage70soft -t .
 work=$(mktemp -d)
-python3 -m experiments.stage70soft --compiler target/release/xdl \
+python3 -m experiments.stage70soft --compiler target/release/xumi \
   --stdlib stdlib/std --extension extensions/ice40/ram --out "$work/soft" --compare
 ```
 

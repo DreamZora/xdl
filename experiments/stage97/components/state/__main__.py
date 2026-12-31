@@ -1,4 +1,4 @@
-"""Replay state and transfer contracts using an explicitly supplied XDL binary."""
+"""Replay state and transfer contracts using an explicitly supplied Xumi binary."""
 
 import argparse
 from dataclasses import replace
@@ -22,6 +22,7 @@ from experiments.stage46a.hardware import hardware
 from experiments.stage46a.projects import FAULTS as STREAM_FAULTS
 from experiments.stage46c.cases import DEFAULTS, plans
 from experiments.stage46c.__main__ import FAULTS as CONTROL_FAULTS
+from .. import migrate_snapshot
 from .traffic import dispatch
 
 HERE = Path(__file__).resolve().parent
@@ -44,20 +45,20 @@ def cases():
 
 def design(case, variant):
     if variant == "unit":
-        return (HERE.parent / "lib/trial" / (case.name + ".xdl")).read_text(), {}
+        return (HERE.parent / "lib/trial" / (case.name + ".xum")).read_text(), {}
     if case.name == "dispatch":
         if variant in ("direct", "masked"):
-            text = (HERE / "direct/dispatch.xdl").read_text()
+            text = (HERE / "direct/dispatch.xum").read_text()
             if variant == "masked":
                 text = edit(text, "publish ? cat(cmd, operand) : word",
                             "publish ? (have_cmd & have_arg ? cat(cmd, operand) : 0) : word")
             return text, {}
         w, p = case.params["W"], case.params["P"]
-        return (HERE / "dispatch.xdl").read_text(), dict(
+        return (HERE / "dispatch.xum").read_text(), dict(
             winner=f"trial$arb$$round_robin$W${w}",
             pair=f"trial$queues$$join2$A${w+1}$B${p}",
             copies=f"trial$queues$$fork2$W${w+1+p}")
-    filename = case.name + ".xdl"
+    filename = case.name + ".xum"
     if variant == "direct":
         return (CONTROL / "ref" / filename).read_text(), {}
     caller = edit((CONTROL / filename).read_text(), "import std.control", "import trial.control")
@@ -108,7 +109,7 @@ def exercise(work, engines, case, variant, mutation):
     source, children = design(case, variant)
     if variant == "legacy":
         source, children = legacy(source, children)
-    path = case.name + ".xdl"
+    path = case.name + ".xum"
     top = work / path
     top.write_text(source)
     args = [path]
@@ -132,7 +133,7 @@ def exercise(work, engines, case, variant, mutation):
             folder = "lib/trial"
             if variant == "legacy":
                 folder = "experiments/stdlib/" + ("trial" if module == "XRoundRobin" else "std")
-            require(info["definitions"][definition]["source"] == f"{folder}/{module}.xdl",
+            require(info["definitions"][definition]["source"] == f"{folder}/{module}.xum",
                     f"wrong source for {definition}")
         return data
 
@@ -164,8 +165,9 @@ def migration(work, engines, results):
     old = subprocess.check_output(["git", "archive", "728c782b", "experiments/stdlib"], cwd=HERE.parents[3])
     with tarfile.open(fileobj=BytesIO(old)) as archive:
         archive.extractall(work, filter="data")
+    migrate_snapshot(work / "experiments/stdlib")
     for name in RENAMES.values():
-        path = f"lib/trial/{name}.xdl"
+        path = f"lib/trial/{name}.xum"
         cmd = [engines["interpreter"], path]
         params = json.loads(success(invoke(work, cmd, "--emit", "signature")))["parameters"]
         for param in params:
@@ -192,12 +194,12 @@ SIZES = ((1, 1), (8, 5), (13, 9))
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--orc", type=Path, required=True)
     args = parser.parse_args()
     engines = dict(interpreter=args.compiler.resolve(strict=True), orc=args.orc.resolve(strict=True))
     results = {}
-    with TemporaryDirectory(prefix="xdl-state-") as tmp:
+    with TemporaryDirectory(prefix="xumi-state-") as tmp:
         work = Path(tmp)
         copytree(HERE.parent / "lib", work / "lib")
         for case, mutation in cases():

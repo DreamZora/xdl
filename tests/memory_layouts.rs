@@ -11,7 +11,7 @@ struct Temp(PathBuf);
 impl Temp {
     fn new() -> Self {
         let path = std::env::temp_dir().join(format!(
-            "xdl-layout-{}-{}",
+            "xumi-layout-{}-{}",
             std::process::id(),
             std::thread::current().name().unwrap()
         ));
@@ -29,7 +29,7 @@ impl Temp {
     }
 
     fn run(&self, args: &[&str]) -> Output {
-        Command::new(env!("CARGO_BIN_EXE_xdl"))
+        Command::new(env!("CARGO_BIN_EXE_xumi"))
             .current_dir(&self.0)
             .args(args)
             .output()
@@ -75,7 +75,7 @@ fn policy_rejections_and_odd_bank_inventory() {
         let generated: Value = serde_json::from_str(&ok(tmp.generate(policy, r, w, 5))).unwrap();
         assert_eq!(generated["ram_bits"], 40 * r);
         assert_eq!(generated["banks"], depths.len());
-        let report = ok(tmp.run(&["memory", &format!("{policy}/table_bank.xdl")]));
+        let report = ok(tmp.run(&["memory", &format!("{policy}/table_bank.xum")]));
         let report: Value = serde_json::from_str(&report).unwrap();
         let actual = report["banks"]
             .as_array()
@@ -86,7 +86,7 @@ fn policy_rejections_and_odd_bank_inventory() {
         assert_eq!(actual, depths);
         let matched = ok(tmp.run(&[
             "memory",
-            &format!("{policy}/table_bank.xdl"),
+            &format!("{policy}/table_bank.xum"),
             "--check",
             &format!("{policy}/table_bank.json"),
         ]));
@@ -126,7 +126,7 @@ fn banking_does_not_rotate_priority_on_a_double_grant() {
         }
     }
     fs::write(tmp.0.join("ticks.jsonl"), trace).unwrap();
-    let report = ok(tmp.run(&["banked/table_bank.xdl", "--events", "ticks.jsonl"]));
+    let report = ok(tmp.run(&["banked/table_bank.xum", "--events", "ticks.jsonl"]));
     let summary: Value = serde_json::from_str(report.lines().last().unwrap()).unwrap();
     assert_eq!(summary["checked"], 13);
 }

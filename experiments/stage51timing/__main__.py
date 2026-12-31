@@ -54,14 +54,14 @@ def timing(report, hard):
 
 
 def trial(work, exe, model, share, op, fmt, dsp):
-    src = (HERE/"Product.xdl").read_text().replace("umul(", op+"(")
-    (work/"Product.xdl").write_text(src)
-    t = json.loads(run(work, exe, "Product.xdl", "--emit", "timing"))
+    src = (HERE/"Product.xum").read_text().replace("umul(", op+"(")
+    (work/"Product.xum").write_text(src)
+    t = json.loads(run(work, exe, "Product.xum", "--emit", "timing"))
     clock, = t["clocks"]
     require(clock["port"] == "clk" and clock["frequency_hz"] == "50000000" and
             not t["unconstrained_clocks"] and t["unconstrained_io"] == ["rst", "a", "b", "result"],
             "timing inputs changed")
-    (work/"dut.il").write_text(run(work, exe, "Product.xdl", "--emit", fmt))
+    (work/"dut.il").write_text(run(work, exe, "Product.xum", "--emit", fmt))
     option = "-dsp" if dsp else ""
     run(work, "yosys", "-q", "-p", "read_rtlil dut.il; synth_ice40 -device u -top Product "+option+
         "; check -assert; scc -expect 0; write_json net.json; write_verilog -noattr net.v")
@@ -76,7 +76,7 @@ def trial(work, exe, model, share, op, fmt, dsp):
     run(work, "iverilog", "-g2012", "-s", "bench", "-o", "sim", model, HERE/"bench.sv", "net.v")
     require(run(work, "vvp", "sim", timeout=60).strip() == "PASS 65536", "partial replay")
     prefix = []
-    if "XDL_ICE_ROOT" in os.environ:
+    if "XUMI_ICE_ROOT" in os.environ:
         prefix = ["bwrap", "--ro-bind", "/", "/", "--bind", work, work, "--ro-bind", share, "/usr/share"]
     run(work, *prefix, "nextpnr-ice40", "--up5k", "--package", "sg48", "--seed", "41",
         "--freq", str(int(clock["frequency_hz"])//1000000), "--timing-allow-fail",
@@ -96,14 +96,14 @@ def main():
     cli.add_argument("--compare", action="store_true")
     args = cli.parse_args()
     exe = args.compiler.resolve(strict=True)
-    share = Path(os.environ.get("XDL_ICE_ROOT", "/usr")).resolve()/"share"
+    share = Path(os.environ.get("XUMI_ICE_ROOT", "/usr")).resolve()/"share"
     model = (args.model or Path(shutil.which("yosys")).resolve().parents[1]/
              "share/yosys/ice40/cells_sim.v").resolve(strict=True)
     known = json.loads((HERE.parent/"stage50hw/device-optimized.json").read_bytes())["hashes"]
     require(digest(model) == known["model"], "unverified cell model")
     tools = {k: digest(Path(shutil.which(k))) for k in ("yosys", "yosys-abc", "nextpnr-ice40", "iverilog", "vvp")}
-    tools.update(chipdb=digest(share/"nextpnr/ice40/chipdb-5k.bin"), model=digest(model), xdl=digest(exe),
-                 source=digest(HERE/"Product.xdl"), bench=digest(HERE/"bench.sv"))
+    tools.update(chipdb=digest(share/"nextpnr/ice40/chipdb-5k.bin"), model=digest(model), xumi=digest(exe),
+                 source=digest(HERE/"Product.xum"), bench=digest(HERE/"bench.sv"))
 
     def check(plan):
         with TemporaryDirectory() as tmp:
@@ -116,7 +116,7 @@ def main():
     result = dict(tools=tools, cases=cases, target_mhz=50, seed=41, device="UP5K-SG48")
     if args.compare:
         prior = json.loads((HERE/"results.json").read_bytes())
-        prior["tools"]["xdl"] = tools["xdl"]
+        prior["tools"]["xumi"] = tools["xumi"]
         require(result == prior, "timing archive changed")
     print(json.dumps(result, sort_keys=True, indent=2))
 

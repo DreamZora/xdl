@@ -21,8 +21,8 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage74systems -t .
-python3 -m experiments.stage74systems --compiler target/release/xdl
-python3 -m experiments.stage74systems --compiler target/release/xdl --full
+python3 -m experiments.stage74systems --compiler target/release/xumi
+python3 -m experiments.stage74systems --compiler target/release/xumi --full
 ```
 
 计时脚本调用 `from experiments.stage74systems import build` 和 `build(work, compiler, full=False)`，两参数为 Path。返回值按上表键名索引，`top`、`libs` 和 `images` 使用绝对路径，`params` 为空字典，`events` 选择输入模式，`rows` 含 `inputs` 与 `expect`。开启 `before=True` 会像独立复测一样为第二拍起的隐式沿加入 `before`。对于一次配对，只生成一次，共用同一目录及输入，最后由调用方清理工作目录。请勿将两种检查强度混合统计。

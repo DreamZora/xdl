@@ -32,8 +32,8 @@ def test_target(work, binary, rows, name, target, expected):
     message = f"sample {sample} after: {pin}={actual} expected {want}"
     cmd = materialize(work, binary)
     module, old, new = MUTATIONS[name]
-    xdl = work / f"{module}.xdl"
-    xdl.write_text(edit(xdl.read_text(), old, new))
+    xumi = work / f"{module}.xdl"
+    xumi.write_text(edit(xumi.read_text(), old, new))
     rtl = target in ("sv", "v")
     path = work / (f"input.{target}" if rtl else "input.il")
     path.write_text(success(invoke(work, cmd, "--emit", target, timeout=120)))
@@ -58,7 +58,7 @@ def test_target(work, binary, rows, name, target, expected):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()

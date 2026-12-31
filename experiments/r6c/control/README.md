@@ -2,7 +2,7 @@
 
 ## 实现前固定的判据
 
-采用与 [AxiDevice](../../../examples/axi_lite/AxiDevice.xdl) 一致的 AXI4-Lite 从端和高有效同步复位，单个读槽和单个写槽可并行。控制窗口使用 32 位绝对字节地址。保护属性不参与本实验的权限判断，窄读在本接口上不可区分。配置是原样存取的 32 位数，[传输引擎](../contract.md)另行判断命令的地址范围、对齐、重叠和长度。
+采用与 [AxiDevice](../../../examples/axi_lite/AxiDevice.xum) 一致的 AXI4-Lite 从端和高有效同步复位，单个读槽和单个写槽可并行。控制窗口使用 32 位绝对字节地址。保护属性不参与本实验的权限判断，窄读在本接口上不可区分。配置是原样存取的 32 位数，[传输引擎](../contract.md)另行判断命令的地址范围、对齐、重叠和长度。
 
 | 地址 | 读 | 全字写 |
 | --- | --- | --- |
@@ -18,7 +18,7 @@
 
 ## 实测
 
-[实现](../../../examples/dma/DmaControl.xdl)（`9ebc2eb`）使用独立 AW 和 W 槽，W 只需保存是否全选通。AXI4-Lite 响应、配置和命令均经寄存。控制窗口本身没有中断寄存器。按[引擎约定](../contract.md)由引擎保持结果并产生中断。
+[实现](../../../examples/dma/DmaControl.xum)（`9ebc2eb`）使用独立 AW 和 W 槽，W 只需保存是否全选通。AXI4-Lite 响应、配置和命令均经寄存。控制窗口本身没有中断寄存器。按[引擎约定](../contract.md)由引擎保持结果并产生中断。
 
 [输入表](vectors.py)（`1d58633`）预排 460 拍，所有请求和响应期限均与候选无关。[参考模型](__init__.py)（`76cbf66`）使用队列保存入站通道，先保存读值再配对写入。[独立协议检查](../../axi_lite/protocol.py)分别检查首次有效、受阻和交付顺序。第 1～61 拍为定向序列，第 62～443 拍交叉选通、地址、保护属性、状态和命令，第 444～460 拍检查复位。包含控制侧防御性输入，例如状态同时为 done 和 error、空闲确认和未就绪时的非法命令。实际引擎只允许 busy、done、error 中至多一个为高。
 
@@ -53,9 +53,9 @@
 
 ```sh
 python3 -m unittest discover -s experiments/r6c/control -t .
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 python3 -m experiments.r6c.control --quick
-cargo build --release --locked --bin xdl --features llvm-orc --target-dir target/8b-orc
-python3 -m experiments.r6c.control --orc target/8b-orc/release/xdl --json target/r6c-control.json
+cargo build --release --locked --bin xumi --features llvm-orc --target-dir target/8b-orc
+python3 -m experiments.r6c.control --orc target/8b-orc/release/xumi --json target/r6c-control.json
 diff -u experiments/r6c/control/results.json target/r6c-control.json
 ```

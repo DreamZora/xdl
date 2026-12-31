@@ -2,7 +2,7 @@ use num_bigint::BigUint;
 use serde::de::{self, Deserializer, MapAccess, Visitor};
 use serde_json::{json, value::RawValue, Number, Value};
 use std::{collections::BTreeMap, fmt, fs, io::Write, time::Instant};
-use xdl::{
+use xumi::{
     project::{Build, Project},
     sim::{Interpreter, Values},
 };

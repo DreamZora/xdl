@@ -82,13 +82,13 @@ def pins(work, rows):
 # Both Scala submissions connect the entire Bundle. To omit one field,
 # deliberately replace that connection with three partial assignments.
 OMIT = {
-    "xdl": (", last = a_last", ""),
+    "xumi": (", last = a_last", ""),
     "veryl": ("buf_a.last = a_last;", ""),
     "chisel": ("bufA := a", "bufA.data := a.data; bufA.tag := a.tag; bufA.error := a.error"),
     "spinal": ("aBuf := a", "aBuf.data := a.data; aBuf.tag := a.tag; aBuf.error := a.error"),
 }
 MISSING = {
-    "xdl": ("front.last", "front.missing"),
+    "xumi": ("front.last", "front.missing"),
     "veryl": ("head.last", "head.missing"),
     "chisel": ("output.last", "output.missing"),
     "spinal": ("Mux(valid, head,", "Mux(valid, head.missing,"),
@@ -108,11 +108,11 @@ def diagnostic(work, lang, design, edit, rows):
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     (work / "build.log").write_text(proc.stdout)
     if edit is MISSING:
-        expected = dict(xdl="E_FIELD: unknown field missing", veryl="unknown_member",
+        expected = dict(xumi="E_FIELD: unknown field missing", veryl="unknown_member",
                         chisel="value missing is not a member of Sample",
                         spinal="value missing is not a member of Capture")[lang]
     else:
-        expected = dict(xdl="E_FIELD: missing field Item.last",
+        expected = dict(xumi="E_FIELD: missing field Item.last",
                         spinal="UNASSIGNED REGISTER (toplevel/src_running_aBuf_last").get(lang)
     if expected:
         if proc.returncode != 1 or expected not in proc.stdout or (work / "Trial.sv").exists():

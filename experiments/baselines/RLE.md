@@ -1,6 +1,6 @@
 # 带帧游程编码器基线
 
-[手写 XDL](../../examples/rle/Rle.xdl) 用两组寄存器各保存一个字节、一个 8 位长度和一个末段标志。长度零表示空槽。共 6 个寄存器、34 位状态，单文件 46 行，未用生成器或 FIFO。该设计允许接收与交付同拍发生。
+[手写 Xumi](../../examples/rle/Rle.xum) 用两组寄存器各保存一个字节、一个 8 位长度和一个末段标志。长度零表示空槽。共 6 个寄存器、34 位状态，单文件 46 行，未用生成器或 FIFO。该设计允许接收与交付同拍发生。
 
 ## 接口和时序
 
@@ -42,7 +42,7 @@
 
 相邻的两个单字节帧相同，重复交付会暂时被遮住。故意改变下一帧的内容才能很快发现错误。跨帧合并还会改变剩余容量，导致就绪信号在实际字节交付之前暴露错误。第一稿把局部组合量取名为 `send`，在第 19 行报 `E_NAME`，改为 `pop`。
 
-## 对 XDL 的反馈
+## 对 Xumi 的反馈
 
 [F01、F10、F13](../../docs/language-feedback.md) 应分别检查方向与端点、停顿保持与取消、有前提的交付断言。不能假定每个输入都有相应的一条输出，输入和输出要各自计数。帧内分组和编码策略由工程决定。后续带 FIFO 版本可复用 `frames()`，保留相同的字节和帧边界，按各自握手重算耗时、峰值占用和排空上界。
 
@@ -53,5 +53,5 @@ Python 3.10+ 单测只需标准库。解释器短测还需要 Rust release 构�
 ```sh
 python3 -m unittest experiments.baselines.test_rle
 cargo build --release --locked
-python3 -m experiments.baselines rle --compiler target/release/xdl --quick
+python3 -m experiments.baselines rle --compiler target/release/xumi --quick
 ```

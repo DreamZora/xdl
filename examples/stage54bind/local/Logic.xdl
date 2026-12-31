@@ -1,6 +1,0 @@
-library Logic {
-    export Lane from "Lane.xdl"
-    export SampleReg from "SampleReg.xdl"
-    export Gate from "Gate.xdl"
-    export Multiply from "Multiply.xdl"
-}

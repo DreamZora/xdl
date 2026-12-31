@@ -27,8 +27,8 @@ PINS = "camera display rst src_data src_valid src_ready pause room consume row c
 
 def controls(work, compiler, samples, params):
     """The real stream.pipeline and stream.slot replay only local, released edges."""
-    stage = (LIB / "trial/stage.xdl").read_text()
-    adapted = (HERE / "typed/async_slot.xdl").read_text()
+    stage = (LIB / "trial/stage.xum").read_text()
+    adapted = (HERE / "typed/async_slot.xum").read_text()
     require(stage.split("        reg ", 1)[1] == adapted.split("        reg ", 1)[1],
             "local reset adapter diverged from stream.stage")
     requests = []
@@ -39,7 +39,7 @@ def controls(work, compiler, samples, params):
         name = f"side{side}.jsonl"
         write_rows(work, rows, name)
         settings = {k: v for k, v in params.items() if k != "D"}
-        requests.append(dict(version=1, top=str(HERE / "local_flow.xdl"), library_roots=[str(LIB)],
+        requests.append(dict(version=1, top=str(HERE / "local_flow.xum"), library_roots=[str(LIB)],
                              params=dict(settings, SIDE=side), sim=name, emit=EMIT))
     results = session(work, compiler, requests)
     for kind, rows, result in zip(("pipeline", "slot"), samples, results, strict=True):
@@ -76,8 +76,8 @@ def layout(art, typed, ROWS, COLS, W, D):
     mapped = art["netmap"]["definitions"]
     for site, name in (("capture", "tx"), ("show", "rx")):
         require(mapped["scan"]["domains"][name]["reset"]["release_stages"] == 2, name)
-        reset = mapped["scan"]["instances"][site]["pins"]["xdl$local$reset"]
-        require(reset["references"] == [f"xdl${name}$reset"], reset)
+        reset = mapped["scan"]["instances"][site]["pins"]["xumi$local$reset"]
+        require(reset["references"] == [f"xumi${name}$reset"], reset)
         local = mapped[inst[site]["definition"]]["domains"]["local"]["reset"]
         require(local["mode"] == "async" and local["release_stages"] == 0, local)
 
@@ -99,17 +99,17 @@ def hardware(work, art, design, events, fault=None):
 
 
 def edits(work, compiler, typed, req, design, events):
-    main = (work / "scan.xdl").read_text()
-    pick = (work / "pick.xdl").read_text()
+    main = (work / "scan.xum").read_text()
+    pick = (work / "pick.xum").read_text()
     cases = [
-        ("axes", "pick.xdl", edit(pick, "Grid[ROWS, COLS]", "Grid[COLS, ROWS]"),
+        ("axes", "pick.xum", edit(pick, "Grid[ROWS, COLS]", "Grid[COLS, ROWS]"),
          "E_TYPE" if typed else (43, "value", 7, 12)),
-        ("ignore_stall", "scan.xdl", edit(main, "accept link(show.src.ready)", "accept link(1)"),
+        ("ignore_stall", "scan.xum", edit(main, "accept link(show.src.ready)", "accept link(1)"),
          (52, "src_ready", 0, 1)),
     ]
     if typed:
         mixed = "import trial.stream\n" + edit(main, "show = async_slot", "show = stream.slot")
-        cases.append(("wrong_reset", "scan.xdl", edit(mixed, "stop = 0, ", ""), "E_RESET"))
+        cases.append(("wrong_reset", "scan.xum", edit(mixed, "stop = 0, ", ""), "E_RESET"))
     result = {}
     for name, file, source, expected_fault in cases:
         bad = dict(req, overlays={str(work / file): source})
@@ -124,7 +124,7 @@ def edits(work, compiler, typed, req, design, events):
             require(not compiled["ok"] and compiled["diagnostic"] == error
                     and error["code"] == expected_fault, error)
             if name == "axes":
-                require(error["primary"]["line"] == 30 and error["secondary"]["file"] == "pick.xdl", error)
+                require(error["primary"]["line"] == 30 and error["secondary"]["file"] == "pick.xum", error)
             else:
                 require(error["instance"] == "scan.show" and "sync high(rst)" in error["message"], error)
             result[name] = dict(code=error["code"], location=error["primary"])
@@ -143,7 +143,7 @@ def run(work, compiler, size):
     report.update(params=params)
     controls(work, compiler, samples, params)
     write_rows(work, (dict(inputs=p, expect=e) for p, e in events), "events.jsonl")
-    req = dict(version=1, top="scan.xdl", libs=["async_slot.xdl", "pick.xdl"],
+    req = dict(version=1, top="scan.xum", libs=["async_slot.xum", "pick.xum"],
                library_roots=[str(LIB)], params=params, emit=EMIT, events="events.jsonl")
     for kind in ("plain", "typed"):
         for name in (req["top"], *req["libs"]):

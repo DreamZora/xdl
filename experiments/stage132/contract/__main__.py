@@ -16,7 +16,7 @@ def check(work, binary, static):
     copytree(Path("stdlib/std"), work / "stdlib/std")
     run = isolated_run(work, binary, runtime=() if static else RUNTIME)
     for top in ("routing", "coefficients"):
-        src = f"{top}.xdl"
+        src = f"{top}.xum"
         contract = f"{top}.json"
         copyfile(HERE.parent / src, work / src)
         copyfile(HERE / contract, work / contract)
@@ -24,18 +24,18 @@ def check(work, binary, static):
         base = ("memory", src, *flags)
         cmd = (*base, "--check", contract)
         inventory = json.loads(run(*base))
-        require(inventory["format"] == "xdl-memory-v1", inventory)
+        require(inventory["format"] == "xumi-memory-v1", inventory)
         bank, = inventory["banks"]
         intent = json.loads((work / contract).read_text())
         require(bank["path"] == intent["banks"][0]["path"], bank)
         original = run(*cmd)
         passed = json.loads(original)
-        require(passed == dict(format="xdl-memory-check-v1", top=top, scope="logical",
+        require(passed == dict(format="xumi-memory-check-v1", top=top, scope="logical",
                                status="matched", checked=1, missing=[], uncovered=[], differences=[]), passed)
         if top == "routing":
             vectors = "routing.jsonl"
             copyfile(HERE.parent / vectors, work / vectors)
-            leaf = work / "lib/trial/typed_table.xdl"
+            leaf = work / "lib/trial/typed_table.xum"
             mutations = [
                 (leaf, "read_new(", "read_old(", "read", 9),
                 (leaf, "we, mask)", "we)", "write", 10),

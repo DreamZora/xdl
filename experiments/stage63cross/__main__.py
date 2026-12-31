@@ -7,9 +7,9 @@ from pathlib import Path
 import shutil
 import subprocess
 
-from xdl_tools.coverage import require
-from xdl_tools.extensions import resolve
-from xdl_tools.project import digest
+from xumi_tools.coverage import require
+from xumi_tools.extensions import resolve
+from xumi_tools.project import digest
 
 from ..mac.__main__ import command, interface
 from ..mac.oracle import FAULTS, INPUTS, OUTPUTS, chain
@@ -45,11 +45,11 @@ def simulate_export(work, case, fmt, rtl, fault=None):
 def logic(work, exe, name, build, case):
     work.mkdir()
     edits.prepare(work)
-    cmd = [*command(exe, "Mac2"), "--timing", "board.xdlt"]
+    cmd = [*command(exe, "Mac2"), "--timing", "board.xumt"]
     if name != "scene":
-        cmd += ["--timing", "reset.xdlt"]
+        cmd += ["--timing", "reset.xumt"]
     if name == "input":
-        (work/"reset.xdlt").write_text(edits.INPUT)
+        (work/"reset.xumt").write_text(edits.INPUT)
     (work/"samples.jsonl").write_text(vectors_text(case))
     args = ["--sim", "samples.jsonl"]
     trace = run(work, *cmd, *args)
@@ -66,7 +66,7 @@ def logic(work, exe, name, build, case):
         "clear": ("Mac1", "reg held: uint[8] = 0", "reg held: uint[8] = 1", (1, "weight0", 1)),
         "bypass": FAULTS["bypass_neighbor"],
     }.items():
-        path = work/f"{module}.xdl"
+        path = work/f"{module}.xum"
         old = path.read_text()
         path.write_text(edit(old, before, after))
         index, pin, actual = first

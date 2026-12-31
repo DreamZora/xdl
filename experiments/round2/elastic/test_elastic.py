@@ -67,7 +67,11 @@ class ElasticTrials(unittest.TestCase):
                         boundary(work, spec, top)
                     for source in spec.SOURCES:
                         (work / source.name).write_bytes(source.read_bytes())
-                    self.assertEqual(result["source"], footprint(work, spec, top, explicit))
+                    observed = footprint(work, spec, top, explicit)
+                    # Line counts and digests are indexed by the original source filenames.
+                    for field in ("lines", "sha256"):
+                        observed[field] = {Path(k).with_suffix(".xdl").name: v for k, v in observed[field].items()}
+                    self.assertEqual(result["source"], observed)
                     self.assertEqual(result["samples"], len(rows))
                     self.assertEqual(result["coverage"], counts)
                     self.assertEqual(result["vectors_sha256"], vector_hash(rows))

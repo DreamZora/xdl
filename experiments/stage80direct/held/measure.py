@@ -14,9 +14,11 @@ from time import perf_counter_ns
 
 from experiments.stage80direct import ORIGINAL, prepare_snapshot
 from experiments.stage80pre import judge
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 
-HERE = Path(__file__).resolve().parent
+from experiments.holdout import original
+
+HERE = original(Path(__file__).resolve().parents[1]) / "held"
 TOPS = {"explicit": judge.BASE, "select": HERE / "select/Exposure.xdl",
         "decode": HERE / "decode/Exposure.xdl"}
 ORDERS = list(permutations(TOPS))

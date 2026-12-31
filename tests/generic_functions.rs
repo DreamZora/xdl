@@ -1,7 +1,7 @@
 #![cfg(all(feature = "pure-functions", feature = "named-data"))]
 
 use std::collections::BTreeMap;
-use xdl::{
+use xumi::{
     compile,
     project::Project,
     sim::{Interpreter, Values},
@@ -15,7 +15,7 @@ const PICK: &str = "module choose(in x:Item,in y:Item,in bad:Other,in use_x:bit,
 }";
 
 fn reject(text: &str, code: &str, token: &str) {
-    let err = compile("test.xdl", text, &Values::new()).unwrap_err();
+    let err = compile("test.xum", text, &Values::new()).unwrap_err();
     let at = err.at;
     assert_eq!(err.code, code, "{text}: {err:?}");
     let line = text.lines().nth(at.line - 1).unwrap();
@@ -118,9 +118,9 @@ fn a_forwarded_word_can_widen_without_touching_a_record_or_enum() {
     let mut project = Project::default();
     for width in [1u32, 65, 3, 1] {
         let params = Values::from([("W".into(), width.into())]);
-        let files = BTreeMap::from([("m.xdl".to_owned(), source.to_owned())]);
-        let hot = project.build(&files, "m.xdl", &params).unwrap();
-        let cold = Project::default().build(&files, "m.xdl", &params).unwrap();
+        let files = BTreeMap::from([("m.xum".to_owned(), source.to_owned())]);
+        let hot = project.build(&files, "m.xum", &params).unwrap();
+        let cold = Project::default().build(&files, "m.xum", &params).unwrap();
         assert_eq!(hot.dump(), cold.dump());
         for fmt in ["sv", "v", "rtlil", "gates"] {
             assert_eq!(
@@ -145,15 +145,15 @@ fn a_forwarded_word_can_widen_without_touching_a_record_or_enum() {
             assert_eq!(got["named"], 1u8.into());
         }
         let bad = BTreeMap::from([(
-            "m.xdl".to_owned(),
+            "m.xum".to_owned(),
             source.replace("choose[P=sint", "choose[P=uint"),
         )]);
         assert_eq!(
-            project.build(&bad, "m.xdl", &params).unwrap_err().code,
+            project.build(&bad, "m.xum", &params).unwrap_err().code,
             "E_CONSTRAINT"
         );
         assert_eq!(
-            project.build(&files, "m.xdl", &params).unwrap().dump(),
+            project.build(&files, "m.xum", &params).unwrap().dump(),
             cold.dump()
         );
     }
@@ -172,7 +172,7 @@ fn array_payloads_and_loop_local_widths_remain_distinct() {
         drive q=piece[2]
         drive pixel=viewed[1]
     }";
-    let d = compile("m.xdl", source, &Values::new()).unwrap();
+    let d = compile("m.xum", source, &Values::new()).unwrap();
     let mut sim = Interpreter::new(&d).unwrap();
     for i in 0..16u8 {
         let got = sim
@@ -201,10 +201,10 @@ fn module_bindings_and_equal_carriers_cannot_leak_between_calls() {
     let build = |p: &mut Project, text: &str| {
         p.build(
             &BTreeMap::from([
-                ("top.xdl".to_owned(), top.to_owned()),
-                ("pair.xdl".to_owned(), text.to_owned()),
+                ("top.xum".to_owned(), top.to_owned()),
+                ("pair.xum".to_owned(), text.to_owned()),
             ]),
-            "top.xdl",
+            "top.xum",
             &Values::new(),
         )
     };
@@ -223,7 +223,7 @@ fn both_type_and_data_arguments_share_the_parser_depth_limit() {
             open.repeat(n),
             close.repeat(n)
         );
-        compile("depth.xdl", &text, &Values::new())
+        compile("depth.xum", &text, &Values::new())
     };
     check(96, "relay[T=bit](", ")").unwrap();
     assert_eq!(
@@ -245,7 +245,7 @@ fn a_graph_of_generic_calls_shares_the_expansion_budget() {
         ));
     }
     let text = format!("module m(in a:bit,out q:bit){{{body} drive q=a}}");
-    let e = compile("expanded.xdl", &text, &Values::new()).unwrap_err();
+    let e = compile("expanded.xum", &text, &Values::new()).unwrap_err();
     assert_eq!(e.code, "E_LIMIT");
     assert!(e.message.contains("function expansion"));
 }

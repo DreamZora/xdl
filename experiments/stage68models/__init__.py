@@ -5,8 +5,8 @@ from pathlib import Path
 import re
 
 from extensions.ice40.ram import arcs
-from xdl_tools.coverage import require
-from xdl_tools.project.manifest import digest
+from xumi_tools.coverage import require
+from xumi_tools.project.manifest import digest
 from .sources import SPEC
 
 HERE = Path(__file__).resolve().parent

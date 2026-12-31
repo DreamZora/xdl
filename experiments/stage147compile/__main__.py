@@ -26,9 +26,9 @@ ROUNDS = 12
 
 def cases():
     for width in [64, 512]:
-        yield f'mac{width}', 'stage143perf/accumulate.xdl', dict(W=width), 'sim', list(mac(width, 'sim'))
-    yield 'mask', 'stage144/Trial.xdl', dict(N=64), 'sim', list(masked(64))
-    yield 'dual', 'stage143memory/snapshot.xdl', {}, 'events', [
+        yield f'mac{width}', 'stage143perf/accumulate.xum', dict(W=width), 'sim', list(mac(width, 'sim'))
+    yield 'mask', 'stage144/Trial.xum', dict(N=64), 'sim', list(masked(64))
+    yield 'dual', 'stage143memory/snapshot.xum', {}, 'events', [
         dict(inputs=pins, expect=values(bits)) for pins, bits in snapshot()]
 
 
@@ -71,7 +71,7 @@ def collect(root, old, new, cpus, dual_tail=False):
     workloads = {name: fixtures(root, name, src, params, mode, rows)
                  for name, src, params, mode, rows in cases() if not dual_tail or name == "dual"}
     for label, build in [('a', old), ('b', new), ('r', old)]:
-        copy(build / 'xdl', root / label)
+        copy(build / 'xumi', root / label)
         copy(build / 'examples/engine_reuse', root / (label + '-probe'))
     schedules = list(permutations('abr'))
     for window, cpu in enumerate(cpus):

@@ -25,12 +25,12 @@
 
 | 实现 | 改动集中在哪里 | 导出的 SV |
 | --- | --- | --- |
-| [XDL](../experiments/hdl_history/Trial.xdl) | `pos`、`nat`、`bool` 区分位宽、额外级数和布局；生成零次或多次，用 `array_collect` 组成下一状态 | 按配置展开，`mix` 是 42 位 `slots`，寄存器、拼接、驱动都带源行列 |
+| [XDL](https://github.com/DreamZora/xdl/blob/v0.1.0a1/experiments/hdl_history/Trial.xdl) | `pos`、`nat`、`bool` 区分位宽、额外级数和布局；生成零次或多次，用 `array_collect` 组成下一状态 | 按配置展开，`mix` 是 42 位 `slots`，寄存器、拼接、驱动都带源行列 |
 | [Chisel](../experiments/hdl_history/chisel/Trial.scala) | 一个 `if` 决定布局，`ShiftRegister` 直接接受深度、复位值和使能，最接近这道题的操作 | 按配置展开，三级各 14 位，保留 Scala 行列 |
 | [SpinalHDL](../experiments/hdl_history/spinal/Trial.scala) | `ClockDomain` 组合复位和清空，`foldLeft` 逐级应用 `RegNextWhen` | 按配置展开，寄存器名随链长重复 `regNextWhen` |
 | [Veryl](../experiments/hdl_history/veryl/history.veryl) | 参数化数组、`always_ff` 与循环；移动标志只改拼接，复位和清空各写一次清零循环 | 保留 `W`、`EXTRA`、`TAG_MSB` 和数组，交付后可由 SV 调用方改参 |
 
-这份 [XDL 延时组件](../stdlib/std/delay.xdl)在无效拍把输出数据清零，不能直接把题目的 `valid` 接到它的 `valid_in`。显式实现既保留无效拍数据，也不引入额外的有效位。XDL 的 [`nat` 和 `bool`](stage-158-params.md) 已经免去“数量加一、开关用整数编码”的约定；本轮 `W=0`、`EXTRA=-1`、`TAG_MSB=1` 均报 `E_PARAM`，未生成 SV。没有用这三条 XDL 命令评价其他语言的参数诊断。
+这份 [XDL 延时组件](https://github.com/DreamZora/xdl/blob/v0.1.0a1/stdlib/std/delay.xdl)在无效拍把输出数据清零，不能直接把题目的 `valid` 接到它的 `valid_in`。显式实现既保留无效拍数据，也不引入额外的有效位。XDL 的 [`nat` 和 `bool`](stage-158-params.md) 已经免去“数量加一、开关用整数编码”的约定；本轮 `W=0`、`EXTRA=-1`、`TAG_MSB=1` 均报 `E_PARAM`，未生成 SV。没有用这三条 XDL 命令评价其他语言的参数诊断。
 
 ### 同样大小的电路，仍然可能是错的
 
@@ -45,7 +45,7 @@
 
 两个故障分别注入，位置均从第 1 拍开始数，四份实现的首差一致。反转条件后仍是合法的硬件，编译器不知道布局意图。**若测试只看宽度、面积或只在使能时清空，就会漏掉真正的问题。**
 
-在 `mix` 上，`xdl diff --state slots` 显示第 2 拍寄存器已经写错，输出到第 4 拍才暴露。沿着第 4 拍 `frame` 的位 13 反查三拍，`xdl trace` 在正确版找到[第 11 行](../experiments/hdl_history/Trial.xdl#L11)的 `data`，错版则经过第 9 行取到 `valid`。这条路径能说明错值来自哪里；哪种布局正确仍由独立题面决定。
+在 `mix` 上，`xdl diff --state slots` 显示第 2 拍寄存器已经写错，输出到第 4 拍才暴露。沿着第 4 拍 `frame` 的位 13 反查三拍，`xdl trace` 在正确版找到[第 11 行](https://github.com/DreamZora/xdl/blob/v0.1.0a1/experiments/hdl_history/Trial.xdl#L11)的 `data`，错版则经过第 9 行取到 `valid`。这条路径能说明错值来自哪里；哪种布局正确仍由独立题面决定。
 
 另用 Veryl 生成的 `base.sv`，只在 SV 实例处覆盖三项参数，重放 `mix` 的 513 个观察点，逐个等于已验收的 `mix.sv`。本题中另外三份导出已经是具体宽度。若客户只能拿到 RTL，这个差异比多等几毫秒更重要。
 
@@ -124,7 +124,7 @@ XDL 常驻仍最快，Veryl CLI 在这里快于两个常驻 JVM。XDL 常驻比�
 | 五路仲裁 | 10 → 5 | 23 → 28 | 34 → 33 | 11.869 → 10.539 |
 | 17 位三级满槽替换 FIFO | 53 → 53 | 78 → 78 | 80 → 80 | 6.931 → 7.197 |
 
-[原仲裁](../experiments/stage94/xdl/arb.xdl)分别保存跳过掩码和被锁定的请求；[库版](../stdlib/std/stream/arbitrate.xdl)用一个优先掩码表示受阻保持或交付后轮转。此题只观察 grant，未用的载荷通路会被消去。五路库版打包后略小，但内部最慢路径 10.539 ns 仍长于 Chisel 的 8.859 和 SpinalHDL 的 8.320，短于 Veryl 的 11.680。两路反而出现面积更小、路径更长的取舍。三种子和自由引脚不足以断言普遍优劣。
+[原仲裁](https://github.com/DreamZora/xdl/blob/v0.1.0a1/experiments/stage94/xdl/arb.xdl)分别保存跳过掩码和被锁定的请求；[库版](https://github.com/DreamZora/xdl/blob/v0.1.0a1/stdlib/std/stream/arbitrate.xdl)用一个优先掩码表示受阻保持或交付后轮转。此题只观察 grant，未用的载荷通路会被消去。五路库版打包后略小，但内部最慢路径 10.539 ns 仍长于 Chisel 的 8.859 和 SpinalHDL 的 8.320，短于 Veryl 的 11.680。两路反而出现面积更小、路径更长的取舍。三种子和自由引脚不足以断言普遍优劣。
 
 ## 两时钟记录器：增加字段后，哪里最容易出错？
 
@@ -137,7 +137,7 @@ XDL 常驻仍最快，Veryl CLI 在这里快于两个常驻 JVM。XDL 常驻比�
 
 第 45 步从零起计，`last` 应为 1，实为 0。[注错方式](../experiments/stage136/faults.py)并不完全相同：两份 Scala 稿本来整条连接，必须先拆成逐字段赋值才会遗漏。这里能比较具体错稿何时暴露，不能推断哪门语言更容易写错。
 
-**XDL 最值得采用的变化是让 FIFO 直接传记录。** 本次又把 `error` 和 `last` 两个同宽字段的声明对调。[手切位号版](../experiments/stage136/xdl/after/Trial.xdl)仍能编译，原生事件 40 首次出错；[类型化版](../experiments/stage136/xdl/typed/Trial.xdl)在重排后通过 6,240 个事件及 3,120 步 SV。旧的内部探针布局被 `memory --check` 判为不匹配，传入裸位串或另一同宽记录则在生成前拒绝。[重排与回退记录](measurements/hdl-2026-12-30/typed.json)
+**XDL 最值得采用的变化是让 FIFO 直接传记录。** 本次又把 `error` 和 `last` 两个同宽字段的声明对调。[手切位号版](https://github.com/DreamZora/xdl/blob/v0.1.0a1/experiments/stage136/xdl/after/Trial.xdl)仍能编译，原生事件 40 首次出错；[类型化版](https://github.com/DreamZora/xdl/blob/v0.1.0a1/experiments/stage136/xdl/typed/Trial.xdl)在重排后通过 6,240 个事件及 3,120 步 SV。旧的内部探针布局被 `memory --check` 判为不匹配，传入裸位串或另一同宽记录则在生成前拒绝。[重排与回退记录](measurements/hdl-2026-12-30/typed.json)
 
 | 升级后 | FF 位 | LUT4 | LC | 全局缓冲 | 源域 / 目的域最慢内部建立路径 ns |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -161,7 +161,7 @@ XDL 多出的两位来自[异步 FIFO 指针编码](stage-136-compare.md)，不�
 
 **XDL：修改前后可以用同一套硬件对象检查。** 新题实测了 `diff`、`trace`，双时钟题实测了内部布局合同。另有[按实例预览未保存改动](stage-162.md)、[反馈式测试](stage-146.md)、[定向变异检查](stage-163.md)和[存储实现选择](stage-149.md)。对外提交验证逻辑又是另一件事：[XDL 验证 IR](stage-127.md)独立于硬件，不能把本机 `--verify` 通过说成导出的 RTL 自动带有监测器；Chisel 的[验证层](https://github.com/chipsalliance/chisel/blob/v7.17.0/docs/src/explanations/layers.md#L171-L249)能让 SV 工程按文件或宏启用相应逻辑。
 
-[技能试验](xdl-skill-edits.md)只比较 XDL 内部的不同指导方式。本轮公开题重放和新题实现没有按相同模型、文档权限、时间预算和隐藏题随机交错独立作答。不能依据毫秒数给 AI 首稿正确率、总修改时间或人工效率排名。
+[技能试验](xumi-skill-edits.md)只比较 XDL 内部的不同指导方式。本轮公开题重放和新题实现没有按相同模型、文档权限、时间预算和隐藏题随机交错独立作答。不能依据毫秒数给 AI 首稿正确率、总修改时间或人工效率排名。
 
 ## 下一步最值得做的三次修改
 

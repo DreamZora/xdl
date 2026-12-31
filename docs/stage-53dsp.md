@@ -1,24 +1,24 @@
 # 53d　用原版 nextpnr 实现 UP5K 一拍乘法并复查 DSP 时序
 
-**优先选择 `cluster`。** [原始 Product](../experiments/stage51timing/Product.xdl) 的上升沿 n 采样两个 8 位输入，n+1 沿后交付完整 16 位乘积。每拍可接受下一对，同步高复位清空全部 32 个寄存器并取消在途结果。保留同一份 16×16 组合模式的 SB_MAC16 和外部寄存器，只加位置约束。无符号和补码的内部建立裕量均为 **+3.873 ns**。允许改变 DSP 模式时，`dual` 用双 8×8 的低半部，均为 **+5.723 ns**。
+**优先选择 `cluster`。** [原始 Product](../experiments/stage51timing/Product.xum) 的上升沿 n 采样两个 8 位输入，n+1 沿后交付完整 16 位乘积。每拍可接受下一对，同步高复位清空全部 32 个寄存器并取消在途结果。保留同一份 16×16 组合模式的 SB_MAC16 和外部寄存器，只加位置约束。无符号和补码的内部建立裕量均为 **+3.873 ns**。允许改变 DSP 模式时，`dual` 用双 8×8 的低半部，均为 **+5.723 ns**。
 
-## 从 XDL 重建
+## 从 Xumi 重建
 
 使用[固定的 iCE40 环境](stage-51timing.md)、Python 3.11+ 和默认 Rust release 程序。无需安装 nextpnr 补丁。对可信工具与输入执行以下命令。
 
 ```sh
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 work=$(mktemp -d)
-src=experiments/stage51timing/Product.xdl
+src=experiments/stage51timing/Product.xum
 target=experiments/stage52mapping/up5k.toml
-python3 -m xdl_tools mapping "$src" --target "$target" --require product --out "$work/map"
-python3 -m xdl_tools mapping "$src" --target "$target" --require product --out "$work/map" --check
+python3 -m xumi_tools mapping "$src" --target "$target" --require product --out "$work/map"
+python3 -m xumi_tools mapping "$src" --target "$target" --require product --out "$work/map" --check
 cfg=experiments/stage53dsp/product.toml
-python3 -m xdl_tools iceproduct "$work/map/mapped.json" --target "$cfg" --layout cluster --out "$work/near"
-python3 -m xdl_tools iceproduct "$work/map/mapped.json" --target "$cfg" --layout cluster --out "$work/near" --check
+python3 -m xumi_tools iceproduct "$work/map/mapped.json" --target "$cfg" --layout cluster --out "$work/near"
+python3 -m xumi_tools iceproduct "$work/map/mapped.json" --target "$cfg" --layout cluster --out "$work/near" --check
 ```
 
-先用 [mapping](stage-52mapping.md) 核对源文件、目标与实际硬块，再用 [iceproduct](../xdl_tools/iceproduct/__main__.py) 处理 Yosys 映射后的 JSON。后者只认[目标清单](../experiments/stage53dsp/product.toml)规定的端口与[实际寄存、位序、扩展、模式和布线](../xdl_tools/iceproduct/__init__.py)。它不能凭独立的 JSON 证明对应哪份源码。补码版本将源中唯一的 `umul` 改为 `smul` 并从头重建。在独立新目录使用 `--layout auto` 复现无约束结果，或 `--layout dual` 使用另一种原语配置。
+先用 [mapping](stage-52mapping.md) 核对源文件、目标与实际硬块，再用 [iceproduct](../xumi_tools/iceproduct/__main__.py) 处理 Yosys 映射后的 JSON。后者只认[目标清单](../experiments/stage53dsp/product.toml)规定的端口与[实际寄存、位序、扩展、模式和布线](../xumi_tools/iceproduct/__init__.py)。它不能凭独立的 JSON 证明对应哪份源码。补码版本将源中唯一的 `umul` 改为 `smul` 并从头重建。在独立新目录使用 `--layout auto` 复现无约束结果，或 `--layout dual` 使用另一种原语配置。
 
 `setup.json` 记录实际原语、各结果位最慢路径、总裕量和产物摘要。`paths.json` 逐项保留引脚与分段延迟。原工具的 `report.json` 保持 `fmax = {}`。退出 0 表示内部建立时间满足目标，1 表示有违例，2 表示输入、工具、覆盖或重建检查失败。带 `--check` 在新临时目录重建，逐字节比较网表、布线、ASC、原始报告、SDF 和两份计算结果。失败目录可能留有诊断产物，应检查退出码。引脚自动分配，`test.asc` 仅用于数字验证。
 
@@ -39,7 +39,7 @@ UP5K-SG48，20,000 ps。先试验后[固定验收条件](../experiments/stage53d
 
 ## 逐路径重算
 
-[原版 nextpnr 的端口分类](https://github.com/YosysHQ/nextpnr/blob/9715a1d56580d0652b4a90d58eb4096ba537e3ce/ice40/arch.cc#L1022-L1031)漏掉了组合贯通路径。[独立计算](../xdl_tools/iceproduct/timing.py)读取真实布线网表、原版 SDF 和[同一模式的 IceStorm 数据](https://github.com/YosysHQ/icestorm/blob/3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7/icefuzz/timings_up5k.txt#L11594)。逐位核对 16 个发起和 16 个捕获寄存器、时钟、扩展、结果脚、模式及目标位置。所有寄存器的全局时钟插入延迟均为 927 ps，发起与捕获端相消。遇到非均匀延迟会拒绝。
+[原版 nextpnr 的端口分类](https://github.com/YosysHQ/nextpnr/blob/9715a1d56580d0652b4a90d58eb4096ba537e3ce/ice40/arch.cc#L1022-L1031)漏掉了组合贯通路径。[独立计算](../xumi_tools/iceproduct/timing.py)读取真实布线网表、原版 SDF 和[同一模式的 IceStorm 数据](https://github.com/YosysHQ/icestorm/blob/3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7/icefuzz/timings_up5k.txt#L11594)。逐位核对 16 个发起和 16 个捕获寄存器、时钟、扩展、结果脚、模式及目标位置。所有寄存器的全局时钟插入延迟均为 927 ps，发起与捕获端相消。遇到非均匀延迟会拒绝。
 
 用无符号 `cluster` 第 15 位为例，逐段相加为 1,390 ps 时钟到输出、2,847 ps 入线、7,703.28 ps DSP 内部 B[1] 到 O[15]、2,952 ps 出线和 1,234 ps 建立时间。慢角取上升、下降较大值，每条 DSP 弧向上取整，总计 16,127 ps。该口径比 nextpnr 的整数截断保守 0～1 ps。补码 16×16 高位重复接到符号位，计入全部 280 条有效路径，其余三种各 204 条。也保留库中 B 奇数位到前一输出位的物理弧。
 
@@ -61,8 +61,8 @@ UP5K-SG48，20,000 ps。先试验后[固定验收条件](../experiments/stage53d
 python3 -m unittest discover -s experiments/stage53dsp -t .
 work=$(mktemp -d)
 patched=target/p53/db/rebuild/build/nextpnr-ice40
-model="${XDL_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v"
-python3 -m experiments.stage53dsp --compiler target/release/xdl --patched "$patched" \
+model="${XUMI_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v"
+python3 -m experiments.stage53dsp --compiler target/release/xumi --patched "$patched" \
   --jobs 6 --out "$work/dsp" --compare
 python3 -m experiments.stage53dsp.faults --build "$work/dsp" > "$work/faults.json"
 cmp "$work/faults.json" experiments/stage53dsp/faults.json

@@ -39,14 +39,14 @@ def run(task, out, quick, orc):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--quick", action="store_true")
-    parser.add_argument("--orc", type=Path, help="normal LLVM-enabled xdl, separate from widths")
+    parser.add_argument("--orc", type=Path, help="normal LLVM-enabled xumi, separate from widths")
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--out", type=Path, help="new or empty output directory")
     args = parser.parse_args()
     if args.jobs < 1 or (not args.quick and not args.orc):
         parser.error("positive --jobs required, full runs also require --orc")
     orc = args.orc.resolve(strict=True) if args.orc else None
-    files = {"compiler": ROOT/"target/release/xdl", "candidate": compiler(False)}
+    files = {"compiler": ROOT/"target/release/xumi", "candidate": compiler(False)}
     if orc:
         files.update(orc=orc, candidate_orc=compiler(True))
     if not all(p.is_file() for p in files.values()):

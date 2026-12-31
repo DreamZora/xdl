@@ -30,7 +30,7 @@ def diagnostic(edit, d, modern):
             calls = (f"partition(value={value}, stride=4) called at {6+moved}:16",
                      f"groups(quantity={value}) called at {1+moved}:48")
             require(all(site in d["message"] for site in calls), d)
-    require("array.xdl:8:18" in d["message"], d)
+    require("array.xum:8:18" in d["message"], d)
 
 
 def checked(compiler, modern):

@@ -2,7 +2,7 @@
 //! Independent writes can share one packed result, including in children.
 //! The optimization must not turn non-independent writes into a parallel update.
 use std::collections::BTreeMap;
-use xdl::{project::Project, sim::Values};
+use xumi::{project::Project, sim::Values};
 
 fn row(pairs: &[(&str, u32)]) -> Values {
     pairs
@@ -13,7 +13,7 @@ fn row(pairs: &[(&str, u32)]) -> Values {
 
 #[test]
 fn balanced_result_keeps_generated_probe_coordinates_across_sessions() {
-    let text = include_str!("../experiments/stage144/Trial.xdl");
+    let text = include_str!("../experiments/stage144/Trial.xum");
     let mut project = Project::default();
     for n in [4u32, 5, 4] {
         let build = project
@@ -66,11 +66,11 @@ fn writes_that_depend_on_intermediate_results_keep_priority_and_layout() {
         drive prior=pack(b)
         drive q=pack(g)
     }";
-    let d = xdl::compile("patch", source, &Values::new()).unwrap();
+    let d = xumi::compile("patch", source, &Values::new()).unwrap();
     for retained in ["b", "c", "f"] {
         assert!(d.signals.iter().any(|s| s.name == retained));
     }
-    let mut sim = xdl::sim::Interpreter::new(&d).unwrap();
+    let mut sim = xumi::sim::Interpreter::new(&d).unwrap();
     for k in 0..8 {
         let got = sim.step(&row(&[("raw", 0xabcd), ("k", k)])).unwrap().after;
         assert_eq!(got["prior"], 0xa3c1u32.into());
@@ -146,7 +146,7 @@ fn noncontiguous_writes_preserve_unknown_gaps_and_independent_masks() {
     let plan = b
         .probed_simulation_plan(&["Cold.first".into(), "Cold.second".into()])
         .unwrap();
-    let check = |mut sim: xdl::sim::EventInterpreter<'_>| {
+    let check = |mut sim: xumi::sim::EventInterpreter<'_>| {
         for clk in [0, 1] {
             let bits = sim.event_bits(&row(&[("clk", clk)])).unwrap();
             let mut k = if clk == 1 { (1 << 18) - 1u32 } else { 0 };

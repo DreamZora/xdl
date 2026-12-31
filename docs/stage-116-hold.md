@@ -4,9 +4,9 @@
 
 ## 第三轮：反压和告警沿相反方向传递
 
-[测量工程](../experiments/stage116hold/meter/group.xdl)串联两个[缓存级](../experiments/stage116hold/meter/row.xdl)。每级正向交付有效位、标签、测量值和偏置，反向传递独立的接收许可和告警。顶层接口叫 `Sample`，子模块叫 `Record`，字段声明顺序也不同。每级独立存储一个词，首个样本最早两拍后交付。同步高复位取消在途项，组合告警仍可观察。
+[测量工程](../experiments/stage116hold/meter/group.xum)串联两个[缓存级](../experiments/stage116hold/meter/row.xum)。每级正向交付有效位、标签、测量值和偏置，反向传递独立的接收许可和告警。顶层接口叫 `Sample`，子模块叫 `Record`，字段声明顺序也不同。每级独立存储一个词，首个样本最早两拍后交付。同步高复位取消在途项，组合告警仍可观察。
 
-```xdl
+```xumi
 inst first = row[W = W](clk = clk, rst = rst)
 inst last = row[W = W](clk = clk, rst = rst)
 connect feed -> first.a
@@ -14,7 +14,7 @@ connect first.b -> last.a
 connect last.b -> view
 ```
 
-[逐字段写法](../experiments/stage116hold/meter/plain.xdl)每段要维护六个字段，两版均显式连接时钟与复位。基线准备时 `accept` 是保留字，改用 `open_slot` 后封存。候选 `ebddfc5a` 首次接入通过。每档 267 拍，检查 266 次沿前和 267 次沿后。三档共接受 387 项、交付 374 项、复位取消 13 项，末次均排空。每档原版和成组版的四种输出经 Yosys 0.52 `synth -flatten -noabc` 后得到同一组统计：
+[逐字段写法](../experiments/stage116hold/meter/plain.xum)每段要维护六个字段，两版均显式连接时钟与复位。基线准备时 `accept` 是保留字，改用 `open_slot` 后封存。候选 `ebddfc5a` 首次接入通过。每档 267 拍，检查 266 次沿前和 267 次沿后。三档共接受 387 项、交付 374 项、复位取消 13 项，末次均排空。每档原版和成组版的四种输出经 Yosys 0.52 `synth -flatten -noabc` 后得到同一组统计：
 
 | 每个补码字段位宽 | 接受 / 交付 / 取消 | 受阻拍数 | 触发器位 / 组合单元 / 组合级数 |
 | --- | ---: | ---: | ---: |
@@ -28,7 +28,7 @@ connect last.b -> view
 
 ## 第四轮：把一条路径改为直通，另一条经过已有模块
 
-[原模块](../experiments/stage116hold/edit/router.xdl)在隐藏要求的第 1 组即失败：`main_code` 应为 5，实际为 0。两份独立首稿都把蓝路直连主站，红路经过唯一的 `swapper` 子实例送到备用站。分别核对 16 种红路编码和 256 种控制组合，共 4,096 组。蓝路编码由独立公式确定，未穷举红蓝编码的所有组合。
+[原模块](../experiments/stage116hold/edit/router.xum)在隐藏要求的第 1 组即失败：`main_code` 应为 5，实际为 0。两份独立首稿都把蓝路直连主站，红路经过唯一的 `swapper` 子实例送到备用站。分别核对 16 种红路编码和 256 种控制组合，共 4,096 组。蓝路编码由独立公式确定，未穷举红蓝编码的所有组合。
 
 | 写法 | 首稿通过 | 修复 | 增行 / 删行 | 越界改动 | 交卷秒数 |
 | --- | ---: | ---: | ---: | ---: | ---: |

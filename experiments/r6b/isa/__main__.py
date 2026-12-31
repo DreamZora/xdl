@@ -1,4 +1,4 @@
-"""Replay the frozen R3 corpus through actual old and pipelined XDL cores."""
+"""Replay the frozen R3 corpus through actual old and pipelined Xumi cores."""
 import argparse
 from collections import Counter
 import json
@@ -82,7 +82,7 @@ def check(engines, linker, quick):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--orc", type=Path, help="also require explicit ORC")
     cli.add_argument("--quick", action="store_true", help="only run fast profile and short program")
     cli.add_argument("--json", type=Path)

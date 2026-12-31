@@ -1,12 +1,12 @@
 # 泛型流的时序切断与同步 RAM 队列
 
-[带编号的控制命令](relay.xdl)经过双向切断和三项 RAM。先让接收端暂停到两处都填满。第 14 拍恢复时，RAM 交付首笔 19 同时从切断级补入一笔，`used` 仍是 3，`lines` 从 0 变为 3。源端这一沿仍不能送入 54，要到第 15 拍才可重试成功。
+[带编号的控制命令](relay.xum)经过双向切断和三项 RAM。先让接收端暂停到两处都填满。第 14 拍恢复时，RAM 交付首笔 19 同时从切断级补入一笔，`used` 仍是 3，`lines` 从 0 变为 3。源端这一沿仍不能送入 54，要到第 15 拍才可重试成功。
 
-从仓库根试跑，只需 `xdl`：
+从仓库根试跑，只需 `xumi`：
 
 ```sh
 d=experiments/stage148queue
-target/release/xdl "$d/relay.xdl" --library-root "$d/lib" --sim "$d/short.jsonl"
+target/release/xumi "$d/relay.xum" --library-root "$d/lib" --sim "$d/short.jsonl"
 ```
 
 ## 验收合同
@@ -23,7 +23,7 @@ target/release/xdl "$d/relay.xdl" --library-root "$d/lib" --sim "$d/short.jsonl"
 宿主依赖 Linux、Python 3.11+、bubblewrap、Yosys 0.52、Icarus 12.0 和 vvp。编译器在隔离目录只读工程、激励与显式库根。第一条复测当前试用根；第二条在正式收录后改用安装目录中的 `std.stream`，同时核对静态 ORC。两条都以现有位串版 `std.flow.cut_ready` 和 `std.queues.sync_fifo` 为对照。
 
 ```sh
-python3 -m experiments.stage148queue target/release/xdl
+python3 -m experiments.stage148queue target/release/xumi
 python3 -m experiments.stage148queue "$jit" --static-orc --library-root stdlib
 ```
 

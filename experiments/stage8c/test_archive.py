@@ -35,7 +35,7 @@ class Archive(unittest.TestCase):
             for engine in ("implicit", "orc"):
                 self.assertIn(": E_TARGET:", value["interpreter"][engine])
             hw = value["hardware"]
-            self.assertEqual(hw["sources"], {s.name: digest(s) for s in d.sources})
+            self.assertEqual(hw["sources"], {s.with_suffix(".xdl").name: digest(s) for s in d.sources})
             self.assertEqual(set(hw["checks"]), set(FORMATS))
             self.assertEqual(set(hw["outputs"]), set(FORMATS))
             self.assertEqual(len({v["mapped_async"] for v in hw["checks"].values()}), 1)
@@ -49,7 +49,7 @@ class Archive(unittest.TestCase):
         for key, (design, file, before, after, fault) in FAULTS.items():
             case = self.results["faults"][key]
             self.assertEqual((case["project"], case["file"], case["before"], case["after"]),
-                             (design.name, file, before, after))
+                             (design.name, Path(file).with_suffix(".xdl").name, before, after))
             n, name, want, got = fault
             self.assertIn(f"E_MISMATCH: event {n} signal={name} expected={want} actual={got}",
                           case["interpreter"]["first"])

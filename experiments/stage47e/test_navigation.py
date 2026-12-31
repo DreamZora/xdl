@@ -6,24 +6,24 @@ from experiments.editor.test_server import LspClient, span
 class Session(LspClient):
     def setUp(self):
         super().setUp()
-        self.top = self.root / "Top.xdl"
-        self.left = self.root / "left.xdl"
-        self.right = self.root / "right.xdl"
-        self.leaf = self.root / "Cell.xdl"
-        self.index = self.root / "lib.xdl"
+        self.top = self.root / "Top.xum"
+        self.left = self.root / "left.xum"
+        self.right = self.root / "right.xum"
+        self.leaf = self.root / "Cell.xum"
+        self.index = self.root / "lib.xum"
         self.body = 'module Cell(in d:bit,out q:bit){ drive q=d }\r\n'
         self.leaf.write_bytes(self.body.encode())
         self.right.write_bytes(self.body.encode())
-        self.index.write_text('library Blocks { export Cell from "Cell.xdl" }\n')
-        self.left.write_text('library Blocks { export Cell from "right.xdl" }\n')
+        self.index.write_text('library Blocks { export Cell from "Cell.xum" }\n')
+        self.left.write_text('library Blocks { export Cell from "right.xum" }\n')
         self.source = ('import vendor.first // Cell 😀\r\n as A\r\nimport other.first as B\r\n'
                        'module Top(in Cell:bit, out q:bit){\r\n'
                        '\tinst u = A // A.Cell\r\n\t . Cell(d=Cell)\r\n'
                        ' inst v = B.Cell(d=u.q)\r\n drive q = v.q\r\n}\r\n')
         self.top.write_bytes(self.source.encode())
-        self.manifest = self.root / "xdl.toml"
-        self.manifest.write_text('version=1\ntop="Top"\nsource="Top.xdl"\n[libraries]\n'
-                                 '"vendor.first"="lib.xdl"\n"other.first"="left.xdl"\n')
+        self.manifest = self.root / "xumi.toml"
+        self.manifest.write_text('version=1\ntop="Top"\nsource="Top.xum"\n[libraries]\n'
+                                 '"vendor.first"="lib.xum"\n"other.first"="left.xum"\n')
 
     @staticmethod
     def at(path, row, column):
@@ -64,11 +64,11 @@ class Navigation(Session):
     def test_moved_project_two_packages_and_private_helper(self):
         folder = self.root / "moved"
         shutil.copytree("experiments/logical_project/workspace", folder)
-        low = folder / "low/Lower.xdl"
-        high = folder / "high/Upper.xdl"
-        index = folder / "lib/math.xdl"
-        mod = folder / "lib/Sum.xdl"
-        self.start("--project", folder / "xdl.toml")
+        low = folder / "low/Lower.xum"
+        high = folder / "high/Upper.xum"
+        index = folder / "lib/math.xum"
+        mod = folder / "lib/Sum.xum"
+        self.start("--project", folder / "xumi.toml")
         self.open(low.as_uri(), low.read_text())
         self.clean((low, 1))
         self.open(mod.as_uri(), mod.read_text())
@@ -76,5 +76,5 @@ class Navigation(Session):
         self.assertCountEqual(self.refs(self.at(low, 3, 20), False),
                               [self.loc(low, 3, 19, 22), self.loc(high, 3, 19, 22), self.loc(index, 1, 11, 14)])
         self.assertEqual(self.request("textDocument/definition", **self.at(mod, 1, 16)),
-                         self.loc(folder / "lib/Leaf.xdl", 2, 7, 11))
+                         self.loc(folder / "lib/Leaf.xum", 2, 7, 11))
         self.shutdown()

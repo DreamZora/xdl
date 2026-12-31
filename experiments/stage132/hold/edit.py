@@ -1,5 +1,6 @@
 """Independent Ticket fields and enable/hold histories for the paired change."""
 
+from experiments.holdout import submitted
 from dataclasses import replace as changed
 from difflib import SequenceMatcher
 import json
@@ -8,14 +9,14 @@ from random import Random
 from tempfile import TemporaryDirectory
 
 from experiments.stage78lang.replay import call, compare, require, word
-from experiments.stage91.widths.cost import run_xdl
+from experiments.stage91.widths.cost import run_xumi
 from experiments.stage92.delay import Case, replace
 from experiments.stage92.delay.__main__ import hardware, interpreted
 from experiments.stage108hold.device import mapped
 
 
 HERE = Path(__file__).resolve().parent
-START = (HERE/"edit/tickets.xdl").read_text()
+START = (HERE/"edit/tickets.xum").read_text()
 SHAPES = ((1, 1), (6, 5), (13, 8))
 
 
@@ -80,8 +81,8 @@ def run(compiler, text, w, d, arm):
     job = case(text, w, d)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        (work/"tickets.xdl").write_text(text)
-        cmd = [compiler, "tickets.xdl", "-P", f"W={w}", "-P", f"D={d}"]
+        (work/"tickets.xum").write_text(text)
+        cmd = [compiler, "tickets.xum", "-P", f"W={w}", "-P", f"D={d}"]
         actual = interpreted(work, cmd, job)
         diff = compare(job.rows, actual)
         if arm == "original":
@@ -91,7 +92,7 @@ def run(compiler, text, w, d, arm):
                 mismatch["first"] += 1
             return dict(cold=diff, after_reset=after)
         require(not diff, (job.name, diff))
-        ir = json.loads(run_xdl(work, *cmd, "--emit", "ir", notice=False))
+        ir = json.loads(run_xumi(work, *cmd, "--emit", "ir", notice=False))
         ram, = ir["memories"].values()
         require((ram["width"], ram["depth"]) == (w+3, d) and ram["read"]["mode"] == "read_new"
                 and not any(sig["role"] == "register" for sig in ir["signals"].values()), ram)
@@ -110,7 +111,7 @@ def run(compiler, text, w, d, arm):
 
 
 def score(compiler, arm):
-    text = (HERE/"answers"/arm/"tickets.xdl").read_text()
+    text = (submitted(HERE / "answers")/arm/"tickets.xum").read_text()
     require(START.split("        ram slots")[0] in text and text.count("module ") == 1, arm)
     require(("pack(packet)" in text) == (arm == "packed"), arm)
     edits = SequenceMatcher(None, START.splitlines(), text.splitlines()).get_opcodes()
@@ -121,8 +122,8 @@ def score(compiler, arm):
         work = Path(tmp)
         other = replace(text, "in packet: Ticket", "in packet: Unrelated")
         source = replace(other, "    sync", "    struct Unrelated { valid: bit, line: uint[2], amount: uint[W] }\n    sync")
-        (work/"tickets.xdl").write_text(source)
-        check = call(work, compiler, "tickets.xdl", "--emit", "ir", fails=arm == "typed")
+        (work/"tickets.xum").write_text(source)
+        check = call(work, compiler, "tickets.xum", "--emit", "ir", fails=arm == "typed")
         if arm == "typed":
             require("E_TYPE" in check, check)
         else:

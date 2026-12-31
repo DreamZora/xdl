@@ -5,8 +5,8 @@ from hashlib import sha256
 from itertools import product
 import unittest
 
-from xdl_tools.project import digest
-from xdl_tools.timing import LIBRARIES
+from xumi_tools.project import digest
+from xumi_tools.timing import LIBRARIES
 from ..stage30c import FORMATS, vectors
 from ..stage30c.measure import load
 from ..stage35a import DRIVE, PROFILES, script
@@ -31,7 +31,7 @@ class Results(unittest.TestCase):
         for (fmt, profile), row in self.cases.items():
             self.assertEqual((row["width"], row["radix"], row["latency"]), (65, "8x9", 2))
             hashes = row["sha256"]
-            self.assertEqual(hashes["Probe.xdl"], sha256(source().encode()).hexdigest())
+            self.assertEqual(hashes["Probe.xum"], sha256(source().encode()).hexdigest())
             self.assertEqual(hashes["map.ys"], sha256(script(profile).encode()).hexdigest())
             self.assertEqual(hashes.get("abc.constr"), sha256(DRIVE.encode()).hexdigest() if profile != "base" else None)
             for name, old in self.base[fmt]["sha256"].items():

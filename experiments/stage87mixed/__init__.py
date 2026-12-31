@@ -9,7 +9,7 @@ from ..stage87decode import CASES as OLD, ROOT, Fixture, sha
 HERE = Path(__file__).resolve().parent
 CASES = (*OLD, "mixed")
 LENGTHS = dict.fromkeys(OLD, 16384) | {"mixed": 4096}
-SOURCES = {"Pairing.xdl": HERE / "Pairing.xdl", "Fifo2.xdl": ROOT / "examples/fifo2/next.xdl"}
+SOURCES = {"Pairing.xdl": HERE / "Pairing.xum", "Fifo2.xdl": ROOT / "examples/fifo2/next.xdl"}
 LIMITS = (10**19-1, 10**19, 2**64-1, 2**64)
 
 

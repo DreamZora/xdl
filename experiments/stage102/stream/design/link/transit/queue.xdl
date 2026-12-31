@@ -1,3 +1,0 @@
-library queue {
-    export crossing from "crossing.xdl"
-}

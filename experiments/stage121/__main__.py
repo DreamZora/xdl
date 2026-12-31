@@ -123,7 +123,7 @@ def index_error(reply, instance, token):
 def project(work, exe, spec, explicit):
     original, values = spec["original"]
     edited, new_values = spec["edited"]
-    top, leaf = work / (original.name + ".xdl"), work / (spec["leaf"] + ".xdl")
+    top, leaf = work / (original.name + ".xum"), work / (spec["leaf"] + ".xum")
     text = ((HERE / "explicit" if explicit else HERE) / top.name).read_text()
     top.write_text(text)
     leaf.write_text((HERE / leaf.name).read_text())

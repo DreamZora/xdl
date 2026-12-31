@@ -26,7 +26,7 @@ def require(ok, detail):
 
 def sandbox(root, compiler, yosys=None):
     prefix = ["bwrap", "--die-with-parent", "--unshare-all", "--clearenv", "--tmpfs", "/tmp"]
-    tools = {"/xdl": compiler}
+    tools = {"/xumi": compiler}
     if yosys:
         prefix += ["--proc", "/proc", "--dev", "/dev"]
         tools["/yosys"] = yosys
@@ -47,7 +47,7 @@ def sandbox(root, compiler, yosys=None):
             require(libraries.setdefault(mount, resolved) == resolved, (mount, path))
     for destination, library in libraries.items():
         prefix += ["--ro-bind", library, destination]
-    prefix += ["--ro-bind", root, "/project", "--chdir", "/project", "/xdl", "verify"]
+    prefix += ["--ro-bind", root, "/project", "--chdir", "/project", "/xumi", "verify"]
 
     def run(status, *args):
         result = subprocess.run([*prefix, *args], capture_output=True, timeout=45)
@@ -62,8 +62,8 @@ def sandbox(root, compiler, yosys=None):
 
 
 def prepare(root):
-    for name in ["examples/imports/alerts.xdl", "examples/imports/alerts/lane.xdl",
-                 "examples/imports/alerts/detail/flags.xdl"]:
+    for name in ["examples/imports/alerts.xum", "examples/imports/alerts/lane.xum",
+                 "examples/imports/alerts/detail/flags.xum"]:
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(name, root / name)
     for name, case in CASES.items():
@@ -75,11 +75,11 @@ def prepare(root):
         left, right = REORDERS[name]
         require(text.count(left) == 1, case.source)
         path.write_text(text)
-        path.with_name("equivalent.xdl").write_text(text.replace(left, right))
+        path.with_name("equivalent.xum").write_text(text.replace(left, right))
         mutant = text.replace(case.original, case.mutation)
         if name == "Elastic":
-            require((HERE / "overwrite/Elastic.xdl").read_text() == mutant, "unexpected fixture edit")
-        path.with_name("bad design.xdl").write_text(mutant)
+            require((HERE / "overwrite/Elastic.xum").read_text() == mutant, "unexpected fixture edit")
+        path.with_name("bad design.xum").write_text(mutant)
         shutil.copyfile(f"experiments/stage25/{name}.v", root / f"{name}.v")
     for path in (HERE / "trials").glob("*.json"):
         shutil.copyfile(path, root / path.name)
@@ -113,15 +113,15 @@ def formal(root, run, local):
     for name, case in CASES.items():
         for logical in ([False, True] if name == "AlarmPanel" else [False]):
             source = Path(case.source)
-            mutant = source.with_name("bad design.xdl")
-            equivalent = source.with_name("equivalent.xdl")
+            mutant = source.with_name("bad design.xum")
+            equivalent = source.with_name("equivalent.xum")
             library = []
             if name == "AlarmPanel":
                 if logical:
-                    library = ["--library", f"platform.alerts={source.with_name('alerts.xdl')}"]
+                    library = ["--library", f"platform.alerts={source.with_name('alerts.xum')}"]
                     binding = "import platform.alerts"
                 else:
-                    binding = 'import alerts from "alerts.xdl"'
+                    binding = 'import alerts from "alerts.xum"'
                 # Cover both dependency forms without changing the checked-in example.
                 for path in (source, mutant, equivalent):
                     header, body = (root / path).read_text().split("\n", 1)
@@ -177,20 +177,20 @@ def controls(root, run, local):
     report = run("uncovered", elastic, "--spec", "Elastic.v", "--yosys", "/yosys", "--depth", "2")
     require(report["checks"]["activation"]["status"] == "not_reached" and
             report["checks"]["equivalence"]["status"] == "bounded", report)
-    invalid = (root / "Elastic.v").read_text().replace("xdl_ok = valid_out", "xdl_ok = clk")
+    invalid = (root / "Elastic.v").read_text().replace("xumi_ok = valid_out", "xumi_ok = clk")
     (root / "clock.v").write_text(invalid)
     clock = run("error", elastic, "--spec", "clock.v", "--yosys", "/yosys")
     require("clock used as data" in clock["error"], clock)
     text = (root / "Adder.v").read_text()
     for trigger, status in [("1'b0", "uncovered"), ("1'bx", "error")]:
-        (root / "Adder.v").write_text(text.replace("xdl_trigger = cin;", f"xdl_trigger = {trigger};"))
+        (root / "Adder.v").write_text(text.replace("xumi_trigger = cin;", f"xumi_trigger = {trigger};"))
         report = run(status, *args)
         if status == "error":
             require("undefined bit" in report["error"], report)
         else:
             require(report["checks"]["activation"]["status"] == "unreachable" and
                     report["checks"]["equivalence"]["status"] == "proved", report)
-    (root / "Adder.v").write_text(text.replace("assign xdl_ok = ", "assign xdl_ok = 1'b0 && "))
+    (root / "Adder.v").write_text(text.replace("assign xumi_ok = ", "assign xumi_ok = 1'b0 && "))
     report = run("counterexample", *args)
     require(report["checks"]["equivalence"]["status"] == "proved" and
             report["checks"]["assertion"]["status"] == "counterexample", report)
@@ -201,7 +201,7 @@ def controls(root, run, local):
     for design in ["Adder", "Elastic", "AlarmPanel"]:
         library = ["--library-root", "examples/imports"] if design == "AlarmPanel" else []
         local("sampled", "score", CASES[design].source, *library, "--trials", f"{design.lower()}.json")
-    bad = local("failed", "score", "examples/elastic/bad design.xdl", "--trials", "elastic.json")
+    bad = local("failed", "score", "examples/elastic/bad design.xum", "--trials", "elastic.json")
     require(bad["first"]["difference"]["step"] == 3 and bad["first"]["assertion"]["step"] == 4, bad)
     table = json.loads((root / "adder.json").read_text())
     table["monitor"] = dict(when={}, check={"sum_out": "previous.after.sum_out"})

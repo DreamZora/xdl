@@ -78,7 +78,7 @@ class OracleTests(unittest.TestCase):
             oracle.verify_trace(c, trace.replace('"led":0', '"led":1'), checks=False)
 
     def test_fault_requires_first_wrong_phase_location_input_and_exit(self):
-        message = ('input.xdl:21:26: E_MISMATCH: sample 7 phase=before signal=ready_in '
+        message = ('input.xum:21:26: E_MISMATCH: sample 7 phase=before signal=ready_in '
                    'expected=1 actual=0 inputs={"ready_out":1,"valid_in":1,"data_in":52,"rst":0}')
         trace = "".join(json.dumps(dict(sample=i+1, before=old if i else None, after=new)) + "\n"
                         for i, (_, new, old) in enumerate(self.fifo.vectors[:6]))
@@ -100,7 +100,7 @@ class OracleTests(unittest.TestCase):
         self.assertEqual([r["status"] for r in report["results"]], ["not_run"] * 40)
 
     def test_tool_timeout_is_never_a_successful_fault(self):
-        with patch.object(cli, "invoke", side_effect=TimeoutExpired("xdl", 1)):
+        with patch.object(cli, "invoke", side_effect=TimeoutExpired("xumi", 1)):
             report = cli.run(Path(sys.executable))
         self.assertEqual(report["status"], "failed")
         self.assertEqual([r["status"] for r in report["results"]], ["timeout"] * 40)

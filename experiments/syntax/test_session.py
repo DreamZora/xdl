@@ -14,8 +14,8 @@ from .verify_rtl import ROOT
 class SessionTests(unittest.TestCase):
     def test_live_edits(self):
         with TemporaryDirectory() as tmp:
-            top = Path(tmp) / "top.xdl"
-            leaf = Path(tmp) / "leaf.xdl"
+            top = Path(tmp) / "top.xum"
+            leaf = Path(tmp) / "leaf.xum"
             top.write_text("module M(in a: bit, out y: bit) { inst u = L(x = a) drive y = u.q }")
             text = "module L(in x: bit, out q: bit) { drive q = x }"
             leaf.write_text(text)

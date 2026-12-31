@@ -1,4 +1,4 @@
-"""Expand a balanced priority tree to ordinary XDL for one exact width."""
+"""Expand a balanced priority tree to ordinary Xumi for one exact width."""
 
 import argparse
 

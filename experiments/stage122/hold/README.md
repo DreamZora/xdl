@@ -1,14 +1,14 @@
 # 状态扫描与分区告警：独立验收
 
-[试用库版](scan/trial.xdl)和[逐位展开版](scan/inline.xdl)均通过 4,616 拍，独立修改各通过另 3,223 拍。库版适合需要把宽扫描路径缩短的场合。短字不一定受益：5 路分配器的 SV 通用综合从 70 个组合单元、14 级变成 72 个、15 级。
+[试用库版](scan/trial.xum)和[逐位展开版](scan/inline.xum)均通过 4,616 拍，独立修改各通过另 3,223 拍。库版适合需要把宽扫描路径缩短的场合。短字不一定受益：5 路分配器的 SV 通用综合从 70 个组合单元、14 级变成 72 个、15 级。
 
 ## 从仓库根复测
 
 用修订 `90e451d3` 的 release 程序、冻结候选 [`c11cb008`](../lib/trial/)、Python 3.11+、Yosys 0.52 与 Icarus 12.0。把第一行换成相应二进制路径。重跑输出与[记录](results.json)分开保存：
 
 ```sh
-XDL=target/engineering/base
-python3 -m experiments.stage122.hold "$XDL" > target/scan-replay.json
+XUMI=target/engineering/base
+python3 -m experiments.stage122.hold "$XUMI" > target/scan-replay.json
 ```
 
 脚本用 `--library-root` 显式接入试用库。核对 IR 中端口顺序、方向、类型、状态位数和实际例化来源。查解释器沿前、沿后结果；第一拍同步复位只查沿后。[四种输出回放](../../stage110hold/hardware.py)分别解析 SV、Verilog-2001，转换字级和门级 RTLIL。每种格式都用 Icarus 对照独立预期，再用 Yosys `synth -flatten -noabc` 综合后重复。组合单元数不计触发器和 `$scopeinfo`；在实际综合后仿真网表上运行 `ltp -noff` 求最长组合级数。未测未知输入、器件频率及布局布线。
@@ -30,7 +30,7 @@ python3 -m experiments.stage122.hold "$XDL" > target/scan-replay.json
 
 ## 配对修改：本地校验远端分配建议
 
-两名未参与设计的 AI 使用相同默认设置，各自只读[题面](edit/task.md)、[共同语法及两种写法](edit/guide.md)和[原件](edit/dispatch.xdl)，共 3,452 字节。先发库版，再发显式版，独立会话交错作答。每稿只用两次 shell 调用，首次记录 `start`、查本答案目录并读题，第二次写答案和 `end`。每臂限 900 秒、最多两次公开反馈修订。默认编译通过即收卷，隐藏输入不向作答者开放。
+两名未参与设计的 AI 使用相同默认设置，各自只读[题面](edit/task.md)、[共同语法及两种写法](edit/guide.md)和[原件](edit/dispatch.xum)，共 3,452 字节。先发库版，再发显式版，独立会话交错作答。每稿只用两次 shell 调用，首次记录 `start`、查本答案目录并读题，第二次写答案和 `end`。每臂限 900 秒、最多两次公开反馈修订。默认编译通过即收卷，隐藏输入不向作答者开放。
 
 | 首稿 | 公开编译及隐藏验收 | 诊断 / 修订 / 越界改动 | 增 / 删行 | 作答秒数 |
 | --- | --- | --- | --- | ---: |

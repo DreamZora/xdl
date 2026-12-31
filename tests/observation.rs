@@ -1,11 +1,11 @@
 use num_bigint::BigUint;
-use xdl::ir::Role;
-use xdl::sim::{EventInterpreter, Interpreter, Values};
+use xumi::ir::Role;
+use xumi::sim::{EventInterpreter, Interpreter, Values};
 
 #[test]
 fn snapshots_follow_ir_ids_and_never_substitute_new_state_for_the_old() {
-    let d = xdl::compile(
-        "capture.xdl",
+    let d = xumi::compile(
+        "capture.xum",
         "module Pair(in c:clock,in rst:bit,in x:uint[129],out q:uint[129]){
           sync rising(c) reset high(rst) {
             reg a:uint[129]=0 reg b:uint[129]=1
@@ -35,9 +35,9 @@ fn snapshots_follow_ir_ids_and_never_substitute_new_state_for_the_old() {
 
 #[test]
 fn event_snapshots_preserve_partial_knowledge_and_unobserved_clock_changes() {
-    let d = xdl::compile(
-        "lanes.xdl",
-        include_str!("../experiments/stage161/lanes.xdl"),
+    let d = xumi::compile(
+        "lanes.xum",
+        include_str!("../experiments/stage161/lanes.xum"),
         &Values::new(),
     )
     .unwrap();

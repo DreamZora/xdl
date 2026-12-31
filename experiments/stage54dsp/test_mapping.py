@@ -6,12 +6,12 @@ import sys
 from unittest import TestCase
 from unittest.mock import patch
 
-from xdl_tools.mapping import __main__ as cli
+from xumi_tools.mapping import __main__ as cli
 
 
 class Mapping(TestCase):
     def invoke(self, *opts, **kwargs):
-        argv = ["map", "Unit.xdl", "--out", "unused", "--check", *opts]
+        argv = ["map", "Unit.xum", "--out", "unused", "--check", *opts]
         with (patch.object(sys, "argv", argv), patch.object(cli, "build", return_value={}) as build,
               patch.object(cli, "compare") as compare, redirect_stdout(StringIO())):
             self.assertEqual(cli.main(**kwargs), 0)

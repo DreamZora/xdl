@@ -1,8 +1,8 @@
 # 用 HX8K 验证带启动 RAM 的 RV32I 系统
 
-**主验证器件为 iCE40 HX8K-CT256。** [本工程](../experiments/verified_system/Board.xdl)把原有的 [RV32I 多周期核](https://github.com/DreamZora/xdl/blob/legacy_v1.0.1/examples/rv32/Core32.xdl)、寄存器组、译码、立即数、运算单元和字节通路接到[单笔总线](../experiments/verified_system/Fabric.xdl)、共享启动与数据 RAM 和 [APB GPIO](https://github.com/DreamZora/xdl/blob/legacy_v1.0.1/examples/mcu/ApbGpio.xdl)。这套单钟系统可以完整放入器件，装载真实固件，使用原始器件模型和位流解码双重验证。没有援引 R8 上的 ECP5 适配结果。R8 的双钟、缓存、DMA 与加速器另做逻辑验证，不计入这里的数字器件覆盖。
+**主验证器件为 iCE40 HX8K-CT256。** [本工程](../experiments/verified_system/Board.xum)把原有的 [RV32I 多周期核](https://github.com/DreamZora/xdl/blob/legacy_v1.0.1/examples/rv32/Core32.xdl)、寄存器组、译码、立即数、运算单元和字节通路接到[单笔总线](../experiments/verified_system/Fabric.xum)、共享启动与数据 RAM 和 [APB GPIO](https://github.com/DreamZora/xdl/blob/legacy_v1.0.1/examples/mcu/ApbGpio.xdl)。这套单钟系统可以完整放入器件，装载真实固件，使用原始器件模型和位流解码双重验证。没有援引 R8 上的 ECP5 适配结果。R8 的双钟、缓存、DMA 与加速器另做逻辑验证，不计入这里的数字器件覆盖。
 
-[正式包复验](../experiments/verified_system/results.json)使用冻结修订 `1957cad3` 的 `xdl 1.0.1` 工程包 `708fcb5f` 重新执行，结果除程序身份外与 `23a663c5` 和 `d01722c3` 一致。静态程序 SHA-256 为 `a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34`。重新汇编和链接固件，从 XDL 解释、导出、映射和布线一直运行到位流故障注入与恢复。与[1.0.0 对照](../experiments/verified_system/rehearsal.json)逐项比对，除程序身份外的归档字段完全一致。1.0.1 的 25 MHz 约束、两块 RAM 的 8,192 位内容、全部正常与故障轨迹都通过。
+[正式包复验](../experiments/verified_system/results.json)使用冻结修订 `1957cad3` 的 `xdl 1.0.1` 工程包 `708fcb5f` 重新执行，结果除程序身份外与 `23a663c5` 和 `d01722c3` 一致。静态程序 SHA-256 为 `a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34`。重新汇编和链接固件，从 Xumi 解释、导出、映射和布线一直运行到位流故障注入与恢复。与[1.0.0 对照](../experiments/verified_system/rehearsal.json)逐项比对，除程序身份外的归档字段完全一致。1.0.1 的 25 MHz 约束、两块 RAM 的 8,192 位内容、全部正常与故障轨迹都通过。
 
 ## 观察到什么
 
@@ -17,7 +17,7 @@
 
 | 实现视图 | 检查 |
 | --- | --- |
-| XDL 解释器 | 312 拍逐项核对，实体 Verilog 与源码映射联合复核 |
+| Xumi 解释器 | 312 拍逐项核对，实体 Verilog 与源码映射联合复核 |
 | Verilog、Yosys 器件网表 | 从同一份输入重放。映射使用 3,321 个 SB_LUT4、2 块 SB_RAM40_4K，检查 VVP 实际展开的每类实例数 |
 | nextpnr 布线网表 | `synth_ice40 -nocarry`，种子 41。4,387 / 7,680 LC，2 / 32 RAM，96 个 SB_IO，6 个 SB_GB。两个 ICESTORM_RAM 内部各实际展开一个 SB_RAM40_4K |
 | 打包与回读 | icepack → iceunpack → icepack 字节相同。用独立封装引脚表和 `icebox_vlog -D -c` 解码，严格驱动检查通过。直接使用解码结果，无 Verilog 重写。去掉模型后专门检查两个 RAM 实例都无法展开 |
@@ -34,7 +34,7 @@
 
 ## 在仓库根重建
 
-需要 Python、Clang 和 LLD 的 RV32I 目标、llvm-objcopy、Icarus、Yosys 和 [IceStorm 与 nextpnr 工具环境](stage-11.md)。支持通过 `XDL_ICE_ROOT` 传入与归档一致的工具根，此时另需 bubblewrap。离线审查按 `6c48ab73` 核对首次回放的 12 份输入。下列重建命令从 Git 读取 `1957cad3` 的同一组文件；`compiler` 指向 1.0.1 正式程序。工作目录须尚不存在。
+需要 Python、Clang 和 LLD 的 RV32I 目标、llvm-objcopy、Icarus、Yosys 和 [IceStorm 与 nextpnr 工具环境](stage-11.md)。支持通过 `XUMI_ICE_ROOT` 传入与归档一致的工具根，此时另需 bubblewrap。离线审查按 `6c48ab73` 核对首次回放的 12 份输入。下列重建命令从 Git 读取 `1957cad3` 的同一组文件；`compiler` 指向 1.0.1 正式程序。工作目录须尚不存在。
 
 ```sh
 python3 -m unittest experiments.verified_system.test_system
@@ -44,6 +44,6 @@ python3 -m experiments.verified_system --historical --compiler "$compiler" --wor
 python3 -m experiments.verified_system.audit --compiler "$compiler" --record target/hx8k-system/results.json
 ```
 
-要验证工作区的电路，请省略 `--historical`，使用当前程序和另一目录，例如 `python3 -m experiments.verified_system --compiler target/release/xdl --work target/hx8k-current`。独立判据仍检查固件、引脚和位流；这份新报告不能替代 1.0.1 的审查记录。
+要验证工作区的电路，请省略 `--historical`，使用当前程序和另一目录，例如 `python3 -m experiments.verified_system --compiler target/release/xumi --work target/hx8k-current`。独立判据仍检查固件、引脚和位流；这份新报告不能替代 1.0.1 的审查记录。
 
 另行重现已拒绝的进位配置可在运行 `experiments.verified_system` 时换用独立工作目录并加 `--carry-diagnostic`。此时检查器只确认特定故障按原样重现。该诊断退出零不代表布线网表通过。

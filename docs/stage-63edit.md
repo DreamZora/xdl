@@ -1,6 +1,6 @@
 # 63　跨场景复位预算的独立 AI 修改
 
-**两道题的四份首稿全部通过，均未触发修复。** 发送端和接收端预算在两个场景中相同时，放入共用的 `.xdlt` 可以分别把两题的改动从 8 行缩到 2 行、从 9 行缩到 4 行。同题两侧的实际时序观测全部相同。若不同场景需要不同预算，仍须为各场景分别指定适用的约束，不能从本例推出合并规则。
+**两道题的四份首稿全部通过，均未触发修复。** 发送端和接收端预算在两个场景中相同时，放入共用的 `.xumt` 可以分别把两题的改动从 8 行缩到 2 行、从 9 行缩到 4 行。同题两侧的实际时序观测全部相同。若不同场景需要不同预算，仍须为各场景分别指定适用的约束，不能从本例推出合并规则。
 
 ## 题面和范围
 
@@ -15,7 +15,7 @@
 | B 场景表 | 9.328 | 3 | 9 / 9 | 无 | 0 |
 | A 共用约束 | 7.025 | 1 | 2 / 2 | 无 | 0 |
 
-原样首稿见 `e9c73e2f`。各会话首稿限时 300 秒，禁止自行编译和测试。仅编译或场景解析失败时允许一次 120 秒修复。所有首稿都在限定范围内，无额外文件。每题每种写法只有一份独立作答，不能推断效率排序或一般正确率。模型修订、token 数未测，真人评审暂不考虑。两份约束版首稿在旧编译器 `774f9e66` 上另查到 `budgets.xdlt:10:5 E_TIMING_UNSUPPORTED`，场景版均能编译。
+原样首稿见 `e9c73e2f`。各会话首稿限时 300 秒，禁止自行编译和测试。仅编译或场景解析失败时允许一次 120 秒修复。所有首稿都在限定范围内，无额外文件。每题每种写法只有一份独立作答，不能推断效率排序或一般正确率。模型修订、token 数未测，真人评审暂不考虑。两份约束版首稿在旧编译器 `774f9e66` 上另查到 `budgets.xumt:10:5 E_TIMING_UNSUPPORTED`，场景版均能编译。
 
 ## 实测与隐藏故障
 
@@ -36,10 +36,10 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage63edit -t .
-cargo build --release --locked --bin xdl --features experimental-reset-budgets
+cargo build --release --locked --bin xumi --features experimental-reset-budgets
 work=$(mktemp -d)
-python3 -m experiments.stage63edit --compiler target/release/xdl --liberty "$XDL_LIBERTY" \
+python3 -m experiments.stage63edit --compiler target/release/xumi --liberty "$XUMI_LIBERTY" \
     --out "$work/templates" --preflight --compare
-python3 -m experiments.stage63edit --compiler target/release/xdl --liberty "$XDL_LIBERTY" \
+python3 -m experiments.stage63edit --compiler target/release/xumi --liberty "$XUMI_LIBERTY" \
     --out "$work/edits" --compare
 ```

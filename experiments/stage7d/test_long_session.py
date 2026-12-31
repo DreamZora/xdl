@@ -40,8 +40,8 @@ class LongSession(unittest.TestCase):
                 run.apply(work, previous, files)
                 self.assertEqual({p.name: p.read_text() for p in work.iterdir()}, files)
                 if step.label == "delete":
-                    self.assertIn("Moved.xdl", message["libs"])
-                    self.assertNotIn("Moved.xdl", files)
+                    self.assertIn("Moved.xum", message["libs"])
+                    self.assertNotIn("Moved.xum", files)
                 if step.label == "leaf":
                     self.assertEqual(step.cache(False)["reused"], ["Invert"])
                 previous, old = files, message
@@ -55,7 +55,7 @@ class LongSession(unittest.TestCase):
             self.assertEqual((event["index"], event["actual"], len(trace)), (4, actual, 3))
             diagnostic = dict(code=step.outcome, event=event, message="mismatch",
                               instance="Pair", params={"W": 8},
-                              primary=dict(file="Pair.xdl", line=10),
+                              primary=dict(file="Pair.xum", line=10),
                               secondary=dict(file="run.jsonl", line=4))
             reply = dict(version=1, ok=False, trace=trace, diagnostic=diagnostic)
             run.check(step, reply, trace, event, False)

@@ -4,12 +4,12 @@
 
 ## 跟踪两笔派工
 
-从仓库根运行，需要 Python 3.11+ 和当前开发版 `xdl`。加 `--probe` 时还需要 Icarus 和 vvp。
+从仓库根运行，需要 Python 3.11+ 和当前开发版 `xumi`。加 `--probe` 时还需要 Icarus 和 vvp。
 
 ```sh
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 d=experiments/stage118
-python3 -m xdl_tools properties "$d/cases/dispatch.xdl" \
+python3 -m xumi_tools properties "$d/cases/dispatch.xum" \
   --ordered issue_id retire_id --accept accepted --deliver retired \
   --within 3 --cancel clear --sim "$d/tickets.jsonl" --probe dispatch.count
 ```
@@ -35,7 +35,7 @@ python3 -m xdl_tools properties "$d/cases/dispatch.xdl" \
 ## 同一条性质再查导出的硬件
 
 ```sh
-python3 -m xdl_tools properties experiments/stage118/cases/pixel_delay.xdl \
+python3 -m xumi_tools properties experiments/stage118/cases/pixel_delay.xum \
   --past code pixel --cycles 2 --trigger good --cancel clear --formal sv --depth 8
 ```
 
@@ -43,7 +43,7 @@ python3 -m xdl_tools properties experiments/stage118/cases/pixel_delay.xdl \
 
 ## 实测与复跑
 
-[预登记](../experiments/engineering/README.md)为 `9985029e`。内部探针 `e1390ed6`，历史与事务规则 `67728bec`，同拍断言 `1fc14f32`。用基线 `90e451d3` 默认 release 验收。以下使用普通 XDL，无需新硬件语法或修改编译器；检查逻辑只存在于配套工具或外部测试台。
+[预登记](../experiments/engineering/README.md)为 `9985029e`。内部探针 `e1390ed6`，历史与事务规则 `67728bec`，同拍断言 `1fc14f32`。用基线 `90e451d3` 默认 release 验收。以下使用普通 Xumi，无需新硬件语法或修改编译器；检查逻辑只存在于配套工具或外部测试台。
 
 - [两个公开工程](../experiments/stage118/cases/README.md)的 4,105 拍光电采样和 1,452 拍派工，在解释及四种硬件输出综合前后逐拍对照独立模型。派工共接受 726 笔，交付 722 笔，取消 4 笔，240 拍同时收发。错拍、乱序和停顿变值均在第 4 拍首次检出；漏交第二笔在第 6 拍超期。只检查是否按时响应，或只核对已交付数据，均有漏检。
 - [四格式结果](../experiments/stage118/cases/results.json)中，光电读数的两拍关系均获证明。派工队列稳定性仅在 8 拍内通过，因为任意初始状态可能违反读写指针与计数的关系。两条规则各有四份真实反例，原电路在相同前缀内不再违例。[同拍断言回归](../experiments/stage118/test_history.py)另在四格式上证明清空时编号为零，并重放四份“接受即交付”的错误前提。
@@ -54,6 +54,6 @@ python3 -m xdl_tools properties experiments/stage118/cases/pixel_delay.xdl \
 python3 -m unittest experiments.stage118.test_history experiments.stage118.test_probe \
   experiments.stage109.test_cli experiments.stage109.test_properties \
   experiments.stage25.test_formal experiments.stage25.test_trials
-python3 -m experiments.stage118.cases --compiler target/release/xdl
-python3 -m experiments.stage118.hold --compiler target/release/xdl
+python3 -m experiments.stage118.cases --compiler target/release/xumi
+python3 -m experiments.stage118.hold --compiler target/release/xumi
 ```

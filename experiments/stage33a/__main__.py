@@ -70,7 +70,7 @@ def prepare(work, compiler):
     board.write_bytes((HERE/'board.sv').read_bytes())
     with (work/'board.lpf').open('a') as stream:
         print('FREQUENCY NET "io_clk" 12.5 MHz;', file=stream)
-    route.compile_xdl(work, args, compiler, 'mcu')
+    route.compile_xumi(work, args, compiler, 'mcu')
     require(ids['compiler'] == route.file_hash(compiler), 'compiler changed')
     synth = route.run_tool(work, 'yosys.log', ['yosys', '-p', SYNTH])
     require(synth == dict(exit=0, warnings=[]), 'synthesis warnings or failure')
@@ -213,7 +213,7 @@ def finish(work, results):
     results.update(device=device(work, mapped, physical), memory=check_memory(mapped, physical),
                    carry=carry_probe(work, model), elaborated=dict(mapped=counts_in, packed=packed),
                    scope_metadata=scope_info, firmware=project['images'])
-    files = ['board.sv', 'board.lpf', 'board.xdlt', 'design.sv', 'project.json', 'map.json',
+    files = ['board.sv', 'board.lpf', 'board.xumt', 'design.sv', 'project.json', 'map.json',
              'timing.json', 'mapped.json', 'mapped.v', 'physical.json', 'report.json',
              'device.cfg', 'packed.v', 'packed_cells.v']
     results['files'] = {k: route.file_hash(work/k) for k in files}
@@ -228,7 +228,7 @@ def finish(work, results):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--compiler', type=Path, default=Path('target/release/xdl'))
+    parser.add_argument('--compiler', type=Path, default=Path('target/release/xumi'))
     parser.add_argument('--work', type=Path, required=True, help='fresh output directory')
     args = parser.parse_args()
     work = args.work.resolve()

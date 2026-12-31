@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from experiments.legacy_release import ROOT as V1
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..baselines import fir
 from ..stage5.runner import edit
 from ..stage6a.oracle import vectors_text

@@ -1,6 +1,6 @@
 """Separate accepted commands, physical writes, retained words and external visibility."""
 from hashlib import sha256
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage64ram import DEPTH, INPUTS, OUTPUTS
 from ..stage66replay import split, word
 

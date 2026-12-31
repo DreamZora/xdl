@@ -1,12 +1,12 @@
 //! Collection transforms operate on finite compile-time numbers, not hardware arrays.
-use xdl::{
+use xumi::{
     compile,
     ir::{Op, Type},
     sim::Values,
 };
 
-fn reject(source: &str, code: &str, token: &str) -> xdl::Error {
-    let err = compile("t.xdl", source, &Values::new()).unwrap_err();
+fn reject(source: &str, code: &str, token: &str) -> xumi::Error {
+    let err = compile("t.xum", source, &Values::new()).unwrap_err();
     assert_eq!(err.code, code, "{source}: {err:?}");
     let line = source.lines().nth(err.at.line - 1).unwrap();
     assert_eq!(
@@ -137,7 +137,7 @@ fn layout_dependencies_reach_the_second_column_argument() {
 #[test]
 fn stale_active_lanes_cannot_survive_an_edit_or_failed_build() {
     use std::collections::BTreeMap;
-    use xdl::project::Project;
+    use xumi::project::Project;
     let template = "module t(in data:uint[4],out q:uint[2]) {
         const A=$range(2,4)
         const B=$range(0,2)
@@ -160,13 +160,13 @@ fn stale_active_lanes_cannot_survive_an_edit_or_failed_build() {
         ("1,0,1,0", [2, 0]),
     ] {
         let files = BTreeMap::from([
-            ("t.xdl".into(), template.replace("1,0,1,0", mask)),
+            ("t.xum".into(), template.replace("1,0,1,0", mask)),
             (
-                "lane.xdl".into(),
+                "lane.xum".into(),
                 "module lane(in d:bit,out y:bit){drive y=d}".into(),
             ),
         ]);
-        let build = |p: &mut Project| p.build(&files, "t.xdl", &Values::new());
+        let build = |p: &mut Project| p.build(&files, "t.xum", &Values::new());
         let hot = build(&mut live);
         let cold = build(&mut Project::default());
         if mask.contains('2') {

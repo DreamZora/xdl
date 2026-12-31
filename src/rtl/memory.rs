@@ -84,7 +84,7 @@ impl Rtl {
         // Give each actual argument the checked width before reusing it
         // in address checks, bit selects and the read-after-write bypass.
         let storage = if m.write.is_some() { "ram" } else { "rom" };
-        let p = format!("xdl${}${}$", m.name, storage);
+        let p = format!("xumi${}${}$", m.name, storage);
         for (pin, id) in pins(m) {
             let node = &d.nodes[id];
             let bits = node.ty.width();

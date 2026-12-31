@@ -6,12 +6,12 @@
 
 ## 时钟与使用
 
-[生成命令](../experiments/stage35b/generate.py)输出固定宽度、普通 XDL 的 Probe。端口与 [30c](../experiments/stage30c/Probe.xdl)相同。下面以 65 位三拍实现生成 SV。
+[生成命令](../experiments/stage35b/generate.py)输出固定宽度、普通 Xumi 的 Probe。端口与 [30c](../experiments/stage30c/Probe.xum)相同。下面以 65 位三拍实现生成 SV。
 
 ```sh
 mkdir -p target/pipeline
-python3 -m experiments.stage35b.generate 65 8 --fused > target/pipeline/Probe.xdl
-target/release/xdl target/pipeline/Probe.xdl --timing experiments/stage30c/probe.xdlt --emit sv
+python3 -m experiments.stage35b.generate 65 8 --fused > target/pipeline/Probe.xum
+target/release/xumi target/pipeline/Probe.xum --timing experiments/stage30c/probe.xumt --emit sv
 ```
 
 在第 n 个上升沿采样 req，沿 n+3 之后读出对应的 selected、valid、multiple。valid 表示对应请求有置位，零请求的三个结果都为零。此电路没有反压、复位或额外的流水有效信号。若从空状态开始，调用方应忽略最初三个上升沿的输出，并在最后一个输入后继续送三个上升沿。带气泡或需要撤销的系统另需对齐交易有效位。
@@ -45,7 +45,7 @@ target/release/xdl target/pipeline/Probe.xdl --timing experiments/stage30c/probe
 
 ## 核查边界
 
-- [驱动](../experiments/stage35b/__main__.py)在 28 组配置中分别核对 [30c 时序声明](../experiments/stage30c/probe.xdlt)、生成 SDC、综合与映射命令及原激励的字节摘要。使用 2 ns 单上升沿理想时钟、0.1/0.2 ns 输入预算、−0.05/0.15 ns 输出预算、0.1 ns 输入转换和 0.05 pF 输出负载。原始观察、通用综合与典型角映射在不同进程进行。映射后固定同一网表查询三角。未计布线寄生、时钟树和功耗。
+- [驱动](../experiments/stage35b/__main__.py)在 28 组配置中分别核对 [30c 时序声明](../experiments/stage30c/probe.xumt)、生成 SDC、综合与映射命令及原激励的字节摘要。使用 2 ns 单上升沿理想时钟、0.1/0.2 ns 输入预算、−0.05/0.15 ns 输出预算、0.1 ns 输入转换和 0.05 pF 输出负载。原始观察、通用综合与典型角映射在不同进程进行。映射后固定同一网表查询三角。未计布线寄生、时钟树和功耗。
 - [端点清单](../experiments/stage35b/support.py)从各级区间列出依赖，另从实际映射连线反向收集，再逐一对齐。不把一条转发线当成零延迟豁免。每组另切掉 entry[0] 到 p1_0 的路径一次，OpenSTA 仍正常退出。每次都缺一对 min/max 检查，28 次均被判为 E_COVERAGE。
 - [引脚重放](../experiments/stage35b/replay.py)每个 32/65 位配置对应 594/2,211 个请求。解释器使用显式时钟事件，另用 Icarus 重放从典型角 Liberty 导出的映射逻辑，每条路径合计 39,270 次有效响应。每组故意使 multiple 少寄存一拍，输入先零后全一，第一条有效响应的 multiple 应为 0，实际为 1。延迟 L 时首差出现在从 1 计的事件 2(L+1)。
 - [二态比较](../experiments/stage35b/check.v)使用 [逐位扫描](../experiments/stage30b/reference.v)，不限制初始寄存器和后续请求。对编译器的两种 RTLIL，各自用 Yosys SAT 检查第 L+2 帧，也就是首次有效响应。28 次未找到反例，提前一拍的 28 个版本均有反例。只核查这些固定宽度和该帧的二态关系。连续切换和排空另由有限序列核对，未证明四态掩码一致、任意宽度或系统握手协议。

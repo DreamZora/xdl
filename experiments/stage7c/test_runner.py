@@ -46,9 +46,9 @@ class RunnerTests(unittest.TestCase):
                      after=dict(ready_in=c, tx=d))
                 for i, (a, b, c, d) in enumerate(case.expected[:31], 1)]
         result = SimpleNamespace(returncode=1, stdout="\n".join(map(json.dumps, rows)),
-                                 stderr="UartTx.xdl:1:12: E_MISMATCH: sample 32 phase=after "
+                                 stderr="UartTx.xum:1:12: E_MISMATCH: sample 32 phase=after "
                                  'signal=tx expected=1 actual=0 inputs={"rst":0,"valid_in":0,"data_in":0}')
-        self.assertEqual(check_diagnostic(case, "drive tx = line", result), "UartTx.xdl:1:12")
+        self.assertEqual(check_diagnostic(case, "drive tx = line", result), "UartTx.xum:1:12")
         with self.assertRaises(ValueError):
             check_diagnostic(case, "\ndrive tx = line", result)
         result.stdout = result.stdout.splitlines()[0]

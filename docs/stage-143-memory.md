@@ -1,8 +1,8 @@
 # 第 143 阶段：跨越多个机器字的存储访问
 
-[系数修补](../experiments/stage143memory/patch.xdl)同一拍读写 257 位系数，另按当前地址读 512 位 ROM；[双钟快照](../experiments/stage143memory/snapshot.xdl)用两个独立的时钟访问同一块 512 位 RAM。两者都直接声明原始字宽。运行[两拍示例或完整验收](../experiments/stage143memory/README.md)。
+[系数修补](../experiments/stage143memory/patch.xum)同一拍读写 257 位系数，另按当前地址读 512 位 ROM；[双钟快照](../experiments/stage143memory/snapshot.xum)用两个独立的时钟访问同一块 512 位 RAM。两者都直接声明原始字宽。运行[两拍示例或完整验收](../experiments/stage143memory/README.md)。
 
-检查在 `d43f1b99` 预登记，`0bec2d4d` 固定[独立模型](../experiments/stage143memory/oracle.py)和[检查器](../experiments/stage143memory/__main__.py)。基线 `75f7ce8e` 的静态 ORC 程序在两题首个宽输入处分别报 `E_TARGET`（`patch.xdl:4:44` 的 257 位、`snapshot.xdl:5:8` 的 512 位）。解释器可正常回放。
+检查在 `d43f1b99` 预登记，`0bec2d4d` 固定[独立模型](../experiments/stage143memory/oracle.py)和[检查器](../experiments/stage143memory/__main__.py)。基线 `75f7ce8e` 的静态 ORC 程序在两题首个宽输入处分别报 `E_TARGET`（`patch.xum:4:44` 的 257 位、`snapshot.xum:5:8` 的 512 位）。解释器可正常回放。
 
 修订 `9b8fe8a7` 的动态 ORC 与解释器均通过下列逐拍预期、首错及复用恢复检查。单钟题分别执行 `--sim`、`--events --known-bits`；双钟题执行 `--events --known-bits`。每批结果核对实际引擎标识。
 

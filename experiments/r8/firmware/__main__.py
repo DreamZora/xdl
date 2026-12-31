@@ -7,7 +7,7 @@ from .check import execute
 
 
 def main():
-    with TemporaryDirectory(prefix="xdl-r8-fw-") as tmp:
+    with TemporaryDirectory(prefix="xumi-r8-fw-") as tmp:
         rom = build(tmp)
     for scenario in ("", "gpio", "copy", "tail", "guard", "irq"):
         print(scenario or "success", json.dumps(execute(rom, fault=scenario), sort_keys=True))

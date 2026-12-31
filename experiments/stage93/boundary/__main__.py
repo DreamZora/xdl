@@ -16,14 +16,14 @@ from experiments.stage92.sharing.__main__ import cold, hot
 from experiments.stage92.sharing.hardware import harness
 from experiments.stage92.sharing.layout import BAND, EDIT, WINDOW, prepare, replace, same
 from experiments.stage92.wrappers import sources
-from xdl_tools.wiring import read_contract
-from xdl_tools.wiring.check import verify
+from xumi_tools.wiring import read_contract
+from xumi_tools.wiring.check import verify
 
 from . import HERE
 
 CONTRACT = HERE.parents[1] / "stage92/wiring/pipeline.json"
-INDEX = "blocks/demo/devices.xdl"
-HELPER = "blocks/demo/in_range.xdl"
+INDEX = "blocks/demo/devices.xum"
+HELPER = "blocks/demo/in_range.xum"
 EMIT = [*FORMATS, "signature", "source-graph", "map", "netmap", "ir"]
 
 
@@ -146,18 +146,18 @@ def monitor(root, compiler):
     rows = list(policy(False, False))
     both = list(policy(True, True))
     results = {}
-    with session(root, compiler, "Monitor.xdl", folders, dict(W=3)) as build:
+    with session(root, compiler, "Monitor.xum", folders, dict(W=3)) as build:
         baseline = build(rows)
-        originals = {path: (root / path).read_text() for path in [BAND, WINDOW, INDEX, "Monitor.xdl"]}
+        originals = {path: (root / path).read_text() for path in [BAND, WINDOW, INDEX, "Monitor.xum"]}
 
         def case(name, vectors, snapshot, expected_reuse=()):
             art = snapshot["artifacts"]
             same(art["signature"], baseline["artifacts"]["signature"], "public signature")
             same(sorted(snapshot["reused"]), sorted(expected_reuse), name + " clean closure")
             private = name.startswith("private")
-            owners = {"Monitor.xdl": None, INDEX: None}
+            owners = {"Monitor.xum": None, INDEX: None}
             if private:
-                owners.update(dict.fromkeys(["blocks/demo/band.xdl", "blocks/demo/window.xdl",
+                owners.update(dict.fromkeys(["blocks/demo/band.xum", "blocks/demo/window.xum",
                                              HELPER], INDEX))
             else:
                 owners.update(dict.fromkeys([BAND, WINDOW], INDEX))
@@ -182,7 +182,7 @@ def monitor(root, compiler):
             results[name]["undo"] = restored(build, baseline, rows)
 
         # Replace both consumers with modules sharing a private comparator.
-        (root / "Monitor.xdl").write_text((HERE / "scope/Monitor.xdl").read_text())
+        (root / "Monitor.xum").write_text((HERE / "scope/Monitor.xum").read_text())
         copytree(HERE / "scope/demo", root / "blocks/demo", dirs_exist_ok=True)
         private = build(rows)
         case("private", rows, private)
@@ -192,25 +192,25 @@ def monitor(root, compiler):
         for local, common in (("local", "private"), ("joint", "private_joint")):
             same(results[local]["cost"], results[common]["cost"], "local vs private cost")
 
-        with edits(root, [("Monitor.xdl", "devices.band", "devices.in_range")]):
+        with edits(root, [("Monitor.xum", "devices.band", "devices.in_range")]):
             results["private_access"] = build(
-                rows, reject=("E_VISIBILITY", "Monitor.xdl", 6, "devices.in_range"))
+                rows, reject=("E_VISIBILITY", "Monitor.xum", 6, "devices.in_range"))
         restored(build, private, rows)
 
         # F55: verify each publishing index in a separate graph, including the
         # case where a missing private member is present as an unrelated --lib.
-        alternate = "blocks/demo/alternate.xdl"
+        alternate = "blocks/demo/alternate.xum"
         (root / alternate).write_text((root / INDEX).read_text())
         results["second_key"] = {}
-        with edits(root, [("Monitor.xdl", "import demo.devices", "import demo.alternate as devices")]):
+        with edits(root, [("Monitor.xum", "import demo.devices", "import demo.alternate as devices")]):
             alt = build(rows)
             graph = alt["artifacts"]["source-graph"]
             members = {f["path"]: f.get("owner") for f in graph["files"] if f.get("owner")}
-            same(members, dict.fromkeys(["blocks/demo/band.xdl", "blocks/demo/window.xdl",
+            same(members, dict.fromkeys(["blocks/demo/band.xum", "blocks/demo/window.xum",
                                          HELPER], alternate), "second index")
-            with edits(root, [(alternate, 'private in_range from "in_range.xdl"', "")]):
+            with edits(root, [(alternate, 'private in_range from "in_range.xum"', "")]):
                 for label, libs in [("absent", []), ("global", [HELPER])]:
-                    diag = build(rows, libs=libs, reject=("E_MODULE", "blocks/demo/band.xdl",
+                    diag = build(rows, libs=libs, reject=("E_MODULE", "blocks/demo/band.xum",
                                                           2, "in_range"))
                     same("library demo.alternate" in diag["message"], True, "repair scope")
                     same("--lib" in diag["message"], False, "avoid global fallback")
@@ -260,17 +260,17 @@ def pipeline(root, compiler):
         # A valid but different pipeline sits beside the importer and the
         # working directory. It must not be selected unless explicitly bound.
         copytree(root / "blocks/demo", root / "demo")
-        replace(root / "demo/Stage.xdl", "drive b.valid=r.valid", "drive b.valid=!r.valid")
+        replace(root / "demo/Stage.xum", "drive b.valid=r.valid", "drive b.valid=!r.valid")
         copytree(root / "storage/parts", root / "blocks/demo/parts")
-        replace(root / "blocks/demo/parts/Register.xdl", "choose(load,d,saved)", "choose(!load,d,saved)")
+        replace(root / "blocks/demo/parts/Register.xum", "choose(load,d,saved)", "choose(!load,d,saved)")
         restored(build, baseline, rows)
 
         def case(name, snapshot, *, merged=False, link=()):
             art = snapshot["artifacts"]
             same(snapshot["trace"], baseline["trace"], "pipeline phases")
-            owners = {TOP: None, "blocks/demo/pipe.xdl": None, STAGE: "blocks/demo/pipe.xdl"}
+            owners = {TOP: None, "blocks/demo/pipe.xum": None, STAGE: "blocks/demo/pipe.xum"}
             if not merged:
-                owners.update({"storage/parts/regbank.xdl": None, REG: "storage/parts/regbank.xdl"})
+                owners.update({"storage/parts/regbank.xum": None, REG: "storage/parts/regbank.xum"})
             selected = provenance(art, owners)
             tree = inventory(art["ir"])
             state = "Top.u$gen$0." + ("saved" if merged else "bank.saved")
@@ -332,8 +332,8 @@ def pipeline(root, compiler):
             restored(build, baseline, rows)
 
         for name, selected, path, line, field in [
-            ("adjacent_top", [".", "storage"], "demo/Stage.xdl", 19, "valid"),
-            ("adjacent_nested", ["blocks", "blocks/demo"], "blocks/demo/parts/Register.xdl", 21, "b.data"),
+            ("adjacent_top", [".", "storage"], "demo/Stage.xum", 19, "valid"),
+            ("adjacent_nested", ["blocks", "blocks/demo"], "blocks/demo/parts/Register.xum", 21, "b.data"),
         ]:
             # Selecting the decoys deliberately must fail on behavior, not
             # on an invalid library header or a missing external dependency.
@@ -354,7 +354,7 @@ def pipeline(root, compiler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     compiler = parser.parse_args().compiler.resolve(strict=True)
     with TemporaryDirectory() as tmp:
         result = {name: run(Path(tmp) / name, compiler)

@@ -6,7 +6,7 @@ from . import HERE
 
 
 def source(typed, high, primed):
-    text = (HERE / "Ram.xdl").read_text()
+    text = (HERE / "Ram.xum").read_text()
     if primed:
         text = edit(text, " depth D init EMPTY", " depth D")
     if typed:

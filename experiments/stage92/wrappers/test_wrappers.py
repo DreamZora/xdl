@@ -1,8 +1,12 @@
 """Offline checks for changed sources, stale output and lost fault coverage."""
 import json
 import unittest
+from unittest.mock import patch
 
-from . import REG, SIZES, STAGE, VARIANTS, expected
+from experiments.evidence import snapshot
+from experiments.stage91.composition.frozen import FIXTURE, REG, STAGE, TOP
+from .. import wrappers
+from . import SIZES, VARIANTS, expected
 from .__main__ import REPORT, fingerprint, summary
 
 
@@ -13,9 +17,18 @@ class Wrappers(unittest.TestCase):
 
     def test_declarations_and_layout_edits(self):
         self.assertEqual(self.data.keys(), VARIANTS.keys())
+        revision = "b8addb2fd710b91fba1f155980aa7ab2cb1dea6edb53bb42cefc94757ea26739"
+        inputs = "experiments/stage92/wrappers"
+        with snapshot(revision, inputs) as tree:
+            variants = {"manual": (), "fields": (STAGE, REG), "merged": (STAGE, TOP)}
+            with patch.multiple(wrappers, HERE=tree / inputs, FIXTURE=FIXTURE, TOP=TOP, VARIANTS=variants):
+                archived = {form: summary(form) for form in variants}
         for form, record in self.data.items():
             files = record["files"]
-            self.assertEqual(files, summary(form))
+            self.assertEqual(files, archived[form])
+            current = summary(form)
+            for key in ("word", "link", "choose", "files"):
+                self.assertEqual(current[key], files[key])
             self.assertEqual(files["word"], 2 if form == "manual" else 1)
             self.assertEqual(files["link"], 1 if form == "merged" else 2)
             self.assertEqual(files["choose"], 1)

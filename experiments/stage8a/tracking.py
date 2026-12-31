@@ -150,7 +150,7 @@ def _behavior(folder, files, step, swapped, inspect):
 
 
 def _trace(folder, compiler, server):
-    original = {p.name: p.read_text() for p in (ROOT/"examples/mapping").glob("*.xdl*")}
+    original = {p.name: p.read_text() for p in (ROOT/"examples/mapping").glob("*.xum*")}
     rows, bases, evidence = [], {}, {}
     for edit in ("original", "plain", "shift_plain", "shift", "unshift", "step", "swap",
                  "restore", "budget", "final"):
@@ -158,13 +158,13 @@ def _trace(folder, compiler, server):
         plain = edit in ("plain", "shift_plain")
         step = 2 if edit == "step" else 1
         if edit.startswith("shift"):
-            files["TraceLane.xdl"] = "// moved\n" + files["TraceLane.xdl"]
+            files["TraceLane.xum"] = "// moved\n" + files["TraceLane.xum"]
         if edit == "swap":
-            files["TraceTop.xdl"] = files["TraceTop.xdl"].replace(
+            files["TraceTop.xum"] = files["TraceTop.xum"].replace(
                 "drive a = left.value", "drive a = right.value").replace(
                 "drive b = right.value", "drive b = left.value")
         if edit == "budget":
-            files["board.xdlt"] = files["board.xdlt"].replace("1.1ns", "1.2ns")
+            files["board.xumt"] = files["board.xumt"].replace("1.1ns", "1.2ns")
         for path, text in files.items():
             (folder / path).write_text(text)
         req = dict(TRACE, params={"RIGHT_STEP": step}, no_source_comments=plain)
@@ -204,7 +204,7 @@ def _trace(folder, compiler, server):
             msg = invoke(folder, compiler, req, "--verify-map", base_file, error="E_STALE_MAP")
             row["stale_map"] = msg
             if edit == "swap":
-                require(all(s in msg for s in ("TraceTop.xdl:9:", "TraceTop.a", "left.value",
+                require(all(s in msg for s in ("TraceTop.xum:9:", "TraceTop.a", "left.value",
                                                "right.value")), msg)
                 row["first_mismatch"] = behavior.FIRST
             if edit in ("shift", "step"):
@@ -214,8 +214,8 @@ def _trace(folder, compiler, server):
                            f"--verify-{target}", "old", error="E_STALE_RTL")
                 row["stale_files"] = DIRECT
         rows.append(row)
-    lane = original["TraceLane.xdl"].replace("count ^ data", "count | data")
-    (folder / "TraceLane.xdl").write_text(lane)
+    lane = original["TraceLane.xum"].replace("count ^ data", "count | data")
+    (folder / "TraceLane.xum").write_text(lane)
     isolated, _ = _fresh(folder, compiler, dict(TRACE, no_source_comments=True))
     evidence["isolated_or"] = opt.observe(opt.snapshots(folder, isolated["gates"]), "gates",
                                          isolated["netmap"], isolated=True)

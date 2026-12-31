@@ -47,7 +47,7 @@ def pins(work, upgrade):
 
 
 def cellsim(work, design, steps, inventory):
-    model = Path(os.environ.get("XDL_ICE_ROOT", "/usr"), "share/yosys/ice40/cells_sim.v").resolve()
+    model = Path(os.environ.get("XUMI_ICE_ROOT", "/usr"), "share/yosys/ice40/cells_sim.v").resolve()
     run(work, "iverilog", "-g2005", "-DNO_ICE40_DEFAULT_ASSIGNMENTS", "-s", "testbench",
         "-o", design + ".vvp", design + ".v", model, "tb.sv")
     actual = elaborated(work / (design + ".vvp"))
@@ -74,7 +74,7 @@ def setup(report):
 
 
 def device(work, upgrade, steps):
-    share = Path(os.environ.get("XDL_ICE_ROOT", "/usr"), "share").resolve()
+    share = Path(os.environ.get("XUMI_ICE_ROOT", "/usr"), "share").resolve()
     launcher = []
     if share != Path("/usr/share"):
         launcher = ["bwrap", "--ro-bind", "/", "/", "--bind", work, work,

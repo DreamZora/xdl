@@ -1,0 +1,5 @@
+version = 1
+top = "BufferedRle"
+source = "BufferedRle.xum"
+libs = ["../rle/Rle.xum", "../storage/fifo.xum"]
+tests = { frames = "short.jsonl" }

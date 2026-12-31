@@ -35,7 +35,7 @@ def bank(symbol, width):
 
 def generate(children, *, exchange=False):
     layout = widths(children)
-    files = {"Turn.xdl": Path(__file__).with_name("Turn.xdl").read_text()}
+    files = {"Turn.xum": Path(__file__).with_name("Turn.xum").read_text()}
     graph = {TOP: {}, "Turn": {}}
     pins = ["    in clk: clock", "    in rst: bit"]
     lines = ["    sync rising(clk) reset high(rst) {"]
@@ -44,7 +44,7 @@ def generate(children, *, exchange=False):
         kind = "GrantBank" if width == LANES else "GrantTail"
         if kind not in graph:
             graph[kind] = {f"t{j}": "Turn" for j in range(width)}
-            files[kind+".xdl"] = bank(kind, width)
+            files[kind+".xum"] = bank(kind, width)
         graph[TOP][f"g{i}"] = kind
         pins.extend(f"    in {p}{i}: uint[{width}]" for p in ("c", "d", "r"))
         pins.extend(f"    out {p}{i}: uint[{width}]" for p in ("grant", "dma"))
@@ -52,7 +52,7 @@ def generate(children, *, exchange=False):
         lines.extend([f"        inst g{i} = {kind}(clk = clk, rst = rst,",
                       f"            cpu = c{peer}, dma = d{peer}, ready = r{peer})"])
         outputs.extend([f"        drive grant{i} = g{i}.grant", f"        drive dma{i} = g{i}.dma_fire"])
-    files[TOP+".xdl"] = "\n".join([f"module {TOP}(", ",\n".join(pins), ") {", *lines, *outputs, "    }", "}", ""])
+    files[TOP+".xum"] = "\n".join([f"module {TOP}(", ",\n".join(pins), ") {", *lines, *outputs, "    }", "}", ""])
     return files, graph
 
 

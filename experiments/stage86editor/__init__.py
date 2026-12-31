@@ -3,9 +3,11 @@ from hashlib import sha256
 from itertools import product
 from pathlib import Path
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..editor.test_server import span
-from ..stage90editor.test_packages import PIPE
+from ..holdout import original
+
+PIPE = original(Path(__file__).resolve().parents[1] / "logical_project/workspace")
 
 HERE = Path(__file__).resolve().parent
 TOP, LEAF, IO = "PipeAdd.xdl", "lib/Leaf.xdl", "io.xdlt"

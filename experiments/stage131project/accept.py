@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 from experiments.iteration.standalone import RUNTIME
 from experiments.stage54perf.fixture import PACKAGES, sources
-from xdl_tools.project import build
+from xumi_tools.project import build
 
 CAPTURE = Path("experiments/stage86projects/workspace")
 PIPE = Path("examples/stage10")
@@ -21,8 +21,8 @@ def isolated(work, exe, static):
         file = Path("/lib/x86_64-linux-gnu") / name
         dest = "/lib64/" + name if name.startswith("ld-") else file
         cmd += ["--ro-bind", file.resolve(strict=True), dest]
-    cmd += ["--ro-bind", exe, "/xdl", "--bind", work, "/data", "--chdir", "/data",
-            "/xdl", "project"]
+    cmd += ["--ro-bind", exe, "/xumi", "--bind", work, "/data", "--chdir", "/data",
+            "/xumi", "project"]
 
     def run(*args, error=None):
         out = subprocess.run([*cmd, *args], timeout=90, capture_output=True)
@@ -56,7 +56,7 @@ def same_as_previous(exe, path, report, **kwargs):
 
 def capture(work, run, exe):
     app = shutil.copytree(CAPTURE, work / "record")
-    manifest = app / "xdl.toml"
+    manifest = app / "xumi.toml"
     # At threshold 32, drop sample 31, capture 32 with sequence number 1,
     # hold it through backpressure, then deliver and replace it in one cycle.
     vectors = [
@@ -73,7 +73,7 @@ def capture(work, run, exe):
     (app / "six.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
     with manifest.open("a") as f:
         f.write('\n[tests]\nthreshold = "six.jsonl"\n')
-    cmd = ["record/xdl.toml", "--cache", "cache"]
+    cmd = ["record/xumi.toml", "--cache", "cache"]
     before = run(*cmd, "--locked")
     states(before, ALL)
     assert before["units"]["@root"]["traces"]["threshold"]["checked"] == 6
@@ -84,7 +84,7 @@ def capture(work, run, exe):
     assert set(run(*cmd, "--unit", "measure")["units"]) == {"measure"}
 
     limits = app / "measure/limits.hex"
-    lock = app / "xdl.lock"
+    lock = app / "xumi.lock"
     initial = lock.read_bytes()
     entries = set((work / "cache").iterdir())
     limits.write_text("00\n21\n7f\nff\n")
@@ -106,8 +106,8 @@ def capture(work, run, exe):
     run(*cmd, error="E_LOCK")
     rebound = run(*cmd, "--write-lock")
     states(rebound, {"measure", "@root"})
-    assert rebound["libraries"]["signal.level"] == "measure/extra/signal/level.xdl"
-    assert run("record/xdl.toml", "--locked")["units"]["@root"]["sha256"] == rebound["units"]["@root"]["sha256"]
+    assert rebound["libraries"]["signal.level"] == "measure/extra/signal/level.xum"
+    assert run("record/xumi.toml", "--locked")["units"]["@root"]["sha256"] == rebound["units"]["@root"]["sha256"]
     states(run(*cmd, "--locked"), set())
     return dict(checked=6, mismatch=event, recovered=True)
 
@@ -115,19 +115,20 @@ def capture(work, run, exe):
 def target(work, run, exe):
     pipe = work / "pipe"
     pipe.mkdir()
-    for name in ("xdl.toml", "PipeAdd.xdl", "p10.xdlt", "ports.xdlt", "events.jsonl",
-                 "sg13g2.toml", "opensta.toml", "cells.toml", "p1.xdlt"):
+    for name in ("xumi.toml", "PipeAdd.xum", "p10.xumt", "ports.xumt", "events.jsonl", "hold.jsonl",
+                 "sg13g2.toml", "opensta.toml", "cells.toml", "p1.xumt"):
         shutil.copyfile(PIPE / name, pipe / name)
-    cmd = ["pipe/xdl.toml", "--events"]
+    cmd = ["pipe/xumi.toml", "--events"]
     report = run(*cmd, "--write-lock")
     assert report["lock"]["target"]["selected"]["device"] == "ihp-sg13g2"
-    assert report["units"]["@root"]["traces"]["events"]["checked"] == 6
-    same_as_previous(exe, pipe / "xdl.toml", report, events=True)
-    (pipe / "p1.xdlt").write_text("edited")
+    traces = report["units"]["@root"]["traces"]
+    assert traces["events"]["checked"] == 6 and traces["hold"]["checked"] == 11
+    same_as_previous(exe, pipe / "xumi.toml", report, events=True)
+    (pipe / "p1.xumt").write_text("edited")
     run(*cmd, "--locked", error="E_LOCK")
-    shutil.copyfile(PIPE / "p1.xdlt", pipe / "p1.xdlt")
+    shutil.copyfile(PIPE / "p1.xumt", pipe / "p1.xumt")
     assert run(*cmd, "--locked") == report
-    return dict(events=6, recovered=True)
+    return dict(events=6, hold=11, recovered=True)
 
 
 def extension(work, run, exe):
@@ -136,13 +137,13 @@ def extension(work, run, exe):
     sources(bench, True)
     for name in ("long.jsonl", "changed.jsonl"):
         (bench / name).unlink()
-    manifest = bench / "xdl.toml"
+    manifest = bench / "xumi.toml"
     manifest.write_text(f'extensions={{local="{PACKAGES[0]}"}}\nversion=1\ntop="Product"\n'
-                        'source="Product.xdl"\n[tests]\nshort="base.jsonl"\n')
-    top = bench / "Product.xdl"
+                        'source="Product.xum"\n[tests]\nshort="base.jsonl"\n')
+    top = bench / "Product.xum"
     good = top.read_text().replace("bench.exec.ops", "local.ops")
     top.write_text(good)
-    cmd = ["multiply/xdl.toml"]
+    cmd = ["multiply/xumi.toml"]
     report = run(*cmd, "--write-lock")
     assert report["extensions"]["roots"] == {"local": "bench.exec"}
     assert report["units"]["@root"]["traces"]["short"]["checked"] == 8
@@ -162,7 +163,7 @@ def main():
     exe = args.compiler.resolve(strict=True)
     results = {}
     for case in (capture, target, extension):
-        with TemporaryDirectory(prefix="xdl project ") as temp:
+        with TemporaryDirectory(prefix="xumi project ") as temp:
             root = Path(temp)
             results[case.__name__] = case(root, isolated(root, exe, args.static), exe)
     print(json.dumps(results, indent=2))

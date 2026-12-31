@@ -1,12 +1,12 @@
 # 第 142 阶段：在两个文件里升级测量记录器
 
-[六拍示例](../experiments/through142/README.md#试一次跨文件测量升级)可用一个 `xdl` 直接运行。测量记录器每次从五条输入线选三条求和，加偏置，饱和时记下最近一次告警标签。升级后，接线从 0、3、4 改为 0、1、4，控制字最低位改作偏置旁路。满量程下第 2 拍读数为 63，第 3 拍旁路后为 45。此时没有新告警，标签仍为 1。
+[六拍示例](../experiments/through142/README.md#试一次跨文件测量升级)可用一个 `xumi` 直接运行。测量记录器每次从五条输入线选三条求和，加偏置，饱和时记下最近一次告警标签。升级后，接线从 0、3、4 改为 0、1、4，控制字最低位改作偏置旁路。满量程下第 2 拍读数为 63，第 3 拍旁路后为 45。此时没有新告警，标签仍为 1。
 
 ## 一次编辑如何传播
 
-[顶层](../experiments/through142/measurement/after/meter.xdl)把控制字解成 `Header`，用同一个 `hold` 函数分别选择 `Reading` 和 3 位标签。两份状态各自更新。[校正模块](../experiments/through142/measurement/after/correct.xdl)用常量表选线，把三项交给 `sum_tree`，再用 `sat_add` 加偏置。第 2 号线始终保留。接线表不占寄存器，旁路选择有实际硬件成本。
+[顶层](../experiments/through142/measurement/after/meter.xum)把控制字解成 `Header`，用同一个 `hold` 函数分别选择 `Reading` 和 3 位标签。两份状态各自更新。[校正模块](../experiments/through142/measurement/after/correct.xum)用常量表选线，把三项交给 `sum_tree`，再用 `sat_add` 加偏置。第 2 号线始终保留。接线表不占寄存器，旁路选择有实际硬件成本。
 
-`xdl diff` 指出新增端点 `meter.cal.bypass`。对每个解包程序各发 8 次常驻请求。成功请求的四份产物、逐拍结果与新进程相同，失败请求不交付产物。
+`xumi diff` 指出新增端点 `meter.cal.bypass`。对每个解包程序各发 8 次常驻请求。成功请求的四份产物、逐拍结果与新进程相同，失败请求不交付产物。
 
 | 操作 | 实际结果 |
 | --- | --- |
@@ -42,8 +42,8 @@
 
 ## 两套程序的复测结果
 
-程序、标准库与包内示例取自 `ce9ca516`，Linux x86-64。按[本机打包步骤](../experiments/stage136delivery/README.md)解包后，用各自的 `kit/xdl` 和 `kit/stdlib` 运行。普通版完成 107 次隔离调用，静态 ORC 版 119 次。隔离区不挂载 Python、仓库或用户缓存，静态版也不挂载系统运行库。两个目录均有 7 库、32 个公开组件、46 份 XDL 源码。十个工程各自生成四种输出，每条路径合计核对 214 个观察时刻。
+程序、标准库与包内示例取自 `ce9ca516`，Linux x86-64。按[本机打包步骤](../experiments/stage136delivery/README.md)解包后，用各自的 `kit/xumi` 和 `kit/stdlib` 运行。普通版完成 107 次隔离调用，静态 ORC 版 119 次。隔离区不挂载 Python、仓库或用户缓存，静态版也不挂载系统运行库。两个目录均有 7 库、32 个公开组件、46 份 Xumi 源码。十个工程各自生成四种输出，每条路径合计核对 214 个观察时刻。
 
 用[分组复测](../experiments/through142/README.md#用解包程序分组复测)在同一批程序上跑通存储、语言、标准库、ORC 和测量工程。额外双 RTL 回归每种格式通过 36 个配置、3,746 组向量、190 个嵌套样本，以及 38 个综合前后位宽样本。不同电路的原始计时和器件结果按上表链接的修订复现。
 
-`cargo fmt --check` 和两种配置的 Clippy 通过。默认 `cargo test --locked --all-targets` 通过 785 项，加 `--features llvm-orc` 通过 811 项。两份常规测试均跳过 13 个专项，另用默认 release 和存储夹具逐项运行，13 项通过。并行运行不同特性配置曾在同一个 `target/debug/xdl` 上相互覆盖，导致两个子进程误用普通版；分开运行后，镜像已知位与长轨迹故障包均通过。并行复验用不同的 `--target-dir`。
+`cargo fmt --check` 和两种配置的 Clippy 通过。默认 `cargo test --locked --all-targets` 通过 785 项，加 `--features llvm-orc` 通过 811 项。两份常规测试均跳过 13 个专项，另用默认 release 和存储夹具逐项运行，13 项通过。并行运行不同特性配置曾在同一个 `target/debug/xumi` 上相互覆盖，导致两个子进程误用普通版；分开运行后，镜像已知位与长轨迹故障包均通过。并行复验用不同的 `--target-dir`。

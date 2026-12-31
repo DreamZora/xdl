@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 def git(repo, *args):
     env = dict(PATH=os.defpath, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
                GIT_AUTHOR_DATE="2025-01-01T00:00:00Z", GIT_COMMITTER_DATE="2025-01-01T00:00:00Z")
-    return subprocess.check_output(["git", "-c", "user.name=XDL Test", "-c", "user.email=xdl@example.invalid",
+    return subprocess.check_output(["git", "-c", "user.name=Xumi Test", "-c", "user.email=xumi@example.invalid",
                                     "-c", f"core.hooksPath={os.devnull}", *args],
                                    cwd=repo, env=env, text=True).strip()
 
@@ -20,14 +20,14 @@ def git(repo, *args):
 def repository(repo, algorithm):
     repo.mkdir()
     git(repo, "init", "-q", "--template=", f"--object-format={algorithm}")
-    (repo / "math.xdl").write_text('library Math { export Op from "impl/Op.xdl" }\n')
+    (repo / "math.xum").write_text('library Math { export Op from "impl/Op.xum" }\n')
     (repo / "impl").mkdir()
-    impl = repo / "impl/Op.xdl"
+    impl = repo / "impl/Op.xum"
     impl.write_text("module Op(in x: bit, out q: bit) { drive q = !x }\n")
-    (repo / "untouched").write_text("not XDL")
-    (repo / "Link.xdl").symlink_to("math.xdl")
-    (repo / "Executable.xdl").write_text("text")
-    (repo / "Executable.xdl").chmod(0o755)
+    (repo / "untouched").write_text("not Xumi")
+    (repo / "Link.xum").symlink_to("math.xum")
+    (repo / "Executable.xum").write_text("text")
+    (repo / "Executable.xum").chmod(0o755)
     git(repo, "add", ".")
     git(repo, "commit", "-qm", "inverse")
     first = git(repo, "rev-parse", "HEAD")

@@ -9,11 +9,11 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.timing.common import check_times
+from xumi_tools.timing.common import check_times
 
 PROJECT = Path("examples/stage10")
-LIBS = os.getenv("XDL_LIBERTY")
-XDL = Path(os.getenv("XDL_COMPILER", "target/release/xdl"))
+LIBS = os.getenv("XUMI_LIBERTY")
+XUMI = Path(os.getenv("XUMI_COMPILER", "target/release/xumi"))
 
 
 class PathTime(unittest.TestCase):
@@ -41,19 +41,19 @@ class PathTime(unittest.TestCase):
             with self.subTest(case=case), self.assertRaisesRegex(ValueError, "E_SLACK"):
                 check_times(*args, "altered")
 
-    @unittest.skipUnless(LIBS and XDL.is_file() and shutil.which("sta") and shutil.which("yosys"),
-                         "needs XDL, pinned SG13G2 views, Yosys and OpenSTA")
+    @unittest.skipUnless(LIBS and XUMI.is_file() and shutil.which("sta") and shutil.which("yosys"),
+                         "needs Xumi, pinned SG13G2 views, Yosys and OpenSTA")
     def test_long_periods_all_corners(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)
-            clock = root / "clock.xdlt"
+            clock = root / "clock.xumt"
             for period, count in ((20, 7), (30, 0), (40, 27), (50, 29), (100, 67)):
                 with self.subTest(period=period):
                     out = root / str(period)
                     clock.write_text(f"timing for PipeAdd {{ clock clk = period({period}ns) }}\n")
-                    subprocess.run([sys.executable, "-m", "xdl_tools", "timing", PROJECT / "PipeAdd.xdl",
-                                    "--target", PROJECT / "xdl.toml", "--compiler", XDL,
-                                    "--timing", clock, "--timing", PROJECT / "ports.xdlt",
+                    subprocess.run([sys.executable, "-m", "xumi_tools", "timing", PROJECT / "PipeAdd.xum",
+                                    "--target", PROJECT / "xumi.toml", "--compiler", XUMI,
+                                    "--timing", clock, "--timing", PROJECT / "ports.xumt",
                                     "--liberty", LIBS, "--out", out], check=True, stdout=subprocess.DEVNULL)
                     result = json.loads((out / "report.json").read_text())
                     self.assertEqual(result["status"], "met")

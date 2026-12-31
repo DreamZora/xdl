@@ -17,7 +17,7 @@ def interpreter(work, source, rows):
         for p, pre, post in rows:
             for inputs, expected in ((dict(p, clk_src=0, clk_dst=0), pre), (p, post)):
                 print(json.dumps(dict(inputs=inputs, expect=expected)), file=stream)
-    record = run(work, os.environ["XDL136"], source / "Trial.xdl", "--events", path)
+    record = run(work, os.environ["XUMI136"], source / "Trial.xum", "--events", path)
     summary = json.loads(record.splitlines()[-1])
     if summary != dict(engine="interpreter", events=len(rows)*2, checked=len(rows)*2, status="ok"):
         raise ValueError(summary)
@@ -43,7 +43,7 @@ def exercise(work, lang, version):
     simulate(work, "Trial.sv", "Trial", len(rows))
     result["cold_ms"] = dict(sv=round(1000*(generated-start), 3),
                              checked=round(1000*(perf_counter()-start), 3))
-    if lang == "xdl":
+    if lang == "xumi":
         result["native"] = interpreter(work, source, rows)
     result["synthesis"] = device.synthesis(work, upgrade, len(rows))
     result["device"] = device.device(work, upgrade, len(rows))
@@ -64,7 +64,7 @@ def main():
     args = parser.parse_args()
     output = args.out.resolve()
     output.mkdir(parents=True)
-    os.environ["XDL136"] = str(args.compiler.resolve(strict=True))
+    os.environ["XUMI136"] = str(args.compiler.resolve(strict=True))
     report = dict(public=trace(True, False)[1], hidden=trace(True, True)[1])
     for lang in args.language or LANGS:
         report[lang] = {}

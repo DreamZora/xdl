@@ -4,26 +4,26 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.wiring.check import exports, verify
+from xumi_tools.wiring.check import exports, verify
 
 
-XDL = Path(os.environ.get("XDL", "target/release/xdl")).resolve()
+XUMI = Path(os.environ.get("XUMI", "target/release/xumi")).resolve()
 
 
-@unittest.skipUnless(XDL.is_file(), "build xdl or set XDL")
+@unittest.skipUnless(XUMI.is_file(), "build xumi or set XUMI")
 class SignedWiring(unittest.TestCase):
     def test_typed_root_with_legacy_child(self):
         with TemporaryDirectory() as tmp:
-            top, leaf = Path(tmp) / "route.xdl", Path(tmp) / "adder.xdl"
+            top, leaf = Path(tmp) / "route.xum", Path(tmp) / "adder.xum"
             leaf.write_text("module adder(in d:uint[4],out q:uint[4]) { drive q=d +% 1 }")
             top.write_text("""module route(in x:sint[4],out y:sint[4]) {
                 inst inc=adder(d=as_uint(x))
                 drive y=as_sint(inc.q)
             }""")
-            ir, mapping = exports(XDL, top, [leaf])
-            self.assertEqual(ir["format"], "xdl-project-v2")
-            self.assertEqual(ir["definitions"]["adder"]["format"], "xdl-ir-v1")
-            self.assertEqual(ir["definitions"]["route"]["format"], "xdl-ir-v2")
+            ir, mapping = exports(XUMI, top, [leaf])
+            self.assertEqual(ir["format"], "xumi-project-v2")
+            self.assertEqual(ir["definitions"]["adder"]["format"], "xumi-ir-v1")
+            self.assertEqual(ir["definitions"]["route"]["format"], "xumi-ir-v2")
             rules = {"route.inc.d": ["input", 4, ["slice", 3, 0, "x"]],
                      "route.y": ["drive", 4, ["slice", 3, 0, "inc.q"]]}
             spec = dict(top="route", checks=rules)
@@ -34,22 +34,22 @@ class SignedWiring(unittest.TestCase):
 
     def test_typed_module(self):
         with TemporaryDirectory() as tmp:
-            top = Path(tmp) / "direct.xdl"
+            top = Path(tmp) / "direct.xum"
             top.write_text("module direct(in x:sint[1],out y:sint[1]) { drive y=x }")
-            ir, mapping = exports(XDL, top)
-            self.assertEqual(ir["format"], "xdl-ir-v2")
+            ir, mapping = exports(XUMI, top)
+            self.assertEqual(ir["format"], "xumi-ir-v2")
             spec = dict(top="direct", checks={"direct.y": ["drive", 1, "x"]})
             self.assertIn("direct.y", verify(spec, {}, ir, mapping)["checked"])
 
     def test_equal_width_conversion_needs_an_explicit_field_rule(self):
         with TemporaryDirectory() as tmp:
-            top = Path(tmp) / "bridge.xdl"
+            top = Path(tmp) / "bridge.xum"
             top.write_text("""module bridge(sink a:A, source b:B) {
                 interface A { out level:sint[4] }
                 interface B { out level:uint[4] }
                 drive b.level = as_uint(a.level)
             }""")
-            ir, mapping = exports(XDL, top)
+            ir, mapping = exports(XUMI, top)
             spec = dict(top="bridge", links={"bridge": [["a", "b"]]})
             with self.assertRaisesRegex(ValueError, r"incompatible direction or type.*sint\[4\].*uint\[4\]"):
                 verify(spec, {}, ir, mapping)

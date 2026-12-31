@@ -9,13 +9,13 @@ import shutil
 import subprocess
 import sys
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage59source.__main__ import MODEL, ROWS, SOURCE, check_device, digest, pinned, read, vectors
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PACKAGE = ROOT / "extensions/ice40/product"
-PACKED = HERE.parent / "stage59packed/Product.xdl"
+PACKED = HERE.parent / "stage59packed/Product.xum"
 
 
 def invoke(args, error=None):
@@ -72,8 +72,8 @@ def main():
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     lock = args.out / "product.lock"
     subprocess.run([args.compiler, "--extension", PACKAGE, "--emit", "extension-lock", "-o", lock], check=True)
-    prefix = [sys.executable, "-m", "xdl_tools", "extensions", "--extension", PACKAGE, "--locked", lock]
-    model = Path(os.environ.get("XDL_ICE_ROOT", "/usr")).resolve() / "share/yosys/ice40/cells_sim.v"
+    prefix = [sys.executable, "-m", "xumi_tools", "extensions", "--extension", PACKAGE, "--locked", lock]
+    model = Path(os.environ.get("XUMI_ICE_ROOT", "/usr")).resolve() / "share/yosys/ice40/cells_sim.v"
     pinned(model, MODEL)
     codes, data = read(args.icestorm.resolve(strict=True))
     for task, src, opts, failure in [

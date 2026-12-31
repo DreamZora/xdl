@@ -22,7 +22,7 @@ def emit(project, command, work):
     run(project, *command, "--emit", "netmap", "-o", work/"map.json")
     doc = json.loads((work/"map.json").read_text())
     if doc["paths"] != PATHS or doc["sources"] != {
-        path.relative_to(project).as_posix(): digest(path) for path in project.rglob("*.xdl")
+        path.relative_to(project).as_posix(): digest(path) for path in project.rglob("*.xum")
     }:
         raise ValueError("unexpected hierarchy or input")
     for module, (store, domain, depth, width) in MEMORIES.items():
@@ -115,8 +115,8 @@ def raw_structure(modules, target):
         pins = root["cells"][which]["connections"]
         for domain in domains:
             clock = domain+"_clk"
-            reset = f"xdl${domain}$reset"
-            chain = root["netnames"][f"xdl${domain}$release"]["bits"]
+            reset = f"xumi${domain}$reset"
+            chain = root["netnames"][f"xumi${domain}$release"]["bits"]
             if (len(set(chain)) != 2 or chain[1:] != pins[reset] or
                     pins[clock] != root["ports"][clock]["bits"] or
                     pins["rst_n"] != root["ports"]["rst_n"]["bits"]):

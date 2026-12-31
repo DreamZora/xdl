@@ -10,8 +10,8 @@ from experiments.stage103.delivery.isolate import playback
 from experiments.stage113.synth import compare
 
 HERE = Path("examples/sampling")
-TOP = HERE / "typed/readout.xdl"
-SLOT = HERE / "slot.xdl"
+TOP = HERE / "typed/readout.xum"
+SLOT = HERE / "slot.xum"
 
 
 def vectors(rows, cols, width):
@@ -69,7 +69,7 @@ def trial(compiler, jit, r, c, w):
     out = dict(request_ready=1, reply_valid=1, reply_value=w, reply_hit=1)
     options = list(map(str, args))
     for label, side in zip(labels, ("--old", "--new")):
-        leaf = HERE / label / "pick.xdl"
+        leaf = HERE / label / "pick.xum"
         options += [side, "--lib", str(leaf)]
         cmd = [TOP, *args, "--lib", leaf]
         for exe, engine in [(compiler, "interpreter"), (jit, "orc")]:

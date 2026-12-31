@@ -2,7 +2,7 @@
 
 ## 实现前判据
 
-将 [R7 WordCache](../../../examples/r7/WordCache.xdl) 插入 [N4b 整机](../generate.py) 的 IrqCore32 与 AxiBridge 之间。保留真实 ConvControl、ConvDma、计算引擎、UART 和单口共享 RAM。R7 的原始 1 KiB 窗口无法覆盖两个槽。只在临时工程中按 4 KiB 页和两个 2 KiB 槽重设地址分类，保留缓存数据通路。控制寄存器、串口、退出字和两槽的循环工作区走旁路。仅测试 32 位对齐整字 CPU 操作。
+将 [R7 WordCache](../../../examples/r7/WordCache.xum) 插入 [N4b 整机](../generate.py) 的 IrqCore32 与 AxiBridge 之间。保留真实 ConvControl、ConvDma、计算引擎、UART 和单口共享 RAM。R7 的原始 1 KiB 窗口无法覆盖两个槽。只在临时工程中按 4 KiB 页和两个 2 KiB 槽重设地址分类，保留缓存数据通路。控制寄存器、串口、退出字和两槽的循环工作区走旁路。仅测试 32 位对齐整字 CPU 操作。
 
 - 两个任务都保留原卷积向量、输入尾部保护字节和校验目标。初始镜像中每槽首个图像字取反，给固件的每次首次启动前插入同一小段指令，读改写该字恢复参考输入，并预读对应的结果首字。输入和结果分别占一条数据缓存行。故意让 DMA 可观察到未写回的输入，让 CPU 可能命中旧输出。
 - 对比两种策略。缓冲区旁路时直接提交写操作。可缓存时，向 0x2000 写 1 前清理脏行，向该地址写 2 的应答成功后失效。核对 0x2004、0x2000 和 UART 操作实际传到下游，核对交接前后的物理请求、读数和顺序。不得把寄存器状态变化误算为缓存命中。
@@ -23,7 +23,7 @@ python3 -m experiments.n4b.cache --json /tmp/n4b-cache.json
 diff -u experiments/n4b/cache/results.json /tmp/n4b-cache.json
 ```
 
-第一条只用 Python 标准库。第二条默认调用 `target/release/xdl`，可用 `--quick` 只跑轮询及反例。最后一条也比较编译器指纹。[归档](results.json)各组从首个复位沿开始计数，至固件退出写退休。每组随后另用 1,024 拍同步复位扫描，核对沿前沿后的每个 RAM 字及循环映射的 ROM 字。
+第一条只用 Python 标准库。第二条默认调用 `target/release/xumi`，可用 `--quick` 只跑轮询及反例。最后一条也比较编译器指纹。[归档](results.json)各组从首个复位沿开始计数，至固件退出写退休。每组随后另用 1,024 拍同步复位扫描，核对沿前沿后的每个 RAM 字及循环映射的 ROM 字。
 
 |固件|缓冲旁路拍数|显式交接拍数|每组控制窗口、UART 传输|DMA 授权|两主争用拍数|
 |---|---:|---:|---:|---:|---:|

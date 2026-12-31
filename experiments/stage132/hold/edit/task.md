@@ -1,6 +1,6 @@
 # 让配额表保留线路标签并支持局部更新
 
-只修改 `tickets.xdl` 的 `sync` 块内容，其余保留。每个位置存一个完整的 Ticket，共 D 个位置。沿用一个同步读口、一个同步写口和一块 RAM，名称仍为 slots；不新增状态。W 和 D 均为任意正整数。
+只修改 `tickets.xum` 的 `sync` 块内容，其余保留。每个位置存一个完整的 Ticket，共 D 个位置。沿用一个同步读口、一个同步写口和一块 RAM，名称仍为 slots；不新增状态。W 和 D 均为任意正整数。
 
 - 上升沿 issue 为真时更新 idx 处的票据。header 为真才覆盖 valid 和 line。无论 header 是什么，仅 lanes 中为 1 的位覆盖 amount 对应位。写入源为 packet。
 - 仅当 fetch 为真且 hold 为假时，沿后显示 addr 处完整票据。与实际写入同址时返回该次更新合并后的票据。停读时即使同址更新也保持上次显示。

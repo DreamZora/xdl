@@ -1,6 +1,6 @@
 //! One cumulative edit stream for the regression and the paired measurement.
 use std::collections::BTreeMap;
-use xdl::{
+use xumi::{
     project::{Build, Project},
     sim::{OrcTrace, Values},
     Result,
@@ -19,8 +19,8 @@ module Bank[W: pos = 4](in clk:clock, in rst:reset, in run:bit,
     }
 }
 "#;
-const COUNTER: &str = include_str!("../counter/next.xdl");
-const LANE: &str = include_str!("../hierarchy/Lane.xdl");
+const COUNTER: &str = include_str!("../counter/next.xum");
+const LANE: &str = include_str!("../hierarchy/Lane.xum");
 const OTHER: &str = "module Other(in x:bit, out y:bit) { drive y = !x }";
 
 pub fn pins<const N: usize>(pairs: [(&str, u32); N]) -> Values {
@@ -81,10 +81,10 @@ pub fn edits() -> impl Iterator<Item = Edit> {
         Edit {
             name,
             files: BTreeMap::from([
-                ("Bank.xdl".into(), BANK.into()),
-                ("Lane.xdl".into(), LANE.into()),
-                ("Counter.xdl".into(), leaf),
-                ("Other.xdl".into(), other),
+                ("Bank.xum".into(), BANK.into()),
+                ("Lane.xum".into(), LANE.into()),
+                ("Counter.xum".into(), leaf),
+                ("Other.xum".into(), other),
             ]),
             params: pins([("W", width)]),
             timing: timing.into(),
@@ -112,9 +112,9 @@ impl Edit {
     pub fn build(&self, project: &mut Project) -> Result<Build> {
         project.build_with_timing(
             &self.files,
-            "Bank.xdl",
+            "Bank.xum",
             &self.params,
-            &[("board.xdlt", &self.timing)],
+            &[("board.xumt", &self.timing)],
         )
     }
 
@@ -152,7 +152,7 @@ impl Edit {
         if self.name == "error" {
             let error = warm.as_ref().unwrap_err();
             assert_eq!(error.code, "E_NAME");
-            assert_eq!(error.source.as_deref(), Some("Counter.xdl"));
+            assert_eq!(error.source.as_deref(), Some("Counter.xum"));
             assert_eq!(
                 format!("{error:?}"),
                 format!("{:?}", cold.as_ref().unwrap_err())

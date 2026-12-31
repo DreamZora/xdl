@@ -14,7 +14,7 @@ use std::path::Path;
 use std::process::{Command, ExitCode};
 use std::time::Duration;
 
-const HELP: &str = "Usage: xdl placement NET.json --target PROJECT.toml --profile PROFILE.toml
+const HELP: &str = "Usage: xumi placement NET.json --target PROJECT.toml --profile PROFILE.toml
              --layout auto|cluster|dual --seed N --nextpnr FILE --out DIR [--timing TABLE]
 Place a registered two-input block using a trusted nextpnr build. --out . requires
 an empty working directory. Exit 1 preserves a measured setup violation; exit 2

@@ -120,7 +120,7 @@ def run(compiler, sta):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    cli.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     cli.add_argument("--sta", type=Path, default=shutil.which("sta"))
     group = cli.add_mutually_exclusive_group()
     group.add_argument("--json", type=Path)

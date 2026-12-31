@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from tempfile import mkdtemp
 
-from xdl_tools.project import build, digest, encoded
+from xumi_tools.project import build, digest, encoded
 from ..stage30c.measure import run, load
 from ..stage45a.project import verify_sim
 from . import EXAMPLE, HERE, MODES, command, prepare, require, rows
@@ -48,7 +48,7 @@ def verify(cases, hardware):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--orc", type=Path, required=True)
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
@@ -58,7 +58,7 @@ def main():
     root = Path(mkdtemp(dir=base, prefix="paired-")).resolve()
     print(root, flush=True)
     versions = {key: digest(path) for key, path in engines.items()}
-    project = build(EXAMPLE/"xdl.toml", engines["interpreter"], locked=True)
+    project = build(EXAMPLE/"xumi.toml", engines["interpreter"], locked=True)
     timings, cases = {}, {}
     for mode in MODES:
         timings[mode] = {}
@@ -67,7 +67,7 @@ def main():
     verify(cases, load(HERE/"hardware.json")["cases"])
     faults = probe(root/"user", engines)
     require(versions == {k: digest(v) for k, v in engines.items()}, "compiler changed")
-    report = dict(versions=versions, example=digest(EXAMPLE/"xdl.lock"), cases=cases,
+    report = dict(versions=versions, example=digest(EXAMPLE/"xumi.lock"), cases=cases,
                   source=project.report["units"]["@root"]["sha256"], faults=faults)
     (root/"times_ns.json").write_bytes(encoded(timings))
     (root/"results.json").write_bytes(encoded(report))

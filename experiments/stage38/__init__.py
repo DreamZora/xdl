@@ -5,8 +5,8 @@ from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
-FIELDS = {"35a": "tools.xdl", "35b": "tools.xdl.sha256", "36a": "tools.sha256.compiler",
-          "36b": "tools.xdl", "36c": "inputs.xdl", "36d": "compilers.baseline"}
+FIELDS = {"35a": "tools.xum", "35b": "tools.xum.sha256", "36a": "tools.sha256.compiler",
+          "36b": "tools.xum", "36c": "inputs.xum", "36d": "compilers.baseline"}
 
 
 def check(stage, data, baseline, candidate):

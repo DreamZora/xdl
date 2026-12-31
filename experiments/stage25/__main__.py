@@ -9,8 +9,8 @@ import shutil
 import subprocess
 import tempfile
 
-from xdl_tools.verify.formal import CHECKS, READ, interface, run, verify
-from xdl_tools.verify.trials import score, simulate, stimulus
+from xumi_tools.verify.formal import CHECKS, READ, interface, run, verify
+from xumi_tools.verify.trials import score, simulate, stimulus
 from ..legacy_release import ROOT as V1
 from ..stage13 import MASK_BEFORE
 from .models import CASES
@@ -19,7 +19,7 @@ from .models import CASES
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SEEDS = [2501, 2502, 2503]
-FORMAT = "xdl-stage25-v1"
+FORMAT = "xumi-stage25-v1"
 
 
 def require(test, context):
@@ -125,7 +125,7 @@ def controls(compiler, work):
     """A tautology under a dead antecedent cannot pass validation."""
     spec = work / "inactive.v"
     spec.write_text(replace_once((HERE / "Adder.v").read_text(),
-                                 "xdl_trigger = cin;", "xdl_trigger = 1'b0;"))
+                                 "xumi_trigger = cin;", "xumi_trigger = 1'b0;"))
     report = verify([compiler, ROOT / CASES["Adder"].source], spec)
     require(report["status"] == "uncovered"
             and report["checks"]["activation"]["status"] == "unreachable", report)
@@ -218,7 +218,7 @@ def check(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--baseline", type=Path, help="also check all original path-based cases")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--json", type=Path, help="save formal witnesses and random seeds")

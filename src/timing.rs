@@ -225,7 +225,7 @@ mod tests {
         Design {
             #[cfg(feature = "interfaces")]
             interface_pins: Default::default(),
-            source: "top.xdl".into(),
+            source: "top.xum".into(),
             module: "Top".into(),
             at: AT,
             parameters: BTreeMap::from([("W".into(), 8u32.into())]),

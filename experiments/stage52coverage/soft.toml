@@ -1,4 +1,4 @@
-format = "xdl-coverage-v1"
+format = "xumi-coverage-v1"
 top = "Product"
 
 [cells]

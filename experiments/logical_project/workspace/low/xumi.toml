@@ -1,0 +1,11 @@
+version = 1
+top = "Lower"
+source = "Lower.xum"
+
+[package]
+name = "low"
+version = "1.0.0"
+
+[libraries]
+"common.math" = "../lib/math.xum"
+"basic.ops" = "../normal/ops.xum"

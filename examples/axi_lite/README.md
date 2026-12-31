@@ -5,11 +5,11 @@
 
 ```sh
 d=examples/axi_lite
-xdl project "$d/xdl.toml"
-set -- "$d/AxiLoop.xdl" --lib "$d/AxiBridge.xdl" --lib "$d/AxiDevice.xdl"
-xdl "$@" --sim "$d/short.jsonl"
-xdl "$@" --sim "$d/loop-stall.jsonl" --verify
-xdl wiring check "$d/loop.json" "$@"
+xumi project "$d/xumi.toml"
+set -- "$d/AxiLoop.xum" --lib "$d/AxiBridge.xum" --lib "$d/AxiDevice.xum"
+xumi "$@" --sim "$d/short.jsonl"
+xumi "$@" --sim "$d/loop-stall.jsonl" --verify
+xumi wiring check "$d/loop.json" "$@"
 ```
 
 - [逐拍检查](short.jsonl)：写 42 后读 `0x1004`，设备清零；应答停两拍，仍返回 42，`effects` 保持 2。
@@ -21,9 +21,9 @@ xdl wiring check "$d/loop.json" "$@"
 ```sh
 d=examples/axi_lite
 r=examples/rv32
-xdl "$d/CoreAxi.xdl" --lib "$d/AxiBridge.xdl" \
-    --lib "$r/Core32.xdl" --lib "$r/Decode32.xdl" --lib "$r/Imm32.xdl" \
-    --lib "$r/RegFile.xdl" --lib "$r/Alu32.xdl" --lib "$r/Lane32.xdl" \
+xumi "$d/CoreAxi.xum" --lib "$d/AxiBridge.xum" \
+    --lib "$r/Core32.xum" --lib "$r/Decode32.xum" --lib "$r/Imm32.xum" \
+    --lib "$r/RegFile.xum" --lib "$r/Alu32.xum" --lib "$r/Lane32.xum" \
     --sim "$d/core-stall.jsonl" --verify
 ```
 

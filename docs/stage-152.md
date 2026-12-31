@@ -1,22 +1,22 @@
 # 第 152 阶段：穷举有限时钟日历，定位第一项交付偏差
 
-在[双钟系数表](../experiments/stage152/cell.xdl)里，写端先填满整字，再只改低位。读端在两次写入之间停钟。若第二次写入误改高位，**第 7 个事件**才看得到。每次写入的两位值都能任取，共 16 条输入路径。用一个 `xdl` 可以全部检查、复现第一处差异，并在修改后重放同一前缀。
+在[双钟系数表](../experiments/stage152/cell.xum)里，写端先填满整字，再只改低位。读端在两次写入之间停钟。若第二次写入误改高位，**第 7 个事件**才看得到。每次写入的两位值都能任取，共 16 条输入路径。用一个 `xumi` 可以全部检查、复现第一处差异，并在修改后重放同一前缀。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage152
 work=$(mktemp -d)
-"$x" verify "$d/cell.xdl" --calendar "$d/cell.json"
-"$x" verify "$d/cell.xdl" --equiv "$d/overwrite.xdl" --calendar "$d/cell.json" >"$work/report.json"
-"$x" verify replay "$d/cell.xdl" --equiv "$d/overwrite.xdl" --report "$work/report.json"
-"$x" verify replay "$d/cell.xdl" --equiv "$d/cell.xdl" --report "$work/report.json"
+"$x" verify "$d/cell.xum" --calendar "$d/cell.json"
+"$x" verify "$d/cell.xum" --equiv "$d/overwrite.xum" --calendar "$d/cell.json" >"$work/report.json"
+"$x" verify replay "$d/cell.xum" --equiv "$d/overwrite.xum" --report "$work/report.json"
+"$x" verify replay "$d/cell.xum" --equiv "$d/cell.xum" --report "$work/report.json"
 ```
 
 第一条为 `bounded`；第二、第三条分别为 `counterexample` 和 `failed`，均退出 1；第四条仅为 `sampled`，应再穷举确认全部路径。没有 `--equiv` 时检查日历中的输出性质；加上它会用左侧作参考，比较所有顶层输出，同时检查右侧的性质。比较要求两侧输入名称及类型一致、输出名称及位宽一致。两份工程共用命令行参数和显式依赖。
 
 ## 哪些选择进入穷举
 
-[完整日历](../experiments/stage152/cell.json)的 `format` 为 `xdl-calendar-v1`，`first` 指定观察窗口起点，`events` 依时间排列。从 1 开始编号。下面是第 7 行，要求低有效的读复位保持释放；在读时钟下降沿后，仅比较高位：
+[完整日历](../experiments/stage152/cell.json)的 `format` 为 `xumi-calendar-v1`，`first` 指定观察窗口起点，`events` 依时间排列。从 1 开始编号。下面是第 7 行，要求低有效的读复位保持释放；在读时钟下降沿后，仅比较高位：
 
 ```json
 {"inputs":{"w":0,"r":0,"rst":0,"clear":0,"save":0,"mask":0,"data":0,"fetch":1},
@@ -30,7 +30,7 @@ work=$(mktemp -d)
 
 ## 反例、覆盖和边界
 
-[本机检查器](../src/commands/verify/calendar/mod.rs)只在给定窗口、输入域和初态语义下作有限穷举。每条路径从新状态开始，遇确定失败便停止该路径，继续查其余路径。报告 `xdl-verify-calendar-v1` 保存日历、两侧时钟和初态说明、`first`、`last`、`paths` 与各断言实际触发次数 `activations`。`witness.step` 是所有失败路径中最早的事件，`path` 是从 0 开始的枚举编号；输入按事件、引脚名和列表顺序排列。前缀只含到首差为止的输入。`known` 是掩码内双方均已知的位，`difference` 只计这些位。
+[本机检查器](../src/commands/verify/calendar/mod.rs)只在给定窗口、输入域和初态语义下作有限穷举。每条路径从新状态开始，遇确定失败便停止该路径，继续查其余路径。报告 `xumi-verify-calendar-v1` 保存日历、两侧时钟和初态说明、`first`、`last`、`paths` 与各断言实际触发次数 `activations`。`witness.step` 是所有失败路径中最早的事件，`path` 是从 0 开始的枚举编号；输入按事件、引脚名和列表顺序排列。前缀只含到首差为止的输入。`known` 是掩码内双方均已知的位，`difference` 只计这些位。
 
 | 退出码 | 判断 |
 | --- | --- |

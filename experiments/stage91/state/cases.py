@@ -21,7 +21,8 @@ def text(path, revision):
 
 
 def source(name, revision=None):
-    return text(f"examples/{name}.xdl", revision)
+    suffix = ".xdl" if revision else ".xum"
+    return text(f"examples/{name}{suffix}", revision)
 
 
 def replace_once(text, old, new):
@@ -33,7 +34,7 @@ def replace_once(text, old, new):
 @dataclass
 class Case:
     name: str
-    xdl: str
+    xumi: str
     # Ports are ordered. Multi-bit inputs give their width, e.g. addr:2.
     inputs: str
     outputs: str
@@ -72,7 +73,8 @@ def clocks(revision=None):
     yield Case("phases", source("clocks/phases", revision), "clk a b", "a_q b_q",
                [((0, 0, 1), "x x"), ((1, 1, 1), "1 x"), ((0, 0, 0), "1 0"),
                 ((1, 0, 1), "0 0"), ((0, 0, 1), "0 1")])
-    fixture = text("experiments/stage6b/fixtures/async_high.xdl", revision)
+    suffix = ".xdl" if revision else ".xum"
+    fixture = text(f"experiments/stage6b/fixtures/async_high{suffix}", revision)
     for mode, expected in (("async", "110000011"), ("async_sync", "111111011")):
         seq = [(0, 1), (0, 0), (1, 0), (0, 0), (1, 0), (0, 0), (1, 0), (1, 1), (0, 1)]
         events = [((clk, rst, 0), q) for (clk, rst), q in zip(seq, expected, strict=True)]

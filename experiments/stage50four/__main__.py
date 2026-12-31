@@ -13,8 +13,8 @@ from ..syntax.verify_rtl import run, write_dut, yosys_read
 from . import behavioral, boundary_pairs, classify, consensus, fingerprint, pairs
 
 HERE = Path(__file__).resolve().parent
-PRODUCTS = HERE.parent / "stage50hw" / "Products.xdl"
-SOURCES = (PRODUCTS, HERE/"Inject.xdl", HERE/"bench.sv")
+PRODUCTS = HERE.parent / "stage50hw" / "Products.xum"
+SOURCES = (PRODUCTS, HERE/"Inject.xum", HERE/"bench.sv")
 FORMATS = ("sv", "v", "rtlil", "gates")
 
 
@@ -32,7 +32,7 @@ def event(a, b):
 
 def interpreter(work, exe, params, inputs, references):
     (work/"events.jsonl").write_text("".join(json.dumps(event(*row))+"\n" for row in inputs))
-    cmd = [exe, "Inject.xdl", "--lib", "Products.xdl", *params]
+    cmd = [exe, "Inject.xum", "--lib", "Products.xum", *params]
     text = success(invoke(work, cmd, "--events", "events.jsonl", "--known-bits"))
     *rows, end = text.splitlines()
     _check(end, dict(status="ok", engine="interpreter", checked=0, events=len(inputs)), "end")
@@ -89,7 +89,7 @@ def experiment(exe, a, b, *, prefix):
     inputs = boundary_pairs(a, b) if prefix else list(pairs(a, b))
     exact = [consensus(*row) for row in inputs]
     reference = [behavioral(row, full) for row, full in zip(inputs, exact, strict=True)]
-    with TemporaryDirectory(prefix="xdl-full-product-") as folder:
+    with TemporaryDirectory(prefix="xumi-full-product-") as folder:
         work = Path(folder)
         for path in SOURCES:
             (work/path.name).write_bytes(path.read_bytes())
@@ -97,7 +97,7 @@ def experiment(exe, a, b, *, prefix):
         events = interpreter(work, exe, params, inputs, reference)
         outputs = {}
         for fmt in FORMATS:
-            text = success(invoke(work, [exe, "Products.xdl", *params], "--emit", fmt))
+            text = success(invoke(work, [exe, "Products.xum", *params], "--emit", fmt))
             outputs[fmt] = hardware(work, a, b, fmt, text, inputs, exact)
         return dict(inputs=fingerprint(inputs), events=events, rows=len(inputs),
                     consensus=observation(inputs, exact, exact),
@@ -106,7 +106,7 @@ def experiment(exe, a, b, *, prefix):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--json", type=Path)
     parser.add_argument("--compare", action="store_true")
     group = parser.add_mutually_exclusive_group()

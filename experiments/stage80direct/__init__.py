@@ -4,9 +4,11 @@ import json
 from pathlib import Path
 
 from experiments.legacy_release import ROOT as V1
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 
-HERE = Path(__file__).resolve().parent
+from experiments.holdout import original
+
+HERE = original(Path(__file__).resolve().parents[0])
 ORIGINAL = V1 / "stdlib"
 BASE = json.loads((HERE / "base.json").read_bytes())
 REPLACEMENTS = {

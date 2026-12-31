@@ -32,9 +32,9 @@ def sources(top, typed):
     root = LIVE if typed else BASELINE / "examples/sampling"
     top = root / "typed" if typed else root
     picker = root / ("typed" if typed else "compact")
-    return {"readout.xdl": (top / "readout.xdl").read_text(),
-            "pick.xdl": (picker / "pick.xdl").read_text(),
-            "slot.xdl": (root / "slot.xdl").read_text()}
+    suffix = ".xum" if typed else ".xdl"
+    return {name + ".xum": (folder / (name + suffix)).read_text()
+            for name, folder in (("readout", top), ("pick", picker), ("slot", root))}
 
 
 def configuration(top, size):
@@ -146,14 +146,14 @@ def snapshot(reply):
 
 def edits(work, exe, top, typed, files, req, original):
     if top == "readout":
-        changes = [("pick.xdl", "Grid[ROWS, COLS]", "Grid[COLS, ROWS]")]
+        changes = [("pick.xum", "Grid[ROWS, COLS]", "Grid[COLS, ROWS]")]
         if typed:
-            changes.append(("readout.xdl", "sint[W]", "uint[W]"))
+            changes.append(("readout.xum", "sint[W]", "uint[W]"))
     elif typed:
-        changes = [("slot.xdl", "Hold, Take, Drop", "Hold, Drop, Take"),
-                   ("slot.xdl", "mode: Decision, ticket: uint[2]", "ticket: uint[2], mode: Decision")]
+        changes = [("slot.xum", "Hold, Take, Drop", "Hold, Drop, Take"),
+                   ("slot.xum", "mode: Decision, ticket: uint[2]", "ticket: uint[2], mode: Decision")]
     else:
-        changes = [("slot.xdl", "slice(dst.status, 3, 2)", "slice(dst.status, 1, 0)")]
+        changes = [("slot.xum", "slice(dst.status, 3, 2)", "slice(dst.status, 1, 0)")]
     results = []
     for leaf, old, new in changes:
         require(old in files[leaf], old)
@@ -223,7 +223,7 @@ def project(exe, top, typed, jit=None):
         for i, (params, _, _, rows, _) in enumerate(configs):
             name = f"{i}.jsonl"
             write_rows(work, rows, name)
-            requests.append(dict(version=1, top=top+".xdl", params=params, libs=list(files)[1:],
+            requests.append(dict(version=1, top=top+".xum", params=params, libs=list(files)[1:],
                                  emit=EMIT, sim=name))
         hot = session(work, exe, [*requests, requests[0], requests[0]])
         require(hot[-1]["ok"] and hot[-1]["plan_reused"] and not hot[-1]["rebuilt"], top)

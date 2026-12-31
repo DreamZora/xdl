@@ -1,6 +1,6 @@
 # 第 153 阶段：一份工程清单核对多种硬件配置
 
-要把两个银行的广播采样改成五个银行、每三个一组的转发链，先在根清单追加配置，单独给出这档的完整输入和预期。以下是[多银行阵列](../experiments/stage153/banks/xdl.toml)中的两档：
+要把两个银行的广播采样改成五个银行、每三个一组的转发链，先在根清单追加配置，单独给出这档的完整输入和预期。以下是[多银行阵列](../experiments/stage153/banks/xumi.toml)中的两档：
 
 ```toml
 [[config]]
@@ -13,8 +13,8 @@ tests = { products = "irregular.jsonl" }
 ```
 
 ```sh
-x=target/release/xdl
-app=experiments/stage153/banks/xdl.toml
+x=target/release/xumi
+app=experiments/stage153/banks/xumi.toml
 "$x" project "$app" --matrix --cache target/banks
 "$x" project "$app" --config irregular --inputs
 "$x" project "$app" --config irregular --emit rtlil > target/banks.il
@@ -24,7 +24,7 @@ app=experiments/stage153/banks/xdl.toml
 
 ## 入口与边界
 
-- 普通 `xdl project MANIFEST` 仍用[原根配置](stage-131-project.md)，不会把第一项自动当作默认值。矩阵只执行显式列出的 `[[config]]`，要同时测试原根就加一项只有 `name` 的配置。名字使用唯一标识符。
+- 普通 `xumi project MANIFEST` 仍用[原根配置](stage-131-project.md)，不会把第一项自动当作默认值。矩阵只执行显式列出的 `[[config]]`，要同时测试原根就加一项只有 `name` 的配置。名字使用唯一标识符。
 - 每个配置从根声明独立出发。`params` 按参数名覆盖；`source`、`top`、`libs` 和 `tests` 分别整体替换，不与前一项累积。路径相对声明清单。选择不同模块实现时，将整份本地文件列表放进该项的 `libs`，相应文件仍须通过原有作用域检查。
 - 依赖、镜像、扩展、时序和目标共用根声明。各项按原规则重新验锁；已有锁或有依赖时，不能绕过锁更换库。用原根 `--write-lock` 建锁，配置不能重写它。如果两套实现需要互不兼容的依赖锁，就用不同的根清单。
 - `--matrix` 要求每项至少一个根测试，逐拍检查完整期望。显式时钟统一加 `--events`。批量比较和 `--unit`、`--config`、`--emit`、`--inputs` 互斥。单选 `--config NAME` 时，`--inputs` 只解析输入；`--emit` 可选 `ir`、`signature`、`timing`、`sv`、`v`、`rtlil` 或 `gates`，后两种网表在选用时生成。
@@ -32,11 +32,11 @@ app=experiments/stage153/banks/xdl.toml
 
 ## 怎样读报告
 
-`xdl-matrix-v1` 的 `order` 是声明和执行顺序，`baseline` 为第一项的名字。按名字读取 `configs` 下的条目。不要把以下三种比较混在一起：
+`xumi-matrix-v1` 的 `order` 是声明和执行顺序，`baseline` 为第一项的名字。按名字读取 `configs` 下的条目。不要把以下三种比较混在一起：
 
 | 字段 | 比较对象 | 能回答的问题 |
 | --- | --- | --- |
-| `comparison` | 本配置与首配置的实际展开图 | 复用 [`xdl diff` 结构报告](stage-113.md)，查 `old/new.metrics`、`changes` 和 `warnings`。结构变化或不变都不是行为证明 |
+| `comparison` | 本配置与首配置的实际展开图 | 复用 [`xumi diff` 结构报告](stage-113.md)，查 `old/new.metrics`、`changes` 和 `warnings`。结构变化或不变都不是行为证明 |
 | `from_previous`、`elaboration` | 相邻配置，同一编译进程 | 前者指出输入文件或配置字段变化，首项没有前者；后者给出实际重新展开和复用的特化 |
 | `since_last_pass`、`units` | 上次完整矩阵记录和本次单元缓存 | 前者按同名配置列出输入变化。后者的 `state` 表示测试及产物重建或复用；`traces` 给出实际核对数。命中磁盘缓存后仍需构建根图用于结构比较 |
 
@@ -52,4 +52,4 @@ app=experiments/stage153/banks/xdl.toml
 | [多银行阵列](../experiments/stage153/banks/README.md) | 3 档，700 拍，最多 106 个子实例 | 共享乘加器误减在第 35 拍报 2,985→1,111；另改组首实例接线，同拍报 2,985→2,786 | 500 个银行实际运行 1,606 拍。9,362 个银行仅验证复位，9,363 个触发绑定限制 |
 | [变长传输](../experiments/stage153/stream/README.md) | 3 档，813 拍，最多 100 个子实例 | 丢帧尾标记在第 17 拍报 31→15；原压力档取消了 102 项，末尾无积压 | 21,844 级能生成签名，21,845 级触发接口字段限制 |
 
-外部计数器的 XDL 模型通过矩阵并不能证明 Verilog 实现正确。另用 `xdl rtl_ip` 只替换 `control.first`，漏计步长最高位时外部实际输出为 1，旧锁拒绝替换，恢复后 94 拍通过。压力探测中的受控拒绝只证明限额保护，不能算作整机或布局布线通过。
+外部计数器的 Xumi 模型通过矩阵并不能证明 Verilog 实现正确。另用 `xumi rtl_ip` 只替换 `control.first`，漏计步长最高位时外部实际输出为 1，旧锁拒绝替换，恢复后 94 拍通过。压力探测中的受控拒绝只证明限额保护，不能算作整机或布局布线通过。

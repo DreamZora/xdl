@@ -71,7 +71,7 @@ def measure(base, candidate, reference):
             for i, role in enumerate(ROLES):
                 modern = group == "syntax" and role == "test"
                 program = base if group == "compiler" and role != "test" else candidate
-                exe = copyfile(program, root / f"xdl{i}")
+                exe = copyfile(program, root / f"xumi{i}")
                 exe.chmod(0o755)
                 work = root / str(i)
                 work.mkdir()

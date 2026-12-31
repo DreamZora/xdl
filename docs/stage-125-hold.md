@@ -4,9 +4,9 @@
 
 ## 第三轮：两路各自停顿、换入和取消
 
-[具名入口](../experiments/stage125hold/stock/typed/depot.xdl)将两个库区的调拨请求分别送给[泛型单槽](../experiments/stage125hold/stock/typed/rack.xdl)，再接到[终端](../experiments/stage125hold/stock/typed/terminal.xdl)。每份记录的高四位是标签，随后两位是路线枚举，低 12 位是 2×3 个两位格点。反向反馈为区号与拒绝标志的组合值，随当前输入立即变化。是否交付只看非复位上升沿前的有效和就绪，不能用反馈代替握手。
+[具名入口](../experiments/stage125hold/stock/typed/depot.xum)将两个库区的调拨请求分别送给[泛型单槽](../experiments/stage125hold/stock/typed/rack.xum)，再接到[终端](../experiments/stage125hold/stock/typed/terminal.xum)。每份记录的高四位是标签，随后两位是路线枚举，低 12 位是 2×3 个两位格点。反向反馈为区号与拒绝标志的组合值，随当前输入立即变化。是否交付只看非复位上升沿前的有效和就绪，不能用反馈代替握手。
 
-[位串版](../experiments/stage125hold/stock/bits/depot.xdl)和具名版各跑 421 拍，共用同一批独立输入和期望。两个槽共享一个定义，但分别保存自己的状态。通过初始复位、连续换入、独立停顿、在途复位和最终排空。每端接受数等于交付数加复位取消数。
+[位串版](../experiments/stage125hold/stock/bits/depot.xum)和具名版各跑 421 拍，共用同一批独立输入和期望。两个槽共享一个定义，但分别保存自己的状态。通过初始复位、连续换入、独立停顿、在途复位和最终排空。每端接受数等于交付数加复位取消数。
 
 | 库区 | 接受 | 交付 | 取消 | 上游受阻拍数 |
 | --- | ---: | ---: | ---: | ---: |
@@ -17,10 +17,10 @@
 
 | 只改一处 | 具名版首差 |
 | --- | --- |
-| 终端格点转置 | `depot.xdl:19:26` 报 `E_TYPE`，指出 `Move.cells` 的 [2,3] 与 [3,2] |
+| 终端格点转置 | `depot.xum:19:26` 报 `E_TYPE`，指出 `Move.cells` 的 [2,3] 与 [3,2] |
 | 终端标签与路线换序、路线枚举成员换序 | 同处分别指出第一个字段与 `Move.route` 的编码 0 |
-| 单槽反向反馈字段换序 | `depot.xdl:17:27` 报 `E_TYPE`，指出 `Feedback` 的首字段 |
-| 终端用裸 18 位字代替记录 | `depot.xdl:19:26` 报 `E_TYPE`，指出 `Move` 与裸位串 |
+| 单槽反向反馈字段换序 | `depot.xum:17:27` 报 `E_TYPE`，指出 `Feedback` 的首字段 |
+| 终端用裸 18 位字代替记录 | `depot.xum:19:26` 报 `E_TYPE`，指出 `Move` 与裸位串 |
 | 交换两个同型终端的去向 | 两版均可编译；第 1 拍沿后西区反馈应为 1、实为 2。反馈是未屏蔽的组合引脚，不能据此认定复位沿发生了交付 |
 
 各项在同一进程中注错并撤回。每步均与新进程对照签名、IR、网表映射、四种导出、轨迹或诊断，恢复后与原版一致。见[逐项结果](../experiments/stage125hold/results.json)。

@@ -1,0 +1,19 @@
+version = 1
+top = "framed"
+source = "framed.xum"
+libs = ["buffer.xum", "byte_stuff.xum"]
+params = { W = 4, L = 2 }
+tests = { frames = "default.jsonl" }
+
+[[config]]
+name = "default"
+
+[[config]]
+name = "irregular"
+params = { W = 7, L = 5 }
+tests = { frames = "irregular.jsonl" }
+
+[[config]]
+name = "stress"
+params = { L = 99 }
+tests = { frames = "stress.jsonl" }

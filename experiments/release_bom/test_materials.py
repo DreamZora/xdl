@@ -90,4 +90,4 @@ class ReleaseMaterials(unittest.TestCase):
             proc = subprocess.run([sys.executable, "-I", script.name], cwd=root, capture_output=True)
             self.assertEqual(proc.returncode, 2)
             self.assertIn(b"changed material: a.o", proc.stderr)
-            self.assertFalse((root / "xdl-relinked").exists())
+            self.assertFalse((root / "xumi-relinked").exists())

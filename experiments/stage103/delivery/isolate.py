@@ -55,9 +55,9 @@ def playback(top, rows, artifacts, *, designs=DESIGNS):
     return dict(ports=outputs, observations_per_path=len(wanted), raw=sorted(artifacts), synthesized=sorted(artifacts))
 
 
-def standard(root, run, top, *, designs=DESIGNS, mode="sim"):
+def standard(root, run, top, *, designs=DESIGNS, mode="sim", suffix=".xdl"):
     stem, count, imports, paths, inputs, outputs = designs[top]
-    src = f"examples/std/{top}.xdl"
+    src = f"examples/std/{top}{suffix}"
     sim = f"examples/std/{stem}.jsonl"
     args = (src, *ROOT)
     run(src, error="E_IMPORT")

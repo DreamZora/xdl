@@ -112,11 +112,11 @@ def verify_trace(case, text, explicit, engine="interpreter"):
 
 def fixture_digest(case):
     rom = read_bytes(REVISION, "examples/storage/rom.hex").decode() if case.name == "rom" else None
-    return digest(json.dumps([case.xdl, case.args, case.inputs, case.outputs, case.events, case.samples, rom]))
+    return digest(json.dumps([case.xumi, case.args, case.inputs, case.outputs, case.events, case.samples, rom]))
 
 
 def exercise(cwd, exes, case):
-    (cwd / "case.xdl").write_text(case.xdl)
+    (cwd / "case.xdl").write_text(case.xumi)
     (cwd / "events").write_text(vectors(case, True)[0])
     # Unsupported designs receive a nonempty input. They must reject before sampling.
     (cwd / "samples").write_text(vectors(case, False)[0] if case.samples else '{"inputs":{}}\n')
@@ -125,7 +125,7 @@ def exercise(cwd, exes, case):
         return invoke(cwd, exes, (*case.args, *args), **opts)
 
     ir = json.loads(call("--emit", "ir"))
-    require(ir["format"] == "xdl-ir-v1" and ir["module"] == re.search(r"module (\w+)", case.xdl)[1],
+    require(ir["format"] == "xdl-ir-v1" and ir["module"] == re.search(r"module (\w+)", case.xumi)[1],
             case.name)
     result = {"name": case.name, "module": ir["module"], "fixture_sha256": fixture_digest(case),
               "events": verify_trace(case, call("--events", "events", "--known-bits"), True)}

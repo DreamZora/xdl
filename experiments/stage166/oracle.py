@@ -1,4 +1,4 @@
-"""Pin-level verdict from the frozen map, never from generated XDL or the software header."""
+"""Pin-level verdict from the frozen map, never from generated Xumi or the software header."""
 
 from collections import Counter
 

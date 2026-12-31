@@ -42,7 +42,7 @@ def project(work, binary, spec):
 
 def ram_source():
     with snapshot(REVISION, "examples/storage/ram.xdl") as root:
-        return RAM.source(root / "examples/storage")
+        return RAM.source(root / "examples/storage", suffix=".xdl")
 
 
 def conv_rows(short):

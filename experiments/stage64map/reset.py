@@ -2,8 +2,8 @@
 from hashlib import sha256
 import json
 
-from xdl_tools.coverage import decode, require
-from xdl_tools.replay.runner import replay
+from xumi_tools.coverage import decode, require
+from xumi_tools.replay.runner import replay
 from ..stage64flow.reset import stimulus
 
 

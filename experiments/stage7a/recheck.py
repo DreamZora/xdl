@@ -30,20 +30,20 @@ def fill_probe(binaries):
     # before the front end, the empty stream after setting up the interpreter.
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        (work / "input.xdl").write_text(case.source.read_text())
+        (work / "input.xum").write_text(case.source.read_text())
         (work / "vectors.jsonl").write_bytes(b"")
         for control, args in [("version_ms", ["--version"]),
-                              ("empty_ms", ["input.xdl", "--sim", "vectors.jsonl"])]:
+                              ("empty_ms", ["input.xum", "--sim", "vectors.jsonl"])]:
             for row in rows:
                 start = perf_counter_ns()
                 result = subprocess.run([binaries[row["revision"]], *args], cwd=work,
                                         env={"PATH": ""}, capture_output=True, timeout=15)
                 row[control] = (perf_counter_ns() - start) / 1e6
                 if control == "version_ms":
-                    if result.returncode or result.stderr or not result.stdout.startswith(b"xdl "):
+                    if result.returncode or result.stderr or not result.stdout.startswith(b"xumi "):
                         raise ValueError("invalid version response")
                 elif (result.returncode != 1 or result.stdout or
-                      not result.stderr.startswith(b"input.xdl:1:8: E_VECTOR: empty vector stream")):
+                      not result.stderr.startswith(b"input.xum:1:8: E_VECTOR: empty vector stream")):
                     raise ValueError("expected an empty-vector diagnostic")
     return rows
 
@@ -100,7 +100,7 @@ def main():
         for pos, name in enumerate(rng.sample(list(binaries), 3), 1):
             with TemporaryDirectory() as tmp:
                 work = Path(tmp)
-                (work / "input.xdl").write_text(fifo.source.read_text())
+                (work / "input.xum").write_text(fifo.source.read_text())
                 (work / "tb.sv").write_text(bench(fifo))
                 cold, reuse, peak = timed(binaries[name], fifo, "rtl", work, prepared)
                 replay.append(dict(round=r, revision=name, position=pos, cold_ms=cold,

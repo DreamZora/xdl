@@ -62,7 +62,7 @@ def verify(path, period):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=ROOT/"target/release/xdl")
+    cli.add_argument("--compiler", type=Path, default=ROOT/"target/release/xumi")
     cli.add_argument("--out", type=Path, default=ROOT/"target/stage10")
     cli.add_argument("--compare", action="store_true")
     args = cli.parse_args()

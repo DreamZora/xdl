@@ -7,7 +7,7 @@
 ```sh
 cargo build --release --locked
 python3 -m unittest experiments.stage8a.test_clocks
-python3 -m experiments.stage8a.clocks --compiler target/release/xdl --json target/stage8a-clocks.json
+python3 -m experiments.stage8a.clocks --compiler target/release/xumi --json target/stage8a-clocks.json
 ```
 
 ## 每种输出在每个观察点的覆盖

@@ -18,5 +18,5 @@
 ```sh
 python3 -m unittest experiments.stage91.widths.test_cost
 source target/p38/env.sh
-python3 -m experiments.stage91.widths.cost --compiler target/release/xdl
+python3 -m experiments.stage91.widths.cost --compiler target/release/xumi
 ```

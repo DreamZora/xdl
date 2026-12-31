@@ -3,7 +3,8 @@ import hashlib
 import json
 import unittest
 
-from . import FIXTURE, MUTATIONS, REG, REJECTIONS, STAGE, expected
+from . import expected
+from .frozen import FIXTURE, MUTATIONS, REG, REJECTIONS, STAGE
 from .__main__ import OUTPUT, digest, identities
 
 

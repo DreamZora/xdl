@@ -37,5 +37,5 @@ diff -u experiments/round4/results.json target/round4-replay.json
 
 ```sh
 python3 -m experiments.round4 --task queue-lib --prepare target/participant
-python3 -m experiments.round4 --task queue-lib --answer target/participant/Chain.xdl
+python3 -m experiments.round4 --task queue-lib --answer target/participant/Chain.xum
 ```

@@ -6,8 +6,8 @@ from pathlib import Path
 import shutil
 from tempfile import mkdtemp
 
-from xdl_tools.project import digest, encoded
-from xdl_tools.timing import LIBRARIES, require
+from xumi_tools.project import digest, encoded
+from xumi_tools.timing import LIBRARIES, require
 from ..stage30c import FORMATS
 from ..stage30c.measure import load
 from ..stage41b import caller
@@ -21,7 +21,7 @@ DESIGNS = {"base": (dispatch, (2, 3)), "active": (caller, (2, 3)), "fixed": (fix
 
 
 def tools(compiler):
-    return {"xdl": digest(compiler), **{name: digest(Path(shutil.which(name)))
+    return {"xumi": digest(compiler), **{name: digest(Path(shutil.which(name)))
             for name in ("yosys", "yosys-abc", "sta", "iverilog", "vvp")}}
 
 
@@ -43,7 +43,7 @@ def collect(root, binaries):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--liberty", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=4, choices=range(1, 13))
     parser.add_argument("--compare", action="store_true")
@@ -71,8 +71,8 @@ def main():
     (root/"results.json").write_bytes(encoded(report))
     if args.compare:
         archive = load(HERE/"results.json")
-        print("different compiler build", archive["tools"]["xdl"] != binaries["xdl"])
-        archive["tools"]["xdl"] = binaries["xdl"]
+        print("different compiler build", archive["tools"]["xumi"] != binaries["xumi"])
+        archive["tools"]["xumi"] = binaries["xumi"]
         require(report == archive, "E_DRIFT", root)
 
 

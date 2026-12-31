@@ -5,8 +5,8 @@ import re
 import subprocess
 import sys
 
-from xdl_tools.coverage import require
-from xdl_tools.project.manifest import digest
+from xumi_tools.coverage import require
+from xumi_tools.project.manifest import digest
 from ..stage46i import LINE, ROOT
 from ..stage52mapping.__main__ import portable_digests
 
@@ -21,7 +21,7 @@ def lanes(c, module):
     result, enables = [], set()
     for bank, depth in zip(banks, (c.low, c.high)):
         for address in range(depth):
-            bits = module["netnames"][f"{bank}.xdl$cells${address}"]["bits"]
+            bits = module["netnames"][f"{bank}.xumi$cells${address}"]["bits"]
             require(len(bits) == len(set(bits)) == c.width, "missing row bit")
             for index, bit in enumerate(bits):
                 require(bit in q, "no unique DFFE driver for storage bit")
@@ -92,7 +92,7 @@ def build(work, c, cmd, model, extension, *, policy=False):
     folder = "policy" if policy else "normal"
     out = work/folder
     compiler, *inputs = cmd
-    args = [sys.executable, "-m", "xdl_tools", "extensions", "--extension", extension,
+    args = [sys.executable, "-m", "xumi_tools", "extensions", "--extension", extension,
             "--locked", "ram.lock", "--run", "ice40.ram:map", "--", *inputs,
             "--compiler", compiler, "--logic", "--out", folder]
     proc = subprocess.run(args, check=True, cwd=work, capture_output=True, timeout=120,

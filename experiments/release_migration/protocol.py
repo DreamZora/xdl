@@ -5,8 +5,8 @@ import shutil
 import subprocess
 import sys
 
-from xdl_tools.coverage import require
-from xdl_tools.project import build, digest, encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import build, digest, encoded
 from ..stage76 import ARGS, PHASES, Trial, fingerprint, inventory
 from ..stage76.__main__ import compare, identify, trial
 from ..stage76.audit import audit

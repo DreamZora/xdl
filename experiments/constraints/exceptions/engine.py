@@ -89,7 +89,7 @@ def generate(root, binary, libs):
     abc = shutil.which("yosys-abc")
     if not abc:
         raise ValueError("E_TOOL missing yosys-abc")
-    tools.update(abc=digest(Path(abc)), xdl=version(binary, "--version"), compiler=digest(binary))
+    tools.update(abc=digest(Path(abc)), xumi=version(binary, "--version"), compiler=digest(binary))
     work, target, project, metadata = prepare(root/"project", binary)
     cfg = target.toolchain.config
     if tools["sta"] != cfg["sta_version"]:

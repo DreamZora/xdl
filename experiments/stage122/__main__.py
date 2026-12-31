@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 from ..stage78lang.replay import bench, interpreter, require, word
 from ..stage92.mask.replay import FORMATS, gate_cost, simulate
-from ..stage97.components import LIB as MATH, compile_xdl
+from ..stage97.components import LIB as MATH, compile_xumi
 from ..stage110.bits.__main__ import GENERATED as COUNTS, patterns
 
 
@@ -52,10 +52,10 @@ def pin_cost(work, compiler, flags, outputs):
         ports = ", ".join(f"out {pin}: " + ("bit" if pin in ("valid", "negative")
                             else f"uint[{layout[pin]}]") for pin in pins)
         w = outputs["magnitude"]
-        (work / "unit.xdl").write_text(f"""module unit(in data_in:uint[{w}], {ports}) {{
+        (work / "unit.xum").write_text(f"""module unit(in data_in:uint[{w}], {ports}) {{
     inst op = monitor[W = {w}](data_in=data_in)
 """ + "".join(f"    drive {pin} = op.{pin}\n" for pin in pins) + "}\n")
-        cmd = [compiler, "unit.xdl", "--lib", "monitor.xdl", *flags]
+        cmd = [compiler, "unit.xum", "--lib", "monitor.xum", *flags]
         costs[name], _ = gate_cost(work, cmd, "unit", "sv", {"data_in": w}, layout)
     return costs
 
@@ -64,12 +64,12 @@ def variant(work, compiler, standard, baseline, outputs, rows):
     w = outputs["magnitude"]
     flags = ["--library-root", COUNTS, "--library-root", MATH] if baseline else [
         "--library-root", standard or HERE / "lib"]
-    source = ((HERE / "previous" if baseline else HERE) / "monitor.xdl").read_text()
+    source = ((HERE / "previous" if baseline else HERE) / "monitor.xum").read_text()
     if standard and not baseline:
         source = source.replace("import trial.", "import std.")
-    (work / "monitor.xdl").write_text(source)
-    cmd = [compiler, "monitor.xdl", *flags, "-P", f"W={w}"]
-    cold = [compiler, HERE / "cold.xdl", "--lib", *cmd[1:]]
+    (work / "monitor.xum").write_text(source)
+    cmd = [compiler, "monitor.xum", *flags, "-P", f"W={w}"]
+    cold = [compiler, HERE / "cold.xum", "--lib", *cmd[1:]]
     events = []
     for bits, oracle in rows:
         value = int(bits.replace("x", "0"), 2)
@@ -95,11 +95,11 @@ def variant(work, compiler, standard, baseline, outputs, rows):
 
 def faults(work, compiler, standard):
     """Inject plausible miswirings and verify the first wrong output after compiling."""
-    top = work / "monitor.xdl"
-    source = (HERE / "monitor.xdl").read_text()
+    top = work / "monitor.xum"
+    source = (HERE / "monitor.xum").read_text()
     if standard:
         source = source.replace("import trial.", "import std.")
-    args = [compiler, "monitor.xdl", "--library-root", standard or HERE / "lib", "-P", "W=3",
+    args = [compiler, "monitor.xum", "--library-root", standard or HERE / "lib", "-P", "W=3",
             "--sim", "rows.jsonl"]
     outputs = dict(count=2, index=2, valid=1, magnitude=3, negative=1)
     rows = [dict(inputs=dict(data_in=n), expect={p: int(v, 2) for p, v in
@@ -113,9 +113,9 @@ def faults(work, compiler, standard):
         require(source.count(original) == 1, original)
         top.write_text(source.replace(original, f"drive {pin} = {new}"))
         marker = f"E_MISMATCH: sample {sample} phase=after signal={pin}"
-        compile_xdl(work, *args, error=marker)
+        compile_xumi(work, *args, error=marker)
         top.write_text(source)
-        restored = json.loads(compile_xdl(work, *args).splitlines()[-1])
+        restored = json.loads(compile_xumi(work, *args).splitlines()[-1])
         require(restored["checked"] == len(rows), restored)
         result[pin] = dict(sample=sample, restored=restored["checked"])
     return result
@@ -138,7 +138,7 @@ def run(compiler, standard):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--standard", type=Path, help="exercise shipped std.coding and std.numeric")
     opts = parser.parse_args()
     print(json.dumps(run(opts.compiler.resolve(strict=True), opts.standard and opts.standard.resolve(strict=True)),

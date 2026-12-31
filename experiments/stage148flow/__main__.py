@@ -148,13 +148,13 @@ def verify(work, exe, key, top, params, representative, static, replay_outputs):
     write_rows(work, rows, "input.jsonl")
     report = dict(top=top, params=params, samples=len(rows), counts=counts)
     for plain in (True, False):
-        filename = top + ".xdl"
+        filename = top + ".xum"
         body = (HERE / ("plain" if plain else "") / filename).read_text()
         if key == "std$stream":
             body = body.replace("import trial.flows", "import std.stream as flows")
         (work / filename).write_text(body)
         req = dict(version=1, top=filename, params=params, sim="input.jsonl", emit=EMIT,
-                   libs=["bit_buffer.xdl"] if plain else [], library_roots=[] if plain else ["lib"])
+                   libs=["bit_buffer.xum"] if plain else [], library_roots=[] if plain else ["lib"])
         first, again = session(work, exe, [req, req])
         require(first["ok"] and again["plan_reused"], first.get("diagnostic"))
         require(first["trace"] == again["trace"] == expected(rows), (top, params))
@@ -192,11 +192,11 @@ if __name__ == "__main__":
     args = parser.parse_args()
     root = args.library_root.resolve(strict=True)
     exe = args.compiler.resolve(strict=True)
-    key = "std$stream" if (root / "std/stream.xdl").is_file() else "trial$flows"
+    key = "std$stream" if (root / "std/stream.xum").is_file() else "trial$flows"
     with TemporaryDirectory() as directory:
         work = Path(directory)
         copytree(root, work / "lib")
-        copyfile(HERE / "bit_buffer.xdl", work / "bit_buffer.xdl")
+        copyfile(HERE / "bit_buffer.xum", work / "bit_buffer.xum")
         for index, (top, params) in enumerate(CASES):
             result = verify(work, exe, key, top, params, index < 2, args.static_orc, not args.simulation_only)
             print(json.dumps(result, sort_keys=True), flush=True)

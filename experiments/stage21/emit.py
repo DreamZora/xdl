@@ -1,8 +1,8 @@
-"""Print one isolated interface candidate as a plain XDL top module."""
+"""Print one isolated interface candidate as a plain Xumi top module."""
 import argparse
 from pathlib import Path
 
-from xdl_tools.topology import Layout
+from xumi_tools.topology import Layout
 
 from .groups import End, Link, Shape, expand, render
 
@@ -46,7 +46,7 @@ LINKS = {
 
 
 def template(top, *, order="lsb"):
-    text = (HERE / "templates" / (top + ".xdl.in")).read_text()
+    text = (HERE / "templates" / (top + ".xum.in")).read_text()
     if top == "Fabric":
         bits = Layout((1, 2), first=order)
         for name in ("offers", "ready"):

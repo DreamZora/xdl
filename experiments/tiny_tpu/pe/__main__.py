@@ -1,4 +1,4 @@
-"""Replay single, horizontal and vertical PE designs, including real XDL faults."""
+"""Replay single, horizontal and vertical PE designs, including real Xumi faults."""
 import argparse
 import json
 from pathlib import Path
@@ -73,7 +73,7 @@ def check_map(work, command, top, hardware):
         line = update["source"]["line"]
         if not source[line-1].strip().startswith(f"next {reg} = "):
             raise ValueError(f"wrong source for Pe.{reg}")
-        drivers[reg] = dict(xdl=line, **{t: update[t]["line"] for t in TARGETS})
+        drivers[reg] = dict(xumi=line, **{t: update[t]["line"] for t in TARGETS})
     return dict(paths=paths, sources=sources, next_lines=drivers)
 
 
@@ -81,7 +81,7 @@ def engine_boundary(binary):
     # A build without LLVM would reject every request. Prove the positive
     # control first using a clocked synchronous design on this same binary.
     blink = EXAMPLES.parent / "blink"
-    demo = [binary, blink / "next.xdl", "-P", "CLK_HZ=18", "-P", "BLINK_HZ=3"]
+    demo = [binary, blink / "next.xum", "-P", "CLK_HZ=18", "-P", "BLINK_HZ=3"]
     with TemporaryDirectory() as temp:
         work = Path(temp)
         lines = success(invoke(work, demo, "--sim", blink / "short.jsonl", "--engine", "orc")).splitlines()
@@ -147,7 +147,7 @@ def main():
     for top in INPUTS:
         case = report["cases"][top] = replay(binary, top, args.quick)
         if args.upstream and report["upstream"]["cases"][top]["events"] != case["events"]:
-            raise ValueError(f"upstream and XDL event counts disagree for {top}")
+            raise ValueError(f"upstream and Xumi event counts disagree for {top}")
         print(top, case["events"], "events matched on the interpreter and eight hardware paths")
     # The first deviation in every mutation is inside the directed prefix.
     for name, (top, *_) in FAULTS.items():

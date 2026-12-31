@@ -1,4 +1,4 @@
-"""Bind the three reviewed scenarios, map both XDL outputs and query real STA paths."""
+"""Bind the three reviewed scenarios, map both Xumi outputs and query real STA paths."""
 import argparse
 import json
 from pathlib import Path
@@ -12,7 +12,7 @@ from .mapping import LIBRARY, LIB_DIGEST, export, synthesize
 
 
 def execute(work, compiler, libs):
-    tools = dict(xdl_sha256=digest(compiler), sta=run(work, "sta", "-version").strip(),
+    tools = dict(xumi_sha256=digest(compiler), sta=run(work, "sta", "-version").strip(),
                  yosys=run(work, "yosys", "-V").strip(), abc=run(work, "yosys-abc", "-q", "version").strip(),
                  iverilog=run(work, "iverilog", "-V").splitlines()[0])
     timing, meta = export(work, compiler, libs)
@@ -31,9 +31,9 @@ def execute(work, compiler, libs):
             require(all(check[k] == other[k] for k in ("capture_ns", "launch_ns", "status")),
                     "BRANCH", key)
     inputs = {key: digest(work/key) for key in
-              ("event.xdl", "inputs.xdlt", "divided.xdlt", "inputs.v", "divided.v")}
+              ("event.xum", "inputs.xumt", "divided.xumt", "inputs.v", "divided.v")}
     inputs.update({key: digest(HERE/key) for key in ("scenarios.toml", "query.tcl", "edges.v")})
-    require(digest(compiler) == tools["xdl_sha256"], "CHANGED", "compiler")
+    require(digest(compiler) == tools["xumi_sha256"], "CHANGED", "compiler")
     return dict(tools=tools, inputs=inputs, library=LIBRARY, liberty_sha256=LIB_DIGEST,
                 timing=timing, domains=meta["domains"], logical={k: list(v) for k, v in CHAINS.items()},
                 scenarios=SCENARIOS, branches=branches)
@@ -41,7 +41,7 @@ def execute(work, compiler, libs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--libs", type=Path, required=True)
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
@@ -55,7 +55,7 @@ def main():
     if args.compare:
         recorded = json.loads((HERE/"results.json").read_bytes())
         # Rebuilt compiler binaries may differ. All emitted bytes remain pinned.
-        recorded["tools"]["xdl_sha256"] = report["tools"]["xdl_sha256"]
+        recorded["tools"]["xumi_sha256"] = report["tools"]["xumi_sha256"]
         require(report == recorded, "ARCHIVE", work/"results.json")
     for fmt, branch in report["branches"].items():
         for name, result in branch["runs"].items():

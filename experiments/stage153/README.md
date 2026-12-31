@@ -10,14 +10,14 @@
 
 ## 构建、验证和导出
 
-从仓库根执行。以下只需要普通 `xdl`。矩阵按根清单的声明顺序执行，首项为比较基准，输出包含逐单元检查数和结构差异。
+从仓库根执行。以下只需要普通 `xumi`。矩阵按根清单的声明顺序执行，首项为比较基准，输出包含逐单元检查数和结构差异。
 
 ```sh
-x=target/release/xdl
-"$x" project experiments/stage153/control/xdl.toml --matrix
-"$x" project experiments/stage153/banks/xdl.toml --matrix
-"$x" project experiments/stage153/stream/xdl.toml --matrix
-"$x" project experiments/stage153/banks/xdl.toml --config irregular --emit sv
+x=target/release/xumi
+"$x" project experiments/stage153/control/xumi.toml --matrix
+"$x" project experiments/stage153/banks/xumi.toml --matrix
+"$x" project experiments/stage153/stream/xumi.toml --matrix
+"$x" project experiments/stage153/banks/xumi.toml --config irregular --emit sv
 ```
 
 [配置与报告格式](../../docs/stage-153.md)说明相邻展开、本次与上次验收以及相对基准三个不同的比较对象。

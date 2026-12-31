@@ -100,7 +100,7 @@ impl Icarus {
                     &[
                         "-g2012",
                         "-s",
-                        "XdlBindBench",
+                        "XumiBindBench",
                         "-o",
                         "sim",
                         &bound,
@@ -114,7 +114,7 @@ impl Icarus {
                     LIMIT,
                 )
                 .map_err(|e| context(format!("E_SIM: {e}")))?;
-                let marker = format!("XDL_BIND_OK {count}");
+                let marker = format!("XUMI_BIND_OK {count}");
                 if !String::from_utf8_lossy(&run.stdout)
                     .lines()
                     .any(|line| line == marker)
@@ -166,7 +166,7 @@ fn testbench(leaf: &Value, lines: &[&str], location: &Value) -> Result<(String, 
         .strip_prefix(&format!("module {module}("))
         .ok_or("E_SIM: inconsistent logical source map")?;
     let mut code = format!(
-        "module XdlBindReference({header}\n{}\nmodule XdlBindBench;\ninteger i;\n",
+        "module XumiBindReference({header}\n{}\nmodule XumiBindBench;\ninteger i;\n",
         original[1..=last].join("\n")
     );
     let pin = |name: &str| leaf["ports"][name].as_str().unwrap();
@@ -178,7 +178,7 @@ fn testbench(leaf: &Value, lines: &[&str], location: &Value) -> Result<(String, 
         pins.push(format!(".{}({name})", pin(key)));
         stimuli.insert(key.as_str(), name);
     }
-    for (tag, unit) in [("reference", "XdlBindReference"), ("actual", module)] {
+    for (tag, unit) in [("reference", "XumiBindReference"), ("actual", module)] {
         let mut ports = pins.clone();
         for (n, (key, width)) in outputs.iter().enumerate() {
             writeln!(code, "wire [{}:0] {tag}{n};", width.as_u64().unwrap() - 1).unwrap();
@@ -216,7 +216,7 @@ fn testbench(leaf: &Value, lines: &[&str], location: &Value) -> Result<(String, 
 for (i=0; i<{cases}; i=i+1) begin
 {stimulus}
 end
-$display("XDL_BIND_OK %0d",i);
+$display("XUMI_BIND_OK %0d",i);
 $finish;
 end
 endmodule"#
@@ -278,7 +278,7 @@ reg [{msb}:0] history;
 task sample(input string phase);
 begin
     if ({observed} !== history[{msb}:{low}])
-        $fatal(1,"case=%0d pulse=%0d phase=%s XDL history=%b output=%b",i,pulse_number,phase,history,{observed});
+        $fatal(1,"case=%0d pulse=%0d phase=%s Xumi history=%b output=%b",i,pulse_number,phase,history,{observed});
     {checks}
 end
 endtask

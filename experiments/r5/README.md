@@ -24,11 +24,11 @@ R5.1 只冻结原总线的电路、参考输入和固件。后续 AHB-Lite 单�
 
 ## 复测
 
-在仓库根执行。离线单测使用 Python 3.10+ 标准库。短测和全测都运行实际 XDL 解释器并覆盖两份固件。短测读取已审阅机器字，全测用支持 RV32I 与 Zicsr 的 Clang、LLD、LLVM objcopy、objdump、readelf 和 nm 重新构建及审核 ELF。也可以通过 `--compiler` 指定二进制。
+在仓库根执行。离线单测使用 Python 3.10+ 标准库。短测和全测都运行实际 Xumi 解释器并覆盖两份固件。短测读取已审阅机器字，全测用支持 RV32I 与 Zicsr 的 Clang、LLD、LLVM objcopy、objdump、readelf 和 nm 重新构建及审核 ELF。也可以通过 `--compiler` 指定二进制。
 
 ```sh
 python3 -m unittest discover -s experiments/r5 -t .
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 python3 -m experiments.r5 --quick
 python3 -m experiments.r5 --json target/r5.json
 diff -u experiments/r5/results.json target/r5.json

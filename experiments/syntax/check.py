@@ -14,8 +14,8 @@ from .suite import corpus, VARIANTS, cases
 from .verify_rtl import run, target_option, write_dut, yosys_read
 
 
-# Even a child module may be called tb. XDL source names cannot contain '$'.
-BENCH_TOP = "xdl$tb"
+# Even a child module may be called tb. Xumi source names cannot contain '$'.
+BENCH_TOP = "xumi$tb"
 
 
 def packed(ports, values):
@@ -122,7 +122,7 @@ def verify(variant, target="sv"):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         for circuit, params, vectors in cases((variant,)):
-            source = corpus() / circuit / f"{variant}.xdl"
+            source = corpus() / circuit / f"{variant}.xum"
             row = results.setdefault(
                 circuit, dict(variant=variant, circuit=circuit, configs=0, vectors=0)
             )

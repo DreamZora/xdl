@@ -31,7 +31,7 @@ def libraries(folder, device):
 def export(work, compiler, inputs, target, tight):
     files = inputs["timing"].copy()
     if tight:
-        files[files.index("p10.xdlt")] = target.toolchain.files["tight"].name
+        files[files.index("p10.xumt")] = target.toolchain.files["tight"].name
     label = "tight" if tight else "base"
     command = [compiler, inputs["source"]]
     for timing in files:

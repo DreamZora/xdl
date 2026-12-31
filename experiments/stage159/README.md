@@ -12,7 +12,7 @@
 
 ## 复测
 
-从仓库根运行。第一行用 Rust 回归验证同进程复用、改稿和故障恢复。隔离回放在 Linux x86-64 上需要宿主 Python 3.10+ 和 bubblewrap，`prior` 为另一个支持 `assist --review` 的普通程序（本次使用 `4a0af7b5`）。如未提供 `--prior`，输出中的 `stale_program` 为假，表示未测跨程序失效。
+从仓库根运行。第一行用 Rust 回归验证同进程复用、改稿和故障恢复。隔离回放在 Linux x86-64 上需要宿主 Python 3.10+ 和 bubblewrap，`prior` 为另一个支持 `assist --review` 的普通程序（本次使用 `4a0af7b5`）。传入旧 XDL 程序时，验证器从 `4a0af7b5` 提取当时的工程、计划和激励取旧令牌，另用当前 Xumi 文件复核拒绝与恢复。如未提供 `--prior`，输出中的 `stale_program` 为假，表示未测跨程序失效。
 
 ```sh
 cargo test --locked --test review_session --test assist_cli --test session_v1 --test session_reuse
@@ -29,11 +29,11 @@ python3 -B -m experiments.stage159 "$jit" --static-orc --prior "$prior"
 Linux 宿主可另用 strace。三次相同查询中，计划的三项测试各自使用 `public.jsonl`。应看到程序自身只被打开 1 次，而 `public.jsonl` 打开 3 次：每次请求都验证当前字节，但每条请求内不重复打开。
 
 ```sh
-x="$PWD/target/release/xdl"
+x="$PWD/target/release/xumi"
 w=$(mktemp -d)
 (
     cd experiments/stage156hold/hub || exit 1
-    q='{"version":1,"top":"hub.xdl","libs":["frame.xdl","unframe.xdl","bypass.xdl"],"review":{"plan":"review.json"}}'
+    q='{"version":1,"top":"hub.xum","libs":["frame.xum","unframe.xum","bypass.xum"],"review":{"plan":"review.json"}}'
     printf '%s\n' "$q" "$q" "$q" | strace -qq -e trace=openat -o "$w/log" "$x" --session-v1 > "$w/replies"
 )
 grep -Fc "$x" "$w/log"

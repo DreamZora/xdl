@@ -129,7 +129,7 @@ def replay(compiler: Path, ids: int, rows: list[tuple[dict, dict, dict]]) -> dic
     case = runner.interface(SPEC, rows)
     vectors = sha256(vectors_text(case).encode()).hexdigest()
     from ...example_history import ROOT as HISTORY
-    with TemporaryDirectory(prefix=f"xdl-dma-pair-{ids}-") as tmp:
+    with TemporaryDirectory(prefix=f"xumi-dma-pair-{ids}-") as tmp:
         work = Path(tmp)
         command = runner.project(work, compiler.resolve(strict=True), SPEC, source_root=HISTORY)
         command.extend(("-P", f"IDS={ids}"))

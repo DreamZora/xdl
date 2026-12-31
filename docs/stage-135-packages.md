@@ -1,6 +1,6 @@
 # 135　从扩展包运行原生器件任务
 
-用 `xdl extensions --extension DIR --run 包名:任务` 执行。下列七个 `*_native` 目录可分别复制。包只登记操作、模型、配置、输入和判据；EDA 程序由调用者显式传入。先审阅任务和工具再给 `--trust`，它们以用户权限运行。示例用 Bash，在仓库根运行。
+用 `xumi extensions --extension DIR --run 包名:任务` 执行。下列七个 `*_native` 目录可分别复制。包只登记操作、模型、配置、输入和判据；EDA 程序由调用者显式传入。先审阅任务和工具再给 `--trust`，它们以用户权限运行。示例用 Bash，在仓库根运行。
 
 | 包 | 入口和产物 |
 | --- | --- |
@@ -14,17 +14,17 @@
 
 ## 保留冷启动差异
 
-安装 Icarus 12.0 与 Yosys 0.52。令 `XDL_ICE_ROOT` 指向含 `share/yosys` 的前缀。使用未经修改的模型；任务会先核对模型摘要，再按同一语言模式运行引脚探针和用户测试台。
+安装 Icarus 12.0 与 Yosys 0.52。令 `XUMI_ICE_ROOT` 指向含 `share/yosys` 的前缀。使用未经修改的模型；任务会先核对模型摘要，再按同一语言模式运行引脚探针和用户测试台。
 
 ```bash
-x=target/release/xdl
+x=target/release/xumi
 w=$(mktemp -d)
 p=experiments/stage135packages/io
 io=("$x" extensions --extension extensions/ice40/io_native)
 "${io[@]}" --write-lock "$w/io.lock"
 io+=(--locked "$w/io.lock" --trust
      --tool "iverilog=$(command -v iverilog)" --tool "vvp=$(command -v vvp)"
-     --input "model=$XDL_ICE_ROOT/share/yosys/ice40/cells_sim.v"
+     --input "model=$XUMI_ICE_ROOT/share/yosys/ice40/cells_sim.v"
      --input "netlist=$p/register.v" --input "bench=$p/tb.v" --data "$p/stimulus.txt")
 "${io[@]}" --run iceio --input "expected=$p/expected-v.txt" --out "$w/v"
 "${io[@]}" --run ice40.io:replay_sv --input "expected=$p/expected-sv.txt" --out "$w/sv"
@@ -37,7 +37,7 @@ io+=(--locked "$w/io.lock" --trust
 ## 在同一工程中查锁定、停钟和时钟对象
 
 ```bash
-x=target/release/xdl
+x=target/release/xumi
 w=$(mktemp -d)
 pll=("$x" extensions --extension extensions/lab/pll_native)
 "${pll[@]}" --write-lock "$w/pll.lock"
@@ -50,7 +50,7 @@ pll+=(--locked "$w/pll.lock" --trust --run lab.pll:verify
     --primitive extensions/lab/pll_native/primitive.toml --verify "$w/four/clock"
 ```
 
-[`clock_model`](../src/commands/clock_model.rs) 根据[工程](../examples/stage54pll/project.toml)及[原语说明](../extensions/lab/pll_native/primitive.toml)建立两个实际 XDL 模块的标量连接。用 `--out NEW_DIR` 只生成仿真和引脚视图；由上面的任务驱动 Icarus、VVP 与 OpenSTA 2.0.17。末行单独复核原始记录：重建输入与连接，逐类核对参考沿、锁定、派生上升沿和下降沿、沿后 1 ps 接收值及结束时间。再读回时钟周期、波形、派生关系和四个实际引脚网络。
+[`clock_model`](../src/commands/clock_model.rs) 根据[工程](../examples/stage54pll/project.toml)及[原语说明](../extensions/lab/pll_native/primitive.toml)建立两个实际 Xumi 模块的标量连接。用 `--out NEW_DIR` 只生成仿真和引脚视图；由上面的任务驱动 Icarus、VVP 与 OpenSTA 2.0.17。末行单独复核原始记录：重建输入与连接，逐类核对参考沿、锁定、派生上升沿和下降沿、沿后 1 ps 接收值及结束时间。再读回时钟周期、波形、派生关系和四个实际引脚网络。
 
 仅支持单个零相位整数倍频、50% 占空比、上升沿接收。包中模型在连续第 3 个参考沿锁定，下一次参考沿缺失 1 ps 后失锁。50 MHz ×4 和 40 MHz ×2 两例分别核对 28、14 次接收值，均与[原工程](stage-54pll.md)逐事件一致。第二个上升沿推迟 1 ps 报 `E_EVENT RISE 2`；回写指向锁定脚及接收端误接参考网络分别报 `E_CLOCK_BINDING`、`E_PIN_BINDING`。该实验模型只含数字行为，引脚库没有传播弧。
 
@@ -59,22 +59,22 @@ pll+=(--locked "$w/pll.lock" --trust --run lab.pll:verify
 准备[固定的三份 Liberty](../experiments/sta_probe/ihp/README.md)、Yosys 0.52、同目录 ABC 和 OpenSTA 2.0.17。以下使用 1.3.1；换版时切换扩展目录，换新工作目录并重新制锁。
 
 ```bash
-x=target/release/xdl
+x=target/release/xumi
 w=$(mktemp -d)
-lib=$XDL_LIBERTY/sg13g2_stdcell
+lib=$XUMI_LIBERTY/sg13g2_stdcell
 pkg=("$x" extensions --extension extensions/ihp/sg13g2_v131_native)
 "${pkg[@]}" --write-lock "$w/sg.lock"
 pkg+=(--locked "$w/sg.lock" --trust --tool "yosys=$(command -v yosys)"
       --tool "abc=$(command -v yosys-abc)" --tool "sta=$(command -v sta)"
       --input "fast=${lib}_fast_1p32V_m40C.lib" --input "typ=${lib}_typ_1p20V_25C.lib"
       --input "slow=${lib}_slow_1p08V_125C.lib")
-"${pkg[@]}" --run ihp.sg13g2:timing --input source=examples/stage10/PipeAdd.xdl \
-  --input clock=examples/stage10/p10.xdlt --input ports=examples/stage10/ports.xdlt --out "$w/pipe"
-"${pkg[@]}" --run ihp.sg13g2:clockpaths --input source=examples/clocks/level.xdl \
-  --input clock=experiments/stage24/generated.xdlt \
+"${pkg[@]}" --run ihp.sg13g2:timing --input source=examples/stage10/PipeAdd.xum \
+  --input clock=examples/stage10/p10.xumt --input ports=examples/stage10/ports.xumt --out "$w/pipe"
+"${pkg[@]}" --run ihp.sg13g2:clockpaths --input source=examples/clocks/level.xum \
+  --input clock=experiments/stage24/generated.xumt \
   --input relation=experiments/stage24/generated.toml --out "$w/bridge"
-"${pkg[@]}" --run ihp.sg13g2:dual --input source=examples/stage61/EventMeter.xdl \
-  --input lib=examples/stage61/Toggle.xdl --input budgets=examples/stage63/budgets.xdlt \
+"${pkg[@]}" --run ihp.sg13g2:dual --input source=examples/stage61/EventMeter.xum \
+  --input lib=examples/stage61/Toggle.xum --input budgets=examples/stage63/budgets.xumt \
   --input relation=examples/stage63/related.toml --out "$w/meter"
 ```
 

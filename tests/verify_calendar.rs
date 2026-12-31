@@ -1,12 +1,12 @@
 use serde_json::{json, Value};
 use std::{fs, process::Command};
 
-const CELL: &str = "experiments/stage152/cell.xdl";
-const BAD: &str = "experiments/stage152/overwrite.xdl";
+const CELL: &str = "experiments/stage152/cell.xum";
+const BAD: &str = "experiments/stage152/overwrite.xum";
 const CAL: &str = "experiments/stage152/cell.json";
 
 fn verify(args: &[&str], code: i32) -> Value {
-    let output = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let output = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .arg("verify")
         .args(args)
         .output()
@@ -17,7 +17,7 @@ fn verify(args: &[&str], code: i32) -> Value {
 
 fn with_fixture(text: &str, test: impl FnOnce(&str)) {
     let file = std::env::temp_dir().join(format!(
-        "xdl-calendar-{}-{}.json",
+        "xumi-calendar-{}-{}.json",
         std::process::id(),
         std::thread::current().name().unwrap()
     ));
@@ -180,8 +180,8 @@ fn invalid_rows_fail_before_search_even_when_unreachable() {
 
 #[test]
 fn queue_search_can_see_earlier_loss_on_a_later_path() {
-    let old = "experiments/stage152/queue/good.xdl";
-    let bad = "experiments/stage152/queue/bad.xdl";
+    let old = "experiments/stage152/queue/good.xum";
+    let bad = "experiments/stage152/queue/bad.xum";
     let plan = "experiments/stage152/queue/plan.json";
     let result = verify(&[old, "--equiv", bad, "--calendar", plan], 1);
     assert_eq!(result["paths"], 32);

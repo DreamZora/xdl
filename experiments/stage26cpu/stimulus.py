@@ -37,7 +37,7 @@ class Stimulus:
     def capture(self, design, compiler):
         text = "".join(json.dumps(dict(inputs=e))+"\n" for e in self.events)
         (design.work/"trace.jsonl").write_text(text)
-        lines = design.xdl(compiler, "--events", "trace.jsonl", "--batch-size", "256").splitlines()
+        lines = design.xumi(compiler, "--events", "trace.jsonl", "--batch-size", "256").splitlines()
         count = len(self.events)
         if len(lines) != count+1 or json.loads(lines[-1]) != dict(
                 status="ok", engine="interpreter", events=count, checked=0):

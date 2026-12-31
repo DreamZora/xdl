@@ -1,4 +1,4 @@
-"""Independent fixed-width arithmetic. No call depends on an XDL expression or IR."""
+"""Independent fixed-width arithmetic. No call depends on an Xumi expression or IR."""
 from itertools import product
 from random import Random
 

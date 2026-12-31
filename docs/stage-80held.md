@@ -7,8 +7,8 @@
 独立封存人提交任务 `80c08d99`，登记摘要 `5f772ce6`，直接实现冻结 `c8ac4ade`。执行者先用 Git 祖先关系核对顺序，确认封存目录自首次提交没有改动，清单 SHA-256 为 `9541fbd89387bcebcdd385f7efd5a73e47b96671e3b2a020e78f5d3395f6ac98`，三项文件逐个相符，才打开题目。两份迁移在首次编译前一并提交为 `c7121b78`。[接入和回放](../experiments/stage80direct/held/__main__.py)提交 `102388a8`，两组原始记录和成本提交 `04b3aab1`。
 
 - [显式版](../experiments/stage80pre/Exposure.xdl)的两个组号各用一个寄存器。上升沿先看同步复位，再看载入，其余事件保持。组内槽号、窗口和两个设定表直接参与组合逻辑。缺第 3 档时只把时长预览清零，同时关闭两组选通线，有请求才拒绝。
-- [选字](../experiments/stage80direct/held/select/Exposure.xdl)仅将电流、时长预览改用四路和三路的 `XMux`，每路 8 位。[译码](../experiments/stage80direct/held/decode/Exposure.xdl)仅将灯线、档线选择改用四位和三位的 `XOneHotDecode`。每份从显式版独立修改，保留另一段原文，增加同一条逻辑导入。
-- 只在新目录生成候选，绑定 `std.coding=lib/std/coding.xdl`。[结构核验](../experiments/stage80direct/held/structure.py)逐个检查来源摘要、参数、实例输入和输出至顶层的真实驱动，也核对两个 `XIndexValid` 的来源。首稿没有编译拒绝、行为失配、修改实现或重新作答。
+- [选字](../experiments/stage80direct/held/select/Exposure.xum)仅将电流、时长预览改用四路和三路的 `XMux`，每路 8 位。[译码](../experiments/stage80direct/held/decode/Exposure.xum)仅将灯线、档线选择改用四位和三位的 `XOneHotDecode`。每份从显式版独立修改，保留另一段原文，增加同一条逻辑导入。
+- 只在新目录生成候选，绑定 `std.coding=lib/std/coding.xum`。[结构核验](../experiments/stage80direct/held/structure.py)逐个检查来源摘要、参数、实例输入和输出至顶层的真实驱动，也核对两个 `XIndexValid` 的来源。首稿没有编译拒绝、行为失配、修改实现或重新作答。
 
 ## 注册的 48 个事件
 

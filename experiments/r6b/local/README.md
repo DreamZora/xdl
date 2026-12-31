@@ -1,6 +1,6 @@
 # R6b.2　两级核本地端口与指令重叠
 
-[PipeCore32](../../../examples/rv32/PipeCore32.xdl) 与 [IrqCore32](../../../examples/rv32/IrqCore32.xdl) 共用六个子模块。按[验收约定](../contract.md)同一拍只观察一笔请求或应答，同时允许退休与取指重叠。这里所有中断线固定为低，同步异常和中断边界另由[异常与中断试验](../traps/README.md)覆盖。
+[PipeCore32](../../../examples/rv32/PipeCore32.xum) 与 [IrqCore32](../../../examples/rv32/IrqCore32.xum) 共用六个子模块。按[验收约定](../contract.md)同一拍只观察一笔请求或应答，同时允许退休与取指重叠。这里所有中断线固定为低，同步异常和中断边界另由[异常与中断试验](../traps/README.md)覆盖。
 
 ## 判据
 
@@ -28,7 +28,7 @@
 
 ## 首差与复测
 
-[故障清单](faults.py)按首次可见差异指定预期，每次只在临时副本替换一处 XDL。下表均为全局沿后拍号，基址记为 B，即 `0x80000000`。诊断指向顶层输出驱动，注错位置另记。比如遗漏寄存器堆的 x5 写使能时，外部提交记录当时仍然正确，下一条 ADD 读旧值才暴露故障。
+[故障清单](faults.py)按首次可见差异指定预期，每次只在临时副本替换一处 Xumi。下表均为全局沿后拍号，基址记为 B，即 `0x80000000`。诊断指向顶层输出驱动，注错位置另记。比如遗漏寄存器堆的 x5 写使能时，外部提交记录当时仍然正确，下一条 ADD 读旧值才暴露故障。
 
 | 故障 | 拍号 | 引脚 | 期望 → 实际 | 注错行 / 诊断行 |
 | --- | ---: | --- | --- | --- |
@@ -48,10 +48,10 @@
 
 ```sh
 python3 -m unittest discover -s experiments/r6b/local -t .
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 python3 -m experiments.r6b.local --quick
-cargo build --locked --release --bin xdl --features llvm-orc --target-dir target/8b-orc
-python3 -m experiments.r6b.local --orc target/8b-orc/release/xdl --jobs 3 --json target/r6b-local.json
+cargo build --locked --release --bin xumi --features llvm-orc --target-dir target/8b-orc
+python3 -m experiments.r6b.local --orc target/8b-orc/release/xumi --jobs 3 --json target/r6b-local.json
 ```
 
 ## 综合对照

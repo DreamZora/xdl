@@ -14,19 +14,19 @@
 ## 首次迁移和复测
 
 登记 `5fc5474e` 在候选 `81183966` 之前。揭题首稿 `076a7b05` 的四种接法
-都在 [tape_punch.xdl.in](tape_punch.xdl.in) 第 22 行 13–16 列被拒绝：
+都在 [tape_punch.xum.in](tape_punch.xum.in) 第 22 行 13–16 列被拒绝：
 `E_NAME: expected an identifier, got low (reserved word). Try 'low_data'`。
 工程局部名改为 `low_bits` 后，四种接法均通过。候选代码、端口、时序和
 [原判据](oracle.py)均未调整。两种队列的 W=17、D=5 超出声明验证点，
 各报一次 `N_UNVERIFIED_PARAMS`，仍可仿真。
 
-从仓库根运行，需 Python 3.10+ 和默认构建的 `xdl`。脚本在临时目录生成
-四份普通 XDL 顶层和对应 JSONL，用 `--library-root experiments/stage93/flow/lib`
+从仓库根运行，需 Python 3.10+ 和默认构建的 `xumi`。脚本在临时目录生成
+四份普通 Xumi 顶层和对应 JSONL，用 `--library-root experiments/stage93/flow/lib`
 显式接入候选。首拍同步复位只查沿后，后续每拍查沿前、沿后所有输出。
 正常跑完逐项注错，随后恢复源码，复查完整轨迹和提示。
 
 ```sh
-python3 -m experiments.stage93.flow.hold --compiler target/release/xdl >target/flow-hold.json
+python3 -m experiments.stage93.flow.hold --compiler target/release/xumi >target/flow-hold.json
 cmp experiments/stage93/flow/hold/results.json target/flow-hold.json
 ```
 

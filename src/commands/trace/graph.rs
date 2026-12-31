@@ -139,7 +139,7 @@ impl Unit {
     }
 
     fn validate(&self, events: bool) -> Result<(), String> {
-        if !matches!(self.format.as_str(), "xdl-ir-v1" | "xdl-ir-v2") {
+        if !matches!(self.format.as_str(), "xumi-ir-v1" | "xumi-ir-v2") {
             return Err(format!("E_IR: unsupported IR {}", self.format));
         }
         if self.latch.is_some() || (!events && self.domains.len() > 1) {
@@ -361,14 +361,14 @@ impl Graph {
     ) -> Result<Self, String> {
         let invalid = |e| format!("E_IR: {e}");
         let (top, mut defs): (String, BTreeMap<String, Unit>) = match ir["format"].as_str() {
-            Some("xdl-ir-v1" | "xdl-ir-v2") => {
+            Some("xumi-ir-v1" | "xumi-ir-v2") => {
                 let unit = Unit::deserialize(ir).map_err(invalid)?;
                 (
                     unit.module.clone(),
                     BTreeMap::from([(unit.module.clone(), unit)]),
                 )
             }
-            Some("xdl-project-v1" | "xdl-project-v2") => (
+            Some("xumi-project-v1" | "xumi-project-v2") => (
                 ir["top"].as_str().ok_or("E_IR: expected top")?.into(),
                 BTreeMap::deserialize(&ir["definitions"]).map_err(invalid)?,
             ),
@@ -398,7 +398,7 @@ impl Graph {
             }
         }
         if let Some(map) = netmap {
-            if map["format"] != "xdl-netmap-v1"
+            if map["format"] != "xumi-netmap-v1"
                 || map["top"] != top
                 || map["definitions"]
                     .as_object()

@@ -10,11 +10,11 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from xdl_tools.extensions import resolve as resolve_extensions
-from xdl_tools.project import check_boundaries, digest, encoded, resolve
-from xdl_tools.project.manifest import library_flags, library_options
-from xdl_tools.project.sources import images_match, source_graph
-from xdl_tools.project.targets import resolve as resolve_target
+from xumi_tools.extensions import resolve as resolve_extensions
+from xumi_tools.project import check_boundaries, digest, encoded, resolve
+from xumi_tools.project.manifest import library_flags, library_options
+from xumi_tools.project.sources import images_match, source_graph
+from xumi_tools.project.targets import resolve as resolve_target
 from .sg13g2 import LIBRARY_PREFIX
 from . import LIBRARIES, TYPICAL, mapping, opensta, require, settings
 from .constraints import lower
@@ -52,7 +52,7 @@ def export(args, work):
         for key, value in sorted(project.params.items()):
             command.extend(["-P", f"{key}={value}"])
     else:
-        require(args.source.suffix == ".xdl", "E_INPUT", "expected .toml or .xdl")
+        require(args.source.suffix == ".xum", "E_INPUT", "expected .toml or .xum")
         libraries = library_options(args.library)
         libs = args.lib
         command = [compiler, args.source]
@@ -68,7 +68,7 @@ def export(args, work):
         require(not lock, "E_TARGET", "project already selects [target]")
         target = resolve_target(args.target)
         require(not any(pkg.libs for pkg in target.packages.values()), "E_TARGET",
-                "use a project manifest to load target-provided XDL libraries")
+                "use a project manifest to load target-provided Xumi libraries")
         lock = target.lock()
     require(lock, "E_TARGET", "provide --target manifest.toml or [target] in the project")
     tool = settings(lock)
@@ -97,8 +97,8 @@ def export(args, work):
     if args.check_sdc:
         require(args.check_sdc.read_bytes() == constraints.sdc.encode(), "E_SDC",
                 f"{args.check_sdc}: expected the exact generated constraints")
-    report = dict(format="xdl-opensta-v1", top=meta["top"], parameters=timing["parameters"],
-                  tools=dict(xdl=compiler_info), target=lock, project=records if project else None,
+    report = dict(format="xumi-opensta-v1", top=meta["top"], parameters=timing["parameters"],
+                  tools=dict(xumi=compiler_info), target=lock, project=records if project else None,
                   sources=meta["sources"], timing_files=meta["timing_files"],
                   clock=constraints.clock, waveform_ns=constraints.waveform,
                   status="not_run", vivado="not_run")
@@ -192,9 +192,9 @@ def execute(args, work):
 
 def main(*, package=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path, help="XDL file or v1 project manifest")
+    parser.add_argument("source", type=Path, help="Xumi file or v1 project manifest")
     parser.add_argument("--target", type=Path, help="manifest with a [target] table")
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--lib", action="append", default=[])
     parser.add_argument("--library", action="append", default=[], metavar="KEY=PATH")
     parser.add_argument("--timing", action="append", default=[])

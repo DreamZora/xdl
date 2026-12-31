@@ -6,7 +6,7 @@ use serde::Deserialize;
 use serde_json::Value;
 use std::collections::BTreeMap;
 use std::path::PathBuf;
-use xdl::project::Project;
+use xumi::project::Project;
 
 #[derive(Default)]
 pub(crate) struct Session {

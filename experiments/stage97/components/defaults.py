@@ -3,15 +3,15 @@ import argparse
 import json
 from pathlib import Path
 import re
-import subprocess
 from tempfile import TemporaryDirectory
 
+from ...evidence import snapshot
 from ...legacy_patch import release_tree
 from ...patch_migration.trials import wrapper
 from ...rtl_map.audit import require
 from ...stage13.hardware import logic
 from ...stage78lang.replay import call
-from . import BASE, FORMATS, LIB, ROOT, compile_xdl
+from . import BASE, FORMATS, LIB, ROOT, compile_xumi, migrate_snapshot
 
 
 def lower(name):
@@ -23,11 +23,16 @@ def inventory():
     skip = {"stored", "extend", "narrow", "round_even", "mask_merge", "delay",
             "fifo", "sync_fifo", "cut_ready", "skid"}
     sources = ("experiments/stdlib/std", "experiments/stdlib/trial")
-    subprocess.run(["git", "diff", "--exit-code", "728c782b", "--", *sources], cwd=ROOT, check=True)
-    actual = {(p.stem, name) for p in (LIB / "trial").glob("*.xdl")
+    with snapshot("728c782bea974c463f9dd6f922331a5426446f8a19ad6d04d7c2524ed38f575f", *sources) as original:
+        migrate_snapshot(original)
+        def modules(tree):
+            return {path.relative_to(tree): path.read_bytes() for src in sources
+                    for path in (tree / src).rglob("*.xum")}
+        require(modules(ROOT) == modules(original), "default library source differs from 728c782b")
+    actual = {(p.stem, name) for p in (LIB / "trial").glob("*.xum")
               for name in re.findall(r"^    export (\w+) from", p.read_text(), re.M)}
     done = set()
-    for desc in sorted((BASE / "std").glob("[a-z]*.xdl")):
+    for desc in sorted((BASE / "std").glob("[a-z]*.xum")):
         for old, path in re.findall(r'export (\w+) from "([^"]+)"', desc.read_text()):
             name = lower(old)
             if name in skip:
@@ -41,19 +46,19 @@ def inventory():
 
 def check(work, exe, key, name, path, lib, rows, events):
     from ...release_std.boundaries import drive
-    caller = work / "Caller.xdl"
+    caller = work / "Caller.xum"
     text = wrapper(key, name, path.read_text()).replace("as Lib", "as unit_lib").replace("Lib.", "unit_lib.")
     caller.write_text(text)
     cmd = [exe, caller, "--library-root", lib]
-    compile_xdl(work, exe, caller, "--emit", "ir", error="E_IMPORT")
-    defs = json.loads(compile_xdl(work, *cmd, "--emit", "ir"))["definitions"]
+    compile_xumi(work, exe, caller, "--emit", "ir", error="E_IMPORT")
+    defs = json.loads(compile_xumi(work, *cmd, "--emit", "ir"))["definitions"]
     top = defs["Caller"]
     child = defs[top["instances"]["device"]["definition"]]
     require(Path(child["source"]).resolve() == path, (path, child["source"]))
     require(child["signature"]["parameters"] == top["signature"]["parameters"], name)
     drive(cmd, rows, events)
     for fmt in FORMATS:
-        text = compile_xdl(work, *cmd, "--emit", fmt)
+        text = compile_xumi(work, *cmd, "--emit", fmt)
         require(text.strip(), (name, fmt))
         if fmt == "sv":
             (work / "design.sv").write_text(text)
@@ -76,7 +81,7 @@ def audit(exe):
         for key, old, path, name in inventory():
             rows, events = probes[old], old in EVENTS
             before = check(Path(tmp), exe, "std."+key, old, path, BASE, rows, events)
-            new = LIB / "trial" / (name + ".xdl")
+            new = LIB / "trial" / (name + ".xum")
             after = check(Path(tmp), exe, "trial."+key, name, new, LIB, rows, events)
             require(before["params"] == after["params"], name)
             results[name] = dict(key="trial."+key, old=old, baseline=before, candidate=after)
@@ -85,6 +90,6 @@ def audit(exe):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     args = parser.parse_args()
     print(json.dumps(audit(args.compiler.resolve()), sort_keys=True, indent=2))

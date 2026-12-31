@@ -4,7 +4,7 @@ use num_bigint::BigUint;
 use serde_json::{Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
-use xdl::project::valid_library_key;
+use xumi::project::valid_library_key;
 
 const MAX_WIDTH: u64 = 65_536;
 type Table = Map<String, Value>;
@@ -222,7 +222,7 @@ pub(super) fn validate(spec: &Value, files: &BTreeMap<String, PathBuf>) -> Resul
         _ => return Err("E_MODEL: choose model or model_sha256".into()),
     }
     if !named(spec, "parameters")?.values().all(Value::is_u64) {
-        return Err("E_BIND: invalid XDL parameter".into());
+        return Err("E_BIND: invalid Xumi parameter".into());
     }
     if spec.get("cell_parameters").is_some()
         && !named(spec, "cell_parameters")?.values().all(literal)

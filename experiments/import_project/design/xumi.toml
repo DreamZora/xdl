@@ -1,0 +1,4 @@
+version = 1
+top = "PipeAdd"
+source = "PipeAdd.xum"
+timing = ["clock.xumt", "ports.xumt"]

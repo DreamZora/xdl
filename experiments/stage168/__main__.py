@@ -29,7 +29,7 @@ FAULTS = {
 
 
 def faults(work, compiler, top, req, good, pins, synthesize):
-    path = work / "lib/std/stream/group_arbiter.xdl"
+    path = work / "lib/std/stream/group_arbiter.xum"
     source = path.read_text()
     result = {}
     for label, (old, new, count, witness) in FAULTS.items():
@@ -51,7 +51,7 @@ def faults(work, compiler, top, req, good, pins, synthesize):
 
 
 def isolated(run, top, n, w, rows, engine):
-    name = top + ".xdl"
+    name = top + ".xum"
     cmd = [name, "--library-root", "lib", "-P", f"N={n}", "-P", f"W={w}"]
     answer = run(*cmd, "--engine", engine, "--sim", "vectors.jsonl")
     want = expected(rows)
@@ -79,21 +79,21 @@ def check_state(art, top, variant, n, w):
 
 
 def check_ports(work, run, top):
-    name = top + ".xdl"
+    name = top + ".xum"
     text = (work / name).read_text()
     run(name, "--emit", "sv", error="E_IMPORT")
     cmd = ["--library-root", "lib"]
     run(name, *cmd, "-P", "N=0", error="E_PARAM")
     for old, new, error in ((", last = last", "", "E_PORT"), ("Lanes", "Other", "E_TYPE")):
-        (work / "bad.xdl").write_text(text.replace(old, new))
-        run("bad.xdl", *cmd, "--emit", "sv", error=error)
+        (work / "bad.xum").write_text(text.replace(old, new))
+        run("bad.xum", *cmd, "--emit", "sv", error=error)
     for fmt in ("v", "sv", "rtlil", "gates"):
         require(b"group_arbiter" in run(name, *cmd, "--emit", fmt), (top, fmt))
 
 
 def exercise(work, compiler, jit, synthesize, top, variant):
     origin = HERE if variant == "group" else HERE / variant
-    name = f"{top}.xdl"
+    name = f"{top}.xum"
     if variant == "group":
         text = edit((origin / name).read_text(), "import trial.packet", "import std.stream as packet")
         (work / name).write_text(text)

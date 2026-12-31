@@ -16,23 +16,23 @@ ROOT = HERE.parents[1]
 
 def setup(tmp, compiler):
     install = tmp/"client tools"
-    (install/"xdl_tools/extensions").mkdir(parents=True)
-    for directory in ("xdl_tools", "xdl_tools/extensions"):
+    (install/"xumi_tools/extensions").mkdir(parents=True)
+    for directory in ("xumi_tools", "xumi_tools/extensions"):
         for file in ("__init__.py","__main__.py"):
             shutil.copyfile(ROOT/directory/file, install/directory/file)
-    shutil.copy(compiler, install/"xdl")
+    shutil.copy(compiler, install/"xumi")
     pkg = tmp/"my local pll"
     shutil.copytree(ROOT/"extensions/lab/pll", pkg, ignore=shutil.ignore_patterns("__pycache__"))
     project = tmp/"my project"
     shutil.copytree(ROOT/"examples/stage54pll", project/"pll tests")
     (project/"stage9b").mkdir()
-    for f in ("FastToggle.xdl", "SampleTop.xdl", "SampleReg.xdl"):
+    for f in ("FastToggle.xum", "SampleTop.xum", "SampleReg.xum"):
         shutil.copyfile(ROOT/"examples/stage9b"/f, project/"stage9b"/f)
     return project, pkg, install
 
 
 def invoke(project, pkg, install, *args, error=None):
-    command = [sys.executable, "-m", "xdl_tools", "extensions", "--extension",
+    command = [sys.executable, "-m", "xumi_tools", "extensions", "--extension",
                os.path.relpath(pkg, project), *args]
     env = dict(os.environ, PYTHONNOUSERSITE="1", PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=str(install))
     p = subprocess.run(command, cwd=project, text=True, capture_output=True, timeout=60, env=env)
@@ -86,7 +86,7 @@ def exercise(tmp, compiler):
     def run(file="project", *flags, locked=False, error=None):
         lock = ["--locked", "lock.json"] if locked else []
         return cli(*lock, "--run", "lab.pll:verify", "--", f"pll tests/{file}.toml",
-                   "--compiler", "../client tools/xdl", *flags, error=error)
+                   "--compiler", "../client tools/xumi", *flags, error=error)
 
     lock = cli("--write-lock", "lock.json")
     first = run("project","--out","evidence",locked=True)
@@ -111,12 +111,12 @@ def exercise(tmp, compiler):
         cfg.write_text(source.replace(old,new,1))
         rejected[name] = run(error=reason)
     cfg.write_text(source)
-    board = project/"stage9b/SampleTop.xdl"
+    board = project/"stage9b/SampleTop.xum"
     prior = board.read_text()
     board.write_text(prior.replace("20ns","10ns"))
     rejected["board"] = run(error="E_INPUT_CLOCK")
     board.write_text(prior)
-    sink = project/"stage9b/FastToggle.xdl"
+    sink = project/"stage9b/FastToggle.xum"
     prior = sink.read_text()
     sink.write_text(prior.replace("@period(5ns)", "").replace(
         "    sync", "    timing clock clk = period(5ns, rise = 0ns, fall = 2ns)\n    sync"))

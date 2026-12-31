@@ -1,14 +1,14 @@
-# 从 XDL 时序语义到 RTL、门级与仿真
+# 从 Xumi 时序语义到 RTL、门级与仿真
 
 **建议先把时钟事件和状态边界留在电路中间表示（IR）里。** RTL、网表和仿真可以从同一份已检查的电路分支生成。[第四阶段验收](../compiler-evaluation.md#第四阶段输出规划)覆盖 Verilog-2001 `.v`、SystemVerilog `.sv`、字级 RTLIL、[通用门网表](../gates.md)与[二态本机仿真](../native.md)。现有本机模型由 Clang 编译，下面的 CIRCT 与 LLVM ORC 接入方案尚未实测。
 
-## 哪些语义必须由 XDL 保留
+## 哪些语义必须由 Xumi 保留
 
-[MLIR 的操作定义](https://mlir.llvm.org/docs/DefiningDialects/Operations/)允许给操作声明类型、约束和自定义验证器。[CIRCT Seq](https://circt.llvm.org/docs/Dialects/Seq/)区分时钟反相、门控和分频，`seq.firreg` 表示上升沿寄存器，可带同步或异步复位。XDL 可以复用这些表示，同时自己检查以下关系。
+[MLIR 的操作定义](https://mlir.llvm.org/docs/DefiningDialects/Operations/)允许给操作声明类型、约束和自定义验证器。[CIRCT Seq](https://circt.llvm.org/docs/Dialects/Seq/)区分时钟反相、门控和分频，`seq.firreg` 表示上升沿寄存器，可带同步或异步复位。Xumi 可以复用这些表示，同时自己检查以下关系。
 
 - 在域上记录时钟来源、有效沿、复位极性、断言与释放规则。数据路径上保留源域、目的域及同步器的位置。共同频率不能推出相位关系。跨域检查须穿过别名和组合依赖，报错指向原始连接与实例。
 - 区分边沿寄存器、透明锁存器与双沿更新同一状态。负沿可在目标支持时用极性位表达。双沿状态若没有等价目标原语，保留行为模型并拒绝综合，拆成两个单沿寄存器会改变状态数量和反馈路径。
-- 在电路层确定读取旧值、提交新值的时刻，再向 LLVM 生成仿真计算。位宽和异常边界也要先定义，例如 [LLVM 右移](https://llvm.org/docs/LangRef.html#lshr-instruction)在移位量达到位宽时产生 poison。若 XDL 要求返回零，需要显式保护。
+- 在电路层确定读取旧值、提交新值的时刻，再向 LLVM 生成仿真计算。位宽和异常边界也要先定义，例如 [LLVM 右移](https://llvm.org/docs/LangRef.html#lshr-instruction)在移位量达到位宽时产生 poison。若 Xumi 要求返回零，需要显式保护。
 
 ## RTL、门级与综合接口
 
@@ -16,7 +16,7 @@
 
 **门级。** [circt-synth 手册](https://circt.llvm.org/docs/Tools/circt-synth/)目前只承诺组合逻辑综合，默认产生与门和反相边组成的图。若选这条路，需要在寄存器和锁存器处切分组合逻辑，保存状态单元、使能及复位，再重连网表。
 
-**综合接口评估。** 现可从 XDL 硬件 IR 直接生成 [Yosys RTLIL](https://yosyshq.readthedocs.io/projects/yosys/en/latest/using_yosys/more_scripting/load_design.html) 文件 `.il`，用 `read_rtlil` 读回，和两种 RTL 入口走相同的综合流程。[配对测量](../backend-measurements.md)显示字级 RTLIL 读回更快，端到端收益因电路而异。保留为可选接口。字级表示和单比特门网表可使用相同文本格式。
+**综合接口评估。** 现可从 Xumi 硬件 IR 直接生成 [Yosys RTLIL](https://yosyshq.readthedocs.io/projects/yosys/en/latest/using_yosys/more_scripting/load_design.html) 文件 `.il`，用 `read_rtlil` 读回，和两种 RTL 入口走相同的综合流程。[配对测量](../backend-measurements.md)显示字级 RTLIL 读回更快，端到端收益因电路而异。保留为可选接口。字级表示和单比特门网表可使用相同文本格式。
 
 [Yosys 单元手册](https://yosyshq.readthedocs.io/projects/yosys/en/latest/cell/word_reg.html)区分 `$adff`、`$dlatch`，还区分复位优先的 `$sdffe` 和使能优先的 `$sdffce`。映射错误可能只在禁能与复位重叠时暴露。交付工艺网表还应固定目标库，按[映射流程](https://yosyshq.readthedocs.io/projects/yosys/en/latest/using_yosys/synthesis/techmap_synth.html)检查触发器和组合门覆盖，列出残留的未映射单元。
 

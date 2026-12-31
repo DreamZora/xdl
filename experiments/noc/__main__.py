@@ -1,4 +1,4 @@
-"""Check the same nonuniform routing trace against real XDL and both netlist stages."""
+"""Check the same nonuniform routing trace against real Xumi and both netlist stages."""
 import argparse
 from hashlib import sha256
 import json
@@ -118,7 +118,7 @@ def run(compiler, quick, orc):
                   trace=sha256(json.dumps(trace, sort_keys=True).encode()).hexdigest(), cases={})
     if not quick:
         report["tools"] = {tool: version(tool, "-V") for tool in ("yosys", "iverilog", "vvp")}
-    with TemporaryDirectory(prefix="xdl-noc-") as tmp:
+    with TemporaryDirectory(prefix="xumi-noc-") as tmp:
         work = Path(tmp)
         report["rejections"] = rejections(work, compiler)
         (work/"events.jsonl").write_text(stimuli(trace))
@@ -131,7 +131,7 @@ def run(compiler, quick, orc):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--quick", action="store_true")
     cli.add_argument("--orc", type=Path)
     cli.add_argument("--json", type=Path)

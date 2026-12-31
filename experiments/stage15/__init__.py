@@ -1,1 +1,1 @@
-"""Regression contracts for mapped XDL projects."""
+"""Regression contracts for mapped Xumi projects."""

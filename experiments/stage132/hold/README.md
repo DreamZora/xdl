@@ -1,22 +1,22 @@
 # 两种宽度采集，两个游标回放
 
-当两个来源**允许争用一个写口**、回放与检修都要独立读一个字节时，可用两例 [`ports.wide_write`](../lib/trial/wide_write.xdl)。在本例 256 × 16 的表上，每多一个独立读口，在 HX8K 上多一块 RAM 和 66 个打包 LC。采样优先级和字节地址的解释仍由调用者决定。
+当两个来源**允许争用一个写口**、回放与检修都要独立读一个字节时，可用两例 [`ports.wide_write`](../lib/trial/wide_write.xum)。在本例 256 × 16 的表上，每多一个独立读口，在 HX8K 上多一块 RAM 和 66 个打包 LC。采样优先级和字节地址的解释仍由调用者决定。
 
 从仓库根重放[五拍输入](replay.jsonl)：
 
 ```sh
 d=experiments/stage132
-target/release/xdl "$d/hold/library.xdl" --library-root "$d/lib" --library-root stdlib \
+target/release/xumi "$d/hold/library.xum" --library-root "$d/lib" --library-root stdlib \
   -P D=256 --sim "$d/hold/replay.jsonl"
 ```
 
 - 采样端按行写 16 位，字节修补端按字节地址写 8 位。低地址对应低字节，两端均能逐位屏蔽。两个请求同时到达时总是采样优先，即使地址不同或采样掩码全零；沿后 `grant` 为 1 表示接受采样，2 表示接受修补。没有写队列。
 - 两个游标独立停读。第 3 拍更新地址 1，却仍读到旧值 57；第 4 拍 `stream` 更新为 53，`view` 保持 42；第 5 拍两个读值都为 53。同步高复位清读数和授权，禁止新写，保留存储。
-- [显式版](direct.xdl)每路要一起锁存行结果和字节选择。[迁移版](library.xdl)只传读使能、行号和字节号，库内保持选择。两路仍要共享同一写请求并维护一致的冲突策略。两种写法都声明两个副本，两个 16 位读结果、两位字节选择及两位授权。
+- [显式版](direct.xum)每路要一起锁存行结果和字节选择。[迁移版](library.xum)只传读使能、行号和字节号，库内保持选择。两路仍要共享同一写请求并维护一致的冲突策略。两种写法都声明两个副本，两个 16 位读结果、两位字节选择及两位授权。
 
 ## 保留工程：从单张字节表查到每块 RAM 的写沿
 
-[预登记](../../through136/README.md) `8f665307`，开发基线 `d45a5c3b`。2026-12-29 16:51:27 UTC 前，[原版](direct.xdl)、[单表判据与六类故障](oracle.py)在独立会话完成自检；16:56:24 前另备好配对修改。收到冻结修订 `e4d88b48` 后才查接口、写迁移版、发修改题。每种写法均通过两个规模：
+[预登记](../../through136/README.md) `8f665307`，开发基线 `d45a5c3b`。2026-12-29 16:51:27 UTC 前，[原版](direct.xum)、[单表判据与六类故障](oracle.py)在独立会话完成自检；16:56:24 前另备好配对修改。收到冻结修订 `e4d88b48` 后才查接口、写迁移版、发修改题。每种写法均通过两个规模：
 
 | 行数 | 拍数 | 采样 / 修补授权 | 争用（同一行） | 读取字节 | 读写同字节 | 单侧停读 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -47,7 +47,7 @@ target/release/xdl "$d/hold/library.xdl" --library-root "$d/lib" --library-root 
 
 ## 独立修改：给配额表补标签和部分写
 
-[原题](edit/task.md)要求读出合并后的新票据。[起始模块](edit/tickets.xdl)在复位前将高三位置零；默认参数下，复位后首差在第 7 沿，预期 260，实际 5。两个独立会话按同一默认模型设置先后收到具名、打包版任务；各自只看题目、[共同语法](edit/notes.md)、起始模块和相应的[具名](edit/typed.md)或[打包](edit/packed.md)说明。每份限 900 秒，首稿后至多两次公开编译诊断修正，无隐藏反馈。两份首稿都只改一个文件的同步块，均一次编过，零修复。
+[原题](edit/task.md)要求读出合并后的新票据。[起始模块](edit/tickets.xum)在复位前将高三位置零；默认参数下，复位后首差在第 7 沿，预期 260，实际 5。两个独立会话按同一默认模型设置先后收到具名、打包版任务；各自只看题目、[共同语法](edit/notes.md)、起始模块和相应的[具名](edit/typed.md)或[打包](edit/packed.md)说明。每份限 900 秒，首稿后至多两次公开编译诊断修正，无隐藏反馈。两份首稿都只改一个文件的同步块，均一次编过，零修复。
 
 | 首稿 | 增 / 删行 | 发题到交稿 / 隐藏验收（秒） | HX8K LUT4 / LC | 同域建立估计（ns） |
 | --- | ---: | ---: | ---: | ---: |
@@ -62,9 +62,9 @@ target/release/xdl "$d/hold/library.xdl" --library-root "$d/lib" --library-root 
 
 ## 宿主复验
 
-使用 Python 3.11+ 作独立判据与编排，外部工具为 Yosys 0.52、Icarus 12.0、nextpnr-ice40 0.9-3 与 IceStorm。若工具和模型不在 `/usr`，设置 `XDL_ICE_ROOT` 为含 `share` 的安装根，并提供 bubblewrap。
+使用 Python 3.11+ 作独立判据与编排，外部工具为 Yosys 0.52、Icarus 12.0、nextpnr-ice40 0.9-3 与 IceStorm。若工具和模型不在 `/usr`，设置 `XUMI_ICE_ROOT` 为含 `share` 的安装根，并提供 bubblewrap。
 
 ```sh
-python3 -m experiments.stage132.hold target/release/xdl > target/hold-132.json
+python3 -m experiments.stage132.hold target/release/xumi > target/hold-132.json
 diff -u experiments/stage132/hold/results.json target/hold-132.json
 ```

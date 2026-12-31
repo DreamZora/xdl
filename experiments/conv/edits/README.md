@@ -1,6 +1,6 @@
 # N3 固定工程的编辑与存储开销
 
-[原始记录](results.json)包含 1,000 对冷暖请求的逐轮时间、常驻进程内存、诊断区间、回放摘要、展开规模与四路输出摘要。使用 `036f102` 的 [Conv](../../../examples/conv/Conv.xdl)、`29e324b` 的默认 release、Python 3.14.4、Yosys 0.52。编译器和各文件以实测 SHA-256 为准。
+[原始记录](results.json)包含 1,000 对冷暖请求的逐轮时间、常驻进程内存、诊断区间、回放摘要、展开规模与四路输出摘要。使用 `036f102` 的 [Conv](../../../examples/conv/Conv.xum)、`29e324b` 的默认 release、Python 3.14.4、Yosys 0.52。编译器和各文件以实测 SHA-256 为准。
 
 ## 从仓库根复测
 
@@ -41,7 +41,7 @@ python3 -m experiments.conv.edits --json target/n3-edits.json
 
 对偏置、银行、乘法器分别改动再回滚。每个版本的硬件图、四份输出和映射分别与干净进程比较。六次切换均拒绝旧映射，用新映射检验四份旧文件共拒绝 24 次。所有当前文件和映射通过。对照第一批编辑的两种 RTL 摘要，确认单独导出和带回放请求一致。
 
-只改 [TileQueue](../../../examples/conv/TileQueue.xdl)，为 act0 增设同写的副本 mirror。槽 0 读原银行，槽 1 读副本。源码状态估算增加 64 位，节点增加 9，信号增加 2。下表以 TileQueue 为综合顶层，使用 `synth -flatten -noabc`。前两列为基线 → 副本配置，末两列在两个配置中相同。
+只改 [TileQueue](../../../examples/conv/TileQueue.xum)，为 act0 增设同写的副本 mirror。槽 0 读原银行，槽 1 读副本。源码状态估算增加 64 位，节点增加 9，信号增加 2。下表以 TileQueue 为综合顶层，使用 `synth -flatten -noabc`。前两列为基线 → 副本配置，末两列在两个配置中相同。
 
 | 目标 | 综合前银行数 | 综合前触发器位 | 综合后触发器位 | 综合后组合单元 |
 | --- | ---: | ---: | ---: | ---: |

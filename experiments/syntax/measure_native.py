@@ -22,7 +22,7 @@ SEED = 42
 WIDTH = 4
 TRACE = list(counter(WIDTH))
 CYCLES = len(TRACE)
-SOURCE = ROOT / "examples/counter/next.xdl"
+SOURCE = ROOT / "examples/counter/next.xum"
 
 
 def interpreter(design):

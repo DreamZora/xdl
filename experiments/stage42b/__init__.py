@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from xdl_tools.project import encoded
+from xumi_tools.project import encoded
 
 from ..stage39b.shared import VARIANTS, design, require, word
 from ..stage39cost import config
@@ -65,7 +65,7 @@ def inputs(choice):
         words[0] = 0
     image = "".join(f"{w:04x}\n" for w in words).encode()
     checks, trace, pin_hash, stimulus_hash = stimulus(choice.depth, choice.image)
-    files = {"Ram.xdl": source, "data.hex": image, "checks.jsonl": checks}
+    files = {"Ram.xum": source, "data.hex": image, "checks.jsonl": checks}
     identity = dict(source_sha256=hexdigest(source), image_sha256=hexdigest(image),
                     stimulus_sha256=stimulus_hash, trace_sha256=pin_hash, cycles=trace["samples"])
     return files, trace, identity

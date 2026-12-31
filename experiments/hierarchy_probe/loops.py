@@ -64,15 +64,15 @@ def diagnostic(result, top):
         expected.append(path + ".d")
     closed = any(chain == expected[i:] + expected[:i+1] for i in range(len(expected)))
     if (result.returncode != 1 or result.stdout or "E_COMB_LOOP:" not in error or not closed
-            or not all(re.search(rf"{name}\.xdl:\d+:\d+", error) for name in files)):
+            or not all(re.search(rf"{name}\.xum:\d+:\d+", error) for name in files)):
         raise ValueError(f"incomplete combinational loop diagnostic: {error}")
     return error
 
 
 def pure_loop(work, binary):
-    (work / "Loop.xdl").write_text(LOOP)
-    (work / "Pass.xdl").write_text(PASS)
-    command = [binary, "Loop.xdl", "--lib", "Pass.xdl"]
+    (work / "Loop.xum").write_text(LOOP)
+    (work / "Pass.xum").write_text(PASS)
+    command = [binary, "Loop.xum", "--lib", "Pass.xum"]
     errors = [diagnostic(invoke(work, command, "--emit", mode), "Loop")
               for mode in session.MODES]
     if len(set(errors)) != 1:
@@ -95,10 +95,10 @@ def ring_rows():
 
 def edit_ring(work, binary):
     """Run good, broken, restored through a single session and fresh processes."""
-    (work / "Ring.xdl").write_text(RING)
-    (work / "Stage.xdl").write_text(STAGE)
-    (work / "Relay.xdl").write_text(RELAY)
-    command = [binary, "Ring.xdl", "--lib", "Stage.xdl", "--lib", "Relay.xdl"]
+    (work / "Ring.xum").write_text(RING)
+    (work / "Stage.xum").write_text(STAGE)
+    (work / "Relay.xum").write_text(RELAY)
+    command = [binary, "Ring.xum", "--lib", "Stage.xum", "--lib", "Relay.xum"]
     domain = SimpleNamespace(clock="clk", edge="rising", async_sync=False, reset="rst", active_high=True)
     design = SimpleNamespace(name="Ring", latch=None, domains={"main": domain},
                              inputs=dict(clk=1, rst=1), outputs=dict(value=1))
@@ -109,9 +109,9 @@ def edit_ring(work, binary):
                           stdout=subprocess.PIPE, stderr=subprocess.PIPE) as process:
         try:
             for leaf in (RELAY, DIRECT, RELAY):
-                (work / "Relay.xdl").write_text(leaf)
+                (work / "Relay.xum").write_text(leaf)
                 signatures.append(json.loads(success(invoke(
-                    work, [binary, "Relay.xdl"], "--emit", "signature"))))
+                    work, [binary, "Relay.xum"], "--emit", "signature"))))
                 artifacts = {}
                 for mode in session.MODES:
                     hot = session.request(process, {}, mode)

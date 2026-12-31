@@ -3,8 +3,8 @@ import json
 from pathlib import Path
 import unittest
 
-from xdl_tools.editor.syntax import format_text
-from xdl_tools.project import encoded
+from xumi_tools.editor.syntax import format_text
+from xumi_tools.project import encoded
 from ..stage6a.oracle import vectors_text
 from ..stage45fmt.__main__ import TARGETS
 from ..stage52public import cases
@@ -25,7 +25,7 @@ class Archive(unittest.TestCase):
         for case in public:
             row = data[case.key]
             self.assertEqual(row["samples"], len(case.vectors))
-            source = (PUBLIC / f"{case.name}.xdl").read_bytes()
+            source = (PUBLIC / f"{case.name}.xum").read_bytes()
             self.assertEqual(row["formatted"], sha256(source).hexdigest())
             self.assertEqual(row["inputs"], sha256(vectors_text(case).encode()).hexdigest())
             expected = [dict(sample=i, before=old if i > 1 else None, after=new)

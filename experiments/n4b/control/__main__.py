@@ -54,7 +54,7 @@ def registers(engines, quick):
 
 
 def page(engines):
-    with TemporaryDirectory(prefix="xdl-n4b-ram-") as tmp:
+    with TemporaryDirectory(prefix="xumi-n4b-ram-") as tmp:
         work = Path(tmp)
         _, source = stage_sources(work)
         spec = SimpleNamespace(SOURCES=[source.name], INPUTS=RAM_INPUTS, OUTPUTS=RAM_OUTPUTS)
@@ -89,7 +89,7 @@ def page(engines):
 
 def main():
     cli = ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--orc", type=Path)
     cli.add_argument("--quick", action="store_true", help="skip standalone ConvControl hardware")
     cli.add_argument("--json", type=Path)
@@ -99,7 +99,7 @@ def main():
         engines["orc"] = args.orc.resolve(strict=True)
     if args.json and args.json.resolve() in engines.values():
         cli.error("choose a separate output")
-    versions = dict(xdl=version(engines["interpreter"], "--version"))
+    versions = dict(xumi=version(engines["interpreter"], "--version"))
     if not args.quick:
         versions.update(yosys=version("yosys", "-V"), iverilog=version("iverilog", "-V"), vvp=version("vvp", "-V"))
     hashes = {k: digest(v) for k, v in engines.items()}

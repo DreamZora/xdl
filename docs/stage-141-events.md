@@ -3,8 +3,8 @@
 `--events` 可以直接选 `--engine orc`。多时钟工程不必改成单个隐式沿，也不必先把尚未知的位补零。
 
 ```sh
-x=target/release/xdl
-"$x" examples/clocks/level.xdl --events examples/clocks/level.jsonl --engine orc
+x=target/release/xumi
+"$x" examples/clocks/level.xum --events examples/clocks/level.jsonl --engine orc
 ```
 
 带 LLVM 21 的构建返回 59 个事件，末行 `engine="orc"`、`checked=59`。默认引擎仍为解释器。未编入 ORC 的程序显式请求时返回 `E_TARGET`，不换用其他引擎。这里记录的 128 位执行边界已由[第 143 阶段](stage-143.md)解除。存储预算与事件解释器相同。参见[带已知位、验证和热请求的复测](../experiments/stage141events/README.md)。
@@ -13,11 +13,11 @@ x=target/release/xdl
 
 - [事件内核](../src/sim/orc/lower/event.rs)将一次组合求值编译成机器码，生成数值和未知位两份结果。组合读访问本次运行自己的存储，先检查地址再取值；同步读取已提交的读寄存器。交给调度器的结果包含输出、下一状态、存储控制和写入值。
 - [公共时钟调度](../src/sim/events.rs)继续处理高低电平、有效沿、异步断言与分域释放。所有域从同一旧状态采样，先验存储冲突和未知控制，再一起提交。提交后需要重新求值时仍走原生内核。没有把验证、JSON 或原子提交算成 LLVM 编译的代码。
-- `SimulationPlan::orc_events()` 同一特化只编译一次，每次创建独立的状态、存储和时钟历史。V1 的 `plan_reused` 区分事件 JIT 和[隐式沿 JIT](stage-141-ram.md)。CLI 的 `--known-bits`、`--probe`、`--verify` 及 `xdl contracts --events` 直接使用选定引擎。
+- `SimulationPlan::orc_events()` 同一特化只编译一次，每次创建独立的状态、存储和时钟历史。V1 的 `plan_reused` 区分事件 JIT 和[隐式沿 JIT](stage-141-ram.md)。CLI 的 `--known-bits`、`--probe`、`--verify` 及 `xumi contracts --events` 直接使用选定引擎。
 
 ## 验收结果
 
-修订 `54c030b5` 实现事件执行，`112c5ec8` 合并两类内核。隔离程序的[双钟计数器](../experiments/stage141events/meter.xdl)与[分层乘加](../examples/tiny_tpu/Pe.xdl)各核对 4,096 行，两个引擎均与独立预期一致。
+修订 `54c030b5` 实现事件执行，`112c5ec8` 合并两类内核。隔离程序的[双钟计数器](../experiments/stage141events/meter.xum)与[分层乘加](../examples/tiny_tpu/Pe.xum)各核对 4,096 行，两个引擎均与独立预期一致。
 
 - 双钟题有 588 个同时有效沿、2,132 行没有有效沿、43 行在本地无有效沿时保持异步复位有效、44 个释放沿。首行计数器未知，截取结果的高三位仍为已知零。两个内部探针逐行核对。
 - 强制忽略使能，在第 36 行沿前报 `held`；反转同步后的历史值，在第 10 行沿后报 `lag`。撤回后两条断言和覆盖分别命中 436、569、269 次。

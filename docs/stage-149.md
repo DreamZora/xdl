@@ -3,7 +3,7 @@
 **两个写者共享一张表时，先问调用者能否等待，再统计一次要等几拍。** 例如两路 16 位写、两路独立的 8 位读，每个写端可以单独重发。用同一个程序比较两种地址分布：
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage149/device
 "$x" memory select "$d/capture.toml" --requests "$d/sparse.jsonl"
 "$x" memory select "$d/capture.toml" --requests "$d/dense.jsonl"
@@ -24,7 +24,7 @@ d=experiments/stage149/device
 | `read_mode`、`latency` | 省略时按 `"read_old"`、1 执行。要求其他行为时拒绝，不会偷偷插入旁路或额外状态 |
 | `collision` | 默认 `"any"`，允许不同重试协议。若需要相交时双拒绝，用 `"reject_pair"`；必须接受其中一笔，用 `"grant_one"` |
 | `throughput` | 默认 `"any"`。要求不同奇偶银行同时写，用 `"distinct_banks"`；要求任意不相交写都同时接受，用 `"disjoint"`。根据实现能力筛选，不由输入是否刚好避开冲突决定 |
-| `max_ram_bits`、`max_banks`、`max_register_bits` | 模块展开后的逻辑上限，分别针对声明 RAM 位、银行数和含同步读口的寄存器总位数。外部候选的逻辑计数只描述模拟用 XDL，实际资源看 `macro.inventory` |
+| `max_ram_bits`、`max_banks`、`max_register_bits` | 模块展开后的逻辑上限，分别针对声明 RAM 位、银行数和含同步读口的寄存器总位数。外部候选的逻辑计数只描述模拟用 Xumi，实际资源看 `macro.inventory` |
 | `max_cycles` | 只限定这批请求，计入复位、停顿、重试和读回。例如设为 45，两份示例均无合格项 |
 
 [请求文件](../experiments/stage149/device/sparse.jsonl)每行是全部输入引脚的 JSON 无符号整数，省略 `clk`，不包 `inputs`，首行 `rst=1`。端口 0 在低位；写地址按写字编号，掩码每位控制相邻的一个粒度，低位在先。单写口的 `we`、`grant` 各一位。复位、写使能为零、掩码全零或地址越界均不申请写入。
@@ -48,10 +48,10 @@ out=$(mktemp -d)/bank
 set -- memory select "$d/capture.toml" --requests "$d/dense.jsonl" --select banked --out "$out"
 "$x" "$@"
 "$x" "$@" --check
-"$x" memory "$out/capture.xdl" --check "$out/capture.json"
+"$x" memory "$out/capture.xum" --check "$out/capture.json"
 ```
 
-不指定 `--select` 只比较。指定后向**新目录**一起交付普通 XDL、逻辑银行合同和 `selection.lock`；选择硬宏另交付 `mapped.v`。锁固定输入合同和请求字节、选中候选的行为统计、宏核验依据及交付物身份。追加 `--check` 重新生成、执行并核对，不会修改旧目录。只改了写数据，即使资源和重试拍数没变也要重新选定。最后一条 `memory FILE --check` 只核对逻辑银行结构，不代替选择验锁。
+不指定 `--select` 只比较。指定后向**新目录**一起交付普通 Xumi、逻辑银行合同和 `selection.lock`；选择硬宏另交付 `mapped.v`。锁固定输入合同和请求字节、选中候选的行为统计、宏核验依据及交付物身份。追加 `--check` 重新生成、执行并核对，不会修改旧目录。只改了写数据，即使资源和重试拍数没变也要重新选定。最后一条 `memory FILE --check` 只核对逻辑银行结构，不代替选择验锁。
 
 - 退出 0：`compared`、`selected` 或 `checked`。无合格候选或指定项不合格时返回 2，`status="rejected"` 并逐项给出 `reason`。另有合格项也不会改选。
 - 参数、文件、输入格式或交付物异常返回 1（`E_MEMORY_SELECT`）。读取实际引脚后发现的不匹配列在候选原因中。修正源输入后可重试；重建新版本须换新目录。

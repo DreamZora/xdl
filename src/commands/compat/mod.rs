@@ -9,11 +9,11 @@ use std::fs;
 use std::path::Path;
 use std::process::ExitCode;
 
-const HELP: &str = "Usage: xdl compat describe
-       xdl compat check REQUIREMENTS.toml [--project MANIFEST] [--events]
+const HELP: &str = "Usage: xumi compat describe
+       xumi compat check REQUIREMENTS.toml [--project MANIFEST] [--events]
                         [--extension DIR]... [--extension-lock FILE] [--task PACKAGE:TASK]...
-       xdl compat migrate OLD_ROOT NEW_ROOT RELATIVE_MANIFEST --out NEW_DIR [--events]
-       xdl compat rollback INSTALL_DIR
+       xumi compat migrate OLD_ROOT NEW_ROOT RELATIVE_MANIFEST --out NEW_DIR [--events]
+       xumi compat rollback INSTALL_DIR
 List accepted format versions or select the highest mutual version per interface.
 Check reads a TOML table of version lists, for example session = [1].
 An explicit project requires its lock and replays the default and every named configuration.
@@ -21,7 +21,7 @@ An extension task is resolved on explicit roots but never executed.
 Migrate installs matching tested trees in active/ and standby/ under a new directory.
 On Linux, rollback verifies standby and atomically exchanges the directories.";
 
-const FORMAT: &str = "xdl-compat-v1";
+const FORMAT: &str = "xumi-compat-v1";
 type Result<T> = std::result::Result<T, Value>;
 type Versions = BTreeMap<String, BTreeSet<u32>>;
 
@@ -49,7 +49,7 @@ fn describe() -> Value {
 // A package version identifies library content, not the wire format.
 // Mixed closures can use both manifest schemas under a single v2 lock.
 fn record_extensions(used: &mut Versions, lock: &Value) {
-    let version = if lock["format"] == "xdl-extensions-v2" {
+    let version = if lock["format"] == "xumi-extensions-v2" {
         2
     } else {
         1

@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from xdl_tools.editor.write import write_source
+from xumi_tools.editor.write import write_source
 from ..editor import COMPILER
 
 
@@ -15,7 +15,7 @@ NICE = "module X(in x: bit, out q: bit) {\r\n    drive q = x //😀  \r\n}".enco
 
 
 def fmt(*args, data=b""):
-    result = subprocess.run([sys.executable, "-m", "xdl_tools", "editor", "fmt", *args],
+    result = subprocess.run([sys.executable, "-m", "xumi_tools", "editor", "fmt", *args],
                             input=data, capture_output=True, timeout=20)
     if b"Traceback" in result.stderr:
         raise AssertionError(result.stderr)
@@ -27,7 +27,7 @@ class SafeWrite(unittest.TestCase):
         scratch = TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
         self.root = Path(scratch.name).resolve()
-        self.path = self.root / "模块.xdl"
+        self.path = self.root / "模块.xum"
         self.path.write_bytes(RAW)
 
     def write(self, path, *args):
@@ -60,15 +60,15 @@ class SafeWrite(unittest.TestCase):
         self.assertEqual(list(self.root.iterdir()), [self.path])
 
     def test_refuse_unchecked_candidates_and_preserve_concurrent_edits(self):
-        with patch("xdl_tools.editor.write.format_text", return_value=NICE.decode().replace("= x", "= missing")):
+        with patch("xumi_tools.editor.write.format_text", return_value=NICE.decode().replace("= x", "= missing")):
             with self.assertRaisesRegex(ValueError, "E_NAME"):
                 write_source(self.path, COMPILER)
         self.assertEqual(self.path.read_bytes(), RAW)
-        with patch("xdl_tools.editor.write.os.replace", side_effect=OSError("no rename")):
+        with patch("xumi_tools.editor.write.os.replace", side_effect=OSError("no rename")):
             with self.assertRaisesRegex(OSError, "no rename"):
                 write_source(self.path, COMPILER)
         self.assertEqual(self.path.read_bytes(), RAW)
-        with patch("xdl_tools.editor.write.os.fsync", side_effect=lambda _: self.path.write_bytes(b"edited")):
+        with patch("xumi_tools.editor.write.os.fsync", side_effect=lambda _: self.path.write_bytes(b"edited")):
             with self.assertRaisesRegex(ValueError, "source changed"):
                 write_source(self.path, COMPILER)
         self.assertEqual(self.path.read_bytes(), b"edited")
@@ -78,7 +78,7 @@ class SafeWrite(unittest.TestCase):
         self.path.chmod(0o444)
         self.assertEqual(self.write(self.path).returncode, 2)
         self.path.chmod(0o644)
-        alias = self.root / "link.xdl"
+        alias = self.root / "link.xum"
         alias.symlink_to(self.path)
         self.assertEqual(self.write(alias).returncode, 2)
         alias.unlink()
@@ -90,8 +90,8 @@ class SafeWrite(unittest.TestCase):
     def test_unused_private_body_must_not_be_mistaken_for_checked_source(self):
         work = self.root / "project"
         shutil.copytree("experiments/logical_project/workspace", work)
-        manifest = work / "xdl.toml"
-        member = work / "lib/Spare.xdl"
+        manifest = work / "xumi.toml"
+        member = work / "lib/Spare.xum"
         bad = member.read_bytes().replace(b"q = d", b"q=missing")
         member.write_bytes(bad)
         failure = self.write(member, "--project", manifest)
@@ -104,9 +104,9 @@ class SafeWrite(unittest.TestCase):
     def test_project_image_disguised_as_source(self):
         work = self.root / "project"
         shutil.copytree("experiments/stage39hold/project", work)
-        manifest = work / "xdl.toml"
-        manifest.write_text(manifest.read_text().replace("old.hex", "old.xdl"))
-        image = work / "old.xdl"
+        manifest = work / "xumi.toml"
+        manifest.write_text(manifest.read_text().replace("old.hex", "old.xum"))
+        image = work / "old.xum"
         image.write_bytes(RAW)
         failure = self.write(image, "--project", manifest)
         self.assertEqual(failure.returncode, 2)

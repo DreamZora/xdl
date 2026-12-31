@@ -365,7 +365,7 @@ mod tests {
         let mut programs = Programs::default();
         let instantiate = |ps: &mut Programs, n: u32| {
             Builder::start_in(
-                "t.xdl",
+                "t.xum",
                 &m,
                 &BTreeMap::from([("N".into(), n.into())]),
                 #[cfg(feature = "named-data")]

@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.topology import Layout, RuntimeIndex, Source, origin, pack, repeat
+from xumi_tools.topology import Layout, RuntimeIndex, Source, origin, pack, repeat
 
 
 class StaticTests(unittest.TestCase):
@@ -58,7 +58,7 @@ class StaticTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "E_DUPLICATE"):
             source.emit("let a2 = y", "item", 2)
         with TemporaryDirectory() as tmp:
-            path = Path(tmp) / "Top.xdl"
+            path = Path(tmp) / "Top.xum"
             source.write(path)
             result = origin(path, 6)
             self.assertEqual(result["coordinate"], [2])
@@ -71,7 +71,7 @@ class StaticTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "E_STALE"):
                 origin(path, 4)
             source.write(path)
-            sidecar = path.with_name("Top.xdl.json")
+            sidecar = path.with_name("Top.xum.json")
             data = json.loads(sidecar.read_bytes())
             data["templates"][result["template"]] = "stale"
             sidecar.write_text(json.dumps(data))

@@ -4,9 +4,11 @@ from pathlib import Path
 import subprocess
 import unittest
 
-from experiments.example_history import ROOT as SNAPSHOT
+from tempfile import TemporaryDirectory
 
-from xdl_tools.editor.syntax import format_text, symbols
+from ..import_project import import_fixture
+
+from xumi_tools.editor.syntax import format_text, symbols
 from . import COMPILER
 from .test_format import strip_columns
 from .test_server import LspClient, span
@@ -14,35 +16,37 @@ from .test_server import LspClient, span
 
 class ImportSyntax(unittest.TestCase):
     def test_paths_comments_and_symbols(self):
-        text = ('library  Blocks{\r\nexport   Buffer from "../💡  a//} export P.xdl" // " {\r\n'
-                'private Leaf from "detail/Leaf.xdl"\r\n}\r\n')
-        expected = ('library Blocks {\r\n    export Buffer from "../💡  a//} export P.xdl" // " {\r\n'
-                    '    private Leaf from "detail/Leaf.xdl"\r\n}\r\n')
+        text = ('library  Blocks{\r\nexport   Buffer from "../💡  a//} export P.xum" // " {\r\n'
+                'private Leaf from "detail/Leaf.xum"\r\n}\r\n')
+        expected = ('library Blocks {\r\n    export Buffer from "../💡  a//} export P.xum" // " {\r\n'
+                    '    private Leaf from "detail/Leaf.xum"\r\n}\r\n')
         self.assertEqual(format_text(text), expected)
         self.assertEqual(format_text(expected), expected)
-        entries = symbols("file:///lib.xdl", text)
+        entries = symbols("file:///lib.xum", text)
         self.assertEqual([(e["name"], e.get("containerName")) for e in entries],
                          [("Blocks", None), ("Buffer", "Blocks"), ("Leaf", "Blocks")])
         with self.assertRaisesRegex(ValueError, "quote"):
             format_text('import Blocks from "unterminated //')
 
     def test_qualification_and_contextual_keywords(self):
-        text = ('import Blocks from "../lib 目录//blocks.xdl"\n'
+        text = ('import Blocks from "../lib 目录//blocks.xum"\n'
                 'module Top(in private: bit, out export: bit) {\n'
                 '    inst library = Blocks.Buffer(d = private)\n'
                 '    let import = library.q\n'
                 '    drive export = import\n}')
         self.assertEqual(format_text(text.replace("Blocks.Buffer", "Blocks . Buffer")), text)
-        names = [entry["name"] for entry in symbols("file:///Top.xdl", text)]
+        names = [entry["name"] for entry in symbols("file:///Top.xum", text)]
         self.assertEqual(names, ["Blocks", "Top", "private", "export", "library", "import"])
 
 
 class CompileImports(unittest.TestCase):
     def test_roundtrip(self):
-        top = SNAPSHOT / "examples/imports/AudioMeter.xdl"
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        top = import_fixture(Path(directory.name)) / "AudioMeter.xum"
         graph = json.loads(subprocess.check_output([COMPILER, top, "--emit", "sources"], timeout=10))
         paths = [row["path"] for row in graph["files"]]
-        self.assertTrue({"trial.xdl", "samples.xdl", "alerts.xdl"} <= {Path(p).name for p in paths})
+        self.assertTrue({"trial.xum", "samples.xum", "alerts.xum"} <= {Path(p).name for p in paths})
         overlays = {}
         for path in paths:
             text = Path(path).read_text()
@@ -65,16 +69,16 @@ class CompileImports(unittest.TestCase):
 class ImportedDocuments(LspClient):
     def setUp(self):
         super().setUp()
-        self.top = self.root / "app" / "Top.xdl"
-        self.lib = self.root / "lib 目录" / "blocks.xdl"
-        self.buffer = self.lib.with_name("Buffer.xdl")
-        self.leaf = self.lib.parent / "detail" / "Leaf.xdl"
+        self.top = self.root / "app" / "Top.xum"
+        self.lib = self.root / "lib 目录" / "blocks.xum"
+        self.buffer = self.lib.with_name("Buffer.xum")
+        self.leaf = self.lib.parent / "detail" / "Leaf.xum"
         self.sources = {
-            self.top: ('import Blocks from "../lib 目录//blocks.xdl"\n'
+            self.top: ('import Blocks from "../lib 目录//blocks.xum"\n'
                        'module Top(in d:bit,out q:bit){\n'
                        'inst u=Blocks.Buffer(d=d)\ndrive q=u.q\n}\n'),
-            self.lib: ('library Blocks {\n    export Buffer from "Buffer.xdl"\n'
-                       '    private Leaf from "detail/Leaf.xdl"\n}\n'),
+            self.lib: ('library Blocks {\n    export Buffer from "Buffer.xum"\n'
+                       '    private Leaf from "detail/Leaf.xum"\n}\n'),
             self.buffer: ('module Buffer(in d:bit,out q:bit){\n'
                           'inst v=Leaf(d=d)\ndrive q=v.q\n}\n'),
             self.leaf: 'module Leaf(in d:bit,out q:bit){\ndrive q=d\n}\n',
@@ -121,18 +125,18 @@ class ImportedDocuments(LspClient):
         self.assertEqual(self.diagnostics(uri, 3), [])
         self.shutdown()
         self.assertFalse(self.lib.exists())
-        self.assertEqual(set(self.lib.parent.glob("*.xdl")), {self.buffer})
+        self.assertEqual(set(self.lib.parent.glob("*.xum")), {self.buffer})
 
     def test_manifest_transitive_and_memory_only(self):
         # Transfer the Leaf definition into a second library. Its only user
         # imports it from another directory. Neither library is a --lib input.
-        leaf_lib = self.leaf.with_name("bits.xdl")
-        leaf_lib.write_text('library Bits { export Leaf from "Leaf.xdl" }\n')
-        self.lib.write_text(self.sources[self.lib].replace('    private Leaf from "detail/Leaf.xdl"\n', ''))
-        self.buffer.write_text('import Bits from "detail/bits.xdl"\n'
+        leaf_lib = self.leaf.with_name("bits.xum")
+        leaf_lib.write_text('library Bits { export Leaf from "Leaf.xum" }\n')
+        self.lib.write_text(self.sources[self.lib].replace('    private Leaf from "detail/Leaf.xum"\n', ''))
+        self.buffer.write_text('import Bits from "detail/bits.xum"\n'
                                + self.sources[self.buffer].replace('v=Leaf', 'v=Bits.Leaf'))
-        manifest = self.root / "xdl.toml"
-        manifest.write_text('version=1\ntop="Top"\nsource="app/Top.xdl"\n')
+        manifest = self.root / "xumi.toml"
+        manifest.write_text('version=1\ntop="Top"\nsource="app/Top.xum"\n')
         self.start("--project", manifest)
         a, b = self.top.as_uri(), self.leaf.as_uri()
         self.open(a, self.sources[self.top])
@@ -150,9 +154,9 @@ class ImportedDocuments(LspClient):
         self.assertFalse(self.leaf.exists())
 
     def test_shared_member_keeps_both_callers(self):
-        source = SNAPSHOT / "examples/imports"
+        source = import_fixture(self.root)
         panel, audio, flags = [source / path for path in
-                               ("AlarmPanel.xdl", "AudioMeter.xdl", "alerts/detail/Flags.xdl")]
+                               ("AlarmPanel.xum", "AudioMeter.xum", "alerts/detail/Flags.xum")]
         self.start()
         for caller in (panel, audio):
             self.open(caller.as_uri(), caller.read_text())
@@ -172,12 +176,12 @@ class ImportedDocuments(LspClient):
         self.shutdown()
 
     def test_import_project_timing_overlay(self):
-        root = SNAPSHOT / "examples/imports/AudioMeter.xdl"
-        manifest = self.root / "xdl.toml"
-        timing = self.root / "board.xdlt"
+        root = import_fixture(self.root) / "AudioMeter.xum"
+        manifest = self.root / "xumi.toml"
+        timing = self.root / "board.xumt"
         timing.write_text("timing for AudioMeter { clock clk = 10ns }")
         manifest.write_text(f'version=1\ntop="AudioMeter"\nsource="{os.path.relpath(root, self.root)}"\n'
-                            'timing=["board.xdlt"]\n')
+                            'timing=["board.xumt"]\n')
         self.start("--project", manifest)
         self.open(timing.as_uri(), timing.read_text().replace("clk", "absent"))
         issue, = self.diagnostics(timing.as_uri(), 1)

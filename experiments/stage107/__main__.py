@@ -19,7 +19,7 @@ TYPES = {"sample": ("Sample", 4), "labels": ("Labels", 2), "opcode": ("Opcode", 
 
 def source(leaf, replace=None):
     name, suffix = leaf.split("_")
-    body = (HERE / "templates" / f"{name}.xdl.in").read_text()
+    body = (HERE / "templates" / f"{name}.xum.in").read_text()
     if replace:
         require(replace[0] in body, replace)
         body = body.replace(*replace)
@@ -27,15 +27,15 @@ def source(leaf, replace=None):
 
 
 def project(top, leaves, method):
-    main = (HERE / "clients" / f"{top}.xdl").read_text()
+    main = (HERE / "clients" / f"{top}.xum").read_text()
     files = {}
     for leaf in leaves:
         if method == "explicit":
             t, width = TYPES[leaf.split("_")[1]]
             main = main.replace(f"$packed_width({t})", str(width))
-        text = source(leaf) if method == "bound" else (HERE / "plain" / f"{leaf}.xdl").read_text()
-        files[f"{leaf}.xdl"] = text
-    return {f"{top}.xdl": main, **files}
+        text = source(leaf) if method == "bound" else (HERE / "plain" / f"{leaf}.xum").read_text()
+        files[f"{leaf}.xum"] = text
+    return {f"{top}.xum": main, **files}
 
 
 def write_rows(work, rows, filename):
@@ -112,10 +112,10 @@ def widen(work, exe, method):
     rows = list(clients.sensor(5))
     write_rows(work, list(clients.sensor()), "sim.jsonl")
     write_rows(work, rows, "wide.jsonl")
-    base = dict(version=1, top="sensor.xdl", libs=["choose_sample.xdl"], emit=EMIT, sim="sim.jsonl")
+    base = dict(version=1, top="sensor.xum", libs=["choose_sample.xum"], emit=EMIT, sim="sim.jsonl")
     wider = {str(work / name): text.replace("uint[3]", "uint[4]") for name, text in files.items()}
     if method == "bound":
-        wider[str(work / "choose_sample.xdl")] = source("choose_sample", ("uint[3]", "uint[4]"))
+        wider[str(work / "choose_sample.xum")] = source("choose_sample", ("uint[3]", "uint[4]"))
     change = dict(base, overlays=wider, sim="wide.jsonl")
     report = {}
     if method == "explicit":
@@ -123,7 +123,7 @@ def widen(work, exe, method):
         diag = rejected["diagnostic"]
         require(diag["code"] == "E_TYPE" and "Uint(5)" in diag["message"], diag)
         report["stale_width"] = diag
-        top = str(work / "sensor.xdl")
+        top = str(work / "sensor.xum")
         wider[top] = wider[top].replace("out reading: uint[4]", "out reading: uint[5]")
     original, hot, undo = session(work, exe, [base, change, base])
     cold, = session(work, exe, [change])

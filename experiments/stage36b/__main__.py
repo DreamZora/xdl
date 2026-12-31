@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 import subprocess
 
-from xdl_tools.project import ProjectError, build, digest, encoded, resolve
+from xumi_tools.project import ProjectError, build, digest, encoded, resolve
 from . import HERE, INPUTS, PROJECT, events, image, trace
 from .audit import audit, banks, compare, require
 
@@ -26,8 +26,8 @@ def load(path):
 def project(work, compiler, alt, rows):
     root = work / "project"
     shutil.copytree(PROJECT, root)
-    manifest = root / "xdl.toml"
-    lock = root / "xdl.lock"
+    manifest = root / "xumi.toml"
+    lock = root / "xumi.lock"
     old = digest(lock)
     colors = root / "table/colors.hex"
     require(colors.read_text() == image(), "incorrect supplied palette")
@@ -149,14 +149,14 @@ def verify(work, compiler, model, alt):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--out", type=Path, required=True, help="new directory")
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True)
     compiler = args.compiler.resolve(strict=True)
-    tools = {"xdl": compiler}
+    tools = {"xumi": compiler}
     for name in ("yosys", "yosys-abc", "iverilog", "vvp"):
         path = shutil.which(name)
         require(path, f"missing {name}")
@@ -170,9 +170,9 @@ def main():
                   inverted=verify(out/"inverted", compiler, model, True))
     # Keep both projects intact and test a rollback on a separate copy.
     restored = shutil.copytree(out/"inverted/project", out/"restored")
-    for file in ("xdl.lock", "table/colors.hex", "preview.jsonl"):
+    for file in ("xumi.lock", "table/colors.hex", "preview.jsonl"):
         shutil.copyfile(out/"base/project"/file, restored/file)
-    check = build(restored/"xdl.toml", compiler, events=True, locked=True)
+    check = build(restored/"xumi.toml", compiler, events=True, locked=True)
     require(check.report["units"]["@root"]["traces"]["preview"]["checked"] == len(list(events()))
             and check.artifacts["sv"] == (out/"base/design.sv").read_text(), "rollback differs")
     require(all(digest(path) == hashes[key] for key, path in tools.items()), "tool or model drift")

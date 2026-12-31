@@ -8,8 +8,8 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
-from xdl_tools.project import ProjectError, build, resolve
-from xdl_tools.project.manifest import library_flags
+from xumi_tools.project import ProjectError, build, resolve
+from xumi_tools.project.manifest import library_flags
 from ..legacy_release import ROOT as V1
 from ..stage5.runner import edit
 from ..stage7a.runner import check_hierarchy, invoke, success
@@ -103,7 +103,7 @@ def exercise(data, compiler, migrated, tmp):
         shutil.copytree(HERE / data.name, work)
         shutil.copytree(V1 / "stdlib", tmp / "stdlib")
         shutil.copytree(V1 / "examples", tmp / "examples")
-        manifest = work / "xdl.toml"
+        manifest = work / "xumi.toml"
         unit = resolve(manifest, compiler=compiler)
         libraries = unit.library_paths()
         cmd = [compiler, unit.source.name, *library_flags(libraries)]
@@ -124,7 +124,7 @@ def exercise(data, compiler, migrated, tmp):
         for target in ("sv", "v"):
             equal(result["hardware"][target]["sha256"], fingerprint(cold.artifacts[target]),
                   "manifest and compiler output")
-        result.update(errors=errors, libraries=libraries, lock=digest(work / "xdl.lock"),
+        result.update(errors=errors, libraries=libraries, lock=digest(work / "xumi.lock"),
                       manifest=digest(manifest), edits=edits(data))
     else:
         equal(set(result["sources"]), {Path(p).name for p in data.sources}, "legacy source inventory")
@@ -168,7 +168,7 @@ def run_case(name, baseline, compiler, workers):
 
     def execute(item):
         label, binary = item
-        with TemporaryDirectory(prefix="xdl-dsp-") as tmp:
+        with TemporaryDirectory(prefix="xumi-dsp-") as tmp:
             return label, exercise(data, binary, label == "migrated", Path(tmp))
 
     groups = (("baseline", baseline), ("original", compiler), ("migrated", compiler))

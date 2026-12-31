@@ -2,7 +2,7 @@
 
 本文保留当时的实现与实测。后续进展见[XNarrow 修正](narrow-fix.md)与[按路径导入](source-libraries.md)。旧结果按[历史选项](../experiments/stage18/README.md)复测。
 
-[七个独立模块](../experiments/stdlib/README.md)和[一级饱和缓冲示例](../experiments/stdlib/examples/LimitStage.xdl)可通过现有 `--lib` 直接使用。每个模块单文件，无传递依赖，未改动语法、IR 或编译器。接口、阻塞条件、复位、资源和不适用情形见[调用说明](../experiments/stdlib/README.md)。本轮只确认试用范围，保留[正式收录条件](stdlib-plan.md#从样例到标准库)。
+[七个独立模块](../experiments/stdlib/README.md)和[一级饱和缓冲示例](../experiments/stdlib/examples/LimitStage.xum)可通过现有 `--lib` 直接使用。每个模块单文件，无传递依赖，未改动语法、IR 或编译器。接口、阻塞条件、复位、资源和不适用情形见[调用说明](../experiments/stdlib/README.md)。本轮只确认试用范围，保留[正式收录条件](stdlib-plan.md#从样例到标准库)。
 
 基线为 `f3d6050`。[预登记](../experiments/stage13/README.md)在 `67f4a9d`，组件与示例在 `fc04c9c`，执行程序在 `d68a24b`。[完整归档](../experiments/stage13/results.json)记录文件、激励、故障副本、两份编译器的 SHA-256 和四路资源。[复测命令](../experiments/stage13/README.md#从仓库根复测)可分别运行短测、四路硬件和可选 ORC。使用 XDL 0.6.0、Python 3.14.4、Icarus 12.0 与 Yosys 0.52。
 

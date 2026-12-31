@@ -7,8 +7,8 @@ import subprocess
 import sys
 
 from experiments.legacy_release import ROOT as V1
-from xdl_tools.coverage import require
-from xdl_tools.project import digest, encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import digest, encoded
 from ..stage75 import check_catalog, contracts, fingerprint, recheck, stored
 from ..stage75.__main__ import TASKS, kit, tools
 from ..stage80extend.__main__ import run as extend

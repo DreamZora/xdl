@@ -1,4 +1,4 @@
-"""Replay imported XDL designs in fresh project directories."""
+"""Replay imported Xumi designs in fresh project directories."""
 
 import argparse
 import json
@@ -35,7 +35,7 @@ def run(compiler, orc, quick):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--orc", type=Path)
     parser.add_argument("--quick", action="store_true", help="skip Yosys and Icarus")
     parser.add_argument("--json", type=Path)

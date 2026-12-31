@@ -39,7 +39,7 @@ def data() -> bytes:
 
 
 def image(profile: str) -> bytes:
-    """Read a frozen XDL hex image without requiring the compiler toolchain."""
+    """Read a frozen Xumi hex image without requiring the compiler toolchain."""
     if profile not in PROFILES:
         raise ValueError(f"unknown DMA firmware profile {profile!r}")
     text = (HERE / f"{profile}.hex").read_text(encoding="ascii")

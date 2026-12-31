@@ -1,7 +1,0 @@
-version = 1
-top = "SampleHub"
-source = "SampleHub.xdl"
-
-[dependencies]
-capture = { path = "capture/xdl.toml", version = "1.0.0" }
-storage = { path = "storage/xdl.toml", version = "1.0.0" }

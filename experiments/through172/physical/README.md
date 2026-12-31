@@ -1,6 +1,6 @@
 # 把源码或下游 SV 送到 HX8K 引脚
 
-从仓库根运行，指定解包后的编译器和不存在的输出目录。Linux、Python 3.11+、bubblewrap、Icarus 12、Yosys 0.52、nextpnr-ice40 0.9 和 IceStorm 的 `icepack`、`iceunpack`、`icebox_vlog`。若 iCE40 的数据库和原始数字模型不在系统位置，用 `XDL_ICE_ROOT` 指定含 `share/{nextpnr,yosys}` 的安装根。Python 只做试验编排和独立判定。
+从仓库根运行，指定解包后的编译器和不存在的输出目录。Linux、Python 3.11+、bubblewrap、Icarus 12、Yosys 0.52、nextpnr-ice40 0.9 和 IceStorm 的 `icepack`、`iceunpack`、`icebox_vlog`。若 iCE40 的数据库和原始数字模型不在系统位置，用 `XUMI_ICE_ROOT` 指定含 `share/{nextpnr,yosys}` 的安装根。Python 只做试验编排和独立判定。
 
 ```sh
 python3 -B -m experiments.through172.physical "$x" "$out/device" --jobs 4

@@ -12,7 +12,7 @@ pub(super) fn build(
     let target = string(&intent.spec["target"])?;
     let source = string(&intent.spec["source"])?;
     ensure!(
-        intent.top != "XdlClockBoard" && !ports.contains_key("dut"),
+        intent.top != "XumiClockBoard" && !ports.contains_key("dut"),
         "E_BOARD: name conflict"
     );
     let mut external = Vec::new();
@@ -34,7 +34,7 @@ pub(super) fn build(
     }
     if generated {
         ensure!(
-            ["feedback", "divider", "xdl_feedback", "xdl_div_reset_n"]
+            ["feedback", "divider", "xumi_feedback", "xumi_div_reset_n"]
                 .iter()
                 .all(|key| !ports.contains_key(*key)),
             "E_BOARD: divider name conflict"
@@ -53,18 +53,18 @@ pub(super) fn build(
             .find(|(_, level)| *level == "1")
             .ok_or("E_BOARD: expected low-active reset")?
             .0;
-        external.push("xdl_div_reset_n");
-        lines.push("input xdl_div_reset_n;".into());
-        lines.push(format!("wire {target}, xdl_feedback;"));
+        external.push("xumi_div_reset_n");
+        lines.push("input xumi_div_reset_n;".into());
+        lines.push(format!("wire {target}, xumi_feedback;"));
         lines.push(format!(
-            "{} feedback(.{}({target}), .{}(xdl_feedback));",
+            "{} feedback(.{}({target}), .{}(xumi_feedback));",
             inv.cell, inv.input, inv.output
         ));
-        lines.push(format!("{} divider(.{}({source}), .{reset}(xdl_div_reset_n), .{}(xdl_feedback), .{}({target}));",
+        lines.push(format!("{} divider(.{}({source}), .{reset}(xumi_div_reset_n), .{}(xumi_feedback), .{}({target}));",
             r.cell,r.clock,r.data,r.output));
     }
     let rtl = format!(
-        "module XdlClockBoard({});\n  {}\n  {} dut({});\nendmodule\n",
+        "module XumiClockBoard({});\n  {}\n  {} dut({});\nendmodule\n",
         external.join(", "),
         lines.join("\n  "),
         intent.top,
@@ -75,7 +75,7 @@ pub(super) fn build(
 
 pub(super) fn verify(work: &Path, intent: &Intent, r: &inputs::Register) -> Result<()> {
     let board = json_file(&work.join("board.json"))?;
-    let board = &board["modules"]["XdlClockBoard"];
+    let board = &board["modules"]["XumiClockBoard"];
     let cells = &board["cells"];
     let external = &board["ports"];
     let pins = &cells["dut"]["connections"];
@@ -119,7 +119,7 @@ pub(super) fn verify(work: &Path, intent: &Intent, r: &inputs::Register) -> Resu
                 && d[&r.output] == pins[target]
                 && d[&r.data] == f[&inv.output]
                 && d[&r.clock] == external[source]["bits"]
-                && d[reset] == external["xdl_div_reset_n"]["bits"],
+                && d[reset] == external["xumi_div_reset_n"]["bits"],
             "E_BOARD: wrong divider, source or feedback"
         );
     }

@@ -1,6 +1,6 @@
 # HDLAgent 与 HDLEval 如何判断代理真正修好了电路
 
-**给 XDL 的结论**　分开记录首次编译、首次行为正确和反馈后修复。通过编译的 Blink 仍可能晚一拍翻转。等价检查若没跑完，同样没有足够证据判它正确。下文依据作者论文与公开源码，未复跑外部模型或题集。
+**给 Xumi 的结论**　分开记录首次编译、首次行为正确和反馈后修复。通过编译的 Blink 仍可能晚一拍翻转。等价检查若没跑完，同样没有足够证据判它正确。下文依据作者论文与公开源码，未复跑外部模型或题集。
 
 ## 作者怎么组织反馈和评分
 
@@ -15,7 +15,7 @@ HDLAgent 修订 `bd2321e` 的[外层循环](https://github.com/masc-ucsc/hdlagen
 - [组合脚本](https://github.com/masc-ucsc/hdlagent/blob/bd2321e03d1d60b0656d7ff0992f35f5906a824d/hdlagent/resources/common/comb_lec#L27-L47)在相同输入下比较输出，用 SAT 寻找差异。[时序脚本](https://github.com/masc-ucsc/hdlagent/blob/bd2321e03d1d60b0656d7ff0992f35f5906a824d/hdlagent/resources/common/temp_lec#L27-L75)先运行 `equiv_induct -seq 32`，未证成时另有时序归纳路径。按 [Yosys 说明](https://yosyshq.readthedocs.io/projects/yosys/en/0.31/cmd/equiv_induct.html)，前者证明观察点连续一致一段时间后不会再分歧。还需独立验证从复位到这段一致状态的过程。后备路径按参考文件是否含 `reset` 设置约束，单写 `rst` 就可能漏设。
 - 两个脚本的首次求解分别限时 25 秒和 30 秒，收到超时码 124 都会输出 `SUCCESS`。[调用方](https://github.com/masc-ucsc/hdlagent/blob/bd2321e03d1d60b0656d7ff0992f35f5906a824d/hdlagent/agent.py#L971-L983)按标准输出中的这个词判成功。这条代码路径有误判风险，无法据此推断论文中有多少题触发过它。
 
-## XDL 可执行的对照实验
+## Xumi 可执行的对照实验
 
 按[题集使用说明](https://github.com/masc-ucsc/hdeval#usage-rules)避免复制外部题文和参考解。用本仓库电路另拟任务，只给代理接口、语法卡和必要的待修源码，把其他实现和最终验收向量隔离。
 

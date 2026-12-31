@@ -1,0 +1,5 @@
+package("xumi")
+    set_kind("addon")
+    set_description("Build and simulate Xumi hardware designs")
+    set_license("Apache-2.0")
+    set_sourcedir(path.join(os.scriptdir(), "../../../../.."))

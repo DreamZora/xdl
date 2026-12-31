@@ -2,7 +2,7 @@
 
 ## 事前约定
 
-从 `0c6e7f3`、默认 XDL 可执行文件 SHA-256 前缀 `5315edc0` 开始。按 [F27](language-feedback.md#f27-综合流程的可比性) 和[第 15 阶段](stage-15.md)核对原版与 30b 候选。问题是通用组合级数下降后，实际 SG13G2 映射路径是否也变短。保留没有收益和负裕量的情况。
+从 `0c6e7f3`、默认 Xumi 可执行文件 SHA-256 前缀 `5315edc0` 开始。按 [F27](language-feedback.md#f27-综合流程的可比性) 和[第 15 阶段](stage-15.md)核对原版与 30b 候选。问题是通用组合级数下降后，实际 SG13G2 映射路径是否也变短。保留没有收益和负裕量的情况。
 
 - 取 W=65，另取 W=32。只包裹 XFirstOne，输入一级寄存器，输出一级寄存器，核对独热、非空和多位信息，不混入掩码合并。使用同一顶层、文件名、时钟、源输入转换、输出负载和完整 I/O 预算。主钟 2 ns。目标为典型角映射，逐一核对快、典型、慢角。字级与直接门级从同一编译器取得 RTLIL。比较时各版在每种格式上都用独立干净进程，观察用导出不干扰正式综合。
 - 按数学依赖独立预列端点。每位输入送同位输入寄存器，第 i 位源寄存器必须到达 j ≥ i 的独热结果及两个标志寄存器，各寄存结果送对应输出。每对分别查 min 和 max，覆盖完整后才比较。按角保留数值、违例、路径和最差起止点。以同一映射文件统计真实触发器、组合单元、组合级数。通用综合另列。选择器无额外拍、硬件状态应为 2W + 2 位。
@@ -16,7 +16,7 @@
 
 **按位宽展开的树形实现改善了全部 12 组同条件最差建立裕量，代价是四份映射的总单元面积都增加。** 2 ns 下，32 位树在典型角通过，慢角仍违例。65 位树在典型角两种格式仍差 0.852367 和 1.076035 ns。前缀实现只在 65 位时改善最差裕量。32 位门级的通用组合深度从 37 降到 11，映射后都为 12 级，典型角的最差建立裕量反而降低 1.417895 ns。
 
-使用[原版](../experiments/stdlib/std/XFirstOne.xdl)、[有界前缀](../experiments/stage30b/prefix/XFirstOne.xdl)和[树形生成器](../experiments/stage30b/tree.py)。[第 30b 阶段](../experiments/stage30b/README.md)测了含掩码合并的完整调用者。本阶段单独测 [Probe](../experiments/stage30c/Probe.xdl) 中的选择器，级数不直接混比。前缀限制 W ≤ 128，树形改宽要重新生成。数据支持在有该时序需求的工程继续试树形结构，保留原参数库接口和实现。
+使用[原版](../experiments/stdlib/std/XFirstOne.xum)、[有界前缀](../experiments/stage30b/prefix/XFirstOne.xum)和[树形生成器](../experiments/stage30b/tree.py)。[第 30b 阶段](../experiments/stage30b/README.md)测了含掩码合并的完整调用者。本阶段单独测 [Probe](../experiments/stage30c/Probe.xum) 中的选择器，级数不直接混比。前缀限制 W ≤ 128，树形改宽要重新生成。数据支持在有该时序需求的工程继续试树形结构，保留原参数库接口和实现。
 
 ### 分进程的主表
 
@@ -55,19 +55,19 @@
 
 ## 如何复核
 
-[测量脚本](../experiments/stage30c/measure.py)对每例重新生成并验证网表和映射。原始结构读取、通用 `synth -flatten -noabc` 和正式映射分开运行。后者从同一输入重新综合，用典型角 `dfflibmap`、ABC，然后对同一个 `mapped.v` 做逻辑回放和逐角检查。按[时序声明](../experiments/stage30c/probe.xdlt)设置 2 ns 理想上升沿主钟，输入延迟 0.1/0.2 ns，输出 −0.05/0.15 ns，输入转换 0.1 ns，输出负载 0.05 pF。字级和门级的相同位宽共用同一份 SDC 内容。
+[测量脚本](../experiments/stage30c/measure.py)对每例重新生成并验证网表和映射。原始结构读取、通用 `synth -flatten -noabc` 和正式映射分开运行。后者从同一输入重新综合，用典型角 `dfflibmap`、ABC，然后对同一个 `mapped.v` 做逻辑回放和逐角检查。按[时序声明](../experiments/stage30c/probe.xumt)设置 2 ns 理想上升沿主钟，输入延迟 0.1/0.2 ns，输出 −0.05/0.15 ns，输入转换 0.1 ns，输出负载 0.05 pF。字级和门级的相同位宽共用同一份 SDC 内容。
 
 - [功能回放](../experiments/stage30c/bench.sv)使用从典型角 Liberty 导出的逻辑模型，以独立最低位扫描给出预期。检查空、全置位、单置位、所有双置位组合和 由固定种子产生的 64 个样本。无复位，首个输入在下一上升沿后读出，最后补一拍核对末项。每份 32/65 位映射分别检查 594/2211 个响应，主表共 16830 个。功能仿真不带单元时延，独立于 STA 的频率判定。
 - 每位输入和输出登记一对，加两个标志输出，再加 `W(W+1)/2 + 2W` 对寄存器间依赖。由映射后实际连线反向追踪，用寄存器 Q 别名核对[独立清单](../experiments/stage30c/__init__.py)。32/65 位每角共 658/2407 对，各查 min、max。主表 36 个视图共 110340 项。逐角回读库、时钟、寄存器、端口、边沿、预算和有符号裕量。每对仅检查两个模式的最差路径，未穷举内部所有路线。
 - 三份 32 位门级典型角另外加 `set_false_path` 切断 `entry[0] → picked[31]`。三次 OpenSTA 均正常退出，每次实际缺两项，检查器均报 `E_COVERAGE`。离线单测另将一项替换成重复项，行数未变，仍因起止点不全被拒绝。
 
-从仓库根执行。离线需 Python 3.11+。完整复现另需 XDL、Yosys 0.52 和同版 `yosys-abc`、Icarus 12、OpenSTA 2.0.17。按[固定 IHP 修订](../experiments/sta_probe/ihp/README.md#复现)准备三个 SG13G2 模型，将 `XDL_LIBERTY` 设为含三份原始文件的目录。
+从仓库根执行。离线需 Python 3.11+。完整复现另需 Xumi、Yosys 0.52 和同版 `yosys-abc`、Icarus 12、OpenSTA 2.0.17。按[固定 IHP 修订](../experiments/sta_probe/ihp/README.md#复现)准备三个 SG13G2 模型，将 `XUMI_LIBERTY` 设为含三份原始文件的目录。
 
 ```sh
 python3 -m unittest discover -s experiments/stage30c -t .
 cargo build --release --locked
-python3 -m experiments.stage30c --compiler target/release/xdl \
-    --liberty "$XDL_LIBERTY" --jobs 4 --compare
+python3 -m experiments.stage30c --compiler target/release/xumi \
+    --liberty "$XUMI_LIBERTY" --jobs 4 --compare
 ```
 
 [报告](../experiments/stage30c/report.json)记录源码、工具、模型、激励、网表和逐角 TSV 摘要。运行时先打印本次新目录 `target/stage30c/run-*`，保留每份映射、SDC、Tcl、原始报告和规范化起止点表。两次独立复测主表与补充对照逐项相同。去掉 `--compare` 可采新结果。比较命令对输入、数据和关键路径差异报错，单列工具构建差异。成功表示复现数据，包含负裕量。
@@ -79,10 +79,10 @@ python3 -m experiments.stage30c --compiler target/release/xdl \
 ```sh
 d=target/stage30c/probe
 mkdir -p "$d"
-cp experiments/stage30c/Probe.xdl experiments/stage30c/probe.xdlt stdlib/std/XFirstOne.xdl "$d/"
-python3 -m xdl_tools.timing "$d/Probe.xdl" --lib "$d/XFirstOne.xdl" \
-    --timing "$d/probe.xdlt" -P W=65 --target examples/stage10/xdl.toml \
-    --liberty "$XDL_LIBERTY" --corner typ_1p20V_25C --out "$d/old"
+cp experiments/stage30c/Probe.xum experiments/stage30c/probe.xumt experiments/stdlib/std/XFirstOne.xum "$d/"
+python3 -m xumi_tools.timing "$d/Probe.xum" --lib "$d/XFirstOne.xum" \
+    --timing "$d/probe.xumt" -P W=65 --target examples/stage10/xumi.toml \
+    --liberty "$XUMI_LIBERTY" --corner typ_1p20V_25C --out "$d/old"
 ```
 
 旧入口两次使用不同的新目录，均退出 1，状态 `violated`。4814 项完整，保持最差 +0.164045 ns，建立最差 `g575/Q → g573/D` 到达 4974156 fs，要求 1857198 fs，裕量 −3.116958 ns，1212 对违例。映射摘要与补充对照原版相同。

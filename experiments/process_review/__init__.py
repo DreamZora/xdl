@@ -1,4 +1,4 @@
-"""Reproducers for EDA tool status and cleanup, independent of XDL."""
+"""Reproducers for EDA tool status and cleanup, independent of Xumi."""
 
 GOOD = """module tb;
   initial begin

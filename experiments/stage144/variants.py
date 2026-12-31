@@ -3,9 +3,9 @@ from .baseline import HERE
 
 
 def designs(n):
-    chain = (HERE / 'Trial.xdl').read_text()
+    chain = (HERE / 'Trial.xum').read_text()
     yield 'chain', chain
-    collected = (HERE / 'collected.xdl').read_text()
+    collected = (HERE / 'collected.xum').read_text()
     yield 'collect', collected
     if n == 64:
         lanes = ', '.join(f'lane[{i}]' for i in range(n))

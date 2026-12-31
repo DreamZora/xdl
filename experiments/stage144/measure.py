@@ -20,7 +20,7 @@ from ..stage143perf.__main__ import probe
 from .baseline import vectors
 from .variants import designs
 
-TOP = 'Trial.xdl'
+TOP = 'Trial.xum'
 SIZES = (8, 64)
 ROUNDS = 12
 
@@ -32,7 +32,7 @@ def prepare(root, n, seq):
         (root / path).write_bytes(lines(data))
     (root / f'{n}.json').write_bytes(encoded(dict(sources=[TOP], params=dict(N=n))))
     export = [TOP, '-P', f'N={n}', '--emit', 'sv']
-    reference = subprocess.check_output([root / "xdl", *export], cwd=root, timeout=30)
+    reference = subprocess.check_output([root / "xumi", *export], cwd=root, timeout=30)
     require(b'module Trial(' in reference, (n, 'missing SV'))
     jobs = {'export': (export, reference)}
     text = (root / TOP).read_text()
@@ -56,7 +56,7 @@ def prepare(root, n, seq):
 
 def checked_sample(root, n, arm, engine, jobs):
     cmd, trace = jobs[engine, 'cli']
-    exe = root / 'xdl'
+    exe = root / 'xumi'
     cpu = cpu_ns()
     begin = perf_counter_ns()
     run = subprocess.run([exe, *cmd], cwd=root, timeout=60, capture_output=True, check=True)
@@ -106,7 +106,7 @@ def cases(directory, old, test):
         for arm, (binary, runner) in versions.items():
             root = directory / str(n) / arm
             root.mkdir(parents=True)
-            copy(binary, root / 'xdl')
+            copy(binary, root / 'xumi')
             copy(runner, root / 'engine_reuse')
             (root / TOP).write_text(sources['chain' if arm in ('old', 'repeat') else arm])
             series[n][arm] = root, prepare(root, n, seq)

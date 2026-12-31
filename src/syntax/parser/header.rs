@@ -93,7 +93,7 @@ impl<'a> Parser<'a> {
     }
 
     // Logical keys belong to the project, so only their local binding is
-    // subject to XDL's reserved-word rules.
+    // subject to Xumi's reserved-word rules.
     fn key_segment(&mut self) -> Result<Token<'a>> {
         if !self.here().identifier() {
             return Err(self.expected("E_NAME", "a library key segment"));
@@ -139,15 +139,15 @@ impl<'a> Parser<'a> {
             .strip_prefix('"')
             .and_then(|s| s.strip_suffix('"'))
         else {
-            return Err(self.expected(code, "a quoted relative .xdl path"));
+            return Err(self.expected(code, "a quoted relative .xum path"));
         };
         if text.starts_with('/')
             || text.contains(['\\', ':'])
             || text.chars().any(char::is_control)
-            || !text.ends_with(".xdl")
-            || text.rsplit('/').next() == Some(".xdl")
+            || !text.ends_with(".xum")
+            || text.rsplit('/').next() == Some(".xum")
         {
-            return Err(self.expected(code, "a relative .xdl path using forward slashes"));
+            return Err(self.expected(code, "a relative .xum path using forward slashes"));
         }
         self.take();
         Ok(Name {

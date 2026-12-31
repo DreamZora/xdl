@@ -169,7 +169,7 @@ pub(super) fn contract(
     binding: &Value,
     lang: &str,
 ) -> Result<Value, String> {
-    if !matches!(block["format"].as_str(), Some("xdl-ir-v1" | "xdl-ir-v2"))
+    if !matches!(block["format"].as_str(), Some("xumi-ir-v1" | "xumi-ir-v2"))
         || ["source", "module", "parameters", "at"]
             .iter()
             .any(|&k| block[k].is_null() || block[k] != mapping[k])
@@ -387,7 +387,7 @@ pub(super) fn instance(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use xdl::project::{Build, Project};
+    use xumi::project::{Build, Project};
 
     fn design(sources: &[(&str, &str)]) -> Build {
         let files = sources
@@ -402,14 +402,14 @@ mod tests {
     #[test]
     fn check_dependencies_through_wires_and_shared_references() {
         let build = design(&[(
-            "logic.xdl",
+            "logic.xum",
             "module Pair(in a: bit, in b: bit, out x: bit, out y: bit) {
             let mixed = a ^ b
             drive x = mixed | a
             drive y = !b
         }",
         )]);
-        let mut block = xdl::dump(&build.root().design);
+        let mut block = xumi::dump(&build.root().design);
         let map = build.rtl_map(true, false).unwrap();
         let mapping = &map["definitions"]["Pair"];
         let mut spec = json!({"inputs":{"a":1,"b":1},"outputs":{"x":1,"y":1},"latency":0,
@@ -435,16 +435,16 @@ mod tests {
             "output":"q","enable":"enable","edge":"rising","reset":"rst","reset_value":0,"polarity":"high"}})
     }
 
-    const REGISTER: &str = include_str!("../../examples/stage54bind/local/SampleReg.xdl");
+    const REGISTER: &str = include_str!("../../examples/stage54bind/local/SampleReg.xum");
 
     #[test]
     fn check_reset_priority_edge_and_actual_mux_operands() {
         let spec = enabled();
         let check = |code: &str, spec: &Value| {
-            let build = design(&[("reg.xdl", code)]);
+            let build = design(&[("reg.xum", code)]);
             let map = build.rtl_map(true, false).unwrap();
             contract(
-                &xdl::dump(&build.root().design),
+                &xumi::dump(&build.root().design),
                 &map["definitions"]["SampleReg"],
                 spec,
                 "v",
@@ -476,7 +476,7 @@ mod tests {
     #[test]
     fn verify_falling_low_multibit_register_without_enable() {
         let build = design(&[(
-            "d.xdl",
+            "d.xum",
             "module D(in ck: clock, in clear: bit, in d: uint[2], out q: uint[2]) {
             sync falling(ck) reset low(clear) {
                 reg saved: uint[2] = 3
@@ -485,7 +485,7 @@ mod tests {
             }
         }",
         )]);
-        let block = xdl::dump(&build.root().design);
+        let block = xumi::dump(&build.root().design);
         let map = build.rtl_map(false, false).unwrap();
         let spec = json!({"inputs":{"ck":1,"clear":1,"d":2},"outputs":{"q":2},"latency":1,
             "state_bits":2,"behavior":{"kind":"register","data":"d","clock":"ck","edge":"falling",
@@ -516,8 +516,8 @@ mod tests {
             "polarity":"high","priority":"reset","enable":"en",
             "lanes":{"x":{"data":"a","reset_value":0},"y":{"data":"b","reset_value":3}}}});
         let check = |source: &str, declaration: &Value| {
-            let build = design(&[("pair.xdl", source)]);
-            let block = xdl::dump(&build.root().design);
+            let build = design(&[("pair.xum", source)]);
+            let block = xumi::dump(&build.root().design);
             let map = build.rtl_map(true, false).unwrap();
             for lang in ["v", "sv"] {
                 contract(&block, &map["definitions"]["Pair"], declaration, lang)?;
@@ -555,7 +555,7 @@ mod tests {
     #[test]
     fn falling_pipeline_with_no_enable_uses_direct_updates() {
         let build = design(&[(
-            "delay.xdl",
+            "delay.xum",
             "module Delay(in ck: clock, in clear: bit, in d: bit, out q: bit) {
             sync falling(ck) reset low(clear) {
                 reg first: bit = 1
@@ -568,7 +568,7 @@ mod tests {
             }
         }",
         )]);
-        let block = xdl::dump(&build.root().design);
+        let block = xumi::dump(&build.root().design);
         let map = build.rtl_map(false, false).unwrap();
         let spec = json!({"inputs":{"ck":1,"clear":1,"d":1},"outputs":{"q":1},"latency":3,
             "state_bits":3,"behavior":{"kind":"pipeline","clock":"ck","edge":"falling",
@@ -589,12 +589,12 @@ mod tests {
             }}"
             );
             let build = design(&[
-                ("top.xdl", &top),
+                ("top.xum", &top),
                 (
-                    "lane.xdl",
-                    include_str!("../../examples/stage54bind/local/Lane.xdl"),
+                    "lane.xum",
+                    include_str!("../../examples/stage54bind/local/Lane.xum"),
                 ),
-                ("reg.xdl", REGISTER),
+                ("reg.xum", REGISTER),
             ]);
             let mut map = build.rtl_map(true, false).unwrap();
             let check = |m: &Value| {
@@ -609,7 +609,7 @@ mod tests {
             };
             let site = check(&map).unwrap();
             assert_eq!(site["physical"], "Top.lane.stage.physical");
-            assert_eq!(site["source"], "lane.xdl");
+            assert_eq!(site["source"], "lane.xum");
             assert_eq!(site["clock"]["root_port"], "tick");
             assert_eq!(
                 site["clock"]["status"] == "unconstrained",

@@ -5,7 +5,7 @@
 ## 哪些证据相同
 
 - [N4b 当时的记录](../experiments/n4b/hardware/README.md#完整回放)中，`irq_retry` 的 SV 综合后路径曾由 vvp 12.0 报 SIGSEGV，栈软限额从 8 MiB 调到 128 MiB 后成功。[第 18 阶段](stage-18.md#合并回归)用 8 MiB 再测也成功。两份归档都来自成功运行。
-- 逐项比较[原归档](../experiments/n4b/hardware/results.json)和[第 18 阶段记录](../experiments/stage18/n4b.json)。该配置的 `trace` 与 `results.sv` 全字段一致。原 XDL 编译器摘要前缀是 `c79b03065c59`，本次按第 18 阶段固定为 `e35db8f04960`。重新生成固件，按原审计和综合流程核对源、镜像、输入、端口、映射及门分组反展开。
+- 逐项比较[原归档](../experiments/n4b/hardware/results.json)和[第 18 阶段记录](../experiments/stage18/n4b.json)。该配置的 `trace` 与 `results.sv` 全字段一致。原 Xumi 编译器摘要前缀是 `c79b03065c59`，本次按第 18 阶段固定为 `e35db8f04960`。重新生成固件，按原审计和综合流程核对源、镜像、输入、端口、映射及门分组反展开。
 - 实际送进 Icarus 的是从 `cells.json` 分组再反展开核对后的 `compact.v`。它有 5,789 组，核对 123,827 个原语及 32,768 个初始化位。`netlist.v` 是另一个导出物。固定测试台逐拍检查 174 个输出引脚、每次 1,694 位，除复位前无定义的第一处外核对沿前、沿后。9,722 拍固件执行和 1,024 拍扫描合计 21,491 处观察。
 - [冻结程序](../experiments/vvp_review/freeze.py)用 `iverilog -g2001 -s tb -o sim compact.v tb.v` 只编译一次。[记录](../experiments/vvp_review/results.json)保存本次 vvp、iverilog、Yosys、五个 VPI 插件与各项输入的 SHA-256。原档没有失败时的 vvp 二进制或插件摘要、当时的 `sim`、原始诊断、调用栈和实际并发度。Icarus 生成的 `sim` 含本地插件路径及本次编译产生的标识，不能假定跨编译逐字节相同。
 
@@ -39,18 +39,18 @@
 [N4a 和 N4b 共用的 vvp 调用](../experiments/n4a/hardware/bench.py)已接入增强留存。工具不自动提栈或重试。若再收到信号，该路径停止，在 `target/n4-process/attempt-…/` 保留如下证据。
 
 - `inputs/` 保存当次 `sim`、对应 RTL 或分组网表、`tb.v` 和 `trace.hex`。先锁定实际编译程序，避免重编后覆盖现场。
-- `request.json` 保存命令、必需输出、输入指纹、可执行文件指纹及 [VVP 文件头](../xdl_tools/process/vvp.py)显式给出的绝对路径 VPI 插件摘要。缺失或变更按失败处理。仅按模块名在运行时搜索的插件未纳入文件校验。不会自动复制或分发外部插件。
+- `request.json` 保存命令、必需输出、输入指纹、可执行文件指纹及 [VVP 文件头](../xumi_tools/process/vvp.py)显式给出的绝对路径 VPI 插件摘要。缺失或变更按失败处理。仅按模块名在运行时搜索的插件未纳入文件校验。不会自动复制或分发外部插件。
 - `observation.json` 和 `result.json` 区分信号、超时、中断、诊断、缺文件和功能失配。记录继承的栈限额、工具的实测栈限额、栈映射最大采样、子进程峰值驻留内存、退出状态和两路原始日志。很短的命令可能没有栈样本，空缺保持未知。
-- 对可信的本地失败目录用 `python3 -m xdl_tools.process "$record"` 单独复查。先核对输入、工具与插件文件，另建目录，不改旧记录。栈限额沿用复测环境，须比对两份报告的实测值。若同输入再次收到信号，保留现场并由工具维护者在相同构建下检查中断时的调用栈。成功重跑不能消除初次失败。
+- 对可信的本地失败目录用 `python3 -m xumi_tools.process "$record"` 单独复查。先核对输入、工具与插件文件，另建目录，不改旧记录。栈限额沿用复测环境，须比对两份报告的实测值。若同输入再次收到信号，保留现场并由工具维护者在相同构建下检查中断时的调用栈。成功重跑不能消除初次失败。
 
 ## 复测命令
 
 Linux 与 procfs、GNU time、Icarus 12.0、Yosys 0.52 及[第 18 阶段对应的 release 构建](../experiments/stage18/README.md)均须就绪。冻结时核对指定编译器摘要。以下命令从仓库根运行，`w` 使用尚不存在的独立目录。两种软限额都需在已有硬限额范围内。
 
 ```sh
-export XDL_COMPILER="$PWD/target/next/root/release/xdl"
+export XUMI_COMPILER="$PWD/target/next/root/release/xumi"
 w=target/vvp-check
-python3 -m experiments.vvp_review.freeze --compiler "$XDL_COMPILER" --out "$w/frozen"
+python3 -m experiments.vvp_review.freeze --compiler "$XUMI_COMPILER" --out "$w/frozen"
 python3 -m experiments.vvp_review.observe --frozen "$w/frozen" --stack-mib 8 --out "$w/run8"
 python3 -m experiments.vvp_review.observe --frozen "$w/frozen" --stack-mib 128 --out "$w/run128"
 python3 -m experiments.vvp_review.observe --frozen "$w/frozen" --stack-mib 8 --legacy-pipe --out "$w/pipe8"

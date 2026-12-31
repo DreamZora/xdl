@@ -6,9 +6,9 @@
 
 ## 迁移：不同宽度的末块能否取对
 
-[原实现](../experiments/stage121hold/crop/scalar.xdl)用同一个常量函数选择段宽与起点，四个最高位分别接线。[迁移版](../experiments/stage121hold/crop/list.xdl)只列四个宽度，分别取长度、总和、当前元素和前缀和：
+[原实现](../experiments/stage121hold/crop/scalar.xum)用同一个常量函数选择段宽与起点，四个最高位分别接线。[迁移版](../experiments/stage121hold/crop/list.xum)只列四个宽度，分别取长度、总和、当前元素和前缀和：
 
-```xdl
+```xumi
 const SIZES = [3, BASE, BASE + 2, 1],
 const TOTAL = $sum(SIZES),
 const START = $offset(SIZES, PROFILE - 1),

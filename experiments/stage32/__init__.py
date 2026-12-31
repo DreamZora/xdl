@@ -6,7 +6,7 @@ import shutil
 
 from experiments.stage8c.oracle import workload
 from experiments.stage8c.simulation import RELAY
-from xdl_tools.project import encoded, resolve
+from xumi_tools.project import encoded, resolve
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,9 +28,9 @@ def pipe(folder):
             if clock:
                 result, pending = pending, a + b
             rows.append(dict(inputs=inputs, expect=dict(sum=result)))
-    return dict(top=dst/"xdl.toml", events=events(folder, rows)), [
-        (dst/"low/Lower.xdl", "slice(op.wide, 3, 0)", "slice(op.wide, 3, 0) ^ 1", "PipeAdd.narrow.lo"),
-        (dst/"high/Upper.xdl", "bit_at(op.wide, 4)", "!bit_at(op.wide, 4)", "PipeAdd.carry.hi")]
+    return dict(top=dst/"xumi.toml", events=events(folder, rows)), [
+        (dst/"low/Lower.xum", "slice(op.wide, 3, 0)", "slice(op.wide, 3, 0) ^ 1", "PipeAdd.narrow.lo"),
+        (dst/"high/Upper.xum", "bit_at(op.wide, 4)", "!bit_at(op.wide, 4)", "PipeAdd.carry.hi")]
 
 
 def relay(folder):
@@ -40,8 +40,8 @@ def relay(folder):
     rows, _ = workload(RELAY, quick=True)
     data = events(folder, (dict(inputs=p, expect=e) for p, e in rows))
     return dict(top=top, libs=libs, events=data), [
-        (folder/"Producer.xdl", "ordinal +% 1", "ordinal +% 2", "Relay.source.ordinal"),
-        (folder/"Consumer.xdl", "sum +% value", "sum +% last_word", "Relay.sink.sum")]
+        (folder/"Producer.xum", "ordinal +% 1", "ordinal +% 2", "Relay.source.ordinal"),
+        (folder/"Consumer.xum", "sum +% value", "sum +% last_word", "Relay.sink.sum")]
 
 
 def inject(folder, changes):
@@ -50,7 +50,7 @@ def inject(folder, changes):
         text = file.read_text()
         if text.count(old) != 1:
             raise ValueError(f"expected one replacement site in {file}")
-        draft = folder/f"good{index}.xdl"
+        draft = folder/f"good{index}.xum"
         draft.write_text(text)
         patches[file] = draft
         file.write_text(text.replace(old, new))
@@ -69,8 +69,8 @@ def hub(folder, calendar="directed"):
 
     dst = folder/"hub"
     shutil.copytree(ROOT/"experiments/stage31/project", dst)
-    return dict(top=dst/"xdl.toml", events=events(folder, cases()[calendar])), [
-        (dst/"codec/Pack.xdl", "cat(lanes, reading)",
+    return dict(top=dst/"xumi.toml", events=events(folder, cases()[calendar])), [
+        (dst/"codec/Pack.xum", "cat(lanes, reading)",
          "cat(lanes, cat(slice(reading, 7, 0), slice(reading, 15, 8)))", "SampleHub.ingress.encoded.word"),
-        (dst/"storage/Latest.xdl", "next tag = request ? query_slot : tag",
+        (dst/"storage/Latest.xum", "next tag = request ? query_slot : tag",
          "next tag = request ? (query_slot ^ 1) : tag", "SampleHub.bank.tag")]

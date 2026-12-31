@@ -64,9 +64,9 @@ def oracle(m, s):
     abandon = unknown & give & ~lost if m == 3 else 0
     outputs = dict(ready=[space & ~freeze], safe=[space & freeze], serial=s["issued"],
                    total=s["effects"], effect=[effect], abandoned=[abandon], uncertain=[unknown])
-    tx = {"request": (req & ~seen) | accept, "xdl$confirmed$meta": ack,
-          "confirmed": s["xdl$confirmed$meta"][0]}
-    rx = {"xdl$visible$meta": req, "visible": s["xdl$visible$meta"][0],
+    tx = {"request": (req & ~seen) | accept, "xumi$confirmed$meta": ack,
+          "confirmed": s["xumi$confirmed$meta"][0]}
+    rx = {"xumi$visible$meta": req, "visible": s["xumi$visible$meta"][0],
           "prepared": eligible & ~(prepared & take),
           "answer": visible & (ack | (done & ~lost) | abandon),
           "committed": visible & (done | effect) & (~lost if m != 1 else -1)}

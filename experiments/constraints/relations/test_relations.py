@@ -18,7 +18,7 @@ class RelationTests(unittest.TestCase):
         self.assertEqual(self.report["scenarios"], SCENARIOS)
         self.assertEqual(self.report["liberty_sha256"], LIB_DIGEST)
         for name, value in self.report["inputs"].items():
-            file = (HERE.parents[2]/"examples/storage"/name if name == "event.xdl" else HERE/name)
+            file = (HERE.parents[2]/"examples/storage"/name if name == "event.xum" else HERE/name)
             self.assertEqual(digest(file), value)
 
     def test_explicit_scope(self):

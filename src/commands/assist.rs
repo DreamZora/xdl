@@ -16,17 +16,17 @@ use std::fs;
 use std::io::Write;
 use std::path::PathBuf;
 use std::process::ExitCode;
-use xdl::project::Project;
+use xumi::project::Project;
 
-const FORMAT: &str = "xdl-assist-v1";
+const FORMAT: &str = "xumi-assist-v1";
 const COMPACT_LIMIT: usize = 64;
 const HELP: &str =
-    "Usage: xdl assist TOP.xdl|xdl.toml [--lib FILE] [--library KEY=FILE] [--library-root DIR]
+    "Usage: xumi assist TOP.xum|xumi.toml [--lib FILE] [--library KEY=FILE] [--library-root DIR]
        [-P NAME=VALUE] [--image NAME=FILE] [--timing FILE]
        [--sim FILE | --events FILE] [--replace SOURCE=DRAFT]... [--baseline REPORT]
        [--capture NEW_BUNDLE] [--path SIGNAL [--bit N] [--sample N | --event N]
        [--phase before|after]] [--history 0..32] [--limit 1..4096] [--witnesses 1..32]
-       xdl assist TOP.xdl|xdl.toml [design options] --review PLAN.json [--path SIGNAL]
+       xumi assist TOP.xum|xumi.toml [design options] --review PLAN.json [--path SIGNAL]
        [--compact [--history 0..32]] [--limit N] [--baseline BASE.json [--replace SOURCE=DRAFT ... [--full]]]
 Review a bounded source context, then select replay tests by affected outputs.
 --compact shows numbered lines, the first mismatch and static sources (default limit 64).
@@ -35,7 +35,7 @@ or --history with the same --baseline to expand; omit --compact for full JSON.
 Save the context report as BASE.json before previewing replacements.
 Plans specify tests [{name, sim|events, outputs?}], optional wiring and logical limits.
 An optional intent checks fix or feature witnesses, or compares a refactor to its base.
-It can require sampled triggers and retain detectors from an xdl mutants report.
+It can require sampled triggers and retain detectors from an xumi mutants report.
 --full checks all tests. No draft is installed, even when all checks pass.
 Workspace design options come from the manifest. Dependencies require a matching lock.
 Supply a signal path or a checked JSONL stimulus. Reports are JSON; paths and captures
@@ -249,7 +249,7 @@ struct Baseline {
     snapshot: String,
 }
 
-// xdl may be the only executable in a mount namespace without /proc.
+// xumi may be the only executable in a mount namespace without /proc.
 fn compiler_identity() -> Result<String, Value> {
     let executable = std::env::current_exe()
         .or_else(|e| {

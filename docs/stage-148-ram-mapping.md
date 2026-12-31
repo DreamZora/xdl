@@ -25,9 +25,9 @@
 在仓库根用 Yosys 0.52 检查[整字端口](../tests/storage_maps.rs)的两档深度和三种输出。第二组另需 Python 3.11+ 和 Icarus 12.0，使用当前输出而非第 39 阶段历史文件。
 
 ```sh
-XDL_YOSYS="$(command -v yosys)" cargo test --locked --test storage_maps -- --ignored
-cargo build --locked --bin xdl
-cargo build --locked --bin xdl --features experimental-rtlil-forwarding --target-dir target/word
-python3 -m experiments.stage39four --baseline target/debug/xdl \
-  --candidate target/word/debug/xdl --out "$(mktemp -d)/four"
+XUMI_YOSYS="$(command -v yosys)" cargo test --locked --test storage_maps -- --ignored
+cargo build --locked --bin xumi
+cargo build --locked --bin xumi --features experimental-rtlil-forwarding --target-dir target/word
+python3 -m experiments.stage39four --baseline target/debug/xumi \
+  --candidate target/word/debug/xumi --out "$(mktemp -d)/four"
 ```

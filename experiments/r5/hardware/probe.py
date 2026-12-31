@@ -49,7 +49,7 @@ def probe(compiler, report, bus, mode):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--jobs", type=int, default=1)
     args = parser.parse_args()
     report = json.loads(ARCHIVE.read_text())

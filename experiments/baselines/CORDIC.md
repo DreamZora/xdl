@@ -24,7 +24,7 @@ python3 -m experiments.baselines.cordic
 
 ## 硬件与误差
 
-提交 `3fec4ca5cd1b` 冻结合同，`e8ad4d147ba9` 实现 [Cordic](../../examples/dsp/Cordic.xdl) 和两个 [CordicShift](../../examples/dsp/CordicShift.xdl) 实例。两份文件各 59、11 行，全部手写，无生成步骤。五组状态共 74 位。组合移位器按 1、2、4、8 位依次选择，并复用原始符号位填充。
+提交 `3fec4ca5cd1b` 冻结合同，`e8ad4d147ba9` 实现 [Cordic](../../examples/dsp/Cordic.xum) 和两个 [CordicShift](../../examples/dsp/CordicShift.xum) 实例。两份文件各 59、11 行，全部手写，无生成步骤。五组状态共 74 位。组合移位器按 1、2、4、8 位依次选择，并复用原始符号位填充。
 
 - 整数模型全角度扫描中，余弦和正弦的最大误差均为 1.537678541 LSB，分别出现在相位 49,954 和 31,966。
 - 硬件重放 5,245 拍，覆盖 297 个不同的完整输入相位。301 次接受，298 次完成。五次复位包括初始化、三次中途取消及一次完成后复位。有效结果的余弦和正弦最大误差分别为 1.323240812 和 1.418501271 LSB。
@@ -43,9 +43,9 @@ python3 -m experiments.baselines.cordic
 | 提前报告完成 | 17 | 第 14 级 | valid_out | 0 → 1 |
 | 第四象限用正半轴 | 19 | 第二次装载 | dbg_y | −636,751 → 636,751 |
 
-## 对 XDL 的反馈
+## 对 Xumi 的反馈
 
-[反馈清单](../../docs/language-feedback.md)中 F07 的补码位宽与算术右移也出现在 [RV32 ALU](../../examples/rv32/Alu32.xdl)。两者可共同检验负数舍入和符号填充，保留组合模块作对照。F03 与 F12 可用 16 项角度表试验静态常量和运行期索引。当前四组常量选择要借助 `base = z & 0` 才能为末项提供 24 位类型。角度表生成、增益和精度取舍属于工程。F10 与 F13 必须继续验证重置取消和完成时刻。首稿把启动条件命名为 `accept`，触发保留字诊断 `E_NAME`，改用 `launch`。
+[反馈清单](../../docs/language-feedback.md)中 F07 的补码位宽与算术右移也出现在 [RV32 ALU](../../examples/rv32/Alu32.xum)。两者可共同检验负数舍入和符号填充，保留组合模块作对照。F03 与 F12 可用 16 项角度表试验静态常量和运行期索引。当前四组常量选择要借助 `base = z & 0` 才能为末项提供 24 位类型。角度表生成、增益和精度取舍属于工程。F10 与 F13 必须继续验证重置取消和完成时刻。首稿把启动条件命名为 `accept`，触发保留字诊断 `E_NAME`，改用 `launch`。
 
 ## 从仓库根复测
 
@@ -53,8 +53,8 @@ python3 -m experiments.baselines.cordic
 
 ```sh
 cargo build --release --locked
-python3 -m experiments.baselines cordic --compiler target/release/xdl --quick
+python3 -m experiments.baselines cordic --compiler target/release/xumi --quick
 cargo build --release --locked --features llvm-orc --target-dir target/cordic/orc
-python3 -m experiments.baselines cordic --compiler target/release/xdl \
-    --orc target/cordic/orc/release/xdl --jobs 4 --json target/cordic.json
+python3 -m experiments.baselines cordic --compiler target/release/xumi \
+    --orc target/cordic/orc/release/xumi --jobs 4 --json target/cordic.json
 ```

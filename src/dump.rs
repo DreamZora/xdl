@@ -308,7 +308,7 @@ pub fn dump(design: &Design) -> Value {
             Role::SyncLevel { source, source_at } => {
                 // v1 exposes both flops. Append their roots without renumbering
                 // any nodes referenced by the original checked graph.
-                let meta = format!("xdl${}$meta", s.name);
+                let meta = format!("xumi${}$meta", s.name);
                 levels.insert(
                     s.name.clone(),
                     json!({
@@ -336,9 +336,9 @@ pub fn dump(design: &Design) -> Value {
     }
     let mut result = interface(design);
     result["format"] = json!(if signed_words(design) {
-        "xdl-ir-v2"
+        "xumi-ir-v2"
     } else {
-        "xdl-ir-v1"
+        "xumi-ir-v1"
     });
     result["at"] = location(design.at);
     result["variant"] = json!("next");

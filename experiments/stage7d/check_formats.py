@@ -51,10 +51,10 @@ def warm_exports(work, compiler, case):
 
 def without_comments(rtl):
     modules = [line for line in rtl.splitlines() if line.startswith(b"module ")]
-    if not modules or any(not re.search(rb"// xdl:.*\.xdl:[1-9]\d*:[1-9]\d*$", line)
+    if not modules or any(not re.search(rb"// xumi:.*\.xum:[1-9]\d*:[1-9]\d*$", line)
                           for line in modules):
         raise ValueError("missing module source location")
-    return re.sub(rb"[ \t]*// xdl:.*", b"", rtl)
+    return re.sub(rb"[ \t]*// xumi:.*", b"", rtl)
 
 
 def first_difference(case, expected, stdout):

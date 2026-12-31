@@ -115,7 +115,7 @@ fn append_cell(
     if comments {
         write!(
             rtl.text,
-            "  // xdl:{}:{} {}",
+            "  // xumi:{}:{} {}",
             d.at.line, d.at.column, binding.logical
         )
         .unwrap();
@@ -186,7 +186,7 @@ impl Build {
         }
         // A retained unparameterized leaf may have the very same name as
         // the external module. Rename its definition and all original calls.
-        let mut retained = format!("xdl_logical_{}", binding.cell);
+        let mut retained = format!("xumi_logical_{}", binding.cell);
         while self.definitions.contains_key(&retained) {
             retained.push('$');
         }
@@ -223,7 +223,7 @@ impl Build {
             if !original.contains(symbol) && symbol != &binding.cell {
                 return symbol.clone();
             }
-            let mut name = format!("xdl_bound_{symbol}");
+            let mut name = format!("xumi_bound_{symbol}");
             while self.definitions.contains_key(&name)
                 || name == binding.cell
                 || !aliases.insert(name.clone())

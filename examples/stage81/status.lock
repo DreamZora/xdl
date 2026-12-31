@@ -1,13 +1,13 @@
 {
-  "format": "xdl-extensions-v2",
+  "format": "xumi-extensions-v2",
   "packages": {
     "lab.status": {
       "dependencies": [],
       "files": {
         "StatusCell.v": "276c0c04eab850d89b6107a8a4856cad1d3312a36dcb3e7f1dbc29068b1f81e5",
-        "held_bit.xdl": "604120b8180f08908da0d7b6268385e6c9f11c7b149cab5030c69026e22a6299",
-        "package.toml": "c3281651ff0c987ef03cc6be22ac49435706068e0bb69277095b75e48ed49afc",
-        "storage.xdl": "1990bcb7b229f6ceb29f6f427a69dedf6e6e7c996e21d13f8a365048e23d5de1"
+        "held_bit.xum": "604120b8180f08908da0d7b6268385e6c9f11c7b149cab5030c69026e22a6299",
+        "package.toml": "5f8fbc02726846d9676e949b9a118b2710e6c7b86f5207d6e7b471569c5a4251",
+        "storage.xum": "b49e6ac703d0ab0e58fa0bf3046f26535e5fe92f2250ce69d8fcbe0f4fc0a890"
       },
       "path": "status",
       "schema": 2,

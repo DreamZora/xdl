@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from xdl_tools.records import Catalog
+from xumi_tools.records import Catalog
 from . import HERE
 
 

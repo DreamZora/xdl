@@ -16,13 +16,13 @@ for id in base new; do
     (
         cd "$tree"
         export CARGO_TARGET_DIR="$tree/target"
-        cargo build --locked --release --example profile_replay --bin xdl
+        cargo build --locked --release --example profile_replay --bin xumi
         cargo test --locked --release --test hierarchy_perf
-        cp target/release/xdl "$dir/$id-cli"
+        cp target/release/xumi "$dir/$id-cli"
         cp target/release/deps/hierarchy_perf-???????????????? "$dir/$id-probe"
         if [ "$id" = new ]; then
-            cargo build --locked --release --bin xdl --features llvm-orc
-            cp target/release/xdl "$dir/orc"
+            cargo build --locked --release --bin xumi --features llvm-orc
+            cp target/release/xumi "$dir/orc"
         fi
     )
 done

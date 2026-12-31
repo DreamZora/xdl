@@ -18,14 +18,14 @@ from experiments.syntax.check import simulate
 from experiments.syntax.verify_rtl import ROOT, run, write_dut, yosys_read
 
 HERE = Path(__file__).resolve().parent
-XDL = ROOT / "target/release/xdl"
+XUMI = ROOT / "target/release/xumi"
 
 
 def prepare(work, name):
     """Keep the old programs executable alongside both logical roots."""
     if name == "bridge":
         ports, _, links = leaf(work, bridge)
-        top = "apb_bridge.xdl"
+        top = "apb_bridge.xum"
         shutil.copy(HERE / top, work)
         libs = []
         rows, events = bridge.suite()
@@ -34,17 +34,17 @@ def prepare(work, name):
     else:
         generate.materialize(work, "dual")
         ports, _, links = replay.design("dual")
-        top = "dual_fabric.xdl"
-        body = edit((work / "Fabric.xdl").read_text(), "module Fabric(", "module dual_fabric(")
+        top = "dual_fabric.xum"
+        body = edit((work / "Fabric.xum").read_text(), "module Fabric(", "module dual_fabric(")
         (work / top).write_text("import io.axi_lite\n\n" + body.replace(" = AxiInbox(", " = axi_lite.inbox("))
-        libs = ["--lib", "BusGrant.xdl"]
+        libs = ["--lib", "BusGrant.xum"]
         rows, events = traffic.suite("dual")
-    old = [XDL, ports.name + ".xdl", *libs, "--lib", "AxiInbox.xdl"]
-    new = [XDL, top, *libs]
+    old = [XUMI, ports.name + ".xum", *libs, "--lib", "AxiInbox.xum"]
+    new = [XUMI, top, *libs]
     shutil.copytree(HERE / "lib", work / "lib")
     shutil.copytree(work / "lib", work / "v1")
-    original = edit((work / "AxiInbox.xdl").read_text(), "module AxiInbox(", "module inbox(")
-    (work / "v1/io/inbox.xdl").write_text(original)
+    original = edit((work / "AxiInbox.xum").read_text(), "module AxiInbox(", "module inbox(")
+    (work / "v1/io/inbox.xum").write_text(original)
     (work / "vectors.jsonl").write_text(vectors_text(SimpleNamespace(vectors=rows)))
     return old, new, ports, links, rows, events
 
@@ -138,12 +138,12 @@ def check(work, name):
     expected = ["box"] if name == "bridge" else ["box0", "box1"]
     for inst in expected:
         unit = mapping["definitions"][instances[inst]["definition"]]
-        if unit["source"] != "lib/io/inbox.xdl" or unit["parameters"] != {"FIRST": 1}:
+        if unit["source"] != "lib/io/inbox.xum" or unit["parameters"] != {"FIRST": 1}:
             raise ValueError(f"{name}.{inst}: wrong version or policy")
     audit(v2)
     result["candidate"] = outputs(work, v2, ports, links, rows)
 
-    inbox = work / "lib/io/inbox.xdl"
+    inbox = work / "lib/io/inbox.xum"
     source = inbox.read_text()
     prefix = "" if name == "bridge" else "m0_"
     for label, before, after, pin, sample, want, got in (
@@ -177,7 +177,7 @@ def check(work, name):
 
 if __name__ == "__main__":
     report = {"tools": [run(ROOT, *args).splitlines()[0]
-                        for args in [(XDL, "--version"), ("iverilog", "-V"), ("yosys", "-V")]]}
+                        for args in [(XUMI, "--version"), ("iverilog", "-V"), ("yosys", "-V")]]}
     for name in ("bridge", "fabric"):
         with TemporaryDirectory() as tmp:
             report[name] = check(Path(tmp), name)

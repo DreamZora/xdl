@@ -27,7 +27,7 @@ def prepare(work, trial):
 
 
 def replace_update(text, trial, code):
-    """Combinational bindings in current XDL must precede all next assignments."""
+    """Combinational bindings in current Xumi must precede all next assignments."""
     *bindings, statement = code.split("\n        ")
     modified = edit(text, trial.original, statement)
     if bindings:

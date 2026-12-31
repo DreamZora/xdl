@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
-from xdl_tools.trace import Graph, mismatch
+from xumi_tools.trace import Graph, mismatch
 from ..baselines.runner import check_fault
 from ..conv.audit import digest
 from ..conv.hardware.structure import banks, gate_banks, slots
@@ -114,7 +114,7 @@ def hardware(folder, cmd, case, ports, target):
 
 
 def project(compiler, top, rewrite, workers=1, *, historical=False, package=None):
-    with TemporaryDirectory(prefix="xdl-17-") as folder:
+    with TemporaryDirectory(prefix="xumi-17-") as folder:
         work = Path(folder)
         case = original(work, top)
         if len(case.rows) != SAMPLES[top]:
@@ -151,7 +151,7 @@ def project(compiler, top, rewrite, workers=1, *, historical=False, package=None
 
 
 def regression(compiler):
-    with TemporaryDirectory(prefix="xdl-17-r8-") as folder:
+    with TemporaryDirectory(prefix="xumi-17-r8-") as folder:
         work = Path(folder)
         data = replay_r8(compiler, None, work)
         traces = {k: file_hash(work / k / "events.jsonl") for k in ("handoff", "off", "paused")}

@@ -43,31 +43,31 @@ def exercise(work, exe, req, cases):
 def edits(files, source, method):
     def modify(leaf, a, b):
         return (source(leaf, (a, b)) if method == "bound"
-                else files[leaf + ".xdl"].replace(a, b))
+                else files[leaf + ".xum"].replace(a, b))
 
-    if "sensor.xdl" in files:
+    if "sensor.xum" in files:
         a, b = ("value: uint[3], alarm: bit", "alarm: bit, value: uint[3]")
-        leaf = {"choose_sample.xdl": modify("choose_sample", a, b)}
+        leaf = {"choose_sample.xum": modify("choose_sample", a, b)}
         yield "one_order", leaf, "Sample field 1"
-        yield "both_orders", {**leaf, "sensor.xdl": files["sensor.xdl"].replace(a, b)}, (4, "after", "reading", 0, 1)
-        yield "width_one_side", {"choose_sample.xdl": modify("choose_sample", "uint[3]", "uint[4]")}, "Sample"
-    elif "dispatch.xdl" in files:
+        yield "both_orders", {**leaf, "sensor.xum": files["sensor.xum"].replace(a, b)}, (4, "after", "reading", 0, 1)
+        yield "width_one_side", {"choose_sample.xum": modify("choose_sample", "uint[3]", "uint[4]")}, "Sample"
+    elif "dispatch.xum" in files:
         a, b = ("Hold, Arm, Run", "Hold, Run, Arm")
-        leaf = {"buffer_opcode.xdl": modify("buffer_opcode", a, b)}
+        leaf = {"buffer_opcode.xum": modify("buffer_opcode", a, b)}
         yield "one_code", leaf, "Opcode code 1"
-        yield "both_codes", {**leaf, "dispatch.xdl": files["dispatch.xdl"].replace(a, b)}, (33, "before", "run_a", 0, 1)
-        main = files["dispatch.xdl"]
+        yield "both_codes", {**leaf, "dispatch.xum": files["dispatch.xum"].replace(a, b)}, (33, "before", "run_a", 0, 1)
+        main = files["dispatch.xum"]
         changed = main.replace("data_in = cmd_a", "data_in = cmd_b")
-        yield "same_type", {"dispatch.xdl": changed}, (18, "after", "code_a", 0, 3)
+        yield "same_type", {"dispatch.xum": changed}, (18, "after", "code_a", 0, 3)
     else:
-        main = files["mixed.xdl"]
+        main = files["mixed.xum"]
         for wrong in ("ta", "ix"):
             changed = main.replace("data_in = co.chosen", f"data_in = {wrong}.chosen")
-            yield "wrong_" + wrong, {"mixed.xdl": changed}, "Opcode"
+            yield "wrong_" + wrong, {"mixed.xum": changed}, "Opcode"
         raw = main.replace("data_in = ix.chosen", "data_in = pack(co.chosen)")
-        yield "erased", {"mixed.xdl": raw}, (11, "after", "num", 2, 3)
-        active = {"mixed.xdl": main.replace("Arm", "Set")}
-        active.update({f + ".xdl": modify(f, "Arm", "Set") for f in ("choose_opcode", "buffer_opcode")})
+        yield "erased", {"mixed.xum": raw}, (11, "after", "num", 2, 3)
+        active = {"mixed.xum": main.replace("Arm", "Set")}
+        active.update({f + ".xum": modify(f, "Arm", "Set") for f in ("choose_opcode", "buffer_opcode")})
         yield "edit_selected", active, {"mixed", "choose_opcode", "buffer_opcode"}
-        passive = {name: modify(name[:-4], "uint[3]", "uint[5]") for name in files if name != "mixed.xdl"}
+        passive = {name: modify(name[:-4], "uint[3]", "uint[5]") for name in files if name != "mixed.xum"}
         yield "edit_unused", passive, set()

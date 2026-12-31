@@ -1,6 +1,6 @@
 # N1b.1 同钟父子异步复位
 
-[Pipeline](../../examples/async_hierarchy/Pipeline.xdl) 的前两级共享 [Stage](../../examples/async_hierarchy/Stage.xdl) 定义，寄存器各自独立。末级在父模块中。父子时钟和复位各用不同的端口名，实际连到同一对输入。有效沿且 `run=1` 时，前级采样输入，后两级同时采样各自的前级旧值。复位覆盖使能，三个 2 位输出立即恢复到 `0、0、3`。
+[Pipeline](../../examples/async_hierarchy/Pipeline.xum) 的前两级共享 [Stage](../../examples/async_hierarchy/Stage.xum) 定义，寄存器各自独立。末级在父模块中。父子时钟和复位各用不同的端口名，实际连到同一对输入。有效沿且 `run=1` 时，前级采样输入，后两级同时采样各自的前级旧值。复位覆盖使能，三个 2 位输出立即恢复到 `0、0、3`。
 
 ## 从仓库根复测
 
@@ -9,14 +9,14 @@
 ```sh
 python3 -m unittest discover -s experiments/async_hierarchy -t .
 cargo build --release --locked
-target/release/xdl examples/async_hierarchy/Pipeline.xdl \
-  --lib examples/async_hierarchy/Stage.xdl --events examples/async_hierarchy/short.jsonl
+target/release/xumi examples/async_hierarchy/Pipeline.xum \
+  --lib examples/async_hierarchy/Stage.xum --events examples/async_hierarchy/short.jsonl
 ```
 
 完整复测还需要 Icarus Verilog、vvp 和 Yosys。`--json` 可省略，成功后记录编译器摘要、工具版本、四种产物摘要与故障首差。
 
 ```sh
-python3 -m experiments.async_hierarchy --compiler target/release/xdl --json target/n1b1.json
+python3 -m experiments.async_hierarchy --compiler target/release/xumi --json target/n1b1.json
 ```
 
 ## 判断依据
@@ -39,7 +39,7 @@ python3 -m experiments.async_hierarchy --compiler target/release/xdl --json targ
 Linux 下运行以下命令。`--rounds 2` 只用于冒烟。正式结果用默认 101 轮。
 
 ```sh
-python3 -m experiments.async_hierarchy.edits --compiler target/release/xdl --json target/n1b1-edits.json
+python3 -m experiments.async_hierarchy.edits --compiler target/release/xumi --json target/n1b1-edits.json
 ```
 
 [编辑脚本](edits.py)预热一次 V1 进程。每轮依次做原样检查、重放、两个实例共用的子定义复位值从 0 改为 1、只把子模块换成同步复位、修复方式、恢复原值。每一步都另起干净进程，逐轮交换两个进程的先后次序。核对每个观察点和检查数、两端诊断坐标、重建集合与计划复用。修改子定义须重建 Stage 和 Pipeline，方式不匹配必须失败，修复后复用上次成功的计划。常驻进程仍须从未知状态重新开始。

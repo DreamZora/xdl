@@ -8,15 +8,15 @@ from .oracle import HERE, require, score
 
 MUTATIONS = {
     'feature': {
-        'schedule.xdl': ('high_class != 0 ? high_class', 'urgent != 0 ? high_class'),
+        'schedule.xum': ('high_class != 0 ? high_class', 'urgent != 0 ? high_class'),
     },
     'fix': {
-        'tally.xdl': ('(n ? one : 0) +% (e ? one : 0)',
+        'tally.xum': ('(n ? one : 0) +% (e ? one : 0)',
                       'n & e ? one +% one : (n | e) & !s ? one : 0'),
     },
     'refactor': {
-        'outbox.xdl': ('full ? held : 0', 'held'),
-        'endpoint.xdl': ('drive word = slice(slot.parcel, W - 1, 0)',
+        'outbox.xum': ('full ? held : 0', 'held'),
+        'endpoint.xum': ('drive word = slice(slot.parcel, W - 1, 0)',
                          'drive word = slot.live ? slice(slot.parcel, W - 1, 0) : 0'),
     },
 }
@@ -30,7 +30,7 @@ def counterexample(work, exe, task):
         file.write_text(text.replace(old, new))
     with TemporaryDirectory() as directory:
         draft = Path(directory)
-        for path in (HERE/'project').glob('*.xdl'):
+        for path in (HERE/'project').glob('*.xum'):
             overlay = work/('ref-'+path.name)
             copy(overlay if overlay.exists() else work/path.name, draft/path.name)
         try:

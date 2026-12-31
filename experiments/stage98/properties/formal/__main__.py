@@ -117,8 +117,8 @@ def replay(work, cmd, log, fault):
     index, first = first_error(rows, actual)
     require(result.returncode == 1 and first + " inputs=" in result.stderr
             and len(result.stdout.splitlines()) == index - 1, result.stderr)
-    # Restore the XDL design and demand a fully checked replay of these exact inputs.
-    (work / "Merge.xdl").write_text((HERE.parent / "Merge.xdl").read_text())
+    # Restore the Xumi design and demand a fully checked replay of these exact inputs.
+    (work / "Merge.xum").write_text((HERE.parent / "Merge.xum").read_text())
     ok = success(invoke(work, cmd, "--sim", "witness.jsonl")).splitlines()
     require(len(ok) == depth + 1 and json.loads(ok[-1]) ==
             dict(samples=depth, checked=depth, engine="interpreter", status="ok"), ok)
@@ -127,29 +127,29 @@ def replay(work, cmd, log, fault):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--out", type=Path, default=Path("target/stage98/properties/formal"))
     args = cli.parse_args()
     args.out.mkdir(exist_ok=True, parents=True)
-    cmd = [args.compiler.resolve(strict=True), "Merge.xdl", "--library-root", ROOT / "stdlib"]
-    source = (HERE.parent / "Merge.xdl").read_text()
+    cmd = [args.compiler.resolve(strict=True), "Merge.xum", "--library-root", ROOT / "stdlib"]
+    source = (HERE.parent / "Merge.xum").read_text()
     cases = {}
-    with TemporaryDirectory(prefix="xdl-98-formal-") as folder:
+    with TemporaryDirectory(prefix="xumi-98-formal-") as folder:
         work = Path(folder)
         (work / "check.v").write_text((HERE / "check.v").read_text())
         for fmt in ("v", "sv", "rtlil", "gates"):
-            (work / "Merge.xdl").write_text(source)
+            (work / "Merge.xum").write_text(source)
             proven, _ = solve(work, cmd, fmt, None)
             cases[fmt] = dict(proven=proven, counterexamples={})
             for fault in FAULTS:
-                (work / "Merge.xdl").write_text(apply(source, fault))
+                (work / "Merge.xum").write_text(apply(source, fault))
                 verified, log = solve(work, cmd, fmt, fault)
                 witness, vectors = replay(work, cmd, log, fault)
                 path = args.out / f"{fmt}-{fault}.jsonl"
                 path.write_text(vectors)
                 cases[fmt]["counterexamples"][fault] = dict(witness, proven=verified, trace=path.name)
         report = dict(checks=CHECKS, formats=cases, yosys=run(work, "yosys", "-V").strip(),
-                      xdl=run(work, cmd[0], "--version").strip())
+                      xumi=run(work, cmd[0], "--version").strip())
     (args.out / "results.json").write_text(json.dumps(report, indent=2) + "\n")
     print(f"{len(cases)} exports proved; {len(cases)*len(FAULTS)} witnesses replayed in {args.out}")
 

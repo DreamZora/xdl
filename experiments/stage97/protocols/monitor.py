@@ -1,4 +1,4 @@
-"""Read a complete XDL --sim stream and check single-return AHB-Lite timing."""
+"""Read a complete Xumi --sim stream and check single-return AHB-Lite timing."""
 import json
 
 

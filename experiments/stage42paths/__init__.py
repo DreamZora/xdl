@@ -63,7 +63,7 @@ def compile_case(work, depth, variant, image, compilers):
     else:
         require((work/"checks.jsonl").read_text() == checks, "unexpected original input")
     compiler = compilers[variant if variant.startswith("forward") else "default"]
-    cmd = [compiler, "Ram.xdl", "--image", "DATA=data.hex"]
+    cmd = [compiler, "Ram.xum", "--image", "DATA=data.hex"]
     result = run(work, *cmd, "--sim", "checks.jsonl")
     require(json.loads(result.splitlines()[-1]) == dict(status="ok", engine="interpreter",
             samples=counts["cycles"], checked=counts["cycles"]), "wrong interpreter count")
@@ -74,7 +74,7 @@ def compile_case(work, depth, variant, image, compilers):
     verified = json.loads(run(work, *cmd, "--verify-map", "map.json", "--verify-"+fmt, output))
     require(verified["ok"] and verified["verified"] == ["map", fmt], "wrong map")
     row = dict(depth=depth, variant=variant, image=image, compiler_sha256=digest(compiler),
-               source_sha256=digest(work/"Ram.xdl"), image_sha256=digest(work/"data.hex"),
+               source_sha256=digest(work/"Ram.xum"), image_sha256=digest(work/"data.hex"),
                output_sha256=digest(work/output), stimulus_sha256=digest(work/"stimulus.txt"),
                trace_sha256=sha256(trace.encode()).hexdigest(), cycles=counts["cycles"])
     return row, trace, "read_verilog -sv ram.sv" if sv else "read_rtlil ram.il"

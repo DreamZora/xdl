@@ -5,7 +5,8 @@ from itertools import islice
 import json
 from pathlib import Path
 
-from ..stage86projects import LEAF, WORKSPACE, oracle
+from ..stage86projects import oracle
+from ..stage86projects.frozen import LEAF, WORKSPACE
 from ..stage86accept import reference
 from ..stage90reuse import INPUTS, ROUNDS, issues, update
 

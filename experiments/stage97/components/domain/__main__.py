@@ -86,7 +86,7 @@ def exercise(compiler, old, c):
                 continue
             require(stats == record["legacy"]["cost"], "changed implementation after migration")
             for key, member, before, after, first in faults(c):
-                path = work / "lib/trial" / (member + ".xdl")
+                path = work / "lib/trial" / (member + ".xum")
                 source = path.read_text()
                 path.write_text(edit(source, before, after))
                 prefix = rows[:first[0]]
@@ -98,7 +98,7 @@ def exercise(compiler, old, c):
                 require(export(work, cmd, c, mode) == netmap, f"{member} stale map")
                 simulate(work, cmd, c, prefix)
             for member, before, after, code in invalid(c):
-                path = work / "lib/trial" / (member + ".xdl")
+                path = work / "lib/trial" / (member + ".xum")
                 source = path.read_text()
                 path.write_text(edit(source, before, after))
                 result = invoke(work, cmd, "--emit", "sv", "-o", "invalid.sv")
@@ -120,7 +120,7 @@ def projects(compiler):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--orc", type=Path, required=True)
     cli.add_argument("--model", type=Path, required=True)
     cli.add_argument("--json", type=Path, required=True)
@@ -128,7 +128,7 @@ def main():
     compiler = args.compiler.resolve(strict=True)
     model = args.model.resolve(strict=True)
     orc = args.orc.resolve(strict=True)
-    tools = dict(xdl=version(compiler, "--version"), orc=version(orc, "--version"),
+    tools = dict(xumi=version(compiler, "--version"), orc=version(orc, "--version"),
                  yosys=version("yosys", "-V"),
                  iverilog=version("iverilog", "-V"))
     result = dict(baseline=BASE, tools=tools, units=units(compiler, orc), cases=projects(compiler),

@@ -12,6 +12,7 @@ from experiments.stage92.mask.replay import FORMATS, gate_cost, run, simulate
 from experiments.stage165 import judge
 from experiments.stage165.packets import DOMAINS
 from experiments.stage165.trial import design
+from experiments.holdout import archived
 from .study import HERE, project, score
 
 
@@ -26,7 +27,7 @@ def passing_designs(answers):
                 continue
             path = Path(row["id"]) / str(event["number"])
             spec = json.loads((project(domain) / task / "case.json").read_text())
-            files = tuple((p.name, p.read_bytes()) for p in sorted((answers / path).glob("*.xdl")))
+            files = tuple((p.name, p.read_bytes()) for p in sorted((answers / path).glob("*.xum")))
             require([name for name, _ in files] == sorted(spec["edit"]), path)
             groups.setdefault((domain, task, files), []).append(str(path))
     return groups
@@ -97,13 +98,13 @@ def main():
     parser.add_argument("--followup", action="store_true")
     args = parser.parse_args()
     exe = args.compiler.resolve(strict=True)
-    answers = HERE / ("followup" if args.followup else "answers")
-    groups = passing_designs(answers)
-    require(groups, "no independently accepted submissions")
-    # Some project testbenches already run the four formats concurrently.
-    with ThreadPoolExecutor(4) as workers:
-        reports = workers.map(lambda item: verify(exe, answers, item), groups.items())
-        text = "".join(json.dumps(r, separators=(",", ":")) + "\n" for r in reports)
+    with archived(HERE / ("followup" if args.followup else "answers")) as answers:
+        groups = passing_designs(answers)
+        require(groups, "no independently accepted submissions")
+        # Some project testbenches already run the four formats concurrently.
+        with ThreadPoolExecutor(4) as workers:
+            reports = workers.map(lambda item: verify(exe, answers, item), groups.items())
+            text = "".join(json.dumps(r, separators=(",", ":")) + "\n" for r in reports)
     args.report.write_text(text)
     print(f"{sum(map(len, groups.values()))} accepted submissions, {len(groups)} distinct designs")
 

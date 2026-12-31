@@ -31,7 +31,7 @@ class Migration(TestCase):
             for key in ("events", "sim", "signature", "register_bits"):
                 self.assertEqual(case["original"][key], case["migrated"][key])
             self.assertEqual(case["migrated"]["edits"], edits(data))
-            self.assertEqual(case["migrated"]["manifest"], digest(HERE / name / "xdl.toml"))
+            self.assertEqual(case["migrated"]["manifest"], digest(HERE / name / "xumi.toml"))
             self.assertEqual(case["migrated"]["restored"], "reused")
             self.assertEqual(set(case["migrated"]["errors"]), {"E_IMPORT", "E_TYPE"})
 

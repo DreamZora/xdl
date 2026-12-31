@@ -10,7 +10,9 @@ from ..stage80select import HERE as SELECT
 from ..stage80select.faults import SOURCES
 from ..stage80select.parameterized import ALL
 
-HERE = Path(__file__).resolve().parent
+from experiments.holdout import original
+
+HERE = original(Path(__file__).resolve().parents[0])
 CODING = "native.coding"
 REFERENCE = HERE.parent / "stage80direct/results.json.gz"
 

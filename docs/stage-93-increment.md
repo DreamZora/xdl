@@ -6,7 +6,7 @@
 
 ## 三类编辑会传播到哪里
 
-每项有两个工程包。下表中 XDL 文件数恰好等于可达定义数，每个定义只有一种特化。实例数从顶层向下展开、不含顶层；存储位和寄存器位按实例分别计，不代表综合后用量。表内链接给出各轮原始值。
+每项有两个工程包。下表中 Xumi 文件数恰好等于可达定义数，每个定义只有一种特化。实例数从顶层向下展开、不含顶层；存储位和寄存器位按实例分别计，不代表综合后用量。表内链接给出各轮原始值。
 
 | 负载 | 文件 | 子实例 | 寄存器 / 存储位 | 每次成功重放 | 改叶实现重建 | 改公共端口重建 |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
@@ -24,9 +24,9 @@
 
 | 负载 | 错拼名字 `E_NAME` 的首个实例与位置 | 同宽错接 `E_MISMATCH` 的首次沿后差异，拍号从 1 起 |
 | --- | --- | --- |
-| 中断树 | `IrqTree.group0.line0`，`IrqCell.xdl:9:25` | 第 2 拍 `pending`，期望 2,147,483,648，实际 1 |
-| 卷积 | `channels.c0.back.convert`，`Quant.xdl:10:28` | 第 124 拍 `raw0`，期望 135，实际 405 |
-| 调光板 | `top.band$gen$0.led$gen$0`，`lamp.xdl:7:28` | 第 4 拍 `row2`，期望 2，实际 3 |
+| 中断树 | `IrqTree.group0.line0`，`IrqCell.xum:9:25` | 第 2 拍 `pending`，期望 2,147,483,648，实际 1 |
+| 卷积 | `channels.c0.back.convert`，`Quant.xum:10:28` | 第 124 拍 `raw0`，期望 135，实际 405 |
+| 调光板 | `top.band$gen$0.led$gen$0`，`lamp.xum:7:28` | 第 4 拍 `row2`，期望 2，实际 3 |
 
 错拼名字在展开时失败，撤销后沿用上个成功计划，无需重建。错接在仿真前已通过展开，能生成电路，常驻会话已保存这次顶层。撤销后只重建顶层，重新创建计划。两种修复的轨迹均从复位重放。三组错接均核对首差前已返回的正确样本、错误输入、沿和信号。中断树和卷积还把同一改线作为合法需求重新执行，更新独立预期后通过。
 
@@ -36,7 +36,7 @@
 
 [硬件回放](measurements/stage-93/increment/hardware.json)对每工程去重后的 5 个有效版本和 1 个接线故障分别跑四路。Icarus 12 单独解析两种 RTL，再接入同一测试台。Yosys 0.52 读入字级与门级 RTLIL，检查后转为 Verilog 回放。有效的 60 路合计 4,680 拍，另 12 路故障的首差与上表一致。未做技术映射、器件或物理时序验收。
 
-公开任务首次组装时，卷积顶层把第二个实例放在输出驱动之后，`channels.xdl:35:9` 报 `E_SYNTAX`，改为先声明全部实例。测量器试读叶模块的 IR 时误认为一定有 `instances` 键，按无子实例处理后再冻结。独立作者首轮自检曾把仿真汇总计为样本，详见[原始记录](../experiments/stage93/increment/hold/README.md#首错与恢复)。
+公开任务首次组装时，卷积顶层把第二个实例放在输出驱动之后，`channels.xum:35:9` 报 `E_SYNTAX`，改为先声明全部实例。测量器试读叶模块的 IR 时误认为一定有 `instances` 键，按无子实例处理后再冻结。独立作者首轮自检曾把仿真汇总计为样本，详见[原始记录](../experiments/stage93/increment/hold/README.md#首错与恢复)。
 
 ## 一次保存等多久
 
@@ -63,12 +63,12 @@ Linux x86-64，Rust 1.99.0，Python 3.14.4。新进程每步启动一次，常�
 
 ## 从仓库根复测
 
-[原始数据](measurements/stage-93/increment/)与离线检查在 `3ab5b59e`，硬件在 `12f23c23`。用本次候选重放可直接编译当前版本。需要重建登记基线时另从 `cedfa971` 构建 `xdl`，在下面的命令里换成该可执行文件。功能短测可在第一条工程运行命令加 `--quick`，每步只执行一对。
+[原始数据](measurements/stage-93/increment/)与离线检查在 `3ab5b59e`，硬件在 `12f23c23`。用本次候选重放可直接编译当前版本。需要重建登记基线时另从 `cedfa971` 构建 `xumi`，在下面的命令里换成该可执行文件。功能短测可在第一条工程运行命令加 `--quick`，每步只执行一对。
 
 ```sh
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 python3 -m unittest experiments.stage93.increment.test_report
 out=$(mktemp -d)
-python3 -m experiments.stage93.increment --compiler target/release/xdl --output "$out" irq conv hold
-python3 -m experiments.stage93.increment.hardware --compiler target/release/xdl --json "$out/hardware.json"
+python3 -m experiments.stage93.increment --compiler target/release/xumi --output "$out" irq conv hold
+python3 -m experiments.stage93.increment.hardware --compiler target/release/xumi --json "$out/hardware.json"
 ```

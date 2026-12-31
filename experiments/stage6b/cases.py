@@ -27,7 +27,7 @@ def _case(name, top, inputs, outputs, rows, directory=CLOCKS):
         stimulus = dict(zip(inputs, map(int, bits), strict=True))
         values = (None if bit == "x" else int(bit) for bit in expected)
         events.append((stimulus, dict(zip(outputs, values, strict=True))))
-    return Case(name, directory / f"{name}.xdl", top, inputs, outputs, tuple(events))
+    return Case(name, directory / f"{name}.xum", top, inputs, outputs, tuple(events))
 
 
 # clk rst_n enable d -> rising, falling, both (one output per design)

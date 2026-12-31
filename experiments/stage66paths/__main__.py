@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 
 from extensions.ice40.ram import arcs, paths
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage66route import SEEDS
 from . import PERIODS_PS, inventory
 

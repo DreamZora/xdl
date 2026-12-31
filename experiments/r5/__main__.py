@@ -53,12 +53,12 @@ def run_case(work, profile, *, compiler=None, rebuild=False):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--quick", action="store_true", help="use reviewed bytes instead of rebuilding both ELF files")
     cli.add_argument("--json", type=Path)
     args = cli.parse_args()
     compiler = args.compiler.resolve(strict=True)
-    info = dict(xdl=version(compiler, "--version"), xdl_sha256=digest(compiler),
+    info = dict(xumi=version(compiler, "--version"), xumi_sha256=digest(compiler),
                 python=platform.python_version())
     if not args.quick:
         linker = "ld.lld-21" if shutil.which("ld.lld-21") else "ld.lld"
@@ -66,11 +66,11 @@ def main():
                             ("clang", linker, "llvm-objcopy", "llvm-objdump", "llvm-readelf", "llvm-nm")}
     projects = {}
     for profile in PROFILES:
-        with TemporaryDirectory(prefix="xdl-r5-") as tmp:
+        with TemporaryDirectory(prefix="xumi-r5-") as tmp:
             result = run_case(Path(tmp), profile, compiler=compiler, rebuild=not args.quick)
         print(profile, "interpreter PASS", result["events"]["counts"])
         projects[profile] = result
-    if digest(compiler) != info["xdl_sha256"]:
+    if digest(compiler) != info["xumi_sha256"]:
         raise ValueError("compiler changed during replay")
     report = dict(engine="interpreter", tools=info, rebuilt=not args.quick, projects=projects)
     if args.json:

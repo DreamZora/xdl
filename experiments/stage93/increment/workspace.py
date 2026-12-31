@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 
-from xdl_tools.project import ProjectError, build, resolve
+from xumi_tools.project import ProjectError, build, resolve
 
 
 def package(root, dirs, step, answer, compiler):
@@ -16,8 +16,8 @@ def package(root, dirs, step, answer, compiler):
     caller += ''.join(f'{k}={v}\n' for k, v in step['params'].items())
     for folder in dirs.values():
         (folder / 'blocks.toml').write_text(child)
-        (folder / 'xdl.toml').write_text(caller)
-    cold, warm = [resolve(dirs[mode] / 'xdl.toml') for mode in ['cold', 'warm']]
+        (folder / 'xumi.toml').write_text(caller)
+    cold, warm = [resolve(dirs[mode] / 'xumi.toml') for mode in ['cold', 'warm']]
     lock = warm.lock()
     if lock != cold.lock():
         raise ValueError('non-relocatable lock')
@@ -36,7 +36,7 @@ def package(root, dirs, step, answer, compiler):
                 raise
         else:
             raise ValueError('stale dependency lock was accepted')
-    # Updating pins must be transactional even for valid XDL with a failing test.
+    # Updating pins must be transactional even for valid Xumi with a failing test.
     cache = root / 'cache'
     if not answer['ok']:
         for target, store in [(warm, cache), (cold, None)]:

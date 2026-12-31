@@ -1,9 +1,9 @@
 # 三入三出、不同跳数的片上路由网络
 
-[当前示例](../../examples/noc/README.md)用记录描述包，用方向接口和标准库传输。原生短测直接运行 `xdl project examples/noc/xdl.toml --matrix`。从仓库根对当前示例重放完整 296 拍，用下列命令；不设置 `XDL_ORC` 时只测解释器。
+[当前示例](../../examples/noc/README.md)用记录描述包，用方向接口和标准库传输。原生短测直接运行 `xumi project examples/noc/xumi.toml --matrix`。从仓库根对当前示例重放完整 296 拍，用下列命令；不设置 `XUMI_ORC` 时只测解释器。
 
 ```sh
-XDL=target/release/xdl XDL_ORC=target/static-orc/x86_64-unknown-linux-gnu/release/xdl \
+XUMI=target/release/xumi XUMI_ORC=target/static-orc/x86_64-unknown-linux-gnu/release/xumi \
   python3 -m unittest experiments.noc.test_noc
 ```
 
@@ -39,14 +39,14 @@ cargo build --release --locked
 python3 -m experiments.noc --quick --compare
 python3 -m experiments.noc --json target/noc.json
 LLVM_CONFIG=llvm-config-21 cargo build --release --locked --features llvm-orc --target-dir target/noc-orc
-python3 -m experiments.noc --orc target/noc-orc/release/xdl
+python3 -m experiments.noc --orc target/noc-orc/release/xumi
 ```
 
 省略 `--orc` 不计 ORC 验证，短测不计硬件回放。`--compare` 忽略可执行文件摘要，但会核对运行项目的全部归档字段，包括生成文本的字节数与摘要。当前编译器生成的六份 SV 与归档文本不同；严格比对请用归档程序：
 
 ```sh
-python3 -m experiments.noc --compiler target/certify/build/release/xdl \
-  --orc target/allocator-orc/release/xdl --compare
+python3 -m experiments.noc --compiler target/certify/build/release/xumi \
+  --orc target/allocator-orc/release/xumi --compare
 ```
 
 ## 判据与证据
@@ -61,7 +61,7 @@ python3 -m experiments.noc --compiler target/certify/build/release/xdl \
 | B | 24 | 22 | 21 |
 | C | 24 | 25 | 25 |
 
-[实测入口](./__main__.py)对每个故障在临时目录只改一处真实 XDL。六份源码变体共 48 次硬件回放，均使用同一条独立轨迹。原版全程比较，故障按首次差异判定。两种 RTL 分别以 SystemVerilog 和 Verilog-2001 模式单独解析，两种 IL 经 Yosys 读回并导出可仿真的 Verilog。综合均用 `synth -flatten -noabc`，检查层次、接口和组合环。原版三个文件共 73 行、6 个子实例、14 组寄存器。两个合并器各 14 位，四个单槽各 13 位，共 80 位。
+[实测入口](./__main__.py)对每个故障在临时目录只改一处真实 Xumi。六份源码变体共 48 次硬件回放，均使用同一条独立轨迹。原版全程比较，故障按首次差异判定。两种 RTL 分别以 SystemVerilog 和 Verilog-2001 模式单独解析，两种 IL 经 Yosys 读回并导出可仿真的 Verilog。综合均用 `synth -flatten -noabc`，检查层次、接口和组合环。原版三个文件共 73 行、6 个子实例、14 组寄存器。两个合并器各 14 位，四个单槽各 13 位，共 80 位。
 
 | 故障及注入位置 | 首差，均在沿后 | 综合后单元数 / 触发器 |
 | --- | --- | ---: |
@@ -74,11 +74,11 @@ python3 -m experiments.noc --compiler target/certify/build/release/xdl \
 
 四种格式的上述计数一致。单元总数按综合后模块的 cells 条目统计，未做器件映射或时序分析。状态别名故障模拟读取另一实例的缓存，会使本来独立的 12 位数据在优化时被消除。没有据此断言编译器主动合并了实例。
 
-## 对 XDL 的反馈
+## 对 Xumi 的反馈
 
 1. **F01、F03，端点身份与实例状态。** 同宽反压位接错、互换邻居均能编译，综合面积计数也完全不变。建议优先试逐位连接检查和声明来源回溯，核对包、有效、反向许可是否属于同一路径。选择路由和仲裁优先级仍由工程定义。
 2. **F05、F10，采样相位与稳定性。** 第 2 拍沿前接受 A、C，沿后用本拍相同输入重算时显示 B。若把沿后组合值记成交付，账本立即错位。协议检查应明确区分采样相位、受阻保持与复位取消。这些要求可放在通用验证工具。
 3. **控制信号诊断。** 首稿用 `!rst & (!full | ready)` 试图压住握手，在 [Merge 第 13 行](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/noc/Merge.xdl#L13)第 22 列触发 `E_RESET`。保留专用复位角色，将同步复位时交易是否生效写入协议判据。建议诊断补充该输入在哪个域绑定为复位，并提示检查同步清空与组合屏蔽的差别。
-4. **组合依赖和可读性。** 把 `pair.ready` 回连 `pair.take_left` 时，[Fabric 第 12 行](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/noc/Fabric.xdl#L12)准确报告 `E_COMB_LOOP`，给出了跨模块引脚到局部 `space` 的完整路径。上述两种拒绝在 IR 和四种输出各重放一次，未计入行为故障。合法前向引用保持清晰，普通 `local` 绑定在两种 RTL 中均被转义并标明 XDL 源位置。
+4. **组合依赖和可读性。** 把 `pair.ready` 回连 `pair.take_left` 时，[Fabric 第 12 行](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/noc/Fabric.xdl#L12)准确报告 `E_COMB_LOOP`，给出了跨模块引脚到局部 `space` 的完整路径。上述两种拒绝在 IR 和四种输出各重放一次，未计入行为故障。合法前向引用保持清晰，普通 `local` 绑定在两种 RTL 中均被转义并标明 Xumi 源位置。
 
 本次只验证固定的三入三出小网络。未做任意规模拓扑生成、虚通道、多拍包、跨时钟、无死锁证明、压力性能或面积时序外推。

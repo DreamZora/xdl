@@ -25,7 +25,7 @@ def pointer(net, name, clock, bits, advance):
 
 def emit(net, name, ch, timing, expr):
     src, dst = timing[ch.source], timing[ch.destination]
-    base = f"xdl${name}$cdc$"
+    base = f"xumi${name}$cdc$"
     src_up, dst_up = net.not_(src.reset), net.not_(dst.reset)
     remote_dst, = synchronize(net, base + "dst_up", src, (dst_up,))
     remote_src, = synchronize(net, base + "src_up", dst, (src_up,))

@@ -31,7 +31,7 @@ def inputs(base, old, new):
         name = FILES[target]
         texts = {}
         for key, design, compiler in (("flat", a, old), ("library", b, new)):
-            design.xdl(compiler, "--emit", target, "-o", name)
+            design.xumi(compiler, "--emit", target, "-o", name)
             if digest(design.work/name) != pinned[target][key]:
                 raise ValueError(f"{target} {key} differs from the archived input")
             texts[key] = (design.work/name).read_text()
@@ -116,7 +116,7 @@ def analyze(raw, texts):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--baseline", type=Path, required=True)
     cli.add_argument("--jobs", type=int, default=4)
     cli.add_argument("--save", type=Path)
@@ -124,7 +124,7 @@ def main():
     options = cli.parse_args()
     old, new = options.baseline.resolve(strict=True), options.compiler.resolve(strict=True)
     tools = dict(baseline=digest(old), compiler=digest(new), yosys=version("yosys", "-V"))
-    with TemporaryDirectory(prefix="xdl-order-") as tmp, ThreadPoolExecutor(options.jobs) as pool:
+    with TemporaryDirectory(prefix="xumi-order-") as tmp, ThreadPoolExecutor(options.jobs) as pool:
         base = Path(tmp)
         texts = inputs(base, old, new)
         tasks, raw = {}, {}

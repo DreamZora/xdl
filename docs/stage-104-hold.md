@@ -6,7 +6,7 @@
 
 ## 先检查从负数跨到零
 
-[校准叶](../experiments/stage104hold/ledger/sint/adjust.xdl)用 `net +& trim` 产生 W+1 位的有符号和。[父模块](../experiments/stage104hold/ledger/sint/ledger.xdl)在 `take` 时更新历史，按当前阈值判定严格穿越。例如前值 −2、本次结果 0、阈值 −1，应上穿；停顿时清除脉冲，保留历史。若只按无符号位型比较，0 会被误判为较小值。[原写法](../experiments/stage104hold/ledger/uint/ledger.xdl)在比较前逐个翻转符号位。
+[校准叶](../experiments/stage104hold/ledger/sint/adjust.xum)用 `net +& trim` 产生 W+1 位的有符号和。[父模块](../experiments/stage104hold/ledger/sint/ledger.xum)在 `take` 时更新历史，按当前阈值判定严格穿越。例如前值 −2、本次结果 0、阈值 −1，应上穿；停顿时清除脉冲，保留历史。若只按无符号位型比较，0 会被误判为较小值。[原写法](../experiments/stage104hold/ledger/uint/ledger.xum)在比较前逐个翻转符号位。
 
 W=3、1、5、65、129，两种写法各 2,017 拍。1 位和 3 位遍历全部输入组合，另查负极值、反向、等号、停顿和复位。两版工具读取旧源码所得签名、IR、双 RTL、两级 RTLIL 与网表映射逐项一致。两种写法都在常驻进程中改参再切回，轨迹与干净构建相同。每个宽度下，各格式的原写法与有符号写法综合后触发器和组合单元数分别相等。以 W=3 为例：6 位状态，双 RTL 和字级 65 个组合单元，门级 48 个。
 
@@ -14,7 +14,7 @@ W=3、1、5、65、129，两种写法各 2,017 拍。1 位和 3 位遍历全部�
 
 | 改动 | 首次差异 |
 | --- | --- |
-| 调用时传 `as_uint(trim)` | `ledger.xdl:10:54` 的 `as_uint` 报 `E_TYPE`，指明 `delta.trim` 需要 `sint[3]` |
+| 调用时传 `as_uint(trim)` | `ledger.xum:10:54` 的 `as_uint` 报 `E_TYPE`，指明 `delta.trim` 需要 `sint[3]` |
 | 将严格上穿改为达到阈值即触发 | 第 7 拍沿后 `up` 应为 0，实为 1 |
 | 停顿时保持两路脉冲 | 第 4 拍沿后 `down` 应为 0，实为 1 |
 
@@ -33,7 +33,7 @@ W=3、1、2、4、9、65、129。两个未改模板各档均先通过原行为�
 
 ### 为什么更短的首稿反而多出组合逻辑
 
-9 位例中，有符号首稿判断两种方向，每种方向都比较锚点次序和相对于中点的位置。显式位型首稿只判断一次锚点先后和一次探针方向，再比较两个布尔值。收卷后在[独立副本](../experiments/stage104hold/control/align_point.xdl)统一选择算法，再[拆开替换比较与倍增](../experiments/stage104hold/__main__.py)。各版本均需 10 个触发器。
+9 位例中，有符号首稿判断两种方向，每种方向都比较锚点次序和相对于中点的位置。显式位型首稿只判断一次锚点先后和一次探针方向，再比较两个布尔值。收卷后在[独立副本](../experiments/stage104hold/control/align_point.xum)统一选择算法，再[拆开替换比较与倍增](../experiments/stage104hold/__main__.py)。各版本均需 10 个触发器。
 
 | 9 位写法 | SV / Verilog / 字级 RTLIL 的组合单元数 | 门级 RTLIL 的组合单元数 |
 | --- | ---: | ---: |
@@ -46,7 +46,7 @@ W=3、1、2、4、9、65、129。两个未改模板各档均先通过原行为�
 
 剩下的差距与比较的实现有关。候选的 [`signed_order`](../src/elab/expr.rs) 对两个变量翻转最高位后按无符号顺序比较。显式版本在异号时直接取左操作数符号，否则比较两侧 `as_uint` 位型。例如：
 
-```xdl
+```xumi
 let neg_a = bit_at(anchor_a, W - 1)
 let neg_b = bit_at(anchor_b, W - 1)
 let a_lower = (neg_a ^ neg_b) ? neg_a : (as_uint(anchor_a) < as_uint(anchor_b))

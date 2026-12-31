@@ -10,7 +10,7 @@ from . import vectors
 
 
 HERE = Path(__file__).resolve().parent
-TOOL = [sys.executable, "-m", "xdl_tools", "rtl_ip"]
+TOOL = [sys.executable, "-m", "xumi_tools", "rtl_ip"]
 
 
 def run(*cmd, code=0, cwd=None):
@@ -107,7 +107,7 @@ def reject_faults(cmd, top, model, ip, rows, bound):
         event = diagnostic["event"]
         check((event["index"], event["phase"], event["signal"], event["expected"], event["actual"]),
               (2, "after", "bytes_seen", 1, 7))
-        print(top, "swapped XDL connections", event)
+        print(top, "swapped Xumi connections", event)
         check(bound.exists(), False)
         model.write_text(original)
 
@@ -150,11 +150,11 @@ def exercise(work, compiler, top, width):
     rows = list(vectors.packet_meter(width) if meter else vectors.impulse_filter(width))
     stimulus = work / "vectors.jsonl"
     stimulus.write_text(vectors.jsonl(rows))
-    model = work / f"{top}.xdl"
+    model = work / f"{top}.xum"
     model.write_text((HERE / model.name).read_text())
     design = [model, "-P", f"W={width}"]
     if meter:
-        design += ["--lib", HERE / "byte_counter.xdl"]
+        design += ["--lib", HERE / "byte_counter.xum"]
     bound = work / "bound.v"
     cmd = [*TOOL, *design, "--compiler", compiler, *rtl, "--sim", stimulus, "--out", bound]
     if meter:

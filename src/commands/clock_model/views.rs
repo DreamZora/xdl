@@ -90,7 +90,7 @@ endmodule
 
     fn sta(&self) -> String {
         let mut script = String::from(
-            "cd $::env(XDL_TASK_CLOCK)\nread_liberty pins.lib\nread_verilog pins.v\n\
+            "cd $::env(XUMI_TASK_CLOCK)\nread_liberty pins.lib\nread_verilog pins.v\n\
              link_design ClockHarness\nsource clocks.sdc\n",
         );
         for pin in self.endpoints().keys() {

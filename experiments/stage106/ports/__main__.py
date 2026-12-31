@@ -16,11 +16,11 @@ from experiments.stage92.sharing.__main__ import cold, hot
 from experiments.stage92.sharing.layout import same
 from experiments.stage93.boundary.__main__ import EMIT, edits, session
 from experiments.stage99.physical import bench
-from xdl_tools.wiring import read_contract
-from xdl_tools.wiring.check import verify
+from xumi_tools.wiring import read_contract
+from xumi_tools.wiring.check import verify
 
 HERE = Path(__file__).resolve().parent
-TOP = "pair.xdl"
+TOP = "pair.xum"
 ROOTS = ["blocks", "storage"]
 PINS = ("clk rst left_data left_valid left_ready right_data right_valid right_ready "
         "north_data north_valid north_ready south_data south_valid south_ready").split()
@@ -174,7 +174,7 @@ def pair(work, compiler):
 
         sources = "a.data=left_word, a.valid=left.valid"
         for name, changes in [
-            ("flat", [(raw, (HERE / "flat/pair.xdl").read_text())]),
+            ("flat", [(raw, (HERE / "flat/pair.xum").read_text())]),
             ("reorder", [(sources, "a.valid=left.valid, a.data=left_word")]),
             ("alias", [("left_word = left.data", "left_word = right.data")]),
             ("return", [("left.ready = x.a.ready", "left.ready = y.a.ready")]),
@@ -208,7 +208,7 @@ def pair(work, compiler):
 
 def levels(work, compiler):
     """Both edges together must sample the old source and previous synchronizer stage."""
-    copyfile(HERE / "levels.xdl", work / "levels.xdl")
+    copyfile(HERE / "levels.xum", work / "levels.xum")
     rows = []
     # sclk, dclk, synchronous resets, held request; lower both clocks between pulses.
     for src, dst, rst, request in [(1, 1, 1, 0), (1, 1, 0, 1), (0, 1, 0, 1), (0, 1, 0, 1),
@@ -219,20 +219,20 @@ def levels(work, compiler):
     for row, value in zip(rows, expected, strict=True):
         row["expect"] = dict(status_high_level=value)
     (work / "events.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
-    req = dict(version=1, top="levels.xdl", events="events.jsonl", emit=EMIT)
+    req = dict(version=1, top="levels.xum", events="events.jsonl", emit=EMIT)
     with subprocess.Popen([compiler, "--session-v1"], cwd=work, text=True,
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE) as live:
         clean = cold(compiler, work, req)
         same(hot(live, req), clean, "dual-domain initial snapshot")
         trace = clean["trace"]
         same([event["after"]["status_high_level"] for event in trace[:-1]], expected, "level transfer")
-        with edits(work, [("levels.xdl", "status.high_level = sampled", "status.high_level = requested")]):
+        with edits(work, [("levels.xum", "status.high_level = sampled", "status.high_level = requested")]):
             failure = cold(compiler, work, req, ok=False)
             same(hot(live, req), failure, "dual-domain live diagnostic")
             diag = failure["diagnostic"]
             pos = diag["primary"]
             same((diag["code"], pos["file"], pos["line"], pos["column"]),
-                 ("E_CDC", "levels.xdl", 15, 35), "cross-domain read")
+                 ("E_CDC", "levels.xum", 15, 35), "cross-domain read")
         current = hot(live, req)
         for key in ("artifacts", "trace"):
             same(current[key], clean[key], "dual-domain undo")
@@ -250,7 +250,7 @@ def levels(work, compiler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     exe = parser.parse_args().compiler.resolve(strict=True)
     with TemporaryDirectory() as tmp:
         result = dict(pair=pair(Path(tmp), exe), levels=levels(Path(tmp), exe))

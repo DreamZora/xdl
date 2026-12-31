@@ -2,8 +2,8 @@
 import gzip
 from pathlib import Path
 
-from xdl_tools.coverage import decode, require
-from xdl_tools.project import digest
+from xumi_tools.coverage import decode, require
+from xumi_tools.project import digest
 from .. import stage86rollback as old
 from ..stage86edges import fingerprint
 from ..stage86edges.__main__ import compilers

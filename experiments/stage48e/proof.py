@@ -17,7 +17,7 @@ from .runner import HERE, LIB
 
 
 def emit(work, compiler, case, text, tag):
-    source = work / (case.name + ".xdl")
+    source = work / (case.name + ".xum")
     source.write_text(text)
     params = [arg for k, v in case.params.items() for arg in ("-P", f"{k}={v}")]
     output = work / (tag + ".sv")
@@ -56,7 +56,7 @@ def prove(work, case, fault):
 
 
 def check(compiler, case):
-    text = (LIB.parent/(case.name+".xdl")).read_text()
+    text = (LIB.parent/(case.name+".xum")).read_text()
     rotate = case.name == "XRotate"
     with TemporaryDirectory(prefix="words-proof-") as temp:
         work = Path(temp)
@@ -78,7 +78,7 @@ def check(compiler, case):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xumi")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--json", type=Path)
     parser.add_argument("--compare", action="store_true")

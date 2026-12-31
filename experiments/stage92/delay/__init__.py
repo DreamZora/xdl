@@ -77,7 +77,7 @@ def probe(width, depth):
             stalls += 1
         rows.append((dict(pins, clk=1), state))
     require(not due and accepted == visible + cancelled, "incomplete line drain")
-    return Case(f"probe-{width}-{depth}", "DelayProbe", (HERE / "DelayProbe.xdl").read_text(),
+    return Case(f"probe-{width}-{depth}", "DelayProbe", (HERE / "DelayProbe.xum").read_text(),
                 dict(clk=1, rst=1, advance=1, valid_in=1, data_in=width), dict(valid_out=1, data_out=width),
                 dict(W=width, N=depth), rows, dict(accepted=accepted, visible=visible,
                 cancelled=cancelled, stalls=stalls), notice=(width, depth) != (8, 2))
@@ -136,7 +136,9 @@ def sorter(form):
         for clk, state in enumerate((before, after)):
             bits = {name: word(state[name], w) if i or clk else "x" * w for name, w in sort.OUTPUTS.items()}
             rows.append((dict(clk=clk, **pins), bits))
-    source, *deps = (HISTORY / name for name in sort.SOURCES)
+    # The recorded dependency list belongs to the original sorter experiment.
+    source, *deps = (HISTORY / "examples/sortnet" / name
+                     for name in ("Sort8.xdl", "Record.xdl", "Exchange.xdl"))
     text = source.read_text()
     packed = form in ("direct", "packed")
     if packed:

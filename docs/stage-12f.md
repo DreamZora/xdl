@@ -1,6 +1,6 @@
 # 12f 采样与断言
 
-[批处理电路](../experiments/round3/batches/Batch.xdl)的 685 拍正常轨迹没有误报，八个源码故障全部命中逐引脚首差。[验证库](../xdl_tools/observe/__init__.py)运行在 Python 侧，适用于单钟、同步高有效复位的有限轨迹。它没有改变 XDL、仿真输出、寄存器或时延。
+[批处理电路](../experiments/round3/batches/Batch.xum)的 685 拍正常轨迹没有误报，八个源码故障全部命中逐引脚首差。[验证库](../xumi_tools/observe/__init__.py)运行在 Python 侧，适用于单钟、同步高有效复位的有限轨迹。它没有改变 Xumi、仿真输出、寄存器或时延。
 
 [登记输入和预期](../experiments/stage12f/README.md)见 `b2f98c2`，采样与进展检查见 `6196010`，补充的异常互斥反例与复位策略见 `aeb4acd` 和 `d372288`。[结果](../experiments/stage12f/results.json)在 `f426401`，含编译器、源码和输入摘要、各次首差及未命中的检查。沿用 `f3d6050` 的公开工程作为回归，不新增未见样本。
 
@@ -9,7 +9,7 @@
 从仓库根用 Python 3.10+ 标准库导入。先用调用方的读入器校验整条轨迹的序号、接口、位宽、长度与完成记录。每行按 `(输入, 沿后输出, 沿前输出)` 传入，实测和预期使用同一激励。每次重放新建检查对象。例如下列检查适用于带批尾位、无效时数据归零的输出槽。
 
 ```python
-from xdl_tools.observe import Completion, Stream, points
+from xumi_tools.observe import Completion, Stream, points
 
 def check_output(actual, expected):
     output = Stream("valid_out", "ready_out", ("word_out",))
@@ -22,8 +22,8 @@ def check_output(actual, expected):
     return output.delivered, done.triggers
 ```
 
-- [采样与字段](../xdl_tools/observe/points.py)从第 1 拍开始，先沿前再沿后。仅首个复位沿前不计分。后续复位沿前仍可见旧状态。每次 `match` 都核对有效位，字段无效时可选与参考比较、归零或明确忽略。容量、许可等组合信号可无条件核对。`Difference.key` 保留拍号、相位、字段、预期与实值。`rule` 指明失败的检查。字段缺失和输入不合法不能计作检出。
-- [交付与完成](../xdl_tools/observe/temporal.py)分别检查。沿前有效、就绪且未复位才交付。受阻时保存有效位和载荷，在本沿后与下一沿前均检查。复位取消旧承诺。`reset_valid` 默认 0，允许按工程合同改成 1。完成触发由调用方从沿前交付计算。`pulse` 允许相邻两个触发使电平连续为 1，`sticky` 保持到复位。二者均检查复位沿后。
+- [采样与字段](../xumi_tools/observe/points.py)从第 1 拍开始，先沿前再沿后。仅首个复位沿前不计分。后续复位沿前仍可见旧状态。每次 `match` 都核对有效位，字段无效时可选与参考比较、归零或明确忽略。容量、许可等组合信号可无条件核对。`Difference.key` 保留拍号、相位、字段、预期与实值。`rule` 指明失败的检查。字段缺失和输入不合法不能计作检出。
+- [交付与完成](../xumi_tools/observe/temporal.py)分别检查。沿前有效、就绪且未复位才交付。受阻时保存有效位和载荷，在本沿后与下一沿前均检查。复位取消旧承诺。`reset_valid` 默认 0，允许按工程合同改成 1。完成触发由调用方从沿前交付计算。`pulse` 允许相邻两个触发使电平连续为 1，`sticky` 保持到复位。二者均检查复位沿后。
 - `Drain(bound)` 按工程声明的单位记账。每个非复位沿调用一次 `step(sample, credit=..., debit=..., premise=...)`，先扣旧项再加新项，复位调用 `cancel()`。有余额、无新增且前提连续成立时才计时，前提中断只重启计时。到第 `bound` 个合格沿仍有余额才报超时。用 `report()` 查看实际启动、完成、取消和剩余量。验收须按场景检查覆盖，单凭没有异常不能判为通过。
 - `known(field, width)` 接受 `--events --known-bits` 的 `value` 和 `known`。未知位置的数值位应为 0。差异按丢失已知位、额外已知位、两侧都已知但数值不同分成三个互斥掩码。整口 `null` 不含足够信息。
 
@@ -63,7 +63,7 @@ def check_output(actual, expected):
 ```sh
 cargo build --release --locked
 python3 -m unittest discover -s experiments/stage12f -t .
-python3 -m experiments.stage12f --compiler target/release/xdl --verify --json target/12f.json
+python3 -m experiments.stage12f --compiler target/release/xumi --verify --json target/12f.json
 ```
 
 归档用 Python 3.14.4 和 XDL 0.6.0。11 项单测与归档检查通过。另跑第一、二轮监测、第二轮逐位检查和第三轮批处理原有测试，共 33 项通过。`--verify` 复测四组并核对源码、激励、覆盖和首差，另列编译器摘要变化。旧版双引擎短测见[重放入口](../experiments/round3/batches/README.md#从仓库根复测)。

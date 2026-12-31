@@ -3,8 +3,8 @@ from pathlib import Path
 import signal
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require, table
-from xdl_tools.project import digest
+from xumi_tools.coverage import require, table
+from xumi_tools.project import digest
 from ...stage74edits.measure import timeout
 from ...stage83legacy import read
 from ...stage86bounded import budget

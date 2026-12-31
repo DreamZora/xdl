@@ -11,7 +11,7 @@ from ...stage7a.runner import invoke, success
 from ...stage7d.measure import digest, version
 from . import BASE, SIZE, plan, valid
 
-SOURCE = Path(__file__).resolve().parents[3] / "examples/dma/DmaPlan.xdl"
+SOURCE = Path(__file__).resolve().parents[3] / "examples/dma/DmaPlan.xum"
 OUTPUTS = {"legal", "count", "beats_m1", "mask"}
 
 
@@ -90,7 +90,7 @@ def run(compiler):
     commands = list(cases())
     payload = vectors(commands)
     fingerprint = digest(compiler)
-    with TemporaryDirectory(prefix="xdl-dma-plan-") as tmp:
+    with TemporaryDirectory(prefix="xumi-dma-plan-") as tmp:
         work = Path(tmp)
         (work / SOURCE.name).write_bytes(SOURCE.read_bytes())
         (work / "vectors.jsonl").write_text(payload)
@@ -107,7 +107,7 @@ def run(compiler):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--json", type=Path)
     args = cli.parse_args()
     result = run(args.compiler.resolve(strict=True))

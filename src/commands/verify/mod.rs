@@ -11,21 +11,21 @@ use serde_json::{json, Value};
 use std::io::{self, Write};
 use std::process::ExitCode;
 use std::time::Duration;
-use xdl::project::Build;
+use xumi::project::Build;
 
-const HELP: &str = "Usage: xdl verify SOURCE --spec FILE --yosys PATH [options]
-       xdl verify OLD --equiv NEW --yosys PATH [options]
-       xdl verify SOURCE [--equiv NEW] --calendar FILE [--timeout SECONDS]
-       xdl verify replay SOURCE [--equiv NEW] --report REPORT
+const HELP: &str = "Usage: xumi verify SOURCE --spec FILE --yosys PATH [options]
+       xumi verify OLD --equiv NEW --yosys PATH [options]
+       xumi verify SOURCE [--equiv NEW] --calendar FILE [--timeout SECONDS]
+       xumi verify replay SOURCE [--equiv NEW] --report REPORT
 --calendar exhausts an explicit finite input product on the event interpreter.
-Check output properties in xdl-calendar-v1, or compare OLD and NEW after events.
+Check output properties in xumi-calendar-v1, or compare OLD and NEW after events.
 The following SAT options apply only to non-calendar comparisons:
-Use a trusted local Verilog Reference and Monitor, or compare two XDL designs.
+Use a trusted local Verilog Reference and Monitor, or compare two Xumi designs.
 --target sv|v|rtlil|gates (default sv), --depth N (default 8, range 2..4096),
 --timeout SECONDS (default 120). Synchronous comparisons cover steps 2..N
 before each rising edge, following an initial active-high synchronous reset.
 All commands accept -P NAME=VALUE, --lib FILE, --library KEY=FILE and
---library-root DIR. For independent project options use xdl diff.";
+--library-root DIR. For independent project options use xumi diff.";
 
 #[derive(Default)]
 pub(crate) struct DiffOptions {
@@ -163,7 +163,7 @@ fn execute(first: String, mut args: impl Iterator<Item = String>) -> Result<Valu
         if replay {
             let text = crate::read_source(&saved.ok_or("E_VERIFY: expected --report FILE")?)?;
             let report =
-                xdl::strict_json(&text).map_err(|e| format!("E_VERIFY: invalid report: {e}"))?;
+                xumi::strict_json(&text).map_err(|e| format!("E_VERIFY: invalid report: {e}"))?;
             if report["format"] == calendar::FORMAT {
                 return calendar::replay(&left, right.as_ref(), report);
             }

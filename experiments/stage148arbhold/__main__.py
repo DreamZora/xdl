@@ -5,6 +5,7 @@ from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
 
+from experiments.holdout import submitted
 from experiments.iteration.standalone import isolated_run
 from experiments.stage7a.runner import invoke, success
 from experiments.stage8c import bench, hardware
@@ -65,11 +66,11 @@ def isolated(exe, source, lib, public):
     # Only source, the chosen library and inputs are mounted in the guest.
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        (work / 'packing.xdl').write_text(source)
+        (work / 'packing.xum').write_text(source)
         (work / 'public.jsonl').write_text(lines(public))
         copytree(lib, work / 'lib')
         run = isolated_run(work, exe, runtime=())
-        req = dict(version=1, top='packing.xdl', events='public.jsonl',
+        req = dict(version=1, top='packing.xum', events='public.jsonl',
                    library_roots=['lib'], engine='orc')
         sequence = [req, dict(req, library_roots=[]), req]
         request = ''.join(json.dumps(item) + '\n' for item in sequence).encode()
@@ -86,9 +87,9 @@ def isolated(exe, source, lib, public):
 
 
 def expose_receipt_latency(work, exe, key):
-    text = (HERE / 'receipt_probe.xdl').read_text().replace('trial.arb', key)
-    (work / 'probe.xdl').write_text(text)
-    cmd = [exe, 'probe.xdl', '--library-root', 'lib', '--events', HERE / 'probe.jsonl']
+    text = (HERE / 'receipt_probe.xum').read_text().replace('trial.arb', key)
+    (work / 'probe.xum').write_text(text)
+    cmd = [exe, 'probe.xum', '--library-root', 'lib', '--events', HERE / 'probe.jsonl']
     result = invoke(work, cmd)
     expected = 'E_MISMATCH: event 3 signal=consumed expected=0 actual=4 '
     if result.returncode != 1 or expected not in result.stderr or len(result.stdout.splitlines()) != 2:
@@ -105,7 +106,7 @@ def altered_components(work, cmd, design, events, args):
         ('route', 'let addressed = shl(unit, index)', 'let addressed = unit',
          (3, 'offered', 4, 1)),
     ):
-        path = folder / f'{name}.xdl'
+        path = folder / f'{name}.xum'
         text = path.read_text()
         if text.count(old) != 1:
             raise ValueError(f'{name}: misplaced mutation')
@@ -118,20 +119,20 @@ def altered_components(work, cmd, design, events, args):
 
 
 def check(exe, n, work, args, arm, changed):
-    folder = HERE / 'answers' / arm / '1' if changed else HERE / arm
-    source = (folder / 'packing.xdl').read_text()
+    folder = submitted(HERE / 'answers') / arm / '1' if changed else HERE / arm
+    source = (folder / 'packing.xum').read_text()
     if changed:
-        initial = (HERE / arm / 'packing.xdl').read_text()
+        initial = (HERE / arm / 'packing.xum').read_text()
         if source.partition('{')[0] != initial.partition('{')[0]:
             raise ValueError('changed public signature')
-    cmd = [exe, 'packing.xdl', '-P', f'N={n}']
+    cmd = [exe, 'packing.xum', '-P', f'N={n}']
     if arm == 'library':
         lib = args.std or args.trial_root
         key = 'std.stream as arb' if args.std else 'trial.arb'
         copytree(lib, work / 'lib')
         source = source.replace('import trial.arb', f'import {key}')
         cmd += ['--library-root', 'lib']
-    (work / 'packing.xdl').write_text(source)
+    (work / 'packing.xum').write_text(source)
     ir = json.loads(success(invoke(work, cmd, '--emit', 'ir')))
     if arm == 'library':
         defs = ir['definitions']

@@ -45,15 +45,15 @@ endmodule
 
 
 def replay(exe, work):
-    leaf = work / "tag.xdl"
+    leaf = work / "tag.xum"
     original = None
-    states = [(13, "tag.xdl", 3, "030302"), (13, "named/tag.xdl", 3, "030506"),
-              (29, "named/tag.xdl", 7, "04090a"), (29, "tag.xdl", 7, "040404"),
-              (13, "tag.xdl", 3, "030302")]
+    states = [(13, "tag.xum", 3, "030302"), (13, "named/tag.xum", 3, "030506"),
+              (29, "named/tag.xum", 7, "04090a"), (29, "tag.xum", 7, "040404"),
+              (13, "tag.xum", 3, "030302")]
     with child(".", exe, 0) as proc:
         for i, (n, version, mask, tag) in enumerate(states):
             leaf.write_bytes((HERE / version).read_bytes())
-            req = dict(version=1, top=str(HERE / "top.xdl"), libs=[str(leaf)],
+            req = dict(version=1, top=str(HERE / "top.xum"), libs=[str(leaf)],
                        params=dict(N=n), library_roots=["stdlib"], emit=[*FORMATS, "netmap"])
             cmd = cli(exe, req)
             if i:
@@ -75,6 +75,6 @@ def replay(exe, work):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     with TemporaryDirectory() as tmp:
         replay(parser.parse_args().compiler.resolve(strict=True), Path(tmp))

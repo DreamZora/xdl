@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage76 import PHASES, fingerprint
 from ..stage76.__main__ import compare
 from ..stage83build import read

@@ -1,6 +1,6 @@
 # 第 91 阶段　同引脚缓冲级能否互换
 
-[同一个调用者](../experiments/stage91/flow/Slot.xdl.in)只改变导入键和被调模块。正式的 [XStored（现名 stored）](../stdlib/std/stored.xdl) 与实验的 [XSkid](../experiments/stdlib/std/XSkid.xdl)、[XCutReady](../experiments/stdlib/std/XCutReady.xdl) 在 W=1 和 8 时，端口名、方向、类型、位宽、域、上升沿与同步高复位均一致。签名中的源码位置、模块名、参数约束不在相等条件内。三者不能直接替换。
+[同一个调用者](../experiments/stage91/flow/Slot.xum.in)只改变导入键和被调模块。正式的 [XStored（现名 stored）](../stdlib/std/stored.xum) 与实验的 [XSkid](../experiments/stdlib/std/XSkid.xum)、[XCutReady](../experiments/stdlib/std/XCutReady.xum) 在 W=1 和 8 时，端口名、方向、类型、位宽、域、上升沿与同步高复位均一致。签名中的源码位置、模块名、参数约束不在相等条件内。三者不能直接替换。
 
 | 缓冲级 | 空时有输入且下游就绪 | 满时弹出并有新输入 | valid_out 低时载荷 | 综合后同拍组合路径 | W=8 触发器位 |
 | --- | --- | --- | --- | --- | ---: |
@@ -26,7 +26,7 @@
 
 [两份程序](stage-91.md)分别解释 737 拍，每份另对 3 个模块、2 个宽度、4 种输出做 24 次综合后回放。Yosys 0.52 用 `synth -top Slot -flatten -noabc` 和 `check -assert`，Icarus 12.0 对综合网表逐位比较。遍历综合后组合单元输入至输出的连线，遇触发器即停止，统计三个同名方向的端口对是否可达及触发器位数。四种格式在每组得到相同结果，两个构建也一致。这里只能说明存在结构路径，未测物理延时、未知位、ORC 或连续满速长流。
 
-从仓库根用 Python 3.10+ 复核[归档](../experiments/stage91/flow/results.json)。第二条需准备[工具及实物](1.0.1.md)，可用 `--kit` 指定含 xdl 和 stdlib 的解压目录，`--compiler` 指定普通程序。版本、程序或脚本输入不同会影响比对。
+从仓库根用 Python 3.10+ 复核[归档](../experiments/stage91/flow/results.json)。第二条需准备[工具及实物](1.0.1.md)，可用 `--kit` 指定含 xumi 和 stdlib 的解压目录，`--compiler` 指定普通程序。版本、程序或脚本输入不同会影响比对。
 
 ```sh
 python3 -m unittest experiments.stage91.flow.test_flow

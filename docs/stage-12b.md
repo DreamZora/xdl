@@ -1,6 +1,6 @@
 # 12b 跨实例首差追踪
 
-[F01、F04、F10、F17、F19](language-feedback.md) 的共性问题是观测位置与实际驱动可能相隔多个实例和时钟沿。保留原有诊断，另提供 [Python 查询工具](../xdl_tools/trace/__init__.py)。它从实际硬件 IR 提取静态候选。哪一拍、哪个端口和哪些位出错，要由实际回放与独立判据确定。是否应该接到另一个同宽端口，仍要查接口合同。
+[F01、F04、F10、F17、F19](language-feedback.md) 的共性问题是观测位置与实际驱动可能相隔多个实例和时钟沿。保留原有诊断，另提供 [Python 查询工具](../xumi_tools/trace/__init__.py)。它从实际硬件 IR 提取静态候选。哪一拍、哪个端口和哪些位出错，要由实际回放与独立判据确定。是否应该接到另一个同宽端口，仍要查接口合同。
 
 [验收登记](../experiments/stage12b/README.md) 在 `a5a2b7d`，实现及单测在 `dc0cb2a`，[复测程序](../experiments/stage12b/__main__.py) 在 `85fb713`。基线为 `f3d6050`，实际编译器、输入、正常轨迹摘要、各故障首差、覆盖与停止原因见[结果](../experiments/stage12b/results.json)。
 
@@ -13,16 +13,16 @@ cargo build --release --locked
 mkdir -p target/stage12b
 p=experiments/round4/repair/sources
 for kind in ir netmap; do
-  target/release/xdl "$p/Pair.xdl" --lib "$p/Slot.xdl" --lib "$p/Join.xdl" \
+  target/release/xumi "$p/Pair.xum" --lib "$p/Slot.xum" --lib "$p/Join.xum" \
     --emit "$kind" -o "target/stage12b/pair.$kind"
 done
-python3 -m xdl_tools.trace target/stage12b/pair.ir --netmap target/stage12b/pair.netmap \
+python3 -m xumi_tools.trace target/stage12b/pair.ir --netmap target/stage12b/pair.netmap \
   --path offer --sample 3 --phase after --edge rising --expected 1 --actual 0 --limit 12
-python3 -m xdl_tools.trace target/stage12b/pair.ir --path Pair.aw.data \
+python3 -m xumi_tools.trace target/stage12b/pair.ir --path Pair.aw.data \
   --sample 3 --phase after --bit 4 --direction downstream --json
 ```
 
-第一条查询从 `Pair.offer` 沿 [Join](../experiments/round4/repair/sources/Join.xdl) 第 6 行看到 `pair & ready`。沿 `Pair.merge.ready` 回到 [Pair](../experiments/round4/repair/sources/Pair.xdl) 第 9 行和顶层 `sink_ready`。同一行的 `a_ok`、`d_ok` 分别返回两个槽的 `full` 和 `valid`。能看见两槽的更新逻辑，也不能由此断言这次差异由槽的同拍替换造成。第二条从地址槽寄存器第 4 位向下游追，保留完整路径和各次引用的源区间。
+第一条查询从 `Pair.offer` 沿 [Join](../experiments/round4/repair/sources/Join.xum) 第 6 行看到 `pair & ready`。沿 `Pair.merge.ready` 回到 [Pair](../experiments/round4/repair/sources/Pair.xum) 第 9 行和顶层 `sink_ready`。同一行的 `a_ok`、`d_ok` 分别返回两个槽的 `full` 和 `valid`。能看见两槽的更新逻辑，也不能由此断言这次差异由槽的同拍替换造成。第二条从地址槽寄存器第 4 位向下游追，保留完整路径和各次引用的源区间。
 
 - 只有顶层信号可以省去顶层名。可用 `--mismatch err.txt` 代替路径、拍号、相位、预期和实际值，读 `--sim` 的数字型 `E_MISMATCH`。也可仅按路径和样本查结构。样本从 1 起，默认沿后。组合设计沿用 `--sim` 的 after 标签，不虚构时钟。可用 `--edge` 断言 IR 的上升或下降沿。
 - 数字默认为全已知。部分已知可传 `--actual '{"value":85,"known":85}'` 或 `--actual 0bx1x1x1x1`。未知位在数值中必须为零。分别输出两侧均已知的值差掩码 `data_diff` 与已知性差掩码 `known_diff`。只有整口 `null` 时缺少位信息，须取 `--events --known-bits`。给出 `--bit` 时只查指定差异位，最低位为 0。
@@ -56,5 +56,5 @@ python3 -m xdl_tools.trace target/stage12b/pair.ir --path Pair.aw.data \
 
 ```sh
 python3 -m unittest discover -s experiments/stage12b -t .
-python3 -m experiments.stage12b --compiler target/release/xdl --verify
+python3 -m experiments.stage12b --compiler target/release/xumi --verify
 ```

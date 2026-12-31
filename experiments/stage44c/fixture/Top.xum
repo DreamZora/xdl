@@ -1,0 +1,9 @@
+import Host from "host.xum"
+import Math from "first.xum"
+
+module Top(in d: bit, out direct: bit, out via: bit) {
+    inst wrapped = Host.Wrap(d=d)
+    inst leaf = Math.Cell(d=d)
+    drive direct = leaf.q
+    drive via = wrapped.q
+}

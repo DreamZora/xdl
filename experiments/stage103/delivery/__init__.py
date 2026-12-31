@@ -13,7 +13,7 @@ from experiments.patchkit import EXAMPLES, FEATURES, TARGET_DEPS, VERSION
 from experiments.stage18.__main__ import static_environment
 from experiments.stage72 import TARGET, archive, dependencies, digest, encode, install, read_members, require
 from experiments.stage84bom import check_tree, output
-from xdl_tools.catalog import select
+from xumi_tools.catalog import select
 
 KIT = "xdl-stage103-linux-x86_64.tar.gz"
 MATERIALS = "xdl-stage103-linux-x86_64-materials.tar.gz"

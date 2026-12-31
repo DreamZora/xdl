@@ -17,7 +17,7 @@ def remove_aliases(defs):
             wires = unit["netlists"][fmt]["wires"]
             for name in wires.keys() & unit["signals"].keys():
                 obj = unit["signals"][name]
-                require(name.startswith("xdl$") and wires[name] == dict(
+                require(name.startswith("xumi$") and wires[name] == dict(
                     line=obj[fmt]["line"], source=obj["source"], msb=obj["msb"], lsb=obj["lsb"]),
                     f"conflicting generated wire {name}")
                 del wires[name]
@@ -38,7 +38,7 @@ def inspect(work, command, spec, outputs):
     require(status == dict(ok=True, top=project["top"], verified=["map", *sorted(outputs)]),
             "incomplete map verification")
     defs = project["definitions"]
-    if not any(n.startswith("xdl$") for unit in defs.values() for n in unit["signals"]):
+    if not any(n.startswith("xumi$") for unit in defs.values() for n in unit["signals"]):
         return mapping(work, command, spec, outputs)
     # The original audit expects each source token to spell the whole signal name.
     # Inserted names live only in the IR and outputs, their source is a call token.
@@ -59,8 +59,8 @@ def inspect(work, command, spec, outputs):
             node = graph[name]
             require(item["source"] == node["at"] and node["width"] == item["msb"] + 1, name)
             origin = token(code, node["at"]).decode()
-            if name.startswith("xdl$"):
-                match = re.fullmatch(r"xdl\$(\w+)\$[0-9]+", name)
+            if name.startswith("xumi$"):
+                match = re.fullmatch(r"xumi\$(\w+)\$[0-9]+", name)
                 require(match and node["role"] == "wire" and "bind" in node, name)
                 tag = match.group(1)
                 allowed = {"repeat": ("repeat", "sar"), "sign": ("sar",),

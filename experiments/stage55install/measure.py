@@ -8,7 +8,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
-from xdl_tools.extensions import resolve
+from xumi_tools.extensions import resolve
 from ..stage54perf.__main__ import ROUNDS, host, save, summarize
 from ..stage54perf.fixture import LIBS, PACKAGES, line, require, sources
 from ..stage54perf.probe import BASE, ENV, REPLAY, observations, session
@@ -26,7 +26,7 @@ def inputs(work):
 
 
 def launch(compiler, cwd, args):
-    command = [compiler, "Product.xdl", *args]
+    command = [compiler, "Product.xum", *args]
     cost, witness = {}, {}
     for key, mode in (("sv", ["--emit", "sv"]), ("short", ["--sim", "base.jsonl"]),
                       ("replay", ["--sim", "long.jsonl"])):
@@ -58,7 +58,7 @@ def launch(compiler, cwd, args):
 def warm(compiler, work, native):
     """A warm pair removes the CLI process startup, checking reuse and output bytes."""
     env = dict(extensions=PACKAGES[:1]) if native else dict(libraries={k:str(work/v) for k,v in LIBS.items()})
-    request = line(dict(version=1, top="Product.xdl", emit=["sv"], **env))
+    request = line(dict(version=1, top="Product.xum", emit=["sv"], **env))
     with subprocess.Popen([compiler, "--session-v1"], cwd=work, env=ENV, stdin=subprocess.PIPE,
                           stdout=subprocess.PIPE, stderr=subprocess.PIPE) as proc:
         def read():

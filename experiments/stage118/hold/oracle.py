@@ -18,7 +18,7 @@ RESERVATIONS = {
     "accept_on_empty": ["R", (0,), "-", "-", (128,), "-"],
 }
 
-# Each mutation changes only one statement of lease.xdl.
+# Each mutation changes only one statement of lease.xum.
 FAULTS = {
     "repeated_head": ("(pop & full) ? tail : head", "head"),
     "skip_head": ("live ? head : 0", "full ? tail : live ? head : 0"),

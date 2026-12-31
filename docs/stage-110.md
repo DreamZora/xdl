@@ -1,15 +1,15 @@
 # 第 110 阶段　格雷码、位布局、计数与通信误码
 
-**开发版已收录 [`std.coding.binary_to_gray`](../stdlib/std/binary_to_gray.xdl) 和 [`std.coding.gray_to_binary`](../stdlib/std/gray_to_binary.xdl)。** 按字宽展开，不需要 64 位上限。 两个方向都用普通 XDL 表达。跨用途的调用与显式写法见下表，[独立迁移与配对修改](stage-110-hold.md)另计。其余操作逐项选择现有标准库、试用库或工程写法，不因一个例子通过就扩大正式范围。实际导入以[标准库索引](../stdlib/README.md)为准。
+**开发版已收录 [`std.coding.binary_to_gray`](../stdlib/std/binary_to_gray.xum) 和 [`std.coding.gray_to_binary`](../stdlib/std/gray_to_binary.xum)。** 按字宽展开，不需要 64 位上限。 两个方向都用普通 Xumi 表达。跨用途的调用与显式写法见下表，[独立迁移与配对修改](stage-110-hold.md)另计。其余操作逐项选择现有标准库、试用库或工程写法，不因一个例子通过就扩大正式范围。实际导入以[标准库索引](../stdlib/README.md)为准。
 
 ## 两种方向分别检查
 
-[第 97 阶段解码器](../experiments/stage97/components/lib/trial/gray_to_binary.xdl)把六个前缀异或步骤写死。第七步才会用到的 65 位输入，在旧程序的 `convert.decoder` 处报 `E_CONSTRAINT`。本轮在[预登记](../experiments/iteration/README.md) `77f902d1` 后冻结 `9e9b068c`，保留原接口。W 是正整数，默认 8。两者都是等宽、零拍的纯组合变换，不替代跨时钟同步器。
+[第 97 阶段解码器](../experiments/stage97/components/lib/trial/gray_to_binary.xum)把六个前缀异或步骤写死。第七步才会用到的 65 位输入，在旧程序的 `convert.decoder` 处报 `E_CONSTRAINT`。本轮在[预登记](../experiments/iteration/README.md) `77f902d1` 后冻结 `9e9b068c`，保留原接口。W 是正整数，默认 8。两者都是等宽、零拍的纯组合变换，不替代跨时钟同步器。
 
 | 需要 | 实现和代价 |
 | --- | --- |
-| 从二进制数生成反射格雷码 | [binary_to_gray](../experiments/stage110/coding/lib/trial/binary_to_gray.xdl) 接 `binary`、出 `gray`。单独编码可直接写 `x ^ shr(x, 1)`。最高位直连，其余位各一次异或 |
-| 从反射格雷码恢复二进制数 | [gray_to_binary](../experiments/stage110/coding/lib/trial/gray_to_binary.xdl) 接 `gray`、出 `binary`。用 `$uint_bits(W - 1)` 控制展开，按 1、2、4、8… 位合并前缀，W=1 综合成直连。用较多异或换取对数级深度 |
+| 从二进制数生成反射格雷码 | [binary_to_gray](../experiments/stage110/coding/lib/trial/binary_to_gray.xum) 接 `binary`、出 `gray`。单独编码可直接写 `x ^ shr(x, 1)`。最高位直连，其余位各一次异或 |
+| 从反射格雷码恢复二进制数 | [gray_to_binary](../experiments/stage110/coding/lib/trial/gray_to_binary.xum) 接 `gray`、出 `binary`。用 `$uint_bits(W - 1)` 控制展开，按 1、2、4、8… 位合并前缀，W=1 综合成直连。用较多异或换取对数级深度 |
 
 [位级检查](../experiments/stage110/coding/README.md)的两个输入彼此独立，不以两次转换后回到原值判对。W=1～8、17、64、65、129，一共 1,187 组已知输入和 1,354 组含未知位输入，解释器和四种输出综合前后逐位一致。W=66 不在上述验证声明内，两处实例均发出提示并继续编译。
 
@@ -19,7 +19,7 @@
 
 ## 什么时候值得多用异或
 
-[双轴调制](../experiments/stage110/coding/qam.xdl)发射方向将标签变成 I、Q 电平序号，接收方向用另一组序号恢复标签。[存储测试](../experiments/stage110/coding/march.xdl)逐步改变地址，支持反向步进和停顿；错误报告必须用独立输入的故障地址恢复序号。两个调用方都以逐次镜像形成的码表为预期。
+[双轴调制](../experiments/stage110/coding/qam.xum)发射方向将标签变成 I、Q 电平序号，接收方向用另一组序号恢复标签。[存储测试](../experiments/stage110/coding/march.xum)逐步改变地址，支持反向步进和停顿；错误报告必须用独立输入的故障地址恢复序号。两个调用方都以逐次镜像形成的码表为预期。
 
 下表为 [Yosys 通用综合结果](../experiments/stage110/coding/results.json)，用组合单元数 / 最长组合级数表示。双 RTL 与字级 RTLIL 的结果相同，门级另列。第 97 阶段的六级实现与本轮倍增树在这四档成本相同。相同输入在不同实现上重放不重复计数。
 
@@ -30,7 +30,7 @@
 | 存储测试，5 位地址 | 80 | 29 / 6 | 33 / 6 | 30 / 5 → 34 / 5 | 10 |
 | 存储测试，8 位地址 | 528 | 53 / 10 | 63 / 10 | 54 / 8 → 64 / 8 | 16 |
 
-4 位双轴用 4 个额外单元换短一级。存储测试的最长路径没有缩短，面积优先时可选[逐位串接](../experiments/stage110/coding/explicit/march.xdl)。错把 I 轴接成 Q 轴，第 1 组就报错；把失效地址接到当前步号，第 2 拍失效序号从 15 变成 0。恢复后两个工程都通过。未用通用综合级数推断器件频率。
+4 位双轴用 4 个额外单元换短一级。存储测试的最长路径没有缩短，面积优先时可选[逐位串接](../experiments/stage110/coding/explicit/march.xum)。错把 I 轴接成 Q 轴，第 1 组就报错；把失效地址接到当前步号，第 2 拍失效序号从 15 变成 0。恢复后两个工程都通过。未用通用综合级数推断器件频率。
 
 ## 其他常用操作怎样选
 
@@ -38,11 +38,11 @@
 | --- | --- |
 | 位序反转、字节交换 | 试用[按组反序](../experiments/stage110/bits/rewire/README.md)。组宽 1 和 8 分别处理位和字节，非整组报 `E_DIV`。1,218 组中 698 组含未知位，四种输出综合后均为纯连线。固定短字段可直接拼接 |
 | 置位计数、前导零与尾随零 | 试用[按宽度生成的统计树](../experiments/stage110/bits/README.md)。8 位联合监测从 116 个单元、19 级降至 74 个、11 级。独立零计数从 64 位的 254 个、22 级增到 65 位的 509 个、29 级，需分别评估宽度和是否要同时求两个方向 |
-| 独热、优先与归约 | [独热编码](../experiments/stage110/bits/lane_audit.xdl)保留试用。7 档统计与编码合计 9,116 组，含 7,609 组部分或全部未知；单热、多热和奇偶标志逐位准确，计数或编号可能保守未知。独热译码沿用现有 `one_hot_decode`，需要多热时仍选最低位用[试用优先级组件](stage-97-components.md)，普通判零可直接比较 |
+| 独热、优先与归约 | [独热编码](../experiments/stage110/bits/lane_audit.xum)保留试用。7 档统计与编码合计 9,116 组，含 7,609 组部分或全部未知；单热、多热和奇偶标志逐位准确，计数或编号可能保守未知。独热译码沿用现有 `one_hot_decode`，需要多热时仍选最低位用[试用优先级组件](stage-97-components.md)，普通判零可直接比较 |
 | 饱和加减、绝对值、比较 | [组合调用](../experiments/stage110/numeric/README.md)在 2,670 组中分开检查进借位、补码溢出与饱和。需要多个标志时保留试用；绝对值必须是能容纳最小负数幅值的无符号数。比较时区分旧的无符号位型和数学值 |
 | 舍入与截限 | 继续组合正式库 `round_even` 和 `narrow`，不另设固定顺序的组件。1,188 组覆盖舍入后才越界，例如 63.5 取偶后要将 64 限到 7 位补码上界 63 |
 | 模计数、饱和计数、可逆计数 | [三种计数器](../experiments/stage110/numeric/README.md)分别验证 964、1,912、3,856 拍。单向回绕和双向饱和留在试用库，双向回绕及其越界指示先留在工程。五状态的 SV 结果均用 3 位状态，组合单元分别为 15、23、35 |
 | 奇偶校验、分段 CRC | 试用[组合奇偶树与余数更新](../experiments/stage110/integrity/README.md)。核对初值、位序、尾项和续算。若多项式与字长固定，应在调用处固定参数及输入；固定 CRC-32 的逐字节路径与手写版均为 112 个单元、7 级 |
-| 短字单错纠正、双错检测 | [四位载荷链路](../experiments/stage110/integrity/link.xdl)保留试用。16 个合法码字各遍历 256 个翻转掩码，128 个单错纠正、448 个双错检出。原字全零时翻转 `0x07` 会误纠，翻转 `0x87` 会变成另一合法码字。协议层不能把无告警当作任意多错恢复保证 |
+| 短字单错纠正、双错检测 | [四位载荷链路](../experiments/stage110/integrity/link.xum)保留试用。16 个合法码字各遍历 256 个翻转掩码，128 个单错纠正、448 个双错检出。原字全零时翻转 `0x07` 会误纠，翻转 `0x87` 会变成另一合法码字。协议层不能把无告警当作任意多错恢复保证 |
 
 以上各组均有独立数字参考与四种输出的综合前后结果。非格雷码试用项没有本轮完整的独立迁移与配对修改证据，继续按路径显式接入。详细参数、未知位和故障记录分别见各项复测入口。

@@ -1,31 +1,31 @@
 #![cfg(feature = "named-data")]
 //! Exercise identity at the binding site, through state, and across build snapshots.
 use std::collections::BTreeMap;
-use xdl::{
+use xumi::{
     project::Project,
     sim::{Interpreter, Values},
 };
 
 type Files = BTreeMap<String, String>;
-const CHOOSE: &str = include_str!("../experiments/stage115/choose.xdl");
-const CAPTURE: &str = include_str!("../experiments/stage115/capture.xdl");
+const CHOOSE: &str = include_str!("../experiments/stage115/choose.xum");
+const CAPTURE: &str = include_str!("../experiments/stage115/capture.xum");
 
 fn program(top: &str, leaf: &str) -> Files {
     Files::from([
-        ("app.xdl".into(), top.into()),
-        ("leaf.xdl".into(), leaf.into()),
+        ("app.xum".into(), top.into()),
+        ("leaf.xum".into(), leaf.into()),
     ])
 }
 
 #[test]
 fn record_and_enum_bindings_share_only_the_matching_implementation() {
     let mut files = program(
-        include_str!("../experiments/stage115/command_bank.xdl"),
+        include_str!("../experiments/stage115/command_bank.xum"),
         CHOOSE,
     );
-    files.insert("capture.xdl".into(), CAPTURE.into());
+    files.insert("capture.xum".into(), CAPTURE.into());
     let b = Project::default()
-        .build(&files, "app.xdl", &Values::new())
+        .build(&files, "app.xum", &Values::new())
         .unwrap();
     assert_eq!(b.definitions.len(), 5);
     let calls = &b.root().design.instances;
@@ -93,9 +93,9 @@ fn layout_order_and_width_invalidate_the_right_specialization() {
     ] {
         let files = program(text, leaf);
         let params = Values::from([("W".into(), w.into())]);
-        let hot = project.build(&files, "app.xdl", &params).unwrap();
+        let hot = project.build(&files, "app.xum", &params).unwrap();
         let cold = Project::default()
-            .build(&files, "app.xdl", &params)
+            .build(&files, "app.xum", &params)
             .unwrap();
         assert_eq!(hot.dump(), cold.dump());
         assert_eq!(hot.netmap(true).unwrap(), cold.netmap(true).unwrap());
@@ -126,7 +126,7 @@ fn only_an_explicit_named_payload_may_cross_the_boundary() {
     let mut project = Project::default();
     let ok = program(top, leaf);
     let original = project
-        .build(&ok, "app.xdl", &Values::new())
+        .build(&ok, "app.xum", &Values::new())
         .unwrap()
         .dump();
     for (files, code) in [
@@ -156,20 +156,20 @@ fn only_an_explicit_named_payload_may_cross_the_boundary() {
         (program(top, &leaf.replace("in d:T", "in d:A")), "E_SYNTAX"),
     ] {
         let e = project
-            .build(&files, "app.xdl", &Values::new())
+            .build(&files, "app.xum", &Values::new())
             .unwrap_err();
         assert_eq!(e.code, code, "{files:?}: {e:?}");
         assert!(e.source.is_some() && e.at.column < e.at.end_column);
         assert_eq!(
             project
-                .build(&ok, "app.xdl", &Values::new())
+                .build(&ok, "app.xum", &Values::new())
                 .unwrap()
                 .dump(),
             original
         );
     }
     assert_eq!(
-        xdl::compile("leaf.xdl", leaf, &Values::new())
+        xumi::compile("leaf.xum", leaf, &Values::new())
             .unwrap_err()
             .code,
         "E_PARAM"
@@ -195,21 +195,21 @@ fn two_callers_can_use_the_same_type_name_with_different_layouts() {
         )
     };
     let mut files = Files::from([
-        ("panel.xdl".into(), top.into()),
-        ("left.xdl".into(), client("left", "a:bit,b:bit")),
-        ("right.xdl".into(), client("right", "b:bit,a:bit")),
+        ("panel.xum".into(), top.into()),
+        ("left.xum".into(), client("left", "a:bit,b:bit")),
+        ("right.xum".into(), client("right", "b:bit,a:bit")),
         (
-            "service/select.xdl".into(),
-            r#"library select { export choose from "choose.xdl" }"#.into(),
+            "service/select.xum".into(),
+            r#"library select { export choose from "choose.xum" }"#.into(),
         ),
-        ("service/choose.xdl".into(), CHOOSE.into()),
+        ("service/choose.xum".into(), CHOOSE.into()),
     ]);
-    let roots = Files::from([("service.select".into(), "service/select.xdl".into())]);
+    let roots = Files::from([("service.select".into(), "service/select.xum".into())]);
     let check = |project: &mut Project, files: &Files| {
         project
             .build_with_libraries(
                 files,
-                "panel.xdl",
+                "panel.xum",
                 &Values::new(),
                 &[],
                 &Files::new(),
@@ -223,7 +223,7 @@ fn two_callers_can_use_the_same_type_name_with_different_layouts() {
         ("a:bit,b:bit", false),
         ("b:bit,a:bit", true),
     ] {
-        files.insert("right.xdl".into(), client("right", fields));
+        files.insert("right.xum".into(), client("right", fields));
         let result = check(&mut project, &files);
         let lhs = &result.definitions["left"].design.instances[0].definition;
         let rhs = &result.definitions["right"].design.instances[0].definition;
@@ -253,7 +253,7 @@ fn arrays_keep_their_axes_in_the_caller_but_not_in_a_generic_leaf() {
     let mut project = Project::default();
     let run = |project: &mut Project, body: &str| {
         project
-            .build(&program(top, body), "app.xdl", &Values::new())
+            .build(&program(top, body), "app.xum", &Values::new())
             .map(|b| b.dump())
     };
     let expected = run(&mut project, leaf).unwrap();

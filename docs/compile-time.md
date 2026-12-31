@@ -6,22 +6,22 @@
 
 ## 让记录自动对齐到整字节
 
-[字节对齐例](../examples/compile_time/frame.xdl)将一位有效标志和 W 位载荷打包。默认 12 位载荷加一位标志，补 3 个高位零后得到 16 位。W 改成 15 后刚好对齐，静态分支去掉填充，不会构造零位向量。两种配置用同一份源码。普通编译和解释只需开发版的 `xdl` 和输入文件。
+[字节对齐例](../examples/compile_time/frame.xum)将一位有效标志和 W 位载荷打包。默认 12 位载荷加一位标志，补 3 个高位零后得到 16 位。W 改成 15 后刚好对齐，静态分支去掉填充，不会构造零位向量。两种配置用同一份源码。普通编译和解释只需开发版的 `xumi` 和输入文件。
 
 ```sh
-cargo build --release --locked --bin xdl
-x=target/release/xdl
-"$x" examples/compile_time/frame.xdl --sim examples/compile_time/frame.jsonl
-"$x" examples/compile_time/frame.xdl -P W=15 --emit sv
+cargo build --release --locked --bin xumi
+x=target/release/xumi
+"$x" examples/compile_time/frame.xum --sim examples/compile_time/frame.jsonl
+"$x" examples/compile_time/frame.xum -P W=15 --emit sv
 ```
 
 按[编辑器说明](logical-editor.md#定位编译期表达式)可在函数调用、形参、派生量和类型之间跳转。若工具仍把 `$uint_bits` 拆开，请与编译器一起更新。私有版 1.0.1 和 103 本地候选早于这些改动。
 
 ## 先减少需要维护的参数
 
-[按字节分片](../experiments/constant_math/hold/answers/direct/1/fragment.xdl)的端口和模块体都需要总拍数。旧程序的普通端口读不到体内的 `TOTAL`，若把它改成普通参数，32 字节、32 位总线会允许调用方把总量指定为 9 拍。[张量工程](../experiments/stage102/tensor/design/engine.xdl)的 X、Y 也可以从已有参数求出。这两种情况都适合只写一次公式，禁止外部覆盖。
+[按字节分片](../experiments/constant_math/hold/answers/direct/1/fragment.xdl)的端口和模块体都需要总拍数。旧程序的普通端口读不到体内的 `TOTAL`，若把它改成普通参数，32 字节、32 位总线会允许调用方把总量指定为 9 拍。[张量工程](../experiments/stage102/tensor/design/engine.xum)的 X、Y 也可以从已有参数求出。这两种情况都适合只写一次公式，禁止外部覆盖。
 
-```xdl
+```xumi
 module shape[BYTES: pos = 23, WORD_BITS: pos = 32,
              const STRIDE = WORD_BITS / 8,
              const TOTAL = $ceil_div(BYTES, STRIDE)](
@@ -35,7 +35,7 @@ module shape[BYTES: pos = 23, WORD_BITS: pos = 32,
 
 ## 多次使用同一规则时再写函数
 
-```xdl
+```xumi
 module sizes[N: pos = 13, const WORD = align_up(N, 4)](
     out bytes: uint[$uint_bits(WORD)]
 ) {
@@ -65,7 +65,7 @@ module sizes[N: pos = 13, const WORD = align_up(N, 4)](
 
 `$` 只用于编译器内建调用。保留 `$bits(n)`、`bits(n)` 的旧数值含义，不按实参把它们改成类型反射。`exact_div(a,b)` 兼容，推荐 `a / b`。旧裸名只在不存在同名函数或数据类型时解释为内建。用户自定义的编译期函数与普通函数都不加前缀。
 
-类型查询复用打包布局，接受 `bit`、`uint[宽度]`、`sint[宽度]`、本模块定义的记录、枚举、数组及已绑定的类型形参，不接受信号、时钟、复位或方向接口。先求公开参数默认值，再按常量与布局的依赖顺序计算。公开参数默认值不能依赖模块内的具名类型，派生量可以。常量和布局形成依赖环时报告整条路径，例如 `W → Packet → W`。位宽相同不意味着类型、字段顺序或时序相同。[BlockFold](../examples/native/BlockFold.xdl)交换两个字段后仍是 5 位，但原首拍输出 2 变成 4，必须另验字段身份和打包行为。
+类型查询复用打包布局，接受 `bit`、`uint[宽度]`、`sint[宽度]`、本模块定义的记录、枚举、数组及已绑定的类型形参，不接受信号、时钟、复位或方向接口。先求公开参数默认值，再按常量与布局的依赖顺序计算。公开参数默认值不能依赖模块内的具名类型，派生量可以。常量和布局形成依赖环时报告整条路径，例如 `W → Packet → W`。位宽相同不意味着类型、字段顺序或时序相同。[BlockFold](../examples/native/BlockFold.xum)交换两个字段后仍是 5 位，但原首拍输出 2 变成 4，必须另验字段身份和打包行为。
 
 ## 成本、诊断与兼容
 
@@ -100,7 +100,7 @@ module sizes[N: pos = 13, const WORD = align_up(N, 4)](
 
 ## 合并后的复验
 
-使用 `02b79c42` 的编译器重新执行 64 路工程、张量阵列、点阵与脉冲任务、N5 原尺寸卷积及跨包改名。四份结果均与冻结时的归档逐字节一致。两档小阵列实际重跑了四种输出综合前后回放；N5 原尺寸按演算结果与四份导出验收，没有把局部硬件回放计为整机综合。仅使用系统基础运行库、`xdl` 和显式输入的隔离环境中，字节对齐例通过 4 组输入；另一个带标准库和子模块的工程也完成了四格式导出及解释仿真。
+使用 `02b79c42` 的编译器重新执行 64 路工程、张量阵列、点阵与脉冲任务、N5 原尺寸卷积及跨包改名。四份结果均与冻结时的归档逐字节一致。两档小阵列实际重跑了四种输出综合前后回放；N5 原尺寸按演算结果与四份导出验收，没有把局部硬件回放计为整机综合。仅使用系统基础运行库、`xumi` 和显式输入的隔离环境中，字节对齐例通过 4 组输入；另一个带标准库和子模块的工程也完成了四格式导出及解释仿真。
 
 Rust 默认与 LLVM ORC 构建分别通过 554、575 项测试，默认 release 另过 11 项单列检查。关闭默认特性的语法与编译期定向检查通过 84 项。Python 合并回归共 852 个测试模块、3,533 项。各构建的重叠用例不相加。
 
@@ -116,7 +116,7 @@ python3 -m unittest experiments.editor.test_constant_names experiments.editor.te
 
 ## 设计依据
 
-- [lowRISC 参数约定](https://github.com/lowRISC/style-guides/blob/master/VerilogCodingStyle.md#parameterized-objects)区分可调参数和派生量。XDL 用显式 `const`，不依赖相邻参数的隐含修饰。
-- [Rust 常量求值](https://doc.rust-lang.org/stable/reference/const_eval.html)允许同一函数在常量语境和运行期调用。XDL 只借鉴声明方式，不把错误的编译期调用降级为硬件。
+- [lowRISC 参数约定](https://github.com/lowRISC/style-guides/blob/master/VerilogCodingStyle.md#parameterized-objects)区分可调参数和派生量。Xumi 用显式 `const`，不依赖相邻参数的隐含修饰。
+- [Rust 常量求值](https://doc.rust-lang.org/stable/reference/const_eval.html)允许同一函数在常量语境和运行期调用。Xumi 只借鉴声明方式，不把错误的编译期调用降级为硬件。
 - [Zig 编译期参数](https://ziglang.org/documentation/0.15.2/#Compile-Time-Parameters)与[执行预算](https://ziglang.org/documentation/0.15.2/#setEvalBranchQuota)展示了类型计算的能力和执行开销。先验证有限查询。
 - [BSV 的 SizeOf](https://csg.csail.mit.edu/6.375/6_375_2019_www/resources/bsv-reference-guide.pdf#page=125)区分类型和数值，[Clash 的递归展开限制](https://docs.clash-lang.org/compiler-user-guide/developing-hardware/limitations.html)说明已知输入规模不等于可控的编译开销。

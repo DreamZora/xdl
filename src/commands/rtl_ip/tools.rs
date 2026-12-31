@@ -18,7 +18,7 @@ impl Drop for Work<'_> {
 impl<'a> Work<'a> {
     pub fn new(args: &'a Args, sources: &[Vec<u8>]) -> Result<Self, String> {
         let dir = std::env::temp_dir().join(format!(
-            "xdl-ip-{}-{}",
+            "xumi-ip-{}-{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)

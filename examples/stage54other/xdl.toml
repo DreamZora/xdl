@@ -1,5 +1,0 @@
-version = 1
-top = "StatusMux"
-source = "StatusMux.xdl"
-extensions = ["../../extensions/xilinx/xc7"]
-tests = { select = "mux.jsonl" }

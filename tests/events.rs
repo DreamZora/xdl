@@ -1,11 +1,11 @@
-use xdl::{
+use xumi::{
     compile,
     ir::Design,
     sim::{EventInterpreter, Interpreter, Observed, Values},
 };
 
 fn design(text: &str) -> Design {
-    compile("events.xdl", text, &Default::default()).unwrap()
+    compile("events.xum", text, &Default::default()).unwrap()
 }
 
 fn pins(names: &str, bits: &str) -> Values {
@@ -28,7 +28,7 @@ fn outputs(names: &str, bits: &str) -> Observed {
 
 #[test]
 fn first_event_is_a_baseline_and_failed_input_does_not_consume_an_edge() {
-    let d = design(include_str!("../examples/clocks/phases.xdl"));
+    let d = design(include_str!("../examples/clocks/phases.xum"));
     let mut sim = EventInterpreter::new(&d).unwrap();
     let event = |s| pins("clk a b", s);
     assert_eq!(sim.event(&event("101")).unwrap(), outputs("a_q b_q", "xx"));
@@ -72,7 +72,7 @@ fn one_external_reset_releases_each_domain_on_its_own_edges() {
 
 #[test]
 fn uninitialized_release_chain_cannot_bypass_reset_or_advance_the_source() {
-    let d = design(include_str!("../examples/clocks/level.xdl"));
+    let d = design(include_str!("../examples/clocks/level.xum"));
     let mut sim = EventInterpreter::new(&d).unwrap();
     let event = |s| pins("clk_src clk_dst rst_src rst_dst_n data_in", s);
     sim.event(&event("01011")).unwrap();
@@ -147,10 +147,10 @@ fn unknown_is_tracked_per_bit_through_slices_logic_and_state() {
 #[test]
 fn implicit_steps_keep_the_synchronous_reset_contract() {
     for src in [
-        include_str!("../examples/clocks/both.xdl"),
-        include_str!("../examples/clocks/high.xdl"),
-        include_str!("../examples/clocks/phases.xdl"),
-        include_str!("../experiments/stage6b/fixtures/async_high.xdl"),
+        include_str!("../examples/clocks/both.xum"),
+        include_str!("../examples/clocks/high.xum"),
+        include_str!("../examples/clocks/phases.xum"),
+        include_str!("../experiments/stage6b/fixtures/async_high.xum"),
         "module R(in clk:clock,out q:bit @d){domain d=rising(clk) reset none
          sync d {reg s:bit next s=1 drive q=s}}",
     ] {

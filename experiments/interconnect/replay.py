@@ -105,10 +105,10 @@ def check_map(name, manifest, header):
         raise ValueError(f"{name}: incorrect project map")
     macros = {}
     for key, addr, size in entries:
-        macros[f"XDL_{key}_BASE"] = addr
-        macros[f"XDL_{key}_SIZE"] = size
+        macros[f"XUMI_{key}_BASE"] = addr
+        macros[f"XUMI_{key}_SIZE"] = size
     lines = header.splitlines()
-    if lines[:2] != ["#ifndef XDL_MAP_H", "#define XDL_MAP_H"] or lines[-1] != "#endif":
+    if lines[:2] != ["#ifndef XUMI_MAP_H", "#define XUMI_MAP_H"] or lines[-1] != "#endif":
         raise ValueError(f"{name}: broken include guard")
     for line in lines[2:-1]:
         define, key, value = line.split()

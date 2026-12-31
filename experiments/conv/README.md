@@ -1,6 +1,6 @@
 # N3 分块卷积
 
-[Conv](../../examples/conv/Conv.xdl) 用现有 XDL 描述双槽缓冲、4×4 计算阵列、四行累加器、独立写回与量化。每次同步复位后计算一层 7×9×3 输入、5 个 3×3 卷积核的有效卷积。外部按[地址表](feed/README.md)提供操作数。测试台按[空间坐标](reference/README.md)重新计算全部输出。设计边界和结果见[阶段报告](../../docs/stage-n3.md)。
+[Conv](../../examples/conv/Conv.xum) 用现有 Xumi 描述双槽缓冲、4×4 计算阵列、四行累加器、独立写回与量化。每次同步复位后计算一层 7×9×3 输入、5 个 3×3 卷积核的有效卷积。外部按[地址表](feed/README.md)提供操作数。测试台按[空间坐标](reference/README.md)重新计算全部输出。设计边界和结果见[阶段报告](../../docs/stage-n3.md)。
 
 ## 从仓库根运行
 
@@ -22,8 +22,8 @@ from pathlib import Path
 import subprocess
 work = Path("target/conv-demo")
 args = json.loads((work / "args.json").read_text())
-xdl = Path("target/release/xdl").resolve()
-subprocess.run([xdl, *args, "--emit", "sv", "-o", "Conv.sv"], cwd=work, check=True)
+xumi = Path("target/release/xumi").resolve()
+subprocess.run([xumi, *args, "--emit", "sv", "-o", "Conv.sv"], cwd=work, check=True)
 PY
 ```
 
@@ -36,7 +36,7 @@ PY
 ```sh
 cargo build --release --locked
 cargo build --release --locked --features llvm-orc --target-dir target/8b-orc
-python3 -m experiments.conv --jobs 4 --orc target/8b-orc/release/xdl \
+python3 -m experiments.conv --jobs 4 --orc target/8b-orc/release/xumi \
   --json target/n3/conv-full.json
 python3 -m experiments.conv.fault_matrix --jobs 4 --json target/n3/conv-faults.json
 ```

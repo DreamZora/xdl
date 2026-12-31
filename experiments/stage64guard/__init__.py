@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 import re
 
-from xdl_tools.coverage import decode, require, table
-from xdl_tools.replay import pack
+from xumi_tools.coverage import decode, require, table
+from xumi_tools.replay import pack
 from ..stage64flow import DUT
 
 HERE = Path(__file__).resolve().parent
@@ -119,7 +119,7 @@ def bind(stats, report):
             "invalid replay digest")
     require(inputs["vectors"] == stats["vectors"], "replay is for different vectors")
     counts = {k+"_clk": dict(edge="rising", checked=v) for k, v in stats["edges"].items()}
-    expected = dict(format="xdl-replay-v1", top=DUT.top, status="passed", functional_replay="passed",
+    expected = dict(format="xumi-replay-v1", top=DUT.top, status="passed", functional_replay="passed",
                     checked=stats["events"], events=stats["events"], warmup=0, binding="checked",
                     outputs=DUT.outputs, mismatches=0, clocks=counts,
                     pins=dict(checked=22, status="passed", mismatches=[]), first=None)

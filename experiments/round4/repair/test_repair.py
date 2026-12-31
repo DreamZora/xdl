@@ -12,7 +12,7 @@ from .freeze import freeze
 from .score import PHASES, TEMPLATE, delta, score
 
 ANSWERS = HERE/"answers"
-XDL = Path("target/release/xdl").resolve()
+XUMI = Path("target/release/xumi").resolve()
 
 
 def session(name):
@@ -72,7 +72,7 @@ class Repair(unittest.TestCase):
         self.assertEqual(tuple(scores), ORDER)
         for name in ORDER:
             task = name.split("-")[0]
-            record, base = session(name), material(task)
+            record, base = session(name), material(task, sealed=True)
             self.assertFalse(record["changed_tools"] or record["extra_files"])
             check, = record["checks"]
             self.assertEqual((check["phase"], check["feedback"]), ("before", "公开检查通过"))
@@ -82,7 +82,7 @@ class Repair(unittest.TestCase):
                 self.assertTrue(0 < check["tool_ns"] == sub["tool_ns"] <= previous < sub["elapsed_ns"] <= 300*10**9)
                 previous = sub["elapsed_ns"]
                 edits = {p.name: p.read_text() for p in (ANSWERS/name/phase).iterdir()}
-                self.assertEqual(edits.keys(), TEMPLATE[task])
+                self.assertEqual(edits.keys(), {Path(k).with_suffix(".xdl").name for k in TEMPLATE[task]})
                 answer = base | edits
                 hashes = {k: sha256(v.encode()).hexdigest() for k, v in answer.items()}
                 self.assertEqual(hashes, sub["sha256"])
@@ -95,19 +95,19 @@ class Repair(unittest.TestCase):
                 self.assertEqual(grades["trace_sha256"], scores[task+"-plain"]["first"]["trace_sha256"])
                 self.assertGreater(grades["score_wait_ns"], 0)
 
-    @unittest.skipUnless(XDL.is_file(), "build release for real simulation")
+    @unittest.skipUnless(XUMI.is_file(), "build release for real simulation")
     def test_partial_repairs_still_fail(self):
         failures = {
-            "Mask.xdl": "33 phase=after signal=strb", "Store.xdl": "417 phase=after signal=strb",
-            "Join.xdl": "5 phase=after signal=offer", "Slot.xdl": "3 phase=after signal=offer",
-            "Dot.xdl": "627 phase=after signal=row1", "Tile.xdl": "629 phase=after signal=row1",
-            "Cursor.xdl": "19 phase=before signal=done", "Readout.xdl": "4 phase=after signal=last",
+            "Mask.xum": "33 phase=after signal=strb", "Store.xum": "417 phase=after signal=strb",
+            "Join.xum": "5 phase=after signal=offer", "Slot.xum": "3 phase=after signal=offer",
+            "Dot.xum": "627 phase=after signal=row1", "Tile.xum": "629 phase=after signal=row1",
+            "Cursor.xum": "19 phase=before signal=done", "Readout.xum": "4 phase=after signal=last",
         }
         for task in MODULES:
             for filename in sorted(TEMPLATE[task]):
                 with self.subTest(task=task, fixed=filename):
                     draft = material(task)
-                    draft[filename] = (ANSWERS/(task+"-plain")/"first"/filename).read_text()
-                    report, _ = score(task, draft, XDL)
+                    draft[filename] = (ANSWERS/(task+"-plain")/"first"/Path(filename).with_suffix(".xdl")).read_text()
+                    report, _ = score(task, draft, XUMI)
                     self.assertEqual(report["result"], "mismatch", report)
                     self.assertIn("E_MISMATCH: sample "+failures[filename]+" ", report["error"])

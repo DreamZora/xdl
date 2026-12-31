@@ -51,11 +51,11 @@
 ```sh
 set -e
 python3 -m unittest discover -s experiments/stage82capture -t .
-xdl=target/release/xdl
-sha256sum "$xdl"
+xumi=target/release/xumi
+sha256sum "$xumi"
 work="$(mktemp -d)"
 for mode in initial modified; do
-  python3 -m experiments.stage82capture.check "$mode" --compiler "$xdl" \
+  python3 -m experiments.stage82capture.check "$mode" --compiler "$xumi" \
     --out "$work/$mode" --compare
 done
 ```

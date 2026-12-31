@@ -19,10 +19,10 @@ from ..stage46h.runner import EX, HERE as REF, IMPORT, LIB, MEMBERS, REVISION, s
 from ..syntax.verify_rtl import ROOT
 
 HERE = Path("experiments/stage50hw")
-LIBRARY = [LIB/f"{name}.xdl" for name in ("product", *MEMBERS)]
+LIBRARY = [LIB/f"{name}.xum" for name in ("product", *MEMBERS)]
 APPS = {c.name: c for c in apps()}
-SOURCES = {n: HERE / f"{n}.xdl" for n in (*APPS, "Products", "Nested")}
-OLD = dict(Fir5=EX/"Fir5.xdl", Products=EX/"Products.xdl", BlockAddress=HERE/"library/BlockAddress.xdl")
+SOURCES = {n: HERE / f"{n}.xum" for n in (*APPS, "Products", "Nested")}
+OLD = dict(Fir5=EX/"Fir5.xum", Products=EX/"Products.xum", BlockAddress=HERE/"library/BlockAddress.xum")
 PAIRS = [(1, 65), (65, 1), (3, 4), (8, 8), (8, 17), (17, 8), (64, 64), (65, 65)]
 
 
@@ -50,7 +50,7 @@ def inventory():
 
 
 def old_refusals(exe):
-    with TemporaryDirectory(prefix="xdl-50-old-") as tmp:
+    with TemporaryDirectory(prefix="xumi-50-old-") as tmp:
         work = Path(tmp)
         copy(work, [*LIBRARY, *SOURCES.values(), OLD["Products"]])
         result = {n: refusal(work, [exe, p], "E_CALL", "smul/2" if n in ("Fir5", "Nested") else "umul/2")
@@ -61,7 +61,7 @@ def old_refusals(exe):
 
 
 def library(exe, jit, case, quick=False):
-    with TemporaryDirectory(prefix="xdl-50-lib-") as tmp:
+    with TemporaryDirectory(prefix="xumi-50-lib-") as tmp:
         work = Path(tmp)
         files = [OLD[case.name], *LIBRARY]
         copy(work, files)

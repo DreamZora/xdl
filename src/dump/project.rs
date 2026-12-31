@@ -106,9 +106,9 @@ impl Build {
             }
         }
         result["format"] = json!(if super::signed_words(design) {
-            "xdl-signature-v2"
+            "xumi-signature-v2"
         } else {
-            "xdl-signature-v1"
+            "xumi-signature-v1"
         });
         #[cfg(feature = "named-data")]
         if let Some(layouts) = &self.definitions[symbol].type_arguments {
@@ -157,11 +157,11 @@ impl Build {
         }
         let signed = definitions
             .values()
-            .any(|item| item["format"] == "xdl-ir-v2");
+            .any(|item| item["format"] == "xumi-ir-v2");
         let format = if signed {
-            "xdl-project-v2"
+            "xumi-project-v2"
         } else {
-            "xdl-project-v1"
+            "xumi-project-v1"
         };
         let mut result = json!({"format": format, "top": self.top});
         result["definitions"] = Value::Object(definitions);

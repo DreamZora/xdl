@@ -42,8 +42,8 @@ def exercise(client, work):
         root = work / side
         root.mkdir()
         (root / LEAF).write_text(text)
-        args = [COMPILER, client.root / "readout.xdl", "--lib", root / LEAF,
-                "--lib", client.root / "activity.xdl", "-P", "W=7"]
+        args = [COMPILER, client.root / "readout.xum", "--lib", root / LEAF,
+                "--lib", client.root / "activity.xum", "-P", "W=7"]
         measured = measure(root, args)
         require(not measured["warnings"], measured)
         result = replay(root, args, case)

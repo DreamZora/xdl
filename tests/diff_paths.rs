@@ -1,10 +1,10 @@
-//! Black-box checks for the structural metrics in xdl diff --json.
+//! Black-box checks for the structural metrics in xumi diff --json.
 use serde_json::{json, Value};
 use std::fs;
 use std::process::Command;
 
 fn compare(args: &[&str]) -> Value {
-    let output = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let output = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .arg("diff")
         .args(args)
         .arg("--json")
@@ -20,10 +20,10 @@ fn compare(args: &[&str]) -> Value {
 
 #[test]
 fn shared_steps_count_twice_and_mixed_ages_are_unknown() {
-    let dir = std::env::temp_dir().join(format!("xdl-diff-paths-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("xumi-diff-paths-{}", std::process::id()));
     fs::create_dir(&dir).unwrap();
-    let top = dir.join("pipeline.xdl");
-    let leaf = dir.join("stage.xdl");
+    let top = dir.join("pipeline.xum");
+    let leaf = dir.join("stage.xum");
     fs::write(
         &top,
         "module pipeline(in c:clock,in rst:bit,in d:uint[4],in sel:bit,
@@ -70,7 +70,7 @@ fn shared_steps_count_twice_and_mixed_ages_are_unknown() {
 
 #[test]
 fn feedback_and_crossings_do_not_imply_fixed_delivery() {
-    let diff = compare(&["examples/counter/next.xdl", "examples/clocks/level.xdl"]);
+    let diff = compare(&["examples/counter/next.xum", "examples/clocks/level.xum"]);
     assert_eq!(diff["old"]["outputs"]["value"]["latency"], Value::Null);
     let new = &diff["new"];
     assert_eq!(new["metrics"]["register_bits"], 1);
@@ -83,8 +83,8 @@ fn feedback_and_crossings_do_not_imply_fixed_delivery() {
 #[test]
 fn separate_memory_words_read_state_and_latches() {
     let diff = compare(&[
-        "examples/storage/ram.xdl",
-        "examples/storage/rom.xdl",
+        "examples/storage/ram.xum",
+        "examples/storage/rom.xum",
         "--new",
         "--image",
         "CODE=examples/storage/rom.hex",
@@ -97,7 +97,7 @@ fn separate_memory_words_read_state_and_latches() {
     let rom = &diff["new"]["metrics"];
     assert_eq!(rom["rom_bits"], 24);
     assert_eq!(rom["read_register_bits"], 0);
-    let latch = compare(&["examples/clocks/high.xdl", "examples/clocks/low.xdl"]);
+    let latch = compare(&["examples/clocks/high.xum", "examples/clocks/low.xum"]);
     assert_eq!(latch["old"]["metrics"]["latch_bits"], 1);
     assert_eq!(latch["old"]["outputs"]["q"]["latency"], Value::Null);
 }

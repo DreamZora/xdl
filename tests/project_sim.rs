@@ -1,5 +1,5 @@
 use std::collections::BTreeMap;
-use xdl::{
+use xumi::{
     ir::Role,
     project::{Build, Project},
     sim::{EventInterpreter, Interpreter, Values},
@@ -9,10 +9,10 @@ fn project(top: &str, child: &str) -> Build {
     Project::default()
         .build(
             &BTreeMap::from([
-                ("top.xdl".into(), top.into()),
-                ("leaf.xdl".into(), child.into()),
+                ("top.xum".into(), top.into()),
+                ("leaf.xum".into(), child.into()),
             ]),
-            "top.xdl",
+            "top.xum",
             &Default::default(),
         )
         .unwrap()
@@ -35,7 +35,7 @@ fn sibling_and_parent_registers_all_sample_the_old_state() {
                 drive taps=cat(a.q,cat(b.q,last))
             }
         }",
-        include_str!("../examples/clocks/falling.xdl"),
+        include_str!("../examples/clocks/falling.xum"),
     );
     // The two instances share a definition, never mutable state.
     assert_eq!(build.definitions.len(), 2);
@@ -75,7 +75,7 @@ fn combinational_calls_resolve_previous_lets_and_keep_operator_widths() {
             drive y=b.sum_out
             drive z=b.carry
         }",
-        include_str!("../examples/adder/next.xdl"),
+        include_str!("../examples/adder/next.xum"),
     );
     let model = build.simulation_design().unwrap();
     let mut sim = Interpreter::new(&model).unwrap();
@@ -159,7 +159,7 @@ fn oversized_child_value_points_to_the_child_definition() {
     );
     let error = build.simulation_design().unwrap_err();
     assert_eq!(error.code, "E_TARGET");
-    assert_eq!(error.source.as_deref(), Some("leaf.xdl"));
+    assert_eq!(error.source.as_deref(), Some("leaf.xum"));
     assert_eq!(error.at.line, 3);
     assert!(error.message.contains("Wide"));
 }

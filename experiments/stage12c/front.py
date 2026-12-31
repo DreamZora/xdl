@@ -15,8 +15,8 @@ def location(error):
 
 
 def reject(work, binary, text, *args):
-    (work / "input.xdl").write_text(text)
-    return front.rejection(invoke(work, [binary, "input.xdl", *args], "--emit", "ir"), text)
+    (work / "input.xum").write_text(text)
+    return front.rejection(invoke(work, [binary, "input.xum", *args], "--emit", "ir"), text)
 
 
 def types(work, args):
@@ -31,7 +31,7 @@ def types(work, args):
             raise ValueError(f"{name} changed the original rejection: {old} -> {new}")
         if name == "untyped" and "typed branch" not in new["message"]:
             raise ValueError(new)
-        result = invoke(work, [args.candidate, "input.xdl"], "--emit", "ir")
+        result = invoke(work, [args.candidate, "input.xum"], "--emit", "ir")
         # The historical trial also recognized suffixes. This one rejects the
         # first suffixed token even when the enclosing declaration is typed.
         suffix = re.search(r"\b\d[\d_]*[su]\w*", binding)
@@ -48,7 +48,7 @@ def types(work, args):
             candidate = wire["type"]
         results[name] = dict(binding=binding, baseline=old, default=new, candidate=candidate)
 
-    typed = files_for("typed", 4, False)["Strip.xdl"]
+    typed = files_for("typed", 4, False)["Strip.xum"]
     for key, source, width, code, token in [
         ("stale", edit(typed, "stride: uint[W]", "stride: uint[4]"), 5, "E_TYPE", "+%"),
         ("bias", edit(typed, "2045", "2048"), 4, "E_RANGE", "2048"),
@@ -64,12 +64,12 @@ def types(work, args):
 def reserved(work, args):
     results = {}
     cases = [(key, names.load(key), *case[:4]) for key, case in names.CASES.items()]
-    strip = files_for("explicit", 4, False)["Strip.xdl"]
+    strip = files_for("explicit", 4, False)["Strip.xum"]
     cases.extend([("step", strip, "advance_in", "step", 3, 36),
                   ("pos", strip, "phase_q", "pos", 8, 13)])
-    (work / "CordicShift.xdl").write_text(names.load("dsp/CordicShift"))
+    (work / "CordicShift.xum").write_text(names.load("dsp/CordicShift"))
     for key, text, original, word, line, column in cases:
-        libs = ["--lib", "CordicShift.xdl"] if key == "dsp/Cordic" else []
+        libs = ["--lib", "CordicShift.xum"] if key == "dsp/Cordic" else []
         bad = names.conflict(text, original, word)
         old = reject(work, args.baseline, bad, *libs)
         new = reject(work, args.compiler, bad, *libs)
@@ -81,8 +81,8 @@ def reserved(work, args):
         # binding and the columns that moved with it.
         graphs = []
         for spelling in (original, word + "_data"):
-            (work / "input.xdl").write_text(names.conflict(text, original, spelling))
-            result = invoke(work, [args.compiler, "input.xdl", *libs], "--emit", "ir")
+            (work / "input.xum").write_text(names.conflict(text, original, spelling))
+            result = invoke(work, [args.compiler, "input.xum", *libs], "--emit", "ir")
             ir = json.loads(success(result))
             graphs.append(names.normalized(ir, spelling, ir["top"] if libs else ir["module"]))
         if graphs[0] != graphs[1]:

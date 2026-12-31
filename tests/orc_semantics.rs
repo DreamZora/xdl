@@ -2,12 +2,12 @@
 //! Independent arithmetic and edge oracles for the public ORC replay API.
 use num_bigint::BigUint;
 use std::collections::BTreeMap;
-use xdl::{
+use xumi::{
     project::{Build, Project},
     sim::Values,
 };
 
-const COUNTER: &str = include_str!("../examples/counter/next.xdl");
+const COUNTER: &str = include_str!("../examples/counter/next.xum");
 
 fn pins<const N: usize>(pairs: [(&str, u128); N]) -> Values {
     pairs
@@ -17,9 +17,9 @@ fn pins<const N: usize>(pairs: [(&str, u128); N]) -> Values {
 }
 
 fn build(source: &str, params: Values) -> Build {
-    let files = BTreeMap::from([("top.xdl".into(), source.into())]);
+    let files = BTreeMap::from([("top.xum".into(), source.into())]);
     Project::default()
-        .build(&files, "top.xdl", &params)
+        .build(&files, "top.xum", &params)
         .unwrap()
 }
 
@@ -338,11 +338,11 @@ fn carry_and_concatenation_require_a_wider_internal_word() {
 #[test]
 fn unsupported_clocks_and_latches_stay_on_the_explicit_event_path() {
     for source in [
-        include_str!("../examples/clocks/both.xdl"),
-        include_str!("../examples/clocks/phases.xdl"),
-        include_str!("../examples/clocks/level.xdl"),
-        include_str!("../examples/clocks/high.xdl"),
-        include_str!("../examples/clocks/low.xdl"),
+        include_str!("../examples/clocks/both.xum"),
+        include_str!("../examples/clocks/phases.xum"),
+        include_str!("../examples/clocks/level.xum"),
+        include_str!("../examples/clocks/high.xum"),
+        include_str!("../examples/clocks/low.xum"),
         "module T(in c:clock, in r:reset, in x:bit @d, out q:bit @d){
             domain d=rising(c) reset async high(r)
             sync d { reg v:bit=0 next v=x drive q=v }

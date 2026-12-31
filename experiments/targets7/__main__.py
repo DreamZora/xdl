@@ -10,7 +10,7 @@ from .archive import check, read
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--libs", type=Path)
-    ap.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    ap.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     ap.add_argument("--out", type=Path, default=Path("target/targets7"))
     ap.add_argument("--check", type=Path, nargs="?", const=HERE/"evidence")
     args = ap.parse_args()

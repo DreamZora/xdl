@@ -8,13 +8,13 @@
 
 ```sh
 cargo build --release --locked
-target/release/xdl examples/hierarchy/Pair.xdl \
-  --lib examples/hierarchy/Lane.xdl --lib examples/counter/next.xdl \
-  --timing examples/timing/Pair.xdlt --timing examples/timing/wide.xdlt \
+target/release/xumi examples/hierarchy/Pair.xum \
+  --lib examples/hierarchy/Lane.xum --lib examples/counter/next.xum \
+  --timing examples/timing/Pair.xumt --timing examples/timing/wide.xumt \
   --emit timing
 ```
 
-[板文件](../examples/timing/Pair.xdlt)给出时钟和两个端口的预算。[宽路文件](../examples/timing/wide.xdlt)只约束 `Pair.wide`。命令输出 `xdl-timing-v1` JSON，时间统一为精确的纳秒字符串。
+[板文件](../examples/timing/Pair.xumt)给出时钟和两个端口的预算。[宽路文件](../examples/timing/wide.xumt)只约束 `Pair.wide`。命令输出 `xumi-timing-v1` JSON，时间统一为精确的纳秒字符串。
 
 | 字段 | 默认 W = 8 的预期 |
 | --- | --- |
@@ -31,14 +31,14 @@ target/release/xdl examples/hierarchy/Pair.xdl \
 以下命令只改一份临时文件，预期退出码为 1。
 
 ```sh
-sed 's/10ns/20ns/' examples/timing/wide.xdlt > target/wrong-wide.xdlt
-target/release/xdl examples/hierarchy/Pair.xdl \
-  --lib examples/hierarchy/Lane.xdl --lib examples/counter/next.xdl \
-  --timing examples/timing/Pair.xdlt --timing target/wrong-wide.xdlt \
+sed 's/10ns/20ns/' examples/timing/wide.xumt > target/wrong-wide.xumt
+target/release/xumi examples/hierarchy/Pair.xum \
+  --lib examples/hierarchy/Lane.xum --lib examples/counter/next.xum \
+  --timing examples/timing/Pair.xumt --timing target/wrong-wide.xumt \
   --emit timing
 ```
 
-`E_TIMING_CONFLICT` 指向 `wrong-wide.xdlt:2:5`。要求 20 ns 的 `Pair.wide.clk` 来自 `Pair.xdl:8:14` 调用的 `Lane$W$16`。实际 10 ns 主钟在 `Pair.xdlt:2:5`。窄路仍接原来的主钟。若多处同时失配，按实例源码顺序深度优先报告首错。
+`E_TIMING_CONFLICT` 指向 `wrong-wide.xumt:2:5`。要求 20 ns 的 `Pair.wide.clk` 来自 `Pair.xum:8:14` 调用的 `Lane$W$16`。实际 10 ns 主钟在 `Pair.xumt:2:5`。窄路仍接原来的主钟。若多处同时失配，按实例源码顺序深度优先报告首错。
 
 - 顶层时钟输入才能创建主钟。多份顶层声明须波形相等，省略波形时沿用 [6c 的 50% 默认值](stage-6c.md)。没有主钟时，单纯的时钟输入列入 `unconstrained_clocks`。若有下游要求或 I/O 引用则报 `E_TIMING_TARGET`。
 - 子模块的 `@period`、`timing clock`、`require hz(…) == frequency(…)` 以及外置要求都沿实际时钟连线回溯。只写周期或频率就只检查周期，沿用上游波形。显式写出上升和下降位置才同时检查波形。子模块的 `hz(W)` 按该实例的实参求值，报告给出操作数、频率和参数或常量的定义位置。
@@ -58,9 +58,9 @@ target/release/xdl examples/hierarchy/Pair.xdl \
 | 改错实例周期，再恢复到上次成功输入 | 错误请求不发布快照。恢复后可复用之前的硬件和时序结果 |
 | 改顶层使能或位宽 | 从原始工程分别修改，重建 1 或 3 份定义。两次都重查时序，位宽随特化更新 |
 
-硬件缓存按 XDL 路径、文本和依赖失效。修改内联约束也会使所属源文件失效。外置文件按路径和完整文本排序去重，调换加载次序不改变结果。当前只缓存最近成功的工程快照，单个外置文件变化后会重新绑定整个工程。所有输出模式都先检查显式约束。
+硬件缓存按 Xumi 路径、文本和依赖失效。修改内联约束也会使所属源文件失效。外置文件按路径和完整文本排序去重，调换加载次序不改变结果。当前只缓存最近成功的工程快照，单个外置文件变化后会重新绑定整个工程。所有输出模式都先检查显式约束。
 
-**Rust 库调用有变更。** `Project::build_with_timing` 返回的 `Build` 通过 `build.timing` 和 `build.timing_json()` 提供工程时序。共享的 `definitions` 存放 `Arc<Definition>`，`build.root()` 返回 `&Definition`。原先经 `build.root().timing` 取时序的调用方需迁移。单模块 `xdl::compile_with_timing` 仍返回 `Compilation`。`Project::build_profiled` 另返回硬件和时序两个耗时。
+**Rust 库调用有变更。** `Project::build_with_timing` 返回的 `Build` 通过 `build.timing` 和 `build.timing_json()` 提供工程时序。共享的 `definitions` 存放 `Arc<Definition>`，`build.root()` 返回 `&Definition`。原先经 `build.root().timing` 取时序的调用方需迁移。单模块 `xumi::compile_with_timing` 仍返回 `Compilation`。`Project::build_profiled` 另返回硬件和时序两个耗时。
 
 ## 验收结果
 
@@ -111,18 +111,18 @@ cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --all-targets
 cargo build --locked --release
 python3 -m unittest discover -s experiments/stage7b -t .
-python3 -m experiments.stage7b --compiler target/release/xdl --json target/7b-release.json
+python3 -m experiments.stage7b --compiler target/release/xumi --json target/7b-release.json
 ```
 
 静态版及计时示例在 Linux x86-64 上构建。CPU 编号按本机可用核心调整。延迟测试使用 `ad656e2d5bcb` 的[脚本](../experiments/stage7b/latency.py)。
 
 ```sh
 RUSTFLAGS="-C target-feature=+crt-static" cargo build --locked --release \
-  --target x86_64-unknown-linux-gnu --bin xdl --example measure_timing --example measure_project
+  --target x86_64-unknown-linux-gnu --bin xumi --example measure_timing --example measure_project
 out=target/stage7b
 mkdir -p "$out"
 dir=target/x86_64-unknown-linux-gnu/release
-bin="$dir/xdl"
+bin="$dir/xumi"
 python3 -m experiments.stage7b --compiler "$bin" --json "$out/static.json"
 taskset -c 13 "$dir/examples/measure_timing" > "$out/timing.csv"
 taskset -c 13 "$dir/examples/measure_project" > "$out/project.csv"
@@ -132,8 +132,8 @@ taskset -c 13 python3 -m experiments.stage7b.latency --compiler "$bin" --csv "$o
 复测峰值时沿用上面的变量。GNU time 的 `%M` 按 KiB 输出。
 
 ```sh
-set -- examples/hierarchy/Pair.xdl --lib examples/hierarchy/Lane.xdl \
-  --lib examples/counter/next.xdl --timing examples/timing/Pair.xdlt --timing examples/timing/wide.xdlt
+set -- examples/hierarchy/Pair.xum --lib examples/hierarchy/Lane.xum \
+  --lib examples/counter/next.xum --timing examples/timing/Pair.xumt --timing examples/timing/wide.xumt
 env -i PATH= /usr/bin/time -f 'cli,%M' "$bin" "$@" --emit timing > "$out/report.json"
 printf '%s\n' '{"emit":"timing"}' '{"emit":"timing"}' | \
   env -i PATH= /usr/bin/time -f 'session,%M' "$bin" "$@" --session > "$out/replies.jsonl"

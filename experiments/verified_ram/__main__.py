@@ -1,10 +1,10 @@
-"""Rebuild HX1K hard RAM, from the selected XDL executable through bitstream replay."""
+"""Rebuild HX1K hard RAM, from the selected Xumi executable through bitstream replay."""
 import argparse
 import json
 from pathlib import Path
 import subprocess
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage11.flow import MANIFEST, resolve, tools
 from ..stage33b.__main__ import digest, run
 from ..stage36a.audit import elaborated

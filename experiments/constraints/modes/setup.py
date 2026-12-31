@@ -18,8 +18,8 @@ def prepare_project(root, compiler, libs, output):
     require(target.device.config["map_corner"] == TYP, "unexpected mapping corner")
     isolated = root / "peripheral"
     shutil.copytree(work, isolated)
-    shutil.copyfile(HERE / "peripheral.xdlt", isolated / "peripheral.xdlt")
-    io = export(isolated, compiler, inputs | {"timing": ["p10.xdlt", "peripheral.xdlt"]}, target, False)
+    shutil.copyfile(HERE / "peripheral.xumt", isolated / "peripheral.xumt")
+    io = export(isolated, compiler, inputs | {"timing": ["p10.xumt", "peripheral.xumt"]}, target, False)
     speed = json.loads((work / "tight.netmap").read_text())
     report = dict(project=inputs, driver=config, modes={})
     for mode, path, stem, snapshot in (("control", work, "base", base), ("speed", work, "tight", speed),

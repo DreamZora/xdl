@@ -1,4 +1,4 @@
-//! The on-disk request is shared with xdl_tools.process, including its
+//! The on-disk request is shared with xumi_tools.process, including its
 //! negative signal return codes. A replay always gets a fresh sibling.
 use super::{diagnostic, duration, supervisor, Observation};
 use serde::{Deserialize, Serialize};
@@ -11,12 +11,12 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
 const USAGE: &str =
-    "Usage: xdl process run --records DIR [--directory DIR] [--input NAME]... [--output NAME]...
+    "Usage: xumi process run --records DIR [--directory DIR] [--input NAME]... [--output NAME]...
                        [--runtime-file PATH]... [--expected-stdout TEXT] [--time-report NAME]
                        [--sample-resources] [--timeout SECONDS] -- TOOL_PATH [ARG...]
-       xdl process replay RECORD [--timeout SECONDS]
-       xdl process verify RECORD
-       xdl process publish RECORD NEW_DIRECTORY
+       xumi process replay RECORD [--timeout SECONDS]
+       xumi process verify RECORD
+       xumi process publish RECORD NEW_DIRECTORY
 Run only trusted local tools and replay only trusted records. Linux with procfs required.
 Inputs and outputs must be distinct local filenames. TOOL_PATH is relative to the caller;
 no PATH search. Timeout defaults to 30 s. No shell expansion or automatic retry.";
@@ -24,7 +24,7 @@ no PATH search. Timeout defaults to 30 s. No shell expansion or automatic retry.
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 type Hashes = BTreeMap<String, String>;
 
-const FORMAT: &str = "xdl-process-v1";
+const FORMAT: &str = "xumi-process-v1";
 const EVIDENCE: [&str; 5] = [
     "request.json",
     "observation.json",

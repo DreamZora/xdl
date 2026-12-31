@@ -1,16 +1,16 @@
 //! A const fn can size a module but can never observe hardware state.
 use num_bigint::BigUint;
 use std::collections::BTreeMap;
-use xdl::{compile, ir::Op, sim::Interpreter};
+use xumi::{compile, ir::Op, sim::Interpreter};
 
-fn error(text: &str, code: &str) -> xdl::Error {
-    let e = compile("test.xdl", text, &BTreeMap::new()).unwrap_err();
+fn error(text: &str, code: &str) -> xumi::Error {
+    let e = compile("test.xum", text, &BTreeMap::new()).unwrap_err();
     assert_eq!(e.code, code, "{e:?}");
     e
 }
 
 fn value(text: &str, n: u32) -> BigUint {
-    let d = compile("test.xdl", text, &BTreeMap::from([("N".into(), n.into())])).unwrap();
+    let d = compile("test.xum", text, &BTreeMap::from([("N".into(), n.into())])).unwrap();
     assert!(d.nodes.iter().all(|node| matches!(node.op, Op::Const(_))));
     Interpreter::new(&d)
         .unwrap()

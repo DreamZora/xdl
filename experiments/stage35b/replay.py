@@ -5,7 +5,7 @@ import shutil
 
 from experiments.stage30c import oracle, vectors
 from experiments.stage30c.measure import run
-from xdl_tools.timing import require
+from xumi_tools.timing import require
 from . import HERE, source
 
 
@@ -21,7 +21,7 @@ def simulate(work, compiler, design, width, delay, broken):
               for value in values+[0]*delay for clk in (0, 1)]
     file = design+".jsonl"
     (work/file).write_text("".join(json.dumps(row)+"\n" for row in stream))
-    result = run(work, compiler, design+".xdl", "--events", file, "--batch-size", "128")
+    result = run(work, compiler, design+".xum", "--events", file, "--batch-size", "128")
     rows = [json.loads(line) for line in result.splitlines()]
     require(rows.pop() == dict(status="ok", events=len(stream), checked=0, engine="interpreter")
             and len(rows) == len(stream), "E_REPLAY", design)
@@ -71,9 +71,9 @@ def replay(work, compiler, width, radix, fused, delay, fmt):
     (work/"vectors.txt").write_text(test_data(width))
     checked = simulate(work, compiler, "Probe", width, delay, False)
     prove(work, "design.il", width, delay, False)
-    (work/"Early.xdl").write_text(source(width, radix, fused, early=True))
+    (work/"Early.xum").write_text(source(width, radix, fused, early=True))
     wrong = simulate(work, compiler, "Early", width, delay, True)
-    (work/"early.il").write_text(run(work, compiler, "Early.xdl", "--emit", fmt))
+    (work/"early.il").write_text(run(work, compiler, "Early.xum", "--emit", fmt))
     prove(work, "early.il", width, delay, True)
     run(work, "yosys", "-q", "-p", "read_liberty -ignore_miss_func map.lib; write_verilog -noattr cells.v")
     run(work, "iverilog", "-g2001", "-tnull", "cells.v", "mapped.v")

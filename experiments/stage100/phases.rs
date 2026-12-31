@@ -9,7 +9,7 @@ fn main() {
         ("mac", [("W", 9u32), ("S", 4), ("L", 2)]),
         ("fifo", [("W", 17), ("D", 3), ("POLICY", 2)]),
     ] {
-        let path = format!("experiments/stage94/xdl/{case}.xdl");
+        let path = format!("experiments/stage94/xumi/{case}.xum");
         let text = fs::read_to_string(&path).unwrap();
         let args = BTreeMap::from(params.map(|(k, v)| (k.to_owned(), v.into())));
         let full = dump(&compile(&path, &text, &args).unwrap());

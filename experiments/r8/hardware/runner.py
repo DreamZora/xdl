@@ -21,7 +21,7 @@ FILES = dict(sv="input.sv", v="input.v", rtlil="word.il", gates="bit.il")
 
 
 def tools(compiler):
-    return dict(xdl=version(compiler, "--version"), compiler_sha256=digest(compiler),
+    return dict(xumi=version(compiler, "--version"), compiler_sha256=digest(compiler),
                 yosys=version("yosys", "-V"), iverilog=version("iverilog", "-V"), vvp=version("vvp", "-V"))
 
 
@@ -106,8 +106,8 @@ def synthesize(folder, graph, target):
     check_ports(original[TOP], INPUTS, OUTPUTS)
     for domain, clock in CLOCKS.items():
         top = original[TOP]
-        release = top["netnames"][f"xdl${domain}$release"]["bits"]
-        reset = top["netnames"][f"xdl${domain}$reset"]["bits"]
+        release = top["netnames"][f"xumi${domain}$release"]["bits"]
+        reset = top["netnames"][f"xumi${domain}$reset"]["bits"]
         if (len(set(release)) != 2 or release[1:] != reset
                 or any(type(bit) is not int for bit in release)):
             raise ValueError(f"{clock}: wrong reset release chain")

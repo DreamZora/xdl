@@ -96,15 +96,15 @@ def simulate(work, name, top, inventory, rows, ledger, tiles, parallel):
                 partial=partial, reads=reads)
 
 
-def physical(work, compiler, xdl, parallel):
+def physical(work, compiler, xumi, parallel):
     work.mkdir()
-    top = xdl.stem
+    top = xumi.stem
     rows, ledger, stats = palette(256, parallel)
     require(stats["unknown"] == 0, "read before initialization")
-    diff = check_model(work, [compiler, xdl], rows, OUTPUTS)
+    diff = check_model(work, [compiler, xumi], rows, OUTPUTS)
     require(not diff, (top, diff))
     pin_count = prepare(work, rows)
-    run(work, compiler, xdl, "--emit", "rtlil", "-o", "words.il")
+    run(work, compiler, xumi, "--emit", "rtlil", "-o", "words.il")
     run(work, "yosys", "-qp", "read_rtlil words.il; synth_ice40 -device hx -nocarry "
         "-json mapped.json; check -assert; write_verilog -noattr mapped.v")
     mapped = count(cells(work / "mapped.json", top))

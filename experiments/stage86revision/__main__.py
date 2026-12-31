@@ -5,8 +5,8 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import decode, require
-from xdl_tools.project import digest, encoded
+from xumi_tools.coverage import decode, require
+from xumi_tools.project import digest, encoded
 from ..stage86edits import sha, wire
 from ..stage86edges.__main__ import compilers
 from ..stage86first import PATCH

@@ -9,7 +9,7 @@ struct Fixture(PathBuf);
 
 impl Fixture {
     fn new(label: &str, files: &[(&str, &str)]) -> Self {
-        let dir = std::env::temp_dir().join(format!("xdl-graph-{}-{label}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("xumi-graph-{}-{label}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         let p = Self(dir);
         for (name, source) in files {
@@ -21,14 +21,14 @@ impl Fixture {
     }
 
     fn command(&self) -> Command {
-        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xdl"));
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xumi"));
         cmd.current_dir(&self.0).env_clear();
         cmd
     }
 
     fn graph(&self, libs: &[&str], owners: &[(&str, &str)]) -> Value {
         let request = json!({
-            "version":1, "top":"Top.xdl", "libs":libs, "library_roots":["lib"],
+            "version":1, "top":"Top.xum", "libs":libs, "library_roots":["lib"],
             "emit":["sources","source-graph"]
         });
         let mut child = self
@@ -45,7 +45,7 @@ impl Fixture {
 
         for target in ["sources", "source-graph"] {
             let mut cmd = self.command();
-            cmd.args(["Top.xdl", "--library-root", "lib", "--emit", target]);
+            cmd.args(["Top.xum", "--library-root", "lib", "--emit", target]);
             for path in libs {
                 cmd.args(["--lib", path]);
             }
@@ -56,9 +56,9 @@ impl Fixture {
         }
         let legacy = &reply["artifacts"]["sources"];
         let graph = &reply["artifacts"]["source-graph"];
-        assert_eq!(legacy["format"], "xdl-sources-v1");
+        assert_eq!(legacy["format"], "xumi-sources-v1");
         assert!(legacy.get("relative_bindings").is_none());
-        assert_eq!(graph["format"], "xdl-source-graph-v1");
+        assert_eq!(graph["format"], "xumi-source-graph-v1");
         assert!(graph["bindings"].is_array() && graph["relative_bindings"].is_array());
         if graph["bindings"] == json!([]) {
             assert!(legacy.get("bindings").is_none());
@@ -93,7 +93,7 @@ impl Drop for Fixture {
 fn standalone_modules_have_two_empty_edge_lists() {
     let p = Fixture::new(
         "standalone",
-        &[("Top.xdl", "module Top(in d:bit,out y:bit) { drive y=d }")],
+        &[("Top.xum", "module Top(in d:bit,out y:bit) { drive y=d }")],
     );
     let graph = p.graph(&[], &[]);
     assert_eq!(graph["files"].as_array().unwrap().len(), 1);
@@ -101,8 +101,8 @@ fn standalone_modules_have_two_empty_edge_lists() {
     assert_eq!(graph["relative_bindings"], json!([]));
 }
 
-const LEFT: &str = "lib/math/left.xdl";
-const RIGHT: &str = "lib/math/right.xdl";
+const LEFT: &str = "lib/math/left.xum";
+const RIGHT: &str = "lib/math/right.xum";
 const CELL: &str = "module Cell(in d:bit,out y:bit) { drive y=d }";
 
 #[test]
@@ -111,20 +111,20 @@ fn a_relative_import_owns_members_without_a_logical_key() {
         "relative",
         &[
             (
-                "Top.xdl",
-                r#"import Math from "lib/./math/left.xdl"
+                "Top.xum",
+                r#"import Math from "lib/./math/left.xum"
 module Top(in d:bit,out y:bit) { inst u=Math.Cell(d=d) drive y=u.y }"#,
             ),
-            (LEFT, r#"library Math { export Cell from "Cell.xdl" }"#),
-            ("lib/math/Cell.xdl", CELL),
+            (LEFT, r#"library Math { export Cell from "Cell.xum" }"#),
+            ("lib/math/Cell.xum", CELL),
         ],
     );
-    let graph = p.graph(&[], &[("lib/math/Cell.xdl", LEFT)]);
+    let graph = p.graph(&[], &[("lib/math/Cell.xum", LEFT)]);
     assert_eq!(graph["bindings"], json!([]));
     assert_eq!(
         graph["relative_bindings"],
         json!([{
-            "source":"Top.xdl", "local":"Math", "path":LEFT,
+            "source":"Top.xum", "local":"Math", "path":LEFT,
             "library":"Math", "line":1, "column":18
         }])
     );
@@ -139,20 +139,20 @@ fn a_logical_import_does_not_create_a_relative_edge() {
         "logical",
         &[
             (
-                "Top.xdl",
+                "Top.xum",
                 r#"import math.left
 module Top(in d:bit,out y:bit) { inst u=left.Cell(d=d) drive y=u.y }"#,
             ),
-            (LEFT, r#"library Math { export Cell from "Cell.xdl" }"#),
-            ("lib/math/Cell.xdl", CELL),
+            (LEFT, r#"library Math { export Cell from "Cell.xum" }"#),
+            ("lib/math/Cell.xum", CELL),
         ],
     );
-    let graph = p.graph(&[], &[("lib/math/Cell.xdl", LEFT)]);
+    let graph = p.graph(&[], &[("lib/math/Cell.xum", LEFT)]);
     assert_eq!(graph["relative_bindings"], json!([]));
     assert_eq!(
         graph["bindings"],
         json!([{
-            "source":"Top.xdl", "local":"left", "path":LEFT, "key":"math.left",
+            "source":"Top.xum", "local":"left", "path":LEFT, "key":"math.left",
             "library":"Math", "line":1, "column":8
         }])
     );
@@ -160,7 +160,7 @@ module Top(in d:bit,out y:bit) { inst u=left.Cell(d=d) drive y=u.y }"#,
         if row["library"] == "Math" {
             assert_eq!(row["key"], "math.left");
         } else {
-            assert_eq!(row["path"], "Top.xdl");
+            assert_eq!(row["path"], "Top.xum");
             assert!(row.get("key").is_none());
         }
     }
@@ -172,7 +172,7 @@ fn an_index_with_a_logical_key_keeps_its_relative_import_site() {
         "mixed",
         &[
             (
-                "Top.xdl",
+                "Top.xum",
                 r#"import math.left as A
 import math.right as B
 module Top(in d:bit,out y:bit) {
@@ -183,47 +183,47 @@ module Top(in d:bit,out y:bit) {
 }"#,
             ),
             (
-                "src/Helper.xdl",
+                "src/Helper.xum",
                 r#"// Same left index through a relative import.
-import Math from "../lib/math/left.xdl"
+import Math from "../lib/math/left.xum"
 module Helper(in d:bit,out y:bit) { inst h=Math.Cell(d=d) drive y=h.y }"#,
             ),
             (
                 LEFT,
-                r#"library Math { export Cell from "a.xdl" private Raw from "impl/raw.xdl" }"#,
+                r#"library Math { export Cell from "a.xum" private Raw from "impl/raw.xum" }"#,
             ),
-            (RIGHT, r#"library Math { export Cell from "b.xdl" }"#),
+            (RIGHT, r#"library Math { export Cell from "b.xum" }"#),
             (
-                "lib/math/a.xdl",
+                "lib/math/a.xum",
                 "module Cell(in d:bit,out y:bit) { inst r=Raw(d=d) drive y=r.y }",
             ),
-            ("lib/math/b.xdl", CELL),
+            ("lib/math/b.xum", CELL),
             (
-                "lib/math/impl/raw.xdl",
+                "lib/math/impl/raw.xum",
                 "module Raw(in d:bit,out y:bit) { drive y=!d }",
             ),
         ],
     );
     let graph = p.graph(
-        &["src/Helper.xdl"],
+        &["src/Helper.xum"],
         &[
-            ("lib/math/a.xdl", LEFT),
-            ("lib/math/b.xdl", RIGHT),
-            ("lib/math/impl/raw.xdl", LEFT),
+            ("lib/math/a.xum", LEFT),
+            ("lib/math/b.xum", RIGHT),
+            ("lib/math/impl/raw.xum", LEFT),
         ],
     );
     assert_eq!(graph["files"].as_array().unwrap().len(), 7);
     assert_eq!(
         graph["bindings"],
         json!([
-            {"source":"Top.xdl","local":"A","path":LEFT,"library":"Math","line":1,"column":8,"key":"math.left"},
-            {"source":"Top.xdl","local":"B","path":RIGHT,"library":"Math","line":2,"column":8,"key":"math.right"}
+            {"source":"Top.xum","local":"A","path":LEFT,"library":"Math","line":1,"column":8,"key":"math.left"},
+            {"source":"Top.xum","local":"B","path":RIGHT,"library":"Math","line":2,"column":8,"key":"math.right"}
         ])
     );
     assert_eq!(
         graph["relative_bindings"],
         json!([{
-            "source":"src/Helper.xdl", "local":"Math", "path":LEFT,
+            "source":"src/Helper.xum", "local":"Math", "path":LEFT,
             "library":"Math", "line":2, "column":18
         }])
     );

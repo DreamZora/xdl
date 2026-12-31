@@ -1,5 +1,5 @@
 //! Module-local functions are checked before use, in a closed environment.
-use xdl::{compile, syntax};
+use xumi::{compile, syntax};
 
 const GREATER: &str = "module P[W:pos=4](in a:uint[W],in b:uint[W],out z:uint[W]){
     const K = W
@@ -14,7 +14,7 @@ const GREATER: &str = "module P[W:pos=4](in a:uint[W],in b:uint[W],out z:uint[W]
 #[test]
 fn fn_and_return_remain_ordinary_identifiers() {
     compile(
-        "plain.xdl",
+        "plain.xum",
         "module fn(in return:bit,out y:bit){let fn=return drive y=fn}",
         &Default::default(),
     )
@@ -60,14 +60,14 @@ fn declarations_exclude_clocks_storage_instances_and_statements() {
 mod enabled {
     use super::*;
     use std::collections::BTreeMap;
-    use xdl::{
+    use xumi::{
         ir::Role,
         project::Project,
         sim::{Interpreter, Values},
     };
 
     fn reject(text: &str, code: &str, token: &str) {
-        let err = compile("rejected.xdl", text, &Default::default()).unwrap_err();
+        let err = compile("rejected.xum", text, &Default::default()).unwrap_err();
         assert_eq!(err.code, code, "{text}: {err:?}");
         let at = err.at;
         let line = text.lines().nth(at.line - 1).unwrap();
@@ -166,7 +166,7 @@ mod enabled {
             sync a { drive q=pick(x,x) }
             sync b { drive r=pick(y,y) }
         }";
-        let design = compile("duo.xdl", text, &Default::default()).unwrap();
+        let design = compile("duo.xum", text, &Default::default()).unwrap();
         for domain in ["a", "b"] {
             assert_eq!(
                 design
@@ -189,7 +189,7 @@ mod enabled {
         );
         for w in 1..=5u32 {
             let params = BTreeMap::from([("W".into(), w.into())]);
-            let d = compile("max.xdl", &nested, &params).unwrap();
+            let d = compile("max.xum", &nested, &params).unwrap();
             assert!(d
                 .signals
                 .iter()
@@ -208,7 +208,7 @@ mod enabled {
             }
         }
         let d = compile(
-            "unused.xdl",
+            "unused.xum",
             &GREATER.replace("greater(a,b)", "a"),
             &Default::default(),
         )
@@ -226,7 +226,7 @@ mod enabled {
             ));
         }
         let text = format!("module P(in x:bit,out y:bit){{ {fns} drive y=x }}");
-        let error = compile("huge.xdl", &text, &Default::default()).unwrap_err();
+        let error = compile("huge.xum", &text, &Default::default()).unwrap_err();
         assert_eq!(error.code, "E_LIMIT");
         assert!(error.message.contains("function expansion"));
     }
@@ -236,8 +236,8 @@ mod enabled {
         let mut project = Project::default();
         let build = |p: &mut Project, text: &str| {
             p.build(
-                &BTreeMap::from([("max.xdl".into(), text.into())]),
-                "max.xdl",
+                &BTreeMap::from([("max.xum".into(), text.into())]),
+                "max.xum",
                 &Default::default(),
             )
         };

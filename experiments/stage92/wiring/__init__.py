@@ -1,1 +1,1 @@
-"""Public endpoint intent contracts for current XDL exports."""
+"""Public endpoint intent contracts for current Xumi exports."""

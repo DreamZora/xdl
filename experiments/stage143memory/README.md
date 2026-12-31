@@ -11,12 +11,12 @@
 
 ## 直接试用
 
-从仓库根运行。使用带 LLVM ORC 的 `xdl`，输入只有模块、两份镜像和两拍激励。沿前取地址 0，第 2 拍沿后 `prior` 为 2²⁵⁶ + 5，掩码清除第 256 位后 `fresh` 为 5，`refword` 仍为 2⁵¹¹ + 5。
+从仓库根运行。使用带 LLVM ORC 的 `xumi`，输入只有模块、两份镜像和两拍激励。沿前取地址 0，第 2 拍沿后 `prior` 为 2²⁵⁶ + 5，掩码清除第 256 位后 `fresh` 为 5，`refword` 仍为 2⁵¹¹ + 5。
 
 ```sh
-jit=target/static-orc/x86_64-unknown-linux-gnu/release/xdl
+jit=target/static-orc/x86_64-unknown-linux-gnu/release/xumi
 d=experiments/stage143memory
-"$jit" "$d/patch.xdl" --image COEFF="$d/coeff.hex" --image LEVEL="$d/level.hex" \
+"$jit" "$d/patch.xum" --image COEFF="$d/coeff.hex" --image LEVEL="$d/level.hex" \
     --engine orc --sim "$d/demo.jsonl"
 ```
 

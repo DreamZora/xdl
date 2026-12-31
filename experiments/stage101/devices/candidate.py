@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ...evidence import read_bytes
 from ...ram_evidence import RAM_1_1_1, approved_package
 from ...stage33b.__main__ import digest, run
@@ -44,9 +44,9 @@ def compare(work, kit, hx, board, origin):
     for folder, file in ((hx, "memory"), (board, "boot"), (origin, "origin")):
         same(folder / "results.json", ARCHIVE / (file + ".json"))
     meta = memory.load(kit / "candidate.json")
-    compiler = (kit / "xdl").resolve(strict=True)
-    require(digest(compiler) == meta["sha256"]["xdl"], "not the candidate binary")
-    print(meta["commit"], meta["sha256"]["xdl"])
+    compiler = (kit / "xumi").resolve(strict=True)
+    require(digest(compiler) == meta["sha256"]["xumi"], "not the candidate binary")
+    print(meta["commit"], meta["sha256"]["xumi"])
 
     for design in memory.TOPS:
         memory.exports(work, design, compiler, hx / "reference")
@@ -58,7 +58,7 @@ def compare(work, kit, hx, board, origin):
     pinout(masked, 512)
     for name in ("pins.pcf", "checks.jsonl"):
         same(masked / name, hx / "reference/masked" / name)
-    cmd = (compiler, "Ram.xdl", "--image", "DATA=data.hex", "--sim")
+    cmd = (compiler, "Ram.xum", "--image", "DATA=data.hex", "--sim")
     for label in ("masked", "lanes"):
         same(masked / "data.hex", hx / "reference" / label / "data.hex")
         checks = hx / "reference" / label / "checks.jsonl"

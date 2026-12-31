@@ -1,0 +1,14 @@
+version = 1
+top = "Fabric"
+source = "Fabric.xum"
+libs = ["Merge.xum"]
+library_roots = ["../../stdlib"]
+tests = { routes = "short.jsonl" }
+
+[[config]]
+name = "default"
+
+[[config]]
+name = "wide"
+params = { W = 65 }
+tests = { routes = "wide.jsonl" }

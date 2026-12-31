@@ -1,1 +1,1 @@
-"""Successful @verified diagnostics through XDL's Python-facing tooling."""
+"""Successful @verified diagnostics through Xumi's Python-facing tooling."""

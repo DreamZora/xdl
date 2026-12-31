@@ -57,8 +57,8 @@ def verify(compiler, jit, exports, baseline):
         work = Path(directory)
         cmd = sandbox(compiler, work)
         for top, params, (inputs, outputs, rows) in cases():
-            source = top + ".xdl"
-            path = HERE.parents[1] / "examples/adder/next.xdl" if top == "Adder" else HERE / source
+            source = top + ".xum"
+            path = HERE.parents[1] / "examples/adder/next.xum" if top == "Adder" else HERE / source
             copyfile(path, work / source)
             (work / "valid").write_text(encode(rows))
             flags = [arg for name, value in params.items() for arg in ("-P", f"{name}={value}")]

@@ -1,6 +1,6 @@
 # 256×16 泛型队列能否推断成一块 RAM？
 
-[被测模块](../probe.xdl)固定 MODE=4，不额外切断握手。FULL=1，填满后新项可在交付队首的同一拍入队。EMPTY=1 要先入队；EMPTY=2 空队且下游准备好时可直接交付。两版使用相同的同步高复位、16 位补码字和 256 个位置。
+[被测模块](../probe.xum)固定 MODE=4，不额外切断握手。FULL=1，填满后新项可在交付队首的同一拍入队。EMPTY=1 要先入队；EMPTY=2 空队且下游准备好时可直接交付。两版使用相同的同步高复位、16 位补码字和 256 个位置。
 
 ## 预先固定的检查
 
@@ -10,12 +10,12 @@
 
 ## 复现
 
-从仓库根运行。宿主依赖 Linux、Python 3.11+、Yosys 0.52、nextpnr-ice40、Icarus 12.0、vvp 和 IceStorm。若工具不在 `/usr`，将 `XDL_ICE_ROOT` 指向含 `share/yosys/ice40/cells_sim.v` 与 nextpnr 数据的前缀，并安装 bubblewrap。标准库收录后可追加 `--library-root stdlib`。下列命令的第一条只用单个 XDL 程序输出 RTL。
+从仓库根运行。宿主依赖 Linux、Python 3.11+、Yosys 0.52、nextpnr-ice40、Icarus 12.0、vvp 和 IceStorm。若工具不在 `/usr`，将 `XUMI_ICE_ROOT` 指向含 `share/yosys/ice40/cells_sim.v` 与 nextpnr 数据的前缀，并安装 bubblewrap。标准库收录后可追加 `--library-root stdlib`。下列命令的第一条只用单个 Xumi 程序输出 RTL。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage148queue
-"$x" "$d/probe.xdl" --library-root "$d/lib" -P D=256 -P W=16 -P MODE=4 --emit sv
+"$x" "$d/probe.xum" --library-root "$d/lib" -P D=256 -P W=16 -P MODE=4 --emit sv
 python3 -m experiments.stage148queue.device "$x"
 python3 -m experiments.stage148queue.device "$x" --format rtlil
 ```

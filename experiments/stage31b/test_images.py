@@ -8,15 +8,15 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.project import ProjectError, build, check_boundaries, digest, resolve
-from xdl_tools.project.sources import images_match
+from xumi_tools.project import ProjectError, build, check_boundaries, digest, resolve
+from xumi_tools.project.sources import images_match
 
 ROOT = Path(__file__).resolve().parents[2]
-COMPILER = Path(os.environ.get("XDL_COMPILER", ROOT / "target/release/xdl")).resolve()
+COMPILER = Path(os.environ.get("XUMI_COMPILER", ROOT / "target/release/xumi")).resolve()
 ROM = ROOT / "examples/storage"
 MANIFEST = '''version = 1
 top = "Rom"
-source = "rom.xdl"
+source = "rom.xum"
 [images]
 CODE = "rom.hex"
 [tests]
@@ -29,12 +29,12 @@ class Fixture(unittest.TestCase):
         space = TemporaryDirectory()
         self.addCleanup(space.cleanup)
         self.root = Path(space.name).resolve()
-        self.manifest = self.root / "xdl.toml"
+        self.manifest = self.root / "xumi.toml"
         self.manifest.write_text(MANIFEST)
         self.image = self.root / "rom.hex"
         self.cache = self.root / "cache"
-        self.lock = self.root / "xdl.lock"
-        for ext in ("xdl", "hex", "jsonl"):
+        self.lock = self.root / "xumi.lock"
+        for ext in ("xum", "hex", "jsonl"):
             shutil.copyfile(ROM / f"rom.{ext}", self.root / f"rom.{ext}")
 
     def reject(self, action, code, *args, **kwargs):
@@ -47,7 +47,7 @@ class Fixture(unittest.TestCase):
         return build(self.manifest, COMPILER, cache=self.cache, events=True, **kwargs)
 
     def tool(self, name, *args, error=None):
-        run = subprocess.run([sys.executable, "-m", "xdl_tools", name, self.manifest,
+        run = subprocess.run([sys.executable, "-m", "xumi_tools", name, self.manifest,
                               "--compiler", COMPILER, *args], capture_output=True,
                              cwd=ROOT, timeout=90, text=True)
         expected_status = {"timing": 2}.get(name, 1) if error else 0
@@ -68,7 +68,7 @@ class InputChecks(Fixture):
 
     def test_exact_map_of_elaborated_images(self):
         bank = {"memories": {"rom": {"image": "DATA"}, "ram": {"image": None}}}
-        ir = {"format": "xdl-project-v1", "definitions": {"A": {}, "B": bank}}
+        ir = {"format": "xumi-project-v1", "definitions": {"A": {}, "B": bank}}
         declared = {"DATA": "one", "EXTRA": "two"}
         active = {"DATA": "one"}
         self.assertTrue(images_match(ir, active, declared))
@@ -95,10 +95,10 @@ class InputChecks(Fixture):
                 self.reject(resolve, code, self.manifest)
 
     def test_aliases_before_copy(self):
-        (self.root / "input").hardlink_to(self.root / "rom.xdl")
+        (self.root / "input").hardlink_to(self.root / "rom.xum")
         (self.root / "duplicate").hardlink_to(self.image)
         (self.root / "link").symlink_to(self.image)
-        for path in ("input", "duplicate", "link", "rom.hex", "rom.xdl", "rom.jsonl", "xdl.toml"):
+        for path in ("input", "duplicate", "link", "rom.hex", "rom.xum", "rom.jsonl", "xumi.toml"):
             with self.subTest(path=path):
                 self.manifest.write_text(MANIFEST.replace("[tests]", f'OTHER = "{path}"\n[tests]'))
                 self.reject(resolve, "E_IMAGE", self.manifest)
@@ -106,9 +106,9 @@ class InputChecks(Fixture):
     def test_dependency_merge(self):
         # Same logical name and same file may be shared. Resolving alone never elaborates.
         for package in ("a", "b"):
-            (self.root / f"{package}.xdl").write_text("")
+            (self.root / f"{package}.xum").write_text("")
             (self.root / f"{package}.toml").write_text(f'''version = 1
-source = "{package}.xdl"
+source = "{package}.xum"
 top = "{package}"
 [package]
 name = "{package}"
@@ -128,13 +128,13 @@ CODE = "rom.hex"
         self.reject(resolve, "E_IMAGE", self.manifest)
 
 
-@unittest.skipUnless(COMPILER.is_file(), "build xdl release or set XDL_COMPILER")
+@unittest.skipUnless(COMPILER.is_file(), "build xumi release or set XUMI_COMPILER")
 class Replay(Fixture):
     def test_locked_events_and_direct_output(self):
         built = self.compile(write_lock=True)
         self.assertEqual(built.report["units"]["@root"]["traces"]["read"]["checked"], 5)
         for target in ("ir", "sv", "v", "timing", "signature"):
-            data = subprocess.check_output([COMPILER, "rom.xdl", "--image", "CODE=rom.hex",
+            data = subprocess.check_output([COMPILER, "rom.xum", "--image", "CODE=rom.hex",
                                             "--emit", target], cwd=self.root, text=True)
             self.assertEqual(built.artifacts[target], data if target in ("sv", "v") else json.loads(data))
         self.assertEqual(self.compile(locked=True).report["units"]["@root"]["state"], "reused")
@@ -151,7 +151,7 @@ class Replay(Fixture):
         self.assertEqual(context["changed"], ["images", "CODE", "sha256"])
         fault = self.reject(self.compile, "E_IMAGE", write_lock=True)["diagnostic"]
         self.assertEqual((fault["primary"]["file"], fault["primary"]["line"]), ("rom.hex", 2))
-        self.assertEqual(fault["secondary"]["file"], "rom.xdl")
+        self.assertEqual(fault["secondary"]["file"], "rom.xum")
         self.image.write_text("01\na5\nff\n")
         self.reject(self.compile, "E_MISMATCH", write_lock=True)
         self.assertEqual(self.lock.read_bytes(), old_lock)
@@ -173,7 +173,7 @@ class Replay(Fixture):
 
     def test_reject_lock_as_image(self):
         self.lock.write_bytes(self.image.read_bytes())
-        self.manifest.write_text(MANIFEST.replace("rom.hex", "xdl.lock"))
+        self.manifest.write_text(MANIFEST.replace("rom.hex", "xumi.lock"))
         self.reject(self.compile, "E_LOCK", write_lock=True)
         self.assertEqual(self.lock.read_bytes(), self.image.read_bytes())
 
@@ -192,11 +192,11 @@ class Replay(Fixture):
 
     def prepare_ram(self):
         files = ROOT / "experiments/stage15"
-        for name in ("Ram.xdl", "ram.xdlt"):
+        for name in ("Ram.xum", "ram.xumt"):
             shutil.copyfile(files / name, self.root / name)
-        ram = self.root / "Ram.xdl"
+        ram = self.root / "Ram.xum"
         ram.write_text(ram.read_text().replace("depth D", "depth D init DATA"))
-        self.manifest.write_text((files / "xdl.toml").read_text().split("[tests]")[0]
+        self.manifest.write_text((files / "xumi.toml").read_text().split("[tests]")[0]
                                  + '[images]\nDATA = "rom.hex"\n')
         self.image.write_text("3\n0\n")
 
@@ -210,7 +210,7 @@ class Replay(Fixture):
         resources = self.tool("resources")
         self.assertEqual(resources["inputs"]["images"], expected)
         out = self.root / "export"
-        args = ("--target", ROOT / "examples/stage10/xdl.toml", "--export-only")
+        args = ("--target", ROOT / "examples/stage10/xumi.toml", "--export-only")
         self.tool("timing", *args, "--out", out)
         report = out / "report.json"
         self.assertEqual(json.loads(report.read_bytes())["images"], expected)
@@ -225,7 +225,7 @@ class Replay(Fixture):
     def test_export_only_does_not_claim_memory_mapping(self):
         self.prepare_ram()
         out = self.root / "export"
-        args = ("--target", ROOT / "examples/stage10/xdl.toml", "--export-only")
+        args = ("--target", ROOT / "examples/stage10/xumi.toml", "--export-only")
         self.tool("timing", *args, "--out", out)
         path = out / "report.json"
         report = json.loads(path.read_bytes())
@@ -238,13 +238,13 @@ class Replay(Fixture):
     def test_direct_ir_consumer_rejects_parent_only_binding(self):
         self.manifest.write_text('''version = 1
 top = "Top"
-source = "Top.xdl"
+source = "Top.xum"
 [images]
 CODE = "rom.hex"
 [dependencies]
 leaf = { path = "leaf.toml", version = "1.0.0" }
 ''')
-        (self.root / "Top.xdl").write_text('''module Top(in clk: clock, in rst: bit, in addr: uint[2], out q: uint[8]) {
+        (self.root / "Top.xum").write_text('''module Top(in clk: clock, in rst: bit, in addr: uint[2], out q: uint[8]) {
     sync rising(clk) reset high(rst) {
         inst u = Rom(clk=clk, rst=rst, addr=addr)
         drive q=u.q
@@ -255,7 +255,7 @@ leaf = { path = "leaf.toml", version = "1.0.0" }
         leaf.write_text(MANIFEST.split("[images]")[0] + '[package]\nname="leaf"\nversion="1.0.0"\n')
         # Direct linking succeeds because the compiler has no package boundaries.
         ir = json.loads(subprocess.check_output(
-            [COMPILER, "Top.xdl", "--lib", "rom.xdl", "--image", "CODE=rom.hex", "--emit", "ir"],
+            [COMPILER, "Top.xum", "--lib", "rom.xum", "--image", "CODE=rom.hex", "--emit", "ir"],
             cwd=self.root))
         bad = self.reject(check_boundaries, "E_IMAGE", resolve(self.manifest), ir)
         self.assertEqual((bad["unit"], bad["primary"]["line"]), ("leaf", 3))

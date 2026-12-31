@@ -1,6 +1,0 @@
-version = 1
-top = "EventMeter"
-source = "EventMeter.xdl"
-libs = ["Toggle.xdl"]
-timing = ["../stage63/budgets.xdlt"]
-tests = { transfer = "short.jsonl" }

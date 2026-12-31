@@ -24,7 +24,7 @@ class Evidence(unittest.TestCase):
 
     def test_inputs(self):
         inputs = self.report["inputs"]
-        for name in ("Ram.xdl", "bench.sv", "data.hex"):
+        for name in ("Ram.xum", "bench.sv", "data.hex"):
             self.assertEqual(inputs[name], digest(SOCKET/name))
         self.assertEqual(inputs["control.sv"], digest(HERE/"control.sv"))
         self.assertEqual(set(self.cases), {"-".join(c) for c in CASES})

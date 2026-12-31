@@ -2,9 +2,9 @@
 
 ## 运行前登记
 
-接续[规模计划](scale-plan.md)与[规则树实验](stage-scale.md)。基于仓库 `b16960e` 时的 N4b，沿用 [poll 固件、DATA 和独立周期模型](../experiments/n4b/README.md)，冻结本机 XDL release 的 SHA-256 前缀 `c79b03065c59`。不调整编译器或扩大限额。
+接续[规模计划](scale-plan.md)与[规则树实验](stage-scale.md)。基于仓库 `b16960e` 时的 N4b，沿用 [poll 固件、DATA 和独立周期模型](../experiments/n4b/README.md)，冻结本机 Xumi release 的 SHA-256 前缀 `c79b03065c59`。不调整编译器或扩大限额。
 
-- 每套系统实际含 65 个实例（含该系统根），包括 RV32 控制器、串口、两路共享仲裁、1 KiB 启动 ROM、4 KiB RAM、DMA 和卷积阵列。每 16 套一组，最后一组可不满。用普通 XDL 生成组和工程顶层，N 套系统有 `65N + ceil(N/16)` 个子实例。先测 2 套，再测 15、16 套，向 L、XL 前进。1,536 和 1,537 套跨越 XL。无跨系统缓存一致性或共享地址空间。
+- 每套系统实际含 65 个实例（含该系统根），包括 RV32 控制器、串口、两路共享仲裁、1 KiB 启动 ROM、4 KiB RAM、DMA 和卷积阵列。每 16 套一组，最后一组可不满。用普通 Xumi 生成组和工程顶层，N 套系统有 `65N + ceil(N/16)` 个子实例。先测 2 套，再测 15、16 套，向 L、XL 前进。1,536 和 1,537 套跨越 XL。无跨系统缓存一致性或共享地址空间。
 - 根据组基址与组内编号逐路推迟 ROM 取指握手。给每个系统保留单独的通信观测端口，检查退休、访存授权、DMA 读写、卷积、UART、退出与最终扫描。只改变取指等待，不改固件和计算参数。预期由单系统独立模型和延迟规则生成。交换相邻连接必须出现首差。千实例工程从复位执行到两个任务结束，逐系统扫描全部 RAM。按配置分别标注短测、完整执行及未执行。
 - 从真实 IR 递推节点、信号、存储、寄存位和路径开销，用独立实例清单核对每组与系统。对照解释器、10 ns 主钟约束、IR、映射、V、SV、字级与门级 RTLIL 的可达规模。对原生守卫分别找相邻可达的最后通过和首次拒绝，常驻会话与独立冷进程检查切回。上限拒绝不计行为通过。XL 上继续测可用路径，不做巨规模综合。
 - Linux 串行启动，单进程地址空间 3 GiB，冷命令每次最多 180 秒，常驻和分组回放另列。计时、峰值及二进制摘要用于复查，未作性能决策。按路径记录首差、超时、预算停止和未跑项目。
@@ -33,13 +33,13 @@
 | 1,008 | 65,583 | 11,925,211 | E_TARGET | E_LIMIT |
 | 1,536 / 1,537 | 99,936 / 100,002 | 18,171,748 / 18,183,587 | E_TARGET | E_LIMIT |
 
-第 89 套使记录数超过 1,048,576，名称约 27.9 MB，仍在 64 MiB 内。首条诊断落在 Fabric.xdl 第 1 行。第 1,008 套使子路径超过 65,536，首条时钟绑定错误落在 ConvDma.xdl 第 64 行。最大通过配置绑定了 43,364 条子时钟路径。这里检查单主钟绑定，不含静态时序分析。
+第 89 套使记录数超过 1,048,576，名称约 27.9 MB，仍在 64 MiB 内。首条诊断落在 Fabric.xum 第 1 行。第 1,008 套使子路径超过 65,536，首条时钟绑定错误落在 ConvDma.xum 第 64 行。最大通过配置绑定了 43,364 条子时钟路径。这里检查单主钟绑定，不含静态时序分析。
 
 所有尺寸均可导出 IR、映射、V、SV、字级和门级 RTLIL。逐份检查定义数和源文件、镜像、双 RTL 摘要。超过 65,536 条子路径后，映射的 paths 为空值，仍核对全部共享定义及 IR 连接。XL 的 97 组、35 个特化定义展开至 9 层，含 7,824,867 寄存位、19,981 个存储对象和 78,534,552 存储位。SV 文件 642,302 字节，门级 RTLIL 50,219,598 字节。小文件只说明保留了层次共享。
 
 ### XL 分路重放
 
-1. [Icarus 接线检查](../experiments/n4b/scale/routes.py)保留实际 SV 的 Fabric 与各 Bank，在 ConvDmaSoc 声明后换入可观测的槽号与控制标记。八种时钟、复位和扫描输入组合逐一对照所有输出。改动 XDL 互换前两路，再次导出后发现 0 号端口实际来自槽 2。此项只验层次接线。[归档](../experiments/n4b/scale/routes.json)覆盖 2、16 和 1,537 套。
+1. [Icarus 接线检查](../experiments/n4b/scale/routes.py)保留实际 SV 的 Fabric 与各 Bank，在 ConvDmaSoc 声明后换入可观测的槽号与控制标记。八种时钟、复位和扫描输入组合逐一对照所有输出。改动 Xumi 互换前两路，再次导出后发现 0 号端口实际来自槽 2。此项只验层次接线。[归档](../experiments/n4b/scale/routes.json)覆盖 2、16 和 1,537 套。
 2. [Verilator 重放](../experiments/n4b/scale/slots.py)使用同一份未经替换的真实 SV，编译 ConvDmaSoc 定义。[驱动程序](../experiments/n4b/scale/slots.cpp)逐槽新建完整系统，施加每路等待、运行和扫描输入，独立比较每个相位。第 1 至 1,537 槽各运行 9,497 拍，合计 14,596,889 个系统拍、29,192,241 个可检查相位。[归档](../experiments/n4b/scale/slots.json)另含 2 套校准项。该方法适用于此处只有分发和回读的无反馈上层，不覆盖系统之间相互阻塞的互连。
 
 ### 常驻、切换与恢复
@@ -54,7 +54,7 @@ M 和 XL 分别做 1,000 次顶层修改，每四次依序交换 y0 和 y1、引
 
 ```sh
 python3 -m unittest discover -s experiments/n4b/scale -t .
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 python3 -m experiments.n4b.scale --json target/n4b-scale/cold.json
 python3 -m experiments.n4b.scale.cycles --json target/n4b-scale/cycles.json
 python3 -m experiments.n4b.scale.routes --json target/n4b-scale/routes.json

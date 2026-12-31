@@ -11,8 +11,8 @@ import unittest
 from unittest.mock import patch
 
 from experiments.n4a.hardware import bench, build
-from xdl_tools.process import checked, dependencies, replay
-from xdl_tools.process.vvp import plugins
+from xumi_tools.process import checked, dependencies, replay
+from xumi_tools.process.vvp import plugins
 
 
 SOURCE = """module PollSoc(in clk: clock, in rst: bit, in scan: bit, in scan_addr: uint[2],
@@ -25,19 +25,19 @@ SOURCE = """module PollSoc(in clk: clock, in rst: bit, in scan: bit, in scan_add
 }"""
 
 
-@unittest.skipUnless(sys.platform == "linux" and os.environ.get("XDL_COMPILER") and
+@unittest.skipUnless(sys.platform == "linux" and os.environ.get("XUMI_COMPILER") and
                      all(shutil.which(k) for k in ("iverilog", "vvp", "yosys", "/usr/bin/time")),
-                     "requires Linux, XDL_COMPILER, GNU time, Icarus and Yosys")
+                     "requires Linux, XUMI_COMPILER, GNU time, Icarus and Yosys")
 class Hardware(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = root = Path(tmp.name)
         self.records = root / "records"
-        self.compiler = Path(os.environ["XDL_COMPILER"]).resolve(strict=True)
+        self.compiler = Path(os.environ["XUMI_COMPILER"]).resolve(strict=True)
         self.stage = root / "project"
         self.stage.mkdir()
-        (self.stage / "PollSoc.xdl").write_text(SOURCE)
+        (self.stage / "PollSoc.xum").write_text(SOURCE)
         ports = SimpleNamespace(name="PollSoc", inputs=dict(clk=1, rst=1, scan=1, scan_addr=2),
                                 outputs=dict(value=1), vectors=[
                                     (dict(rst=1, scan=0, scan_addr=0), dict(value=0), None),
@@ -52,7 +52,7 @@ class Hardware(unittest.TestCase):
             self.addCleanup(mock.stop)
 
     def emit(self, target):
-        build.build(self.stage, self.root / target, self.compiler, ["PollSoc.xdl"], target)
+        build.build(self.stage, self.root / target, self.compiler, ["PollSoc.xum"], target)
 
     def test_four_formats(self):
         for target in ("sv", "v", "rtlil", "gates"):
@@ -66,7 +66,7 @@ class Hardware(unittest.TestCase):
                 self.assertEqual(list(self.records.iterdir()), [])
 
     def test_same_failed_pin_and_trace(self):
-        (self.stage / "PollSoc.xdl").write_text(SOURCE.replace("scan_addr, 0", "scan_addr, 1"))
+        (self.stage / "PollSoc.xum").write_text(SOURCE.replace("scan_addr, 0", "scan_addr, 1"))
         self.emit("v")
         with self.assertRaisesRegex(ValueError, "sample 2 after value: expected 1, got 0"):
             bench.branch(self.root, "v", "raw", self.trace)

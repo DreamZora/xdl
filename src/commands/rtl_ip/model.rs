@@ -2,9 +2,9 @@ use super::{contract::identifier, tools::Ip, Args, Contract, Params, Port, Ports
 use crate::{vectors, Files};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
-use xdl::ir::{Design, Edge, ResetMode, Role, Type};
-use xdl::project::{Build, Project};
-use xdl::rtl::CellInstance;
+use xumi::ir::{Design, Edge, ResetMode, Role, Type};
+use xumi::project::{Build, Project};
+use xumi::rtl::CellInstance;
 
 pub(super) struct Interface {
     pub ports: Ports,
@@ -73,12 +73,12 @@ impl Interface {
     }
 }
 
-pub(super) fn parameters(values: &xdl::Parameters) -> Result<Params, String> {
+pub(super) fn parameters(values: &xumi::Parameters) -> Result<Params, String> {
     values
         .iter()
         .map(|(name, n)| {
             identifier(name)?;
-            let xdl::Parameter::Natural(n) = n else {
+            let xumi::Parameter::Natural(n) = n else {
                 return Err(format!(
                     "E_PARAM: RTL IP requires an integer parameter {name}, got bool"
                 ));

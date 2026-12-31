@@ -13,13 +13,13 @@ Rust 版支持[本地源码库](source-libraries.md)。在库内按成员名引�
 从仓库根执行。每个文件声明一个模块，第一份是顶层，其余文件逐个用 `--lib` 列出。定义按模块声明名索引，文件名可不同。交换库文件顺序不会改变绑定。
 
 ```sh
-python3 -m experiments.syntax examples/hierarchy/Pair.xdl \
-  --lib examples/hierarchy/Lane.xdl --lib examples/counter/next.xdl
+python3 -m experiments.syntax examples/hierarchy/Pair.xum \
+  --lib examples/hierarchy/Lane.xum --lib examples/counter/next.xum
 ```
 
 命令默认输出完整 SystemVerilog。加 `-o pair.sv` 保存，加 `--emit signature` 查看顶层特化接口，加 `--emit ir` 查看完整项目硬件图。只读单文件时保留[第一阶段](ir.md)的输出格式。
 
-[Pair](../examples/hierarchy/Pair.xdl) 通过 [Lane](../examples/hierarchy/Lane.xdl) 复用原有 [Counter](../examples/counter/next.xdl)。顶层默认 `W=8`，两个实例的使能相互独立。
+[Pair](../examples/hierarchy/Pair.xum) 通过 [Lane](../examples/hierarchy/Lane.xum) 复用原有 [Counter](../examples/counter/next.xum)。顶层默认 `W=8`，两个实例的使能相互独立。
 
 ```text
 Pair
@@ -62,9 +62,9 @@ module Lane[W: pos = 4](
 
 ## 签名、实例与图
 
-[签名](../experiments/syntax/design.py)包含规范化实参、约束、端口方向和类型、域、复位、锁存控制与来源位置。签名描述实际特化，当前没有单独导入签名文件的链接器。顶层保留原模块名，子定义用模块名加声明顺序中的参数名和值命名。`$` 不能出现在 XDL 源标识符中。默认实参和显式传入同值共享定义。
+[签名](../experiments/syntax/design.py)包含规范化实参、约束、端口方向和类型、域、复位、锁存控制与来源位置。签名描述实际特化，当前没有单独导入签名文件的链接器。顶层保留原模块名，子定义用模块名加声明顺序中的参数名和值命名。`$` 不能出现在 Xumi 源标识符中。默认实参和显式传入同值共享定义。
 
-[项目 IR](../experiments/syntax/project.py) 使用 `xdl-project-v1`。从 `top` 进入 `definitions`，沿 `instances.<实例名>.definition` 找到下一层。每个实例保留调用处 `at`、所在域、控制接线、数据输入节点编号和输出信号名。节点编号属于当前定义。跨层查找寄存器时需要保留完整实例路径，例如 `Pair.wide.counter.count`。只以定义名和寄存器名索引状态会把相同特化的实例合并。
+[项目 IR](../experiments/syntax/project.py) 使用 `xumi-project-v1`。从 `top` 进入 `definitions`，沿 `instances.<实例名>.definition` 找到下一层。每个实例保留调用处 `at`、所在域、控制接线、数据输入节点编号和输出信号名。节点编号属于当前定义。跨层查找寄存器时需要保留完整实例路径，例如 `Pair.wide.counter.count`。只以定义名和寄存器名索引状态会把相同特化的实例合并。
 
 [绑定器](../experiments/syntax/instances.py)在调用点检查输入。[图校验器](../experiments/syntax/verify_ir.py)按声明顺序复核输入表达式、控制绑定和输出域。子模块依赖按显式栈展开。定义按依赖顺序输出，子模块先于调用者。独立的二态测试求值器仍用于第一阶段单模块语料。多模块行为由 Icarus 仿真和 Yosys 层次检查覆盖。
 
@@ -74,8 +74,8 @@ module Lane[W: pos = 4](
 
 ```sh
 printf '%s\n' '{}' '{}' '{"params":{"W":16}}' | \
-  python3 -m experiments.syntax.session examples/hierarchy/Pair.xdl \
-  --lib examples/hierarchy/Lane.xdl --lib examples/counter/next.xdl
+  python3 -m experiments.syntax.session examples/hierarchy/Pair.xum \
+  --lib examples/hierarchy/Lane.xum --lib examples/counter/next.xum
 ```
 
 | 请求 | 重建 | 复用 |
@@ -92,8 +92,8 @@ printf '%s\n' '{}' '{}' '{"params":{"W":16}}' | \
 from pathlib import Path
 from experiments.syntax.project import Project
 
-paths = ["examples/hierarchy/Pair.xdl", "examples/hierarchy/Lane.xdl",
-         "examples/counter/next.xdl"]
+paths = ["examples/hierarchy/Pair.xum", "examples/hierarchy/Lane.xum",
+         "examples/counter/next.xum"]
 sources = {path: Path(path).read_text() for path in paths}
 project = Project()
 first = project.build(sources, "Pair")

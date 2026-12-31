@@ -57,7 +57,7 @@ def load_cases(path=MANIFEST) -> tuple[Case, ...]:
             name = top.lower()
             vectors = remaining.pop((name, tuple(sorted(params.items()))), None)
             if (vectors is None or top != name.capitalize()
-                    or source != f"examples/{name}/next.xdl" or not (ROOT / source).is_file()):
+                    or source != f"examples/{name}/next.xum" or not (ROOT / source).is_file()):
                 raise ValueError(f"{path}:{line}: duplicate or invalid configuration {row}")
             if count != str(len(vectors)):
                 raise ValueError(f"{path}:{line}: expected {len(vectors)} vectors, got {count}")

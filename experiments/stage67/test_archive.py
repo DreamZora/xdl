@@ -2,7 +2,7 @@ import json
 from hashlib import sha256
 from unittest import TestCase
 
-from xdl_tools.project.manifest import digest
+from xumi_tools.project.manifest import digest
 from . import Calendar, HERE, MODES, SOURCE, ledger, lines, vectors
 from .__main__ import FAULTS, FILES
 

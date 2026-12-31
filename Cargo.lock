@@ -352,7 +352,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "xdl"
+name = "xumi"
 version = "0.1.0-alpha.1"
 dependencies = [
  "libc",

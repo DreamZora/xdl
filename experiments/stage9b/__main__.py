@@ -1,4 +1,4 @@
-"""Run XDL register substitution, iCE40 mapping and clock-model checks."""
+"""Run Xumi register substitution, iCE40 mapping and clock-model checks."""
 import argparse
 from copy import deepcopy
 import json
@@ -134,7 +134,7 @@ def run(compiler, external, sta, keep):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--ice40", required=True, type=Path, help="Yosys 0.52 ice40/cells_sim.v")
     cli.add_argument("--sta", help="OpenSTA 2.0.17 executable for pin-only clock readback")
     cli.add_argument("--keep", type=Path, help="new directory for bindings and generated constraints")

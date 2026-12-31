@@ -7,9 +7,9 @@ from pathlib import Path
 import re
 import subprocess
 
-from xdl_tools.iceproduct import require
-from xdl_tools.iceproduct.__main__ import digest, run
-from xdl_tools.iceproduct.timing import Sdf
+from xumi_tools.iceproduct import require
+from xumi_tools.iceproduct.__main__ import digest, run
+from xumi_tools.iceproduct.timing import Sdf
 from .sim import verify
 
 HERE = Path(__file__).resolve().parent
@@ -20,9 +20,9 @@ LAYOUTS = ("auto", "cluster", "dual")
 
 def synth(root, compiler, op):
     root.mkdir()
-    (root/"Product.xdl").write_text((PREV/"Product.xdl").read_text().replace("umul(", op+"("))
+    (root/"Product.xum").write_text((PREV/"Product.xum").read_text().replace("umul(", op+"("))
     def emit(kind):
-        return subprocess.check_output([compiler, "Product.xdl", "--emit", kind], cwd=root, timeout=15)
+        return subprocess.check_output([compiler, "Product.xum", "--emit", kind], cwd=root, timeout=15)
     timing = json.loads(emit("timing"))
     clock, = timing["clocks"]
     require(clock["port"] == "clk" and clock["frequency_hz"] == "50000000"
@@ -107,7 +107,7 @@ def cross(work, summary, binary):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    p.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     p.add_argument("--patched", type=Path)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
@@ -116,7 +116,7 @@ def main():
     root = args.out.resolve()
     root.mkdir(parents=True)
     exe = args.compiler.resolve(strict=True)
-    model = Path(os.getenv("XDL_ICE_ROOT", "/usr"))/"share/yosys/ice40/cells_sim.v"
+    model = Path(os.getenv("XUMI_ICE_ROOT", "/usr"))/"share/yosys/ice40/cells_sim.v"
     ops = ("umul","smul")
     summary = dict(compiler=digest(exe), original={op:synth(root/op, exe, op) for op in ops})
     with ThreadPoolExecutor(args.jobs) as pool:

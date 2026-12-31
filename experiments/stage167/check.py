@@ -1,4 +1,4 @@
-"""Replay both clocks from independent edge schedules in isolated XDL and external RTL."""
+"""Replay both clocks from independent edge schedules in isolated Xumi and external RTL."""
 
 import argparse
 import json
@@ -29,8 +29,8 @@ def encode(rows):
 def prepare(work, compiler):
     for root, target in ((PAIR/"lib", "windows"), (INGRESS, "ingress"), (HERE/"lib", "lib")):
         copytree(root, work/target)
-    for source in (PANEL, LOCAL/"fabric.xdl.in", LOCAL/"windows.h.in",
-                   HERE/"remote.xdl", HERE/"cross.toml"):
+    for source in (PANEL, LOCAL/"fabric.xum.in", LOCAL/"windows.h.in",
+                   HERE/"remote.xum", HERE/"cross.toml"):
         copyfile(source, work/source.name)
     same = (LOCAL/"three.toml").read_text()
     require((work/"cross.toml").read_text()
@@ -38,12 +38,12 @@ def prepare(work, compiler):
     out = work/"out"
     out.mkdir()
     box = sandbox(compiler, work)
-    publish = [*box[:-1], "--bind", str(out), "/out", "/xdl"]
+    publish = [*box[:-1], "--bind", str(out), "/out", "/xumi"]
     call(work, *publish, "regmap", "panel.toml", "--out", "/out/banks")
-    args = ["out/fabric.xdl", *LIBS, "--lib", "remote.xdl", "--library-root", "lib"]
-    for name in ("fabric.xdl", "windows.h"):
+    args = ["out/fabric.xum", *LIBS, "--lib", "remote.xum", "--library-root", "lib"]
+    for name in ("fabric.xum", "windows.h"):
         cmd = [*publish, "expand", name + ".in", "--config", "cross.toml", "-o", "/out/" + name]
-        if name == "fabric.xdl":
+        if name == "fabric.xum":
             cmd.extend(args[1:])
         report = json.loads(call(work, *cmd))
         require(json.loads(call(work, *cmd, "--check")) == report | dict(checked=True), name)
@@ -81,7 +81,7 @@ def hardware(work, cmd, rows):
 
 def faults(work, cmd, engine, rows):
     """Find the first divergence, then inspect the actual bad transfers beyond it."""
-    source = work/"remote.xdl"
+    source = work/"remote.xum"
     good = source.read_text()
     source.write_text(edit(good, "wr = packet.wr,", "wr = wr,"))
     message = call(work, *cmd, "--emit", "sv", fails=True)

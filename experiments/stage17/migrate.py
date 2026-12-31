@@ -21,7 +21,7 @@ def replace(top, work, case, *, historical=False):
     added = deleted = 0
     for name in changed:
         path = work / f"{name}.xdl"
-        old, new = path.read_text(), (HERE / "trial" / path.name).read_text()
+        old, new = path.read_text(), (HERE / "trial" / path.with_suffix(".xum").name).read_text()
         for tag, a, b, c, d in SequenceMatcher(None, old.splitlines(), new.splitlines()).get_opcodes():
             if tag != "equal":
                 added += d - c

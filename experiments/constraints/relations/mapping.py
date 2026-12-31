@@ -19,13 +19,13 @@ def export(work, compiler, libs):
     lib = libs/f"sg13g2_stdcell_{LIBRARY}.lib"
     require(digest(lib) == LIB_DIGEST, "LIBERTY", LIBRARY)
     shutil.copyfile(lib, work/"map.lib")
-    shutil.copyfile(HERE.parents[2]/"examples/storage/event.xdl", work/"event.xdl")
+    shutil.copyfile(HERE.parents[2]/"examples/storage/event.xum", work/"event.xum")
     reports = {}
     for label in ("inputs", "divided"):
-        file = f"{label}.xdlt"
+        file = f"{label}.xumt"
         shutil.copyfile(HERE/file, work/file)
         shutil.copyfile(HERE/f"{label}.v", work/f"{label}.v")
-        command = [compiler, "event.xdl", "--timing", file]
+        command = [compiler, "event.xum", "--timing", file]
 
         def call(*args):
             return success(invoke(work, command, *args))

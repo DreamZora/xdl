@@ -2,8 +2,8 @@
 import re
 import shutil
 
-from xdl_tools.project import digest
-from xdl_tools.timing import LIBRARIES, TYPICAL
+from xumi_tools.project import digest
+from xumi_tools.timing import LIBRARIES, TYPICAL
 from ..stage30c.measure import load, run
 from ..stage40b import HERE, PINS, reference, require, schedule
 from ..stage40b.run import check, decode

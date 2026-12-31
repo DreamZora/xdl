@@ -14,12 +14,12 @@ from .oracle import vectors
 
 def switches(work, exe, family):
     record = {}
-    path = work / "lib" / family / "read_copy.xdl"
+    path = work / "lib" / family / "read_copy.xum"
     original = path.read_text()
     with session(work, exe, errors=True) as hot:
         def pair(label, *, readers=2, width=8, depth=4, policy=1, roots=("lib",), error=None):
             params = dict(R=readers, W=width, D=depth, POLICY=policy)
-            msg = dict(version=1, top="bank.xdl", library_roots=list(roots), params=params, emit=ALL)
+            msg = dict(version=1, top="bank.xum", library_roots=list(roots), params=params, emit=ALL)
             if error is None:
                 rows, _ = vectors(readers, width, depth, policy)
                 (work / "events").write_text(stimuli(rows))

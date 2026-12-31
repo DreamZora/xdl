@@ -1,8 +1,8 @@
 //! F15 and F17. Untyped expressions obey the same visibility rules in all builds.
-use xdl::{compile, Error};
+use xumi::{compile, Error};
 
 fn rejected(text: &str, code: &str, token: &str) -> Error {
-    let error = compile("local.xdl", text, &Default::default()).unwrap_err();
+    let error = compile("local.xum", text, &Default::default()).unwrap_err();
     let at = error.at;
     let line = text.lines().nth(at.line - 1).unwrap();
     assert_eq!(error.code, code, "{error:?}");
@@ -38,7 +38,7 @@ fn missing_width_points_to_the_expression_that_needs_a_type() {
         text.lines().nth(1).unwrap().rfind('?').unwrap() + 1
     );
     let direct = "module P(in cond:bit, out q:uint[8]) { drive q = cond ? 128 : 127 }";
-    compile("local.xdl", direct, &Default::default()).unwrap();
+    compile("local.xum", direct, &Default::default()).unwrap();
 }
 
 #[test]
@@ -59,7 +59,7 @@ fn reserved_words_keep_their_span_and_get_an_unused_name() {
         let fixed = text
             .replace(&format!("let {word} ="), &format!("let {suggestion} ="))
             .replace(&format!("= {word}\n"), &format!("= {suggestion}\n"));
-        compile("local.xdl", &fixed, &Default::default()).unwrap();
+        compile("local.xum", &fixed, &Default::default()).unwrap();
     }
     let e = rejected(
         "module Q(in channel:bit, out q:bit) { drive q=channel }",
@@ -69,7 +69,7 @@ fn reserved_words_keep_their_span_and_get_an_unused_name() {
     assert!(e.message.contains("channel_data") && e.message.contains("callers"));
     let e = rejected("module Q(in 123:bit) {}", "E_NAME", "123");
     assert!(!e.message.contains("reserved"));
-    let strip = include_str!("../experiments/round3/scaling/Strip.xdl");
+    let strip = include_str!("../experiments/round3/scaling/Strip.xum");
     let e = rejected(&strip.replace("phase_q", "pos"), "E_NAME", "pos");
     assert!(e.message.contains("pos_data"), "{e:?}");
 }
@@ -131,7 +131,7 @@ fn legacy_front_end_still_stops_at_the_colon() {
 mod annotations {
     use super::*;
     use std::collections::BTreeMap;
-    use xdl::{
+    use xumi::{
         ir::{Role, Type},
         project::Project,
     };
@@ -141,7 +141,7 @@ mod annotations {
         let text = module("v: uint[W + 1 - 1] = cond ? 0 : cond ? 1_27 : 255");
         for width in [8usize, 9, 65, 129] {
             let params = BTreeMap::from([("W".into(), width.into())]);
-            let d = compile("local.xdl", &text, &params).unwrap();
+            let d = compile("local.xum", &text, &params).unwrap();
             let v = d.signals.iter().find(|s| s.name == "v").unwrap();
             let Role::Let { bind } = v.role else {
                 panic!("not a combinational local")
@@ -152,7 +152,7 @@ mod annotations {
             assert_eq!(d.nodes.iter().filter(|x| x.ty == v.ty).count(), 6);
         }
         let bit = "module B(out q:bit) { let v: bit = 1 drive q=v }";
-        compile("local.xdl", bit, &Default::default()).unwrap();
+        compile("local.xum", bit, &Default::default()).unwrap();
     }
 
     #[test]
@@ -186,7 +186,7 @@ mod annotations {
 
     #[test]
     fn typed_locals_still_belong_to_their_clock_domain_in_both_orders() {
-        let bridge = include_str!("../examples/storage/event.xdl");
+        let bridge = include_str!("../examples/storage/event.xum");
         for (at, reference) in [("sync src {", "link.valid"), ("sync dst {", "link.ready")] {
             let text = bridge
                 .replace(at, &format!("{at}\n        let pulse: bit = 0"))
@@ -199,14 +199,14 @@ mod annotations {
     fn changing_width_then_repairing_a_stale_local_preserves_the_last_good_build() {
         let mut project = Project::default();
         let text = module("v: uint[W] = cond ? 0 : 255");
-        let source = BTreeMap::from([("local.xdl".into(), text.clone())]);
+        let source = BTreeMap::from([("local.xum".into(), text.clone())]);
         let stale =
-            BTreeMap::from([("local.xdl".into(), text.replace("v: uint[W]", "v: uint[8]"))]);
+            BTreeMap::from([("local.xum".into(), text.replace("v: uint[W]", "v: uint[8]"))]);
         for w in [8u32, 9, 8] {
             let params = BTreeMap::from([("W".into(), w.into())]);
-            let warm = project.build(&source, "local.xdl", &params).unwrap();
+            let warm = project.build(&source, "local.xum", &params).unwrap();
             let cold = Project::default()
-                .build(&source, "local.xdl", &params)
+                .build(&source, "local.xum", &params)
                 .unwrap();
             assert_eq!(warm.dump(), cold.dump());
             assert_eq!(warm.netmap(true).unwrap(), cold.netmap(true).unwrap());
@@ -217,7 +217,7 @@ mod annotations {
                 );
             }
             if w == 9 {
-                let bad = |p: &mut Project| p.build(&stale, "local.xdl", &params).unwrap_err();
+                let bad = |p: &mut Project| p.build(&stale, "local.xum", &params).unwrap_err();
                 let failure = bad(&mut project);
                 assert_eq!(failure.code, "E_TYPE");
                 assert!(failure.message.contains("expected Uint(9), got Uint(8)"));
@@ -225,7 +225,7 @@ mod annotations {
                     format!("{failure:?}"),
                     format!("{:?}", bad(&mut Project::default()))
                 );
-                let restored = project.build(&source, "local.xdl", &params).unwrap();
+                let restored = project.build(&source, "local.xum", &params).unwrap();
                 assert!(restored.rebuilt.is_empty());
                 assert_eq!(warm.dump(), restored.dump());
             }
@@ -238,8 +238,8 @@ fn unknown_join_and_reversed_slice_show_the_hardware_operand_order() {
     let source = "module sample(in x:uint[4],out q:uint[8]){drive q=concat(x,x)}";
     let error = rejected(source, "E_CALL", "concat");
     assert!(error.message.contains("cat(high, low)"));
-    xdl::compile(
-        "good.xdl",
+    xumi::compile(
+        "good.xum",
         &source.replace("concat(", "cat("),
         &Default::default(),
     )
@@ -262,8 +262,8 @@ fn explain_constant_conditions_and_disambiguate_words_from_generated_names() {
     assert!(!error.message.contains("bit_at("));
     let error = rejected(&source.replace("x[0]", "N == 2 ? 1 : 0"), "E_TYPE", "==");
     assert!(error.message.contains("static if"));
-    xdl::compile(
-        "good.xdl",
+    xumi::compile(
+        "good.xum",
         &source.replace("x[0]", "bit_at(x,0)"),
         &Default::default(),
     )

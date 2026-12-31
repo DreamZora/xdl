@@ -13,9 +13,9 @@ from .unknown import verify
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT/"target/p48/word/release/xdl")
-    parser.add_argument("--orc", type=Path, default=ROOT/"target/p48/jit/release/xdl")
-    parser.add_argument("--baseline", type=Path, default=ROOT/"target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT/"target/p48/word/release/xumi")
+    parser.add_argument("--orc", type=Path, default=ROOT/"target/p48/jit/release/xumi")
+    parser.add_argument("--baseline", type=Path, default=ROOT/"target/release/xumi")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--quick", action="store_true", help="omit Yosys and Icarus")
     parser.add_argument("--compare", action="store_true")

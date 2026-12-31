@@ -10,9 +10,9 @@
 
 ## 哪些改动改变集成接口
 
-1. [派生量版](../experiments/compile_time/domains/fragment/derived/fragment.xdl)先从 WORD_BITS 整除 8 求出每拍字节数，再分别向下、向上取整，得到完整拍数和总拍数。天生不足一拍的数据允许 WHOLE 为零。对外只暴露原有两个配置项。原式与该版本均为 16 行非空源码。
-2. [函数版](../experiments/compile_time/domains/fragment/policy/fragment.xdl)用对齐判断选择最后下标。只有对齐时才做精确除法，非整除取向下商。静态 `if` 在整齐输入上将末拍计作完整，不足一个字的尾拍则排除。对照为只有静态条件与预计算自然数的版本。分别为 28 和 22 行。本任务用两种商已能说明完整与部分拍数，建议直接采用第一版。
-3. [记录版](../experiments/compile_time/domains/fragment/record/fragment.xdl)按声明顺序打包两位状态。将 `uint[2]` 改为 `uint[$packed_width(Marks)]` 可从布局决定总宽。此前的 complete_q、tail_q 两条状态路径此时已合并为 marks_q；该路径变化来自记录改写，不能归因于宽度查询。下游硬编码的两个取位位置仍需单独检查。
+1. [派生量版](../experiments/compile_time/domains/fragment/derived/fragment.xum)先从 WORD_BITS 整除 8 求出每拍字节数，再分别向下、向上取整，得到完整拍数和总拍数。天生不足一拍的数据允许 WHOLE 为零。对外只暴露原有两个配置项。原式与该版本均为 16 行非空源码。
+2. [函数版](../experiments/compile_time/domains/fragment/policy/fragment.xum)用对齐判断选择最后下标。只有对齐时才做精确除法，非整除取向下商。静态 `if` 在整齐输入上将末拍计作完整，不足一个字的尾拍则排除。对照为只有静态条件与预计算自然数的版本。分别为 28 和 22 行。本任务用两种商已能说明完整与部分拍数，建议直接采用第一版。
+3. [记录版](../experiments/compile_time/domains/fragment/record/fragment.xum)按声明顺序打包两位状态。将 `uint[2]` 改为 `uint[$packed_width(Marks)]` 可从布局决定总宽。此前的 complete_q、tail_q 两条状态路径此时已合并为 marks_q；该路径变化来自记录改写，不能归因于宽度查询。下游硬编码的两个取位位置仍需单独检查。
 
 [公开预期](../experiments/compile_time/domains/README.md)在 `3cef4b60` 提交。先按实际偏移逐字节分配到每次传输，独立判定被占满的项和最后一项。复用七组已公开的 F66 修改输入，另加 32 位、20 / 32 / 33 字节三组。每一档遍历整个 beat 下标空间，检查复位优先、接收、暂停和越界。第 1 拍只比较沿后。
 

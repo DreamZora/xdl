@@ -4,7 +4,7 @@
 
 当一条选路规则必须同时作用于记录、补码和无符号字时，把它写成一个模块内的组合函数。调用点仍指明类型和信号来源。三份数据各走自己的选择器，不产生寄存器，也不会被编译成串行执行的共享硬件。
 
-```xdl
+```xumi
 module select_pair(
     in spare: bit, in a: Reading, in b: Reading,
     in da: sint[4], in db: sint[4],
@@ -25,7 +25,7 @@ module select_pair(
 
 ## 函数知道什么
 
-- 每个形参都要在调用点按名传入。多个形参顺序不限，例如[日志去重](../experiments/stage139functions/generic/journal.xdl)中的 `repeated[V = uint[W], K = Key](origin, key_q, message, code_q)`。缺少或多写报 `E_PARAM`，重复报 `E_DUP`。位宽是调用方的常量表达式，可以使用静态循环下标。
+- 每个形参都要在调用点按名传入。多个形参顺序不限，例如[日志去重](../experiments/stage139functions/generic/journal.xum)中的 `repeated[V = uint[W], K = Key](origin, key_q, message, code_q)`。缺少或多写报 `E_PARAM`，重复报 `E_DUP`。位宽是调用方的常量表达式，可以使用静态循环下标。
 - `type` 接受模块内记录、枚举、数组、基础字以及已绑定形参。`type(word)` 限制为 `bit`、`uint[W]` 或 `sint[W]`，也可单独限定 `bit`、`uint`、`sint`、`struct`、`enum`、`array`。不匹配报 `E_CONSTRAINT`，同时定位调用点和声明。将函数形参转发给更严格的形参时，前者的约束必须已经足够。例如 `type(sint)` 能传给 `type(word)`，反过来不行。
 - 函数可转发、选择、判等或判不等，也可返回 `T.zero`。它表示全零位型，枚举对应第一项；若已有 `enum Mode { first, zero, last }`，则具体的 `Mode.zero` 仍为编码 1。即使实参完全相同，两个不同形参也不能在函数体里混用。
 - 限制类别不开放字段、下标、算术或任意位串转换。函数形参不允许 `pack(x)`、`$packed_width(T)`；在知道具体表示的调用者中使用。模块形参的[原有规则](stage-131-types.md#声明和约束)不变。数值常量计算仍用 `const fn`，不把硬件函数当作常量函数。
@@ -44,10 +44,10 @@ module select_pair(
 ```sh
 cargo test --locked --test generic_functions --test pure_functions --test word_payloads --test editor_navigation
 cargo build --release --locked
-python3 -m experiments.stage139functions target/release/xdl >target/public139fn.json
+python3 -m experiments.stage139functions target/release/xumi >target/public139fn.json
 diff -u experiments/stage139functions/results.json target/public139fn.json
-python3 -m experiments.stage139fnhold target/release/xdl >target/hold139fn.json
+python3 -m experiments.stage139fnhold target/release/xumi >target/hold139fn.json
 diff -u experiments/stage139fnhold/results.json target/hold139fn.json
 ```
 
-Python 只负责开发验收，宿主依赖见[公开对照](../experiments/stage139functions/README.md#复跑公开对照)及[独立回放](../experiments/stage139fnhold/README.md#复测两轮)。使用者直接用 `xdl` 编译和仿真。
+Python 只负责开发验收，宿主依赖见[公开对照](../experiments/stage139functions/README.md#复跑公开对照)及[独立回放](../experiments/stage139fnhold/README.md#复测两轮)。使用者直接用 `xumi` 编译和仿真。

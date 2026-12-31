@@ -4,7 +4,7 @@
 
 ## 工程与判据
 
-[BufferedMeter](../examples/stage64/BufferedMeter.xdl) 的发送侧用 [EventQueue](../examples/stage64/EventQueue.xdl) 等待最多三项，另允许 [Toggle](../examples/stage61/Toggle.xdl) 携带一项。每项代表一次无载荷事件。发送侧只在沿前 `offer & ready` 接受，接收侧只在沿前 `pending & take` 交付。两端在各自同步复位时不计握手。空时不旁路，满时即使链路恰好可用也不接受新项。收发计数各三位，队列计数两位，双向跨域握手六位，共 14 位状态。两个子模块互连，组合依赖终止于各自状态，四种输出综合后均未发现组合环或存储器单元。这里没有多位跨域载荷或块 RAM。
+[BufferedMeter](../examples/stage64/BufferedMeter.xum) 的发送侧用 [EventQueue](../examples/stage64/EventQueue.xum) 等待最多三项，另允许 [Toggle](../examples/stage61/Toggle.xum) 携带一项。每项代表一次无载荷事件。发送侧只在沿前 `offer & ready` 接受，接收侧只在沿前 `pending & take` 交付。两端在各自同步复位时不计握手。空时不旁路，满时即使链路恰好可用也不接受新项。收发计数各三位，队列计数两位，双向跨域握手六位，共 14 位状态。两个子模块互连，组合依赖终止于各自状态，四种输出综合后均未发现组合环或存储器单元。这里没有多位跨域载荷或块 RAM。
 
 [事前判据](../experiments/stage64flow/README.md) `eef1b042`、工程 `214518cf`、[独立事件模型](../experiments/stage64flow/__init__.py) `3768999e`。参考模型对接受事件编号，队列按序取出，按对端后续两次上升沿决定可见性，交付再经过两次发送沿归还信用。两个时钟同时上升时双方均读取旧状态。模型不使用翻转位。端口能区分事件数量和时间，不能区分等价事件的身份。
 

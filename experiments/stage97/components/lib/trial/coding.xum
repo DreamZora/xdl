@@ -1,0 +1,13 @@
+library coding {
+    export binary_to_gray from "binary_to_gray.xum"
+    export gray_to_binary from "gray_to_binary.xum"
+    export one_hot_decode from "one_hot_decode.xum"
+    export one_hot_encode from "one_hot_encode.xum"
+    export mux from "mux.xum"
+    export pop_count from "pop_count.xum"
+    export zero_count from "zero_count.xum"
+    export reduce from "reduce.xum"
+    private pad64 from "pad64.xum"
+    private count8 from "count8.xum"
+    private index_valid from "index_valid.xum"
+}

@@ -29,11 +29,11 @@ class Fault(NamedTuple):
 
 FAULTS = {
     "capture": [
-        Fault("Trial.xdl", "if TAG_MSB {", "if !TAG_MSB {", "low_tag", 4, 1, 8192, 5),
-        Fault("Trial.xdl", "flush ? History.zero", "(flush & en) ? History.zero", "cleared", 5, 0, 1, 6),
+        Fault("Trial.xum", "if TAG_MSB {", "if !TAG_MSB {", "low_tag", 4, 1, 8192, 5),
+        Fault("Trial.xum", "flush ? History.zero", "(flush & en) ? History.zero", "cleared", 5, 0, 1, 6),
     ],
     "relay": [
-        Fault("relay.xdl", "word = first.result", "word = code", "round_trip", 2, 0, 92, 4)
+        Fault("relay.xum", "word = first.result", "word = code", "round_trip", 2, 0, 92, 4)
     ],
 }
 
@@ -86,7 +86,7 @@ def receive(work, case, fmt, manifest):
     require(check["required"] == sorted(case.rules) and check["execution"] == "not_run"
             and check["file"] == "checks.v", check)
     exports = {r["name"]: r["module"] for r in check["rules"] if r["status"] == "exported"}
-    require(exports == {name: "XdlCheck_" + name for name in case.rules}, exports)
+    require(exports == {name: "XumiCheck_" + name for name in case.rules}, exports)
     if case.top == "capture":
         missing, = [r for r in check["rules"] if r["status"] == "unsupported"]
         require(missing["name"] == "direct" and missing["phase"] == "after" and missing["reason"]
@@ -134,7 +134,7 @@ def opportunities(case, rows):
 
 def simulate(work, case, source, native=None, fault=None, short=False):
     dialect = "-g2012" if source.endswith(".sv") else "-g2005"
-    flags = ["-DXDL_CHECK", "checks.v"] if native else []
+    flags = ["-DXUMI_CHECK", "checks.v"] if native else []
     if short:
         flags.append("-DSHORT")
     run(work, "iverilog", dialect, "-s", "tb", "-o", "sim", source, *flags, "example.v")
@@ -188,7 +188,7 @@ def check(work, case, exe, engine):
         (prod / name).write_text(text)
     (prod / "example.v").write_text(example(case))
     box = sandbox(exe, prod)
-    publish = [*box[:-1], "--bind", out, "/out", "/xdl"]
+    publish = [*box[:-1], "--bind", out, "/out", "/xumi"]
     rules = verify(work, box, case, engine)
     cold = verify(work, box, case, engine, short=True)
     (prod / "stim.jsonl").write_text("".join(json.dumps(row) + "\n" for row in case.rows))

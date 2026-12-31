@@ -1,4 +1,4 @@
-"""Apply compiling XDL edits and predict the entire faulty trace independently."""
+"""Apply compiling Xumi edits and predict the entire faulty trace independently."""
 from dataclasses import replace
 
 from ...stage5.runner import edit

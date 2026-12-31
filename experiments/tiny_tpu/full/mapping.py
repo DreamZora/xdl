@@ -61,9 +61,9 @@ def check_update(src, rtl, name, update):
     require(n > 0 and src[n-1].strip().startswith(f"next {name} = "), f"{name} update")
     for target, lines in rtl.items():
         line = lines[update[target]["line"]-1].strip()
-        require(line.startswith(f"{name} <= ") and line.endswith(f"// xdl:{n}:{pos['column']}"),
+        require(line.startswith(f"{name} <= ") and line.endswith(f"// xumi:{n}:{pos['column']}"),
                 f"{target} {name} update")
-    return dict(xdl=n, **{k: update[k]["line"] for k in FORMATS})
+    return dict(xumi=n, **{k: update[k]["line"] for k in FORMATS})
 
 
 def check_map(work, command, hardware):
@@ -76,7 +76,7 @@ def check_map(work, command, hardware):
     for owner, name, child, _ in connections():
         for parent in [p for p, symbol in paths.items() if symbol == owner]:
             paths[f"{parent}.{name}"] = child
-    require(mapping["format"] == "xdl-netmap-v1" and mapping["top"] == "TinyTpu"
+    require(mapping["format"] == "xumi-netmap-v1" and mapping["top"] == "TinyTpu"
             and mapping["paths"] == paths, "TinyTpu instance paths")
     units = mapping["definitions"]
     require(set(units) == set(paths.values()), "TinyTpu definitions")

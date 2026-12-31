@@ -1,9 +1,9 @@
 #!/bin/sh
 # Host drives isolated commands using the same two unpacked programs.
 set -eu
-x=$(realpath "${1:?default kit}/xdl")
+x=$(realpath "${1:?default kit}/xumi")
 kit=$(realpath "${2:?static kit}")
-jit=$kit/xdl
+jit=$kit/xumi
 lib=$kit/stdlib
 out=${3:?new output directory}
 group=${4:?language, simulation, library, storage, system, physical or delivery}
@@ -23,7 +23,7 @@ run() {
 case "$group" in
     language)
         run 144.baseline "$jit"
-        check collected python3 -B -m experiments.stage144.baseline "$jit" --source experiments/stage144/collected.xdl
+        check collected python3 -B -m experiments.stage144.baseline "$jit" --source experiments/stage144/collected.xum
         run 144public "$jit"
         run 144hold "$jit" --static-orc
         run 145.public "$jit" --jit
@@ -71,7 +71,7 @@ case "$group" in
         pnr=$(realpath "${5:?nextpnr-ice40 with DSP support}")
         run 148queue.device "$x" --library-root "$lib" --format rtlil
         run 149.macro "$jit"
-        run 154.check "$jit" "$pnr" "${XDL_ICE_ROOT:?iCE40 tool prefix}" --static-orc
+        run 154.check "$jit" "$pnr" "${XUMI_ICE_ROOT:?iCE40 tool prefix}" --static-orc
         check banks bash experiments/stage154/banks/recheck.sh "$x" "$pnr"
         check sta bash experiments/stage154/sta/recheck.sh "$x" "$jit"
         ;;

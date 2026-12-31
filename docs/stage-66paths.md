@@ -43,7 +43,7 @@ python3 -m unittest discover -s experiments/stage66paths -t .
 cargo build --release --locked
 . target/p38/env.sh
 work=$(mktemp -d)
-python3 -m experiments.stage66route --compiler target/release/xdl --out "$work" --compare
+python3 -m experiments.stage66route --compiler target/release/xumi --out "$work" --compare
 python3 -m experiments.stage66paths --routes "$work" \
-  --library "$XDL_ICE_ROOT/share/fpga-icestorm/chipdb/timings_hx1k.txt" --compare
+  --library "$XUMI_ICE_ROOT/share/fpga-icestorm/chipdb/timings_hx1k.txt" --compare
 ```

@@ -16,14 +16,14 @@ DMA = Path(__file__).resolve().parents[3] / "examples/dma"
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--orc", type=Path)
     cli.add_argument("--json", type=Path)
     args = cli.parse_args()
     engines = {"interpreter": args.compiler.resolve(strict=True)}
     if args.orc:
         engines["orc"] = args.orc.resolve(strict=True)
-    files = [DMA / name for name in ("DmaPair.xdl", "DmaPlan.xdl")]
+    files = [DMA / name for name in ("DmaPair.xum", "DmaPlan.xum")]
     if args.json and args.json.resolve() in [*files, *engines.values()]:
         cli.error("use a separate report path")
     hashes = {k: digest(p) for k, p in engines.items()}

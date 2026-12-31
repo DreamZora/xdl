@@ -6,8 +6,8 @@ from pathlib import Path
 import signal
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
-from xdl_tools.project import encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import encoded
 from ..stage74edits.measure import timeout
 from ..stage86edges.__main__ import run, compilers, RESULTS
 from ..stage86phases.build import binary

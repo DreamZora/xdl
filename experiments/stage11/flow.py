@@ -30,9 +30,9 @@ def tools(work, packages):
         raise ValueError("unreviewed target, options or seed")
     launcher = []
     share = Path("/usr/share")
-    if os.environ.get("XDL_ICE_ROOT"):
+    if os.environ.get("XUMI_ICE_ROOT"):
         # Relocated Debian packages use a compiled-in /usr/share/nextpnr.
-        share = Path(os.environ["XDL_ICE_ROOT"]).resolve(strict=True)/"share"
+        share = Path(os.environ["XUMI_ICE_ROOT"]).resolve(strict=True)/"share"
         launcher = ["bwrap", "--ro-bind", "/", "/", "--bind", work, work,
                     "--ro-bind", share, "/usr/share"]
     db = share/"nextpnr"/device["chipdb"]
@@ -171,7 +171,7 @@ def build(work, manifest, compiler):
 
 
 def measure(compiler):
-    with TemporaryDirectory(prefix="xdl-ice40-") as tmp:
+    with TemporaryDirectory(prefix="xumi-ice40-") as tmp:
         work, inputs = snapshot(MANIFEST, Path(tmp))
         result = build(work, inputs, compiler.resolve(strict=True))
         # Only the Yosys library prefix in generated src attributes is machine specific.

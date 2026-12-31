@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import sys
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage53db.__main__ import FLAGS, MODEL
 from ..stage53db.library import parameters, pinned, read
 from ..stage59dsp import external
@@ -88,7 +88,7 @@ def trial(args, prefix, model, codes, tables, mode, n):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     for key in ("patched", "icestorm", "out"):
         cli.add_argument("--" + key, type=Path, required=True)
     cli.add_argument("--compare", action="store_true")
@@ -98,8 +98,8 @@ def main():
     args.patched = args.patched.resolve(strict=True)
     lock = args.out / "product.lock"
     subprocess.run([args.compiler, "--extension", PACKAGE, "--emit", "extension-lock", "-o", lock], check=True)
-    prefix = [sys.executable, "-m", "xdl_tools", "extensions", "--extension", PACKAGE, "--locked", lock]
-    model = Path(os.environ.get("XDL_ICE_ROOT", "/usr")).resolve() / "share/yosys/ice40/cells_sim.v"
+    prefix = [sys.executable, "-m", "xumi_tools", "extensions", "--extension", PACKAGE, "--locked", lock]
+    model = Path(os.environ.get("XUMI_ICE_ROOT", "/usr")).resolve() / "share/yosys/ice40/cells_sim.v"
     pinned(model, MODEL)
     codes, tables = read(args.icestorm.resolve(strict=True))
     with ThreadPoolExecutor(max_workers=2) as pool:

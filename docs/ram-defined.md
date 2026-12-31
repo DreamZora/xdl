@@ -1,11 +1,11 @@
 # F19　明确空表的初值与首读时刻
 
 [12c 回归](../experiments/stage12c/__main__.py)现在默认使用带初值和读有效状态的
-[RAM](../experiments/ram_defined/Ram.xdl)与[环形日志](../experiments/ram_defined/ScaleLog.xdl)。
+[RAM](../experiments/ram_defined/Ram.xum)与[环形日志](../experiments/ram_defined/ScaleLog.xum)。
 同一批 128 次硬件重放全部符合各自的逐位预期。[旧回归](stage-12c.md)仍可用
 `--historical-unwritten` 复现 8 次综合后差异。两组工程的上电约定不同，分开归档。
 
-**没有更改 XDL 的未初始化语义。** 无镜像 RAM 的未写位在解释器与原始 RTL 中仍然未知。
+**没有更改 Xumi 的未初始化语义。** 无镜像 RAM 的未写位在解释器与原始 RTL 中仍然未知。
 已知的位宽、常量写数据和读寄存器复位都不能为数组指定上电值。只有要求空表的工程
 显式提供初值。需要保留未知位的设计仍应当观察已知掩码，并核对实际综合结果。
 
@@ -17,7 +17,7 @@
 各出现四条这样的路径，每条恰有四个差异。换成 384 和 127 后可以写入 1，
 原[对照](../experiments/stage12c/results.json)保留 36 个状态位，原故障组只保留 32 个。
 
-[缩减例](../experiments/ram_defined/OneBit.xdl)只有一个组合读、一个带使能的单比特存储位，
+[缩减例](../experiments/ram_defined/OneBit.xum)只有一个组合读、一个带使能的单比特存储位，
 写数据恒为零。[单独运行](../experiments/ram_defined/reduce.py) Yosys 0.52 的 `opt_dff`，
 能看到直接门级的 `$_DFFE_PP_` 被替换为常量零。下面每组依次在复位且请求写、
 空闲、第一次实际写这三拍的沿前和沿后采样，三组均使用相同的实际写入值。
@@ -87,11 +87,11 @@ RAM 与日志还在解释器上使用 `--events --known-bits` 逐位对照，明
 ```sh
 cargo build --release --locked
 dir=experiments/ram_defined
-target/release/xdl "$dir/Ram.xdl" --image EMPTY="$dir/empty.hex" \
+target/release/xumi "$dir/Ram.xum" --image EMPTY="$dir/empty.hex" \
   --image COLD="$dir/cold.hex" --emit sv
-target/release/xdl "$dir/ScaleLog.xdl" --lib experiments/round3/scaling/Strip.xdl \
+target/release/xumi "$dir/ScaleLog.xum" --lib experiments/round3/scaling/Strip.xum \
   --image EMPTY="$dir/log.hex" --image COLD="$dir/cold.hex" --emit gates
-python3 -m experiments.ram_defined --compiler target/release/xdl --json target/ram-defined.json
+python3 -m experiments.ram_defined --compiler target/release/xumi --json target/ram-defined.json
 python3 -m unittest discover -s experiments/ram_defined -t .
 python3 -m unittest discover -s experiments/stage12c -t .
 ```

@@ -57,7 +57,7 @@ def verify_edits(binary):
                     diagnostic = reply["diagnostic"]
                     replay(binary, path, work, diagnostic, verify=True)
                     # Rotate the changed file across source, timing and stimulus.
-                    name = ("Lane.xdl", "Pair.xdlt", "run.jsonl")[counts[step.label] % 3]
+                    name = ("Lane.xum", "Pair.xumt", "run.jsonl")[counts[step.label] % 3]
                     (work / name).write_text(files[name] + "\n")
                     replay(binary, path, work, diagnostic, verify=True, stale=True)
                     replay(binary, path, empty, diagnostic)

@@ -8,12 +8,12 @@ use crate::extensions::{
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::{collections::BTreeMap, fs, path::Path, process::ExitCode};
-use xdl::ir::Role;
-use xdl::sim::Values;
+use xumi::ir::Role;
+use xumi::sim::Values;
 mod external;
 mod replay;
 
-const HELP: &str = "Usage: xdl memory select PLAN.toml --requests WRITES.jsonl
+const HELP: &str = "Usage: xumi memory select PLAN.toml --requests WRITES.jsonl
          [--select single|replicate|banked|arbitrate|parallel|macro --out DIR [--check]]
          [--macro PROFILE.toml --trust]
 PLAN has the dimensions of memory generate, without policy. Optional constraints:
@@ -389,7 +389,7 @@ fn select(options: Options) -> Result<(Value, u8), String> {
                         .iter()
                         .map(|(path, data)| (path, hash(data)))
                         .collect();
-                    let lock = json!({"format":"xdl-memory-selection-lock-v1",
+                    let lock = json!({"format":"xumi-memory-selection-lock-v1",
                         "plan_sha256":hash(&text),"requests_sha256":hash(&requests),
                         "candidate":candidate.report,"products":products});
                     candidate
@@ -410,7 +410,7 @@ fn select(options: Options) -> Result<(Value, u8), String> {
         ("compared", 0)
     };
     Ok((
-        json!({"format":"xdl-memory-selection-v1","scope":"logical","contract":intent,
+        json!({"format":"xumi-memory-selection-v1","scope":"logical","contract":intent,
         "status":status,"selected":pick.filter(|_|code==0),"requested":pick,"fastest_on_trace":fastest,"candidates":reports}),
         code,
     ))

@@ -1,4 +1,5 @@
 """Replay the frozen station, charging edits, and reversible faults."""
+from experiments.holdout import submitted
 import argparse
 import json
 from pathlib import Path
@@ -16,17 +17,17 @@ from .oracle import workload
 HERE = Path(__file__).resolve().parent
 TRIAL = HERE.parent / "stage126/lib"
 STD = HERE.parents[1] / "stdlib"
-PIPELINE = [HERE.parent / "stage116/pipeline.xdl", HERE.parent / "stage96/slot.xdl"]
+PIPELINE = [HERE.parent / "stage116/pipeline.xum", HERE.parent / "stage96/slot.xum"]
 
 
 def faults(name, typed, work):
     if name == "upgrade":
-        yield "threshold", "charge.xdl", ">= 33", ">= 32", (117, "after", "alert", 0, 1)
+        yield "threshold", "charge.xum", ">= 33", ">= 32", (117, "after", "alert", 0, 1)
     if name != "observatory":
         return
-    top = "observatory.xdl"
+    top = "observatory.xum"
     if typed:
-        yield ("order", "timestamp.xdl", "orbit: uint[7], phase: uint[2]",
+        yield ("order", "timestamp.xum", "orbit: uint[7], phase: uint[2]",
                "phase: uint[2], orbit: uint[7]", None)
     else:
         yield ("order", top, "cat(z.data_out, arb.data_out)",
@@ -104,8 +105,8 @@ def session(work, exe, request, case, name, typed):
             else:
                 require(error["code"] == "E_TYPE" and "Tick field 1 (orbit vs phase)" in error["message"],
                         error)
-                require(error["primary"]["file"] == "observatory.xdl" and
-                        error["secondary"]["file"] == "timestamp.xdl", error)
+                require(error["primary"]["file"] == "observatory.xum" and
+                        error["secondary"]["file"] == "timestamp.xum", error)
                 records[key] = error
             path.write_text(text)
             require(submit()["artifacts"] == good["artifacts"], f"stale after {key}")
@@ -118,8 +119,8 @@ def check(exe, work, folder, name, arm, case):
     typed = arm == "typed"
     root = TRIAL if typed else STD
     libs = [] if typed else [str(p) for p in PIPELINE]
-    top = case.top + ".xdl"
-    for source in folder.glob("*.xdl"):
+    top = case.top + ".xum"
+    for source in folder.glob("*.xum"):
         (work / source.name).write_bytes(source.read_bytes())
         if source.name != top:
             libs.append(source.name)
@@ -146,13 +147,13 @@ def run(exe):
         result = dict(cycles=len(case.rows), transfers=stats)
         for arm in ("bits", "typed"):
             initial = HERE / "edit" / arm
-            answer = HERE / "answers" / arm / "1"
+            answer = submitted(HERE / "answers") / arm / "1"
             folder = dict(observatory=HERE/"observatory"/arm, initial=initial, upgrade=answer)[name]
             with TemporaryDirectory() as tmp:
                 result[arm] = check(exe, Path(tmp), folder, name, arm, case)
             if name == "upgrade":
                 require(0 < timing[arm]["seconds"] <= 900, timing[arm])
-                size = (HERE/"edit/TASK.md").stat().st_size + (initial/"charge.xdl").stat().st_size
+                size = (HERE/"edit/TASK.md").stat().st_size + (initial/"charge.xum").stat().st_size
                 result[arm].update(changes=changes(initial, answer), context_bytes=size)
         pins = result["bits"]["pins"]
         require(pins == result["typed"]["pins"], "arm pin order differs")

@@ -12,7 +12,7 @@ from experiments.evidence_output import new_report, save_report
 from experiments.stage5.runner import edit
 from experiments.stage6a.oracle import vectors_text, verify_trace
 from experiments.stage78lang import require
-from experiments.stage91.widths.cost import FORMATS, run_xdl
+from experiments.stage91.widths.cost import FORMATS, run_xumi
 from experiments.stage97.additions.routing.__main__ import hardware
 from . import project
 
@@ -20,9 +20,9 @@ HERE = Path(__file__).resolve().parent
 SHAPES = HERE.parents[1] / "stage96"
 ADD = HERE.parents[1] / "stage97/additions"
 REPORT = HERE / "results.json"
-DUT = "pack_stream.xdl"
+DUT = "pack_stream.xum"
 FAULTS = {
-    "rotation_without_accept": ("lib/demo/arbitrate.xdl", "ready ? following : inclusive",
+    "rotation_without_accept": ("lib/demo/arbitrate.xum", "ready ? following : inclusive",
                                 "following", (5, "winner", 2, 1)),
     "count_dropped": (DUT, "(keep & packer.ready_in)", "(arb.taken != 0)", (16, "taken", 1, 0)),
     "block_dropped": (DUT, "ready = discard | packer.ready_in", "ready = packer.ready_in",
@@ -58,7 +58,7 @@ def backpressure(module):
 def check(work, cmd, case, fault=None):
     sim = [*cmd, "--sim", "input.jsonl"]
     if fault is None:
-        verify_trace(case, run_xdl(work, *sim, notice=False))
+        verify_trace(case, run_xumi(work, *sim, notice=False))
     else:
         n, pin, want, got = fault
         p = subprocess.run(sim, cwd=work, capture_output=True, text=True, timeout=30)
@@ -68,7 +68,7 @@ def check(work, cmd, case, fault=None):
         fault = (n, "after", pin, want, got)
     cost = {}
     for fmt, reader in FORMATS.items():
-        artifact = run_xdl(work, *cmd, "--emit", fmt, notice=False)
+        artifact = run_xumi(work, *cmd, "--emit", fmt, notice=False)
         cost[fmt] = hardware(work, case, fmt, reader, artifact, fault)
         if fault is None:
             mapped = json.loads((work / "cells.json").read_text())["modules"][case.name]
@@ -82,12 +82,12 @@ def exercise(work, exe, i, o, p):
     shutil.copy(HERE / DUT, work)
     (work / "input.jsonl").write_text(vectors_text(case))
     cmd = [exe, DUT, "--library-root", "lib", "--library-root", ADD / "gear/lib",
-           "--lib", SHAPES / "pipeline.xdl", "--lib", SHAPES / "slot.xdl"]
+           "--lib", SHAPES / "pipeline.xum", "--lib", SHAPES / "slot.xum"]
     for k, v in case.params.items():
         cmd += ["-P", f"{k}={v}"]
     result = dict(samples=len(case.vectors), counts=counts)
     if (i, o, p) == (3, 8, 2):
-        sample = run_xdl(work, *cmd, "--sim", HERE / "demo.jsonl", notice=False)
+        sample = run_xumi(work, *cmd, "--sim", HERE / "demo.jsonl", notice=False)
         require(json.loads(sample.splitlines()[-1])["checked"] == 10, "demo coverage")
         result["faults"] = {}
         for name, (path, old, new, first) in FAULTS.items():
@@ -104,7 +104,7 @@ def exercise(work, exe, i, o, p):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--write", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     exe = args.compiler.resolve(strict=True)

@@ -4,8 +4,8 @@ import os
 from pathlib import Path
 from time import monotonic, sleep
 
-from xdl_tools.coverage import require
-from xdl_tools.project import encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import encoded
 from .. import FORMAL
 from ..measure import run
 from ..report import check, write

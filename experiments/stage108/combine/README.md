@@ -7,14 +7,14 @@
 ```sh
 d=experiments/stage108/combine
 a=experiments/stage97/additions
-target/release/xdl "$d/pack_stream.xdl" --sim "$d/demo.jsonl" \
+target/release/xumi "$d/pack_stream.xum" --sim "$d/demo.jsonl" \
   --library-root "$a/routing/lib" --library-root "$a/gear/lib" \
-  --lib experiments/stage96/pipeline.xdl --lib experiments/stage96/slot.xdl
+  --lib experiments/stage96/pipeline.xum --lib experiments/stage96/slot.xum
 ```
 
 ## 确认与交付不是同一件事
 
-[工程顶层](pack_stream.xdl)用[已有仲裁器](../../stage97/additions/routing/lib/demo/arbitrate.xdl)选来源，用[变宽器](../../stage97/additions/gear/lib/trial/gearbox.xdl)拼帧，再用[两级流水](../../stage96/pipeline.xdl)同时传递数据、有效位数和尾标。
+[工程顶层](pack_stream.xum)用[已有仲裁器](../../stage97/additions/routing/lib/demo/arbitrate.xum)选来源，用[变宽器](../../stage97/additions/gear/lib/trial/gearbox.xum)拼帧，再用[两级流水](../../stage96/pipeline.xum)同时传递数据、有效位数和尾标。
 
 - 两路各发 I 位，0 号在低位。请求、载荷和对应的 `drop` 要保持到上升沿前自己的 `taken` 置位。P=1 固定低位优先，P=2 每次确认后轮转。阻塞时锁住来源，未获授权的丢弃请求不能抢占。
 - `filtered` 为 1 时，获选请求当拍确认，占用一次轮转机会，但不推进组内计数。保留字按全局接受顺序每三个成帧，两个来源可进入同一帧。帧未满时不会自动补齐。O 位输出仅在 `valid & take_data` 时交付，低 `count` 位有效，`last` 指示帧尾。
@@ -24,7 +24,7 @@ target/release/xdl "$d/pack_stream.xdl" --sim "$d/demo.jsonl" \
 
 ## 组合后的新验证
 
-从根运行 `python3 -m experiments.stage108.combine --compiler target/release/xdl`，需 Python 3.11+、Icarus 与 Yosys。默认比对归档；加 `--write target/combine.json` 可另存到新文件。基线 `b9e43c1a`，Icarus 12.0、Yosys 0.52。六档各 360 拍，[逐项记录](results.json)来自开发版解释器与四种输出综合前后对同一独立预期的重放。首次复位前的未知状态不计入本次判据。
+从根运行 `python3 -m experiments.stage108.combine --compiler target/release/xumi`，需 Python 3.11+、Icarus 与 Yosys。默认比对归档；加 `--write target/combine.json` 可另存到新文件。基线 `b9e43c1a`，Icarus 12.0、Yosys 0.52。六档各 360 拍，[逐项记录](results.json)来自开发版解释器与四种输出综合前后对同一独立预期的重放。首次复位前的未知状态不计入本次判据。
 
 [参考模型](__init__.py)复用第 97 阶段的逐位变宽队列，另按来源、握手次序与流水槽核对沿前和沿后引脚，再从**输入确认**单独登记位序和帧界，到**末端交付**逐位核销。六档合计确认 744 项，过滤 186 项（其中 80 项发生在变宽器不能接收时），保留 558 项。2,566 个保留位中交付 2,363 位、复位取消 203 位，最终排空。163 次帧尾交付中有 137 个短尾。
 

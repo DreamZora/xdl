@@ -1,12 +1,12 @@
 # 把变长帧通过可停顿的传输链
 
-[编码器](byte_stuff.xdl)每接收一个 W 位符号，普通值直接输出。值为全一或处于帧尾时，先交付标记（低 W 位全一，最高位 0），再交付带真实尾标的原值。这样即使末符号恰好等于标记也能无歧义地还原。第二项未送入下一级前不接受新输入。[顶层](framed.xdl)连接 L 个同一特化的[弹性槽](buffer.xdl)，各有独立状态。反压组合反传，复位同步撤销所有未完成的交付。
+[编码器](byte_stuff.xum)每接收一个 W 位符号，普通值直接输出。值为全一或处于帧尾时，先交付标记（低 W 位全一，最高位 0），再交付带真实尾标的原值。这样即使末符号恰好等于标记也能无歧义地还原。第二项未送入下一级前不接受新输入。[顶层](framed.xum)连接 L 个同一特化的[弹性槽](buffer.xum)，各有独立状态。反压组合反传，复位同步撤销所有未完成的交付。
 
 从仓库根运行：
 
 ```sh
-x=target/release/xdl
-"$x" project experiments/stage153/stream/xdl.toml --matrix
+x=target/release/xumi
+"$x" project experiments/stage153/stream/xumi.toml --matrix
 python3 -m experiments.stage153.stream "$x" --hardware --scale
 ```
 

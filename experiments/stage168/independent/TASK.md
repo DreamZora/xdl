@@ -1,6 +1,6 @@
 # 一个线路包可跨多个发送段
 
-只修改所给写法的 `encoder.xdl` 顶层。每个来源依次送四位数据，最低四位来自 0 号源，最低位先编码。NRZI 遇 0 翻转电平，遇 1 保持；包首电平为 0。每次接受后保留最后一个电平作为 `phase`，包尾接受后才恢复低电平。
+只修改所给写法的 `encoder.xum` 顶层。每个来源依次送四位数据，最低四位来自 0 号源，最低位先编码。NRZI 遇 0 翻转电平，遇 1 保持；包首电平为 0。每次接受后保留最后一个电平作为 `phase`，包尾接受后才恢复低电平。
 
 原版每个段尾都是包尾。现在只有**选中来源**的 `tails` 为 1 且同路 `more` 为 0 才是包尾。别的来源不能影响它：
 
@@ -12,7 +12,7 @@
 
 ```sh
 d=experiments/stage168/independent
-target/release/xdl "$d/answers/library/1/encoder.xdl" --library-root experiments/stage168/lib --sim "$d/public.jsonl"
+target/release/xumi "$d/answers/library/1/encoder.xdl" --library-root experiments/stage168/lib --sim "$d/public.jsonl"
 ```
 
 公开样例为默认 2 路，仍须支持 5 路。每组 15 分钟，保留首稿，若公开检查失败最多再交两版，各版独立保存。

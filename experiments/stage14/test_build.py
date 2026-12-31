@@ -5,10 +5,10 @@ import shutil
 import subprocess
 import sys
 
-from xdl_tools.project import build, resolve
+from xumi_tools.project import build, resolve
 from .test_manifest import FIXTURE, REPO, ProjectCase
 
-COMPILER = Path(os.environ.get("XDL_COMPILER", REPO / "target/release/xdl"))
+COMPILER = Path(os.environ.get("XUMI_COMPILER", REPO / "target/release/xumi"))
 
 
 class BuildCase(ProjectCase):
@@ -39,7 +39,7 @@ class BuildTests(BuildCase):
         before = self.compare({"grant", "@root"})
         self.assertEqual(before.report["units"]["@root"]["traces"]["first"]["samples"], 35)
         self.assertEqual(self.compare(set()).artifacts, before.artifacts)
-        original = build(REPO / "examples/round_robin/xdl.toml", COMPILER)
+        original = build(REPO / "examples/round_robin/xumi.toml", COMPILER)
         self.assertEqual(before.report["units"]["@root"]["traces"],
                          original.report["units"]["@root"]["traces"])
         project.source.write_text("// move locations\n" + pristine)
@@ -52,7 +52,7 @@ class BuildTests(BuildCase):
 
     def test_replay_failure_preserves_lock_and_cache(self):
         baseline = self.compare({"@root", "grant", "queue", "serial"})
-        grant = self.work / "examples/round_robin/Grant.xdl"
+        grant = self.work / "examples/round_robin/Grant.xum"
         source = grant.read_text()
         grant.write_text(source.replace("!valid_a | prefer_b", "!valid_a | !prefer_b"))
         entries = set(self.cache.iterdir())
@@ -95,8 +95,8 @@ class BuildTests(BuildCase):
 
     def test_module_conflict_wrong_top_and_incomplete_trace(self):
         source = self.path.read_text()
-        shutil.copyfile(self.queue, self.path.with_name("duplicate.xdl"))
-        self.path.write_text('libs = ["duplicate.xdl"]\n' + source)
+        shutil.copyfile(self.queue, self.path.with_name("duplicate.xum"))
+        self.path.write_text('libs = ["duplicate.xum"]\n' + source)
         duplicate = self.rejects("E_MODULE", build, self.path, COMPILER)
         self.assertIn("Fifo2", str(duplicate))
         self.path.write_text(source.replace("RoundRobinTx", "Wrong", 1))
@@ -109,7 +109,7 @@ class BuildTests(BuildCase):
         self.rejects("E_TRACE", build, self.path, COMPILER)
 
     def test_cli(self):
-        command = [sys.executable, "-m", "xdl_tools.project", self.path, "--locked"]
+        command = [sys.executable, "-m", "xumi_tools.project", self.path, "--locked"]
         inputs = subprocess.check_output([*command, "--inputs"], cwd=REPO)
         self.assertEqual(json.loads(inputs)["status"], "not_run")
         cmd = [*command, "--compiler", COMPILER, "--unit", "queue", "--emit", "signature"]
@@ -121,7 +121,7 @@ class BuildTests(BuildCase):
         self.assertFalse(result.stdout)
 
     def test_target_lock_includes_files_without_running_them(self):
-        project = resolve(REPO / "examples/targets/xdl.toml")
+        project = resolve(REPO / "examples/targets/xumi.toml")
         for file in project.files():
             dest = self.work / file.relative_to(REPO)
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -137,33 +137,35 @@ class BuildTests(BuildCase):
 
     def test_two_projects_share_only_the_same_units(self):
         self.compare({"@root", "grant", "queue", "serial"})
-        other = build(FIXTURE / "rig/xdl.toml", COMPILER, cache=self.cache)
+        other = build(FIXTURE / "rig/xumi.toml", COMPILER, cache=self.cache)
         self.assertEqual({k for k, v in other.report["units"].items() if v["state"] == "reused"},
                          {"queue", "serial"})
-        flat = build(REPO / "experiments/hierarchy_probe/rig/xdl.toml", COMPILER)
+        flat = build(REPO / "experiments/hierarchy_probe/rig/xumi.toml", COMPILER)
         self.assertEqual(other.report["units"]["@root"]["traces"],
                          flat.report["units"]["@root"]["traces"])
 
     def test_legacy_inputs(self):
         from experiments.example_history import ROOT as original
+        from experiments.stage52.fixtures import materialize
 
         cases = {"experiments/project_manifest/pipe": 101, "experiments/hierarchy_probe/rig": 96,
                  "examples/targets": 2, "examples/stage9b": 48, "examples/stage10": 6,
                  "examples/stage11": 4, "experiments/targets7": 0}
-        for directory, count in cases.items():
-            with self.subTest(directory=directory):
-                root = original if directory.startswith("examples/") else REPO
-                result = build(root / directory / "xdl.toml", COMPILER, events=directory == "examples/stage10")
-                traces = result.report["units"]["@root"]["traces"]
-                self.assertEqual(sum(trace["checked"] for trace in traces.values()), count)
+        with materialize(original) as migrated:
+            for directory, count in cases.items():
+                with self.subTest(directory=directory):
+                    root = migrated if directory.startswith("examples/") else REPO
+                    result = build(root / directory / "xumi.toml", COMPILER, events=directory == "examples/stage10")
+                    traces = result.report["units"]["@root"]["traces"]
+                    self.assertEqual(sum(trace["checked"] for trace in traces.values()), count)
 
 
 class RigTests(BuildCase):
-    fixture = FIXTURE / "rig/xdl.toml"
+    fixture = FIXTURE / "rig/xumi.toml"
 
     def test_private_edit_failure_recovery(self):
         old = self.compare({"@root", "lanes", "count", "serial", "queue", "monitor"})
-        module = self.work / "examples/edge_detect/next.xdl"
+        module = self.work / "examples/edge_detect/next.xum"
         source = module.read_text()
         module.write_text(source.replace("sample_in & !previous", "!previous & sample_in"))
         edited = self.compare({"lanes", "@root"}, write_lock=True)

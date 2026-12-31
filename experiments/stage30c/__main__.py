@@ -11,8 +11,8 @@ from pathlib import Path
 import shutil
 from tempfile import mkdtemp
 
-from xdl_tools.project import digest, encoded
-from xdl_tools.timing import LIBRARIES, TYPICAL, require
+from xumi_tools.project import digest, encoded
+from xumi_tools.timing import LIBRARIES, TYPICAL, require
 from . import FORMATS, HERE, IMPLEMENTATIONS, WIDTHS, pairs
 from .measure import measure, run
 
@@ -57,7 +57,7 @@ def critical_paths(directory, report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--liberty", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--compare", action="store_true", help="verify against the recorded matrix")
@@ -68,9 +68,9 @@ def main():
     print(directory, flush=True)
     compiler = args.compiler.resolve(strict=True)
     tools = {}
-    for name, flag in (("xdl", "--version"), ("yosys", "-V"), ("yosys-abc", None),
+    for name, flag in (("xumi", "--version"), ("yosys", "-V"), ("yosys-abc", None),
                        ("sta", "-version"), ("iverilog", "-V"), ("vvp", "-V")):
-        binary = compiler if name == "xdl" else shutil.which(name)
+        binary = compiler if name == "xumi" else shutil.which(name)
         require(binary, "E_TOOL", name)
         version = run(directory, binary, flag).splitlines()[0] if flag else None
         tools[name] = dict(sha256=digest(Path(binary)), version=version)
@@ -96,7 +96,7 @@ def main():
         if row["name"] != "original":
             for corner, view in row["views"].items():
                 view["setup_vs_original"] = compare_setup(directory, row["name"], row["width"], row["fmt"], corner)
-    report = dict(format="xdl-stage30c-v1", tools=tools, rows=rows, observed=observed)
+    report = dict(format="xumi-stage30c-v1", tools=tools, rows=rows, observed=observed)
     (directory/"report.json").write_bytes(encoded(report))
     critical = critical_paths(directory, report)
     (directory/"critical.txt").write_text(critical)

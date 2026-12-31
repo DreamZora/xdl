@@ -96,7 +96,7 @@ def replay(*, mode, model, netlist, bench, inputs, expected, out, top="tb"):
     check(all(hashes[name] == digest(out/name) == digest(source) for name, source in files.items()),
           "E_CHANGED simulation input changed")
     diff = first_error((out/"run.log").read_bytes().decode(), (out/"expected.log").read_bytes().decode())
-    result = dict(format="xdl-iceio-v1", mode=mode, tools=tools, inputs=hashes,
+    result = dict(format="xumi-iceio-v1", mode=mode, tools=tools, inputs=hashes,
                   probe=probe, run=run, trace=digest(out/"run.log"), first_error=diff,
                   status="match" if diff is None else "mismatch")
     (out/"results.json").write_text(json.dumps(result, indent=2, sort_keys=True)+"\n")

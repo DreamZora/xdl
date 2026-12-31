@@ -18,7 +18,7 @@ pub(super) fn interface(task: &Task) -> Result<Value> {
     for step in &task.steps {
         parameters |= step.parameters;
         libraries |= step.libraries;
-        if step.tool != "xdl" {
+        if step.tool != "xumi" {
             required.insert(format!("tool.{}", step.tool));
         }
         for argument in step

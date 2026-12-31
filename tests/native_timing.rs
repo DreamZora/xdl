@@ -5,7 +5,7 @@ use std::path::PathBuf;
 use std::process::Command;
 
 fn timing(args: &[&str], code: i32) -> Value {
-    let output = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let output = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .env_clear()
         .args(args)
         .output()
@@ -29,13 +29,13 @@ impl Drop for Archive {
 #[test]
 fn single_clock_export_preserves_the_canonical_per_bit_sdc() {
     let archive =
-        Archive(std::env::temp_dir().join(format!("xdl timing check {}", std::process::id())));
+        Archive(std::env::temp_dir().join(format!("xumi timing check {}", std::process::id())));
     fs::create_dir(&archive.0).unwrap();
     let dir = archive.0.to_str().unwrap();
     let summary = timing(
         &[
             "timing",
-            "examples/stage10/xdl.toml",
+            "examples/stage10/xumi.toml",
             "--export-only",
             "--out",
             dir,
@@ -66,7 +66,7 @@ fn single_clock_export_preserves_the_canonical_per_bit_sdc() {
     let rejected = timing(
         &[
             "timing",
-            "examples/stage10/xdl.toml",
+            "examples/stage10/xumi.toml",
             "--export-only",
             "--out",
             dir,
@@ -81,7 +81,7 @@ fn single_clock_export_preserves_the_canonical_per_bit_sdc() {
     let verify = timing(
         &[
             "timing",
-            "examples/stage10/xdl.toml",
+            "examples/stage10/xumi.toml",
             "--export-only",
             "--verify-report",
             archive.0.join("report.json").to_str().unwrap(),
@@ -96,11 +96,11 @@ fn no_implicit_clock_relations_or_external_tool_paths() {
     let report = timing(
         &[
             "timing",
-            "examples/stage10/PipeAdd.xdl",
+            "examples/stage10/PipeAdd.xum",
             "--target",
-            "examples/stage10/xdl.toml",
+            "examples/stage10/xumi.toml",
             "--timing",
-            "examples/stage10/p10.xdlt",
+            "examples/stage10/p10.xumt",
             "--export-only",
             "--out",
             "unused",
@@ -112,11 +112,11 @@ fn no_implicit_clock_relations_or_external_tool_paths() {
     let report = timing(
         &[
             "timing",
-            "examples/clocks/level.xdl",
+            "examples/clocks/level.xum",
             "--target",
-            "examples/stage10/xdl.toml",
+            "examples/stage10/xumi.toml",
             "--timing",
-            "experiments/stage24/generated.xdlt",
+            "experiments/stage24/generated.xumt",
             "--export-only",
             "--out",
             "unused",
@@ -127,9 +127,9 @@ fn no_implicit_clock_relations_or_external_tool_paths() {
     let report = timing(
         &[
             "clockpaths",
-            "examples/clocks/level.xdl",
+            "examples/clocks/level.xum",
             "--target",
-            "examples/stage10/xdl.toml",
+            "examples/stage10/xumi.toml",
             "--relation",
             "experiments/stage24/generated.toml",
             "--liberty",

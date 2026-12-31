@@ -5,8 +5,8 @@ from pathlib import Path
 from shutil import copyfile, copytree
 import subprocess
 
-from xdl_tools.coverage import require
-from xdl_tools.project import build, digest, ProjectError
+from xumi_tools.coverage import require
+from xumi_tools.project import build, digest, ProjectError
 from ...stage76 import inventory
 from .. import snapshot
 from . import BASE, HERE, ROOT, MEMBERS, POINTS, WIDE, expected, mutate, rows
@@ -153,8 +153,8 @@ def adopted(work, actual, mask_only=False):
 
 
 def prepare(work):
-    src = (HERE / 'Blend.xdl').read_text()
-    (work / 'Blend.xdl').write_text(src)
+    src = (HERE / 'Blend.xum').read_text()
+    (work / 'Blend.xum').write_text(src)
     plain = '\n'.join('' if l.startswith('import ') else l for l in src.splitlines()) + '\n'
     for prefix in ('Numeric', 'Bits', 'Queues'):
         plain = plain.replace(prefix + '.', '')
@@ -163,7 +163,7 @@ def prepare(work):
     for w, f, n in (*POINTS, *BOUNDARIES, *STATE_LIMIT, WIDE):
         name = f'{w}-{f}-{n}.jsonl'
         (work / name).write_text(''.join(json.dumps(s) + '\n' for s in rows(w, f, n)))
-        requests[(w, f, n)] = dict(version=1, top='Blend.xdl', library_roots=['candidate'],
+        requests[(w, f, n)] = dict(version=1, top='Blend.xum', library_roots=['candidate'],
                                    params=dict(W=w, F=f, N=n), emit=EMIT, sim=name)
     return requests
 
@@ -174,7 +174,7 @@ def sources(work, exe, request, actual):
     alias, = v1(work, exe, [request])
     paths = {str(actual / f'std/{name}.xdl') for name in (*MEMBERS, *MEMBERS.values(), 'XNarrow', 'XExtend')}
     expected_sources = {path: digest(Path(path)) for path in paths}
-    expected_sources['Blend.xdl'] = digest(work / 'Blend.xdl')
+    expected_sources['Blend.xum'] = digest(work / 'Blend.xum')
     equal(direct['artifacts']['netmap']['sources'], expected_sources, 'direct import paths')
     equal(direct['trace'], alias['trace'], 'direct root trace')
     equal(direct['artifacts']['signature'], alias['artifacts']['signature'], 'direct signature')
@@ -218,7 +218,7 @@ def entrypoints(work, exe):
     """Same explicit root and key must give identical V1 reports and CLI traces."""
     groups = {f'std.{k}': f'candidate/std/{k}.xdl' for k in MEMBERS}
     leaves = [f'candidate/std/{name}.xdl' for name in MEMBERS.values()]
-    source = 'Blend.xdl'
+    source = 'Blend.xum'
     args = {'root': [source, '--library-root', 'candidate'],
             'map': [source, *[arg for key, path in groups.items() for arg in ('--library', f'{key}={path}')]],
             'lib': ['Plain.xdl', *[arg for f in leaves for arg in ('--lib', f)]]}
@@ -294,7 +294,7 @@ def exercise(work, exe, requests, engine, points):
     jobs = [dict(requests[p], engine=engine) for p in points]
     initial = jobs[0]
     invalid = [dict(initial, params={'F': 10}), dict(initial, params={'N': 0}),
-               dict(initial, overlays={str(work / 'Blend.xdl'): mutate((work / 'Blend.xdl').read_text())})]
+               dict(initial, overlays={str(work / 'Blend.xum'): mutate((work / 'Blend.xum').read_text())})]
     # A new process per cold request. In the hot stream follow each edit by
     # an identical request to verify both state reset and plan reuse.
     cold = [v1(work, exe, [job])[0] for job in jobs]
@@ -343,7 +343,7 @@ def exercise(work, exe, requests, engine, points):
         rejected, recovered = next(stream), next(stream)
         diag = rejected['diagnostic']
         equal(diag['code'], reason, 'first error')
-        equal(diag['primary']['file'], 'Blend.xdl', 'error location')
+        equal(diag['primary']['file'], 'Blend.xum', 'error location')
         if reason == 'E_MISMATCH':
             event = diag['event']
             equal([event[k] for k in ('index', 'phase', 'signal', 'expected', 'actual')],

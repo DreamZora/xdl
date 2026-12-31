@@ -53,12 +53,12 @@ def main():
     args = cli.parse_args()
     compiler = args.compiler.resolve(strict=True)
     orc = args.orc.resolve(strict=True) if args.orc else None
-    tools = dict(xdl_sha256=digest(compiler))
+    tools = dict(xumi_sha256=digest(compiler))
     if orc:
         tools["orc_sha256"] = digest(orc)
     records = {}
     for mode, profile in (CASES[-3:] if args.quick else CASES):
-        with TemporaryDirectory(prefix="xdl-cache-") as tmp:
+        with TemporaryDirectory(prefix="xumi-cache-") as tmp:
             name = f"{mode}/{profile}"
             row = run(Path(tmp), mode, profile, compiler, orc)
             records[name] = row
@@ -66,7 +66,7 @@ def main():
                   "exit", row["program"]["exit"], flush=True)
     if not args.quick:
         compare(records)
-    if digest(compiler) != tools["xdl_sha256"] or (orc and digest(orc) != tools["orc_sha256"]):
+    if digest(compiler) != tools["xumi_sha256"] or (orc and digest(orc) != tools["orc_sha256"]):
         raise ValueError("compiler changed during replay")
     if args.json:
         if args.json.resolve() in (compiler, orc):

@@ -5,8 +5,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from extensions.ice40.ram import arcs
-from xdl_tools.coverage import decode, require
-from xdl_tools.project.manifest import digest
+from xumi_tools.coverage import decode, require
+from xumi_tools.project.manifest import digest
 from ..stage66route import SEEDS
 from ..stage66route.__main__ import portable
 

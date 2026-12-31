@@ -1,6 +1,6 @@
 # 第 39a 阶段　字级 RTLIL 的同步读口与器件映射
 
-**开启 `experimental-rtlil-forwarding` 后，读新值的整字写和掩码写都从 4,112 个触发器恢复为一块 RAM 加外围逻辑。** 在 [256 × 16 位存储器](../experiments/stage36a/Ram.xdl)上，16 组中使用块 RAM 的组数从 8 增至 10。其余 14 份输出逐字节不变，各自重新综合、仿真。仍有 6 组使用 4,112 个触发器，包括全部直接门级输出、双 RTL 的掩码读新值。
+**开启 `experimental-rtlil-forwarding` 后，读新值的整字写和掩码写都从 4,112 个触发器恢复为一块 RAM 加外围逻辑。** 在 [256 × 16 位存储器](../experiments/stage36a/Ram.xum)上，16 组中使用块 RAM 的组数从 8 增至 10。其余 14 份输出逐字节不变，各自重新综合、仿真。仍有 6 组使用 4,112 个触发器，包括全部直接门级输出、双 RTL 的掩码读新值。
 
 [事前约定](../experiments/stage39a/README.md)在 `27afba7`，候选实现见 [Rust 输出器](../src/rtlil/memory.rs)的 `db05971`。沿用第 38 阶段默认程序，候选只开启字级试验。两程序的 SHA-256 前缀分别为 `0ddc223b`、`001777a7`。默认重建的完整报告与第 38 阶段逐字节一致，与 [36c 归档](../experiments/stage36c/results.json)仅编译器摘要不同。候选在两个独立目录全量重建，报告逐字节一致。
 
@@ -19,12 +19,12 @@
 
 ## 读口为什么能合并
 
-[审计程序](../experiments/stage39a/word.py)按网号检查连接。原始 RTLIL、`coarse` 前、`map_ram` 前和最终映射各用独立的 Yosys 进程。正式综合只读 XDL 直接导出的文件。
+[审计程序](../experiments/stage39a/word.py)按网号检查连接。原始 RTLIL、`coarse` 前、`map_ram` 前和最终映射各用独立的 Yosys 进程。正式综合只读 Xumi 直接导出的文件。
 
 1. 默认读新值时，旧字直接送到 `$and.A`、`$mux.A`。Yosys 0.52 未能合并输出寄存器。候选将旧字单独送入 `$sdff.D`，合并操作移到寄存器之后。
 2. `memory_dff` 在两种写法下都合并了这个旧字寄存器。进入 `map_ram` 前仅有一个 8 位地址、16 位数据的同步读口和一个同步写口，共用上升沿。读口同步复位优先清零，`RD_TRANSPARENCY_MASK`、`RD_COLLISION_X_MASK` 均为 0。物理存储提供旧字，外围逻辑负责同址合并。整字写的 16 个使能使用同一根线，掩码写保留 16 根。
 3. 候选的 `RD_EN` 与最终原语的 `RCLKE` 均恒为 1。外部 `re` 与前一读值分别进入 `re_q`、`previous_q`，最后一级选择器在关读时返回前值。关读期间仍能写入，读延迟仍为一拍。读使能未知时的行为需区分优化步骤，见[四态对照](stage-39four.md)。
-4. 两组候选字级网表各有 27 条线、17 个单元。逐一核对 `netmap`、RTLIL 行号、Yosys 的 `src` 属性、连接和位宽。六个同步清零寄存器中，`old_q`、`same_q`、`previous_q`、`re_q` 回到 XDL 第 10 行读口，`data_q`、`lanes_q` 回到第 11 行写口。原始读口寄存状态由 W 位变为 4W+2 位，16 位时增加 50 位。最终映射还会合并同源位，并为器件写入时序增加逻辑。
+4. 两组候选字级网表各有 27 条线、17 个单元。逐一核对 `netmap`、RTLIL 行号、Yosys 的 `src` 属性、连接和位宽。六个同步清零寄存器中，`old_q`、`same_q`、`previous_q`、`re_q` 回到 Xumi 第 10 行读口，`data_q`、`lanes_q` 回到第 11 行写口。原始读口寄存状态由 W 位变为 4W+2 位，16 位时增加 50 位。最终映射还会合并同源位，并为器件写入时序增加逻辑。
 
 ## 激励、初始化与故障
 
@@ -41,11 +41,11 @@
 ```sh
 set -eu
 python3 -m unittest discover -s experiments/stage39a -t .
-cargo build --locked --release --bin xdl
-cargo build --locked --release --bin xdl --features experimental-rtlil-forwarding --target-dir target/word
+cargo build --locked --release --bin xumi
+cargo build --locked --release --bin xumi --features experimental-rtlil-forwarding --target-dir target/word
 log=$(mktemp target/ref39a.XXXXXXXX)
-python3 -m experiments.stage36c --compiler target/release/xdl --jobs 5 > "$log"
-python3 -m experiments.stage39a --baseline target/release/xdl --candidate target/word/release/xdl \
+python3 -m experiments.stage36c --compiler target/release/xumi --jobs 5 > "$log"
+python3 -m experiments.stage39a --baseline target/release/xumi --candidate target/word/release/xumi \
     --reference "$(tail -1 "$log")" --jobs 6
 ```
 

@@ -1,0 +1,5 @@
+version = 1
+top = "StatusMux"
+source = "StatusMux.xum"
+extensions = ["../../extensions/xilinx/xc7"]
+tests = { select = "mux.jsonl" }

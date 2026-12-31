@@ -43,7 +43,7 @@ def record(proc, frames):
 
 
 def profiles(root, probe, count):
-    (root / "case.json").write_text(json.dumps(dict(sources=["mac.xdl"], params=dict(W=9, S=4, L=2))))
+    (root / "case.json").write_text(json.dumps(dict(sources=["mac.xum"], params=dict(W=9, S=4, L=2))))
     samples = []
     for _ in range(count):
         row = json.loads(subprocess.check_output([probe, "case.json", "full"], cwd=root, timeout=20))

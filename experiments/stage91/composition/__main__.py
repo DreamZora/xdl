@@ -8,8 +8,8 @@ import subprocess
 import tempfile
 
 from experiments.evidence_output import new_report, save_report
-from . import (ENTRY, FIXTURE, HERE, MUTATIONS, REG, REJECTIONS, STAGE, TOP,
-               expected, vectors)
+from . import HERE, expected, vectors
+from .frozen import ENTRY, FIXTURE, MUTATIONS, REG, REJECTIONS, STAGE, TOP
 
 OUTPUT = HERE / "results.json"
 ROOTS = ["blocks", "storage"]

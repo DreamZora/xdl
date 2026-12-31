@@ -1,6 +1,6 @@
 # 54c　同一逻辑工程的双路寄存器与组合门
 
-[Bank.xdl](../../examples/stage54bind/Bank.xdl) 通过 `local.cells.logic` 调用两个共享定义的 `Lane.stage`，每个实例有一个状态位。组合门取两路寄存器的值，仅当左 1、右 0 时输出 1。普通乘法模块不提供绑定。切换[本地包](../../examples/stage54bind/local/package.toml)与 [iCE40 包](../../extensions/ice40/register/package.toml)后，乘法、实例连接和采样点保持不变。
+[Bank.xum](../../examples/stage54bind/Bank.xum) 通过 `local.cells.logic` 调用两个共享定义的 `Lane.stage`，每个实例有一个状态位。组合门取两路寄存器的值，仅当左 1、右 0 时输出 1。普通乘法模块不提供绑定。切换[本地包](../../examples/stage54bind/local/package.toml)与 [iCE40 包](../../extensions/ice40/register/package.toml)后，乘法、实例连接和采样点保持不变。
 
 ## 从仓库根复测
 
@@ -10,12 +10,12 @@
 python3 -m experiments.stage54bind --check
 python3 -m unittest experiments.stage54bind.test_controls experiments.stage54bind.test_results
 
-cargo build --locked --release --bin xdl
-python3 -m experiments.stage54bind --compiler target/release/xdl \
-  --ice40 "$XDL_ICE_ROOT/share/yosys/ice40/cells_sim.v" --json target/stage54bind.json
+cargo build --locked --release --bin xumi
+python3 -m experiments.stage54bind --compiler target/release/xumi \
+  --ice40 "$XUMI_ICE_ROOT/share/yosys/ice40/cells_sim.v" --json target/stage54bind.json
 ```
 
-令 `XDL_ICE_ROOT` 指向 Yosys 安装前缀。若 Yosys 与模型分开安装，直接给 `--ice40` 传模型的绝对路径。归档使用 Yosys 0.52、Icarus 12.0。全量命令调用 `python3 -m xdl_tools bind`，自动选择与显式 `--select` 的 `bound.v` 逐字节对照。仅显式请求 `--verify` 时执行叶级 Icarus 验证，每个寄存器定义穷举 16 组，组合门穷举 4 组。工程回放另外显式连接所有引脚，设置 `NO_ICE40_DEFAULT_ASSIGNMENTS`，不依赖悬空输入的默认电平。
+令 `XUMI_ICE_ROOT` 指向 Yosys 安装前缀。若 Yosys 与模型分开安装，直接给 `--ice40` 传模型的绝对路径。归档使用 Yosys 0.52、Icarus 12.0。全量命令调用 `python3 -m xumi_tools bind`，自动选择与显式 `--select` 的 `bound.v` 逐字节对照。仅显式请求 `--verify` 时执行叶级 Icarus 验证，每个寄存器定义穷举 16 组，组合门穷举 4 组。工程回放另外显式连接所有引脚，设置 `NO_ICE40_DEFAULT_ASSIGNMENTS`，不依赖悬空输入的默认电平。
 
 ## 怎样判错
 
@@ -23,7 +23,7 @@ python3 -m experiments.stage54bind --compiler target/release/xdl \
 
 | 实现 | 左路、右路各自通过 | 综合后每路 | 全工程 LUT4 / DFFESR / CARRY |
 | --- | --- | --- | --- |
-| 普通 XDL 解释与原始 Verilog | 16/16 | 未测 | 未测 |
+| 普通 Xumi 解释与原始 Verilog | 16/16 | 未测 | 未测 |
 | 本地 LabReg 与 LabGate | 16/16 | 未测 | 未测 |
 | iCE40 直连使能的反例 | 14/16 | 14/16 | 219 / 2 / 10 |
 | iCE40 复位打开使能 | 16/16 | 16/16 | 221 / 2 / 10 |

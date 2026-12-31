@@ -18,7 +18,7 @@ from ..stage147compile.__main__ import ROUNDS, cases, fixtures
 def workloads():
     yield from cases()
     for width in (64, 512):
-        source, params = 'stage143perf/accumulate.xdl', dict(W=width)
+        source, params = 'stage143perf/accumulate.xum', dict(W=width)
         rows = list(mac(width, 'events'))
         yield f'events{width}', source, params, 'events', rows
         yield f'short{width}', source, params, 'sim', list(mac(width, 'sim'))[:8]

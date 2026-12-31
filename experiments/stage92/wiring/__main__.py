@@ -53,7 +53,7 @@ def replay(compiler):
             command = [compiler, file, *flags]
 
             def check(*errors, spec=contract):
-                p = run([sys.executable, "-m", "xdl_tools", "wiring", "check", spec,
+                p = run([sys.executable, "-m", "xumi_tools", "wiring", "check", spec,
                          file, *flags, "--compiler", compiler], *errors)
                 if errors:
                     if p.stdout:
@@ -96,7 +96,7 @@ def replay(compiler):
                 result["alternate"] = "left"
                 result["verified"] = ["map", "sv", "v"]
 
-        exercise("pipeline", FIXTURE / "Top.xdl",
+        exercise("pipeline", FIXTURE / "Top.xum",
                  ["--library-root", FIXTURE / "blocks", "--library-root", FIXTURE / "storage",
                   "-P", "W=3", "-P", "N=3"], stimulus(tmp / "pipeline.jsonl", pipeline()), 15, [
             ("b.ready=dst.ready", "b.ready=src.valid",
@@ -113,7 +113,7 @@ def replay(compiler):
             ("out data:uint[W], out valid:bit, in ready:bit",
              "in ready:bit, out valid:bit, out data:uint[W]", None, None),
         ])
-        exercise("uart", EXAMPLES / "uart/UartTx.xdl", ["--lib", EXAMPLES / "fifo2/next.xdl"],
+        exercise("uart", EXAMPLES / "uart/UartTx.xum", ["--lib", EXAMPLES / "fifo2/next.xum"],
                  EXAMPLES / "uart/short.jsonl", 33, [
             ("ready_out = take", "ready_out = finish",
              ["UartTx.queue.ready_out", "20:66-72", "UartTx.take", "UartTx.finish"],
@@ -123,7 +123,7 @@ def replay(compiler):
             ("phase == DIV - 1", "phase == DIV - 2", None,
              "21 phase=after signal=tx expected=0 actual=1"),
         ])
-        exercise("route", HERE / "Route.xdl", ["--library-root", FIXTURE / "storage"],
+        exercise("route", HERE / "Route.xum", ["--library-root", FIXTURE / "storage"],
                  stimulus(tmp / "route.jsonl", route_rows(14)), 2, [
             ("d=right", "d=left", ["Route.saved.d", "5:64-68", "Route.right", "Route.left"],
              "2 phase=after signal=q expected=14 actual=9"),
@@ -170,7 +170,7 @@ def alternate_route(tmp, command, check, simulate, source):
     file.write_text(replace(source, "d=right", "d=left"))
     run(verify, "E_STALE_MAP")
     checked = check(spec=spec)["checked"]["Route.saved.d"]
-    if (not checked["binding"].endswith("Route.xdl:5:62-63") or
+    if (not checked["binding"].endswith("Route.xum:5:62-63") or
             not checked["references"][0].startswith("Route.left (")):
         raise AssertionError(checked)
     simulate(stimulus=stimulus(tmp / "left.jsonl", route_rows(9)))
@@ -184,17 +184,17 @@ def alternate_route(tmp, command, check, simulate, source):
 
 def check_notice(tmp, compiler):
     storage = shutil.copytree(FIXTURE / "storage", tmp / "storage")
-    register = storage / "parts/Register.xdl"
+    register = storage / "parts/Register.xum"
     register.write_text(replace(register.read_text(), "out q:Word) {",
                                 "out q:Word) @verified(W == 4) {"))
-    p = run([sys.executable, "-m", "xdl_tools", "wiring", "check", HERE / "route.json",
-             HERE / "Route.xdl", "--library-root", storage, "--compiler", compiler])
+    p = run([sys.executable, "-m", "xumi_tools", "wiring", "check", HERE / "route.json",
+             HERE / "Route.xum", "--library-root", storage, "--compiler", compiler])
     if p.stderr.count("NOTICE N_UNVERIFIED_PARAMS:") != 1 or "Route.saved" not in p.stderr:
         raise AssertionError(p.stderr)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", default=os.getenv("XDL", "target/release/xdl"))
+    parser.add_argument("--compiler", default=os.getenv("XUMI", "target/release/xumi"))
     args = parser.parse_args()
     print(json.dumps(replay(args.compiler), indent=2))

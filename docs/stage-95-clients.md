@@ -4,7 +4,7 @@
 
 ## 对齐只改变内部选择器
 
-[矩阵实现](../experiments/stage95/clients/Trial.xdl)复用[四语言规格](../experiments/stage94/README.md)的 R×2 与 2×C 无符号矩阵。每个乘数 3 位，按行打包，第 0 项在最低位。局部函数返回记录，先绑定 `pair[r][c]`，再取 6 位 `.first` 和 7 位 `.sum`。比较[原版](../experiments/stage94/xdl/array.xdl)、只把计算换成函数的版本和两种内部布局。[对照脚本](../experiments/stage95/clients/circuits.py)逐项替换，四版保留相同的引脚和中间结果。
+[矩阵实现](../experiments/stage95/clients/Trial.xum)复用[四语言规格](../experiments/stage94/README.md)的 R×2 与 2×C 无符号矩阵。每个乘数 3 位，按行打包，第 0 项在最低位。局部函数返回记录，先绑定 `pair[r][c]`，再取 6 位 `.first` 和 7 位 `.sum`。比较[原版](../experiments/stage94/xumi/array.xum)、只把计算换成函数的版本和两种内部布局。[对照脚本](../experiments/stage95/clients/circuits.py)逐项替换，四版保留相同的引脚和中间结果。
 
 对单行 8C 位的私有总线，每个字节低七位是结果。偏移为 `8 × col`，整段合法等价于 `8 × col + 7 ≤ 8C`，即 `col < C`。最后一个单元的高位补零不影响输出，越界也不会取到下一行。偏移低三位恒零，选择器无需按单个位对齐；紧排版的偏移会变动这些位，且要计算列号乘七。三个地址位仅覆盖八列，保留原题的 `C <= 8`。逐列比较只要求列号相等，两种改写都须检查选择有效性。
 
@@ -23,7 +23,7 @@
 
 ## 有效性直接控制副作用
 
-[准入器](../experiments/stage95/clients/Admission.xdl)按地址读出 13 位元数据，把位偏移上的连续三位与请求键比较。组件给出的 `valid` 只代表字段没有越界。还要检查该地址已加载、键匹配、上下游均允许，并且不在清空或写入周期，才能更新提交数。地址未加载时屏蔽 RAM 内容。四路综合各有 64 位触发器，其中 52 位来自存储，4 位保留有效位图，8 位计数。这里没有验证硬 RAM 推断。
+[准入器](../experiments/stage95/clients/Admission.xum)按地址读出 13 位元数据，把位偏移上的连续三位与请求键比较。组件给出的 `valid` 只代表字段没有越界。还要检查该地址已加载、键匹配、上下游均允许，并且不在清空或写入周期，才能更新提交数。地址未加载时屏蔽 RAM 内容。四路综合各有 64 位触发器，其中 52 位来自存储，4 位保留有效位图，8 位计数。这里没有验证硬 RAM 推断。
 
 首次试写用域复位直接抑制组合输出，触发 `E_RESET`。该请求在上升沿到来前就必须撤销提交，所以现用显式 `reset none` 域和普通同步输入 `rst`。它先抑制组合提交和写入，再在时钟沿清空位图和计数。该域不支持隐式沿 `--sim`，用 `--events` 逐次给低、高电平；驱动方在首个上升沿置 `rst=1`。未清空前不使用 RAM 或计数结果。
 
@@ -33,11 +33,11 @@
 
 [全过程回放](../experiments/stage95/clients/__main__.py)使用独立整数参考，矩阵分别检查 168、166 组输入的部分积、全结果、选中列和有效位。准入器检查完整读字、字段、有效位、提交和计数。两组工程的解释器、两种 RTL 和两级 RTLIL 综合前后均通过，RTLIL 经 Yosys 转为 Verilog 回放。这一组只覆盖已知激励。
 
-九次故障的首差位置在上述各条路径一致。第 1 组输入就抓到乘数行对调。末列错误回到首列时，两种形状分别在第 7、9 组暴露；越界列别名在第 37、36 组暴露。准入字段偏移加一在第 5 拍沿后把 5 读成 2。把上限从 10 放宽到 12，在第 98 拍沿前错误提交。忽略加载优先级则在第 3 拍沿后错误拉高提交信号。直接读取函数返回记录的字段仍会报 `E_SYNTAX`，定位在 `Trial.xdl:26:58` 和 `Admission.xdl:34:54` 的点号，提示先用 `let` 绑定。详见[逐项记录](../experiments/stage95/clients/results.json)。
+九次故障的首差位置在上述各条路径一致。第 1 组输入就抓到乘数行对调。末列错误回到首列时，两种形状分别在第 7、9 组暴露；越界列别名在第 37、36 组暴露。准入字段偏移加一在第 5 拍沿后把 5 读成 2。把上限从 10 放宽到 12，在第 98 拍沿前错误提交。忽略加载优先级则在第 3 拍沿后错误拉高提交信号。直接读取函数返回记录的字段仍会报 `E_SYNTAX`，定位在 `Trial.xum:26:58` 和 `Admission.xum:34:54` 的点号，提示先用 `let` 绑定。详见[逐项记录](../experiments/stage95/clients/results.json)。
 
 [预登记](../experiments/stage95/clients/README.md)为 `d05ec18d`，原始阵列 `4a5e4b75`，组件 `890cf455`，两份调用 `4a09f186`。从仓库根使用 Python 3.10+、Icarus 12.0 和 Yosys 0.52。本表对应冻结的实验根，传入 `--library-root` 时须使用同一实现。正式库改为并行判断高位，[收录版复测](stage-95.md#实际调用和独立复验)单列单元变化。三种组件配置均超出冻结版的验证标记，编译提示后继续执行。
 
 ```sh
-cargo build --release --locked --bin xdl
-python3 -m experiments.stage95.clients --compiler target/release/xdl
+cargo build --release --locked --bin xumi
+python3 -m experiments.stage95.clients --compiler target/release/xumi
 ```

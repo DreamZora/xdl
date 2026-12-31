@@ -2,9 +2,9 @@
 //! and fresh initial state for each test. No result is published on test failure.
 use super::*;
 use std::io::Write;
-use xdl::project::{Build, Project};
+use xumi::project::{Build, Project};
 
-fn diagnostic(unit: &Unit, test: Option<(&str, &str)>, error: xdl::Error) -> Error {
+fn diagnostic(unit: &Unit, test: Option<(&str, &str)>, error: xumi::Error) -> Error {
     let mut location = json!(error.at);
     let source = error
         .source
@@ -45,7 +45,7 @@ fn diagnostic(unit: &Unit, test: Option<(&str, &str)>, error: xdl::Error) -> Err
 }
 
 fn replay(
-    build: &xdl::project::Build,
+    build: &xumi::project::Build,
     unit: &Unit,
     name: &str,
     text: &str,
@@ -172,7 +172,7 @@ fn publish(path: &Path, bytes: &[u8], code: &'static str) -> Result<()> {
     let fail = |e| Error::at(code, path, e);
     let parent = crate::containing_dir(path);
     fs::create_dir_all(parent).map_err(fail)?;
-    let tmp = parent.join(format!(".xdl-project-{}.tmp", std::process::id()));
+    let tmp = parent.join(format!(".xumi-project-{}.tmp", std::process::id()));
     let mut file = fs::File::create_new(&tmp).map_err(fail)?;
     let written = file.write_all(bytes);
     drop(file);
@@ -281,7 +281,7 @@ impl Session {
         let ws = selected.ws;
         let identity = &self.identity;
         let mut report = json!({
-            "format":"xdl-build-v1","unit":selected.root.name,
+            "format":"xumi-build-v1","unit":selected.root.name,
             "compiler_sha256":identity,"status":"passed","units":{}
         });
         let mut output = None;
@@ -290,7 +290,7 @@ impl Session {
             let root = unit.name == selected.root.name;
             let key = hash(
                 encoded(&json!([
-                    "xdl-unit-v1",
+                    "xumi-unit-v1",
                     identity,
                     opts.events,
                     unit.name,

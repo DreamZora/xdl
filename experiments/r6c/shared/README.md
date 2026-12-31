@@ -2,7 +2,7 @@
 
 此处的源码变异与[仲裁复测](../arbiter/)使用 `612db20c` 的固定深度实现。当前版支持按字配置深度，见[DMA 示例](../../../examples/dma/README.md)。
 
-[SharedRam](../../../examples/dma/SharedRam.xdl) 让 CPU 的 AXI4-Lite 接口和 DMA 的 AXI4 接口访问同一个 1 KiB 窗口 `0x80004000..0x800043ff`。这是[任务合法区间](../contract.md)的首段。整个复制命令合法时，目标仍可能因实际容量拒绝其中一笔访问。这里独立驱动两组引脚，固件和中断由整机另验。
+[SharedRam](../../../examples/dma/SharedRam.xum) 让 CPU 的 AXI4-Lite 接口和 DMA 的 AXI4 接口访问同一个 1 KiB 窗口 `0x80004000..0x800043ff`。这是[任务合法区间](../contract.md)的首段。整个复制命令合法时，目标仍可能因实际容量拒绝其中一笔访问。这里独立驱动两组引脚，固件和中断由整机另验。
 
 ## 端口和时序
 
@@ -44,6 +44,6 @@
 ```sh
 python3 -m unittest discover -s experiments/r6c/shared -t .
 python3 -m experiments.r6c.shared --quick
-python3 -m experiments.r6c.shared --orc target/8b-orc/release/xdl --json target/shared.json
+python3 -m experiments.r6c.shared --orc target/8b-orc/release/xumi --json target/shared.json
 cmp experiments/r6c/shared/results.json target/shared.json
 ```

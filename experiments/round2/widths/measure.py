@@ -47,7 +47,7 @@ def source(mode, bias):
 
 
 def run(work, rounds):
-    binaries = dict(baseline=ROOT/"target/release/xdl", candidate=compiler(False))
+    binaries = dict(baseline=ROOT/"target/release/xumi", candidate=compiler(False))
     identities = {k: digest(p) for k, p in binaries.items()}
     stats = {mode: dict(cold=[], warm=[]) for mode in DECL}
     checks, processes = {}, {}
@@ -105,7 +105,7 @@ def main():
         with TemporaryDirectory() as tmp:
             data = run(Path(tmp), 101)
         if args.json:
-            if args.json.resolve() in (ROOT/"target/release/xdl", compiler(False)):
+            if args.json.resolve() in (ROOT/"target/release/xumi", compiler(False)):
                 parser.error("use a separate report path")
             args.json.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
     for name, values in data["ns"].items():

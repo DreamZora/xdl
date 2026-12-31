@@ -1,18 +1,18 @@
 # N1b.2 · tiny-tpu 处理单元与相邻两级
 
-**单个 PE、水平两级和垂直两级通过逐事件对照。** 三个顶层各有 1,052 个事件。未改动的上游 PE、XDL 事件解释器和四种输出综合前后均与独立整数预期一致。六个 XDL 硬件变异均命中预定首差。此次只用现有语言机制和 [N1b.1 的直接异步复位](stage-n1b1.md)，保留显式位宽、接线与状态更新。[复测入口](../experiments/tiny_tpu/pe/README.md#从仓库根复测)提供本地短测和完整复测。
+**单个 PE、水平两级和垂直两级通过逐事件对照。** 三个顶层各有 1,052 个事件。未改动的上游 PE、Xumi 事件解释器和四种输出综合前后均与独立整数预期一致。六个 Xumi 硬件变异均命中预定首差。此次只用现有语言机制和 [N1b.1 的直接异步复位](stage-n1b1.md)，保留显式位宽、接线与状态更新。[复测入口](../experiments/tiny_tpu/pe/README.md#从仓库根复测)提供本地短测和完整复测。
 
 按提交复查时，`ea576b63aef7` 固定独立预期，`0a2075d8d11f` 和 `abdd00d95ba3` 实现单元与两种相邻连接。`80ad886eb42b` 引入上游对照，`a452b082b910` 记录编辑测试，`d71593414c00` 汇总四种输出与六个故障的结果。
 
 ## 先固定数据流
 
-固定 [tinycomputers/tiny-tpu](https://github.com/tinycomputers/tiny-tpu/tree/910063ac2019e1ac8646d64ad176afd2c22a5d91/rtl) 的 `910063ac2019e1ac8646d64ad176afd2c22a5d91`，保留 [MIT 许可](../examples/tiny_tpu/LICENSE.tiny-tpu)。[原始 PE](https://github.com/tinycomputers/tiny-tpu/blob/910063ac2019e1ac8646d64ad176afd2c22a5d91/rtl/pe.sv) 采用默认的 8 位激活、8 位驻留权重和 32 位部分和。[阵列](https://github.com/tinycomputers/tiny-tpu/blob/910063ac2019e1ac8646d64ad176afd2c22a5d91/rtl/systolic_array.sv)在两个方向传递不同的寄存器输出。[N1a 的 Mac2](../examples/mac/Mac2.xdl) 把两个输出都传给同一后级，继续用于同步算术回归。这里按真实邻居分别接线。
+固定 [tinycomputers/tiny-tpu](https://github.com/tinycomputers/tiny-tpu/tree/910063ac2019e1ac8646d64ad176afd2c22a5d91/rtl) 的 `910063ac2019e1ac8646d64ad176afd2c22a5d91`，保留 [MIT 许可](../examples/tiny_tpu/LICENSE.tiny-tpu)。[原始 PE](https://github.com/tinycomputers/tiny-tpu/blob/910063ac2019e1ac8646d64ad176afd2c22a5d91/rtl/pe.sv) 采用默认的 8 位激活、8 位驻留权重和 32 位部分和。[阵列](https://github.com/tinycomputers/tiny-tpu/blob/910063ac2019e1ac8646d64ad176afd2c22a5d91/rtl/systolic_array.sv)在两个方向传递不同的寄存器输出。[N1a 的 Mac2](../examples/mac/Mac2.xum) 把两个输出都传给同一后级，继续用于同步算术回归。这里按真实邻居分别接线。
 
 | 顶层 | 输入边界和实际连接 | 必须观察到的行为 |
 | --- | --- | --- |
-| [Pe](../examples/tiny_tpu/Pe.xdl) | [Mul8](../examples/mac/Mul8.xdl) 计算当前激活与旧权重的 16 位乘积。显式符号扩展到 32 位，与输入部分和回绕相加 | 上升沿同时更新激活、结果和已使能的权重。即使本拍装载，乘法仍用旧权重。未装载仅保持权重，计算继续 |
-| [PeRow](../examples/tiny_tpu/PeRow.xdl) | 左右两颗共享本行的权重输入，列选独立。右侧使用左侧上拍的 `act_out`，各自接收垂直部分和 | 事件 8 右侧用旧激活 4、旧权重 5、本列部分和 5，结果 25 |
-| [PeColumn](../examples/tiny_tpu/PeColumn.xdl) | 上下两颗共享列选，各自有权重和激活输入。下侧使用上侧上拍的 `psum_out` | 事件 8 下侧用旧部分和 −1、旧权重 7、本行激活 4，结果 27 |
+| [Pe](../examples/tiny_tpu/Pe.xum) | [Mul8](../examples/mac/Mul8.xum) 计算当前激活与旧权重的 16 位乘积。显式符号扩展到 32 位，与输入部分和回绕相加 | 上升沿同时更新激活、结果和已使能的权重。即使本拍装载，乘法仍用旧权重。未装载仅保持权重，计算继续 |
+| [PeRow](../examples/tiny_tpu/PeRow.xum) | 左右两颗共享本行的权重输入，列选独立。右侧使用左侧上拍的 `act_out`，各自接收垂直部分和 | 事件 8 右侧用旧激活 4、旧权重 5、本列部分和 5，结果 25 |
+| [PeColumn](../examples/tiny_tpu/PeColumn.xum) | 上下两颗共享列选，各自有权重和激活输入。下侧使用上侧上拍的 `psum_out` | 事件 8 下侧用旧部分和 −1、旧权重 7、本行激活 4，结果 27 |
 
 两种相邻连接都是阵列内部的切片。外部测试台直接提供列选、进入切片的激活和部分和。水平两个列选互斥，随机激励只检验引脚合同。上游对照用[独立适配层](../experiments/tiny_tpu/pe/upstream.py)连接原版 `pe.sv`，未在适配层加寄存器或算术。4×4 的独热列选择轮转、输入转置、错拍送数、结果缓冲和完成信号交给 N2。
 
@@ -22,12 +22,12 @@
 
 - [单元短测](../examples/tiny_tpu/short.jsonl)的事件 4 装载 −2 时旧权重为 0，部分和仍为 11。事件 6 得到 `7 + 4 × (−2) = −1`。事件 8 装载 −128 的同时得到 `−7 + (−128) × (−2) = 249`。
 - 事件 10 把 `−128 × −128` 加到 INT32 最大值，结果为 `0x80003fff`。事件 12 从 INT32 最小值继续加负乘积，结果为 `0x7fffc080`。事件 15 和 16 在高电平中间断言再释放，所有输出都保持零。事件 22 在上升沿同时复位，事件 24 的首次装载与初次启动一致。
-- [完整记录](measurements/n1b2.json)使用 XDL 0.6.0、Icarus 12.0、Yosys 0.52 与 Verilator 5.032。另测 [Verilator 5.048](measurements/n1b2-upstream.json)，两版上游的源、激励和各自轨迹摘要一致。每套参考共 3,156 个事件，XDL 的 9 条路径合计 28,404 次正常观察。重复执行相同输入不增加用例数。
+- [完整记录](measurements/n1b2.json)使用 XDL 0.6.0、Icarus 12.0、Yosys 0.52 与 Verilator 5.032。另测 [Verilator 5.048](measurements/n1b2-upstream.json)，两版上游的源、激励和各自轨迹摘要一致。每套参考共 3,156 个事件，Xumi 的 9 条路径合计 28,404 次正常观察。重复执行相同输入不增加用例数。
 - 显式 ORC 请求在 `--events` 和 `--sim` 下均报 `E_TARGET`，解释器的隐式 `--sim` 也拒绝异步复位设计。另用同一 LLVM 21.1.8 构建在同步 Blink 上核对 5 个 ORC 样本。拒绝只验证边界。
 
 ### 六个硬件反例
 
-每项修改一个临时 XDL 副本。[验收程序](../experiments/tiny_tpu/pe/__main__.py)使用相同的 24 个定向事件。解释器检查首差前缀和实际输入，八条硬件路径保留完整轨迹。九条路径对下列首差一致。
+每项修改一个临时 Xumi 副本。[验收程序](../experiments/tiny_tpu/pe/__main__.py)使用相同的 24 个定向事件。解释器检查首差前缀和实际输入，八条硬件路径保留完整轨迹。九条路径对下列首差一致。
 
 | 变异 | 首个事件和信号 | 预期 → 实际 |
 | --- | --- | --- |
@@ -40,7 +40,7 @@
 
 ## 硬件、追溯和反馈
 
-按优化前可达子实例路径计数，单颗有一个 `Mul8` 子实例，两级各有两颗 PE 和两个乘法子实例。手写 [Pe](../examples/tiny_tpu/Pe.xdl) 27 行，复用乘法定义 25 行。两个相邻顶层各 23 行、各连接两个 PE 共 18 个引脚。没有外部脚本生成 XDL。每个 PE 的三组状态为 8、8 和 32 位，原始字级 RTLIL 是三个 `$adff`，门级是 48 个 `$_DFF_PN0_`。两级共享定义、各持状态，合计 96 位。
+按优化前可达子实例路径计数，单颗有一个 `Mul8` 子实例，两级各有两颗 PE 和两个乘法子实例。手写 [Pe](../examples/tiny_tpu/Pe.xum) 27 行，复用乘法定义 25 行。两个相邻顶层各 23 行、各连接两个 PE 共 18 个引脚。没有外部脚本生成 Xumi。每个 PE 的三组状态为 8、8 和 32 位，原始字级 RTLIL 是三个 `$adff`，门级是 48 个 `$_DFF_PN0_`。两级共享定义、各持状态，合计 96 位。
 
 [硬件检查](../experiments/tiny_tpu/pe/hardware.py)按调用次数展开计数，排除用户实例外壳。每格为 Yosys 读回并执行 `proc` 后的原语数和 `synth -noabc` 后的原语数。
 
@@ -73,4 +73,4 @@
 
 只修改右侧输入却沿用旧预期时，事件 4 的 `psum_out1` 从 33 变成 34。诊断指回 `right.psum_out` 和向量第 4 行。同名端口误指左侧要被判错。这些时间只描述小型两级工程的反馈成本。
 
-复测 [N0](../experiments/tiny_tpu/README.md#重放) 的 13 项上游测试和 873 个参考观察、[N1a](../experiments/mac/README.md) 两种同步乘加实现及 [N1b.1](../experiments/async_hierarchy/README.md#从仓库根复测) 的异步复位。三份报告分别与既有参考相同。N0 的完整阵列由上游实现。后续 [N2](stage-n2.md) 已用多文件 XDL 接入 16 个 PE、控制器和缓冲，逐元素检查 `done` 与末项有效相差一拍。
+复测 [N0](../experiments/tiny_tpu/README.md#重放) 的 13 项上游测试和 873 个参考观察、[N1a](../experiments/mac/README.md) 两种同步乘加实现及 [N1b.1](../experiments/async_hierarchy/README.md#从仓库根复测) 的异步复位。三份报告分别与既有参考相同。N0 的完整阵列由上游实现。后续 [N2](stage-n2.md) 已用多文件 Xumi 接入 16 个 PE、控制器和缓冲，逐元素检查 `done` 与末项有效相差一拍。

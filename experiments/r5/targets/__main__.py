@@ -91,7 +91,7 @@ def run(binaries, quick):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--orc", type=Path, help="also require explicit LLVM ORC")
     cli.add_argument("--quick", action="store_true", help="skip emission and synthesis")
     cli.add_argument("--json", type=Path)

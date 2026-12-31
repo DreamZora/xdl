@@ -3,7 +3,7 @@ from math import ceil
 import json
 import re
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from .library import INPUTS, OUTPUTS, packed, worst
 
 CLOCK = "clk$SB_IO_IN_$glb_clk"

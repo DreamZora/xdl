@@ -1,0 +1,16 @@
+version = 1
+top = "Rig"
+source = "Rig.xum"
+libs = [
+  "lanes/Dual.xum",
+  "lanes/Sender.xum",
+  "monitor/Monitor.xum",
+  "../../../examples/counter/next.xum",
+  "../../../examples/edge_detect/next.xum",
+  "../../../examples/fifo2/next.xum",
+  "../../../examples/uart/UartTx.xum",
+]
+timing = ["board.xumt", "one.xumt"]
+
+[tests]
+first_frames = "../../project_manifest/rig.jsonl"

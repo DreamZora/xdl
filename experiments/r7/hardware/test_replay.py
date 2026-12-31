@@ -35,7 +35,7 @@ class Evidence(unittest.TestCase):
         self.assertEqual(sum(groups.values()), 631)
         self.assertEqual(record["vectors_sha256"], sha256(vectors_text(case).encode()).hexdigest())
         self.assertEqual(record["mapping"]["sources"],
-                         {Path(p).name: digest(HISTORY / p) for p in r7.SOURCES})
+                         {Path(p).name: digest(HISTORY / p) for p in r7.ARCHIVED_SOURCES})
         self.assertEqual(set(record["hardware"]), set(TARGETS))
         for target, stats in record["hardware"].items():
             self.assertEqual(stats["payload_bits"], 512)

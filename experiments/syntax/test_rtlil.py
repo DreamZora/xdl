@@ -8,7 +8,7 @@ from .verify_rtl import ROOT
 
 
 def example(path, **params):
-    return emit(compile_source((ROOT / "examples" / f"{path}.xdl").read_text(), params))
+    return emit(compile_source((ROOT / "examples" / f"{path}.xum").read_text(), params))
 
 
 class RTLILTests(unittest.TestCase):
@@ -23,7 +23,7 @@ class RTLILTests(unittest.TestCase):
         self.assertIn(r"parameter \Y_WIDTH 66", text)
         self.assertIn(r"connect \B 65'1" + "0" * 64, text)
         self.assertIn(r"connect \A \always", text)
-        self.assertIn(r"connect \end $xdl$", text)
+        self.assertIn(r"connect \end $xumi$", text)
         self.assertIn("[130:64]", text)
         self.assertIn("[5:3]", text)
         self.assertNotIn("[130:64] [5:3]", text)

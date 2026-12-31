@@ -28,7 +28,7 @@ def inspect(work, case, fmt, top):
     bank = "cells" if fmt == "hand" else "entries"
     stored, enables = [], []
     for i in range(8):
-        name = f"xdl$entries${i}" if fmt == "gates" else f"{bank}[{i}]"
+        name = f"xumi$entries${i}" if fmt == "gates" else f"{bank}[{i}]"
         for bit in top["netnames"][name]["bits"]:
             ff = cells[bit]
             require(ff["type"] == "$_DFFE_PP_" and
@@ -73,11 +73,11 @@ def contracts(work, exe, case, static):
         bank["width"] = bank["write"]["mask_bits"] = width
         bank["word"]["type"] = f"uint[{width}]"
     (work/"ports.json").write_text(json.dumps(intent))
-    path = work/"score.xdl"
+    path = work/"score.xum"
     path.write_text(case.source)
     args = ["memory", path.name, "-P", f"W={width}", "--check", "ports.json"]
     run = isolated_run(work, exe, runtime=() if static else RUNTIME)
-    expected = dict(format="xdl-memory-check-v1", scope="logical", top="score", status="matched",
+    expected = dict(format="xumi-memory-check-v1", scope="logical", top="score", status="matched",
                     checked=1, differences=[], missing=[], uncovered=[])
     require(json.loads(run(*args)) == expected, width)
     for old, new, error in [
@@ -105,7 +105,7 @@ def mutations(work, cmd, case, hand):
     width = case.outputs["q"]
     partial = "x" * (width - 3) + "0x1"
     faults = {}
-    for name, xdl_edit, sv_edit, event, pin, expected, observed in [
+    for name, xumi_edit, sv_edit, event, pin, expected, observed in [
         ("edge", ("falling(play_clk)", "rising(play_clk)"), ("negedge", "posedge"),
          3, "head", "000", "xxx"),
         ("offset", ("cursor +% offset", "cursor"), ("head + offset", "head"),
@@ -116,11 +116,11 @@ def mutations(work, cmd, case, hand):
         ("mask", ("save, mask)", "save, mask ^ ((mask & 0) -% 1))"), ("if (mask[k])", "if (!mask[k])"),
          9, "q", partial, "0" * (width-3) + "x0x"),
     ]:
-        path = work/"fault.xdl"
-        path.write_text(replace(case.source, *xdl_edit))
+        path = work/"fault.xum"
+        path.write_text(replace(case.source, *xumi_edit))
         rows = case.rows[:event]
         if name == "edge":
-            # SV sees X->1 on the first drive; XDL establishes a clock baseline.
+            # SV sees X->1 on the first drive; Xumi establishes a clock baseline.
             # Give that edge nothing to sample so both check the real falling edge.
             initial, state = rows[0]
             rows[0] = (dict(initial, play_n=1, fetch=0), state)
@@ -140,7 +140,7 @@ def mutations(work, cmd, case, hand):
 
 def exercise(exe, width, static):
     rows, index, counts = vectors(width)
-    case = Case(f"score-{width}", "score", (HERE/"score.xdl").read_text(),
+    case = Case(f"score-{width}", "score", (HERE/"score.xum").read_text(),
                 *ports(width), dict(W=width), rows, counts)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)

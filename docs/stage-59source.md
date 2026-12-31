@@ -1,6 +1,6 @@
-# 59　普通 XDL 源码实现等拍外移
+# 59　普通 Xumi 源码实现等拍外移
 
-[Product.xdl](../examples/stage59/Product.xdl)（`858710e9`）把[前一项物理对照](stage-59dsp.md#等拍数的外部寄存器)的延迟直接写入工程源码。整个模块使用普通 XDL，编译和解释无需器件包。每拍采样一对 8 位输入，`MODE=1` 用无符号全积，`MODE=2` 用补码全积。两种模式均输出 16 位。`STAGES=2` 时第 n 个上升沿的输入在第 n+3 沿后可见，`STAGES=3` 时为 n+4。两种都是另选的工程延迟，不能替换原来的一拍接口。
+[Product.xum](../examples/stage59/Product.xum)（`858710e9`）把[前一项物理对照](stage-59dsp.md#等拍数的外部寄存器)的延迟直接写入工程源码。整个模块使用普通 Xumi，编译和解释无需器件包。每拍采样一对 8 位输入，`MODE=1` 用无符号全积，`MODE=2` 用补码全积。两种模式均输出 16 位。`STAGES=2` 时第 n 个上升沿的输入在第 n+3 沿后可见，`STAGES=3` 时为 n+4。两种都是另选的工程延迟，不能替换原来的一拍接口。
 
 ## 端点清零与在途乘积
 
@@ -19,7 +19,7 @@
 
 ## 从字级 RTLIL 直接映射
 
-实测 Yosys 0.52 默认 `synth_ice40 -dsp` 在四种配置的 `ICE40_DSP` 步骤崩溃。仅标记乘积线 `keep` 虽可生成一个 DSP，但其附加参数与精确时序库不匹配。以下流程将 `synth_ice40` 在 `coarse` 前分段，调用 Yosys 随附的 `mul2dsp.v` 与 `ice40/dsp_map.v` 映射组合乘法，跳过可选的 `ice40_dsp` 寄存器合并，再完成普通综合。没有改写 XDL 生成的网表或合成后的器件网表。每组恰好保留 32 个同步复位端点触发器、32 或 48 个无复位触发器和一个 16×16 旁路乘法器。
+实测 Yosys 0.52 默认 `synth_ice40 -dsp` 在四种配置的 `ICE40_DSP` 步骤崩溃。仅标记乘积线 `keep` 虽可生成一个 DSP，但其附加参数与精确时序库不匹配。以下流程将 `synth_ice40` 在 `coarse` 前分段，调用 Yosys 随附的 `mul2dsp.v` 与 `ice40/dsp_map.v` 映射组合乘法，跳过可选的 `ice40_dsp` 寄存器合并，再完成普通综合。没有改写 Xumi 生成的网表或合成后的器件网表。每组恰好保留 32 个同步复位端点触发器、32 或 48 个无复位触发器和一个 16×16 旁路乘法器。
 
 | MODE | STAGES | LC | 乘法路径 / 额外寄存器路径 | 捕获端点 | 最慢建立路径，ps | 50 MHz 裕量，ps |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -32,15 +32,15 @@
 
 ## 复测
 
-从仓库根运行。实际重建沿用 [53db 环境](../experiments/stage53db/README.md#复测)，`XDL_ICE_ROOT` 指向含 `share/yosys/ice40/cells_sim.v` 的前缀。两次完整运行一致。`--compare` 只允许更换 XDL 与隔离布局布线器的程序摘要，其余归档逐项比对。
+从仓库根运行。实际重建沿用 [53db 环境](../experiments/stage53db/README.md#复测)，`XUMI_ICE_ROOT` 指向含 `share/yosys/ice40/cells_sim.v` 的前缀。两次完整运行一致。`--compare` 只允许更换 Xumi 与隔离布局布线器的程序摘要，其余归档逐项比对。
 
 ```sh
 python3 -m unittest discover -s experiments/stage59source -t .
-cargo build --release --locked --bin xdl
-target/release/xdl examples/stage59/Product.xdl -P MODE=2 -P STAGES=3 --emit sv
+cargo build --release --locked --bin xumi
+target/release/xumi examples/stage59/Product.xum -P MODE=2 -P STAGES=3 --emit sv
 d=target/p53/db
 work=$(mktemp -d)
-python3 -m experiments.stage59source --compiler target/release/xdl \
+python3 -m experiments.stage59source --compiler target/release/xumi \
     --icestorm "$d/icestorm" --patched "$d/rebuild/build/nextpnr-ice40" \
     --out "$work/replay" --compare
 ```

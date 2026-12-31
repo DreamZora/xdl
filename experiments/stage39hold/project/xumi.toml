@@ -1,0 +1,7 @@
+version = 1
+top = "Join"
+source = "Join.xum"
+libs = ["Crc8Byte.xum"]
+
+[images]
+OLD = "old.hex"

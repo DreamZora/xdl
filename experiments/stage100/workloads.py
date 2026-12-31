@@ -35,11 +35,11 @@ def fixture(root, case):
     def save(path, rows):
         (root / path).write_bytes(b"".join(encoded(r) for r in rows))
     if case == "pair":
-        for src, dest in (("hierarchy/Pair.xdl", "Pair.xdl"), ("hierarchy/Lane.xdl", "Lane.xdl"),
-                          ("counter/next.xdl", "Counter.xdl")):
+        for src, dest in (("hierarchy/Pair.xum", "Pair.xum"), ("hierarchy/Lane.xum", "Lane.xum"),
+                          ("counter/next.xum", "Counter.xum")):
             (root / dest).write_bytes((ROOT / "examples" / src).read_bytes())
-        req = dict(version=1, top="Pair.xdl", libs=["Lane.xdl", "Counter.xdl"])
-        leaf = root / "Counter.xdl"
+        req = dict(version=1, top="Pair.xum", libs=["Lane.xum", "Counter.xum"])
+        leaf = root / "Counter.xum"
         text = leaf.read_text()
         require(text.count("count +% 1") == 1, "leaf edit site changed")
 
@@ -55,7 +55,7 @@ def fixture(root, case):
             save(label, rows)
             yield label, req | change | dict(sim=label), rows
     else:
-        top = case + ".xdl"
+        top = case + ".xum"
         (root / top).write_bytes((HERE / top).read_bytes())
         req = dict(version=1, top=top, params=CASES["mac1"] if case == "mac" else {})
         mode = "sim" if case == "mac" else "events"
@@ -82,7 +82,7 @@ def check_fault(reply, case, want, rows):
     require(reply["ok"] is False, case)
     if case == "pair":
         require(diag["code"] == "E_NAME" and diag["primary"] == dict(
-            file="Counter.xdl", line=7, column=44, end_column=51)
+            file="Counter.xum", line=7, column=44, end_column=51)
             and diag["instance"] == "Pair.narrow.counter", str(diag))
     else:
         event = diag["event"]
@@ -103,7 +103,7 @@ def clean(root, exe, req):
     for k, val in req.get("params", {}).items():
         args.extend(("-P", f"{k}={val}"))
     if (root / "full").is_file():
-        mode = "--events" if req["top"] == "cdc.xdl" else "--sim"
+        mode = "--events" if req["top"] == "cdc.xum" else "--sim"
         rows = (root / "full").read_bytes().splitlines()
         wanted = expect(rows, mode == "--events")
         prefix = b"".join(wanted.splitlines(keepends=True)[:1024])

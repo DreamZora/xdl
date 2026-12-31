@@ -1,11 +1,11 @@
-"""Exercise generated XDL against the original independent oracles."""
+"""Exercise generated Xumi against the original independent oracles."""
 import argparse
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
-from xdl_tools.topology import Layout, RuntimeIndex, pack
+from xumi_tools.topology import Layout, RuntimeIndex, pack
 
 from ..baselines.runner import execute, interface
 from ..round1.generate.__main__ import check_chain
@@ -17,7 +17,7 @@ from .interrupts import irq, walk
 
 def columns(work, binary, quick):
     work.mkdir()
-    path = work / "Column.xdl"
+    path = work / "Column.xum"
     spec = SimpleNamespace(SOURCES=(path,), GRAPH={"Column": {}}, FAULTS=probe.faults(),
                            INPUTS=dict(rst=1, data=30, sel=2), OUTPUTS=dict(q=10))
     layout = Layout((3, 3), 5)
@@ -39,7 +39,7 @@ def run(binary, quick):
     report = dict(compiler=digest(binary), hardware=not quick, tools=[version(binary, "--version")])
     if not quick:
         report["tools"].extend(version(tool, "-V") for tool in ("yosys", "iverilog", "vvp"))
-    with TemporaryDirectory(prefix="xdl-topology-") as tmp:
+    with TemporaryDirectory(prefix="xumi-topology-") as tmp:
         work = Path(tmp)
         report["allocator"] = allocation(work / "allocation", binary, quick)
         report["irq"] = {str(n): irq(work / f"irq{n}", binary, n, quick) for n in (1, 3)}
@@ -62,7 +62,7 @@ def check(report):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--quick", action="store_true", help="skip hardware replays and large IRQ walk")
     cli.add_argument("--json", type=Path)
     cli.add_argument("--check", action="store_true", help="compare full results to the archive")

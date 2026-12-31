@@ -11,5 +11,5 @@ def fixture(root, task):
     data = root/"public.jsonl"
     data.write_text("".join(json.dumps(row)+"\n" for row in repair.vectors(task, False)))
     top, *libs = files
-    patches = {root/p.name: p for p in sorted((repair.HERE/"answers"/f"{task}-plain"/"first").glob("*.xdl"))}
+    patches = {root/p.with_suffix(".xum").name: p for p in sorted((repair.HERE/"answers"/f"{task}-plain"/"first").glob("*.xdl"))}
     return dict(top=root/top, libs=[root/p for p in libs], sim=data), patches

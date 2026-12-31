@@ -7,13 +7,13 @@ profile = "up5k.toml"
 external = "external.toml"
 registered = "registered.ys"
 routed = "routed.ys"
-probe = "probe.xdl"
+probe = "probe.xum"
 placement = "placement.toml"
 default_target = "auto.toml"
 default_timing = "sdf.txt"
 
 [[tasks.map.steps]]
-tool = "xdl"
+tool = "xumi"
 parameters = true
 args = [
   "mapping", "${input.source}", "--target", "${file.profile}", "--require", "product",
@@ -25,7 +25,7 @@ outputs = [
 ]
 
 [[tasks.external.steps]]
-tool = "xdl"
+tool = "xumi"
 parameters = true
 args = [
   "mapping", "${input.source}", "--target", "${file.external}", "--require", "product",
@@ -44,7 +44,7 @@ optional_inputs = { target = "default_target", timing = "default_timing" }
 transient = ["route.log", "registered.log", "routed.log"]
 
 [[tasks.place.steps]]
-tool = "xdl"
+tool = "xumi"
 args = [
   "placement", "${input.netlist}", "--target", "${input.target}",
   "--profile", "${file.placement}", "--layout", "${param.layout}",
@@ -75,7 +75,7 @@ outputs = ["device.log"]
 contains = { "device.log" = ["Checking connectivity data", "Program finished normally"] }
 
 [[tasks.build.steps]]
-tool = "xdl"
+tool = "xumi"
 args = [
   "mapping", "${file.probe}", "--target", "${file.profile}", "--require", "product",
   "--yosys", "${tool.yosys}", "--abc", "${tool.abc}", "--out", "map",

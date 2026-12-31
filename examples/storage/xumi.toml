@@ -1,0 +1,7 @@
+version = 1
+top = "Rom"
+source = "rom.xum"
+[images]
+CODE = "rom.hex"
+[tests]
+read = "rom.jsonl"

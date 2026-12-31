@@ -61,16 +61,16 @@
 短测可直接用默认程序。双引擎完整复查需要 LLVM、Icarus、Yosys 与旧编译器。下面以独立目录从历史修订构建旧程序。既有答卷只作回归，不产生新的独立样本。
 
 ```bash
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 cargo test --locked --test named_data --test pure_functions --test static_generate --test native_interfaces --test native_system
 python3 -m experiments.stage52.examples
-python3 -m xdl_tools catalog check --std
+python3 -m xumi_tools catalog check --std
 work=$(mktemp -d)
 mkdir "$work/old"
 git archive 26dc4db Cargo.toml Cargo.lock build.rs src 'examples/*.rs' | tar -x -C "$work/old"
 cargo build --locked --release --bin xdl --manifest-path "$work/old/Cargo.toml" --target-dir "$work/base"
-cargo build --locked --release --bin xdl --features llvm-orc --target-dir "$work/jit"
-sh experiments/stage52/recheck.sh "$work/base/release/xdl" target/release/xdl "$work/jit/release/xdl"
+cargo build --locked --release --bin xumi --features llvm-orc --target-dir "$work/jit"
+sh experiments/stage52/recheck.sh "$work/base/release/xdl" target/release/xumi "$work/jit/release/xumi"
 ```
 
 [六种构建与静态包](../experiments/stage51/rebuild.sh)从没有现成二进制的干净副本执行。四轮复查外，按 [HX1K 重建](../experiments/stage52ram/README.md#从仓库根复现)的顺序先生成 39b 布线，再用同一目录核对 [52R](stage-52ram.md) 和[冷启动](stage-52cold.md)。[目标映射](../experiments/stage52mapping/README.md)、[模型覆盖](stage-52coverage.md#从仓库根复测)与[流水](stage-52pipe.md#从仓库根复测)均需独立复测。换用本次默认构建及两种转发构建后，公开工程、保留工程、编辑器、首稿及补充对照、目标与器件复查结果均匹配各自归档。已知超容、时序违例、模型漏项与冷启动错误仍按原判据检出。

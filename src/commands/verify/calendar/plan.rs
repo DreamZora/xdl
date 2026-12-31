@@ -5,8 +5,8 @@ use num_traits::{One, Zero};
 use serde::Deserialize;
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
-use xdl::ir::{Design, Role, Type};
-use xdl::sim::Values;
+use xumi::ir::{Design, Role, Type};
+use xumi::sim::Values;
 
 type Fields = BTreeMap<String, Value>;
 
@@ -203,12 +203,12 @@ impl Plan {
     pub fn bind(d: &Design, reference: Option<&Design>, raw: Value) -> Result<Self, String> {
         let spec: Calendar =
             serde_json::from_value(raw).map_err(|e| format!("E_VERIFY: calendar: {e}"))?;
-        if spec.format != "xdl-calendar-v1"
+        if spec.format != "xumi-calendar-v1"
             || !(1..=4096).contains(&spec.events.len())
             || !(1..=spec.events.len()).contains(&spec.first)
         {
             return Err(
-                "E_VERIFY: expected xdl-calendar-v1 with 1 <= first <= event count <= 4096".into(),
+                "E_VERIFY: expected xumi-calendar-v1 with 1 <= first <= event count <= 4096".into(),
             );
         }
         let ports = Ports::from(d);

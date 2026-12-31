@@ -1,0 +1,7 @@
+import Bits from "../bits.xum"
+
+module Sum(in a: uint[4], in b: uint[4], out wide: uint[5]) {
+    inst add = Leaf(a = a, b = b)
+    inst pack = Bits.Combine(lo = add.lo, hi = add.hi)
+    drive wide = pack.result
+}

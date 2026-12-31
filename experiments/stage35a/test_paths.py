@@ -5,8 +5,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.project import digest
-from xdl_tools.timing import LIBRARIES
+from xumi_tools.project import digest
+from xumi_tools.timing import LIBRARIES
 from ..stage30c import FORMATS, WIDTHS, pairs
 from ..stage30c.measure import load
 from . import HERE

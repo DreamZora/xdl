@@ -1,12 +1,12 @@
 # 102　可变形状张量阵列
 
-**同一份 XDL 可以仅改参数，把原始 N5 卷积从 30 个乘加单元切到 56 个。** 两档[整机结果](measurements/stage-102/tensor/n5.json)各自通过 2,100 个 INT32 读回值和 24,576 字节软件布局。相同阻塞规则下，末次写回从第 104,683 拍提前到第 66,034 拍，减少 38,649 拍（36.9%）。代价是多 26 个乘加单元，按有效乘积计的阵列利用率从 100% 降到 85.2%。这是指定输入节奏下的周期数，未测布线频率。
+**同一份 Xumi 可以仅改参数，把原始 N5 卷积从 30 个乘加单元切到 56 个。** 两档[整机结果](measurements/stage-102/tensor/n5.json)各自通过 2,100 个 INT32 读回值和 24,576 字节软件布局。相同阻塞规则下，末次写回从第 104,683 拍提前到第 66,034 拍，减少 38,649 拍（36.9%）。代价是多 26 个乘加单元，按有效乘积计的阵列利用率从 100% 降到 85.2%。这是指定输入节奏下的周期数，未测布线频率。
 
 ## 哪些电路实际执行了
 
-[预登记](../experiments/stage102/tensor/README.md)固定输入、许可和边界。自写[整机](../experiments/stage102/tensor/design/engine.xdl)接收每拍两个向量，令 `std.queues.delay` 同步延迟数据和块首尾标志。[阵列](../experiments/stage102/tensor/design/grid/tensor/panel.xdl)将越界行列清零，逐次累加有符号外积，保留每个坐标自己的 32 位状态。接受整块的 K 个向量后，停止上游，等各列依次交付。各[结果银行](../experiments/stage102/tensor/design/spill/tensor/image.xdl)在同一个有效沿落地，最后一列握手后才开放读回。同步复位取消在途数据，不预清 RAM。
+[预登记](../experiments/stage102/tensor/README.md)固定输入、许可和边界。自写[整机](../experiments/stage102/tensor/design/engine.xum)接收每拍两个向量，令 `std.queues.delay` 同步延迟数据和块首尾标志。[阵列](../experiments/stage102/tensor/design/grid/tensor/panel.xum)将越界行列清零，逐次累加有符号外积，保留每个坐标自己的 32 位状态。接受整块的 K 个向量后，停止上游，等各列依次交付。各[结果银行](../experiments/stage102/tensor/design/spill/tensor/image.xum)在同一个有效沿落地，最后一列握手后才开放读回。同步复位取消在途数据，不预清 RAM。
 
-工程自有 9 份 XDL 共 197 行，含两份库声明。显式指定 `tensor.compute`、`tensor.results` 和 `std.queues` 三个依赖，按 [15c9a6bb 的标准库](../stdlib/std/queues.xdl)合计读入 15 份文件。每档展开 8 个可达特化，最深 4 层，实例数不含根。流水参数 `(W,N)=(90,2)`、`(122,4)` 超出 `delay` 的声明覆盖，命令发出 `NOTICE N_UNVERIFIED_PARAMS` 后继续执行。
+工程自有 9 份 Xumi 共 197 行，含两份库声明。显式指定 `tensor.compute`、`tensor.results` 和 `std.queues` 三个依赖，按 [15c9a6bb 的标准库](../stdlib/std/queues.xum)合计读入 15 份文件。每档展开 8 个可达特化，最深 4 层，实例数不含根。流水参数 `(W,N)=(90,2)`、`(122,4)` 超出 `delay` 的声明覆盖，命令发出 `NOTICE N_UNVERIFIED_PARAMS` 后继续执行。
 
 | 输入与阵列 | 子实例 | 寄存器 / RAM（位） | 完整回放拍数 | 接受向量对 | 部分和槽 | 写入 / 读回 | 结果元素 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -21,7 +21,7 @@
 
 ## 同宽错误能通过编译，漏写要靠读回发现
 
-[两档编辑记录](measurements/stage-102/tensor/small.json)包含完整诊断和[注错位置](../experiments/stage102/tensor/edits.py)。局部替换把私有乘积由 `smul` 改为无符号全积减去两个高字节补偿。跨包改名把 `row_data` 换为 `stripe`，只改库时 `E_PORT` 指向 `engine.xdl:57:13`，补齐调用后通过。两种修改都会拒绝旧映射。恢复旧文件后，四份导出和映射逐字节复原，逐拍重放也一致。改动版的验证限于解释和生成的 SV，下面的综合结果属于完整原版。
+[两档编辑记录](measurements/stage-102/tensor/small.json)包含完整诊断和[注错位置](../experiments/stage102/tensor/edits.py)。局部替换把私有乘积由 `smul` 改为无符号全积减去两个高字节补偿。跨包改名把 `row_data` 换为 `stripe`，只改库时 `E_PORT` 指向 `engine.xum:57:13`，补齐调用后通过。两种修改都会拒绝旧映射。恢复旧文件后，四份导出和映射逐字节复原，逐拍重放也一致。改动版的验证限于解释和生成的 SV，下面的综合结果属于完整原版。
 
 | 注错 | 6×5 首差 | 8×7 首差 | 为什么能检出 |
 | --- | --- | --- | --- |

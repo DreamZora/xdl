@@ -144,10 +144,10 @@ def observe(work, cmd, files, case, vectors, *, raw_outputs=None):
             old, new = ((str(clip), str(CLIP)) if clip else
                         (str(CHECKOUT / TRIAL.parent) + "/", str(TRIAL.parent) + "/"))
             require(old in code, f"{target}: missing source path {old}")
-            # Only the source path in XDL comments and RTLIL source attributes changes.
+            # Only the source path in Xumi comments and RTLIL source attributes changes.
             for line in code.splitlines():
                 if old in line:
-                    require("// xdl:" in line or "attribute \\src " in line, line)
+                    require("// xumi:" in line or "attribute \\src " in line, line)
             code = code.replace(old, new)
         outputs[target] = digest(code)
     return dict(samples=len(vectors.vectors), pins=digest(raw), hardware=outputs)

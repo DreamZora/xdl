@@ -35,8 +35,8 @@ def check(work, compiler, keyword):
         if name == "data":
             # Keep module, top-level port names, timing file and port widths
             # identical to the Short fixture. Only the reset role changes.
-            src = case.sources["Data.xdl"].replace("module Data(", "module Short(")
-            case = Case({"Short.xdl": src}, {})
+            src = case.sources["Data.xum"].replace("module Data(", "module Short(")
+            case = Case({"Short.xum": src}, {})
         cmd = case.command(work, compiler)
         graph = json.loads(subprocess.check_output([*cmd, "--emit", "ir"], cwd=work, timeout=10))
         top = graph.get("top") or graph["module"]
@@ -44,18 +44,18 @@ def check(work, compiler, keyword):
         pins = sorted({r.pin for r in case.domains.values()} | set(case.extra_pins) or {"rst"})
         lines = [f"timing for {top} {{"]
         lines += [f"    clock {clock} = {10*i}ns" for i, clock in enumerate(clocks, 1)]
-        command = [*cmd, "--timing", "budget.xdlt", "--emit", "timing"]
+        command = [*cmd, "--timing", "budget.xumt", "--emit", "timing"]
         for pin, clock, edge in product(pins, clocks, ("rising", "falling")):
             line = f"    {keyword} {pin} relative {edge}({clock}) min 100ps max 0.2ns"
             text = "\n".join(lines + [line, "}", ""])
-            (work / "budget.xdlt").write_text(text)
+            (work / "budget.xumt").write_text(text)
             if name in ("rising", "data"):
                 timing_files[name, edge] = text
             reason = required_reason(name, case, pin, clock, edge)
             is_data = name == "data" and keyword == "input"
             if reason and not is_data:
                 message = rejected(work, command, "E_TIMING_TARGET")
-                if reason not in message or not message.startswith(f"budget.xdlt:{len(lines)+1}:"):
+                if reason not in message or not message.startswith(f"budget.xumt:{len(lines)+1}:"):
                     raise AssertionError((name, line, reason, message))
                 refusals[name] += 1
                 continue
@@ -68,7 +68,7 @@ def check(work, compiler, keyword):
                 expected.update(reset=True, active_high=owner.high,
                                 register_bits=sum(owner.registers.values()), clocked_memories=int(name == "ram"))
             source, = actual.pop("sources")
-            if (actual != expected or source["line"] != len(lines) + 1 or source["file"] != "budget.xdlt"
+            if (actual != expected or source["line"] != len(lines) + 1 or source["file"] != "budget.xumt"
                     or report["sta"] != "not_run" or pin in report["unconstrained_io"]):
                 raise AssertionError((name, line, expected, report))
             accepted[f"{name}.{pin} {edge}({clock})"] = (

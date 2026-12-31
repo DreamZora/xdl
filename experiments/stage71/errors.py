@@ -1,4 +1,4 @@
-"""Rebuild the known unsafe synthesis and wiring examples with the supplied default xdl."""
+"""Rebuild the known unsafe synthesis and wiring examples with the supplied default xumi."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -106,10 +106,10 @@ def run(compiler: Path, orc: Path | None, out: Path) -> dict:
     """The ORC build does not participate in post-map model replay."""
     compiler = compiler.resolve(strict=True)
     before = digest(compiler)
-    alt = os.environ.get("XDL_UPDATED_YOSYS") or which("yowasp-yosys")
-    require(alt, "set XDL_UPDATED_YOSYS to the Yosys 0.72 executable")
+    alt = os.environ.get("XUMI_UPDATED_YOSYS") or which("yowasp-yosys")
+    require(alt, "set XUMI_UPDATED_YOSYS to the Yosys 0.72 executable")
     updated = Path(alt).resolve(strict=True)
-    model = Path(os.environ.get("XDL_ICE_ROOT", "/usr")) / "share/yosys/ice40/cells_sim.v"
+    model = Path(os.environ.get("XUMI_ICE_ROOT", "/usr")) / "share/yosys/ice40/cells_sim.v"
     model = model.resolve(strict=True)
     out = out.resolve()
     out.mkdir(parents=True)

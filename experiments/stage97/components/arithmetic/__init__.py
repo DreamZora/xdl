@@ -10,7 +10,7 @@ INITIAL = LIB.relative_to(ROOT)
 CALL = re.compile(r"^    inst (\w+) = (\w+)\.(\w+)\[.*$", re.M)
 
 # Local versions: the key is the call being *removed*. Each exposes the same
-# outputs as its trial module. Multiplication and shifting use current XDL.
+# outputs as its trial module. Multiplication and shifting use current Xumi.
 INLINE = {
     "unsigned_product": "let stride_unit_product = umul(row, stride)",
     "add_carry": """let pre = base +& delta
@@ -68,7 +68,7 @@ FAULT = {
 
 
 def source(top, keep):
-    text = (HERE / f"{top}.xdl").read_text()
+    text = (HERE / f"{top}.xum").read_text()
     for call in list(CALL.finditer(text)):
         instance, library, unit = call.groups()
         if unit not in keep:
@@ -101,6 +101,6 @@ def binding(top, keep, label):
             old = "X" + "".join(part.capitalize() for part in name.split("_"))
             text = text.replace(f".{name}[", f".{old}[")
             names.append(old)
-        return text, ["--library-root", LEGACY], [f"{LEGACY}/std/{n}.xdl" for n in names]
+        return text, ["--library-root", LEGACY], [f"{LEGACY}/std/{n}.xum" for n in names]
     root = INITIAL if label == "initial" else LIB
-    return text, ["--library-root", root], [f"{root}/trial/{n}.xdl" for n in keep]
+    return text, ["--library-root", root], [f"{root}/trial/{n}.xum" for n in keep]

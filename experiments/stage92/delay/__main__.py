@@ -13,7 +13,7 @@ from experiments.stage13.hardware import logic
 from experiments.stage7a.runner import check_ports
 from experiments.stage62mul.__main__ import inventory
 from experiments.stage78lang.replay import bench, call, compare, digest, fingerprint, require
-from experiments.stage91.widths.cost import FORMATS, run_xdl
+from experiments.stage91.widths.cost import FORMATS, run_xumi
 from . import HERE, LIBRARY, REPORT, ROOT, cases, probe, replace, word
 
 
@@ -42,8 +42,8 @@ def error_cases(exe, library):
     errors = {}
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        path = work / "Probe.xdl"
-        source = (HERE / "DelayProbe.xdl").read_text()
+        path = work / "Probe.xum"
+        source = (HERE / "DelayProbe.xum").read_text()
         for change, wanted, text in (
                 ("unbound", "E_IMPORT", source),
                 ("width", "E_PARAM", replace(source, "[W = W,", "[W = 0,")),
@@ -63,9 +63,9 @@ def span(text, at):
 
 def mappings(work, cmd, case, library):
     source = library / "std/XDelay.xdl"
-    data = json.loads(run_xdl(work, *cmd, "--emit", "map", notice=case.notice))
+    data = json.loads(run_xumi(work, *cmd, "--emit", "map", notice=case.notice))
     require(data["sources"][str(source)] == digest(source), case.name)
-    rtl = {fmt: run_xdl(work, *cmd, "--emit", fmt, notice=case.notice).splitlines() for fmt in ("sv", "v")}
+    rtl = {fmt: run_xumi(work, *cmd, "--emit", fmt, notice=case.notice).splitlines() for fmt in ("sv", "v")}
     defs = data["definitions"]
     inputs = {"clk", "rst", "advance", "valid_in", "data_in"}
     outputs = {"valid_out", "data_out"}
@@ -99,7 +99,7 @@ def hardware(work, cmd, case):
     costs = {}
     for fmt, reader in FORMATS.items():
         dut = "dut." + fmt
-        text = run_xdl(work, *cmd, "--emit", fmt, "--no-source-comments", notice=case.notice)
+        text = run_xumi(work, *cmd, "--emit", fmt, "--no-source-comments", notice=case.notice)
         (work / dut).write_text(text)
         call(work, "yosys", "-qp",
              f"{reader} {dut}; hierarchy -check -top {case.top}; proc; check -assert; "
@@ -121,7 +121,7 @@ def hardware(work, cmd, case):
 def interpreted(work, cmd, case):
     text = "".join(json.dumps(dict(inputs=p)) + "\n" for p, _ in case.rows)
     (work / "events.jsonl").write_text(text)
-    lines = run_xdl(work, *cmd, "--events", "events.jsonl", "--known-bits", "--batch-size", "128",
+    lines = run_xumi(work, *cmd, "--events", "events.jsonl", "--known-bits", "--batch-size", "128",
                     notice=case.notice).splitlines()
     require(json.loads(lines.pop()) == dict(events=len(case.rows), engine="interpreter",
                                             checked=0, status="ok"), case.name)
@@ -179,7 +179,7 @@ def compiled(work, cmd, case, samples, before, bits):
         require(f"E_TARGET: LLVM ORC supports values up to 128 bits, got {width} bits" in msg
                 and "NOTICE" not in msg, msg)
         return f"E_TARGET: {width} > 128"
-    lines = run_xdl(work, *args, notice=case.notice).splitlines()
+    lines = run_xumi(work, *args, notice=case.notice).splitlines()
     size = len(samples)
     require(json.loads(lines.pop()) == dict(checked=size, engine="orc", samples=size, status="ok"), case.name)
     for i, (sample, prev, line) in enumerate(zip(samples, before, lines, strict=True), 1):
@@ -217,7 +217,7 @@ def run_case(exe, orc, library, case, bounded=False):
         if "import std.queues" in case.source:
             cmd.extend(["--library-root", library])
             result["mapped"] = mappings(work, cmd, case, library)
-        ir = json.loads(run_xdl(work, *cmd, "--emit", "ir", notice=case.notice))
+        ir = json.loads(run_xumi(work, *cmd, "--emit", "ir", notice=case.notice))
         layout = inventory(ir)
         result.update(state_bits=layout["state_bits"], instances=len(layout["instances"]))
         diff = compare(case.rows, interpreted(work, cmd, case))
@@ -272,8 +272,8 @@ def run(exe, orc, library, jobs):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
-    ap.add_argument("--orc", type=Path, help="ORC-enabled xdl if separate from --compiler")
+    ap.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
+    ap.add_argument("--orc", type=Path, help="ORC-enabled xumi if separate from --compiler")
     ap.add_argument("--library-root", type=Path, default=LIBRARY)
     ap.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
     ap.add_argument("--write", type=new_report, metavar="NEW_FILE")

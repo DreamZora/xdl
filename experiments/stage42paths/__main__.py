@@ -36,9 +36,9 @@ def build(base, compilers, jobs):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
-    parser.add_argument("--rtl", type=Path, default=Path("target/forward/release/xdl"))
-    parser.add_argument("--word", type=Path, default=Path("target/word/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
+    parser.add_argument("--rtl", type=Path, default=Path("target/forward/release/xumi"))
+    parser.add_argument("--word", type=Path, default=Path("target/word/release/xumi"))
     parser.add_argument("--jobs", type=int, default=3, choices=range(1, 9))
     comparisons = parser.add_mutually_exclusive_group()
     comparisons.add_argument("--compare", action="store_true", help="require identical programs")

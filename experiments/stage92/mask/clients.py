@@ -5,10 +5,11 @@ import re
 import subprocess
 
 from ...stage78lang.replay import bench, call, fingerprint, require
-from . import ROOT, gpio, view, pick
+from experiments.example_history import ROOT as HISTORY
+from . import gpio, view, pick
 from .replay import FORMATS, binding, gate_cost, simulate
 
-EXPERIMENT = ROOT / "experiments/stdlib/std"
+EXPERIMENT = HISTORY / "experiments/stdlib/std"
 CLIENTS = {
     "ApbGpio": (gpio, dict(clk=1, rst=1, psel=1, penable=1, pwrite=1, paddr=32,
                           pwdata=32, pstrb=4, pprot=3, gpio_in=32),

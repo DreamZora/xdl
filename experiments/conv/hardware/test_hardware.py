@@ -23,7 +23,7 @@ def gate_queue():
     words = {}
     for i in range(16):
         first = 3 + 32*i
-        words[f"xdl$ram{i//2}${i%2}"] = dict(attributes={}, bits=list(range(first, first+32)))
+        words[f"xumi$ram{i//2}${i%2}"] = dict(attributes={}, bits=list(range(first, first+32)))
     return dict(ports=dict(clk=dict(bits=[2])), cells=cells, netnames=words)
 
 
@@ -47,9 +47,9 @@ class Hardware(unittest.TestCase):
             module = gate_queue()
             words = module["netnames"]
             if fault == "alias":
-                words["xdl$ram3$0"]["bits"] = words["xdl$ram3$1"]["bits"]
+                words["xumi$ram3$0"]["bits"] = words["xumi$ram3$1"]["bits"]
             if fault == "init":
-                words["xdl$ram0$0"]["attributes"]["init"] = "0"*32
+                words["xumi$ram0$0"]["attributes"]["init"] = "0"*32
             if fault == "clock":
                 module["cells"]["c3"]["connections"]["C"] = [4]
             if fault == "missing":

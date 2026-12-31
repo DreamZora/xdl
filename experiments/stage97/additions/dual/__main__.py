@@ -17,7 +17,7 @@ from .oracle import CONFIGS, example
 
 
 HERE = Path(__file__).resolve().parent
-XDL = Path(os.environ.get("XDL_COMPILER", "target/release/xdl")).resolve()
+XUMI = Path(os.environ.get("XUMI_COMPILER", "target/release/xumi")).resolve()
 FORMATS = ("v", "sv", "rtlil", "gates")
 EARLY_RELEASE = (6, "ok_a")
 
@@ -54,8 +54,8 @@ def verify_hardware(work, case, top, target, source, fault):
 
 
 def run_case(work, case, path, fault=None):
-    libs = ("--library-root", path.parent / "lib") if path.name == "lookup_pair.xdl" else ()
-    cmd = (XDL, path, *libs, *case.args)
+    libs = ("--library-root", path.parent / "lib") if path.name == "lookup_pair.xum" else ()
+    cmd = (XUMI, path, *libs, *case.args)
     top = path.stem if libs else "Ram"
     (work / "events.jsonl").write_text(vectors(case, True)[0])
     sim = (*cmd, "--events", "events.jsonl", "--known-bits")
@@ -79,14 +79,14 @@ def run_case(work, case, path, fault=None):
 def reject(work, cmd, reason):
     bad = subprocess.run((*cmd, "--emit", "signature"), cwd=work,
                          capture_output=True, text=True, timeout=20)
-    match = re.search(r"lookup_pair.xdl:(\d+):(\d+): (E_\w+)", bad.stderr)
+    match = re.search(r"lookup_pair.xum:(\d+):(\d+): (E_\w+)", bad.stderr)
     require(bad.returncode > 0 and not bad.stdout and match and match[3] == reason, bad.stderr)
     return match[0]
 
 
 def mutations(work, path):
     case = example(path.read_text(), 8, 3)
-    result = {"missing_root": reject(work, (XDL, path), "E_IMPORT")}
+    result = {"missing_root": reject(work, (XUMI, path), "E_IMPORT")}
     edits = {
         "two_acks": (" & !conflict", "", 15, "ok_b"),
         "lost_write": ("put_a[i] | put_b[i]", "put_a[i]", 21, "q_a"),
@@ -97,16 +97,16 @@ def mutations(work, path):
     bad_path = work / path.name
     shutil.copyfile(path, bad_path)
     shutil.copytree(path.parent / "lib", work / "lib")
-    store = work / "lib/trial/dual_rw.xdl"
+    store = work / "lib/trial/dual_rw.xum"
     original = store.read_text()
     for name, (old, new, index, pin) in edits.items():
         store.write_text(replace_once(original, old, new))
         run_case(work, case, bad_path, (index, pin))
         result[name] = {"event": index, "signal": pin}
     store.write_text(original)
-    bad_path.write_text(replace_once(case.xdl, "async_sync", "async"))
-    result["mixed_release"] = reject(work, (XDL, bad_path, "--library-root", work / "lib"), "E_RESET")
-    for layer in (store, store.with_name("table_word.xdl")):
+    bad_path.write_text(replace_once(case.xumi, "async_sync", "async"))
+    result["mixed_release"] = reject(work, (XUMI, bad_path, "--library-root", work / "lib"), "E_RESET")
+    for layer in (store, store.with_name("table_word.xum")):
         layer.write_text(replace_once(layer.read_text(), "async_sync", "async"))
     run_case(work, case, bad_path, EARLY_RELEASE)
     result["early_release"] = {"event": 6, "signal": "ok_a"}
@@ -114,11 +114,11 @@ def mutations(work, path):
 
 
 def main():
-    with TemporaryDirectory(prefix="xdl-dual-") as tmp:
+    with TemporaryDirectory(prefix="xumi-dual-") as tmp:
         work = Path(tmp)
-        path = HERE / "lookup_pair.xdl"
+        path = HERE / "lookup_pair.xum"
         native = next(c for c in memories() if c.name == "read_old")
-        result = {"read_old": run_case(work, native, EXAMPLES / "storage/ram.xdl")}
+        result = {"read_old": run_case(work, native, EXAMPLES / "storage/ram.xum")}
         for w, d in CONFIGS:
             case = example(path.read_text(), w, d)
             record = run_case(work, case, path)

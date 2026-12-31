@@ -26,7 +26,7 @@ def check(exe, design):
         command, _, _ = setup(work, design, "native", None)
         bad = [exe, *command, "--emit", "ir"]
         errors = dict(umul=refusal(work, bad, "E_CALL", "umul/2"))
-        path = work / "Ledger.xdl"
+        path = work / "Ledger.xum"
         path.write_text(path.read_text().replace("umul(count, rate)", "cat(count, rate)"))
         errors["smul"] = refusal(work, bad, "E_CALL", "smul/2")
         return dict(files=files, outputs=outputs, interpreter=result, netmap=mapping, rejected=errors)

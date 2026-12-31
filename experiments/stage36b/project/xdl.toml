@@ -1,9 +1,0 @@
-version = 1
-top = "Pixel"
-source = "Pixel.xdl"
-
-[dependencies]
-palette = { path = "table/xdl.toml", version = "1.0.0" }
-
-[tests]
-preview = "preview.jsonl"

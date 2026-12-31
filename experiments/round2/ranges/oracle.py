@@ -1,4 +1,4 @@
-"""Cross-check point ranges against independent host specifications and XDL ports."""
+"""Cross-check point ranges against independent host specifications and Xumi ports."""
 from fractions import Fraction
 from itertools import islice, product
 

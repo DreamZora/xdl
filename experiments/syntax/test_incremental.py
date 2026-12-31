@@ -6,7 +6,7 @@ from .project import Project
 
 
 SOURCES = {
-    "top.xdl": """module Top[W: pos = 8](
+    "top.xum": """module Top[W: pos = 8](
         in a: uint[W], in b: bit, out y: uint[W], out other: bit
     ) {
         inst u = Middle[W = W + 1](a = a)
@@ -14,17 +14,17 @@ SOURCES = {
         drive y = u.y
         drive other = s.y
     }""",
-    "middle.xdl": """module Middle[W: pos = 4](in a: uint[W - 1], out y: uint[W - 1]) {
+    "middle.xum": """module Middle[W: pos = 4](in a: uint[W - 1], out y: uint[W - 1]) {
         let local_a = a
         inst v = Leaf[W = W - 1](a = local_a)
         let result = v.y
         drive y = result
     }""",
-    "leaf.xdl": """module Leaf[W: pos = 2](in a: uint[W], out y: uint[W])
+    "leaf.xum": """module Leaf[W: pos = 2](in a: uint[W], out y: uint[W])
         where W <= 16 {
         drive y = a
     }""",
-    "sibling.xdl": "module Sibling(in b: bit, out y: bit) { drive y = !b }",
+    "sibling.xum": "module Sibling(in b: bit, out y: bit) { drive y = !b }",
 }
 
 
@@ -64,7 +64,7 @@ class IncrementalTests(unittest.TestCase):
 
     def test_body_only_edit(self):
         old = self.compare().rtl()
-        self.sources["leaf.xdl"] = SOURCES["leaf.xdl"].replace("drive y = a", "drive y = a +% 1")
+        self.sources["leaf.xum"] = SOURCES["leaf.xum"].replace("drive y = a", "drive y = a +% 1")
         changed = self.compare()
         self.assertNotEqual(changed.rtl(), old)
         self.assertCountEqual(changed.rebuilt, ["Top", "Middle$W$9", "Leaf$W$8"])
@@ -76,42 +76,42 @@ class IncrementalTests(unittest.TestCase):
         message = self.diagnostic(W=17)
         self.assertIn("Top.u.v", message)
         self.assertIn("17", message)
-        fixed = SOURCES["leaf.xdl"].replace("W <= 16", "W <= 32")
-        self.sources["leaf.xdl"] = fixed
+        fixed = SOURCES["leaf.xum"].replace("W <= 16", "W <= 32")
+        self.sources["leaf.xum"] = fixed
         expected = self.compare(W=17).rtl()
-        self.sources["leaf.xdl"] = fixed.replace("drive y = a", "drive y = bit_at(a, 0)")
+        self.sources["leaf.xum"] = fixed.replace("drive y = a", "drive y = bit_at(a, 0)")
         self.assertIn("Top.u.v", self.diagnostic(W=17))
-        self.sources["leaf.xdl"] = fixed
+        self.sources["leaf.xum"] = fixed
         self.assertEqual(self.compare(W=17).rtl(), expected)
 
     def test_delete_move_rename_and_cycle(self):
         before = self.compare()
-        self.assertIn("xdl:leaf.xdl:1:8", before.rtl())
-        expected = before.rtl().replace("xdl:leaf.xdl:", "xdl:moved.xdl:")
-        leaf = self.sources.pop("leaf.xdl")
+        self.assertIn("xumi:leaf.xum:1:8", before.rtl())
+        expected = before.rtl().replace("xumi:leaf.xum:", "xumi:moved.xum:")
+        leaf = self.sources.pop("leaf.xum")
         self.diagnostic()
-        self.sources["moved.xdl"] = leaf
+        self.sources["moved.xum"] = leaf
         moved = self.compare()
         self.assertEqual(moved.rtl(), expected)
         self.assertEqual(moved.rtl(comments=False), before.rtl(comments=False))
-        self.sources["moved.xdl"] = leaf.replace("module Leaf", "module Other")
+        self.sources["moved.xum"] = leaf.replace("module Leaf", "module Other")
         self.diagnostic()
-        self.sources["moved.xdl"] = leaf.replace(
+        self.sources["moved.xum"] = leaf.replace(
             "drive y = a", "inst back = Middle[W = W + 1](a = a) drive y = back.y"
         )
         self.diagnostic()
-        self.sources["moved.xdl"] = leaf
+        self.sources["moved.xum"] = leaf
         self.assertEqual(self.compare().rtl(), expected)
 
     def test_binding_error_points_to_nested_instance(self):
         self.compare()
         for binding in ("wrong = local_a", "a = bit_at(local_a, 0)"):
             with self.subTest(binding=binding):
-                self.sources["middle.xdl"] = SOURCES["middle.xdl"].replace("a = local_a", binding)
+                self.sources["middle.xum"] = SOURCES["middle.xum"].replace("a = local_a", binding)
                 message = self.diagnostic()
                 self.assertIn("Top.u.v", message)
                 self.assertIn("Leaf$W$8", message)
-                self.assertIn("middle.xdl:", message)
+                self.assertIn("middle.xum:", message)
 
     def test_deep_hierarchy_independent_of_warmup(self):
         # A cold compiler used to exhaust the Python call stack here.
@@ -128,17 +128,17 @@ class IncrementalTests(unittest.TestCase):
 
     def test_changed_signature_rechecks_parents(self):
         initial = self.compare()
-        self.sources["leaf.xdl"] = SOURCES["leaf.xdl"].replace("out y:", "out z:").replace(
+        self.sources["leaf.xum"] = SOURCES["leaf.xum"].replace("out y:", "out z:").replace(
             "drive y =", "drive z =")
         self.assertIn("E_NAME", self.diagnostic())
-        self.sources["middle.xdl"] = SOURCES["middle.xdl"].replace("v.y", "v.z")
+        self.sources["middle.xum"] = SOURCES["middle.xum"].replace("v.y", "v.z")
         fixed = self.compare()
         self.assertEqual(fixed.reused, ("Sibling",))
         self.assertNotEqual(initial.ir(), fixed.ir())
 
     def test_root_switch_and_unreachable_edits(self):
         self.compare()
-        self.sources["unused.xdl"] = "module U(in x: bit, out q: bit) { drive q = x }"
+        self.sources["unused.xum"] = "module U(in x: bit, out q: bit) { drive q = x }"
         self.assertEqual(self.compare().rebuilt, ())
         middle = self.project.build(self.sources, "Middle", {"W": 9})
         self.assertCountEqual(middle.reused, ("Middle", "Leaf$W$8"))

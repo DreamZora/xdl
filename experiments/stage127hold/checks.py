@@ -1,4 +1,5 @@
 """Independent outcome checks for the two blind tasks."""
+from experiments.holdout import submitted
 from difflib import SequenceMatcher
 import json
 from pathlib import Path
@@ -45,7 +46,7 @@ def mutated(text, old, new):
 
 def verify(run, rows, code, mode="--sim"):
     data = vector_text(rows).encode()
-    report = json.loads(run("reservations.xdl", "--verify", mode, "-", data=data, status=code))
+    report = json.loads(run("reservations.xum", "--verify", mode, "-", data=data, status=code))
     equal("rows", report["rows"], len(rows))
     first = report["first"]
     prefix = rows[:first["row"]] if first else []
@@ -53,10 +54,10 @@ def verify(run, rows, code, mode="--sim"):
     return report
 
 
-def seat_cases(xdl, path, run):
+def seat_cases(xumi, path, run):
     results = {}
     for name, (rows, status, triggers, failure, cancelled, reset, lost) in SEAT.items():
-        equal(name, simulate(xdl, path, rows), list(seat_trace(rows)))
+        equal(name, simulate(xumi, path, rows), list(seat_trace(rows)))
         if name in ("edge", "late"):
             short = (HERE / "seat" / (name + ".jsonl")).read_text()
             equal(name, list(map(json.loads, short.splitlines())), [{"inputs": v} for v in rows])
@@ -101,18 +102,18 @@ def first_pin_difference(samples, rows):
     raise ValueError("undetected reservation fault")
 
 
-def reservations(xdl, work):
-    path = work / "reservations.xdl"
+def reservations(xumi, work):
+    path = work / "reservations.xum"
     text = (HERE / "seat" / path.name).read_text()
     plain = text.split("\n    verify ", 1)[0] + "}\n"
-    monitored(xdl, path, plain, text)
-    run = isolated_run(work, xdl)
-    cases = seat_cases(xdl, path, run)
+    monitored(xumi, path, plain, text)
+    run = isolated_run(work, xumi)
+    cases = seat_cases(xumi, path, run)
     faults = {}
     for name, (old, new, case, rule, row) in FAULTS.items():
         rows = SEAT[case][0]
-        monitored(xdl, path, mutated(plain, old, new), mutated(text, old, new))
-        difference = first_pin_difference(simulate(xdl, path, rows), rows)
+        monitored(xumi, path, mutated(plain, old, new), mutated(text, old, new))
+        difference = first_pin_difference(simulate(xumi, path, rows), rows)
         report = verify(run, rows, 1)
         first = report["first"]
         phase = "after" if rule == "cleared" else "before"
@@ -133,9 +134,9 @@ def reservations(xdl, work):
         equal(name, verify(run, replay, 1)["first"], first)
         path.write_text(text)
         equal(name, verify(run, rows, 0)["first"], None)
-        equal(name, simulate(xdl, path, rows), list(seat_trace(rows)))
+        equal(name, simulate(xumi, path, rows), list(seat_trace(rows)))
         faults[name] = dict(pin=difference, assertion=first)
-    return dict(cases=cases, faults=faults, synthesis=synthesize(xdl, path))
+    return dict(cases=cases, faults=faults, synthesis=synthesize(xumi, path))
 
 
 def changes(start, answer):
@@ -149,24 +150,24 @@ def changes(start, answer):
     return dict(added=added, removed=removed)
 
 
-def thermal_edits(xdl, work):
+def thermal_edits(xumi, work):
     edit = HERE / "edit"
-    path = work / "thermal.xdl"
+    path = work / "thermal.xum"
     explicit = edit / "explicit.py"
-    native = edit / "native.xdl"
+    native = edit / "native.xum"
     plain = (edit / path.name).read_text()
-    monitored(xdl, path, plain, native.read_text())
+    monitored(xumi, path, plain, native.read_text())
 
     cases = {}
     for name, (symbols, alarms, first) in THERMAL.items():
         rows = list(thermal(symbols))
-        equal(name, simulate(xdl, path, rows), list(thermal_trace(rows)))
-        start = grade(xdl, explicit, rows)
-        equal((name, "before edit"), grade(xdl, native, rows), start)
+        equal(name, simulate(xumi, path, rows), list(thermal_trace(rows)))
+        start = grade(xumi, explicit, rows)
+        equal((name, "before edit"), grade(xumi, native, rows), start)
         cases[name] = dict(start=start, expected=(len(alarms), first))
 
     edits = {}
-    answers = HERE / "answers"
+    answers = submitted(HERE / "answers")
     for arm, start in (("explicit", explicit), ("native", native)):
         drafts = sorted((answers / arm).glob("*" + start.suffix))
         require(1 <= len(drafts) <= 3, arm)
@@ -175,10 +176,10 @@ def thermal_edits(xdl, work):
             if arm == "native":
                 text = draft.read_text()
                 require(text.startswith(plain[:-2]), "changed the thermal relay")
-                monitored(xdl, path, plain, text)
+                monitored(xumi, path, plain, text)
             failures = {}
             for name, (symbols, *_) in THERMAL.items():
-                trial = grade(xdl, draft, list(thermal(symbols)))
+                trial = grade(xumi, draft, list(thermal(symbols)))
                 if trial != cases[name]["expected"]:
                     failures[name] = trial
             reports.append(dict(changes=changes(start, draft), failures=failures))
@@ -189,7 +190,7 @@ def thermal_edits(xdl, work):
         altered = work / ("short" + start.suffix)
         altered.write_text(mutated(drafts[-1].read_text(), old, new))
         # The fourth row pauses the clock; row five is the next enabled sample.
-        equal((arm, "short"), grade(xdl, altered, rows), (1, 5))
+        equal((arm, "short"), grade(xumi, altered, rows), (1, 5))
         altered.write_text(drafts[-1].read_text())
-        equal((arm, "restored"), grade(xdl, altered, rows), (1, None))
-    return dict(cases=cases, edits=edits, synthesis=synthesize(xdl, path))
+        equal((arm, "restored"), grade(xumi, altered, rows), (1, None))
+    return dict(cases=cases, edits=edits, synthesis=synthesize(xumi, path))

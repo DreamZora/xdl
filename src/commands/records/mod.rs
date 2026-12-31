@@ -1,4 +1,4 @@
-//! Field tables and instance slots stay external to XDL module scope.
+//! Field tables and instance slots stay external to Xumi module scope.
 mod catalog;
 mod plan;
 
@@ -9,12 +9,12 @@ use plan::Plan;
 use serde_json::Value;
 use std::{fs, process::ExitCode};
 
-const HELP: &str = "Usage: xdl records export CATALOG
-       xdl records codec CATALOG RECORD
-       xdl records connect CATALOG PLAN TEMPLATE --intent CONTRACT [OPTIONS]
-       xdl records check CATALOG PLAN SOURCE --intent CONTRACT [OPTIONS]
+const HELP: &str = "Usage: xumi records export CATALOG
+       xumi records codec CATALOG RECORD
+       xumi records connect CATALOG PLAN TEMPLATE --intent CONTRACT [OPTIONS]
+       xumi records check CATALOG PLAN SOURCE --intent CONTRACT [OPTIONS]
 Options: --lib FILE, --library KEY=FILE, --library-root DIR, -P NAME=VALUE, --image NAME=FILE
-export and check print JSON. codec and connect print ordinary XDL.
+export and check print JSON. codec and connect print ordinary Xumi.
 connect fills {{instance}} slots and checks the expanded caller before writing it.";
 
 fn read(path: &str) -> Result<String, String> {
@@ -30,7 +30,7 @@ struct Document<'a> {
 impl<'a> Document<'a> {
     fn load(path: &'a str) -> Result<Self, String> {
         let text = read(path)?;
-        let data = xdl::strict_json(&text).map_err(|e| format!("{path}: {e}"))?;
+        let data = xumi::strict_json(&text).map_err(|e| format!("{path}: {e}"))?;
         Ok(Self { path, text, data })
     }
 

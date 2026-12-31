@@ -6,8 +6,8 @@ from pathlib import Path
 import signal
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import decode, require
-from xdl_tools.project import encoded
+from xumi_tools.coverage import decode, require
+from xumi_tools.project import encoded
 from ..build import binary, identity
 from ...stage74edits.measure import finish, launch, timeout
 from ...stage83legacy import read

@@ -1,10 +1,10 @@
 # 分拣机：插入一级后，写入顺序有没有变？
 
-[原版](public/old.xdl)只有出口槽，[草稿](public/draft.xdl)在入口加了暂存槽。上升沿前 `offer & ready` 接收货物，`commit` 才把 `(receipt, chute)` 写入外部设备。拒收货物去 3 号槽。对照[公开输入](public/public.jsonl)：
+[原版](public/old.xum)只有出口槽，[草稿](public/draft.xum)在入口加了暂存槽。上升沿前 `offer & ready` 接收货物，`commit` 才把 `(receipt, chute)` 写入外部设备。拒收货物去 3 号槽。对照[公开输入](public/public.jsonl)：
 
 ```sh
 d=experiments/stage128/held
-target/release/xdl diff "$d/public/old.xdl" "$d/public/draft.xdl" \
+target/release/xumi diff "$d/public/old.xum" "$d/public/draft.xum" \
   --sim "$d/public/public.jsonl" --transaction commit:receipt,chute --json
 ```
 
@@ -14,7 +14,7 @@ target/release/xdl diff "$d/public/old.xdl" "$d/public/draft.xdl" \
 
 [题目摘要](../../through136/README.md)登记于 `8f665307`。出题会话在 2026-12-29 16:51:01 UTC 封存两版电路、修改题、[队列模型及隐藏输入](oracle.py)和[预检结果](baseline.json)，工具冻结于 `2a88b278` 后再迁移。预检用当时本机已有的 release 程序，未记录其构建修订。下述验收使用冻结修订的 debug 程序，原版与草稿重放及通用综合计数均与预检一致。
 
-模型按容量、接收时间和最早展示时间推进队列，独立于 XDL 的寄存器和 IR。先核对两版在共同激励下是否逐拍接收相同货物；复位时禁止发货和写入，清除在途项。每档 113 拍，接收 54 件、取消 3 件、实际写入 51 件。隐藏输入增加一次停顿，第 2 笔写入从旧版第 6 拍变为草稿第 10 拍，`(0, 2)` 被换成 `(2^W−1, 3)`。两份修复均恢复顺序，所有 51 笔写入时间仍不同，不能按固定一拍平移。
+模型按容量、接收时间和最早展示时间推进队列，独立于 Xumi 的寄存器和 IR。先核对两版在共同激励下是否逐拍接收相同货物；复位时禁止发货和写入，清除在途项。每档 113 拍，接收 54 件、取消 3 件、实际写入 51 件。隐藏输入增加一次停顿，第 2 笔写入从旧版第 6 拍变为草稿第 10 拍，`(0, 2)` 被换成 `(2^W−1, 3)`。两份修复均恢复顺序，所有 51 笔写入时间仍不同，不能按固定一拍平移。
 
 | W | 草稿错写 / 51 | 原版 FF / 组合单元 | 草稿 FF / 组合单元 | 两份修复各自 FF / 组合单元 |
 | --- | ---: | ---: | ---: | ---: |
@@ -37,9 +37,9 @@ target/release/xdl diff "$d/public/old.xdl" "$d/public/draft.xdl" \
 
 ## 复测
 
-上方公开命令只需 `xdl` 和所列输入。完整[验收](check.py)另需 Linux x86-64、bubblewrap、Python 3.11+、Icarus 和 vvp 12.0、Yosys 0.52。宿主生成输入、核对引脚与工具报告；隔离重放不挂载 Python、仓库或全局缓存。
+上方公开命令只需 `xumi` 和所列输入。完整[验收](check.py)另需 Linux x86-64、bubblewrap、Python 3.11+、Icarus 和 vvp 12.0、Yosys 0.52。宿主生成输入、核对引脚与工具报告；隔离重放不挂载 Python、仓库或全局缓存。
 
 ```sh
-cargo build --locked --release --bin xdl
-python3 -B -m experiments.stage128.held.check target/release/xdl
+cargo build --locked --release --bin xumi
+python3 -B -m experiments.stage128.held.check target/release/xumi
 ```

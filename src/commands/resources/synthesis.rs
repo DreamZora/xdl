@@ -15,7 +15,7 @@ impl Work {
             .duration_since(SystemTime::UNIX_EPOCH)
             .map_err(|e| e.to_string())?;
         let path = std::env::temp_dir().join(format!(
-            "xdl-cost-{}-{}",
+            "xumi-cost-{}-{}",
             std::process::id(),
             stamp.as_nanos()
         ));

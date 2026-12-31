@@ -1,6 +1,6 @@
 # 第 148 阶段：多路轮选、按号分发与成组交付
 
-**共享一个接收端用 `arbitrate`；只投给一个目的用 `route`；每路都到齐才输出用 `join_many`。** 这三个组件都按编号传同类型数据。对比[派工与回执](../experiments/stage148arb/dispatch.xdl)和[带符号采样](../experiments/stage148arb/audio.xdl)：前者先仲裁再分发，另将确认成组交付；后者先分发再收齐，另用一个端口轮流上报告警。
+**共享一个接收端用 `arbitrate`；只投给一个目的用 `route`；每路都到齐才输出用 `join_many`。** 这三个组件都按编号传同类型数据。对比[派工与回执](../experiments/stage148arb/dispatch.xum)和[带符号采样](../experiments/stage148arb/audio.xum)：前者先仲裁再分发，另将确认成组交付；后者先分发再收齐，另用一个端口轮流上报告警。
 
 [六拍入口和复测](../experiments/stage148arb/README.md)使用显式的 `trial.arb` 库根。本页记录第一、二轮，判据 `02ae5561`，冻结组件 `33ec2e65`，[独立模型](../experiments/stage148arb/oracle.py) `bb5dda67`，工程与检查器 `310702c1`。正式收录按各组件的保留题和独立修改分别决定。
 
@@ -16,7 +16,7 @@
 
 以下取自采样工程。每条有效样本带通道号，允许乱序输入，但每帧各通道恰送一次。若串行源在一帧内先后送两次同一通道，第二次可能因槽满而阻塞，余下通道无法到齐。没有这项保证时，应当先做分流排队或采用能识别缺项的工程策略。
 
-```xdl
+```xumi
 inst select = arb.route[T = sint[W], N = N](
     index = channel_id, src.valid = valid, src.data = sample)
 inst assemble = arb.join_many[T = sint[W], N = N](
@@ -24,9 +24,9 @@ inst assemble = arb.join_many[T = sint[W], N = N](
 connect select.dst -> assemble.src
 ```
 
-- [arbitrate](../experiments/stage148arb/lib/trial/arbitrate.xdl)：`src: Ports → dst: Link`。组合直通，另输出 `grant: uint[N]`，无请求时为零、有请求时独热。复位后从低位起找；阻塞时保持选择，交付后从下一路起找。请求在握手前须保持有效和载荷不变。上游仅在该路选中且下游就绪时收到 ready，空闲时所有 ready 为零。持续请求最多被其他路抢先交付 N−1 次，若下游不响应则不保证等待拍数。优先级掩码声明 N 位寄存器；数据选择链随 N 增长。
-- [route](../experiments/stage148arb/lib/trial/route.xdl)：`src: Link → dst: Ports`。纯组合，不缓存。额外输入 `index: uint[$uint_bits(N - 1)]`；即使 N=1，索引仍有一位。有效输入只向对应目的给出有效数据；有请求而编号越界时 `miss=1`、有效掩码与上游 ready 都为零。正常握手前，数据与编号均要保持。源不可等待 ready 才给 valid，否则可能形成等待环。无效目的的数据归零。
-- [join_many](../experiments/stage148arb/lib/trial/join_many.xdl)：`src: Ports → dst: Group`。声明 N×(B+1) 位，存每路数据和占用位。不直通，最后一项被接受后下一拍开始可交付。每个空位自行就绪；整组交付的同沿可换入部分或全部新项。未到齐时输出为零。不能按标签匹配、跳过缺项或自动补零。
+- [arbitrate](../experiments/stage148arb/lib/trial/arbitrate.xum)：`src: Ports → dst: Link`。组合直通，另输出 `grant: uint[N]`，无请求时为零、有请求时独热。复位后从低位起找；阻塞时保持选择，交付后从下一路起找。请求在握手前须保持有效和载荷不变。上游仅在该路选中且下游就绪时收到 ready，空闲时所有 ready 为零。持续请求最多被其他路抢先交付 N−1 次，若下游不响应则不保证等待拍数。优先级掩码声明 N 位寄存器；数据选择链随 N 增长。
+- [route](../experiments/stage148arb/lib/trial/route.xum)：`src: Link → dst: Ports`。纯组合，不缓存。额外输入 `index: uint[$uint_bits(N - 1)]`；即使 N=1，索引仍有一位。有效输入只向对应目的给出有效数据；有请求而编号越界时 `miss=1`、有效掩码与上游 ready 都为零。正常握手前，数据与编号均要保持。源不可等待 ready 才给 valid，否则可能形成等待环。无效目的的数据归零。
+- [join_many](../experiments/stage148arb/lib/trial/join_many.xum)：`src: Ports → dst: Group`。声明 N×(B+1) 位，存每路数据和占用位。不直通，最后一项被接受后下一拍开始可交付。每个空位自行就绪；整组交付的同沿可换入部分或全部新项。未到齐时输出为零。不能按标签匹配、跳过缺项或自动补零。
 - `arbitrate` 与 `join_many` 用上升沿、同步高复位，复位优先于传输，复位时清除状态、取消未交付的槽。复位不屏蔽组合引脚，按非复位沿前的 `valid & ready` 计交付。三件组件均不切断反压路径。已有双路 `stream.merge` 的 ready 在空闲时可跟随下游，不能把两套引脚逐位视为相同。
 
 ## 首个失败和恢复
@@ -55,4 +55,4 @@ connect select.dst -> assemble.src
 | 采样 5 / 9 | 55 / 203 / 15 | 55 / 248 / 15 | 55 / 203 / 15 |
 | 采样 3 / 65 | 201 / 451 / 11 | 201 / 646 / 11 | 201 / 451 / 11 |
 
-派工输出在引脚上可见，未选目的的数据必须清零。采样的分路只给组帧器使用，组帧器本来就只在本路接受时写入。`connect` 同时传递已清零的数据，后三档各多了 N×W 个组合单元。[直送版](../experiments/stage148arb/direct_data/audio.xdl)只从路由接有效位和握手，另用 `Lanes(repeat(as_uint(sample), N))` 将同一样本接到所有数据输入。五档相同独立预期通过；上表三档回到[手写版](../experiments/stage148arb/plain/audio.xdl)成本，代价是要分别维护选通与数据的接线。不能据此去掉分路组件的公开输出清零。
+派工输出在引脚上可见，未选目的的数据必须清零。采样的分路只给组帧器使用，组帧器本来就只在本路接受时写入。`connect` 同时传递已清零的数据，后三档各多了 N×W 个组合单元。[直送版](../experiments/stage148arb/direct_data/audio.xum)只从路由接有效位和握手，另用 `Lanes(repeat(as_uint(sample), N))` 将同一样本接到所有数据输入。五档相同独立预期通过；上表三档回到[手写版](../experiments/stage148arb/plain/audio.xum)成本，代价是要分别维护选通与数据的接线。不能据此去掉分路组件的公开输出清零。

@@ -1,14 +1,14 @@
 # 第 136 阶段：从一次编辑到解包验证
 
-**开发版 `d2fe2bf1` 只需一个 `xdl`，就能构建工程、执行验证、比较两版电路并提供编辑器服务。** 标准库使用显式目录，扩展任务使用审阅过的包。普通检查、仿真和四种硬件输出不需要 Python、Scala 或外部 EDA。工作区旧工具的 [26 项命令迁移](python-independence.md)按操作列出依赖、故障和复测组。
+**开发版 `d2fe2bf1` 只需一个 `xdl`（现名 `xumi`），就能构建工程、执行验证、比较两版电路并提供编辑器服务。** 标准库使用显式目录，扩展任务使用审阅过的包。普通检查、仿真和四种硬件输出不需要 Python、Scala 或外部 EDA。工作区旧工具的 [26 项命令迁移](python-independence.md)按操作列出依赖、故障和复测组。
 
 从仓库根先试一次带仲裁、缓存和广播的握手，再看两个时钟域如何传递同一条记录：
 
 ```sh
-cargo build --release --locked --bin xdl
-x=target/release/xdl
-"$x" examples/std/dispatch.xdl --library-root stdlib --sim examples/std/dispatch.jsonl
-"$x" experiments/stage136/xdl/framed/Trial.xdl --events experiments/stage136/xdl/pair.jsonl
+cargo build --release --locked --bin xumi
+x=target/release/xumi
+"$x" examples/std/dispatch.xum --library-root stdlib --sim examples/std/dispatch.jsonl
+"$x" experiments/stage136/xumi/framed/Trial.xum --events experiments/stage136/xumi/pair.jsonl
 ```
 
 第一例检查 9 拍，执行端与审计端分开确认。第二例检查 23 个事件；两笔数据同为 165，标签、错误位和尾标不同。只查数据会漏掉两笔的标志互换。
@@ -19,7 +19,7 @@ x=target/release/xdl
 
 ```sh
 d=experiments/through136/encoder
-"$x" diff "$d/before.xdl" "$d/after.xdl" --sim "$d/vectors.jsonl" --json
+"$x" diff "$d/before.xum" "$d/after.xum" --sim "$d/vectors.jsonl" --json
 ```
 
 同一个 `diff` 请求还可追加综合、等价和物理选项。用两侧已展开的设计执行[合并验收](../experiments/through136/compare.py)，结果如下：
@@ -34,11 +34,11 @@ d=experiments/through136/encoder
 
 把新版右移量从 1 改成 2，触发器位数仍在预算内。设计内的 `boundary` 断言与行为差异都在**第 4 拍沿后**检出应为 12、实为 10，求解器也给出反例。故障包在不重新执行外部工具时复现同一首差。恢复源码、把预算上限从 8 改成 7，行为匹配，`synthesis.status` 为 `exceeded`，退出 2。恢复预算后五项结果可在一份 JSON 中查看。
 
-**用于 CI 时，判断请求的那一层。** 比较成功可以有差异或反例；要把等价反例当成失败可直接用 `xdl verify OLD --equiv NEW --yosys PATH`。综合预算返回 2～5，[按原因区分](stage-129.md#将规则用于-ci)；物理超限返回 1，若同时有综合预算状态，以后者的具体退出码为准。遇到不兼容的设计或无效输入，先读诊断，不接受缺失的结果。
+**用于 CI 时，判断请求的那一层。** 比较成功可以有差异或反例；要把等价反例当成失败可直接用 `xumi verify OLD --equiv NEW --yosys PATH`。综合预算返回 2～5，[按原因区分](stage-129.md#将规则用于-ci)；物理超限返回 1，若同时有综合预算状态，以后者的具体退出码为准。遇到不兼容的设计或无效输入，先读诊断，不接受缺失的结果。
 
 ## 跨层修改怎样算通过
 
-[四语言记录器](stage-136-compare.md)把 8 位数据升级为含标签、错误位和尾标的 16 位记录，经过缓存、仲裁、流水、异步 FIFO 和输出存储。四份首稿均保持握手顺序和逐拍延迟：保留轨迹接受 508 笔，交付 472 笔，复位取消 36 笔，最终无积压。四份实现均多 56 位触发器。XDL 在 HX8K 上需要 195 个 LC 和全部 8 个全局缓冲；原放置方法有失败种子，统一改用 SA 后三种子均布通。
+[四语言记录器](stage-136-compare.md)把 8 位数据升级为含标签、错误位和尾标的 16 位记录，经过缓存、仲裁、流水、异步 FIFO 和输出存储。四份首稿均保持握手顺序和逐拍延迟：保留轨迹接受 508 笔，交付 472 笔，复位取消 36 笔，最终无积压。四份实现均多 56 位触发器。Xumi 在 HX8K 上需要 195 个 LC 和全部 8 个全局缓冲；原放置方法有失败种子，统一改用 SA 后三种子均布通。
 
 [整帧对照](stage-136-compare.md#同一条记录只维护一份位序)是收卷后的改进。只调整声明里的字段顺序，手切位段版在原生事件 40 读错，整帧版通过 6,240 个事件和 3,120 步 SV 对照。两者均为 140 位触发器、113 个 LUT4。这个方法适用于双方都由同一声明生成的内部边界，不能替外部协议决定编码。
 

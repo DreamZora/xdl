@@ -12,9 +12,9 @@ use crate::{read_source, vectors, DesignArgs, Files};
 use num_traits::One;
 use serde_json::{json, Map, Value};
 use std::process::ExitCode;
-use xdl::sim::{Sample, SimulationPlan, Values};
+use xumi::sim::{Sample, SimulationPlan, Values};
 
-const HELP: &str = "Usage: xdl bench SOURCE --plan PLAN.toml [--shrink | --replay REPORT.json]
+const HELP: &str = "Usage: xumi bench SOURCE --plan PLAN.toml [--shrink | --replay REPORT.json]
        [--engine interpreter|orc] [-P NAME=VALUE] [--lib FILE] [--library-root DIR]
 Drive one synchronous design from a seeded TOML plan. The first row resets
 the design. A phase may read prev.PIN; score and cross use in.PIN, before.PIN
@@ -66,7 +66,7 @@ impl Outcome {
 impl<'a> Bench<'a> {
     pub(super) fn bind(
         files: &'a Files,
-        build: &'a xdl::project::Build,
+        build: &'a xumi::project::Build,
         text: &str,
         path: &str,
         orc: bool,
@@ -100,7 +100,7 @@ impl<'a> Bench<'a> {
         &self,
         selected: &[usize],
         record: bool,
-        mut sample: impl FnMut(&Values) -> xdl::Result<Sample>,
+        mut sample: impl FnMut(&Values) -> xumi::Result<Sample>,
     ) -> Result<Outcome, String> {
         let plan = &self.plan;
         let mut result = Outcome {
@@ -215,7 +215,7 @@ impl<'a> Bench<'a> {
             None
         };
         let mut report = original.report(&self.plan);
-        report["format"] = json!("xdl-bench-v1");
+        report["format"] = json!("xumi-bench-v1");
         report["engine"] = json!(if self.orc { "orc" } else { "interpreter" });
         report["seed"] = json!(self.plan.seed);
         if let Some(reduced) = reduced {

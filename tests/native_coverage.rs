@@ -5,7 +5,7 @@ use std::path::PathBuf;
 use std::process::{Command, Output};
 
 const CONTRACT: &str = r#"
-format = "xdl-coverage-v1"
+format = "xumi-coverage-v1"
 top = "T"
 cells = { FF = 2 }
 [model]
@@ -49,7 +49,7 @@ fn report() -> Value {
 struct Fixture(PathBuf);
 impl Fixture {
     fn new(name: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!("xdl-coverage {name} {}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("xumi-coverage {name} {}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         fs::write(dir.join("plan.toml"), CONTRACT).unwrap();
         let design = json!({
@@ -78,7 +78,7 @@ impl Fixture {
 
     fn run(&self, report: &str, flags: &[&str]) -> Output {
         fs::write(self.0.join("report.json"), report).unwrap();
-        Command::new(env!("CARGO_BIN_EXE_xdl"))
+        Command::new(env!("CARGO_BIN_EXE_xumi"))
             .env_clear()
             .current_dir(&self.0)
             .args([

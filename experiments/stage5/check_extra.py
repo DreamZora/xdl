@@ -65,7 +65,7 @@ def main():
     for target in ("sv", "v"):
         check_concat(compiler, target)
         for name, params, vectors in cases:
-            path = Path("examples") / name / "next.xdl"
+            path = Path("examples") / name / "next.xum"
             verify(compiler, target, (ROOT / path).read_text(), params, vectors,
                    suite.pin_contract(name, params))
         nested = 0

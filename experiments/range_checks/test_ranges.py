@@ -6,7 +6,7 @@ import subprocess
 import sys
 from unittest import TestCase
 
-from xdl_tools.ranges import check
+from xumi_tools.ranges import check
 
 
 def graph(op="+%", *, intermediate=False):
@@ -27,7 +27,7 @@ def graph(op="+%", *, intermediate=False):
     if intermediate:
         result = add("slice", result, low=1, width=2)
     signals["out"] = dict(role="output", width=nodes[result]["width"], drive=result)
-    return dict(format="xdl-ir-v1", source="demo.xdl", module="Demo",
+    return dict(format="xumi-ir-v1", source="demo.xum", module="Demo",
                 parameters={}, nodes=nodes, signals=signals)
 
 
@@ -108,7 +108,7 @@ class Ranges(TestCase):
 
     def test_cli(self):
         def run(*args, data=None):
-            return subprocess.run([sys.executable, "-m", "xdl_tools.ranges", "-", "out", *args],
+            return subprocess.run([sys.executable, "-m", "xumi_tools.ranges", "-", "out", *args],
                                   capture_output=True, text=True, cwd=Path(__file__).resolve().parents[2],
                                   input=json.dumps(graph()) if data is None else data, timeout=5)
 

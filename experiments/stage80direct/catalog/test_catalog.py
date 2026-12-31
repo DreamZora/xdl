@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from ...stage86edits import RC2
 from .. import ORIGINAL, prepare, prepare_snapshot
 from . import HERE, LIBS, vectors

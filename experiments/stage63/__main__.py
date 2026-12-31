@@ -47,9 +47,9 @@ def compare(command, out, top, scenario):
     work.mkdir(parents=True)
     buffered = top == "BufferedMeter"
     project = Path("examples/stage64") if buffered else DESIGN
-    task = [*command, project/(top+".xdl"), "--lib", DESIGN/"Toggle.xdl"]
+    task = [*command, project/(top+".xum"), "--lib", DESIGN/"Toggle.xum"]
     if buffered:
-        task.extend(["--lib", project/"EventQueue.xdl"])
+        task.extend(["--lib", project/"EventQueue.xum"])
 
     def save(name, text):
         path = work/name
@@ -66,8 +66,8 @@ def compare(command, out, top, scenario):
         invoke([*call, "--verify-report", directory/"report.json"], status)
         return read(directory, "report.json")
 
-    old = project/"budgets.xdlt"
-    new = EXAMPLES/("buffered.xdlt" if buffered else "budgets.xdlt")
+    old = project/"budgets.xumt"
+    new = EXAMPLES/("buffered.xumt" if buffered else "budgets.xumt")
     source = project/("reviewed.toml" if scenario == "reviewed" else "related.toml")
     scene = source.read_text()
     separate, _, resets = scene.partition("[resets.tx_rst]")
@@ -76,7 +76,7 @@ def compare(command, out, top, scenario):
         scene = scene.replace('max_ns = "0.2"', 'max_ns = "10"', 1)
         source = save("late.toml", scene)
         data = data.replace("max 0.2ns", "max 10ns", 1)
-        new = save("late.xdlt", data)
+        new = save("late.xumt", data)
     clean = save("relation.toml", separate)
     status = 1 if scenario == "late" else 0
     original = run("original", old, source, status)
@@ -102,7 +102,7 @@ def compare(command, out, top, scenario):
     if scenario == "related":
         # Keep one budget in the original scene. It must not override an
         # explicit declaration on the other pin, even with equal values.
-        partial = save("one.xdlt", "".join(
+        partial = save("one.xumt", "".join(
             line for line in data.splitlines(keepends=True) if "reset rx_rst " not in line))
         other = save("one.toml", separate+"[resets.rx_rst]"+resets.partition("[resets.rx_rst]")[2])
         equivalent(run("mixed", partial, other))
@@ -133,9 +133,9 @@ def main():
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
     args.out.mkdir(parents=True)
-    lock = args.out/"xdl.lock"
+    lock = args.out/"xumi.lock"
     invoke([args.compiler, "--extension", PKG, "--emit", "extension-lock", "-o", lock])
-    command = [sys.executable, "-m", "xdl_tools", "extensions", "--extension", PKG, "--locked", lock,
+    command = [sys.executable, "-m", "xumi_tools", "extensions", "--extension", PKG, "--locked", lock,
                "--run", "ihp.sg13g2:dual", "--", "--compiler", args.compiler, "--liberty", args.liberty]
     with ThreadPoolExecutor(3) as pool:
         jobs = [pool.submit(compare, command, args.out, top, scenario)

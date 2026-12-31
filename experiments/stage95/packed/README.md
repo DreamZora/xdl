@@ -1,6 +1,6 @@
 # 现行编译器的补码端口检查
 
-用纯 XDL 在乘法器和阈值判定器之间保存补码的来源。乘法器输入 X 是 W 位补码，
+用纯 Xumi 在乘法器和阈值判定器之间保存补码的来源。乘法器输入 X 是 W 位补码，
 系数为 2 位补码，输出为 W+2 位全积。与同宽补码阈值比较，严格大于才通过。
 另输出负号与原始位型。无状态，W 为正整数。W=3 时，7 与 1 的全积为 −1，
 输出位型 31，但不通过阈值 0。故意改成显式无符号比较必须暴露该差异。
@@ -20,7 +20,7 @@
 [当前示例](../../../examples/signed/)使用原生 `sint`。从仓库根运行，使用 Python 3.11+、Icarus 12 和 Yosys 0.52。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 python3 -m experiments.stage95.packed --compiler "$x" > target/packed.json
 diff -u experiments/stage95/packed/results.json target/packed.json
 ```

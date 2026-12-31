@@ -52,9 +52,9 @@ def timed(binary, mode, case, files, fault):
         work = Path(tmp)
         for name, data in files.items():
             (work / name).write_bytes(data)
-        (work / "input.xdl").write_text(source)
+        (work / "input.xum").write_text(source)
         start = perf_counter_ns()
-        result = subprocess.run([binary, "input.xdl", *args], cwd=work, env={"PATH": ""},
+        result = subprocess.run([binary, "input.xum", *args], cwd=work, env={"PATH": ""},
                                 capture_output=True, text=True, timeout=15)
         if mode == "sim" and fault:
             verify_fault(case, result)

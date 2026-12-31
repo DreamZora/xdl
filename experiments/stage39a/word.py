@@ -21,15 +21,15 @@ def load(work, phase):
 
 
 def locations(work, design, mode, writes):
-    """The map, actual wire widths, RTLIL lines and XDL token spans must agree."""
-    inputs = (work/"Ram.xdl").read_text().splitlines()
+    """The map, actual wire widths, RTLIL lines and Xumi token spans must agree."""
+    inputs = (work/"Ram.xum").read_text().splitlines()
     output = (work/"source").read_text().splitlines()
     netmap = json.loads((work/"netmap.json").read_bytes())
     unit = netmap["definitions"]["Ram"]
     bank = unit["memories"]["cells"]
     direct = unit["netlists"]["rtlil"]
-    require(netmap["format"] == "xdl-netmap-v1"
-            and netmap["sources"] == {"Ram.xdl": digest(work/"Ram.xdl")}
+    require(netmap["format"] == "xumi-netmap-v1"
+            and netmap["sources"] == {"Ram.xum": digest(work/"Ram.xum")}
             and netmap["images"] == {"DATA": digest(work/"data.hex")}
             and netmap["outputs"]["rtlil"] == dict(lines=len(output), sha256=digest(work/"source"))
             and (bank["address_width"], bank["depth"], bank["width"]) == (8, 256, 16)
@@ -40,7 +40,7 @@ def locations(work, design, mode, writes):
     def token(obj, entry):
         pos = entry["source"]
         row, begin, end = (pos[k] for k in ("line", "column", "end_column"))
-        require(obj["attributes"]["src"] == f"Ram.xdl:{row}.{begin}-{row}.{end}",
+        require(obj["attributes"]["src"] == f"Ram.xum:{row}.{begin}-{row}.{end}",
                 "wrong source span")
         return inputs[row-1][begin-1:end-1]
 
@@ -119,7 +119,7 @@ def forwarding(raw):
         return [c["connections"] for c in raw["cells"].values() if c["type"] == kind]
 
     def named(name):
-        return raw["netnames"][f"xdl$cells$ram${name}_q"]["bits"]
+        return raw["netnames"][f"xumi$cells$ram${name}_q"]["bits"]
 
     ram, = pins("$mem_v2")
     same, = pins("$eq")

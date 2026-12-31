@@ -38,13 +38,13 @@ def history(directory):
         (directory / stage).mkdir()
     for lang, (original, condition, flip) in MUTATIONS.items():
         name = FILES[lang]
-        folder = HERE if lang == "xdl" else HERE / lang
+        folder = HERE if lang == "xumi" else HERE / lang
         source = (folder / original).read_text().split("object Generate")[0]
         line, = [s for s in source.splitlines() if condition in s]
         solution = source.replace(line, "// BEGIN order\n" + line + "\n// END order")
         (directory / "solution" / name).write_text(solution)
         (directory / "start" / name).write_text(solution.replace(condition, flip))
-        flag = "TAG_MSB" if lang in ("xdl", "veryl") else "tagMsb"
+        flag = "TAG_MSB" if lang in ("xumi", "veryl") else "tagMsb"
         mismatch = condition.replace(flag, "true")
         (directory / "mutant" / name).write_text(solution.replace(condition, mismatch))
     (directory / "task.md").write_text((HERE / "README.md").read_text().split("## 复测")[0])
@@ -70,7 +70,7 @@ def exercise(root, origin, job):
     assert "// BEGIN order" in call("open")
     assert "module tb;" in call("more", "public.sv")
     assert "// END order" in call("more", "source")
-    if job["lang"] == "xdl":
+    if job["lang"] == "xumi":
         draft.write_text(draft.read_text() + "\n")
         assert "只能改标记" in call("submit")
     if job["lang"] == "spinal":
@@ -81,12 +81,12 @@ def exercise(root, origin, job):
     assert "结束" in call("submit")
 
 
-def run(xdl, cache, work):
+def run(xumi, cache, work):
     suite = work / "suite"
     folder = suite / "published" / "history"
     history(folder)
     root, out = work / "packets", work / "archive"
-    prepare(xdl, cache, suite, root, 4, practice=True)
+    prepare(xumi, cache, suite, root, 4, practice=True)
     jobs = json.loads((root / "manifest.json").read_text())["jobs"]
     prefix = [sys.executable, "-B", "-m", "experiments.paired_hdl"]
     with subprocess.Popen([*prefix, "serve", root], stdout=subprocess.PIPE, text=True) as service:
@@ -100,11 +100,11 @@ def run(xdl, cache, work):
         if service.wait():
             raise ValueError("judge exited before scoring")
     result = collect(root, out)["by_language"]
-    assert result["xdl"]["scope_errors"] == 1 and result["xdl"]["completed"] == 1
+    assert result["xumi"]["scope_errors"] == 1 and result["xumi"]["completed"] == 1
     assert result["chisel"]["false_accept"] == 1
     assert result["spinal"]["corrections"] == 1 and result["spinal"]["completed"] == 1
     assert result["veryl"]["first_verified"] == 1
-    replay(tools(xdl, cache), suite, out, 4)
+    replay(tools(xumi, cache), suite, out, 4)
     print("passed: scripted protocol rehearsal only (no independent sessions)")
 
 

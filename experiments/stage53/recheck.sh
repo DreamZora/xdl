@@ -2,7 +2,7 @@
 # Run from the project root with the original nextpnr-ice40 on PATH.
 set -eu
 if [ "$#" != 4 ]; then
-    echo "usage: sh $0 xdl hx1k-rebuild icestorm-repo patched-nextpnr-ice40" >&2
+    echo "usage: sh $0 xumi hx1k-rebuild icestorm-repo patched-nextpnr-ice40" >&2
     exit 2
 fi
 exe=$1
@@ -13,7 +13,7 @@ test -x "$exe" && test -x "$patched" && test -d "$hx" && test -d "$ice" || {
     echo "Check compiler, previous HX1K routes, IceStorm source and isolated nextpnr build." >&2
     exit 2
 }
-model="${XDL_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v"
+model="${XUMI_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v"
 mkdir -p target
 work=$(mktemp -d "$PWD/target/check53-XXXXXXXX")
 echo "$work"

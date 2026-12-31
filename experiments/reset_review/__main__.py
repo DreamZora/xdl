@@ -89,14 +89,14 @@ def review(work, compiler, quick, jobs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--quick", action="store_true", help="skip synthesis and Icarus replay")
     parser.add_argument("--rebuild", action="store_true", help="reassemble both ROMs with LLVM")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--save", type=Path)
     parser.add_argument("--compare", type=Path, help="compare observations and export hashes")
     opts = parser.parse_args()
-    with TemporaryDirectory(prefix="xdl-reset-") as folder:
+    with TemporaryDirectory(prefix="xumi-reset-") as folder:
         work = Path(folder)
         if opts.rebuild:
             fixture.rebuild(work)

@@ -15,7 +15,7 @@ from experiments.stage92.mask.replay import FORMATS, simulate
 from experiments.stage92.sharing.__main__ import cold, hot
 
 EXAMPLE = HISTORY / "examples/signed"
-TOP, LEAF = "threshold.xdl", "multiply.xdl"
+TOP, LEAF = "threshold.xum", "multiply.xum"
 SOURCES = {name: (EXAMPLE / name).read_text() for name in (TOP, LEAF)}
 COMPARE = "greater(result, Signed(raw = limit))"
 WORD = "uint[W + 2]"
@@ -165,7 +165,7 @@ def compare(work, exe, w):
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     exe = parser.parse_args().compiler.resolve(strict=True)
     with TemporaryDirectory() as tmp:
         root = Path(tmp)

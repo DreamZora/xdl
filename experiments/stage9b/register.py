@@ -1,4 +1,4 @@
-"""Real XDL replay, binding generation, control truth table and mapped fan-in."""
+"""Real Xumi replay, binding generation, control truth table and mapped fan-in."""
 from copy import deepcopy
 from hashlib import sha256
 import json

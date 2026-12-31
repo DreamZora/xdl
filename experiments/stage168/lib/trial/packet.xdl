@@ -1,3 +1,0 @@
-library packet {
-    export group_arbiter from "group_arbiter.xdl"
-}

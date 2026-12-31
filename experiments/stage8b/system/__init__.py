@@ -1,4 +1,4 @@
-"""Embed ordinary XDL storage beside each unmodified R4c and R6a.2 MCU."""
+"""Embed ordinary Xumi storage beside each unmodified R4c and R6a.2 MCU."""
 from dataclasses import dataclass
 from hashlib import sha256
 import json

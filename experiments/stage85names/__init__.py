@@ -1,4 +1,4 @@
-"""Read-only E_NAME experiment on one explicit, flat set of XDL modules."""
+"""Read-only E_NAME experiment on one explicit, flat set of Xumi modules."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -6,7 +6,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
-from xdl_tools.editor.syntax import IDENT, _tokens
+from xumi_tools.editor.syntax import IDENT, _tokens
 
 HERE = Path(__file__).resolve().parent
 
@@ -22,8 +22,8 @@ def check(condition, message):
 
 def inspect(exe, top, files, targets=()):
     """Recompile a snapshot from scratch, never read dependencies from the caller's tree."""
-    check(top in files and all(f and Path(f).name == f and f.endswith(".xdl") for f in files),
-          "pass unique .xdl basenames")
+    check(top in files and all(f and Path(f).name == f and f.endswith(".xum") for f in files),
+          "pass unique .xum basenames")
     request = dict(version=1, top=top, libs=[f for f in files if f != top], emit=list(targets))
     with TemporaryDirectory() as work:
         for name, text in files.items():

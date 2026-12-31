@@ -13,7 +13,7 @@ import signal
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns, sleep, time_ns
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..editor.test_server import LspClient
 from ..stage86accept import HOLDOUT
 from ..stage90reuse import CPU, INPUTS, LEAF, PROGRAM, ROUNDS, WORKSPACE, digest, tree, update
@@ -172,7 +172,7 @@ def window(compiler, index, quick=False):
 
 def identities():
     code = {p: tree(Path(p), "*.py") for p in (
-        "xdl_tools/editor", "xdl_tools/project", "experiments/stage90resident",
+        "xumi_tools/editor", "xumi_tools/project", "experiments/stage90resident",
         "experiments/stage90reuse", "experiments/stage86accept", "experiments/stage86projects",
         "experiments/editor", "experiments/stage90editor")}
     return dict(python=platform.python_version(), machine=platform.platform(), sources=code,

@@ -12,7 +12,7 @@
 
 ```sh
 python3 -m unittest discover -s experiments/n4b/control -t .
-python3 -m experiments.n4b.control --orc target/8b-orc/release/xdl --json /tmp/n4b-control.json
+python3 -m experiments.n4b.control --orc target/8b-orc/release/xumi --json /tmp/n4b-control.json
 ```
 
 [归档](results.json)中，控制窗口 308 拍覆盖全部 16 种写掩码、全部 8 种状态组合、先地址与先数据、同沿读旧值、失败后确认重启，以及同步复位撤销。状态组合包含真实主机不会发出的输入。120 个写应答中 103 个为 SLVERR，117 个读应答中 10 个为 SLVERR。解释器、ORC、四种导出各自综合前后核对了相同向量。映射后 137 个触发器，116 个输入位到 75 个输出位之间没有组合直通路径。七处控制源码故障均在上述路径定位到预期首差。

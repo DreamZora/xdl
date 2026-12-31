@@ -1,0 +1,134 @@
+{
+  "dependencies": [
+    "capture",
+    "storage"
+  ],
+  "format": "xumi-lock-v1",
+  "packages": {
+    "capture": {
+      "bindings": [
+        {
+          "column": 8,
+          "key": "sample.codec",
+          "library": "SampleFormat",
+          "line": 1,
+          "local": "Format",
+          "path": "codec/entry.xum",
+          "source": "capture/Capture.xum"
+        }
+      ],
+      "dependencies": [],
+      "imports": {
+        "codec/ByteMask.xum": {
+          "key": "sample.codec",
+          "kind": "module",
+          "library": "SampleFormat",
+          "name": "ByteMask",
+          "public": false
+        },
+        "codec/Pack.xum": {
+          "key": "sample.codec",
+          "kind": "module",
+          "library": "SampleFormat",
+          "name": "Pack",
+          "public": true
+        },
+        "codec/Unpack.xum": {
+          "key": "sample.codec",
+          "kind": "module",
+          "library": "SampleFormat",
+          "name": "Unpack",
+          "public": true
+        },
+        "codec/entry.xum": {
+          "key": "sample.codec",
+          "kind": "library",
+          "library": "SampleFormat",
+          "name": "SampleFormat",
+          "public": true
+        }
+      },
+      "libraries": {
+        "sample.codec": {
+          "path": "codec/entry.xum",
+          "sha256": "ada8f17320be40ddb35562ab50b55e8a1a405635f36422869730db4fea78b921",
+          "used": true
+        }
+      },
+      "path": "capture/xumi.toml",
+      "sha256": {
+        "capture/Capture.xum": "49006427acee7b7640b7e1dc5559a1cf9e5e353bf9966689994fa8c6e4dfdf13",
+        "capture/xumi.toml": "34f395ab412712cfed0f219424a384f2d72e27c2384becf2cec768ce468c803d",
+        "codec/ByteMask.xum": "29acff785e2b2d9e031837f0bf99af3e63d2e31635101859ce455a0ce89acd2f",
+        "codec/Pack.xum": "6ee3084a7c02ff8a09031cf07790fd0ff837de74308f0bfb882afb93dc14f9fe",
+        "codec/Unpack.xum": "f047406f432d177aaa11e907a2ed6dac987399eac16f6a9fd4b24124daafc4f0",
+        "codec/entry.xum": "ada8f17320be40ddb35562ab50b55e8a1a405635f36422869730db4fea78b921"
+      },
+      "top": "Capture",
+      "version": "1.0.0"
+    },
+    "storage": {
+      "bindings": [
+        {
+          "column": 8,
+          "key": "sample.codec",
+          "library": "SampleFormat",
+          "line": 1,
+          "local": "codec",
+          "path": "codec/entry.xum",
+          "source": "storage/Latest.xum"
+        }
+      ],
+      "dependencies": [],
+      "imports": {
+        "codec/ByteMask.xum": {
+          "key": "sample.codec",
+          "kind": "module",
+          "library": "SampleFormat",
+          "name": "ByteMask",
+          "public": false
+        },
+        "codec/Pack.xum": {
+          "key": "sample.codec",
+          "kind": "module",
+          "library": "SampleFormat",
+          "name": "Pack",
+          "public": true
+        },
+        "codec/Unpack.xum": {
+          "key": "sample.codec",
+          "kind": "module",
+          "library": "SampleFormat",
+          "name": "Unpack",
+          "public": true
+        },
+        "codec/entry.xum": {
+          "key": "sample.codec",
+          "kind": "library",
+          "library": "SampleFormat",
+          "name": "SampleFormat",
+          "public": true
+        }
+      },
+      "libraries": {
+        "sample.codec": {
+          "path": "codec/entry.xum",
+          "sha256": "ada8f17320be40ddb35562ab50b55e8a1a405635f36422869730db4fea78b921",
+          "used": true
+        }
+      },
+      "path": "storage/xumi.toml",
+      "sha256": {
+        "codec/ByteMask.xum": "29acff785e2b2d9e031837f0bf99af3e63d2e31635101859ce455a0ce89acd2f",
+        "codec/Pack.xum": "6ee3084a7c02ff8a09031cf07790fd0ff837de74308f0bfb882afb93dc14f9fe",
+        "codec/Unpack.xum": "f047406f432d177aaa11e907a2ed6dac987399eac16f6a9fd4b24124daafc4f0",
+        "codec/entry.xum": "ada8f17320be40ddb35562ab50b55e8a1a405635f36422869730db4fea78b921",
+        "storage/Latest.xum": "20903af8301248313bfbb0986daf352081a684c0b1d3f634416a8b3470a29bb7",
+        "storage/xumi.toml": "c820fd54017444e12ba2fb1b3b3cb9ed42b997b52dabde10e0f49b1a0be75126"
+      },
+      "top": "Latest",
+      "version": "1.0.0"
+    }
+  },
+  "target": null
+}

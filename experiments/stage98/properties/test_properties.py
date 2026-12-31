@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
-from xdl_tools.observe import Difference, points
+from xumi_tools.observe import Difference, points
 
 from .checks import admission, attribution, debt, grants, stable
 from .mutations import FAULTS

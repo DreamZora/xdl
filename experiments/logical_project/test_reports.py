@@ -4,7 +4,7 @@ import json
 import os
 import unittest
 
-from xdl_tools.project import build, resolve
+from xumi_tools.project import build, resolve
 from .test_project import COMPILER, REFERENCE, WorkspaceCase
 
 
@@ -27,8 +27,8 @@ class Reports(WorkspaceCase):
         self.assertEqual(len(inputs["sources"]), 11)
         self.assertEqual(len(inputs["bindings"]), 4)
         self.assertEqual(initial["estimate"], explicit["estimate"])
-        self.assertEqual(inputs["libraries"]["basic.ops"], "normal/ops.xdl")
-        self.assertEqual(explicit["inputs"]["libraries"]["basic.ops"], str(self.root / "normal/ops.xdl"))
+        self.assertEqual(inputs["libraries"]["basic.ops"], "normal/ops.xum")
+        self.assertEqual(explicit["inputs"]["libraries"]["basic.ops"], str(self.root / "normal/ops.xum"))
         old = self.work / "resources.json"
         old.write_text(json.dumps(initial))
         self.switch()
@@ -38,10 +38,10 @@ class Reports(WorkspaceCase):
         compared = self.cli("resources", self.path, "--compare", old)
         self.assertEqual(compared["comparison"]["inputs"]["libraries"], ["basic.ops"])
         self.assertTrue(compared["comparison"]["inputs"]["project_changed"])
-        self.assertEqual(compared["inputs"]["libraries"]["basic.ops"], "alternate/ops.xdl")
+        self.assertEqual(compared["inputs"]["libraries"]["basic.ops"], "alternate/ops.xum")
 
     def test_export_and_override_rejection(self):
-        args = ["--target", REFERENCE / "xdl.toml", "--export-only"]
+        args = ["--target", REFERENCE / "xumi.toml", "--export-only"]
         raw = self.raw_args()
         self.cli("timing", *raw, *args, "--out", self.work / "raw")
         self.cli("timing", self.path, *args, "--out", self.work / "prior")
@@ -52,19 +52,19 @@ class Reports(WorkspaceCase):
         self.assertEqual((self.work / "raw/design.sdc").read_bytes(),
                          (self.work / "prior/design.sdc").read_bytes())
         for tool, extra in (("timing", [*args, "--out", self.work / "override"]), ("resources", [])):
-            self.cli(tool, self.path, *extra, "--library", "common.pack=other.xdl", failure="E_INPUT")
-            self.cli(tool, *raw, *extra, "--library", "common.pack=other.xdl", failure="E_LIBRARY")
+            self.cli(tool, self.path, *extra, "--library", "common.pack=other.xum", failure="E_INPUT")
+            self.cli(tool, *raw, *extra, "--library", "common.pack=other.xum", failure="E_LIBRARY")
         self.switch()
         self.cli("timing", self.path, *args, "--verify-report", prior, failure="E_LOCK")
         build(self.path, COMPILER, write_lock=True)
         self.cli("timing", self.path, *args, "--verify-report", prior, failure="E_STALE_REPORT")
 
-    @unittest.skipUnless(os.getenv("XDL_LIBERTY"), "set XDL_LIBERTY for Yosys and OpenSTA")
+    @unittest.skipUnless(os.getenv("XUMI_LIBERTY"), "set XUMI_LIBERTY for Yosys and OpenSTA")
     def test_synthesis_and_timing(self):
         report = self.cli("resources", self.path, "--synth", "all")
         self.assertEqual(set(report["generic"]), {"sv", "v", "rtlil", "gates"})
         self.assertEqual({v["mapped"]["flops"] for v in report["generic"].values()}, {13})
-        args = [self.path, "--target", REFERENCE / "xdl.toml", "--liberty", os.environ["XDL_LIBERTY"]]
+        args = [self.path, "--target", REFERENCE / "xumi.toml", "--liberty", os.environ["XUMI_LIBERTY"]]
         result = self.cli("timing", *args, "--out", self.work / "sta")
         self.assertEqual(result["status"], "met")
         self.assertEqual(len(result["views"]), 3)

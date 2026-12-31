@@ -48,7 +48,7 @@ def inspect(work, cmd, case, variant, evidence):
                 require(token(src, pin["field_at"]).decode() == field, "field location")
                 require(original == end, "endpoint location")
                 count["pins"] += 1
-            elif name.startswith("xdl$fn$"):
+            elif name.startswith("xumi$fn$"):
                 fn = name.split("$")[2]
                 if name.endswith("$$result"):
                     require(original == fn, "function call")
@@ -68,7 +68,7 @@ def inspect(work, cmd, case, variant, evidence):
                 line = files[fmt][loc["line"]-1].decode()
                 if fmt in ("sv", "v"):
                     require(token(files[fmt], loc).decode() == actual, (fmt, name))
-                    require(f'xdl:{at["line"]}:{at["column"]}' in line, (name, line))
+                    require(f'xumi:{at["line"]}:{at["column"]}' in line, (name, line))
                 else:
                     require(line.split()[-1] == "\\"+actual, (fmt, name, line))
             count["signals"] += 1
@@ -100,7 +100,7 @@ def main():
     for key, (case, variant, _, change) in matrix(False):
         if not variant.startswith("native") or change:
             continue
-        with TemporaryDirectory(prefix="xdl52-origin-") as tmp:
+        with TemporaryDirectory(prefix="xumi52-origin-") as tmp:
             work = Path(tmp)
             cmd, _ = prepare(work, exe, case, variant, None)
             records[key] = inspect(work, cmd, case, variant, prior["rows"][key])

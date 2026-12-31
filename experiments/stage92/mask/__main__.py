@@ -65,7 +65,7 @@ def run(exe, orc, root, tree, jobs):
     for name, path in roots.items():
         with TemporaryDirectory() as tmp:
             work = Path(tmp)
-            results["modules"][name] = binding(work, exe, HERE / "Unit.xdl", path)
+            results["modules"][name] = binding(work, exe, HERE / "Unit.xum", path)
             errors = diagnostics(work, exe, path)
             require(results.setdefault("diagnostics", errors) == errors, errors)
     with ThreadPoolExecutor(max_workers=jobs) as pool:
@@ -91,7 +91,7 @@ def run(exe, orc, root, tree, jobs):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    p.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     p.add_argument("--orc", type=Path)
     p.add_argument("--library-root", type=Path, default=DEFAULT)
     p.add_argument("--optimized-root", type=Path, default=TREE)

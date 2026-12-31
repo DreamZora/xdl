@@ -1,4 +1,4 @@
-"""Reproduce a tiled convolution, or export the XDL project and pin vectors."""
+"""Reproduce a tiled convolution, or export the Xumi project and pin vectors."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -65,7 +65,7 @@ def run(binary, orc, jobs, quick, export):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--orc", type=Path, help="check rejection by an LLVM-enabled build")
     parser.add_argument("--quick", action="store_true", help="mixed layer, interpreter only")
     parser.add_argument("--jobs", type=int, default=1)

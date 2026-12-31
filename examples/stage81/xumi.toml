@@ -1,0 +1,9 @@
+version = 1
+top = "FrameCheck"
+source = "src/FrameCheck.xum"
+libs = ["src/Fold.xum"]
+library_roots = ["libs/even"]
+extensions = ["status"]
+
+[tests]
+frames = "vectors/even.jsonl"

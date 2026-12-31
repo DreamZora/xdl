@@ -1,13 +1,13 @@
 # R4b　参数化 AXI4-Lite 互连与 S 档工程
 
-**已验证一主一从、双主多从、Core32 争用和 100 个展开子实例。** 从[复测入口](../experiments/interconnect/README.md#从仓库根复测)可独立生成 XDL 源文件和 C 地址头文件。保留[逐配置结果与首错](measurements/rv32-r4b.json)、[规模与运行成本](measurements/s-r4b.json)和[连续编辑记录](measurements/s-edits.json)。
+**已验证一主一从、双主多从、Core32 争用和 100 个展开子实例。** 从[复测入口](../experiments/interconnect/README.md#从仓库根复测)可独立生成 Xumi 源文件和 C 地址头文件。保留[逐配置结果与首错](measurements/rv32-r4b.json)、[规模与运行成本](measurements/s-r4b.json)和[连续编辑记录](measurements/s-edits.json)。
 
 ## 本轮实现
 
-- [互连](../examples/interconnect/Fabric.xdl.in)用[独立输入队列](../examples/interconnect/AxiInbox.xdl)保存每个主机的 AW、W 和 AR。写地址和写数据可以任意先后到达，来自不同主机的半笔写不会配成一笔。完整请求参加[仲裁](../examples/interconnect/BusGrant.xdl)。授权时锁存目标、主机、方向和数据，直到响应交付。未命中就地返回 DECERR。
+- [互连](../examples/interconnect/Fabric.xum.in)用[独立输入队列](../examples/interconnect/AxiInbox.xum)保存每个主机的 AW、W 和 AR。写地址和写数据可以任意先后到达，来自不同主机的半笔写不会配成一笔。完整请求参加[仲裁](../examples/interconnect/BusGrant.xum)。授权时锁存目标、主机、方向和数据，直到响应交付。未命中就地返回 DECERR。
 - 每主机可排一读一写。共享下游一次只服务一笔，等待响应的主机能阻塞其他主机。共同上升沿、高有效同步复位，全部参与方同时取消在途项。精确的采样时刻见[时序和等待](../experiments/interconnect/README.md#时序和等待)。
-- XDL 参数 `MODE` 选择轮询或固定优先。主机数量、窗口及重复端口由[工程生成器](../experiments/interconnect/generate.py)展开为普通 XDL，清单版本为 1。当前支持一至两个主机，S 档提供 1～49 个端点的预设。`Config` 在输出前拒绝重叠、越界、空窗口和重名。每种配置都用独立手写地址核对清单和固件宏。CPU 程序继续使用独立地址常量。
-- `CoreFabric` 中的 CPU 和桥沿用 [R4a](stage-r4a.md)。ROM、RAM 和 MMIO 用行为模型。`BankFabric` 则由两个外部主机驱动互连和实际 XDL 寄存器从端。两项分开验收，当前尚无带原生存储的百实例 CPU 系统。
+- Xumi 参数 `MODE` 选择轮询或固定优先。主机数量、窗口及重复端口由[工程生成器](../experiments/interconnect/generate.py)展开为普通 Xumi，清单版本为 1。当前支持一至两个主机，S 档提供 1～49 个端点的预设。`Config` 在输出前拒绝重叠、越界、空窗口和重名。每种配置都用独立手写地址核对清单和固件宏。CPU 程序继续使用独立地址常量。
+- `CoreFabric` 中的 CPU 和桥沿用 [R4a](stage-r4a.md)。ROM、RAM 和 MMIO 用行为模型。`BankFabric` 则由两个外部主机驱动互连和实际 Xumi 寄存器从端。两项分开验收，当前尚无带原生存储的百实例 CPU 系统。
 
 ## 怎样核对
 
@@ -50,7 +50,7 @@
 
 ## S 档成本
 
-48 个 [Bank](../examples/interconnect/Bank.xdl) 各接一个 AxiDevice，另有互连、两份队列和仲裁器，共 100 个可达子实例。先填满再反序掩码写，读回每个值，验证禁止写入和偶数端点读清。144 笔写中 48 笔要求拒绝，另有 146 笔读，24 个邻接端点保留原值。98 和 102 个实例的相邻配置也做完整回放。102 是本轮最大通过配置，更大规模和首个容量失败点未测。
+48 个 [Bank](../examples/interconnect/Bank.xum) 各接一个 AxiDevice，另有互连、两份队列和仲裁器，共 100 个可达子实例。先填满再反序掩码写，读回每个值，验证禁止写入和偶数端点读清。144 笔写中 48 笔要求拒绝，另有 146 笔读，24 个邻接端点保留原值。98 和 102 个实例的相邻配置也做完整回放。102 是本轮最大通过配置，更大规模和首个容量失败点未测。
 
 | 独立计数 | 98 个 | 100 个 | 102 个 |
 | --- | ---: | ---: | ---: |
@@ -87,6 +87,6 @@
 | cpu | 接到另一主机的读数据、错接 CPU 写地址 | 第 9 拍 `retire`、第 34 拍 `m0_bvalid` |
 | banks48 | 交换相邻读数据、写地址来自邻居 | 第 495 拍 `m0_rdata`、第 735 拍 `m0_bresp` |
 
-**首次漏检值得保留。** 只向数据字写入时，所有偏移为零。`BankFabric.b0.awaddr` 错接 `fabric.s1_awaddr`，空闲邻居也驱动零，设备取低四位后行为完全相同。独立接线检查在生成的 `BankFabric.xdl:455:29` 定位到错误。加入向偏移 4 的只读寄存器写入后，预期 SLVERR，错接却写到了数据字并返回 OKAY。早期读清和掩码测试仍保留。
+**首次漏检值得保留。** 只向数据字写入时，所有偏移为零。`BankFabric.b0.awaddr` 错接 `fabric.s1_awaddr`，空闲邻居也驱动零，设备取低四位后行为完全相同。独立接线检查在生成的 `BankFabric.xum:455:29` 定位到错误。加入向偏移 4 的只读寄存器写入后，预期 SLVERR，错接却写到了数据字并返回 OKAY。早期读清和掩码测试仍保留。
 
-裸互连从一主一从的 38 个 AXI 字段扩到双主三从的 95 个，生成的 Fabric 从 147 行增至 277 行。48 个端点有 912 条 AXI 字段连接，连同两个输入队列各 11 个输入，共检查 934 处绑定。新增一个端点时工程调用只改数量参数，生成的互连和顶层合计增加 64 行。现有映射能追溯到展开后的 XDL，尚不能直接返回 Python 模板中的生成位置。由此提取的[接口与生成需求](rv32-plan.md#接口设计反馈)已在 [R4c](stage-r4c.md#反例与接口设计反馈)复测。
+裸互连从一主一从的 38 个 AXI 字段扩到双主三从的 95 个，生成的 Fabric 从 147 行增至 277 行。48 个端点有 912 条 AXI 字段连接，连同两个输入队列各 11 个输入，共检查 934 处绑定。新增一个端点时工程调用只改数量参数，生成的互连和顶层合计增加 64 行。现有映射能追溯到展开后的 Xumi，尚不能直接返回 Python 模板中的生成位置。由此提取的[接口与生成需求](rv32-plan.md#接口设计反馈)已在 [R4c](stage-r4c.md#反例与接口设计反馈)复测。

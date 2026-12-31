@@ -1,16 +1,16 @@
 # 第 131 阶段：三段配置与双槽校准
 
-用两个入口写同一份配置镜像。先复位，再更新 14 号和 37 号分区，镜像应依次为 0、589824、589861。具名口还从应答里读出故障位；第三拍只有 37 号置位。以下命令从仓库根运行，只需要本次构建的 `xdl`。
+用两个入口写同一份配置镜像。先复位，再更新 14 号和 37 号分区，镜像应依次为 0、589824、589861。具名口还从应答里读出故障位；第三拍只有 37 号置位。以下命令从仓库根运行，只需要本次构建的 `xumi`。
 
 ```sh
-xdl=target/release/xdl
+xumi=target/release/xumi
 d=experiments/stage131hold
-"$xdl" "$d/migrated/journal/journal.xdl" --lib "$d/migrated/journal/retain_pair.xdl" --sim - <<'JSON'
+"$xumi" "$d/migrated/journal/journal.xum" --lib "$d/migrated/journal/retain_pair.xum" --sim - <<'JSON'
 {"inputs":{"rst":1,"we":0,"zone":0,"c37":0,"r37":0,"c51":0,"r51":0,"c14":0,"r14":0},"expect":{"image":0,"faults":0}}
 {"inputs":{"rst":0,"we":1,"zone":14,"c37":0,"r37":0,"c51":0,"r51":0,"c14":1,"r14":1},"expect":{"image":589824,"faults":0}}
 {"inputs":{"rst":0,"we":1,"zone":37,"c37":5,"r37":4,"c51":0,"r51":0,"c14":0,"r14":0},"expect":{"image":589861,"faults":1}}
 JSON
-"$xdl" "$d/migrated/mirror/mirror.xdl" --lib "$d/original/mirror/cell_pair.xdl" --sim - <<'JSON'
+"$xumi" "$d/migrated/mirror/mirror.xum" --lib "$d/original/mirror/cell_pair.xum" --sim - <<'JSON'
 {"inputs":{"rst":1,"we":0,"zone":0,"words":0},"expect":{"image":0}}
 {"inputs":{"rst":0,"we":1,"zone":14,"words":589824},"expect":{"image":589824}}
 {"inputs":{"rst":0,"we":1,"zone":37,"words":37},"expect":{"image":589861}}
@@ -22,7 +22,7 @@ JSON
 宿主检查使用 Python 3.11+、Linux x86-64、bubblewrap、Yosys 0.52、Icarus Verilog 12.0 与 vvp。综合前，Verilog 和 SystemVerilog 各自独立解析；两份 RTLIL 用 Yosys 转成 Verilog 回放。各自再用 `synth -flatten -noabc` 复查综合后引脚和逻辑。隔离运行只挂载系统运行库、可执行文件、工程源码与向量，检查错接和缺项被拒绝、修复后能重现全部导出与轨迹。
 
 ```sh
-python3 -B -m experiments.stage131hold target/release/xdl >target/hold131.json
+python3 -B -m experiments.stage131hold target/release/xumi >target/hold131.json
 diff -u experiments/stage131hold/results.json target/hold131.json
 ```
 

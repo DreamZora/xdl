@@ -49,7 +49,7 @@ class Build:
     work: Path
     args: list
 
-    def xdl(self, compiler, *options):
+    def xumi(self, compiler, *options):
         return run(self.work, compiler, *self.args, *options, timeout=180)
 
 
@@ -102,7 +102,7 @@ def install(path, text):
 
 def libraries(root, mode, original):
     """Point both CLI invocations at exactly the same sources except the board assembly."""
-    args = [f"tops/{mode}/{TOP}.xdl"]
+    args = [f"tops/{mode}/{TOP}.xum"]
     expected = {TOP}
     for key, (name, _, public, private) in PACKAGES.items():
         if key == "soc.mem.cache" and mode == "off":
@@ -113,10 +113,10 @@ def libraries(root, mode, original):
             for module in members:
                 expected.add(module)
                 text = (original.work/(module+".xdl")).read_text()
-                install(root/path/(module+".xdl"), qualify(module, text))
-                lines.append(f'    {access} {module} from "{module}.xdl"')
-        install(root/path/"entry.xdl", "\n".join(lines+["}", ""]))
-        args.extend(["--library", f"{key}={path}/entry.xdl"])
+                install(root/path/(module+".xum"), qualify(module, text))
+                lines.append(f'    {access} {module} from "{module}.xum"')
+        install(root/path/"entry.xum", "\n".join(lines+["}", ""]))
+        args.extend(["--library", f"{key}={path}/entry.xum"])
     if {f.stem for f in original.work.glob("*.xdl")} != expected:
         raise ValueError("unexpected flat project membership")
     install(root/args[0], qualify(TOP, (original.work/(TOP+".xdl")).read_text()))

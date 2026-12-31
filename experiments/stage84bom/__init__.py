@@ -33,7 +33,7 @@ def check_tree(root, files):
         if str(name) in files:
             mode = path.stat().st_mode
             require(stat.S_ISREG(mode) and stat.S_IMODE(mode) ==
-                    (0o755 if str(name) == "xdl" else 0o644)
+                    (0o755 if str(name) in ("xdl", "xumi") else 0o644)
                     and path.read_bytes() == files[str(name)], str(path))
         else:
             require(path.is_dir(), str(path))

@@ -4,14 +4,14 @@
 
 ## 独立性和判错
 
-按[预先约定](../experiments/stage39hold/README.md) `f8dbd67`，以 `968c6ee` 固定普通 XDL、输入、镜像、引脚、软件预期和故障。工程未参与转发方案设计、调参或选择试验开关。只在候选固定后复测。默认、[双 RTL 转发](stage-36d.md)和[字级转发](stage-39a.md)三份程序的 SHA-256 前缀分别为 `0ddc223b`、`66e453e5`、`001777a7`。每次只启用一种试验。
+按[预先约定](../experiments/stage39hold/README.md) `f8dbd67`，以 `968c6ee` 固定普通 Xumi、输入、镜像、引脚、软件预期和故障。工程未参与转发方案设计、调参或选择试验开关。只在候选固定后复测。默认、[双 RTL 转发](stage-36d.md)和[字级转发](stage-39a.md)三份程序的 SHA-256 前缀分别为 `0ddc223b`、`66e453e5`、`001777a7`。每次只启用一种试验。
 
-[Join](../experiments/stage39hold/project/Join.xdl) 有 16 个独立槽，按标签接收高、低字节。重复片覆盖，互补片到达时同址写入并同步读新值。下一沿交付标签、组好的 16 位字和两个级联 [Crc8Byte](../experiments/stage39hold/project/Crc8Byte.xdl) 算出的 CRC-8。这一沿可同时接收同标签下一包的第一片。撤销清除指定半包，不能收回已组好的包。同步复位还会取消待交付项。复位不重灌 RAM。
+[Join](../experiments/stage39hold/project/Join.xum) 有 16 个独立槽，按标签接收高、低字节。重复片覆盖，互补片到达时同址写入并同步读新值。下一沿交付标签、组好的 16 位字和两个级联 [Crc8Byte](../experiments/stage39hold/project/Crc8Byte.xum) 算出的 CRC-8。这一沿可同时接收同标签下一包的第一片。撤销清除指定半包，不能收回已组好的包。同步复位还会取消待交付项。复位不重灌 RAM。
 
 [软件判据](../experiments/stage39hold/oracle.py)只保存每个标签的未完成字节，用多项式长除求余。4,735 拍中接收 3,629 片，覆盖 902 次，撤销 250 片，复位丢弃 217 片。共 1,130 次读写冲突，其中最后一片为低字节 532 次、高字节 598 次。复位取消 8 个待发送项，实际交付 1,122 个。最长连续交付 16 拍。每个标签均发送过 16 种单比特有效的字。除首次复位沿前外，逐拍核对沿前和沿后四项输出，共 9,469 个观察点，包括无效拍的全零要求。
 
-- 顶层第 27 行改成 `read_old`。第 4 拍沿后 `Join.xdl:44:25` 的 `payload` 应为 `0x1234`，实际为 `0x1203`，低字节来自镜像。总计 1,115 拍沿后发生差异。只有这组故障的预期需要记录各槽残留内容。
-- 子模块第 2 行把多项式从 `0x107` 改为 `0x11d`。第 4 拍沿后完整字正确，`Join.xdl:45:23` 的 `check` 从 `0xf1` 变成 `0x12`。总计 1,118 拍沿后不同。两次诊断都定位到错误输出，追查修改位置还需要回看上游逻辑。
+- 顶层第 27 行改成 `read_old`。第 4 拍沿后 `Join.xum:44:25` 的 `payload` 应为 `0x1234`，实际为 `0x1203`，低字节来自镜像。总计 1,115 拍沿后发生差异。只有这组故障的预期需要记录各槽残留内容。
+- 子模块第 2 行把多项式从 `0x107` 改为 `0x11d`。第 4 拍沿后完整字正确，`Join.xum:45:23` 的 `check` 从 `0xf1` 变成 `0x12`。总计 1,118 拍沿后不同。两次诊断都定位到错误输出，追查修改位置还需要回看上游逻辑。
 
 [重编与切回](../experiments/stage39hold/exercise.py)共用工程缓存和锁文件。三个编译器的正常工程及各两次修改均重编，共 9 次。6 次源码撤销和最后一次切回默认编译器都命中缓存并恢复原产物。同一源码的 IR、签名、时序均相同，读新值时只有选中格式和映射变化，4 份过期映射均被拒绝。读旧值时四种输出及映射全部相同。直接门级只检查导出、来源及内容一致性。
 
@@ -38,8 +38,8 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage39hold -t .
-cargo build --locked --release --bin xdl
-cargo build --locked --release --bin xdl --features experimental-ram-forwarding --target-dir target/forward
-cargo build --locked --release --bin xdl --features experimental-rtlil-forwarding --target-dir target/word
-python3 -m experiments.stage39hold --word target/word/release/xdl --out target/check39hold --compare
+cargo build --locked --release --bin xumi
+cargo build --locked --release --bin xumi --features experimental-ram-forwarding --target-dir target/forward
+cargo build --locked --release --bin xumi --features experimental-rtlil-forwarding --target-dir target/word
+python3 -m experiments.stage39hold --word target/word/release/xumi --out target/check39hold --compare
 ```

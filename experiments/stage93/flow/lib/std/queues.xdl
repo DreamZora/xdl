@@ -1,6 +1,0 @@
-library queues {
-    export fifo from "fifo.xdl"
-    private fifo_pair from "fifo_pair.xdl"
-    private fifo_ring from "fifo_ring.xdl"
-    export sync_fifo from "sync_fifo.xdl"
-}

@@ -1,4 +1,4 @@
-"""Check storage structures independently of both XDL frontends."""
+"""Check storage structures independently of both Xumi frontends."""
 from collections import Counter
 
 from ...stage7a.runner import check_ports
@@ -67,7 +67,7 @@ def gate_image(case, module, initial):
         if actual:
             raise ValueError("unexpected initialization in gate-level design")
         return
-    expected = {f"xdl$cells${i}": bits for i, bits in enumerate(image_words(case, initial))}
+    expected = {f"xumi$cells${i}": bits for i, bits in enumerate(image_words(case, initial))}
     if actual != expected:
         raise ValueError("wrong gate initialization or word order")
     pins = [bit for n in actual for bit in names[n]["bits"]]
@@ -110,7 +110,7 @@ def direct(case, target, module, initial=None, *, forwarding=False):
             raise ValueError("expected six synchronous forwarding registers on clk")
         seen = set()
         for role in ("old", "same", "data", "lanes", "previous", "re"):
-            name = f"xdl$cells$ram${role}_q"
+            name = f"xumi$cells$ram${role}_q"
             pins = module["netnames"].get(name, {}).get("bits", [])
             if (len(pins) != (1 if role in ("same", "re") else case.width)
                     or len(set(pins)) != len(pins) or seen.intersection(pins)

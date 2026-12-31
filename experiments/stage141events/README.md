@@ -4,8 +4,8 @@
 
 ```sh
 d=experiments/stage141events
-x=target/release/xdl
-"$x" "$d/meter.xdl" --engine orc --events "$d/short.jsonl" --known-bits
+x=target/release/xumi
+"$x" "$d/meter.xum" --engine orc --events "$d/short.jsonl" --known-bits
 ```
 
 [第一行](short.jsonl)两地都在复位，A 域同步清零尚未发生，所以 `issued.known=0`；`tail = count & 3` 已知高三位为零，`known=28`。B 域异步清零，`measured.known=15`。第二行 A 上升沿后 `issued.known=31`。去掉 `--known-bits` 后，任一位未知的输出以 `null` 表示；两种输出形式仍以相同整数或 `null` 验收。
@@ -15,8 +15,8 @@ x=target/release/xdl
 Linux x86-64、Rust、LLVM 21。第一条构建动态 ORC；也可换成[静态单文件](../../docs/stage-7d3.md#静态单文件构建)。隔离脚本需宿主 Python 3.11+、Bubblewrap、ldd 和 readelf，仿真本身不需要 Python。
 
 ```sh
-cargo build --locked --release --features llvm-orc --bin xdl
-python3 -m experiments.stage141events target/release/xdl
+cargo build --locked --release --features llvm-orc --bin xumi
+python3 -m experiments.stage141events target/release/xumi
 cargo test --locked --features llvm-orc --test orc_events --test orc_cli \
   --test storage_ports --test storage_session --test orc_width_source --test native_contracts
 ```
@@ -27,7 +27,7 @@ cargo test --locked --features llvm-orc --test orc_events --test orc_cli \
 
 ```sh
 cargo build --locked --release --features llvm-orc --example orc_events
-taskset -c 12 python3 -m experiments.stage141events.measure target/release/xdl \
+taskset -c 12 python3 -m experiments.stage141events.measure target/release/xumi \
   target/release/examples/orc_events target/event-runs.csv
 ```
 

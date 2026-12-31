@@ -1,8 +1,8 @@
 """Check actual masked writes separately from read_old and read_new visibility."""
 from hashlib import sha256
 
-from xdl_tools.coverage import require
-from xdl_tools.replay.writes import compare_masked_writes
+from xumi_tools.coverage import require
+from xumi_tools.replay.writes import compare_masked_writes
 from . import operation
 
 

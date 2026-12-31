@@ -37,11 +37,11 @@ class ConfigTest(unittest.TestCase):
             original = {p: p.read_bytes() for p in folder.iterdir()}
             header = folder / "addresses.h"
             self.assertEqual(header.read_text().splitlines()[2:-1], [
-                "#define XDL_ROM_BASE 0x80000000u", "#define XDL_ROM_SIZE 256u",
-                "#define XDL_RAM_BASE 0x80000100u", "#define XDL_RAM_SIZE 256u",
-                "#define XDL_IO_BASE 0x00001000u", "#define XDL_IO_SIZE 16u"])
+                "#define XUMI_ROM_BASE 0x80000000u", "#define XUMI_ROM_SIZE 256u",
+                "#define XUMI_RAM_BASE 0x80000100u", "#define XUMI_RAM_SIZE 256u",
+                "#define XUMI_IO_BASE 0x00001000u", "#define XUMI_IO_SIZE 16u"])
             materialize(folder, "moved")
-            self.assertIn("XDL_IO_BASE 0x00002000u", header.read_text())
+            self.assertIn("XUMI_IO_BASE 0x00002000u", header.read_text())
             materialize(folder, "dual")
             self.assertEqual({p: p.read_bytes() for p in folder.iterdir()}, original)
 

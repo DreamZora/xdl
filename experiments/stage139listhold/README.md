@@ -4,21 +4,21 @@
 
 ```sh
 d=experiments/stage139listhold
-target/release/xdl "$d/migrated/loom.xdl" --lib "$d/slot.xdl" --sim - <<'JSON'
+target/release/xumi "$d/migrated/loom.xum" --lib "$d/slot.xum" --sim - <<'JSON'
 {"inputs":{"rst":1,"load":63,"raw":1},"expect":{"frame":0}}
 {"inputs":{"rst":0,"load":63,"raw":16777216},"expect":{"frame":1}}
 {"inputs":{"rst":0,"load":0,"raw":0},"expect":{"frame":1}}
 JSON
 ```
 
-[原写法](original/loom.xdl)直接列出物理编号。对照[两排拼接和筛选](migrated/loom.xdl)的 `ACTIVE` 如何决定每个实例的名字、取样位置与使能。两种写法沿用同一个 [slot](slot.xdl)。
+[原写法](original/loom.xum)直接列出物理编号。对照[两排拼接和筛选](migrated/loom.xum)的 `ACTIVE` 如何决定每个实例的名字、取样位置与使能。两种写法沿用同一个 [slot](slot.xum)。
 
 ## 重放保留工程与独立首稿
 
 宿主验收依赖 Python 3.11+、Linux x86-64、bubblewrap、Yosys 0.52、Icarus Verilog 12.0 与 vvp。Python 从[独立接线表](oracle.py)生成激励与期望。使用传入的同一个程序编译两种写法。原始记录使用 `53dedf49`。
 
 ```sh
-python3 -B -m experiments.stage139listhold target/release/xdl >target/hold139lists.json
+python3 -B -m experiments.stage139listhold target/release/xumi >target/hold139lists.json
 diff -u experiments/stage139listhold/results.json target/hold139lists.json
 ```
 

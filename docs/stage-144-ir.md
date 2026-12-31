@@ -1,8 +1,8 @@
 # 第 144 阶段：按坐标合并静态数组更新
 
-对[按字节更新的加法器](../experiments/stage144/Trial.xdl)，维持已有的 `array_set` 写法即可。若每次更新的位置是编译期常量，且前一次产生的完整数组只供下一次更新作为底稿，工具链会把互不重叠的写入放进同一个结果。
+对[按字节更新的加法器](../experiments/stage144/Trial.xum)，维持已有的 `array_set` 写法即可。若每次更新的位置是编译期常量，且前一次产生的完整数组只供下一次更新作为底稿，工具链会把互不重叠的写入放进同一个结果。
 
-```xdl
+```xumi
 let row[0] = held
 for i in N {
     let lane[i] = bit_at(mask, i) ? bytes[i] : held[i]
@@ -33,13 +33,13 @@ next held = take ? row[N] : held
 | 512 位 | 847 → 595 | 191,810 → 81,482 | 155 → 92 | 65 → 2 |
 | 520 位 | 860 → 604 | 197,732 → 84,332 | 157 → 93 | 66 → 2 |
 
-保留初值和末项的声明，以及每个 `lane` 的源位置。被合并的绑定和表达式另存于定义的 `array_views`，节点编号接在硬件节点之后。它们只用于调试，不占普通执行计划的槽位，也没有独立的物理门线。用 Rust 读取源码层观测时从 `Build::dump` 或 `Definition::dump` 取得这部分，`xdl::dump(&design)` 只导出硬件图。512 位例另存 63 个绑定和 312 个观测节点；导出调试信息仍有代价。
+保留初值和末项的声明，以及每个 `lane` 的源位置。被合并的绑定和表达式另存于定义的 `array_views`，节点编号接在硬件节点之后。它们只用于调试，不占普通执行计划的槽位，也没有独立的物理门线。用 Rust 读取源码层观测时从 `Build::dump` 或 `Definition::dump` 取得这部分，`xumi::dump(&design)` 只导出硬件图。512 位例另存 63 个绑定和 312 个观测节点；导出调试信息仍有代价。
 
 用[复测入口](../experiments/stage144/README.md)获取运行数据。以下命令从仓库根执行；`x` 可指向不带 LLVM 的开发版。用四个字节查看前两次更新，`0xcdab` 在低字节更新后得到 171，第二字节更新后得到 52,651。首拍复位仍将状态清零，组合探针可见待写值。
 
 ```sh
-x=target/release/xdl
-s=experiments/stage144/Trial.xdl
+x=target/release/xumi
+s=experiments/stage144/Trial.xum
 "$x" "$s" -P N=4 --probe 'Trial.row$gen$1' --probe 'Trial.row$gen$2' --sim - <<'JSON'
 {"inputs":{"a":52651,"b":0,"mask":15,"take":1,"rst":1}}
 JSON

@@ -41,7 +41,7 @@ def violations(rows, starts):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()
     binary = args.compiler.resolve(strict=True)

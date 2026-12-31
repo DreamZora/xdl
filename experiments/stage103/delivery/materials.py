@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from experiments.release_bom import BASE, glibc_files, safe
-from experiments.release_bom.__main__ import HERE, instructions, link, rebuild
+from experiments.release_bom.__main__ import instructions, legacy_relink, link, rebuild
 from experiments.stage72 import TARGET, archive, digest, encode
 from . import CODE, MATERIALS, VERSION, build_kit, extract
 
@@ -22,7 +22,7 @@ def build(rev, kit, cache):
         info = link(work, tree, json.loads(kit["dependencies.json"]), files, notices, combined=VERSION == "1.0.1")
         files.update({"notices/" + path: data for path, data in notices.items()})
         files.update(glibc_files(cache))
-        files["relink.py"] = (HERE / "relink.py").read_bytes()
+        files["relink.py"] = legacy_relink()
         files["README.md"] = instructions(VERSION).decode().replace("正式修订", "候选修订").encode()
         report = dict(schema=1, revision=rev, version=VERSION, target=TARGET, channel="local-candidate",
                       compiler=digest(kit["xdl"]), glibc_source=BASE, link=info,

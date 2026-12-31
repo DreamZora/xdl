@@ -1,4 +1,4 @@
-"""Expand segmented, combinational lowest-set-bit selectors as ordinary XDL."""
+"""Expand segmented, combinational lowest-set-bit selectors as ordinary Xumi."""
 from pathlib import Path
 
 from ..stage30b.tree import generate

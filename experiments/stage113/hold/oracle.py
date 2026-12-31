@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 def station_source(edit):
-    text = Path(__file__).with_name("station").joinpath("publish.xdl").read_text()
+    text = Path(__file__).with_name("station").joinpath("publish.xum").read_text()
     if edit == "rename":
         return "// another checkout\n\n" + text
     if edit == "rewire":

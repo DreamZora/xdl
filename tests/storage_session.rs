@@ -18,17 +18,17 @@ const TOP: &str = "module Lookup(in clk: clock, in rst: bit, in addr: uint[1], o
 const A: &str = "12\n34\n";
 const B: &str = "ab\ncd\n";
 const BAD: &str = "12\n100\n";
-const LOAD: &[&str] = &["lookup.xdl", "--image", "CODE=code.hex"];
-const V1: &str = r#"{"version":1,"top":"lookup.xdl","images":{"CODE":"code.hex"},"emit":["ir"],"events":"events","capture":true}"#;
+const LOAD: &[&str] = &["lookup.xum", "--image", "CODE=code.hex"];
+const V1: &str = r#"{"version":1,"top":"lookup.xum","images":{"CODE":"code.hex"},"emit":["ir"],"events":"events","capture":true}"#;
 
 struct Project(PathBuf);
 
 impl Project {
     fn new(name: &str) -> Self {
-        let path = std::env::temp_dir().join(format!("xdl-images-{}-{name}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("xumi-images-{}-{name}", std::process::id()));
         fs::create_dir(&path).unwrap();
         let p = Self(path);
-        p.write("lookup.xdl", TOP);
+        p.write("lookup.xum", TOP);
         p.write("code.hex", A);
         p.write("events", r#"{"inputs":{"clk":0,"rst":0,"addr":1}}"#);
         p
@@ -38,15 +38,15 @@ impl Project {
         fs::write(self.0.join(path), text).unwrap();
     }
 
-    fn xdl(&self) -> Command {
-        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xdl"));
+    fn xumi(&self) -> Command {
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xumi"));
         cmd.env_clear().current_dir(&self.0);
         cmd
     }
 
     fn cold(&self) -> Value {
         let out = self
-            .xdl()
+            .xumi()
             .args(LOAD)
             .args(["--emit", "ir"])
             .output()
@@ -56,7 +56,7 @@ impl Project {
     }
 
     fn rejects(&self, args: &[&str], message: &str) {
-        let out = self.xdl().args(args).output().unwrap();
+        let out = self.xumi().args(args).output().unwrap();
         assert!(
             !out.status.success() && out.stdout.is_empty(),
             "{args:?} {out:?}"
@@ -70,7 +70,7 @@ impl Project {
     // Requests run with stdin open so tests can change a file between replies.
     fn session(&self, args: &[&str], test: impl FnOnce(&mut dyn FnMut(&str) -> Value)) {
         let mut child = self
-            .xdl()
+            .xumi()
             .args(args)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -101,7 +101,7 @@ impl Project {
 
     fn replay(&self, bundle: &Value, verify: bool, success: bool) -> Value {
         self.write("bundle.json", &bundle.to_string());
-        let mut cmd = self.xdl();
+        let mut cmd = self.xumi();
         cmd.args(["--replay-bundle", "bundle.json"]);
         if verify {
             cmd.arg("--verify-files");
@@ -163,11 +163,11 @@ fn both_sessions_reread_images_and_keep_the_last_successful_build_on_failure() {
                         assert_eq!(d["code"], "E_IMAGE");
                         assert_eq!(d["primary"]["file"], "code.hex");
                         assert_eq!(d["primary"]["line"], 2);
-                        assert_eq!(d["secondary"]["file"], "lookup.xdl");
+                        assert_eq!(d["secondary"]["file"], "lookup.xum");
                         assert_eq!(d["secondary"]["line"], 3);
-                        let missing = send(r#"{"version":1,"top":"lookup.xdl"}"#);
+                        let missing = send(r#"{"version":1,"top":"lookup.xum"}"#);
                         assert_eq!(missing["diagnostic"]["code"], "E_IMAGE");
-                        assert_eq!(missing["diagnostic"]["primary"]["file"], "lookup.xdl");
+                        assert_eq!(missing["diagnostic"]["primary"]["file"], "lookup.xum");
                     }
                 }
                 p.write("code.hex", text);
@@ -216,7 +216,7 @@ fn capture_binds_logical_names_and_bytes_and_replays_without_the_files() {
             .as_str()
             .unwrap()
             .contains("code.hex"));
-        for file in ["lookup.xdl", "code.hex", "events"] {
+        for file in ["lookup.xum", "code.hex", "events"] {
             fs::remove_file(p.0.join(file)).unwrap();
         }
         p.replay(bundle, false, true);
@@ -239,7 +239,7 @@ fn capture_binds_logical_names_and_bytes_and_replays_without_the_files() {
 fn bindings_must_be_explicit_unique_and_distinct_from_other_files() {
     let p = Project::new("bindings");
     p.write("CODE", A);
-    p.rejects(&["lookup.xdl"], "lookup.xdl:3:");
+    p.rejects(&["lookup.xum"], "lookup.xum:3:");
     for bad in [
         "CODE",
         "=a",
@@ -248,13 +248,13 @@ fn bindings_must_be_explicit_unique_and_distinct_from_other_files() {
         "é=a",
         "CODE=",
         "CODE=-",
-        "CODE=./lookup.xdl",
+        "CODE=./lookup.xum",
     ] {
-        p.rejects(&["lookup.xdl", "--image", bad], "E_IMAGE");
+        p.rejects(&["lookup.xum", "--image", bad], "E_IMAGE");
     }
-    p.rejects(&["lookup.xdl", "--image", "CODE=absent"], "absent: E_IO");
+    p.rejects(&["lookup.xum", "--image", "CODE=absent"], "absent: E_IO");
     p.rejects(
-        &["lookup.xdl", "--image", "CODE=absent", "--events", "absent"],
+        &["lookup.xum", "--image", "CODE=absent", "--events", "absent"],
         "E_IMAGE",
     );
     for args in [
@@ -280,7 +280,7 @@ fn bindings_must_be_explicit_unique_and_distinct_from_other_files() {
             r#"{"CODE":"-"}"#,
             r#"{"CODE":"code.hex","CODE":"CODE"}"#,
             r#"{"CODE":"code.hex","DATA":"./code.hex"}"#,
-            r#"{"CODE":"lookup.xdl"}"#,
+            r#"{"CODE":"lookup.xum"}"#,
             r#"{"CODE":"./events"}"#,
         ] {
             let r = send(&V1.replace(r#"{"CODE":"code.hex"}"#, invalid));
@@ -325,7 +325,7 @@ fn two_bindings_and_known_bits_are_opt_in_on_event_engines() {
         port second = read_now(extra, addr)
         drive q = data ^ second";
     p.write(
-        "lookup.xdl",
+        "lookup.xum",
         &TOP.replace(
             "port data = read_now(words, addr)\n        drive q = data",
             extra,
@@ -333,7 +333,7 @@ fn two_bindings_and_known_bits_are_opt_in_on_event_engines() {
     );
     p.write("data.hex", B);
     let out = p
-        .xdl()
+        .xumi()
         .args(LOAD)
         .args([
             "--image",
@@ -357,7 +357,7 @@ fn two_bindings_and_known_bits_are_opt_in_on_event_engines() {
     #[cfg(feature = "llvm-orc")]
     {
         let result = p
-            .xdl()
+            .xumi()
             .args(LOAD)
             .args([
                 "--image",

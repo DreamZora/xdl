@@ -10,7 +10,7 @@ from .checks import measure, score, template
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     result = dict(measure=measure(compiler), template=template(compiler), edits=score(compiler))

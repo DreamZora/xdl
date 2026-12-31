@@ -1,8 +1,8 @@
 # 第 158 阶段：直接表达零次展开和布尔配置
 
-若只想增加可选的邻居数量，就让调用方传数量本身。若只想开关反相，就用布尔量。[八位加法示例](../experiments/stage158params/count.xdl)按 256 回绕，`N=0` 时完全跳过加法，`INVERT=false` 时不接反相器。
+若只想增加可选的邻居数量，就让调用方传数量本身。若只想开关反相，就用布尔量。[八位加法示例](../experiments/stage158params/count.xum)按 256 回绕，`N=0` 时完全跳过加法，`INVERT=false` 时不接反相器。
 
-```xdl
+```xumi
 module count[N: nat = 0, INVERT: bool = false](
     in d: uint[8], out q: uint[8]
 ) {
@@ -22,10 +22,10 @@ module count[N: nat = 0, INVERT: bool = false](
 从仓库根运行。第一行应得到 252、0、255、253。第二行输出默认配置的 `parameters` 和 `parameter_types`。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 p=experiments/stage158params
-"$x" "$p/count.xdl" -P N=3 -P INVERT=true --sim "$p/input.jsonl"
-"$x" "$p/count.xdl" --emit signature
+"$x" "$p/count.xum" -P N=3 -P INVERT=true --sim "$p/input.jsonl"
+"$x" "$p/count.xum" --emit signature
 ```
 
 ## 什么值可以传入
@@ -43,10 +43,10 @@ p=experiments/stage158params
 
 ## 一次修改如何跨越工程与会话
 
-- [工程清单](../experiments/stage158params/xdl.toml)写 `params = { N=3, INVERT=true }`；两种会话都用 `"params":{"N":3,"INVERT":true}`。不要把布尔值写成字符串。V1 的整数字面量仍保留任意精度，TOML 沿用原整数范围。
+- [工程清单](../experiments/stage158params/xumi.toml)写 `params = { N=3, INVERT=true }`；两种会话都用 `"params":{"N":3,"INVERT":true}`。不要把布尔值写成字符串。V1 的整数字面量仍保留任意精度，TOML 沿用原整数范围。
 - 旧版在读取文件前就将布尔实参判为 `E_REQUEST`。现在布尔量属于合法请求，路径不存在报告 `E_IO`；文件存在而传给了 `pos` 或 `nat` 时，展开报告 `E_PARAM` 及参数位置。重复键、数组、小数和字符串仍然在读取工程前拒绝。
 - 含新值参数的模块签名增加 `parameter_types`。布尔量在参数映射、来源、诊断及缓存匹配中保留原类型。子定义名如 `count$N$0$INVERT$true`；分析程序应读取参数映射，不反向猜测名称。独立的 `rtl_ip` 外部整数参数合同不接收隐式布尔转整数。
-- Rust 数字调用继续使用 `compile` 和 `Project::build_with_libraries`。含开关时用 `compile_configured`、`Project::build_configured` 或借用版 `build_configured_ref`。在 `xdl::Parameters` 中按 `Parameter::Natural(n)`、`Parameter::Bool(b)` 区分实参。读取诊断的 `ErrorContext.parameters` 和 `ParameterNotice.parameters` 时也按这两种变体处理。硬件图的 `Design.parameters` 只含整数；用 `parameter_values()` 取得含布尔开关的完整集合。
+- Rust 数字调用继续使用 `compile` 和 `Project::build_with_libraries`。含开关时用 `compile_configured`、`Project::build_configured` 或借用版 `build_configured_ref`。在 `xumi::Parameters` 中按 `Parameter::Natural(n)`、`Parameter::Bool(b)` 区分实参。读取诊断的 `ErrorContext.parameters` 和 `ParameterNotice.parameters` 时也按这两种变体处理。硬件图的 `Design.parameters` 只含整数；用 `parameter_values()` 取得含布尔开关的完整集合。
 
 ## 验证结果
 

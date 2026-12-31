@@ -3,7 +3,7 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..n4b import firmware, generate
 from ..stage7a.runner import check_hierarchy
 from ..stage7d.measure import digest
@@ -17,9 +17,11 @@ def load(path):
 
 
 def pins():
+    from ..holdout import recorded
+    from hashlib import sha256
     files = load(HERE/"inputs.json")
     for name, sha in files.items():
-        require(digest(HERE.parent/name) == sha, f"reference changed: {name}")
+        require(sha256(recorded(HERE.parent/name)).hexdigest() == sha, f"reference changed: {name}")
     return files
 
 

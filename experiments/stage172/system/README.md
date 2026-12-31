@@ -11,28 +11,28 @@
 
 ## 生成并交付
 
-从仓库根运行。回程从标准根使用 [stream.group_arbiter](../../../stdlib/std/stream/group_arbiter.xdl)，从显式工程库使用 [io.handoff.mailbox](../../stage167/lib/io/mailbox.xdl)。选择 [回程链](replies.json) 后应查到 3 位分组仲裁状态和 25 位邮箱状态。
+从仓库根运行。回程从标准根使用 [stream.group_arbiter](../../../stdlib/std/stream/group_arbiter.xum)，从显式工程库使用 [io.handoff.mailbox](../../stage167/lib/io/mailbox.xum)。选择 [回程链](replies.json) 后应查到 3 位分组仲裁状态和 25 位邮箱状态。
 
 ```sh
 set -eu
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage172/system
 out=$(mktemp -d)
 set -- --library-root experiments/stage167/lib --library-root stdlib
 "$x" wiring plan "$d/replies.json" "$@"
-"$x" wiring emit "$d/replies.json" chain "$@" > "$out/replies.xdl"
-"$x" wiring check "$d/replies.json" "$out/replies.xdl" "$@"
-set -- "$@" --lib "$d/burst.xdl" --lib "$out/replies.xdl"
+"$x" wiring emit "$d/replies.json" chain "$@" > "$out/replies.xum"
+"$x" wiring check "$d/replies.json" "$out/replies.xum" "$@"
+set -- "$@" --lib "$d/burst.xum" --lib "$out/replies.xum"
 for cfg in red blue; do
     mkdir "$out/$cfg"
-    top="$out/$cfg/sampler.xdl"
-    "$x" expand "$d/sampler.xdl.in" --config "$d/$cfg.toml" -o "$top" "$@"
+    top="$out/$cfg/sampler.xum"
+    "$x" expand "$d/sampler.xum.in" --config "$d/$cfg.toml" -o "$top" "$@"
     "$x" wiring check "$d/probes.json" "$top" "$@"
     "$x" "$top" "$@" --emit sv -o "$out/$cfg.sv"
 done
-"$x" "$out/red/sampler.xdl" "$@" --events "$d/short.jsonl"
+"$x" "$out/red/sampler.xum" "$@" --events "$d/short.jsonl"
 cp "$d/station.sv" "$d/station_tb.sv" "$d/receiver/receiver.sv" "$d/red.vec" "$d/blue.vec" "$out/"
-ip="$d/receiver/digest.xdl"
+ip="$d/receiver/digest.xum"
 "$x" export "$ip" --format sv -P PARITY=false --example "$d/receiver/tb.sv" --out "$out/red_ip"
 "$x" export "$ip" --format sv -P PARITY=true --example "$d/receiver/tb.sv" --out "$out/blue_ip"
 "$x" export "$ip" --format sv --parametric --example "$d/receiver/tb.sv" --out "$out/ip"
@@ -62,24 +62,24 @@ check blue ip -DPARAMETRIC -DBLUE
 
 ## 复现扩展、错接和重构
 
-- **原版**：生成时的两个 `--lib` 分别用 [original/burst.xdl](original/burst.xdl)、[hand/replies.xdl](hand/replies.xdl)，接收用 [原 red](original/red.vec)、[原 blue](original/blue.vec) 向量。原版只交付标签和低字节，不用扩展版短测。预期 `PASS 835`、`PASS 939`。
-- **扩展**：只把发送模块换成 [burst.xdl](burst.xdl)，保留手写回程，改用新向量。两个实例一起扩展，尾项变为高字节。**重构**：仅将手写回程换成 `wiring emit` 的结果；激励、预期和调用方不变。
+- **原版**：生成时的两个 `--lib` 分别用 [original/burst.xum](original/burst.xum)、[hand/replies.xum](hand/replies.xum)，接收用 [原 red](original/red.vec)、[原 blue](original/blue.vec) 向量。原版只交付标签和低字节，不用扩展版短测。预期 `PASS 835`、`PASS 939`。
+- **扩展**：只把发送模块换成 [burst.xum](burst.xum)，保留手写回程，改用新向量。两个实例一起扩展，尾项变为高字节。**重构**：仅将手写回程换成 `wiring emit` 的结果；激励、预期和调用方不变。
 - **错接**：在临时目录用下列命令互换两个 16 位输入。展开合法，来源合同应先在 `sampler.heat.reading` 拒绝。即使跳过来源检查，第 34 事件 `payload` 也应报期望 16、实际 201。恢复原模板后重新展开和复验。使用生成步骤中的 `x`、`d` 和 `out`，另需 GNU patch。
 
 ```sh
 set -eu
 mkdir "$out/fault"
-cp "$d/sampler.xdl.in" "$out/fault/"
+cp "$d/sampler.xum.in" "$out/fault/"
 patch -d "$out/fault" -p0 < "$d/swapped.patch"
-set -- --library-root experiments/stage167/lib --lib "$d/burst.xdl" --lib "$d/hand/replies.xdl"
-top="$out/fault/sampler.xdl"
+set -- --library-root experiments/stage167/lib --lib "$d/burst.xum" --lib "$d/hand/replies.xum"
+top="$out/fault/sampler.xum"
 build() {
-    "$x" expand "$out/fault/sampler.xdl.in" --root "$out/fault" --config "$d/red.toml" -o "$top" "$@"
+    "$x" expand "$out/fault/sampler.xum.in" --root "$out/fault" --config "$d/red.toml" -o "$top" "$@"
 }
 build "$@"
 if "$x" wiring check "$d/probes.json" "$top" "$@"; then exit 1; fi
 if "$x" "$top" "$@" --events "$d/short.jsonl"; then exit 1; fi
-cp "$d/sampler.xdl.in" "$out/fault/"
+cp "$d/sampler.xum.in" "$out/fault/"
 build "$@"
 "$x" wiring check "$d/probes.json" "$top" "$@"
 "$x" "$top" "$@" --events "$d/short.jsonl"

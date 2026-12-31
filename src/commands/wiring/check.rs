@@ -295,7 +295,7 @@ pub(crate) fn verify(
         .as_str()
         .or_else(|| ir["module"].as_str())
         .ok_or("missing IR top")?;
-    if mapping["format"] != "xdl-rtl-map-v1" || mapping["top"] != top {
+    if mapping["format"] != "xumi-rtl-map-v1" || mapping["top"] != top {
         return Err(format!("{top}: inconsistent RTL map"));
     }
     if spec["top"] != top {
@@ -401,7 +401,7 @@ mod tests {
                 drive done=saved
             }
         }";
-        let (ir, mut map, _) = exports("chain.xdl", Some(source), Default::default()).unwrap();
+        let (ir, mut map, _) = exports("chain.xum", Some(source), Default::default()).unwrap();
         let mut spec = json!({"top":"chain", "checks":{
             "chain.done":["drive",1,["origin","saved"]],
             "chain.saved":["next",1,["origin","start"]]

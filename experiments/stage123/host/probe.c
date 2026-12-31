@@ -36,7 +36,7 @@ int main(void) {
     panel_clear_pending(window, 0xa5a50c33u);
     show_window(window);
 
-    // Only the XDL design applies W1C and read-clear side effects.
+    // Only the Xumi design applies W1C and read-clear side effects.
     while (scanf("%" SCNu32, &window[0]) == 1) {
         for (unsigned i = 1; i < 5; ++i)
             if (scanf("%" SCNu32, &window[i]) != 1) return 1;

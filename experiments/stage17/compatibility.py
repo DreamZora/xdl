@@ -22,7 +22,7 @@ def verify(old, new, *, historical=False):
     baseline = json.loads((HERE / "baseline.json").read_bytes())
     candidate = json.loads((HERE / "results.json").read_bytes()) if historical else updated_archive()
     for top in SAMPLES:
-        with TemporaryDirectory(prefix="xdl-17-signature-") as tmp:
+        with TemporaryDirectory(prefix="xumi-17-signature-") as tmp:
             work = Path(tmp)
             case = original(work, top)
             reference = None
@@ -58,7 +58,7 @@ def fft_cost(compiler, *, historical=False):
         cmd = [compiler, V1 / "examples/fft/Fft4.xdl"]
         for enabled, name, lib in ((extend, "Butterfly8", "XExtend"), (narrow, "Narrow8", "XNarrow")):
             directory = HERE / "trial" if enabled else V1 / "examples/fft"
-            cmd.extend(("--lib", directory / f"{name}.xdl"))
+            cmd.extend(("--lib", directory / (name + (".xum" if enabled else ".xdl"))))
             if enabled:
                 cmd.extend(("--lib", library(V1 / "stdlib/trial" / f"{lib}.xdl", historical)))
         with TemporaryDirectory() as tmp:

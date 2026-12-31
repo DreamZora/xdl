@@ -78,7 +78,7 @@ def directed(compiler, files, graph):
     inputs["vectors.jsonl"] = vectors_text(SimpleNamespace(vectors=rows))
     msg = dict(version=1, top=PIPE, libs=libs, sim="vectors.jsonl", engine="interpreter", emit=["sv"])
     broken = mutate(inputs, "irq")
-    with TemporaryDirectory(prefix="xdl-r6b-local-") as tmp:
+    with TemporaryDirectory(prefix="xumi-r6b-local-") as tmp:
         work = Path(tmp)
         apply(work, {}, inputs)
         with session(work, compiler, errors=True) as proc:

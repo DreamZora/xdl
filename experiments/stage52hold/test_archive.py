@@ -1,4 +1,4 @@
-"""Recompute observations from the sealed pin-only models. No XDL tools required."""
+"""Recompute observations from the sealed pin-only models. No Xumi tools required."""
 import json
 import re
 from unittest import TestCase
@@ -68,7 +68,7 @@ class Archive(TestCase):
                 info = self.full["results"][s][name]["faults"]
                 self.assertEqual(info.keys(), FAULTS[top].keys())
                 self.assertEqual(len(info), 4)
-                text = (HERE/s/(top+".xdl")).read_text()
+                text = (HERE/s/(top+".xum")).read_text()
                 for label, record in info.items():
                     a, b = mutations(top, s)[label]
                     self.assertEqual(text.count(a), 1)

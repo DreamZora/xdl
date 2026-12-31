@@ -203,11 +203,11 @@ impl Writer<'_> {
         self.source(at);
         let serial = self.serial;
         self.serial += 1;
-        self.line(format_args!("  cell {kind} $xdl$c{serial}"));
+        self.line(format_args!("  cell {kind} $xumi$c{serial}"));
         let line = self.line;
         let target = self.target();
         if let Some(def) = self.trace.as_deref_mut() {
-            let name = format!("$xdl$c{serial}");
+            let name = format!("$xumi$c{serial}");
             let Some(&(_, output)) = pins.last() else {
                 self.trace_error.get_or_insert_with(|| {
                     Error::new(

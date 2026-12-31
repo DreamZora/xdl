@@ -9,8 +9,8 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
-from xdl_tools.project.manifest import digest, encoded
+from xumi_tools.coverage import require
+from xumi_tools.project.manifest import digest, encoded
 from ..evidence import read_json
 from ..ram_evidence import RAM_1_1_0
 from ..stage52mapping.__main__ import portable_digests
@@ -23,7 +23,7 @@ from .audit import trace
 
 def prepare(out, compiler):
     ref = read_json(RAM_1_1_0, "experiments/stage64ram/results.json")["maps"]["gates"]
-    model = Path(os.environ["XDL_ICE_ROOT"]).resolve()/"share/yosys/ice40/cells_sim.v"
+    model = Path(os.environ["XUMI_ICE_ROOT"]).resolve()/"share/yosys/ice40/cells_sim.v"
     require(digest(model) == MODEL, "wrong iCE40 model")
     ext = host(out, Path("extensions/ice40/ram"), compiler)
     target = out/"gates"
@@ -75,7 +75,7 @@ def rebuild(out, compiler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--out", type=Path)
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()

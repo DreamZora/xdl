@@ -9,13 +9,13 @@ from ..orc.measure import completion
 from .check_orc import Check
 
 SAMPLE = b'{"after":{"y":0},"before":null,"sample":1}\n'
-ERROR = (b'input.xdl:2:9: E_MISMATCH: sample 2 phase=before signal=y expected=1 actual=0 '
+ERROR = (b'input.xum:2:9: E_MISMATCH: sample 2 phase=before signal=y expected=1 actual=0 '
          b'inputs={"rst":0} in Probe {} (end column 12)\n')
 
 
 class OrcChecks(unittest.TestCase):
     check = Check(Path("."), Path("jit"), Path("static"))
-    cmd = [check.compiler, "input.xdl"]
+    cmd = [check.compiler, "input.xum"]
 
     def test_silent_fallback_and_wrong_batch_results(self):
         default = CompletedProcess([], 0, SAMPLE + completion("interpreter", 1), b"")

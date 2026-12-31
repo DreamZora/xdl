@@ -8,7 +8,7 @@ struct Inputs(PathBuf);
 
 impl Inputs {
     fn new(name: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!("xdl wiring {name} {}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("xumi wiring {name} {}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         Self(dir)
     }
@@ -27,7 +27,7 @@ impl Drop for Inputs {
 }
 
 fn run(args: &[&str], code: i32) -> String {
-    let out = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let out = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .env_clear()
         .args(args)
         .output()
@@ -59,7 +59,7 @@ fn wide_layout_packs_low_first_and_extracts_an_independent_word() {
     }"#;
     let contract = files.write("layout.json", spec);
     let args = ["wiring", "layout", &contract, "Frame"];
-    let module = files.write("frame.xdl", &run(&args, 0));
+    let module = files.write("frame.xum", &run(&args, 0));
     let rows = files.write(
         "frame.jsonl",
         concat!(
@@ -88,7 +88,7 @@ fn generated_instances_resolve_both_directions_and_complete_pin_sets() {
                 "wiring",
                 "check",
                 contract,
-                "experiments/stage91/composition/fixture/Top.xdl",
+                "experiments/stage91/composition/fixture/Top.xum",
                 "--library-root",
                 "experiments/stage91/composition/fixture/blocks",
                 "--library-root",
@@ -144,7 +144,7 @@ fn typed_links_reject_swapped_payload_and_reverse_status_then_recover() {
     drive north.data = saved
     drive left.status = north.status
 }";
-    let top = files.write("route.xdl", source);
+    let top = files.write("route.xum", source);
     let contract = files.write(
         "route.json",
         r#"{"top":"route","links":{"route":[["left","north"],["right","south"]]}}"#,
@@ -155,15 +155,15 @@ fn typed_links_reject_swapped_payload_and_reverse_status_then_recover() {
     assert_eq!(good["checked"]["route.left.status"]["width"], 2);
     for (expected, actual, location) in [
         ("left.data", "right.data", "via route.saved"),
-        ("north.status", "south.status", "route.xdl:8:"),
+        ("north.status", "south.status", "route.xum:8:"),
     ] {
-        files.write("route.xdl", &source.replace(expected, actual));
+        files.write("route.xum", &source.replace(expected, actual));
         let error = run(&args, 1);
         for part in [expected, actual, location] {
             assert!(error.contains(part), "{error}");
         }
     }
-    files.write("route.xdl", source);
+    files.write("route.xum", source);
     assert_eq!(report(&args), good);
 }
 
@@ -180,7 +180,7 @@ fn source_contracts_see_the_last_update_and_its_original_predecessor() {
         "wiring",
         "check",
         &contract,
-        "experiments/stage144/Trial.xdl",
+        "experiments/stage144/Trial.xum",
         "-P",
         "N=4",
     ];

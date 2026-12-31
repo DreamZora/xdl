@@ -23,7 +23,7 @@ def prepare(exe, work):
     root = work / "input"
     app = root / APP
     app.mkdir(parents=True)
-    for pattern in ("*.json", "*.jsonl", "*.xdl", "*.toml"):
+    for pattern in ("*.json", "*.jsonl", "*.xum", "*.toml"):
         for source in HERE.glob(pattern):
             if source.name != "results.json":
                 copyfile(source, app/source.name)
@@ -37,13 +37,13 @@ def prepare(exe, work):
 
 def compile_chain(app, box, mode):
     file = mode + ".json"
-    path = "generated/" + mode + ".xdl"
+    path = "generated/" + mode + ".xum"
     cmd = [*box, "wiring"]
     choices = json.loads(call(app, *cmd, "plan", file, *LIBS))
     plan, = choices["candidates"]
     require(plan["choice"] == "chain", mode)
     source = call(app, *cmd, "emit", file, "chain", *LIBS)
-    require(source == (HERE/path).read_text(), (mode, "stale generated XDL"))
+    require(source == (HERE/path).read_text(), (mode, "stale generated Xumi"))
     (app/path).write_text(source)
     checked = json.loads(call(app, *cmd, "check", file, path, *LIBS))
     require(set(plan["contract"]["checks"]) == set(checked["checked"]), mode)
@@ -55,8 +55,8 @@ def compile_chain(app, box, mode):
 
 
 def command(box, mode, variant):
-    src = "capture_cross.xdl" if mode == "cross" else "capture.xdl"
-    return [*box, src, "--lib", "receiver.xdl", "--lib", f"{variant}/{mode}.xdl", *LIBS]
+    src = "capture_cross.xum" if mode == "cross" else "capture.xum"
+    return [*box, src, "--lib", "receiver.xum", "--lib", f"{variant}/{mode}.xum", *LIBS]
 
 
 def matrix(app, box, manifest):
@@ -70,14 +70,14 @@ def matrix(app, box, manifest):
 def faults(app, box):
     errors = {}
     for name, source, original, modified, signal in (
-        ("tail", "generated/direct.xdl", "last = last,", "last = 0,", "final_item"),
-        ("alias", "capture.xdl", "next held = side", "next held = samples[0]", "echo"),
-        ("early", "receiver.xdl", "(valid & take)", "(valid & (take | tail))", "frame_sum"),
+        ("tail", "generated/direct.xum", "last = last,", "last = 0,", "final_item"),
+        ("alias", "capture.xum", "next held = side", "next held = samples[0]", "echo"),
+        ("early", "receiver.xum", "(valid & take)", "(valid & (take | tail))", "frame_sum"),
     ):
         file = app/source
         correct = file.read_text()
         file.write_text(edit(correct, original, modified))
-        err = json.loads(call(app, *box, "project", "xdl.toml", "--events", "--matrix", fails=True))
+        err = json.loads(call(app, *box, "project", "xumi.toml", "--events", "--matrix", fails=True))
         require(err["code"] == "E_MISMATCH" and err["config"] == "direct", err)
         event = err["diagnostic"]["event"]
         require(event["signal"] == signal, event)
@@ -90,7 +90,7 @@ def faults(app, box):
             diag = call(app, *box, "wiring", "check", "direct.json", source, *LIBS, fails=True)
             require("frame_path.pick.last" in diag, diag)
         file.write_text(correct)
-        matrix(app, box, "xdl.toml")
+        matrix(app, box, "xumi.toml")
     errors["contracts"] = audit(app, box, LIBS)
     return errors
 
@@ -118,7 +118,7 @@ def run(work, exe, engine, synth):
     result = dict(paths=plans, faults=faults(app, box))
     costs = {}
     sibling = None
-    for variant, manifest in (("hand", "baseline.toml"), ("generated", "xdl.toml")):
+    for variant, manifest in (("hand", "baseline.toml"), ("generated", "xumi.toml")):
         matrix(app, box, manifest)
         for mode, options in MODES.items():
             cmd = command(box, mode, variant)

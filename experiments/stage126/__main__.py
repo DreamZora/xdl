@@ -50,7 +50,7 @@ def inspect(art, typed, params, alarm):
 
 def check_errors(work, exe, request, source, config, first):
     """Change only the caller and compare recovery with a clean build."""
-    name = str(work / "dispatch.xdl")
+    name = str(work / "dispatch.xum")
     alien = source.replace("    interface Link", "    struct Other { value: uint[W + 5] }\n"
                                                "    interface Link")
     alien = alien.replace("stream.fifo[T = Job", "stream.fifo[T = Other")
@@ -86,13 +86,13 @@ def check_errors(work, exe, request, source, config, first):
 def project(work, exe, root, typed):
     src = HERE / "dispatch"
     if typed:
-        key = "std" if (root / "std/stream.xdl").is_file() else "trial"
-        text = (src / "dispatch.xdl").read_text().replace("trial.stream", key + ".stream")
+        key = "std" if (root / "std/stream.xum").is_file() else "trial"
+        text = (src / "dispatch.xum").read_text().replace("trial.stream", key + ".stream")
         libs = []
     else:
-        text = (src / "legacy/dispatch.xdl").read_text()
-        libs = [str(HERE.parent / path) for path in ("stage116/pipeline.xdl", "stage96/slot.xdl")]
-    top = work / "dispatch.xdl"
+        text = (src / "legacy/dispatch.xum").read_text()
+        libs = [str(HERE.parent / path) for path in ("stage116/pipeline.xum", "stage96/slot.xum")]
+    top = work / "dispatch.xum"
     top.write_text(text)
     requests, configs = [], []
     for name, w, d, n in CASES:

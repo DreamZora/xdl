@@ -125,7 +125,7 @@ pub struct Build {
     /// Only the project has a physical top and complete clock connections.
     pub timing: Arc<timing::TimingIr>,
     pub timing_rebound: bool,
-    /// Top retains its XDL name. Child symbols encode the effective parameters.
+    /// Top retains its Xumi name. Child symbols encode the effective parameters.
     pub top: String,
     pub definitions: BTreeMap<String, Arc<Definition>>,
     /// Each symbol occurs once, after all of its dependencies.

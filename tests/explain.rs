@@ -2,7 +2,7 @@
 use std::process::Command;
 
 fn query(args: &[&str], ok: bool) -> String {
-    let output = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let output = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .env_clear()
         .arg("explain")
         .args(args)
@@ -52,7 +52,7 @@ fn index_and_circuits_follow_the_build() {
         assert_eq!(listed, enabled, "{name}");
         let text = query(&[name], enabled);
         if enabled {
-            xdl::compile("example.xdl", &text, &Default::default()).unwrap();
+            xumi::compile("example.xum", &text, &Default::default()).unwrap();
             assert!(text.contains("\"expect\":"));
         }
     }
@@ -72,7 +72,7 @@ fn reversing_the_suggested_repairs_reproduces_each_diagnostic() {
         ),
     ] {
         let source = query(&[code], true).replace(good, bad);
-        let error = xdl::compile("example.xdl", &source, &Default::default()).unwrap_err();
+        let error = xumi::compile("example.xum", &source, &Default::default()).unwrap_err();
         assert_eq!(error.code, code);
         assert!(error.at.end_column > error.at.column);
     }
@@ -112,15 +112,15 @@ fn search_terms_route_to_enabled_examples_not_new_builtins() {
     }
     for (bad, code) in [
         (
-            include_str!("../experiments/stage157/missed/concat.xdl"),
+            include_str!("../experiments/stage157/missed/concat.xum"),
             "E_CALL",
         ),
         (
-            include_str!("../experiments/stage157/missed/mode.xdl"),
+            include_str!("../experiments/stage157/missed/mode.xum"),
             "E_TYPE",
         ),
         (
-            include_str!("../experiments/stage157/missed/bit.xdl"),
+            include_str!("../experiments/stage157/missed/bit.xum"),
             if cfg!(feature = "static-generate") {
                 "E_NAME"
             } else {
@@ -128,7 +128,7 @@ fn search_terms_route_to_enabled_examples_not_new_builtins() {
             },
         ),
     ] {
-        let e = xdl::compile("bad.xdl", bad, &Default::default()).unwrap_err();
+        let e = xumi::compile("bad.xum", bad, &Default::default()).unwrap_err();
         assert_eq!(e.code, code);
         assert_eq!(e.at.line, 2);
     }
@@ -139,30 +139,30 @@ fn search_terms_route_to_enabled_examples_not_new_builtins() {
 fn arrays_need_their_own_constructor() {
     let text =
         query(&["unpack"], true).replace("let items = Pair(raw)", "let items = unpack(Pair, raw)");
-    let error = xdl::compile("layout.xdl", &text, &Default::default()).unwrap_err();
+    let error = xumi::compile("layout.xum", &text, &Default::default()).unwrap_err();
     assert_eq!(error.code, "E_TYPE");
     assert!(error.message.contains("record"), "{error:?}");
 }
 
 #[test]
 fn reserved_name_diagnostics_point_to_a_working_repair() {
-    let broken = include_str!("../experiments/stage157/missed/reserved.xdl");
+    let broken = include_str!("../experiments/stage157/missed/reserved.xum");
     let mut draft = broken.to_owned();
     for (reserved, replacement, line) in [("low", "lo", 2), ("high", "hi", 3)] {
-        let e = xdl::compile("bad.xdl", &draft, &Default::default()).unwrap_err();
+        let e = xumi::compile("bad.xum", &draft, &Default::default()).unwrap_err();
         assert_eq!(e.code, "E_NAME");
         assert_eq!(
             (e.at.line, e.at.column, e.at.end_column),
             (line, 9, 9 + reserved.len())
         );
-        assert!(e.message.contains("xdl explain E_NAME"), "{e:?}");
+        assert!(e.message.contains("xumi explain E_NAME"), "{e:?}");
         assert!(
             e.message.contains(&format!("Try '{reserved}_data'")),
             "{e:?}"
         );
         draft = draft.replace(reserved, replacement);
     }
-    xdl::compile("fixed.xdl", &draft, &Default::default()).unwrap();
+    xumi::compile("fixed.xum", &draft, &Default::default()).unwrap();
     let example = query(&["E_NAME"], true);
     assert!(example.contains(&draft));
 }
@@ -170,20 +170,20 @@ fn reserved_name_diagnostics_point_to_a_working_repair() {
 #[test]
 fn explain_bit_not_and_word_inversion_without_typing_an_unavailable_call() {
     let source = "module turn(in x:uint[4], out y:uint[4]) { drive y = x ^ 15 }";
-    xdl::compile("turn.xdl", source, &Default::default()).unwrap();
+    xumi::compile("turn.xum", source, &Default::default()).unwrap();
     for (op, code) in [("~", "E_SYNTAX"), ("!", "E_TYPE")] {
         let draft = source.replace("x ^ 15", &format!("{op}x"));
-        let e = xdl::compile("turn.xdl", &draft, &Default::default()).unwrap_err();
+        let e = xumi::compile("turn.xum", &draft, &Default::default()).unwrap_err();
         assert_eq!(e.code, code);
         assert_eq!(&draft[e.at.column - 1..e.at.end_column - 1], op);
         assert!(e.message.contains("word ^ mask"), "{e:?}");
         assert_eq!(
-            e.message.contains("xdl explain invert"),
+            e.message.contains("xumi explain invert"),
             cfg!(feature = "word-ops")
         );
     }
     let flag = "module turn(in x:bit, out y:bit) { drive y = !x }";
-    xdl::compile("bit.xdl", flag, &Default::default()).unwrap();
+    xumi::compile("bit.xum", flag, &Default::default()).unwrap();
 }
 
 #[cfg(feature = "static-generate")]
@@ -197,7 +197,7 @@ fn combinational_bindings_cannot_sit_beside_a_clocked_body() {
         (format!("{block} {choose}"), "if"),
     ] {
         let draft = format!("{decl} {body} }}");
-        let e = xdl::compile("turn.xdl", &draft, &Default::default()).unwrap_err();
+        let e = xumi::compile("turn.xum", &draft, &Default::default()).unwrap_err();
         assert_eq!(e.code, "E_SYNTAX");
         assert_eq!(&draft[e.at.column - 1..e.at.end_column - 1], token);
         assert!(e.message.contains("inside sync"), "{e:?}");
@@ -206,7 +206,7 @@ fn combinational_bindings_cannot_sit_beside_a_clocked_body() {
         "{decl} {} }}",
         block.replace("drive q=v", &format!("{choose} drive q=v"))
     );
-    xdl::compile("turn.xdl", &fixed, &Default::default()).unwrap();
+    xumi::compile("turn.xum", &fixed, &Default::default()).unwrap();
 }
 
 #[cfg(feature = "static-generate")]
@@ -232,12 +232,12 @@ fn static_state_mistakes_keep_the_first_span_and_name_a_legal_form() {
             "use -%",
         ),
     ] {
-        let e = xdl::compile("draft.xdl", draft, &Default::default()).unwrap_err();
+        let e = xumi::compile("draft.xum", draft, &Default::default()).unwrap_err();
         assert_eq!((e.at.line, e.code), (line, code));
         assert!(e.message.contains(hint), "{e:?}");
     }
-    let fixed = include_str!("../experiments/stage172/suite/rtl/add/solution/Trial.xdl");
-    xdl::compile("fixed.xdl", fixed, &Default::default()).unwrap();
+    let fixed = include_str!("../experiments/stage172/suite/rtl/add/solution/Trial.xum");
+    xumi::compile("fixed.xum", fixed, &Default::default()).unwrap();
 }
 
 #[cfg(feature = "pure-functions")]
@@ -247,5 +247,5 @@ fn mux_is_still_an_ordinary_user_function() {
         fn mux(sel:bit, x:bit, z:bit) -> bit { return sel ? x : z }
         drive y = mux(s, a, b)
     }";
-    xdl::compile("m.xdl", source, &Default::default()).unwrap();
+    xumi::compile("m.xum", source, &Default::default()).unwrap();
 }

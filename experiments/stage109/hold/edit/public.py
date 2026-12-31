@@ -1,7 +1,7 @@
 from pathlib import Path
 from answer import monitor
 
-cmd = ['target/iteration-base', Path(__file__).with_name('archive.xdl')]
+cmd = ['target/iteration-base', Path(__file__).with_name('archive.xum')]
 for pairs, target in [
         ([(0, 0), (1, 0), (0, 0), (0, 1)], 'sampled'),
         ([(0, 0), (1, 0), (0, 0), (0, 0), (0, 0)], 'counterexample')]:

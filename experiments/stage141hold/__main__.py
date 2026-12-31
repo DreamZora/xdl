@@ -1,4 +1,4 @@
-"""Independent clock and memory holdouts for the two native XDL engines."""
+"""Independent clock and memory holdouts for the two native Xumi engines."""
 import argparse
 import json
 from pathlib import Path
@@ -58,7 +58,7 @@ def compare(actual, expected):
 
 def partial_writes(work, exe, body, engine):
     """Exercise uninitialized bits independently of the registered image case."""
-    (work / "cold.xdl").write_text(body.replace(" init IMAGE", ""))
+    (work / "cold.xum").write_text(body.replace(" init IMAGE", ""))
     # Words use (value, known); zeroing a bit also makes it known.
     unknown, reset = (0, 0), (0, 8191)
     a, b, full = (0x1000, 0x1001), (0x1010, 0x1011), (0x1010, 0x1fff)
@@ -86,7 +86,7 @@ def partial_writes(work, exe, body, engine):
             after = {k: dict(value=v, known=m) for k, (v, m) in ports.items()}
             want.append(dict(event=len(rows), after=after))
     want.append(dict(status="ok", engine=engine, checked=len(rows), events=len(rows)))
-    cmd = [exe, "cold.xdl", "--engine", engine, "--events", "-", "--known-bits"]
+    cmd = [exe, "cold.xum", "--engine", engine, "--events", "-", "--known-bits"]
     compare(run(work, cmd, encode(rows)), want)
 
 
@@ -117,7 +117,7 @@ def late_error(work, exe, request, mode, rows, expected):
 
 
 def engine_checks(work, exe, top, data, body, rows, mode, engine):
-    path = work / (top + ".xdl")
+    path = work / (top + ".xum")
     cmd = [exe, path.name, "--" + mode, "-", "--engine", engine, "--batch-size", "239"]
     request = dict(version=1, top=path.name, engine=engine)
     if top == "meters":
@@ -146,7 +146,7 @@ def engine_checks(work, exe, top, data, body, rows, mode, engine):
 
 
 def verify(work, exe, top, variant):
-    body = (HERE / (top + ".xdl")).read_text()
+    body = (HERE / (top + ".xum")).read_text()
     image = HERE / "boot.hex"
     if top == "meters":
         rows, counts = oracle.meters(variant)
@@ -165,7 +165,7 @@ def verify(work, exe, top, variant):
             engine_checks(work, exe, top, image, body, sequence, mode, engine)
         if top == "pages":
             partial_writes(work, exe, body, engine)
-    cmd = [exe, top + ".xdl"]
+    cmd = [exe, top + ".xum"]
     if top == "pages":
         cmd += ["--image", f"IMAGE={image}"]
     hardware(work, cmd, top, WIDTHS[top], checks["events"], counts)

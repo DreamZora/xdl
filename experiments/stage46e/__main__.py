@@ -45,7 +45,7 @@ def mistakes(case):
 def invalid(work, cmd, case):
     result = {}
     for key, (name, old, new, code) in mistakes(case).items():
-        path = work/STD/(name+".xdl") if name else work/cmd[1]
+        path = work/STD/(name+".xum") if name else work/cmd[1]
         orig = path.read_bytes()
         change(path, old, new)
         errors = set()
@@ -79,7 +79,7 @@ def run(case, binary):
                 continue
             report["invalid"] = invalid(work, cmd, case)
             for name, (old, new, *targets) in FAULTS.items():
-                path = work/STD/(name+".xdl")
+                path = work/STD/(name+".xum")
                 orig = path.read_bytes()
                 change(path, old, new)
                 fault = targets[case.reverse]
@@ -99,23 +99,23 @@ def run(case, binary):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--jobs", type=int, choices=(1, 2), default=1)
     cli.add_argument("--json", type=Path)
     cli.add_argument("--compare", action="store_true")
     args = cli.parse_args()
     binary = args.compiler.resolve(strict=True)
-    tools = dict(xdl=digest(binary), yosys=version("yosys", "-V"), iverilog=version("iverilog", "-V"))
+    tools = dict(xumi=digest(binary), yosys=version("yosys", "-V"), iverilog=version("iverilog", "-V"))
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         tasks = {c.name: pool.submit(run, c, binary) for c in CASES}
         result = dict(tools=tools, cases={name: job.result() for name, job in tasks.items()})
-    require(digest(binary) == tools["xdl"], "compiler changed")
+    require(digest(binary) == tools["xumi"], "compiler changed")
     if args.json:
         args.json.write_text(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True)+"\n")
     if args.compare:
         expected = json.loads((HERE/"results.json").read_text())
-        print("different compiler", expected["tools"]["xdl"] != tools["xdl"])
-        expected["tools"]["xdl"] = tools["xdl"]
+        print("different compiler", expected["tools"]["xumi"] != tools["xumi"])
+        expected["tools"]["xumi"] = tools["xumi"]
         require(expected == result, "changed crossing report")
 
 

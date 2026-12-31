@@ -1,0 +1,42 @@
+{
+  "dependencies": [],
+  "format": "xumi-lock-v1",
+  "imports": {
+    "../../stdlib/std/bits.xum": {
+      "key": "std.bits",
+      "kind": "library",
+      "library": "bit_ops",
+      "name": "bit_ops",
+      "public": true,
+      "sha256": "1255eab2ce49792ef12cdecc1aaa6afddaf70e74ae57dc388237b4491ad9a551"
+    },
+    "../../stdlib/std/mask_merge.xum": {
+      "key": "std.bits",
+      "kind": "module",
+      "library": "bit_ops",
+      "name": "mask_merge",
+      "public": true,
+      "sha256": "b92176df9547d283e33e443e59ddfc8fb33d8a4c95d9120409d73882077fab8d"
+    },
+    "../../stdlib/std/select_range.xum": {
+      "key": "std.bits",
+      "kind": "module",
+      "library": "bit_ops",
+      "name": "select_range",
+      "public": true,
+      "sha256": "45cc9f215a6482f0492a93b4eeb0116f744edbe064d4b5e981d72e6318b9041a"
+    }
+  },
+  "libraries": {
+    "std.bits": {
+      "path": "../../stdlib/std/bits.xum",
+      "sha256": "1255eab2ce49792ef12cdecc1aaa6afddaf70e74ae57dc388237b4491ad9a551",
+      "used": true
+    }
+  },
+  "library_roots": [
+    "../../stdlib"
+  ],
+  "packages": {},
+  "target": null
+}

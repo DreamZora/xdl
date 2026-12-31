@@ -4,11 +4,11 @@
 
 ## 同一规则作用在不同输入上
 
-[定时器](../experiments/compile_time/reuse/scalar/blocks/timer.xdl)每经过 PERIOD 个使能上升沿发一次脉冲。停顿时相位不前进，脉冲撤销；同步高复位优先清空状态。[地址译码器](../experiments/compile_time/reuse/scalar/blocks/decoder.xdl)只在写请求有效且地址小于 CAPACITY 时允许写入，另有末字标记。译码是组合逻辑，不存储数据。两项可以单独使用；本次用一个顶层观测两者的行为和修改传播。
+[定时器](../experiments/compile_time/reuse/scalar/blocks/timer.xum)每经过 PERIOD 个使能上升沿发一次脉冲。停顿时相位不前进，脉冲撤销；同步高复位优先清空状态。[地址译码器](../experiments/compile_time/reuse/scalar/blocks/decoder.xum)只在写请求有效且地址小于 CAPACITY 时允许写入，另有末字标记。译码是组合逻辑，不存储数据。两项可以单独使用；本次用一个顶层观测两者的行为和修改传播。
 
-[共同调用方](../experiments/compile_time/reuse/owner/observer.xdl)用下面一条规则定义两个边界。前者以时间计，后者以地址数计。函数在模块体内声明：
+[共同调用方](../experiments/compile_time/reuse/owner/observer.xum)用下面一条规则定义两个边界。前者以时间计，后者以地址数计。函数在模块体内声明：
 
-```xdl
+```xumi
 const fn boundary(n: pos, quantum: pos) -> pos {
     return $ceil_div(n, quantum) * quantum
 }
@@ -18,10 +18,10 @@ const fn boundary(n: pos, quantum: pos) -> pos {
 
 | 归属 | 适合什么情况 | 改动代价 |
 | --- | --- | --- |
-| [显式参数](../experiments/compile_time/reuse/explicit/observer.xdl) | 外部工程本来就有经过确认的两个边界 | 公开形参从 3 个增到 5 个。调用者计算边界，顶层用两条 `where` 分别检查。联合变更需一起改约束及传值 |
-| [共同调用方](../experiments/compile_time/reuse/owner/observer.xdl) | 上层负责分配，公式必须共同维护 | 两个实参在本模块内得出。调用者不能覆盖派生量；与显式版使用完全相同的叶模块 |
+| [显式参数](../experiments/compile_time/reuse/explicit/observer.xum) | 外部工程本来就有经过确认的两个边界 | 公开形参从 3 个增到 5 个。调用者计算边界，顶层用两条 `where` 分别检查。联合变更需一起改约束及传值 |
+| [共同调用方](../experiments/compile_time/reuse/owner/observer.xum) | 上层负责分配，公式必须共同维护 | 两个实参在本模块内得出。调用者不能覆盖派生量；与显式版使用完全相同的叶模块 |
 | [各模块的局部函数](../experiments/compile_time/reuse/local/blocks/) | 规则不一定一起变，或两个工程之间没有共同调用方 | 修改一端不必改另一端。若约定真的需要一起变，修改和重新锁定两份库都要做到 |
-| [普通比较器模块](../experiments/compile_time/reuse/common/blocks/bound.xdl) | 希望复用判界及末项识别电路 | 两端显式导入 `blocks.compare`，多两个实例。输出随输入信号变化，不能拿来计算位宽 |
+| [普通比较器模块](../experiments/compile_time/reuse/common/blocks/bound.xum) | 希望复用判界及末项识别电路 | 两端显式导入 `blocks.compare`，多两个实例。输出随输入信号变化，不能拿来计算位宽 |
 
 这次的普通模块以 `within` 及 `last` 返回两个硬件位。若把 `check.last` 填到 `uint[check.last]` 的宽度位置，哪怕该实例已经展开，也应当在用到硬件信号处被拒绝。这种方式不能向独立用户库发布可用于签名的参数公式。如果需要更换顶层例化环境，选择已有边界的显式传值，或把规则与真正需要该规则的硬件一起封装。暂不引入跨库函数导入。
 
@@ -63,7 +63,7 @@ const fn boundary(n: pos, quantum: pos) -> pos {
 
 - **迁移。** 8/12/4 的四套工程分别复制到带空格的新目录，用原锁复测，产物与轨迹一致。[抽出单个模块](../experiments/compile_time/reuse/transfer.py)时，显式传值版和上层计算版使用同一套叶模块。两份叶文件各自单独复制就能运行，局部函数版也一样。比较器版各自还需要库索引和比较器源文件。四种工程各两次提取的 92 拍都与同一组独立引脚预期匹配。
 - **锁。** 工程锁保护显式导入的库，不锁可编辑的调用方。局部函数与比较器版各 4 档、两种修改、正反向共 32 次旧锁均报 `E_LOCK`。参数或顶层实现修改不必重锁，仍须重编相应定义并回放。
-- **负例。** 初次去掉根路径，四版均报 `E_IMPORT`。只漏掉比较器库时指向 `decoder.xdl:1:8`。改成严格边界后仍传原有 8 或 12，显式版在顶层第 10、11 行分别报 `E_CONSTRAINT`；外部试图覆盖上层派生 PERIOD 在第 5 行报 `E_PARAM`。下层试读上层函数报 `E_CALL`。将未导出的子级或其他库的函数用作实例参数，均在 boundary 处报 `E_CONST`。局部函数传入零步长报 `E_PARAM`。把比较器输出当位宽时，`decoder.xdl:7` 指向 `check.last` 的 last 并报 `E_CONST`。全部 13 项与干净诊断一致，恢复后复用先前计划。
+- **负例。** 初次去掉根路径，四版均报 `E_IMPORT`。只漏掉比较器库时指向 `decoder.xum:1:8`。改成严格边界后仍传原有 8 或 12，显式版在顶层第 10、11 行分别报 `E_CONSTRAINT`；外部试图覆盖上层派生 PERIOD 在第 5 行报 `E_PARAM`。下层试读上层函数报 `E_CALL`。将未导出的子级或其他库的函数用作实例参数，均在 boundary 处报 `E_CONST`。局部函数传入零步长报 `E_PARAM`。把比较器输出当位宽时，`decoder.xum:7` 指向 `check.last` 的 last 并报 `E_CONST`。全部 13 项与干净诊断一致，恢复后复用先前计划。
 
 ### 热编辑的代价
 
@@ -93,6 +93,6 @@ const fn boundary(n: pos, quantum: pos) -> pos {
 ```sh
 for cpu in 5 7; do
     taskset -c "$cpu" python3 -m experiments.compile_time.reuse.measure \
-        --compiler target/release/xdl > "target/reuse-cpu$cpu.json"
+        --compiler target/release/xumi > "target/reuse-cpu$cpu.json"
 done
 ```

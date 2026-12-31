@@ -14,14 +14,14 @@
 
 ## 复测
 
-从仓库根运行，`x` 指向包含日历检查的 `xdl`。良版用外部 `take` 决定接收，等价改写额外检查队列有效。故障版将两者相或，错误地在接收端阻塞时也取走一项。
+从仓库根运行，`x` 指向包含日历检查的 `xumi`。良版用外部 `take` 决定接收，等价改写额外检查队列有效。故障版将两者相或，错误地在接收端阻塞时也取走一项。
 
 ```sh
 d=experiments/stage152/queue
-"$x" verify "$d/good.xdl" --equiv "$d/equivalent.xdl" --calendar "$d/plan.json"
-"$x" verify "$d/good.xdl" --calendar "$d/plan.json"
-"$x" verify "$d/good.xdl" --equiv "$d/bad.xdl" --calendar "$d/plan.json"
-"$x" verify "$d/bad.xdl" --calendar "$d/plan.json"
+"$x" verify "$d/good.xum" --equiv "$d/equivalent.xum" --calendar "$d/plan.json"
+"$x" verify "$d/good.xum" --calendar "$d/plan.json"
+"$x" verify "$d/good.xum" --equiv "$d/bad.xum" --calendar "$d/plan.json"
+"$x" verify "$d/bad.xum" --calendar "$d/plan.json"
 ```
 
 前两条应退出 0，后两条应退出 1，反例的第 17 个事件满足 `take=0`，`dout` 从第一项变成了第二项。用不同的枚举顺序可能产生不同的具体数据值。

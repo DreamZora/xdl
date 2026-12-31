@@ -3,8 +3,8 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
-import subprocess
 
+from experiments.evidence import read_bytes
 from experiments.stage13.hardware import logic
 from experiments.stage33b.__main__ import run
 from experiments.stage78lang import require
@@ -17,12 +17,13 @@ BEFORE = "de0d78c869267eec04064fb52dbd501a534ba93e1f83f3e6c5f313912e72b2c5"
 
 
 def previous(path):
-    return subprocess.check_output(["git", "show", f"{BEFORE}:experiments/stage168/{path}"], cwd=HERE)
+    return read_bytes(BEFORE, Path("experiments/stage168") / path)
 
 
 def libraries(out, current):
     """Also measure the new scheduler alone, retaining the old serial T mux."""
     old = previous("lib/trial/group_arbiter.xdl").decode()
+    index = previous("lib/trial/packet.xdl").replace(b'"group_arbiter.xdl"', b'"group_arbiter.xum"')
     new = current.read_text()
     first = old.index("        let data[0]")
     require(new.count("        if N <= 2 {") == 2, "changed ablation boundaries")
@@ -33,8 +34,8 @@ def libraries(out, current):
     for name, text in (("old", old), ("prefix_only", control), ("new", new)):
         dest = out / name / "trial"
         dest.mkdir(parents=True)
-        (dest / "packet.xdl").write_bytes(previous("lib/trial/packet.xdl"))
-        (dest / "group_arbiter.xdl").write_text(text)
+        (dest / "packet.xum").write_bytes(index)
+        (dest / "group_arbiter.xum").write_text(text)
 
 
 def measure(work, compiler, top, n, width, implementation, std):
@@ -46,7 +47,7 @@ def measure(work, compiler, top, n, width, implementation, std):
         args = ["--library-root", std]
     elif implementation != "hand":
         args = ["--library-root", work.parent.parent / implementation]
-    name = top + ".xdl"
+    name = top + ".xum"
     (work / name).write_bytes(source)
     run(work, compiler, name, *args, "-P", f"N={n}", "-P", f"W={width}", "--emit", "sv", "-o", "dut.sv")
     ins, outs, rows, counts = suite(top, n, width, "group")
@@ -97,8 +98,8 @@ def main():
     out.mkdir(parents=True)
     compiler = args.compiler.resolve(strict=True)
     std = args.stdlib.resolve(strict=True)
-    current = HERE / "lib/trial/group_arbiter.xdl"
-    require((std / "std/stream/group_arbiter.xdl").read_bytes() == current.read_bytes(),
+    current = HERE / "lib/trial/group_arbiter.xum"
+    require((std / "std/stream/group_arbiter.xum").read_bytes() == current.read_bytes(),
             "standard library differs from the independently checked candidate")
     libraries(out, current)
     report = {}

@@ -1,4 +1,4 @@
-"""Handwritten local requests and observations for a directly wired XDL pair."""
+"""Handwritten local requests and observations for a directly wired Xumi pair."""
 from dataclasses import dataclass
 
 INPUTS = dict(rst=1, req_valid=1, fetch=1, addr=32, write_en=1, size_code=2,

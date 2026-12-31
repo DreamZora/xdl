@@ -1,5 +1,5 @@
 //! One immutable elaboration provides the RTL, the interface and the line map.
-//! Consumers never need to load the source tree or run the XDL compiler.
+//! Consumers never need to load the source tree or run the Xumi compiler.
 mod checks;
 mod parametric;
 
@@ -12,7 +12,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-const HELP: &str = "Usage: xdl export TOP.xdl --out DIR --format v|sv [OPTIONS]
+const HELP: &str = "Usage: xumi export TOP.xum --out DIR --format v|sv [OPTIONS]
   --parametric             preserve public parameters of one standalone SV module; no -P or --require
   --example TB.v|TB.sv     include a self-contained consumer testbench, without running it
   --require NAME           require an exportable top-level verify assertion (repeatable)
@@ -87,7 +87,7 @@ fn package(top: String, language: &str, options: Options) -> Result<(Products, V
         None
     };
     let manifest = json!({
-        "format":"xdl-rtl-export-v1", "compiler":env!("CARGO_PKG_VERSION"),
+        "format":"xumi-rtl-export-v1", "compiler":env!("CARGO_PKG_VERSION"),
         "top":build.top, "language":language,
         "mode":if options.parametric {"parametric"} else {"fixed"},
         "compile_order":[design], "definitions":build.order,
@@ -96,7 +96,7 @@ fn package(top: String, language: &str, options: Options) -> Result<(Products, V
         "verification":verification, "example":example
     });
     files.insert("manifest.json".into(), pretty(&manifest));
-    // A consumer without XDL must be able to reject mixed or damaged files,
+    // A consumer without Xumi must be able to reject mixed or damaged files,
     // including a line map copied from an earlier revision of the same design.
     let sums: String = files
         .iter()
@@ -172,7 +172,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
     let (Some(top), Some(out), Some(language @ ("sv" | "v"))) = (top, out, language.as_deref())
     else {
         return Err(format!(
-            "E_EXPORT: expected TOP.xdl, --out DIR and --format v|sv\n{HELP}"
+            "E_EXPORT: expected TOP.xum, --out DIR and --format v|sv\n{HELP}"
         ));
     };
     let dir: PathBuf = Path::new(&out).components().collect();

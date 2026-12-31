@@ -40,7 +40,7 @@
 
 ```sh
 python3 -m unittest discover -s experiments/round1/signed -t .
-python3 -m experiments.round1.signed --compiler target/release/xdl --orc target/n2/orc/release/xdl > target/signed.json
+python3 -m experiments.round1.signed --compiler target/release/xumi --orc target/n2/orc/release/xumi > target/signed.json
 python3 -m experiments.round1.signed.cost > target/signed-cost.json
 ```
 

@@ -2,7 +2,7 @@
 
 ## 验收判据
 
-沿用[首次启动 RAM 验证](verified-system.md)的 HX8K-CT256、种子 41、25 MHz、原始器件模型和[固定引脚](../experiments/verified_system/board.pcf)。冻结输入为 [Board](../experiments/verified_system/Board.xdl)、[Fabric](../experiments/verified_system/Fabric.xdl)、RV32I 核与 APB GPIO。[两次启动的独立预期](../experiments/verified_system/oracle.py)来自 20 条固定机器字的执行和总线协议。第 1 次启动停机时灯值为 6，复位后保留 RAM，第 2 次为 119。
+沿用[首次启动 RAM 验证](verified-system.md)的 HX8K-CT256、种子 41、25 MHz、原始器件模型和[固定引脚](../experiments/verified_system/board.pcf)。冻结输入为 [Board](../experiments/verified_system/Board.xum)、[Fabric](../experiments/verified_system/Fabric.xum)、RV32I 核与 APB GPIO。[两次启动的独立预期](../experiments/verified_system/oracle.py)来自 20 条固定机器字的执行和总线协议。第 1 次启动停机时灯值为 6，复位后保留 RAM，第 2 次为 119。
 
 1. 重新汇编固件，验证独立机器字、312 拍解释结果与四份生成文件的实际源码映射。双 RTL 各以独立语言模式解析、仿真。字级与门级 RTLIL 从文件直接读入 Yosys。
 2. 每种输出分别通用综合和 `synth_ice40 -nocarry` 映射，记录逻辑及寄存器开销。通用网表、映射、布线及回读按[独立引脚顺序](../experiments/verified_system/check.py)核对每路 623 个采样点，拒绝漏拍和未知位。分开记录数字结果与同域建立估计。
@@ -34,7 +34,7 @@
 
 ```sh
 source target/p38/env.sh
-python3 -m experiments.stage101.devices.boot --compiler target/release/xdl --work target/stage101/boot
+python3 -m experiments.stage101.devices.boot --compiler target/release/xumi --work target/stage101/boot
 ```
 
 [检查程序](../experiments/stage101/devices/boot.py)将报告写入工作目录的 `results.json`。查看 `v/netmap.json` 核对源码与四份输出。各格式目录内的 `generic.json`、`mapped.json` 和 `route.log` 分别给出通用单元、器件单元和放置结果。成功布线的目录另含 `routed.json`、`timing.json` 与三组位流和轨迹。默认进位对照在 `carry/`。

@@ -55,10 +55,10 @@ def check(work, compiler):
         top = "narrow_path" if name == "narrow" else "field_patch"
         keep = [] if name in ("direct", "narrow") else ["shift", "wide_shift", "rotate", "window"]
         text, extra, _ = binding(top, keep, name)
-        dut = top + ".xdl"
+        dut = top + ".xum"
         (work / dut).write_text(text)
-        (work / "cold.xdl").write_text((HERE / "cold.xdl").read_text().replace("field_patch", top))
-        cmd = [compiler, "cold.xdl", "--lib", dut, *extra]
+        (work / "cold.xum").write_text((HERE / "cold.xum").read_text().replace("field_patch", top))
+        cmd = [compiler, "cold.xum", "--lib", dut, *extra]
         trace = interpreter(work, cmd, outputs, source_rows)
         checks = {"interpreter": compare(rows, trace)}
         (work / "bench.v").write_text(bench(inputs, outputs, top, len(rows)))
@@ -105,7 +105,7 @@ def check_bounds(work, compiler):
             expected = {pin: "1" if highest < count else "0" if lowest >= count else "x"
                         for pin, count in [("aligned", w), ("valid", w-n+1)]}
             pins.append((row, expected))
-        cmd = [compiler, HERE / "cold_bounds.xdl", "--library-root", LIB,
+        cmd = [compiler, HERE / "cold_bounds.xum", "--library-root", LIB,
                "-P", f"W={w}", "-P", f"N={n}", "-P", f"K={k}"]
         trace = interpreter(work, cmd, dict(aligned=1, valid=1), pins)
         for code, (_, expected), actual in zip(distances, pins, trace, strict=True):

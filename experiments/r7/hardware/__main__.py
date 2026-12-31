@@ -19,11 +19,11 @@ from ...stage7d.measure import digest, version
 from ..__main__ import suite
 
 FAULTS = {
-    "fetch": ("WordCache.xdl", "drive m_fetch = offering & pending.code", "drive m_fetch = 0",
+    "fetch": ("WordCache.xum", "drive m_fetch = offering & pending.code", "drive m_fetch = 0",
               (2, "after", "m_fetch", 1, 0)),
-    "error": ("WordCache.xdl", "drive rsp_error = reporting & failed", "drive rsp_error = 0",
+    "error": ("WordCache.xum", "drive rsp_error = reporting & failed", "drive rsp_error = 0",
               (72, "after", "rsp_error", 1, 0)),
-    "writeback": ("WordCache.xdl", "writeback ? old_data : pending.data", "writeback ? 0 : pending.data",
+    "writeback": ("WordCache.xum", "writeback ? old_data : pending.data", "writeback ? 0 : pending.data",
                   (235, "after", "m_req_data", 123, 0)),
 }
 
@@ -62,7 +62,7 @@ def replay(engines):
     stats = dict(groups=groups, vectors_sha256=sha256(vectors.encode()).hexdigest(),
                  tools=tools(engines), hardware={}, faults={})
     cost = dict(sim={}, export={}, hardware={}, faults={})
-    with TemporaryDirectory(prefix="xdl-r7-hw-") as tmp:
+    with TemporaryDirectory(prefix="xumi-r7-hw-") as tmp:
         work = Path(tmp)
         command = runner.project(work, engines["interpreter"], r7)
         (work / "vectors.jsonl").write_text(vectors)
@@ -102,7 +102,7 @@ def replay(engines):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--orc", type=Path, required=True)
     cli.add_argument("--json", type=Path)
     args = cli.parse_args()

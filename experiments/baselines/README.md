@@ -7,20 +7,20 @@ python3 -m unittest discover -s experiments/baselines -t .
 python3 -m experiments.baselines.summary
 python3 -m experiments.baselines.cordic
 cargo build --locked --release
-python3 -m experiments.baselines fir --compiler target/release/xdl --quick
+python3 -m experiments.baselines fir --compiler target/release/xumi --quick
 ```
 
-完整回归还要 Linux、GNU time、Icarus、vvp、Yosys 及[共享 LLVM 21](../../docs/stage-7d3.md)。可调低 `--jobs` 限制并行工程数。`--quick` 只跑指定的 XDL 引擎。缺少 `--orc` 时只用解释器，路径数会相应减少，不能用作十路径报告。
+完整回归还要 Linux、GNU time、Icarus、vvp、Yosys 及[共享 LLVM 21](../../docs/stage-7d3.md)。可调低 `--jobs` 限制并行工程数。`--quick` 只跑指定的 Xumi 引擎。缺少 `--orc` 时只用解释器，路径数会相应减少，不能用作十路径报告。
 
 ```sh
 set -e
-cargo build --locked --release --features llvm-orc --bin xdl --target-dir target/orc
+cargo build --locked --release --features llvm-orc --bin xumi --target-dir target/orc
 mkdir -p target/baselines
 for name in fir cordic fixed rle
 do
-  python3 -m experiments.baselines "$name" --compiler target/release/xdl \
-    --orc target/orc/release/xdl --jobs 4 --json "target/baselines/$name.json"
-  python3 -m experiments.baselines.measure "$name" --compiler target/release/xdl \
+  python3 -m experiments.baselines "$name" --compiler target/release/xumi \
+    --orc target/orc/release/xumi --jobs 4 --json "target/baselines/$name.json"
+  python3 -m experiments.baselines.measure "$name" --compiler target/release/xumi \
     --json "target/baselines/$name-cost.json"
 done
 python3 -m experiments.baselines.summary target/baselines

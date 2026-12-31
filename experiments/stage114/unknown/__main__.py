@@ -11,7 +11,7 @@ from ...stage92.mask.replay import FORMATS, gate_cost, simulate
 from ...stage95.range.__main__ import decode
 from ...stage105.unknown import __main__ as oracle
 
-DUT = Path(__file__).resolve().parents[1] / "pick_2d.xdl"
+DUT = Path(__file__).resolve().parents[1] / "pick_2d.xum"
 
 
 def verify(work, compiler, shape):
@@ -23,7 +23,7 @@ def verify(work, compiler, shape):
     rows = [(pins, oracle.expected(*shape, *pins)) for pins in cases]
     opts = [s for name, n in zip("RCW", shape, strict=True) for s in ("-P", f"{name}={n}")]
     (work / "events").write_text("".join(oracle.event(*p) for p, _ in rows))
-    text = call(work, compiler, oracle.HERE / "probe.xdl", "--lib", DUT, *opts,
+    text = call(work, compiler, oracle.HERE / "probe.xum", "--lib", DUT, *opts,
                 "--events", "events", "--known-bits", "--batch-size", "64")
     records = list(map(json.loads, text.splitlines()))
     require(records.pop() == dict(status="ok", engine="interpreter", events=len(rows), checked=0),
@@ -49,7 +49,7 @@ def verify(work, compiler, shape):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
         result = {"/".join(map(str, shape)): verify(Path(tmp), args.compiler.resolve(strict=True), shape)

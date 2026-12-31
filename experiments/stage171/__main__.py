@@ -21,7 +21,7 @@ def overrides(params):
 
 def emit(source, cmd, top):
     out = f"package-{top}"
-    args = [*cmd, "export", top + ".xdl", "--out", out, "--format", "sv", "--parametric"]
+    args = [*cmd, "export", top + ".xum", "--out", out, "--format", "sv", "--parametric"]
     if top == "Trial":
         shutil.copyfile(Path(__file__).with_name("history_tb.sv"), source / "history_tb.sv")
         args += ["--example", "history_tb.sv"]
@@ -42,7 +42,7 @@ def emit(source, cmd, top):
             require("PASS: 13-bit and 65-bit histories" in run(consumer, "vvp", "example"),
                     "delivery example did not finish")
     metadata = json.loads((package / "params.json").read_text())
-    require(metadata["format"] == "xdl-parameters-v1" and metadata["top"] == top, metadata)
+    require(metadata["format"] == "xumi-parameters-v1" and metadata["top"] == top, metadata)
     expected = {"Trial": {"W": 8, "EXTRA": 0, "TAG_MSB": True},
                 "Blink": {"CLK_HZ": 50_000_000, "BLINK_HZ": 2},
                 "framed": {"W": 7, "LIMIT": 16}}[top]
@@ -52,7 +52,7 @@ def emit(source, cmd, top):
     require({p["name"]: p["default"] for p in metadata["parameters"]} == expected, metadata)
     rtl = (package / "design.sv").read_text()
     locations = json.loads((package / "map.json").read_text())
-    require(locations["format"] == "xdl-parametric-map-v1" and locations["top"] == top,
+    require(locations["format"] == "xumi-parametric-map-v1" and locations["top"] == top,
             locations)
     original = SOURCES[top].read_text().splitlines()
     require(locations["lines"] and len(locations["lines"]) == len(rtl.splitlines()),
@@ -79,23 +79,23 @@ def native(args, notice):
 
 def produce(directory, exe, engine, baseline):
     directory.mkdir()
-    cmd = [*isolate(exe, directory), "/xdl"]
+    cmd = [*isolate(exe, directory), "/xumi"]
     for src in SOURCES.values():
         shutil.copyfile(src, directory / src.name)
     for top, params, code in REJECT:
-        error = call(directory, *cmd, top + ".xdl", *overrides(params), "--emit", "sv", fails=True)
+        error = call(directory, *cmd, top + ".xum", *overrides(params), "--emit", "sv", fails=True)
         require(code in error, (top, params, error))
     if not baseline:
-        shutil.copyfile(ROOT / "examples/storage/ram.xdl", directory / "ram.xdl")
-        call(directory, *cmd, "ram.xdl", "--emit", "sv")
-        error = call(directory, *cmd, "export", "ram.xdl", "--out", "bad", "--format", "sv",
+        shutil.copyfile(ROOT / "examples/storage/ram.xum", directory / "ram.xum")
+        call(directory, *cmd, "ram.xum", "--emit", "sv")
+        error = call(directory, *cmd, "export", "ram.xum", "--out", "bad", "--format", "sv",
                      "--parametric", fails=True)
-        require(re.search(r"ram\.xdl:\d+:\d+: E_PARAMETRIC:", error)
+        require(re.search(r"ram\.xum:\d+:\d+: E_PARAMETRIC:", error)
                 and not (directory / "bad").exists(), error)
     symbolic = {} if baseline else {top: emit(directory, cmd, top) for top in SOURCES}
     sources = {}
     for case in cases():
-        args = [*cmd, case.top + ".xdl", *overrides(case.params)]
+        args = [*cmd, case.top + ".xum", *overrides(case.params)]
         rows = "".join(json.dumps(row) + "\n" for row in case.rows)
         (directory / "stim.jsonl").write_text(rows)
         trace = native([*args, "--engine", engine, "--sim", "stim.jsonl"], case.notice)

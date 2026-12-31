@@ -1,4 +1,4 @@
-"""Route XDL's direct word netlist, or replay each archived configuration and its bit fault."""
+"""Route Xumi's direct word netlist, or replay each archived configuration and its bit fault."""
 import argparse
 from collections import Counter
 import gzip
@@ -88,9 +88,9 @@ def interpreter(work, case, args):
 
 
 def rebuild(work, case, compiler, base, model):
-    (work/"Ram.xdl").write_text(variant("new", case))
+    (work/"Ram.xum").write_text(variant("new", case))
     shutil.copyfile(SOCKET/"data.hex", work/"data.hex")
-    args = (compiler, "Ram.xdl", "--image", "DATA=data.hex")
+    args = (compiler, "Ram.xum", "--image", "DATA=data.hex")
     run(work, *args, "--emit", "rtlil", "-o", "ram.il")
     run(work, *args, "--emit", "netmap", "-o", "map.json")
     check = json.loads(run(work, *args, "--verify-map", "map.json", "--verify-rtlil", "ram.il"))
@@ -98,7 +98,7 @@ def rebuild(work, case, compiler, base, model):
     require(check["ok"] and set(check["verified"]) == {"map", "rtlil"}
             and meta["images"] == {"DATA": digest(work/"data.hex")}
             and meta["outputs"]["rtlil"]["sha256"] == digest(work/"ram.il"), "wrong snapshot")
-    require("xdl$cells$ram$previous_q" in (work/"ram.il").read_text(), "enable RTLIL forwarding")
+    require("xumi$cells$ram$previous_q" in (work/"ram.il").read_text(), "enable RTLIL forwarding")
     source = interpreter(work, case, args)
     # The raw simulation is the only use of this separate Verilog export.
     run(work, "yosys", "-qp", "read_rtlil ram.il; check -assert; write_verilog -noattr raw.v")
@@ -121,7 +121,7 @@ def rebuild(work, case, compiler, base, model):
     routed_trace = simulate(work, model, case, "routed", physical["routed"] | {RAM: 1})
     require(source == reference == mapped_trace == routed_trace == decoded["trace"], "inconsistent traces")
     (work.parent/f"{case}.bin.gz").write_bytes(gzip.compress((work/"ram.bin").read_bytes(), mtime=0))
-    files = ("Ram.xdl", "data.hex", "pins.pcf", "ram.il", "map.json", "mapped.v", "raw.v", "routed.v")
+    files = ("Ram.xum", "data.hex", "pins.pcf", "ram.il", "map.json", "mapped.v", "raw.v", "routed.v")
     return dict(**physical, mapped=counts, interpreter=source, raw=reference,
                 mapped_sim=mapped_trace, routed_sim=routed_trace,
                 decoded=decoded, flip=flip_init(work, case, model), sha256={f: digest(work/f) for f in files})

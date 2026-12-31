@@ -19,9 +19,9 @@ def check_scene(c, period):
     mapping = scene["map"]
     timing = scene["timing"]
     hashes = {name: sha256(s.encode()).hexdigest() for name, s in c["sources"].items()}
-    xdlt = (MANIFEST.parent/"uart.xdlt").read_text().replace("40ns", f"{period}ns")
-    if (mapping["sources"] != hashes or mapping["timing"] != timing or scene["constraint"] != xdlt
-            or mapping["timing_files"] != [dict(file="uart.xdlt", sha256=sha256(xdlt.encode()).hexdigest())]
+    xumit = (MANIFEST.parent/"uart.xdlt").read_text().replace("40ns", f"{period}ns")
+    if (mapping["sources"] != hashes or mapping["timing"] != timing or scene["constraint"] != xumit
+            or mapping["timing_files"] != [dict(file="uart.xdlt", sha256=sha256(xumit.encode()).hexdigest())]
             or mapping["outputs"]["sv"]["sha256"] != sha256(c["sv"].encode()).hexdigest()
             or any(c["manifest"]["sha256"][n] != h for n, h in hashes.items())):
         raise ValueError("wrong source, RTL or timing map")
@@ -29,7 +29,7 @@ def check_scene(c, period):
     if (hz * period != 10**9 or timing["unconstrained_clocks"] or timing["exceptions"]
             or timing["unconstrained_io"] != ["rst", "valid_in", "data_in", "ready_in", "tx"]):
         raise ValueError("unexpected clock or coverage")
-    out = dict(hz=hz, constraint=xdlt.strip(), bitstream=scene["L3"]["bitstream"])
+    out = dict(hz=hz, constraint=xumit.strip(), bitstream=scene["L3"]["bitstream"])
     for stage in ("L2", "L3"):
         run = scene[stage]
         args = run["command"]
@@ -86,7 +86,7 @@ def verify(directory):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--out", type=Path, default=Path("target/stage11"))
     cli.add_argument("--check", nargs="?", type=Path, const=HERE)
     args = cli.parse_args()

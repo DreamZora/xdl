@@ -15,9 +15,9 @@ def run(exe, lib):
     result = {}
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        cmd = [exe, HERE/"Field.xdl", "--library-root", lib, "--emit", "ir"]
-        for param, diagnostic in (("N=9", "select_range.xdl:5:3: E_CONSTRAINT: N <= W"),
-                                  ("K=0", "Field.xdl:3:38: E_PARAM:")):
+        cmd = [exe, HERE/"Field.xum", "--library-root", lib, "--emit", "ir"]
+        for param, diagnostic in (("N=9", "select_range.xum:5:3: E_CONSTRAINT: N <= W"),
+                                  ("K=0", "Field.xum:3:38: E_PARAM:")):
             err = call(work, *cmd, "-P", param, fails=True)
             require(diagnostic in err, err)
         hold.history()
@@ -34,7 +34,7 @@ def run(exe, lib):
             new = clients.run(work, exe, lib, key)
             area = new.pop("variants")
             original = previous[key].pop("variants")
-            require(new == previous[key] and area.keys() == original.keys(), key)
+            require(clients.archived_fields(new) == previous[key] and area.keys() == original.keys(), key)
             for variant in original:
                 for fmt in original[variant]:
                     require(area[variant][fmt]["flops"] == original[variant][fmt]["flops"], key)
@@ -44,7 +44,7 @@ def run(exe, lib):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--library-root", type=Path, default=Path("stdlib"))
     args = parser.parse_args()
     observed = run(args.compiler.resolve(strict=True), args.library_root.resolve(strict=True))

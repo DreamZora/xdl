@@ -6,8 +6,8 @@
 
 ```sh
 python3 -m unittest discover -s experiments/constraints/modes -t .
-cargo build --locked --release --bin xdl
-python3 -m experiments.constraints.modes --compiler target/release/xdl --libs "$libs" --compare
+cargo build --locked --release --bin xumi
+python3 -m experiments.constraints.modes --compiler target/release/xumi --libs "$libs" --compare
 ```
 
 - [构建](setup.py)复用第十阶段网表绑定和功能测试。三个时序场景各取单独的 Timing IR。[契约](./__init__.py)固定两工作模式和三角的笛卡尔积，控制组不计入 492 项。

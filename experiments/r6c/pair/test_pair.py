@@ -1,4 +1,4 @@
-"""Check the stimuli and expected pin traces without running XDL."""
+"""Check the stimuli and expected pin traces without running Xumi."""
 import unittest
 
 from . import DST, SRC, vectors

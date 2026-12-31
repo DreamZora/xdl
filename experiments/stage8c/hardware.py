@@ -24,7 +24,7 @@ def sources(work, command, design):
             reset = dict(active_high=False, mode="async_sync", priority="before_update",
                          release_stages=2, signal=external)
             if module != design.top:
-                reset.update(active_high=True, mode="async", release_stages=0, signal=f"xdl${domain}$reset")
+                reset.update(active_high=True, mode="async", release_stages=0, signal=f"xumi${domain}$reset")
             require(info["clock"] == clock and info["edge"] == ("rising" if rising else "falling")
                     and info["reset"] == reset, f"{module}.{domain}: invalid map")
     verify = ["--verify-map", "map.json"]

@@ -7,7 +7,7 @@ from .traffic import code, rows
 
 def fake(child=None):
     at = dict(line=1, column=1)
-    return dict(source="T.xdl", format="xdl-ir-v1", at=at, domains={}, latch=None,
+    return dict(source="T.xum", format="xumi-ir-v1", at=at, domains={}, latch=None,
                 sync_level={}, signals={}, nodes=[dict(op="const")],
                 instances={} if child is None else
                 {"z": dict(at=at, definition=child, controls={}, domain=None)})

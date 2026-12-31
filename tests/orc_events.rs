@@ -1,7 +1,7 @@
 #![cfg(feature = "llvm-orc")]
 //! Explicit-event native plans must preserve per-bit knowledge and bank lifetimes.
 use std::collections::BTreeMap;
-use xdl::{project::Project, sim::Values};
+use xumi::{project::Project, sim::Values};
 
 #[test]
 fn a_shared_kernel_reads_each_runners_own_partial_words_and_clamps_spare_addresses() {

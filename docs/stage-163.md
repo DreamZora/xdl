@@ -1,13 +1,13 @@
 # 第 163 阶段：哪些错误能通过现有测试
 
-用 `xdl mutants` 给已验收的设计注入改动，先问“现在的测试能发现吗”，再用额外激励或有界求解确认遗漏。以下压机在停采时也必须清空。把清空写进采样使能分支后，公开六拍仍会通过。
+用 `xumi mutants` 给已验收的设计注入改动，先问“现在的测试能发现吗”，再用额外激励或有界求解确认遗漏。以下压机在停采时也必须清空。把清空写进采样使能分支后，公开六拍仍会通过。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 h=experiments/stage156hold
 a=$h/answers/press/review/3
 out=$(mktemp -d)
-set -- mutants "$a/press.xdl" --lib "$a/press_lane.xdl" --lib "$h/press/sample_delay.xdl" \
+set -- mutants "$a/press.xum" --lib "$a/press_lane.xum" --lib "$h/press/sample_delay.xum" \
     --plan experiments/stage163/priority.json
 "$x" "$@" > "$out/report.json" || test "$?" = 1
 "$x" "$@" --replay "$out/report.json"
@@ -25,7 +25,7 @@ set -- mutants "$a/press.xdl" --lib "$a/press_lane.xdl" --lib "$h/press/sample_d
   "probes": [{"name":"stall","sim":"../../docs/measurements/ai-edits/guard/press/directed.jsonl"}],
   "mutants": [{
     "name":"hold_during_clear",
-    "file":"../stage156hold/answers/press/review/3/press_lane.xdl",
+    "file":"../stage156hold/answers/press/review/3/press_lane.xum",
     "changes":[["flush ? 0 : (en ? d : sample)", "en ? (flush ? 0 : d) : sample"]]
   }]
 }
@@ -39,7 +39,7 @@ set -- mutants "$a/press.xdl" --lib "$a/press_lane.xdl" --lib "$h/press/sample_d
 
 ## 怎样读结果
 
-`xdl-mutants-v1` 中的 `reference` 是正确对照，每个 `mutants.名称` 下分别列出原有 `tests` 和独立 `probes`。先看 `detected_by`：一个变体即使被多个测试、`@wiring` 和 `@budget` 同时拦截，也只计一次。`exposed_by` 记录额外探针和 `@sat`，不计入原有测试的检出数。查单项报告可以区分已检出但另有超时的情形。
+`xumi-mutants-v1` 中的 `reference` 是正确对照，每个 `mutants.名称` 下分别列出原有 `tests` 和独立 `probes`。先看 `detected_by`：一个变体即使被多个测试、`@wiring` 和 `@budget` 同时拦截，也只计一次。`exposed_by` 记录额外探针和 `@sat`，不计入原有测试的检出数。查单项报告可以区分已检出但另有超时的情形。
 
 | 变体状态 | 能下的结论 |
 | --- | --- |

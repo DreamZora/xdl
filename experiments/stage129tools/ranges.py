@@ -1,4 +1,4 @@
-"""Host-side checks. Only the candidate and independent .xdl inputs enter bwrap."""
+"""Host-side checks. Only the candidate and independent .xum inputs enter bwrap."""
 import argparse
 from collections import Counter
 import json
@@ -69,10 +69,10 @@ def archive(compiler):
 def signed_project(compiler):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
-        for filename in ("Control.xdl", "multiply.xdl"):
+        for filename in ("Control.xum", "multiply.xum"):
             shutil.copyfile(Path("experiments/stage95/signed/typed") / filename, root / filename)
         run = isolated_run(root, compiler)
-        data = run("Control.xdl", "--lib", "multiply.xdl", "--emit", "ir")
+        data = run("Control.xum", "--lib", "multiply.xum", "--emit", "ir")
         (root / "checked IR.json").write_bytes(data)
         for signal, limit, code, bound, losses in (
             ("wrapped", 63, 3, None, None), ("wrapped", 64, 1, [-8, 6], 16),

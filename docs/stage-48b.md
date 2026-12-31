@@ -2,14 +2,14 @@
 
 **建议保留四项通用操作，在移位量和共享关系处写清工程意图。** 同一套位操作在两个工程都能减少源码记号且维持原综合成本。最短的处理器写法却多了 106～107 个组合单元。先共享右移链，再让两个读宽度共用一次半字选择，可以消除这笔开销。没有按指令、运算算法或工程名字增加编译器规则。
 
-[预登记与补测](../experiments/stage48b/README.md)固定原顶层、状态、协议和判据。只在临时目录替换 [Core32](../examples/rv32/Core32.xdl) 的三个部件和 [Cordic](../examples/dsp/Cordic.xdl) 的两个文件。四项操作在旧程序各自触发 `E_CALL`，原写法正常。用同一批最小反例在候选上穷举 8 位输入和 3 位距离，每项 2048 例，重复一项取最高位复制八次。宽度和未知位的其他边界见 [48a](../experiments/stage48a/README.md)。
+[预登记与补测](../experiments/stage48b/README.md)固定原顶层、状态、协议和判据。只在临时目录替换 [Core32](../examples/rv32/Core32.xum) 的三个部件和 [Cordic](../examples/dsp/Cordic.xum) 的两个文件。四项操作在旧程序各自触发 `E_CALL`，原写法正常。用同一批最小反例在候选上穷举 8 位输入和 3 位距离，每项 2048 例，重复一项取最高位复制八次。宽度和未知位的其他边界见 [48a](../experiments/stage48a/README.md)。
 
 ## 如何表达
 
-- **移位距离由工程约定。** [直接版 ALU](../experiments/stage48b/cpu/Alu32.xdl) 先取 `slice(b, 4, 0)`，再算 `shl(a, amount)`。去掉切片会让距离 63 超过字宽，结果为零。允许过宽距离的普适规则不能代替寄存器指令的低五位约定。
-- **共享同一条右移链。** [共享版](../experiments/stage48b/cpu/Shared.xdl) 把 `arith & bit_at(a, 31)` 补在最高位，做一次 33 位 `sar` 再取低 32 位。逻辑右移补零，算术右移补原符号。与先独立算出两条结果再选择相比，这里把选择提前到了填充位。
-- **先决定保留哪些位。** [直接版通道](../experiments/stage48b/cpu/Lane32.xdl) 移动整个字再取低半字和字节。[分步版](../experiments/stage48b/cpu/Factored.xdl) 先用高地址位选半字，再在该半字内用 `shr(half, 8)` 取高字节。写数据仍用 `shl`。[立即数](../experiments/stage48b/cpu/Imm32.xdl) 和通道按需 `repeat` 符号位，去掉十进制全一常数。立即数模块本身从 305 个记号变成 306 个。
-- **先补宽再定标。** [角度初始化](../experiments/stage48b/dsp/Cordic.xdl) 用 `shr(phase, 14)` 取象限，给 14 位余角前补十个零后左移八位。若在 14 位内先移，结果会被截断。[微旋转](../experiments/stage48b/dsp/CordicShift.xdl) 两路共用同一定义，以 `sar(value, amount)` 替代原先四级分层选择。坐标保持 22 位，角度保持 24 位，仍在十六次旋转后提交。初始化所在顶层只省两个记号，微旋转部件从 165 个降至 38 个。
+- **移位距离由工程约定。** [直接版 ALU](../experiments/stage48b/cpu/Alu32.xum) 先取 `slice(b, 4, 0)`，再算 `shl(a, amount)`。去掉切片会让距离 63 超过字宽，结果为零。允许过宽距离的普适规则不能代替寄存器指令的低五位约定。
+- **共享同一条右移链。** [共享版](../experiments/stage48b/cpu/Shared.xum) 把 `arith & bit_at(a, 31)` 补在最高位，做一次 33 位 `sar` 再取低 32 位。逻辑右移补零，算术右移补原符号。与先独立算出两条结果再选择相比，这里把选择提前到了填充位。
+- **先决定保留哪些位。** [直接版通道](../experiments/stage48b/cpu/Lane32.xum) 移动整个字再取低半字和字节。[分步版](../experiments/stage48b/cpu/Factored.xum) 先用高地址位选半字，再在该半字内用 `shr(half, 8)` 取高字节。写数据仍用 `shl`。[立即数](../experiments/stage48b/cpu/Imm32.xum) 和通道按需 `repeat` 符号位，去掉十进制全一常数。立即数模块本身从 305 个记号变成 306 个。
+- **先补宽再定标。** [角度初始化](../experiments/stage48b/dsp/Cordic.xum) 用 `shr(phase, 14)` 取象限，给 14 位余角前补十个零后左移八位。若在 14 位内先移，结果会被截断。[微旋转](../experiments/stage48b/dsp/CordicShift.xum) 两路共用同一定义，以 `sar(value, amount)` 替代原先四级分层选择。坐标保持 22 位，角度保持 24 位，仍在十六次旋转后提交。初始化所在顶层只省两个记号，微旋转部件从 165 个降至 38 个。
 
 ## 成本
 
@@ -50,10 +50,10 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage48b -t .
-old=target/p43/default/release/xdl
-word=target/p48/word/release/xdl
-jit=target/p48/jit/release/xdl
-fixed=target/p48/fixed/release/xdl
+old=target/p43/default/release/xumi
+word=target/p48/word/release/xumi
+jit=target/p48/jit/release/xumi
+fixed=target/p48/fixed/release/xumi
 python3 -m experiments.stage48b.baseline --compiler "$old"
 python3 -m experiments.stage48b --compiler "$old" --prior
 python3 -m experiments.stage48b --compiler "$word" --jobs 8

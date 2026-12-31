@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage6a.oracle import _unique_object
 from . import INPUTS, PINS, check, historical, read, width_change
 

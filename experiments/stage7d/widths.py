@@ -76,7 +76,7 @@ def lost_carry(work, cmd, case, path):
     path.write_text(edit(case.source, "total < a", "0"))
     for mode, where in (("--sim", "sample 14 phase=after"), ("--events", "event 14")):
         result = invoke(work, cmd, mode, "vectors.jsonl")
-        fault = f"Word.xdl:9:19: E_MISMATCH: {where} signal=carry expected=1 actual=0 inputs="
+        fault = f"Word.xum:9:19: E_MISMATCH: {where} signal=carry expected=1 actual=0 inputs="
         if (result.returncode != 1 or len(result.stdout.splitlines()) != 13
                 or not result.stderr.startswith(fault)):
             raise ValueError(f"unexpected {mode} carry diagnostic: {result.stderr[:300]}")
@@ -92,7 +92,7 @@ def lost_carry(work, cmd, case, path):
 
 
 def check(work, compiler, case, w):
-    path = work / f"{case.name}.xdl"
+    path = work / f"{case.name}.xum"
     path.write_text(case.source)
     cmd = [compiler, path.name, "-P", f"W={w}"]
     (work / "vectors.jsonl").write_text(vectors_text(case))

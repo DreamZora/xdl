@@ -6,8 +6,8 @@ import subprocess
 import sys
 import unittest
 
-from xdl_tools.regmap import load
-from xdl_tools.regmap.__main__ import generate
+from xumi_tools.regmap import load
+from xumi_tools.regmap.__main__ import generate
 
 PANEL = Path(__file__).with_name("panel.toml")
 
@@ -22,7 +22,7 @@ class TestRegisterMap(unittest.TestCase):
     def test_invalid_description_is_rejected_before_output(self):
         source = PANEL.read_text()
         cases = [
-            ('module = "panel"', 'module = "sync"', "reserved XDL name"),
+            ('module = "panel"', 'module = "sync"', "reserved Xumi name"),
             ('name = "gain"', 'name = "x..y"', "identifier"),
             ('name = "gain"', 'name = "pending"', "already used by register[0]"),
             ("0x04", "0x00", "overlaps register[0]"),
@@ -62,10 +62,10 @@ class TestRegisterMap(unittest.TestCase):
 
     def test_cli_preserves_earlier_output(self):
         self.dest.mkdir()
-        command = [sys.executable, "-m", "xdl_tools", "regmap", PANEL, "--out", self.dest]
+        command = [sys.executable, "-m", "xumi_tools", "regmap", PANEL, "--out", self.dest]
         subprocess.run(command, check=True)
         files = {p.name: p.read_bytes() for p in self.dest.iterdir()}
-        self.assertEqual(set(files), {"panel." + ext for ext in ("xdl", "jsonl", "h", "rs", "md")})
+        self.assertEqual(set(files), {"panel." + ext for ext in ("xum", "jsonl", "h", "rs", "md")})
         failed = subprocess.run(command, text=True, capture_output=True)
         self.assertNotEqual(failed.returncode, 0)
         self.assertIn("E_REGMAP", failed.stderr)

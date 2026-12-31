@@ -38,16 +38,16 @@ def replay(folder, tools, signed, stages):
     return result.strip()
 
 
-def run(xdl, work, tools, icestorm):
-    """xdl can include an isolation prefix. Only work and native dependencies are needed inside."""
+def run(xumi, work, tools, icestorm):
+    """xumi can include an isolation prefix. Only work and native dependencies are needed inside."""
     work = work.resolve()
     work.mkdir(parents=True, exist_ok=True)
     package = work / "product package"
     shutil.copytree(ROOT / "extensions/ice40/product_native", package)
-    source = work / "Product.xdl"
-    shutil.copyfile(ROOT / "experiments/stage51timing/Product.xdl", source)
+    source = work / "Product.xum"
+    shutil.copyfile(ROOT / "experiments/stage51timing/Product.xum", source)
     lock = work / "product.lock"
-    base = [*xdl, "extensions", "--extension", package]
+    base = [*xumi, "extensions", "--extension", package]
     checked([*base, "--write-lock", lock])
     base += ["--locked", lock, "--trust", "--tool", f"yosys={tools['yosys']}"]
     abc = ["--tool", f"abc={tools['abc']}"]
@@ -110,7 +110,7 @@ def run(xdl, work, tools, icestorm):
 
     # A measured setup failure has an actionable report. Invalid projects
     # (missing table or a signed clock over the device limit) never route.
-    direct = [*xdl, "placement", mapped, "--profile", package / "placement.toml",
+    direct = [*xumi, "placement", mapped, "--profile", package / "placement.toml",
               "--nextpnr", tools["nextpnr"], "--seed", "41", "--layout", "dual"]
     target = work / "fast.toml"
     target.write_text(projects["dual"].read_text().replace("20000", "12000"))
@@ -123,15 +123,15 @@ def run(xdl, work, tools, icestorm):
     result["violation_ps"] = violation["slack_ps"]
     target.write_text(projects["cluster"].read_text().replace("20000", "19999")
                       .replace('top = "Product"', 'top = "probe"'))
-    checked([*xdl, "placement", work / "tool/map/mapped.json", *direct[len(xdl) + 2:],
+    checked([*xumi, "placement", work / "tool/map/mapped.json", *direct[len(xumi) + 2:],
              "--target", target, "--timing", timing, "--out", work / "overclock"],
             error="limited to 50 MHz")
 
     for name, src, mode, stages in [
-        ("explicit", "examples/stage59/Product.xdl", 2, 3),
-        ("packed", "experiments/stage59packed/Product.xdl", 1, 2),
+        ("explicit", "examples/stage59/Product.xum", 2, 3),
+        ("packed", "experiments/stage59packed/Product.xum", 1, 2),
     ]:
-        design = work / f"{name}.xdl"
+        design = work / f"{name}.xum"
         shutil.copyfile(ROOT / src, design)
         out = work / name
         checked([*base, "--run", "ice40.product:external", *abc, "--input", f"source={design}",
@@ -145,9 +145,9 @@ def run(xdl, work, tools, icestorm):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    paths = ["xdl", "icestorm", "yosys", "abc", "nextpnr", "iverilog", "vvp"]
+    paths = ["xumi", "icestorm", "yosys", "abc", "nextpnr", "iverilog", "vvp"]
     for arg in [*paths, "work"]:
         parser.add_argument("--" + arg, type=Path, required=True)
     args = parser.parse_args()
     selected = {name: getattr(args, name).absolute() for name in paths[2:]}
-    print(json.dumps(run([args.xdl], args.work, selected, args.icestorm), indent=2))
+    print(json.dumps(run([args.xumi], args.work, selected, args.icestorm), indent=2))

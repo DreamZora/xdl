@@ -19,8 +19,8 @@
 #end
 #end
 #end
-##ifndef XDL_WINDOWS_H
-##define XDL_WINDOWS_H
+##ifndef XUMI_WINDOWS_H
+##define XUMI_WINDOWS_H
 
 ##define WINDOW_COUNT ${N}u
 ##define WINDOW_SIZE 32u

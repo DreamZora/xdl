@@ -1,4 +1,0 @@
-library distribution {
-    export rendezvous from "rendezvous.xdl"
-    export broadcast from "broadcast.xdl"
-}

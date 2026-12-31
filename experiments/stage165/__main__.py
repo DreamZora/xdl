@@ -1,4 +1,4 @@
-"""Replay the old design, reference change and rollback using unpacked xdl programs."""
+"""Replay the old design, reference change and rollback using unpacked xumi programs."""
 from argparse import ArgumentParser
 from pathlib import Path
 import json

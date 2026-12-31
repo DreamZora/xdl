@@ -1,0 +1,9 @@
+library Trial {
+    export XMaskMerge from "trial/XMaskMerge.xum"
+    export XExtend from "trial/XExtend.xum"
+    export XNarrow from "trial/XNarrow.xum"
+    export XRoundRobin from "trial/XRoundRobin.xum"
+    export XStored from "trial/XStored.xum"
+    export XFifo from "trial/XFifo.xum"
+    export XLevelSync from "trial/XLevelSync.xum"
+}

@@ -5,7 +5,7 @@
 - RC2 用[原包解出的程序](stage-83systems.md)，SHA-256 为 `d3f70c13a2e76ab85630cdb56ab18d46b273fb8967235b4464258d97619c4168`。
 - 试验版只应用 [88b 补丁](../experiments/stage88stream/stream.patch)，按[同一发行配置](../experiments/stage88release/build.py)构建，SHA-256 为 `937b7c151028fc841d321a50acf7ade028c00c26cc7b23cc82b661785d767088`。
 
-[分别导出](../experiments/stage88equiv/emit.py) SV、V、字级 RTLIL、门级 RTLIL、map、netmap、硬件 IR 和 Timing IR。三组共 24 对文件逐字节相同。两程序均用实际文件通过双 RTL 和四格式核验。除 IR 外的 18 对交付件以及全部 XDL、镜像摘要另与[独立交付对照](../experiments/stage88release/results/controls.json.gz)交叉核对。
+[分别导出](../experiments/stage88equiv/emit.py) SV、V、字级 RTLIL、门级 RTLIL、map、netmap、硬件 IR 和 Timing IR。三组共 24 对文件逐字节相同。两程序均用实际文件通过双 RTL 和四格式核验。除 IR 外的 18 对交付件以及全部 Xumi、镜像摘要另与[独立交付对照](../experiments/stage88release/results/controls.json.gz)交叉核对。
 
 ## 硬件证据
 
@@ -23,7 +23,7 @@ R6c 用独立逐拍模型。N4b 先按 Python 参考逐拍核对解释器，再�
 
 [独立回读](../experiments/stage88equiv/mapping.py)用试验版导出目录。按 IR 实例图重建路径，除格式标识外逐字段核对单独生成的 map 和 netmap。核对声明、驱动与存储读写位置，按字检查门级存储行序和位宽。
 
-初次套用[双 RTL 检查](../experiments/rtl_map/audit.py)时，R8 在 `AxiBridge$CLEAR_WORD$1025` 的信号清单检查停下。物理复位输入 `xdl$core$reset` 只出现在映射中，五个同步器的第一级则在 IR 信号和映射的生成项中分别记录。复核时逐一对应这些生成项，再按[物理复位判据](../experiments/r8/hardware/remap.py)检查 17 个同步释放引脚和两处写端的原始异步复位。R6c、N4b 完整保留原双 RTL 检查。
+初次套用[双 RTL 检查](../experiments/rtl_map/audit.py)时，R8 在 `AxiBridge$CLEAR_WORD$1025` 的信号清单检查停下。物理复位输入 `xumi$core$reset` 只出现在映射中，五个同步器的第一级则在 IR 信号和映射的生成项中分别记录。复核时逐一对应这些生成项，再按[物理复位判据](../experiments/r8/hardware/remap.py)检查 17 个同步释放引脚和两处写端的原始异步复位。R6c、N4b 完整保留原双 RTL 检查。
 
 | 工程 | 定义 / 实例含顶层 | 存储体 / 字 | SV / V 区间 | 字级 / 门级定位 |
 | --- | --- | --- | --- | --- |
@@ -35,10 +35,10 @@ SV 和 V 按各定义中的映射区间计，逐项读取文件中的标识符�
 
 [等宽错接](../experiments/stage88equiv/probes.py)先在独立副本重放正确前缀，再按两份 RTL 标出的驱动区间把 `mem_rd_data` 从共享 RAM 读口改接 CPU 写回。原件保持不变。SV、V 均在同一位置检出，预期 0、实见 8,192。拍号从 1 开始。
 
-| 工程 | XDL 文件与行 | SV / V 行 | 首差 |
+| 工程 | Xumi 文件与行 | SV / V 行 | 首差 |
 | --- | --- | --- | --- |
-| R6c | `DmaSoc.xdl` 第 331 行 | 2,154 / 2,682 | 第 4 拍沿后 |
-| N4b | `ConvDmaSoc.xdl` 第 387 行 | 4,226 / 5,195 | 第 6 拍沿后 |
+| R6c | `DmaSoc.xum` 第 331 行 | 2,154 / 2,682 | 第 4 拍沿后 |
+| N4b | `ConvDmaSoc.xum` 第 387 行 | 4,226 / 5,195 | 第 6 拍沿后 |
 
 R8 用未改动的 RC2 Verilog-2001 和[两个外部故障](../experiments/r8/hardware/faults.py)。样本从 0 开始。GPIO 回读固定为低时，第 687 号样本 `fault` 置位。掩掉接收端第二帧时，软件仍报告完成，第 11,585 号样本 `uart_tx` 预期 0、实见 1。四次探针错接和两次外部故障单列，前缀对照单独执行。
 

@@ -1,0 +1,94 @@
+version = 1
+top = "Blend"
+source = "Blend.xum"
+library_roots = ["../../stdlib"]
+tests = { hold = "blend.jsonl" }
+
+[[config]]
+name = "blend"
+
+[[config]]
+name = "masked_pick"
+top = "MaskedPick"
+source = "MaskedPick.xum"
+tests = { lowest = "MaskedPick.jsonl" }
+
+[[config]]
+name = "quantize"
+top = "Quantize"
+source = "Quantize.xum"
+tests = { ties = "Quantize.jsonl" }
+
+[[config]]
+name = "quantize_one_bit"
+top = "Quantize"
+source = "Quantize.xum"
+params = { N = 1 }
+tests = { limits = "one_bit.jsonl" }
+
+[[config]]
+name = "quantize_same_width"
+top = "Quantize"
+source = "Quantize.xum"
+params = { N = 8 }
+tests = { no_extension = "same_width.jsonl" }
+
+[[config]]
+name = "grant_pair"
+top = "GrantPair"
+source = "GrantPair.xum"
+tests = { full = "GrantPair.jsonl" }
+
+[[config]]
+name = "stored_fifo"
+top = "StoredFifo"
+source = "StoredFifo.xum"
+tests = { replace = "StoredFifo.jsonl" }
+
+[[config]]
+name = "dispatch"
+top = "dispatch"
+source = "dispatch.xum"
+tests = { broadcast = "dispatch.jsonl" }
+
+[[config]]
+name = "retirement"
+top = "retirement"
+source = "retirement.xum"
+tests = { reorder = "retirement.jsonl" }
+
+[[config]]
+name = "packetizer"
+top = "packetizer"
+source = "packetizer.xum"
+tests = { tail = "packetizer.jsonl" }
+
+[[config]]
+name = "group_mux"
+top = "group_mux"
+source = "group_mux.xum"
+tests = { last = "group_mux.jsonl" }
+
+[[config]]
+name = "inspection"
+top = "inspection"
+source = "inspection.xum"
+tests = { gather = "inspection.jsonl" }
+
+[[config]]
+name = "quota"
+top = "quota"
+source = "quota.xum"
+tests = { saturation = "quota.jsonl" }
+
+[[config]]
+name = "position_log"
+top = "position_log"
+source = "position_log.xum"
+tests = { offset = "position_log.jsonl" }
+
+[[config]]
+name = "alert_log"
+top = "alert_log"
+source = "alert_log.xum"
+tests = { pairing = "alert_log.jsonl" }

@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from xdl_tools.replay.writes import compare_masked_writes
+from xumi_tools.replay.writes import compare_masked_writes
 
 
 class MaskedWrites(TestCase):

@@ -1,12 +1,12 @@
 //! Check storage at the typed IR boundary, independently of execution or lowering.
 use num_bigint::BigUint;
 use std::collections::BTreeMap;
-use xdl::ir::{Design, Edge, Op, ReadMode, Role, Type};
-use xdl::project::Project;
-use xdl::{compile, Span};
+use xumi::ir::{Design, Edge, Op, ReadMode, Role, Type};
+use xumi::project::Project;
+use xumi::{compile, Span};
 
-const RAM: &str = include_str!("../examples/storage/ram.xdl");
-const FIFO: &str = include_str!("../examples/storage/fifo.xdl");
+const RAM: &str = include_str!("../examples/storage/ram.xum");
+const FIFO: &str = include_str!("../examples/storage/fifo.xum");
 
 fn token(source: &str, span: Span) -> &str {
     &source.lines().nth(span.line - 1).unwrap()[span.column - 1..span.end_column - 1]
@@ -27,7 +27,7 @@ fn ports_and_address_widths_for_all_reference_shapes() {
                 ("W".into(), BigUint::from(width)),
                 ("D".into(), BigUint::from(depth)),
             ]);
-            let fifo = compile("fifo.xdl", FIFO, &params).unwrap();
+            let fifo = compile("fifo.xum", FIFO, &params).unwrap();
             let cells = &fifo.memories[0];
             assert_eq!((cells.width, cells.depth), (width, depth));
             assert_eq!(cells.read.mode, ReadMode::Now);
@@ -47,7 +47,7 @@ fn ports_and_address_widths_for_all_reference_shapes() {
                 (ReadMode::Now, "read_now(cells, raddr)"),
             ] {
                 let text = RAM.replace("read_old(cells, raddr, re)", expr);
-                let d = compile("ram.xdl", &text, &params).unwrap();
+                let d = compile("ram.xum", &text, &params).unwrap();
                 assert_eq!(d.memories.len(), 1);
                 let m = &d.memories[0];
                 assert_eq!((m.width, m.depth, m.read.mode), (width, depth, mode));
@@ -108,7 +108,7 @@ fn malformed_or_duplicate_ports_fail_before_lowering() {
         ("port result", "let result = re port result", "E_DUP"),
     ] {
         let source = RAM.replace(before, after);
-        let e = compile("ram.xdl", &source, &BTreeMap::new()).unwrap_err();
+        let e = compile("ram.xum", &source, &BTreeMap::new()).unwrap_err();
         assert_eq!(e.code, code, "{before} -> {after}: {e:?}");
         assert!(!token(&source, e.at).is_empty(), "{e:?}");
     }
@@ -194,7 +194,7 @@ fn channel_keywords_still_reject_names_in_existing_designs() {
     for (file, text, name, keyword, line) in [
         // Keep the launch binding testable even without arrays and word shifts.
         (
-            "Launch.xdl",
+            "Launch.xum",
             "module Launch(in clk: clock, in rst: bit, in idle: bit, in valid_in: bit, out q: bit) {
     sync rising(clk) reset high(rst) {
         let launch = idle & valid_in
@@ -211,15 +211,15 @@ fn channel_keywords_still_reject_names_in_existing_designs() {
             feature = "word-ops"
         ))]
         (
-            "Cordic.xdl",
-            include_str!("../examples/dsp/Cordic.xdl"),
+            "Cordic.xum",
+            include_str!("../examples/dsp/Cordic.xum"),
             "launch",
             "accept",
             17,
         ),
         (
-            "Rle.xdl",
-            include_str!("../examples/rle/Rle.xdl"),
+            "Rle.xum",
+            include_str!("../examples/rle/Rle.xum"),
             "pop",
             "send",
             19,
@@ -227,10 +227,10 @@ fn channel_keywords_still_reject_names_in_existing_designs() {
     ] {
         let mut project = Project::default();
         let mut sources = BTreeMap::from([(file.into(), text.into())]);
-        if file == "Cordic.xdl" {
+        if file == "Cordic.xum" {
             sources.insert(
-                "CordicShift.xdl".into(),
-                include_str!("../examples/dsp/CordicShift.xdl").into(),
+                "CordicShift.xum".into(),
+                include_str!("../examples/dsp/CordicShift.xum").into(),
             );
         }
         project.build(&sources, file, &Default::default()).unwrap();

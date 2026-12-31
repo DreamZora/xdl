@@ -8,12 +8,12 @@ import shutil
 import subprocess
 import sys
 
-from xdl_tools.project.manifest import digest
+from xumi_tools.project.manifest import digest
 from ..stage39b.shared import prepare
 from ..stage52mapping.__main__ import portable_digests
 from . import CELLS, HERE, LINKS, MODEL, PACKAGE, ROOT, altered, cycles, inputs, require
 
-TOOLS = [sys.executable, "-m", "xdl_tools"]
+TOOLS = [sys.executable, "-m", "xumi_tools"]
 
 
 def run(work, *argv, code=0, error=None):
@@ -30,18 +30,18 @@ def baseline(work, exe):
     prepare(work, 256, manual=True)
     info = inputs(work)
     receipts = dict(contract=digest(work / "contract.json"), vectors=digest(work / "events.jsonl"))
-    argv = [exe, "Ram.xdl", "--image", "DATA=data.hex", "--events", "events.jsonl", "--batch-size", "67"]
+    argv = [exe, "Ram.xum", "--image", "DATA=data.hex", "--events", "events.jsonl", "--batch-size", "67"]
     trace = run(work, *argv).splitlines()
     summary = json.loads(trace.pop())
     require(summary == dict(engine="interpreter", status="ok", events=info["events"],
                             checked=info["events"]-1), summary)
     require(len(trace) == info["events"] and json.loads(trace[0])["after"] == dict(q=None, delayed=None),
-            "expected an unknown XDL output before first synchronous reset")
+            "expected an unknown Xumi output before first synchronous reset")
 
     run(work, exe, "--extension", PACKAGE, "--emit", "extension-lock", "-o", "lock.json")
     files = json.loads((work / "lock.json").read_text())["packages"]["ice40.ram"]["files"]
     host = [*TOOLS, "extensions", "--extension", PACKAGE, "--locked", "lock.json", "--run"]
-    cmd = [*host, "ice40.ram:map", "--", "Ram.xdl", "--compiler", exe, "--image", "DATA=data.hex",
+    cmd = [*host, "ice40.ram:map", "--", "Ram.xum", "--compiler", exe, "--image", "DATA=data.hex",
            "--out", "mapped"]
     mapped = json.loads(run(work, *cmd))
     require(mapped == json.loads(run(work, *cmd, "--check")), "mapping changed on rebuild")
@@ -52,14 +52,14 @@ def baseline(work, exe):
     receipts["netlist"] = mapped["artifacts"]["mapped.json"]
     (work / "receipt.json").write_text(json.dumps(receipts, sort_keys=True) + "\n")
     info.update(artifacts=artifacts, files=files, interpreter=summary,
-                inputs={k: digest(work / k) for k in ("data.hex", "Ram.xdl", "contract.json", "events.jsonl")})
+                inputs={k: digest(work / k) for k in ("data.hex", "Ram.xum", "contract.json", "events.jsonl")})
     return info, host
 
 
 def integrated(work, exe, host, model):
     # Request a second mapping plus replay. Check publication and independent
     # verification of its result against the receipt for the first build.
-    args = [*host, "ice40.ram:map", "--", "Ram.xdl", "--compiler", exe, "--image", "DATA=data.hex",
+    args = [*host, "ice40.ram:map", "--", "Ram.xum", "--compiler", exe, "--image", "DATA=data.hex",
             "--replay", "contract.json", "--model-root", model.parent]
     cmd = [*args, "--vectors", "events.jsonl", "--receipt", "receipt.json", "--out", "verified"]
     report = json.loads(run(work, *cmd))
@@ -184,7 +184,7 @@ def incomplete(work, model):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--model", type=Path, required=True)
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--compare", action="store_true")

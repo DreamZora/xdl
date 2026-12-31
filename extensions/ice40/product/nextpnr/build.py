@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from subprocess import run
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from .library import CHIP, NEXT, ICE, TIMING, emit, pinned
 
 
@@ -27,7 +27,7 @@ def main():
     base = args.out.resolve()
     base.mkdir(parents=True)
     src, build = base/"src", base/"build"
-    root = Path(os.environ.get("XDL_ICE_ROOT", "/usr")).resolve()
+    root = Path(os.environ.get("XUMI_ICE_ROOT", "/usr")).resolve()
     data, chip = root/"share/fpga-icestorm/chipdb", root/"share/nextpnr"
     pinned(data/"timings_up5k.txt", TIMING)
     pinned(chip/"ice40/chipdb-5k.bin", CHIP)

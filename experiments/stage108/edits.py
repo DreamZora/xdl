@@ -21,10 +21,10 @@ HERE = Path(__file__).resolve().parent
 def replay(work, exe):
     copytree(HERE / "lib", work / "lib")
     copytree(HERE.parent / "stage97/components/lib", work / "aux")
-    top = work / "dispatch.xdl"
+    top = work / "dispatch.xum"
     source = (HERE / top.name).read_text()
     top.write_text(source)
-    leaf = work / "lib/trial/broadcast.xdl"
+    leaf = work / "lib/trial/broadcast.xum"
     original = leaf.read_text()
     record = {}
     with session(work, exe, errors=True) as hot:

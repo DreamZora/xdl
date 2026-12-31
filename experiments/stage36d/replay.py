@@ -31,13 +31,13 @@ def four_source(mode):
 
 def four(work, baseline, candidate, mode):
     work.mkdir()
-    (work/"Ram.xdl").write_text(four_source(mode))
-    files = {"Ram.xdl": digest(work/"Ram.xdl")}
+    (work/"Ram.xum").write_text(four_source(mode))
+    files = {"Ram.xum": digest(work/"Ram.xum")}
     failures = {}
     for fmt in FORMATS:
-        opts = ("Ram.xdl", "-P", "W=1", "-P", "D=1", "--emit", fmt)
+        opts = ("Ram.xum", "-P", "W=1", "-P", "D=1", "--emit", fmt)
         normal, trial = (run(work, exe, *opts) for exe in (baseline, candidate))
-        hold = "if (xdl$cells$ram$re) begin"
+        hold = "if (xumi$cells$ram$re) begin"
         require(normal.count("module Ram(") == 1 and trial.count(hold) == 1 and normal != trial,
                 "expected two distinct implementations")
         ref, dut = f"ref.{fmt}", f"trial.{fmt}"
@@ -62,7 +62,7 @@ def four(work, baseline, candidate, mode):
 
 def known(work, candidate, width, depth):
     work.mkdir()
-    (work/"Ram.xdl").write_text(variant("new", "mask"))
+    (work/"Ram.xum").write_text(variant("new", "mask"))
     count = vectors(work, width, depth)
     pins = ("rst", "re", "raddr", "we", "waddr", "wdata", "mask")
     with (work/"stim.txt").open("w") as out, (work/"vectors.jsonl").open() as stream:
@@ -70,7 +70,7 @@ def known(work, candidate, width, depth):
             row = json.loads(line)
             values = [row["inputs"][k] for k in pins] + [row["expect"]["q"]]
             out.write(" ".join(f"{value:x}" for value in values)+"\n")
-    args = (candidate, "Ram.xdl", "-P", f"W={width}", "-P", f"D={depth}", "--image", "DATA=data.hex")
+    args = (candidate, "Ram.xum", "-P", f"W={width}", "-P", f"D={depth}", "--image", "DATA=data.hex")
     summary = run(work, *args, "--sim", "vectors.jsonl", "--batch-size", "256").splitlines()[-1]
     require(json.loads(summary) == dict(status="ok", checked=count, samples=count, engine="interpreter"),
             "incomplete interpreter trace")

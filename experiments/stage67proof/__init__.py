@@ -4,18 +4,18 @@ from operator import and_, or_, xor
 from pathlib import Path
 import json
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..syntax.verify_rtl import run
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parents[1]/"examples/stage67/Recovery.xdl"
+SOURCE = HERE.parents[1]/"examples/stage67/Recovery.xum"
 DATA = ("offer", "freeze", "take", "lost", "give_up")
 CLOCKS = ("tx_clk", "rx_clk")
 RESETS = ("tx_rst", "rx_rst")
 LEVELS = ("ready", "safe", "effect", "uncertain", "abandoned")
 WIDTHS = dict.fromkeys(DATA + CLOCKS + RESETS + LEVELS, 1) | dict(serial=3, total=3)
-TX = ("request", "xdl$confirmed$meta", "confirmed", "issued")
-RX = ("answer", "prepared", "committed", "unknown_result", "xdl$visible$meta", "visible", "effects")
+TX = ("request", "xumi$confirmed$meta", "confirmed", "issued")
+RX = ("answer", "prepared", "committed", "unknown_result", "xumi$visible$meta", "visible", "effects")
 # Evaluate the 32 data combinations in parallel. Bit i is the result with
 # offer + 2*freeze + 4*take + 8*lost + 16*give_up = i.
 MASK = (1 << 32) - 1

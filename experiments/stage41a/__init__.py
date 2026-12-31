@@ -2,16 +2,16 @@
 from pathlib import Path
 import re
 
-from xdl_tools.project import digest
-from xdl_tools.timing import LIBRARIES, TYPICAL, mapping, require
-from xdl_tools.timing.constraints import lower
+from xumi_tools.project import digest
+from xumi_tools.timing import LIBRARIES, TYPICAL, mapping, require
+from xumi_tools.timing.constraints import lower
 from ..stage30c.measure import GENERIC, READ, load, run
 from ..stage35a import DRIVE, script
 from ..stage40b import HERE as PREVIOUS
 from ..stage40b.project import group
 
 HERE = Path(__file__).resolve().parent
-DISPATCH = ("Dispatch", "Probe.xdl", "L")
+DISPATCH = ("Dispatch", "Probe.xum", "L")
 RADICES = {2: "8x9", 3: "8"}
 INPUTS = "rst cancel offer req tag_in ready_out"
 OUTPUTS = "ready_in present tag_out grant nonempty multiple inflight buffered"
@@ -26,12 +26,12 @@ def budgets(top, inputs, outputs):
     return "\n".join([*lines, "}", ""])
 
 
-def dispatch(work, lag, source=PREVIOUS/"Dispatch.xdl"):
+def dispatch(work, lag, source=PREVIOUS/"Dispatch.xum"):
     actual, core = group(RADICES[lag])
     require(actual == lag, "E_LAG", lag)
-    (work/"Dispatch.xdl").write_bytes(source.read_bytes())
-    (work/"Probe.xdl").write_text(core)
-    (work/"io.xdlt").write_text(budgets("Dispatch", INPUTS, OUTPUTS))
+    (work/"Dispatch.xum").write_bytes(source.read_bytes())
+    (work/"Probe.xum").write_text(core)
+    (work/"io.xumt").write_text(budgets("Dispatch", INPUTS, OUTPUTS))
     return DISPATCH
 
 
@@ -46,7 +46,7 @@ def libraries(root):
 
 def export(work, compiler, info, lag, fmt):
     top, child, parameter = info
-    cmd = [compiler, top+".xdl", "--lib", child, "-P", f"{parameter}={lag}", "--timing", "io.xdlt"]
+    cmd = [compiler, top+".xum", "--lib", child, "-P", f"{parameter}={lag}", "--timing", "io.xumt"]
     for target, name in (("netmap", "map.json"), ("ir", "ir.json"), (fmt, "design.il")):
         run(work, *cmd, "--emit", target, "-o", name)
     checked = run(work, *cmd, "--verify-map", "map.json", f"--verify-{fmt}", "design.il")

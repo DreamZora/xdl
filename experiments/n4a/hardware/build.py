@@ -3,7 +3,7 @@ from functools import partial
 from pathlib import Path
 from time import perf_counter_ns
 
-from xdl_tools.process import checked
+from xumi_tools.process import checked
 
 from ...stage7d.measure import digest
 from ...stage8a.system_netlist import RTL

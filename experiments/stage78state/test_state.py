@@ -19,7 +19,7 @@ class StateTest(unittest.TestCase):
     def test_sources_and_vectors(self):
         self.assertEqual(self.data["compiler"], "3ce5676c5fca6ea6b6458741b53cf58985a843a4c4d7447a9ca09dbcdca2b32a")
         for source, expected in self.data["sources"].items():
-            self.assertEqual(digest(HERE/source), expected)
+            self.assertEqual(digest(HERE/Path(source).with_suffix(".xum")), expected)
         for key, rows in [("full", oracle.schedule()), ("reduced", oracle.edge_only())]:
             result = self.data[key]
             states, counts = oracle.reference(rows)

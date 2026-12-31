@@ -47,10 +47,10 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage68models -t .
-cargo build --locked --release --bin xdl
-python3 -m experiments.stage68models --compiler target/release/xdl --compare
+cargo build --locked --release --bin xumi
+python3 -m experiments.stage68models --compiler target/release/xumi --compare
 ```
 
-单测使用归档。完整复建需 [66a 工具和环境](stage-66route.md)，包括 `XDL_ICE_ROOT`。已有该阶段整套产物可加 `--routes "$work"`，目录需保留三个种子及 `violated` 的原始网表、SDF、报告和日志。运行时不访问网络。
+单测使用归档。完整复建需 [66a 工具和环境](stage-66route.md)，包括 `XUMI_ICE_ROOT`。已有该阶段整套产物可加 `--routes "$work"`，目录需保留三个种子及 `violated` 的原始网表、SDF、报告和日志。运行时不访问网络。
 
 [来源校验](../experiments/stage68models/sources.py) `721c289f` 另支持 `--sources "$dir"`。按归档 `sources` 中的文件名和 URL 将原始 PDF、固定版本的 nextpnr 与 IceStorm 文件放在同一目录。校验七个 SHA-256，使用 Poppler 的 `pdftotext -layout` 重读手册第 34 页。此次实际核对的文件摘要以归档为准，若厂商替换同一网址下的手册则须先复核版本与适用条件。普通复建使用已核对的手册数值及本机匹配的原库。

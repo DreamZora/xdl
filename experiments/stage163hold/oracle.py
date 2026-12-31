@@ -5,7 +5,7 @@ import json
 
 HERE = Path(__file__).parent
 CASES = json.loads((HERE / "plan.json").read_text())["mutants"]
-SOURCES = ("pending.xdl", "flag_bank.xdl")
+SOURCES = ("pending.xum", "flag_bank.xum")
 # rst, update, raised, spare, keep
 TESTS = {
     "short": (3, [(1, 1, 3, 3, 7), (0, 1, 1, 1, 7), (0, 1, 2, 2, 7),

@@ -4,7 +4,7 @@
 
 ## 修改什么
 
-[Capture](../experiments/stage86projects/workspace/Capture.xdl) 接受四种量程的八位样本。`measure` 包以私有 ROM 给出四个门限，借助本包目录内的 `signal.level` 判断是否命中。`events` 包从另一目录的 `stream.slot` 取得单槽缓冲。顶层只依赖两个包，未声明任何库根。每个包另有一个显式空候选目录。
+[Capture](../experiments/stage86projects/workspace/Capture.xum) 接受四种量程的八位样本。`measure` 包以私有 ROM 给出四个门限，借助本包目录内的 `signal.level` 判断是否命中。`events` 包从另一目录的 `stream.slot` 取得单槽缓冲。顶层只依赖两个包，未声明任何库根。每个包另有一个显式空候选目录。
 
 上升沿前决定交付和接收。输出受阻时，未命中的输入仍可接受，命中的输入须等空槽或同沿出队。每个接收样本消耗一个序号，包括被过滤的样本。事件记录按高位到低位保存八位序号、两位量程和八位样本。同步复位取消在途项并清零序号。
 

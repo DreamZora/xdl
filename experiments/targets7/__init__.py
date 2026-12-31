@@ -7,7 +7,7 @@ from ..project_manifest.targets import resolve
 from ..stage10 import PROJECT
 
 HERE = Path(__file__).resolve().parent
-SOURCE = (HERE/"PipeAdd.xdl").read_text()
+SOURCE = (HERE/"PipeAdd.xum").read_text()
 ASIC = resolve(PROJECT)
 FAST, TYP, SLOW = ASIC.device.config["corners"]
 
@@ -44,7 +44,7 @@ VECTORS = {flip: "".join(json.dumps(row)+"\n" for row in rows) for flip, rows in
 def fpga(part):
     """Use 9a dependency closure, changing only the selected device."""
     import tomllib
-    path = HERE/"xdl.toml"
+    path = HERE/"xumi.toml"
     data = tomllib.loads(path.read_text())
     data["target"]["device"] = f"{part}.toml"
     return resolve(path, data)

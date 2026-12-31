@@ -7,11 +7,11 @@ from experiments.stage5.runner import edit
 from .oracle import SHAPES, trace
 
 HERE = Path(__file__).resolve().parent
-RAM = HERE.parents[3] / "examples/storage/ram.xdl"
+RAM = HERE.parents[3] / "examples/storage/ram.xum"
 
 
 def sources():
-    explicit = (HERE / "explicit.xdl").read_text()
+    explicit = (HERE / "explicit.xum").read_text()
     candidate = edit(explicit, ", ROWS: pos = 3", "")
     candidate = edit(candidate, "bits(ROWS - 1)", "$bits($floor_div(N - 1, W / 8))")
     candidate = edit(candidate, " where W * ROWS >= 8 * N where W * (ROWS - 1) < 8 * N", "")
@@ -19,8 +19,8 @@ def sources():
     candidate = edit(candidate, "const LAST = ROWS - 1",
                      "const ROWS = $ceil_div(N, LANES)\n    const LAST = $floor_div(N - 1, LANES)")
     ram = RAM.read_text()
-    return ({"Page.xdl": explicit, "Ram.xdl": ram},
-            {"Page.xdl": candidate, "Ram.xdl": ram})
+    return ({"Page.xum": explicit, "Ram.xum": ram},
+            {"Page.xum": candidate, "Ram.xum": ram})
 
 
 def cases():
@@ -39,5 +39,5 @@ def cases():
 
 def fault(case):
     files = case["candidate"].copy()
-    files["Page.xdl"] = edit(files["Page.xdl"], "data & shr(mask, PAD)", "data & 0")
+    files["Page.xum"] = edit(files["Page.xum"], "data & shr(mask, PAD)", "data & 0")
     return files

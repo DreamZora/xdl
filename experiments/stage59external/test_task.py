@@ -4,8 +4,8 @@ import signal
 from subprocess import CompletedProcess
 import unittest
 
-from xdl_tools.mapping.__main__ import check_synthesis
-from xdl_tools.extensions import resolve
+from xumi_tools.mapping.__main__ import check_synthesis
+from xumi_tools.extensions import resolve
 from ..stage59source.__main__ import SOURCE
 
 
@@ -41,7 +41,7 @@ class Task(unittest.TestCase):
         original = json.loads((here.parent / "stage59source/results.json").read_bytes())
         self.assertEqual(len(data["cases"]), 8)
         for form, source in (("explicit", SOURCE),
-                             ("packed", here.parent / "stage59packed/Product.xdl")):
+                             ("packed", here.parent / "stage59packed/Product.xum")):
             for case in original["cases"]:
                 mode, stages = case["mode"], case["stages"]
                 row = data["cases"][f"{form}-{mode}-{stages}"]

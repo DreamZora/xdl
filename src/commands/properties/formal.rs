@@ -6,7 +6,7 @@ use crate::commands::verify::formal::{model, proved, read, validate_flat};
 use super::verilog::{self, id};
 
 fn monitor(top: &Interface, check: &Check, domain: &Domain) -> Result<(String, usize)> {
-    let mut text = verilog::header("XdlCheck", top.inputs.iter());
+    let mut text = verilog::header("XumiCheck", top.inputs.iter());
     for (name, width) in &top.outputs {
         writeln!(text, "wire [{}:0] {};", width - 1, id(name)).unwrap();
     }
@@ -17,7 +17,7 @@ fn monitor(top: &Interface, check: &Check, domain: &Domain) -> Result<(String, u
         .map(|pin| format!(".{0}({0})", id(pin)))
         .collect::<Vec<_>>()
         .join(", ");
-    writeln!(text, "{}xdl_dut({wires});", id(&top.name)).unwrap();
+    writeln!(text, "{}xumi_dut({wires});", id(&top.name)).unwrap();
     let clock = id(&domain.clock);
     let mut live = format!("!{}", id(domain.reset.as_ref().unwrap()));
     if let Some(pin) = &check.cancel {
@@ -55,12 +55,12 @@ fn monitor(top: &Interface, check: &Check, domain: &Domain) -> Result<(String, u
             let response = id(pin);
             writeln!(
                 text,
-                "reg [{last}:0] xdl_age;
-assign xdl_checked = xdl_live && (|xdl_age) && ({response} || xdl_age[{last}]);
-assign xdl_failed = xdl_live && xdl_age[{last}] && !{response};
+                "reg [{last}:0] xumi_age;
+assign xumi_checked = xumi_live && (|xumi_age) && ({response} || xumi_age[{last}]);
+assign xumi_failed = xumi_live && xumi_age[{last}] && !{response};
 always @(posedge {clock})
-    if (!xdl_live) xdl_age <= 0;
-    else xdl_age <= ({response} ? 0 : (xdl_age << 1)) | xdl_hit;"
+    if (!xumi_live) xumi_age <= 0;
+    else xumi_age <= ({response} ? 0 : (xumi_age << 1)) | xumi_hit;"
             )
             .unwrap();
             *within
@@ -92,14 +92,14 @@ always @(posedge {clock})
             let lo = size - bits;
             writeln!(
                 text,
-                "reg [{last}:0] xdl_due;
-reg [{hi}:0] xdl_history;
-assign xdl_checked = xdl_live && xdl_due[{last}];
-assign xdl_failed = xdl_checked && (xdl_history[{hi}:{lo}] != {{{target}}});
+                "reg [{last}:0] xumi_due;
+reg [{hi}:0] xumi_history;
+assign xumi_checked = xumi_live && xumi_due[{last}];
+assign xumi_failed = xumi_checked && (xumi_history[{hi}:{lo}] != {{{target}}});
 always @(posedge {clock}) begin
-    if (!xdl_live) xdl_due <= 0;
-    else xdl_due <= (xdl_due << 1) | xdl_hit;
-    xdl_history <= (xdl_history << {bits}) | {{{source}}};
+    if (!xumi_live) xumi_due <= 0;
+    else xumi_due <= (xumi_due << 1) | xumi_hit;
+    xumi_history <= (xumi_history << {bits}) | {{{source}}};
 end"
             )
             .unwrap();
@@ -132,7 +132,7 @@ pub(super) fn solve(files: &Files, build: &Build, check: &Check, domain: &Domain
     let mut script = format!(
         "{} dut
 read_verilog monitor.v
-hierarchy -check -top XdlCheck
+hierarchy -check -top XumiCheck
 proc
 check -assert
 flatten
@@ -142,11 +142,11 @@ write_json flat.json
         read(target)?
     );
     for pin in ["hit", "checked", "failed"] {
-        writeln!(script,"tee -o {pin} sat -seq {depth} -set-at 1 {reset} 1 -prove-skip 1 -prove xdl_{pin} 0 -show-ports -timeout 10").unwrap();
+        writeln!(script,"tee -o {pin} sat -seq {depth} -set-at 1 {reset} 1 -prove-skip 1 -prove xumi_{pin} 0 -show-ports -timeout 10").unwrap();
     }
     writeln!(
         script,
-        "tee -o window sat -seq {} -prove-skip {history} -prove xdl_failed 0 -timeout 10",
+        "tee -o window sat -seq {} -prove-skip {history} -prove xumi_failed 0 -timeout 10",
         history + 1
     )
     .unwrap();
@@ -162,7 +162,7 @@ write_json flat.json
     let flat = serde_json::from_str(&work.read("flat.json")?)
         .map_err(|e| format!("invalid flattened Yosys output: {e}"))?;
     validate_flat(&top, &flat)?;
-    let witness = |key: &str| model(&work.read(key)?, &top, *depth, &format!("xdl_{key}"));
+    let witness = |key: &str| model(&work.read(key)?, &top, *depth, &format!("xumi_{key}"));
     let hit = witness("hit")?.is_some();
     let checked = witness("checked")?.is_some();
     let universal = proved(&work.read("window")?)?;

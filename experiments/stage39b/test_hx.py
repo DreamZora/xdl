@@ -63,7 +63,7 @@ class Circuit(unittest.TestCase):
                     self.assertEqual(row["trace"], oracle)
                     prepare(work, d, variant == "manual_sv")
                     pinout(work, d)
-                    for file in ("Ram.xdl","bench.sv","pins.pcf","data.hex","checks.jsonl","stimulus.txt"):
+                    for file in ("Ram.xum","bench.sv","pins.pcf","data.hex","checks.jsonl","stimulus.txt"):
                         self.assertEqual(row["sha256"][file], sha256((work/file).read_bytes()).hexdigest())
 
 

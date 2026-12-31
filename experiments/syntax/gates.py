@@ -1,4 +1,4 @@
-"""Bit-blast a checked XDL design directly into a structural, generic gate netlist.
+"""Bit-blast a checked Xumi design directly into a structural, generic gate netlist.
 
 Only the serialization uses RTLIL syntax. No RTL front end, word-level cells or
 external tool participates in construction. Bit tuples are least-significant first.
@@ -45,7 +45,7 @@ class Netlist:
         self.cells = 0
 
     def location(self):
-        return f'  attribute \\xdl_at "{self.at.line}:{self.at.column}"'
+        return f'  attribute \\xumi_at "{self.at.line}:{self.at.column}"'
 
     def wire(self, name, bits, *, sync=False, port=""):
         wire = ident(name)
@@ -198,7 +198,7 @@ class Netlist:
                       ident(domain.reset) if domain.reset else None,
                       domain.active_high, domain.async_sync)
         if domain.async_sync:
-            stages = self.wire(f"xdl${key}$release", 2, sync=True)
+            stages = self.wire(f"xumi${key}$release", 2, sync=True)
             self.dff(clock, (ZERO, stages[0]), stages, init=3)
             clock = clock._replace(reset=stages[1], active_high=True)
         return clock

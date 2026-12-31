@@ -2,29 +2,29 @@
 
 [第 167 阶段](../../stage167/README.md)的远端目标只有一笔在途操作，所以正常交易不足以判断返回路径能否再容纳一笔数据。[本例](reply.json)在 33 位邮箱后增加 `cut[MODE = 2]`，让接收端的停顿不直接传回邮箱。错误位和 32 位读数一起保存。
 
-## 用一个 xdl 接入
+## 用一个 xumi 接入
 
-从仓库根运行。前两条 `wiring` 命令分别检查手写对照和生成计划，`emit` 只输出明确指定的连接。把 [remote.xdl](../../stage167/remote.xdl) 复制到临时目录，只改 `response` 的被调模块。下例用 `sed` 演示这一次文本编辑，所有接口实参保留原名。
+从仓库根运行。前两条 `wiring` 命令分别检查手写对照和生成计划，`emit` 只输出明确指定的连接。把 [remote.xum](../../stage167/remote.xum) 复制到临时目录，只改 `response` 的被调模块。下例用 `sed` 演示这一次文本编辑，所有接口实参保留原名。
 
 ```sh
 set -eu
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage169/response
 old=experiments/stage167
 out=$(mktemp -d)
 set -- --library-root stdlib --library-root "$old/lib"
-"$x" wiring check "$d/reply.json" "$d/reply_path.xdl" "$@"
+"$x" wiring check "$d/reply.json" "$d/reply_path.xum" "$@"
 "$x" wiring plan "$d/reply.json" "$@"
-"$x" wiring emit "$d/reply.json" chain "$@" > "$out/reply_path.xdl"
-"$x" wiring check "$d/reply.json" "$out/reply_path.xdl" "$@"
+"$x" wiring emit "$d/reply.json" chain "$@" > "$out/reply_path.xum"
+"$x" wiring check "$d/reply.json" "$out/reply_path.xum" "$@"
 
 sed 's/inst response = handoff\.mailbox\[W = 33\]/inst response = reply_path/' \
-    "$old/remote.xdl" > "$out/remote.xdl"
+    "$old/remote.xum" > "$out/remote.xum"
 "$x" regmap experiments/stage123/panel.toml --out "$out/banks"
-set -- "$@" --lib "$out/reply_path.xdl" --lib "$out/remote.xdl" --lib "$out/banks/panel.xdl" \
+set -- "$@" --lib "$out/reply_path.xum" --lib "$out/remote.xum" --lib "$out/banks/panel.xum" \
     --library-root experiments/stage151/fabric/lib --library-root experiments/stage97/protocols/axi_lite/lib
-"$x" expand experiments/stage166/fabric.xdl.in --config "$old/cross.toml" -o "$out/fabric.xdl" "$@"
-"$x" "$out/fabric.xdl" "$@" --events "$old/short.jsonl"
+"$x" expand experiments/stage166/fabric.xum.in --config "$old/cross.toml" -o "$out/fabric.xum" "$@"
+"$x" "$out/fabric.xum" "$@" --events "$old/short.jsonl"
 ```
 
 手写和生成版的返回路径均为 73 + 34 = 107 位状态。短测共 62 个事件，从首次复位沿开始核对其中 61 个。两侧仍需[协调复位](../../stage167/README.md#逐笔核对)。

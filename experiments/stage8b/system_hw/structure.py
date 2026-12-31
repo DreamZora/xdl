@@ -58,7 +58,7 @@ def gate_words(module, image):
         raise ValueError("ScratchRam: lost or duplicated data flops")
     actual = bytearray()
     for address in range(DEPTH):
-        name = f"xdl$cells${address}"
+        name = f"xumi$cells${address}"
         net = module["netnames"][name]
         bits = set(net["bits"])
         if len(bits) != WIDTH or not driver_bits.issuperset(bits):
@@ -76,7 +76,7 @@ def gate_words(module, image):
 def gate_rom(module, image):
     """Yosys JSON net bits are least significant first, unlike INIT strings."""
     for address in range(DEPTH):
-        bits = module["netnames"][f"xdl$cells${address}"]["bits"]
+        bits = module["netnames"][f"xumi$cells${address}"]["bits"]
         word = int.from_bytes(image[4*address:4*address+4], "little")
         if bits != list(f"{word:032b}"[::-1]):
             raise ValueError(f"BootRom: wrong constant at {address}")

@@ -2,7 +2,7 @@
 
 ## 冻结前的公开判据
 
-基线取 `cedfa971`。第 91 阶段 [WordOps](../../stage91/types/WordOps.xdl) 中 `a=7,b=1,W=3` 的 `smul` 输出 31，按原类型大于零。要求旧源码及原始位型输入保持这一结果。对需要补码语义的新调用者，分别用显式位运算、普通 XDL 模块和隔离的 Rust 类型探针实现。所有输入输出按原始位串传输。
+基线取 `cedfa971`。第 91 阶段 [WordOps](../../stage91/types/WordOps.xum) 中 `a=7,b=1,W=3` 的 `smul` 输出 31，按原类型大于零。要求旧源码及原始位型输入保持这一结果。对需要补码语义的新调用者，分别用显式位运算、普通 Xumi 模块和隔离的 Rust 类型探针实现。所有输入输出按原始位串传输。
 
 - 小控制器用两个同宽补码量作上下界比较，另与两位数相乘，比较全积和零。采用整数真值表，查负极值、一位、极性翻转、负积换正及符号穿过模块端口。每个输入检查宽加、回绕、移位、符号扩展和截断。穷举 1、3 位输入，17、65、129 位取边界。对符号位与其他位未知的短输入，检查是否产生错误的确定位。
 - [第 94 阶段](../../stage94/README.md)的两档乘加复用独立刺激和预期。保留停顿、无效数据、复位与有效位。分别注入零扩展和错拍。另用无停顿组合算例检验现有 `round_even`、`narrow` 的半值取偶和饱和策略，防止把定点缩放隐式并入类型。
@@ -19,21 +19,21 @@
 [第 95 阶段结论及逐项结果](../../../docs/stage-95-signed.md)区分当前可用的位型写法、冻结探针和修订版。以下从仓库根执行。普通工程不需要 Python 或试验编译器。
 
 ```sh
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 d=experiments/stage95/signed
-target/release/xdl "$d/plain/Control.xdl" --lib "$d/plain/multiply.xdl" --sim - <<'INPUT'
+target/release/xumi "$d/plain/Control.xum" --lib "$d/plain/multiply.xum" --sim - <<'INPUT'
 {"inputs":{"value":7,"limit":1,"gain":1,"shift":2},"expect":{"below":1,"above":0,"last_negative":1,"product":31,"sum":0,"wrapped":0,"asr":7,"clipped_bits":7}}
 INPUT
-target/release/xdl "$d/library/Control.xdl" --lib "$d/plain/multiply.xdl" \
+target/release/xumi "$d/library/Control.xum" --lib "$d/plain/multiply.xum" \
     --library-root stdlib --library-root experiments/stage97/components/lib --emit sv
 ```
 
-使用 Git 完整历史、Rust 1.99、已缓存的 Cargo 依赖、GNU patch、Python 3.10+、Icarus 12 和 Yosys 0.52。首次安装见[编译器对照](../../stage94/xdl/README.md)。本机可先 `source target/p38/env.sh`。重放保留原修订，`728c782b` 和 `cedfa971` 的 Rust 编译代码相同。标准根为当前小写命名版，实验比较器见 [trial.math](../../stage97/components/lib/trial/math.xdl)。
+使用 Git 完整历史、Rust 1.99、已缓存的 Cargo 依赖、GNU patch、Python 3.10+、Icarus 12 和 Yosys 0.52。首次安装见[编译器对照](../../stage94/xumi/README.md)。本机可先 `source target/p38/env.sh`。旧探针只识别原库索引。逐字节复核旧报告时，请先单独检出 `7eaade15`，从该修订的本页运行历史脚本及其原始 `.xdl` 输入；开发版用上面的 `.xum` 调用。重放保留原修订，`728c782b` 和 `cedfa971` 的 Rust 编译代码相同。标准根为当前小写命名版，实验比较器见 [trial.math](../../stage97/components/lib/trial/math.xum)。
 
 ```sh
 set -e
 d=experiments/stage95/signed
-bash experiments/stage94/xdl/setup.sh
+bash experiments/stage94/xumi/setup.sh
 bash "$d/build.sh"
 python3 -m experiments.stage95.signed.check
 python3 -m experiments.stage95.signed.faults
@@ -52,7 +52,7 @@ python3 -m experiments.stage95.signed.review.storage
 ```sh
 s=target/stage95signed/revised
 d=experiments/stage95/signed/typed
-"$s/target/release/xdl" "$d/Control.xdl" --lib "$d/multiply.xdl" --emit ir | \
+"$s/target/release/xdl" "$d/Control.xum" --lib "$d/multiply.xum" --emit ir | \
     (cd "$s" && python3 -m xdl_tools.ranges - sum)
 (cd "$s" && cargo test --offline --locked --lib --test full_product --test named_data \
     --test pure_functions --test native_interfaces --test static_generate --test word_ops \

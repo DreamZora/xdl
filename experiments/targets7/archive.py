@@ -32,9 +32,9 @@ def check_scene(edit, scene, env, reports):
             or env["libraries"] != {k: v for k, v, *_ in LIBS}):
         raise ValueError("stale target or analysis keys")
     netmap = data["netmap"]
-    timing = [dict(file="period.xdlt", sha256=sha(PROJECT.parent/f"p{edit.period}.xdlt")),
-              dict(file="ports.xdlt", sha256=sha(PROJECT.parent/"ports.xdlt"))]
-    if (netmap["sources"] != {"PipeAdd.xdl": sha256(edit.source().encode()).hexdigest()}
+    timing = [dict(file="period.xumt", sha256=sha(PROJECT.parent/f"p{edit.period}.xumt")),
+              dict(file="ports.xumt", sha256=sha(PROJECT.parent/"ports.xumt"))]
+    if (netmap["sources"] != {"PipeAdd.xum": sha256(edit.source().encode()).hexdigest()}
             or netmap["outputs"]["v"]["sha256"] != sha256(data["v"].encode()).hexdigest()
             or netmap["timing_files"] != timing or netmap["timing"] != data["timing"]
             or data["sdc"] != emit(data["timing"], "sdc", ASIC.toolchain.config["source_edges"])):
@@ -87,7 +87,7 @@ def check(evidence, samples, speed):
     interactive = {k: {mode: stats(r[mode][k] for r in diag["ns"]) for mode in ("warm", "clean")}
                    for k in ("error", "repair")}
     if (speed["env"]["rtl"] != digest(scenes["base"]["frontend"]["v"])
-            or speed["env"]["compiler"] != env["tools"]["xdl"] or speed["env"]["args"] != ARGS
+            or speed["env"]["compiler"] != env["tools"]["xumi"] or speed["env"]["args"] != ARGS
             or len(speed["samples"]) != 21):
         raise ValueError("different speed design or count")
     grades = []

@@ -11,7 +11,7 @@ from .cases import Workload
 
 def adjacent(tool, root):
     task = Workload(root, "history")
-    src = root / "history.xdl"
+    src = root / "history.xum"
     text = src.read_text()
     mask = "cat(slice(data, W - 1, 2), cat(bit_at(data, 0), bit_at(data, 1)))"
     edited = text.replace("bit_at(data, lane)", f"bit_at({mask}, lane)")

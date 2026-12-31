@@ -71,7 +71,7 @@ def hardware(work, command, target, mapping, rows, fault):
 
 
 def verify(compiler, rows, mutation=None, *, quick=False):
-    with TemporaryDirectory(prefix="xdl-video-") as tmp:
+    with TemporaryDirectory(prefix="xumi-video-") as tmp:
         work = Path(tmp)
         command = [compiler]
         for file in SOURCES:
@@ -106,7 +106,7 @@ def verify(compiler, rows, mutation=None, *, quick=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--quick", action="store_true", help="only replay the interpreter paths")
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()

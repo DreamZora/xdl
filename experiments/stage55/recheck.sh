@@ -10,8 +10,8 @@ orc=$(realpath -e "$2")
 mkdir -p target
 work=$(mktemp -d "$PWD/target/check55-XXXXXXXX")
 echo "$work"
-export XDL_COMPILER="$exe"
-top=examples/stage54bind/Bank.xdl
+export XUMI_COMPILER="$exe"
+top=examples/stage54bind/Bank.xum
 short=examples/stage54bind/short.jsonl
 local_dir=examples/stage54bind/local
 env -i PATH=/nonexistent "$exe" "$top" --extension "$local_dir" --sim "$short"

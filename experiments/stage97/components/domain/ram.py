@@ -32,7 +32,7 @@ def pins(rows, ram, top, work, model, blocks):
     after_fill = rtl.compare(pair, rows[n:], "\n".join(rendered[n*2:]))
     require(after_fill is None, f"{top}: full-write trace differs at {after_fill}")
     # The original iCE40 model initializes each DFF to zero; the RAM receives X INIT.
-    # Check both contracts independently. Do not substitute zero into XDL's oracle.
+    # Check both contracts independently. Do not substitute zero into Xumi's oracle.
     if blocks:
         require(first is None, f"{top}: RAM difference: {first}")
     else:
@@ -62,7 +62,7 @@ def initialized(ram):
 
 def mapped(compiler, model, top, fmt):
     kind = "read_old" if top == "masked_read_old" else "read_new"
-    source = HERE / "Forward.xdl" if top == "Forward" else LIB / "trial" / (top + ".xdl")
+    source = HERE / "Forward.xum" if top == "Forward" else LIB / "trial" / (top + ".xum")
     ram = Case(kind, 16, 256)
     cold = ram.rows()
     warm = initialized(ram)

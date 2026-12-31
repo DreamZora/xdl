@@ -10,7 +10,7 @@ struct Files(PathBuf);
 impl Files {
     fn new(name: &str) -> Self {
         let root =
-            std::env::temp_dir().join(format!("xdl resources {name} {}", std::process::id()));
+            std::env::temp_dir().join(format!("xumi resources {name} {}", std::process::id()));
         fs::create_dir(&root).unwrap();
         Self(root)
     }
@@ -29,7 +29,7 @@ impl Drop for Files {
 }
 
 fn command(args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_xdl"))
+    Command::new(env!("CARGO_BIN_EXE_xumi"))
         .env_clear()
         .args(args)
         .output()
@@ -57,8 +57,8 @@ metric = "estimate.register_bits"
 max_delta = 0
 "#,
     );
-    let before = "experiments/stage113/synth/axis/old.xdl";
-    let after = "experiments/stage113/synth/axis/new.xdl";
+    let before = "experiments/stage113/synth/axis/old.xum";
+    let after = "experiments/stage113/synth/axis/new.xum";
     let run = |new, code| {
         report(
             &[
@@ -67,7 +67,7 @@ max_delta = 0
                 new,
                 "--json",
                 "--lib",
-                "experiments/stage113/synth/axis/sample_word.xdl",
+                "experiments/stage113/synth/axis/sample_word.xum",
                 "--budget",
                 &path,
             ],
@@ -75,7 +75,7 @@ max_delta = 0
         )
     };
     let diff = run(after, 2);
-    assert_eq!(diff["format"], "xdl-diff-v1");
+    assert_eq!(diff["format"], "xumi-diff-v1");
     assert_eq!(diff["synthesis"]["status"], "exceeded");
     let rules = &diff["synthesis"]["budget"];
     assert_eq!(rules[0]["actual"], 8);
@@ -96,7 +96,7 @@ fn changing_the_image_invalidates_the_report_not_the_declared_size() {
     let files = Files::new("image");
     let path = files.put("code.hex", "0a\n10\nff\n");
     let option = format!("CODE={path}");
-    let args = ["resources", "examples/storage/rom.xdl", "--image", &option];
+    let args = ["resources", "examples/storage/rom.xum", "--image", &option];
     let mut before = report(&args, 0);
     let prior = files.put("before.json", before.to_string());
     files.put("code.hex", "0a\n00\nff\n");
@@ -118,7 +118,7 @@ fn changing_the_image_invalidates_the_report_not_the_declared_size() {
 #[test]
 fn project_inventory_runs_declared_tests_and_keeps_constraints() {
     let report = report(
-        &["resources", "experiments/hierarchy_probe/rig/xdl.toml"],
+        &["resources", "experiments/hierarchy_probe/rig/xumi.toml"],
         0,
     );
     assert_eq!(report["inputs"]["traces"]["first_frames"]["checked"], 96);

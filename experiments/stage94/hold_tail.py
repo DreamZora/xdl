@@ -18,15 +18,15 @@ HOLD = """        if D == 1 {
 
 
 def evaluate(compiler):
-    source = Path(__file__).with_name("xdl").joinpath("fifo.xdl").read_text()
+    source = Path(__file__).with_name("xumi").joinpath("fifo.xum").read_text()
     if source.count(OLD) != 1:
         raise ValueError("frozen FIFO source changed")
     report = {}
     for key, (w, d, replace) in FIFO.items():
         with TemporaryDirectory() as tmp:
             work = Path(tmp)
-            (work / "fifo.xdl").write_text(source.replace(OLD, HOLD))
-            cmd = [compiler, "fifo.xdl", "-P", f"W={w}", "-P", f"D={d}",
+            (work / "fifo.xum").write_text(source.replace(OLD, HOLD))
+            cmd = [compiler, "fifo.xum", "-P", f"W={w}", "-P", f"D={d}",
                    "-P", f"POLICY={1 + replace}"]
             paths = {}
             for fmt, file in (("sv", "held.sv"), ("v", "held.v"),
@@ -41,6 +41,6 @@ def evaluate(compiler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/stage94/xdl/target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/stage94/xumi/target/release/xdl"))
     args = parser.parse_args()
     print(json.dumps(evaluate(args.compiler.resolve(strict=True)), indent=2, ensure_ascii=False))

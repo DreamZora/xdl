@@ -1,12 +1,12 @@
 # 未保存修改的独立回放
 
-用[四文件雨量工程](rain/xdl.toml)检查错误位置、修改影响和恢复，用[停车场出票任务](edit/task.md)检查评审和修复。场景见[预登记](../../engineering/README.md)，结论见[第 124 阶段独立验证](../../../docs/stage-124-hold.md)。
+用[四文件雨量工程](rain/xumi.toml)检查错误位置、修改影响和恢复，用[停车场出票任务](edit/task.md)检查评审和修复。场景见[预登记](../../engineering/README.md)，结论见[第 124 阶段独立验证](../../../docs/stage-124-hold.md)。
 
-从仓库根运行，需要 Python 3.11+、Icarus（含 vvp）、Yosys 和支持 `xdl diff` 的程序。命令只在临时副本中编辑工程：
+从仓库根运行，需要 Python 3.11+、Icarus（含 vvp）、Yosys 和支持 `xumi diff` 的程序。命令只在临时副本中编辑工程：
 
 ```sh
-cargo build --release --locked --bin xdl
-python3 -m experiments.stage124.hold target/release/xdl > target/stage124-hold.json
+cargo build --release --locked --bin xumi
+python3 -m experiments.stage124.hold target/release/xumi > target/stage124-hold.json
 diff -u experiments/stage124/hold/results.json target/stage124-hold.json
 ```
 

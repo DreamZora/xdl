@@ -2,7 +2,7 @@
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parent / "stage51timing/Product.xdl"
+SOURCE = HERE.parent / "stage51timing/Product.xum"
 MODES = {"umul": 1, "smul": 2}
 TEMPERATURE = {"umul": 200, "smul": 150}
 # The first ten seeds were visible during exploration. Use the same settings

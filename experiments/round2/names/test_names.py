@@ -6,7 +6,7 @@ from ...syntax.verify_rtl import ROOT
 
 
 LOCAL = "module M(in x:bit, out q:bit) { let send = x drive q = send }"
-EVENT = (ROOT / "examples/storage/event.xdl").read_text()
+EVENT = (ROOT / "examples/storage/event.xum").read_text()
 
 
 class Names(unittest.TestCase):
@@ -81,7 +81,7 @@ class Names(unittest.TestCase):
             propose(text, "send")
 
     def test_refuse_unrelated_or_stale_diagnostic(self):
-        msg = "M.xdl:1:37: E_NAME: expected an identifier, got send (end column 41)"
+        msg = "M.xum:1:37: E_NAME: expected an identifier, got send (end column 41)"
         self.assertEqual(explain(LOCAL, msg).suggested, "send_data")
         with self.assertRaisesRegex(ValueError, "declaration"):
             explain("\n" + LOCAL, msg)

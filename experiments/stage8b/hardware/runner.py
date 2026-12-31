@@ -83,7 +83,7 @@ def replay(work, case, rows, original, expected):
 
 def verify(binary, name, task, target, rtlil_forwarding=False):
     case, source, rows, expected = task
-    with TemporaryDirectory(prefix="xdl-bank-") as tmp:
+    with TemporaryDirectory(prefix="xumi-bank-") as tmp:
         work = Path(tmp)
         try:
             code = emit(work, binary, target, source, case.params)

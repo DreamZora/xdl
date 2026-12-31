@@ -1,6 +1,6 @@
 # 第 99 阶段　把工程搬到仓库外再改
 
-[复制标定表](../experiments/stage99/README.md)或[流量台账](../experiments/stage99/apps/ledger/README.md)，拿一个 `xdl` 和显式输入就可以编译与解释仿真。**两项工程各跑四种版本组合，524 拍全部符合独立预期。** 扩展目录决定逻辑模型和可选的器件实现。工程工具负责选版，源码只写逻辑键。
+[复制标定表](../experiments/stage99/README.md)或[流量台账](../experiments/stage99/apps/ledger/README.md)，拿一个 `xumi` 和显式输入就可以编译与解释仿真。**两项工程各跑四种版本组合，524 拍全部符合独立预期。** 扩展目录决定逻辑模型和可选的器件实现。工程工具负责选版，源码只写逻辑键。
 
 ## 按需要选入口
 
@@ -38,15 +38,15 @@
 
 ## 复测
 
-判据 `3a962398`，APB 库 `b9c5dff8`，两套工程 `36d8e06f` 和 `23429126`，验收 `ab8d0a31`。外部工程结果使用开发版 `target/release/xdl`，另以静态预演包 `a3092d35` 通过同一核对。实跑要求 Linux、Python 3.11+、GNU Make、jq、cmp、readelf、bubblewrap、Icarus 与 Yosys。这里的 Python 驱动用于独立验收。
+判据 `3a962398`，APB 库 `b9c5dff8`，两套工程 `36d8e06f` 和 `23429126`，验收 `ab8d0a31`。外部工程结果使用开发版 `target/release/xumi`，另以静态预演包 `a3092d35` 通过同一核对。实跑要求 Linux、Python 3.11+、GNU Make、jq、cmp、readelf、bubblewrap、Icarus 与 Yosys。这里的 Python 驱动用于独立验收。
 
 ```sh
 source target/p38/env.sh
-x="$PWD/target/release/xdl"
+x="$PWD/target/release/xumi"
 python3 -m experiments.stage99 --compiler "$x" --check
 python3 -m experiments.stage99.wave --compiler "$x" --check
 python3 -m experiments.stage99.editor --compiler "$x" > target/stage99-editor.json
-XDL_EDITOR_COMPILER="$x" python3 -m unittest experiments.stage90editor.test_packages experiments.stage90editor.test_capture
+XUMI_EDITOR_COMPILER="$x" python3 -m unittest experiments.stage90editor.test_packages experiments.stage90editor.test_capture
 ```
 
 ## 7348fd8b 静态候选复验

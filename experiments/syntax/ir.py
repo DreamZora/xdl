@@ -1,4 +1,4 @@
-"""Backend-independent values shared by all three XDL syntaxes."""
+"""Backend-independent values shared by all three Xumi syntaxes."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ class Token(NamedTuple):
 class Expr:
     """One hardware operation. Identity preserves sharing and distinct use sites.
 
-    References use raw XDL names. Constants store an unsigned integer. A slice
+    References use raw Xumi names. Constants store an unsigned integer. A slice
     stores its low index; its result width determines the high index.
     """
 

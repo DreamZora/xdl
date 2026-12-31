@@ -6,15 +6,15 @@
 
 ```sh
 cargo build --release --locked
-target/release/xdl examples/clocks/level.xdl --events examples/clocks/level.jsonl
-target/release/xdl examples/clocks/level.xdl --emit v
-target/release/xdl examples/clocks/both.xdl --emit sv --sim-rtl
+target/release/xumi examples/clocks/level.xum --events examples/clocks/level.jsonl
+target/release/xumi examples/clocks/level.xum --emit v
+target/release/xumi examples/clocks/both.xum --emit sv --sim-rtl
 ```
 
 `--events 文件` 读取 JSON Lines，`--events -` 从标准输入读取。每行描述一个观察时刻。同一行内的所有输入一起生效。相邻行只表示先后顺序，不含时间单位。下面是高电平透明锁存器的最小重放。
 
 ```sh
-target/release/xdl examples/clocks/high.xdl --events - <<'JSON'
+target/release/xumi examples/clocks/high.xum --events - <<'JSON'
 {"inputs":{"gate":0,"d":1},"expect":{"q":null}}
 {"inputs":{"gate":1,"d":1},"expect":{"q":1}}
 {"inputs":{"gate":1,"d":0},"expect":{"q":0}}
@@ -51,9 +51,9 @@ JSON
 ```sh
 python3 -m unittest discover -s experiments/stage6b -t .
 RUSTFLAGS="-C target-feature=+crt-static" cargo build --release --locked --target x86_64-unknown-linux-gnu
-bin=target/x86_64-unknown-linux-gnu/release/xdl
-env -i "$bin" examples/clocks/level.xdl --events examples/clocks/level.jsonl
-python3 -m experiments.stage6b --compiler "$bin" --json /tmp/xdl-6b.json
+bin=target/x86_64-unknown-linux-gnu/release/xumi
+env -i "$bin" examples/clocks/level.xum --events examples/clocks/level.jsonl
+python3 -m experiments.stage6b --compiler "$bin" --json /tmp/xumi-6b.json
 python3 -m experiments.stage6b.check_extra --compiler "$bin"
 ```
 
@@ -69,7 +69,7 @@ python3 -m experiments.stage6b.check_extra --compiler "$bin"
 | SystemVerilog | 13/13 | 10 组、210 个事件 | 9 组综合、两类故障及双沿拒绝 |
 | Verilog-2001 | 13/13 | 10 组、210 个事件 | 9 组综合、两类故障及双沿拒绝 |
 
-三条路径均在故障设计第 5 个事件看到 `q=0`，期望为 1。解释器定位到 `input.xdl:7:19`。非法直连在 `17:26` 报出 `held` 从 `src` 接入 `dst`。两种 RTL 分别单独解析，Icarus 重放后 Yosys 核对端口与状态单元。每个 LevelBridge 应有五位状态，分别为源寄存器、两级释放链和两级同步器。综合结构检查未覆盖布局布线或恢复与移除时间。
+三条路径均在故障设计第 5 个事件看到 `q=0`，期望为 1。解释器定位到 `input.xum:7:19`。非法直连在 `17:26` 报出 `held` 从 `src` 接入 `dst`。两种 RTL 分别单独解析，Icarus 重放后 Yosys 核对端口与状态单元。每个 LevelBridge 应有五位状态，分别为源寄存器、两级释放链和两级同步器。综合结构检查未覆盖布局布线或恢复与移除时间。
 
 [补充重放](../experiments/stage6b/check_extra.py)将 6a 的同步向量拆成数据准备、有效沿和适用的非活动沿，分别使用上升、下降和双沿，组合配置只跑一次。仅向事件解释器发送输入。89 组共 26,718 个事件，其中 26,640 个有独立数值预期，全部相符。另 78 个首次复位前的准备时刻只核对事件号和输出端口，未计入数值通过数。
 

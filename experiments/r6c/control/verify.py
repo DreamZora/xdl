@@ -31,7 +31,7 @@ MUTATIONS = {
     "swapped_status": ("cat(error, cat(done, busy))", "cat(busy, cat(done, error))",
                        (14, "after", "rdata", 1, 4)),
 }
-FAULTS = {name: ("DmaControl.xdl", *case) for name, case in MUTATIONS.items()}
+FAULTS = {name: ("DmaControl.xum", *case) for name, case in MUTATIONS.items()}
 
 
 def isolated(module):
@@ -66,7 +66,7 @@ def isolated(module):
 
 
 def hardware(spec, case, binary):
-    with TemporaryDirectory(prefix="xdl-control-") as tmp:
+    with TemporaryDirectory(prefix="xumi-control-") as tmp:
         work = Path(tmp)
         command = runner.project(work, binary, spec)
         outputs = {target: success(invoke(work, command, "--emit", target)) for target in runner.FORMATS}

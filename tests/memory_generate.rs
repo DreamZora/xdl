@@ -13,7 +13,7 @@ struct Project(PathBuf);
 impl Project {
     fn new() -> Self {
         let path = std::env::temp_dir().join(format!(
-            "xdl-memory-{}-{}",
+            "xumi-memory-{}-{}",
             std::process::id(),
             std::thread::current().name().unwrap()
         ));
@@ -22,7 +22,7 @@ impl Project {
         Self(path)
     }
     fn run(&self, args: &[&str]) -> Output {
-        Command::new(env!("CARGO_BIN_EXE_xdl"))
+        Command::new(env!("CARGO_BIN_EXE_xumi"))
             .current_dir(&self.0)
             .env_clear()
             .args(args)
@@ -56,7 +56,7 @@ impl Drop for Project {
 fn verify_grants_masked_old_words_reset_and_post_reset_contents() {
     let work = Project::new();
     assert_eq!(work.check(GENERATE)["ram_bits"], 16384);
-    let src = "bank/capture.xdl";
+    let src = "bank/capture.xum";
     let contract = "bank/capture.json";
     assert_eq!(
         work.check(&["memory", src, "--check", contract])["checked"],
@@ -111,7 +111,7 @@ fn malformed_intent_cannot_publish_partial_files() {
         .replace("parallel", "arbitrate");
     fs::write(work.0.join("table.toml"), single).unwrap();
     assert_eq!(work.check(GENERATE)["banks"], 1);
-    assert_eq!(work.check(&["memory", "bank/capture.xdl"])["ram_bits"], 16);
+    assert_eq!(work.check(&["memory", "bank/capture.xum"])["ram_bits"], 16);
 }
 
 #[test]
@@ -135,7 +135,7 @@ fn multiple_physical_banks_require_an_explicit_mapping_rule() {
     let profile = include_str!("../experiments/stage138/device/hx8k.toml");
     let cmd = [
         "mapping",
-        "bank/capture.xdl",
+        "bank/capture.xum",
         "--target",
         "profile.toml",
         "--require",

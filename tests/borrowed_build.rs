@@ -2,7 +2,7 @@
 //! with the regular owned API and keep old results live during later edits.
 use std::collections::BTreeMap;
 use std::sync::Arc;
-use xdl::project::{Build, Project};
+use xumi::project::{Build, Project};
 
 type Files = BTreeMap<String, String>;
 
@@ -18,7 +18,7 @@ fn project() -> Files {
     .into()
 }
 
-fn borrowed<'a>(p: &'a mut Project, files: &Files) -> xdl::Result<&'a Build> {
+fn borrowed<'a>(p: &'a mut Project, files: &Files) -> xumi::Result<&'a Build> {
     p.build_with_libraries_ref(
         files,
         "top",
@@ -77,7 +77,7 @@ fn timing_failure_and_rebinding_preserve_observations_and_existing_snapshots() {
     let mut p = Project::default();
     let files = Files::from([(
         "top".into(),
-        include_str!("../examples/edge_detect/next.xdl").to_owned(),
+        include_str!("../examples/edge_detect/next.xum").to_owned(),
     )]);
     let timing = [("budget", "timing for EdgeDetect { clock clk = 50MHz }")];
     let params = BTreeMap::new();

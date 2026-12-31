@@ -1,12 +1,12 @@
 # 共享 NRZI 编码器：续段时保留线路相位
 
-**一个包只需一位线路状态。** 多个来源轮流占用编码器，包内停顿或换段都不能让其他来源接管。冻结的 [`group_arbiter`](../experiments/stage168/lib/trial/group_arbiter.xdl) 同时通过原题和跨段修改。五路实现比手写少 3 个触发器；在 HX8K 上，原题少 17 个 LC，跨段版少 6 个。跨段版的 LUT4 反而多 2 个。
+**一个包只需一位线路状态。** 多个来源轮流占用编码器，包内停顿或换段都不能让其他来源接管。冻结的 [`group_arbiter`](../experiments/stage168/lib/trial/group_arbiter.xum) 同时通过原题和跨段修改。五路实现比手写少 3 个触发器；在 HX8K 上，原题少 17 个 LC，跨段版少 6 个。跨段版的 LUT4 反而多 2 个。
 
 本轮独立于[旧的字符串匹配题](stage-168-hold.md)。[预登记](../experiments/stage168/independent/plan.md) `2b970f53` 先于组件冻结 `7f5497c3`。详细输入和手写版在 `4397dfd8` 开放，随后 `3a5ec7d3` 接入组件并验题。执行程序为 `bb43ba19` 的 0.1.0-alpha 默认与静态 ORC 两套构建。见[复测入口](../experiments/stage168/independent/README.md)。
 
 ## 第三轮：空拍不能改变下一位的电平
 
-[手写版](../experiments/stage168/independent/plain/encoder.xdl)保存所有者和下次优先选择的掩码。[组件版](../experiments/stage168/independent/library/encoder.xdl)把各段末项送入 `last`，由 `final_item` 决定是否等待结束许可。两版每次从低位开始发出四位，遇 0 翻转电平，遇 1 保持。仅沿前握手成立才更新相位；末项被接收后恢复低电平。同步高复位时调用方令 `online=0`，取消未完包。
+[手写版](../experiments/stage168/independent/plain/encoder.xum)保存所有者和下次优先选择的掩码。[组件版](../experiments/stage168/independent/library/encoder.xum)把各段末项送入 `last`，由 `final_item` 决定是否等待结束许可。两版每次从低位开始发出四位，遇 0 翻转电平，遇 1 保持。仅沿前握手成立才更新相位；末项被接收后恢复低电平。同步高复位时调用方令 `online=0`，取消未完包。
 
 [独立模型](../experiments/stage168/independent/oracle.py)按来源号循环查找，逐位生成预期电平，再从相邻电平是否相等解码整包和复位截断的前缀。各路只在上一笔接收后才发下一笔。下表每个字为四位，两种写法的实测交付相同。
 
@@ -21,7 +21,7 @@
 
 [公开样例](../experiments/stage168/independent/public.jsonl)第 2 拍，来源 0 送入 `0111`，标为段尾并要求续段，结束许可为 0。最低位先编码，线路电平依次为 0、0、0、1，即沿前 `levels=8`。本拍应能交付，沿后保留高电平。若输入暂不变，沿后组合输出变为 7。两个起点都在本拍沿前误等许可，`accepted` 应为 1、实际为 0。[可编译错稿](../experiments/stage168/independent/preflight.py)虽已接收却重置相位，沿后 `levels` 应为 7、实际为 8。两个参考解均只改顶层，通过公开 8 拍与两档独立预期。
 
-两组使用[同一题面](../experiments/stage168/independent/TASK.md)，组件组先开题，手写组随后开题。两个无历史会话使用相同默认模型设置、优化构建、公开检查与 15 分钟预算，首稿后最多两次公开修正。首屏是 XDL 技能、题面、本组起点和公开向量。首稿保存在 `22642e7a`，两组均一次编译成功，公开与隐藏通过各 1/1，无首次错误、修正、越界改动、补读或重读。下表时间为 2026-12-31 UTC，字节数按工具返回的完整 JSON 计。
+两组使用[同一题面](../experiments/stage168/independent/TASK.md)，组件组先开题，手写组随后开题。两个无历史会话使用相同默认模型设置、优化构建、公开检查与 15 分钟预算，首稿后最多两次公开修正。首屏是 Xumi 技能、题面、本组起点和公开向量。首稿保存在 `22642e7a`，两组均一次编译成功，公开与隐藏通过各 1/1，无首次错误、修正、越界改动、补读或重读。下表时间为 2026-12-31 UTC，字节数按工具返回的完整 JSON 计。
 
 | 首稿 | 读题 → 交稿 → 公开通过 | 至交稿 | 增 / 删行 | 响应字节：预检 + 首屏 + 交稿及公开检查 |
 | --- | --- | ---: | ---: | ---: |

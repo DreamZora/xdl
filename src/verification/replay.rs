@@ -233,7 +233,7 @@ impl Build {
             })
             .collect();
         Ok(json!({
-            "format":"xdl-verification-result-v1", "top": self.top, "rows": rows, "rules":rules,
+            "format":"xumi-verification-result-v1", "top": self.top, "rows": rows, "rules":rules,
             "engine": if matches!(mode, Sampling::Orc | Sampling::OrcEvents) { "orc" } else { "interpreter" },
             "mode": if events { "events" } else { "sim" },
             "status":status,"first": first, "replay": replay

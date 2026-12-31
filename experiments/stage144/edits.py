@@ -19,14 +19,14 @@ ROUNDS = 101
 
 
 def sequence(root, n):
-    source = (HERE / 'Trial.xdl').read_text()
+    source = (HERE / 'Trial.xum').read_text()
     fault = source.replace('a +& b', 'a +% b')
     exposed = source.replace('let lane[i]', 'let saved[i] = row[i]\n            let lane[i]')
-    path = root / 'Trial.xdl'
+    path = root / 'Trial.xum'
     path.write_text(source)
     (root / 'initial').write_bytes(encoded(next(vectors(n))))
     (root / 'changed').write_bytes(encoded(next(vectors(n + 1))))
-    base = dict(version=1, top='Trial.xdl', params=dict(N=n))
+    base = dict(version=1, top='Trial.xum', params=dict(N=n))
     changed = base | dict(params=dict(N=n + 1))
     return {name: encoded(req) for name, req in (
         ('fault', base | dict(overlays={str(path): fault})),

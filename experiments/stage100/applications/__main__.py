@@ -22,20 +22,20 @@ CELLS = "experiments/stage99/cells"
 
 
 def cases(work):
-    yield "loom", dict(top="experiments/stage95/hold/reuse/loom.xdl",
+    yield "loom", dict(top="experiments/stage95/hold/reuse/loom.xum",
                        library_roots=["experiments/stage95/range/lib"]), loom()
     plan, _ = pipeline(5, 17)
-    yield "pipeline", dict(top="experiments/stage96/pipeline.xdl", params=plan.params,
-                           libs=["experiments/stage96/slot.xdl"]), map(json.loads, vectors_text(plan).splitlines())
+    yield "pipeline", dict(top="experiments/stage96/pipeline.xum", params=plan.params,
+                           libs=["experiments/stage96/slot.xum"]), map(json.loads, vectors_text(plan).splitlines())
     table = "experiments/stage97/additions/dual"
-    top = table + "/lookup_pair.xdl"
+    top = table + "/lookup_pair.xum"
     events = vectors(example(Path(top).read_text(), 8, 3), True)[0]
     yield "lookup_pair", dict(top=top, library_roots=[table + "/lib"]), map(json.loads, events.splitlines())
-    yield "merge", dict(top="experiments/stage98/properties/Merge.xdl",
+    yield "merge", dict(top="experiments/stage98/properties/Merge.xum",
                         library_roots=["stdlib"]), expected(stimuli())
     for n in (1, 2):
         yield f"calibrator{n}", dict(
-            top=APP + "/calibrator.xdl",
+            top=APP + "/calibrator.xum",
             library_roots=[f"{APP}/lib/{n}", "experiments/stage97/protocols/apb/lib"],
             extensions=[f"{CELLS}/{n}"], extension_lock=str(work / f"cells{n}.lock"),
             images={"LEVELS": str(work / "levels.hex")},

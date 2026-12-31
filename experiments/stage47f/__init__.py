@@ -20,16 +20,16 @@ def require(ok, message):
 
 def libraries(mode):
     require(mode in MODES, mode)
-    result = {"std.queues": "std/queues.xdl"}
+    result = {"std.queues": "std/queues.xum"}
     if mode != "inline":
-        result["std.coding"] = "std/coding.xdl"
+        result["std.coding"] = "std/coding.xum"
     if mode in ("user", "swap"):
-        result["acme.codec"] = ("alt" if mode == "swap" else "codec") + "/library.xdl"
+        result["acme.codec"] = ("alt" if mode == "swap" else "codec") + "/library.xum"
     return result
 
 
 def command(compiler, mode):
-    args = [compiler, "Twin.xdl", "--lib", "left/Left.xdl", "--lib", "right/Right.xdl"]
+    args = [compiler, "Twin.xum", "--lib", "left/Left.xum", "--lib", "right/Right.xum"]
     for key, path in libraries(mode).items():
         args.extend(["--library", key+"="+path])
     return tuple(args)
@@ -41,7 +41,7 @@ def expression(arg, width):
 
 
 def direct(name, alias, inline):
-    original = (EXAMPLE/name.lower()/(name+".xdl")).read_text()
+    original = (EXAMPLE/name.lower()/(name+".xum")).read_text()
     header = original[original.index("module"):original.index("        inst first")]
     lines = [f"import std.queues as Q{alias}"]
     if not inline:
@@ -71,25 +71,25 @@ def configure(work, mode):
     lib = libraries(mode)
     for name, alias in LANES:
         rel = name.lower()
-        body = ((EXAMPLE/rel/(name+".xdl")).read_text() if mode in ("user", "swap")
+        body = ((EXAMPLE/rel/(name+".xum")).read_text() if mode in ("user", "swap")
                 else direct(name, alias, mode == "inline"))
-        (work/rel/(name+".xdl")).write_text(body)
-        head = (EXAMPLE/rel/"xdl.toml").read_text().split("[libraries]")[0]
+        (work/rel/(name+".xum")).write_text(body)
+        head = (EXAMPLE/rel/"xumi.toml").read_text().split("[libraries]")[0]
         entries = "".join(f'"{key}" = "../{path}"\n' for key, path in lib.items())
-        (work/rel/"xdl.toml").write_text(head+"[libraries]\n"+entries)
+        (work/rel/"xumi.toml").write_text(head+"[libraries]\n"+entries)
     with (work/"rows.jsonl").open("w") as f:
         for row in rows(mode):
             print(json.dumps(row, separators=(",", ":")), file=f)
 
 
 def prepare(work, mode):
-    shutil.copytree(EXAMPLE, work, ignore=shutil.ignore_patterns("xdl.lock"))
+    shutil.copytree(EXAMPLE, work, ignore=shutil.ignore_patterns("xumi.lock"))
     shutil.copytree(V1/"stdlib/std", work/"std")
     shutil.copytree(work/"codec", work/"alt")
-    alternate = work/"alt/Encoder.xdl"
+    alternate = work/"alt/Encoder.xum"
     alternate.write_text(alternate.read_text().replace("= gray.gray", "= gray.gray ^ ((x & 0) -% 1)"))
     configure(work, mode)
-    manifest = work/"xdl.toml"
+    manifest = work/"xumi.toml"
     with manifest.open("a") as f:
         f.write('\n[tests]\nstream = "rows.jsonl"\n')
     return manifest

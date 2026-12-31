@@ -1,10 +1,10 @@
 # 64e 接收域历史 RAM 与同步复位
 
-在 [64a 的双钟工程](../examples/stage64/BufferedMeter.xdl)上增加[接收侧历史记录](../experiments/stage64ram/BufferedMeter.xdl)。发送端队列和跨域通知沿用原模块，16 位采样、8 位读地址、读使能均来自接收域。仅在接收上升沿且 `take & link.pending` 成立时记录当时的本地样本。没有跨域传送采样总线。
+在 [64a 的双钟工程](../examples/stage64/BufferedMeter.xum)上增加[接收侧历史记录](../experiments/stage64ram/BufferedMeter.xum)。发送端队列和跨域通知沿用原模块，16 位采样、8 位读地址、读使能均来自接收域。仅在接收上升沿且 `take & link.pending` 成立时记录当时的本地样本。没有跨域传送采样总线。
 
 ## 复位约束能说明什么
 
-[场景](../experiments/stage64ram/related.toml)只声明两个理想时钟的关系。[时序文件](../experiments/stage64ram/budgets.xdlt)给两根高有效同步复位分别指定上升沿和输入窗口。下表是冻结候选和正式版的相同结果。
+[场景](../experiments/stage64ram/related.toml)只声明两个理想时钟的关系。[时序文件](../experiments/stage64ram/budgets.xumt)给两根高有效同步复位分别指定上升沿和输入窗口。下表是冻结候选和正式版的相同结果。
 
 | 输入 | 主钟 | 输入预算 | `register_bits` | `clocked_memories` |
 | --- | --- | --- | ---: | ---: |
@@ -39,4 +39,4 @@ cargo build --release --locked
 python3 -m experiments.stage64ram --compare
 ```
 
-第一条仅用 Python 3.11+ 重建参考和核对归档。实跑还需 Yosys、Icarus、`XDL_ICE_ROOT` 下固定的 `share/yosys/ice40/cells_sim.v` 和 `XDL_LIBERTY` 指向的 SG13G2 库目录。默认程序为 `target/release/xdl`，可加 `--compiler` 指定其他候选。`--compare` 输出程序摘要的变化，其他归档字段必须一致。网表对比沿用 52m 的 Yosys 安装前缀归一化。首次归档的程序摘要以 `693db195` 开头。第 66 阶段用正式版 `73b3cd21`（程序摘要 `cab4da59`）和 `ice40.ram` 1.1.0 重新归档，两种映射的网表、逐事件回放、读地址错接和时序诊断均与首次结果一致。
+第一条仅用 Python 3.11+ 重建参考和核对归档。实跑还需 Yosys、Icarus、`XUMI_ICE_ROOT` 下固定的 `share/yosys/ice40/cells_sim.v` 和 `XUMI_LIBERTY` 指向的 SG13G2 库目录。默认程序为 `target/release/xumi`，可加 `--compiler` 指定其他候选。`--compare` 输出程序摘要的变化，其他归档字段必须一致。网表对比沿用 52m 的 Yosys 安装前缀归一化。首次归档的程序摘要以 `693db195` 开头。第 66 阶段用正式版 `73b3cd21`（程序摘要 `cab4da59`）和 `ice40.ram` 1.1.0 重新归档，两种映射的网表、逐事件回放、读地址错接和时序诊断均与首次结果一致。

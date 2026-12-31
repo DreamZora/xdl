@@ -1,18 +1,18 @@
 # 第 134 阶段：从不等价的输出回到出错的边沿
 
-[单槽缓冲](../examples/elastic/next.xdl)已经存了一笔数据。下游还没接收时，上游继续给出有效数据，
-旧内容应当保持。[故障版](../experiments/stage134equiv/overwrite/Elastic.xdl)只少了写使能中的
+[单槽缓冲](../examples/elastic/next.xum)已经存了一笔数据。下游还没接收时，上游继续给出有效数据，
+旧内容应当保持。[故障版](../experiments/stage134equiv/overwrite/Elastic.xum)只少了写使能中的
 `ready &`，端口、状态位宽、握手和复位均未改变。下面把两版的门网表交给 Yosys，
 再用同一条反例核对修复。
 
 ```sh
-xdl=target/release/xdl
+xumi=target/release/xumi
 yosys="$(command -v yosys)"
-old=examples/elastic/next.xdl
-new=experiments/stage134equiv/overwrite/Elastic.xdl
-"$xdl" verify "$old" --equiv "$new" --target gates --yosys "$yosys" >target/stall.json
-"$xdl" verify replay "$new" --report target/stall.json
-"$xdl" verify replay "$old" --report target/stall.json
+old=examples/elastic/next.xum
+new=experiments/stage134equiv/overwrite/Elastic.xum
+"$xumi" verify "$old" --equiv "$new" --target gates --yosys "$yosys" >target/stall.json
+"$xumi" verify replay "$new" --report target/stall.json
+"$xumi" verify replay "$old" --report target/stall.json
 ```
 
 第一条检查退出 1，报告 `counterexample`。一次实测在第 2 拍写入 64，第 3 拍阻塞却改写成 47，
@@ -23,22 +23,22 @@ new=experiments/stage134equiv/overwrite/Elastic.xdl
 
 ## 何时比较设计，何时检查外部规范
 
-- `xdl verify OLD --equiv NEW --yosys PATH` 把 OLD 当参考，检查相同输入下的所有输出位。
+- `xumi verify OLD --equiv NEW --yosys PATH` 把 OLD 当参考，检查相同输入下的所有输出位。
   两侧分别解析、展开并展平，允许同名模块有不同实现。顶层输入输出名称、方向、宽度和
   采样时钟、复位必须一致。比较引脚位串；类型、布局、时钟约束与状态代价另查结构差异。
-- `xdl diff OLD NEW --equiv --equiv-yosys PATH --json` 在结构差异的 `equivalence` 字段
+- `xumi diff OLD NEW --equiv --equiv-yosys PATH --json` 在结构差异的 `equivalence` 字段
   提供同一比较，支持 `--old`、`--new` 各自的参数和依赖。对应选项为 `--equiv-target`、
   `--equiv-depth`、`--equiv-timeout`。按 diff 合同，发现反例也算比较完成，退出 0；
   检查结论要读 `equivalence.status`，不能读结构字段 `changed`。
-- `xdl verify SOURCE --spec FILE --yosys PATH` 接受一份受信、自包含的 Verilog/SV 文件。
+- `xumi verify SOURCE --spec FILE --yosys PATH` 接受一份受信、自包含的 Verilog/SV 文件。
   [参考例](../experiments/stage25/Elastic.v)中，`Reference` 的端口必须与被测顶层匹配。
-  `Monitor` 以全部输入和**实际**输出为输入，再驱动两个一位输出 `xdl_trigger` 和 `xdl_ok`。
+  `Monitor` 以全部输入和**实际**输出为输入，再驱动两个一位输出 `xumi_trigger` 和 `xumi_ok`。
   三个问题分别求解：输出是否相等、触发时是否满足断言、触发条件能否出现。
   触发条件不会筛掉等价检查的输入。
 
 ```sh
-"$xdl" verify "$old" --spec experiments/stage25/Elastic.v --yosys "$yosys" --depth 2
-"$xdl" verify "$old" --spec experiments/stage25/Elastic.v --yosys "$yosys" --depth 8 --target gates
+"$xumi" verify "$old" --spec experiments/stage25/Elastic.v --yosys "$yosys" --depth 2
+"$xumi" verify "$old" --spec experiments/stage25/Elastic.v --yosys "$yosys" --depth 8 --target gates
 ```
 
 第 2 拍沿前还没有一次受阻的历史。浅窗口中 `checks.equivalence.status` 是 `bounded`，
@@ -65,11 +65,11 @@ new=experiments/stage134equiv/overwrite/Elastic.xdl
 到第 N 拍的**沿前**状态检查，不强设初始寄存器全零，也不覆盖第 N 拍沿后或更长轨迹。
 组合电路只有第 1 组 `after`。时钟不能作为数据。锁存器、多时钟、存储器、四态证明、
 异步复位、额外形式假设不在此入口范围内。顶层与引脚使用普通 ASCII 标识符，保留
-`xdl_` 前缀与模块名 `Reference`、`Monitor`、`XdlCheck`。
+`xumi_` 前缀与模块名 `Reference`、`Monitor`、`XumiCheck`。
 
 每项反例和触发见证都在 `checks` 下保留最早一步、完整输入和 `replay.samples`。
-求解后自动用本机解释器核对每个 XDL 模块的顶层观察值；外部参考与监测器的值取自
-SAT 模型。单独的 `verify replay` 读取可信 `xdl-verify-v1` 报告中的**等价反例**，
+求解后自动用本机解释器核对每个 Xumi 模块的顶层观察值；外部参考与监测器的值取自
+SAT 模型。单独的 `verify replay` 读取可信 `xumi-verify-v1` 报告中的**等价反例**，
 对照保存的参考值和原版输出。外部断言依赖新的实际值，必须重新运行 `--spec`。
 [固定种子与独立计分](../experiments/stage134equiv/trials/README.md)可直接从用户的 JSON
 期望值、引脚条件与覆盖箱工作，不运行 Python 回调。

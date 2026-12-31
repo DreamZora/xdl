@@ -37,9 +37,9 @@ module bench;
                 // Cold q is unspecified. The mapped FF model powers up at zero.
                 if ({lg,lc,rg,rc,mg,mc} !== {3{accepted,overlap}})
                     $fatal(1, "cycle 1 reset decision");
-                $display("Before first reset: XDL %h RTL %h mapped %h", lq, rq, mq);
+                $display("Before first reset: Xumi %h RTL %h mapped %h", lq, rq, mq);
             end else if ({lg,lc,lq} !== expected || {rg,rc,rq} !== expected || {mg,mc,mq} !== expected)
-                $fatal(1, "cycle %0d clk=%b grant/collision/q expected %h XDL %h RTL %h mapped %h",
+                $fatal(1, "cycle %0d clk=%b grant/collision/q expected %h Xumi %h RTL %h mapped %h",
                        cycles, clk, expected, {lg,lc,lq}, {rg,rc,rq}, {mg,mc,mq});
             $fwrite(events, "{\"inputs\":{\"clk\":%0d,\"rst\":%0d,\"re\":%0d,\"we\":%0d,\"addr\":%0d,\"data\":%0d,\"mask\":%0d}",
                     clk, rst, re, we, addr, data, mask);

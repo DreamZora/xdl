@@ -6,7 +6,7 @@
 
 [事前判据](../experiments/stage68hard/README.md) `ebaa8bf8`、[运行与检查](../experiments/stage68hard/__init__.py) `bd2824dc`、[实测归档](../experiments/stage68hard/results.json) `893e2496`。
 
-[原工程](../experiments/stage64ram/BufferedMeter.xdl)在接收沿前的 `take && pending` 成立且复位无效时接受写入，地址为沿前游标，数据来自接收域本地。沿前接收命令和沿后可见读出仍按 [64e 的独立预期](stage-64ram.md)核对。沿号从 1 起，表中事件号也从 1 起，行号差不能代替时钟沿数。
+[原工程](../experiments/stage64ram/BufferedMeter.xum)在接收沿前的 `take && pending` 成立且复位无效时接受写入，地址为沿前游标，数据来自接收域本地。沿前接收命令和沿后可见读出仍按 [64e 的独立预期](stage-64ram.md)核对。沿号从 1 起，表中事件号也从 1 起，行号差不能代替时钟沿数。
 
 1. 用显式的 `ice40.ram` 包导出字级映射并重建 HX1K-TQ144 的种子 41 布线。打包、解包并恢复 Verilog，核对 [66 的位流](stage-66replay.md)与完整原始轨迹。位流 SHA-256 前缀为 `ec61ef296c`，块位于 `X3/Y5/ram`，高三位地址为零，写入掩码全零时 16 位均更新。沿用 66 对初值和进位误报的核对。
 2. [监测台](../experiments/stage68hard/device.py)在硬块实际写时钟上升沿锁存 `WE`、`WCLKE`、`MASK`、`WADDR` 和 `WDATA`。要求锁存数据与沿前稳定引脚一致，按硬块位序还原字值。使能有效时逐次核对沿后模型内部 `memory[地址]`，即使同值覆盖也按引脚计数。监测前后的外部与硬块原始轨迹逐行相同。
@@ -31,13 +31,13 @@
 
 ## 从仓库根复测
 
-沿用 [66a 的工具和安装目录](stage-66route.md)，需要 Python 3.11+、Yosys 0.52、nextpnr-ice40 0.9-3、IceStorm、Icarus 和 `XDL_ICE_ROOT` 指定的器件模型。输出应为新目录。
+沿用 [66a 的工具和安装目录](stage-66route.md)，需要 Python 3.11+、Yosys 0.52、nextpnr-ice40 0.9-3、IceStorm、Icarus 和 `XUMI_ICE_ROOT` 指定的器件模型。输出应为新目录。
 
 ```sh
 python3 -m unittest discover -s experiments/stage68hard -t .
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 work=$(mktemp -d)
-python3 -m experiments.stage68hard --compiler target/release/xdl --out "$work/hard" --compare
+python3 -m experiments.stage68hard --compiler target/release/xumi --out "$work/hard" --compare
 ```
 
 `ledger.json` 记录合法接受序列和四组从物理写脚提取的完整落地序列，均用事件号、字地址、逻辑字值三元组。每组 `.txt` 轨迹依次保留事件号、输入、外部输出、硬块引脚、沿前命令与沿后所查存储字。离线测试从输入和独立预期重新计算落地次序、读回摘要及故障判据。真实电路复核须运行上述重建命令。

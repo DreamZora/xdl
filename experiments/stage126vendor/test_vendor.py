@@ -12,7 +12,7 @@ from experiments.stage20e.fixture import repository, tls_origin
 from experiments.stage20e.test_git import entry
 
 
-XDL = Path(os.environ.get("XDL_COMPILER", "target/release/xdl")).resolve()
+XUMI = Path(os.environ.get("XUMI_COMPILER", "target/release/xumi")).resolve()
 GIT = Path(shutil.which("git"))
 HTTPS = Path(subprocess.check_output([GIT, "--exec-path"], text=True).strip()) / "git-remote-https"
 
@@ -27,7 +27,7 @@ def tools(*programs):
         files.update(Path(word) for word in result.stdout.split() if word.startswith("/"))
     mounts = []
     for path in sorted(files.union(programs)):
-        mounts.extend(("--ro-bind", path.resolve(strict=True), "/xdl" if path == XDL else path))
+        mounts.extend(("--ro-bind", path.resolve(strict=True), "/xumi" if path == XUMI else path))
     return mounts
 
 
@@ -36,7 +36,7 @@ class Vendor(test_git.GitTest):
 
     def isolated(self, *args, git=False, https=False, env=None, readonly_lock=False, data=b""):
         command = ["bwrap", "--unshare-all", "--die-with-parent", "--clearenv", "--tmpfs", "/tmp"]
-        programs = [XDL]
+        programs = [XUMI]
         if git:
             programs.append(GIT)
             command += ["--bind", self.root, self.root, "--dev", "/dev", "--proc", "/proc",
@@ -52,7 +52,7 @@ class Vendor(test_git.GitTest):
             command += ["--setenv", key, value]
         if readonly_lock:
             command += ["--ro-bind", self.lock, self.lock]
-        command += [*tools(*programs), "--chdir", self.app, "/xdl", *args]
+        command += [*tools(*programs), "--chdir", self.app, "/xumi", *args]
         return subprocess.run(command, capture_output=True, input=data, timeout=30)
 
     def cli(self, *args, error=None, readonly_lock=False, **env):
@@ -79,7 +79,7 @@ class Vendor(test_git.GitTest):
         self.specify(entry(second))
         self.cli("--write-lock", readonly_lock=True, error="E_VENDOR")
         self.assertEqual(old, (self.lock.read_bytes(), self.op.read_bytes()))
-        self.assertFalse(list(self.app.glob(".xdl-stage-*")))
+        self.assertFalse(list(self.app.glob(".xum-stage-*")))
         self.assertTrue(self.cli("--write-lock")["installed"])
 
     def test_edit_during_fetch_is_preserved(self):
@@ -123,16 +123,16 @@ class Vendor(test_git.GitTest):
 
     def test_source_name_prefixes_do_not_change_file_order(self):
         first, _ = repository(self.repo, "sha1")
-        (self.app / "xdl.toml").write_text(test_git.PROJECT + '"other.math" = "vendor/math-b/math.xdl"\n')
+        (self.app / "xumi.toml").write_text(test_git.PROJECT + '"other.math" = "vendor/math-b/math.xum"\n')
         self.specify(entry(first), entry(first, name="math-b", key="other.math"))
         self.cli("--write-lock")
         self.tree.rename(self.root / "last")
         self.assertTrue(self.cli()["installed"])
-        self.assertFalse(self.op.samefile(self.tree / "math-b/impl/Op.xdl"))
+        self.assertFalse(self.op.samefile(self.tree / "math-b/impl/Op.xum"))
 
     def test_application(self):
         first, second = repository(self.repo, "sha256")
-        args = ("Top.xdl", "--library", "common.math=vendor/math/math.xdl")
+        args = ("Top.xum", "--library", "common.math=vendor/math/math.xum")
 
         def emit(fmt):
             result = self.isolated(*args, "--emit", fmt)

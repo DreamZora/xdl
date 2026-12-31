@@ -18,7 +18,7 @@ def boundary(work, spec, top):
     """Move the zero mask to the caller only. Stored exposes stale data when empty."""
     raw = edit(ELASTIC.read_text(), "module Elastic[", "module Stored[")
     raw = edit(raw, "full ? payload : 0", "payload")
-    lib = work / "Stored.xdl"
+    lib = work / "Stored.xum"
     lib.write_text(raw)
     text = spec.SOURCES[0].read_text().replace(" = Elastic[", " = Stored[")
     for pin in ("data_out", "seq_out", "y"):
@@ -26,7 +26,7 @@ def boundary(work, spec, top):
         if prefix in text:
             value = text.split(prefix, 1)[1].splitlines()[0]
             text = edit(text, prefix + value, prefix + "s2.valid_out ? " + value + " : 0")
-    caller = work / (top + ".xdl")
+    caller = work / (top + ".xum")
     caller.write_text(text)
     spec.SOURCES[0], spec.SOURCES[-1] = caller, lib
     spec.GRAPH = {name.replace("Elastic", "Stored"):
@@ -142,7 +142,7 @@ def calls(work, command, top):
 def run_trial(top, mode, binaries, quick):
     if mode not in ("explicit", "library", "boundary"):
         raise ValueError(mode)
-    with TemporaryDirectory(prefix="xdl-elastic-") as tmp:
+    with TemporaryDirectory(prefix="xumi-elastic-") as tmp:
         work = Path(tmp)
         spec, rows, coverage = experiment(work, top, mode != "explicit")
         if mode == "boundary":

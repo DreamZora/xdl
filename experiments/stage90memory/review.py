@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require, unique
+from xumi_tools.coverage import require, unique
 from ..stage90resident import STEPS, diagnostic_digest, expected, fingerprint
 from ..stage90reuse import PROGRAM, WORKSPACE, tree
 from . import BLOCK, HERE, ROUNDS

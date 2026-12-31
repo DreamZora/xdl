@@ -12,10 +12,10 @@ from .audit import require
 
 BOTH = ("sv", "v")
 EMIT = ["map", "sv", "v", "ir", "timing"]
-TRACE = dict(version=1, top="TraceTop.xdl", libs=["TraceLane.xdl"],
-             timing=["board.xdlt", "right.xdlt"], emit=EMIT)
-CORE = dict(version=1, top="Core32.xdl", emit=EMIT, timing=[],
-            libs=[f"{name}.xdl" for name in ("Alu32", "Decode32", "Imm32", "Lane32", "RegFile")])
+TRACE = dict(version=1, top="TraceTop.xum", libs=["TraceLane.xum"],
+             timing=["board.xumt", "right.xumt"], emit=EMIT)
+CORE = dict(version=1, top="Core32.xum", emit=EMIT, timing=[],
+            libs=[f"{name}.xum" for name in ("Alu32", "Decode32", "Imm32", "Lane32", "RegFile")])
 
 
 def args(request):
@@ -60,7 +60,7 @@ def check_files(folder, compiler, req, artifacts):
 
 
 def trace(folder, compiler, server):
-    original = {p.name: p.read_text() for p in (ROOT / "examples/mapping").glob("*.xdl*")}
+    original = {p.name: p.read_text() for p in (ROOT / "examples/mapping").glob("*.xum*")}
     rows = []
     baseline, evidence = {}, {}
     for name in ("original", "plain", "shift_plain", "shift", "unshift", "step", "swap", "restore",
@@ -69,13 +69,13 @@ def trace(folder, compiler, server):
         plain = name in ("plain", "shift_plain")
         step = 2 if name == "step" else 1
         if name.startswith("shift"):
-            files["TraceLane.xdl"] = "// moved\n" + files["TraceLane.xdl"]
+            files["TraceLane.xum"] = "// moved\n" + files["TraceLane.xum"]
         if name == "swap":
-            files["TraceTop.xdl"] = files["TraceTop.xdl"].replace(
+            files["TraceTop.xum"] = files["TraceTop.xum"].replace(
                 "drive a = left.value", "drive a = right.value").replace(
                 "drive b = right.value", "drive b = left.value")
         if name == "budget":
-            files["board.xdlt"] = files["board.xdlt"].replace("1.1ns", "1.2ns")
+            files["board.xumt"] = files["board.xumt"].replace("1.1ns", "1.2ns")
         for path, text in files.items():
             (folder / path).write_text(text)
         req = dict(TRACE, params={"RIGHT_STEP": step}, no_source_comments=plain)
@@ -125,12 +125,12 @@ def trace(folder, compiler, server):
                         require("TraceTop.left.value -> a" in str(exc), str(exc))
                     else:
                         raise ValueError(f"{target}: swapped netlist accepted")
-                require(all(marker in msg for marker in ("TraceTop.xdl:9:", "TraceTop.a",
+                require(all(marker in msg for marker in ("TraceTop.xum:9:", "TraceTop.a",
                                                          "left.value", "right.value")), msg)
             if name == "budget":
-                require("timing_files" in msg and "board.xdlt" in msg, msg)
+                require("timing_files" in msg and "board.xumt" in msg, msg)
             if name.startswith("shift"):
-                require("TraceLane.xdl" in msg, msg)
+                require("TraceLane.xum" in msg, msg)
             if name == "step":
                 require("RIGHT_STEP" in msg and "saved 1, current 2" in msg, msg)
             if name in ("shift", "step"):

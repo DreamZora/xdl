@@ -1,4 +1,4 @@
-"""Render a checked XDL design without changing its timing or expression types."""
+"""Render a checked Xumi design without changing its timing or expression types."""
 
 import os
 from pathlib import Path
@@ -95,7 +95,7 @@ def verilog_wires(design, lines, mark):
         for arg in node.args:
             owners.setdefault(arg, owners[node])
 
-    # '$' cannot appear in XDL names. Instance arguments include the pin
+    # '$' cannot appear in Xumi names. Instance arguments include the pin
     # before the operation to stay distinct from instance output wires.
     counts = {}
     for node in ordered:
@@ -125,8 +125,8 @@ def release_chain(domain, key, trigger, mark):
     raw = sv_id(domain.reset)
     edge = "posedge" if domain.active_high else "negedge"
     active = raw if domain.active_high else f"!{raw}"
-    stages = f"xdl${key}$release"
-    local = f"xdl${key}$reset"
+    stages = f"xumi${key}$release"
+    local = f"xumi${key}$reset"
     return local, [
         f'    (* ASYNC_REG = "TRUE" *) reg [1:0] {stages};' + mark(domain.at),
         f"    always @({trigger} or {edge} {raw}) begin",
@@ -149,7 +149,7 @@ def source_mark(at, source=None):
                 path = Path(path.name)
         safe = "".join(c if c.isprintable() else ascii(c)[1:-1] for c in path.as_posix())
         prefix = safe + ":"
-    return f"  // xdl:{prefix}{at.line}:{at.column}"
+    return f"  // xumi:{prefix}{at.line}:{at.column}"
 
 
 def emit(design, *, simulation=False, symbol=None, target="sv", source=None, comments=True):

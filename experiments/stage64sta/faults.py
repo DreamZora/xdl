@@ -31,7 +31,7 @@ def changes(module, reviewed):
     local = f"set_false_path -from [get_pins {lo}/CLK] -to [get_pins {hi}/D]"
     local_paths = {f"{lo}/Q {hi}/D {mode}" for mode in ("min", "max")}
     if reviewed:
-        req, first = reg("link.req"), reg("link.xdl$arrived$meta")
+        req, first = reg("link.req"), reg("link.xumi$arrived$meta")
         old = f"set_false_path -from [get_pins {req}/CLK] -to [get_pins {first}/D]"
         restore = {f"{req}/Q {first}/D {mode}" for mode in ("min", "max")}
         yield "swap", old, local, local_paths, restore

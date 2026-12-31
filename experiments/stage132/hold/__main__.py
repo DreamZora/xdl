@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from experiments.stage78lang.replay import call, compare, require
-from experiments.stage91.widths.cost import run_xdl
+from experiments.stage91.widths.cost import run_xumi
 from experiments.stage92.delay import Case, replace
 from experiments.stage92.delay.__main__ import hardware, interpreted
 from . import edit
@@ -66,7 +66,7 @@ def inventory(ir, depth):
 
 
 def run(compiler, source, depth, fault=None, disabled=False):
-    text = (HERE / f"{source}.xdl").read_text()
+    text = (HERE / f"{source}.xum").read_text()
     if fault:
         text = mutate(text, fault)
     rows, counts = trace(depth)
@@ -79,8 +79,8 @@ def run(compiler, source, depth, fault=None, disabled=False):
                notice=(source == "library" and depth == 8))
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        (work/"recorder.xdl").write_text(text)
-        cmd = [compiler, "recorder.xdl", "-P", f"D={depth}"]
+        (work/"recorder.xum").write_text(text)
+        cmd = [compiler, "recorder.xum", "-P", f"D={depth}"]
         if source == "library":
             cmd.extend(["--library-root", HERE.parent/"lib", "--library-root", HERE.parents[2]/"stdlib"])
         actual = interpreted(work, cmd, job)
@@ -95,10 +95,10 @@ def run(compiler, source, depth, fault=None, disabled=False):
             job = changed(job, rows=bad)
         else:
             require(not diff, (label, diff))
-            ir = json.loads(run_xdl(work, *cmd, "--emit", "ir", notice=job.notice))
+            ir = json.loads(run_xumi(work, *cmd, "--emit", "ir", notice=job.notice))
             result = dict(counts=counts, state=inventory(ir, depth))
         for fmt, lang in (("sv", "-g2012"), ("v", "-g2005")):
-            rtl = run_xdl(work, *cmd, "--emit", fmt, notice=job.notice)
+            rtl = run_xumi(work, *cmd, "--emit", fmt, notice=job.notice)
             (work / f"dut.{fmt}").write_text(rtl)
             call(work, "iverilog", lang, "-tnull", "-s", job.top, f"dut.{fmt}")
         if depth == 8:

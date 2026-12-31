@@ -10,17 +10,17 @@ use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
 use std::process::ExitCode;
-use xdl::project::{Build, Project};
+use xumi::project::{Build, Project};
 
-const HELP: &str = "Usage: xdl wiring check CONTRACT.json TOP.xdl [OPTIONS]
-       xdl wiring layout CONTRACT.json NAME
-       xdl wiring plan CONTRACT.json [--library-root DIR]
-       xdl wiring emit CONTRACT.json CHOICE [--library-root DIR]
+const HELP: &str = "Usage: xumi wiring check CONTRACT.json TOP.xum [OPTIONS]
+       xumi wiring layout CONTRACT.json NAME
+       xumi wiring plan CONTRACT.json [--library-root DIR]
+       xumi wiring emit CONTRACT.json CHOICE [--library-root DIR]
 check reports drivers and links; stream adds clock, capacity and latency probes.
 plan compares stream adapters or checks an explicit chain and its state budgets.
 Use choice chain to emit the specified sequence, including each input branch.
-emit checks an explicit choice and writes its ordinary XDL source to stdout.
-layout writes an ordinary combinational XDL module to stdout.
+emit checks an explicit choice and writes its ordinary Xumi source to stdout.
+layout writes an ordinary combinational Xumi module to stdout.
 OPTIONS: [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]...
          [-P NAME=VALUE]... [--image NAME=FILE]...";
 
@@ -209,7 +209,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
     };
     let produce = || -> Result<ExitCode, String> {
         let text = std::fs::read_to_string(contract).map_err(|e| e.to_string())?;
-        let spec = xdl::strict_json(&text).map_err(|e| e.to_string())?;
+        let spec = xumi::strict_json(&text).map_err(|e| e.to_string())?;
         let mut notices = Vec::new();
         let result = match (action.as_str(), name) {
             ("layout", Some(name)) => {

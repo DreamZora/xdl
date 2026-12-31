@@ -15,7 +15,7 @@ from experiments.stage78lang import require
 from experiments.stage153.control import oracle
 
 # These replacements in traps.check.faults are local to its original runner.
-CORE, CSR = "PipeCore32.xdl", "IrqCsr.xdl"
+CORE, CSR = "PipeCore32.xum", "IrqCsr.xum"
 TRAPS = {
     "no_prefetch_irq": (CORE, "boundary = fresh | arbitrate", "boundary = fresh"),
     "consume_old_error": (CORE, "let discard = killed | (arbitrate & csr.interrupt)",
@@ -53,7 +53,7 @@ def compact_context(work, cmd, row, expr):
                "--limit", "512", "--history", "4").stdout
     base, expanded = map(json.loads, (raw, more))
     require(base["snapshot"] == expanded["snapshot"], row["fault"])
-    sources = {f.name: f.read_text().splitlines() for f in work.glob("*.xdl")}
+    sources = {f.name: f.read_text().splitlines() for f in work.glob("*.xum")}
     expected = dict(test="trap", kind="sample", index=row["sample"], phase=row["phase"],
                     signal=row["signal"], expected=row["expected"], actual=row["actual"],
                     bits=hex(row["expected"] ^ row["actual"]))
@@ -119,9 +119,9 @@ def pipeline(work, exe, compact):
                        plain_hit=int(new in lines.get((file, line), "")))
             if compact:
                 compact_context(work, cmd, row, new)
-                (work/"good.xdl").write_text(files[file])
+                (work/"good.xum").write_text(files[file])
                 fixed = run(work, *cmd, "--compact", "--limit", "1", "--baseline", "base.json",
-                            "--replace", f"{file}=good.xdl", "--full")
+                            "--replace", f"{file}=good.xum", "--full")
                 report = json.loads(fixed.stdout)["review"]
                 require(report["status"] == "checked" and report["tests"]["trap"]["checked"] == len(rows),
                         ("repair failed", name))
@@ -129,26 +129,26 @@ def pipeline(work, exe, compact):
 
 
 def control(work, exe, reset, compact):
-    for f in Path("experiments/stage153/control").glob("*.xdl"):
+    for f in Path("experiments/stage153/control").glob("*.xum"):
         shutil.copy(f, work)
     (work/"stress.jsonl").write_text(oracle.text(oracle.oracle(98)[0]))
     tests = [dict(name=p, sim="stress.jsonl", outputs=[p])
              for p in ("value", "owner", "ack", "fault")]
     (work/"plan.json").write_text(json.dumps(dict(tests=tests)))
-    cmd = [exe, "assist", "control.xdl", "--lib", "head_counter.xdl", "--lib", "bucket.xdl",
-           "--lib", "grant.xdl", "-P", "N=98", "--review", "plan.json", "--path", "value"]
-    bucket = work/"bucket.xdl"
+    cmd = [exe, "assist", "control.xum", "--lib", "head_counter.xum", "--lib", "bucket.xum",
+           "--lib", "grant.xum", "-P", "N=98", "--review", "plan.json", "--path", "value"]
+    bucket = work/"bucket.xum"
     original = bucket.read_text()
-    edits = ["--baseline", "base.json", "--replace", "bucket.xdl=wrong.xdl"]
+    edits = ["--baseline", "base.json", "--replace", "bucket.xum=wrong.xum"]
     if reset:
         # All counters have identical arithmetic and source coordinates. Only
         # the reset of the first counter changes, by one bit.
         original = original.replace("module bucket(", "module bucket[K: pos = 1, const INIT = K - 1](")
         bucket.write_text(original.replace("uint[4] = 0", "uint[4] = INIT"))
-        head = (work/"head_counter.xdl").read_text()
-        (work/"special.xdl").write_text(head.replace("bucket(", "bucket[K = 2]("))
-        edits.extend(["--replace", "head_counter.xdl=special.xdl"])
-    (work/"wrong.xdl").write_text(bucket.read_text().replace("count +% step_in", "count -% step_in"))
+        head = (work/"head_counter.xum").read_text()
+        (work/"special.xum").write_text(head.replace("bucket(", "bucket[K = 2]("))
+        edits.extend(["--replace", "head_counter.xum=special.xum"])
+    (work/"wrong.xum").write_text(bucket.read_text().replace("count +% step_in", "count -% step_in"))
     (work/"base.json").write_bytes(run(work, *cmd).stdout)
     ordinary = run(work, *cmd, *edits, status=1).stdout
     review = json.loads(ordinary)["review"]
@@ -183,11 +183,11 @@ def control(work, exe, reset, compact):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("xdl", type=Path)
+    parser.add_argument("xumi", type=Path)
     parser.add_argument("--csv", type=Path)
     parser.add_argument("--plain", action="store_true", help="only run the stage 156 baseline")
     options = parser.parse_args()
-    exe = options.xdl.resolve()
+    exe = options.xumi.resolve()
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         rows = list(pipeline(work, exe, not options.plain))

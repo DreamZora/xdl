@@ -1,4 +1,4 @@
-//! Only called in a dedicated xdl process: PR_SET_CHILD_SUBREAPER, signal
+//! Only called in a dedicated xumi process: PR_SET_CHILD_SUBREAPER, signal
 //! handlers and waitpid(-1) must never affect another tool or caller.
 use super::{Observation, Resources};
 use std::collections::BTreeSet;

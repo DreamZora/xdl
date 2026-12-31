@@ -1,9 +1,9 @@
 //! Disjoint reads require an explicit contract. Verify it before any bank
 //! commits a word or consumes an edge, even when the readers are in a child.
 use std::collections::BTreeMap;
-use xdl::{compile, project::Project, sim::Values};
+use xumi::{compile, project::Project, sim::Values};
 
-const CAPTURE: &str = include_str!("../experiments/stage132/dual_capture.xdl");
+const CAPTURE: &str = include_str!("../experiments/stage132/dual_capture.xum");
 
 #[test]
 fn an_ordinary_read_or_a_remote_operand_still_cannot_cross_domains() {
@@ -53,7 +53,7 @@ fn rejected_coincident_edges_retry_atomically_with_a_zero_mask() {
     retry(plan.orc_events().unwrap());
 }
 
-fn retry(mut sim: xdl::sim::EventInterpreter<'_>) {
+fn retry(mut sim: xumi::sim::EventInterpreter<'_>) {
     let mut edge = |a: u32, b: u32, x: u32, y: u32, mask: u32| {
         sim.event_bits(&Values::from([
             ("a".into(), a.into()),

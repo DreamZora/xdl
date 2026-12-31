@@ -33,8 +33,8 @@ def sandbox(exe, directory):
     cmd = ["bwrap", "--die-with-parent", "--unshare-all", "--clearenv"]
     for name in libs:
         cmd += ["--ro-bind", str(Path(name).resolve(strict=True)), name]
-    return cmd + ["--ro-bind", str(exe), "/xdl", "--ro-bind", str(directory), "/case",
-                  "--chdir", "/case", "/xdl"]
+    return cmd + ["--ro-bind", str(exe), "/xumi", "--ro-bind", str(directory), "/case",
+                  "--chdir", "/case", "/xumi"]
 
 
 def pe(size):
@@ -87,12 +87,12 @@ def audit(project, exe, prefix, rows, probes):
     def dump(name, content):
         (project / name).write_bytes(content)
 
-    original = (project / "meter.xdl").read_text()
+    original = (project / "meter.xum").read_text()
     dump("input", encode(dict(inputs=row["inputs"]) for row in rows))
     dump("bad", encode(rows[:1024] + [rows[1024] | {"expect": rows[1024]["expect"] | {"issued": 10}}]) + b"{\n")
     dump("probes", encode(row | {"expect": row["expect"] | pins} for row, pins in zip(rows, probes)))
     for engine in ENGINES:
-        cmd = [*prefix, "meter.xdl", "--engine", engine, "--events"]
+        cmd = [*prefix, "meter.xum", "--engine", engine, "--events"]
         raw = invoke([*cmd, "meter", "--known-bits"])
         require(list(map(json.loads, raw.splitlines())) == expected(rows, engine, known=True), "mask")
         raw = invoke([*cmd, "probes", "--probe", "meter.phase", "--probe", "meter.history"])
@@ -105,18 +105,18 @@ def audit(project, exe, prefix, rows, probes):
             ("issue ? count +% 1 : count", "count +% 1", 36, "held", "before"),
             ("next history = level", "next history = !level", 10, "lag", "after"),
         ]:
-            (project / "meter.xdl").write_text(original.replace(old, new))
+            (project / "meter.xum").write_text(original.replace(old, new))
             result = json.loads(invoke([*cmd, "input", "--verify"], 1))
             first = result["first"]
             require((result["engine"], result["mode"], first["row"], first["name"], first["phase"])
                     == (engine, "events", row, name, phase), first)
-        (project / "meter.xdl").write_text(original)
+        (project / "meter.xum").write_text(original)
         good = json.loads(invoke([*cmd, "input", "--verify"]))
         require(good["engine"] == engine and good["first"] is None
                 and {r["name"]: r["hits"] for r in good["rules"]}
                 == {"held": 436, "lag": 569, "sampled": 269}, good)
 
-        req = dict(version=1, top="meter.xdl", events="meter", engine=engine)
+        req = dict(version=1, top="meter.xum", events="meter", engine=engine)
         data = encode([req, req | {"events": "bad", "capture": True}, req])
         proc = subprocess.run([*prefix, "--session-v1"], input=data, capture_output=True, timeout=60)
         require(proc.returncode == 1 and not proc.stderr, proc.stderr[:512])
@@ -137,7 +137,7 @@ def audit(project, exe, prefix, rows, probes):
 
 def check(prefix, name, libs, rows):
     expected_trace = {k: expected(rows, k) for k in ENGINES}
-    top = name + ".xdl"
+    top = name + ".xum"
     args = [*prefix, top, "--events", name, "--batch-size", "257"]
     for path in libs:
         args += ["--lib", path]
@@ -157,9 +157,9 @@ def check(prefix, name, libs, rows):
 
 def prepare(project):
     rows, probes, counts = meter(COUNT)
-    for src in [HERE / "meter.xdl", HISTORY / "examples/tiny_tpu/Pe.xdl", HISTORY / "examples/mac/Mul8.xdl"]:
+    for src in [HERE / "meter.xum", HISTORY / "examples/tiny_tpu/Pe.xum", HISTORY / "examples/mac/Mul8.xum"]:
         shutil.copyfile(src, project / src.name)
-    cases = {"meter": (rows, []), "Pe": (list(pe(COUNT)), ["Mul8.xdl"])}
+    cases = {"meter": (rows, []), "Pe": (list(pe(COUNT)), ["Mul8.xum"])}
     for name, (trace, _) in cases.items():
         (project / name).write_bytes(encode(trace))
     return cases, probes, counts

@@ -1,7 +1,7 @@
 """Measure the same two windows as the original bounded-cache trial."""
 import os
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage86reuse.__main__ import main
 from . import CHANGES, PATCH
 

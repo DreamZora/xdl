@@ -11,7 +11,7 @@ use std::{
     io::{self, Write},
     time::Instant,
 };
-use xdl::{
+use xumi::{
     project::Project,
     sim::{EventInterpreter, Values},
 };

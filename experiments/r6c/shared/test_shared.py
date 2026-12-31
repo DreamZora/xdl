@@ -1,4 +1,4 @@
-"""Check the stimulus and archive offline, without invoking XDL or EDA tools."""
+"""Check the stimulus and archive offline, without invoking Xumi or EDA tools."""
 from hashlib import sha256
 import json
 from pathlib import Path

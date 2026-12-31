@@ -5,7 +5,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from .__main__ import grade, replay
-from .cases import HERE, TASKS, WIDTHS, vectors
+from .cases import HERE, TASKS, WIDTHS, saved, vectors
 
 
 class TrialTests(TestCase):
@@ -20,7 +20,7 @@ class TrialTests(TestCase):
     def test_missing_entries_are_not_successes(self):
         with TemporaryDirectory() as tmp:
             directory = Path(tmp)
-            (directory / "diagnostic.1.xdl").write_text(
+            (directory / "diagnostic.1.xum").write_text(
                 (HERE / "diagnostic.txt").read_text().split("\n", 2)[2])
             report = replay(directory, "sv")
             self.assertEqual((report["total"], report["first_pass"], report["final_pass"]), (3, 0, 0))
@@ -50,7 +50,7 @@ class TrialTests(TestCase):
             self.assertEqual([len(a) for a in report["tasks"].values()], [1, 2, 2])
 
     def test_model_errors_never_count_as_wrong_answers(self):
-        source = (HERE / "answers/behavior.1.xdl").read_text()
+        source = saved("behavior")
         for error, outcome in (
             (ValueError("E_TARGET: unsupported RAM"), "unsupported"),
             (AssertionError("unexpected structure"), "tool_error"),

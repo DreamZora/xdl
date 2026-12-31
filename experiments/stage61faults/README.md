@@ -1,6 +1,6 @@
 # 61　双域时序实测的反例
 
-用 [EventMeter](../../examples/stage61/EventMeter.xdl) 的两路同步链、两组计数器、同步复位和顶层接口作对照。先由正常任务交付目标网表和 SDC，保持网表、Liberty、时钟来源、工程声明、查询清单完全不变。仅在临时副本中变更 SDC。每个故障都重新运行 OpenSTA，要求进程成功退出，再对同一份原始声明检查得到的路径与实际生效约束。
+用 [EventMeter](../../examples/stage61/EventMeter.xum) 的两路同步链、两组计数器、同步复位和顶层接口作对照。先由正常任务交付目标网表和 SDC，保持网表、Liberty、时钟来源、工程声明、查询清单完全不变。仅在临时副本中变更 SDC。每个故障都重新运行 OpenSTA，要求进程成功退出，再对同一份原始声明检查得到的路径与实际生效约束。
 
 ## 运行前固定的判据
 
@@ -33,5 +33,5 @@
 ```sh
 python3 -m unittest discover -s experiments/stage61faults -t .
 python3 -m experiments.stage61faults --design "$work/related" --reviewed "$work/reviewed" \
-    --liberty "$XDL_LIBERTY" --compare
+    --liberty "$XUMI_LIBERTY" --compare
 ```

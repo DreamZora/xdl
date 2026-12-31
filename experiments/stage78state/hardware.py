@@ -86,8 +86,8 @@ def first(expected, actual):
 def remove_assertion(fmt, source):
     """Leave the synchronized release chain intact, break just the direct gate."""
     if fmt in ("v", "sv"):
-        pattern = "if (rst_n && xdl$cells$ram$write"
-        replacement = "if (xdl$cells$ram$write"
+        pattern = "if (rst_n && xumi$cells$ram$write"
+        replacement = "if (xumi$cells$ram$write"
     else:
         pattern = r"connect \B \rst_n"
         replacement = r"connect \B 1'1"

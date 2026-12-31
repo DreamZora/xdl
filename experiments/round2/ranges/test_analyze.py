@@ -10,7 +10,7 @@ def graph(ops):
     nodes = [dict(id=i, op=op, width=w, args=args, type=f"uint[{w}]",
                   at=dict(column=4, end_column=6, line=3), **attrs)
              for i, (op, w, args, attrs) in enumerate(ops)]
-    return dict(source="probe.xdl", signals=signals, nodes=nodes)
+    return dict(source="probe.xum", signals=signals, nodes=nodes)
 
 
 class AnalysisTests(unittest.TestCase):

@@ -32,26 +32,26 @@ for rev in c960e7b 4325f221; do
     git archive "$rev" Cargo.toml Cargo.lock build.rs src \
         examples/orc_edits.rs examples/orc_replay.rs examples/engine_reuse.rs |
         tar -x -C "$work/$rev"
-    (cd "$work/$rev" && cargo build --release --locked --bin xdl)
+    (cd "$work/$rev" && cargo build --release --locked --bin xumi)
 done
 python3 -m experiments.stage54perf \
-    --old "$work/c960e7b/target/release/xdl" \
-    --candidate "$work/4325f221/target/release/xdl" \
+    --old "$work/c960e7b/target/release/xumi" \
+    --candidate "$work/4325f221/target/release/xumi" \
     --out "$work/perf.json"
 ```
 
 归档的 `rows` 记录纳秒和 KiB。`proof` 绑定逐项完整回复摘要，激励与源码摘要在 `inputs`。汇总时间单位为 µs，`replay` 为每秒样本数，`rss` 为 KiB。协议首错是编辑提交到 `E_NAME` 返回。首个正确结果分别测 CLI 第 1 个复位样本和第 3 个非零输出，均读完整行。修复结果另看 `edit`，包含 SV 和全部 8 个短样本。长轨迹走 `stream_trace=true`，要求 `plan_reused` 为真。
 
-`python3 -m experiments.stage54perf.audit --compiler "$work/4325f221/target/release/xdl" --scopes` 用 Linux strace 独立检查两次 V1 请求和 Python 层文件打开次数，需支持 `AT_SYMLINK_NOFOLLOW` 的追踪输出。另核对撤去依赖后的拒绝、修改成员后的锁失效与还原恢复。计时运行不加载探针。初次数据来自 `0623d246` 的 Rust 源码、 `17f1f288` 的工程工具和 `a7ccb7fc` 的计时入口。复现初版需要去掉 `--scopes`，在单独目录取出相应修订的 `xdl_tools` 与当前的测试目录及 `experiments/stage51timing/Product.xdl`。Python 打开次数只计算工作区中通过 `Path.open` 读取的文件，不含 Rust 子进程。
+`python3 -m experiments.stage54perf.audit --compiler "$work/4325f221/target/release/xumi" --scopes` 用 Linux strace 独立检查两次 V1 请求和 Python 层文件打开次数，需支持 `AT_SYMLINK_NOFOLLOW` 的追踪输出。另核对撤去依赖后的拒绝、修改成员后的锁失效与还原恢复。计时运行不加载探针。初次数据来自 `0623d246` 的 Rust 源码、 `17f1f288` 的工程工具和 `a7ccb7fc` 的计时入口。复现初版需要去掉 `--scopes`，在单独目录取出相应修订的 `xumi_tools` 与当前的测试目录及 `experiments/stage51timing/Product.xum`。Python 打开次数只计算工作区中通过 `Path.open` 读取的文件，不含 Rust 子进程。
 
-合并数据对应 Rust `4325f221` 与工程层 `e866ed04`。两次独立启动同一命令分别生成 `scopes/main.json` 和 `scopes/recheck.json`。完整命令里的 `--out` 自选新路径，避免覆盖已提交样本。额外定位用 `python3 -m experiments.stage54perf.isolate --compiler "$work/4325f221/target/release/xdl" --cpu 8`。在一个已热的会话里，三种输入顺序的六种排列各跑两轮。每次连续 8 个错误请求，组内及组间依次取中位数。首次错误和后续重复错误分开判断。实际使用时指定本机允许的逻辑核。
+合并数据对应 Rust `4325f221` 与工程层 `e866ed04`。两次独立启动同一命令分别生成 `scopes/main.json` 和 `scopes/recheck.json`。完整命令里的 `--out` 自选新路径，避免覆盖已提交样本。额外定位用 `python3 -m experiments.stage54perf.isolate --compiler "$work/4325f221/target/release/xumi" --cpu 8`。在一个已热的会话里，三种输入顺序的六种排列各跑两轮。每次连续 8 个错误请求，组内及组间依次取中位数。首次错误和后续重复错误分开判断。实际使用时指定本机允许的逻辑核。
 
 ## 只复测工程工具
 
 `identity/` 对应工程层 `e60f1169`。Rust 仍用 `4325f221`，只重复工作区解析和验锁。以下命令沿用前面构建的候选程序。归档使用逻辑核 8，运行时按本机可用核选择。故障探针另需支持硬链接和目录符号链接的临时文件系统。
 
 ```sh
-compiler="$work/4325f221/target/release/xdl"
+compiler="$work/4325f221/target/release/xumi"
 for run in main recheck; do
     python3 -m experiments.stage54perf --lock-only --candidate "$compiler" --cpu 8 \
         --out "$work/lock-$run.json"

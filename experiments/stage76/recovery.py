@@ -6,9 +6,9 @@ import shutil
 import signal
 import sys
 
-from xdl_tools.coverage import require
-from xdl_tools.process import execute, replay
-from xdl_tools.project import ProjectError, build, digest, encoded
+from xumi_tools.coverage import require
+from xumi_tools.process import execute, replay
+from xumi_tools.project import ProjectError, build, digest, encoded
 from . import ARGS, fingerprint, lines
 
 

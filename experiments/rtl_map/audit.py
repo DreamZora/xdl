@@ -24,12 +24,12 @@ def declaration(name):
 def signal_source(src, name, obj, nodes):
     word = token(src, obj["at"]).decode()
     local = name.split(".")[0]
-    if local.startswith("xdl$"):
+    if local.startswith("xumi$"):
         require(obj["role"] == "wire" and "bind" in obj, name)
     # Inlined locals point into the body, but each result points at its call.
-    while call := re.fullmatch(r"xdl\$fn\$(\w+)\$[0-9]+\$(.+)", local):
+    while call := re.fullmatch(r"xumi\$fn\$(\w+)\$[0-9]+\$(.+)", local):
         local = call[1] if call[2] == "$result" else call[2]
-    wire = re.fullmatch(r"xdl\$(\w+)\$[0-9]+", local)
+    wire = re.fullmatch(r"xumi\$(\w+)\$[0-9]+", local)
     if not wire:
         require(word == declaration(local), name)
     elif wire[1] in ("array", "index", "in_range", "replacement", "signed_add", "signed_order"):
@@ -44,7 +44,7 @@ def signal_source(src, name, obj, nodes):
 
 def audit(folder, artifacts):
     mapping = artifacts["map"]
-    require(mapping["format"] == "xdl-rtl-map-v1", "map version")
+    require(mapping["format"] == "xumi-rtl-map-v1", "map version")
     require(mapping["timing"] == artifacts["timing"], "constraint snapshot")
     ir = artifacts["ir"]["definitions"]
     require(mapping["definitions"].keys() == ir.keys(), "definition inventory")
@@ -137,7 +137,7 @@ def trace(mapping, step, swapped, budget):
     require(set(bindings) == {"TraceTop.left", "TraceTop.right"}
             and all(b["root_port"] == b["port"] == "clk" for b in bindings.values())
             and not bindings["TraceTop.left"]["sources"]
-            and bindings["TraceTop.right"]["sources"][0]["file"] == "right.xdlt", "clk pins")
+            and bindings["TraceTop.right"]["sources"][0]["file"] == "right.xumt", "clk pins")
     io = timing["io_budgets"]
     require(len(io) == 1 and io[0]["port"] == "data_a"
             and io[0]["max_ns"] == ("6/5" if budget else "11/10"), "board budget")

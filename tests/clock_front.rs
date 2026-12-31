@@ -1,16 +1,16 @@
-use xdl::{compile, dump};
+use xumi::{compile, dump};
 
-const HIGH: &str = include_str!("../examples/clocks/high.xdl");
-const LOW: &str = include_str!("../examples/clocks/low.xdl");
-const PHASES: &str = include_str!("../examples/clocks/phases.xdl");
-const LEVEL: &str = include_str!("../examples/clocks/level.xdl");
+const HIGH: &str = include_str!("../examples/clocks/high.xum");
+const LOW: &str = include_str!("../examples/clocks/low.xum");
+const PHASES: &str = include_str!("../examples/clocks/phases.xum");
+const LEVEL: &str = include_str!("../examples/clocks/level.xum");
 
 fn inspect(text: &str) -> serde_json::Value {
-    dump(&compile("clock.xdl", text, &Default::default()).unwrap())
+    dump(&compile("clock.xum", text, &Default::default()).unwrap())
 }
 
 fn reject(text: &str, code: &str) {
-    let e = compile("clock.xdl", text, &Default::default()).unwrap_err();
+    let e = compile("clock.xum", text, &Default::default()).unwrap_err();
     assert_eq!(e.code, code, "{e:?} for {text}");
 }
 
@@ -71,7 +71,7 @@ fn reset_none_has_no_implicit_initialization_even_for_a_synchronizer() {
     reject(&pins, "E_CDC");
     let clean = pins.replace("next first = a", "sync_level clean = a next first = clean");
     let ir = inspect(&clean);
-    for stage in ["xdl$clean$meta", "clean"] {
+    for stage in ["xumi$clean$meta", "clean"] {
         assert_eq!(ir["signals"][stage]["domain"], "up");
         assert!(ir["signals"][stage].get("reset_value").is_none());
     }
@@ -121,7 +121,7 @@ fn two_phases_require_separate_state_and_explicit_ownership() {
         assert!(err.message.contains("up") && err.message.contains("down"));
         assert_eq!(err.at.line, 16);
     }
-    let shorthand = include_str!("../examples/clocks/rising.xdl");
+    let shorthand = include_str!("../examples/clocks/rising.xum");
     reject(
         &shorthand.replace("in clk", "in extra: clock, in clk"),
         "E_DOMAIN",
@@ -132,7 +132,7 @@ fn two_phases_require_separate_state_and_explicit_ownership() {
 fn illegal_alias_reports_both_domains_in_either_order() {
     for src in [
         LEVEL,
-        include_str!("../experiments/stage6b/fixtures/level_reversed.xdl"),
+        include_str!("../experiments/stage6b/fixtures/level_reversed.xum"),
     ] {
         let with_alias = src.replace("next held", "let temp = held next held");
         for access in [

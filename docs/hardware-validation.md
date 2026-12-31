@@ -30,7 +30,7 @@
 | 卷积与共享存储 | 32 / 65 | 13 / 1,553 | 4,147 / 4,582 | 8,874 / 353,506 |
 | 双时钟整机 | 20 / 23 | 3 / 516 | 3,343 / 3,573 | 7,373 / 124,071 |
 
-逐项读取开发版生成文件和原 XDL，检查声明、驱动、实例端口、寄存器位序和存储字位置。双时钟工程另查同步器与物理复位。共享定义只检查一次，定位数量不能用于推算物理资源。
+逐项读取开发版生成文件和原 Xumi，检查声明、驱动、实例端口、寄存器位序和存储字位置。双时钟工程另查同步器与物理复位。共享定义只检查一次，定位数量不能用于推算物理资源。
 
 ## 六个故障的首差
 
@@ -38,8 +38,8 @@
 
 | 源文件与行 | SV / V 行 | 第一个差异 |
 | --- | ---: | --- |
-| `DmaSoc.xdl` 第 331 行 | 2,154 / 2,682 | 第 4 拍沿后 |
-| `ConvDmaSoc.xdl` 第 387 行 | 4,226 / 5,195 | 第 6 拍沿后 |
+| `DmaSoc.xum` 第 331 行 | 2,154 / 2,682 | 第 4 拍沿后 |
+| `ConvDmaSoc.xum` 第 387 行 | 4,226 / 5,195 | 第 6 拍沿后 |
 
 双时钟工程使用开发版生成的 Verilog-2001。GPIO 回读固定为低后，第 687 号样本报告故障。屏蔽第二帧后，软件仍能完成，第 11,585 号样本的串口输出首次不同。拍号从 1 开始，外部样本号从 0 开始。
 
@@ -49,25 +49,25 @@
 
 ## 最终构建的器件与时序复验
 
-另用 `3aaec237` 从两套独立工程的 XDL 重新导出、映射和回放。两份结果中的程序摘要均与[发布配置](../experiments/integration/production.json)相同。除程序摘要外，结果与各自原件逐项一致。运行前后复核了程序、三份 Liberty、工程和归档等 78 项文件的摘要。这两套工程单独计数，不能据此推断上文三套整机的物理时序。
+另用 `3aaec237` 从两套独立工程的 Xumi 重新导出、映射和回放。两份结果中的程序摘要均与[发布配置](../experiments/integration/production.json)相同。除程序摘要外，结果与各自原件逐项一致。运行前后复核了程序、三份 Liberty、工程和归档等 78 项文件的摘要。这两套工程单独计数，不能据此推断上文三套整机的物理时序。
 
 - [HX1K-TQ144 双时钟采集](stage-82t1.md)的两稿各跑种子 41、42、43。六份位流解包后再打包均逐字节一致。解码电路各跑正常、错接、还原三条引脚轨迹，每条 2,544 个事件。正常和还原逐位相符，交换幅度最低两位均在事件 126 首次读到 98，预期 97。六份常规布局的采样上升沿 50 MHz、记录下降沿 40 MHz 同域建立估计均有裕量。按全局时钟脚间偏斜预算扣除一次 727 ps 后，SDF 最差值分别为 10.554 和 16.159 ns。两稿另设双钟 1 ns，均检出违例。八份布局的 40 个缺弧或错沿反例全部被拒绝。**六份常规布局仍标记覆盖不完整**。下降沿独立器件表、实际偏斜、保持、复位恢复与移除、跨域及外部引脚均缺完整证据。位流回放采用零延迟数字模型，未测实板。
 - [SG13G2 配置表](stage-82t2.md)的原版、改版和改版关闭旁路各通过 2,103 次门级观察。两版分别有 827 和 1,071 对结构可达端点。按 10 ns 周期在快、典型、慢三角核对 11,388 项最小与最大延迟，均无缺失或负裕量。慢角最差建立裕量分别为 7.290013 和 6.566053 ns。典型角收紧至 1 ns，分别检出 463 和 705 对建立违例。删除输出预算和误设假路径均使 `rst → wr_ready` 的两项检查消失，后者工具无告警，独立端点核对检出了漏项。使用理想时钟和实验负载，未做布线提取、时钟树或片上变化分析。
 
-从仓库根按上述两份说明准备工具及库，设置 `PATH`、`XDL_ICE_ROOT` 和 `XDL_LIBERTY`。实跑目录为 `target/production/{hx1k,sg13g2}`。复测请用新目录，下面两条结果摘要分别对应本次重建的完整 `results.json`。
+从仓库根按上述两份说明准备工具及库，设置 `PATH`、`XUMI_ICE_ROOT` 和 `XUMI_LIBERTY`。实跑目录为 `target/production/{hx1k,sg13g2}`。复测请用新目录，下面两条结果摘要分别对应本次重建的完整 `results.json`。
 
 ```sh
 set -eu
 root=target/production
-xdl="$root/B/target/x86_64-unknown-linux-gnu/release/xdl"
+xumi="$root/B/target/x86_64-unknown-linux-gnu/release/xumi"
 work=$(mktemp -d "$root/devices.XXXXXX")
 git ls-files -z -- experiments/stage82t1 experiments/stage82t2 experiments/stage82capture \
   experiments/stage82patch experiments/integration/production.json | xargs -0 sha256sum > "$work/inputs.sha256"
-sha256sum "$xdl" "$XDL_LIBERTY"/sg13g2_stdcell_*.lib >> "$work/inputs.sha256"
-echo "3aaec2378eb74ce1dd89d719b2536caee6f9f418f1896db9042faa78747a0c09  $xdl" | sha256sum -c -
-python3 -m experiments.stage82t1 --compiler "$xdl" --out "$work/hx1k" --compare
+sha256sum "$xumi" "$XUMI_LIBERTY"/sg13g2_stdcell_*.lib >> "$work/inputs.sha256"
+echo "3aaec2378eb74ce1dd89d719b2536caee6f9f418f1896db9042faa78747a0c09  $xumi" | sha256sum -c -
+python3 -m experiments.stage82t1 --compiler "$xumi" --out "$work/hx1k" --compare
 python3 -m experiments.stage82t1.global_clocks --routes "$work/hx1k" --compare
-python3 -m experiments.stage82t2 --compiler "$xdl" --libs "$XDL_LIBERTY" --out "$work/sg13g2" --compare
+python3 -m experiments.stage82t2 --compiler "$xumi" --libs "$XUMI_LIBERTY" --out "$work/sg13g2" --compare
 sha256sum --quiet -c "$work/inputs.sha256"
 echo "cf8adc9bada6f296a8aaff9f116f5eb302297745cc9875ae6776f26ec6f31d2a  $work/hx1k/results.json" | sha256sum -c -
 echo "c4018a2ca3b08b520394e6e7c086d68f7e4f68a945141e699bb6c3a0111514c0  $work/sg13g2/results.json" | sha256sum -c -

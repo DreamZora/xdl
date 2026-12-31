@@ -12,7 +12,7 @@ cargo build --release --locked
 python3 -m experiments.round2.ranges --quick
 python3 -m experiments.round2.ranges
 cargo build --release --locked --features llvm-orc --target-dir target/8b-orc
-python3 -m experiments.round2.ranges --orc target/8b-orc/release/xdl \
+python3 -m experiments.round2.ranges --orc target/8b-orc/release/xumi \
   --json target/ranges.json --cost target/ranges-cost.json
 diff -u experiments/round2/ranges/results.json target/ranges.json
 ```
@@ -37,7 +37,7 @@ diff -u experiments/round2/ranges/results.json target/ranges.json
 | [Quant 第 18 行](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/conv/Quant.xdl#L18) | 同一固定层，限幅前 | 取偶结果包络 −5,145～5,186，14 位安全。10,879 得 127，10,880 得 128，直接取八位会变为 −128 |
 | [FixedPipe 第 34 行](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/dsp/FixedPipe.xdl#L34) | 放宽到任意 17 位寄存器值 | 65,471 得 511，65,472 得 512，写入十位会变为 −512 |
 | 同一位置 | 有符号字节乘积再加有符号 16 位数 | 当前乘加保证 −49,024～49,151，取偶包络 −383～384，十位安全。上行的局部反例在此约束下不可达 |
-| [Counter 第 7 行](../../../examples/counter/next.xdl#L7) | 默认四位，允许循环计数 | 使能且未清零时 15 加 1 回到 0。另验禁用和同时清零 |
+| [Counter 第 7 行](../../../examples/counter/next.xum#L7) | 默认四位，允许循环计数 | 使能且未清零时 15 加 1 回到 0。另验禁用和同时清零 |
 | [Writeback 第 24 行](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/conv/Writeback.xdl#L24) | 只知道寄存器类型 | 第 23 行第 54 列行地址加法可能回绕，返回未知 |
 | 同一位置 | 有效传输的 35 × 5 个坐标 | 逐个代入合法的基址、左右块和块内下标，所有地址恰为 0～174。不能推到无效输出或任意寄存器组合 |
 

@@ -12,12 +12,12 @@
 
 ## 直接使用
 
-[iceio](../xdl_tools/iceio/__main__.py)只接收可信、自包含的网表、测试台和数据文件。需要 Icarus 12.0 stable 以及 SHA-256 为 `b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527` 的 Yosys 0.52 原模型。命令接受 `--mode verilog-2005` 或 `--mode systemverilog-2012`，没有自动切换。每份输入都先跑探针。以下用 [52R 的重建目录](../experiments/stage52ram/README.md#从仓库根复现)举例。这里的 `internal.log` 已由 39b 独立数组模型核对，自己的工程应提供独立生成的正确输出。
+[iceio](../xumi_tools/iceio/__main__.py)只接收可信、自包含的网表、测试台和数据文件。需要 Icarus 12.0 stable 以及 SHA-256 为 `b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527` 的 Yosys 0.52 原模型。命令接受 `--mode verilog-2005` 或 `--mode systemverilog-2012`，没有自动切换。每份输入都先跑探针。以下用 [52R 的重建目录](../experiments/stage52ram/README.md#从仓库根复现)举例。这里的 `internal.log` 已由 39b 独立数组模型核对，自己的工程应提供独立生成的正确输出。
 
 ```bash
 d="$p/rebuild/256_forward_sv"
-model="${XDL_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v"
-python3 -m xdl_tools.iceio --mode verilog-2005 --model "$model" \
+model="${XUMI_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v"
+python3 -m xumi_tools.iceio --mode verilog-2005 --model "$model" \
   --netlist "$d/routed.v" --bench "$d/bench.sv" --input "$d/stimulus.txt" \
   --expected "$d/internal.log" --out "$p/io-verilog"
 ```

@@ -6,11 +6,11 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
-use xdl::project::Project;
+use xumi::project::Project;
 
 mod verify;
 
-const HELP: &str = "Usage: xdl bind TOP --extension DIR ... --device ID --out NEW_DIR
+const HELP: &str = "Usage: xumi bind TOP --extension DIR ... --device ID --out NEW_DIR
        [--select PACKAGE.BINDING] ... [--model PACKAGE.BINDING=FILE] ...
        [--extension-lock FILE] [--lib FILE] [-P NAME=VALUE] [--library KEY=FILE]
        [--library-root DIR] [--image NAME=FILE] [--timing FILE]
@@ -115,7 +115,7 @@ impl Request {
         )?;
         let mut bundle = files.binding_bundle(&build, &members, &device, &self.selected, true)?;
         let report = &mut bundle.report;
-        report["format"] = json!("xdl-physical-bind-v1");
+        report["format"] = json!("xumi-physical-bind-v1");
         // The v1 sha256 table has exactly two Verilog entries.
         let sv = report["sha256"]
             .as_object_mut()

@@ -158,7 +158,7 @@ def hardware(work, spec, case, target, text, fault, bits):
 
 
 def execute(spec, case, binaries, quick, name=None, *, source_root=ROOT):
-    with TemporaryDirectory(prefix="xdl-baseline-") as tmp:
+    with TemporaryDirectory(prefix="xumi-baseline-") as tmp:
         work = Path(tmp)
         command = project(work, binaries["interpreter"], spec, source_root=source_root)
         fault, stats = None, {}

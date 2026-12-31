@@ -15,7 +15,7 @@ def run(compiler, quick, jobs):
     rows, details = oracle.suite()
     case = interface(oracle, rows)
     checksum = digest(compiler)
-    tools = {"xdl": version(compiler, "--version")}
+    tools = {"xumi": version(compiler, "--version")}
     if not quick:
         tools.update(iverilog=version("iverilog", "-V"), yosys=version("yosys", "-V"))
     invoke = partial(execute, oracle, case, dict(interpreter=compiler), quick)

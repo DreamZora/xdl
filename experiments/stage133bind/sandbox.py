@@ -1,4 +1,4 @@
-"""Host-only bwrap mounts for xdl and explicitly requested Debian Icarus tools."""
+"""Host-only bwrap mounts for xumi and explicitly requested Debian Icarus tools."""
 from pathlib import Path
 import subprocess
 
@@ -24,13 +24,13 @@ def libs(paths):
     return [arg for dest, src in files.items() for arg in ("--ro-bind", src, dest)]
 
 
-def isolate(xdl, work, *, iverilog=None, vvp=None):
+def isolate(xumi, work, *, iverilog=None, vvp=None):
     """Mount the input/output directory as /work; return the prefix before the command."""
-    xdl = Path(xdl).resolve(strict=True)
+    xumi = Path(xumi).resolve(strict=True)
     cmd = ["bwrap", "--unshare-all", "--die-with-parent", "--clearenv",
-           "--ro-bind", xdl, "/xdl", "--bind", Path(work).resolve(strict=True), "/work",
+           "--ro-bind", xumi, "/xumi", "--bind", Path(work).resolve(strict=True), "/work",
            "--chdir", "/work", "--tmpfs", "/tmp"]
-    binaries = [xdl]
+    binaries = [xumi]
     if iverilog is not None or vvp is not None:
         iv, runtime = (Path(path).resolve(strict=True) for path in (iverilog, vvp))
         base = iv.parent.parent / "lib/x86_64-linux-gnu/ivl"

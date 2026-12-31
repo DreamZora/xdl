@@ -50,7 +50,7 @@ def check(work, exe, jobs, mode):
 
 
 def collect(old, new, cpus, work):
-    tools = dict(old=copy(old, work/'old'), repeat=copy(old, work/'repeat'), chain=copy(new, work/'xdl'))
+    tools = dict(old=copy(old, work/'old'), repeat=copy(old, work/'repeat'), chain=copy(new, work/'xumi'))
     (work/TOP).write_text((HERE/TOP).read_text())
     jobs = prepare(work, 64, list(vectors(64)))
     modes = ('request', 'build', 'heap')

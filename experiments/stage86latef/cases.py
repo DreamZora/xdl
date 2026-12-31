@@ -1,7 +1,7 @@
 """The top's final child arrives after the last nested cycle check."""
 from dataclasses import dataclass
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage86edges import GATE, REQUEST
 from ..stage86edits import sha, wire
 

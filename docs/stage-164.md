@@ -3,21 +3,21 @@
 清空和采样同时有效时，清空必须优先。只看停采时的清空，就会错过同拍写入 5 的故障。用 [fix.json](../experiments/stage164/fix.json) 固定原故障和优先级检查，从仓库根执行：
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 p=experiments/stage164
 w=$(mktemp -d)
-set -- assist "$p/hold.xdl" --review "$p/fix.json" --compact
+set -- assist "$p/hold.xum" --review "$p/fix.json" --compact
 "$x" "$@" > "$w/start.json"
-set -- "$@" --baseline "$w/start.json" --replace "$p/hold.xdl=$p/partial.xdl"
+set -- "$@" --baseline "$w/start.json" --replace "$p/hold.xum=$p/partial.xum"
 "$x" "$@" > "$w/partial.json" || test "$?" = 1
-"$x" trace "$p/partial.xdl" --sim "$p/conflict.jsonl" --mismatch "$w/partial.json" --json
+"$x" trace "$p/partial.xum" --sim "$p/conflict.jsonl" --mismatch "$w/partial.json" --json
 ```
 
 原件在第 3 拍应清零、实际保留 9。半修复稿解决了这一种清空，但第 2 拍同时接收时仍输出 5。即使把后一项标为只关心 `ready`，审阅仍保留其不同的激励，检查全部预期。用同一快照提交完整修复：
 
 ```sh
-set -- assist "$p/hold.xdl" --review "$p/fix.json" --baseline "$w/start.json" \
-    --replace "$p/hold.xdl=$p/fixed.xdl"
+set -- assist "$p/hold.xum" --review "$p/fix.json" --baseline "$w/start.json" \
+    --replace "$p/hold.xum=$p/fixed.xum"
 "$x" "$@"
 "$x" "$@" --full
 ```
@@ -52,7 +52,7 @@ set -- assist "$p/hold.xdl" --review "$p/fix.json" --baseline "$w/start.json" \
 
 - 先按新旧两张完整逻辑图判定影响，另保留故障见证、指定触发、原来检出错误的测试和未分组测试。影响不明、接线失败或已有覆盖缺口时执行全量。
 - 不相交的引脚标签还不够。只有相同回放模式、从同一初态开始，输入与预期逐字节等于另一必跑项的完整行前缀，且含输出预期时，才允许暂缓。看 `review.intent.decisions` 的 `run` 理由或 `defer` 与 `covered_by`。一份独有输入即使只改变未标出的引脚，也要运行。
-- `intent.mutations` 可填相对计划的 [xdl mutants 报告](stage-163.md)路径。它只增加检查义务，不替代候选实测。逐项核对原检出测试的名称、激励、模式和实际特化；来源规则和逻辑预算也要能拦下相应变体。含漏检或未决状态时，先补全测试并重新生成报告。修改报告后旧快照失效。
+- `intent.mutations` 可填相对计划的 [xumi mutants 报告](stage-163.md)路径。它只增加检查义务，不替代候选实测。逐项核对原检出测试的名称、激励、模式和实际特化；来源规则和逻辑预算也要能拦下相应变体。含漏检或未决状态时，先补全测试并重新生成报告。修改报告后旧快照失效。
 - `review.intent.uncovered` 列出未覆盖的改接、未触发的前提、未复现的故障、重构偏差和变异检测缺口。有缺口即拒绝，不能以 `--full` 绕过。若是输入或快照无效，先看顶层诊断。CLI 退出 1 表示候选未通过，2 表示请求或前提错误。
 
 [独立复验结果](stage-164-integration.md) · [基线和反例](../experiments/stage164/README.md) · [常驻回归](../tests/review_session.rs)

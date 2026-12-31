@@ -9,8 +9,8 @@ from unittest.mock import patch
 from . import measure
 
 RTL = b"module Blink(); endmodule\n"
-ERROR = (b"board100.xdlt:3:5: E_TIMING_CONFLICT: Blink.clk CLK_HZ=50000000Hz "
-         b"vs 100000000Hz input.xdl:1:14\n")
+ERROR = (b"board100.xumt:3:5: E_TIMING_CONFLICT: Blink.clk CLK_HZ=50000000Hz "
+         b"vs 100000000Hz input.xum:1:14\n")
 
 
 def reference(binary, work, mode, args):

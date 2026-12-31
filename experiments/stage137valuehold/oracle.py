@@ -1,4 +1,4 @@
-"""Hidden field and lane model. No generated XDL or simulation result is an input."""
+"""Hidden field and lane model. No generated Xumi or simulation result is an input."""
 from itertools import product
 
 

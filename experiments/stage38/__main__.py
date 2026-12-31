@@ -9,7 +9,7 @@ from . import FIELDS, check
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--candidate", type=Path, required=True)
     for stage in FIELDS:
         parser.add_argument("--stage"+stage, type=Path, required=True, metavar="REPORT")

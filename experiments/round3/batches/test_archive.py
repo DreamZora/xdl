@@ -66,7 +66,8 @@ class ArchiveTests(unittest.TestCase):
         for mode, result in archive["versions"].items():
             with self.subTest(mode=mode), TemporaryDirectory() as src:
                 spec = adapt.version(Path(src), mode)
-                files = {p.name: digest(p) for p in spec.SOURCES}
+                # The sealed source inventory predates the .xum extension.
+                files = {p.with_suffix(".xdl").name: digest(p) for p in spec.SOURCES}
                 self.assertEqual(result["source"]["sha256"], files)
                 self.assertEqual(result["mapping"]["sources"], files)
                 self.assertEqual(result["mapping"]["state_bits"], 54)

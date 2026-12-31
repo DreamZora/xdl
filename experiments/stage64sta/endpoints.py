@@ -15,7 +15,7 @@ def bits(value, width):
 
 
 REQ, ACK = "link.req[0]", "link.ack[0]"
-AM, CM = "link.xdl$arrived$meta[0]", "link.xdl$confirmed$meta[0]"
+AM, CM = "link.xumi$arrived$meta[0]", "link.xumi$confirmed$meta[0]"
 QUEUE = bus("queue.count", 2)
 TX = (*QUEUE, REQ, CM, "link.confirmed[0]", *bus("accepted", 3))
 RX = (ACK, AM, "link.arrived[0]", *bus("delivered", 3))

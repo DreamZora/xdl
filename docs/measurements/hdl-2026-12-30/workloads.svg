@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="340" viewBox="0 0 920 340" role="img" aria-labelledby="title desc">
   <title id="title">Median time to verified output: 5-bit MAC and dual-clock recorder (ms)</title>
-  <desc id="desc">XDL V1: 8.628, 25.249; SpinalHDL JVM: 13.645, 44.058; Chisel JVM: 21.131, 51.139; XDL CLI: 9.944, 26.396; Veryl CLI: 15.627, 35.927</desc>
+  <desc id="desc">Xumi V1: 8.628, 25.249; SpinalHDL JVM: 13.645, 44.058; Chisel JVM: 21.131, 51.139; Xumi CLI: 9.944, 26.396; Veryl CLI: 15.627, 35.927</desc>
   <style>
     text { font: 600 22px -apple-system, "Segoe UI", Arial, sans-serif; fill: #ecf3fc }
     .mode { font: 17px "Liberation Mono", monospace; fill: #aabfd8; text-anchor: end }
@@ -22,7 +22,7 @@
   <path d="M30 61h860M566 19v300" stroke="#344960"/>
   <path d="M30 218h860" stroke="#425770" stroke-dasharray="4 5"/>
   <g transform="translate(0 90)">
-    <text x="30" y="7">XDL</text>
+    <text x="30" y="7">Xumi</text>
     <text class="mode" x="208" y="6">V1</text>
   </g>
   <g transform="translate(0 141)">
@@ -34,7 +34,7 @@
     <text class="mode" x="208" y="6">JVM</text>
   </g>
   <g transform="translate(0 253)">
-    <text x="30" y="7">XDL</text>
+    <text x="30" y="7">Xumi</text>
     <text class="mode" x="208" y="6">CLI</text>
   </g>
   <g transform="translate(0 304)">

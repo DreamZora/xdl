@@ -1,6 +1,6 @@
 # 54　厂商独立的单一工具链与工程扩展包
 
-**54a～54f 首版已交付。** [架构决策](architecture.md#厂商独立与单程序交付)要求同一个 `xdl` 既能编译又能解释执行。二者共用前端、硬件 IR、源位置和时序语义。厂商原语全部通过扩展包接入。用户可以在工程目录里写自己的包，与厂商包一同使用，无需发布、全局安装、重编译或修改通用工具。
+**54a～54f 首版已交付。** [架构决策](architecture.md#厂商独立与单程序交付)要求同一个 `xumi` 既能编译又能解释执行。二者共用前端、硬件 IR、源位置和时序语义。厂商原语全部通过扩展包接入。用户可以在工程目录里写自己的包，与厂商包一同使用，无需发布、全局安装、重编译或修改通用工具。
 
 ## 从任务选择入口
 
@@ -17,9 +17,9 @@
 
 ## 用一个工程验证边界
 
-同一工程先用普通 XDL 编写乘法与一个带复位和使能的寄存器。开发时只需 `xdl` 即可编译和仿真。工程作者随后加入自研寄存器包，提供接口、XDL 行为模型、独立预期与可选物理实现。根工程显式给出本地包目录，再通过同一机制指定厂商包并选择乘法实现。更换乘法目标时，工程自己的寄存器、输入轨迹和观察时刻不变。移除物理目标后，已有普通 XDL 模型仍能运行。若直接引用仅有厂商实现的单元，则缺少所需视图时要指出受影响的实例和任务。
+同一工程先用普通 Xumi 编写乘法与一个带复位和使能的寄存器。开发时只需 `xumi` 即可编译和仿真。工程作者随后加入自研寄存器包，提供接口、Xumi 行为模型、独立预期与可选物理实现。根工程显式给出本地包目录，再通过同一机制指定厂商包并选择乘法实现。更换乘法目标时，工程自己的寄存器、输入轨迹和观察时刻不变。移除物理目标后，已有普通 Xumi 模型仍能运行。若直接引用仅有厂商实现的单元，则缺少所需视图时要指出受影响的实例和任务。
 
-**实测工程。** [Bank](../examples/stage54bind/Bank.xdl) 有两路独立状态、一处组合门和一个无符号全积。[组合验证](../experiments/stage54/combine.py)在同一份锁内选用本地模型、iCE40 寄存器和乘法包。先用 `bind` 替换寄存器和门，再由工程脚本使用包内已锁定的综合配置处理同一份 `bound.v`。切回时反转三个目录的顺序并重新绑定，完整绑定报告和逻辑实现网表摘要均不变。这是项目脚本组合两步操作，单独调用 `bind` 不会自动做 DSP 映射。
+**实测工程。** [Bank](../examples/stage54bind/Bank.xum) 有两路独立状态、一处组合门和一个无符号全积。[组合验证](../experiments/stage54/combine.py)在同一份锁内选用本地模型、iCE40 寄存器和乘法包。先用 `bind` 替换寄存器和门，再由工程脚本使用包内已锁定的综合配置处理同一份 `bound.v`。切回时反转三个目录的顺序并重新绑定，完整绑定报告和逻辑实现网表摘要均不变。这是项目脚本组合两步操作，单独调用 `bind` 不会自动做 DSP 映射。
 
 | 综合选择 | LUT4 | 进位单元 | 寄存器 | DSP |
 | --- | ---: | ---: | ---: | ---: |
@@ -32,7 +32,7 @@
 
 ```text
 project/
-├── xdl.toml
+├── xumi.toml
 ├── src/
 ├── extensions/
 │   └── local_cells/
@@ -46,7 +46,7 @@ project/
 
 - 普通模块继续走[逻辑源码库](logical-project.md)。只有需要表达外部接口、物理单元、局部约束或不同实现视图时才需要原语扩展。包可复用普通库，不能用包名给语言增加隐含语义。
 - 根工程选择目标、实例绑定与具体布局。器件包提供器件数据，原语包提供契约、实现、模型及局部约束，工具适配器处理外部命令和报告。三种职责可分别交付。工程本地包与厂商包遵守相同的解析、权限和诊断规则。
-- 优先声明数据和普通 XDL 模型。需要执行专用代码时，只有工程明确请求相应任务才可调用选定的版本化适配器。读清单、编辑器索引、验锁和普通编译不会执行包内脚本。无需为编译与解释之间增加进程通信。
+- 优先声明数据和普通 Xumi 模型。需要执行专用代码时，只有工程明确请求相应任务才可调用选定的版本化适配器。读清单、编辑器索引、验锁和普通编译不会执行包内脚本。无需为编译与解释之间增加进程通信。
 - 通用部分判断接口和覆盖是否完整。单元名、配置位、器件族、库路径、时序弧、厂商频率限制和工具特有规则由包提供。按实际任务分别报告功能、综合、物理映射和时序。仅允许明确请求的黑盒交付，附依赖与缺失项。无模型不补零，无路径不判通过。
 
 ## 外部工具集成
@@ -55,7 +55,7 @@ project/
 
 | 调用者指定 | 唯一推导规则 | 不能影响的内容 |
 | --- | --- | --- |
-| 源码输入 `--library-root DIR`，可重复 | `import common.math as M` 只检查每个根下的 `common/math.xdl`，已有 `--library KEY=FILE` 精确绑定的键不再查根 | 局部别名、根的顺序、未声明的相邻目录不能改变选择 |
+| 源码输入 `--library-root DIR`，可重复 | `import common.math as M` 只检查每个根下的 `common/math.xum`，已有 `--library KEY=FILE` 精确绑定的键不再查根 | 局部别名、根的顺序、未声明的相邻目录不能改变选择 |
 | 工程层 `--extension DIR`，可重复 | 每个目录只读 `package.toml`，包按任务提供实现和有序文件。兼容旧工程显式的配置文件 | 扩展目录不加入源码根，源码根不传给 RTL 预处理器，不由工具名猜测仿真或综合视图 |
 
 保留显式相对引用。没有候选时报告尝试路径，出现不同候选时拒绝并列出来源。一个包内的根不外泄给别的包。按需用已有 Rust 声明头遍历发现传递键，不递归扫描目录，不给源码增加包管理语法。
@@ -63,10 +63,10 @@ project/
 遵循[显式路径规则](architecture.md#外部依赖与构建工具)。包管理属于调用方。普通源码库入口已可[直接调用](logical-libraries.md#外部构建工具直接调用)，扩展包有[命令行和工程清单入口](stage-54project.md)。外部工具可按以下边界集成。
 
 1. 调用者自行获取、解析和锁定依赖。非标准库显式提供根目录或精确文件绑定。扩展包显式提供包目录或旧工程清单中的文件路径。工程内目录、当前目录、缓存和 `std.*` 前缀均不触发自动发现。只有随工具链交付的标准库可有默认来源。
-2. 工程层接受调用者直接提供的包入口路径，也可以从根清单接收同一组路径。解析与校验可以独立于 `xdl.toml` 复用。依赖包及模型必须能沿显式路径追溯，冲突时报错，禁止用目录顺序消歧。返回已选文件、逻辑绑定、通用描述、依赖记录和可定位的诊断。
+2. 工程层接受调用者直接提供的包入口路径，也可以从根清单接收同一组路径。解析与校验可以独立于 `xumi.toml` 复用。依赖包及模型必须能沿显式路径追溯，冲突时报错，禁止用目录顺序消歧。返回已选文件、逻辑绑定、通用描述、依赖记录和可定位的诊断。
 3. 编译和解释共用上述解析结果。硬件语义层不读取扩展包清单，不要求安装官方包管理器。外部构建工具可以自行组织获取、缓存、并行任务与增量重建。会话显式输入和一次性 CLI 绑定应给出一致结果。
 
-**54b 验收。** 在没有 XDL 工程清单和全局包缓存的临时目录，由一个独立调用者直接传路径。与工程清单入口对照已解析文件、锁定内容、编译产物、仿真轨迹和诊断。覆盖含空格的路径、相对与绝对路径、传递依赖缺失、同名干扰、路径冲突、迁移和切回。用不同包管理器的目录布局重放时，比较实际选择的内容和行为，来源按各自路径记录。热构建要检查另一根新增同名文件时能否发现歧义，删除后能否恢复。编辑器内存文件同样受检，旧快照回放不得重新搜索。未指定入口必须明确失败，即使附近存在同名包。验收中不允许先调用 XDL 工程工具生成隐含的全局状态。
+**54b 验收。** 在没有 Xumi 工程清单和全局包缓存的临时目录，由一个独立调用者直接传路径。与工程清单入口对照已解析文件、锁定内容、编译产物、仿真轨迹和诊断。覆盖含空格的路径、相对与绝对路径、传递依赖缺失、同名干扰、路径冲突、迁移和切回。用不同包管理器的目录布局重放时，比较实际选择的内容和行为，来源按各自路径记录。热构建要检查另一根新增同名文件时能否发现歧义，删除后能否恢复。编辑器内存文件同样受检，旧快照回放不得重新搜索。未指定入口必须明确失败，即使附近存在同名包。验收中不允许先调用 Xumi 工程工具生成隐含的全局状态。
 
 ## 交付次序
 
@@ -75,7 +75,7 @@ project/
 | 节点 | 交付边界 | 通过条件 |
 | --- | --- | --- |
 | 54a　固定通用边界 | 对照 [9a](stage-9a.md)、[9b](stage-9b.md)、[52m](stage-52mapping.md) 和 [53](stage-53.md)，列出各层实际消费的输入与厂商特例，冻结最小接口和反例 | 同一二进制无包运行。旧清单、无目标工程和旧锁可复测。先登记保留工程和独立 AI 修改任务，避免用它们调接口 |
-| 54b　工程自定义包 | 从[现有解析入口](../xdl_tools/project/manifest.py)移出实验目录依赖。保留旧 `[target]` 三入口，提供独立的显式路径入口和清单入口，支持多原语包、显式别名和锁。单独加载本地模型无需器件或外部工具 | 没有 `experiments/` 的安装仍可运行。换目录、交换声明、同名异包、未声明依赖、子包越权选目标、缺件、循环、旧锁与失败恢复逐项核对。不向根作用域追加新包的私有模块 |
+| 54b　工程自定义包 | 从[现有解析入口](../xumi_tools/project/manifest.py)移出实验目录依赖。保留旧 `[target]` 三入口，提供独立的显式路径入口和清单入口，支持多原语包、显式别名和锁。单独加载本地模型无需器件或外部工具 | 没有 `experiments/` 的安装仍可运行。换目录、交换声明、同名异包、未声明依赖、子包越权选目标、缺件、循环、旧锁与失败恢复逐项核对。不向根作用域追加新包的私有模块 |
 | 54c　模型与绑定 | 先跑通上面的本地寄存器包，再与厂商包共存。对照自动映射与指定实现。检查位序、参数、组合依赖、时钟、复位、状态和延迟，绑定追溯到实例、源码及实际引脚 | 改顶层名、跨层实例化两次，状态独立。复现 [9b 直连 14/16、补偿 16/16](stage-9b.md#寄存器怎样替换)。候选歧义、错误极性、缺模型和错一拍都能定位。不可将未知模型静默换为其他实现 |
 | 54d　迁移目标实现 | 将 UP5K DSP、HX1K RAM、I/O、寄存器与 PLL 的特例迁入包和适配器。将工程特定的乘法布局、实例选择和时钟预算留在工程 | 复用下表的独立基线。旧实验保留作对照，通用入口不能调用按厂商或单元名分支的内置捷径。仿真、综合、布线、时序分别列出成功和缺失 |
 | 54e　验证可移植性 | 由未参与接口设计的 AI 仅用公开接口添加一个工程自定义 IP 包，再接入另一厂商可数字仿真的原语。新包与工程文件单独提交 | 同一份核心二进制与通用工具，新增包不改核心、工具分发器和标准库。检查实际网表与独立功能预期。iCE40 与 ECP5 同属一家厂商，不能代替跨厂商验证 |
@@ -97,19 +97,19 @@ project/
 在 `635ffc5` 对应的默认 release 上，从仓库外的临时目录运行同一个程序。下面的测试只复制二进制、普通源码和轨迹，清空子进程环境并禁用 PATH 查找。Linux 系统运行库仍可用。它检查现有无目标路径，不能代替 54b～54f 的接入验收。
 
 ```sh
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 set -eu
 work=$(mktemp -d)
-cp target/release/xdl experiments/stage51timing/Product.xdl "$work/"
-cp examples/stage9b/SampleTop.xdl examples/stage9b/SampleReg.xdl examples/stage9b/controls.jsonl "$work/"
+cp target/release/xumi experiments/stage51timing/Product.xum "$work/"
+cp examples/stage9b/SampleTop.xum examples/stage9b/SampleReg.xum examples/stage9b/controls.jsonl "$work/"
 (
     cd "$work"
     for kind in sv v rtlil gates; do
-        env -i PATH=/nonexistent ./xdl Product.xdl --emit "$kind" > "product.$kind"
+        env -i PATH=/nonexistent ./xumi Product.xum --emit "$kind" > "product.$kind"
         test -s "product.$kind"
     done
     grep -Fq 'cell $mul ' product.rtlil
-    env -i PATH=/nonexistent ./xdl SampleTop.xdl --lib SampleReg.xdl --sim controls.jsonl > samples.jsonl
+    env -i PATH=/nonexistent ./xumi SampleTop.xum --lib SampleReg.xum --sim controls.jsonl > samples.jsonl
     tail -n 1 samples.jsonl
 )
 ```
@@ -130,30 +130,30 @@ cp examples/stage9b/SampleTop.xdl examples/stage9b/SampleReg.xdl examples/stage9
 
 ### 运行方法
 
-先按[LLVM 环境](stage-7d3.md)与[完整回归](stage-51.md#重建与试用)准备环境，按[存储验收](stage-8b.md)准备两组向量。下面给出常规检查和本轮可单独执行的安装验证。完整 Python 测试在干净 Git 副本运行。另跑的 10 项需设置 `XDL_STORAGE_DIR` 和 `XDL_STORAGE_MCU`，分别用默认和 ORC 特性运行。
+先按[LLVM 环境](stage-7d3.md)与[完整回归](stage-51.md#重建与试用)准备环境，按[存储验收](stage-8b.md)准备两组向量。下面给出常规检查和本轮可单独执行的安装验证。完整 Python 测试在干净 Git 副本运行。另跑的 10 项需设置 `XUMI_STORAGE_DIR` 和 `XUMI_STORAGE_MCU`，分别用默认和 ORC 特性运行。
 
 ```sh
 cargo fmt --check
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 cargo test --locked --all-targets
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --release --all-targets --features llvm-orc --target-dir target/check54-orc
-python3 -m experiments.stage54.install --compiler target/release/xdl
+python3 -m experiments.stage54.install --compiler target/release/xumi
 python3 -m experiments.stage34 --jobs 6
 ```
 
-[独立安装检查](../experiments/stage54/install.py)先只放一个程序、例子和普通标准库源码。首次只复制 `stdlib/std` 时因 `bits.xdl` 引用兄弟目录的成员报 `E_IO`，所以分发源码库时应保留完整相对布局。随后安装不含实验目录和旧兼容命令的工程工具，导入两个包、交换声明顺序、复用工程锁、绑定物理叶，并在修改模型后验证两种锁拒绝和恢复。
+[独立安装检查](../experiments/stage54/install.py)先只放一个程序、例子和普通标准库源码。首次只复制 `stdlib/std` 时因 `bits.xum` 引用兄弟目录的成员报 `E_IO`，所以分发源码库时应保留完整相对布局。随后安装不含实验目录和旧兼容命令的工程工具，导入两个包、交换声明顺序、复用工程锁、绑定物理叶，并在修改模型后验证两种锁拒绝和恢复。
 
 完整器件回放按 [52R](../experiments/stage52ram/README.md#从仓库根复现)重建，保留其中的 `$p`。使用 Yosys 0.52 自带的 iCE40 与 Xilinx 模型、Icarus 12、OpenSTA 2.0.17、IceStorm 和 nextpnr-ice40，按[乘法包](stage-54dsp.md)、[RAM 与引脚](stage-54ram.md)设置工具前缀和依赖。使用独立空目录输出。运行可信脚本和模型之前先检查来源。
 
 ```sh
-model="${XDL_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v"
+model="${XUMI_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v"
 python3 -m experiments.stage53io --build "$p/rebuild" --model "$model" \
     --out "$p/check-io" --jobs 6 --compare
-sh experiments/stage54/recheck.sh "$p/default/release/xdl" "$p/rebuild" "$p/check" "$p/check-io"
+sh experiments/stage54/recheck.sh "$p/default/release/xumi" "$p/rebuild" "$p/check" "$p/check-io"
 ```
 
-合并脚本要求 HX1K 复测与候选使用同一默认程序。本轮以仓库内的 `target/release/xdl` 构建这批配置，因此上述最后一个命令相应传入该路径。对照历史档案时单列编译器变化，比较同一批结果时校验真实摘要。性能采集独立按[配对说明](../experiments/stage54perf/README.md)执行。
+合并脚本要求 HX1K 复测与候选使用同一默认程序。本轮以仓库内的 `target/release/xumi` 构建这批配置，因此上述最后一个命令相应传入该路径。对照历史档案时单列编译器变化，比较同一批结果时校验真实摘要。性能采集独立按[配对说明](../experiments/stage54perf/README.md)执行。
 
 ### 保留的边界
 

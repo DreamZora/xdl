@@ -42,7 +42,7 @@ def summary(result):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--rounds", type=int, default=100)
     parser.add_argument("--json", type=Path)
     parser.add_argument("--summary", type=Path)

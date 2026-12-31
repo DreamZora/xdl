@@ -1,6 +1,6 @@
 //! Locate critical endpoints without interpreting generated cell names. Join
 //! net IDs only within a module; cross implementation steps via checked port
-//! bits or the signal name, width and exact XDL source span.
+//! bits or the signal name, width and exact Xumi source span.
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
@@ -353,13 +353,13 @@ mod tests {
             output_data: "out".into(),
         };
         let map = json!({"top":"design","paths":{"design":"design"},
-        "definitions":{"design":{"source":"top.xdl","signals":{
+        "definitions":{"design":{"source":"top.xum","signals":{
             "data":{"source":{"line":1,"column":2,"end_column":6},"lsb":0,"msb":0}
         }}}});
         let mapped =
-            json!({"netnames":{"data":{"attributes":{"src":"top.xdl:1.2-1.6"},"bits":[1]}}});
+            json!({"netnames":{"data":{"attributes":{"src":"top.xum:1.2-1.6"},"bits":[1]}}});
         let mut routed = json!({"ports":{},
-            "netnames":{"data":{"attributes":{"src":"top.xdl:1.2-1.6"},"bits":[3]}},
+            "netnames":{"data":{"attributes":{"src":"top.xum:1.2-1.6"},"bits":[3]}},
             "cells":{"data":{"type":"block","connections":{"q":[2]}},
                      "other":{"type":"slice","parameters":{"ff":"0"},"connections":{"a":[2],"z":[3]}}}});
         let pin = json!({"cell":"data","port":"q"});

@@ -1,4 +1,4 @@
-//! Direct CLI tests. Only the XDL process is needed here. The separate
+//! Direct CLI tests. Only the Xumi process is needed here. The separate
 //! stage55eda experiment checks the actual HDL implementation and synthesis.
 use serde_json::Value;
 use sha2::{Digest, Sha256};
@@ -13,20 +13,20 @@ struct Bank(PathBuf);
 
 impl Bank {
     fn new(label: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!("xdl bind {label} {}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("xumi bind {label} {}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/stage54bind");
-        fs::copy(source.join("Bank.xdl"), dir.join("Bank.xdl")).unwrap();
+        fs::copy(source.join("Bank.xum"), dir.join("Bank.xum")).unwrap();
         bank::copy_package(&source, &dir.join("package"));
         Self(dir)
     }
 
     fn cmd(&self) -> Command {
-        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xdl"));
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xumi"));
         cmd.current_dir(&self.0)
             .env_clear()
             .env("PATH", "/nonexistent")
-            .args(["Bank.xdl", "--extension", "package"]);
+            .args(["Bank.xum", "--extension", "package"]);
         cmd
     }
 
@@ -72,11 +72,11 @@ impl Drop for Bank {
 fn a_physical_request_preserves_the_logical_rtl_diagnostic() {
     let bank = Bank::new("target_error");
     fs::write(
-        bank.0.join("Bank.xdl"),
-        include_str!("../examples/clocks/both.xdl"),
+        bank.0.join("Bank.xum"),
+        include_str!("../examples/clocks/both.xum"),
     )
     .unwrap();
-    let expected = bank.reject(&["--emit", "sv"], "Bank.xdl:4:10: E_TARGET:");
+    let expected = bank.reject(&["--emit", "sv"], "Bank.xum:4:10: E_TARGET:");
     for request in [
         ["--emit", "binding"],
         ["--emit", "v"],
@@ -92,11 +92,11 @@ fn a_physical_request_preserves_the_logical_rtl_diagnostic() {
 #[test]
 fn the_original_package_requires_full_product() {
     let sample = Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/stage54bind");
-    let result = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let result = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .env_clear()
         .current_dir(sample)
         .args([
-            "Bank.xdl",
+            "Bank.xum",
             "--extension",
             "local",
             "--device",
@@ -109,7 +109,7 @@ fn the_original_package_requires_full_product() {
     assert_eq!(result.status.code(), Some(1));
     assert!(result.stdout.is_empty());
     let reason = String::from_utf8(result.stderr).unwrap();
-    for expected in ["Multiply.xdl", "E_CALL", "umul/2"] {
+    for expected in ["Multiply.xum", "E_CALL", "umul/2"] {
         assert!(reason.contains(expected), "{reason}");
     }
 }
@@ -133,14 +133,14 @@ fn opt_in_physical_views_match_report_and_share_the_logical_state_machine() {
         let rtl = bank.run(&["--device", "lab", "--emit", lang]);
         let line = left[field].as_u64().unwrap() as usize;
         let physical = rtl.lines().nth(line - 1).unwrap();
-        assert!(physical.contains("LabReg physical(") && physical.contains("// xdl:"));
+        assert!(physical.contains("LabReg physical(") && physical.contains("// xumi:"));
         let hash = Sha256::digest(&rtl)
             .iter()
             .map(|b| format!("{b:02x}"))
             .collect::<String>();
         assert_eq!(report["sha256"][format!("bound.{lang}")], hash);
         let bare = bank.run(&["--device", "lab", "--emit", lang, "--no-source-comments"]);
-        assert!(bare.contains("LabReg physical(") && !bare.contains("xdl:"));
+        assert!(bare.contains("LabReg physical(") && !bare.contains("xumi:"));
         assert_eq!(
             rtl,
             bank.run(&[

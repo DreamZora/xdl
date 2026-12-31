@@ -1,9 +1,9 @@
 //! Inspect each specialization once, then charge its local state once per path.
 use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
-use xdl::ir::{Design, Role};
-use xdl::project::Build;
-use xdl::Span;
+use xumi::ir::{Design, Role};
+use xumi::project::Build;
+use xumi::Span;
 
 // A single bank fits in usize; sums across many instances need not.
 #[derive(Default)]
@@ -289,18 +289,18 @@ pub(crate) fn inventory(build: &Build, map: &Value, ir: &Value) -> Result<Value,
 #[cfg(test)]
 mod tests {
     use super::*;
-    use xdl::project::Project;
+    use xumi::project::Project;
 
     fn compile(source: &str) -> Build {
-        let files = BTreeMap::from([("unit.xdl".into(), source.into())]);
+        let files = BTreeMap::from([("unit.xum".into(), source.into())]);
         Project::default()
-            .build(&files, "unit.xdl", &Default::default())
+            .build(&files, "unit.xum", &Default::default())
             .unwrap()
     }
 
     #[test]
     fn inconsistent_bank_pin_is_not_an_unmasked_write() {
-        let build = compile(include_str!("../../../examples/storage/ram.xdl"));
+        let build = compile(include_str!("../../../examples/storage/ram.xum"));
         let mut map = build.netmap(true).unwrap();
         map["definitions"]["Ram"]["memories"]["cells"]["write"]["mask"] = Value::Null;
         let error = inventory(&build, &map, &build.dump()).unwrap_err();

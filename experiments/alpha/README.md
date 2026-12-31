@@ -6,7 +6,7 @@
 
 ## 先核对发布身份
 
-在仓库根运行。命令只读指定 Git 修订，要求 `Cargo.toml` 与 `Cargo.lock` 中的 `xdl` 版本一致。版本更改应和锁一同提交。
+在仓库根运行。命令只读指定 Git 修订，要求 `Cargo.toml` 与 `Cargo.lock` 中的 `xumi` 版本一致。版本更改应和锁一同提交。
 
 ```sh
 python3 -B -m experiments.alpha identity HEAD
@@ -29,14 +29,14 @@ python3 -B -m unittest experiments.alpha.test_identity
 
 ```sh
 out=$(mktemp -d)
-python3 -B -m experiments.alpha addon HEAD "$out/xdl-xmake-addon.tar.gz"
-tar -xzf "$out/xdl-xmake-addon.tar.gz" -C "$out"
-xmake addon --install "$out/xdl-xmake-addon"
+python3 -B -m experiments.alpha addon HEAD "$out/xumi-xmake-addon.tar.gz"
+tar -xzf "$out/xumi-xmake-addon.tar.gz" -C "$out"
+xmake addon --install "$out/xumi-xmake-addon"
 ```
 
-插件来自指定提交的 [integrations/xmake](../../integrations/xmake/README.md)，独立于宿主平台。解包目录直接包含 `addon.lua`、规则、工具链、模块、模板、说明和许可文件。使用时另备 Xmake 3.1.1+ 和 `xdl`。
+插件来自指定提交的 [integrations/xmake](../../integrations/xmake/README.md)，独立于宿主平台。解包目录直接包含 `addon.lua`、规则、工具链、模块、模板、说明和许可文件。使用时另备 Xmake 3.1.1+ 和 `xumi`。
 
-为已有插件附件的标签更新 Xmake 分发索引时，`add_urls` 使用 `https://github.com/DreamZora/xdl/releases/download/$(version)/xdl-xmake-addon.tar.gz`。在 `add_versions` 中录入完整标签（含 `v`）和该次发布 `SHA256SUMS` 中插件这一行的摘要。整仓源码包的根目录不是插件目录，不能替代该附件。
+为已有插件附件的标签更新 Xmake 分发索引时，`add_urls` 使用 `https://github.com/DreamZora/xdl/releases/download/$(version)/xumi-xmake-addon.tar.gz`。在 `add_versions` 中录入完整标签（含 `v`）和该次发布 `SHA256SUMS` 中插件这一行的摘要。整仓源码包的根目录不是插件目录，不能替代该附件。
 
 ## 重建冻结版
 
@@ -48,7 +48,7 @@ git worktree add --detach "$work/alpha1" refs/tags/v0.1.0a1
 cd "$work/alpha1"
 ```
 
-`v0.1.0a1` 发布时尚未引入插件，按原来的四件附件核对，不补包。`de0d78c8` 是未发布的 39 组件本地候选。若需复验该历史输入，按原提交检出，不要用本版验收器。
+`v0.1.0a1` 对应更名前的 XDL，尚未引入插件。核验器根据该提交的包名读取 `xdl-*.tar.gz`、`xdl` 和 `.xdl`，按原来的四件附件核对，不补包。重建历史发行物须在相应修订的工作树中运行当时的构建程序。`de0d78c8` 是未发布的 39 组件本地候选。若需复验该历史输入，按原提交检出，不要用本版验收器。
 
 ## 构建与核对范围
 
@@ -69,7 +69,7 @@ ls "$out/release/assets"
 
 - `kit/` 是实际解包的单文件程序和工程。空环境、断网、无 Python、无仓库挂载，核对版本、Blink 除不尽和恢复、目录签名、库根错误、所有 40 项正式调用、129/512 位载荷及错误恢复。`exec.log` 记录隔离命令；Icarus 和 Yosys 在宿主对照实际输出的双 RTL、两级 RTLIL 和综合后行为。
 - 配套源码归档与程序包共同核验。使用[重链接检验](../release_bom/replay.py)分别从系统原库、指定目录中的同版库副本重链接，核对实际贡献的输入段、程序字节、1 Hz Blink 的 5 次采样和对象替换拒绝。
-- 仅当以上检查通过后才产生 `assets/`，内含程序包、配套材料包、`xdl-xmake-addon.tar.gz`、`verification.json` 及 `SHA256SUMS`。构建工具不发布、不打标签。配套源码的重建命令见 [MATERIALS.md](MATERIALS.md)。
+- 仅当以上检查通过后才产生 `assets/`，内含程序包、配套材料包、`xumi-xmake-addon.tar.gz`、`verification.json` 及 `SHA256SUMS`。构建工具不发布、不打标签。配套源码的重建命令见 [MATERIALS.md](MATERIALS.md)。
 
 ## 核对下载物
 
@@ -79,4 +79,4 @@ ls "$out/release/assets"
 python3 -B -m experiments.alpha verify "$rev" "$out/release/assets/SHA256SUMS" "$download"
 ```
 
-`verification.json`、`release.json` 与 `inventory.json` 中的 `rights` 均只标记 XDL 自有材料。校验器同时核对版本、标签、对应修订与 `tdm-reservation: 1`。此命令不执行附件内代码。除比对外部校验表外，还用指定 Git 修订逐份核对工程、源码与许可文件，检查锁、目录、构建身份、清单、依赖与链接对象。可在信任核对后，把下载的程序包解到另一空目录，按 [START.md](START.md) 运行 Blink。
+`verification.json`、`release.json` 与 `inventory.json` 中的 `rights` 均只标记 Xumi 自有材料。校验器同时核对版本、标签、对应修订与 `tdm-reservation: 1`。此命令不执行附件内代码。除比对外部校验表外，还用指定 Git 修订逐份核对工程、源码与许可文件，检查锁、目录、构建身份、清单、依赖与链接对象。可在信任核对后，把下载的程序包解到另一空目录，按 [START.md](START.md) 运行 Blink。

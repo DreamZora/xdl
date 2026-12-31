@@ -4,16 +4,16 @@
 
 ## 每段边界只维护一次
 
-[完整解包器](../experiments/stage121/unpack_pixel.xdl)把 16 位输入从低到高分成若干段，每段独立扩到 8 位。从 RGB565 切换到 ARGB1555，只需把 `[5, 6, 5]` 改成 `[5, 5, 5, 1]`。这里截取其中的实例生成部分：
+[完整解包器](../experiments/stage121/unpack_pixel.xum)把 16 位输入从低到高分成若干段，每段独立扩到 8 位。从 RGB565 切换到 ARGB1555，只需把 `[5, 6, 5]` 改成 `[5, 5, 5, 1]`。这里截取其中的实例生成部分：
 
-```xdl
+```xumi
 for i in $len(WIDTHS) {
     let field[i] = slice(pixel, $offset(WIDTHS, i + 1) - 1, $offset(WIDTHS, i))
     inst convert[i] = expand8[W = $at(WIDTHS, i)](component = field[i])
 }
 ```
 
-在模块签名中写 `const WIDTHS = [5, 6, 5]`，输入类型为 `uint[$sum(WIDTHS)]`，输出为 `uint[8 * $len(WIDTHS)]`。[旧写法](../experiments/stage121/explicit/unpack_pixel.xdl)需要同时调整分量数和分段边界函数。现在改动仍限一个文件，但不再手工同步两条规则。两种配置的全部输出在综合后都是直接接线，已逐位核对输入来源。
+在模块签名中写 `const WIDTHS = [5, 6, 5]`，输入类型为 `uint[$sum(WIDTHS)]`，输出为 `uint[8 * $len(WIDTHS)]`。[旧写法](../experiments/stage121/explicit/unpack_pixel.xum)需要同时调整分量数和分段边界函数。现在改动仍限一个文件，但不再手工同步两条规则。两种配置的全部输出在综合后都是直接接线，已逐位核对输入来源。
 
 | 操作 | 结果 | 约束 |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ for i in $len(WIDTHS) {
 
 ## 反例和复查
 
-[另一项工程](../experiments/stage121/keys.xdl)为每个按键配置连续采样次数。用 `[3, 8, 2, 8]` 切换到 `[3, 5, 2, 8, 5]`，只重建顶层和阈值 5 的特化，两个阈值 5 实例各有自己的状态。若把下标 `i` 错写为 `i + 1`，原函数的末支兜底使第四路仍能编译，第 3 拍才看到 2 而非 4；列表在展开 `keys.key$gen$3` 时就拒绝下标 4。交换两项仍可能合法，两工程分别在第 2 组和第 4 拍靠独立预期检出错序。
+[另一项工程](../experiments/stage121/keys.xum)为每个按键配置连续采样次数。用 `[3, 8, 2, 8]` 切换到 `[3, 5, 2, 8, 5]`，只重建顶层和阈值 5 的特化，两个阈值 5 实例各有自己的状态。若把下标 `i` 错写为 `i + 1`，原函数的末支兜底使第四路仍能编译，第 3 拍才看到 2 而非 4；列表在展开 `keys.key$gen$3` 时就拒绝下标 4。交换两项仍可能合法，两工程分别在第 2 组和第 4 拍靠独立预期检出错序。
 
 候选 `c3fddae3`，公开工程 `edd72e31`。以 `90e451d3` 的标量写法为对照，两种写法各验 1,516 组样本，四格式综合前后共 64 次回放；同配置的逻辑、状态和深度一致。四键到五键分别为 45、58 个组合单元和 13、17 位状态，均为 5 级。调用、依赖与改动记录见[公开复测](../experiments/stage121/README.md)和[逐项结果](../experiments/stage121/results.json)。这些是通用综合结果，不代表器件时序。独立迁移按[预登记任务](../experiments/engineering/README.md)另行验收。
 
@@ -39,6 +39,6 @@ for i in $len(WIDTHS) {
 
 ```sh
 cargo test --locked --test const_lists --test const_functions --test packed_width --test static_generate
-cargo build --release --locked --bin xdl
-python3 -m experiments.stage121 --compiler target/release/xdl
+cargo build --release --locked --bin xumi
+python3 -m experiments.stage121 --compiler target/release/xumi
 ```

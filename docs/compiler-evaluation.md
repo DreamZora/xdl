@@ -1,6 +1,6 @@
 # 无 Scala 的编译与仿真方案评估
 
-**状态**　XDL 独立定义语法、参数展开和硬件语义。编译、生成和仿真路径脱离 Scala。[第一阶段原型](ir.md)已有带类型的单模块硬件 IR、SystemVerilog 输出和二态测试求值器。[第二阶段](modules.md)增加了多文件层次 IR、按实参特化和进程内增量复用。[第三阶段](storage.md)加入 RAM、队列与跨域通道，并在 Yosys 综合后的通用网表上重放测试。[第四阶段](#第四阶段输出规划)完成两种 RTL、字级 RTLIL 和直接门级输出，并实现 Clang 二态本机仿真原型。[正式架构](architecture.md)已选 Rust、自有硬件 IR、解释与 ORC 仿真、直接输出和可选 CIRCT。以下是原型证据与后续验证计划。仓库中的独立 LLVM 实验只覆盖两条整数运算。
+**状态**　Xumi 独立定义语法、参数展开和硬件语义。编译、生成和仿真路径脱离 Scala。[第一阶段原型](ir.md)已有带类型的单模块硬件 IR、SystemVerilog 输出和二态测试求值器。[第二阶段](modules.md)增加了多文件层次 IR、按实参特化和进程内增量复用。[第三阶段](storage.md)加入 RAM、队列与跨域通道，并在 Yosys 综合后的通用网表上重放测试。[第四阶段](#第四阶段输出规划)完成两种 RTL、字级 RTLIL 和直接门级输出，并实现 Clang 二态本机仿真原型。[正式架构](architecture.md)已选 Rust、自有硬件 IR、解释与 ORC 仿真、直接输出和可选 CIRCT。以下是原型证据与后续验证计划。仓库中的独立 LLVM 实验只覆盖两条整数运算。
 
 ## 第四阶段输出规划
 
@@ -13,15 +13,15 @@
 | 字级 RTLIL `.il` | `--emit rtlil` | [直接导出](../experiments/syntax/rtlil.py)宽位运算、层次连接、触发器、锁存和 `$mem_v2` |
 | [通用门网表](gates.md) `.gates.il` | `--emit gates` | 直接构造单比特门和状态单元，以 RTLIL 文本保存，存储器也按位展开 |
 
-`-o` 只指定文件名。`--emit ir` 仍导出 XDL 的 JSON 硬件图。`--sim-rtl` 仅用于 RTL 仿真，允许同一状态由双沿触发。未加此选项的双沿设计以及两条 `.il` 路径上的双沿设计均报 `E_TARGET`。
+`-o` 只指定文件名。`--emit ir` 仍导出 Xumi 的 JSON 硬件图。`--sim-rtl` 仅用于 RTL 仿真，允许同一状态由双沿触发。未加此选项的双沿设计以及两条 `.il` 路径上的双沿设计均报 `E_TARGET`。
 
 从仓库根运行。生成文件只需 Python 3.10+，前两项专项回归需要 Icarus 12.0 和 Yosys 0.52 或兼容版本。本机验收另需 Linux 和支持 C23 `_BitInt` 的 Clang。详细数字与原始采样可查[后端测量](backend-measurements.md)、[仿真测量](native-benchmark.md)和[代理任务](agent-trials.md)。
 
 ```sh
-python3 -m experiments.syntax examples/blink/next.xdl --emit v -o blink.v
-python3 -m experiments.syntax examples/blink/next.xdl --emit sv -o blink.sv
-python3 -m experiments.syntax examples/blink/next.xdl --emit rtlil -o blink.il
-python3 -m experiments.syntax examples/blink/next.xdl --emit gates -o blink.gates.il
+python3 -m experiments.syntax examples/blink/next.xum --emit v -o blink.v
+python3 -m experiments.syntax examples/blink/next.xum --emit sv -o blink.sv
+python3 -m experiments.syntax examples/blink/next.xum --emit rtlil -o blink.il
+python3 -m experiments.syntax examples/blink/next.xum --emit gates -o blink.gates.il
 yosys -p 'read_rtlil blink.il; hierarchy -check -top Blink; check -assert; stat'
 python3 -m experiments.syntax.check_formats
 python3 -m experiments.syntax.check_lowering
@@ -38,7 +38,7 @@ python3 -m experiments.syntax.check_native
 
 ### RTLIL 评估
 
-对同一顶层和参数，比较 `XDL IR → .il → read_rtlil`、`XDL IR → .v → read_verilog` 和 `XDL IR → .sv → read_verilog -sv`。固定 Yosys 版本、后续综合脚本和目标约束。由 Yosys 读入 RTL 再写出的 `.il` 仅用作对照，直接导出路径应独立测量。
+对同一顶层和参数，比较 `Xumi IR → .il → read_rtlil`、`Xumi IR → .v → read_verilog` 和 `Xumi IR → .sv → read_verilog -sv`。固定 Yosys 版本、后续综合脚本和目标约束。由 Yosys 读入 RTL 再写出的 `.il` 仅用作对照，直接导出路径应独立测量。
 
 先核对层次、时钟与复位极性、存储端口和状态单元，重放同一批独立激励，报告等价检查结果及不支持项。再分别记录导出时间、文件大小、读回时间、综合耗时、峰值内存和单元统计。分别从冷启动和一次编辑开始计时，直到取得首份通过验证的网表。给出适用负载、兼容风险和维护成本，单列采用建议。`.il` 属于综合中间表示，直接门级输出仍需独立验收。
 
@@ -58,7 +58,7 @@ python3 -m experiments.syntax.check_native
 
 | 目标 | 候选路径与已知能力 | 决定采用前要验证的事 |
 | --- | --- | --- |
-| 展开与检查 | XDL 自己解析和求值。[MLIR 方言](https://mlir.llvm.org/docs/Tutorials/Toy/Ch-2/)允许自定义类型与操作。CIRCT 有 [HW](https://circt.llvm.org/docs/Dialects/HW/)、[Comb](https://circt.llvm.org/docs/Dialects/Comb/) 和 [Seq](https://circt.llvm.org/docs/Dialects/Seq/) 等硬件表示。 | 对照直接构造硬件方言与轻量自有表示。比较错误定位、启动、构建 IR、验证、序列化、内存和单模块修改的失效范围。 |
+| 展开与检查 | Xumi 自己解析和求值。[MLIR 方言](https://mlir.llvm.org/docs/Tutorials/Toy/Ch-2/)允许自定义类型与操作。CIRCT 有 [HW](https://circt.llvm.org/docs/Dialects/HW/)、[Comb](https://circt.llvm.org/docs/Dialects/Comb/) 和 [Seq](https://circt.llvm.org/docs/Dialects/Seq/) 等硬件表示。 | 对照直接构造硬件方言与轻量自有表示。比较错误定位、启动、构建 IR、验证、序列化、内存和单模块修改的失效范围。 |
 | 可综合 RTL | 按[双格式规划](#第四阶段输出规划)生成 Verilog-2001 和 SystemVerilog，对照直接输出器与 [CIRCT Verilog 导出](https://circt.llvm.org/docs/VerilogGeneration/)的适用范围。 | 生成物经独立工具解析、综合和行为检查。追踪输出位置回到源例。记录导出时间、输出体积和下游读取时间。 |
 | 直接门级输出 | 从硬件表示直接构造门和状态单元，无需生成再解析 RTL。[circt-synth 文档](https://circt.llvm.org/docs/Tools/circt-synth/)目前只承诺组合逻辑，可生成以与门和可反相的边表示逻辑的图（AIG）。 | 分别验证组合图、含寄存器的通用网表、面向指定库的映射网表。覆盖复位、使能、存储器处理和不支持项。用 [Yosys 工艺映射流程](https://yosyshq.readthedocs.io/projects/yosys/en/latest/using_yosys/synthesis/techmap_synth.html)作外部对照，记录库版本、未映射单元和面积、时序约束。 |
 | 快速仿真 | 小用例比较解释执行与缓存复用。长用例评估 [CIRCT Arc 与 Arcilator](https://circt.llvm.org/docs/Dialects/Arc/) 将电路状态转移编译为本机代码的路径。自建即时编译器采用 [LLVM ORC](https://llvm.org/docs/ORCv2.html)。 | 分开测模型构建、启动、首个断言和稳态吞吐。对照相同激励下的外部 RTL 仿真，检查优化、追踪开关和重复运行是否改变行为。 |
@@ -80,7 +80,7 @@ python3 experiments/llvm_bits.py
 
 本次在 x86-64 Linux、Clang 21.1.8、Python 3.14.4 上，两个操作在 `-O0` 和 `-O2` 下各通过 65,536 对输入，合计 262,144 次比较。另在临时副本中把加法改成 8 位，测试在 `1 + 255` 处检出 0 与 256 的差异。把超宽右移的返回值改成 1，测试在 `0 >> 8` 处检出差异。
 
-这些结果只覆盖无符号二态算术。实验没有 XDL 前端、RTL、网表或时钟调度，Python 调用共享库的耗时也不能用作仿真基准。
+这些结果只覆盖无符号二态算术。实验没有 Xumi 前端、RTL、网表或时钟调度，Python 调用共享库的耗时也不能用作仿真基准。
 
 ## 第一批可复现的工作负载
 

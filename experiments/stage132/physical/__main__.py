@@ -112,7 +112,7 @@ def route(work):
 def exercise(work, compiler, top):
     work.mkdir()
     dual = top == "dual_port"
-    cmd = [compiler, HERE / (top + ".xdl")]
+    cmd = [compiler, HERE / (top + ".xum")]
     rows, stats = samples(dual, 3)
     costs = replay(work, cmd + ["-P", "D=3"], top, inputs(3), OUTPUTS, rows)
     result = dict(small=dict(counts=stats, generic=costs))

@@ -8,8 +8,8 @@ from pathlib import Path
 import shutil
 from tempfile import mkdtemp
 
-from xdl_tools.project import digest, encoded
-from xdl_tools.timing import LIBRARIES, require
+from xumi_tools.project import digest, encoded
+from xumi_tools.timing import LIBRARIES, require
 from ..stage30c import FORMATS, WIDTHS
 from ..stage30c.measure import load, measure, run
 from . import DESIGNS, DRIVE, HERE, PROFILES, script, source
@@ -52,7 +52,7 @@ def compare(report, reference):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--liberty", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=3)
     parser.add_argument("--compare", action="store_true")
@@ -63,8 +63,8 @@ def main():
     print(root, flush=True)
     compiler = args.compiler.resolve(strict=True)
     tools = {}
-    for name in ("xdl", "sta", "yosys", "yosys-abc", "iverilog", "vvp"):
-        tools[name] = digest(compiler if name == "xdl" else Path(shutil.which(name)))
+    for name in ("xumi", "sta", "yosys", "yosys-abc", "iverilog", "vvp"):
+        tools[name] = digest(compiler if name == "xumi" else Path(shutil.which(name)))
     models = {}
     for corner, expected in LIBRARIES.items():
         lib = args.liberty / f"sg13g2_stdcell_{corner}.lib"

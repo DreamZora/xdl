@@ -1,13 +1,13 @@
 # 第 133 阶段保留题：只换一路谷值监测器
 
-[顶层](gauges.xdl)有左右两路相同的 [probe](probe.xdl)，各自调用同一特化的 [valley](valley.xdl)。
+[顶层](gauges.xum)有左右两路相同的 [probe](probe.xum)，各自调用同一特化的 [valley](valley.xum)。
 输入、使能和输出分开，共用停顿与同步高复位。每路在复位时输出零，随后保存未停顿且本路使能时收到的最小负值。
 [外部实现](sensor.sv)使用另一套端口名和最高位下标；[清单](ip.toml)只读叶实例参数 `BITS`，从中减一，顶层没有这份重复配置。
 
 在仓库根复跑，需 Python 3.10+ 作为宿主验收器、Yosys、Icarus 和 vvp：
 
 ```sh
-python3 experiments/stage133/hold/check.py target/release/xdl
+python3 experiments/stage133/hold/check.py target/release/xumi
 ```
 
 [独立参考](check.py)收集自复位以来接受的带符号样本，取它们与零的最小值，再按位型比较每拍沿后以及首次复位以后的沿前。
@@ -28,8 +28,8 @@ python3 experiments/stage133/hold/check.py target/release/xdl
 
 ## 冻结候选结果
 
-[预登记](../../through136/README.md)后，详细输入、注错和判据在独立会话隔离冻结。首次执行使用 `dadd5945` 的 `rtl_ip`、共用进程驱动与 `ff648c7f` 的向量模块，程序为 `target/debug/xdl`；工具为 Yosys 0.52、Icarus 12.0、Python 3.14.4。验收器先从 PATH 解析三项外部工具，再显式把路径传给命令。
+[预登记](../../through136/README.md)后，详细输入、注错和判据在独立会话隔离冻结。首次执行使用 `dadd5945` 的 `rtl_ip`、共用进程驱动与 `ff648c7f` 的向量模块，程序为 `target/debug/xumi`；工具为 Yosys 0.52、Icarus 12.0、Python 3.14.4。验收器先从 PATH 解析三项外部工具，再显式把路径传给命令。
 
-- 四组均通过。XDL、原始 RTL 和综合结果各核对 288 个沿后、284 个沿前时刻。独立测试台重读交付文件，正常及钳零接法分别通过相同数量的观察。
+- 四组均通过。Xumi、原始 RTL 和综合结果各核对 288 个沿后、284 个沿前时刻。独立测试台重读交付文件，正常及钳零接法分别通过相同数量的观察。
 - 上表三处首差的视图、拍号、相位、引脚和位型全部符合预期。其余四项依次报 `E_LOCK`、`E_PORT`、`E_PARAM`、`E_PORT`。恢复后原锁通过。无模型只返回 `inspected`。
 - 5 位右路替换前后均有 10 位触发器，组合单元从 57 增至 59。这里比较的是两路合计的通用综合结果，没有器件布线或物理时序结论。

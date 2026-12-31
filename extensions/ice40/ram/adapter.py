@@ -1,7 +1,7 @@
 """Select HX1K single-block memory mapping or the explicit logic control."""
 from pathlib import Path
 
-from xdl_tools.mapping.__main__ import main as mapping
+from xumi_tools.mapping.__main__ import main as mapping
 
 
 if __name__ == "__main__":

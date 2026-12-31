@@ -25,18 +25,18 @@
 
 ```sh
 set -eu
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 LLVM_CONFIG=llvm-config-21 RUSTFLAGS="-C target-feature=+crt-static" \
   CARGO_PROFILE_RELEASE_STRIP=symbols cargo build --locked --release \
-  --features llvm-orc --bin xdl --target x86_64-unknown-linux-gnu \
+  --features llvm-orc --bin xumi --target x86_64-unknown-linux-gnu \
   --target-dir target/static-orc
-xdl=target/release/xdl
-jit=target/static-orc/x86_64-unknown-linux-gnu/release/xdl
+xumi=target/release/xumi
+jit=target/static-orc/x86_64-unknown-linux-gnu/release/xumi
 out=$(mktemp -d)
-python3 -m experiments.engineering.sampling "$xdl" "$jit" >"$out/sampling.json"
+python3 -m experiments.engineering.sampling "$xumi" "$jit" >"$out/sampling.json"
 cmp experiments/engineering/sampling.json "$out/sampling.json"
-python3 -m xdl_tools catalog check --std --compiler "$xdl"
-python3 -m experiments.iteration.standalone "$xdl" >"$out/standalone.json"
+python3 -m xumi_tools catalog check --std --compiler "$xumi"
+python3 -m experiments.iteration.standalone "$xumi" >"$out/standalone.json"
 cmp experiments/iteration/standalone.json "$out/standalone.json"
 python3 -m experiments.iteration.standalone "$jit" --static-orc
 ```

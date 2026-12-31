@@ -1,19 +1,19 @@
-# 用 xdl 检查映射后的路径和时钟关系
+# 用 xumi 检查映射后的路径和时钟关系
 
 先导出单钟设计的约束，核对板级预算；再选择目标、Liberty 与工具，实际做一次映射和时序分析。下面两条命令使用同一个 PipeAdd，第二条会在运行 OpenSTA 前核对第一条生成的 SDC。
 
 ```bash
-xdl=target/release/xdl
+xumi=target/release/xumi
 out=$(mktemp -d)
-"$xdl" timing examples/stage10/xdl.toml --export-only --out "$out/sdc"
+"$xumi" timing examples/stage10/xumi.toml --export-only --out "$out/sdc"
 
 tools=(--target extensions/ihp/sg13g2_v131_native/target.toml
        --liberty "$libs" --yosys "$(command -v yosys)"
        --abc "$(command -v yosys-abc)" --sta "$(command -v sta)")
-pipe=(timing examples/stage10/PipeAdd.xdl --timing examples/stage10/p10.xdlt
-      --timing examples/stage10/ports.xdlt)
-"$xdl" "${pipe[@]}" "${tools[@]}" --check-sdc "$out/sdc/design.sdc" --out "$out/pipe"
-"$xdl" "${pipe[@]}" "${tools[@]}" --verify-report "$out/pipe/report.json"
+pipe=(timing examples/stage10/PipeAdd.xum --timing examples/stage10/p10.xumt
+      --timing examples/stage10/ports.xumt)
+"$xumi" "${pipe[@]}" "${tools[@]}" --check-sdc "$out/sdc/design.sdc" --out "$out/pipe"
+"$xumi" "${pipe[@]}" "${tools[@]}" --verify-report "$out/pipe/report.json"
 ```
 
 - `--export-only` 不需要外部工具。状态 `not_run` 表示仅生成约束。单钟 SDC 保留原逐位最早、最晚延迟和成组负载写法。`--check-sdc` 只比较生成字节，不执行输入文件中的命令。
@@ -23,16 +23,16 @@ pipe=(timing examples/stage10/PipeAdd.xdl --timing examples/stage10/p10.xdlt
 ## 两个时钟如何选入口
 
 ```bash
-"$xdl" clockpaths examples/clocks/level.xdl --timing experiments/stage24/generated.xdlt \
+"$xumi" clockpaths examples/clocks/level.xum --timing experiments/stage24/generated.xumt \
   --relation experiments/stage24/generated.toml "${tools[@]}" --out "$out/level"
-"$xdl" timing examples/stage61/EventMeter.xdl --lib examples/stage61/Toggle.xdl \
-  --timing examples/stage63/budgets.xdlt --relation examples/stage63/reviewed.toml \
+"$xumi" timing examples/stage61/EventMeter.xum --lib examples/stage61/Toggle.xum \
+  --timing examples/stage63/budgets.xumt --relation examples/stage63/reviewed.toml \
   "${tools[@]}" --out "$out/dual"
 ```
 
-**只查两级同步链**用 `clockpaths`。需两个完整的时钟声明，不接收 I/O 预算。根据实例控制连接、同步器标记、Q/D 引脚及实际时钟极性检查每级的 min、max。按两个波形的相位和周期最大公约数复核参考沿。外接二分频必须有真实分频器及反相反馈，源时钟和目标时钟均为零相位、半占空比。这个板级假设不改变 XDL 硬件。详见[时钟关系合同](stage-24.md#时钟关系与检查范围)。
+**只查两级同步链**用 `clockpaths`。需两个完整的时钟声明，不接收 I/O 预算。根据实例控制连接、同步器标记、Q/D 引脚及实际时钟极性检查每级的 min、max。按两个波形的相位和周期最大公约数复核参考沿。外接二分频必须有真实分频器及反相反馈，源时钟和目标时钟均为零相位、半占空比。这个板级假设不改变 Xumi 硬件。详见[时钟关系合同](stage-24.md#时钟关系与检查范围)。
 
-**连同全部数据和同步复位路径一起查**用 `timing --relation`。要求两个直接上升沿主钟、完整 I/O 预算、无 RAM、锁存或异步复位。复位预算可用 `.xdlt` 或关系文件的 `[resets.端口]`，不能重复。关系 `related` 必须给出共同相位依据。两个入口都接受 `unknown` 和 `asynchronous`；后者只允许给出理由并逐一列举 `chains[].first` 的源到首级路径，不能切掉第二级或复位路径。
+**连同全部数据和同步复位路径一起查**用 `timing --relation`。要求两个直接上升沿主钟、完整 I/O 预算、无 RAM、锁存或异步复位。复位预算可用 `.xumt` 或关系文件的 `[resets.端口]`，不能重复。关系 `related` 必须给出共同相位依据。两个入口都接受 `unknown` 和 `asynchronous`；后者只允许给出理由并逐一列举 `chains[].first` 的源到首级路径，不能切掉第二级或复位路径。
 
 | 退出码 | 结果 |
 | --- | --- |
@@ -45,9 +45,9 @@ pipe=(timing examples/stage10/PipeAdd.xdl --timing examples/stage10/p10.xdlt
 
 ## 迁移和实测
 
-`timing` 可直接读工程清单，复用工程输入、已有锁及实例可见性检查，不运行工程测试。项目已有 `[target]` 时不能覆盖。早期目标如 [stage10](../examples/stage10/xdl.toml) 可直接导出；分析还需要声明模型名及摘要的目标。可像首例一样直接给顶层源码和原约束，也可在自己的工程中选择原生目标的三个配置文件并重新验锁。
+`timing` 可直接读工程清单，复用工程输入、已有锁及实例可见性检查，不运行工程测试。项目已有 `[target]` 时不能覆盖。早期目标如 [stage10](../examples/stage10/xumi.toml) 可直接导出；分析还需要声明模型名及摘要的目标。可像首例一样直接给顶层源码和原约束，也可在自己的工程中选择原生目标的三个配置文件并重新验锁。
 
-旧 Python 入口保留用于历史回放。原生入口不取 `--compiler`，工具路径和目标必须显式传入，`clockpaths` 也默认检查目标全角。报告用 `xdl-native-sta-v1`，不能与旧归档混验。历史包的硬编码模型和门脚配置移到原生目标数据；通用驱动不按厂商名分支。
+旧 Python 入口保留用于历史回放。原生入口不取 `--compiler`，工具路径和目标必须显式传入，`clockpaths` 也默认检查目标全角。报告用 `xumi-native-sta-v1`，不能与旧归档混验。历史包的硬编码模型和门脚配置移到原生目标数据；通用驱动不按厂商名分支。
 
 [无 Python 隔离复测](../experiments/stage135timing/README.md)用 Yosys 0.52、OpenSTA 2.0.17 和 SG13G2 快、典型、慢三个角。下表计数均为**每角**，违例按实际出现的角列出。
 
@@ -61,4 +61,4 @@ pipe=(timing examples/stage10/PipeAdd.xdl --timing examples/stage10/p10.xdlt
 | EventMeter | 120 / 4 | 两条跨域首级获豁免，12 个状态位和 12 个非时钟引脚单独核对 |
 | Recovery，MODE=1 | 196 / 0 | 15 个计时端口位，2 个常量，1 个未用输入；其中 uncertain 只在复位后恒零 |
 
-理想时钟的映射分析不含布线寄生、恢复移除、亚稳态或 CDC 协议证明。核对布线后的指定捕获脚和可执行模型另用 [xdl coverage](stage-135-coverage.md)。
+理想时钟的映射分析不含布线寄生、恢复移除、亚稳态或 CDC 协议证明。核对布线后的指定捕获脚和可执行模型另用 [xumi coverage](stage-135-coverage.md)。

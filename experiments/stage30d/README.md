@@ -10,10 +10,10 @@
 
 ## 结果与复测
 
-从根目录用 Python 3.11+、Rust release、Yosys 0.52 及 [SG13G2 模型与 OpenSTA 2.0.17](../../docs/stage-15.md) 复查。XDL 的硬件输出与约束不变。
+从根目录用 Python 3.11+、Rust release、Yosys 0.52 及 [SG13G2 模型与 OpenSTA 2.0.17](../../docs/stage-15.md) 复查。Xumi 的硬件输出与约束不变。
 
 ```sh
-export XDL_COMPILER=target/release/xdl XDL_LIBERTY="$libs"
+export XUMI_COMPILER=target/release/xumi XUMI_LIBERTY="$libs"
 for suite in stage30d stage15 stage24 resource_checks logical_project; do
     python3 -m unittest discover -s "experiments/$suite" -t . || exit 1
 done

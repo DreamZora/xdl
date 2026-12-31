@@ -1,28 +1,28 @@
 # 门控行扫描与过温启动
 
-从仓库根运行。只需本次构建的 `xdl` 和同名的 XDL、JSONL 文件：
+从仓库根运行。只需本次构建的 `xumi` 和同名的 Xumi、JSONL 文件：
 
 ```sh
 d=experiments/stage127
-x=target/release/xdl
-"$x" "$d/line_scan.xdl" --emit verification
-"$x" "$d/line_scan.xdl" --verify --sim "$d/line_scan.jsonl"
-"$x" "$d/blower.xdl" --verify --sim "$d/blower.jsonl"
+x=target/release/xumi
+"$x" "$d/line_scan.xum" --emit verification
+"$x" "$d/line_scan.xum" --verify --sim "$d/line_scan.jsonl"
+"$x" "$d/blower.xum" --verify --sim "$d/blower.jsonl"
 ```
 
-[行扫描](line_scan.xdl)的第 2 拍接收读数 5，第 3 拍暂停，第 4 拍接收 12，**第 5 拍沿前应读到 5**。历史只数 `run=1` 的拍；停顿稳定性却要在每拍检查，所以 `held` 放在没有 `enable` 的块中。沿后另查 `captured` 是否刚刚捕获输入。第 8 拍即使暂停也要清空整行。
+[行扫描](line_scan.xum)的第 2 拍接收读数 5，第 3 拍暂停，第 4 拍接收 12，**第 5 拍沿前应读到 5**。历史只数 `run=1` 的拍；停顿稳定性却要在每拍检查，所以 `held` 放在没有 `enable` 的块中。沿后另查 `captured` 是否刚刚捕获输入。第 8 拍即使暂停也要清空整行。
 
-[风扇](blower.xdl)的第 2 拍有过温请求，第 3 拍不计时，第 4、5 拍继续请求。第 5 拍沿前已经转动，同时满足三次请求。这里一次启动足以响应多个告警；需要逐笔交付时不能用这样的期限检查。停机取消旧请求；供电丢失则应报告前提不成立，故 `enable(tick | !power)` 让停顿期间的掉电仍能被采样。
+[风扇](blower.xum)的第 2 拍有过温请求，第 3 拍不计时，第 4、5 拍继续请求。第 5 拍沿前已经转动，同时满足三次请求。这里一次启动足以响应多个告警；需要逐笔交付时不能用这样的期限检查。停机取消旧请求；供电丢失则应报告前提不成立，故 `enable(tick | !power)` 让停顿期间的掉电仍能被采样。
 
-要看一次实际失败，把 [风扇](blower.xdl)复制到临时目录，将 `spinning | pending` 改成 `spinning & pending`。用同一份 [13 拍输入](blower.jsonl) 重跑修改版，首错应为 `spinup`、`trigger=2`、`row=5`、`phase=before`、`fan=0`。把报告中 `replay` 的每个对象单独写一行，替换原激励即可重放。只给前四拍时两次请求都还未到期，结果应为 `truncated`。
+要看一次实际失败，把 [风扇](blower.xum)复制到临时目录，将 `spinning | pending` 改成 `spinning & pending`。用同一份 [13 拍输入](blower.jsonl) 重跑修改版，首错应为 `spinup`、`trigger=2`、`row=5`、`phase=before`、`fan=0`。把报告中 `replay` 的每个对象单独写一行，替换原激励即可重放。只给前四拍时两次请求都还未到期，结果应为 `truncated`。
 
 ## 从独立预期复测
 
 ```sh
-python3 -m experiments.stage127 target/release/xdl
+python3 -m experiments.stage127 target/release/xumi
 ```
 
-[验收驱动](__main__.py)在宿主端使用 Python 3.11+、Linux x86-64 的 bubblewrap、Yosys、Icarus Verilog 和 vvp。`xdl` 每次都在[独立命名空间](../iteration/standalone.py)内运行：只读挂载候选程序、基础运行库和临时工程，清空环境，通过标准输入提供激励。外部综合与引脚回放在宿主运行，使用隔离程序实际导出的文本。
+[验收驱动](__main__.py)在宿主端使用 Python 3.11+、Linux x86-64 的 bubblewrap、Yosys、Icarus Verilog 和 vvp。`xumi` 每次都在[独立命名空间](../iteration/standalone.py)内运行：只读挂载候选程序、基础运行库和临时工程，清空环境，通过标准输入提供激励。外部综合与引脚回放在宿主运行，使用隔离程序实际导出的文本。
 
 - 行扫描按累计使能次数索引整行，穷举 31×31 组合法相邻读数，中间暂停一拍。另在未复位的显式时钟上检查未知；码 31 表示传感器断开，故障版同时把捕获值改为零，要求在同一拍看到 `assume` 和 `assert` 各自的失败。
 - 风扇按首个请求后已经过的使能周期判断预充和转动。穷举连续四拍的 `tick` 与 `hot` 组合，再送两个使能周期。分别截断、停机、复位、关闭电源，并保持无需求，核对 `spinup` 规则本身的结果。
@@ -30,7 +30,7 @@ python3 -m experiments.stage127 target/release/xdl
 
 ## 同一候选的结果
 
-使用本次开发版 `target/debug/xdl`、Yosys 0.52 和 Icarus Verilog 12.0。两个工程的硬件 IR 与四种导出在加入验证块前后逐字节相同，四种路径的引脚回放和综合成本也分别一致。
+使用本次开发版 `target/debug/xumi`、Yosys 0.52 和 Icarus Verilog 12.0。两个工程的硬件 IR 与四种导出在加入验证块前后逐字节相同，四种路径的引脚回放和综合成本也分别一致。
 
 | 设计 | 拍数 | 每条路径核对的沿前及沿后时刻 | 触发器 | 组合单元 | 最大级数 |
 | --- | ---: | ---: | ---: | ---: | ---: |

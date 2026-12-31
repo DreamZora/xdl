@@ -2,8 +2,8 @@
 from pathlib import Path
 import re
 
-from xdl_tools.coverage import require
-from xdl_tools.project.manifest import digest, encoded
+from xumi_tools.coverage import require
+from xumi_tools.project.manifest import digest, encoded
 from ..stage36a.oracle import FULL, image
 from ..stage60ram.__main__ import run
 from ..stage66replay import packed

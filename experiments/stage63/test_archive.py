@@ -3,7 +3,7 @@ from collections import Counter
 from pathlib import Path
 import unittest
 
-from xdl_tools.extensions import resolve
+from xumi_tools.extensions import resolve
 from .__main__ import CORNERS, HERE, PKG, fingerprint, read
 
 

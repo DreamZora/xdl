@@ -1,6 +1,6 @@
 # 同一访问合同下如何选择存储实现
 
-基线 `18f0c1b2`。原命令 `xdl memory generate` 直接按指定策略生成表。新命令先对同一批地址、数据和掩码比较不同调度，再让调用方显式选定实现和锁。拒绝不相容的合同，拒绝过期、残缺或被手改的交付物，不能因一个表格写着“有硬宏”而认定模型通过。
+基线 `18f0c1b2`。原命令 `xumi memory generate` 直接按指定策略生成表。新命令先对同一批地址、数据和掩码比较不同调度，再让调用方显式选定实现和锁。拒绝不相容的合同，拒绝过期、残缺或被手改的交付物，不能因一个表格写着“有硬宏”而认定模型通过。
 
 ## 验收判据
 
@@ -13,7 +13,7 @@
 从仓库根运行；`memory select` 中的 `--requests` 指向独立输入，每行给一批逻辑请求，不需要 Python 或外部 EDA。先看两个负载的 `fastest_on_trace`，只有显式给定策略时才会生成文件。各项限制及资源口径见[选择说明](../../docs/stage-149.md)。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage149/device
 work=$(mktemp -d)
 "$x" memory select "$d/capture.toml" --requests "$d/sparse.jsonl"
@@ -21,7 +21,7 @@ set -- memory select "$d/capture.toml" --requests "$d/dense.jsonl"
 "$x" "$@"
 "$x" "$@" --select banked --out "$work/chosen"
 "$x" "$@" --select banked --out "$work/chosen" --check
-"$x" memory "$work/chosen/capture.xdl" --check "$work/chosen/capture.json"
+"$x" memory "$work/chosen/capture.xum" --check "$work/chosen/capture.json"
 ```
 
 从同一目录用宿主 Python 3.11+、Linux 用户命名空间、bubblewrap 及 readelf 核对无 Python 的程序交付。最后一条另需 Yosys、ABC、Icarus 和 vvp。将 `jit` 设为带静态 LLVM 的程序。隔离检查对比两组的全部三种策略，拒绝 45 拍上限和改动过的写入数据，恢复后再交付与回放。

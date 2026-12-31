@@ -6,9 +6,9 @@
 
 ```sh
 cargo build --release --locked
-bin=target/release/xdl
-"$bin" examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 --sim examples/blink/short.jsonl --batch-size 4
-"$bin" examples/clocks/level.xdl --events examples/clocks/level.jsonl --batch-size 16
+bin=target/release/xumi
+"$bin" examples/blink/next.xum -P CLK_HZ=18 -P BLINK_HZ=3 --sim examples/blink/short.jsonl --batch-size 4
+"$bin" examples/clocks/level.xum --events examples/clocks/level.jsonl --batch-size 16
 ```
 
 - **AI 逐步调试**用 `--sim -` 或 `--events -`。不指定批量大小或指定 1 时，每个成功样本立即返回一行。读到结果才能决定下一拍输入的客户端必须保留此行为。`--session` 仍是构建会话，常驻编辑后重仿真安排在 7d.2e。

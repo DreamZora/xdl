@@ -1,5 +1,0 @@
-library stream {
-    export gather from "gather.xdl"
-    export scatter from "scatter.xdl"
-    export crossing from "crossing.xdl"
-}

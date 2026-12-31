@@ -7,8 +7,8 @@ from math import ceil
 import re
 from statistics import median
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest, encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import digest, encoded
 from . import FORMAL, STEPS, VERSIONS, fixture, inputs, schedule, sha, validate, wire
 
 

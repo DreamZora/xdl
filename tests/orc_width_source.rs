@@ -1,7 +1,7 @@
 #![cfg(feature = "llvm-orc")]
 //! A child can keep its full carry. Losing it must point to the child source.
 use std::collections::BTreeMap;
-use xdl::project::Project;
+use xumi::project::Project;
 
 #[test]
 fn wide_child_keeps_source_and_instance_when_the_plan_is_shared() {
@@ -11,21 +11,21 @@ fn wide_child_keeps_source_and_instance_when_the_plan_is_shared() {
 }";
     let files = BTreeMap::from([
         (
-            "top.xdl".into(),
+            "top.xum".into(),
             "module Top(in x:uint[128],out y:bit) {inst c = Mid(x=x) drive y = c.y}".into(),
         ),
         (
-            "mid.xdl".into(),
+            "mid.xum".into(),
             "module Mid(in x:uint[128],out y:bit) {inst d = Leaf(x=x) drive y = d.y}".into(),
         ),
-        ("leaf.xdl".into(), leaf.into()),
+        ("leaf.xum".into(), leaf.into()),
     ]);
     let mut broken = files.clone();
-    broken.insert("leaf.xdl".into(), leaf.replace("+&", "+%"));
+    broken.insert("leaf.xum".into(), leaf.replace("+&", "+%"));
     let mut project = Project::default();
     for cached in [false, true] {
         let build = project
-            .build(&files, "top.xdl", &Default::default())
+            .build(&files, "top.xum", &Default::default())
             .unwrap();
         let plan = build.simulation_plan().unwrap();
         assert_eq!(plan.has_orc(), cached);
@@ -40,11 +40,11 @@ fn wide_child_keeps_source_and_instance_when_the_plan_is_shared() {
             assert_eq!(events.event(&row).unwrap()["y"], Some(carry.into()));
         }
         let e = project
-            .build(&broken, "top.xdl", &Default::default())
+            .build(&broken, "top.xum", &Default::default())
             .err()
             .unwrap();
         assert_eq!(e.code, "E_RANGE");
-        assert_eq!(e.source.as_deref(), Some("leaf.xdl"));
+        assert_eq!(e.source.as_deref(), Some("leaf.xum"));
         assert_eq!((e.at.line, e.at.column), (3, 15));
         let context = e.context.unwrap();
         assert_eq!(context.instance.as_deref(), Some("Top.c.d"));

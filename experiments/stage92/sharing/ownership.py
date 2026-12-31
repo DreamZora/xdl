@@ -1,4 +1,4 @@
-"""Compare joint and independent requirements using only existing XDL mechanisms."""
+"""Compare joint and independent requirements using only existing Xumi mechanisms."""
 import argparse
 import json
 from pathlib import Path
@@ -67,8 +67,8 @@ def private_range(root, compiler):
     prepare(original, "monitor", False)
     copytree(original, private)
     folder = (private / BAND).parent
-    replace(folder / "devices.xdl", "}", '    private InRange from "InRange.xdl"\n}')
-    helper = folder / "InRange.xdl"
+    replace(folder / "devices.xum", "}", '    private InRange from "InRange.xum"\n}')
+    helper = folder / "InRange.xum"
     helper.write_text("""module InRange[W:pos=3](in x:uint[W], in lower:uint[W], in upper:uint[W], out yes:bit) {
     drive yes=(x>=lower) & (x<upper)
 }
@@ -94,8 +94,8 @@ def pipeline(root, compiler):
     for d in (plain, fields):
         copytree(FIXTURE, d)
     wrappers = HERE.parent / "wrappers"
-    copyfile(wrappers / "merged/Top.xdl", fields / TOP)
-    copyfile(wrappers / "fields/Register.xdl", fields / REG)
+    copyfile(wrappers / "merged/Top.xum", fields / TOP)
+    copyfile(wrappers / "fields/Register.xum", fields / REG)
     # Retain the bank instance and the original clock and reset boundary.
     (fields / STAGE).write_text("""import parts.regbank as R
 module Stage[W:pos=3](in clk:clock, in rst:bit,
@@ -120,7 +120,7 @@ module Stage[W:pos=3](in clk:clock, in rst:bit,
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     compiler = parser.parse_args().compiler.resolve(strict=True)
     with TemporaryDirectory() as tmp:
         for case in (endpoint, private_range, pipeline):

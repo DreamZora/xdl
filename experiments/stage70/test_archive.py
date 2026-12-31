@@ -3,7 +3,7 @@ from hashlib import sha256
 import json
 from unittest import TestCase
 
-from xdl_tools.project.manifest import digest
+from xumi_tools.project.manifest import digest
 from ..ram_evidence import approved_package
 from ..stage60ram import MODEL
 from . import CASES, HERE, check_forward, checksum, reference_report, schedule

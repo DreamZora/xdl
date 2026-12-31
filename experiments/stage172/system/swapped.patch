@@ -1,5 +1,5 @@
---- sampler.xdl.in
-+++ sampler.xdl.in
+--- sampler.xum.in
++++ sampler.xum.in
 @@ -35 +35 @@
 -            header = cat(channel_a, commands.dst.data), reading = temp,
 +            header = cat(channel_a, commands.dst.data), reading = volts,

@@ -5,12 +5,12 @@
 
 ## 复算与重放
 
-宿主按[四语台架](../paired_hdl/README.md)准备离线前端、Linux bubblewrap、Python、Icarus、vvp 和 Yosys。复算不调用编译器。在临时副本上操作，`x` 指向上述普通解包程序：
+宿主按[四语台架](../paired_hdl/README.md)准备离线前端、Linux bubblewrap、Python、Icarus、vvp 和 Yosys。复算不调用编译器。复算保留 `xdl` 列名和全部原始计数。完整还原历史测试请检出 `7eaade15` 并使用报告指定的程序。以下从固定修订取出作答；使用当前 `xumi` 重放时，`x` 指向新的解包程序，起点仅变更文件扩展名，结果不计作新一轮横向比较。
 
 ```sh
 d=experiments/stage172
 out=$(mktemp -d)
-cp -R "$d/answers" "$out/"
+git archive 7eaade1561958400400f575d9ec6ba538c078b1ab2cece05d7929679ddc88bf1:"$d" answers | tar xf - -C "$out"
 python3 -B -m experiments.paired_hdl.report "$out/answers"
 cmp "$out/answers/samples.csv" "$d/answers/samples.csv"
 cmp "$out/answers/summary.json" "$d/answers/summary.json"

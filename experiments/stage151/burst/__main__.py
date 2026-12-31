@@ -15,7 +15,7 @@ from experiments.stage143memory.hardware import hardware
 from .oracle import INS, OUTS, traffic
 
 HERE = Path(__file__).resolve().parent
-ARGS = ['store.xdl', '--library-root', 'lib', '--image', 'WORDS=words.hex']
+ARGS = ['store.xum', '--library-root', 'lib', '--image', 'WORDS=words.hex']
 LIB = 'lib/io/'
 
 
@@ -33,7 +33,7 @@ def response_faults(work, cmd, engine):
             (dict(), dict(rvalid=1, rresp=1))]:
         for pins, fault in [(dict(rst=1), 0), (offered, 0), (offered | bad, 1), (dict(), 1)]:
             rows.append(dict(inputs=idle | pins, expect=dict(violated=fault)))
-    result = run(work, [*cmd, LIB+'response_watch.xdl', '--engine', engine, '--sim', '-'],
+    result = run(work, [*cmd, LIB+'response_watch.xum', '--engine', engine, '--sim', '-'],
                  encode(rows))
     require(result[-1] == dict(engine=engine, status='ok', checked=len(rows), samples=len(rows)),
             result[-1])
@@ -41,16 +41,16 @@ def response_faults(work, cmd, engine):
 
 
 def mutations(work, cmd, engine, rows, reference):
-    target = LIB + 'target.xdl'
+    target = LIB + 'target.xum'
     faults = [
         ('read_order', target, 'prefer_new & (ra_id != rb_id)', 'prefer_new'),
         ('write_order', target, 'prefer_new & (wa_id != wb_id)', 'prefer_new'),
         ('wrong_id', target, 'from_b ? wb_id : wa_id', 'from_b ? wa_id : wb_id'),
-        ('cross_page', LIB + 'descriptor.xdl', '& in_page &', '&'),
-        ('wrong_mask', 'store.xdl', 'cat(m1, m0)', 'cat(m0, m1)'),
+        ('cross_page', LIB + 'descriptor.xum', '& in_page &', '&'),
+        ('wrong_mask', 'store.xum', 'cat(m1, m0)', 'cat(m0, m1)'),
         ('extra_write', target, 'let store = ', 'let store = (!wa & !wb & wvalid) | '),
     ]
-    base = dict(version=1, engine=engine, top='store.xdl', library_roots=['lib'],
+    base = dict(version=1, engine=engine, top='store.xum', library_roots=['lib'],
                 images=dict(WORDS='words.hex'), sim='vectors.jsonl')
     expected = trace(rows, 'sim', engine)
     requests = [base]
@@ -103,7 +103,7 @@ def mutations(work, cmd, engine, rows, reference):
 
 def check(work, compiler, jit, simulate_only):
     rows, result = traffic()
-    for name in ('store.xdl', 'words.hex', 'short.jsonl'):
+    for name in ('store.xum', 'words.hex', 'short.jsonl'):
         copyfile(HERE/name, work/name)
     copytree(HERE/'lib', work/'lib')
     require(list(map(json.loads, (HERE/'short.jsonl').read_text().splitlines())) == rows[:13],
@@ -114,7 +114,7 @@ def check(work, compiler, jit, simulate_only):
         if exe is None:
             continue
         cmd = sandbox(exe, work)
-        bad = run(work, [*cmd, 'store.xdl', '--image', 'WORDS=words.hex'], '', 1, 'E_IMPORT')
+        bad = run(work, [*cmd, 'store.xum', '--image', 'WORDS=words.hex'], '', 1, 'E_IMPORT')
         require(not bad, 'unbound output')
         act = run(work, [*cmd, *ARGS, '--sim', 'short.jsonl', '--engine', engine], '')
         compare(act, trace(rows[:13], 'sim', engine))
@@ -129,7 +129,7 @@ def check(work, compiler, jit, simulate_only):
                 seen = row.get(key, {})
                 points.append((dict(row['inputs'], clk=high),
                                {k: word(v, OUTS[k]) for k, v in seen.items()}))
-        case = Case('store', 'store', (HERE/'store.xdl').read_text(), INS, OUTS, {}, points, {})
+        case = Case('store', 'store', (HERE/'store.xum').read_text(), INS, OUTS, {}, points, {})
         result['hardware'] = hardware(work, [compiler, *ARGS], case)
     return result
 

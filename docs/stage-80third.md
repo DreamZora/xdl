@@ -6,8 +6,8 @@
 
 按[第一轮的后三轮合同](../experiments/stage80select/README.md#后三轮的进入条件)分开验证两个组件。[第二轮](stage-80second.md)的 Lane32 与 Cordic 不计入这里的独立样本。未参与候选设计的代理先封存[两个独立顶层、判据和故障表](../experiments/stage80third/README.md)（`1a53e0e8`），再编写替换和回放（`8a81fd3d`）。设计者没有收到待测题目。封存时对偶实现 `4d8257c6` 已冻结，按摘要复制入口模块和私有 `IndexValid`，无需改语义。此前公开的是通用判据，这两项具体题目在冻结后才形成。按[四轮验证的时间要求](circuit-validation.md#四轮验证与收录条件)，这里不能补计为候选提出前已有独立题目登记。
 
-- [PadCheck](../experiments/stage80third/PadCheck.xdl) 只换 `XMux(5,11)`。夹具编号选择 11 个触点的标称值，异或实测值后输出差异，另用编号有效性与采样脉冲决定是否计入比较。合法零标称和非法编号可能给出相同差异，是否计入仍须区分。
-- [AlarmBank](../experiments/stage80third/AlarmBank.xdl) 只换 `XOneHotDecode(11)`。独热向量与使能相与，再合入外部待处理位图。非法编号单独报警。合法但被屏蔽的编号即使没有置位也不能报警。
+- [PadCheck](../experiments/stage80third/PadCheck.xum) 只换 `XMux(5,11)`。夹具编号选择 11 个触点的标称值，异或实测值后输出差异，另用编号有效性与采样脉冲决定是否计入比较。合法零标称和非法编号可能给出相同差异，是否计入仍须区分。
+- [AlarmBank](../experiments/stage80third/AlarmBank.xum) 只换 `XOneHotDecode(11)`。独热向量与使能相与，再合入外部待处理位图。非法编号单独报警。合法但被屏蔽的编号即使没有置位也不能报警。
 
 两个顶层均为零拍组合电路，外部保存输入状态。显式解、原库、候选逐项核验端口、实例、参数、实际来源、软件首差和硬件。原库与候选间仅切换显式导入，数据和独热向量仍由同一 RC2 模块提供。[实测归档](../experiments/stage80third/results.json) `dd68e455` 使用 RC2 `4332b874` 解包的静态程序 `d3f70c13` 和同版 ORC `7524e2f6`。软件分别核对实际引擎。硬件使用 Yosys 0.52 和 Icarus 12.0。
 

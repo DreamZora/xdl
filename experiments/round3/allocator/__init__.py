@@ -2,7 +2,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-SOURCE = ROOT / "Allocator.xdl"
+SOURCE = ROOT / "Allocator.xum"
 
 
 class Case:

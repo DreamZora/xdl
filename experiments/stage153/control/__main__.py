@@ -16,8 +16,8 @@ OUTPUTS = dict(ack=1, owner=1, fault=1, value=4)
 
 
 def command(exe, size, external=False):
-    target = 'ip/head_counter.xdl' if external else 'head_counter.xdl'
-    return [exe, 'control.xdl', '--lib', 'bucket.xdl', '--lib', 'grant.xdl',
+    target = 'ip/head_counter.xum' if external else 'head_counter.xum'
+    return [exe, 'control.xum', '--lib', 'bucket.xum', '--lib', 'grant.xum',
             '--lib', target, '-P', f'N={size}']
 
 
@@ -44,7 +44,7 @@ def inventory(work, cmd, n, external):
     require(direct == expected, direct)
     wrapper = ir['head_counter']
     if external:
-        require(wrapper['source'] == 'ip/head_counter.xdl' and not wrapper.get('instances'), wrapper)
+        require(wrapper['source'] == 'ip/head_counter.xum' and not wrapper.get('instances'), wrapper)
     else:
         require(wrapper['instances']['count']['definition'] == 'bucket', wrapper)
     bits = {key: sum(s['width'] for s in item['signals'].values() if s['role'] == 'register')
@@ -65,14 +65,14 @@ def design(work, name, n, rows):
             if phase in row:
                 expected = {k: word(row[phase][k], w) for k, w in OUTPUTS.items()}
                 levels.append((dict(clk=clk, **row['inputs']), expected))
-    return Case(name, 'control', (work/'control.xdl').read_text(), inputs, OUTPUTS, {'N': n}, levels, {})
+    return Case(name, 'control', (work/'control.xum').read_text(), inputs, OUTPUTS, {'N': n}, levels, {})
 
 
 def edits(work, exe):
     cmd = [*command(exe, 3), '--sim', 'default.jsonl']
     for file, original, broken, bad in (
-            ('bucket.xdl', 'count +% step_in', 'count -% step_in', 7),
-            ('control.xdl', 'hit[0], step_in = delta', 'hit[0], step_in = inc_a', 3)):
+            ('bucket.xum', 'count +% step_in', 'count -% step_in', 7),
+            ('control.xum', 'hit[0], step_in = delta', 'hit[0], step_in = inc_a', 3)):
         path = work/file
         src = path.read_text()
         require(src.count(original) == 1, file)
@@ -141,7 +141,7 @@ def main():
     exe = options.compiler.resolve(strict=True)
     with TemporaryDirectory() as temp:
         work = Path(temp)
-        for source in HERE.glob('*.xdl'):
+        for source in HERE.glob('*.xum'):
             shutil.copy(source, work)
         shutil.copytree(HERE/'ip', work/'ip')
         for name, n in list(SIZES.items()) + [('external', 3)]:

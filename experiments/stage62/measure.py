@@ -6,15 +6,15 @@ import json
 import os
 import re
 from pathlib import Path
-from shutil import copyfile
 from statistics import median
 import subprocess
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
 from experiments.legacy_release import ROOT as V1
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage33b.__main__ import digest
+from ..stage52.fixtures import copy_source
 from ..stage54perf.__main__ import host
 from . import EDITS, FORMS, LIB, ORDER, ROOT, STEPS, inputs, request
 
@@ -38,15 +38,14 @@ def manifest():
 def base(task, form, folder):
     folder.mkdir()
     top, *extra = inputs(task, form)
-    path = folder / top.name
-    copyfile(top, path)
+    path = copy_source(top, folder)
     for source in extra:
         if source == LIB:
             (folder / "std").mkdir()
             for f in [source, *members()]:
-                copyfile(f, folder / "std" / f.name)
+                copy_source(f, folder / "std")
         else:
-            copyfile(source, folder / source.name)
+            copy_source(source, folder)
     text = path.read_text()
     before, after = EDITS[task]
     require(text.count(before) == 1, f"{task}: invalid edit")
@@ -157,7 +156,7 @@ def collect(compiler, root, cpu, rounds):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", default="target/release/xdl", type=Path)
+    cli.add_argument("--compiler", default="target/release/xumi", type=Path)
     cli.add_argument("--rounds", type=int, default=60)
     cli.add_argument("--cpu", type=int, required=True)
     cli.add_argument("--out", type=Path, required=True)

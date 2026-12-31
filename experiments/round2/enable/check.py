@@ -12,7 +12,7 @@ from ...stage5.runner import edit
 from ...stage7a.runner import invoke, success
 from .cases import FIRST, ROOT, VECTORS, inputs
 
-LIB = Path(__file__).with_name("WordEnable.xdl")
+LIB = Path(__file__).with_name("WordEnable.xum")
 # Preserve reset and clear priority at the call site.
 # width, state, enable, data expression, explicit RHS, replacement RHS
 WORDS = {
@@ -40,9 +40,9 @@ def faults(top, component):
     bad = "(enable | (count == 0))" if top == "Counter" else "1"
     old = f"en = {enable}," if component else f"{enable} ? {data} : {state}"
     new = f"en = {bad}," if component else f"{bad} ? {data} : {state}"
-    tests = {name: (top + ".xdl", old, new, FIRST[top][name])}
+    tests = {name: (top + ".xum", old, new, FIRST[top][name])}
     if top == "Fir5":
-        tests["miss_clear"] = ("Fir5.xdl", "next d1 = clear ? 0", "next d1 = clear ? d1",
+        tests["miss_clear"] = ("Fir5.xum", "next d1 = clear ? 0", "next d1 = clear ? d1",
                                FIRST[top]["miss_clear"])
     return tests
 
@@ -51,7 +51,7 @@ def prepare(directory, top, component):
     original, rows = inputs(top)
     filename, *libs = original.SOURCES
     libs = [ROOT / source for source in libs]
-    path = directory / f"{top}.xdl"
+    path = directory / f"{top}.xum"
     text = (ROOT / filename).read_text()
     graph = {k: dict(v) for k, v in original.GRAPH.items()}
     if component:
@@ -80,8 +80,8 @@ def wrong_width(spec, binary):
         caller.write_text(edit(caller.read_text(), "WordEnable[W = W]", "WordEnable[W = 3]"))
         proc = invoke(work, command, "--emit", "netmap")
         if (proc.returncode != 1 or not re.match(
-                r"Counter\.xdl:7:\d+: E_TYPE: expected Uint\(3\), got Uint\(4\) for hold.data "
-                r"at WordEnable\.xdl:2:20 binding Counter.hold to WordEnable\$W\$3 ", proc.stderr)):
+                r"Counter\.xum:7:\d+: E_TYPE: expected Uint\(3\), got Uint\(4\) for hold.data "
+                r"at WordEnable\.xum:2:20 binding Counter.hold to WordEnable\$W\$3 ", proc.stderr)):
             raise ValueError(f"wrong width should identify both call and formal: {proc.stderr}")
         return proc.stderr.strip()
 

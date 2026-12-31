@@ -66,7 +66,7 @@ def compare(exe, library):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--library-root", type=Path, help="complete root for the final comparison")
     parser.add_argument("--save", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()

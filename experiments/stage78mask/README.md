@@ -1,6 +1,6 @@
 # F47　掩码覆盖与未知值
 
-[旧文件](before/XMaskMerge.xdl)来自 `ef9672ee`，仅用来复核历史证据。用同一静态 RC1 程序运行[最小复现](../stage78lang/Masked.xdl)，分别给包内和当前库根。首事件旧值 X，写入 1，掩码 1。旧实现的合并值为 X，应为 1。变化标志无法确定，仍为 X。
+[旧文件](before/XMaskMerge.xum)来自 `ef9672ee`，仅用来复核历史证据。用同一静态 RC1 程序运行[最小复现](../stage78lang/Masked.xum)，分别给包内和当前库根。首事件旧值 X，写入 1，掩码 1。旧实现的合并值为 X，应为 1。变化标志无法确定，仍为 X。
 
 ```sh
 kit=target/deliver/rc/dist/kit
@@ -19,7 +19,7 @@ cmp target/mask.json experiments/stage78mask/results.json
 python3 -m unittest discover -s experiments/stage78mask -t .
 ```
 
-[记录](results.json)按 prior、replacement、mask 输入及 merged、changed 输出排序。解释器从未复位的[寄存器](Unknown.xdl)取得 X，双 RTL 和经 Yosys 0.52 转写的两级 RTLIL 直接驱动 0、1、X。每种输出分别在通用综合前后用 Icarus 12.0 重放。逐种枚举所有可能的二态补全，每个输出只有在所有补全一致时才判为已知。旧版九路均只在 `x01`、`x11` 错误。修正后九路各 27 组一致，包括未知掩码两侧都为 1 的情形。ORC 仅用于下文的已知输入。
+[记录](results.json)按 prior、replacement、mask 输入及 merged、changed 输出排序。解释器从未复位的[寄存器](Unknown.xum)取得 X，双 RTL 和经 Yosys 0.52 转写的两级 RTLIL 直接驱动 0、1、X。每种输出分别在通用综合前后用 Icarus 12.0 重放。逐种枚举所有可能的二态补全，每个输出只有在所有补全一致时才判为已知。旧版九路均只在 `x01`、`x11` 错误。修正后九路各 27 组一致，包括未知掩码两侧都为 1 的情形。ORC 仅用于下文的已知输入。
 
 合并改用按位选择。保留旧值的条件为掩码清零或新位为 1，写入的 1 另由新值与掩码提供。这样两侧同为 1 时不依赖掩码，变化标志仍由选中位差异决定。无需改变硬件 IR 或引入特殊库语义。
 

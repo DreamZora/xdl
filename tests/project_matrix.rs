@@ -6,7 +6,7 @@ use std::process::Command;
 
 const MANIFEST: &str = r#"version = 1
 top = "root"
-source = "root.xdl"
+source = "root.xum"
 params = { B = 4 }
 tests = { step = "first.jsonl" }
 
@@ -20,7 +20,7 @@ tests = { step = "wide.jsonl" }
 
 [[config]]
 name = "alternate"
-source = "right.xdl"
+source = "right.xum"
 tests = { step = "first.jsonl" }
 "#;
 
@@ -28,15 +28,15 @@ struct Fixture(PathBuf);
 impl Fixture {
     fn new(name: &str) -> Self {
         let tmp =
-            Self(std::env::temp_dir().join(format!("xdl matrix {name} {}", std::process::id())));
+            Self(std::env::temp_dir().join(format!("xumi matrix {name} {}", std::process::id())));
         fs::create_dir(&tmp.0).unwrap();
-        tmp.write("xdl.toml", MANIFEST);
+        tmp.write("xumi.toml", MANIFEST);
         tmp.write(
-            "root.xdl",
+            "root.xum",
             "module root[B:pos=1](in a:uint[B], out q:uint[B]) {drive q=a}",
         );
         tmp.write(
-            "right.xdl",
+            "right.xum",
             "module root[B:pos=1](in a:uint[B], out q:uint[B]) {drive q=a ^ 0}",
         );
         tmp.write("first.jsonl", r#"{"inputs":{"a":7},"expect":{"q":7}}"#);
@@ -48,10 +48,10 @@ impl Fixture {
         fs::write(self.0.join(name), data).unwrap();
     }
     fn run(&self, args: &[&str], code: Option<&str>) -> Value {
-        let result = Command::new(env!("CARGO_BIN_EXE_xdl"))
+        let result = Command::new(env!("CARGO_BIN_EXE_xumi"))
             .env_clear()
             .current_dir(&self.0)
-            .args(["project", "xdl.toml"])
+            .args(["project", "xumi.toml"])
             .args(args)
             .output()
             .unwrap();
@@ -96,9 +96,9 @@ fn changes_are_scoped_to_the_effective_selection_and_failures_preserve_history()
     let cache = w.0.join("cache");
     let history = cache.join("matrix.json");
     let old = fs::read(&history).unwrap();
-    w.write("xdl.toml", &MANIFEST.replace("B = 7", "B = 9"));
+    w.write("xumi.toml", &MANIFEST.replace("B = 7", "B = 9"));
     w.write(
-        "right.xdl",
+        "right.xum",
         "module root[B:pos=1](in a:uint[B], out q:uint[B]) {drive q=a ^ 1}",
     );
     let failure = w.run(&args, Some("E_MISMATCH"));
@@ -109,7 +109,7 @@ fn changes_are_scoped_to_the_effective_selection_and_failures_preserve_history()
     assert_eq!(fs::read_dir(&cache).unwrap().count(), 4);
 
     w.write(
-        "right.xdl",
+        "right.xum",
         "module root[B:pos=1](in a:uint[B], out q:uint[B]) {drive q=a ^ 0}",
     );
     let repaired = w.run(&args, None);
@@ -128,7 +128,7 @@ fn changes_are_scoped_to_the_effective_selection_and_failures_preserve_history()
         assert_eq!(unit["sha256"], cold["units"]["@root"]["sha256"]);
         assert_eq!(unit["traces"], cold["units"]["@root"]["traces"]);
     }
-    w.write("xdl.toml", MANIFEST);
+    w.write("xumi.toml", MANIFEST);
     let restored = w.run(&args, None);
     assert_eq!(
         restored["configs"]["wide"]["units"]["@root"]["state"],
@@ -149,16 +149,16 @@ fn changes_are_scoped_to_the_effective_selection_and_failures_preserve_history()
 #[test]
 fn locked_packages_and_root_overrides_share_only_checked_results() {
     let w = Fixture::new("lock");
-    w.write("lib.xdl", "module leaf(in a:bit,out q:bit){drive q=a}");
+    w.write("lib.xum", "module leaf(in a:bit,out q:bit){drive q=a}");
     w.write(
         "lib.toml",
-        "version=1\ntop='leaf'\nsource='lib.xdl'\n[package]\nname='lib'\nversion='1.0.0'\n",
+        "version=1\ntop='leaf'\nsource='lib.xum'\n[package]\nname='lib'\nversion='1.0.0'\n",
     );
     let source = MANIFEST.replace(
         "[[config]]\nname = \"default\"",
         "[dependencies]\nlib={path='lib.toml',version='1.0.0'}\n[[config]]\nname = \"default\"",
     );
-    w.write("xdl.toml", &source);
+    w.write("xumi.toml", &source);
     w.run(&["--write-lock"], None);
     let args = ["--matrix", "--locked"];
     let good = w.run(&args, None);
@@ -167,12 +167,12 @@ fn locked_packages_and_root_overrides_share_only_checked_results() {
         "rebuilt"
     );
     assert_eq!(good["configs"]["wide"]["units"]["lib"]["state"], "reused");
-    w.write("lib.xdl", "module leaf(in a:bit,out q:bit){drive q=!a}");
+    w.write("lib.xum", "module leaf(in a:bit,out q:bit){drive q=!a}");
     let failure = w.run(&args, Some("E_LOCK"));
     assert_eq!(failure["config"], "default");
     assert_eq!(
         failure["changed"],
-        json!(["packages", "lib", "sha256", "lib.xdl"])
+        json!(["packages", "lib", "sha256", "lib.xum"])
     );
 }
 
@@ -183,14 +183,14 @@ fn invalid_and_untested_selections_do_not_pass_silently() {
     w.run(&["--matrix", "--write-lock"], Some("E_LOCK"));
     w.run(&["--config", "typo"], Some("E_CONFIG"));
     w.write(
-        "xdl.toml",
+        "xumi.toml",
         &MANIFEST.replace("name = \"wide\"", "name = \"default\""),
     );
     w.run(&["--matrix"], Some("E_CONFIG"));
-    w.write("xdl.toml", &MANIFEST.replace("step = \"wide.jsonl\"", ""));
+    w.write("xumi.toml", &MANIFEST.replace("step = \"wide.jsonl\"", ""));
     let err = w.run(&["--matrix"], Some("E_CONFIG"));
     assert_eq!(err["config"], "wide");
-    w.write("xdl.toml", MANIFEST.split("[[config]]").next().unwrap());
+    w.write("xumi.toml", MANIFEST.split("[[config]]").next().unwrap());
     w.run(&["--matrix"], Some("E_CONFIG"));
     assert_eq!(w.run(&[], None)["status"], "passed");
 }

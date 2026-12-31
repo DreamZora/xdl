@@ -1,6 +1,6 @@
 # R6b　实现前的验收约定
 
-在 [R5 多周期核基线](../../docs/stage-r5.md)上替换执行组织。新核 `examples/rv32/PipeCore32.xdl` 的模块名为 `PipeCore32`，端口与 `IrqCore32` 相同，直接复用原 `dec`、`imm`、`regs`、`alu`、`lane`、`csr` 子实例。仍为 RV32I 和原有机器态子集。以下是本次工程选定的两级流水时序。没有给 XDL 核心增加流水、总线或指令语义。
+在 [R5 多周期核基线](../../docs/stage-r5.md)上替换执行组织。新核 `examples/rv32/PipeCore32.xum` 的模块名为 `PipeCore32`，端口与 `IrqCore32` 相同，直接复用原 `dec`、`imm`、`regs`、`alu`、`lane`、`csr` 子实例。仍为 RV32I 和原有机器态子集。以下是本次工程选定的两级流水时序。没有给 Xumi 核心增加流水、总线或指令语义。
 
 ## 时钟边界
 

@@ -1,0 +1,14 @@
+version = 1
+top = "PipeAdd"
+source = "PipeAdd.xum"
+timing = ["p10.xumt", "ports.xumt"]
+
+[tests]
+# Use --events: the two rising edges before the first known sum matter.
+events = "events.jsonl"
+hold = "hold.jsonl"
+
+[target]
+device = "sg13g2.toml"
+primitive = "cells.toml"
+toolchain = "opensta.toml"

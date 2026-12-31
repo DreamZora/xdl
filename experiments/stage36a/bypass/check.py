@@ -62,30 +62,30 @@ def vectors(work, width, depth):
 
 
 def check(work, compiler):
-    old = (HERE.parent / "Ram.xdl").read_text()
+    old = (HERE.parent / "Ram.xum").read_text()
     if old.count("read_old(") != 1:
         raise ValueError("expected exactly one read port")
-    (work / "native.xdl").write_text(old.replace("read_old(", "read_new("))
-    candidate = (HERE / "Ram.xdl").read_text()
-    (work / "Ram.xdl").write_text(candidate)
-    (work / "fault.xdl").write_text(candidate.replace("re ? (hit ? mask : 0) : forwarded", "hit ? mask : 0"))
+    (work / "native.xum").write_text(old.replace("read_old(", "read_new("))
+    candidate = (HERE / "Ram.xum").read_text()
+    (work / "Ram.xum").write_text(candidate)
+    (work / "fault.xum").write_text(candidate.replace("re ? (hit ? mask : 0) : forwarded", "hit ? mask : 0"))
     for width, depth in [(16, 256), (1, 1), (8, 3), (65, 5)]:
         n = vectors(work, width, depth)
         args = ["-P", f"W={width}", "-P", f"D={depth}", "--image", "DATA=data.hex",
                 "--sim", "vectors.jsonl", "--batch-size", "256"]
-        for source in ("native.xdl", "Ram.xdl"):
+        for source in ("native.xum", "Ram.xum"):
             log = subprocess.check_output([compiler, source, *args], cwd=work, timeout=60)
             if json.loads(log.splitlines()[-1]) != dict(status="ok", checked=n, samples=n, engine="interpreter"):
                 raise ValueError(f"incomplete replay of {source}")
         print(f"W={width} D={depth} checked={n} per version")
         if width == 16:
-            job = subprocess.run([compiler, "fault.xdl", *args], cwd=work, timeout=60, capture_output=True)
+            job = subprocess.run([compiler, "fault.xum", *args], cwd=work, timeout=60, capture_output=True)
             if job.returncode != 1 or b"E_MISMATCH: sample 259 phase=after signal=q " not in job.stderr:
                 raise ValueError(f"unexpected read-disable result: {job.stderr[:300]}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     with TemporaryDirectory() as tmp:
         check(Path(tmp), parser.parse_args().compiler.resolve(strict=True))

@@ -7,10 +7,10 @@ from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 
-from xdl_tools.properties import Cover, Ordered, Stable, replay
-from xdl_tools.verify.formal import READ, run
+from xumi_tools.properties import Cover, Ordered, Stable, replay
+from xumi_tools.verify.formal import READ, run
 
-from .answers import explicit, property
+from experiments.stage109.hold.monitors import monitors
 from .grade import check_pins, equal, paired, score
 from .oracle import FAULTS, RESERVATIONS, expected, reservation, stall_first
 
@@ -23,7 +23,7 @@ RETURN_PINS = Cover(("offered", "reclaim"))
 
 
 def designs(compiler, root):
-    original = HERE / "lease.xdl"
+    original = HERE / "lease.xum"
     commands = {"original": [compiler, original]}
     source = original.read_text()
     for name, (old, new) in FAULTS.items():
@@ -82,15 +82,15 @@ def hardware(command):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", default="target/release/xdl")
+    cli.add_argument("--compiler", default="target/release/xumi")
     compiler = cli.parse_args().compiler
     with TemporaryDirectory() as directory:
         commands = designs(compiler, Path(directory))
-        jobs = [compiler, HERE / "edit/print_jobs.xdl"]
+        jobs = [compiler, HERE / "edit/print_jobs.xum"]
         all_commands = dict(commands, print_jobs=jobs)
         before = {key: hardware(cmd) for key, cmd in all_commands.items()}
         held = {key: reservations(key, cmd) for key, cmd in commands.items()}
-        edits = paired(jobs, [explicit.monitor, property.monitor])
+        edits = paired(jobs, monitors(HERE))
         cells = {}
         for key, cmd in all_commands.items():
             equal(key, hardware(cmd), before[key])

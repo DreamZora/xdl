@@ -1,16 +1,16 @@
 # 第 92 阶段　实例实参的 SystemVerilog 位宽
 
-**XDL 已检查为 8 位的表达式直接接入子模块，仍可能在 Yosys 装配层次时收到端口改宽警告。** [输出器](../src/rtl.rs)和[回归测试](../tests/port_widths.rs)已在 `8896eae0` 修复这条路径。原来的直接连接可继续使用，无需为了下游工具先写一层 `let`。
+**Xumi 已检查为 8 位的表达式直接接入子模块，仍可能在 Yosys 装配层次时收到端口改宽警告。** [输出器](../src/rtl.rs)和[回归测试](../tests/port_widths.rs)已在 `8896eae0` 修复这条路径。原来的直接连接可继续使用，无需为了下游工具先写一层 `let`。
 
 ## 复现和定位
 
-```xdl
-// Sub.xdl
+```xumi
+// Sub.xum
 module Sub(in x: uint[8], out q: uint[8]) { drive q = x }
 ```
 
-```xdl
-// Top.xdl
+```xumi
+// Top.xum
 module Top(in d: uint[8], in k: uint[4], out q: uint[8]) {
     inst u = Sub(x = shl(d,k))
     drive q = u.q
@@ -28,7 +28,7 @@ module Top(in d: uint[8], in k: uint[4], out q: uint[8]) {
 | `smul(k,k)` | Yosys 在 `genrtlil.cc:2132` 检查有符号属性时断言失败，退出 1 | 无警告，退出 0 |
 
 ```sh
-"$xdl" Top.xdl --lib Sub.xdl --emit sv -o top.sv
+"$xumi" Top.xum --lib Sub.xum --emit sv -o top.sv
 yosys -q -p 'read_verilog -sv top.sv; hierarchy -check -top Top; proc; check -assert'
 ```
 
@@ -56,6 +56,6 @@ cargo test --locked --no-default-features --test port_widths
 
 默认构建共 52 项通过，含专测 5 项。关闭默认特性后仍适用的 2 项也通过。
 
-专测将 13 个 8 位实参和一个单比特实参组合成 105 位输出，包括三种移位、`let` 参考、拼接、条件选择、按位逻辑、等宽与不等宽乘积以及嵌套运算。遍历 `d` 和 `k` 全部 4,096 个组合。独立整数模型分别对照 XDL 解释、原始 Verilog、原始 SystemVerilog 和两份通用综合后网表。五条路径共 20,480 个完整输出均相符。Icarus 打开 `-Wall`，Yosys 在层次处理和综合后分别执行 `check -assert`。外部命令即使退出 0，只要标准错误有输出也判失败。
+专测将 13 个 8 位实参和一个单比特实参组合成 105 位输出，包括三种移位、`let` 参考、拼接、条件选择、按位逻辑、等宽与不等宽乘积以及嵌套运算。遍历 `d` 和 `k` 全部 4,096 个组合。独立整数模型分别对照 Xumi 解释、原始 Verilog、原始 SystemVerilog 和两份通用综合后网表。五条路径共 20,480 个完整输出均相符。Icarus 打开 `-Wall`，Yosys 在层次处理和综合后分别执行 `check -assert`。外部命令即使退出 0，只要标准错误有输出也判失败。
 
 映射测试在开启和关闭注释时检查原 `shl` 的源码位置、输入脚和后续输出脚在两种 RTL 中的真实列号。篡改输出脚列号得到 `E_STALE_MAP`。已有工程更新生成的 SV 时，应一同更新映射。这组测试覆盖已知输入的组合逻辑和通用综合，未测器件布局或时序。

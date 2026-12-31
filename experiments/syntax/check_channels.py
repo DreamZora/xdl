@@ -188,7 +188,7 @@ def main(target="sv"):
         for name, module, width, depth in jobs:
             label = f"{module} W={width} D={depth}" if name != "event" else module
             params = {"W": width, "D": depth} if name != "event" else {}
-            source = (examples / f"{name}.xdl").read_text()
+            source = (examples / f"{name}.xum").read_text()
             try:
                 rtl = compile_source(source, params).rtl(target=target)
                 result = verify(Path(tmp), module, width, depth, rtl, target)

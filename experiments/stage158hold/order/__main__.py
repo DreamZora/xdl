@@ -15,8 +15,8 @@ from experiments.stage141events.__main__ import sandbox
 from .oracle import CONFIGS, rows
 
 HERE = Path(__file__).resolve().parent
-TOP = "sensor.xdl"
-LEAF = "separation.xdl"
+TOP = "sensor.xum"
+LEAF = "separation.xum"
 
 
 def reference(source, arm):
@@ -56,7 +56,7 @@ def same(left, right):
 def reject(run, req, good, variants):
     report = {}
     for name, source, want in variants:
-        bad = dict(req, overlays={"/case/sensor.xdl": source})
+        bad = dict(req, overlays={"/case/sensor.xum": source})
         first, wrong, restored = session(run, [req, bad, req], 1)
         cold, = session(run, [bad], 1)
         same(first, good)

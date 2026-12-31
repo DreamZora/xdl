@@ -2,7 +2,7 @@
 
 预登记一项仓储盘点与交付记账工程。按[四轮验证第三轮](../../docs/circuit-validation.md#四轮验证与收录条件)，由未参与候选实现的执行者保留合同、激励、逐拍预期和注错判据，在候选修订冻结后公开。记录真实首次迁移和修复过程。
 
-同时使用无符号与补码全积，独立核对状态、停顿、取消、复位和账面变动。相同输入下比较普通 XDL 与候选表达式。复核解释器、ORC、双 RTL 和两级网表综合前后结果与硬件代价，拒绝与未覆盖项另列。若需改变候选语义，本次任务计失败，后续只作回归。
+同时使用无符号与补码全积，独立核对状态、停顿、取消、复位和账面变动。相同输入下比较普通 Xumi 与候选表达式。复核解释器、ORC、双 RTL 和两级网表综合前后结果与硬件代价，拒绝与未覆盖项另列。若需改变候选语义，本次任务计失败，后续只作回归。
 
 用 GNU sha256sum 按文件名顺序对 contract.md、oracle.py 生成清单 SHA256SUMS。清单的 SHA-256 为 `444bff68d0171240749f4c953ab2a7acf1585cf260657d10b138a51e18700d91`。
 
@@ -21,13 +21,13 @@ for rev in edc4926 051bcaa; do
     git clone -q --local . "$work/$rev"
     git -C "$work/$rev" checkout -q --detach "$rev"
 done
-(cd "$work/edc4926" && cargo build --release --locked --bin xdl --target-dir "$work/old")
-(cd "$work/051bcaa" && cargo build --release --locked --bin xdl --target-dir "$work/product" --features experimental-product)
-(cd "$work/051bcaa" && cargo build --release --locked --bin xdl --target-dir "$work/orc" --features experimental-product,llvm-orc)
-exe="$work/product/release/xdl"
-jit="$work/orc/release/xdl"
+(cd "$work/edc4926" && cargo build --release --locked --bin xumi --target-dir "$work/old")
+(cd "$work/051bcaa" && cargo build --release --locked --bin xumi --target-dir "$work/product" --features experimental-product)
+(cd "$work/051bcaa" && cargo build --release --locked --bin xumi --target-dir "$work/orc" --features experimental-product,llvm-orc)
+exe="$work/product/release/xumi"
+jit="$work/orc/release/xumi"
 (cd experiments/stage50hold && sha256sum -c SHA256SUMS)
-python3 -m experiments.stage50hold.legacy --baseline "$work/old/release/xdl" --out "$work/legacy.json" --compare
+python3 -m experiments.stage50hold.legacy --baseline "$work/old/release/xumi" --out "$work/legacy.json" --compare
 python3 -m experiments.stage50hold --compiler "$exe" --jit "$jit" --out "$work/quick.json" --quick
 python3 -m experiments.stage50hold --compiler "$exe" --jit "$jit" --out "$work/full.json" --jobs 4 --compare
 python3 -m experiments.stage50hold.measure --compiler "$exe" --out "$work/time.json"
@@ -44,10 +44,10 @@ python3 -m experiments.stage50hold.measure --compiler "$exe" --out "$work/time.j
 ```sh
 git clone -q --local . "$work/51"
 git -C "$work/51" checkout -q --detach 26dc4db
-(cd "$work/51" && cargo build --release --locked --bin xdl --target-dir "$work/new")
-(cd "$work/51" && cargo build --release --locked --bin xdl --target-dir "$work/new-orc" --features llvm-orc)
-new="$work/new/release/xdl"
-python3 -m experiments.stage50hold --compiler "$new" --jit "$work/new-orc/release/xdl" --jobs 6 --out "$work/51.json"
+(cd "$work/51" && cargo build --release --locked --bin xumi --target-dir "$work/new")
+(cd "$work/51" && cargo build --release --locked --bin xumi --target-dir "$work/new-orc" --features llvm-orc)
+new="$work/new/release/xumi"
+python3 -m experiments.stage50hold --compiler "$new" --jit "$work/new-orc/release/xumi" --jobs 6 --out "$work/51.json"
 python3 -m experiments.stage50hold.gates "$work/51.json" --compare
 python3 -m experiments.stage50hold.chip --old "$exe" --compiler "$new" --jobs 5 --out "$work/chip.json" --compare
 ```

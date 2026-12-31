@@ -20,16 +20,16 @@ struct Bank(PathBuf);
 impl Bank {
     fn new(label: &str) -> Self {
         let dir =
-            std::env::temp_dir().join(format!("xdl native bind {label} {}", std::process::id()));
+            std::env::temp_dir().join(format!("xumi native bind {label} {}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         let example = Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/stage54bind");
-        fs::copy(example.join("Bank.xdl"), dir.join("Bank.xdl")).unwrap();
+        fs::copy(example.join("Bank.xum"), dir.join("Bank.xum")).unwrap();
         bank::copy_package(&example, &dir.join("local"));
         Self(dir)
     }
 
     fn cli(&self) -> Command {
-        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xdl"));
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xumi"));
         cmd.current_dir(&self.0).env_clear().env("PATH", "/missing");
         cmd
     }
@@ -38,7 +38,7 @@ impl Bank {
         self.cli()
             .args([
                 "bind",
-                "Bank.xdl",
+                "Bank.xum",
                 "--extension",
                 "local",
                 "--device",
@@ -80,7 +80,7 @@ fn bundle_preserves_both_logical_and_physical_outputs() {
     let base = |args: &[&str]| {
         let built = bank
             .cli()
-            .args(["Bank.xdl", "--extension", "local"])
+            .args(["Bank.xum", "--extension", "local"])
             .args(args)
             .output()
             .unwrap();
@@ -89,8 +89,8 @@ fn bundle_preserves_both_logical_and_physical_outputs() {
     };
     let original: Value =
         serde_json::from_slice(&base(&["--device", "lab", "--emit", "binding"])).unwrap();
-    assert_eq!(original["format"], "xdl-cell-bindings-v1");
-    assert_eq!(report["format"], "xdl-physical-bind-v1");
+    assert_eq!(original["format"], "xumi-cell-bindings-v1");
+    assert_eq!(report["format"], "xumi-physical-bind-v1");
     assert_eq!(report["physical_verification"], "not_run");
     for field in ["lock", "instances", "sources"] {
         assert_eq!(report[field], original[field]);

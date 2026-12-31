@@ -1,11 +1,11 @@
 # 512 位输入的全积怎样验到最高位
 
-[全积模块](product.xdl)对同一对动态输入同时计算无符号与补码乘积。两路输出都保留 A+B 位。用[独立整数模型](../stage46h/__init__.py)先按各操作数自己的最高位还原补码值，再将乘积对 2^(A+B) 取模。每档覆盖 7×7 个边界组合和 12 对固定种子随机数，共 61 对。边界含零、一、符号边界、全一、两种交错位。
+[全积模块](product.xum)对同一对动态输入同时计算无符号与补码乘积。两路输出都保留 A+B 位。用[独立整数模型](../stage46h/__init__.py)先按各操作数自己的最高位还原补码值，再将乘积对 2^(A+B) 取模。每档覆盖 7×7 个边界组合和 12 对固定种子随机数，共 61 对。边界含零、一、符号边界、全一、两种交错位。
 
-从仓库根运行，`x` 指向本次构建的 `xdl`；宿主需要 Python 3.10+、Yosys、Icarus 和 vvp。首条命令只导出默认 512×512 的字级 RTLIL；第二条复测[宽运算](plan.md)的实际行为。
+从仓库根运行，`x` 指向本次构建的 `xumi`；宿主需要 Python 3.10+、Yosys、Icarus 和 vvp。首条命令只导出默认 512×512 的字级 RTLIL；第二条复测[宽运算](plan.md)的实际行为。
 
 ```sh
-"$x" experiments/stage143compute/product.xdl --emit rtlil
+"$x" experiments/stage143compute/product.xum --emit rtlil
 python3 -m experiments.stage143compute "$x" --hardware
 ```
 

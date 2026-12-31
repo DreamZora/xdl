@@ -1,4 +1,4 @@
-"""Exercise shared vector replay with valid XDL names that collide in SV."""
+"""Exercise shared vector replay with valid Xumi names that collide in SV."""
 
 import os
 from pathlib import Path
@@ -15,19 +15,19 @@ from .verify_rtl import ROOT, ToolFailure, check_language, run
 @unittest.skipUnless(shutil.which("iverilog") and shutil.which("vvp"), "requires Icarus")
 class BenchNames(unittest.TestCase):
     def replay(self, top, source, vectors, *, leaf=None, mismatch=None):
-        sources = {"top.xdl": source}
+        sources = {"top.xum": source}
         if leaf:
-            sources["leaf.xdl"] = leaf
+            sources["leaf.xum"] = leaf
         build = Project().build(sources, top)
         interface = bench_ports(build.definitions[top])
         for target in ("sv", "v"):
             with self.subTest(target=target), TemporaryDirectory() as tmp:
                 work = Path(tmp)
-                if compiler := os.environ.get("XDL_COMPILER"):
+                if compiler := os.environ.get("XUMI_COMPILER"):
                     for path, text in sources.items():
                         (work / path).write_text(text)
-                    libs = ["--lib", "leaf.xdl"] if leaf else []
-                    run(work, str(Path(compiler).resolve()), "top.xdl", *libs,
+                    libs = ["--lib", "leaf.xum"] if leaf else []
+                    run(work, str(Path(compiler).resolve()), "top.xum", *libs,
                         "--emit", target, "-o", f"dut.{target}")
                 else:
                     (work / f"dut.{target}").write_text(build.rtl(target=target))
@@ -91,8 +91,8 @@ class BenchNames(unittest.TestCase):
         fault = source.replace("drive bins = q", "drive bins = q | (before_bins & !expected_bins)")
         self.replay("Probe", fault, vectors, mismatch="sample 2: bins=1 before_bins=0 inputs=010")
 
-    @unittest.skipUnless(os.environ.get("XDL_COMPILER") and shutil.which("yosys"),
-                         "requires XDL_COMPILER and Yosys for nine-path FFT replay")
+    @unittest.skipUnless(os.environ.get("XUMI_COMPILER") and shutil.which("yosys"),
+                         "requires XUMI_COMPILER and Yosys for nine-path FFT replay")
     def test_original_fft_ports(self):
         from types import SimpleNamespace
 
@@ -110,7 +110,7 @@ class BenchNames(unittest.TestCase):
         faults = {key: (*edit, (n, phase, changes.get(pin, pin), want, got))
                   for key, (*edit, (n, phase, pin, want, got)) in fft.FAULTS.items()}
         with TemporaryDirectory() as tmp:
-            path = Path(tmp).resolve() / "Fft4.xdl"
+            path = Path(tmp).resolve() / "Fft4.xum"
             text = (ROOT / fft.SOURCES[0]).read_text()
             for old, original in changes.items():
                 self.assertIn(old, text)
@@ -120,7 +120,7 @@ class BenchNames(unittest.TestCase):
                                    INPUTS=rename(fft.INPUTS), OUTPUTS=rename(fft.OUTPUTS),
                                    FAULTS=faults)
             case = interface(spec, [tuple(map(rename, row)) for row in rows])
-            compiler = Path(os.environ["XDL_COMPILER"]).resolve(strict=True)
+            compiler = Path(os.environ["XUMI_COMPILER"]).resolve(strict=True)
             for fault in (None, *faults):
                 with self.subTest(fault=fault):
                     result = execute(spec, case, {"interpreter": compiler}, False, fault)

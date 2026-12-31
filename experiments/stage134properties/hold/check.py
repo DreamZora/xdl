@@ -1,4 +1,4 @@
-"""Host-side oracle: python3 check.py /path/to/xdl /path/to/yosys."""
+"""Host-side oracle: python3 check.py /path/to/xumi /path/to/yosys."""
 import itertools
 import json
 from pathlib import Path
@@ -8,7 +8,7 @@ import tempfile
 
 
 HERE = Path(__file__).resolve().parent
-XDL, YOSYS = (str(Path(tool).resolve()) for tool in sys.argv[1:])
+XUMI, YOSYS = (str(Path(tool).resolve()) for tool in sys.argv[1:])
 TICKETS = [json.loads(line)["inputs"] for line in (HERE / "tickets.jsonl").read_text().splitlines()]
 
 
@@ -25,14 +25,14 @@ def stimulus(path, inputs):
 
 
 def samples(source, mode, path):
-    rows = [json.loads(line) for line in run(XDL, source, mode, path).splitlines()]
+    rows = [json.loads(line) for line in run(XUMI, source, mode, path).splitlines()]
     assert rows.pop()["status"] == "ok"
     return rows
 
 
 def handshakes():
     # For Tickets all three outputs depend only on state. Ignore reset events.
-    rows = samples("tickets.xdl", "--events", "tickets.jsonl")
+    rows = samples("tickets.xum", "--events", "tickets.jsonl")
     assert len(rows) == len(TICKETS) == 65
     issued, claimed = [], []
     for i, pins in enumerate(TICKETS):
@@ -68,7 +68,7 @@ def paired(directory):
         code = {"sampled": 0, "counterexample": 1}.get(status, 3)
         for group in ("explicit", "native"):
             script = f"pair/{group}/check.sh"
-            got = json.loads(run("sh", script, XDL, "tickets.xdl", path, code=code))
+            got = json.loads(run("sh", script, XUMI, "tickets.xum", path, code=code))
             keys = ["status", "accepted", "delivered", "cancelled", "pending"]
             assert [got[k] for k in keys] == [status, rx, tx, cancelled, pending], (script, n, got)
             if first:
@@ -87,27 +87,27 @@ def formal(directory):
     ]
     path = stimulus(directory / "routes.jsonl", route)
     expected = [p["a"] if p["sel"] else p["b"] for p in route]
-    for design in ("route.xdl", "route_swap.xdl"):
+    for design in ("route.xum", "route_swap.xum"):
         rows = samples(design, "--sim", path)
         assert [row["after"]["receipt"] for row in rows] == expected
     solver = ["--yosys", YOSYS, "--depth", "8"]
-    proof = json.loads(run(XDL, "verify", "route.xdl", "--equiv", "route_swap.xdl", *solver))
+    proof = json.loads(run(XUMI, "verify", "route.xum", "--equiv", "route_swap.xum", *solver))
     assert proof["status"] == "proved"
     print("route", len(expected), proof["status"], proof["solver"])
 
-    source = (HERE / "stamp.xdl").read_text()
-    masked, flip = directory / "masked.xdl", directory / "flip.xdl"
+    source = (HERE / "stamp.xum").read_text()
+    masked, flip = directory / "masked.xum", directory / "flip.xum"
     masked.write_text(source.replace("= ticket\n", "= ticket & 63\n"))
     flip.write_text(source.replace("= ticket\n", "= ticket ^ 1\n"))
-    equiv = [XDL, "verify", "stamp.xdl", "--equiv"]
+    equiv = [XUMI, "verify", "stamp.xum", "--equiv"]
     bound = json.loads(run(*equiv, masked, *solver))
     assert (bound["status"], bound["first"], bound["last"]) == ("bounded", 2, 8)
     diff = json.loads(run(*equiv, flip, *solver, code=1))["checks"]["equivalence"]
     assert diff["status"] == "counterexample"
     past = ["--past", "ticket", "receipt", "--formal", "sv", *solver]
-    proof = json.loads(run(XDL, "properties", "stamp.xdl", *past))
+    proof = json.loads(run(XUMI, "properties", "stamp.xum", *past))
     assert proof["status"] == "proved" and proof["obligation_checked"]
-    bad = json.loads(run(XDL, "properties", flip, *past, code=1))
+    bad = json.loads(run(XUMI, "properties", flip, *past, code=1))
     assert bad["status"] == bad["replay"]["status"] == "counterexample"
     first = bad["replay"]["first"]
     assert first["sample"] == 3 and first["phase"] == "before"
@@ -121,7 +121,7 @@ def formal(directory):
         previous = pins[step - 2]
         assert not previous["rst"]
         assert expected == previous["ticket"] and actual == expected ^ 1
-        assert samples("stamp.xdl", "--sim", path)[step - 1]["before"]["receipt"] == expected
+        assert samples("stamp.xum", "--sim", path)[step - 1]["before"]["receipt"] == expected
         assert samples(flip, "--sim", path)[step - 1]["before"]["receipt"] == actual
     print("stamp", bound["status"], proof["status"], first)
 

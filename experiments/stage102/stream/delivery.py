@@ -29,11 +29,11 @@ def inspect(work, cmd, case, tag):
     design = interface(tag)
     graph = emit(work, cmd[:cmd.index("-P")], "source-graph")
     bindings = {b["key"]: b["path"] for b in graph["bindings"]}
-    require(bindings == {"telemetry.capture": "sensor/telemetry/capture.xdl",
-                         "transit.queue": "link/transit/queue.xdl",
-                         "framing.codec": "wire/framing/codec.xdl"}, bindings)
+    require(bindings == {"telemetry.capture": "sensor/telemetry/capture.xum",
+                         "transit.queue": "link/transit/queue.xum",
+                         "framing.codec": "wire/framing/codec.xum"}, bindings)
     files = {f["path"] for f in graph["files"]}
-    require(files == {str(f.relative_to(work)) for f in work.rglob("*.xdl")}, files)
+    require(files == {str(f.relative_to(work)) for f in work.rglob("*.xum")}, files)
 
     ir = emit(work, cmd, "ir")
     modules = ir["definitions"]
@@ -82,7 +82,7 @@ def mapped_cost(top, shape):
     # their top bit at each port; verify that actual merged net before accounting.
     nets = top["netnames"]
     release = {bit for domain in ("a", "b", "tx")
-               for bit in nets[f"xdl${domain}$release"]["bits"]}
+               for bit in nets[f"xumi${domain}$release"]["bits"]}
     require(len(release) == 6, "missing or shared reset release stages")
     shared = set()
     for source in ("left", "right"):

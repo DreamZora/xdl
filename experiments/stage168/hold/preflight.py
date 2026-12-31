@@ -15,7 +15,7 @@ ARMS = ("plain", "library")
 
 
 def request(arm, n):
-    return dict(version=1, top="scanner.xdl", params=dict(N=n),
+    return dict(version=1, top="scanner.xum", params=dict(N=n),
                 library_roots=[str(ROOT)] if arm == "library" else [])
 
 
@@ -30,7 +30,7 @@ def reference(src, arm):
 
 def verify(work, exe, arm):
     cmd = request(arm, 3)
-    src = (HERE / arm / "scanner.xdl").read_text()
+    src = (HERE / arm / "scanner.xum").read_text()
     solution = reference(src, arm)
     bad = solution.replace("!ending | room | flag", "!ending | room")
     public = workload(3, cancel=True, public=True)[2]

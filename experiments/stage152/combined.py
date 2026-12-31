@@ -14,10 +14,10 @@ HERE = Path(__file__).parent.resolve()
 
 def shrink(compiler, tree, root):
     src = tree / 'stage146'
-    copy(src / "dispatcher.xdl", root / "dispatcher.xdl")
+    copy(src / "dispatcher.xum", root / "dispatcher.xum")
     plan = (src / "return.toml").read_text()
     (root / "fifo.toml").write_text(plan.replace('order = "any"', 'order = "fifo"'))
-    fault = subprocess.run([compiler, "bench", "dispatcher.xdl", "--plan", "fifo.toml", "--shrink"],
+    fault = subprocess.run([compiler, "bench", "dispatcher.xum", "--plan", "fifo.toml", "--shrink"],
                            cwd=root, capture_output=True, timeout=30)
     require(fault.returncode == 1, (fault.returncode, fault.stderr))
     rows = json.loads(fault.stdout)["reduced"]["trace"]
@@ -27,7 +27,7 @@ def shrink(compiler, tree, root):
     # should be presented at step four, immediately before acknowledgement.
     events[3]["inputs"].update(delay=[2, 3], value=[17, 21])
     events[6]["expect"] = dict(done=1, retired=1, reply="inputs.4.value")
-    return dict(format="xdl-calendar-v1", first=2, events=events)
+    return dict(format="xumi-calendar-v1", first=2, events=events)
 
 
 def generate(compiler, tree, root):
@@ -46,15 +46,15 @@ def check(compiler, root, short):
         (root / "events.json").write_text(json.dumps(plan))
         return verify(status, *args, "--calendar", "events.json")
 
-    failure = run(short, "counterexample", "dispatcher.xdl")
+    failure = run(short, "counterexample", "dispatcher.xum")
     require(failure["paths"] == failure["failed_paths"] == 4, failure)
     w = failure["witness"]
     require((w["step"], w["pin"], w["expected"], w["actual"]) == (7, "reply", 17, 34), w)
     short["events"][6]["expect"]["reply"] = "inputs.6.value"
-    require(run(short, "bounded", "dispatcher.xdl")["paths"] == 4, "B should finish first")
+    require(run(short, "bounded", "dispatcher.xum")["paths"] == 4, "B should finish first")
 
     plan = json.loads((HERE / "interleave.json").read_text())
-    pair = ["parallel/capture.xdl", "--equiv", "banked/capture.xdl"]
+    pair = ["parallel/capture.xum", "--equiv", "banked/capture.xum"]
     require(run(plan, "bounded", *pair)["paths"] == 2, "two different banks")
     plan["events"][2]["inputs"]["wa"] = [2, 0]
     mismatch = run(plan, "counterexample", *pair)

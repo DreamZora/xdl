@@ -1,11 +1,11 @@
-//! Query source headers and elaborate exports without invoking xdl_tools.
+//! Query source headers and elaborate exports without invoking xumi_tools.
 use serde_json::{json, Value};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
 fn run(cwd: &Path, args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_xdl"))
+    Command::new(env!("CARGO_BIN_EXE_xumi"))
         .env_clear()
         .current_dir(cwd)
         .args(args)
@@ -28,7 +28,7 @@ fn show_distinguishes_equal_width_shapes_from_the_same_library() {
             "show",
             "demo.samples.readout",
             "--library",
-            "demo.samples=examples/sampling/samples.xdl",
+            "demo.samples=examples/sampling/samples.xum",
             "-P",
             &format!("ROWS={rows}"),
             "-P",
@@ -59,7 +59,7 @@ struct TestDir(PathBuf);
 
 impl TestDir {
     fn new(name: &str) -> Self {
-        let path = std::env::temp_dir().join(format!("xdl-catalog-{name}-{}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("xumi-catalog-{name}-{}", std::process::id()));
         fs::create_dir(&path).unwrap();
         Self(path)
     }
@@ -81,24 +81,24 @@ fn explicit_maps_preserve_library_scope_and_load_only_the_selected_closure() {
     dir.write(
         "mapping.toml",
         r#"[libraries]
-"local.module" = "top '文件'.xdl"
-"other.module" = "other.xdl"
-"unrelated.key" = "missing.xdl"
+"local.module" = "top '文件'.xum"
+"other.module" = "other.xum"
+"unrelated.key" = "missing.xum"
 "#,
     );
     dir.write(
-        "top '文件'.xdl",
+        "top '文件'.xum",
         r#"library blocks {
-        export cell from "root.xdl"
-        private helper from "helper.xdl"
+        export cell from "root.xum"
+        private helper from "helper.xum"
     }"#,
     );
     dir.write(
-        "other.xdl",
-        r#"library blocks { export cell from "other_cell.xdl" }"#,
+        "other.xum",
+        r#"library blocks { export cell from "other_cell.xum" }"#,
     );
     dir.write(
-        "root.xdl",
+        "root.xum",
         "import other.module as b
         module cell[W:pos=4](in d:uint[W],out q:uint[W]) where W<=8 {
             inst h=helper[W=W](d=d)
@@ -107,11 +107,11 @@ fn explicit_maps_preserve_library_scope_and_load_only_the_selected_closure() {
         }",
     );
     dir.write(
-        "helper.xdl",
+        "helper.xum",
         "module helper[W:pos=4](in d:uint[W],out q:uint[W]) {drive q=d}",
     );
     dir.write(
-        "other_cell.xdl",
+        "other_cell.xum",
         "module cell[W:pos=7](in d:uint[W],out q:uint[W]) {drive q=d +% 1}",
     );
     let keys = ["--catalog", "mapping.toml", "local.module"];
@@ -144,7 +144,7 @@ fn explicit_maps_preserve_library_scope_and_load_only_the_selected_closure() {
     );
     let err = reject(cwd, &[&show[..5], &["W=9"]].concat(), "E_SIGNATURE");
     assert!(
-        err.contains("E_CONSTRAINT") && err.contains("root.xdl:"),
+        err.contains("E_CONSTRAINT") && err.contains("root.xum:"),
         "{err}"
     );
     let select = ["select", "--catalog", "mapping.toml", "local.module"];
@@ -153,13 +153,13 @@ fn explicit_maps_preserve_library_scope_and_load_only_the_selected_closure() {
         flags,
         json!([
             "--library",
-            "local.module=top '文件'.xdl",
+            "local.module=top '文件'.xum",
             "--library",
-            "other.module=other.xdl"
+            "other.module=other.xum"
         ])
     );
     dir.write(
-        "app.xdl",
+        "app.xum",
         "import local.module as a
         module app(in x:uint[4], out y:uint[4]) {inst u=a.cell(d=x) drive y=u.q}",
     );
@@ -167,7 +167,7 @@ fn explicit_maps_preserve_library_scope_and_load_only_the_selected_closure() {
         "input.jsonl",
         "{\"inputs\":{\"x\":15},\"expect\":{\"y\":0}}\n",
     );
-    let mut args = vec!["app.xdl", "--sim", "input.jsonl"];
+    let mut args = vec!["app.xum", "--sim", "input.jsonl"];
     args.extend(
         flags
             .as_array()
@@ -204,26 +204,26 @@ fn explicit_maps_preserve_library_scope_and_load_only_the_selected_closure() {
         ),
         cell
     );
-    dir.write("root.xdl", "module cell(???");
+    dir.write("root.xum", "module cell(???");
     assert!(
         query(cwd, &[&["list"][..], &keys].concat())["local.module"]["exports"]["cell"].is_object()
     );
     assert!(reject(cwd, &[&["check"][..], &keys].concat(), "E_SIGNATURE").contains("E_SYNTAX"));
-    fs::remove_file(cwd.join("helper.xdl")).unwrap();
+    fs::remove_file(cwd.join("helper.xum")).unwrap();
     reject(cwd, &[&["list"][..], &keys].concat(), "E_IO");
 }
 
 #[test]
 fn an_explicit_rom_image_is_used_to_check_the_public_module() {
     let dir = TestDir::new("image");
-    dir.write("table.xdl", r#"library table {export Rom from "rom.xdl"}"#);
-    dir.write("rom.xdl", include_str!("../examples/storage/rom.xdl"));
+    dir.write("table.xum", r#"library table {export Rom from "rom.xum"}"#);
+    dir.write("rom.xum", include_str!("../examples/storage/rom.xum"));
     dir.write("rom.hex", include_str!("../examples/storage/rom.hex"));
     let args = [
         "show",
         "vendor.table.Rom",
         "--library",
-        "vendor.table=table.xdl",
+        "vendor.table=table.xum",
     ];
     assert!(reject(&dir.0, &args, "E_SIGNATURE").contains("E_IMAGE"));
     let data = query(&dir.0, &[&args[..], &["--image", "CODE=rom.hex"]].concat());
@@ -234,23 +234,23 @@ fn an_explicit_rom_image_is_used_to_check_the_public_module() {
 fn malformed_keys_and_accidental_implicit_bindings_do_not_open_files() {
     let dir = TestDir::new("missing");
     let cwd = &dir.0;
-    dir.write("bad.toml", "[libraries]\nfoo.bar='missing.xdl'");
+    dir.write("bad.toml", "[libraries]\nfoo.bar='missing.xum'");
     reject(cwd, &["list", "--catalog", "bad.toml"], "E_LIBRARY");
-    dir.write("bad.toml", "[libraries]\nx='/absolute.xdl'");
+    dir.write("bad.toml", "[libraries]\nx='/absolute.xum'");
     reject(cwd, &["list", "--catalog", "bad.toml"], "E_LIBRARY");
-    dir.write("bad.toml", "[other]\nx='missing.xdl'");
+    dir.write("bad.toml", "[other]\nx='missing.xum'");
     reject(cwd, &["list", "--catalog", "bad.toml"], "E_CATALOG");
     reject(cwd, &["list", "--library-root", "."], "E_CATALOG");
     reject(cwd, &["list", "--std"], "E_CATALOG");
-    reject(cwd, &["list", "--library", "a..b=unknown.xdl"], "E_LIBRARY");
+    reject(cwd, &["list", "--library", "a..b=unknown.xum"], "E_LIBRARY");
     reject(
         cwd,
         &[
             "list",
             "--library",
-            "x=lib.xdl",
+            "x=lib.xum",
             "--library",
-            "x=second.xdl",
+            "x=second.xum",
         ],
         "E_LIBRARY",
     );
@@ -277,10 +277,10 @@ fn malformed_keys_and_accidental_implicit_bindings_do_not_open_files() {
 fn old_explicit_map_and_shipped_catalog_agree() {
     let cwd = Path::new(".");
     let shipped = query(cwd, &["list", "--std", "--library-root", "stdlib"]);
-    let old = query(cwd, &["list", "--catalog", "xdl_tools/catalog/std.toml"]);
+    let old = query(cwd, &["list", "--catalog", "xumi_tools/catalog/std.toml"]);
     assert_eq!(shipped, old);
     let roots = query(cwd, &["select", "--library-root", "stdlib", "std.bits"]);
-    assert_eq!(roots, json!(["--library", "std.bits=stdlib/std/bits.xdl"]));
+    assert_eq!(roots, json!(["--library", "std.bits=stdlib/std/bits.xum"]));
     reject(
         cwd,
         &[
@@ -392,9 +392,9 @@ fn sample_is_visible_in_catalog_only_and_never_replaces_an_explicit_binding() {
     let top = run(
         cwd,
         &[
-            "stdlib/std/stream/slot.xdl",
+            "stdlib/std/stream/slot.xum",
             "--lib",
-            "stdlib/std/stream/stage.xdl",
+            "stdlib/std/stream/stage.xum",
             "--emit",
             "signature",
         ],
@@ -409,19 +409,19 @@ fn map_samples_follow_the_selected_key_and_the_real_type_constraints() {
     let dir = TestDir::new("samples");
     let cwd = &dir.0;
     let map = r#"[libraries]
-"local.api" = "exports.xdl"
-"other.api" = "missing.xdl"
+"local.api" = "exports.xum"
+"other.api" = "missing.xum"
 [samples]
 "local.api.route" = { A = "uint[3]", B = "bit" }
 "other.api.absent" = { T = "bit" }"#;
     dir.write("sample.toml", map);
     dir.write(
-        "exports.xdl",
-        r#"library api { export route from "route.xdl" }"#,
+        "exports.xum",
+        r#"library api { export route from "route.xum" }"#,
     );
     let module =
         "module route[A:type(uint),B:type](in a:A,in b:B,out x:A,out y:B){drive x=a drive y=b}";
-    dir.write("route.xdl", module);
+    dir.write("route.xum", module);
     let args = ["--catalog", "sample.toml"];
     let check = [&["check", "local.api"][..], &args].concat();
     let show = [&["show", "local.api.route"][..], &args].concat();
@@ -439,9 +439,9 @@ fn map_samples_follow_the_selected_key_and_the_real_type_constraints() {
         "E_SIGNATURE"
     )
     .contains("E_CONSTRAINT"));
-    dir.write("route.xdl", &module.replace("x=a", "x=b"));
+    dir.write("route.xum", &module.replace("x=a", "x=b"));
     assert!(reject(cwd, &check, "E_SIGNATURE").contains("E_TYPE"));
-    dir.write("route.xdl", module);
+    dir.write("route.xum", module);
     for bad in [
         map.replace("local.api.route", "local.api.missing"),
         map.replace("local.api.route", "not.bound.route"),

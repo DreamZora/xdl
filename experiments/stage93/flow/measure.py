@@ -29,7 +29,7 @@ def checked(proc, label, packet, phase, expected, start):
         err = reply["diagnostic"]
         line = 30 if label not in ("manual", "control") else 57
         require(err["code"] == "E_NAME" and err["instance"] == "conveyor"
-                and err["primary"] == dict(file="unit.xdl", line=line, column=15, end_column=23), err)
+                and err["primary"] == dict(file="unit.xum", line=line, column=15, end_column=23), err)
     else:
         require(reply["trace"] == expected and not reply["artifacts"], label)
         require(reply["plan_reused"] == (phase == "repeat"), label)
@@ -52,19 +52,19 @@ def measure(work, exe, library, direct=False):
     for key, path in apps.items():
         path.mkdir()
         version = "manual" if key == "control" else key
-        req = dict(version=1, top="unit.xdl", library_roots=[str(library)], emit=[], sim="short.jsonl")
+        req = dict(version=1, top="unit.xum", library_roots=[str(library)], emit=[], sim="short.jsonl")
         if direct:
             version = "usinglib"
-        sources[key] = (HERE / "edit" / version / "final.xdl").read_text()
+        sources[key] = (HERE / "edit" / version / "final.xum").read_text()
         if direct and key != "usinglib":
             # Hold the topology fixed; provide the same six files directly rather than via indexes.
             source = sources[key].replace("import std.flow\nimport std.queues", "\n")
             sources[key] = source.replace("flow.", "").replace("queues.", "")
-            req["libs"] = [str(library / "std" / (name + ".xdl")) for name in
+            req["libs"] = [str(library / "std" / (name + ".xum")) for name in
                            ("skid", "cut_ready", "fifo", "fifo_pair", "fifo_ring", "sync_fifo")]
             del req["library_roots"]
         packets[key] = (json.dumps(req) + "\n").encode()
-        (path / "unit.xdl").write_text(sources[key])
+        (path / "unit.xum").write_text(sources[key])
         (path / "short.jsonl").write_text("".join(json.dumps(row) + "\n" for row in sample))
     result = dict(edges=len(sample), samples_ns={k: {phase: [] for phase in PHASES} for k in labels},
                   peak_kib={}, affinity=sorted(os.sched_getaffinity(0)), load_1m=[os.getloadavg()[0]])
@@ -76,7 +76,7 @@ def measure(work, exe, library, direct=False):
             for offset, phase in enumerate(PHASES):
                 order = (i + offset) % len(labels)
                 for key in labels[order:] + labels[:order]:
-                    path = apps[key] / "unit.xdl"
+                    path = apps[key] / "unit.xum"
                     text = sources[key]
                     start = perf_counter_ns()
                     if phase == "fresh":
@@ -108,7 +108,7 @@ def summary(report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     parser.add_argument("--library-root", type=Path, default=LIBRARY)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--files", action="store_true", help="compare direct --lib and logical imports")

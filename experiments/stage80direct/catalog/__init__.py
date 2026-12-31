@@ -2,7 +2,9 @@
 import json
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+from experiments.holdout import original
+
+HERE = original(Path(__file__).resolve().parents[1]) / "catalog"
 LIBS = ("native", "std")
 
 

@@ -1,8 +1,8 @@
 version = 1
 top = "capture"
-source = "capture.xdl"
+source = "capture.xum"
 library_roots = ["../../../stdlib", "../../stage167/lib"]
-libs = ["receiver.xdl", "hand/direct.xdl"]
+libs = ["receiver.xum", "hand/direct.xum"]
 tests = { frames = "direct.jsonl" }
 
 [[config]]
@@ -10,16 +10,16 @@ name = "direct"
 
 [[config]]
 name = "cut"
-libs = ["receiver.xdl", "hand/cut.xdl"]
+libs = ["receiver.xum", "hand/cut.xum"]
 tests = { frames = "cut.jsonl" }
 
 [[config]]
 name = "lanes"
-libs = ["receiver.xdl", "hand/lanes.xdl"]
+libs = ["receiver.xum", "hand/lanes.xum"]
 tests = { frames = "lanes.jsonl" }
 
 [[config]]
 name = "cross"
-source = "capture_cross.xdl"
-libs = ["receiver.xdl", "hand/cross.xdl"]
+source = "capture_cross.xum"
+libs = ["receiver.xum", "hand/cross.xum"]
 tests = { frames = "cross.jsonl" }

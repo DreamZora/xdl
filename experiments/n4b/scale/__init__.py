@@ -81,17 +81,22 @@ def group(name, widths, *, swap=False, broken=False):
     return "\n".join([*lines, *drives, "    }", "}", ""])
 
 
-def project(work, n):
+def project(work, n, *, archived=False):
     _, graph, _ = generate.materialize(work, "poll")
-    (work/(generate.TOP+".xdl")).write_text(scheduled())
+    suffix = ".xdl" if archived else ".xum"
+    # The single-board generator materializes the frozen N4b source inventory.
+    if not archived:
+        for source in work.glob("*.xdl"):
+            source.rename(source.with_suffix(suffix))
+    (work/(generate.TOP+suffix)).write_text(scheduled())
     groups = layout(n)
     for width in sorted(set(groups)):
-        (work/f"Bank{width}.xdl").write_text(group(f"Bank{width}", [1]*width))
-    (work/"Fabric.xdl").write_text(group(TOP, groups))
-    (work/"clock.xdlt").write_text(CLOCK)
+        (work/f"Bank{width}{suffix}").write_text(group(f"Bank{width}", [1]*width))
+    (work/(TOP+suffix)).write_text(group(TOP, groups))
+    (work/("clock"+suffix+"t")).write_text(CLOCK)
     # The base manifest refers to the unmodified single-system top.
     (work/"project.json").unlink()
-    cmd = replay.command(work, TOP)
+    cmd = replay.command(work, TOP, suffix=suffix)
     for key, path in IMAGES.items():
         cmd.extend(["--image", key+"="+path])
     return graph, cmd

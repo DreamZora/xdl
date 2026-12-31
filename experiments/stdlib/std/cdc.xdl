@@ -1,3 +1,0 @@
-library Crossing {
-    export XLevelSync from "../trial/XLevelSync.xdl"
-}

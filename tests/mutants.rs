@@ -9,13 +9,13 @@ struct Work(PathBuf);
 impl Work {
     fn new(top: &str) -> Self {
         let dir = std::env::temp_dir().join(format!(
-            "xdl mutants {} {}",
+            "xumi mutants {} {}",
             std::process::id(),
             std::thread::current().name().unwrap()
         ));
         fs::create_dir(&dir).unwrap();
         let work = Self(dir);
-        work.put("top.xdl", top);
+        work.put("top.xum", top);
         work
     }
 
@@ -25,15 +25,15 @@ impl Work {
 
     fn run(&self, plan: &Value, args: &[&str], code: i32) -> Value {
         self.put("audit.json", &plan.to_string());
-        let out = Command::new(env!("CARGO_BIN_EXE_xdl"))
+        let out = Command::new(env!("CARGO_BIN_EXE_xumi"))
             .current_dir(&self.0)
-            .args(["mutants", "top.xdl", "--plan", "audit.json"])
+            .args(["mutants", "top.xum", "--plan", "audit.json"])
             .args(args)
             .output()
             .unwrap();
         assert_eq!(out.status.code(), Some(code), "{out:?}");
         let value: Value = serde_json::from_slice(&out.stdout).unwrap();
-        assert_eq!(value["format"], "xdl-mutants-v1");
+        assert_eq!(value["format"], "xumi-mutants-v1");
         value
     }
 }
@@ -45,7 +45,7 @@ impl Drop for Work {
 }
 
 fn change(name: &str, from: &str, to: &str) -> Value {
-    json!({"name":name,"file":"top.xdl","changes":[[from,to]]})
+    json!({"name":name,"file":"top.xum","changes":[[from,to]]})
 }
 
 #[test]
@@ -54,10 +54,10 @@ fn priority_hole_reduces_with_a_fresh_reference_and_rejects_stale_evidence() {
         "../experiments/stage156hold/answers/press/review/3/press.xdl"
     ));
     let lane = include_str!("../experiments/stage156hold/answers/press/review/3/press_lane.xdl");
-    work.put("lane.xdl", lane);
+    work.put("lane.xum", lane);
     work.put(
-        "delay.xdl",
-        include_str!("../experiments/stage156hold/press/sample_delay.xdl"),
+        "delay.xum",
+        include_str!("../experiments/stage156hold/press/sample_delay.xum"),
     );
     work.put(
         "six",
@@ -69,9 +69,9 @@ fn priority_hole_reduces_with_a_fresh_reference_and_rejects_stale_evidence() {
     );
     let plan = json!({"tests":[{"name":"public","sim":"six"}],
         "probes":[{"name":"pulse","sim":"pulse"}],
-        "mutants":[{"name":"stall","file":"lane.xdl","changes":[
+        "mutants":[{"name":"stall","file":"lane.xum","changes":[
             ["flush ? 0 : (en ? d : sample)", "en ? (flush ? 0 : d) : sample"]]}]});
-    let opts = ["--lib", "lane.xdl", "--lib", "delay.xdl"];
+    let opts = ["--lib", "lane.xum", "--lib", "delay.xum"];
     let replay = [opts.as_slice(), &["--replay", "record"]].concat();
     let mut report = work.run(&plan, &opts, 1);
     assert_eq!(report["missed"], json!(["stall"]));
@@ -80,15 +80,15 @@ fn priority_hole_reduces_with_a_fresh_reference_and_rejects_stale_evidence() {
     assert_eq!(failure["reduced"]["indices"], json!([1, 3, 4, 5]));
     assert_eq!(failure["reduced"]["first"]["actual"], 14);
     assert_eq!(failure["reduced"]["rows"][1]["before"]["yl"], 0);
-    assert_eq!(fs::read_to_string(work.0.join("lane.xdl")).unwrap(), lane);
+    assert_eq!(fs::read_to_string(work.0.join("lane.xum")).unwrap(), lane);
     work.put("record", &report.to_string());
     assert_eq!(work.run(&plan, &replay, 0)["solver_invoked"], false);
-    work.put("lane.xdl", &format!("// stale\n{lane}"));
+    work.put("lane.xum", &format!("// stale\n{lane}"));
     assert!(work.run(&plan, &replay, 2)["error"]
         .as_str()
         .unwrap()
         .contains("E_STALE"));
-    work.put("lane.xdl", lane);
+    work.put("lane.xum", lane);
     report["mutants"]["stall"]["probes"]["pulse"]["reduced"]["rows"][2]["inputs"]["clear"] =
         json!(0);
     work.put("record", &report.to_string());
@@ -128,7 +128,7 @@ fn uncovered_inputs_and_invalid_mutants_are_not_kills() {
 
 #[test]
 fn calendar_separates_missed_mask_from_unsatisfiable_input_and_timeout() {
-    let work = Work::new(include_str!("../experiments/stage152/cell.xdl"));
+    let work = Work::new(include_str!("../experiments/stage152/cell.xum"));
     let mut calendar: Value =
         serde_json::from_str(include_str!("../experiments/stage152/cell.json")).unwrap();
     work.put("all", &calendar.to_string());
@@ -165,7 +165,7 @@ fn calendar_separates_missed_mask_from_unsatisfiable_input_and_timeout() {
 
 #[test]
 fn feedback_reduction_recomputes_responses_not_just_the_inputs() {
-    let work = Work::new(include_str!("../experiments/stage146/dispatcher.xdl"));
+    let work = Work::new(include_str!("../experiments/stage146/dispatcher.xum"));
     work.put(
         "return.toml",
         include_str!("../experiments/stage146/return.toml"),

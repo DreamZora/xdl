@@ -4,7 +4,7 @@
 
 ## 时钟停止和复位后的行为
 
-[工程合同](../experiments/stage102/stream/README.md) `f0c5e544` 先固定了时钟、传输、复位、两档输入和四种故障。[电路](../experiments/stage102/stream/design/monitor.xdl) `f1aa6cb4` 与[独立预期](../experiments/stage102/stream/oracle.py) `f7d59920` 分别实现。采集时钟 A、B 上升沿写各自的计数桶与异步 FIFO。发送端在下降沿取一笔，只在缓冲为空时参与仲裁。序号、样值和接受前桶计数随同一笔移动。每次交付都追踪来源，不能用一端多发抵消另一端少发。
+[工程合同](../experiments/stage102/stream/README.md) `f0c5e544` 先固定了时钟、传输、复位、两档输入和四种故障。[电路](../experiments/stage102/stream/design/monitor.xum) `f1aa6cb4` 与[独立预期](../experiments/stage102/stream/oracle.py) `f7d59920` 分别实现。采集时钟 A、B 上升沿写各自的计数桶与异步 FIFO。发送端在下降沿取一笔，只在缓冲为空时参与仲裁。序号、样值和接受前桶计数随同一笔移动。每次交付都追踪来源，不能用一端多发抵消另一端少发。
 
 三路业务复位各自在本域同步清零计数。发送端清零时，已发前缀对应的第二个字节仍保存在缓冲里，解除后继续交付。两只异步 FIFO 只允许共同冷复位清空。独立业务复位不会重置单侧读写指针。此规则依赖在途状态可以保留，不能用于一侧独立断电。
 
@@ -21,23 +21,23 @@
 
 | 注入点 | 事件 | 引脚 | 预期 → 实得 |
 | --- | ---: | --- | --- |
-| [编码器第 20 行](../experiments/stage102/stream/design/wire/framing/encoder.xdl#L20)不检查下游就绪 | 29 | `last_tx` | 0 → 1 |
-| [顶层第 33 行](../experiments/stage102/stream/design/monitor.xdl#L33)把 B 的同宽载荷接到 A | 32 | `data_tx` | 94 → 93 |
-| [编码器第 29 行](../experiments/stage102/stream/design/wire/framing/encoder.xdl#L29)发送前缀就算完成 | 32 | `sent_tx` | 0 → 1 |
-| [编码器第 28 行](../experiments/stage102/stream/design/wire/framing/encoder.xdl#L28)本地复位清掉后缀 | 37 | `last_tx` | 1 → 0 |
+| [编码器第 20 行](../experiments/stage102/stream/design/wire/framing/encoder.xum#L20)不检查下游就绪 | 29 | `last_tx` | 0 → 1 |
+| [顶层第 33 行](../experiments/stage102/stream/design/monitor.xum#L33)把 B 的同宽载荷接到 A | 32 | `data_tx` | 94 → 93 |
+| [编码器第 29 行](../experiments/stage102/stream/design/wire/framing/encoder.xum#L29)发送前缀就算完成 | 32 | `sent_tx` | 0 → 1 |
+| [编码器第 28 行](../experiments/stage102/stream/design/wire/framing/encoder.xum#L28)本地复位清掉后缀 | 37 | `last_tx` | 1 → 0 |
 
 同宽错误开始时两端都输出 `0x7d`，仅检查前缀看不出错，第二字节才分出 A 的 `0x5e` 和 B 的 `0x5d`。这是 [F10](language-feedback.md) 的变长交付反例。计数、仲裁和转义策略由工程处理。数字输出和队列交付不能单独证明每次物理 RAM 写入的落地时间。
 
 ## 两个独立修改
 
-- [局部策略](../experiments/stage102/stream/design/wire/framing/escape_byte.xdl)增加对 `0x11` 的转义，接收方收到 `0x7d, 0x31`。保持相同调度，受阻时仍保持原输入。小档 8,192 轮内完成 3,347 → 3,341 笔，大档 3,344 → 3,334 笔。额外字节占用发送机会，影响上游接受。旧映射被 `E_STALE_MAP` 拒绝。
-- **跨包改宽。** 只改 A 的计数时，`monitor.xdl:33:51` 报 `E_TYPE`，指出 `wire_out.record_a` 需要 32 位而实际为 33 位。改顶层参数 `-P TAG=9` 会同步改变两个采集器、两只队列、编码器和顶层引脚。小档同桶第 257 次访问的前值由 0 变为 256。新旧计数位宽不影响交付笔数。
+- [局部策略](../experiments/stage102/stream/design/wire/framing/escape_byte.xum)增加对 `0x11` 的转义，接收方收到 `0x7d, 0x31`。保持相同调度，受阻时仍保持原输入。小档 8,192 轮内完成 3,347 → 3,341 笔，大档 3,344 → 3,334 笔。额外字节占用发送机会，影响上游接受。旧映射被 `E_STALE_MAP` 拒绝。
+- **跨包改宽。** 只改 A 的计数时，`monitor.xum:33:51` 报 `E_TYPE`，指出 `wire_out.record_a` 需要 32 位而实际为 33 位。改顶层参数 `-P TAG=9` 会同步改变两个采集器、两只队列、编码器和顶层引脚。小档同桶第 257 次访问的前值由 0 变为 256。新旧计数位宽不影响交付笔数。
 
-去掉传递依赖的 `link` 根会在 `sensor/telemetry/sampler.xdl:1:8` 报 `E_IMPORT`，缺失键为 `transit.queue`。首次组装检查时把参数传给了只接受源码选项的 `--emit source-graph`，命令被拒绝。[现有检查](../experiments/stage102/stream/delivery.py)将来源枚举与带参 IR 分开，分别验证实际库路径和特化连接。
+去掉传递依赖的 `link` 根会在 `sensor/telemetry/sampler.xum:1:8` 报 `E_IMPORT`，缺失键为 `transit.queue`。首次组装检查时把参数传给了只接受源码选项的 `--emit source-graph`，命令被拒绝。[现有检查](../experiments/stage102/stream/delivery.py)将来源枚举与带参 IR 分开，分别验证实际库路径和特化连接。
 
 ## 规模和交付
 
-9 个 XDL 文件共 169 行。三个显式源码根分别提供 `telemetry.capture`、`transit.queue` 和 `framing.codec`。顶层直接依赖两库，采集库另依赖队列库。每档 6 份特化定义含顶层，最深两级子实例。每个桶都有独立状态并分别发生可见的读写。大档 134 条子实例路径是这个完整工程实际通过的最大配置。
+9 个 Xumi 文件共 169 行。三个显式源码根分别提供 `telemetry.capture`、`transit.queue` 和 `framing.codec`。顶层直接依赖两库，采集库另依赖队列库。每档 6 份特化定义含顶层，最深两级子实例。每个桶都有独立状态并分别发生可见的读写。大档 134 条子实例路径是这个完整工程实际通过的最大配置。
 
 | 配置 | 子实例 | 逐路径节点 / 信号 | IR 寄存位 / 存储位 | 综合触发器 | SV / V / 字级 / 门级总单元 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -50,7 +50,7 @@
 
 ## 如何复核
 
-[复测命令](../experiments/stage102/stream/README.md#使用与复测)使用[独立样本统计](measurements/stage-102/stream/expected.json)。[首次整套结果](measurements/stage-102/stream/results.json)采用 `target/release/xdl`、Icarus 12.0 与 Yosys 0.52，脚本为 `13222a75`。两档各自的原工程、局部修改和改宽工程均通过解释器和四种输出综合前后的 24,576 事件。撤回两种修改后按原映射核对四份文件，并恢复原工程短测。故障定位采用解释器首差。
+[复测命令](../experiments/stage102/stream/README.md#使用与复测)使用[独立样本统计](measurements/stage-102/stream/expected.json)。[首次整套结果](measurements/stage-102/stream/results.json)采用 `target/release/xumi`、Icarus 12.0 与 Yosys 0.52，脚本为 `13222a75`。两档各自的原工程、局部修改和改宽工程均通过解释器和四种输出综合前后的 24,576 事件。撤回两种修改后按原映射核对四份文件，并恢复原工程短测。故障定位采用解释器首差。
 
 两档长测只用显式事件解释器。第 4,096、393,216、782,336 个事件，解释器进程的驻留量分别为 6,088 / 6,188 / 6,188 KiB 和 7,124 / 7,196 / 7,196 KiB，采样时高水位相同。从中段到末段未见驻留量增加。这是有限轨迹的数字验证，不保证无限运行无泄漏、任意时钟安排下的进展或物理时钟域安全。
 

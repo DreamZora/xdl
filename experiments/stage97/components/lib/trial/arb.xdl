@@ -1,3 +1,0 @@
-library arb {
-    export round_robin from "round_robin.xdl"
-}

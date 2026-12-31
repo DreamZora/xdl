@@ -115,7 +115,7 @@ def measure(compiler, libs, out, rounds, reps):
     out.mkdir(exist_ok=True, parents=True)
     with TemporaryDirectory(dir=out) as tmp:
         root = Path(tmp).resolve()
-        tool = Path(shutil.copy2(compiler, root/"xdl"))
+        tool = Path(shutil.copy2(compiler, root/"xumi"))
         setup = tools(tool, libs)
         diag = diagnostics(root, tool, reps)
         evidence = dict(env=setup[2], scenes={}, reports={})

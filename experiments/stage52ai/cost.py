@@ -38,7 +38,7 @@ def run_one(name, text, w, compiler, answers):
     original = answers[task]["first"]["cases"][str(w)]
     with TemporaryDirectory() as temp:
         path = Path(temp)
-        source = path/"Detect.xdl"
+        source = path/"Detect.xum"
         source.write_text(text)
         record = grade(task, path, compiler, w)
         require(record["passed"] == (name != "native-untyped"), record)

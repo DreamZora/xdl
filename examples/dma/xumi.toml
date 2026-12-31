@@ -1,0 +1,24 @@
+version = 1
+top = "copy_demo"
+source = "copy_demo.xum"
+libs = ["DmaControl.xum", "DmaCopy.xum", "DmaPlan.xum", "SharedRam.xum"]
+images = { DATA = "data.hex" }
+tests = { copy = "copy.jsonl" }
+
+[[config]]
+name = "copy"
+
+[[config]]
+name = "pair"
+top = "DmaPair"
+source = "DmaPair.xum"
+libs = ["DmaPlan.xum"]
+tests = { reorder = "pair.jsonl" }
+
+[[config]]
+name = "ordered"
+top = "DmaPair"
+source = "DmaPair.xum"
+libs = ["DmaPlan.xum"]
+params = { IDS = 1 }
+tests = { in_order = "ordered.jsonl" }

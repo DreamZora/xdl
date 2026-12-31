@@ -1,32 +1,32 @@
-# 55　直接把扩展包目录交给 xdl
+# 55　直接把扩展包目录交给 xumi
 
-**编译与解释共用同一个程序和同一组路径。** 第 54 阶段需要工程工具先把包转换成源码绑定。现在构建系统可把一个或多个本地目录直接交给 Rust `xdl` 驱动。普通 XDL 为行为模型。指定器件后，还能对支持的物理叶生成 Verilog 或 SystemVerilog。新厂商与自研 IP 都只需提供包。未修改语言、标准库或硬件 IR 的语义。
+**编译与解释共用同一个程序和同一组路径。** 第 54 阶段需要工程工具先把包转换成源码绑定。现在构建系统可把一个或多个本地目录直接交给 Rust `xumi` 驱动。普通 Xumi 为行为模型。指定器件后，还能对支持的物理叶生成 Verilog 或 SystemVerilog。新厂商与自研 IP 都只需提供包。未修改语言、标准库或硬件 IR 的语义。
 
 ## 从仓库根运行
 
-默认 release 无需 LLVM、Python 或厂商 SDK。下面只用[工程包](../examples/stage54bind/local/package.toml)和[四拍输入](../examples/stage54bind/short.jsonl)。第一拍复位，随后分别写两路，末拍关闭使能并同时复位。两路都应清零。乘法始终保留普通 XDL 实现。
+默认 release 无需 LLVM、Python 或厂商 SDK。下面只用[工程包](../examples/stage54bind/local/package.toml)和[四拍输入](../examples/stage54bind/short.jsonl)。第一拍复位，随后分别写两路，末拍关闭使能并同时复位。两路都应清零。乘法始终保留普通 Xumi 实现。
 
 ```sh
-cargo build --locked --release --bin xdl
-xdl=target/release/xdl
-top=examples/stage54bind/Bank.xdl
+cargo build --locked --release --bin xumi
+xumi=target/release/xumi
+top=examples/stage54bind/Bank.xum
 local_dir=examples/stage54bind/local
-"$xdl" "$top" --extension "$local_dir" --sim examples/stage54bind/short.jsonl
-"$xdl" "$top" --extension "$local_dir" --device lab --emit sv
+"$xumi" "$top" --extension "$local_dir" --sim examples/stage54bind/short.jsonl
+"$xumi" "$top" --extension "$local_dir" --device lab --emit sv
 ```
 
 现在保留顶层和逻辑包，再指定[另一份实现](../extensions/ice40/register/package.toml)。锁定两个目录后生成绑定报告和 RTL。去掉 `--device ice40` 即可恢复可移植输出，传入目录不会自动替换单元。
 
 ```sh
 set -- --extension "$local_dir" --extension extensions/ice40/register
-"$xdl" "$@" --emit extension-lock -o target/bank.lock
+"$xumi" "$@" --emit extension-lock -o target/bank.lock
 set -- "$top" "$@" --extension-lock target/bank.lock --device ice40
-"$xdl" "$@" --emit sv -o target/Bank.sv
-"$xdl" "$@" --emit v -o target/Bank.v
-"$xdl" "$@" --emit binding -o target/Bank.binding.json
+"$xumi" "$@" --emit sv -o target/Bank.sv
+"$xumi" "$@" --emit v -o target/Bank.v
+"$xumi" "$@" --emit binding -o target/Bank.binding.json
 ```
 
-[Bank](../examples/stage54bind/Bank.xdl) 中的 `import local.cells.logic as Cells` 对应包名 `local.cells` 加导出键 `logic`。[索引](../examples/stage54bind/local/Logic.xdl)列出允许使用的模块。两路 `SampleReg` 共享一个寄存器定义，各自持有独立状态。`Gate[W=2]` 使用一个 LUT。检查报告中的 `instances` 可从路径定位两个寄存器、时钟和引脚，`rtl_line` 与 `sv_line` 分别指向 Verilog 和 SystemVerilog 的单元实例。`sha256` 对应使用相同注释选项时的两份输出。报告没有执行外部数字仿真，`physical_verification` 为 `not_run`。
+[Bank](../examples/stage54bind/Bank.xum) 中的 `import local.cells.logic as Cells` 对应包名 `local.cells` 加导出键 `logic`。[索引](../examples/stage54bind/local/Logic.xum)列出允许使用的模块。两路 `SampleReg` 共享一个寄存器定义，各自持有独立状态。`Gate[W=2]` 使用一个 LUT。检查报告中的 `instances` 可从路径定位两个寄存器、时钟和引脚，`rtl_line` 与 `sv_line` 分别指向 Verilog 和 SystemVerilog 的单元实例。`sha256` 对应使用相同注释选项时的两份输出。报告没有执行外部数字仿真，`physical_verification` 为 `not_run`。
 
 ## 选择路径与任务
 
@@ -37,9 +37,9 @@ set -- "$top" "$@" --extension-lock target/bank.lock --device ice40
 | 工程清单、根包重命名、外部适配器 | [工程工具](stage-54project.md)仍可独立使用。原生入口使用包原名，源码内可用 `as` 起局部别名。依赖下载、版本选择、安装和脚本执行均留给外部工具 |
 | 逻辑输出或仿真 | `--emit` 选择 `sv`、`v`、`rtlil` 或 `gates`，与 `--sim`、`--events` 共用已核对的源码。可选 ORC 仍受[原有支持范围](stage-7d3.md)限制 |
 | 物理输出 | `--device ID` 选取根包声明的实现，只支持双 RTL 与 `--emit binding`。多个实现匹配时用可重复的 `--select PACKAGE.BINDING` 指明，例如 `--select ice40.register.reg`。请求物理 RTLIL、逻辑映射或不支持的组合报 `E_SELECT` |
-| 带器件选择的仿真 | `--device ID --sim …` 或 `--events …` 先检查所选实现，再执行 XDL 行为并明确提示范围。物理模型、综合和实际引脚另做[独立验证](stage-55eda.md) |
+| 带器件选择的仿真 | `--device ID --sim …` 或 `--events …` 先检查所选实现，再执行 Xumi 行为并明确提示范围。物理模型、综合和实际引脚另做[独立验证](stage-55eda.md) |
 
-不从顶层旁边、当前目录或全局缓存猜测包。提供路径的工具可以自行安排下载和缓存。`[tools]` 登记的脚本只参与内容核对，`xdl` 不会运行。DSP 映射与布局、RAM 和 I/O、PLL 仍使用[显式的目标任务](stage-54.md#从任务选择入口)。仅加载包不会启动这些任务。
+不从顶层旁边、当前目录或全局缓存猜测包。提供路径的工具可以自行安排下载和缓存。`[tools]` 登记的脚本只参与内容核对，`xumi` 不会运行。DSP 映射与布局、RAM 和 I/O、PLL 仍使用[显式的目标任务](stage-54.md#从任务选择入口)。仅加载包不会启动这些任务。
 
 ## 55a 与 55b 的可重现输入
 
@@ -47,10 +47,10 @@ set -- "$top" "$@" --extension-lock target/bank.lock --device ice40
 - [逐边检查](../src/extensions/scope.rs)验证公开成员与直接依赖，包括未实例化的模块。顶层不能借用传递依赖。相对导入、裸模块、同一文件的其他路径均不授予额外权限。文件身份的硬链接检查在 Unix 上验证。编译输出禁止覆盖已登记的输入。单独制锁仅核对包，真正编译或仿真时再核对源码图与电路。
 - [`--session-v1`](../tests/extension_session.rs) 每个请求传完整 `extensions` 数组和可选的 `extension_lock` 文件路径，支持输出 `extension-lock`。失败请求不应使成功缓存失效或泄露权限。每次重新读取并核对包，即使全部硬件定义都可复用。该入口只提供逻辑视图。带扩展的 `capture` 尚不支持，旧 `--session` 也不接收扩展，均明确拒绝。
 
-向 `target/release/xdl --session-v1` 输入以下一行可同时获取包锁与四拍结果。
+向 `target/release/xumi --session-v1` 输入以下一行可同时获取包锁与四拍结果。
 
 ```json
-{"version":1,"top":"examples/stage54bind/Bank.xdl","extensions":["examples/stage54bind/local"],"emit":["extension-lock"],"sim":"examples/stage54bind/short.jsonl"}
+{"version":1,"top":"examples/stage54bind/Bank.xum","extensions":["examples/stage54bind/local"],"emit":["extension-lock"],"sim":"examples/stage54bind/short.jsonl"}
 ```
 
 ## 55c 物理绑定
@@ -71,9 +71,9 @@ set -- "$top" "$@" --extension-lock target/bank.lock --device ice40
 
 ```sh
 cargo test --locked --test extension_scope --test extension_session --test extension_binding
-cargo build --locked --release --bin xdl
-cargo build --locked --release --bin xdl --features llvm-orc --target-dir target/orc
-sh experiments/stage55/recheck.sh target/release/xdl target/orc/release/xdl
+cargo build --locked --release --bin xumi
+cargo build --locked --release --bin xumi --features llvm-orc --target-dir target/orc
+sh experiments/stage55/recheck.sh target/release/xumi target/orc/release/xumi
 ```
 
 [联合脚本](../experiments/stage55/recheck.sh)从仓库根运行，仅对可信程序和包执行。需 Python 3.11+、Linux、bubblewrap、Icarus、Yosys 与对应数字模型，见[环境与独立配对复测](../experiments/stage55install/README.md)及[模型目录](stage-55eda.md#从仓库根复测)。部署普通编译和解释无需这些测试工具。

@@ -2,13 +2,13 @@ from pathlib import Path
 from types import SimpleNamespace
 import unittest
 
-from xdl_tools.editor.navigation import Site, instance_type
-from xdl_tools.editor.rename import _guard_unchecked
-from xdl_tools.editor.syntax import _tokens
+from xumi_tools.editor.navigation import Site, instance_type
+from xumi_tools.editor.rename import _guard_unchecked
+from xumi_tools.editor.syntax import _tokens
 
 
 def sites(text):
-    return [Site(Path("Top.xdl"), r, c, word) for word, r, c in _tokens(text.splitlines())]
+    return [Site(Path("Top.xum"), r, c, word) for word, r, c in _tokens(text.splitlines())]
 
 
 class Generated(unittest.TestCase):
@@ -27,7 +27,7 @@ class Generated(unittest.TestCase):
         tokens = sites("import inst.pkg as A module Top(){ inst u[i] = A.Cell() "
                        "if 0 == 1 {inst w[k] = B.Other()} }")
         top = tokens[0].path
-        alias, module = tokens[5], Site(Path("Cell.xdl"), 0, 7, "Cell")
+        alias, module = tokens[5], Site(Path("Cell.xum"), 0, 7, "Cell")
         bound = {t: alias if t.name == "A" else module for t in tokens if t.name in {"A", "Cell"}}
         index = SimpleNamespace(files={top: {"kind": "module"}}, tokens={top: tokens}, targets=bound,
                                 roles={alias: "alias", module: "module"})

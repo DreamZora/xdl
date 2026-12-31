@@ -2,11 +2,11 @@
 
 **从 `c960e7b` 的无目标基线继续。** 同一 Rust 程序负责编译和解释。读源码的入口可按[显式目录规则](stage-54paths.md)补全键，工程工具管理扩展，依赖版本与来源仍由调用者选择。不得让目录顺序决定硬件。首次接入以本地、可审查的源码与工具为范围。
 
-[第 55 阶段](stage-55.md)起 `xdl` 本身也接收 `--extension DIR`，沿用本文的包格式。原生入口使用包原名，根包重命名与工具执行仍交给工程层。[第 58 阶段](stage-58.md)补充多路等延迟流水线声明。
+[第 55 阶段](stage-55.md)起 `xumi` 本身也接收 `--extension DIR`，沿用本文的包格式。原生入口使用包原名，根包重命名与工具执行仍交给工程层。[第 58 阶段](stage-58.md)补充多路等延迟流水线声明。
 
 ## 最小包
 
-只读显式目录下的 `package.toml`。本例导出 `local.cells.logic`。索引沿用普通 XDL 的公开和私有成员机制，库不会因目录相邻自动加入。
+只读显式目录下的 `package.toml`。本例导出 `local.cells.logic`。索引沿用普通 Xumi 的公开和私有成员机制，库不会因目录相邻自动加入。
 
 ```toml
 schema = 1
@@ -14,8 +14,8 @@ name = "local.cells"
 version = "1.0.0"
 
 [files]
-index = "logic.xdl"
-model = "SampleReg.xdl"
+index = "logic.xum"
+model = "SampleReg.xum"
 
 [libraries]
 logic = "index"
@@ -32,15 +32,15 @@ logic = "index"
 
 ```sh
 work=$(mktemp -d)
-python3 -m xdl_tools extensions --extension examples/stage54bind/local \
+python3 -m xumi_tools extensions --extension examples/stage54bind/local \
     --extension extensions/ice40/register --write-lock "$work/packages.json"
-python3 -m xdl_tools extensions --extension extensions/ice40/register \
+python3 -m xumi_tools extensions --extension extensions/ice40/register \
     --extension examples/stage54bind/local --locked "$work/packages.json"
 ```
 
-- [解析器](../xdl_tools/extensions/__init__.py)只读取显式根和它们声明的依赖。命令行相对路径以调用目录为准。包目录先折叠 `..` 再解析目录链接。`[files]` 必须指向包内普通文件，拒绝符号链接和同一物理文件的重复登记。包名、版本、相对布局和所有已登记文件的 SHA-256 构成扩展锁。锁记录整个清单的原始字节摘要，所以只改清单空白也须更新锁。
+- [解析器](../xumi_tools/extensions/__init__.py)只读取显式根和它们声明的依赖。命令行相对路径以调用目录为准。包目录先折叠 `..` 再解析目录链接。`[files]` 必须指向包内普通文件，拒绝符号链接和同一物理文件的重复登记。包名、版本、相对布局和所有已登记文件的 SHA-256 构成扩展锁。锁记录整个清单的原始字节摘要，所以只改清单空白也须更新锁。
 - `extensions --write-lock FILE` 只新建。迁移一组包时保持相对调用目录的布局，用 `--locked FILE` 复核。检查锁无法证明包来源可信。外部库、工具和脚本自行读取的未登记输入仍要由调用方或对应适配器另行核对。
-- 组合 [XDL 工程](stage-54project.md)可使用 `xdl.toml` 的 `extensions` 或 `project --extension DIR`。工程的 `xdl.lock` 另外记录工程单元和源码图。制锁或验锁不触发物理替换。要替换已知的逻辑叶，显式调用 [bind](stage-54bind.md) 并检查返回的包锁、实际引脚和选中视图。只运行普通编译或解释可直接向 `xdl` 提供[源码根或精确绑定](stage-54roots.md)。
+- 组合 [Xumi 工程](stage-54project.md)可使用 `xumi.toml` 的 `extensions` 或 `project --extension DIR`。工程的 `xumi.lock` 另外记录工程单元和源码图。制锁或验锁不触发物理替换。要替换已知的逻辑叶，显式调用 [bind](stage-54bind.md) 并检查返回的包锁、实际引脚和选中视图。只运行普通编译或解释可直接向 `xumi` 提供[源码根或精确绑定](stage-54roots.md)。
 - 只对可信包显式运行 `--run 包名:任务名 -- 参数…`，例如[乘法布局](stage-54dsp.md#从仓库根使用)。入口仅限根包公开的任务。工具在调用目录执行 Python 子进程，沿用当前用户权限。启动前和退出后复查文件，执行期间若发生修改，检查失败也无法撤销外部命令的副作用。没有沙箱、联网或文件访问限制。
 
 ## 原实现与迁移验收

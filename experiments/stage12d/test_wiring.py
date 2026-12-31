@@ -6,13 +6,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.wiring import generate, layout, read_contract
-from xdl_tools.wiring.check import exports, verify
+from xumi_tools.wiring import generate, layout, read_contract
+from xumi_tools.wiring.check import exports, verify
 from ..video import SOURCES
 from .layouts import HERE, TOOL, run
 
 
-COMPILER = Path(os.environ.get("XDL", "target/release/xdl"))
+COMPILER = Path(os.environ.get("XUMI", "target/release/xumi"))
 
 
 class Contracts(unittest.TestCase):
@@ -49,7 +49,7 @@ class Contracts(unittest.TestCase):
             self.assertEqual(result.stdout, "")
 
 
-@unittest.skipUnless(COMPILER.is_file(), "build release or set XDL to a compiler path")
+@unittest.skipUnless(COMPILER.is_file(), "build release or set XUMI to a compiler path")
 class Project(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -116,7 +116,7 @@ class Project(unittest.TestCase):
     def test_single_bit_without_project(self):
         fields = layout(dict(width=1, fields=[["flag", 0, 1]]), "test")
         with TemporaryDirectory() as tmp:
-            path = Path(tmp) / "One.xdl"
+            path = Path(tmp) / "One.xum"
             path.write_text(generate("One", fields))
             rules = {"Layout_One.raw_word": ["input", 1], "Layout_One.value_flag": ["input", 1],
                      "Layout_One.packed_word": ["drive", 1, "value_flag"],
@@ -130,7 +130,7 @@ class Project(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "bad.json"
             path.write_text(json.dumps(dict(top="Adder", checks={})))
-            reply = run([*TOOL, "check", path, "examples/adder/next.xdl", "--compiler", COMPILER],
+            reply = run([*TOOL, "check", path, "examples/adder/next.xum", "--compiler", COMPILER],
                         status=1)
             self.assertIn("nonempty checks", reply.stderr)
             self.assertNotIn("Traceback", reply.stderr)

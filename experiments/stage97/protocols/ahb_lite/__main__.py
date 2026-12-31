@@ -21,18 +21,18 @@ from .oracle import DUAL, SENSOR, SENSOR_FIRST, sensor_rows
 HERE = Path(__file__).resolve().parent
 PACKED_LIB = "c3cff599"
 BUS = "io$ahb_lite$$single_target$T$1$D$2"
-SOURCE = "io/single_target.xdl"
+SOURCE = "io/single_target.xum"
 
 
 def setup(work):
     shutil.copytree(HERE / "lib", work / "current")
-    for entry in ("io/ahb_lite.xdl", SOURCE):
+    for entry in ("io/ahb_lite.xum", SOURCE):
         path = HERE.relative_to(ROOT) / "lib" / entry
-        original = subprocess.check_output(["git", "show", f"{PACKED_LIB}:{path}"], cwd=ROOT)
+        original = subprocess.check_output(["git", "show", f"{PACKED_LIB}:{path.with_suffix('.xdl')}"], cwd=ROOT)
         destination = work / "packed" / entry
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_bytes(original)
-    for path in (*HERE.glob("*.xdl"), *(ROOT / "examples/ahb").glob("*.xdl")):
+        destination.write_bytes(original.replace(b'.xdl"', b'.xum"'))
+    for path in (*HERE.glob("*.xum"), *(ROOT / "examples/ahb").glob("*.xum")):
         shutil.copy(path, work)
 
 
@@ -60,7 +60,7 @@ def mutations(case):
     module = "current/" + SOURCE
     if case.name == "dual":
         edits = {
-            "new_target": ("dual.xdl", "let selected = target ?", "let selected = bit_at(haddr, 10) ?"),
+            "new_target": ("dual.xum", "let selected = target ?", "let selected = bit_at(haddr, 10) ?"),
             "advance_wait": (module, "let take = ready", "let take = (ready | stalled)"),
             "short_error": (module, "let ready = !stalled & !first", "let ready = !stalled"),
             "commit_error": (module, "drive write_fire = finish & writing & !denied",
@@ -71,17 +71,17 @@ def mutations(case):
             yield name, [change], targets.FIRST[name]
     else:
         yield "consume_wait", [
-            ("sampler.xdl", "let pop = bus.read_fire", "let pop = (bus.read_fire | !bus.hready)"),
+            ("sampler.xum", "let pop = bus.read_fire", "let pop = (bus.read_fire | !bus.hready)"),
         ], SENSOR_FIRST["consume_wait"]
         yield "require_local_ready", [
-            ("capture_loop.xdl", "inst device = sampler(", "inst device = sampler(local_ready = rsp_ready,"),
-            ("sampler.xdl", "module sampler(", "module sampler(in local_ready: bit,"),
-            ("sampler.xdl", "let pop = bus.read_fire", "let pop = local_ready & bus.read_fire"),
+            ("capture_loop.xum", "inst device = sampler(", "inst device = sampler(local_ready = rsp_ready,"),
+            ("sampler.xum", "module sampler(", "module sampler(in local_ready: bit,"),
+            ("sampler.xum", "let pop = bus.read_fire", "let pop = local_ready & bus.read_fire"),
         ], SENSOR_FIRST["require_local_ready"]
 
 
 def run_client(work, compiler, case, libs, graph, bits):
-    command = [compiler, case.name + ".xdl"]
+    command = [compiler, case.name + ".xum"]
     for name in libs:
         command.extend(["--lib", name])
     (work / "vectors.jsonl").write_text(vectors_text(case))
@@ -94,7 +94,7 @@ def run_client(work, compiler, case, libs, graph, bits):
         cmd = [*command, "--library-root", library]
         sources = json.loads(success(invoke(work, cmd, "--emit", "sources")))
         members = {p["path"] for p in sources["files"] if p["library"] == "ahb_lite"}
-        expected = {library + "/io/ahb_lite.xdl", library + "/" + SOURCE}
+        expected = {library + "/io/ahb_lite.xum", library + "/" + SOURCE}
         if members != expected or [b["key"] for b in sources["bindings"]] != ["io.ahb_lite"]:
             raise ValueError(sources)
         cost, outputs = run_design(work, cmd, case, graph, bits - int(library == "packed"))
@@ -118,8 +118,8 @@ def run_client(work, compiler, case, libs, graph, bits):
 
 
 def run():
-    compiler = (ROOT / "target/release/xdl").resolve(strict=True)
-    versions = dict(xdl=version(compiler, "--version"), yosys=version("yosys", "-V"),
+    compiler = (ROOT / "target/release/xumi").resolve(strict=True)
+    versions = dict(xumi=version(compiler, "--version"), yosys=version("yosys", "-V"),
                     iverilog=version("iverilog", "-V"), vvp=version("vvp", "-V"))
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -127,9 +127,9 @@ def run():
         rows = list(targets.rows())
         case = interface(targets, rows)
         (work / "vectors.jsonl").write_text(vectors_text(case))
-        original, _ = run_design(work, [compiler, "AhbPair.xdl", "--lib", "AhbWord.xdl"],
+        original, _ = run_design(work, [compiler, "AhbPair.xum", "--lib", "AhbWord.xum"],
                                  case, targets.GRAPH, 91)
-        dual = run_client(work, compiler, interface(DUAL, rows), ["AhbWord.xdl"],
+        dual = run_client(work, compiler, interface(DUAL, rows), ["AhbWord.xum"],
                           {"dual": dict(bus=BUS, left="AhbWord", right="AhbWord"),
                            BUS: {}, "AhbWord": {}}, 91)
         dual.update(coverage=coverage(), original=original)
@@ -137,7 +137,7 @@ def run():
         short = vectors_text(interface(SENSOR, rows[:13]))
         if short != (HERE / "short.jsonl").read_text():
             raise ValueError("short.jsonl no longer matches the sensor collision")
-        sensor = run_client(work, compiler, interface(SENSOR, rows), ["AhbBridge.xdl", "sampler.xdl"],
+        sensor = run_client(work, compiler, interface(SENSOR, rows), ["AhbBridge.xum", "sampler.xum"],
                             {"capture_loop": dict(host="AhbBridge", device="sampler"),
                              "AhbBridge": {}, "sampler": dict(bus=BUS), BUS: {}}, 123)
         active = [(p, post, pre) for p, post, pre in rows[1:] if not p["rst"]]

@@ -1,6 +1,0 @@
-library ports {
-    export wide_read from "wide_read.xdl"
-    export wide_write from "wide_write.xdl"
-    export typed_table from "typed_table.xdl"
-    private lane_store from "lane_store.xdl"
-}

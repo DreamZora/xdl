@@ -1,6 +1,6 @@
 # N3.2　组合量化器
 
-[Quant](../../../examples/conv/Quant.xdl) 用一个组合模块完成 N3 的最后一步。输入 `value` 是跨块累加后的 32 位补码，`lane` 是 3 位输出通道号，输出 `q` 是 8 位补码。通道 0～4 依次加偏置 128、−128、127、−127、0。模块独立输入 5～7 时按零偏置处理。卷积层只有五个输出通道，仍须在写回时屏蔽无效项。
+[Quant](../../../examples/conv/Quant.xum) 用一个组合模块完成 N3 的最后一步。输入 `value` 是跨块累加后的 32 位补码，`lane` 是 3 位输出通道号，输出 `q` 是 8 位补码。通道 0～4 依次加偏置 128、−128、127、−127、0。模块独立输入 5～7 时按零偏置处理。卷积层只有五个输出通道，仍须在写回时屏蔽无效项。
 
 先对输入作符号扩展并加偏置，再用两次加法形成 3 倍值。整个 INT32 范围对应的分子最小为 −6,442,451,328，最大为 6,442,451,325，均能放入 34 位补码。取高 26 位得到向下取整的商，低 8 位是非负余数。余数大于 128 或恰为 128 且商为奇数时加一，最后钳位到 −128～127。每一步采用显式位宽，舍入模式、通道偏置和饱和规则只在工程内定义。
 
@@ -12,8 +12,8 @@
 python3 -m unittest discover -s experiments/conv/quant -t .
 cargo build --release --locked
 cargo build --release --locked --features llvm-orc --target-dir target/8b-orc
-python3 -m experiments.conv.quant --compiler target/release/xdl \
-  --orc target/8b-orc/release/xdl --json target/quant.json
+python3 -m experiments.conv.quant --compiler target/release/xumi \
+  --orc target/8b-orc/release/xumi --json target/quant.json
 diff -u experiments/conv/quant/results.json target/quant.json
 ```
 
@@ -31,4 +31,4 @@ diff -u experiments/conv/quant/results.json target/quant.json
 | 恰为一半时一律向上 | −129 → −128 | −2 | −1 |
 | 舍入后直接取低字节 | 10,879 → 10,880 | 127 | −128 |
 
-**[语言反馈](../../../docs/language-feedback.md#补充反馈的验证边界)。** F16 的第一例表明卷积本身的值域无法替代完整接口边界。F15 的零值用 `wide & 0` 确定宽度，替换为 `sign ? 0 : 0` 在 `Quant.xdl:7:21` 报 `E_TYPE`，用 2³⁴ 与 `wide` 按位与在 `7:23` 报 `E_RANGE`。F17 还保留将 `lane` 改名为 `channel` 的冲突，当前在 `3:37` 报 `E_NAME`。
+**[语言反馈](../../../docs/language-feedback.md#补充反馈的验证边界)。** F16 的第一例表明卷积本身的值域无法替代完整接口边界。F15 的零值用 `wide & 0` 确定宽度，替换为 `sign ? 0 : 0` 在 `Quant.xum:7:21` 报 `E_TYPE`，用 2³⁴ 与 `wide` 按位与在 `7:23` 报 `E_RANGE`。F17 还保留将 `lane` 改名为 `channel` 的冲突，当前在 `3:37` 报 `E_NAME`。

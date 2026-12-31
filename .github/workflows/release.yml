@@ -25,6 +25,8 @@ jobs:
     outputs:
       commit: ${{ steps.plan.outputs.commit }}
       tag: ${{ steps.plan.outputs.tag }}
+      kit: ${{ steps.plan.outputs.kit }}
+      materials: ${{ steps.plan.outputs.materials }}
       addon: ${{ steps.plan.outputs.addon }}
       version: ${{ steps.plan.outputs.version }}
       prerelease: ${{ steps.plan.outputs.prerelease }}
@@ -84,7 +86,7 @@ jobs:
       - id: upload
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: xdl-${{ needs.identity.outputs.tag }}-${{ github.run_attempt }}
+          name: xumi-${{ needs.identity.outputs.tag }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/release/assets/
           if-no-files-found: error
           compression-level: 0
@@ -108,7 +110,7 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -y --no-install-recommends bubblewrap libncurses6
-          .github/tests/xmake.sh "$RUNNER_TEMP/release/kit/xdl" "$RUNNER_TEMP/download/$ADDON"
+          .github/tests/xmake.sh "$RUNNER_TEMP/release/kit/xumi" "$RUNNER_TEMP/download/$ADDON"
 
   publish:
     name: Verify uploaded files and publish
@@ -131,6 +133,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
           REV: ${{ needs.identity.outputs.commit }}
           TAG: ${{ needs.identity.outputs.tag }}
+          KIT: ${{ needs.identity.outputs.kit }}
+          MATERIALS: ${{ needs.identity.outputs.materials }}
           ADDON: ${{ needs.identity.outputs.addon }}
           VERSION: ${{ needs.identity.outputs.version }}
           PRE: ${{ needs.identity.outputs.prerelease }}
@@ -153,8 +157,7 @@ jobs:
 
           cd assets
           echo "$CHECKSUM  SHA256SUMS" | sha256sum --check --strict
-          kit="xdl-${TAG#v}-linux-x86_64"
-          files=("$kit.tar.gz" "$kit-materials.tar.gz" "$ADDON" verification.json SHA256SUMS)
+          files=("$KIT" "$MATERIALS" "$ADDON" verification.json SHA256SUMS)
           jq -e --arg tag "$TAG" --arg version "$VERSION" --arg rev "$REV" \
             '.tag == $tag and .version == $version and .commit == $rev and .builds == 2' verification.json
           sha256sum --check --strict SHA256SUMS
@@ -164,7 +167,7 @@ jobs:
 
           Optional: extract $ADDON and follow [the Xmake guide]($GITHUB_SERVER_URL/$GH_REPO/blob/$REV/integrations/xmake/README.md)."
           gh release create "$TAG" --verify-tag --draft --prerelease="$PRE" \
-            --title "XDL $VERSION" --notes "$notes" "${files[@]}"
+            --title "Xumi $VERSION" --notes "$notes" "${files[@]}"
 
           draft=$(releases | jq -er 'select(length == 1) | .[0] | select(.draft) | .id')
           api="repos/$GH_REPO/releases/$draft"

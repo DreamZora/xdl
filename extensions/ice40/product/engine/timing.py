@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import tomllib
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from . import routed
 
 POLICY = tomllib.loads((Path(__file__).resolve().parents[1]/"policy.toml").read_text())

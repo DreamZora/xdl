@@ -23,11 +23,11 @@ fn assertion(signal: &str, high: bool) -> String {
 }
 
 fn meta(s: &Signal) -> String {
-    format!("xdl${}$meta", s.name)
+    format!("xumi${}$meta", s.name)
 }
 
 pub(super) fn local_reset(name: &str) -> String {
-    format!("xdl${name}$reset")
+    format!("xumi${name}$reset")
 }
 
 // A common reset input may serve several domains. Forward a distinct
@@ -149,7 +149,7 @@ impl Rtl {
     // External assertion sets both stages even if the clock is stopped.
     // Stage 1 is still high at the second release edge seen by the user flops.
     fn release(&mut self, name: &str, domain: &Domain, clock: &str, signal: &str) {
-        let chain = format!("xdl${name}$release");
+        let chain = format!("xumi${name}$release");
         let reset = local_reset(name);
         let event = assertion(signal, domain.active_high);
         let active = condition(signal, domain.active_high);

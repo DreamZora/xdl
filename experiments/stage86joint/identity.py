@@ -1,8 +1,8 @@
 """Validate compiler-specific cache identities before comparing project reports."""
 from copy import deepcopy
 
-from xdl_tools.coverage import require
-from xdl_tools.project import build, digest, encoded, resolve
+from xumi_tools.coverage import require
+from xumi_tools.project import build, digest, encoded, resolve
 from ..stage86edits import RC2, sha
 
 

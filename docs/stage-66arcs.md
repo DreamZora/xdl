@@ -29,12 +29,12 @@
 
 [实测归档](../experiments/stage66arcs/results.json)按种子保留 SDF 和网表摘要。网表仅统一 Yosys 安装路径前缀，以便与[实际布线归档](../experiments/stage66route/results.json)交叉检查。对每份 SDF 分别删除 104 条输入和 16 条读出弧中的任意一条，再分别注入 22 个故障，涵盖同数量重复位、错误采样沿、时钟来源、读出变化、库文件、端口方向和模式等。三个种子共 426 次，均拒绝且命中预期原因。单元检查和[路径计算](../experiments/stage66paths/README.md)分开。
 
-从仓库根运行下列命令。离线测试使用归档。完整复测需 66a 所用的工具环境，`XDL_ICE_ROOT` 指向该环境的安装根。已有相同交付时可直接指定其目录给 `--routes`。
+从仓库根运行下列命令。离线测试使用归档。完整复测需 66a 所用的工具环境，`XUMI_ICE_ROOT` 指向该环境的安装根。已有相同交付时可直接指定其目录给 `--routes`。
 
 ```sh
 python3 -m unittest discover -s experiments/stage66arcs -t .
 work="$(mktemp -d)"
-python3 -m experiments.stage66route --compiler target/release/xdl --out "$work" --compare
+python3 -m experiments.stage66route --compiler target/release/xumi --out "$work" --compare
 python3 -m experiments.stage66arcs --routes "$work" \
-  --library "$XDL_ICE_ROOT/share/fpga-icestorm/chipdb/timings_hx1k.txt" --compare
+  --library "$XUMI_ICE_ROOT/share/fpga-icestorm/chipdb/timings_hx1k.txt" --compare
 ```

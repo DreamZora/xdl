@@ -10,7 +10,7 @@ from . import CASES, EVENTS, EXAMPLE, HERE, LINKS, TOP, build, digest, expected,
 
 
 def command(work, view, *, trace=None, netlist=None, model=None):
-    args = [sys.executable, "-m", "xdl_tools", "replay", work / (view + ".plan.json"),
+    args = [sys.executable, "-m", "xumi_tools", "replay", work / (view + ".plan.json"),
             "--netlist", netlist or work / (view + ".json"),
             "--vectors", trace or work.parent / "vectors.jsonl"]
     if view == "leaf":
@@ -134,7 +134,7 @@ def exercise(compiler, root):
         results[case] = views
     reasons, bad_models = rejected(root)
     require(tools["compiler"] == digest(compiler), "compiler changed during run")
-    return dict(tools=tools, results=results, trace=digest(trace), source=digest(EXAMPLE / "Tagged.xdl"),
+    return dict(tools=tools, results=results, trace=digest(trace), source=digest(EXAMPLE / "Tagged.xum"),
                 rejected=reasons, bad_models=bad_models)
 
 

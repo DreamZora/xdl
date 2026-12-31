@@ -88,9 +88,9 @@ def prepare(work, case, variant):
         folders["transpose"] = HERE
     if case.name == "profiles":
         folders["sum_tree"] = HERE.parent / "stage96"
-    files = [name+".xdl" for name in folders]
+    files = [name+".xum" for name in folders]
     for name, folder in folders.items():
-        file = name + ".xdl"
+        file = name + ".xum"
         (work / file).write_text((folder / file).read_text())
     return dict(version=1, params=case.params, top=files[0], libs=files[1:], emit=EMIT,
                 library_roots=[str(STD)])

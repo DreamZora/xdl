@@ -1,12 +1,12 @@
 # 小表双读写与复位释放
 
-**一读一写优先用原生 RAM。** 它提供[同址读旧、读新或组合读](storage.md#ram-端口与冲突)，复位保留内容，可逐位掩码写。若两个客户端都要独立读写，且要求异步清空整个小表，可试用 [`trial.tables.dual_rw`](../experiments/stage97/additions/dual/lib/trial/dual_rw.xdl)。它用寄存器实现，表项越多，读选择和复位负载越高。没有假定器件支持双写硬 RAM。
+**一读一写优先用原生 RAM。** 它提供[同址读旧、读新或组合读](storage.md#ram-端口与冲突)，复位保留内容，可逐位掩码写。若两个客户端都要独立读写，且要求异步清空整个小表，可试用 [`trial.tables.dual_rw`](../experiments/stage97/additions/dual/lib/trial/dual_rw.xum)。它用寄存器实现，表项越多，读选择和复位负载越高。没有假定器件支持双写硬 RAM。
 
-[调用例](../experiments/stage97/additions/dual/lookup_pair.xdl)比较两个表项。两个读都成功且数据相等才给出 `equal_pair`，不能单凭两个读口都返回零判断相等。从仓库根导出：
+[调用例](../experiments/stage97/additions/dual/lookup_pair.xum)比较两个表项。两个读都成功且数据相等才给出 `equal_pair`，不能单凭两个读口都返回零判断相等。从仓库根导出：
 
 ```sh
 d=experiments/stage97/additions/dual
-target/release/xdl "$d/lookup_pair.xdl" --library-root "$d/lib" -P W=8 -P D=3 --emit sv
+target/release/xumi "$d/lookup_pair.xum" --library-root "$d/lib" -P W=8 -P D=3 --emit sv
 ```
 
 ## 什么时候接受和重发
@@ -25,7 +25,7 @@ target/release/xdl "$d/lookup_pair.xdl" --library-root "$d/lib" -P W=8 -P D=3 --
 
 ## 回放与代价
 
-[判据与激励](../experiments/stage97/additions/dual/oracle.py)先于实现登记在 `0476cab3`，采用字典和有效沿计数。[`4045e870` 的结果](measurements/stage-97/additions/dual/results.json)覆盖所有地址引脚组合和空、读、写的九种命令组合。双口三档共 1,638 个事件。另用[原生 RAM](../examples/storage/ram.xdl)跑 17 个事件，逐位检查未初始化、掩码写、复位保留和读口保持。解释器与四种输出综合前后均与各自预期一致。双口的输入均为已知值。
+[判据与激励](../experiments/stage97/additions/dual/oracle.py)先于实现登记在 `0476cab3`，采用字典和有效沿计数。[`4045e870` 的结果](measurements/stage-97/additions/dual/results.json)覆盖所有地址引脚组合和空、读、写的九种命令组合。双口三档共 1,638 个事件。另用[原生 RAM](../examples/storage/ram.xum)跑 17 个事件，逐位检查未初始化、掩码写、复位保留和读口保持。解释器与四种输出综合前后均与各自预期一致。双口的输入均为已知值。
 
 下表为 Yosys 0.52 `synth -flatten -noabc` 的总单元数，包含触发器，不计层次元数据。两种 RTL、字级 RTLIL 与门级 RTLIL 的触发器数相同。原生对照有不同的端口与复位合同，不能按面积直接替换。
 
@@ -40,9 +40,9 @@ target/release/xdl "$d/lookup_pair.xdl" --library-root "$d/lib" -P W=8 -P D=3 --
 
 **注错。** 在 (8,3) 全层把同步释放替换成直接异步释放，事件 6 的 `ok_a` 提前有效。取消同址双写拒绝，事件 15 的 `ok_b` 错误。保留应答但漏掉 B 写，直到事件 21 的 `q_a` 才暴露。把新字转发给同时读取的 A，事件 23 的 `q_a` 首错。四种故障在解释器和四种输出综合前后均命中上述位置。仅改父域释放方式在调用点 17:32 报 `E_RESET`，漏传库根在导入点 1:8 报 `E_IMPORT`。
 
-从仓库根复测，使用与 `728c782b` 相同的编译器源码、默认构建、Python 3.10+、Icarus 12.0 和 Yosys 0.52。第二条命令将 XDL 程序路径显式传给[对照脚本](../experiments/stage97/additions/dual/__main__.py)。
+从仓库根复测，使用与 `728c782b` 相同的编译器源码、默认构建、Python 3.10+、Icarus 12.0 和 Yosys 0.52。第二条命令将 Xumi 程序路径显式传给[对照脚本](../experiments/stage97/additions/dual/__main__.py)。
 
 ```sh
-cargo build --release --locked --bin xdl
-XDL_COMPILER=target/release/xdl python3 -m experiments.stage97.additions.dual
+cargo build --release --locked --bin xumi
+XUMI_COMPILER=target/release/xumi python3 -m experiments.stage97.additions.dual
 ```

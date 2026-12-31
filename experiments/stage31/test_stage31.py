@@ -15,11 +15,11 @@ class SampleHub(TestCase):
         cls.cases = reference.cases()
 
     def test_locked_source_and_binding(self):
-        self.assertEqual(digest(PROJECT/"xdl.lock"), self.report["project"]["lock"])
-        self.assertEqual({p.relative_to(PROJECT).as_posix(): digest(p) for p in PROJECT.rglob("*.xdl")},
+        self.assertEqual(digest(PROJECT/"xumi.lock"), self.report["project"]["lock"])
+        self.assertEqual({p.relative_to(PROJECT).as_posix(): digest(p) for p in PROJECT.rglob("*.xum")},
                          self.report["artifacts"]["sources"])
         bindings = self.report["project"]["bindings"]
-        self.assertEqual({r["path"] for r in bindings}, {"codec/entry.xdl"})
+        self.assertEqual({r["path"] for r in bindings}, {"codec/entry.xum"})
         self.assertEqual({r["local"] for r in bindings}, {"Format", "codec"})
 
     def test_all_inputs_and_counts(self):

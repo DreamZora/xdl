@@ -6,18 +6,18 @@
 
 ```sh
 d=experiments/stage168/independent
-x=target/release/xdl
+x=target/release/xumi
 "$x" "$d/answers/library/1/encoder.xdl" --library-root experiments/stage168/lib --sim "$d/public.jsonl"
 ```
 
-第 2 拍 0 号源送 7，线路从低翻到高，沿前 `levels=8`，沿后 `phase=1`。换成[原版](library/encoder.xdl)，它把续段当成包尾，等待结束许可，沿前 `accepted` 应为 1、实际为 0。[手写版](plain/encoder.xdl)不用库根。
+第 2 拍 0 号源送 7，线路从低翻到高，沿前 `levels=8`，沿后 `phase=1`。换成[原版](library/encoder.xum)，它把续段当成包尾，等待结束许可，沿前 `accepted` 应为 1、实际为 0。[手写版](plain/encoder.xum)不用库根。
 
 ## 复查独立判据与硬件
 
 从仓库根运行，`x`、`jit` 分别指定同修订的默认、静态 ORC 程序。宿主需要 Linux x86-64、Python 3.10+、bubblewrap、Yosys 0.52、Icarus Verilog 12.0 和 vvp。只验题用第一条，完整复测已包含验题。
 
 ```sh
-jit=target/static-orc/x86_64-unknown-linux-gnu/release/xdl
+jit=target/static-orc/x86_64-unknown-linux-gnu/release/xumi
 python3 -B -m experiments.stage168.independent.preflight "$x"
 out=$(mktemp -d)
 python3 -B -m experiments.stage168.independent "$x" "$jit" > "$out/results.jsonl"

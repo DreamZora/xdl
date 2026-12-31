@@ -6,11 +6,11 @@ use std::fmt::Write;
 use std::fs;
 use std::sync::Arc;
 use std::time::Instant;
-use xdl::project::{Build, Project};
+use xumi::project::{Build, Project};
 
-const TOP: &str = "examples/hierarchy/Pair.xdl";
-const BOARD: &str = "examples/timing/Pair.xdlt";
-const WIDE: &str = "examples/timing/wide.xdlt";
+const TOP: &str = "examples/hierarchy/Pair.xum";
+const BOARD: &str = "examples/timing/Pair.xumt";
+const WIDE: &str = "examples/timing/wide.xumt";
 const EDITS: [&str; 5] = ["unchanged", "board", "instance", "hardware", "repair"];
 
 #[derive(Clone)]
@@ -25,8 +25,8 @@ impl Snapshot {
         Self {
             sources: [
                 TOP,
-                "examples/hierarchy/Lane.xdl",
-                "examples/counter/next.xdl",
+                "examples/hierarchy/Lane.xum",
+                "examples/counter/next.xum",
             ]
             .map(|path| (path.to_owned(), fs::read_to_string(path).unwrap()))
             .into(),
@@ -60,7 +60,7 @@ struct Sample {
     hardware_ns: u128,
     timing_ns: u128,
     total_ns: u128,
-    failure: Option<(xdl::Error, u128)>,
+    failure: Option<(xumi::Error, u128)>,
 }
 
 fn timed(project: &mut Project, input: &Snapshot, bad: Option<&Snapshot>) -> Sample {

@@ -5,9 +5,9 @@ use serde::Deserialize;
 use sha2::{Digest, Sha256};
 
 pub(super) const HELP: &str = "\
-xdl timing SOURCE.xdl|PROJECT.toml [--target TARGET.toml] [--relation DUAL.toml]
-xdl clockpaths SOURCE.xdl --target TARGET.toml --relation CROSSING.toml
-  [--timing FILE.xdlt]... [--lib FILE]... [--library KEY=FILE]... [-P NAME=VALUE]...
+xumi timing SOURCE.xum|PROJECT.toml [--target TARGET.toml] [--relation DUAL.toml]
+xumi clockpaths SOURCE.xum --target TARGET.toml --relation CROSSING.toml
+  [--timing FILE.xumt]... [--lib FILE]... [--library KEY=FILE]... [-P NAME=VALUE]...
   --export-only | --liberty DIR|FILE... --yosys FILE --abc FILE --sta FILE [--corner NAME]...
   [--check-sdc FILE] (--out EMPTY_DIR | --verify-report report.json)
 Repeat --liberty for individual Liberty files, including the map corner.
@@ -96,7 +96,7 @@ impl Options {
             opt.resolve_project()?;
         }
         ensure!(
-            opt.source.ends_with(".xdl") && !opt.target.as_os_str().is_empty(),
+            opt.source.ends_with(".xum") && !opt.target.as_os_str().is_empty(),
             "E_INPUT: {HELP}"
         );
         Ok(opt)
@@ -159,7 +159,7 @@ impl Options {
             output: None,
         };
         let (build, _) = files.build(
-            &mut xdl::project::Project::default(),
+            &mut xumi::project::Project::default(),
             &d.params,
             std::iter::empty(),
         )?;

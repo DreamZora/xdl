@@ -9,9 +9,9 @@ import sys
 from tempfile import TemporaryDirectory
 import tomllib
 
-from xdl_tools.extensions import resolve as extensions
-from xdl_tools.project import digest, encoded
-from xdl_tools.project.targets import resolve as target
+from xumi_tools.extensions import resolve as extensions
+from xumi_tools.project import digest, encoded
+from xumi_tools.project.targets import resolve as target
 from ..clockpaths.__main__ import run, snapshot
 from ..timing import LIBRARIES, TYPICAL, mapping, require, settings
 from ..timing.sg13g2 import LIBRARY_PREFIX
@@ -24,7 +24,7 @@ def analyze(args, package, work):
     spec = tomllib.loads(relation.decode())
     clocks, chains, ports = intent.resolve(meta, graph, spec)
     top = meta["top"]
-    record = dict(format="xdl-dual-v2", top=top, relation=spec, relation_sha256=sha256(relation).hexdigest(),
+    record = dict(format="xumi-dual-v2", top=top, relation=spec, relation_sha256=sha256(relation).hexdigest(),
                   clocks=clocks, chains=chains, ports=ports, sources=sources, timing_files=meta["timing_files"],
                   parameters=meta["timing"]["parameters"], tools=tools, map_corner=TYPICAL,
                   settings=settings(target(package/"target.toml").lock()), liberty=LIBRARIES,
@@ -63,7 +63,7 @@ def analyze(args, package, work):
               "violated" if any(v["violations"] for v in views.values()) else "met")
     require(all(digest(Path(row["path"])) == row["sha256"] for row in sources["files"])
             and all(digest(Path(row["file"])) == row["sha256"] for row in meta["timing_files"])
-            and args.relation.read_bytes() == relation and digest(args.compiler) == tools["xdl"]["sha256"]
+            and args.relation.read_bytes() == relation and digest(args.compiler) == tools["xumi"]["sha256"]
             and all(digest(work/f) == checksum for f, checksum in files.items()), "E_STALE", "input changed")
     record.update(artifacts=files, views=views, unresolved=unresolved, status=status,
                   scope="dynamic data pairs after reset, proven constants and unused inputs separate, ideal clocks",
@@ -88,7 +88,7 @@ def analyze(args, package, work):
 def main(package):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("source", type=Path)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--library", action="append", default=[], metavar="KEY=FILE")
     cli.add_argument("--lib", action="append", default=[])
     cli.add_argument("--timing", action="append", default=[])

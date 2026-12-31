@@ -1,4 +1,4 @@
-from xdl_tools.properties import Response, replay
+from xumi_tools.properties import Response, replay
 
 
 def monitor(command, inputs):

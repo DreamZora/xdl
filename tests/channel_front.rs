@@ -1,11 +1,11 @@
 //! Check the protocol boundary, independently of RTL output and event scheduling.
 use num_bigint::BigUint;
 use std::collections::BTreeMap;
-use xdl::compile;
-use xdl::ir::{Design, Op, ReadMode, Role, Signal, Type};
+use xumi::compile;
+use xumi::ir::{Design, Op, ReadMode, Role, Signal, Type};
 
-const EVENT: &str = include_str!("../examples/storage/event.xdl");
-const FIFO: &str = include_str!("../examples/storage/async_fifo.xdl");
+const EVENT: &str = include_str!("../examples/storage/event.xum");
+const FIFO: &str = include_str!("../examples/storage/async_fifo.xum");
 
 fn signal<'a>(d: &'a Design, name: &str, owner: &str, ty: Type) -> &'a Signal {
     let s = d.signals.iter().find(|s| s.name == name).unwrap();
@@ -50,7 +50,7 @@ fn reject_unsafe_bindings_at_the_source() {
         ("channel link", "channel src", "E_DUP", "src"),
     ] {
         let src = EVENT.replace(old, new);
-        let err = compile("event.xdl", &src, &BTreeMap::new()).unwrap_err();
+        let err = compile("event.xum", &src, &BTreeMap::new()).unwrap_err();
         assert_eq!(err.code, code, "{new}: {err:?}");
         let at = err.at;
         assert_eq!(
@@ -66,7 +66,7 @@ fn reject_unsafe_bindings_at_the_source() {
         .replace("in rst_n: reset", "in rst_n: reset, in other: reset")
         .replacen("low(rst_n)", "low(other)", 1);
     assert_eq!(
-        compile("event.xdl", &separate, &BTreeMap::new())
+        compile("event.xum", &separate, &BTreeMap::new())
             .unwrap_err()
             .code,
         "E_CHANNEL"
@@ -95,7 +95,7 @@ fn fifo_arity_shape_and_payload_are_checked_before_lowering() {
         ("link.data", "link.valid", "E_TYPE"),
         ("link.data", "data_in", "E_CDC"),
     ] {
-        let err = compile("fifo.xdl", &FIFO.replace(old, new), &BTreeMap::new()).unwrap_err();
+        let err = compile("fifo.xum", &FIFO.replace(old, new), &BTreeMap::new()).unwrap_err();
         assert_eq!(err.code, code, "{new}: {err:?}");
     }
 }
@@ -110,7 +110,7 @@ fn bridge_crosses_only_registered_toggles_and_local_release() {
         )
         .replace("sync dst {", "sync dst { send echo(link.valid)")
         .replace("low(rst_n)", "high(rst_n)");
-    let d = compile("both.xdl", &both, &BTreeMap::new()).unwrap();
+    let d = compile("both.xum", &both, &BTreeMap::new()).unwrap();
     assert!(d.memories.is_empty());
     for (name, src, dst) in [("link", "src", "dst"), ("echo", "dst", "src")] {
         for (field, local, remote, owner) in [
@@ -152,7 +152,7 @@ fn reverse_block_order_preserves_gray_crossing_and_gated_head() {
                 ("W".into(), BigUint::from(width)),
                 ("D".into(), BigUint::from(depth)),
             ]);
-            let d = compile("fifo.xdl", source, &params).unwrap();
+            let d = compile("fifo.xum", source, &params).unwrap();
             let m = &d.memories[0];
             assert_eq!(
                 (&*m.name, &*m.domain, m.width, m.depth),
@@ -226,7 +226,7 @@ fn two_fifos_and_a_local_ram_keep_independent_storage_ids() {
         let chosen = link.data
         send other(link.valid, chosen)",
         );
-    let design = compile("multi.xdl", &source, &BTreeMap::new()).unwrap();
+    let design = compile("multi.xum", &source, &BTreeMap::new()).unwrap();
     assert_eq!(design.memories.len(), 3);
     for (index, name, reader) in [
         (0, "cells", "local"),

@@ -28,7 +28,7 @@ def measure(work, compiler):
         expected[n].append(dict(checked=240, engine="interpreter", events=240, status="ok"))
         for arm in ARMS:
             src = HERE / "plain" if arm == "plain" else HERE
-            request = dict(version=1, top=str(HERE / "packets.xdl"), libs=[str(src / "transport.xdl")],
+            request = dict(version=1, top=str(HERE / "packets.xum"), libs=[str(src / "transport.xum")],
                            library_roots=[str(HERE / "lib")] if arm == "trial" else [],
                            params=dict(N=n), events=name, emit=[])
             requests[arm, n] = (json.dumps(request) + "\n").encode()

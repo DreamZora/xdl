@@ -6,8 +6,8 @@ from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 
-from xdl_tools.project import resolve
-from xdl_tools.project.manifest import library_flags
+from xumi_tools.project import resolve
+from xumi_tools.project.manifest import library_flags
 from ..stage5.runner import edit
 from ..stage7a.runner import check_hierarchy, invoke, success
 from ..stage7d.measure import digest

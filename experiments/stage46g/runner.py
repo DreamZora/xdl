@@ -99,7 +99,7 @@ def hardware(work, cmd, case, graph, links, fault):
 
 
 def run(suite, top, variant, binary, orc, quick):
-    with TemporaryDirectory(prefix="xdl-queue-uses-") as tmp:
+    with TemporaryDirectory(prefix="xumi-queue-uses-") as tmp:
         work = Path(tmp)
         case, args, graph, links, stats, fault = materialize(work, suite, top, variant)
         cmd = [binary, *args]

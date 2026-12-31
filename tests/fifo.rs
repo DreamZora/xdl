@@ -1,14 +1,14 @@
 //! A next-state equation reads the old register, even if the equation for that
 //! register has already appeared. Check every ordering of the four FIFO updates.
 use std::collections::BTreeMap;
-use xdl::{compile, dump, rtl};
+use xumi::{compile, dump, rtl};
 
-const FIFO: &str = include_str!("../examples/fifo2/next.xdl");
+const FIFO: &str = include_str!("../examples/fifo2/next.xum");
 
 #[test]
 fn every_fifo_order_has_the_same_drivers() {
     let params = BTreeMap::from([("W".into(), 17u32.into())]);
-    let original = compile("fifo.xdl", FIFO, &params).unwrap();
+    let original = compile("fifo.xum", FIFO, &params).unwrap();
     let expected = rtl::emit(&original, "sv", false).unwrap();
     let lines: Vec<_> = FIFO
         .lines()
@@ -22,7 +22,7 @@ fn every_fifo_order_has_the_same_drivers() {
                 let d = 6 - a - b - c;
                 let reordered = [lines[a], lines[b], lines[c], lines[d]].join("\n");
                 let text = FIFO.replace(&lines.join("\n"), &reordered);
-                let graph = compile("fifo.xdl", &text, &params).unwrap();
+                let graph = compile("fifo.xum", &text, &params).unwrap();
                 assert_eq!(rtl::emit(&graph, "sv", false).unwrap(), expected);
                 let ir = dump(&graph);
                 for name in ["front", "rear", "full", "occupied"] {

@@ -1,15 +1,15 @@
 use std::collections::BTreeMap;
-use xdl::{
+use xumi::{
     compile, dump,
     timing::{Frequency, PrimaryClock},
 };
 
-const SRC: &str = include_str!("../examples/blink/next.xdl");
+const SRC: &str = include_str!("../examples/blink/next.xum");
 
 #[test]
 fn stable_clock_identity_and_priority() {
-    let before = compile("b.xdl", SRC, &BTreeMap::new()).unwrap();
-    let after = compile("b.xdl", &format!("// moved\n\n{SRC}"), &BTreeMap::new()).unwrap();
+    let before = compile("b.xum", SRC, &BTreeMap::new()).unwrap();
+    let after = compile("b.xum", &format!("// moved\n\n{SRC}"), &BTreeMap::new()).unwrap();
     let freq = Frequency::new(
         num_rational::BigRational::from_integer(50.into()),
         "MHz",
@@ -59,7 +59,7 @@ fn both_is_an_ir_trigger_with_no_default_rtl_mapping() {
     let design = compile("blink", &src, &BTreeMap::new()).unwrap();
     assert_eq!(dump(&design)["domains"]["default"]["edge"], "both");
     for target in ["sv", "v"] {
-        let error = xdl::rtl::emit(&design, target, true).unwrap_err();
+        let error = xumi::rtl::emit(&design, target, true).unwrap_err();
         assert_eq!(error.code, "E_TARGET");
     }
 }

@@ -28,7 +28,7 @@ python3 -m unittest discover -s experiments/f62verify -t .
 实跑使用 Linux x86-64，安装 `readelf` 与匹配的 LLVM 21 共享库。按[开发版构建说明](../integration/README.md)取得对照程序。以下 `static`、`llvm` 为同一修订的两个程序路径，`static_sha` 和 `llvm_sha` 来自独立构建记录。各采集命令须使用新目录。筛查可用未冻结静态程序。正式控制组和采集限 1.0.1。
 
 ```sh
-base=target/production/B/target/x86_64-unknown-linux-gnu/release/xdl
+base=target/production/B/target/x86_64-unknown-linux-gnu/release/xumi
 python3 -m experiments.f62verify screen target/f62-screen "$base" "$static" --cpu 10
 set -- "$base" "$static" "$llvm" --sha256 "$static_sha" --orc-sha256 "$llvm_sha"
 python3 -m experiments.f62verify control target/f62-control "$@"

@@ -1,13 +1,13 @@
 # Copy next to one app and supply protocol/ and cells/ explicitly.
-XDL ?= xdl
+XUMI ?= xumi
 TOP ?= calibrator
 LIB ?= 1
 CELL ?= 1
 LOCK ?= lock
 VECTORS ?= short.jsonl
 
-source_args = $(TOP).xdl --library-root lib/$(LIB) --library-root protocol --extension cells/$(CELL)
-compile = "$(XDL)" $(source_args) --extension-lock "$(LOCK)/cells.lock"
+source_args = $(TOP).xum --library-root lib/$(LIB) --library-root protocol --extension cells/$(CELL)
+compile = "$(XUMI)" $(source_args) --extension-lock "$(LOCK)/cells.lock"
 ifeq ($(TOP),calibrator)
 compile += --image LEVELS=levels.hex
 endif
@@ -24,13 +24,13 @@ all: verify
 # The source graph includes absolute extension paths. Keep the lock relocatable.
 sources:
 	@mkdir -p out
-	"$(XDL)" $(source_args) --emit source-graph -o out/graph
+	"$(XUMI)" $(source_args) --emit source-graph -o out/graph
 	jq --arg root "$$(pwd -P)/" 'walk(if type == "string" then ltrimstr($$root) else . end)' \
 	    out/graph > out/sources.json
 
 record: sources
 	@test ! -e "$(LOCK)" || { echo 'Choose a fresh LOCK directory' >&2; exit 1; }
-	"$(XDL)" --extension cells/$(CELL) --emit extension-lock -o out/cells.lock
+	"$(XUMI)" --extension cells/$(CELL) --emit extension-lock -o out/cells.lock
 	mkdir "$(LOCK)"
 	cp out/sources.json out/cells.lock "$(LOCK)/"
 ifeq ($(TOP),calibrator)

@@ -78,7 +78,7 @@ def main():
     entries = dict(matrix(args.legacy))
     checks = {}
     report = dict(program=digest(exe), yosys=version("yosys", "-V"), checks=checks)
-    with TemporaryDirectory(prefix="xdl-52-proof-") as tmp:
+    with TemporaryDirectory(prefix="xumi-52-proof-") as tmp:
         work = Path(tmp)
         for key, mode in obligations(args.legacy):
             lhs, rhs = key+"/plain/correct", key+"/"+mode

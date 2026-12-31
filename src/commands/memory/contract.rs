@@ -5,8 +5,8 @@ use std::collections::BTreeMap;
 
 fn inventory(input: &Value) -> Result<BTreeMap<&str, &Value>, String> {
     let object = input.as_object().ok_or("expected a contract object")?;
-    if object.len() != 3 || input["format"] != "xdl-memory-contract-v1" {
-        return Err("expected format xdl-memory-contract-v1, top and banks".into());
+    if object.len() != 3 || input["format"] != "xumi-memory-contract-v1" {
+        return Err("expected format xumi-memory-contract-v1, top and banks".into());
     }
     let top = input["top"]
         .as_str()
@@ -48,7 +48,7 @@ fn inventory(input: &Value) -> Result<BTreeMap<&str, &Value>, String> {
 
 pub(super) fn compare(report: &Value, file: &str) -> Result<(Value, u8), String> {
     let text = crate::read_source(file)?;
-    let input = xdl::strict_json(&text).map_err(|e| format!("{file}: E_MEMORY_CONTRACT: {e}"))?;
+    let input = xumi::strict_json(&text).map_err(|e| format!("{file}: E_MEMORY_CONTRACT: {e}"))?;
     let mut expected = inventory(&input).map_err(|e| format!("{file}: E_MEMORY_CONTRACT: {e}"))?;
     let mut uncovered = Vec::new();
     let mut differences = Vec::new();
@@ -86,7 +86,7 @@ pub(super) fn compare(report: &Value, file: &str) -> Result<(Value, u8), String>
         ("matched", 0)
     };
     Ok((
-        json!({"format":"xdl-memory-check-v1","scope":"logical","top":report["top"],
+        json!({"format":"xumi-memory-check-v1","scope":"logical","top":report["top"],
         "status":status,"checked":checked,"missing":expected.into_keys().collect::<Vec<_>>(),
         "uncovered":uncovered,"differences":differences}),
         code,

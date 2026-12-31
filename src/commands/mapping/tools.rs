@@ -42,7 +42,7 @@ impl Scratch {
         }
         let pid = std::process::id();
         for n in 0.. {
-            let path = parent.join(format!(".xdl-map-{pid}-{n}"));
+            let path = parent.join(format!(".xumi-map-{pid}-{n}"));
             match builder.create(&path) {
                 Ok(()) => return Ok(Self(path)),
                 Err(e) if e.kind() == io::ErrorKind::AlreadyExists => continue,

@@ -18,7 +18,7 @@ def edit(source, old, new):
 
 
 def prepare(work, compiler, case, source):
-    path = work / f"{case.top}.xdl"
+    path = work / f"{case.top}.xum"
     path.write_text(source)
     return [compiler, path.name, "-P", f"W={case.width}", "-P", f"D={case.depth}"]
 
@@ -167,8 +167,8 @@ def unknown_control(work, compiler):
 def hierarchy(work, compiler):
     """Same specialization and address stream but different data and validity histories."""
     case = Case("read_new", 8, 3)
-    (work / "Ram.xdl").write_text(case.source())
-    (work / "Pair.xdl").write_text("""module Pair(
+    (work / "Ram.xum").write_text(case.source())
+    (work / "Pair.xum").write_text("""module Pair(
     in clk: clock, in rst: bit,
     in re: bit, in raddr: uint[2], in we: bit, in waddr: uint[2],
     in wdata: uint[8], in mask: uint[8], out left: uint[8], out right: uint[8]
@@ -190,7 +190,7 @@ def hierarchy(work, compiler):
         for phase in ("before", "after"):
             if row[phase]:
                 row[phase] = dict(left=row[phase]["q"], right=other[phase]["q"])
-    command = [compiler, "Pair.xdl", "--lib", "Ram.xdl"]
+    command = [compiler, "Pair.xum", "--lib", "Ram.xum"]
     events(work, command, rows, dict(left=8, right=8))
     return len(rows)
 

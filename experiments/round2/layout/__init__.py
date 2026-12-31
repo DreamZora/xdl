@@ -16,7 +16,7 @@ FROZEN = {
 
 
 class Plan:
-    """Patch positions belong to the frozen comparison, not the XDL syntax."""
+    """Patch positions belong to the frozen comparison, not the Xumi syntax."""
     def __init__(self, path):
         self.path = FROZEN_ROOT / "examples" / path
         self.digest = FROZEN[path]

@@ -7,6 +7,6 @@
 从仓库根验证两种模式，或导出其中一种：
 
 ```sh
-xdl project examples/stage52pipe/xdl.toml --matrix
-xdl project examples/stage52pipe/xdl.toml --config signed --emit sv > Product.sv
+xumi project examples/stage52pipe/xumi.toml --matrix
+xumi project examples/stage52pipe/xumi.toml --config signed --emit sv > Product.sv
 ```

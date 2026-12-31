@@ -2,7 +2,7 @@
 from hashlib import sha256
 import unittest
 
-from xdl_tools.project import digest, encoded
+from xumi_tools.project import digest, encoded
 from ..stage30c.measure import load
 from . import EXAMPLE, HERE, rows
 from .__main__ import verify
@@ -19,7 +19,7 @@ class TestPair(unittest.TestCase):
     def test_streams(self):
         device = load(HERE/"hardware.json")
         self.assertEqual(self.report["versions"]["interpreter"], device["compiler"])
-        self.assertEqual(self.report["example"], digest(EXAMPLE/"xdl.lock"))
+        self.assertEqual(self.report["example"], digest(EXAMPLE/"xumi.lock"))
         verify(self.cases, device["cases"])
         for mode, case in self.cases.items():
             expected = [dict(sample=n, after=r["expect"], before=r.get("before"))
@@ -42,7 +42,7 @@ class TestPair(unittest.TestCase):
             expected = {"inline": (4, 5), "std": (6, 11)}.get(mode, (11, 25))
             self.assertEqual((graph["definitions"], graph["sites"]), expected)
             self.assertEqual(list(graph["state"].values()), [18, 18])
-            self.assertEqual(graph["state_reject"]["source"], "std/XDelay.xdl")
+            self.assertEqual(graph["state_reject"]["source"], "std/XDelay.xum")
             self.assertEqual(len(graph["pure"]), 0 if mode == "inline" else 2)
         edits = self.cases["user"]["edits"]
         self.assertEqual(edits["tamper"]["code"], "E_LOCK")

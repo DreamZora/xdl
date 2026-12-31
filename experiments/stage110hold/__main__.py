@@ -1,4 +1,5 @@
 """Replay the independent Gray-code migration and the two isolated edits."""
+from experiments.holdout import submitted
 from difflib import SequenceMatcher
 import json
 from pathlib import Path
@@ -26,7 +27,7 @@ def simulate(work, args, case):
 
 
 def check(work, compiler, path, arm, case):
-    source = work / f"{case.top}.xdl"
+    source = work / f"{case.top}.xum"
     source.write_bytes(path.read_bytes())
     args = [*build(compiler, source.name, arm), "-P", f"W={case.params['W']}"]
     result = invoke(work, [*args, "--emit", "ir"])
@@ -49,7 +50,7 @@ def check(work, compiler, path, arm, case):
         require(len(children) == 2 and all(d["parameters"] == case.params for d in children),
                 "unexpected child parameters")
         require({Path(d["source"]) for d in children} == {
-            LIB / "trial/binary_to_gray.xdl", LIB / "trial/gray_to_binary.xdl"}, "wrong library")
+            LIB / "trial/binary_to_gray.xum", LIB / "trial/gray_to_binary.xum"}, "wrong library")
     else:
         require(len(definitions) == 1, "unexpected inline dependency")
     trial = simulate(work, args, case)
@@ -64,8 +65,8 @@ def check(work, compiler, path, arm, case):
 
 
 def faults(work, compiler):
-    correct = (HERE / "ring/coding.xdl").read_text()
-    top = work / "ring.xdl"
+    correct = (HERE / "ring/coding.xum").read_text()
+    top = work / "ring.xum"
     args = build(compiler, top.name, "coding")
     original = ring(5)
     mutations = {
@@ -101,12 +102,12 @@ def faults(work, compiler):
 
 
 def edits(work, compiler, arm):
-    template = (HERE / "edit/packet.xdl").read_text()
-    folder = HERE / "answers" / arm
+    template = (HERE / "edit/packet.xum").read_text()
+    folder = submitted(HERE / "answers") / arm
     public, total_ns = [], 0
     for index in (1, 2):
         original = folder / str(index)
-        source = original / "packet.xdl"
+        source = original / "packet.xum"
         text = source.read_text()
         elapsed = int((original / "end").read_text()) - int((original / "start").read_text())
         require(elapsed > 0, "missing start or end time")
@@ -132,11 +133,11 @@ def main(compiler):
         work = Path(tmp)
         result = {}
         for arm in ARMS:
-            path = HERE / "ring" / (arm + ".xdl")
+            path = HERE / "ring" / (arm + ".xum")
             result[arm] = {"hold": {w: check(work, compiler, path, arm, ring(w)) for w in HOLD_WIDTHS},
                            "edit": edits(work, compiler, arm)}
         result["serial"] = {"hold": {
-            w: check(work, compiler, HERE / "ring/serial.xdl", "serial", ring(w)) for w in HOLD_WIDTHS
+            w: check(work, compiler, HERE / "ring/serial.xum", "serial", ring(w)) for w in HOLD_WIDTHS
         }}
         result["faults"] = faults(work, compiler)
         return result

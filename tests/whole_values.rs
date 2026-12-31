@@ -1,5 +1,5 @@
 #![cfg(feature = "named-data")]
-use xdl::{
+use xumi::{
     compile,
     sim::{Interpreter, Values},
 };
@@ -20,7 +20,7 @@ fn zero_is_a_value_not_a_variant_alias() {
             drive label=(mode == saved.body.kind) & saved.zero
         }
     }";
-    let d = compile("readback.xdl", source, &Values::new()).unwrap();
+    let d = compile("readback.xum", source, &Values::new()).unwrap();
     let mut sim = Interpreter::new(&d).unwrap();
     for (rst, raw) in [(1u32, 15u32)]
         .into_iter()
@@ -52,7 +52,7 @@ fn reinterpreting_a_record_requires_an_exact_unsigned_word() {
         enum Op { idle, active }
         drive q=unpack(Item,raw)
     }";
-    compile("wire.xdl", source, &Values::new()).unwrap();
+    compile("wire.xum", source, &Values::new()).unwrap();
     for (call, code) in [
         ("unpack(Item,0)", "E_TYPE"),
         ("unpack(Item,valid)", "E_TYPE"),
@@ -67,7 +67,7 @@ fn reinterpreting_a_record_requires_an_exact_unsigned_word() {
         ("unpack(Item)", "E_CALL"),
     ] {
         let bad = source.replace("unpack(Item,raw)", call);
-        let e = compile("wire.xdl", &bad, &Values::new()).unwrap_err();
+        let e = compile("wire.xum", &bad, &Values::new()).unwrap_err();
         assert_eq!((e.code, e.at.line), (code, 5), "{call}: {e:?}");
     }
 }
@@ -84,7 +84,7 @@ fn array_zero_retains_shape_across_reset_and_selection() {
             drive q=samples
         }
     }";
-    let d = compile("delay.xdl", source, &Values::new()).unwrap();
+    let d = compile("delay.xum", source, &Values::new()).unwrap();
     let mut sim = Interpreter::new(&d).unwrap();
     for (rst, clear, want) in [(1u32, 0u32, 0u32), (0, 0, 11), (0, 1, 0)] {
         let pins = Values::from([
@@ -96,7 +96,7 @@ fn array_zero_retains_shape_across_reset_and_selection() {
     }
     for edit in ["=Rows.zero", "? Rows.zero"] {
         let bad = source.replace(edit, &edit.replace("Rows", "Flat"));
-        let e = compile("delay.xdl", &bad, &Values::new()).unwrap_err();
+        let e = compile("delay.xum", &bad, &Values::new()).unwrap_err();
         assert_eq!(e.code, "E_TYPE", "{e:?}");
     }
 }
@@ -105,7 +105,7 @@ fn array_zero_retains_shape_across_reset_and_selection() {
 #[test]
 fn concrete_wrappers_do_not_make_opaque_payloads_reconstructible() {
     use std::collections::BTreeMap;
-    use xdl::project::Project;
+    use xumi::project::Project;
     let top = "module top(in x:uint[2],out q:uint[2]){
         struct Tag { flag:bit }
         inst u=relay[T=Tag](x=x)
@@ -147,5 +147,5 @@ fn preexisting_unpack_functions_keep_resolution_priority() {
         fn unpack(left:bit,right:bit) -> bit { return left & right }
         drive q=unpack(a,b)
     }";
-    compile("m.xdl", old, &Values::new()).unwrap();
+    compile("m.xum", old, &Values::new()).unwrap();
 }

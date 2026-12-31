@@ -15,7 +15,7 @@ def cold(work, compiler, name, args):
     raw, row = run(work, [compiler, *args, "--sim", "vectors.jsonl"],
                    "E_TARGET" if refusal else None)
     if refusal:
-        if not row["diagnostic"].startswith("Fabric.xdl:1:8: E_TARGET: Fabric: simulation expansion"):
+        if not row["diagnostic"].startswith("Fabric.xum:1:8: E_TARGET: Fabric: simulation expansion"):
             raise ValueError(row)
     else:
         lines = iter(raw.splitlines())

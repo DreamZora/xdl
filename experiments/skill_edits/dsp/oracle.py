@@ -6,7 +6,7 @@ import subprocess
 
 DEFAULT = (8, 6, 4)
 CONFIGS = (DEFAULT, (2, 1, 0), (5, 7, 6), (11, 4, 0), (41, 24, 22))
-DESIGN = ["stereo.xdl", "--lib", "mix_lane.xdl"]
+DESIGN = ["stereo.xum", "--lib", "mix_lane.xum"]
 
 
 def stimuli(w, g, f):
@@ -115,17 +115,17 @@ def score(exe, task, work, *, orc=False, hardware=False):
                     or summary["checked"] != len(rows) or summary["samples"] != len(rows)):
                 raise ValueError(f"{engine} incomplete: {summary}")
         check_design(json.loads(run([*args, "--emit", "ir"])), w, g, f)
-        report = json.loads(run(["diff", "stereo.xdl", *args, "--json"]))
+        report = json.loads(run(["diff", "stereo.xum", *args, "--json"]))
         metrics = report["new"]["metrics"]
         if metrics["register_bits"] != 2 * w + 1 or any(metrics[k] for k in (
                 "latch_bits", "ram_bits", "read_register_bits", "reset_release_bits", "synchronizer_bits")):
             raise ValueError(f"W={w} G={g} F={f}: unexpected state {metrics}")
         results.append(dict(W=w, G=g, F=f, samples=len(rows), register_bits=metrics["register_bits"]))
 
-    leaf = json.loads(run(["mix_lane.xdl", "--emit", "signature"]))
+    leaf = json.loads(run(["mix_lane.xum", "--emit", "signature"]))
     if leaf["parameters"] != dict(W=8, G=6, F=4):
         raise ValueError(f"mix_lane: changed defaults {leaf['parameters']}")
-    for source in (DESIGN, ["mix_lane.xdl"]):
+    for source in (DESIGN, ["mix_lane.xum"]):
         for override in ("W=1", "F=6"):
             run([*source, "-P", override, "--emit", "signature"], invalid=True)
     return dict(engines=engines, configs=results, invalid=4)

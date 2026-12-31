@@ -15,9 +15,9 @@ from .oracle import (DRIVERS, FAULTS, ROOT, fault_source, load_cases, vectors_te
 def invoke(binary, case, fault, *, checks=True):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        (work / "input.xdl").write_text(fault_source(case) if fault else case.source.read_text())
+        (work / "input.xum").write_text(fault_source(case) if fault else case.source.read_text())
         (work / "vectors.jsonl").write_text(vectors_text(case, checks=checks))
-        command = [str(binary), "input.xdl", "--sim", "vectors.jsonl"]
+        command = [str(binary), "input.xum", "--sim", "vectors.jsonl"]
         for name, value in case.params.items():
             command.extend(["-P", f"{name}={value}"])
         return subprocess.run(command, cwd=work, env={"PATH": ""}, capture_output=True,

@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 import subprocess
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest
+from xumi_tools.coverage import require
+from xumi_tools.project import digest
 from ..stage72 import encode
 from ..stage86first import PATCH
 from ..stage86phases.build import binary

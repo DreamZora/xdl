@@ -1,4 +1,4 @@
-"""Count enabled edges and search positive multiples independently of the XDL."""
+"""Count enabled edges and search positive multiples independently of the XUMI."""
 
 import json
 

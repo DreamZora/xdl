@@ -17,8 +17,8 @@ from experiments.stage8c.structure import require
 from .delivery import deliver, inspect, interface
 from .trace import CASES, HERE, OPTIONS, TOP, calendar, command, long_run, short
 
-ENCODER = "wire/framing/encoder.xdl"
-FORMATTER = "wire/framing/escape_byte.xdl"
+ENCODER = "wire/framing/encoder.xum"
+FORMATTER = "wire/framing/escape_byte.xum"
 FAULTS = {
     "wrong_source": (TOP, "record_a = left.payload", "record_a = right.payload",
                      (32, "data_tx", 94, 93)),
@@ -64,7 +64,7 @@ def run_case(work, compiler, case, quick):
     result = dict(shape=inspect(work, cmd, case, 8), short=stats)
     result["missing"] = reject(work, [compiler, TOP, "--library-root", "sensor",
                                       "--library-root", "wire"], ["--emit", "ir"],
-                               "sensor/telemetry/sampler.xdl:1:8: E_IMPORT", "transit.queue")
+                               "sensor/telemetry/sampler.xum:1:8: E_IMPORT", "transit.queue")
     short(work, cmd, interface(8), events, known=True)
     success(invoke(work, cmd, "--emit", "netmap", "-o", "map.json"))
     (work / "original").mkdir()
@@ -89,7 +89,7 @@ def run_case(work, compiler, case, quick):
     # and the external pin, using TAG as the single configuration point.
     with changed(work / TOP, "left = capture.sampler[BINS = BINS, D = D, T = TAG]",
                  "left = capture.sampler[BINS = BINS, D = D, T = 9]"):
-        result["mixed"] = reject(work, cmd, ["--emit", "ir"], "monitor.xdl:33:51: E_TYPE",
+        result["mixed"] = reject(work, cmd, ["--emit", "ir"], "monitor.xum:33:51: E_TYPE",
                                  "wire_out.record_a", "Uint(32)", "Uint(33)", ENCODER)
 
     wide = command(compiler, case, 9)
@@ -123,7 +123,7 @@ def version(tool, flag):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--quick", action="store_true", help="short interpreter and edit tests only")
     parser.add_argument("--json", type=Path)
     options = parser.parse_args()

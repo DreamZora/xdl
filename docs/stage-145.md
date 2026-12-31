@@ -2,7 +2,7 @@
 
 同一条乘法规则既要处理无符号字节数，又要处理补码测量值时，写一次规则，让调用方各自提供宽度。下面的两次 `product` 分别得到 `uint[7]` 和 `sint[7]`，不会生成重用同一乘法器的分时控制。
 
-```xdl
+```xumi
 module triple(in x:uint[3], in y:uint[4], in i:sint[3], in j:sint[4],
               out a:uint[7], out b:sint[7], out c:uint[4], out d:sint[4]) {
     fn product[A:type(int), B:type(int)](x:A, y:B) -> auto { return mul(x,y) }
@@ -26,9 +26,9 @@ module triple(in x:uint[3], in y:uint[4], in i:sint[3], in j:sint[4],
 
 ## 展开定长数组
 
-在[图像残差](../experiments/stage145/public/generic/energy.xdl)中，先给每个元素各分配一份平方逻辑，再两两比较：
+在[图像残差](../experiments/stage145/public/generic/energy.xum)中，先给每个元素各分配一份平方逻辑，再两两比较：
 
-```xdl
+```xumi
 fn square[T: type(int)](x: T) -> auto { return mul(x, x) }
 fn larger[T: type(int)](a: T, b: T) -> T { return a > b ? a : b }
 // 在同步块内，errors 和 Powers 的形状相同，后者每项宽度是前者的两倍。

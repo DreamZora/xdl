@@ -4,8 +4,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.extensions import resolve
-from xdl_tools.project.manifest import digest
+from xumi_tools.extensions import resolve
+from xumi_tools.project.manifest import digest
 from ..evidence import read_json
 from ..ram_evidence import RAM_1_0_0, RAM_1_1_0, RAM_1_1_1, approved_package
 from ..stage36a.oracle import word

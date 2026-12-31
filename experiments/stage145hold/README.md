@@ -9,9 +9,9 @@
 默认三路原始码都是 5 位全一，系数都是 3 位全一。无符号和为 3×31×7=651，压差和为 3×(−1)×(−1)=3。按低位在前分别打包三份 217、三份 1，每项占 8 位。直接从仓库根运行：
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage145hold
-"$x" "$d/explicit/calibrate.xdl" --sim - <<'JSON'
+"$x" "$d/explicit/calibrate.xum" --sim - <<'JSON'
 {"inputs":{"raw":32767,"gain":511,"active":7},"expect":{"flow":14277081,"drop":65793,"total":651,"pressure":3,"flow_low":11,"drop_low":3}}
 JSON
 ```
@@ -37,7 +37,7 @@ taskset -c 8 python3 -B -m experiments.stage145hold.measure "$x" > target/meter.
 
 ## 两轮完整复测
 
-第三轮登记 `8cfc61d8`，独立预期 `7845cf06`，数值函数冻结点 `f83cd207`，接入的[泛型版](generic/calibrate.xdl)和两份窗口起点 `1e6477a8`。第四轮[两份首稿](answers/)在 `a3bf93cb` 保存。分别用显式与泛型答卷执行另一组预期；重放只检查原稿，不增加独立样本。
+第三轮登记 `8cfc61d8`，独立预期 `7845cf06`，数值函数冻结点 `f83cd207`，接入的[泛型版](generic/calibrate.xum)和两份窗口起点 `1e6477a8`。第四轮[两份首稿](answers/)在 `a3bf93cb` 保存。分别用显式与泛型答卷执行另一组预期；重放只检查原稿，不增加独立样本。
 
 ```sh
 python3 -B -m experiments.stage145hold "$x" > target/meters.json

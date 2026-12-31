@@ -53,7 +53,7 @@ def inventory(case):
 
 
 def contract(case, view, model_digest):
-    result = dict(format="xdl-replay-v1", top=TOP, inputs=dict(clk=1, rst=1, ce=1, d=1, tag=1),
+    result = dict(format="xumi-replay-v1", top=TOP, inputs=dict(clk=1, rst=1, ce=1, d=1, tag=1),
                   outputs=dict(q=1, tag_q=1), clocks=dict(clk="rising"), events=EVENTS, warmup=0,
                   links=[], cells=inventory(case))
     if view == "leaf":
@@ -66,13 +66,13 @@ def build(compiler, folder, case):
     """Compare the exact inputs to stage 58, without depending on its compiled artifacts."""
     original = json.loads((STAGE58 / "results.json").read_bytes())["results"][TOP][case]
     local = copytree(EXAMPLE / "local", folder / "local")
-    copyfile(EXAMPLE / "Tagged.xdl", folder / "Tagged.xdl")
+    copyfile(EXAMPLE / "Tagged.xum", folder / "Tagged.xum")
     model = mutate(local, TOP, "" if case == "original" else case)
     run(compiler, "--extension", "local", "--emit", "extension-lock", "-o", "package.lock", cwd=folder)
     package = json.loads((folder / "package.lock").read_bytes())["packages"]["local.stages"]["files"]
-    require(package == original["package"] and digest(folder / "Tagged.xdl") == original["source"],
+    require(package == original["package"] and digest(folder / "Tagged.xum") == original["source"],
             "different stage 58 inputs")
-    args = [compiler, "Tagged.xdl", "--extension", "local", "--extension-lock", "package.lock",
+    args = [compiler, "Tagged.xum", "--extension", "local", "--extension-lock", "package.lock",
             "--device", "lab"]
     require(digest(folder.parent / "vectors.jsonl") == original["trace"], "different stage 58 trajectory")
     trace = run(*args, "--events", "../vectors.jsonl", "--batch-size", "7", cwd=folder).splitlines()

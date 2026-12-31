@@ -52,7 +52,7 @@ def build(work, binary, warm, message):
 
 def verify_files(work, binary, case, artifacts, image, changed):
     """Previous files are retained until all negative checks have run."""
-    cmd = [binary, "ram.xdl", "-P", "W=8", "-P", f"D={case.depth}"]
+    cmd = [binary, "ram.xum", "-P", "W=8", "-P", f"D={case.depth}"]
     if image:
         cmd += ["--image", "CODE=code.hex"]
 
@@ -70,7 +70,7 @@ def verify_files(work, binary, case, artifacts, image, changed):
     rejected = {}
     if changed:
         at = "9:41" if image else "1:8"
-        rejected["map"] = check(error=f"ram.xdl:{at}: E_STALE_MAP")
+        rejected["map"] = check(error=f"ram.xum:{at}: E_STALE_MAP")
     (work / "map").write_text(encode(artifacts["netmap"]))
     options = []
     for t in TARGETS:
@@ -92,7 +92,7 @@ def estimate(work, case, artifacts, initial):
     addr = (case.depth - 1).bit_length()
     expected = dict(width=case.width, depth=case.depth, address_width=addr,
                     image="CODE" if initial else None, initial_sha256=canonical)
-    if (m["paths"] != {"Ram": "Ram"} or m["sources"] != {"ram.xdl": digest(work / "ram.xdl")}
+    if (m["paths"] != {"Ram": "Ram"} or m["sources"] != {"ram.xum": digest(work / "ram.xum")}
             or m.get("images", {}) != (dict(CODE=raw_image) if initial else {})
             or any(record[k] != v for record in (loc, mem) for k, v in expected.items())
             or mem["read"]["mode"] != "read_old" or mem["read"]["latency"] != 1
@@ -130,13 +130,13 @@ def inventory(work, case, target, summary):
 
 def measure(work, binary, warm, depth, initial, changed):
     case = Case("read_old", 8, depth)
-    message = dict(version=1, top="ram.xdl", params=case.params, emit=["ir", "netmap", *TARGETS])
+    message = dict(version=1, top="ram.xum", params=case.params, emit=["ir", "netmap", *TARGETS])
     source = case.source()
     if initial:
         source = edit(source, "depth D", "depth D init CODE")
         message["images"] = dict(CODE="code.hex")
         (work / "code.hex").write_text("".join(f"{v:02x}\n" for v in initial))
-    (work / "ram.xdl").write_text(source)
+    (work / "ram.xum").write_text(source)
     artifacts = build(work, binary, warm, message)
     rejected = verify_files(work, binary, case, artifacts, initial, changed)
     m = artifacts["netmap"]
@@ -176,7 +176,7 @@ def compare(first, second):
 
 
 def experiment(binary, edits):
-    with TemporaryDirectory(prefix="xdl-resources-") as tmp:
+    with TemporaryDirectory(prefix="xumi-resources-") as tmp:
         work = Path(tmp)
         with session(work, binary) as warm:
             snapshots = [measure(work, binary, warm, *step, changed=i > 0)

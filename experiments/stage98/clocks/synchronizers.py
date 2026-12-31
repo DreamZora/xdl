@@ -1,4 +1,4 @@
-"""Compare named two-flop synchronizers in XDL IR and a flat Yosys JSON module."""
+"""Compare named two-flop synchronizers in Xumi IR and a flat Yosys JSON module."""
 import argparse
 from collections import Counter
 import json
@@ -67,9 +67,9 @@ def check(ir, modules):
         require(reset["mode"] == "async_sync" and reset["release_stages"] == 2,
                 f"{domain}: expected async_sync and two-stage release")
         clk = (bits(info["clock"]), info["edge"] == "rising")
-        name = f"xdl${domain}$release"
+        name = f"xumi${domain}$release"
         release = bits(name, marked=True)
-        require(len(release) == 2 and bits(f"xdl${domain}$reset") == release[1:],
+        require(len(release) == 2 and bits(f"xumi${domain}$reset") == release[1:],
                 f"{name}: wrong release tap")
         pairs(name, info["at"], ["0"], release[:1], release[1:],
               (*clk, bits(reset["signal"]), reset["active_high"], "1"))
@@ -87,7 +87,7 @@ def check(ir, modules):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("ir", type=Path, help="xdl --emit ir")
+    parser.add_argument("ir", type=Path, help="xumi --emit ir")
     parser.add_argument("netlist", type=Path, help="Yosys write_json after proc or synth")
     args = parser.parse_args()
     try:

@@ -7,20 +7,20 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.wiring import read_contract
-from xdl_tools.wiring.check import exports, verify
+from xumi_tools.wiring import read_contract
+from xumi_tools.wiring.check import exports, verify
 
 HERE = Path(__file__).resolve().parent
 FIXTURE = HERE.parents[1] / "stage91/composition/fixture"
 ROOTS = [FIXTURE / "blocks", FIXTURE / "storage"]
-COMPILER = Path(os.environ.get("XDL", "target/release/xdl")).resolve()
+COMPILER = Path(os.environ.get("XUMI", "target/release/xumi")).resolve()
 
 
-@unittest.skipUnless(COMPILER.is_file(), "build xdl or set XDL")
+@unittest.skipUnless(COMPILER.is_file(), "build xumi or set XUMI")
 class InterfaceWiring(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.ir, cls.mapping = exports(COMPILER, FIXTURE / "Top.xdl",
+        cls.ir, cls.mapping = exports(COMPILER, FIXTURE / "Top.xum",
                                       params=["W=3", "N=3"], library_roots=ROOTS)
 
     def setUp(self):
@@ -33,13 +33,13 @@ class InterfaceWiring(unittest.TestCase):
         report = self.check()
         self.assertEqual(len(report), 16)
         self.assertEqual(len(self.mapping["sources"]), 5)
-        self.assertIn(str(ROOTS[1] / "parts/regbank.xdl"), self.mapping["sources"])
+        self.assertIn(str(ROOTS[1] / "parts/regbank.xum"), self.mapping["sources"])
         pin = report["Top.mirror.b.ready"]
-        self.assertIn("Stage.xdl:4:58-63", pin["field"]["declaration"])
-        self.assertIn("Top.xdl:17:76-81", pin["expression"])
+        self.assertIn("Stage.xum:4:58-63", pin["field"]["declaration"])
+        self.assertIn("Top.xum:17:76-81", pin["expression"])
         self.assertIn("Top.dst.ready", pin["references"][0])
         self.assertIn("Top.u[2].a.ready", report["Top.back[1]"]["references"][0])
-        self.assertIn("Stage.xdl:6:60-65", report["Top.u[1].bank.load"]["expression"])
+        self.assertIn("Stage.xum:6:60-65", report["Top.u[1].bank.load"]["expression"])
 
     def test_flat_and_source_paths_share_one_endpoint(self):
         checks = self.spec["checks"]
@@ -71,16 +71,16 @@ class InterfaceWiring(unittest.TestCase):
             self.check()
 
     def test_explicit_files_and_nondefault_parameters(self):
-        libraries = [f"demo.pipe={ROOTS[0]}/demo/pipe.xdl",
-                     f"parts.regbank={ROOTS[1]}/parts/regbank.xdl"]
-        ir, mapping = exports(COMPILER, FIXTURE / "Top.xdl", params=["N=1", "W=5"],
+        libraries = [f"demo.pipe={ROOTS[0]}/demo/pipe.xum",
+                     f"parts.regbank={ROOTS[1]}/parts/regbank.xum"]
+        ir, mapping = exports(COMPILER, FIXTURE / "Top.xum", params=["N=1", "W=5"],
                               libraries=libraries)
         checks = {"Top.u[0].a.data": ["input", 5, "d[0]"]}
         self.assertEqual(len(verify(dict(top="Top", checks=checks), {}, ir, mapping)["checked"]), 1)
 
     def test_multidimensional_coordinate(self):
         with TemporaryDirectory() as tmp:
-            source = Path(tmp) / "Grid.xdl"
+            source = Path(tmp) / "Grid.xum"
             source.write_text("""module Grid(in d:bit, out q:bit) {
                 for i in 2 { for j in 2 { let cell_value[i][j]=d } }
                 drive q=cell_value[1][0]

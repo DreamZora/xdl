@@ -1,7 +1,7 @@
 use serde_json::{json, Value};
-use xdl::{compile_with_timing, dump, Compilation};
+use xumi::{compile_with_timing, dump, Compilation};
 
-const COUNTER: &str = include_str!("../examples/counter/next.xdl");
+const COUNTER: &str = include_str!("../examples/counter/next.xum");
 const DETAILS: &str = "output value relative rising(clk) {
     trace min 0.2ns max 0.6ns
     receiver setup 1ns hold 0.5ns
@@ -9,8 +9,8 @@ const DETAILS: &str = "output value relative rising(clk) {
 }";
 const DIRECT: &str = "output value relative rising(clk) min -0.3ns max 1.6ns";
 
-fn check(src: &str, files: &[(&str, &str)]) -> xdl::Result<Compilation> {
-    compile_with_timing("top.xdl", src, &Default::default(), files)
+fn check(src: &str, files: &[(&str, &str)]) -> xumi::Result<Compilation> {
+    compile_with_timing("top.xum", src, &Default::default(), files)
 }
 
 fn board(body: &str) -> String {
@@ -18,7 +18,7 @@ fn board(body: &str) -> String {
 }
 
 fn report(body: &str) -> Value {
-    check(COUNTER, &[("board.xdlt", &board(body))])
+    check(COUNTER, &[("board.xumt", &board(body))])
         .unwrap()
         .timing_json()
 }
@@ -26,7 +26,7 @@ fn report(body: &str) -> Value {
 #[test]
 fn direct_and_derived_output_match_without_changing_the_circuit() {
     let plain = check(COUNTER, &[]).unwrap();
-    let detailed = check(COUNTER, &[("board.xdlt", &board(DETAILS))]).unwrap();
+    let detailed = check(COUNTER, &[("board.xumt", &board(DETAILS))]).unwrap();
     assert_eq!(dump(&plain.design), dump(&detailed.design));
     let report = detailed.timing_json();
     assert_eq!(report["sta"], "not_run");
@@ -68,10 +68,10 @@ fn input_uses_declared_edge_and_exact_signed_units_across_files() {
         "timing input enable relative falling(clk) min -0.000001ns max 0.002us sync rising",
     );
     let first = (
-        "a.xdlt",
+        "a.xumt",
         "timing for Counter {input enable relative falling(clk) min -1fs max 2000ps}",
     );
-    let last = ("z.xdlt", "timing for Counter {clock clk=10ns}");
+    let last = ("z.xumt", "timing for Counter {clock clk=10ns}");
     let result = check(&src, &[last, first]).unwrap().timing_json();
     assert_eq!(result, check(&src, &[first, last]).unwrap().timing_json());
     assert_eq!(result["unconstrained_io"], json!(["rst", "clear", "value"]));
@@ -82,8 +82,8 @@ fn input_uses_declared_edge_and_exact_signed_units_across_files() {
     assert_eq!(input["edge"], "falling");
     assert_eq!(input["min_ns"], "-1/1000000");
     assert_eq!(input["max_ns"], "2");
-    assert_eq!(input["sources"][0]["file"], "top.xdl");
-    assert_eq!(input["sources"][1]["file"], "a.xdlt");
+    assert_eq!(input["sources"][0]["file"], "top.xum");
+    assert_eq!(input["sources"][1]["file"], "a.xumt");
     assert!(input.get("terms").is_none());
 }
 
@@ -98,16 +98,16 @@ fn conflicts_preserve_both_locations_and_do_not_depend_on_file_order() {
         DETAILS.replace("0.2ns", "0.3ns").replace("0.5ns", "0.6ns"),
     ] {
         let b = board(&bad);
-        let left = ("a.xdlt", a.as_str());
-        let right = ("b.xdlt", b.as_str());
+        let left = ("a.xumt", a.as_str());
+        let right = ("b.xumt", b.as_str());
         let err = check(COUNTER, &[left, right]).unwrap_err();
         assert_eq!(err.code, "E_TIMING_CONFLICT");
-        assert_eq!(err.source.as_deref(), Some("b.xdlt"));
+        assert_eq!(err.source.as_deref(), Some("b.xumt"));
         assert_eq!(
             err.message,
             check(COUNTER, &[right, left]).unwrap_err().message
         );
-        for text in ["Counter.value", "a.xdlt:2:3", "b.xdlt:2:3"] {
+        for text in ["Counter.value", "a.xumt:2:3", "b.xumt:2:3"] {
             assert!(err.message.contains(text), "{err:?}");
         }
     }
@@ -133,9 +133,9 @@ fn invalid_bounds_and_dimensions_are_reported_in_the_board_file() {
         (DETAILS.replace("setup 1ns", "setup 1Hz"), "E_TIMING_UNIT"),
         (DETAILS.replace("0ns max", "0GHz max"), "E_TIMING_UNIT"),
     ] {
-        let e = check(COUNTER, &[("io.xdlt", &board(&entry))]).unwrap_err();
+        let e = check(COUNTER, &[("io.xumt", &board(&entry))]).unwrap_err();
         assert_eq!(e.code, code, "{e:?}");
-        assert_eq!(e.source.as_deref(), Some("io.xdlt"));
+        assert_eq!(e.source.as_deref(), Some("io.xumt"));
     }
 }
 
@@ -154,9 +154,9 @@ fn only_top_data_ports_and_declared_primary_clocks_are_eligible() {
             COUNTER.to_string(),
             COUNTER.replace("rst: bit", "rst: reset"),
         ] {
-            let e = check(&source, &[("bad.xdlt", &board(&entry))]).unwrap_err();
+            let e = check(&source, &[("bad.xumt", &board(&entry))]).unwrap_err();
             assert_eq!(e.code, "E_TIMING_TARGET", "{endpoint}: {e:?}");
-            assert_eq!(e.source.as_deref(), Some("bad.xdlt"));
+            assert_eq!(e.source.as_deref(), Some("bad.xumt"));
         }
     }
     for file in [
@@ -164,23 +164,23 @@ fn only_top_data_ports_and_declared_primary_clocks_are_eligible() {
         board(&DIRECT.replace("(clk)", "(enable)")),
         board(&DIRECT.replace("(clk)", "(no_clk)")),
     ] {
-        let e = check(COUNTER, &[("io.xdlt", &file)]).unwrap_err();
+        let e = check(COUNTER, &[("io.xumt", &file)]).unwrap_err();
         assert_eq!(e.code, "E_TIMING_TARGET", "{file}: {e:?}");
     }
 }
 
 #[test]
 fn same_clock_frequency_does_not_make_reference_ports_interchangeable() {
-    let src = include_str!("../examples/clocks/level.xdl");
+    let src = include_str!("../examples/clocks/level.xum");
     let file = "timing for LevelBridge {
         clock clk_src = 50MHz
         clock clk_dst = 50MHz
         input data_in relative rising(clk_src) min -1ps max -1ps
         input data_in relative rising(clk_dst) min -1ps max -1ps
     }";
-    let err = check(src, &[("refs.xdlt", file)]).unwrap_err();
+    let err = check(src, &[("refs.xumt", file)]).unwrap_err();
     assert_eq!(err.code, "E_TIMING_CONFLICT");
-    for text in ["clk_src", "clk_dst", "refs.xdlt:4:", "refs.xdlt:5:"] {
+    for text in ["clk_src", "clk_dst", "refs.xumt:4:", "refs.xumt:5:"] {
         assert!(err.message.contains(text), "{err:?}");
     }
 }

@@ -2,7 +2,7 @@
 
 本节与[首差实验](../faults/README.md)使用 `612db20c` 的四个独立寄存器和原始注错位置。当前版改用定长数组，见[可直接运行的复制示例](../../../examples/dma/README.md)。
 
-[单笔引擎](../../../examples/dma/DmaCopy.xdl)与唯一子实例 [DmaPlan](../../../examples/dma/DmaPlan.xdl)按[传输约定](../contract.md)工作。输入为任务参数及目标应答，输出为任务状态和 AXI4 子集主机信号。这里独立验证数据通路，控制寄存器、CPU 和共享 RAM 分别验收。
+[单笔引擎](../../../examples/dma/DmaCopy.xum)与唯一子实例 [DmaPlan](../../../examples/dma/DmaPlan.xum)按[传输约定](../contract.md)工作。输入为任务参数及目标应答，输出为任务状态和 AXI4 子集主机信号。这里独立验证数据通路，控制寄存器、CPU 和共享 RAM 分别验收。
 
 ## 如何判定
 
@@ -47,9 +47,9 @@
 
 ```sh
 python3 -m unittest discover -s experiments/r6c/single -t .
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 python3 -m experiments.r6c.single --quick
-cargo build --release --locked --bin xdl --features llvm-orc --target-dir target/8b-orc
-python3 -m experiments.r6c.single --orc target/8b-orc/release/xdl --json target/r6c-single.json
+cargo build --release --locked --bin xumi --features llvm-orc --target-dir target/8b-orc
+python3 -m experiments.r6c.single --orc target/8b-orc/release/xumi --json target/r6c-single.json
 diff -u experiments/r6c/single/results.json target/r6c-single.json
 ```

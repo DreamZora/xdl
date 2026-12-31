@@ -29,7 +29,7 @@ AXI4-Lite 的读通道没有访问宽度。CPU 桥对 UART 接收和认领这两
 
 [devices.S](devices.S) 在 [link.ld](link.ld) 固定的入口运行。[检查器](firmware.py)独立组装预期字节，核对 ELF、符号和镜像。两版均先让三个中断类同时挂起，再分流。轮询版在全局中断关闭时读 `mip` 选择下一项，中断版仅打开 MIE，让硬件选择。事件由实际设备动作触发，串口发出 `0x41` 后送入 `0x5a`，第二次 GPIO 上升沿安排在第一个 GPIO 服务期内。
 
-[独立整机模型](system.py)提供逐拍预期。[总线检查器](bus.py)分别解码五个 AXI 端口、APB 和 RAM，检查认领、完成、清源及日志顺序。[架构检查器](audit.py)再查中断入口、MRET 和恢复首条指令。完整运行中，两台 XDL 引擎还按各自实际输出驱动存储和外部引脚，检查末态 1 KiB RAM。RTL 与综合网表按相同向量重放。
+[独立整机模型](system.py)提供逐拍预期。[总线检查器](bus.py)分别解码五个 AXI 端口、APB 和 RAM，检查认领、完成、清源及日志顺序。[架构检查器](audit.py)再查中断入口、MRET 和恢复首条指令。完整运行中，两台 Xumi 引擎还按各自实际输出驱动存储和外部引脚，检查末态 1 KiB RAM。RTL 与综合网表按相同向量重放。
 
 ## 从仓库根复测
 
@@ -38,8 +38,8 @@ Python 3.10+ 和默认 release 可做核、控制器和定时器短测。整机�
 ```sh
 cargo build --release --locked
 python3 -m unittest discover -s experiments/interrupts -t .
-python3 -m experiments.interrupts --compiler target/release/xdl --quick --only local
-python3 -m experiments.interrupts --compiler target/release/xdl --quick
+python3 -m experiments.interrupts --compiler target/release/xumi --quick --only local
+python3 -m experiments.interrupts --compiler target/release/xumi --quick
 ```
 
 `--only` 可选 `local`、`mtime`、`msip`、`irq1`、`irq4`、`irq32`，或以下四个整机配置。`irq` 和 `poll` 用原地址，`moved` 和 `poll_moved` 迁移外设。短测默认只跑 `irq`。在空目录生成含硬件源码、`project.json` 和 `addresses.h` 的工程，固件由上述回归命令构建。
@@ -49,19 +49,19 @@ work=$(mktemp -d)
 python3 -m experiments.interrupts.generate irq "$work"
 (
     set --
-    for source in "$work"/*.xdl; do
-        if [ "$source" != "$work/Mcu.xdl" ]; then
+    for source in "$work"/*.xum; do
+        if [ "$source" != "$work/Mcu.xum" ]; then
             set -- "$@" --lib "$source"
         fi
     done
-    target/release/xdl "$work/Mcu.xdl" "$@" --emit sv > "$work/Mcu.sv"
+    target/release/xumi "$work/Mcu.xum" "$@" --emit sv > "$work/Mcu.sv"
 )
 ```
 
-双引擎与完整回归另需 Linux x86-64、LLVM 21、Icarus 和 Yosys。省略 `--orc` 只用解释器执行 XDL。`restore` 在单一解释器会话切换九次配置快照，逐次核对失效集合、映射、双 RTL、IR、时钟绑定和重放。规模验收见[独立集中器](../irq_scale/README.md#从仓库根复测)。
+双引擎与完整回归另需 Linux x86-64、LLVM 21、Icarus 和 Yosys。省略 `--orc` 只用解释器执行 Xumi。`restore` 在单一解释器会话切换九次配置快照，逐次核对失效集合、映射、双 RTL、IR、时钟绑定和重放。规模验收见[独立集中器](../irq_scale/README.md#从仓库根复测)。
 
 ```sh
 cargo build --release --locked --features llvm-orc --target-dir target/r4a-orc
-python3 -m experiments.interrupts --compiler target/release/xdl --orc target/r4a-orc/release/xdl --json target/rv32-r6a2.json
-python3 -m experiments.interrupts.restore --compiler target/release/xdl --json target/rv32-r6a2-restore.json
+python3 -m experiments.interrupts --compiler target/release/xumi --orc target/r4a-orc/release/xumi --json target/rv32-r6a2.json
+python3 -m experiments.interrupts.restore --compiler target/release/xumi --json target/rv32-r6a2-restore.json
 ```

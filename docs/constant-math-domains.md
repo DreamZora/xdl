@@ -4,7 +4,7 @@
 
 ## 串口的舍入方向取决于速率约定
 
-[8N1 发送器](../examples/uart/UartTx.xdl)从两槽队列取字节；每个符号持续 DIV 个时钟周期。在[频率版](../experiments/constant_math/domains/uart.py)中，用两个正整数参数 CLK_HZ、BAUD 表示源时钟频率和目标波特率。下列三行各自代表一种选择，不在同一模块中重复声明。
+[8N1 发送器](../examples/uart/UartTx.xum)从两槽队列取字节；每个符号持续 DIV 个时钟周期。在[频率版](../experiments/constant_math/domains/uart.py)中，用两个正整数参数 CLK_HZ、BAUD 表示源时钟频率和目标波特率。下列三行各自代表一种选择，不在同一模块中重复声明。
 
 | 约束 | DIV 的表达式 | CLK_HZ=13 Hz、BAUD=4 Bd 时 |
 | --- | --- | --- |
@@ -18,9 +18,9 @@
 
 ## 从字节容量推导存储结构
 
-[原版字节页](../experiments/constant_math/domains/bank/explicit.xdl)让调用者同时传入容量 N、行宽 W 和行数 ROWS，再用上下两条约束确认末行恰好能够承载最后一个字节。[迁移版](../experiments/constant_math/domains/bank/__init__.py)去掉 ROWS 实参，在模块内部计算：
+[原版字节页](../experiments/constant_math/domains/bank/explicit.xum)让调用者同时传入容量 N、行宽 W 和行数 ROWS，再用上下两条约束确认末行恰好能够承载最后一个字节。[迁移版](../experiments/constant_math/domains/bank/__init__.py)去掉 ROWS 实参，在模块内部计算：
 
-```xdl
+```xumi
 const LANES = W / 8
 const ROWS = $ceil_div(N, LANES)
 const LAST = $floor_div(N - 1, LANES)
@@ -50,7 +50,7 @@ const PAD = (LANES * ROWS - N) * 8
 | 页 N=9，W=32 | 27 | 104 / 104 / 137 | 128 | 5，q |
 | 页 N=14，W=24 | 49 | 132 / 132 / 180 | 144 | 7，q |
 
-原程序拒绝 `/`（UartTx.xdl:6:24）和 `$`（Page.xdl:2:46），均报 `E_SYNTAX`。新程序中，13/4 精确速率、31/8 非整字节分别在 6:24、2:72 的 `/` 处报 `E_DIV`；仅前者可根据工程容差改用有方向的舍入。3/4 向下取得零拍，在 5:3 的频率关系处报 `E_CONSTRAINT`。空页 N=0 在 1:13 报 `E_PARAM`。原来的显式配置把 9 字节、32 位宽页的 ROWS 误填为 2 或 4，分别在 4:3 和 4:27 报 `E_CONSTRAINT`；新版省去该参数。迁移后串口精确版仍是 29 行，取整版从 28 增至 29 行；页控制从 18 增至 19 行。仅计顶层的非空非注释行，收益在于减少外部计算和参数联动。
+原程序拒绝 `/`（UartTx.xum:6:24）和 `$`（Page.xum:2:46），均报 `E_SYNTAX`。新程序中，13/4 精确速率、31/8 非整字节分别在 6:24、2:72 的 `/` 处报 `E_DIV`；仅前者可根据工程容差改用有方向的舍入。3/4 向下取得零拍，在 5:3 的频率关系处报 `E_CONSTRAINT`。空页 N=0 在 1:13 报 `E_PARAM`。原来的显式配置把 9 字节、32 位宽页的 ROWS 误填为 2 或 4，分别在 4:3 和 4:27 报 `E_CONSTRAINT`；新版省去该参数。迁移后串口精确版仍是 29 行，取整版从 28 增至 29 行；页控制从 18 增至 19 行。仅计顶层的非空非注释行，收益在于减少外部计算和参数联动。
 
 ## 修改参数到收到整段仿真的等待
 

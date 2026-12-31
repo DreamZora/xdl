@@ -14,11 +14,11 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage46i -t .
-cargo build --locked --release --bin xdl
-python3 -m experiments.stage46i --compiler target/release/xdl --jobs 2 \
+cargo build --locked --release --bin xumi
+python3 -m experiments.stage46i --compiler target/release/xumi --jobs 2 \
   --json target/stage46i.json
 ```
 
-试验会在隔离目录内切换[首版译码](reference/XBankSplit.xdl)、库实现与[显式写法](reference/)，并执行故障还原。复现[历史归档](results.json)时使用对应版本的工具并加 `--compare`，编译器摘要变化单列。只在复验当时尚不支持 RAM 的 ORC 构建时增加 `--orc "$jit"`。
+试验会在隔离目录内切换[首版译码](reference/XBankSplit.xum)、库实现与[显式写法](reference/)，并执行故障还原。复现[历史归档](results.json)时使用对应版本的工具并加 `--compare`，编译器摘要变化单列。只在复验当时尚不支持 RAM 的 ORC 构建时增加 `--orc "$jit"`。
 
 [判据与覆盖](oracle.py) · [源映射与拒绝](project.py) · [四格式与端口](hardware.py) · [完整报告](../../docs/stage-46i.md)

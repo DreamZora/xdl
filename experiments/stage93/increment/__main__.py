@@ -33,7 +33,7 @@ def run(name, compiler, short):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--compiler', type=Path, default=Path('target/release/xdl'))
+    parser.add_argument('--compiler', type=Path, default=Path('target/release/xumi'))
     parser.add_argument('--quick', action='store_true')
     parser.add_argument('--output', type=Path)
     parser.add_argument('workloads', nargs='+', choices=['irq', 'conv', 'hold'])

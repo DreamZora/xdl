@@ -1,0 +1,3 @@
+library ahb_lite {
+    export single_target from "single_target.xum"
+}

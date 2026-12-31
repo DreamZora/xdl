@@ -15,10 +15,10 @@
 
 ## 扩展包任务与结果
 
-[显式目录](../extensions/ice40/ram/package.toml)中的 `ice40.ram` 从 1.0.0 升至 **1.1.0**。旧锁应先审查差异再重新生成。原 `map`、`inspect` 入口保留。新 [timing](../extensions/ice40/ram/timing.py) 是显式调用的外部任务。编译和解释仍使用同一个厂商独立的 `xdl`。工程工具不自动搜索相邻目录。
+[显式目录](../extensions/ice40/ram/package.toml)中的 `ice40.ram` 从 1.0.0 升至 **1.1.0**。旧锁应先审查差异再重新生成。原 `map`、`inspect` 入口保留。新 [timing](../extensions/ice40/ram/timing.py) 是显式调用的外部任务。编译和解释仍使用同一个厂商独立的 `xumi`。工程工具不自动搜索相邻目录。
 
-1. XDL V1 生成硬件、来源、字级 RTLIL、约束和映射，和综合输入逐项比对。要求完整的主钟和顶层 I/O 预算，主钟周期须为整皮秒。只接受已支持的同步复位、上升沿和默认波形。端口名、方向、位宽、复位极性、源域及每条物理路径的发射或捕获时钟均须一致。跨钟的外部路径和组合直通暂拒绝。
-2. 使用指定目录的引脚表、布局数据库和 RAM 时序表。核对 PCF 中每位对应的实际位置。根据 XDL 主钟生成 SDC 并回查实际生效频率。I/O 预算保存在 `coverage.json`，未下发给 nextpnr 作为外部延迟。未推断两个时钟之间的相位关系。
+1. Xumi V1 生成硬件、来源、字级 RTLIL、约束和映射，和综合输入逐项比对。要求完整的主钟和顶层 I/O 预算，主钟周期须为整皮秒。只接受已支持的同步复位、上升沿和默认波形。端口名、方向、位宽、复位极性、源域及每条物理路径的发射或捕获时钟均须一致。跨钟的外部路径和组合直通暂拒绝。
+2. 使用指定目录的引脚表、布局数据库和 RAM 时序表。核对 PCF 中每位对应的实际位置。根据 Xumi 主钟生成 SDC 并回查实际生效频率。I/O 预算保存在 `coverage.json`，未下发给 nextpnr 作为外部延迟。未推断两个时钟之间的相位关系。
 3. 交付目录保留网表、PCF、SDC、ASC、SDF、原报告、约束、模型、路径以及摘要。`--check` 在临时目录重建并逐文件比较，保留原目录。包内任务不会自动运行独立位流回放，`functional_replay` 为 `not_run`。
 
 | 退出码 | 结果 | 含义 |
@@ -37,16 +37,16 @@
 
 ```sh
 set -eu
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 pkg=extensions/ice40/ram
 d=experiments/stage64ram
 work=$(mktemp -d)
-target/release/xdl --extension "$pkg" --emit extension-lock -o "$work/ram.lock"
+target/release/xumi --extension "$pkg" --emit extension-lock -o "$work/ram.lock"
 audit_ram() {
-    python3 -m xdl_tools extensions --extension "$pkg" --locked "$work/ram.lock" \
-        --run ice40.ram:timing -- "$d/BufferedMeter.xdl" --compiler target/release/xdl \
-        --lib examples/stage64/EventQueue.xdl --lib examples/stage61/Toggle.xdl \
-        --timing "$d/budgets.xdlt" --share "$XDL_ICE_ROOT/share" \
+    python3 -m xumi_tools extensions --extension "$pkg" --locked "$work/ram.lock" \
+        --run ice40.ram:timing -- "$d/BufferedMeter.xum" --compiler target/release/xumi \
+        --lib examples/stage64/EventQueue.xum --lib examples/stage61/Toggle.xum \
+        --timing "$d/budgets.xumt" --share "$XUMI_ICE_ROOT/share" \
         --pcf experiments/stage66route/design.pcf --seed 41 --out "$work/layout" "$@"
 }
 for mode in build check; do
@@ -58,10 +58,10 @@ for mode in build check; do
 done
 ```
 
-只验包级交付用 `python3 -m experiments.stage66 --compare`。同时复核 65 和 66 用下列命令，另需 OpenSTA 与 `XDL_LIBERTY` 指定的[三角工艺库](stage-65sta.md#从仓库根复测)。[脚本](../experiments/stage65/recheck.sh)只在各项结果与预期一致时返回零，物理时序的结论仍由交付报告给出。
+只验包级交付用 `python3 -m experiments.stage66 --compare`。同时复核 65 和 66 用下列命令，另需 OpenSTA 与 `XUMI_LIBERTY` 指定的[三角工艺库](stage-65sta.md#从仓库根复测)。[脚本](../experiments/stage65/recheck.sh)只在各项结果与预期一致时返回零，物理时序的结论仍由交付报告给出。
 
 ```sh
-sh experiments/stage65/recheck.sh target/release/xdl
+sh experiments/stage65/recheck.sh target/release/xumi
 ```
 ## 第 65 至 66 阶段联合回归
 

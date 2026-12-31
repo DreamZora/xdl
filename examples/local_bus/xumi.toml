@@ -1,0 +1,7 @@
+version = 1
+top = "LocalBus"
+source = "LocalBus.xum"
+libs = ["LocalDevice.xum"]
+
+[tests]
+transactions = "short.jsonl"

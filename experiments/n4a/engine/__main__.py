@@ -16,7 +16,7 @@ from .vectors import audit, suite
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
     parser.add_argument("--quick", action="store_true", help="skip hardware")
     parser.add_argument("--json", type=Path)
@@ -27,7 +27,7 @@ def main():
     rows, starts = suite()
     report = dict(compiler=digest(binary), samples=len(rows), starts=starts,
                   tools=[version(binary, "--version")])
-    with TemporaryDirectory(prefix="xdl-n4a-engine-") as temp:
+    with TemporaryDirectory(prefix="xumi-n4a-engine-") as temp:
         work = Path(temp)
         files = stage_sources(work)
         cmd = [binary, files[0].name, *[arg for f in files[1:] for arg in ("--lib", f.name)]]

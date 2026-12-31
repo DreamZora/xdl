@@ -3,8 +3,8 @@
 **在可信 POSIX 工作区频繁编辑时，建议显式使用 `persistent`。** 开发版 LSP 支持选择 V1 进程的寿命，默认仍为 `process`。使用实际 [RC2](stage-83.md) 静态程序，无须 LLVM 或后台守护进程。会话不会下载库、修改工程、运行仿真或执行扩展包中的脚本。
 
 ```sh
-python3 -m xdl_tools editor lsp --compiler target/release/xdl \
-  --project experiments/stage86projects/workspace/xdl.toml \
+python3 -m xumi_tools editor lsp --compiler target/release/xumi \
+  --project experiments/stage86projects/workspace/xumi.toml \
   --compiler-session persistent
 ```
 
@@ -18,7 +18,7 @@ python3 -m xdl_tools editor lsp --compiler target/release/xdl \
 
 ## 错误和隔离
 
-- [实现](../xdl_tools/editor/session.py) `291db998` 每个服务最多保留一个检查子进程，一次在途一份完整 V1 请求。每条请求的读写共用 10 秒限额，支持大于管道缓冲区的请求和回复。编译错误按本行的 `ok` 发布。先失败再修复的进程最终退出码仍为 1，不能据此把最后一次修复判为失败。
+- [实现](../xumi_tools/editor/session.py) `291db998` 每个服务最多保留一个检查子进程，一次在途一份完整 V1 请求。每条请求的读写共用 10 秒限额，支持大于管道缓冲区的请求和回复。编译错误按本行的 `ok` 发布。先失败再修复的进程最终退出码仍为 1，不能据此把最后一次修复判为失败。
 - 进程死亡、未完整回复、结构异常或超时返回 `E_EDITOR_CHECK`，释放子进程和临时文件，不将上轮成功结果重发给当前编辑。下一次检查新启进程。改名和导航仍要求正确的来源图。复用时改用绝对临时文件名，指回实际文档，诊断返回前释放源、时序与镜像快照。只将库和源文件按原[各包作用域](stage-90a.md)交给 Rust。
 - [16 个真实场景](../experiments/stage90editor/test_reuse.py)在三种模式下各得到 225 条回复，与修改前 `eb63ddbf` 一致。只归一化独立副本的路径和 URI。包含两根冲突时拒绝跳转、切到仅在内存里的候选、恢复原根、跨文件改名、过期版本、私有镜像和时序。[传输测试](../experiments/stage90editor/test_transport.py)还检查长行、挂起的读和写、坏回复、进程中途死亡和关服回收。独立 [SerialPort 工程](stage-86accept.md)复核三种模式，各 549 条回复，并另验三条 10,101 拍轨迹及四路硬件。
 

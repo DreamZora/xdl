@@ -17,14 +17,14 @@ def source(n):
 
 
 def run(root, programs, n):
-    (root / "repeated.xdl").write_text(source(n))
+    (root / "repeated.xum").write_text(source(n))
     expected = None
     rows = []
     for i in range(14):
         row = {}
         for key in (list(programs)[::-1] if i % 2 else list(programs)):
             start = perf_counter_ns()
-            response = check_output([programs[key], "repeated.xdl", "--emit", "signature"],
+            response = check_output([programs[key], "repeated.xum", "--emit", "signature"],
                                     cwd=root, timeout=30)
             row[key] = perf_counter_ns() - start
             if expected is None:

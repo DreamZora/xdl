@@ -1,0 +1,8 @@
+version = 1
+top = "Capture"
+source = "Capture.xum"
+timing = ["budget.xumt"]
+
+[dependencies]
+measure = { path = "measure/xumi.toml", version = "1.0.0" }
+events = { path = "events/xumi.toml", version = "1.0.0" }

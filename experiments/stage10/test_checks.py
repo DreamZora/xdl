@@ -29,7 +29,7 @@ class Contract(unittest.TestCase):
         self.assertEqual(ns("-1/20"), "-0.05")
         with self.assertRaisesRegex(ValueError, "precision"):
             ns("1/3")
-        timing = dict(format="xdl-timing-v1", scenario="default", unconstrained_io=[],
+        timing = dict(format="xumi-timing-v1", scenario="default", unconstrained_io=[],
                       unconstrained_clocks=[], exceptions=[], clock_bindings=[],
                       clocks=[dict(port="clk", bit=0, rise_ns="0", fall_ns="5", period_ns="10")],
                       io_budgets=[dict(port="lhs", edge="falling")])
@@ -72,7 +72,7 @@ class Contract(unittest.TestCase):
                 rows = list(csv.DictReader(stream, delimiter="\t"))
             self.assertEqual([(r["launch"], r["capture"], r["mode"]) for r in rows], list(CHECKS))
             violation, = json.loads((folder/"violations.json").read_bytes())
-            self.assertEqual(violation["clock"][0]["file"], "p1.xdlt")
+            self.assertEqual(violation["clock"][0]["file"], "p1.xumt")
             for corner in report["liberty"]:
                 values = {}
                 for name in ("base", "tight", *FAULTS):

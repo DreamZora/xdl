@@ -1,13 +1,13 @@
 #![cfg(feature = "named-data")]
 use std::collections::BTreeMap;
-use xdl::{
+use xumi::{
     compile,
     project::Project,
     sim::{Interpreter, Values},
 };
 
 fn reject(text: &str, code: &str) {
-    let e = compile("bad.xdl", text, &Default::default()).unwrap_err();
+    let e = compile("bad.xum", text, &Default::default()).unwrap_err();
     assert_eq!(e.code, code, "{text}: {e:?}");
     assert!(e.at.line > 0 && e.at.column > 0);
 }
@@ -26,7 +26,7 @@ const PACKET:&str = "module Packet[W:pos=3](in d:uint[W], in k:Mode, out good:bi
 
 #[test]
 fn nested_layout_preserves_order_even_for_unassigned_codes() {
-    let d = compile("Packet.xdl", PACKET, &Default::default()).unwrap();
+    let d = compile("Packet.xum", PACKET, &Default::default()).unwrap();
     let mut sim = Interpreter::new(&d).unwrap();
     for k in 0u32..4 {
         for v in 0u32..8 {
@@ -45,9 +45,9 @@ fn nested_layout_preserves_order_even_for_unassigned_codes() {
         }
     }
     for target in ["sv", "v", "rtlil", "gates"] {
-        assert!(xdl::rtl::emit(&d, target, true)
+        assert!(xumi::rtl::emit(&d, target, true)
             .unwrap()
-            .contains("Packet.xdl"));
+            .contains("Packet.xum"));
     }
 }
 
@@ -185,7 +185,7 @@ fn generated_values_cannot_lose_their_named_type() {
     }";
     let d = compile("t", source, &Default::default()).unwrap();
     assert_eq!(
-        xdl::dump(&d)["signals"]["q"]["layout"]["fields"][0]["width"],
+        xumi::dump(&d)["signals"]["q"]["layout"]["fields"][0]["width"],
         4
     );
     reject(&source.replace("out q:P", "out q:uint[W]"), "E_TYPE");

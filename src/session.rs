@@ -10,13 +10,13 @@ use std::collections::BTreeMap;
 use std::fmt;
 use std::io::{self, BufRead, Write};
 use std::process::ExitCode;
-use xdl::project::Project;
+use xumi::project::Project;
 
 #[derive(serde::Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Request {
     #[serde(default, deserialize_with = "parameters")]
-    params: xdl::Parameters,
+    params: xumi::Parameters,
     #[serde(default = "check")]
     emit: String,
     #[serde(default)]
@@ -36,10 +36,10 @@ fn check() -> String {
 }
 
 // Do not use a JSON map here. It silently overwrites duplicate parameters.
-fn parameters<'de, D: Deserializer<'de>>(d: D) -> Result<xdl::Parameters, D::Error> {
+fn parameters<'de, D: Deserializer<'de>>(d: D) -> Result<xumi::Parameters, D::Error> {
     struct Params;
     impl<'de> Visitor<'de> for Params {
-        type Value = xdl::Parameters;
+        type Value = xumi::Parameters;
 
         fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
             f.write_str("an object of unsigned integer or boolean parameters")

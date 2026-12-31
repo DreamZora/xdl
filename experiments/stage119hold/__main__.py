@@ -1,5 +1,6 @@
 """Replay the calibration lookup and independent palette edits against a single table."""
 
+from experiments.holdout import submitted
 import argparse
 from dataclasses import replace as changed
 from difflib import SequenceMatcher
@@ -8,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from experiments.stage78lang.replay import call, compare, require
-from experiments.stage91.widths.cost import run_xdl
+from experiments.stage91.widths.cost import run_xumi
 from experiments.stage92.delay import Case, replace
 from experiments.stage92.delay.__main__ import hardware, interpreted
 from experiments.stage108hold.device import mapped
@@ -57,7 +58,7 @@ def run(exe, source, top, arm, w, d, fault=None):
     job = Case(name, top, text, *ports(top, w, d), dict(W=w, D=d), rows, counts, arm == "library")
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        path = work / f"{top}.xdl"
+        path = work / f"{top}.xum"
         path.write_text(text)
         cmd = [exe, path.name, "-P", f"W={w}", "-P", f"D={d}"]
         if arm == "library":
@@ -76,15 +77,15 @@ def run(exe, source, top, arm, w, d, fault=None):
             job = changed(job, rows=bad)
         else:
             require(not differences, (name, differences))
-            ir = json.loads(run_xdl(work, *cmd, "--emit", "ir", notice=job.notice))
+            ir = json.loads(run_xumi(work, *cmd, "--emit", "ir", notice=job.notice))
             result = dict(w=w, d=d, counts=counts, notice=job.notice, state=state(ir, job))
         for fmt, lang in (("sv", "-g2012"), ("v", "-g2005")):
-            rtl = run_xdl(work, *cmd, "--emit", fmt, notice=job.notice)
+            rtl = run_xumi(work, *cmd, "--emit", fmt, notice=job.notice)
             (work / f"design.{fmt}").write_text(rtl)
             call(work, "iverilog", lang, "-tnull", "-s", top, f"design.{fmt}")
         result["costs"] = hardware(work, cmd, job)
         if not fault and (w, d) == SHAPES[top][1]:
-            # Unlike uninitialized XDL state, cells_sim.v sets SB_DFF* Q to zero.
+            # Unlike uninitialized Xumi state, cells_sim.v sets SB_DFF* Q to zero.
             cold = {p: "0" * n for p, n in job.outputs.items()}
             pins = [(rows[0][0], cold), *rows[1:]]
             result["hx8k"] = mapped(work, changed(job, rows=pins))
@@ -92,8 +93,8 @@ def run(exe, source, top, arm, w, d, fault=None):
 
 
 def score(exe, arm):
-    path = HERE / "answers" / arm / "palette.xdl"
-    starter = (HERE / "edit/palette.xdl").read_text()
+    path = submitted(HERE / "answers") / arm / "palette.xum"
+    starter = (HERE / "edit/palette.xum").read_text()
     final = path.read_text()
     require(starter.split("    sync")[0] in final and final.count("module ") == 1, arm)
     require(("memory.multi_read" in final) == (arm == "library"), arm)
@@ -106,8 +107,8 @@ def score(exe, arm):
 
 def check(exe):
     arms = ("library", "direct")
-    original = run(exe, HERE / "edit/palette.xdl", "palette", "original", 6, 4)
-    sources = {arm: HERE / "calibration" / f"{arm}.xdl" for arm in arms}
+    original = run(exe, HERE / "edit/palette.xum", "palette", "original", 6, 4)
+    sources = {arm: HERE / "calibration" / f"{arm}.xum" for arm in arms}
     calibration = {arm: [run(exe, source, "calibrate", arm, *shape) for shape in SHAPES["calibrate"]]
                    for arm, source in sources.items()}
     faults = {f: run(exe, sources["library"], "calibrate", "library", 9, 8, f) for f in FAULTS}

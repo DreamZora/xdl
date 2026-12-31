@@ -6,7 +6,7 @@
 
 将以下片段放在模块体的常量区：
 
-```xdl
+```xumi
 const ROWS = [{id=7, width=3}, {id=9, width=5}]
 const ORDER = [$index(ROWS.id, 9), $index(ROWS.id, 7)]
 const SORTED = $gather(ROWS, ORDER)
@@ -14,7 +14,7 @@ const W = $map(SORTED.width, twice)
 const fn twice(n:pos) -> pos { return 2*n }
 ```
 
-`ORDER` 是 `[1, 0]`。`SORTED` 的第一行是 9 号，`$at(SORTED.width, 0)` 为 5。变换结果 `W` 为 `[10, 6]`，第二段起点 `$offset(W, 1)` 为 10，总宽 `$sum(W)` 为 16。[完整示例](../experiments/stage131lists/samples.xdl)把会影响端口的表和变换写在参数列表末尾的派生 `const` 中，函数仍在模块体声明。
+`ORDER` 是 `[1, 0]`。`SORTED` 的第一行是 9 号，`$at(SORTED.width, 0)` 为 5。变换结果 `W` 为 `[10, 6]`，第二段起点 `$offset(W, 1)` 为 10，总宽 `$sum(W)` 为 16。[完整示例](../experiments/stage131lists/samples.xum)把会影响端口的表和变换写在参数列表末尾的派生 `const` 中，函数仍在模块体声明。
 
 - 记录表非空，首行定义字段集。各行必须给出相同的字段，字段顺序可变。字段值是非负整数表达式；不允许内嵌表、硬件信号和动态下标。缺字段或多字段报 `E_FIELD`，重名报 `E_DUP`。所有单元均在声明处求值，不能用未读列隐藏除零等错误。
 - `$len(ROWS)` 返回行数。`ROWS.width` 是列，可用于 `$len`、`$at`、`$offset` 和 `$sum`；取数前必须选列。`$index(列, 值)` 返回从 0 开始的唯一匹配下标。未找到报 `E_RANGE`；该值出现多次报 `E_DUP`，列出前两个匹配位置。未查询的值不要求唯一。
@@ -27,6 +27,6 @@ const fn twice(n:pos) -> pos { return 2*n }
 
 编译器候选 `6a619b02`。两种写法都只改一个顶层文件，每种各验 4,096 组独立输入。四路输出在通用综合前后共回放 64 次，逐组结果一致。调用、原始输入、对照和[复测入口](../experiments/stage131lists/README.md)均在公开工程目录中；[保留迁移和独立修改](../experiments/through136/README.md)另计。
 
-**采样格式变更。** 从低位起，原输入为 12 号 3 位、4 号 5 位、16 号 2 位。新输入为 16 号 2 位、4 号 4 位、12 号 4 位。[并行列表](../experiments/stage131lists/explicit/samples.xdl)需同时改宽度表与读取次序；[记录表](../experiments/stage131lists/samples.xdl)只改输入表，消费者需要的通道次序不变。三个实例中两个改用同一份 4 位定义，2 位定义复用。综合后均为纯接线。重复编号时，两种写法都会拒绝；前者报重复实例，后者指出两条冲突的输入记录。把合法次序改错，两者都靠第 2 组 `raw=1` 检出 `result` 应为 8，实际为 1。
+**采样格式变更。** 从低位起，原输入为 12 号 3 位、4 号 5 位、16 号 2 位。新输入为 16 号 2 位、4 号 4 位、12 号 4 位。[并行列表](../experiments/stage131lists/explicit/samples.xum)需同时改宽度表与读取次序；[记录表](../experiments/stage131lists/samples.xum)只改输入表，消费者需要的通道次序不变。三个实例中两个改用同一份 4 位定义，2 位定义复用。综合后均为纯接线。重复编号时，两种写法都会拒绝；前者报重复实例，后者指出两条冲突的输入记录。把合法次序改错，两者都靠第 2 组 `raw=1` 检出 `result` 应为 8，实际为 1。
 
-**五路优先树改接。** [节点表](../experiments/stage131lists/events.xdl)每行给出显式节点号和两个前驱。节点 6、8 改接后，四个选择实例仍复用同一份定义。把节点 8 的输入接回自身，在 `events.choose$gen$8` 拒绝尚不可读的 `winner[8]`。把左右支对调则能编译，第 7 组 `codes=6` 才检出应选 2、实际选 1。这里没有自动排序或树形优化：虽然两版都是 12 个组合单元、零状态，最长逻辑链从 5 级增加到 8 级。[逐格式结果](../experiments/stage131lists/results.json)统计通用单比特单元，不能换算为器件频率。
+**五路优先树改接。** [节点表](../experiments/stage131lists/events.xum)每行给出显式节点号和两个前驱。节点 6、8 改接后，四个选择实例仍复用同一份定义。把节点 8 的输入接回自身，在 `events.choose$gen$8` 拒绝尚不可读的 `winner[8]`。把左右支对调则能编译，第 7 组 `codes=6` 才检出应选 2、实际选 1。这里没有自动排序或树形优化：虽然两版都是 12 个组合单元、零状态，最长逻辑链从 5 级增加到 8 级。[逐格式结果](../experiments/stage131lists/results.json)统计通用单比特单元，不能换算为器件频率。

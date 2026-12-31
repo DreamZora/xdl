@@ -20,7 +20,7 @@ class Checks(unittest.TestCase):
         for case in cases():
             rows = case.rows()
             archived = report["configs"][case.name]
-            source = case.source(HISTORY / "examples/storage")
+            source = case.source(HISTORY / "examples/storage", suffix=".xdl")
             self.assertEqual(archived["corpus_sha256"], corpus_digest(source, case.params, rows))
             self.assertEqual(archived["samples"], len(rows))
             self.assertEqual(archived["sim_rejected_at"], first_unknown(rows, case.ports[1]))

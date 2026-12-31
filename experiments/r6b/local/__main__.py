@@ -17,7 +17,7 @@ from .faults import FAULTS
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--orc", type=Path)
     parser.add_argument("--quick", action="store_true", help="skip hardware and source maps")
     parser.add_argument("--jobs", type=int, default=1, help="concurrent fault runs")
@@ -50,7 +50,7 @@ def main():
     spec = SimpleNamespace(SOURCES=SOURCES, GRAPH=GRAPH, INPUTS=INPUTS, OUTPUTS=OUTPUTS, FAULTS=FAULTS)
     case = interface(spec, rows)
     result["pipe"] = run(spec, case)
-    old = SimpleNamespace(SOURCES=["examples/rv32/IrqCore32.xdl", *SOURCES[1:]],
+    old = SimpleNamespace(SOURCES=["examples/rv32/IrqCore32.xum", *SOURCES[1:]],
                           GRAPH=LEGACY, INPUTS=INPUTS, OUTPUTS=OUTPUTS)
     result["legacy"] = run(old, interface(old, paired))
     result["legacy"].update(retired=len(observations["commits"]), effects=observations["effects"])

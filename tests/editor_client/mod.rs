@@ -11,7 +11,7 @@ pub struct Client {
 
 impl Client {
     pub fn start(args: &[&str]) -> Self {
-        let mut process = Command::new(env!("CARGO_BIN_EXE_xdl"))
+        let mut process = Command::new(env!("CARGO_BIN_EXE_xumi"))
             .args(["editor", "lsp"])
             .args(args)
             .stdin(Stdio::piped())
@@ -84,7 +84,7 @@ impl Client {
         self.notify(
             "textDocument/didOpen",
             json!({"textDocument":{
-                "uri":uri,"version":1,"text":text,"languageId":"xdl"
+                "uri":uri,"version":1,"text":text,"languageId":"xumi"
             }}),
         );
     }

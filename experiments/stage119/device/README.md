@@ -1,6 +1,6 @@
 # 两个独立读口是否真的得到两块 RAM？
 
-**256×16 的同钟表选字级 RTLIL。** 在 iCE40 HX8K-CT256 上，[同一个写口](../bank.xdl)增加第二个读口时，多用一块 4,096 位 RAM。两个版本都在上升沿采样读请求，沿后给出结果，停读保持，复位清输出但保留存储内容。若必须同址读新值，双读版需要再付出 64 个触发器位和 147 个打包 LC，读延迟仍是一拍。
+**256×16 的同钟表选字级 RTLIL。** 在 iCE40 HX8K-CT256 上，[同一个写口](../bank.xum)增加第二个读口时，多用一块 4,096 位 RAM。两个版本都在上升沿采样读请求，沿后给出结果，停读保持，复位清输出但保留存储内容。若必须同址读新值，双读版需要再付出 64 个触发器位和 147 个打包 LC，读延迟仍是一拍。
 
 | 读口与策略 | LUT4 / FF | LC / 硬 RAM | 同域关键路径（ns） | 同域建立估计（MHz） | 输入 / 输出路径（ns） |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -23,9 +23,9 @@
 采用组件 `51604fff` 与开发基线 `90e451d3`。需要 Linux、Python 3.11+、Yosys 0.52、Icarus 12.0、nextpnr-ice40 0.9-3 与 IceStorm。使用[既有 HX8K 工具环境](../../../docs/verified-system.md)。默认从 `/usr/share` 读取模型和器件数据。重定位安装需 bubblewrap，仓库本机可先运行 `source target/p38/env.sh`。
 
 ```sh
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 out=$(mktemp -d)
-python3 -m experiments.stage119.device --compiler target/release/xdl --out "$out/run"
+python3 -m experiments.stage119.device --compiler target/release/xumi --out "$out/run"
 diff -u experiments/stage119/device/results.json "$out/run/results.json"
 ```
 

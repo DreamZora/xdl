@@ -1,8 +1,8 @@
 # 异步 FIFO：载荷从发送到接收保持同一个类型
 
-[灯阵](../experiments/stage137cdc/LampBank.xdl)从总线接收两组四位图案。接收端按字段名取数，不再跟踪队列位号：
+[灯阵](../experiments/stage137cdc/LampBank.xum)从总线接收两组四位图案。接收端按字段名取数，不再跟踪队列位号：
 
-```xdl
+```xumi
 struct Pattern { left: uint[4], right: uint[4] }
 channel commands: async_fifo[Pattern, 2] from bus to panel
 ```
@@ -17,7 +17,7 @@ channel commands: async_fifo[Pattern, 2] from bus to panel
 
 候选 `0aa1b178`。运行[复测入口](../experiments/stage137cdc/README.md)。[最小测试](../tests/channel_payloads.rs)覆盖同宽异名、错误域、读写两向误接及不透明形参。将同一子模块热切换到枚举、补码、无符号字、位再恢复，检查冷构建的 IR 和四种输出。另将只写入第 5 位和第 0 位的六位记录送入队列：接收时已知掩码仍为 33，停读保持，异步复位后变为已知的零。
 
-将[原灯阵](../experiments/stage46e/reference/LampBank.xdl)及[原图像工程](../experiments/stage126/imaging/typed/scan.xdl)与新版本使用同一编译器、同一组独立事件逐笔对照。灯阵有反向按键事件，图像工程有两端弹性槽和坐标读口。解释器与 Verilog、SystemVerilog、字级和门级 RTLIL 在通用综合前后均通过。每行中的触发器、组合单元及逻辑深度在改动前后相同。
+将[原灯阵](../experiments/stage46e/reference/LampBank.xum)及[原图像工程](../experiments/stage126/imaging/typed/scan.xum)与新版本使用同一编译器、同一组独立事件逐笔对照。灯阵有反向按键事件，图像工程有两端弹性槽和坐标读口。解释器与 Verilog、SystemVerilog、字级和门级 RTLIL 在通用综合前后均通过。每行中的触发器、组合单元及逻辑深度在改动前后相同。
 
 | 工程 | 事件 | 接受 / 交付 / 取消 | 触发器 | 组合单元：两种 RTL 及字级 / 门级 | 最长逻辑级 |
 | --- | ---: | ---: | ---: | ---: | ---: |

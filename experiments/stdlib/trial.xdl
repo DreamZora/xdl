@@ -1,9 +1,0 @@
-library Trial {
-    export XMaskMerge from "trial/XMaskMerge.xdl"
-    export XExtend from "trial/XExtend.xdl"
-    export XNarrow from "trial/XNarrow.xdl"
-    export XRoundRobin from "trial/XRoundRobin.xdl"
-    export XStored from "trial/XStored.xdl"
-    export XFifo from "trial/XFifo.xdl"
-    export XLevelSync from "trial/XLevelSync.xdl"
-}

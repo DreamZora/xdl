@@ -1,0 +1,9 @@
+version = 1
+top = "Top"
+source = "Top.xum"
+
+[libraries]
+"common.src" = "first.xum"
+
+[tests]
+both = "both.jsonl"

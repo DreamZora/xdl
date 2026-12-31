@@ -47,21 +47,21 @@ def verify_project(work, name, design, *, firmware_source="poll.S", firmware_opt
     if meta.pop("sources") != files(work) or meta != expected:
         raise ValueError(f"{name}: inconsistent source or address manifest")
     header = (work / "addresses.h").read_text().splitlines()
-    macros = [f"#define XDL_{k}_{field} {value}" for k, start, size in windows
+    macros = [f"#define XUMI_{k}_{field} {value}" for k, start, size in windows
               for field, value in (("BASE", f"0x{start:08x}u"), ("SIZE", f"{size}u"))]
-    macros.extend(f"#define XDL_{k.upper()}_BASE 0x{addr:08x}u" for k, addr in addresses.items())
-    if header != ["#ifndef XDL_MAP_H", "#define XDL_MAP_H", *macros, "#endif"]:
+    macros.extend(f"#define XUMI_{k.upper()}_BASE 0x{addr:08x}u" for k, addr in addresses.items())
+    if header != ["#ifndef XUMI_MAP_H", "#define XUMI_MAP_H", *macros, "#endif"]:
         raise ValueError(f"{name}: invalid firmware macros")
     return ports, graph, links
 
 
-def files(work):
-    return {p.name: sha256(p.read_bytes()).hexdigest() for p in work.glob("*.xdl")}
+def files(work, *, suffix=".xdl"):
+    return {p.name: sha256(p.read_bytes()).hexdigest() for p in work.glob("*" + suffix)}
 
 
-def command(work, top):
-    args = [top + ".xdl"]
-    for p in sorted(work.glob("*.xdl")):
+def command(work, top, *, suffix=".xdl"):
+    args = [top + suffix]
+    for p in sorted(work.glob("*" + suffix)):
         if p.stem != top:
             args += ["--lib", p.name]
     return args

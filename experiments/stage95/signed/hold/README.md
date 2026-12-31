@@ -2,8 +2,8 @@
 
 [预登记](registration.md)（`50a977f8`）后先独立准备原版、输入、整数判据和三处故障，
 待[探针](../README.md)冻结于 `520b783a` 后首次迁移。**首次迁移通过**，没有调整候选。
-[原版](plain/orientation.xdl)用 `uint` 表示补码，把两个全积的最高位各翻转一次再比较。
-[迁移版](typed/orientation.xdl)改六个数值端口为 `sint`，直接比较两项全积。
+[原版](plain/orientation.xum)用 `uint` 表示补码，把两个全积的最高位各翻转一次再比较。
+[迁移版](typed/orientation.xum)改六个数值端口为 `sint`，直接比较两项全积。
 省去两处显式转换，端口位宽、输出位型、延迟均不变。
 
 ## 用面积判定方向
@@ -41,7 +41,7 @@ Yosys `synth -flatten -noabc` 后，两版的 V、SV、字级网表各 85 个组
 重放需 Python 3.10+、Icarus 与 vvp（实测 12.0）、Yosys（实测 0.52）。
 
 ```sh
-bash experiments/stage94/xdl/setup.sh
+bash experiments/stage94/xumi/setup.sh
 bash experiments/stage95/signed/build.sh
 python3 -m experiments.stage95.signed.hold
 ```

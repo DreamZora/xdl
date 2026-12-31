@@ -3,7 +3,7 @@ from hashlib import sha256
 import json
 import unittest
 
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from ...stage76 import lines
 from . import FILES, HERE, LIB, ROOT, SOURCE, TOP, UNUSED, WIDTHS, vectors
 from .__main__ import RC1

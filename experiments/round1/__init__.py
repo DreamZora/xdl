@@ -1,1 +1,1 @@
-"""First-round experiments, independent of the XDL frontend."""
+"""First-round experiments, independent of the Xumi frontend."""

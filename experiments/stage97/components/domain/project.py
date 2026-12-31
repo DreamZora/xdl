@@ -15,6 +15,7 @@ from experiments.stage46e.project import hierarchy
 from experiments.stage46i import CASES as TABLES
 from experiments.stage46i.project import graph
 
+from .. import migrate_snapshot
 from .ram import HERE, LIB
 
 BASE = "728c782b"
@@ -30,6 +31,7 @@ def archive(place):
                          "examples/stage46i", "examples/clocks/level.xdl"], cwd=HERE.parents[3])
     with tarfile.open(fileobj=BytesIO(data)) as tree:
         tree.extractall(place, filter="data")
+    migrate_snapshot(place)
 
 
 def names(c, mode):
@@ -52,12 +54,12 @@ def names(c, mode):
 
 
 def prepare(work, compiler, old, c, mode):
-    filename = c.top + ".xdl"
+    filename = c.top + ".xum"
     if mode == "trial":
         source = (HERE / filename).read_text()
     elif c == LEVEL:
         if mode == "inline":
-            source = (old / "examples/clocks/level.xdl").read_text()
+            source = (old / "examples/clocks/level.xum").read_text()
         else:
             # Hold this new consumer fixed and change only the import and member.
             source = (HERE / filename).read_text().replace("trial.cdc", "std.cdc")
@@ -90,9 +92,9 @@ def export(work, cmd, c, mode):
         member, *args = tail.split("$")
         key = root.replace("$", "/")
         module = "trial" if root.startswith("trial$") or member == "XLevelSync" else "std"
-        source = Path("lib") / module / (member + ".xdl")
+        source = Path("lib") / module / (member + ".xum")
         require((work / body["source"]).resolve() == (work / source).resolve()
-                and f"lib/{key}.xdl" in data["sources"], f"unexpected source for {name}")
+                and f"lib/{key}.xum" in data["sources"], f"unexpected source for {name}")
         expected = {k: int(v) for k, v in zip(args[::2], args[1::2], strict=True)}
         require(body["parameters"] == expected, f"{name} parameter mismatch")
     verify = ["--verify-map", "map.json"]

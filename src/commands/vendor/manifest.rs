@@ -31,7 +31,7 @@ fn plain(value: &str) -> bool {
 }
 
 fn source_path(path: &str) -> bool {
-    path.ends_with(".xdl")
+    path.ends_with(".xum")
         && plain(path)
         && !path.contains([':', '\\'])
         && path.split('/').all(|part| {
@@ -169,12 +169,12 @@ pub(super) fn load(manifest: &Path) -> Result<Spec> {
             {
                 return Err(failure(
                     "E_VENDOR_PATH",
-                    format!("{name}: unsafe or overlapping .xdl path {path:?}"),
+                    format!("{name}: unsafe or overlapping .xum path {path:?}"),
                 ));
             }
         }
         for (key, entry) in &source.libraries {
-            if !xdl::project::valid_library_key(key) {
+            if !xumi::project::valid_library_key(key) {
                 return Err(failure(
                     "E_LIBRARY",
                     format!("expected dotted ASCII identifiers, got {key:?}"),
@@ -203,9 +203,9 @@ pub(super) fn load(manifest: &Path) -> Result<Spec> {
     struct Project {
         libraries: Paths,
     }
-    let library_error = |message: String| failure("E_LIBRARY", format!("xdl.toml: {message}"));
+    let library_error = |message: String| failure("E_LIBRARY", format!("xumi.toml: {message}"));
     let text =
-        fs::read_to_string(root.join("xdl.toml")).map_err(|e| library_error(e.to_string()))?;
+        fs::read_to_string(root.join("xumi.toml")).map_err(|e| library_error(e.to_string()))?;
     let project: Project = toml::from_str(&text).map_err(|e| library_error(e.to_string()))?;
     for (key, entry) in &bindings {
         let actual = project.libraries.get(key);
@@ -249,7 +249,7 @@ pub(super) struct Lock {
 impl Lock {
     pub fn encode(&self) -> Vec<u8> {
         let mut data =
-            json!({"format":"xdl-vendor-v1", "sources":self.sources, "sha256":self.sha256});
+            json!({"format":"xumi-vendor-v1", "sources":self.sources, "sha256":self.sha256});
         data["record_sha256"] = Value::String(digest(&encoded(&data)));
         encoded(&data)
     }

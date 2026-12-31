@@ -533,7 +533,7 @@ impl Builder {
         actuals: &[Id],
         #[cfg(feature = "named-data")] types: &[SharedLayout],
     ) -> Result<Id> {
-        let prefix = format!("xdl$fn${name}${}$", self.design.signals.len());
+        let prefix = format!("xumi$fn${name}${}$", self.design.signals.len());
         let count = body.signals.len() + body.nodes.len() + 2;
         let cost = body
             .cost

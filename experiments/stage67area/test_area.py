@@ -16,7 +16,7 @@ class Physical(unittest.TestCase):
     def test_provenance(self):
         source, = self.report["sources"]["files"]
         self.assertEqual(source["sha256"], digest(SOURCE))
-        self.assertEqual(self.report["budgets"], digest(HERE/"budgets.xdlt"))
+        self.assertEqual(self.report["budgets"], digest(HERE/"budgets.xumt"))
         self.assertEqual([r["public"] for r in self.rows], ["E_PORT: uncertain", "E_PORT: abandoned", "met"])
         for row in self.rows:
             for key, case in row["scenarios"].items():

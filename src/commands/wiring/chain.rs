@@ -147,7 +147,7 @@ impl Chain {
             let here = format!("chain/steps/{i} ({})", step.name);
             if !identifier(&step.name)
                 || !names.insert(&step.name)
-                || !xdl::project::valid_library_key(&step.component)
+                || !xumi::project::valid_library_key(&step.component)
                 || !step.component.contains('.')
             {
                 return Err(format!(
@@ -370,7 +370,7 @@ pub(super) fn plan(
         }
         let layout = path.chain.layout()?;
         let (source, contract) = render::generate(&path, &layout)?;
-        let snap = snapshot(&format!("{}.xdl", path.top), Some(&source), design)?;
+        let snap = snapshot(&format!("{}.xum", path.top), Some(&source), design)?;
         let report = evaluate(&path, &layout, &contract, "<chain>", &snap)?;
         if choice.is_some() {
             return Ok((Value::String(source), snap.notices));

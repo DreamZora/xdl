@@ -18,10 +18,10 @@ def main():
     old = args.baseline.resolve(strict=True)
     new = args.candidate.resolve(strict=True)
     result = dict(template=template(new))
-    original = HERE/"plot"/"old.xdl"
+    original = HERE/"plot"/"old.xum"
     base, reference = evaluate(old, original, PLOT)
     unchanged, same_source = evaluate(new, original, PLOT)
-    migrated, same_task = evaluate(new, HERE/"plot"/"new.xdl", PLOT)
+    migrated, same_task = evaluate(new, HERE/"plot"/"new.xum", PLOT)
     require(reference == same_source == same_task, "plot hardware changed")
     require(base["results"] == unchanged["results"] == migrated["results"], "plot costs changed")
     result["plot"] = dict(baseline=base, old=unchanged, new=migrated)

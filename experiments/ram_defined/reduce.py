@@ -10,11 +10,11 @@ from . import HERE
 
 
 def reduce_bit(work, compiler):
-    source = (HERE / "OneBit.xdl").read_text()
+    source = (HERE / "OneBit.xum").read_text()
     results = {}
     for mode in ("unwritten", "variable", "empty"):
         text = source
-        command = [compiler, "OneBit.xdl"]
+        command = [compiler, "OneBit.xum"]
         if mode == "variable":
             text = edit(edit(text, "in we: bit", "in d: uint[1], in we: bit"),
                         "write cells(0, 0,", "write cells(0, d,")
@@ -22,7 +22,7 @@ def reduce_bit(work, compiler):
             text = edit(text, "depth 1", "depth 1 init EMPTY")
             (work / "empty.hex").write_text("0\n")
             command += ["--image", "EMPTY=empty.hex"]
-        (work / "OneBit.xdl").write_text(text)
+        (work / "OneBit.xum").write_text(text)
         gates = success(invoke(work, command, "--emit", "gates"))
         (work / "dut.il").write_text(gates)
         run(work, "yosys", "-q", "-p",
@@ -44,7 +44,7 @@ def reduce_bit(work, compiler):
         for phase in ("before", "after"):
             module = json.loads((work / (phase + ".json")).read_text())["modules"]["OneBit"]
             flops = [c for c in module["cells"].values() if c["type"] == "$_DFFE_PP_"]
-            lane = module["netnames"]["xdl$cells$0"]
+            lane = module["netnames"]["xumi$cells$0"]
             folded = mode != "variable" and phase == "after"
             if folded:
                 if flops or lane["bits"] != ["0"]:

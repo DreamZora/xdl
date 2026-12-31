@@ -47,7 +47,7 @@ class CompilerTests(unittest.TestCase):
         from unittest.mock import Mock
         from .runner import diagnostic
         fake = Mock()
-        for error in ("tmp0/input.xdl:11:140: E_PARAM: W=0", "tmp0/input.xdl:1:14: E_PARAM: W=10"):
+        for error in ("tmp0/input.xum:11:140: E_PARAM: W=0", "tmp0/input.xum:1:14: E_PARAM: W=10"):
             fake.invoke.return_value = (error, 0)
             with self.assertRaises(ValueError):
                 diagnostic(fake, "", {}, "E_PARAM", ["1:14", "W", "0"])

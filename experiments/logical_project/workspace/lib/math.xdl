@@ -1,5 +1,0 @@
-library Arithmetic {
-    export Sum from "Sum.xdl"
-    private Leaf from "Leaf.xdl"
-    private Spare from "Spare.xdl"
-}

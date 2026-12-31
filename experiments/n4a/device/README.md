@@ -25,7 +25,7 @@
 
 ```sh
 python3 -m unittest discover -s experiments/n4a/device -t .
-python3 -m experiments.n4a.device --orc target/8b-orc/release/xdl --jobs 4 --json /tmp/n4a-device.json
+python3 -m experiments.n4a.device --orc target/8b-orc/release/xumi --jobs 4 --json /tmp/n4a-device.json
 ```
 
 [归档](results.json)记录工具、源码与向量指纹。主机独立安排 6,980 拍，显式指定每笔读数和错误码，引擎调度取自独立周期模型，最终值对照 N3 卷积参考。第一个复位沿之前无预期，之后逐拍核对沿前与沿后。解释器和带已知位的电平事件各核对 13,959 个时点。ORC 对 `pixels` 存储在启动前返回 E_TARGET，未执行任何一拍。
@@ -42,4 +42,4 @@ python3 -m experiments.n4a.device --orc target/8b-orc/release/xdl --jobs 4 --jso
 
 每项任务接受 486 次输入，内部受阻各 172 拍。175 个结果分别在写入时、倒序读回两种精度时检查，最后一笔合法读的响应跨确认保持。第三次启动在第 6,820 沿，复位打断计算，检查计数、任务号及装载资格清除。另有复位撤销孤立 AW、W 和未握手的 B、R。握手数因此不必相等。
 
-SV、Verilog、RTLIL、直接门级四路均用 Icarus 检查原始输出和 Yosys `synth -flatten -noabc` 后网表。两种直出先转 Verilog。检查引擎实例、8 个透传引脚及 9,624 位引擎存储。八项故障改动的是临时副本的 XDL，仅用解释器验证首差，依次为 B 受阻却收请求、未装完启动、遗忘 W 掩码、像素末字掩码错误、重复启动、提前完成、错误任务号、确认后泄漏旧值。首差分别在第 6、46、77、249、403、2,546、2,554、3,286 拍沿后。结论限于这组日程，不代表完整协议证明或器件时序。
+SV、Verilog、RTLIL、直接门级四路均用 Icarus 检查原始输出和 Yosys `synth -flatten -noabc` 后网表。两种直出先转 Verilog。检查引擎实例、8 个透传引脚及 9,624 位引擎存储。八项故障改动的是临时副本的 Xumi，仅用解释器验证首差，依次为 B 受阻却收请求、未装完启动、遗忘 W 掩码、像素末字掩码错误、重复启动、提前完成、错误任务号、确认后泄漏旧值。首差分别在第 6、46、77、249、403、2,546、2,554、3,286 拍沿后。结论限于这组日程，不代表完整协议证明或器件时序。

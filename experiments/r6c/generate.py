@@ -110,28 +110,34 @@ def top_source(core):
     return "\n".join([*lines, "    }", "}", ""])
 
 
+def source_suffix(examples):
+    # Only the frozen R6c/R7 inputs retain the original source names and hashes.
+    return ".xdl" if examples == EXAMPLES else ".xum"
+
+
 def materialize(work, core, profile, *, rebuild=False, examples=EXAMPLES):
     if any(work.iterdir()):
         raise ValueError("expected empty project directory")
+    suffix = source_suffix(examples)
     deps = graph(core)
     rom = firmware.build(work/"fw", profile) if rebuild else firmware.image(profile)
-    (work / f"{TOP}.xdl").write_text(top_source(core))
+    (work / f"{TOP}{suffix}").write_text(top_source(core))
     for unit in deps:
         if unit == TOP:
             continue
         name = unit.split("$")[0]
         directory = {"BootRom": "storage/mcu", "AxiBridge": "axi_lite", "SharedRam": "dma"}.get(
             name, "dma" if name.startswith("Dma") else "rv32")
-        path = examples / directory / (name+".xdl")
+        path = examples / directory / (name+suffix)
         (work/path.name).write_bytes(path.read_bytes())
-    args = replay.command(work, TOP)
+    args = replay.command(work, TOP, suffix=suffix)
     for key, image in (("CODE", rom), ("DATA", firmware.data())):
         (work/IMAGES[key]).write_text(image_text(image))
         args.extend(["--image", f"{key}={IMAGES[key]}"])
     domain = SimpleNamespace(clock="clk", reset="rst", edge="rising", active_high=True, async_sync=False)
     design = SimpleNamespace(name=TOP, inputs=INPUTS, outputs=OUTPUTS, latch=None, domains={"default": domain})
-    config = dict(version=1, top=TOP, clock="clk", reset="rst", sources=replay.files(work),
-                  libraries=sorted(p.stem for p in work.glob("*.xdl") if p.stem != TOP),
+    config = dict(version=1, top=TOP, clock="clk", reset="rst", sources=replay.files(work, suffix=suffix),
+                  libraries=sorted(p.stem for p in work.glob("*" + suffix) if p.stem != TOP),
                   core=CORES[core], profile=profile, inject=int(profile == "retry"),
                   windows=dict(boot=[firmware.BASE, 1024], shared=[firmware.DATA, 1024],
                                control=[firmware.CONTROL, 16]),

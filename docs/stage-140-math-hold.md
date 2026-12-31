@@ -8,7 +8,7 @@
 
 ## 第三轮：货架的独立计量
 
-[显式电路](../experiments/stage140mathhold/explicit/shelf.xdl)按货位做扩位连加。[库写法](../experiments/stage140mathhold/library/shelf.xdl)只负责挑选有效重量，把数组送给 `batch`，再将其精确和交给 `account` 与原值相加。输出同时观察新增量、表计与溢出位。两种写法各验 9,800 组，前两档穷举，另外两档含定向边界及固定种子输入；`7×65` 的表计为 68 位。覆盖标注之外的合法参数收到提示后仍可使用。
+[显式电路](../experiments/stage140mathhold/explicit/shelf.xum)按货位做扩位连加。[库写法](../experiments/stage140mathhold/library/shelf.xum)只负责挑选有效重量，把数组送给 `batch`，再将其精确和交给 `account` 与原值相加。输出同时观察新增量、表计与溢出位。两种写法各验 9,800 组，前两档穷举，另外两档含定向边界及固定种子输入；`7×65` 的表计为 68 位。覆盖标注之外的合法参数收到提示后仍可使用。
 
 | 货位数 × 位宽 | 输入组数 | V、SV、RTLIL：显式 → 库 | gates：显式 → 库 |
 | --- | ---: | ---: | ---: |
@@ -23,7 +23,7 @@
 
 ## 第四轮：传送带取消计入
 
-两次独立修改从相同的 [parcel](../experiments/stage140mathhold/edit/parcel.xdl)、[题面](../experiments/stage140mathhold/edit/task.md)和[语法提示](../experiments/stage140mathhold/edit/syntax.md)开始，各有一份对应写法提示。15 分钟内只允许就公开编译诊断修订两次。未修改模板在第 141 组首次出错，`amount` 应为 15，实际为 0。
+两次独立修改从相同的 [parcel](../experiments/stage140mathhold/edit/parcel.xum)、[题面](../experiments/stage140mathhold/edit/task.md)和[语法提示](../experiments/stage140mathhold/edit/syntax.md)开始，各有一份对应写法提示。15 分钟内只允许就公开编译诊断修订两次。未修改模板在第 141 组首次出错，`amount` 应为 15，实际为 0。
 
 | 写法 | 首稿通过 | 修订 | 新增/删除行 | V、SV、RTLIL | gates |
 | --- | ---: | ---: | ---: | ---: | ---: |

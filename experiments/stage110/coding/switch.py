@@ -9,7 +9,7 @@ from ...stage13.cases import Case
 from ...stage78lang import require
 from ...stage80select import unpack
 from ...stage96.runner import session
-from ...stage97.components import FORMATS, compile_xdl
+from ...stage97.components import FORMATS, compile_xumi
 from .__main__ import HERE, WIDTHS, command, convert, march, qam
 
 
@@ -36,10 +36,10 @@ def run(work, exe, jit, lib, key):
         if jit:
             args = [jit, *cmd[1:], "--sim", vectors, "--engine", "orc"]
             if case.params["W"] > 128:
-                compile_xdl(work, *args, error="E_TARGET: LLVM ORC supports values up to 128 bits")
+                compile_xumi(work, *args, error="E_TARGET: LLVM ORC supports values up to 128 bits")
                 scores[case.key] = "E_TARGET"
             else:
-                trace = compile_xdl(work, *args).splitlines()
+                trace = compile_xumi(work, *args).splitlines()
                 n = len(case.vectors)
                 require(json.loads(trace.pop()) == dict(status="ok", engine="orc",
                                                          samples=n, checked=n), case.key)
@@ -64,7 +64,7 @@ def run(work, exe, jit, lib, key):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--jit", type=Path)
     parser.add_argument("--standard", type=Path, help="use an explicit std.coding root")
     args = parser.parse_args()

@@ -1,6 +1,6 @@
 # 第四阶段实验 · 从硬件 IR 到二态本机仿真
 
-本机模型用[已检查的 XDL 硬件图](ir.md)生成 C23，由 Clang 编译为进程内共享库。模型可复用，每批输入独立初始化。使用场景是确定值输入、已知复位条件、重复运行的大批量仿真。需要四态值、没有复位的寄存器、RAM、跨域队列或层次实例时，使用现有 RTL 回归。
+本机模型用[已检查的 Xumi 硬件图](ir.md)生成 C23，由 Clang 编译为进程内共享库。模型可复用，每批输入独立初始化。使用场景是确定值输入、已知复位条件、重复运行的大批量仿真。需要四态值、没有复位的寄存器、RAM、跨域队列或层次实例时，使用现有 RTL 回归。
 
 ## 运行与复查
 
@@ -24,7 +24,7 @@ from pathlib import Path
 from experiments.syntax.frontend import compile_source
 from experiments.syntax.native import Native, cycle_events
 
-source = Path("examples/counter/next.xdl").read_text()
+source = Path("examples/counter/next.xum").read_text()
 design = compile_source(source)
 model = Native(design)
 events = cycle_events(design, [
@@ -47,7 +47,7 @@ assert model.run(events) == [None, {"value": 0}, {"value": 0},
 
 首个事件给出时钟初始电平。后续每个事件由相邻两份快照判断有效沿。各域先读取同一份旧状态并计算更新，全部提交后重新计算组合输出。同步复位只在有效沿起作用。`async_sync` 即使停钟也能断言，撤销后经过两个本地有效沿释放，第三个有效沿开始采样业务数据。透明锁存器在打开期间随每次输入变化更新，关闭后保持。所有事件都执行，不根据外部输出是否变化跳拍。
 
-为避免把未初始化信号当成零，所有域必须在首次业务采样前完成复位初始化。同步域需要复位有效的采样沿，异步域需要复位断言。锁存器至少打开一次后才允许检查。这里的 `None` 只标记全局尚未初始化的前缀，不提供逐位 X/Z 传播。缺少复位的时钟域、层次实例、存储端口和 `channel` 均在生成前报 `E_TARGET`。例如[同钟正负沿分别采样](../examples/clocks/phases.xdl)的两个无复位寄存器须留在四态 RTL 路径验证。
+为避免把未初始化信号当成零，所有域必须在首次业务采样前完成复位初始化。同步域需要复位有效的采样沿，异步域需要复位断言。锁存器至少打开一次后才允许检查。这里的 `None` 只标记全局尚未初始化的前缀，不提供逐位 X/Z 传播。缺少复位的时钟域、层次实例、存储端口和 `channel` 均在生成前报 `E_TARGET`。例如[同钟正负沿分别采样](../examples/clocks/phases.xum)的两个无复位寄存器须留在四态 RTL 路径验证。
 
 ## 验收记录
 

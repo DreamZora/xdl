@@ -1,4 +1,4 @@
-"""Independent token queues. No XDL parsing or clocked register equations."""
+"""Independent token queues. No Xumi parsing or clocked register equations."""
 
 from collections import deque
 from random import Random

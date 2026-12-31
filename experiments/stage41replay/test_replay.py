@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from ..stage30c.measure import load
 from ..stage35a import DRIVE, script
 from ..stage40b import HERE
@@ -25,7 +25,7 @@ class MappedReplay(unittest.TestCase):
             result = case["replay"]
             verify(result, lag)
             prior = old[f"{lag}-normal"]
-            for name in ("Dispatch.xdl", "Probe.xdl"):
+            for name in ("Dispatch.xum", "Probe.xum"):
                 self.assertEqual(case["files"][name], prior["files"][name])
             self.assertEqual(result["files"]["bench.sv"], digest(HERE/"bench.sv"))
             self.assertEqual(case["files"]["design.il"], prior["hardware"][fmt]["source"])

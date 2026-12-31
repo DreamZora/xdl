@@ -115,7 +115,7 @@ def audit(work, cmd, files, case, variant):
 
 
 def execute(exe, orc, case, variant, quick):
-    with TemporaryDirectory(prefix="xdl-product-") as tmp:
+    with TemporaryDirectory(prefix="xumi-product-") as tmp:
         work = Path(tmp)
         cmd, files = prepare(work, exe, case.name, variant == "baseline")
         fault = None
@@ -148,7 +148,7 @@ def execute(exe, orc, case, variant, quick):
 
 
 def boundaries(exe):
-    with TemporaryDirectory(prefix="xdl-product-bad-") as tmp:
+    with TemporaryDirectory(prefix="xumi-product-bad-") as tmp:
         work = Path(tmp)
         cmd, _ = prepare(work, exe, "Products")
         (work/"Native.xdl").write_bytes(source(HERE/"Native.xdl"))

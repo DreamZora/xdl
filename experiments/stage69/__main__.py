@@ -43,7 +43,7 @@ def exercise(args):
     copy = path.with_name("unsafe.json")
     copy.write_text(json.dumps(altered, sort_keys=True, indent=2)+"\n")
     failures["early_constant"] = invoke([*task(args, 1, "related"), "--verify-report", copy], 2, "E_STALE")
-    return dict(compiler=load(path)["tools"]["xdl"], historical=historical, locks=locks,
+    return dict(compiler=load(path)["tools"]["xumi"], historical=historical, locks=locks,
                 trials=results, faults=failures, cold=cold_start(args))
 
 

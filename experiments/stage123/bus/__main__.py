@@ -24,7 +24,7 @@ PROTOCOLS = HERE.parents[1] / "stage97/protocols"
 
 def faults(work, cmd, case):
     results = {}
-    source = work / "lib/io/apb_port.xdl"
+    source = work / "lib/io/apb_port.xum"
     original = source.read_text()
     for label, old, new, difference in (
         ("setup", "psel & penable", "psel", "phase=before signal=pready expected=0 actual=1"),
@@ -48,17 +48,17 @@ def run(work, compiler, axi):
     vectors = vectors_text(case)
     (work / "vectors.jsonl").write_text(vectors)
     top = "axi_panel" if axi else "apb_panel"
-    cmd = [compiler, HERE / (top + ".xdl"), "--lib", "generated/panel.xdl",
+    cmd = [compiler, HERE / (top + ".xum"), "--lib", "generated/panel.xum",
            "--library-root", "lib"]
     if axi:
-        cmd.extend(("--lib", HERE / "apb_panel.xdl", "--lib", PROTOCOLS / "axi_lite/apb_bridge.xdl",
+        cmd.extend(("--lib", HERE / "apb_panel.xum", "--lib", PROTOCOLS / "axi_lite/apb_bridge.xum",
                     "--library-root", PROTOCOLS / "axi_lite/lib"))
     failure = call(work, *cmd, "--emit", "ir", fails=True)
     require("E_IMPORT: unbound library io.apb" in failure, failure)
     cmd.extend(("--library-root", PROTOCOLS / "apb/lib"))
     sources = json.loads(call(work, *cmd, "--emit", "sources"))
     banks = [f["path"] for f in sources["files"] if f["name"] == "panel"]
-    require(banks == ["generated/panel.xdl"], banks)
+    require(banks == ["generated/panel.xum"], banks)
     sim = [*cmd, "--sim", "vectors.jsonl"]
     stdout = call(work, *sim)
     verify_trace(case, stdout)
@@ -81,13 +81,13 @@ def run(work, compiler, axi):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         copytree(HERE / "lib", work / "lib")
-        subprocess.run([sys.executable, "-m", "xdl_tools.regmap", HERE.parent / "panel.toml",
+        subprocess.run([sys.executable, "-m", "xumi_tools.regmap", HERE.parent / "panel.toml",
                         "--out", work / "generated"], stdout=subprocess.PIPE, check=True)
         print(json.dumps({"apb": run(work, compiler, False),
                           "axi_lite": run(work, compiler, True)}, indent=2))

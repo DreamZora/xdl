@@ -27,7 +27,7 @@
 
 ## 从完整历史复跑
 
-在仓库根准备 [45a 的旧编译器](../experiments/stage45a/README.md#从仓库根复测)目录 `XDL_45_BASE`、[41a 工艺库](../experiments/stage41a/README.md#从仓库根复测)和 [42b 工具](../experiments/stage42paths/README.md#复跑)。导出路径均用绝对路径。使用 Rust 1.99、LLVM 21、Icarus 12 和 Yosys 0.52。脚本汇集本轮分开运行的命令，按完整版本复核需保留 Git 对象。只在新副本执行。
+在仓库根准备 [45a 的旧编译器](../experiments/stage45a/README.md#从仓库根复测)目录 `XUMI_45_BASE`、[41a 工艺库](../experiments/stage41a/README.md#从仓库根复测)和 [42b 工具](../experiments/stage42paths/README.md#复跑)。导出路径均用绝对路径。使用 Rust 1.99、LLVM 21、Icarus 12 和 Yosys 0.52。脚本汇集本轮分开运行的命令，按完整版本复核需保留 Git 对象。只在新副本执行。
 
 ```sh
 script="$PWD/experiments/stage43/rebuild.sh"

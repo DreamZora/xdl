@@ -25,7 +25,7 @@ def exercise_logic(root, compiler):
 
 def inventory(report):
     resources = report["resources"]
-    identifiers = {"FaultLog.status.active[0]": "s", "FaultLog.status.xdl$notice$meta[0]": "m",
+    identifiers = {"FaultLog.status.active[0]": "s", "FaultLog.status.xumi$notice$meta[0]": "m",
                    "FaultLog.status.notice[0]": "d"}
     regs = {k: identifiers[v[0]["signal"]] for k, v in resources["aliases"].items()}
     require(len(regs) == 3 and set(regs.values()) == {"s", "m", "d"}, regs)
@@ -79,12 +79,12 @@ def changed(rows, tight):
 def task(args, root):
     lock = root/"lock"
     invoke([args.compiler, "--extension", PKG, "--emit", "extension-lock", "-o", lock])
-    command = [sys.executable, "-m", "xdl_tools", "extensions", "--extension", PKG,
+    command = [sys.executable, "-m", "xumi_tools", "extensions", "--extension", PKG,
                "--locked", lock, "--run", "ihp.sg13g2:dual", "--", *PROJECT,
                "--liberty", args.liberty, "--compiler", args.compiler]
     reports, diagnostics = {}, {}
     scene = (HERE/"fixture.toml").read_text()
-    reset = (HERE/"resets.xdlt").read_text()
+    reset = (HERE/"resets.xumt").read_text()
     source_roles = {}
     for style in ("scene", "reset"):
         native = style == "reset"
@@ -98,7 +98,7 @@ def task(args, root):
         diagnostics[style] = {}
         for label, trial in trials.items():
             dest = root/f"{style}-{label}"
-            source = dest.with_suffix(".xdlt" if native else ".toml")
+            source = dest.with_suffix(".xumt" if native else ".toml")
             source.write_text(trial)
             extra = ["--timing", source] if native else []
             relation = DESIGN/"relation.toml" if native else source

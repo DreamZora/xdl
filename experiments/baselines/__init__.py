@@ -1,1 +1,1 @@
-"""Reproducible cross-domain circuit baselines, using public XDL mechanisms."""
+"""Reproducible cross-domain circuit baselines, using public Xumi mechanisms."""

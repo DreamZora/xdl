@@ -5,18 +5,18 @@
 ```sh
 d=experiments/stage158order/public
 for form in grouped mixed; do
-    "$x" "$d/$form/smooth.xdl" --lib "$d/weight.xdl" --sim - <<'JSON'
+    "$x" "$d/$form/smooth.xum" --lib "$d/weight.xum" --sim - <<'JSON'
 {"inputs":{"rst":1,"sample":1,"clear":0,"d":15},"expect":{"latest":0,"weighted":0}}
 {"inputs":{"rst":0,"sample":1,"clear":0,"d":15},"before":{"latest":0,"weighted":0},"expect":{"latest":15,"weighted":45}}
 {"inputs":{"rst":0,"sample":1,"clear":0,"d":15},"before":{"latest":15,"weighted":45},"expect":{"latest":15,"weighted":60}}
 JSON
-    "$x" "$d/$form/dispatch.xdl" --sim - <<'JSON'
+    "$x" "$d/$form/dispatch.xum" --sim - <<'JSON'
 {"inputs":{"pending":13,"allowed":12},"expect":{"valid":1,"grant":4,"blocked":1}}
 JSON
 done
 ```
 
-基线只接受 [smooth](grouped/smooth.xdl) 和 [dispatch](grouped/dispatch.xdl) 的分组写法。交错的 [smooth](mixed/smooth.xdl) 在第 10 行 `inst`、[dispatch](mixed/dispatch.xdl) 在第 7 行 `for` 先报 `E_SYNTAX`。新写法应允许在保留已有输出的前提下就近定义计算及后续输出，不能增加状态、改变采样顺序或产生按位置覆盖。
+基线只接受 [smooth](grouped/smooth.xum) 和 [dispatch](grouped/dispatch.xum) 的分组写法。交错的 [smooth](mixed/smooth.xum) 在第 10 行 `inst`、[dispatch](mixed/dispatch.xum) 在第 7 行 `for` 先报 `E_SYNTAX`。新写法应允许在保留已有输出的前提下就近定义计算及后续输出，不能增加状态、改变采样顺序或产生按位置覆盖。
 
 ## 公开判据
 

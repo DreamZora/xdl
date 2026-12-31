@@ -6,7 +6,7 @@
 
 [独立判据](../experiments/stage139fnhold/spec.md)于 `53c1b941` 封存；[复测协议](../experiments/stage139fnhold/README.md)于 `2ead5515` 固定。独立模型先按站点决定可用元组，再整体更新寄存器，最后从记录中的故障位判断告警。每个配置 516 拍、1,031 个观察时刻：257 拍复位、129 拍停采样、33 拍无可用站点，另有 32 拍仅主站、33 拍仅备用站、32 拍两站均可用。复位优先；两站均不可用时仍保留上一次的载荷，但过期并屏蔽告警。
 
-[原写法](../experiments/stage139fnhold/original/selector.xdl)与[泛型写法](../experiments/stage139fnhold/generic/selector.xdl)都只需一处改变修正位宽或交换记录字段。前者改变补码的数值范围和状态量，后者改变故障位在记录中的位置。第 2 拍取备用站的记录 9，修正位为最高位 1，其余为 0。在 65 位下该位型对应 −2⁶⁴。
+[原写法](../experiments/stage139fnhold/original/selector.xum)与[泛型写法](../experiments/stage139fnhold/generic/selector.xum)都只需一处改变修正位宽或交换记录字段。前者改变补码的数值范围和状态量，后者改变故障位在记录中的位置。第 2 拍取备用站的记录 9，修正位为最高位 1，其余为 0。在 65 位下该位型对应 −2⁶⁴。
 
 | 修正位数 | 记录的故障位 | 状态位 | 组合单元 | 组合级数 |
 | ---: | ---: | ---: | ---: | ---: |

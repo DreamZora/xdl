@@ -1,8 +1,8 @@
 //! Forward connections can reorder an address, write data and a write mask.
 //! The immutable specialization is shared. The two running RAMs must not be.
 use std::collections::BTreeMap;
-use xdl::project::{Build, Project};
-use xdl::sim::Values;
+use xumi::project::{Build, Project};
+use xumi::sim::Values;
 
 const LANE: &str = "module Lane(in c:clock, in r:bit, in addr:uint[2], in d:uint[8],
     in en:bit, in mask:uint[8], out q:uint[8]) {
@@ -31,7 +31,7 @@ fn build(p: &mut Project, image: &str) -> Build {
         ("lane".into(), LANE.into()),
         (
             "rom".into(),
-            include_str!("../examples/storage/rom.xdl").into(),
+            include_str!("../examples/storage/rom.xum").into(),
         ),
     ]);
     let images = BTreeMap::from([
@@ -123,10 +123,10 @@ fn inlined_errors_point_to_the_child_operand_and_depth() {
         Project::default()
             .build(
                 &BTreeMap::from([
-                    ("top.xdl".into(), top.into()),
-                    ("lane.xdl".into(), text.into()),
+                    ("top.xum".into(), top.into()),
+                    ("lane.xum".into(), text.into()),
                 ]),
-                "top.xdl",
+                "top.xum",
                 &Default::default(),
             )
             .unwrap()
@@ -139,7 +139,7 @@ fn inlined_errors_point_to_the_child_operand_and_depth() {
     let err = sim.event(&pins).unwrap_err();
     assert_eq!(
         (err.code, err.source.as_deref(), err.at.line, err.at.column),
-        ("E_UNINITIALIZED", Some("lane.xdl"), 5, 28)
+        ("E_UNINITIALIZED", Some("lane.xum"), 5, 28)
     );
     assert!(err.message.contains("u.bank"));
 
@@ -152,6 +152,6 @@ fn inlined_errors_point_to_the_child_operand_and_depth() {
         .unwrap();
     assert_eq!(
         (err.code, err.source.as_deref(), err.at.line, err.at.column),
-        ("E_TARGET", Some("lane.xdl"), 3, 36)
+        ("E_TARGET", Some("lane.xum"), 3, 36)
     );
 }

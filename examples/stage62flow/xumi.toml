@@ -1,0 +1,13 @@
+version = 1
+top = "FrameTags"
+source = "FrameTags.xum"
+library_roots = ["../../stdlib"]
+tests = { frames = "stall.jsonl" }
+
+[[config]]
+name = "default"
+
+[[config]]
+name = "wrap"
+params = { W = 2, N = 5 }
+tests = { frames = "wrap.jsonl" }

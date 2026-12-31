@@ -30,7 +30,7 @@ def rebuild(previous, files, graph):
 
 
 def diff(before, after):
-    """File and line counts in the materialized XDL project, excluding test inputs."""
+    """File and line counts in the materialized Xumi project, excluding test inputs."""
     left, right = sources(before), sources(after)
     changes = {}
     for path in sorted(left.keys() | right.keys()):
@@ -58,9 +58,9 @@ def structure(files, graph, artifacts):
     modules = ir["definitions"]
     check_hierarchy(modules, graph)
     paths = dict(hierarchy(graph))
-    xdl = sources(files)
+    xumi = sources(files)
     if (mapping["paths"] != paths or set(mapping["definitions"]) != set(graph)
-            or mapping["sources"] != {p: fingerprint(s) for p, s in xdl.items()}
+            or mapping["sources"] != {p: fingerprint(s) for p, s in xumi.items()}
             or mapping["images"] != {k: fingerprint(files[p]) for k, p in IMAGES.items()}):
         raise ValueError("incorrect instance, definition, input or image map")
     for target in ("v", "sv"):
@@ -68,7 +68,7 @@ def structure(files, graph, artifacts):
             raise ValueError(f"incorrect {target} digest")
     instances = [modules[name] for name in paths.values()]
     bindings = [inst for d in instances for inst in d.get("instances", {}).values()]
-    return dict(files=len(xdl), lines=sum(len(s.splitlines()) for s in xdl.values()),
+    return dict(files=len(xumi), lines=sum(len(s.splitlines()) for s in xumi.values()),
                 sources_sha256=fingerprint(encode(mapping["sources"])),
                 definitions=len(graph), instances=len(paths)-1,
                 input_bindings=sum(len(b["inputs"]) for b in bindings),

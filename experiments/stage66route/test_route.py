@@ -3,8 +3,8 @@ from copy import deepcopy
 from hashlib import sha256
 import unittest
 
-from xdl_tools.coverage import decode
-from xdl_tools.project.manifest import digest
+from xumi_tools.coverage import decode
+from xumi_tools.project.manifest import digest
 from . import HERE, PCF, PERIODS, SEEDS, mapping_reference, sdc
 from .audit import CLOCK_NET, RESOURCES, critical, mismatches
 

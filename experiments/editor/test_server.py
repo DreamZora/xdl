@@ -21,7 +21,7 @@ class LspClient(unittest.TestCase):
         directory = TemporaryDirectory(prefix="编辑 # % ")
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
-        self.uri = (self.root / "文档.xdl").as_uri()
+        self.uri = (self.root / "文档.xum").as_uri()
 
     def start(self, *args, compiler=COMPILER):
         self.proc = subprocess.Popen([*EDITOR, "lsp", "--compiler", compiler, *args],
@@ -83,7 +83,7 @@ class LspClient(unittest.TestCase):
 
     def open(self, uri, source):
         self.send("textDocument/didOpen",
-                  {"textDocument": {"uri": uri, "languageId": "xdl", "version": 1, "text": source}})
+                  {"textDocument": {"uri": uri, "languageId": "xumi", "version": 1, "text": source}})
 
     def change(self, uri, version, *changes):
         self.send("textDocument/didChange",
@@ -140,8 +140,8 @@ class Client(LspClient):
             self.assertEqual(self.receive()["error"]["code"], code)
         self.send("unknown", id=9)
         self.assertEqual(self.receive()["error"]["code"], -32601)
-        for uri in ("file:///tmp/%ff.xdl", "file:///tmp/%x.xdl", "file://remote/file.xdl",
-                    "file:///tmp/%00.xdl", "https://localhost/doc.xdl", "file:///foo.xdl?bad"):
+        for uri in ("file:///tmp/%ff.xum", "file:///tmp/%x.xum", "file://remote/file.xum",
+                    "file:///tmp/%00.xum", "https://localhost/doc.xdl", "file:///foo.xum?bad"):
             self.open(uri, "module X")
             self.rejected()
         self.open(self.uri, "module X(")
@@ -166,15 +166,15 @@ class Client(LspClient):
         self.shutdown()
 
     def test_project_overlay_revert_and_scopes(self):
-        top = self.root / "A.xdl"
-        leaf = self.root / "B.xdl"
+        top = self.root / "A.xum"
+        leaf = self.root / "B.xum"
         source = "module Top(in d:bit,out q:bit){\nlet v=d\ninst u=Leaf(d=v)\ndrive q=u.q\n}\n"
         child = "module Leaf(in d:bit,out q:bit){\nlet v=d\ndrive q=v\n}\n"
         top.write_text(source)
         leaf.write_text(child)
         a, b = top.as_uri(), leaf.as_uri()
-        manifest = self.root / "xdl.toml"
-        manifest.write_text('version=1\ntop="Top"\nsource="A.xdl"\nlibs=["B.xdl"]\n'
+        manifest = self.root / "xumi.toml"
+        manifest.write_text('version=1\ntop="Top"\nsource="A.xum"\nlibs=["B.xum"]\n'
                             '[tests]\nunused="script.jsonl"\n')
         script = self.root / "script.jsonl"
         script.write_text(f'#!/bin/sh\ntouch "{self.root}/marker"\n')
@@ -227,9 +227,9 @@ class Client(LspClient):
         self.assertFalse((self.root / "marker").exists())
 
     def test_packaged_project_and_timing(self):
-        self.start("--project", "experiments/stage14/xdl.toml")
-        top = Path("examples/round_robin/RoundRobinTx.xdl").resolve()
-        timing = top.with_name("board.xdlt")
+        self.start("--project", "experiments/stage14/xumi.toml")
+        top = Path("examples/round_robin/RoundRobinTx.xum").resolve()
+        timing = top.with_name("board.xumt")
         uri = timing.as_uri()
         self.open(top.as_uri(), top.read_text())
         self.assertEqual(self.diagnostics(top.as_uri(), 1), [])

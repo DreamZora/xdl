@@ -11,9 +11,9 @@ from experiments.stage107.__main__ import expected, write_rows
 from .fixtures import (AFFECTED, CHANGES, CLEAN, DELAYED, DIRTY, GARAGE_INPUTS,
                        HERE, INPUTS, OUTPUTS, garage, ports, rain)
 
-LEAF = "gauge.xdl"
-PROJECT = dict(version=1, top="rain.xdl", libs=["reach.xdl", LEAF, "watch.xdl"], emit=EMIT)
-TICKETS = dict(version=1, top="garage.xdl", libs=["route.xdl", "lot.xdl"], emit=EMIT)
+LEAF = "gauge.xum"
+PROJECT = dict(version=1, top="rain.xum", libs=["reach.xum", LEAF, "watch.xum"], emit=EMIT)
+TICKETS = dict(version=1, top="garage.xum", libs=["route.xum", "lot.xum"], emit=EMIT)
 
 
 def hardware(work, exe, request, inputs, outputs, rows, bits):
@@ -72,7 +72,7 @@ def saved_vs_overlays(exe):
                 equal(diag["params"], {"W": 7}, name)
                 equal(diag["primary"], dict(file=LEAF, line=3 if name == "reject" else 5,
                                             column=3, end_column=8), name)
-                equal(diag["secondary"], dict(file="reach.xdl", line=5, column=14, end_column=19), name)
+                equal(diag["secondary"], dict(file="reach.xum", line=5, column=14, end_column=19), name)
                 history[name] = diag
                 continue
             equal(reply["ok"] and fresh["ok"], True, name)

@@ -1,4 +1,4 @@
-"""Byte-exact firmware data and ownership checks independent of XDL decoding."""
+"""Byte-exact firmware data and ownership checks independent of Xumi decoding."""
 from dataclasses import asdict, dataclass
 from hashlib import sha256
 import json

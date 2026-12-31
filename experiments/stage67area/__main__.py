@@ -13,7 +13,7 @@ from extensions.ihp.sg13g2.engine.clockpaths.__main__ import run, snapshot
 from extensions.ihp.sg13g2.engine.dual import intent, report
 from extensions.ihp.sg13g2.engine.timing import LIBRARIES, TYPICAL, mapping, settings
 from extensions.ihp.sg13g2.engine.timing.sg13g2 import LIBRARY_PREFIX
-from xdl_tools.project.targets import resolve
+from xumi_tools.project.targets import resolve
 from ..stage57sta.reference import CORNERS, digest, fingerprint, require
 from ..stage61.__main__ import PKG, invoke
 from ..stage65sta.timing import cost
@@ -64,10 +64,10 @@ def trial(args, mode, key):
     folder = args.out/name
     folder.mkdir()
     relation = HERE/f"{key}.toml"
-    budget = HERE/"budgets.xdlt"
+    budget = HERE/"budgets.xumt"
     param = f"MODE={mode}"
-    command = [sys.executable, "-m", "xdl_tools", "extensions", "--extension", PKG, "--locked",
-               args.out/"xdl.lock", "--run", "ihp.sg13g2:dual", "--", SOURCE, "-P", param,
+    command = [sys.executable, "-m", "xumi_tools", "extensions", "--extension", PKG, "--locked",
+               args.out/"xumi.lock", "--run", "ihp.sg13g2:dual", "--", SOURCE, "-P", param,
                "--compiler", args.compiler, "--liberty", args.liberty, "--timing", budget,
                "--relation", relation]
     public = folder/"public"
@@ -127,14 +127,14 @@ def trial(args, mode, key):
 
 def exercise(args):
     args.out.mkdir(parents=True)
-    lock = args.out/"xdl.lock"
+    lock = args.out/"xumi.lock"
     invoke([args.compiler, "--extension", PKG, "--emit", "extension-lock", "-o", lock])
     with ThreadPoolExecutor(3) as pool:
         cases = [(m, key) for m in (1, 2, 3) for key in ("related", "reviewed")]
         records = dict(zip(cases, pool.map(lambda pair: trial(args, *pair), cases), strict=True))
     base = records[1, "related"]
     result = dict(extension=fingerprint(json.loads(lock.read_bytes())), tools=base["tools"],
-                  sources=base["sources"], libraries=LIBRARIES, budgets=digest(HERE/"budgets.xdlt"), modes={})
+                  sources=base["sources"], libraries=LIBRARIES, budgets=digest(HERE/"budgets.xumt"), modes={})
     for m in (1, 2, 3):
         ref = records[m, "related"]
         data = ref["data"]
@@ -178,7 +178,7 @@ def main():
     (args.out/"results.json").write_text(json.dumps(data, indent=2, sort_keys=True)+"\n")
     if args.compare:
         expected = json.loads((HERE/"results.json").read_bytes())
-        expected["tools"]["xdl"]["sha256"] = data["tools"]["xdl"]["sha256"]
+        expected["tools"]["xumi"]["sha256"] = data["tools"]["xumi"]["sha256"]
         require(data == expected, "different SG13G2 observations")
     for mode, row in data["modes"].items():
         print(mode, row["public"], row["pairs"], row["cost"])

@@ -14,8 +14,8 @@ from ..syntax.verify_rtl import ROOT
 
 
 def inventory():
-    paths = [LIB/f"{n}.xdl" for n in ("coding", *MEMBERS)]
-    paths += [HERE/f"{n}.xdl" for n in ("Word", "Select", "Encoder", *EXPLICIT)]
+    paths = [LIB/f"{n}.xum" for n in ("coding", *MEMBERS)]
+    paths += [HERE/f"{n}.xum" for n in ("Word", "Select", "Encoder", *EXPLICIT)]
     paths += [HERE/"unknown.sv", *EXPLICIT.values(), SHIFT]
     return {str(p): digest(v1_source(p)) for p in paths}
 
@@ -31,7 +31,7 @@ def plans():
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--orc", type=Path)
     cli.add_argument("--jobs", type=int, choices=range(1, 9), default=3)
     cli.add_argument("--quick", action="store_true")

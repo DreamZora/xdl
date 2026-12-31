@@ -1,12 +1,12 @@
 # 第 92 阶段　按推进沿对齐数据和有效位
 
-**第 92 阶段保留 `std.queues.XDelay` 的原接口（[开发版现名 delay](../stdlib/std/delay.xdl)），用一个实例描述整条同使能延迟线。** 帧标签需要停顿，排序网络每拍前进。两种工程都能用这个接口，综合成本与采用同一输出约定的手写实现相同。调用时应复用末端已有的空载置零逻辑。逐级串接和重复屏蔽都实测产生了额外组合单元。
+**第 92 阶段保留 `std.queues.XDelay` 的原接口（[开发版现名 delay](../stdlib/std/delay.xum)），用一个实例描述整条同使能延迟线。** 帧标签需要停顿，排序网络每拍前进。两种工程都能用这个接口，综合成本与采用同一输出约定的手写实现相同。调用时应复用末端已有的空载置零逻辑。逐级串接和重复屏蔽都实测产生了额外组合单元。
 
 ## 候选与使用边界
 
 [冻结候选](../experiments/stage92/candidate/std/XDelay.xdl) `9f303f4d` 来自 `601edc18` 的实验模块，增加 `@verified(W == 8, N == 2)`。下面是[帧标签调用](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage62flow/packed/FrameTags.xdl)中的关键连接，文件开头用 `import std.queues as Q`。
 
-```xdl
+```xumi
 let advance = !delay.valid_out | consume
 inst delay = Q.XDelay[W = 5, N = N](clk = clk, rst = rst, advance = advance,
     valid_in = valid_in, data_in = payload)
@@ -19,7 +19,7 @@ inst delay = Q.XDelay[W = 5, N = N](clk = clk, rst = rst, advance = advance,
 
 ## 最小边界
 
-[用例](../experiments/stage92/delay/__init__.py) `5a90c964` 按推进计数为每个有效输入登记到期时刻。[独立调用](../experiments/stage92/delay/DelayProbe.xdl)覆盖 (W,N) 为 (1,1)、(1,2)、(1,3)、(8,2)、(3,5)、(65,2)。当 W=1，每次复位后用 N 次推进填入所有有效位和数据位组合，包含空泡中的两种底层数据。交叉每种复位、推进、有效和数据输入，再连续移入 N 个空泡排空。三档共 64 + 256 + 1,024 = **1,344 个状态与输入组合**。宽数据另测逐位移入、带载停顿、停顿期间复位和排空。
+[用例](../experiments/stage92/delay/__init__.py) `5a90c964` 按推进计数为每个有效输入登记到期时刻。[独立调用](../experiments/stage92/delay/DelayProbe.xum)覆盖 (W,N) 为 (1,1)、(1,2)、(1,3)、(8,2)、(3,5)、(65,2)。当 W=1，每次复位后用 N 次推进填入所有有效位和数据位组合，包含空泡中的两种底层数据。交叉每种复位、推进、有效和数据输入，再连续移入 N 个空泡排空。三档共 64 + 256 + 1,024 = **1,344 个状态与输入组合**。宽数据另测逐位移入、带载停顿、停顿期间复位和排空。
 
 六档四种输出均得到 (W+1)×N 个触发器、W 个组合单元、一级组合深度。W=65、N=2 的状态达 132 位，显式事件解释和四种输出均能运行，强制 ORC 会报 `E_TARGET`，当前上限 128 位。这是引擎限制，未缩窄参数域，也未把拒绝计为执行通过。
 
@@ -84,10 +84,10 @@ inst delay = Q.XDelay[W = 5, N = N](clk = clk, rst = rst, advance = advance,
 
 ```sh
 python3 -m unittest discover -s experiments/stage92/delay -t .
-cargo build --locked --release --bin xdl
-CARGO_TARGET_DIR=target/stage92/finalorc cargo build --locked --release --features llvm-orc --bin xdl
-python3 -m experiments.stage92.delay --compiler target/release/xdl --orc target/stage92/finalorc/release/xdl
+cargo build --locked --release --bin xumi
+CARGO_TARGET_DIR=target/stage92/finalorc cargo build --locked --release --features llvm-orc --bin xumi
+python3 -m experiments.stage92.delay --compiler target/release/xumi --orc target/stage92/finalorc/release/xumi
 old=$(mktemp -d)
 git archive e7146ae8 stdlib | tar -x -C "$old"
-python3 -m experiments.stage92.delay --compiler target/release/xdl --orc target/stage92/finalorc/release/xdl --library-root "$old/stdlib"
+python3 -m experiments.stage92.delay --compiler target/release/xumi --orc target/stage92/finalorc/release/xumi --library-root "$old/stdlib"
 ```

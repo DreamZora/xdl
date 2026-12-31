@@ -77,7 +77,7 @@ def main():
         parser.error("--jobs must be positive")
     if args.json and args.cost and args.json.resolve() == args.cost.resolve():
         parser.error("--json and --cost need different paths")
-    compiler = (args.compiler or Path("target/release/xdl")).resolve(strict=True)
+    compiler = (args.compiler or Path("target/release/xumi")).resolve(strict=True)
     names = [f"{b}/{p}" for b in BUSES for p in PROFILES
              if args.bus in (None, b) and args.profile in (None, p)]
     report, vectors, costs = run(compiler, names, [args.target] if args.target else TARGETS, args.jobs)

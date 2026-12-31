@@ -1,0 +1,4 @@
+version = 1
+source = "panel.xum"
+top = "panel"
+libs = ["capture.xum", "monitor.xum"]

@@ -8,19 +8,19 @@
 | --- | --- |
 | 硬件接口的周期固定 | 在输入端口写 `in clk: clock @period(20ns)` |
 | 频率跟随参数 | 在模块常量之后、域或逻辑之前写 `timing clock clk = hz(CLK_HZ)` |
-| 由板卡指定频率并核对参数 | 保持 [Blink 源文件](../examples/blink/next.xdl)不变，显式传入 [板文件](../examples/timing/board50.xdlt) |
+| 由板卡指定频率并核对参数 | 保持 [Blink 源文件](../examples/blink/next.xum)不变，显式传入 [板文件](../examples/timing/board50.xumt) |
 
-通常选择其中一种。[带两处声明的 Blink](../examples/timing/Blink.xdl)用于测试合并。固定的 `@period(20ns)` 也会参与检查，因此换板示例使用原版 Blink。
+通常选择其中一种。[带两处声明的 Blink](../examples/timing/Blink.xum)用于测试合并。固定的 `@period(20ns)` 也会参与检查，因此换板示例使用原版 Blink。
 
 ```sh
 cargo build --release --locked
-bin=target/release/xdl
-"$bin" examples/timing/Blink.xdl --timing examples/timing/board50.xdlt --emit timing
-"$bin" examples/blink/next.xdl --timing examples/timing/board100.xdlt --emit timing
-"$bin" examples/blink/next.xdl -P CLK_HZ=100000000 --timing examples/timing/board100.xdlt --emit timing
+bin=target/release/xumi
+"$bin" examples/timing/Blink.xum --timing examples/timing/board50.xumt --emit timing
+"$bin" examples/blink/next.xum --timing examples/timing/board100.xumt --emit timing
+"$bin" examples/blink/next.xum -P CLK_HZ=100000000 --timing examples/timing/board100.xumt --emit timing
 ```
 
-三个调用依次展示合并、换板漏改参数和修正后的结果。第二次预期退出 1，指出 `board100.xdlt:3:5` 的要求、`next.xdl:1:14` 的参数和 `board100.xdlt:2:5` 的主钟。板卡输入 100 MHz 与分频逻辑所用的 50 MHz 相差两倍。由该设计的 `HALF` 可算出 LED 将按 2 Hz 闪烁。编译器只报告频率和比例，不推断任意输出的功能。第三次得到 10 ns 周期，分频参数也随之更新。
+三个调用依次展示合并、换板漏改参数和修正后的结果。第二次预期退出 1，指出 `board100.xumt:3:5` 的要求、`next.xum:1:14` 的参数和 `board100.xumt:2:5` 的主钟。板卡输入 100 MHz 与分频逻辑所用的 50 MHz 相差两倍。由该设计的 `HALF` 可算出 LED 将按 2 Hz 闪烁。编译器只报告频率和比例，不推断任意输出的功能。第三次得到 10 ns 周期，分频参数也随之更新。
 
 ### 声明和检查规则
 
@@ -32,7 +32,7 @@ bin=target/release/xdl
 
 ### 如何阅读报告
 
-`--emit timing` 输出 `xdl-timing-v1` JSON，可用 `-o` 保存。[绑定器](../src/timing/bind.rs)使用展开后的参数与常量，按当前特化的时钟输入合并。[报告](../src/timing/report.rs)由独立的 Timing IR 生成，`--emit ir` 仍只导出硬件图。Rust 调用方可用 `compile_with_timing` 传入外置文件名与文本，读取返回值的 `design`、`timing` 和 `timing_json()`。
+`--emit timing` 输出 `xumi-timing-v1` JSON，可用 `-o` 保存。[绑定器](../src/timing/bind.rs)使用展开后的参数与常量，按当前特化的时钟输入合并。[报告](../src/timing/report.rs)由独立的 Timing IR 生成，`--emit ir` 仍只导出硬件图。Rust 调用方可用 `compile_with_timing` 传入外置文件名与文本，读取返回值的 `design`、`timing` 和 `timing_json()`。
 
 | 字段 | 含义 |
 | --- | --- |
@@ -44,13 +44,13 @@ bin=target/release/xdl
 
 ## 验收范围
 
-用[默认 Blink](../examples/blink/next.xdl)、[三入口示例](../examples/timing/Blink.xdl)与 [LevelBridge](../examples/clocks/level.xdl) 验收 L0 源码约束。独立预期见[验收清单](../experiments/stage6c/cases.py)。先固定以下结果，再对真实编译器逐例核对。
+用[默认 Blink](../examples/blink/next.xum)、[三入口示例](../examples/timing/Blink.xum)与 [LevelBridge](../examples/clocks/level.xum) 验收 L0 源码约束。独立预期见[验收清单](../experiments/stage6c/cases.py)。先固定以下结果，再对真实编译器逐例核对。
 
 | 输入 | 预期 |
 | --- | --- |
-| 单用 `@period(20ns)`、`timing clock clk = hz(CLK_HZ)` 或 [50 MHz 板文件](../examples/timing/board50.xdlt) | 都只创建一个 `Blink.clk`，周期 20 ns，默认上升沿 0 ns、下降沿 10 ns |
+| 单用 `@period(20ns)`、`timing clock clk = hz(CLK_HZ)` 或 [50 MHz 板文件](../examples/timing/board50.xumt) | 都只创建一个 `Blink.clk`，周期 20 ns，默认上升沿 0 ns、下降沿 10 ns |
 | 三种入口同时使用 | 仍只有一个主钟，保留属性、模块声明和文件三处来源。另有一条参数一致性检查 |
-| 原 Blink 改用 [100 MHz 板文件](../examples/timing/board100.xdlt) | 默认 `CLK_HZ` 仍为 50 MHz，须报告板文件的 `require`、参数位置和两个频率。显式传 `-P CLK_HZ=100000000` 后为 10 ns |
+| 原 Blink 改用 [100 MHz 板文件](../examples/timing/board100.xumt) | 默认 `CLK_HZ` 仍为 50 MHz，须报告板文件的 `require`、参数位置和两个频率。显式传 `-P CLK_HZ=100000000` 后为 10 ns |
 | 周期或波形不一致 | 报 `E_TIMING_CONFLICT` 并给出两处来源。交换外置文件加载顺序，结果相同 |
 | 0.5 ns 与 500 ps、3 Hz、显式 4 ns 下降沿 | 等价声明合并，3 Hz 对应精确的 1/3 秒，自定义波形保留 |
 | 注释、同频不同源、改名为 `period` 和 `timing` 的域 | 注释不建钟，两个时钟输入保持独立，不推断例外，不改变采样沿或跨域检查 |
@@ -58,7 +58,7 @@ bin=target/release/xdl
 
 ```sh
 python3 -m unittest discover -s experiments/stage6c -t .
-python3 -m experiments.stage6c --compiler target/release/xdl --json target/6c.json
+python3 -m experiments.stage6c --compiler target/release/xumi --json target/6c.json
 ```
 
 外置约束不得改变硬件图、双格式 RTL 或仿真结果。L0 不执行静态时序分析，不创建假路径。层次连接与接口预算已在 [7b](stage-7b.md) 验收。

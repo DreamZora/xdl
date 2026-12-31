@@ -9,7 +9,7 @@ from statistics import median
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
-from xdl_tools.project import digest, encoded
+from xumi_tools.project import digest, encoded
 
 from ..stage39b.shared import require
 from ..stage39cost import ROUNDS

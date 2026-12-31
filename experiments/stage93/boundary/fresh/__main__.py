@@ -8,7 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
-LEAF = Path("lib/plant/first_fault.xdl")
+LEAF = Path("lib/plant/first_fault.xum")
 
 
 def stimulus(samples, shared):
@@ -38,7 +38,7 @@ def replay(compiler):
     with TemporaryDirectory() as directory:
         tmp = Path(directory)
         shutil.copytree(HERE / "lib", tmp / "lib")
-        top = tmp / "inspection.xdl"
+        top = tmp / "inspection.xum"
         leaf = tmp / LEAF
         original = (HERE / top.name).read_text()
         fault = leaf.read_text()
@@ -52,7 +52,7 @@ def replay(compiler):
             return diagnostic if errors else proc.stdout
 
         def check_command(path):
-            return [sys.executable, "-m", "xdl_tools", "wiring", "check",
+            return [sys.executable, "-m", "xumi_tools", "wiring", "check",
                     path, *source, "--compiler", compiler]
 
         def wiring(reject=None, *, contract="wiring.json"):
@@ -61,7 +61,7 @@ def replay(compiler):
             if reject:
                 endpoint, position, want, got = reject
                 return run(command, "E_WIRING:", f"inspection.{endpoint} declared at ",
-                           f"expression at inspection.xdl:{position}:",
+                           f"expression at inspection.xum:{position}:",
                            f"expected inspection.{want} (", f"got inspection.{got} (")
             report = json.loads(run(command))
             spec = json.loads(path.read_text())
@@ -105,7 +105,7 @@ def replay(compiler):
         top.write_text(draft(original))
         (tmp / "wiring.json").write_text(draft(contract))
         results["first_draft"] = run(check_command(tmp / "wiring.json"),
-                                     "inspection.xdl:12:13: E_DUP: duplicate declaration of east_ack")
+                                     "inspection.xum:12:13: E_DUP: duplicate declaration of east_ack")
         (tmp / "wiring.json").write_text(contract)
         results["first_draft_restored"] = restore()
 
@@ -174,5 +174,5 @@ def replay(compiler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", default="target/release/xdl")
+    parser.add_argument("--compiler", default="target/release/xumi")
     print(json.dumps(replay(parser.parse_args().compiler), indent=2))

@@ -23,14 +23,14 @@
 
 ## 改名时先看调用点
 
-在两档小任务的局部函数版中，只将结果库 `image.xdl` 的 `row_data` 改为 `stripe`，输入位宽未变，但旧调用仍在 `engine.xdl:63:13` 报 `E_PORT`。诊断同时指出 `engine.store`、子模块的特化参数和声明位置。调用方也改名后，双 RTL 都接上了 `.stripe`，旧映射被 `E_STALE_MAP` 拒绝。按原样撤回两份源码，四路导出和 `netmap` 与编辑前逐字节一致。正确改名和撤回后各重放 265、531 拍，全部符合独立预期。
+在两档小任务的局部函数版中，只将结果库 `image.xum` 的 `row_data` 改为 `stripe`，输入位宽未变，但旧调用仍在 `engine.xum:63:13` 报 `E_PORT`。诊断同时指出 `engine.store`、子模块的特化参数和声明位置。调用方也改名后，双 RTL 都接上了 `.stripe`，旧映射被 `E_STALE_MAP` 拒绝。按原样撤回两份源码，四路导出和 `netmap` 与编辑前逐字节一致。正确改名和撤回后各重放 265、531 拍，全部符合独立预期。
 
 ## 复测
 
 使用 Linux x86-64、Python 3.10+ 及开发版 Rust 编译器。先按[原输入说明](../experiments/stage102/tensor/README.md#复测)准备 `target/n5` 对应的上游文件和 `trace/trace.bin`。从仓库根执行，临时工作区要能容纳完整 JSONL 轨迹。脚本通过三个显式库根直接调用给定程序，仿真只用解释器，标准输出为汇总 JSON。
 
 ```sh
-cargo build --locked --release --bin xdl
-python3 -m experiments.compile_time.domains.tile --compiler target/release/xdl > target/tile.json
+cargo build --locked --release --bin xumi
+python3 -m experiments.compile_time.domains.tile --compiler target/release/xumi > target/tile.json
 diff -u experiments/compile_time/domains/tile/results.json target/tile.json
 ```

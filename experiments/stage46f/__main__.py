@@ -7,8 +7,8 @@ import subprocess
 import sys
 
 from experiments.legacy_release import ROOT as V1, source as v1_source
-from xdl_tools.catalog import bindings, select
-from xdl_tools.project import digest
+from xumi_tools.catalog import bindings, select
+from xumi_tools.project import digest
 from .evidence import CALLERS, CATALOG, HERE, require, signature_hash, trace, verify
 
 
@@ -44,7 +44,7 @@ def callers(compiler, files):
     for root, groups in CALLERS.items():
         path = v1_source(root+".xdl")
         keys = sorted("std."+key for key in groups)
-        flags = json.loads(run(sys.executable, "-m", "xdl_tools", "catalog", "select", "--catalog", CATALOG,
+        flags = json.loads(run(sys.executable, "-m", "xumi_tools", "catalog", "select", "--catalog", CATALOG,
                                "--compiler", compiler, "--json", *keys))
         require(flags[::2] == ["--library"]*len(keys)
                 and [arg.split("=", 1)[0] for arg in flags[1::2]] == keys, flags)
@@ -63,7 +63,7 @@ def callers(compiler, files):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
@@ -78,7 +78,7 @@ def main():
         verify(saved, rc1=True)
         # The F47 fix changes only this digest. Signatures, including positions,
         # and all 15 callers retain the archived expectations.
-        mask = "stdlib/trial/XMaskMerge.xdl"
+        mask = "stdlib/trial/XMaskMerge.xum"
         current = json.loads((HERE.parent/"stage78mask/after22.json").read_bytes())
         saved["files"][mask]["sha256"] = current["files"][mask]
         require(dict(saved, compiler=original) == report, "changed inventory, signatures or callers")

@@ -1,7 +1,7 @@
-"""Map the exact XDL selected by the latency-bound arithmetic projects."""
+"""Map the exact Xumi selected by the latency-bound arithmetic projects."""
 import shutil
 
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from ..stage30c.measure import run
 from ..stage41bind import HERE
 from ..stage41bind.hardware import check, stimulus
@@ -12,11 +12,11 @@ from . import budgets
 def fixed(work, lag):
     project = work/"project"
     generate(project, lag)
-    for name in ("FixedPipe.xdl", "mul/Mul8.xdl", "events.jsonl"):
+    for name in ("FixedPipe.xum", "mul/Mul8.xum", "events.jsonl"):
         shutil.copyfile(project/name, work/name.split("/")[-1])
     text = budgets("FixedPipe", "rst valid_in seq_in a b addend ready_out", "ready_in valid_out seq_out y")
-    (work/"io.xdlt").write_text(text)
-    return "FixedPipe", "Mul8.xdl", "STAGES"
+    (work/"io.xumt").write_text(text)
+    return "FixedPipe", "Mul8.xum", "STAGES"
 
 
 def arithmetic(work):

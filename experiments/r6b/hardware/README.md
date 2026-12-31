@@ -9,10 +9,10 @@
 ```sh
 python3 -m unittest discover -s experiments/r6b/hardware -t .
 python3 -m experiments.r6b.hardware --check
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 python3 -m experiments.r6b.hardware --bus fast --profile irq --target rtlil
 python3 -m experiments.r6b.hardware --jobs 4 --json target/r6b-hw.json --cost target/r6b-cost.json
-python3 -m experiments.r6b.hardware --check target/r6b-hw.json --compiler target/release/xdl
+python3 -m experiments.r6b.hardware --check target/r6b-hw.json --compiler target/release/xumi
 ```
 
 `--bus` 可选 `axi`、`ahb`、`fast`，`--profile` 可选 `poll` 或 `irq`，`--target` 可选 `sv`、`v`、`rtlil`、`gates`。默认遍历所有组合，单进程依次执行。每个任务独占临时目录。`--cost` 可另存单次冷导出、综合读回和 Icarus 解析及回放的时间，导出和综合还记录峰值 RSS。并发执行会影响这些单次读数。

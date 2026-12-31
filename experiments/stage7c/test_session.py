@@ -21,9 +21,9 @@ class SessionTests(unittest.TestCase):
                                    source="// moved\nmodule UartTx(\n    inst queue = Fifo2")
         signature = {"parameters": {"DIV": 8}}
         instance = dict(definition=FIFO, at=dict(line=3, column=10, end_column=15))
-        top = dict(source="UartTx.xdl", at=dict(line=2, column=8, end_column=14),
+        top = dict(source="UartTx.xum", at=dict(line=2, column=8, end_column=14),
                    signature=signature, parameters={"DIV": 8}, instances={"queue": instance})
-        rtl = "module UartTx(  // xdl:UartTx.xdl:2:8\n    Fifo2$W$8 queue();  // xdl:3:10\n"
+        rtl = "module UartTx(  // xumi:UartTx.xum:2:8\n    Fifo2$W$8 queue();  // xumi:3:10\n"
         outputs = dict(ir={"definitions": {TOP: top, FIFO: {}}}, signature=signature,
                        sv=rtl, v=rtl)
         check_sources(snapshot, outputs)

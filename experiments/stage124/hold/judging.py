@@ -1,4 +1,5 @@
 """Keep public check feedback separate from the sealed ticket counters."""
+from experiments.holdout import submitted
 import json
 from pathlib import Path
 from shutil import copytree
@@ -12,12 +13,12 @@ from .fixtures import HERE
 
 FILES = [TICKETS["top"], *TICKETS["libs"]]
 EDIT = HERE / "edit"
-ANSWERS = HERE / "answers"
+ANSWERS = submitted(HERE / "answers")
 ARMS = ("diff", "plain")
 
 
 def public(exe, path):
-    command = [exe, "garage.xdl", "--lib", "route.xdl", "--lib", "lot.xdl",
+    command = [exe, "garage.xum", "--lib", "route.xum", "--lib", "lot.xum",
                "--sim", "-"]
     result = subprocess.run(command, cwd=path, timeout=30, capture_output=True, text=True,
                             input=(EDIT / "public.jsonl").read_text())
@@ -31,7 +32,11 @@ def public(exe, path):
 
 def score(exe, arm):
     root = ANSWERS / arm
-    equal(packet(exe, arm == "diff"), json.loads((root / "report.json").read_text()), arm)
+    # Compare the complete packet in its original vocabulary, including locations.
+    current = json.dumps(packet(exe, arm == "diff"))
+    original = current.replace("/project/lot.xum", "/project/lot.xdl").replace(
+        '"xumi-diff-v1"', '"xdl-diff-v1"')
+    equal(json.loads(original), json.loads((root / "report.json").read_text()), arm)
     answer = root / "1"
     equal({p.name for p in answer.iterdir()}, {*FILES, "review.json"}, "answer contents")
     review = json.loads((answer / "review.json").read_text())
@@ -55,7 +60,7 @@ def garage_results(exe):
         with TemporaryDirectory() as tmp:
             work = copytree(EDIT, Path(tmp) / "work")
             if variant == "draft":
-                (work / "lot.xdl").write_text((EDIT / "draft.xdl").read_text())
+                (work / "lot.xum").write_text((EDIT / "draft.xum").read_text())
             failure = public(exe, work)
             signal = "public_a expected=1 actual=0" if variant == "draft" else "public_b expected=0 actual=1"
             equal("E_MISMATCH: sample 2 phase=after signal=" + signal in failure, True, failure)

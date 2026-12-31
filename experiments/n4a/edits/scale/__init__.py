@@ -37,14 +37,14 @@ def inst(alias, kind, arg, width="W"):
 
 
 def circuit(lanes, swap=False):
-    files = {"Node0.xdl": unit("Node0", """        reg q: uint[W] = 0
+    files = {"Node0.xum": unit("Node0", """        reg q: uint[W] = 0
         next q = x
         drive y = q""")}
     for level in range(1, max(n for n, _ in lanes)+1):
         relay = f"Relay{level}"
         node = f"Node{level}"
-        files[relay+".xdl"] = unit(relay, inst("s", f"Node{level-1}", "x")+"\n        drive y = s.y")
-        files[node+".xdl"] = unit(node, "\n".join([
+        files[relay+".xum"] = unit(relay, inst("s", f"Node{level-1}", "x")+"\n        drive y = s.y")
+        files[node+".xum"] = unit(node, "\n".join([
             inst("a", relay, "x"), inst("b", relay, "x ^ 1"),
             "        drive y = a.y & (b.y ^ 1)"]))
     pins = ["in clk: clock", "in rst: bit"]
@@ -55,7 +55,7 @@ def circuit(lanes, swap=False):
         peer = other-i if swap and i in (0, other) else i
         calls.append(inst(f"p{i}", f"Node{level}", f"x{peer}", width))
         drives.append(f"        drive y{i} = p{i}.y")
-    files["Tree.xdl"] = "\n".join(["module Tree(", "    "+",\n    ".join(pins), ") {",
+    files["Tree.xum"] = "\n".join(["module Tree(", "    "+",\n    ".join(pins), ") {",
         "    sync rising(clk) reset high(rst) {", *calls, *drives, "    }", "}", ""])
     return files
 

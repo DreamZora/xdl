@@ -7,8 +7,8 @@ import re
 import signal
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest, encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import digest, encoded
 from ..hierarchy_probe.fanout import design
 from ..stage74edits.measure import finish, launch, timeout
 from ..stage86edges.__main__ import compilers

@@ -8,9 +8,9 @@ import shutil
 import subprocess
 import sys
 
-from xdl_tools.coverage import decode, require
-from xdl_tools.project.manifest import digest, encoded
-from xdl_tools.replay.writes import compare_masked_writes
+from xumi_tools.coverage import decode, require
+from xumi_tools.project.manifest import digest, encoded
+from xumi_tools.replay.writes import compare_masked_writes
 from ..stage60ram import MODEL
 from ..stage60ram.__main__ import baseline
 from ..stage68 import LATENCY, combine, reference
@@ -76,7 +76,7 @@ def full_words(previous, compiler, rebuild):
 
 
 def masked(work, compiler):
-    model = Path(os.environ["XDL_ICE_ROOT"]).resolve()/"share/yosys/ice40/cells_sim.v"
+    model = Path(os.environ["XUMI_ICE_ROOT"]).resolve()/"share/yosys/ice40/cells_sim.v"
     require(digest(model) == MODEL, "wrong iCE40 digital model")
     evidence, _ = baseline(work, compiler)
     swap = check_forward(evidence)
@@ -110,7 +110,7 @@ def masked(work, compiler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--previous", type=Path, help="reuse matching stage 68 soft and hard logs")
     parser.add_argument("--compare", action="store_true")

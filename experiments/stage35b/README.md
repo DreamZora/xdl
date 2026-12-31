@@ -19,13 +19,13 @@
 
 ## 复测
 
-[完整报告](../../docs/stage-35b.md)列出 28 组映射和剩余负裕量。预登记 `329140e`，普通分拍 `faed005`，末级合并 `a932793`，混合分组与故障验证 `b7f9534`，实测 `e9b5418`。两次不同目录实跑报告逐字节一致。使用第 30c 阶段的默认 XDL 0.6.0 程序（SHA-256 前缀 `5315edc0`）、Python 3.14.4、Yosys 和 ABC 0.52、OpenSTA 2.0.17、Icarus 与 vvp 12。按 [IHP 固定模型](../sta_probe/ihp/README.md#复现)准备 `XDL_LIBERTY`。无硬件工具时只运行第一条。
+[完整报告](../../docs/stage-35b.md)列出 28 组映射和剩余负裕量。预登记 `329140e`，普通分拍 `faed005`，末级合并 `a932793`，混合分组与故障验证 `b7f9534`，实测 `e9b5418`。两次不同目录实跑报告逐字节一致。使用第 30c 阶段的默认 Xumi 0.6.0 程序（SHA-256 前缀 `5315edc0`）、Python 3.14.4、Yosys 和 ABC 0.52、OpenSTA 2.0.17、Icarus 与 vvp 12。按 [IHP 固定模型](../sta_probe/ihp/README.md#复现)准备 `XUMI_LIBERTY`。无硬件工具时只运行第一条。
 
 ```sh
 python3 -m unittest discover -s experiments/stage35b -t .
-cargo build --release --locked --bin xdl
-python3 -m experiments.stage35b --compiler target/release/xdl \
-    --liberty "$XDL_LIBERTY" --jobs 4 --compare
+cargo build --release --locked --bin xumi
+python3 -m experiments.stage35b --compiler target/release/xumi \
+    --liberty "$XUMI_LIBERTY" --jobs 4 --compare
 ```
 
-每次在新的 `target/stage35b/run-*` 下保存每组 XDL、错误版本、RTLIL、激励、映射、形式检查日志和各角路径表。单独生成可用 `python3 -m experiments.stage35b.generate 65 8 --fused`，用 `8x9` 选择混合分组。命令列出工具身份差异，要求输入及实测记录与归档相同。成功包括复现负裕量和反例。
+每次在新的 `target/stage35b/run-*` 下保存每组 Xumi、错误版本、RTLIL、激励、映射、形式检查日志和各角路径表。单独生成可用 `python3 -m experiments.stage35b.generate 65 8 --fused`，用 `8x9` 选择混合分组。命令列出工具身份差异，要求输入及实测记录与归档相同。成功包括复现负裕量和反例。

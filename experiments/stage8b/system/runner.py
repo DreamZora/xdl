@@ -20,7 +20,7 @@ def structure(work, command, case):
                            for kind in ("ir", "map", "timing")]
     expected = {key: digest(work / path) for key, path in IMAGES.items()}
     if mapping["sources"] != files(work) or mapping["images"] != expected:
-        raise ValueError("stale XDL or image input")
+        raise ValueError("stale Xumi or image input")
     children = case.record["children"] + 3  # board plus both targets
     counts = inventory(ir, mapping, timing, case.ports.name, case.graph, children, COMBINATIONAL)
     memory_bits = 0
@@ -47,7 +47,7 @@ def structure(work, command, case):
 
 
 def verify(compiler, stage, profile, *, rebuild=False, orc=None):
-    with TemporaryDirectory(prefix="xdl-native-") as folder:
+    with TemporaryDirectory(prefix="xumi-native-") as folder:
         work = Path(folder)
         case = prepare(work, stage, profile, rebuild=rebuild)
         command = [compiler, *case.args]

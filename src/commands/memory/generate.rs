@@ -1,4 +1,4 @@
-//! Lower one or two update streams and R independent readers to ordinary XDL.
+//! Lower one or two update streams and R independent readers to ordinary Xumi.
 //! Each generated file is compiled before the package becomes visible.
 mod design;
 
@@ -7,8 +7,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::{fs, path::Path, process::ExitCode};
 
-const HELP: &str = "Usage: xdl memory generate PLAN.toml --out DIR [--check]
-Write MODULE.xdl and MODULE.json in a new directory. --check compares both.
+const HELP: &str = "Usage: xumi memory generate PLAN.toml --out DIR [--check]
+Write MODULE.xum and MODULE.json in a new directory. --check compares both.
 PLAN keys: module, depth (wide rows), read_width, write_width, mask_grain (bits),
 readers, writers, policy. Widths must nest exactly. For one writer, use single
 (one reader) or replicate (several). For two, use arbitrate, banked (even/odd
@@ -68,7 +68,7 @@ impl Plan {
     }
 
     pub(super) fn validate(&self) -> Result<(), String> {
-        if !xdl::syntax::module_name(&format!("module {}", self.module))
+        if !xumi::syntax::module_name(&format!("module {}", self.module))
             .is_ok_and(|name| name.text == self.module)
         {
             return Err(format!("invalid module name: {:?}", self.module));
@@ -123,7 +123,7 @@ impl Plan {
             || (self.policy == Policy::Parallel && self.depth > 65536)
         {
             return Err(
-                "E_LIMIT: memory size, aggregate width or static expansion exceeds XDL budget"
+                "E_LIMIT: memory size, aggregate width or static expansion exceeds Xumi budget"
                     .into(),
             );
         }
@@ -154,20 +154,20 @@ impl Plan {
                 }));
             }
         }
-        json!({"format":"xdl-memory-contract-v1","top":self.module,"banks":banks})
+        json!({"format":"xumi-memory-contract-v1","top":self.module,"banks":banks})
     }
 
-    pub(super) fn build(&self, paired: bool) -> Result<(String, xdl::ir::Design), String> {
+    pub(super) fn build(&self, paired: bool) -> Result<(String, xumi::ir::Design), String> {
         let source = if paired {
             self.paired_source()
         } else {
             self.source()
         };
         if source.len() > 4 << 20 {
-            return Err("E_LIMIT: generated XDL exceeds 4 MiB".into());
+            return Err("E_LIMIT: generated Xumi exceeds 4 MiB".into());
         }
-        let top = format!("{}.xdl", self.module);
-        let design = xdl::compile(&top, &source, &Default::default()).map_err(|e| {
+        let top = format!("{}.xum", self.module);
+        let design = xumi::compile(&top, &source, &Default::default()).map_err(|e| {
             format!(
                 "{top}:{}:{}: {}: {}",
                 e.at.line, e.at.column, e.code, e.message
@@ -178,7 +178,7 @@ impl Plan {
 
     pub(super) fn files(&self, source: String) -> [(String, String); 2] {
         [
-            (format!("{}.xdl", self.module), source),
+            (format!("{}.xum", self.module), source),
             (
                 format!("{}.json", self.module),
                 format!("{:#}\n", self.contract()),
@@ -207,7 +207,7 @@ impl Plan {
         let count = self.readers * self.banks();
         let rows: usize = (0..self.banks()).map(|b| self.bank_depth(b)).sum();
         Ok(
-            json!({"format":"xdl-memory-plan-v1","top":self.module,"policy":self.policy,
+            json!({"format":"xumi-memory-plan-v1","top":self.module,"policy":self.policy,
             "banks":count, "ram_bits":(rows as u128)*self.width() as u128*self.readers as u128,
             "status": if check {"checked"} else {"generated"}}),
         )

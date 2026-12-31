@@ -7,15 +7,15 @@ module tb;
     reg [13:0] previous;
     capture dut(.clk(clk), .rst(rst), .flush(flush), .en(en), .valid(valid), .data(data), .frame(frame));
 
-`ifdef XDL_CHECK
+`ifdef XUMI_CHECK
     wire [2:0] tag_check, clear_check, hold_check;
 `define PORTS .clk(clk), .rst(rst), .flush(flush), .en(en), .valid(valid), .data(data), .frame(frame)
-    XdlCheck_low_tag tagger(`PORTS, .xdl_hit(tag_check[2]), .xdl_checked(tag_check[1]),
-                           .xdl_failed(tag_check[0]));
-    XdlCheck_cleared clearer(`PORTS, .xdl_hit(clear_check[2]), .xdl_checked(clear_check[1]),
-                            .xdl_failed(clear_check[0]));
-    XdlCheck_held holder(`PORTS, .xdl_hit(hold_check[2]), .xdl_checked(hold_check[1]),
-                        .xdl_failed(hold_check[0]));
+    XumiCheck_low_tag tagger(`PORTS, .xumi_hit(tag_check[2]), .xumi_checked(tag_check[1]),
+                           .xumi_failed(tag_check[0]));
+    XumiCheck_cleared clearer(`PORTS, .xumi_hit(clear_check[2]), .xumi_checked(clear_check[1]),
+                            .xumi_failed(clear_check[0]));
+    XumiCheck_held holder(`PORTS, .xumi_hit(hold_check[2]), .xumi_checked(hold_check[1]),
+                        .xumi_failed(hold_check[0]));
 `undef PORTS
 `endif
 
@@ -32,7 +32,7 @@ module tb;
                 $display("MISMATCH %0d before %0d %0d", row, previous, frame);
                 errors = errors + 1;
             end
-`ifdef XDL_CHECK
+`ifdef XUMI_CHECK
             $display("CHECK %0d %b %b %b", row, tag_check, clear_check, hold_check);
             if ({tag_check[0], clear_check[0], hold_check[0]} !== 3'b000)
                 errors = errors + 1;

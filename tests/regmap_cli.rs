@@ -1,4 +1,4 @@
-//! Exercise the generator through the same executable that consumes its XDL.
+//! Exercise the generator through the same executable that consumes its Xumi.
 use serde_json::Value;
 use std::fs;
 use std::path::PathBuf;
@@ -12,13 +12,13 @@ struct Project(PathBuf);
 
 impl Project {
     fn new(label: &str) -> Self {
-        let path = std::env::temp_dir().join(format!("xdl-regmap-{label}-{}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("xumi-regmap-{label}-{}", std::process::id()));
         fs::create_dir(&path).unwrap();
         Self(path)
     }
 
     fn run(&self, args: &[&str]) -> Output {
-        Command::new(env!("CARGO_BIN_EXE_xdl"))
+        Command::new(env!("CARGO_BIN_EXE_xumi"))
             .env_clear()
             .current_dir(&self.0)
             .args(args)
@@ -38,7 +38,7 @@ impl Project {
         fs::write(self.0.join(TABLE), text).unwrap();
         let out = self.run(GENERATE);
         assert!(out.status.success() && out.stdout.is_empty(), "{out:?}");
-        let out = self.run(&["reg build/panel.xdl", "--sim", "reg build/panel.jsonl"]);
+        let out = self.run(&["reg build/panel.xum", "--sim", "reg build/panel.jsonl"]);
         assert!(out.status.success(), "{out:?}");
         let trace = String::from_utf8(out.stdout).unwrap();
         let end: Value = serde_json::from_str(trace.lines().last().unwrap()).unwrap();
@@ -57,7 +57,7 @@ impl Drop for Project {
 fn validate_whole_table_before_creating_the_destination() {
     let project = Project::new("invalid");
     for (old, new, expected) in [
-        ("panel", "sync", "reserved XDL name"),
+        ("panel", "sync", "reserved Xumi name"),
         ("gain", "x__y", "identifier"),
         ("gain", "pending", "already used by register[0]"),
         ("0x04", "0x00", "overlaps register[0]"),

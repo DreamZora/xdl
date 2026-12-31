@@ -3,7 +3,7 @@ from itertools import product
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-GAUGE = (HERE / "rain/gauge.xdl").read_text()
+GAUGE = (HERE / "rain/gauge.xum").read_text()
 DELAYED = GAUGE.replace(
     "        next latest", "        reg previous: uint[W] = 0\n        next latest"
 ).replace(

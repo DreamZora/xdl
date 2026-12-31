@@ -1,10 +1,10 @@
 # 50a　全积从行为级到门级的未知位
 
-**任一输入位未知时，XDL 解释器、原始 SV、Verilog 与字级 RTLIL 都给出全 X。** 直接门级以及综合后的结果可能有更多确定位。两档实测共 7,290 组输入，全部路径在 320 组纯二态输入下均精确。其余 6,970 组逐位核对了每个输出中的已知位，未发现数值错误或伪确定。不同路径的未知位掩码不能互换。下文先列初版，[第 51 阶段](#51-正式版的分层压缩和末级进位)另列新门级和进位分界。
+**任一输入位未知时，Xumi 解释器、原始 SV、Verilog 与字级 RTLIL 都给出全 X。** 直接门级以及综合后的结果可能有更多确定位。两档实测共 7,290 组输入，全部路径在 320 组纯二态输入下均精确。其余 6,970 组逐位核对了每个输出中的已知位，未发现数值错误或伪确定。不同路径的未知位掩码不能互换。下文先列初版，[第 51 阶段](#51-正式版的分层压缩和末级进位)另列新门级和进位分界。
 
 ## 如何判定差异
 
-按[登记](../experiments/stage50four/README.md) `d718717` 执行。使用冻结的 [F34](language-feedback.md#f34-保留定宽全积的映射机会) 候选 `051bcaa` 和同一份 [Products](../experiments/stage50hw/Products.xdl)。题材来自早期网表试跑的零乘未知差异。每个输入位独立取 0、1、X。3×3 位共 729 组，3×5 位共 6,561 组。每组同时观察两个输出，按无符号和补码分别计算 A+B 位全积。
+按[登记](../experiments/stage50four/README.md) `d718717` 执行。使用冻结的 [F34](language-feedback.md#f34-保留定宽全积的映射机会) 候选 `051bcaa` 和同一份 [Products](../experiments/stage50hw/Products.xum)。题材来自早期网表试跑的零乘未知差异。每个输入位独立取 0、1、X。3×3 位共 729 组，3×5 位共 6,561 组。每组同时观察两个输出，按无符号和补码分别计算 A+B 位全积。
 
 [独立模型](../experiments/stage50four/__init__.py)枚举每个 X 的全部二态补全。某一输出位在所有补全中相同，称为该位有共识。逐位应用以下三条规则。
 
@@ -12,7 +12,7 @@
 2. 无共识而实际给出 0 或 1，判为伪确定。
 3. 额外 X 和相对行为级的差异分别计数。行为级符合其全 X 规则时，仍可能丢失有共识的位。二态补全用于诊断，不要求在硬件中加入识别 X 的逻辑。
 
-[解释器夹具](../experiments/stage50four/Inject.xdl)用未初始化 RAM 的独立位注入 X。时钟保持低、无写入，事件后逐位核实实际操作数和乘积。硬件直接用[测试台](../experiments/stage50four/bench.sv)向纯组合顶层施加相同输入并读回。双 RTL 原文直接送入 Icarus，两个 RTLIL 输出先由 Yosys 转为 Verilog。四路分别再以 `synth -flatten -noabc` 综合，检查端口、单元和组合环并重放。原始双 RTL 和字级各有两个 `$mul`，直接门级和四路综合后均无 `$mul`。
+[解释器夹具](../experiments/stage50four/Inject.xum)用未初始化 RAM 的独立位注入 X。时钟保持低、无写入，事件后逐位核实实际操作数和乘积。硬件直接用[测试台](../experiments/stage50four/bench.sv)向纯组合顶层施加相同输入并读回。双 RTL 原文直接送入 Icarus，两个 RTLIL 输出先由 Yosys 转为 Verilog。四路分别再以 `synth -flatten -noabc` 综合，检查端口、单元和组合环并重放。原始双 RTL 和字级各有两个 `$mul`，直接门级和四路综合后均无 `$mul`。
 
 ## 零乘未知和部分确定
 
@@ -69,9 +69,9 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage50four -t .
-cargo build --release --locked --bin xdl
-python3 -m experiments.stage50four --compiler target/release/xdl --compare
-python3 -m experiments.stage50four --compiler target/release/xdl --prefix --compare
+cargo build --release --locked --bin xumi
+python3 -m experiments.stage50four --compiler target/release/xumi --compare
+python3 -m experiments.stage50four --compiler target/release/xumi --prefix --compare
 
 old=$(mktemp -d)
 git archive 051bcaa | tar -x -C "$old"

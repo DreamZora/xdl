@@ -13,14 +13,14 @@ use std::process::{Command, ExitCode};
 use std::time::Duration;
 
 const HELP: &str =
-    "Usage: xdl extensions --extension DIR ... [--write-lock NEW_FILE | --locked FILE]
-       xdl extensions --extension DIR ... [--locked FILE] --run PACKAGE:TASK --trust --out DIR [--check]
+    "Usage: xumi extensions --extension DIR ... [--write-lock NEW_FILE | --locked FILE]
+       xumi extensions --extension DIR ... [--locked FILE] --run PACKAGE:TASK --trust --out DIR [--check]
                       [--tool ID=PROGRAM] ... [--input ID=FILE] ... [--data FILE] ...
                       [--param ID=VALUE] ... [-P NAME=NUMBER] ... [--lib FILE] ... [--timeout SECONDS]
 Only schema 2 tasks on explicit roots can run. Review the recipe and trust all
 tools and inputs first: external tools are supervised, not sandboxed.
 Use --check to rebuild and compare an existing delivery without replacing it.
-No tool is resolved on PATH. A step naming xdl uses this executable.";
+No tool is resolved on PATH. A step naming xumi uses this executable.";
 
 type Names = BTreeMap<String, String>;
 
@@ -224,8 +224,8 @@ impl Invocation {
             plan.inputs.insert(id, input);
         }
         for (id, path) in self.tools {
-            if id == "xdl" {
-                return Err("E_TOOL: xdl cannot be overridden".into());
+            if id == "xumi" {
+                return Err("E_TOOL: xumi cannot be overridden".into());
             }
             plan.tools.insert(id, native_tool(&path)?);
         }
@@ -261,10 +261,11 @@ impl Invocation {
                 let path = match role {
                     "file" => &selected.files[id],
                     "tool" => {
-                        if id == "xdl" && !plan.tools.contains_key(id) {
+                        if id == "xumi" && !plan.tools.contains_key(id) {
                             plan.tools.insert(
                                 id.into(),
-                                std::env::current_exe().map_err(|e| format!("E_TOOL: xdl: {e}"))?,
+                                std::env::current_exe()
+                                    .map_err(|e| format!("E_TOOL: xumi: {e}"))?,
                             );
                         }
                         plan.tools
@@ -446,7 +447,7 @@ impl Plan {
         }
         let text = fs::read_to_string(receipt).map_err(|e| format!("E_STALE_TASK: {e}"))?;
         let mut saved =
-            xdl::strict_json(&text).map_err(|e| format!("E_STALE_TASK: task.json: {e}"))?;
+            xumi::strict_json(&text).map_err(|e| format!("E_STALE_TASK: task.json: {e}"))?;
         let saved = saved
             .as_object_mut()
             .ok_or("E_STALE_TASK: expected an object")?;
@@ -531,7 +532,7 @@ impl Plan {
             Staging::new(out)?
         };
         let executables = self.tool_ids()?;
-        let mut report = json!({"format":"xdl-task-v1","task":selected.name,"lock":registry.lock,
+        let mut report = json!({"format":"xumi-task-v1","task":selected.name,"lock":registry.lock,
                 "inputs":self.inputs,"libraries":self.libraries,"data":self.data,"tools":self.tools,"params":self.params,
                 "parameters":self.parameters, "executables":executables});
         let saved = if self.check {

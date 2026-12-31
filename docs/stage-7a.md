@@ -6,13 +6,13 @@
 
 ## 从 Pair 开始
 
-[Pair](../examples/hierarchy/Pair.xdl) 调用两次 [Lane](../examples/hierarchy/Lane.xdl)，各自再调用一个 [Counter](../examples/counter/next.xdl)。默认窄路为 8 位、宽路为 16 位。以下命令从仓库根目录运行。
+[Pair](../examples/hierarchy/Pair.xum) 调用两次 [Lane](../examples/hierarchy/Lane.xum)，各自再调用一个 [Counter](../examples/counter/next.xum)。默认窄路为 8 位、宽路为 16 位。以下命令从仓库根目录运行。
 
 ```sh
 cargo build --release --locked
 pair() {
-    target/release/xdl examples/hierarchy/Pair.xdl \
-        --lib examples/hierarchy/Lane.xdl --lib examples/counter/next.xdl "$@"
+    target/release/xumi examples/hierarchy/Pair.xum \
+        --lib examples/hierarchy/Lane.xum --lib examples/counter/next.xum "$@"
 }
 pair --emit sv -o target/Pair.sv
 pair --emit v -o target/Pair.v
@@ -22,12 +22,12 @@ printf '%s\n' '{"inputs":{"rst":1,"en_a":0,"en_b":0}}' \
     '{"inputs":{"rst":0,"en_a":1,"en_b":0},"expect":{"a":1,"b":0}}' | pair --sim -
 ```
 
-`pair` 是本页示例定义的 shell 函数。最后两拍先同步复位，再仅使能窄路。第二拍沿前两路都为 0，沿后 `a=1`、`b=0`。需要显式指定时钟电平时用 [`--events`](stage-6b.md)。不提供 `--lib` 时 `--emit ir` 仍是单模块 `xdl-ir-v1`。
+`pair` 是本页示例定义的 shell 函数。最后两拍先同步复位，再仅使能窄路。第二拍沿前两路都为 0，沿后 `a=1`、`b=0`。需要显式指定时钟电平时用 [`--events`](stage-6b.md)。不提供 `--lib` 时 `--emit ir` 仍是单模块 `xumi-ir-v1`。
 
 - 每个文件定义一个模块。顶层由首个源文件指定，`--lib` 可重复，按声明名查找。所有文件都检查模块名和重名，完整的主体检查只对实际可达的模块进行。未提供的库不会从目录自动补入。
 - [模块语法](modules.md#语言和硬件边界)沿用 `where`、`inst` 和 `实例.输出`。参数右侧在调用者中求值，未指定项采用子模块默认值，`-P` 只作用于顶层。端口按名称检查。数据类型和位宽必须匹配，时钟和复位必须直接接到所属域的控制输入。组合实例可以出现在组合逻辑或同步块中。
-- 使用 `pair -P W=33` 可复现冲突。窄路合法，宽路需要 66 位。编译器报告 `Lane.xdl:3:3` 的 `E_CONSTRAINT`，列出 `W <= 64`、`66 <= 64`、实例路径 `Pair.wide` 及调用处 `Pair.xdl:8:14`。改为 32 后宽路为 64 位。
-- [项目 IR](../src/dump/project.rs) 使用 `xdl-project-v1`。沿 `definitions.Pair.instances.wide.definition` 找到 `Lane$W$16`，再沿 `counter` 找到 `Counter$W$16`。控制线、数据输入节点、输出和调用位置在各实例上，节点编号只在当前定义内有效。单独的 `--emit signature` 导出顶层的参数、约束、端口和时钟信息。
+- 使用 `pair -P W=33` 可复现冲突。窄路合法，宽路需要 66 位。编译器报告 `Lane.xum:3:3` 的 `E_CONSTRAINT`，列出 `W <= 64`、`66 <= 64`、实例路径 `Pair.wide` 及调用处 `Pair.xum:8:14`。改为 32 后宽路为 64 位。
+- [项目 IR](../src/dump/project.rs) 使用 `xumi-project-v1`。沿 `definitions.Pair.instances.wide.definition` 找到 `Lane$W$16`，再沿 `counter` 找到 `Counter$W$16`。控制线、数据输入节点、输出和调用位置在各实例上，节点编号只在当前定义内有效。单独的 `--emit signature` 导出顶层的参数、约束、端口和时钟信息。
 - 两种 RTL 都先生成被调用模块，再生成调用者。顶层使用原名，子模块按声明顺序把参数名和值写入符号。实例 `wide` 的输出 `wide.data` 对应本地连线 `wide$data`。模块头和调用点保留[源码注释](rtl-readability.md)。
 
 ## 连续编辑
@@ -65,7 +65,7 @@ Rust 调用方可直接使用 [Project::build](../src/project.rs)。传入完整
 | 检查 | 结果 |
 | --- | --- |
 | Pair | 解释器、SV 和 Verilog-2001 各通过 3,180 个样本。原四个快照共 2,120 个，依次为 W=4、W=8、叶计数器改加 2、恢复 W=4。另有反转窄路使能和改 W=16 两个快照，各 530 个样本 |
-| 接错使能 | 三条路径均在第 2 拍沿后首次发现 `a` 期望 1、实际 0。解释器定位至 `Pair.xdl:9:26` 的输出名 `data` |
+| 接错使能 | 三条路径均在第 2 拍沿后首次发现 `a` 期望 1、实际 0。解释器定位至 `Pair.xum:9:26` 的输出名 `data` |
 | Bank | 8 位与 16 位计数器各 32 路，共用两份子定义。三条路径各运行 66,131 个时钟沿，覆盖单路、逐路、交错使能、暂停、回绕和复位。解释器逐拍检查 64 路。RTL 测试台在连续 65,535 拍的长计数段只于边界核对结果 |
 | 增量编辑 | [44 次冷热对照](../experiments/stage7a/session.py)核对 IR、两种 RTL、签名、注释开关和诊断。覆盖移动源行、删文件、错误引用、约束失败和修复。另测 256 层调用、循环引用和超宽运算的来源定位 |
 
@@ -109,13 +109,13 @@ cargo test --locked --all-targets
 cargo clippy --locked --all-targets -- -D warnings
 cargo build --release --locked
 RUSTFLAGS="-C target-feature=+crt-static" cargo build --locked --release \
-    --target x86_64-unknown-linux-gnu --bin xdl --example measure_project
-bin=target/x86_64-unknown-linux-gnu/release/xdl
+    --target x86_64-unknown-linux-gnu --bin xumi --example measure_project
+bin=target/x86_64-unknown-linux-gnu/release/xumi
 m=target/x86_64-unknown-linux-gnu/release/examples/measure_project
 out=target/stage7a
 mkdir -p "$out"
 python3 -m unittest discover -s experiments/stage7a -t .
-python3 -m experiments.stage7a --compiler target/release/xdl --json "$out/release.json"
+python3 -m experiments.stage7a --compiler target/release/xumi --json "$out/release.json"
 python3 -m experiments.stage7a --compiler "$bin" --json "$out/static.json"
 taskset -c 13 "$m" > "$out/project.csv"
 taskset -c 13 "$m" --peaks > "$out/peaks.csv"
@@ -132,7 +132,7 @@ for rev in 6606dc4943c9 0c4bfb3cd174; do
         git show 9b5ead473762:src/main.rs > "$dir/src/main.rs"
     fi
     (cd "$dir" && RUSTFLAGS="-C target-feature=+crt-static" cargo build --locked --release --target x86_64-unknown-linux-gnu)
-    cp "$dir/$bin" "$out/$rev"
+    cp "$dir/target/x86_64-unknown-linux-gnu/release/xdl" "$out/$rev"
 done
 taskset -c 13 python3 -m experiments.stage6c.compare --baseline "$out/6606dc4943c9" --compiler "$bin" --out "$out/pairs"
 taskset -c 13 python3 -m experiments.stage7a.recheck --baseline "$out/6606dc4943c9" --compiler "$bin" --out "$out/pairs"

@@ -4,17 +4,17 @@ import unittest
 
 from .report import TARGETS, changes, collect, digest
 
-FILES = {"a.xdl": "r"}
+FILES = {"a.xum": "r"}
 LOC = dict(line=1, column=1, end_column=2)
 
 
 def fixture():
     art = {t: "module" for t in TARGETS}
-    unit = dict(format="xdl-ir-v1", module="A", parameters={},
+    unit = dict(format="xumi-ir-v1", module="A", parameters={},
                 signals={"r": dict(width=3, role="register", at=LOC)})
-    mapped = dict(module="A", source="a.xdl", parameters={},
+    mapped = dict(module="A", source="a.xum", parameters={},
                   signals={"r": dict(msb=2, lsb=0, role="reg", source=LOC)})
-    meta = dict(format="xdl-netmap-v1", top="A", timing_files=[], sources=digest(FILES),
+    meta = dict(format="xumi-netmap-v1", top="A", timing_files=[], sources=digest(FILES),
                 outputs={t: dict(sha256=h) for t, h in digest(art).items()},
                 paths={"A": "A"}, definitions={"A": mapped})
     return art | dict(ir=unit, netmap=meta)

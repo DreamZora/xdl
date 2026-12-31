@@ -18,8 +18,8 @@ class SessionTests(unittest.TestCase):
                 check_cache(row | dict(reused=stale), WIDE, {"W": 16})
 
     def test_location_and_failed_artifact(self):
-        details = ("E_CONSTRAINT", "Pair.wide", "Lane.xdl:3:")
-        message = "Lane.xdl:3:3: E_CONSTRAINT: Pair.wide"
+        details = ("E_CONSTRAINT", "Pair.wide", "Lane.xum:3:")
+        message = "Lane.xum:3:3: E_CONSTRAINT: Pair.wide"
         error = subprocess.CompletedProcess([], 1, "", message + "\n")
         row = dict(ok=False, error=message)
         compare(row, error, "sv", details)

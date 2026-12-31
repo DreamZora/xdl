@@ -84,10 +84,10 @@ def score(exe, task, work, *, orc=False, hardware=False):
                 {kind: {name: port["type"] for name, port in data[kind].items()}
                  for kind in ("inputs", "outputs")})
 
-    if signature("dispatch.xdl") != signature(HERE / "project" / "dispatch.xdl"):
+    if signature("dispatch.xum") != signature(HERE / "project" / "dispatch.xum"):
         raise AssertionError("changed dispatch interface")
-    top = "multicast.xdl"
-    libs = ["--lib", "dispatch.xdl"]
+    top = "multicast.xum"
+    libs = ["--lib", "dispatch.xum"]
     run("wiring", "check", HERE / "edit" / "wiring.json", top, *libs)
     engines = ["interpreter", "orc"] if orc else ["interpreter"]
     checks = []

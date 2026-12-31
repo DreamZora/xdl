@@ -1,0 +1,7 @@
+version = 1
+top = "readout"
+source = "readout.xum"
+libs = ["sample_stage.xum", "activity.xum"]
+
+[params]
+W = 7

@@ -1,7 +1,7 @@
 //! Repeated instances share literal nodes only within their own specialization.
 use num_bigint::BigUint;
 use std::collections::BTreeMap;
-use xdl::{ir::Op, project::Project, sim::Values};
+use xumi::{ir::Op, project::Project, sim::Values};
 
 #[test]
 fn literals_keep_width_and_position_while_state_remains_local() {
@@ -33,7 +33,7 @@ fn literals_keep_width_and_position_while_state_remains_local() {
             .build(&files, "root", &Values::new())
             .unwrap();
         let plan = build.simulation_plan().unwrap();
-        let literals = |nodes: &[xdl::ir::Node]| {
+        let literals = |nodes: &[xumi::ir::Node]| {
             nodes
                 .iter()
                 .filter(|n| matches!(n.op, Op::Const(_)))

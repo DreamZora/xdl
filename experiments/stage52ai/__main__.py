@@ -3,11 +3,12 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
-from shutil import copytree, which
+from shutil import which
 from tempfile import mkdtemp
 
 from ..stage33b.__main__ import digest
 from ..stage39c import require
+from ..stage52.fixtures import copy_fixture
 from ..stage45ai.hardware import FORMATS
 from . import HERE, TASKS, WIDTHS, prepare
 from .grade import grade, public, submission, template
@@ -15,7 +16,7 @@ from .hardware import hardware
 
 
 def assess(task, packet, work, candidate, baseline, budget):
-    copytree(packet, work)
+    copy_fixture(packet, work)
     record = submission(task, work, budget)
     record["public"] = public(task, work, candidate)
     record["baseline"] = public(task, work, baseline)

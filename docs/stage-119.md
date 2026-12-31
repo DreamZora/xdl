@@ -1,32 +1,32 @@
 # 第 119 阶段　让多个读口共用一张表和一个写口
 
-**开发版已收录 [`std.memory.multi_read`](../stdlib/std/multi_read.xdl)。** 需要在同一拍读出不同地址时，用 R 显式指定读口数。对一张 256 × 16 表，第二个读口在 HX8K 上实际增加一块 4,096 位 RAM。如果读值必须包含同拍写入的位，双读实现再多用 64 位触发器和 147 个打包 LC。读旧、读新都只需要一个读周期。无需旁路时优先选读旧。
+**开发版已收录 [`std.memory.multi_read`](../stdlib/std/multi_read.xum)。** 需要在同一拍读出不同地址时，用 R 显式指定读口数。对一张 256 × 16 表，第二个读口在 HX8K 上实际增加一块 4,096 位 RAM。如果读值必须包含同拍写入的位，双读实现再多用 64 位触发器和 147 个打包 LC。读旧、读新都只需要一个读周期。无需旁路时优先选读旧。
 
 ## 例化与冲突合同
 
-在模块前写 `import std.memory`，用 `--library-root stdlib` 显式传入正式根。[双读示例](../experiments/stage119/read_pair.xdl)将 A 口接在低位、B 口接在高位。W 表示字宽，D 表示深度，地址宽由 D 推导，最小一位。
+在模块前写 `import std.memory`，用 `--library-root stdlib` 显式传入正式根。[双读示例](../experiments/stage119/read_pair.xum)将 A 口接在低位、B 口接在高位。W 表示字宽，D 表示深度，地址宽由 D 推导，最小一位。
 
 ```sh
 d=experiments/stage119
-target/release/xdl "$d/read_pair.xdl" --library-root stdlib --sim "$d/read_pair.jsonl"
+target/release/xumi "$d/read_pair.xum" --library-root stdlib --sim "$d/read_pair.jsonl"
 ```
 
 [七拍输入](../experiments/stage119/read_pair.jsonl)在第 4 拍读出两路不同地址并更新 A 所读字的低四位。本例显式选择读新，A 返回 172，B 返回 33。第 5 拍仅停 A，尽管地址改变，A 仍为 172，B 可从原地址读到刚写入的 255。复位禁止新写，末拍读回 33 和 255。用相同输入加 `-P POLICY=1`，第 4 拍沿后会在 `value_a` 报 `E_MISMATCH`（期望 172，读到旧值 165）。
 
 - **同一上升沿。** 每路只在读使能有效时取值，关读保持上次结果。越界读零，越界写忽略。同步高复位清读输出、禁止新写入并保留表内容。复位不初始化存储位。
-- **POLICY=1。** 同址取写入前的字。W × D 位的逻辑表用 R 个[独立副本](../stdlib/std/read_copy.xdl)实现。各口共享写地址、掩码、数据和使能，不共享读状态。
-- **POLICY=2。** 返回写入后合并的字。旧字为 0xA5、数据为 0x3C、掩码为 0x0F 时，应读出 0xAC。[旁路](../stdlib/std/forward_mask.xdl)把命中的掩码与数据按读使能锁存；关读时，这两个值也必须保持。每路另声明 2W 位状态，综合时相同的寄存器可能合并。
-- **写端口数量和时钟域。** 双写不允许靠语句顺序决定优先级。多个写者用[显式仲裁](../experiments/stage119/dual_client.xdl)，不同域先做完整的命令交接。本模块不能提供单沿两次写入、独立读写时钟或真双口 RAM。
+- **POLICY=1。** 同址取写入前的字。W × D 位的逻辑表用 R 个[独立副本](../stdlib/std/read_copy.xum)实现。各口共享写地址、掩码、数据和使能，不共享读状态。
+- **POLICY=2。** 返回写入后合并的字。旧字为 0xA5、数据为 0x3C、掩码为 0x0F 时，应读出 0xAC。[旁路](../stdlib/std/forward_mask.xum)把命中的掩码与数据按读使能锁存；关读时，这两个值也必须保持。每路另声明 2W 位状态，综合时相同的寄存器可能合并。
+- **写端口数量和时钟域。** 双写不允许靠语句顺序决定优先级。多个写者用[显式仲裁](../experiments/stage119/dual_client.xum)，不同域先做完整的命令交接。本模块不能提供单沿两次写入、独立读写时钟或真双口 RAM。
 
 ## 改动前先看逻辑增量
 
-第一条命令用[冻结对照](../experiments/stage119/bank.xdl)改变读口数；第二条用正式库切换同址策略。
+第一条命令用[冻结对照](../experiments/stage119/bank.xum)改变读口数；第二条用正式库切换同址策略。
 
 ```sh
 d=experiments/stage119
-target/release/xdl diff "$d/bank.xdl" "$d/bank.xdl" --library-root "$d/lib" \
+target/release/xumi diff "$d/bank.xum" "$d/bank.xum" --library-root "$d/lib" \
   -P W=16 -P D=256 --old -P R=1 --new -P R=2
-target/release/xdl diff "$d/read_pair.xdl" "$d/read_pair.xdl" --library-root stdlib \
+target/release/xumi diff "$d/read_pair.xum" "$d/read_pair.xum" --library-root stdlib \
   -P W=16 -P D=256 --old -P POLICY=1 --new -P POLICY=2
 ```
 
@@ -34,7 +34,7 @@ target/release/xdl diff "$d/read_pair.xdl" "$d/read_pair.xdl" --library-root std
 
 ## 为什么小表并不一定要多用一份存储
 
-[普通 XDL 的寄存器表](../experiments/stage119/registers.xdl)把 D 个字打包为一组状态，读口用并行译码和选择实现。它与 RAM 版本引脚级等价，复位域的声明不同。下表是相同输入、SV 经 Yosys 0.52 `synth -flatten -noabc` 后的**触发器位 / 组合单元 / 最长组合级数**。
+[普通 Xumi 的寄存器表](../experiments/stage119/registers.xum)把 D 个字打包为一组状态，读口用并行译码和选择实现。它与 RAM 版本引脚级等价，复位域的声明不同。下表是相同输入、SV 经 Yosys 0.52 `synth -flatten -noabc` 后的**触发器位 / 组合单元 / 最长组合级数**。
 
 | 读口 × 字宽 × 深度 | 同址 | 复制 RAM | 单表寄存器 |
 | --- | --- | ---: | ---: |
@@ -53,7 +53,7 @@ target/release/xdl diff "$d/read_pair.xdl" "$d/read_pair.xdl" --library-root std
 
 ## 从最小电路到真实修改
 
-1. **首轮。** [逐项记录](../experiments/stage119/results.json)的八档每种写法 5,466 拍，含 898 次有效地址的读写相遇、1,220 个越界读、58 拍读出含未知位。宽度 3、深度 3 时穷举两路读地址、读使能、写地址和位掩码。独立单表模型逐位比较解释器以及四种输出综合前后。两个写者另测 190 拍，177 拍双请求中 89 拍同址、88 拍异址，每一拍只授权一路。[跨域直接接入](../experiments/stage119/unsafe_clock.xdl#L17)被 `E_CDC` 拒绝。
+1. **首轮。** [逐项记录](../experiments/stage119/results.json)的八档每种写法 5,466 拍，含 898 次有效地址的读写相遇、1,220 个越界读、58 拍读出含未知位。宽度 3、深度 3 时穷举两路读地址、读使能、写地址和位掩码。独立单表模型逐位比较解释器以及四种输出综合前后。两个写者另测 190 拍，177 拍双请求中 89 拍同址、88 拍异址，每一拍只授权一路。[跨域直接接入](../experiments/stage119/unsafe_clock.xum#L17)被 `E_CDC` 拒绝。
 2. **跨领域。** [双源指令取数和三色查表](../experiments/stage119/clients/README.md)合计 548 拍、175 拍碰撞。库版双源取数比手写 `read_new` 多 24 个触发器位，来自两个八位掩码和一份共用的八位写数据；三色查表用读旧，通用成本相同。调换来源或丢弃掩码的四处故障都出现预期首差。
 3. **独立迁移。** [标定并行读取](stage-119-hold.md)每种写法 822 拍，检出错接、错误更新、丢掩码和策略互换。调用者只维护一次写入合同，但仍要保持接收端的位序。两份小表的默认配置未推断硬块。
 4. **独立修改。** [双屏读取](stage-119-hold.md#独立修改选择相同地址也要能分开停读)每种写法 816 拍，两份首稿都通过。保留题与修改题的正确实现均读旧，读新由公开工程、器件和保留题的反例覆盖。没有从单对修改推断编辑效率。
@@ -62,4 +62,4 @@ target/release/xdl diff "$d/read_pair.xdl" "$d/read_pair.xdl" --library-root std
 
 ## 正式根合并复验
 
-用 `70eb797f` 构建的同一个 `xdl` 和正式 `stdlib` 在测试副本中将 `trial.memory` 换成 `std.memory`，重跑小表、仲裁、错误恢复、两个调用工程和 HX8K 四档。上述三份 JSON 分别与原档逐字节一致，包含通用综合单元与逻辑深度、布局结果、逐脚写次数，以及直接门图的容量拒绝。正式调用入口见[七拍示例](../experiments/stage119/read_pair.xdl)，命令见[复测说明](../experiments/stage119/README.md#正式库复验)。
+用 `70eb797f` 构建的同一个 `xumi` 和正式 `stdlib` 在测试副本中将 `trial.memory` 换成 `std.memory`，重跑小表、仲裁、错误恢复、两个调用工程和 HX8K 四档。上述三份 JSON 分别与原档逐字节一致，包含通用综合单元与逻辑深度、布局结果、逐脚写次数，以及直接门图的容量拒绝。正式调用入口见[七拍示例](../experiments/stage119/read_pair.xum)，命令见[复测说明](../experiments/stage119/README.md#正式库复验)。

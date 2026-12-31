@@ -132,7 +132,7 @@ def compare(label, path, previous, cold, warm, text=None):
     if label == "error":
         return previous
     current = warm[0]
-    if label == "comment" and (text is None or f"xdl:{path}:{declaration(text)[1]}:8" not in current):
+    if label == "comment" and (text is None or f"xumi:{path}:{declaration(text)[1]}:8" not in current):
         raise ValueError(f"{path}: stale source location")
     if (current != previous) != (label in ("comment", "body")):
         raise ValueError(f"{path} {label}: stale RTL or unstable recovery")

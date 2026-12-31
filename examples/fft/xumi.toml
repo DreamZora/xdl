@@ -1,0 +1,24 @@
+version = 1
+top = "Fft4"
+source = "Fft4.xum"
+libs = ["Butterfly8.xum", "Narrow8.xum"]
+
+[tests]
+pipeline = "short.jsonl"
+
+[[config]]
+name = "fft"
+
+[[config]]
+name = "butterfly"
+top = "Butterfly8"
+source = "Butterfly8.xum"
+libs = ["Narrow8.xum"]
+tests = { extremes = "butterfly.jsonl" }
+
+[[config]]
+name = "narrow"
+top = "Narrow8"
+source = "Narrow8.xum"
+libs = []
+tests = { ties = "narrow.jsonl" }

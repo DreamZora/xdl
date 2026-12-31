@@ -12,7 +12,7 @@ from . import generate, model
 def measure(work, banks, binaries):
     top = generate.materialize(work, banks)
     graph = model.design(banks)[1]
-    sources = ["IrqTree.xdl", "IrqBank.xdl", "IrqCell.xdl"]
+    sources = ["IrqTree.xum", "IrqBank.xum", "IrqCell.xum"]
     project, args = build(work, binaries["interpreter"], sources, top=top,
                           graph=graph, children=banks*33)
     if project["counts"]["register_bits"] != banks*64:

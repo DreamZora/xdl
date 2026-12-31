@@ -33,7 +33,7 @@ def check_storage(module, gates):
                 unused.add(p["Q"][0])
         for name, (depth, width) in BANKS.items():
             for i in range(depth):
-                wire = module["netnames"][f"xdl${name}${i}"]
+                wire = module["netnames"][f"xumi${name}${i}"]
                 bits = set(wire["bits"])
                 if len(bits) != width or not bits <= unused or "init" in wire["attributes"]:
                     raise ValueError(f"{name}[{i}]: aliased, missing or initialized state")

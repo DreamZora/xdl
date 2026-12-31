@@ -11,16 +11,16 @@ import subprocess
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest
+from xumi_tools.coverage import require
+from xumi_tools.project import digest
 from ..stage54perf.__main__ import host
 from ..stage63cross import HERE as MAC, MAC_SOURCES, input_name
 
 HERE = Path(__file__).resolve().parent
 DESIGN = HERE.parents[1]/"examples/stage61"
-PROJECTS = {"Mac2": (MAC_SOURCES, MAC/"board.xdlt", "rst", "clk", 96),
-            "EventMeter": ((DESIGN/"EventMeter.xdl", DESIGN/"Toggle.xdl"),
-                           DESIGN/"budgets.xdlt", "tx_rst", "tx_clk", 6)}
+PROJECTS = {"Mac2": (MAC_SOURCES, MAC/"board.xumt", "rst", "clk", 96),
+            "EventMeter": ((DESIGN/"EventMeter.xum", DESIGN/"Toggle.xum"),
+                           DESIGN/"budgets.xumt", "tx_rst", "tx_clk", 6)}
 COLS = ["file-hot", "inline-hot", "file-fresh", "inline-fresh"]
 FORMATS = ["ir", "sv", "v", "rtlil", "gates"]
 
@@ -52,13 +52,13 @@ def fixture(work, task, style):
     external = board.read_text()
     if style == "file":
         external = external.rstrip().removesuffix("}")+"    "+clause+"\n}\n"
-    files = {paths[0].name: text, "board.xdlt": external}
+    files = {paths[0].name: text, "board.xumt": external}
     for key, value in files.items():
         (work/key).write_text(value)
-    key = paths[0].name if style == "inline" else "board.xdlt"
+    key = paths[0].name if style == "inline" else "board.xumt"
     contents = files[key]
     require(contents.count(clause) == 1, "bad edit")
-    query = dict(version=1, top=paths[0].name, libs=[p.name for p in paths[1:]], timing=["board.xdlt"])
+    query = dict(version=1, top=paths[0].name, libs=[p.name for p in paths[1:]], timing=["board.xumt"])
     return (work/key, (contents, contents.replace("max 200ps", "max 300ps", 1)), query)
 
 
@@ -98,7 +98,7 @@ def validate(task, style, phase, reply, expected, rebuilt):
     for budget in timing["io_budgets"]:
         if budget.get("reset"):
             source, = budget.pop("sources")
-            require(source["file"] == ("board.xdlt" if style == "file" else paths[0].name),
+            require(source["file"] == ("board.xumt" if style == "file" else paths[0].name),
                     "wrong budget source")
     require(identity(timing) == expected, "different checks")
 
@@ -186,7 +186,7 @@ def sources():
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", default="target/release/xdl", type=Path)
+    cli.add_argument("--compiler", default="target/release/xumi", type=Path)
     cli.add_argument("--cpu", required=True, type=int)
     cli.add_argument("--out", required=True, type=Path)
     args = cli.parse_args()

@@ -1,6 +1,6 @@
 # 四语言公共引脚注错
 
-在 [Trial 公共接口](README.md) 上改接输入，保持[参考模型](spec.py)和沿前、沿后预期不变。每项先用原输入跑完，再注错，最后恢复原输入跑完。三次使用同一份 Icarus 仿真程序。XDL、Chisel、SpinalHDL、Veryl 各 11 项的首差一致，均在 RTL 仿真检出。这里检验的是公共判据，不是各语言对内部源码错误的诊断能力。
+在 [Trial 公共接口](README.md) 上改接输入，保持[参考模型](spec.py)和沿前、沿后预期不变。每项先用原输入跑完，再注错，最后恢复原输入跑完。三次使用同一份 Icarus 仿真程序。Xumi、Chisel、SpinalHDL、Veryl 各 11 项的首差一致，均在 RTL 仿真检出。这里检验的是公共判据，不是各语言对内部源码错误的诊断能力。
 
 步号从 0 开始，数值是十进制位串。纯组合矩阵的 `pre` 是换输入后第一次稳定采样。若同时错多个端口，按[测试台](check.py)的检查顺序报告第一个。
 
@@ -26,7 +26,7 @@
 从仓库根运行，参数换成要检查的单语言 `.sv` 目录。需 Python 3.10+、`iverilog` 和 `vvp`。
 
 ```sh
-python3 - target/stage94/xdl/out <<'PY'
+python3 - target/stage94/xumi/out <<'PY'
 import json, sys, tempfile
 from pathlib import Path
 from experiments.stage94.faults import faults

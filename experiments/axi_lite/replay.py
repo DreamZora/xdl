@@ -28,11 +28,11 @@ def prepare(work, top, binaries):
     for symbol in graph:
         name = symbol.split("$")[0]
         folder = "rv32" if name in CORE else "axi_lite"
-        path = ROOT / "examples" / folder / f"{name}.xdl"
+        path = ROOT / "examples" / folder / f"{name}.xum"
         data = path.read_bytes()
         (work / path.name).write_bytes(data)
         files[path.name] = sha256(data).hexdigest()
-    args = [top + ".xdl"]
+    args = [top + ".xum"]
     for lib in sorted(set(files) - set(args)):
         args.extend(["--lib", lib])
     commands = {engine: [binary, *args] for engine, binary in binaries.items()}

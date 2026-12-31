@@ -29,14 +29,14 @@
 
 ## 从仓库根复测
 
-离线单测只需 Python 3.10+ 标准库。它重建手排向量，核对[归档](results.json)中的源文件、向量摘要和每次事件。实测默认使用 `target/release/xdl`，可用 `--compiler` 指定另一个构建。加入 `--orc` 后必须同时通过独立的 LLVM 构建。依赖环境见 [7d.3](../../stage7d/README.md#7d3-进程内-orc)。
+离线单测只需 Python 3.10+ 标准库。它重建手排向量，核对[归档](results.json)中的源文件、向量摘要和每次事件。实测默认使用 `target/release/xumi`，可用 `--compiler` 指定另一个构建。加入 `--orc` 后必须同时通过独立的 LLVM 构建。依赖环境见 [7d.3](../../stage7d/README.md#7d3-进程内-orc)。
 
 ```sh
 python3 -m unittest discover -s experiments/r6b/baseline -t .
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 python3 -m experiments.r6b.baseline
-cargo build --locked --release --bin xdl --features llvm-orc --target-dir target/8b-orc
-python3 -m experiments.r6b.baseline --orc target/8b-orc/release/xdl --json target/r6b-baseline.json
+cargo build --locked --release --bin xumi --features llvm-orc --target-dir target/8b-orc
+python3 -m experiments.r6b.baseline --orc target/8b-orc/release/xumi --json target/r6b-baseline.json
 diff -u experiments/r6b/baseline/results.json target/r6b-baseline.json
 ```
 

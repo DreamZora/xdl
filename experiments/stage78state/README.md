@@ -10,6 +10,6 @@
 复测使用解包后的 rc.1，硬件检查需 Yosys 0.52 和 Icarus 12.0。详见[逐项结果与三种驱动下的缩减用例](../../docs/stage-78state.md)。完整归档保留两级 RTLIL 转写后的同赋值误写，不计入成功路径。
 
 ```sh
-python3 -m experiments.stage78state --compiler "$xdl" --compare
+python3 -m experiments.stage78state --compiler "$xumi" --compare
 python3 -m unittest discover -s experiments/stage78state -t .
 ```

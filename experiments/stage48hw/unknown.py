@@ -95,14 +95,14 @@ def verify(compiler, baseline, quick):
     result = dict(events=len(pins), x_bits=sum(line.count("x") for line in binary),
                   trace=sha256(("\n".join(binary)+"\n").encode()).hexdigest(), designs={})
     for design, exe, folder in (("candidate", compiler, HERE), ("explicit", baseline, HERE/"library")):
-        with TemporaryDirectory(prefix="xdl-unknown-") as tmp:
+        with TemporaryDirectory(prefix="xumi-unknown-") as tmp:
             work = Path(tmp)
-            (work/"Unknown.xdl").write_bytes((ROOT/folder/"Unknown.xdl").read_bytes())
+            (work/"Unknown.xum").write_bytes((ROOT/folder/"Unknown.xum").read_bytes())
             (work/"bench.sv").write_bytes((ROOT/HERE/"bench.sv").read_bytes())
             (work/"events.hex").write_text("".join(" ".join(f"{v:x}" for v in p.values()) + "\n"
                                                    for p in pins))
             (work/"events.jsonl").write_text("".join(json.dumps(dict(inputs=p)) + "\n" for p in pins))
-            cmd = [exe, "Unknown.xdl"]
+            cmd = [exe, "Unknown.xum"]
             trace = success(invoke(work, cmd, "--events", "events.jsonl", "--known-bits"))
             *rows, last = trace.splitlines()
             _check(last, dict(events=len(pins), checked=0, engine="interpreter", status="ok"), "end")
@@ -113,6 +113,6 @@ def verify(compiler, baseline, quick):
                 for target in FORMATS:
                     text = success(invoke(work, cmd, "--emit", target))
                     hw[target] = replay(work, target, text, binary)
-            result["designs"][design] = dict(source=digest(work/"Unknown.xdl"),
+            result["designs"][design] = dict(source=digest(work/"Unknown.xum"),
                                              interpreter=sha256(trace.encode()).hexdigest(), hw=hw)
     return result

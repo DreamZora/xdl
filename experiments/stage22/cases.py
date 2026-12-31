@@ -20,14 +20,14 @@ NEW = {"XRoundEven", "XFirstOne", "XCutReady"}
 IMPORTS = {"MaskedPick": ["bits"], "Quantize": ["numeric"], "GrantPair": ["arb", "flow"],
            "StoredFifo": ["flow", "storage"], "LevelMonitor": ["cdc"]}
 FAULTS = {
-    "MaskedPick": (LIB / "XFirstOne.xdl", "req ^ rest", "req", (1, "after", "selected", 1, 3)),
-    "Quantize": (LIB / "XRoundEven.xdl", "guard & (sticky | bit_at(whole, 0))", "guard",
+    "MaskedPick": (LIB / "XFirstOne.xum", "req ^ rest", "req", (1, "after", "selected", 1, 3)),
+    "Quantize": (LIB / "XRoundEven.xum", "guard & (sticky | bit_at(whole, 0))", "guard",
                  (1, "after", "rounded", 0, 1)),
-    "GrantPair": (LIB / "XCutReady.xdl", "let ready = !full", "let ready = !full | ready_out",
+    "GrantPair": (LIB / "XCutReady.xum", "let ready = !full", "let ready = !full | ready_out",
                   (4, "before", "ready_in", 0, 1)),
-    "StoredFifo": (EXAMPLES / "StoredFifo.xdl", "ready_out = queue.ready_in", "ready_out = ready_out",
+    "StoredFifo": (EXAMPLES / "StoredFifo.xum", "ready_out = queue.ready_in", "ready_out = ready_out",
                    (2, "after", "ready_in", 1, 0)),
-    "LevelMonitor": (EXAMPLES / "LevelMonitor.xdl", "data_in = data_in", "data_in = !data_in",
+    "LevelMonitor": (EXAMPLES / "LevelMonitor.xum", "data_in = data_in", "data_in = !data_in",
                      (6, "event", "held_out", 1, 0)),
 }
 

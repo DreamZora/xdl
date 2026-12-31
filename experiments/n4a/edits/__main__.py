@@ -89,11 +89,11 @@ def run(work, compiler, warm):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--json", type=Path, required=True)
     args = cli.parse_args()
     compiler = args.compiler.resolve(strict=True)
-    with TemporaryDirectory(prefix="xdl-n4a-edits-") as tmp:
+    with TemporaryDirectory(prefix="xumi-n4a-edits-") as tmp:
         work = Path(tmp)
         with session(work, compiler, errors=True) as warm:
             report = run(work, compiler, warm)

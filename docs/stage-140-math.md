@@ -1,8 +1,8 @@
 # 第 140 阶段：无符号归约和饱和加法
 
-[额度统计](../experiments/stage140math/quota.xdl)中，三路 4 位请求单拍最多消耗 45。用 6 位保存累计值，到 63 时应保持正常，再加 1 才算超额。若先用 4 位回绕再饱和，就分不清这两种情况。
+[额度统计](../experiments/stage140math/quota.xum)中，三路 4 位请求单拍最多消耗 45。用 6 位保存累计值，到 63 时应保持正常，再加 1 才算超额。若先用 4 位回绕再饱和，就分不清这两种情况。
 
-```xdl
+```xumi
 array Terms[N]: uint[W]
 // paid[N] 是调用方按逐路授权筛好的 Terms 数组。
 inst batch = numeric.sum_tree[N = N, W = W](terms = paid[N])
@@ -11,17 +11,17 @@ next count = clear ? 0 : add.sum
 next full = !clear & (full | add.clipped)
 ```
 
-[八拍示例及复测](../experiments/stage140math/README.md)使用冻结的 `trial.numeric`；正式根的调用使用 `import std.numeric`，向原生程序传 `--library-root stdlib`。两组件是普通 XDL 的纯组合模块。授权、清账、跨拍保留、复位和反压均由调用方实现，不为任何领域增加语义。
+[八拍示例及复测](../experiments/stage140math/README.md)使用冻结的 `trial.numeric`；正式根的调用使用 `import std.numeric`，向原生程序传 `--library-root stdlib`。两组件是普通 Xumi 的纯组合模块。授权、清账、跨拍保留、复位和反压均由调用方实现，不为任何领域增加语义。
 
 ## 如何选位宽和结构
 
-- [sum_tree](../experiments/stage140math/lib/trial/sum_tree.xdl) 需要 `N > 0`、`W > 0` 和同形的具名 `Terms`。每路无符号，元素 0 在最低位。输出宽度 `B = W + $uint_bits(2 * N - 1) - 1`，即 W 加上 N 的二进制对数向上取整。足以精确容纳全部输入之和，不保证对每组参数都最窄。N=1 为接线；否则编排 N−1 个全精度加法。将叶子放在堆索引 N～2N−1，深度少一层的叶子高位补零，使每层输入等宽。最长路径有 ⌈log₂N⌉ 个加法，不额外添加空叶或寄存器。
-- [sat_add](../experiments/stage140math/lib/trial/sat_add.xdl) 两个 W 位无符号字先做 W+1 位加法。进位为 1 时置 `clipped` 并把结果置为全 1，否则输出低 W 位。和恰好等于上限不报警。单拍限幅不能代替跨拍保留的报警，也不适用于有符号饱和或舍入。需要回绕时仍直接写 `+%`。
+- [sum_tree](../experiments/stage140math/lib/trial/sum_tree.xum) 需要 `N > 0`、`W > 0` 和同形的具名 `Terms`。每路无符号，元素 0 在最低位。输出宽度 `B = W + $uint_bits(2 * N - 1) - 1`，即 W 加上 N 的二进制对数向上取整。足以精确容纳全部输入之和，不保证对每组参数都最窄。N=1 为接线；否则编排 N−1 个全精度加法。将叶子放在堆索引 N～2N−1，深度少一层的叶子高位补零，使每层输入等宽。最长路径有 ⌈log₂N⌉ 个加法，不额外添加空叶或寄存器。
+- [sat_add](../experiments/stage140math/lib/trial/sat_add.xum) 两个 W 位无符号字先做 W+1 位加法。进位为 1 时置 `clipped` 并把结果置为全 1，否则输出低 W 位。和恰好等于上限不报警。单拍限幅不能代替跨拍保留的报警，也不适用于有符号饱和或舍入。需要回绕时仍直接写 `+%`。
 
 ## 每项分别验证
 
 1. **最小例。** [整数预期](../experiments/stage140math/workload.py)核对求和 8 组参数共 8,489 项、饱和 13 组参数共 2,164 项，含 N=1、非二次幂、65 位元素、129 位加法。超出标注的 6×2 和 9 位加法只给提示，N 或 W 为零给 `E_PARAM`。
-2. **两个工程。** 额度统计 4 个配置，每配置 264 拍；[传感器校准](../experiments/stage140math/sensors/calibrate.xdl) 3 个配置，每配置 263 拍。手写、只换一个、再换另一个各跑 1,845 拍。所有正例均比对冷构建、热改参、复原和四种输出综合前后的行为。传感器把 3×4 改为 2×6，位数相同但在 `calibrate.tree` 报 `E_TYPE`；将无符号偏置换成等宽补码在 `calibrate.adjust` 拒绝。全部通道误用授权 0 后，第 7 拍沿前 `offered` 应为 12、实际 15；偏置误接到求和结果，第 2 拍沿后 `clipped` 应为 0、实际 1。解释和硬件首差一致，撤回后恢复。
+2. **两个工程。** 额度统计 4 个配置，每配置 264 拍；[传感器校准](../experiments/stage140math/sensors/calibrate.xum) 3 个配置，每配置 263 拍。手写、只换一个、再换另一个各跑 1,845 拍。所有正例均比对冷构建、热改参、复原和四种输出综合前后的行为。传感器把 3×4 改为 2×6，位数相同但在 `calibrate.tree` 报 `E_TYPE`；将无符号偏置换成等宽补码在 `calibrate.adjust` 拒绝。全部通道误用授权 0 后，第 7 拍沿前 `offered` 应为 12、实际 15；偏置误接到求和结果，第 2 拍沿后 `clipped` 应为 0、实际 1。解释和硬件首差一致，撤回后恢复。
 3. **独立保留题。** [预登记](../experiments/through142/README.md) `6b5983b0`，冻结实现 `5b2b7449`。[货架计量](stage-140-math-hold.md)的候选在四组配置共 9,800 项中实际调用两个组件，并保留展开写法、错接和故障回放。
 4. **独立修改。** [传送带取消计量](stage-140-math-hold.md#第四轮传送带取消计入)两种首稿各通过 4,480 项，均无需修订。组件版新增 15 行，显式版新增 19 行，各删除 3 行。单题不推断人类效率。
 

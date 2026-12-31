@@ -22,11 +22,11 @@ struct Files(PathBuf);
 impl Files {
     fn new(label: &str) -> Self {
         let path =
-            std::env::temp_dir().join(format!("xdl extensions {} {label}", std::process::id()));
+            std::env::temp_dir().join(format!("xumi extensions {} {label}", std::process::id()));
         fs::create_dir(&path).unwrap();
         let s = Self(path.canonicalize().unwrap());
         for (name, data) in [
-            ("Top.xdl", TOP),
+            ("Top.xum", TOP),
             ("run.jsonl", r#"{"inputs":{"d":1}}"#),
             (
                 "own package/package.toml",
@@ -36,8 +36,8 @@ version="1.0.0"
 [dependencies]
 "other"="../dep"
 [files]
-index="entry.xdl"
-logic="Pass.xdl"
+index="entry.xum"
+logic="Pass.xum"
 tool="task.py"
 [libraries]
 logic="index"
@@ -47,11 +47,11 @@ task="tool"
             ),
             ("own package/task.py", TOOLS),
             (
-                "own package/entry.xdl",
-                r#"library Logic { export Pass from "Pass.xdl" }"#,
+                "own package/entry.xum",
+                r#"library Logic { export Pass from "Pass.xum" }"#,
             ),
             (
-                "own package/Pass.xdl",
+                "own package/Pass.xum",
                 r#"import other.logic as D
 module Pass(in d: bit, out y: bit) {
     inst item = D.Leaf(d = d)
@@ -64,17 +64,17 @@ module Pass(in d: bit, out y: bit) {
 name="other"
 version="1.0.0"
 [files]
-index="entry.xdl"
-dep="Leaf.xdl"
+index="entry.xum"
+dep="Leaf.xum"
 [libraries]
 logic="index"
 "#,
             ),
             (
-                "dep/entry.xdl",
-                r#"library Inner { export Leaf from "Leaf.xdl" }"#,
+                "dep/entry.xum",
+                r#"library Inner { export Leaf from "Leaf.xum" }"#,
             ),
-            ("dep/Leaf.xdl", LEAF),
+            ("dep/Leaf.xum", LEAF),
         ] {
             let path = s.0.join(name);
             fs::create_dir_all(path.parent().unwrap()).unwrap();
@@ -84,7 +84,7 @@ logic="index"
     }
 
     fn start(&self) -> Session {
-        let mut child = Command::new(env!("CARGO_BIN_EXE_xdl"))
+        let mut child = Command::new(env!("CARGO_BIN_EXE_xumi"))
             .arg("--session-v1")
             .current_dir(&self.0)
             .env_clear()
@@ -143,7 +143,7 @@ impl Session {
 }
 
 fn request() -> Value {
-    json!({"version":1,"top":"Top.xdl","extensions":["own package"],"sim":"run.jsonl",
+    json!({"version":1,"top":"Top.xum","extensions":["own package"],"sim":"run.jsonl",
         "emit":["extension-lock","source-graph","ir","v","sv"]})
 }
 
@@ -175,7 +175,7 @@ fn package_mutations_refresh_locks_and_missing_inputs_do_not_poison_the_plan() {
     assert_ne!(second["artifacts"]["extension-lock"], *lock);
     assert_eq!(second["artifacts"]["sv"], artifacts["sv"]);
     fs::write(&tool, TOOLS).unwrap();
-    let leaf = files.0.join("dep/Leaf.xdl");
+    let leaf = files.0.join("dep/Leaf.xum");
     fs::write(&leaf, LEAF.replace("= d", "= !d")).unwrap();
     let changed = live.send(&request());
     assert_eq!(changed["trace"][0]["after"]["y"], 0, "{changed}");
@@ -206,7 +206,7 @@ fn root_visibility_is_checked_before_streaming_or_reuse() {
     // An unsaved top may use a private dependency only if the current
     // request explicitly publishes that package as well.
     let mut private = req.clone();
-    let top = files.0.join("Draft.xdl");
+    let top = files.0.join("Draft.xum");
     let alternate = TOP
         .replace("local.logic", "other.logic")
         .replace("U.Pass", "U.Leaf");
@@ -225,7 +225,7 @@ fn root_visibility_is_checked_before_streaming_or_reuse() {
 
     let mut edited = req.clone();
     edited["overlays"] =
-        json!({files.0.join("dep/Leaf.xdl").to_str().unwrap():LEAF.replace("= d","= !d")});
+        json!({files.0.join("dep/Leaf.xum").to_str().unwrap():LEAF.replace("= d","= !d")});
     live.reject(&edited, "E_CHANGED");
     let restored = live.send(&req);
     assert_eq!(restored["trace"], ordinary["trace"]);
@@ -296,15 +296,15 @@ fn explicit_top_and_libs_cannot_launder_package_sources() {
     let files = Files::new("explicit");
     let mut live = files.start();
     let mut req = request();
-    req["top"] = json!("dep/Leaf.xdl");
+    req["top"] = json!("dep/Leaf.xum");
     live.reject(&req, "E_EXTENSION");
     let mut req = request();
-    req["libs"] = json!(["dep/Leaf.xdl"]);
+    req["libs"] = json!(["dep/Leaf.xum"]);
     live.reject(&req, "E_EXTENSION");
     #[cfg(unix)]
     {
-        let alias = files.0.join("Alias.xdl");
-        fs::hard_link(files.0.join("dep/Leaf.xdl"), &alias).unwrap();
+        let alias = files.0.join("Alias.xum");
+        fs::hard_link(files.0.join("dep/Leaf.xum"), &alias).unwrap();
         req["libs"] = json!([alias]);
         live.reject(&req, "E_EXTENSION");
     }
@@ -318,7 +318,7 @@ fn cli_lock_and_stateful_models_replay_in_both_clock_modes() {
     let sample = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("examples/stage54bind");
     let extension = files.0.join("bank package");
     bank::copy_package(&sample, &extension);
-    let issued = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let issued = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .current_dir(&files.0)
         .env_clear()
         .arg("--extension")
@@ -340,7 +340,7 @@ fn cli_lock_and_stateful_models_replay_in_both_clock_modes() {
     fs::write(files.0.join("events.jsonl"), events).unwrap();
     fs::write(files.0.join("sim.jsonl"), steps).unwrap();
     let mut live = files.start();
-    let mut req = json!({"version":1, "top":sample.join("Bank.xdl"),
+    let mut req = json!({"version":1, "top":sample.join("Bank.xum"),
         "extensions":[extension],"extension_lock":"bank.lock","events":"events.jsonl"});
     let first = live.send(&req);
     assert_eq!(first["ok"], true, "{first}");

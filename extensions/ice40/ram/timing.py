@@ -11,10 +11,10 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from xdl_tools.extensions import resolve
-from xdl_tools.ir import hierarchy
-from xdl_tools.mapping.__main__ import build, compare, compile_design, executable, require
-from xdl_tools.project.manifest import digest, encoded
+from xumi_tools.extensions import resolve
+from xumi_tools.ir import hierarchy
+from xumi_tools.mapping.__main__ import build, compare, compile_design, executable, require
+from xumi_tools.project.manifest import digest, encoded
 
 PACKAGE = Path(__file__).resolve().parent
 if __package__:
@@ -226,7 +226,7 @@ def analyze(args, work, mapping_dir):
 def main():
     cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     cli.add_argument("source")
-    cli.add_argument("--compiler", default="target/release/xdl")
+    cli.add_argument("--compiler", default="target/release/xumi")
     for flag in ("lib", "library", "image", "timing"):
         cli.add_argument("--"+flag, action="append", default=[])
     cli.add_argument("-P", dest="params", action="append", default=[])

@@ -48,7 +48,7 @@ class Shapes(unittest.TestCase):
             self.assertEqual(current, designs["external"]["hardware"])
             for fmt, prior in first["hardware"].items():
                 self.assertLessEqual(current[fmt]["combinational"], prior["combinational"])
-        full = sources("crossbar", dict(N=4, M=3, W=5, L=2, K=2))["crossbar.xdl"]
+        full = sources("crossbar", dict(N=4, M=3, W=5, L=2, K=2))["crossbar.xum"]
         self.assertNotIn("< 4", full)
         with self.assertRaisesRegex(ValueError, "K >="):
             sources("crossbar", dict(N=5, M=3, W=5, L=2, K=2))

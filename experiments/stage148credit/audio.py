@@ -107,5 +107,5 @@ def case(w, d):
     require(counts['issued'] == counts['answered'] + counts['cancelled_pending'], counts)
     require(counts['replace'] >= d and counts['negative'] and counts['stalled']
             and counts['rejected'] and (d == 1 or counts['reversed']), counts)
-    return Case(f'audio-{w}-{d}', 'audio', Path(__file__).with_suffix('.xdl').read_text(),
+    return Case(f'audio-{w}-{d}', 'audio', Path(__file__).with_suffix('.xum').read_text(),
                 inputs, outputs, dict(W=w, D=d), rows, dict(counts))

@@ -2,7 +2,7 @@
 from copy import deepcopy
 import unittest
 
-from xdl_tools.project import encoded
+from xumi_tools.project import encoded
 from ..stage86edits import RC2, sha
 from .identity import verify
 

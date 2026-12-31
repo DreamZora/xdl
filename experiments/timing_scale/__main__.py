@@ -30,7 +30,7 @@ def report(data, expected):
             raise ValueError(f"first binding difference at {path}: {item}")
         for index, source in enumerate(check):
             if (source["line"] != index+2 or source["period_ns"] != "10"
-                    or source["file"] != "all.xdlt" or source["explicit_waveform"] != (index < 15)
+                    or source["file"] != "all.xumt" or source["explicit_waveform"] != (index < 15)
                     or (index < 15 and (source["rise_ns"], source["fall_ns"]) != ("0", "5"))
                     or (index == 15 and source["expected_hz"] != "100000000")):
                 raise ValueError(f"first source difference at {path}, clause {index+1}: {source}")
@@ -46,8 +46,8 @@ def check(result, kind, name, mode, label, stats, expected):
         code = "E_LIMIT" if limit else "E_TIMING_CONFLICT"
         at = (d["primary"]["file"], d["primary"]["line"], d["primary"]["column"])
         if (result["ok"] is not False or "artifacts" in result or d["code"] != code
-                or at != (("ConvDma.xdl", 64, 14) if limit else ("last.xdlt", 2, 1))
-                or d["instance"] != target or (not limit and d["secondary"]["file"] != "clock.xdlt")
+                or at != (("ConvDma.xum", 64, 14) if limit else ("last.xumt", 2, 1))
+                or d["instance"] != target or (not limit and d["secondary"]["file"] != "clock.xumt")
                 or (limit and name == "candidate" and "65537" not in d["message"])):
             raise ValueError(f"unexpected first failure: {d}")
         return d
@@ -69,7 +69,7 @@ def sample(work, binary, warm, update, label, mode):
         msg = msg | dict(emit=["timing"])
     start = perf_counter_ns()
     (work/msg["top"]).write_text(text)
-    (work/"clock.xdlt").write_text(clk)
+    (work/"clock.xumt").write_text(clk)
     with ExitStack() as stack:
         proc = warm if mode == "warm" else stack.enter_context(session(work, binary, label == "failure"))
         result = request(proc, msg)

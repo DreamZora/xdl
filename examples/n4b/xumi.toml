@@ -1,0 +1,11 @@
+version = 1
+top = "conv_dma_loop"
+source = "conv_dma_loop.xum"
+libs = [
+    "ConvControl.xum", "ConvDma.xum", "../dma/DmaPlan.xum", "../dma/SharedRam.xum",
+    "../n4a/ConvEngine.xum", "../n4a/restart/ReConv.xum", "../conv/TileQueue.xum",
+    "../conv/tile_bank.xum", "../conv/tile_engine.xum", "../conv/Accumulate.xum",
+    "../conv/Writeback.xum", "../conv/Quant.xum"
+]
+images = { DATA = "data.hex" }
+tests = { launch = "launch.jsonl" }

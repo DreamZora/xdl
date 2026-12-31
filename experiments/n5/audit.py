@@ -5,7 +5,7 @@ import json
 import subprocess
 from zlib import crc32
 
-from .build import BASE, BLOB, BLOCKS, OUT, RTL, XDL, verify, digest
+from .build import BASE, BLOB, BLOCKS, OUT, RTL, XUMI, verify, digest
 from .reference.__main__ import inputs, conv, bus, stages
 from .reference import FEATURE_BASE, WEIGHT_BASE, OUTPUT_BASE, OUTPUT_SIZE
 
@@ -121,7 +121,7 @@ def audit():
     require(crc32(expected) == 0x3d870ff3, 0, "independent golden CRC")
     names = [*BLOCKS.values(), "N5Bank", "N5Partial", "N5Cursor",
              "N5ReadData", "N5ReadWeight", "N5Feature"]
-    report = dict(trace=digest(BLOB), compiler=digest(XDL),
+    report = dict(trace=digest(BLOB), compiler=digest(XUMI),
                   sv={n: digest(RTL/f"{n}.sv") for n in names},
                   verilator=subprocess.check_output(["verilator", "--version"], text=True).strip(),
                   models={})

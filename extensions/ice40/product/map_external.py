@@ -3,8 +3,8 @@ from pathlib import Path
 import sys
 
 from engine import mode
-from xdl_tools.mapping import require
-from xdl_tools.mapping.__main__ import main
+from xumi_tools.mapping import require
+from xumi_tools.mapping.__main__ import main
 
 
 def synthesis(top, doc, kinds):

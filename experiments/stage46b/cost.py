@@ -14,11 +14,11 @@ from ..syntax.verify_rtl import ROOT, run
 
 
 def measure(exe, name, params, target, before):
-    with TemporaryDirectory(prefix="xdl-coding-resource-") as directory:
+    with TemporaryDirectory(prefix="xumi-coding-resource-") as directory:
         work = Path(directory)
         cmd, _ = prepare(work, exe, name)
         if before:
-            (work/LIB/"XOneHotEncode.xdl").write_bytes((ROOT/HERE/"ref/XOneHotEncode.xdl").read_bytes())
+            (work/LIB/"XOneHotEncode.xum").write_bytes((ROOT/HERE/"ref/XOneHotEncode.xum").read_bytes())
         for k, v in params.items():
             cmd += ["-P", f"{k}={v}"]
         net = json.loads(success(invoke(work, cmd, "--emit", "netmap")))
@@ -46,7 +46,7 @@ def measure(exe, name, params, target, before):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--compare", action="store_true")
     cli.add_argument("--jobs", type=int, choices=range(1, 9), default=4)
     opts = cli.parse_args()
@@ -67,7 +67,7 @@ def main():
             results[key] = value.result()
     require(digest(exe) == stamp, "compiler changed during measurement")
     report = dict(compiler=stamp, yosys=version("yosys", "-V"), results=results,
-                  reference=digest(ROOT/HERE/"ref/XOneHotEncode.xdl"))
+                  reference=digest(ROOT/HERE/"ref/XOneHotEncode.xum"))
     text = json.dumps(report, indent=2, sort_keys=True)
     if opts.compare:
         require((ROOT/HERE/"cost.json").read_text() == text+"\n", "different standalone cost")

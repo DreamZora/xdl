@@ -1,0 +1,93 @@
+version = 1
+top = "Adder"
+source = "adder/next.xum"
+tests = { sum = "adder/short.jsonl" }
+
+[[config]]
+name = "adder"
+
+[[config]]
+name = "mux"
+top = "Mux"
+source = "mux/next.xum"
+tests = { smoke = "mux/short.jsonl" }
+
+[[config]]
+name = "alu"
+top = "Alu"
+source = "alu/next.xum"
+tests = { smoke = "alu/short.jsonl" }
+
+[[config]]
+name = "encoder"
+top = "Encoder"
+source = "encoder/next.xum"
+tests = { smoke = "encoder/short.jsonl" }
+
+[[config]]
+name = "blink"
+top = "Blink"
+source = "blink/compare/Blink.xum"
+params = { CLK_HZ = 12 }
+tests = { cycle = "blink/cycle.jsonl" }
+
+[[config]]
+name = "blink_reset"
+params = { CLK_HZ = 6 }
+top = "Blink"
+source = "blink/next.xum"
+tests = { smoke = "blink/short.jsonl" }
+
+[[config]]
+name = "counter"
+top = "Counter"
+source = "counter/next.xum"
+tests = { smoke = "counter/short.jsonl" }
+
+[[config]]
+name = "shift"
+top = "ShiftIn"
+source = "shift/next.xum"
+tests = { smoke = "shift/short.jsonl" }
+
+[[config]]
+name = "pwm"
+top = "Pwm"
+source = "pwm/next.xum"
+tests = { smoke = "pwm/short.jsonl" }
+
+[[config]]
+name = "edge_detect"
+top = "EdgeDetect"
+source = "edge_detect/next.xum"
+tests = { smoke = "edge_detect/short.jsonl" }
+
+[[config]]
+name = "detect101"
+top = "Detect101"
+source = "detect101/next.xum"
+tests = { smoke = "detect101/short.jsonl" }
+
+[[config]]
+name = "pipeline"
+top = "Pipeline"
+source = "pipeline/next.xum"
+tests = { smoke = "pipeline/short.jsonl" }
+
+[[config]]
+name = "elastic"
+top = "Elastic"
+source = "elastic/next.xum"
+tests = { smoke = "elastic/short.jsonl" }
+
+[[config]]
+name = "fifo2"
+top = "Fifo2"
+source = "fifo2/next.xum"
+tests = { smoke = "fifo2/short.jsonl" }
+
+[[config]]
+name = "arbiter"
+top = "Arbiter"
+source = "arbiter/next.xum"
+tests = { smoke = "arbiter/short.jsonl" }

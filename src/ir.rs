@@ -22,7 +22,7 @@ impl Type {
     }
 }
 
-/// A grouped port is visible in XDL by path and in emitted hardware by pin.
+/// A grouped port is visible in Xumi by path and in emitted hardware by pin.
 #[cfg(feature = "interfaces")]
 #[derive(Debug, Clone)]
 pub struct InterfacePin {

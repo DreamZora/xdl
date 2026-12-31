@@ -1,19 +1,19 @@
-# 用自己的库构造 XDL 电路
+# 用自己的库构造 Xumi 电路
 
-从仓库根运行[三个示例](../examples/imports/README.md)。库根由[工程清单](../examples/imports/xdl.toml)给出，直接编译时用 `--library-root` 显式传入。
+从仓库根运行[三个示例](../examples/imports/README.md)。库根由[工程清单](../examples/imports/xumi.toml)给出，直接编译时用 `--library-root` 显式传入。
 
 ```sh
 cargo build --release --locked
-xdl=target/release/xdl
+xumi=target/release/xumi
 d=examples/imports
-"$xdl" project "$d/xdl.toml" --matrix
+"$xumi" project "$d/xumi.toml" --matrix
 ```
 
 ## 先跑一个组合模块
 
-[Widen.xdl](../examples/imports/Widen.xdl) 用 `std.numeric.extend` 做符号扩展。`EXTRA` 表示新增位数，`OUT` 在编译期由两个参数推导，不能单独覆盖。
+[Widen.xum](../examples/imports/Widen.xum) 用 `std.numeric.extend` 做符号扩展。`EXTRA` 表示新增位数，`OUT` 在编译期由两个参数推导，不能单独覆盖。
 
-```xdl
+```xumi
 import std.numeric
 
 module Widen[W: pos = 8, EXTRA: pos = 8, const OUT = W + EXTRA](
@@ -25,46 +25,46 @@ module Widen[W: pos = 8, EXTRA: pos = 8, const OUT = W + EXTRA](
 ```
 
 ```sh
-"$xdl" "$d/Widen.xdl" --library-root stdlib --sim "$d/Widen.jsonl"
-"$xdl" "$d/Widen.xdl" --library-root stdlib -P EXTRA=3 --emit sv
+"$xumi" "$d/Widen.xum" --library-root stdlib --sim "$d/Widen.jsonl"
+"$xumi" "$d/Widen.xum" --library-root stdlib -P EXTRA=3 --emit sv
 ```
 
 默认向量核对 0、127、128、255。8 位补码 128 表示 −128，扩到 16 位后为 65408。默认组合可能收到 `N_UNVERIFIED_PARAMS`：组件的 `@verified` 没有列出这组参数，并非位宽不合法。
 
 ## 创建一个带私有模块的库
 
-[alerts.xdl](../examples/imports/alerts.xdl) 声明哪些模块可从外部调用。成员路径相对这个声明文件。
+[alerts.xum](../examples/imports/alerts.xum) 声明哪些模块可从外部调用。成员路径相对这个声明文件。
 
-```xdl
+```xumi
 library alerts {
-    export lane from "alerts/lane.xdl"
-    private flags from "alerts/detail/flags.xdl"
+    export lane from "alerts/lane.xum"
+    private flags from "alerts/detail/flags.xum"
 }
 ```
 
-[AlarmPanel](../examples/imports/AlarmPanel.xdl) 写 `import alerts`，分两次例化 [alerts.lane](../examples/imports/alerts/lane.xdl)。每路用同库的[私有模块](../examples/imports/alerts/detail/flags.xdl)保存 W 位状态。上升沿同步高复位清空两路；其余拍先清除已确认位，再记录新事件。同一位既确认又上报时保留告警，第 3 拍沿后电源、温度分别为 1 和 15。
+[AlarmPanel](../examples/imports/AlarmPanel.xum) 写 `import alerts`，分两次例化 [alerts.lane](../examples/imports/alerts/lane.xum)。每路用同库的[私有模块](../examples/imports/alerts/detail/flags.xum)保存 W 位状态。上升沿同步高复位清空两路；其余拍先清除已确认位，再记录新事件。同一位既确认又上报时保留告警，第 3 拍沿后电源、温度分别为 1 和 15。
 
 ```sh
-"$xdl" "$d/AlarmPanel.xdl" --library-root "$d" --sim "$d/AlarmPanel.jsonl"
-"$xdl" "$d/AlarmPanel.xdl" --library-root "$d" -P W=9 --emit netmap
+"$xumi" "$d/AlarmPanel.xum" --library-root "$d" --sim "$d/AlarmPanel.jsonl"
+"$xumi" "$d/AlarmPanel.xum" --library-root "$d" -P W=9 --emit netmap
 ```
 
 ## 组合两个同名模块
 
-[AudioMeter](../examples/imports/AudioMeter.xdl) 同时导入 `samples` 和 `alerts`。两库各导出一个 `lane`。
+[AudioMeter](../examples/imports/AudioMeter.xum) 同时导入 `samples` 和 `alerts`。两库各导出一个 `lane`。
 
 | 实例 | 调用 | 硬件职责 |
 | --- | --- | --- |
-| audio | [samples.lane](../examples/imports/samples/lane.xdl) | [clip](../examples/imports/samples/detail/clip.xdl) 调用 `numeric.narrow` 对补码样本限幅。`stream.slot[T = Sample]` 同时保存有符号值和削波标志。 |
-| meter | [alerts.lane](../examples/imports/alerts/lane.xdl) | 只在交付时记录削波方向。`pending` 位 0 表示正向，位 1 表示负向。`ack` 按位确认。 |
+| audio | [samples.lane](../examples/imports/samples/lane.xum) | [clip](../examples/imports/samples/detail/clip.xum) 调用 `numeric.narrow` 对补码样本限幅。`stream.slot[T = Sample]` 同时保存有符号值和削波标志。 |
+| meter | [alerts.lane](../examples/imports/alerts/lane.xum) | 只在交付时记录削波方向。`pending` 位 0 表示正向，位 1 表示负向。`ack` 按位确认。 |
 
 输入 W 位、输出 N 位，1 ≤ N ≤ W。缓冲容量一项，最早下一上升沿交付，满时允许同拍出旧入新。阻塞期间生产者须保持有效和输入值。复位取消在途样本并清零告警，空时数据和削波标志输出零。含有效位和两位告警共 N+4 位状态。
 
 ```sh
-set -- "$d/AudioMeter.xdl" --library-root "$d" --library-root stdlib
-"$xdl" "$@" --sim "$d/AudioMeter.jsonl"
-"$xdl" "$@" --emit sources
-"$xdl" "$@" --emit netmap
+set -- "$d/AudioMeter.xum" --library-root "$d" --library-root stdlib
+"$xumi" "$@" --sim "$d/AudioMeter.jsonl"
+"$xumi" "$@" --emit sources
+"$xumi" "$@" --emit netmap
 ```
 
 默认从 10 位缩到 8 位。第 3 拍，+128 的限幅结果 127 受阻，告警仍为 0。第 4 拍交付 127，同时接收 −129。沿后 `pending=1`，输出换成 −128 的编码 128。第 5 拍交付这项后 `pending=3`。随后的 −128 编码相同，削波标志却为 0。

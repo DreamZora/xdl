@@ -4,8 +4,8 @@ from hashlib import sha256
 from itertools import product
 import unittest
 
-from xdl_tools.project import digest
-from xdl_tools.timing import LIBRARIES
+from xumi_tools.project import digest
+from xumi_tools.timing import LIBRARIES
 from ..stage30c import FORMATS, WIDTHS, pairs, vectors
 from . import DESIGNS, DRIVE, HERE, PROFILES, script, segmented, source
 from .__main__ import BASE, SCAN, check_base, load
@@ -33,12 +33,12 @@ class Results(unittest.TestCase):
             hashes.pop("cells.v")
             profile, w = row["profile"], row["width"]
             with self.subTest(design=row["name"], width=w, fmt=row["fmt"], profile=profile):
-                self.assertEqual(hashes["XFirstOne.xdl"], sha256(source(row["name"], w).encode()).hexdigest())
+                self.assertEqual(hashes["XFirstOne.xum"], sha256(source(row["name"], w).encode()).hexdigest())
                 self.assertEqual(hashes["map.ys"], sha256(script(profile).encode()).hexdigest())
                 self.assertEqual(hashes.get("abc.constr"),
                                  sha256(DRIVE.encode()).hexdigest() if profile != "base" else None)
                 prior = next(r for r in baseline if r["width"] == w and r["name"] == "tree")
-                for k in ("design.sdc", "Probe.xdl", "probe.xdlt", "vectors.txt"):
+                for k in ("design.sdc", "Probe.xum", "probe.xumt", "vectors.txt"):
                     self.assertEqual(hashes[k], prior["sha256"][k])
                 if row["name"] == "tree" and profile == "base":
                     check_base(dict(row, sha256=hashes), baseline)

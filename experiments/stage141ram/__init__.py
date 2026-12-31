@@ -11,14 +11,14 @@ ENGINES = ("interpreter", "orc")
 
 
 def prepare(root):
-    for name in ("palette.xdl", "capture.xdl", "samples.jsonl", "trouble.jsonl", "short.jsonl",
+    for name in ("palette.xum", "capture.xum", "samples.jsonl", "trouble.jsonl", "short.jsonl",
                  *IMAGES.values()):
         copyfile(HERE / name, root / name)
 
 
 def request(case, engine, stimulus):
     images = IMAGES if case == "palette" else {}
-    return dict(version=1, top=case + ".xdl", engine=engine, sim=stimulus, images=images)
+    return dict(version=1, top=case + ".xum", engine=engine, sim=stimulus, images=images)
 
 
 def success(case, engine, rows, hit):

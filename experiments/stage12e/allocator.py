@@ -2,7 +2,7 @@
 from hashlib import sha256
 import json
 
-from xdl_tools.topology import origin
+from xumi_tools.topology import origin
 
 from ..round2.known.observe import references
 from ..round3.allocator import Case, FAULTS, ROOT, SOURCE
@@ -41,7 +41,7 @@ def storage(work, binary, path):
             point = origin(path, node["source"]["line"])
             if (point["role"], point["coordinate"]) != (role, [row]):
                 raise ValueError(f"notes_{name}: wrong {role} attribution")
-        positions[name] = dict(xdl=item["source"], **{target: item[target] for target in FORMATS})
+        positions[name] = dict(xumi=item["source"], **{target: item[target] for target in FORMATS})
     return positions, mapping["outputs"]
 
 

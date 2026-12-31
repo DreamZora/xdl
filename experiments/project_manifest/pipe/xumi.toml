@@ -1,0 +1,7 @@
+version = 1
+top = "Pipe"
+source = "../../hierarchy_probe/Pipe.xum"
+libs = ["../../../examples/fifo2/next.xum"]
+
+[tests]
+backpressure = "backpressure.jsonl"

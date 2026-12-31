@@ -2,12 +2,12 @@
 
 **两套工程的字级 RTLIL 试验均恢复了 1 块硬 RAM。** 采集表使用字节掩码，双 RTL 试验也能恢复硬 RAM。波表整字写入，默认双 RTL 已经使用硬 RAM，且比字级试验节省 35 个触发器。两套工程都在相同沿交付原定结果。建议保留独立开关，在选择目标后按应用复测。
 
-从 `cc77323` 出发，按[事前约定和补充对照](../experiments/stage39c/README.md)实现。两个工程各包含调用者和存储子模块，均为单上升沿、高有效同步复位。RAM 从镜像载入。复位阻止写入、清读口及在途状态，保留 RAM 内容。对外接口在复位有效时不交付。工程均采用 XDL 现有机制，没有为具体功能增加语言语义。
+从 `cc77323` 出发，按[事前约定和补充对照](../experiments/stage39c/README.md)实现。两个工程各包含调用者和存储子模块，均为单上升沿、高有效同步复位。RAM 从镜像载入。复位阻止写入、清读口及在途状态，保留 RAM 内容。对外接口在复位有效时不交付。工程均采用 Xumi 现有机制，没有为具体功能增加语言语义。
 
 ## 接口和错拍如何判定
 
-- [LatestQuery](../experiments/stage39c/LatestQuery.xdl) 在 `query & ready` 成立时接收槽号。[Samples](../experiments/stage39c/Samples.xdl) 同沿接受 16 位数据与两个字节使能。回复始终是**查询沿写入生效后**的快照。与 [31 的写前语义](stage-31.md)分开实现。应答阻塞期间仍接收更新，但当前回复必须稳定。下一个 `valid & take` 沿把循环左移一位的校验值与数据、重复两次的标签异或，可同时接替新的查询。
-- [SynthVoice](../experiments/stage39c/SynthVoice.xdl) 使用 12 位相位累加器。取样沿以更新前相位的高 8 位加偏移，模 256 后查询 [WaveTable](../experiments/stage39c/WaveTable.xdl)。步长只在取样时累加。整字在线更新与取样同址时，下一沿 DAC 寄存器接收新值和更新脉冲。衰减位与查询对齐，半幅值为 `floor((x + 128) / 2)`，停送时 DAC 保持上次幅值。
+- [LatestQuery](../experiments/stage39c/LatestQuery.xum) 在 `query & ready` 成立时接收槽号。[Samples](../experiments/stage39c/Samples.xum) 同沿接受 16 位数据与两个字节使能。回复始终是**查询沿写入生效后**的快照。与 [31 的写前语义](stage-31.md)分开实现。应答阻塞期间仍接收更新，但当前回复必须稳定。下一个 `valid & take` 沿把循环左移一位的校验值与数据、重复两次的标签异或，可同时接替新的查询。
+- [SynthVoice](../experiments/stage39c/SynthVoice.xum) 使用 12 位相位累加器。取样沿以更新前相位的高 8 位加偏移，模 256 后查询 [WaveTable](../experiments/stage39c/WaveTable.xum)。步长只在取样时累加。整字在线更新与取样同址时，下一沿 DAC 寄存器接收新值和更新脉冲。衰减位与查询对齐，半幅值为 `floor((x + 128) / 2)`，停送时 DAC 保持上次幅值。
 
 [独立模型](../experiments/stage39c/oracle.py)按接受、交付和复位逐拍更新。在叶模块中只将 `read_new` 改为 `read_old`。修改后仍合法且能映射成硬 RAM。先用原预期检查首差，再用写前模型检查错误轨迹的所有位。拍次从 1 开始，首次复位沿前除外，同时核对沿前和沿后。
 
@@ -42,8 +42,8 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage39c -t .
-cargo build --release --locked --bin xdl
-cargo build --release --locked --bin xdl --features experimental-ram-forwarding --target-dir target/forward
-cargo build --release --locked --bin xdl --features experimental-rtlil-forwarding --target-dir target/word
-python3 -m experiments.stage39c --word target/word/release/xdl --jobs 5 --compare
+cargo build --release --locked --bin xumi
+cargo build --release --locked --bin xumi --features experimental-ram-forwarding --target-dir target/forward
+cargo build --release --locked --bin xumi --features experimental-rtlil-forwarding --target-dir target/word
+python3 -m experiments.stage39c --word target/word/release/xumi --jobs 5 --compare
 ```

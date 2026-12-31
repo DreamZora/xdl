@@ -1,4 +1,5 @@
 """Explain the price of immediately hiding data on reset without editing submissions."""
+from experiments.holdout import submitted
 import argparse
 from itertools import product
 import json
@@ -62,9 +63,9 @@ def source(top, mode):
     library = mode != "direct"
     if top == "dispatch":
         arm = "library" if library else "plain"
-        return (SUBMISSIONS / "answers" / arm / "dispatch.xdl").read_text()
+        return (submitted(SUBMISSIONS / "answers") / arm / "dispatch.xum").read_text()
     arm = "library" if library else "direct"
-    text = (SUBMISSIONS / "calibration" / f"{arm}.xdl").read_text()
+    text = (SUBMISSIONS / "calibration" / f"{arm}.xum").read_text()
     if mode != "direct" and mode != "submitted":
         for index, name in enumerate(("meter", "audit")):
             text = edit(text, f"drive {name} = active ?",
@@ -76,13 +77,13 @@ def measure(exe, top, width, mode):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         candidate = source(top, mode)
-        (work / f"{top}.xdl").write_text(candidate)
-        args = [exe, top + ".xdl", "-P", f"W={width}"]
+        (work / f"{top}.xum").write_text(candidate)
+        args = [exe, top + ".xum", "-P", f"W={width}"]
         if mode != "direct":
             args.extend(["--library-root", "lib"])
             copytree(HERE / "lib", work / "lib")
             if mode == "edge_only":
-                path = work / "lib/trial/broadcast.xdl"
+                path = work / "lib/trial/broadcast.xum"
                 path.write_text(edit(path.read_text(), "bit_at(pending, i) ? saved : 0", "saved"))
         inputs, outputs, rows = stimuli(top, width)
         case = Case(mode, top, candidate, inputs, outputs, dict(W=width), rows, {}, mode != "direct")

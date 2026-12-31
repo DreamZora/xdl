@@ -7,7 +7,7 @@ from pathlib import Path
 import platform
 from tempfile import TemporaryDirectory
 
-from xdl_tools.observe import Difference
+from xumi_tools.observe import Difference
 from ..conv import project as conv
 from ..interrupts import local
 from ..round1.monitor.cases import IRQ, control
@@ -153,7 +153,7 @@ def validate(report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--json", type=Path)
     parser.add_argument("--verify", action="store_true",
                         help="compare design, stimuli, coverage and failures with the archive")

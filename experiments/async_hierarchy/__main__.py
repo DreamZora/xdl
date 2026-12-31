@@ -153,8 +153,8 @@ def hardware(work, command, target, rows, rising, high, fault):
 
 
 def negatives(work, command):
-    top = (SOURCE / "Pipeline.xdl").read_text()
-    stage = (SOURCE / "Stage.xdl").read_text()
+    top = (SOURCE / "Pipeline.xum").read_text()
+    stage = (SOURCE / "Stage.xum").read_text()
     errors = {}
     for name, file, before, after, code, pin in (
             ("edge", "Stage", "rising", "falling", "E_CLOCK", "c"),
@@ -164,9 +164,9 @@ def negatives(work, command):
             ("reset", "Pipeline", "clear_n = rst_n, enable = run, d = data_in",
              "clear_n = run, enable = run, d = data_in", "E_RESET", "clear_n")):
         for unit, text in (("Pipeline", top), ("Stage", stage)):
-            (work / f"{unit}.xdl").write_text(edit(text, before, after) if unit == file else text)
+            (work / f"{unit}.xum").write_text(edit(text, before, after) if unit == file else text)
         proc = invoke(work, command, "--emit", "sv")
-        if (proc.returncode != 1 or proc.stdout or not proc.stderr.startswith("Pipeline.xdl:8:")
+        if (proc.returncode != 1 or proc.stdout or not proc.stderr.startswith("Pipeline.xum:8:")
                 or f": {code}:" not in proc.stderr or f"a.{pin}" not in proc.stderr):
             raise ValueError(f"{name}: expected {code} at a.{pin}, got {proc.stderr}")
         errors[name] = code
@@ -175,14 +175,14 @@ def negatives(work, command):
 
 def replay(work, command, rising, high, fault=None):
     for unit in ("Pipeline", "Stage"):
-        source = (SOURCE / f"{unit}.xdl").read_text()
+        source = (SOURCE / f"{unit}.xum").read_text()
         if not rising:
             source = edit(source, "rising(", "falling(")
         if high:
             source = edit(source, "async low(", "async high(")
         if fault == "bypass" and unit == "Pipeline":
             source = edit(source, "d = a.q", "d = data_in")
-        (work / f"{unit}.xdl").write_text(source)
+        (work / f"{unit}.xum").write_text(source)
     rows = list(vectors(rising, high))
     if fault == "lost_pulse":
         # Drop the entire reset pulse at the input, leaving expected outputs intact.
@@ -204,7 +204,7 @@ def main():
     binary = args.compiler.resolve(strict=True)
     if args.json and args.json.resolve() == binary:
         parser.error("choose a separate output file")
-    command = [binary, "Pipeline.xdl", "--lib", "Stage.xdl"]
+    command = [binary, "Pipeline.xum", "--lib", "Stage.xum"]
     digest = sha256(binary.read_bytes()).hexdigest()
     tools = [run(Path.cwd(), binary, "--version").splitlines()[0]]
     tools.extend(run(Path.cwd(), t, "-V").splitlines()[0] for t in ("iverilog", "yosys"))

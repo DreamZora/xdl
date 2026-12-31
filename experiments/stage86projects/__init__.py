@@ -3,7 +3,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 WORKSPACE = HERE / "workspace"
-LEAF = "measure/lib/signal/Threshold.xdl"
+LEAF = "measure/lib/signal/Threshold.xum"
 IMAGE = "measure/limits.hex"
 
 

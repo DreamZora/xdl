@@ -22,14 +22,14 @@ class Inventory(unittest.TestCase):
         for fault in ("private", "source", "signature", "visible", "missing", "caller"):
             report = deepcopy(self.saved)
             if fault == "private":
-                del report["files"]["stdlib/std/XPad64.xdl"]
+                del report["files"]["stdlib/std/XPad64.xum"]
             if fault == "source":
-                report["files"]["stdlib/std/queues.xdl"]["sha256"] = "1"*64
+                report["files"]["stdlib/std/queues.xum"]["sha256"] = "1"*64
             if fault == "signature":
                 sig = report["signatures"]["std.coding.XPopCount"]["interface"]
                 sig["inputs"]["data_in"]["width"] += 1
             if fault == "visible":
-                report["files"]["stdlib/std/XCount8.xdl"]["public"] = True
+                report["files"]["stdlib/std/XCount8.xum"]["public"] = True
             if fault == "missing":
                 del report["signatures"]["std.arb.XRoundRobin"]
             if fault == "caller":

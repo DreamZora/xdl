@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage80direct import prepare
 from . import HERE, run
 
@@ -53,7 +53,7 @@ def merge(compiler, root):
         merged = consensus(new if sel else old for old, new, sel in choices)
         changed = consensus(int(sel and new != old) for old, new, sel in choices)
         row["expect"] = dict(merged=merged, changed=changed)
-    drive([compiler, HERE / "ColdMerge.xdl", "--library-root", root], rows, events=True)
+    drive([compiler, HERE / "ColdMerge.xum", "--library-root", root], rows, events=True)
     result = {"ternary": len(rows)}
     for width in (3, 65):
         cap = (1 << width) - 1
@@ -74,7 +74,7 @@ def validity(compiler, root, trial, decode):
         width = max(1, (n - 1).bit_length())
         rows = list(masks(width))
         top = "ColdDecode" if decode else "ColdSelect"
-        args = [compiler, HERE.parent / f"stage80select/{top}.xdl", "--library-root", root, "-P", f"N={n}"]
+        args = [compiler, HERE.parent / f"stage80select/{top}.xum", "--library-root", root, "-P", f"N={n}"]
         if not decode:
             args += ["-P", "W=1"]
         observed = drive(args, rows, events=True)

@@ -211,7 +211,7 @@ pub(super) fn compare(
         );
     }
     Ok(
-        json!({"format":"xdl-physical-diff-v1","target":inputs.identity(),"versions":versions,
+        json!({"format":"xumi-physical-diff-v1","target":inputs.identity(),"versions":versions,
         "clock":clock.name,"period_ps":clock.period_ps,
         "old":runs[0],"new":runs[1],"delta":{"mapped":mapped,"routes":pairs},
         "budget":{"passed":issues.is_empty(),"violations":issues},

@@ -17,13 +17,13 @@ def compare(compiler, work):
     for tag, source, lib in variants("conv", original, narrow_member="narrow"):
         if tag not in ("original", "narrow"):
             continue
-        (work / "Quant.xdl").write_text(source)
+        (work / "Quant.xum").write_text(source)
         args = ["--library-root", ROOT / lib] if lib else []
         top = EXAMPLES / "conv/Writeback.xdl"
         for label, files, action in (
-            ("sim", ["Quant.xdl"], ["--sim", "test.jsonl"]),
-            (tag, ["Quant.xdl"], ["--emit", "v"]),
-            (tag + "_parent", [top, "--lib", "Quant.xdl"], ["--emit", "v"]),
+            ("sim", ["Quant.xum"], ["--sim", "test.jsonl"]),
+            (tag, ["Quant.xum"], ["--emit", "v"]),
+            (tag + "_parent", [top, "--lib", "Quant.xum"], ["--emit", "v"]),
         ):
             proc = execute(work, compiler, *files, *args, *action)
             if proc.returncode or len(proc.stderr.splitlines()) != int(bool(lib)):
@@ -44,7 +44,7 @@ def compare(compiler, work):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     args = parser.parse_args()
     with TemporaryDirectory() as temp:
         print(json.dumps(compare(args.compiler.resolve(), Path(temp)), sort_keys=True))

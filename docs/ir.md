@@ -4,9 +4,9 @@
 
 ## 开发版的类型版本
 
-含有符号硬件字的模块使用 `xdl-ir-v2` 和 `xdl-signature-v2`。工程中有这样的定义时，外层使用 `xdl-project-v2`，无符号子模块仍使用 v1。逐个检查定义和类型，不要从顶层版本推断所有字段的符号。常量和仿真数据仍传非负位型；会话与源码映射格式独立于硬件图版本。见[读取与迁移](stage-104-tools.md)。
+含有符号硬件字的模块使用 `xumi-ir-v2` 和 `xumi-signature-v2`。工程中有这样的定义时，外层使用 `xumi-project-v2`，无符号子模块仍使用 v1。逐个检查定义和类型，不要从顶层版本推断所有字段的符号。常量和仿真数据仍传非负位型；会话与源码映射格式独立于硬件图版本。见[读取与迁移](stage-104-tools.md)。
 
-具名数组保留 `layout.shape` 和 `layout.element`；元素只在边界按位串传输。带载荷形参的定义在签名和 IR 中保留 `type_parameters`。仅按总宽度或生成名比对会丢失布局信息。用 [`xdl diff`](stage-113.md) 比较两份独立展开的工程；结构差异既不等同于行为差异，也不是布局布线数据。
+具名数组保留 `layout.shape` 和 `layout.element`；元素只在边界按位串传输。带载荷形参的定义在签名和 IR 中保留 `type_parameters`。仅按总宽度或生成名比对会丢失布局信息。用 [`xumi diff`](stage-113.md) 比较两份独立展开的工程；结构差异既不等同于行为差异，也不是布局布线数据。
 
 ## Rust 中的位操作与全积
 
@@ -27,18 +27,18 @@
 在仓库根运行。第一条显示 65 位加法的 IR，第二条把双钟电路的 IR 保存到文件。第三条仍输出 RTL。
 
 ```sh
-python3 -m experiments.syntax examples/adder/next.xdl -P W=65 --emit ir
-python3 -m experiments.syntax examples/clocks/level.xdl --emit ir -o level.json
-python3 -m experiments.syntax examples/adder/next.xdl -P W=65
+python3 -m experiments.syntax examples/adder/next.xum -P W=65 --emit ir
+python3 -m experiments.syntax examples/clocks/level.xum --emit ir -o level.json
+python3 -m experiments.syntax examples/adder/next.xum -P W=65
 ```
 
-查看[加法器](../examples/adder/next.xdl)的 `signals.wide.bind`，用它的值索引 `nodes`。能看到 `+&` 节点、结果 `uint[66]` 和两个 `uint[65]` 操作数。沿 `args` 找到 `a`、`b` 的引用。运算符位于第 5 行，输入声明位于第 2 行。输出 `carry` 通过 `bit_at` 取 `total` 的第 65 位。把参数改为 1，`sum_out` 的类型仍是 `uint[1]`，`carry` 仍是 `bit`。
+查看[加法器](../examples/adder/next.xum)的 `signals.wide.bind`，用它的值索引 `nodes`。能看到 `+&` 节点、结果 `uint[66]` 和两个 `uint[65]` 操作数。沿 `args` 找到 `a`、`b` 的引用。运算符位于第 5 行，输入声明位于第 2 行。输出 `carry` 通过 `bit_at` 取 `total` 的第 65 位。把参数改为 1，`sum_out` 的类型仍是 `uint[1]`，`carry` 仍是 `bit`。
 
 ## 硬件表示
 
 [编译入口](../experiments/syntax/frontend.py)先处理参数与常量。[类型规则](../experiments/syntax/values.py)在展开期保留自然数，进入硬件运算时按上下文确定字面量的类型，运算结果和连接宽度分开检查。[表达式节点](../experiments/syntax/ir.py)不可变，原始名称到[各目标输出器](../experiments/syntax/outputs.py)才做关键字转义。
 
-| 一份 `xdl-ir-v1` 文件 | 如何读取 |
+| 一份 `xumi-ir-v1` 文件 | 如何读取 |
 | --- | --- |
 | `source`、`module`、`variant`、`parameters` | 源文件、模块、语法方案、展开后实际参数。层次关系由[项目图](modules.md)保留 |
 | `at` | 关键词、标识符或运算符的源区间。行列从 1 开始，`end_column` 不含末端。按字符计列。隐式保持、同步级等生成节点指向触发生成的源标记 |

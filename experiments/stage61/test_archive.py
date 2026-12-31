@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
-from xdl_tools.extensions import resolve
+from xumi_tools.extensions import resolve
 from extensions.ihp.sg13g2.engine.timing import LIBRARIES
 from experiments.stage61inventory.test_inventory import oracle
 from .__main__ import CORNERS, DESIGN, HERE, PKG, STATUSES, digest
@@ -22,7 +22,7 @@ class Archive(unittest.TestCase):
         for path in self.archive["sources"]["files"]:
             self.assertEqual(digest(Path(path["path"])), path["sha256"])
         self.assertEqual(self.archive["budgets"], [
-            dict(file=str(DESIGN/"budgets.xdlt"), sha256=digest(DESIGN/"budgets.xdlt"))])
+            dict(file=str(DESIGN/"budgets.xumt"), sha256=digest(DESIGN/"budgets.xumt"))])
         self.assertEqual(self.archive["relations"],
                          {k: digest(DESIGN/f"{k}.toml") for k in ("unknown", "reviewed", "related")})
         self.assertEqual(len({case["mapped"] for case in self.cases.values()}), 1)

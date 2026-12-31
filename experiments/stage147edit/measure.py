@@ -32,7 +32,7 @@ def measure(root, exe, cpus):
     programs = "abr"
     for name in programs:
         copy(exe, root / name)
-    for path in ("sample.xdl", "lookup.xdl", "register.xdl", "code.hex"):
+    for path in ("sample.xum", "lookup.xum", "register.xum", "code.hex"):
         copy(HERE / path, root / path)
     data = {width: list(frames(width)) for width in (8, 129)}
     for width, records in data.items():
@@ -42,7 +42,7 @@ def measure(root, exe, cpus):
         os.sched_setaffinity(0, {cpu})
         for engine in (("orc", "interpreter") if not window else ("interpreter", "orc")):
             expected = {w: trace(records, "sim", engine) for w, records in data.items()}
-            req = dict(version=1, top="sample.xdl", libs=["lookup.xdl", "register.xdl"],
+            req = dict(version=1, top="sample.xum", libs=["lookup.xum", "register.xum"],
                        images={"CODE": "code.hex"}, engine=engine)
             jobs = {}
             for arm in programs:

@@ -14,10 +14,10 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
-use xdl::project::Build;
+use xumi::project::Build;
 
-const HELP: &str = "Usage: xdl physical check TARGET.toml --toolchain TOOLS.toml
-       xdl diff OLD NEW --target TARGET.toml --toolchain TOOLS.toml --physical-out NEW_DIR [--json] [design options]
+const HELP: &str = "Usage: xumi physical check TARGET.toml --toolchain TOOLS.toml
+       xumi diff OLD NEW --target TARGET.toml --toolchain TOOLS.toml --physical-out NEW_DIR [--json] [design options]
 Check explicit target inputs, or compare mapped cells and routed timing using
 the same constraints, placement seeds, model and reference vectors. Only select
 a toolchain and HDL model you trust. Timing estimates are not sign-off.";
@@ -90,7 +90,7 @@ impl Inputs {
         let base = file.parent().unwrap_or(Path::new(""));
         let package_file = base.join(&target.package);
         let package: Package = config(&package_file)?;
-        if target.format != "xdl-physical-v1"
+        if target.format != "xumi-physical-v1"
             || !matches!(target.netlist.as_str(), "rtlil" | "gates")
             || !package.packages.contains_key(&target.part)
             || !identifier(&target.part)
@@ -320,7 +320,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
     }
 }
 
-fn diagnostic(e: xdl::Error) -> String {
+fn diagnostic(e: xumi::Error) -> String {
     format!(
         "{}:{}:{}: {}: {}",
         e.source.as_deref().unwrap_or("<design>"),

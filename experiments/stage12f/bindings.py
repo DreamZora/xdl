@@ -1,6 +1,6 @@
 """Engineering policies. No mutation names, fault schedules or DUT model here."""
 
-from xdl_tools.observe import Completion, Drain, Stream, points
+from xumi_tools.observe import Completion, Drain, Stream, points
 
 
 def batches(actual, reference):

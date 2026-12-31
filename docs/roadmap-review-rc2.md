@@ -10,15 +10,15 @@
 
 ## 多包工程的构建与编辑器分歧
 
-用 `4332b874` 的 Linux x86-64 静态程序和同版外置编辑器，在临时目录复制 [PipeAdd 工作区](../experiments/logical_project/workspace/)。保留根工程、两个依赖包及其余精确映射。复制 `normal/` 为 `srcroot/basic/`，只在副本中移除旧锁。分别更改 `low`、`high` 的清单。每组从独立副本运行 `python3 -m xdl_tools project "$manifest" --compiler "$xdl" --write-lock --emit sv`，再用 [LSP 客户端](../experiments/editor/test_server.py) 以同一清单打开 `PipeAdd.xdl`，收齐包括未打开文件在内的诊断。
+用 `4332b874` 的 Linux x86-64 静态程序和同版外置编辑器，在临时目录复制 [PipeAdd 工作区](../experiments/logical_project/workspace/)。保留根工程、两个依赖包及其余精确映射。复制 `normal/` 为 `srcroot/basic/`，只在副本中移除旧锁。分别更改 `low`、`high` 的清单。每组从独立副本运行 `python3 -m xumi_tools project "$manifest" --compiler "$xumi" --write-lock --emit sv`，再用 [LSP 客户端](../experiments/editor/test_server.py) 以同一清单打开 `PipeAdd.xum`，收齐包括未打开文件在内的诊断。
 
 | 两个包如何声明 `basic.ops` | 工程构建 | LSP 观测 |
 | --- | --- | --- |
-| 各自在 `[libraries]` 精确指向 `../srcroot/basic/ops.xdl` | 成功，SV 2,595 字节 | 无诊断 |
-| 各自删除该精确键，在清单顶层声明 `library_roots = ["../srcroot"]` | 成功，SV 与上组逐字节相同 | `lib/Leaf.xdl:1:8` 报 `E_IMPORT`，指向 high 的清单 |
+| 各自在 `[libraries]` 精确指向 `../srcroot/basic/ops.xum` | 成功，SV 2,595 字节 | 无诊断 |
+| 各自删除该精确键，在清单顶层声明 `library_roots = ["../srcroot"]` | 成功，SV 与上组逐字节相同 | `lib/Leaf.xum:1:8` 报 `E_IMPORT`，指向 high 的清单 |
 | 仅 high 保留上述根，low 未声明 | 正确拒绝，指出 Lower 缺少导入 | 同样报错，却仍指向 high |
 
-[编辑器](../xdl_tools/editor/diagnostics.py)在有依赖包时不转发单工程的根，每次检查还要启动独立的 V1 进程。现有[连续编辑](stage-74edits.md)只覆盖三文件、时序与一条仿真结果，常驻计划的复用次数不能代替 LSP 实测。[规模试验](stage-72scale.md)的 99 套 N4b 有 6,442 个子实例，仅 35 份共享定义。[RC2 对 N5](stage-83systems.md)也只重核了历史记录。两类证据都不能回答复杂依赖修改的代价。
+[编辑器](../xumi_tools/editor/diagnostics.py)在有依赖包时不转发单工程的根，每次检查还要启动独立的 V1 进程。现有[连续编辑](stage-74edits.md)只覆盖三文件、时序与一条仿真结果，常驻计划的复用次数不能代替 LSP 实测。[规模试验](stage-72scale.md)的 99 套 N4b 有 6,442 个子实例，仅 35 份共享定义。[RC2 对 N5](stage-83systems.md)也只重核了历史记录。两类证据都不能回答复杂依赖修改的代价。
 
 先按[每包各自可见的目录](stage-54project.md)核对库身份。不能把目录合并为全工程搜索路径，否则会掩盖第三组故障。在此基础上增加同键异源、未保存冲突、镜像与时序变更、锁失效、关闭和切回。分别核对磁盘快照和相同内容的内存快照。编辑时的未锁定检查和锁定交付沿用各自规则。
 

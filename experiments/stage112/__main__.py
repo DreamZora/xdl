@@ -20,7 +20,7 @@ from . import oracle, replay
 ROOT = Path.cwd()
 HERE = replay.HERE.relative_to(ROOT)
 IMAGE = "DATA=experiments/stage36a/data.hex"
-TIMING = HERE/"ports.xdlt"
+TIMING = HERE/"ports.xumt"
 TOP = "event_log"
 SEED = 41
 
@@ -83,7 +83,7 @@ def capacity(work, base, model, vectors):
 def route(extension, compiler, sources, out, timing=TIMING, code=3):
     result = run(ROOT, *extension, "ice40.ram:timing", "--", *sources, "--image", IMAGE,
                  "--timing", timing, "--compiler", compiler, "--pcf", replay.PCF,
-                 "--share", Path(os.environ["XDL_ICE_ROOT"])/"share", "--seed", str(SEED),
+                 "--share", Path(os.environ["XUMI_ICE_ROOT"])/"share", "--seed", str(SEED),
                  "--out", out, status=code, log=out.with_suffix(".log"))
     if code == 2:
         require("incomplete or unsupported timing constraints" in out.with_suffix(".log").read_text()
@@ -163,7 +163,7 @@ def path_summary(work, route_dir, label):
 
 
 def exercise(work, label, compiler, reference, extension, base, model, vectors):
-    src = HERE/label/"try1.xdl"
+    src = HERE/label/"try1.xum"
     samples = deliver(work, compiler, src, reference, vectors)
     folder = work/"route"
     route(extension, compiler, [src], folder)
@@ -188,15 +188,15 @@ def exercise(work, label, compiler, reference, extension, base, model, vectors):
 
 
 def challenge(out, compiler, extension):
-    source = HERE/"after/try1.xdl"
-    short = out/"fast.xdlt"
+    source = HERE/"after/try1.xum"
+    short = out/"fast.xumt"
     short.write_text(TIMING.read_text().replace("40ns", "1ns"))
     violated = route(extension, compiler, [source], out/"tight", short, 1)
-    partial = out/"partial.xdlt"
+    partial = out/"partial.xumt"
     partial.write_text("\n".join(line for line in TIMING.read_text().splitlines()
                                  if "input freeze" not in line) + "\n")
     route(extension, compiler, [source], out/"missing", partial, 2)
-    unsupported = out/"forward.xdl"
+    unsupported = out/"forward.xum"
     unsupported.write_text(source.read_text().replace("read_old", "read_new"))
     run(ROOT, *extension, "ice40.ram:map", "--", unsupported, "--image", IMAGE,
         "--compiler", compiler, "--out", out/"unsupported", status=1, log=out/"unsupported.log")

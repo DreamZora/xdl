@@ -1,4 +1,4 @@
-"""Lower a checked flat XDL graph into one LLVM function per specialization."""
+"""Lower a checked flat Xumi graph into one LLVM function per specialization."""
 
 OPS = {"&": "and", "|": "or", "+%": "add"}
 
@@ -15,7 +15,7 @@ def width(record):
 
 
 def interface(graph):
-    require(graph["format"] == "xdl-ir-v1" and graph["variant"] == "next"
+    require(graph["format"] == "xumi-ir-v1" and graph["variant"] == "next"
             and graph["latch"] is None and not graph["sync_level"]
             and len(graph["domains"]) <= 1, "expected flat combinational or single-domain IR")
     inputs, registers, outputs = {}, {}, {}
@@ -53,7 +53,7 @@ def interface(graph):
 class Emitter:
     def __init__(self, graph):
         self.graph = graph
-        self.lines = ["define void @xdl_step(ptr %base) {"]
+        self.lines = ["define void @xumi_step(ptr %base) {"]
         self.values = {}
 
     def emit(self, expr):

@@ -8,7 +8,7 @@ use std::io::{self, Write};
 use std::os::unix::fs::{MetadataExt, OpenOptionsExt, PermissionsExt};
 use std::path::Path;
 use std::process::ExitCode;
-use xdl::syntax::{lex, Token};
+use xumi::syntax::{lex, Token};
 
 fn needs_space(before: &[Token<'_>], next: Token<'_>, ternary: bool) -> bool {
     let mut prior = before.iter().rev();
@@ -205,7 +205,7 @@ fn replace(path: &Path, info: &fs::Metadata, original: &str, formatted: &str) ->
     }
     // Permission to rename within a directory doesn't imply write permission.
     fs::OpenOptions::new().write(true).open(path)?;
-    let temp = path.with_file_name(format!(".xdl-fmt-{}", std::process::id()));
+    let temp = path.with_file_name(format!(".xumi-fmt-{}", std::process::id()));
     let mut options = fs::OpenOptions::new();
     options.write(true).create_new(true);
     #[cfg(unix)]
@@ -251,9 +251,9 @@ pub(super) fn run(
     let info = if write {
         if !matches!(
             path.extension().and_then(|s| s.to_str()),
-            Some("xdl" | "xdlt")
+            Some("xum" | "xumt")
         ) {
-            return Err("--write needs a named .xdl or .xdlt source".into());
+            return Err("--write needs a named .xum or .xumt source".into());
         }
         let abs = std::path::absolute(&path).map_err(error)?;
         path = abs

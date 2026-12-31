@@ -71,7 +71,7 @@ def verify(archive, current):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    cli.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     cli.add_argument("--libs", type=Path, required=True)
     cli.add_argument("--out", type=Path, default=ROOT / "target/timing-modes")
     cli.add_argument("--compare", action="store_true")

@@ -30,7 +30,7 @@ def run(work, libs, compiler):
                            for k, n in DUT.outputs.items()))
     for fmt in ['v', 'sv', 'rtlil', 'gates']:
         source = 'dut.' + fmt
-        call(work, compiler, 'two_lane.xdl', '--lib', 'Toggle.xdl', '--emit', fmt, '-o', source)
+        call(work, compiler, 'two_lane.xum', '--lib', 'Toggle.xum', '--emit', fmt, '-o', source)
         if fmt in ('v', 'sv'):
             check_language(work, fmt)
             load = f'{yosys_read(fmt)}; proc'

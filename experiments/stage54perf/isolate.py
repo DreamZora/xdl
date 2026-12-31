@@ -10,7 +10,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from .fixture import LIBS, line, requests, require, sources
 from .probe import ENV
 

@@ -1,16 +1,16 @@
 # 采样帧：存一个读数，还是存整帧？
 
-默认用 [compact](typed/pick.xdl)：接收时就选定读数，只缓存数值和命中位。若采样前的选择路径太长，可改用 [buffered](buffered/pick.xdl)，在寄存器后解码。两者共用[类型化接口](typed/readout.xdl)、[泛型槽](slot.xdl)和[九拍预期](short.jsonl)，仅替换选择器。
+默认用 [compact](typed/pick.xum)：接收时就选定读数，只缓存数值和命中位。若采样前的选择路径太长，可改用 [buffered](buffered/pick.xum)，在寄存器后解码。两者共用[类型化接口](typed/readout.xum)、[泛型槽](slot.xum)和[九拍预期](short.jsonl)，仅替换选择器。
 
 从仓库根执行，首条命令一次检查两种结构；第二条导出先存后选的硬件。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=examples/sampling
-"$x" project "$d/xdl.toml" --matrix
-"$x" project "$d/xdl.toml" --config buffered --emit sv > target/readout.sv
-"$x" diff "$d/typed/readout.xdl" "$d/typed/readout.xdl" --lib "$d/slot.xdl" \
-    --old --lib "$d/buffered/pick.xdl" --new --lib "$d/typed/pick.xdl"
+"$x" project "$d/xumi.toml" --matrix
+"$x" project "$d/xumi.toml" --config buffered --emit sv > target/readout.sv
+"$x" diff "$d/typed/readout.xum" "$d/typed/readout.xum" --lib "$d/slot.xum" \
+    --old --lib "$d/buffered/pick.xum" --new --lib "$d/typed/pick.xum"
 ```
 
 - 默认每帧为 2 行、3 列的四位补码。低位起的第一格是 `[0][0]`，行列共用一个 `Cursor` 引脚，列号占低两位。帧形状与元素类型由 [`connect` 检查](typed/README.md)。

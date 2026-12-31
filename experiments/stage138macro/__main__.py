@@ -50,14 +50,14 @@ def replay(work):
     print((result / "physical.txt").read_text(), end="")
 
 
-def check(xdl, work):
+def check(xumi, work):
     package = shutil.copytree(HERE / "quicklogic", work / "package")
-    shutil.copy(ORIGINAL / "dual_port.xdl", work)
+    shutil.copy(ORIGINAL / "dual_port.xum", work)
     rtl = Path(shutil.copy(ORIGINAL / "macro/xc7_pair.v", work))
 
     # Debian-layout Yosys and matching runtime models; no development tree.
     share = Path(shutil.which("yosys")).resolve().parents[1] / "share/yosys"
-    cmd = sandbox(xdl, work)
+    cmd = sandbox(xumi, work)
     for name in ("quicklogic", "abc9_map.v", "abc9_model.v", "abc9_unmap.v",
                  "simlib.v", "cmp2lut.v", "mul2dsp.v"):
         cmd.extend(["--ro-bind", share / name, f"/usr/share/yosys/{name}"])
@@ -65,7 +65,7 @@ def check(xdl, work):
     package_args = ["extensions", "--extension", "package"]
     run(cmd, *package_args, "--write-lock", "model.lock")
     task = [*package_args, "--run", "quicklogic.dual_port:replay", "--trust",
-            "--input", "source=dual_port.xdl", "--input", "rtl=xc7_pair.v",
+            "--input", "source=dual_port.xum", "--input", "rtl=xc7_pair.v",
             "--tool", "yosys=/usr/bin/yosys", "--tool", "iverilog=/usr/bin/iverilog",
             "--tool", "vvp=/usr/bin/vvp", "--input", f"cells={q}/cells_sim.v",
             "--input", f"brams={q}/brams_sim.v", "--input", f"fifo={q}/TDP18K_FIFO.v",
@@ -96,7 +96,7 @@ def check(xdl, work):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("xdl", type=Path)
+    parser.add_argument("xumi", type=Path)
     args = parser.parse_args()
     with TemporaryDirectory() as root:
-        check(args.xdl, Path(root))
+        check(args.xumi, Path(root))

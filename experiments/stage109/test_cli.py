@@ -8,13 +8,13 @@ import unittest
 from .__main__ import HERE
 
 
-COMPILER = os.environ.get("XDL_COMPILER", "target/release/xdl")
+COMPILER = os.environ.get("XUMI_COMPILER", "target/release/xumi")
 
 
-@unittest.skipUnless(shutil.which(COMPILER), "need XDL")
+@unittest.skipUnless(shutil.which(COMPILER), "need Xumi")
 class CommandTests(unittest.TestCase):
     def invoke(self, code, *args):
-        command = [sys.executable, "-m", "xdl_tools", "properties", HERE / "guard.xdl",
+        command = [sys.executable, "-m", "xumi_tools", "properties", HERE / "guard.xum",
                    "--compiler", COMPILER, "--trigger", "trip", "--response", "closed",
                    "--within", "2", *args]
         run = subprocess.run(command, capture_output=True, text=True, timeout=60)

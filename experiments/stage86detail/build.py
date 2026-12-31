@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from ..stage72 import TARGET, encode
 from ..stage74probe import replace_once
 from ..stage86phases import COMMIT

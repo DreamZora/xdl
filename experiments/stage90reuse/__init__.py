@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 
 from ..editor.test_server import span
-from ..stage86projects import IMAGE, LEAF, WORKSPACE
+from ..stage86projects import IMAGE
+from ..stage86projects.frozen import LEAF, WORKSPACE
 from ..stage90editor.latency import STEPS, ROUNDS
 
 HERE = Path(__file__).resolve().parent

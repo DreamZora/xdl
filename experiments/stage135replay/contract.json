@@ -1,5 +1,5 @@
 {
-  "format": "xdl-replay-v1",
+  "format": "xumi-replay-v1",
   "top": "Tagged",
   "inputs": {"clk": 1, "rst": 1, "ce": 1, "d": 1, "tag": 1},
   "outputs": {"tag_q": 1, "q": 1},

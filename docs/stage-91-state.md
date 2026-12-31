@@ -10,16 +10,16 @@
 
 | 电路与目的 | 事件数 | 隐式解释 | 隐式 ORC | 外部回放 |
 | --- | ---: | ---: | ---: | --- |
-| [上升沿](../examples/clocks/rising.xdl)、[下降沿](../examples/clocks/falling.xdl)，低有效同步复位与保持 | 8 + 8 | 4 + 4 | 4 + 4 | 各四路 |
-| [一个寄存器双沿更新](../examples/clocks/both.xdl) | 8 | 拒绝 | 拒绝 | 仅两种行为 RTL |
-| [高](../examples/clocks/high.xdl)、[低](../examples/clocks/low.xdl)电平锁存，关门后保持 | 6 + 6 | 拒绝 | 拒绝 | 各四路 |
-| [同钟两相独立状态](../examples/clocks/phases.xdl)，无复位 | 5 | 拒绝 | 拒绝 | 四路 |
-| [直接异步复位](../experiments/stage6b/fixtures/async_high.xdl)及改用同步释放 | 9 + 9 | 拒绝 | 拒绝 | 各四路 |
-| [电平同步](../examples/clocks/level.xdl)，含停钟和采样间脉冲 | 59 | 拒绝 | 拒绝 | 四路 |
-| [事件桥](../examples/storage/event.xdl)、[深度 4 异步 FIFO](../examples/storage/async_fifo.xdl) | 25 + 25 | 拒绝 | 拒绝 | 各四路 |
-| [深度 3 掩码 RAM](../examples/storage/ram.xdl) 的 `read_old`、`read_new`、`read_now` | 17 × 3 | 3 × 3 | 拒绝 | 各四路 |
+| [上升沿](../examples/clocks/rising.xum)、[下降沿](../examples/clocks/falling.xum)，低有效同步复位与保持 | 8 + 8 | 4 + 4 | 4 + 4 | 各四路 |
+| [一个寄存器双沿更新](../examples/clocks/both.xum) | 8 | 拒绝 | 拒绝 | 仅两种行为 RTL |
+| [高](../examples/clocks/high.xum)、[低](../examples/clocks/low.xum)电平锁存，关门后保持 | 6 + 6 | 拒绝 | 拒绝 | 各四路 |
+| [同钟两相独立状态](../examples/clocks/phases.xum)，无复位 | 5 | 拒绝 | 拒绝 | 四路 |
+| [直接异步复位](../experiments/stage6b/fixtures/async_high.xum)及改用同步释放 | 9 + 9 | 拒绝 | 拒绝 | 各四路 |
+| [电平同步](../examples/clocks/level.xum)，含停钟和采样间脉冲 | 59 | 拒绝 | 拒绝 | 四路 |
+| [事件桥](../examples/storage/event.xum)、[深度 4 异步 FIFO](../examples/storage/async_fifo.xum) | 25 + 25 | 拒绝 | 拒绝 | 各四路 |
+| [深度 3 掩码 RAM](../examples/storage/ram.xum) 的 `read_old`、`read_new`、`read_now` | 17 × 3 | 3 × 3 | 拒绝 | 各四路 |
 | `async_sync` 释放与组合读 RAM，复位撞写沿 | 11 | 拒绝 | 拒绝 | 四路 |
-| [带镜像的 ROM](../examples/storage/rom.xdl)、[深度 3 同步 FIFO](../examples/storage/fifo.xdl) | 5 + 19 | 5 + 9 | 拒绝 | 各四路 |
+| [带镜像的 ROM](../examples/storage/rom.xum)、[深度 3 同步 FIFO](../examples/storage/fifo.xum) | 5 + 19 | 5 + 9 | 拒绝 | 各四路 |
 
 隐式解释在 7 组上通过 31 拍，逐拍检查沿前和沿后值。其余 10 组在首拍前拒绝。选装 ORC 有 2 组通过 8 拍，15 组拒绝。另用上升沿正例确认，静态和普通版选 ORC 提示构建缺少特性，选装版用 ORC 接显式事件也会拒绝。不能把解释执行的结果算入 ORC。
 
@@ -39,7 +39,7 @@
 
 | 检查 | 实测 |
 | --- | --- |
-| [Blink](../examples/timing/Blink.xdl) 的 `@period(20ns)`、模块内 `timing clock` 和[外部文件](../examples/timing/board50.xdlt) | 同为 50 MHz 时保留三个来源。仅改外部为 40 MHz 得 `E_TIMING_CONFLICT` |
+| [Blink](../examples/timing/Blink.xum) 的 `@period(20ns)`、模块内 `timing clock` 和[外部文件](../examples/timing/board50.xumt) | 同为 50 MHz 时保留三个来源。仅改外部为 40 MHz 得 `E_TIMING_CONFLICT` |
 | 外部再加同步复位和输出预算 | 复位相对上升沿，−1 ps 至 200 ps，覆盖 26 个寄存器位。LED 相对下降沿，0 至 8 ns。将复位改为相对下降沿得 `E_TIMING_TARGET` |
 | 双钟电平同步 | 注释内写约束仍有两个未约束时钟。外部显式提供 20 ns 和 40 ns 后清空未约束时钟列表。给异步断言套用同步复位预算得到 `E_TIMING_TARGET`，要求单独检查恢复和移除 |
 

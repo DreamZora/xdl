@@ -4,8 +4,8 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require
-from xdl_tools.project import encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import encoded
 from ..stage75 import recheck
 from ..stage83mig import library, read
 from ..stage83mig.recover import FAILURE

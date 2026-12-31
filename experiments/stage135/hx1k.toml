@@ -1,4 +1,4 @@
-format = "xdl-physical-v1"
+format = "xumi-physical-v1"
 package = "hx.toml"
 part = "hx1k"
 pins = "../stage112/pins.pcf"

@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.project import digest, encoded, resolve
+from xumi_tools.project import digest, encoded, resolve
 from ..stage30c.measure import load
 from . import HERE, source_digests
 from .hardware import READ, STATE, SYNTH, check, stimulus
@@ -37,7 +37,7 @@ class Hardware(unittest.TestCase):
                 check(log, expected)
                 wanted = sha256(log.encode()).hexdigest()
                 case = self.cases[str(stages)]
-                self.assertEqual(case["sources"], {p: digest(work/p) for p in ("FixedPipe.xdl", "mul/Mul8.xdl")})
+                self.assertEqual(case["sources"], {p: digest(work/p) for p in ("FixedPipe.xum", "mul/Mul8.xum")})
                 self.assertEqual(case["parameters"], {"STAGES": stages})
                 self.assertEqual(case["lock"], sha256(encoded(resolve(manifest).lock())).hexdigest())
                 for name in (("original", "3") if stages == 3 else ("4",)):

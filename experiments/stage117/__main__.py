@@ -35,7 +35,7 @@ FAULTS = {
 
 
 def build(work, compiler, family, case, original=False):
-    file = case.name + ".xdl"
+    file = case.name + ".xum"
     text = (HERE / file).read_text()
     roots = ["lib"]
     if case.name == "dispatch":
@@ -89,7 +89,7 @@ def run_case(work, compiler, jit, family, case, original=False, fault=None):
             if site != "copies":
                 leaf_name = "merge" if site == "winner" else "join"
                 path = mapping["definitions"][symbol]["source"]
-                require(path == f"lib/{family}/{leaf_name}.xdl", path)
+                require(path == f"lib/{family}/{leaf_name}.xum", path)
     (work / "vectors.jsonl").write_text(vectors_text(case))
     status = {}
     for engine, exe in (("interpreter", compiler), ("orc", jit)):
@@ -133,7 +133,7 @@ def run_case(work, compiler, jit, family, case, original=False, fault=None):
 
 
 def run(compiler, jit, root):
-    family = "std" if (root / "std/flow.xdl").is_file() else "trial"
+    family = "std" if (root / "std/flow.xum").is_file() else "trial"
     report = dict(key=family + ".flow", cases={}, faults={})
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -146,7 +146,7 @@ def run(compiler, jit, root):
             entry["new"] = run_case(work, compiler, jit, family, case)
             report["cases"][case.key] = entry
         for label, (component, old, new, fault) in FAULTS.items():
-            path = work / "lib" / family / f"{component}.xdl"
+            path = work / "lib" / family / f"{component}.xum"
             original = path.read_text()
             path.write_text(edit(original, old, new))
             case, _ = leaf(8, 8) if component == "join" else leaf(8)
@@ -158,7 +158,7 @@ def run(compiler, jit, root):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--orc", type=Path, required=True)
     parser.add_argument("--library-root", type=Path, default=HERE / "lib")
     opts = parser.parse_args()

@@ -1,4 +1,4 @@
-"""Recover the original R4c and R6a.2 memory workloads without an XDL compiler."""
+"""Recover the original R4c and R6a.2 memory workloads without an Xumi compiler."""
 from dataclasses import dataclass
 from hashlib import sha256
 import json

@@ -2,10 +2,10 @@
 import json
 from pathlib import Path
 
-PRODUCT = Path(__file__).resolve().parents[1] / "stage51timing" / "Product.xdl"
+PRODUCT = Path(__file__).resolve().parents[1] / "stage51timing" / "Product.xum"
 ROOTS = ["first root", "second root"]
 PACKAGES = ["first root/bench/exec", "second root/bench/base"]
-LIBS = {"bench.exec.ops": PACKAGES[0] + "/ops.xdl", "bench.base.ops": PACKAGES[1] + "/ops.xdl"}
+LIBS = {"bench.exec.ops": PACKAGES[0] + "/ops.xum", "bench.base.ops": PACKAGES[1] + "/ops.xum"}
 SHORT, LONG = 8, 4096
 EXPR = "umul(x, y)"
 
@@ -43,7 +43,7 @@ def sources(work, imported):
     require(text.count(EXPR) == 1, "expected one product")
     for name, n, edit in [("base", SHORT, False), ("changed", SHORT, True), ("long", LONG, False)]:
         (work / f"{name}.jsonl").write_bytes(b"".join(map(line, stimulus(n, edit))))
-    top = work / "Product.xdl"
+    top = work / "Product.xum"
     if not imported:
         top.write_text(text)
         return top
@@ -51,20 +51,20 @@ def sources(work, imported):
         entry = work / library
         entry.parent.mkdir(parents=True, exist_ok=True)
         module = ("Calculate", "Multiply")[i]
-        entry.write_text(f'library Cells {{ export {module} from "{module}.xdl" }}\n')
+        entry.write_text(f'library Cells {{ export {module} from "{module}.xum" }}\n')
         dep = '\n[dependencies]\n"bench.base"="../../../second root/bench/base"\n' if not i else ''
         (entry.parent / "package.toml").write_text(
             f'schema=1\nname="{name.removesuffix(".ops")}"\nversion="1.0.0"\n'
-            f'[files]\nindex="ops.xdl"\nbody="{module}.xdl"\n[libraries]\nops="index"\n{dep}')
+            f'[files]\nindex="ops.xum"\nbody="{module}.xum"\n[libraries]\nops="index"\n{dep}')
     top.write_text("import bench.exec.ops as Exec\n" + text.replace(
         "next x = a", "inst op = Exec.Calculate(x=x, y=y)\n        next x = a").replace(EXPR, "op.value"))
-    (work / PACKAGES[0] / "Calculate.xdl").write_text("""import bench.base.ops as Base
+    (work / PACKAGES[0] / "Calculate.xum").write_text("""import bench.base.ops as Base
 module Calculate(in x:uint[8], in y:uint[8], out value:uint[16]) {
     inst u = Base.Multiply(x=x, y=y)
     drive value = u.value
 }
 """)
-    leaf = work / PACKAGES[1] / "Multiply.xdl"
+    leaf = work / PACKAGES[1] / "Multiply.xum"
     leaf.write_text("""module Multiply(in x:uint[8], in y:uint[8], out value:uint[16]) {
     drive value = umul(x, y)
 }
@@ -84,7 +84,7 @@ def binding(mode):
 
 def requests(mode, leaf):
     request, args = binding(mode)
-    base = dict(version=1, top="Product.xdl", **request)
+    base = dict(version=1, top="Product.xum", **request)
     text = leaf.read_text()
 
     def change(expr):

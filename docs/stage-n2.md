@@ -1,21 +1,21 @@
-# N2 · 以七文件 XDL 复刻完整 4×4 tiny-tpu
+# N2 · 以七文件 Xumi 复刻完整 4×4 tiny-tpu
 
-**完整计算顶层通过逐事件验收。** [上游固定版本](https://github.com/tinycomputers/tiny-tpu/tree/910063ac2019e1ac8646d64ad176afd2c22a5d91/rtl)、独立整数预期、XDL 解释器和四种输出综合前后的观察一致。55 次启动产生 54 个完成脉冲，得到 53 个完整矩阵。两次复位中断分别落在权重装载中和末元素写入前。五个错误电路均在预定位置暴露。[复测入口](../experiments/tiny_tpu/full/README.md)提供单块短测和完整对照。
+**完整计算顶层通过逐事件验收。** [上游固定版本](https://github.com/tinycomputers/tiny-tpu/tree/910063ac2019e1ac8646d64ad176afd2c22a5d91/rtl)、独立整数预期、Xumi 解释器和四种输出综合前后的观察一致。55 次启动产生 54 个完成脉冲，得到 53 个完整矩阵。两次复位中断分别落在权重装载中和末元素写入前。五个错误电路均在预定位置暴露。[复测入口](../experiments/tiny_tpu/full/README.md)提供单块短测和完整对照。
 
 ## 工程与接线
 
-复用 [N0](../experiments/tiny_tpu/README.md) 的 `910063ac2019e1ac8646d64ad176afd2c22a5d91`、[MIT 许可](../examples/tiny_tpu/LICENSE.tiny-tpu)和物理 4×4 配置。输入和权重各为有符号 8 位，部分和与结果为 32 位。所有 XDL 端口使用已支持的位向量，按补码位型解释。矩阵元素 `[r][c]` 从低位第 `(4*r+c)*W` 位起占 W 位。单时钟上升沿，低有效异步复位。
+复用 [N0](../experiments/tiny_tpu/README.md) 的 `910063ac2019e1ac8646d64ad176afd2c22a5d91`、[MIT 许可](../examples/tiny_tpu/LICENSE.tiny-tpu)和物理 4×4 配置。输入和权重各为有符号 8 位，部分和与结果为 32 位。所有 Xumi 端口使用已支持的位向量，按补码位型解释。矩阵元素 `[r][c]` 从低位第 `(4*r+c)*W` 位起占 W 位。单时钟上升沿，低有效异步复位。
 
 | 模块 | 手写行数 | 职责与独立检查 |
 | --- | ---: | --- |
-| [Input4](../examples/tiny_tpu/Input4.xdl) | 27 | `start` 时锁存 A 的转置和原顺序的 B。516 个事件，两个输入各遍历 128 个单热点 |
-| [Controller4](../examples/tiny_tpu/Controller4.xdl) | 69 | 发出逐列权重、错拍激活及排空计数。152 个事件，含忙时启动、四次沿间复位和紧邻重启 |
-| [Array4](../examples/tiny_tpu/Array4.xdl) | 85 | 16 个 PE。50 个事件覆盖装载间隙、独热轮转、在途复位和南边界的错拍输出 |
-| [Result4](../examples/tiny_tpu/Result4.xdl) | 67 | 按沿前计数写入七条对角线。1,156 个事件，含中断和 512 个输出位的单热点 |
-| [TinyTpu](../examples/tiny_tpu/TinyTpu.xdl) | 34 | 连接四个部件，输出全部结果、完成标志和六个调试端口 |
-| [Pe](../examples/tiny_tpu/Pe.xdl) 与 [Mul8](../examples/mac/Mul8.xdl) | 27 + 25 | 复用 [N1b.2](stage-n1b2.md) 的驻留权重和定宽算术。16 个 Pe 实例共享定义，各自持有三组状态 |
+| [Input4](../examples/tiny_tpu/Input4.xum) | 27 | `start` 时锁存 A 的转置和原顺序的 B。516 个事件，两个输入各遍历 128 个单热点 |
+| [Controller4](../examples/tiny_tpu/Controller4.xum) | 69 | 发出逐列权重、错拍激活及排空计数。152 个事件，含忙时启动、四次沿间复位和紧邻重启 |
+| [Array4](../examples/tiny_tpu/Array4.xum) | 85 | 16 个 PE。50 个事件覆盖装载间隙、独热轮转、在途复位和南边界的错拍输出 |
+| [Result4](../examples/tiny_tpu/Result4.xum) | 67 | 按沿前计数写入七条对角线。1,156 个事件，含中断和 512 个输出位的单热点 |
+| [TinyTpu](../examples/tiny_tpu/TinyTpu.xum) | 34 | 连接四个部件，输出全部结果、完成标志和六个调试端口 |
+| [Pe](../examples/tiny_tpu/Pe.xum) 与 [Mul8](../examples/mac/Mul8.xum) | 27 + 25 | 复用 [N1b.2](stage-n1b2.md) 的驻留权重和定宽算术。16 个 Pe 实例共享定义，各自持有三组状态 |
 
-工程新增 282 行，复用 52 行，合计 334 行，含空行与注释。未用脚本生成 XDL，生成行数为零。阵列的 16 个坐标、行列边界、16 个结果寄存器与各处切片均显式写出。用例仅覆盖固定尺寸。各节点可按提交 `5420c84a6b07`、`d426fe3baf3b`、`147dd4fa2ac2`、`30fd9d9dad22` 追溯阵列、缓冲、控制器和顶层。
+工程新增 282 行，复用 52 行，合计 334 行，含空行与注释。未用脚本生成 Xumi，生成行数为零。阵列的 16 个坐标、行列边界、16 个结果寄存器与各处切片均显式写出。用例仅覆盖固定尺寸。各节点可按提交 `5420c84a6b07`、`d426fe3baf3b`、`147dd4fa2ac2`、`30fd9d9dad22` 追溯阵列、缓冲、控制器和顶层。
 
 [结构核对](../experiments/tiny_tpu/full/hardware.py)从四种产物各自读回真实位连接。每颗 PE 的 6 入 3 出共 144 个引脚均核对，西侧取本行激活、北侧为零，其余横向取左邻的激活、纵向取上邻的部分和。每行共享权重数据，每列单独选通。独热寄存器复位到第 0 列，仅装载时轮转。南端和调试口直接取已寄存的输出。16 颗 PE 的 768 个状态位彼此独立。
 
@@ -27,9 +27,9 @@
 - **第 9～15 拍**。结果 `C[r,c]` 在第 `9+r+c` 拍更新，之前保留旧值。首组负单位阵在第 14 拍 `done=1`，此时南端末项为 −16，结果缓冲末项仍为 0。第 15 拍末项变成 −16。
 - **中断**。`random0` 在第 3 拍后复位，`random9` 在第 14 拍后复位。后者已产生 `done`，尚未得到完整矩阵。上层以后要按末项有效时刻交付整块。
 
-[正式结果](measurements/n2.json)核对了 [N0](measurements/tiny-tpu-n0.json) 的输入摘要、870 个上升沿及 3 个沿间复位观察。每个上升沿前都采一次低电平，合计 1,740 个事件，包含上述 873 项。上游 Verilator 5.032 与 [5.048](measurements/n2-upstream.json) 除版本字段外记录完全相同。原始上游的数组端口由 Verilator 验收，Icarus 12.0 只用于 XDL 的扁平端口输出与网表重放。[N0 的四态失败](../experiments/tiny_tpu/README.md#版本与未覆盖项)仍然保留。
+[正式结果](measurements/n2.json)核对了 [N0](measurements/tiny-tpu-n0.json) 的输入摘要、870 个上升沿及 3 个沿间复位观察。每个上升沿前都采一次低电平，合计 1,740 个事件，包含上述 873 项。上游 Verilator 5.032 与 [5.048](measurements/n2-upstream.json) 除版本字段外记录完全相同。原始上游的数组端口由 Verilator 验收，Icarus 12.0 只用于 Xumi 的扁平端口输出与网表重放。[N0 的四态失败](../experiments/tiny_tpu/README.md#版本与未覆盖项)仍然保留。
 
-XDL 的 9 条路径包括事件解释器、SystemVerilog、Verilog-2001、字级 RTLIL 和门级 RTLIL，后四种分别在 Yosys 0.52 `synth -noabc` 前后重放。四个部件合计 1,874 个事件，完整顶层另有 1,740 个事件。正常电路共 32,526 次观察，其中顶层 15,660 次。重复路径只用于交叉核对。
+Xumi 的 9 条路径包括事件解释器、SystemVerilog、Verilog-2001、字级 RTLIL 和门级 RTLIL，后四种分别在 Yosys 0.52 `synth -noabc` 前后重放。四个部件合计 1,874 个事件，完整顶层另有 1,740 个事件。正常电路共 32,526 次观察，其中顶层 15,660 次。重复路径只用于交叉核对。
 
 ## 五个反例
 
@@ -49,13 +49,13 @@ XDL 的 9 条路径包括事件解释器、SystemVerilog、Verilog-2001、字级
 
 清除一个符号位时，预期输入缓冲的 256 位状态只减少一位。旧 SV 经过 Yosys 0.52 后剩 231 位，另三种输出均为 255 位。缩小到以下[通用组合电路](../experiments/stage5/check_extra.py#L26-L55)即可复现。
 
-```xdl
+```xumi
 module PackedMask(in a: uint[16], out y: uint[16]) {
     drive y = cat(slice(a, 15, 8), slice(a, 7, 0) & 127)
 }
 ```
 
-输入 `0xffff` 应得 `0xff7f`。原 SV 在 Icarus 中正确，Yosys 读入时将低项按 16 位处理，挤掉高字节，得到 `0x007f`。仅给切片或整个表达式加括号不能解决。提交 `c61ad29f3155` 在 [SV 输出器](../src/rtl.rs#L260-L277)给拼接两侧的按位与、或、异或及三元选择结果显式定宽，保留 Verilog-2001 的中间线和 XDL 原有算术语义。修复后，两种 RTL 各 38 个定向样本及五种错误电路的完整重放均通过。故障版本四种输出都只删除预期的符号位。
+输入 `0xffff` 应得 `0xff7f`。原 SV 在 Icarus 中正确，Yosys 读入时将低项按 16 位处理，挤掉高字节，得到 `0x007f`。仅给切片或整个表达式加括号不能解决。提交 `c61ad29f3155` 在 [SV 输出器](../src/rtl.rs#L260-L277)给拼接两侧的按位与、或、异或及三元选择结果显式定宽，保留 Verilog-2001 的中间线和 Xumi 原有算术语义。修复后，两种 RTL 各 38 个定向样本及五种错误电路的完整重放均通过。故障版本四种输出都只删除预期的符号位。
 
 ## 编辑与规模
 

@@ -3,8 +3,8 @@ name = "lab.status"
 version = "2.0.0"
 
 [files]
-index = "storage.xdl"
-behavior = "held_bit.xdl"
+index = "storage.xum"
+behavior = "held_bit.xum"
 model = "StatusCell.v"
 
 [libraries]

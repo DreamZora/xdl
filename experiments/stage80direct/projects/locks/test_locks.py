@@ -2,7 +2,7 @@
 from hashlib import sha256
 import json
 from pathlib import Path
-from xdl_tools.project import digest, encoded
+from xumi_tools.project import digest, encoded
 from ....stage76 import fingerprint
 from tempfile import TemporaryDirectory
 import unittest

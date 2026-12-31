@@ -9,6 +9,7 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
+from experiments.holdout import archived
 from experiments.stage72 import require
 from .judge import verify
 from .packets import HERE, prepare, schedule
@@ -114,10 +115,10 @@ def main():
     parser.add_argument("--report", type=Path)
     parser.add_argument("--samples", type=Path)
     args = parser.parse_args()
-    answers = HERE / "answers"
-    records = [json.loads(row) for row in (answers / "attempts.jsonl").read_text().splitlines()]
-    result = replay(args.compiler.resolve(strict=True), records, answers,
-                    orc=args.static_orc, hardware=args.hardware)
+    with archived(HERE / "answers") as answers:
+        records = [json.loads(row) for row in (answers / "attempts.jsonl").read_text().splitlines()]
+        result = replay(args.compiler.resolve(strict=True), records, answers,
+                        orc=args.static_orc, hardware=args.hardware)
     print(f"{sum(len(x['answers']) for x in result)} drafts, {len(result)} distinct source trees.")
     if args.samples:
         with args.samples.open("w", newline="") as file:

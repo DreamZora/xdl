@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import shutil
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage5.runner import edit
 from ..stage7d.measure import digest
 from ..syntax.verify_rtl import run
@@ -141,7 +141,7 @@ def mutation(work, compiler, name):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--compare", action="store_true")
     args = cli.parse_args()

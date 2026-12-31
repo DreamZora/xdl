@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from xdl_tools.mapping import profile
+from xumi_tools.mapping import profile
 from ..stage54bind import EXAMPLE, ICE, LOCAL, ROOT, require, run, simulate
 from ..stage54bind.trials import bind, digest
 
@@ -51,7 +51,7 @@ def hardware(work, model, config, hard):
 
 def exercise(work, compiler, model):
     dirs = [LOCAL, ICE, PRODUCT]
-    design = EXAMPLE / "Bank.xdl"
+    design = EXAMPLE / "Bank.xum"
     first = bind(compiler, design, work / "first", "ice40", dirs, model=model)
     second = bind(compiler, design, work / "again", "ice40", dirs[::-1], model=model)
     require(first == second, "changing argument order changed the binding")

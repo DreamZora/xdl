@@ -6,8 +6,8 @@ from pathlib import Path
 import signal
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest
+from xumi_tools.coverage import require
+from xumi_tools.project import digest
 from ..stage74edits.measure import timeout
 from ..stage86edits import RC2, wire
 from ..stage86reuse.fanout import WIDTHS, ORDERS, prepare, inputs, replay

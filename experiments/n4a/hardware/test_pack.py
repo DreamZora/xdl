@@ -50,7 +50,7 @@ class Repack(unittest.TestCase):
                 verify(self.unit, self.grouped, restored)
 
     def test_guard(self):
-        source = ("module XdlDffe2_x(C, D, E, Q);\n"
+        source = ("module XumiDffe2_x(C, D, E, Q);\n"
                   "  always @(posedge C)\n    if (E[1]) Q[1] <= D[1];\n"
                   "  always @(posedge C)\n    if (E[0]) Q[0] <= D[0];\nendmodule")
         result = guarded(source)

@@ -48,12 +48,12 @@ python3 -m unittest discover -s experiments/stage82t3 -t .
 python3 -m experiments.stage82t3 --check
 ```
 
-重新布线需 Linux x86-64、Python 3.11+、Yosys 0.52 与 ABC、Icarus、默认 XDL 编译器。联网准备工具与 PDK 时使用 curl、dpkg-deb 和 sha256sum，只从上述两个固定来源下载，验证后才运行。选择不存在的目标目录。已准备好时可直接指定已有的 `--bundle` 目录。
+重新布线需 Linux x86-64、Python 3.11+、Yosys 0.52 与 ABC、Icarus、默认 Xumi 编译器。联网准备工具与 PDK 时使用 curl、dpkg-deb 和 sha256sum，只从上述两个固定来源下载，验证后才运行。选择不存在的目标目录。已准备好时可直接指定已有的 `--bundle` 目录。
 
 ```sh
 work=$(mktemp -d)
 sh experiments/stage82t3/prepare.sh "$work/bundle"
-python3 -m experiments.stage82t3 --compiler target/release/xdl \
+python3 -m experiments.stage82t3 --compiler target/release/xumi \
   --bundle "$work/bundle" --out "$work/run" --compare
 ```
 

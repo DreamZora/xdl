@@ -18,7 +18,7 @@
   "mutants": [
     {
       "name": "commute",
-      "file": "flag_bank.xdl",
+      "file": "flag_bank.xum",
       "changes": [
         [
           "(saved & mask) | incoming",
@@ -28,7 +28,7 @@
     },
     {
       "name": "priority",
-      "file": "flag_bank.xdl",
+      "file": "flag_bank.xum",
       "changes": [
         [
           "(saved & mask) | incoming",
@@ -38,7 +38,7 @@
     },
     {
       "name": "whole_word",
-      "file": "flag_bank.xdl",
+      "file": "flag_bank.xum",
       "changes": [
         [
           "(saved & mask)",
@@ -48,7 +48,7 @@
     },
     {
       "name": "hold",
-      "file": "flag_bank.xdl",
+      "file": "flag_bank.xum",
       "changes": [
         [
           "en ? updated : saved",
@@ -58,7 +58,7 @@
     },
     {
       "name": "reset",
-      "file": "flag_bank.xdl",
+      "file": "flag_bank.xum",
       "changes": [
         [
           "reg saved: uint[W] = 0",
@@ -68,7 +68,7 @@
     },
     {
       "name": "reroute",
-      "file": "pending.xdl",
+      "file": "pending.xum",
       "changes": [
         [
           "incoming = raised",
@@ -78,7 +78,7 @@
     },
     {
       "name": "bit_four",
-      "file": "flag_bank.xdl",
+      "file": "flag_bank.xum",
       "changes": [
         [
           "let updated = (saved & mask) | incoming",
@@ -88,7 +88,7 @@
     },
     {
       "name": "duplicate",
-      "file": "flag_bank.xdl",
+      "file": "flag_bank.xum",
       "changes": [
         [
           "let updated",

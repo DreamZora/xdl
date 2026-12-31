@@ -37,8 +37,8 @@ def hardware(work, design, events, art, fault=None):
 def run(work, compiler, design, events, params, report):
     imaging = design.top == "scan"
     origin = SCAN if imaging else LAMPS
-    top = f"{design.top}.xdl"
-    libs = ["async_slot.xdl", "pick.xdl"] if imaging else []
+    top = f"{design.top}.xum"
+    libs = ["async_slot.xum", "pick.xum"] if imaging else []
     for name in libs:
         (work / name).write_bytes((origin / name).read_bytes())
     write_rows(work, (dict(inputs=pins, expect=want) for pins, want in events), "rows.jsonl")

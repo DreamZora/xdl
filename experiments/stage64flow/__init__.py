@@ -4,12 +4,12 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1] / "examples/stage64"
-SOURCES = [PROJECT / "BufferedMeter.xdl", PROJECT / "EventQueue.xdl",
-           PROJECT.parent / "stage61/Toggle.xdl"]
+SOURCES = [PROJECT / "BufferedMeter.xum", PROJECT / "EventQueue.xum",
+           PROJECT.parent / "stage61/Toggle.xum"]
 DUT = SimpleNamespace(top="BufferedMeter",
                       inputs=dict(tx_clk=1, rx_clk=1, tx_rst=1, rx_rst=1, offer=1, take=1),
                       outputs=dict(ready=1, pending=1, sent=3, received=3, queued=2))
@@ -144,7 +144,7 @@ def reference():
 def export(work, events):
     """Export the logical part of a replay plan. The mapper supplies its cell inventory."""
 
-    plan = dict(format="xdl-replay-v1", top=DUT.top, inputs=DUT.inputs, outputs=DUT.outputs,
+    plan = dict(format="xumi-replay-v1", top=DUT.top, inputs=DUT.inputs, outputs=DUT.outputs,
                 clocks=dict(tx_clk="rising", rx_clk="rising"), warmup=0, events=len(events), links=[])
     (work / "contract.json").write_text(json.dumps(plan, indent=2) + "\n")
     (work / "vectors.jsonl").write_text("".join(

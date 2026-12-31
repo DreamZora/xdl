@@ -1,8 +1,8 @@
 # 第 158 阶段：就近书写独立方程
 
-已有一路输出需要保持原样，另一条输出要先引入新值。可以在第一条输出之后写 `let`，再继续写下一条输出。在同步块里，`next` 也能与这些语句交错。可直接重放[寄存器交换](../experiments/stage158order/swap.xdl)：
+已有一路输出需要保持原样，另一条输出要先引入新值。可以在第一条输出之后写 `let`，再继续写下一条输出。在同步块里，`next` 也能与这些语句交错。可直接重放[寄存器交换](../experiments/stage158order/swap.xum)：
 
-```xdl
+```xumi
 module swap(in clk: clock, in rst: bit, out x: bit, out y: bit) {
     sync rising(clk) reset high(rst) {
         reg a: bit = 0
@@ -18,7 +18,7 @@ module swap(in clk: clock, in rst: bit, out x: bit, out y: bit) {
 
 ```sh
 d=experiments/stage158order
-target/release/xdl "$d/swap.xdl" --sim "$d/swap.jsonl"
+target/release/xumi "$d/swap.xum" --sim "$d/swap.jsonl"
 ```
 
 复位后 `(x, y) = (0, 1)`。第二个上升沿两条更新分别读取旧的 `b` 和旧的 `a`，同时提交后为 `(1, 0)`；再过一拍又回到 `(0, 1)`。如果把第一条更新改为 `next a = prior`，该处还没有定义 `prior`，在第 5 行第 18 列报 `E_NAME`。把最后一条更新改成第二个 `next a` 则报 `E_DUP`。

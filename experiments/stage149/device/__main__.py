@@ -87,7 +87,7 @@ def build(work, compiler, policy):
     profile = HERE if policy == 'banked' else DEVICE
     io = prepare(work, [])
     run(work, compiler, "memory", "generate", profile / (policy + ".toml"), "--out", "generated")
-    mapped = json.loads(run(work, compiler, "mapping", "generated/capture.xdl",
+    mapped = json.loads(run(work, compiler, "mapping", "generated/capture.xum",
                              "--target", profile / "hx8k.toml", "--require", "ram",
                              "--yosys", which("yosys"), "--abc", which("yosys-abc"),
                              "--out", "delivery"))
@@ -108,10 +108,10 @@ def replay(work, compiler, rows, costs, probes, stats, policy):
     prepare(work, rows)
     for name in ('mapped.v', 'routed.v', 'chip.v'):
         (work / name).symlink_to('../' + name)
-    trace = run(work, compiler, "selected/capture.xdl", "--events", "events.jsonl").splitlines()
+    trace = run(work, compiler, "selected/capture.xum", "--events", "events.jsonl").splitlines()
     complete = dict(status="ok", events=2 * len(rows), checked=2 * len(rows) - 1,
                     engine="interpreter")
-    require(len(trace) == 2 * len(rows) + 1 and json.loads(trace[-1]) == complete, "XDL events")
+    require(len(trace) == 2 * len(rows) + 1 and json.loads(trace[-1]) == complete, "Xumi events")
     simulate(work, "mapped", "capture", dict(costs['mapped'], capture=1), rows)
     simulate(work, "routed", "top", dict(costs['routed'], top=1, SB_RAM40_4K=len(probes)), rows)
     traces, at_reset = pins.check(work, rows, probes, policy)
@@ -139,7 +139,7 @@ def selection(work, compiler, policy, profile, stats, fastest):
                     first_unknown=None, banks=2 if policy == 'arbitrate' else 4,
                     ram_bits=16384 if policy == 'parallel' else 8192)
     require(chosen.items() >= expected.items(), (chosen, expected))
-    for item in ('capture.xdl', 'capture.json'):
+    for item in ('capture.xum', 'capture.json'):
         require((work / 'selected' / item).read_bytes() ==
                 (work.parent / 'generated' / item).read_bytes(), ('model differs', policy, item))
     # Different access pattern, same netlist. Only the lock should change.

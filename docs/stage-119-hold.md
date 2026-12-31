@@ -6,7 +6,7 @@
 
 现场与检修各有自己的请求。环回时检修口改读现场地址，两路的读使能仍独立。每个上升沿前后都检查两份完整读数和两位更新标志。独立数组先逐址整字写满，随后在每沿写入前按请求取旧字。复位沿清读数和标志、阻止写入，末尾从两口反向读遍全表。
 
-[显式版](../experiments/stage119hold/calibration/direct.xdl)和[首次迁移版](../experiments/stage119hold/calibration/library.xdl)各通过 822 拍、796 个读字。表中双读、双读同址按拍计；与非零掩码写入同址按有效读口计。
+[显式版](../experiments/stage119hold/calibration/direct.xum)和[首次迁移版](../experiments/stage119hold/calibration/library.xum)各通过 822 拍、796 个读字。表中双读、双读同址按拍计；与非零掩码写入同址按有效读口计。
 
 | 位宽 × 深度 | 拍数 | 现场 / 检修 | 双读 | 双读同址 | 碰到写入 | 部分掩码写 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

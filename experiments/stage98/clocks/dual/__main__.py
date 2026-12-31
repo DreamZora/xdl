@@ -15,7 +15,7 @@ from experiments.stage54bind import require, run
 
 
 HERE = Path(__file__).resolve().parent
-SOURCE = Path("examples/clocks/both.xdl")
+SOURCE = Path("examples/clocks/both.xum")
 PACKAGE = HERE / "ice40"
 ARCHIVE = Path("docs/measurements/stage-98/clocks/dual/results.json")
 
@@ -96,11 +96,11 @@ def reject(work, compiler):
     refusals = {}
     for fmt in ("v", "sv", "rtlil", "gates"):
         refusals[fmt] = run(compiler, SOURCE, "--emit", fmt,
-                            error="both.xdl:4:10: E_TARGET:").strip()
+                            error="both.xum:4:10: E_TARGET:").strip()
     register = Path("extensions/ice40/register")
     for fmt in ("v", "sv", "binding"):
         refusals["ice40_"+fmt] = run(compiler, SOURCE, "--extension", register,
-                                     "--device", "ice40", "--emit", fmt, error="both.xdl:4:10: E_TARGET:").strip()
+                                     "--device", "ice40", "--emit", fmt, error="both.xum:4:10: E_TARGET:").strip()
     manifest = (register / "package.toml").read_text()
     require(manifest.count('edge = "rising"') == 1, "unexpected register contract")
     (work / "package.toml").write_text(manifest.replace('edge = "rising"', 'edge = "both"'))
@@ -112,14 +112,14 @@ def reject(work, compiler):
 def emit(work, compiler):
     lock = work / "board.lock"
     run(compiler, "--extension", PACKAGE, "--emit", "extension-lock", "-o", lock)
-    command = [sys.executable, "-m", "xdl_tools", "extensions", "--extension", PACKAGE,
+    command = [sys.executable, "-m", "xumi_tools", "extensions", "--extension", PACKAGE,
                "--locked", lock, "--run", "trial.hx1k_dual:map", "--", compiler]
     logical = SOURCE.read_text()
     near_misses = {}
     for old, new in (("both", "falling"), ("low", "high"), ("? d : sample", "? sample : d"),
                      ("bit = 0", "bit = 1"), ("drive q = sample", "drive q = d")):
         require(logical.count(old) == 1, old)
-        alt = work / "alt.xdl"
+        alt = work / "alt.xum"
         alt.write_text(logical.replace(old, new))
         near_misses[new] = run(*command, alt, error="E_DUAL:").strip()
     circuit = run(*command, SOURCE)
@@ -185,7 +185,7 @@ def prove(work, compiler, model):
     records = re.findall(r"^\s+([1-4])\s+\\(\S+)\s+([01])\s+[01]\s+[01]\s*$", raw, re.M)
     witness = {(int(i), name): int(bit) for i, name, bit in records}
     require([witness[i, "ok"] for i in range(1, 5)] == [1, 1, 1, 0], witness)
-    # clk2fflogic samples the previous step's non-clock inputs. XDL samples
+    # clk2fflogic samples the previous step's non-clock inputs. Xumi samples
     # the row carrying the edge. The archived rows also test the stopped clock.
     trace = [json.loads(line) for line in (HERE / "reset.jsonl").read_text().splitlines()]
     rows = [tuple(item["inputs"][k] for k in ("clk", "rst_n", "enable", "d")) for item in trace]
@@ -226,14 +226,17 @@ def check(work, compiler):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--compare", action="store_true")
     args = cli.parse_args()
     with TemporaryDirectory() as tmp:
         data = check(Path(tmp), args.compiler.resolve(strict=True))
     record = json.dumps(data, indent=2, sort_keys=True) + "\n"
     if args.compare:
-        require(record == ARCHIVE.read_text(), "different results from archived run")
+        # The seven original rejections name the file before the Xumi migration.
+        require(all(line.startswith(f"{SOURCE}:") for line in data["rejected"].values()), data["rejected"])
+        previous = record.replace(f"{SOURCE}:", f"{SOURCE.with_suffix('.xdl')}:")
+        require(previous == ARCHIVE.read_text(), "different results from archived run")
         print("dual-edge sample: both initial clocks, logical and physical replays passed")
     else:
         print(record, end="")

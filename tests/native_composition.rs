@@ -2,7 +2,7 @@
 //! Indexed instances carry data forward and readiness backward. A separate
 //! record output crosses the hierarchy and is consumed by a pure function.
 use std::collections::BTreeMap;
-use xdl::{
+use xumi::{
     project::{Build, Project},
     sim::Values,
 };
@@ -41,13 +41,13 @@ const CELL: &str = "module Cell[W:pos=3](sink a:Link,source b:Link,in cmd:Mode,o
     drive packet=result
 }
 ";
-fn build(project: &mut Project, cell: &str, n: u32, w: u32) -> xdl::Result<Build> {
+fn build(project: &mut Project, cell: &str, n: u32, w: u32) -> xumi::Result<Build> {
     let files = BTreeMap::from([
-        ("Top.xdl".into(), TOP.into()),
-        ("Cell.xdl".into(), cell.into()),
+        ("Top.xum".into(), TOP.into()),
+        ("Cell.xum".into(), cell.into()),
     ]);
     let params = BTreeMap::from([("N".into(), n.into()), ("W".into(), w.into())]);
-    project.build(&files, "Top.xdl", &params)
+    project.build(&files, "Top.xum", &params)
 }
 
 #[test]
@@ -76,7 +76,7 @@ fn same_name_is_not_enough_to_diagnose_a_layout_change() {
         assert_eq!(format!("{hot:?}"), format!("{cold:?}"));
         assert_eq!(
             (hot.code, hot.source.as_deref(), hot.at.line),
-            ("E_TYPE", Some("Top.xdl"), line)
+            ("E_TYPE", Some("Top.xum"), line)
         );
         assert_eq!(
             &TOP.lines().nth(line - 1).unwrap()[hot.at.column - 1..hot.at.end_column - 1],
@@ -169,11 +169,11 @@ fn equality_reports_the_first_difference_inside_a_nested_layout() {
         ("Step", "Mode", "Packet.header.phase (Step vs Mode)"),
     ] {
         let files = BTreeMap::from([
-            ("Top.xdl".into(), top.into()),
-            ("Cell.xdl".into(), cell.replace(from, to)),
+            ("Top.xum".into(), top.into()),
+            ("Cell.xum".into(), cell.replace(from, to)),
         ]);
         let err = Project::default()
-            .build(&files, "Top.xdl", &Default::default())
+            .build(&files, "Top.xum", &Default::default())
             .unwrap_err();
         assert_eq!(err.code, "E_TYPE", "{err:?}");
         assert!(err.message.contains(detail), "{err:?}");

@@ -1,4 +1,4 @@
-"""Cross-check the XDL latch, both exports, the mapped pins and Liberty behavior."""
+"""Cross-check the Xumi latch, both exports, the mapped pins and Liberty behavior."""
 
 import json
 from pathlib import Path
@@ -38,7 +38,7 @@ def trace(level):
 
 
 def export(work, binary, level):
-    src = level + ".xdl"
+    src = level + ".xum"
     shutil.copyfile(ROOT/"examples/clocks"/src, work/src)
     command = [binary, src]
     rows = trace(level)

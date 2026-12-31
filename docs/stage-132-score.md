@@ -4,14 +4,14 @@
 修改所选位；读端只在本域有效沿更新输出。两个域可以使用不同的边沿和复位极性。
 普通跨域连线不能替代随机读；异步 FIFO 也不能按偏移回看。需要顺序交付时才用队列。
 
-在[循环缓存](../experiments/stage132/score/score.xdl)中，编排端按绝对行改写，
+在[循环缓存](../experiments/stage132/score/score.xum)中，编排端按绝对行改写，
 播放端按旧指针加偏移读取，再按步长前进。将 `falling(play_clk)` 误改成
 `rising(play_clk)` 仍能编译，但下面的[独立合同](stage-132-contract.md)检查会返回 2，
 指出 `score.entries` 的第 18 行读端期望下降沿。
 
 ```sh
 d=experiments/stage132/score
-target/release/xdl memory "$d/score.xdl" --check "$d/ports.json"
+target/release/xumi memory "$d/score.xum" --check "$d/ports.json"
 ```
 
 ## 四轮证据
@@ -23,13 +23,13 @@ target/release/xdl memory "$d/score.xdl" --check "$d/ports.json"
 
 | 轮次 | 实测电路 | 独立判据与发现 |
 | --- | --- | --- |
-| 一 | [1 × 2 位表](../experiments/stage132/score/public/separate.xdl)，22 个事件 | 单侧复位、局部写、停钟及保持逐位核对。事件 12 注入同址非零写被拒绝；[事务测试](../tests/storage_ports.rs)另验层次中的未提交状态与原沿重试 |
-| 二 | [字节采集](../experiments/stage132/dual_capture.xdl) 3,148 个事件、[系数更新](../experiments/stage132/coefficients.xdl) 540 个事件 | 分别对照字节字典、独立分量数组和手写 SV。反转半字选择在事件 1,028 首错；停读时改变分量选择在事件 242 首错。分别有 512、91 次有效并发访问 |
+| 一 | [1 × 2 位表](../experiments/stage132/score/public/separate.xum)，22 个事件 | 单侧复位、局部写、停钟及保持逐位核对。事件 12 注入同址非零写被拒绝；[事务测试](../tests/storage_ports.rs)另验层次中的未提交状态与原沿重试 |
+| 二 | [字节采集](../experiments/stage132/dual_capture.xum) 3,148 个事件、[系数更新](../experiments/stage132/coefficients.xum) 540 个事件 | 分别对照字节字典、独立分量数组和手写 SV。反转半字选择在事件 1,028 首错；停读时改变分量选择在事件 242 首错。分别有 512、91 次有效并发访问 |
 | 三 | [循环缓存](../experiments/stage132/score/task.md)，实现 `fd99ce77` | 同一张表上升沿写、下降沿读，9 位和 13 位各 565 个事件。未修改语义，两档均通过 |
-| 四 | [扫描表独立修改](../experiments/stage132/ownership/README.md) `c3d87f45` | 增加锁定、反向扫描并扩至 16 位。XDL 与手写 SV 各 1 份首稿、均通过，无修正或题外改动。原题 747、修改后 783 个事件在新程序复验；不重复计样本。时间见原记录，token 未测 |
+| 四 | [扫描表独立修改](../experiments/stage132/ownership/README.md) `c3d87f45` | 增加锁定、反向扫描并扩至 16 位。Xumi 与手写 SV 各 1 份首稿、均通过，无修正或题外改动。原题 747、修改后 783 个事件在新程序复验；不重复计样本。时间见原记录，token 未测 |
 
 第一、二轮的[公开对照](../experiments/stage132/score/public/README.md)在 `10480b94`。
-两工程均跨域读同一张表，对照是外部 SV 的显式时钟过程。此前 XDL 不能用普通读
+两工程均跨域读同一张表，对照是外部 SV 的显式时钟过程。此前 Xumi 不能用普通读
 表达这个电路；强行改为 `read_old` 或 `read_new` 都在跨域操作数报 `E_CDC`。
 
 ## 沿上的实测结果
@@ -43,7 +43,7 @@ target/release/xdl memory "$d/score.xdl" --check "$d/ports.json"
 | 9 | 145 / 134 | 161 / 13 | 90 | 1 / 4 |
 | 13 | 135 / 125 | 152 / 15 | 81 | 2 / 5 |
 
-两档逐事件检查解释器、手写 SV 与四种 XDL 输出综合前后结果。另在综合后的副本上，
+两档逐事件检查解释器、手写 SV 与四种 Xumi 输出综合前后结果。另在综合后的副本上，
 检查时钟引脚、边沿、每个写沿之前的所有选通位及事件后的全部存储位。部分写和同值写
 都以实际选通为准。隔离环境不含仓库和 Python，实跑原生合同检查、注错、恢复和完整事件重放。
 
@@ -56,7 +56,7 @@ target/release/xdl memory "$d/score.xdl" --check "$d/ports.json"
   这些同域逻辑错误不能靠端口合同识别。
 
 注错用截至首差的输入前缀。反转掩码前先禁用第 5 事件的零掩码写，避免引入非预期碰撞。
-反转读沿时，SV 在第一次赋值的 X→1 也会采样，XDL 则建立时钟初值；该反例起点
+反转读沿时，SV 在第一次赋值的 X→1 也会采样，Xumi 则建立时钟初值；该反例起点
 先禁读且不复位，避免把语言启动差异记成错误读沿。正常测试使用原始输入。
 
 ## 硬件代价与边界

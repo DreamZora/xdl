@@ -41,7 +41,7 @@ def measure(work, exe, out):
                 print(json.dumps(dict(inputs=pins, expect=want)), file=events)
         expected[depth] = trace(rows)
         for arm in arms:
-            src = f"{arm}.xdl"
+            src = f"{arm}.xum"
             (work / src).write_bytes((HERE / src).read_bytes())
             payloads[arm, depth] = json.dumps(dict(version=1, top=src, params={"D": depth},
                                                    events=path.name, emit=["sv"])) + "\n"

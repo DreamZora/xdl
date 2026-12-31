@@ -70,7 +70,7 @@ impl Contract {
         let plan: Self = toml::from_str(text).map_err(|e| e.to_string())?;
         if !matches!(
             (plan.format.as_str(), &plan.joint),
-            ("xdl-coverage-v1", None) | ("xdl-coverage-v2", Some(_))
+            ("xumi-coverage-v1", None) | ("xumi-coverage-v2", Some(_))
         ) {
             return Err(format!("unsupported contract version {}", plan.format));
         }

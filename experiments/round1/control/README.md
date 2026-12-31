@@ -1,6 +1,6 @@
 # F02 启动控制与状态优先级
 
-[预登记](../../../docs/round1-protocol.md)把状态写意图、接受和结果提交分开。[独立状态模型](reference.py)先在 `f19eaf0` 冻结。[显式 XDL](Launch.xdl)和[首份报告](report.json)在 `d2bc2c3`。这里用引脚表示任务与末写响应，属于 [F02 控制寄存器](../../../docs/language-feedback.md#f02-的适用边界)的一项试验。总线、固件、计算、内存内容和响应身份仍待 [N4a 和 N4b](../../../docs/npu-plan.md) 验证。不能把同一控制机制用于新外设计作第二类需求。
+[预登记](../../../docs/round1-protocol.md)把状态写意图、接受和结果提交分开。[独立状态模型](reference.py)先在 `f19eaf0` 冻结。[显式 XDL](Launch.xum)和[首份报告](report.json)在 `d2bc2c3`。这里用引脚表示任务与末写响应，属于 [F02 控制寄存器](../../../docs/language-feedback.md#f02-的适用边界)的一项试验。总线、固件、计算、内存内容和响应身份仍待 [N4a 和 N4b](../../../docs/npu-plan.md) 验证。不能把同一控制机制用于新外设计作第二类需求。
 
 ## 单任务合同
 
@@ -37,8 +37,8 @@ next success = succeeded ? 1 : (dismiss ? 0 : success)
 
 ```sh
 python3 -m unittest discover -s experiments/round1/control -t .
-python3 -m experiments.round1.control --compiler target/release/xdl --orc target/n2/orc/release/xdl > target/round1-control.json
-python3 -m experiments.round1.control --ordered --compiler target/release/xdl --orc target/n2/orc/release/xdl > target/round1-ordered.json
+python3 -m experiments.round1.control --compiler target/release/xumi --orc target/n2/orc/release/xumi > target/round1-control.json
+python3 -m experiments.round1.control --ordered --compiler target/release/xumi --orc target/n2/orc/release/xumi > target/round1-ordered.json
 cmp experiments/round1/control/report.json target/round1-control.json
 cmp experiments/round1/control/ordered.json target/round1-ordered.json
 ```

@@ -1,7 +1,7 @@
 """Offline checks. The full command additionally replays the archived replies."""
 import unittest
 
-from xdl_tools.coverage import decode
+from xumi_tools.coverage import decode
 from . import CELL, INPUTS, REQUEST, fingerprint, model
 from .__main__ import RESULTS, compilers
 from .cases import schedule

@@ -14,7 +14,7 @@ from experiments.stage13.cases import Case
 from experiments.stage13.hardware import logic
 from experiments.stage62mul.__main__ import inventory
 from experiments.stage91.projects.__main__ import EXAMPLES, variants
-from experiments.stage91.widths.cost import FORMATS, run_xdl
+from experiments.stage91.widths.cost import FORMATS, run_xumi
 from experiments.syntax.verify_rtl import run, write_dut
 from . import rle, uart
 
@@ -32,7 +32,7 @@ QUALIFIED = "queue.valid_out ? queue.data_out : 0"
 def prepare(work, app, kind, candidate):
     top = CALLERS[app]
     src = top.read_text()
-    args = [top.name]
+    args = [top.with_suffix(".xum").name]
     width, depth = (8, "2") if app == uart else (17, "D")
     if app == rle:
         args.extend(["--lib", EXAMPLES / "rle/Rle.xdl"])
@@ -40,8 +40,14 @@ def prepare(work, app, kind, candidate):
         # Preserve the exact stage-91 adapter, including its extra instance.
         source, root = next((src, path) for key, src, path in variants("uart", PAIR.read_text())
                             if key == "trial")
-        (work / "Fifo2.xdl").write_text(source)
-        args.extend(["--lib", "Fifo2.xdl", "--library-root", ROOT / root])
+        (work / "Fifo2.xum").write_text(source)
+        # Bind the same frozen library under the current index suffix.
+        (work / "std").mkdir()
+        (work / "trial").mkdir()
+        index = (root / "std/storage.xdl").read_text()
+        (work / "std/storage.xum").write_text(edit(index, "XFifo.xdl", "XFifo.xum"))
+        (work / "trial/XFifo.xum").write_bytes((root / "trial/XFifo.xdl").read_bytes())
+        args.extend(["--lib", "Fifo2.xum", "--library-root", "."])
     else:
         if kind in ("registers", "native"):
             component = "Fifo2" if kind == "registers" else "Fifo"
@@ -63,7 +69,7 @@ def prepare(work, app, kind, candidate):
         src = src.replace("queue.data_out", "visible")
         src = edit(src, "        drive ready_in",
                    f"        let visible = {QUALIFIED}\n        drive ready_in")
-    (work / top.name).write_text(src)
+    (work / args[0]).write_text(src)
     return args
 
 
@@ -85,7 +91,7 @@ def structure(ir):
 
 
 def hardware(work, cmd, notice, case, fmt, fault):
-    source = run_xdl(work, *cmd, "--emit", fmt, notice=notice)
+    source = run_xumi(work, *cmd, "--emit", fmt, notice=notice)
     if fmt in ("sv", "v"):
         write_dut(work, source, fmt)
     else:
@@ -119,7 +125,7 @@ def mismatch(work, cmd, engine):
 
 
 def replay(work, cmd, engine, notice, app, kind, rows):
-    text = run_xdl(work, *cmd, "--sim", "stim.jsonl", "--engine", engine, notice=notice)
+    text = run_xumi(work, *cmd, "--sim", "stim.jsonl", "--engine", engine, notice=notice)
     outputs = [json.loads(line) for line in text.splitlines()]
     if outputs.pop() != dict(status="ok", checked=len(rows), samples=len(rows), engine=engine):
         raise ValueError(f"{kind}: incomplete {engine} simulation")
@@ -148,7 +154,7 @@ def verify(work, engines, app, kind, candidate):
     path = work / args[0]
     src = path.read_text()
     result = dict(edges=len(rows))
-    ir = json.loads(run_xdl(work, *cmd, "--emit", "ir", notice=notice))
+    ir = json.loads(run_xumi(work, *cmd, "--emit", "ir", notice=notice))
     result["source"] = structure(ir)
     if result["source"]["array"]:
         result["orc"] = reject_memory(work, [engines["orc"], *args])
@@ -177,7 +183,7 @@ def verify(work, engines, app, kind, candidate):
             raise ValueError(f"{kind}: transaction counts differ")
     result["hardware"] = {fmt: hardware(work, cmd, notice, case, fmt, None) for fmt in FORMATS}
     if app == uart and kind in ("registers", "native", "trial", "fifo", "sync_fifo"):
-        text = run_xdl(work, *cmd, "--sim", EXAMPLES / "uart/short.jsonl", notice=False)
+        text = run_xumi(work, *cmd, "--sim", EXAMPLES / "uart/short.jsonl", notice=False)
         if json.loads(text.splitlines()[-1]) != dict(status="ok", checked=33, engine="interpreter", samples=33):
             raise ValueError("UART short replay changed")
         result["short"] = 33
@@ -186,7 +192,7 @@ def verify(work, engines, app, kind, candidate):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    ap.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     ap.add_argument("--orc", type=Path, required=True)
     ap.add_argument("--library-root", type=Path, default=CANDIDATE)
     ap.add_argument("--out", type=Path)

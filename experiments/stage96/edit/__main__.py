@@ -20,19 +20,24 @@ from .cases import CASES, vectors
 
 EDIT = HERE / "edit"
 ARMS = {
-    "direct": (HERE / "priority/direct.xdl", "both", "load_and_unload"),
-    "record": (HERE / "slot.xdl", "send", "send_data"),
+    "direct": (HERE / "priority/direct.xum", "both", "load_and_unload"),
+    "record": (HERE / "slot.xum", "send", "send_data"),
 }
 
 
 def check_repair(compiler, arm):
     folder = EDIT / arm
     _, keyword, replacement = ARMS[arm]
-    first = invoke(folder, [compiler, "first.xdl"], "--emit", "ir")
-    if first.returncode != 1 or first.stdout or first.stderr != (folder / "first.log").read_text():
+    first = invoke(folder, [compiler, "first.xum"], "--emit", "ir")
+    # The archived diagnostic predates the filename change and the inline help command.
+    hint = " See 'xumi explain E_NAME'."
+    if not first.stderr.startswith("first.xum:") or hint not in first.stderr:
+        raise ValueError(f"{arm}: expected current source and help command: {first.stderr}")
+    observed = first.stderr.replace("first.xum:", "first.xdl:", 1).replace(hint, "", 1)
+    if first.returncode != 1 or first.stdout or observed != (folder / "first.log").read_text():
         raise ValueError(f"{arm}: first diagnostic changed: {first.stderr}")
-    fixed = re.sub(rf"\b{keyword}\b", replacement, (folder / "first.xdl").read_text())
-    if fixed != (folder / "final.xdl").read_text():
+    fixed = re.sub(rf"\b{keyword}\b", replacement, (folder / "first.xum").read_text())
+    if fixed != (folder / "final.xum").read_text():
         raise ValueError(f"{arm}: repair is not a local rename")
 
 
@@ -73,18 +78,18 @@ def replay(work, compiler, n, w, pool):
     fault = (sample, "after", "dst_data", edited.vectors[sample-1][1]["dst_data"],
              old.vectors[sample-1][1]["dst_data"])
     report = dict(samples=len(old.vectors), old_first_difference=fault)
-    cmd = [compiler, old.name + ".xdl", "-P", f"W={w}"]
+    cmd = [compiler, old.name + ".xum", "-P", f"W={w}"]
     graph = {"slot": {}}
     if n > 1:
-        (work / "pipeline.xdl").write_bytes((HERE / "pipeline.xdl").read_bytes())
-        cmd.extend(("--lib", "slot.xdl", "-P", f"N={n}"))
+        (work / "pipeline.xum").write_bytes((HERE / "pipeline.xum").read_bytes())
+        cmd.extend(("--lib", "slot.xum", "-P", f"N={n}"))
         leaf = f"slot$W${w}"
         graph = {"pipeline": {f"u$gen${i}": leaf for i in range(n)}, leaf: {}}
     pending = []
     for arm, (template, _, _) in ARMS.items():
         costs = report[arm] = {}
-        for version, source, case in (("old", template, old), ("final", EDIT / arm / "final.xdl", edited)):
-            (work / "slot.xdl").write_bytes(source.read_bytes())
+        for version, source, case in (("old", template, old), ("final", EDIT / arm / "final.xum", edited)):
+            (work / "slot.xum").write_bytes(source.read_bytes())
             (work / "stim.jsonl").write_text(vectors_text(case))
             verify_trace(case, success(invoke(work, cmd, "--sim", "stim.jsonl")))
             if version == "old":
@@ -103,13 +108,13 @@ def replay(work, compiler, n, w, pool):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     compiler = parser.parse_args().compiler.resolve()
     for arm in ARMS:
         check_repair(compiler, arm)
     results = {}
     for n, w in CASES:
-        with TemporaryDirectory(prefix="xdl-slot-") as tmp, ThreadPoolExecutor(8) as pool:
+        with TemporaryDirectory(prefix="xumi-slot-") as tmp, ThreadPoolExecutor(8) as pool:
             key, report = replay(Path(tmp), compiler, n, w, pool)
             results[key] = report
     print(json.dumps(results, indent=2))

@@ -120,7 +120,7 @@ impl Build {
             definitions.insert(key, json!({"source": design.source, "module": design.module,
                 "parameters": parameters(design), "instances": instances, "blocks": d.verification}));
         }
-        json!({"format": "xdl-verification-v1", "top": self.top, "definitions": definitions})
+        json!({"format": "xumi-verification-v1", "top": self.top, "definitions": definitions})
     }
 }
 

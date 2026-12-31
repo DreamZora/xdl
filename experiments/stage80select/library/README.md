@@ -1,6 +1,6 @@
 # 参数化有效位补验
 
-[固定 N 的调用方对照](../README.md#有效位的附加对照)已有首轮结果。本轮在独立用户库 `checked.select` 中使用相同的逐位判断，参数改变时只重新展开普通 XDL。只改示例中的导入键，库仍按两个显式目录解析。以 RC2 包内 `std.coding` 提供数据或独热向量，两个入口模块仅将 valid 改接到私有的 [IndexValid](checked/IndexValid.xdl)。解包目录保持原样，不注册新编译器能力。
+[固定 N 的调用方对照](../README.md#有效位的附加对照)已有首轮结果。本轮在独立用户库 `checked.select` 中使用相同的逐位判断，参数改变时只重新展开普通 XDL。只改示例中的导入键，库仍按两个显式目录解析。以 RC2 包内 `std.coding` 提供数据或独热向量，两个入口模块仅将 valid 改接到私有的 [IndexValid](checked/IndexValid.xum)。解包目录保持原样，不注册新编译器能力。
 
 对于正整数 N，K 为 `bits(N - 1)`，至少一位。低 i 位不超过常量上限低 i 位的条件记作 prior，从空位串为真开始。看更高的一位时，上限位为零要求地址位为零且 prior 成立，上限位为一则要求地址位为零或 prior 成立。每步只引入一个新的地址位。这些位可独立补全。常量的位选择在每次特化中确定，按位与、或对这个递推保留所有二态补全都能确定的结果。只需 K 步，选择器最多 4 步，译码器最多 6 步。组合逻辑始终零拍，新增层次与未使用的原 valid 的代价需单列检查。
 
@@ -32,6 +32,6 @@ for kind, folder in (("pair", root), ("dual", root/"dual")):
 PY
 ```
 
-首条实跑命令重建原库和[正向比较](checked/IndexValid.xdl)，将两套结果并列。第二条实跑命令用原归档作为参照，仅在新目录副本中替换[对偶比较](dual/IndexValid.xdl)。三组的硬件样本、刺激和前后结果分别存放。不同临时目录下的缺根错误只归一化显式根路径。首次对照的 `missing-user` 消息含本地绝对路径，补上归一化后重新执行，除该路径外所有数据不变。
+首条实跑命令重建原库和[正向比较](checked/IndexValid.xum)，将两套结果并列。第二条实跑命令用原归档作为参照，仅在新目录副本中替换[对偶比较](dual/IndexValid.xum)。三组的硬件样本、刺激和前后结果分别存放。不同临时目录下的缺根错误只归一化显式根路径。首次对照的 `missing-user` 消息含本地绝对路径，补上归一化后重新执行，除该路径外所有数据不变。
 
 调用时仅将 `import std.coding as C` 换成 `import checked.select as C`，另给 `--library-root experiments/stage80select/library` 与 `--library-root "$build/dist/kit/stdlib"`。这会选中首次参数化版本。若要单独试用对偶版本，复制 `library/checked/` 到临时根下的 `checked/`，用 `library/dual/IndexValid.xdl` 替换副本中的同名私有模块。第一个 `--library-root` 只给这个临时根。两种实现都保留 RC2 的原库。

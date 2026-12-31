@@ -68,7 +68,7 @@ def rejection(work, args):
     result = invoke(work, [*args, "--emit", "ir"])
     error = result.stderr.strip()
     require(result.returncode == 1 and not result.stdout and
-            re.search(r"\.xdl:\d+:\d+: E_\w+:", error) and "(end column " in error,
+            re.search(r"\.xum:\d+:\d+: E_\w+:", error) and "(end column " in error,
             f"expected source diagnostic: {args} got {error}")
     if "SPAN=71" in args or "WORD_BITS=31" in args:
         require("exact division" in error, f"incorrect rejection: {error}")
@@ -146,9 +146,9 @@ def faults(work, compiler, source):
                  "lane": lambda x: x["inputs"]["readings"] == 16}
     for key, (old, new, signal) in changes.items():
         require(source.count(old) == 1, f"mutation site missing: {old}")
-        (work/"fault.xdl").write_text(source.replace(old, new))
+        (work/"fault.xum").write_text(source.replace(old, new))
         vectors = "".join(json.dumps(row)+"\n" for row in case.rows)
-        out = invoke(work, [compiler, "fault.xdl", "--sim", "-"], vectors)
+        out = invoke(work, [compiler, "fault.xum", "--sim", "-"], vectors)
         error = out.stderr.strip()
         index = next(i for i, r in enumerate(case.rows, 1) if predicate[key](r))
         require(out.returncode == 1 and "E_MISMATCH:" in error and
@@ -162,19 +162,19 @@ def measure(compiler):
         work = Path(root)
         runs, generated = {}, {}
         for arm in ARMS:
-            source = arm+".xdl"
+            source = arm+".xum"
             text = (HERE/"measured"/source).read_text()
             (work/source).write_text(text)
             runs[arm], generated[arm] = evaluate(work, compiler, source, arm, MEASURE)
         require(generated["direct"] == generated["explicit"], "holdout hardware changed")
-        runs["faults"] = faults(work, compiler, (work/"direct.xdl").read_text())
+        runs["faults"] = faults(work, compiler, (work/"direct.xum").read_text())
         return runs
 
 
 def template(compiler):
     with TemporaryDirectory() as root:
         work = Path(root)
-        source = "fragment.xdl"
+        source = "fragment.xum"
         (work/source).write_text((HERE/"edit"/source).read_text())
         simulate(work, [compiler, source], EDIT[0])
         # This non-default case has the same port width but different flag positions.
@@ -187,8 +187,8 @@ def template(compiler):
 
 
 def edit_stats(arm, draft):
-    start = (HERE/"edit"/"fragment.xdl").read_text()
-    text = (draft/"fragment.xdl").read_text()
+    start = (HERE/"edit"/"fragment.xum").read_text()
+    text = (draft/"fragment.xum").read_text()
     block = "    sync rising(clk)"
     unchanged = text.endswith(start[start.index(block):])
     edits = SequenceMatcher(None, start.splitlines(), text.splitlines()).get_opcodes()
@@ -218,7 +218,7 @@ def score(compiler):
             elapsed += record["elapsed_ns"]
             with TemporaryDirectory() as root:
                 work = Path(root)
-                source = "fragment.xdl"
+                source = "fragment.xum"
                 (work/source).write_bytes((draft/source).read_bytes())
                 public = invoke(work, [compiler, source, "--emit", "ir"])
                 record.update(public=public.returncode, diagnostic=public.stderr.strip(), passed=False)

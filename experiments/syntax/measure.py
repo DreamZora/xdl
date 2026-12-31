@@ -48,7 +48,7 @@ def main():
         for variant in VARIANTS:
             totals[variant].append(elapsed[variant])
 
-    print(f"每格为有效行 / XDL 词法单元 / 编译中位数（µs）。"
+    print(f"每格为有效行 / Xumi 词法单元 / 编译中位数（µs）。"
           f"默认参数，每份预热 1 次，交错测量 {ROUNDS} 轮，种子 {SEED}。")
     print("计时含解析、展开和 RTL 生成，排除进程启动、文件读写、仿真与综合。"
           "合计耗时取每轮全部电路用时之和的中位数。\n")

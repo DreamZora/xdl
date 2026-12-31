@@ -10,7 +10,7 @@ use common::{build_case, check, decode, encode, replay, Case, Vector};
 use convert::convert;
 use serde_json::{json, Value};
 use std::{fs, time::Instant};
-use xdl::sim::{Interpreter, Orc, OrcInputs, SimulationPlan};
+use xumi::sim::{Interpreter, Orc, OrcInputs, SimulationPlan};
 
 fn interpreter(
     plan: &SimulationPlan,
@@ -125,7 +125,7 @@ fn measure(case: Case, text: &str, reverse: bool) -> Result<Value, String> {
     let mut report = json!({
         "first": if reverse { "orc" } else { "interpreter" },
         "instrumented": cfg!(feature = "profile-replay"),
-        "llvm": env!("XDL_LLVM_VERSION"),
+        "llvm": env!("XUMI_LLVM_VERSION"),
         "nodes": plan.design().nodes.len(),
         "samples": rows.len(),
         "build_ns": (built - start).as_nanos(),
@@ -172,7 +172,7 @@ mod tests {
         Case {
             images: Default::default(),
             sources: vec![format!(
-                "{}/examples/{example}/next.xdl",
+                "{}/examples/{example}/next.xum",
                 env!("CARGO_MANIFEST_DIR")
             )],
             params: [("W".to_owned(), width.into())].into(),

@@ -16,7 +16,7 @@ def run(work, *args):
 
 
 def prepare(work, compiler):
-    rtl = run(work, compiler, REG / "SampleTop.xdl", "--lib", REG / "SampleReg.xdl",
+    rtl = run(work, compiler, REG / "SampleTop.xum", "--lib", REG / "SampleReg.xum",
               "--emit", "v", "--no-source-comments")
     reg, sep, top = rtl.partition("module SampleTop(")
     if not sep or reg.count("module SampleReg(") != 1 or reg.count("if (rst)") != 1:
@@ -76,7 +76,7 @@ def check(work, order):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    cli.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     exe = cli.parse_args().compiler.resolve(strict=True)
     with TemporaryDirectory() as directory:
         work = Path(directory)

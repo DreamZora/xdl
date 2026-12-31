@@ -1,11 +1,11 @@
-"""Drive actual framed LSP requests against XDL's native structural comparison."""
+"""Drive actual framed LSP requests against Xumi's native structural comparison."""
 from pathlib import Path
 import shutil
 
 from ..editor.test_server import LspClient, span
 
 HERE = Path(__file__).resolve().parent
-LEAF = "sample_stage.xdl"
+LEAF = "sample_stage.xum"
 ORIGINAL = (HERE / "ports" / LEAF).read_text()
 PIPELINED = ORIGINAL.replace("        next sample", "        reg delayed: uint[W] = 0\n        next sample").replace(
     "drive q = sample", "next delayed = sample\n        drive q = delayed")
@@ -16,19 +16,19 @@ class Impact(LspClient):
         shutil.copytree(HERE / "ports", self.root, dirs_exist_ok=True)
         self.path = self.root / LEAF
         self.uri = self.path.as_uri()
-        self.start("--project", self.root / "xdl.toml", "--compiler-session", mode)
+        self.start("--project", self.root / "xumi.toml", "--compiler-session", mode)
         self.open(self.uri, ORIGINAL)
         self.assertEqual(self.diagnostics(self.uri, 1), [])
         return self.baseline(1)
 
     def baseline(self, version):
-        return self.request("xdl/hardwareBaseline", textDocument=dict(uri=self.uri, version=version))["baseline"]
+        return self.request("xumi/hardwareBaseline", textDocument=dict(uri=self.uri, version=version))["baseline"]
 
     def diff(self, version, pin):
-        return self.request("xdl/hardwareDiff", textDocument=dict(uri=self.uri, version=version), baseline=pin)
+        return self.request("xumi/hardwareDiff", textDocument=dict(uri=self.uri, version=version), baseline=pin)
 
     def stale(self, version, pin):
-        self.send("xdl/hardwareDiff", dict(textDocument=dict(uri=self.uri, version=version), baseline=pin), id=8)
+        self.send("xumi/hardwareDiff", dict(textDocument=dict(uri=self.uri, version=version), baseline=pin), id=8)
         packet = self.receive()
         self.assertEqual((packet["id"], packet["error"]["code"]), (8, -32801))
         self.assertNotIn("result", packet)
@@ -58,7 +58,7 @@ class Impact(LspClient):
             self.assertEqual(item["source"], str(self.path))
             self.assertEqual(item["location"]["uri"], self.uri)
             self.assertEqual(item["location"]["range"]["start"], dict(line=3, character=12))
-        self.assertNotIn("/xdl-diff-", str(report))
+        self.assertNotIn("/xumi-diff-", str(report))
         self.assertEqual(set(report["edit"]["rebuilt"]), {"readout", "sample_stage$W$7"})
         self.assertEqual(report["edit"]["reused"], ["activity$W$7"])
         self.assertEqual(self.diff(2, pin), report)
@@ -96,7 +96,7 @@ class Impact(LspClient):
 
     def test_changed_disk_inputs_and_reopened_files(self):
         pin = self.begin()
-        for name in ("activity.xdl", LEAF, "xdl.toml", "xdl.lock"):
+        for name in ("activity.xum", LEAF, "xumi.toml", "xumi.lock"):
             path = self.root / name
             text = path.read_bytes() if path.exists() else None
             path.write_bytes((text or b"") + b"\n")
@@ -126,7 +126,7 @@ class Impact(LspClient):
 
     def test_repin_after_repairing_a_closed_dependency(self):
         pin = self.begin()
-        dependency = self.root / "activity.xdl"
+        dependency = self.root / "activity.xum"
         original = dependency.read_text()
         dependency.write_text(original.replace("data !=", "ghost !="))
         self.change(self.uri, 2, {"text": ORIGINAL})
@@ -143,11 +143,11 @@ class Impact(LspClient):
 
     def test_transitive_project_and_timing_origins(self):
         shutil.copytree(HERE.parent / "logical_project/workspace", self.root, dirs_exist_ok=True)
-        self.start("--project", self.root / "xdl.toml", "--compiler-session", "persistent")
+        self.start("--project", self.root / "xumi.toml", "--compiler-session", "persistent")
         for name, old, new, kind, expected in (
-                ("normal/Add.xdl", "a +& b", "a +& a", "driver",
+                ("normal/Add.xum", "a +& b", "a +& a", "driver",
                  ["PipeAdd.carry.op.add.cell.wide", "PipeAdd.narrow.op.add.cell.wide"]),
-                ("io.xdlt", "10ns", "8ns", "clock_constraint", ["PipeAdd.clk"])):
+                ("io.xumt", "10ns", "8ns", "clock_constraint", ["PipeAdd.clk"])):
             path = self.root / name
             self.uri = path.as_uri()
             self.open(self.uri, path.read_text())
@@ -165,9 +165,9 @@ class Impact(LspClient):
         self.shutdown()
 
     def test_explicit_logical_library_and_image(self):
-        (self.root / "xdl.toml").write_text('version = 1\ntop = "play"\nsource = "play.xdl"\n'
+        (self.root / "xumi.toml").write_text('version = 1\ntop = "play"\nsource = "play.xum"\n'
                                              'library_roots = ["lib"]\n[images]\nCODE="body.hex"\n')
-        top = self.root / "play.xdl"
+        top = self.root / "play.xum"
         top.write_text("import util.bits as B\nmodule play(in clk: clock, in rst: bit, in addr: uint[2], out q: bit) {\n"
                        "  sync rising(clk) reset high(rst) {\n"
                        "    rom table: uint[8] depth 3 init CODE\n"
@@ -176,12 +176,12 @@ class Impact(LspClient):
         (self.root / "body.hex").write_text("00\n01\n02\n")
         lib = self.root / "lib/util"
         lib.mkdir(parents=True)
-        (lib / "bits.xdl").write_text('library bits { export pick from "pick.xdl" }')
-        leaf = lib / "pick.xdl"
+        (lib / "bits.xum").write_text('library bits { export pick from "pick.xum" }')
+        leaf = lib / "pick.xum"
         code = "module pick(in word:uint[8],out q:bit){drive q=bit_at(word,0)}"
         leaf.write_text(code)
         self.uri = leaf.as_uri()
-        self.start("--project", self.root / "xdl.toml")
+        self.start("--project", self.root / "xumi.toml")
         self.open(self.uri, code)
         self.assertEqual(self.diagnostics(self.uri, 1), [])
         pin = self.baseline(1)

@@ -36,7 +36,7 @@ Python 3.10+。`--quick` 只核对片段并重放新电路的解释器。完整�
 python3 -m unittest experiments.round1.indices.test_indices
 python3 -m experiments.round1.indices.cost
 cargo build --release --locked
-python3 -m experiments.round1.indices --compiler target/release/xdl --quick
+python3 -m experiments.round1.indices --compiler target/release/xumi --quick
 cargo build --release --locked --features llvm-orc --target-dir target/idx-orc
-python3 -m experiments.round1.indices --compiler target/release/xdl --orc target/idx-orc/release/xdl
+python3 -m experiments.round1.indices --compiler target/release/xumi --orc target/idx-orc/release/xumi
 ```

@@ -22,7 +22,7 @@ from ..stage22.project import definition
 from . import HERE, STD, fingerprint
 
 SOURCE = LIB / "trial/XStored.xdl"
-SLOT = (HERE / "Slot.xdl").read_text()
+SLOT = (HERE / "Slot.xum").read_text()
 ANSWERS = ROUND4 / "answers"
 WIDTHS = (1, 7, 8, 16)
 
@@ -232,7 +232,7 @@ def holdout(work, programs):
 
 
 def drafts(work, programs):
-    prior = material("queue-lib")["Stored.xdl"]
+    prior = material("queue-lib")["Stored.xum"]
     check_identity(prior)
     (work / "Stored.xdl").write_text(prior)
     result = {}

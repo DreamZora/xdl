@@ -2,7 +2,7 @@
 
 **保留逐引脚验收和显式 XDL。** B 的完成保持检查误报了合法脉冲。外部策略能计量字节，仍会漏掉无效期泄漏。C 的三个普通 XDL 组件首次都能迁移，顶层代码行数没有减少。保留弹性级做可选库试验，单处整字使能继续直写。本题不建议新增语言机制。
 
-[冻结目录与独立性声明](PROTOCOL.md) → [题面与预登记首差](CASE.md) → [显式电路](Batch.xdl)和[独立参考](oracle.py) → [首次接触记录](FIRST.md) → [回归归档](results.json)。接触候选前发现预登记的许可故障相位写晚了，原题面保留。候选和刺激未随结果修改。其余背景见[第二轮保留任务](../../../docs/round2-protocol.md#保留任务)与[四轮验证条件](../../../docs/circuit-validation.md#四轮验证与收录条件)。
+[冻结目录与独立性声明](PROTOCOL.md) → [题面与预登记首差](CASE.md) → [显式电路](Batch.xum)和[独立参考](oracle.py) → [首次接触记录](FIRST.md) → [回归归档](results.json)。接触候选前发现预登记的许可故障相位写晚了，原题面保留。候选和刺激未随结果修改。其余背景见[第二轮保留任务](../../../docs/round2-protocol.md#保留任务)与[四轮验证条件](../../../docs/circuit-validation.md#四轮验证与收录条件)。
 
 ## 观察点
 
@@ -73,9 +73,9 @@ python3 -m unittest discover -s experiments/round3/batches -t .
 python3 -m experiments.round3.batches.stats
 cargo build --locked --release --target-dir target/round3-batches
 cargo build --locked --release --features llvm-orc --target-dir target/round3-batches-orc
-python3 -m experiments.round3.batches --compiler target/round3-batches/release/xdl --quick
-python3 -m experiments.round3.batches --compiler target/round3-batches/release/xdl \
-  --orc target/round3-batches-orc/release/xdl --jobs 4 \
+python3 -m experiments.round3.batches --compiler target/round3-batches/release/xumi --quick
+python3 -m experiments.round3.batches --compiler target/round3-batches/release/xumi \
+  --orc target/round3-batches-orc/release/xumi --jobs 4 \
   --json target/batches.json --cost target/batches-cost.json
 python3 -m experiments.round3.batches.stats target/batches-cost.json
 ```

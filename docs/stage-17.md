@@ -12,11 +12,11 @@
 
 | 原工程 | 拍数 | 输出引脚组／位 | 在工程内保留什么 | 工程清单内增／删行 |
 | --- | ---: | ---: | --- | ---: |
-| [两源 UART](../experiments/stage17/trial/RoundRobinTx.xdl) | 4,104 | 7／14 | 双源各自排队，改由 XRoundRobin 决定授权与锁定。保留原发送队列、DIV=3 和帧中复位 | 1／21 |
-| [N3 卷积](../experiments/stage17/trial/Quant.xdl) | 6,770 | 20／843 | XExtend 把 32 位符号扩至 34 位，XNarrow 将取偶后的 26 位饱和到 8 位。偏置、乘 3、尾块和写回仍在工程。含三层完整输入和两次中断 | 4／7 |
-| [四点 FFT](../experiments/stage17/trial/Butterfly8.xdl) | 1,610 | 4／67 | 八个蝶形各用两份 XExtend 和两份 XNarrow。保留阶段缩放、[9 位进位与取偶](../experiments/stage17/trial/Narrow8.xdl) | 7／8 |
-| [包网络](../experiments/stage17/trial/Fabric.xdl) | 296 | 5／42 | 直接换入四个 XStored。传输由有效位控制，三个空出口逐个归零。保留带寄存的两级仲裁 | 16／29 |
-| [变长帧](../experiments/stage17/trial/BufferedRle.xdl) | 4,103 | 5／19 | 深度 3 的 XFifo 存放完整 17 位记录。保留记录封口和帧边界策略 | 1／29 |
+| [两源 UART](../experiments/stage17/trial/RoundRobinTx.xum) | 4,104 | 7／14 | 双源各自排队，改由 XRoundRobin 决定授权与锁定。保留原发送队列、DIV=3 和帧中复位 | 1／21 |
+| [N3 卷积](../experiments/stage17/trial/Quant.xum) | 6,770 | 20／843 | XExtend 把 32 位符号扩至 34 位，XNarrow 将取偶后的 26 位饱和到 8 位。偏置、乘 3、尾块和写回仍在工程。含三层完整输入和两次中断 | 4／7 |
+| [四点 FFT](../experiments/stage17/trial/Butterfly8.xum) | 1,610 | 4／67 | 八个蝶形各用两份 XExtend 和两份 XNarrow。保留阶段缩放、[9 位进位与取偶](../experiments/stage17/trial/Narrow8.xum) | 7／8 |
+| [包网络](../experiments/stage17/trial/Fabric.xum) | 296 | 5／42 | 直接换入四个 XStored。传输由有效位控制，三个空出口逐个归零。保留带寄存的两级仲裁 | 16／29 |
+| [变长帧](../experiments/stage17/trial/BufferedRle.xum) | 4,103 | 5／19 | 深度 3 的 XFifo 存放完整 17 位记录。保留记录封口和帧边界策略 | 1／29 |
 
 按物理行计入空行、注释和退出清单的依赖。共改六个文件，加 29 行，移出 94 行，其中原有通用 FIFO 已是共享依赖，占 28 行。其余工程源码净减 37 行。五个试用模块去重后共 90 行，若所有依赖都随这组工程交付，合计反增 25 行。双源仲裁与队列主要改变依赖来源。卷积和 FFT 共同去掉了两套截断与饱和判断，修改数值策略仍须分别验证。没有测量个人编辑时间。
 
@@ -34,7 +34,7 @@
 | 网络 | 固定优先，第 2 拍 taken 2→1 | 暴露空槽旧字，第 6 拍 item1 0→1041，此时 present=1，只有出口 0 有效 |
 | 变长帧 | 受阻仍出队，第 5 拍 valid_out 1→0 | 相邻同值帧合并，第 4,078 拍 ready_in 0→1 |
 
-[12b 的静态依赖追踪](../xdl_tools/trace)读取真实 E_MISMATCH、IR 和 netmap。改写前后十个修改位置都出现在各自候选列表。卷积截断例的差异掩码为 `0x3d`，追到 `Conv.back.convert.clipper.saturated`。查询共返回 2,197 行，遇到存储器和三拍历史边界。列表保留可能依赖，重复实例会同时出现，不能据此唯一确定故障实例或写入历史。
+[12b 的静态依赖追踪](../xumi_tools/trace)读取真实 E_MISMATCH、IR 和 netmap。改写前后十个修改位置都出现在各自候选列表。卷积截断例的差异掩码为 `0x3d`，追到 `Conv.back.convert.clipper.saturated`。查询共返回 2,197 行，遇到存储器和三拍历史边界。列表保留可能依赖，重复实例会同时出现，不能据此唯一确定故障实例或写入历史。
 
 ## 综合规模
 
@@ -48,7 +48,7 @@
 | 网络 | 226→214 | 226→214 | 226→214 | 226→214 | 各 80 |
 | 变长帧 | 413→413 | 413→413 | 413→413 | 401→401 | 93、93、93、91 |
 
-**FFT 保留原来的专用 9→8 位削顶更省单元。** 事后额外做了 SV 的两项独立替换，每种组合在综合前后重放全部 1,610 拍。只换 XExtend 仍为 1,816 个，单元种类和数量均不变。只换 XNarrow 和同时替换均为 1,864 个，分别多 16 个 AND、16 个 NOT、32 个 OR，少 16 个 XOR。原例只需比较两个符号位，[试用实现](../experiments/stdlib/trial/XNarrow.xdl)适配任意被丢弃的高位。相同实现用于 26→8 位卷积时，四种路径反而节省 57～60 个单元。因此保留独立选择，不批量改写旧工程。
+**FFT 保留原来的专用 9→8 位削顶更省单元。** 事后额外做了 SV 的两项独立替换，每种组合在综合前后重放全部 1,610 拍。只换 XExtend 仍为 1,816 个，单元种类和数量均不变。只换 XNarrow 和同时替换均为 1,864 个，分别多 16 个 AND、16 个 NOT、32 个 OR，少 16 个 XOR。原例只需比较两个符号位，[试用实现](../experiments/stdlib/trial/XNarrow.xum)适配任意被丢弃的高位。相同实现用于 26→8 位卷积时，四种路径反而节省 57～60 个单元。因此保留独立选择，不批量改写旧工程。
 
 ## 多域系统单列
 

@@ -13,7 +13,7 @@ from experiments.stage92.delay import Case
 HERE = Path(__file__).resolve().parent
 # Number of zones, duration width, request and receipt depth.
 CONFIGS = ((8, 5, 2), (3, 2, 4), (35, 7, 8))
-FILES = ("station.xdl", "zone_row.xdl", "lane.xdl", "countdown.xdl", "indicator.xdl")
+FILES = ("station.xum", "zone_row.xum", "lane.xum", "countdown.xum", "indicator.xum")
 
 
 def pins(n, w):

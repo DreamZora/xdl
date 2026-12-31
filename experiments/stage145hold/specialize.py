@@ -7,7 +7,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def concrete():
-    source = (HERE / "generic/calibrate.xdl").read_text()
+    source = (HERE / "generic/calibrate.xum").read_text()
     source = edit(source, """    fn product[A: type(int), B: type(int)](x: A, k: B) -> auto {
         return mul(x, k)
     }""", """    fn product_u(x: uint[W], k: uint[G]) -> uint[P] {

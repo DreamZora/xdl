@@ -5,9 +5,9 @@
 ```sh
 cargo build --locked --release
 python3 -m unittest discover -s experiments/stage8b/system_hw -t .
-python3 -m experiments.stage8b.system_hw --compiler target/release/xdl \
+python3 -m experiments.stage8b.system_hw --compiler target/release/xumi \
   --only r4c/basic --target rtlil
-python3 -m experiments.stage8b.system_hw --compiler target/release/xdl --jobs 4 \
+python3 -m experiments.stage8b.system_hw --compiler target/release/xumi --jobs 4 \
   --json target/storage-system-hw.json --cost target/storage-system-cost.json
 ```
 
@@ -27,7 +27,7 @@ python3 -m experiments.stage8b.system_hw --compiler target/release/xdl --jobs 4 
 ```sh
 python3 -m experiments.stage8b.system_hw --check docs/measurements/storage-system-hw.json
 python3 -m experiments.stage8b.system_hw --check docs/measurements/storage-system-hw.json \
-  --compiler target/release/xdl
+  --compiler target/release/xumi
 ```
 
 覆盖为固定固件与确定刺激的逐拍对照。每个格式的综合前后分别计数，不能将总拍数当作独立输入规模。器件存储映射、实际频率、面积、时序收敛和任意输入的形式等价均在此实验范围之外。

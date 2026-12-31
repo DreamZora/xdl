@@ -75,21 +75,21 @@ class Edits(unittest.TestCase):
                 self.assertEqual(broken, ("error", case.sources[0],
                                           body[2].replace(inverted, "!missing_pin"), None))
                 self.assertEqual(repair, ("repair", case.sources[0], body[2], set()))
-                marker = f"xdl:{moved[1]}:{line}:8"
+                marker = f"xumi:{moved[1]}:{line}:8"
                 self.assertEqual(compare("comment", moved[1], "old", [marker], [marker],
                                          moved[2]), marker)
-                stale = f"xdl:{moved[1]}:{line-1}:8"
+                stale = f"xumi:{moved[1]}:{line-1}:8"
                 with self.assertRaisesRegex(ValueError, "stale source"):
                     compare("comment", moved[1], "old", [stale], [stale], moved[2])
 
     def test_failed_edit_requires_exact_source_and_no_artifact(self):
         text = "module\n  !missing_pin"
-        row = dict(ok=False, error="f.xdl:2:4: E_NAME: unknown missing_pin")
-        check(row, None, None, "f.xdl", text)
+        row = dict(ok=False, error="f.xum:2:4: E_NAME: unknown missing_pin")
+        check(row, None, None, "f.xum", text)
         for bad in (dict(sv="old"), dict(ok=True), dict(error="E_NAME: missing_pin"),
                     dict(error=row["error"].replace(":4:", ":3:"))):
             with self.assertRaises(ValueError):
-                check(row | bad, None, None, "f.xdl", text)
+                check(row | bad, None, None, "f.xum", text)
 
     def test_healed_session_must_reuse_prior_success(self):
         case = next(c for c in workloads() if c.name == "uart")

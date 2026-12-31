@@ -53,7 +53,7 @@ class TypeAudit(unittest.TestCase):
         self.assertEqual({key for key, v in edits.items() if v.get("ok")}, {"skipped", "zero_trip"})
         self.assertEqual(sum("code" in edit for edit in edits.values()), 23)
         for name, top, _, old, new, code, token in check.edits():
-            source = (check.HERE / (top + ".xdl")).read_text()
+            source = check.original(top + ".xdl").decode()
             self.assertIn(old, source)
             if code is None:
                 continue

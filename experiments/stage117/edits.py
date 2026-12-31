@@ -18,7 +18,7 @@ from .__main__ import HERE, STD, build
 
 
 def replay(compiler, work, root):
-    family = "std" if (root / "std/flow.xdl").is_file() else "trial"
+    family = "std" if (root / "std/flow.xum").is_file() else "trial"
     roots = ["lib"] if family == "std" else ["lib", str(STD)]
     copytree(root, work / "lib")
     initial, _ = dispatch(8, 5)
@@ -56,7 +56,7 @@ def replay(compiler, work, root):
             ("join", "valid & ready_out", "ready_out & valid", "$A$9$B$5"),
             ("merge", "valid_a | valid_b", "valid_b | valid_a", "$W$8"),
         ):
-            leaf = work / "lib" / family / f"{module}.xdl"
+            leaf = work / "lib" / family / f"{module}.xum"
             original = leaf.read_text()
             leaf.write_text(edit(original, left, right))
             change(module)

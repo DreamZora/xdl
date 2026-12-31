@@ -19,7 +19,7 @@ SOURCES = dict(slot='noc/Slot', uart='fifo2/next', rle='storage/fifo',
 CALLERS = dict(slot=('noc/Fabric', 'noc/Merge'), uart=('uart/UartTx',),
                rle=('rle_fifo/BufferedRle', 'rle/Rle'), fft=('fft/Fft4', 'fft/Butterfly8'),
                conv=('conv/Writeback',), pair=('fft/Fft4',))
-TRIAL = 'experiments/stdlib'
+TRIAL = HISTORY / 'experiments/stdlib'
 REJECT = {
     ('slot', 'raw'): 'E_MISMATCH: sample 3 phase=after signal=packet expected=0 actual=1445',
     ('conv', 'narrow'): 'E_CONSTRAINT: W <= 13 failed (26 <= 13)',

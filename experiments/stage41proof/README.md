@@ -2,7 +2,7 @@
 
 ## 事前约定
 
-按 [41b 计划](../stage41b/README.md)验收[候选分派器](../stage41b/Dispatch.xdl)。先对照 [40b](../stage40b/README.md) 原始输入和逐笔判据。两拍、三拍分别查全部可见引脚、解释器及四格式综合前后。保留原有三个故障和首差，比较吞吐、状态、清空和停顿。同一配置的证明与回放必须使用相同的直接网表。
+按 [41b 计划](../stage41b/README.md)验收[候选分派器](../stage41b/Dispatch.xum)。先对照 [40b](../stage40b/README.md) 原始输入和逐笔判据。两拍、三拍分别查全部可见引脚、解释器及四格式综合前后。保留原有三个故障和首差，比较吞吐、状态、清空和停顿。同一配置的证明与回放必须使用相同的直接网表。
 
 再独立检验实际字级与直接门级 RTLIL 的队列状态转移。每拍中，可见的返回项视作存储队列末尾附加的一项。若本拍交付，删掉该队首，剩余项全部保存。不使用候选的逐槽使能算法推导写入位置。取消或复位时屏蔽所有输出并清空控制状态。
 
@@ -16,11 +16,11 @@
 ```sh
 set -eu
 python3 -m unittest discover -s experiments/stage41proof -t .
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 log=$(mktemp)
-python3 -m experiments.stage41proof.hardware --compiler target/release/xdl --jobs 2 --compare > "$log"
+python3 -m experiments.stage41proof.hardware --compiler target/release/xumi --jobs 2 --compare > "$log"
 cat "$log"
-python3 -m experiments.stage41proof "$(head -1 "$log")" --compiler target/release/xdl --compare
+python3 -m experiments.stage41proof "$(head -1 "$log")" --compiler target/release/xumi --compare
 ```
 
 [硬件检查](hardware.py)第一行报告本轮目录。第二个程序读取同一目录的实际产物，复查工具与网表身份后，在子目录保存独立的 Yosys 脚本、转换前连线和完整 SAT 日志。见[报告](../../docs/stage-41proof.md)。离线核对摘要不计作重新运行 SAT。

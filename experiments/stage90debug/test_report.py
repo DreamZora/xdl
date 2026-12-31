@@ -4,11 +4,15 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.project import digest
-from ..stage86projects import LEAF, oracle
+from xumi_tools.project import digest
+from ..stage86projects import oracle
+from ..stage86projects.frozen import LEAF, WORKSPACE
 from ..stage86projects import HERE as CAPTURE
-from . import HERE, PACK, TOP, fixture
+from . import HERE, fixture
 from .snapshot import fingerprint
+
+
+TOP, PACK = "Capture.xdl", "Pack.xdl"
 
 
 class Archive(unittest.TestCase):
@@ -20,7 +24,7 @@ class Archive(unittest.TestCase):
         r = self.data
         with TemporaryDirectory() as directory:
             root = Path(directory)
-            fixture(root)
+            fixture(root, workspace=WORKSPACE, manifest_name="xdl.toml", top_name=TOP, pack=PACK)
             files = {str(p.relative_to(root)): digest(p) for p in root.rglob("*.xdl")}
             self.assertEqual(files, r["initial"]["sources"])
             self.assertEqual(digest(root/"xdl.lock"), r["initial"]["lock"])

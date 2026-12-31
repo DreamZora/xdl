@@ -1,1 +1,1 @@
-"""Independent checks of XDL's two-state interpreter."""
+"""Independent checks of Xumi's two-state interpreter."""

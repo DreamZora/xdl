@@ -1,4 +1,4 @@
-"""Run both XDL paths in fresh directories and preserve the raw OpenSTA views."""
+"""Run both Xumi paths in fresh directories and preserve the raw OpenSTA views."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -15,11 +15,11 @@ HERE = Path(__file__).resolve().parent
 
 
 def rejection(work, compiler):
-    shutil.copyfile(HERE/"duplicate.xdlt", work/"duplicate.xdlt")
-    result = invoke(work, [compiler, "PipeAdd.xdl", "--timing", "p10.xdlt", "--timing", "ports.xdlt",
-                           "--timing", "duplicate.xdlt", "--emit", "timing"])
+    shutil.copyfile(HERE/"duplicate.xumt", work/"duplicate.xumt")
+    result = invoke(work, [compiler, "PipeAdd.xum", "--timing", "p10.xumt", "--timing", "ports.xumt",
+                           "--timing", "duplicate.xumt", "--emit", "timing"])
     if (result.returncode != 1 or result.stdout or not all(k in result.stderr for k in
-            ("E_TIMING_CONFLICT: PipeAdd.lhs", "rising(clk)", "falling(clk)", "duplicate.xdlt:2:5"))):
+            ("E_TIMING_CONFLICT: PipeAdd.lhs", "rising(clk)", "falling(clk)", "duplicate.xumt:2:5"))):
         raise ValueError(f"unexpected dual-edge Timing IR response: {result.stderr}")
     return result.stderr.strip()
 
@@ -43,7 +43,7 @@ set_bus_skew 1.0 -from [all_registers -output_pins] -to [get_ports {sum[*]}]
 
 
 def execute(root, compiler, libs):
-    tools = dict(xdl=digest(compiler), sta=version("sta", "-version"), yosys=version("yosys", "-V"),
+    tools = dict(xumi=digest(compiler), sta=version("sta", "-version"), yosys=version("yosys", "-V"),
                  iverilog=version("iverilog", "-V"), version=version(compiler, "--version"))
     work, target, inputs, metadata = prepare(root/"project", compiler)
     if tools["sta"] != target.toolchain.config["sta_version"]:
@@ -80,6 +80,6 @@ def execute(root, compiler, libs):
         if digest(folder/"mapped.v") != mapping["netlist"] or digest(folder/"map.lib") != report["liberty"]:
             raise ValueError("netlist or Liberty changed during analysis")
         report[fmt] = dict(mapping=mapping, native=native(folder), artifacts=cases)
-    if digest(compiler) != tools["xdl"]:
+    if digest(compiler) != tools["xumi"]:
         raise ValueError("compiler changed")
     return report

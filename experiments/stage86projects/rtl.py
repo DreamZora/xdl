@@ -1,7 +1,7 @@
 """Independent dual RTL replay at the public interface."""
 import subprocess
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 
 
 def replay(root, artifacts, rows, ivl):

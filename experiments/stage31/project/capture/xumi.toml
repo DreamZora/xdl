@@ -1,0 +1,10 @@
+version = 1
+top = "Capture"
+source = "Capture.xum"
+
+[package]
+name = "capture"
+version = "1.0.0"
+
+[libraries]
+"sample.codec" = "../codec/entry.xum"

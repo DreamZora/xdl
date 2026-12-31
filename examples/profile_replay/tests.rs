@@ -1,12 +1,12 @@
 use super::*;
 use std::collections::BTreeMap;
-use xdl::sim::Values;
+use xumi::sim::Values;
 
 fn fixture(name: &str, width: u32) -> Case {
     Case {
         images: Default::default(),
         sources: vec![format!(
-            "{}/examples/{name}/next.xdl",
+            "{}/examples/{name}/next.xum",
             env!("CARGO_MANIFEST_DIR")
         )],
         params: BTreeMap::from([("W".to_string(), width.into())]),
@@ -61,9 +61,9 @@ fn full_width_input_expectation_and_wire_output() {
         measure(fixture("adder", 128), zero).unwrap()["arithmetic"],
         "biguint"
     );
-    let design = xdl::compile(
-        "input.xdl",
-        include_str!("../adder/next.xdl"),
+    let design = xumi::compile(
+        "input.xum",
+        include_str!("../adder/next.xum"),
         &fixture("adder", 65).params,
     )
     .unwrap();
@@ -105,9 +105,9 @@ fn malformed_or_unchecked_streams_are_rejected() {
 
 #[test]
 fn retained_slots_match_all_rows_and_report_the_earliest_bad_phase() {
-    let design = xdl::compile(
-        "input.xdl",
-        include_str!("../counter/next.xdl"),
+    let design = xumi::compile(
+        "input.xum",
+        include_str!("../counter/next.xum"),
         &fixture("counter", 4).params,
     )
     .unwrap();

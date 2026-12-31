@@ -54,7 +54,7 @@ def advice(diagnostic):
     return None
 
 def rejection(result, source):
-    match = re.fullmatch(r"input.xdl:(\d+):(\d+): (E_\w+): (.+) \(end column (\d+)\)\n",
+    match = re.fullmatch(r"input.xum:(\d+):(\d+): (E_\w+): (.+) \(end column (\d+)\)\n",
                          result.stderr)
     if result.returncode != 1 or result.stdout or not match:
         raise ValueError(f"expected located rejection, got {result.stderr[:320]}")
@@ -68,8 +68,8 @@ def compare(work, original, candidate):
     results = {}
     for name, binding, code, token in CASES:
         source = probe(binding)
-        (work / "input.xdl").write_text(source)
-        args = ["input.xdl", "--emit", "ir"]
+        (work / "input.xum").write_text(source)
+        args = ["input.xum", "--emit", "ir"]
         previous = rejection(invoke(work, [original, *args]), source)
         item = dict(binding=binding, original=previous, hint=advice(previous))
         result = invoke(work, [candidate, *args])

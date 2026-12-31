@@ -1,4 +1,4 @@
-"""Resolve top-level clock intent and locate named XDL stages through real Q pins."""
+"""Resolve top-level clock intent and locate named Xumi stages through real Q pins."""
 
 from ..timing.common import fs, identifier, ns, require
 from ..timing.sg13g2 import GATES, INVERTER, REGISTER
@@ -14,7 +14,7 @@ def clocks(meta, spec):
             "E_RELATION", f"wrong fields: {spec}")
     source, target = identifier(spec["source"]), identifier(spec["target"])
     timing = meta["timing"]
-    require(timing["format"] == "xdl-timing-v1" and timing["instance"] == meta["top"] and timing["level"] == "L0"
+    require(timing["format"] == "xumi-timing-v1" and timing["instance"] == meta["top"] and timing["level"] == "L0"
             and timing["scenario"] == "default" and timing["clock_relations"] == "unverified"
             and timing["sta"] == "not_run" and not timing["exceptions"] and not timing["io_budgets"],
             "E_TIMING", "expected default L0 clock declarations without exceptions or I/O budgets")
@@ -139,8 +139,8 @@ def board(top, module, spec):
     ports = module["ports"]
     reserved = {"dut"}
     if generated:
-        reserved.update({"xdl_div_reset_n", "xdl_feedback", "feedback", "divider"})
-    require(not reserved.intersection(ports) and top != "XdlClockBoard", "E_BOARD", "wrapper name conflict")
+        reserved.update({"xumi_div_reset_n", "xumi_feedback", "feedback", "divider"})
+    require(not reserved.intersection(ports) and top != "XumiClockBoard", "E_BOARD", "wrapper name conflict")
     external = [identifier(name) for name in ports if not generated or name != target]
     declarations = []
     for name in external:
@@ -149,15 +149,15 @@ def board(top, module, spec):
         shape = f"[{width-1}:0] " if width > 1 else ""
         declarations.append(f"  {entry['direction']} {shape}{name};")
     if generated:
-        external.append("xdl_div_reset_n")
+        external.append("xumi_div_reset_n")
         declarations.extend([
-            "  input xdl_div_reset_n;",
-            f"  wire {target}, xdl_feedback;",
-            f"  {INVERTER} feedback(.A({target}), .Y(xdl_feedback));",
-            f"  {DFF} divider(.CLK({source}), .RESET_B(xdl_div_reset_n), .D(xdl_feedback), .Q({target}));",
+            "  input xumi_div_reset_n;",
+            f"  wire {target}, xumi_feedback;",
+            f"  {INVERTER} feedback(.A({target}), .Y(xumi_feedback));",
+            f"  {DFF} divider(.CLK({source}), .RESET_B(xumi_div_reset_n), .D(xumi_feedback), .Q({target}));",
         ])
     links = ", ".join(f".{name}({name})" for name in ports)
-    return "\n".join([f"module XdlClockBoard({', '.join(external)});", *declarations,
+    return "\n".join([f"module XumiClockBoard({', '.join(external)});", *declarations,
                       f"  {identifier(top)} dut({links});", "endmodule", ""])
 
 
@@ -171,12 +171,12 @@ def verify_board(wrapper, top, ports, spec):
         require(cells.keys() == {"dut"} and pins.keys() == external.keys(), "E_BOARD", "expected direct inputs")
         return
     require(cells.keys() == {"dut", "feedback", "divider"}
-            and external.keys() == (ports.keys() - {spec["target"]}) | {"xdl_div_reset_n"},
+            and external.keys() == (ports.keys() - {spec["target"]}) | {"xumi_div_reset_n"},
             "E_BOARD", "unexpected wrapper ports")
     divider, inv = cells["divider"], cells["feedback"]
     d, f = divider["connections"], inv["connections"]
     require(divider["type"] == DFF and inv["type"] == INVERTER
             and d["Q"] == f["A"] == pins[spec["target"]] and d["D"] == f["Y"]
-            and d["CLK"] == external[spec["source"]] and d["RESET_B"] == external["xdl_div_reset_n"]
+            and d["CLK"] == external[spec["source"]] and d["RESET_B"] == external["xumi_div_reset_n"]
             and len({d[p][0] for p in ("Q", "D", "CLK", "RESET_B")}) == 4,
             "E_BOARD", "wrong divider, source, reset or feedback")

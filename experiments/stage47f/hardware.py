@@ -7,8 +7,8 @@ from pathlib import Path
 import shutil
 from tempfile import mkdtemp
 
-from xdl_tools.project import build, digest, encoded
-from xdl_tools.resources.synthesis import mapped_counts
+from xumi_tools.project import build, digest, encoded
+from xumi_tools.resources.synthesis import mapped_counts
 from ..stage7a.runner import check_hierarchy, check_ports
 from ..stage8a.small import check_cells
 from ..stage11.flow import MANIFEST, resolve, tools
@@ -166,7 +166,7 @@ def main():
     from .route import route
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--jobs", type=int, choices=range(1, 9), default=2)
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
@@ -186,7 +186,7 @@ def main():
         graph = export(work, compiler, mode)
         trace = rows(mode)
         result = dict(samples=len(trace)*2-1, oracle=digest(work/"rows.jsonl"),
-                      lock=digest(work/"xdl.lock"), netmap=digest(work/"map.json"), formats={})
+                      lock=digest(work/"xumi.lock"), netmap=digest(work/"map.json"), formats={})
         for fmt in READ:
             sub = work/fmt
             record = generic(sub, fmt, graph, trace)

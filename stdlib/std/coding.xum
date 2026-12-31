@@ -1,0 +1,9 @@
+library coding {
+    export mux from "mux.xum"
+    export one_hot_decode from "one_hot_decode.xum"
+    export binary_to_gray from "binary_to_gray.xum"
+    export gray_to_binary from "gray_to_binary.xum"
+    export pop_count from "pop_count.xum"
+    export priority_encoder from "priority_encoder.xum"
+    private index_valid from "index_valid.xum"
+}

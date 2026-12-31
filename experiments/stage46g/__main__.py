@@ -50,7 +50,7 @@ def collect(binary, jit, quick, jobs):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    cli.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     cli.add_argument("--orc", type=Path)
     cli.add_argument("--jobs", type=int, default=3)
     cli.add_argument("--quick", action="store_true", help="skip hardware tools")

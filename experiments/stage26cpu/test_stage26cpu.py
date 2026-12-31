@@ -45,7 +45,7 @@ class Migration(TestCase):
                 paths[mode] = set(b.args[2:-4:2])
             self.assertEqual(len(paths["off"] & paths["handoff"]), 6)
             self.assertIn("import soc.cpu.ops as Ops",
-                          (work/"source/lib/soc/cpu/core/PipeCore32.xdl").read_text())
+                          (work/"source/lib/soc/cpu/core/PipeCore32.xum").read_text())
         self.assertEqual(digest(project.IMAGE), project.SHA)
 
     def test_reject_private_dependency(self):
@@ -53,8 +53,8 @@ class Migration(TestCase):
             project.qualify("DmaSoc", "inst line = CacheLine()")
 
     def test_metadata_does_not_mask_logic(self):
-        left = '  attribute \\src "Decode32.xdl:2.8-2.16"\nmodule \\Decode32'
-        right = '  attribute \\src "lib/moved.xdl:4.8-4.16"\nmodule \\soc$cpu$ops$$Decode32'
+        left = '  attribute \\src "Decode32.xum:2.8-2.16"\nmodule \\Decode32'
+        right = '  attribute \\src "lib/moved.xum:4.8-4.16"\nmodule \\soc$cpu$ops$$Decode32'
         self.assertEqual(verify.canonical(left), verify.canonical(right))
         self.assertNotEqual(verify.canonical(left), verify.canonical(right+"\n  wire width 1 \\q"))
 

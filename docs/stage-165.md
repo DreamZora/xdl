@@ -4,14 +4,14 @@
 
 ## 现在可以怎样改电路
 
-- 不确定一个构造怎样写时，运行 [`xdl explain`](stage-157.md)。`xdl explain concat` 会给出使用 `cat` 的完整电路。记录与数组的位序可以直接试：
+- 不确定一个构造怎样写时，运行 [`xumi explain`](stage-157.md)。`xumi explain concat` 会给出使用 `cat` 的完整电路。记录与数组的位序可以直接试：
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 w=$(mktemp -d)
-"$x" explain unpack > "$w/layout.xdl"
+"$x" explain unpack > "$w/layout.xum"
 echo '{"inputs":{"raw":13},"expect":{"first_field":3,"first_item":1,"from_record":13,"from_array":13}}' | \
-  "$x" "$w/layout.xdl" --sim -
+  "$x" "$w/layout.xum" --sim -
 ```
 
 - 有一份具体失败输入时，用[精简报告](stage-160.md)找第一个错误引脚，再按[实测轨迹](stage-161.md)追踪哪条分支、哪个写沿提供了它。区分看见错值和知道为什么错。

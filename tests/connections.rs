@@ -1,7 +1,7 @@
 //! Only cycles of combinational drivers are illegal. Registers break the path.
 use std::collections::BTreeMap;
-use xdl::project::Project;
-use xdl::sim::{EventInterpreter, Interpreter, Values};
+use xumi::project::Project;
+use xumi::sim::{EventInterpreter, Interpreter, Values};
 
 fn pins(values: &[(&str, u32)]) -> Values {
     values
@@ -30,9 +30,9 @@ fn independent_ports_allow_a_bidirectional_pair_in_either_order() {
           drive n=a.q
         }}"
         );
-        let files = BTreeMap::from([("lane.xdl".into(), LANE.into()), ("t.xdl".into(), top)]);
+        let files = BTreeMap::from([("lane.xum".into(), LANE.into()), ("t.xum".into(), top)]);
         let built = Project::default()
-            .build(&files, "t.xdl", &Default::default())
+            .build(&files, "t.xum", &Default::default())
             .unwrap();
         let d = built.simulation_design().unwrap();
         let mut sim = Interpreter::new(&d).unwrap();
@@ -95,7 +95,7 @@ fn loops_even_on_unused_pins_are_rejected_but_later_lets_are_still_hidden() {
     ] {
         let files = BTreeMap::from([
             (
-                "t.xdl".into(),
+                "t.xum".into(),
                 format!(
                     "module T(in x:bit,out y:bit){{
                 inst a=Lane(a={input},b=x)
@@ -105,15 +105,15 @@ fn loops_even_on_unused_pins_are_rejected_but_later_lets_are_still_hidden() {
             }}"
                 ),
             ),
-            ("lane.xdl".into(), LANE.into()),
+            ("lane.xum".into(), LANE.into()),
         ]);
         let err = Project::default()
-            .build(&files, "t.xdl", &Default::default())
+            .build(&files, "t.xum", &Default::default())
             .unwrap_err();
         assert_eq!(err.code, code, "{err:?}");
         if code == "E_COMB_LOOP" {
-            assert_eq!(err.source.as_deref(), Some("t.xdl"));
-            for part in ["T.a.p", "T.a.a", "lane.xdl:"] {
+            assert_eq!(err.source.as_deref(), Some("t.xum"));
+            for part in ["T.a.p", "T.a.a", "lane.xum:"] {
                 assert!(err.message.contains(part), "{err:?}");
             }
         }

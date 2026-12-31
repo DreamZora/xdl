@@ -10,9 +10,9 @@
 
 | 候选 | 配置数 | 解释器、四格式综合前后每路样本 | ORC 实际执行样本 |
 | --- | ---: | ---: | ---: |
-| [静态移位与重复](../experiments/stage48hw/Fixed.xdl) | 10 | 122 | 98 |
-| [动态移位](../experiments/stage48hw/Distance.xdl) | 16 | 1180 | 916 |
-| [多位复制](../experiments/stage48hw/Copies.xdl) | 4 | 44 | 32 |
+| [静态移位与重复](../experiments/stage48hw/Fixed.xum) | 10 | 122 | 98 |
+| [动态移位](../experiments/stage48hw/Distance.xum) | 16 | 1180 | 916 |
+| [多位复制](../experiments/stage48hw/Copies.xum) | 4 | 44 | 32 |
 | 合计 | 30 | 1346 | 1046 |
 
 - W 为 1～5 时穷举所有字和各档全部距离编码。K 取 `bits(W)`，在 W 为 1、3 时增测更宽一档以表达 W+1。W 为 17、32、64、65、129 时用边界字和固定种子抽样。静态距离包含 0、1、W−1、W、W+1 和 2 的 128 次方加 1。
@@ -22,7 +22,7 @@
 
 ## 组合成本
 
-[库版](../experiments/stage48hw/library/Distance.xdl)经逻辑导入接入两个 `XShift` 实例，分别取补零和补符号结果。8 档 652 组另计。旧版和候选编译库工程的 `netmap` 及各格式摘要一致，两个程序各自执行解释器，候选另验 ORC 与硬件。库的 W=65 按原约束拒绝。
+[库版](../experiments/stage48hw/library/Distance.xum)经逻辑导入接入两个 `XShift` 实例，分别取补零和补符号结果。8 档 652 组另计。旧版和候选编译库工程的 `netmap` 及各格式摘要一致，两个程序各自执行解释器，候选另验 ORC 与硬件。库的 W=65 按原约束拒绝。
 
 同一顶层同时输出左移、逻辑右移和算术右移。表中为 Yosys 0.52 经过 `synth -flatten -noabc` 后的单比特组合单元数和最长组合级数。双 RTL、字级与门级 RTLIL 的统计一致。直接网表先由 Yosys 回写 Verilog，Icarus 12.0 逐组核对各端口。所有正例零触发器，静态 10 档和纯复制 4 档均零组合单元。
 
@@ -43,7 +43,7 @@
 
 ## 逐位未知值
 
-[候选](../experiments/stage48hw/Unknown.xdl)与[手写逐级选择](../experiments/stage48hw/library/Unknown.xdl)各使用一个可写、无镜像的 1 位 RAM。写入前，以已知掩码选择哪些位接到 RAM 读口。穷举 3 位数据与 4 位距离的 2187 种三值组合，再用 8 个事件验证关写、写 1、复位阻写与写 0。
+[候选](../experiments/stage48hw/Unknown.xum)与[手写逐级选择](../experiments/stage48hw/library/Unknown.xum)各使用一个可写、无镜像的 1 位 RAM。写入前，以已知掩码选择哪些位接到 RAM 读口。穷举 3 位数据与 4 位距离的 2187 种三值组合，再用 8 个事件验证关写、写 1、复位阻写与写 0。
 
 [独立预期](../experiments/stage48hw/unknown.py)把每个 x 独立补成 0 或 1，只有所有补全结果相同的位才标为已知。这样符合此处逐位四态选择的观察方式，未利用多个 x 来自同一物理位的关联。例如数据 `101`、距离 `000x` 时，左移与逻辑右移为 `xxx`，算术右移为 `1xx`。距离为 `1xxx` 时三路依次为 `000`、`000`、`111`。
 

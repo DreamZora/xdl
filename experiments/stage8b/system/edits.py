@@ -78,7 +78,7 @@ def _stale(work, command, label):
 
 
 def measure(compiler):
-    with TemporaryDirectory(prefix="xdl-edits-") as tmp:
+    with TemporaryDirectory(prefix="xumi-edits-") as tmp:
         work = Path(tmp)
         irq = prepare(work, "r6a2", "irq")
         other = work / "poll"

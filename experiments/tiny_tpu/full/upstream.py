@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 
 from ..__main__ import REVISION, RTL, digest, run, snapshot
 
-# Column order in upstream.sv. Keep the pin contract independent of the XDL harness.
+# Column order in upstream.sv. Keep the pin contract independent of the Xumi harness.
 INPUTS = dict(clk=1, rst_n=1, start=1, a_in=128, b_in=128)
 OUTPUTS = dict(c_buf=512, done=1, dbg_fsm_state=3, dbg_weight=128, dbg_act=128,
                dbg_psum=512, dbg_west=32, dbg_south=128)

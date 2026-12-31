@@ -1,7 +1,7 @@
 """Create local, temporary observability overlays for generated nv_small RTL."""
 import re
 
-NOTICE = "// Modified locally for XDL N5 observation or substitution. See upstream LICENSE.\n"
+NOTICE = "// Modified locally for Xumi N5 observation or substitution. See upstream LICENSE.\n"
 PARTS = {
     "bank": ("cbuf", "NV_NVDLA_cbuf"),
     "mask": ("csc", "NV_NVDLA_CSC_wl"),
@@ -123,7 +123,7 @@ def create(out, folder, replace=()):
 
 
 def extend(out, folder):
-    """Allow a second run with XDL on the storage and weight request paths."""
+    """Allow a second run with Xumi on the storage and weight request paths."""
     cbuf = folder/"NV_NVDLA_cbuf.v"
     text = cbuf.read_text()
     for bank in range(32):

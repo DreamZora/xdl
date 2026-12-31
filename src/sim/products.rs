@@ -6,7 +6,7 @@ use num_traits::One;
 // Concatenation has the same operands and result type. Replace only these
 // two output drivers so the test can exercise the IR in every build.
 fn plan(text: &str) -> SimulationPlan {
-    let mut design = crate::compile("product.xdl", text, &Default::default()).unwrap();
+    let mut design = crate::compile("product.xum", text, &Default::default()).unwrap();
     for signal in &design.signals {
         if let Role::Output { drive } = signal.role {
             let Op::Binary(Bin::Cat, a, b) = design.nodes[drive].op else {

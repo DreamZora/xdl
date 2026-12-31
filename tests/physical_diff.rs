@@ -3,10 +3,10 @@ use std::fs;
 use std::process::Command;
 
 const CONFIG: &str = "experiments/stage135/hx1k.toml";
-const TIMING: &str = "experiments/stage112/ports.xdlt";
+const TIMING: &str = "experiments/stage112/ports.xumt";
 
 fn rejected(args: &[&str], expected: &str) {
-    let result = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let result = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .args(args)
         .output()
         .unwrap();
@@ -18,9 +18,9 @@ fn rejected(args: &[&str], expected: &str) {
 
 #[test]
 fn refuse_to_compare_different_constraints_before_invoking_tools() {
-    let root = std::env::temp_dir().join(format!("xdl physical {}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("xumi physical {}", std::process::id()));
     fs::create_dir(&root).unwrap();
-    let clocks = root.join("new.xdlt");
+    let clocks = root.join("new.xumt");
     let limits = fs::read_to_string(TIMING).unwrap();
     for different in [
         limits.replace("40ns", "20ns"),
@@ -30,8 +30,8 @@ fn refuse_to_compare_different_constraints_before_invoking_tools() {
         rejected(
             &[
                 "diff",
-                "experiments/stage112/before/try1.xdl",
-                "experiments/stage112/after/try1.xdl",
+                "experiments/stage112/before/try1.xum",
+                "experiments/stage112/after/try1.xum",
                 "--image",
                 "DATA=experiments/stage36a/data.hex",
                 "--target",
@@ -63,8 +63,8 @@ fn target_selection_does_not_authorize_tool_discovery() {
     rejected(
         &[
             "diff",
-            "examples/clocks/rising.xdl",
-            "examples/clocks/rising.xdl",
+            "examples/clocks/rising.xum",
+            "examples/clocks/rising.xum",
             "--target",
             CONFIG,
         ],

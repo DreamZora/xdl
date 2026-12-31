@@ -6,9 +6,9 @@ from random import Random
 from experiments.hdl_history.__main__ import CASES, samples
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = {"Trial": ROOT / "experiments/hdl_history/Trial.xdl",
-           "Blink": ROOT / "examples/blink/compare/Blink.xdl",
-           "framed": Path(__file__).with_name("framed.xdl")}
+SOURCES = {"Trial": ROOT / "experiments/hdl_history/Trial.xum",
+           "Blink": ROOT / "examples/blink/compare/Blink.xum",
+           "framed": Path(__file__).with_name("framed.xum")}
 HISTORY = dict(CASES, deep=(7, 4, False), odd=(17, 3, True))
 BLINK = dict(minimum=(4, 2), third=(12, 2), power=(80, 5),
              nominal=(50_000_000, 2), high=((1 << 64) + 4, 2))

@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 import unittest
 
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from ...stage76 import fingerprint, lines
 from ...stage80select.checked import source
 from . import (BROKEN, CASES, DUAL, HERE, LIBRARY, PRIVATE, ROOT, SELECT, component,

@@ -1,0 +1,219 @@
+{
+  "dependencies": [
+    "high",
+    "low"
+  ],
+  "format": "xumi-lock-v1",
+  "imports": {
+    "lib/Join.xum": {
+      "key": "common.pack",
+      "kind": "module",
+      "library": "Pack",
+      "name": "Join",
+      "public": true,
+      "sha256": "e3efa1a420c897b632f38c702aaf4441322c2fb5101e34d286ab3a8984b5c4fb"
+    },
+    "lib/pack.xum": {
+      "key": "common.pack",
+      "kind": "library",
+      "library": "Pack",
+      "name": "Pack",
+      "public": true,
+      "sha256": "00e16bee4d8730f4c0300f1ac4dfa870a7c792a883f0ee86c51b09bd84c752ef"
+    }
+  },
+  "libraries": {
+    "common.pack": {
+      "path": "lib/pack.xum",
+      "sha256": "00e16bee4d8730f4c0300f1ac4dfa870a7c792a883f0ee86c51b09bd84c752ef",
+      "used": true
+    }
+  },
+  "packages": {
+    "high": {
+      "bindings": [
+        {
+          "column": 8,
+          "key": "basic.ops",
+          "library": "Ops",
+          "line": 1,
+          "local": "Ops",
+          "path": "normal/ops.xum",
+          "source": "lib/Leaf.xum"
+        },
+        {
+          "column": 8,
+          "key": "common.math",
+          "library": "Arithmetic",
+          "line": 1,
+          "local": "math",
+          "path": "lib/math.xum",
+          "source": "high/Upper.xum"
+        }
+      ],
+      "dependencies": [],
+      "imports": {
+        "lib/Leaf.xum": {
+          "key": "common.math",
+          "kind": "module",
+          "library": "Arithmetic",
+          "name": "Leaf",
+          "public": false
+        },
+        "lib/Spare.xum": {
+          "key": "common.math",
+          "kind": "module",
+          "library": "Arithmetic",
+          "name": "Spare",
+          "public": false
+        },
+        "lib/Sum.xum": {
+          "key": "common.math",
+          "kind": "module",
+          "library": "Arithmetic",
+          "name": "Sum",
+          "public": true
+        },
+        "lib/math.xum": {
+          "key": "common.math",
+          "kind": "library",
+          "library": "Arithmetic",
+          "name": "Arithmetic",
+          "public": true
+        },
+        "normal/Add.xum": {
+          "key": "basic.ops",
+          "kind": "module",
+          "library": "Ops",
+          "name": "Add",
+          "public": true
+        },
+        "normal/ops.xum": {
+          "key": "basic.ops",
+          "kind": "library",
+          "library": "Ops",
+          "name": "Ops",
+          "public": true
+        }
+      },
+      "libraries": {
+        "basic.ops": {
+          "path": "normal/ops.xum",
+          "sha256": "502a3bb789fc8e8058fcde6da0d6f07812ead6482e47b7c2e6f3aee96b06dbcd",
+          "used": true
+        },
+        "common.math": {
+          "path": "lib/math.xum",
+          "sha256": "f6a1ca1ff44198592cf1f88f884ea65232e4a1451f6976bf8890909a81aefc2f",
+          "used": true
+        }
+      },
+      "path": "high/xumi.toml",
+      "sha256": {
+        "high/Upper.xum": "0b03f758af313d941203e6cef26c3a198350d98014a849aa4ea0b901af7c04f0",
+        "high/xumi.toml": "addf333c6ad93c06c16cdcbe52aa3188a20791f0d9f841f56db43aec9d1ef2ce",
+        "lib/Leaf.xum": "f047f02b2d1ebf7c6a250af5d6fcda3db2959ac00e579eea8e19ce0fa6054054",
+        "lib/Spare.xum": "39263296d98b7240c7ee82f925e28cb2d0ba00a4f6b43d7737da36d157911507",
+        "lib/Sum.xum": "eb67d612a952b0705ff43d8ce7b51f379aba494d13d06d5955768902bc0b742f",
+        "lib/math.xum": "f6a1ca1ff44198592cf1f88f884ea65232e4a1451f6976bf8890909a81aefc2f",
+        "normal/Add.xum": "8b4b882f98338658d0e04459ff0e6a8162f517126b96cae44360de9c7ca37a83",
+        "normal/ops.xum": "502a3bb789fc8e8058fcde6da0d6f07812ead6482e47b7c2e6f3aee96b06dbcd"
+      },
+      "top": "Upper",
+      "version": "1.0.0"
+    },
+    "low": {
+      "bindings": [
+        {
+          "column": 8,
+          "key": "basic.ops",
+          "library": "Ops",
+          "line": 1,
+          "local": "Ops",
+          "path": "normal/ops.xum",
+          "source": "lib/Leaf.xum"
+        },
+        {
+          "column": 8,
+          "key": "common.math",
+          "library": "Arithmetic",
+          "line": 1,
+          "local": "Calc",
+          "path": "lib/math.xum",
+          "source": "low/Lower.xum"
+        }
+      ],
+      "dependencies": [],
+      "imports": {
+        "lib/Leaf.xum": {
+          "key": "common.math",
+          "kind": "module",
+          "library": "Arithmetic",
+          "name": "Leaf",
+          "public": false
+        },
+        "lib/Spare.xum": {
+          "key": "common.math",
+          "kind": "module",
+          "library": "Arithmetic",
+          "name": "Spare",
+          "public": false
+        },
+        "lib/Sum.xum": {
+          "key": "common.math",
+          "kind": "module",
+          "library": "Arithmetic",
+          "name": "Sum",
+          "public": true
+        },
+        "lib/math.xum": {
+          "key": "common.math",
+          "kind": "library",
+          "library": "Arithmetic",
+          "name": "Arithmetic",
+          "public": true
+        },
+        "normal/Add.xum": {
+          "key": "basic.ops",
+          "kind": "module",
+          "library": "Ops",
+          "name": "Add",
+          "public": true
+        },
+        "normal/ops.xum": {
+          "key": "basic.ops",
+          "kind": "library",
+          "library": "Ops",
+          "name": "Ops",
+          "public": true
+        }
+      },
+      "libraries": {
+        "basic.ops": {
+          "path": "normal/ops.xum",
+          "sha256": "502a3bb789fc8e8058fcde6da0d6f07812ead6482e47b7c2e6f3aee96b06dbcd",
+          "used": true
+        },
+        "common.math": {
+          "path": "lib/math.xum",
+          "sha256": "f6a1ca1ff44198592cf1f88f884ea65232e4a1451f6976bf8890909a81aefc2f",
+          "used": true
+        }
+      },
+      "path": "low/xumi.toml",
+      "sha256": {
+        "lib/Leaf.xum": "f047f02b2d1ebf7c6a250af5d6fcda3db2959ac00e579eea8e19ce0fa6054054",
+        "lib/Spare.xum": "39263296d98b7240c7ee82f925e28cb2d0ba00a4f6b43d7737da36d157911507",
+        "lib/Sum.xum": "eb67d612a952b0705ff43d8ce7b51f379aba494d13d06d5955768902bc0b742f",
+        "lib/math.xum": "f6a1ca1ff44198592cf1f88f884ea65232e4a1451f6976bf8890909a81aefc2f",
+        "low/Lower.xum": "37f678867217062197dba0027a81f325fd20e85e79b6362ca7ce71fe54da1be6",
+        "low/xumi.toml": "ac5e144106eb3f52a3576dace6efa0c549cf029bcbe3ded857e44e1894195c1e",
+        "normal/Add.xum": "8b4b882f98338658d0e04459ff0e6a8162f517126b96cae44360de9c7ca37a83",
+        "normal/ops.xum": "502a3bb789fc8e8058fcde6da0d6f07812ead6482e47b7c2e6f3aee96b06dbcd"
+      },
+      "top": "Lower",
+      "version": "1.0.0"
+    }
+  },
+  "target": null
+}

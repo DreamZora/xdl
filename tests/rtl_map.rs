@@ -1,12 +1,12 @@
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
-use xdl::project::{Build, Project};
+use xumi::project::{Build, Project};
 
 fn unit(text: &str) -> Build {
     Project::default()
         .build(
-            &BTreeMap::from([("源\nunit.xdl".into(), text.into())]),
-            "源\nunit.xdl",
+            &BTreeMap::from([("源\nunit.xum".into(), text.into())]),
+            "源\nunit.xum",
             &Default::default(),
         )
         .unwrap()
@@ -55,12 +55,12 @@ fn escaped_identifiers_casts_and_temporary_wires_use_real_coordinates() {
 
 #[test]
 fn state_and_generated_domain_logic_have_distinct_origins() {
-    let latch = unit(include_str!("../examples/clocks/high.xdl"));
+    let latch = unit(include_str!("../examples/clocks/high.xum"));
     let map = latch.rtl_map(true, false).unwrap();
     let drivers = &map["definitions"]["Transparent"]["signals"]["q"]["drivers"];
     assert_eq!(drivers["follow"]["references"], json!(["d"]));
     assert!(drivers.get("drive").is_none());
-    let level = unit(include_str!("../examples/clocks/level.xdl"));
+    let level = unit(include_str!("../examples/clocks/level.xum"));
     let map = level.rtl_map(false, false).unwrap();
     let def = &map["definitions"]["LevelBridge"];
     assert_eq!(def["signals"]["sampled"]["synchronizer"]["input"], "held");
@@ -69,7 +69,7 @@ fn state_and_generated_domain_logic_have_distinct_origins() {
         let text = level.rtl(target, false, false).unwrap();
         assert_eq!(slice(&text, &held["reset"][target]), "1'd0");
         assert_eq!(slice(&text, &held["next"][target]), "data_in");
-        for name in ["xdl$sampled$meta", "xdl$dst$release", "xdl$dst$reset"] {
+        for name in ["xumi$sampled$meta", "xumi$dst$release", "xumi$dst$reset"] {
             assert_eq!(slice(&text, &def["generated"][name][target]), name);
         }
     }
@@ -79,12 +79,12 @@ fn state_and_generated_domain_logic_have_distinct_origins() {
 fn constraint_snapshot_outlives_project_and_includes_nonsemantic_edits() {
     let files = BTreeMap::from([(
         "top".into(),
-        include_str!("../examples/counter/next.xdl").into(),
+        include_str!("../examples/counter/next.xum").into(),
     )]);
     let mut project = Project::default();
     let mut compile = |text| {
         project
-            .build_with_timing(&files, "top", &Default::default(), &[("board.xdlt", text)])
+            .build_with_timing(&files, "top", &Default::default(), &[("board.xumt", text)])
             .unwrap()
     };
     let a = compile("timing for Counter { clock clk = 10ns }");
@@ -113,7 +113,7 @@ fn direct_maps_record_each_word_wire_exactly_once() {
         let map = build.netmap(comments).unwrap();
         let def = &map["definitions"]["Shift"];
         let signals = def["signals"].as_object().unwrap();
-        assert!(signals.keys().any(|n| n.starts_with("xdl$repeat$")));
+        assert!(signals.keys().any(|n| n.starts_with("xumi$repeat$")));
         for target in ["rtlil", "gates"] {
             let rtl = build.rtl(target, comments, false).unwrap();
             let extra = def["netlists"][target]["wires"].as_object().unwrap();

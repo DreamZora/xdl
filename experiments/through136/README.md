@@ -14,7 +14,7 @@
 | 133 | 相同特化两实例只替换其中一个。按物理路径逐拍核对参数、引脚、复位和延迟；无模型的外部输入不能算作内置仿真成功 |
 | 134 | 双时钟带编号交付。核对同时沿、停钟、重复、取消、未决项及形式反例，分开列出有界检查和完整证明 |
 | 135 | 保留同一批带存储的工程输入，比较两版边界位置与物理时序。固定器件、引脚、目标和种子，单独列出缺弧、真实违例与超容量 |
-| 136 | 跨层报文升级：将原数据扩为标签、错误、尾标，经过缓存、仲裁、流水、跨域、存储和输出。在 XDL、Chisel、SpinalHDL 和 Veryl 上按独立事务队列及相同停顿、复位核对修改传播和硬件成本 |
+| 136 | 跨层报文升级：将原数据扩为标签、错误、尾标，经过缓存、仲裁、流水、跨域、存储和输出。在 Xumi、Chisel、SpinalHDL 和 Veryl 上按独立事务队列及相同停顿、复位核对修改传播和硬件成本 |
 
 每项新语义和正式组件按[四轮规则](../../docs/circuit-validation.md#四轮验证与收录条件)交付最小正反例、两种不同领域、保留迁移与独立修改。独立作答在不同会话，默认同模型设置、同等可见起点与文档、每份 15 分钟、首稿后至多两次公开诊断修正，隐藏输入不作调试用。记录首稿、首差、误改、修复、等待及不可观察的模型修订和 token。合成前后与实际器件成本分开；不从一份作答推断生产率。
 
@@ -22,24 +22,24 @@
 
 ## 一次修改，五类证据
 
-[原版](encoder/before.xdl)在寄存器之后转格雷码，[新版](encoder/after.xdl)在写入寄存器时转换。先只用 `xdl` 比较结构和外部行为：
+[原版](encoder/before.xum)在寄存器之后转格雷码，[新版](encoder/after.xum)在写入寄存器时转换。先只用 `xumi` 比较结构和外部行为：
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/through136/encoder
-"$x" diff "$d/before.xdl" "$d/after.xdl" --sim "$d/vectors.jsonl"
+"$x" diff "$d/before.xum" "$d/after.xum" --sim "$d/vectors.jsonl"
 ```
 
-两版的 `delayed` 含义不同，输出延迟相同。21 拍里沿前可比 20 次，沿后 21 次，均一致。独立向量按 0～15 的格雷码表取值，包含中途复位。要同时查综合、等价和物理差异，按[物理复测](../stage135/README.md)准备 `tools.toml`，将其绝对路径赋给 `XDL_PHYSICAL_TOOLS`。每次指定一个新输出目录：
+两版的 `delayed` 含义不同，输出延迟相同。21 拍里沿前可比 20 次，沿后 21 次，均一致。独立向量按 0～15 的格雷码表取值，包含中途复位。要同时查综合、等价和物理差异，按[物理复测](../stage135/README.md)准备 `tools.toml`，将其绝对路径赋给 `XUMI_PHYSICAL_TOOLS`。每次指定一个新输出目录：
 
 ```sh
 work=$(mktemp -d)
 yosys=$(command -v yosys)
-"$x" diff "$d/before.xdl" "$d/after.xdl" --sim "$d/vectors.jsonl" \
+"$x" diff "$d/before.xum" "$d/after.xum" --sim "$d/vectors.jsonl" \
     --synth sv --yosys "$yosys" --budget "$d/budget.toml" \
     --equiv --equiv-yosys "$yosys" \
-    --timing "$d/ports.xdlt" --target "$d/device.toml" \
-    --toolchain "$XDL_PHYSICAL_TOOLS" --physical-out "$work/routed" \
+    --timing "$d/ports.xumt" --target "$d/device.toml" \
+    --toolchain "$XUMI_PHYSICAL_TOOLS" --physical-out "$work/routed" \
     --json > "$work/diff.json"
 ```
 
@@ -51,7 +51,7 @@ yosys=$(command -v yosys)
 
 ```bash
 bash experiments/through136/recheck.sh "$compiler" behavior "$out/behavior"
-bash experiments/through136/recheck.sh "$out/orc/kit/xdl" static "$out/static"
+bash experiments/through136/recheck.sh "$out/orc/kit/xumi" static "$out/static"
 ```
 
 每组须用新目录。日志按用例分开保存，失败时返回非零并打印对应日志末尾。宿主需 Linux x86-64、Python 3.11+、bubblewrap、strace、jq、Icarus、vvp、Yosys 和 ABC。脚本里的 Python 对照、编译其他语言、生成物理输入和核验结果都在隔离环境外。以下各组使用默认解包程序，只有 `static` 使用静态 ORC。
@@ -66,9 +66,9 @@ bash experiments/through136/recheck.sh "$out/orc/kit/xdl" static "$out/static"
 | `resources` | 值域、外部工具故障恢复、综合预算和层次归因 |
 | `ip` | 扩展包、实体绑定、外部 RTL 接口和双实例替换 |
 | `proofs` | 独立合同、跨时钟交付、形式求解与反例、激励和计分 |
-| `physical` | 两种器件的映射与位流、上述五类证据、[记录器与重排](../stage136/README.md)。指定 `XDL_PHYSICAL_TOOLS` 和 `XDL_ICE_ROOT`，宿主需 `icebox_vlog` |
-| `devices` | 映射、物理回放、STA 和[七个原生包](../stage135packages/README.md)。按该页指定 `XDL_ICE_ROOT`、`EDA_ROOT`、`NEXTPNR`、`ICESTORM` 和 `XDL_LIBERTY`，宿主另需 OpenSTA |
-| `coverage` | 将[四组布线输入](../stage135timing/coverage/README.md)的绝对目录赋给 `XDL_COVERAGE_INPUTS`。验证漏脚、负裕量、黑盒和完整模型 |
+| `physical` | 两种器件的映射与位流、上述五类证据、[记录器与重排](../stage136/README.md)。指定 `XUMI_PHYSICAL_TOOLS` 和 `XUMI_ICE_ROOT`，宿主需 `icebox_vlog` |
+| `devices` | 映射、物理回放、STA 和[七个原生包](../stage135packages/README.md)。按该页指定 `XUMI_ICE_ROOT`、`EDA_ROOT`、`NEXTPNR`、`ICESTORM` 和 `XUMI_LIBERTY`，宿主另需 OpenSTA |
+| `coverage` | 将[四组布线输入](../stage135timing/coverage/README.md)的绝对目录赋给 `XUMI_COVERAGE_INPUTS`。验证漏脚、负裕量、黑盒和完整模型 |
 | `static` | 无系统库的模式下测目录、带类型组件、工程和恢复；外部验证另显式挂载 EDA |
 
 六类电路、整机和计时另按[合并验收](../iteration/README.md#同一程序的合并验收)、[三类整机](../iteration/systems/README.md)和[四语言对照](../stage136/README.md)复测。独立测量窗口不要与大规模编译共用核心。

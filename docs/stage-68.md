@@ -1,6 +1,6 @@
 # 68　同一笔写入在两种映射上何时生效
 
-**同一份 XDL 和 21,248 项激励产生相同的 405 笔合法写入。** 触发器在接受沿更新，硬块在下一个接收上升沿更新。两份电路的外部输出逐位一致。重复写入可能既不改变最终内容，也不改变期间任何一次读出的值。
+**同一份 Xumi 和 21,248 项激励产生相同的 405 笔合法写入。** 触发器在接受沿更新，硬块在下一个接收上升沿更新。两份电路的外部输出逐位一致。重复写入可能既不改变最终内容，也不改变期间任何一次读出的值。
 
 ## 追踪实际写脚
 
@@ -14,10 +14,10 @@
 | 正常同址读写 | 149 次 | 322 次，实际输出还受旁路和复位控制 |
 | 证据范围 | 映射后的零延迟数字行为，未验证此规模能否装入 HX1K | 对应真实布线的数字模型。故障注入在恢复的电路中进行，未为每个故障重新布线 |
 
-[通用写入对照](../xdl_tools/replay/writes.py) `12183241` 按显式的接收沿序列和该实现的延迟检查单端口整字写入。复位沿仍在日历中，调用者负责说明哪些事务有效。不从实测轨迹推断期望延迟。约定只涉及整字、固定延迟、单端口，不涵盖取消、重排和掩码合并。独立于器件库，可直接用于手工编写的 Python 检查器。
+[通用写入对照](../xumi_tools/replay/writes.py) `12183241` 按显式的接收沿序列和该实现的延迟检查单端口整字写入。复位沿仍在日历中，调用者负责说明哪些事务有效。不从实测轨迹推断期望延迟。约定只涉及整字、固定延迟、单端口，不涵盖取消、重排和掩码合并。独立于器件库，可直接用于手工编写的 Python 检查器。
 
 ```python
-from xdl_tools.replay.writes import compare_writes
+from xumi_tools.replay.writes import compare_writes
 
 result = compare_writes([390, 398, 402], [[390, 255, 23163]], [[398, 255, 23163]],
                         latency=1, depth=256, width=16)
@@ -46,21 +46,21 @@ assert result["status"] == "matched"
 
 ## 从仓库根复测
 
-使用 [65～66 的固定工具与模型](stage-66.md#从仓库根复测)。完整脚本另要 [67 的 SG13G2 三份 Liberty](stage-67.md#从仓库根复测)，需设置 `XDL_ICE_ROOT` 和 `XDL_LIBERTY`。只运行可信包、网表和外部脚本。
+使用 [65～66 的固定工具与模型](stage-66.md#从仓库根复测)。完整脚本另要 [67 的 SG13G2 三份 Liberty](stage-67.md#从仓库根复测)，需设置 `XUMI_ICE_ROOT` 和 `XUMI_LIBERTY`。只运行可信包、网表和外部脚本。
 
 ```sh
-cargo build --locked --release --bin xdl
-sh experiments/stage67/recheck.sh target/release/xdl
+cargo build --locked --release --bin xumi
+sh experiments/stage67/recheck.sh target/release/xumi
 ```
 
 单独复核物理写入可使用下列命令。两份输出目录都保留 `ledger.json` 中的完整命令和 `results.json` 中的归档绑定。时序来源复核另见[原始文件核对](stage-68models.md#从仓库根复测)。
 
 ```sh
 work=$(mktemp -d)
-python3 -m experiments.stage68soft --compiler target/release/xdl --out "$work/soft" --compare
-python3 -m experiments.stage68hard --compiler target/release/xdl --out "$work/hard" --compare
+python3 -m experiments.stage68soft --compiler target/release/xumi --out "$work/soft" --compare
+python3 -m experiments.stage68hard --compiler target/release/xumi --out "$work/hard" --compare
 python3 -m experiments.stage68 --soft "$work/soft" --hard "$work/hard" --compare
-python3 -m experiments.stage68models --compiler target/release/xdl --compare
+python3 -m experiments.stage68models --compiler target/release/xumi --compare
 ```
 
 ## 第 67 至 68 阶段联合回归

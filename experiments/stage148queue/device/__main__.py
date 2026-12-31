@@ -163,11 +163,11 @@ def placement(work, rows):
 
 
 def exercise(work, compiler, root, fmt, empty):
-    source = (HERE.parent / 'probe.xdl').read_text()
-    if (root / 'std/stream.xdl').is_file():
+    source = (HERE.parent / 'probe.xum').read_text()
+    if (root / 'std/stream.xum').is_file():
         source = source.replace('import trial.queue', 'import std.stream as queue')
-    (work / 'probe.xdl').write_text(source)
-    command = [compiler, 'probe.xdl', '--library-root', root, '-P', 'D=256', '-P', 'W=16',
+    (work / 'probe.xum').write_text(source)
+    command = [compiler, 'probe.xum', '--library-root', root, '-P', 'D=256', '-P', 'W=16',
                '-P', 'MODE=4', '-P', f'EMPTY={empty}', '-P', 'FULL=1']
     rows, totals = oracle(empty == 2)
     (work / 'stimulus.txt').write_text(''.join(packed(r[0]) + '\n' for r in rows))

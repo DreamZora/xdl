@@ -1,4 +1,5 @@
 """Evaluate the frozen ledger migration and both independent edits."""
+from experiments.holdout import submitted
 import argparse
 from dataclasses import replace
 from difflib import SequenceMatcher
@@ -22,9 +23,9 @@ HERE = Path(__file__).resolve().parent
 def apply(work, exe, arm, cases):
     report = []
     for case in cases:
-        args = command(exe, case.top + ".xdl", case.params)
+        args = command(exe, case.top + ".xum", case.params)
         if case.top == "ledger":
-            args += ["--lib", "adjust.xdl"]
+            args += ["--lib", "adjust.xum"]
         signature = json.loads(successful(work, [*args, "--emit", "signature"]))
         for side, widths in (("inputs", case.inputs), ("outputs", case.outputs)):
             wire = {"clk": "clock"} if side == "inputs" else {}
@@ -48,14 +49,14 @@ def transaction(work, exe, requests, status=0):
 
 
 def ledger(work, exe, arm):
-    for name in ("ledger.xdl", "adjust.xdl"):
+    for name in ("ledger.xum", "adjust.xum"):
         (work/name).write_bytes((HERE/"ledger"/arm/name).read_bytes())
     settings = []
     refs = []
     for case in LEDGER:
         vectors = f'inputs{case.params["W"]}.jsonl'
         (work/vectors).write_text("".join(json.dumps(r)+"\n" for r in case.rows))
-        req = dict(version=1, top="ledger.xdl", libs=["adjust.xdl"], params=case.params,
+        req = dict(version=1, top="ledger.xum", libs=["adjust.xum"], params=case.params,
                    emit=["signature", "ir", *FORMATS, "netmap"], sim=vectors)
         cold, = transaction(work, exe, [req])
         require(cold["ok"] and cold["trace"] == trace(case), "cold ledger failure")
@@ -72,12 +73,12 @@ def ledger(work, exe, arm):
 
 
 def preflight(work, exe, arm):
-    template = (HERE/"edit"/(arm+".xdl")).read_text()
-    (work/"align_point.xdl").write_text(template)
+    template = (HERE/"edit"/(arm+".xum")).read_text()
+    (work/"align_point.xum").write_text(template)
     first = []
     for c in ALIGN:
         original = align(c.params["W"], True)
-        args = command(exe, "align_point.xdl", c.params)
+        args = command(exe, "align_point.xum", c.params)
         simulate(work, args, original)
         n = next(i for i, (a, b) in enumerate(zip(original.rows, c.rows, strict=True), 1) if a != b)
         rows = "".join(json.dumps(r)+"\n" for r in c.rows)
@@ -90,9 +91,9 @@ def preflight(work, exe, arm):
 
 def score(work, exe, arm):
     first = preflight(work, exe, arm)
-    folders = sorted((HERE/"answers"/arm).iterdir())
+    folders = sorted((submitted(HERE / "answers")/arm).iterdir())
     require(0 < len(folders) <= 3, "submission count")
-    template = (HERE/"edit"/(arm+".xdl")).read_text()
+    template = (HERE/"edit"/(arm+".xum")).read_text()
     lead = template[:template.index("        next selected")]
     tail = template[template.index("\n\n        drive chosen"):]
     elapsed = 0
@@ -102,13 +103,13 @@ def score(work, exe, arm):
         elapsed_ns = int((folder/"end").read_text()) - int((folder/"start").read_text())
         require(elapsed_ns >= 0, "negative elapsed")
         elapsed += elapsed_ns
-        answer = (folder/"align_point.xdl").read_text()
+        answer = (folder/"align_point.xum").read_text()
         diff = SequenceMatcher(None, template.splitlines(), answer.splitlines()).get_opcodes()
         changed = [step for step in diff if step[0] != "equal"]
         body = re.sub("//[^\n]*", "", answer[len(lead):-len(tail)])
         outside = (not answer.startswith(lead) or not answer.endswith(tail)
                    or bool(re.search(r"\b(reg|inst|fn|for|drive|as_sint|as_uint)\b", body)))
-        resp = invoke(folder, [exe, "align_point.xdl", "--emit", "ir"])
+        resp = invoke(folder, [exe, "align_point.xum", "--emit", "ir"])
         drafts.append(dict(elapsed_ns=elapsed_ns, outside=outside, diagnostic=resp.stderr.strip(),
                            added=sum(d-c for _, _, _, c, d in changed),
                            removed=sum(b-a for _, a, b, _, _ in changed)))
@@ -117,7 +118,7 @@ def score(work, exe, arm):
     record = dict(template_first_difference=first, drafts=drafts, total_ns=elapsed)
     if resp.returncode or outside or elapsed > 900_000_000_000:
         return record | dict(passed=False)
-    file = "align_point.xdl"
+    file = "align_point.xum"
     (work/file).write_text(answer)
     try:
         session(work, exe, file, [c.params for c in ALIGN], ALIGN)
@@ -154,7 +155,7 @@ def first(case, bad):
 
 
 def faults(work, exe, req, good):
-    top = work/"ledger.xdl"
+    top = work/"ledger.xum"
     data = top.read_text()
     failures = {}
     with Popen([exe, "--session-v1"], stdin=PIPE, stdout=PIPE, text=True, cwd=work) as proc:
@@ -193,7 +194,7 @@ def faults(work, exe, req, good):
                 require(diag["code"] == "E_MISMATCH" and all(diag["event"][key] == value
                         for key, value in expected.items()), diag)
                 failures[name] = expected
-                args = [exe, top.name, "--lib", "adjust.xdl"]
+                args = [exe, top.name, "--lib", "adjust.xum"]
                 simulate(work, args, case)
                 for fmt in FORMATS:
                     hardware(work, args, case, fmt)
@@ -205,14 +206,14 @@ def faults(work, exe, req, good):
 
 def control(work, exe):
     # Post-submission control, using the explicit arm's two-comparator algorithm.
-    name = "align_point.xdl"
+    name = "align_point.xum"
     (work/name).write_bytes((HERE/"control"/name).read_bytes())
     return apply(work, exe, "sint", ALIGN)
 
 
 def decompose(work, exe):
     # Separate sign-aware ordering from doubling the same input.
-    original = (HERE/"control"/"align_point.xdl").read_text()
+    original = (HERE/"control"/"align_point.xum").read_text()
     explicit = """let neg_a = bit_at(anchor_a, W - 1)
         let neg_b = bit_at(anchor_b, W - 1)
         let neg_sum = bit_at(anchor_sum, W)
@@ -228,7 +229,7 @@ def decompose(work, exe):
     for label, source in (("ordered", ordered), ("doubled", original), ("both", ordered)):
         if label != "ordered":
             source = source.replace("probe +& probe", "as_sint(as_uint(probe) +& as_uint(probe))")
-        (work/"align_point.xdl").write_text(source)
+        (work/"align_point.xum").write_text(source)
         rows[label] = apply(work, exe, "sint", cases)
     return rows
 

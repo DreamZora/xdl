@@ -1,7 +1,7 @@
 """Read the actual binding report and replay both emitted RTL dialects."""
 import json
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 
 
 def bench(top, signature, rows):

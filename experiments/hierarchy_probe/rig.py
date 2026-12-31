@@ -14,8 +14,8 @@ from ..syntax.check import simulate
 from ..syntax.verify_rtl import ROOT, run, write_dut, yosys_read
 
 FIXTURE = Path(__file__).with_name("rig")
-LIBS = {"Counter.xdl": "counter/next.xdl", "lanes/EdgeDetect.xdl": "edge_detect/next.xdl",
-        "lanes/Fifo2.xdl": "fifo2/next.xdl", "lanes/UartTx.xdl": "uart/UartTx.xdl"}
+LIBS = {"Counter.xum": "counter/next.xum", "lanes/EdgeDetect.xum": "edge_detect/next.xum",
+        "lanes/Fifo2.xum": "fifo2/next.xum", "lanes/UartTx.xum": "uart/UartTx.xum"}
 GRAPH = {
     "Rig": {"p": "Dual", "q": "Dual", "stats": "Monitor"},
     "Dual": {"fast": "Sender$DIV$3", "slow": "Sender$DIV$8"},
@@ -67,9 +67,9 @@ def edits(work, command):
 
         step("initial", set(GRAPH))
         step("unchanged", set())
-        for path, rebuilt in [("one.xdlt", set()), ("monitor/Monitor.xdl", {"Rig", "Monitor"}),
-                              ("lanes/EdgeDetect.xdl", shared | {"EdgeDetect"}),
-                              ("Counter.xdl", shared | {"Monitor", "Counter$W$8", "Counter$W$16"})]:
+        for path, rebuilt in [("one.xumt", set()), ("monitor/Monitor.xum", {"Rig", "Monitor"}),
+                              ("lanes/EdgeDetect.xum", shared | {"EdgeDetect"}),
+                              ("Counter.xum", shared | {"Monitor", "Counter$W$8", "Counter$W$16"})]:
             file = work / path
             original = file.read_text()
             file.write_text("// move\n" + original)
@@ -82,16 +82,16 @@ def edits(work, command):
 
 
 def probe(work, compiler):
-    for name in ("Rig.xdl", "lanes/Dual.xdl", "lanes/Sender.xdl", "monitor/Monitor.xdl",
-                 "board.xdlt", "one.xdlt"):
+    for name in ("Rig.xum", "lanes/Dual.xum", "lanes/Sender.xum", "monitor/Monitor.xum",
+                 "board.xumt", "one.xumt"):
         (work / name).parent.mkdir(parents=True, exist_ok=True)
         copyfile(FIXTURE / name, work / name)
     for name, source in LIBS.items():
         copyfile(ROOT / "examples" / source, work / name)
-    command = [compiler, "Rig.xdl", "--timing", "board.xdlt", "--timing", "one.xdlt"]
-    sources = sorted(work.rglob("*.xdl"))
+    command = [compiler, "Rig.xum", "--timing", "board.xumt", "--timing", "one.xumt"]
+    sources = sorted(work.rglob("*.xum"))
     for file in sources:
-        if file.name != "Rig.xdl":
+        if file.name != "Rig.xum":
             command.extend(["--lib", str(file.relative_to(work))])
 
     def execute(*args):
@@ -107,7 +107,7 @@ def probe(work, compiler):
         raise ValueError(f"unexpected structure {actual} or clock {clock}")
     leaf, = (b for b in bindings if b["sources"])
     requirement, = leaf["sources"]
-    if leaf["instance"] != "Rig.q.slow.transmitter.queue" or requirement["file"] != "one.xdlt":
+    if leaf["instance"] != "Rig.q.slow.transmitter.queue" or requirement["file"] != "one.xumt":
         raise ValueError(f"incorrect leaf constraint {leaf}")
     print("files, definitions, levels, child paths:", actual, "one 10ns clock")
 

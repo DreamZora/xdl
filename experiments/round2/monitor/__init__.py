@@ -1,1 +1,1 @@
-"""External checks on a finite, single-clock trace. No XDL instrumentation."""
+"""External checks on a finite, single-clock trace. No Xumi instrumentation."""

@@ -1,4 +1,4 @@
-"""Replay plain XDL using the independent stage 59 arithmetic history."""
+"""Replay plain Xumi using the independent stage 59 arithmetic history."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -8,7 +8,8 @@ import re
 import shutil
 
 from experiments.legacy_release import ROOT as V1
-from xdl_tools.coverage import require
+from ..stage52.fixtures import copy_source
+from xumi_tools.coverage import require
 from ..stage7d.measure import digest
 from ..stage53db.__main__ import FLAGS, MODEL
 from ..stage53db.library import PARAMS, TIMING, parameters, pinned, read
@@ -71,11 +72,11 @@ def probes(work, cmd, stages, signed):
 
     # Force a bug in source. The old product at the first stage must survive a running reset.
     bad = SOURCE.read_text().replace("next first = product", "next first = rst ? 0 : product")
-    (work / "fault.xdl").write_text(bad)
+    (work / "fault.xum").write_text(bad)
     with (work / "events.jsonl").open() as samples:
         (work / "prefix.jsonl").write_text("".join(next(samples) for _ in range(90)))
     try:
-        run(work, cmd[0], "fault.xdl", *cmd[2:], "--events", "prefix.jsonl", "--known-bits")
+        run(work, cmd[0], "fault.xum", *cmd[2:], "--events", "prefix.jsonl", "--known-bits")
     except ToolFailure as exc:
         match = re.search(r"E_MISMATCH: event (\d+) signal=result expected=(\d+) actual=0 ", str(exc))
         require(match and tuple(map(int, match.groups())) == (40+3*stages, 64833 if signed else 8769),
@@ -135,8 +136,8 @@ def exercise(root, compiler, patched, model, codes, data, mode, stages):
     require(len(rows) == ROWS, "incomplete stimulus")
     vector_file = work.parent / "vectors.hex"
     vector_file.write_text("".join(rows))
-    shutil.copyfile(SOURCE, work / SOURCE.name)
-    cmd = [compiler, SOURCE.name, "-P", f"MODE={mode}", "-P", f"STAGES={stages}"]
+    top = copy_source(SOURCE, work)
+    cmd = [compiler, top.name, "-P", f"MODE={mode}", "-P", f"STAGES={stages}"]
     trace = interpret(work, cmd, rows)
     cold, fault = probes(work, cmd, stages, signed)
     exports = {}
@@ -164,15 +165,16 @@ def main():
     root = args.out.resolve()
     root.mkdir(parents=True)
     compiler, patched, ice = (p.resolve(strict=True) for p in (args.compiler, args.patched, args.icestorm))
-    model = Path(os.environ.get("XDL_ICE_ROOT", "/usr")).resolve() / "share/yosys/ice40/cells_sim.v"
+    model = Path(os.environ.get("XUMI_ICE_ROOT", "/usr")).resolve() / "share/yosys/ice40/cells_sim.v"
     pinned(model, MODEL)
     codes, data = read(ice)
     tools = {k: digest(Path(shutil.which(k))) for k in ("yosys", "iverilog", "vvp")}
     tools.update(patched=digest(patched), compiler=digest(compiler), model=MODEL, modes=PARAMS, timings=TIMING)
     rejected = []
+    input_file = copy_source(SOURCE, root)
     for bad in ("STAGES=1", "STAGES=4", "MODE=3"):
         try:
-            run(root, compiler, SOURCE, "-P", bad, "--emit", "rtlil")
+            run(root, compiler, input_file, "-P", bad, "--emit", "rtlil")
         except ToolFailure as exc:
             require("E_CONSTRAINT" in str(exc), f"unexpected parameter diagnostic: {exc}")
             rejected.append(bad)

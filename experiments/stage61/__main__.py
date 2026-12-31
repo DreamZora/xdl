@@ -58,25 +58,25 @@ def summary(record, key):
 def exercise(args):
     out = args.out
     out.mkdir(parents=True)
-    lock = out/"xdl.lock"
+    lock = out/"xumi.lock"
     invoke([args.compiler, "--extension", PKG, "--emit", "extension-lock", "-o", lock])
-    run = [sys.executable, "-m", "xdl_tools", "extensions", "--extension", PKG, "--locked", lock,
+    run = [sys.executable, "-m", "xumi_tools", "extensions", "--extension", PKG, "--locked", lock,
            "--run", "ihp.sg13g2:dual", "--"]
-    project = [DESIGN/"EventMeter.xdl", "--lib", DESIGN/"Toggle.xdl"]
+    project = [DESIGN/"EventMeter.xum", "--lib", DESIGN/"Toggle.xum"]
     task = [*run, *project, "--compiler", args.compiler, "--liberty", args.liberty]
-    base = DESIGN/"budgets.xdlt"
+    base = DESIGN/"budgets.xumt"
     normal = DESIGN/"related.toml"
     text = base.read_text()
-    (out/"setup.xdlt").write_text(text.replace("10ns", "0.5ns").replace("20ns", "1ns"))
-    (out/"hold.xdlt").write_text(text.replace("-0.05ns", "-1.5ns"))
+    (out/"setup.xumt").write_text(text.replace("10ns", "0.5ns").replace("20ns", "1ns"))
+    (out/"hold.xumt").write_text(text.replace("-0.05ns", "-1.5ns"))
     async_text = (DESIGN/"reviewed.toml").read_text()
-    (out/"partial.toml").write_text(async_text.replace(', "EventMeter.link.req -> EventMeter.link.xdl$arrived$meta"', ""))
+    (out/"partial.toml").write_text(async_text.replace(', "EventMeter.link.req -> EventMeter.link.xumi$arrived$meta"', ""))
     unrelated = [*task, "--timing", base, "--relation", normal]
     check = [*unrelated, "--verify-report", out/"related/report.json"]
 
     def design(key):
         spec = out/"partial.toml" if key == "partial" else DESIGN/f"{key}.toml"
-        command = [*task, "--timing", out/f"{key}.xdlt" if key in ("hold", "setup") else base,
+        command = [*task, "--timing", out/f"{key}.xumt" if key in ("hold", "setup") else base,
                    "--relation", normal if key in ("hold", "setup") else spec]
         brief = invoke([*command, "--out", out/key], STATUSES[key])
         record = json.loads((out/key/"report.json").read_bytes())
@@ -105,22 +105,22 @@ def exercise(args):
         return result
 
     faults = {}
-    for key, file, code in (("async_reset", "examples/clocks/level.xdl", "reset recovery/removal"),
-                            ("ram", "examples/storage/ram.xdl", "memory timing arcs")):
+    for key, file, code in (("async_reset", "examples/clocks/level.xum", "reset recovery/removal"),
+                            ("ram", "examples/storage/ram.xum", "memory timing arcs")):
         faults[key] = reject([*run, file, "--compiler", args.compiler, "--liberty", args.liberty,
                               "--relation", normal], code)
     for key, relation, code in (
             ("missing_reset", normal.read_text().partition("[resets.rx_rst]")[0], "E_BUDGET"),
             ("wrong_reset_clock", normal.read_text().replace('clock = "tx_clk"', 'clock = "rx_clk"'), "E_RESET"),
             ("unreviewed", normal.read_text().replace('kind = "related"', 'kind = "unknown"'), "E_RELATION"),
-            ("bad_cut", async_text.replace("xdl$arrived$meta", "arrived"), "E_WAIVER")):
+            ("bad_cut", async_text.replace("xumi$arrived$meta", "arrived"), "E_WAIVER")):
         path = out/f"{key}.toml"
         path.write_text(relation)
         faults[key] = reject([*task, "--timing", base, "--relation", path], code)
-    no_offer = out/"missing.xdlt"
+    no_offer = out/"missing.xumt"
     no_offer.write_text("\n".join(line for line in text.splitlines() if "offer" not in line))
     faults["missing_io"] = reject([*task, "--timing", no_offer, "--relation", normal], "E_BUDGET")
-    raw = out/"reset.xdlt"
+    raw = out/"reset.xumt"
     raw.write_text("timing for EventMeter { input tx_rst relative rising(tx_clk) min 0.1ns max 0.2ns }\n")
     faults["l0_reset"] = invoke([args.compiler, *project, "--timing", base, "--timing", raw,
                                   "--emit", "timing"], 1, "E_TIMING_TARGET")
@@ -152,7 +152,7 @@ def main():
     (args.out/"results.json").write_text(json.dumps(report, indent=2, sort_keys=True)+"\n")
     if args.compare:
         old = json.loads((HERE/"results.json").read_bytes())
-        old["tools"]["xdl"]["sha256"] = report["tools"]["xdl"]["sha256"]
+        old["tools"]["xumi"]["sha256"] = report["tools"]["xumi"]["sha256"]
         require(old == report, "changed dual-clock evidence")
     for key, case in report["cases"].items():
         print(key, case["status"], sum(v["observed"] for v in case["views"].values()))

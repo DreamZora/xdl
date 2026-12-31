@@ -25,12 +25,12 @@ def case(top):
         bits = 80
         rows = [(r["inputs"], r["after"], r["before"] or dict.fromkeys(outputs, 0)) for r in noc.rows()]
     elif top == "RoundRobinTx":
-        files = [EXAMPLES / path.relative_to(tx.HERE) for path in tx.SOURCES]
+        files = [EXAMPLES / path.relative_to(tx.HERE).with_suffix(".xdl") for path in tx.SOURCES]
         graph = hierarchy(3)
         inputs, outputs, bits = tx.INPUTS, tx.OUTPUTS, 70
         rows = [(pins, after, before or after) for pins, before, after in tx.vectors(3)]
     elif top == "Mac2":
-        files = [EXAMPLES / "mac" / path.name for path in mac.SOURCES]
+        files = [EXAMPLES / "mac" / path.with_suffix(".xdl").name for path in mac.SOURCES]
         bits = 96
         graph = {"Mac2": dict(first="Mac1", second="Mac1"), "Mac1": dict(mul="Mul8"), "Mul8": {}}
         inputs, outputs = mac.INPUTS, mac.OUTPUTS
@@ -42,7 +42,7 @@ def case(top):
 
 
 def intent(top):
-    # Independent of the candidate field lists, views, signatures and expanded XDL.
+    # Independent of the candidate field lists, views, signatures and expanded Xumi.
     checks = {}
 
     def pin(dst, width, src):

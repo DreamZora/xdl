@@ -123,7 +123,7 @@ def exercise(work, compiler, div):
         original = snapshot(work, cmd, proc, div, set(hierarchy(div)))
         stats = replay(work, cmd, original, div, rows)
         stats["faults"] = {}
-        grant = work / "Grant.xdl"
+        grant = work / "Grant.xum"
         for fault, (before, after, n, *_) in FAULTS.items():
             grant.write_text(edit(SOURCES[1].read_text(), before, after))
             changed = snapshot(work, cmd, proc, div, {TOP, "Grant"})

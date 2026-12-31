@@ -4,7 +4,9 @@ from pathlib import Path
 from ...evidence import read_bytes
 from ...stage80second import hierarchy
 
-HERE = Path(__file__).resolve().parent
+from experiments.holdout import original
+
+HERE = original(Path(__file__).resolve().parents[1]) / "projects"
 SECOND = "20ebcc06f7d09cb80b20ceda68d5c332bc740907632f222a6f9df59663d951a5"
 ARMS = ("std-mux", "std-decode", "std-both")
 

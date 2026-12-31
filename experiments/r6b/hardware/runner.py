@@ -28,7 +28,7 @@ def stage_bits(top):
 def verify(compiler, name, target):
     from ..system import prepare
     bus, profile = name.split("/")
-    with TemporaryDirectory(prefix="xdl-pipe-") as tmp:
+    with TemporaryDirectory(prefix="xumi-pipe-") as tmp:
         work = Path(tmp)
         case = prepare(work, bus, profile)
         stimulus = digest(work / "vectors.jsonl")

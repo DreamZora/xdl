@@ -12,9 +12,13 @@ BASELINE = Path("docs/measurements/stage-94/baseline.json")
 
 def review(path):
     original = json.loads(BASELINE.read_text())
+    # Match the pre-rename, immutable baseline by its recorded language key.
     report = json.loads(Path(path).read_text())
+    original["xumi"] = original.pop("xdl")
+    if "xdl" in report and "xumi" not in report:
+        report["xumi"] = report.pop("xdl")
     expected = {key: sum(1 for _ in cases(key)) for key in IDS}
-    if set(report) != {"xdl", "chisel", "spinal", "veryl"}:
+    if set(report) != {"xumi", "chisel", "spinal", "veryl"}:
         raise ValueError("incorrect language inventory")
     for lang, results in report.items():
         if set(results) != set(IDS) | {"faults"} or set(results["faults"]) != set(FAULTS):
@@ -25,11 +29,11 @@ def review(path):
             case = results[key]
             if (case["steps"], case["net_steps"], case["device"]["mapped_steps"]) != (count,) * 3:
                 raise ValueError(f"{lang}/{key}: incomplete replay")
-            if lang in ("xdl", "veryl") and case["native"]["steps"] != count:
+            if lang in ("xumi", "veryl") and case["native"]["steps"] != count:
                 raise ValueError(f"{lang}/{key}: incomplete native simulation")
-            if lang == "xdl":
+            if lang == "xumi":
                 if set(case["additional"]) != {".v", ".il", ".gates.il"}:
-                    raise ValueError(f"{key}: incorrect XDL output inventory")
+                    raise ValueError(f"{key}: incorrect Xumi output inventory")
                 for output in case["additional"].values():
                     if (output["steps"], output["net_steps"]) != (count, count):
                         raise ValueError(f"{key}: incomplete additional output")

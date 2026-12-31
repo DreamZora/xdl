@@ -9,7 +9,7 @@ from ..stage5.runner import edit
 from ..stage7a.runner import invoke, success
 from . import audit, firmware, generate, system, wiring
 
-COMPILER = Path("target/release/xdl").resolve()
+COMPILER = Path("target/release/xumi").resolve()
 
 
 class Service(unittest.TestCase):

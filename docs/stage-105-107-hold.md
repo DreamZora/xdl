@@ -10,13 +10,13 @@
 
 | 交接环节 | 每份样本 | 结果 |
 | --- | ---: | --- |
-| [座次表](../experiments/iteration/shape/roster/seat.xdl) | 512 | 对 15 个单热点和一份逐格编号的座次表各查 32 对行列，包括合法零、非法行和非法列。双 RTL 与字级 RTLIL 从[手写选择](../experiments/iteration/shape/roster/plain.xdl)的 104/10 降至 90/5；门级为 101/10 → 90/5 |
-| [岗位交接](../experiments/iteration/shape/roster/handoff.xdl) | 512 | 穷举两个 4 位岗位码与替班位。原版和只重排具名实参的版本均通过两种检查，四种输出都是 8/1。输出同时观察当值和候班人员 |
-| [值班牌](../experiments/iteration/shape/roster/badge.xdl.in) | 每种载荷 512 | 两个 2 位字段的记录与 16 项枚举分别选择。核对输入、输出布局名和全部码字；同名显式模块与绑定后的模块在四种输出都是 4/1 |
+| [座次表](../experiments/iteration/shape/roster/seat.xum) | 512 | 对 15 个单热点和一份逐格编号的座次表各查 32 对行列，包括合法零、非法行和非法列。双 RTL 与字级 RTLIL 从[手写选择](../experiments/iteration/shape/roster/plain.xum)的 104/10 降至 90/5；门级为 101/10 → 90/5 |
+| [岗位交接](../experiments/iteration/shape/roster/handoff.xum) | 512 | 穷举两个 4 位岗位码与替班位。原版和只重排具名实参的版本均通过两种检查，四种输出都是 8/1。输出同时观察当值和候班人员 |
+| [值班牌](../experiments/iteration/shape/roster/badge.xum.in) | 每种载荷 512 | 两个 2 位字段的记录与 16 项枚举分别选择。核对输入、输出布局名和全部码字；同名显式模块与绑定后的模块在四种输出都是 4/1 |
 
 - 在座次表输入插入转置后，`(0,1)` 仍合法，却从行优先的 2 变为 6。解释器第 2 组在 `person` 检出。单查 `hit` 检不出此错。
 - 中间量 `primary`、`substitute` 交换来源时，检查[直接绑定](../experiments/iteration/shape/roster/direct.json)仍通过；[追查来源](../experiments/iteration/shape/roster/origin.json)沿 `handoff.route.current` 找到 `primary` 第 5 行，预期 `active`，实际为 `relief`。第 3 组 `now` 从 0 变为 1。这里验证的是 `origin`，不涉及 `links` 成组展开。
-- 仅将绑定后班次模块的一个输入换成人员记录，在三元选择处报 `E_TYPE`。拒绝来自普通 XDL 的具名布局检查，模板只负责给出完整的单一类型版本。
+- 仅将绑定后班次模块的一个输入换成人员记录，在三元选择处报 `E_TYPE`。拒绝来自普通 Xumi 的具名布局检查，模板只负责给出完整的单一类型版本。
 
 ## 第四轮：首稿能否直接使用
 
@@ -37,8 +37,8 @@
 需要 Python、Icarus 12.0、Yosys 0.52 和要核对的实际程序。原测用 `target/iteration-base`，复查其他构建时替换最后一条命令的程序路径：
 
 ```sh
-cargo build --release --locked --bin xdl
-python3 -B -m experiments.iteration.shape target/release/xdl --verify
+cargo build --release --locked --bin xumi
+python3 -B -m experiments.iteration.shape target/release/xumi --verify
 ```
 
 [复测入口](../experiments/iteration/shape/__main__.py)先核对冷、热 V1 轨迹与特化计划，再对 Verilog、SystemVerilog、字级和门级 RTLIL 分别核对层次、引脚、无状态、综合前后重放及组合深度。故障版核对工具诊断和解释器首差。计时取原始作答记录，不重复发题。`collection/` 下的脚本是收卷时的现场文件，复测不调用它们。

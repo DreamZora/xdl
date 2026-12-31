@@ -1,4 +1,4 @@
-"""Flat bit-set reference independent of the two-level XDL priority encoder."""
+"""Flat bit-set reference independent of the two-level Xumi priority encoder."""
 from types import SimpleNamespace
 
 MASK = 0xffffffff

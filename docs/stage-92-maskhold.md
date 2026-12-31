@@ -4,7 +4,7 @@
 
 ## 任务怎样隔离
 
-仅凭接口定义设计字典修订的事务与独立逐位判据。给出候选路径前，先在 `5f5fe6a3` 提交[场景和摘要](../experiments/stage92/maskhold/README.md)，包含源码、参考、替换位置、向量、首差与注错点。取得候选路径后才在 `1c26028f` 揭示[普通 XDL](../experiments/stage92/maskhold/PatchDirectory.xdl)和[逐位模型](../experiments/stage92/maskhold/oracle.py)。[实际结果](../experiments/stage92/maskhold/results.json)来自 `b0063fea`，可以逐项重算封存摘要。
+仅凭接口定义设计字典修订的事务与独立逐位判据。给出候选路径前，先在 `5f5fe6a3` 提交[场景和摘要](../experiments/stage92/maskhold/README.md)，包含源码、参考、替换位置、向量、首差与注错点。取得候选路径后才在 `1c26028f` 揭示[普通 Xumi](../experiments/stage92/maskhold/PatchDirectory.xdl)和[逐位模型](../experiments/stage92/maskhold/oracle.py)。[实际结果](../experiments/stage92/maskhold/results.json)来自 `b0063fea`，可以逐项重算封存摘要。
 
 - 预先固定了 **73 位**。跨过 64 位边界，检验宽参数在完整工程中的可用性。使用修订 `4cb40083` 的 `XMaskMerge`，主试验以 `--lib` 显式指定模块，保持封存的替换源码不变。另以同修订索引组装显式根，导入 `std.bits`，用解释器和 ORC 复核逻辑导入。
 - 收到候选后追加 **32 位和 61 位**，旨在检查较窄位宽的实现路径。这两次都属于同题复测，不增加独立工程数。32 位在声明范围内，没有提示。61 位、73 位在声明范围外，保留 `N_UNVERIFIED_PARAMS`。本次结果不改变参数验证声明。

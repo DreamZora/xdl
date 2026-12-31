@@ -2,21 +2,21 @@
 
 [先验约定](contract.md) · [阶段结论与完整复测](../../docs/stage-r6b.md) · [六组实测](results.json)
 
-在仓库根目录操作。只需 Python 3.10+ 标准库即可用已审阅的机器字生成独立工程。重放需要 XDL 的默认 release 构建。以下示例选择原 AXI4-Lite 和中断固件。输出目录须为空。
+在仓库根目录操作。只需 Python 3.10+ 标准库即可用已审阅的机器字生成独立工程。重放需要 Xumi 的默认 release 构建。以下示例选择原 AXI4-Lite 和中断固件。输出目录须为空。
 
 ```sh
-cargo build --locked --release --bin xdl
-python3 -m experiments.r6b.system axi irq target/pipe-irq --compiler target/release/xdl
+cargo build --locked --release --bin xumi
+python3 -m experiments.r6b.system axi irq target/pipe-irq --compiler target/release/xumi
 ```
 
-运行打印的两行命令即可从生成目录逐拍检查。第二行的 `--sim vectors.jsonl --batch-size 64` 也可换成 `--emit sv`、`--emit v`、`--emit rtlil` 或 `--emit gates` 检查对应输出。生成工程包含顶层 `NativeMcu.xdl`、所需源文件、镜像、工程清单、地址头和逐拍预期。另两种主干为 `ahb`（寄存返回）、`fast`（直通）。轮询固件为 `poll`。生成时加 `--rebuild` 会重新构建固件并核对机器字。
+运行打印的两行命令即可从生成目录逐拍检查。第二行的 `--sim vectors.jsonl --batch-size 64` 也可换成 `--emit sv`、`--emit v`、`--emit rtlil` 或 `--emit gates` 检查对应输出。生成工程包含顶层 `NativeMcu.xdl`（[归档工程](../example_history.py)保留原文件名）、所需源文件、镜像、工程清单、地址头和逐拍预期。另两种主干为 `ahb`（寄存返回）、`fast`（直通）。轮询固件为 `poll`。生成时加 `--rebuild` 会重新构建固件并核对机器字。
 
 ## 六组整机怎样检查
 
 ```sh
 python3 -m unittest experiments.r6b.test_system
 python3 -m experiments.r6b --quick
-python3 -m experiments.r6b --orc target/8b-orc/release/xdl --json target/r6b.json
+python3 -m experiments.r6b --orc target/8b-orc/release/xumi --json target/r6b.json
 diff -u experiments/r6b/results.json target/r6b.json
 ```
 

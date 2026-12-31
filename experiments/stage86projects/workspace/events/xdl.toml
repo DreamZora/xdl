@@ -1,8 +1,0 @@
-version = 1
-top = "Events"
-source = "Events.xdl"
-library_roots = ["lib", "extra"]
-
-[package]
-name = "events"
-version = "1.0.0"

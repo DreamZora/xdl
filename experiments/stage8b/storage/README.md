@@ -22,7 +22,7 @@ python3 -m experiments.stage8b.storage --rtl
 
 ## 向量约定
 
-每份配置在 `{模式}_W{字宽}_D{深度}/` 中，如 `read_new_W8_D3/`、`fifo_W17_D16/`。目录含 `Ram.xdl` 或 `Fifo.xdl` 及三份 JSON 文件。
+每份配置在 `{模式}_W{字宽}_D{深度}/` 中，如 `read_new_W8_D3/`、`fifo_W17_D16/`。目录含 `Ram.xum` 或 `Fifo.xum` 及三份 JSON 文件。
 
 - `case.json` 给出顶层、参数 `W`、`D`、时钟、沿、其余端口位宽和拍数。传给后续实现时要同时指定两个参数。
 - `inputs.jsonl` 每行只含 `inputs`，采用现有 `--sim` 的非负整数输入格式。每行驱动到下一上升沿。时钟隐含，沿前与沿后输入保持相同。

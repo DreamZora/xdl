@@ -126,17 +126,17 @@ def simulate_sv(work, design, events):
 def sv_faults(work, ir, clean, events):
     """One case passes simulation; another passes the structural check."""
     delayed = """reg delayed;
-    always @(posedge clk_dst or posedge xdl$dst$reset)
-        if (xdl$dst$reset) delayed <= 0;
+    always @(posedge clk_dst or posedge xumi$dst$reset)
+        if (xumi$dst$reset) delayed <= 0;
         else delayed <= link$valid;
     assign valid_out = delayed;"""
     variants = [
-        ("early", "link$req_sync != link$ack", "xdl$link$req_sync$meta != link$ack",
+        ("early", "link$req_sync != link$ack", "xumi$link$req_sync$meta != link$ack",
          "first stage has 2 loads", (42, "valid_out", 0, 1)),
         ("late", "assign valid_out = link$valid;", delayed, None, (52, "valid_out", 1, 0)),
         ("unmarked", '(* ASYNC_REG = "TRUE" *) reg link$req_sync;', "reg link$req_sync;",
          "missing ASYNC_REG", None),
-        ("bypass", "link$req_sync <= xdl$link$req_sync$meta;", "link$req_sync <= link$req;",
+        ("bypass", "link$req_sync <= xumi$link$req_sync$meta;", "link$req_sync <= link$req;",
          "link$req_sync[0]", (42, "valid_out", 0, 1)),
     ]
     results = {}
@@ -156,7 +156,7 @@ def reset_faults(work, ir, clean):
     for side in ("none", "src", "dst"):
         text, error = probe, None
         if side != "none":
-            key = f"xdl${side}$release"
+            key = f"xumi${side}$release"
             block = f"always @(posedge clk_{side} or negedge rst_n) begin\n        if (!rst_n) {key}"
             text = edit(probe, block, "wire one_n = rst_n & local_n;\n    " +
                         block.replace("rst_n", "one_n"))
@@ -183,7 +183,7 @@ def reset_faults(work, ir, clean):
 def run_design(work, exe, design):
     work.mkdir()
     events, counts = shared(design)
-    changes = ("event.xdl", ("falling(clk_dst)", "rising(clk_dst)")) if design == EVENT else ()
+    changes = ("event.xum", ("falling(clk_dst)", "rising(clk_dst)")) if design == EVENT else ()
     cmd = project(work, exe, design, *changes)
     checked = simulate(work, cmd, design, events)
     faults = source_faults(work, design, events, cmd)
@@ -200,7 +200,7 @@ def run_design(work, exe, design):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     parser.add_argument("--out", type=Path, help="new directory for inputs and replay bundle")
     args = parser.parse_args()
     exe = args.compiler.resolve(strict=True)

@@ -3,7 +3,7 @@
 从仓库根运行，显式传入从包中解出的程序。每轮使用新的报告文件，保留完整 JSON 和标准错误。需要 Linux、Python 3.11+、GNU time 以及 [R8 的固件工具](../../docs/stage-r8.md)。
 
 ```sh
-python3 -m experiments.stage72scale --compiler "$xdl" --json "$output"
+python3 -m experiments.stage72scale --compiler "$xumi" --json "$output"
 ```
 
 ## 验收条件

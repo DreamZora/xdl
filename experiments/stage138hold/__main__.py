@@ -4,6 +4,7 @@ from copy import deepcopy
 import json
 from pathlib import Path
 
+from experiments.holdout import submitted
 from experiments.iteration.standalone import isolated_run
 from experiments.stage7a.runner import invoke, success
 from experiments.stage36a.oracle import require
@@ -32,7 +33,7 @@ def build(work, compiler, depth, parallel):
     contract = work / "palette.toml"
     contract.write_text(spec)
     cmd = emit(work, compiler, contract)
-    source = work / "generated/palette.xdl"
+    source = work / "generated/palette.xum"
     info = json.loads(success(invoke(work, [compiler, "memory", source])))
     checked = json.loads(success(invoke(work, [compiler, "memory", source, "--check",
                                                source.with_suffix(".json")])))
@@ -52,7 +53,7 @@ def build(work, compiler, depth, parallel):
 def negative(work, compiler, cmd):
     contract = work / "palette.toml"
     start = contract.read_text()
-    source = work / "generated/palette.xdl"
+    source = work / "generated/palette.xum"
     original = source.read_text()
     problems = {}
     for label, text in (("granularity", start.replace("grain = 8", "grain = 3")),
@@ -115,7 +116,7 @@ def exercise(work, compiler):
         key = "parallel" if parallel else "arbitrate"
         folder = work / key
         rows, _, stats = palette(5, parallel)
-        base = [compiler, HERE / "palette_grid.xdl", "-P", f"POLICY={2-int(parallel)}"]
+        base = [compiler, HERE / "palette_grid.xum", "-P", f"POLICY={2-int(parallel)}"]
         direct = replay(folder, base, "palette_grid", ports(5), OUTPUTS, rows)
         source = small[parallel]
         generated = replay(folder, [compiler, source], "palette", ports(5), OUTPUTS, rows)
@@ -130,12 +131,12 @@ def answers(work, compiler):
     for arm in ("source", "generated"):
         folder = work / ("edit_" + arm)
         folder.mkdir()
-        answer = HERE / "answers" / arm
+        answer = submitted(HERE / "answers") / arm
         if arm == "generated":
             emit(folder, compiler, answer / "config.toml")
-            source = folder / "generated/thresholds.xdl"
+            source = folder / "generated/thresholds.xum"
         else:
-            source = answer / "thresholds.xdl"
+            source = answer / "thresholds.xum"
         data[arm] = verify(folder, compiler, source)
     return data
 
@@ -147,10 +148,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True)
-    xdl = args.compiler.resolve(strict=True)
-    result, designs = exercise(out, xdl)
-    result["answers"] = answers(out, xdl)
+    xumi = args.compiler.resolve(strict=True)
+    result, designs = exercise(out, xumi)
+    result["answers"] = answers(out, xumi)
     for parallel, source in designs.items():
         key = "parallel" if parallel else "arbitrate"
-        result[key]["hx8k"] = physical(out / key / "device", xdl, source, parallel)
+        result[key]["hx8k"] = physical(out / key / "device", xumi, source, parallel)
     (out / "results.json").write_text(json.dumps(result, sort_keys=True, indent=2) + "\n")

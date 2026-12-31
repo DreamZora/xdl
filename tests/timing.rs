@@ -1,19 +1,19 @@
 use serde_json::json;
 use std::collections::BTreeMap;
-use xdl::{compile, compile_with_timing, dump, Compilation};
+use xumi::{compile, compile_with_timing, dump, Compilation};
 
-const BLINK: &str = include_str!("../examples/blink/next.xdl");
-const TIMED: &str = include_str!("../examples/timing/Blink.xdl");
-const BOARD: &str = include_str!("../examples/timing/board50.xdlt");
-const FAST: &str = include_str!("../examples/timing/board100.xdlt");
+const BLINK: &str = include_str!("../examples/blink/next.xum");
+const TIMED: &str = include_str!("../examples/timing/Blink.xum");
+const BOARD: &str = include_str!("../examples/timing/board50.xumt");
+const FAST: &str = include_str!("../examples/timing/board100.xumt");
 
-fn check(src: &str, files: &[(&str, &str)]) -> xdl::Result<Compilation> {
-    compile_with_timing("top.xdl", src, &BTreeMap::new(), files)
+fn check(src: &str, files: &[(&str, &str)]) -> xumi::Result<Compilation> {
+    compile_with_timing("top.xum", src, &BTreeMap::new(), files)
 }
 
 #[test]
 fn merge_by_input_with_independent_hardware_and_locations() {
-    let c = check(TIMED, &[("board.xdlt", BOARD)]).unwrap();
+    let c = check(TIMED, &[("board.xumt", BOARD)]).unwrap();
     let report = c.timing_json();
     assert_eq!(report["level"], "L0");
     assert_eq!(report["sta"], "not_run");
@@ -28,12 +28,12 @@ fn merge_by_input_with_independent_hardware_and_locations() {
     assert_eq!(clock["declared_at"]["line"], 2);
     assert_eq!(report["requirements"][0]["expected_hz"], "50000000");
     let plain = check(BLINK, &[]).unwrap();
-    let board = check(BLINK, &[("board.xdlt", BOARD)]).unwrap();
+    let board = check(BLINK, &[("board.xumt", BOARD)]).unwrap();
     assert_eq!(plain.timing_json()["unconstrained_clocks"], json!(["clk"]));
     assert_eq!(dump(&plain.design), dump(&board.design));
     assert_eq!(
         board.timing_json()["clocks"][0]["sources"][0]["file"],
-        "board.xdlt"
+        "board.xumt"
     );
 }
 
@@ -51,11 +51,11 @@ fn all_units_are_exact_even_beyond_machine_precision() {
         "0.05GHz",
     ] {
         let board = BOARD.replace("50MHz", value);
-        let c = check(TIMED, &[("u.xdlt", &board)]).unwrap();
+        let c = check(TIMED, &[("u.xumt", &board)]).unwrap();
         assert_eq!(c.timing_json()["clocks"][0]["period_ns"], "20");
     }
     let text = TIMED.replace("20ns", "20.0000000000000000001ns");
-    let error = compile("top.xdl", &text, &BTreeMap::new()).unwrap_err();
+    let error = compile("top.xum", &text, &BTreeMap::new()).unwrap_err();
     assert_eq!(error.code, "E_TIMING_CONFLICT");
     assert!(error
         .message
@@ -65,10 +65,10 @@ fn all_units_are_exact_even_beyond_machine_precision() {
 #[test]
 fn waveform_equality_and_conflict_are_independent_of_file_order() {
     let custom = (
-        "a.xdlt",
+        "a.xumt",
         "timing for Blink {clock clk = period(20ns,rise=0ns,fall=10ns)}",
     );
-    let board = ("b.xdlt", BOARD);
+    let board = ("b.xumt", BOARD);
     let files = [board, custom, board];
     let combined = check(BLINK, &files).unwrap().timing_json();
     assert_eq!(
@@ -81,7 +81,7 @@ fn waveform_equality_and_conflict_are_independent_of_file_order() {
         2
     );
     let bad = (
-        "a.xdlt",
+        "a.xumt",
         "timing for Blink {clock clk = period(20ns,rise=2ns,fall=10ns)}",
     );
     let forward = check(BLINK, &[board, bad]).unwrap_err();
@@ -113,14 +113,14 @@ fn constraints_use_elaborated_constants_and_can_precede_a_clock_in_another_file(
     assert_eq!(c.timing_json()["clocks"][0]["period_ns"], "40");
     let e = check(&src, &[]).unwrap_err();
     assert_eq!(e.code, "E_TIMING_TARGET");
-    let e = check(BLINK, &[("wrong.xdlt", FAST)]).unwrap_err();
+    let e = check(BLINK, &[("wrong.xumt", FAST)]).unwrap_err();
     assert_eq!(e.code, "E_TIMING_CONFLICT");
-    assert_eq!(e.source.as_deref(), Some("wrong.xdlt"));
+    assert_eq!(e.source.as_deref(), Some("wrong.xumt"));
     assert_eq!((e.at.line, e.at.column), (3, 5));
     for item in [
-        "top.xdl:1:14",
+        "top.xum:1:14",
         "20ns",
-        "wrong.xdlt:2:5",
+        "wrong.xumt:2:5",
         "10ns",
         "Blink.clk",
     ] {
@@ -159,19 +159,19 @@ fn bad_external_constraints_keep_their_own_source() {
         ("clock clk = ", "E_TIMING_VALUE"),
     ] {
         let text = format!("timing for Blink {{\n  {body}}}");
-        let e = check(BLINK, &[("bad.xdlt", &text)]).unwrap_err();
-        assert_eq!(e.source.as_deref(), Some("bad.xdlt"), "{body}");
+        let e = check(BLINK, &[("bad.xumt", &text)]).unwrap_err();
+        assert_eq!(e.source.as_deref(), Some("bad.xumt"), "{body}");
         assert_eq!(e.at.line, 2, "{body}");
         assert_eq!(e.code, code, "{body}");
     }
-    let e = check(BLINK, &[("wrong.xdlt", &BOARD.replace("Blink", "Other"))]).unwrap_err();
+    let e = check(BLINK, &[("wrong.xumt", &BOARD.replace("Blink", "Other"))]).unwrap_err();
     assert_eq!(e.code, "E_TIMING_TARGET");
     assert!(e.message.contains("Other") && e.message.contains("Blink"));
 }
 
 #[test]
 fn one_input_with_two_active_edges_is_one_physical_source() {
-    let src = include_str!("../examples/clocks/phases.xdl")
+    let src = include_str!("../examples/clocks/phases.xum")
         .replace("in clk: clock", "in clk: clock @period(1ns)");
     let report = check(&src, &[]).unwrap().timing_json();
     assert_eq!(report["clocks"].as_array().unwrap().len(), 1);
@@ -181,13 +181,13 @@ fn one_input_with_two_active_edges_is_one_physical_source() {
 
 #[test]
 fn two_revisions_of_the_same_file_cannot_share_a_location() {
-    let err = check(BLINK, &[("board.xdlt", BOARD), ("board.xdlt", FAST)]).unwrap_err();
+    let err = check(BLINK, &[("board.xumt", BOARD), ("board.xumt", FAST)]).unwrap_err();
     assert_eq!(err.code, "E_TIMING_FILE");
 }
 
 #[test]
 fn invalid_period_on_multi_domain_data_is_not_a_missing_domain() {
-    let src = include_str!("../examples/clocks/level.xdl")
+    let src = include_str!("../examples/clocks/level.xum")
         .replace("data_in: bit @src", "data_in: bit @period(20ns)");
     let err = check(&src, &[]).unwrap_err();
     assert_eq!(err.code, "E_TIMING_TARGET");

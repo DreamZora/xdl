@@ -1,5 +1,5 @@
 //! All costs refer to one elaborated snapshot. In particular, do not rebuild
-//! each output in another xdl process after reporting the source locations.
+//! each output in another xumi process after reporting the source locations.
 mod cells;
 mod compare;
 mod inventory;
@@ -13,11 +13,11 @@ use std::fmt::Write as _;
 use std::fs;
 use std::path::Path;
 use std::process::ExitCode;
-use xdl::project::Build;
-use xdl::SavedMap;
+use xumi::project::Build;
+use xumi::SavedMap;
 
-const HELP: &str = "Usage: xdl resources FILE.xdl [design options] [--verify-map MAP]
-       xdl resources xdl.toml [--events]
+const HELP: &str = "Usage: xumi resources FILE.xum [design options] [--verify-map MAP]
+       xumi resources xumi.toml [--events]
        Either form accepts [--synth sv|v|rtlil|gates|all --yosys PATH]
            [--compare BASE.json] [--verify-report REPORT.json] [--budget LIMITS.toml]
 Report logical state by definition and instance as JSON. With explicit Yosys,
@@ -25,11 +25,11 @@ measure generic cells, not physical timing or technology area. Budget rules:
 [[rule]]
 metric = \"sv.mapped.flops\"
 max = 32
-max_delta = 4   # needs --compare or xdl diff
+max_delta = 4   # needs --compare or xumi diff
 Exit: 0 success, 1 invalid input, 2 exceeded, 3 tool failure, 4 incomparable,
-5 uncovered rule. Use xdl diff OLD NEW with the same --synth and --budget options.";
+5 uncovered rule. Use xumi diff OLD NEW with the same --synth and --budget options.";
 
-const FORMAT: &str = "xdl-resources-v2";
+const FORMAT: &str = "xumi-resources-v2";
 const TARGETS: [&str; 4] = ["sv", "v", "rtlil", "gates"];
 
 fn hex(bytes: &[u8]) -> String {
@@ -231,7 +231,7 @@ impl DiffOptions {
     }
 }
 
-fn diagnostic(e: xdl::Error) -> String {
+fn diagnostic(e: xumi::Error) -> String {
     format!(
         "{}:{}:{}: {}: {}",
         e.source.as_deref().unwrap_or("design"),
@@ -517,7 +517,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
         let saved = SavedMap::parse(&read_source(&path)?)
             .map_err(|e| format!("{path}: E_STALE_MAP: {e}"))?;
         if !saved.direct() {
-            return Err(format!("{path}: E_STALE_MAP: expected xdl-netmap-v1"));
+            return Err(format!("{path}: E_STALE_MAP: expected xumi-netmap-v1"));
         }
         saved.verify(&build, true, false).map_err(diagnostic)?;
     }

@@ -98,7 +98,7 @@ def rows():
 
 def baseline(compiler, engine):
     expected = list(rows())
-    result = subprocess.run([compiler, HERE / 'desk.xdl', '--sim', '-', '--engine', engine],
+    result = subprocess.run([compiler, HERE / 'desk.xum', '--sim', '-', '--engine', engine],
                             text=True, input=''.join(json.dumps(row) + '\n' for row in expected),
                             capture_output=True, timeout=60)
     if result.returncode:

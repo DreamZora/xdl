@@ -1,4 +1,4 @@
-"""F07 experiment. Emit ordinary XDL from explicit, equal-width signed views."""
+"""F07 experiment. Emit ordinary Xumi from explicit, equal-width signed views."""
 from dataclasses import dataclass
 
 from ...example_history import ROOT

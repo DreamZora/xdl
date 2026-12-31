@@ -27,7 +27,7 @@ def load_cases() -> tuple[Case, ...]:
     data = json.dumps(ordered, sort_keys=True, separators=(",", ":"))
     if sha256(data.encode()).hexdigest() != DIGEST:
         raise ValueError("configuration or vector drift in 6a reference")
-    return tuple(Case(ROOT / "examples" / name / "next.xdl", TOPS[name], params, tuple(v))
+    return tuple(Case(ROOT / "examples" / name / "next.xum", TOPS[name], params, tuple(v))
                  for name, params, v in cases)
 
 
@@ -96,7 +96,7 @@ def verify_fault(case, result):
     phase = "before" if phase == "before" else "after"
     detail = (f"sample {index} phase={phase} signal={signal} "
               f"expected={expected} actual={actual}")
-    prefix = f"input.xdl:{DRIVERS[case.top]}: E_MISMATCH: {detail} inputs="
+    prefix = f"input.xum:{DRIVERS[case.top]}: E_MISMATCH: {detail} inputs="
     lines = result.stdout.splitlines()
     if (result.returncode != 1 or len(lines) != index - 1 or
             not result.stderr.startswith(prefix)):

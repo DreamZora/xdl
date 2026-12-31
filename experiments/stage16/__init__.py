@@ -23,7 +23,7 @@ def tree(work):
         }}
     }}
 """
-        path = work / f"{name}.xdl"
+        path = work / f"{name}.xum"
         path.write_text(source)
         files.append(path.name)
     count = None
@@ -36,7 +36,7 @@ def tree(work):
         count = 7 if reset else count+1
         rows.append(row | dict(expect=dict(y=i+4096*count)))
     (work / "vectors.jsonl").write_text("".join(json.dumps(row)+"\n" for row in rows))
-    return ["Fabric.xdl", *(arg for file in files[:-1] for arg in ("--lib", file))]
+    return ["Fabric.xum", *(arg for file in files[:-1] for arg in ("--lib", file))]
 
 
 def fixture(work, name):
@@ -46,6 +46,6 @@ def fixture(work, name):
         n = int(name)
         _, args = project(work, n)
         stimulus(work, n, {16: None, 88: 94, 89: 4}[n])
-    paths = {p.name: digest(p) for p in work.iterdir() if p.suffix in (".xdl", ".hex", ".jsonl")}
+    paths = {p.name: digest(p) for p in work.iterdir() if p.suffix in (".xum", ".hex", ".jsonl")}
     identity = sha256(json.dumps(paths, sort_keys=True).encode()).hexdigest()
     return args, identity

@@ -1,0 +1,11 @@
+version = 1
+top = "Measure"
+source = "Measure.xum"
+library_roots = ["lib", "extra"]
+
+[package]
+name = "measure"
+version = "1.0.0"
+
+[images]
+LIMITS = "limits.hex"

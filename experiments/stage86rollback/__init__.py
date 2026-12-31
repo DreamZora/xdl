@@ -2,8 +2,8 @@
 import gzip
 from pathlib import Path
 
-from xdl_tools.coverage import decode, require
-from xdl_tools.project import digest, encoded
+from xumi_tools.coverage import decode, require
+from xumi_tools.project import digest, encoded
 from .. import stage86late as late
 from ..stage86bounded import PATCH
 from ..stage86edges import CELL, GATE, LAYER, TOP, fingerprint, snapshot

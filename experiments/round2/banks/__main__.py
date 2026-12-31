@@ -9,7 +9,7 @@ from .runner import run
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     parser.add_argument("--orc", type=Path)
     parser.add_argument("--quick", action="store_true", help="skip synthesis and hardware replay")
     parser.add_argument("--json", type=Path, help="write the complete report")

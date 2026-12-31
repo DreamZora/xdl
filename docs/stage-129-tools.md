@@ -1,21 +1,21 @@
-# 第 129 阶段　用 xdl process 保留可重跑的外部工具记录
+# 第 129 阶段　用 xumi process 保留可重跑的外部工具记录
 
-Yosys 退出码为零，但这次真的导出了网表吗？让 `xdl process run` 只带指定输入进入空目录，声明这次必须产出的文件。检查通过后，`publish` 才把产物放进新目录。缩位和精度问题见 [xdl ranges](stage-129-ranges.md)。
+Yosys 退出码为零，但这次真的导出了网表吗？让 `xumi process run` 只带指定输入进入空目录，声明这次必须产出的文件。检查通过后，`publish` 才把产物放进新目录。缩位和精度问题见 [xumi ranges](stage-129-ranges.md)。
 
 ## 导出、核对、交付
 
 在 Linux 上从仓库根运行。示例显式选用本机 Yosys，其他命令不需要它。
 
 ```sh
-xdl=target/release/xdl
+xumi=target/release/xumi
 work=$(mktemp -d)
-"$xdl" examples/adder/next.xdl --emit v -o "$work/design.v"
-"$xdl" process run --records "$work/records" --directory "$work" \
+"$xumi" examples/adder/next.xum --emit v -o "$work/design.v"
+"$xumi" process run --records "$work/records" --directory "$work" \
   --input design.v --output net.json --timeout 30 -- \
   "$(command -v yosys)" -q -p \
   'read_verilog design.v; hierarchy -check -top Adder; check -assert; write_json net.json'
-"$xdl" process verify "$work"/records/attempt-*
-"$xdl" process publish "$work"/records/attempt-* "$work/delivery"
+"$xumi" process verify "$work"/records/attempt-*
+"$xumi" process publish "$work"/records/attempt-* "$work/delivery"
 ```
 
 这里使用只有一次运行的新目录。后续操作直接用 JSON 的 `record` 字段选择那次记录。去掉 `write_json net.json` 再运行，即使输入目录已有同名旧文件，仍返回 `missing_output`。首次交付保持原样；`publish` 不覆盖已有目录。
@@ -43,7 +43,7 @@ work=$(mktemp -d)
 ## 从原始输入重跑
 
 ```sh
-"$xdl" process replay "$work"/records/attempt-* --timeout 60
+"$xumi" process replay "$work"/records/attempt-* --timeout 60
 ```
 
 每次重跑在同级建立新目录，`replay_of` 关联原记录。只允许调整时限。读取的是保存的输入快照，不是编辑后的现场文件。更换可执行文件、改输入或换预期，请用 `run` 发起新请求。

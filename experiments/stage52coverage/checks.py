@@ -2,8 +2,8 @@
 from pathlib import Path
 import json
 
-from xdl_tools.coverage import assess, contract, decode, require
-from xdl_tools.coverage.paths import endpoints
+from xumi_tools.coverage import assess, contract, decode, require
+from xumi_tools.coverage.paths import endpoints
 from ..stage7d.measure import digest
 
 

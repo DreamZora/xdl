@@ -5,8 +5,8 @@ from pathlib import Path
 import shutil
 import resource
 
-from xdl_tools.process import execute, checked
-from xdl_tools.process.vvp import plugins
+from xumi_tools.process import execute, checked
+from xumi_tools.process.vvp import plugins
 from ..vvp_review.freeze import require
 from ..vvp_review.report import SAVED, check
 from .build import VARIANTS, digest

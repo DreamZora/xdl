@@ -1,1 +1,1 @@
-"""N5 default RAM investigation and a portable XDL library boundary."""
+"""N5 default RAM investigation and a portable Xumi library boundary."""

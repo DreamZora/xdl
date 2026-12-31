@@ -1,18 +1,18 @@
 # 第 123 阶段　改一张表，同步更新寄存器电路和软件
 
-**把地址、位宽、权限和复位值写在同一份 TOML 表里。** 用 `python3 -m xdl_tools regmap` 生成普通 XDL、C/C++ 头文件、Rust 模块、Markdown 地址表和带预期的 JSONL。生成器只在改表时使用。生成后的 XDL 交给单个 `xdl` 编译或仿真，不需要 Python，也不绑定某一种总线。
+**把地址、位宽、权限和复位值写在同一份 TOML 表里。** 用 `python3 -m xumi_tools regmap` 生成普通 Xumi、C/C++ 头文件、Rust 模块、Markdown 地址表和带预期的 JSONL。生成器只在改表时使用。生成后的 Xumi 交给单个 `xumi` 编译或仿真，不需要 Python，也不绑定某一种总线。
 
 ## 从仓库根试用
 
-生成器需要 Python 3.11+ 标准库。以下命令使用[四个寄存器的示例](../experiments/stage123/panel.toml)，只需准备默认构建的 `xdl`。
+生成器需要 Python 3.11+ 标准库。以下命令使用[四个寄存器的示例](../experiments/stage123/panel.toml)，只需准备默认构建的 `xumi`。
 
 ```sh
 set -eu
 d=$(mktemp -d)
-python3 -m xdl_tools regmap experiments/stage123/panel.toml --out "$d"
+python3 -m xumi_tools regmap experiments/stage123/panel.toml --out "$d"
 cat "$d/panel.md"
-target/release/xdl "$d/panel.xdl" --sim "$d/panel.jsonl"
-target/release/xdl "$d/panel.xdl" --emit sv -o "$d/panel.sv"
+target/release/xumi "$d/panel.xum" --sim "$d/panel.jsonl"
+target/release/xumi "$d/panel.xum" --emit sv -o "$d/panel.sv"
 ```
 
 第一个输出是地址表。第二个输出末行应有 `"checked":20`。第三条调用把生成的 RTL 写在同目录。改表后另选一个新目录，避免把两版软硬件混用。生成器先检查整表，再一次交付五个同名文件；非空目录和软链接目标报 `E_REGMAP`。
@@ -32,7 +32,7 @@ reset = 0x123
 
 - 模块名与寄存器名用小写 `snake_case`。每项独占一个 32 位字，`offset` 是相对基址的无符号字节偏移，须 4 字节对齐。允许留空洞，不按最高地址分配存储。
 - `width` 默认为 32，允许 1 到 32 位，数据右对齐，读回的高位补零。可存储字的 `reset` 默认为零，必须装得下。拼错属性、重名、地址重叠和越界均在生成前拒绝。
-- [独立描述检查](../xdl_tools/regmap/__init__.py)只定义这个本地端口的合同。多字段位布局、时钟域交接和软件访问排序由工程规定。
+- [独立描述检查](../xumi_tools/regmap/__init__.py)只定义这个本地端口的合同。多字段位布局、时钟域交接和软件访问排序由工程规定。
 
 ## 什么时候会改写
 

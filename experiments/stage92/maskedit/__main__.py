@@ -54,7 +54,7 @@ def interpreted(work, exe, w, path, flags, rows, notice):
             values[name], values[name + "x"] = p["value"], (1 << w) - 1 - p["known"]
         payload.append(json.dumps(dict(inputs=dict(values, store=0))))
     (work / "stimuli.jsonl").write_text("\n".join(payload) + "\n")
-    raw = run(work, exe, HERE / "Observe.xdl", "--lib", path, *flags, "--events", "stimuli.jsonl",
+    raw = run(work, exe, HERE / "Observe.xum", "--lib", path, *flags, "--events", "stimuli.jsonl",
               "--known-bits", "--batch-size", "128", notice=notice)
     records = [json.loads(line) for line in raw.splitlines()]
     require(records.pop() == dict(engine="interpreter", events=len(rows), checked=0, status="ok"), w)

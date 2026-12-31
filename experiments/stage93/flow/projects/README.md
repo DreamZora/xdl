@@ -2,7 +2,7 @@
 
 ## 公开对照与判据
 
-基线为 `728c782b` 的 [UartTx](../../../../examples/uart/UartTx.xdl) 和 [BufferedRle](../../../../examples/rle_fifo/BufferedRle.xdl)。前者默认每位 3 拍，后者默认用 3 项队列。保持顶层端口与编码逻辑，在临时副本里只换队列接线。两者都比较[手写双槽](../../../../examples/fifo2/next.xdl)、[原生寄存器和 RAM 队列](../../../../examples/storage/fifo.xdl)、正式 `stored` 和候选 `skid`、`cut_ready`、`fifo`、`sync_fifo`。UART 另按[第 91 阶段](../../../../docs/stage-91-projects.md)复现旧 XFifo 多 11 个单元、3 个触发器的原始结果。XFifo 与原生队列仅模块名不同，不作独立设计计数。
+基线为 `728c782b` 的 [UartTx](../../../../examples/uart/UartTx.xum) 和 [BufferedRle](../../../../examples/rle_fifo/BufferedRle.xum)。前者默认每位 3 拍，后者默认用 3 项队列。保持顶层端口与编码逻辑，在临时副本里只换队列接线。两者都比较[手写双槽](../../../../examples/fifo2/next.xum)、[原生寄存器和 RAM 队列](../../../../examples/storage/fifo.xum)、正式 `stored` 和候选 `skid`、`cut_ready`、`fifo`、`sync_fifo`。UART 另按[第 91 阶段](../../../../docs/stage-91-projects.md)复现旧 XFifo 多 11 个单元、3 个触发器的原始结果。XFifo 与原生队列仅模块名不同，不作独立设计计数。
 
 - UART 持续提交不同字节，独立按起始位、低位在前的 8 位数据和停止位核对线路。区分接收、开始发送和整帧完成；在发射和排队期间复位，核对取消与恢复。
 - 游程编码器用 17 位记录同时传递字节、长度与帧尾。在停顿、同值帧、255 字节分段和复位下，分别核对输入接收、输出交付及取消。无效期三字段都须为零，`stored` 需显式保护。
@@ -61,13 +61,13 @@ Yosys 0.52，`synth -flatten -noabc`，排除 `$scopeinfo`。每格是总单元 
 | RLE | cut_ready | 331 / 70 / 20 | 331 / 70 / 20 | 327 / 70 / 20 |
 | RLE | sync_fifo | 450 / 108 / 20 | 500 / 108 / 20 | 492 / 108 / 20 |
 
-第 91 阶段的 [XFifo 适配器](../../../stage91/projects/__main__.py)仍能复现 UART 的 112 → 123、33 → 36。改用同一 RAM 实现而去掉适配层，四种格式成本不变。换成 [fifo_pair](../lib/std/fifo_pair.xdl) 后，占用和满标志取代地址与计数，两个字用寄存器保存，回到手写成本。最长组合级数从 12 回到 14（双 RTL 与字级）。RLE 深度 3 走 [fifo_ring](../lib/std/fifo_ring.xdl)，保留原生队列的 51 位数组。`sync_fifo` 的读口另存 8 或 17 位。这里按顶层统计，未验证目标器件映射或布线。
+第 91 阶段的 [XFifo 适配器](../../../stage91/projects/__main__.py)仍能复现 UART 的 112 → 123、33 → 36。改用同一 RAM 实现而去掉适配层，四种格式成本不变。换成 [fifo_pair](../lib/std/fifo_pair.xum) 后，占用和满标志取代地址与计数，两个字用寄存器保存，回到手写成本。最长组合级数从 12 回到 14（双 RTL 与字级）。RLE 深度 3 走 [fifo_ring](../lib/std/fifo_ring.xum)，保留原生队列的 51 位数组。`sync_fifo` 的读口另存 8 或 17 位。这里按顶层统计，未验证目标器件映射或布线。
 
 ## 复测
 
 任务登记 `8bbad94f`，候选 `81183966`，独立模型 `7f847f4f`。[归档](results.json)分列每种接法的首差、实例路径、源级寄存器、数组、同步读口、真实交付和四路结构。首个同步复位沿只查沿后，之后每拍核对沿前和沿后。15 种接法共 3,687 拍，解释器和四种输出综合前后均通过；每种接法还核对一次注错首差，恢复后跑正常轨迹。9 种无 RAM 接法的 ORC 共通过 2,190 拍，另 6 种含 RAM 接法按 `E_TARGET` 拒绝。UART 五种同合同接法另用解释器通过原 [33 拍短例](../../../../examples/uart/short.jsonl)。
 
-从仓库根运行。[实跑](__main__.py)从本地 Git 读取[冻结的示例](../../../example_history.py)，使用第 93 阶段的默认程序和第 92 阶段的 [LLVM ORC 构建](../../../../docs/stage-7d3.md)。新版 ORC 已支持 RAM，不适用这里的六个拒绝判据。另需 Python 3.11+、Yosys 0.52、Icarus Verilog 12.0 和 vvp。用 `--library-root` 可替换候选目录 `experiments/stage93/flow/lib`。加 `--out target/flow-projects.json` 另存结果，省略时对照归档。
+复现旧成本和六项拒绝时，用更名前的 `7eaade15` 独立检出目录作为仓库根。[实跑](__main__.py)从本地 Git 读取[冻结的示例](../../../example_history.py)，使用第 93 阶段的默认程序和第 92 阶段的 [LLVM ORC 构建](../../../../docs/stage-7d3.md)。新版 ORC 已支持 RAM，不适用这里的六个拒绝判据。另需 Python 3.11+、Yosys 0.52、Icarus Verilog 12.0 和 vvp。用 `--library-root` 可替换候选目录 `experiments/stage93/flow/lib`。加 `--out target/flow-projects.json` 另存结果，省略时对照归档。
 
 ```sh
 python3 -m unittest experiments.stage93.flow.projects.test_projects

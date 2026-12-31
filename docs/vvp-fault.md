@@ -28,7 +28,7 @@ objdump -d --start-address=0xb4d60 --stop-address=0xb4d85 "$bin"
 | vvp | `e0a087a4906d5a9cd1b0b85c9b4c2081704c2c9bcd94f224437fc56b15fc440d` |
 | 调试文件 | `9a4e68df933e9e37546bb1b829e1f45e911cbd9d52bfb90b68d057027881637f` |
 
-动态符号 `schedule_functor(vvp_gen_event_s*)` 从 `0xb4d60` 开始。偏移 +27 的指令从刚取出的非空链表头读取下一项，行号表映射到 `vvp/slab.h:91`。可以交叉查看 Icarus v12 的[通用事件分配与回收](https://github.com/steveicarus/iverilog/blob/v12_0/vvp/schedule.cc#L519-L530)及[空闲项分配](https://github.com/steveicarus/iverilog/blob/v12_0/vvp/slab.h#L73-L93)。故障指令不访问栈。单凭这一行无法判断导致异常指针的更早事件，更不能把故障归到某个 XDL 信号或外部插件。
+动态符号 `schedule_functor(vvp_gen_event_s*)` 从 `0xb4d60` 开始。偏移 +27 的指令从刚取出的非空链表头读取下一项，行号表映射到 `vvp/slab.h:91`。可以交叉查看 Icarus v12 的[通用事件分配与回收](https://github.com/steveicarus/iverilog/blob/v12_0/vvp/schedule.cc#L519-L530)及[空闲项分配](https://github.com/steveicarus/iverilog/blob/v12_0/vvp/slab.h#L73-L93)。故障指令不访问栈。单凭这一行无法判断导致异常指针的更早事件，更不能把故障归到某个 Xumi 信号或外部插件。
 
 ## 交付处理
 

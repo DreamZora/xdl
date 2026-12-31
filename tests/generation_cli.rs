@@ -9,7 +9,7 @@ struct Project(PathBuf);
 impl Project {
     fn new(name: &str) -> Self {
         let path =
-            std::env::temp_dir().join(format!("xdl generation {name} {}", std::process::id()));
+            std::env::temp_dir().join(format!("xumi generation {name} {}", std::process::id()));
         fs::create_dir(&path).unwrap();
         Self(path)
     }
@@ -23,7 +23,7 @@ impl Project {
     }
 
     fn run(&self, args: &[&str]) -> Output {
-        Command::new(env!("CARGO_BIN_EXE_xdl"))
+        Command::new(env!("CARGO_BIN_EXE_xumi"))
             .current_dir(&self.0)
             .args(args)
             .output()
@@ -62,22 +62,22 @@ impl Drop for Project {
 fn branches_bind_statically_but_only_selected_neighbors_are_evaluated() {
     let p = Project::new("axes");
     p.write("a.in", "// ${skip}\r\n#param N = 1\r\n#for r in 2\n#for c in N + r\n#if (c + 1 < N+r)\n${r * (N+1) + c} -> ${r}_${c[+1]}\n#else\n${r}_${c} end\n#end\n#end\n#end");
-    let args = ["expand", "a.in", "-P", "N=2", "-o", "out dir/a.xdl"];
+    let args = ["expand", "a.in", "-P", "N=2", "-o", "out dir/a.xum"];
     assert_eq!(p.ok(&args)["lines"], 6);
     assert_eq!(
-        p.read("out dir/a.xdl"),
+        p.read("out dir/a.xum"),
         "// ${skip}\n0 -> 0_1\n0_1 end\n3 -> 1_1\n4 -> 1_2\n1_2 end\n"
     );
-    let site = p.ok(&["topology", "out dir/a.xdl", "6"]);
+    let site = p.ok(&["topology", "out dir/a.xum", "6"]);
     assert_eq!(
         site,
         json!({"template":"a.in","axes":["r","c"],"coordinate":[1,2],"role":"line_8","line":8,"start":6,"end":6})
     );
     p.error(&[&args[..], &["-P", "N=3"]].concat(), "E_PARAM");
-    p.error(&["expand", "a.in", "-P", "X=1", "-o", "a.xdl"], "E_PARAM");
-    p.error(&["expand", "missing.in", "-o", "a.xdl"], "missing.in: E_IO");
-    p.error(&["topology", "out dir/a.xdl", "7"], "E_ORIGIN");
-    p.error(&["topology", "out dir/a.xdl", "0"], "E_ORIGIN");
+    p.error(&["expand", "a.in", "-P", "X=1", "-o", "a.xum"], "E_PARAM");
+    p.error(&["expand", "missing.in", "-o", "a.xum"], "missing.in: E_IO");
+    p.error(&["topology", "out dir/a.xum", "7"], "E_ORIGIN");
+    p.error(&["topology", "out dir/a.xum", "0"], "E_ORIGIN");
 }
 
 #[test]
@@ -112,9 +112,9 @@ fn invalid_static_programs_fail_before_publication() {
         (&"a".repeat((1 << 20) + 1), "E_QUOTA"),
     ] {
         p.write("a.in", text);
-        let msg = p.error(&["expand", "a.in", "-o", "a.xdl"], code);
+        let msg = p.error(&["expand", "a.in", "-o", "a.xum"], code);
         assert!(msg.starts_with("a.in:"), "{msg}");
-        assert!(!p.0.join("a.xdl").exists());
+        assert!(!p.0.join("a.xum").exists());
     }
 }
 
@@ -122,45 +122,45 @@ fn invalid_static_programs_fail_before_publication() {
 fn failed_compile_keeps_the_checked_pair_and_maps_the_whole_cycle() {
     let p = Project::new("loop");
     p.write(
-        "Ring.xdl.in",
-        include_str!("../experiments/stage47a/Ring.xdl.in"),
+        "Ring.xum.in",
+        include_str!("../experiments/stage47a/Ring.xum.in"),
     );
     p.write(
-        "Invert.xdl",
-        include_str!("../experiments/stage47a/Invert.xdl"),
+        "Invert.xum",
+        include_str!("../experiments/stage47a/Invert.xum"),
     );
     let args = [
         "expand",
-        "Ring.xdl.in",
+        "Ring.xum.in",
         "-o",
-        "Ring.xdl",
+        "Ring.xum",
         "--lib",
-        "Invert.xdl",
+        "Invert.xum",
     ];
     assert_eq!(p.ok(&args)["compiled"], true);
     let msg = p.error(&[&args[..], &["-P", "CLOSE=1"]].concat(), "E_COMB_LOOP");
     for site in [
-        "Ring.xdl.in:12 [i=2]",
-        "Ring.xdl.in:12 [i=1]",
-        "Ring.xdl.in:9 [i=0]",
+        "Ring.xum.in:12 [i=2]",
+        "Ring.xum.in:12 [i=1]",
+        "Ring.xum.in:9 [i=0]",
     ] {
         assert!(msg.contains(site), "{msg}");
     }
     let check = [&args[..], &["--check"]].concat();
     p.ok(&check);
     p.error(&[&check[..], &["-P", "N=4"]].concat(), "E_STALE");
-    let mut map: Value = serde_json::from_str(&p.read("Ring.xdl.json")).unwrap();
+    let mut map: Value = serde_json::from_str(&p.read("Ring.xum.json")).unwrap();
     map["spans"][2]["coordinate"] = json!([9]);
-    p.write("Ring.xdl.json", &map.to_string());
+    p.write("Ring.xum.json", &map.to_string());
     p.error(&check, "E_STALE");
-    p.error(&["topology", "Ring.xdl", "3"], "E_STALE");
+    p.error(&["topology", "Ring.xum", "3"], "E_STALE");
     p.ok(&args);
     p.ok(&check);
-    p.write("Ring.xdl.in", "manually changed");
-    p.error(&["topology", "Ring.xdl", "1"], "E_STALE");
-    p.write("Ring.xdl", "manual");
+    p.write("Ring.xum.in", "manually changed");
+    p.error(&["topology", "Ring.xum", "1"], "E_STALE");
+    p.write("Ring.xum", "manual");
     p.error(&args, "E_OUTPUT");
-    assert_eq!(p.read("Ring.xdl"), "manual");
+    assert_eq!(p.read("Ring.xum"), "manual");
 }
 
 #[test]
@@ -187,11 +187,11 @@ expr.packed = {op="pack",items=["x","y","z"]}
 expr.valid = {op="valid",index="addr",count=4}
 expr.pick = {op="select",index="addr",items=["a","b","c","d"]}
 "#;
-    let args = ["topology", "generate", "plan.toml", "-o", "bus.xdl"];
+    let args = ["topology", "generate", "plan.toml", "-o", "bus.xum"];
     p.write("plan.toml", plan);
     p.ok(&args);
-    assert_eq!(p.read("bus.xdl"), "3 5 slice(x, 36, 29)\ncat(cat(z, y), x)\n1 slot == 0 ? a : slot == 1 ? b : slot == 2 ? c : d\n");
-    let site = p.ok(&["topology", "bus.xdl", "2"]);
+    assert_eq!(p.read("bus.xum"), "3 5 slice(x, 36, 29)\ncat(cat(z, y), x)\n1 slot == 0 ? a : slot == 1 ? b : slot == 2 ? c : d\n");
+    let site = p.ok(&["topology", "bus.xum", "2"]);
     assert_eq!(site["coordinate"], json!([1, 0]));
     assert_eq!(site["start"], 1);
     assert_eq!(site["end"], 3);
@@ -244,7 +244,7 @@ fn one_checked_table_drives_both_the_design_and_its_software_constants() {
         "--config",
         "values.toml",
         "-o",
-        "bank.xdl",
+        "bank.xum",
         "--compile",
     ];
     p.ok(&headers);
@@ -253,7 +253,7 @@ fn one_checked_table_drives_both_the_design_and_its_software_constants() {
         p.read("bank.h"),
         "#define START_0 32u\n#define START_1 4294967264u\n"
     );
-    assert!(p.read("bank.xdl").contains("drive q = 4294967264"));
+    assert!(p.read("bank.xum").contains("drive q = 4294967264"));
     let site = p.ok(&["topology", "bank.h", "2"]);
     assert_eq!(site["coordinate"], json!([1]));
     p.error(&[&headers[..], &["--compile"]].concat(), "E_OUTPUT");

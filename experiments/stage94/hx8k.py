@@ -13,7 +13,7 @@ MHZ = 50
 
 
 def device(work, key, steps):
-    share = Path(os.environ.get("XDL_ICE_ROOT", "/usr"), "share").resolve()
+    share = Path(os.environ.get("XUMI_ICE_ROOT", "/usr"), "share").resolve()
     model = share / "yosys/ice40/cells_sim.v"
     launcher = []
     if share != Path("/usr/share"):

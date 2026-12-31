@@ -5,8 +5,8 @@ import json
 import shutil
 import subprocess
 
-from xdl_tools.coverage import require
-from xdl_tools.project import ProjectError, build, digest, encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import ProjectError, build, digest, encoded
 from ..editor.test_server import LspClient, span
 from ..stage76 import PHASES, Trial, fingerprint, inventory
 from ..stage76.__main__ import compare, run, trial

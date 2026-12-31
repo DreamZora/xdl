@@ -1,19 +1,19 @@
 # F19　未知地址的读值边界
 
-[最小电路](Hidden.xdl)把一位未初始化 RAM 作为两字 ROM 的读地址。ROM 字 0 和字 1 分别为 `a5`、`af`。同步复位禁止写入，首拍复位后地址仍然未知。
+[最小电路](Hidden.xum)把一位未初始化 RAM 作为两字 ROM 的读地址。ROM 字 0 和字 1 分别为 `a5`、`af`。同步复位禁止写入，首拍复位后地址仍然未知。
 
 从仓库根运行，需 Python 3.10+、Icarus 和 Yosys。
 
 ```sh
 cargo build --release --locked
-python3 -m experiments.stage8b.unknown_address --compiler target/release/xdl
+python3 -m experiments.stage8b.unknown_address --compiler target/release/xumi
 ```
 
 [脚本](__main__.py)在临时目录分别关闭写口（写入数据与使能都替换为常量 0），以及保留可写原文。两组都用 `--events --known-bits` 检查 Rust 解释器每次沿前、沿后的值和掩码。地址未知时要求 `known=0`、占位 `value=0`。四种硬件输出用 Icarus 重放，直出网表先经 Yosys `write_verilog -noattr`，综合统一从原产物执行 `synth -noabc -top Hidden`。
 
 ## 首拍实测
 
-XDL 0.6.0，程序 SHA-256 为 `75726f907719db8daf170baf8e5f7cc52dcd5473b9d6799df19a0391db5bb11d`。使用 Yosys 0.52（fee39a328）和 Icarus 12.0。各格依次为综合前和综合后的首拍输出。
+Xumi 0.6.0，程序 SHA-256 为 `75726f907719db8daf170baf8e5f7cc52dcd5473b9d6799df19a0391db5bb11d`。使用 Yosys 0.52（fee39a328）和 Icarus 12.0。各格依次为综合前和综合后的首拍输出。
 
 | 写口 | SV、V、字级 RTLIL 各自结果 | 直接门级 |
 | --- | --- | --- |

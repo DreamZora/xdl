@@ -10,7 +10,9 @@ from ..stage46b.runner import EXPLICIT, FAULTS as PRIOR, HERE as GROUP, SHIFT
 from ..stage78lang import require
 from ..syntax.verify_rtl import ROOT
 
-HERE = Path(__file__).resolve().parent
+from experiments.holdout import original
+
+HERE = original(Path(__file__).resolve().parents[0])
 CORDIC_SHIFT = V1 / SHIFT
 ARMS = ("explicit", "std-mux", "std-decode", "std-both", "dual-mux", "dual-decode", "dual-both")
 FAULTS = {

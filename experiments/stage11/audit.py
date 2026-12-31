@@ -1,4 +1,4 @@
-"""Join one physical UART path to XDL and keep timing coverage explicit."""
+"""Join one physical UART path to Xumi and keep timing coverage explicit."""
 from collections import Counter
 import re
 

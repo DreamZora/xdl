@@ -6,7 +6,7 @@ from math import exp, log, sqrt
 from pathlib import Path
 from statistics import median
 
-from xdl_tools.coverage import require, unique
+from xumi_tools.coverage import require, unique
 from ..stage90editor.latency import summary
 from . import (CPU, HERE, MODES, PROGRAM, ROUNDS, STEPS, WORKSPACE, expected_trace, schedule,
                starts, statuses, tree)

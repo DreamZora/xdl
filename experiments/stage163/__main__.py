@@ -1,4 +1,4 @@
-"""Replay the public fault matrix with only xdl (and optionally Yosys) in the guest."""
+"""Replay the public fault matrix with only xumi (and optionally Yosys) in the guest."""
 import argparse
 from collections import Counter
 import json
@@ -48,7 +48,7 @@ def audit(task, work, run, expected, cases):
         caught = {name for name in cases if int(expected[name][mode])}
         code = 1 if len(caught) != len(cases) else 0
         report = json.loads(run(*cmd, codes=(code,)))
-        equal(report['format'], 'xdl-mutants-v1', mode)
+        equal(report['format'], 'xumi-mutants-v1', mode)
         equal(set(report['mutants']), set(cases), mode)
         equal(set(report['detected']), caught, mode)
         for test in all_tests:
@@ -112,9 +112,9 @@ def replay_stall(work, cmd, run, report, change):
     good = json.loads(run(*short).splitlines()[-1])
     equal(good['checked'], len(reduced['rows']), 'reduced reference')
     old, new = change['changes'][0]
-    (work/'bad.xdl').write_text((work/change['file']).read_text().replace(old, new))
+    (work/'bad.xum').write_text((work/change['file']).read_text().replace(old, new))
     # The regular CLI reports mismatch details on stderr. Use V1 to retain them.
-    request = dict(version=1, top=short[0], libs=['bad.xdl', 'sample_delay.xdl'], sim='short.jsonl')
+    request = dict(version=1, top=short[0], libs=['bad.xum', 'sample_delay.xum'], sim='short.jsonl')
     failed = json.loads(run('--session-v1', codes=(1,), data=json.dumps(request)+'\n'))
     failure = failed['diagnostic']['event']
     equal(failure, reduced['first'], 'reduced fault')

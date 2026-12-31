@@ -1,6 +1,6 @@
 # 57　SG13G2 扩展目录的验收判据
 
-固定 `2ffba66c` 的 `xdl_tools` 为对照。两端使用同一 XDL 程序、Yosys、ABC、OpenSTA 和三角原始 Liberty。对照从 `git archive` 取出，候选安装时不要复制原有 `timing`、`clockpaths`、`iceio`、`iceproduct` 和旧命令分发器。候选工作目录只提供实际 XDL、约束、时钟关系和显式包，包内只复制清单与清单登记的文件。调用原生 XDL 制锁，工具层带锁显式运行任务。包与工程整体搬移，重复验锁和复核两类报告。
+固定 `2ffba66c` 的 `xumi_tools` 为对照。两端使用同一 Xumi 程序、Yosys、ABC、OpenSTA 和三角原始 Liberty。对照从 `git archive` 取出，候选安装时不要复制原有 `timing`、`clockpaths`、`iceio`、`iceproduct` 和旧命令分发器。候选工作目录只提供实际 Xumi、约束、时钟关系和显式包，包内只复制清单与清单登记的文件。调用原生 Xumi 制锁，工具层带锁显式运行任务。包与工程整体搬移，重复验锁和复核两类报告。
 
 | 输入 | 先验检查 |
 | --- | --- |

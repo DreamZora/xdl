@@ -1,5 +1,6 @@
 """Replay the frozen partition migration and the two independent first drafts."""
 
+from experiments.holdout import submitted
 import argparse
 from difflib import SequenceMatcher
 import json
@@ -142,7 +143,7 @@ def rejection(work, reply, text, wanted):
         require(diag["code"] == "E_MISMATCH" and event.items() <= diag["event"].items(), diag)
         return event
     at = diag["primary"]
-    lines = text if at["file"] in ("journal.xdl", "mirror.xdl") else (work / at["file"]).read_text()
+    lines = text if at["file"] in ("journal.xum", "mirror.xum") else (work / at["file"]).read_text()
     token = lines.splitlines()[at["line"]-1][at["column"]-1:at["end_column"]-1]
     require(not reply.get("trace") and (diag["code"], diag["instance"], token) == wanted, diag)
     return dict(code=diag["code"], instance=diag["instance"], token=token, at=at)
@@ -150,11 +151,11 @@ def rejection(work, reply, text, wanted):
 
 def migration(work, exe, top, candidate):
     folder = HERE / ("migrated" if candidate else "original") / top
-    files = [folder / (top + ".xdl")]
+    files = [folder / (top + ".xum")]
     if top == "journal":
-        files.append(folder / ("retain_pair.xdl" if candidate else "retain.xdl"))
+        files.append(folder / ("retain_pair.xum" if candidate else "retain.xum"))
     else:
-        files.append(HERE / "original/mirror/cell_pair.xdl")
+        files.append(HERE / "original/mirror/cell_pair.xum")
     initial, edited = partition(top), partition(top, True)
     base = request(work, files, initial[2])
     write_rows(work, edited[2], "new.jsonl")
@@ -192,7 +193,7 @@ def migration(work, exe, top, candidate):
 
 
 def changes(arm, start, folder):
-    files = sorted(p.name for p in start.glob("*.xdl"))
+    files = sorted(p.name for p in start.glob("*.xum"))
     require({p.name for p in folder.iterdir()} == {*files, "start", "end"}, arm)
     edits = {}
     for name in files:
@@ -205,24 +206,24 @@ def changes(arm, start, folder):
                 removed += j-i
                 added += m-k
         edits[name] = dict(added=added, removed=removed)
-        if name == "gauge.xdl":
+        if name == "gauge.xum":
             require(a[:1] == b[:1] and a[3:] == b[3:], "non-table edit")
         elif arm == "candidate":
-            require(name == "slot.xdl" and a[:8] == b[:8] and a[-4:] == b[-4:], name)
+            require(name == "slot.xum" and a[:8] == b[:8] and a[-4:] == b[-4:], name)
         else:
-            require(name == "calibrate.xdl" and a[:11] == b[:11] and a[-4:] == b[-4:], name)
+            require(name == "calibrate.xum" and a[:11] == b[:11] and a[-4:] == b[-4:], name)
     return edits
 
 
 def draft(arm, compilers):
     start = HERE / "edit" / arm
-    folder = HERE / "answers" / arm / "1"
+    folder = submitted(HERE / "answers") / arm / "1"
     elapsed = int((folder / "end").read_text()) - int((folder / "start").read_text())
     require(0 < elapsed <= 900_000_000_000, elapsed)
     results = dict(elapsed_ns=elapsed, changes=changes(arm, start, folder))
     for top, case, state in (("calibrate", calibrate, 20), ("gauge", gauge, 0)):
         exe = compilers[top]
-        names = [top + ".xdl"] + (["slot.xdl"] if top == "calibrate" else [])
+        names = [top + ".xum"] + (["slot.xum"] if top == "calibrate" else [])
         old, new = case(), case(True)
         with TemporaryDirectory() as tmp:
             work = Path(tmp)
@@ -247,7 +248,7 @@ def draft(arm, compilers):
             results[top] = dict(report, template_fault=fault)
             if top == "calibrate" and arm == "candidate":
                 # After scoring, distinguish the cost of grouping two types from AND ordering.
-                slot = work / "slot.xdl"
+                slot = work / "slot.xum"
                 slot.write_text(replace(slot.read_text(), "enabled & !tune_only & program_both",
                                         "enabled & (program_both & !tune_only)"))
                 regrouped, = session(work, exe, [req])

@@ -4,7 +4,7 @@
 
 ## 两道题和四份首稿
 
-[预登记与投放要求](../experiments/stage50ai/README.md)在 `270313e`，题包、独立预期、评分在 `e6343de`、`72a0777`、`730b533`。在 `834dd1e` 检查前三轮材料和原始程序后，依次投放下面四臂。每一对题有相同接口、时序、可改范围、原先功能和新需求。只改变初始乘法写法、对应提示和库导入。库写法允许实例化 [std.product](../experiments/stdlib/std/product.xdl) 的两个公开成员。候选写法用 `umul`、`smul`。
+[预登记与投放要求](../experiments/stage50ai/README.md)在 `270313e`，题包、独立预期、评分在 `e6343de`、`72a0777`、`730b533`。在 `834dd1e` 检查前三轮材料和原始程序后，依次投放下面四臂。每一对题有相同接口、时序、可改范围、原先功能和新需求。只改变初始乘法写法、对应提示和库导入。库写法允许实例化 [std.product](../experiments/stdlib/std/product.xum) 的两个公开成员。候选写法用 `umul`、`smul`。
 
 | 首稿及写法 | 秒 | 增 / 删行 | 首次公开编译 | 隐藏位宽 |
 | --- | ---: | ---: | --- | ---: |
@@ -57,8 +57,8 @@ B 的库首稿先选被减数和减数，再用一个减法器。原生首稿同
 ```sh
 set -eu
 python3 -m unittest discover -s experiments/stage50ai -t .
-base=target/p48/fixed/release/xdl
-trial=target/p50/products/release/xdl
+base=target/p48/fixed/release/xumi
+trial=target/p50/products/release/xumi
 work=$(mktemp -d "$PWD/target/product-ai.XXXXXXXX")
 python3 -m experiments.stage50ai --baseline "$base" --candidate "$trial" \
   --jobs 6 --out "$work/run" --compare
@@ -92,8 +92,8 @@ python3 -m experiments.stage50ai.control "$work/run" --candidate "$trial" --jobs
 ```sh
 set -eu
 python3 -m unittest discover -s experiments/stage50ai -t .
-base=target/p48/fixed/release/xdl
-trial=target/p51/default/release/xdl
+base=target/p48/fixed/release/xumi
+trial=target/p51/default/release/xumi
 work=$(mktemp -d "$PWD/target/product-recheck.XXXXXXXX")
 python3 -m experiments.stage50ai --baseline "$base" --candidate "$trial" \
   --jobs 5 --out "$work/run"

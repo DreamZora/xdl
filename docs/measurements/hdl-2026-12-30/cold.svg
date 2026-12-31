@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="390" viewBox="0 0 920 390" role="img" aria-labelledby="title desc">
-  <title id="title">Cold edits: median milliseconds for XDL, Veryl, SpinalHDL and Chisel (log scale)</title>
+  <title id="title">Cold edits: median milliseconds for Xumi, Veryl, SpinalHDL and Chisel (log scale)</title>
   <desc id="desc">Build: 10.869, 16.052, 2439.354, 2529.648; Swap: 10.587, 16.298, 2425.987, 2535.706; Rename: 10.807, 16.117, 2554.429, 2547.176; Diagnostic: 3.526, 7.889, 1198.863, 1238.122; Restore: 10.916, 16.519, 2488.262, 2552.429</desc>
   <style>
     text { font: 600 22px -apple-system, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #ecf3fc }
@@ -21,7 +21,7 @@
   <text class="label" x="26" y="268">Diagnostic</text>
   <text class="label" x="26" y="324">Restore</text>
   <g transform="translate(274 0)">
-    <text y="39">XDL</text>
+    <text y="39">Xumi</text>
     <text class="axis" x="-72" y="367">1</text>
     <text class="axis" x="-36" y="367">10</text>
     <text class="axis" x="0" y="367">100</text>

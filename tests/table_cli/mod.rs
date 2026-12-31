@@ -7,7 +7,7 @@ pub struct Work(PathBuf);
 
 impl Work {
     pub fn new(case: &str) -> Self {
-        let path = std::env::temp_dir().join(format!("xdl table {case} {}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("xumi table {case} {}", std::process::id()));
         fs::create_dir(&path).unwrap();
         Self(path)
     }
@@ -15,7 +15,7 @@ impl Work {
         fs::write(self.0.join(path), content).unwrap();
     }
     fn run(&self, args: &[&str]) -> Output {
-        Command::new(env!("CARGO_BIN_EXE_xdl"))
+        Command::new(env!("CARGO_BIN_EXE_xumi"))
             .env_clear()
             .current_dir(&self.0)
             .args(args)

@@ -1,6 +1,6 @@
 # 第 36c 阶段 · RAM 的同址语义和资源差异
 
-**相同的读写结果不能保证相同的存储实现。** [36a 的 256 × 16 位 RAM](../experiments/stage36a/Ram.xdl)在 iCE40 HX 目标上有 16 种原生配置，8 种映射到一块 RAM，另 8 种消耗 4,112 个触发器，超过 HX1K 容量。两组都通过完整规模的器件模型仿真。映射到触发器的配置没有做布局布线。
+**相同的读写结果不能保证相同的存储实现。** [36a 的 256 × 16 位 RAM](../experiments/stage36a/Ram.xum)在 iCE40 HX 目标上有 16 种原生配置，8 种映射到一块 RAM，另 8 种消耗 4,112 个触发器，超过 HX1K 容量。两组都通过完整规模的器件模型仿真。映射到触发器的配置没有做布局布线。
 
 [事前约定](../experiments/stage36c/README.md)在 `8f0419f` 登记，采用 `97c38cb` 默认编译器。沿用[同一镜像](../experiments/stage36a/data.hex)和端口。整字写仅在 `write` 中去掉最后一个参数，顶层的 `mask` 输入仍在，故意送入不同掩码核对其不应起作用。读口保持上升沿、读使能与高有效同步复位。以下数值均为 **SB_RAM40_4K 个数 / FF 个数 / SB_LUT4 个数**。详见[实测记录](../experiments/stage36c/results.json)。
 
@@ -43,7 +43,7 @@ wire expanded = same ? ((data & write) | (word & ~write)) : word;
 
 ```sh
 python3 -m unittest discover -s experiments/stage36c -t .
-python3 -m experiments.stage36c --compiler target/release/xdl --jobs 6 --compare
+python3 -m experiments.stage36c --compiler target/release/xumi --jobs 6 --compare
 ```
 
-本次在两个独立目录重新综合和仿真，报告逐字节一致，六项离线测试通过。每次都在 `target/stage36c/run-*` 新目录保留输入、命令、日志、快照、映射电路和实际观测。`--compare` 逐字节核对报告，包括工具和模型摘要。更换编译器或环境后去掉该选项分别核对输入与结果。没有测量位流、电气或时序。这些资源数限于当前工具、目标和 XDL 输出。
+本次在两个独立目录重新综合和仿真，报告逐字节一致，六项离线测试通过。每次都在 `target/stage36c/run-*` 新目录保留输入、命令、日志、快照、映射电路和实际观测。`--compare` 逐字节核对报告，包括工具和模型摘要。更换编译器或环境后去掉该选项分别核对输入与结果。没有测量位流、电气或时序。这些资源数限于当前工具、目标和 Xumi 输出。

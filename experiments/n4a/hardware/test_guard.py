@@ -7,7 +7,7 @@ import unittest
 from ...syntax.verify_rtl import run
 from .pack import guarded
 
-BITS = """module XdlDffe2_x(C, D, E, Q);
+BITS = """module XumiDffe2_x(C, D, E, Q);
   input C;
   input [1:0] D, E;
   output reg [1:0] Q;
@@ -24,7 +24,7 @@ BENCH = """module tb;
   wire [1:0] original_q, grouped_q;
   integer i;
   Original original(c, d, e, original_q);
-  XdlDffe2_x grouped(c, d, e, grouped_q);
+  XumiDffe2_x grouped(c, d, e, grouped_q);
   function bit4;
     input [1:0] value;
     case (value)
@@ -62,7 +62,7 @@ class IdleGuard(unittest.TestCase):
     def test_every_input_state_and_enable(self):
         with TemporaryDirectory() as tmp:
             path = Path(tmp)
-            (path/"dut.v").write_text(BITS.replace("XdlDffe2_x", "Original")+guarded(BITS))
+            (path/"dut.v").write_text(BITS.replace("XumiDffe2_x", "Original")+guarded(BITS))
             (path/"tb.v").write_text(BENCH)
             run(path, "iverilog", "-g2001", "-tnull", "dut.v")
             run(path, "iverilog", "-g2001", "-s", "tb", "-o", "sim", "dut.v", "tb.v")

@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import unittest
 
-from xdl_tools.editor.syntax import format_text, symbols
+from xumi_tools.editor.syntax import format_text, symbols
 from . import COMPILER, EDITOR
 from .test_server import LspClient, span
 
@@ -15,22 +15,22 @@ class LogicalNames(unittest.TestCase):
         source = ("import module as M\nimport common.module.util\n"
                   "import fields.out as O\nimport std.bits as B\n"
                   "module Top(in as:bit,out q:bit){drive q=as}")
-        names = symbols("file:///Top.xdl", source)
+        names = symbols("file:///Top.xum", source)
         self.assertEqual([s["name"] for s in names], ["M", "util", "O", "B", "Top", "as", "q"])
 
     def test_format_and_symbols(self):
         source = ('import   common . math\nimport Trial\n'
                   'import core . // import ignored as hidden\n io   as  Pins\n'
-                  'import Old from "../lib 目录//old.xdl"\n'
+                  'import Old from "../lib 目录//old.xum"\n'
                   'module Top(in as:bit,out q:bit){\ninst u=math . Buffer(d=as)\ndrive q=u.q\n}')
         expected = ('import common.math\nimport Trial\n'
                     'import core. // import ignored as hidden\nio as Pins\n'
-                    'import Old from "../lib 目录//old.xdl"\n'
+                    'import Old from "../lib 目录//old.xum"\n'
                     'module Top(in as: bit, out q: bit) {\n    inst u = math.Buffer(d = as)\n'
                     '    drive q = u.q\n}')
         self.assertEqual(format_text(source), expected)
         self.assertEqual(format_text(expected), expected)
-        names = symbols("file:///Top.xdl", source)
+        names = symbols("file:///Top.xum", source)
         self.assertEqual([s["name"] for s in names],
                          ["math", "Trial", "Pins", "Old", "Top", "as", "q", "u"])
         self.assertEqual([s["location"]["range"] for s in names[:4]],
@@ -44,23 +44,23 @@ class LogicalWorkspace(LspClient):
         libs = self.root / "lib 目录"
         app.mkdir()
         libs.mkdir()
-        self.top = app / "Top.xdl"
-        self.entry = libs / "math.xdl"
-        self.trial = libs / "other.xdl"
-        self.leaf = libs / "Leaf.xdl"
+        self.top = app / "Top.xum"
+        self.entry = libs / "math.xum"
+        self.trial = libs / "other.xum"
+        self.leaf = libs / "Leaf.xum"
         self.source = ("import common.math\nmodule Top(in d:bit,out q:bit){\n"
                        "inst u=math.Buffer(d=d)\ndrive q=u.q\n}\n")
         self.buffer = ("import Trial\nmodule Buffer(in d:bit,out q:bit){\n"
                        "inst v=Trial.Leaf(d=d)\ndrive q=v.q\n}\n")
         self.top.write_text(self.source)
-        self.entry.write_text('library Arithmetic { export Buffer from "Buffer.xdl" }')
-        self.entry.with_name("Buffer.xdl").write_text(self.buffer)
-        self.trial.write_text('library Hardware { export Leaf from "Leaf.xdl" }')
+        self.entry.write_text('library Arithmetic { export Buffer from "Buffer.xum" }')
+        self.entry.with_name("Buffer.xum").write_text(self.buffer)
+        self.trial.write_text('library Hardware { export Leaf from "Leaf.xum" }')
         self.leaf.write_text("module Leaf(in d:bit,out q:bit){\ndrive q=d\n}")
-        self.mappings = ('[libraries]\n"common.math"="../lib 目录/math.xdl"\n'
-                         'Trial="../lib 目录/other.xdl"\n')
-        self.manifest = app / "xdl.toml"
-        self.root_config = 'version=1\ntop="Top"\nsource="Top.xdl"\n'
+        self.mappings = ('[libraries]\n"common.math"="../lib 目录/math.xum"\n'
+                         'Trial="../lib 目录/other.xum"\n')
+        self.manifest = app / "xumi.toml"
+        self.root_config = 'version=1\ntop="Top"\nsource="Top.xum"\n'
         self.manifest.write_text(self.root_config + self.mappings)
 
     def test_repeatable_cli_and_unsaved_alias(self):
@@ -92,7 +92,7 @@ class LogicalWorkspace(LspClient):
     def test_missing_key_cannot_discover_adjacent_file(self):
         self.start()
         (self.top.parent / "common").mkdir()
-        (self.top.parent / "common/math.xdl").write_text(self.entry.read_text())
+        (self.top.parent / "common/math.xum").write_text(self.entry.read_text())
         self.open(self.top.as_uri(), self.source)
         error, = self.diagnostics(self.top.as_uri(), 1)
         self.assertEqual(error["code"], "E_IMPORT")
@@ -103,7 +103,7 @@ class LogicalWorkspace(LspClient):
         key = f"common.math={self.entry}"
         for args in (["--library", key, "--library", key],
                      ["--project", self.manifest, "--library", key],
-                     ["--library", "bad..key=x.xdl"],
+                     ["--library", "bad..key=x.xum"],
                      ["--library", "key=x.txt"]):
             with self.subTest(args=args):
                 proc = subprocess.run([*EDITOR, "lsp", "--compiler", COMPILER, *args],
@@ -115,10 +115,10 @@ class LogicalWorkspace(LspClient):
     def test_manifest_new_member_in_memory_and_rollback(self):
         self.start("--project", self.manifest)
         a, entry = self.top.as_uri(), self.entry.as_uri()
-        new = self.entry.with_name("Temp.xdl")
+        new = self.entry.with_name("Temp.xum")
         self.open(a, self.source)
         self.assertEqual(self.diagnostics(a, 1), [])
-        self.open(entry, self.entry.read_text().replace("Buffer.xdl", "Temp.xdl"))
+        self.open(entry, self.entry.read_text().replace("Buffer.xum", "Temp.xum"))
         self.assertEqual(self.diagnostics(a, 1), [])
         self.assertEqual(self.diagnostics(entry, 1)[0]["code"], "E_IO")
         self.open(new.as_uri(), self.buffer)
@@ -136,14 +136,14 @@ class LogicalWorkspace(LspClient):
         package = self.root / "pkg"
         package.mkdir()
         self.manifest.write_text(self.root_config +
-                                 '[dependencies]\nchild={path="../pkg/xdl.toml",version="1.0.0"}\n'
+                                 '[dependencies]\nchild={path="../pkg/xumi.toml",version="1.0.0"}\n'
                                  + ("" if child_owns else self.mappings))
-        (package / "xdl.toml").write_text('version=1\ntop="Child"\nsource="Child.xdl"\n'
+        (package / "xumi.toml").write_text('version=1\ntop="Child"\nsource="Child.xum"\n'
                                          '[package]\nname="child"\nversion="1.0.0"\n'
                                          + (self.mappings if child_owns else ""))
         source = "module Top(in d:bit,out q:bit){inst u=Child(d=d) drive q=u.q}"
         self.top.write_text(source)
-        child = package / "Child.xdl"
+        child = package / "Child.xum"
         child.write_text(self.source.replace("Top", "Child") if child_owns else
                          "module Child(in d:bit,out q:bit){drive q=d}")
         return child
@@ -169,15 +169,15 @@ class LogicalWorkspace(LspClient):
         self.open(uri, self.source.replace("Top", "Child"))
         issue, = self.diagnostics(uri, 1)
         self.assertEqual(issue["code"], "E_IMPORT")
-        self.assertIn(str(child.with_name("xdl.toml")), issue["message"])
+        self.assertIn(str(child.with_name("xumi.toml")), issue["message"])
         self.change(uri, 2, {"text": child.read_text()})
         self.assertEqual(self.diagnostics(uri, 2), [])
         self.shutdown()
 
     def test_pipeadd_shared_logical_dependency(self):
         root = Path("experiments/logical_project/workspace").resolve()
-        self.start("--project", root / "xdl.toml")
-        leaf = root / "normal/Add.xdl"
+        self.start("--project", root / "xumi.toml")
+        leaf = root / "normal/Add.xum"
         uri = leaf.as_uri()
         self.open(uri, leaf.read_text().replace("a +& b", "a +& missing"))
         issue, = self.diagnostics(uri, 1)
@@ -185,7 +185,7 @@ class LogicalWorkspace(LspClient):
         self.assertEqual(issue["data"]["instance"], "PipeAdd.narrow.op.add.cell")
         self.assertEqual(issue["range"], span(1, 22, 29))
         self.assertEqual(issue["relatedInformation"][0]["location"]["uri"],
-                         (root / "lib/Leaf.xdl").as_uri())
+                         (root / "lib/Leaf.xum").as_uri())
         self.change(uri, 2, {"text": leaf.read_text()})
         self.assertEqual(self.diagnostics(uri, 2), [])
         self.shutdown()
@@ -199,7 +199,7 @@ class LogicalWorkspace(LspClient):
         self.open(leaf, "import module as M\n" + self.leaf.read_text())
         notices = [self.receive()["params"] for _ in range(3)]
         errors = [(n["uri"], d["code"]) for n in notices for d in n["diagnostics"]]
-        buffer = self.entry.with_name("Buffer.xdl").as_uri()
+        buffer = self.entry.with_name("Buffer.xum").as_uri()
         self.assertEqual(errors, [(buffer, "E_CYCLE")])
         self.change(leaf, 2, {"text": self.leaf.read_text()})
         self.assertEqual((self.diagnostics(uri, 1), self.diagnostics(buffer), self.diagnostics(leaf, 2)),
@@ -209,11 +209,11 @@ class LogicalWorkspace(LspClient):
     def test_distinct_keys_with_same_declared_names(self):
         other = self.root / "other"
         other.mkdir()
-        (other / "math.xdl").write_text(self.entry.read_text())
-        buf = other / "Buffer.xdl"
+        (other / "math.xum").write_text(self.entry.read_text())
+        buf = other / "Buffer.xum"
         buf.write_text("module Buffer(in d:bit,out q:bit){drive q=d}")
         self.start("--library", f"common.math={self.entry}",
-                   "--library", f"other.math={other / 'math.xdl'}",
+                   "--library", f"other.math={other / 'math.xum'}",
                    "--library", f"Trial={self.trial}")
         uri = self.top.as_uri()
         text = ("import common.math as A\nimport other.math as B\n"

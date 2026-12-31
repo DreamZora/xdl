@@ -2,7 +2,7 @@
 from pathlib import Path
 from time import perf_counter_ns
 
-from xdl_tools.process.vvp import plugins
+from xumi_tools.process.vvp import plugins
 
 from ...stage7d.measure import digest
 from . import TOP

@@ -8,7 +8,7 @@ mod common;
 use common::{build_case, check, decode, encode, replay, Case};
 use serde_json::{json, Value};
 use std::{fs, time::Instant};
-use xdl::{project::Build, sim::Interpreter};
+use xumi::{project::Build, sim::Interpreter};
 
 #[cfg(feature = "profile-replay")]
 #[path = "profile_replay/allocations.rs"]

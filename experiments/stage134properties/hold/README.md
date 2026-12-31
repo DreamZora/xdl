@@ -4,11 +4,11 @@
 
 ```sh
 h=experiments/stage134properties/hold
-x=target/release/xdl
-"$x" properties "$h/tickets.xdl" --events "$h/tickets.jsonl" \
+x=target/release/xumi
+"$x" properties "$h/tickets.xum" --events "$h/tickets.jsonl" \
     --ordered ticket receipt --domain issue --accept push space \
     --deliver-domain claim --deliver valid take
-"$x" verify "$h/route.xdl" --equiv "$h/route_swap.xdl" --yosys "$(command -v yosys)"
+"$x" verify "$h/route.xum" --equiv "$h/route_swap.xum" --yosys "$(command -v yosys)"
 python3 "$h/check.py" "$x" "$(command -v yosys)"
 ```
 
@@ -32,14 +32,14 @@ python3 "$h/check.py" "$x" "$(command -v yosys)"
 
 ```sh
 sed '20s/"block":0/"block":1/' "$h/tickets.jsonl" |
-    sh "$h/pair/native/check.sh" "$x" "$h/tickets.xdl" -
+    sh "$h/pair/native/check.sh" "$x" "$h/tickets.xum" -
 ```
 
 ## 哪些结论可以超出 8 步
 
 在 `d44efda7` 上用 Yosys 0.52、SystemVerilog 入口，检查深度为 8。[裁判](check.py)把形式求解返回的输入分别交给原电路和故障电路重放。
 
-- **有界等价**：[Stamp](stamp.xdl) 用 `ticket & 63` 代替 `ticket`。时序 `verify --equiv` 从复位后第 2 步查到第 8 步，报告 `bounded`。
+- **有界等价**：[Stamp](stamp.xum) 用 `ticket & 63` 代替 `ticket`。时序 `verify --equiv` 从复位后第 2 步查到第 8 步，报告 `bounded`。
 - **完整证明**：两份组合选择器的 `verify --equiv` 报告 `proved`，另用选择真值逐项检查两份设计共用的 8,192 种输入。Stamp 的 `properties --past ticket receipt --formal sv` 也报告 `proved`：复位后确有可检查的义务，且从任意二态初值走完[一拍历史窗口](../../../docs/stage-118.md)均成立。这个结论只针对上一拍关系。
 - **反例**：把 Stamp 的下一票号改成 `ticket ^ 1`，等价和历史检查均有反例。历史检查给出的第 2 拍输入 43 在第 3 拍沿前读到 42，独立重放相符。求解器可选其他票号，判据是上一拍票号的最低位被翻转。
 

@@ -22,9 +22,9 @@ from .session import check_output, check_reply, check_target
 
 
 CONFLICT = Case("conflict", code="E_TIMING_CONFLICT",
-                details=("Pair.wide", "wide.xdlt:2:5", "Pair.xdlt:2:5", "10ns", "20ns"))
-EDITS = (("board", "Pair.xdlt", BOARD, edit(BOARD, "max 0.6ns", "max 0.7ns")),
-         ("conflict", "wide.xdlt", WIDE, edit(WIDE, "10ns", "20ns")))
+                details=("Pair.wide", "wide.xumt:2:5", "Pair.xumt:2:5", "10ns", "20ns"))
+EDITS = (("board", "Pair.xumt", BOARD, edit(BOARD, "max 0.6ns", "max 0.7ns")),
+         ("conflict", "wide.xumt", WIDE, edit(WIDE, "10ns", "20ns")))
 
 
 def validate(label, *, warm=None, cold=None):
@@ -75,11 +75,11 @@ def measure(binary, rounds):
         raise ValueError("rounds must be positive")
     with TemporaryDirectory() as directory:
         work = Path(directory)
-        for name, text in (("Pair.xdl", TOP), ("Lane.xdl", MID), ("Counter.xdl", LEAF),
-                           ("Pair.xdlt", BOARD), ("wide.xdlt", WIDE)):
+        for name, text in (("Pair.xum", TOP), ("Lane.xum", MID), ("Counter.xum", LEAF),
+                           ("Pair.xumt", BOARD), ("wide.xumt", WIDE)):
             (work / name).write_text(text)
-        command = [binary.resolve(), "Pair.xdl", "--lib", "Lane.xdl", "--lib", "Counter.xdl",
-                   "--timing", "Pair.xdlt", "--timing", "wide.xdlt"]
+        command = [binary.resolve(), "Pair.xum", "--lib", "Lane.xum", "--lib", "Counter.xum",
+                   "--timing", "Pair.xumt", "--timing", "wide.xumt"]
         with subprocess.Popen([*command, "--session"], cwd=work, env={"PATH": ""},
                               stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                               stderr=subprocess.PIPE) as process:

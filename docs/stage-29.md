@@ -12,7 +12,7 @@
 
 ## 29b 实现与安全边界
 
-[预登记](#29a-预登记)提交 `5f2a34e`。[查询实现](../xdl_tools/project/reuse.py)与[编译入口](../xdl_tools/project/build.py)见 `b557f92`、`6b18217`。仅 Python 调用 `build(manifest, compiler, cache=cache, reuse_unused=True)` 启用试验。CLI 与 API 默认仍按全量内容键查找。缓存、工作区与编译器均须可信。
+[预登记](#29a-预登记)提交 `5f2a34e`。[查询实现](../xumi_tools/project/reuse.py)与[编译入口](../xumi_tools/project/build.py)见 `b557f92`、`6b18217`。仅 Python 调用 `build(manifest, compiler, cache=cache, reuse_unused=True)` 启用试验。CLI 与 API 默认仍按全量内容键查找。缓存、工作区与编译器均须可信。
 
 1. 原版流程先验清单、依赖锁、每个包的导入和文件字节，复制后重查。完整输入键含编译器、事件模式、单元、传递记录及目标。精确命中直接读原对象。锁未更新时，即便只改未用文件也先报 `E_LOCK`。
 2. 真实编译通过后，从 IR 定义的来源路径找出未实例化的导入模块。排除带导入的模块和兼任其他输入的文件，保留其余路径与摘要作为查询提示。每个布局只保留一份提示，按内容校验，全部单元成功后才发布。旧缓存缺少提示时仍可正常编译。
@@ -20,7 +20,7 @@
 4. 对有变动的候选路径重新排除导入，逐文件用同一编译器独立生成 IR。每个临时快照内的同一路径只做一次。能独立通过并通过当前包边界检查，才复用先前的五种产物与事件摘要。需要同库上下文或缺少参数、主体有错等情况都退回正常编译，诊断以实际工程为准。未用主体若在原流程中未展开，完整构建仍可能通过。之后变为可达时，必须报告该处的真实错误。
 5. 当前报告和锁保留新摘要和绑定。试验命中不会把旧产物写到新键下，保守客户端共享缓存时只看见真正编译过的结果。因此连续请求同一份未用编辑时，可能需要再次独立检查。该复用范围只覆盖工程构建的 IR、签名、SV、Verilog 和时序产物，含全量来源的其他报告仍按原规则更新。
 
-[反例](../experiments/stage29/test_reuse.py)另外统计实际 `_compile` 和独立检查调用，验证失效提示无法掩盖已实例化的成员，损坏提示或旧对象拒绝为 `E_CACHE`。删除旧对象只重建对应单元。破坏未用模块声明、导入、库可见性分别报 `E_NAME`、`E_IMPORT`、`E_VISIBILITY`。主体缺失表达式时回退整编，接入实例后报 `E_SYNTAX`。另把未用成员通过路径导入加入 [ROM 实例](../examples/storage/rom.xdl)。仅改成员可以复用，改镜像后拒绝旧锁，旧向量报 `E_MISMATCH`，更正后重新编译。把同一成员兼作镜像报 `E_IMAGE`。工程错误逐项对照干净构建的诊断及失败后的锁和缓存内容。
+[反例](../experiments/stage29/test_reuse.py)另外统计实际 `_compile` 和独立检查调用，验证失效提示无法掩盖已实例化的成员，损坏提示或旧对象拒绝为 `E_CACHE`。删除旧对象只重建对应单元。破坏未用模块声明、导入、库可见性分别报 `E_NAME`、`E_IMPORT`、`E_VISIBILITY`。主体缺失表达式时回退整编，接入实例后报 `E_SYNTAX`。另把未用成员通过路径导入加入 [ROM 实例](../examples/storage/rom.xum)。仅改成员可以复用，改镜像后拒绝旧锁，旧向量报 `E_MISMATCH`，更正后重新编译。把同一成员兼作镜像报 `E_IMAGE`。工程错误逐项对照干净构建的诊断及失败后的锁和缓存内容。
 
 ## 29c 配对结果
 
@@ -46,10 +46,10 @@
 
 ## 复查
 
-从仓库根运行。采样需要本地 Git 对象 `0c6e7f3`，指定新输出文件。硬件测试可通过 `XDL_COMPILER` 更换默认编译器。历史 20d 数据和入口均保留。阶段 29 的 13 项、logical_project 的 16 项、import_project 的 13 项、stage14 的 16 项、resource_checks 的 12 项和 stage15 的 11 项均通过。后五组采用 [20d 工具环境](logical-project.md#实测与复现)。
+从仓库根运行。采样需要本地 Git 对象 `0c6e7f3`，指定新输出文件。硬件测试可通过 `XUMI_COMPILER` 更换默认编译器。历史 20d 数据和入口均保留。阶段 29 的 13 项、logical_project 的 16 项、import_project 的 13 项、stage14 的 16 项、resource_checks 的 12 项和 stage15 的 11 项均通过。后五组采用 [20d 工具环境](logical-project.md#实测与复现)。
 
 ```sh
-export XDL_COMPILER=target/release/xdl
+export XUMI_COMPILER=target/release/xumi
 python3 -m unittest discover -s experiments/stage29 -t .
-python3 -m experiments.stage29 --compiler "$XDL_COMPILER" --rounds 20 --json target/stage29-new.json
+python3 -m experiments.stage29 --compiler "$XUMI_COMPILER" --rounds 20 --json target/stage29-new.json
 ```

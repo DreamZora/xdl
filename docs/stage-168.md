@@ -1,12 +1,12 @@
 # 第 168 阶段：只有末项被接收，才能换源
 
-**已收录 [`std.stream.group_arbiter`](../stdlib/std/stream/group_arbiter.xdl)。** 五路连续采样与分段写回各比手写少 3 位触发器，LUT4 从旧组件的 116、108 降为 93、79。两者的最长逻辑级数都回到手写水平。每笔可以独立重选时，仍用 [`std.stream.arbitrate`](../stdlib/std/stream/arbitrate.xdl)。
+**已收录 [`std.stream.group_arbiter`](../stdlib/std/stream/group_arbiter.xum)。** 五路连续采样与分段写回各比手写少 3 位触发器，LUT4 从旧组件的 116、108 降为 93、79。两者的最长逻辑级数都回到手写水平。每笔可以独立重选时，仍用 [`std.stream.arbitrate`](../stdlib/std/stream/arbitrate.xum)。
 
 ```sh
-target/release/xdl examples/std/group_mux.xdl --library-root stdlib --sim examples/std/group_mux.jsonl
+target/release/xumi examples/std/group_mux.xum --library-root stdlib --sim examples/std/group_mux.jsonl
 ```
 
-[两路示例](../examples/std/group_mux.xdl)应通过 12 拍。旧调用可把 `import trial.packet` 改成 `import std.stream as packet`，切换库根并复核工程锁。冻结修订 `de0d78c8` 早于收录，重放旧结果请用原树。
+[两路示例](../examples/std/group_mux.xum)应通过 12 拍。旧调用可把 `import trial.packet` 改成 `import std.stream as packet`，切换库根并复核工程锁。冻结修订 `de0d78c8` 早于收录，重放旧结果请用原树。
 
 ## 哪一拍必须等待
 
@@ -14,12 +14,12 @@ target/release/xdl examples/std/group_mux.xdl --library-root stdlib --sim exampl
 
 调用方给出完整的 `last: uint[N]`，一位对应一路。组件不解释 `T`。组内空拍时输出数据、`grant`、`final_item` 和两端握手均为零，但锁定状态保留。无论首项或末项，受阻输入须保持有效、数据和尾标。同步高复位优先于交付，取消在途组并恢复低位优先；复位沿前可能仍看到原来的输出。
 
-- **所有权。** [手写版](../experiments/stage168/plain/frame.xdl)单独保存 N 位所有者及 N 位优先级。正式组件用 N 位独热 `cursor` 和一位 `locked`：空闲时游标指向下一次扫描起点，锁定时指向唯一来源。受阻或交付非尾项时，游标指向本次获选路；末项交付才旋转到下一路。两端组合直通，无数据槽。
+- **所有权。** [手写版](../experiments/stage168/plain/frame.xum)单独保存 N 位所有者及 N 位优先级。正式组件用 N 位独热 `cursor` 和一位 `locked`：空闲时游标指向下一次扫描起点，锁定时指向唯一来源。受阻或交付非尾项时，游标指向本次获选路；末项交付才旋转到下一路。两端组合直通，无数据槽。
 - **公平性。** 下游持续接收、所有组最终结束时，其他来源每完成一组，扫描起点就越过该来源；扫描不会越过一个持续请求的来源再绕回来。因此至多先交付 N−1 个其他组，不保证等待拍数。组内缺尾且上游停止时会一直阻塞其他来源，复位才取消。若业务允许撤销，由调用者明确标记本组结束，不能把空拍当撤销。
 
 ## 两种应用和独立验证
 
-- [连续采样帧](../experiments/stage168/frame.xdl)接受无符号字，末项上给出包含本拍样本的 W 位帧和。受阻时不重复累加。[分段写回](../experiments/stage168/writeback.xdl)接受地址和数值记录，每个交付沿立即写入四个字槽之一。按每次写入后的全部字槽核对，末项负责轮转，不用作写使能。
+- [连续采样帧](../experiments/stage168/frame.xum)接受无符号字，末项上给出包含本拍样本的 W 位帧和。受阻时不重复累加。[分段写回](../experiments/stage168/writeback.xum)接受地址和数值记录，每个交付沿立即写入四个字槽之一。按每次写入后的全部字槽核对，末项负责轮转，不用作写使能。
 - [预登记](../experiments/stage168/plan.md)与手写基线 `2fecec1f`。初次七拍向量漏列输出，`E_VECTOR` 先于行为检查触发；`79b52a14` 补齐后复现逐项首差。独立模型 `0cb2f1c1` 按有序队列及未交付项决定每路发起，原试用组件为 `b5989853`。本轮以 `bb43ba19` 的普通和静态 ORC 解包程序核对 `7f5497c3`、正式库 `761a26fb`。用[复验命令](../experiments/stage168/README.md#联合复验)可重建[逐档结果](../experiments/stage168/results.json)。
 - N/W 为 1/1、2/4、5/8、3/65。两工程合计 40 组、每引擎 8,116 拍，含逐项基线及全部标尾的等价检查。解释与静态 ORC 在无仓库、无 Python 环境使用同一预期。普通版再核对热改参、撤回、Verilog、SV 和两级 RTLIL 综合前后。无库根、零路、漏接末项及异名数组分别报 `E_IMPORT`、`E_PARAM`、`E_PORT`、`E_TYPE`。
 - 两工程默认五路的整组轨迹各 211 拍，118 个发起项中 109 个交付、9 个被复位取消。交付含 51 个组尾，组内空拍 37 次，末项受阻 27 拍；持续竞争最多先完成 4 个其他组。每档满载均为 32 拍交付 32 项。逐项服务会改变上游何时能送下一笔，不能拿全程交付总数与整组服务直接比较。

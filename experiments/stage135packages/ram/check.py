@@ -21,8 +21,8 @@ def checked(command, error=None):
     return p.stdout
 
 
-def run(xdl, work, tools):
-    """The isolation prefix in xdl must expose work at its absolute host path."""
+def run(xumi, work, tools):
+    """The isolation prefix in xumi must expose work at its absolute host path."""
     work = work.resolve()
     work.mkdir(parents=True, exist_ok=True)
     ram = work / "ram"
@@ -31,9 +31,9 @@ def run(xdl, work, tools):
         shutil.copytree(ROOT / "extensions/ice40" / (package.name + "_native"), package)
     for path in (HERE / "clock.sdc", HERE / "expected.txt", HERE / "replay.v",
                  ROOT / "experiments/stage36a/data.hex", ROOT / "experiments/stage112/pins.pcf",
-                 ROOT / "experiments/stage112/before/try1.xdl"):
+                 ROOT / "experiments/stage112/before/try1.xum"):
         shutil.copy(path, work)
-    source = work / "try1.xdl"
+    source = work / "try1.xum"
     image = work / "data.hex"
     model = work / "cells_sim.v"
     table = work / "timings_hx1k.txt"
@@ -41,7 +41,7 @@ def run(xdl, work, tools):
     shutil.copy(share / "yosys/ice40/cells_sim.v", model)
     shutil.copy(share / "fpga-icestorm/chipdb/timings_hx1k.txt", table)
     lock = work / "ram.lock"
-    base = [*xdl, "extensions", "--extension", ram]
+    base = [*xumi, "extensions", "--extension", ram]
     checked([*base, "--write-lock", lock])
 
     def task(name, out, tool_names, *, error=None, args=(), **inputs):
@@ -57,7 +57,7 @@ def run(xdl, work, tools):
         return json.loads((work / name).read_bytes())
 
     # A rejected request must leave the same output name usable on recovery.
-    bad = work / "read_new.xdl"
+    bad = work / "read_new.xum"
     bad.write_text(source.read_text().replace("read_old", "read_new"))
     task("map", "hard", "yosys abc", source=bad, image=image, error="unsupported ram read_new")
     task("map", "hard", "yosys abc", source=source, image=image)
@@ -67,7 +67,7 @@ def run(xdl, work, tools):
     mapped = work / "hard/map/mapped.json"
 
     # A logic-only mapping gets its own resource count; it must fail the hard-block audit.
-    checked([*xdl, "mapping", source, "--image", f"DATA={image}", "--target", ram / "hx1k.toml",
+    checked([*xumi, "mapping", source, "--image", f"DATA={image}", "--target", ram / "hx1k.toml",
              "--logic", "--yosys", tools["yosys"], "--abc", tools["abc"], "--out", work / "logic"])
     logic = read("logic/report.json")["cells"]
     if "SB_RAM40_4K" in logic or logic["SB_DFFE"] != 4096:
@@ -123,7 +123,7 @@ def run(xdl, work, tools):
             faulty = work / "no-write.v"
             faulty.write_text(re.sub(r"\.WCLKE\([^)]*\)", ".WCLKE(1'b0)", netlist.read_text()))
             netlist = faulty
-        checked([*xdl, "extensions", "--extension", io, "--run", "ice40.io:replay", "--trust",
+        checked([*xumi, "extensions", "--extension", io, "--run", "ice40.io:replay", "--trust",
                  "--tool", f"iverilog={tools['iverilog']}", "--tool", f"vvp={tools['vvp']}",
                  "--input", f"model={model}", "--input", f"netlist={netlist}",
                  "--input", f"bench={work / 'replay.v'}", "--input", f"expected={work / 'expected.txt'}",
@@ -132,14 +132,14 @@ def run(xdl, work, tools):
     replay("route", error="cycle 259: physical write enable")
     replay("route")
     # Keep the signed top and the unsigned leaf as distinct IR definitions.
-    leaf = work / "forward.xdl"
+    leaf = work / "forward.xum"
     leaf.write_text("module forward(in arg:uint[16], out value:uint[16]) { drive value=arg }\n")
-    signed = work / "signed.xdl"
+    signed = work / "signed.xum"
     signed.write_text(source.read_text().replace("sample: uint", "sample: sint").replace(
         "write entries(slot, sample,", "inst pass = forward(arg = as_uint(sample))\n        write entries(slot, pass.value,"))
     task("map", "mixed", "yosys abc", source=signed, image=image, args=("--lib", leaf))
     ir = read("mixed/map/ir.json")
-    if ir["format"] != "xdl-project-v2" or ir["definitions"]["forward"]["format"] != "xdl-ir-v1":
+    if ir["format"] != "xumi-project-v2" or ir["definitions"]["forward"]["format"] != "xumi-ir-v1":
         raise AssertionError("lost mixed hierarchy")
     task("timing", "mixed-route", route, **setup, netlist=work / "mixed/map/mapped.json", sdc=work / "clock.sdc")
     replay("mixed-route")
@@ -150,7 +150,7 @@ def run(xdl, work, tools):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     names = ["yosys", "abc", "iverilog", "vvp", "icepack", "nextpnr"]
-    for option in ["xdl", "work", *names]:
+    for option in ["xumi", "work", *names]:
         parser.add_argument("--" + option, type=Path, required=True)
     args = parser.parse_args()
-    print(json.dumps(run([args.xdl], args.work, {n: getattr(args, n) for n in names}), indent=2))
+    print(json.dumps(run([args.xumi], args.work, {n: getattr(args, n) for n in names}), indent=2))

@@ -8,9 +8,9 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
-use xdl::ir::{Edge, ResetMode, Role, Type};
-use xdl::project::Build;
-use xdl::sim::Values;
+use xumi::ir::{Edge, ResetMode, Role, Type};
+use xumi::project::Build;
+use xumi::sim::Values;
 
 #[derive(Clone, Debug)]
 pub(crate) struct Interface {
@@ -81,7 +81,7 @@ impl Interface {
             .chain([&top.name])
         {
             if name.is_empty()
-                || name.starts_with("xdl_")
+                || name.starts_with("xumi_")
                 || !name.bytes().enumerate().all(|(i, c)| {
                     c == b'_' || c.is_ascii_alphabetic() || (i != 0 && c.is_ascii_digit())
                 })
@@ -91,9 +91,9 @@ impl Interface {
         }
         if top.inputs.is_empty()
             || top.outputs.is_empty()
-            || matches!(top.name.as_str(), "Reference" | "Monitor" | "XdlCheck")
+            || matches!(top.name.as_str(), "Reference" | "Monitor" | "XumiCheck")
         {
-            return Err("E_VERIFY: need a distinct XDL module with inputs and outputs".into());
+            return Err("E_VERIFY: need a distinct Xumi module with inputs and outputs".into());
         }
         Ok(top)
     }
@@ -113,7 +113,7 @@ pub(crate) fn read(target: &str) -> Result<&'static str, String> {
 // Reject extra constraints and state the implicit-edge replay cannot honor.
 // In particular, SAT does not model clock levels; the clock cannot be data.
 pub(crate) fn validate_flat(top: &Interface, flat: &Value) -> Result<(), String> {
-    let module = &flat["modules"]["XdlCheck"];
+    let module = &flat["modules"]["XumiCheck"];
     let clock = top.clock.as_ref().map(|pin| &module["ports"][pin]["bits"]);
     if clock.is_some_and(|bits| {
         bits.as_array()
@@ -306,7 +306,7 @@ impl Work {
         loop {
             let number = NEXT.fetch_add(1, Ordering::Relaxed);
             let path =
-                std::env::temp_dir().join(format!("xdl-verify-{}-{number}", std::process::id()));
+                std::env::temp_dir().join(format!("xumi-verify-{}-{number}", std::process::id()));
             match dir.create(&path) {
                 Ok(()) => return Ok(Self(path)),
                 Err(e) if e.kind() == io::ErrorKind::AlreadyExists => continue,
@@ -417,8 +417,8 @@ mod tests {
             clock: Some("clk".into()),
             reset: Some("reset".into()),
         };
-        let table="1 \\clk 0 0 0\n1 \\reset 1 1 1\n1 \\xdl_hit 1 1 1\n2 \\clk 0 0 0\n2 \\reset 0 0 0\n2 \\xdl_hit 1 1 1\n";
-        let parse = |rows: &str| model(&format!("{SAT}{rows}"), &top, 2, "xdl_hit");
+        let table="1 \\clk 0 0 0\n1 \\reset 1 1 1\n1 \\xumi_hit 1 1 1\n2 \\clk 0 0 0\n2 \\reset 0 0 0\n2 \\xumi_hit 1 1 1\n";
+        let parse = |rows: &str| model(&format!("{SAT}{rows}"), &top, 2, "xumi_hit");
         let frames = parse(table).unwrap().unwrap();
         assert_eq!(frames.len(), 2);
         assert_eq!(values(&frames[0]), serde_json::json!({"reset":1}));
@@ -426,7 +426,7 @@ mod tests {
             table.repeat(2),
             table.replace("2 \\clk 0 0 0", ""),
             table.replace("1 \\reset 1 1 1", "1 \\reset 0 0 0"),
-            table.replace("2 \\xdl_hit 1 1 1", "2 \\xdl_hit 0 0 0"),
+            table.replace("2 \\xumi_hit 1 1 1", "2 \\xumi_hit 0 0 0"),
             table.replace("2 \\reset 0 0 0", "2 \\reset 0 0 x"),
         ] {
             assert!(parse(&invalid).is_err(), "{invalid}");

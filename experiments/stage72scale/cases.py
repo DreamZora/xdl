@@ -41,13 +41,13 @@ class Case:
         return self.work / self.msg[self.mode]
 
     def files(self):
-        return {p.name: p.read_text() for p in self.work.glob("*.xdl")} | {
+        return {p.name: p.read_text() for p in self.work.glob("*.xum")} | {
             name: (self.work / name).read_text() for name in self.msg.get("images", {}).values()}
 
 
 def project(work, top, *, events=False):
-    libs = sorted(p.name for p in work.glob("*.xdl") if p.stem != top)
-    return dict(version=1, top=f"{top}.xdl", libs=libs, images=IMAGES) | {
+    libs = sorted(p.name for p in work.glob("*.xum") if p.stem != top)
+    return dict(version=1, top=f"{top}.xum", libs=libs, images=IMAGES) | {
         "events" if events else "sim": "run.jsonl"}
 
 

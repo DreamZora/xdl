@@ -1,15 +1,15 @@
 # 第 31 阶段 · 双时钟传感器采集与查询
 
-[SampleHub](../experiments/stage31/project/SampleHub.xdl) 在一个时钟域接收八个传感器的双字段读数，另一个时钟域独立更新和查询。例如温度与湿度分两次到达时，主机允许只读到其中一个有效字段。**查询返回接受该请求时的写前快照。** 即使同一沿发生更新，或者主机迟迟不取响应，读数也不会被之后的更新拼接成另一个时刻的样本。
+[SampleHub](../experiments/stage31/project/SampleHub.xum) 在一个时钟域接收八个传感器的双字段读数，另一个时钟域独立更新和查询。例如温度与湿度分两次到达时，主机允许只读到其中一个有效字段。**查询返回接受该请求时的写前快照。** 即使同一沿发生更新，或者主机迟迟不取响应，读数也不会被之后的更新拼接成另一个时刻的样本。
 
 这是为本轮新写的工程。以 `0c6e7f3` 为基线，[输入和判据](../experiments/stage31/README.md)在 `9e4d08d` 登记，设计在 `e67f405` 提交。未用本题调整编译器或库。复测使用默认解释器、Yosys 0.52、Icarus 12.0，编译器 SHA-256 前缀为 `5315edc0`。见[复现步骤](../experiments/stage31/README.md#从仓库根运行)和[完整档案](../experiments/stage31/results.json)。
 
 ## 数据如何交付
 
-[根工程](../experiments/stage31/project/xdl.toml)依赖 `capture@1.0.0` 和 `storage@1.0.0`。两包分别以别名 `Format` 和默认短名 `codec` 使用同一个 [sample.codec 库](../experiments/stage31/project/codec/entry.xdl)。库公开打包和拆包两个模块，按字节生成写掩码的 ByteMask 为私有实现。三个单元从空缓存构建，再用同一份锁核对复用结果。实际绑定、测试结果与产物摘要相同。独立 CLI 生成的双 RTL 与工程构建结果也逐字节相同。
+[根工程](../experiments/stage31/project/xumi.toml)依赖 `capture@1.0.0` 和 `storage@1.0.0`。两包分别以别名 `Format` 和默认短名 `codec` 使用同一个 [sample.codec 库](../experiments/stage31/project/codec/entry.xum)。库公开打包和拆包两个模块，按字节生成写掩码的 ByteMask 为私有实现。三个单元从空缓存构建，再用同一份锁核对复用结果。实际绑定、测试结果与产物摘要相同。独立 CLI 生成的双 RTL 与工程构建结果也逐字节相同。
 
-- [采集端](../experiments/stage31/project/capture/Capture.xdl)在 `sensor_clk` 上升沿接受就绪且有效的 21 位样本。载荷为 3 位槽号、2 位更新选择和 16 位读数。深度四的异步 FIFO 保序。主机时钟停住期间可以继续填到已知空位耗尽。满后须等两级同步观察到腾出的空位。
-- [存储端](../experiments/stage31/project/storage/Latest.xdl)在 `host_clk` 上升沿按 `enable` 出队。沿后 `applied` 表示刚取出一个样本，`updated_*` 给出该样本的原始内容。掩码 1 更新低字节，2 更新高字节，3 全写，0 消费样本但保留旧字和有效性。响应反压独立于样本更新。
+- [采集端](../experiments/stage31/project/capture/Capture.xum)在 `sensor_clk` 上升沿接受就绪且有效的 21 位样本。载荷为 3 位槽号、2 位更新选择和 16 位读数。深度四的异步 FIFO 保序。主机时钟停住期间可以继续填到已知空位耗尽。满后须等两级同步观察到腾出的空位。
+- [存储端](../experiments/stage31/project/storage/Latest.xum)在 `host_clk` 上升沿按 `enable` 出队。沿后 `applied` 表示刚取出一个样本，`updated_*` 给出该样本的原始内容。掩码 1 更新低字节，2 更新高字节，3 全写，0 消费样本但保留旧字和有效性。响应反压独立于样本更新。
 - 主机沿前 `query & query_ready` 接受查询，沿后给出槽号、有效位和读数。有未取响应时，只有 `take` 为 1 才能交付并同沿接下一条。查询状态由独立寄存器保持。异步断言共同复位时立即取消在途样本与未取响应，各域用两个本地上升沿释放。主机查询口在撤销复位后的第三个主机沿后开放，无需等传感器开钟。
 - RAM 没有上电镜像。每个字节另有一个有效位，复位清除有效位，保留 RAM 数组。输出把无效字节置零。使用 `read_now` 和显式快照寄存器取得写前值。目前 `async_sync` 下直接换成 `read_old` 会在 `SampleHub.bank` 报 `E_RAM`，本工程没有扩展此语义。
 

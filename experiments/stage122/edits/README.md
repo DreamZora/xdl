@@ -1,11 +1,11 @@
 # 计数、优先编号与幅值的改动和撤销
 
-[调用例](probe.xdl)把无符号位组 `lanes` 送入置位计数与最低位优先编码，将独立的补码输入 `delta` 送入幅值组件。两条输入路径同宽，不共享数值含义。全零时 `first=0, found=0`，只有最低位置位时 `first=0, found=1`。
+[调用例](probe.xum)把无符号位组 `lanes` 送入置位计数与最低位优先编码，将独立的补码输入 `delta` 送入幅值组件。两条输入路径同宽，不共享数值含义。全零时 `first=0, found=0`，只有最低位置位时 `first=0, found=1`。
 
 从仓库根运行。基线 `90e451d3`，冻结试用根 `c11cb008`，配套 ORC 为 `b2a5c61f` 的 LLVM 21 版。用开发版复测时传入当前两份程序；省略 `--jit` 仅检查解释器、会话和输出，不生成 ORC 分项。
 
 ```sh
-python3 -m experiments.stage122.edits --compiler target/release/xdl \
+python3 -m experiments.stage122.edits --compiler target/release/xumi \
   --jit "$jit" >target/edits-122.json
 cmp experiments/stage122/edits/results.json target/edits-122.json
 ```

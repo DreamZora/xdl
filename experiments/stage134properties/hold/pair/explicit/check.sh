@@ -7,9 +7,9 @@ from pathlib import Path
 import subprocess
 import sys
 
-xdl, design, events = sys.argv[1:]
+xumi, design, events = sys.argv[1:]
 stimulus = Path(events).read_bytes()
-trace = subprocess.check_output([xdl, design, "--events", "-"], input=stimulus)
+trace = subprocess.check_output([xumi, design, "--events", "-"], input=stimulus)
 pending = deque()
 accepted = delivered = cancelled = 0
 first = None

@@ -7,12 +7,12 @@ from tempfile import TemporaryDirectory
 
 from experiments.stage90debug.snapshot import ask, token
 from experiments.stage90debug.wave import bindings, samples
-from xdl_tools.coverage import require
-from xdl_tools.trace import Graph
+from xumi_tools.coverage import require
+from xumi_tools.trace import Graph
 
 HERE = Path(__file__).resolve().parent
 REPORT = HERE.parents[2] / "docs/measurements/stage-99/wave/results.json"
-TOP, LEAF = "Capture.xdl", "frame_mark.xdl"
+TOP, LEAF = "Capture.xum", "frame_mark.xum"
 FORMATS = ("v", "sv", "rtlil", "gates")
 LANES = {"a": "left", "b": "right"}
 
@@ -195,5 +195,10 @@ if __name__ == "__main__":
         reports = [capture(Path(work), args.compiler.resolve(strict=True), dict(A=a, B=b))
                    for a, b in ((3, 5), (5, 3))]
     if args.check:
+        # Preserve the exact archived positions and vectors under the renamed top.
+        for report in reports:
+            location = report["diagnostic"]["primary"]
+            require(location["file"] == TOP, location)
+            location["file"] = "Capture.xdl"
         require(reports == json.loads(REPORT.read_text()), "wave or diagnostics changed")
     print(json.dumps(reports, indent=2))

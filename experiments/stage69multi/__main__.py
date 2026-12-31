@@ -20,7 +20,7 @@ ARCHIVE = HERE/"results.json"
 def build(args, layout, case, lock):
     folder = args.out/f"layout{layout}-{case}"
     relation = BASE/f"{case}.toml"
-    base = [sys.executable, "-m", "xdl_tools", "extensions", "--extension", PKG,
+    base = [sys.executable, "-m", "xumi_tools", "extensions", "--extension", PKG,
             "--locked", lock, "--run", "ihp.sg13g2:dual", "--", *DESIGN, "--compiler",
             args.compiler, "--liberty", args.liberty, "--relation", relation, "-P"]
     task = [*base, f"LAYOUT={layout}"]
@@ -30,7 +30,7 @@ def build(args, layout, case, lock):
     stale = invoke([*base, f"LAYOUT={3-layout}", "--verify-report", path], 2, "E_STALE")
     record = json.loads(path.read_bytes())
     table = record["endpoint_inventory"]
-    require(record["format"] == "xdl-dual-v2" and record["top"] == TOP
+    require(record["format"] == "xumi-dual-v2" and record["top"] == TOP
             and record["parameters"] == {"LAYOUT": layout}
             and record["relation"] == tomllib.loads(relation.read_text())
             and record["relation_sha256"] == digest(relation)
@@ -49,7 +49,7 @@ def build(args, layout, case, lock):
 
 def trial(args, layout, old_lock, lock):
     old = args.out/f"old{layout}"
-    previous = invoke([sys.executable, "-m", "xdl_tools", "extensions", "--extension", PREVIOUS,
+    previous = invoke([sys.executable, "-m", "xumi_tools", "extensions", "--extension", PREVIOUS,
                        "--locked", old_lock, "--run", "ihp.sg13g2:dual", "--", *DESIGN, "--compiler",
                        args.compiler, "--liberty", args.liberty, "--relation", BASE/"related.toml",
                        "-P", f"LAYOUT={layout}", "--out", old], 2, "E_PORT: queued")
@@ -122,7 +122,7 @@ def main():
     (args.out/"results.json").write_text(json.dumps(result, sort_keys=True, indent=2)+"\n")
     if args.compare:
         expected = json.loads(ARCHIVE.read_bytes())
-        expected["tools"]["xdl"] = result["tools"]["xdl"]
+        expected["tools"]["xumi"] = result["tools"]["xumi"]
         require(expected == result, "parameterized multi-file timing results differ")
     print("69 multi: 2 layouts, 26104 events, 12 views, 1824 measured checks, 24 waived")
 

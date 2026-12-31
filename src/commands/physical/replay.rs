@@ -6,7 +6,7 @@ use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use std::fmt::Write;
 use std::path::Path;
-use xdl::ir::{Edge, Role, Type};
+use xumi::ir::{Edge, Role, Type};
 
 #[derive(Eq, PartialEq)]
 struct Pin {
@@ -72,7 +72,7 @@ impl Bench {
                 .map_err(|e| format!("E_PHYSICAL_VECTOR: {side}: {}", super::diagnostic(e)))?;
         }
         let mut bits = vec![clock.name.clone()];
-        let mut verilog = String::from("module xdl_bench;\nreg ck; integer f,n;\n");
+        let mut verilog = String::from("module xumi_bench;\nreg ck; integer f,n;\n");
         let mut ports = vec![format!(".\\{} (ck)", clock.name)];
         let mut drive = Vec::new();
         let mut observe = Vec::new();
@@ -188,7 +188,7 @@ endmodule"#,
                 "-g2005",
                 &format!("-D{define}"),
                 "-s",
-                "xdl_bench",
+                "xumi_bench",
                 "-o",
                 &code,
                 &format!("{stage}.v"),

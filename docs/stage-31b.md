@@ -1,11 +1,11 @@
 # 31b · 把存储镜像纳入工程输入
 
-[三字 ROM](../examples/storage/rom.xdl) 用 `init CODE` 指定初值。把 [xdl.toml](../examples/storage/xdl.toml)、[xdl.lock](../examples/storage/xdl.lock)、源码、镜像和事件文件一起复制，就能离线构建。只用 Rust 时仍可直接传 [`--image`](storage.md#rust-存储与镜像)。
+[三字 ROM](../examples/storage/rom.xum) 用 `init CODE` 指定初值。把 [xumi.toml](../examples/storage/xumi.toml)、[xumi.lock](../examples/storage/xumi.lock)、源码、镜像和事件文件一起复制，就能离线构建。只用 Rust 时仍可直接传 [`--image`](storage.md#rust-存储与镜像)。
 
 ```toml
 version = 1
 top = "Rom"
-source = "rom.xdl"
+source = "rom.xum"
 
 [images]
 CODE = "rom.hex"
@@ -17,9 +17,9 @@ read = "rom.jsonl"
 在仓库根构建默认编译器后运行。第一条校验已提交的锁并读完五个事件。第二条还需 Yosys，依次综合四种输出。
 
 ```sh
-python3 -m xdl_tools project examples/storage/xdl.toml --compiler target/release/xdl --events --locked
-python3 -m xdl_tools resources examples/storage/xdl.toml --compiler target/release/xdl --events --synth all
-XDL_COMPILER=target/release/xdl python3 -m unittest discover -s experiments/stage31b -t .
+python3 -m xumi_tools project examples/storage/xumi.toml --compiler target/release/xumi --events --locked
+python3 -m xumi_tools resources examples/storage/xumi.toml --compiler target/release/xumi --events --synth all
+XUMI_COMPILER=target/release/xumi python3 -m unittest discover -s experiments/stage31b -t .
 ```
 
 在本次环境中，读出值依次为 10、165、255、0、165。地址 3 越界读零。SystemVerilog、Verilog、RTLIL、门级输出在通用综合下分别为 7、7、7、3 个组合单元，均无触发器。这里只检查这个异步读的小表。
@@ -37,4 +37,4 @@ XDL_COMPILER=target/release/xdl python3 -m unittest discover -s experiments/stag
 
 [14 项回归](../experiments/stage31b/test_images.py)包括复制前后的身份、恢复缓存、旧报告和一次边界绕过。直接链接时，顶层提供 CODE 足以让底层 Rom 编译成功。若叶包遗漏声明，工程入口和面向 IR 的检查都必须在叶包报 `E_IMAGE`。[四套 R8 工程](stage-31-r8.md)在 machine 包同时绑定 CODE 和 DATA，按相同的锁搬移后重放 63,362 个事件。
 
-给[时序示例](../experiments/stage15/Ram.xdl)的两字 RAM 加上 `init DATA` 后，约束导出记录路径和摘要，状态为 `not_run`。换字后校验旧报告得到 `E_STALE_REPORT`。用 SG13 库实际请求映射时，当前时序适配器只接受无镜像 RAM，明确返回 `E_UNSUPPORTED`。在目标有可核对的初始化电路或存储模型前，不能据此承诺上电内容或时序达标。
+给[时序示例](../experiments/stage15/Ram.xum)的两字 RAM 加上 `init DATA` 后，约束导出记录路径和摘要，状态为 `not_run`。换字后校验旧报告得到 `E_STALE_REPORT`。用 SG13 库实际请求映射时，当前时序适配器只接受无镜像 RAM，明确返回 `E_UNSUPPORTED`。在目标有可核对的初始化电路或存储模型前，不能据此承诺上电内容或时序达标。

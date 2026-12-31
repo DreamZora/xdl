@@ -1,4 +1,4 @@
-"""Independent flat table of per-bit values. No bank index or XDL in this model."""
+"""Independent flat table of per-bit values. No bank index or Xumi in this model."""
 from collections import Counter
 from hashlib import sha256
 import json

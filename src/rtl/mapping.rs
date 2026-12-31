@@ -75,7 +75,7 @@ fn signal(d: &Design, s: &Signal) -> Value {
     if let Role::SyncLevel { source, source_at } = &s.role {
         item["synchronizer"] = json!({
             "source":*source_at, "input":source,
-            "stages":[format!("xdl${}$meta",s.name),s.name]
+            "stages":[format!("xumi${}$meta",s.name),s.name]
         });
     }
     item
@@ -198,7 +198,7 @@ impl Build {
                 }
             }
             for (port, wire) in &call.outputs {
-                // XDL binds every return port implicitly at the call site.
+                // Xumi binds every return port implicitly at the call site.
                 pins.insert(
                     port.clone(),
                     json!({
@@ -312,7 +312,7 @@ impl Build {
             .map(|(path, text)| json!({"file":path,"sha256":hex(Sha256::digest(text))}))
             .collect();
         let mut map = json!({
-            "format":"xdl-rtl-map-v1","top":self.top,
+            "format":"xumi-rtl-map-v1","top":self.top,
             "options":{"source_comments":comments,"sim_rtl":simulation},
             "sources":sources, "paths":self.paths()
         });
@@ -400,7 +400,7 @@ impl Build {
 
     fn netmap_inner(&self, comments: bool, mut trace: Trace<'_>) -> Result<Value> {
         let mut map = self.rtl_map(comments, false)?;
-        map["format"] = json!("xdl-netmap-v1");
+        map["format"] = json!("xumi-netmap-v1");
         for target in ["rtlil", "gates"] {
             let mut hash = Sha256::new();
             let mut lines = 0;

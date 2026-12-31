@@ -24,14 +24,14 @@ def main():
     cli.add_argument("--compiler", type=Path, required=True)
     compiler = cli.parse_args().compiler.resolve(strict=True)
     with TemporaryDirectory() as tmp:
-        source = Path(tmp) / "sizing.xdl"
+        source = Path(tmp) / "sizing.xum"
         source.write_text(sizing.SIZING)
         nested = sum(check(compiler, Case(source, "Sizing", {"W": width},
                                           tuple(sizing.vectors(width))))
                      for width in (1, 2, 8, 33, 65))
     previous = 0
     for task in legacy.TASKS:
-        source = legacy.HERE / "answers" / f"{task}.1.xdl"
+        source = legacy.HERE / "answers" / f"{task}.1.xum"
         for width in legacy.WIDTHS:
             params = {} if width == 8 else {"W": width}
             case = Case(source, legacy.contract(task, width)[0], params,

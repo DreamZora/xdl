@@ -7,11 +7,11 @@ use std::fmt::Write;
 use std::fs;
 use std::process::Command;
 use std::time::Instant;
-use xdl::project::{Build, Project};
+use xumi::project::{Build, Project};
 
-const TOP: &str = "examples/hierarchy/Pair.xdl";
-const LANE: &str = "examples/hierarchy/Lane.xdl";
-const LEAF: &str = "examples/counter/next.xdl";
+const TOP: &str = "examples/hierarchy/Pair.xum";
+const LANE: &str = "examples/hierarchy/Lane.xum";
+const LEAF: &str = "examples/counter/next.xum";
 const EDITS: [&str; 4] = ["unchanged", "enable", "width", "leaf"];
 const ROUNDS: usize = 101;
 

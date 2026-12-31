@@ -1,4 +1,4 @@
-format = "xdl-coverage-v2"
+format = "xumi-coverage-v2"
 top = "lookup"
 
 [cells]

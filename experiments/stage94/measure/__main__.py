@@ -14,8 +14,8 @@ from ..spec import MAC
 
 ROOT = Path("target/stage94").resolve()
 HERE = Path(__file__).resolve().parent
-LANGS = ("xdl", "chisel", "spinal", "veryl")
-WARM = (*LANGS, "xdl-v1")
+LANGS = ("xumi", "chisel", "spinal", "veryl")
+WARM = (*LANGS, "xumi-v1")
 COLD = ("initial", "leaf", "port", "bad", "restore")
 JAVA = ["java", "-XX:ActiveProcessorCount=2"]
 TOML = """[project]
@@ -33,8 +33,8 @@ L={2}
 
 def setup(work, lang):
     work.mkdir()
-    if lang == "xdl-v1":
-        lang = "xdl"
+    if lang == "xumi-v1":
+        lang = "xumi"
     source = HERE.parent / lang
     if lang in ("chisel", "spinal"):
         launcher = "Emit" if lang == "chisel" else "Generate"
@@ -43,7 +43,7 @@ def setup(work, lang):
         (work / "Bench.scala").write_text(head + main)
         name = "Mac.scala"
     else:
-        name = "mac." + lang
+        name = "mac.xum" if lang == "xumi" else "mac." + lang
     return work / name, (source / name).read_text()
 
 
@@ -63,10 +63,10 @@ def java(lang, classes):
 def edit(source, lang, change):
     if change == "port":
         return re.sub(r"\bxa\b", "lhs", source)
-    operand = {"xdl": "xa, xb)", "veryl": "a * b;", "spinal": "xa.asSInt * xb.asSInt",
+    operand = {"xumi": "xa, xb)", "veryl": "a * b;", "spinal": "xa.asSInt * xb.asSInt",
                "chisel": "xa.asSInt * xb.asSInt"}[lang]
     if change == "leaf":
-        replacement = {"xdl": "xb, xa)", "veryl": "b * a;"}.get(lang, "xb.asSInt * xa.asSInt")
+        replacement = {"xumi": "xb, xa)", "veryl": "b * a;"}.get(lang, "xb.asSInt * xa.asSInt")
     elif change == "bad":
         replacement = operand.replace("a" if lang == "veryl" else "xa", "missing_input", 1)
     else:
@@ -106,7 +106,7 @@ def peak_rss(proc):
     return int(re.search(r"VmHWM:\s+(\d+)", status)[1])
 
 
-def generate(work, lang, key, phase, index, source, xdl, server):
+def generate(work, lang, key, phase, index, source, xumi, server):
     mac, original = source
     w, s, l = MAC[key]
     params = f"{w} {s} {l}\n"
@@ -119,9 +119,9 @@ def generate(work, lang, key, phase, index, source, xdl, server):
         mac.write_text(edit(original, lang, phase))
     if lang == "veryl":
         (work / "Veryl.toml").write_text(TOML.format(w, s, l))
-    if lang == "xdl-v1":
+    if lang == "xumi-v1":
         params = json.dumps(dict(version=1, top=mac.name, params=dict(W=w, S=s, L=l),
-                                 library_roots=[str(ROOT / "xdl/stdlib")], emit=["sv"])) + "\n"
+                                 library_roots=[str(ROOT / "xumi/stdlib")], emit=["sv"])) + "\n"
     if scala and cold:
         classes = work / f"classes{phase}{index}"
         classes.mkdir()
@@ -150,7 +150,7 @@ def generate(work, lang, key, phase, index, source, xdl, server):
                    "--lowering-options=disallowPackedArrays,disallowLocalVariables", "-o", "mac.sv"]
             stamp, memory, _ = timed(work, cmd)
             peak = max(memory, peak)
-    elif lang == "xdl-v1":
+    elif lang == "xumi-v1":
         process = server[lang]
         process.stdin.write(params)
         process.stdin.flush()
@@ -164,12 +164,12 @@ def generate(work, lang, key, phase, index, source, xdl, server):
         if lang == "veryl":
             cmd = [ROOT / lang / "bin/veryl", "build"]
         else:
-            cmd = [xdl, "mac.xdl", "-P", f"W={w}", "-P", f"S={s}", "-P", f"L={l}",
-                   "--library-root", ROOT / "xdl/stdlib", "--emit", "sv", "-o", "mac.sv"]
+            cmd = [xumi, "mac.xum", "-P", f"W={w}", "-P", f"S={s}", "-P", f"L={l}",
+                   "--library-root", ROOT / "xumi/stdlib", "--emit", "sv", "-o", "mac.sv"]
         stamp, peak, _ = timed(work, cmd, bad=bad)
     record = dict(lang=lang, phase=phase, key=key, round=index, generate_us=(stamp-start)//1000,
                   generation_peak_kib=peak, load=os.getloadavg()[0])
-    if lang == "xdl-v1":
+    if lang == "xumi-v1":
         record.update(rebuilt=" ".join(reply["rebuilt"]), reused=" ".join(reply["reused"]))
     if bad:
         if sv.exists():
@@ -185,7 +185,7 @@ def generate(work, lang, key, phase, index, source, xdl, server):
     return record
 
 
-def measure(out, xdl, pilot, resident=False):
+def measure(out, xumi, pilot, resident=False):
     os.environ["RAYON_NUM_THREADS"] = "2"
     out.mkdir(parents=True)
     langs = WARM if resident else LANGS
@@ -211,12 +211,12 @@ def measure(out, xdl, pilot, resident=False):
             if phase == "port":
                 tb = work / "tb.sv"
                 tb.write_text(tb.read_text().replace(".xa(xa)", ".lhs(xa)"))
-            entry = generate(work, lang, key, phase, i, sources[lang], xdl, server)
+            entry = generate(work, lang, key, phase, i, sources[lang], xumi, server)
             rows.writerow(entry)
             log.flush()
 
         def compare_sv(label):
-            if resident and (out / "xdl/mac.sv").read_bytes() != (out / "xdl-v1/mac.sv").read_bytes():
+            if resident and (out / "xumi/mac.sv").read_bytes() != (out / "xumi-v1/mac.sv").read_bytes():
                 raise ValueError(f"{label}: session and CLI SV differ")
 
         if not resident:
@@ -229,8 +229,8 @@ def measure(out, xdl, pilot, resident=False):
             work = out / lang
             if lang in ("spinal", "chisel"):
                 command = java(lang, work / ("classes" if resident else "classesrestore0"))
-            elif lang == "xdl-v1":
-                command = [xdl, "--session-v1"]
+            elif lang == "xumi-v1":
+                command = [xumi, "--session-v1"]
             else:
                 command = None
             if command:
@@ -254,9 +254,9 @@ def measure(out, xdl, pilot, resident=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "xdl/target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "xumi/target/release/xdl")
     parser.add_argument("--pilot", action="store_true")
     parser.add_argument("--resident", action="store_true",
-                        help="measure resident XDL and Scala parameter changes with fresh CLI controls")
+                        help="measure resident Xumi and Scala parameter changes with fresh CLI controls")
     args = parser.parse_args()
     measure(args.out.resolve(), args.compiler.resolve(strict=True), args.pilot, args.resident)

@@ -8,7 +8,7 @@ use std::path::PathBuf;
 struct Sources(PathBuf);
 impl Sources {
     fn new(name: &str, files: &[(&str, &str)]) -> Self {
-        let root = std::env::temp_dir().join(format!("xdl-nav-{name}-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("xumi-nav-{name}-{}", std::process::id()));
         fs::create_dir(&root).unwrap();
         for (name, text) in files {
             fs::write(root.join(name), text).unwrap();
@@ -75,7 +75,7 @@ drive ok=in_bounds(tile,1,i) // 😀 Grid(x)
 }".replace('\n',"\r\n");
     let sources = Sources::new("array", &[]);
     let mut client = Client::start(&[]);
-    let uri = sources.open(&mut client, "top.xdl", &text, 1);
+    let uri = sources.open(&mut client, "top.xum", &text, 1);
     let at = |marker, name| site(&uri, &text, marker, name);
     let outline = client.request(
         "textDocument/documentSymbol",
@@ -124,7 +124,7 @@ drive ok=in_bounds(tile,1,i) // 😀 Grid(x)
 #[test]
 fn multiple_specializations_distinguish_formals_from_actuals() {
     let manifest =
-        "version=1\ntop=\"top\"\nsource=\"top.xdl\"\nlibs=[\"through.xdl\",\"relay.xdl\"]\n";
+        "version=1\ntop=\"top\"\nsource=\"top.xum\"\nlibs=[\"through.xum\",\"relay.xum\"]\n";
     let top = "module top(in x:Packet,out q:Packet,in mode:Mode,out selected:Mode){
 struct Packet{T:bit}
 enum Mode{go,stop}
@@ -138,15 +138,15 @@ drive selected=route.q
     let sources = Sources::new(
         "generic",
         &[
-            ("xdl.toml", manifest),
-            ("top.xdl", top),
-            ("through.xdl", through),
-            ("relay.xdl", relay),
+            ("xumi.toml", manifest),
+            ("top.xum", top),
+            ("through.xum", through),
+            ("relay.xum", relay),
         ],
     );
-    let mut client = Client::start(&["--project", sources.0.join("xdl.toml").to_str().unwrap()]);
-    let caller = sources.open(&mut client, "top.xdl", top, 1);
-    let mid = sources.open(&mut client, "through.xdl", through, 2);
+    let mut client = Client::start(&["--project", sources.0.join("xumi.toml").to_str().unwrap()]);
+    let caller = sources.open(&mut client, "top.xum", top, 1);
+    let mid = sources.open(&mut client, "through.xum", through, 2);
     let formal = site(&mid, through, "T:type", "T");
     expect(
         &mut client,
@@ -163,7 +163,7 @@ drive selected=route.q
     expect(
         &mut client,
         site(&mid, through, "T=T", "T"),
-        site(&sources.uri("relay.xdl"), relay, "T:type", "T"),
+        site(&sources.uri("relay.xum"), relay, "T:type", "T"),
         4,
     );
     assert_eq!(
@@ -188,7 +188,7 @@ drive selected=route.q
 
 #[test]
 fn generated_connections_skip_unselected_endpoints() {
-    let manifest = "version=1\ntop=\"top\"\nsource=\"top.xdl\"\nlibs=[\"pass.xdl\"]\n";
+    let manifest = "version=1\ntop=\"top\"\nsource=\"top.xum\"\nlibs=[\"pass.xum\"]\n";
     let top = "module top(sink src:Wire,source dst:Wire){
 interface Wire{out data:bit,in ready:bit}
 for i in 1 {inst u[i]=pass() connect src->u[i].a}
@@ -198,17 +198,21 @@ if 0==1 { connect u[0].b -> src }
     let leaf="module pass(sink a:Link,source b:Link){interface Link{in ready:bit,out data:bit} connect a->b}";
     let sources = Sources::new(
         "connect",
-        &[("xdl.toml", manifest), ("top.xdl", top), ("pass.xdl", leaf)],
+        &[
+            ("xumi.toml", manifest),
+            ("top.xum", top),
+            ("pass.xum", leaf),
+        ],
     );
-    let mut client = Client::start(&["--project", sources.0.join("xdl.toml").to_str().unwrap()]);
-    let uri = sources.open(&mut client, "top.xdl", top, 1);
+    let mut client = Client::start(&["--project", sources.0.join("xumi.toml").to_str().unwrap()]);
+    let uri = sources.open(&mut client, "top.xum", top, 1);
     let at = |marker, name| site(&uri, top, marker, name);
     expect(&mut client, at("src->", "src"), at("sink src", "src"), 2);
     expect(&mut client, at("u[0]", "u"), at("inst u", "u"), 3);
     expect(
         &mut client,
         at(".a", "a"),
-        site(&sources.uri("pass.xdl"), leaf, "sink a", "a"),
+        site(&sources.uri("pass.xum"), leaf, "sink a", "a"),
         3,
     );
     let skipped = client.request("textDocument/definition", at("b -> src", "src"));
@@ -219,32 +223,32 @@ if 0==1 { connect u[0].b -> src }
 #[test]
 fn logical_aliases_and_member_rename_preserve_the_other_library() {
     let top="import vendor.first as A\nimport other.first as B\nmodule Top(in d:bit,out q:bit){inst u=A.Cell(d=d) inst v=B.Cell(d=u.q) drive q=v.q}";
-    let library = "library Blocks {export Cell from \"Cell.xdl\"}";
-    let other = "library Blocks {export Cell from \"right.xdl\"}";
+    let library = "library Blocks {export Cell from \"Cell.xum\"}";
+    let other = "library Blocks {export Cell from \"right.xum\"}";
     let cell = "module Cell(in d:bit,out q:bit){drive q=d}";
     let sources = Sources::new(
         "libraries",
         &[
-            ("Top.xdl", top),
-            ("lib.xdl", library),
-            ("Cell.xdl", cell),
-            ("other.xdl", other),
-            ("right.xdl", cell),
+            ("Top.xum", top),
+            ("lib.xum", library),
+            ("Cell.xum", cell),
+            ("other.xum", other),
+            ("right.xum", cell),
         ],
     );
     let mut client = Client::start(&[
         "--library",
-        &format!("vendor.first={}", sources.0.join("lib.xdl").display()),
+        &format!("vendor.first={}", sources.0.join("lib.xum").display()),
         "--library",
-        &format!("other.first={}", sources.0.join("other.xdl").display()),
+        &format!("other.first={}", sources.0.join("other.xum").display()),
     ]);
-    let uri = sources.open(&mut client, "Top.xdl", top, 1);
+    let uri = sources.open(&mut client, "Top.xum", top, 1);
     let at = |marker, name| site(&uri, top, marker, name);
     let selected = at("A.Cell", "Cell");
     expect(
         &mut client,
         selected.clone(),
-        site(&sources.uri("Cell.xdl"), cell, "module Cell", "Cell"),
+        site(&sources.uri("Cell.xum"), cell, "module Cell", "Cell"),
         3,
     );
     expect(&mut client, at("A.Cell", "A"), at("as A", "A"), 2);
@@ -252,8 +256,8 @@ fn logical_aliases_and_member_rename_preserve_the_other_library() {
         client.request("textDocument/prepareRename", selected.clone())["error"]["code"],
         -32602
     );
-    let leaf = sources.open(&mut client, "Cell.xdl", cell, 2);
-    let index = sources.open(&mut client, "lib.xdl", library, 3);
+    let leaf = sources.open(&mut client, "Cell.xum", cell, 2);
+    let index = sources.open(&mut client, "lib.xum", library, 3);
     let preview = rename(&mut client, selected, "Cell", "Pass");
     let changes = preview["result"]["documentChanges"].as_array().unwrap();
     assert_eq!(changes.len(), 3);
@@ -267,7 +271,7 @@ fn logical_aliases_and_member_rename_preserve_the_other_library() {
         assert_eq!(item["edits"][0]["newText"], "Pass");
     }
     assert_eq!(
-        fs::read_to_string(sources.0.join("Cell.xdl")).unwrap(),
+        fs::read_to_string(sources.0.join("Cell.xum")).unwrap(),
         cell
     );
     client.shutdown();
@@ -283,7 +287,7 @@ fn preview_rejects_capture_and_unchecked_arguments() {
 }";
     let sources = Sources::new("guard", &[]);
     let mut client = Client::start(&[]);
-    let uri = sources.open(&mut client, "Guard.xdl", text, 1);
+    let uri = sources.open(&mut client, "Guard.xum", text, 1);
     let at = |marker, name| site(&uri, text, marker, name);
     let reply = rename(&mut client, at("A=extra", "extra"), "extra", "bits");
     assert_eq!(reply["error"]["code"], -32602, "{reply}");
@@ -307,7 +311,7 @@ drive q=blank ? Item.zero : unpack(Item,raw)
 }";
     let sources = Sources::new("record-value", &[]);
     let mut client = Client::start(&[]);
-    let uri = sources.open(&mut client, "top.xdl", text, 1);
+    let uri = sources.open(&mut client, "top.xum", text, 1);
     let at = |marker| site(&uri, text, marker, "Item");
     expect(&mut client, at("unpack(Item"), at("struct Item"), 4);
     let edit = rename(&mut client, at("Item.zero"), "Item", "Packet");
@@ -329,7 +333,7 @@ drive q=choose[T=Item](take,l,r)
 }";
     let sources = Sources::new("generic-fn", &[]);
     let mut client = Client::start(&[]);
-    let uri = sources.open(&mut client, "top.xdl", source, 1);
+    let uri = sources.open(&mut client, "top.xum", source, 1);
     let at = |marker, name| site(&uri, source, marker, name);
     let outline = client.request(
         "textDocument/documentSymbol",
@@ -384,7 +388,7 @@ drive y=keep(v)
 }";
     let sources = Sources::new("numeric-calls", &[]);
     let mut client = Client::start(&[]);
-    let uri = sources.open(&mut client, "top.xdl", source, 1);
+    let uri = sources.open(&mut client, "top.xum", source, 1);
     let at = |marker, name| site(&uri, source, marker, name);
     expect(&mut client, at("x,keep", "keep"), at("fn keep", "keep"), 3);
     expect(&mut client, at("keep(v)", "keep"), at("fn keep", "keep"), 3);

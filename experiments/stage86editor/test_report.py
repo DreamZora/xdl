@@ -1,8 +1,8 @@
 """Recompute the archive and exercise stale editor, source and timing counterexamples."""
 import unittest
 
-from xdl_tools.coverage import decode
-from xdl_tools.project import digest
+from xumi_tools.coverage import decode
+from xumi_tools.project import digest
 from . import FLIP, IO, LEAF, ORIGINAL, PLUS, expected_trace
 from .review import RESULTS, review
 

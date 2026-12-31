@@ -10,17 +10,17 @@ struct Case(PathBuf);
 
 impl Case {
     fn new(case: &str, top: &str, libs: &[(&str, &str)]) -> Self {
-        let root = std::env::temp_dir().join(format!("xdl-edit-{case}-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("xumi-edit-{case}-{}", std::process::id()));
         fs::create_dir(&root).unwrap();
-        fs::write(root.join("top.xdl"), top).unwrap();
+        fs::write(root.join("top.xum"), top).unwrap();
         let mut names = vec![];
         for (name, contents) in libs {
             fs::write(root.join(name), contents).unwrap();
             names.push(*name);
         }
         fs::write(
-            root.join("xdl.toml"),
-            format!("version = 1\nsource = \"top.xdl\"\ntop = \"top\"\nlibs = {names:?}\n"),
+            root.join("xumi.toml"),
+            format!("version = 1\nsource = \"top.xum\"\ntop = \"top\"\nlibs = {names:?}\n"),
         )
         .unwrap();
         Self(root)
@@ -31,9 +31,9 @@ impl Case {
     }
 
     fn run(&self, plan: Option<Value>) -> Output {
-        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xdl"));
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xumi"));
         cmd.current_dir(&self.0)
-            .args(["editor", "edit", "--project", "xdl.toml"])
+            .args(["editor", "edit", "--project", "xumi.toml"])
             .env_clear()
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
@@ -96,13 +96,13 @@ fn shared() -> Value {
 
 #[test]
 fn complete_shared_plan_and_undo_preserve_comments_and_line_endings() {
-    let case = Case::new("shared", TOP, &[("cell.xdl", CELL)]);
+    let case = Case::new("shared", TOP, &[("cell.xum", CELL)]);
     let mut plan = shared();
     plan["baseline"] = case.pin();
     let result = case.ok(Some(plan.clone()));
     assert_eq!(result["wiring"]["checked"], 2);
-    let top = case.file("top.xdl");
-    let leaf = case.file("cell.xdl");
+    let top = case.file("top.xum");
+    let leaf = case.file("cell.xum");
     let files = result["overlays"].as_object().unwrap();
     assert_eq!(files.len(), 2);
     assert_eq!(fs::read_to_string(&top).unwrap(), TOP);
@@ -135,7 +135,7 @@ fn complete_shared_plan_and_undo_preserve_comments_and_line_endings() {
 
 #[test]
 fn instance_changes_target_one_site_and_preserve_other_formals() {
-    let case = Case::new("local", TOP, &[("cell.xdl", CELL)]);
+    let case = Case::new("local", TOP, &[("cell.xum", CELL)]);
     let base = case.pin();
     let out = case.ok(Some(json!({"baseline":base,"edits":[
         {"op":"parameter","instance":"top.left","name":"N","value":"2"},
@@ -144,12 +144,12 @@ fn instance_changes_target_one_site_and_preserve_other_formals() {
         {"op":"bind","instance":"top.right","name":"d","value":"a"}
     ],"wiring":{"top":"top","checks":{"top.right.d":["input",1,"a"]}}})));
     assert_eq!(
-        out["overlays"][case.file("top.xdl")],
+        out["overlays"][case.file("top.xum")],
         TOP.replace("cell(d=a)", "cell[N = 2, M = 3](d=a)")
             .replace("d=b", "d=a")
     );
     assert_eq!(
-        out["overlays"][case.file("cell.xdl")],
+        out["overlays"][case.file("cell.xum")],
         CELL.replace("M:pos=1", "M:pos=4")
     );
     assert!(out["diff"]["changes"]
@@ -161,7 +161,7 @@ fn instance_changes_target_one_site_and_preserve_other_formals() {
 
 #[test]
 fn partial_invalid_or_stale_input_never_leaks_an_overlay() {
-    let case = Case::new("invalid", TOP, &[("cell.xdl", CELL)]);
+    let case = Case::new("invalid", TOP, &[("cell.xum", CELL)]);
     let mut good = shared();
     good["baseline"] = case.pin();
     let mut bad = good.clone();
@@ -195,18 +195,18 @@ fn partial_invalid_or_stale_input_never_leaks_an_overlay() {
         bad["edits"][1][key] = json!(v);
         case.reject(bad, code);
     }
-    fs::write(case.file("top.xdl"), TOP.replace('🟠', "🟡")).unwrap();
+    fs::write(case.file("top.xum"), TOP.replace('🟠', "🟡")).unwrap();
     case.reject(good.clone(), "E_STALE");
-    fs::write(case.file("top.xdl"), TOP).unwrap();
+    fs::write(case.file("top.xum"), TOP).unwrap();
     case.ok(Some(good));
-    assert_eq!(fs::read_to_string(case.file("cell.xdl")).unwrap(), CELL);
+    assert_eq!(fs::read_to_string(case.file("cell.xum")).unwrap(), CELL);
 }
 
 #[cfg(feature = "static-generate")]
 #[test]
 fn unexpanded_and_repeated_calls_are_not_unique_sites() {
     let text = TOP.replace("drive x=", "if 0 == 1 { inst hidden=cell(d=a) } drive x=");
-    let case = Case::new("unused", &text, &[("cell.xdl", CELL)]);
+    let case = Case::new("unused", &text, &[("cell.xum", CELL)]);
     let mut plan = shared();
     plan["baseline"] = case.pin();
     case.reject(plan, "unchecked potential reference");
@@ -218,7 +218,7 @@ fn unexpanded_and_repeated_calls_are_not_unique_sites() {
     let case = Case::new(
         "nested",
         &outer,
-        &[("cell.xdl", CELL), ("wrap.xdl", wrapper)],
+        &[("cell.xum", CELL), ("wrap.xum", wrapper)],
     );
     case.reject(
         json!({"baseline":case.pin(),"edits":[
@@ -230,14 +230,14 @@ fn unexpanded_and_repeated_calls_are_not_unique_sites() {
 
 #[test]
 fn imported_modules_are_not_owned_by_the_caller() {
-    let top="import Lib from \"lib.xdl\"\nmodule top(in d:bit,out q:bit){inst c=Lib.cell(d=d) drive q=c.q}";
+    let top="import Lib from \"lib.xum\"\nmodule top(in d:bit,out q:bit){inst c=Lib.cell(d=d) drive q=c.q}";
     let case = Case::new("lib", top, &[]);
     fs::write(
-        case.file("lib.xdl"),
-        "library Lib { export cell from \"cell.xdl\" }",
+        case.file("lib.xum"),
+        "library Lib { export cell from \"cell.xum\" }",
     )
     .unwrap();
-    fs::write(case.file("cell.xdl"), CELL).unwrap();
+    fs::write(case.file("cell.xum"), CELL).unwrap();
     case.reject(
         json!({"baseline":case.pin(),"edits":[
             {"op":"drive","module":"cell","name":"q","value":"!d"}
@@ -257,7 +257,7 @@ fn changing_configuration_cannot_redirect_a_second_edit() {
     let case = Case::new(
         "redirect",
         outer,
-        &[("cell.xdl", CELL), ("wrap.xdl", wrapper)],
+        &[("cell.xum", CELL), ("wrap.xum", wrapper)],
     );
     case.reject(
         json!({"baseline":case.pin(),"edits":[
@@ -272,10 +272,10 @@ mod editor_client;
 
 #[test]
 fn pinned_lsp_edits_check_all_buffer_versions_and_reverse_together() {
-    let case = Case::new("lsp", TOP, &[("cell.xdl", CELL)]);
-    let mut client = editor_client::Client::start(&["--project", &case.file("xdl.toml")]);
-    let top = format!("file://{}", case.file("top.xdl"));
-    let leaf = format!("file://{}", case.file("cell.xdl"));
+    let case = Case::new("lsp", TOP, &[("cell.xum", CELL)]);
+    let mut client = editor_client::Client::start(&["--project", &case.file("xumi.toml")]);
+    let top = format!("file://{}", case.file("top.xum"));
+    let leaf = format!("file://{}", case.file("cell.xum"));
     let buffer = format!("// unsaved\r\n{CELL}");
     client.open(&top, TOP);
     client.receive();
@@ -284,14 +284,14 @@ fn pinned_lsp_edits_check_all_buffer_versions_and_reverse_together() {
         assert_eq!(client.receive()["params"]["diagnostics"], json!([]));
     }
     let doc = |version| json!({"textDocument":{"uri":top,"version":version}});
-    let base = client.request("xdl/hardwareBaseline", doc(1))["result"]["baseline"].clone();
+    let base = client.request("xumi/hardwareBaseline", doc(1))["result"]["baseline"].clone();
     let edit = |version, base: &Value, plan: Value| {
         let mut params = doc(version);
         params["baseline"] = base.clone();
         params["plan"] = plan;
         params
     };
-    let changes = client.request("xdl/hardwareEdit", edit(1, &base, shared()));
+    let changes = client.request("xumi/hardwareEdit", edit(1, &base, shared()));
     assert_eq!(changes["result"]["wiring"]["checked"], 2, "{changes}");
     let changes = &changes["result"];
     let docs = changes["documentChanges"].as_array().unwrap();
@@ -314,12 +314,12 @@ fn pinned_lsp_edits_check_all_buffer_versions_and_reverse_together() {
         }
         // First notification changes only the leaf, not the selected top.
         let version = if change["uri"] == leaf { 1 } else { 2 };
-        let stale = client.request("xdl/hardwareEdit", edit(version, &base, shared()));
+        let stale = client.request("xumi/hardwareEdit", edit(version, &base, shared()));
         assert_eq!(stale["error"]["code"], -32801, "{stale}");
     }
-    let active = client.request("xdl/hardwareBaseline", doc(2))["result"]["baseline"].clone();
+    let active = client.request("xumi/hardwareBaseline", doc(2))["result"]["baseline"].clone();
     let undo = client.request(
-        "xdl/hardwareEdit",
+        "xumi/hardwareEdit",
         edit(2, &active, changes["undo"].clone()),
     );
     assert_eq!(undo["result"]["snapshot"], changes["baseline"], "{undo}");
@@ -332,7 +332,7 @@ fn pinned_lsp_edits_check_all_buffer_versions_and_reverse_together() {
         };
         assert_eq!(item["edits"][0]["newText"], want);
     }
-    assert_eq!(fs::read_to_string(case.file("cell.xdl")).unwrap(), CELL);
+    assert_eq!(fs::read_to_string(case.file("cell.xum")).unwrap(), CELL);
     client.shutdown();
 }
 
@@ -343,7 +343,7 @@ fn replace_a_formal_type_and_all_caller_bindings_in_one_plan() {
         inst left=cell(d=a) inst right=cell(d=b) drive x=left.q drive y=right.q
     }";
     let cell = "module cell(in d:bit,out q:bit){drive q=d}";
-    let case = Case::new("replace", top, &[("cell.xdl", cell)]);
+    let case = Case::new("replace", top, &[("cell.xum", cell)]);
     let plan = json!({"baseline":case.pin(),"edits":[
         {"op":"replace_input","module":"cell","name":"d","type":"uint[3]",
          "bindings":{"top.left":"first","top.right":"second"}},
@@ -358,11 +358,11 @@ fn replace_a_formal_type_and_all_caller_bindings_in_one_plan() {
     case.reject(bad("top.right", "a"), "E_TYPE");
     let ok = case.ok(Some(plan));
     assert_eq!(
-        ok["overlays"][case.file("top.xdl")],
+        ok["overlays"][case.file("top.xum")],
         top.replace("d=a", "d=first").replace("d=b", "d=second")
     );
     assert_eq!(
-        ok["overlays"][case.file("cell.xdl")],
+        ok["overlays"][case.file("cell.xum")],
         "module cell(in d:uint[3],out q:bit){drive q=d != 0}"
     );
 }

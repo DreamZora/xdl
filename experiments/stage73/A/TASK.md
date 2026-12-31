@@ -1,1 +1,1 @@
-维修两条独立的传感器选择通道。保留 Thermal 顶层接口和两个实例的名字与结构。把 Probe 的 backup 形参改成 fallback，更新其引用和两个实例的形参名。swap 为 0 时主通道选 live、测试通道选 mirror，均不变。swap 为 1 时主通道应选 mirror、测试通道应选 spare。只调整对应连接和形参改名，不改其他内容。可改 Thermal.xdl 和 Probe.xdl。保留参数化位宽和组合逻辑。
+维修两条独立的传感器选择通道。保留 Thermal 顶层接口和两个实例的名字与结构。把 Probe 的 backup 形参改成 fallback，更新其引用和两个实例的形参名。swap 为 0 时主通道选 live、测试通道选 mirror，均不变。swap 为 1 时主通道应选 mirror、测试通道应选 spare。只调整对应连接和形参改名，不改其他内容。可改 Thermal.xum 和 Probe.xum。保留参数化位宽和组合逻辑。

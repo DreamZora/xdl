@@ -1,9 +1,9 @@
-"""One template type parameter and one packed-word constructor, before xdl."""
+"""One template type parameter and one packed-word constructor, before xumi."""
 import argparse
 import re
 
-from xdl_tools.editor.syntax import IDENT, TOKEN
-from xdl_tools.expand import expand
+from xumi_tools.editor.syntax import IDENT, TOKEN
+from xumi_tools.expand import expand
 from . import HERE
 
 HEADER = re.compile(
@@ -12,11 +12,11 @@ CONSTRUCTOR = re.compile(
     rf"\s*const fn (?P<fn>{IDENT})\((?P<t>{IDENT}): type, (?P<k>{IDENT}): pos\) -> type"
     r" \{ return uint\[\$packed_width\((?P=t)\) \+ (?P=k)\] \}")
 TYPE = re.compile(rf"\s*(?:struct|enum) ({IDENT}) \{{")
-SOURCE = HERE / "frame.xdl.in"
+SOURCE = HERE / "frame.xum.in"
 
 
 def specialize(source, actual=None, *, prune=True):
-    """Compile an already bounded, line-oriented XDL template to a closed module."""
+    """Compile an already bounded, line-oriented Xumi template to a closed module."""
     lines = source.splitlines()
     if not lines:
         raise ValueError("E_TYPE_PARAM: empty template")

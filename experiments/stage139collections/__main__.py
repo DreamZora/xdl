@@ -34,7 +34,7 @@ def check(work, spec, reply):
 def project(compiler, root, work, oracle, leaf, plain):
     original, changed = oracle.spec(False), oracle.spec(True)
     top = original[0].name
-    filename = top + ".xdl"
+    filename = top + ".xum"
     source = ((HERE / "plain" if plain else HERE) / filename).read_text()
     (root / filename).write_text(source)
     shutil.copy(HERE / leaf, root)
@@ -71,7 +71,7 @@ def main():
     parser.add_argument("--compiler", required=True, type=Path)
     compiler = parser.parse_args().compiler.resolve(strict=True)
     results = {}
-    for oracle, leaf in [(ring, "lane.xdl"), (watchdog, "timer.xdl")]:
+    for oracle, leaf in [(ring, "lane.xum"), (watchdog, "timer.xum")]:
         with TemporaryDirectory() as project_dir, TemporaryDirectory() as synthesis:
             args = (compiler, Path(project_dir), Path(synthesis), oracle, leaf)
             before, after = [project(*args, plain) for plain in (True, False)]

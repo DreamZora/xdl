@@ -81,7 +81,7 @@ class CrossingTests(unittest.TestCase):
                 self.assertEqual(row["flops"], 63 if c.reverse else 106)
             for mode in ("library", "inline"):
                 build = result[mode]["build"]
-                source = (HERE if mode == "library" else HERE/"reference")/(c.name+".xdl")
+                source = (HERE if mode == "library" else HERE/"reference")/(c.name+".xum")
                 sources = {source.name: digest(source)}
                 if mode == "library":
                     sources.update({str(p): digest(v1_source(p)) for p in FILES})

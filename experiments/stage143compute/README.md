@@ -1,12 +1,12 @@
 # 不拆总线，直接检查高位
 
-从仓库根用一个启用 ORC 的 `xdl` 读 [512 位组合电路](lane.xdl)和[两个输入](sample.jsonl)。第一组把两个最高位相加，第二组在全一的字上加一。`total` 均应为 2^512；`signed_total` 分别为 2^512（−2^512 的 513 位编码）和 0。
+从仓库根用一个启用 ORC 的 `xumi` 读 [512 位组合电路](lane.xum)和[两个输入](sample.jsonl)。第一组把两个最高位相加，第二组在全一的字上加一。`total` 均应为 2^512；`signed_total` 分别为 2^512（−2^512 的 513 位编码）和 0。
 
 ```sh
 d=experiments/stage143compute
-x=target/static-orc/x86_64-unknown-linux-gnu/release/xdl
-"$x" "$d/lane.xdl" --sim "$d/sample.jsonl" --engine orc
-"$x" "$d/lane.xdl" --events "$d/sample.jsonl" --engine orc
+x=target/static-orc/x86_64-unknown-linux-gnu/release/xumi
+"$x" "$d/lane.xum" --sim "$d/sample.jsonl" --engine orc
+"$x" "$d/lane.xum" --events "$d/sample.jsonl" --engine orc
 ```
 
 ## 独立复核

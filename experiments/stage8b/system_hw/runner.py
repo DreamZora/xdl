@@ -36,7 +36,7 @@ def synthesize(work, case, target):
 
 
 def verify(compiler, name, target):
-    with TemporaryDirectory(prefix="xdl-mcu-") as tmp:
+    with TemporaryDirectory(prefix="xumi-mcu-") as tmp:
         work = Path(tmp)
         case = prepare(work, *name.split("/"))
         inputs = stimulus(work, case)

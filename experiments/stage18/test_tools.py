@@ -2,7 +2,7 @@ import subprocess
 import sys
 import unittest
 
-from xdl_tools.__main__ import COMMANDS
+from xumi_tools.__main__ import COMMANDS
 
 
 class Dispatcher(unittest.TestCase):

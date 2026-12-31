@@ -5,9 +5,11 @@ from random import Random
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.evidence import read_bytes
 from experiments.stage78lang.replay import call, require
 
 HERE = Path(__file__).resolve().parent
+SUBMISSIONS = "088601e74c3ab2cb2b474727edfc81658248b88f960ee5fa7b2073fdd16de7c4"
 
 
 def stream():
@@ -85,9 +87,11 @@ def evaluate(exe, library):
         stim.write_text("".join(json.dumps(row) + "\n" for row in samples))
         for version in ("manual", "usinglib"):
             for draft in ("first", "final"):
-                path = HERE / version / f"{draft}.xdl"
+                path = HERE / version / f"{draft}.xum"
                 key = version + "/" + draft
-                log = (path.with_suffix(".log")).read_text()
+                original = Path("experiments/stage93/flow/edit") / version / f"{draft}.xdl"
+                require(path.read_bytes() == read_bytes(SUBMISSIONS, original), f"changed submission {key}")
+                log = read_bytes(SUBMISSIONS, original.with_suffix(".log")).decode()
                 if "E_" in log and draft == "first":
                     report["attempts"][key] = log.splitlines()[0]
                     continue
@@ -102,5 +106,5 @@ def evaluate(exe, library):
                 report["attempts"][key] = dict(
                     lines=sum(bool(s.strip()) and not s.lstrip().startswith("//")
                               for s in path.read_text().splitlines()),
-                    definitions=sorted(ir["definitions"]) if ir["format"] == "xdl-project-v1" else [ir["module"]])
+                    definitions=sorted(ir["definitions"]) if ir["format"] == "xumi-project-v1" else [ir["module"]])
     return report

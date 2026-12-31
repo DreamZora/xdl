@@ -3,13 +3,13 @@ from dataclasses import dataclass
 from itertools import product
 from pathlib import Path
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parents[1] / "examples/stage61/Toggle.xdl"
+SOURCE = HERE.parents[1] / "examples/stage61/Toggle.xum"
 INPUTS = ("tx_clk", "rx_clk", "tx_rst", "rx_rst", "offer", "take")
 OUTPUTS = ("ready", "pending")
-STATE = ("req", "xdl$arrived$meta", "arrived", "ack", "xdl$confirmed$meta", "confirmed")
+STATE = ("req", "xumi$arrived$meta", "arrived", "ack", "xumi$confirmed$meta", "confirmed")
 CLOCKS = ("tx", "rx", "rx", "rx", "tx", "tx")
 NUMBERS = (1, 2, 8, 9)
 

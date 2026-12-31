@@ -22,10 +22,10 @@ bits(x) 表示非负常量 x 所需的最小位数。在类型和展开期 const
 def material(task):
     kind, style = task.split("-")
     if kind == "a":
-        files = {"DualFilter.xdl": (HERE.parent/"stage45a/DualFilter.xdl").read_text(),
+        files = {"DualFilter.xdl": (HERE.parent/"stage45a/DualFilter.xum").read_text(),
                  "Qualifier.xdl": sources()[style == "typed"]}
     else:
-        text = (HERE/"Charge.xdl").read_text()
+        text = (HERE/"Charge.xum").read_text()
         if style == "typed":
             text = text.replace("let zero = amount_q & 0\n        let fee =",
                                 "let fee: uint[bits(BASE + 1)] =").replace("zero | ", "")

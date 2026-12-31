@@ -1,1 +1,1 @@
-"""Finite stream monitoring on implicit and explicit XDL clocks."""
+"""Finite stream monitoring on implicit and explicit Xumi clocks."""

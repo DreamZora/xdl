@@ -50,7 +50,9 @@ class RecordedRuns(unittest.TestCase):
                 for k, v in cost.items():
                     if k != "copies":
                         self.assertEqual(run["counts"][k], v)
-                hashes = {p: sha256(s.encode()).hexdigest() for p, s in circuit(inputs).items()}
+                # The archived inventory used the original file suffix, including the names in the digest.
+                hashes = {Path(p).with_suffix(".xdl").name: sha256(s.encode()).hexdigest()
+                          for p, s in circuit(inputs).items()}
                 self.assertEqual(run["source_sha256"], sha256(encode(hashes).encode()).hexdigest())
                 digest = sha256(stimulus(inputs)[1].encode()).hexdigest()
                 self.assertEqual(run["vectors_sha256"], digest)

@@ -1,4 +1,4 @@
-//! One connection produces both a normal XDL expression and the corresponding
+//! One connection produces both a normal Xumi expression and the corresponding
 //! driver rule. Once emitted the rule can check hand edits independently.
 use super::{Chain, Layout, Path};
 use serde_json::{json, Map, Value};

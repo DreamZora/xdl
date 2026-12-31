@@ -44,8 +44,8 @@ class Matrix(unittest.TestCase):
 
     def test_reference_and_controls(self):
         inputs = self.report["inputs"]
-        self.assertNotEqual(inputs["xdl"], inputs["candidate"])
-        original = self.ref | {"inputs": self.ref["inputs"] | {"xdl": inputs["xdl"]}}
+        self.assertNotEqual(inputs["xumi"], inputs["candidate"])
+        original = self.ref | {"inputs": self.ref["inputs"] | {"xumi": inputs["xumi"]}}
         self.assertEqual(inputs["reference"], digest(json.dumps(original, sort_keys=True, indent=2)+"\n"))
         for k, v in original["inputs"].items():
             if k != "control.sv":
@@ -115,7 +115,7 @@ class Matrix(unittest.TestCase):
             a, b = [Path(root)/d for d in ("baseline", "new-whole-rtlil")]
             for i, path in enumerate((a, b)):
                 path.mkdir()
-                for name in ("Ram.xdl", "data.hex", "tests.jsonl", "stimulus.txt"):
+                for name in ("Ram.xum", "data.hex", "tests.jsonl", "stimulus.txt"):
                     (path/name).touch()
                 (path/"source").write_text(str(i))
                 maps = dict(rtlil=i, gates=i)

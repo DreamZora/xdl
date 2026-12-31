@@ -2,7 +2,7 @@
 from pathlib import Path
 from unittest import TestCase
 
-from xdl_tools.extensions import resolve
+from xumi_tools.extensions import resolve
 from extensions.ihp.sg13g2_v13.engine.dual.endpoints import input_use, trace
 from extensions.ihp.sg13g2_v13.engine.dual.report import constant_diagnostic
 from ..stage57sta.reference import CORNERS, digest

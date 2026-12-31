@@ -9,7 +9,7 @@ import subprocess
 import sys
 from time import perf_counter_ns
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..n4b import firmware
 from ..stage7d.measure import digest, version
 from . import HERE, ROOT, check_board, check_extra, load, pins

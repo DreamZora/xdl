@@ -1,4 +1,0 @@
-library alerts {
-    export lane from "alerts/lane.xdl"
-    private flags from "alerts/detail/flags.xdl"
-}

@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 from time import perf_counter_ns
 
-from xdl_tools.project import encoded, resolve
+from xumi_tools.project import encoded, resolve
 from .fixture import LIBS, LONG, PACKAGES, SHORT, expected, line, requests, require
 
 ENV = {"PATH": "/nonexistent"}
@@ -25,7 +25,7 @@ def check(raw, imported):
         reply = json.loads(payload)
         if key == "error":
             diag = reply["diagnostic"]
-            source = PACKAGES[1] + "/Multiply.xdl" if imported else "Product.xdl"
+            source = PACKAGES[1] + "/Multiply.xum" if imported else "Product.xum"
             require(reply["ok"] is False and diag["code"] == "E_NAME"
                     and "unknown_input" in diag["message"] and diag["primary"]["file"] == source
                     and diag["primary"]["line"] == (2 if imported else 11)
@@ -70,7 +70,7 @@ def session(compiler, cwd, mode, leaf):
         require(process.wait(timeout=10) == 1 and not process.stderr.read() and not process.stdout.read(),
                 "expected one failing request")
     check(raw, mode != "plain")
-    command = [compiler, "Product.xdl", *args, "--sim", "base.jsonl"]
+    command = [compiler, "Product.xum", *args, "--sim", "base.jsonl"]
     start = perf_counter_ns()
     with subprocess.Popen(command, cwd=cwd, env=ENV, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as process:
         first = process.stdout.readline()
@@ -85,8 +85,8 @@ def session(compiler, cwd, mode, leaf):
 
 
 def prepare_lock(work, compiler, extension):
-    manifest = work / "xdl.toml"
-    header = 'version=1\ntop="Product"\nsource="Product.xdl"\n'
+    manifest = work / "xumi.toml"
+    header = 'version=1\ntop="Product"\nsource="Product.xum"\n'
     if extension:
         header += "extensions=" + json.dumps(PACKAGES) + "\n"
     else:

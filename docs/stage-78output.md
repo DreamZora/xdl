@@ -12,32 +12,32 @@ probe_output() (
     work=$(mktemp -d)
     cd "$work" || exit 1
     mkdir -p plain/scope obj
-    cat > Top.xdl <<'EOF'
+    cat > Top.xum <<'EOF'
 import scope.io as Gate
 module Top(in d: bit, out y: bit) {
     inst u = Gate.Word(d = d)
     drive y = u.y
 }
 EOF
-    echo 'module Word(in d: bit, out y: bit) {drive y=d}' > plain/scope/Word.xdl
-    echo 'library Manual {export Word from "Word.xdl"}' > plain/scope/io.xdl
+    echo 'module Word(in d: bit, out y: bit) {drive y=d}' > plain/scope/Word.xum
+    echo 'library Manual {export Word from "Word.xum"}' > plain/scope/io.xum
     echo "$work"
     for i in 1 2; do
         status=0
-        "$exe" Top.xdl --library-root plain --library-root obj --emit v -o obj/scope || status=$?
+        "$exe" Top.xum --library-root plain --library-root obj --emit v -o obj/scope || status=$?
         echo "$i $status"
     done
 )
-probe_output target/deliver/rc/dist/kit/xdl
-probe_output target/p78output/release/xdl
+# 原 RC1 在对应检出中用 .xdl 文件演示；这里验证当前版本。
+probe_output target/p78output/release/xumi
 ```
 
 | 程序 | 首次 | 再次 | 目录变化 |
 | --- | --- | --- | --- |
-| RC1，`ef9672ee` | 0 | 1，`Top.xdl:1:8: E_IO`，`obj/scope/io.xdl: Not a directory` | 已写出普通文件 `obj/scope` |
+| RC1，`ef9672ee`（原文件后缀 `.xdl`） | 0 | 1，`Top.xdl:1:8: E_IO`，`obj/scope/io.xdl: Not a directory` | 已写出普通文件 `obj/scope` |
 | 修复，`de16b684` | 1 | 1，同一拒绝 | 保持 `obj` 为空 |
 
-新诊断为 `output obj/scope would block library candidate obj/scope/io.xdl`。两版的安全替代路径均为 `-o obj/scope.out`。精确绑定 `--library scope.io=plain/scope/io.xdl` 时该键不探测目录，因而原输出也可重复执行。仅在确实要固定该库身份时使用精确绑定。
+新诊断为 `output obj/scope would block library candidate obj/scope/io.xum`。两版的安全替代路径均为 `-o obj/scope.out`。精确绑定 `--library scope.io=plain/scope/io.xum` 时该键不探测目录，因而原输出也可重复执行。仅在确实要固定该库身份时使用精确绑定。
 
 ## 修复边界
 
@@ -56,7 +56,7 @@ probe_output target/p78output/release/xdl
 ```sh
 . target/p38/env.sh
 export CARGO_TARGET_DIR="$PWD/target/p78output" CARGO_BUILD_JOBS=3 RUST_TEST_THREADS=2
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 cargo test --locked --test library_roots
 cargo test --locked --all-targets
 cargo fmt --all -- --check

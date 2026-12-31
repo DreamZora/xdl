@@ -7,11 +7,11 @@ import tracemalloc
 from types import FunctionType
 from weakref import WeakSet
 
-from xdl_tools.editor.__main__ import main
-from xdl_tools.editor.server import Server
-from xdl_tools.editor.diagnostics import Workspace
-from xdl_tools.editor.text import Document
-from xdl_tools.project.manifest import Project
+from xumi_tools.editor.__main__ import main
+from xumi_tools.editor.server import Server
+from xumi_tools.editor.diagnostics import Workspace
+from xumi_tools.editor.text import Document
+from xumi_tools.project.manifest import Project
 from . import BLOCK
 
 

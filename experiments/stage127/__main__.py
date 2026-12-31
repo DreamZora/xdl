@@ -104,9 +104,9 @@ def hardware(work, top, rows, artifacts):
 def verify(run, top, inputs, status, mode="--sim"):
     code = {"failed": 1, "assumption_failed": 1, "unknown": 2, "truncated": 2}.get(status, 0)
     rows = [dict(inputs=x) for x in inputs]
-    cmd = top+".xdl", "--verify", mode, "-"
+    cmd = top+".xum", "--verify", mode, "-"
     report = json.loads(run(*cmd, status=code, data=lines(rows)))
-    require(report["format"] == "xdl-verification-result-v1" and report["top"] == top
+    require(report["format"] == "xumi-verification-result-v1" and report["top"] == top
             and report["rows"] == len(rows) and report["status"] == status
             and report["engine"] == "interpreter" and report["mode"] == mode[2:],
             (top, status, report["status"], report["first"]))
@@ -205,13 +205,13 @@ def project(compiler, model, generate, check):
         root = work / "project"
         root.mkdir()
         run = isolated_run(root, compiler)
-        source = root / (top+".xdl")
+        source = root / (top+".xum")
         text = (HERE / source.name).read_text()
         source.write_text(text[:text.index("    verify")] + "}\n")
         outputs = {fmt: run(source.name, "--emit", fmt) for fmt in (*FORMATS, "ir")}
         source.write_text(text)
         ir = json.loads(run(source.name, "--emit", "verification"))
-        require(ir["format"] == "xdl-verification-v1" and ir["top"] == top, ir)
+        require(ir["format"] == "xumi-verification-v1" and ir["top"] == top, ir)
         blocks = ir["definitions"][top]["blocks"]
         for block in blocks:
             require(block["clock"] == "clk" and block["edge"] == "rising"

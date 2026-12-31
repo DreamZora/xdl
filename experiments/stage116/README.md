@@ -2,20 +2,20 @@
 
 对照[逐字段](plain/)和整组连接。每一对使用相同接口、子模块、输入与独立判据，普通版可直接用 `90e451d3` 编译。改变接线语法不能改变外部端口顺序、引脚类型、寄存器位数与路径、吞吐、时钟、复位、组合路径或资源用量。验证解释执行及四种导出的综合前后行为，按协议实际交付判断，不能只比较两个实现。
 
-- **弹性流水。** 复用[第 96 阶段的逐脚顶层](../stage96/pipeline.xdl)、[单级](../stage96/slot.xdl)和[按令牌移动的独立模型](../stage96/__init__.py)。1、3、5 级分别传 1、8、17 位，检查逐级暂停、下游反压、满槽替换、气泡、清空、复位取消和排空。多级必须由 `u[i-1].dst` 向 `u[i].src` 传送数据、反传就绪。每个实例都保留原始坐标及单独的 `held`。
+- **弹性流水。** 复用[第 96 阶段的逐脚顶层](../stage96/pipeline.xum)、[单级](../stage96/slot.xum)和[按令牌移动的独立模型](../stage96/__init__.py)。1、3、5 级分别传 1、8、17 位，检查逐级暂停、下游反压、满槽替换、气泡、清空、复位取消和排空。多级必须由 `u[i-1].dst` 向 `u[i].src` 传送数据、反传就绪。每个实例都保留原始坐标及单独的 `held`。
 - **双通道控制。** 两个独立执行器收到启动与撤销命令，返回运行状态和拒绝标志。同步高复位优先；联锁和撤销均禁止启动，已启动后保持至复位、联锁或撤销。拒绝标志在命令与禁止同时有效时组合拉高。遍历两路状态下的全部引脚组合。顶层与叶的局部接口名称和声明顺序不同，必须按字段名称连接。增量编辑先为两端增加一路 `tripped` 反馈，检查两侧联锁输入值直接可见；再把逐字段顶层两条新增返回驱动都去掉，必须拒绝。另将两个命令端点整组互换，逐拍验证首差与恢复；同型替换是合法硬件，独立来源合同应能发现接错对象。
 
 报告口径：一个连线位置是把一个接收端显式接到发送端的赋值、具名实参或一条 `connect`。不计时钟、复位、控制和中间 `let`；静态循环按实际展开次数计数。按源码里实际需要编辑的语句另计，不能将循环展开量算成人工维护量。
 
 ## 在工程中使用
 
-[双路控制](control.xdl)的两条连接分别展开为两个命令和两个反馈。只在两端结构完全匹配且整组原样相连时使用 `connect`。如果某一路要加屏蔽、转换或不连接某个反馈，改用[逐脚写法](plain/control.xdl)。[多级流水](pipeline.xdl)的循环只改变相邻槽的接线，不改变可用槽数或反压语义。
+[双路控制](control.xum)的两条连接分别展开为两个命令和两个反馈。只在两端结构完全匹配且整组原样相连时使用 `connect`。如果某一路要加屏蔽、转换或不连接某个反馈，改用[逐脚写法](plain/control.xum)。[多级流水](pipeline.xum)的循环只改变相邻槽的接线，不改变可用槽数或反压语义。
 
 ```sh
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 d=experiments/stage116
-target/release/xdl "$d/control.xdl" --lib "$d/interlock.xdl" --emit sv
-target/release/xdl "$d/pipeline.xdl" --lib experiments/stage96/slot.xdl -P N=5 -P W=17 --emit netmap
+target/release/xumi "$d/control.xum" --lib "$d/interlock.xum" --emit sv
+target/release/xumi "$d/pipeline.xum" --lib experiments/stage96/slot.xum -P N=5 -P W=17 --emit netmap
 ```
 
 ## 逐脚与整组对照
@@ -31,15 +31,15 @@ target/release/xdl "$d/pipeline.xdl" --lib experiments/stage96/slot.xdl -P N=5 -
 | 5 级 × 17 位 | 330 | 18 / 6 | 90 / 127 / 13 |
 
 - 联锁的 `tripped` 直接返回对应的 `trip`。两版都要增加两处接口字段和一处叶驱动。漏改逐脚顶层时，`E_MISSING` 指出缺少 `left.tripped` 和 `right.tripped`；补两条驱动后通过。整组版本两条接线原样保留，新增字段和原字段均实际回放。
-- 两个命令端点整组互换后仍能编译。[第 106 阶段来源检查](../../docs/stage-106.md)发现 `left.active` 误连 `b.cmd.active`，定位到 `control.xdl:10:27–30`。独立行为判据在第 30 拍沿前首次观测到 `right_blocked` 从应为 1 变成 0。解释器和四种输出综合前后都捕获此首差；同一会话撤销修改后行为和导出恢复。
+- 两个命令端点整组互换后仍能编译。[第 106 阶段来源检查](../../docs/stage-106.md)发现 `left.active` 误连 `b.cmd.active`，定位到 `control.xum:10:27–30`。独立行为判据在第 30 拍沿前首次观测到 `right_blocked` 从应为 1 变成 0。解释器和四种输出综合前后都捕获此首差；同一会话撤销修改后行为和导出恢复。
 - 流水顶层源码中的三处数据接口实参和三条输出驱动改为三条 `connect`，六个辅助 `let` 也不再需要。沿前反压路径仍为 2、6、10 级。三档共接受 442 项，交付 410 项，复位取消 13 项，清空取消 19 项。
 
 ## 复测
 
-在仓库根运行。验收使用 Linux、Python 3.14.4、Yosys 0.52、Icarus 12.0（含 vvp）和默认 release 的 `xdl`。测试台使用 Python 的独立预期，普通编译不需要 Python。
+在仓库根运行。验收使用 Linux、Python 3.14.4、Yosys 0.52、Icarus 12.0（含 vvp）和默认 release 的 `xumi`。测试台使用 Python 的独立预期，普通编译不需要 Python。
 
 ```sh
-python3 -m experiments.stage116 --compiler target/release/xdl > target/connect.json
+python3 -m experiments.stage116 --compiler target/release/xumi > target/connect.json
 diff -u experiments/stage116/results.json target/connect.json
 ```
 

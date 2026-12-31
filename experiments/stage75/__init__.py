@@ -7,7 +7,7 @@ import re
 import subprocess
 import sys
 
-from xdl_tools.catalog import bindings, select
+from xumi_tools.catalog import bindings, select
 
 from ..legacy_release import ROOT as V1
 
@@ -62,7 +62,7 @@ def contracts(source=None):
 
 
 def check_catalog(compiler, kit_root=None):
-    cmd = [sys.executable, "-m", "xdl_tools", "catalog", "check", "--catalog", STANDARD,
+    cmd = [sys.executable, "-m", "xumi_tools", "catalog", "check", "--catalog", STANDARD,
            "--compiler", compiler, "--json"]
     result = json.loads(subprocess.check_output(cmd, cwd=ROOT, timeout=60))
     checked = {name: stamp for name, (_, stamp) in contracts().items()}

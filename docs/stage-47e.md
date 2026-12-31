@@ -1,15 +1,15 @@
 # 47e　跨文件定义、引用与重命名预览
 
-[45c 第八项](stage-45c.md#有限验收范围)的首批可编辑符号为**已展开的非顶层模块**和**显式逻辑导入简称**。例如在 [PipeAdd](../experiments/logical_project/workspace/PipeAdd.xdl) 的 `Pack.Join` 上，选择 `Pack` 指向本文件的 `as Pack`。选择 `Join` 指向[实际模块](../experiments/logical_project/workspace/lib/Join.xdl)的声明。该工程上锁，允许预览 `Pack` 改为 `JoinLib`，修改 `Join` 则会影响锁中的库源，整组拒绝。
+[45c 第八项](stage-45c.md#有限验收范围)的首批可编辑符号为**已展开的非顶层模块**和**显式逻辑导入简称**。例如在 [PipeAdd](../experiments/logical_project/workspace/PipeAdd.xum) 的 `Pack.Join` 上，选择 `Pack` 指向本文件的 `as Pack`。选择 `Join` 指向[实际模块](../experiments/logical_project/workspace/lib/Join.xum)的声明。该工程上锁，允许预览 `Pack` 改为 `JoinLib`，修改 `Join` 则会影响锁中的库源，整组拒绝。
 
 ## 使用
 
 用支持标准流 LSP 的编辑器打开可信工程。Python 3.11+，Rust 编译器需支持 V1 的 `sources` 和 `ir`。从仓库根启动。
 
 ```sh
-cargo build --release --locked --bin xdl
-python3 -m xdl_tools editor lsp --compiler target/release/xdl \
-  --project experiments/logical_project/workspace/xdl.toml
+cargo build --release --locked --bin xumi
+python3 -m xumi_tools editor lsp --compiler target/release/xumi \
+  --project experiments/logical_project/workspace/xumi.toml
 ```
 
 1. 在模块声明、库索引的 `export` 或 `private` 成员名、实例类型或导入简称上查询定义或引用。位置须在标识符内部。引用列表包含各个实例类型和相应索引项。按客户端的 `includeDeclaration` 决定是否另含实际定义。未覆盖的位置返回空结果。
@@ -19,9 +19,9 @@ python3 -m xdl_tools editor lsp --compiler target/release/xdl \
 
 ## 如何保证归属和整组拒绝
 
-[导航](../xdl_tools/editor/navigation.py)复用[诊断工作区](../xdl_tools/editor/diagnostics.py)，取当前文档和与其共享输入的调用组。向 Rust 一次请求同一组的来源和硬件图。检查源文件集合与内容摘要，按实际实例边找到被调用模块的声明。按成员文件、逻辑键、库名、可见性核对索引。导入简称按文件内绑定区分。注释、引号内路径和同名信号不会成为模块引用。坐标按 UTF-16 返回。
+[导航](../xumi_tools/editor/navigation.py)复用[诊断工作区](../xumi_tools/editor/diagnostics.py)，取当前文档和与其共享输入的调用组。向 Rust 一次请求同一组的来源和硬件图。检查源文件集合与内容摘要，按实际实例边找到被调用模块的声明。按成员文件、逻辑键、库名、可见性核对索引。导入简称按文件内绑定区分。注释、引号内路径和同名信号不会成为模块引用。坐标按 UTF-16 返回。
 
-[重命名](../xdl_tools/editor/rename.py)记录准备时的文档版本、磁盘输入、清单和锁。拒绝遮蔽已有声明、未打开的待改文件、变更中的磁盘输入及可能在未展开模块内出现的引用。存在工程依赖或已有锁时，调用原工程解析和验锁入口。锁定的包或库源、这些来源的未保存更改、与锁不一致的加载集合均阻止预览。未上锁工程可以一起修改导出名、定义和调用处。
+[重命名](../xumi_tools/editor/rename.py)记录准备时的文档版本、磁盘输入、清单和锁。拒绝遮蔽已有声明、未打开的待改文件、变更中的磁盘输入及可能在未展开模块内出现的引用。存在工程依赖或已有锁时，调用原工程解析和验锁入口。锁定的包或库源、这些来源的未保存更改、与锁不一致的加载集合均阻止预览。未上锁工程可以一起修改导出名、定义和调用处。
 
 所有候选先在内存编译。检查修改前后的文件归属、逻辑键绑定、每个特化的实例边、连接和所有符号的定义位置。位置只可按此前的替换长度平移。随后重查工程锁和磁盘快照。任一步失败不返回部分编辑。全部替换标识符合计超过 16 MiB 也拒绝。服务器不写文件，不发送应用修改请求。实际应用和保存由客户端负责，返回后外部写入与文件系统事务超出服务控制。
 
@@ -32,7 +32,7 @@ python3 -m xdl_tools editor lsp --compiler target/release/xdl \
 [事前判据](../experiments/stage47e/README.md)见 `5622269`。原入口四项请求均返回 `-32601`。导航在 `7ffbebc`，重命名在 `514412a`，[跨调用方及整机重放](../experiments/stage47e/test_rename.py)在 `6dd3a68`。
 
 ```sh
-export XDL_EDITOR_COMPILER=target/release/xdl
+export XUMI_EDITOR_COMPILER=target/release/xumi
 python3 -m unittest discover -s experiments/stage47e -t .
 python3 -m unittest discover -s experiments/editor -t .
 python3 -m unittest discover -s experiments/stage31editor -t .

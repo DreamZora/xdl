@@ -1,7 +1,7 @@
 #![cfg(feature = "llvm-orc")]
 
 use num_bigint::BigUint;
-use xdl::{
+use xumi::{
     project::{Build, Project},
     sim::Values,
 };

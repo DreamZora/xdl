@@ -1,10 +1,10 @@
 # 57c　SG13G2 时序包隔离验收
 
-[预先登记的判据](../experiments/stage57sta/README.md)覆盖 [PipeAdd](../examples/stage10/PipeAdd.xdl) 与 [LevelBridge](../examples/clocks/level.xdl)。在移除原有目标专用工具的环境中，[显式扩展包](../extensions/ihp/sg13g2/package.toml)复现了全部 768 项数值观测及两项经审阅的豁免。保留 26 个负裕量和一组未决时钟关系。由此可以复核扩展迁移和给定条件下的时序，不能推断整机收敛、跨域可靠性或器件频率。
+[预先登记的判据](../experiments/stage57sta/README.md)覆盖 [PipeAdd](../examples/stage10/PipeAdd.xum) 与 [LevelBridge](../examples/clocks/level.xum)。在移除原有目标专用工具的环境中，[显式扩展包](../extensions/ihp/sg13g2/package.toml)复现了全部 768 项数值观测及两项经审阅的豁免。保留 26 个负裕量和一组未决时钟关系。由此可以复核扩展迁移和给定条件下的时序，不能推断整机收敛、跨域可靠性或器件频率。
 
 ## 如何保证对照独立
 
-[验收程序](../experiments/stage57sta/__main__.py)从 `git archive 2ffba66c xdl_tools` 取旧命令，在另一个新建目录只装通用工具，去掉 `timing`、`clockpaths`、`iceio`、`iceproduct` 和 `legacy.py`。只复制包清单及其列出的普通文件，首版 20 份。[第 61 阶段](stage-61.md)在 1.1.0 版的 27 份登记文件上重跑，归档更新包锁和编译器摘要，观测与结论不变。两边明确指定同一份 XDL 二进制和三角 Liberty，均以典型角映射，使用 Yosys 0.52、ABC 和 OpenSTA 2.0.17。旧命令使用原目标配置。新单钟命令直接输入源码和约束，不提供 `[target]`。XDL 生成包锁，通用工具验锁后才运行指定任务。
+[验收程序](../experiments/stage57sta/__main__.py)从 `git archive 2ffba66c xumi_tools` 取旧命令，在另一个新建目录只装通用工具，去掉 `timing`、`clockpaths`、`iceio`、`iceproduct` 和 `legacy.py`。只复制包清单及其列出的普通文件，首版 20 份。[第 61 阶段](stage-61.md)在 1.1.0 版的 27 份登记文件上重跑，归档更新包锁和编译器摘要，观测与结论不变。两边明确指定同一份 Xumi 二进制和三角 Liberty，均以典型角映射，使用 Yosys 0.52、ABC 和 OpenSTA 2.0.17。旧命令使用原目标配置。新单钟命令直接输入源码和约束，不提供 `[target]`。Xumi 生成包锁，通用工具验锁后才运行指定任务。
 
 先验每件产物的原始摘要和新报告的包身份，再逐角核对时钟、例外、网表、SDC、引脚、每个 min/max 观测与日志。比较时将两种来源的目标配置按角色对齐，替换各次运行的身份令牌。新包额外记录的路径秒值由适配器核验，确认每项实际观测恰有一行后才从旧日志对照中去掉新增行。[归档](../experiments/stage57sta/results.json)保留真正的工具、模型和包文件摘要。
 
@@ -39,7 +39,7 @@
 ```sh
 python3 -m unittest discover -s experiments/stage57sta -t .
 cargo build --release --locked
-python3 -m experiments.stage57sta --compiler target/release/xdl --liberty "$libs" --compare
+python3 -m experiments.stage57sta --compiler target/release/xumi --liberty "$libs" --compare
 ```
 
-若需留存全部中间文件，附加 `--out` 指定尚不存在的目录。两套部署必须使用同一二进制。`--compare` 会显示重建后的 XDL 摘要，允许它与归档不同，其余汇总字段须完全一致。上述结果不含布线寄生、实板、Vivado 或整机签核。
+若需留存全部中间文件，附加 `--out` 指定尚不存在的目录。两套部署必须使用同一二进制。`--compare` 会显示重建后的 Xumi 摘要，允许它与归档不同，其余汇总字段须完全一致。上述结果不含布线寄生、实板、Vivado 或整机签核。

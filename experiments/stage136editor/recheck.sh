@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
-# The host plays an editor client. Inside bubblewrap: only xdl, its dynamic
+# The host plays an editor client. Inside bubblewrap: only xumi, its dynamic
 # runtime and a private copy of the user inputs, without the source tree.
 set -euo pipefail
 export LC_ALL=C
-bin=$(realpath -- "${1:?usage: recheck.sh PATH/TO/xdl}")
+bin=$(realpath -- "${1:?usage: recheck.sh PATH/TO/xumi}")
 dir=$(mktemp -d)
 trap 'rm -rf -- "$dir"' EXIT
-cp experiments/stage124/ports/{*.xdl,xdl.toml} "$dir/"
-leaf=sample_stage.xdl
+cp experiments/stage124/ports/{*.xum,xumi.toml} "$dir/"
+leaf=sample_stage.xum
 original=$(cat "$dir/$leaf")
 delayed=$(sed -e '/next sample/i\        reg delayed: uint[W] = 0' \
               -e '/drive q/i\        next delayed = sample' \
               -e 's/drive q = sample/drive q = delayed/' "$dir/$leaf")
-sandbox=(bwrap --die-with-parent --unshare-all --clearenv --ro-bind "$bin" /xdl
+sandbox=(bwrap --die-with-parent --unshare-all --clearenv --ro-bind "$bin" /xumi
          --bind "$dir" /work --chdir /work)
 while read -r lib; do
     sandbox+=(--ro-bind "$lib" "$lib")
 done < <(ldd "$bin" 2>/dev/null | awk '/=> \//{print $3} /^[[:space:]]*\//{print $1}')
-run() { "${sandbox[@]}" /xdl "$@"; }
+run() { "${sandbox[@]}" /xumi "$@"; }
 
 # Preview and --check do not touch the source. An invalid design cannot
 # overwrite the file. A repaired source must round-trip to the initial layout.
@@ -28,15 +28,15 @@ run editor fmt --check "$leaf" || code=$?
 [[ $code == 1 ]]
 sed -i 's/drive q=sample/drive q=ghost/' "$dir/$leaf"
 code=0
-failure=$(run editor fmt --write "$leaf" --project xdl.toml 2>&1) || code=$?
+failure=$(run editor fmt --write "$leaf" --project xumi.toml 2>&1) || code=$?
 [[ $code == 2 && "$failure" == *E_NAME* ]]
 grep -q 'drive q=ghost' "$dir/$leaf"
 sed -i 's/drive q=ghost/drive q=sample/' "$dir/$leaf"
-run editor fmt --write "$leaf" --project xdl.toml
+run editor fmt --write "$leaf" --project xumi.toml
 run editor fmt --check "$leaf"
 cmp "$dir/$leaf" "experiments/stage124/ports/$leaf"
 
-coproc SERVER { run editor lsp --project xdl.toml; }
+coproc SERVER { run editor lsp --project xumi.toml; }
 pid=$SERVER_PID
 exec {reader}<&"${SERVER[0]}" {writer}>&"${SERVER[1]}"
 send() {
@@ -60,8 +60,8 @@ send '{"jsonrpc":"2.0","method":"initialized","params":{}}'
 send "$(jq -cn --arg uri "$uri" --arg text "$original" \
     '{jsonrpc:"2.0",method:"textDocument/didOpen",params:{textDocument:{$uri,$text,version:1}}}')"
 receive '.params.version==1 and .params.diagnostics==[]'
-send "$(jq -cn --arg uri "$uri" '{jsonrpc:"2.0",id:2,method:"xdl/hardwareBaseline",params:{textDocument:{$uri,version:1}}}')"
-receive '.id==2 and .result.root=="file:///work/readout.xdl"'
+send "$(jq -cn --arg uri "$uri" '{jsonrpc:"2.0",id:2,method:"xumi/hardwareBaseline",params:{textDocument:{$uri,version:1}}}')"
+receive '.id==2 and .result.root=="file:///work/readout.xum"'
 pin=$(jq -er '.result.baseline' <<<"$packet")
 change() {
     send "$(jq -cn --arg uri "$uri" --argjson version "$1" --arg text "$2" \
@@ -70,7 +70,7 @@ change() {
 }
 compare() {
     send "$(jq -cn --arg uri "$uri" --argjson version "$1" --arg baseline "$pin" \
-        '{jsonrpc:"2.0",id:3,method:"xdl/hardwareDiff",params:{textDocument:{$uri,$version},$baseline}}')"
+        '{jsonrpc:"2.0",id:3,method:"xumi/hardwareDiff",params:{textDocument:{$uri,$version},$baseline}}')"
     receive ".id==3 and ($2)"
 }
 clean='.params.diagnostics==[]'

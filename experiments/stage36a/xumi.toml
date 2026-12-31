@@ -1,0 +1,6 @@
+version = 1
+top = "Ram"
+source = "Ram.xum"
+
+[images]
+DATA = "data.hex"

@@ -1,23 +1,23 @@
 # 同一批采样帧，四种交付策略
 
-[连续采样器](../../stage168/frame.xdl)把仲裁、接收和帧和计算放在同一个时钟域。这里在仲裁和接收之间显式选择结构。每个样本占 8 位，末标随样本放在第 9 位。接收器只在消费端实际交付时累加或清零。额外的 `side` 到 `echo` 是独立的一拍支路。
+[连续采样器](../../stage168/frame.xum)把仲裁、接收和帧和计算放在同一个时钟域。这里在仲裁和接收之间显式选择结构。每个样本占 8 位，末标随样本放在第 9 位。接收器只在消费端实际交付时累加或清零。额外的 `side` 到 `echo` 是独立的一拍支路。
 
 ## 选择与验证
 
-从仓库根执行。同钟三档只用标准根的 [stream.group_arbiter](../../../stdlib/std/stream/group_arbiter.xdl)、切断级和流水。换钟档另用 [io.handoff.mailbox](../../stage167/lib/io/mailbox.xdl)，在手写和生成清单中均显式传入第 167 阶段的工程库。
+从仓库根执行。同钟三档只用标准根的 [stream.group_arbiter](../../../stdlib/std/stream/group_arbiter.xum)、切断级和流水。换钟档另用 [io.handoff.mailbox](../../stage167/lib/io/mailbox.xum)，在手写和生成清单中均显式传入第 167 阶段的工程库。
 
 ```sh
 set -eu
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage169/frame
 out=$(mktemp -d)
 set -- --library-root stdlib
 "$x" wiring plan "$d/cut.json" "$@"
-"$x" wiring emit "$d/cut.json" chain "$@" > "$out/frame_path.xdl"
-"$x" wiring check "$d/cut.json" "$out/frame_path.xdl" "$@"
-"$x" "$d/capture.xdl" --lib "$d/receiver.xdl" --lib "$out/frame_path.xdl" "$@" --events "$d/cut.jsonl"
-"$x" project "$d/xdl.toml" --matrix --events
-"$x" project "$d/xdl.toml" --config cross --events --emit sv > "$out/capture.sv"
+"$x" wiring emit "$d/cut.json" chain "$@" > "$out/frame_path.xum"
+"$x" wiring check "$d/cut.json" "$out/frame_path.xum" "$@"
+"$x" "$d/capture.xum" --lib "$d/receiver.xum" --lib "$out/frame_path.xum" "$@" --events "$d/cut.jsonl"
+"$x" project "$d/xumi.toml" --matrix --events
+"$x" project "$d/xumi.toml" --config cross --events --emit sv > "$out/capture.sv"
 ```
 
 `cut` 应报告路径内仲裁 3 位、反压槽 10 位、两级流水 20 位。加上帧累加器和独立寄存器的 16 位，整个工程共 49 位。四档合计检查 1,514 个电平事件。每对事件先保持时钟低电平，再让一个或两个时钟上升，分别观察握手前的旧值和更新后的输出。第一行复位沿前的未知信号在原生仿真中用 `null` 标注；综合后只对照已知信号。
@@ -29,8 +29,8 @@ set -- --library-root stdlib
 | [先给每一路切反压，再仲裁](lanes.json) | 0 / 2 | 1 | 39 / 141 / 18 |
 | [单槽换钟](cross.json) | 4 / 1 | 7 | 44 / 113 / 12 |
 
-- 前三档共用[调用方](capture.xdl)。`lanes` 可在同一沿收两个来源的样本，`grant` 指示的是缓冲之后的当前选择，不代表两个上游的接收。换到[双域调用方](capture_cross.xdl)时，接收器改用 `aux` 和 `arst`，复位须覆盖两域的有效沿。表中换钟延迟和间隔仅指同频同相；另验 2:3 和 3:2 的事件日历。
-- [工程清单](xdl.toml)明确选择已生成的普通 XDL。修改配置后，先在临时目录生成和验证，再替换对应的 `generated/` 文件。以[手写清单](baseline.toml)跑同一命令可对照相同的行为与成本。`hand/lanes.xdl` 采用循环实例，内部路径名不同，逐脚行为对照不要求实例名也相同。
+- 前三档共用[调用方](capture.xum)。`lanes` 可在同一沿收两个来源的样本，`grant` 指示的是缓冲之后的当前选择，不代表两个上游的接收。换到[双域调用方](capture_cross.xum)时，接收器改用 `aux` 和 `arst`，复位须覆盖两域的有效沿。表中换钟延迟和间隔仅指同频同相；另验 2:3 和 3:2 的事件日历。
+- [工程清单](xumi.toml)明确选择已生成的普通 Xumi。修改配置后，先在临时目录生成和验证，再替换对应的 `generated/` 文件。以[手写清单](baseline.toml)跑同一命令可对照相同的行为与成本。`hand/lanes.xum` 采用循环实例，内部路径名不同，逐脚行为对照不要求实例名也相同。
 - 满载先连续发送 16 项，再验长阻塞和组中空泡。两个来源共 8 帧，均须依序收到帧和 31、124、1、13、90、98、233、236。只在直通档观察到从 `take` 到 `ready` 的组合路径。最长逻辑级数来自 Yosys 展平、无 ABC 的单比特网表，不代表器件频率。
 
 ## 复查接线与撤回

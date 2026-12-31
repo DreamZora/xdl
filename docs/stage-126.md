@@ -1,12 +1,12 @@
 # 第 126 阶段：带类型的握手、队列与分发
 
-**把载荷类型传给组件，交付规则留在握手端口。** [命令派发](../examples/std/dispatch.xdl)中，一条含枚举、标签和补码字段的 `Job` 经过仲裁、弹性槽、FIFO、流水和广播。给它增加 `alarm: bit` 只需改调用者的记录，五个组件都保留新布局，执行端和审计端可以独立停顿。
+**把载荷类型传给组件，交付规则留在握手端口。** [命令派发](../examples/std/dispatch.xum)中，一条含枚举、标签和补码字段的 `Job` 经过仲裁、弹性槽、FIFO、流水和广播。给它增加 `alarm: bit` 只需改调用者的记录，五个组件都保留新布局，执行端和审计端可以独立停顿。
 
 ## 从一个端点接到另一个端点
 
 使用正式根时写 `import std.stream`，编译和仿真都传 `--library-root stdlib`。先运行[九拍示例](../examples/std/README.md#一条命令两个接收端)。下面的 FIFO 在本域最多缓存两条命令。接口按照发送者的视角声明，`ready` 反向连接。
 
-```xdl
+```xumi
 import std.stream
 
 module commands(in clk: clock, in rst: bit, sink src: Link, source dst: Link) {
@@ -28,8 +28,8 @@ module commands(in clk: clock, in rst: bit, sink src: Link, source dst: Link) {
 
 ```sh
 d=experiments/stage126
-target/release/xdl "$d/dispatch/dispatch.xdl" --library-root "$d/lib" --sim "$d/dispatch/short.jsonl"
-target/release/xdl "$d/audio/monitor.xdl" --library-root "$d/lib" --sim "$d/audio/short.jsonl"
+target/release/xumi "$d/dispatch/dispatch.xum" --library-root "$d/lib" --sim "$d/dispatch/short.jsonl"
+target/release/xumi "$d/audio/monitor.xum" --library-root "$d/lib" --sim "$d/audio/short.jsonl"
 ```
 
 ### 选择缓冲还是流水
@@ -49,7 +49,7 @@ target/release/xdl "$d/audio/monitor.xdl" --library-root "$d/lib" --sim "$d/audi
 ## 迁移既有工程
 
 - **保留旧接口。** `std.flow.stored`、`merge`、`broadcast` 和 `std.queues.fifo` 仍可按位宽调用。旧 `stored` 空时保留上一次数据，`stream.slot` 空时输出零；`flow.broadcast` 可有 N 个接收端，`stream.broadcast` 固定两端。`queues.delay` 的整链推进也不等同于逐级反压。
-- **在真实边界换型。** [原监测器](../experiments/stage126/audio/legacy/monitor.xdl)为两路补码输入分别调用 `as_uint`，广播后再按位段分离、调用 `as_sint`。[新监测器](../experiments/stage126/audio/monitor.xdl)直接传 `T = sint[W]`，末端比较 `copies.a.data < 0`。保留逐脚工程时用 `src.data = value, src.valid = offer, dst.ready = take`，从 `src.ready` 读取输入就绪，从 `dst.data` 和 `dst.valid` 读取输出。外部编码不同才转换，不把同宽当同型。
+- **在真实边界换型。** [原监测器](../experiments/stage126/audio/legacy/monitor.xum)为两路补码输入分别调用 `as_uint`，广播后再按位段分离、调用 `as_sint`。[新监测器](../experiments/stage126/audio/monitor.xum)直接传 `T = sint[W]`，末端比较 `copies.a.data < 0`。保留逐脚工程时用 `src.data = value, src.valid = offer, dst.ready = take`，从 `src.ready` 读取输入就绪，从 `dst.data` 和 `dst.valid` 读取输出。外部编码不同才转换，不把同宽当同型。
 - **同步切换依赖。** 按[库绑定](logical-libraries.md)把新键加入实际调用包，查 `--emit sources`、`--emit signature` 与实例路径。先复核绑定、来源和传递依赖，再按[工程锁流程](stage-131-project.md)更新并验锁。旧工程可继续使用原调用、根和锁；回退时一起恢复，不把新索引塞进旧锁。
 - **跨域只在存储口打包。** [相机到显示端](../experiments/stage126/imaging/README.md)发送时 `pack` 一次，读出后 `Grid(link.data)` 一次还原行列和符号。两域要求异步断言、各自同步释放。直接例化同步复位版会在 `show.rst` 报 `E_RESET`。工程内 `async_slot[T]` 配合真实异步 FIFO，通用同步原件另按每域释放后的握手记录重放。
 
@@ -60,8 +60,8 @@ target/release/xdl "$d/audio/monitor.xdl" --library-root "$d/lib" --sim "$d/audi
 | 编辑 | 首个差异 |
 | --- | --- |
 | 仅将 FIFO 绑定到另一种同宽记录 | 在 `connect buffer.dst -> queue.src` 报 `E_TYPE`，注错版第 24 行第 37 列 |
-| 把参考输入槽的 `sint[W]` 换成 `uint[W]` | 在[参考输入连接](../experiments/stage126/audio/monitor.xdl#L17)报 `E_TYPE`，1 位仍拒绝 |
-| 只在图像读口把 2×3 换为 3×2 | 位串版到第 43 个事件才把 7 读成 12。带类型版在[连接处](../experiments/stage126/imaging/typed/scan.xdl#L30)报 `E_TYPE` |
+| 把参考输入槽的 `sint[W]` 换成 `uint[W]` | 在[参考输入连接](../experiments/stage126/audio/monitor.xum#L17)报 `E_TYPE`，1 位仍拒绝 |
+| 只在图像读口把 2×3 换为 3×2 | 位串版到第 43 个事件才把 7 读成 12。带类型版在[连接处](../experiments/stage126/imaging/typed/scan.xum#L30)报 `E_TYPE` |
 | 交换两路同型命令的来源 | 可生成全部硬件。第 2 拍沿前 `service_ready` 应为 1，实为 0，解释与四种输出综合前后一致 |
 | 接收端无条件弹出异步 FIFO | 两版均在第 52 个事件首次暴露，`src_ready` 从预期 0 变为 1 |
 
@@ -83,7 +83,7 @@ D 或 N 为零报 `E_PARAM`，不提供根时报 `E_IMPORT`。给默认命令增
 
 默认命令 519 拍接受 209 项，执行端交付 183、复位取消 26，审计端交付 185、取消 24。满 FIFO 同沿换入 175 次。默认监测 340 拍接受 129 项，仪表交付 115、取消 14，录音端交付 116、取消 13。命令五档每版 2,594 拍，监测两档每版 676 拍。四格式综合前后分别有 80 和 56 条正常回放；后者含无符号和单比特变体。双钟图像两版各 5,124 个事件，302 次接受、288 次交付、14 次取消；发送端同步原件另验 1,021 拍，接收端另验 988 拍。
 
-[带类型 FIFO](../experiments/stage126/lib/trial/fifo.xdl)用 D 个寄存槽和占用计数，弹出时整体向队首移动，按弹出后的占用量决定写入位置。没有读写指针，但增加移位选择和装载译码。原版深度 2 有专用双槽写法，其他深度用环形存储。因而不能把面积差归结为类型参数本身，也不应把寄存器队列当作深 RAM。默认命令改用直接门级输出后，原版为 82 / 167 / 13，新版仍是 78 / 177 / 15。通用综合不预测物理时序或亚稳态。
+[带类型 FIFO](../experiments/stage126/lib/trial/fifo.xum)用 D 个寄存槽和占用计数，弹出时整体向队首移动，按弹出后的占用量决定写入位置。没有读写指针，但增加移位选择和装载译码。原版深度 2 有专用双槽写法，其他深度用环形存储。因而不能把面积差归结为类型参数本身，也不应把寄存器队列当作深 RAM。默认命令改用直接门级输出后，原版为 82 / 167 / 13，新版仍是 78 / 177 / 15。通用综合不预测物理时序或亚稳态。
 
 ## 收录依据与独立运行
 

@@ -133,7 +133,7 @@ struct Circuit<'a> {
 }
 
 impl<'a> Interpreter<'a> {
-    /// Instantiate a fresh state bank. The design must come from XDL elaboration.
+    /// Instantiate a fresh state bank. The design must come from Xumi elaboration.
     pub fn new(design: &'a Design) -> Result<Self> {
         Self::create(design, None, "interpreter")
     }

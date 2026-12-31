@@ -1,4 +1,5 @@
 """Independent acceptance for the stage-113 diff command."""
+from experiments.holdout import submitted
 from difflib import SequenceMatcher
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -11,15 +12,15 @@ from .evidence import HERE, WIDTHS, exercise, known_cases, prepare
 
 
 def compare(work, exe, old, new, w, station=False, other=None):
-    cmd = [exe, "diff", old + ".xdl", new + ".xdl", "--json"]
+    cmd = [exe, "diff", old + ".xum", new + ".xum", "--json"]
     if station:
-        cmd += ["--lib", "station.xdl"]
+        cmd += ["--lib", "station.xum"]
     if other is None:
         cmd += ["-P", f"W={w}"]
     else:
         cmd += ["--old", "-P", f"W={w}", "--new", "-P", f"W={other}"]
     diff = json.loads(successful(work, cmd))
-    require(diff["format"] == "xdl-diff-v1", diff)
+    require(diff["format"] == "xumi-diff-v1", diff)
     return diff
 
 
@@ -48,7 +49,7 @@ def station(work, exe, w):
             change, = diff["changes"]
             for side, word, file in (("old", "east", "base"), ("new", "west", "rewire")):
                 site = change[side]
-                require(site["input"].startswith(word + ":") and site["source"] == file + ".xdl",
+                require(site["input"].startswith(word + ":") and site["source"] == file + ".xum",
                         site)
                 line = (work/site["source"]).read_text().splitlines()[site["line"]-1]
                 require(line[site["column"]-1:].startswith(word), "stale input location")
@@ -64,13 +65,13 @@ def station(work, exe, w):
 
 
 def edit(work, exe, arm):
-    answers = HERE / "answers" / arm
+    answers = submitted(HERE / "answers") / arm
     submissions = sorted(answers.iterdir())
     require(0 < len(submissions) <= 3, arm)
-    draft = (work / "draft.xdl").read_text()
+    draft = (work / "draft.xum").read_text()
     revised = submissions[-1].read_text()
     require(revised.split("        reg original")[0] == draft.split("        reg original")[0], "header changed")
-    (work/"answer.xdl").write_text(revised)
+    (work/"answer.xum").write_text(revised)
     changes = [x for x in SequenceMatcher(None, draft.splitlines(), revised.splitlines()).get_opcodes()
                if x[0] != "equal"]
     reports = []
@@ -78,7 +79,7 @@ def edit(work, exe, arm):
         diff = compare(work, exe, "old", "answer", w)
         old = validate(diff["old"], "badge", 2*w+1, dict(issue=1, grant=1, board=1))
         new = validate(diff["new"], "badge", 3*w+2, dict(issue=2, grant=2, board=1))
-        result = exercise(work, exe, "badge", w, "answer", "answer.xdl")
+        result = exercise(work, exe, "badge", w, "answer", "answer.xum")
         require(all(v["ff"] == 3*w+2 for v in result["costs"].values()), result)
         reports.append(dict(old=old, new=new, **result))
     return dict(attempts=len(submissions), results=reports,

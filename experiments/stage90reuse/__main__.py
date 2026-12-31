@@ -15,7 +15,7 @@ from struct import iter_unpack
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns, time_ns
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..editor.test_server import LspClient
 from . import (CPU, HERE, IMAGE, INPUTS, LEAF, MODES, PROGRAM, ROUNDS, STEPS, WORKSPACE,
                digest, expected_trace, issues, schedule, starts, statuses, tree, update)
@@ -166,8 +166,8 @@ def sample(compiler, index, cpu, rounds):
 
 
 def sources():
-    return dict(editor=tree(Path("xdl_tools/editor"), "*.py"),
-                project=tree(Path("xdl_tools/project"), "*.py"),
+    return dict(editor=tree(Path("xumi_tools/editor"), "*.py"),
+                project=tree(Path("xumi_tools/project"), "*.py"),
                 driver=tree(HERE, "*.py"), workspace=tree(WORKSPACE),
                 client=digest(HERE.parent / "editor/test_server.py"),
                 baseline=digest(HERE.parent / "stage90editor/latency.py"))

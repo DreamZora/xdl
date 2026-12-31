@@ -75,15 +75,15 @@ def main():
     args = parser.parse_args()
     exe = args.compiler.resolve(strict=True)
     library = args.library_root.resolve(strict=True)
-    source = (HERE / 'ram_lanes.xdl').read_text()
-    if (library / 'std/stream.xdl').is_file():
+    source = (HERE / 'ram_lanes.xum').read_text()
+    if (library / 'std/stream.xum').is_file():
         source = source.replace('import trial.flows', 'import std.stream as flows')
     rows = list(reference())
     records = [dict(inputs=pins, expect=values(bits)) for pins, bits in rows]
     require((HERE / 'stall.jsonl').read_text() == encode(records[:12]), 'stale example')
     with TemporaryDirectory() as temp:
         work = Path(temp)
-        module = work / 'ram_lanes.xdl'
+        module = work / 'ram_lanes.xum'
         cmd = [module.name, '--library-root', library]
         for engine in ('interpreter', 'orc'):
             module.write_text(source.replace('src.keep = selected', 'src.keep = 3'))

@@ -18,9 +18,9 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage46e -t .
-target/release/xdl experiments/stage46e/SensorHub.xdl \
-  --library std.crossing=stdlib/std/crossing.xdl --emit netmap -o target/sensor-map.json
-python3 -m experiments.stage46e --compiler target/release/xdl --jobs 2 \
+target/release/xumi experiments/stage46e/SensorHub.xum \
+  --library std.crossing=stdlib/std/crossing.xum --emit netmap -o target/sensor-map.json
+python3 -m experiments.stage46e --compiler target/release/xumi --jobs 2 \
   --json target/stage46e.json --compare
 ```
 

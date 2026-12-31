@@ -1,4 +1,4 @@
-"""Emit ordinary XDL for up to 32 banks of 32 synchronous interrupt sources."""
+"""Emit ordinary Xumi for up to 32 banks of 32 synchronous interrupt sources."""
 import argparse
 from hashlib import sha256
 import json
@@ -69,8 +69,8 @@ def tree(banks):
 def materialize(work, banks=32):
     if type(banks) is not int or not 1 <= banks <= 32:
         raise ValueError("expected 1 to 32 banks")
-    sources = {"IrqTree.xdl": tree(banks), "IrqBank.xdl": bank(),
-               "IrqCell.xdl": (SOURCE / "IrqCell.xdl").read_text()}
+    sources = {"IrqTree.xum": tree(banks), "IrqBank.xum": bank(),
+               "IrqCell.xum": (SOURCE / "IrqCell.xum").read_text()}
     for name, text in sources.items():
         (work / name).write_text(text)
     manifest = dict(version=1, top="IrqTree", libraries=["IrqBank", "IrqCell"],

@@ -1,4 +1,4 @@
-"""Host bindings for the frozen components. Only Batch.xdl receives edits."""
+"""Host bindings for the frozen components. Only Batch.xum receives edits."""
 
 from pathlib import Path
 from types import SimpleNamespace
@@ -9,13 +9,13 @@ from ...round2.enable.check import LIB
 from ...stage5.runner import edit
 from . import oracle
 
-ORIGINAL = Path(__file__).with_name("Batch.xdl")
+ORIGINAL = Path(__file__).with_name("Batch.xum")
 MODES = ("explicit", "stored", "elastic", "enable")
 
 
 def version(work, mode):
     base = ORIGINAL.read_text()
-    src = work / "Batch.xdl"
+    src = work / "Batch.xum"
     files = [src]
     graph = {"Batch": {}}
     if mode == "enable":

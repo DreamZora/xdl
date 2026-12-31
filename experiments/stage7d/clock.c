@@ -7,7 +7,7 @@
 #ifdef __cplusplus
 extern "C"
 #endif
-void xdl_mark(void) {
+void xumi_mark(void) {
     struct timespec t;
     static int count;
     static int64_t stamp[4];
@@ -20,18 +20,18 @@ void xdl_mark(void) {
                 (long long)(stamp[3] - stamp[2]));
 }
 
-#ifdef XDL_VPI
+#ifdef XUMI_VPI
 #include <vpi_user.h>
 static PLI_INT32 mark(PLI_BYTE8 *unused) {
     (void)unused;
-    xdl_mark();
+    xumi_mark();
     return 0;
 }
 
 static void install(void) {
     s_vpi_systf_data info = {0};
     info.type = vpiSysTask;
-    info.tfname = "$xdl_mark";
+    info.tfname = "$xumi_mark";
     info.calltf = mark;
     vpi_register_systf(&info);
 }

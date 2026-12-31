@@ -26,10 +26,10 @@ struct Fixture(PathBuf);
 
 impl Fixture {
     fn new(label: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!("xdl-notices-{}-{label}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("xumi-notices-{}-{label}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         let fixture = Self(dir);
-        fixture.write("Demo.xdl", MODULE);
+        fixture.write("Demo.xum", MODULE);
         fixture.write("ok.jsonl", ROWS);
         fixture.write("bad.jsonl", &ROWS.replace("\"q\":6", "\"q\":5"));
         fixture
@@ -40,7 +40,7 @@ impl Fixture {
     }
 
     fn cmd(&self) -> Command {
-        let mut command = Command::new(env!("CARGO_BIN_EXE_xdl"));
+        let mut command = Command::new(env!("CARGO_BIN_EXE_xumi"));
         command.current_dir(&self.0).env_clear();
         command
     }
@@ -87,14 +87,14 @@ impl Drop for Fixture {
 fn check_text(out: &Output) {
     let text = std::str::from_utf8(&out.stderr).unwrap();
     assert_eq!(text.lines().count(), 1, "{text}");
-    assert!(text.starts_with("Demo.xdl:2:"), "{text}");
+    assert!(text.starts_with("Demo.xum:2:"), "{text}");
     assert!(text.contains(&format!(": NOTICE {CODE}:")), "{text}");
     assert!(!String::from_utf8_lossy(&out.stdout).contains(CODE));
 }
 
 fn check_notice(notice: &Value, path: &str, width: u32) {
     assert_eq!(notice["code"], CODE, "{notice}");
-    assert_eq!(notice["source"], "Demo.xdl");
+    assert_eq!(notice["source"], "Demo.xum");
     assert_eq!(notice["module"], "Demo");
     assert_eq!(notice["instance"], path);
     assert_eq!(notice["parameters"], json!({"W":width}));
@@ -106,12 +106,12 @@ fn check_notice(notice: &Value, path: &str, width: u32) {
 #[test]
 fn cli_keeps_output_files_receipts_and_batched_traces_clean() {
     let p = Fixture::new("cli");
-    assert!(p.run(&["Demo.xdl", "--emit", "sv"], true).stderr.is_empty());
-    let rtl = p.run(&["Demo.xdl", "-P", "W=9", "--emit", "sv"], true);
+    assert!(p.run(&["Demo.xum", "--emit", "sv"], true).stderr.is_empty());
+    let rtl = p.run(&["Demo.xum", "-P", "W=9", "--emit", "sv"], true);
     check_text(&rtl);
     assert!(String::from_utf8(rtl.stdout).unwrap().contains("[8:0]"));
     let map = p.run(
-        &["Demo.xdl", "-P", "W=9", "--emit", "map", "-o", "map.json"],
+        &["Demo.xum", "-P", "W=9", "--emit", "map", "-o", "map.json"],
         true,
     );
     check_text(&map);
@@ -119,7 +119,7 @@ fn cli_keeps_output_files_receipts_and_batched_traces_clean() {
     assert!(!fs::read_to_string(p.0.join("map.json"))
         .unwrap()
         .contains(CODE));
-    let receipt = p.run(&["Demo.xdl", "-P", "W=9", "--verify-map", "map.json"], true);
+    let receipt = p.run(&["Demo.xum", "-P", "W=9", "--verify-map", "map.json"], true);
     check_text(&receipt);
     assert_eq!(
         serde_json::from_slice::<Value>(&receipt.stdout).unwrap()["ok"],
@@ -128,7 +128,7 @@ fn cli_keeps_output_files_receipts_and_batched_traces_clean() {
     for mode in ["--sim", "--events"] {
         let out = p.run(
             &[
-                "Demo.xdl",
+                "Demo.xum",
                 "-P",
                 "W=9",
                 mode,
@@ -141,11 +141,11 @@ fn cli_keeps_output_files_receipts_and_batched_traces_clean() {
         check_text(&out);
         assert_eq!(
             out.stdout,
-            p.run(&["Demo.xdl", mode, "ok.jsonl"], true).stdout
+            p.run(&["Demo.xum", mode, "ok.jsonl"], true).stdout
         );
         let failed = p.run(
             &[
-                "Demo.xdl",
+                "Demo.xum",
                 "-P",
                 "W=9",
                 mode,
@@ -162,7 +162,7 @@ fn cli_keeps_output_files_receipts_and_batched_traces_clean() {
         );
         assert_eq!(String::from_utf8(failed.stdout).unwrap().lines().count(), 1);
     }
-    let failed = p.run(&["Demo.xdl", "-P", "W=9", "-o", "Demo.xdl"], false);
+    let failed = p.run(&["Demo.xum", "-P", "W=9", "-o", "Demo.xum"], false);
     assert!(!String::from_utf8(failed.stderr).unwrap().contains(CODE));
 }
 
@@ -170,10 +170,10 @@ fn cli_keeps_output_files_receipts_and_batched_traces_clean() {
 fn both_sessions_report_hot_specializations_and_drop_stale_notices() {
     let p = Fixture::new("params");
     let mut requests = [9, 9, 8, 0, 10].map(|width| json!({"params":{"W":width}}));
-    let legacy = p.session(&["Demo.xdl", "--session"], &requests, false);
+    let legacy = p.session(&["Demo.xum", "--session"], &requests, false);
     for request in &mut requests {
         request["version"] = json!(1);
-        request["top"] = json!("Demo.xdl");
+        request["top"] = json!("Demo.xum");
     }
     let v1 = p.session(&["--session-v1"], &requests, false);
     for rows in [&legacy, &v1] {
@@ -197,14 +197,14 @@ fn both_sessions_report_hot_specializations_and_drop_stale_notices() {
 #[test]
 fn only_one_notice_per_distinct_specialization_across_all_artifacts() {
     let p = Fixture::new("children");
-    p.write("Pair.xdl", PAIR);
-    let args = ["Pair.xdl", "--lib", "Demo.xdl"];
+    p.write("Pair.xum", PAIR);
+    let args = ["Pair.xum", "--lib", "Demo.xum"];
     let text = String::from_utf8(p.run(&args, true).stderr).unwrap();
     assert_eq!(text.matches(CODE).count(), 2, "{text}");
-    let req = json!({"version":1,"top":"Pair.xdl","libs":["Demo.xdl"],"emit":["sv","v","ir"]});
+    let req = json!({"version":1,"top":"Pair.xum","libs":["Demo.xum"],"emit":["sv","v","ir"]});
     let mut edited = req.clone();
     edited["overlays"] =
-        json!({p.0.join("Demo.xdl").to_str().unwrap():MODULE.replace("W == 8", "W >= 9")});
+        json!({p.0.join("Demo.xum").to_str().unwrap():MODULE.replace("W == 8", "W >= 9")});
     let rows = p.session(&["--session-v1"], &[req.clone(), edited, req], true);
     for i in [0, 2] {
         assert_eq!(rows[i]["artifacts"].as_object().unwrap().len(), 3);
@@ -222,7 +222,7 @@ fn only_one_notice_per_distinct_specialization_across_all_artifacts() {
 fn trace_success_gets_notices_but_captured_failure_and_replay_preserve_first_error() {
     let p = Fixture::new("trace");
     let buffered =
-        json!({"version":1,"top":"Demo.xdl","params":{"W":9},"sim":"ok.jsonl","capture":true});
+        json!({"version":1,"top":"Demo.xum","params":{"W":9},"sim":"ok.jsonl","capture":true});
     let mut streamed = buffered.clone();
     streamed["stream_trace"] = json!(true);
     let mut failed = streamed.clone();
@@ -256,15 +256,15 @@ fn trace_success_gets_notices_but_captured_failure_and_replay_preserve_first_err
 fn inventory_and_both_v1_writers_preserve_exact_wide_parameter_values() {
     let p = Fixture::new("wide");
     p.write(
-        "Demo.xdl",
+        "Demo.xum",
         "module Demo[N: pos = 8](in d: uint[8], out q: uint[8])
 @verified(N == 1) { drive q = d }",
     );
     // One-shot inventory does not elaborate any specialization.
-    let inventory = p.run(&["Demo.xdl", "--emit", "source-graph"], true);
+    let inventory = p.run(&["Demo.xum", "--emit", "source-graph"], true);
     assert!(inventory.stderr.is_empty());
     let wide: Value = serde_json::from_str("340282366920938463463374607431768211457").unwrap();
-    let req = json!({"version":1,"top":"Demo.xdl","params":{"N":wide},
+    let req = json!({"version":1,"top":"Demo.xum","params":{"N":wide},
                      "events":"ok.jsonl","emit":["source-graph"]});
     let mut streaming = req.clone();
     streaming["stream_trace"] = json!(true);
@@ -282,7 +282,7 @@ fn inventory_and_both_v1_writers_preserve_exact_wide_parameter_values() {
 #[cfg(feature = "llvm-orc")]
 fn jit_reuse_keeps_coverage_attached_to_the_request() {
     let p = Fixture::new("jit");
-    let req = json!({"version":1,"top":"Demo.xdl","params":{"W":9},
+    let req = json!({"version":1,"top":"Demo.xum","params":{"W":9},
                      "sim":"ok.jsonl","engine":"orc"});
     let rows = p.session(&["--session-v1"], &[req.clone(), req], true);
     assert_eq!(rows[1]["plan_reused"], true);

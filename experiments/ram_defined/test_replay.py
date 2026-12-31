@@ -63,7 +63,7 @@ class DefinedRead(unittest.TestCase):
                     if key == "W9/128/primed=False":
                         self.assertEqual(len(was["unwritten_differences"]), 4)
             self.assertEqual(new["log"]["samples"], 2807)
-            self.assertEqual(new["log"]["sources"]["ScaleLog.xdl"], checksum(log.source()))
+            self.assertEqual(new["log"]["sources"]["ScaleLog.xum"], checksum(log.source()))
             self.assertEqual(set(new["log"]["hardware"]), TARGETS)
             for item in new["log"]["hardware"].values():
                 self.assertEqual(item["mapped"]["flops"], 158)

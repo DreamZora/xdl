@@ -227,7 +227,7 @@ def check_join(work, cli, n):
 
 
 def faults(work, cli, n, join):
-    src = (work / "spectrum.xdl").read_text()
+    src = (work / "spectrum.xum").read_text()
     wrong = f"cat(slice(accepted, {n-1}, 2), cat(bit_at(accepted, 0), bit_at(accepted, 1)))"
     tests = [("drive receipts = accepted", "drive receipts = " + wrong, "receipts")]
     if join:
@@ -237,8 +237,8 @@ def faults(work, cli, n, join):
     errors = {}
     for old, new, signal in tests:
         assert src.count(old) == 1
-        (work / "fault.xdl").write_text(src.replace(old, new))
-        proc = subprocess.run([cli[0], "fault.xdl", *cli[2:], "--sim", "trace.jsonl"],
+        (work / "fault.xum").write_text(src.replace(old, new))
+        proc = subprocess.run([cli[0], "fault.xum", *cli[2:], "--sim", "trace.jsonl"],
                               cwd=work, text=True, capture_output=True, timeout=60)
         assert proc.returncode and "E_MISMATCH" in proc.stderr, proc.stderr
         diff = proc.stderr.split("E_MISMATCH: ")[1].split(" inputs=")[0]
@@ -249,7 +249,7 @@ def faults(work, cli, n, join):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("xdl", type=Path)
+    parser.add_argument("xumi", type=Path)
     parser.add_argument("jit", type=Path)
     parser.add_argument("--std", action="store_true")
     parser.add_argument("--library-root", type=Path)
@@ -261,11 +261,11 @@ def main():
         rows, coverage = replay(n)
         with TemporaryDirectory() as tmp:
             work = Path(tmp)
-            src = (HERE / name / "spectrum.xdl").read_text()
+            src = (HERE / name / "spectrum.xum").read_text()
             if args.std:
                 src = src.replace("import trial.arb", "import std.stream as arb")
-            (work / "spectrum.xdl").write_text(src)
-            cli = [args.xdl.resolve(), "spectrum.xdl", "--library-root", root.resolve()]
+            (work / "spectrum.xum").write_text(src)
+            cli = [args.xumi.resolve(), "spectrum.xum", "--library-root", root.resolve()]
             vectors = "".join(json.dumps(row) + "\n" for row in rows)
             (work / "trace.jsonl").write_text(vectors)
             simulate(work, cli, rows, "interpreter")

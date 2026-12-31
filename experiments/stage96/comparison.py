@@ -22,19 +22,19 @@ ORDERS = {
 
 def run(work, compiler):
     case = design(5, 65, True)
-    (work / "pipeline.xdl").write_text((HERE / "pipeline.xdl").read_text())
+    (work / "pipeline.xum").write_text((HERE / "pipeline.xum").read_text())
     (work / "stim.jsonl").write_text(vectors_text(case))
     leaf = "slot$W$65"
     graph = {"pipeline": {f"u$gen${i}": leaf for i in range(5)}, leaf: {}}
-    cmd = [compiler, "pipeline.xdl", "--lib", "slot.xdl", "-P", "W=65", "-P", "N=5"]
+    cmd = [compiler, "pipeline.xum", "--lib", "slot.xum", "-P", "W=65", "-P", "N=5"]
     results = {}
     with ThreadPoolExecutor(2) as pool:
         pending = []
         for arm, (old, new) in ORDERS.items():
-            original = (EDIT / arm / "final.xdl").read_text()
+            original = (EDIT / arm / "final.xum").read_text()
             if original.count(old) != 1:
                 raise ValueError(arm)
-            (work / "slot.xdl").write_text(original.replace(old, new))
+            (work / "slot.xum").write_text(original.replace(old, new))
             verify_trace(case, success(invoke(work, cmd, "--sim", "stim.jsonl")))
             results[arm] = {}
             for target in TARGETS:
@@ -48,9 +48,9 @@ def run(work, compiler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     args = parser.parse_args()
-    with TemporaryDirectory(prefix="xdl-96-") as tmp:
+    with TemporaryDirectory(prefix="xumi-96-") as tmp:
         print(json.dumps(run(Path(tmp), args.compiler.resolve(strict=True)), indent=2))
 
 

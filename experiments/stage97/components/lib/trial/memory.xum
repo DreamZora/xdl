@@ -1,0 +1,5 @@
+library memory {
+    export bank_split from "bank_split.xum"
+    export masked_read_old from "masked_read_old.xum"
+    export masked_read_new from "masked_read_new.xum"
+}

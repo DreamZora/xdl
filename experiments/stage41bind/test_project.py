@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.project import digest, encoded, resolve
+from xumi_tools.project import digest, encoded, resolve
 from ..stage30c.measure import load
 from . import HERE, STAGES, caller, multiplier, source_digests
 from .project import fault_targets, generate
@@ -35,8 +35,8 @@ class Alignment(unittest.TestCase):
                 self.assertIn(f"where STAGES == {n}", caller(n))
                 self.assertEqual(project.dependencies["mul"].source.read_text(), multiplier(n))
                 files = self.report["cases"][f"pipe{n}"]["files"]
-                self.assertEqual({key: digest(work/key) for key in files if key != "xdl.lock"}
-                                 | {"xdl.lock": fingerprint(project.lock())}, files)
+                self.assertEqual({key: digest(work/key) for key in files if key != "xumi.lock"}
+                                 | {"xumi.lock": fingerprint(project.lock())}, files)
                 with self.assertRaises(FileExistsError):
                     generate(work, n)
         for function in (caller, multiplier, reference):

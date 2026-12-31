@@ -31,7 +31,7 @@ def plans():
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--orc", type=Path)
     cli.add_argument("--jobs", type=int, choices=range(1, 9), default=3)
     cli.add_argument("--quick", action="store_true")

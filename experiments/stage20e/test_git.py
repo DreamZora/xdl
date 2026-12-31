@@ -15,9 +15,9 @@ from .fixture import git, repository, tls_origin
 
 PROJECT = """version = 1
 top = "Top"
-source = "Top.xdl"
+source = "Top.xum"
 [libraries]
-"common.math" = "vendor/math/math.xdl"
+"common.math" = "vendor/math/math.xum"
 """
 
 TOP = """import common.math as Math
@@ -28,19 +28,19 @@ module Top(in x: bit, out q: bit) {
 """
 
 
-def entry(commit, *, remote="../repo", name="math", key="common.math", leaf="impl/Op.xdl"):
+def entry(commit, *, remote="../repo", name="math", key="common.math", leaf="impl/Op.xum"):
     return f"""[[source]]
 name = "{name}"
 git = {json.dumps(remote)}
 rev = "{commit}"
-files = ["math.xdl", {json.dumps(leaf)}]
-libraries = {{ "{key}" = "math.xdl" }}
+files = ["math.xum", {json.dumps(leaf)}]
+libraries = {{ "{key}" = "math.xum" }}
 """
 
 
 class Fixture(unittest.TestCase):
     def setUp(self):
-        temporary = TemporaryDirectory(prefix="xdl vendor ")
+        temporary = TemporaryDirectory(prefix="xumi vendor ")
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         self.repo = self.root / "repo"
@@ -50,15 +50,15 @@ class Fixture(unittest.TestCase):
         self.spec = self.app / "vendor.toml"
         self.lock = self.app / "vendor.lock"
         self.tree = self.app / "vendor"
-        self.op = self.tree / "math/impl/Op.xdl"
-        (self.app / "Top.xdl").write_text(TOP)
-        (self.app / "xdl.toml").write_text(PROJECT)
+        self.op = self.tree / "math/impl/Op.xum"
+        (self.app / "Top.xum").write_text(TOP)
+        (self.app / "xumi.toml").write_text(PROJECT)
 
     def specify(self, *sources):
         self.spec.write_text("version = 1\n" + "".join(sources))
 
     def cli(self, *args, error=None, **env):
-        command = [sys.executable, "-m", "xdl_tools.vendor", self.spec, "--cache", self.cache, *args]
+        command = [sys.executable, "-m", "xumi_tools.vendor", self.spec, "--cache", self.cache, *args]
         result = subprocess.run(command, capture_output=True, timeout=20, env=os.environ | env)
         if error:
             self.assertEqual(result.returncode, 1, result)
@@ -86,12 +86,12 @@ class GitTest(Fixture):
         self.assertFalse(self.tree.exists() or self.cache.exists())
         initial = self.cli("--write-lock")
         self.assertTrue(initial["installed"])
-        self.assertEqual(initial["libraries"], {"common.math": "vendor/math/math.xdl"})
+        self.assertEqual(initial["libraries"], {"common.math": "vendor/math/math.xum"})
         self.assertEqual(initial["files"], 2)
         body = self.op.read_bytes()
         self.assertIn(b"!x", body)
         lock = self.lock.read_bytes()
-        self.assertEqual(json.loads(lock)["sha256"]["math/impl/Op.xdl"], sha256(body).hexdigest())
+        self.assertEqual(json.loads(lock)["sha256"]["math/impl/Op.xum"], sha256(body).hexdigest())
         self.assertFalse((self.tree / "math/untouched").exists())
         self.assertFalse(self.cli("--fetch")["installed"])
         self.specify(entry(second))
@@ -146,7 +146,7 @@ class GitTest(Fixture):
         self.assertFalse(self.cache.exists() or self.tree.exists())
 
     def test_rollback_if_lock_cannot_be_published(self):
-        from xdl_tools.vendor import vendor
+        from xumi_tools.vendor import vendor
 
         first, second = repository(self.repo, "sha1")
         self.specify(entry(first))
@@ -157,10 +157,10 @@ class GitTest(Fixture):
             with self.assertRaisesRegex(OSError, "lock failure"):
                 vendor(self.spec, self.cache, action="write-lock")
         self.assertEqual(old, (self.lock.read_bytes(), self.op.read_bytes()))
-        self.assertFalse(list(self.app.glob(".xdl-stage-*")))
+        self.assertFalse(list(self.app.glob(".xum-stage-*")))
 
     def test_edit_during_fetch_is_preserved(self):
-        from xdl_tools.vendor import acquire, vendor
+        from xumi_tools.vendor import acquire, vendor
 
         first, second = repository(self.repo, "sha1")
         self.specify(entry(first))
@@ -173,7 +173,7 @@ class GitTest(Fixture):
             self.op.write_text("saved while fetching")
             return data
 
-        with patch("xdl_tools.vendor.acquire", side_effect=fetch_then_edit):
+        with patch("xumi_tools.vendor.acquire", side_effect=fetch_then_edit):
             with self.assertRaisesRegex(ValueError, "changed during fetch"):
                 vendor(self.spec, self.cache, action="write-lock")
         self.assertEqual(self.op.read_text(), "saved while fetching")
@@ -222,7 +222,7 @@ class GitTest(Fixture):
     def test_multiple_sources_share_only_bytes(self):
         first, _ = repository(self.repo, "sha1")
         other, _ = repository(self.root / "extra", "sha256")
-        (self.app / "xdl.toml").write_text(PROJECT + '"other.math" = "vendor/extra/math.xdl"\n')
+        (self.app / "xumi.toml").write_text(PROJECT + '"other.math" = "vendor/extra/math.xum"\n')
         for rev in ("f" * 64, other):
             self.specify(entry(first), entry(rev, remote="../extra", name="extra", key="other.math"))
             if rev == other:
@@ -231,7 +231,7 @@ class GitTest(Fixture):
                 self.cli("--write-lock", error="E_VENDOR_GIT")
                 self.assertFalse(self.tree.exists() or self.lock.exists() or self.cache.exists())
         self.assertEqual(len(list(self.cache.iterdir())), 2)
-        twin = self.tree / "extra/impl/Op.xdl"
+        twin = self.tree / "extra/impl/Op.xum"
         self.assertEqual(twin.read_bytes(), self.op.read_bytes())
         self.assertFalse(twin.samefile(self.op))
 
@@ -242,15 +242,15 @@ class GitTest(Fixture):
         self.tree.rename(self.root / "old")
         lock = json.loads(self.lock.read_bytes())
         checksums = lock["sha256"]
-        checksums["math/impl/Op.xdl"] = checksums["math/math.xdl"]
+        checksums["math/impl/Op.xum"] = checksums["math/math.xum"]
         self.lock.write_text(json.dumps(lock, sort_keys=True, indent=2) + "\n")
         self.cli(error="E_VENDOR_LOCK", PATH="")
         self.assertFalse(self.tree.exists())
 
     def test_path_and_tree_modes(self):
         first, _ = repository(self.repo, "sha1")
-        for path in ("../escaped.xdl", "/bad.xdl", "impl//bad.xdl", "impl\\bad.xdl", ".git/a.xdl",
-                     "./bad.xdl", "Link.xdl", "Executable.xdl", "absent.xdl", "math.xdl"):
+        for path in ("../escaped.xum", "/bad.xum", "impl//bad.xum", "impl\\bad.xum", ".git/a.xum",
+                     "./bad.xum", "Link.xum", "Executable.xum", "absent.xum", "math.xum"):
             with self.subTest(path=path):
                 self.specify(entry(first, leaf=path))
                 self.cli("--write-lock", error="E_VENDOR_PATH")
@@ -302,12 +302,12 @@ class GitTest(Fixture):
         self.cli("--write-lock", "--cache", self.tree / "cache", error="E_VENDOR_PATH")
         self.cli("--write-lock")
         self.op.unlink()
-        self.op.symlink_to(self.app / "Top.xdl")
+        self.op.symlink_to(self.app / "Top.xum")
         self.cli(error="E_VENDOR_DIRTY")
         self.tree.rename(self.root / "linked")
         cached = next(self.cache.iterdir())
         cached.unlink()
-        cached.symlink_to(self.app / "Top.xdl")
+        cached.symlink_to(self.app / "Top.xum")
         self.cli(error="E_VENDOR_CACHE")
-        self.assertEqual((self.app / "Top.xdl").read_text(), TOP)
+        self.assertEqual((self.app / "Top.xum").read_text(), TOP)
         self.assertFalse(self.tree.exists())

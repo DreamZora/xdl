@@ -1,4 +1,4 @@
-"""Compare one native xdl with Python binding, both RTL dialects and real netlists."""
+"""Compare one native xumi with Python binding, both RTL dialects and real netlists."""
 import argparse
 import json
 import os
@@ -20,7 +20,7 @@ def native(command, *args, inputs=None):
                             text=True, input=inputs, capture_output=True, timeout=30)
     require(result.returncode == 0, (command, args, result.stderr))
     if "--device" in command and inputs is not None:
-        require("XDL behavior models" in result.stderr and "Physical verification not run" in result.stderr,
+        require("Xumi behavior models" in result.stderr and "Physical verification not run" in result.stderr,
                 "missing simulation scope diagnostic")
     return result.stdout
 
@@ -39,7 +39,7 @@ def simulated(case, command):
 
 
 def check_binding(native_report, reference_report, rtl):
-    require(native_report["simulation"] == "xdl" and native_report["physical_verification"] == "not_run",
+    require(native_report["simulation"] == "xumi" and native_report["physical_verification"] == "not_run",
             "native report must separate logical simulation from physical checking")
     fmt = rtl.suffix[1:]
     field_line = "rtl_line" if fmt == "v" else "sv_line"
@@ -61,7 +61,7 @@ def check_binding(native_report, reference_report, rtl):
         require(1 <= number <= len(lines), (ident, number))
         line = lines[number - 1]
         at = expected["at"]
-        comment = f"xdl:{at['line']}:{at['column']} {expected['logical']}"
+        comment = f"xumi:{at['line']}:{at['column']} {expected['logical']}"
         require("physical" in line and expected["cell"] in line and comment in line, line)
     for path, site in native_report["instances"].items():
         expected = reference_report["instances"][path]
@@ -78,7 +78,7 @@ def trial(case, work, compiler):
     command = [compiler, case.top, *case.arguments(), "--extension-lock", lock]
     bound = [*command, "--device", case.device]
     simulation = simulated(case, command)
-    require(simulated(case, bound) == simulation, "selected device changed the XDL model")
+    require(simulated(case, bound) == simulation, "selected device changed the Xumi model")
     raw = native(bound, "--emit", "binding")
     (work / "binding.json").write_text(raw)
     report = json.loads(raw)
@@ -132,7 +132,7 @@ def main():
     parser.add_argument("--out", type=Path, help="new directory to keep all generated artifacts")
     parser.add_argument("--compare", action="store_true", help="compare except for compiler identity")
     args = parser.parse_args()
-    models = args.models or Path(os.environ.get("XDL_ICE_ROOT", "/usr")) / "share/yosys"
+    models = args.models or Path(os.environ.get("XUMI_ICE_ROOT", "/usr")) / "share/yosys"
     with tempfile.TemporaryDirectory() as temporary:
         work = (args.out or Path(temporary) / "run").resolve()
         work.mkdir(parents=True)

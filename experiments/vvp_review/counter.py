@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from xdl_tools.process import execute
+from xumi_tools.process import execute
 from ..n4a.hardware.bench import bench
 
 INDEX = Path(__file__).with_name("index.vlt")

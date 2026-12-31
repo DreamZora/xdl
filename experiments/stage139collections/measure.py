@@ -23,7 +23,7 @@ def inputs(root, oracle, leaf, plain):
     root.mkdir()
     copy(HERE / leaf, root)
     old, new = (oracle.spec(edit)[0] for edit in [False, True])
-    name = old.name + ".xdl"
+    name = old.name + ".xum"
     source = ((HERE / "plain" if plain else HERE) / name).read_text()
     (root / name).write_text(source)
     for case, filename in [(old, "base.jsonl"), (new, "edit.jsonl")]:
@@ -85,7 +85,7 @@ if __name__ == "__main__":
     exe = parser.parse_args().compiler.resolve(strict=True)
     data = dict(affinity=sorted(os.sched_getaffinity(0)), start_load=os.getloadavg()[0],
                 columns=["open_us", "reuse_us", "error_us", "edit_us", "emit_us", "build_us", "peak_kib"])
-    for name, oracle, leaf in [("ring", ring, "lane.xdl"), ("watchdog", watchdog, "timer.xdl")]:
+    for name, oracle, leaf in [("ring", ring, "lane.xum"), ("watchdog", watchdog, "timer.xum")]:
         with TemporaryDirectory() as directory:
             data[name] = measure(exe, Path(directory), oracle, leaf)
     print(json.dumps(dict(data, end_load=os.getloadavg()[0])))

@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 import shutil
 
-from xdl_tools.coverage import require
-from xdl_tools.replay import pack
+from xumi_tools.coverage import require
+from xumi_tools.replay import pack
 from ..stage7d.measure import digest
 from ..stage8c import bench
 from ..stage8c.hardware import FILES
@@ -60,7 +60,7 @@ def main():
     for source in SOURCES:
         shutil.copyfile(source, work / source.name)
     compiler = args.compiler.resolve(strict=True)
-    command = [compiler, "BufferedMeter.xdl", "--lib", "EventQueue.xdl", "--lib", "Toggle.xdl"]
+    command = [compiler, "BufferedMeter.xum", "--lib", "EventQueue.xum", "--lib", "Toggle.xum"]
     trials = {}
     for count in (1, 2):
         for side in ("both", "tx", "rx"):

@@ -21,7 +21,7 @@ class Packets(unittest.TestCase):
             text = material(task)[FILES[task[0]]]
             self.assertFalse(method(task, text.replace("reg ", "let ")))
             self.assertFalse(method(task, text.replace("drive ", "next ")))
-        source = material("b-native")["Detect.xdl"]
+        source = material("b-native")["Detect.xum"]
         self.assertFalse(method("b-native", source))
         trial = source.replace("Phase.One", "Phase.Prefix").replace("return x", "return x +% 1")
         self.assertTrue(method("b-native", trial))

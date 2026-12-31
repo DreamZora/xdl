@@ -3,8 +3,8 @@ from concurrent.futures import ThreadPoolExecutor
 import shutil
 import subprocess
 
-from xdl_tools.project import digest, encoded
-from xdl_tools.timing import TYPICAL, opensta, require
+from xumi_tools.project import digest, encoded
+from xumi_tools.timing import TYPICAL, opensta, require
 from ..stage30c.measure import load
 from . import BACKPRESSURE, export, synth
 
@@ -16,7 +16,7 @@ def prepare(work, create, compiler, models, lag, fmt):
     meta, limits = export(work, compiler, info, lag, fmt)
     physical, resources, area = synth(work, meta, limits, models)
     require(BACKPRESSURE in physical, "E_BACKPRESSURE", work)
-    names = [top+".xdl", child, "io.xdlt", "design.sdc", "map.json", "design.il", "map.ys",
+    names = [top+".xum", child, "io.xumt", "design.sdc", "map.json", "design.il", "map.ys",
              "abc.constr", "mapped.v", "generic.ys", "map.lib"]
     inputs = dict(top=top, lag=lag, fmt=fmt, sha256={name: digest(work/name) for name in names})
     (work/"inventory.json").write_bytes(encoded(dict(inputs=inputs, physical=physical,

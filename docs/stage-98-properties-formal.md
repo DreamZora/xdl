@@ -16,7 +16,7 @@
 
 [逐路结果](measurements/stage-98/properties/formal/results.json)记录了每路 6 项检查和 3 例故障。搜索从无请求的复位开始，随后解除复位。每个反例将 SAT 的输入转换为 JSONL，由[事务模型](../experiments/stage98/properties/oracle.py)独立计算预期。逐帧核对求解器和故障版解释器的沿前值，再核对带检查重放的首次错误。恢复源码后，12 份反例均通过。输入可能不同，四种格式观察到的首差相同。
 
-| [单处改动](../experiments/stage98/properties/mutations.py) | SAT 帧数 | `xdl --sim` 首差（预期 → 实际） |
+| [单处改动](../experiments/stage98/properties/mutations.py) | SAT 帧数 | `xumi --sim` 首差（预期 → 实际） |
 | --- | ---: | --- |
 | [双授予](measurements/stage-98/properties/formal/v-double.jsonl) | 2 | 第 2 拍沿前 `grant` 1 → 3 |
 | [同宽数据互换](measurements/stage-98/properties/formal/v-swap.jsonl) | 3 | 第 2 拍沿后 `dout` 2 → 0 |
@@ -24,10 +24,10 @@
 
 SAT 一帧观察沿前值，互换要到第 3 帧才看到错误数据。解释器还能在第 2 拍沿后立即定位。
 
-从仓库根运行，需当前开发版、Python 3.10+、Icarus 12 和 Yosys 0.52。第一条命令重建证明与故障回放，输出到 `target/stage98/properties/formal/`。第二条仅需 `xdl`、工程和标准库，验证修复后的电路。
+从仓库根运行，需当前开发版、Python 3.10+、Icarus 12 和 Yosys 0.52。第一条命令重建证明与故障回放，输出到 `target/stage98/properties/formal/`。第二条仅需 `xumi`、工程和标准库，验证修复后的电路。
 
 ```sh
-python3 -m experiments.stage98.properties.formal --compiler target/release/xdl
-target/release/xdl experiments/stage98/properties/Merge.xdl --library-root stdlib \
+python3 -m experiments.stage98.properties.formal --compiler target/release/xumi
+target/release/xumi experiments/stage98/properties/Merge.xum --library-root stdlib \
   --sim docs/measurements/stage-98/properties/formal/gates-rotate.jsonl
 ```

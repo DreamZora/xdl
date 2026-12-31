@@ -9,9 +9,9 @@
 
 ## 五次中断如何核对
 
-[IrqCore32](../examples/rv32/IrqCore32.xdl) 和 [IrqCsr](../examples/rv32/IrqCsr.xdl) 延续 [R6a.1](stage-r6a1.md) 的单 hart、仅 M 模式、直接向量与同步复位。按 [RISC-V 机器态 1.13](https://docs.riscv.org/reference/isa/v20260120/priv/machine.html) 选择机器外部、软件、定时器三类中断及其优先级。`mie` 和 `mip` 只实现对应三位。新取指边界可采纳中断，已被反压的请求必须保持。在途访问先完成或触发同步异常。中断入口保存未执行 PC，没有指令提交、寄存器写回或取指请求。
+[IrqCore32](../examples/rv32/IrqCore32.xum) 和 [IrqCsr](../examples/rv32/IrqCsr.xum) 延续 [R6a.1](stage-r6a1.md) 的单 hart、仅 M 模式、直接向量与同步复位。按 [RISC-V 机器态 1.13](https://docs.riscv.org/reference/isa/v20260120/priv/machine.html) 选择机器外部、软件、定时器三类中断及其优先级。`mie` 和 `mip` 只实现对应三位。新取指边界可采纳中断，已被反压的请求必须保持。在途访问先完成或触发同步异常。中断入口保存未执行 PC，没有指令提交、寄存器写回或取指请求。
 
-[十槽 MCU](../experiments/interrupts/generate.py) 保留原来的七个 APB 外设，另接[外部控制器](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/interrupts/ApbIrq.xdl.in)、[64 位机器定时器](../examples/interrupts/ApbMtime.xdl)和[软件中断寄存器](../examples/interrupts/ApbMsip.xdl)。机器定时器、软件中断直接连接核。外部源按 UART 电平、GPIO 位 0 上升沿、SPI 和 I²C 完成电平编号。控制器采用[项目定义的认领和完成协议](../experiments/interrupts/README.md#地址和副作用)，单一服务上下文，固定优先级，重复边沿可合并。未实现标准 PLIC、嵌套抢占、跨时钟同步或完整特权架构。
+[十槽 MCU](../experiments/interrupts/generate.py) 保留原来的七个 APB 外设，另接[外部控制器](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/interrupts/ApbIrq.xdl.in)、[64 位机器定时器](../examples/interrupts/ApbMtime.xum)和[软件中断寄存器](../examples/interrupts/ApbMsip.xum)。机器定时器、软件中断直接连接核。外部源按 UART 电平、GPIO 位 0 上升沿、SPI 和 I²C 完成电平编号。控制器采用[项目定义的认领和完成协议](../experiments/interrupts/README.md#地址和副作用)，单一服务上下文，固定优先级，重复边沿可合并。未实现标准 PLIC、嵌套抢占、跨时钟同步或完整特权架构。
 
 [配对固件](../experiments/interrupts/devices.S) 先使三类中断同时挂起。两版都做有界等待，检查 `PENDING=3` 和 `mip=0x888`。中断版第 415 拍打开 MIE，轮询版保持关闭，在软件中按类别分派。两版均发送 `0x41`、接收 `0x5a`，第一次 GPIO 服务期间再送一次上升沿。下表按复位为第 1 拍，列出中断版的实际采样。
 
@@ -52,7 +52,7 @@
 - [窄读反例](../experiments/interrupts/audit.py)把第一次认领改为 `LB` 读取该字第 2 字节。两地址、两引擎均在第 544 拍报告加载访问错误 5，`mepc=0x80000234`，`mtval` 分别为 `0x1079` 和 `0x2079`。无认领读请求到达 AXI 或 APB，挂起仍为 3，在服 ID 为 0。该反例独立于六路径计数。
 - [接线反例](../experiments/interrupts/test_audit.py)把 SPI 与 I²C 交换、GPIO 取错位、软件和定时器输入改接其他中断。四次都能编译，分别用 IR 位选择和映射中的跨层来源检出。另注入错误返回 PC、错误原因、入口发请求及丢失使能等记录损坏，必须指出首个错误拍。
 
-每份 MCU 含 27 个 XDL 文件、27 个特化定义、28 个子实例、5,634 个展开节点和 2,529 位寄存器状态。10 ns 主时钟绑定 24 个子实例。地址和中断来源由独立检查器核对，包含 100 条 APB 字段、20 处重映射、10 个选择条件和 30 条返回分支。ROM、RAM 在系统边界外。当前没有对 154 个未约束 I/O 做器件时序签收。
+每份 MCU 含 27 个 Xumi 文件、27 个特化定义、28 个子实例、5,634 个展开节点和 2,529 位寄存器状态。10 ns 主时钟绑定 24 个子实例。地址和中断来源由独立检查器核对，包含 100 条 APB 字段、20 处重映射、10 个选择条件和 30 条返回分支。ROM、RAM 在系统边界外。当前没有对 154 个未约束 I/O 做器件时序签收。
 
 [常驻切换](../experiments/interrupts/restore.py)按同步陷阱核 → 中断 → 轮询 → 迁移轮询 → 迁移中断，再逆序返回。九份快照依次重建 24、9、0、5、0、0、5、0、6 个定义。仅切换固件时复用计划，改变硬件时旧映射失效。每次与全新进程的 IR、映射、双 RTL、时钟绑定和完整轨迹比较，恢复配置时另核对 ELF 与结果摘要。R4b、R4c、R6a.1 及其原七份配置回归与仓库记录逐字节一致。
 
@@ -77,6 +77,6 @@
 
 解释器在 30 → 31 → 32 → 31 → 30 组切换时只需重建顶层。另在 32 组执行 1,000 次编辑，8 种输入快照，200 次预期报错并恢复。成功快照使用 33 拍专用向量。每次和干净结果对照，单次 P50 / P95 为 14.71 / 27.87 ms，采样常驻内存最高 17,264 KiB，累计重建 900 个定义，复用计划 400 次。实测最高点为 1,056 个子实例，尚未查找该负载的首次失败规模。千实例整机、直接网表、STA、布局布线和上板均未在本次规模测试中验证。
 
-## 回到 XDL 设计
+## 回到 Xumi 设计
 
 [反馈清单](language-feedback.md)把本次证据分给四项高优先级工作。8a 先验证 F01、F04 的端点与来源可追溯性，特别是互换同宽源和丢失字节偏移。[F02 的跨领域试验](language-feedback.md#f02-的适用边界)保留 CSR 和 APB 各一处字段更新来对比显式 `next`，同拍认领和新边沿是必须保留的反例。F03 分开验证静态重复实例与运行期索引，要求能定位到具体组、位和生成声明。现有模板和逐字段接线保留作对照。

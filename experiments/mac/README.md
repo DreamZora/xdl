@@ -12,7 +12,7 @@
 set -e
 cargo build --release --locked
 python3 -m unittest discover -s experiments/mac -t .
-python3 -m experiments.mac --compiler target/release/xdl --json target/mac-n1a.json
+python3 -m experiments.mac --compiler target/release/xumi --json target/mac-n1a.json
 ```
 
 单独查看原树形版的连接与源行，或切换到 Horner 版：
@@ -21,8 +21,8 @@ python3 -m experiments.mac --compiler target/release/xdl --json target/mac-n1a.j
 work=$(mktemp -d)
 git archive 612db20c -- examples/mac | tar -x -C "$work"
 src="$work/examples/mac"
-target/release/xdl "$src/Mac2.xdl" --lib "$src/Mac1.xdl" --lib "$src/Mul8.xdl" --emit sv
-target/release/xdl "$src/Mac2.xdl" --lib "$src/Mac1.xdl" --lib "$src/linear/Mul8.xdl" --emit sv
+target/release/xumi "$src/Mac2.xdl" --lib "$src/Mac1.xdl" --lib "$src/Mul8.xdl" --emit sv
+target/release/xumi "$src/Mac2.xdl" --lib "$src/Mac1.xdl" --lib "$src/linear/Mul8.xdl" --emit sv
 ```
 
 ## 数值与采样合同
@@ -30,7 +30,7 @@ target/release/xdl "$src/Mac2.xdl" --lib "$src/Mac1.xdl" --lib "$src/linear/Mul8
 - `Mul8` 将 A 的符号位扩展到 16 位，B 依次贡献位权 1、2、4、8、16、32、64、−128。每次加减在 16 位内回绕。数学乘积范围为 −16,256～16,384，可由 16 位有符号数完整表示。`−128 × −128` 也要覆盖。[独立判据](oracle.py)使用 Python 有符号字节解码和整数乘法遍历全部 65,536 对。
 - `Mac1` 在沿前读取驻留权重，将 16 位乘积符号扩展到 32 位后与本拍部分和相加，模 2³² 写寄存器。同时寄存激活值。`load` 只影响下一次乘法使用的权重，优先级低于同步复位。复位清空全部三组寄存器。
 - `Mac2` 的两个实例各自持有权重。第二级读取第一级上一个上升沿之后的激活值与部分和。观察两级各三个端口，在首拍复位之后比较每次沿前和沿后值。单级验收只取同一模型的第一级。各 4,096 拍，包括装载、暂停更新权重、同时装载、溢出、中途复位及种子 192837 的混合输入。
-- `experiments.mac.oracle.chain()` 返回 `(输入, 沿前或 None, 沿后)`。`INPUTS`、`OUTPUTS`、`SOURCES` 供性能基准复用，沿前只在第一次复位缺省。状态由整数模型计算，独立于 XDL 输出。
+- `experiments.mac.oracle.chain()` 返回 `(输入, 沿前或 None, 沿后)`。`INPUTS`、`OUTPUTS`、`SOURCES` 供性能基准复用，沿前只在第一次复位缺省。状态由整数模型计算，独立于 Xumi 输出。
 
 ## 验收与故障
 

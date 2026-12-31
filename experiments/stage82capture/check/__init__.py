@@ -7,7 +7,9 @@ from time import perf_counter_ns
 from ..__main__ import digest, encode, first, generate, pack
 from ..reference import OUTPUTS
 
-HERE = Path(__file__).resolve().parent
+from experiments.holdout import original
+
+HERE = original(Path(__file__).resolve().parents[1]) / "check"
 BASE = HERE.parent
 SEAL = "ed47ba33b9df922d78cbf7b5c803babbe9b8008e8da73fee7e0498a6ad1660c0"
 SOURCES = ("Capture.xdl", "Stamp.xdl", "Ledger.xdl")

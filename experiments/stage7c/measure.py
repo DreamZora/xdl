@@ -43,7 +43,7 @@ def trial(work, cmd, source, case, target, *, peak=False):
         rss.write_text("")
         timer = ["/usr/bin/time", "-a", "-o", rss, "-f", "%M"]
     start = perf_counter_ns()
-    (work / "UartTx.xdl").write_text(source)
+    (work / "UartTx.xum").write_text(source)
     if target == "interpreter":
         text = execute(work, [*cmd, "--sim", "inputs.jsonl"], timer)
     else:
@@ -75,7 +75,7 @@ def measure(binary, rounds, bursts):
     jobs = [(task, div) for task in TASKS for div in DIVISORS]
     with TemporaryDirectory() as directory:
         work = Path(directory)
-        (work / "Fifo2.xdl").write_text(FIFO.read_text())
+        (work / "Fifo2.xum").write_text(FIFO.read_text())
         for task, div in jobs:
             case = workload(task, div)
             source = TOP.read_text()

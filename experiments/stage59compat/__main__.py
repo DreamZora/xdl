@@ -54,8 +54,8 @@ def ordinary(work, latest):
 
 def trial(work, compiler, latest, model, mode, depth, fmt):
     work.mkdir()
-    shutil.copyfile(SOURCE, work / "Product.xdl")
-    text = run(compiler, "Product.xdl", "-P", f"MODE={mode}", "-P", f"STAGES={depth}", "--emit", fmt, cwd=work)
+    shutil.copyfile(SOURCE, work / "Product.xum")
+    text = run(compiler, "Product.xum", "-P", f"MODE={mode}", "-P", f"STAGES={depth}", "--emit", fmt, cwd=work)
     source = work / f"dut.{fmt}"
     source.write_text(text)
     rows = list(vectors(mode == 2, depth))

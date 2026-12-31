@@ -24,7 +24,7 @@ def edits(module, reviewed):
     def cut(signal, target):
         return f"set_false_path -from [get_pins {register(signal)}/CLK] -to [get_pins {register(target)}/D]"
 
-    a, b = "xdl$arrived$meta", "xdl$confirmed$meta"
+    a, b = "xumi$arrived$meta", "xumi$confirmed$meta"
     first, second = cut("req", a), cut(a, "arrived")
     if reviewed:
         # Keep the other waiver and the total count. Only the endpoints differ.
@@ -85,7 +85,7 @@ def observed(log):
 
 def scenario(folder, libs, reviewed):
     report = json.loads((folder/"report.json").read_bytes())
-    require(report["format"] == "xdl-dual-v1" and report["status"] == "met"
+    require(report["format"] == "xumi-dual-v1" and report["status"] == "met"
             and report["relation"]["kind"] == ("asynchronous" if reviewed else "related")
             and report["tools"]["sta"]["sha256"] == digest(Path(shutil.which("sta"))), "wrong design")
     for file in ["mapped.v", "cells.json", "design.sdc", *(name+".tcl" for name in CORNERS)]:

@@ -87,7 +87,7 @@ def structure(work, name, target="sv"):
 
 
 def main(target="sv"):
-    source = (ROOT / "examples/storage/fifo.xdl").read_text()
+    source = (ROOT / "examples/storage/fifo.xum").read_text()
     total = 0
     with TemporaryDirectory() as tmp:
         work = Path(tmp)

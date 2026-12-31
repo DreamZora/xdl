@@ -41,7 +41,7 @@ def build(base, compilers, model, route, depth, variant):
     prepare(work, depth, variant == "manual_sv")
     fmt = variant.split("_")[1]
     compiler = compilers[variant if variant.startswith("forward") else "default"]
-    run(work, compiler, "Ram.xdl", "--image", "DATA=data.hex",
+    run(work, compiler, "Ram.xum", "--image", "DATA=data.hex",
         "--emit", "sv" if fmt == "sv" else "rtlil", "-o", "ram."+fmt)
     read = "read_verilog -sv ram.sv" if fmt == "sv" else "read_rtlil ram.il"
     for name, option in (("native", ""), ("distributed", "-nobram")):

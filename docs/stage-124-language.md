@@ -1,6 +1,6 @@
 # 第 124 阶段　从连接、类型参数和数组读回声明
 
-用编辑器的“转到定义”追查接线和类型，无需看编译后的特化名字。启动[编辑器服务](../experiments/stage124/README.md)时指定支持这些语法的开发版 `xdl`。多文件工程传入 `--project`，在同一工作区打开调用方和需要编辑的声明。
+用编辑器的“转到定义”追查接线和类型，无需看编译后的特化名字。启动[编辑器服务](../experiments/stage124/README.md)时指定支持这些语法的开发版 `xumi`。多文件工程传入 `--project`，在同一工作区打开调用方和需要编辑的声明。
 
 | 选中内容 | 跳转或编辑结果 |
 | --- | --- |
@@ -20,8 +20,8 @@
 从仓库根运行：
 
 ```sh
-cargo build --release --locked --bin xdl
-XDL_EDITOR_COMPILER=target/release/xdl python3 -m unittest -v experiments.stage124.language.test_language
+cargo build --release --locked --bin xumi
+XUMI_EDITOR_COMPILER=target/release/xumi python3 -m unittest -v experiments.stage124.language.test_language
 ```
 
 [五项测试](../experiments/stage124/language/test_language.py)通过真实 stdio LSP 发送未提交文档，核对大纲、UTF-16 位置、引用集合、版本化改名预览和 CRLF 布局。格式化后的内容再交给编译器，第二次请求不应产生编辑。四组语法先各用其候选程序验证，合并后用 `a6db90a1` 的默认调试构建全部通过。编辑器实现和回归见 `9aff80e3`。

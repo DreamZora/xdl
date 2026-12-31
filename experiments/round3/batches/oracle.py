@@ -1,11 +1,11 @@
-"""Reference bytes and transaction prefix, independent of the XDL state equations."""
+"""Reference bytes and transaction prefix, independent of the Xumi state equations."""
 from collections import Counter, deque
 from random import Random
 
 INPUTS = dict(rst=1, valid_in=1, word_in=21, permit=1, ready_out=1)
 OUTPUTS = dict(ready_in=1, part_valid=1, part_ready=1, part_byte=8, part_tag=3,
                part_last=1, half=1, partial=8, valid_out=1, word_out=21, done=1)
-SOURCES = ("experiments/round3/batches/Batch.xdl",)
+SOURCES = ("experiments/round3/batches/Batch.xum",)
 GRAPH = {"Batch": {}}
 
 
@@ -167,6 +167,6 @@ FAULTS = {
 
 # Freeze the corrected phase from the independent baseline review. The
 # permission input is combinational even before the first accepted word.
-FAULTS = {name: ("Batch.xdl", old, new, (n, "before" if name == "permit" else "after",
+FAULTS = {name: ("Batch.xum", old, new, (n, "before" if name == "permit" else "after",
                                          pin, expected, actual))
           for name, (old, new, (n, pin, expected, actual)) in FAULTS.items()}

@@ -9,7 +9,7 @@ from experiments.stage96.runner import equal
 from experiments.stage124.hold.checks import hardware
 from .oracle import CASES, FIRST, HERE, TESTS, observations, text, transitions, variants
 
-TOP = ["pending.xdl", "--lib", "flag_bank.xdl"]
+TOP = ["pending.xum", "--lib", "flag_bank.xum"]
 
 
 def check(exe, work, args, code=0):
@@ -43,9 +43,9 @@ def baseline(exe, jit=None, synth=False):
             wire = check(exe, work, ["wiring", "check", HERE / "wiring.json", *TOP],
                          int(name == "reroute"))
             equal("E_WIRING" in wire, name == "reroute", name)
-            diff = json.loads(check(exe, work, ["diff", HERE / "pending.xdl", "pending.xdl",
-                              "--json", "--old", "--lib", HERE / "flag_bank.xdl",
-                              "--new", "--lib", "flag_bank.xdl"]))
+            diff = json.loads(check(exe, work, ["diff", HERE / "pending.xum", "pending.xum",
+                              "--json", "--old", "--lib", HERE / "flag_bank.xum",
+                              "--new", "--lib", "flag_bank.xum"]))
             bits = diff["new"]["metrics"]["register_bits"]
             equal(bits, 6 if name == "duplicate" else 3, name)
             print(name, "bits", bits, "first", FIRST.get(name, {}))

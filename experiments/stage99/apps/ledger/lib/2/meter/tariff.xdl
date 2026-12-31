@@ -1,3 +1,0 @@
-library tariff {
-    export charge from "charge.xdl"
-}

@@ -1,6 +1,6 @@
 version = 1
 top = "Grant"
-source = "../../examples/round_robin/Grant.xdl"
+source = "../../examples/round_robin/Grant.xum"
 
 [package]
 name = "grant"

@@ -4,7 +4,7 @@
 
 ## 端口和边界
 
-- 同一 `clk` 上升沿。`rst` 是 XDL 内部高有效同步复位，测试要求两端同时复位。复位沿取消所有未交付项，沿前高电平不计握手，沿后各源 VALID 清零，下一拍可重新发起。CPU 复位后可以发出首个本地取指请求。引出外部低有效 ARESETn 前仍需确定复位同步与释放封装。单边复位及迟到的旧响应不在合同内。
+- 同一 `clk` 上升沿。`rst` 是 Xumi 内部高有效同步复位，测试要求两端同时复位。复位沿取消所有未交付项，沿前高电平不计握手，沿后各源 VALID 清零，下一拍可重新发起。CPU 复位后可以发出首个本地取指请求。引出外部低有效 ARESETn 前仍需确定复位同步与释放封装。单边复位及迟到的旧响应不在合同内。
 - 每个非复位沿前 VALID 与 READY 均为 1 才传输。等待期间 VALID 及本通道负载保持。AXI 的输入和同一接口输出之间不得有组合通路。接收端可同时等待 AW 与 W 有效。分别记录首次有效与握手的先后。安全性检查不假设最终就绪。每组有限激励明确给出等待拍，完成性按该组结束前无遗留事务判断。
 - 19 个 AXI 信号使用小写名称。AW 和 AR 各含 32 位地址与 3 位保护属性，W 有 32 位数据和 4 位字节选通。B、R 各含 2 位响应，R 另有 32 位数据。AXI 输出不用的负载驱动零。OKAY 为 0，SLVERR 为 2，DECERR 为 3。只在故障注入中喂入 1，检查器必须拒绝，桥按错误交付。
 
@@ -12,7 +12,7 @@
 
 | 时点 | 预期 |
 | --- | --- |
-| 本地接受 | [Core32](../../examples/rv32/Core32.xdl) 的 `wdata` 接 `req_data`，`rdata` 取 `rsp_data`。空闲才拉高 `req_ready`，全局一笔在途。握手后保存地址、方向、选通、取指标志和数据，不再读取后续请求的有效载荷 |
+| 本地接受 | [Core32](../../examples/rv32/Core32.xum) 的 `wdata` 接 `req_data`，`rdata` 取 `rsp_data`。空闲才拉高 `req_ready`，全局一笔在途。握手后保存地址、方向、选通、取指标志和数据，不再读取后续请求的有效载荷 |
 | 合法读写 | 接收后下一拍，读拉高 ARVALID，写同时拉高 AWVALID 和 WVALID，不等待 READY。独立记住已完成的通道。地址向下对齐到 4 字节，WSTRB 保留原字节通道。取指 ARPROT 为 4，普通数据访问属性为 0 |
 | 字节与副作用 | 本地 `size_code` 为 0、1、2 时分别传输 1、2、4 字节，要求自然对齐且 `strb` 恰好等于对应掩码。取指只准整字读。普通读返回整字，Core32 自行选择字节。AXI4-Lite 没有读选通，读清零字 0x1004 的窄读在本地拒绝。拒绝后下一拍只返回本地错误，不发 AXI |
 | 响应 | AR 或 AW 与 W 均握手后，从下一拍起对应 READY 跟随本地 `rsp_ready`。从端有效响应直接传给本地，同沿交付。非零响应置错，错误与写响应数据均为零。不在完成沿接受新请求。写请求收到 B 前不能报告完成 |
@@ -36,12 +36,12 @@
 
 ## 从仓库根复测
 
-短测仅需默认版 XDL。第 3 拍写入 42，第 6 拍读到原值并清零。第 7、8 拍响应受阻，第 9 拍交付。`effects` 在第 6 拍达到 2 后保持不变。
+短测仅需默认版 Xumi。第 3 拍写入 42，第 6 拍读到原值并清零。第 7、8 拍响应受阻，第 9 拍交付。`effects` 在第 6 拍达到 2 后保持不变。
 
 ```sh
 cargo build --release --locked
-target/release/xdl examples/axi_lite/AxiLoop.xdl \
-  --lib examples/axi_lite/AxiBridge.xdl --lib examples/axi_lite/AxiDevice.xdl \
+target/release/xumi examples/axi_lite/AxiLoop.xum \
+  --lib examples/axi_lite/AxiBridge.xum --lib examples/axi_lite/AxiDevice.xum \
   --sim examples/axi_lite/short.jsonl
 ```
 
@@ -49,22 +49,22 @@ target/release/xdl examples/axi_lite/AxiLoop.xdl \
 
 ```sh
 python3 -m unittest discover -s experiments/axi_lite -t .
-python3 -m experiments.axi_lite --compiler target/release/xdl --json target/r4a-default.json
+python3 -m experiments.axi_lite --compiler target/release/xumi --json target/r4a-default.json
 ```
 
 [完整验收](../../docs/stage-r4a.md)另需 Linux x86-64 的 LLVM 21 共享库和 `llvm-config`。下面用独立目录保留两版编译器。末行适用于相同构建和工具版本，变化时分别核查二进制摘要、工具、输入、首错与单元差异。
 
 ```sh
 cargo build --release --locked --features llvm-orc --target-dir target/r4a-orc
-python3 -m experiments.axi_lite --compiler target/release/xdl \
-  --orc target/r4a-orc/release/xdl --json target/r4a.json
+python3 -m experiments.axi_lite --compiler target/release/xumi \
+  --orc target/r4a-orc/release/xumi --json target/r4a.json
 cmp docs/measurements/rv32-r4a.json target/r4a.json
 ```
 
 ## 证据从哪里来
 
 - [桥激励](bridge.py)在运行前固定请求、各通道握手机会和复位位置。`CLEAR_WORD` 以正整数的 4 字节字序号指定读清地址，默认 1025。`-P CLEAR_WORD=1024` 只用于独立桥复测，接真实从端时须与其地址表一致。
-- [从端激励](device.py)用逐字节模型更新寄存器。设备只按对齐地址译码，忽略 PROT。另用[纯 XDL 直连](../../examples/axi_lite/AxiLoop.xdl)和[手写请求表](loop.py)核对两端同时工作时的返回值与副作用。
+- [从端激励](device.py)用逐字节模型更新寄存器。设备只按对齐地址译码，忽略 PROT。另用[纯 Xumi 直连](../../examples/axi_lite/AxiLoop.xum)和[手写请求表](loop.py)核对两端同时工作时的返回值与副作用。
 - [CPU 调度](cpu.py)由手工指令与提交表和 R0 镜像给出期望。独立计分板用实际握手重组 AW 和 W、记录取指和数据访问，检查完整 4 KiB 存储。[交互模式](live.py)逐拍接收 CPU 的实际请求后决定回复内容。另设等待两个 VALID 后才在下拍接收的从端，八拍窗口用于暴露死锁。
 - [协议检查](protocol.py)只根据接口事件检查单槽合同，直接读仿真器输出。组合路径检查以展平后的两份 Yosys 网表为准。只把已识别的同步触发器当作路径边界，未识别单元按组合依赖保守处理。`AxiLoop` 没有外部 AXI 口，分别查桥与设备的独立网表，再核对其 19 个内部接线和直连行为。
 - [重放](replay.py)在加载测试台前分别按 `-g2012` 和 `-g2001` 独立解析设计。正常输入对照沿前、沿后，初次复位前状态未知。只在[错误注入](faults.py)时改动临时副本，要求两个引擎和两种 RTL 在指定拍、指定端口看到指定数值。注入点与输出观察点分别记录。

@@ -7,11 +7,11 @@
 ## 使用和回退
 
 ```sh
-"$compiler" experiments/stage75/Slot.xdl --library std.flow=stdlib/std/flow.xdl \
+"$compiler" experiments/stage75/Slot.xum --library std.flow=experiments/stdlib/std/flow.xum \
     -P W=8 --emit sv
 ```
 
-[Slot](../experiments/stage75/Slot.xdl) 显式导入 `std.flow` 并调用 `flow.XStored`。对应的[随包说明](../experiments/stage72/LIBRARIES.md)使用解包目录内的标准库，StoredFifo 示例已核对全部 10 个样本。迁移旧调用时将 `import old.trial as Old`、`Old.XStored` 与 `--library old.trial=stdlib/trial.xdl` 一起换成示例写法。原来直接传 `--lib stdlib/trial/XStored.xdl` 的工程也应移除这条参数。旧清单中若还有同一声明下的其他模块，要同步迁移分组，或把它们作为旧工程整体保留。不要同时装入同一份实现的两个所有者。复测中混装被 `E_LIBRARY` 拒绝，W=0 被 `E_PARAM` 拒绝。恢复旧导入、再切回新导入的 W=8 结果和硬件开销相同。
+[Slot](../experiments/stage75/Slot.xum) 显式导入 `std.flow` 并调用 `flow.XStored`。对应的[随包说明](../experiments/stage72/LIBRARIES.md)使用解包目录内的标准库，StoredFifo 示例已核对全部 10 个样本。迁移旧调用时将 `import old.trial as Old`、`Old.XStored` 与 `--library old.trial=stdlib/trial.xdl` 一起换成示例写法。原来直接传 `--lib stdlib/trial/XStored.xdl` 的工程也应移除这条参数。旧清单中若还有同一声明下的其他模块，要同步迁移分组，或把它们作为旧工程整体保留。不要同时装入同一份实现的两个所有者。复测中混装被 `E_LIBRARY` 拒绝，W=0 被 `E_PARAM` 拒绝。恢复旧导入、再切回新导入的 W=8 结果和硬件开销相同。
 
 - 在 `clk` 上升沿，以沿前 `valid_in & ready_in` 接收，`valid_out & ready_out` 交付。高有效同步 `rst` 取消本沿传输并清空占用和载荷。首次复位前均无已知值保证，复位信号不组合屏蔽引脚。
 - 单槽，无直通。接受后最早下一沿交付。受阻时生产者保持有效、数据和随行标签。满槽可同沿交付旧项并接收新项，`ready_out` 到 `ready_in` 有组合路径。串联前查组合环与路径长度。
@@ -24,8 +24,8 @@
 | 证据 | 本次检查 | 观测 |
 | --- | --- | --- |
 | 最小合同 | 16 个位宽各 302 拍，独立队列模型，共 4,832 拍。显式事件单测冷启动 | 每个宽度接收 93、交付 91、复位取消 2，含 55 次同拍替换和 121 拍输出受阻。W+1 个触发器、3 个组合单元、反向深度 1。下游不就绪时，首次复位前有效、就绪和数据均未知，首个复位沿后空且就绪、数据为零 |
-| 数值流 | [显式寄存](../experiments/stage75/LimitStage.xdl)与 [LimitStage](../experiments/stdlib/examples/LimitStage.xdl) 的分组迁移。遍历 1,024 种 10 位补码，把 8 位限幅结果与溢出标志同装一个 9 位槽，含停顿和空拍共 1,218 拍 | 两种写法均为 10 个触发器、28 个组合单元、组合深度 5。检查每拍数据与标志，不仅查最终数值 |
-| 包网络 | [原网络](../examples/noc/Fabric.xdl)与[四个 12 位槽](../experiments/stage17/trial/Fabric.xdl)的分组迁移。296 拍 | 80 个触发器、组合深度 13 不变，组合单元 146→134。去掉出口屏蔽降到 122，但第 6 拍沿后 `item1` 应为 0、实为 1041，全部路径检出 |
+| 数值流 | [显式寄存](../experiments/stage75/LimitStage.xum)与 [LimitStage](../experiments/stdlib/examples/LimitStage.xum) 的分组迁移。遍历 1,024 种 10 位补码，把 8 位限幅结果与溢出标志同装一个 9 位槽，含停顿和空拍共 1,218 拍 | 两种写法均为 10 个触发器、28 个组合单元、组合深度 5。检查每拍数据与标志，不仅查最终数值 |
+| 包网络 | [原网络](../examples/noc/Fabric.xum)与[四个 12 位槽](../experiments/stage17/trial/Fabric.xum)的分组迁移。296 拍 | 80 个触发器、组合深度 13 不变，组合单元 146→134。去掉出口屏蔽降到 122，但第 6 拍沿后 `item1` 应为 0、实为 1041，全部路径检出 |
 | [第三轮保留工程](stage-round3.md) | Batch 685 拍，接收 294 字，交付 292，复位撤销 2。原来用 21 位槽 | 迁移前后均为 54 个触发器、组合深度 9。门级 80 个组合单元，另三种各 81。该工程证明按同一协议迁移，21 位本身仍属试用 |
 | [第四轮原始 AI 首稿](stage-round4.md) | 两份独立首稿及其中一份的分组迁移，W=1、7、8、16 各 512 拍 | 4×(W+1) 个触发器，反向深度 4。逐宽度与显式实现开销相同。原任务新增行从 8 减到 4，首稿正确率持平 |
 
@@ -37,7 +37,7 @@
 
 - **F07 的算术取舍**　[单弃位](narrow-fix.md)10 组共 2,275 个已知输入、25,004 个四态输入。FFT 的 1,610 拍按仅换扩展、仅换饱和、两者都换和都不换分别重放 SV。旧饱和实现使通用单元数由 1,816 增至 1,864，新版四组均为 1,816。位宽和舍入策略仍由调用者决定。解决这一个成本问题不能替代独立精度修改与迁移检查。
 - **F20 的流控取舍**　[事务和视频](stage-46g.md)的 18 组正例、6 组故障中，AXI 闭环组合替换增加 71 个组合单元，双主机互连用 XJoin2 多 4 个触发器、156 个组合单元。视频四项组合多 27 个组合单元。[统一推进](stage-62flow.md)用一个 N=4 的 XDelay 需 15 个组合单元，逐级屏蔽的四实例链需 30 个，均为 28 个触发器。统一推进和各级独立握手各有条件。
-- **暂不增库**　[按位替换](../experiments/stdlib/trial/XMaskMerge.xdl)可组合计算新字，提交和副作用留在工程。两种[同址读写](stage-46i.md)已覆盖不同同步 RAM 策略。停顿时把数据和标签作为一个载荷，不能用独立延迟链猜测对应关系。可用现有[流检查](../experiments/stage22/runner.py)观察交付和撤销，但完成脉冲、保持协议和无效期泄漏还须用逐引脚预期区分。没有足够的新证据合并近似模块或移除旧接口。
+- **暂不增库**　[按位替换](../experiments/stdlib/trial/XMaskMerge.xum)可组合计算新字，提交和副作用留在工程。两种[同址读写](stage-46i.md)已覆盖不同同步 RAM 策略。停顿时把数据和标签作为一个载荷，不能用独立延迟链猜测对应关系。可用现有[流检查](../experiments/stage22/runner.py)观察交付和撤销，但完成脉冲、保持协议和无效期泄漏还须用逐引脚预期区分。没有足够的新证据合并近似模块或移除旧接口。
 
 ## 复测和证据
 

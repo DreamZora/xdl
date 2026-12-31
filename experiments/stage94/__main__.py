@@ -10,10 +10,10 @@ from . import cpu, crossings, hx8k
 from .check import check, run
 from .faults import faults
 from .spec import BUS, IDS
-from .xdl import native
+from .xumi import native
 
-LANGS = ("xdl", "chisel", "spinal", "veryl")
-BASE = Path("target/stage94/xdl/target/release/xdl")
+LANGS = ("xumi", "chisel", "spinal", "veryl")
+BASE = Path("target/stage94/xumi/target/release/xdl")
 HERE = Path("experiments/stage94")
 
 
@@ -23,7 +23,7 @@ def write(path, report):
 
 def suite(out, compiler):
     out.mkdir(parents=True)
-    os.environ["XDL94"] = str(compiler.resolve(strict=True))
+    os.environ["XUMI94"] = str(compiler.resolve(strict=True))
     core = cpu.build(compiler, out)
     summary = {}
     for lang in LANGS:
@@ -46,7 +46,7 @@ def suite(out, compiler):
                     if cpu.run(work / "net.v", key, core, work) != value["firmware"]:
                         raise ValueError(f"{lang}/{key}: synthesized CPU trace mismatch")
                 value["device"] = hx8k.device(work, key, value["steps"])
-                if lang == "xdl":
+                if lang == "xumi":
                     value["native"] = native.check(key)
                     value["additional"] = {}
                     for suffix in (".v", ".il", ".gates.il"):

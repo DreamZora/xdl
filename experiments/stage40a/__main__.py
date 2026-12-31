@@ -7,8 +7,8 @@ from pathlib import Path
 import shutil
 from tempfile import mkdtemp
 
-from xdl_tools.project import digest, encoded
-from xdl_tools.timing import LIBRARIES, require
+from xumi_tools.project import digest, encoded
+from xumi_tools.timing import LIBRARIES, require
 from ..stage30c import FORMATS
 from ..stage30c.measure import load
 from ..stage35a import PROFILES
@@ -37,7 +37,7 @@ def decide(rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--liberty", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=3)
     parser.add_argument("--compare", action="store_true")
@@ -49,7 +49,7 @@ def main():
     reference = load(BASE)
     refs = {r["fmt"]: r for r in reference["rows"] if r["width"] == WIDTH and r["radix"] == RADIX}
     compiler = args.compiler.resolve(strict=True)
-    tools = {name: digest(compiler if name == "xdl" else Path(shutil.which(name))) for name in reference["tools"]}
+    tools = {name: digest(compiler if name == "xumi" else Path(shutil.which(name))) for name in reference["tools"]}
     models = {}
     for corner, expected in LIBRARIES.items():
         file = args.liberty/f"sg13g2_stdcell_{corner}.lib"
@@ -67,7 +67,7 @@ def main():
 
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         rows = dict(pool.map(worker, product(FORMATS, PROFILES)))
-    require(digest(compiler) == tools["xdl"], "E_DRIFT", "compiler changed during run")
+    require(digest(compiler) == tools["xumi"], "E_DRIFT", "compiler changed during run")
     changes = {f"{fmt}-{profile}": compare(root, rows[fmt, "base"], row)
                for (fmt, profile), row in rows.items() if profile != "base"}
     report = dict(baseline=digest(BASE), tools=tools, libraries=LIBRARIES, rows=list(rows.values()),

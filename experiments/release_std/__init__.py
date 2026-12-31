@@ -7,7 +7,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from experiments.legacy_release import ROOT
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from .. import stage75
 
 HERE = Path(__file__).resolve().parent

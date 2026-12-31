@@ -4,7 +4,7 @@
 
 按[架构次序](architecture.md#时序与器件扩展路线)和[时序约束](timing.md#让例外只作用于正确的实例)准备独立探针。这里的模式指同一硬件的不同工作频率与外部接口合同。只研究已有主钟和单沿 I/O。结论不自动开放核心能力，不改变 P1 顺序。
 
-1. 复用[第十阶段](stage-10.md)的 [PipeAdd](../examples/stage10/PipeAdd.xdl)、工具包和三份有摘要的 SG13G2 库。Verilog 与直接字级 RTLIL 分别由 Rust 产生，每条路径只在典型角映射一次并在网表上穷举 256 个和。模式和角不得改变网表。绑定逻辑位、源行、实际引脚与时钟，每份报告核对输入指纹。
+1. 复用[第十阶段](stage-10.md)的 [PipeAdd](../examples/stage10/PipeAdd.xum)、工具包和三份有摘要的 SG13G2 库。Verilog 与直接字级 RTLIL 分别由 Rust 产生，每条路径只在典型角映射一次并在网表上穷举 256 个和。模式和角不得改变网表。绑定逻辑位、源行、实际引脚与时钟，每份报告核对输入指纹。
 2. 两种工作模式各选择明确的时钟文件和端口文件，经 Timing IR 生成 SDC。高速模式取 1 ns，输出延迟最小 −0.05 ns。保持要求较严的外设模式取 10 ns，输出延迟最小 −0.20 ns。其余两端预算、转换时间、负载和上升沿不变。另取原版 10 ns、−0.05 ns 作为全满足的控制组。属于板级场景选择，不在同一约束集中覆盖前一模式。
 3. 每条实现的联合矩阵应有两模式 × 快、典型、慢三角 × 41 个逻辑起止对 × 最小和最大两项，共 492 项。控制组另计。先做各场景独立进程，再按模式试 OpenSTA 原生多角加载、逐角查询和角顺序翻转。每项与独立进程比较，区分实际生效、工具拒绝、漏检和错误选择。无角选择的最差路径单独核对，不能当成六个场景的证据。工具支持不足时保留失败，使用明确标识的独立进程矩阵作研究对照。
 4. 每个逻辑起止对分别求最小和最大检查的最差裕量，记录全部并列模式与角。不得跨场景拼接到达和要求。以第十阶段独立证据预测，只有高速慢角的 16 对寄存器最大检查和外设快角的 5 位输出最小检查违反要求。相对控制组，高速各角的最大裕量减 9 ns，外设各角仅输出最小裕量减 0.15 ns。六位小数 ns 报告的差值容差 0.000003 ns。
@@ -18,7 +18,7 @@
 
 ### 同一实现的六个场景
 
-[高速模式](../experiments/constraints/modes/evidence/speed.sdc)选原版 `p1.xdlt` 与 `ports.xdlt`。[外设模式](../experiments/constraints/modes/evidence/peripheral.sdc)选 `p10.xdlt` 和[另一份端口合同](../experiments/constraints/modes/peripheral.xdlt)。输出最小延迟为负时，工具从捕获参考减去这个负值，外设要求因此从 0.05 ns 移到 0.20 ns。输入转换时间 0.1 ns，输出负载 0.05 pF。每张网表对所有模式和角复用同一组逻辑位到物理引脚的绑定。
+[高速模式](../experiments/constraints/modes/evidence/speed.sdc)选原版 `p1.xumt` 与 `ports.xumt`。[外设模式](../experiments/constraints/modes/evidence/peripheral.sdc)选 `p10.xumt` 和[另一份端口合同](../experiments/constraints/modes/peripheral.xumt)。输出最小延迟为负时，工具从捕获参考减去这个负值，外设要求因此从 0.05 ns 移到 0.20 ns。输入转换时间 0.1 ns，输出负载 0.05 pF。每张网表对所有模式和角复用同一组逻辑位到物理引脚的绑定。
 
 | 模式 | 工艺角 | 最小裕量 ns | 最大裕量 ns | 每份网表违例 |
 | --- | --- | ---: | ---: | --- |
@@ -31,7 +31,7 @@
 
 每条实现 492/492 项，两路逐项到达、要求与裕量均相同。另有 246 项控制组全部满足。每个模式的 246 项独立进程结果均与原生三角加载、反序加载一致。时间表以 fs 整数保存，取自六位小数 ns 报告。[Verilog 全表](../experiments/constraints/modes/evidence/v/views.tsv)、[直接 RTLIL 全表](../experiments/constraints/modes/evidence/rtlil/views.tsv)保留每项的原始到达、要求与裕量。[逐对最差表](../experiments/constraints/modes/evidence/v/worst.tsv)有 82 项，其中 36 项在两种模式下并列。
 
-- 高速慢角从 [left 第 0 位](../examples/stage10/PipeAdd.xdl#L8)到 [total 第 4 位](../examples/stage10/PipeAdd.xdl#L10)，到达 1.229930 ns，要求 0.763833 ns。[Verilog](../experiments/constraints/modes/evidence/v/speed.txt) 引脚为 `g33/Q → g32/D`，[RTLIL](../experiments/constraints/modes/evidence/rtlil/speed.txt) 为 `g32/Q → g44/D`。
+- 高速慢角从 [left 第 0 位](../examples/stage10/PipeAdd.xum#L8)到 [total 第 4 位](../examples/stage10/PipeAdd.xum#L10)，到达 1.229930 ns，要求 0.763833 ns。[Verilog](../experiments/constraints/modes/evidence/v/speed.txt) 引脚为 `g33/Q → g32/D`，[RTLIL](../experiments/constraints/modes/evidence/rtlil/speed.txt) 为 `g32/Q → g44/D`。
 - 外设快角各位 `total → sum` 并列，到达 0.177701 ns，保持要求 0.200000 ns。[Verilog 第 0 位](../experiments/constraints/modes/evidence/v/peripheral.txt)从 `g41/Q` 发出，[RTLIL 第 0 位](../experiments/constraints/modes/evidence/rtlil/peripheral.txt)从 `g40/Q` 发出。两份网表的枚举名不能互换。
 
 ### 如何漏掉真实违例

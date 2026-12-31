@@ -9,7 +9,7 @@ from .hardware import physical
 
 
 def reference(case, out, compiler):
-    command = [sys.executable, "-m", "xdl_tools", "bind", case.top, "--compiler", compiler,
+    command = [sys.executable, "-m", "xumi_tools", "bind", case.top, "--compiler", compiler,
                *case.arguments(), "--device", case.device, "--out", out]
     if case.device == "ice40":
         for name in ("reg", "gate"):

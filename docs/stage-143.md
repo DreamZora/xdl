@@ -1,15 +1,15 @@
 # 第 143 阶段：一条 512 位总线直接仿真
 
-**不需要把 512 位接口改成四个 128 位端口。** 启用 LLVM 的开发版 `xdl` 在 `--sim` 和 `--events` 中都能处理超宽输入、寄存器、存储字和中间值。旧程序即使所有端口都只有 128 位，也可能在 [`a +& b`](../examples/adder/next.xdl) 的第 129 位进位处报 `E_TARGET`。现在只需换程序，保留原来的设计和激励。
+**不需要把 512 位接口改成四个 128 位端口。** 启用 LLVM 的开发版 `xumi` 在 `--sim` 和 `--events` 中都能处理超宽输入、寄存器、存储字和中间值。旧程序即使所有端口都只有 128 位，也可能在 [`a +& b`](../examples/adder/next.xum) 的第 129 位进位处报 `E_TARGET`。现在只需换程序，保留原来的设计和激励。
 
 用[静态 ORC 构建](stage-7d3.md#静态单文件构建)跑两个例子。第一条把两个最高位相加，输出必须保留第 513 位；第二条把 8 个测点组成的整帧送到另一个时钟域，末行应返回 `engine="orc"`、`checked=19`。
 
 ```sh
-x=target/static-orc/x86_64-unknown-linux-gnu/release/xdl
+x=target/static-orc/x86_64-unknown-linux-gnu/release/xumi
 d=experiments/stage143compute
-"$x" "$d/lane.xdl" --engine orc --sim "$d/sample.jsonl"
+"$x" "$d/lane.xum" --engine orc --sim "$d/sample.jsonl"
 d=experiments/stage143fifo
-"$x" "$d/acquire.xdl" --library-root stdlib --engine orc --events "$d/short.jsonl"
+"$x" "$d/acquire.xum" --library-root stdlib --engine orc --events "$d/short.jsonl"
 ```
 
 ## 位宽决定布局，不改变电路

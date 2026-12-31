@@ -13,14 +13,14 @@ class SignatureTests(unittest.TestCase):
         sig = compile_source(text).signature()
         self.assertEqual(sig, compile_source(text, {"X": 2, "W": 1}).signature())
         self.assertEqual(sig.symbol, "Gate$W$1$X$2")
-        obj = json.loads(dump_signature(sig, "gate.xdl"))
+        obj = json.loads(dump_signature(sig, "gate.xum"))
         self.assertEqual(obj["inputs"]["a"]["type"], "uint[1]")
         self.assertEqual(obj["outputs"]["y"]["type"], "bit")
         self.assertEqual(obj["constraints"][0]["text"], "W <= 16")
         self.assertNotIn("nodes", obj)
 
     def test_domain_contract(self):
-        src = ROOT / "examples/clocks/level.xdl"
+        src = ROOT / "examples/clocks/level.xum"
         sig = compile_source(src.read_text()).signature()
         obj = json.loads(dump_signature(sig, src))
         self.assertEqual(obj["inputs"]["clk_dst"]["type"], "clock")

@@ -5,8 +5,8 @@ import re
 import shutil
 import subprocess
 
-from xdl_tools.coverage import require
-from xdl_tools.project.manifest import digest
+from xumi_tools.coverage import require
+from xumi_tools.project.manifest import digest
 from ..syntax.verify_rtl import run
 from . import HERE, command, packet, public
 from .collect import changes
@@ -27,12 +27,12 @@ def scope(case, folder):
         source = source.replace(b"clear_line", b"trip_clear")
         source = re.sub(rb"reset trip_clear relative rising\(clk\) min \d+ps max \d+ps",
                         b"reset trip_clear relative rising(clk) min * max *", source)
-        if path.name == "night.xdlt":
+        if path.name == "night.xumt":
             source = re.sub(rb"output alarm relative rising\(clk\) min -\d+ps",
                             b"output alarm relative rising(clk) min *", source)
         return source
 
-    return sorted(p.name for p in (HERE/case).glob("*.xdl*")
+    return sorted(p.name for p in (HERE/case).glob("*.xum*")
                   if unrelated(p) != unrelated(folder/p.name))
 
 
@@ -43,10 +43,10 @@ def sealed(case):
     require(capture["case"] == case and capture["compiler"] == grade["compiler"], case)
     require(capture["changes"] == changes(case, folder) and not scope(case, folder), "scope")
     if case == "A":
-        for path in folder.glob("*.xdl"):
+        for path in folder.glob("*.xum"):
             require(path.read_text().count("fallback") == 2 and "backup" not in path.read_text(),
                     "incomplete port rename")
-    require(grade["answers"] == {p.name: digest(p) for p in folder.glob("*.xdl*")}, "snapshot changed")
+    require(grade["answers"] == {p.name: digest(p) for p in folder.glob("*.xum*")}, "snapshot changed")
     require(capture["diagnostic"] is None and not capture["repair"] and not capture["timeout"]
             and capture["elapsed_ns"] == capture["finished"] - capture["started"]
             and 0 < capture["elapsed_ns"] <= 300*10**9
@@ -57,16 +57,16 @@ def sealed(case):
 
 
 FAULTS = {
-    "A": ("Thermal.xdl", "fallback = mirror", "fallback = live"),
-    "B": ("Dispatch.xdl", "push ? mark : stamp", "present ? mark : stamp"),
-    "C": ("Midpoint.xdl", "bit_at(total, 1)", "bit_at(total, 0)"),
-    "D": ("night.xdlt", "625ps", "620ps"),
+    "A": ("Thermal.xum", "fallback = mirror", "fallback = live"),
+    "B": ("Dispatch.xum", "push ? mark : stamp", "present ? mark : stamp"),
+    "C": ("Midpoint.xum", "bit_at(total, 1)", "bit_at(total, 0)"),
+    "D": ("night.xumt", "625ps", "620ps"),
 }
 
 
 def fault(case, answer, folder):
     folder.mkdir()
-    for file in answer.glob("*.xdl*"):
+    for file in answer.glob("*.xum*"):
         shutil.copyfile(file, folder/file.name)
     name, assignment, replacement = FAULTS[case]
     target = folder/name
@@ -95,7 +95,7 @@ def diagnose(compiler, case, work, mode, data):
         doc = json.loads(run(work, *cmd, "--emit", "timing"))
         row, = [b for b in doc["io_budgets"] if b.get("reset")]
         source, = row["sources"]
-        require(row["active_high"] and source["file"] == mode+".xdlt"
+        require(row["active_high"] and source["file"] == mode+".xumt"
                 and (source["line"], source["column"]) == (3, 5), row)
         return dict(source=source, wrong=data["wrong"])
     (work/"expect.jsonl").write_text("".join(expected(case, mode)))
@@ -117,7 +117,7 @@ def replay(compiler, case, root):
     fault(case, answer, root/"mutated")
     rounds = {}
     for label, source in (("original", HERE/case), ("first", answer), ("fault", root/"mutated")):
-        for file in source.glob("*.xdl*"):
+        for file in source.glob("*.xum*"):
             shutil.copyfile(file, packet_dir/file.name)
         error = public(compiler, case, packet_dir)
         require(error is None, error)

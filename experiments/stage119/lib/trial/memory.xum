@@ -1,0 +1,5 @@
+library memory {
+    export multi_read from "multi_read.xum"
+    private read_copy from "read_copy.xum"
+    private forward_mask from "forward_mask.xum"
+}

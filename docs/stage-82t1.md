@@ -4,7 +4,7 @@
 
 ## 固定的工程
 
-[事前判据](../experiments/stage82t1/README.md)与 [48 脚约束](../experiments/stage82t1/design.pcf)在 `daa641bf` 固定。沿用 [第 82 阶段独立采集题](stage-82capture.md)的两份三文件 XDL，初稿 `f63e14fd` 和修改稿 `42ec68d4`。只增加工程验收脚本，不改原题、参考、编译器、标准库或厂商包。HX1K-TQ144 的 52 和 61 脚分别接采样钟和记录钟。设计没有板级引脚含义。
+[事前判据](../experiments/stage82t1/README.md)与 [48 脚约束](../experiments/stage82t1/design.pcf)在 `daa641bf` 固定。沿用 [第 82 阶段独立采集题](stage-82capture.md)的两份三文件 Xumi，初稿 `f63e14fd` 和修改稿 `42ec68d4`。只增加工程验收脚本，不改原题、参考、编译器、标准库或厂商包。HX1K-TQ144 的 52 和 61 脚分别接采样钟和记录钟。设计没有板级引脚含义。
 
 两版从指定程序重新导出 Verilog，核对三个源文件和第 82 阶段对应输出的摘要。Yosys 用 `synth_ice40` 映射。nextpnr 按相同 PCF 和两个主钟布局布线。逐脚查器件数据库中的位置、方向、有效约束、全局缓冲和 103 个时钟负载。初稿 174 LC，修改稿 178 LC。两版各用 48 个 I/O 和 5 个全局缓冲，72 个采样触发器与 31 个记录触发器。深度 4、宽 13 的异步 FIFO 数据由 52 个触发器保存，没有硬 RAM。
 
@@ -66,16 +66,16 @@
 
 ## 从仓库根复测
 
-离线复核需要 Python 3.11+。完整重建另需 GNU time、Yosys 0.52、Icarus 12.0、nextpnr-ice40 和[第 66 阶段的 IceStorm 工具和数据](stage-66route.md)。设置 `XDL_ICE_ROOT` 指向含 `share/fpga-icestorm` 的前缀，使用非系统前缀时需 bwrap。首轮探索期间默认编译器被其他构建替换，未采用探索结果作为固定程序证据。归档和干净目录重建用 SHA-256 `45262762076ed7edf83254c3781709d6ac3c068b7d2bd9ece5a2adf9944c607c`，前后检查工具身份。正式入口的 `--compare` 比较本轮与归档的全部结果及解压后原始文件，允许另指定待验编译器，程序摘要由调用者另核对。
+离线复核需要 Python 3.11+。完整重建另需 GNU time、Yosys 0.52、Icarus 12.0、nextpnr-ice40 和[第 66 阶段的 IceStorm 工具和数据](stage-66route.md)。设置 `XUMI_ICE_ROOT` 指向含 `share/fpga-icestorm` 的前缀，使用非系统前缀时需 bwrap。首轮探索期间默认编译器被其他构建替换，未采用探索结果作为固定程序证据。归档和干净目录重建用 SHA-256 `45262762076ed7edf83254c3781709d6ac3c068b7d2bd9ece5a2adf9944c607c`，前后检查工具身份。正式入口的 `--compare` 比较本轮与归档的全部结果及解压后原始文件，允许另指定待验编译器，程序摘要由调用者另核对。
 
 ```sh
 set -e
 python3 -m unittest discover -s experiments/stage82t1 -t .
 python3 -m experiments.stage82t1.global_clocks --compare
-xdl=target/release/xdl
+xumi=target/release/xumi
 work="$(mktemp -d)"
-sha256sum "$xdl"
-python3 -m experiments.stage82t1 --compiler "$xdl" --out "$work" --compare
+sha256sum "$xumi"
+python3 -m experiments.stage82t1 --compiler "$xumi" --out "$work" --compare
 python3 -m experiments.stage82t1.global_clocks --routes "$work" --compare
 ```
 

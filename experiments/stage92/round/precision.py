@@ -116,10 +116,10 @@ def exercise(work, exe, root, w, f, n):
     outputs = dict(rounded=w-f+1, inexact=1, limited=n, clipped=1)
     notices = expected_notices(w, f, n)
     flags = ["--library-root", root, "-P", f"W={w}", "-P", f"F={f}", "-P", f"N={n}"]
-    pair = HERE / "Pair.xdl"
+    pair = HERE / "Pair.xum"
     samples = words(w, f, n)
     ideals = [common(word, f, n) for word in samples]
-    observed = interpret(work, [exe, HERE / "Probe.xdl", "--lib", pair, *flags],
+    observed = interpret(work, [exe, HERE / "Probe.xum", "--lib", pair, *flags],
                          outputs, samples, notices)
     profiles = {}
     paths = {}

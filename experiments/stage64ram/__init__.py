@@ -3,7 +3,7 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage64flow import DUT, SOURCES, reference
 
 HERE = Path(__file__).resolve().parent

@@ -16,7 +16,7 @@ def sources(top, generic):
     folder = HERE if generic else HERE / "explicit"
     suffixes = [""] if generic else (["_frame"] if top == "sample_log" else ["_opcode", "_port_id"])
     modules = [top] + [name + suffix for suffix in suffixes for name in ("choose", "capture")]
-    return {name + ".xdl": (folder / (name + ".xdl")).read_text() for name in modules}
+    return {name + ".xum": (folder / (name + ".xum")).read_text() for name in modules}
 
 
 def assert_layouts(artifacts, top):
@@ -63,7 +63,7 @@ def check_edit(work, exe, base, original, delta):
 def faults(work, exe, base, files, original):
     top = base["top"]
     src = files[top]
-    if top == "sample_log.xdl":
+    if top == "sample_log.xum":
         # Lose signedness consistently across the hierarchy, without changing widths.
         overlays = {str(work / key): value.replace("sint[", "uint[")
                     for key, value in files.items() if "sint[" in value}

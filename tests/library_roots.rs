@@ -12,32 +12,32 @@ module Top(in d: bit, out y: bit) {
     drive y = u.y
 }"#;
 const ENTRY: &str =
-    r#"library Data { export Buffer from "Buffer.xdl" private Raw from "Raw.xdl" }"#;
-const LEAF: &str = r#"library Built { export Cell from "Cell.xdl" }"#;
+    r#"library Data { export Buffer from "Buffer.xum" private Raw from "Raw.xum" }"#;
+const LEAF: &str = r#"library Built { export Cell from "Cell.xum" }"#;
 const ROOTS: &[&str] = &["--library-root", "user libs", "--library-root", "generated"];
 const REVERSE: &[&str] = &["--library-root", "generated", "--library-root", "user libs"];
 const PINNED: &[&str] = &[
     "--library",
-    "common.logic=user libs/common/logic.xdl",
+    "common.logic=user libs/common/logic.xum",
     "--library",
-    "provider.cells.basic=generated/provider/cells/basic.xdl",
+    "provider.cells.basic=generated/provider/cells/basic.xum",
 ];
-const MISSING: &str = "user libs/provider/cells/basic.xdl";
-const SELECTED: &str = "generated/provider/cells/basic.xdl";
-const RAW: &str = "user libs/common/Raw.xdl";
+const MISSING: &str = "user libs/provider/cells/basic.xum";
+const SELECTED: &str = "generated/provider/cells/basic.xum";
+const RAW: &str = "user libs/common/Raw.xum";
 
 struct Fixture(PathBuf);
 
 impl Fixture {
     fn new(label: &str) -> Self {
         let p =
-            Self(std::env::temp_dir().join(format!("xdl roots {} {label}", std::process::id())));
+            Self(std::env::temp_dir().join(format!("xumi roots {} {label}", std::process::id())));
         fs::create_dir(&p.0).unwrap();
         for (path, source) in [
-            ("src/Top.xdl", TOP),
-            ("user libs/common/logic.xdl", ENTRY),
+            ("src/Top.xum", TOP),
+            ("user libs/common/logic.xum", ENTRY),
             (
-                "user libs/common/Buffer.xdl",
+                "user libs/common/Buffer.xum",
                 r#"module Buffer(in d: bit, out y: bit) {
                 inst u = Raw(d = d)
                 drive y = u.y
@@ -53,7 +53,7 @@ module Raw(in d: bit, out y: bit) {
             ),
             (SELECTED, LEAF),
             (
-                "generated/provider/cells/Cell.xdl",
+                "generated/provider/cells/Cell.xum",
                 "module Cell(in d: bit, out y: bit) { drive y = !d }",
             ),
             (
@@ -62,12 +62,12 @@ module Raw(in d: bit, out y: bit) {
 {"inputs":{"d":1},"expect":{"y":0}}"#,
             ),
             // No implicit current / importing directory or basename fallback.
-            ("xdl.toml", "broken"),
-            ("common/logic.xdl", "broken"),
-            ("src/common/logic.xdl", "broken"),
-            ("user libs/common/provider/cells/basic.xdl", "broken"),
-            ("user libs/provider/cells/basic/index.xdl", "broken"),
-            ("user libs/basic.xdl", "broken"),
+            ("xumi.toml", "broken"),
+            ("common/logic.xum", "broken"),
+            ("src/common/logic.xum", "broken"),
+            ("user libs/common/provider/cells/basic.xum", "broken"),
+            ("user libs/provider/cells/basic/index.xum", "broken"),
+            ("user libs/basic.xum", "broken"),
         ] {
             p.write(path, source);
         }
@@ -81,10 +81,10 @@ module Raw(in d: bit, out y: bit) {
     }
 
     fn cmd(&self, args: &[&str]) -> Command {
-        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xdl"));
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xumi"));
         cmd.env_clear()
             .current_dir(&self.0)
-            .arg("src/Top.xdl")
+            .arg("src/Top.xum")
             .args(args);
         cmd
     }
@@ -144,20 +144,20 @@ fn paths_for_nested_aliases_match_file_bindings_across_outputs() {
     assert_eq!(rows[0]["after"]["y"], 1);
     assert_eq!(rows[1]["after"]["y"], 0);
     assert_eq!(rows[2]["checked"], 2);
-    p.write("src/Top.xdl", &TOP.replace("M.Buffer", "M.Raw"));
+    p.write("src/Top.xum", &TOP.replace("M.Buffer", "M.Raw"));
     p.fails(ROOTS, &["E_VISIBILITY", "Raw"]);
 }
 
 #[test]
 fn missing_ambiguous_and_pinned_bindings_are_distinct() {
     let p = Fixture::new("choice");
-    p.fails(&[], &["E_IMPORT", "src/Top.xdl:1:8", "common.logic"]);
+    p.fails(&[], &["E_IMPORT", "src/Top.xum:1:8", "common.logic"]);
     let fallback = p.emit(ROOTS, "sv");
     fs::remove_file(p.0.join(SELECTED)).unwrap();
     let absent = [
         "E_IMPORT",
         "provider.cells.basic",
-        "Raw.xdl:1:8",
+        "Raw.xum:1:8",
         MISSING,
         SELECTED,
     ];
@@ -168,13 +168,13 @@ fn missing_ambiguous_and_pinned_bindings_are_distinct() {
     // Even byte-identical indices in different directories can have different members.
     p.write(MISSING, LEAF);
     p.write(
-        "user libs/provider/cells/Cell.xdl",
+        "user libs/provider/cells/Cell.xum",
         "module Cell(in d: bit, out y: bit) { drive y = d }",
     );
     let conflict = [
         "E_LIBRARY",
         "provider.cells.basic",
-        "Raw.xdl:1:8",
+        "Raw.xum:1:8",
         MISSING,
         SELECTED,
     ];
@@ -199,7 +199,7 @@ fn roots_are_explicit_lexical_paths_and_errors_do_not_trigger_fallback() {
     assert_eq!(p.emit(&repeated, "sv"), expected);
     // A directory masquerading as an index is not an absent candidate.
     fs::create_dir(p.0.join(MISSING)).unwrap();
-    p.fails(ROOTS, &[MISSING, "Raw.xdl:1:8"]);
+    p.fails(ROOTS, &[MISSING, "Raw.xum:1:8"]);
     // A pinned key requires no candidate probes.
     assert_eq!(p.emit(&[ROOTS, &PINNED[2..]].concat(), "sv"), expected);
 }
@@ -222,7 +222,7 @@ fn outputs_cannot_replace_inputs_or_create_a_second_candidate() {
     #[cfg(unix)]
     {
         std::os::unix::fs::symlink("user libs/provider/cells", p.0.join("link")).unwrap();
-        p.fails(&[ROOTS, &["-o", "link/basic.xdl"]].concat(), &["candidate"]);
+        p.fails(&[ROOTS, &["-o", "link/basic.xum"]].concat(), &["candidate"]);
         assert!(!p.0.join(MISSING).exists());
     }
     let out = p
@@ -322,19 +322,19 @@ impl Fixture {
 fn protect_missing_root_and_every_probed_library_directory() {
     let p = Fixture::new("missing-directory");
     let roots = [ROOTS, &["--library-root", "obj"]].concat();
-    p.blocked(&roots, "obj", "obj/common/logic.xdl");
+    p.blocked(&roots, "obj", "obj/common/logic.xum");
     fs::create_dir(p.0.join("obj")).unwrap();
-    p.blocked(&roots, "obj/common", "obj/common/logic.xdl");
-    p.blocked(&roots, "obj/provider", "obj/provider/cells/basic.xdl");
+    p.blocked(&roots, "obj/common", "obj/common/logic.xum");
+    p.blocked(&roots, "obj/provider", "obj/provider/cells/basic.xum");
     fs::create_dir(p.0.join("obj/provider")).unwrap();
-    p.blocked(&roots, "obj/provider/cells", "obj/provider/cells/basic.xdl");
+    p.blocked(&roots, "obj/provider/cells", "obj/provider/cells/basic.xum");
 
     p.repeatable(&roots, "obj/common.out");
     p.repeatable(&roots, "obj/provider/cells2");
     // An exact binding bypasses this key's probes without disabling transitive ones.
     let exact = [&roots[..], &PINNED[..2]].concat();
     p.repeatable(&exact, "obj/common");
-    p.blocked(&exact, "obj/provider/cells", "obj/provider/cells/basic.xdl");
+    p.blocked(&exact, "obj/provider/cells", "obj/provider/cells/basic.xum");
 }
 
 #[cfg(unix)]
@@ -345,11 +345,11 @@ fn protect_physical_directory_aliases_without_lexical_false_positives() {
     let roots = [ROOTS, &["--library-root", "obj"]].concat();
     fs::create_dir(p.0.join("obj")).unwrap();
     symlink("obj", p.0.join("alias")).unwrap();
-    p.blocked(&roots, "alias/common", "obj/common/logic.xdl");
+    p.blocked(&roots, "alias/common", "obj/common/logic.xum");
 
     fs::create_dir_all(p.0.join("obj/sub")).unwrap();
     symlink("obj/sub", p.0.join("via")).unwrap();
-    p.blocked(&roots, "via/../common", "obj/common/logic.xdl");
+    p.blocked(&roots, "via/../common", "obj/common/logic.xum");
     fs::create_dir_all(p.0.join("safe/sub")).unwrap();
     symlink("../safe/sub", p.0.join("obj/via")).unwrap();
     p.repeatable(&roots, "obj/via/../common");
@@ -366,8 +366,8 @@ fn protect_missing_targets_of_intermediate_directory_symlinks() {
     fs::create_dir(p.0.join("obj")).unwrap();
     symlink("../redirect/path", p.0.join("obj/common")).unwrap();
     symlink(p.0.join("absent/parent"), p.0.join("redirect")).unwrap();
-    p.blocked(&roots, "absent", "obj/common/logic.xdl");
+    p.blocked(&roots, "absent", "obj/common/logic.xum");
     fs::create_dir(p.0.join("absent")).unwrap();
-    p.blocked(&roots, "absent/parent", "obj/common/logic.xdl");
+    p.blocked(&roots, "absent/parent", "obj/common/logic.xum");
     p.repeatable(&roots, "absent/parent.out");
 }

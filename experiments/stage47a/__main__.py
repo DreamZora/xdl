@@ -37,8 +37,8 @@ def hardware(work, design, rows, fmt, text, model):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/p43/default/release/xdl"))
-    parser.add_argument("--jit", type=Path, default=Path("target/p43/jit/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/p43/default/release/xumi"))
+    parser.add_argument("--jit", type=Path, default=Path("target/p43/jit/release/xumi"))
     parser.add_argument("--compare", action="store_true")
     parser.add_argument("--jobs", type=int, default=3)
     args = parser.parse_args()

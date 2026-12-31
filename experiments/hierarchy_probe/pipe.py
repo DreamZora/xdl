@@ -1,4 +1,4 @@
-"""Require both XDL wiring orders, the two independent oracles and loop rejection."""
+"""Require both Xumi wiring orders, the two independent oracles and loop rejection."""
 import argparse
 from hashlib import sha256
 import json
@@ -63,7 +63,7 @@ def rtl(work, top, text, target, rows):
 
 def order(work, binary, name, text, case):
     (work / name).write_text(text)
-    cmd = [binary, name, "--lib", "Fifo2.xdl"]
+    cmd = [binary, name, "--lib", "Fifo2.xum"]
     graph = json.loads(success(invoke(work, cmd, "--emit", "ir")))
     check_hierarchy(graph["definitions"], EXPECTED)
     trace = success(invoke(work, cmd, "--sim", "vectors.jsonl"))
@@ -82,21 +82,21 @@ def probe(work, binary):
     if vectors_text(case).encode() != vectors:
         raise ValueError("frozen pipeline vectors drifted")
     (work / "vectors.jsonl").write_bytes(vectors)
-    (work / "Fifo2.xdl").write_bytes((ROOT / "examples/fifo2/next.xdl").read_bytes())
-    fifo = success(invoke(work, [binary, "Fifo2.xdl"], "--emit", "v"))
+    (work / "Fifo2.xum").write_bytes((ROOT / "examples/fifo2/next.xum").read_bytes())
+    fifo = success(invoke(work, [binary, "Fifo2.xum"], "--emit", "v"))
     chain = fifo + "\n" + (HERE / "Chain.v").read_text()
     report = dict(compiler_sha256=identity, vectors_sha256=sha256(vectors).hexdigest(),
                   iverilog=run(work, "iverilog", "-V").splitlines()[0],
                   yosys=run(work, "yosys", "-V").strip(),
                   reference=rtl(work, "Chain", chain, "v", case.vectors))
 
-    source = (HERE / "Pipe.xdl").read_text()
+    source = (HERE / "Pipe.xum").read_text()
     a, b = [s for s in source.splitlines(keepends=True) if s.lstrip().startswith("inst ")]
-    for name, text in (("Pipe.xdl", source), ("Reversed.xdl", edit(source, a + b, b + a))):
+    for name, text in (("Pipe.xum", source), ("Reversed.xum", edit(source, a + b, b + a))):
         report[name] = order(work, binary, name, text, case)
 
-    (work / "NoBack.xdl").write_text(edit(source, "b.ready_in", "1"))
-    command = [binary, "NoBack.xdl", "--lib", "Fifo2.xdl"]
+    (work / "NoBack.xum").write_text(edit(source, "b.ready_in", "1"))
+    command = [binary, "NoBack.xum", "--lib", "Fifo2.xum"]
     write_dut(work, success(invoke(work, command, "--emit", "v")), "v")
     report["lost_backpressure"] = handshakes(work, "Pipe", "v", broken=True)
     report["pure_loop"] = pure_loop(work, binary)

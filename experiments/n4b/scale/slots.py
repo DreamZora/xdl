@@ -32,7 +32,7 @@ def layers(w, compiler, n):
 
 def main():
     cli = argparse.ArgumentParser()
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--quick", action="store_true")
     cli.add_argument("--json", type=Path, required=True)
     args = cli.parse_args()

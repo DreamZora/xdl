@@ -2,7 +2,7 @@
 from collections import Counter
 import json
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage53db.audit import verify
 from ..stage53db.library import TIMING, pinned
 from ..syntax.verify_rtl import run

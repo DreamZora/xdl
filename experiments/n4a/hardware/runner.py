@@ -56,7 +56,7 @@ def save(path, value):
 
 def run(profiles, setup, archive):
     parser = ArgumentParser()
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--target", choices=TARGETS)
     parser.add_argument("--jobs", type=int, choices=range(1, 5), default=1)
     parser.add_argument("--per-bit-enables", action="store_true",
@@ -85,7 +85,7 @@ def run(profiles, setup, archive):
     costs = {}
     for profile in profiles:
         prepare, inspect = setup(profile)
-        with TemporaryDirectory(prefix=f"xdl-{profile}-") as tmp:
+        with TemporaryDirectory(prefix=f"xumi-{profile}-") as tmp:
             record, costs[profile] = verify(Path(tmp), compiler, prepare, inspect, options.jobs, targets,
                                             guard=not options.per_bit_enables)
             data["profiles"][profile] = record

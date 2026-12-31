@@ -1,8 +1,8 @@
 //! Structural counts on the expanded graph, before any synthesis or retiming.
 use serde_json::{json, Map, Value};
 use std::collections::{HashMap, HashSet};
-use xdl::ir::{Bin, Design, Edge, Id, Op, ReadMode, ResetMode, Role, Signal};
-use xdl::project::Build;
+use xumi::ir::{Bin, Design, Edge, Id, Op, ReadMode, ResetMode, Role, Signal};
+use xumi::project::Build;
 
 // Literal operands impose no stage constraint. Every nonconstant input of a
 // join, including a mux select, must have crossed the same number of edges.
@@ -140,7 +140,7 @@ fn paths(d: &Design) -> (usize, usize, Map<String, Value>) {
     (ops, depths.into_iter().max().unwrap_or(0), outputs)
 }
 
-pub(super) fn analyze(build: &Build) -> xdl::Result<Value> {
+pub(super) fn analyze(build: &Build) -> xumi::Result<Value> {
     // Apply the same expansion limits as simulation before counting call sites.
     let d = build.simulation_design()?;
     let mut instances = HashMap::new();

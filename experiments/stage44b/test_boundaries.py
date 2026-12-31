@@ -8,17 +8,17 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase, skipUnless
 
 HERE = Path(__file__).resolve().parent
-XDL = Path(os.environ.get("XDL_COMPILER", "target/release/xdl")).resolve()
+XUMI = Path(os.environ.get("XUMI_COMPILER", "target/release/xumi")).resolve()
 
 
-@skipUnless(XDL.is_file(), "requires the built Rust binary")
+@skipUnless(XUMI.is_file(), "requires the built Rust binary")
 class Boundaries(TestCase):
     def test_known_signal_in_parameter_and_width(self):
         for src, extra, loc, message in (
-            ("Parent.xdl", ("--lib", "Leaf.xdl"), "3:31", "at Parent.u"),
-            ("ClockWidth.xdl", (), "6:24", "in ClockWidth"),
+            ("Parent.xum", ("--lib", "Leaf.xum"), "3:31", "at Parent.u"),
+            ("ClockWidth.xum", (), "6:24", "in ClockWidth"),
         ):
-            result = run([XDL, src, *extra, "--emit", "ir"], cwd=HERE,
+            result = run([XUMI, src, *extra, "--emit", "ir"], cwd=HERE,
                          text=True, capture_output=True, timeout=10)
             self.assertEqual((result.returncode, result.stdout), (1, ""))
             self.assertIn(f"{src}:{loc}: E_CONST:", result.stderr)
@@ -33,7 +33,7 @@ class Boundaries(TestCase):
 
             for fmt in ("sv", "v", "rtlil", "gates"):
                 with self.subTest(backend=fmt):
-                    invoke(XDL, HERE/"Condition.xdl", "--emit", fmt, "-o", fmt)
+                    invoke(XUMI, HERE/"Condition.xum", "--emit", fmt, "-o", fmt)
                     source = fmt
                     if fmt in {"rtlil", "gates"}:
                         invoke("yosys", "-qp", f"read_rtlil {fmt}; check -assert; write_verilog -noattr raw.v")

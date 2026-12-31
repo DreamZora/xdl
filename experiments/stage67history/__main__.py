@@ -5,8 +5,8 @@ import json
 from pathlib import Path
 import shutil
 
-from xdl_tools.coverage import require
-from xdl_tools.project.manifest import digest
+from xumi_tools.coverage import require
+from xumi_tools.project.manifest import digest
 from ..syntax.verify_rtl import run
 from . import (CLOCKS, HERE, INPUTS, NUMBERS, OUTPUTS, SOURCE, STATE,
                account, check_prefix, compare, trials, witness)

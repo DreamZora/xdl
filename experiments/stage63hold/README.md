@@ -1,6 +1,6 @@
 # 63h　同步复位接口预算的独立保留工程
 
-按[第三轮](../../docs/circuit-validation.md#四轮验证与收录条件)登记故障记录和异域指示。工程以普通 XDL 表达，接收端需要看到稳定的故障状态。比较目标包场景中的显式预算与冻结候选。验收包含顶层预算的精确值、绑定和位置、交付时的完整覆盖、物理路径、错误诊断、四种硬件输出与独立数字预期。功能、资源与器件时序分别判断。
+按[第三轮](../../docs/circuit-validation.md#四轮验证与收录条件)登记故障记录和异域指示。工程以普通 Xumi 表达，接收端需要看到稳定的故障状态。比较目标包场景中的显式预算与冻结候选。验收包含顶层预算的精确值、绑定和位置、交付时的完整覆盖、物理路径、错误诊断、四种硬件输出与独立数字预期。功能、资源与器件时序分别判断。
 
 候选实现冻结前，独立执行者在仓库外保留详细合同、独立模型、两份工程源文件、场景和约束。对六份材料依次用 GNU `sha256sum` 生成清单。清单本身的 SHA-256 为 `950905d3a76ac2d3ac32d45024c877b9e02fe02bef320618504a08ad0c621240`。采用协作信息隔离，无系统级保密保证。
 
@@ -8,9 +8,9 @@
 
 ## 解封与首次编译
 
-预注册 `656843ce`。语言候选冻结于 `1831db4e`，配套扩展包 `ihp.sg13g2 1.2.0` 冻结于 `5117da4d`。在 `dc6f7479` 解封后核对了六份材料的[摘要](SHA256SUMS)。迁移只将 [fixture.toml](fixture.toml) 的复位到达时间移到 [resets.xdlt](resets.xdlt)，改以皮秒书写。[relation.toml](relation.toml) 继续给出时钟相位前提。首稿 `1abe383d` 的[第一次编译](first.json)在 `d7aa29e3` 归档，退出码为 0，无诊断。未调整候选或例题。
+预注册 `656843ce`。语言候选冻结于 `1831db4e`，配套扩展包 `ihp.sg13g2 1.2.0` 冻结于 `5117da4d`。在 `dc6f7479` 解封后核对了六份材料的[摘要](SHA256SUMS)。迁移只将 [fixture.toml](fixture.toml) 的复位到达时间移到 [resets.xumt](resets.xumt)，改以皮秒书写。[relation.toml](relation.toml) 继续给出时钟相位前提。首稿 `1abe383d` 的[第一次编译](first.json)在 `d7aa29e3` 归档，退出码为 0，无诊断。未调整候选或例题。
 
-[故障锁存和异域指示](contract.md)把所有状态放在子模块 [Indicator](Indicator.xdl) 内。[顶层](FaultLog.xdl)仅转接和重命名时钟、复位与信号。主钟均为 80 MHz。硬件电平经过两级同步，短暂电平可能被漏采，工程不承诺无损事件传输。
+[故障锁存和异域指示](contract.md)把所有状态放在子模块 [Indicator](Indicator.xum) 内。[顶层](FaultLog.xum)仅转接和重命名时钟、复位与信号。主钟均为 80 MHz。硬件电平经过两级同步，短暂电平可能被漏采，工程不承诺无损事件传输。
 
 | 顶层端口 | 子端口 | 预算范围（ns） | 复位有效电平 | 受控状态位 |
 | --- | --- | --- | --- | ---: |
@@ -32,7 +32,7 @@
 (cd experiments/stage63hold && sha256sum -c SHA256SUMS)
 python3 -m unittest discover -s experiments/stage63hold -t .
 work=$(mktemp -d)
-cargo build --locked --release --bin xdl --features experimental-reset-budgets --target-dir "$work/bin"
-python3 -m experiments.stage63hold --compiler "$work/bin/release/xdl" \
-    --liberty "$XDL_LIBERTY" --out "$work/results" --compare
+cargo build --locked --release --bin xumi --features experimental-reset-budgets --target-dir "$work/bin"
+python3 -m experiments.stage63hold --compiler "$work/bin/release/xumi" \
+    --liberty "$XUMI_LIBERTY" --out "$work/results" --compare
 ```

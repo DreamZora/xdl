@@ -5,6 +5,7 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.holdout import submitted
 from experiments.stage78lang import require
 from experiments.stage92.mask.clients import edit
 from experiments.stage96.runner import EMIT, equal
@@ -30,7 +31,7 @@ def compare(run, work, top, configs, oracle, engine, exports):
         cases.append((inputs, outputs, rows))
         path = f"{top}-{len(cases)}.jsonl"
         write_rows(work, rows, path)
-        reqs.append(dict(version=1, top=f"{top}.xdl", params=params, engine=engine,
+        reqs.append(dict(version=1, top=f"{top}.xum", params=params, engine=engine,
                          sim=path, emit=EMIT if exports else ["ir"]))
     # Rebuild with different widths, then undo and require a plan hit on unchanged input.
     replies = session(run, reqs + [reqs[0], reqs[0]])
@@ -89,8 +90,8 @@ def disambiguate(run, work, req, good, source):
         row["expect"].update(flow=int.from_bytes(bytes(samples), "little"),
                              total=amount, flow_low=amount % 32)
     write_rows(work, rows, "unity.jsonl")
-    request = dict(req, overlays={"/case/calibrate.xdl": explicit})
-    repair = dict(req, overlays={"/case/calibrate.xdl": fixed}, sim="unity.jsonl")
+    request = dict(req, overlays={"/case/calibrate.xum": explicit})
+    repair = dict(req, overlays={"/case/calibrate.xum": fixed}, sim="unity.jsonl")
     every, partial, restored = session(run, [request, repair, req])
     require(every["ok"] and every["trace"] == good["trace"], "explicit specialization")
     ref = expected(rows)
@@ -131,22 +132,22 @@ def rejected(run, req, good, changes):
 
 
 def answer(work, run, arm, engine, exports, starter, public_request):
-    folder = HERE / "answers" / arm
+    folder = submitted(HERE / "answers") / arm
     elapsed = int((folder / "end").read_text()) - int((folder / "start").read_text())
     require(0 < elapsed <= 900_000_000_000, elapsed)
-    source = (folder / "window.xdl").read_text()
+    source = (folder / "window.xum").read_text()
     equal(source.partition("{")[0], starter.partition("{")[0], "port signature")
     for spelling in ("type(int)", "array_map(", "array_reduce("):
         equal(source.count(spelling), starter.count(spelling), spelling)
     saved = [json.loads(row) for row in (folder / "public.log").read_text().splitlines()]
     equal(saved, expected(window(public=True)[2]), "saved draft")
-    changed = dict(public_request, overlays={"/case/window.xdl": source})
+    changed = dict(public_request, overlays={"/case/window.xum": source})
     before, after = session(run, [public_request, changed], 1)
     equal(before["diagnostic"]["code"], "E_MISMATCH", "old behavior")
     public_trace = expected(window(public=True)[2])
     public_trace[-1]["engine"] = engine
     equal(after["trace"], public_trace, "published answer")
-    (work / "window.xdl").write_text(source)
+    (work / "window.xum").write_text(source)
     reports, req, good = compare(run, work, "window", WINDOWS, window, engine, exports)
     unsigned = edit(source, "out total_s: sint[S]", "out total_s: uint[S]")
     fault = rejected(run, req, good, {"wrong_sign": (unsigned, "E_TYPE")})
@@ -162,17 +163,17 @@ def check(work, exe, arm, engine, exports, baseline):
         require(proc.returncode == status and not proc.stderr, (proc.returncode, proc.stderr[:500]))
         return proc.stdout
 
-    source = (HERE / arm / "calibrate.xdl").read_text()
-    (work / "calibrate.xdl").write_text(source)
+    source = (HERE / arm / "calibrate.xum").read_text()
+    (work / "calibrate.xum").write_text(source)
     versions, req, first = compare(run, work, "calibrate", METERS, meters, engine, exports)
     errors = rejected(run, req, first, faults(source, arm))
     if arm == "generic":
         disambiguate(run, work, req, first, source)
-    starter = (HERE / "edit" / arm / "window.xdl").read_text()
-    (work / "window.xdl").write_text(starter)
+    starter = (HERE / "edit" / arm / "window.xum").read_text()
+    (work / "window.xum").write_text(starter)
     original, _, _ = compare(run, work, "window", WINDOWS,
                               lambda *args: window(*args, corrected=False), engine, False)
-    req = dict(version=1, top="window.xdl", sim="public.jsonl", engine=engine)
+    req = dict(version=1, top="window.xum", sim="public.jsonl", engine=engine)
     (work / req["sim"]).write_bytes((HERE / "edit" / req["sim"]).read_bytes())
     rejected_start, = session(run, [req], 1)
     diag = rejected_start["diagnostic"]

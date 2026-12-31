@@ -27,13 +27,13 @@
 | `zero_count` | 72 / 19 | 全零时首尾结果均为 W。64 位树同时求两个端点；只需一端时比较专用写法 |
 | `reduce` | 30 / 5 | 同时求任一位、全一和奇偶性。奇偶使用 64 位树。只看零值时优先直接比较 |
 
-[五路中断](../experiments/stage97/components/coding/priority.xdl)先屏蔽未使能请求，再选最低置位送独热编码。1,024 组同时检查获选路、冲突、有效位和位置。错删屏蔽时第 33 组有效位误报。[组合检查](measurements/stage-97/components/projects.json)在 1、5、8、17、64 位共 2,666 组输入分别核对二进制和格雷码双向变换、译码与编码、位统计；含多热、全零和非整宽。两套库均通过解释器、ORC、双 RTL 和两级 RTLIL 综合前后。未以组合题代替各项独立修改。
+[五路中断](../experiments/stage97/components/coding/priority.xum)先屏蔽未使能请求，再选最低置位送独热编码。1,024 组同时检查获选路、冲突、有效位和位置。错删屏蔽时第 33 组有效位误报。[组合检查](measurements/stage-97/components/projects.json)在 1、5、8、17、64 位共 2,666 组输入分别核对二进制和格雷码双向变换、译码与编码、位统计；含多热、全零和非整宽。两套库均通过解释器、ORC、双 RTL 和两级 RTLIL 综合前后。未以组合题代替各项独立修改。
 
 ## F54 选择与译码的四轮证据
 
 ### 1　缩放与部分未知下标
 
-原结构固定展开四级选字、六级译码，17 路和 65 路分别报 `E_CONSTRAINT`。新[选字](../experiments/stage97/components/lib/trial/mux.xdl)每个下标位对应一层条件移位，移动整字；[译码](../experiments/stage97/components/lib/trial/one_hot_decode.xdl)从最低位置一开始左移。两者只生成 `bits(N - 1)` 层。[私有查界](../experiments/stage97/components/lib/trial/index_valid.xdl)按位判断上界。N=1 仍有一位下标。所有正整数参数都可提交，仍受通用展开和位宽资源限制。`@verified` 仅声明部分实测点，N=18 选字可生成签名并提示 `N_UNVERIFIED_PARAMS`。初稿将距离命名为保留字 `step`，收到 `E_NAME` 后改名 `distance`。
+原结构固定展开四级选字、六级译码，17 路和 65 路分别报 `E_CONSTRAINT`。新[选字](../experiments/stage97/components/lib/trial/mux.xum)每个下标位对应一层条件移位，移动整字；[译码](../experiments/stage97/components/lib/trial/one_hot_decode.xum)从最低位置一开始左移。两者只生成 `bits(N - 1)` 层。[私有查界](../experiments/stage97/components/lib/trial/index_valid.xum)按位判断上界。N=1 仍有一位下标。所有正整数参数都可提交，仍受通用展开和位宽资源限制。`@verified` 仅声明部分实测点，N=18 选字可生成签名并提示 `N_UNVERIFIED_PARAMS`。初稿将距离命名为保留字 `step`，收到 `E_NAME` 后改名 `distance`。
 
 [冻结结果](measurements/stage-97/components/select.json) `285609ab` 覆盖 91 档、47,469 行，其中 43,285 行含未知位。每个下标逐位枚举二态补全，检查解释器、双 RTL 与两级 RTLIL 综合前后。三路 `0X` 合法，`1X` 未定，`11` 越界。零参数、缺根和访问私有成员被拒。交换下标在第 2 项、强制有效在第 4 项均有首差并恢复。已知输入为 4,184 行；ORC 通过 88 档的 3,868 行，16×65、3×65 和 129 路译码因真实位宽超 128 拒绝。16×8 路径不再产生 136 位中间量，最宽 128 位，恢复 ORC 执行。
 
@@ -47,7 +47,7 @@
 | CORDIC 双 RTL、字级 | 1,161 / 30 | 1,148 / 26 | 1,156 / 30 | 1,142 / 26 | 1,143 / 26 |
 | CORDIC 门级 | 903 / 34 | 887 / 31 | 898 / 34 | 881 / 31 | 882 / 31 |
 
-Lane32 无状态，CORDIC 保持 74 位状态。新树先按低位移字节，另一实例先按高位选半字，两个独立选择器不能共享高半字选择，综合后的单比特多路器从 290 增到 306。[先选半字再选其中一个字节](../experiments/stage97/components/coding/Lane32.xdl)显式共享第一级，四格式均回到 311 / 9。第二级接错位时第 82 组 load 从 0 变 1，[恢复后通过](measurements/stage-97/components/coding.json)。同一份原始向量未重复算独立用途。CORDIC 的联合实现比旧库多一个单元，比手写少 18 个双 RTL 通用单元，最长路径均未增加。
+Lane32 无状态，CORDIC 保持 74 位状态。新树先按低位移字节，另一实例先按高位选半字，两个独立选择器不能共享高半字选择，综合后的单比特多路器从 290 增到 306。[先选半字再选其中一个字节](../experiments/stage97/components/coding/Lane32.xum)显式共享第一级，四格式均回到 311 / 9。第二级接错位时第 82 组 load 从 0 变 1，[恢复后通过](measurements/stage-97/components/coding.json)。同一份原始向量未重复算独立用途。CORDIC 的联合实现比旧库多一个单元，比手写少 18 个双 RTL 通用单元，最长路径均未增加。
 
 ### 3　封存的盲文编辑器
 
@@ -76,11 +76,11 @@ Lane32 无状态，CORDIC 保持 74 位状态。新树先按低位移字节，�
 ```sh
 set -e
 d=experiments/stage97/components
-target/release/xdl "$d/coding/Lane32.xdl" --library-root "$d/lib" --emit sv
+target/release/xumi "$d/coding/Lane32.xum" --library-root "$d/lib" --emit sv
 python3 -m experiments.stage97.components.defaults > target/stage97-defaults.json
 for test in select projects coding hold edit; do
-  python3 -m "experiments.stage97.components.$test" --compiler target/release/xdl \
-    --jit target/stage92/finalorc/release/xdl > "target/stage97-$test.json"
+  python3 -m "experiments.stage97.components.$test" --compiler target/release/xumi \
+    --jit target/stage92/finalorc/release/xumi > "target/stage97-$test.json"
 done
 ```
 

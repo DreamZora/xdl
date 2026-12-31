@@ -9,7 +9,7 @@ from time import monotonic_ns
 from ..stage13.hardware import logic
 
 
-FILES = {"xdl": "Trial.xdl", "chisel": "chisel.scala",
+FILES = {"xumi": "Trial.xum", "chisel": "chisel.scala",
          "spinal": "spinal.scala", "veryl": "Trial.veryl"}
 
 PLUGINS = {"chisel": "chisel-plugin_2.13.18-7.17.0.jar",
@@ -30,7 +30,7 @@ def read_file(path):
     return path.read_bytes()
 
 
-def tools(xdl, cache):
+def tools(xumi, cache):
     def exe(name):
         path = shutil.which(name)
         if path is None:
@@ -38,7 +38,7 @@ def tools(xdl, cache):
         return Path(path).resolve()
 
     ivl = exe("iverilog").parents[1] / "lib/x86_64-linux-gnu/ivl"
-    paths = {"/xdl": xdl, "/jdk": exe("java").parents[1],
+    paths = {"/xumi": xumi, "/jdk": exe("java").parents[1],
              "/chisel": cache / "chisel/lib", "/firtool": cache / "chisel/bin/firtool",
              "/spinal": cache / "spinal/jars", "/veryl": cache / "veryl/bin/veryl",
              "/eda/bin/iverilog": exe("iverilog"), "/eda/bin/vvp": exe("vvp"),
@@ -123,9 +123,9 @@ def emit(paths, lang, source, cases, log):
             name = FILES[lang]
             (work / name).write_bytes(source)
             values = [f"{k}={str(v).lower()}" for k, v in case["params"].items()]
-            if lang == "xdl":
+            if lang == "xumi":
                 args = [part for value in values for part in ("-P", value)]
-                results.append(box.run("/xdl", name, *args, "--emit", "sv"))
+                results.append(box.run("/xumi", name, *args, "--emit", "sv"))
             else:
                 (work / "Veryl.toml").write_text(
                     '[project]\nname = "paired"\nversion = "0.1.0"\n'

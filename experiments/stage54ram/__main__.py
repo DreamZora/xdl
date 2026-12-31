@@ -17,7 +17,7 @@ from .io import io_cases
 def map_design(args, root, ref):
     prepare(root, 256, manual=True)
     (root/"oracle.log").write_text(base(256)[1])
-    common = ["Ram.xdl", "--compiler", args.compiler, "--image", "DATA=data.hex"]
+    common = ["Ram.xum", "--compiler", args.compiler, "--image", "DATA=data.hex"]
     rows = {}
     for name, options in [("ram-hard", []), ("ram-logic", ["--logic"])]:
         cmd = ["ice40.ram:map", *common, "--out", name, *options]
@@ -45,7 +45,7 @@ def map_design(args, root, ref):
     for case, message in (("256_forward_sv", "unsupported ram read_new [16, 256]"),
                           ("512_manual_sv", "unsupported ram read_old [16, 512]")):
         folder = args.build/case
-        errors[case] = execute(root, "ice40.ram:map", folder/"Ram.xdl", "--image",
+        errors[case] = execute(root, "ice40.ram:map", folder/"Ram.xum", "--image",
                                f"DATA={folder/'data.hex'}", "--compiler", args.compiler,
                                "--out", "unused", code=1, error=message)
     require(not (root/"unused").exists(), "wrong target published")

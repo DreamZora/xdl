@@ -1,0 +1,14 @@
+version = 1
+top = "Slow"
+source = "Slow.xum"
+tests = { start = "reference.jsonl" }
+
+# Check the two ends of double.toml independently of the PLL model.
+[[config]]
+name = "source"
+
+[[config]]
+name = "sink"
+top = "Delay"
+source = "Delay.xum"
+tests = { latency = "pulse.jsonl" }

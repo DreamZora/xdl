@@ -9,7 +9,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from xdl_tools.project.manifest import digest, encoded
+from xumi_tools.project.manifest import digest, encoded
 from ..stage33b.__main__ import run
 from ..stage36a.audit import elaborated, memory
 from ..stage39b.shared import prepare, check, require
@@ -21,7 +21,7 @@ MULT = HERE.parent/"stage51timing"
 
 
 def invoke(work, *args, failure=None):
-    cmd = [sys.executable, "-m", "xdl_tools.mapping", *args]
+    cmd = [sys.executable, "-m", "xumi_tools.mapping", *args]
     proc = subprocess.run(cmd, cwd=work, env=dict(os.environ, PYTHONPATH=str(HERE.parents[1])),
                           timeout=240, capture_output=True, text=True)
     if failure:
@@ -33,7 +33,7 @@ def invoke(work, *args, failure=None):
 
 
 def command(work, exe, name, kind):
-    source = "Ram.xdl" if kind == "ram" else "Product.xdl"
+    source = "Ram.xum" if kind == "ram" else "Product.xum"
     profile = "hx1k.toml" if kind == "ram" else "up5k.toml"
     shutil.copyfile(HERE/profile, work/profile)
     params = ["--image", "DATA=data.hex"] if kind == "ram" else []
@@ -59,7 +59,7 @@ def trial(work, exe, model, op, hard):
     if ram:
         prepare(work, 256, manual=True)
     else:
-        (work/"Product.xdl").write_text((MULT/"Product.xdl").read_text().replace("umul(", op+"("))
+        (work/"Product.xum").write_text((MULT/"Product.xum").read_text().replace("umul(", op+"("))
         (work/"expected.hex").write_text(vectors(op == "smul"))
         shutil.copyfile(MULT/"bench.sv", work/"bench.sv")
     cmd = command(work, exe, "build", kind) + (["--require", kind] if hard else ["--logic"])
@@ -72,7 +72,7 @@ def trial(work, exe, model, op, hard):
     fmt = "rtlil" if hard else "gates"
     cli = run(work, exe, *cmd[:cmd.index("--compiler")], "--emit", fmt)
     require(report["backend"] == fmt and (out/"design.il").read_text() == cli,
-            "changed XDL output")
+            "changed Xumi output")
     counts = report["cells"]
     primitive = "SB_RAM40_4K" if ram else "SB_MAC16"
     require(counts.get(primitive, 0) == int(hard), f"lost {kind} or wrong control")
@@ -136,8 +136,8 @@ def failures(work, exe):
     cmd = command(d, exe, "reject", "product")
     results["target"] = invoke(d, *cmd, "--require", "ram", failure="lacks capability ram")
     for fault, expr, error in (("width", "umul(slice(x,6,0),y) +& 0", "unsupported product"),
-                               ("absent", "cat(x,y)", "no product in XDL")):
-        source = d/"Product.xdl"
+                               ("absent", "cat(x,y)", "no product in Xumi")):
+        source = d/"Product.xum"
         old = source.read_text()
         source.write_text(old.replace("umul(x, y)", expr))
         results[fault] = invoke(d, *cmd, "--require", "product", failure=error)

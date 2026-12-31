@@ -9,9 +9,9 @@ use crate::DesignArgs;
 use serde_json::{json, Value};
 use std::fmt::Write as _;
 use std::process::ExitCode;
-use xdl::project::Build;
+use xumi::project::Build;
 
-const HELP: &str = "Usage: xdl diff OLD NEW [--json] [options] [--old options] [--new options]
+const HELP: &str = "Usage: xumi diff OLD NEW [--json] [options] [--old options] [--new options]
 Compare logical hardware by default. Both sides accept
 -P NAME=VALUE, --lib FILE, --library KEY=FILE, --library-root DIR, --image NAME=FILE,
 --timing FILE, --extension DIR and --extension-lock FILE. Options before the
@@ -33,7 +33,7 @@ Replay common inputs: --sim FILE or --events FILE (use - for stdin).
   --clock CLK                      choose a clock for delay/transaction checks
   --capture FILE                   save a difference or simulation error (new file)
   --replay-bundle FILE             rerun saved inputs with OLD fixed and NEW edited
-  xdl diff --replay-bundle FILE [--json]  reproduce offline without project files
+  xumi diff --replay-bundle FILE [--json]  reproduce offline without project files
 Observation, state, delay and transaction options may repeat. A matching trace
 does not prove equivalence. The changed flag always refers to structure.";
 
@@ -160,7 +160,7 @@ fn structural(a: &Build, b: &Build, left: Value, right: Value) -> Value {
         }));
     }
     let changed = !changes.is_empty() || left["metrics"] != right["metrics"];
-    json!({"format":"xdl-diff-v1","changed":changed,
+    json!({"format":"xumi-diff-v1","changed":changed,
                         "old":left,"new":right,"changes":changes,"warnings":warnings})
 }
 

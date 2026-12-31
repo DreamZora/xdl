@@ -23,10 +23,10 @@
 基线为第 156 阶段普通和静态程序 `4a0af7b5`。从本目录执行，`x` 为原生程序绝对路径：
 
 ```sh
-"$x" pending.xdl --lib flag_bank.xdl --sim short.jsonl
-"$x" pending.xdl --lib flag_bank.xdl --sim separate.jsonl
-"$x" pending.xdl --lib flag_bank.xdl -P W=5 --sim wide.jsonl
-"$x" wiring check wiring.json pending.xdl --lib flag_bank.xdl
+"$x" pending.xum --lib flag_bank.xum --sim short.jsonl
+"$x" pending.xum --lib flag_bank.xum --sim separate.jsonl
+"$x" pending.xum --lib flag_bank.xum -P W=5 --sim wide.jsonl
+"$x" wiring check wiring.json pending.xum --lib flag_bank.xum
 ```
 
 宿主从仓库根可用 Python 3.10+、Yosys 0.52、Icarus 12 与 vvp 验证上述逐项判据。`jit` 指向静态 ORC 程序。只查解释器时省略两个选项。
@@ -43,7 +43,7 @@ python3 -B -m experiments.stage163hold.baseline "$x" --jit "$jit" --synth
 
 ```sh
 out=$(mktemp -d)
-set -- mutants pending.xdl --lib flag_bank.xdl --plan
+set -- mutants pending.xum --lib flag_bank.xum --plan
 "$x" "$@" plan.json > "$out/report.json" || test "$?" = 1
 "$x" "$@" plan.json --replay "$out/report.json"
 "$x" "$@" wide.json -P W=5

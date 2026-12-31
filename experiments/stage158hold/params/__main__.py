@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.holdout import submitted
 from experiments.stage78lang import require
 from experiments.stage92.mask.clients import edit
 from experiments.stage96.runner import EMIT, equal
@@ -22,7 +23,7 @@ def check_equal(hot, cold):
 
 def check_errors(run, arm, req, good, source):
     def overlay(old, new):
-        return dict(req, overlays={"/case/scope.xdl": edit(source, old, new)})
+        return dict(req, overlays={"/case/scope.xum": edit(source, old, new)})
 
     errors = {"width": dict(req, params={"W": 0}),
               "missed_clear": overlay("clear = clear, take = take, x = cal",
@@ -64,7 +65,7 @@ def check_errors(run, arm, req, good, source):
         else:
             codes = {"switch": "E_CONSTRAINT", "bool_pin": "E_TYPE", "zero_width": "E_RANGE"}
             equal(diag["code"], codes.get(key, "E_PARAM"), key)
-            equal(diag["primary"]["file"], "trail.xdl" if key.startswith("child_") else "scope.xdl", key)
+            equal(diag["primary"]["file"], "trail.xum" if key.startswith("child_") else "scope.xum", key)
             require(not wrong.get("trace"), diag)
             require(not wrong.get("artifacts"), diag)
         report[key] = diag
@@ -110,9 +111,9 @@ def trial(exe, arm, top_file, engine, mapped):
     with TemporaryDirectory() as directory:
         work = Path(directory)
         source = top_file.read_text()
-        (work / "tap.xdl").write_bytes((HERE / "tap.xdl").read_bytes())
-        (work / "trail.xdl").write_bytes((HERE / arm / "trail.xdl").read_bytes())
-        (work / "scope.xdl").write_text(source)
+        (work / "tap.xum").write_bytes((HERE / "tap.xum").read_bytes())
+        (work / "trail.xum").write_bytes((HERE / arm / "trail.xum").read_bytes())
+        (work / "scope.xum").write_text(source)
         prefix = sandbox(exe, work)
 
         def run(*args, data, status):
@@ -120,13 +121,13 @@ def trial(exe, arm, top_file, engine, mapped):
             require(p.returncode == status and not p.stderr, (p.returncode, p.stderr[:600], p.stdout[-700:]))
             return p.stdout
 
-        reference = HERE / arm / "scope.xdl"
+        reference = HERE / arm / "scope.xum"
         configs = BASE if top_file == reference else EDITED
         requests = []
         for i, cfg in enumerate(configs):
             vector = f"{i}.jsonl"
             write_rows(work, samples(*cfg), vector)
-            requests.append(dict(version=1, top="scope.xdl", libs=["trail.xdl", "tap.xdl"],
+            requests.append(dict(version=1, top="scope.xum", libs=["trail.xum", "tap.xum"],
                                  params=parameters(arm, *cfg), sim=vector, engine=engine, emit=EMIT))
 
         first = requests[0]
@@ -153,10 +154,10 @@ def trial(exe, arm, top_file, engine, mapped):
             require(left["trace"] == ideal, arm)
             # Compare the answer as an unsaved draft, then withdraw it and
             # require the exact original observations, paths and outputs.
-            (work / "scope.xdl").write_text(reference.read_text())
+            (work / "scope.xum").write_text(reference.read_text())
             write_rows(work, samples(*BASE[0]), "before.jsonl")
             original = dict(first, params={}, sim="before.jsonl")
-            changed = dict(first, overlays={"/case/scope.xdl": source})
+            changed = dict(first, overlays={"/case/scope.xum": source})
             before, after, undo = session(run, [original, changed, original])
             require(before["ok"], before)
             check_equal(before, undo)
@@ -180,18 +181,20 @@ if __name__ == "__main__":
         equal(list(map(json.loads, public)), list(samples(*config, public=True)), n)
     data = {}
     for arm in (["explicit"] if args.baseline else ["explicit", "typed"]):
-        cases = {"base": HERE / arm / "scope.xdl"}
+        cases = {"base": HERE / arm / "scope.xum"}
         if args.baseline:
-            cases["reference"] = HERE / "solution" / arm / "scope.xdl"
+            cases["reference"] = HERE / "solution" / arm / "scope.xum"
         else:
-            folder = HERE / "answers" / arm
+            folder = submitted(HERE / "answers") / arm
             record = json.loads((folder.parent / "attempts.json").read_text())[arm]
             require(record["start"] < record["saved1"] < record["end1"] < record["start"] + 900_000_000_000,
                     record)
             equal(record["exit1"], 0, arm)
             outputs = [json.loads(line) for line in (folder / "out1").read_text().splitlines()]
             equal(outputs, [item for cfg in PUBLIC for item in expected(list(samples(*cfg, public=True)))], arm)
-            cases["answer"] = folder / "draft1.xdl"
+            cases["answer"] = folder / "draft1.xum"
+            if arm == "typed":
+                equal(cases["answer"].read_bytes(), (HERE / "solution/typed/scope.xum").read_bytes(), "project source")
         data[arm] = {name: trial(args.compiler.resolve(strict=True), arm, path, args.engine,
                                  not args.simulation_only) for name, path in cases.items()}
     if not args.baseline:

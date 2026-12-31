@@ -5,11 +5,11 @@ import json
 from time import perf_counter_ns
 from types import SimpleNamespace
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..conv.edits.session import fingerprint, session
 from ..mcu.replay import command
-from xdl_tools.process import execute, ToolFailure
-from xdl_tools.process.vvp import plugins
+from xumi_tools.process import execute, ToolFailure
+from xumi_tools.process.vvp import plugins
 from ..n4a.hardware.bench import freeze, check_log
 from ..n4b import generate
 from ..n4b.faults import FAULTS

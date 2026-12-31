@@ -10,7 +10,7 @@ mask_grain = 8
 models = ["cells", "brams", "fifo", "sram", "ctl", "simlib"]
 
 [inputs]
-source = "dual_port.xdl"
+source = "dual_port.xum"
 rtl = "xc7_pair.v"
 cells = "/usr/share/yosys/quicklogic/qlf_k6n10f/cells_sim.v"
 brams = "/usr/share/yosys/quicklogic/qlf_k6n10f/brams_sim.v"

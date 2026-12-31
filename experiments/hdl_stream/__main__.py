@@ -6,7 +6,7 @@ from pathlib import Path
 from ..stage94.check import check, run
 from ..stage94.hx8k import device
 from ..stage94.spec import cases
-from ..stage94.xdl.native import design
+from ..stage94.xumi.native import design
 
 HERE = Path(__file__).resolve().parent
 
@@ -14,8 +14,8 @@ HERE = Path(__file__).resolve().parent
 def compare(work, exe, key):
     work.mkdir()
     name, params = design(key)
-    source = HERE / (name + ".xdl")
-    old = HERE.parent / "stage94" / "xdl" / source.name
+    source = HERE / (name + ".xum")
+    old = HERE.parent / "stage94" / "xumi" / source.name
     flags = ["--library-root", HERE.parents[1] / "stdlib"]
     for k, v in params.items():
         if k != "POLICY":

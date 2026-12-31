@@ -20,7 +20,7 @@ from .oracle import BASES, audit, ports, suite
 
 
 HERE = Path(__file__).resolve().parent
-LIBS = ["--lib", "out/banks/panel.xdl", "--library-root", "windows", "--library-root", "ingress"]
+LIBS = ["--lib", "out/banks/panel.xum", "--library-root", "windows", "--library-root", "ingress"]
 LIMITS = {2: (488, 1250, 24), 3: (536, 1600, 26)}
 
 
@@ -49,7 +49,7 @@ def reject(work, box):
     original = (work/"three.toml").read_text()
     for name, (old, new, rule, point) in invalid.items():
         (work/"bad.toml").write_text(edit(original, old, new))
-        for target in ("fabric.xdl", "windows.h"):
+        for target in ("fabric.xum", "windows.h"):
             err = call(work, *box, "expand", target + ".in", "--config", "bad.toml",
                        "-o", "/out/bad/" + target, fails=True)
             require(f"E_REQUIRE: expected {rule} [{point}]" in err, (name, target, err))
@@ -62,23 +62,23 @@ def prepare(work, compiler, count, monitor):
     copyfile(PANEL, work/"panel.toml")
     copytree(BASELINE/"lib", work/"windows")
     copytree(INGRESS, work/"ingress")
-    for name in ("fabric.xdl.in", "windows.h.in", config):
+    for name in ("fabric.xum.in", "windows.h.in", config):
         copyfile(HERE/name, work/name)
     out = work/"out"
     out.mkdir()
     # Mount original sources read-only, publish through a single writable output mount.
     box = sandbox(compiler, work)
-    publish = [*box[:-1], "--bind", str(out), "/out", "/xdl"]
+    publish = [*box[:-1], "--bind", str(out), "/out", "/xumi"]
     call(work, *publish, "regmap", "panel.toml", "--out", "/out/banks")
-    for target in ("fabric.xdl", "windows.h"):
+    for target in ("fabric.xum", "windows.h"):
         cmd = [*publish, "expand", target + ".in", "--config", config, "-o", "/out/" + target]
         if not monitor:
             cmd.extend(("-P", "MONITOR=0"))
-        if target == "fabric.xdl":
+        if target == "fabric.xum":
             cmd.extend(LIBS)
         report = json.loads(call(work, *cmd))
         checked = json.loads(call(work, *cmd, "--check"))
-        require(checked == report | {"checked": True} and report["compiled"] == (target == "fabric.xdl"),
+        require(checked == report | {"checked": True} and report["compiled"] == (target == "fabric.xum"),
                 checked)
     check_header(out, count)
     return box, publish
@@ -100,19 +100,19 @@ def faults(work, box, publish, engine, rows):
     # The reversed mask is a valid policy but violates this project's contract.
     original = (work/"three.toml").read_text()
     (work/"reversed.toml").write_text(edit(original, "3, 3, 2", "3, 3, 1"))
-    call(work, *publish, "expand", "fabric.xdl.in", "--config", "reversed.toml",
-         "-o", "/out/reversed.xdl", *LIBS)
-    source = (work/"out/fabric.xdl").read_text()
+    call(work, *publish, "expand", "fabric.xum.in", "--config", "reversed.toml",
+         "-o", "/out/reversed.xum", *LIBS)
+    source = (work/"out/fabric.xum").read_text()
     swapped = edit(source, "req0_0 ? bank0.rdata", "req0_0 ? bank1.rdata")
     swapped = edit(swapped, "req0_1 ? bank1.rdata", "req0_1 ? bank0.rdata")
-    (work/"out/swapped.xdl").write_text(swapped)
-    (work/"out/orphan.xdl").write_text(edit(source, "let done0_0 = mux0.done0",
+    (work/"out/swapped.xum").write_text(swapped)
+    (work/"out/orphan.xum").write_text(edit(source, "let done0_0 = mux0.done0",
                                             "let done0_0 = mux0.done0 | m0_arvalid"))
     for name, sample, pin, want, got in (
             ("reversed", 833, "m0_rvalid", 1, 0),
             ("swapped", 4, "m0_rdata", 49, 50),
             ("orphan", 2, "m0_violation", 0, 1)):
-        cmd = [*box, f"out/{name}.xdl", *LIBS, "--engine", engine, "--sim", "vectors.jsonl"]
+        cmd = [*box, f"out/{name}.xum", *LIBS, "--engine", engine, "--sim", "vectors.jsonl"]
         proc = subprocess.run(cmd, cwd=work, text=True, capture_output=True, timeout=60)
         witness = f"sample {sample} phase=after signal={pin} expected={want} actual={got}"
         require(proc.returncode == 1 and "E_MISMATCH: " + witness in proc.stderr
@@ -122,7 +122,7 @@ def faults(work, box, publish, engine, rows):
     # target access and the read-clear side effect that would otherwise be hidden.
     plain = vectors_text(SimpleNamespace(vectors=rows[:838]), checks=False)
     (work/"inputs.jsonl").write_text(plain)
-    replay = call(work, *box, "out/reversed.xdl", *LIBS, "--engine", engine, "--sim", "inputs.jsonl")
+    replay = call(work, *box, "out/reversed.xum", *LIBS, "--engine", engine, "--sim", "inputs.jsonl")
     observed = trace(plain.splitlines(), replay.splitlines())
     issued = observed[832][1]
     require(issued["s2_req"] and issued["s2_owner"] == 0 and issued["s2_addr"] == 0x800C, issued)
@@ -136,7 +136,7 @@ def faults(work, box, publish, engine, rows):
 
 def exercise(work, compiler, engine, count, monitor, rows, synth):
     box, publish = prepare(work, compiler, count, monitor)
-    cmd = [*box, "out/fabric.xdl", *LIBS]
+    cmd = [*box, "out/fabric.xum", *LIBS]
     vectors = vectors_text(SimpleNamespace(vectors=rows))
     (work/"vectors.jsonl").write_text(vectors)
     report = {}
@@ -146,8 +146,8 @@ def exercise(work, compiler, engine, count, monitor, rows, synth):
     actual = simulate(work, cmd, rows, vectors, engine)
     report["transactions"] = audit(actual, count)
     if count == 2:
-        copyfile(BASELINE/"two_windows.xdl", work/"two_windows.xdl")
-        baseline = simulate(work, [*box, "two_windows.xdl", *LIBS], rows, vectors, engine)
+        copyfile(BASELINE/"two_windows.xum", work/"two_windows.xum")
+        baseline = simulate(work, [*box, "two_windows.xum", *LIBS], rows, vectors, engine)
         require(actual == baseline, "different latency or effects from the hand-wired pair")
     if synth:
         costs = hardware(work, cmd, "fabric", *ports(count, monitor), rows)

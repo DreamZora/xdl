@@ -7,7 +7,7 @@
 | 问题 | 本轮证据 | 决定 |
 |---|---|---|
 | 固定一拍、周期 2 ns 的宽位优先选择 | [35a](stage-35a.md) 的 36 组均在慢角违例。65 位树形字级典型角从 −0.852367 到 +0.059652 ns，门级仍差 0.004639 ns。门级慢角有 1 对新增违例 | 不以典型角或最差路径改善代替全端点检查 |
-| 可延长响应，每拍接收一个请求 | [35b](stage-35b.md) 的八路合并方案在三角通过，32 位两拍、65 位三拍。相对 30c 树形增加 36、139 个触发器，面积分别约增 45%、90% | 保留普通 XDL 生成器。65 位两拍尚无两种格式同时通过的配置 |
+| 可延长响应，每拍接收一个请求 | [35b](stage-35b.md) 的八路合并方案在三角通过，32 位两拍、65 位三拍。相对 30c 树形增加 36、139 个触发器，面积分别约增 45%、90% | 保留普通 Xumi 生成器。65 位两拍尚无两种格式同时通过的配置 |
 | 带镜像存储 | [HX1K](stage-36a.md) 位流核对 4,096 位，错一位在第 175 拍检出。[ECP5](stage-36b.md) 两张 192 位调色板分别核对，绿色通道故障在事件 12 检出 | 保留 ECP5 显示寄存器首次复位前的差异。分清数组初值与读口复位 |
 | 同址读新值 | [36c](stage-36c.md) 的 16 组有 8 组映射成 4,112 个 FF。[36d](stage-36d.md) 掩码双 RTL 用 1 块 RAM、207 LC 通过原失败配置，手写旁路为 193 LC | 以 `experimental-ram-forwarding` 构建启用，默认关闭。[F30](language-feedback.md#f30-同步读口的推断与硬件代价) 保留字级网表与小规模代价 |
 | 器件原语库 | [37](stage-37.md) 固定 Icarus，分别加载 Yosys 0.52、0.72 的模型，原库问题均可复现 | 保留有限适配和拒绝条件。未运行 0.72 综合器 |
@@ -29,10 +29,10 @@
 
 ```sh
 set -eu
-cargo build --locked --release --bin xdl
-cargo build --locked --release --bin xdl --features experimental-ram-forwarding --target-dir target/forward
-exe=target/release/xdl
-trial=target/forward/release/xdl
+cargo build --locked --release --bin xumi
+cargo build --locked --release --bin xumi --features experimental-ram-forwarding --target-dir target/forward
+exe=target/release/xumi
+trial=target/forward/release/xumi
 work=$(mktemp -d target/merge38.XXXXXXXX)
 python3 -m experiments.stage34 --jobs 6 --compiler "$exe"
 python3 -m experiments.stage5 --compiler "$exe" --json "$work/st5.json"
@@ -41,9 +41,9 @@ python3 -m experiments.stage31 --compiler "$exe" --compare experiments/stage31/r
 python3 -m experiments.stage31r8 --compiler "$exe" --compare --save "$work/r8.json"
 python3 -m experiments.stage32 --compiler "$exe" --verify
 
-export XDL_STORAGE_MCU="$work/mcu.json" XDL_STORAGE_DIR="$work/storage"
-python3 -m experiments.stage8b.mcu --export "$XDL_STORAGE_MCU"
-python3 -m experiments.stage8b.storage --export "$XDL_STORAGE_DIR"
+export XUMI_STORAGE_MCU="$work/mcu.json" XUMI_STORAGE_DIR="$work/storage"
+python3 -m experiments.stage8b.mcu --export "$XUMI_STORAGE_MCU"
+python3 -m experiments.stage8b.storage --export "$XUMI_STORAGE_DIR"
 (
 export CARGO_TARGET_DIR="$work/checks"
 for features in '' experimental-ram-forwarding llvm-orc,experimental-ram-forwarding
@@ -64,8 +64,8 @@ python3 -m experiments.stage8b.hardware --compiler "$exe" --jobs 5 --json "$work
 python3 -m experiments.stage8b.hardware --compiler "$trial" --jobs 5 --json "$work/b.json"
 python3 -m experiments.stage38.storage "$work/a.json" "$work/b.json" --compare
 
-python3 -m experiments.stage35a --compiler "$exe" --liberty "$XDL_LIBERTY" --compare > "$work/35a.log"
-python3 -m experiments.stage35b --compiler "$exe" --liberty "$XDL_LIBERTY" --compare > "$work/35b.log"
+python3 -m experiments.stage35a --compiler "$exe" --liberty "$XUMI_LIBERTY" --compare > "$work/35a.log"
+python3 -m experiments.stage35b --compiler "$exe" --liberty "$XUMI_LIBERTY" --compare > "$work/35b.log"
 a=$(head -1 "$work/35a.log")
 b=$(head -1 "$work/35b.log")
 python3 -m experiments.stage35a.paths "$a" --compare

@@ -10,8 +10,8 @@ use std::path::Path;
 use std::process::ExitCode;
 use toml::Value;
 
-const HELP: &str = "Usage: xdl regmap TABLE.toml --out DIR
-Generate .xdl, .h (C/C++), .rs, .md and .jsonl in a new or empty directory.
+const HELP: &str = "Usage: xumi regmap TABLE.toml --out DIR
+Generate .xum, .h (C/C++), .rs, .md and .jsonl in a new or empty directory.
 Each [[register]] has name, offset (aligned byte address), access (ro/rw/w1c/rc),
 optional width (1..32, default 32) and reset (default 0, not allowed for ro).";
 
@@ -88,8 +88,8 @@ fn parse(text: &str) -> Result<Table, String> {
     }
     let module = name(&root["module"], "module")?;
     // Only the module is emitted bare. All register names have a role prefix.
-    xdl::syntax::module_name(&format!("module {module}"))
-        .map_err(|_| format!("module: reserved XDL name '{module}'"))?;
+    xumi::syntax::module_name(&format!("module {module}"))
+        .map_err(|_| format!("module: reserved Xumi name '{module}'"))?;
     let rows = root["register"]
         .as_array()
         .filter(|a| !a.is_empty())
@@ -180,7 +180,7 @@ fn publish(table: &Table, dest: &Path) -> io::Result<()> {
     std::os::unix::fs::DirBuilderExt::mode(&mut builder, 0o700);
     let mut suffix = 0;
     let stage = loop {
-        let dir = parent.join(format!(".xdl-regmap-{}-{suffix}", std::process::id()));
+        let dir = parent.join(format!(".xumi-regmap-{}-{suffix}", std::process::id()));
         suffix += 1;
         if dir.file_name() == dest.file_name() {
             continue;
@@ -193,7 +193,7 @@ fn publish(table: &Table, dest: &Path) -> io::Result<()> {
     };
     let path = |ext| stage.join(format!("{}.{ext}", table.module));
     let result = (|| {
-        fs::write(path("xdl"), design::render(table))?;
+        fs::write(path("xum"), design::render(table))?;
         software::write(table, &stage)?;
         vectors::write(table, fs::File::create(path("jsonl"))?)?;
         fs::rename(&stage, dest)

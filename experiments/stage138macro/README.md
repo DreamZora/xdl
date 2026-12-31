@@ -1,19 +1,19 @@
 # 复测单块双写 RAM
 
-[测试台](quicklogic/bench.sv)同时驱动 [XDL 双口表](../stage132/physical/dual_port.xdl)生成的 Verilog、[外部 RTL](../stage132/physical/macro/xc7_pair.v) 和由该外部 RTL 映射的 QuickLogic 网表。模块名 `xc7_pair` 沿用原工程，映射目标由[包内脚本](quicklogic/map.ys)指定。结果和失效条件见[第 138 阶段硬宏验证](../../docs/stage-138-macro.md)。
+[测试台](quicklogic/bench.sv)同时驱动 [Xumi 双口表](../stage132/physical/dual_port.xum)生成的 Verilog、[外部 RTL](../stage132/physical/macro/xc7_pair.v) 和由该外部 RTL 映射的 QuickLogic 网表。模块名 `xc7_pair` 沿用原工程，映射目标由[包内脚本](quicklogic/map.ys)指定。结果和失效条件见[第 138 阶段硬宏验证](../../docs/stage-138-macro.md)。
 
-从仓库根运行，需要 Linux、单个 `xdl`、Yosys 0.52（含同目录 ABC）与 Icarus 12.0。将 `share` 设为该 Yosys 的数据目录。审阅[任务清单](quicklogic/package.toml)、输入和工具后再使用 `--trust`。
+从仓库根运行，需要 Linux、单个 `xumi`、Yosys 0.52（含同目录 ABC）与 Icarus 12.0。将 `share` 设为该 Yosys 的数据目录。审阅[任务清单](quicklogic/package.toml)、输入和工具后再使用 `--trust`。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 src=experiments/stage132/physical
-share=${XDL_ICE_ROOT:-/usr}/share/yosys
+share=${XUMI_ICE_ROOT:-/usr}/share/yosys
 q=$share/quicklogic/qlf_k6n10f
 w=$(mktemp -d)
 set -- extensions --extension experiments/stage138macro/quicklogic
 "$x" "$@" --write-lock "$w/package.lock"
 set -- "$@" --run quicklogic.dual_port:replay --locked "$w/package.lock" --trust \
-  --input "source=$src/dual_port.xdl" --input "rtl=$src/macro/xc7_pair.v" \
+  --input "source=$src/dual_port.xum" --input "rtl=$src/macro/xc7_pair.v" \
   --tool "yosys=$(command -v yosys)" --tool "iverilog=$(command -v iverilog)" \
   --tool "vvp=$(command -v vvp)" --input "cells=$q/cells_sim.v" \
   --input "brams=$q/brams_sim.v" --input "fifo=$q/TDP18K_FIFO.v" \

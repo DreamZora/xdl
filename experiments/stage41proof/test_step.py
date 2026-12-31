@@ -4,7 +4,7 @@ from hashlib import sha256
 from itertools import product
 import unittest
 
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from ..stage30c.measure import load
 from ..stage40b import HERE as OLD
 from . import FAULTS, FORMATS, HERE, check_wiring, script, witness_cases

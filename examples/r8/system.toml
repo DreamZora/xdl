@@ -1,13 +1,13 @@
 version = 1
 top = "R8Top"
-source = "R8Top.xdl"
+source = "R8Top.xum"
 libs = [
-    "DmaSoc.xdl", "SystemPage.xdl", "BoardIo.xdl", "SerialTx.xdl",
-    "core/PipeCore32.xdl", "core/RegFile.xdl", "core/IrqCsr.xdl",
-    "../rv32/Decode32.xdl", "../rv32/Imm32.xdl", "../rv32/Alu32.xdl", "../rv32/Lane32.xdl",
-    "cache/WordCache.xdl", "cache/CacheLine.xdl",
-    "bus/DmaCopy.xdl", "../dma/DmaPlan.xdl", "bus/SharedRam.xdl",
+    "DmaSoc.xum", "SystemPage.xum", "BoardIo.xum", "SerialTx.xum",
+    "core/PipeCore32.xum", "core/RegFile.xum", "core/IrqCsr.xum",
+    "../rv32/Decode32.xum", "../rv32/Imm32.xum", "../rv32/Alu32.xum", "../rv32/Lane32.xum",
+    "cache/WordCache.xum", "cache/CacheLine.xum",
+    "bus/DmaCopy.xum", "../dma/DmaPlan.xum", "bus/SharedRam.xum",
 ]
 images = { CODE = "code.hex", DATA = "data.hex" }
-timing = ["board/board.xdlt"]
+timing = ["board/board.xumt"]
 tests = { boot = "boot.jsonl" }

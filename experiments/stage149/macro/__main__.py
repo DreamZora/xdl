@@ -14,7 +14,7 @@ OLD = HERE.parents[1] / 'stage132/physical'
 
 def check(exe, work):
     package = copytree(HERE.parents[1] / 'stage138macro/quicklogic', work / 'package')
-    copy(OLD / 'dual_port.xdl', work)
+    copy(OLD / 'dual_port.xum', work)
     rtl = Path(copy(OLD / 'macro/xc7_pair.v', work))
     profile = Path(copy(HERE / 'model.toml', work))
     for name in ('table.toml', 'requests.jsonl'):
@@ -26,7 +26,7 @@ def check(exe, work):
         prefix.extend(['--ro-bind', share / name, f'/usr/share/yosys/{name}'])
 
     def invoke(*args, status=0, error=None):
-        proc = run([*prefix, '/xdl', *args], capture_output=True, text=True, timeout=150)
+        proc = run([*prefix, '/xumi', *args], capture_output=True, text=True, timeout=150)
         if proc.returncode != status:
             raise AssertionError((args, proc.returncode, proc.stderr[-500:], proc.stdout[-1500:]))
         if error:

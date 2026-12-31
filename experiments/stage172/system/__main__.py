@@ -22,20 +22,20 @@ STATES = {"original": 84, "swapped": 100, "repaired": 100, "chain": 101}
 
 def prepare(work, exe):
     work.mkdir()
-    for name in ("sampler.xdl.in", "burst.xdl", "original/burst.xdl", "hand/replies.xdl",
+    for name in ("sampler.xum.in", "burst.xum", "original/burst.xum", "hand/replies.xum",
                  "replies.json", "probes.json", "red.toml", "blue.toml", "short.jsonl"):
         (work / name).parent.mkdir(exist_ok=True)
         copyfile(HERE / name, work / name)
-    for name in ("digest.xdl", "tb.sv"):
+    for name in ("digest.xum", "tb.sv"):
         copyfile(HERE / "receiver" / name, work / name)
     copytree(HERE.parents[1] / "stage167/lib", work / "cdc")
     copytree(HERE.parents[2] / "stdlib/std", work / "stdlib/std")
-    cmd = [*isolate(exe, work), "/xdl"]
+    cmd = [*isolate(exe, work), "/xumi"]
     wire = [*cmd, "wiring"]
     plan, = json.loads(call(work, *wire, "plan", "replies.json", *LIBS))["candidates"]
     source = call(work, *wire, "emit", "replies.json", "chain", *LIBS)
-    (work / "replies.xdl").write_text(source)
-    actual = json.loads(call(work, *wire, "check", "replies.json", "replies.xdl", *LIBS))
+    (work / "replies.xum").write_text(source)
+    actual = json.loads(call(work, *wire, "check", "replies.json", "replies.xum", *LIBS))
     require(set(plan["contract"]["checks"]) == set(actual["checked"]), actual)
     steps = {s["component"]: s["state_bits"] for s in actual["chain"]["steps"]}
     require(steps == {"std.stream.group_arbiter": 3, "io.handoff.mailbox": 25}, steps)
@@ -47,7 +47,7 @@ def swap(source):
                          "channel_a, commands.dst.data), reading = volts")
     wrong = edit(wrong, "channel_b, commands.dst.data), reading = volts",
                         "channel_b, commands.dst.data), reading = temp")
-    name = "sampler.xdl.in"
+    name = "sampler.xum.in"
     patch = unified_diff(source.splitlines(True), wrong.splitlines(True), name, name, n=0)
     require("".join(patch) == (HERE / "swapped.patch").read_text(), "stale patch")
     return wrong
@@ -56,17 +56,17 @@ def swap(source):
 def collect(work, cmd, config, variant, engine):
     original = variant == "original"
     crossed = variant == "swapped"
-    burst = "original/burst.xdl" if original else "burst.xdl"
-    replies = "replies.xdl" if variant == "chain" else "hand/replies.xdl"
+    burst = "original/burst.xum" if original else "burst.xum"
+    replies = "replies.xum" if variant == "chain" else "hand/replies.xum"
     args = ["--lib", burst, "--lib", replies, *LIBS]
-    source = (HERE / "sampler.xdl.in").read_text()
-    (work / "sampler.xdl.in").write_text(swap(source) if crossed else source)
-    expand = [*cmd, "expand", "sampler.xdl.in", "--config", config + ".toml",
-              "-o", "sampler.xdl", *args]
+    source = (HERE / "sampler.xum.in").read_text()
+    (work / "sampler.xum.in").write_text(swap(source) if crossed else source)
+    expand = [*cmd, "expand", "sampler.xum.in", "--config", config + ".toml",
+              "-o", "sampler.xum", *args]
     report = json.loads(call(work, *expand))
     require(report["compiled"] and json.loads(call(work, *expand, "--check"))
             == report | dict(checked=True), report)
-    top = ["sampler.xdl", *args]
+    top = ["sampler.xum", *args]
     wiring = call(work, *cmd, "wiring", "check", "probes.json", *top, fails=crossed)
     state = json.loads(call(work, *cmd, "resources", *top))["estimate"]
     require(state["state_bits"] == STATES[variant] and state["synchronizer_bits"] == 8, state)

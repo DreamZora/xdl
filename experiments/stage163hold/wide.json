@@ -8,7 +8,7 @@
   "mutants": [
     {
       "name": "bit_four",
-      "file": "flag_bank.xdl",
+      "file": "flag_bank.xum",
       "changes": [
         [
           "let updated = (saved & mask) | incoming",

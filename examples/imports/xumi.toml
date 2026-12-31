@@ -1,0 +1,20 @@
+version = 1
+top = "AudioMeter"
+source = "AudioMeter.xum"
+library_roots = [".", "../../stdlib"]
+tests = { audio = "AudioMeter.jsonl" }
+
+[[config]]
+name = "audio"
+
+[[config]]
+name = "alarms"
+top = "AlarmPanel"
+source = "AlarmPanel.xum"
+tests = { alarms = "AlarmPanel.jsonl" }
+
+[[config]]
+name = "widen"
+top = "Widen"
+source = "Widen.xum"
+tests = { widen = "Widen.jsonl" }

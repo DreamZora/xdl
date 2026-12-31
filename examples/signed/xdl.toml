@@ -1,5 +1,0 @@
-version = 1
-top = "threshold"
-source = "threshold.xdl"
-libs = ["multiply.xdl"]
-tests = { limits = "short.jsonl" }

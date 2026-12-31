@@ -9,8 +9,8 @@
 ```sh
 python3 -m unittest discover -s experiments/round1/generate -t .
 cargo build --locked --release
-python3 -m experiments.round1.generate --compiler target/release/xdl --quick
-python3 -m experiments.round1.generate --compiler target/release/xdl --orc "$orc" --json target/generate.json
+python3 -m experiments.round1.generate --compiler target/release/xumi --quick
+python3 -m experiments.round1.generate --compiler target/release/xumi --orc "$orc" --json target/generate.json
 ```
 
 ## 等价范围与成本
@@ -33,7 +33,7 @@ python3 -m experiments.round1.generate --compiler target/release/xdl --orc "$orc
 - 行列各限 1～10，单字符数字坐标能唯一命名。1×1 没有内部邻居。2×7 的最右下角从西侧 `pe15` 和北侧 `pe06` 取值。把 `pe12` 的激活输入改接右侧 `pe13` 时，`E_LAYOUT` 指出 Array4 第 37 行、首个不同列、坐标和生成器调用行。仅有尺寸检查不能检出同宽串线。非 4×4 尺寸只查连接片段，未扩充外围逻辑。
 - 抽头限 1～8，沿用 19 位和与补码系数。奇数归约时末项直达下一级。检查 1～32 项顺序、次数和 7 项表达式。零长度、越界、布尔、非整数或信号名字在生成前拒绝。仅 5 抽头与现有完整滤波器匹配。
 - 集中器限 1～32 组。31 组少写最后一组时第 195 行缺失。用[平坦位图](../../irq_scale/model.py)在 30→31→32→31→30 组上重放已替换的两层接线，Rust 解释器共 7,199 拍一致，含身份标记和独立清除。各次均启动新进程，未测增量失效。旧生成器已支持同一范围。
-- [三级链](__main__.py)按正向数据和反向就绪生成三个[弹性实例](../../../examples/elastic/next.xdl)。`W` 与 `W + 0` 只产生一份 `Elastic$W$8` 特化。9 拍覆盖灌满、三项独立保存、阻塞和排空。解释器、ORC、四种输出及各自综合后重放都通过，正确电路综合后均为 63 个单元、27 位触发器。第 8 行绕过中级数据寄存器仍能编译，十条路径第 4 拍沿后 `data_out` 均由预期 1 变为 2，综合后只剩 19 位触发器。
+- [三级链](__main__.py)按正向数据和反向就绪生成三个[弹性实例](../../../examples/elastic/next.xum)。`W` 与 `W + 0` 只产生一份 `Elastic$W$8` 特化。9 拍覆盖灌满、三项独立保存、阻塞和排空。解释器、ORC、四种输出及各自综合后重放都通过，正确电路综合后均为 63 个单元、27 位触发器。第 8 行绕过中级数据寄存器仍能编译，十条路径第 4 拍沿后 `data_out` 均由预期 1 变为 2，综合后只剩 19 位触发器。
 - 将末级就绪接回首级组合输出触发 `E_COMB_LOOP`，链从第 6 行到第 8 行。把 `valid_in` 作为第二级宽度在第 7 行触发 `E_CONST`。`W = 17` 违反上界 16，在第 4 行触发 `E_CONSTRAINT`。合法的反向就绪依赖通过。诊断来自现有 Rust 编译器，错误时无 IR 输出。
 
 坐标核查依赖独立参考，模板位置来自 Python 调用行，尚未贯通至 RTL 映射。此原型用已知脚本，没有允许用户在 XDL 中运行宿主程序。下一轮用不同银行数和路由网络验证坐标定位、组合路径与尾项，保留工程和独立修改尚未执行。

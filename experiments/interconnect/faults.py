@@ -1,4 +1,4 @@
-"""Mutate real XDL while keeping every independent expected pin unchanged."""
+"""Mutate real Xumi while keeping every independent expected pin unchanged."""
 from dataclasses import dataclass
 import json
 from types import SimpleNamespace

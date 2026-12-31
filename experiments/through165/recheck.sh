@@ -1,8 +1,8 @@
 #!/bin/sh
-# The host prepares independent references. Each tested feature runs in xdl.
+# The host prepares independent references. Each tested feature runs in xumi.
 set -eu
-x=$(realpath "${1:?ordinary kit}/xdl")
-jit=$(realpath "${2:?static ORC kit}/xdl")
+x=$(realpath "${1:?ordinary kit}/xumi")
+jit=$(realpath "${2:?static ORC kit}/xumi")
 prior=$(realpath "${3:?stage 156 ordinary executable}")
 out=${4:?new results directory}
 group=${5:?language, review, trace or faults}

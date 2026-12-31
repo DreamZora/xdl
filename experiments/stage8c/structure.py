@@ -1,4 +1,4 @@
-"""Inspect raw Yosys connectivity independently of the XDL source map."""
+"""Inspect raw Yosys connectivity independently of the Xumi source map."""
 from collections import Counter
 import re
 
@@ -27,9 +27,9 @@ def bindings(module, instances):
         pins = module["cells"][instance]["connections"]
         for local, (clk, rising, external) in domains(child).items():
             remote, name = ("ingress", "clk_src") if rising else ("egress", "clk_dst")
-            release = module["netnames"][f"xdl${remote}$release"]["bits"]
+            release = module["netnames"][f"xumi${remote}$release"]["bits"]
             require(pins[clk] == parent[name]["bits"] and pins[external] == parent["rst_n"]["bits"]
-                    and pins[f"xdl${local}$reset"] == release[1:],
+                    and pins[f"xumi${local}$reset"] == release[1:],
                     f"incorrect clock or reset on {instance}.{local}")
 
 
@@ -94,12 +94,12 @@ def inspect_module(name, module, design, modules, gates):
     for domain, (clk, rising, external) in domains(name).items():
         clock = nets[clk]["bits"]
         clocks[clock[0]] = domain
-        reset = nets[f"xdl${domain}$reset"]["bits"]
+        reset = nets[f"xumi${domain}$reset"]["bits"]
         controls[domain] = (clock, rising, reset, True)
         if not parent:
-            require(module["ports"][f"xdl${domain}$reset"]["bits"] == reset, f"{name}: reset input")
+            require(module["ports"][f"xumi${domain}$reset"]["bits"] == reset, f"{name}: reset input")
             continue
-        stages = f"xdl${domain}$release"
+        stages = f"xumi${domain}$release"
         first, second = nets[stages]["bits"]
         require(reset == [second] and stages in marked, f"{name}.{domain}: release source")
         expected[first] = ("0", clock, rising, nets[external]["bits"], False, "1")
@@ -113,7 +113,7 @@ def inspect_module(name, module, design, modules, gates):
             channels.update(wgray_sync=("dst", "wgray"), rgray_sync=("src", "rgray"))
         for k, (domain, peer) in channels.items():
             target = f"link${k}"
-            meta = f"xdl${target}$meta"
+            meta = f"xumi${target}$meta"
             require({meta, target} <= marked, f"{name}: missing ASYNC_REG for {k}")
             peer_bits = nets[f"link${peer}"]["bits"]
             width = design.depth.bit_length() if "gray" in k else 1
@@ -141,7 +141,7 @@ def mapped_sync(module, design):
 
     def chain(label, first, second, edge, release=False):
         clk, polarity, domain = edge
-        rst = "rst_n" if release else f"xdl${domain}$reset"
+        rst = "rst_n" if release else f"xumi${domain}$reset"
         kind = "$_DFF_" + polarity + ("N1_" if release else "P0_")
         for bit in (first, second):
             cell = flip[bit]
@@ -157,13 +157,13 @@ def mapped_sync(module, design):
     edges = {}
     for domain, (clk, rising, _) in domains(design.top).items():
         edges[rising] = (clk, "P" if rising else "N", domain)
-        label = f"xdl${domain}$release"
+        label = f"xumi${domain}$release"
         chain(label, *nets[label]["bits"], edges[rising], release=True)
     if design.depth:
         prefix = "queue." if design.top == "Relay" else ""
         for label in (("reader_seen", "writer_seen", "ack_sync", "req_sync") if design.depth == 1
                       else ("reader_seen", "writer_seen", "rgray_sync", "wgray_sync")):
-            meta = nets[f"{prefix}xdl$link${label}$meta"]["bits"]
+            meta = nets[f"{prefix}xumi$link${label}$meta"]["bits"]
             final = nets[f"{prefix}link${label}"]["bits"]
             edge = edges[label in ("reader_seen", "ack_sync", "rgray_sync")]
             for first, second in zip(meta, final, strict=True):

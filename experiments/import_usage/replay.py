@@ -39,7 +39,7 @@ def inventory(binary):
     for case in (widen(), panel(4), meter(10, 8)):
         checks[case.path] = case.declarations | case.sources | trial
     counts = {}
-    with TemporaryDirectory(prefix="xdl-import-files-") as tmp:
+    with TemporaryDirectory(prefix="xumi-import-files-") as tmp:
         work = Path(tmp)
         install(work)
         for entry, paths in checks.items():
@@ -51,7 +51,7 @@ def inventory(binary):
                                      kind="library" if library else "module", public=path not in private,
                                      sha256=digest(work / path)))
             raw = success(invoke(work, [binary, str(entry)], "--emit", "sources"))
-            require(json.loads(raw) == dict(format="xdl-sources-v1", files=expected),
+            require(json.loads(raw) == dict(format="xumi-sources-v1", files=expected),
                     f"{entry} source inventory mismatch: {raw}")
             counts[str(entry)] = len(expected)
     return counts
@@ -118,7 +118,7 @@ def check_map(work, cmd, case, outputs):
 
 
 def trial(binary, orc, quick, case, mutated):
-    with TemporaryDirectory(prefix="xdl-import-") as tmp:
+    with TemporaryDirectory(prefix="xumi-import-") as tmp:
         work = Path(tmp)
         install(work)
         cmd = command(binary, case)
@@ -159,7 +159,7 @@ def trial(binary, orc, quick, case, mutated):
 
 def smoke(binary):
     """Run the README commands with defaults and no options other than --sim."""
-    with TemporaryDirectory(prefix="xdl-import-smoke-") as tmp:
+    with TemporaryDirectory(prefix="xumi-import-smoke-") as tmp:
         work = Path(tmp)
         install(work)
         entries = {}
@@ -193,7 +193,7 @@ def negatives(binary):
     ]
     results = {}
     for label, name, file, old, new, expected, details in tests:
-        with TemporaryDirectory(prefix="xdl-import-bad-") as tmp:
+        with TemporaryDirectory(prefix="xumi-import-bad-") as tmp:
             work = Path(tmp)
             install(work)
             path = work / file
@@ -208,7 +208,7 @@ def negatives(binary):
 
 def relocation(binary):
     """A move must invalidate navigation while preserving source-free hardware."""
-    with TemporaryDirectory(prefix="xdl-import-move-") as tmp:
+    with TemporaryDirectory(prefix="xumi-import-move-") as tmp:
         work = Path(tmp)
         install(work)
         case = panel(4)

@@ -166,7 +166,7 @@ impl<'a> Parser<'a> {
         if self.here().reserved() {
             let mut e = self.expected("E_NAME", "an identifier");
             e.message
-                .push_str(" (reserved word). See 'xdl explain E_NAME'");
+                .push_str(" (reserved word). See 'xumi explain E_NAME'");
             return Err(e);
         }
         if !self.here().identifier() {
@@ -357,7 +357,7 @@ impl<'a> Parser<'a> {
         if mixed_body {
             let mut e = self.expected("E_SYNTAX", "}");
             e.message.push_str(
-                ". Put bindings inside sync after registers, not beside it; see xdl explain sync",
+                ". Put bindings inside sync after registers, not beside it; see xumi explain sync",
             );
             return Err(e);
         }

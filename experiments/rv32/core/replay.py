@@ -13,7 +13,7 @@ from ...syntax.verify_rtl import ROOT, ToolFailure, run
 from . import live, rtl, session
 from .oracle import GRAPH, vectors
 
-TOP = "Core32.xdl"
+TOP = "Core32.xum"
 
 
 @dataclass(frozen=True)
@@ -46,7 +46,7 @@ def faults(work, commands, rows, mutations, fault_context):
             top.write_text(mutated)
             for engine, command in commands.items():
                 result = invoke(work, command, "--sim", "vectors.jsonl")
-                pattern = (rf"Core32\.xdl:{location}:\d+: E_MISMATCH: {detail} "
+                pattern = (rf"Core32\.xum:{location}:\d+: E_MISMATCH: {detail} "
                            r"inputs=.+ in Core32 \{\} \(end column \d+\)\n")
                 if result.returncode != 1 or not re.fullmatch(pattern, result.stderr):
                     raise ValueError(f"{engine}: expected {detail}, got {result.stderr[:300]}")
@@ -69,7 +69,7 @@ def faults(work, commands, rows, mutations, fault_context):
 
 def command_for(compiler):
     return [compiler, TOP, *[arg for name in GRAPH if name != "Core32"
-                             for arg in ("--lib", name + ".xdl")]]
+                             for arg in ("--lib", name + ".xum")]]
 
 
 def locate(plans, sample):
@@ -85,7 +85,7 @@ def locate(plans, sample):
 def replay(work, compiler, orc, scenarios, mutations, fault_context, *, swaps=False):
     report = dict(sources={}, cases={})
     for name in GRAPH:
-        file = f"{name}.xdl"
+        file = f"{name}.xum"
         data = (ROOT / "examples/rv32" / file).read_bytes()
         report["sources"][file] = digest(data)
         (work / file).write_bytes(data)

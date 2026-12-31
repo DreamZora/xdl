@@ -4,9 +4,9 @@
 
 ## 组合合同
 
-逐位选择已经在端口上的两个等宽字。掩码位为 1 选新值，为 0 选原值，未知时两个相同的已知输入仍给出确定位。只要某位确定改变，`changed` 为 1。所有位均确定不变才为 0，其余为未知。无时钟、寄存器、写入或额外周期。由工程决定是否接受、写到哪里、何时提交。已有[掩码 RAM 写端口](../examples/dma/SharedRam.xdl)继续原生写入，不引入额外读取、仲裁或读改写。
+逐位选择已经在端口上的两个等宽字。掩码位为 1 选新值，为 0 选原值，未知时两个相同的已知输入仍给出确定位。只要某位确定改变，`changed` 为 1。所有位均确定不变才为 0，其余为未知。无时钟、寄存器、写入或额外周期。由工程决定是否接受、写到哪里、何时提交。已有[掩码 RAM 写端口](../examples/dma/SharedRam.xum)继续原生写入，不引入额外读取、仲裁或读改写。
 
-```xdl
+```xumi
 import std.bits as B
 
 module Unit[W: pos = 8](
@@ -20,14 +20,14 @@ module Unit[W: pos = 8](
 ```
 
 - [冻结版](../experiments/stage92/candidate/std/XMaskMerge.xdl)来自 `9f303f4d`，保持[早期实验](../experiments/stage78mask/README.md)的等值保护。直接把异或增量叠加到旧值上，可能把已确定的替换结果变成未知。两版都另用 `((prior ^ replacement) & mask) != 0` 算变化，避免将未选中的未知位误作可能改变。
-- [树版](../experiments/stage92/mask/optimization/std/XMaskMerge.xdl)独立冻结于 `4cb40083`。用普通 XDL 静态生成每个有效八位组的逐位选择，再平衡拼接，最多六层 `cat`。W 大于 64 时原向量公式避免逐位生成。64 是实现切换点。两版都接受正位宽，8、32 为声明覆盖，其他本轮样本收到一条 `N_UNVERIFIED_PARAMS` 提示后继续执行。
-- 负例分别拒绝 W 为 0、单比特误接八位掩码、缺少库根。在 [Unit](../experiments/stage92/mask/Unit.xdl) 上得到 `E_PARAM` 第 3 行第 13 列、`E_TYPE` 第 7 行第 86 列、`E_IMPORT` 第 1 行第 8 列。逐宽验证实际绑定、文件摘要、端口引用、来源位置和双 RTL 引脚名。
+- [树版](../experiments/stage92/mask/optimization/std/XMaskMerge.xdl)独立冻结于 `4cb40083`。用普通 Xumi 静态生成每个有效八位组的逐位选择，再平衡拼接，最多六层 `cat`。W 大于 64 时原向量公式避免逐位生成。64 是实现切换点。两版都接受正位宽，8、32 为声明覆盖，其他本轮样本收到一条 `N_UNVERIFIED_PARAMS` 提示后继续执行。
+- 负例分别拒绝 W 为 0、单比特误接八位掩码、缺少库根。在 [Unit](../experiments/stage92/mask/Unit.xum) 上得到 `E_PARAM` 第 3 行第 13 列、`E_TYPE` 第 7 行第 86 列、`E_IMPORT` 第 1 行第 8 列。逐宽验证实际绑定、文件摘要、端口引用、来源位置和双 RTL 引脚名。
 
 ## 未知位和硬件
 
 [参考模型](../experiments/stage92/mask/__init__.py)独立枚举每一位旧值、新值和掩码的所有二态补全，取一致结果。另用整字补全核对全部 729 个两位组合。举例，三个输入依次为 `x,1,1` 时输出 `1,x`，为 `1,1,x` 时输出 `1,0`，为 `0x,11,11` 时输出 `11,1`。未选中的未知旧位原样传递时 `changed` 仍可为 0。
 
-W 依次取 1、2、3、7、8、9、13、31、32、33、63、64、65、129。前三组穷举 0、1、X，其余按位走查、重复三值和固定种子混合。**每版 28,184 组输入，24,242 组带未知位**。[解释器](../experiments/stage92/mask/Unknown.xdl)保持时钟低电平，利用首沿前未初始化寄存器注入 X，逐位比对值和已知掩码。硬件直接驱动 [Unit](../experiments/stage92/mask/Unit.xdl)，查 Verilog、SystemVerilog、字级 RTLIL、门级 RTLIL 的综合前与 `synth -flatten -noabc` 后结果。两级 RTLIL 先由 Yosys 转为 Verilog 供 Icarus 回放。九条路径的两路输出都与独立预期相符。
+W 依次取 1、2、3、7、8、9、13、31、32、33、63、64、65、129。前三组穷举 0、1、X，其余按位走查、重复三值和固定种子混合。**每版 28,184 组输入，24,242 组带未知位**。[解释器](../experiments/stage92/mask/Unknown.xum)保持时钟低电平，利用首沿前未初始化寄存器注入 X，逐位比对值和已知掩码。硬件直接驱动 [Unit](../experiments/stage92/mask/Unit.xum)，查 Verilog、SystemVerilog、字级 RTLIL、门级 RTLIL 的综合前与 `synth -flatten -noabc` 后结果。两级 RTLIL 先由 Yosys 转为 Verilog 供 Icarus 回放。九条路径的两路输出都与独立预期相符。
 
 下表列出两个输出均被使用时的通用组合单元、拓扑深度和四路的 LUT4 数量范围。所有配置均为零触发器。[逐格式归档](../experiments/stage92/mask/results.json)保留全部宽度、输入和预期摘要、X 差异及导出字节数。
 
@@ -59,9 +59,9 @@ W 依次取 1、2、3、7、8、9、13、31、32、33、63、64、65、129。前
 | MaskedPick RTLIL | 90 / 15 / 31 / 4 | 122 / 18 / 32 / 4 | 90 / 15 / 32 / 4 |
 | MaskedPick 门级 | 78 / 12 / 32 / 4 | 110 / 15 / 32 / 4 | 78 / 12 / 32 / 4 |
 
-1. [ApbGpio](../examples/mcu/ApbGpio.xdl)由四个字节选择改为选通位各复制八次后合并。保持地址、复位、接受条件和寄存器。320 行输入覆盖所有字节选通、重复写、错误和禁止访问。首行只查沿后，其余均查沿前沿后。把字节 1 错接到选通位 0，第 6 拍沿后应为 84，实为 340。若只是固定字节选择，保留四个选择表达式更短。
-2. [ProductView](../examples/word_view/ProductView.xdl)保留乘积、符号处理、动态位移、旧字段与越界保护，在 [XWindow](../experiments/stdlib/std/XWindow.xdl) 内只换字段合并。穷举全部 65,536 个输入。漏掉越界保护，第 50 组应为 0，实为 64。移位先绑定再传入，直接嵌入实参曾触发的 SV 宽度告警已有[单独复现和修复](stage-92-port-widths.md)。此处 SV 映射的树版比原写法增加 4 个 LUT4。
-3. [MaskedPick](../examples/std/MaskedPick.xdl)保留后续最低置位选择和多位检测，显式基线用八个逐位选择拼接。两边共用相同 XFirstOne 源码。1,024 组覆盖相等、全不选和单点变化。错把非空掩码当作变化，第 1 组就会误报。以上三个故障均由解释器捕获并保留首差。
+1. [ApbGpio](../examples/mcu/ApbGpio.xum)由四个字节选择改为选通位各复制八次后合并。保持地址、复位、接受条件和寄存器。320 行输入覆盖所有字节选通、重复写、错误和禁止访问。首行只查沿后，其余均查沿前沿后。把字节 1 错接到选通位 0，第 6 拍沿后应为 84，实为 340。若只是固定字节选择，保留四个选择表达式更短。
+2. [ProductView](../examples/word_view/ProductView.xum)保留乘积、符号处理、动态位移、旧字段与越界保护，在 [XWindow](../experiments/stdlib/std/XWindow.xum) 内只换字段合并。穷举全部 65,536 个输入。漏掉越界保护，第 50 组应为 0，实为 64。移位先绑定再传入，直接嵌入实参曾触发的 SV 宽度告警已有[单独复现和修复](stage-92-port-widths.md)。此处 SV 映射的树版比原写法增加 4 个 LUT4。
+3. [MaskedPick](../examples/std/MaskedPick.xum)保留后续最低置位选择和多位检测，显式基线用八个逐位选择拼接。两边共用相同 XFirstOne 源码。1,024 组覆盖相等、全不选和单点变化。错把非空掩码当作变化，第 1 组就会误报。以上三个故障均由解释器捕获并保留首差。
 4. 已揭盲的 [CalReceipt](../experiments/stage92/hold/) 在临时副本中仅换树版，重跑原轨迹、故障和四格式。只引入掩码组件时，含 45 个触发器的通用单元总数从 200 / 197 降至 148 / 145，深度仍为 13 / 14，后一数为门级路径。此项只记回归。
 
 ## 展开和等待
@@ -79,14 +79,14 @@ W 为 32 时模块映射信号从 7 到 68，归一化两份路径后的 SV 从 
 
 ## 从仓库根复测
 
-需要完整 Git 历史、Python 3.11+、Icarus 12、Yosys 0.52 含 ABC、LLVM 21 及带 ORC 的 release 程序。若普通版与 ORC 程序分开构建，主命令另加 `--orc` 指定后者。用 `--optimized-root` 复核相同树版从其他显式根导入。初始归档使用 `target/release/xdl`，修复 SV 宽度后使用普通版和 ORC 版又跑了一次，观察值和代价均一致。
+需要完整 Git 历史、Python 3.11+、Icarus 12、Yosys 0.52 含 ABC、LLVM 21 及带 ORC 的 release 程序。若普通版与 ORC 程序分开构建，主命令另加 `--orc` 指定后者。用 `--optimized-root` 复核相同树版从其他显式根导入。初始归档使用 `target/release/xumi`，修复 SV 宽度后使用普通版和 ORC 版又跑了一次，观察值和代价均一致。
 
 ```sh
 python3 -m unittest discover -s experiments/stage92/mask -t .
-cargo build --locked --release --features llvm-orc --bin xdl --target-dir target/mask-orc
-python3 -m experiments.stage92.mask --compiler target/mask-orc/release/xdl --jobs 4
+cargo build --locked --release --features llvm-orc --bin xumi --target-dir target/mask-orc
+python3 -m experiments.stage92.mask --compiler target/mask-orc/release/xumi --jobs 4
 python3 -m experiments.stage92.mask.latency
-taskset -c 27 python3 -m experiments.stage92.mask.latency --compiler target/mask-orc/release/xdl --run target/mask-latency.json
+taskset -c 27 python3 -m experiments.stage92.mask.latency --compiler target/mask-orc/release/xumi --run target/mask-latency.json
 ```
 
-计时命令最后一行用于 Linux 上另测，按实际可用核调整编号。硬件复测默认核对归档；使用两份固定候选时，可加 `--write target/mask.json` 另存到新文件。两版均为普通 XDL，未添加核心特例。
+计时命令最后一行用于 Linux 上另测，按实际可用核调整编号。硬件复测默认核对归档；使用两份固定候选时，可加 `--write target/mask.json` 另存到新文件。两版均为普通 Xumi，未添加核心特例。

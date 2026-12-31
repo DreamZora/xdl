@@ -10,7 +10,7 @@ from .runner import run
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--orc", type=Path, help="also test rejection by an LLVM-enabled binary")
     parser.add_argument("--quick", action="store_true", help="restrict the regular matrix to W=8 D=3")
     parser.add_argument("--json", type=Path, help="write the complete report to a file")

@@ -4,10 +4,10 @@
 
 每个窗口固定一个逻辑核，同一台机器交错运行两份独立的旧版文件及一份候选，12 轮遍历六种顺序。比较 CLI 到成功退出、常驻 V1 完整首次与第二次请求、峰值内存。隐式沿另看相同源码 `engine_reuse` 的初始化、IR 优化、本机编译、复用已打包输入的内核耗时和目标文件大小。所有回复须匹配全部观察值及引擎标识。换方案前先看能否缩短首次编译；热路径较两份基线几何均值的退化若两窗均超过 5% 且超出同版配对波动，用同一负载定位后再决定。
 
-从仓库根运行。使用 Linux x86-64、Python 3.10+、`/proc`、`taskset`。两个构建目录中各有 `xdl` 和 `examples/engine_reuse`。按[静态构建方法](../stage143perf/README.md#重放)分别在对应源码目录用同样参数构建，不并发计时。最后一行也可独立复核归档 CSV。
+从仓库根运行。使用 Linux x86-64、Python 3.10+、`/proc`、`taskset`。两个构建目录中各有 `xumi` 和 `examples/engine_reuse`。复查上述旧版计时则在对应的旧修订中以原文件名和脚本重放。按[静态构建方法](../stage143perf/README.md#重放)分别在对应源码目录用同样参数构建，不并发计时。最后一行也可独立复核归档 CSV。
 
 ```sh
-old=/path/to/stage143/target/static-orc/x86_64-unknown-linux-gnu/release
+old=/path/to/baseline/target/static-orc/x86_64-unknown-linux-gnu/release
 new=target/static-orc/x86_64-unknown-linux-gnu/release
 taskset -c 18,20 python3 -m experiments.stage147compile target/compile.csv --builds "$old" "$new"
 python3 -m experiments.stage147compile target/compile.csv
@@ -22,4 +22,4 @@ taskset -c 18,20 python3 -m experiments.stage147compile target/dual.csv --builds
 python3 -m experiments.stage147compile target/dual.csv
 ```
 
-[结果与适用范围](../../docs/stage-147-compile.md)。旧程序的 `xdl` 和探针取相同修订；复现本次对照时用候选 `89380e3a` 目录下的测试台、工程和独立模型。
+[结果与适用范围](../../docs/stage-147-compile.md)。旧程序的 `xumi` 和探针取相同修订；复现本次对照时用候选 `89380e3a` 目录下的测试台、工程和独立模型。

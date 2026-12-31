@@ -37,8 +37,8 @@ done
 `e5c589e8` 是首批作答实际使用的程序。定向补验比较它与 `0e280ba2`。`9c9e57ec` 另补了最后一个漏查词 `unpack`。以下命令用最后一版重读[九题的作答记录](../stage165/answers/attempts.jsonl)和[三题补验](../stage165/feedback/README.md)，按各组实际检索词逐个查询，再还原 18 + 6 份失败原稿。每份仍应被原错误码拒绝，且指出相应的合法写法。文件旁的 [drafts.jsonl](drafts.jsonl) 则来自第 156 阶段的旧题，两次试验独立计数。
 
 ```sh
-python3 -B -m experiments.through165.diagnostics "$out/default/kit/xdl"
-python3 -B -m experiments.stage165.replay "$out/default/kit/xdl"
+python3 -B -m experiments.through165.diagnostics "$out/default/kit/xumi"
+python3 -B -m experiments.stage165.replay "$out/default/kit/xumi"
 ```
 
 [原生操作及整机复测](../stage165/README.md)用新的临时目录保存结果，不覆写原始数据。复查查询词命中、纠错提示和历史硬件都不增加独立作答数。

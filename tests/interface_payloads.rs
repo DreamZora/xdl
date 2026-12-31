@@ -1,7 +1,7 @@
 #![cfg(all(feature = "named-data", feature = "interfaces"))]
 
 use std::collections::BTreeMap;
-use xdl::{compile, project::Project, sim::Values};
+use xumi::{compile, project::Project, sim::Values};
 
 const TOP: &str = "module app(sink src: Bus, source dst: Bus) {
     enum Status { Empty, Busy, Done }

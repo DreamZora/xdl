@@ -1,6 +1,6 @@
 # 62b　按有效推进次数对齐帧标签
 
-**只需要末端输出时，优先复用一次 [std.queues.XDelay](../experiments/stdlib/std/XDelay.xdl)。** 给它指定实际深度，能按深度分配状态，并保持空泡输出为零。把同一个组件逐级串接也能传递所有有效数据，但会为每级的外部保证支付组合逻辑成本。
+**只需要末端输出时，优先复用一次 [std.queues.XDelay](../experiments/stdlib/std/XDelay.xum)。** 给它指定实际深度，能按深度分配状态，并保持空泡输出为零。把同一个组件逐级串接也能传递所有有效数据，但会为每级的外部保证支付组合逻辑成本。
 
 ## 工程接口
 
@@ -46,12 +46,12 @@
 
 ## 复测
 
-仓库根执行，使用 Icarus 12.0、Yosys 0.52 和本次 release。两次全量重建相符。更换编译器时 `--compare` 只允许程序本身的摘要变化。
+第一条编译命令用[现行帧标签示例](../examples/stage62flow/README.md)，历史对照保留上表所列修订的三种实现。仓库根执行，使用 Icarus 12.0、Yosys 0.52 和本次 release。两次全量重建相符。更换编译器时 `--compare` 只允许程序本身的摘要变化。
 
 ```sh
-cargo build --locked --release --bin xdl
-target/release/xdl examples/stage62flow/packed/FrameTags.xdl \
-    --library std.queues=stdlib/std/queues.xdl -P N=4 --emit sv
+cargo build --locked --release --bin xumi
+target/release/xumi examples/stage62flow/FrameTags.xum \
+    --library std.queues=stdlib/std/queues.xum -P N=4 --emit sv
 python3 -m unittest discover -s experiments/stage62flow -t .
 work=$(mktemp -d)
 python3 -m experiments.stage62flow --out "$work/run" --compare

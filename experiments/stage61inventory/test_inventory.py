@@ -17,8 +17,8 @@ from extensions.ihp.sg13g2.engine.timing.sg13g2 import LIBRARIES, LIBRARY_PREFIX
 
 
 PROJECT = Path(__file__).resolve().parents[2] / "examples/stage61"
-XDL = Path(os.getenv("XDL_COMPILER", "target/release/xdl")).resolve()
-LIBERTY = os.getenv("XDL_LIBERTY")
+XUMI = Path(os.getenv("XUMI_COMPILER", "target/release/xumi")).resolve()
+LIBERTY = os.getenv("XUMI_LIBERTY")
 
 
 def oracle(reset):
@@ -27,7 +27,7 @@ def oracle(reset):
             ("req", "ack", "confirmed", "offer", "ready", "accepted", "sent", "tx_rst"),
             ("ack", "req", "arrived", "take", "pending", "delivered", "received", "rx_rst")):
         local, other = f"link.{req}[0]", f"link.{ack}[0]"
-        final, first = f"link.{seen}[0]", "link.xdl$"+seen+"$meta[0]"
+        final, first = f"link.{seen}[0]", "link.xumi$"+seen+"$meta[0]"
         yield local, ready
         yield final, ready
         yield other, first
@@ -51,7 +51,7 @@ def oracle(reset):
 def mapped(work, polarity):
     work.mkdir()
     spec = tomllib.loads((PROJECT / "related.toml").read_text())
-    for file in ("EventMeter.xdl", "Toggle.xdl"):
+    for file in ("EventMeter.xum", "Toggle.xum"):
         text = (PROJECT / file).read_text()
         if polarity == "low":
             text = text.replace("reset sync high(", "reset sync low(")
@@ -62,7 +62,7 @@ def mapped(work, polarity):
             text = text.replace(" = 0\n", "\n")
             spec.pop("resets", None)
         (work / file).write_text(text)
-    cmd = [XDL, "EventMeter.xdl", "--lib", "Toggle.xdl", "--timing", PROJECT / "budgets.xdlt"]
+    cmd = [XUMI, "EventMeter.xum", "--lib", "Toggle.xum", "--timing", PROJECT / "budgets.xumt"]
     for fmt in ("ir", "netmap", "rtlil"):
         subprocess.run([*cmd, "--emit", fmt, "-o", "design." + fmt], cwd=work, check=True)
     lib = (Path(LIBERTY) / (LIBRARY_PREFIX + TYPICAL + ".lib")).read_bytes()
@@ -77,8 +77,8 @@ def mapped(work, polarity):
     return module, meta, graph, *intent.resolve(meta, graph, spec)
 
 
-@unittest.skipUnless(LIBERTY and XDL.is_file() and shutil.which("yosys"),
-                     "requires XDL, Yosys and the pinned typical SG13G2 model")
+@unittest.skipUnless(LIBERTY and XUMI.is_file() and shutil.which("yosys"),
+                     "requires Xumi, Yosys and the pinned typical SG13G2 model")
 class PhysicalInventory(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -104,7 +104,7 @@ class PhysicalInventory(unittest.TestCase):
                 self.assertEqual(len(cells), 12)
                 for cell, label in cells.items():
                     self.assertEqual(report["aliases"][cell][0]["signal"], "EventMeter." + label)
-                    tx = label.startswith(("accepted", "link.req", "link.confirmed", "link.xdl$confirmed"))
+                    tx = label.startswith(("accepted", "link.req", "link.confirmed", "link.xumi$confirmed"))
                     self.assertEqual(report["registers"][cell], "tx_clk" if tx else "rx_clk")
                 self.assertCountEqual(expected, [(cells[a[:-2]] if a.endswith("/Q") else a,
                                                   cells[b[:-2]] if b.endswith("/D") else b)
@@ -125,7 +125,7 @@ class PhysicalInventory(unittest.TestCase):
                 cells, ports, nets = module["cells"], module["ports"], module["netnames"]
                 count = cells[regs["accepted[1]"]]
                 pins = count["connections"]
-                first = cells[regs["link.xdl$arrived$meta[0]"]]["connections"]
+                first = cells[regs["link.xumi$arrived$meta[0]"]]["connections"]
                 clear, = (c["connections"] for c in cells.values() if c["type"] == "sg13g2_nor2b_1"
                           and c["connections"]["Y"] == first["D"])
                 if fault == "clock":
@@ -139,7 +139,7 @@ class PhysicalInventory(unittest.TestCase):
                 elif fault == "new_cdc":
                     pins["D"] = ports["received"]["bits"][:1]
                 elif fault == "missing_stage_mark":
-                    del nets["link.xdl$arrived$meta"]["attributes"]["ASYNC_REG"]
+                    del nets["link.xumi$arrived$meta"]["attributes"]["ASYNC_REG"]
                 elif fault == "extra_meta_sink":
                     ports["received"]["bits"][0] = first["Q"][0]
                 elif fault == "latch":

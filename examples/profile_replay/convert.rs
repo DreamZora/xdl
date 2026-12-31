@@ -1,7 +1,7 @@
 //! Restore one exact integer per output port for both native replay probes.
 use super::common::Captures;
 use num_bigint::BigUint;
-use xdl::sim::OrcTrace;
+use xumi::sim::OrcTrace;
 
 pub(super) fn convert(trace: &OrcTrace, ports: usize) -> Result<Captures, String> {
     let mut values = Vec::new();

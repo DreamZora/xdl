@@ -10,7 +10,7 @@ use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
 use std::io::{BufRead, BufReader, Read};
-use xdl::project::Build;
+use xumi::project::Build;
 
 pub(super) use bundle::replay;
 

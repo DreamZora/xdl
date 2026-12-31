@@ -10,7 +10,7 @@ import sys
 from tempfile import TemporaryDirectory
 import tomllib
 
-from xdl_tools.coverage import require, unique
+from xumi_tools.coverage import require, unique
 from . import prepare
 from .timing import DATABASE, POLICY, check
 
@@ -57,7 +57,7 @@ def run(work, netlist, target, layout, seed):
     cfg = load(target)
     net, expected = prepare(json.loads(netlist, object_pairs_hook=unique), cfg, layout)
     check_period(cfg["period_ps"], signed=expected[0])
-    share = Path(os.environ.get("XDL_ICE_ROOT", "/usr")).resolve()/"share"
+    share = Path(os.environ.get("XUMI_ICE_ROOT", "/usr")).resolve()/"share"
     library = (share/POLICY["timing_file"]).read_bytes()
     require(sha256(library).hexdigest() == DATABASE, "unexpected timing database")
     tool = shutil.which("nextpnr-ice40")
@@ -73,7 +73,7 @@ def run(work, netlist, target, layout, seed):
             "--asc", "test.asc", "--report", "report.json", "--sdf", "timing.sdf",
             "--detailed-timing-report"]
     prefix = []
-    if "XDL_ICE_ROOT" in os.environ:
+    if "XUMI_ICE_ROOT" in os.environ:
         prefix = ["bwrap", "--ro-bind", "/", "/", "--bind", work, work, "--ro-bind", share, "/usr/share"]
     proc = subprocess.run([*prefix, tool, *args], cwd=work, capture_output=True, timeout=90)
     (work/"route.log").write_bytes(proc.stdout + proc.stderr)

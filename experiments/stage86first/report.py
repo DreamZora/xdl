@@ -1,7 +1,7 @@
 """Check first-error regressions independently from successful edits."""
 import json
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage86reuse.__main__ import verify as paired
 from . import HERE, PATCH
 

@@ -83,11 +83,11 @@ class OutputTests(unittest.TestCase):
         case = Case(3, 3, 1)
         nets, cells = {}, {}
         for i in range(6):
-            key = "xdl$" + ("recent" if i < 3 else "older") + f"${i % 3}"
+            key = "xumi$" + ("recent" if i < 3 else "older") + f"${i % 3}"
             nets[key] = dict(attributes={}, bits=[10+i])
             cells[key] = dict(type="$_DFFE_PP_", connections=dict(C=[5], Q=[10+i]))
         module = dict(netnames=nets, cells=cells, ports={"clk": dict(bits=[5])})
         audit_gates(case, module)
-        nets["xdl$recent$0"]["bits"] = [13]
+        nets["xumi$recent$0"]["bits"] = [13]
         with self.assertRaisesRegex(ValueError, "disjoint"):
             audit_gates(case, module)

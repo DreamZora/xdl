@@ -63,8 +63,8 @@ A 两档的候选新进程重放稍慢。B 两档未见一致方向。这组小�
 ```bash
 python3 -m unittest discover -s experiments/stage52ai -t .
 work=$(mktemp -d)
-base=target/p51/default/release/xdl
-trial=target/p52/frozen/release/xdl
+base=target/p51/default/release/xumi
+trial=target/p52/frozen/release/xumi
 python3 -m experiments.stage52ai --baseline "$base" --candidate "$trial" --jobs 4 --out "$work/run" --compare
 python3 -m experiments.stage52ai.measure "$work/run/results.json" --candidate "$trial" --out "$work/timing"
 python3 -m experiments.stage52ai.cost --candidate "$trial" --report "$work/run/results.json" --out "$work/cost.json"

@@ -18,9 +18,9 @@ class MCU(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "watchdog"):
                 live.restart(broken)
 
-    @unittest.skipUnless(Path("target/release/xdl").is_file(), "requires cargo build --release")
+    @unittest.skipUnless(Path("target/release/xumi").is_file(), "requires cargo build --release")
     def test_narrow_load_never_pops_uart_after_relocation(self):
-        compiler = Path("target/release/xdl").resolve()
+        compiler = Path("target/release/xumi").resolve()
         # Replace only LW t0,4(s0) with LB, LBU, LH or LHU in the same word.
         # Probe upper lanes too, so guarding just the first byte cannot pass.
         for name, base in (("full", 0x1000), ("moved", 0x2000), ("full", 0x1000)):

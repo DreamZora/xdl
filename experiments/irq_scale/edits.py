@@ -30,7 +30,7 @@ def project(banks):
         root = Path(tmp)
         if materialize(root, banks=banks) != "IrqTree":
             raise ValueError("wrong IRQ tree top")
-        return {p.name: p.read_text() for p in sorted(root.glob("*.xdl"))}
+        return {p.name: p.read_text() for p in sorted(root.glob("*.xum"))}
 
 
 def sweep(banks, *, latched=False, drain=False, spare=False):
@@ -62,26 +62,26 @@ def sweep(banks, *, latched=False, drain=False, spare=False):
 
 
 def workload(sources):
-    initial = sources | {"board.xdlt": CLOCK, "read.jsonl": vectors(sweep(BANKS)),
-                         "Unused.xdl": "module Unused(in x: bit, out y: bit) { drive y = x }\n"}
+    initial = sources | {"board.xumt": CLOCK, "read.jsonl": vectors(sweep(BANKS)),
+                         "Unused.xum": "module Unused(in x: bit, out y: bit) { drive y = x }\n"}
     yield "initial", initial, ACTIVE
-    s = initial | {"Unused.xdl": edit(initial["Unused.xdl"], "= x", "= !x")}
+    s = initial | {"Unused.xum": edit(initial["Unused.xum"], "= x", "= !x")}
     yield "unrelated", s, set()
-    s = s | {"board.xdlt": edit(CLOCK, "max 1.1ns", "max 1.2ns")}
+    s = s | {"board.xumt": edit(CLOCK, "max 1.1ns", "max 1.2ns")}
     yield "budget", s, set()
-    leaf = edit(s["IrqCell.xdl"], "reg latched: bit = 0", "reg latched: bit = 1")
-    s = s | {"IrqCell.xdl": leaf, "read.jsonl": vectors(sweep(BANKS, latched=True))}
+    leaf = edit(s["IrqCell.xum"], "reg latched: bit = 0", "reg latched: bit = 1")
+    s = s | {"IrqCell.xum": leaf, "read.jsonl": vectors(sweep(BANKS, latched=True))}
     yield "shared_reset", s, ACTIVE
     yield "stale_expected", s | {"read.jsonl": initial["read.jsonl"]}, "E_MISMATCH"
     yield "repair_expected", s, set()
     broken = edit(leaf, "drive pending = latched", "drive pending = missing_latch")
-    yield "broken_leaf", s | {"IrqCell.xdl": broken}, "E_NAME"
+    yield "broken_leaf", s | {"IrqCell.xum": broken}, "E_NAME"
     yield "repair_leaf", s, set()
-    bank = edit(s["IrqBank.xdl"], "reg enables: uint[32] = 0", f"reg enables: uint[32] = {LANE}")
-    s = s | {"IrqBank.xdl": bank, "read.jsonl": vectors(sweep(BANKS, latched=True, drain=True))}
+    bank = edit(s["IrqBank.xum"], "reg enables: uint[32] = 0", f"reg enables: uint[32] = {LANE}")
+    s = s | {"IrqBank.xum": bank, "read.jsonl": vectors(sweep(BANKS, latched=True, drain=True))}
     yield "group_mask", s, {"IrqTree", "IrqBank"}
-    tree = edit(s["IrqTree.xdl"], "in clk: clock,", "in clk: clock, in spare: bit,")
-    s = s | {"IrqTree.xdl": tree, "read.jsonl": vectors(sweep(BANKS, latched=True, drain=True, spare=True))}
+    tree = edit(s["IrqTree.xum"], "in clk: clock,", "in clk: clock, in spare: bit,")
+    s = s | {"IrqTree.xum": tree, "read.jsonl": vectors(sweep(BANKS, latched=True, drain=True, spare=True))}
     yield "interface", s, {"IrqTree"}
     yield "restore", initial, ACTIVE
 
@@ -92,8 +92,8 @@ def verify(label, expected, reply):
         if reply["ok"] is not False or not d or d["code"] != expected:
             raise ValueError(f"{label}: expected {expected}, got {d}")
         if expected == "E_NAME":
-            if (d["instance"] != "IrqTree.group0.line0" or d["primary"]["file"] != "IrqCell.xdl"
-                    or d["secondary"]["file"] != "IrqBank.xdl"):
+            if (d["instance"] != "IrqTree.group0.line0" or d["primary"]["file"] != "IrqCell.xum"
+                    or d["secondary"]["file"] != "IrqBank.xum"):
                 raise ValueError(f"{label}: wrong cell context {d}")
         else:
             event = d["event"]
@@ -123,7 +123,7 @@ def verify(label, expected, reply):
 
 
 def measure(binary, folder, process, steps):
-    return dict(measure_steps(binary, folder, process, steps, "IrqTree.xdl",
+    return dict(measure_steps(binary, folder, process, steps, "IrqTree.xum",
                               workload(project(BANKS)), verify),
                 samples=SAMPLES, banks=BANKS, sources=BANKS*32)
 
@@ -133,10 +133,10 @@ def walk(binary, folder, process):
     previous, fingerprints, history = {}, {}, []
     for banks in (30, 31, 32, 31, 30):
         rows, _ = suite(banks, quick=True)
-        files = project(banks) | {"board.xdlt": CLOCK, "read.jsonl": vectors(rows)}
+        files = project(banks) | {"board.xumt": CLOCK, "read.jsonl": vectors(rows)}
         apply(folder, previous, files)
         previous = files
-        req = message("IrqTree.xdl", files, ["ir", "map", "sv", "v", "timing"])
+        req = message("IrqTree.xum", files, ["ir", "map", "sv", "v", "timing"])
         if history:
             invoke(folder, binary, req, "--verify-map", "map", error="E_STALE_MAP")
         reply = request(process, req)

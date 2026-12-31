@@ -20,7 +20,7 @@ class TestReference(unittest.TestCase):
         for case in CASES:
             if case.code:
                 continue
-            files = {"Pair.xdlt": case.board, "Lane.xdl": case.lane, **dict(case.extras)}
+            files = {"Pair.xumt": case.board, "Lane.xum": case.lane, **dict(case.extras)}
             for budget in case.budgets:
                 for path, row, col in budget.sources:
                     part = files[path].splitlines()[row - 1][col - 1:]

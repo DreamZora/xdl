@@ -1,10 +1,10 @@
 # 36a · iCE40 HX1K 有初值的同步 RAM
 
-[普通 XDL](../experiments/stage36a/Ram.xdl) 的 `read_old` 在 HX1K 上保住了一个 256 × 16 RAM 块。从 4,096 位配置初值到复位后重新读出的数据，解释器、SV、映射原语、布线单元和位流解码引脚均符合[独立数组判据](../experiments/stage36a/oracle.py)。基线编译器的 `read_new` 行为正确，但映射成触发器后放不下。用[显式旁路](../experiments/stage36a/bypass/Ram.xdl)返回新值能恢复块 RAM，额外占用 75 个逻辑单元。
+[普通 Xumi](../experiments/stage36a/Ram.xum) 的 `read_old` 在 HX1K 上保住了一个 256 × 16 RAM 块。从 4,096 位配置初值到复位后重新读出的数据，解释器、SV、映射原语、布线单元和位流解码引脚均符合[独立数组判据](../experiments/stage36a/oracle.py)。基线编译器的 `read_new` 行为正确，但映射成触发器后放不下。用[显式旁路](../experiments/stage36a/bypass/Ram.xum)返回新值能恢复块 RAM，额外占用 75 个逻辑单元。
 
 ## 同器件对照
 
-按[事前约定](../experiments/stage36a/README.md)，固定 TQ144、[68 个封装脚](../experiments/stage36a/pins.pcf)、主钟 25 MHz、种子 41、heap 和 router1。XDL 基线为 `97c38cb`，SV 用 Yosys 0.52 的 `synth_ice40 -device hx`。表中前三项是映射资源，后两项是 nextpnr-ice40 0.9-3 的布局布线结果。频率是同域估计。
+按[事前约定](../experiments/stage36a/README.md)，固定 TQ144、[68 个封装脚](../experiments/stage36a/pins.pcf)、主钟 25 MHz、种子 41、heap 和 router1。Xumi 基线为 `97c38cb`，SV 用 Yosys 0.52 的 `synth_ice40 -device hx`。表中前三项是映射资源，后两项是 nextpnr-ice40 0.9-3 的布局布线结果。频率是同域估计。
 
 | 写法和镜像 | SB_RAM40_4K | FF | LUT4 | LC | MHz |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -19,7 +19,7 @@
 
 ## 初值与复位
 
-[工程](../experiments/stage36a/xdl.toml)用 `[images]` 绑定 DATA。先核对[锁](../experiments/stage36a/xdl.lock)、网表中的镜像摘要和 SV，再按 `(0x9e37 × 地址 + 0x5a91) mod 65536` 独立计算每个字。每条完整轨迹 5,450 拍，共 10,899 个 16 位样本。第一拍同步复位前读口尚无合同值，只从第一个上升沿后开始比。此后沿前 P、沿后 S 均查全字，X 或 Z 会失败。
+[工程](../experiments/stage36a/xumi.toml)用 `[images]` 绑定 DATA。先核对[锁](../experiments/stage36a/xumi.lock)、网表中的镜像摘要和 SV，再按 `(0x9e37 × 地址 + 0x5a91) mod 65536` 独立计算每个字。每条完整轨迹 5,450 拍，共 10,899 个 16 位样本。第一拍同步复位前读口尚无合同值，只从第一个上升沿后开始比。此后沿前 P、沿后 S 均查全字，X 或 Z 会失败。
 
 | 拍次，从 1 计 | 激励和必须观察到的行为 |
 | --- | --- |
@@ -44,10 +44,10 @@ Python 3.11+ 可跑七项离线检查。位流重放需 IceStorm 20250207、Icar
 
 ```sh
 python3 -m unittest discover -s experiments/stage36a -t .
-python3 -m experiments.stage36a --replay "${XDL_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v" --out target/replay36a
+python3 -m experiments.stage36a --replay "${XUMI_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v" --out target/replay36a
 ```
 
-[完整驱动](../experiments/stage36a/__main__.py)还需要 Yosys、ABC、nextpnr 和对应 chipdb。固定旧编译器以保留原生读新失败对照，在独立目录构建。
+[完整驱动](../experiments/stage36a/__main__.py)还需要 Yosys、ABC、nextpnr 和对应 chipdb。固定旧编译器以保留原生读新失败对照。以下使用历史文件名与工程锁，请在[更名前的检出](https://github.com/DreamZora/xdl/tree/v0.1.0a1)中执行。
 
 ```sh
 mkdir -p target/source36a

@@ -1,10 +1,10 @@
 //! Parameter specialization, source provenance and resource limits of static bindings.
-use xdl::compile;
+use xumi::compile;
 
 #[test]
 fn for_stays_contextual() {
     let src = "module P(in for:bit, out q:bit){drive q=for}";
-    compile("P.xdl", src, &Default::default()).unwrap();
+    compile("P.xum", src, &Default::default()).unwrap();
 }
 
 #[cfg(not(feature = "static-generate"))]
@@ -12,7 +12,7 @@ fn for_stays_contextual() {
 fn templates_require_an_explicit_feature() {
     for statement in ["for i in 1 {}", "if 0 == 0 {}", "let a[0]=x"] {
         let src = format!("module P(in x:bit, out q:bit){{ {statement} drive q=x }}");
-        assert!(compile("P.xdl", &src, &Default::default()).is_err());
+        assert!(compile("P.xum", &src, &Default::default()).is_err());
     }
 }
 
@@ -20,8 +20,8 @@ fn templates_require_an_explicit_feature() {
 mod enabled {
     use super::compile;
     use std::collections::BTreeMap;
-    use xdl::project::{Build, Project};
-    use xdl::sim::{Interpreter, Values};
+    use xumi::project::{Build, Project};
+    use xumi::sim::{Interpreter, Values};
 
     const PARITY: &str = "module P[N:pos=4](in x:uint[N],out q:bit){
         const COUNT=N
@@ -35,7 +35,7 @@ mod enabled {
     #[test]
     fn unselected_negative_index_is_never_evaluated() {
         for n in 1..=6u32 {
-            let d = compile("P.xdl", PARITY, &BTreeMap::from([("N".into(), n.into())])).unwrap();
+            let d = compile("P.xum", PARITY, &BTreeMap::from([("N".into(), n.into())])).unwrap();
             let mut sim = Interpreter::new(&d).unwrap();
             for x in 0..(1u32 << n) {
                 let sample = sim.step(&Values::from([("x".into(), x.into())])).unwrap();
@@ -58,12 +58,12 @@ mod enabled {
     }";
     const GATE: &str = "module Gate[W:pos=1](in d:bit,out q:bit) where W<=3 {drive q=!d}";
 
-    fn build(project: &mut Project, top: &str, gate: &str, n: u32) -> xdl::Result<Build> {
+    fn build(project: &mut Project, top: &str, gate: &str, n: u32) -> xumi::Result<Build> {
         let files = BTreeMap::from([
-            ("Top.xdl".into(), top.into()),
-            ("Gate.xdl".into(), gate.into()),
+            ("Top.xum".into(), top.into()),
+            ("Gate.xum".into(), gate.into()),
         ]);
-        project.build(&files, "Top.xdl", &BTreeMap::from([("N".into(), n.into())]))
+        project.build(&files, "Top.xum", &BTreeMap::from([("N".into(), n.into())]))
     }
 
     #[test]
@@ -162,7 +162,7 @@ mod enabled {
             let body = format!(
                 "if {a} {op} {b} {{for i in 4 {{ let n[i]:uint[i+1]=i }} }} else {{let bad=missing}}"
             );
-            compile("P.xdl", &module(&body), &Default::default()).unwrap();
+            compile("P.xum", &module(&body), &Default::default()).unwrap();
         }
     }
 
@@ -187,7 +187,7 @@ mod enabled {
             ("for i in 2 {drive q=x}", "E_SYNTAX"),
             ("if 1==1 {} else {let a=}", "E_SYNTAX"),
         ] {
-            let e = compile("P.xdl", &module(body), &Default::default()).unwrap_err();
+            let e = compile("P.xum", &module(body), &Default::default()).unwrap_err();
             assert_eq!((e.code, e.at.line), (code, 2), "{body}: {e:?}");
         }
     }
@@ -202,10 +202,10 @@ mod enabled {
                 drive q=i
             }
         }";
-        let error = compile("R.xdl", src, &Default::default()).unwrap_err();
+        let error = compile("R.xum", src, &Default::default()).unwrap_err();
         assert_eq!(error.code, "E_DUP", "{error:?}");
         compile(
-            "P.xdl",
+            "P.xum",
             &module("if 0==1 {let i=x} for i in 2 {let a[i]=x} for i in 2 {let b[i]=a[i]}"),
             &Default::default(),
         )
@@ -215,7 +215,7 @@ mod enabled {
     #[test]
     fn limits_cover_empty_loops_large_naturals_and_nested_work() {
         let nested = |n| format!("{}{}", "if 1==1 {".repeat(n), "}".repeat(n));
-        compile("P.xdl", &module(&nested(16)), &Default::default()).unwrap();
+        compile("P.xum", &module(&nested(16)), &Default::default()).unwrap();
         for body in [
             nested(17),
             format!("let v{}=x", "[0]".repeat(17)),
@@ -223,7 +223,7 @@ mod enabled {
             "for i in 18446744073709551616 {}".into(),
             "for i in 2 {for j in 40000 {}}".into(),
         ] {
-            let e = compile("P.xdl", &module(&body), &Default::default()).unwrap_err();
+            let e = compile("P.xum", &module(&body), &Default::default()).unwrap_err();
             assert_eq!(e.code, "E_LIMIT", "{body}: {e:?}");
         }
     }
@@ -256,7 +256,7 @@ mod enabled {
     fn a_cached_subtree_reports_the_same_overflowing_leaf_as_a_fresh_walk() {
         let sources = BTreeMap::from([
             (
-                "Top.xdl".into(),
+                "Top.xum".into(),
                 "module Top[N:pos=1](in x:bit,out q:bit){
                 for i in N*16000 {}
                 inst gate=Gate(x=x)
@@ -265,7 +265,7 @@ mod enabled {
                 .into(),
             ),
             (
-                "Gate.xdl".into(),
+                "Gate.xum".into(),
                 "module Gate(in x:bit,out q:bit){
                 for i in 20000 {}
                 inst leaf=Leaf(x=x)
@@ -274,19 +274,19 @@ mod enabled {
                 .into(),
             ),
             (
-                "Leaf.xdl".into(),
+                "Leaf.xum".into(),
                 "module Leaf(in x:bit,out q:bit){for i in 20000 {} drive q=x}".into(),
             ),
         ]);
         let mut p = Project::default();
-        p.build(&sources, "Top.xdl", &Default::default()).unwrap();
+        p.build(&sources, "Top.xum", &Default::default()).unwrap();
         let n = BTreeMap::from([("N".into(), 2u32.into())]);
-        let hot = p.build(&sources, "Top.xdl", &n).unwrap_err();
+        let hot = p.build(&sources, "Top.xum", &n).unwrap_err();
         let cold = Project::default()
-            .build(&sources, "Top.xdl", &n)
+            .build(&sources, "Top.xum", &n)
             .unwrap_err();
         assert_eq!(hot.code, "E_LIMIT");
-        assert_eq!(hot.source.as_deref(), Some("Leaf.xdl"));
+        assert_eq!(hot.source.as_deref(), Some("Leaf.xum"));
         assert!(hot.message.contains("Top.gate.leaf"));
         assert_eq!(format!("{hot:?}"), format!("{cold:?}"));
     }

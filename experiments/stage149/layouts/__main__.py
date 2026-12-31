@@ -38,7 +38,7 @@ def generate(work, cmd, case, baseline):
     require((plan["policy"], plan["banks"], plan["ram_bits"]) ==
             (case.policy, len(expected), bits), plan)
     require(json.loads(success(invoke(work, call, "--check")))["status"] == "checked", plan)
-    design = f"bank/{case.name}.xdl"
+    design = f"bank/{case.name}.xum"
     checked = json.loads(success(invoke(work, cmd, "memory", design, "--check", f"bank/{case.name}.json")))
     require((checked["status"], checked["checked"]) == ("matched", len(expected)), checked)
     result = json.loads(success(invoke(work, cmd, "memory", design)))

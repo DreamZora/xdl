@@ -1,19 +1,19 @@
 # 第 159 阶段：在同一进程连续审阅草稿
 
-用 `xdl --session-v1` 审阅编辑器内存里的源码，可以保留工程和上一次成功预览，不必每改一处就重启、读取整个程序并重新编译原设计。每次仍要按当前内容核对全部输入，并从初态运行选中的测试。只审一次或直接比较文件时，仍用 [`assist --review`](stage-156-assist.md)。
+用 `xumi --session-v1` 审阅编辑器内存里的源码，可以保留工程和上一次成功预览，不必每改一处就重启、读取整个程序并重新编译原设计。每次仍要按当前内容核对全部输入，并从初态运行选中的测试。只审一次或直接比较文件时，仍用 [`assist --review`](stage-156-assist.md)。
 
 ## 给共享采样级加一
 
-从仓库根启动 `xdl --session-v1`，每行发一份完整 JSON。先取[原工程](../experiments/stage124/ports/xdl.toml)在 `left` 附近的源码：
+从仓库根启动 `xumi --session-v1`，每行发一份完整 JSON。先取[原工程](../experiments/stage124/ports/xumi.toml)在 `left` 附近的源码：
 
 ```json
-{"version":1,"top":"experiments/stage124/ports/xdl.toml","review":{"plan":"experiments/stage156/review.json","path":"left"}}
+{"version":1,"top":"experiments/stage124/ports/xumi.toml","review":{"plan":"experiments/stage156/review.json","path":"left"}}
 ```
 
-将回复顶层的 `snapshot` 字符串原样填入下一行的 `review.baseline`。把 `/path/to/xdl` 换成仓库绝对路径。以下草稿把两个实例的采样规则一起改为模 128 加一：
+将回复顶层的 `snapshot` 字符串原样填入下一行的 `review.baseline`。把 `/path/to/xumi` 换成仓库绝对路径。以下草稿把两个实例的采样规则一起改为模 128 加一：
 
 ```json
-{"version":1,"top":"experiments/stage124/ports/xdl.toml","review":{"plan":"experiments/stage156/review.json","path":"left","baseline":"<snapshot>"},"overlays":{"/path/to/xdl/experiments/stage124/ports/sample_stage.xdl":"module sample_stage[W: pos = 3](in clk: clock, in rst: bit, in din: uint[W], out q: uint[W]) { sync rising(clk) reset high(rst) { reg sample: uint[W] = 0 next sample = din +% 1 drive q = sample } }"}}
+{"version":1,"top":"experiments/stage124/ports/xumi.toml","review":{"plan":"experiments/stage156/review.json","path":"left","baseline":"<snapshot>"},"overlays":{"/path/to/xumi/experiments/stage124/ports/sample_stage.xum":"module sample_stage[W: pos = 3](in clk: clock, in rst: bit, in din: uint[W], out q: uint[W]) { sync rising(clk) reset high(rst) { reg sample: uint[W] = 0 next sample = din +% 1 drive q = sample } }"}}
 ```
 
 - 本次 `review.selection.selected` 只含 `adjustments`，三个样本都符合预期；`activity` 仍在 `deferred`。展开后仍为 14 位寄存器。看 `review.diff` 查硬件差异，`review.wiring.unchecked_changes` 查未受规则覆盖的改接。

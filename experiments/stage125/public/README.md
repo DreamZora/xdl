@@ -3,9 +3,11 @@
 - [读出二维采样帧](../../../examples/sampling/typed/README.md)：输入接口直接传递有符号数组和行列坐标。使用原来的九拍输入。
 - [接收命令并返回决定](queue/README.md)：正向载荷按 `T` 例化，反向回执内含枚举。带十二拍输入和可独立运行的原位串版。
 
-这两项工程用单个开发版 `xdl` 执行，调用命令见各自的 README。需要硬件输出时，将 `--sim 文件` 换为 `--emit sv`、`--emit v`、`--emit rtlil` 或 `--emit gates`。各自的激励和 XDL 文件已随工程提供。只验证一个接口是否匹配，用 `--emit signature` 即可。
+这两项工程用单个开发版 `xumi` 执行，调用命令见各自的 README。需要硬件输出时，将 `--sim 文件` 换为 `--emit sv`、`--emit v`、`--emit rtlil` 或 `--emit gates`。各自的激励和 Xumi 文件已随工程提供。只验证一个接口是否匹配，用 `--emit signature` 即可。
 
 ## 开发机复测
+
+以下命令复测更名前的历史结果。请先用 `git worktree add --detach ../replay-125-public 7eaade15` 检出迁移前的脚本与输入，在该独立目录中按原修订执行。
 
 基线 `cf147b92` 与候选 `a1d354ef` 各用默认 release；另从候选建立[静态 ORC](../../../docs/stage-7d3.md#静态单文件构建)。按下列方式保留这三个文件，`old`、`candidate` 和 `jit` 均为可执行程序路径。开发机外部核对使用 Python 3.11+、Yosys、Icarus 和 vvp。
 

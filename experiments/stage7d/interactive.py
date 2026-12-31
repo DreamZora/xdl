@@ -58,7 +58,7 @@ def stream(case, rows, sample, phase, pin, location):
 
 
 def streams():
-    blink = Case("blink", "Blink", (EXAMPLES / "blink/next.xdl",),
+    blink = Case("blink", "Blink", (EXAMPLES / "blink/next.xum",),
                  dict(CLK_HZ=18, BLINK_HZ=3), dict(rst=1), dict(led=1))
     short = (EXAMPLES / "blink/short.jsonl").read_text().splitlines()
     rows = ((r["inputs"], r.get("before"), r["expect"]) for r in map(json.loads, short))

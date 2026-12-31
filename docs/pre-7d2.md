@@ -9,32 +9,32 @@
 | 工程和报告 | 正常输入 | 有意制造的错误与检查 |
 | --- | --- | --- |
 | [Pipe](measurements/pipe-gate.json) | 两种声明顺序各 101 拍。对照手写顶层，收发各 32 字节，阻塞 12 拍，同拍收发 28 次。两队列共 36 位状态，展平后零组合环 | 吞掉反压会在期望 2 时读到 9。纯组合和跨层闭环均报 `E_COMB_LOOP`。保留签名，把叶输出从寄存改为直通再恢复，9 次冷热结果一致 |
-| [双源轮询 UART](measurements/round-robin.json) | DIV=3、8 共 15,033 拍。每组 A/B 接收 72/71 个，半帧复位取消 4/3 个，各完成 68 个。每组 128 个持续竞争窗口均交替授权 | 晚到者抢占在第 9 拍暴露，忽略反压在第 6 拍暴露。解释器定位顶层驱动，验收脚本沿 IR 核对已知注入点 `Grant.xdl` 第 10、14 行。30 次冷热比较通过 |
+| [双源轮询 UART](measurements/round-robin.json) | DIV=3、8 共 15,033 拍。每组 A/B 接收 72/71 个，半帧复位取消 4/3 个，各完成 68 个。每组 128 个持续竞争窗口均交替授权 | 晚到者抢占在第 9 拍暴露，忽略反压在第 6 拍暴露。解释器定位顶层驱动，验收脚本沿 IR 核对已知注入点 `Grant.xum` 第 10、14 行。30 次冷热比较通过 |
 | [R1 五个部件](measurements/rv32-r1.json) | 立即数、译码、ALU、字节通道、寄存器堆共 8,847 个样本。另测线性读口 1,187 个。覆盖全部 32 种移位量及 1,024 个读地址对 | 五个独立改错副本均命中首个失配。另查索引和位宽等五项诊断。Lane32 暴露的 SV 取反与尺寸转换歧义已在输出器修复 |
 | [R1 本地端点](measurements/local-bus.json) | 3,129 拍，接受 1,033 次，交付 1,031 次，复位取消两次。13 次副作用。响应堵塞时保持，读清零只发生一次 | 数据接错、重复接受、漏清零和漏报错分别在第 3、4、22、33 拍发现。另查错方向、缺字段和宽度冲突 |
 | [N1a 乘加](measurements/mac-n1a.json) | 两种写法各穷举 65,536 对 INT8，再各跑单级和两级各 4,096 拍，共 147,456 个样本。沿前读旧权重与相邻级旧值，沿后同时更新 | 错误零扩展、调换激活值与旁路相邻级均在第 2 或第 3 拍发现。Horner 网表首次超过 30 秒，单独将综合网表 vvp 限时设为 120 秒后全量重跑通过 |
 
-[清单](../experiments/project_manifest/README.md)另验 Rig、Pipe、仲裁的 96、101、35 拍短测。八文件 Rig 的完整 769 拍在解释器和双 RTL 通过，10 次时序会话匹配冷构建。R1 的 40 个译码类别仅检查分类。当前端点最多一笔在途。尚未执行 XDL 处理器程序或 AXI、AHB 协议。N1a 为高有效同步复位，N1b 再做上游低有效异步复位 PE。此次未重跑 R0、N0 上游环境。
+[清单](../experiments/project_manifest/README.md)另验 Rig、Pipe、仲裁的 96、101、35 拍短测。八文件 Rig 的完整 769 拍在解释器和双 RTL 通过，10 次时序会话匹配冷构建。R1 的 40 个译码类别仅检查分类。当前端点最多一笔在途。尚未执行 Xumi 处理器程序或 AXI、AHB 协议。N1a 为高有效同步复位，N1b 再做上游低有效异步复位 PE。此次未重跑 R0、N0 上游环境。
 
 ## 语言选择和代价
 
 - **连接与诊断。** 采用[块内实例输出可见](syntax.md#rust-跨实例接线)。直接保留两条具名实例调用和 `let` 的词法顺序。显式声明中间线也能表达反馈，但要额外指定驱动并检查漏接与重驱动，当前没有要求引入这套语法的用例。按端口计算组合依赖，寄存器处截断。仿真按节点依赖重排，保留实例状态和更新时机。互斥条件或仅部分位相交时可能保守拒绝。协议层仍须检查反压是否合法。
 - **诊断规模。** [共享路径试验](../experiments/hierarchy_probe/README.md#共享组合路径)中，128×128 路依赖共用一条链。按输出记录父指针后，峰值 RSS 中位数从 109,288 降到 6,916 KiB，SV 逐字相同。实际报环时展开需要的路径。此结果只适用于该输入。
-- **读口与数组。** [32×32 寄存器堆](../experiments/rv32/parts/README.md)采用两读一写、x0 不存储、同址沿前旧值和沿后新值。两种读口同为 142 行、992 个触发器，平衡版 3,098 单元、最长 6 级，线性版 3,218 单元、35 级。选平衡树。31 条更新和 62 条读选择由生成器产生可独立编译的 XDL，保留地址范围名。优先评估定长数组和静态重复生成，须定义非二次幂越界与索引到源码的映射。
+- **读口与数组。** [32×32 寄存器堆](../experiments/rv32/parts/README.md)采用两读一写、x0 不存储、同址沿前旧值和沿后新值。两种读口同为 142 行、992 个触发器，平衡版 3,098 单元、最长 6 级，线性版 3,218 单元、35 级。选平衡树。31 条更新和 62 条读选择由生成器产生可独立编译的 Xumi，保留地址范围名。优先评估定长数组和静态重复生成，须定义非二次幂越界与索引到源码的映射。
 - **符号与宽度。** 当前用显式位型和拼接。R1 的移位量只取低五位，算术右移以最高位填充。N1a 取 16 位完整乘积，累加后按 32 位回绕。[两级乘加](../experiments/mac/README.md)选平衡树，乘法器 25 行，整条链 1,456 单元、40 级。Horner 为 13 行、1,744 单元、54 级。两者均有 96 个触发器。建议先评估有符号解释、移位、显式扩展和全宽乘积。逻辑级数来自通用单元，不能换算为频率或 DSP 用量。
 - **参数、条件与接口。** [仲裁](../experiments/round_robin/README.md)以 DIV 两种特化验证展开，队列共享定义并独立持有状态。R1 和 N1a 固定位宽。两种乘法拓扑复用同一接口，清单择一，暂缓条件生成。等可配置阵列验证分支能否在展开期裁剪、如何保留有效分支源位置。[端点](../experiments/local_bus/README.md)五个请求字段在父子和绑定中各写一次，两个 32 位字段互换仍能通过类型检查。保留具名端口，待桥接工程对照按名、方向和位宽匹配的端口组，并保留字段级定位。
 
 ## 复现
 
-从仓库根运行。本页测量所用的生成式寄存器堆为历史输入；[现行回归](../experiments/rv32/parts/README.md)直接读取 XDL 数组实现。实测 Rust 1.93.1、Python 3.14.4、Icarus 12.0 和 Yosys 0.52。清单需 Python 3.11+。Linux 上的共享路径测量另需 GNU time。
+从仓库根运行。本页测量所用的生成式寄存器堆为历史输入；[现行回归](../experiments/rv32/parts/README.md)直接读取 Xumi 数组实现。实测 Rust 1.93.1、Python 3.14.4、Icarus 12.0 和 Yosys 0.52。清单需 Python 3.11+。Linux 上的共享路径测量另需 GNU time。
 
 ```sh
 set -e
 cargo build --release --locked
-bin=target/release/xdl
+bin=target/release/xumi
 for project in experiments/hierarchy_probe/rig experiments/project_manifest/pipe examples/round_robin
 do
-    python3 -m experiments.project_manifest "$project/xdl.toml" --compiler "$bin"
+    python3 -m experiments.project_manifest "$project/xumi.toml" --compiler "$bin"
 done
 python3 -m experiments.hierarchy_probe.rig --compiler "$bin"
 python3 -m experiments.hierarchy_probe.fanout --compiler "$bin"

@@ -12,7 +12,7 @@ from .runner import HERE, LIB, boundaries, jobs, run
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xumi")
     parser.add_argument("--orc", type=Path, required=True)
     parser.add_argument("--library", type=Path, default=LIB)
     parser.add_argument("--jobs", type=int, default=4)

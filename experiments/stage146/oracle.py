@@ -96,14 +96,14 @@ def baseline(exe):
     data = ''.join(rows).encode()
     with TemporaryDirectory() as path:
         root = Path(path)
-        (root / "dispatcher.xdl").write_bytes((HERE / "dispatcher.xdl").read_bytes())
+        (root / "dispatcher.xum").write_bytes((HERE / "dispatcher.xum").read_bytes())
         run = isolated_run(root, exe.resolve(strict=True), runtime=())
         compare_baseline(run, data, history, score, crosses)
 
 
 def compare_baseline(run, data, history, score, crosses):
     for engine in ('interpreter', 'orc'):
-        result = run('dispatcher.xdl', '--sim', '-', '--engine', engine, data=data)
+        result = run('dispatcher.xum', '--sim', '-', '--engine', engine, data=data)
         *trace, end = map(json.loads, result.splitlines())
         require(end == dict(samples=155, checked=155, engine=engine, status='ok'), end)
         for n, (row, want) in enumerate(zip(trace, history, strict=True), 1):

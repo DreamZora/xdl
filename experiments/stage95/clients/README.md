@@ -6,4 +6,4 @@
 - 存储准入查询单口 4×13 位 RAM，任意位偏移取三位作为键。复位清除已加载位图及八位累计提交数，RAM 本体不清零。未加载不命中。加载当沿覆盖地址对应的整字，不得同时提交。只有非复位、非加载、两端允许且命中当前键时提交；计数模 256。核对输出、资格判断和每次计数，区分越界零和合法零。查末位段、部分越界、停顿及偏移错位。
 - 两个工程都比较显式和组件版本的已知输入。核对解释器、双 RTL、两级 RTLIL 综合前后的值，按格式统计同一通用综合流程中的触发器、组合单元与逻辑深度。调换等宽来源须由行为判据发现；直接对函数调用取字段须定位到表达式。复位前未初始化 RAM 不读取为有效值。
 
-从仓库根执行 `python3 -m experiments.stage95.clients --compiler target/release/xdl`，需 Python、Icarus 和 Yosys。默认比对[原始结果](results.json)；加 `--write target/clients.json` 可另存到新文件。
+从仓库根执行 `python3 -m experiments.stage95.clients --compiler target/release/xumi`，需 Python、Icarus 和 Yosys。默认比对[原始结果](results.json)；加 `--write target/clients.json` 可另存到新文件。

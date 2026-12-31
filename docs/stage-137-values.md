@@ -1,8 +1,8 @@
 # 第 137 阶段：按声明解包，按类型清零
 
-接收外部原始字时，先在端口边界把它解释为本模块的记录。内部保持记录类型，只在真正需要位串的地方再用 `pack`。例如[遥测模块](../experiments/stage137values/telemetry/telemetry.xdl)：
+接收外部原始字时，先在端口边界把它解释为本模块的记录。内部保持记录类型，只在真正需要位串的地方再用 `pack`。例如[遥测模块](../experiments/stage137values/telemetry/telemetry.xum)：
 
-```xdl
+```xumi
 struct Sample { sensor: uint[2], value: sint[W], fault: bit }
 array Pair[2]: sint[W]
 
@@ -52,9 +52,9 @@ sync rising(clk) reset high(rst) {
 
 ```sh
 cargo test --locked --test whole_values --test named_data --test word_payloads --test payload_types --test array_updates --test pure_functions --test editor_navigation
-cargo build --locked --bin xdl
-python3 -m experiments.stage137values.telemetry target/debug/xdl
-python3 -m experiments.stage137values.decoder target/debug/xdl
+cargo build --locked --bin xumi
+python3 -m experiments.stage137values.telemetry target/debug/xumi
+python3 -m experiments.stage137values.decoder target/debug/xumi
 ```
 
-后两条是宿主复验入口。仅运行示例电路时，直接使用各工程 README 中的 `xdl` 命令。
+后两条是宿主复验入口。仅运行示例电路时，直接使用各工程 README 中的 `xumi` 命令。

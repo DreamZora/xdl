@@ -10,7 +10,7 @@
 
 ## 从仓库根复测
 
-[历史 RAM 输入](../stage88stream/ram.py)取自 [RC2 修订](../stage88release/__init__.py) `4332b874`。该版本编译器识别 `bits(D - 1)`，而[当前示例](../../examples/storage/ram.xdl)使用 `$uint_bits(D - 1)`。即使地址宽度相同，两者的源码列号也不同。录制、生成种子、离线检查与后续错件回放都用原始 422 字节；缺少该提交时须先补齐 Git 历史。要测试现行 RAM，按[存储示例](../../examples/storage/README.md)运行当前 `xdl`。
+[历史 RAM 输入](../stage88stream/ram.py)取自 [RC2 修订](../stage88release/__init__.py) `4332b874`。该版本编译器识别 `bits(D - 1)`，而[当前示例](../../examples/storage/ram.xum)使用 `$uint_bits(D - 1)`。即使地址宽度相同，两者的源码列号也不同。录制、生成种子、离线检查与后续错件回放都用原始 422 字节；缺少该提交时须先补齐 Git 历史。要测试现行 RAM，按[存储示例](../../examples/storage/README.md)运行当前 `xdl`。
 
 用普通账号、Linux x86-64、可读取的 procfs、Rust 1.99.0、离线 Cargo 依赖、Git 全历史、Python 3.14、GNU time、patch、readelf，另备 [74 的镜像生成工具](../stage74/README.md)。`previous` 指向[生成过 88d 功能记录](../stage88generate/README.md#从仓库根复测)的目录，包含 `controls.json.gz` 和 `systems`。在新机器上先完成 88d 的构建和 `prepare` 两步。诊断程序只读这套旧输入。无插桩两版在另一个空目录重新构建和生成所有工作文件。复测时不要让其他任务改写这两个目录。
 

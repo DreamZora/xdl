@@ -1,4 +1,4 @@
-"""Preserve independent three-valued references and minimal XDL replay prefixes."""
+"""Preserve independent three-valued references and minimal Xumi replay prefixes."""
 
 from pathlib import Path
 

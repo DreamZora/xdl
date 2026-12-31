@@ -79,13 +79,13 @@ def measure(work, cmd, target, expected):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--compare", action="store_true")
     cli.add_argument("--json", type=new_report)
     args = cli.parse_args()
     exe = args.compiler.resolve(strict=True)
     expected = [consensus(bits) for bits in PATTERNS]
-    with TemporaryDirectory(prefix="xdl-product-x-") as tmp:
+    with TemporaryDirectory(prefix="xumi-product-x-") as tmp:
         work = Path(tmp)
         cmd, paths = prepare(work, exe, "Products")
         cmd += ["-P", "A=3", "-P", "B=3"]

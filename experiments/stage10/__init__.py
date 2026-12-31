@@ -2,7 +2,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PROJECT = ROOT / "examples/stage10/xdl.toml"
+PROJECT = ROOT / "examples/stage10/xumi.toml"
 FORMATS = ("v", "rtlil")
 WIDTHS = {"lhs": 4, "rhs": 4, "sum": 5}
 REGISTERS = {"left": 4, "right": 4, "total": 5}

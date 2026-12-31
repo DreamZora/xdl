@@ -9,7 +9,7 @@ register = "register.toml"
 opensta = "opensta.toml"
 
 [[tasks.timing.steps]]
-tool = "xdl"
+tool = "xumi"
 args = ["timing", "${input.source}", "--target", "${file.target}",
         "--timing", "${input.clock}", "--timing", "${input.ports}",
         "--liberty", "${input.fast}", "--liberty", "${input.typ}", "--liberty", "${input.slow}",
@@ -17,7 +17,7 @@ args = ["timing", "${input.source}", "--target", "${file.target}",
 outputs = ["sta/report.json"]
 
 [[tasks.clockpaths.steps]]
-tool = "xdl"
+tool = "xumi"
 args = ["clockpaths", "${input.source}", "--target", "${file.target}",
         "--timing", "${input.clock}", "--relation", "${input.relation}",
         "--liberty", "${input.fast}", "--liberty", "${input.typ}", "--liberty", "${input.slow}",
@@ -25,7 +25,7 @@ args = ["clockpaths", "${input.source}", "--target", "${file.target}",
 outputs = ["sta/report.json"]
 
 [[tasks.dual.steps]]
-tool = "xdl"
+tool = "xumi"
 args = ["timing", "${input.source}", "--target", "${file.target}", "--lib", "${input.lib}",
         "--timing", "${input.budgets}", "--relation", "${input.relation}",
         "--liberty", "${input.fast}", "--liberty", "${input.typ}", "--liberty", "${input.slow}",

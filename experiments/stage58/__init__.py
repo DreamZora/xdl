@@ -8,7 +8,7 @@ from ..stage54bind import ROOT, require
 HERE = Path(__file__).resolve().parent
 EXAMPLE = ROOT / "examples/stage58"
 DEPTH = {"Tagged": 2, "Falling": 3}
-# Keep the output packing independent of both the package wiring and XDL declarations.
+# Keep the output packing independent of both the package wiring and Xumi declarations.
 # Bit 0 is data and bit 1 is its tag for Tagged. Both resets set the observed bus to 2.
 CASES = {"Tagged": 256, "Falling": 512}
 FAULTS = {

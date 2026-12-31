@@ -1,6 +1,6 @@
 # 第 97 阶段　按实际任务选用通用组件
 
-需要保留时序状态的五种新组件放在[显式试用根](../experiments/stage97/additions/)中。交叉选择、加法树、可停顿流水、比较、饱和与复位释放直接使用已有机制。下表每行都对应可执行的普通 XDL 调用者。
+需要保留时序状态的五种新组件放在[显式试用根](../experiments/stage97/additions/)中。交叉选择、加法树、可停顿流水、比较、饱和与复位释放直接使用已有机制。下表每行都对应可执行的普通 Xumi 调用者。
 
 | 要完成的操作 | 可直接试用的路径 | 选择前先确认 |
 | --- | --- | --- |
@@ -16,13 +16,13 @@
 
 ```sh
 d=experiments/stage97/additions/routing
-target/release/xdl "$d/collector.xdl" --library-root "$d/lib" --sim "$d/collector.jsonl"
-target/release/xdl "$d/collector.xdl" --library-root "$d/lib" -P N=9 -P W=17 -P P=1 --emit sv
+target/release/xumi "$d/collector.xum" --library-root "$d/lib" --sim "$d/collector.jsonl"
+target/release/xumi "$d/collector.xum" --library-root "$d/lib" -P N=9 -P W=17 -P P=1 --emit sv
 ```
 
-[collector](../experiments/stage97/additions/routing/collector.xdl) 将位 i 的请求与从 i×W 开始的 W 位数据对应。例子中第 4 路先到，阻塞时第 0 路到达。第 4 拍沿前 `taken=16`，本次只消费数据 5。沿后已能看到下一位获准者的数据 1，到第 5 拍才交付。
+[collector](../experiments/stage97/additions/routing/collector.xum) 将位 i 的请求与从 i×W 开始的 W 位数据对应。例子中第 4 路先到，阻塞时第 0 路到达。第 4 拍沿前 `taken=16`，本次只消费数据 5。沿后已能看到下一位获准者的数据 1，到第 5 拍才交付。
 
-[arbitrate](../experiments/stage97/additions/routing/lib/demo/arbitrate.xdl) 要求 N 为正。P=1 时编号小者优先，持续请求可能使高编号输入饥饿。P=2 时复位后从 0 开始，只有交付才轮转。无请求时授权、确认和调用者的数据均为零。停顿时保持所选来源，上游在收到 `taken` 前须保持请求和数据。没有额外数据寄存器。上游停止提交且下游持续接收时，至多 N 个在线上升沿可排空各路当前项。
+[arbitrate](../experiments/stage97/additions/routing/lib/demo/arbitrate.xum) 要求 N 为正。P=1 时编号小者优先，持续请求可能使高编号输入饥饿。P=2 时复位后从 0 开始，只有交付才轮转。无请求时授权、确认和调用者的数据均为零。停顿时保持所选来源，上游在收到 `taken` 前须保持请求和数据。没有额外数据寄存器。上游停止提交且下游持续接收时，至多 N 个在线上升沿可排空各路当前项。
 
 **系统在复位期间须拉低 `online`。** 初稿把同步复位当作数据屏蔽授权，被 `E_RESET` 拒绝。改为用独立的 `online` 表示允许交易，非复位时拉低它只暂停交易并保留仲裁状态。复位沿优先清除状态，各发送端同时取消未完成项。试过在静态分支内声明寄存器，`E_SYNTAX` 拒绝。最终统一声明 N 位偏好掩码，用全零表示可选任一路，最低位恒零。综合后只需 N−1 个触发器。
 
@@ -36,23 +36,23 @@ target/release/xdl "$d/collector.xdl" --library-root "$d/lib" -P N=9 -P W=17 -P 
 | 5×8 | 5→4 | 140→101 | 16→12 | 100 / 14 |
 | 9×17 | 9→8 | 423→273 | 20→17 | 269 / 19 |
 
-固定优先和轮询的当前计数相同。若只需要两路轮询，沿用[二路比较例](../experiments/stage97/additions/routing/pair.xdl)更省。该例把原始 ready 信号换算成确认脉冲，空载屏蔽数据，在同样的 258 拍及引脚下使用 1 个触发器、30 个组合单元和 7 级深度。多路调用的价值在于变更 N 不用改接线。
+固定优先和轮询的当前计数相同。若只需要两路轮询，沿用[二路比较例](../experiments/stage97/additions/routing/pair.xum)更省。该例把原始 ready 信号换算成确认脉冲，空载屏蔽数据，在同样的 258 拍及引脚下使用 1 个触发器、30 个组合单元和 7 级深度。多路调用的价值在于变更 N 不用改接线。
 
 ## 多选后的比较、限幅与流水
 
 ```sh
 d=experiments/stage97/additions/routing
 s=experiments/stage96
-target/release/xdl "$d/window_sum.xdl" --library-root stdlib \
-  --lib "$s/crossbar.xdl" --lib "$s/sum_tree.xdl" --lib "$s/pipeline.xdl" \
-  --lib "$s/slot.xdl" --sim "$d/window_sum.jsonl"
+target/release/xumi "$d/window_sum.xum" --library-root stdlib \
+  --lib "$s/crossbar.xum" --lib "$s/sum_tree.xum" --lib "$s/pipeline.xum" \
+  --lib "$s/slot.xum" --sim "$d/window_sum.jsonl"
 ```
 
-[调用例](../experiments/stage97/additions/routing/window_sum.xdl)由 [96 的三个参数化结构](../experiments/stage96/README.md) 和 [narrow](../stdlib/std/narrow.xdl) 组成。第一次用三个索引同时选择第 0 项，和为 3×63=189，输出限幅到 127。第二次三路都读到零，`hits=7`。第三次索引都越界，`hits=0`。无命中时和也是零，减门限 200 后限到 −128，8 位编码为 128。结果依次在第 6、7、8 个上升沿交付。
+[调用例](../experiments/stage97/additions/routing/window_sum.xum)由 [96 的三个参数化结构](../experiments/stage96/README.md) 和 [narrow](../stdlib/std/narrow.xum) 组成。第一次用三个索引同时选择第 0 项，和为 3×63=189，输出限幅到 127。第二次三路都读到零，`hits=7`。第三次索引都越界，`hits=0`。无命中时和也是零，减门限 200 后限到 −128，8 位编码为 128。结果依次在第 6、7、8 个上升沿交付。
 
 M 个 W 位无符号数求和，保留 B=W+bits(M−1) 位。门限同宽，用无符号 `sum.total < target` 检查是否低于门限。两侧先补一位零再相减，B+1 位补码差不会溢出。Q 取 1 至 B+1，Q=1 时只能表示 −1 或 0。将命中位、比较、限幅标志和结果合为一个令牌，S 个槽共声明 S×(M+Q+3) 位状态。每个槽的 `stop` 仅阻止新项进入本级。同步高复位或 `flush` 取消在途项。停止送入、清除停顿且末端持续接收时，至多 S 个上升沿排空。
 
-用[手写正负界限比较](../experiments/stage97/additions/routing/explicit.xdl.in)替换标准库实例，其他输入、观测点和流水均不变。表中每格为触发器 / 组合单元 / 最长组合级数。部分常量或重复信号综合后不再单独保存，不能按输出位数推断物理状态量。
+用[手写正负界限比较](../experiments/stage97/additions/routing/explicit.xum.in)替换标准库实例，其他输入、观测点和流水均不变。表中每格为触发器 / 组合单元 / 最长组合级数。部分常量或重复信号综合后不再单独保存，不能按输出位数推断物理状态量。
 
 | N×M，W/Q/S | 手写，双 RTL 和字级 | narrow，双 RTL 和字级 | 手写，门级 | narrow，门级 |
 | --- | ---: | ---: | ---: | ---: |
@@ -71,5 +71,5 @@ M 个 W 位无符号数求和，保留 B=W+bits(M−1) 位。门限同宽，用�
 
 ```sh
 python3 -m unittest discover -s experiments/stage97/additions -t .
-python3 -m experiments.stage97.additions.routing --compiler target/release/xdl --json target/routing.json
+python3 -m experiments.stage97.additions.routing --compiler target/release/xumi --json target/routing.json
 ```

@@ -5,11 +5,11 @@ module tb;
     wire [7:0] echo;
     integer i, errors;
     relay dut(.clk(clk), .rst(rst), .code(code), .echo(echo));
-`ifdef XDL_CHECK
+`ifdef XUMI_CHECK
     wire [2:0] check_result;
-    XdlCheck_round_trip monitor(.clk(clk), .rst(rst), .code(code), .echo(echo),
-                                .xdl_hit(check_result[2]), .xdl_checked(check_result[1]),
-                                .xdl_failed(check_result[0]));
+    XumiCheck_round_trip monitor(.clk(clk), .rst(rst), .code(code), .echo(echo),
+                                .xumi_hit(check_result[2]), .xumi_checked(check_result[1]),
+                                .xumi_failed(check_result[0]));
 `endif
 `ifdef SHORT
     localparam COUNT = 2;
@@ -27,7 +27,7 @@ module tb;
                 $display("MISMATCH %0d before %0d %0d", i + 1, previous, echo);
                 errors = errors + 1;
             end
-`ifdef XDL_CHECK
+`ifdef XUMI_CHECK
             $display("CHECK %0d %b", i + 1, check_result);
             if (check_result[0] !== 1'b0) errors = errors + 1;
 `endif

@@ -29,12 +29,12 @@ def build(work, compiler, key):
                       synchronizers=2)
 
     d = ROOT/'experiments/stage169/frame'
-    project = 'baseline.toml' if mode == 'hand' else 'xdl.toml'
+    project = 'baseline.toml' if mode == 'hand' else 'xumi.toml'
     if mode == 'generated':
         roots = [ROOT/'stdlib', ROOT/'experiments/stage167/lib']
         flags = [arg for root in roots for arg in ('--library-root', root)]
         source = run(work, compiler, 'wiring', 'emit', d/(path+'.json'), 'chain', *flags)
-        require(source == (d/'generated'/(path+'.xdl')).read_text(), ('stale chain', path))
+        require(source == (d/'generated'/(path+'.xum')).read_text(), ('stale chain', path))
     hardware = run(work, compiler, 'project', d/project, '--config', path, '--events', '--emit', 'sv')
     (work/'dut.sv').write_text(hardware)
     rows = []

@@ -1,11 +1,11 @@
 # 事务按交付记账，故障按首差重放
 
-`xdl contracts` 直接读 XDL 和 JSONL。在[单槽](../experiments/stage134contracts/slot.xdl)中，输出受阻时继续保持原编号，同拍收发先交付旧项再接受新项。以下检查同时核对数据、编号、完成脉冲和排空时间。
+`xumi contracts` 直接读 Xumi 和 JSONL。在[单槽](../experiments/stage134contracts/slot.xum)中，输出受阻时继续保持原编号，同拍收发先交付旧项再接受新项。以下检查同时核对数据、编号、完成脉冲和排空时间。
 
 ```sh
-xdl=target/release/xdl
+xumi=target/release/xumi
 d=experiments/stage134contracts
-"$xdl" contracts "$d/slot.xdl" --sim "$d/slot.jsonl" \
+"$xumi" contracts "$d/slot.xum" --sim "$d/slot.jsonl" \
   --field data_out --order valid_in ready_in data_in data_out \
   --match valid_out zero data_out --completion pulse done --drain 2
 ```
@@ -14,9 +14,9 @@ d=experiments/stage134contracts
 
 ```sh
 out=$(mktemp -d)
-"$xdl" contracts "$d/slot.xdl" --sim "$d/slot.jsonl" \
+"$xumi" contracts "$d/slot.xum" --sim "$d/slot.jsonl" \
   --observe default --completion pulse done --drain 1 --capture "$out/first.json"
-"$xdl" contracts "$d/slot.xdl" --replay "$out/first.json"
+"$xumi" contracts "$d/slot.xum" --replay "$out/first.json"
 ```
 
 重放只需前三拍，报告 `reproduced=true`，保留原来的退出码。修正期限后用完整输入再查一次。一次成功的重放只说明已复现故障。
@@ -25,7 +25,7 @@ out=$(mktemp -d)
 
 - **流接口。** 重复 `--field` 列出保持字段，`--valid`、`--ready` 默认使用 `valid_out`、`ready_out`。沿前有效且未就绪会触发保持，本沿后、两沿之间及下一沿前都要保持。复位取消交付，复位后有效位默认 0；要求立即发起新请求的接口可用 `--reset-valid 1`。只有 `reset none` 使用 `--clear PIN` 指定同步高有效清零。
 - **逐笔交付。** `--order 请求有效 接收就绪 输入编号 输出编号` 只绑定同域、等宽编号，输出编号也要列入保持字段。每次看到有效响应就核对队首，不容许空队同沿直通。重复编号分别入队；相同编号背后的隐藏身份需要另给预期。未选此项时，`accepted`、`cancelled_ids` 和 `pending_ids` 为 null。
-- **独立观测。** 用 `--observe 域名` 代替流接口，只查指定的预期、完成或排空规则。用 `xdl FILE --emit signature` 查域名。流接口和独立观测都可以附加以下规则。
+- **独立观测。** 用 `--observe 域名` 代替流接口，只查指定的预期、完成或排空规则。用 `xumi FILE --emit signature` 查域名。流接口和独立观测都可以附加以下规则。
 
 每行提供完整的二态 `inputs`。可选 `expect` 比较沿后或事件后，`before` 比较沿前；都可以只列关心的输出。按协议、完成、排空、参考值的顺序检查同一观察点。缺字段、重名、超宽或不合法的掩码是输入错误。单次最多 100,000 行。
 
@@ -49,6 +49,6 @@ out=$(mktemp -d)
 
 ## 前缀与版本
 
-`--capture FILE` 只在发现首差时新建文件，不覆盖。沿用 `xdl-stream-prefix-v1`，其中保存检查规则、到首差为止的输入与观测、完整刺激摘要和修订。原生检查器与编译器在同一程序中，两项身份都绑定该可执行文件。重放只使用本地明确给出的设计和依赖，重复原路径、`--lib`、`--library`、`--library-root`、`-P` 和引擎；附上完整原始 `--sim` 或 `--events` 还会复核刺激。修订改变会被拒绝。旧脚本前缀绑定历史检查器，迁移时用相同故障和完整输入重新捕获。会话的 `--replay-bundle` 与合同前缀格式不同。
+`--capture FILE` 只在发现首差时新建文件，不覆盖。沿用 `xumi-stream-prefix-v1`，其中保存检查规则、到首差为止的输入与观测、完整刺激摘要和修订。原生检查器与编译器在同一程序中，两项身份都绑定该可执行文件。重放只使用本地明确给出的设计和依赖，重复原路径、`--lib`、`--library`、`--library-root`、`-P` 和引擎；附上完整原始 `--sim` 或 `--events` 还会复核刺激。修订改变会被拒绝。旧脚本前缀绑定历史检查器，迁移时用相同故障和完整输入重新捕获。会话的 `--replay-bundle` 与合同前缀格式不同。
 
 [隔离验收与复测](../experiments/stage134contracts/README.md)包括两档流水、双钟同时沿、暂停与重启、未初始化 RAM、错误前缀及恢复。

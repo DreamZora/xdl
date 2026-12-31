@@ -18,8 +18,9 @@ def replay(kit, materials, version, libdir):
     return replay_verified(read_members(kit), read_members(materials), version, libdir)
 
 
-def replay_verified(program, files, version, libdir):
+def replay_verified(program, files, version, libdir, *, compiler="xdl"):
     """Relink already authenticated kit and material files, with no archive or receipt lookup."""
+    blink = "next.xdl" if compiler == "xdl" else "next.xum"
     links = json.loads(files["inventory.json"])["link"]
     with TemporaryDirectory() as work:
         root = Path(work).resolve()
@@ -27,7 +28,7 @@ def replay_verified(program, files, version, libdir):
             path = root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
-        for name in ("next.xdl", "short.jsonl"):
+        for name in (blink, "short.jsonl"):
             (root / name).write_bytes(program["examples/blink/" + name])
 
         cmd = [sys.executable, "-I", "relink.py", "--output"]
@@ -60,8 +61,8 @@ def replay_verified(program, files, version, libdir):
 
         for name in ("default", "redirected"):
             exe = root / name
-            require(exe.read_bytes() == program["xdl"], "different program: " + name)
-            run = subprocess.check_output([exe, "next.xdl", "-P", "CLK_HZ=6", "--sim", "short.jsonl"], cwd=root)
+            require(exe.read_bytes() == program[compiler], "different program: " + name)
+            run = subprocess.check_output([exe, blink, "-P", "CLK_HZ=6", "--sim", "short.jsonl"], cwd=root)
             require(json.loads(run.splitlines()[-1]) ==
                     dict(checked=5, engine="interpreter", samples=5, status="ok"), "blink")
         obj = next(iter(links["objects"]))
@@ -69,7 +70,7 @@ def replay_verified(program, files, version, libdir):
         bad = subprocess.run([*cmd, "changed"], cwd=root, capture_output=True)
         require(bad.returncode == 2 and f"changed material: {obj}".encode() in bad.stderr
                 and not (root / "changed").exists(), "changed object not rejected")
-        return dict(version=version, compiler=digest(program["xdl"]), changed_object_refused=True,
+        return dict(version=version, compiler=digest(program[compiler]), changed_object_refused=True,
                     blink_samples=[5, 5], redirected_sections={p.name: n for p, n in expected.items()})
 
 

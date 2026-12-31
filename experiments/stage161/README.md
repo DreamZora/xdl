@@ -4,8 +4,8 @@
 
 ```sh
 d=experiments/stage161
-"$x" "$d/lanes.xdl" --events "$d/lanes.jsonl" --known-bits
-"$x" assist "$d/lanes.xdl" --events "$d/lanes.jsonl" --path q --event 10 --history 9
+"$x" "$d/lanes.xum" --events "$d/lanes.jsonl" --known-bits
+"$x" assist "$d/lanes.xum" --events "$d/lanes.jsonl" --path q --event 10 --history 9
 ```
 
 两个命令各检查 10 个事件。后者的静态候选可回到写数据表达式，却不知道具体哪一次写入产生了读出的每一位。独立预期：
@@ -21,7 +21,7 @@ d=experiments/stage161
 先用上面的 `x` 和 `d`。现在从同一份输入直接查写入归属：
 
 ```sh
-"$x" trace "$d/lanes.xdl" --events "$d/lanes.jsonl" --path q --sample 10 --history 9 \
+"$x" trace "$d/lanes.xum" --events "$d/lanes.jsonl" --path q --sample 10 --history 9 \
   --reference "$d/writes.json" --json
 ```
 
@@ -34,4 +34,4 @@ python3 -B -m experiments.stage161 "$x"
 python3 -B -m experiments.stage161.rv "$x"
 ```
 
-第一条核对掩码、停采清空与精简审阅首差。按分支重放时用 `--reviewer /绝对路径/xdl` 单独指定第 160 阶段冻结程序产出首差，其余操作始终用指定的追踪程序执行。第二条按指令与总线交付核对写入。两组均包含拒绝、修改及恢复。另用 `cargo test --locked --test observation --test trace_cli --test trace_observed` 复查静态查询、快照和动态入口。
+第一条核对掩码、停采清空与精简审阅首差。按分支重放时用 `--reviewer /绝对路径/xumi` 单独指定第 160 阶段冻结程序产出首差，其余操作始终用指定的追踪程序执行。第二条按指令与总线交付核对写入。两组均包含拒绝、修改及恢复。另用 `cargo test --locked --test observation --test trace_cli --test trace_observed` 复查静态查询、快照和动态入口。

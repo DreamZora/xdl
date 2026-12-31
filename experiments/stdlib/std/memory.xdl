@@ -1,5 +1,0 @@
-library MaskedMemory {
-    export XBankSplit from "XBankSplit.xdl"
-    export XMaskedReadOld from "XMaskedReadOld.xdl"
-    export XMaskedReadNew from "XMaskedReadNew.xdl"
-}

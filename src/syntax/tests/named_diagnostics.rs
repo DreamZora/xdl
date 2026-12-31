@@ -43,7 +43,7 @@ fn type_hints_distinguish_unknown_names_and_qualified_references() {
 #[test]
 fn stage91_mutations_keep_their_original_source_token() {
     let stage =
-        include_str!("../../../experiments/stage91/composition/fixture/blocks/demo/Stage.xdl");
+        include_str!("../../../experiments/stage91/composition/fixture/blocks/demo/Stage.xum");
     let word = "struct Word { valid:bit, data:uint[W] }";
     let link = "interface Link { out data:uint[W], out valid:bit, in ready:bit }";
     let missing = syntax_error(&stage.replace(word, ""), 8, 15, "Word");
@@ -67,7 +67,7 @@ fn stage91_mutations_keep_their_original_source_token() {
     assert_eq!(bad_field.code, "E_INTERFACE");
     assert!(!bad_field.message.contains("this module"));
 
-    let fold = include_str!("../../../experiments/stage91/types/Fold.xdl");
+    let fold = include_str!("../../../experiments/stage91/types/Fold.xum");
     let call = "update(bit_at(data, 0), bit_at(data, 0), mode)";
     let direct = fold.replace(
         &format!("let probe = {call}\n    drive valid = probe.valid"),

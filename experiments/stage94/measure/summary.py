@@ -33,6 +33,9 @@ def read(path):
                     raise ValueError("invalid time decomposition")
             rows[key][index] = row
     langs = WARM if resident else LANGS
+    if any(key[2] == "xdl" for key in rows):
+        # Preserve the original labels when reviewing archived measurements.
+        langs = tuple(name.replace("xumi", "xdl") for name in langs)
     expected = {} if resident else {(phase, "mac1"): 7 for phase in COLD}
     expected.update({("first", "mac1"): 1, ("params", "mac0"): 101, ("params", "mac1"): 101})
     if len(rows) != len(expected)*len(langs):
@@ -47,7 +50,7 @@ def read(path):
             extra = ""
             if resident:
                 extra = f"  SV {latency(group, 'generate_us')}"
-                if lang == "xdl-v1":
+                if lang in ("xumi-v1", "xdl-v1"):
                     rebuilt = sum(row["rebuilt"] == "Trial" for row in group.values())
                     reused = sum(row["reused"] == "Trial" for row in group.values())
                     extra += f"  rebuilt {rebuilt}  reused {reused}"

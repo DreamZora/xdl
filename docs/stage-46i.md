@@ -1,16 +1,16 @@
 # 46i　单读单写、掩码冲突与两段地址选择
 
-[试用库 std.memory](../experiments/stdlib/std/memory.xdl) 提供两种按名字选择同址冲突行为的同步 RAM，以及两段连续地址的组合译码。两个应用各自声明两块存储，四种格式综合前后逐位结果一致。首版译码曾让路由表多出 28～50 个组合单元。将单行银行的局部地址固定为零并共用上下段判断后，四种格式均恢复到显式写法的资源水平。
+[试用库 std.memory](../experiments/stdlib/std/memory.xum) 提供两种按名字选择同址冲突行为的同步 RAM，以及两段连续地址的组合译码。两个应用各自声明两块存储，四种格式综合前后逐位结果一致。首版译码曾让路由表多出 28～50 个组合单元。将单行银行的局部地址固定为零并共用上下段判断后，四种格式均恢复到显式写法的资源水平。
 
 ## 接口与使用边界
 
-写 `import std.memory as M`，命令行用 `--library std.memory=stdlib/std/memory.xdl`。均采用现有[存储和冲突规则](storage.md#ram-端口与冲突)。两个存储封装的价值是让调用方看到冲突策略、掩码和端口数，短小的本地电路仍可直接用 `ram`。
+写 `import std.memory as M`，命令行用 `--library std.memory=experiments/stdlib/std/memory.xum`。均采用现有[存储和冲突规则](storage.md#ram-端口与冲突)。两个存储封装的价值是让调用方看到冲突策略、掩码和端口数，短小的本地电路仍可直接用 `ram`。
 
 | 模块 | 参数和输入 | 结果及代价 |
 | --- | --- | --- |
-| [M.XMaskedReadOld](../experiments/stdlib/std/XMaskedReadOld.xdl) | W 和 D 默认各 8，均为正。读写地址各 `bits(D - 1)` 位。读使能 re、写使能 we、W 位 wdata 和逐位 mask | 同址同时读写取原字。W×D 位数组，一个 W 位同步读结果 |
-| [M.XMaskedReadNew](../experiments/stdlib/std/XMaskedReadNew.xdl) | 与上相同 | 同址同时读写取掩码合并后的字。状态相同，读路径需同址判断与掩码合并 |
-| [M.XBankSplit](../experiments/stdlib/std/XBankSplit.xdl) | L、H 均为正，默认各 4。输入 enable 和 `bits(L + H - 1)` 位 addr | 无时钟和状态。两段使能 lo、hi 互斥，局部行 lo_row、hi_row 分别为 `bits(L - 1)`、`bits(H - 1)` 位。比较、减常数和切片 |
+| [M.XMaskedReadOld](../experiments/stdlib/std/XMaskedReadOld.xum) | W 和 D 默认各 8，均为正。读写地址各 `bits(D - 1)` 位。读使能 re、写使能 we、W 位 wdata 和逐位 mask | 同址同时读写取原字。W×D 位数组，一个 W 位同步读结果 |
+| [M.XMaskedReadNew](../experiments/stdlib/std/XMaskedReadNew.xum) | 与上相同 | 同址同时读写取掩码合并后的字。状态相同，读路径需同址判断与掩码合并 |
+| [M.XBankSplit](../experiments/stdlib/std/XBankSplit.xum) | L、H 均为正，默认各 4。输入 enable 和 `bits(L + H - 1)` 位 addr | 无时钟和状态。两段使能 lo、hi 互斥，局部行 lo_row、hi_row 分别为 `bits(L - 1)`、`bits(H - 1)` 位。比较、减常数和切片 |
 
 两种 RAM 都在 clk 上升沿采样，每拍最多一读一写，读延迟一拍。读使能关时输出保持，包括同址写时。写掩码为 1 的位替换，其余位原样保留。高有效同步复位清读结果、禁止写，数组保留。没有初值镜像，未写位未知。地址编码越界时有效读返回零，写无效。接口没有额外读口、有效位或隐藏流水级。测试输入的控制和地址均为已知值。
 
@@ -18,7 +18,7 @@
 
 ## 从独立预期到实际端口
 
-[LineTap](../examples/stage46i/LineTap.xdl) 把 8 位像素分成 5 个活动列和 2 个边界列。推进时读上一行，允许同址按位替换。停顿时也暂停写入。[RouteLookup](../examples/stage46i/RouteLookup.xdl) 把 12 位路由表分成一个默认项和四个普通项。查询与补丁地址独立，同沿命中取新值。两例的 hit 表示上次发起的读是否在范围内，不代表内容已全部写过。
+[LineTap](../examples/stage46i/LineTap.xum) 把 8 位像素分成 5 个活动列和 2 个边界列。推进时读上一行，允许同址按位替换。停顿时也暂停写入。[RouteLookup](../examples/stage46i/RouteLookup.xum) 把 12 位路由表分成一个默认项和四个普通项。查询与补丁地址独立，同沿命中取新值。两例的 hit 表示上次发起的读是否在范围内，不代表内容已全部写过。
 
 [逐位模型](../experiments/stage46i/oracle.py)使用一张扁平表，每一位单独保存未写、0 或 1。按两段边界两侧分别遍历全部 256、4,096 个掩码，另查合法与越界地址、复位打断、关读写入和末轮扫描。路由表覆盖全部 64 对地址编码。以下按应用计数，不乘写法和路径。
 
@@ -43,7 +43,7 @@
 | RouteLookup，字级 RTLIL | 278 / 11 | 328 / 17 | 278 / 11 |
 | RouteLookup，门级 RTLIL | 284 / 12 | 326 / 12 | 284 / 12 |
 
-[首版](../experiments/stage46i/reference/XBankSplit.xdl)截取地址低位给单行段。即使只会在合法地址 0 访问，未选中时地址仍可变化，使下游判断复杂。现版明确此时只有第 0 行，并只做一次上下段判定。通用单元与级数不能代表器件 RAM 推断、频率或布线质量。目标映射仍需按[掩码读新值实验](stage-36c.md)分别核验。
+[首版](../experiments/stage46i/reference/XBankSplit.xum)截取地址低位给单行段。即使只会在合法地址 0 访问，未选中时地址仍可变化，使下游判断复杂。现版明确此时只有第 0 行，并只做一次上下段判定。通用单元与级数不能代表器件 RAM 推断、频率或布线质量。目标映射仍需按[掩码读新值实验](stage-36c.md)分别核验。
 
 六个故障在解释器和四格式综合前后均命中同一首差。交换同址策略均在第 3 拍出现差异。去掉掩码分别在第 4、3 拍把部分未知字误写成全已知。遗漏高段第一行均在第 5 拍导致 hit 从 1 变为 0。逐次还原后重查产物和对应前缀。两组各查五类四格式错误，包含掩码位宽、零深度、零长度段、重复读和重复写，均拒绝且不生成文件。另各查一次缺失逻辑绑定。
 

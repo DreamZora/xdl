@@ -4,16 +4,16 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage8b/simulation -t .
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 python3 -m experiments.stage8b.simulation --quick
 ```
 
 全测去掉 `--quick`。如需核对 ORC 的支持边界，按 [7d.3](../../stage7d/README.md#7d3-进程内-orc) 准备 LLVM 21，使用独立构建目录，确保动态加载器能找到共享库。回放时子进程的 PATH 为空。省略 `--orc` 会明确列为未测。
 
 ```sh
-cargo build --locked --release --bin xdl --features llvm-orc --target-dir target/8b-orc
-python3 -m experiments.stage8b.simulation --compiler target/release/xdl \
-  --orc target/8b-orc/release/xdl --json target/8b-simulation.json
+cargo build --locked --release --bin xumi --features llvm-orc --target-dir target/8b-orc
+python3 -m experiments.stage8b.simulation --compiler target/release/xumi \
+  --orc target/8b-orc/release/xumi --json target/8b-simulation.json
 diff -u experiments/stage8b/simulation/results.json target/8b-simulation.json
 ```
 

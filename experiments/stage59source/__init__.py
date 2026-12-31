@@ -1,1 +1,1 @@
-"""Plain XDL latency-preserving multiplier implementation."""
+"""Plain Xumi latency-preserving multiplier implementation."""

@@ -76,7 +76,7 @@ def execute(work, sub, depth, variant, compiler, model, row):
     (sub/"stimulus.txt").write_text(inputs)
     (sub/"checks.jsonl").write_text(checks)
     n = len(inputs.splitlines())
-    cmd = [compiler, "Ram.xdl", "--image", "DATA=data.hex", "--sim", "checks.jsonl", "--batch-size", "67"]
+    cmd = [compiler, "Ram.xum", "--image", "DATA=data.hex", "--sim", "checks.jsonl", "--batch-size", "67"]
     log = run(sub, *cmd)
     lines = log.splitlines()
     require(len(lines) == n+1 and json.loads(lines[-1]) ==
@@ -84,7 +84,7 @@ def execute(work, sub, depth, variant, compiler, model, row):
     for i, (given, want) in enumerate(zip(lines[:-1], checks.splitlines(), strict=True), 1):
         req = json.loads(want)
         require(json.loads(given) == dict(sample=i, after=req["expect"], before=req.get("before")),
-                f"bad XDL sample {i}")
+                f"bad Xumi sample {i}")
     blocks = row["mapped"]["SB_RAM40_4K"]
     active = dict(row["physical"], SB_RAM40_4K=blocks)
     require(active["ICESTORM_RAM"] == blocks == depth//256, "RAM count")

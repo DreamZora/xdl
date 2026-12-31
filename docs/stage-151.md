@@ -4,18 +4,18 @@
 
 | 工程 | 实际接入的可选库 | 验收依据 |
 | --- | --- | --- |
-| [两个寄存器窗口](../experiments/stage151/fabric/two_windows.xdl) | [`io.windows`](../experiments/stage151/fabric/lib/io/windows.xdl) 配合 [97 的入站槽](stage-97-protocols-axi.md) | 两个 AXI4-Lite 主机到两个独立本地从端，含地址冲突、读清和错误响应。见下文 |
+| [两个寄存器窗口](../experiments/stage151/fabric/two_windows.xum) | [`io.windows`](../experiments/stage151/fabric/lib/io/windows.xum) 配合 [97 的入站槽](stage-97-protocols-axi.md) | 两个 AXI4-Lite 主机到两个独立本地从端，含地址冲突、读清和错误响应。见下文 |
 | [突发 RAM 目标](stage-151-burst.md) | `io.axi_burst` 的目标与响应监测器 | 两笔读和两笔写可分别在途。两类 ID 各自保序，异 ID 超越交付 B 2 次、R 17 拍。核对 117 次实际写入、403 个字节，另验跨页与末拍错误 |
 | [AHB-Lite 转 APB](stage-151-bridge.md) | `io.ahb_apb` 的桥与协议监测器 | 两档各 214 次受理、212 次完成、2 次复位取消。区分下一地址、本笔数据与外设完成；核对 416 拍 APB 等待、两拍 ERROR、26 次读清 |
 | [双读完成观察器](../experiments/stage151/tap/README.md) | 两个 `std.stream.slot` 和显式试用根中的 `trial.arb.arbitrate` | 以窗口实际完成驱动观察器，另用 `wiring check` 检查来源、容量及时延。报告丢失，不反压被观测总线 |
 
-这些是可组合的普通 XDL 工程，均保持显式库根。双主互连走 32 位 AXI4-Lite 单拍子集；突发工程另验 32 位、INCR、1～4 拍的 AXI4 目标；桥走同钟 SINGLE 子集。没有把几项结果相加当作支持任意多主多 ID 突发互连或完整协议认证。
+这些是可组合的普通 Xumi 工程，均保持显式库根。双主互连走 32 位 AXI4-Lite 单拍子集；突发工程另验 32 位、INCR、1～4 拍的 AXI4 目标；桥走同钟 SINGLE 子集。没有把几项结果相加当作支持任意多主多 ID 突发互连或完整协议认证。
 
 ## 两个窗口怎样共享地址表
 
-[端口控制器](../experiments/stage151/fabric/lib/io/client.xdl)保存选定请求，目标等待时不会让另一方向新到的地址抢走归属。每个[目标](../experiments/stage151/fabric/lib/io/select_port.xdl)只根据本窗口的有效请求排序，平手从主 0 开始，发生停顿就保留原选择，实际完成后才轮到对方。已完成但尚未交付的响应由客户端保留，不能再使能目标。
+[端口控制器](../experiments/stage151/fabric/lib/io/client.xum)保存选定请求，目标等待时不会让另一方向新到的地址抢走归属。每个[目标](../experiments/stage151/fabric/lib/io/select_port.xum)只根据本窗口的有效请求排序，平手从主 0 开始，发生停顿就保留原选择，实际完成后才轮到对方。已完成但尚未交付的响应由客户端保留，不能再使能目标。
 
-窗口固定 32 字节，末地址不含在内。解码用完整的高 27 位，低 5 位交给 [`xdl regmap`](stage-131-regmap.md) 从[同一份表](../experiments/stage123/panel.toml)生成的两个寄存器实例。互连及 AHB-Lite 桥均不保存寄存器偏移。改变窗口顺序并把 gain 移至偏移 16 后，旧偏移 0 变成错误访问。保护位随请求送到本地端，权限由工程负责。
+窗口固定 32 字节，末地址不含在内。解码用完整的高 27 位，低 5 位交给 [`xumi regmap`](stage-131-regmap.md) 从[同一份表](../experiments/stage123/panel.toml)生成的两个寄存器实例。互连及 AHB-Lite 桥均不保存寄存器偏移。改变窗口顺序并把 gain 移至偏移 16 后，旧偏移 0 变成错误访问。保护位随请求送到本地端，权限由工程负责。
 
 - [合同](../experiments/stage151/fabric/plan.md) `aad676bd`、电路 `f0b7422e`、[独立模型](../experiments/stage151/fabric/oracle.py)与检查 `bb6f6ccc`。程序 `3f2e46a8` 的解释器与静态 ORC 在无仓库、无 Python 环境分别核对两套 [830 拍结果](../experiments/stage151/fabric/results.json)。除首次复位沿前外，每个采样都检查所有输入对应的沿前、沿后实值。
 - 每档按握手统计 AW 先到 11 笔、W 先到 10 笔、同时到 111 笔，交付 B 126 笔、R 132 笔，复位取消写 6 笔、读 5 笔。目标竞争 23 次，等待 118 个目标拍，两目标同沿完成 8 次（含错误）。读清各 24 笔，其中 7 笔同沿又有硬件置位。
@@ -34,11 +34,11 @@
 | 目标 A 忽略等待 | 7，s0_ack | 0 → 1 |
 | 主机已接收写响应，仍保持 BVALID | 24，m0_bvalid | 0 → 1 |
 
-再把重复写的版本送入无期望值的仿真，允许故障继续传播。[每主账本](../experiments/stage151/fabric/lib/io/ledger.xdl)在第 22 拍首次锁存违例。它只比较发射与目标完成，不检查数据和地址意图，所以仍需逐笔核对实际寄存器值和两侧应答。
+再把重复写的版本送入无期望值的仿真，允许故障继续传播。[每主账本](../experiments/stage151/fabric/lib/io/ledger.xum)在第 22 拍首次锁存违例。它只比较发射与目标完成，不检查数据和地址意图，所以仍需逐笔核对实际寄存器值和两侧应答。
 
 ## 旁路记录的容量与并发
 
-[双路观察器](../experiments/stage151/tap/audit.xdl) `cae55d2d` 只读取两个目标成功读的完成脉冲、绝对地址和数据。先独立核对互连轨迹，随后在同一日历逐拍回放旁路输入。使用 `33ec2e65` 的仲裁器及 `90459fdf` 的接线检查，各入口分别检查 9 条正反接收线；另一路静默时送 4 笔、交付 4 笔，容量至少 1，空载延迟 1 拍。把最小容量改为 2 即拒绝，恢复后通过。两路竞争时另验真实顺序。
+[双路观察器](../experiments/stage151/tap/audit.xum) `cae55d2d` 只读取两个目标成功读的完成脉冲、绝对地址和数据。先独立核对互连轨迹，随后在同一日历逐拍回放旁路输入。使用 `33ec2e65` 的仲裁器及 `90459fdf` 的接线检查，各入口分别检查 9 条正反接收线；另一路静默时送 4 笔、交付 4 笔，容量至少 1，空载延迟 1 拍。把最小容量改为 2 即拒绝，恢复后通过。两路竞争时另验真实顺序。
 
 [旁路实测](../experiments/stage151/tap/results.json)用 830 拍读完成观察两次。正常出口有 15 拍停顿、1 拍双读同时完成，103 笔全部交付。出口一直阻塞时，第 8 拍首次丢失，95 笔未接纳、6 笔复位取消、2 笔仍在槽内。此时不能用记录推断总线无故障。两组分别核对解释器和静态 ORC，四种输出综合前后结果一致；观察器各用 133 位触发器、290 个组合单元、11 级逻辑。
 

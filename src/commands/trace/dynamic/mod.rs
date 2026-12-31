@@ -11,9 +11,9 @@ use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::fmt::Write;
 use window::{error, known, value, Window, Word};
-use xdl::ir::{Bin, Id, Op, Role, Type};
-use xdl::project::Build;
-use xdl::sim::ClockAction;
+use xumi::ir::{Bin, Id, Op, Role, Type};
+use xumi::project::Build;
+use xumi::sim::ClockAction;
 
 pub(super) struct Stimulus {
     pub events: bool,

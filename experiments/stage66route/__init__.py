@@ -5,8 +5,8 @@ from pathlib import Path
 import shutil
 import subprocess
 
-from xdl_tools.coverage import decode, require
-from xdl_tools.project.manifest import digest
+from xumi_tools.coverage import decode, require
+from xumi_tools.project.manifest import digest
 from ..evidence import read_bytes
 from ..ram_evidence import RAM_1_0_0
 from ..stage52mapping.__main__ import portable_digests
@@ -70,7 +70,7 @@ def route(work, name, seed, periods=PERIODS, pcf=None, code=0):
            "--json", "mapped.json", "--pcf", "design.pcf", "--sdc", "design.sdc",
            "--report", "report.json", "--write", "routed.json", "--sdf", "design.sdf",
            "--asc", "design.asc", "--detailed-timing-report"]
-    share = Path(os.environ["XDL_ICE_ROOT"]).resolve() / "share"
+    share = Path(os.environ["XUMI_ICE_ROOT"]).resolve() / "share"
     if share != Path("/usr/share"):
         cmd = ["bwrap", "--ro-bind", "/", "/", "--bind", out, out,
                "--ro-bind", share, "/usr/share", *cmd]

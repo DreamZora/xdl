@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from experiments.legacy_release import source as v1_source
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from .__main__ import HERE, INPUTS, MASK_CHANGES
 from .names import FORMS, RESERVED, WORDS, prepare
 

@@ -3,7 +3,7 @@ use panel::*;
 
 fn readout(words: &mut [u32; 5]) {
     let base = words.as_mut_ptr();
-    // Both test layouts fit in five aligned words. The XDL harness supplies their contents.
+    // Both test layouts fit in five aligned words. The Xumi harness supplies their contents.
     unsafe {
         println!(
             "{} {} {} {}",

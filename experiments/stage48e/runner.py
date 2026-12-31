@@ -18,7 +18,7 @@ from . import cases
 from .hardware import replay
 
 HERE = Path(__file__).resolve().parent
-LIB = V1 / "stdlib/std/words.xdl"
+LIB = V1 / "stdlib/std/words.xum"
 MEMBERS = ("XWideShift", "XWindow", "XRotate")
 FAULTS = {
     "fill": ("XWideShift_W17_K5", "XWideShift", "arithmetic & bit_at", "!arithmetic & bit_at",
@@ -66,7 +66,7 @@ def expected_graph(case, variant):
 def evaluate(work, case, variant, compiler, orc, library, quick):
     if variant == "prior":
         case = replace(case, name="XShift", params={"W": case.params["W"]})
-    top = case.name + ".xdl"
+    top = case.name + ".xum"
     cmd, paths = [compiler, top], []
     if case.name in MEMBERS:
         paths.append(library.parent / top)
@@ -75,7 +75,7 @@ def evaluate(work, case, variant, compiler, orc, library, quick):
     elif variant == "explicit":
         paths.append(HERE / "explicit" / top)
     else:
-        paths.extend([HERE / top, library, *(library.parent/(n+".xdl") for n in MEMBERS)])
+        paths.extend([HERE / top, library, *(library.parent/(n+".xum") for n in MEMBERS)])
         cmd.extend(["--library", f"std.words={library.name}"])
     for f in paths:
         (work / f.name).write_bytes(f.read_bytes())
@@ -84,7 +84,7 @@ def evaluate(work, case, variant, compiler, orc, library, quick):
     fault = None
     if variant in FAULTS:
         _, name, old, new, fault = FAULTS[variant]
-        path = work / (name+".xdl")
+        path = work / (name+".xum")
         path.write_text(edit(path.read_text(), old, new))
     files = {p.name: digest(work/p.name) for p in paths}
     (work / "pins.jsonl").write_text(vectors_text(case))
@@ -117,7 +117,7 @@ def evaluate(work, case, variant, compiler, orc, library, quick):
 
 def run(job, compiler, orc, library, quick):
     case, variant = job
-    with TemporaryDirectory(prefix="xdl-48e-") as tmp:
+    with TemporaryDirectory(prefix="xumi-48e-") as tmp:
         key = case.key + "/" + variant
         result = evaluate(Path(tmp), case, variant, compiler, orc, library, quick)
         print(key, result["samples"], result["engines"]["orc"], flush=True)
@@ -135,5 +135,5 @@ def boundaries(compiler, library):
     for name, args, message in items:
         work = V1 / "stdlib/std" if name == "XShift" else library.parent
         params = [arg for pair in args.split() for arg in ("-P", pair)]
-        results[name+" "+args] = refusal(work, [compiler, name+".xdl", *params], "E_CONSTRAINT", message)
+        results[name+" "+args] = refusal(work, [compiler, name+".xum", *params], "E_CONSTRAINT", message)
     return results

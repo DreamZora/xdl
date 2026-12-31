@@ -16,7 +16,7 @@ def design(hold):
 
 
 def sources():
-    plain, typed = ((HERE/name).read_text() for name in ("Qualifier.xdl", "Typed.xdl"))
+    plain, typed = ((HERE/name).read_text() for name in ("Qualifier.xum", "Typed.xum"))
     require(plain.replace(
         "        let zero = run_q & 0\n"
         "        let limit = fast ? (raw ? zero | 2 : 1) : (raw ? zero | HOLD : LOW)",

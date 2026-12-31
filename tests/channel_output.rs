@@ -3,11 +3,11 @@
 use serde_json::json;
 use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
-use xdl::project::{Build, Project};
+use xumi::project::{Build, Project};
 
 const TARGETS: [&str; 4] = ["sv", "v", "rtlil", "gates"];
-const FIFO: &str = include_str!("../examples/storage/async_fifo.xdl");
-const EVENT: &str = include_str!("../examples/storage/event.xdl");
+const FIFO: &str = include_str!("../examples/storage/async_fifo.xum");
+const EVENT: &str = include_str!("../examples/storage/event.xum");
 const WRAP: &str = "module Wrap(in i: clock, in o: clock, in rn: reset,
     in go: bit @producer, in taken: bit @consumer, out ack: bit @producer, out valid: bit @consumer) {
     domain consumer = falling(o) reset async_sync low(rn)
@@ -66,7 +66,7 @@ fn full_gray_width_reaches_both_flops_and_the_memory_uses_the_sender_clock() {
         assert_eq!(d["signals"]["link$reader_up"]["domain"], "dst");
         for prefix in ["w", "r"] {
             let crossing = format!("link${prefix}gray_sync");
-            let meta = format!("xdl${crossing}$meta");
+            let meta = format!("xumi${crossing}$meta");
             for stage in [&meta, &crossing] {
                 let signal = &ir["signals"][stage];
                 assert_eq!(signal["width"], width);
@@ -80,7 +80,7 @@ fn full_gray_width_reaches_both_flops_and_the_memory_uses_the_sender_clock() {
                 let text = build.rtl(target, true, false).unwrap();
                 assert!(text.contains(&format!("reg [{}:0] {meta};", width - 1)));
                 assert!(text.contains(&format!("{meta} <= {width}'d0;")));
-                assert!(text.contains("!xdl$src$reset && xdl$link$slots$ram$we"));
+                assert!(text.contains("!xumi$src$reset && xumi$link$slots$ram$we"));
             }
             for target in ["rtlil", "gates"] {
                 let point = &d["netlists"][target]["wires"][&meta];
@@ -134,7 +134,7 @@ fn reusing_a_definition_as_the_top_never_reuses_hidden_ports_or_release_flops() 
             assert_eq!(map, fresh.netmap(comments).unwrap());
             let child = &map["definitions"]["EventBridge"];
             for (local, parent) in [("src", "producer"), ("dst", "consumer")] {
-                let pin = format!("xdl${local}$reset");
+                let pin = format!("xumi${local}$reset");
                 assert!(logical["definitions"]["EventBridge"]["signals"]
                     .get(&pin)
                     .is_none());
@@ -148,7 +148,7 @@ fn reusing_a_definition_as_the_top_never_reuses_hidden_ports_or_release_flops() 
                     assert_eq!(call["pins"]["rst_n"]["references"], json!(["rn"]));
                     assert_eq!(
                         call["pins"][&pin]["references"],
-                        json!([format!("xdl${parent}$reset")])
+                        json!([format!("xumi${parent}$reset")])
                     );
                     assert_eq!(child["signals"][&pin]["generated"], "synchronized_reset");
                     for target in TARGETS {
@@ -158,8 +158,8 @@ fn reusing_a_definition_as_the_top_never_reuses_hidden_ports_or_release_flops() 
                 }
                 for target in TARGETS {
                     let text = build.rtl(target, comments, false).unwrap();
-                    assert_eq!(text.contains(&format!("xdl${local}$release")), root);
-                    assert_eq!(text.contains(&format!("xdl${parent}$release")), !root);
+                    assert_eq!(text.contains(&format!("xumi${local}$release")), root);
+                    assert_eq!(text.contains(&format!("xumi${parent}$release")), !root);
                 }
             }
         }

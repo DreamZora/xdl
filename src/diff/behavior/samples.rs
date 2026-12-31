@@ -5,9 +5,9 @@ use num_traits::One;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use std::io::BufRead;
-use xdl::ir::{Design, Role, Signal};
-use xdl::project::Build;
-use xdl::sim::{memory::Bits, EventInterpreter, Interpreter, Observed, ObservedBits, Values};
+use xumi::ir::{Design, Role, Signal};
+use xumi::project::Build;
+use xumi::sim::{memory::Bits, EventInterpreter, Interpreter, Observed, ObservedBits, Values};
 
 type Ports<'a> = BTreeMap<&'a str, &'a Signal>;
 type Word = Bits<BigUint>;
@@ -24,7 +24,7 @@ pub(super) fn display(value: &Word, width: usize) -> Value {
     }
 }
 
-fn diagnostic(side: &str, design: &Design, e: xdl::Error) -> String {
+fn diagnostic(side: &str, design: &Design, e: xumi::Error) -> String {
     format!(
         "{side}: {}:{}:{}: {}: {} (end column {})",
         e.source.as_deref().unwrap_or(&design.source),
@@ -47,7 +47,7 @@ enum Engine<'a> {
 }
 
 impl<'a> Engine<'a> {
-    fn new(d: &'a Design, events: bool) -> xdl::Result<Self> {
+    fn new(d: &'a Design, events: bool) -> xumi::Result<Self> {
         Ok(if events {
             Self::Events(Box::new(EventInterpreter::new(d)?))
         } else {
@@ -55,7 +55,7 @@ impl<'a> Engine<'a> {
         })
     }
 
-    fn sample(&mut self, inputs: &Values) -> xdl::Result<Sample> {
+    fn sample(&mut self, inputs: &Values) -> xumi::Result<Sample> {
         match self {
             Self::Steps(engine) => {
                 let sample = engine.step(inputs)?;

@@ -38,12 +38,12 @@ exclude_std = true
 TOML
         (cd "$out/project" && RAYON_NUM_THREADS=2 "$tools/bin/veryl" build --out-dir ..)
         ;;
-    xdl)
-        set -- "$src/Trial.xdl"
-        for lib in "$src"/*.xdl; do
-            if [ "$lib" != "$src/Trial.xdl" ]; then set -- "$@" --lib "$lib"; fi
+    xumi)
+        set -- "$src/Trial.xum"
+        for lib in "$src"/*.xum; do
+            if [ "$lib" != "$src/Trial.xum" ]; then set -- "$@" --lib "$lib"; fi
         done
-        "${XDL136:?set XDL136 to xdl}" "$@" --emit sv -o "$out/Trial.sv"
+        "${XUMI136:?set XUMI136 to xumi}" "$@" --emit sv -o "$out/Trial.sv"
         ;;
     *) echo "Unsupported language: $lang" >&2; exit 2;;
 esac

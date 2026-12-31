@@ -41,7 +41,7 @@ def measure(work, binary):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--json", type=Path)
     mode.add_argument("--summary", type=Path)

@@ -5,7 +5,7 @@ use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Component, Path, PathBuf};
-use xdl::project::valid_library_key;
+use xumi::project::valid_library_key;
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -163,7 +163,7 @@ impl Loader {
             }
             libraries.insert(
                 name.clone(),
-                reference("libraries", name, id, "xdl")?.clone(),
+                reference("libraries", name, id, "xum")?.clone(),
             );
         }
         for (name, id) in &tools {
@@ -299,7 +299,7 @@ fn resolve(base: &Path, dirs: &[String]) -> Result<Registry, String> {
         packages.insert(name, entry);
     }
     let lock = json!({
-        "format": if v2 { "xdl-extensions-v2" } else { "xdl-extensions-v1" },
+        "format": if v2 { "xumi-extensions-v2" } else { "xumi-extensions-v1" },
         "roots": roots.iter().map(|k| (k, k)).collect::<BTreeMap<_,_>>(),
         "packages": packages,
     });
@@ -369,7 +369,7 @@ mod tests {
         fn new() -> Self {
             static NEXT: AtomicUsize = AtomicUsize::new(0);
             let dir = std::env::temp_dir().join(format!(
-                "xdl registry {} {}",
+                "xumi registry {} {}",
                 std::process::id(),
                 NEXT.fetch_add(1, Ordering::Relaxed)
             ));
@@ -379,7 +379,7 @@ mod tests {
         fn write(&self, dir: &str, name: &str, dependencies: &str) -> PathBuf {
             let package = self.0.join(dir);
             fs::create_dir_all(package.join("src")).unwrap();
-            fs::write(package.join("src/L.xdl"), "library L {}\n").unwrap();
+            fs::write(package.join("src/L.xum"), "library L {}\n").unwrap();
             fs::write(
                 package.join("tool.py"),
                 "raise Exception('must never run')\n",
@@ -393,7 +393,7 @@ mod tests {
 name = "{name}"
 version = "1.2.3"
 [files]
-index = "src/L.xdl"
+index = "src/L.xum"
 script = "tool.py"
 [libraries]
 logic = "index"
@@ -448,7 +448,7 @@ run = "script"
         let locked = &selected.lock["packages"]["lab.a"];
         assert_eq!(locked["dependencies"], json!(["leaf.ops"]));
         assert_eq!(locked["path"], "my logic");
-        assert_eq!(locked["files"]["src/L.xdl"], hash("library L {}\n"));
+        assert_eq!(locked["files"]["src/L.xum"], hash("library L {}\n"));
         assert!(!selected.lock.to_string().contains(tmp.0.to_str().unwrap()));
         let moved = Fixture::new();
         for dir in ["my logic", "用户", "shared"] {
@@ -499,10 +499,10 @@ run = "script"
             ("test", "test."),
             ("1.2.3", "1.2.*"),
             ("[files]", "unknown = 1\n[files]"),
-            ("src/L.xdl", "../a/src/L.xdl"),
-            ("src/L.xdl", "/absolute"),
-            ("src/L.xdl", "src"),
-            ("src/L.xdl", "missing"),
+            ("src/L.xum", "../a/src/L.xum"),
+            ("src/L.xum", "/absolute"),
+            ("src/L.xum", "src"),
+            ("src/L.xum", "missing"),
             ("logic = \"index\"", "logic = \"script\""),
             ("run = \"script\"", "run = \"index\""),
             ("run = \"script\"", "run = \"undeclared\""),
@@ -521,8 +521,8 @@ run = "script"
         tmp.write("a", "root", "other = 'link/../../b'");
         tmp.write("b", "other", "");
         symlink(&tmp.0, tmp.0.join("a/link")).unwrap();
-        let source = tmp.0.join("a/src/L.xdl");
-        let member = tmp.0.join("b/src/L.xdl");
+        let source = tmp.0.join("a/src/L.xum");
+        let member = tmp.0.join("b/src/L.xum");
         let dirs = ["a/link/../..//a"];
         assert!(tmp.load(&dirs).is_ok());
         fs::remove_file(&member).unwrap();

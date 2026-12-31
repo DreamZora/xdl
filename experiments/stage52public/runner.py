@@ -36,7 +36,7 @@ def matrix(legacy):
 
 def prepare(work, exe, case, variant, change):
     if case.name in TOPS:
-        top = case.name+".xdl"
+        top = case.name+".xum"
         (work/top).write_text(source(case, variant))
         cmd = [exe, top, "-P", "N="+str(case.params["N"])]
     else:
@@ -72,7 +72,7 @@ def signature(work, cmd, case):
 def hierarchy(work, cmd, case):
     data = success(invoke(work, cmd, "--emit", "netmap", timeout=60))
     meta = json.loads(data)
-    files = {str(f.relative_to(work)): digest(f) for f in work.rglob("*.xdl")}
+    files = {str(f.relative_to(work)): digest(f) for f in work.rglob("*.xum")}
     require(files == meta["sources"], "incomplete source map")
     graph, lines = {}, {}
     for name, unit in meta["definitions"].items():
@@ -124,7 +124,7 @@ def simulate(work, cmd, engine, case, expected):
 
 
 def execute(exe, orc, quick, case, variant, counts, change):
-    with TemporaryDirectory(prefix="xdl-52-public-") as tmp:
+    with TemporaryDirectory(prefix="xumi-52-public-") as tmp:
         work = Path(tmp)
         cmd, failure = prepare(work, exe, case, variant, change)
         fault = failure["first_difference"] if failure else None
@@ -157,11 +157,11 @@ def execute(exe, orc, quick, case, variant, counts, change):
 
 def invalid(exe):
     entries = {}
-    with TemporaryDirectory(prefix="xdl-52-invalid-") as tmp:
+    with TemporaryDirectory(prefix="xumi-52-invalid-") as tmp:
         work = Path(tmp)
         for key, (top, old, new) in INVALID.items():
             case = next(c for c, _ in cases() if c.name == top)
-            path = top+".xdl"
+            path = top+".xum"
             text = source(case, "native")
             (work/path).write_text(edit(text, old, new))
             result = invoke(work, [exe, path], "--emit", "ir")

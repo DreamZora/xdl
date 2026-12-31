@@ -1,16 +1,16 @@
-# 用 xdl coverage 检查模型和布线后时序
+# 用 xumi coverage 检查模型和布线后时序
 
 同一时钟域能报出频率，仍可能漏掉某个数据脚；布局布线成功，也可能只有黑盒模型。用 [RAM 合同](../experiments/stage52coverage/ram.toml)检查一组已知来源的 Yosys 映射网表和 nextpnr 布线产物：
 
 ```sh
 d=target/coverage/ram
-target/release/xdl coverage "$d/contract.toml" \
+target/release/xumi coverage "$d/contract.toml" \
     --netlist "$d/mapped.json" --routed "$d/routed.json" --report "$d/report.json" \
-    --receipt "$d/receipt.json" --model-root "${XDL_ICE_ROOT:-/usr}/share/yosys/ice40" \
+    --receipt "$d/receipt.json" --model-root "${XUMI_ICE_ROOT:-/usr}/share/yosys/ice40" \
     --elaborate --iverilog "$(command -v iverilog)" --yosys "$(command -v yosys)"
 ```
 
-输入、JSON 输出和退出码沿用 [`xdl-coverage-v1`](stage-52coverage.md#合同如何使用)。与旧命令相比，`--elaborate` 必须同时给出两个工具的文件路径。只对受信任的网表、模型和工具开启展开。此路径使用 Linux 进程监督和 procfs，每个子进程限时 60 秒。省略最后一行可只查模型摘要和时序，不启动外部工具。
+输入、JSON 输出和退出码沿用 [`xumi-coverage-v1`](stage-52coverage.md#合同如何使用)。与旧命令相比，`--elaborate` 必须同时给出两个工具的文件路径。只对受信任的网表、模型和工具开启展开。此路径使用 Linux 进程监督和 procfs，每个子进程限时 60 秒。省略最后一行可只查模型摘要和时序，不启动外部工具。
 
 - **核对输入。** 由可信构建流程记录合同、映射、布线和报告四个文件的 SHA-256，独立保管凭据。更换报告或修改文件后，原凭据会触发 `E_COVERAGE`。没给凭据时仍可诊断，但 `binding` 为 `unchecked`。
 - **核对模型。** 合同逐项固定模型文件、入口、宏定义、顶层和单元数量。模型默认相对合同，或由 `--model-root` 指定。Icarus 预处理并展开实际顶层，Yosys 读取相同的预处理内容并跟踪参数特化后的可达模块。缺文件、摘要不符、仅校验文件、工具不可用、展开失败、可达黑盒和已展开各有独立状态。行为仍须另跑数字回放，`functional_replay` 固定为 `not_run`。

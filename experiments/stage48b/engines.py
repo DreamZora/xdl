@@ -33,7 +33,7 @@ def compare(root, compiler, jit, linker):
             fault = FAULTS[key]
             result["fault"] = simulate(bad, cmd, case, fault)
             short = SimpleNamespace(vectors=case.vectors[:fault[0]])
-            result["sources"] = {p.name: digest(p.read_bytes()) for p in work.glob("*.xdl")}
+            result["sources"] = {p.name: digest(p.read_bytes()) for p in work.glob("*.xum")}
             proc = invoke(bad, [jit, *cmd[1:]], "--sim", "vectors.jsonl", "--engine", "orc",
                           "--batch-size", "64", timeout=90)
             check.require(result["fault"]["diagnostic"] == check_fault(proc, cmd, short, fault),

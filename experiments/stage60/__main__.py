@@ -7,8 +7,8 @@ from pathlib import Path
 import subprocess
 import sys
 
-from xdl_tools.coverage import require
-from xdl_tools.project.manifest import digest
+from xumi_tools.coverage import require
+from xumi_tools.project.manifest import digest
 from ..evidence import read_bytes, read_json
 from ..stage59source.__main__ import MODEL, ROWS, events, vectors
 
@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PACKAGE = ROOT / "extensions/ice40/product"
 REVISION = "06d2a175080cf209154d982dfc5ef9c246f1fa61896066ab4d11d400cdb08948"
-SOURCES = {"explicit": "examples/stage59/Product.xdl", "packed": "experiments/stage59packed/Product.xdl"}
+SOURCES = {"explicit": "examples/stage59/Product.xum", "packed": "experiments/stage59packed/Product.xum"}
 
 
 def stage_sources(root):
@@ -25,7 +25,7 @@ def stage_sources(root):
     for source in SOURCES.values():
         path = root / source
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(read_bytes(REVISION, source))
+        path.write_bytes(read_bytes(REVISION, Path(source).with_suffix(".xdl")))
 
 
 def call(*args, status=0, error=None, cwd=ROOT):
@@ -40,7 +40,7 @@ def call(*args, status=0, error=None, cwd=ROOT):
 
 def prepare(work, signed, depth):
     work.mkdir()
-    plan = dict(format="xdl-replay-v1", top="Product", inputs=dict(clk=1, rst=1, a=8, b=8),
+    plan = dict(format="xumi-replay-v1", top="Product", inputs=dict(clk=1, rst=1, a=8, b=8),
                 outputs=dict(result=16), events=3*ROWS+2, warmup=1, clocks=dict(clk="rising"),
                 cells=dict(SB_DFFSR=32, SB_DFF=depth*16, SB_MAC16=1), links=[],
                 model=dict(sources=["cells_sim.v"], defines=["NO_ICE40_DEFAULT_ASSIGNMENTS"],
@@ -58,7 +58,7 @@ def exercise(args, name, mode, depth):
     case = f"{name}-{mode}-{depth}"
     work = args.out / case
     prepare(work, mode == 2, depth)
-    script = [sys.executable, "-m", "xdl_tools", "extensions", "--extension", PACKAGE,
+    script = [sys.executable, "-m", "xumi_tools", "extensions", "--extension", PACKAGE,
               "--locked", args.out/"lock", "--run", "ice40.product:external", "--",
               SOURCES[name], "-P", f"MODE={mode}", "-P", f"STAGES={depth}", "--compiler", args.compiler]
     folder = work / "delivery"
@@ -80,7 +80,7 @@ def exercise(args, name, mode, depth):
 
 def faults(args):
     work = args.out/"packed-1-2"
-    inputs = [sys.executable, "-m", "xdl_tools", "replay", work/"plan.json",
+    inputs = [sys.executable, "-m", "xumi_tools", "replay", work/"plan.json",
               "--model-root", args.model_root, "--vectors", work/"events.jsonl", "--netlist"]
     # Same shape and cell count, different sign interpretation. The same A/B
     # values produce the first wrong product before the exhaustive sweep.
@@ -110,7 +110,7 @@ def faults(args):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--model-root", type=Path, required=True)
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--compare", action="store_true")

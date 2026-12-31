@@ -1,5 +1,5 @@
 //! P0 source/sink interfaces must collapse to ordinary hardware pins.
-use xdl::compile;
+use xumi::compile;
 
 const PIPE: &str = "module Pipe[W:pos=8](sink a:Link, source b:Link) {
     const P = W + 1
@@ -12,7 +12,7 @@ const PIPE: &str = "module Pipe[W:pos=8](sink a:Link, source b:Link) {
 #[test]
 fn contextual_words_preserve_old_names() {
     compile(
-        "orig.xdl",
+        "orig.xum",
         "module X(in source:bit,in sink:bit,out interface:bit){drive interface = source & sink}",
         &Default::default(),
     )
@@ -22,14 +22,14 @@ fn contextual_words_preserve_old_names() {
 #[cfg(not(feature = "interfaces"))]
 #[test]
 fn syntax_is_opt_in() {
-    assert!(compile("pipe.xdl", PIPE, &Default::default()).is_err());
+    assert!(compile("pipe.xum", PIPE, &Default::default()).is_err());
 }
 
 #[cfg(feature = "interfaces")]
 mod enabled {
     use super::*;
     use std::collections::BTreeMap;
-    use xdl::project::{Build, Project};
+    use xumi::project::{Build, Project};
 
     const TOP: &str = "module Top[W:pos=64](sink a:Link, source b:Link) {
         interface Link {out valid:bit, out data:uint[W+1], in ready:bit}
@@ -39,16 +39,16 @@ mod enabled {
         drive a.ready=u.a.ready
     }";
 
-    fn build(top: &str, leaf: &str) -> xdl::Result<Build> {
+    fn build(top: &str, leaf: &str) -> xumi::Result<Build> {
         let files = BTreeMap::from([
-            ("top.xdl".into(), top.into()),
-            ("leaf.xdl".into(), leaf.into()),
+            ("top.xum".into(), top.into()),
+            ("leaf.xum".into(), leaf.into()),
         ]);
-        Project::default().build(&files, "top.xdl", &Default::default())
+        Project::default().build(&files, "top.xum", &Default::default())
     }
 
     fn reject(source: &str, code: &str) {
-        let err = compile("pipe.xdl", source, &Default::default()).unwrap_err();
+        let err = compile("pipe.xum", source, &Default::default()).unwrap_err();
         assert_eq!(err.code, code, "{err:?} for {source}");
     }
 
@@ -197,7 +197,7 @@ mod enabled {
         let ordinary = PIPE.replace("sink a:Link", "in z:uint[P], sink a:Link");
         reject(&ordinary, "E_NAME");
         compile(
-            "pipe.xdl",
+            "pipe.xum",
             &ordinary.replace("uint[P], sink", "uint[W], sink"),
             &Default::default(),
         )
@@ -207,7 +207,7 @@ mod enabled {
             interface L{out y:uint[W]}
             drive q=d
         }";
-        compile("top.xdl", unused, &Default::default()).unwrap();
+        compile("top.xum", unused, &Default::default()).unwrap();
         reject(&unused.replace("uint[W]", "uint[Missing]"), "E_NAME");
         reject(&unused.replace("uint[W]", "uint[0]"), "E_RANGE");
     }
@@ -225,12 +225,12 @@ mod enabled {
             sync up {drive b.x=a.x}
             sync down {}
         }";
-        let compiled = xdl::compile_with_timing(
-            "time.xdl",
+        let compiled = xumi::compile_with_timing(
+            "time.xum",
             timed,
             &Default::default(),
             &[(
-                "io.xdlt",
+                "io.xumt",
                 "timing for Top { input a.x relative rising(clk) min 0ns max 1ns }",
             )],
         )

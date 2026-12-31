@@ -11,7 +11,7 @@ MANUAL = Path(__file__).resolve().parents[2] / "docs/syntax.md"
 
 
 def listing(name):
-    blocks = re.findall(r"^```xdl\n(.*?)^```$", MANUAL.read_text(encoding="utf-8"), re.M | re.S)
+    blocks = re.findall(r"^```xumi\n(.*?)^```$", MANUAL.read_text(encoding="utf-8"), re.M | re.S)
     matches = [block for block in blocks if re.match(rf"module {name}\b", block)]
     if len(matches) != 1:
         raise ValueError(f"expected a single module {name} in {MANUAL}")
@@ -33,7 +33,7 @@ def vectors(name):
 
 
 def check(root, name, compiler, engine, batch):
-    module = root / f"{name}.xdl"
+    module = root / f"{name}.xum"
     module.write_text(listing(name), encoding="utf-8")
     rows = root / "rows.jsonl"
     with rows.open("w", encoding="utf-8") as stream:
@@ -63,7 +63,7 @@ def check(root, name, compiler, engine, batch):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--jit", type=Path)
     args = cli.parse_args()
     with TemporaryDirectory() as directory:

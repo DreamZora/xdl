@@ -5,8 +5,8 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest
+from xumi_tools.coverage import require
+from xumi_tools.project import digest
 from ..stage7a.runner import check_hierarchy, check_ports
 from ..stage8c import bench
 from ..stage8c.hardware import FILES

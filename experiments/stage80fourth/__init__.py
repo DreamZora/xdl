@@ -4,7 +4,9 @@ from pathlib import Path
 from ..stage78lang import word
 from ..stage80select import Case, addresses, ternary
 
-HERE = Path(__file__).resolve().parent
+from experiments.holdout import original
+
+HERE = original(Path(__file__).resolve().parents[0])
 
 
 class Edit(Case):

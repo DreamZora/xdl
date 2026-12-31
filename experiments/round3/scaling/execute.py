@@ -26,11 +26,11 @@ def files_for(style, width, log, fault=None):
         source = edit(source, "let stride = (addr & 0) +% 5", replacement)
     elif style != "explicit":
         raise ValueError(style)
-    files = {"Strip.xdl": source}
+    files = {"Strip.xum": source}
     if log:
-        files["ScaleLog.xdl"] = LOG
+        files["ScaleLog.xum"] = LOG
     if fault:
-        path = "ScaleLog.xdl" if log else "Strip.xdl"
+        path = "ScaleLog.xum" if log else "Strip.xum"
         before, after, _ = (LOG_FAULTS if log else FAULTS)[fault]
         files[path] = edit(files[path], before, after)
     return files
@@ -39,9 +39,9 @@ def files_for(style, width, log, fault=None):
 def project(work, files, width):
     for path, text in files.items():
         (work / path).write_text(text)
-    if "ScaleLog.xdl" in files:
-        return ["ScaleLog.xdl", "--lib", "Strip.xdl"]
-    return ["Strip.xdl", "-P", f"W={width}"]
+    if "ScaleLog.xum" in files:
+        return ["ScaleLog.xum", "--lib", "Strip.xum"]
+    return ["Strip.xum", "-P", f"W={width}"]
 
 
 def artifacts(work, binary, args):
@@ -128,7 +128,7 @@ def evaluate(style="explicit", width=4, log=False, fault=None, quick=False, hist
             if unpatched != art:
                 raise ValueError("trial changed original artifact")
         mapped = art["netmap"]
-        src = files["Strip.xdl"]
+        src = files["Strip.xum"]
         unit = art["ir"]
         nodes = (sum(len(d["nodes"]) for d in unit["definitions"].values())
                  if log else len(unit["nodes"]))

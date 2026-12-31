@@ -151,7 +151,7 @@ def main():
     rows, result = calendar()
     with TemporaryDirectory() as temp:
         work = Path(temp)
-        source = work / "dispatch_queue.xdl"
+        source = work / "dispatch_queue.xum"
         cmd = [args.compiler.resolve(strict=True), source.name, "--library-root", LIB]
         original = (HERE / source.name).read_text()
         first = {}

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.holdout import submitted
 from experiments.iteration.standalone import isolated_run
 from experiments.stage5.runner import edit
 from experiments.stage78lang.replay import require
@@ -105,12 +106,12 @@ def compare(exe):
     faults = dict(FAULTS, order=("Route { seen:bit, gate:uint[2]",
                                 "Route { gate:uint[2], seen:bit", "E_MISMATCH"))
     pair = {
-        "plain": replay(exe, HERE / "plain/routes.xdl", route_rows),
-        "whole": replay(exe, HERE / "whole/routes.xdl", route_rows, faults=faults),
+        "plain": replay(exe, HERE / "plain/routes.xum", route_rows),
+        "whole": replay(exe, HERE / "whole/routes.xum", route_rows, faults=faults),
     }
     return dict(routes=pair,
-                cues=paired(exe, HERE / "edit/cues.xdl", list(cues()), (4, "enabled", 0, 1)),
-                badge=paired(exe, HERE / "badge/badge.xdl", list(badges()), (9, "active", 1, 0)))
+                cues=paired(exe, HERE / "edit/cues.xum", list(cues()), (4, "enabled", 0, 1)),
+                badge=paired(exe, HERE / "badge/badge.xum", list(badges()), (9, "active", 1, 0)))
 
 
 def paired(exe, source, rows, mismatch):
@@ -118,7 +119,7 @@ def paired(exe, source, rows, mismatch):
     start = source.read_text()
     _, item, _, state = LAYOUT[source.stem]
     for name in ("explicit", "whole"):
-        path = HERE / "answers" / name / source.name
+        path = submitted(HERE / "answers") / name / source.name
         text = path.read_text()
         equal(text.split("reg ")[0], start.split("reg ")[0], "changed interface")
         equal(text[text.index("drive "):], start[start.index("drive "):], "changed output")

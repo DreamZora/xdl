@@ -1,0 +1,11 @@
+version = 1
+top = "Upper"
+source = "Upper.xum"
+
+[package]
+name = "high"
+version = "1.0.0"
+
+[libraries]
+"common.math" = "../lib/math.xum"
+"basic.ops" = "../normal/ops.xum"

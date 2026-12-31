@@ -41,7 +41,7 @@ def summary(result):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     mode = cli.add_mutually_exclusive_group()
     mode.add_argument("--json", type=Path)
     mode.add_argument("--summary", type=Path)

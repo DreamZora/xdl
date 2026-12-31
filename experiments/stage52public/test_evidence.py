@@ -44,10 +44,10 @@ class Evidence(unittest.TestCase):
             self.assertEqual(row["vectors"], sha256(vectors_text(case).encode()).hexdigest())
             with TemporaryDirectory() as tmp:
                 work = Path(tmp)
-                cmd, changes = prepare(work, "xdl", case, variant, change)
+                cmd, changes = prepare(work, "xumi", case, variant, change)
                 self.assertEqual(row["mutation"], changes)
                 self.assertEqual(row["sources"],
-                                 {str(p.relative_to(work)): digest(p) for p in work.rglob("*.xdl")})
+                                 {str(p.relative_to(work)): digest(p) for p in work.rglob("*.xum")})
                 lines = (work/cmd[1]).read_text().splitlines()
                 for pin in case.outputs:
                     line, _ = row["drivers"][pin]

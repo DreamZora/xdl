@@ -1,0 +1,21 @@
+version = 1
+top = "Fir5"
+source = "Fir5.xum"
+libs = ["../mac/Mul8.xum"]
+tests = { taps = "fir.jsonl" }
+
+[[config]]
+name = "fir"
+
+[[config]]
+name = "fixed"
+top = "FixedPipe"
+source = "FixedPipe.xum"
+tests = { stalls = "fixed.jsonl" }
+
+[[config]]
+name = "cordic"
+top = "Cordic"
+source = "Cordic.xum"
+libs = ["CordicShift.xum"]
+tests = { quadrants = "cordic.jsonl" }

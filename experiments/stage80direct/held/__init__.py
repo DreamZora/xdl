@@ -5,7 +5,9 @@ from pathlib import Path
 from ...stage78lang.replay import digest, require
 from ...stage80pre import judge
 
-HERE = Path(__file__).resolve().parent
+from experiments.holdout import original
+
+HERE = original(Path(__file__).resolve().parents[1]) / "held"
 SEALED = judge.BASE.parent
 MANIFEST = "9541fbd89387bcebcdd385f7efd5a73e47b96671e3b2a020e78f5d3395f6ac98"
 FIRST = {

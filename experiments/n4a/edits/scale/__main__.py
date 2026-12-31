@@ -37,8 +37,8 @@ def project(work, compiler, yosys, size, mixed):
     predicted = estimate(lanes)
     apply(work, {}, files)
     (work/"run.jsonl").write_text(vectors)
-    (work/"tree.xdlt").write_text("timing for Tree { clock clk = 10ns }\n")
-    cmd = [compiler, "Tree.xdl", *[arg for f in sorted(files) if f != "Tree.xdl" for arg in ("--lib", f)]]
+    (work/"tree.xumt").write_text("timing for Tree { clock clk = 10ns }\n")
+    cmd = [compiler, "Tree.xum", *[arg for f in sorted(files) if f != "Tree.xum" for arg in ("--lib", f)]]
     raw, stats = run(work, cmd+["--emit", "ir"])
     counts = inventory(json.loads(raw))
     if predicted != {k: counts[k] for k in predicted}:
@@ -50,7 +50,7 @@ def project(work, compiler, yosys, size, mixed):
             or set(mapping["definitions"]) != set(predicted["copies"])
             or (mapping["paths"] is None if size <= 65536 else mapping["paths"] is not None)):
         raise ValueError("map no longer covers the expected hierarchy")
-    timing, costs["timing"] = run(work, cmd+["--timing", "tree.xdlt", "--emit", "timing"],
+    timing, costs["timing"] = run(work, cmd+["--timing", "tree.xumt", "--emit", "timing"],
                                   "E_LIMIT" if size > 65536 else None)
     if timing and len(json.loads(timing)["clock_bindings"]) != size:
         raise ValueError("incomplete clock bindings")
@@ -80,7 +80,7 @@ def project(work, compiler, yosys, size, mixed):
                                      replay_ns=perf_counter_ns()-start, children=paths)
         print(size, mixed, fmt, paths, flush=True)
     # Detect the same wiring interchange even beyond the native simulator limit.
-    (work / "Tree.xdl").write_text(circuit(lanes, swap=True)["Tree.xdl"])
+    (work / "Tree.xum").write_text(circuit(lanes, swap=True)["Tree.xum"])
     data, costs["swapped_sv"] = run(work, cmd+["--emit", "sv"])
     (work / "bad.sv").write_bytes(data)
     script = "read_verilog -sv bad.sv; hierarchy -top Tree -check; proc; write_json bad.json"
@@ -98,7 +98,7 @@ def project(work, compiler, yosys, size, mixed):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--quick", action="store_true")
     cli.add_argument("--json", type=Path, required=True)
     args = cli.parse_args()
@@ -108,7 +108,7 @@ def main():
                   yosys=version(yosys, "-V"), projects={})
     for size in (SIZES[:1] if args.quick else SIZES):
         for mixed in (False, True):
-            with TemporaryDirectory(prefix="xdl-scale-") as tmp:
+            with TemporaryDirectory(prefix="xumi-scale-") as tmp:
                 label = f"{size}/" + ("mixed" if mixed else "uniform")
                 report["projects"][label] = project(Path(tmp), compiler, yosys, size, mixed)
     args.json.parent.mkdir(parents=True, exist_ok=True)

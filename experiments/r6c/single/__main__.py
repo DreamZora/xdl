@@ -1,4 +1,4 @@
-"""Replay a fixed single-ID copy schedule on XDL engines and synthesized hardware."""
+"""Replay a fixed single-ID copy schedule on Xumi engines and synthesized hardware."""
 import argparse
 from hashlib import sha256
 import json
@@ -75,7 +75,7 @@ def replay(engines, quick):
     case, lengths = suite()
     text = vectors_text(case)
     coverage = audit(case.vectors, lengths)
-    with TemporaryDirectory(prefix="xdl-dma-single-") as temp:
+    with TemporaryDirectory(prefix="xumi-dma-single-") as temp:
         work = Path(temp)
         command = runner.project(work, engines["interpreter"], single)
         sources = {Path(s).name: digest(work/Path(s).name) for s in single.SOURCES}
@@ -104,7 +104,7 @@ def replay(engines, quick):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--orc", type=Path)
     parser.add_argument("--quick", action="store_true", help="skip hardware and source maps")
     parser.add_argument("--json", type=Path)

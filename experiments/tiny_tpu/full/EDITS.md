@@ -1,6 +1,6 @@
 # N2 · 4×4 阵列的单点修改、共享修改与恢复
 
-[TinyTpu](../../../examples/tiny_tpu/TinyTpu.xdl) 由七个文件组成。[阵列](../../../examples/tiny_tpu/Array4.xdl)中十六个处理单元各有状态，复用同一份 [Pe](../../../examples/tiny_tpu/Pe.xdl) 和 [Mul8](../../../examples/mac/Mul8.xdl) 定义。修改实例输入、共享定义或预期时，应能区分实际需要重建的模块和必须清零重放的硬件状态。
+[TinyTpu](../../../examples/tiny_tpu/TinyTpu.xum) 由七个文件组成。[阵列](../../../examples/tiny_tpu/Array4.xum)中十六个处理单元各有状态，复用同一份 [Pe](../../../examples/tiny_tpu/Pe.xum) 和 [Mul8](../../../examples/mac/Mul8.xum) 定义。修改实例输入、共享定义或预期时，应能区分实际需要重建的模块和必须清零重放的硬件状态。
 
 ## 从仓库根复测
 
@@ -9,8 +9,8 @@
 ```sh
 cargo build --release --locked
 python3 -m unittest experiments.tiny_tpu.full.test_edits
-python3 -m experiments.tiny_tpu.full.edits --compiler target/release/xdl --rounds 2
-python3 -m experiments.tiny_tpu.full.edits --compiler target/release/xdl --json target/n2-edits.json
+python3 -m experiments.tiny_tpu.full.edits --compiler target/release/xumi --rounds 2
+python3 -m experiments.tiny_tpu.full.edits --compiler target/release/xumi --json target/n2-edits.json
 ```
 
 ## 用单个任务区分修改范围

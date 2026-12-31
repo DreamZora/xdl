@@ -127,8 +127,8 @@ def review(record, wanted, reviewed):
     pairs = {(a if a != "rx_rst" or a in wanted else "sink_clear", b) for a, b in oracle(True)}
     resets = {(name, logical(cell+"/D")) for cell, name in resources["sync_controls"].items()}
     require(len(resets) == 12 and resets == {(a, b) for a, b in pairs if a in wanted}, "wrong reset fanout")
-    cuts = {("link.req[0]", "link.xdl$arrived$meta[0]"),
-            ("link.ack[0]", "link.xdl$confirmed$meta[0]")} if reviewed else set()
+    cuts = {("link.req[0]", "link.xumi$arrived$meta[0]"),
+            ("link.ack[0]", "link.xumi$confirmed$meta[0]")} if reviewed else set()
     required = {(a, b, m) for a, b in pairs for m in ("min", "max")}
     require(record["views"].keys() == set(CORNERS), "corner coverage")
     views = {}
@@ -147,7 +147,7 @@ def review(record, wanted, reviewed):
 
 
 def invoke(path, file, out, compiler, liberty, lock, rejected=False):
-    command = [sys.executable, "-m", "xdl_tools", "extensions", "--extension", PKG, "--locked", lock,
+    command = [sys.executable, "-m", "xumi_tools", "extensions", "--extension", PKG, "--locked", lock,
                "--run", "ihp.sg13g2:dual", "--", path/TOP, "--lib", path/LEAF, "--timing", path/TIMING,
                "--relation", path/file, "--compiler", compiler, "--liberty", liberty, "--out", out]
     result = subprocess.run(command, capture_output=True, text=True, timeout=90)

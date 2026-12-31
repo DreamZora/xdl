@@ -1,4 +1,4 @@
-"""Independent inventory field model, not an XDL implementation."""
+"""Independent inventory field model, not an Xumi implementation."""
 from random import Random
 
 DEPTHS = (5, 8)

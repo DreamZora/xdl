@@ -37,7 +37,7 @@ def sources(divider=None):
     if divider is not None:
         text = edit(text, "DIV: pos = 3", "CLK_HZ: pos = 12, BAUD: pos = 4")
         text = edit(text, "    const STOP", f"    const DIV = {divider}\n    const STOP")
-    return {"UartTx.xdl": text, "Fifo2.xdl": FIFO.read_text()}
+    return {"UartTx.xum": text, "Fifo2.xum": FIFO.read_text()}
 
 
 def baseline(policy, hz, baud):
@@ -50,11 +50,11 @@ def candidate(policy):
     expr = {"exact": "CLK_HZ / BAUD", "floor": "$floor_div(CLK_HZ, BAUD)",
             "ceil": "$ceil_div(CLK_HZ, BAUD)"}
     files = sources(expr[policy])
-    text = edit(files["UartTx.xdl"], "bits(DIV - 1)", "$bits(DIV - 1)")
+    text = edit(files["UartTx.xum"], "bits(DIV - 1)", "$bits(DIV - 1)")
     if policy == "floor":
         # A positive baud divisor is part of this circuit, not of floor_div.
         text = edit(text, ") {\n    const DIV", ") where CLK_HZ >= BAUD {\n    const DIV")
-    files["UartTx.xdl"] = text
+    files["UartTx.xum"] = text
     return files
 
 
@@ -75,8 +75,8 @@ def cases():
 
 def fault(case):
     files = case["candidate"].copy()
-    text = files["UartTx.xdl"]
+    text = files["UartTx.xum"]
     # Widen the phase when necessary: test a timing fault, not a static overflow.
     text = edit(text, "$bits(DIV - 1)", "$bits(DIV)")
-    files["UartTx.xdl"] = edit(text, "phase == DIV - 1", "phase == DIV")
+    files["UartTx.xum"] = edit(text, "phase == DIV - 1", "phase == DIV")
     return files

@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
+from experiments.holdout import submitted
 from experiments.stage7a.runner import invoke, success
 from experiments.stage8c import bench, hardware
 from experiments.stage8c.simulation import trace
@@ -77,7 +78,7 @@ def defects(work, cmd, design, events, ns):
     if (failed.returncode != 1 or failed.stdout or "E_CHANNEL:" not in failed.stderr
             or "journal.path" not in failed.stderr):
         raise ValueError(f"expected rejection of D=3 at journal.path: {failed.stderr}")
-    top = work / "journal.xdl"
+    top = work / "journal.xum"
     original = top.read_text()
     top.write_text(original.replace("Batch", "Group"))
     renamed = invoke(work, cmd, "--emit", "ir")
@@ -88,8 +89,8 @@ def defects(work, cmd, design, events, ns):
     for name, changes in FAULTS.items():
         originals = {}
         for module, before, after in changes:
-            file = work / "journal.xdl" if module == "journal" else (
-                work / "lib" / ns / ("stream" if ns == "std" else "") / f"{module}.xdl")
+            file = work / "journal.xum" if module == "journal" else (
+                work / "lib" / ns / ("stream" if ns == "std" else "") / f"{module}.xum")
             source = file.read_text()
             if source.count(before) != 1:
                 raise ValueError(f"{name}: missing or ambiguous {before}")
@@ -102,15 +103,15 @@ def defects(work, cmd, design, events, ns):
         simulate(work, cmd, design, events)
 
 
-def check(xdl, lib, ns, arm, upgraded, n, d, work):
-    folder = HERE / "submissions" / arm / "1" if upgraded else HERE / arm
-    text = (folder / "journal.xdl").read_text()
-    cmd = [xdl, "journal.xdl"]
+def check(xumi, lib, ns, arm, upgraded, n, d, work):
+    folder = submitted(HERE / "submissions") / arm / "1" if upgraded else HERE / arm
+    text = (folder / "journal.xum").read_text()
+    cmd = [xumi, "journal.xum"]
     if arm == "typed":
         shutil.copytree(lib, work / "lib")
         cmd += ["--library-root", "lib"]
         text = text.replace("import trial.stream", f"import {ns}.stream")
-    (work / "journal.xdl").write_text(text)
+    (work / "journal.xum").write_text(text)
     cmd += ["-P", f"N={n}", "-P", f"D={d}"]
     if arm == "typed":
         check_instances(work, cmd, ns)

@@ -60,7 +60,7 @@ def rename(work, compiler, job):
     args = materialize(work, compiler, job, "function")
     paths = export(work, args)
     result = dict(shape=shape(work, args, job, "function"))
-    with replace(work / "spill/tensor/image.xdl", "row_data", "stripe", count=2):
+    with replace(work / "spill/tensor/image.xum", "row_data", "stripe", count=2):
         error = rejected(work, args, "E_PORT", "row_data", "--emit", "ir")
         with replace(work / TOP, "row_data", "stripe") as line:
             require(error.startswith(f"{TOP}:{line}:13:") and "engine.store" in error, error)
@@ -78,7 +78,7 @@ def rename(work, compiler, job):
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     compiler = parser.parse_args().compiler.resolve(strict=True)
     results = {}
     for name, job in JOBS.items():

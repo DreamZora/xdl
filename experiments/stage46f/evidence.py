@@ -3,8 +3,8 @@ import json
 from pathlib import Path
 
 from experiments.legacy_release import ROOT as V1, source as v1_source
-from xdl_tools.catalog import bindings
-from xdl_tools.project import digest
+from xumi_tools.catalog import bindings
+from xumi_tools.project import digest
 from ..stage13 import library
 
 CATALOG = V1 / "xdl_tools/catalog/std.toml"
@@ -79,7 +79,7 @@ def verify(report, *, rc1=False):
         key, member = name.rsplit(".", 1)
         require(spec["module"] == key.replace(".", "$")+"$$"+member
                 and spec["source"] == modules[name], f"{name}: wrong interface source")
-        require(spec["format"] == "xdl-signature-v1" and spec["inputs"] and spec["outputs"],
+        require(spec["format"] == "xumi-signature-v1" and spec["inputs"] and spec["outputs"],
                 f"{name}: incomplete signature")
         lines = source(spec["source"]).read_text(encoding="utf-8").split("\n")
         for port, pin in (spec["inputs"] | spec["outputs"]).items():

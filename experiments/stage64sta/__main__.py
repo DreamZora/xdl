@@ -65,13 +65,13 @@ def check_view(view, original, key, logical, physical):
 def exercise(args):
     out = args.out
     out.mkdir(parents=True)
-    lock = out/"xdl.lock"
+    lock = out/"xumi.lock"
     invoke([args.compiler, "--extension", PKG, "--emit", "extension-lock", "-o", lock])
-    task = [sys.executable, "-m", "xdl_tools", "extensions", "--extension", PKG, "--locked", lock,
-            "--run", "ihp.sg13g2:dual", "--", DESIGN/"BufferedMeter.xdl", "--lib", DESIGN/"EventQueue.xdl",
-            "--lib", "examples/stage61/Toggle.xdl", "--compiler", args.compiler, "--liberty", args.liberty]
+    task = [sys.executable, "-m", "xumi_tools", "extensions", "--extension", PKG, "--locked", lock,
+            "--run", "ihp.sg13g2:dual", "--", DESIGN/"BufferedMeter.xum", "--lib", DESIGN/"EventQueue.xum",
+            "--lib", "examples/stage61/Toggle.xum", "--compiler", args.compiler, "--liberty", args.liberty]
 
-    base = DESIGN/"budgets.xdlt"
+    base = DESIGN/"budgets.xumt"
     related = DESIGN/"related.toml"
     reviewed = DESIGN/"reviewed.toml"
     clock_text = related.read_text()
@@ -83,8 +83,8 @@ def exercise(args):
         path.write_text(text)
         return path
 
-    short = edit("short.xdlt", timing.replace("10ns", "0.5ns").replace("20ns", "1ns"))
-    load = edit("output.xdlt", timing.replace(queue, queue.replace("-0.05ns", "-1.5ns")))
+    short = edit("short.xumt", timing.replace("10ns", "0.5ns").replace("20ns", "1ns"))
+    load = edit("output.xumt", timing.replace(queue, queue.replace("-0.05ns", "-1.5ns")))
     unknown = edit("unknown.toml", "".join(line.replace('"related"', '"unknown"')
                                            for line in clock_text.splitlines(keepends=True)
                                            if not line.startswith("reason")))
@@ -129,8 +129,8 @@ def exercise(args):
                           sdc=rec["artifacts"]["design.sdc"])
 
     faults = {}
-    missing = edit("missing.xdlt", timing.replace(queue, ""))
-    wrong = edit("clock.xdlt", timing.replace(queue, queue.replace("tx_clk", "rx_clk")))
+    missing = edit("missing.xumt", timing.replace(queue, ""))
+    wrong = edit("clock.xumt", timing.replace(queue, queue.replace("tx_clk", "rx_clk")))
     local = edit("local.toml", reviewed.read_text().replace("BufferedMeter.link.req",
                                                            "BufferedMeter.queue.count[0]"))
     for key, budget, relation, code in (("missing", missing, related, "E_BUDGET"),
@@ -162,7 +162,7 @@ def main():
     (args.out/"results.json").write_text(json.dumps(result, indent=2, sort_keys=True)+"\n")
     if args.compare:
         old = json.loads((HERE/"results.json").read_bytes())
-        old["tools"]["xdl"]["sha256"] = result["tools"]["xdl"]["sha256"]
+        old["tools"]["xumi"]["sha256"] = result["tools"]["xumi"]["sha256"]
         require(old == result, "changed buffered timing evidence")
     for name, case in result["cases"].items():
         print(name, case["status"], [v["violations"] for v in case["views"].values()])

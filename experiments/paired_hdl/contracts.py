@@ -122,7 +122,7 @@ def validate(paths, folders, workers):
             data["preflight"] = {stage: {lang: result.result() for lang, result in answers.items()}
                                  for stage, answers in stages.items()}
             for i, test in enumerate(data["cases"]):
-                ports = data["preflight"]["solution"]["xdl"]["cases"][i]["ports"]
+                ports = data["preflight"]["solution"]["xumi"]["cases"][i]["ports"]
                 for stage in STAGES:
                     for lang in FILES:
                         got = data["preflight"][stage][lang]["cases"][i]["ports"]
@@ -147,7 +147,7 @@ def schedule(tasks, rounds=3):
                            lang=lang, repetition=repetition)
 
 
-def prepare(xdl, cache, suite, root, workers, *, practice=False):
+def prepare(xumi, cache, suite, root, workers, *, practice=False):
     folders = {}
     for item in sorted(suite.glob("*/*/case.json")):
         directory = item.parent
@@ -163,9 +163,9 @@ def prepare(xdl, cache, suite, root, workers, *, practice=False):
     if not practice and (len(counts) < 3 or min(counts.values()) < 3):
         raise ValueError("need three or more tasks per direction in at least three directions")
     root.mkdir(parents=True)
-    shutil.copyfile(xdl, root / "xdl")
-    (root / "xdl").chmod(0o500)
-    paths = tools(root / "xdl", cache)
+    shutil.copyfile(xumi, root / "xumi")
+    (root / "xumi").chmod(0o500)
+    paths = tools(root / "xumi", cache)
     for name, directory in folders.items():
         dest = root / "sealed" / name
         data = manifest(directory)

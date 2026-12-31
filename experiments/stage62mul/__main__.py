@@ -1,4 +1,4 @@
-"""Compare three XDL representations of an in-flight product pipeline."""
+"""Compare three Xumi representations of an in-flight product pipeline."""
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -9,20 +9,21 @@ import re
 import shutil
 
 from experiments.legacy_release import ROOT as V1
-from xdl_tools.coverage import require
+from ..stage52.fixtures import copy_source
+from xumi_tools.coverage import require
 from ..stage7d.measure import digest
 from ..stage59source.__main__ import BENCH, ROWS, SOURCE, check_rtl, events, interpret, vectors
 from ..syntax.verify_rtl import ToolFailure, check_language, run
 
 HERE = Path(__file__).resolve().parent
 GENERATED = V1 / "examples/stage62mul"
-FORMS = dict(explicit=(SOURCE,), packed=(HERE.parent / "stage59packed/Product.xdl",),
+FORMS = dict(explicit=(SOURCE,), packed=(HERE.parent / "stage59packed/Product.xum",),
              generated=(GENERATED / "Product.xdl", GENERATED / "Stage.xdl"))
 CASES = [(form, mode, n) for form in FORMS for mode in (1, 2) for n in (2, 3)]
 
 
 def inventory(ir):
-    if ir["format"] == "xdl-project-v1":
+    if ir["format"] == "xumi-project-v1":
         definitions, top = ir["definitions"], ir["top"]
     else:
         definitions, top = {ir["module"]: ir}, ir["module"]
@@ -94,7 +95,7 @@ def faults(work, cmd, form, mode, n):
     index = 40 + 3*n
     expected = dict(clear=(index, stream[index-1][-1], 0), early=short)
     for (kind, numbers), text in zip(expected.items(), mutants(form, (work / cmd[1]).read_text()), strict=True):
-        name = kind + ".xdl"
+        name = kind + ".xum"
         (work / name).write_text(text)
         try:
             run(work, cmd[0], name, *cmd[2:], *flags)
@@ -108,9 +109,7 @@ def faults(work, cmd, form, mode, n):
 
 def prepare(work, compiler, form, mode, n):
     work.mkdir(parents=True)
-    src, *libs = FORMS[form]
-    for source in FORMS[form]:
-        shutil.copyfile(source, work / source.name)
+    src, *libs = [copy_source(source, work) for source in FORMS[form]]
     cmd = [compiler, src.name, "-P", f"MODE={mode}", "-P", f"STAGES={n}"]
     for lib in libs:
         cmd.extend(["--lib", lib.name])
@@ -167,7 +166,7 @@ def trial(root, compiler, form, mode, n):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--jobs", type=int, default=4)
     cli.add_argument("--compare", action="store_true")

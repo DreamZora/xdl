@@ -2,7 +2,7 @@
 from datetime import datetime
 import re
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage74edits.report import distribution
 from . import FORMAL, OUTPUTS, RC2, STEPS, SYSTEMS, Design, schedule, sha
 

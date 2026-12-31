@@ -1,0 +1,6 @@
+library Product {
+    export XUnsignedProduct from "XUnsignedProduct.xum"
+    export XSignedProduct from "XSignedProduct.xum"
+    private XProductByte from "XProductByte.xum"
+    private XProductJoin from "XProductJoin.xum"
+}

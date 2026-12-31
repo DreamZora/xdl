@@ -44,24 +44,24 @@ def order(work, compiler, w):
                         positive=int(a > 0), negative=int(a < 0), nonpositive=int(a <= 0),
                         nonnegative=int(a >= 0))
         rows.append((pins, None, expected))
-    cmd = [compiler, HERE / "order.xdl", "-P", f"W={w}"]
+    cmd = [compiler, HERE / "order.xum", "-P", f"W={w}"]
     graph = json.loads(run(work, *cmd, "--emit", "ir"))
-    equal(graph["format"], "xdl-ir-v2", "order")
+    equal(graph["format"], "xumi-ir-v2", "order")
     area = check_comb(work, cmd, "order", inputs, outputs, rows)
     return dict(width=w, vectors=len(rows), cells=area)
 
 
 def compare_zero(work, compiler):
     # An unwritten RAM supplies all unknown bits. Both operands are three bits.
-    source = (check.HERE / "typed/Memory.xdl").read_text()
+    source = (check.HERE / "typed/Memory.xum").read_text()
     samples = [dict(clk=0, rst=0, store=0, payload=v, holes=h, limit=0)
                for v, h in product(range(8), repeat=2) if not v & h]
     raw = "".join(json.dumps(dict(inputs=s)) + "\n" for s in samples)
     answers = {}
     for greater, le in (("mixed > 0", "mixed <= 0"), ("0 < mixed", "0 >= mixed")):
         text = source.replace("mixed > limit", greater).replace("mixed <= limit", le)
-        (work / "Memory.xdl").write_text(text)
-        output = run(work, compiler, "Memory.xdl", "--events", "-", "--known-bits", stdin=raw)
+        (work / "Memory.xum").write_text(text)
+        output = run(work, compiler, "Memory.xum", "--events", "-", "--known-bits", stdin=raw)
         lines = [json.loads(s) for s in output.splitlines()]
         equal(lines.pop()["events"], len(samples), greater)
         answers[greater] = [line["after"] for line in lines]
@@ -103,21 +103,21 @@ def scale_vectors(w, f, n):
 
 def scale(work, compiler, w, f, n):
     # Unlike the old MAC, the interface exposes every bit before quantization.
-    source = HERE / "scale.xdl"
+    source = HERE / "scale.xum"
     cmd = [compiler, source, "--library-root", ROOT / "stdlib",
            "-P", f"W={w}", "-P", f"F={f}", "-P", f"N={n}"]
     inputs, outputs, rows = scale_vectors(w, f, n)
     sig = json.loads(run(work, *cmd, "--emit", "signature"))
-    equal(sig["format"], "xdl-signature-v2", source)
+    equal(sig["format"], "xumi-signature-v2", source)
     for port, width in (inputs | outputs).items():
         pin = sig["inputs" if port in inputs else "outputs"][port]
         expected = "bit" if port in ("inexact", "overflow") else f"sint[{width}]"
         equal(pin["type"], expected, port)
     graph = json.loads(run(work, *cmd, "--emit", "ir"))
-    equal(graph["format"], "xdl-project-v2", source)
+    equal(graph["format"], "xumi-project-v2", source)
     for symbol, definition in graph["definitions"].items():
         version = 2 if symbol == graph["top"] else 1
-        equal(definition["format"], f"xdl-ir-v{version}", symbol)
+        equal(definition["format"], f"xumi-ir-v{version}", symbol)
     area = check_comb(work, cmd, "scale", inputs, outputs, rows)
 
     # The signed one-bit alphabet {-1, 0} has no negative product.
@@ -125,7 +125,7 @@ def scale(work, compiler, w, f, n):
     if w > 1:
         sign = "bit_at(product, 2 * W - 1)"
         equal(source.read_text().count(sign), 1, sign)
-        cmd[1] = work / "fault.xdl"
+        cmd[1] = work / "fault.xum"
         cmd[1].write_text(source.read_text().replace(sign, sign + " & 0"))
         raw = "".join(json.dumps(dict(inputs=ins)) + "\n" for ins, _, _ in rows)
         lines = run(work, *cmd, "--sim", "-", stdin=raw).splitlines()
@@ -144,7 +144,7 @@ def scale(work, compiler, w, f, n):
 
 def compare_legacy(base, candidate):
     # Quantize stays a uint client. Check its current use of the standard library as well.
-    paths = [[check.HERE / "plain/Names.xdl"], [ROOT / "experiments/stage91/types/WordOps.xdl"]]
+    paths = [[check.HERE / "plain/Names.xum"], [ROOT / "experiments/stage91/types/WordOps.xum"]]
     for arm in ("plain", "library"):
         paths += [check.cli(arm, "Control", {"W": 3})[1:],
                   check.cli(arm, "Trial", dict(W=9, S=4, L=2))[1:]]

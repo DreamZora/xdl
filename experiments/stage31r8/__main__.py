@@ -1,4 +1,4 @@
-"""Validate R8 firmware and cache scope through declarative XDL project builds."""
+"""Validate R8 firmware and cache scope through declarative Xumi project builds."""
 import argparse
 import json
 from pathlib import Path
@@ -6,7 +6,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from xdl_tools.project import digest, encoded
+from xumi_tools.project import digest, encoded
 from ..syntax.verify_rtl import ROOT
 from .fixtures import LAYOUTS, materialize, require
 from .projects import UNITS, check_lock, check_traces, layouts, states
@@ -33,7 +33,7 @@ def relocated(base, compiler, records, initial):
                 expected = initial if scan else records[key]
                 lock = check_lock(path, compiler, "original/off" if scan else key)
                 require(lock == expected["lock"], f"{key} contains absolute paths")
-                cmd = [sys.executable, "-m", "xdl_tools.project", path, "--compiler", compiler,
+                cmd = [sys.executable, "-m", "xumi_tools.project", path, "--compiler", compiler,
                        "--events", "--locked"]
                 process = subprocess.run(cmd, cwd=ROOT, capture_output=True, timeout=120)
                 require(process.returncode == 0 and not process.stderr, process.stderr[:500])
@@ -71,12 +71,12 @@ def run(base, compiler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--out", type=Path, help="keep generated fixtures in a new folder")
     parser.add_argument("--save", type=Path)
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
-    with TemporaryDirectory(prefix="xdl-r8-images-") as tmp:
+    with TemporaryDirectory(prefix="xumi-r8-images-") as tmp:
         base = Path(tmp)
         if args.out:
             args.out.mkdir(parents=True)

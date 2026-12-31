@@ -74,7 +74,7 @@ impl Rtl {
             }
         }
         // Port expressions are consumers too. A nested wrap must truncate
-        // before widening, even when there is no XDL let between the two.
+        // before widening, even when there is no Xumi let between the two.
         let mut pins = Vec::new();
         for instance in &d.instances {
             for (port, &id) in &instance.inputs {

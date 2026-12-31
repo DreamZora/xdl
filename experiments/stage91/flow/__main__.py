@@ -11,6 +11,7 @@ import tempfile
 from experiments.evidence_output import new_report, save_report
 from . import KINDS, reference, workload, witness
 from ...legacy_patch import release_tree
+from ...example_history import ROOT as HISTORY
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -136,12 +137,12 @@ def audit(compiler, stable):
     with tempfile.TemporaryDirectory() as tmp:
         cwd = Path(tmp)
         comparison = {}
-        template = (HERE / "Slot.xdl.in").read_text()
+        template = (HERE / "Slot.xum.in").read_text()
         for width in (1, 8):
             common = None
             group = {}
             for name, (key, _, _) in KINDS.items():
-                root = stable if name == "XStored" else ROOT / "experiments/stdlib"
+                root = stable if name == "XStored" else HISTORY / "experiments/stdlib"
                 source = root / "std" / f"{name}.xdl"
                 shape = signature(cwd, compiler, source, width)
                 if common and shape != common:

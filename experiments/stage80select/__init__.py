@@ -6,7 +6,9 @@ from pathlib import Path
 from ..evidence import read_json
 from ..stage78lang import require, word
 
-HERE = Path(__file__).resolve().parent
+from experiments.holdout import original
+
+HERE = original(Path(__file__).resolve().parents[0])
 RC2_BUILD = "cf3c7c2da9278502ad82f626c0b89a875c6338e2d95531cfa50233cf3aecf7b2"
 
 

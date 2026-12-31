@@ -28,9 +28,9 @@ def measure(work, exe):
         answers[w] = expected(rows)
         for arm in ARMS:
             packed = arm == "packed"
-            top = (HERE / "plain" if packed else HERE) / "samples.xdl"
+            top = (HERE / "plain" if packed else HERE) / "samples.xum"
             request = dict(version=1, top=str(top), params=params, sim=vectors,
-                           libs=[str(HERE / "bit_buffer.xdl")] if packed else [],
+                           libs=[str(HERE / "bit_buffer.xum")] if packed else [],
                            library_roots=[] if packed else [str(HERE / "lib")])
             jobs[arm, w, True] = (json.dumps(request) + "\n").encode()
             del request["sim"]

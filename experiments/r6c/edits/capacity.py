@@ -17,14 +17,15 @@ LIMIT = 1 << 20
 EDGE = (24407, 24408)
 SHARED_EDGE = (24965, 24966)
 SIZES = (*scale.SIZES, *EDGE)
-TOP = scale.TOP + ".xdl"
+TOP = scale.TOP + ".xum"
 ARCHIVE = Path(__file__).with_name("capacity.json")
 
 
-def inputs(size):
-    files, graph = scale.generate(size)
-    rows, vectors = scale.workload(size)
-    manifest = dict(top=TOP, children=size, libraries=sorted(files.keys()-{TOP}),
+def inputs(size, *, generator=scale):
+    files, graph = generator.generate(size)
+    rows, vectors = generator.workload(size)
+    top, = (path for path in files if Path(path).stem == generator.TOP)
+    manifest = dict(top=top, children=size, libraries=sorted(files.keys()-{top}),
                     sources={p: fingerprint(s) for p, s in files.items()}, vectors=fingerprint(vectors))
     files.update({"project.json": encode(manifest)+"\n", "run.jsonl": vectors})
     want = [dict(sample=n, before=b, after=a) for n, (_, a, b) in enumerate(rows, 1)]
@@ -76,7 +77,7 @@ def probe(work, compiler, size, edge=SHARED_EDGE):
 
 def boundary(compiler, edge=SHARED_EDGE):
     previous, report = {}, []
-    with TemporaryDirectory(prefix="xdl-r6c-edge-") as tmp:
+    with TemporaryDirectory(prefix="xumi-r6c-edge-") as tmp:
         work = Path(tmp)
         with session(work, compiler, errors=True) as warm:
             for size in (edge[0], edge[1], edge[0]):
@@ -114,7 +115,7 @@ def generate_names(manifest):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--quick", action="store_true")
     cli.add_argument("--legacy-records", action="store_true",
                      help="use the pre-stage-23 unshared literal budget")
@@ -124,7 +125,7 @@ def main():
     report = environment({"interpreter": compiler}, Path(scale.__file__))
     edge = EDGE if args.legacy_records else SHARED_EDGE
     for size in scale.SIZES[:1] if args.quick else (*scale.SIZES, *edge):
-        with TemporaryDirectory(prefix="xdl-r6c-scale-") as tmp:
+        with TemporaryDirectory(prefix="xumi-r6c-scale-") as tmp:
             result = probe(Path(tmp), compiler, size, edge)
         report["projects"][str(size)] = result
         print(size, "children", result["records"], "records", result.get("samples", 0), "samples",

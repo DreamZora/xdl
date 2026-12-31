@@ -5,8 +5,8 @@ import re
 import shutil
 
 from experiments.legacy_release import ROOT as V1
-from xdl_tools.expand.__main__ import build
-from xdl_tools.topology import origin
+from xumi_tools.expand.__main__ import build
+from xumi_tools.topology import origin
 from ..stage33b.__main__ import digest, run
 from ..stage39c import require
 from ..stage39c.project import encoded
@@ -18,16 +18,16 @@ FORMATS = ("sv", "v", "rtlil", "gates")
 
 
 def cycle(work, compiler):
-    output = work/"Ring.xdl"
-    files = HERE/"Ring.xdl.in", output
-    env = dict(root=HERE, compiler=compiler, libs=[HERE/"Invert.xdl"])
+    output = work/"Ring.xum"
+    files = HERE/"Ring.xum.in", output
+    env = dict(root=HERE, compiler=compiler, libs=[HERE/"Invert.xum"])
     build(*files, {}, **env)
     try:
         build(*files, dict(CLOSE=1), **env)
     except ValueError as exc:
         message = str(exc)
         (work/"cycle.log").write_text(message)
-        sites = re.findall(r"Ring.xdl.in:(\d+) \{'i': (\d+)\} \(generated line (\d+)\)", message)
+        sites = re.findall(r"Ring.xum.in:(\d+) \{'i': (\d+)\} \(generated line (\d+)\)", message)
         spans = sorted([int(line), int(i), int(n)] for line, i, n in sites)
         require("E_COMB_LOOP" in message and spans == [[9, 0, 2], [12, 1, 3], [12, 2, 4]], message)
     else:
@@ -45,9 +45,9 @@ def inject(work, files, top, command, jit):
         old, new = "${(lane+1)*W-1}, ${lane*W}", "${W-1}, 0"
         expected, coord = "sample 4 phase=after signal=packets expected=2531 actual=2275", [1]
     require(source.count(old) == 1, old)
-    modified = work/"Fault.xdl.in"
+    modified = work/"Fault.xum.in"
     modified.write_text(source.replace(old, new))
-    dest = work/"Fault.xdl"
+    dest = work/"Fault.xum"
     expansion = build(modified, dest, {}, root=work)
     change = source[:source.index(old)].count("\n")+1
     site, = [s for s in expansion.spans if s["coordinate"] == coord and s["line"] == change]
@@ -56,7 +56,7 @@ def inject(work, files, top, command, jit):
         run(work, exe, dest.name, *command[2:], "--sim", "rows.jsonl", "--engine", engine,
             status=1, log=engine+".err")
         message = (work/(engine+".err")).read_text()
-        match = re.match(r"Fault.xdl:(\d+):\d+: E_MISMATCH:", message)
+        match = re.match(r"Fault.xum:(\d+):\d+: E_MISMATCH:", message)
         require(match and expected in message, message)
         effect = origin(dest, int(match[1]), root=work)
         require("drive " in modified.read_text().splitlines()[effect["line"]-1], effect)
@@ -97,16 +97,16 @@ def verify_map(work, command, d, state, outputs, generated):
 def prepare(work, top, params, compiler, jit, hand=False, fault=False):
     work.mkdir()
     d, rows, counts, state = trace(top, params)
-    source, template = work/(top+".xdl"), HERE/(top+".xdl.in")
+    source, template = work/(top+".xum"), HERE/(top+".xum.in")
     args, options = [], dict(root=HERE, compiler=compiler)
     if top == "Deskew":
         # Copy the logical library next to the experiment without changing its index.
-        index = V1/"stdlib/std/queues.xdl"
+        index = V1/"stdlib/std/queues.xum"
         (work/"std").mkdir()
         for name in [index.name, *re.findall(r'from "([^"]+)"', index.read_text())]:
             shutil.copyfile(index.parent/name, work/"std"/name)
-        args = ["--library", "std.queues=std/queues.xdl"]
-        options["libraries"] = ["std.queues="+str(work/"std/queues.xdl")]
+        args = ["--library", "std.queues=std/queues.xum"]
+        options["libraries"] = ["std.queues="+str(work/"std/queues.xum")]
     if hand:
         shutil.copyfile(HERE/source.name, source)
     else:

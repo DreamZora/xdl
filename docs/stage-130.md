@@ -4,7 +4,7 @@
 
 当多个来源要改同一个数组时，**先组合出一个新数组，再用一条 `next` 提交**。不同坐标的更新可以同时生效；同址时优先级由表达式顺序说明。
 
-```xdl
+```xumi
 module patch[T: type](
     in prior: Bank, in ai: uint[2], in a: T, in bi: uint[2], in b: T,
     out planned: Bank
@@ -15,13 +15,13 @@ module patch[T: type](
 }
 ```
 
-[寄存器组](../experiments/stage130/public/typed/bank.xdl)把 `Slot` 作为 `T` 传入。上面这个模块只产生组合逻辑，第二次写优先。若 `ai=0`、`bi=3`，第零项仍写入 A，其他项保持。若 `ai=bi=0`，该项写入 B。真正保存数据的是调用方的 `next slots = writes.planned`，上升沿同步高复位优先于两次写。[三拍调用和引脚预期](../experiments/stage130/public/README.md)可直接交给 `xdl`。
+[寄存器组](../experiments/stage130/public/typed/bank.xum)把 `Slot` 作为 `T` 传入。上面这个模块只产生组合逻辑，第二次写优先。若 `ai=0`、`bi=3`，第零项仍写入 A，其他项保持。若 `ai=bi=0`，该项写入 B。真正保存数据的是调用方的 `next slots = writes.planned`，上升沿同步高复位优先于两次写。[三拍调用和引脚预期](../experiments/stage130/public/README.md)可直接交给 `xumi`。
 
 ## 构造、裁切与换轴
 
 数组是定长、紧排的硬件值。实现保留[原有位序](stage-114.md)：右侧维度变化最快，全零坐标在最低位。每个数组仍占一个打包引脚；`Grid(raw)` 从同宽 `uint` 显式构造，`pack(g)` 在边界丢弃布局。数组不自动申请 RAM、时钟或延迟。
 
-```xdl
+```xumi
 module view(in a: Cell, in b: Cell, in c: Cell,
             out bottom: Pair, out transposed: Columns) {
     struct Cell { valid: bit, sample: sint[5] }
@@ -52,11 +52,11 @@ module view(in a: Cell, in b: Cell, in c: Cell,
 
 例如三项数组 `[1,3,2]`，每项两位。向地址 `0X` 写 3，第二项本来就是 3，结果为 `[X1,11,10]`。地址 `10X` 不可能命中，原值完全保留。多个操作按各自的选择器传递未知位，不追踪不同表达式间未知位的相关性。需要判定坐标是否合法时用 `in_bounds(g,r,c)`；不要靠读回值猜测。枚举元素中的未分配位型用 `enum_valid` 检查。
 
-[普通 XDL 归约树](../experiments/stage130/README.md)独立于这些语义。试用库 `trial.arrays.sum_tree` 用静态循环和 `+&` 对 N 个无符号字求全精度和。七档 720 组经解释和四格式综合前后复核。3 个 65 位字的例子只经过两层加法，但门级直出组合路径为 72 级，字级 RTLIL 为 27 级；选择输出路径时要检查实际进位结构。
+[普通 Xumi 归约树](../experiments/stage130/README.md)独立于这些语义。试用库 `trial.arrays.sum_tree` 用静态循环和 `+&` 对 N 个无符号字求全精度和。七档 720 组经解释和四格式综合前后复核。3 个 65 位字的例子只经过两层加法，但门级直出组合路径为 72 级，字级 RTLIL 为 27 级；选择输出路径时要检查实际进位结构。
 
 ## 为什么将坐标与布局检查放在语言层
 
-[原显式写法](../experiments/stage130/public/plain/patch.xdl)也能得到同一电路，但必须同步维护元素宽度、拼接顺序、读出偏移和各模块的解码。基线 `c1bfa25a` 在最小例 `struct Cell { x: bit } array Vec[1]: Cell` 的元素处报 `E_TYPE`，通用库不能让原有数组保留 `Slot` 身份。给 `Slot` 末尾加一位校验位时，显式版修改两份文件后若漏改读偏移，第 2 拍会把 1 读成 2。具名版只改一处声明，原写入模块自动按新类型特化；两版实际存储都从 12 位增加到 15 位。
+[原显式写法](../experiments/stage130/public/plain/patch.xum)也能得到同一电路，但必须同步维护元素宽度、拼接顺序、读出偏移和各模块的解码。基线 `c1bfa25a` 在最小例 `struct Cell { x: bit } array Vec[1]: Cell` 的元素处报 `E_TYPE`，通用库不能让原有数组保留 `Slot` 身份。给 `Slot` 末尾加一位校验位时，显式版修改两份文件后若漏改读偏移，第 2 拍会把 1 读成 2。具名版只改一处声明，原写入模块自动按新类型特化；两版实际存储都从 12 位增加到 15 位。
 
 [预登记](../experiments/through136/README.md)后冻结实现 `e145066f`。按 [F08](language-feedback.md) 的布局问题，建议采用具名元素和按坐标构造、裁切、换轴、更新；归约算法保留在显式接入的试用库，不给特定电路或库名添加编译器规则。
 

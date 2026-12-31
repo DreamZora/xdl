@@ -6,7 +6,7 @@ from pathlib import Path
 import shutil
 from tempfile import mkdtemp
 
-from xdl_tools.project import digest, encoded
+from xumi_tools.project import digest, encoded
 from ..stage30c.measure import load, run
 from ..stage40b import HERE as OLD, require
 from ..stage40b.proof import FAULT, script as bounded
@@ -61,9 +61,9 @@ def verify_case(root, folder, compiler, lag, fmt, report):
     normal = root/f"{lag}-normal"
     work = folder/f"{lag}-{fmt}"
     work.mkdir()
-    for name in ("Dispatch.xdl", "Probe.xdl"):
+    for name in ("Dispatch.xum", "Probe.xum"):
         require(digest(normal/name) == report[f"{lag}-normal"]["files"][name], f"wrong {name}")
-    require(digest(normal/"Dispatch.xdl") == digest(DESIGN), "changed candidate")
+    require(digest(normal/"Dispatch.xum") == digest(DESIGN), "changed candidate")
     shutil.copyfile(HERE/"step.v", work/"step.v")
 
     # Repeat the original checks including the selector, separately from the new step harness.
@@ -86,10 +86,10 @@ def verify_case(root, folder, compiler, lag, fmt, report):
         bad.mkdir()
         source = DESIGN.read_text()
         require(source.count(before) == 1, "outdated queue mutation")
-        (bad/"Dispatch.xdl").write_text(source.replace(before, after))
-        shutil.copyfile(normal/"Probe.xdl", bad/"Probe.xdl")
+        (bad/"Dispatch.xum").write_text(source.replace(before, after))
+        shutil.copyfile(normal/"Probe.xum", bad/"Probe.xum")
         shutil.copyfile(work/"step.v", bad/"step.v")
-        run(bad, compiler, "Dispatch.xdl", "--lib", "Probe.xdl", "-P", f"L={lag}",
+        run(bad, compiler, "Dispatch.xum", "--lib", "Probe.xum", "-P", f"L={lag}",
             "--emit", fmt, "-o", "dut."+fmt)
         results[name] = step(bad, fmt, lag, name)
     return f"{lag}-{fmt}", results, original
@@ -98,14 +98,14 @@ def verify_case(root, folder, compiler, lag, fmt, report):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path, help="fresh output directory of experiments.stage41proof.hardware")
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--compare", action="store_true")
     args = cli.parse_args()
     root = args.root.resolve(strict=True)
     compiler = args.compiler.resolve(strict=True)
     report = load(root/"hardware.json")
     prior = load(HERE/"hardware.json")
-    prior["tools"]["xdl"] = digest(compiler)
+    prior["tools"]["xumi"] = digest(compiler)
     yosys = Path(shutil.which("yosys"))
     require(report == prior and report["tools"]["yosys"] == digest(yosys), "recheck hardware first")
     folder = Path(mkdtemp(prefix="proof-", dir=root))
@@ -122,7 +122,7 @@ def main():
             checks.update(full)
             print(key, result["normal"]["proved"], "step proofs and two counterexamples", flush=True)
     require(checks == load(OLD/"proofs.json"), "changed 40b checks")
-    require(digest(yosys) == report["tools"]["yosys"] and digest(compiler) == report["tools"]["xdl"],
+    require(digest(yosys) == report["tools"]["yosys"] and digest(compiler) == report["tools"]["xumi"],
             "tool changed during proof")
     evidence = dict(cases=cases, checker=digest(HERE/"step.v"), witnesses=list(witness_cases()),
                     prior=digest(OLD/"proofs.json"), yosys=digest(yosys))

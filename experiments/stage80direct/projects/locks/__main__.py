@@ -5,8 +5,8 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest, encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import digest, encoded
 from ....stage76 import inventory
 from ....stage78lang.replay import fingerprint
 from ....stage76.__main__ import identify

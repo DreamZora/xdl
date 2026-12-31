@@ -9,7 +9,7 @@ from ..r6c import firmware as fw, generate as soc
 from ..stage5.runner import edit
 from ..stage7d.measure import digest
 from ..stage8b.system import image_text, IMAGES
-from . import DEVICE, GRAPH, HOST, SOURCES
+from . import ARCHIVED_SOURCES, DEVICE, GRAPH, HOST, SOURCES
 
 ROOT = Path(__file__).resolve().parents[2]
 MODES = ("off", "i", "buffers", "handoff")
@@ -78,23 +78,25 @@ def source(mode):
 def materialize(work, mode, profile, *, source_root=ROOT):
     """The no-cache branch retains the exact R6c netlist with R7's same images."""
     config(mode)
-    interface, graph, _ = soc.materialize(work, "pipe", profile, examples=source_root/"examples")
+    examples = source_root / "examples"
+    interface, graph, _ = soc.materialize(work, "pipe", profile, examples=examples)
+    suffix = soc.source_suffix(examples)
     if mode != "off":
-        (work/f"{soc.TOP}.xdl").write_text(source(mode))
-        for file in SOURCES:
+        (work/f"{soc.TOP}{suffix}").write_text(source(mode))
+        for file in ARCHIVED_SOURCES if examples == soc.EXAMPLES else SOURCES:
             path = source_root/file
             (work/path.name).write_bytes(path.read_bytes())
         graph[soc.TOP]["cache"] = "WordCache"
         graph.update(GRAPH)
         interface.outputs = interface.outputs | LOWER
-    args = replay.command(work, soc.TOP)
+    args = replay.command(work, soc.TOP, suffix=suffix)
     for key, blob in (("CODE", image(profile)), ("DATA", data())):
         (work/IMAGES[key]).write_text(image_text(blob))
         args.extend(["--image", f"{key}={IMAGES[key]}"])
     manifest = work/"project.json"
     info = json.loads(manifest.read_bytes())
-    info.update(cache=mode, sources=replay.files(work),
-                libraries=sorted(p.stem for p in work.glob("*.xdl") if p.stem != soc.TOP),
+    info.update(cache=mode, sources=replay.files(work, suffix=suffix),
+                libraries=sorted(p.stem for p in work.glob("*" + suffix) if p.stem != soc.TOP),
                 images={k: dict(path=p, sha256=digest(work/p)) for k, p in IMAGES.items()})
     manifest.write_text(json.dumps(info, indent=2, sort_keys=True)+"\n")
     return interface, graph, args

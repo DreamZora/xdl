@@ -62,12 +62,12 @@ def jsonl(path, rows):
 
 def hardware(compiler, run, root, name, case, *libs):
     top, inputs, outputs, rows = case
-    command = [name + ".xdl", *libs]
+    command = [name + ".xum", *libs]
     jsonl(root / "expected.jsonl", rows)
     trace = list(map(json.loads, run(*command, "--sim", "expected.jsonl").splitlines()))
     require(trace.pop() == dict(samples=len(rows), checked=len(rows), status="ok", engine="interpreter")
             and trace == observations(rows), name)
-    cmd = [compiler, *(root / p if p.endswith(".xdl") else p for p in command)]
+    cmd = [compiler, *(root / p if p.endswith(".xum") else p for p in command)]
     costs = {}
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -84,17 +84,17 @@ def hardware(compiler, run, root, name, case, *libs):
 
 
 def prepare(root):
-    for name in ("writes.jsonl", "writer.xdl", "miswired.xdl"):
+    for name in ("writes.jsonl", "writer.xum", "miswired.xum"):
         shutil.copyfile(HERE / name, root / name)
-    for name in ("old.xdl", "new.xdl", "sample_word.xdl"):
+    for name in ("old.xum", "new.xum", "sample_word.xum"):
         shutil.copyfile(AXIS / name, root / name)
-    original = (root / "writer.xdl").read_text()
+    original = (root / "writer.xum").read_text()
     edits = dict(reorder=("!full | ready", "ready | !full"),
                  fault=("== 0) ? 1", "== 0) ? 2"),
                  stall=("advance & valid", "valid"))
     for name, (before, after) in edits.items():
         require(original.count(before) == 1, before)
-        (root / f"{name}.xdl").write_text(original.replace(before, after))
+        (root / f"{name}.xum").write_text(original.replace(before, after))
     rows = list(map(json.loads, (root / "writes.jsonl").read_text().splitlines()))
     # Duplicate both levels, not edges. The reset edge cancels an offered write.
     jsonl(root / "events.jsonl", (dict(inputs=r["inputs"] | dict(clk=c)) for r in rows for c in (0, 0, 1, 1)))
@@ -132,9 +132,9 @@ def check_writes(run, cases):
     base, landed = cases["writer"]
     reports = {}
     for variant, (case, writes) in cases.items():
-        args = ("diff", "writer.xdl", variant + ".xdl", "--transaction", WRITES, "--json")
+        args = ("diff", "writer.xum", variant + ".xum", "--transaction", WRITES, "--json")
         raw = json.loads(run(*args, "--sim", "writes.jsonl", "--state", "held"))
-        require(raw["format"] == "xdl-diff-v1" and raw["changed"] == (variant != "writer"), raw)
+        require(raw["format"] == "xumi-diff-v1" and raw["changed"] == (variant != "writer"), raw)
         require(raw["new"]["metrics"]["register_bits"] == 25, variant)
         result = raw["behavior"]
         check_raw(result, base[-1], case[-1])
@@ -162,7 +162,7 @@ def check_writes(run, cases):
             require(diff["kind"] == "state" and diff["index"] == 2 and diff["phase"] == "after"
                     and diff["signal"] == "held" and diff["old"] == 27 and diff["new"] == 0, diff)
             require(diff["new_source"]["path"] == "writer.held"
-                    and diff["new_source"]["source"] == "miswired.xdl", diff)
+                    and diff["new_source"]["source"] == "miswired.xum", diff)
         reports[variant] = dict(writes=writes, transactions=result["transactions"][0]["status"],
                                 first_after=result["after"]["first_difference"])
     return reports
@@ -172,7 +172,7 @@ def check_axes(run, root, motors):
     old, new = motors["old"][-1], motors["new"][-1]
     # Feed independent expectations for OLD. Only active edges within the same reset interval pair.
     jsonl(root / "axes.jsonl", old)
-    report = json.loads(run("diff", "old.xdl", "new.xdl", "--lib", "sample_word.xdl", "--sim", "axes.jsonl",
+    report = json.loads(run("diff", "old.xum", "new.xum", "--lib", "sample_word.xum", "--sim", "axes.jsonl",
                             "--delay", "pan_cmd=1", "--transaction", "execute:pan_cmd,tilt_cmd",
                             "--state", "horizontal.held", "--json"))
     b = report["behavior"]
@@ -200,9 +200,9 @@ def capture(compiler, root, bundle_dir):
         lib = Path("/lib/x86_64-linux-gnu") / name
         dest = "/lib64" if name.startswith("ld-") else "/lib/x86_64-linux-gnu"
         args.extend(["--ro-bind", lib.resolve(strict=True), f"{dest}/{name}"])
-    args.extend(["--ro-bind", compiler, "/xdl", "--ro-bind", root, "/project",
+    args.extend(["--ro-bind", compiler, "/xumi", "--ro-bind", root, "/project",
                  "--bind", bundle_dir, "/capture", "--chdir", "/project",
-                 "/xdl", "diff", "writer.xdl", "miswired.xdl", "--sim", "writes.jsonl",
+                 "/xumi", "diff", "writer.xum", "miswired.xum", "--sim", "writes.jsonl",
                  "--observe", "last_written", "--transaction", WRITES,
                  "--capture", "/capture/case.json", "--json"])
     result = subprocess.run(args, capture_output=True, check=True, timeout=60)
@@ -218,11 +218,11 @@ def recovery(compiler, root, run):
         shutil.copyfile(Path(scratch) / "case.json", root / "case.json")
     require(saved["first_difference"]["index"] == 6, saved)
     args = ("--replay-bundle", "case.json", "--json")
-    baseline = root / "writer.xdl"
+    baseline = root / "writer.xum"
     baseline.write_text("// edited baseline\n" + baseline.read_text())
-    run("diff", "writer.xdl", "reorder.xdl", *args, error="E_STALE")
-    shutil.copyfile(HERE / "writer.xdl", baseline)
-    repaired = json.loads(run("diff", "writer.xdl", "reorder.xdl", *args))["behavior"]
+    run("diff", "writer.xum", "reorder.xum", *args, error="E_STALE")
+    shutil.copyfile(HERE / "writer.xum", baseline)
+    repaired = json.loads(run("diff", "writer.xum", "reorder.xum", *args))["behavior"]
     require(repaired["baseline_verified"] and not repaired["different"] and repaired["rows"] == 14
             and repaired["transactions"][0]["compared"] == 4, repaired)
     return dict(offline_first=saved["first_difference"]["index"], recovered_rows=repaired["rows"])
@@ -237,7 +237,7 @@ def check(compiler):
                        recovery=recovery(compiler, root, run))
         costs = {name: hardware(compiler, run, root, name, case) for name, (case, _) in cases.items()}
         for name, case in motors.items():
-            costs[name] = hardware(compiler, run, root, name, case, "--lib", "sample_word.xdl")
+            costs[name] = hardware(compiler, run, root, name, case, "--lib", "sample_word.xum")
         return dict(**results, generic_synthesis=costs)
 
 

@@ -18,4 +18,4 @@ def sorting():
 
 def sorter_files(inline):
     top, records, compare = (HISTORY / s for s in oracle.SOURCES)
-    return [top, records, compare if inline else HERE / "Exchange.xdl"]
+    return [top, records, compare if inline else HERE / "Exchange.xum"]

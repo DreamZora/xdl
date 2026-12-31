@@ -59,8 +59,8 @@ def check(compiler: Path, folder: Path, right_step: int, outputs: dict[str, str]
         path = work / "samples.jsonl"
 
         def interpret():
-            return run(folder, compiler, "TraceTop.xdl", "--lib", "TraceLane.xdl",
-                       "--timing", "board.xdlt", "--timing", "right.xdlt",
+            return run(folder, compiler, "TraceTop.xum", "--lib", "TraceLane.xum",
+                       "--timing", "board.xumt", "--timing", "right.xumt",
                        "-P", f"RIGHT_STEP={right_step}", "--sim", path)
 
         if swapped:

@@ -1,0 +1,20 @@
+version = 1
+top = "Blink"
+source = "Blink.xum"
+timing = ["board50.xumt"]
+params = { BLINK_HZ = 2 }
+tests = { start = "start.jsonl" }
+
+[[config]]
+name = "board"
+
+# Keep the 20 ns input period. Only the LED divider changes for short traces.
+[[config]]
+name = "fast"
+params = { BLINK_HZ = 12_500_000 }
+tests = { toggle = "fast.jsonl" }
+
+[[config]]
+name = "every_edge"
+params = { BLINK_HZ = 25_000_000 }
+tests = { toggle = "every_edge.jsonl" }

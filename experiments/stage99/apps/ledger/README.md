@@ -9,24 +9,24 @@
 
 ## 独立运行
 
-从仓库根复制这组输入。切换到临时目录后只需 `xdl` 和基础运行库。
+从仓库根复制这组输入。切换到临时目录后只需 `xumi` 和基础运行库。
 
 ```sh
 work=$(mktemp -d)
 app=experiments/stage99/apps/ledger
-cp target/release/xdl "$app/ledger.xdl" "$app/short.jsonl" "$work/"
+cp target/release/xumi "$app/ledger.xum" "$app/short.jsonl" "$work/"
 cp -R "$app/lib/1" "$work/user"
 cp -R experiments/stage97/protocols/apb/lib "$work/protocol"
 cp -R experiments/stage99/cells/1 "$work/device"
 cd "$work"
-./xdl ledger.xdl --library-root user --library-root protocol --extension device --sim short.jsonl
+./xumi ledger.xum --library-root user --library-root protocol --extension device --sim short.jsonl
 ```
 
 预期末行包含 `"checked":49` 和 `"status":"ok"`。[short.jsonl](short.jsonl) 固定为用户库 1 与器件 1.0.0；其他组合使用 [oracle.py](oracle.py) 的 `vectors(library, device)`，两个参数分别取目录号 1 或 2。它保存成功入账的长度清单，逐拍重新计算计费字节数和包数。第 1 拍复位后开始核对，余下各拍同时检查沿前和沿后。
 
 ## 接口与副作用
 
-[ledger](ledger.xdl) 使用 4 位局部字节地址、32 位数据的 APB 子集。写 0 地址提交一个非零长度的分组；读 0 取计费字节数，读 4 取包数。其他访问、零长度写和器件拒绝的写在完成拍置 `pslverr`，不入账。读不受 `crc_bad` 和 `length_bad` 影响。
+[ledger](ledger.xum) 使用 4 位局部字节地址、32 位数据的 APB 子集。写 0 地址提交一个非零长度的分组；读 0 取计费字节数，读 4 取包数。其他访问、零长度写和器件拒绝的写在完成拍置 `pslverr`，不入账。读不受 `crc_bad` 和 `length_bad` 影响。
 
 - [APB 端点](../../../stage97/protocols/apb/README.md) 的 `pready` 跟随 `ready_in`。从建立请求直到完成，保持请求及两个错误位稳定。等待拍不入账，只有成功完成的读才返回数据。
 - 两个 32 位计数器按模 2³² 累加，直接输出到 `billed_bytes` 和 `packets`。计费和错误合并均为组合逻辑。第 29 拍写入 2³²−1，库 1 使累计值回绕，库 2 的计费量取整为 2³²，包数增加而字节计数保持不变。

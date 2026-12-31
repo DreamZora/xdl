@@ -7,10 +7,10 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Output, Stdio};
 
 const INPUTS: &[(&str, &str)] = &[
-    ("pair.xdl", include_str!("../examples/hierarchy/Pair.xdl")),
-    ("lane.xdl", include_str!("../examples/hierarchy/Lane.xdl")),
-    ("counter.xdl", include_str!("../examples/counter/next.xdl")),
-    ("board.xdlt", include_str!("../examples/timing/Pair.xdlt")),
+    ("pair.xum", include_str!("../examples/hierarchy/Pair.xum")),
+    ("lane.xum", include_str!("../examples/hierarchy/Lane.xum")),
+    ("counter.xum", include_str!("../examples/counter/next.xum")),
+    ("board.xumt", include_str!("../examples/timing/Pair.xumt")),
     (
         "run.jsonl",
         r#"{"inputs":{"rst":1,"en_a":0,"en_b":0},"expect":{"a":0,"b":0}}
@@ -24,7 +24,7 @@ struct Project(PathBuf);
 
 impl Project {
     fn new(name: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!("xdl-replay-{}-{name}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("xumi-replay-{}-{name}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         fs::create_dir(dir.join("empty")).unwrap();
         Self(dir)
@@ -37,14 +37,14 @@ impl Project {
         }
         let request = json!({
             "version":1, "capture":true, "seed":9_007_199_254_740_993u64,
-            "top":"pair.xdl", "libs":["lane.xdl","counter.xdl"], "params":{"W":3},
-            "timing":["board.xdlt"], "emit":["ir","sv","v","timing"], "sim":"run.jsonl"
+            "top":"pair.xum", "libs":["lane.xum","counter.xum"], "params":{"W":3},
+            "timing":["board.xumt"], "emit":["ir","sv","v","timing"], "sim":"run.jsonl"
         });
         (project, request)
     }
 
     fn execute(&self, request: &Value, ok: bool) -> Value {
-        let mut child = xdl(&self.0)
+        let mut child = xumi(&self.0)
             .arg("--session-v1")
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -59,7 +59,7 @@ impl Project {
         let path = self.0.join("bundle.json");
         fs::write(&path, serde_json::to_vec_pretty(bundle).unwrap()).unwrap();
         let empty = self.0.join("empty");
-        let mut cmd = xdl(if verify { &self.0 } else { &empty });
+        let mut cmd = xumi(if verify { &self.0 } else { &empty });
         cmd.arg("--replay-bundle").arg(path);
         if verify {
             cmd.arg("--verify-files");
@@ -80,8 +80,8 @@ impl Drop for Project {
     }
 }
 
-fn xdl(dir: &Path) -> Command {
-    let mut command = Command::new(env!("CARGO_BIN_EXE_xdl"));
+fn xumi(dir: &Path) -> Command {
+    let mut command = Command::new(env!("CARGO_BIN_EXE_xumi"));
     command.env_clear().current_dir(dir);
     command
 }
@@ -111,7 +111,7 @@ fn standalone_bundle_keeps_the_original_inputs_and_first_bad_phase() {
     let bundle = &reply["bundle"];
     assert_eq!(bundle["version"], 1);
     assert!(!bundle["compiler"].as_str().unwrap().is_empty());
-    assert_eq!(bundle["command"], json!(["xdl", "--session-v1"]));
+    assert_eq!(bundle["command"], json!(["xumi", "--session-v1"]));
     assert_eq!(bundle["request"], request);
     assert_eq!(bundle["diagnostic"], *diagnostic);
     let files = bundle["files"].as_array().unwrap();
@@ -186,7 +186,7 @@ fn build_failure_can_be_replayed_but_capture_is_explicit_and_error_only() {
     request.as_object_mut().unwrap().remove("capture");
     assert!(project.execute(&request, false).get("bundle").is_none());
     request["capture"] = json!(true);
-    fs::remove_file(project.0.join("lane.xdl")).unwrap();
+    fs::remove_file(project.0.join("lane.xum")).unwrap();
     assert!(project.execute(&request, false).get("bundle").is_none());
 }
 
@@ -194,8 +194,8 @@ fn build_failure_can_be_replayed_but_capture_is_explicit_and_error_only() {
 fn explicit_clock_replay_preserves_unknown_expectations() {
     let project = Project::new("events");
     fs::write(
-        project.0.join("phases.xdl"),
-        include_str!("../examples/clocks/phases.xdl"),
+        project.0.join("phases.xum"),
+        include_str!("../examples/clocks/phases.xum"),
     )
     .unwrap();
     fs::write(
@@ -207,7 +207,7 @@ fn explicit_clock_replay_preserves_unknown_expectations() {
     .unwrap();
     let result = project.execute(
         &json!({
-            "version":1, "top":"phases.xdl", "events":"events.jsonl", "capture":true
+            "version":1, "top":"phases.xum", "events":"events.jsonl", "capture":true
         }),
         false,
     );

@@ -1,16 +1,16 @@
 # 同一张表能否在一拍内接收两笔写？
 
-**需要两个写者同时推进，选 [dual_port](dual_port.xdl)；能接受重试，优先选 [arbitrated](arbitrated.xdl)。** 256×16 的行缓冲在 HX8K 上用前者少等 417 拍，代价是多用 2 块 RAM 和 2,365 个打包 LC。两者都是普通 XDL 试用模块，不依赖厂商包。
+**需要两个写者同时推进，选 [dual_port](dual_port.xum)；能接受重试，优先选 [arbitrated](arbitrated.xum)。** 256×16 的行缓冲在 HX8K 上用前者少等 417 拍，代价是多用 2 块 RAM 和 2,365 个打包 LC。两者都是普通 Xumi 试用模块，不依赖厂商包。
 
 ```sh
 d=experiments/stage132/physical
-xdl=target/release/xdl
-"$xdl" "$d/dual_port.xdl" --events "$d/dual_port.jsonl"
-"$xdl" memory "$d/arbitrated.xdl"
-"$xdl" diff "$d/arbitrated.xdl" "$d/dual_port.xdl"
+xumi=target/release/xumi
+"$xumi" "$d/dual_port.xum" --events "$d/dual_port.jsonl"
+"$xumi" memory "$d/arbitrated.xum"
+"$xumi" diff "$d/arbitrated.xum" "$d/dual_port.xum"
 ```
 
-[七拍例](dual_port.jsonl)在第 2 拍向地址 0 和 255 同时写入 0x1234、0xABCD。第 3 拍两个口都读到 0x1234，同时 A 写低字节 0xBC、B 写高字节 0x56。第 4 拍两路都收到 0x56BC，两个低字节写请求都被拒绝。最后一拍复位后读到 0xABCD3333。把首条命令的源码换成 `arbitrated.xdl`，第 3 个事件（第 2 拍沿前）报告 `E_MISMATCH`，`grant` 应为 3，实际为 1。切回双口版恢复。
+[七拍例](dual_port.jsonl)在第 2 拍向地址 0 和 255 同时写入 0x1234、0xABCD。第 3 拍两个口都读到 0x1234，同时 A 写低字节 0xBC、B 写高字节 0x56。第 4 拍两路都收到 0x56BC，两个低字节写请求都被拒绝。最后一拍复位后读到 0xABCD3333。把首条命令的源码换成 `arbitrated.xum`，第 3 个事件（第 2 拍沿前）报告 `E_MISMATCH`，`grant` 应为 3，实际为 1。切回双口版恢复。
 
 ## 两口共享的约定
 
@@ -18,7 +18,7 @@ xdl=target/release/xdl
 - `re` 有效时，上升沿后返回沿前的字，同址也读旧，越界读零。停读保持，写入不受影响。同步高电平 `rst` 清读输出、阻止新写，但保留表和字节归属。它在 `reset none` 域中作为普通输入，仿真使用显式时钟事件。未写过的字节没有初值承诺。
 - 仅当两笔有效写的目标字节相交时，`collision=1`。双口版拒绝整对请求，调用方须拆开重发；否则可同时写入，包括同一字的不同字节。仲裁版每沿至多收一笔，两笔都有效时优先上次获准者的另一侧，复位后 A 优先。未获准的有效写请求须保持到接受或复位。读请求不重发。
 
-`dual_port` 的每个写者有两块单写 RAM，各服务一个读者。每字节一位记录最近获准的写者；读时连同数据一并采样，停读时连同选择位一并保持。逻辑表为 4,096 位，四块共声明 16,384 位；另有 512 位归属、4 位采样归属、2 位读有效和 64 位 RAM 读寄存器。它提供真正的同拍双写行为，并非一颗双写宏。仲裁版有两份副本和 32 位 RAM 读寄存器，另用 1 位轮转状态和 2 位读有效。两份副本共用写使能 `accepted`、地址、数据和掩码，`xdl memory` 的 `shared_write_buses` 将 `arbitrated.a` 和 `arbitrated.b` 列在同一组。
+`dual_port` 的每个写者有两块单写 RAM，各服务一个读者。每字节一位记录最近获准的写者；读时连同数据一并采样，停读时连同选择位一并保持。逻辑表为 4,096 位，四块共声明 16,384 位；另有 512 位归属、4 位采样归属、2 位读有效和 64 位 RAM 读寄存器。它提供真正的同拍双写行为，并非一颗双写宏。仲裁版有两份副本和 32 位 RAM 读寄存器，另用 1 位轮转状态和 2 位读有效。两份副本共用写使能 `accepted`、地址、数据和掩码，`xumi memory` 的 `shared_write_buses` 将 `arbitrated.a` 和 `arbitrated.b` 列在同一组。
 
 ## HX8K 上的实际代价
 
@@ -37,21 +37,21 @@ xdl=target/release/xdl
 
 ## 复测
 
-只核对推断时，显式选择独立的 Yosys 即可。无 Python、仓库和全局包缓存的隔离环境中，以两份 XDL 和七拍输入验证了仿真、误换仲裁器、恢复、差异与下列两组映射：
+只核对推断时，显式选择独立的 Yosys 即可。无 Python、仓库和全局包缓存的隔离环境中，以两份 Xumi 和七拍输入验证了仿真、误换仲裁器、恢复、差异与下列两组映射：
 
 ```sh
 out=$(mktemp -d)
 for top in dual_port arbitrated; do
-  "$xdl" "$d/$top.xdl" --emit rtlil -o "$out/$top.il"
+  "$xumi" "$d/$top.xum" --emit rtlil -o "$out/$top.il"
   n=4; if test "$top" = arbitrated; then n=2; fi
   (cd "$out" && yosys -p "read_rtlil $top.il; synth_ice40 -device hx -nocarry -top $top -json $top.json; check -assert; select -assert-count $n t:SB_RAM40_4K")
 done
 ```
 
-完整复测还需 Linux、宿主 Python 3.11+、Icarus 12.0、nextpnr 和 IceStorm（含 `icebox_vlog`），依赖见[第 119 阶段器件复测](../../stage119/device/README.md)。工具重定位后需要 bubblewrap 和 `XDL_ICE_ROOT`。宿主测试同时验证深度 3 时的越界及部分未知字节，穷举地址对、读使能和字节掩码。双口 1,204 拍、仲裁 1,361 拍，逐位对照解释器以及双 RTL、字级和门级 RTLIL 通用综合前后结果。256 字深路径的引脚日志见各实现目录内的 `chip.trace`。
+完整复测还需 Linux、宿主 Python 3.11+、Icarus 12.0、nextpnr 和 IceStorm（含 `icebox_vlog`），依赖见[第 119 阶段器件复测](../../stage119/device/README.md)。工具重定位后需要 bubblewrap 和 `XUMI_ICE_ROOT`。宿主测试同时验证深度 3 时的越界及部分未知字节，穷举地址对、读使能和字节掩码。双口 1,204 拍、仲裁 1,361 拍，逐位对照解释器以及双 RTL、字级和门级 RTLIL 通用综合前后结果。256 字深路径的引脚日志见各实现目录内的 `chip.trace`。
 
 ```sh
 out=$(mktemp -d)
-python3 -m experiments.stage132.physical --compiler "$xdl" --out "$out/run"
+python3 -m experiments.stage132.physical --compiler "$xumi" --out "$out/run"
 diff -u "$d/results.json" "$out/run/results.json"
 ```

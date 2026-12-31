@@ -4,15 +4,15 @@
 
 ```sh
 g=experiments/stage97/additions/gear
-target/release/xdl "$g/packetizer.xdl" --library-root "$g/lib" --sim "$g/packetizer.jsonl"
-target/release/xdl "$g/serial_loop.xdl" --library-root "$g/lib" --emit sv
+target/release/xumi "$g/packetizer.xum" --library-root "$g/lib" --sim "$g/packetizer.jsonl"
+target/release/xumi "$g/serial_loop.xum" --library-root "$g/lib" --emit sv
 ```
 
 ## 怎样选
 
 - 同拍只调整数值位宽，选切片、拼接或[正式数值组件](../stdlib/README.md)，不加寄存器。
-- 分多拍保留每个输入位，用试用库 `import trial.streams` 的 [gearbox](../experiments/stage97/additions/gear/lib/trial/gearbox.xdl)。[packetizer](../experiments/stage97/additions/gear/packetizer.xdl) 的 I 和 O 分别是每拍输入、输出位数。I=1 串转并，O=1 并转串。正整数可例化，已验证参数见组件头。33→1 仅检查提示和编译。
-- [serial_loop](../experiments/stage97/additions/gear/serial_loop.xdl) 串联两个实例，将每个字按低位先行拆分再重组。发送端与接收端同钟，每位均握手。接不允许停顿的物理串口时应另行保证接收容量和位周期，不可直接用这条链代替采样器。
+- 分多拍保留每个输入位，用试用库 `import trial.streams` 的 [gearbox](../experiments/stage97/additions/gear/lib/trial/gearbox.xum)。[packetizer](../experiments/stage97/additions/gear/packetizer.xum) 的 I 和 O 分别是每拍输入、输出位数。I=1 串转并，O=1 并转串。正整数可例化，已验证参数见组件头。33→1 仅检查提示和编译。
+- [serial_loop](../experiments/stage97/additions/gear/serial_loop.xum) 串联两个实例，将每个字按低位先行拆分再重组。发送端与接收端同钟，每位均握手。接不允许停顿的物理串口时应另行保证接收容量和位周期，不可直接用这条链代替采样器。
 
 每笔输入必须恰有 I 个有效位。只有高有效同步复位未断言时，上升沿前的 valid 和 ready 同时为 1 才发生交易。空槽无旁路，输出停顿时稳定，满槽可同沿移出再接受。所有空泡将数据、有效位数和尾标归零。最后一笔输入须标 `last_in=1`。输出 `last_out=1` 时只取低 `count_out` 位，高位补零。未见帧尾的不足 O 位不会自行排空。多次变宽要显式处理短尾，因为下一实例不接受部分有效的输入字。串行链的中间位宽为 1，故不需要额外尾长适配。
 
@@ -47,5 +47,5 @@ target/release/xdl "$g/serial_loop.xdl" --library-root "$g/lib" --emit sv
 
 ```sh
 python3 -m unittest experiments.stage97.additions.gear.test_gear
-python3 -m experiments.stage97.additions.gear --compiler target/release/xdl
+python3 -m experiments.stage97.additions.gear --compiler target/release/xumi
 ```

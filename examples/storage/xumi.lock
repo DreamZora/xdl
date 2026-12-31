@@ -1,0 +1,12 @@
+{
+  "dependencies": [],
+  "format": "xumi-lock-v1",
+  "images": {
+    "CODE": {
+      "path": "rom.hex",
+      "sha256": "b6555fbbb6136cef54a4571d35aa550e58cded1d0545d81f378e46cde7a5bf60"
+    }
+  },
+  "packages": {},
+  "target": null
+}

@@ -1,6 +1,6 @@
 # 排队控制：前向送命令，反向传回执
 
-一条命令携带来源、操作和有符号修正量。接收端可以取走、丢弃或让原命令继续等待。[带类型的顶层](typed/queue.xdl)只在调用处声明 `Job`。它用 `slot[T = Job]` 把整个载荷交给[通用槽](typed/slot.xdl)，在槽外根据 `item.tag.op` 和 `item.delta` 决定是否发出发送脉冲、修正量是否为负。通用槽不查看命令字段；复用它时仍须遵守回执协议。
+一条命令携带来源、操作和有符号修正量。接收端可以取走、丢弃或让原命令继续等待。[带类型的顶层](typed/queue.xum)只在调用处声明 `Job`。它用 `slot[T = Job]` 把整个载荷交给[通用槽](typed/slot.xum)，在槽外根据 `item.tag.op` 和 `item.delta` 决定是否发出发送脉冲、修正量是否为负。通用槽不查看命令字段；复用它时仍须遵守回执协议。
 
 ## 跑十二拍
 
@@ -8,12 +8,12 @@
 
 ```sh
 d=experiments/stage125/public/queue
-target/release/xdl "$d/typed/queue.xdl" --lib "$d/typed/slot.xdl" --sim "$d/short.jsonl"
+target/release/xumi "$d/typed/queue.xum" --lib "$d/typed/slot.xum" --sim "$d/short.jsonl"
 ```
 
 第 2 拍接受 720，表示来源 5、操作 `Send` 和五位补码 −16。第 3、4 拍停顿，含一次保留回执。第 5 拍沿前 `send_now=1`，接收端取走 720，同沿装入 175；第 6 拍丢弃 175 并换入 1023。第 8 拍复位取消该项。第 9 拍接受合法的全零命令，不能据数据是否为零判断槽空。末拍丢弃一条 `Send` 命令，不得发出发送脉冲。预期末行包含 `"checked":12`。
 
-将两条路径中的 `typed/` 都换成 [`plain/`](plain/queue.xdl) 就能用同一份激励运行位串对照。它显式维护载荷位宽、操作位置、符号位和回执编码。两版都使用两条 `connect`，每个字段保留一个物理引脚。
+将两条路径中的 `typed/` 都换成 [`plain/`](plain/queue.xum) 就能用同一份激励运行位串对照。它显式维护载荷位宽、操作位置、符号位和回执编码。两版都使用两条 `connect`，每个字段保留一个物理引脚。
 
 ## 接受、交付和取消
 

@@ -4,7 +4,7 @@
 
 ## 从频率到帧长
 
-[原始发送器](../../../examples/uart/UartTx.xdl)接[两槽队列](../../../examples/fifo2/next.xdl)。原生参数 DIV 是每个 8N1 符号的时钟数。由 CLK_HZ 与 BAUD 求 DIV，有三种不同的工程约束：
+[原始发送器](../../../examples/uart/UartTx.xum)接[两槽队列](../../../examples/fifo2/next.xum)。原生参数 DIV 是每个 8N1 符号的时钟数。由 CLK_HZ 与 BAUD 求 DIV，有三种不同的工程约束：
 
 - 精确速率要求 `DIV × BAUD = CLK_HZ`。旧版用 `exact_div`，新版用 `/`。5/5、12/4 和 80/10 分别需要 1、3、8 拍。13/4 不允许编译。
 - 不慢于给定速率，需要满足 `DIV × BAUD ≤ CLK_HZ` 的最大正数；不快于给定速率，需要满足 `DIV × BAUD ≥ CLK_HZ` 的最小正数。旧版在外部求 DIV 再传给发送器。新版分别用 `$floor_div`、`$ceil_div`。13/4 分别需 3 和 4 拍；向下取整得到零时不能构成符号。

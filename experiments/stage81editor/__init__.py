@@ -16,28 +16,28 @@ CELL = """module Mix(in d: uint[3], in m: uint[3], out q: uint[3]) {
     drive q = d ^ m
 }
 """
-INDEX = 'library Operators { export Mix from "Mix.xdl" }\n'
+INDEX = 'library Operators { export Mix from "Mix.xum" }\n'
 ROOTS = ["甲 目录", "乙 目录"]
-PIN = '[libraries]\n"demo.ops" = "甲 目录/demo/ops.xdl"\n'
+PIN = '[libraries]\n"demo.ops" = "甲 目录/demo/ops.xum"\n'
 MANIFEST = """version = 1
 top = "Top"
-source = "Top.xdl"
+source = "Top.xum"
 library_roots = ["甲 目录", "乙 目录"]
 """
-LEAF = "甲 目录/demo/Mix.xdl"
-INNER = "甲 目录/demo/Merge.xdl"
-OTHER = "乙 目录/demo/ops.xdl"
+LEAF = "甲 目录/demo/Mix.xum"
+INNER = "甲 目录/demo/Merge.xum"
+OTHER = "乙 目录/demo/ops.xum"
 
 
 def prepare(root):
     for name in ROOTS:
         (root / name / "demo").mkdir(parents=True)
     for name, text in {
-        "xdl.toml": MANIFEST,
-        "Top.xdl": TOP,
-        "甲 目录/demo/panels.xdl": 'library Panels { export Merge from "Merge.xdl" }\n',
+        "xumi.toml": MANIFEST,
+        "Top.xum": TOP,
+        "甲 目录/demo/panels.xum": 'library Panels { export Merge from "Merge.xum" }\n',
         INNER: PANEL,
-        "甲 目录/demo/ops.xdl": INDEX,
+        "甲 目录/demo/ops.xum": INDEX,
         LEAF: CELL,
     }.items():
         (root / name).write_text(text, encoding="utf-8")

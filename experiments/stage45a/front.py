@@ -50,8 +50,8 @@ def cases():
 
 
 def outcome(work, exe, source, width, fault, result):
-    (work/"input.xdl").write_text(source)
-    proc = invoke(work, [exe, "input.xdl", "-P", f"W={width}", "--emit", "ir"])
+    (work/"input.xum").write_text(source)
+    proc = invoke(work, [exe, "input.xum", "-P", f"W={width}", "--emit", "ir"])
     if fault is None:
         ir = json.loads(success(proc))
         wire = ir["signals"]["y"]

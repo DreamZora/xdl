@@ -55,9 +55,9 @@ mkdir "$work/old"
 git archive 212307ba Cargo.toml Cargo.lock build.rs src examples/orc_edits.rs \
   examples/orc_replay.rs examples/engine_reuse.rs | tar -xf - -C "$work/old"
 (cd "$work/old" && cargo build --locked --release --bin xdl)
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 old="$work/old/target/release/xdl"
-new=target/release/xdl
+new=target/release/xumi
 for trial in main recheck; do
     python3 -m experiments.stage56a --compiler "$old" --cpu 8 --out "$work/a-$trial.json"
 done

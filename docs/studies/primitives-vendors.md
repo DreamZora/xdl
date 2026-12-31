@@ -1,6 +1,6 @@
 # 厂商原语的接口、时序和验证陷阱
 
-调研范围包括 AMD 的器件原语与参数化宏、Intel/Altera 的生成式 IP、Lattice 的 I/O 单元。以下依据指定版本的手册、实例模板与工程记录，未在本机运行厂商工具或上板。文中的 XDL 检查和试验均为提案。
+调研范围包括 AMD 的器件原语与参数化宏、Intel/Altera 的生成式 IP、Lattice 的 I/O 单元。以下依据指定版本的手册、实例模板与工程记录，未在本机运行厂商工具或上板。文中的 Xumi 检查和试验均为提案。
 
 ## DDR 输入要说清哪两个样本在何时组成一对
 
@@ -18,15 +18,15 @@
 - **换厂商会改变样本顺序。** Intel [ALTDDIO_IN 17.0 的端口表](https://docs.altera.com/r/2iMYEok6oy8PDTcVZveljQ/TDMGcho9HxS184oiPg1IYQ?contentId=4HP6dZYFudzqHWzuBB3XSw)规定 `dataout_h` 对应上升沿、`dataout_l` 对应下降沿。[IOE 输入示例](https://docs.altera.com/r/docs/683148/current/input-configuration?contentId=3cbbRBMUNcko3mxnXxZuOQ)先取下降沿样本，再取上升沿样本，并将前者对齐至上升沿。若接口按时间先后排序，这个例子中先交付的是 `l`。该结论限于所示配置。
 - **双向引脚是物理资源。** [Lattice iCE40 技术库 3.3，第 82–83 页](https://www.latticesemi.com/api/document/download?id=52206#page=82)中，`SB_IO.PIN_TYPE` 的低两位选输入功能，高四位选输出功能。寄存输入与 DDR 输入都可用低两位 `00`，DDR 还需接出 `D_IN_0` 和 `D_IN_1`。双向 DDR 示例取 `100000`，若要求输出使能也寄存，按表 4.2 高四位应改为 `1100`。手册还建议在 iCEcube2 中常使能时留空 `CLOCK_ENABLE`，显式接 1 会多用 LUT。这条省略规则须限定工具与端口。
 
-**给 XDL 的测试。** [双沿状态](../../examples/clocks/both.xdl)只有一个输出，[正负沿各采一次](../../examples/clocks/phases.xdl)有两个独立数据输入。两者都不能自动套用单引脚 IDDR。新增单引脚用例，输入按升、降、升、降依次给 0、1、1、0。第二个上升沿后检查三个模式分别为 (1,1)、(1,1)、(0,1)，随后下降沿后分别为 (1,0)、(1,1)、(0,1)。另测首对有效时间与暂停。需要独立使能却选了无对应端口的实现时，拒绝直接绑定并指出缺失的行为。
+**给 Xumi 的测试。** [双沿状态](../../examples/clocks/both.xum)只有一个输出，[正负沿各采一次](../../examples/clocks/phases.xum)有两个独立数据输入。两者都不能自动套用单引脚 IDDR。新增单引脚用例，输入按升、降、升、降依次给 0、1、1、0。第二个上升沿后检查三个模式分别为 (1,1)、(1,1)、(0,1)，随后下降沿后分别为 (1,0)、(1,1)、(0,1)。另测首对有效时间与暂停。需要独立使能却选了无对应端口的实现时，拒绝直接绑定并指出缺失的行为。
 
 ## RAM 的掩码、冲突和延迟要一起匹配
 
 [AMD XPM_MEMORY_SDPRAM，UG974 2025.1](https://docs.amd.com/r/2025.1-English/ug974-vivado-ultrascale-libraries/XPM_MEMORY_SDPRAM) 用 A 写、B 读。`WRITE_MODE_B` 控制读出行为，默认 `no_change`。`READ_LATENCY_B` 默认 2，块 RAM 至少 1，分布式 RAM 可取 0。`enb` 发起读，`regceb` 控制输出末级。按字节写时每个 `wea` 位控制 8 或 9 个数据位，整字写只需 1 位。
 
-[仓库里的 Ram](../../examples/storage/ram.xdl) 默认宽 8，按位掩码，要求一拍返回旧字。假设上一次读出 0x52，目标旧字 0xA5，本次同址写 0x3C，掩码 0x0F。正确读出是 0xA5，下次读是 0xAC。保持上次输出会错成 0x52，把非零掩码压成整字写会存成 0x3C。这个实例即使修正延迟和冲突参数，单个 8 位宏仍不能直接承接任意逐位掩码。可评估拆分存储或通用逻辑，要求指定资源时应报出不匹配原因。[现有 RAM 规则](../storage.md#ram-端口与冲突)还要求禁读保持、越界处理和复位保留数组。
+[仓库里的 Ram](../../examples/storage/ram.xum) 默认宽 8，按位掩码，要求一拍返回旧字。假设上一次读出 0x52，目标旧字 0xA5，本次同址写 0x3C，掩码 0x0F。正确读出是 0xA5，下次读是 0xAC。保持上次输出会错成 0x52，把非零掩码压成整字写会存成 0x3C。这个实例即使修正延迟和冲突参数，单个 8 位宏仍不能直接承接任意逐位掩码。可评估拆分存储或通用逻辑，要求指定资源时应报出不匹配原因。[现有 RAM 规则](../storage.md#ram-端口与冲突)还要求禁读保持、越界处理和复位保留数组。
 
-[Altera Agilex 5 存储器手册 25.1.1，表 13–14](https://docs.altera.com/r/docs/813901/25.1.1/embedded-memory-user-guide-agilextm-5-fpgas-and-socs/mixed-port-read-during-write-mode)针对同钟不同端口的碰撞列出另一层差异。MLAB 的旧值模式要求寄存输出，IP 用额外软逻辑实现。若选不关心模式，手册给出用 `RDW_DONT_CARE_IS_X` 编译仿真库的例子。XDL 应分别记录原生能力、额外逻辑、适用时钟关系及模型编译选项。要求确定旧值时不能接受不关心模式，即使某次仿真恰好读出旧值。
+[Altera Agilex 5 存储器手册 25.1.1，表 13–14](https://docs.altera.com/r/docs/813901/25.1.1/embedded-memory-user-guide-agilextm-5-fpgas-and-socs/mixed-port-read-during-write-mode)针对同钟不同端口的碰撞列出另一层差异。MLAB 的旧值模式要求寄存输出，IP 用额外软逻辑实现。若选不关心模式，手册给出用 `RDW_DONT_CARE_IS_X` 编译仿真库的例子。Xumi 应分别记录原生能力、额外逻辑、适用时钟关系及模型编译选项。要求确定旧值时不能接受不关心模式，即使某次仿真恰好读出旧值。
 
 ## 约束和模型也随实现变化
 

@@ -14,11 +14,11 @@ CASES = {
     "ram5": [RAM, "-P", "D=5"],
     "rom": [ROM, "--image", "CODE=examples/storage/rom.hex"],
     "mac": MAC,
-    "rig": ["experiments/hierarchy_probe/rig/xdl.toml"],
-    "packages": ["experiments/stage14/xdl.toml"],
-    "tile": ["examples/conv/TileQueue.xdl"],
+    "rig": ["experiments/hierarchy_probe/rig/xumi.toml"],
+    "packages": ["experiments/stage14/xumi.toml"],
+    "tile": ["examples/conv/TileQueue.xum"],
     "relay": RELAY,
-    "latch": ["examples/clocks/high.xdl"],
+    "latch": ["examples/clocks/high.xum"],
 }
 
 
@@ -27,7 +27,7 @@ def run(compiler, args):
     for i in range(7):
         pair = {}
         for synth in (False, True) if i % 2 == 0 else (True, False):
-            command = [sys.executable, "-m", "xdl_tools.resources", "--compiler", compiler, *args]
+            command = [sys.executable, "-m", "xumi_tools.resources", "--compiler", compiler, *args]
             start = perf_counter_ns()
             output = subprocess.check_output(command + (ALL if synth else []), timeout=180)
             pair[synth] = perf_counter_ns() - start

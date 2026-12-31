@@ -6,7 +6,7 @@ import re
 import shutil
 import subprocess
 
-from xdl_tools.process import ToolFailure, digest, execute, save
+from xumi_tools.process import ToolFailure, digest, execute, save
 from .counter import INDEX
 from .freeze import ARCHIVES, PROFILE, require
 from .pins import challenge, layout, response

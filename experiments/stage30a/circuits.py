@@ -8,10 +8,10 @@ from ..syntax.verify_rtl import ROOT
 HERE = Path(__file__).resolve().parent
 OLD = (V1 / "examples/dsp/Fir5.xdl").read_text()
 PRIOR = ROOT / "experiments/stage26dsp/fir"
-NEW = (PRIOR / "Fir5.xdl").read_text()
-ENTRY = (PRIOR / "multiply.xdl").read_text()
+NEW = (PRIOR / "Fir5.xum").read_text()
+ENTRY = (PRIOR / "multiply.xum").read_text()
 MUL = (V1 / "examples/mac/Mul8.xdl").read_text()
-WIRED = (HERE / "Mul8.xdl").read_text()
+WIRED = (HERE / "Mul8.xum").read_text()
 DOUBLE = WIRED[:WIRED.index("    let x1")] + MUL[MUL.index("    let x1"):]
 LIB = V1 / "stdlib"
 CASES = ("old", "M", "ME", "MR", "MN", "MER", "MEN", "MRN", "MERN", "double", "wired")
@@ -49,22 +49,22 @@ def source(tag):
 
 
 def prepare(work, compiler, tag):
-    (work / "Fir5.xdl").write_text(source(tag))
-    command = [compiler, "Fir5.xdl"]
+    (work / "Fir5.xum").write_text(source(tag))
+    command = [compiler, "Fir5.xum"]
     if tag == "old":
-        (work / "Mul8.xdl").write_text(MUL)
-        return [*command, "--lib", "Mul8.xdl"]
+        (work / "Mul8.xum").write_text(MUL)
+        return [*command, "--lib", "Mul8.xum"]
     # Match historical source comments and paths, down to the output bytes.
     root = work.parents[2]
-    multiplier = root / "examples/mac/Mul8.xdl"
+    multiplier = root / "examples/mac/Mul8.xum"
     multiplier.parent.mkdir(parents=True)
     multiplier.write_text({"wired": WIRED, "double": DOUBLE}.get(tag, MUL))
-    (work / "multiply.xdl").write_text(ENTRY)
-    command += ["--library", "dsp.multiply=multiply.xdl"]
+    (work / "multiply.xum").write_text(ENTRY)
+    command += ["--library", "dsp.multiply=multiply.xum"]
     if tag != "M":
-        for path in ("std/XRoundEven.xdl", "trial/XExtend.xdl", "trial/XNarrow.xdl", "std/numeric.xdl"):
+        for path in ("std/XRoundEven.xum", "trial/XExtend.xum", "trial/XNarrow.xum", "std/numeric.xum"):
             dest = root / "stdlib" / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes((LIB / path).read_bytes())
-        command += ["--library", "std.numeric=../../../stdlib/std/numeric.xdl"]
+        command += ["--library", "std.numeric=../../../stdlib/std/numeric.xum"]
     return command

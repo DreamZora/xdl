@@ -1,6 +1,6 @@
-# XDL 仓库协作指南
+# Xumi 仓库协作指南
 
-XDL 是一门独立的参数化硬件描述语言。**让工程师能直接读懂硬件行为，让 AI 能以低成本构造、修改、验证和优化电路。** 目标是缩短从一次编辑到拿到可信结果的时间。生成可综合 RTL、直接输出门级网表和仿真都是核心性能目标。
+Xumi 是一门独立的参数化硬件描述语言。**让工程师能直接读懂硬件行为，让 AI 能以低成本构造、修改、验证和优化电路。** 目标是缩短从一次编辑到拿到可信结果的时间。生成可综合 RTL、直接输出门级网表和仿真都是核心性能目标。
 
 评审一项改动时，先问：能否更早发现错误？复杂电路是否更容易写对？功能正确时，能否看出多余的硬件和过长的路径？用实际修改、独立预期和硬件结果回答，不能用代码更短或编译更快代替。
 
@@ -10,13 +10,13 @@ XDL 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 **按源码修订确认许可。** 开发版采用 [NCRL 1.0 Draft 12](LICENSE)，范围见 [RIGHTS.md](RIGHTS.md)，不启用附约。不得把旧私有条款作为新版备选许可，也不得对普通独立产物自动附加 NCRL。交付时按[许可清单](docs/release-checklist.md#当前许可核对)核对正文、译本、声明、对应源码和第三方材料。变更许可须由权利人另行授权，不跟随上游分支自动升级；历史重建使用原修订材料。
 
-**任何语法或特性变更都必须同步更新配套技能。** 新增、修改、弃用或移除 XDL 语法、语言特性、标准库或工具链功能时，必须在同一次工作中更新 [XDL 技能](.agents/skills/xdl/SKILL.md)中相关的用法、参考资料、示例和验证预期，并在合入前完成[技能复验](#修改语言或工具链时)。不得推迟到后续阶段补写。
+**任何语法或特性变更都必须同步更新配套技能。** 新增、修改、弃用或移除 Xumi 语法、语言特性、标准库或工具链功能时，必须在同一次工作中更新 [Xumi 技能](.agents/skills/xumi/SKILL.md)中相关的用法、参考资料、示例和验证预期，并在合入前完成[技能复验](#修改语言或工具链时)。不得推迟到后续阶段补写。
 
-**每轮 HDL 横向对比都必须留存 Markdown 报告。** 每次将 XDL 与 Chisel、SpinalHDL、Veryl 等其他 HDL 比较时，须在 `docs/` 下单独保存本轮报告并提交，不覆盖历次记录。报告须注明对比日期、各语言的具体版本（含 XDL）及本轮实际使用的 XDL 源码提交 ID（commit ID）。若涉及多个 XDL 修订，须逐项标明结果对应的提交，不能用报告提交或分支名代替。
+**每轮 HDL 横向对比都必须留存 Markdown 报告。** 每次将 Xumi 与 Chisel、SpinalHDL、Veryl 等其他 HDL 比较时，须在 `docs/` 下单独保存本轮报告并提交，不覆盖历次记录。报告须注明对比日期、各语言的具体版本（含 Xumi）及本轮实际使用的 Xumi 源码提交 ID（commit ID）。若涉及多个 Xumi 修订，须逐项标明结果对应的提交，不能用报告提交或分支名代替。
 
 **普适性优先。** 提出或评审任何语言候选时，先脱离具体应用，说明它定义了什么硬件行为、解决了什么共性问题，以及现有机制为何不足。无法独立于特定用途定义的能力不得进入语言核心。不得在语法、IR、仿真或后端为特定工程添加语义特例。
 
-- **语言**定义跨领域共用的类型、展开、连接、时序与状态等硬件语义。当普通 XDL、库和工具无法同等自然、安全、低成本地表达或检查共性需求时，才考虑扩展核心。能拼出相同的硬件不代表表达能力相当。
+- **语言**定义跨领域共用的类型、展开、连接、时序与状态等硬件语义。当普通 Xumi、库和工具无法同等自然、安全、低成本地表达或检查共性需求时，才考虑扩展核心。能拼出相同的硬件不代表表达能力相当。
 - **标准库**用公开的语言机制组合可跨领域复用的组件。参数合法性与验证覆盖分开。用 `where` 限定硬件结构或算法确实要求的关系，用可选的 [`@verified`](docs/stage-91-parameters.md) 标注验证覆盖。不得仅因缺少验证样本拒绝其他合法参数。接口必须交代位宽、时序、额外状态、资源代价和副作用。编译器不得按库名或模块名赋予特殊语义。
 - **库与组件统一命名。** 仓库新建的源码库按 [标准库示例](stdlib/README.md)统一使用小写 `snake_case`，包括逻辑键各段、库声明、公开和私有组件、实现文件名与示例中的库简称。组件名不加 `X` 前缀，文件名与模块名一致。库键末段为保留字时用合法简称，如 `import common.module as cells`。这是仓库约定，不限制用户自定义库的标识符。改名时同步更新导入、索引、调用、示例和迁移说明，历史重放绑定原修订。
 - **工程实现**决定具体功能、策略、结构和性能取舍。专用实现先留在工程中，领域内复用可提取为可选库，跨领域复用再按[标准库计划](docs/stdlib-plan.md)评估。生成和诊断交给工具，器件原语与时序模型交给目标包。
@@ -36,23 +36,23 @@ XDL 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 **用正确交付衡量 AI 修改效率。** 出题前用指定构建跑通示例和允许修改区内的参考解。按[配对协议](docs/roadmap.md#如何判断-ai-修改更有效)固定公开检查和预算，保存首稿、补读及独立验收结果。把工具等待和首次正确交付分开；失败与超时计入分母。已知错稿按漏掉的具体故障复核，不能只比较检出总数。
 
-**XDL 的全部用户功能都必须支持脱离 Python 独立运行。** 每项功能必须有单个 `xdl` 的原生入口，覆盖编译与仿真、工程与库管理、生成、验证、差异、调试、编辑器服务、IP 接入和器件分析。不得调用 Python、`xdl_tools`、打包的解释器或脚本代理来补足功能。输入和[外部依赖](docs/architecture.md#外部依赖与构建工具)显式传入，不强制特定构建工具或包管理器。确需外部综合、物理实现、求解或混合语言仿真时，由用户显式选择独立工具，原生驱动须能在无 Python 环境完成该路径。
+**Xumi 的全部用户功能都必须支持脱离 Python 独立运行。** 每项功能必须有单个 `xumi` 的原生入口，覆盖编译与仿真、工程与库管理、生成、验证、差异、调试、编辑器服务、IP 接入和器件分析。不得调用 Python、`xumi_tools`、打包的解释器或脚本代理来补足功能。输入和[外部依赖](docs/architecture.md#外部依赖与构建工具)显式传入，不强制特定构建工具或包管理器。确需外部综合、物理实现、求解或混合语言仿真时，由用户显式选择独立工具，原生驱动须能在无 Python 环境完成该路径。
 
-**用实际功能验收独立性。** 新功能交付前、变更运行依赖或发布时，在不含 Python、`xdl_tools` 和仓库的隔离环境中执行实际命令，核对产物、诊断、失败与恢复。不能只检查 `--help` 或动态依赖。未迁移的[旧工具](docs/python-independence.md)按缺口追踪，原生替代通过前保留旧入口；不得将仅有 Python 实现的能力标为已独立。开发机可用 Python 编排试验、生成测试输入或作独立参考，不得要求用户先用它预处理工程或产生必需工件。[静态 ORC](docs/stage-7d3.md#静态单文件构建)另用 `python3 -m experiments.iteration.standalone "$jit" --static-orc` 从宿主机核对隔离程序。
+**用实际功能验收独立性。** 新功能交付前、变更运行依赖或发布时，在不含 Python、`xumi_tools` 和仓库的隔离环境中执行实际命令，核对产物、诊断、失败与恢复。不能只检查 `--help` 或动态依赖。未迁移的[旧工具](docs/python-independence.md)按缺口追踪，原生替代通过前保留旧入口；不得将仅有 Python 实现的能力标为已独立。开发机可用 Python 编排试验、生成测试输入或作独立参考，不得要求用户先用它预处理工程或产生必需工件。[静态 ORC](docs/stage-7d3.md#静态单文件构建)另用 `python3 -m experiments.iteration.standalone "$jit" --static-orc` 从宿主机核对隔离程序。
 
 **模块自包含，依赖显式。** 记录、枚举、数组、方向接口、常量和纯函数在所属模块内完整定义。显式传入载荷类型不等于导入声明；通用模块不能检查调用方的字段或数组坐标。禁止通过头文件、声明片段拼接或前置声明共享这些定义。同目录、同库或同一工程不赋予其他模块隐式可见性。普通源码库的复用单位是模块，同库可显式例化私有模块，跨库只通过公开模块及具名端口连接。保留参数化、模块内局部定义与现有模块导入。
 
 **按变化原因决定复用。** 两处实现相似时，先分别验证“必须一起改”和“只改其中一处”。独立变化的规则允许局部重复。确实需要共同维护的电路优先封装为模块。调整边界时核对接口分组和方向、外部端口顺序、实例与状态路径、硬件成本及增量失效范围。见[第 92 阶段反向试验](docs/stage-92-sharing.md#反向试验)。
 
-**正式与试用隔离。** 试用组件只放在 `experiments/`，用显式目录接入。默认目录、正式库清单和发行包均不得带入试用组件或依赖。参数承诺在普通 XDL 中检查。正式器件验证采用与实际原语、端口、初始化和时钟行为对应的完整可执行数字模型，任何适配、缺项或未测路径都须另列。报告性能超线时给出受影响的用户操作、基线、实际等待、变化量、是否跨窗口复现及功能影响。
+**正式与试用隔离。** 试用组件只放在 `experiments/`，用显式目录接入。默认目录、正式库清单和发行包均不得带入试用组件或依赖。参数承诺在普通 Xumi 中检查。正式器件验证采用与实际原语、端口、初始化和时钟行为对应的完整可执行数字模型，任何适配、缺项或未测路径都须另列。报告性能超线时给出受影响的用户操作、基线、实际等待、变化量、是否跨窗口复现及功能影响。
 
 **提案必须说明归属与替代方案。** 在[反馈清单](docs/language-feedback.md)登记显式写法、故障与证据。新语义正式采纳前按[四轮验证](docs/circuit-validation.md#四轮验证与收录条件)通过最小正反例、至少两个不同领域的工程、未参与设计的保留工程以及独立 AI 修改。第四轮真人评审因没有独立参与者暂不考虑，不排期、不作为推进条件、不计入通过。保留人工可读性和可排查性目标，不从 AI 或自动回放推断人类效率。按抽象实际解决的问题区分用途，核对电路行为、硬件代价、可读性与迭代效率。证据不足时保留实验或退回库和工程，不以实例数、代码缩短或单一项目的收益代替普适性。
 
 ## 已确定的边界
 
-- **同一程序，独立于厂商。** 编译和解释执行共用一个 `xdl` 可执行文件、前端和硬件 IR。普通 XDL 的检查、解释、双 RTL 和通用网表输出无需厂商包或 EDA 工具。厂商原语全部由扩展包提供，工程可在仓库内自定义包，与厂商包使用同一套接口和校验。新增厂商、器件或原语不得在编译器、解释器或通用工具中添加专用分支。见[架构边界](docs/architecture.md#厂商独立与单程序交付)。
-- **外部依赖显式传入。** 只有随工具链交付的标准库可以约定默认来源。其他源码库和扩展包必须指定路径，包括工程内自定义包与传递依赖。构建工具或包管理器负责发现、获取与选版。Rust 驱动可直接读取显式指定的扩展包，沿清单声明的路径解析并验锁。`xdl` 编译与解释共用已指定的文件和逻辑绑定。禁止隐式搜索目录、读取全局包缓存或在核心执行包脚本。见[依赖边界](docs/architecture.md#外部依赖与构建工具)。
-- **脱离 Scala。** XDL 自己定义语法、类型、参数展开和时序语义。构建与使用核心工具链不依赖 Scala、sbt 或 Scala 编译器插件。Chisel、SpinalHDL 可作研究和外部对照。
+- **同一程序，独立于厂商。** 编译和解释执行共用一个 `xumi` 可执行文件、前端和硬件 IR。普通 Xumi 的检查、解释、双 RTL 和通用网表输出无需厂商包或 EDA 工具。厂商原语全部由扩展包提供，工程可在仓库内自定义包，与厂商包使用同一套接口和校验。新增厂商、器件或原语不得在编译器、解释器或通用工具中添加专用分支。见[架构边界](docs/architecture.md#厂商独立与单程序交付)。
+- **外部依赖显式传入。** 只有随工具链交付的标准库可以约定默认来源。其他源码库和扩展包必须指定路径，包括工程内自定义包与传递依赖。构建工具或包管理器负责发现、获取与选版。Rust 驱动可直接读取显式指定的扩展包，沿清单声明的路径解析并验锁。`xumi` 编译与解释共用已指定的文件和逻辑绑定。禁止隐式搜索目录、读取全局包缓存或在核心执行包脚本。见[依赖边界](docs/architecture.md#外部依赖与构建工具)。
+- **脱离 Scala。** Xumi 自己定义语法、类型、参数展开和时序语义。构建与使用核心工具链不依赖 Scala、sbt 或 Scala 编译器插件。Chisel、SpinalHDL 可作研究和外部对照。
 - **语义先于优化。** 任何提速都要说明输入、检查强度和可观察行为是否相同。分别衡量编译耗时、仿真速度和生成电路的面积与时序。
 - **性能比较同时报告冷、热路径。** 参照[四语言对照](docs/hdl-review.md)，分开报告新进程全量构建、常驻进程首次请求和预热后的修改，写清复用了哪些产物、从哪里计时、验到哪一步。重复启动 CLI 单列，缺少常驻数据时标为未测。用同版副本估计冷启动波动时，各组使用独立可执行文件并轮换次序，避免[文件复用偏差](docs/stage-143-perf.md)。
 - **遵循[正式架构](docs/architecture.md)。** Rust 与独立硬件 IR，保留直接 RTL、网表输出和解释、ORC 两条仿真路径。CIRCT 可选。器件时序与原语通过扩展接入。原型和后端默认值不决定语言语义。
@@ -69,41 +69,43 @@ XDL 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 ## 当前入口
 
+**[Xumi 命名与迁移](docs/xumi-migration.md)。** 源码用 `.xum`，外置时序用 `.xumt`，默认清单和锁为 `xumi.toml`、`xumi.lock`。命令、Rust 包及技能名统一为 `xumi`，脚本环境变量使用 `XUMI_` 前缀。旧名只用于原始出处、实际仓库链接和冻结修订的重放，不得为改名重写历史证据。
+
 [自动化测试与发布](docs/release-checklist.md#github-actions从提交到发布)：改发布版本时同步 `Cargo.toml` 与 `Cargo.lock`，用 `python3 -B -m experiments.alpha identity HEAD` 读取提交对应的唯一标签。手动运行 Release 只演练；推送新版本标签会在 CI、双构建与回下载核验通过后自动公开，须先获得发布授权。不得用真实标签测试流程。
 
-[Xmake 插件](integrations/xmake/README.md)随 XDL 维护，使用 Xmake 3.1.1+ 的 addon 接口，不改 Xmake 本体。修改插件或其依赖的 CLI 时，运行 `XDL="$PWD/target/release/xdl" xmake lua integrations/xmake/tests/test.lua`，复核多文件输出、增量失效、清单和仿真。插件沿用[独立许可](integrations/xmake/LICENSE)。[单独打包](experiments/alpha/README.md#单独打包-xmake-插件)后按[隔离检查](.github/tests/README.md#验证-xmake-插件归档)测试实际归档。
+[Xmake 插件](integrations/xmake/README.md)随 Xumi 维护，使用 Xmake 3.1.1+ 的 addon 接口，不改 Xmake 本体。修改插件或其依赖的 CLI 时，运行 `XUMI="$PWD/target/release/xumi" xmake lua integrations/xmake/tests/test.lua`，复核多文件输出、增量失效、清单和仿真。插件沿用[独立许可](integrations/xmake/LICENSE)。[单独打包](experiments/alpha/README.md#单独打包-xmake-插件)后按[隔离检查](.github/tests/README.md#验证-xmake-插件归档)测试实际归档。
 
-[0.1.0 Alpha 1](docs/0.1.0-alpha.md) 的标签为 `v0.1.0a1`。两份旧私有发布已撤下，历史复测用 `legacy_v1.0.0`、`legacy_v1.0.1` 或原提交。
+[更名前的 XDL 0.1.0 Alpha 1](docs/0.1.0-alpha.md) 的标签为 `v0.1.0a1`。两份旧私有发布已撤下，历史复测用 `legacy_v1.0.0`、`legacy_v1.0.1` 或原提交。
 
-[第 166～172 阶段](docs/roadmap.md#第-166-至-172-阶段)的入口见[联合验收](experiments/through172/README.md)与[无 Python 操作清单](docs/python-independence.md)。从仓库外[构建本机验收包](experiments/stage136delivery/README.md)，用解包后的两套 `kit/xdl` 和库根[联验硬件](experiments/through172/README.md#用解包程序复验-166172)。[Alpha 发行包](experiments/alpha/README.md)另核对静态程序和配套源码。改编辑或审阅功能另按[第 165 阶段分组复测](experiments/through165/README.md#用两套解包程序复验)。跨阶段变更按影响另选[四语言迁移](experiments/stage136/README.md)、[六类电路](experiments/iteration/README.md#同一程序的合并验收)或[三类整机](experiments/iteration/systems/README.md)。
+[第 166～172 阶段](docs/roadmap.md#第-166-至-172-阶段)的入口见[联合验收](experiments/through172/README.md)与[无 Python 操作清单](docs/python-independence.md)。从仓库外[构建本机验收包](experiments/stage136delivery/README.md)，用解包后的两套 `kit/xumi` 和库根[联验硬件](experiments/through172/README.md#用解包程序复验-166172)。[Alpha 发行包](experiments/alpha/README.md)另核对静态程序和配套源码。改编辑或审阅功能另按[第 165 阶段分组复测](experiments/through165/README.md#用两套解包程序复验)。跨阶段变更按影响另选[四语言迁移](experiments/stage136/README.md)、[六类电路](experiments/iteration/README.md#同一程序的合并验收)或[三类整机](experiments/iteration/systems/README.md)。
 
-- **写电路。** 用 [`$xdl` 技能](.agents/skills/xdl/SKILL.md)区分新建、扩展、修复和重构。已有信息够用就直接修改；需要补充时只查相关参考或 [`xdl explain`](docs/stage-157.md) 的一个主题。`pos` 要求正值，额外级数可用 [`nat`，开关用 `bool`](docs/stage-158-params.md)。[独立绑定可与方程交错](docs/stage-158-order.md)；局部值先定义再引用。改动后跑 `cargo test --locked --test explain --test statement_order --test value_parameters --test local_types`。
+- **写电路。** 用 [`$xumi` 技能](.agents/skills/xumi/SKILL.md)区分新建、扩展、修复和重构。已有信息够用就直接修改；需要补充时只查相关参考或 [`xumi explain`](docs/stage-157.md) 的一个主题。`pos` 要求正值，额外级数可用 [`nat`，开关用 `bool`](docs/stage-158-params.md)。[独立绑定可与方程交错](docs/stage-158-order.md)；局部值先定义再引用。改动后跑 `cargo test --locked --test explain --test statement_order --test value_parameters --test local_types`。
 - **类型与布局。** [数值泛型函数](docs/stage-145.md)由输入唯一推导类型，歧义按名消解；[模块载荷](docs/stage-131-types.md)仍显式传入。静态坐标用 [`array_collect`](docs/stage-144-public.md)，局部更新用 [`array_set`](docs/stage-130.md)。改[写入合并](docs/stage-144-ir.md)须核对同址优先级、探针、接线和未知位。运行 `cargo test --locked --test generic_functions --test numeric_functions --test array_collect --test array_fusion --test array_updates --test signed_words`。
 - **接口与存储。** [`wiring check`](docs/stage-150.md) 核对同型端点与流合同，`plan` 比较、`emit` 显式生成。`connect` 按[实际端点时钟域](docs/stage-140-connect.md)检查。[存储选择](docs/stage-149.md)须同时检查 [RAM 推断](docs/stage-148-ram-mapping.md)和真实写入。运行 `cargo test --locked --test wiring_cli --test wiring_stream --test memory_generate --test memory_select --test memory_layouts --test memory_contract --test storage_ports`。独立时钟的物理碰撞窗口不能从同刻事件推断。
-- **验证。** 设计内 [`verify`](docs/stage-127.md) 使用独立验证 IR。反馈激励与故障缩减用 [`xdl bench`](docs/stage-146.md)，期限与逐笔交付分别查 [`properties`](docs/stage-134-properties.md) 和 [`contracts`](docs/stage-134-contracts.md)。区分[有限日历穷举](docs/stage-152.md)、[SAT 等价](docs/stage-134-equivalence.md)、采样、未触发和未知。运行 `cargo test --locked --test native_bench --test native_contracts --test verify_calendar --test verify_sat --test verify_trials`。
+- **验证。** 设计内 [`verify`](docs/stage-127.md) 使用独立验证 IR。反馈激励与故障缩减用 [`xumi bench`](docs/stage-146.md)，期限与逐笔交付分别查 [`properties`](docs/stage-134-properties.md) 和 [`contracts`](docs/stage-134-contracts.md)。区分[有限日历穷举](docs/stage-152.md)、[SAT 等价](docs/stage-134-equivalence.md)、采样、未触发和未知。运行 `cargo test --locked --test native_bench --test native_contracts --test verify_calendar --test verify_sat --test verify_trials`。
 - **审阅草稿。** 用 [`editor edit`](docs/stage-162.md) 生成有版本的覆盖层，[常驻审阅](docs/stage-159.md)每次提交全部修改。[`assist --review --compact`](docs/stage-160.md) 查首差，[带输入的 `trace`](docs/stage-161.md) 查实际选择。核对[修改意图](docs/stage-164.md)、未覆盖接线与 [`mutants`](docs/stage-163.md) 漏检；合入前用 `--full` 和独立预期。`diff.changed` 只指结构。故障包重放不能自动启动外部工具。
 - **编辑回归。** 按影响运行 `cargo test --locked --test editor_edit --test editor_navigation --test editor_session --test review_session --test assist_cli --test assist_compact --test trace_cli --test trace_observed --test mutants --test diff_cli --test diff_behavior`。改诊断和检索词另按[历史错稿](experiments/through165/README.md#按盲测留下的诊断复查)核对原反例与提示。
 - **工程与交付。** [`project --matrix`](docs/stage-153.md) 批量验收，`--config` 单选；旧入口仍用原根。[`compat`](docs/stage-155.md) 协商格式、验锁和回退，显式获取依赖用 [`vendor`](docs/stage-126-vendor.md)。运行 `cargo test --locked --test native_project --test project_matrix --test project_targets --test compat --test vendor_cli`。版本号不能代替程序修订。
 - **成组仲裁。** 用 [`std.stream.group_arbiter`](docs/stage-168.md) 锁定来源至末项握手。修改选源和载荷逻辑要核对[归纳证明](experiments/stage168/proof/README.md)与[同引脚物理成本](experiments/stage168/README.md#复查面积和关键路径)，不能用逐项轮选作等价基线。
-- **接线与下游。** [多段路径](.agents/skills/xdl/references/chains.md)用 `wiring emit … chain`，审核每段端点、时钟、状态和实际交付。用 [`xdl export`](.agents/skills/xdl/references/export.md) 区分固定配置检查器和显式可改参 SV；要求导出的规则用 `--require`。运行 `cargo test --locked --test wiring_chain --test rtl_export --test parametric_sv --test native_properties --test verification`，再按[联验入口](experiments/through172/README.md)在无原工程的下游检查拒绝与恢复。
+- **接线与下游。** [多段路径](.agents/skills/xumi/references/chains.md)用 `wiring emit … chain`，审核每段端点、时钟、状态和实际交付。用 [`xumi export`](.agents/skills/xumi/references/export.md) 区分固定配置检查器和显式可改参 SV；要求导出的规则用 `--require`。运行 `cargo test --locked --test wiring_chain --test rtl_export --test parametric_sv --test native_properties --test verification`，再按[联验入口](experiments/through172/README.md)在无原工程的下游检查拒绝与恢复。
 - **外部工程。** 用 [`rtl_ip`](docs/stage-133.md) 核对合同、实例替换与实际行为。改[寄存器表](docs/stage-131-regmap.md)和[可选互连](docs/stage-151.md)时同时检查软件访问与硬件副作用。目标任务用 [`schema = 2`](docs/stage-133-packages.md) 明列输入与步骤，审阅后才可 `--trust`。`--check` 用当前声明重建。
 - **仿真与物理结果。** V1 可选 [`edit_history`](docs/stage-147-edit.md)。[激励缓存](docs/stage-147-jit.md)须用当前内容核验，不缓存输出。改[映射](docs/stage-135-mapping.md)或[联合覆盖](docs/stage-154.md)须核对引脚、写沿、位流和多种子；用[实际 STA](docs/stage-135-timing.md)分清同域建立估计、保持和外部路径，黑盒或缺弧不能通过。
 
 [编译期计算](docs/compile-time.md)用 `/` 精确整除，取整用 `$floor_div`、`$ceil_div`。用 `$uint_bits(n)` 求非负整数的最小无符号宽度，`$packed_width(T)` 查类型布局。派生尺寸写在参数列表末尾的 `const`，不对外开放覆盖。同一规则有不同实参时用模块内 `const fn`，不把硬件 `fn` 当作常量函数。方法、名称和类型不跨模块隐式共享。改动时运行 `cargo test --locked --test constant_math --test constant_sessions --test derived_parameters --test const_functions --test packed_width`，核对热编辑后的实际参数、源码位置、预算与四种输出。
 
-[第 103 阶段本地候选](docs/stage-103.md)与[私有发行版 1.0.1](docs/1.0.1.md)的程序版本号相同。用包内修订和[签收记录](docs/stage-103-delivery.md)区分。升级或回退按[迁移指南](docs/stage-103-delivery-upgrade.md)一起切换调用方、库根和锁。改正式组件先运行 [`target/release/xdl catalog check --std --library-root stdlib`](docs/native-catalog.md)，再用新根跑[调用与硬件复验](docs/stdlib-plan.md#如何从清单选到可用实现)。历史用例使用各自冻结的源码和目录，不能把旧结果当成新根的验收。
+[第 103 阶段本地候选](docs/stage-103.md)与[私有发行版 1.0.1](docs/1.0.1.md)的程序版本号相同。用包内修订和[签收记录](docs/stage-103-delivery.md)区分。升级或回退按[迁移指南](docs/stage-103-delivery-upgrade.md)一起切换调用方、库根和锁。改正式组件先运行 [`target/release/xumi catalog check --std --library-root stdlib`](docs/native-catalog.md)，再用新根跑[调用与硬件复验](docs/stdlib-plan.md#如何从清单选到可用实现)。历史用例使用各自冻结的源码和目录，不能把旧结果当成新根的验收。
 
 做[工程预览与候选验收](docs/release-checklist.md)时按[分层检查](experiments/stage77/README.md)核对解包后实际执行的程序摘要。跨构建、历史归档、受控拒绝和可选环境的结果分别报告。改绑定位置时同时验证逻辑 connections 和物理 bound_connections。做大规模回放和计时前注意其他并发构建，保留超时与相同预算的复跑。
 
-改[接收侧恢复策略](docs/stage-67.md)要按外部实际副作用判断，保留结果未决的操作。改[单端口写入对照](docs/stage-68.md)要同时核对接受、实际有效沿与落地，不凭最终读回认定无重复。运行 `sh experiments/stage67/recheck.sh target/release/xdl`，见[依赖](docs/stage-68.md#从仓库根复测)。核对[常量输出](docs/stage-67area.md)时单列首次复位前的未知值、未用输入及动态缺失。
+改[接收侧恢复策略](docs/stage-67.md)要按外部实际副作用判断，保留结果未决的操作。改[单端口写入对照](docs/stage-68.md)要同时核对接受、实际有效沿与落地，不凭最终读回认定无重复。运行 `sh experiments/stage67/recheck.sh target/release/xumi`，见[依赖](docs/stage-68.md#从仓库根复测)。核对[常量输出](docs/stage-67area.md)时单列首次复位前的未知值、未用输入及动态缺失。
 
-改[单侧热重启](docs/stage-65.md)时分清本地业务、队列与在途确认的保留范围，分别核对交付和恢复。改[物理 RAM 时序或回放](docs/stage-66.md)时逐脚区分原始工具值、器件表与估计，分开检查写入接受和物理落地。从根运行 `sh experiments/stage65/recheck.sh target/release/xdl`，依赖和返回码见[联合复测](docs/stage-66.md#从仓库根复测)。
+改[单侧热重启](docs/stage-65.md)时分清本地业务、队列与在途确认的保留范围，分别核对交付和恢复。改[物理 RAM 时序或回放](docs/stage-66.md)时逐脚区分原始工具值、器件表与估计，分开检查写入接受和物理落地。从根运行 `sh experiments/stage65/recheck.sh target/release/xumi`，依赖和返回码见[联合复测](docs/stage-66.md#从仓库根复测)。
 
-改[同步复位预算](docs/stage-63.md)先跑 `cargo test --locked --test reset_budget --test io_budget --test timing_hierarchy`。按控制接线检查使用域和沿，分清逻辑负载、物理路径和异步恢复移除。改[双时钟缓冲与重启](docs/stage-64.md)另查停钟、同时沿、排空后的奇偶相位和取消归属。按[复测入口](docs/stage-64.md#从仓库根复测)运行 `sh experiments/stage63/recheck.sh target/release/xdl`，分别核对数字模型、未建模项和时序结论。
+改[同步复位预算](docs/stage-63.md)先跑 `cargo test --locked --test reset_budget --test io_budget --test timing_hierarchy`。按控制接线检查使用域和沿，分清逻辑负载、物理路径和异步恢复移除。改[双时钟缓冲与重启](docs/stage-64.md)另查停钟、同时沿、排空后的奇偶相位和取消归属。按[复测入口](docs/stage-64.md#从仓库根复测)运行 `sh experiments/stage63/recheck.sh target/release/xumi`，分别核对数字模型、未建模项和时序结论。
 
 改[时序包](docs/stage-57.md)复跑长周期、真实负裕量和漏路径反例，按原始路径时间与报告逐项核对。[双主钟覆盖](docs/stage-61.md)另查每个域、同步复位预算和有效例外。改[多路流水绑定](docs/stage-58.md)须覆盖暂停、复位和逐级移出。改[器件映射](docs/stage-59.md)须对照逐级声明和移位写法。外部工具成功退出、末尾结构检查通过仍可能产生恒零输出，须核对真实驱动和[独立回放](docs/stage-60.md)。评估[参数化状态](docs/stage-62.md)时核对初始未知位、推进沿和中间级的额外逻辑。
 
-改[原生扩展](docs/stage-133-packages.md)先跑 `cargo test --locked --test extension_scope --test extension_session --test extension_binding --test extension_tasks --test native_bind`，再按[联合复测](docs/stage-55.md#55d-验收与复测)检查隔离交付、锁互认、双 RTL 与独立物理模型。`--device` 随仿真请求只校验绑定并执行 XDL 行为，不能据此判定外部模型通过。
+改[原生扩展](docs/stage-133-packages.md)先跑 `cargo test --locked --test extension_scope --test extension_session --test extension_binding --test extension_tasks --test native_bind`，再按[联合复测](docs/stage-55.md#55d-验收与复测)检查隔离交付、锁互认、双 RTL 与独立物理模型。`--device` 随仿真请求只校验绑定并执行 Xumi 行为，不能据此判定外部模型通过。
 
 改[源码根或来源图](docs/stage-54roots.md)先跑 `cargo test --locked --test library_roots --test source_graph`。改[工程扩展](docs/stage-54project.md)用 `python3 -m unittest discover -s experiments/stage54project -t .`，再按[合并复测](docs/stage-54.md#合并复测)验证。新增原语用[显式包](docs/stage-54contract.md)，不要在核心、命令分发器或标准库按厂商加分支。分开检查源码权限、物理引脚和数字模型，功能等价也可能掩盖错接。
 
@@ -111,25 +113,25 @@ XDL 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 Rust 默认支持[记录、枚举、组合函数、静态生成与方向接口](docs/syntax.md#rust-具名数据与参数化结构)。修改这些语义时按[第 52 阶段](docs/stage-52.md)复核源位置、类型身份、展开预算、缓存和实际端口。用 `cargo test --locked --test named_data --test pure_functions --test static_generate --test native_interfaces --test native_system` 短测。块 RAM 的主验证目标为 [HX1K-TQ144](docs/stage-52ram.md)。分别报告模型是否能执行、[原始引脚冷启动](docs/stage-52cold.md)、位流回放和[时序覆盖](docs/stage-52coverage.md)。
 
-Rust 默认启用[局部类型、定宽位操作与全积](docs/syntax.md)。使用[标准库索引](stdlib/README.md)查找组件，与用户库共用显式导入规则。硬件与软件常量来自同一张表时，分别用 `xdl expand --config` 生成，按[参数列规则](docs/stage-131-generation.md#从一张表生成硬件和软件常量)对两端执行 `--check`，修改展开器运行 `cargo test --locked --test generation_cli`。按表生成普通 XDL 时用[模板与拓扑](docs/stage-131-generation.md)或[记录与枚举工具](docs/stage-130-records.md)。变更时按实际层次保留原始输入、来源和端点。
+Rust 默认启用[局部类型、定宽位操作与全积](docs/syntax.md)。使用[标准库索引](stdlib/README.md)查找组件，与用户库共用显式导入规则。硬件与软件常量来自同一张表时，分别用 `xumi expand --config` 生成，按[参数列规则](docs/stage-131-generation.md#从一张表生成硬件和软件常量)对两端执行 `--check`，修改展开器运行 `cargo test --locked --test generation_cli`。按表生成普通 Xumi 时用[模板与拓扑](docs/stage-131-generation.md)或[记录与枚举工具](docs/stage-130-records.md)。变更时按实际层次保留原始输入、来源和端点。
 
-Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同钟父子直接异步复位](docs/stage-n1b1.md)、进程内增量构建、双格式 RTL、两级 RTLIL 直出、解释执行与 L0 主钟、接口预算检查。可选 [LLVM ORC](docs/stage-7d3.md) 支持[隐式沿存储](docs/stage-141-ram.md)和[显式多钟事件](docs/stage-141-events.md)。改动时运行 `cargo test --locked --features llvm-orc --test orc_events --test orc_memory --test orc_wide --test orc_width_source --test sim_expansion`。更改端口打包、求值或调度时按[宽算术、存储与异步 FIFO](docs/stage-143.md#用解包程序复验)分别检查高位、未知位、进位和失败恢复。读取 `OrcTrace` 用 `copy_outputs`，不能把打包片数当作端口数。默认与 ORC 构建若并行运行集成测试，必须分开 `--target-dir`，否则子进程可能启动另一版本的 `xdl`。Rust 支持[RAM、ROM、独立读写时钟与同步 FIFO](docs/storage.md#rust-存储与镜像)。Python 原型保留独立对照、跨域通道和二态本机仿真实验。按任务选读相关文档。
+Rust 支持[多时钟层次、事件桥和异步 FIFO](docs/stage-8c.md)、[同钟父子直接异步复位](docs/stage-n1b1.md)、进程内增量构建、双格式 RTL、两级 RTLIL 直出、解释执行与 L0 主钟、接口预算检查。可选 [LLVM ORC](docs/stage-7d3.md) 支持[隐式沿存储](docs/stage-141-ram.md)和[显式多钟事件](docs/stage-141-events.md)。改动时运行 `cargo test --locked --features llvm-orc --test orc_events --test orc_memory --test orc_wide --test orc_width_source --test sim_expansion`。更改端口打包、求值或调度时按[宽算术、存储与异步 FIFO](docs/stage-143.md#用解包程序复验)分别检查高位、未知位、进位和失败恢复。读取 `OrcTrace` 用 `copy_outputs`，不能把打包片数当作端口数。默认与 ORC 构建若并行运行集成测试，必须分开 `--target-dir`，否则子进程可能启动另一版本的 `xumi`。Rust 支持[RAM、ROM、独立读写时钟与同步 FIFO](docs/storage.md#rust-存储与镜像)。Python 原型保留独立对照、跨域通道和二态本机仿真实验。按任务选读相关文档。
 
 | 要做的事 | 从这里开始 |
 | --- | --- |
 | 推进 Rust 工具链或验收迁移 | 查[分阶段计划](docs/roadmap.md)和[合并验收](experiments/iteration/README.md)。直接验证本次候选二进制的产物，Python 参考结果单列 |
 | 推进多文件工程或优化调度 | 查[实施顺序](docs/roadmap.md#实施顺序与依赖)、[跨实例接线规则](docs/syntax.md#rust-跨实例接线)和[工程验收](docs/roadmap-review.md#工程验收条件)。区分端口双向依赖和实际组合环，保持原有握手延迟与逐实例状态 |
-| 复刻开源硬件或做系统联调 | 按[系统验收条件](docs/roadmap.md#首个可用版本的系统验收)查 [RISC-V SoC](docs/rv32-plan.md)和 [TPU 与卷积](docs/npu-plan.md)。先固定上游修订、许可、配置、输入和独立判据。按指令提交、协议事件或逐拍结果分别核对，区分上游行为与 XDL 扩展 |
+| 复刻开源硬件或做系统联调 | 按[系统验收条件](docs/roadmap.md#首个可用版本的系统验收)查 [RISC-V SoC](docs/rv32-plan.md)和 [TPU 与卷积](docs/npu-plan.md)。先固定上游修订、许可、配置、输入和独立判据。按指令提交、协议事件或逐拍结果分别核对，区分上游行为与 Xumi 扩展 |
 | 扩展工程规模或测试容量 | 按[五档规模计划](docs/scale-plan.md)分别记录展开实例、共享定义和状态。每条路径单列最大通过规模、首个失败与未执行项，受控拒绝只计入保护测试 |
-| 编写或修改[电路示例](examples/README.md) | 只用[现行语法](docs/syntax.md)，提供可用单个 `xdl` 运行的入口和独立预期。基础电路跑 `xdl project examples/xdl.toml --matrix`。复查[三种历史语法](docs/syntax-results.md)使用[原修订输入](experiments/example_history.py)，不能替代当前示例验收 |
-| 涉及边沿、锁存、使能、复位或跨域 | 按[时钟设计](docs/clocking.md)核对触发事件，使用[时钟样例](examples/clocks/level.xdl) |
+| 编写或修改[电路示例](examples/README.md) | 只用[现行语法](docs/syntax.md)，提供可用单个 `xumi` 运行的入口和独立预期。基础电路跑 `xumi project examples/xumi.toml --matrix`。复查[三种历史语法](docs/syntax-results.md)使用[原修订输入](experiments/example_history.py)，不能替代当前示例验收 |
+| 涉及边沿、锁存、使能、复位或跨域 | 按[时钟设计](docs/clocking.md)核对触发事件，使用[时钟样例](examples/clocks/level.xum) |
 | 修改存储器、队列或跨域协议 | 查[存储与跨域验收](docs/storage.md)。核对沿前交付、沿后状态、复位期间的在途项和实际综合端口 |
-| 编写时序约束、对接 STA | 按[时序设计](docs/timing.md)将 `@period(…)`、`timing` 和 `.xdlt` 归入同一 Timing IR。保留裸 `@域名`，不从注释读取约束。按[目标能力](docs/target-extensions.md)核对覆盖，缺少检查不能判定通过 |
+| 编写时序约束、对接 STA | 按[时序设计](docs/timing.md)将 `@period(…)`、`timing` 和 `.xumt` 归入同一 Timing IR。保留裸 `@域名`，不从注释读取约束。按[目标能力](docs/target-extensions.md)核对覆盖，缺少检查不能判定通过 |
 | 添加厂商原语或项目 IP | 查[原语包与模型边界](docs/primitives.md)。新增器件不能在核心分支硬编码，核对控制优先级、模拟视图和实际引脚 |
 | 修改硬件节点、图校验、RTL 或 JSON 输出 | 查[硬件 IR 与阶段验收](docs/ir.md)、[双 RTL 映射](docs/stage-rtl-map.md)和[四种输出对照](docs/stage-8a.md)。前端保留类型、原始名称和源位置，各目标的名称转义放在输出器中 |
 | 修改签名、约束、实例化或增量编译 | 查 [7a 实现与边界](docs/stage-7a.md)和[模块规则](docs/modules.md)。对照同一输入下的热构建与干净构建，核对 RTL、IR、诊断和失效范围 |
 | 从外部项目引入特性 | 先查[调研和设计取舍](docs/studies/README.md)里的来源、已知失效条件和验收用例 |
-| 把工程问题反馈给 XDL | 按[跨领域验证](docs/circuit-validation.md)选取对照，按[语言反馈清单](docs/language-feedback.md)补最小复现、判错方法和下一次决定的阶段。结论回链报告与提交 |
+| 把工程问题反馈给 Xumi | 按[跨领域验证](docs/circuit-validation.md)选取对照，按[语言反馈清单](docs/language-feedback.md)补最小复现、判错方法和下一次决定的阶段。结论回链报告与提交 |
 | 设计参数、类型、接口、时序或诊断 | [HDL 特性、历史问题与反例](docs/hdl-lessons.md)、[相近项目与已知风险](docs/related-projects.md) |
 | 选择 IR、实现后端、设计性能实验 | [无 Scala 的编译与仿真方案](docs/compiler-evaluation.md) |
 | 改进代理协作、测试分层或评估 AI 修复效率 | [五个项目的工程实践](docs/ai-engineering.md) |
@@ -168,7 +170,7 @@ docs(agents): require concise bullet points in commit bodies
 
 ## 修改语言或工具链时
 
-- **技能复验。** 入口控制在 2,000 字节内，细节放到按需参考。用本次构建执行 `sh .agents/skills/xdl/scripts/check-examples.sh target/release/xdl stdlib` 检查正文示例和八组工程，带 LLVM 的程序可在末尾追加 `orc`。脚本未覆盖的变更另用实际命令核对。编译器开发规则留在本文件，不要求电路作者加载。
+- **技能复验。** 入口控制在 2,000 字节内，细节放到按需参考。用本次构建执行 `sh .agents/skills/xumi/scripts/check-examples.sh target/release/xumi stdlib` 检查正文示例和八组工程，带 LLVM 的程序可在末尾追加 `orc`。脚本未覆盖的变更另用实际命令核对。编译器开发规则留在本文件，不要求电路作者加载。
 - 分清展开期常量、类型、硬件信号和有状态实例。检查参数边界、特化复用与状态隔离。让展开所读的外部输入可追踪。
 - 算术变更分别检查运算结果和连接时的位宽、符号、扩展、截断及溢出。时序变更明确时钟域、复位优先级、采样时刻、延迟、未初始化值和存储器冲突行为中受影响的部分。
 - 让错误能被一次定位。诊断提供稳定错误码、源区间、期望与实际值，展开错误附实例路径和关键参数。命令行失败返回非零状态，保留易解析的输出，避免只给后端栈或整段生成代码。
@@ -187,4 +189,4 @@ docs(agents): require concise bullet points in commit bodies
 
 ## Rust 构建与回归
 
-在仓库根运行 `cargo build --release --locked`，用 `target/release/xdl examples/adder/next.xdl -P W=65 --emit sv` 试编译。改 Rust 后先跑 `cargo fmt --check`、`cargo test --locked --all-targets`、`cargo clippy --locked --all-targets -- -D warnings`。用 `python3 -m experiments.stage5.check_extra --compiler target/release/xdl` 核对全部共同电路和嵌套位宽。带 `--only` 或 `--target` 的运行属于部分检查。
+在仓库根运行 `cargo build --release --locked`，用 `target/release/xumi examples/adder/next.xum -P W=65 --emit sv` 试编译。改 Rust 后先跑 `cargo fmt --check`、`cargo test --locked --all-targets`、`cargo clippy --locked --all-targets -- -D warnings`。用 `python3 -m experiments.stage5.check_extra --compiler target/release/xumi` 核对全部共同电路和嵌套位宽。带 `--only` 或 `--target` 的运行属于部分检查。

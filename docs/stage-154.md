@@ -3,17 +3,17 @@
 同一份 UP5K-SG48 网表可以在两个时钟域都报告频率，却少一条 RAM 写入约束或乘法器数据弧。用[显式目标包](../extensions/ice40/telemetry_native/package.toml)生成网表、布线、位流和两份数字回放后，再用同一程序读回任务凭据：
 
 ```bash
-x=target/release/xdl
+x=target/release/xumi
 "$x" coverage extensions/ice40/telemetry_native/coverage.toml \
-  --receipt "$work/41/task.json" --model-root "$XDL_ICE_ROOT/share/yosys/ice40" \
+  --receipt "$work/41/task.json" --model-root "$XUMI_ICE_ROOT/share/yosys/ice40" \
   --elaborate --iverilog "$(command -v iverilog)" --yosys "$(command -v yosys)"
 ```
 
-从零开始见[完整命令](../experiments/stage154/README.md#用一个任务交付网表位流与逐沿验证)。`xdl-coverage-v2` 只读[合同](../extensions/ice40/telemetry_native/coverage.toml)声明的产物，核对包锁里的合同、同一任务中每个产物的唯一摘要以及映射报告中的网表摘要。凭据要来自可信构建；不会运行凭据里的命令。原 [v1 合同](stage-135-coverage.md)仍按独立文件及凭据运行。
+从零开始见[完整命令](../experiments/stage154/README.md#用一个任务交付网表位流与逐沿验证)。`xumi-coverage-v2` 只读[合同](../extensions/ice40/telemetry_native/coverage.toml)声明的产物，核对包锁里的合同、同一任务中每个产物的唯一摘要以及映射报告中的网表摘要。凭据要来自可信构建；不会运行凭据里的命令。原 [v1 合同](stage-135-coverage.md)仍按独立文件及凭据运行。
 
 ## 两个域各看哪些路径
 
-[查表电路](../experiments/stage154/lookup.xdl)按使能推进地址；每次取一个 16 位旧字，下一沿把高、低字节的无符号全积送到输出。写使能另以稳定电平经两级同步进入观察域。任务选择的器件、打包名称、时钟脚、弧范围及模型入口都在扩展包内。主域和次域共用频率、边沿和寄存器规则，两个输出分别核销：
+[查表电路](../experiments/stage154/lookup.xum)按使能推进地址；每次取一个 16 位旧字，下一沿把高、低字节的无符号全积送到输出。写使能另以稳定电平经两级同步进入观察域。任务选择的器件、打包名称、时钟脚、弧范围及模型入口都在扩展包内。主域和次域共用频率、边沿和寄存器规则，两个输出分别核销：
 
 - `timing` 和 `timing.joint.secondary` 从实际输出反查 16 个乘积位和 1 个观察位。每个捕获脚都要有匹配的驱动和时钟事件。两域分别检查同域关键路径分段、总延迟和频率是否一致。
 - `joint.blocks` 将映射操作与硬块逐项配对，检查打包后保留的参数、RAM 初值及两个时钟脚。当前合同每种操作要求一个可归属的块。按实际接线和详细报告核对 50 个 RAM 引脚，其中读使能来自外部输入；另核对两种输入边沿共 100 条 SDF `SETUPHOLD` 记录、16 条读数据弧。记录中保持时间为零不表示已测得保持裕量。
@@ -32,7 +32,7 @@ x=target/release/xdl
 | 7 | 20,197 / +29,803 | 4,385 / +45,615 | `pair[5]` → `value[14]` |
 | 41 | 19,388 / +30,612 | 4,385 / +45,615 | `pair[1]` → `value[14]` |
 
-主域起点沿逻辑锥回到[第 13 行](../experiments/stage154/lookup.xdl#L13)的读口和第 12 行 RAM；捕获位直接指向第 10 行寄存器，第 16 行的乘法驱动它。观察域最差路径在两级同步器之间，对应[第 22 行](../experiments/stage154/lookup.xdl#L22)。删去乘法器 A_0→O_0、RAM RCLK→RDATA_15、写入负沿记录或跨域首级路径，各有一项缺失；交换 A_0 和 A_1 会定位到实际操作数。另将原语标为黑盒，模型展开检查拒绝。恢复原文件后重新核验并重建通过。
+主域起点沿逻辑锥回到[第 13 行](../experiments/stage154/lookup.xum#L13)的读口和第 12 行 RAM；捕获位直接指向第 10 行寄存器，第 16 行的乘法驱动它。观察域最差路径在两级同步器之间，对应[第 22 行](../experiments/stage154/lookup.xum#L22)。删去乘法器 A_0→O_0、RAM RCLK→RDATA_15、写入负沿记录或跨域首级路径，各有一项缺失；交换 A_0 和 A_1 会定位到实际操作数。另将原语标为黑盒，模型展开检查拒绝。恢复原文件后重新核验并重建通过。
 
 ## 对应物理问题要分开验
 

@@ -11,8 +11,8 @@ import sys
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
-import xdl_tools.project as trial
-from xdl_tools.project import ProjectError, digest, encoded
+import xumi_tools.project as trial
+from xumi_tools.project import ProjectError, digest, encoded
 from experiments.logical_project.__main__ import (
     ALL, FIXTURE, STEPS as ORIGINAL, edit, inspect, percentiles, require,
 )
@@ -40,10 +40,10 @@ def load_base(path):
 
 def change(root, name):
     if name in ("private", "undo_private"):
-        leaf = (FIXTURE / "lib/Leaf.xdl").read_text()
+        leaf = (FIXTURE / "lib/Leaf.xum").read_text()
         if name == "private":
             leaf = leaf.replace("a = a, b = b", "a = b, b = a")
-        (root / "lib/Leaf.xdl").write_text(leaf)
+        (root / "lib/Leaf.xum").write_text(leaf)
     else:
         edit(root, name)
 
@@ -67,7 +67,7 @@ def cache_files(cache):
 def run_round(base, compiler, index):
     with TemporaryDirectory() as temp:
         root = shutil.copytree(FIXTURE, Path(temp) / "workspace")
-        lock = root / "xdl.lock"
+        lock = root / "xumi.lock"
         results = {}
         for i, (name, misses, code) in enumerate(STEPS):
             change(root, name)
@@ -80,7 +80,7 @@ def run_round(base, compiler, index):
                 if code:
                     before = lock.read_bytes(), cache_files(cache) if cache else {}
                 module = base if version == "base" else trial
-                values[mode], sample[mode + "_us"] = measured(module, root / "xdl.toml", compiler, cache)
+                values[mode], sample[mode + "_us"] = measured(module, root / "xumi.toml", compiler, cache)
                 locks[mode] = lock.read_bytes()
                 if code:
                     require(before == (locks[mode], cache_files(cache) if cache else {}),
@@ -172,7 +172,7 @@ def run(compiler, rounds):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--rounds", type=int, default=20)
     parser.add_argument("--json", type=Path, required=True)
     args = parser.parse_args()

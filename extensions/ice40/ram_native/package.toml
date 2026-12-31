@@ -8,7 +8,7 @@ audit = "audit.sv"
 timing = "timing.sv"
 
 [[tasks.map.steps]]
-tool = "xdl"
+tool = "xumi"
 args = [
     "mapping", "${input.source}", "--image", "DATA=${input.image}",
     "--target", "${file.profile}", "--require", "ram",

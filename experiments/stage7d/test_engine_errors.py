@@ -14,7 +14,7 @@ class FirstErrorTest(unittest.TestCase):
     def test_earliest_failure_on_both_front_ends(self):
         rows = [dict(inputs={"rst": 1}, expect={"q": 0}),
                 dict(inputs={"rst": 0}, before={"q": 0}, expect={"q": 1})]
-        at = errors.span("top.xdl", 8, 11, "count")
+        at = errors.span("top.xum", 8, 11, "count")
         raw, prefix, expected, detail = errors.fault(rows, errors.observations(rows), 2,
                                                      "q", at, "Counter", {})
         self.assertTrue(raw.endswith(b'{\n'))
@@ -23,7 +23,7 @@ class FirstErrorTest(unittest.TestCase):
         message = detail + "{}"
         diag = expected | dict(message=message)
         reply = dict(version=1, ok=False, trace=[json.loads(prefix)], diagnostic=diag)
-        err = f"top.xdl:8:11: E_MISMATCH: {message} (end column 16)\n".encode()
+        err = f"top.xum:8:11: E_MISMATCH: {message} (end column 16)\n".encode()
         cli = CompletedProcess([], 1, prefix, err)
         errors.check_failure(reply, cli, expected, prefix, detail)
         for mutation in (dict(trace=[]), dict(trace=reply["trace"]*2),
@@ -39,13 +39,13 @@ class FirstErrorTest(unittest.TestCase):
                 errors.check_failure(reply, result, expected, prefix, detail)
 
     def test_engine_failure_cannot_hide_behind_an_interpreter_success(self):
-        primary = errors.span("top.xdl", 1, 8, "Counter")
+        primary = errors.span("top.xum", 1, 8, "Counter")
         diag = dict(code="E_TARGET", event=None, instance="Counter", params={},
                     primary=primary, secondary=None)
         for name in ("ORC", "interpreter"):
             message = errors.EDGE.replace("ORC", name)
             reply = dict(version=1, ok=False, trace=[], diagnostic=diag | dict(message=message))
-            err = f"top.xdl:1:8: E_TARGET: {message} (end column 15)\n".encode()
+            err = f"top.xum:1:8: E_TARGET: {message} (end column 15)\n".encode()
             result = CompletedProcess([], 1, b"", err)
             if name == "ORC":
                 errors.check_failure(reply, result, diag, b"", errors.EDGE)
@@ -53,7 +53,7 @@ class FirstErrorTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     errors.check_failure(reply, result, diag, b"", errors.EDGE)
 
-        run = errors.Run(Path("xdl"), None, Path("."), ["top.xdl"], {})
+        run = errors.Run(Path("xumi"), None, Path("."), ["top.xum"], {})
         for engine, reused in (("interpreter", True), ("orc", False)):
             end = json.loads(errors.complete([], engine, "sim"))
             reply = dict(version=1, ok=True, trace=[end], rebuilt=[], plan_reused=reused)

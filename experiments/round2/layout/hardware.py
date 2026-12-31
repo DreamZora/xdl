@@ -53,7 +53,7 @@ def check_gates(module, memories, initial):
             q.add(bit)
     for name, m in memories.items():
         for i in range(m["depth"]):
-            wire = module["netnames"][f"xdl${name}${i}"]
+            wire = module["netnames"][f"xumi${name}${i}"]
             word = set(wire["bits"])
             image = None if initial is None else f"{initial[i]:0{m['width']}b}"
             if (len(word) != m["width"] or not word <= q

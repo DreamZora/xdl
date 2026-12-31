@@ -38,7 +38,7 @@ def interface(task, width, ir):
 
 def invoke(compiler, work, width, *args, stdin=None):
     params = [] if width == 8 else ["-P", f"W={width}"]
-    return subprocess.run([str(compiler.resolve()), "input.xdl", *params, *args], cwd=work,
+    return subprocess.run([str(compiler.resolve()), "input.xum", *params, *args], cwd=work,
                           input=stdin, env={"PATH": ""}, capture_output=True, text=True, timeout=15)
 
 
@@ -57,7 +57,7 @@ def grade(task, source, flow, compiler=None):
     try:
         with TemporaryDirectory() as tmp:
             work = Path(tmp)
-            path = work / "input.xdl"
+            path = work / "input.xum"
             path.write_text(source)
             designs = {}
             for width in WIDTHS:
@@ -71,7 +71,7 @@ def grade(task, source, flow, compiler=None):
                 else:
                     p = invoke(compiler, work, width, "--emit", "ir")
                     if p.returncode or p.stderr:
-                        diagnostic = re.match(r"input\.xdl:\d+:\d+: E_\w+:", p.stderr)
+                        diagnostic = re.match(r"input\.xum:\d+:\d+: E_\w+:", p.stderr)
                         status = "compile" if p.returncode == 1 and diagnostic else "tool_error"
                         return result(status, p.stderr.strip())
                     ir = json.loads(p.stdout)
@@ -86,7 +86,7 @@ def grade(task, source, flow, compiler=None):
                     case = Case(path, contract(task, width)[0], {"W": width}, stimuli)
                     p = invoke(compiler, work, width, "--sim", "-", stdin=vectors_text(case))
                     if p.returncode or p.stderr:
-                        mismatch = re.match(r"input\.xdl:\d+:\d+: E_MISMATCH: sample \d+ ", p.stderr)
+                        mismatch = re.match(r"input\.xum:\d+:\d+: E_MISMATCH: sample \d+ ", p.stderr)
                         status = "behavior" if p.returncode == 1 and mismatch else "tool_error"
                         return result(status, p.stderr.strip())
                     verify_trace(case, p.stdout)
@@ -108,7 +108,7 @@ def replay(folder, flow, compiler):
     for task in TASKS:
         attempts = []
         for n in (1, 2):
-            path = folder / f"{task}.{n}.xdl"
+            path = folder / f"{task}.{n}.xum"
             source = path.read_text() if path.is_file() else None
             attempts.append(grade(task, source, flow, compiler))
             if attempts[-1]["status"] not in RETRY:
@@ -122,12 +122,12 @@ def replay(folder, flow, compiler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--flow", choices=("rtl", "sim"), required=True)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--task", choices=TASKS)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--prompt", action="store_true")
     mode.add_argument("--file", type=Path)
-    mode.add_argument("--answers", type=Path, help="directory containing TASK.1.xdl and TASK.2.xdl")
+    mode.add_argument("--answers", type=Path, help="directory containing TASK.1.xum and TASK.2.xum")
     args = parser.parse_args()
     if bool(args.task) != bool(args.prompt or args.file):
         parser.error("use --task with either --prompt or --file")

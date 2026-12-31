@@ -125,5 +125,5 @@ def case(w, d):
         require(stats['out_of_order'] > 0, stats)
     if d < 1 << tag_width:
         require(stats['spare'] > 0, stats)
-    return Case(f'readback-{w}-{d}', 'readback', (HERE / 'readback.xdl').read_text(),
+    return Case(f'readback-{w}-{d}', 'readback', (HERE / 'readback.xum').read_text(),
                 inputs, outputs, dict(W=w, D=d), rows, dict(stats))

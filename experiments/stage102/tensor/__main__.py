@@ -41,7 +41,7 @@ def replay(compiler, suite):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--suite", choices=("small", "hardware", "n5", "all"), default="all")
     opts = parser.parse_args()
     print(json.dumps(replay(str(opts.compiler.resolve()), opts.suite), indent=2, sort_keys=True))

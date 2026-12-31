@@ -15,7 +15,7 @@ from ..stage7d.interactive import percentiles
 from ..stage7d.long_session import apply, encode
 from .__main__ import SOURCE, vectors
 
-TOP, LEAF = "Pipeline.xdl", "Stage.xdl"
+TOP, LEAF = "Pipeline.xum", "Stage.xum"
 BOTH = {"Pipeline", "Stage"}
 BUILD = dict(version=1, top=TOP, libs=[LEAF])
 EVENTS = BUILD | dict(events="events.jsonl")

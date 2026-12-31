@@ -1,5 +1,5 @@
 {
-  "format":"xdl-replay-v1",
+  "format":"xumi-replay-v1",
   "top":"Ram",
   "inputs":{"clk":1,"rst":1,"re":1,"raddr":8,"we":1,"waddr":8,"wdata":16,"mask":16},
   "outputs":{"q":16,"delayed":16},

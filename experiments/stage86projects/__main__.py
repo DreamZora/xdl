@@ -7,8 +7,8 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
-from xdl_tools.project import build, digest, encoded, ProjectError, resolve
+from xumi_tools.coverage import require
+from xumi_tools.project import build, digest, encoded, ProjectError, resolve
 from . import HERE, IMAGE, LEAF, WORKSPACE, oracle
 from .rtl import replay
 
@@ -38,7 +38,7 @@ def edits(root):
     for name, path, before, after, options in (
         ("strict", LEAF, ">= limit", "> limit", dict(strict=True)),
         ("image", IMAGE, "20\n", "21\n", dict(image=True)),
-        ("budget", "budget.xdlt", "max 2ns", "max 3ns", {}),
+        ("budget", "budget.xumt", "max 2ns", "max 3ns", {}),
         ("error", LEAF, ">= limit", ">= missing", {}),
     ):
         file = root/path
@@ -51,7 +51,7 @@ def edits(root):
     old = root/"events/lib/stream"
     new = root/"events/extra/stream"
     old.rename(new)
-    cell = new/"Buffer.xdl"
+    cell = new/"Buffer.xum"
     code = cell.read_text()
     cell.write_text(code.replace("? data_in : saved", "? (data_in ^ 1) : saved"))
     yield "relocate", dict(invert=True)
@@ -61,12 +61,12 @@ def edits(root):
 
 
 def rejection(root, exe, cache, code, *, update=False):
-    lock = root/"xdl.lock"
+    lock = root/"xumi.lock"
     original = lock.read_bytes()
     pair = []
     for location in (cache, None):
         try:
-            build(root/"xdl.toml", exe, cache=location, locked=not update, write_lock=update)
+            build(root/"xumi.toml", exe, cache=location, locked=not update, write_lock=update)
         except ProjectError as exc:
             require(exc.code == code, (exc, code))
             pair.append((str(exc), exc.context))
@@ -78,7 +78,7 @@ def rejection(root, exe, cache, code, *, update=False):
 
 
 def build_pair(root, exe, cache, update):
-    manifest = root/"xdl.toml"
+    manifest = root/"xumi.toml"
     hot = build(manifest, exe, cache=cache, write_lock=update, locked=not update)
     cold = build(manifest, exe, locked=True)
     states = {k: u.pop("state") for k, u in hot.report["units"].items()}
@@ -91,7 +91,7 @@ def build_pair(root, exe, cache, update):
 
 
 def session_request(root, exe):
-    unit = resolve(root/"xdl.toml", compiler=exe)
+    unit = resolve(root/"xumi.toml", compiler=exe)
     return dict(version=1, top=unit.relative(unit.source), libraries=unit.library_paths(),
                 libs=[unit.relative(f) for f in unit.libs], images=unit.image_paths(),
                 timing=[unit.relative(f) for f in unit.timing],
@@ -122,8 +122,8 @@ def check_reply(name, reply, project, rows):
     graph = {r["key"]: r["path"] for r in artifacts["source-graph"]["bindings"]}
     slot = "extra" if name == "relocate" else "lib"
     require(graph == project.report["libraries"] == {
-        "signal.level": "measure/lib/signal/level.xdl",
-        "stream.slot": f"events/{slot}/stream/slot.xdl"}, graph)
+        "signal.level": "measure/lib/signal/level.xum",
+        "stream.slot": f"events/{slot}/stream/slot.xum"}, graph)
     timing = artifacts["timing"]
     limits = {row["port"]: row["max_ns"] for row in timing["io_budgets"]}
     require(not timing["unconstrained_io"] and timing["sta"] == "not_run"
@@ -141,7 +141,7 @@ def run(exe, ivl):
     with TemporaryDirectory(prefix="capture ") as tmp:
         root = shutil.copytree(WORKSPACE, Path(tmp)/"project")
         cache = Path(tmp)/"cache"
-        lock = root/"xdl.lock"
+        lock = root/"xumi.lock"
         original = lock.read_bytes()
         history, failure = {}, {}
         command = [exe, "--session-v1"]
@@ -184,11 +184,11 @@ def run(exe, ivl):
             require(live.wait(timeout=10) == 1 and not live.stderr.read(), "V1 exit")
         extra = root/"measure/extra/signal"
         extra.mkdir()
-        duplicate = extra/"level.xdl"
-        duplicate.write_bytes((root/"measure/lib/signal/level.xdl").read_bytes())
+        duplicate = extra/"level.xum"
+        duplicate.write_bytes((root/"measure/lib/signal/level.xum").read_bytes())
         rejection(root, exe, cache, "E_LIBRARY")
         duplicate.unlink()
-        unit = root/"events/xdl.toml"
+        unit = root/"events/xumi.toml"
         previous = unit.read_text()
         unit.write_text(previous.replace('["lib", "extra"]', '["extra"]'))
         rejection(root, exe, cache, "E_IMPORT")

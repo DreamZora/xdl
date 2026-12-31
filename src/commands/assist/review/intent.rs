@@ -67,7 +67,7 @@ impl Spec {
             let path = dir.join(file);
             let text = std::fs::read_to_string(&path)
                 .map_err(|e| error("E_IO", format!("{}: {e}", path.display())))?;
-            let report = xdl::strict_json(&text).map_err(invalid)?;
+            let report = xumi::strict_json(&text).map_err(invalid)?;
             identity["mutations"] = json!(digest(&text));
             policy.pin_detectors(&report, limits, identity)?;
         }
@@ -105,8 +105,8 @@ impl Policy {
         identity: &Value,
     ) -> Result<(), Value> {
         let data = Campaign::deserialize(report).map_err(invalid)?;
-        if data.format != "xdl-mutants-v1" || data.mutants.is_empty() {
-            return Err(invalid("expected an xdl-mutants-v1 campaign with mutants"));
+        if data.format != "xumi-mutants-v1" || data.mutants.is_empty() {
+            return Err(invalid("expected an xumi-mutants-v1 campaign with mutants"));
         }
         for (name, m) in data.mutants {
             match m.status.as_str() {

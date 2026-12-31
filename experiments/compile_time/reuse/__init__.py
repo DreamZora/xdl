@@ -5,10 +5,10 @@ from shutil import copyfile, copytree
 HERE = Path(__file__).resolve().parent
 POINTS = ((8, 12, 4), (7, 10, 4), (1, 1, 1), (6, 15, 3))
 VARIANTS = ("explicit", "owner", "local", "module")
-TOP = "observer.xdl"
-TIMER = "lib/blocks/timer.xdl"
-DECODER = "lib/blocks/decoder.xdl"
-BOUND = "common/blocks/bound.xdl"
+TOP = "observer.xum"
+TIMER = "lib/blocks/timer.xum"
+DECODER = "lib/blocks/decoder.xum"
+BOUND = "common/blocks/bound.xum"
 
 
 def stage(work, kind):

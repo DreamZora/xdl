@@ -1,10 +1,10 @@
 //! A common external reset reaches distinct state slots through renamed ports.
 use serde_json::json;
 use std::collections::BTreeMap;
-use xdl::{project::Project, sim::Values};
+use xumi::{project::Project, sim::Values};
 
-const TOP: &str = include_str!("../examples/async_hierarchy/Pipeline.xdl");
-const STAGE: &str = include_str!("../examples/async_hierarchy/Stage.xdl");
+const TOP: &str = include_str!("../examples/async_hierarchy/Pipeline.xum");
+const STAGE: &str = include_str!("../examples/async_hierarchy/Stage.xum");
 
 fn sources(top: &str, stage: &str) -> BTreeMap<String, String> {
     BTreeMap::from([

@@ -12,14 +12,14 @@ pub(crate) use query::Options;
 use serde_json::{json, Value};
 use std::fmt::Write;
 use std::process::ExitCode;
-use xdl::project::Build;
+use xumi::project::Build;
 
-const HELP: &str = "Usage: xdl trace TOP.xdl|IR.json [design options] [--netmap MAP.json]
+const HELP: &str = "Usage: xumi trace TOP.xum|IR.json [design options] [--netmap MAP.json]
        (--path [Top.instance.]SIGNAL --sample N [--phase before|after]
          [--expected WORD --actual WORD] | --mismatch FILE)
        [--edge rising|falling] [--bit N] [--direction upstream|downstream]
        [--history 0..32] [--limit 1..4096] [--json]
-       xdl trace TOP.xdl [design options] (--sim VECTORS | --events EVENTS)
+       xumi trace TOP.xum [design options] (--sim VECTORS | --events EVENTS)
        (--path SIGNAL --sample N [--phase before|after] | --mismatch FILE)
        [--reference WRITES.json] [--history 0..32] [--bit N] [--limit 1..4096] [--json]
 With stimuli, replay through sample or event N and inspect selected upstream data.
@@ -28,7 +28,7 @@ Otherwise trace static candidates. Samples start at 1; bits at 0.
 WORD is an unsigned integer, 0b...x pattern or {\"value\":N,\"known\":MASK}.
 --mismatch reads E_MISMATCH or the first difference in an assist --compact report.
 Use source input to verify a saved netmap against the full build. Exported IR can
-only check shared structural fields. Use xdl assist --events for explicit clocks.";
+only check shared structural fields. Use xumi assist --events for explicit clocks.";
 
 fn integer(n: &BigUint) -> Value {
     Value::Number(n.to_string().parse().expect("unsigned decimal"))
@@ -86,7 +86,7 @@ fn mismatch(input: &str, mode: Option<bool>) -> Result<Mismatch, String> {
         let diag = data.get("diagnostic").unwrap_or(&data);
         let first = if diag["code"] == "E_MISMATCH" {
             &diag["event"]
-        } else if data["format"] == "xdl-assist-v1" {
+        } else if data["format"] == "xumi-assist-v1" {
             &data["review"]["context"]["first"]
         } else {
             return Err(ERR.into());
@@ -274,8 +274,8 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
     options.actual = actual.as_ref();
     options.direction = &direction;
     if let Some((events, input)) = stimulus {
-        if !file.ends_with(".xdl") || map.is_some() {
-            return Err("measured trace requires a .xdl source without --netmap".into());
+        if !file.ends_with(".xum") || map.is_some() {
+            return Err("measured trace requires a .xum source without --netmap".into());
         }
         let measured = dynamic::Stimulus {
             events,
@@ -300,7 +300,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
     let raw = map.as_deref().map(read_source).transpose()?;
     let saved = raw
         .as_deref()
-        .map(xdl::SavedMap::parse)
+        .map(xumi::SavedMap::parse)
         .transpose()
         .map_err(|e| format!("E_STALE_MAP: {e}"))?;
     let netmap: Option<Value> = raw
@@ -308,11 +308,11 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
         .map(serde_json::from_str)
         .transpose()
         .map_err(|e| format!("E_STALE_MAP: {e}"))?;
-    let result = if file.ends_with(".xdl") {
+    let result = if file.ends_with(".xum") {
         let build = design.elaborate(file)?;
         if let (Some(saved), Some(map)) = (saved, &netmap) {
             if !saved.direct() {
-                return Err("E_STALE_MAP: expected xdl-netmap-v1".into());
+                return Err("E_STALE_MAP: expected xumi-netmap-v1".into());
             }
             saved
                 .verify(&build, map["options"]["source_comments"] == true, false)
@@ -326,7 +326,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
         }
     } else {
         if has_options {
-            return Err("design options require a .xdl source".into());
+            return Err("design options require a .xum source".into());
         }
         let ir =
             serde_json::from_str(&read_source(&file)?).map_err(|e| format!("{file}: E_IR: {e}"))?;

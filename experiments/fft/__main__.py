@@ -23,7 +23,7 @@ def main():
         parser.error("use positive jobs, a separate output, and full replay for --compare")
     rows, details = fft.suite()
     case = interface(fft, rows)
-    tools = dict(xdl=version(compiler, "--version"))
+    tools = dict(xumi=version(compiler, "--version"))
     if not args.quick:
         tools.update(yosys=version("yosys", "-V"), iverilog=version("iverilog", "-V"))
     report = dict(samples=len(rows), details=details, seed=fft.SEED,

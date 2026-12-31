@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.holdout import submitted
 from experiments.stage7a.runner import invoke, success
 from experiments.stage8c.structure import require
 from .check import HERE, hardware, simulate, stopped
@@ -41,7 +42,7 @@ def instances(work, cmd, namespace, depth, width):
 
 
 def defects(work, cmd, rows, engines, synth):
-    source = work / 'desk.xdl'
+    source = work / 'desk.xum'
     good = source.read_text()
     other = good.replace('    sync rising', '    struct Other { dest: uint[3], serial: uint[8] }\n    sync rising')
     source.write_text(other.replace('unpack(Ticket, label_r)', 'unpack(Other, label_r)'))
@@ -65,14 +66,14 @@ def defects(work, cmd, rows, engines, synth):
 
 
 def check(work, compiler, lib, namespace, arm, depth, upgrade, synth, engines):
-    folder = HERE / 'submissions' / arm / '1' if upgrade else HERE / arm
-    source = (folder / 'desk.xdl').read_text()
-    cmd = [compiler, 'desk.xdl', '-P', f'D={depth}']
+    folder = submitted(HERE / 'submissions') / arm / '1' if upgrade else HERE / arm
+    source = (folder / 'desk.xum').read_text()
+    cmd = [compiler, 'desk.xum', '-P', f'D={depth}']
     if arm == 'typed':
         if namespace == 'std$stream':
             source = source.replace('import trial.queue', 'import std.stream as queue')
         cmd += ['--library-root', lib]
-    (work / 'desk.xdl').write_text(source)
+    (work / 'desk.xum').write_text(source)
     width = 13 if upgrade else 11
     rows, counts = trajectory(depth, upgrade=upgrade)
     result = dict(arm=arm, width=width, depth=depth, steps=len(rows), counts=counts)

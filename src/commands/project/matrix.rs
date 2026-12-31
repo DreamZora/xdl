@@ -3,7 +3,7 @@
 //! run, but hardware comparisons always refer to the first configuration.
 use super::*;
 
-const HISTORY: &str = "xdl-matrix-history-v1";
+const HISTORY: &str = "xumi-matrix-history-v1";
 
 fn history(path: Option<&Path>) -> Result<Value> {
     let Some(path) = path else {
@@ -72,7 +72,7 @@ pub(super) fn run(manifest: &manifest::Root, opts: &Options) -> Result<Value> {
     let path = opts.cache.as_ref().map(|dir| dir.join("matrix.json"));
     let old = history(path.as_deref())?;
     let mut saved = json!({"format":HISTORY,"configs":{}});
-    let mut result = json!({"format":"xdl-matrix-v1","baseline":names[0],"order":names,"configs":{},"status":"passed"});
+    let mut result = json!({"format":"xumi-matrix-v1","baseline":names[0],"order":names,"configs":{},"status":"passed"});
     let mut seen = BTreeMap::new();
     let mut previous = Value::Null;
     for (i, &name) in names.iter().enumerate() {

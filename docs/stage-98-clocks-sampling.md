@@ -1,11 +1,11 @@
 # 第 98 阶段　采样沿、锁存关闭与单域复位
 
-**短脉冲需要握手。** 在[双域电平同步](../examples/clocks/level.xdl)中，第 24 个事件把源寄存器写成 1，第 27 个事件恢复为 0。目的时钟在这段时间没有下降沿。即使恢复后再过两次下降沿，第 31 个事件的 `seen_out` 仍是 0。把要求改成必须交付这个脉冲，就会收到 `E_MISMATCH`，定位到第 17 行的 `sampled`。相同输入下，第 34 个事件起保持的电平在第 38 个事件到达。需要逐次交付时，可按[事件桥](../examples/storage/event.xdl)的就绪信号保持请求直至接受。
+**短脉冲需要握手。** 在[双域电平同步](../examples/clocks/level.xum)中，第 24 个事件把源寄存器写成 1，第 27 个事件恢复为 0。目的时钟在这段时间没有下降沿。即使恢复后再过两次下降沿，第 31 个事件的 `seen_out` 仍是 0。把要求改成必须交付这个脉冲，就会收到 `E_MISMATCH`，定位到第 17 行的 `sampled`。相同输入下，第 34 个事件起保持的电平在第 38 个事件到达。需要逐次交付时，可按[事件桥](../examples/storage/event.xum)的就绪信号保持请求直至接受。
 
 用单个编译器重放[脉冲丢失反例](measurements/stage-98/clocks/sampling/pulse.json)，返回 `reproduced: true` 表示复现了预期的失败。
 
 ```sh
-target/release/xdl --replay-bundle docs/measurements/stage-98/clocks/sampling/pulse.json
+target/release/xumi --replay-bundle docs/measurements/stage-98/clocks/sampling/pulse.json
 ```
 
 ## 哪些变化会被检出
@@ -14,8 +14,8 @@ target/release/xdl --replay-bundle docs/measurements/stage-98/clocks/sampling/pu
 
 | 基线 | 每个电路事件数 | 反例的首次差异 |
 | --- | ---: | --- |
-| [上升沿](../examples/clocks/rising.xdl)、[下降沿](../examples/clocks/falling.xdl) | 264 | 调换极性后第 2 个事件未能采样复位，期望 0、实际未知。忽略使能后第 6 个事件错误清零 |
-| [高电平](../examples/clocks/high.xdl)、[低电平](../examples/clocks/low.xdl)锁存 | 102 | 极性反转第 1 个事件就把未知值写成 0。数据取反第 2 个事件出错。若误以为关门瞬间还能采到新数据 1，第 20、18 个事件分别观察到保持的 0 |
+| [上升沿](../examples/clocks/rising.xum)、[下降沿](../examples/clocks/falling.xum) | 264 | 调换极性后第 2 个事件未能采样复位，期望 0、实际未知。忽略使能后第 6 个事件错误清零 |
+| [高电平](../examples/clocks/high.xum)、[低电平](../examples/clocks/low.xum)锁存 | 102 | 极性反转第 1 个事件就把未知值写成 0。数据取反第 2 个事件出错。若误以为关门瞬间还能采到新数据 1，第 20、18 个事件分别观察到保持的 0 |
 | [电平同步](../examples/clocks/level.jsonl) | 59 | 源同步复位改成异步时第 1 个事件提前清零。目的撤销复位后取消同步释放，第 10 个事件提前看到 1。改用上升沿，第 14 个事件仍为 0。要求短脉冲必达，第 31 个事件失败 |
 
 单沿寄存器分别枚举 64 种状态与输入转移。锁存器分别枚举 32 种初始状态和两次门控、数据组合。用真实引脚建立前态，含保持、使能和复位竞争。门控关闭与数据改变放在同一事件，电平透明期也包含只变数据的事件。
@@ -29,7 +29,7 @@ target/release/xdl --replay-bundle docs/measurements/stage-98/clocks/sampling/pu
 [采集程序](../experiments/stage98/clocks/sampling/__main__.py)提交于 `fb0d38ac`。本次使用开发版 Rust 程序、Icarus 12.0、Yosys 0.52。先构建默认 release 并将外部工具加入 PATH，再从仓库根运行。程序默认把错误包写到 `target/stage98/sampling/`。
 
 ```sh
-python3 -m experiments.stage98.clocks.sampling --compiler target/release/xdl > target/sampling.json
+python3 -m experiments.stage98.clocks.sampling --compiler target/release/xumi > target/sampling.json
 diff -u docs/measurements/stage-98/clocks/sampling/results.json target/sampling.json
 ```
 

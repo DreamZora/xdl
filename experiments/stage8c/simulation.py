@@ -16,37 +16,37 @@ RELAY = Design("Relay", 8, 4)
 # Source substitutions are tied to one file and must each apply exactly once.
 # Freeze the first observable difference, including its values, for all paths.
 FAULTS = {
-    "skip_hold": (EVENT, "event.xdl", "accept link(ready_out)", "accept link(1)",
+    "skip_hold": (EVENT, "event.xum", "accept link(ready_out)", "accept link(1)",
                   (88, "valid_out", 1, 0)),
-    "bad_bit": (FIFO, "async_fifo.xdl", "valid_in, data_in", "valid_in, data_in ^ 1",
+    "bad_bit": (FIFO, "async_fifo.xum", "valid_in, data_in", "valid_in, data_in ^ 1",
                 (62, "data_out", 186, 187)),
-    "frozen_parent": (TWINS, "Twins.xdl", "next prev_word = source.value", "next prev_word = prev_word",
+    "frozen_parent": (TWINS, "Twins.xum", "next prev_word = source.value", "next prev_word = prev_word",
                       (15, "prior", 1, 0)),
-    "delayed_sum": (RELAY, "Consumer.xdl", "sum +% value", "sum +% last_word",
+    "delayed_sum": (RELAY, "Consumer.xum", "sum +% value", "sum +% last_word",
                     (65, "total", 1, 0)),
 }
 
 INVALID = {
-    "same_clock": (EVENT, "event.xdl", "E_CHANNEL", ("falling(clk_dst)", "falling(clk_src)")),
-    "same_domain": (EVENT, "event.xdl", "E_CHANNEL", ("to dst", "to src")),
-    "missing_send": (EVENT, "event.xdl", "E_CHANNEL", ("send link(valid_in)", "")),
-    "split_reset": (EVENT, "event.xdl", "E_CHANNEL",
+    "same_clock": (EVENT, "event.xum", "E_CHANNEL", ("falling(clk_dst)", "falling(clk_src)")),
+    "same_domain": (EVENT, "event.xum", "E_CHANNEL", ("to dst", "to src")),
+    "missing_send": (EVENT, "event.xum", "E_CHANNEL", ("send link(valid_in)", "")),
+    "split_reset": (EVENT, "event.xum", "E_CHANNEL",
                     ("in rst_n: reset", "in rst_n: reset, in other: reset"),
                     ("falling(clk_dst) reset async_sync low(rst_n)", "falling(clk_dst) reset async_sync low(other)")),
-    "reset_mode": (EVENT, "event.xdl", "E_RESET",
+    "reset_mode": (EVENT, "event.xum", "E_RESET",
                    ("falling(clk_dst) reset async_sync", "falling(clk_dst) reset sync")),
-    "wrong_owner": (EVENT, "event.xdl", "E_CDC", ("link.ready", "link.valid")),
-    "wrong_accept": (EVENT, "event.xdl", "E_CDC", ("accept link(ready_out)", "accept link(valid_in)")),
-    "bypass": (FIFO, "async_fifo.xdl", "E_CDC", ("link.data", "data_in")),
-    "payload": (FIFO, "async_fifo.xdl", "E_TYPE", ("valid_in, data_in", "valid_in, valid_in")),
-    "too_shallow": (FIFO, "async_fifo.xdl", "E_CHANNEL", ("W, D", "W, 1")),
-    "non_power": (FIFO, "async_fifo.xdl", "E_CHANNEL", ("W, D", "W, 3")),
-    "child_clock": (TWINS, "Twins.xdl", "E_CLOCK", ("c = clk_src", "c = clk_dst")),
-    "child_reset": (TWINS, "Producer.xdl", "E_RESET", ("low(clear_n)", "high(clear_n)")),
-    "reserved": (TWINS, "Producer.xdl", "E_NAME", ("reg ordinal", "reg send")),
-    "fifo_clock": (RELAY, "Relay.xdl", "E_CLOCK", ("clk_dst = clk_dst", "clk_dst = clk_src")),
-    "fifo_input": (RELAY, "Relay.xdl", "E_CDC", ("data_in = source.value", "data_in = sink.total")),
-    "fifo_ready": (RELAY, "Relay.xdl", "E_CDC", ("ready_out = sink.take", "ready_out = source.offer")),
+    "wrong_owner": (EVENT, "event.xum", "E_CDC", ("link.ready", "link.valid")),
+    "wrong_accept": (EVENT, "event.xum", "E_CDC", ("accept link(ready_out)", "accept link(valid_in)")),
+    "bypass": (FIFO, "async_fifo.xum", "E_CDC", ("link.data", "data_in")),
+    "payload": (FIFO, "async_fifo.xum", "E_TYPE", ("valid_in, data_in", "valid_in, valid_in")),
+    "too_shallow": (FIFO, "async_fifo.xum", "E_CHANNEL", ("W, D", "W, 1")),
+    "non_power": (FIFO, "async_fifo.xum", "E_CHANNEL", ("W, D", "W, 3")),
+    "child_clock": (TWINS, "Twins.xum", "E_CLOCK", ("c = clk_src", "c = clk_dst")),
+    "child_reset": (TWINS, "Producer.xum", "E_RESET", ("low(clear_n)", "high(clear_n)")),
+    "reserved": (TWINS, "Producer.xum", "E_NAME", ("reg ordinal", "reg send")),
+    "fifo_clock": (RELAY, "Relay.xum", "E_CLOCK", ("clk_dst = clk_dst", "clk_dst = clk_src")),
+    "fifo_input": (RELAY, "Relay.xum", "E_CDC", ("data_in = source.value", "data_in = sink.total")),
+    "fifo_ready": (RELAY, "Relay.xum", "E_CDC", ("ready_out = sink.take", "ready_out = source.offer")),
 }
 
 
@@ -70,7 +70,7 @@ def project(work, compiler, design, filename=None, *edits):
 
 def refusal(result, code):
     if result.returncode != 1 or result.stdout or not re.match(
-            rf"[\w.]+\.xdl:\d+:\d+: {code}: ", result.stderr):
+            rf"[\w.]+\.xum:\d+:\d+: {code}: ", result.stderr):
         raise ValueError(f"expected {code}, got {result.returncode}, {result.stderr[:300]}")
     return result.stderr.splitlines()[0]
 

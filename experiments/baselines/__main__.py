@@ -16,7 +16,7 @@ def main():
     cli.add_argument("name", choices=("fir", "cordic", "fixed", "rle"))
     cli.add_argument("--compiler", required=True, type=Path)
     cli.add_argument("--orc", type=Path, help="also require ORC on the specified LLVM build")
-    cli.add_argument("--quick", action="store_true", help="only run the requested XDL engines")
+    cli.add_argument("--quick", action="store_true", help="only run the requested Xumi engines")
     cli.add_argument("--jobs", type=int, default=1, help="parallel independent temporary projects")
     cli.add_argument("--json", type=Path)
     args = cli.parse_args()

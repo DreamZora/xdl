@@ -2,8 +2,8 @@
 import argparse
 from pathlib import Path
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest, encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import digest, encoded
 from ..stage75 import recheck
 from . import identify_all, library, read
 from .audit import audit

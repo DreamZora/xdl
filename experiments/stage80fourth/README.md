@@ -1,6 +1,6 @@
 # 第四轮独立修改的预登记
 
-遵循[选择和译码的第四轮条件](../stage80select/README.md#后三轮的进入条件)。实验组件固定为 `4d8257c6` 的 [checked](../stage80select/library/checked)，仅用同修订的[对偶实现](../stage80select/library/dual/IndexValid.xdl)替换副本中的私有模块。两组使用 RC2 `4332b874` 的解包程序、库和同版 ORC。四个[起点](start)均为新写的固定端口调用方，与保留工程隔离。此处不接触保留任务或其结果。
+遵循[选择和译码的第四轮条件](../stage80select/README.md#后三轮的进入条件)。实验组件固定为 `4d8257c6` 的 [checked](../stage80select/library/checked)，仅用同修订的[对偶实现](../stage80select/library/dual/IndexValid.xum)替换副本中的私有模块。两组使用 RC2 `4332b874` 的解包程序、库和同版 ORC。四个[起点](start)均为新写的固定端口调用方，与保留工程隔离。此处不接触保留任务或其结果。
 
 ## 作答预算
 

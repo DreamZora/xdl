@@ -14,7 +14,7 @@ from .oracle import generate
 HERE = Path(__file__).resolve().parent
 ARCHIVE = HERE.parents[2] / "docs/measurements/stage-102/stream"
 CASES = {"small": (4, 4), "large": (64, 16)}
-TOP = "monitor.xdl"
+TOP = "monitor.xum"
 ROOTS = ["--library-root", "sensor", "--library-root", "wire", "--library-root", "link"]
 VECTORS = "events.jsonl"
 OPTIONS = ["--events", VECTORS, "--batch-size", "128"]

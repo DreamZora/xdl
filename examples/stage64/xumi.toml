@@ -1,0 +1,6 @@
+version = 1
+top = "BufferedMeter"
+source = "BufferedMeter.xum"
+libs = ["EventQueue.xum", "../stage61/Toggle.xum"]
+timing = ["../stage63/buffered.xumt"]
+tests = { saturation = "short.jsonl" }

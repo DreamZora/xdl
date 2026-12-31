@@ -11,10 +11,10 @@ from .oracle import CONFIGS, FILES, HERE, check, command, design, encode, invoke
 
 # Each control still compiles, satisfies the public examples and stays within its state budget.
 MUTANTS = {
-    "feature": ("zone_row.xdl", "bit_at(permit, i)", "bit_at(permit, i - 2 * $floor_div(i, 2))"),
-    "fix": ("station.xdl", "accept requests(allowed & replies.ready)",
+    "feature": ("zone_row.xum", "bit_at(permit, i)", "bit_at(permit, i - 2 * $floor_div(i, 2))"),
+    "fix": ("station.xum", "accept requests(allowed & replies.ready)",
             "accept requests(allowed & (replies.ready | (order.slot == 2)))"),
-    "refactor": ("indicator.xdl", "!trip & !load & tick & last_tick", "!trip & tick & last_tick"),
+    "refactor": ("indicator.xum", "!trip & !load & tick & last_tick", "!trip & tick & last_tick"),
 }
 PUBLIC = {"feature": (34, "event 20 signal=warning expected=0 actual=1"),
           "fix": (42, "event 34 signal=ready expected=0 actual=1"),
@@ -24,7 +24,7 @@ PUBLIC = {"feature": (34, "event 20 signal=warning expected=0 actual=1"),
 def exercise(exe, task, work, *, orc, hardware):
     root = HERE/task
     spec = json.loads((root/"case.json").read_text())
-    assert sorted(p.name for p in (root/"solution").glob("*.xdl")) == sorted(spec["edit"])
+    assert sorted(p.name for p in (root/"solution").glob("*.xum")) == sorted(spec["edit"])
     assert spec["top"] == FILES[0]
     for name in FILES:
         start = root/"start"/name
@@ -60,16 +60,16 @@ def exercise(exe, task, work, *, orc, hardware):
     name, good, bad = MUTANTS[task]
     source = (root/"solution"/name).read_text()
     assert source.count(good) == 1
-    (work/"mutant.xdl").write_text(source.replace(good, bad))
+    (work/"mutant.xum").write_text(source.replace(good, bad))
     variant = draft.copy()
-    variant[variant.index(f"{name}={root/'solution'/name}")] = f"{name}=mutant.xdl"
+    variant[variant.index(f"{name}={root/'solution'/name}")] = f"{name}=mutant.xum"
     admitted = json.loads(invoke(work, variant))["review"]
     assert admitted["status"] == "checked" and admitted["selection"]["scope"] == "full"
 
     for file in spec["edit"]:
         copyfile(root/"solution"/file, work/file)
     result["solution"] = score(exe, task, work, orc=orc, hardware=hardware)
-    copyfile(work/"mutant.xdl", work/name)
+    copyfile(work/"mutant.xum", work/name)
     first = {}
     for cfg in CONFIGS:
         rows, _ = vectors(*cfg, gated=task == "feature")

@@ -17,7 +17,7 @@ from .models import FAULTS, SPEC, design, digest, prepare, simulate, simulate_pa
 def probes(root, compiler, rejected):
     result = {}
     for op, probe in rejected.items():
-        (root / "Probe.xdl").write_text(probe["source"])
+        (root / "Probe.xum").write_text(probe["source"])
         vectors = []
         for a in range(256):
             signed = a if a < 128 else a-256
@@ -25,7 +25,7 @@ def probes(root, compiler, rejected):
                 output = dict(shl=a << k, shr=a >> k, sar=signed >> k,
                               repeat=255 if signed < 0 else 0)[op]
                 vectors.append((dict(a=a, k=k), dict(y=output & 255)))
-        result[op] = simulate(root, [compiler, "Probe.xdl"], SimpleNamespace(vectors=vectors))
+        result[op] = simulate(root, [compiler, "Probe.xum"], SimpleNamespace(vectors=vectors))
     return result
 
 

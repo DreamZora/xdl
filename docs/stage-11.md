@@ -1,6 +1,6 @@
 # 阶段 11　UART 在 iCE40 上的布线复核
 
-[预登记](../experiments/stage11/protocol.md)使用原有 [UartTx](../examples/uart/UartTx.xdl) 和 [Fifo2](../examples/fifo2/next.xdl)。[工程清单](../examples/stage11/xdl.toml)经 9a 快照解析器锁定器件、原语模型、工具和引脚。DIV=25、单上升沿、同步高复位。主时钟来自 [uart.xdlt](../examples/stage11/uart.xdlt) 第 1 行，编译器验证层级时钟绑定，外部驱动将频率送给 nextpnr。25 MHz 对应 1 Mbit/s。2 ns 仅用于故意收紧时序。
+[预登记](../experiments/stage11/protocol.md)使用原有 [UartTx](../examples/uart/UartTx.xum) 和 [Fifo2](../examples/fifo2/next.xum)。[工程清单](../examples/stage11/xumi.toml)经 9a 快照解析器锁定器件、原语模型、工具和引脚。DIV=25、单上升沿、同步高复位。主时钟来自 [uart.xumt](../examples/stage11/uart.xumt) 第 1 行，编译器验证层级时钟绑定，外部驱动将频率送给 nextpnr。25 MHz 对应 1 Mbit/s。2 ns 仅用于故意收紧时序。
 
 ## 同一目标网表的两次约束
 
@@ -14,12 +14,12 @@ iCE40HX1K、TQ144，种子 41，heap 与 router1。按 [nextpnr 0.9 源码](http
 本例新增 900 ps 全来自互连。两档约束下 ASC 和二进制摘要相同，时序判定分别为通过和失败。L3 布线报告给出 155.69 MHz，负例进程退出码为 1。L2 的 `--no-route` 未生成关键路径 JSON，日志给出 185.60 MHz，折算约 5,388 ps，与文件重算相差 135 ps。两者都保留，差异原因未定。即使 500 MHz 在日志中失败，L2 退出码仍为 0。驱动必须核对频率、状态和文件内容。
 
 - Yosys 映射出 43 个 SB_LUT4、5 个 SB_CARRY、36 个触发器。L2 与 L3 都占用 57/1280 个 LC、13/112 个 I/O、2/8 条全局网、0/16 块 RAM、0/1 个 PLL。物理资源按打包后数量计。L3 的路由属性含 483 处开关连接，L2 为 0。
-- 从 [UartTx.phase](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/uart/UartTx.xdl#L12) 位 1 起，经第 19 行 queue 实例，到 [Fifo2.front](../examples/fifo2/next.xdl#L8) 的 CEN。两处 next 分别在第 26、19 行。SV 第 47、13 行的源位置经 Yosys src、物理单元输出位和 XDL 映射交叉核对。L2 并列 16 个端点，示例选 front[7]。L3 并列两个，按工具报告选 front[3]。
+- 从 [UartTx.phase](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/uart/UartTx.xdl#L12) 位 1 起，经第 19 行 queue 实例，到 [Fifo2.front](../examples/fifo2/next.xum#L8) 的 CEN。两处 next 分别在第 26、19 行。SV 第 47、13 行的源位置经 Yosys src、物理单元输出位和 Xumi 映射交叉核对。L2 并列 16 个端点，示例选 front[7]。L3 并列两个，按工具报告选 front[3]。
 - [独立复算](../experiments/stage11/delay.py)限定为当前 1 ps 标量 SDF 子集。逐项检查 36 个启动寄存器、149 个已连接建立检查引脚的双边数据变化。102 个可由寄存器到达，另 47 个没有寄存器来源。L3 逐段核对关键路径及整个端点集合。未验证保持、时钟偏斜、多角和板级时序。无例外声明。rst、valid_in、data_in、ready_in、tx 缺外部预算。输入输出路径没有签核裕量。
 
 ## 行为验证和重跑
 
-名义档使用 [7c 预约模型](../experiments/stage7c/oracle.py)，在 XDL、SV、映射单元模型、位流读回网表上分别校验 65,618 拍。常规帧 1,005 拍，突发 64,005 拍完成 256 帧，其中反压 62,996 拍，在途复位 608 拍取消 3 帧并完成 2 帧。读回链为 ASC → icepack → iceunpack → icebox_vlog → Yosys 规范化和 check -assert → Icarus。仿真只查逻辑功能，未烧录或测试板卡。
+名义档使用 [7c 预约模型](../experiments/stage7c/oracle.py)，在 Xumi、SV、映射单元模型、位流读回网表上分别校验 65,618 拍。常规帧 1,005 拍，突发 64,005 拍完成 256 帧，其中反压 62,996 拍，在途复位 608 拍取消 3 帧并完成 2 帧。读回链为 ASC → icepack → iceunpack → icebox_vlog → Yosys 规范化和 check -assert → Icarus。仿真只查逻辑功能，未烧录或测试板卡。
 
 IceStorm 的额外 `icebox_vlog -D` 检查报五条网缺驱动。驱动程序复核这五个名字均在解包 Verilog 中有 CARRY 赋值，保留告警，其他失败终止。普通解包的 tx 声明和寄存器声明分开，交给 Yosys 规范化。该检查的告警仍待上游确认。
 
@@ -28,7 +28,7 @@ IceStorm 的额外 `icebox_vlog -D` 检查报五条网缺驱动。驱动程序�
 ```sh
 python3 -m unittest discover -s experiments/stage11 -t .
 python3 -m experiments.stage11 --check
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 python3 -m experiments.stage11 --out target/stage11
 python3 -m experiments.stage11 --check target/stage11
 ```
@@ -36,7 +36,7 @@ python3 -m experiments.stage11 --check target/stage11
 工具使用 Yosys 和 yosys-abc 0.52、nextpnr-ice40 和 chipdb 0.9-3、Icarus 12.0、fpga-icestorm 和 fpga-icestorm-chipdb 20250207。放在系统路径时，nextpnr 查找 /usr/share/nextpnr。此处使用本地解包的 Ubuntu 软件包，设置如下。bwrap 仅覆盖 nextpnr 子进程看到的共享目录。版本、模型或数据库不符合时停止。
 
 ```sh
-export XDL_ICE_ROOT="$PWD/target/stage11-tools/usr"
-export PATH="$XDL_ICE_ROOT/bin:$PATH"
-export LD_LIBRARY_PATH="$XDL_ICE_ROOT/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}"
+export XUMI_ICE_ROOT="$PWD/target/stage11-tools/usr"
+export PATH="$XUMI_ICE_ROOT/bin:$PATH"
+export LD_LIBRARY_PATH="$XUMI_ICE_ROOT/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}"
 ```

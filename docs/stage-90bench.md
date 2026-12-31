@@ -4,7 +4,7 @@
 
 ## 比较方法
 
-沿用 [90a](stage-90a.md) 的公开多包工程和 101 轮内存编辑。使用 [RC2 静态程序](stage-83.md) `d3f70c13` 和同一个开发版[编辑器](../xdl_tools/editor/session.py) `291db998`。每个身份各用独立程序副本、工作区和 stdio 服务，显式传 `lsp --compiler-session`。每步交错四个身份，第二窗重启服务并反转顺序。A、R 均用 `process`，S 用 `snapshot`，P 用 `persistent`。新旧编辑器的功能对照另见[回复与作用域检查](../experiments/stage90editor/test_reuse.py)。90a 历史时间不参与比值。
+沿用 [90a](stage-90a.md) 的公开多包工程和 101 轮内存编辑。使用 [RC2 静态程序](stage-83.md) `d3f70c13` 和同一个开发版[编辑器](../xumi_tools/editor/session.py) `291db998`。每个身份各用独立程序副本、工作区和 stdio 服务，显式传 `lsp --compiler-session`。每步交错四个身份，第二窗重启服务并反转顺序。A、R 均用 `process`，S 用 `snapshot`，P 用 `persistent`。新旧编辑器的功能对照另见[回复与作用域检查](../experiments/stage90editor/test_reuse.py)。90a 历史时间不参与比值。
 
 用 [LSP 客户端](../experiments/editor/test_server.py)逐步确认三个文件的通知顺序、URI、版本和全部诊断。未知值名须报告 `E_NAME`、`Capture.filter.compare`，关联调用点。私有镜像坏字须报告 `E_IMAGE`、`Capture.filter`，关联声明。另核对完整消息、主次范围和每次修复后的全部清空。计时从发出内存修改至核对完成，排除打开、进程监测、服务退出和内存专测。关服后包括锁在内的 15 份磁盘文件保持原样。每窗每身份连续 404 次修改，两窗共 3,232 次计时修改，全部通过。
 

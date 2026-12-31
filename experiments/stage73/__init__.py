@@ -7,11 +7,11 @@ TOP = dict(A="Thermal", B="Dispatch", C="Midpoint", D="Beacon")
 
 
 def command(compiler, case, mode=None):
-    args = [compiler, TOP[case]+".xdl"]
+    args = [compiler, TOP[case]+".xum"]
     if case == "A":
-        args.extend(["--lib", "Probe.xdl"])
+        args.extend(["--lib", "Probe.xum"])
     if case == "D":
-        args.extend(["--timing", mode+".xdlt"])
+        args.extend(["--timing", mode+".xumt"])
     elif mode:
         args.extend(["-P", f"W={mode}"])
     return args

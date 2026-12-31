@@ -2,7 +2,7 @@
 import json
 from math import ceil
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage53db.audit import CLOCK, EVENT, parse_sdf
 from ..stage53db.library import packed
 

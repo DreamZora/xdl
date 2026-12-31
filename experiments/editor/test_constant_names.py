@@ -2,8 +2,8 @@
 
 import unittest
 
-from xdl_tools.editor.syntax import TOKEN, format_text, symbols
-from xdl_tools.editor.text import apply_changes, end_position
+from xumi_tools.editor.syntax import TOKEN, format_text, symbols
+from xumi_tools.editor.text import apply_changes, end_position
 from . import test_server
 
 
@@ -35,7 +35,7 @@ class Syntax(unittest.TestCase):
             self.assertEqual(text, format_text(text))
             self.assertIn("const fn fit(n: nat) -> pos", text)
             self.assertIn("let groups = $uint_bits($packed_width(uint[n]))", text)
-            items = symbols("file:///Top.xdl", text)
+            items = symbols("file:///Top.xum", text)
             rows = [(s["name"], s["kind"], s.get("containerName")) for s in items]
             self.assertEqual([row for row in rows if row[0] == "fn"], [("fn", 14, "Local")])
             self.assertIn(("fit", 12, "Local"), rows)

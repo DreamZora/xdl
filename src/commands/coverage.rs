@@ -13,9 +13,9 @@ use std::process::ExitCode;
 type Fields<T> = BTreeMap<String, T>;
 
 const USAGE: &str =
-    "Usage: xdl coverage CONTRACT --netlist MAPPED.json --routed ROUTED.json --report REPORT.json
+    "Usage: xumi coverage CONTRACT --netlist MAPPED.json --routed ROUTED.json --report REPORT.json
        [--model-root DIR] [--receipt RECEIPT.json] [--elaborate --iverilog PATH --yosys PATH]
-       xdl coverage CONTRACT_V2 --receipt TASK.json [--model-root DIR]
+       xumi coverage CONTRACT_V2 --receipt TASK.json [--model-root DIR]
        [--elaborate --iverilog PATH --yosys PATH]
 Check models, routed pins and timing evidence. V2 reads outputs next to the
 trusted extension task receipt; the package declares all artifact names.
@@ -98,7 +98,7 @@ fn decode<T: serde::de::DeserializeOwned>(label: &str, bytes: &[u8]) -> Result<T
     // Check all object keys before deserializing any map. In particular, a
     // second driver or clock with the same key must not silently win.
     let text = std::str::from_utf8(bytes).map_err(|e| format!("{label}: {e}"))?;
-    xdl::SavedMap::parse(text).map_err(|e| format!("{label}: {e}"))?;
+    xumi::SavedMap::parse(text).map_err(|e| format!("{label}: {e}"))?;
     serde_json::from_str(text).map_err(|e| format!("{label}: {e}"))
 }
 

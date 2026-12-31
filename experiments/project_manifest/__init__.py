@@ -1,1 +1,1 @@
-"""Experimental manifest runner for the Rust XDL CLI."""
+"""Experimental manifest runner for the Rust Xumi CLI."""

@@ -4,7 +4,7 @@
 
 ## F42　逐脚复算建立边界
 
-用 [BufferedMeter](../experiments/stage64ram/BufferedMeter.xdl) 重建 HX1K-TQ144 的三次布局，种子为 41、42、43。按[事前判据](../experiments/stage101/timing/pins/README.md)核对每份实际的 50 个动态输入脚。41 条路径来自接收域寄存器，另 9 条读地址与读使能来自外部，不赋予同域余量。RE、WE 固定为高。每次布局都核对两种数据沿共 104 条 SETUPHOLD 和 16 条读出弧，再查 384 对动态端点的连通性、逐段延迟和报告。三次合计拒绝 426 次弧变异和 42 次路径变异。
+用 [BufferedMeter](../experiments/stage64ram/BufferedMeter.xum) 重建 HX1K-TQ144 的三次布局，种子为 41、42、43。按[事前判据](../experiments/stage101/timing/pins/README.md)核对每份实际的 50 个动态输入脚。41 条路径来自接收域寄存器，另 9 条读地址与读使能来自外部，不赋予同域余量。RE、WE 固定为高。每次布局都核对两种数据沿共 104 条 SETUPHOLD 和 16 条读出弧，再查 384 对动态端点的连通性、逐段延迟和报告。三次合计拒绝 426 次弧变异和 42 次路径变异。
 
 [逐脚试验](../experiments/stage101/timing/pins/thresholds.py)把 540 ps 时钟到 Q、布线及组合逻辑各段相加，再加捕获脚的建立要求。原始 SDF 统一使用 100 ps。以下 `S` 表示用这个统一值算出的路径总时间，`B` 是改用 IceStorm HX1K 表中该脚最大值后所需时间向上取整。每条路径独立测三个预算，合计 369 个端点和预算组合。表中裕量均按器件表复算，单位 ps。
 
@@ -33,8 +33,8 @@
 set -eu
 source target/p38/env.sh
 work=$(mktemp -d "$PWD/target/pins101.XXXXXXXX")
-exe=target/release/xdl
-lib="$XDL_ICE_ROOT/share/fpga-icestorm/chipdb/timings_hx1k.txt"
+exe=target/release/xumi
+lib="$XUMI_ICE_ROOT/share/fpga-icestorm/chipdb/timings_hx1k.txt"
 python3 -m experiments.stage66route --compiler "$exe" --out "$work/route" --compare > "$work/route.log"
 for suite in stage66arcs stage66paths; do
     python3 -m "experiments.$suite" --routes "$work/route" --library "$lib" --compare
@@ -51,11 +51,11 @@ python3 -m experiments.stage54dsp --compiler "$exe" --out "$work/dsp" --compare
 python3 -m experiments.stage54dsp.automatic --build "$work/dsp" --icestorm "$db/icestorm" \
   --patched "$patched" --out "$work/auto" --compare
 
-export XDL_ECP_ROOT="$PWD/target/r8-tools/usr"
-export PATH="$XDL_ECP_ROOT/bin:$PATH"
+export XUMI_ECP_ROOT="$PWD/target/r8-tools/usr"
+export PATH="$XUMI_ECP_ROOT/bin:$PATH"
 for f in ram rtlil; do
-    cargo build --locked --release --bin xdl --features experimental-$f-forwarding --target-dir "$work/cargo"
-    cp "$work/cargo/release/xdl" "$work/$f"
+    cargo build --locked --release --bin xumi --features experimental-$f-forwarding --target-dir "$work/cargo"
+    cp "$work/cargo/release/xumi" "$work/$f"
 done
 python3 -m experiments.stage42ecp --compiler "$exe" --rtl "$work/ram" --word "$work/rtlil" \
   --models target/stage37/yosys-v0.72/techlibs --out "$work/ecp" --jobs 2 --compare

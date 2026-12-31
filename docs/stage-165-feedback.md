@@ -25,4 +25,4 @@
 
 补验的 18 份终稿有 17 个不同的工程版本，三档参数共 51 个配置。在 `0e280ba2` 静态 ORC 包中按独立预期逐项核对，解释器、ORC 和四种输出综合前后的 408 条硬件轨迹通过。[逐项记录](../experiments/stage165/feedback/hardware.jsonl)保留每项作答的对应关系与成本。
 
-`9c9e57ec` 为最后一个漏查词增加了 [`xdl explain unpack`](stage-157.md)。记录用 `unpack(Header, raw)`、数组用 `Pair(raw)`，两种写法都能往返恢复全部 16 种四位输入。两套解包程序按[原记录复查](../experiments/through165/README.md#按盲测留下的诊断复查)，两次试验出现的所有检索词现在都能返回示例或索引。原来 24 份编译失败稿仍以原错误码拒绝，并给出对应写法。该次复查未重计 AI 作答。
+`9c9e57ec` 为最后一个漏查词增加了 [`xumi explain unpack`](stage-157.md)。记录用 `unpack(Header, raw)`、数组用 `Pair(raw)`，两种写法都能往返恢复全部 16 种四位输入。两套解包程序按[原记录复查](../experiments/through165/README.md#按盲测留下的诊断复查)，两次试验出现的所有检索词现在都能返回示例或索引。原来 24 份编译失败稿仍以原错误码拒绝，并给出对应写法。该次复查未重计 AI 作答。

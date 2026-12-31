@@ -7,6 +7,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
+from ...evidence import snapshot
 from .sealed.check import ORDER, check, native, run, test
 
 HERE = Path(__file__).resolve().parent
@@ -75,9 +76,12 @@ def main():
         elapsed = (times[-1][2] - record["start_ns"]) / 1e9
         total = (record["hidden_end_ns"] - record["start_ns"]) / 1e9
         print(f"{lang}: {count} draft(s); recorded submission {elapsed:.3f}s, acceptance {total:.3f}s")
-    for name in ("control", "equality"):
-        actual = replay("xdl", HERE / "control/Trial.xdl", equality=name == "equality")
-        compare(name, actual, read(name + ".json"))
+    control = Path("experiments/stage103/transfer/control/Trial.xdl")
+    revision = "3c2834c1d1458aa52eb7c12d09cc7557d119da2b3054738acd7ddce39917bb55"
+    with snapshot(revision, control) as frozen:
+        for name in ("control", "equality"):
+            actual = replay("xdl", frozen / control, equality=name == "equality")
+            compare(name, actual, read(name + ".json"))
     print("Starts, faults, original submissions and both post-submission controls match.")
 
 

@@ -1,13 +1,13 @@
 use std::collections::BTreeMap;
-use xdl::{compile, dump};
+use xumi::{compile, dump};
 
-const ADDER: &str = include_str!("../examples/adder/next.xdl");
+const ADDER: &str = include_str!("../examples/adder/next.xum");
 
 #[test]
 fn wide_and_narrow_operands_are_not_host_integers() {
     for w in [1usize, 65, 257] {
         let d = compile(
-            "adder.xdl",
+            "adder.xum",
             ADDER,
             &BTreeMap::from([("W".into(), w.into())]),
         )
@@ -28,7 +28,7 @@ fn wide_and_narrow_operands_are_not_host_integers() {
     }
     let big = "340282366920938463463374607431768211456";
     let src = format!("module Full(out y: uint[129]) {{ drive y = {big} }}");
-    let d = compile("full.xdl", &src, &BTreeMap::new()).unwrap();
+    let d = compile("full.xum", &src, &BTreeMap::new()).unwrap();
     assert_eq!(dump(&d)["nodes"][0]["value"].to_string(), big);
 }
 

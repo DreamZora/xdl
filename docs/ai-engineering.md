@@ -1,10 +1,10 @@
 # 用 AI 迭代工具链的工程实践
 
-XDL 的一个典型任务是让代理修改参数化模块、看到第一处错误、修正后用独立预期验证输出。衡量效率的单位是完成这样一次正确修改所花的时间。下面将项目公开做法和对 XDL 的建议分开。项目作者的使用量是自述，无法证明某条规则带来了多少提速。
+Xumi 的一个典型任务是让代理修改参数化模块、看到第一处错误、修正后用独立预期验证输出。衡量效率的单位是完成这样一次正确修改所花的时间。下面将项目公开做法和对 Xumi 的建议分开。项目作者的使用量是自述，无法证明某条规则带来了多少提速。
 
 ## 五个项目如何组织工作
 
-| 项目与证据 | 具体做法与适用边界 | 在 XDL 中怎样用 |
+| 项目与证据 | 具体做法与适用边界 | 在 Xumi 中怎样用 |
 | --- | --- | --- |
 | **Bun** · [团队移植复盘](https://bun.com/blog/bun-in-rust)、[v1.5.0 CLAUDE.md](https://github.com/oven-sh/bun/blob/bun-v1.5.0/CLAUDE.md#testing) | 作者报告用约 50 个 Claude Code 工作流在 11 天里做 Zig 到 Rust 的移植。先试 3 个文件，让独立审查者找差异，再扩大规模。沿用已有的 TypeScript 测试，指南特别说明如何运行工作区刚构建的版本。 | 换后端前冻结输入和期望轨迹，先跑一个小电路。记录可执行文件的来源和实际跑过的用例数。新语言需要先积累这些预期，无法直接套用移植工期。 |
 | **OpenClaw** · [作者访谈，00:24:14](https://lexfridman.com/peter-steinberger-transcript/)、[固定版本 AGENTS.md](https://github.com/openclaw/openclaw/blob/df4f8015c540df53afb1c38ce16e0127fba1ec83/AGENTS.md#L4-L38) | 作者说项目大部分由 Codex 构建。根指引要求从实际入口复现，找到最早出错的操作，按路径查局部规则，并隔离并行写入。 | 从源例追到首个偏差。若展开时已丢掉进位，在展开或类型规则处修复。避免在每个后端分别补位。 |
@@ -16,7 +16,7 @@ XDL 的一个典型任务是让代理修改参数化模块、看到第一处错�
 
 OpenAI 的[另一项内部产品实验](https://openai.com/index/harness-engineering/)把过长的根指引拆成简短入口和可按需阅读的文档，并用工具检查重复出错的规则。这与 Codex 公开仓库的历史是两件事。
 
-两项实证研究也给出不同信号。[对 10 个仓库、124 个 PR 的实验](https://arxiv.org/abs/2601.20404)观察到耗时中位数和输出 token 下降。[另一项跨代理研究](https://arxiv.org/abs/2602.11988)发现上下文文件会扩大探索范围，可能提高推理成本、降低成功率。两者任务与指标不同。给 XDL 增加常驻说明时，优先保留能改变下一次操作的内容。
+两项实证研究也给出不同信号。[对 10 个仓库、124 个 PR 的实验](https://arxiv.org/abs/2601.20404)观察到耗时中位数和输出 token 下降。[另一项跨代理研究](https://arxiv.org/abs/2602.11988)发现上下文文件会扩大探索范围，可能提高推理成本、降低成功率。两者任务与指标不同。给 Xumi 增加常驻说明时，优先保留能改变下一次操作的内容。
 
 | 放置位置 | 适合的内容 | 更新时机 |
 | --- | --- | --- |
@@ -25,23 +25,23 @@ OpenAI 的[另一项内部产品实验](https://openai.com/index/harness-enginee
 | 测试与自动检查 | 可复现的反例、正确输出、禁止出现的回归 | 发现重复错误时优先增加能失败的检查 |
 | 未来的子目录指引 | 只在该目录有意义的命令、依赖和容易误用的操作 | 局部工作流确实分化后再添加 |
 
-[Codex 加载说明](https://developers.openai.com/codex/guides/agents-md/)描述了从仓库根到工作目录的查找顺序。按 [Claude Code 文档](https://code.claude.com/docs/en/memory#agents-md)，支持直接读取 AGENTS.md 的版本还要考虑上层 CLAUDE.md 的优先级。Bun 通过[符号链接](https://github.com/oven-sh/bun/blob/bun-v1.5.0/AGENTS.md)维护一份正文。XDL 的仓库协作规则只维护在根 AGENTS.md。以后需要兼容其他加载方式时，先检查实际加载的文件，再考虑薄入口或链接，避免两份规则漂移。
+[Codex 加载说明](https://developers.openai.com/codex/guides/agents-md/)描述了从仓库根到工作目录的查找顺序。按 [Claude Code 文档](https://code.claude.com/docs/en/memory#agents-md)，支持直接读取 AGENTS.md 的版本还要考虑上层 CLAUDE.md 的优先级。Bun 通过[符号链接](https://github.com/oven-sh/bun/blob/bun-v1.5.0/AGENTS.md)维护一份正文。Xumi 的仓库协作规则只维护在根 AGENTS.md。以后需要兼容其他加载方式时，先检查实际加载的文件，再考虑薄入口或链接，避免两份规则漂移。
 
 ## 写电路时用哪份资料
 
-[`$xdl`](../.agents/skills/xdl/SKILL.md) 面向使用编译器的电路作者。[三组独立对照](xdl-skill-edits.md)中，精简入口相对原技能减少了查询和补读。新建先定端口与时序，扩展先查共享范围，修复直接从首差开始，重构另核对硬件预算。已有资料够用时不必再读参考或激励；只在需要具体写法时才查询当前构建。
+[`$xumi`](../.agents/skills/xumi/SKILL.md) 面向使用编译器的电路作者。[三组独立对照](xumi-skill-edits.md)中，精简入口相对原技能减少了查询和补读。新建先定端口与时序，扩展先查共享范围，修复直接从首差开始，重构另核对硬件预算。已有资料够用时不必再读参考或激励；只在需要具体写法时才查询当前构建。
 
-在仓库里可直接指定 `$xdl`。跨工程使用时，可把整个 [xdl 技能目录](../.agents/skills/xdl/)链接到本机 Codex 的技能目录；链接指向同一份维护中的内容。以下命令从受信任的 XDL 仓库根执行，目标名已有文件或链接时先检查现有来源，不要覆盖。
+在仓库里可直接指定 `$xumi`。跨工程使用时，可把整个 [xumi 技能目录](../.agents/skills/xumi/)链接到本机 Codex 的技能目录；链接指向同一份维护中的内容。以下命令从受信任的 Xumi 仓库根执行，目标名已有文件或链接时先检查现有来源，不要覆盖。
 
 ```sh
 skills="${CODEX_HOME:-$HOME/.codex}/skills"
 mkdir -p "$skills"
-if [ ! -e "$skills/xdl" ] && [ ! -L "$skills/xdl" ]; then
-    ln -s "$PWD/.agents/skills/xdl" "$skills/xdl"
+if [ ! -e "$skills/xumi" ] && [ ! -L "$skills/xumi" ]; then
+    ln -s "$PWD/.agents/skills/xumi" "$skills/xumi"
 fi
 ```
 
-技能不内嵌编译器。目标程序不在 PATH 时，在请求里指明其路径；使用标准库时给出配套的库根。可先从[双实例计数器](../.agents/skills/xdl/references/debug.md)练习：短测试通过，更强的输入在第 4 拍发现停采清空失效，修复后两个实例均应通过完整检查。
+技能不内嵌编译器。目标程序不在 PATH 时，在请求里指明其路径；使用标准库时给出配套的库根。可先从[双实例计数器](../.agents/skills/xumi/references/debug.md)练习：短测试通过，更强的输入在第 4 拍发现停采清空失效，修复后两个实例均应通过完整检查。
 
 ## 用一次修改检验流程
 

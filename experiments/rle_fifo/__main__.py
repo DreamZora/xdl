@@ -11,7 +11,7 @@ from .runner import DIFFERENCES, verify
 
 def run(compiler, jobs, quick):
     fingerprint = digest(compiler)
-    tools = dict(compiler=fingerprint, xdl=version(compiler, "--version"))
+    tools = dict(compiler=fingerprint, xumi=version(compiler, "--version"))
     if not quick:
         tools.update(iverilog=version("iverilog", "-V"), yosys=version("yosys", "-V"))
     results = dict(quick=quick, tools=tools, cases={})
@@ -38,7 +38,7 @@ def run(compiler, jobs, quick):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--quick", action="store_true", help="interpreter only")
     parser.add_argument("--json", type=Path)

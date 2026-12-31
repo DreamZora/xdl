@@ -1,4 +1,4 @@
-"""Run the same edits through endpoint checks, observed properties and XDL replay."""
+"""Run the same edits through endpoint checks, observed properties and Xumi replay."""
 
 import argparse
 import json
@@ -10,16 +10,16 @@ from tempfile import TemporaryDirectory
 from experiments.rtl_map.audit import require
 from experiments.stage6a.oracle import _check, _unique_object
 from experiments.stage94 import spec
-from xdl_tools.observe import Difference, points
-from xdl_tools.wiring import read_contract
-from xdl_tools.wiring.check import exports, verify
+from xumi_tools.observe import Difference, points
+from xumi_tools.wiring import read_contract
+from xumi_tools.wiring.check import exports, verify
 
 from .checks import admission, attribution, debt, enqueue, grants, stable
 from .mutations import FAULTS, apply
 from .oracle import expected, stimuli
 
 HERE = Path(__file__).parent
-TRIALS = HERE.parents[1] / "stage94" / "xdl"
+TRIALS = HERE.parents[1] / "stage94" / "xumi"
 
 
 def run(command, *options):
@@ -120,10 +120,10 @@ def prefixes(trace, capacity, accepts, statuses):
 
 
 def public_edits(compiler, work):
-    source = work / "Merge.xdl"
+    source = work / "Merge.xum"
     library = copytree("stdlib", work / "lib")
-    slot = library / "std" / "stored.xdl"
-    body = (HERE / "Merge.xdl").read_text()
+    slot = library / "std" / "stored.xum"
+    body = (HERE / "Merge.xum").read_text()
     original_slot = slot.read_text()
     command = [compiler, source, "--library-root", library]
     rows = expected(stimuli())
@@ -181,10 +181,10 @@ def cross_check(compiler, work):
     for key in (*spec.FIFO, *spec.ARB):
         if key in spec.FIFO:
             w, depth, replace = spec.FIFO[key]
-            design = TRIALS / "fifo.xdl"
+            design = TRIALS / "fifo.xum"
             args = ["-P", f"W={w}", "-P", f"D={depth}", "-P", f"POLICY={1+replace}"]
         else:
-            design = TRIALS / "arb.xdl"
+            design = TRIALS / "arb.xum"
             args = ["-P", f"N={spec.ARB[key]}"]
         rows = [dict(inputs=pins, before=pre, expect=post) for pins, pre, post in spec.cases(key)]
         trace = observe([compiler, design, *args], work, rows)
@@ -199,7 +199,7 @@ def cross_check(compiler, work):
         else:
             report["grants"] = grants(trace, ready="ro")
             require(len(report["grants"]["contested"]) == spec.ARB[key], report)
-            unlocked = work / "Trial.xdl"
+            unlocked = work / "Trial.xum"
             unlocked.write_text(design.read_text().replace("next held = ro ? 0 : winner",
                                                            "next held = 0"))
             faulty = observe([compiler, unlocked, *args], work, rows)
@@ -211,7 +211,7 @@ def cross_check(compiler, work):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     args = parser.parse_args()
     with TemporaryDirectory(prefix="admission-") as tmp:
         work = Path(tmp)

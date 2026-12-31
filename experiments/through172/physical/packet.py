@@ -1,4 +1,5 @@
 """Use distinct per-item and per-group schedules for the same physical application."""
+from experiments.holdout import submitted
 from experiments.stage33b.__main__ import run
 from experiments.stage92.mask.clients import edit
 from experiments.stage168.oracle import suite
@@ -20,7 +21,7 @@ def build(work, compiler, key):
         top = 'scanner'
         variant = 'library' if mode == 'group' else 'plain'
         folder /= 'hold'
-        folder = folder/'answers'/variant/'1' if cancel else folder/variant
+        folder = submitted(folder/'answers')/variant/'1' if cancel else folder/variant
         inputs, outputs, rows, _ = workload(5, cancel=cancel)
     else:
         if mode != 'group':
@@ -28,7 +29,7 @@ def build(work, compiler, key):
         args.extend(('-P', 'W=8'))
         inputs, outputs, rows, _ = suite(top, 5, 8, 'item' if mode == 'item' else 'group')
     flags = ['--library-root', LIBS[mode]] if LIBS[mode] else []
-    source = folder/(top+'.xdl')
+    source = folder/(top+'.xum')
     if mode == 'group':
         # Keep the original independent answers intact. Rebind only the import.
         migrated = edit(source.read_text(), 'import trial.packet', 'import std.stream as packet')

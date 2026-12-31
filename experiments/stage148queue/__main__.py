@@ -98,13 +98,13 @@ def identities(art, top, params):
 
 def faults(run, req, good, text):
     def edited(old, new):
-        return dict(req, overlays={"/project/relay.xdl": edit(text, old, new)})
+        return dict(req, overlays={"/project/relay.xum": edit(text, old, new)})
 
     same_shape = edit(text, "    interface Command",
                       "    struct Other { tag: uint[3], enable: bit, mask: uint[4] }\n    interface Command")
     foreign = edit(same_shape, "cut[T = Order", "cut[T = Other")
     checks = [
-        ("name", dict(req, overlays={"/project/relay.xdl": foreign}), "E_TYPE"),
+        ("name", dict(req, overlays={"/project/relay.xum": foreign}), "E_TYPE"),
         ("root", dict(req, library_roots=[]), "E_IMPORT"),
         ("payload", edited("cut[T = Order", "cut[T = uint[8]"), "E_TYPE"),
         ("stall", edited("let execute = line.dst.valid & dst.ready",
@@ -140,10 +140,10 @@ def check(work, compiler, lib, static, top, params, plain=False):
     if top == "relay" and params == DEFAULT:
         short = list(map(json.loads, (HERE / "short.jsonl").read_text().splitlines()))
         equal(short, rows[:16], "short relay example")
-    name = top + ".xdl"
+    name = top + ".xum"
     root = Path("stdlib") if plain and not (lib / "std").is_dir() else lib
     source = ((HERE / "plain" if plain else HERE) / name).read_text()
-    if not plain and (root / "std/stream.xdl").is_file():
+    if not plain and (root / "std/stream.xum").is_file():
         source = edit(source, "import trial.queue", "import std.stream as queue")
     copytree(root, work / "lib")
     (work / name).write_text(source)

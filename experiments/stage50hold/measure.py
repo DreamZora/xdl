@@ -18,7 +18,7 @@ from .oracle import WIDTHS
 
 
 def repair(work, command, design, original, broken, fault):
-    file = work / "Ledger.xdl"
+    file = work / "Ledger.xum"
     start = now()
     file.write_text(broken)
     result = invoke(work, command)
@@ -61,7 +61,7 @@ def main():
             data["sources"][tag] = files
             broken, fault = inject(design, mode, "gross")
             command = [exe, *args_, "--sim", "vectors.jsonl", "--batch-size", "1"]
-            tests[tag] = work, command, design, (work/"Ledger.xdl").read_text(), broken, fault
+            tests[tag] = work, command, design, (work/"Ledger.xum").read_text(), broken, fault
         for i in range(101):
             plan = order[i % len(order)]
             data["measurements"].append([plan, [repair(*tests[tag]) for tag in plan]])

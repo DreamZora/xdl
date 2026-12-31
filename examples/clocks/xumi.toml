@@ -1,0 +1,37 @@
+version = 1
+top = "EdgeSample"
+source = "rising.xum"
+tests = { capture = "rising.jsonl" }
+
+# The two single-edge samplers see the same levels, enable and synchronous reset.
+[[config]]
+name = "rising"
+
+[[config]]
+name = "falling"
+source = "falling.xum"
+tests = { capture = "falling.jsonl" }
+
+[[config]]
+name = "phases"
+top = "TwoPhases"
+source = "phases.xum"
+tests = { independent = "phases.jsonl" }
+
+[[config]]
+name = "high"
+top = "Transparent"
+source = "high.xum"
+tests = { transparent = "high.jsonl" }
+
+[[config]]
+name = "low"
+top = "Transparent"
+source = "low.xum"
+tests = { transparent = "low.jsonl" }
+
+[[config]]
+name = "level"
+top = "LevelBridge"
+source = "level.xum"
+tests = { crossing = "level.jsonl" }

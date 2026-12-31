@@ -10,7 +10,7 @@ pub(super) use outline::symbols;
 use outline::{File, Role};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
-use xdl::project::Build;
+use xumi::project::Build;
 
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 struct Site {
@@ -23,7 +23,7 @@ struct Site {
 #[derive(PartialEq)]
 struct Definition {
     file: usize,
-    params: xdl::Parameters,
+    params: xumi::Parameters,
     instances: Vec<Call>,
 }
 
@@ -181,7 +181,7 @@ impl Index {
         let name = params["newName"].as_str().ok_or("expected an identifier")?;
         if name == self.files[target.file].word(target.token)
             || name.contains('.')
-            || !xdl::project::valid_library_key(name)
+            || !xumi::project::valid_library_key(name)
         {
             return Err("expected a different identifier".into());
         }

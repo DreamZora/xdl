@@ -8,6 +8,9 @@ from tempfile import TemporaryDirectory
 
 from .route import file_hash, inputs
 
+# Historical maps have a distinct generated namespace, including comments.
+RTL_PREFIX = {"xdl-rtl-map-v1": "xdl", "xumi-rtl-map-v1": "xumi"}
+
 PORTS = dict(sys_clk="G2", rst_n="D6", gpio="B11", uart_tx="L4", done="B2",
              fault="C2", wd_reset="C1")
 UART = dict(clk="G2", tx="L4", ready_in="B2", rst="B11", valid_in="C11",
@@ -106,7 +109,8 @@ def origin(name, data, work):
     n = int(match[1])
     unit_name = max((u["sv"]["line"], k) for k, u in mapping["definitions"].items() if u["sv"]["line"] < n)[1]
     unit = mapping["definitions"][unit_name]
-    where = re.search(r"always @.+// xdl:(\d+):(\d+)", rtl[n-1])
+    prefix = RTL_PREFIX[mapping["format"]]
+    where = re.search(r"always @.+// " + re.escape(prefix) + r":(\d+):(\d+)", rtl[n-1])
     if not where:
         raise ValueError("missing process attribution")
     line, column = int(where[1]), int(where[2])
@@ -202,11 +206,12 @@ def compare_uart(data):
 def reset_guard(data):
     """Two writable memories require immediate inhibition on reset assertion."""
     units = data["mapping"]["definitions"]
+    prefix = RTL_PREFIX[data["mapping"]["format"]]
     for name, memory in (("SharedRam", "cells"), ("R8Top", "bytes$slots")):
         write = units[name]["memories"][memory]["write"]
         expected = None if data.get("before_reset_fix") else dict(active_high=False, signal="rst_n")
         if (write.get("async_assertion") != expected
-                or data["sv"].count("if (rst_n && xdl$"+memory+"$ram$write") != int(expected is not None)):
+                or data["sv"].count(f"if (rst_n && {prefix}$"+memory+"$ram$write") != int(expected is not None)):
             raise ValueError("wrong asynchronous RAM write inhibition")
 
 

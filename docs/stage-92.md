@@ -10,19 +10,19 @@
 | --- | --- | --- |
 | 多个模块维护相似的接口或计算 | 记录、枚举、方向接口和纯函数保留在各模块内。需要共同演化的逻辑可[封装为模块](stage-92-wrappers.md)并显式例化 | 库只导出模块。已放弃原生共享声明，`#use` 从正式工具移除，仅保留[历史实验](stage-92-declarations.md) |
 | 找出同宽数据或控制信号接错 | [接线检查](stage-92-wiring.md)按工程清单比对端口方向、位宽、来源和生成下标，报告使用和定义位置 | 需要独立写出意图。没有列入清单的连接，以及分频、优先级和时序等行为仍要单独验证 |
-| 复用组合与时序部件 | [正式库](../stdlib/README.md)从 2 个键、3 个组件扩充到 4 个键、6 个组件，提供[组合示例](../examples/std/Blend.xdl) | 每个模块独立定义参数关系与已验证配置。没有新增按库名判断的编译器分支 |
+| 复用组合与时序部件 | [正式库](../stdlib/README.md)从 2 个键、3 个组件扩充到 4 个键、6 个组件，提供[组合示例](../examples/std/Blend.xum) | 每个模块独立定义参数关系与已验证配置。没有新增按库名判断的编译器分支 |
 
 ```sh
-cargo build --release --locked --bin xdl
-x=target/release/xdl
+cargo build --release --locked --bin xumi
+x=target/release/xumi
 d=experiments/stage91/composition/fixture
-python3 -m xdl_tools wiring check experiments/stage92/wiring/pipeline.json \
-  "$d/Top.xdl" --library-root "$d/blocks" --library-root "$d/storage" -P W=3 -P N=3 --compiler "$x"
-python3 -m xdl_tools catalog check --std --compiler "$x"
-"$x" examples/std/Blend.xdl --library-root stdlib --sim examples/std/blend.jsonl
+python3 -m xumi_tools wiring check experiments/stage92/wiring/pipeline.json \
+  "$d/Top.xum" --library-root "$d/blocks" --library-root "$d/storage" -P W=3 -P N=3 --compiler "$x"
+python3 -m xumi_tools catalog check --std --compiler "$x"
+"$x" examples/std/Blend.xum --library-root stdlib --sim examples/std/blend.jsonl
 ```
 
-**先区分规则是否应当一起变化。** [两个工程的五个实验模板](stage-92-sharing.md)生成了与手写版逐字节相同的 XDL。6 组参数、15 个编辑状态、60 次硬件回放通过。[反向试验](stage-92-sharing.md#反向试验)发现，要求传感器和地址窗同时包含上限时，单改传感器会错 288/4,096 组。如果只有传感器应该包含上限，统一修改也会错 288 组。两种编辑的顶层签名相同，模板检查无法判断意图。
+**先区分规则是否应当一起变化。** [两个工程的五个实验模板](stage-92-sharing.md)生成了与手写版逐字节相同的 Xumi。6 组参数、15 个编辑状态、60 次硬件回放通过。[反向试验](stage-92-sharing.md#反向试验)发现，要求传感器和地址窗同时包含上限时，单改传感器会错 288/4,096 组。如果只有传感器应该包含上限，统一修改也会错 288 组。两种编辑的顶层签名相同，模板检查无法判断意图。
 
 **模块边界由工程选择。** 规则相同的两个模块各自例化一个私有组合模块，10,816 组输入的结果和通用综合成本与局部写法相同。另一组流水线改按字段接线后保留了实例层次和寄存器路径，但丢失中间接口分组。需要该检查时可保留局部接口声明。接口重排会改变双 RTL 的按位置端口顺序。
 
@@ -56,10 +56,10 @@ cargo test --locked --all-targets
 cargo test --locked --all-targets --features llvm-orc
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --test port_widths -- --ignored
-cargo build --locked --release --bin xdl
-cargo build --locked --release --features llvm-orc --bin xdl --target-dir target/stage92/finalorc
-x=target/release/xdl
-jit=target/stage92/finalorc/release/xdl
+cargo build --locked --release --bin xumi
+cargo build --locked --release --features llvm-orc --bin xumi --target-dir target/stage92/finalorc
+x=target/release/xumi
+jit=target/stage92/finalorc/release/xumi
 old=$(mktemp -d)
 git archive e7146ae8 stdlib | tar -x -C "$old"
 python3 -m experiments.stage92.integration --compiler "$x" --jit "$jit" --library-root "$old/stdlib"

@@ -4,8 +4,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from xdl_tools.records import Catalog
-from xdl_tools.records.connect import Plan
+from xumi_tools.records import Catalog
+from xumi_tools.records.connect import Plan
 from . import HERE
 
 

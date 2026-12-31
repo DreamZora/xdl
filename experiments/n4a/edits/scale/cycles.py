@@ -16,9 +16,9 @@ from . import TOP, circuit, layout, stimulus
 def design(size, mixed):
     lanes = layout(size, mixed)
     files = circuit(lanes)
-    msg = dict(version=1, top="Tree.xdl", libs=sorted(files.keys()-{"Tree.xdl"}), emit=["sv"])
+    msg = dict(version=1, top="Tree.xum", libs=sorted(files.keys()-{"Tree.xum"}), emit=["sv"])
     rows, files["run.jsonl"] = stimulus(lanes)
-    files["clock.xdlt"] = "timing for Tree { clock clk = 10ns }\n"
+    files["clock.xumt"] = "timing for Tree { clock clk = 10ns }\n"
     return files, rows, msg
 
 
@@ -38,7 +38,7 @@ def pair(work, compiler, warm, msg, expected=None):
 
 def boundary(work, compiler, warm, timing, legacy_records=False):
     low = 65536 if timing else (102292 if legacy_records else 110365)
-    extra = dict(timing=["clock.xdlt"]) if timing else dict(sim="run.jsonl")
+    extra = dict(timing=["clock.xumt"]) if timing else dict(sim="run.jsonl")
     prior = {}
     records = []
     for size in (low, low+1, low):
@@ -60,13 +60,13 @@ def boundary(work, compiler, warm, timing, legacy_records=False):
 
 def changes(work, compiler, warm, size, mixed, rounds):
     files, _, msg = design(size, mixed)
-    path = work/"Tree.xdl"
+    path = work/"Tree.xum"
     apply(work, {}, files)
     a = files[path.name]
     b = circuit(layout(size, mixed), swap=True)[path.name]
     broken = a.replace("x = x0)", "x = unknown)")
     normal = pair(work, compiler, warm, msg)
-    bad_clock = pair(work, compiler, warm, msg | dict(timing=["clock.xdlt"]), "E_LIMIT")
+    bad_clock = pair(work, compiler, warm, msg | dict(timing=["clock.xumt"]), "E_LIMIT")
     if size == 1000000:
         pair(work, compiler, warm, msg | dict(sim="run.jsonl"), "E_TARGET")
     else:
@@ -110,7 +110,7 @@ def changes(work, compiler, warm, size, mixed, rounds):
 
 def main():
     cli = argparse.ArgumentParser()
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--quick", action="store_true")
     cli.add_argument("--legacy-records", action="store_true",
                      help="use the pre-stage-23 unshared literal budget")

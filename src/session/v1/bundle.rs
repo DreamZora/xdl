@@ -7,10 +7,10 @@ use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
 use std::io::{self, Write};
 use std::process::ExitCode;
-use xdl::project::Project;
+use xumi::project::Project;
 
-const COMPILER: &str = concat!("xdl ", env!("CARGO_PKG_VERSION"));
-const COMMAND: [&str; 2] = ["xdl", "--session-v1"];
+const COMPILER: &str = concat!("xumi ", env!("CARGO_PKG_VERSION"));
+const COMMAND: [&str; 2] = ["xumi", "--session-v1"];
 
 pub(crate) fn digest(bytes: impl AsRef<[u8]>) -> String {
     hex(&Sha256::digest(bytes))

@@ -1,0 +1,7 @@
+version = 1
+top = "WordCache"
+source = "WordCache.xum"
+libs = ["CacheLine.xum"]
+
+[tests]
+write_allocate = "short.jsonl"

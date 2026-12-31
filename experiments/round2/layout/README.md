@@ -18,9 +18,9 @@ Python 3.14.4、XDL 0.6.0、Yosys 0.52 下八项单测通过，两轮完整运�
 
 | 片段及输入 | 原文件行 | 片段行 / 字节 | 模板行 | 物理存储 | 解释器拍数 |
 | --- | ---: | ---: | ---: | --- | ---: |
-| [TileQueue](../../../examples/conv/TileQueue.xdl) 的两组四银行和 4×4 字节排列，接回[完整 Conv](../../conv/results.json) | 82 | 37 / 1692 | 20 | 8 × 2 × 32 位 | 6,770 |
-| [Window](../../../examples/window/Window.xdl) 的两行缓存与三行拼接，[7×9×8 默认帧](../../window/results.json) | 58 | 13 / 696 | 16 | 2 × 9 × 8 位 | 778 |
-| [ScratchRam](../../../examples/storage/mcu/ScratchRam.xdl) 的四路字节写选通，[8b 单独端点](../../../docs/measurements/storage-system.json)的非零镜像和全部 16 种掩码 | 50 | 9 / 450 | 12 | 1 × 256 × 32 位 | 102 |
+| [TileQueue](../../../examples/conv/TileQueue.xum) 的两组四银行和 4×4 字节排列，接回[完整 Conv](../../conv/results.json) | 82 | 37 / 1692 | 20 | 8 × 2 × 32 位 | 6,770 |
+| [Window](../../../examples/window/Window.xum) 的两行缓存与三行拼接，[7×9×8 默认帧](../../window/results.json) | 58 | 13 / 696 | 16 | 2 × 9 × 8 位 | 778 |
+| [ScratchRam](../../../examples/storage/mcu/ScratchRam.xum) 的四路字节写选通，[8b 单独端点](../../../docs/measurements/storage-system.json)的非零镜像和全部 16 种掩码 | 50 | 9 / 450 | 12 | 1 × 256 × 32 位 | 102 |
 
 [命令入口](__main__.py)使用冻结源位置替换指定行，保留全部空白。模板行数取 Python 函数的完整源码。三份模板合计 48 行，替代显式 59 行，仍需维护其余 131 行 XDL、坐标与行号。当前生成文件共 122 行 Python，含 74 行公共部分及间隔，另依赖第一轮视图。窗口原版的三行拼接需要显式指定括号分组才能逐字节匹配。两份较短片段的模板行数均多于原文。此处只比较静态维护量，没有速度结论。
 

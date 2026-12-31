@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage53db.__main__ import FLAGS, parameters, read, run, verify
 from .__main__ import HERE, digest
 

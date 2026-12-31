@@ -2,7 +2,7 @@
 import gzip
 import unittest
 
-from xdl_tools.coverage import decode
+from xumi_tools.coverage import decode
 from ..stage86edits import sha, wire
 from . import ARCHIVE
 from .verify import verify

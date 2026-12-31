@@ -53,7 +53,7 @@ def memories(work, args, typed):
     results = {}
     for width, high, primed in [(8, 128, False), (9, 128, False), (9, 128, True), (9, 384, False)]:
         case = Case("read_old", width, 3)
-        command = ["input.xdl", "-P", f"W={width}", "-P", "D=3"]
+        command = ["input.xum", "-P", f"W={width}", "-P", "D=3"]
         if args.historical_unwritten:
             rows = ram_vectors(case, high, primed)
             source = ram_source(case, "local" if typed else "current", high)
@@ -61,7 +61,7 @@ def memories(work, args, typed):
             rows = list(defined_ram.defined_rows(case, high, primed))
             source = defined_ram.source(typed, high, primed)
             command += defined_ram.images(work, primed)
-        (work / "input.xdl").write_text(source)
+        (work / "input.xum").write_text(source)
         output = artifacts(work, args, command, typed)
         info = dict(samples=len(rows), source=checksum(source), outputs={t: checksum(v) for t, v in output.items()},
                     trace=memory_events(work, args, command, rows, case.ports[1]))
@@ -106,7 +106,7 @@ def scaling(work, args, typed, width, log):
     files = files_for("typed" if typed else "explicit", width, log)
     guarded = log and not args.historical_unwritten
     if guarded:
-        files["ScaleLog.xdl"] = defined_log.source()
+        files["ScaleLog.xum"] = defined_log.source()
     command = project(work, files, width)
     if guarded:
         command += defined_log.images(work)
@@ -158,14 +158,14 @@ def main():
         report["ram_contract"] = "zero-image-or-primed, visible-after-first-read"
     if not args.quick:
         report["tools"] = dict(iverilog=version("iverilog", "-V"), yosys=version("yosys", "-V"))
-    with TemporaryDirectory(prefix="xdl-f15-") as tmp:
+    with TemporaryDirectory(prefix="xumi-f15-") as tmp:
         work = Path(tmp)
         report["types"] = types(work, args)
         report["reserved"] = reserved(work, args)
         report["channels"] = {}
         for key in ("storage/event", "storage/async_fifo"):
-            (work / "input.xdl").write_text(names.load(key))
-            output = artifacts(work, args, ["input.xdl"], False)
+            (work / "input.xum").write_text(names.load(key))
+            output = artifacts(work, args, ["input.xum"], False)
             report["channels"][key] = {t: checksum(v) for t, v in output.items()}
         for style in ("explicit", "typed"):
             typed = style == "typed"

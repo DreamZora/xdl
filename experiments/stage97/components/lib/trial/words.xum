@@ -1,0 +1,6 @@
+library words {
+    export wide_shift from "wide_shift.xum"
+    export rotate from "rotate.xum"
+    export window from "window.xum"
+    private distance_valid from "distance_valid.xum"
+}

@@ -2,7 +2,7 @@
 
 from collections import Counter, deque
 
-from xdl_tools.observe import Difference, Drain, Stream
+from xumi_tools.observe import Difference, Drain, Stream
 
 
 def grants(trace, *, ready=None):

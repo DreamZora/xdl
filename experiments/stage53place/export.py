@@ -35,7 +35,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--op", choices=MODES, required=True)
     cli.add_argument("--seed", type=int, choices=SEEDS, default=71)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--out", type=Path, required=True, help="new directory")
     args = cli.parse_args()
     export(args.out.resolve(), args.compiler.resolve(strict=True), args.op, args.seed)

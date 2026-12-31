@@ -5,7 +5,7 @@ import json
 from shutil import copyfile
 from types import SimpleNamespace
 
-from xdl_tools.resources.synthesis import mapped_counts
+from xumi_tools.resources.synthesis import mapped_counts
 from ..baselines.runner import replay_hw
 from ..stage7a.runner import check_hierarchy, check_ports, invoke, success
 from ..stage8a.tracking import DIRECT, FORMATS

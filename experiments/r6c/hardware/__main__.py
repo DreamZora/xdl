@@ -55,7 +55,7 @@ def main():
         return
     if args.jobs < 1:
         parser.error("--jobs must be positive")
-    compiler = (args.compiler or Path("target/release/xdl")).resolve(strict=True)
+    compiler = (args.compiler or Path("target/release/xumi")).resolve(strict=True)
     paths = [p.resolve() for p in (args.json, args.cost, compiler) if p]
     if len(set(paths)) != len(paths):
         parser.error("compiler, report and cost need distinct files")

@@ -1,16 +1,25 @@
 """Exercise two consumers on the actual 3-by-5 product IR, including bit direction."""
 import json
+import os
+import subprocess
 from pathlib import Path
 import unittest
 
-from xdl_tools.ranges import check
-from xdl_tools.trace import Graph
+from xumi_tools.ranges import check
+from xumi_tools.trace import Graph
 
 
 class Products(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.ir = json.loads(Path(__file__).with_name("products.json").read_bytes())
+        archived = json.loads(Path(__file__).with_name("products.json").read_bytes())
+        source = "experiments/stage50hw/Products.xum"
+        cls.ir = json.loads(subprocess.check_output([
+            os.getenv("XUMI_COMPILER", "target/release/xumi"), source,
+            "-P", "A=3", "-P", "B=5", "--emit", "ir",
+        ]))
+        if archived["format"] != "xdl-ir-v1" or cls.ir != dict(archived, format="xumi-ir-v1", source=source):
+            raise ValueError("product IR differs from the archived hardware")
 
     def test_signedness_belongs_to_the_operation(self):
         for signed, u, s in [(False, [0, 217], [0, 255]), (True, [-126, 126], [-60, 64])]:

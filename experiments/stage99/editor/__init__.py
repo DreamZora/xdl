@@ -4,7 +4,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 WINDOW = HERE / "window"
-TOP, LEAF = "watch.xdl", "limit.xdl"
+TOP, LEAF = "watch.xum", "limit.xum"
 ORIGINAL = {name: (WINDOW / name).read_text() for name in (TOP, LEAF)}
 ROUNDS = 101
 CYCLE = ("stale_port", "three", "two")

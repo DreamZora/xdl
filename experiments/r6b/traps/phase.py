@@ -17,11 +17,11 @@ from . import INPUTS, OUTPUTS, plan
 from .check import GRAPH, SOURCES, TOP, VECTORS
 
 HERE = Path(__file__).parent
-SPEC = SimpleNamespace(SOURCES=SOURCES, GRAPH=GRAPH, INPUTS=INPUTS, OUTPUTS=OUTPUTS)
+SPEC = SimpleNamespace(SOURCES=[str(Path(p).with_suffix(".xdl")) for p in SOURCES], GRAPH=GRAPH, INPUTS=INPUTS, OUTPUTS=OUTPUTS)
 
 
 def registers(ir):
-    """Name registers from XDL roles, before synthesis aliases appear."""
+    """Name registers from Xumi roles, before synthesis aliases appear."""
     result = {}
     for path, unit in [("", TOP), *GRAPH[TOP].items()]:
         signals = ir["definitions"][unit]["signals"]
@@ -122,7 +122,7 @@ def replay(work, code, target, variant, labels, case):
 
 
 def compare(target, binary, archive, case):
-    with TemporaryDirectory(prefix="xdl-r6b-phase-") as tmp:
+    with TemporaryDirectory(prefix="xumi-r6b-phase-") as tmp:
         work = Path(tmp)
         command = runner.project(work, binary, SPEC, source_root=ARCHIVE)
         for name, checksum in archive["mapping"]["sources"].items():
@@ -158,7 +158,7 @@ def compare(target, binary, archive, case):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()
     binary = args.compiler.resolve(strict=True)

@@ -5,10 +5,10 @@ use crate::commands::properties::verilog::{self, id};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
-use xdl::ir::Role;
-use xdl::project::Build;
-use xdl::syntax::{Phase, PropertyKind};
-use xdl::verification::{Block, Node, Rule};
+use xumi::ir::Role;
+use xumi::project::Build;
+use xumi::syntax::{Phase, PropertyKind};
+use xumi::verification::{Block, Node, Rule};
 
 type Ports = BTreeMap<String, usize>;
 
@@ -59,13 +59,13 @@ fn expressions(block: &Block, used: &BTreeSet<usize>, text: &mut String) {
             }
             Node::Read { signal, ago: 0 } => id(&block.signals[*signal].pin),
             Node::Read { signal, ago } => {
-                ready = format!("xdl$age >= {ago}");
+                ready = format!("xumi$age >= {ago}");
                 let end = ago * width;
-                format!("xdl$past{signal}[{}:{}]", end - 1, end - width)
+                format!("xumi$past{signal}[{}:{}]", end - 1, end - width)
             }
             Node::Not { operand } => {
-                ready = format!("xdl$ready{operand}");
-                format!("!xdl$v{operand}")
+                ready = format!("xumi$ready{operand}");
+                format!("!xumi$v{operand}")
             }
             Node::Binary {
                 operator,
@@ -73,22 +73,22 @@ fn expressions(block: &Block, used: &BTreeSet<usize>, text: &mut String) {
                 right,
                 sign_bit,
             } => {
-                ready = format!("(xdl$ready{left} && xdl$ready{right})");
+                ready = format!("(xumi$ready{left} && xumi$ready{right})");
                 if matches!(operator.as_str(), "&" | "|") {
                     let neg = if operator == "&" { "!" } else { "" };
                     for side in [left, right] {
-                        write!(ready, " || (xdl$ready{side} && {neg}xdl$v{side})").unwrap();
+                        write!(ready, " || (xumi$ready{side} && {neg}xumi$v{side})").unwrap();
                     }
                 }
                 if sign_bit.is_some() {
-                    format!("$signed(xdl$v{left}) {operator} $signed(xdl$v{right})")
+                    format!("$signed(xumi$v{left}) {operator} $signed(xumi$v{right})")
                 } else {
-                    format!("xdl$v{left} {operator} xdl$v{right}")
+                    format!("xumi$v{left} {operator} xumi$v{right}")
                 }
             }
         };
-        writeln!(text, "wire [{}:0] xdl$v{i} = {value};", width - 1).unwrap();
-        writeln!(text, "wire xdl$ready{i} = {ready};").unwrap();
+        writeln!(text, "wire [{}:0] xumi$v{i} = {value};", width - 1).unwrap();
+        writeln!(text, "wire xumi$ready{i} = {ready};").unwrap();
     }
 }
 
@@ -119,7 +119,7 @@ fn observer(
             "monitor name {module} conflicts with a design definition"
         ));
     }
-    for pin in verilog::OUTPUTS.into_iter().chain(["xdl_live"]) {
+    for pin in verilog::OUTPUTS.into_iter().chain(["xumi_live"]) {
         if ports.contains_key(pin) {
             return Err(format!("monitor pin {pin} conflicts with a design port"));
         }
@@ -141,10 +141,10 @@ fn observer(
     let mut text = verilog::header(module, ports.iter());
     let mut updates = String::new();
     if let Some(depth) = depths.values().max() {
-        writeln!(text, "integer xdl$age;").unwrap();
+        writeln!(text, "integer xumi$age;").unwrap();
         writeln!(
             updates,
-            "        if (xdl$age < {depth}) xdl$age <= xdl$age + 1;"
+            "        if (xumi$age < {depth}) xumi$age <= xumi$age + 1;"
         )
         .unwrap();
         for (&signal, depth) in &depths {
@@ -154,10 +154,10 @@ fn observer(
                 .checked_mul(*depth)
                 .filter(|&size| size <= i32::MAX as usize)
                 .ok_or("history vector exceeds the Verilog index range")?;
-            writeln!(text, "reg [{}:0] xdl$past{signal};", bits - 1).unwrap();
+            writeln!(text, "reg [{}:0] xumi$past{signal};", bits - 1).unwrap();
             writeln!(
                 updates,
-                "        xdl$past{signal} <= (xdl$past{signal} << {}) | {{{}}};",
+                "        xumi$past{signal} <= (xumi$past{signal} << {}) | {{{}}};",
                 tap.width,
                 id(&tap.pin)
             )
@@ -172,16 +172,16 @@ fn observer(
         id(&reset.signal)
     );
     if let Some(i) = block.cancel {
-        write!(clear, " || xdl$v{i}").unwrap();
+        write!(clear, " || xumi$v{i}").unwrap();
     }
     let enable = block
         .enable
-        .map_or_else(|| "1'b1".to_string(), |i| format!("xdl$v{i}"));
+        .map_or_else(|| "1'b1".to_string(), |i| format!("xumi$v{i}"));
     if !updates.is_empty() {
         writeln!(
             text,
             "always @(posedge {}) begin
-    if ({clear}) xdl$age <= 0;
+    if ({clear}) xumi$age <= 0;
     else if ({enable}) begin
 {updates}    end
 end",
@@ -189,12 +189,12 @@ end",
         )
         .unwrap();
     }
-    let mut fire = format!("xdl$ready{}", rule.predicate);
+    let mut fire = format!("xumi$ready{}", rule.predicate);
     if let Some(i) = rule.when {
-        write!(fire, " && xdl$ready{i} && xdl$v{i}").unwrap();
+        write!(fire, " && xumi$ready{i} && xumi$v{i}").unwrap();
     }
     verilog::gate(&mut text, &format!("!({clear}) && {enable}"), &fire);
-    verilog::assertion(&mut text, &format!("!xdl$v{}", rule.predicate));
+    verilog::assertion(&mut text, &format!("!xumi$v{}", rule.predicate));
     text.push_str("endmodule\n");
     Ok(text)
 }
@@ -219,7 +219,7 @@ pub(super) fn render(
         let unit = &build.definitions[symbol];
         for block in unit.verification_blocks() {
             for rule in &block.rules {
-                let module = format!("XdlCheck_{}", rule.name);
+                let module = format!("XumiCheck_{}", rule.name);
                 let mut row = json!({
                     "definition":symbol, "source":unit.design.source, "at":rule.at,
                     "clock":block.clock, "edge":block.edge, "phase":block.phase,

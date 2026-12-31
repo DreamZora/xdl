@@ -40,7 +40,7 @@ impl<'a> Staging<'a> {
         let scratch = parent
             .canonicalize()
             .map_err(output_error)?
-            .join(format!(".xdl-extensions-{}", std::process::id()));
+            .join(format!(".xumi-extensions-{}", std::process::id()));
         fs::create_dir(&scratch).map_err(output_error)?;
         let stage = Self {
             products: scratch.join("products"),

@@ -5,6 +5,7 @@ from shutil import copytree
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.holdout import submitted
 from experiments.stage96.runner import equal, session
 from experiments.stage107.__main__ import write_rows
 from .oracle import HERE, TASKS, rows, sources
@@ -13,7 +14,7 @@ ANSWERS = HERE / 'answers'
 
 
 def final(task, arm):
-    path = ANSWERS/task/arm
+    path = submitted(ANSWERS)/task/arm
     return max(path.iterdir(), key=lambda p: int(p.name))
 
 
@@ -34,7 +35,7 @@ def check(exe, task, work):
     (work/'base.json').write_text(json.dumps(base))
     report = {}
     cmd = ['--baseline', 'base.json']
-    updated = {p.name: p.read_text() for p in final(task, 'review').glob('*.xdl')}
+    updated = {p.name: p.read_text() for p in final(task, 'review').glob('*.xum')}
 
     def preview(name, changes, code, full=False):
         args = cmd.copy()
@@ -72,25 +73,25 @@ def check(exe, task, work):
             equal(local['first'].get(selected), full['first'].get(selected), name)
         return local
 
-    original = 'bypass.xdl' if task == 'hub' else 'sample_delay.xdl'
+    original = 'bypass.xum' if task == 'hub' else 'sample_delay.xum'
     src = originals[original].decode()
     (work/original).write_text(src + '// source changed after the snapshot\n')
-    (work/'old.xdl').write_text(src)
-    stale = command(exe, task, work, [*cmd, '--replace', original+'=old.xdl'], 2)
+    (work/'old.xum').write_text(src)
+    stale = command(exe, task, work, [*cmd, '--replace', original+'=old.xum'], 2)
     equal(stale['diagnostic']['code'], 'E_STALE', task)
     report['stale'] = stale['diagnostic']['code']
     (work/original).write_text(src)
 
     if task == 'hub':
-        crossed = originals['hub.xdl'].decode().replace("data = data_a", "data = data_b")
-        bad = pair('swapped', {**updated, 'hub.xdl': crossed}, 1)
+        crossed = originals['hub.xum'].decode().replace("data = data_a", "data = data_b")
+        bad = pair('swapped', {**updated, 'hub.xum': crossed}, 1)
         equal((bad['wiring'], bad['first']), ('failed', {}), task)
         # The public data coincide. Hidden input bytes separate the two origins.
         write_rows(work, rows(task, 5), 'reserved.jsonl')
 
         def hidden(change, expected):
-            overlays = {str(work/p): v for p, v in {**updated, 'hub.xdl': change}.items()}
-            req = dict(version=1, top="hub.xdl", libs=sources(task)[1:],
+            overlays = {str(work/p): v for p, v in {**updated, 'hub.xum': change}.items()}
+            req = dict(version=1, top="hub.xum", libs=sources(task)[1:],
                        sim="reserved.jsonl", overlays=overlays)
             mismatch, = session(work, exe, [req])
             fault = mismatch['diagnostic']['event']
@@ -101,15 +102,15 @@ def check(exe, task, work):
         report['reserved_swap'] = hidden(crossed, [2, 'wire_a', 2, 0])
         # The frozen wiring contract covered data, not the two low-activity
         # flags. Test what full-plan acceptance actually guarantees.
-        flag = originals['hub.xdl'].decode().replace("tail = tail_b", "tail = mark_b")
-        pair('unlisted_flag', {**updated, 'hub.xdl': flag}, 0)
+        flag = originals['hub.xum'].decode().replace("tail = tail_b", "tail = mark_b")
+        pair('unlisted_flag', {**updated, 'hub.xum': flag}, 0)
         report['reserved_flag'] = hidden(flag, [10, 'wire_b', 82, 83])
         expanded = json.loads(originals['wiring.json'])
         expanded['checks']['hub.tx_b.tail'] = ['input', 1, 'tail_b']
         (work/'wiring.json').write_text(json.dumps(expanded))
         (work/'base.json').write_text(json.dumps(command(exe, task, work, [], 0)))
-        (work/'flag.xdl').write_text(flag)
-        flags = [*cmd, '--replace', 'hub.xdl=flag.xdl']
+        (work/'flag.xum').write_text(flag)
+        flags = [*cmd, '--replace', 'hub.xum=flag.xum']
         for source in updated:
             flags.extend(['--replace', source+'=draft-'+source])
         observed = command(exe, task, work, flags, 1)
@@ -118,7 +119,7 @@ def check(exe, task, work):
         equal(report['extended_contract'], 'E_WIRING', task)
         (work/'wiring.json').write_bytes(originals['wiring.json'])
         (work/'base.json').write_text(json.dumps(base))
-        cut = pair('one_sided', {'frame.xdl': updated['frame.xdl']}, 1)
+        cut = pair('one_sided', {'frame.xum': updated['frame.xum']}, 1)
         equal(cut['first']['decoded'], [2, 'left', 2, 1], task)
         fault = src.replace("a ^ b", "a | b")
         peer = pair('wrong_live', {**updated, original: fault}, 1)
@@ -130,8 +131,8 @@ def check(exe, task, work):
         bad = pair('oversize', {**updated, original: duplicate}, 1)
         equal((bad['wiring'], bad['first']), ('matched', {}), task)
         equal(bad['violations'], [dict(actual=21, max=17, metric='register_bits')], task)
-        peer = updated['press.xdl'].replace('en = ed', 'en = er')
-        broken = pair('wrong_enable', {**updated, 'press.xdl': peer}, 1)
+        peer = updated['press.xum'].replace('en = ed', 'en = er')
+        broken = pair('wrong_enable', {**updated, 'press.xum': peer}, 1)
         equal(broken['first']['peers'], [3, 'yd', 4, 2], task)
     success = pair('restored', updated, 0)
     equal(success['selection']['deferred'], ['bypass'] if task == 'hub' else [], task)

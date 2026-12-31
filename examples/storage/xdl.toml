@@ -1,7 +1,0 @@
-version = 1
-top = "Rom"
-source = "rom.xdl"
-[images]
-CODE = "rom.hex"
-[tests]
-read = "rom.jsonl"

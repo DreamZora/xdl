@@ -42,7 +42,7 @@ next=target/check-hardware-release
 mkdir "$next"
 python3 -m experiments.integration.hardware.outputs --production "$final" "$installed" "$next"
 python3 -m experiments.r8.hardware.faults \
-  --compiler "$final/B/target/x86_64-unknown-linux-gnu/release/xdl" --json "$next/faults.json"
+  --compiler "$final/B/target/x86_64-unknown-linux-gnu/release/xumi" --json "$next/faults.json"
 python3 -m experiments.integration.hardware.production --compare \
   "$build" "$final" "$work" "$next" "$next/production.json.gz"
 python3 -m experiments.integration.hardware.production "$next/production.json.gz"

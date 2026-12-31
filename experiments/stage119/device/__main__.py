@@ -13,23 +13,23 @@ from . import oracle, pins
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SHARE = Path(os.environ.get("XDL_ICE_ROOT", "/usr"), "share").resolve()
+SHARE = Path(os.environ.get("XUMI_ICE_ROOT", "/usr"), "share").resolve()
 MODEL = SHARE / "yosys/ice40/cells_sim.v"
 
 
 def compile_design(work, compiler, readers, policy, rows, standard):
     root = ROOT / "lib"
-    source = (ROOT / "bank.xdl").read_text()
+    source = (ROOT / "bank.xum").read_text()
     if standard:
         root = standard
         source = source.replace("import trial.memory", "import std.memory")
-    (work/"bank.xdl").write_text(source)
+    (work/"bank.xum").write_text(source)
     (work/"sim.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
-    cmd = [compiler, "bank.xdl", "--library-root", root, "-P", "D=256", "-P", "W=16",
+    cmd = [compiler, "bank.xum", "--library-root", root, "-P", "D=256", "-P", "W=16",
            "-P", f"R={readers}", "-P", f"POLICY={policy}"]
     trace = run(work, *cmd, "--sim", "sim.jsonl").splitlines()
     require(json.loads(trace.pop()) == dict(engine="interpreter", status="ok",
-                                           samples=len(rows), checked=len(rows)), "XDL replay")
+                                           samples=len(rows), checked=len(rows)), "Xumi replay")
     require(len(trace) == len(rows), "missing samples")
     run(work, *cmd, "--emit", "rtlil", "-o", "bank.il")
     if readers == 2 and policy == 1:

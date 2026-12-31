@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.observe import Difference
+from xumi_tools.observe import Difference
 
 from ..stage6a.oracle import vectors_text
 from ..stage6b import runner as events
@@ -123,7 +123,7 @@ class Corrected(Archive):
         old = json.loads(Archive.snapshot.read_bytes())
         self.assertEqual(self.report["refusals"], old["refusals"])
         self.assertEqual({k for k, v in self.report["files"].items() if v != old["files"][k]},
-                         {"stdlib/trial/XMaskMerge.xdl"})
+                         {"stdlib/trial/XMaskMerge.xum"})
         for key, row in self.rows.items():
             before = old["cases"][key]
             affected = key.startswith("MaskedPick_") and row["variant"] != "explicit"

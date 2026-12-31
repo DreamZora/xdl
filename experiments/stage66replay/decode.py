@@ -3,7 +3,7 @@ import json
 import re
 import shutil
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage33b.audit import declarations, drivers, sites
 from ..stage33b.__main__ import digest, run
 from ..stage36a.audit import elaborated

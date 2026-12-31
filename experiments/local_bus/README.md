@@ -1,6 +1,6 @@
 # R1 单笔本地总线端点
 
-[LocalBus](../../examples/local_bus/LocalBus.xdl) 管理一笔在途请求和寄存响应，[LocalDevice](../../examples/local_bus/LocalDevice.xdl) 实现带读清零别名的 32 位设备寄存器。这是 [R1 的独立端点](../../docs/rv32-plan.md#总线独立验收)。它不依赖 CPU，尚未接入取指、访存、异常、AXI 或 AHB。
+[LocalBus](../../examples/local_bus/LocalBus.xum) 管理一笔在途请求和寄存响应，[LocalDevice](../../examples/local_bus/LocalDevice.xum) 实现带读清零别名的 32 位设备寄存器。这是 [R1 的独立端点](../../docs/rv32-plan.md#总线独立验收)。它不依赖 CPU，尚未接入取指、访存、异常、AXI 或 AHB。
 
 ## 重放
 
@@ -9,14 +9,14 @@
 ```sh
 cargo build --release --locked
 python3 -m unittest experiments.local_bus.test_oracle
-python3 -m experiments.local_bus --compiler target/release/xdl --json target/local-bus.json
+python3 -m experiments.local_bus --compiler target/release/xumi --json target/local-bus.json
 ```
 
 [固定结果](../../docs/measurements/local-bus.json)含二进制与输入摘要、首个偏差、层次节点和综合规模。换编译器后摘要会变，必须用该编译器的实际输出重新核对行为。
 
 ## 协议与观察点
 
-- 上升沿采样，单钟高有效同步复位。复位优先级最高。即使沿前 `rsp_valid` 和 `rsp_ready` 同时为 1，复位拍也不交付。沿后在途项、设备值和副作用计数均清空。XDL 禁止以域复位作普通组合数据，直接写 `!rst & !pending` 会触发 `E_RESET`。
+- 上升沿采样，单钟高有效同步复位。复位优先级最高。即使沿前 `rsp_valid` 和 `rsp_ready` 同时为 1，复位拍也不交付。沿后在途项、设备值和副作用计数均清空。Xumi 禁止以域复位作普通组合数据，直接写 `!rst & !pending` 会触发 `E_RESET`。
 - 非复位拍，沿前 `req_valid & req_ready` 接受请求。设备只在该沿更新一次，响应沿后可见。沿前 `rsp_valid & rsp_ready` 完成响应。响应未完成时请求端必须保持下一笔有效负载，端点保持当前响应。完成拍不接收新请求，最小发射间隔两拍。
 - `0x1000` 至 `0x1003` 按小端字节寻址，`size_code` 为 0、1、2 时分别传输 1、2、4 字节，须自然对齐。读写均要求四位 `strb` 精确选中地址对应的字节。数据位于原字节通道，未选中通道读回零。例子中地址 `0x1001` 写一个字节，要用 `strb=2`，取 `wdata[15:8]`。
 - `0x1004` 仅允许整字读取，响应保存清零前的值。每笔成功写和读清零都令 16 位 `effects` 加一，按模 65536 回绕。`image` 暴露当前寄存器值。错误地址、非法宽度、未对齐、错误选通及写别名仅返回错误，无副作用。

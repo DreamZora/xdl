@@ -4,7 +4,7 @@
 
 ## 题目和隔离
 
-按[首轮合同](../experiments/stage80select/README.md#后三轮的进入条件)复核普通 XDL 库的调用方。使用 [RC2](stage-83.md) 修订 `4332b874` 的静态程序 `d3f70c13` 和同修订 ORC `7524e2f6`。增量库固定为 `4d8257c6` 的 [checked.select](../experiments/stage80select/library/checked) 和[对偶 IndexValid](../experiments/stage80select/library/dual/IndexValid.xdl)。库在临时副本中组合，两个根显式给出。未改编译器、标准库或交付包。
+按[首轮合同](../experiments/stage80select/README.md#后三轮的进入条件)复核普通 Xumi 库的调用方。使用 [RC2](stage-83.md) 修订 `4332b874` 的静态程序 `d3f70c13` 和同修订 ORC `7524e2f6`。增量库固定为 `4d8257c6` 的 [checked.select](../experiments/stage80select/library/checked) 和[对偶 IndexValid](../experiments/stage80select/library/dual/IndexValid.xum)。库在临时副本中组合，两个根显式给出。未改编译器、标准库或交付包。
 
 [题面](../experiments/stage80fourth/TASK.md)、[起点](../experiments/stage80fourth/start)、[独立判据和输入](../experiments/stage80fourth/__init__.py)先提交为 `f3e2dad7`。[四份首稿](../experiments/stage80fourth/first)在统一验收前提交为 `e8b08d53`。[验收与归档](../experiments/stage80fourth/results.json)为 `4543da02`。第四轮自拟固定端口题，未查阅保留工程，不代替第三轮的独立验收。
 
@@ -12,10 +12,10 @@
 
 | 发题顺序 | 任务与写法 | 增行 / 删行 | 作答者改动的位置 | 首稿、首次诊断、修复 |
 | --- | --- | ---: | --- | --- |
-| 1 | [五路选择，显式](../experiments/stage80fourth/first/explicit/Select.xdl) | 6 / 4 | 扩端口，用高位选末字分支，低两位非零则该分支为零 | 通过、无、0 |
-| 2 | [五路选择，库](../experiments/stage80fourth/first/library/Select.xdl) | 2 / 2 | 扩端口，XMux 的 N 改为 5，保留 W=5 | 通过、无、0 |
-| 3 | [九路译码，库](../experiments/stage80fourth/first/library/Decode.xdl) | 3 / 3 | 扩端口，XOneHotDecode 的 N 改为 9 | 通过、无、0 |
-| 4 | [九路译码，显式](../experiments/stage80fourth/first/explicit/Decode.xdl) | 10 / 6 | 扩端口，逐个比较 0～8 并重组向量，按位判断合法性 | 通过、无、0 |
+| 1 | [五路选择，显式](../experiments/stage80fourth/first/explicit/Select.xum) | 6 / 4 | 扩端口，用高位选末字分支，低两位非零则该分支为零 | 通过、无、0 |
+| 2 | [五路选择，库](../experiments/stage80fourth/first/library/Select.xum) | 2 / 2 | 扩端口，XMux 的 N 改为 5，保留 W=5 | 通过、无、0 |
+| 3 | [九路译码，库](../experiments/stage80fourth/first/library/Decode.xum) | 3 / 3 | 扩端口，XOneHotDecode 的 N 改为 9 | 通过、无、0 |
+| 4 | [九路译码，显式](../experiments/stage80fourth/first/explicit/Decode.xum) | 10 / 6 | 扩端口，逐个比较 0～8 并重组向量，按位判断合法性 | 通过、无、0 |
 
 无失败、超时或额外修复稿。核对签名、IR 实例路径和源码差异后，未发现非目标端口、旁路、库或其它文件的误改。两份库答卷都从实例直接接回两个输出。两份显式答卷都在调用方实现选择与有效性。这里只统计答卷相对起点的行差。默认模型设置相同，具体模型修订、作答用时和 token 未测。无人类作答数据。
 

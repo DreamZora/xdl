@@ -1,5 +1,0 @@
-version = 1
-top = "BufferedRle"
-source = "BufferedRle.xdl"
-libs = ["../rle/Rle.xdl", "../storage/fifo.xdl"]
-tests = { frames = "short.jsonl" }

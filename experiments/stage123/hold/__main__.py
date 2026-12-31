@@ -1,5 +1,6 @@
 """Replay independent meter transactions and score two unseen window migrations."""
 
+from experiments.holdout import submitted
 from argparse import ArgumentParser
 from difflib import ndiff
 import json
@@ -62,7 +63,7 @@ def reference(edit):
 
 def trace(exe, work, case):
     data = ''.join(json.dumps(dict(inputs=r['inputs']))+'\n' for r in case.rows)
-    raw = subprocess.check_output([exe, case.top+'.xdl', '--sim', '-'], text=True, cwd=work,
+    raw = subprocess.check_output([exe, case.top+'.xum', '--sim', '-'], text=True, cwd=work,
                                   input=data, timeout=30)
     received = list(map(json.loads, raw.splitlines()))
     summary = received.pop()
@@ -80,7 +81,7 @@ def trace(exe, work, case):
 
 
 def faults(exe, work, case):
-    file = work / 'meter.xdl'
+    file = work / 'meter.xum'
     original = file.read_text()
     changes = {
         'swap': (('? hw_front :', '? hw_rear :'), ('? hw_rear :', '? hw_front :')),
@@ -149,7 +150,7 @@ def check_software(work, edit, generated):
 
 def materialize(source, work):
     if source.is_file():
-        run(Path.cwd(), sys.executable, '-m', 'xdl_tools.regmap', source, '--out', work)
+        run(Path.cwd(), sys.executable, '-m', 'xumi_tools.regmap', source, '--out', work)
     else:
         shutil.copytree(source, work)
 
@@ -159,7 +160,7 @@ def verify(exe, source, case):
         work = Path(tmp)/'active'
         materialize(source, work)
         top = case.top
-        args = [exe, top+'.xdl']
+        args = [exe, top+'.xum']
         score = dict(cycles=len(case.rows), accesses=case.stats,
                      software=check_software(work, top=='energy', source.is_file()))
         first = trace(exe, work, case)
@@ -177,7 +178,7 @@ def verify(exe, source, case):
 
 def paired(exe, arm):
     start = HERE/'edit'/arm
-    end = HERE/'answers'/arm/'1'
+    end = submitted(HERE / "answers")/arm/'1'
     names = sorted(p.name for p in start.iterdir())
     require(set(p.name for p in end.iterdir()) == set(names)|{'times.txt'}, 'modified files')
     changes = []

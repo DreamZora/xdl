@@ -16,7 +16,7 @@ FIXTURE = Path(__file__).resolve().parent / "fixture"
 
 class V1Images(unittest.TestCase):
     def test_only_sources_consume_overlays(self):
-        source = Path("examples/storage/rom.xdl").resolve()
+        source = Path("examples/storage/rom.xum").resolve()
         image = source.with_suffix(".hex")
         request = dict(version=1, top=str(source), images={"CODE": str(image)},
                        overlays={str(image): "not hex"})
@@ -34,13 +34,13 @@ class ProjectImages(LspClient):
     def setUp(self):
         super().setUp()
         shutil.copytree(FIXTURE, self.root, dirs_exist_ok=True)
-        self.top = self.root / "Pair.xdl"
-        self.child = self.root / "table/Table.xdl"
+        self.top = self.root / "Pair.xum"
+        self.child = self.root / "table/Table.xum"
         self.code = self.root / "code.hex"
         self.data = self.root / "table/data words.mem"
         self.scratch = self.root / "scratch"
         self.scratch.mkdir()
-        self.manifest = self.root / "xdl.toml"
+        self.manifest = self.root / "xumi.toml"
 
     def launch(self, **options):
         with patch.dict(os.environ, TMPDIR=str(self.scratch)):
@@ -49,7 +49,7 @@ class ProjectImages(LspClient):
     def issue(self, path, version, code, where):
         item, = self.diagnostics(path.as_uri(), version)
         self.assertEqual((item["code"], item["range"]), (code, where))
-        self.assertNotIn("xdl-buffer-", item["message"])
+        self.assertNotIn("xumi-buffer-", item["message"])
         self.assertEqual(list(self.scratch.iterdir()), [])
         return item
 
@@ -77,18 +77,18 @@ class ProjectImages(LspClient):
     def test_sibling_binding_is_not_visible(self):
         peer = self.root / "peer"
         peer.mkdir()
-        (peer / "xdl.toml").write_text(
-            'version = 1\ntop = "Other"\nsource = "Other.xdl"\n'
+        (peer / "xumi.toml").write_text(
+            'version = 1\ntop = "Other"\nsource = "Other.xum"\n'
             '[package]\nname = "peer"\nversion = "1.0.0"\n'
             '[images]\nSHARED = "seed"\n')
-        (peer / "Other.xdl").write_text("module Other(in x: bit, out y: bit) { drive y = x }")
+        (peer / "Other.xum").write_text("module Other(in x: bit, out y: bit) { drive y = x }")
         (peer / "seed").write_text("1\n2\n3\n")
         with self.manifest.open("a") as manifest:
-            manifest.write('peer = { path = "peer/xdl.toml", version = "1.0.0" }\n')
+            manifest.write('peer = { path = "peer/xumi.toml", version = "1.0.0" }\n')
         self.launch()
         self.open(self.child.as_uri(), self.child.read_text().replace("DATA", "SHARED"))
         item = self.issue(self.child, 1, "E_IMAGE", span(2, 40, 46))
-        self.assertIn(str(self.child.parent / "xdl.toml"), item["message"])
+        self.assertIn(str(self.child.parent / "xumi.toml"), item["message"])
         self.shutdown()
 
     def test_replaced_image_cannot_hide_an_alias(self):
@@ -109,8 +109,8 @@ class ProjectImages(LspClient):
         self.shutdown()
 
     def test_file_role_wins_over_source_suffix(self):
-        manifest = self.child.parent / "xdl.toml"
-        renamed = self.data.with_suffix(".xdl")
+        manifest = self.child.parent / "xumi.toml"
+        renamed = self.data.with_suffix(".xum")
         self.data.rename(renamed)
         manifest.write_text(manifest.read_text().replace(self.data.name, renamed.name))
         self.launch()
@@ -129,7 +129,7 @@ class ProjectImages(LspClient):
         self.manifest = materialize(work, "handoff", False)
         with (work / "machine-handoff.toml").open("a") as machine:
             machine.write('\n[images]\nCODE = "code.hex"\nDATA = "data.hex"\n')
-        rom = work / "lib/soc/mem/store/BootRom.xdl"
+        rom = work / "lib/soc/mem/store/BootRom.xum"
         code = work / "code.hex"
         original = code.read_text()
         self.launch()

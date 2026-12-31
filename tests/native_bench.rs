@@ -3,25 +3,25 @@
 use serde_json::{json, Value};
 use std::{fs, path::PathBuf, process::Command};
 
-const SOURCE: &str = "experiments/stage146/dispatcher.xdl";
+const SOURCE: &str = "experiments/stage146/dispatcher.xum";
 const PLAN: &str = include_str!("../experiments/stage146/return.toml");
 
 struct Case(PathBuf);
 
 impl Case {
     fn new(name: &str) -> Self {
-        let root = std::env::temp_dir().join(format!("xdl bench {name} {}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("xumi bench {name} {}", std::process::id()));
         fs::create_dir(&root).unwrap();
-        fs::copy(SOURCE, root.join("top.xdl")).unwrap();
+        fs::copy(SOURCE, root.join("top.xum")).unwrap();
         Self(root)
     }
 
     fn run(&self, text: &str, args: &[&str], code: i32) -> Value {
         fs::write(self.0.join("script.toml"), text).unwrap();
-        let output = Command::new(env!("CARGO_BIN_EXE_xdl"))
+        let output = Command::new(env!("CARGO_BIN_EXE_xumi"))
             .env_clear()
             .current_dir(&self.0)
-            .args(["bench", "top.xdl", "--plan", "script.toml"])
+            .args(["bench", "top.xum", "--plan", "script.toml"])
             .args(args)
             .output()
             .unwrap();
@@ -155,7 +155,7 @@ fn bind_all_alternatives_and_do_not_count_unobserved_results() {
 fn wide_random_feedback_and_identical_tuples_obey_reset_and_old_value_sampling() {
     let case = Case::new("wide");
     fs::write(
-        case.0.join("top.xdl"),
+        case.0.join("top.xum"),
         "module echo(in c:clock,in reset_n:bit,in tag:bit,in push:bit,
         in word_in:uint[257],out word_out:uint[257],out present:bit,out tag_out:bit){
         sync falling(c) reset low(reset_n) {
@@ -229,7 +229,7 @@ actual=["before.word_out"]
 #[test]
 fn too_many_wide_rows_are_rejected_before_expansion() {
     let case = Case::new("budget");
-    fs::write(case.0.join("top.xdl"),
+    fs::write(case.0.join("top.xum"),
         "module pipe(in clk:clock,in rst:bit,in a:uint[65536],out q:uint[65536]) {
            sync rising(clk) reset high(rst) { reg word_q:uint[65536]=0 next word_q=a drive q=word_q }
         }").unwrap();

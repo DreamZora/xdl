@@ -65,7 +65,7 @@ class Build:
 
     def ir(self):
         data = {
-            "format": "xdl-project-v1", "top": self.top,
+            "format": "xumi-project-v1", "top": self.top,
             "definitions": {n: module_ir(e.design, e.source.file) for n, e in self._order.items()},
         }
         return json.dumps(data, indent=2, ensure_ascii=False) + "\n"

@@ -9,7 +9,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from xdl_tools.contracts.replay import digest, file_digest, read_capture
+from xumi_tools.contracts.replay import digest, file_digest, read_capture
 from ..stage5.runner import edit
 from ..stage8c import Design
 from ..stage8c.oracle import workload
@@ -37,7 +37,7 @@ class Driver:
         self.refusals = {}
 
     def call(self, args, want):
-        command = [sys.executable, "-m", "xdl_tools.contracts", "--compiler", self.compiler, *args]
+        command = [sys.executable, "-m", "xumi_tools.contracts", "--compiler", self.compiler, *args]
         result = subprocess.run(command, cwd=self.work, text=True, capture_output=True,
                                 env=dict(os.environ, PYTHONPATH=str(ROOT)), timeout=60)
         require(result.returncode == CODES[want] and not result.stderr,
@@ -76,7 +76,7 @@ def pipeline(driver, depth):
     path = driver.work / folder
     generate(path, depth)
     events, transactions, stats = reference(depth)
-    source = [folder+"/FixedPipe.xdl", "--lib", folder+"/mul/Mul8.xdl", "-P", f"STAGES={depth}"]
+    source = [folder+"/FixedPipe.xum", "--lib", folder+"/mul/Mul8.xum", "-P", f"STAGES={depth}"]
     timeline = ["--events", folder+"/events.jsonl"]
     result = driver.check(folder, source, CHECKS, timeline, "sampled")
     require(result["bound"] == dict(edges=len(events)//2, rows=len(events)), result)
@@ -89,7 +89,7 @@ def pipeline(driver, depth):
     write(path/"empty.jsonl", empty)
     driver.check(folder+"_empty", source, CHECKS, ["--events", folder+"/empty.jsonl"], "uncovered")
 
-    top, mul = path/"FixedPipe.xdl", path/"mul/Mul8.xdl"
+    top, mul = path/"FixedPipe.xum", path/"mul/Mul8.xum"
     faults = {
         "internal": ((top, "move1 ? total : wide", "total") if depth == 3 else
                      (mul, "advance ? total : saved", "total")),
@@ -122,8 +122,8 @@ def pipeline(driver, depth):
 
 
 def elastic(driver):
-    src = driver.work / "Elastic.xdl"
-    original = (ROOT / "examples/elastic/next.xdl").read_text()
+    src = driver.work / "Elastic.xum"
+    original = (ROOT / "examples/elastic/next.xum").read_text()
     src.write_text(original)
     rows = list(map(json.loads, (HERE/"elastic.jsonl").read_text().splitlines()))
     source = [src.name]
@@ -198,21 +198,21 @@ def crossing(driver):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/p43/default/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/p43/default/release/xumi"))
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     start = file_digest(compiler)
-    with TemporaryDirectory(prefix="xdl-stream-") as tmp:
+    with TemporaryDirectory(prefix="xumi-stream-") as tmp:
         work = Path(tmp)
         driver = Driver(work, compiler)
         elastic(driver)
         for depth in (3, 4):
             pipeline(driver, depth)
         crossing(driver)
-        for name in ("UnknownRead.xdl", "partial.jsonl"):
+        for name in ("UnknownRead.xum", "partial.jsonl"):
             shutil.copyfile(HERE / name, work / name)
-        result = driver.check("unknown", ["UnknownRead.xdl"], FIELD, ["--events", "partial.jsonl"],
+        result = driver.check("unknown", ["UnknownRead.xum"], FIELD, ["--events", "partial.jsonl"],
                               "unknown", (6, "after", "unknown", "data_out", "known", None))
         require(result["first"]["bits"] == dict(value=15, known=15), result)
         require(file_digest(compiler) == start, "compiler changed")

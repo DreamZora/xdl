@@ -9,8 +9,8 @@ import subprocess
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest
+from xumi_tools.coverage import require
+from xumi_tools.project import digest
 from ..stage74edits.measure import finish, launch, memory, timeout
 from . import OUTPUTS, RC2, STEPS, SYSTEMS, Design, schedule, sha, wire
 

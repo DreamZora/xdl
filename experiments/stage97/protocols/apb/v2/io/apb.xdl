@@ -1,3 +1,0 @@
-library apb {
-    export endpoint from "endpoint.xdl"
-}

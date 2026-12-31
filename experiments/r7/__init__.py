@@ -1,6 +1,7 @@
 """Split instruction/data cache regression. One local request per aligned word."""
 
-SOURCES = ["examples/r7/WordCache.xdl", "examples/r7/CacheLine.xdl"]
+SOURCES = ["examples/r7/WordCache.xum", "examples/r7/CacheLine.xum"]
+ARCHIVED_SOURCES = ["examples/r7/WordCache.xdl", "examples/r7/CacheLine.xdl"]
 GRAPH = {"WordCache": dict(i0="CacheLine", i1="CacheLine", d0="CacheLine", d1="CacheLine"), "CacheLine": {}}
 HOST = dict(req_valid=1, fetch=1, addr=32, write_en=1, req_data=32, rsp_ready=1)
 DEVICE = dict(req_ready=1, rsp_valid=1, rsp_error=1, rsp_data=32)

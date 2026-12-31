@@ -2,10 +2,10 @@
 //! or an integer, including on a direct replay of a previous snapshot.
 use serde_json::json;
 use std::collections::BTreeMap;
-use xdl::{compile_configured, Parameter, Parameters};
+use xumi::{compile_configured, Parameter, Parameters};
 
 fn reject(source: &str, args: Parameters, code: &str) {
-    let error = compile_configured("unit.xdl", source, &args, &[]).unwrap_err();
+    let error = compile_configured("unit.xum", source, &args, &[]).unwrap_err();
     assert_eq!(error.code, code, "{source}: {error:?}");
     assert!(error.at.column > 0 && error.at.end_column > error.at.column);
 }
@@ -25,7 +25,10 @@ fn defaults_are_checked_even_when_overridden() {
             assert_eq!(json!(&unit.notices[0])["parameters"]["B"], false);
         }
         assert_eq!(unit.timing_json()["parameters"], json!({"N":0,"B":flag}));
-        assert_eq!(xdl::dump(&unit.design)["nodes"][0]["value"], u8::from(flag));
+        assert_eq!(
+            xumi::dump(&unit.design)["nodes"][0]["value"],
+            u8::from(flag)
+        );
         reject(&text.replace("bool=N==0", "bool=1"), args, "E_CONST");
     }
     reject(text, [("B".into(), 1u32.into())].into(), "E_PARAM");
@@ -57,9 +60,9 @@ fn literal_spellings_do_not_reserve_existing_names() {
         const fn keep(true:nat)->nat {return true}
         drive q=keep(false)
     }";
-    let design = xdl::compile("unit", source, &BTreeMap::new()).unwrap();
-    assert_eq!(xdl::dump(&design)["nodes"][0]["value"], 3);
-    xdl::compile(
+    let design = xumi::compile("unit", source, &BTreeMap::new()).unwrap();
+    assert_eq!(xumi::dump(&design)["nodes"][0]["value"], 3);
+    xumi::compile(
         "unit",
         "module T(in true:bit, out false:bit){drive false=true}",
         &BTreeMap::new(),
@@ -80,10 +83,10 @@ fn child_arguments_and_replay_distinguish_false_from_zero() {
         ("t".into(), source.into()),
         (
             "c".into(),
-            include_str!("../experiments/stage158params/count.xdl").into(),
+            include_str!("../experiments/stage158params/count.xum").into(),
         ),
     ]);
-    let mut project = xdl::project::Project::default();
+    let mut project = xumi::project::Project::default();
     let mut args = Parameters::from([
         ("F".into(), Parameter::Bool(false)),
         ("N".into(), 0u32.into()),

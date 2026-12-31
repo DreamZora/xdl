@@ -16,7 +16,9 @@ from ...stage22.project import definition
 from experiments.legacy_release import ROOT
 from .oracle import FAULT, trace
 
-HERE = Path(__file__).resolve().parent
+from experiments.holdout import original
+
+HERE = original(Path(__file__).resolve().parents[1]) / "hold"
 MODES = ("explicit", "narrow", "paired", "fault")
 TOP = "CreditDelta.xdl"
 LIBRARY = Path("stdlib/std/numeric.xdl")

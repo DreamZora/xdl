@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 from shutil import copyfile
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ...stage11.flow import MANIFEST, resolve, tools
 from ...stage33b.__main__ import digest, run
 from ...stage36a.audit import elaborated
@@ -32,7 +32,7 @@ def exports(root, design, compiler, reference_dir):
     work.mkdir()
     if design == "masked":
         shared.prepare(work, 512, manual=True)
-        cmd = [compiler, "Ram.xdl", "--image", "DATA=data.hex"]
+        cmd = [compiler, "Ram.xum", "--image", "DATA=data.hex"]
         cwd = work
     else:
         cmd = [compiler, *DESIGN]

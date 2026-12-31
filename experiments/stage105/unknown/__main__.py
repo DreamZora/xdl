@@ -15,9 +15,9 @@ from ...stage95.range.__main__ import decode
 HERE = Path(__file__).resolve().parent
 SHAPES = [(1, 1, 1), (1, 3, 1), (3, 1, 1), (2, 3, 1), (4, 2, 2), (3, 5, 2), (5, 3, 2)]
 DESIGNS = {
-    "mux": HERE.parent / "pick_2d.xdl",
-    "range": HERE.parent / "range/pick_2d.xdl",
-    "explicit": HERE.parent / "explicit/pick_2d.xdl",
+    "mux": HERE.parent / "pick_2d.xum",
+    "range": HERE.parent / "range/pick_2d.xum",
+    "explicit": HERE.parent / "explicit/pick_2d.xum",
 }
 
 
@@ -94,7 +94,7 @@ def verify(work, exe, root, shape):
         return p.stdout
 
     for name, source in DESIGNS.items():
-        events = run(HERE / "probe.xdl", "--lib", source, "--events", "events",
+        events = run(HERE / "probe.xum", "--lib", source, "--events", "events",
                      "--known-bits", "--batch-size", "64")
         records = list(map(json.loads, events.splitlines()))
         require(records.pop() == dict(checked=0, engine="interpreter", events=len(rows),
@@ -123,7 +123,7 @@ def verify(work, exe, root, shape):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--library-root", type=Path, default=Path("stdlib"))
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:

@@ -1,6 +1,6 @@
 use num_bigint::BigUint;
 use num_traits::One;
-use xdl::{
+use xumi::{
     compile,
     sim::{Interpreter, Values},
 };
@@ -61,7 +61,7 @@ fn underflow_overflow_and_cat_keep_all_bits() {
 
 #[test]
 fn active_low_reset_and_falling_edges() {
-    let source = include_str!("../examples/clocks/falling.xdl");
+    let source = include_str!("../examples/clocks/falling.xum");
     let design = compile("falling", source, &Default::default()).unwrap();
     let mut sim = Interpreter::new(&design).unwrap();
     for (rst, en, d, expected) in [(0, 1, 1, 0), (1, 1, 1, 1), (1, 0, 0, 1), (0, 0, 1, 0)] {

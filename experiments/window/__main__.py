@@ -68,9 +68,9 @@ def task(work, binary, orc, case, source, fault=None):
 def run(binary, orc, quick=False):
     source = SOURCE.read_text()
     report = dict(compiler=digest(binary), orc=digest(orc) if orc else None, quick=quick,
-                  source=digest(SOURCE), xdl=version(binary, "--version"), yosys=version("yosys", "-V"),
+                  source=digest(SOURCE), xumi=version(binary, "--version"), yosys=version("yosys", "-V"),
                   iverilog=version("iverilog", "-V"), vvp=version("vvp", "-V"), designs={})
-    with TemporaryDirectory(prefix="xdl-window-") as tmp:
+    with TemporaryDirectory(prefix="xumi-window-") as tmp:
         work = Path(tmp)
         (work / SOURCE.name).write_text(source)
         for param in ("W", "H"):
@@ -94,7 +94,7 @@ def run(binary, orc, quick=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--orc", type=Path, help="also require explicit ORC rejection")
     parser.add_argument("--quick", action="store_true", help="two configurations, no mutations")
     parser.add_argument("--json", type=Path)

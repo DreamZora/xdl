@@ -1,1 +1,1 @@
-"""iCE40 device replay across XDL outputs."""
+"""iCE40 device replay across Xumi outputs."""

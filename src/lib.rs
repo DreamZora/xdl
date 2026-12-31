@@ -77,7 +77,7 @@ use num_bigint::BigUint;
 use std::collections::BTreeMap;
 pub use verify_map::{strict_json, SavedMap};
 
-/// Parse and type-check one XDL module. The path is used only for source mapping.
+/// Parse and type-check one Xumi module. The path is used only for source mapping.
 pub fn compile(source: &str, text: &str, params: &BTreeMap<String, BigUint>) -> Result<ir::Design> {
     Ok(compile_with_timing(source, text, params, &[])?.design)
 }

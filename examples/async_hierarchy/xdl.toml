@@ -1,5 +1,0 @@
-version = 1
-top = "Pipeline"
-source = "Pipeline.xdl"
-libs = ["Stage.xdl"]
-tests = { reset = "short.jsonl" }

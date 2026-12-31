@@ -64,17 +64,17 @@ def _edit(files, name, old, new):
 
 def _swap(files, a, b):
     for left, right in ((a, b), (b, a)):
-        files = _edit(files, "top.xdl", f"row{left} = band[{left}]",
+        files = _edit(files, "top.xum", f"row{left} = band[{left}]",
                       f"row{left} = band[{right}]")
     return files
 
 
 def snapshots():
     base = {name: Path(__file__).with_name(name).read_text(encoding="utf-8")
-            for name in ("top.xdl", "strip.xdl", "lamp.xdl")}
+            for name in ("top.xum", "strip.xum", "lamp.xum")}
 
     def snapshot(name, files, **diagnostic):
-        return dict(name=name, files=files, top="top.xdl", dependency="strip.xdl",
+        return dict(name=name, files=files, top="top.xum", dependency="strip.xum",
                     params={"STEP": step}, rows=rows, children=136, **diagnostic)
 
     step = 1
@@ -82,7 +82,7 @@ def snapshots():
     original = snapshot("baseline", base)
     yield original
 
-    files = _edit(base, "lamp.xdl", "phase < duty", "(phase < duty) | (duty == 15)")
+    files = _edit(base, "lamp.xum", "phase < duty", "(phase < duty) | (duty == 15)")
     rows = _oracle(step, full_scale=True, reroute=False, blanking=False)
     yield snapshot("leaf", files)
 
@@ -96,14 +96,14 @@ def snapshots():
 
     for name in files:
         files = _edit(files, name, "in rst: bit,", "in rst: bit, in blank: bit,")
-    for name in ("top.xdl", "strip.xdl"):
+    for name in ("top.xum", "strip.xum"):
         files = _edit(files, name, "rst = rst,", "rst = rst, blank = blank,")
-    files = _edit(files, "lamp.xdl", "drive lit = ", "drive lit = blank ? 0 : ")
+    files = _edit(files, "lamp.xum", "drive lit = ", "drive lit = blank ? 0 : ")
     rows = _oracle(step, full_scale=True, reroute=True, blanking=True)
     yield snapshot("port", files)
 
-    broken = _edit(files, "lamp.xdl", "load ? level", "load ? levle")
-    yield snapshot("unknown", broken, error="E_NAME", primary="lamp.xdl")
+    broken = _edit(files, "lamp.xum", "load ? level", "load ? levle")
+    yield snapshot("unknown", broken, error="E_NAME", primary="lamp.xum")
     yield snapshot("fixed", files)
 
     # At the third write, phase 9, column 0 has duties 7 and 10 in rows

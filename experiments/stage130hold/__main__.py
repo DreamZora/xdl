@@ -1,4 +1,5 @@
-"""Replay the sealed calibration and console cases against a native XDL binary."""
+"""Replay the sealed calibration and console cases against a native Xumi binary."""
+from experiments.holdout import submitted
 import argparse
 import json
 from pathlib import Path
@@ -47,7 +48,7 @@ def failure(error):
 
 
 def mutations(work, exe, source, rows):
-    # Mount only the XDL binary, its Linux runtime and the project inputs.
+    # Mount only the Xumi binary, its Linux runtime and the project inputs.
     work.mkdir()
     run = isolated_run(work, exe)
 
@@ -107,7 +108,7 @@ def replay(work, exe, source, rows):
     if top == "calibration" and source.parent.name == "array":
         layout(ir)
     if top == "calibration":
-        sim = [exe, source.parents[1] / "probe.xdl", "--lib", source]
+        sim = [exe, source.parents[1] / "probe.xum", "--lib", source]
         vectors = [(probe(pins), want) for pins, want in rows]
     else:
         sim = cmd
@@ -139,15 +140,15 @@ def check(exe, work):
     report = dict(calibration=dict(inputs=len(card), partial=sum("x" in "".join(p.values())
                                                                  for p, _ in card)),
                   console=dict(inputs=len(audio)))
-    starter = HERE / "edit" / "console.xdl"
+    starter = HERE / "edit" / "console.xum"
     report["console"]["before"] = mutations(work / "starter", exe, starter, audio)
     for arm in ("plain", "array"):
-        answer = HERE / "submissions" / arm / "1" / "console.xdl"
+        answer = submitted(HERE / "submissions") / arm / "1" / "console.xum"
         equal(answer.read_text().split("{")[0], starter.read_text().split("{")[0], arm)
         report["console"][arm] = replay(work, exe, answer, audio)
-        report["calibration"][arm] = replay(work, exe, cal / arm / "calibration.xdl", card)
-    report["calibration"]["faults"] = mutations(work / "card", exe, cal / "array" / "calibration.xdl", card)
-    report["calibration"]["wiring"] = replay(work, exe, cal / "wiring.xdl", wiring)
+        report["calibration"][arm] = replay(work, exe, cal / arm / "calibration.xum", card)
+    report["calibration"]["faults"] = mutations(work / "card", exe, cal / "array" / "calibration.xum", card)
+    report["calibration"]["wiring"] = replay(work, exe, cal / "wiring.xum", wiring)
     return report
 
 

@@ -4,9 +4,9 @@
 
 ## 第三轮：逐字节检查三个组件
 
-[任务摘要](../experiments/through142/README.md)在 `6b5983b0` 登记。库冻结于 `0dd2922b`，程序为 `60baa571`。详细输入与[显式写法](../experiments/stage140streamhold/plain/journal.xdl)在接到冻结通知后、读取组件代码和首次迁移前存档于 `154dece0`。模型沿用早于本次库的[累计序号法](../experiments/stage8c/oracle.py)，另按字节跟踪组装、跨域、拆分三段。每次交付先核对最早尚未交付的一项，再查三个队列的完整内容。
+[任务摘要](../experiments/through142/README.md)在 `6b5983b0` 登记。库冻结于 `0dd2922b`，程序为 `60baa571`。详细输入与[显式写法](../experiments/stage140streamhold/plain/journal.xum)在接到冻结通知后、读取组件代码和首次迁移前存档于 `154dece0`。模型沿用早于本次库的[累计序号法](../experiments/stage8c/oracle.py)，另按字节跟踪组装、跨域、拆分三段。每次交付先核对最早尚未交付的一项，再查三个队列的完整内容。
 
-[迁移版](../experiments/stage140streamhold/typed/journal.xdl)的首次连接在 `20:37` 报 `E_TYPE`：调用方用了 `Group[N]`，而 `gather` 公开的载荷是 `Batch[N]`。数组同形还须同名。把调用方声明和 `crossing` 的实参一并改为 `Batch` 后通过。没有改变组件或预期。两个宽观察口独立检查，防止组装、拆分反向出错而在最终字节流上互相抵消。
+[迁移版](../experiments/stage140streamhold/typed/journal.xum)的首次连接在 `20:37` 报 `E_TYPE`：调用方用了 `Group[N]`，而 `gather` 公开的载荷是 `Batch[N]`。数组同形还须同名。把调用方声明和 `crossing` 的实参一并改为 `Batch` 后通过。没有改变组件或预期。两个宽观察口独立检查，防止组装、拆分反向出错而在最终字节流上互相抵消。
 
 | 每组项数 / 队列深度 | 事件 | 接受 | 交付 | 复位取消 | 收集满组替换 | 拆分末项替换 | 同时沿 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -24,7 +24,7 @@
 | `scatter` 拒绝交出末项 | 206，`posted` | 0 → 1 |
 | 接收端全链路改为下降沿 | 43，`posted` | 0 → 1 |
 
-另将深度改为 3，`E_CHANNEL` 在 `crossing.xdl:9:35` 拒绝并给出 `journal.path` 的调用点。
+另将深度改为 3，`E_CHANNEL` 在 `crossing.xum:9:35` 拒绝并给出 `journal.path` 的调用点。
 
 ## 第四轮：同值字节的级别不能串位
 

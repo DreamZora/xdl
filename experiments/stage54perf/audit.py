@@ -7,7 +7,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from xdl_tools.project import ProjectError, digest, resolve
+from xumi_tools.project import ProjectError, digest, resolve
 from .__main__ import prepare
 from .fixture import LIBS, PACKAGES, line, requests, require
 
@@ -40,7 +40,7 @@ def probes(compiler, directory, leaf, mode):
     cold, hot = map(json.loads, result.stdout.splitlines())
     require(cold["ok"] and not cold["plan_reused"] and hot["plan_reused"]
             and hot["trace"] == cold["trace"], mode)
-    rows = [r for r in result.stderr.decode().splitlines() if '/ops.xdl"' in r]
+    rows = [r for r in result.stderr.decode().splitlines() if '/ops.xum"' in r]
     checked = [r for r in rows if "AT_SYMLINK_NOFOLLOW" in r]
     opened = sum(r.startswith("openat(") for r in rows)
     require(opened == 4 and len(checked) == (8 if mode == "roots" else 0), rows)
@@ -61,7 +61,7 @@ def scopes(compiler, ctx):
     manifest = ctx["extension"]
     root = manifest.parent
     configuration = root / PACKAGES[0] / "package.toml"
-    member = root / PACKAGES[1] / "Multiply.xdl"
+    member = root / PACKAGES[1] / "Multiply.xum"
     failures = {}
     for path, changed, expected in [
             (configuration, configuration.read_text().partition("[dependencies]")[0], "E_EXTENSION"),
@@ -85,7 +85,7 @@ def identities(compiler, manifest):
     """An unlisted directory cannot re-export private files under another name."""
     root = manifest.parent
     parent, private = [root / name for name in PACKAGES]
-    top = root / "Product.xdl"
+    top = root / "Product.xum"
     base = manifest.read_text()
     original = top.read_text()
     entry = parent / "package.toml"
@@ -103,9 +103,9 @@ def identities(compiler, manifest):
         resolved = resolve(manifest, compiler=compiler)
         require(resolved.extensions.closure["bench.base"].directory == private, "wrong dependency")
         entry.write_text(saved)
-        top.write_text(original.replace("import bench.exec.ops as Exec", 'import Cells from "alias/ops.xdl"')
+        top.write_text(original.replace("import bench.exec.ops as Exec", 'import Cells from "alias/ops.xum"')
                        .replace("Exec.Calculate", "Cells.Multiply"))
-        for name in ("Multiply.xdl", "ops.xdl"):
+        for name in ("Multiply.xum", "ops.xum"):
             (alias / name).hardlink_to(private / name)
         try:
             resolve(manifest, compiler=compiler)

@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from .__main__ import ROUNDS, schedule, summarize
 from .fixture import sources
 from .probe import BASE

@@ -81,8 +81,8 @@ def replay(work: Path, command, plans, engine):
         previous = signal.signal(signal.SIGALRM, expired)
         signal.setitimer(signal.ITIMER_REAL, 30)
         try:
-            lines = (work / "Core32.xdl").read_text().splitlines()
-            locations = {line.split()[1]: f"Core32.xdl:{i} in Core32"
+            lines = (work / "Core32.xum").read_text().splitlines()
+            locations = {line.split()[1]: f"Core32.xum:{i} in Core32"
                          for i, line in enumerate(lines, 1) if line.strip().startswith("drive ")}
             return exchange(process, plans, engine, locations)
         finally:

@@ -1,0 +1,7 @@
+library Queues {
+    export XSyncFifo from "XSyncFifo.xum"
+    export XSkid from "XSkid.xum"
+    export XFork2 from "XFork2.xum"
+    export XJoin2 from "XJoin2.xum"
+    export XDelay from "XDelay.xum"
+}

@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 
 def export(work, compiler, module, width, depth):
     il = module+".il"
-    run(work, compiler, "Ram.xdl", "-P", f"W={width}", "-P", f"D={depth}",
+    run(work, compiler, "Ram.xum", "-P", f"W={width}", "-P", f"D={depth}",
         "--emit", "rtlil", "-o", il)
     for suffix, passes in (("", ""), ("FF", "opt_dff; ")):
         name = module+suffix
@@ -31,7 +31,7 @@ def replay(work, baseline, candidate, mode, writes, width, depth):
     text = four_source(mode)
     if writes == "whole":
         text = text.replace("wdata, we, mask)", "wdata, we)")
-    (work/"Ram.xdl").write_text(text)
+    (work/"Ram.xum").write_text(text)
     export(work, baseline, "Base", width, depth)
     export(work, candidate, "Trial", width, depth)
     require(digest(work/"Base.il") != digest(work/"Trial.il"), "missing RTLIL candidate")
@@ -72,7 +72,7 @@ def replay(work, baseline, candidate, mode, writes, width, depth):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--baseline", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--baseline", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--candidate", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--compare", action="store_true")

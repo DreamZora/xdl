@@ -34,7 +34,7 @@ def bindings(work, item, key):
     text = item.source
     if key == 'std':
         text = text.replace('import trial.credit', 'import std.stream as credit')
-    path = work / (item.top + '.xdl')
+    path = work / (item.top + '.xum')
     path.write_text(text)
     return path
 
@@ -111,8 +111,8 @@ def verify(work, exe, item, key, explicit=False):
         path.write_text((HERE/'explicit'/path.name).read_text())
         params = dict(W=params['W'])
         if item.top == 'audio':
-            (work/'readback.xdl').write_text((HERE/'explicit/readback.xdl').read_text())
-            libs.append('readback.xdl')
+            (work/'readback.xum').write_text((HERE/'explicit/readback.xum').read_text())
+            libs.append('readback.xum')
     write_rows(work, rows, 'samples')
     req = dict(version=1, top=path.name, params=params, libs=libs, sim='samples',
                library_roots=[] if explicit else ['lib'], emit=FORMATS + ['ir'])
@@ -157,7 +157,7 @@ def main():
     parser.add_argument('--static-orc', action='store_true', help='both engines without system libraries')
     args = parser.parse_args()
     lib = args.library_root.resolve(strict=True)
-    key = 'std' if (lib/'std/stream.xdl').is_file() else 'trial'
+    key = 'std' if (lib/'std/stream.xum').is_file() else 'trial'
     exe = args.compiler.resolve(strict=True)
     report = {}
     with TemporaryDirectory() as tmp:

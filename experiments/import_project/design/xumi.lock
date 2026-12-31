@@ -1,0 +1,50 @@
+{
+  "dependencies": [],
+  "format": "xumi-lock-v1",
+  "imports": {
+    "Combine.xum": {
+      "kind": "module",
+      "library": "Bits",
+      "name": "Combine",
+      "public": true,
+      "sha256": "ce594d68891f894fd1d1ced37cbc549e99f2a9e1793e73517dfc3b8bbff8b536"
+    },
+    "bits.xum": {
+      "kind": "library",
+      "library": "Bits",
+      "name": "Bits",
+      "public": true,
+      "sha256": "68952c9addc19b3aebec2ce99215d3faa07f1d16ccac84772b9289906b06b9ab"
+    },
+    "math/Sum.xum": {
+      "kind": "module",
+      "library": "Arithmetic",
+      "name": "Sum",
+      "public": true,
+      "sha256": "8e08477f0c614faeae1c6a0a44f9d1efa1aa4bbe3261128a204d399fe0d79278"
+    },
+    "math/arithmetic.xum": {
+      "kind": "library",
+      "library": "Arithmetic",
+      "name": "Arithmetic",
+      "public": true,
+      "sha256": "e43310b7a428503841a0575db69a8dcf722767be1401a68e492d3848f562ec39"
+    },
+    "math/detail/Leaf.xum": {
+      "kind": "module",
+      "library": "Arithmetic",
+      "name": "Leaf",
+      "public": false,
+      "sha256": "1b1b8d2e09ec529e03c8c37364126dddc68fe00f15eb0f8d0cc95c8cfa6af84a"
+    },
+    "math/detail/Spare.xum": {
+      "kind": "module",
+      "library": "Arithmetic",
+      "name": "Spare",
+      "public": false,
+      "sha256": "ef2d16f97d47057af12ecdca93aa1da9cac6859a26979cb5fa542755542b6287"
+    }
+  },
+  "packages": {},
+  "target": null
+}

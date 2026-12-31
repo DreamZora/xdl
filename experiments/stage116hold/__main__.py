@@ -1,4 +1,5 @@
 """Independent measurement pipeline and paired two-way routing edits."""
+from experiments.holdout import submitted
 import argparse
 from collections import deque
 from difflib import SequenceMatcher
@@ -64,15 +65,15 @@ def run_case(exe, case, source):
     temporal = case.name == "meter"
     with TemporaryDirectory(prefix="bus-check-") as tmp:
         work = Path(tmp)
-        top = case.name + ".xdl"
+        top = case.name + ".xum"
         (work / top).write_text(source)
         if temporal:
-            leaf = "row.xdl"
+            leaf = "row.xum"
             symbol = "row$W$" + str(case.params["W"])
             links = {"first": symbol, "last": symbol}
             child = (HERE / "meter" / leaf).read_text()
         else:
-            leaf, symbol = "code_swap.xdl", "code_swap"
+            leaf, symbol = "code_swap.xum", "code_swap"
             links = {"swapper": symbol}
             child = (HERE / "edit" / leaf).read_text()
         graph = {case.name: links, symbol: {}}
@@ -110,7 +111,7 @@ def run_case(exe, case, source):
 
 
 def diagnostics(exe, source):
-    leaf = "row.xdl"
+    leaf = "row.xum"
     case = measurement(5)
     child = (HERE / "meter" / leaf).read_text()
     pairs = {
@@ -129,13 +130,13 @@ def diagnostics(exe, source):
     details = {}
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        (work / "meter.xdl").write_text(source)
+        (work / "meter.xum").write_text(source)
         (work / leaf).write_text(child)
         (work / "rows.jsonl").write_text(vectors_text(case))
-        good = dict(version=1, top="meter.xdl", libs=[leaf], sim="rows.jsonl", emit=[*FORMATS])
+        good = dict(version=1, top="meter.xum", libs=[leaf], sim="rows.jsonl", emit=[*FORMATS])
         for name, (bad, other) in pairs.items():
             require((bad, other) != (source, child), name)
-            broken = good | {"overlays": {str(work / "meter.xdl"): bad, str(work / leaf): other}}
+            broken = good | {"overlays": {str(work / "meter.xum"): bad, str(work / leaf): other}}
             if name == "swap_payload":
                 # The same source is used twice. Two swaps undo each other,
                 # so keep that initially invisible mutation as a control.
@@ -143,17 +144,17 @@ def diagnostics(exe, source):
                 require(masked["ok"], masked.get("diagnostic"))
                 verify_trace(case, "\n".join(map(json.dumps, masked["trace"])))
                 details["two_swaps"] = dict(samples=len(case.vectors), identical_trace=True)
-                (work / "changed.xdl").write_text(other.replace("module row", "module changed"))
+                (work / "changed.xum").write_text(other.replace("module row", "module changed"))
                 first_only = source.replace("first = row", "first = changed")
-                broken = good | {"libs": [leaf, "changed.xdl"],
-                                 "overlays": {str(work / "meter.xdl"): first_only}}
+                broken = good | {"libs": [leaf, "changed.xum"],
+                                 "overlays": {str(work / "meter.xum"): first_only}}
             ref, error, restored = session(work, exe, [good, broken, good])
             equal([r["ok"] for r in (ref, error, restored)], [True, False, True], name)
             equal(restored["artifacts"], ref["artifacts"], name)
             verify_trace(case, "\n".join(map(json.dumps, restored["trace"])))
             diagnostic = error["diagnostic"]
             equal(diagnostic["code"], static.get(name, "E_MISMATCH"), name)
-            require(diagnostic["primary"]["file"] == "meter.xdl", diagnostic)
+            require(diagnostic["primary"]["file"] == "meter.xum", diagnostic)
             if name in first:
                 event = diagnostic["event"]
                 equal(event["phase"], "after", name)
@@ -165,12 +166,12 @@ def diagnostics(exe, source):
 
 
 def score(exe, arm):
-    base = (HERE / "edit" / "router.xdl").read_text()
+    base = (HERE / "edit" / "router.xum").read_text()
     unchanged = base[:base.index("    drive main.code")]
     records = []
-    for n, draft in enumerate(sorted((HERE / "answers" / arm).iterdir()), 1):
+    for n, draft in enumerate(sorted((submitted(HERE / "answers") / arm).iterdir()), 1):
         equal(draft.name, str(n), "draft sequence")
-        source = (draft / "router.xdl").read_text()
+        source = (draft / "router.xum").read_text()
         edits = SequenceMatcher(None, base.splitlines(), source.splitlines()).get_opcodes()
         additions = sum(d - c for op, a, b, c, d in edits if op != "equal")
         deleted = sum(b - a for op, a, b, c, d in edits if op != "equal")
@@ -179,9 +180,9 @@ def score(exe, arm):
         outside = not source.startswith(unchanged) or bool(re.search(r"\b(reg|sync)\b", body))
         with TemporaryDirectory() as tmp:
             work = Path(tmp)
-            (work / "router.xdl").write_text(source)
-            (work / "code_swap.xdl").write_bytes((HERE / "edit" / "code_swap.xdl").read_bytes())
-            reply, = session(work, exe, [dict(version=1, top="router.xdl", libs=["code_swap.xdl"], emit=["ir"])])
+            (work / "router.xum").write_text(source)
+            (work / "code_swap.xum").write_bytes((HERE / "edit" / "code_swap.xum").read_bytes())
+            reply, = session(work, exe, [dict(version=1, top="router.xum", libs=["code_swap.xum"], emit=["ir"])])
         records.append(dict(added=additions, removed=deleted, elapsed_ns=elapsed, outside=outside,
                             diagnostic=reply.get("diagnostic")))
         if n > 1:
@@ -195,7 +196,7 @@ def score(exe, arm):
 
 
 def check(exe):
-    sources = {arm: (HERE / "meter" / f"{arm}.xdl").read_text() for arm in ("plain", "group")}
+    sources = {arm: (HERE / "meter" / f"{arm}.xum").read_text() for arm in ("plain", "group")}
     report = {}
     for width in WIDTHS:
         case = measurement(width)
@@ -204,9 +205,9 @@ def check(exe):
         report[str(width)] = dict(ledger=ledger(case), results=arms)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        (work / "router.xdl").write_bytes((HERE / "edit/router.xdl").read_bytes())
+        (work / "router.xum").write_bytes((HERE / "edit/router.xum").read_bytes())
         (work / "rows.jsonl").write_text(vectors_text(edit_case()))
-        before, = session(work, exe, [dict(version=1, top="router.xdl", sim="rows.jsonl")])
+        before, = session(work, exe, [dict(version=1, top="router.xum", sim="rows.jsonl")])
         equal(before["diagnostic"]["code"], "E_MISMATCH", "starter should not pass new edit")
     edits = {arm: score(exe, arm) for arm in ("group", "plain")}
     equal(edits["group"]["result"], edits["plain"]["result"], "router hardware")

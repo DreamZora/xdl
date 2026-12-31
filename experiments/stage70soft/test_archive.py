@@ -2,7 +2,7 @@ from hashlib import sha256
 import json
 from unittest import TestCase
 
-from xdl_tools.project.manifest import encoded
+from xumi_tools.project.manifest import encoded
 from ..evidence import read_json
 from ..ram_evidence import RAM_1_1_1
 from ..stage46i import CASES, LINE, ROUTE

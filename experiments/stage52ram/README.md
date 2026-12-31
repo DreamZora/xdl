@@ -16,11 +16,11 @@ python3 -m unittest discover -s experiments/stage52ram -t .
 
 ```bash
 p="$(mktemp -d)"
-cargo build --locked --release --bin xdl --target-dir "$p/default"
-cargo build --locked --release --bin xdl --features experimental-ram-forwarding --target-dir "$p/forward"
-cargo build --locked --release --bin xdl --features experimental-rtlil-forwarding --target-dir "$p/word"
-set -- --baseline "$p/default/release/xdl" --forward-sv "$p/forward/release/xdl" \
-  --forward-il "$p/word/release/xdl" --jobs 6
+cargo build --locked --release --bin xumi --target-dir "$p/default"
+cargo build --locked --release --bin xumi --features experimental-ram-forwarding --target-dir "$p/forward"
+cargo build --locked --release --bin xumi --features experimental-rtlil-forwarding --target-dir "$p/word"
+set -- --baseline "$p/default/release/xumi" --forward-sv "$p/forward/release/xumi" \
+  --forward-il "$p/word/release/xumi" --jobs 6
 python3 -m experiments.stage39b "$@" --out "$p/rebuild" --compare
 python3 -m experiments.stage52ram "$@" --build "$p/rebuild" --out "$p/check" --compare
 ```

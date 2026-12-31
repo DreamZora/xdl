@@ -6,12 +6,12 @@
 
 ## 验证的两个用途
 
-[预登记](../experiments/stage52public/README.md)固定任务、故障、合法参数和检查边界。两组输入均来自既有项目，测试对象是新写的单级处理模块，不含上游图像窗口生成器、真实中断集中器和处理器。普通版使用[外部逐项生成器](../experiments/stage52public/plain.py)，原生版直接用 XDL 特化。各组在同一编译器上复跑两种写法。
+[预登记](../experiments/stage52public/README.md)固定任务、故障、合法参数和检查边界。两组输入均来自既有项目，测试对象是新写的单级处理模块，不含上游图像窗口生成器、真实中断集中器和处理器。普通版使用[外部逐项生成器](../experiments/stage52public/plain.py)，原生版直接用 Xumi 特化。各组在同一编译器上复跑两种写法。
 
 | 工程 | 计算及参数 | 独立输入和交付 |
 | --- | --- | --- |
-| [图像窗口](../experiments/stage52public/PatchRange.xdl) | 取首 1、3 或 9 个像素，分别求最暗、最亮。高字节为最暗值。极差 0、1～31、32～255 对应平坦、缓变、强变化 | [十幅 7×5 图像](../experiments/video/oracle.py)和定向边界。791 拍，接受 468 项，交付 460 项，复位取消 8 项 |
-| [中断选择](../experiments/stage52public/ClaimSet.xdl) | 取 1、8 或 32 位使能和待处理快照。优先选最低编号，将选中位和其余请求分开，区分无、单个和多个 | [单组 32 路集中器](../experiments/irq_scale/model.py)及逐位请求、随机对照。1,115 拍，接受 655 项，交付 647 项，复位取消 8 项 |
+| [图像窗口](../experiments/stage52public/PatchRange.xum) | 取首 1、3 或 9 个像素，分别求最暗、最亮。高字节为最暗值。极差 0、1～31、32～255 对应平坦、缓变、强变化 | [十幅 7×5 图像](../experiments/video/oracle.py)和定向边界。791 拍，接受 468 项，交付 460 项，复位取消 8 项 |
+| [中断选择](../experiments/stage52public/ClaimSet.xum) | 取 1、8 或 32 位使能和待处理快照。优先选最低编号，将选中位和其余请求分开，区分无、单个和多个 | [单组 32 路集中器](../experiments/irq_scale/model.py)及逐位请求、随机对照。1,115 拍，接受 655 项，交付 647 项，复位取消 8 项 |
 
 [独立模型](../experiments/stage52public/__init__.py)分别用像素列表、有效编号集合求期望，再以交易队列判断受阻、替换与排空。每个配置从同步高复位开始，首个复位沿前不要求已知。上升沿前按旧有效值交付，沿后核对新值。两组分别有 202、288 拍输入等待，400、563 次同沿交付与补入。复位取消已进入缓冲的记录，无效输出全零。
 
@@ -21,7 +21,7 @@
 
 通用综合采用 Yosys 0.52，执行 `synth -flatten -noabc`。下表各项为**组合单元数 / 最长组合层数**。SV、Verilog 和字级 RTLIL 三路同数，直接门级另列。各行的显式版和原生版分别实测，表内给出相同结果。两套应用每种格式的就绪反向路径均为一层。
 
-| 拓扑 | 参数 | XDL 状态位 → 综合触发器 | 双 RTL 及字级 | 直接门级 |
+| 拓扑 | 参数 | Xumi 状态位 → 综合触发器 | 双 RTL 及字级 | 直接门级 |
 | --- | --- | ---: | ---: | ---: |
 | 窗口极值 | N=1 | 19 → 11 | 61 / 13 | 61 / 16 |
 | 窗口极值 | N=3 | 19 → 19 | 250 / 39 | 178 / 28 |
@@ -32,7 +32,7 @@
 | 中断逐项 | N=32 | 67 → 67 | 1,189 / 164 | 1,189 / 164 |
 | 中断紧凑 | N=32 | 67 → 66 | 445 / 29 | 349 / 42 |
 
-[紧凑版](../experiments/stage52public/ClaimCompact.xdl)沿用 [XFirstOne](../experiments/stdlib/std/XFirstOne.xdl) 的算法。清除最低置位，再用异或隔离该位。在 32 路实例中，逐项选择的前一级结果供下一级使用，直到所有优先级都判完。参数化可以改变项数，不能自动保证平衡。紧凑实现和逐项实现的综合触发器有差异，两版 XDL 的状态量、拍数和复位合同一致。
+[紧凑版](../experiments/stage52public/ClaimCompact.xum)沿用 [XFirstOne](../experiments/stdlib/std/XFirstOne.xum) 的算法。清除最低置位，再用异或隔离该位。在 32 路实例中，逐项选择的前一级结果供下一级使用，直到所有优先级都判完。参数化可以改变项数，不能自动保证平衡。紧凑实现和逐项实现的综合触发器有差异，两版 Xumi 的状态量、拍数和复位合同一致。
 
 按非空且不只含注释的行统计，窗口从 25、31、49 行的固定展开源码变为一份 36 行参数化源码。中断逐项从 26、40、88 行变为 35 行。紧凑中断从 23 行变为 26 行，原有写法本身已经参数化。普遍收益是减少外部生成和重复声明，同宽误接仍需独立预期检查。行数不含生成器和测试程序，也不能用于推断阅读速度。
 
@@ -69,15 +69,15 @@
 | DelayTop | W=8，N=2 | 400 拍 | 18 / 18 | 8 / 1 | 8 / 1 |
 | DelayTop | W=13，N=3 | 400 拍 | 42 / 42 | 13 / 1 | 13 / 1 |
 
-[计数树](../experiments/stage52public/library/XPopCount.xdl)及[叶子](../experiments/stage52public/library/XCount8.xdl)用索引展开八个实例和四对输入，仍显式写出平衡归并。两份源码含注释共 23 行降至 17 行。相同结构的双引擎与四格式结果一致，未用线性累加替代树。试迁移有明确的维护收益。
+[计数树](../experiments/stage52public/library/XPopCount.xum)及[叶子](../experiments/stage52public/library/XCount8.xum)用索引展开八个实例和四对输入，仍显式写出平衡归并。两份源码含注释共 23 行降至 17 行。相同结构的双引擎与四格式结果一致，未用线性累加替代树。试迁移有明确的维护收益。
 
-[延迟级](../experiments/stage52public/library/XDelay.xdl)将有效位与载荷命名后打包，源码从 18 行增到 20 行。输出仍须明确指出最后一级的有效位和载荷。三组分别有 64、66、56 拍有效输出受暂停保持，复位各取消 3、2、2 次有效输出。对于仅一次拼接的局部实现，新增类型声明的收益有限。
+[延迟级](../experiments/stage52public/library/XDelay.xum)将有效位与载荷命名后打包，源码从 18 行增到 20 行。输出仍须明确指出最后一级的有效位和载荷。三组分别有 64、66、56 拍有效输出受暂停保持，复位各取消 3、2、2 次有效输出。对于仅一次拼接的局部实现，新增类型声明的收益有限。
 
 ### 原地替换的兼容性
 
-暂不把计数树换入已发布的同一份库。以 `12cbd2f` 导出隔离副本，仅在副本内替换 `XCount8.xdl`、`XPopCount.xdl`。两版程序在替换前都能验证目录与锁。替换后，冻结版仍通过 45 项公开签名，旧版编译 [Word](../experiments/stage46b/Word.xdl) 和检查目录时在 `XPopCount.xdl` 第 4 行拒绝 `for`。只用格雷码的 [Encoder](../experiments/stage46b/Encoder.xdl) 继续通过，说明仅导入同一库并不要求用到每个实现。
+暂不把计数树换入已发布的同一份库。以 `12cbd2f` 导出隔离副本，仅在副本内替换 `XCount8.xum`、`XPopCount.xum`。两版程序在替换前都能验证目录与锁。替换后，冻结版仍通过 45 项公开签名，旧版编译 [Word](../experiments/stage46b/Word.xum) 和检查目录时在 `XPopCount.xum` 第 4 行拒绝 `for`。只用格雷码的 [Encoder](../experiments/stage46b/Encoder.xum) 继续通过，说明仅导入同一库并不要求用到每个实现。
 
-[47f 的锁](../examples/stage47f/xdl.lock)在两个调用包中都记录公开与私有成员摘要。即使调用点只取格雷码，两个编译器仍拒绝旧锁。用冻结版在副本里重锁只改了四处摘要，工程两版均通过，随后[原锁校验](../experiments/stage47f/test_pair.py)失败。[46b 源清单](../experiments/stage46b/test_coding.py)、[46f 整库盘点](../experiments/stage46f/evidence.py)和[本轮历史对照](../experiments/stage52public/test_evidence.py)也会检测到来源变化。后续应先固定旧版库输入与复测环境，再按新的版本边界创建锁和归档。本次没有重写现有库、工程锁或历史结果。
+[47f 的锁](../examples/stage47f/xumi.lock)在两个调用包中都记录公开与私有成员摘要。即使调用点只取格雷码，两个编译器仍拒绝旧锁。用冻结版在副本里重锁只改了四处摘要，工程两版均通过，随后[原锁校验](../experiments/stage47f/test_pair.py)失败。[46b 源清单](../experiments/stage46b/test_coding.py)、[46f 整库盘点](../experiments/stage46f/evidence.py)和[本轮历史对照](../experiments/stage52public/test_evidence.py)也会检测到来源变化。后续应先固定旧版库输入与复测环境，再按新的版本边界创建锁和归档。本次没有重写现有库、工程锁或历史结果。
 
 ## 故障、来源及等价范围
 
@@ -89,7 +89,7 @@
 
 另有 8 项编译期拒绝。缺字段、字段重复、枚举项拼错、未显式打包、函数参数位型错误、方向反置、索引越界和同宽枚举写成普通整数都被拒绝。[首轮归档](../experiments/stage52public/results.json)中越界只给出内部名 `first$gen$8`，枚举错型报名称错误。[冻结版差量](../experiments/stage52public/frozen.json)补出 `first[8]` 并将枚举错误改成 `E_TYPE`。方向反置在首次错误读取 `src.data` 时报告，仍需回看第 2 行接口方向。
 
-[来源反查](../experiments/stage52public/provenance.py)从正常原生电路的源码、签名、IR、映射与实际输出核对 638 处信号记录，包括 63 个接口引脚、169 个索引展开信号与 61 处组合函数调用结果。双 RTL 注释回到对应 XDL 行列。接口分开查端点和字段声明，函数分开查调用与返回表达式。网表另核对扁平名称和线声明。计数实例保留 `CountTop.unit.chunk$gen$0` 到 `$7` 的八条独立路径。
+[来源反查](../experiments/stage52public/provenance.py)从正常原生电路的源码、签名、IR、映射与实际输出核对 638 处信号记录，包括 63 个接口引脚、169 个索引展开信号与 61 处组合函数调用结果。双 RTL 注释回到对应 Xumi 行列。接口分开查端点和字段声明，函数分开查调用与返回表达式。网表另核对扁平名称和线声明。计数实例保留 `CountTop.unit.chunk$gen$0` 到 `$7` 的八条独立路径。
 
 [二态检查](../experiments/stage52public/proof.py)使用实际回放过的字级和直接门级文件。固定首沿复位，先检查约束存在解，再证明任意初态在复位后两侧输出相同。另在不限定内部状态的条件下，假定本步输出相同，证明下一步在共享的任意输入下仍相同。两项合在一起得到受测参数复位后各步的等价性。窗口三个宽度和中断三档三种对照共 24 对通过。调换窗口数据和反转优先级的 4 个负对照均在三步内找到反例。这里没有把库、四态、全部参数、物理时序或其他后端算入证明范围。
 
@@ -103,7 +103,7 @@
 | `62f9b18` | `experimental-native` | `ec93a3af` | `5fad814a` |
 | `24df2ba` | `experimental-native` | `59d1a94a` | `8f49cc1e` |
 
-从仓库根执行。Python 3.10+ 的离线检查可直接运行。完整回放需 Rust、共享版 LLVM 21、Linux x86-64、Icarus 和 Yosys。下列构建使用独立目录。已备好冻结程序时可直接令 `xdl=target/p52/frozen/release/xdl`、`jit=target/p52/frozen-jit/release/xdl`，从后四条命令开始。
+从仓库根执行。Python 3.10+ 的离线检查可直接运行。完整回放需 Rust、共享版 LLVM 21、Linux x86-64、Icarus 和 Yosys。下列构建使用独立目录。已备好冻结程序时可直接令 `xumi=target/p52/frozen/release/xumi`、`jit=target/p52/frozen-jit/release/xumi`，从后四条命令开始。
 
 ```bash
 set -eu

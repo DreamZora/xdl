@@ -35,7 +35,7 @@ def check_limits(binary):
 
 def trial(binary, quick, width, variant, bad):
     case = samples(width)
-    with TemporaryDirectory(prefix="xdl-priority-") as temp:
+    with TemporaryDirectory(prefix="xumi-priority-") as temp:
         work = Path(temp)
         cmd, sources, fault = load(work, binary, case, variant, bad)
         meta = audit(work, cmd, case, "group", sources)
@@ -76,7 +76,7 @@ def run(binary, jobs, quick):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--json", type=Path)
     parser.add_argument("--quick", action="store_true", help="skip all hardware runs and SAT")
     parser.add_argument("--jobs", type=int, default=1)

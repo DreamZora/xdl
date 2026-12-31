@@ -1,11 +1,11 @@
 # 按事务复查一份寄存器表
 
-生成和软件用法见[寄存器表指南](../../docs/stage-123.md)。从仓库根运行，需 Python 3.11+、构建好的 `xdl`、GCC/G++、Rust、Icarus 和 Yosys；本次使用开发基线 `90e451d3`。
+生成和软件用法见[寄存器表指南](../../docs/stage-123.md)。从仓库根运行，需 Python 3.11+、构建好的 `xumi`、GCC/G++、Rust、Icarus 和 Yosys；本次使用开发基线 `90e451d3`。
 
 ```sh
 set -e
 d=$(mktemp -d)
-compiler=target/release/xdl
+compiler=target/release/xumi
 python3 -m unittest experiments.stage123.test_regmap
 python3 -m experiments.stage123 --compiler "$compiler" > "$d/direct.json"
 cmp experiments/stage123/results.json "$d/direct.json"

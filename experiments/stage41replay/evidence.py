@@ -2,7 +2,7 @@
 from hashlib import sha256
 import re
 
-from xdl_tools.timing import LIBRARIES, TYPICAL
+from xumi_tools.timing import LIBRARIES, TYPICAL
 from ..stage30c.measure import load
 from ..stage40b import HERE, OUTPUTS, reference, require, schedule
 

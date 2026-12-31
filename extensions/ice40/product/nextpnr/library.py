@@ -5,7 +5,7 @@ from math import ceil
 from pathlib import Path
 import re
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 
 NEXT = "9715a1d56580d0652b4a90d58eb4096ba537e3ce"
 ICE = "3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7"

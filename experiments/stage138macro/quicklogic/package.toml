@@ -10,7 +10,7 @@ bench = "bench.sv"
 transient = ["run.vvp"]
 
 [[tasks.replay.steps]]
-tool = "xdl"
+tool = "xumi"
 args = ["${input.source}", "--emit", "v", "-o", "logical.v"]
 outputs = ["logical.v"]
 
@@ -38,6 +38,6 @@ stdout = "physical.txt"
 contains = { "physical.txt" = ["1012 cycles, 1154 grants, 201 dual edges, 1540 bytes, 882 macro writes"] }
 
 [[tasks.replay.steps]]
-tool = "xdl"
+tool = "xumi"
 args = ["${input.source}", "--events", "events.jsonl"]
 stdout = "logical.jsonl"

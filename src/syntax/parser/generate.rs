@@ -21,7 +21,7 @@ impl Parser<'_> {
                 err.message.push_str(
                     "; static branches bind local values. Declare reg at the start of sync; \
                      keep next and drive outside the branch. Use let in each branch and \
-                     sel ? a : b for a signal; see xdl explain if",
+                     sel ? a : b for a signal; see xumi explain if",
                 );
                 return Err(err);
             }

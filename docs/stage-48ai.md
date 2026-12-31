@@ -67,8 +67,8 @@ Python 3.10+ 离线检查无需编译器。实跑使用原版 `abea642` 默认�
 ```bash
 set -eu
 python3 -m unittest discover -s experiments/stage48ai -t .
-plain=target/p43/default/release/xdl
-trial=target/p48/word/release/xdl
+plain=target/p43/default/release/xumi
+trial=target/p48/word/release/xumi
 work=$(mktemp -d "$PWD/target/bitchecks.XXXXXXXX")
 python3 -m experiments.stage48ai --baseline "$plain" --candidate "$trial" \
   --jobs 3 --out "$work/run" --compare

@@ -21,7 +21,7 @@ BASELINE = Path(r5_edits.__file__).with_name("results.json")
 
 
 def replacement(label):
-    with TemporaryDirectory(prefix="xdl-r6b-build-") as tmp:
+    with TemporaryDirectory(prefix="xumi-r6b-build-") as tmp:
         work = Path(tmp)
         case = system.prepare(work, *label.split("-"))
         files = {p.name: p.read_text() for p in work.iterdir() if p.is_file()}
@@ -143,13 +143,13 @@ def run_case(work, compiler, warm, label):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--json", type=Path)
     args = cli.parse_args()
     compiler = args.compiler.resolve(strict=True)
     projects = {}
     for label in CASES:
-        with TemporaryDirectory(prefix="xdl-r6b-edits-") as tmp:
+        with TemporaryDirectory(prefix="xumi-r6b-edits-") as tmp:
             work = Path(tmp)
             with session(work, compiler, errors=True) as warm:
                 projects[label] = run_case(work, compiler, warm, label)
@@ -159,7 +159,7 @@ def main():
     if any(p["mutations"]["irq_mutant_sha256"] != local["mutated_sha256"] for p in projects.values()):
         raise ValueError("different mutation used by local and system probes")
     if args.json:
-        tools = dict(xdl=version(compiler, "--version"), xdl_sha256=digest(compiler))
+        tools = dict(xumi=version(compiler, "--version"), xumi_sha256=digest(compiler))
         report = dict(tools=tools, projects=projects, local=local)
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(report, indent=2, sort_keys=True)+"\n")

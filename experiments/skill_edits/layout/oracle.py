@@ -6,8 +6,8 @@ from random import Random
 import subprocess
 
 HERE = Path(__file__).resolve().parent
-TOP = "phase_log.xdl"
-LIBS = ("phase_pair.xdl", "phase_history.xdl")
+TOP = "phase_log.xum"
+LIBS = ("phase_pair.xum", "phase_history.xum")
 
 
 def stimuli(width):

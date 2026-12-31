@@ -38,15 +38,15 @@ def jobs():
 
 def prepare(work, case, variant, exe):
     reference = variant == "library"
-    top = (HERE/"library" if reference else HERE)/(case.name + ".xdl")
+    top = (HERE/"library" if reference else HERE)/(case.name + ".xum")
     cmd, files, graph = [exe, str(top)], [top], {case.name: {}}
     params = dict(case.params)
     if reference:
         w = params["W"]
         require(paired(case), "unmatched reference")
         params.pop("K")
-        files += [LIB/(name + ".xdl") for name in ("math", *MATH)]
-        cmd += ["--library", f"std.math={LIB}/math.xdl"]
+        files += [LIB/(name + ".xum") for name in ("math", *MATH)]
+        cmd += ["--library", f"std.math={LIB}/math.xum"]
         child = "std$math$$XShift$W$" + str(w)
         graph = {"Distance": dict(clear=child, extend=child), child: {}}
     for name in files:
@@ -62,7 +62,7 @@ def prepare(work, case, variant, exe):
 
 
 def run_case(case, variant, compiler, orc, baseline, quick):
-    with TemporaryDirectory(prefix="xdl-word-") as tmp:
+    with TemporaryDirectory(prefix="xumi-word-") as tmp:
         work = Path(tmp)
         cmd, graph, files = prepare(work, case, variant, compiler)
         fault = FAULTS[variant][-1] if variant in FAULTS else None
@@ -100,7 +100,7 @@ def run_case(case, variant, compiler, orc, baseline, quick):
 
 
 def limits(compiler, orc, baseline):
-    with TemporaryDirectory(prefix="xdl-range-") as tmp:
+    with TemporaryDirectory(prefix="xumi-range-") as tmp:
         work = Path(tmp)
         ref = next(c for c in cases() if paired(c))
         cmd, _, _ = prepare(work, ref, "library", compiler)
@@ -118,16 +118,16 @@ def limits(compiler, orc, baseline):
             ("shl(x,b)", "E_TYPE", "shift distance must be a natural or uint"),
             ("sar(x,0-1)", "E_CONST", "negative elaboration value"),
         ):
-            (work/"Neg.xdl").write_text(
+            (work/"Neg.xum").write_text(
                 "module Neg(in x:uint[2], in b:bit, out y:uint[2]) {\n    drive y = " + expr + "\n}\n")
-            errors[expr] = refusal(work, [compiler, "Neg.xdl", "--emit", "ir"], code, detail)
-            require(errors[expr].startswith("Neg.xdl:2:"), "diagnostic lost expression location")
+            errors[expr] = refusal(work, [compiler, "Neg.xum", "--emit", "ir"], code, detail)
+            require(errors[expr].startswith("Neg.xum:2:"), "diagnostic lost expression location")
         # A narrow output cannot hide an oversized intermediate.
-        (work/"Wide.xdl").write_text(
+        (work/"Wide.xum").write_text(
             "module Wide[N:pos = 1048577](in b:bit, out y:bit) { drive y = bit_at(repeat(b,N), N-1) }\n")
         (work/"one.jsonl").write_text('{"inputs":{"b":1},"expect":{"y":1}}\n')
-        cmd = [compiler, "Wide.xdl"]
-        jit = [orc, "Wide.xdl", "--engine", "orc", "--sim", "one.jsonl", "-P"]
+        cmd = [compiler, "Wide.xum"]
+        jit = [orc, "Wide.xum", "--engine", "orc", "--sim", "one.jsonl", "-P"]
         for engine, test in (("interpreter", [*cmd, "-P", "N=1048576", "--sim", "one.jsonl"]),
                              ("orc", [*jit, "N=128"])):
             row, end = success(invoke(work, test)).splitlines()

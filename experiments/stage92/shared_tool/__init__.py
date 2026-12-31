@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-from xdl_tools.expand import MAX_INPUT, Expansion, Parser, Renderer, read_template
+from xumi_tools.expand import MAX_INPUT, Expansion, Parser, Renderer, read_template
 from .declarations import Shared, resolve
 from .mapping import map_digest
 

@@ -1,6 +1,6 @@
 # 两个不同速度的执行器，共用一个返回口
 
-[dispatcher.xdl](dispatcher.xdl) 有两个只能接一笔请求的执行器。提交时给出负载和值为 0～3 的等待拍数。两个执行器都完成时 A 优先。接收者须在下一拍送回应答与看到的负载，才能在沿前观察到 `retired=1`。等待回应时不再接受同一路请求，另一路可以继续工作。
+[dispatcher.xum](dispatcher.xum) 有两个只能接一笔请求的执行器。提交时给出负载和值为 0～3 的等待拍数。两个执行器都完成时 A 优先。接收者须在下一拍送回应答与看到的负载，才能在沿前观察到 `retired=1`。等待回应时不再接受同一路请求，另一路可以继续工作。
 
 ## 公开判据
 
@@ -13,7 +13,7 @@
 
 ## 对照第 143 阶段
 
-从仓库根执行，宿主需 Linux、Python 3.11+、bubblewrap。旧程序用静态 ORC 版，隔离运行时仅挂载 XDL 源码和指定程序。
+从仓库根执行，宿主需 Linux、Python 3.11+、bubblewrap。旧程序用静态 ORC 版，隔离运行时仅挂载 Xumi 源码和指定程序。
 
 ```sh
 python3 -m experiments.stage146.oracle "$oldjit"
@@ -23,16 +23,16 @@ python3 -m experiments.stage146.oracle "$oldjit"
 
 ## 运行原生测试台
 
-在仓库根执行，只需 `xdl`、设计和计划。先正常运行，再要求按提交顺序交付（预期退出 1），最后重放同一首错（退出 0）。若使用带 LLVM 的版本，可给三条命令都加 `--engine orc`。
+在仓库根执行，只需 `xumi`、设计和计划。先正常运行，再要求按提交顺序交付（预期退出 1），最后重放同一首错（退出 0）。若使用带 LLVM 的版本，可给三条命令都加 `--engine orc`。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage146
 out=$(mktemp -d)
-"$x" bench "$d/dispatcher.xdl" --plan "$d/return.toml"
+"$x" bench "$d/dispatcher.xum" --plan "$d/return.toml"
 sed 's/order = "any"/order = "fifo"/' "$d/return.toml" > "$out/fifo.toml"
-"$x" bench "$d/dispatcher.xdl" --plan "$out/fifo.toml" --shrink > "$out/failure.json"
-"$x" bench "$d/dispatcher.xdl" --plan "$out/fifo.toml" --replay "$out/failure.json"
+"$x" bench "$d/dispatcher.xum" --plan "$out/fifo.toml" --shrink > "$out/failure.json"
+"$x" bench "$d/dispatcher.xum" --plan "$out/fifo.toml" --replay "$out/failure.json"
 ```
 
 [完整验收](__main__.py)由宿主启动，另需 ldd 与 readelf 核对运行库。只挂载指定的可信程序、必要运行库和临时输入。使用静态版时不挂载系统库：

@@ -27,8 +27,8 @@
 ```sh
 python3 -m unittest discover -s experiments/round1/monitor -t .
 cargo build --release --locked
-python3 -m experiments.round1.monitor --compiler target/release/xdl
-python3 -m experiments.round1.monitor --compiler target/release/xdl --orc target/n2/orc/release/xdl --rounds 101
+python3 -m experiments.round1.monitor --compiler target/release/xumi
+python3 -m experiments.round1.monitor --compiler target/release/xumi --orc target/n2/orc/release/xumi --rounds 101
 ```
 
 通用判据 109 行，绑定 92 行，运行器 120 行，含注释和空行。Python 3.14.4 在解释器已产生的完整轨迹上先验收一次，再重复 101 次。按中位数和升序第 96 项计算 P50/P95。中断 4.176/6.194 ms，定点 15.061/19.115 ms，游程 20.738/25.753 ms。只计 Python 事件与属性检查，排除模型生成、编译、仿真、传输和额外的全引脚核对。完整轨迹占用随长度增长。没有对照编辑耗时、硬件性能或人体阅读效率的实测。

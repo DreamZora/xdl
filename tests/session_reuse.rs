@@ -1,7 +1,7 @@
 //! The same in-memory project receives a complete source snapshot on each edit.
 use std::collections::BTreeMap;
 use std::sync::Arc;
-use xdl::project::Project;
+use xumi::project::Project;
 
 type Files = BTreeMap<String, String>;
 const LEAF: &str = "module Leaf(in d:bit,out q:bit){ drive q=0 }";
@@ -81,10 +81,10 @@ fn swapping_bindings_with_identical_text_inputs_can_close_a_loop() {
     let mut files = Files::from([("top".into(), top.into())]);
     for (dir, leaf) in [("a", LEAF.to_owned()), ("b", LEAF.replace("q=0", "q=d"))] {
         files.insert(
-            format!("{dir}/i.xdl"),
-            r#"library Lib { export Leaf from "leaf.xdl" }"#.into(),
+            format!("{dir}/i.xum"),
+            r#"library Lib { export Leaf from "leaf.xum" }"#.into(),
         );
-        files.insert(format!("{dir}/leaf.xdl"), leaf);
+        files.insert(format!("{dir}/leaf.xum"), leaf);
     }
     let build = |p: &mut Project, a: &str, b: &str| {
         let roots = Files::from([
@@ -94,14 +94,14 @@ fn swapping_bindings_with_identical_text_inputs_can_close_a_loop() {
         p.build_with_libraries(&files, "top", &BTreeMap::new(), &[], &Files::new(), &roots)
     };
     let mut project = Project::default();
-    let good = build(&mut project, "a/i.xdl", "b/i.xdl").unwrap();
-    let hot = build(&mut project, "b/i.xdl", "a/i.xdl").unwrap_err();
-    let cold = build(&mut Project::default(), "b/i.xdl", "a/i.xdl").unwrap_err();
+    let good = build(&mut project, "a/i.xum", "b/i.xum").unwrap();
+    let hot = build(&mut project, "b/i.xum", "a/i.xum").unwrap_err();
+    let cold = build(&mut Project::default(), "b/i.xum", "a/i.xum").unwrap_err();
     assert_eq!(hot.code, "E_COMB_LOOP");
     assert_eq!(hot.message, cold.message);
-    assert!(hot.message.contains("b/leaf.xdl"));
+    assert!(hot.message.contains("b/leaf.xum"));
     assert_eq!(
-        build(&mut project, "a/i.xdl", "b/i.xdl").unwrap().reused,
+        build(&mut project, "a/i.xum", "b/i.xum").unwrap().reused,
         good.order
     );
 }

@@ -26,14 +26,14 @@ def isolate(work, exe):
     samples, _ = rows()
     pins = dict(clk=1, rst=1, valid_in=1, data_in=8, ready_out=1)
     outputs = dict(ready_in=1, valid_out=1, data_out=8, hops=3, counts=4)
-    source = work / "conveyor.xdl"
-    source.write_text((HERE / "usinglib/final.xdl").read_text())
+    source = work / "conveyor.xum"
+    source.write_text((HERE / "usinglib/final.xum").read_text())
     copytree(LIBRARY, work / "lib")
     (work / "stim").write_text("".join(json.dumps(row) + "\n" for row in samples))
     cmd = [exe, source.name, "--library-root", "lib"]
     results = {}
     for name, (before, after) in STEPS.items():
-        path = source if name == "conveyor" else work / "lib/std" / (name + ".xdl")
+        path = source if name == "conveyor" else work / "lib/std" / (name + ".xum")
         text = path.read_text()
         require(text.count(before) == 1, name)
         path.write_text(text.replace(before, after))
@@ -46,7 +46,7 @@ def isolate(work, exe):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
         print(json.dumps(isolate(Path(tmp), args.compiler.resolve()), indent=2))

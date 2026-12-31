@@ -123,7 +123,7 @@ def audit(compiler, library):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--library-root", type=Path, default=LIBRARY)
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()

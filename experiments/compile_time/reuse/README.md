@@ -1,6 +1,6 @@
 # 编译期公共规则复用：预登记
 
-基线 `5b30046c`，按[设计决定第 8 项](../../../docs/compile-time.md#逐项验收与采用决定)检验**同一条规则到底应该由谁维护**。源文件是完整独立的 XDL 模块。库只导出模块，不导出函数、拼接声明或注入隐式依赖。
+基线 `5b30046c`，按[设计决定第 8 项](../../../docs/compile-time.md#逐项验收与采用决定)检验**同一条规则到底应该由谁维护**。源文件是完整独立的 Xumi 模块。库只导出模块，不导出函数、拼接声明或注入隐式依赖。
 
 ## 独立行为与反向需求
 
@@ -24,17 +24,17 @@
 
 ## 独立接入两份用户库
 
-采用[上层计算](owner/observer.xdl)时，计数和译码各自只需要实际边界 `LIMIT`、引脚位宽 `W`，无需看见计算 `boundary` 的定义。换一个工程时拷贝[定时器](scalar/blocks/timer.xdl)或[译码器](scalar/blocks/decoder.xdl)即可独立充当顶层。若使用共享比较器版，还要给出 [blocks.compare](common/blocks/compare.xdl) 的目录。
+采用[上层计算](owner/observer.xum)时，计数和译码各自只需要实际边界 `LIMIT`、引脚位宽 `W`，无需看见计算 `boundary` 的定义。换一个工程时拷贝[定时器](scalar/blocks/timer.xum)或[译码器](scalar/blocks/decoder.xum)即可独立充当顶层。若使用共享比较器版，还要给出 [blocks.compare](common/blocks/compare.xum) 的目录。
 
-从仓库根用开发版编译器运行。以下均为 T=8、A=12、Q=4 的同一组 32 拍；只用 `xdl` 和列出的普通源码、向量。第二条使用上层派生项，第三条由各库自己计算，第四条需要显式传入两个库根。
+从仓库根用开发版编译器运行。以下均为 T=8、A=12、Q=4 的同一组 32 拍；只用 `xumi` 和列出的普通源码、向量。第二条使用上层派生项，第三条由各库自己计算，第四条需要显式传入两个库根。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/compile_time/reuse
-"$x" "$d/explicit/observer.xdl" --library-root "$d/scalar" --sim "$d/short.jsonl"
-"$x" "$d/owner/observer.xdl" --library-root "$d/scalar" --sim "$d/short.jsonl"
-"$x" "$d/observer.xdl" --library-root "$d/local" --sim "$d/short.jsonl"
-"$x" "$d/observer.xdl" --library-root "$d/module" --library-root "$d/common" --sim "$d/short.jsonl"
+"$x" "$d/explicit/observer.xum" --library-root "$d/scalar" --sim "$d/short.jsonl"
+"$x" "$d/owner/observer.xum" --library-root "$d/scalar" --sim "$d/short.jsonl"
+"$x" "$d/observer.xum" --library-root "$d/local" --sim "$d/short.jsonl"
+"$x" "$d/observer.xum" --library-root "$d/module" --library-root "$d/common" --sim "$d/short.jsonl"
 ```
 
 [完整验收](./__main__.py)需 Icarus、Yosys 与 Python 3.11+。用临时目录逐次改动指定工程；锁通过已有的工程工具核对。每份用户模块另移入只有自身和直接需要的输入的新目录单独运行，验收与双端对照相同的 92 拍。

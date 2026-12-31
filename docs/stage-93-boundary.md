@@ -6,8 +6,8 @@
 
 ## 两个会误导排查的问题已修复
 
-- **库成员漏声明**（F25、F26、F55）。[区间库](../experiments/stage93/boundary/scope/demo/devices.xdl)换第二个导出键时，漏掉 `private in_range from "in_range.xdl"`。原先的 `E_MODULE` 建议加 `--lib`，照做仍报错。库内短名只在所属索引查找。现在提示在所属库声明成员，或显式导入外部库后用限定名。缺项和额外传入同名全局文件都准确指向 `blocks/demo/band.xdl:2:12` 的 `Monitor.sensor.r`。两键分别例化和恢复后均通过。全局模块缺失时保留原提示。见[错误分支](../src/project/imports.rs)和[回归](../tests/source_libraries.rs)。
-- **显式相对路径被误报为编译中修改**（F14、F26、F36）。把双工位的导入改成 `import quality from "lib/plant/quality.xdl"` 后，同步把合同里的实例定义从 `plant$quality$$first_fault` 改为 `quality$$first_fault`。原工具只计算顶层文件，收到三份实际来源便报 `sources: changed while compiling`。现在[接线检查](../xdl_tools/wiring/check.py)在所有入口先向指定的编译器取 `--emit sources`，再对照磁盘、IR 展开后的映射和结束时的磁盘内容。无库参数时也多一次来源查询。无需增加搜索路径。三个文件的 33 项检查通过，同宽误接仍拒绝。[在两次展开间改动私有文件](../experiments/stage93/boundary/test_imports.py)仍被拒绝，撤回后恢复。
+- **库成员漏声明**（F25、F26、F55）。[区间库](../experiments/stage93/boundary/scope/demo/devices.xum)换第二个导出键时，漏掉 `private in_range from "in_range.xum"`。原先的 `E_MODULE` 建议加 `--lib`，照做仍报错。库内短名只在所属索引查找。现在提示在所属库声明成员，或显式导入外部库后用限定名。缺项和额外传入同名全局文件都准确指向 `blocks/demo/band.xum:2:12` 的 `Monitor.sensor.r`。两键分别例化和恢复后均通过。全局模块缺失时保留原提示。见[错误分支](../src/project/imports.rs)和[回归](../tests/source_libraries.rs)。
+- **显式相对路径被误报为编译中修改**（F14、F26、F36）。把双工位的导入改成 `import quality from "lib/plant/quality.xum"` 后，同步把合同里的实例定义从 `plant$quality$$first_fault` 改为 `quality$$first_fault`。原工具只计算顶层文件，收到三份实际来源便报 `sources: changed while compiling`。现在[接线检查](../xumi_tools/wiring/check.py)在所有入口先向指定的编译器取 `--emit sources`，再对照磁盘、IR 展开后的映射和结束时的磁盘内容。无库参数时也多一次来源查询。无需增加搜索路径。三个文件的 33 项检查通过，同宽误接仍拒绝。[在两次展开间改动私有文件](../experiments/stage93/boundary/test_imports.py)仍被拒绝，撤回后恢复。
 
 ## 同一签名下的两种修改需求
 
@@ -20,7 +20,7 @@
 | 仅地址窗 | 2 / 1，复用传感器 | 76 | 52 |
 | 两端 | 3 / 0 | 79 | 53 |
 
-[两个模块共用私有比较器](../experiments/stage93/boundary/scope/Monitor.xdl)时，两端一起修改只需编辑 [in_range.xdl](../experiments/stage93/boundary/scope/demo/in_range.xdl)。连顶层在内，实例路径从 3 条增加到 5 条，重建 4 个特化定义。修改前后的逐组输出、组合单元数和逻辑深度与同策略的局部实现相等。跨库直接引用私有比较器在调用处报 `E_VISIBILITY`。编译器可检查归属，但无法替工程决定两端是否应该一起改。
+[两个模块共用私有比较器](../experiments/stage93/boundary/scope/Monitor.xum)时，两端一起修改只需编辑 [in_range.xum](../experiments/stage93/boundary/scope/demo/in_range.xum)。连顶层在内，实例路径从 3 条增加到 5 条，重建 4 个特化定义。修改前后的逐组输出、组合单元数和逻辑深度与同策略的局部实现相等。跨库直接引用私有比较器在调用处报 `E_VISIBILITY`。编译器可检查归属，但无法替工程决定两端是否应该一起改。
 
 ## 相同的引脚值不保证接口和探针可迁移
 
@@ -32,8 +32,8 @@
 | 只交换顶层 Link 的 data 与 valid | 1 / 4 | 双 RTL 的顶层端口交换顺序，按位置连接的调用者须迁移 |
 | 只交换子级 Link 或两端都交换 | 3 / 2 | 各自改过的层次端口换序，两个寄存器特化复用 |
 | 两端同步重排 Word | 5 / 0 | 外部端口不变。只改其中任一端均在 Stage 第 7 行报 `E_TYPE`，关联 Register 第 1 行 |
-| [按字段接入寄存器](../experiments/stage92/wrappers/fields/Stage.xdl) | 5 / 0 | 顶层与中间级方向字段、9 条实例路径和首级状态路径保留 |
-| [把状态并入子级](../experiments/stage92/wrappers/merged/Stage.xdl) | 3 / 0 | 顶层保留，中间级丢掉 6 项分组且 valid 排到 data 前。剩 5 条路径，首级状态改为 `Top.u$gen$0.saved` |
+| [按字段接入寄存器](../experiments/stage92/wrappers/fields/Stage.xum) | 5 / 0 | 顶层与中间级方向字段、9 条实例路径和首级状态路径保留 |
+| [把状态并入子级](../experiments/stage92/wrappers/merged/Stage.xum) | 3 / 0 | 顶层保留，中间级丢掉 6 项分组且 valid 排到 data 前。剩 5 条路径，首级状态改为 `Top.u$gen$0.saved` |
 
 保留中间级方向接口的六版均通过原 [16 项端点合同](../experiments/stage92/wiring/pipeline.json)。把主链从三级改成两级，端口位宽仍相同，第 4 拍沿后已给出有效数据 5，三级预期仍为无效的 0。交易延迟要由独立轨迹核对（F32）。
 

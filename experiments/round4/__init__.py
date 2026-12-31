@@ -11,8 +11,8 @@ from ..round2.elastic.cases import ELASTIC
 HERE = Path(__file__).resolve().parent
 TASKS = ("width-old", "queue-lib", "queue-old", "width-local")
 PROMPTS = {
-    "width": """更新 Step.xdl，在不改端口和复位的条件下把 advance 为真时的增量从固定 1 改成 fast 为真时 131、否则 7。以 W 位回绕。load 与 advance 同时为真时装载 data_in 优先。q 仍为当前寄存器。所有参数配置都要工作。保持增量仅在一个局部 let 中定义，使用原有风格。""",
-    "queue": """更新 Chain.xdl，把 3 级链扩至 4 级，顶层端口、参数范围及同步高复位保持原样。不增加旁路。每级容纳 1 项，总容量 4；连续就绪时在 t 沿接受的项最早在 t+3 沿后可见、t+4 沿交付。下游停顿时保持，满时允许同拍出入。无效期 data_out 必须为零。保留现有的逐级实现方法，若用库则库为只读。""",
+    "width": """更新 Step.xum，在不改端口和复位的条件下把 advance 为真时的增量从固定 1 改成 fast 为真时 131、否则 7。以 W 位回绕。load 与 advance 同时为真时装载 data_in 优先。q 仍为当前寄存器。所有参数配置都要工作。保持增量仅在一个局部 let 中定义，使用原有风格。""",
+    "queue": """更新 Chain.xum，把 3 级链扩至 4 级，顶层端口、参数范围及同步高复位保持原样。不增加旁路。每级容纳 1 项，总容量 4；连续就绪时在 t 沿接受的项最早在 t+3 沿后可见、t+4 沿交付。下游停顿时保持，满时允许同拍出入。无效期 data_out 必须为零。保留现有的逐级实现方法，若用库则库为只读。""",
 }
 STEP = """module Step[W: pos = 8](
     in clk: clock, in rst: bit, in load: bit, in data_in: uint[W],
@@ -31,18 +31,18 @@ STEP = """module Step[W: pos = 8](
 def material(task):
     if task not in TASKS:
         raise ValueError(task)
-    source = "Step.xdl" if task.startswith("width") else "Chain.xdl"
+    source = "Step.xum" if task.startswith("width") else "Chain.xum"
     if task == "queue-lib":
         stored = ELASTIC.read_text().replace("module Elastic", "module Stored").replace(
             "full ? payload : 0", "payload")
         text = chain(3).text().replace(" = Elastic[", " = Stored[").replace(
             "drive data_out = s2.data_out", "drive data_out = s2.valid_out ? s2.data_out : 0")
-        return {source: text, "Stored.xdl": stored}
-    if source == "Step.xdl":
+        return {source: text, "Stored.xum": stored}
+    if source == "Step.xum":
         text = STEP if task == "width-old" else STEP.replace(
             "let delta = (count & 0) +% 1", "let delta: uint[W] = 1")
         return {source: text}
-    return {source: (HERE.parent/"round2/elastic/Chain.xdl").read_text()}
+    return {source: (HERE.parent/"round2/elastic/Chain.xum").read_text()}
 
 
 def prepare(task, work):
@@ -108,9 +108,9 @@ def grade(task, text, work, compiler):
     (work/name).write_text(text)
     cmd = [compiler.resolve(), name]
     if task == "queue-lib":
-        cmd += ["--lib", "Stored.xdl"]
+        cmd += ["--lib", "Stored.xum"]
     results = {}
-    for width in ((8, 9, 16, 37) if name == "Step.xdl" else (1, 7, 8, 16)):
+    for width in ((8, 9, 16, 37) if name == "Step.xum" else (1, 7, 8, 16)):
         content = "".join(json.dumps(r)+"\n" for r in vectors(task, width))
         (work/"inputs.jsonl").write_text(content)
         p = subprocess.run([*cmd, "-P", f"W={width}", "--sim", "inputs.jsonl"],

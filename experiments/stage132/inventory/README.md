@@ -1,19 +1,19 @@
 # 具名 RAM：只改符号位的库位更新
 
-在仓库根用带 [存储端口核对](../../../docs/stage-132.md) 的开发版运行，两个命令都只需 `xdl`：
+在仓库根用带 [存储端口核对](../../../docs/stage-132.md) 的开发版运行，两个命令都只需 `xumi`：
 
 ```sh
 d=experiments/stage132/inventory
-x=target/release/xdl
-"$x" memory "$d/inventory.xdl" --check "$d/contract.json"
-"$x" "$d/inventory.xdl" --sim "$d/short.jsonl"
+x=target/release/xumi
+"$x" memory "$d/inventory.xum" --check "$d/contract.json"
+"$x" "$d/inventory.xum" --sim "$d/short.jsonl"
 ```
 
-[题面](task.md)与[独立字段判据](oracle.py)先于候选冻结。[具名版](inventory.xdl)从输入到 RAM、读结果和输出都保留 `Location`，比[位串版](packed.xdl)少一次打包和三处字段拆位。第 8 拍只将掩码第 5 位置一，原字 705 变为 737，`offset` 由 +1 变为 −31，`blocked` 随即置一。第 10 拍同步复位清读结果，第 11 拍必须仍读出 737。
+[题面](task.md)与[独立字段判据](oracle.py)先于候选冻结。[具名版](inventory.xum)从输入到 RAM、读结果和输出都保留 `Location`，比[位串版](packed.xum)少一次打包和三处字段拆位。第 8 拍只将掩码第 5 位置一，原字 705 变为 737，`offset` 由 +1 变为 −31，`blocked` 随即置一。第 10 拍同步复位清读结果，第 11 拍必须仍读出 737。
 
 ## 宿主复测
 
-Linux、Python 3.11+、bubblewrap、Icarus 12.0、Yosys 0.52、nextpnr-ice40 0.9-3。将工具加入 `PATH`；非系统安装时设置 `XDL_ICE_ROOT` 为含 `share/yosys/ice40/cells_sim.v` 的安装根。Python 只在宿主提供判据、驱动外部工具与检查隔离环境。
+Linux、Python 3.11+、bubblewrap、Icarus 12.0、Yosys 0.52、nextpnr-ice40 0.9-3。将工具加入 `PATH`；非系统安装时设置 `XUMI_ICE_ROOT` 为含 `share/yosys/ice40/cells_sim.v` 的安装根。Python 只在宿主提供判据、驱动外部工具与检查隔离环境。
 
 ```sh
 python3 -m experiments.stage132.inventory "$x" > target/inventory.json

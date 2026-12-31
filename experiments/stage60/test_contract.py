@@ -3,12 +3,12 @@ from io import StringIO
 import json
 from unittest import TestCase
 
-from xdl_tools.replay import contract, inspect, pack, prepare
-from xdl_tools.replay.runner import compare
+from xumi_tools.replay import contract, inspect, pack, prepare
+from xumi_tools.replay.runner import compare
 
 
 def plan(**kwargs):
-    return contract(json.dumps(dict(dict(format="xdl-replay-v1", top="T", cells={"Reg": 1},
+    return contract(json.dumps(dict(dict(format="xumi-replay-v1", top="T", cells={"Reg": 1},
                                          inputs={"clk": 1, "d": 2}, outputs={"q": 2, "r": 1},
                                          links=[], clocks={"clk": "falling"}, events=3, warmup=1), **kwargs)))
 

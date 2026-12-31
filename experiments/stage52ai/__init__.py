@@ -4,11 +4,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 TASKS = ("a-native", "b-plain", "b-native", "a-plain")
 WIDTHS = (1, 2, 5, 8, 17, 31)
-FILES = dict(a="Decode.xdl", b="Detect.xdl")
+FILES = dict(a="Decode.xum", b="Detect.xum")
 
 BRIEF = dict(
-    a="""修改 Decode.xdl 的组合部分。原来接收一个四字数据块后原样输出。现在对块内 4 个 W 位字做分段前缀异或。最低 W 位为第 0 字，按 0、1、2、3 依次处理。第 i 字若 heads 第 i 位为 1，直接输出该字。否则输出该字与上一字已解码结果按位异或的值，其中第 0 字的前驱为本块 seed。结果各字放回原位置。每个块独立，握手和停顿逻辑保持原样。""",
-    b="""修改 Detect.xdl 的组合部分。原来每个有效符号直接标记并回报原值。现在识别连续三个有效符号为 101 的结尾，允许重叠，例如 10101 的两个结尾都命中。valid=0 时不读符号，保持识别状态，报告清零。有效符号在上升沿接受，沿后 report 最高位是本次是否命中，低 W 位是本次 value，命中时再加 1 并按 W 位回绕。保留三种状态，依次表示无匹配前缀、末尾为 1 和末尾为 10。""",
+    a="""修改 Decode.xum 的组合部分。原来接收一个四字数据块后原样输出。现在对块内 4 个 W 位字做分段前缀异或。最低 W 位为第 0 字，按 0、1、2、3 依次处理。第 i 字若 heads 第 i 位为 1，直接输出该字。否则输出该字与上一字已解码结果按位异或的值，其中第 0 字的前驱为本块 seed。结果各字放回原位置。每个块独立，握手和停顿逻辑保持原样。""",
+    b="""修改 Detect.xum 的组合部分。原来每个有效符号直接标记并回报原值。现在识别连续三个有效符号为 101 的结尾，允许重叠，例如 10101 的两个结尾都命中。valid=0 时不读符号，保持识别状态，报告清零。有效符号在上升沿接受，沿后 report 最高位是本次是否命中，低 W 位是本次 value，命中时再加 1 并按 W 位回绕。保留三种状态，依次表示无匹配前缀、末尾为 1 和末尾为 10。""",
 )
 
 METHOD = {
@@ -25,7 +25,7 @@ def material(task):
     if task not in TASKS:
         raise ValueError(task)
     name = FILES[task[0]]
-    source = name.replace(".xdl", "Native.xdl") if task.endswith("native") else name
+    source = name.replace(".xum", "Native.xum") if task.endswith("native") else name
     return {name: (HERE/source).read_text(), "TASK.txt": BRIEF[task[0]]+"\n"+METHOD[task]+GUIDE}
 
 

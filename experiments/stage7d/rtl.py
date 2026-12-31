@@ -16,10 +16,10 @@ def bench(case, n):
     sample = f"if (i > 0) prior = {old}; clk = 1; #1;" if sync else ""
     return f"""module tb;
 `ifdef VERILATOR
-  import "DPI-C" function void xdl_mark();
+  import "DPI-C" function void xumi_mark();
 `else
-  task xdl_mark;
-    $xdl_mark;
+  task xumi_mark;
+    $xumi_mark;
   endtask
 `endif
   {' '.join(ports)}
@@ -31,10 +31,10 @@ def bench(case, n):
   integer count;
   initial begin
     count = $test$plusargs("short") ? 2 : {n};
-    xdl_mark();
+    xumi_mark();
     if (count == 2) $readmemb("short.txt", pins, 0, 1);
     else $readmemb("pins.txt", pins);
-    xdl_mark();
+    xumi_mark();
     for (int i=0; i<count; i=i+1) begin
       {inputs} = pins[i];
       #1;
@@ -43,11 +43,11 @@ def bench(case, n):
       results[i] = {{prior, {old}}};
       {'clk = 0; #1;' if sync else ''}
     end
-    xdl_mark();
+    xumi_mark();
     for (int i=0; i<count; i=i+1) $display("%b", results[i]);
     $display("end %0d", count);
     $fflush();
-    xdl_mark();
+    xumi_mark();
     $finish;
   end
 endmodule
@@ -56,7 +56,7 @@ endmodule
 
 def build_clock(directory):
     include = Path(which("iverilog")).resolve().parents[1] / "include/iverilog"
-    return ["cc", "-fPIC", "-shared", "-O2", "-DXDL_VPI", "-I", str(include),
+    return ["cc", "-fPIC", "-shared", "-O2", "-DXUMI_VPI", "-I", str(include),
             str(CLOCK), "-o", str(directory / "clock.vpi")]
 
 

@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
-from xdl_tools.project import build, digest, encoded
+from xumi_tools.project import build, digest, encoded
 from ..stage76.recovery import edit
 from ..stage80direct.catalog import LIBS, project
 from ..stage80direct.projects.locks import PRIVATE, refuse

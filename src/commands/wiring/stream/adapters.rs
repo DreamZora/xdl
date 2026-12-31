@@ -1,4 +1,4 @@
-//! Ordinary XDL instead of rewriting a user design. The named components
+//! Ordinary Xumi instead of rewriting a user design. The named components
 //! are imported through the same explicit root as a handwritten caller.
 use super::Stream;
 

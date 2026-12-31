@@ -1,8 +1,8 @@
 //! Layout queries share the same widths as pack(), without leaking value names.
-use xdl::{compile, ir::Type};
+use xumi::{compile, ir::Type};
 
-fn reject(source: &str, code: &str) -> xdl::Error {
-    let e = compile("width.xdl", source, &Default::default()).unwrap_err();
+fn reject(source: &str, code: &str) -> xumi::Error {
+    let e = compile("width.xum", source, &Default::default()).unwrap_err();
     assert_eq!(e.code, code, "{source}: {e:?}");
     e
 }
@@ -12,10 +12,10 @@ fn scalar_width_does_not_read_a_signal_or_size_a_number() {
     let source = "module T[W:pos=$packed_width(uint[8])](out q:uint[W]) {
         drive q=$packed_width(bit) + $uint_bits(W) + $packed_width(uint[W])
     }";
-    let d = compile("width.xdl", source, &Default::default()).unwrap();
+    let d = compile("width.xum", source, &Default::default()).unwrap();
     assert_eq!(d.signals[0].ty, Type::Uint(8));
     assert_eq!(d.nodes.len(), 1);
-    assert!(matches!(&d.nodes[0].op, xdl::ir::Op::Const(n) if n == &13u8.into()));
+    assert!(matches!(&d.nodes[0].op, xumi::ir::Op::Const(n) if n == &13u8.into()));
     reject(&source.replace("uint[8]", "uint[0]"), "E_RANGE");
     for name in ["q", "clock", "reset"] {
         reject(&source.replace("bit)", &format!("{name})")), "E_TYPE");
@@ -26,7 +26,7 @@ fn scalar_width_does_not_read_a_signal_or_size_a_number() {
 mod named {
     use super::*;
     use std::collections::BTreeMap;
-    use xdl::{project::Project, sim::Interpreter};
+    use xumi::{project::Project, sim::Interpreter};
 
     const PACKET: &str = "module T[N:pos=7, const W=$packed_width(Frame)](
         in payload:uint[N],out result:uint[W],out status:uint[$packed_width(Mode)]
@@ -46,7 +46,7 @@ mod named {
     fn derived_width_and_layout_share_the_same_specialization() {
         for n in [1u32, 7, 65, 129] {
             let params = BTreeMap::from([("N".into(), n.into())]);
-            let d = compile("width.xdl", PACKET, &params).unwrap();
+            let d = compile("width.xum", PACKET, &params).unwrap();
             assert_eq!(d.parameters, params);
             assert_eq!(d.signals[1].ty, Type::Uint(n as usize + 3));
             assert_eq!(d.signals[2].ty, Type::Uint(2));
@@ -90,7 +90,7 @@ mod named {
         let line = source.lines().nth(2).unwrap();
         assert_eq!(&line[e.at.column - 1..e.at.end_column - 1], "W");
         let (file, related) = e.context.unwrap().secondary.unwrap();
-        assert_eq!(file, "width.xdl");
+        assert_eq!(file, "width.xum");
         assert_eq!(related.line, 2);
         let e = reject(
             "module T(out y:bit) {

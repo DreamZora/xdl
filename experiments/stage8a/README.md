@@ -24,14 +24,14 @@
 cargo build --release --locked
 cargo test --locked --test direct_netlists --test map_cli
 python3 -m unittest discover -s experiments/stage8a -t .
-python3 -m experiments.stage8a.small --compiler target/release/xdl --json target/stage8a-small.json
-python3 -m experiments.stage8a.clocks --compiler target/release/xdl --json target/stage8a-clocks.json
-python3 -m experiments.stage8a.parts --compiler target/release/xdl --json target/stage8a-parts.json
-python3 -m experiments.stage8a.tracking --compiler target/release/xdl --json target/stage8a-tracking.json
-python3 -m experiments.stage8a.scale --compiler target/release/xdl --json target/stage8a-scale.json
-python3 -m experiments.stage8a.system --compiler target/release/xdl --json target/stage8a-system.json --cost target/stage8a-system-cost.json
-python3 -m experiments.stage8a.system_fsm --compiler target/release/xdl --json target/stage8a-system-fsm.json
-python3 -m experiments.stage8a.exports --compiler target/release/xdl --system target/stage8a-system.json --json target/stage8a-exports.json
+python3 -m experiments.stage8a.small --compiler target/release/xumi --json target/stage8a-small.json
+python3 -m experiments.stage8a.clocks --compiler target/release/xumi --json target/stage8a-clocks.json
+python3 -m experiments.stage8a.parts --compiler target/release/xumi --json target/stage8a-parts.json
+python3 -m experiments.stage8a.tracking --compiler target/release/xumi --json target/stage8a-tracking.json
+python3 -m experiments.stage8a.scale --compiler target/release/xumi --json target/stage8a-scale.json
+python3 -m experiments.stage8a.system --compiler target/release/xumi --json target/stage8a-system.json --cost target/stage8a-system-cost.json
+python3 -m experiments.stage8a.system_fsm --compiler target/release/xumi --json target/stage8a-system-fsm.json
+python3 -m experiments.stage8a.exports --compiler target/release/xumi --system target/stage8a-system.json --json target/stage8a-exports.json
 ```
 
 - [小电路](SMALL.md)检查组合 SAT、时序基例和归纳以及故障检出。[时钟与层次](CLOCKS.md)核对专用状态单元和边沿。[优化追溯](TRACKING.md)核查逐位来源及十次工程快照。

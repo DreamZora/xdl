@@ -2,7 +2,7 @@
 from hashlib import sha256
 import json
 
-from xdl_tools.project import encoded
+from xumi_tools.project import encoded
 
 CELL = "cells/Gate.xdl"
 GATE = """module Gate[K: pos = 1](in c: clock, in r: reset, in d: bit, out q: bit) {

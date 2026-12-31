@@ -2,15 +2,15 @@
 
 ## 复制一套能修改的工程
 
-将[四通道标定表](apps/calibrator/calibrator.xdl)、[用户库](apps/calibrator/lib/)、[可选协议](../stage97/protocols/apb/README.md)和[自定义器件](cells/)放到同一个新目录。以下命令从仓库根开始。外部构建用 GNU Make、jq 和 cmp，工程中只需 XDL 文件、显式依赖、ROM 与激励，无需 Python。
+将[四通道标定表](apps/calibrator/calibrator.xum)、[用户库](apps/calibrator/lib/)、[可选协议](../stage97/protocols/apb/README.md)和[自定义器件](cells/)放到同一个新目录。以下命令从仓库根开始。外部构建用 GNU Make、jq 和 cmp，工程中只需 Xumi 文件、显式依赖、ROM 与激励，无需 Python。
 
 ```bash
 set -eu
-export XDL="$PWD/target/release/xdl"
+export XUMI="$PWD/target/release/xumi"
 d=experiments/stage99
 app="$d/apps/calibrator"
 work=$(mktemp -d)
-cp "$d/Makefile" "$app"/{calibrator.xdl,levels.hex,short.jsonl} "$work/"
+cp "$d/Makefile" "$app"/{calibrator.xum,levels.hex,short.jsonl} "$work/"
 cp -R "$app/lib" "$d/cells" "$work/"
 cp -R experiments/stage97/protocols/apb/lib "$work/protocol"
 cd "$work"
@@ -18,15 +18,15 @@ make record
 make all sim
 ```
 
-第 4 拍写入 5，第 7 拍读取地址 0，`prdata` 为 6。锁目录 `lock/` 原样保留，可带着输入一起搬迁。四份硬件、网表映射、器件绑定和签名在 `out/`。只用 `xdl` 解释同一组输入时可直接运行：
+第 4 拍写入 5，第 7 拍读取地址 0，`prdata` 为 6。锁目录 `lock/` 原样保留，可带着输入一起搬迁。四份硬件、网表映射、器件绑定和签名在 `out/`。只用 `xumi` 解释同一组输入时可直接运行：
 
 ```bash
-"$XDL" calibrator.xdl --library-root lib/1 --library-root protocol \
+"$XUMI" calibrator.xum --library-root lib/1 --library-root protocol \
   --extension cells/1 --extension-lock lock/cells.lock \
   --image LEVELS=levels.hex --sim short.jsonl
 ```
 
-`xdl` 原生检查扩展锁。额外的源码图和镜像由[外部构建](Makefile)比较，先用 `make verify` 检查完整输入。第二个例子是[分组流量台账](apps/ledger/README.md)，改用 `ledger.xdl`、对应的 `lib/` 和激励，省去镜像，为每次 make 调用指定 `TOP=ledger`。
+`xumi` 原生检查扩展锁。额外的源码图和镜像由[外部构建](Makefile)比较，先用 `make verify` 检查完整输入。第二个例子是[分组流量台账](apps/ledger/README.md)，改用 `ledger.xum`、对应的 `lib/` 和激励，省去镜像，为每次 make 调用指定 `TOP=ledger`。
 
 ## 升级和回退
 
@@ -41,7 +41,7 @@ make all sim
 
 ## 预先约定的核对方式
 
-把两个独立用户的工程、各自的两版用户库、第 97 阶段的 [APB 端点](../stage97/protocols/apb/lib/io/endpoint.xdl)和两版工程自定义器件复制到仓库外，保持源码与依赖分离。顶层只给出逻辑键，Make 提供显式根、扩展、镜像与锁。独立逐拍预期只取自各自的需求，不从任何仿真器读回。
+把两个独立用户的工程、各自的两版用户库、第 97 阶段的 [APB 端点](../stage97/protocols/apb/lib/io/endpoint.xum)和两版工程自定义器件复制到仓库外，保持源码与依赖分离。顶层只给出逻辑键，Make 提供显式根、扩展、镜像与锁。独立逐拍预期只取自各自的需求，不从任何仿真器读回。
 
 - **标定表**　读出四通道换算结果。查外部 ROM、偏移更新、未完成与出错的写、复位。用户库改变换算方向，器件改变两项报警合并规则。
 - **台账**　由另一位作者独立选择状态和更新规则，验证相同的外部集成约定。每个用户均须验证单换库、单换器件、全换和全退。

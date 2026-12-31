@@ -1,10 +1,10 @@
 # 59　移位寄存器写法在 DSP 打包后丢失高位
 
-**两份固定构建的 Yosys 都会正常退出，生成的八份目标网表却都把结果接到常数零。** [这个反例](../experiments/stage59packed/Product.xdl)把[独立寄存器](../examples/stage59/Product.xdl)改写成一个 32 或 48 位的移位寄存器，每拍右侧移入 16 位新乘积，最高 16 位送到同步清零的输出级。输入级同步清零，中间寄存器保留在途数据。该实验直接读 XDL 导出的字级 RTLIL，未使用扩展包。
+**两份固定构建的 Yosys 都会正常退出，生成的八份目标网表却都把结果接到常数零。** [这个反例](../experiments/stage59packed/Product.xum)把[独立寄存器](../examples/stage59/Product.xum)改写成一个 32 或 48 位的移位寄存器，每拍右侧移入 16 位新乘积，最高 16 位送到同步清零的输出级。输入级同步清零，中间寄存器保留在途数据。该实验直接读 Xumi 导出的字级 RTLIL，未使用扩展包。
 
 | 相同四组输入 | 结果 |
 | --- | --- |
-| XDL 解释执行、未经器件映射的 RTLIL | 各 4 组通过 |
+| Xumi 解释执行、未经器件映射的 RTLIL | 各 4 组通过 |
 | Yosys 0.52 和 YoWASP 0.72 的 ICE40_DSP 前一刻 | 各 4 组通过 |
 | 两版 ICE40_DSP 执行后立即检查 | 各 4 组出现 16 位无驱动 |
 | 两版完整 `synth_ice40 -device u -top Product -dsp` | 各 4 组通过终态 `check -assert`，均丢失所有单元，逐拍验证失败 |
@@ -20,11 +20,11 @@
 
 ## 复测
 
-完整实验使用[两版固定工具](stage-59compat.md#复测)与同一份器件仿真模型。前一条命令可离线运行。后两条假定已按该页准备 `$work/alt` 和 XDL release，输出目录须为新路径。`--compare` 允许编译器本体摘要变化，检查 RTLIL 与其余归档字段。命令成功表示复现预期故障，八份错误网表仍判失败。
+完整实验使用[两版固定工具](stage-59compat.md#复测)与同一份器件仿真模型。前一条命令可离线运行。后两条假定已按该页准备 `$work/alt` 和 Xumi release，输出目录须为新路径。`--compare` 允许编译器本体摘要变化，检查 RTLIL 与其余归档字段。命令成功表示复现预期故障，八份错误网表仍判失败。
 
 ```sh
 python3 -m unittest discover -s experiments/stage59packed -t .
-export XDL_ICE_ROOT=${XDL_ICE_ROOT:-/usr}
-python3 -m experiments.stage59packed --compiler target/release/xdl \
+export XUMI_ICE_ROOT=${XUMI_ICE_ROOT:-/usr}
+python3 -m experiments.stage59packed --compiler target/release/xumi \
   --updated "$work/alt/bin/yowasp-yosys" --out "$work/packed" --compare
 ```

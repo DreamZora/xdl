@@ -1,6 +1,6 @@
-# 第四阶段 · 从 XDL 输出到首份验证通过的通用网表
+# 第四阶段 · 从 Xumi 输出到首份验证通过的通用网表
 
-比较同一份已检查电路的四条路径。`sv` 和 `v` 分别导出 SystemVerilog 与 Verilog-2001。`rtlil` 输出 Yosys 字级单元。`gates` 从 XDL 硬件图直接构造单比特门和状态单元。后两条都用 `.il` 作为文件格式，单元层级不同。四条路径均交给同一版 Yosys 综合，再用 Icarus 对通用网表重放独立向量。
+比较同一份已检查电路的四条路径。`sv` 和 `v` 分别导出 SystemVerilog 与 Verilog-2001。`rtlil` 输出 Yosys 字级单元。`gates` 从 Xumi 硬件图直接构造单比特门和状态单元。后两条都用 `.il` 作为文件格式，单元层级不同。四条路径均交给同一版 Yosys 综合，再用 Icarus 对通用网表重放独立向量。
 
 ## 复现
 
@@ -8,21 +8,21 @@
 
 ```sh
 python3 -m unittest experiments.syntax.test_measure_backends
-PYTHONHASHSEED=0 taskset -c 10 python3 -m experiments.syntax.measure_backends --rounds 7 --json > /tmp/xdl-backends.json
+PYTHONHASHSEED=0 taskset -c 10 python3 -m experiments.syntax.measure_backends --rounds 7 --json > /tmp/xumi-backends.json
 ```
 
 本次使用 `e3ed5c6e7281` 的后端和示例，Linux x86-64、Ryzen 9 7945HX、Python 3.14.4、Yosys 0.52（`fee39a3`）、Icarus Verilog 12.0。在一个隔离目录中执行 `1a011f9c93a5` 的[测量脚本](../experiments/syntax/measure_backends.py)，核对源码和示例与该修订相符。用种子 42 初始化一次随机序列，每轮先打乱负载和冷暖组合，再打乱四种目标的顺序。每次独立启动 Python 进程，串行执行。未清空操作系统文件缓存，CPU 10 未独占，测量期间同机有其他任务，微小差距不宜用于排序。
 
 | 最终负载 | 编辑前 → 编辑后 | 重建定义 / 总定义 | 每次向量数 | 独立预期 |
 | --- | --- | ---: | ---: | --- |
-| [Blink](../examples/blink/next.xdl) | 半周期 5 → 9 | 1 / 1 | 95 | [完整翻转与复位轨迹](../experiments/syntax/cases_blink.py) |
-| [Adder](../examples/adder/next.xdl) | 宽度 33 → 65 | 1 / 1 | 50 | 两个操作数各取 0、1、2⁶⁴−1、2⁶⁴、2⁶⁵−1，枚举进位输入，比较整数和的高低位 |
-| [Pair](../examples/hierarchy/Pair.xdl) | 顶层窄通道使能 `!en_a` → `en_a` | 1 / 5 | 530 | 两条计数通道按各自使能独立计数，分别取模 256 和 65536 |
-| [Fifo2](../examples/fifo2/next.xdl) | 宽度 8 → 17 | 1 / 1 | 192 | [两槽队列模型](../experiments/syntax/cases_flow.py)，对照沿前交付与沿后队首 |
-| [Fifo](../examples/storage/fifo.xdl) | 深度 3 → 16，字宽 8 | 1 / 1 | 422 | [有限队列模型](../experiments/syntax/check_fifo.py)，另查占用数 |
+| [Blink](../examples/blink/next.xum) | 半周期 5 → 9 | 1 / 1 | 95 | [完整翻转与复位轨迹](../experiments/syntax/cases_blink.py) |
+| [Adder](../examples/adder/next.xum) | 宽度 33 → 65 | 1 / 1 | 50 | 两个操作数各取 0、1、2⁶⁴−1、2⁶⁴、2⁶⁵−1，枚举进位输入，比较整数和的高低位 |
+| [Pair](../examples/hierarchy/Pair.xum) | 顶层窄通道使能 `!en_a` → `en_a` | 1 / 5 | 530 | 两条计数通道按各自使能独立计数，分别取模 256 和 65536 |
+| [Fifo2](../examples/fifo2/next.xum) | 宽度 8 → 17 | 1 / 1 | 192 | [两槽队列模型](../experiments/syntax/cases_flow.py)，对照沿前交付与沿后队首 |
+| [Fifo](../examples/storage/fifo.xum) | 深度 3 → 16，字宽 8 | 1 / 1 | 422 | [有限队列模型](../experiments/syntax/check_fifo.py)，另查占用数 |
 
 - **冷启动**　父进程从发起子进程前开始计时，包含 Python 启动、导入、读源文件、检查展开、导出、临时目录与文件写入、Yosys、激励生成和 Icarus 验证。最终输入与编辑后完全相同。
-- **一次编辑**　在新进程中先构建并导出前一版本。使用同一 `Project`，从读取修改后的源与参数起计时。Yosys 和 Icarus 每次重新启动。计时结束后另做干净构建，逐字对照同格式的导出物和 XDL IR，检查失效范围。
+- **一次编辑**　在新进程中先构建并导出前一版本。使用同一 `Project`，从读取修改后的源与参数起计时。Yosys 和 Icarus 每次重新启动。计时结束后另做干净构建，逐字对照同格式的导出物和 Xumi IR，检查失效范围。
 - **分段计时**　导出从拿到已检查的 `Build` 到生成字符串，含首次加载输出器的成本。读回按目标分别用 `read_verilog -sv`、`read_verilog` 或 `read_rtlil`。在同一个 Yosys 进程里用 `-t` 及三个日志标记区分读回和综合。综合包含 `hierarchy -check -top`、`synth -top … -flatten -noabc` 与 `check -assert`。随后写出通用网表及 JSON。重放从 Yosys 进程结束到[测试台](../experiments/syntax/check.py)检查完输出和完成标志，只给 Icarus 传入综合网表及测试台。总耗时另含工具启动、文件写入等，不能由各列中位数相加得到。
 - **内存和正确性**　取 Linux `ru_maxrss` 中测量进程和已结束子进程的较大值，报告单进程峰值，不统计整个进程树同时驻留的总量。编辑进程峰值包含预热。映射后核对单元数量、DFF 与存储器消解情况。任一轮失败、超时、不支持或结构计数漂移都使该组失去中位数，并令整次命令返回非零。JSON 仍保留各轮结果与实际顺序。这里只测有限向量和通用网表，形式等价、指定工艺下的面积和时序需另验。
 
@@ -59,4 +59,4 @@ PYTHONHASHSEED=0 taskset -c 10 python3 -m experiments.syntax.measure_backends --
 
 **直接门级的收益随结构变化。** Adder 的 `gates` 输出 57,628 字节，`sv` 仅 318 字节。映射后的单元数却由 746 降至 390，7 轮冷启动均更快。相反，Fifo 的 `gates` 输出 63,391 字节，编辑后总等待有 6 轮长于 `sv`。仅从通用单元个数无法推断加法器的实际关键路径或队列在目标器件上能否利用块 RAM。
 
-正式采用前还要测大型层次电路、真实库映射与多版本 Yosys 的单元兼容性。每项语言变更都需要维持额外的单元映射、时序与存储冲突测试。继续用两种 RTL 作为独立工具入口，避免把 Yosys 单元约定写进 XDL 的源语言语义。
+正式采用前还要测大型层次电路、真实库映射与多版本 Yosys 的单元兼容性。每项语言变更都需要维持额外的单元映射、时序与存储冲突测试。继续用两种 RTL 作为独立工具入口，避免把 Yosys 单元约定写进 Xumi 的源语言语义。

@@ -9,8 +9,8 @@ import signal
 import subprocess
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest, encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import digest, encoded
 from ..stage74edits.measure import timeout
 from ..stage74probe import replace_once
 from ..stage86edits import Design, SYSTEMS, sha

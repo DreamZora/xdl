@@ -1,7 +1,7 @@
 # 流式 Sobel 边缘检测
 
 ```sh
-xdl project examples/video/xdl.toml
+xumi project examples/video/xumi.toml
 ```
 
 [回放](sobel.jsonl)输入一帧 7×5 的灰度图，右下角为白色矩形。按成功交付的顺序，输出 5×3 个强度值：
@@ -12,6 +12,6 @@ xdl project examples/video/xdl.toml
 255 255   0   0   0
 ```
 
-[VideoEdge](VideoEdge.xdl) 将 [Window](../window/Window.xdl) 的输出还原为 `Patch[3, 3]`，按行列读取像素。每条边按 1、2、1 加权；左右差和上下差各取绝对值，相加后除以 4，四舍五入并饱和到 255。
+[VideoEdge](VideoEdge.xum) 将 [Window](../window/Window.xum) 的输出还原为 `Patch[3, 3]`，按行列读取像素。每条边按 1、2、1 加权；左右差和上下差各取绝对值，相加后除以 4，四舍五入并饱和到 255。
 
 窗口右下角的像素被接受后，若输出未受阻，下一拍沿后强度可见。强度、坐标和帧尾标记同属一个 `Pixel`，受阻时一起保持。向量核对沿前和沿后的值，保持多拍的结果只交付一次。

@@ -19,14 +19,14 @@
 #end
 #end
 #end
-##ifndef XDL_FABRIC_ADDRESSES_H
-##define XDL_FABRIC_ADDRESSES_H
-##define XDL_MASTERS ${MASTERS}u
-##define XDL_MODE ${MODE}u
-##define XDL_TARGETS ${N}u
+##ifndef XUMI_FABRIC_ADDRESSES_H
+##define XUMI_FABRIC_ADDRESSES_H
+##define XUMI_MASTERS ${MASTERS}u
+##define XUMI_MODE ${MODE}u
+##define XUMI_TARGETS ${N}u
 #for i in N
-##define XDL_S${i}_BASE ${BASE[i]}u
-##define XDL_S${i}_LAST ${LAST[i]}u
-##define XDL_S${i}_SIZE (1ull + XDL_S${i}_LAST - XDL_S${i}_BASE)
+##define XUMI_S${i}_BASE ${BASE[i]}u
+##define XUMI_S${i}_LAST ${LAST[i]}u
+##define XUMI_S${i}_SIZE (1ull + XUMI_S${i}_LAST - XUMI_S${i}_BASE)
 #end
 ##endif

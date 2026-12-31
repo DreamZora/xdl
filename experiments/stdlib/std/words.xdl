@@ -1,5 +1,0 @@
-library Words {
-    export XWideShift from "XWideShift.xdl"
-    export XRotate from "XRotate.xdl"
-    export XWindow from "XWindow.xdl"
-}

@@ -95,19 +95,19 @@ def witness(output):
 
 def prove(work, compiler, root, top, n, w, fmt, *, mutant=False):
     copyfile(HERE / "check.sv", work / "check.sv")
-    candidate = STAGE / f"{top}.xdl"
+    candidate = STAGE / f"{top}.xum"
     source = candidate.read_text()
-    if (root / "std/stream.xdl").is_file():
+    if (root / "std/stream.xum").is_file():
         require(source.count("import trial.packet") == 1, "changed import")
         source = source.replace("import trial.packet", "import std.stream as packet")
     if mutant:
         require(source.count("last = last") == 1, "changed mutation site")
         source = source.replace("last = last", "last = valid")
-    candidate = work / f"{top}.xdl"
+    candidate = work / f"{top}.xum"
     candidate.write_text(source)
     options = ("-P", f"N={n}", "-P", f"W={w}", "--emit", fmt)
     run(work, compiler, candidate, "--library-root", root, *options, "-o", f"candidate.{fmt}")
-    run(work, compiler, STAGE / "plain" / f"{top}.xdl", *options, "-o", f"plain.{fmt}")
+    run(work, compiler, STAGE / "plain" / f"{top}.xum", *options, "-o", f"plain.{fmt}")
     (work / "prove.ys").write_text(script(top, n, w, fmt, mutant))
     output = run(work, "yosys", "-QT", "-s", "prove.ys")
     check_clock(work)

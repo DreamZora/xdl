@@ -7,12 +7,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.wiring.check import exports, verify
+from xumi_tools.wiring.check import exports, verify
 from .cases import FIRST, case, intent
 from .emit import HERE, LINKS, End, Link, Shape, expand, render, stream, template
 from .groups import verify_shape
 
-COMPILER = Path(os.environ.get("XDL", "target/release/xdl"))
+COMPILER = Path(os.environ.get("XUMI", "target/release/xumi"))
 
 
 class Structural(unittest.TestCase):
@@ -76,12 +76,12 @@ class Structural(unittest.TestCase):
         self.assertIn("bit_at(offers, 2)", render(template("Fabric"), fabric))
 
 
-@unittest.skipUnless(COMPILER.is_file(), "build release or set XDL")
+@unittest.skipUnless(COMPILER.is_file(), "build release or set XUMI")
 class Compiled(unittest.TestCase):
     def test_combinational_pin_is_data_even_without_domain(self):
         with TemporaryDirectory() as tmp:
-            top = Path(tmp) / "Pair.xdl"
-            child = Path(tmp) / "Pass.xdl"
+            top = Path(tmp) / "Pair.xum"
+            child = Path(tmp) / "Pass.xum"
             child.write_text("module Pass(in d: bit, out q: bit) { drive q = d }")
             top.write_text("""module Pair(in d: bit, out q: bit) {
                 inst a = Pass(d = d)
@@ -98,8 +98,8 @@ class Compiled(unittest.TestCase):
         original = "act = first.act_out,"
         self.assertEqual(source.count(original), 1)
         with TemporaryDirectory() as tmp:
-            path = Path(tmp) / "Mac2.xdl"
-            libs = ["examples/mac/Mac1.xdl", "examples/mac/Mul8.xdl"]
+            path = Path(tmp) / "Mac2.xum"
+            libs = ["examples/mac/Mac1.xum", "examples/mac/Mul8.xum"]
             for text, reason in (("", "missing inputs"), ("act_out = first.act_out,", "no input")):
                 path.write_text(source.replace(original, text))
                 with self.assertRaisesRegex(ValueError, f"E_PORT:.*{reason}.*Mac2.second"):

@@ -138,21 +138,21 @@ def faults(delivery, audit, root):
     check(audit()["selected_checks_passed"], "failed recovery")
 
 
-def check_design(xdl, nextpnr, ice, root, jit):
+def check_design(xumi, nextpnr, ice, root, jit):
     tools = {key: Path(shutil.which(name)).resolve()
              for key, name in (("yosys", "yosys"), ("abc", "yosys-abc"), ("iverilog", "iverilog"),
                                ("vvp", "vvp"), ("icepack", "icepack"))}
     tools["nextpnr"] = nextpnr
-    cmd = isolate(xdl, root, tools, ice)
+    cmd = isolate(xumi, root, tools, ice)
     run = task(cmd, root, tools, "ice40/telemetry_native", *tools)
     args = dict(model=Path(shutil.copy(ice / "share/yosys/ice40/cells_sim.v", root)),
                 bench=Path(shutil.copy(HERE / "bench.v", root)),
-                source=Path(shutil.copy(HERE / "lookup.xdl", root)),
+                source=Path(shutil.copy(HERE / "lookup.xum", root)),
                 image=Path(shutil.copy(ROOT / "experiments/stage36a/data.hex", root)))
     files = list(vectors())
     (root / "events").write_text("".join(json.dumps(r) + "\n" for r in files))
     for engine in (["interpreter","orc"] if jit else ["interpreter"]):
-        trace = subprocess.run([*cmd, "lookup.xdl", "--image", "DATA=data.hex", "--events", "events",
+        trace = subprocess.run([*cmd, "lookup.xum", "--image", "DATA=data.hex", "--events", "events",
                                 "--engine", engine], capture_output=True, timeout=45)
         check(trace.returncode == 0, trace.stderr[:600])
         rows = list(map(json.loads, trace.stdout.splitlines()))
@@ -199,13 +199,13 @@ def check_design(xdl, nextpnr, ice, root, jit):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("xdl", type=Path)
+    parser.add_argument("xumi", type=Path)
     parser.add_argument("nextpnr", type=Path)
     parser.add_argument("ice", type=Path)
     parser.add_argument("--static-orc", action="store_true")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
-        check_design(args.xdl.resolve(strict=True), args.nextpnr.resolve(strict=True),
+        check_design(args.xumi.resolve(strict=True), args.nextpnr.resolve(strict=True),
                      args.ice.resolve(strict=True), Path(tmp), args.static_orc)
 
 

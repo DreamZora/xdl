@@ -7,11 +7,11 @@
 [单步解释器](../src/sim.rs)按顶层输出声明顺序返回 `outputs()`。每项指向原 `Signal`，包含名称、类型和驱动节点信息。编号只在本次设计内有效。调用方可按输出数分配两个缓冲区，在循环中复用。以下示例使用仓库的 Counter。
 
 ```rust
-use xdl::sim::{Interpreter, Values};
+use xumi::sim::{Interpreter, Values};
 
-fn main() -> xdl::Result<()> {
-    let src = std::fs::read_to_string("examples/counter/next.xdl").unwrap();
-    let design = xdl::compile("Counter.xdl", &src, &Default::default())?;
+fn main() -> xumi::Result<()> {
+    let src = std::fs::read_to_string("examples/counter/next.xum").unwrap();
+    let design = xumi::compile("Counter.xum", &src, &Default::default())?;
     let mut sim = Interpreter::new(&design)?;
     let names: Vec<_> = sim.outputs().map(|s| s.name.as_str()).collect();
     assert_eq!(names, ["value"]);

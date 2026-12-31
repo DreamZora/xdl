@@ -6,9 +6,9 @@
 
 ## 硬件与输入
 
-[Pixel](../experiments/stage36b/project/Pixel.xdl) 每拍接收一个 4 位色号。`preview` 始终给出当前查表颜色。上升沿采样 `show`，有效时将写入前的颜色锁到 `rgb`，沿后 `valid` 为 1。停送时保持 `rgb` 并清 `valid`。同步高有效复位在上升沿清零这两个寄存器。
+[Pixel](../experiments/stage36b/project/Pixel.xum) 每拍接收一个 4 位色号。`preview` 始终给出当前查表颜色。上升沿采样 `show`，有效时将写入前的颜色锁到 `rgb`，沿后 `valid` 为 1。停送时保持 `rgb` 并清 `valid`。同步高有效复位在上升沿清零这两个寄存器。
 
-[Palette 包](../experiments/stage36b/project/table/Palette.xdl)用 `read_now` 读取 16×12 RAM，`channels[2:0]` 依次使能红、绿、蓝三个半字节。对同一个色号更新时，沿后组合预览立即显示新值，显示寄存器仍是写入前的值。复位抑制写使能并保留 RAM 内容。[子包清单](../experiments/stage36b/project/table/xdl.toml)绑定 PALETTE，[顶层锁](../experiments/stage36b/project/xdl.lock)固定其路径及原始摘要。
+[Palette 包](../experiments/stage36b/project/table/Palette.xum)用 `read_now` 读取 16×12 RAM，`channels[2:0]` 依次使能红、绿、蓝三个半字节。对同一个色号更新时，沿后组合预览立即显示新值，显示寄存器仍是写入前的值。复位抑制写使能并保留 RAM 内容。[子包清单](../experiments/stage36b/project/table/xumi.toml)绑定 PALETTE，[顶层锁](../experiments/stage36b/project/xumi.lock)固定其路径及原始摘要。
 
 对地址 i，三个分量分别取 5i+1、3i+4、7i+9 的低四位。第二张表将所有 12 位取反。两表共用输入顺序，各自按十六进制数字替换计算期望。原表先用 24 个事件短测。临时副本换表后，带旧锁构建报 `E_LOCK`，用旧期望更新锁报 `E_MISMATCH`，两次失败均未修改原锁。更新测试、重新锁定后通过。另在副本中切回原表、原锁和原测试，重跑全部事件并核对 SV 逐字节一致。
 
@@ -18,14 +18,14 @@
 
 | 事件 | 检查 |
 | --- | --- |
-| 1～17 | 未产生上升沿，逐地址核对 `preview`，最后断言同步复位并请求写入。XDL 和综合前 `valid/rgb` 为未知，ECP5 模型为 0。固定检查两种结果 |
+| 1～17 | 未产生上升沿，逐地址核对 `preview`，最后断言同步复位并请求写入。Xumi 和综合前 `valid/rgb` 为未知，ECP5 模型为 0。固定检查两种结果 |
 | 18～50 | 首次复位沿禁止写入，之后完整扫表无变化 |
 | 51～306 | 16 个地址 × 8 种通道使能全部同址写读。原表在事件 84 以 `155` 更新色号 0 的蓝色，预览变为 `145`，显示仍为 `149` |
 | 307～370 | 异址更新和交替停送，再对修改后的所有颜色取样 |
 | 371～402 | 连续 16 次复位沿，各请求清零一个颜色。预览始终保留更新后的颜色 |
 | 403～434 | 解除复位后重读，所有颜色仍与复位前相同且逐字不同于上电表 |
 
-首次复位沿起，剩余 417 个事件在全部正常路径上三路输出逐位一致。[测试台](../experiments/stage36b/bench.sv)分开驱动数据和时钟，显示完整的四态输出。ECP5 的 `TRELLIS_FF` 模型用 `initial Q = srval` 初始化输出寄存器，本例映射参数为 `REGSET=RESET`。这项模型特性不构成 XDL 对无复位历史寄存器的承诺，使用者应先复位再消费 `valid`。
+首次复位沿起，剩余 417 个事件在全部正常路径上三路输出逐位一致。[测试台](../experiments/stage36b/bench.sv)分开驱动数据和时钟，显示完整的四态输出。ECP5 的 `TRELLIS_FF` 模型用 `initial Q = srval` 初始化输出寄存器，本例映射参数为 `REGSET=RESET`。这项模型特性不构成 Xumi 对无复位历史寄存器的承诺，使用者应先复位再消费 `valid`。
 
 | 综合输入 | TRELLIS_DPR16X4 | TRELLIS_FF | LUT4 | PFUMX | L6MUX21 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -41,11 +41,11 @@
 从仓库根运行。短测需要 Python 3.11+ 和默认 release。全量另需 Yosys 0.52、同版 yosys-abc、Icarus Verilog 12.0 与 vvp。使用 Yosys 安装目录下原始的 `share/yosys/ecp5/cells_sim.v` 及其包含文件。首次运行指定新的工作目录。
 
 ```sh
-python3 -m xdl_tools project experiments/stage36b/project/xdl.toml --compiler target/release/xdl --events --locked
+python3 -m xumi_tools project experiments/stage36b/project/xumi.toml --compiler target/release/xumi --events --locked
 python3 -m unittest discover -s experiments/stage36b -t .
-python3 -m experiments.stage36b --compiler target/release/xdl --out target/palette36 --compare
+python3 -m experiments.stage36b --compiler target/release/xumi --out target/palette36 --compare
 ```
 
-归档使用默认程序摘要前缀 `5315edc0`。不同工作目录复跑，报告逐字节一致。`--compare` 连同工具身份逐项比较。其他构建可去掉该选项后独立核对新旧文件。另用合并期间的默认程序 `0c84a40e` 与实验程序 `66e453e5` 各完整重建，只有 `tools.xdl` 摘要不同。这里的 `read_now` 没有使用同步读转发。
+归档使用默认程序摘要前缀 `5315edc0`。不同工作目录复跑，报告逐字节一致。`--compare` 连同工具身份逐项比较。其他构建可去掉该选项后独立核对新旧文件。另用合并期间的默认程序 `0c84a40e` 与实验程序 `66e453e5` 各完整重建，只有 `tools.xum` 摘要不同。这里的 `read_now` 没有使用同步读转发。
 
 本项验证 Yosys ECP5 目标的映射与零延迟数字模型，未做具体封装的布局布线、位流、器件上电过程和时序签核。与 [R8 的打包连接回放](stage-33a.md)分层记录。本例不需要进位模型修正，也未使用 DP16KD。不能将此结果外推到无初始化保证的目标，例如 [SG13 的当前时序适配器](stage-31b.md#验收与边界)。

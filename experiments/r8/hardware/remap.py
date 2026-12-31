@@ -17,7 +17,7 @@ def controls(definitions):
             if name == TOP:
                 expected = dict(**assertion, mode="async_sync", release_stages=2)
             else:
-                expected = dict(signal=f"xdl${domain}$reset", active_high=True,
+                expected = dict(signal=f"xumi${domain}$reset", active_high=True,
                                 mode="async", release_stages=0)
             expected["priority"] = "before_update"
             if record["reset"] != expected:
@@ -26,9 +26,9 @@ def controls(definitions):
         for site, entry in module["instances"].items():
             child = definitions[entry["definition"]]
             for domain in child.get("domains", {}):
-                local = f"xdl${domain}$reset"
+                local = f"xumi${domain}$reset"
                 parent = "serial" if site == "transmitter" else "sys" if name == TOP else "core"
-                actual = f"xdl${parent}$reset"
+                actual = f"xumi${parent}$reset"
                 pin = entry["pins"][local]
                 if (pin["references"] != [actual] or pin.get("generated") != "synchronized_reset"
                         or any(pin[fmt]["name"] != local for fmt in FILES)):
@@ -76,7 +76,7 @@ def verify(compiler, previous=None):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--previous", type=Path, help="also recompile the previous version and compare bytes")
     cli.add_argument("--json", type=Path)
     args = cli.parse_args()

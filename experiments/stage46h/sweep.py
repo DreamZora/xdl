@@ -26,7 +26,7 @@ def sweep(exe, jit):
     rejected = {}
     count = checked = 0
     log = sha256()
-    with TemporaryDirectory(prefix="xdl-product-range-") as tmp:
+    with TemporaryDirectory(prefix="xumi-product-range-") as tmp:
         work = Path(tmp)
         cmd, files = prepare(work, exe, "Products")
         hashes = {str(p): digest(work/p) for p in files}
@@ -52,7 +52,7 @@ def sweep(exe, jit):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--orc", type=Path, required=True)
     cli.add_argument("--compare", action="store_true")
     cli.add_argument("--json", type=new_report)

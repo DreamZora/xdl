@@ -4,8 +4,8 @@ from decimal import Decimal
 from hashlib import sha256
 import re
 
-from xdl_tools.project import digest, encoded
-from xdl_tools.timing import LIBRARIES, require
+from xumi_tools.project import digest, encoded
+from xumi_tools.timing import LIBRARIES, require
 from ..stage30c.measure import load
 from ..stage35b.support import pairs
 from ..stage40a.paths import SLOW

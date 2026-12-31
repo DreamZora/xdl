@@ -5,6 +5,7 @@ from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
 
+from experiments.holdout import submitted
 from experiments.iteration.standalone import isolated_run
 from experiments.stage7a.runner import check_ports
 from experiments.stage13.hardware import logic
@@ -64,7 +65,7 @@ def faults(run, req, source, good, namespace):
     report = {}
     for name, old, new, want in mutations:
         text = edit(source, old, new) if old else source
-        bad = dict(req, overlays={"/project/shelf.xdl": text}) if old else dict(req, library_roots=[])
+        bad = dict(req, overlays={"/project/shelf.xum": text}) if old else dict(req, library_roots=[])
         cold, = session(run, [bad], 1)
         first, hot, restored = session(run, [req, bad, req], 1)
         equal(hot["diagnostic"], cold["diagnostic"], name)
@@ -73,7 +74,7 @@ def faults(run, req, source, good, namespace):
                 require(reply.get(key) == good.get(key), (name, key))
         err = hot["diagnostic"]
         loc = err["primary"]
-        equal(loc["file"], "shelf.xdl", name)
+        equal(loc["file"], "shelf.xum", name)
         token = text.splitlines()[loc["line"]-1][loc["column"]-1:loc["end_column"]-1]
         if err["event"]:
             equal(err["code"], "E_MISMATCH", name)
@@ -90,7 +91,7 @@ def control(top, source, namespace):
     # Keep the explicit chain to isolate saturation. On the parcel answer,
     # move cancellation back to the outputs without changing either component.
     if top == "shelf":
-        plain = (HERE / "explicit/shelf.xdl").read_text()
+        plain = (HERE / "explicit/shelf.xum").read_text()
         prefix = f"import {namespace}.numeric\n" + plain.split("    let raw = ")[0]
         return prefix + """    inst add = numeric.sat_add[W = B](a = base, b = subtotal[N])
     drive increment = subtotal[N]
@@ -108,7 +109,7 @@ def control(top, source, namespace):
 
 def check(work, exe, lib, namespace, folder, top, inputs, outputs, pairs, params):
     run = isolated_run(work, exe)
-    filename = top + ".xdl"
+    filename = top + ".xum"
     path = work / filename
     source = (folder / filename).read_text()
     library = folder.name == "library" or folder.parent.name == "library"
@@ -140,7 +141,7 @@ def check(work, exe, lib, namespace, folder, top, inputs, outputs, pairs, params
         original = (starter / filename).read_text()
         equal(source[source.index("module "):source.index("{")], original.split("{")[0], "parcel pins")
         result["edits"] = changes(starter, folder)
-        broken, = session(run, [dict(req, overlays={"/project/parcel.xdl": original})], 1)
+        broken, = session(run, [dict(req, overlays={"/project/parcel.xum": original})], 1)
         event = broken["diagnostic"]["event"]
         equal((event["index"], event["signal"], event["expected"], event["actual"]),
               (141, "amount", 15, 0), "unchanged starter")
@@ -176,7 +177,7 @@ def main():
             arm: replay(HERE / arm, "shelf", *widths(n, w), shelves(n, w), dict(N=n, W=w))
             for arm in ("explicit", "library")}
     result["parcel"] = {
-        arm: replay(HERE / "answers" / arm / "1", "parcel",
+        arm: replay(submitted(HERE / "answers") / arm / "1", "parcel",
                     dict(parcels=20, usable=5, prior=7, discard=1),
                     dict(amount=7, load=7, over=1), parcels(), {})
         for arm in ("plain", "library")}

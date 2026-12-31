@@ -1,9 +1,9 @@
 from pathlib import Path
 import unittest
 
-from xdl_tools.editor.server import CAPABILITIES, formatting
-from xdl_tools.editor.syntax import TOKEN, format_text
-from xdl_tools.editor.text import apply_changes, position, units
+from xumi_tools.editor.server import CAPABILITIES, formatting
+from xumi_tools.editor.syntax import TOKEN, format_text
+from xumi_tools.editor.text import apply_changes, position, units
 from ..editor.test_server import LspClient, span
 
 RANGE = "textDocument/rangeFormatting"
@@ -24,7 +24,7 @@ class Layout(unittest.TestCase):
         self.assertEqual(format_text(expected), expected)
         for before, after in zip(text.split("\n"), expected.split("\n"), strict=True):
             self.assertEqual(TOKEN.findall(before), TOKEN.findall(after))
-        board = Path("experiments/stage30c/probe.xdlt").read_text()
+        board = Path("experiments/stage30c/probe.xumt").read_text()
         self.assertEqual(format_text(board), board)
 
     def test_prevent_large_indentation_expansion(self):
@@ -74,7 +74,7 @@ class Selection(LspClient):
 
     def test_image_cannot_be_range_formatted(self):
         root = Path("experiments/stage31editor/fixture").resolve()
-        self.start("--project", root/"xdl.toml")
+        self.start("--project", root/"xumi.toml")
         image = root/"code.hex"
         uri = image.as_uri()
         self.open(uri, image.read_text())

@@ -1,7 +1,7 @@
 #![cfg(feature = "named-data")]
 
 use std::collections::BTreeMap;
-use xdl::{project::Project, sim::Values};
+use xumi::{project::Project, sim::Values};
 
 const HOLD: &str = "module hold[A:type(word), B:type, const N=$packed_width(A)](
     in clk:clock, in rst:bit, in en:bit, in a:A, in b:B, out x:A, out y:B, out bits_out:uint[N]){
@@ -26,8 +26,8 @@ const APP: &str = "module app[W:pos=5](in clk:clock, in rst:bit, in en:bit, in a
 
 fn files(top: &str, child: &str) -> BTreeMap<String, String> {
     BTreeMap::from([
-        ("app.xdl".into(), top.into()),
-        ("hold.xdl".into(), child.into()),
+        ("app.xum".into(), top.into()),
+        ("hold.xum".into(), child.into()),
     ])
 }
 
@@ -44,9 +44,9 @@ fn words_retain_sign_and_scalar_type_across_state_and_incremental_changes() {
     ] {
         let sources = files(app, HOLD);
         let params = Values::from([("W".into(), w.into())]);
-        let hot = project.build(&sources, "app.xdl", &params).unwrap();
+        let hot = project.build(&sources, "app.xum", &params).unwrap();
         let cold = Project::default()
-            .build(&sources, "app.xdl", &params)
+            .build(&sources, "app.xum", &params)
             .unwrap();
         assert_eq!(hot.dump(), cold.dump());
         for fmt in ["sv", "v", "rtlil", "gates"] {
@@ -58,7 +58,10 @@ fn words_retain_sign_and_scalar_type_across_state_and_incremental_changes() {
         let child = &hot.root().design.instances[0].definition;
         definitions.push(child.clone());
         let ir = &hot.dump()["definitions"][child];
-        assert_eq!(ir["format"], if signed { "xdl-ir-v2" } else { "xdl-ir-v1" });
+        assert_eq!(
+            ir["format"],
+            if signed { "xumi-ir-v2" } else { "xumi-ir-v1" }
+        );
         assert_eq!(
             ir["signals"]["left"]["type"],
             format!("{}[{w}]", if signed { "sint" } else { "uint" })
@@ -105,7 +108,7 @@ fn constraints_do_not_grant_arithmetic_or_allow_crossing_formals() {
         where $packed_width(A) == $packed_width(B) {drive x=a drive y=b}";
     let mut project = Project::default();
     let expected = project
-        .build(&files(top, leaf), "app.xdl", &Values::new())
+        .build(&files(top, leaf), "app.xum", &Values::new())
         .unwrap()
         .dump();
     for (app, child, code) in [
@@ -156,13 +159,13 @@ fn constraints_do_not_grant_arithmetic_or_allow_crossing_formals() {
         (top.to_owned(), leaf.replace("x=a", "x=pack(a)"), "E_TYPE"),
     ] {
         let err = project
-            .build(&files(&app, &child), "app.xdl", &Values::new())
+            .build(&files(&app, &child), "app.xum", &Values::new())
             .unwrap_err();
         assert_eq!(err.code, code, "{app} {child}: {err:?}");
         assert_eq!(err.context.unwrap().instance.as_deref(), Some("app.u"));
         assert_eq!(
             project
-                .build(&files(top, leaf), "app.xdl", &Values::new())
+                .build(&files(top, leaf), "app.xum", &Values::new())
                 .unwrap()
                 .dump(),
             expected
@@ -184,9 +187,9 @@ fn nested_parameters_substitute_at_the_call_site_not_inside_the_shared_definitio
         struct Pair { left:X, right:Y }
         drive q=Pair(left=a.left, right=a.right) }";
     let mut inputs = files(top, outer);
-    inputs.insert("leaf.xdl".into(), inner.into());
+    inputs.insert("leaf.xum".into(), inner.into());
     let build = Project::default()
-        .build(&inputs, "app.xdl", &Values::new())
+        .build(&inputs, "app.xum", &Values::new())
         .unwrap();
     let sig = build.signature();
     for def in build.dump()["definitions"].as_object().unwrap().values() {
@@ -225,7 +228,7 @@ fn shared_child_rebinds_forwarded_types_in_both_directions() {
     let mut inputs = files(top, outer);
     inputs.insert("relay".into(), inner.into());
     let mut project = Project::default();
-    let build = project.build(&inputs, "app.xdl", &Values::new()).unwrap();
+    let build = project.build(&inputs, "app.xum", &Values::new()).unwrap();
     assert_eq!(build.definitions.len(), 3);
     let plan = build.simulation_plan().unwrap();
     let mut sim = plan.interpreter().unwrap();
@@ -242,10 +245,10 @@ fn shared_child_rebinds_forwarded_types_in_both_directions() {
         top.replace("Data=uint[1]", "Data=bit"),
         top.replace("Data=uint[1]", "Data=sint[1]"),
     ] {
-        inputs.insert("app.xdl".into(), wrong);
+        inputs.insert("app.xum".into(), wrong);
         assert_eq!(
             project
-                .build(&inputs, "app.xdl", &Values::new())
+                .build(&inputs, "app.xum", &Values::new())
                 .unwrap_err()
                 .code,
             "E_TYPE"
@@ -265,7 +268,7 @@ fn a_bit_bound_to_a_payload_cannot_be_used_as_a_control() {
         sync rising(clk) reset high(a) { drive y=0 }
     }";
     let err = Project::default()
-        .build(&files(app, leaf), "app.xdl", &Values::new())
+        .build(&files(app, leaf), "app.xum", &Values::new())
         .unwrap_err();
     assert_eq!(err.code, "E_CLOCK");
 }
@@ -281,7 +284,7 @@ fn loop_variables_in_type_arguments_are_resolved_before_specialization() {
     }";
     let leaf = "module pick[T:type](in d:T,out q:T) { drive q=d }";
     let design = Project::default()
-        .build(&files(app, leaf), "app.xdl", &Values::new())
+        .build(&files(app, leaf), "app.xum", &Values::new())
         .unwrap();
     assert_eq!(design.definitions.len(), 4);
     let ir = design.dump();

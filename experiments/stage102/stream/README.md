@@ -1,6 +1,6 @@
 # 双源遥测流的验收约定
 
-在第 93 阶段先登记判据，供 [102、103](../../../docs/roadmap.md#大型工程与最终复核)的公开回归。以 XDL `cedfa971` 的[异步队列合同](../../../docs/storage.md#两个时钟如何交付)、[单侧重启语义](../../../docs/stage-65.md)为参照。电路、激励与参考模型均为仓库自有材料，按 [RIGHTS.md](../../../RIGHTS.md)使用。没有移植外部 IP。替换范围是从独立采集握手、计数、排队到发送字节与附属信息的全部数字逻辑，不含模拟前端和物理链路。
+在第 93 阶段先登记判据，供 [102、103](../../../docs/roadmap.md#大型工程与最终复核)的公开回归。以 Xumi `cedfa971` 的[异步队列合同](../../../docs/storage.md#两个时钟如何交付)、[单侧重启语义](../../../docs/stage-65.md)为参照。电路、激励与参考模型均为仓库自有材料，按 [RIGHTS.md](../../../RIGHTS.md)使用。没有移植外部 IP。替换范围是从独立采集握手、计数、排队到发送字节与附属信息的全部数字逻辑，不含模拟前端和物理链路。
 
 ## 三个时钟如何交付
 
@@ -30,22 +30,22 @@
 
 ## 使用与复测
 
-从仓库根运行。先用默认 release 或直接替换为候选程序的绝对路径。下面的工程本身只需一个 `xdl` 和 [design](design) 下的文件。
+从仓库根运行。先用默认 release 或直接替换为候选程序的绝对路径。下面的工程本身只需一个 `xumi` 和 [design](design) 下的文件。
 
 ```sh
 p=experiments/stage102/stream/design
-target/release/xdl "$p/monitor.xdl" --library-root "$p/sensor" --library-root "$p/wire" \
+target/release/xumi "$p/monitor.xum" --library-root "$p/sensor" --library-root "$p/wire" \
     --library-root "$p/link" -P BINS=64 -P D=16 -P TAG=9 --emit sv
 ```
 
-[`monitor`](design/monitor.xdl) 显式导入 [`telemetry.capture`](design/sensor/telemetry/capture.xdl) 和 [`framing.codec`](design/wire/framing/codec.xdl)，前者另需 [`transit.queue`](design/link/transit/queue.xdl)。同一桶计数与序号、样值一起穿过队列，`TAG` 同时决定两路计数位宽、队列字宽、发送缓冲和顶层引脚。桶号取样值低位，`BINS` 要求 2 至 256 之间的二次幂。队列深度 `D` 遵守原生通道规则。
+[`monitor`](design/monitor.xum) 显式导入 [`telemetry.capture`](design/sensor/telemetry/capture.xum) 和 [`framing.codec`](design/wire/framing/codec.xum)，前者另需 [`transit.queue`](design/link/transit/queue.xum)。同一桶计数与序号、样值一起穿过队列，`TAG` 同时决定两路计数位宽、队列字宽、发送缓冲和顶层引脚。桶号取样值低位，`BINS` 要求 2 至 256 之间的二次幂。队列深度 `D` 遵守原生通道规则。
 
 完整验证需要 Linux、Python 3.10+、Icarus 和 Yosys，临时目录需约 400 MiB 可用空间。从输入产生到核对结束保留同一工程副本，每种故障只改副本，目录随运行结束释放。
 
 ```sh
 python3 -m unittest -v experiments.stage102.stream.test_oracle
-python3 -m experiments.stage102.stream --compiler target/release/xdl --quick
-python3 -m experiments.stage102.stream --compiler target/release/xdl --json target/stream.json
+python3 -m experiments.stage102.stream --compiler target/release/xumi --quick
+python3 -m experiments.stage102.stream --compiler target/release/xumi --json target/stream.json
 ```
 
 - [判据](oracle.py)按[预登记的账目](../../../docs/measurements/stage-102/stream/expected.json)检查八组样本。短测每档 24,576 个显式事件，含原工程、局部改动、跨包改宽及回退。`--quick` 验证解释、原工程逐位已知性、来源、层次、首错和映射，不调外部 EDA 工具。

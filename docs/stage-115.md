@@ -2,7 +2,7 @@
 
 **保持槽只关心何时采样，不应再次声明调用方的记录。** 把记录或枚举名传给 `T: type`，可以让同一个模块保存不同的数据，仍由编译器拒绝同宽异型的错接。类型是显式实例实参，不能用同目录文件、导入的声明或裸位宽替代。
 
-```xdl
+```xumi
 module hold[T: type](in clk: clock, in rst: bit, in enable: bit,
                      in d: T, out q: T) {
     sync rising(clk) reset high(rst) {
@@ -15,7 +15,7 @@ module hold[T: type](in clk: clock, in rst: bit, in enable: bit,
 
 调用方定义具体布局。下面的 `Sample` 只写一次。保存时不做打包转换；即使补码字段改宽，也不必同步编辑 `hold`。
 
-```xdl
+```xumi
 module recorder(in clk: clock, in rst: bit, in update: bit,
                 in sample: Sample, out negative: bit) {
     struct Sample { valid: bit, delta: sint[7] }
@@ -26,10 +26,10 @@ module recorder(in clk: clock, in rst: bit, in update: bit,
 }
 ```
 
-把两段分别保存成 `hold.xdl` 和 `recorder.xdl`，执行：
+把两段分别保存成 `hold.xum` 和 `recorder.xum`，执行：
 
 ```sh
-xdl recorder.xdl --lib hold.xdl --sim - <<'JSON'
+xumi recorder.xum --lib hold.xum --sim - <<'JSON'
 {"inputs":{"rst":1,"update":0,"sample":0},"expect":{"negative":0}}
 {"inputs":{"rst":0,"update":1,"sample":255},"expect":{"negative":1}}
 {"inputs":{"rst":0,"update":0,"sample":128},"expect":{"negative":1}}

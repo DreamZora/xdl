@@ -1,4 +1,4 @@
-"""Run the R7 cache on the N4b CPU and DMA in a fresh XDL project per policy."""
+"""Run the R7 cache on the N4b CPU and DMA in a fresh Xumi project per policy."""
 import argparse
 import json
 from pathlib import Path
@@ -29,7 +29,7 @@ def main():
         if args.quick and profile != "poll":
             continue
         key = f"{mode}/{profile}"
-        with TemporaryDirectory(prefix="xdl-n4b-r7-") as tmp:
+        with TemporaryDirectory(prefix="xumi-n4b-r7-") as tmp:
             work = Path(tmp)
             _, graph, opts = prepare(work, mode, profile)
             cmd = [compiler, *opts]

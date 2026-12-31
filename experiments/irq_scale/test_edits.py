@@ -39,7 +39,7 @@ class IrqEdits(unittest.TestCase):
 
     def test_hierarchy_of_faulting_cell(self):
         d = dict(code="E_NAME", instance="IrqTree.group0.line0",
-                 primary=dict(file="IrqCell.xdl"), secondary=dict(file="IrqBank.xdl"))
+                 primary=dict(file="IrqCell.xum"), secondary=dict(file="IrqBank.xum"))
         verify("broken_leaf", "E_NAME", dict(ok=False, diagnostic=d))
         d["instance"] = "IrqTree.group0"
         with self.assertRaisesRegex(ValueError, "wrong cell context"):

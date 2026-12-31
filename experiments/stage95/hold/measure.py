@@ -24,7 +24,7 @@ CHILD = "std$bits$$select_range$W$23$N$5$K$6"
 
 
 def packet(label, edit, vectors):
-    path = HERE / ("reuse" if label == "reuse" else "direct") / "loom.xdl"
+    path = HERE / ("reuse" if label == "reuse" else "direct") / "loom.xum"
     body = path.read_text() + f"// edit {edit:03d}\n"
     job = dict(version=1, top=str(path), overlays={str(path): body}, sim=vectors, emit=[])
     if label == "reuse":
@@ -97,7 +97,7 @@ def summary(report):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    cli.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     cli.add_argument("--out", type=Path, help="collect a new 101-pair window")
     args = cli.parse_args()
     if args.out:

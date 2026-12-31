@@ -109,7 +109,7 @@ def view(target, sta):
 
 def build(manifest, compiler, sta, cache):
     """Separate in-process steps. Store an entry only after its producer succeeds."""
-    tools = dict(xdl=identity(compiler, "--version"), sta=identity(sta, "-version"))
+    tools = dict(xumi=identity(compiler, "--version"), sta=identity(sta, "-version"))
     keys, elapsed_ns = {}, {}
 
     def get(step, inputs, produce):
@@ -135,7 +135,7 @@ def build(manifest, compiler, sta, cache):
                                       invoke(work, command, "--sim", file))
                     for name, file in spec["tests"].items()}
 
-        graph, mapping = get("design", [tools["xdl"], hashes["hardware"], hashes["timing"]], emit)
+        graph, mapping = get("design", [tools["xumi"], hashes["hardware"], hashes["timing"]], emit)
         if graph["top"] != spec["top"]:
             raise ValueError(f"expected top {spec['top']}, got {graph['top']}")
         traces = get("sim", [keys["design"], hashes["tests"]], simulate)

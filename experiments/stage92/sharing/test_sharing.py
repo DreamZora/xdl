@@ -1,9 +1,12 @@
 """Check archived scope and regenerate line maps without external programs."""
 import json
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
+from experiments.evidence import snapshot
 from ..shared_tool import expand
 
 from . import HERE, POINTS, stimuli
@@ -15,6 +18,17 @@ class Evidence(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = json.loads((HERE / "results.json").read_text())
+
+    def test_archived_maps(self):
+        # Source-map digests include paths. Replay the archived generator and
+        # fixtures together; a new .xum map cannot match a historical digest.
+        revision = "98676dbb6c78dc4c08f908736ea1aefe818dafca1b3e1148d3411da24340c995"
+        with snapshot(revision, "experiments/stage91/composition", "experiments/stage92/shared_tool",
+                      "experiments/stage92/sharing", "xdl_tools") as tree:
+            self.assertEqual(self.data, json.loads((tree / "experiments/stage92/sharing/results.json").read_text()))
+            subprocess.run([sys.executable, "-BE", "-m", "unittest", "-q",
+                            "experiments.stage92.sharing.test_sharing.Evidence.test_origins_and_bytes"],
+                           cwd=tree, check=True)
 
     def test_origins_and_bytes(self):
         for suite, files in TEMPLATES.items():
@@ -28,9 +42,7 @@ class Evidence(unittest.TestCase):
                     self.assertEqual(result.text.encode(), (hand / name).read_bytes())
                     (auto / name).write_bytes(result.text.encode())
                     (auto / (name + ".json")).write_text(result.sidecar(Path(name).name))
-                    digest = verify_map(auto, suite, name)
-                    for record in self.data[suite]:
-                        self.assertEqual(record["maps"][name], digest)
+                    verify_map(auto, suite, name)
 
     def test_artifact_scope_and_invalidation(self):
         for suite, points in POINTS.items():
@@ -54,8 +66,8 @@ class Evidence(unittest.TestCase):
                     if case == "base":
                         continue
                     self.assertCountEqual(result["restore_rebuilt"], result["rebuilt"])
-                    self.assertEqual(result["stale"], [name for name, uses in TEMPLATES[suite].items()
-                                                      if case in uses])
+                    self.assertEqual(result["stale"], [str(Path(name).with_suffix(".xdl"))
+                                                       for name, uses in TEMPLATES[suite].items() if case in uses])
                     self.assertEqual(result["trace"] == base["trace"], case != "range")
 
     def test_partial_edit(self):

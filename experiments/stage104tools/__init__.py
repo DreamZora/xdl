@@ -1,1 +1,1 @@
-"""Checks for consumers of XDL signed and unsigned hardware metadata."""
+"""Checks for consumers of Xumi signed and unsigned hardware metadata."""

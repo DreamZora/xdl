@@ -8,7 +8,7 @@ const ROOT: &str = "experiments/stage169";
 struct Trial(PathBuf);
 impl Trial {
     fn new(name: &str) -> Self {
-        let root = std::env::temp_dir().join(format!("xdl chain {name} {}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("xumi chain {name} {}", std::process::id()));
         fs::create_dir(&root).unwrap();
         Self(root)
     }
@@ -22,12 +22,12 @@ impl Trial {
         fs::write(self.0.join("path.json"), value.to_string()).unwrap();
     }
     fn run(&self, action: &str, source: &str, expected: &str) -> String {
-        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xdl"));
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xumi"));
         cmd.env_clear()
             .args(["wiring", action])
             .arg(self.0.join("path.json"));
         if action == "check" {
-            let top = self.0.join("design.xdl");
+            let top = self.0.join("design.xum");
             fs::write(&top, source).unwrap();
             cmd.arg(top);
         } else if action == "emit" {
@@ -90,7 +90,7 @@ fn stages_charge_every_instance_and_follow_the_declared_clock() {
             chosen["contract"]["checks"].as_object().unwrap().len()
         );
     }
-    let explicit = fs::read_to_string(format!("{ROOT}/response/reply_path.xdl")).unwrap();
+    let explicit = fs::read_to_string(format!("{ROOT}/response/reply_path.xum")).unwrap();
     assert_eq!(t.check(&explicit)["chain"]["steps"][0]["state_bits"], 73);
     let mut spec = t.load("frame/cross");
     spec["chain"]["steps"].as_array_mut().unwrap().reverse();
@@ -134,7 +134,7 @@ fn rejected_edits_report_surviving_driver_or_compiler_location() {
         assert_eq!(source.matches(before).count(), 1);
         let err = t.run("check", &source.replace(before, after), expected);
         assert!(
-            err.contains("frame_path.") || err.contains("design.xdl:"),
+            err.contains("frame_path.") || err.contains("design.xum:"),
             "{err}"
         );
         t.check(&source);

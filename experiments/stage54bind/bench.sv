@@ -4,7 +4,7 @@ module Test;
     reg [7:0] a, b;
     wire q_l, q_r, grant;
     wire [15:0] product;
-    `XDL_BIND_DUT dut(.*);
+    `XUMI_BIND_DUT dut(.*);
     reg [20:0] vectors [0:47];
     integer i;
     task automatic sample(input phase);

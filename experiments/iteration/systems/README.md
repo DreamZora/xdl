@@ -6,21 +6,21 @@
 
 ```sh
 set -e
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 out=$(mktemp -d)
-cp target/release/xdl "$out/xdl"
+cp target/release/xumi "$out/xumi"
 echo "$out"
 
-python3 -m experiments.stage102.soc --compiler "$out/xdl" \
+python3 -m experiments.stage102.soc --compiler "$out/xumi" \
   --uart target/stage102/verilog-uart --pico target/stage102/picorv32 > "$out/soc.json"
-python3 -m experiments.reset_review --compiler "$out/xdl" --quick \
+python3 -m experiments.reset_review --compiler "$out/xumi" --quick \
   --compare docs/measurements/stage-102/soc/reset.json --save "$out/reset.json"
 
 for suite in small n5 hardware; do
-  python3 -m experiments.stage102.tensor --compiler "$out/xdl" --suite "$suite" > "$out/$suite.json"
+  python3 -m experiments.stage102.tensor --compiler "$out/xumi" --suite "$suite" > "$out/$suite.json"
 done
 
-python3 -m experiments.stage102.stream --compiler "$out/xdl" --json "$out/stream.json"
+python3 -m experiments.stage102.stream --compiler "$out/xumi" --json "$out/stream.json"
 python3 -m experiments.iteration.systems.verify "$out"
 ```
 

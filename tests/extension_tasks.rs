@@ -19,7 +19,7 @@ const RUN: &[&str] = &[
     "checkmask",
     "--trust",
     "--input",
-    "source=my mask.xdl",
+    "source=my mask.xum",
     "--input",
     "trace=expected",
     "--param",
@@ -34,7 +34,7 @@ struct Case(PathBuf);
 
 impl Case {
     fn new(tag: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!("xdl task {} {tag}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("xumi task {} {tag}", std::process::id()));
         fs::create_dir(&dir).unwrap();
         for name in ["old", "recipe"] {
             fs::create_dir(dir.join(name)).unwrap();
@@ -59,8 +59,8 @@ impl Case {
             include_str!("../experiments/stage133packages/recipe/test.jsonl"),
         );
         case.write(
-            "my mask.xdl",
-            include_str!("../experiments/stage133packages/mask.xdl"),
+            "my mask.xum",
+            include_str!("../experiments/stage133packages/mask.xum"),
         );
         case.write("expected", TRACE);
         case
@@ -69,7 +69,7 @@ impl Case {
         fs::write(self.0.join(name), text).unwrap();
     }
     fn call(&self, root: &str, args: &[&str]) -> Output {
-        Command::new(env!("CARGO_BIN_EXE_xdl"))
+        Command::new(env!("CARGO_BIN_EXE_xumi"))
             .current_dir(&self.0)
             .env_clear()
             .args(["extensions", "--extension", root])
@@ -103,7 +103,7 @@ impl Drop for Case {
 fn legacy_and_mixed_locks_never_promote_a_private_script() {
     let p = Case::new("lock");
     let lock = p.ok("old", &["--write-lock", "old.lock"]);
-    assert_eq!(lock["format"], "xdl-extensions-v1");
+    assert_eq!(lock["format"], "xumi-extensions-v1");
     assert!(lock["packages"]["old"].get("schema").is_none());
     let run = p.call(
         "old",
@@ -127,10 +127,10 @@ fn legacy_and_mixed_locks_never_promote_a_private_script() {
     );
     p.reject(&["--locked", "old.lock"], "E_LOCK");
     let mixed = p.ok("recipe", &["--write-lock", "mixed.lock"]);
-    assert_eq!(mixed["format"], "xdl-extensions-v2");
+    assert_eq!(mixed["format"], "xumi-extensions-v2");
     assert_eq!(mixed["packages"]["old"]["schema"], 1);
     assert_eq!(mixed["packages"]["lab.mask"]["tasks"][0], "check");
-    let compiled = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let compiled = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .current_dir(&p.0)
         .env_clear()
         .args([
@@ -168,7 +168,7 @@ fn task_preflight_rejects_bad_recipes_and_incomplete_authorization() {
         ("[files]", "[tools]\n[files]"),
         ("${file.vectors}", "${file.missing}"),
         ("stdout = \"result.jsonl\"", "stdout = \"../leak\""),
-        ("tool = \"xdl\"", "tool = \"bad/path\""),
+        ("tool = \"xumi\"", "tool = \"bad/path\""),
         ("parameters = true", "env={ PATH=\".\" }"),
         ("${input.trace}", "bad"),
         ("args = [\"${input.source}\"", "args = [\"process\""),
@@ -179,7 +179,7 @@ fn task_preflight_rejects_bad_recipes_and_incomplete_authorization() {
     p.write(
         "recipe/package.toml",
         &RECIPE
-            .replace("tool = \"xdl\"", "tool = \"external\"")
+            .replace("tool = \"xumi\"", "tool = \"external\"")
             .replace("parameters = true", "")
             .replace("libraries = true", ""),
     );
@@ -241,10 +241,10 @@ version="2.0.0"
 [tasks.check]
 data=true
 [[tasks.check.steps]]
-tool="xdl"
+tool="xumi"
 args=["${input.source}", "--emit", "v", "-o", "memory.hex"]
 [[tasks.check.steps]]
-tool="xdl"
+tool="xumi"
 args=["${input.source}", "--sim", "memory.hex"]
 "#,
     );
@@ -257,7 +257,7 @@ args=["${input.source}", "--sim", "memory.hex"]
             "--out",
             "artifacts",
             "--input",
-            "source=my mask.xdl",
+            "source=my mask.xum",
             "--data",
             "memory.hex",
         ],
@@ -275,18 +275,18 @@ fn task_rebuild_reads_only_declared_inputs_and_does_not_replace_delivered_files(
 name="lab.mask"
 version="2.1.0"
 [files]
-source="mask.xdl"
+source="mask.xum"
 [tasks.emit]
 optional_inputs={design="source"}
 identifiers={format="v"}
 [[tasks.emit.steps]]
-tool="xdl"
+tool="xumi"
 args=["${input.design}","--emit","${param.format}"]
 stdout="result"
 "#;
     p.write(
-        "recipe/mask.xdl",
-        include_str!("../experiments/stage133packages/mask.xdl"),
+        "recipe/mask.xum",
+        include_str!("../experiments/stage133packages/mask.xum"),
     );
     p.write("recipe/package.toml", recipe);
     let emit = ["--run", "lab.mask:emit", "--trust", "--out", "delivery"];
@@ -306,7 +306,7 @@ stdout="result"
     assert!(task["inputs"]["design"]["path"]
         .as_str()
         .unwrap()
-        .ends_with("recipe/mask.xdl"));
+        .ends_with("recipe/mask.xum"));
     let receipt = p.0.join("delivery/task.json");
     let original = fs::read(&receipt).unwrap();
     let duplicate = task.to_string().replacen("{", r#"{"task":"wrong", "#, 1);
@@ -320,7 +320,7 @@ stdout="result"
         "E_STALE_TASK",
     );
     p.reject(
-        &[&check[..], &["--input", "design=my mask.xdl"]].concat(),
+        &[&check[..], &["--input", "design=my mask.xum"]].concat(),
         "E_STALE_TASK",
     );
     p.write("delivery/result", "modified");

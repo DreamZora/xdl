@@ -23,10 +23,10 @@ class WidthTests(unittest.TestCase):
                                                [7, 8, "E_CONSTRAINT"]])
 
     def test_independent_edit(self):
-        compiler = Path(os.environ.get("XDL_COMPILER", ROOT / "target/release/xdl"))
+        compiler = Path(os.environ.get("XUMI_COMPILER", ROOT / "target/release/xumi"))
         if not compiler.is_file():
-            self.skipTest("build the current XDL binary to evaluate Tap")
-        tap = Path(__file__).with_name("Tap.xdl")
+            self.skipTest("build the current Xumi binary to evaluate Tap")
+        tap = Path(__file__).with_name("Tap.xum")
         for w in range(1, 33):
             for n in range(1, w + 2):
                 with self.subTest(w=w, n=n):

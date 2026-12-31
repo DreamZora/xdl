@@ -45,13 +45,13 @@ class OracleTests(unittest.TestCase):
                     bubbles += word is None
             self.assertTrue(min(lost, held, delivered, bubbles) > 0)
             self.assertIsNone(expected(sequence, 'interpreter')[0]['before'])
-        src = (HERE / 'Blend.xdl').read_text()
+        src = (HERE / 'Blend.xum').read_text()
         self.assertNotEqual(mutate(src), src)
 
 
 class AuditTests(unittest.TestCase):
     def test_release_uses_actual_state_width(self):
-        from xdl_tools.project import digest
+        from xumi_tools.project import digest
         from .check import BOUNDED, DELAY, delay_width, fingerprint, uncovered
 
         intermediate, current = [json.loads((HERE / name).read_text())['checks']
@@ -81,7 +81,7 @@ class AuditTests(unittest.TestCase):
             self.assertNotEqual(row['artifacts'], prior['artifacts'])
 
     def test_adopted_mask_and_shift_boundary(self):
-        from xdl_tools.project import digest
+        from xumi_tools.project import digest
         from .check import LIBRARY, MASK, OPTIMIZED, fingerprint, uncovered
 
         old, new = [json.loads((HERE / name).read_text())['checks']
@@ -153,7 +153,7 @@ class AuditTests(unittest.TestCase):
                 self.assertTrue(all(0 < p50 <= p95 for p50, p95 in phase.values()))
 
     def test_locked_comparisons(self):
-        from xdl_tools.project import digest
+        from xumi_tools.project import digest
         from . import BASE
         from .check import FROZEN, fingerprint, uncovered
 
@@ -161,7 +161,7 @@ class AuditTests(unittest.TestCase):
         self.assertNotEqual(archive['programs']['compiler'], archive['programs']['jit'])
         report = archive['checks']
         self.assertEqual((report['baseline'], report['candidate']), (BASE, FROZEN))
-        self.assertEqual(report['caller'], digest(HERE / 'Blend.xdl'))
+        self.assertEqual(report['caller'], digest(HERE / 'Blend.xum'))
         old, new = (report['migration'][name] for name in ('before', 'after'))
         self.assertEqual(new['outputs'], old['outputs'])
         self.assertEqual(new['trace'], old['trace'])

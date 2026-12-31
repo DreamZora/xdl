@@ -5,8 +5,8 @@ use super::{integer, known, mask, value, Instant, Trace, Window, Word};
 use num_bigint::BigUint;
 use num_traits::{One, ToPrimitive, Zero};
 use serde_json::{json, Value};
-use xdl::ir::{Memory, ReadMode};
-use xdl::sim::ClockAction;
+use xumi::ir::{Memory, ReadMode};
+use xumi::sim::ClockAction;
 
 pub(super) struct Write<'a> {
     pub address: usize,

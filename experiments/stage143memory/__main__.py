@@ -48,7 +48,7 @@ def events(run, engine, cmd, rows):
 
 def session(root, run, engine, case, frames, images):
     mode = 'sim' if case.top == 'patch' else 'events'
-    request = dict(version=1, top=case.top + '.xdl', engine=engine, images=images)
+    request = dict(version=1, top=case.top + '.xum', engine=engine, images=images)
     valid = request | {mode: 'valid'}
     (root/'valid').write_text(encode(frames))
     if mode == 'sim':
@@ -89,8 +89,8 @@ def session(root, run, engine, case, frames, images):
 def partial(root, run, engine, case):
     """Exposing the new view one edge too early must not report a clean word."""
     source = case.source.replace("ram b: uint[257] depth 3 init COEFF", "ram b: uint[257] depth 3")
-    (root/'cold.xdl').write_text(source)
-    req = dict(version=1, top='cold.xdl', engine=engine, images=IMAGES, sim='filled')
+    (root/'cold.xum').write_text(source)
+    req = dict(version=1, top='cold.xum', engine=engine, images=IMAGES, sim='filled')
     high, full = 1 << 256, (1 << 257) - 1
     blank = dict(prior=0, fresh=0, tap=0, refword=initial(512)[0], sampled=0)
     pins = dict(rst=0, take=0, update=1, slot=0, addr=0, data=high, mask=high)
@@ -117,7 +117,7 @@ def partial(root, run, engine, case):
 def check(exe, case, static, engines, replay):
     with TemporaryDirectory() as directory:
         root = Path(directory)
-        name = case.top + '.xdl'
+        name = case.top + '.xum'
         (root/name).write_text(case.source)
         images = IMAGES if case.top == 'patch' else {}
         cmd = [name]
@@ -151,7 +151,7 @@ def main():
     engines = ['interpreter'] if args.interpreter_only else ['interpreter', 'orc']
     for top, inputs, outputs, vectors in [('patch', PATCH_INPUTS, PATCH_OUTPUTS, patch),
                                            ('snapshot', SNAP_INPUTS, dict(sample=512), snapshot)]:
-        case = Case(top, top, (HERE/(top + '.xdl')).read_text(), inputs, outputs, {}, list(vectors()), {})
+        case = Case(top, top, (HERE/(top + '.xum')).read_text(), inputs, outputs, {}, list(vectors()), {})
         print(top, check(exe, case, args.static_orc, engines, not args.simulation_only), flush=True)
 
 

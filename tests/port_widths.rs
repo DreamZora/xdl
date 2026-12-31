@@ -1,6 +1,6 @@
-//! A direct module input must see exactly the XDL width, without a manual let.
+//! A direct module input must see exactly the Xumi width, without a manual let.
 use std::collections::BTreeMap;
-use xdl::project::{Build, Project};
+use xumi::project::{Build, Project};
 
 const TOP: &str = "module Top(in d: uint[8], in k: uint[4], out q: uint[8]) {
     inst u = Sub(x = EXPR)
@@ -10,11 +10,11 @@ const SUB: &str = "module Sub(in x: uint[8], out q: uint[8]) { drive q = x }";
 
 fn build(top: &str, sub: &str) -> Build {
     let files = BTreeMap::from([
-        ("Top.xdl".into(), top.into()),
-        ("Sub.xdl".into(), sub.into()),
+        ("Top.xum".into(), top.into()),
+        ("Sub.xum".into(), sub.into()),
     ]);
     Project::default()
-        .build(&files, "Top.xdl", &Default::default())
+        .build(&files, "Top.xum", &Default::default())
         .unwrap()
 }
 
@@ -38,11 +38,11 @@ fn explicit_size_on_self_determined_composites_only() {
 #[test]
 fn a_real_caller_width_error_still_fails_before_rendering() {
     let sources = BTreeMap::from([
-        ("Top.xdl".into(), TOP.replace("EXPR", "k")),
-        ("Sub.xdl".into(), SUB.into()),
+        ("Top.xum".into(), TOP.replace("EXPR", "k")),
+        ("Sub.xum".into(), SUB.into()),
     ]);
     let err = Project::default()
-        .build(&sources, "Top.xdl", &Default::default())
+        .build(&sources, "Top.xum", &Default::default())
         .err()
         .unwrap();
     assert_eq!(err.code, "E_TYPE");
@@ -69,7 +69,7 @@ fn port_map_tracks_the_actual_and_pin_after_the_cast() {
                 let offset = |key: &str| loc[key].as_u64().unwrap() as usize - 1;
                 let line = text.lines().nth(offset("line")).unwrap();
                 assert_eq!(&line[offset("column")..offset("end_column")], pin);
-                assert_eq!(line.contains("// xdl:2:"), comments);
+                assert_eq!(line.contains("// xumi:2:"), comments);
                 if dialect == "sv" {
                     assert!(line.contains(".x(8'("), "{line}");
                 }
@@ -89,7 +89,7 @@ mod matrix {
     use std::fs;
     use std::path::PathBuf;
     use std::process::Command;
-    use xdl::sim::{Interpreter, Values};
+    use xumi::sim::{Interpreter, Values};
 
     // The high bits of z intentionally differ from the bits selected by slices.
     const PARENT: &str = "module Top(in d:uint[8], in k:uint[4], out q:uint[105]) {
@@ -198,7 +198,7 @@ mod matrix {
     #[ignore = "requires Icarus Verilog, vvp and Yosys"]
     fn hierarchy_and_synthesis_are_warning_free_and_preserve_all_values() {
         let b = build(PARENT, CHILD);
-        let work = Work(std::env::temp_dir().join(format!("xdl-ports-{}", std::process::id())));
+        let work = Work(std::env::temp_dir().join(format!("xumi-ports-{}", std::process::id())));
         fs::create_dir(&work.0).unwrap();
         fs::write(
             work.0.join("tb.v"),

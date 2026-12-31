@@ -10,7 +10,7 @@ import shutil
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
-from xdl_tools.project import ProjectError, build, digest, encoded
+from xumi_tools.project import ProjectError, build, digest, encoded
 
 HERE = Path(__file__).parent.resolve()
 FIXTURE = HERE / "workspace"
@@ -61,31 +61,31 @@ def edit(root, name):
         (root / path).write_text(text.replace(old, new))
 
     if name == "initial":
-        with (root / "xdl.toml").open("a") as manifest:
+        with (root / "xumi.toml").open("a") as manifest:
             manifest.write('\n[tests]\nshort="events.jsonl"\n')
         shutil.copyfile(VECTORS, root / "events.jsonl")
     elif name == "interface":
-        change("low/Lower.xdl", "module Lower(", "module Lower[W: pos = 4](")
-        file = root / "low/Lower.xdl"
+        change("low/Lower.xum", "module Lower(", "module Lower[W: pos = 4](")
+        file = root / "low/Lower.xum"
         file.write_text(file.read_text().replace("out lo: uint[4]", "out lo: uint[W]"))
     elif name == "implementation":
-        change("normal/Add.xdl", "a +& b", "b +& a")
+        change("normal/Add.xum", "a +& b", "b +& a")
     elif name == "unused":
-        change("lib/Spare.xdl", "drive q = d", "drive q = !d")
+        change("lib/Spare.xum", "drive q = d", "drive q = !d")
     elif name.startswith("undo_"):
-        path = {"undo_interface": "low/Lower.xdl", "undo_implementation": "normal/Add.xdl",
-                "undo_unused": "lib/Spare.xdl"}[name]
+        path = {"undo_interface": "low/Lower.xum", "undo_implementation": "normal/Add.xum",
+                "undo_unused": "lib/Spare.xum"}[name]
         shutil.copyfile(FIXTURE / path, root / path)
     elif name == "missing":
-        change("low/xdl.toml", '"basic.ops" = "../normal/ops.xdl"', "")
+        change("low/xumi.toml", '"basic.ops" = "../normal/ops.xum"', "")
     elif name in ("conflict", "wrong_vectors"):
         package = "low" if name == "conflict" else "high"
-        change(package + "/xdl.toml", "../normal/", "../alternate/")
+        change(package + "/xumi.toml", "../normal/", "../alternate/")
     elif name == "alternate":
         (root / "events.jsonl").write_text(alternate_vectors())
     elif name == "restore":
         for package in ("low", "high"):
-            shutil.copyfile(FIXTURE / package / "xdl.toml", root / package / "xdl.toml")
+            shutil.copyfile(FIXTURE / package / "xumi.toml", root / package / "xumi.toml")
         shutil.copyfile(VECTORS, root / "events.jsonl")
 
 
@@ -121,7 +121,7 @@ def inspect(name, misses, code, cold, hot):
     root = units["@root"]
     trace = root["traces"]["short"]
     require(trace["events"] == trace["checked"] == 6, name)
-    require(root["unused_members"] == ["lib/Spare.xdl"], name)
+    require(root["unused_members"] == ["lib/Spare.xum"], name)
     require(len(hot.report["bindings"]) == 4, name)
     return dict(hits=hits, rebuilt=misses, trace_sha256=trace["sha256"],
                 artifacts_sha256=sha256(encoded(root["sha256"])).hexdigest(),
@@ -132,7 +132,7 @@ def inspect(name, misses, code, cold, hot):
 def run_round(compiler, index):
     with TemporaryDirectory() as temp:
         root = shutil.copytree(FIXTURE, Path(temp) / "workspace")
-        manifest, cache = root / "xdl.toml", Path(temp) / "cache"
+        manifest, cache = root / "xumi.toml", Path(temp) / "cache"
         results = {}
         for step, (name, misses, code) in enumerate(STEPS):
             edit(root, name)
@@ -140,12 +140,12 @@ def run_round(compiler, index):
             order = ["cold", "hot"] if (index + step) % 2 == 0 else ["hot", "cold"]
             values, sample = {}, dict(first=order[0])
             if code:
-                before = (root / "xdl.lock").read_bytes(), set(cache.iterdir())
+                before = (root / "xumi.lock").read_bytes(), set(cache.iterdir())
             for mode in order:
                 values[mode], sample[mode + "_us"] = measured(manifest, compiler, paths[mode])
             summary = inspect(name, misses, code, **values)
             if code:
-                require(before == ((root / "xdl.lock").read_bytes(), set(cache.iterdir())),
+                require(before == ((root / "xumi.lock").read_bytes(), set(cache.iterdir())),
                         f"{name}: failed build published a lock or cache entry")
             results[name] = (summary, sample)
         return results
@@ -208,7 +208,7 @@ def run(compiler, rounds):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--rounds", type=int, default=12)
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()

@@ -35,7 +35,7 @@ python3 -m unittest discover -s experiments/r6c/arbiter -t .
 
 ## 固定优先的漏检对照
 
-整机把 CPU 目的寄存器写回保留为 `rd_data`，另用 `mem_rd_data` 观察共享 RAM 的读值。检查器只在私有副本中恢复 [SharedRam](../../../examples/dma/SharedRam.xdl) 的局部信号名。覆盖其中任一观测都会损失判错依据。
+整机把 CPU 目的寄存器写回保留为 `rd_data`，另用 `mem_rd_data` 观察共享 RAM 的读值。检查器只在私有副本中恢复 [SharedRam](../../../examples/dma/SharedRam.xum) 的局部信号名。覆盖其中任一观测都会损失判错依据。
 
 [复测程序](probe.py)沿用[共享目标的同一个源码故障](../shared/__main__.py)，在临时文件中把按拍轮转改为 CPU 固定优先。[实测归档](priority.json)记录修改前后源码摘要、每份输入与预期的摘要及检出位置。从仓库根复测需要默认 release 和 Python 标准库。
 

@@ -1,0 +1,4 @@
+library bit_ops {
+    export mask_merge from "mask_merge.xum"
+    export select_range from "select_range.xum"
+}

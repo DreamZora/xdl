@@ -33,7 +33,7 @@ class Timings(unittest.TestCase):
                     prepare(work, depth, manual=variant == "manual_sv")
                     case = self.data["cases"][f"{depth}/{variant}"]
                     files = hx[f"{depth}_{variant}"]["sha256"]
-                    for name, field in (("Ram.xdl", "source"), ("data.hex", "image"), ("checks.jsonl", "trace")):
+                    for name, field in (("Ram.xum", "source"), ("data.hex", "image"), ("checks.jsonl", "trace")):
                         self.assertEqual(case[field], digest(work/name))
                         self.assertEqual(case[field], files[name])
                     self.assertEqual(case["sha256"], files["ram.sv" if config(variant)[1] == "sv" else "ram.il"])

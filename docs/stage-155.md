@@ -3,10 +3,10 @@
 [两个同为 1.0.1 的程序](stage-103-delivery-upgrade.md)对标准库调用名的要求不同。集成工具应先问程序支持哪些接口，再按工程锁和原始测试决定能否换版。在仓库根用当前程序试一次：
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage155
 "$x" compat describe
-"$x" compat check "$d/project.toml" --project experiments/stage14/xdl.toml
+"$x" compat check "$d/project.toml" --project experiments/stage14/xumi.toml
 ```
 
 第二条命令返回 `status: "compatible"`，`selected` 中四个接口均为 1，`project.traces.first.checked` 为 35。新命令是可选的，原有 `project`、`--session-v1` 和 `extensions` 调用不需要先协商。旧程序没有 `compat` 时，用对应发行版的已知合同，不要从相同程序版本号猜测支持范围。
@@ -24,10 +24,10 @@ diagnostic = [1]
 
 | 键 | 当前合同 |
 | --- | --- |
-| `project`、`project_lock`、`matrix` | [清单与依赖锁](stage-131-project.md)分别为 `version = 1`、`xdl-lock-v1`，命名配置结果为 `xdl-matrix-v1` |
+| `project`、`project_lock`、`matrix` | [清单与依赖锁](stage-131-project.md)分别为 `version = 1`、`xumi-lock-v1`，命名配置结果为 `xumi-matrix-v1` |
 | `session`、`diagnostic` | `--session-v1` 的请求和回复版本 1，以及其中的 `diagnostic` 对象。位置、实例或事件允许为空，先判断 `ok` 与 `code` |
 | `extension`、`extension_lock` | [扩展清单和锁](stage-133-packages.md)版本 1、2。含任一新版包即用 v2 锁 |
-| `task`、`task_report` | 只有 schema 2 的声明式任务可执行；报告是 `xdl-task-v1`。旧脚本只能验锁 |
+| `task`、`task_report` | 只有 schema 2 的声明式任务可执行；报告是 `xumi-task-v1`。旧脚本只能验锁 |
 
 `compat check FILE` 不带工程时只比较能力。程序在 `selected` 返回共同支持的最高版本；请求中没有可用版本时返回 `E_COMPAT` 和接口名。例如 `session = [8, 1]` 选 1，`session = [8]` 拒绝。未知键或空列表报 `E_REQUEST`。成功输出 JSON 到标准输出，失败退出 1，标准错误为含 `code`、`message` 的 JSON。
 
@@ -37,16 +37,16 @@ diagnostic = [1]
 
 ## 离线安装与回退
 
-构建器或包管理器提供两套完整的本地工程根。各自准备好清单、调用方、源码库、扩展及激励；不兼容的模块名必须在新版工程中显式修改。审阅依赖变更后，分别用 `xdl project MANIFEST --write-lock` 生成工程锁。以下直接使用两套现有锁，`site` 必须是新目录：
+构建器或包管理器提供两套完整的本地工程根。各自准备好清单、调用方、源码库、扩展及激励；不兼容的模块名必须在新版工程中显式修改。审阅依赖变更后，分别用 `xumi project MANIFEST --write-lock` 生成工程锁。以下直接使用两套现有锁，`site` 必须是新目录：
 
 ```sh
-"$x" compat migrate "$old" "$new" xdl.toml --out "$site"
-"$x" project "$site/active/xdl.toml" --locked
+"$x" compat migrate "$old" "$new" xumi.toml --out "$site"
+"$x" project "$site/active/xumi.toml" --locked
 "$x" compat rollback "$site"
-"$x" project "$site/active/xdl.toml" --locked
+"$x" project "$site/active/xumi.toml" --locked
 ```
 
-- 第三个参数是两个根内相同的相对清单路径，例如 `app/xdl.toml`。所有依赖都要位于各自显式根内。用普通文件和目录；工作区中的外部目录、缓存和包管理器脚本不会自动带入。显式事件工程在迁移时也加 `--events`。
+- 第三个参数是两个根内相同的相对清单路径，例如 `app/xumi.toml`。所有依赖都要位于各自显式根内。用普通文件和目录；工作区中的外部目录、缓存和包管理器脚本不会自动带入。显式事件工程在迁移时也加 `--events`。
 - [迁移器](../src/commands/compat/migrate.rs)只复制输入清单中的文件和工程锁，保留全部命名配置专用的来源及测试。逐一在副本冷构建，核对原输入、依赖锁和各单元产物。每个原配置必须有至少一条带预期的测试记录；要求新版保留这些测试名、原始激励字节及逐拍结果，可增加测试。
 - 同时对照所选特化的顶层名、参数、约束、声明顺序、端口布局、符号、时钟及复位。允许源码与行号移动。已声明的公开任务需保留入口、参数与调用约定；更换工具或配方后仍要重新审阅和实际运行。兼容判断限于这些接口和已检查的样本，不等同于形式证明。
 - 全部检查通过后一次发布 `active/`（新）、`standby/`（旧）和 `migration.json`。输出树用作可信、只读的部署目录，切换期间停下其他写入者。Linux 回退要求文件系统支持原子交换目录。回退重新验锁、构建及测试备用版本，并对照迁移时保存的输入。备用版漂移则拒绝；当前版即使损坏也能切回，原当前目录完整保留在 `standby/`。不会删除或改写两个源工程。

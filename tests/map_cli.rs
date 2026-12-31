@@ -3,10 +3,10 @@ use std::fs;
 use std::io::Write;
 use std::process::{Command, Output, Stdio};
 
-const ADDER: &str = "examples/adder/next.xdl";
+const ADDER: &str = "examples/adder/next.xum";
 
 fn cli(args: &[&str]) -> Command {
-    let mut cmd = Command::new(env!("CARGO_BIN_EXE_xdl"));
+    let mut cmd = Command::new(env!("CARGO_BIN_EXE_xumi"));
     cmd.args(args);
     cmd
 }
@@ -46,7 +46,7 @@ fn map_with_no_comments_matches_both_sessions() {
             .output()
             .unwrap(),
     );
-    assert_eq!(expected["format"], "xdl-rtl-map-v1");
+    assert_eq!(expected["format"], "xumi-rtl-map-v1");
     let legacy = session(
         &[ADDER, "--session"],
         json!({
@@ -65,10 +65,10 @@ fn map_with_no_comments_matches_both_sessions() {
 
 #[test]
 fn dual_edge_map_obeys_the_same_simulation_opt_in_as_rtl() {
-    let args = &["examples/clocks/both.xdl", "--emit", "map"];
+    let args = &["examples/clocks/both.xum", "--emit", "map"];
     failure(cli(args).output().unwrap(), "E_TARGET");
     let map = success(cli(args).arg("--sim-rtl").output().unwrap());
-    assert_eq!(map["format"], "xdl-rtl-map-v1");
+    assert_eq!(map["format"], "xumi-rtl-map-v1");
 }
 
 #[test]
@@ -83,7 +83,7 @@ fn verification_rejects_missing_repeated_and_conflicting_options_before_io() {
         &["--verify-map", "a", "--sim", "-"],
     ] {
         failure(
-            cli(&["missing.xdl"]).args(options).output().unwrap(),
+            cli(&["missing.xum"]).args(options).output().unwrap(),
             "--verify",
         );
     }
@@ -91,12 +91,12 @@ fn verification_rejects_missing_repeated_and_conflicting_options_before_io() {
 
 #[test]
 fn verify_saved_map_and_actual_bytes_as_separate_checks() {
-    let dir = std::env::temp_dir().join(format!("xdl-map-cli-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("xumi-map-cli-{}", std::process::id()));
     fs::create_dir(&dir).unwrap();
-    let input = dir.join("Adder.xdl");
+    let input = dir.join("Adder.xum");
     fs::copy(ADDER, &input).unwrap();
     let run = |args: &[&str]| {
-        cli(&["Adder.xdl", "--no-source-comments"])
+        cli(&["Adder.xum", "--no-source-comments"])
             .current_dir(&dir)
             .args(args)
             .output()
@@ -149,9 +149,9 @@ fn verify_saved_map_and_actual_bytes_as_separate_checks() {
 
 #[test]
 fn reject_ambiguous_objects_even_when_the_last_value_matches() {
-    let map = std::env::temp_dir().join(format!("xdl-map-keys-{}.json", std::process::id()));
+    let map = std::env::temp_dir().join(format!("xumi-map-keys-{}.json", std::process::id()));
     let args = &[
-        "examples/blink/next.xdl",
+        "examples/blink/next.xum",
         "-P",
         "CLK_HZ=1237940039285380274899124224",
     ];
@@ -189,7 +189,7 @@ fn direct_targets_match_sessions_without_invoking_external_tools() {
         json!({"version":1, "top":ADDER, "emit":targets, "no_source_comments":true}),
     );
     let map = &batch["artifacts"]["netmap"];
-    assert_eq!(map["format"], "xdl-netmap-v1");
+    assert_eq!(map["format"], "xumi-netmap-v1");
     assert_eq!(map["outputs"].as_object().unwrap().len(), 4);
     for target in targets {
         let output = cli(&[ADDER, "--emit", target, "--no-source-comments"])
@@ -218,7 +218,7 @@ fn direct_targets_match_sessions_without_invoking_external_tools() {
             "--sim-rtl",
         );
         failure(
-            cli(&["examples/clocks/both.xdl", "--emit", target])
+            cli(&["examples/clocks/both.xum", "--emit", target])
                 .output()
                 .unwrap(),
             "E_TARGET",
@@ -228,11 +228,11 @@ fn direct_targets_match_sessions_without_invoking_external_tools() {
 
 #[test]
 fn netlist_verification_requires_the_extended_map_and_exact_file() {
-    let dir = std::env::temp_dir().join(format!("xdl-netmap-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("xumi-netmap-{}", std::process::id()));
     fs::create_dir_all(&dir).unwrap();
-    fs::copy(ADDER, dir.join("input.xdl")).unwrap();
+    fs::copy(ADDER, dir.join("input.xum")).unwrap();
     let run = |args: &[&str]| {
-        cli(&["input.xdl"])
+        cli(&["input.xum"])
             .current_dir(&dir)
             .args(args)
             .output()

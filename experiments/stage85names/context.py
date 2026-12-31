@@ -11,8 +11,8 @@ from . import check, digest, hint
 def pair(exe, word):
     child = f"module Child(in x:bit,out {word}:bit){{drive {word}=x}}"
     top = f"module Parent(in x:bit,out y:bit){{inst c=Child(x=x) drive y=c.{word}}}"
-    result = hint(exe, "Parent.xdl", {"Parent.xdl": top, "Child.xdl": child})
-    check(result["checked"] and result["first"]["primary"]["file"] == "Parent.xdl", word)
+    result = hint(exe, "Parent.xum", {"Parent.xum": top, "Child.xum": child})
+    check(result["checked"] and result["first"]["primary"]["file"] == "Parent.xum", word)
     leaf = parse(child, "reduced").design
     rejected = {}
     for policy in ("context", "reduced"):

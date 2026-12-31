@@ -10,8 +10,8 @@
 `255 × 255`，第 16 行仍交付 65025。
 
 ```sh
-xdl project examples/stage59/xdl.toml --matrix --events
-xdl project examples/stage59/xdl.toml --config signed --events --emit sv > Product.sv
+xumi project examples/stage59/xumi.toml --matrix --events
+xumi project examples/stage59/xumi.toml --config signed --events --emit sv > Product.sv
 ```
 
 需要查看每一级的实例时用[分层流水](../stage62mul)；

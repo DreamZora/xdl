@@ -1,8 +1,0 @@
-version = 1
-top = "VideoEdge"
-source = "VideoEdge.xdl"
-
-[libraries]
-"video.rows" = "rows.xdl"
-"stream.flow" = "flow.xdl"
-"std.numeric" = "../../../stdlib/std/numeric.xdl"

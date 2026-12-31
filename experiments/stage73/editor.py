@@ -8,8 +8,8 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest
+from xumi_tools.coverage import require
+from xumi_tools.project import digest
 from ..editor.test_server import LspClient, span
 from ..syntax.verify_rtl import run
 from . import HERE
@@ -31,9 +31,9 @@ def overlay(compiler):
     c = LspClient()
     c.setUp()
     try:
-        top, library, leaf = [c.root/name for name in ("Top.xdl", "index.xdl", "Cell.xdl")]
+        top, library, leaf = [c.root/name for name in ("Top.xum", "index.xum", "Cell.xum")]
         top.write_text("module Top(")
-        library.write_text('library Parts { export Cell from "Cell.xdl" }')
+        library.write_text('library Parts { export Cell from "Cell.xum" }')
         leaf.write_text(CELL)
         c.start("--library", f"bench.cells={library}", compiler=compiler)
         c.open(top.as_uri(), TOP)
@@ -73,9 +73,9 @@ def token(text, location):
 def chase(compiler, root, legacy):
     work = root/"Bank"
     shutil.copytree(HERE.parents[1]/"examples/stage54bind", work)
-    cmd = [compiler, "Bank.xdl", "--extension", "local"]
+    cmd = [compiler, "Bank.xum", "--extension", "local"]
     bound = [*cmd, "--device", "lab"]
-    source = (work/"Bank.xdl").read_text()
+    source = (work/"Bank.xum").read_text()
     for name in ("ir", "netmap"):
         (work/name).write_text(run(work, *cmd, "--emit", name))
     run(work, *bound, "--sim", "short.jsonl")
@@ -84,10 +84,10 @@ def chase(compiler, root, legacy):
     (work/"bad.jsonl").write_text("".join(json.dumps(row)+"\n" for row in rows))
     result = subprocess.run([*bound, "--sim", "bad.jsonl"], cwd=work, capture_output=True,
                             text=True, timeout=15)
-    message = "Bank.xdl:15:27: E_MISMATCH: sample 3 phase=after signal=q_r expected=0 actual=1"
+    message = "Bank.xum:15:27: E_MISMATCH: sample 3 phase=after signal=q_r expected=0 actual=1"
     require(result.returncode and message in result.stderr, result.stderr)
     (work/"error").write_text(result.stderr)
-    raw = subprocess.check_output([sys.executable, "-m", "xdl_tools", "trace", work/"ir",
+    raw = subprocess.check_output([sys.executable, "-m", "xumi_tools", "trace", work/"ir",
                                    "--netmap", work/"netmap", "--mismatch", work/"error", "--json"],
                                   timeout=15)
     trace = json.loads(raw)
@@ -95,7 +95,7 @@ def chase(compiler, root, legacy):
     require(paths[:4] == ["Bank.q_r", "Bank.right.q", "Bank.right.stage.q", "Bank.right.stage.stored"]
             and "Bank.d_r" in paths and "Bank.d_l" not in paths, paths)
     driver = trace["rows"][0]["driver"]
-    require(driver["file"] == "Bank.xdl" and (driver["line"], driver["column"]) == (15, 27)
+    require(driver["file"] == "Bank.xum" and (driver["line"], driver["column"]) == (15, 27)
             and token(source, driver) == "q", driver)
     report = json.loads(run(work, *bound, "--emit", "binding"))
     record = report["instances"]["Bank.right.stage"]
@@ -112,7 +112,7 @@ def chase(compiler, root, legacy):
         require(report["sha256"][file.name] == digest(file), file)
         line = physical.splitlines()[record[key]-1]
         require("LabReg physical(" in line and ".D(data)" in line and ".Q(q)" in line, line)
-        require("assign q_r = right$q;  // xdl:15:27" in physical, lang)
+        require("assign q_r = right$q;  // xumi:15:27" in physical, lang)
         for site in report["instances"].values():
             require(("bound_connections" in site) != legacy, "wrong binding view")
             for port, ref in site["connections"].items():

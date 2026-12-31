@@ -1,4 +1,4 @@
-"""Capture the independent four-state controls for a delivered XDL program."""
+"""Capture the independent four-state controls for a delivered Xumi program."""
 import argparse
 import json
 from pathlib import Path
@@ -24,13 +24,13 @@ def capture(compiler, out):
         name = f"{edge}-{writes}-4x{depth}"
         work = out / name
         work.mkdir()
-        (work/"Ram.xdl").write_text(source(edge, writes))
+        (work/"Ram.xum").write_text(source(edge, writes))
         rows, raw, _ = vectors(*args)
-        case = dict(source=digest(work / "Ram.xdl"), vectors=fingerprint(rows),
+        case = dict(source=digest(work / "Ram.xum"), vectors=fingerprint(rows),
                     oracle=fingerprint(raw), cycles=sum(len(v.splitlines()) for v in rows.values()))
         old = original["cases"][name]
         require(case == {k: old[k] for k in case}, f"changed input or oracle for {name}")
-        run(work, compiler, "Ram.xdl", "-P", "W=4", "-P", f"D={depth}", "--emit", "rtlil", "-o", "ram.il")
+        run(work, compiler, "Ram.xum", "-P", "W=4", "-P", f"D={depth}", "--emit", "rtlil", "-o", "ram.il")
         case["default"] = observe(work, "default", args, tools["simlib.v"], patterns,
                                   forwarded_z=writes == "whole")
         cases[name] = case
@@ -46,10 +46,10 @@ def main():
     args = parser.parse_args()
     kit = args.kit.resolve(strict=True)
     release = json.loads((kit/"release.json").read_bytes())
-    compiler = kit / "xdl"
-    require(digest(compiler) == release["sha256"]["xdl"], "kit program mismatch")
+    compiler = kit / "xumi"
+    require(digest(compiler) == release["sha256"]["xumi"], "kit program mismatch")
     result = capture(compiler, args.out)
-    require(result["compiler"] == release["sha256"]["xdl"], "program changed during replay")
+    require(result["compiler"] == release["sha256"]["xumi"], "program changed during replay")
     result["revision"] = release["commit"]
     save(args.out/"reference.json", result)
 

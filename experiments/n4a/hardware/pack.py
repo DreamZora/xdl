@@ -113,7 +113,7 @@ def pack(unit, modules=None):
             width = len(outputs)
             tag = f"g{len(cells)}"
             if isinstance(ctrl, str):
-                cell = f"XdlDffe{width}_{ctrl}"
+                cell = f"XumiDffe{width}_{ctrl}"
                 if cell not in modules:
                     modules[cell] = lane_module(width, ctrl)
                 conns = {pin: [prim[b][1][pin] for b in outputs] for pin in ("E", "D")}
@@ -186,7 +186,7 @@ def compact(folder, top, source, *, banked=False, runner=None):
 
 def guarded(text):
     """Skip an idle block of independent enables without changing four-state IF."""
-    module = re.compile(r"(?P<header>module XdlDffe(?P<width>\d+)_[01x]\(C, D, E, Q\);\n)"
+    module = re.compile(r"(?P<header>module XumiDffe(?P<width>\d+)_[01x]\(C, D, E, Q\);\n)"
                         r"(?P<body>.*?)endmodule", re.DOTALL)
 
     def rewrite(match):
@@ -201,6 +201,6 @@ def guarded(text):
                 +"".join(updates)+"  end\nendmodule")
 
     result, count = module.subn(rewrite, text)
-    if not count or count != text.count("module XdlDffe"):
+    if not count or count != text.count("module XumiDffe"):
         raise ValueError("expected all bank definitions to be rewritten")
     return result

@@ -8,7 +8,7 @@ HERE = Path(__file__).parent
 
 def files(typed: bool):
     folder = HERE / ("typed" if typed else "plain")
-    return {name: (folder / name).read_text() for name in ("queue.xdl", "slot.xdl")}
+    return {name: (folder / name).read_text() for name in ("queue.xum", "slot.xum")}
 
 
 def case(w: int):

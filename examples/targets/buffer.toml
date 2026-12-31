@@ -5,7 +5,7 @@ version = "1.0.0"
 libs = ["model"]
 
 [files]
-model = "Buffer.xdl"
+model = "Buffer.xum"
 
 [config]
 module = "Buffer"

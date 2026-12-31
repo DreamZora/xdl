@@ -12,7 +12,7 @@
 | 状态与执行引擎 | [时钟、复位、跨域和存储](stage-91-state.md)的 17 组电路均通过显式事件，隐式解释 7 组、选装 ORC 2 组可执行。66 份外部回放的 1,000 个观测点一致 | 单寄存器双沿更新限行为仿真。同钟不同寄存器分用两沿可四路输出。逐位未知与多域使用显式事件，约束检查与实际 STA 分开 |
 | 标准库到底有多少 | [正式库](../stdlib/README.md) 2 个键、3 个组件。按[目录和别名](stage-91-library.md)归并，实验库 45 个逻辑组件，含 3 个同名旧实现。每份程序对 63 个导入位置核对 32,525 条引脚样本或事件，包含别名 | 用显式根并检查真实来源。混传正式根和实验根时，45 个分组调用中有 40 个不会撞键，不能依靠重名错误防止误用。未把这 40 个当成正式支持 |
 | 哪些重复电路可抽取 | [97 个公开文件与 6 个边界](stage-91-projects.md)显示局部函数可以保留 FFT 的通用单元数。UART 换用试用队列虽符合所测行为，调用层仍多 11 个单元、3 个触发器。RLE 的队列和试用实现同源 | 舍入与限幅可独立复用，舍入位置、保留进位、队列深度和存储实现仍由工程决定。不能把同源替换算作独立证据 |
-| 同一接口能否直接互换 | [两个位宽、三个缓冲级](stage-91-flow.md)共 48 次综合网表回放。W=8 时 XStored、XSkid 各用 9 位状态，首笔交付分别在第 3、2 拍。XCutReady 用 18 位，连续停顿时可多接收一笔 | 标明容量、首拍、满时替换、无效载荷、复位以及组合路径。明确选择是否使用[停顿保持检查](../xdl_tools/observe/temporal.py) |
+| 同一接口能否直接互换 | [两个位宽、三个缓冲级](stage-91-flow.md)共 48 次综合网表回放。W=8 时 XStored、XSkid 各用 9 位状态，首笔交付分别在第 3、2 拍。XCutReady 用 18 位，连续停顿时可多接收一笔 | 标明容量、首拍、满时替换、无效载荷、复位以及组合路径。明确选择是否使用[停顿保持检查](../xumi_tools/observe/temporal.py) |
 
 [外部项目对照](studies/completeness-91.md)列出 Veryl、Chisel、SpinalHDL、Amaranth 和 OpenTitan 如何分别处理名字、位宽、方向、握手和容量。比较用于选取反例，未做跨项目性能排名。
 
@@ -47,24 +47,24 @@
 
 ## 回归与复现
 
-原始用例用 `python3 -m experiments.stage91.baseline`。各专项报告给出独立命令。旧程序默认从 `target/v101/revised` 的下载件和构建矩阵取得，历史库从 Git 固定修订读取。开发版使用 `target/release/xdl`，本轮 SHA-256 为 `665d8a113b1c71ef988eb7d75f81fde9f7f0fb46b40ec4e7d70d7abc9e4d197e`。二者均显示 1.0.1，不能只靠版本号辨别。
+原始用例用 `python3 -m experiments.stage91.baseline`。各专项报告给出独立命令。旧程序默认从 `target/v101/revised` 的下载件和构建矩阵取得，历史库从 Git 固定修订读取。开发版使用 `target/release/xumi`，本轮 SHA-256 为 `665d8a113b1c71ef988eb7d75f81fde9f7f0fb46b40ec4e7d70d7abc9e4d197e`。二者均显示 1.0.1，不能只靠版本号辨别。
 
 开发版通过格式与 Clippy 检查。Rust 默认全目标通过 516 项，选装 ORC 通过 536 项，两者重复覆盖不可相加。默认留出的 10 项另在普通 release 构建上逐项运行并通过，包含存储向量、时序与容量保护，层次性能探针仅做自检。禁用默认特性运行库与两组提示测试通过 73 项，不据此承诺该裁剪版能运行全部标准库。Python 合并回归 822 个测试模块、3,412 项通过。另验第五阶段 52 项和双 RTL 补充集。未测此次改动的性能分布和新的物理器件。
 
 ```sh
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 cargo fmt --check
 cargo test --locked --all-targets
 cargo test --locked --all-targets --features llvm-orc
 cargo clippy --locked --all-targets -- -D warnings
-python3 -m experiments.stage5 --compiler target/release/xdl
-python3 -m experiments.stage5.check_extra --compiler target/release/xdl
+python3 -m experiments.stage5 --compiler target/release/xumi
+python3 -m experiments.stage5.check_extra --compiler target/release/xumi
 python3 -m experiments.stage34 --jobs 6
-export XDL_STORAGE_DIR="$PWD/target/stage91/storage"
-export XDL_STORAGE_MCU="$PWD/target/stage91/mcu.json"
+export XUMI_STORAGE_DIR="$PWD/target/stage91/storage"
+export XUMI_STORAGE_MCU="$PWD/target/stage91/mcu.json"
 mkdir -p target/stage91
-python3 -m experiments.stage8b.storage --export "$XDL_STORAGE_DIR"
-python3 -m experiments.stage8b.mcu --export "$XDL_STORAGE_MCU"
+python3 -m experiments.stage8b.storage --export "$XUMI_STORAGE_DIR"
+python3 -m experiments.stage8b.mcu --export "$XUMI_STORAGE_MCU"
 cargo test --locked --release --test expansion_limits --test hierarchy_perf --test sim_expansion \
   --test storage_mcu --test storage_vectors --test timing_preflight --test timing_scale \
   -- --ignored --test-threads=1

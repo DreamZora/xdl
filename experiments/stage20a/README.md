@@ -29,11 +29,11 @@ mkdir -p target
 work=$(mktemp -d "$PWD/target/import-check.XXXXXXXX")
 mkdir "$work/old"
 git archive fe1fd44 Cargo.toml Cargo.lock src build.rs examples | tar -x -C "$work/old"
-cargo build --manifest-path "$work/old/Cargo.toml" --locked --release --bin xdl --target-dir "$work/base"
-cargo build --locked --release --bin xdl --target-dir "$work/new"
-old="$work/base/release/xdl"
+cargo build --manifest-path "$work/old/Cargo.toml" --locked --release --bin xumi --target-dir "$work/base"
+cargo build --locked --release --bin xumi --target-dir "$work/new"
+old="$work/base/release/xumi"
 python3 -m experiments.stage20a --old "$old" --json "$work/prototypes.json"
-python3 -m experiments.stage20a --old "$old" --native "$work/new/release/xdl" --full --json "$work/native.json"
+python3 -m experiments.stage20a --old "$old" --native "$work/new/release/xumi" --full --json "$work/native.json"
 python3 -m unittest discover -s experiments/stage20a -t .
 ```
 

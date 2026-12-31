@@ -45,7 +45,7 @@ def check_pins(report, periods):
 
 
 def check_timing(work, box, args):
-    for name in ("pins.xdlt", "bus_fast.xdlt", "device_fast.xdlt", "ports.json"):
+    for name in ("pins.xumt", "bus_fast.xumt", "device_fast.xumt", "ports.json"):
         copyfile(HERE/name, work/name)
     memory = json.loads(call(work, *box, "memory", *args, "--check", "ports.json"))
     require(memory["checked"] == 2 and memory["status"] == "matched", memory)
@@ -58,14 +58,14 @@ def check_timing(work, box, args):
         for item in chains.values():
             require(len(set(item["stages"])) == 2, item)
             stages += 2
-    budget = (work/"pins.xdlt").read_text().splitlines()
-    (work/"missing.xdlt").write_text("\n".join(line for line in budget
+    budget = (work/"pins.xumt").read_text().splitlines()
+    (work/"missing.xumt").write_text("\n".join(line for line in budget
                                                if "output s2_ack " not in line) + "\n")
     results = dict(sync_bits=stages, storage_bits=73+33)
     for mode, periods in (("bus_fast", (20, 50)), ("device_fast", (50, 20))):
-        cmd = [*box, *args, "--emit", "timing", "--timing", f"{mode}.xdlt", "--timing"]
-        fault = json.loads(call(work, *cmd, "missing.xdlt"))
+        cmd = [*box, *args, "--emit", "timing", "--timing", f"{mode}.xumt", "--timing"]
+        fault = json.loads(call(work, *cmd, "missing.xumt"))
         require(fault["unconstrained_io"] == ["s2_ack"], fault["unconstrained_io"])
-        report = json.loads(call(work, *cmd, "pins.xdlt"))
+        report = json.loads(call(work, *cmd, "pins.xumt"))
         results[mode] = check_pins(report, periods) | dict(omitted=fault["unconstrained_io"])
     return results

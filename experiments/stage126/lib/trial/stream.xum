@@ -1,0 +1,9 @@
+library stream {
+    export slot from "slot.xum"
+    export fifo from "fifo.xum"
+    export pipeline from "pipeline.xum"
+    export merge from "merge.xum"
+    export broadcast from "broadcast.xum"
+    private stage from "stage.xum"
+    private fifo_cell from "fifo_cell.xum"
+}

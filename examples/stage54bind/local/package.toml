@@ -3,11 +3,11 @@ name = "local.cells"
 version = "1.0.0"
 
 [files]
-index = "Logic.xdl"
-lane = "Lane.xdl"
-register = "SampleReg.xdl"
-grant = "Gate.xdl"
-multiply = "Multiply.xdl"
+index = "Logic.xum"
+lane = "Lane.xum"
+register = "SampleReg.xum"
+grant = "Gate.xum"
+multiply = "Multiply.xum"
 reg_model = "LabReg.v"
 gate_model = "LabGate.v"
 

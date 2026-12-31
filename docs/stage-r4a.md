@@ -4,9 +4,9 @@
 
 ## 交付范围
 
-- [AxiBridge](../examples/axi_lite/AxiBridge.xdl) 保留 R3 请求和完成分离的接口，全局一笔在途。AXI 地址按字对齐，写选通和数据保留小端字节通道。取指与数据请求分别标出保护属性。五通道握手、对齐、错误、复位和地址权限见[逐拍合同](../experiments/axi_lite/README.md#桥的逐拍合同)。
-- [AxiDevice](../examples/axi_lite/AxiDevice.xdl) 每方向一笔，地址和数据任意先后，允许同时读写。读取得旧值，读清与写冲突时先清后写。设备忽略 PROT，测试不涉及访问权限隔离。
-- [AxiLoop](../examples/axi_lite/AxiLoop.xdl) 在 XDL 内直接连接两端，观察本地接口和设备状态。[CoreAxi](../examples/axi_lite/CoreAxi.xdl) 将未修改的 Core32 直接接桥，在 AXI 侧接独立行为 RAM 和 MMIO。两个顶层分别验证设备和 CPU，尚未通过地址互连组成多目标系统。
+- [AxiBridge](../examples/axi_lite/AxiBridge.xum) 保留 R3 请求和完成分离的接口，全局一笔在途。AXI 地址按字对齐，写选通和数据保留小端字节通道。取指与数据请求分别标出保护属性。五通道握手、对齐、错误、复位和地址权限见[逐拍合同](../experiments/axi_lite/README.md#桥的逐拍合同)。
+- [AxiDevice](../examples/axi_lite/AxiDevice.xum) 每方向一笔，地址和数据任意先后，允许同时读写。读取得旧值，读清与写冲突时先清后写。设备忽略 PROT，测试不涉及访问权限隔离。
+- [AxiLoop](../examples/axi_lite/AxiLoop.xum) 在 Xumi 内直接连接两端，观察本地接口和设备状态。[CoreAxi](../examples/axi_lite/CoreAxi.xum) 将未修改的 Core32 直接接桥，在 AXI 侧接独立行为 RAM 和 MMIO。两个顶层分别验证设备和 CPU，尚未通过地址互连组成多目标系统。
 - 本阶段用共同上升沿和高有效同步复位。只验两端同时复位，未交付项取消，行为模型从新镜像开始。外部 ARESETn 封装、单边复位、跨时钟域和物理时序未验。错误沿用 R3 的外部停止语义，机器态陷阱留到 R6a。
 
 ## 验收结果
@@ -29,7 +29,7 @@
 | 桥侧实际配齐 | 1 | 2 | 18 |
 | 从设备侧实际配齐 | 16 | 17 | 29 |
 
-按完整配对计数，含已配齐但响应被复位取消的项。从端独立主机覆盖 3 种顺序与 16 种写选通的全部组合。B 和 R 分别交付 61 和 63 次。纯 XDL 直连中 17 次请求完成 16 次，另 1 次由复位取消。第 38 拍读清返回 `0xCDEF9978`，随后阻塞 9 拍，副作用计数保持为 4。
+按完整配对计数，含已配齐但响应被复位取消的项。从端独立主机覆盖 3 种顺序与 16 种写选通的全部组合。B 和 R 分别交付 61 和 63 次。纯 Xumi 直连中 17 次请求完成 16 次，另 1 次由复位取消。第 38 拍读清返回 `0xCDEF9978`，随后阻塞 9 拍，副作用计数保持为 4。
 
 **结构与进展。** 桥和 CoreAxi 的 AXI 口各有 41 个输入位和 111 个输出位，从设备方向相反。两种 RTL 的综合网表都没有 AXI 输入到 AXI 输出的组合路径。另用实际握手驱动接收端，只有观察到 AWVALID 和 WVALID 均为 1，下一拍才同时给出 READY。两种引擎在第 4 拍配齐，第 5 拍交付。故障版本到第 8 拍仍未完成。这是给定接收策略的有限测试，不假设所有 AXI 目标都有此等待上限。
 
@@ -53,8 +53,8 @@
 | 重复副作用、窄读被扩成读清零 | 直连第 39 拍沿后 `effects` 从预期 4 变为 5、第 17 拍沿后 `rsp_valid` 错误 |
 | 跳过 x0 读取、重复 AR、吞掉 SLVERR | CPU 第 96 拍沿后 `retire`、第 98 拍沿后 `arvalid`、第 141 拍沿后 `retire`。重复握手在第 99 拍沿前被协议检查器检出 |
 
-## 对 XDL 的反馈与下一步
+## 对 Xumi 的反馈与下一步
 
-四份 XDL 共 247 行，`AxiLoop` 手写 19 条 AXI 连接，`CoreAxi` 另连 12 条本地信号。漏接 AWVALID、接反方向和 WSTRB 位宽错误由编译器拒绝，可定位接收实例和定义。把 AWADDR 接到 ARADDR 仍可编译，[映射](stage-rtl-map.md)结合独立接线表在 `AxiLoop.xdl` 第 22 行指出 `AxiLoop.device.awaddr` 应接 `AxiLoop.bridge.awaddr`。当前类型诊断还不能自动表达两端的协议角色。[R4b 的实际接线](stage-r4b.md#故障与语言反馈)已补充端点身份和非零偏移反例，相关要求汇总在[接口设计反馈](rv32-plan.md#接口设计反馈)。
+四份 Xumi 共 247 行，`AxiLoop` 手写 19 条 AXI 连接，`CoreAxi` 另连 12 条本地信号。漏接 AWVALID、接反方向和 WSTRB 位宽错误由编译器拒绝，可定位接收实例和定义。把 AWADDR 接到 ARADDR 仍可编译，[映射](stage-rtl-map.md)结合独立接线表在 `AxiLoop.xum` 第 22 行指出 `AxiLoop.device.awaddr` 应接 `AxiLoop.bridge.awaddr`。当前类型诊断还不能自动表达两端的协议角色。[R4b 的实际接线](stage-r4b.md#故障与语言反馈)已补充端点身份和非零偏移反例，相关要求汇总在[接口设计反馈](rv32-plan.md#接口设计反馈)。
 
 本轮 23 项专项单测通过，仓库 `experiments` 下已跟踪的 Python 单测共 410 项通过，Rust 的接线、层次仿真、RTL 与映射相关 16 项通过。R1 端点和 [R3 完整回归](stage-r3.md)已重跑，包含 Sail、PicoRV32 和六条执行路径各 8,044 拍。外部参考仅覆盖 R3 共同范围。未对 AXI 做形式证明、吞吐排名或器件 STA。后续参数化互连、地址冲突和响应归属检查见 [R4b 与 S 档工程](stage-r4b.md)。

@@ -9,7 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from experiments.legacy_release import ROOT as V1
-from xdl_tools.project import digest, resolve
+from xumi_tools.project import digest, resolve
 from ..stage13 import MASK_BEFORE
 from .names import FORMS, RESERVED, WORDS, prepare
 

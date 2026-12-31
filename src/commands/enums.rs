@@ -1,4 +1,4 @@
-//! Generate ordinary XDL and its line map from an explicit, finite code table.
+//! Generate ordinary Xumi and its line map from an explicit, finite code table.
 use super::digest;
 use serde::de::{Deserializer, IgnoredAny, MapAccess, Visitor};
 use serde::{Deserialize, Serialize};
@@ -9,7 +9,7 @@ use std::fs::{self, File};
 use std::io::Read;
 use std::process::ExitCode;
 
-const HELP: &str = "Usage: xdl enums SPEC.json [--compact] [--map | --check XDL MAP]
+const HELP: &str = "Usage: xumi enums SPEC.json [--compact] [--map | --check Xumi MAP]
 Emit a decoder or its line map, or verify both files byte for byte.
 --compact folds equivalent cases for known input codes.";
 const MAX_SPEC: u64 = 65536;
@@ -334,7 +334,7 @@ struct Trace<'a> {
     format: &'static str,
     module: &'a str,
     spec_sha256: String,
-    xdl_sha256: String,
+    xumi_sha256: String,
     lines: BTreeMap<usize, Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     compact: Option<bool>,
@@ -351,7 +351,7 @@ fn generate(path: &str, compact: bool, mode: Mode) -> Result<Option<String>, Str
         ));
     }
     let raw = std::str::from_utf8(&data).map_err(|e| format!("E_JSON #: {e}"))?;
-    let spec = xdl::strict_json(raw).map_err(|e| {
+    let spec = xumi::strict_json(raw).map_err(|e| {
         let code = if e.to_string().starts_with("duplicate key") {
             "E_DUP"
         } else {
@@ -366,18 +366,18 @@ fn generate(path: &str, compact: bool, mode: Mode) -> Result<Option<String>, Str
         return Ok(Some(source));
     }
     let trace = Trace {
-        format: "xdl.enum.v1",
+        format: "xumi.enum.v1",
         module,
         spec_sha256: digest(&data),
-        xdl_sha256: digest(source.as_bytes()),
+        xumi_sha256: digest(source.as_bytes()),
         lines,
         compact: compact.then_some(true),
     };
     let mut map = serde_json::to_string_pretty(&trace).map_err(|e| e.to_string())?;
     map.push('\n');
-    if let Mode::Check(xdl, trace) = mode {
-        if fs::read(&xdl).map_err(|e| format!("{xdl}: {e}"))? != source.as_bytes() {
-            return Err("E_STALE_SOURCE #: generated XDL differs".into());
+    if let Mode::Check(xumi, trace) = mode {
+        if fs::read(&xumi).map_err(|e| format!("{xumi}: {e}"))? != source.as_bytes() {
+            return Err("E_STALE_SOURCE #: generated Xumi differs".into());
         }
         if fs::read(&trace).map_err(|e| format!("{trace}: {e}"))? != map.as_bytes() {
             return Err("E_STALE_MAP #: declaration or map differs".into());

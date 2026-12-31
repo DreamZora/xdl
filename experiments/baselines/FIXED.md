@@ -1,15 +1,15 @@
 # 三级定点乘加流水线
 
-[FixedPipe](../../examples/dsp/FixedPipe.xdl) 复用 [Mul8](../../examples/mac/Mul8.xdl)，用现有位向量、切片与 `next` 检查[定点流水要求](../../docs/circuit-validation.md#dsp-基线)。手写顶层 57 行，复用 25 行，均含空行与注释。没有生成代码。三个位置各保存有效位、16 位序号和数据，共 9 个寄存器、86 位状态。
+[FixedPipe](../../examples/dsp/FixedPipe.xum) 复用 [Mul8](../../examples/mac/Mul8.xum)，用现有位向量、切片与 `next` 检查[定点流水要求](../../docs/circuit-validation.md#dsp-基线)。手写顶层 57 行，复用 25 行，均含空行与注释。没有生成代码。三个位置各保存有效位、16 位序号和数据，共 9 个寄存器、86 位状态。
 
 ## 从仓库根复测
 
-Python 3.10+ 标准库可运行单测。短测使用 Rust release 解释器。去掉 `--quick` 可加查四种硬件输出及综合后的重放，另需 Icarus、vvp 和 Yosys。若另有启用 LLVM ORC 的 XDL 二进制，用 `--orc` 指定该路径。
+Python 3.10+ 标准库可运行单测。短测使用 Rust release 解释器。去掉 `--quick` 可加查四种硬件输出及综合后的重放，另需 Icarus、vvp 和 Yosys。若另有启用 LLVM ORC 的 Xumi 二进制，用 `--orc` 指定该路径。
 
 ```sh
 python3 -m unittest experiments.baselines.test_fixed
 cargo build --release --locked
-python3 -m experiments.baselines fixed --compiler target/release/xdl --quick
+python3 -m experiments.baselines fixed --compiler target/release/xumi --quick
 ```
 
 ## 数值合同
@@ -50,7 +50,7 @@ python3 -m experiments.baselines fixed --compiler target/release/xdl --quick
 | 暂停时第二级错误复制第三级序号 | 8，`seq_out` | 2 → 1 |
 | 受阻时仍更新输出 | 5，`y` | 0 → 2 |
 
-## 对 XDL 的反馈
+## 对 Xumi 的反馈
 
 - [F07](../../docs/language-feedback.md#反馈清单) 需要区分乘积、加数和最终结果的符号与精度。十位编码 896 表示 −128，手写阈值较难复核。可比较显式转换和有位宽检查的饱和辅助库，保留缩放、舍入和饱和顺序由工程选择。
 - F01、F10、F13 需要区分沿前交付、沿后可见、复位取消和停顿保持。三级有三条就绪关系，九个寄存器各自写保持分支。后续对照显式使能和可复用弹性级，保留序号检查，禁止为简化接口改变延迟或容量。

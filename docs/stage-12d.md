@@ -4,9 +4,9 @@
 3 位，互换后帧位置出错。MCU 局部地址从保留低四位改成低三位，信号引用完全不变，
 偏移 8 却会回到 0。前者需要独立的端点意图，后者必须核对掩码常量。
 
-交付[可选 Python 工具](../xdl_tools/wiring/__main__.py)，适用于普通 XDL。工程自己指定
+交付[可选 Python 工具](../xumi_tools/wiring/__main__.py)，适用于普通 Xumi。工程自己指定
 角色、字段布局和更新条件。工具检查现有电路，也能生成无状态的拼接、拆分和掩码。
-不改 XDL 核心、寄存器语义和已有工程。两个项目均为公开回归。
+不改 Xumi 核心、寄存器语义和已有工程。两个项目均为公开回归。
 
 ## 直接使用
 
@@ -15,21 +15,21 @@
 ```sh
 cargo build --release --locked
 mkdir -p target/stage12d
-python3 -m xdl_tools.wiring check experiments/stage12d/video.json \
-  examples/video/VideoEdge.xdl --lib examples/window/Window.xdl \
-  --lib examples/elastic/next.xdl --compiler target/release/xdl
-python3 -m xdl_tools.wiring layout experiments/stage12d/video.json Pixel \
-  > target/stage12d/Layout_Pixel.xdl
-target/release/xdl target/stage12d/Layout_Pixel.xdl --emit sv
+python3 -m xumi_tools.wiring check experiments/stage12d/video.json \
+  examples/video/VideoEdge.xum --lib examples/window/Window.xum \
+  --lib examples/elastic/next.xum --compiler target/release/xumi
+python3 -m xumi_tools.wiring layout experiments/stage12d/video.json Pixel \
+  > target/stage12d/Layout_Pixel.xum
+target/release/xumi target/stage12d/Layout_Pixel.xum --emit sv
 ```
 
 `check` 对当前源码运行 `--emit ir` 和 `--emit map`，接受重复的 `--lib`、`-P NAME=VALUE`
-和 `--image NAME=FILE`。核对两次编译前后 XDL 文件的 SHA-256 与映射清单。成功时
+和 `--image NAME=FILE`。核对两次编译前后 Xumi 文件的 SHA-256 与映射清单。成功时
 stdout 给出 JSON，含选定实例、字段区间和十六进制掩码、端口声明、调用点、
 驱动表达式与引用来源。失败时非零退出，stderr 给出 `E_WIRING` 和首个不符。
-XDL 编译失败保留原诊断。工具重新生成映射，未校验用户另存的 RTL 或镜像版本。
+Xumi 编译失败保留原诊断。工具重新生成映射，未校验用户另存的 RTL 或镜像版本。
 
-`layout` 从合同的 `layouts` 取单个名字，stdout 直接给出 XDL。生成的
+`layout` 从合同的 `layouts` 取单个名字，stdout 直接给出 Xumi。生成的
 `Layout_Pixel` 可以通过 `--lib` 引入。[实际替换](../experiments/stage12d/__main__.py)
 把 `value_strength`、`value_x`、`value_y`、`value_last` 分别接到计算值与窗口标记，
 用 `packed_word` 送寄存级。另把寄存级的输出接到 `raw_word`，用 `read_x` 等四个口
@@ -72,7 +72,7 @@ XDL 编译失败保留原诊断。工具重新生成映射，未校验用户另�
 - `layouts` 也可单独用于生成。每项由字宽和按低位到高位排列的 `[名字, 起始位, 位宽]`
   组成。宽度 1 至 4,096 位，名字为 ASCII 字母或下划线开头的标识符，后续可含数字。
   一位使用 `bit`，多位使用 `uint`。保留位需显式命名。拒绝重名、重叠、空洞、越界和倒序。
-  生成的 XDL 注释与 JSON 报告均保留指向原声明的 JSON 指针，例如
+  生成的 Xumi 注释与 JSON 报告均保留指向原声明的 JSON 指针，例如
   `experiments/stage12d/video.json#/layouts/Pixel/fields/1`。
 
 ## 复测结果与边界
@@ -84,7 +84,7 @@ XDL 编译失败保留原诊断。工具重新生成映射，未校验用户另�
 
 | 工程 | 核对范围 | 注错结果 |
 | --- | --- | --- |
-| [VideoEdge](../examples/video/VideoEdge.xdl) | 32 项，窗口与寄存级全端口，核对 3×3 窗口参与梯度的八个字节、坐标及帧尾 | 漏接和错向触发两个编译器 `E_PORT`。编译成功后，接错反压、互换坐标、解包取错位置和取到中心字节四项均由工具检出 |
+| [VideoEdge](../examples/video/VideoEdge.xum) | 32 项，窗口与寄存级全端口，核对 3×3 窗口参与梯度的八个字节、坐标及帧尾 | 漏接和错向触发两个编译器 `E_PORT`。编译成功后，接错反压、互换坐标、解包取错位置和取到中心字节四项均由工具检出 |
 | [R4c full](stage-r4c.md) | 27 项，看门狗全端口，桥和 GPIO 仅检查所列信号及驱动 | 工具检出片选替换、两路一位输出互换、字节选通错误、地址掩码错误和清除优先级颠倒五项 |
 
 **行为判据独立保留。** MCU 用[已审查机器码](../experiments/mcu/firmware.py)执行
@@ -107,11 +107,11 @@ XDL 编译失败保留原诊断。工具重新生成映射，未校验用户另�
 
 ```sh
 python3 -m unittest discover -s experiments/stage12d -t .
-python3 -m experiments.stage12d --compiler target/release/xdl
-python3 -m experiments.stage12d --compiler target/release/xdl --hardware > target/stage12d/replay.json
-python3 -m experiments.video --quick --compiler target/release/xdl
+python3 -m experiments.stage12d --compiler target/release/xumi
+python3 -m experiments.stage12d --compiler target/release/xumi --hardware > target/stage12d/replay.json
+python3 -m experiments.video --quick --compiler target/release/xumi
 python3 -m unittest discover -s experiments/mcu -t .
 ```
 
-11 项工具测试通过。未构建 release 时需用 `XDL` 指定编译器，否则其中 8 项会跳过。
+11 项工具测试通过。未构建 release 时需用 `Xumi` 指定编译器，否则其中 8 项会跳过。
 仅 `--hardware` 路径另需 Yosys。复测归档时分开核对二进制和工具版本，不同构建的摘要可能变化。

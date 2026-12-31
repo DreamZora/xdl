@@ -42,7 +42,7 @@ class EventMeter(unittest.TestCase):
         for name, case in cases.items():
             self.assertEqual(case["stimuli"], sha256(stimuli.encode()).hexdigest())
             self.assertEqual(case["files"].keys(), {"sv", "v", "rtlil", "gates"})
-            for src in ("Toggle.xdl", "EventMeter.xdl"):
+            for src in ("Toggle.xum", "EventMeter.xum"):
                 text = (PROJECT / src).read_text()
                 if name != "original" and FAULTS[name][0] == src:
                     text = edit(text, *FAULTS[name][1:])

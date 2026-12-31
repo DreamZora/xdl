@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
-use xdl::{compile, dump, rtl};
+use xumi::{compile, dump, rtl};
 
-const LEVEL: &str = include_str!("../examples/clocks/level.xdl");
+const LEVEL: &str = include_str!("../examples/clocks/level.xum");
 
 #[test]
 fn domains_preserve_edges_and_two_stage_release_in_either_order() {
@@ -21,8 +21,8 @@ fn domains_preserve_edges_and_two_stage_release_in_either_order() {
         assert_eq!(reset["release_stages"], 2);
         assert_eq!(reset["active_high"], false);
         for (stage, source) in [
-            ("xdl$sampled$meta", "held"),
-            ("sampled", "xdl$sampled$meta"),
+            ("xumi$sampled$meta", "held"),
+            ("sampled", "xumi$sampled$meta"),
         ] {
             let s = &ir["signals"][stage];
             assert_eq!(s["domain"], "dst");
@@ -36,11 +36,11 @@ fn domains_preserve_edges_and_two_stage_release_in_either_order() {
             assert_eq!(rtl.matches(r#"(* ASYNC_REG = "TRUE" *)"#).count(), 3);
             assert!(rtl.contains("always @(posedge clk_src) begin"));
             assert!(rtl.contains("always @(negedge clk_dst or negedge rst_dst_n) begin"));
-            assert!(rtl.contains("xdl$dst$release <= {xdl$dst$release[0], 1'b0};"));
-            assert!(rtl.contains("wire xdl$dst$reset = xdl$dst$release[1];"));
-            assert!(rtl.contains("always @(negedge clk_dst or posedge xdl$dst$reset) begin"));
-            assert!(rtl.contains("xdl$sampled$meta <= held;  // xdl:"));
-            assert!(rtl.contains("sampled <= xdl$sampled$meta;  // xdl:"));
+            assert!(rtl.contains("xumi$dst$release <= {xumi$dst$release[0], 1'b0};"));
+            assert!(rtl.contains("wire xumi$dst$reset = xumi$dst$release[1];"));
+            assert!(rtl.contains("always @(negedge clk_dst or posedge xumi$dst$reset) begin"));
+            assert!(rtl.contains("xumi$sampled$meta <= held;  // xumi:"));
+            assert!(rtl.contains("sampled <= xumi$sampled$meta;  // xumi:"));
             assert!(rtl.contains("assign seen_out = sampled;"));
         }
     }

@@ -4,11 +4,11 @@
 
 ## 复测
 
-从仓库根目录执行。离线单测使用 Python 3.10+ 标准库。真实会话使用 XDL 默认 release 的解释器，可用 `--compiler` 指定二进制。
+从仓库根目录执行。离线单测使用 Python 3.10+ 标准库。真实会话使用 Xumi 默认 release 的解释器，可用 `--compiler` 指定二进制。
 
 ```sh
 python3 -m unittest discover -s experiments/n4a/edits -t .
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 python3 -m experiments.n4a.edits --json target/n4a-edits.json
 diff -u experiments/n4a/edits/results.json target/n4a-edits.json
 ```

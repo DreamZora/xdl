@@ -1,10 +1,10 @@
 # 第 148 阶段：在哪一侧切断组合路径
 
-需要前后两侧都没有组合通路时，在两个端点之间插入 [`cut`](../experiments/stage148queue/lib/trial/cut.xdl)，默认容量 2、最短延迟 1 拍。如果要吸收大量突发，用 [`ram_fifo`](../experiments/stage148queue/lib/trial/ram_fifo.xdl) 保留完整的具名载荷。不要用增加普通 `pipeline` 的级数代替切断反压路径。
+需要前后两侧都没有组合通路时，在两个端点之间插入 [`cut`](../experiments/stage148queue/lib/trial/cut.xum)，默认容量 2、最短延迟 1 拍。如果要吸收大量突发，用 [`ram_fifo`](../experiments/stage148queue/lib/trial/ram_fifo.xum) 保留完整的具名载荷。不要用增加普通 `pipeline` 的级数代替切断反压路径。
 
-[控制请求](../experiments/stage148queue/relay.xdl)调用这两个模块，给出完整引脚和[16 拍激励](../experiments/stage148queue/short.jsonl)。若使用试用根，写 `import trial.queue` 并传入 `--library-root experiments/stage148queue/lib`。其中一段等价的接线如下，`Order` 是调用方定义的记录类型：
+[控制请求](../experiments/stage148queue/relay.xum)调用这两个模块，给出完整引脚和[16 拍激励](../experiments/stage148queue/short.jsonl)。若使用试用根，写 `import trial.queue` 并传入 `--library-root experiments/stage148queue/lib`。其中一段等价的接线如下，`Order` 是调用方定义的记录类型：
 
-```xdl
+```xumi
 inst gate = queue.cut[T = Order, MODE = 3](clk = clk, rst = rst)
 inst line = queue.ram_fifo[T = Order, D = 3, EMPTY = 1, FULL = 1](
     clk = clk, rst = rst, dst.ready = dst.ready)
@@ -48,7 +48,7 @@ connect gate.dst -> line.src
 
 每份双向切断版多了 8 个组合单元。定位时仅在 MODE=3 的内部反压槽把无效数据清零改为原样传递，仍由下一级屏蔽无效项；两个默认工程再次通过 268 拍，四条路径均少了 8 个单元。这个对照不适用于 MODE=2 的可见输出，后者必须保持无效输出为零。收录判据使用未改动的冻结版本。
 
-[位移积分](../experiments/stage148queue/motion.xdl)仅在成功交付时累计补码增量，含 77 次负值。[继电器控制](../experiments/stage148queue/relay.xdl)分别执行 75 次置位和 79 次清位。把控制逻辑从“有效且下游接收”改为“有效”后，第 4 拍沿后 `lines` 应为 0、实为 3；仅检查最终灯态会漏检。把前级实参换为等宽 `uint[8]` 或同字段的另一记录，均在 `connect` 处报 `E_TYPE`。漏根、非法深度和三项策略越界也逐项检查冷诊断、热诊断和恢复。
+[位移积分](../experiments/stage148queue/motion.xum)仅在成功交付时累计补码增量，含 77 次负值。[继电器控制](../experiments/stage148queue/relay.xum)分别执行 75 次置位和 79 次清位。把控制逻辑从“有效且下游接收”改为“有效”后，第 4 拍沿后 `lines` 应为 0、实为 3；仅检查最终灯态会漏检。把前级实参换为等宽 `uint[8]` 或同字段的另一记录，均在 `connect` 处报 `E_TYPE`。漏根、非法深度和三项策略越界也逐项检查冷诊断、热诊断和恢复。
 
 ## 深队列和收录依据
 

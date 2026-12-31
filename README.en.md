@@ -1,4 +1,4 @@
-<h1 align="center">XDL</h1>
+<h1 align="center">Xumi</h1>
 
 <p align="center">
   <a href="README.md">简体中文</a> ·
@@ -28,6 +28,7 @@
   <a href="stdlib/README.md">Standard library</a> ·
   <a href="examples/">Examples</a> ·
   <a href="integrations/xmake/README.md">Xmake</a> ·
+  <a href="docs/xumi-migration.md">Migration</a> ·
   <a href="docs/roadmap.md">Roadmap</a>
 </p>
 
@@ -37,11 +38,11 @@
 
 ![After reset the LED turns on at 250 and 750 ms and off at 500 and 1000 ms](examples/blink/cycle.svg)
 
-The [LED](examples/blink/compare/Blink.xdl) toggles every **12,500,000** rising edges: 250 ms on, 250 ms off.
+The [LED](examples/blink/compare/Blink.xum) toggles every **12,500,000** rising edges: 250 ms on, 250 ms off.
 
-<a name="blink-xdl"></a>
+<a name="blink-xumi"></a>
 
-```xdl
+```xumi
 module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 2](
     in clk: clock, in rst: bit, out led: bit
 ) {
@@ -63,17 +64,17 @@ At [compile time](docs/syntax.md#编译期运算), `/` requires exact division a
 
 <a name="hardware-diff"></a>
 
-Build `xdl` from the repository root, then generate RTL and netlists and run simulations [without Scala or Python](docs/python-independence.md):
+Build `xumi` from the repository root, then generate RTL and netlists and run simulations [without Scala or Python](docs/python-independence.md):
 
 ```sh
-cargo build --release --locked --bin xdl
-f=examples/blink/compare/Blink.xdl
-target/release/xdl "$f" --emit sv    -o target/Blink.sv
-target/release/xdl "$f" --emit v     -o target/Blink.v
-target/release/xdl "$f" --emit rtlil -o target/Blink.il
-target/release/xdl "$f" --emit gates -o target/Blink.gates.il
-target/release/xdl "$f" -P CLK_HZ=12 --sim examples/blink/cycle.jsonl
-target/release/xdl diff "$f" "$f" --new -P BLINK_HZ=1
+cargo build --release --locked --bin xumi
+f=examples/blink/compare/Blink.xum
+target/release/xumi "$f" --emit sv    -o target/Blink.sv
+target/release/xumi "$f" --emit v     -o target/Blink.v
+target/release/xumi "$f" --emit rtlil -o target/Blink.il
+target/release/xumi "$f" --emit gates -o target/Blink.gates.il
+target/release/xumi "$f" -P CLK_HZ=12 --sim examples/blink/cycle.jsonl
+target/release/xumi diff "$f" "$f" --new -P BLINK_HZ=1
 ```
 
 The [12 Hz test](examples/blink/cycle.jsonl) turns the LED on at cycle 4 and off at cycle 7. [Switching to 1 Hz](docs/stage-113.md) adds **one counter bit**.
@@ -180,49 +181,49 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 ### When does a missing `last` field surface?
 
-![Before emitting RTL, XDL reported a missing field and SpinalHDL an unassigned register. Chisel and Veryl emitted RTL; simulation first found last at 0 instead of 1 at step 45.](docs/measurements/hdl-2026-12-30/language.en.svg)
+![Before emitting RTL, Xumi reported a missing field and SpinalHDL an unassigned register. Chisel and Veryl emitted RTL; simulation first found last at 0 instead of 1 at step 45.](docs/measurements/hdl-2026-12-30/language.en.svg)
 
 We omitted the end-of-frame flag on input A of the [dual-clock recorder](experiments/stage136/README.md). To [inject the fault](experiments/stage136/faults.py#L82-L89) in both Scala designs, we first split their whole-record connections into field assignments.
 
 ### Iteration time from parameter change to verified output
 
-Median of 101 changes to a [9-bit MAC](experiments/stage94/README.md). Left: SV generation. Right: generation, Icarus compilation and 256 test steps. XDL V1 and JVM sessions stay open; each CLI run starts a new process.
+Median of 101 changes to a [9-bit MAC](experiments/stage94/README.md). Left: SV generation. Right: generation, Icarus compilation and 256 test steps. Xumi V1 and JVM sessions stay open; each CLI run starts a new process.
 
-![Resident XDL: 0.248 ms to SV, 8.966 ms to verified output. Resident SpinalHDL and Chisel: 14.394 and 21.410 ms total. Fresh XDL and Veryl CLI: 10.354 and 15.732 ms total.](docs/measurements/hdl-2026-12-30/mac.svg)
+![Resident Xumi: 0.248 ms to SV, 8.966 ms to verified output. Resident SpinalHDL and Chisel: 14.394 and 21.410 ms total. Fresh Xumi and Veryl CLI: 10.354 and 15.732 ms total.](docs/measurements/hdl-2026-12-30/mac.svg)
 
 Total time for a [5-bit MAC](docs/measurements/hdl-2026-12-30/warm.csv) over 256 steps and a [dual-clock recorder](docs/measurements/hdl-2026-12-30/recorder.csv) over 3,120 steps after switching back to a 6-bit tag. Medians of 101 and 11 runs, respectively.
 
-![5-bit MAC / dual-clock recorder (ms): resident XDL 8.628 / 25.249, SpinalHDL 13.645 / 44.058, Chisel 21.131 / 51.139, XDL CLI 9.944 / 26.396, Veryl CLI 15.627 / 35.927.](docs/measurements/hdl-2026-12-30/workloads.svg)
+![5-bit MAC / dual-clock recorder (ms): resident Xumi 8.628 / 25.249, SpinalHDL 13.645 / 44.058, Chisel 21.131 / 51.139, Xumi CLI 9.944 / 26.396, Veryl CLI 15.627 / 35.927.](docs/measurements/hdl-2026-12-30/workloads.svg)
 
 ### Cold builds, first requests and peak memory
 
 [Cold starts](docs/measurements/hdl-2026-12-30/edits.csv): medians of seven runs on a log scale. Build, operand swap, port rename and repair include verification. Diagnostic stops at the first undefined-name error. Scala recompiles each time.
 
-![Cold runs (build / swap / rename / diagnostic / repair, ms): XDL 10.869 / 10.587 / 10.807 / 3.526 / 10.916; Veryl 16.052 / 16.298 / 16.117 / 7.889 / 16.519; SpinalHDL 2439.354 / 2425.987 / 2554.429 / 1198.863 / 2488.262; Chisel 2529.648 / 2535.706 / 2547.176 / 1238.122 / 2552.429.](docs/measurements/hdl-2026-12-30/cold.svg)
+![Cold runs (build / swap / rename / diagnostic / repair, ms): Xumi 10.869 / 10.587 / 10.807 / 3.526 / 10.916; Veryl 16.052 / 16.298 / 16.117 / 7.889 / 16.519; SpinalHDL 2439.354 / 2425.987 / 2554.429 / 1198.863 / 2488.262; Chisel 2529.648 / 2535.706 / 2547.176 / 1238.122 / 2552.429.](docs/measurements/hdl-2026-12-30/cold.svg)
 
 [First request](docs/measurements/hdl-2026-12-30/warm.csv) includes verification, measured once per resident process. Fresh CLI runs have no resident request (—). Peak RSS covers SV generation during parameter changes.
 
-![First resident request (ms): XDL 8.931, SpinalHDL 554.512, Chisel 476.660. Peak RSS (MiB): 8.14, 182.26 and 168.23 respectively; XDL CLI 7.50, Veryl CLI 24.08.](docs/measurements/hdl-2026-12-30/session.svg)
+![First resident request (ms): Xumi 8.931, SpinalHDL 554.512, Chisel 476.660. Peak RSS (MiB): 8.14, 182.26 and 168.23 respectively; Xumi CLI 7.50, Veryl CLI 24.08.](docs/measurements/hdl-2026-12-30/session.svg)
 
 ### Five-way arbitration: area and timing
 
-The [XDL library](experiments/hdl_stream/README.md) (std) used one fewer logic cell than the [handwritten design](experiments/stage94/xdl/arb.xdl) (base). Comparing the worst of three routing seeds, SpinalHDL had the shortest same-clock setup path.
+The [Xumi library](experiments/hdl_stream/README.md) (std) used one fewer logic cell than the [handwritten design](experiments/stage94/xumi/arb.xum) (base). Comparing the worst of three routing seeds, SpinalHDL had the shortest same-clock setup path.
 
-![Five-way arbitration: XDL library 33 LC and 10.539 ns, handwritten XDL 34 LC and 11.869 ns, Chisel 38 LC and 8.859 ns, Veryl 43 LC and 11.680 ns, SpinalHDL 46 LC and 8.320 ns.](docs/measurements/hdl-2026-12-30/arbiter.svg)
+![Five-way arbitration: Xumi library 33 LC and 10.539 ns, handwritten Xumi 34 LC and 11.869 ns, Chisel 38 LC and 8.859 ns, Veryl 43 LC and 11.680 ns, SpinalHDL 46 LC and 8.320 ns.](docs/measurements/hdl-2026-12-30/arbiter.svg)
 
-[Full report and raw data · 2026-12-30](docs/hdl-comparison-2026-12-30.md) · XDL 1.0.1 dev (`abe0b15f`) · Chisel 7.17.0 · SpinalHDL 1.15.1 · Veryl 0.23.0
+[Full report and raw data · 2026-12-30](docs/hdl-comparison-2026-12-30.md) · pre-rename XDL 1.0.1 dev (`abe0b15f`) · Chisel 7.17.0 · SpinalHDL 1.15.1 · Veryl 0.23.0
 
 [Alpha · Four-language edit study](docs/hdl-comparison-alpha-172.md)
 
-## Explore XDL
+## Explore Xumi
 
-[Swapped bits](experiments/hdl_history/README.md) corrupt the output in cycle 4. `xdl diff` reveals the state change in cycle 2. [`xdl trace`](docs/stage-161.md) follows it back to the write.
+[Swapped bits](experiments/hdl_history/README.md) corrupt the output in cycle 4. `xumi diff` reveals the state change in cycle 2. [`xumi trace`](docs/stage-161.md) follows it back to the write.
 
 [Clocks and resets](docs/clocking.md) · [Memory and CDC](docs/storage.md) · [Streams](stdlib/README.md#传递带类型的数据) · [Projects](docs/stage-153.md)<br>
-[Static LLVM ORC](docs/stage-7d3.md#静态单文件构建) · [External RTL](docs/stage-133.md) · [Editor](docs/stage-162.md) · [XDL skill](.agents/skills/xdl/SKILL.md)
+[Static LLVM ORC](docs/stage-7d3.md#静态单文件构建) · [External RTL](docs/stage-133.md) · [Editor](docs/stage-162.md) · [Xumi skill](.agents/skills/xumi/SKILL.md)
 
 ---
 
-[0.1.0 Alpha 1 · Linux x86-64](docs/0.1.0-alpha.md) · [Fixed RTL bundles](docs/stage-170.md) · [Parameterized SV](docs/stage-171.md) · [Migrate older projects](docs/stage-103-delivery-upgrade.md)
+[Legacy XDL 0.1.0 Alpha 1 · Linux x86-64](docs/0.1.0-alpha.md) · [Fixed RTL bundles](docs/stage-170.md) · [Parameterized SV](docs/stage-171.md) · [Migrate older projects](docs/stage-103-delivery-upgrade.md)
 
-XDL sources: [NCRL 1.0 Draft 12](LICENSE) (source-available) · [Scope and third-party notices](RIGHTS.md) · [Modifications and compiler output](docs/licensing/README.md)
+Xumi sources: [NCRL 1.0 Draft 12](LICENSE) (source-available) · [Scope and third-party notices](RIGHTS.md) · [Modifications and compiler output](docs/licensing/README.md)

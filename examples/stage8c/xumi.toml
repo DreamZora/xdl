@@ -1,0 +1,15 @@
+version = 1
+top = "Relay"
+source = "Relay.xum"
+libs = ["Producer.xum", "../storage/async_fifo.xum", "Consumer.xum"]
+tests = { transfer = "relay.jsonl" }
+
+[[config]]
+name = "relay"
+
+[[config]]
+name = "twins"
+top = "Twins"
+source = "Twins.xum"
+libs = ["Producer.xum", "Consumer.xum"]
+tests = { independent = "twins.jsonl" }

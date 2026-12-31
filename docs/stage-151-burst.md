@@ -4,14 +4,14 @@
 
 ## 目标接口
 
-[可选库 `io.axi_burst`](../experiments/stage151/burst/lib/io/axi_burst.xdl)提供目标和独立可例化的响应监测器。相对 [R6c 的双槽 DMA 主端](stage-r6c.md)，这里新增的[目标](../experiments/stage151/burst/lib/io/target.xdl)可分别接受两笔读地址、两笔写地址；地址和数据不是同一笔握手。
+[可选库 `io.axi_burst`](../experiments/stage151/burst/lib/io/axi_burst.xum)提供目标和独立可例化的响应监测器。相对 [R6c 的双槽 DMA 主端](stage-r6c.md)，这里新增的[目标](../experiments/stage151/burst/lib/io/target.xum)可分别接受两笔读地址、两笔写地址；地址和数据不是同一笔握手。
 
-- `WORDS` 为窗口字数，`LIMIT` 为窗口之后第一个 32 位字的编号，要求 `0 < WORDS <= LIMIT <= 2^30`。对总线字节地址，窗口是 `[4 × (LIMIT − WORDS), 4 × LIMIT)`。[描述符检查](../experiments/stage151/burst/lib/io/descriptor.xdl)先算整笔最终地址，再放行本地读写。给[八字示例](../experiments/stage151/burst/store.xdl)的 0xff0～0x100f 窗口写入 0xff8 开始的两拍合法；0xffc 开始的两拍即使在窗口内也跨越 4 KiB 页界，必须拒绝。
+- `WORDS` 为窗口字数，`LIMIT` 为窗口之后第一个 32 位字的编号，要求 `0 < WORDS <= LIMIT <= 2^30`。对总线字节地址，窗口是 `[4 × (LIMIT − WORDS), 4 × LIMIT)`。[描述符检查](../experiments/stage151/burst/lib/io/descriptor.xum)先算整笔最终地址，再放行本地读写。给[八字示例](../experiments/stage151/burst/store.xum)的 0xff0～0x100f 窗口写入 0xff8 开始的两拍合法；0xffc 开始的两拍即使在窗口内也跨越 4 KiB 页界，必须拒绝。
 - 单上升沿，同步高有效复位。W 可以提前保持 VALID，但本目标先接收 AW，按接收地址的先后顺序接收写数据。第一笔写的末拍、第一次发起本地读分别封闭对应方向的新地址接收，排空后重开。每方向至多两个描述符，B、R 各有一份待应答状态，交付后再选下一份。不是每拍都能换入新应答。
 - `enable_read` 允许读采样，`enable_reply` 允许提出 B。两笔可选择时，`prefer_new` 仅在 ID 不同时生效。已提出的响应不会随偏好、使能或本地读值改变。若禁止服务或对端长期不接收，不承诺有界结束。
 - 本地端按非复位上升沿的 `read_fire`、`write_fire` 计访问，组合取读值，写入由四个字节使能选择。偏移从窗口首字算起，单位为字。共同复位取消待办与应答，禁止该沿写入；已写入的字节保留。示例中读写同址取旧值。无效拍的本地偏移、写数据和使能归零。
 - 子集限定为 32 位小端、整字对齐、INCR、1～4 拍、两种 ID、无独占和一致性侧带。成功返回 00，窗口或格式错误返回 10。错误读按 ARLEN 逐拍返回零；错误写按 AWLEN 消耗数据，不因 WLAST 异常提前结束。末拍标志错误时关闭出错拍及其后的实际写，不能撤销已落地的早期写。没有收到剩余数据时不承诺恢复。
-- [`response_watch`](../experiments/stage151/burst/lib/io/response_watch.xdl)校验受阻的 B/R 不撤销、不改载荷，拒绝此子集外的 EXOKAY，应答出现错误后置位并保持到复位。它不检查地址归属。地址和逐拍次序另用 [R6c 独立监测](../experiments/r6c/protocol/__init__.py)，数据和实际落地由独立字节模型检查。
+- [`response_watch`](../experiments/stage151/burst/lib/io/response_watch.xum)校验受阻的 B/R 不撤销、不改载荷，拒绝此子集外的 EXOKAY，应答出现错误后置位并保持到复位。它不检查地址归属。地址和逐拍次序另用 [R6c 独立监测](../experiments/r6c/protocol/__init__.py)，数据和实际落地由独立字节模型检查。
 
 ## 结果与反例
 

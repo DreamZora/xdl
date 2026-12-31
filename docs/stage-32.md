@@ -4,7 +4,7 @@
 
 **三个工程的八组事件中，每次只修一处都有残差，两处一起修后全部匹配，撤掉草稿后原差异重现。** 三对故障共涉及六处已知修改。新工程 SampleHub 使用同一对故障跑了六组输入。它们共用设计、故障和参考程序，不能算六道独立修复题。
 
-[事前登记](../experiments/stage32/README.md) 在 `1a5ca0b`。先用 PipeAdd 和 Relay 开发，在 `37823be` 提交[工具](../xdl_tools/assist/events.py)及[单测](../experiments/stage32/test_events.py)后，再运行[第 31 阶段](../experiments/stage31/README.md)事先约定的双故障和 directed 参考输入。其余五组为补充验证。未用新工程的差异调整工具。[复测程序](../experiments/stage32/__main__.py) 在 `0431d85`。实验使用预置错误与已知正确草稿，评估的是候选证据和复测能力，未衡量独立作答或人工修复效率。
+[事前登记](../experiments/stage32/README.md) 在 `1a5ca0b`。先用 PipeAdd 和 Relay 开发，在 `37823be` 提交[工具](../xumi_tools/assist/events.py)及[单测](../experiments/stage32/test_events.py)后，再运行[第 31 阶段](../experiments/stage31/README.md)事先约定的双故障和 directed 参考输入。其余五组为补充验证。未用新工程的差异调整工具。[复测程序](../experiments/stage32/__main__.py) 在 `0431d85`。实验使用预置错误与已知正确草稿，评估的是候选证据和复测能力，未衡量独立作答或人工修复效率。
 
 ## 查一次事件
 
@@ -13,7 +13,7 @@
 ```sh
 cargo build --release --locked
 python3 -c 'import json; from experiments.stage31.reference import cases; print(*map(json.dumps,cases()["directed"]),sep="\n")' > target/hub-directed32.jsonl
-python3 -m xdl_tools.assist experiments/stage31/project/xdl.toml \
+python3 -m xumi_tools.assist experiments/stage31/project/xumi.toml \
   --events target/hub-directed32.jsonl --path updated_value --event 21 --phase after \
   > target/hub-directed32.json
 ```
@@ -40,11 +40,11 @@ python3 -m xdl_tools.assist experiments/stage31/project/xdl.toml \
 | skew | 1495 | 53 reply_slot | 2916 | 12954 | 1343 | 1573 | 60 |
 | sweep | 3201 | 20 updated_value、reply_slot | 1960 | 6496 | 896 | 1064 | 69 |
 
-**[PipeAdd](../experiments/logical_project/workspace/xdl.toml)** 的 A 为 Lower 的最低位，B 为 Upper 的进位，故障均翻转该位。穷举 256 对四位数，再送一拍排空。初次制作输入时预期早了一次更新，事件 3 仍是未知，校正为第二个上升沿首次可见。正确工程的前三次观测为 `null`。双故障在事件 4 的 sum 应为 0，实际为 17，差异位为 `0x11`。分别恢复 A 或 B 后只剩 `0x10` 或 `0x01`，各修好 511 个位，未完全恢复任何一次 sum。
+**[PipeAdd](../experiments/logical_project/workspace/xumi.toml)** 的 A 为 Lower 的最低位，B 为 Upper 的进位，故障均翻转该位。穷举 256 对四位数，再送一拍排空。初次制作输入时预期早了一次更新，事件 3 仍是未知，校正为第二个上升沿首次可见。正确工程的前三次观测为 `null`。双故障在事件 4 的 sum 应为 0，实际为 17，差异位为 `0x11`。分别恢复 A 或 B 后只剩 `0x10` 或 `0x01`，各修好 511 个位，未完全恢复任何一次 sum。
 
-**[Relay](../examples/stage8c/Relay.xdl)** 的 A 为生产端序号步长从 1 改成 2，B 为接收端把上次的字计入总和。只恢复 A 后，[独立队列](../experiments/stage8c/oracle.py)在事件 65 要求 total 为 1，实际为 0。此时只有接收域动作。沿前最近更新为事件 62，沿后为事件 65。恢复 A 消掉 17354 个错误位，3105 个旧位置仍错，又有 3349 个新位置出错。若只看新增错误引脚，此处会得到 0。
+**[Relay](../examples/stage8c/Relay.xum)** 的 A 为生产端序号步长从 1 改成 2，B 为接收端把上次的字计入总和。只恢复 A 后，[独立队列](../experiments/stage8c/oracle.py)在事件 65 要求 total 为 1，实际为 0。此时只有接收域动作。沿前最近更新为事件 62，沿后为事件 65。恢复 A 消掉 17354 个错误位，3105 个旧位置仍错，又有 3349 个新位置出错。若只看新增错误引脚，此处会得到 0。
 
-**[SampleHub](../experiments/stage31/project/xdl.toml)** 的 A 为 Pack 交换输入的两个字节，B 为 Latest 把查询槽号异或 1。directed 的事件 21 同时出现 updated_value 从期望 `0xa55a` 变为 `0x5aa5` 和 reply_slot 从 3 变为 2。只恢复 A 消除数据的 56 次观测差异、448 个错误位，留下 63 次槽号差异。只恢复 B 则留下前述 56 次数据差异。六组共 7938 个事件，79380 项观测，双故障时 11299 项有差异。
+**[SampleHub](../experiments/stage31/project/xumi.toml)** 的 A 为 Pack 交换输入的两个字节，B 为 Latest 把查询槽号异或 1。directed 的事件 21 同时出现 updated_value 从期望 `0xa55a` 变为 `0x5aa5` 和 reply_slot 从 3 变为 2。只恢复 A 消除数据的 56 次观测差异、448 个错误位，留下 63 次槽号差异。只恢复 B 则留下前述 56 次数据差异。六组共 7938 个事件，79380 项观测，双故障时 11299 项有差异。
 
 ## 证据边界与复跑
 
@@ -57,16 +57,16 @@ python3 -m xdl_tools.assist experiments/stage31/project/xdl.toml \
 ```sh
 for s in stage12b stage27 stage32; do
   python3 -m unittest discover -s experiments/$s -t . || exit 1
-  python3 -m experiments.$s --compiler target/release/xdl --verify || exit 1
+  python3 -m experiments.$s --compiler target/release/xumi --verify || exit 1
 done
 ```
 
 ## 工程镜像与故障回放
 
-把 [31b 的 ROM](stage-31b.md) 交给事件查询时，旧入口能找出源码，却漏传清单中的 CODE，在 `rom.xdl` 第 3 行报 `E_IMAGE`。修复后用以下命令核对五次读数，在事件 2 查看 q 的来源。
+把 [31b 的 ROM](stage-31b.md) 交给事件查询时，旧入口能找出源码，却漏传清单中的 CODE，在 `rom.xum` 第 3 行报 `E_IMAGE`。修复后用以下命令核对五次读数，在事件 2 查看 q 的来源。
 
 ```sh
-python3 -m xdl_tools.assist examples/storage/xdl.toml --compiler target/release/xdl \
+python3 -m xumi_tools.assist examples/storage/xumi.toml --compiler target/release/xumi \
   --events examples/storage/rom.jsonl --path q --event 2
 ```
 

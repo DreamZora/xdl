@@ -99,10 +99,10 @@ def reject(work, rtl, top, arguments):
         return "Cannot override localparam FRAME", "No parameter named FRAME"
 
     def diagnostic(log):
-        code = re.search(r"XDL_INVALID_\w+_L\d+_C\d+", log)
+        code = re.search(r"XUMI_INVALID_\w+_L\d+_C\d+", log)
         require(code and code[0] in rtl, (top, arguments, log))
         if top == "framed":
-            require(code[0].startswith("XDL_INVALID_WHERE_L5_"), (arguments, log))
+            require(code[0].startswith("XUMI_INVALID_WHERE_L5_"), (arguments, log))
         return code[0]
 
     return diagnostic(iv), diagnostic(ys)

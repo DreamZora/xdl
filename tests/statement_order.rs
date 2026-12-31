@@ -1,21 +1,21 @@
 //! Only independent equations move. Local values never become forward
 //! declarations and the new position of a next is not a second clock edge.
 use std::collections::BTreeMap;
-use xdl::project::Project;
-use xdl::{compile, rtl};
+use xumi::project::Project;
+use xumi::{compile, rtl};
 
-const SWAP: &str = include_str!("../experiments/stage158order/swap.xdl");
+const SWAP: &str = include_str!("../experiments/stage158order/swap.xum");
 
-fn rejected(src: &str, code: &str) -> xdl::Error {
-    let error = compile("input.xdl", src, &Default::default()).unwrap_err();
+fn rejected(src: &str, code: &str) -> xumi::Error {
+    let error = compile("input.xum", src, &Default::default()).unwrap_err();
     assert_eq!(error.code, code, "{error:?} for {src}");
     error
 }
 
 #[test]
 fn simultaneous_swap_preserves_reset_and_source_coordinates() {
-    use xdl::sim::{Interpreter, Values};
-    let d = compile("swap.xdl", SWAP, &Default::default()).unwrap();
+    use xumi::sim::{Interpreter, Values};
+    let d = compile("swap.xum", SWAP, &Default::default()).unwrap();
     let mut sim = Interpreter::new(&d).unwrap();
     let mut prior = None;
     for (rst, x, y) in [(1u32, 0u32, 1u32), (0, 1, 0), (0, 0, 1), (1, 0, 1)] {
@@ -60,7 +60,7 @@ fn no_implicit_priority_or_forward_locals() {
     );
     rejected("module P(in x:bit,out q:bit){drive q=x let t=q}", "E_NAME");
 
-    let ram = include_str!("../examples/storage/ram.xdl");
+    let ram = include_str!("../examples/storage/ram.xum");
     let late = ram
         .replace("waddr, wdata", "waddr, copy")
         .replace("drive q = result", "drive q = result let copy = wdata");
@@ -83,13 +83,13 @@ fn forward_instance_connections_still_require_a_real_break_in_the_path() {
     let build = |text: &str| {
         Project::default().build(
             &BTreeMap::from([
-                ("top.xdl".into(), text.into()),
+                ("top.xum".into(), text.into()),
                 (
-                    "pass.xdl".into(),
+                    "pass.xum".into(),
                     "module Pass(in x:bit,out y:bit){drive y=x}".into(),
                 ),
             ]),
-            "top.xdl",
+            "top.xum",
             &BTreeMap::new(),
         )
     };
@@ -109,7 +109,7 @@ fn forward_instance_connections_still_require_a_real_break_in_the_path() {
 
 #[test]
 fn late_aliases_belong_to_their_declaring_clock() {
-    let src = include_str!("../examples/clocks/phases.xdl")
+    let src = include_str!("../examples/clocks/phases.xum")
         .replace(
             "drive a_q = first",
             "drive a_q = first let source_alias = first",

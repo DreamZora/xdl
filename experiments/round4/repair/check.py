@@ -14,7 +14,7 @@ def main():
     log = ROOT/"session.jsonl"
     history = [json.loads(s) for s in log.read_text().splitlines()] if log.exists() else []
     args = json.loads((ROOT/"command.json").read_text())
-    files = [name for name in args if name.endswith(".xdl")]
+    files = [name for name in args if name.endswith(".xum")]
     now = time.time_ns()
     events = [r["action"] for r in history]
     if (not events) != (action == "start") or "final" in events:
@@ -32,7 +32,7 @@ def main():
         used = events[events.index("first"):] if "first" in events else events
         if used.count("check") >= (1 if "first" in events else 3):
             raise SystemExit("本轮公开检查次数已用完。")
-        result = subprocess.run([ROOT/"xdl", *args, "--sim", "public.jsonl"], cwd=ROOT,
+        result = subprocess.run([ROOT/"xumi", *args, "--sim", "public.jsonl"], cwd=ROOT,
                                 text=True, capture_output=True, timeout=15)
         output = result.stderr.strip() if result.returncode else "公开检查通过"
     else:

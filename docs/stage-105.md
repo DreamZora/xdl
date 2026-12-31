@@ -4,19 +4,19 @@
 
 **固定形状用生成坐标和切片，运行时逐维用 `std.coding.mux`，只有按任意位偏移读窗口才用 `std.bits.select_range`。** 对 3×5 个七位字，先选行再选列比计算位偏移的 SV 实现少 588 个组合单元，逻辑深度从 14 降到 5。与静态枚举所有位置相比则多 6 个单元，换来更短的选择路径和部分未知下标下更准确的有效位。
 
-[冻结写法和直接试用命令](../experiments/stage105/README.md)为 `8356f5be`。两个组合模块都用普通 XDL，调用者显式选择文件。它们没有时钟、状态或额外周期。这里确定的是紧排向量和规则矩形的工程写法，不新增核心语法或正式标准库。**打包成同宽位串后，端口仍无法识别行列颠倒。** 若要求这种错误在连接时拒绝，仍需表示形状身份或提供外部接线判据，不能从逐拍验证通过推断已经具备原生数组类型。
+[冻结写法和直接试用命令](../experiments/stage105/README.md)为 `8356f5be`。两个组合模块都用普通 Xumi，调用者显式选择文件。它们没有时钟、状态或额外周期。这里确定的是紧排向量和规则矩形的工程写法，不新增核心语法或正式标准库。**打包成同宽位串后，端口仍无法识别行列颠倒。** 若要求这种错误在连接时拒绝，仍需表示形状身份或提供外部接线判据，不能从逐拍验证通过推断已经具备原生数组类型。
 
 ## 哪些坐标需要硬件
 
-- **静态切片和重排。** [transpose](../experiments/stage105/transpose.xdl) 先按行生成 `lane[r][c]`，再按列拼接。最低 W 位属于 (0,0)。在 3×5×7 中，`lane[2][3]` 连接 `words[97:91]` 和 `columns[83:77]`。可沿 `lane$gen$2$3` 在这里的 Verilog 和 SV 第 18 行、两种 RTLIL 第 34 行找到声明。六档都在综合后逐位核对输入和输出引脚的实际连接。它与[按扁平序号反推坐标](../experiments/stage105/explicit/transpose.xdl)均为纯接线。上述形状分别展开为 79 和 74 个 IR 节点，均不需要逻辑单元。
-- **动态选择。** [pick_2d](../experiments/stage105/pick_2d.xdl) 先选整行，再按列号选字，有效位取两次检查的交集。列数为 5 时，(0,5) 必须无效，不能只用线性下标检查，否则会误读 (1,0)。无效时返回 0 且 `valid=0`，选中零时 `valid=1`。R=1 可以当作单行向量，若调用端根本没有行号，直接用一级 `mux` 即可。
-- **归约。** [图像列和](../experiments/stage105/profiles.xdl)按列送入[平衡求和树](../experiments/stage96/sum_tree.xdl)，每个像素一次，非二次幂末项也参与。每列留出 `W + $uint_bits(R - 1)` 位，覆盖 R 个无符号最大值，R=1 时比原字多一位零。加法树可以交换次序，坐标检查还要另看选中的像素。另一用途是[按优先级重排中断](../experiments/stage105/interrupts.xdl)：设备在外的请求向量变为优先级在外，另查被确认的请求是否真的有效。
+- **静态切片和重排。** [transpose](../experiments/stage105/transpose.xum) 先按行生成 `lane[r][c]`，再按列拼接。最低 W 位属于 (0,0)。在 3×5×7 中，`lane[2][3]` 连接 `words[97:91]` 和 `columns[83:77]`。可沿 `lane$gen$2$3` 在这里的 Verilog 和 SV 第 18 行、两种 RTLIL 第 34 行找到声明。六档都在综合后逐位核对输入和输出引脚的实际连接。它与[按扁平序号反推坐标](../experiments/stage105/explicit/transpose.xum)均为纯接线。上述形状分别展开为 79 和 74 个 IR 节点，均不需要逻辑单元。
+- **动态选择。** [pick_2d](../experiments/stage105/pick_2d.xum) 先选整行，再按列号选字，有效位取两次检查的交集。列数为 5 时，(0,5) 必须无效，不能只用线性下标检查，否则会误读 (1,0)。无效时返回 0 且 `valid=0`，选中零时 `valid=1`。R=1 可以当作单行向量，若调用端根本没有行号，直接用一级 `mux` 即可。
+- **归约。** [图像列和](../experiments/stage105/profiles.xum)按列送入[平衡求和树](../experiments/stage96/sum_tree.xum)，每个像素一次，非二次幂末项也参与。每列留出 `W + $uint_bits(R - 1)` 位，覆盖 R 个无符号最大值，R=1 时比原字多一位零。加法树可以交换次序，坐标检查还要另看选中的像素。另一用途是[按优先级重排中断](../experiments/stage105/interrupts.xum)：设备在外的请求向量变为优先级在外，另查被确认的请求是否真的有效。
 
 ## 面积、深度与未知位
 
 [二态回放](../experiments/stage105/results.json)按实现保留 V、SV、字级与门级 RTLIL 的原始结果。下表只列 SV 经 Yosys `synth -flatten -noabc` 后的**组合单元数 / 最长组合级数**，不是 LUT 数或器件频率。每行只切换动态选择器，保留相同布局和其余逻辑。
 
-| 规模或调用 | [两级选字](../experiments/stage105/pick_2d.xdl) | [静态枚举](../experiments/stage105/explicit/pick_2d.xdl) | [位偏移与切片](../experiments/stage105/range/pick_2d.xdl) |
+| 规模或调用 | [两级选字](../experiments/stage105/pick_2d.xum) | [静态枚举](../experiments/stage105/explicit/pick_2d.xum) | [位偏移与切片](../experiments/stage105/range/pick_2d.xum) |
 | --- | ---: | ---: | ---: |
 | 1×1×1 | 5 / 2 | 5 / 2 | 5 / 2 |
 | 1×3×3 | 22 / 3 | 20 / 5 | 65 / 8 |
@@ -37,8 +37,8 @@
 
 | 改动 | 第一个偏差 |
 | --- | --- |
-| 读取未生成的列 C | `transpose.xdl:15:40`，`E_NAME` 指向 `lane[1][5]` |
-| 将运行时输入作为生成坐标 | `transpose.xdl:15:48`，`E_CONST` |
+| 读取未生成的列 C | `transpose.xum:15:40`，`E_NAME` 指向 `lane[1][5]` |
+| 将运行时输入作为生成坐标 | `transpose.xum:15:48`，`E_CONST` |
 | 非首行重复第零列 | 输入 8，`columns` 应为 12，实际 204522252 |
 | 忽略列的有效位 | 输入 6，(0,5) 被误报为有效零 |
 | 每列都取第一列 | 输入 65，`sums` 应为 3，实际 209715 |

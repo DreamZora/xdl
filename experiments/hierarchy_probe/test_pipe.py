@@ -12,17 +12,17 @@ from .loops import diagnostic, ring_rows
 
 class Interconnect(unittest.TestCase):
     def test_missing_forward_instance_is_a_failure(self):
-        refused = CompletedProcess([], 1, "", "Pipe.xdl:6:100: E_NAME: unreadable b.ready_in")
+        refused = CompletedProcess([], 1, "", "Pipe.xum:6:100: E_NAME: unreadable b.ready_in")
         with TemporaryDirectory() as tmp, patch.object(pipe, "invoke", return_value=refused):
             with self.assertRaisesRegex(ValueError, "E_NAME"):
-                pipe.order(Path(tmp), "xdl", "Pipe.xdl", "", SimpleNamespace())
+                pipe.order(Path(tmp), "xumi", "Pipe.xum", "", SimpleNamespace())
 
     def test_require_complete_loop_diagnostic(self):
-        witness = ("Loop.xdl:2:28: E_COMB_LOOP: Loop.left.q -> Loop.left.d (Pass.xdl:2:15) "
+        witness = ("Loop.xum:2:28: E_COMB_LOOP: Loop.left.q -> Loop.left.d (Pass.xum:2:15) "
                    "-> Loop.right.q -> Loop.right.d -> Loop.left.q")
         self.assertEqual(diagnostic(CompletedProcess([], 1, "", witness), "Loop"), witness)
-        for token in ("E_COMB_LOOP", "Loop.left.d", "Loop.right.q", "Loop.xdl:2:28",
-                      "Pass.xdl:2:15"):
+        for token in ("E_COMB_LOOP", "Loop.left.d", "Loop.right.q", "Loop.xum:2:28",
+                      "Pass.xum:2:15"):
             with self.subTest(token=token), self.assertRaises(ValueError):
                 diagnostic(CompletedProcess([], 1, "", witness.replace(token, "")), "Loop")
         for broken in (witness.rsplit(" -> ", 1)[0], witness.replace(

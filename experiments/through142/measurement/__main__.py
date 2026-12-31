@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 from experiments.iteration.standalone import RUNTIME, isolated_run
 from experiments.stage78lang.replay import call, require, word
-from experiments.stage91.widths.cost import run_xdl
+from experiments.stage91.widths.cost import run_xumi
 from experiments.stage92.delay import Case
 from experiments.stage92.delay.__main__ import hardware
 
@@ -58,12 +58,12 @@ def physical(work, compiler, version, width, vectors):
             expected = {k: word(row[key][k], w) if key in row else 'x' * w
                         for k, w in outputs.items()}
             rows.append((dict(clk=clk, **row['inputs']), expected))
-    case = Case(version, 'meter', (work/'meter.xdl').read_text(), inputs, outputs,
+    case = Case(version, 'meter', (work/'meter.xum').read_text(), inputs, outputs,
                 dict(W=width), rows, {}, notice=width == 5)
-    cmd = [compiler, 'meter.xdl', '--lib', 'correct.xdl', '--library-root', 'stdlib',
+    cmd = [compiler, 'meter.xum', '--lib', 'correct.xum', '--library-root', 'stdlib',
            '-P', f'W={width}']
     for fmt, mode in [('v', '-g2005'), ('sv', '-g2012')]:
-        (work/'design').write_text(run_xdl(work, *cmd, '--emit', fmt, notice=case.notice))
+        (work/'design').write_text(run_xumi(work, *cmd, '--emit', fmt, notice=case.notice))
         call(work, 'iverilog', mode, '-s', 'meter', '-tnull', 'design')
     return hardware(work, cmd, case)
 
@@ -77,13 +77,13 @@ def verify(compiler, library, static):
         for stage in ('before', 'after'):
             copytree(HERE/stage, work/stage)
             versions[stage] = {f'/project/{p.name}': p.read_text()
-                               for p in (work/stage).glob('*.xdl')}
+                               for p in (work/stage).glob('*.xum')}
         run = isolated_run(work, compiler, runtime=() if static else RUNTIME)
-        diff = json.loads(run('diff', 'before/meter.xdl', 'after/meter.xdl', '--json',
-                              '--library-root', 'stdlib', '--old', '--lib', 'before/correct.xdl',
-                              '--new', '--lib', 'after/correct.xdl'))
+        diff = json.loads(run('diff', 'before/meter.xum', 'after/meter.xum', '--json',
+                              '--library-root', 'stdlib', '--old', '--lib', 'before/correct.xum',
+                              '--new', '--lib', 'after/correct.xum'))
         require(any(c['path'] == 'meter.cal.bypass' for c in diff['changes']), diff)
-        base = dict(version=1, top='meter.xdl', libs=['correct.xdl'], library_roots=['stdlib'],
+        base = dict(version=1, top='meter.xum', libs=['correct.xum'], library_roots=['stdlib'],
                     emit=FORMATS, engine='orc' if static else 'interpreter')
         requests = []
         for stage, width in [('before', 4), ('after', 4), ('after', 5)]:
@@ -100,9 +100,9 @@ def verify(compiler, library, static):
             (work/Path(path).name).write_text(text)
         old, new, wide = requests
         bad = dict(new['overlays'])
-        bad['/project/meter.xdl'] = bad['/project/meter.xdl'].replace('capture, update,', 'capture, cfg,')
+        bad['/project/meter.xum'] = bad['/project/meter.xum'].replace('capture, update,', 'capture, cfg,')
         wrong = dict(new['overlays'])
-        wrong['/project/correct.xdl'] = wrong['/project/correct.xdl'].replace('bypass ? 0 : bias', 'bias')
+        wrong['/project/correct.xum'] = wrong['/project/correct.xum'].replace('bypass ? 0 : bias', 'bias')
         sequence = [old, new, dict(new, overlays=bad), new, wide, dict(new, overlays=wrong), new, old]
         replies = list(map(json.loads, run('--session-v1', data=jsonl(sequence).encode(), status=1).splitlines()))
         for i, (reply, req) in enumerate(zip(replies, sequence, strict=True)):
@@ -113,7 +113,7 @@ def verify(compiler, library, static):
                     require(diag['code'] == 'E_TYPE' and diag['instance'] == 'meter' and
                             'Reading' in diag['message'] and 'Header' in diag['message'], diag)
                     where = diag['primary']
-                    line = bad['/project/meter.xdl'].splitlines()[where['line'] - 1]
+                    line = bad['/project/meter.xum'].splitlines()[where['line'] - 1]
                     require(line[where['column'] - 1:where['end_column'] - 1] == 'cfg', where)
                 else:
                     event = diag['event']

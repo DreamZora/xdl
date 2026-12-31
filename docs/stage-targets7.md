@@ -4,10 +4,10 @@
 
 ## 试验和证据
 
-[PipeAdd](../experiments/targets7/PipeAdd.xdl) 显式设 W=4，以两级寄存器计算带进位的和。局部改动只把第 13 行的右操作数换成 `(right ^ 1)`。每次常驻或新进程均用 Rust V1 逐个检查 514 个事件，覆盖初始化、256 对输入和排空。每次交付都用独立的 [Icarus 检查器](../experiments/targets7/mapped.sv) 再对两份映射网表各查 256 个已知输出。单独的 ECP5 速度对照只映射和验证一次。
+[PipeAdd](../experiments/targets7/PipeAdd.xum) 显式设 W=4，以两级寄存器计算带进位的和。局部改动只把第 13 行的右操作数换成 `(right ^ 1)`。每次常驻或新进程均用 Rust V1 逐个检查 514 个事件，覆盖初始化、256 对输入和排空。每次交付都用独立的 [Icarus 检查器](../experiments/targets7/mapped.sv) 再对两份映射网表各查 256 个已知输出。单独的 ECP5 速度对照只映射和验证一次。
 
 - 沿用 [9a](stage-9a.md) 的三包解析和锁、[9b](stage-9b.md) 核对真实原语模型的做法、[10a](stage-10.md) 的独立算术路径集合及 [11](stage-11.md) 的 SDF 图复算。未调用 9b 的 PLL，本例没有派生钟。基线为 HX1K、SG13G2 典型角、10 ns。各行除注明的变化外均使用基线配置。按表内顺序实际连续提交，每轮从空缓存开始，每次与独立目录、独立进程的全量结果比对，交替安排两者先后。
-- [缓存](../experiments/targets7/run.py) 仅存在于当前 Python 进程的一轮内。键包括 RTL 内容、综合脚本、相应工具与包、器件和引脚、周期或 SDC、Liberty 摘要等依赖。每次重算产物摘要并回读。常驻会话每次重新跑事件。换周期重新绑定时序，只有初始、改逻辑和还原需要重建 XDL 定义。还原时可以找到相同 RTL 的旧后端产物。
+- [缓存](../experiments/targets7/run.py) 仅存在于当前 Python 进程的一轮内。键包括 RTL 内容、综合脚本、相应工具与包、器件和引脚、周期或 SDC、Liberty 摘要等依赖。每次重算产物摘要并回读。常驻会话每次重新跑事件。换周期重新绑定时序，只有初始、改逻辑和还原需要重建 Xumi 定义。还原时可以找到相同 RTL 的旧后端产物。
 - 保留[逐轮纳秒数据](../experiments/targets7/evidence/samples.json)、[主矩阵原始报告](../experiments/targets7/evidence/evidence.json.gz)和[速度对照](../experiments/targets7/evidence/speed.json.gz)。压缩 JSON 中含工具摘要、锁、Verilog、netmap、SDC、OpenSTA 日志、物理 JSON、SDF 与关键路径。15 份主矩阵原始时序结果按键去重，复测时逐次比较原文或完整 JSON。综合网表保留摘要、单元计数和大小，行为复核需重新运行工具。离线测试拒绝旧角、旧目标、旧周期、旧逻辑、坏摘要、错误速度级、缺失端点和单边建立检查。
 
 ## 实际覆盖和裕量
@@ -52,12 +52,12 @@ ECP5 单独从固定网表计到布线路径核对，切至 8 级时 451 / 583 �
 
 ## 复测与边界
 
-从仓库根目录执行。前两条仅用 Python 3.11+ 标准库。完整复跑另需 [10a 工具和三个库](stage-10.md)、[11 的 iCE40 工具](stage-11.md) 和 nextpnr-ecp5 0.9-3 及其 25k chipdb。解包安装时另设置 `XDL_ECP_ROOT` 为含 bin 和 share 的 usr 目录，将其 bin 加入 PATH。该次实测使用本地 target/r8-tools/usr。9a、9b、10、11 的原有 34 项离线检查均通过。
+从仓库根目录执行。前两条仅用 Python 3.11+ 标准库。完整复跑另需 [10a 工具和三个库](stage-10.md)、[11 的 iCE40 工具](stage-11.md) 和 nextpnr-ecp5 0.9-3 及其 25k chipdb。解包安装时另设置 `XUMI_ECP_ROOT` 为含 bin 和 share 的 usr 目录，将其 bin 加入 PATH。该次实测使用本地 target/r8-tools/usr。9a、9b、10、11 的原有 34 项离线检查均通过。
 
 ```sh
 python3 -m unittest discover -s experiments/targets7 -t .
 python3 -m experiments.targets7 --check
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 python3 -m experiments.targets7 --libs "$libs" --out target/targets7
 python3 -m experiments.targets7 --check target/targets7
 ```

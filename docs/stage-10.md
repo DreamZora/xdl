@@ -1,4 +1,4 @@
-# 第十阶段　从 XDL 源文件到 STA
+# 第十阶段　从 Xumi 源文件到 STA
 
 ## 先验合同
 
@@ -6,10 +6,10 @@
 
 ### 10a　SDC 和 OpenSTA
 
-1. 先跑[五例漏检对照](../experiments/sta_probe/README.md)与[三个 SG13G2 角](../experiments/sta_probe/ihp/README.md)，核实本地工具版本、库内容和已知反例。后续两条路径独立从 XDL 出发。
+1. 先跑[五例漏检对照](../experiments/sta_probe/README.md)与[三个 SG13G2 角](../experiments/sta_probe/ihp/README.md)，核实本地工具版本、库内容和已知反例。后续两条路径独立从 Xumi 出发。
 2. 顶层 `PipeAdd` 将 4 位 `lhs`、`rhs` 各自采入寄存器，由 5 位寄存器保存带进位的无符号和并输出 `sum`。只有上升沿主钟 `clk`，不含异步控制、复位和获准例外。用 Yosys 与 ABC 映射至 SG13G2 典型角库。保留映射网表、逻辑位和实际引脚的对应关系。按位检查 13 个时序单元，独立检查加法功能。
 3. 预期路径由算术关系给出。每个输入位至对应输入寄存器共 8 对，每个结果寄存器至同位输出共 5 对。每个操作数的第 i 位影响第 i 至第 4 位结果，两个操作数共 28 对寄存器间路径。每角逐对查最小、最大各一次，共 82 项，起止均参考同一上升沿。另查实际时钟、周期、波形与端点集合。覆盖按源和终点配对，不能用约束中选到的对象反推预期。
-4. 同一份映射网表在快、典型、慢三角各自独立分析。先用 10 ns 周期，再仅收紧至 1 ns，要求至少一个角的寄存器间最大检查从满足变为违例。两次保留相同 I/O 预算、负载与转换时间。最差路径要能回到 XDL 状态、位、源行和时钟声明。报告保留原文、工具与输入摘要、阶段、单位和角。分析为 L2、理想时钟，未提取布线寄生。
+4. 同一份映射网表在快、典型、慢三角各自独立分析。先用 10 ns 周期，再仅收紧至 1 ns，要求至少一个角的寄存器间最大检查从满足变为违例。两次保留相同 I/O 预算、负载与转换时间。最差路径要能回到 Xumi 状态、位、源行和时钟声明。报告保留原文、工具与输入摘要、阶段、单位和角。分析为 L2、理想时钟，未提取布线寄生。
 5. 以宽松周期做两个独立负例。省略 `sum[4]` 的 I/O 预算，另在完整约束上误切一个低位至进位寄存器的源终点对。前者漏一个输出的两项检查，后者保留所有端点且漏该对两项。工具成功、其余裕量为正仍须报告覆盖缺失。还要拒绝过期或缺项报告、换错库与未支持的时钟沿。不同目标和约束变更不得复用旧证据。
 
 ### 10b　XDC
@@ -18,7 +18,7 @@
 
 ## 实测结果
 
-**10a 通过。10b 已交付 XDC 文本及参数核对，Vivado 生效范围未核实。** [工程](../examples/stage10/xdl.toml)用 [9a 包解析器](../experiments/project_manifest/targets.py)锁定器件、寄存器原语和工具。Liberty 另按[三份原始摘要](../experiments/sta_probe/ihp/check.py)逐个核对。[源码](../examples/stage10/PipeAdd.xdl)无复位，专用入口以 `--events` 检查六次事件，前三次期望未知值。通用清单入口采用的 `--sim` 需要同步复位，因此这里仅复用它的声明快照。XDL 编译和映射复核均在空 `PATH` 下调用 Rust 二进制。
+**10a 通过。10b 已交付 XDC 文本及参数核对，Vivado 生效范围未核实。** [工程](../examples/stage10/xumi.toml)用 [9a 包解析器](../experiments/project_manifest/targets.py)锁定器件、寄存器原语和工具。Liberty 另按[三份原始摘要](../experiments/sta_probe/ihp/check.py)逐个核对。[源码](../examples/stage10/PipeAdd.xum)无复位，专用入口以 `--events` 检查六次事件，前三次期望未知值。通用清单入口采用的 `--sim` 需要同步复位，因此这里仅复用它的声明快照。Xumi 编译和映射复核均在空 `PATH` 下调用 Rust 二进制。
 
 ### 从仓库根复测
 
@@ -27,8 +27,8 @@
 ```sh
 cargo build --locked --release
 python3 -m unittest discover -s experiments/stage10 -t .
-python3 -m experiments.stage10 --compiler target/release/xdl --libs "$libs" --compare
-python3 -m experiments.stage10.xdc --compiler target/release/xdl --compare
+python3 -m experiments.stage10 --compiler target/release/xumi --libs "$libs" --compare
+python3 -m experiments.stage10.xdc --compiler target/release/xumi --compare
 ```
 
 每次在 `target/stage10/` 新建独立目录。10a 的 `project/{v,rtlil}/` 有实际综合脚本、网表、各角的 SDC、Tcl 和完整日志。重跑某一场景可在该目录内执行 `sta -no_init -no_splash -exit slow_1p08V_125C-tight.tcl`。去掉 `--compare` 仍校验全部合同和故障。加上后另比[原始归档](../experiments/stage10/evidence/report.json)，允许 Rust 二进制自身摘要不同，仍比较其产物、输入、模型、工具、路径和报告摘要。10b 有独立[文本记录](../experiments/stage10/xdc_evidence/report.json)。
@@ -45,7 +45,7 @@ python3 -m experiments.stage10.xdc --compiler target/release/xdl --compare
 | 典型 | +0.164045 | +9.073384 | +0.164045 | +0.073383 | 0 |
 | 慢 | +0.187212 | +8.533904 | +0.187212 | −0.466097 | 16 |
 
-两档三角的每次正常运行均取得 82/82 项。最差路径从 [left 的第 0 位](../examples/stage10/PipeAdd.xdl#L8)发出，经[加法](../examples/stage10/PipeAdd.xdl#L13)到达 [total 的第 4 位](../examples/stage10/PipeAdd.xdl#L10)，时钟取自 [p1.xdlt](../examples/stage10/p1.xdlt)。慢角数据在 1.229930 ns 到达，建立时间要求 0.236167 ns，截止时间为 0.763833 ns。Verilog 对应 [g33/Q → g32/D](../experiments/stage10/evidence/v/slow_1p08V_125C-tight.txt)，直接输出对应 [g32/Q → g44/D](../experiments/stage10/evidence/rtlil/slow_1p08V_125C-tight.txt)。[位映射](../experiments/stage10/evidence/rtlil/mapping.json)按 Q 接线匹配，不能跨网表沿用枚举名。
+两档三角的每次正常运行均取得 82/82 项。最差路径从 [left 的第 0 位](../examples/stage10/PipeAdd.xum#L8)发出，经[加法](../examples/stage10/PipeAdd.xum#L13)到达 [total 的第 4 位](../examples/stage10/PipeAdd.xum#L10)，时钟取自 [p1.xumt](../examples/stage10/p1.xumt)。慢角数据在 1.229930 ns 到达，建立时间要求 0.236167 ns，截止时间为 0.763833 ns。Verilog 对应 [g33/Q → g32/D](../experiments/stage10/evidence/v/slow_1p08V_125C-tight.txt)，直接输出对应 [g32/Q → g44/D](../experiments/stage10/evidence/rtlil/slow_1p08V_125C-tight.txt)。[位映射](../experiments/stage10/evidence/rtlil/mapping.json)按 Q 接线匹配，不能跨网表沿用枚举名。
 
 [检查器](../experiments/stage10/analyze.py)分别查时钟、上升沿寄存器集合、起止引脚、路径类型、参考边沿、输入到达和输出要求。对每对取最差 min 和 max，详见 [Verilog](../experiments/stage10/evidence/v/slack_ns.tsv) 和 [RTLIL](../experiments/stage10/evidence/rtlil/slack_ns.tsv)。未枚举同一对的每条内部逻辑支路，也未覆盖寄生提取、传播时钟或物理签核。16 是源终点对数，不代表 16 个不同终点。
 

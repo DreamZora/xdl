@@ -19,7 +19,7 @@ PACKAGE = Path("extensions/ihp/sg13g2_v131")
 
 
 def command(args, task, package=PACKAGE, lock=HERE/"sg13g2.lock"):
-    return [sys.executable, "-m", "xdl_tools", "extensions", "--extension", package, "--locked", lock,
+    return [sys.executable, "-m", "xumi_tools", "extensions", "--extension", package, "--locked", lock,
             "--run", "ihp.sg13g2:"+task, "--", "--compiler", args.compiler, "--liberty", args.liberty]
 
 
@@ -42,8 +42,8 @@ def check_pins(folder, record):
 
 
 def check_view(name, view, pairs, base):
-    waivers = {("link.req[0]", "link.xdl$arrived$meta[0]"),
-               ("link.ack[0]", "link.xdl$confirmed$meta[0]")} if name == "reviewed" else set()
+    waivers = {("link.req[0]", "link.xumi$arrived$meta[0]"),
+               ("link.ack[0]", "link.xumi$confirmed$meta[0]")} if name == "reviewed" else set()
     expected = {(a, b, mode) for a, b in pairs for mode in ("min", "max")}
     require(view["expected"] == len(view["points"]) == len(expected)
             and view["observed"] == 124-2*len(waivers) and view["waived"] == 2*len(waivers)
@@ -113,14 +113,14 @@ def meters(args):
 
 def additional_tasks(args):
     """Exercise every consumer of the shared readback rules, including equal min/max."""
-    tasks = {"single": ("timing", ["examples/stage10/PipeAdd.xdl", "--timing", "examples/stage10/p10.xdlt",
-                                   "--timing", "examples/stage10/ports.xdlt"], 82),
-             "generated": ("clockpaths", ["examples/clocks/level.xdl", "--timing",
-                                          "experiments/stage24/generated.xdlt", "--relation",
+    tasks = {"single": ("timing", ["examples/stage10/PipeAdd.xum", "--timing", "examples/stage10/p10.xumt",
+                                   "--timing", "examples/stage10/ports.xumt"], 82),
+             "generated": ("clockpaths", ["examples/clocks/level.xum", "--timing",
+                                          "experiments/stage24/generated.xumt", "--relation",
                                           "experiments/stage24/generated.toml",
                                           *(x for c in CORNERS for x in ("--corner", c))], 4)}
-    same = args.out/"equal.xdlt"
-    same.write_text(Path("examples/stage10/ports.xdlt").read_text().replace("max 0.2ns", "max 0.1ns"))
+    same = args.out/"equal.xumt"
+    same.write_text(Path("examples/stage10/ports.xumt").read_text().replace("max 0.2ns", "max 0.1ns"))
     tasks["equal"] = ("timing", [*tasks["single"][1][:-1], same], 82)
     totals = {}
     for name, (task, files, count) in tasks.items():
@@ -140,7 +140,7 @@ def constants(args):
         for relation in ("related", "reviewed"):
             key = f"mode{mode}-{relation}"
             folder = args.out/key
-            invoke([*command(args, "dual"), SOURCE, "-P", f"MODE={mode}", "--timing", BASE/"budgets.xdlt",
+            invoke([*command(args, "dual"), SOURCE, "-P", f"MODE={mode}", "--timing", BASE/"budgets.xumt",
                     "--relation", BASE/f"{relation}.toml", "--out", folder])
             data = load(folder/"report.json")
             inventory = data["endpoint_inventory"]

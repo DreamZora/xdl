@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import tarfile
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage72 import encode
 from ..stage74 import digest
 from ..stage88generate.build import BUILD, FLAGS, REV, binary, compile_tree, source

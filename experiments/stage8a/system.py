@@ -38,7 +38,7 @@ def mutate(work, case, filename, before, after):
     """Use a private source copy. Leave the signed inputs and valid exports intact."""
     folder = work / filename
     folder.mkdir()
-    for path in case.folder.glob("*.xdl"):
+    for path in case.folder.glob("*.xum"):
         (folder / path.name).write_bytes(path.read_bytes())
     path = folder / filename
     original = path.read_text()
@@ -48,7 +48,7 @@ def mutate(work, case, filename, before, after):
 
 
 def corrupt_sources(work, compiler, case, targets):
-    bad, record = mutate(work, case, "Mcu.xdl", "i2c.i2c_irq, spi.spi_irq", "spi.spi_irq, i2c.i2c_irq")
+    bad, record = mutate(work, case, "Mcu.xum", "i2c.i2c_irq, spi.spi_irq", "spi.spi_irq, i2c.i2c_irq")
     expected = "Mcu.controller.sources[2] expected spi.spi_irq"
     for target in targets:
         try:

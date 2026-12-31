@@ -37,22 +37,22 @@ class VerilogTests(unittest.TestCase):
         sources = {
             "leaf": "module Leaf(in arg: uint[8], out add: uint[8]) { drive add = arg }",
             "top": """module Top(in a: uint[8], out y: uint[8]) {
-                inst xdl = Leaf(arg = a +% 1)
-                drive y = xdl.add
+                inst xumi = Leaf(arg = a +% 1)
+                drive y = xumi.add
             }""",
         }
         rtl = Project().build(sources, "Top").rtl(target="v")
-        self.assertIn("wire [7:0] xdl$add;", rtl)
-        self.assertIn("wire [7:0] xdl$arg$add = ", rtl)
-        self.assertIn(".arg(xdl$arg$add), .add(xdl$add)", rtl)
+        self.assertIn("wire [7:0] xumi$add;", rtl)
+        self.assertIn("wire [7:0] xumi$arg$add = ", rtl)
+        self.assertIn(".arg(xumi$arg$add), .add(xumi$add)", rtl)
 
     def test_memory_and_channel_operands_have_roles(self):
-        ram = (ROOT / "examples/storage/ram.xdl").read_text()
+        ram = (ROOT / "examples/storage/ram.xum").read_text()
         ram = ram.replace("write cells(waddr, wdata", "write cells(waddr +% 1, wdata -% 1")
         v = emit(compile_source(ram), target="v")
         self.assertIn("cells$waddr$add =", v)
         self.assertIn("cells$wdata$sub =", v)
-        fifo = (ROOT / "examples/storage/async_fifo.xdl").read_text()
+        fifo = (ROOT / "examples/storage/async_fifo.xum").read_text()
         fifo = fifo.replace("send link(valid_in, data_in)", "send link(valid_in, data_in +% 1)")
         self.assertIn("link$payload$add =", emit(compile_source(fifo), target="v"))
 
@@ -60,16 +60,16 @@ class VerilogTests(unittest.TestCase):
         def example(path):
             return compile_source((ROOT / "examples" / path).read_text())
 
-        ram = example("storage/ram.xdl")
+        ram = example("storage/ram.xum")
         rtl = emit(ram, target="v")
         self.assertNotIn("for (integer", rtl)
-        self.assertIn("integer xdl$cells$ram$i;", rtl)
+        self.assertIn("integer xumi$cells$ram$i;", rtl)
         self.assertIn("for (integer", emit(ram))
         for mode in ("high", "low"):
-            latch = example(f"clocks/{mode}.xdl")
+            latch = example(f"clocks/{mode}.xum")
             self.assertIn("always @* begin", emit(latch, target="v"))
             self.assertIn("always_latch begin", emit(latch))
-        dual = example("clocks/both.xdl")
+        dual = example("clocks/both.xum")
         with self.assertRaisesRegex(ValueError, "E_TARGET"):
             emit(dual, target="v")
         self.assertIn("posedge clk or negedge clk", emit(dual, target="v", simulation=True))

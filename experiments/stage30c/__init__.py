@@ -17,7 +17,7 @@ def source(name, width):
     if name == "tree":
         return generate(width)
     directory = {"original": V1/"stdlib/std", "prefix": HERE.parent/"stage30b/prefix"}[name]
-    return (directory/"XFirstOne.xdl").read_text()
+    return (directory/"XFirstOne.xum").read_text()
 
 
 def pairs(width):

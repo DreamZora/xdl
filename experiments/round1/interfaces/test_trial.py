@@ -6,11 +6,11 @@ import unittest
 
 from ...baselines import fixed, rle, runner
 from ...mcu import generate, replay, wiring
-from .trial import ROOT, expand, lower, route, streams
+from .trial import HISTORY, ROOT, expand, lower, route, streams
 
 SAMPLES = json.loads(Path(__file__).with_name("samples.json").read_text())
 
-COMPILER = ROOT / "target/release/xdl"
+COMPILER = ROOT / "target/release/xumi"
 
 
 class Projects(unittest.TestCase):
@@ -64,7 +64,7 @@ class Projects(unittest.TestCase):
         ):
             with self.subTest(pins=pins), TemporaryDirectory() as tmp:
                 work = Path(tmp)
-                cmd = runner.project(work, COMPILER, spec)
+                cmd = runner.project(work, COMPILER, spec, source_root=HISTORY)
                 case = route(spec)
                 path = work / "vectors.jsonl"
                 path.write_text(runner.vectors_text(case))

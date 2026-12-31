@@ -6,8 +6,8 @@ from pathlib import Path
 import subprocess
 from time import perf_counter_ns
 
-from xdl_tools.coverage import require
-from xdl_tools.project.manifest import digest
+from xumi_tools.coverage import require
+from xumi_tools.project.manifest import digest
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]

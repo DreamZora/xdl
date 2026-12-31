@@ -106,10 +106,10 @@ def alarm_bins(frame):
 
 
 CASES = {
-    "Adder": Case("examples/adder/next.xdl", "cin ? wide +% 1 : wide", "wide",
+    "Adder": Case("examples/adder/next.xum", "cin ? wide +% 1 : wide", "wide",
                   add, check_add, add_bins),
-    "Elastic": Case("examples/elastic/next.xdl", "(ready & valid_in) ?", "valid_in ?",
+    "Elastic": Case("examples/elastic/next.xum", "(ready & valid_in) ?", "valid_in ?",
                     elastic, check_elastic, elastic_bins),
-    "AlarmPanel": Case("examples/imports/AlarmPanel.xdl", "ack = ack_power", "ack = ack_thermal",
+    "AlarmPanel": Case("examples/imports/AlarmPanel.xum", "ack = ack_power", "ack = ack_thermal",
                        alarm, check_alarm, alarm_bins),
 }

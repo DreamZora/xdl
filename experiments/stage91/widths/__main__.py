@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from experiments.evidence_output import new_report, save_report
 
 ROOT = Path(__file__).resolve().parents[3]
-SOURCE = Path(__file__).with_name("Limit.xdl")
+SOURCE = Path(__file__).with_name("Limit.xum")
 REPORT = SOURCE.with_name("proofs.json")
 POINTS = [(w, n) for w in range(1, 14) for n in range(1, w + 1)] + [
     (16, 8), (26, 8), (27, 8), (32, 16), (64, 1), (64, 32), (65, 64),
@@ -84,7 +84,7 @@ def run(compiler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     parser.add_argument("--write", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     report = run(args.compiler.resolve())

@@ -6,7 +6,7 @@ import re
 from shutil import copyfile
 import subprocess
 
-from xdl_tools.iceio import MODEL, MODES, PIN, digest, simulate
+from xumi_tools.iceio import MODEL, MODES, PIN, digest, simulate
 from ..stage36a.oracle import require
 from ..stage52ram import hash_text
 from . import COLD, HERE

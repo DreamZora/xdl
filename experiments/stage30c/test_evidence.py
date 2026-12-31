@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 
-from xdl_tools.timing import LIBRARIES, REGISTER, TYPICAL, opensta
+from xumi_tools.timing import LIBRARIES, REGISTER, TYPICAL, opensta
 from . import FORMATS, HERE, IMPLEMENTATIONS, WIDTHS, oracle, pairs, source, vectors
 from .__main__ import compare_setup
 from .measure import GENERIC, MAPPING, READ
@@ -29,7 +29,7 @@ class Evidence(unittest.TestCase):
         self.assertEqual(self.data["format"], "xdl-stage30c-v1")
         self.assertEqual(len(self.data["rows"]), 12)
         self.assertEqual(set(self.main), set(product(IMPLEMENTATIONS, WIDTHS, FORMATS)))
-        self.assertEqual(self.data["tools"]["xdl"]["sha256"],
+        self.assertEqual(self.data["tools"]["xumi"]["sha256"],
                          "5315edc05682046c7e0fa53432965024610356db9756113dd5bdf9e88c9e3bdb")
         for (name, width, fmt), row in self.main.items():
             files = row["sha256"]

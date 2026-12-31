@@ -22,7 +22,7 @@ def equal(actual, expected, where):
 
 
 def files(case, variant):
-    top = case.name + ".xdl"
+    top = case.name + ".xum"
     folder = HERE / "grouped" if variant == "grouped" else HERE
     if variant in ("external", "manual"):
         text = sources(case.name, case.params, manual=variant == "manual")
@@ -31,9 +31,9 @@ def files(case, variant):
         text = {top: (folder / top).read_text()}
         params = case.params
     if case.domains:
-        leaf = (HERE / "priority" / (variant + ".xdl")
-                if variant in ("direct", "function") else folder / "slot.xdl")
-        text["slot.xdl"] = leaf.read_text()
+        leaf = (HERE / "priority" / (variant + ".xum")
+                if variant in ("direct", "function") else folder / "slot.xum")
+        text["slot.xum"] = leaf.read_text()
     return text, dict(version=1, top=top, params=params, libs=list(text)[1:])
 
 
@@ -154,6 +154,6 @@ def suite(compiler, quick):
             variants.extend(["direct", "function", "grouped"])
         item = report[case.key] = dict(samples=len(case.vectors), traffic=counts, designs={})
         for variant in variants:
-            with TemporaryDirectory(prefix="xdl-96-") as tmp:
+            with TemporaryDirectory(prefix="xumi-96-") as tmp:
                 item["designs"][variant] = replay(Path(tmp), compiler, case, variant, quick)
     return report

@@ -29,7 +29,7 @@ def measure(work, compiler, quick, orc):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    p.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     p.add_argument("--quick", action="store_true", help="skip compiler fault injections")
     p.add_argument("--orc", type=Path)
     p.add_argument("--export", type=Path)

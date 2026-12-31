@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.project import digest, encoded, resolve
+from xumi_tools.project import digest, encoded, resolve
 
 from . import BURST, EMPTY, HERE, reference, schedule
 from .project import generate
@@ -67,9 +67,9 @@ class Transactions(unittest.TestCase):
                 self.assertEqual(project.params, {"L": lag})
                 self.assertIn(f"where L == {lag}", project.source.read_text())
                 self.assertEqual(project.source.read_text().split(" {\n", 1)[1],
-                                 (HERE/"Dispatch.xdl").read_text().split(" {\n", 1)[1])
+                                 (HERE/"Dispatch.xum").read_text().split(" {\n", 1)[1])
                 self.assertEqual(digest(project.dependencies["probe"].source),
-                                 records[f"{lag}-normal"]["files"]["Probe.xdl"])
+                                 records[f"{lag}-normal"]["files"]["Probe.xum"])
                 events = [json.loads(line) for line in project.tests["latency"].read_text().splitlines()]
                 expected, _ = self.cases[lag]
                 self.assertEqual([e["expect"] for e in events], expected[:144])

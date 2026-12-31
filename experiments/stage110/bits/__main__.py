@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 from ...stage78lang.replay import bench, interpreter, require, word
 from ...stage92.mask.replay import FORMATS, gate_cost, simulate
-from ...stage97.components import LIB as FIXED, compile_xdl
+from ...stage97.components import LIB as FIXED, compile_xumi
 
 HERE = Path(__file__).resolve().parent
 GENERATED = HERE / "lib"
@@ -83,10 +83,10 @@ def component_costs(work, exe, root, w):
         lines = [f"import {key}.coding", "module top(" + ", ".join(fields) + ") {",
                  f"    inst test = coding.{component}[{param} = {w}]({pin} = {pin})"]
         lines.extend(f"    drive {p} = test.{p}" for p in pins)
-        (work / "top.xdl").write_text("\n".join(lines) + "\n}\n")
-        cmd = [exe, "top.xdl", "--library-root", root]
+        (work / "top.xum").write_text("\n".join(lines) + "\n}\n")
+        cmd = [exe, "top.xum", "--library-root", root]
         if root == FIXED and w > 64:
-            compile_xdl(work, *cmd, "--emit", "sv", error="E_CONSTRAINT")
+            compile_xumi(work, *cmd, "--emit", "sv", error="E_CONSTRAINT")
             result[component] = "E_CONSTRAINT"
         else:
             result[component], _ = gate_cost(work, cmd, "top", "sv", {pin: w}, pins)
@@ -95,17 +95,17 @@ def component_costs(work, exe, root, w):
 
 def run(work, exe, width, rows, pins, root):
     name = "lane_audit"
-    src = (HERE / "lane_audit.xdl").read_text()
+    src = (HERE / "lane_audit.xum").read_text()
     if root == FIXED:
         src = src.replace("counts.coding", "trial.coding")
-    (work / "lane_audit.xdl").write_text(src)
+    (work / "lane_audit.xum").write_text(src)
     flags = ["--library-root", root, "-P", f"W={width}"]
-    cmd = [exe, "lane_audit.xdl", *flags]
+    cmd = [exe, "lane_audit.xum", *flags]
     separate = component_costs(work, exe, root, width)
     if root == FIXED and width > 64:
-        err = compile_xdl(work, *cmd, "--emit", "sv", error="E_CONSTRAINT")
+        err = compile_xumi(work, *cmd, "--emit", "sv", error="E_CONSTRAINT")
         return {"component_sv": separate, "rejected": err.splitlines()[0].split("E_CONSTRAINT:")[-1].strip()}
-    cold = [exe, HERE / "cold.xdl", "--lib", "lane_audit.xdl", *flags]
+    cold = [exe, HERE / "cold.xum", "--lib", "lane_audit.xum", *flags]
     events = []
     for bits, expected in rows:
         value = int(bits.replace("x", "0"), 2)

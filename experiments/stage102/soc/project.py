@@ -17,7 +17,7 @@ GROUPS = {
     "devices": ("BoardIo",),
     "link": ("UartTx", "Fifo2"),
 }
-ROOTS = ["station.xdl"] + [arg for lib in GROUPS for arg in ("--library-root", f"packages/{lib}")]
+ROOTS = ["station.xum"] + [arg for lib in GROUPS for arg in ("--library-root", f"packages/{lib}")]
 ARGS = ROOTS + ["--image", "CODE=code.hex", "--image", "DATA=data.hex"]
 OWNER = {name: lib for lib, members in GROUPS.items() for name in members}
 DMA = {"d_" + name: width for name, width in (MASTER | SLAVE).items()}
@@ -75,7 +75,7 @@ def materialize(work, mode, rom, *, debug):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         generate.materialize(root, mode=mode, div=24, debug=debug)
-        members = {f.stem: f.read_text() for f in root.glob("*.xdl")}
+        members = {f.stem: f.read_text() for f in root.glob("*.xum")}
         (work/"data.hex").write_bytes((root/"data.hex").read_bytes())
     (work/"code.hex").write_text(image_text(rom))
     top = members.pop(generate.TOP)
@@ -83,7 +83,7 @@ def materialize(work, mode, rom, *, debug):
         top = edit(top, "    in gpio_i:", generate.ports(DMA, " @sys") + ",\n    in gpio_i:")
         drives = "".join(f"        drive {k} = machine.{k}\n" for k in DMA)
         top = edit(top, "        drive gpio_o =", drives + "        drive gpio_o =")
-    (work/"station.xdl").write_text(rewrite(generate.TOP, top))
+    (work/"station.xum").write_text(rewrite(generate.TOP, top))
     for lib, names in GROUPS.items():
         libs = work/"packages"/lib/"soc"
         (libs/lib).mkdir(parents=True)
@@ -93,10 +93,10 @@ def materialize(work, mode, rom, *, debug):
             if source is None and mode == "off" and original in ("WordCache", "CacheLine"):
                 continue
             name = snake(original)
-            file = f"{lib}/{name}.xdl"
+            file = f"{lib}/{name}.xum"
             (libs/file).write_text(rewrite(original, source))
             visibility = "export" if original == names[0] else "private"
             index.append(f'    {visibility} {name} from "{file}"')
-        (libs/f"{lib}.xdl").write_text("\n".join(index) + "\n}\n")
+        (libs/f"{lib}.xum").write_text("\n".join(index) + "\n}\n")
     if members:
         raise ValueError(f"unassigned modules {list(members)}")

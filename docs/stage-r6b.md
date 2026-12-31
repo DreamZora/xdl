@@ -1,6 +1,6 @@
 # R6b　RV32 两级流水核
 
-**R6c 选用 [PipeCore32](../examples/rv32/PipeCore32.xdl) 和原 AXI4-Lite 控制通路，保留 [IrqCore32](../examples/rv32/IrqCore32.xdl) 做对照。** 六组整机在各自相同的主干和固件下，每拍提交数提高 20.3%～38.1%。代价是更多 ROM 访问和更长的组合路径。五份本地固件在每笔应答额外等待 22 拍时已经出现负收益。DMA 争用时需要重新测量。
+**R6c 选用 [PipeCore32](../examples/rv32/PipeCore32.xum) 和原 AXI4-Lite 控制通路，保留 [IrqCore32](../examples/rv32/IrqCore32.xum) 做对照。** 六组整机在各自相同的主干和固件下，每拍提交数提高 20.3%～38.1%。代价是更多 ROM 访问和更长的组合路径。五份本地固件在每笔应答额外等待 22 拍时已经出现负收益。DMA 争用时需要重新测量。
 
 ## R6b.1　如何认定一条指令真的执行了
 
@@ -65,9 +65,9 @@
 
 ```sh
 python3 -m unittest discover -s experiments/r6b -t .
-cargo build --locked --release --bin xdl
-cargo build --locked --release --bin xdl --features llvm-orc --target-dir target/8b-orc
-jit=target/8b-orc/release/xdl
+cargo build --locked --release --bin xumi
+cargo build --locked --release --bin xumi --features llvm-orc --target-dir target/8b-orc
+jit=target/8b-orc/release/xumi
 python3 -m experiments.r6b.baseline --orc "$jit"
 python3 -m experiments.r6b.local --orc "$jit" --jobs 3
 python3 -m experiments.r6b.isa --orc "$jit"
@@ -75,6 +75,6 @@ python3 -m experiments.r6b.traps --orc "$jit"
 python3 -m experiments.r6b.traps.phase
 python3 -m experiments.r6b --orc "$jit" --json target/r6b.json
 python3 -m experiments.r6b.hardware --jobs 4 --json target/r6b-hw.json
-python3 -m experiments.r6b.hardware --check target/r6b-hw.json --compiler target/release/xdl
+python3 -m experiments.r6b.hardware --check target/r6b-hw.json --compiler target/release/xumi
 python3 -m experiments.r6b.edits --json target/r6b-edits.json
 ```

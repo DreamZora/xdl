@@ -5,7 +5,7 @@ from struct import pack_into, unpack_from
 from ...interconnect.generate import instance, ports
 from ...mcu import replay
 from ...n4a import layout
-from ...r7 import DEVICE, GRAPH, HOST, SOURCES
+from ...r7 import ARCHIVED_SOURCES, DEVICE, GRAPH, HOST
 from ...r7.generate import _jump
 from ...stage5.runner import edit
 from ...stage7d.measure import digest
@@ -43,7 +43,7 @@ def initial():
 
 def cached_source():
     """Use page bits 10:4 within each job. Reserve exit, scratch and out-of-page traffic."""
-    source = (ROOT/SOURCES[0]).read_text()
+    source = (ROOT/ARCHIVED_SOURCES[0]).read_text()
     old = source[source.index("        // The last data line"):source.index("        let cached =")]
     return edit(source, old, """        let page = slice(addr, 10, 4)
         let shared = (!(page < 4) & (page < 25)) | (!(page < 32) & (page < 76))
@@ -81,7 +81,7 @@ def prepare(work, mode, profile):
     design, graph, _ = generate.materialize(work, profile)
     (work/f"{generate.TOP}.xdl").write_text(top(mode))
     (work/"WordCache.xdl").write_text(cached_source())
-    (work/"CacheLine.xdl").write_bytes((ROOT/SOURCES[1]).read_bytes())
+    (work/"CacheLine.xdl").write_bytes((ROOT/ARCHIVED_SOURCES[1]).read_bytes())
     graph[generate.TOP]["cache"] = "WordCache"
     graph.update(GRAPH)
     design.outputs = design.outputs | LOWER

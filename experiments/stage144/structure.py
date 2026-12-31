@@ -35,7 +35,7 @@ def exercise_probes(exe, work, n, chain):
                 row[phase][selected[1]] = (total & changed) | (prev & ~changed)
     args = [opt for name in selected for opt in ('--probe', name)]
     for engine in ('interpreter', 'orc'):
-        actual = subprocess.check_output([exe, 'Trial.xdl', '-P', f'N={n}', '--sim', '-',
+        actual = subprocess.check_output([exe, 'Trial.xum', '-P', f'N={n}', '--sim', '-',
                                           '--engine', engine, *args], input=lines(records),
                                          cwd=work, timeout=60)
         require(actual == complete(observations(records), engine, 'sim'), (n, engine, selected))
@@ -43,8 +43,8 @@ def exercise_probes(exe, work, n, chain):
 
 
 def structure(work, exe, n, arm, text):
-    (work / 'Trial.xdl').write_text(text)
-    cmd = [exe, 'Trial.xdl', '-P', f'N={n}']
+    (work / 'Trial.xum').write_text(text)
+    cmd = [exe, 'Trial.xum', '-P', f'N={n}']
     for fmt in ('map', 'ir', 'sv', 'v'):
         subprocess.run([*cmd, '--emit', fmt, '-o', 'trial.' + fmt],
                        cwd=work, check=True, timeout=30)
@@ -68,7 +68,7 @@ def structure(work, exe, n, arm, text):
             wire = src[span['line'] - 1]
             require(wire[span['column'] - 1:span['end_column'] - 1] == span['name'] == name,
                     (name, fmt, span))
-            require(f"xdl:{where['line']}:{where['column']}" in wire, (name, wire))
+            require(f"xumi:{where['line']}:{where['column']}" in wire, (name, wire))
     temporary = [s['width'] for s in signals.values() if s['role'] == 'wire']
     regs = sum(s['width'] for s in signals.values() if s['role'] == 'register')
     require(regs == 8 * n + 1, (arm, n, regs))
@@ -89,9 +89,9 @@ def structure(work, exe, n, arm, text):
 def negative(work, exe, n, text):
     # Equivalent type, wrong hardware: suppress the carry only on a zero mask.
     wrong = text.replace('take ? bit_at(sum, W)', '(take & (mask != 0)) ? bit_at(sum, W)')
-    (work / 'wrong.xdl').write_text(wrong)
+    (work / 'wrong.xum').write_text(wrong)
     (work / 'good.jsonl').write_bytes(lines(vectors(n)))
-    run = subprocess.check_output([exe, 'diff', 'Trial.xdl', 'wrong.xdl', '-P', f'N={n}',
+    run = subprocess.check_output([exe, 'diff', 'Trial.xum', 'wrong.xum', '-P', f'N={n}',
                                    '--sim', 'good.jsonl', '--json'], cwd=work, timeout=30)
     fault = json.loads(run)['behavior']['first_difference']
     require([fault[k] for k in ('index', 'phase', 'signal', 'old', 'new')] ==

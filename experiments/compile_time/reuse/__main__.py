@@ -9,7 +9,7 @@ from experiments.stage92.delay import Case, word
 from experiments.stage92.delay.__main__ import hardware
 from experiments.stage92.sharing.__main__ import cold
 from experiments.stage93.boundary.__main__ import edits, session
-from xdl_tools.project import ProjectError, build, resolve
+from xumi_tools.project import ProjectError, build, resolve
 from . import BOUND, DECODER, POINTS, TIMER, TOP, VARIANTS, caller, changes, stage
 from .oracle import mismatches, vectors
 from .transfer import isolated, recover, relocate
@@ -18,13 +18,13 @@ from .transfer import isolated, recover, relocate
 def check_lock(work, compiler, roots, params, changed):
     # A lock covers the library indices and all their members, not the
     # editable caller or its parameters. Check refusal before publishing.
-    manifest = work / "xdl.toml"
+    manifest = work / "xumi.toml"
     header = (f'version=1\ntop="observer"\nsource="{TOP}"\nlibrary_roots={json.dumps(roots)}\n'
               '[tests]\ncheck="stim.jsonl"\n[params]\n')
     manifest.write_text(header + "".join(f"{key}={v}\n" for key, v in params.items()))
     project = resolve(manifest, compiler=compiler)
     pins = project.lock()
-    imported = sorted(str(f.relative_to(work)) for root in roots for f in (work / root).rglob("*.xdl"))
+    imported = sorted(str(f.relative_to(work)) for root in roots for f in (work / root).rglob("*.xum"))
     require(sorted(pins["imports"]) == imported, "incomplete library closure")
     previous = project.lockfile.read_bytes() if project.lockfile.exists() else None
     if previous is not None:
@@ -66,9 +66,9 @@ def shape(art, point, kind, params):
         keys.add("blocks.compare")
     require({item["key"] for item in graph["bindings"]} == keys, graph)
     files = {f["path"] for f in graph["files"]}
-    sources = set(expected.values()) | {"lib/blocks/address.xdl", "lib/blocks/sampling.xdl"}
+    sources = set(expected.values()) | {"lib/blocks/address.xum", "lib/blocks/sampling.xum"}
     if kind == "module":
-        sources.add("common/blocks/compare.xdl")
+        sources.add("common/blocks/compare.xum")
     require(files == sources, (files, sources))
     for target in ("map", "netmap"):
         mapping = art[target]
@@ -189,7 +189,7 @@ def project(compiler, kind, point):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     compiler = parser.parse_args().compiler.resolve(strict=True)
     report = {}
     for point in POINTS:

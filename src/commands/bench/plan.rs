@@ -4,8 +4,8 @@ use super::drive::{Drive, Phase};
 use num_bigint::BigUint;
 use serde::Deserialize;
 use std::collections::{BTreeMap, BTreeSet};
-use xdl::ir::{Design, Role, Type};
-use xdl::sim::{Sample, Values};
+use xumi::ir::{Design, Role, Type};
+use xumi::sim::{Sample, Values};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]

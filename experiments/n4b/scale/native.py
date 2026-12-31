@@ -1,4 +1,4 @@
-"""Resource-bounded XDL commands and independent signed-off samples."""
+"""Resource-bounded Xumi commands and independent signed-off samples."""
 from hashlib import sha256
 import json
 import resource

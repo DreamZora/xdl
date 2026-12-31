@@ -11,12 +11,12 @@
 
 ## 运行
 
-从仓库根启动实际 LSP 服务与两个版本来源。需要 Python 3.11+、Linux 的 `/proc`、一个已编译的 Rust `xdl`。只有最后一条命令需要可选的编辑器工具。
+从仓库根启动实际 LSP 服务与两个版本来源。需要 Python 3.11+、Linux 的 `/proc`、一个已编译的 Rust `xumi`。只有最后一条命令需要可选的编辑器工具。
 
 ```sh
 d=experiments/stage99/editor/window
-x=target/release/xdl
-"$x" "$d/watch.xdl" --lib "$d/limit.xdl" -P N=3 --emit sv
+x=target/release/xumi
+"$x" "$d/watch.xum" --lib "$d/limit.xum" -P N=3 --emit sv
 python3 -m experiments.stage99.editor --compiler "$x" > target/stage99-editor.json
 ```
 

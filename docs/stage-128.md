@@ -1,11 +1,11 @@
 # 第 128 阶段　两版电路最早在哪里不同？
 
-[写端口](../experiments/stage128/public/writer.xdl)把一条命令存在槽里，等接收端就绪再写出。[改动版](../experiments/stage128/public/miswired.xdl)把数据接成了等宽地址。两版最后一次读回都是 13；用同一份输入，分别比较槽内值、总线输出和每笔写入：
+[写端口](../experiments/stage128/public/writer.xum)把一条命令存在槽里，等接收端就绪再写出。[改动版](../experiments/stage128/public/miswired.xum)把数据接成了等宽地址。两版最后一次读回都是 13；用同一份输入，分别比较槽内值、总线输出和每笔写入：
 
 ```sh
-xdl=target/release/xdl
+xumi=target/release/xumi
 d=experiments/stage128/public
-"$xdl" diff "$d/writer.xdl" "$d/miswired.xdl" --sim "$d/writes.jsonl" \
+"$xumi" diff "$d/writer.xum" "$d/miswired.xum" --sim "$d/writes.jsonl" \
   --state held --transaction 'wvalid&ready:waddr,wdata'
 ```
 
@@ -19,7 +19,7 @@ d=experiments/stage128/public
 
 ## 选观察点和采样时刻
 
-`xdl diff OLD NEW` 仍可按[两侧工程选项](stage-113.md#比较参数依赖和工程版本)只看结构。加 `--sim FILE` 或 `--events FILE` 后，两个解释器各自从初态运行，每行只读取一份共同输入。用 `-` 读标准输入。观察选项对两侧都生效。
+`xumi diff OLD NEW` 仍可按[两侧工程选项](stage-113.md#比较参数依赖和工程版本)只看结构。加 `--sim FILE` 或 `--events FILE` 后，两个解释器各自从初态运行，每行只读取一份共同输入。用 `-` 读标准输入。观察选项对两侧都生效。
 
 - **共同激励。** 每行一个 JSON 对象，`inputs` 对两侧分别校验。已有的 `before`、`expect` 是**旧版**的完整外部输出预期，用来确认基线，不能随改版一起改变。任何一行缺引脚、重复、越位、预期错误都中止比较。输入和结果中的整数不截成 64 位。
 - **隐式沿** `--sim`。组合电路只看 `after`。单沿同步复位电路首行必须复位，只有 `after`。随后每拍用本拍输入和旧状态求 `before`，一起更新后再求 `after`。第 N 拍沿前不一定等于第 N−1 拍沿后。
@@ -28,11 +28,11 @@ d=experiments/stage128/public
 
 ## 区分插拍和错位
 
-[双轴控制器](../experiments/stage113/synth/axis/old.xdl)只在[横轴](../experiments/stage113/synth/axis/new.xdl)插了一拍。以下三拍足以看到危险：横轴确实晚一拍，但执行信号没等它。
+[双轴控制器](../experiments/stage113/synth/axis/old.xum)只在[横轴](../experiments/stage113/synth/axis/new.xum)插了一拍。以下三拍足以看到危险：横轴确实晚一拍，但执行信号没等它。
 
 ```sh
 axis=experiments/stage113/synth/axis
-"$xdl" diff "$axis/old.xdl" "$axis/new.xdl" --lib "$axis/sample_word.xdl" \
+"$xumi" diff "$axis/old.xum" "$axis/new.xum" --lib "$axis/sample_word.xum" \
   --sim - --state horizontal.held --delay pan_cmd=1 \
   --transaction execute:pan_cmd,tilt_cmd <<'EOF'
 {"inputs":{"rst":1,"pan":0,"tilt":0,"launch":0}}
@@ -49,7 +49,7 @@ EOF
 
 ## 用 JSON 区分差异、未知与未配对
 
-加 `--json` 后保留 `xdl-diff-v1`。只作行为比较时，退出 0 表示比较完成，可以有差异。另选[综合或物理预算](stage-136.md#同一次改动的五类证据)时，超限返回非零。顶层 `changed` 只表示结构变化；同时给出激励时另有 `behavior`，记录 `mode`、`engine`、行数 `rows`、带旧版预期的行数 `checked_old`、观察点和所选时钟。
+加 `--json` 后保留 `xumi-diff-v1`。只作行为比较时，退出 0 表示比较完成，可以有差异。另选[综合或物理预算](stage-136.md#同一次改动的五类证据)时，超限返回非零。顶层 `changed` 只表示结构变化；同时给出激励时另有 `behavior`，记录 `mode`、`engine`、行数 `rows`、带旧版预期的行数 `checked_old`、观察点和所选时钟。
 
 - `before`、`after` 分开统计原始输出，`state` 汇总两相探针。另看 `delays[引脚名]` 和 `transactions[通道序号]`。每组的 `compared`、`differences` 分别计比较和不同的值数；事务按笔计，不按字段数计。
 - `first_difference` 给出第一个可判别差异的行号 `index`（从 1 起）、`phase`、信号、输入和两侧值。输出与探针带两侧实例路径、文件、行列。非同拍比较带 `old_index`、`new_index` 和两侧输入。完全已知的值为无符号整数，部分未知的值给出 `width`、`value`、`known`，未知位置的数据记零。
@@ -60,14 +60,14 @@ EOF
 
 ```sh
 tmp=$(mktemp -d)
-"$xdl" diff "$d/writer.xdl" "$d/miswired.xdl" --sim "$d/writes.jsonl" \
+"$xumi" diff "$d/writer.xum" "$d/miswired.xum" --sim "$d/writes.jsonl" \
   --state held --transaction 'wvalid&ready:waddr,wdata' --capture "$tmp/case.json" --json
-"$xdl" diff --replay-bundle "$tmp/case.json" --json
-"$xdl" diff "$d/writer.xdl" "$d/writer.xdl" --replay-bundle "$tmp/case.json" --json
+"$xumi" diff --replay-bundle "$tmp/case.json" --json
+"$xumi" diff "$d/writer.xum" "$d/writer.xum" --replay-bundle "$tmp/case.json" --json
 ```
 
 1. `--capture` 需要新文件名。发现行为差异、未配对或运行期错误时，保存两份设计源码、逻辑绑定、参数、约束、镜像、比较规则与完整激励。构建失败时尚未形成两版模型，不生成该包。普通比较可以使用显式扩展包；故障包不冻结扩展清单，不能与 `--extension` 同用。
-2. 不给 OLD、NEW 就只用包内输入重建和重放。成功时 `behavior.reproduced=true`，包括准确重现运行期错误的情况；改过包内数据会报 `E_BUNDLE`。`xdl-diff-bundle-v1` 和单个仿真请求的 `xdl --replay-bundle` 不混用。
+2. 不给 OLD、NEW 就只用包内输入重建和重放。成功时 `behavior.reproduced=true`，包括准确重现运行期错误的情况；改过包内数据会报 `E_BUNDLE`。`xumi-diff-bundle-v1` 和单个仿真请求的 `xumi --replay-bundle` 不混用。
 3. 给出 OLD 和修复后的 NEW 时，先核对旧版快照。旧版源码、路径或输入不符报 `E_STALE`。最后一条命令用原设计代替修复版作对照，`baseline_verified=true`，重新走完 14 拍、四笔写入。实际修复时将第二个文件换成自己的新版，照常传入库和参数。比较错误退出 1，诊断写入标准错误，不输出半份 JSON。
 
 ## 复测
@@ -78,9 +78,9 @@ tmp=$(mktemp -d)
 
 ```sh
 cargo test --locked --test diff_behavior --test diff_cli --test diff_paths
-cargo build --locked --release --bin xdl
-python3 -m experiments.stage128.public.check target/release/xdl
-python3 -m experiments.stage128.held.check target/release/xdl
+cargo build --locked --release --bin xumi
+python3 -m experiments.stage128.public.check target/release/xumi
+python3 -m experiments.stage128.held.check target/release/xumi
 ```
 
-Python 仅用于宿主验收。比较、保存、重放和修复检查只需要 `xdl` 及相应设计输入。
+Python 仅用于宿主验收。比较、保存、重放和修复检查只需要 `xumi` 及相应设计输入。

@@ -1,4 +1,4 @@
-"""Keep XDL identifiers independent of the SystemVerilog keyword namespace."""
+"""Keep Xumi identifiers independent of the SystemVerilog keyword namespace."""
 
 KEYWORDS = frozenset("""
 accept_on alias always always_comb always_ff always_latch and assert assign assume

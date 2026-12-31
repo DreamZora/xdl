@@ -1,15 +1,15 @@
 # 8a　Rust 直接输出字级与门级 RTLIL
 
-**四种输出已在同一套单钟 MCU 上完成综合前后的逐拍对照。** Rust 从检查后的 XDL 硬件图直接写出 `.il` 和 `.gates.il`。生成过程可在空 `PATH` 下运行，不启动 Yosys、Icarus 或其他编译器。默认仍输出 SystemVerilog。ROM 和 RAM 暂由外部环境驱动，原生存储留给 8b。
+**四种输出已在同一套单钟 MCU 上完成综合前后的逐拍对照。** Rust 从检查后的 Xumi 硬件图直接写出 `.il` 和 `.gates.il`。生成过程可在空 `PATH` 下运行，不启动 Yosys、Icarus 或其他编译器。默认仍输出 SystemVerilog。ROM 和 RAM 暂由外部环境驱动，原生存储留给 8b。
 
 ## 如何使用
 
 ```sh
 cargo build --release --locked
-target/release/xdl examples/adder/next.xdl -P W=65 --emit rtlil -o target/adder.il
-target/release/xdl examples/adder/next.xdl -P W=65 --emit gates -o target/adder.gates.il
-target/release/xdl examples/adder/next.xdl -P W=65 --emit netmap -o target/adder.netmap.json
-target/release/xdl examples/adder/next.xdl -P W=65 --verify-map target/adder.netmap.json --verify-rtlil target/adder.il --verify-gates target/adder.gates.il
+target/release/xumi examples/adder/next.xum -P W=65 --emit rtlil -o target/adder.il
+target/release/xumi examples/adder/next.xum -P W=65 --emit gates -o target/adder.gates.il
+target/release/xumi examples/adder/next.xum -P W=65 --emit netmap -o target/adder.netmap.json
+target/release/xumi examples/adder/next.xum -P W=65 --verify-map target/adder.netmap.json --verify-rtlil target/adder.il --verify-gates target/adder.gates.il
 yosys -p 'read_rtlil target/adder.gates.il; hierarchy -check -top Adder; check -assert; stat'
 ```
 
@@ -19,7 +19,7 @@ yosys -p 'read_rtlil target/adder.gates.il; hierarchy -check -top Adder; check -
 | `--emit gates` | [按位执行无符号算术](../src/rtlil/bits.rs)，以进位链实现加减法，树形归约比较。仅允许单比特 AND、OR、XOR、NOT、MUX、触发器、锁存器和用户实例 |
 | `--emit netmap` | 在[双 RTL 位置表](stage-rtl-map.md)上增加 `rtlil` 和 `gates`。同时记录四份输出摘要、文件内绝对行号、实例、引脚、驱动和生成对象。`--emit map` 保持旧格式 |
 
-[输出器](../src/rtlil.rs)逐个生成特化定义，实例保留调用关系和各自的状态。双 RTL 与两种网表使用相同的模块符号、信号名和 `实例$返回端口` 规则。RTLIL 使用反斜线标识用户对象。私有线和单元以 `$xdl$` 开头，编号只在当前定义内有效。跨编辑比较时使用特化、实例路径、端点与位号。
+[输出器](../src/rtlil.rs)逐个生成特化定义，实例保留调用关系和各自的状态。双 RTL 与两种网表使用相同的模块符号、信号名和 `实例$返回端口` 规则。RTLIL 使用反斜线标识用户对象。私有线和单元以 `$xumi$` 开头，编号只在当前定义内有效。跨编辑比较时使用特化、实例路径、端点与位号。
 
 [时钟逻辑](../src/rtlil/state.rs)按原有触发沿、复位方式、极性和初值生成状态单元。`async_sync` 每域一条独立的两级释放链，`sync_level` 有两个同步级。`--no-source-comments` 只去掉 `src` 属性，保留 `ASYNC_REG` 和外部位置表。两种直出都拒绝双沿更新和 `--sim-rtl`。RTLIL 位宽受有符号 32 位字段限制。为避免在展开前分配过量内存，每个定义的位展开预算为 1,048,576，字级累计常量宽度，门级累计信号和表达式节点宽度，超过报 `E_TARGET`。此值不代表门数、实例上限或器件容量。
 
@@ -55,7 +55,7 @@ yosys -p 'read_rtlil target/adder.gates.il; hierarchy -check -top Adder; check -
 
 [优化追溯](measurements/stage8a-tracking.json)检查同一夹具的十次新进程和常驻构建。改变源位置、特化、返回端口或约束再恢复，四份文件和位置表都与干净构建一致。注释开关两种模式下，Core32 分别核对 SV、V、字级和门级的 567、713、1,835、18,822 处位置。MCU 的两种直出另核对 7,220 和 49,849 处位置。
 
-- **F01 端点。** 交换固件不启用的 SPI 和 I²C 两条线，单看固件日志可能漏检。按四种文件各自读回的连接核对，均报 `Mcu.controller.sources[2]` 来源错误，可回到生成的 `Mcu.xdl` 第 283 行。对照[总线与中断的检查方法](../experiments/stage8a/SYSTEM.md#两类故障)。
+- **F01 端点。** 交换固件不启用的 SPI 和 I²C 两条线，单看固件日志可能漏检。按四种文件各自读回的连接核对，均报 `Mcu.controller.sources[2]` 来源错误，可回到生成的 `Mcu.xum` 第 283 行。对照[总线与中断的检查方法](../experiments/stage8a/SYSTEM.md#两类故障)。
 - **F04 字节地址。** 故意抹掉访存地址低位，中断核第 544 拍 `mtval` 从 `0x1079` 错成 `0x1078`，四种输出都回到 [IrqCore32 第 143 行](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/rv32/IrqCore32.xdl#L143)。同步陷阱核的旧反例仍在第 1,856 拍出错，对应 [MachineCore32 第 133 行](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/rv32/MachineCore32.xdl#L133)。两份直出还逐位查 D/Q 接线。
 - **优化后的来源。** 字级两个加法器经 `opt_merge` 合并，两条输出均保留。字级未使用的 XOR 被清理，门级同一 XOR 却能与加法器传播位合并。穷举 65,536 对输入确认功能，另外用一个无负载 OR 证明 8 个门确实被删除。[测试](../experiments/stage8a/TRACKING.md)只覆盖该夹具与指定优化步骤。通用映射描述优化前交付物，不能凭线名消失判断任意优化后的对象去向。
 
@@ -78,4 +78,4 @@ yosys -p 'read_rtlil target/adder.gates.il; hierarchy -check -top Adder; check -
 
 根据更新后的[主路线图](roadmap.md#实施顺序与依赖)，先完成 N1b 同钟父子异步复位与上游 PE、N2 完整阵列、DSP 和变长输出基线，再进行第一轮候选试验。8b 继续负责原生 ROM、RAM 与同步 FIFO。
 
-本阶段为 [F02 的八个场景](language-feedback.md#f02-的适用边界)保留两处控制类对照。固定 [IrqCsr](../examples/rv32/IrqCsr.xdl) 的 `mie` 更新与[控制器](../examples/interrupts/ApbIrq.xdl)的挂起位，比较现有 `next`、库和通用候选。验证写意图、屏蔽、复位、认领同拍新边沿以及四种输出能否指回字段。仅这两处通过不足以决定扩充语法。
+本阶段为 [F02 的八个场景](language-feedback.md#f02-的适用边界)保留两处控制类对照。固定 [IrqCsr](../examples/rv32/IrqCsr.xum) 的 `mie` 更新与[控制器](../examples/interrupts/ApbIrq.xum)的挂起位，比较现有 `next`、库和通用候选。验证写意图、屏蔽、复位、认领同拍新边沿以及四种输出能否指回字段。仅这两处通过不足以决定扩充语法。

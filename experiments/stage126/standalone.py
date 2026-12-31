@@ -1,4 +1,4 @@
-"""Verify stream clients in an empty namespace using only xdl, XDL sources and stimuli."""
+"""Verify stream clients in an empty namespace using only xumi, Xumi sources and stimuli."""
 import argparse
 import json
 from pathlib import Path
@@ -16,11 +16,11 @@ HERE = Path(__file__).resolve().parent
 
 
 def verify(work, compiler, root, static_orc):
-    key = "std" if (root / "std/stream.xdl").is_file() else "trial"
+    key = "std" if (root / "std/stream.xum").is_file() else "trial"
     copytree(root / key, work / key)
     run = isolated_run(work, compiler, runtime=() if static_orc else RUNTIME)
     for folder, top, samples in (("dispatch", "dispatch", 9), ("audio", "monitor", 10)):
-        name = top + ".xdl"
+        name = top + ".xum"
         source = (HERE / folder / name).read_text().replace("trial.stream", key + ".stream")
         (work / name).write_text(source)
         copyfile(HERE / folder / "short.jsonl", work / "short.jsonl")
@@ -43,7 +43,7 @@ def verify(work, compiler, root, static_orc):
             ("monitor", [], monitor(8, 3, 2)[2]),
         ):
             data = "".join(json.dumps(row) + "\n" for row in rows).encode()
-            result = run(top + ".xdl", "--library-root", ".", *params, "--engine", "orc", "--sim", "-",
+            result = run(top + ".xum", "--library-root", ".", *params, "--engine", "orc", "--sim", "-",
                          data=data)
             want = expected(rows)
             want[-1]["engine"] = "orc"
@@ -51,11 +51,11 @@ def verify(work, compiler, root, static_orc):
             print(top, params, want[-1])
 
     camera = HERE / "imaging"
-    for source in (camera / "typed").glob("*.xdl"):
+    for source in (camera / "typed").glob("*.xum"):
         copyfile(source, work / source.name)
     copyfile(camera / "pixel.jsonl", work / "pixel.jsonl")
-    scan = ("scan.xdl", "--lib", "async_slot.xdl", "--lib", "pick.xdl")
-    pick = work / "pick.xdl"
+    scan = ("scan.xum", "--lib", "async_slot.xum", "--lib", "pick.xum")
+    pick = work / "pick.xum"
     good = pick.read_text()
     pick.write_text(good.replace("Grid[ROWS, COLS]", "Grid[COLS, ROWS]"))
     run(*scan, "--emit", "gates", error="E_TYPE")

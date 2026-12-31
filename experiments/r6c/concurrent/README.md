@@ -8,7 +8,7 @@
 
 ## 重放和字节结果
 
-[完整记录](results.json)对应 [DmaPair](../../../examples/dma/DmaPair.xdl) 的 `IDS=1` 与 `IDS=2`。[目标和主机时序预期](__init__.py)先按固定就绪日程、独立地址分块和两槽接口约定生成所有拍，未使用被测输出生成输入。每拍检查全部沿前、沿后引脚，第一拍复位前除外。以[通道检查](../protocol/__init__.py)复核实际解释器和 ORC 的观测，再由[独立台账](audit.py)按握手重建每个请求的归属、写入和应答。写地址与数据任一可先到，先到者进入目标缓冲。每个 W 拍的有效字节在匹配地址和数据都收到时生效。
+[完整记录](results.json)对应 [DmaPair](../../../examples/dma/DmaPair.xum) 的 `IDS=1` 与 `IDS=2`。[目标和主机时序预期](__init__.py)先按固定就绪日程、独立地址分块和两槽接口约定生成所有拍，未使用被测输出生成输入。每拍检查全部沿前、沿后引脚，第一拍复位前除外。以[通道检查](../protocol/__init__.py)复核实际解释器和 ORC 的观测，再由[独立台账](audit.py)按握手重建每个请求的归属、写入和应答。写地址与数据任一可先到，先到者进入目标缓冲。每个 W 拍的有效字节在匹配地址和数据都收到时生效。
 
 每档 1174 拍，12 项成功、4 项报错、4 项在途复位。共 308 次 W 握手，复位丢弃 5 拍尚未配上地址的数据。303 次写入实际落地 1196 字节。每项命令都检查所有目标字节恰好写入一次，按[字节切片](../bytespec/__init__.py)比对整个 16 KiB 镜像。两档各任务的写入时间、地址和数据摘要均一致。
 
@@ -60,5 +60,5 @@
 ```sh
 python3 -m unittest discover -s experiments/r6c/concurrent -t .
 python3 -m experiments.r6c.concurrent --quick
-python3 -m experiments.r6c.concurrent --orc target/8b-orc/release/xdl --json /tmp/xdl-r6c-concurrent.json
+python3 -m experiments.r6c.concurrent --orc target/8b-orc/release/xumi --json /tmp/xumi-r6c-concurrent.json
 ```

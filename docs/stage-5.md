@@ -1,4 +1,4 @@
-# 第五阶段验收单 · 从 XDL 源文件到 Rust 生成的双格式 RTL
+# 第五阶段验收单 · 从 Xumi 源文件到 Rust 生成的双格式 RTL
 
 **第五阶段已完成，2026-12-24。** [构建与实测结果](#第五阶段结果)见下文。 目标是让用户拿到一个独立可执行文件，改参数、查错误、导出两种可读 RTL，能用现有电路和独立工具验证结果。以 `ec98dc97bd38` 的源码和参考向量为起点。以下清单同时用于 Python 对照和 Rust 验收。
 
@@ -8,13 +8,13 @@
 
 | 源例 | 参数范围 | 每种格式 | 必须观察到的行为 |
 | --- | --- | ---: | --- |
-| [Adder](../examples/adder/next.xdl) | W = 8（默认）、1、2、65 | 4 组 / 162 | 扩位加、回绕、切片和进位。65 位操作数各取 0、1、2⁶⁴−1、2⁶⁴、2⁶⁵−1，枚举 cin，以整数和核对全部 66 位 |
-| [Blink](../examples/blink/next.xdl) | 半周期 N = 1、2、3、5、8、9、25,000,000、2³²+3 | 8 组 / 378 | 精确分频、最小计数宽度、同沿读旧值、同步复位优先于翻转。`tick` 是使能 |
-| [Fifo2](../examples/fifo2/next.xdl) | W = 8（默认）、1、17 | 3 组 / 576 | 满时同拍出入、背压期间保持、复位清空。首次复位后核对沿前实际交付和沿后新队首 |
+| [Adder](../examples/adder/next.xum) | W = 8（默认）、1、2、65 | 4 组 / 162 | 扩位加、回绕、切片和进位。65 位操作数各取 0、1、2⁶⁴−1、2⁶⁴、2⁶⁵−1，枚举 cin，以整数和核对全部 66 位 |
+| [Blink](../examples/blink/next.xum) | 半周期 N = 1、2、3、5、8、9、25,000,000、2³²+3 | 8 组 / 378 | 精确分频、最小计数宽度、同沿读旧值、同步复位优先于翻转。`tick` 是使能 |
+| [Fifo2](../examples/fifo2/next.xum) | W = 8（默认）、1、17 | 3 组 / 576 | 满时同拍出入、背压期间保持、复位清空。首次复位后核对沿前实际交付和沿后新队首 |
 
 Blink 前六组跑完整短轨迹，两个长周期配置各只有 34 个启动向量。另用[边界测试台](../experiments/syntax/verify_rtl.py)在两种 RTL 中只预置 `count = N - 2`，检查两次翻转、临界复位与计数宽度。单列结果，避免把跳过的周期算为已仿真。
 
-**时钟检查另计。** [LevelBridge](../examples/clocks/level.xdl) 原例须通过前端检查，保留源上升沿、目的下降沿、域归属和复位方式。把 `drive seen_out = sampled` 改为 `drive seen_out = held` 须在引用处报 `E_CDC` 并指出两个域。只报语法错误或不支持不能通过此项。这里仅验前端，完整多时钟事件重放留到下一阶段。
+**时钟检查另计。** [LevelBridge](../examples/clocks/level.xum) 原例须通过前端检查，保留源上升沿、目的下降沿、域归属和复位方式。把 `drive seen_out = sampled` 改为 `drive seen_out = held` 须在引用处报 `E_CDC` 并指出两个域。只报语法错误或不支持不能通过此项。这里仅验前端，完整多时钟事件重放留到下一阶段。
 
 ## 建议的提交顺序
 
@@ -30,9 +30,9 @@ Blink 前六组跑完整短轨迹，两个长周期配置各只有 34 个启动�
 
 ## 验收程序的可信边界
 
-- 首个平台为 Linux x86-64。用锁定依赖构建 release，记录修订、工具版本、实际二进制绝对路径和摘要。候选模式直接调用该文件，沿用 `xdl <源文件> -P 名称=值 --emit sv|v|ir -o <产物>` 的参数形式。缺少候选即失败。现有 [check.py](../experiments/syntax/check.py) 自行编译 Python 源例，直接跑它只能证明参考版。
+- 首个平台为 Linux x86-64。用锁定依赖构建 release，记录修订、工具版本、实际二进制绝对路径和摘要。候选模式直接调用该文件，沿用 `xumi <源文件> -P 名称=值 --emit sv|v|ir -o <产物>` 的参数形式。缺少候选即失败。现有 [check.py](../experiments/syntax/check.py) 自行编译 Python 源例，直接跑它只能证明参考版。
 - 每个任务使用空目录。参考端可用 Python 生成端口表、向量和测试台。被测文件只取本次候选输出，禁止回退、二次生成或从候选输出反推期望。先用 `iverilog -g2001 -tnull` 或 `-g2012 -tnull` 单读对应设计，再加载测试台，经 `vvp` 核对退出码、完成标记及全部样本。Yosys 按格式读入，执行 `synth -top <顶层> -noabc; check -assert`，记录单元和触发器数。
-- 两种格式默认保留 XDL 文件和行列。插入两行注释后定位随行移动，名称和逻辑不变。关闭源码注释再查行为与结构。实现细节见[可读性规则](rtl-readability.md)。
+- 两种格式默认保留 Xumi 文件和行列。插入两行注释后定位随行移动，名称和逻辑不变。关闭源码注释再查行为与结构。实现细节见[可读性规则](rtl-readability.md)。
 - 独立核对预期和实际的源例、参数、格式、向量数。缺失、重复、超时、工具错误、不支持、未证明及行为差异分开报告。必测项全部通过才能结束。干净环境只给候选二进制和源文件即可导出，另列实际动态库依赖。外部验证环境单独记录。
 
 ## 用错误验证测试本身
@@ -59,7 +59,7 @@ from experiments.syntax.suite import cases
 from experiments.syntax.measure_backends import vectors
 
 def key(name, params):
-    return f"examples/{name}/next.xdl", name.capitalize(), tuple(sorted(params.items()))
+    return f"examples/{name}/next.xum", name.capitalize(), tuple(sorted(params.items()))
 
 expected = {key(n, p): len(v) for n, p, v in cases(("next",))
             if n in ("adder", "blink", "fifo2")}
@@ -80,8 +80,8 @@ PY
 
 ```sh
 python3 -m unittest discover -s experiments/stage5 -t .
-python3 -m experiments.stage5 --reference --json /tmp/xdl-python.json
-python3 -m experiments.stage5 --compiler ./target/release/xdl --json /tmp/xdl-rust.json
+python3 -m experiments.stage5 --reference --json /tmp/xumi-python.json
+python3 -m experiments.stage5 --compiler ./target/release/xumi --json /tmp/xumi-rust.json
 ```
 
 可用 `--only Adder --target sv` 等选项检查单个交付点，报告标为部分验收。外部程序只负责生成待测产物。[执行器](../experiments/stage5/runner.py)在空目录里传入独立源码副本，候选模式用空 PATH 运行。[参考端](../experiments/stage5/oracle.py)锁定向量内容和顺序，独立定义接口并核对综合后端口。若要有意更新预期，先审查向量差异再更新摘要。首轮 Python 参考运行 52 项均符合预期。
@@ -96,8 +96,8 @@ cargo test --locked
 cargo clippy --locked --all-targets -- -D warnings
 cargo build --release --locked
 RUSTFLAGS="-C target-feature=+crt-static" cargo build --release --locked --target x86_64-unknown-linux-gnu
-bin=target/x86_64-unknown-linux-gnu/release/xdl
-env -i "$bin" examples/blink/next.xdl --emit v -o target/blink.v
+bin=target/x86_64-unknown-linux-gnu/release/xumi
+env -i "$bin" examples/blink/next.xum --emit v -o target/blink.v
 python3 -m experiments.stage5 --compiler "$bin" --json target/static.json
 python3 -m experiments.stage5.check_extra --compiler "$bin"
 ```
@@ -106,7 +106,7 @@ python3 -m experiments.stage5.check_extra --compiler "$bin"
 - 静态 PIE 为 2,130,744 字节。用 `readelf -d` 和 `readelf -l` 确认无 NEEDED 和 INTERP 项。复制到临时目录，只提供二进制和源文件，清空环境变量后成功生成 SV、V 和跨域 IR。SHA-256 为 `50b839ce9815c64b7b24657e1a38797ef7d16c336092a9781f1175372445e7bb`。以上大小与摘要对应本次未剥离符号的文件。
 - Rust 22 项测试和验收程序 15 项测试通过。Fifo2 四条更新方程全部 24 种排列生成相同的无注释 SV，各赋值能追溯到编辑后的行号。额外反例把 Blink 的同步复位改成异步，在半周期为 3 时，沿后结果仍符合预期，沿前检查在第 23 拍发现错误。
 - [扩展 RTL 检查](../experiments/stage5/check_extra.py)在静态版重放全部 14 个 `next` 电路。两种格式各通过 36 组、3,746 个向量和 190 个嵌套位宽样本，均经过独立语言解析与综合。这里沿用 Python 参考接口与激励，设计文件由 Rust 生成。该清单与 15 组首版清单有重合，分别计数。
-- [图导出](../src/dump.rs)按模块、实参、对象名与位范围追踪对象，给出端口方向、角色、声明位置、域和复位优先级。[时序类型](../src/timing.rs)使用精确有理数绑定标量输入主钟，已验证量纲、换算、源码移动与特化切换。第五阶段只检查硬件关系。`@period`、`timing` 和 `.xdlt` 的主钟解析见 [6c](stage-6c.md)。
+- [图导出](../src/dump.rs)按模块、实参、对象名与位范围追踪对象，给出端口方向、角色、声明位置、域和复位优先级。[时序类型](../src/timing.rs)使用精确有理数绑定标量输入主钟，已验证量纲、换算、源码移动与特化切换。第五阶段只检查硬件关系。`@period`、`timing` 和 `.xumt` 的主钟解析见 [6c](stage-6c.md)。
 - 第五阶段交付时限单模块，硬件运算覆盖 `bit` 和无符号 `uint`。表达式嵌套和树高限制为 96 层，超出报 `E_LIMIT`。RTL 路径支持组合电路和单域、单沿、同步复位。含多个域、异步断言同步释放或 `sync_level` 时可查看 IR，导出 RTL 报 `E_TARGET`。第五阶段未实现双沿、无复位、锁存、实例、RAM、网表和内置仿真。后续 [6a](stage-6a.md) 交付单域二态解释器，[6b](stage-6b.md) 增加多域事件仿真与双格式 RTL。
 
 ### 首次编译性能基线
@@ -115,7 +115,7 @@ python3 -m experiments.stage5.check_extra --compiler "$bin"
 
 ```sh
 taskset -c 13 python3 -m experiments.stage5.measure \
-  --compiler target/x86_64-unknown-linux-gnu/release/xdl --csv target/stage-5-cli.csv
+  --compiler target/x86_64-unknown-linux-gnu/release/xumi --csv target/stage-5-cli.csv
 ```
 
 | 输入 | SV 样本对数 | SV Python | SV Rust 静态 | V 样本对数 | V Python | V Rust 静态 |

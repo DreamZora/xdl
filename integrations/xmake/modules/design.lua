@@ -16,7 +16,7 @@
 --
 -- @author      Zmmfly
 -- @file        design.lua
--- Modified for XDL: distinguish edits within a single timestamp on older Xmake releases.
+-- Modified for Xumi: handle .xum sources and distinguish within-second edits on older Xmake.
 --
 
 import("core.base.json")
@@ -33,23 +33,23 @@ local extensions = {
 }
 
 function load(target)
-    local project = target:rule("@addon/xdl/project")
-    local rule = project and "@addon/xdl/project" or "@addon/xdl/build"
+    local project = target:rule("@addon/xumi/project")
+    local rule = project and "@addon/xumi/project" or "@addon/xumi/build"
     local format = target:extraconf("rules", rule, "format") or "sv"
     if project then
         local formats = {"sv", "verilog", "rtlil", "gates", "ir", "signature", "timing"}
-        assert(table.contains(formats, format), "unsupported XDL project format: %s", format)
+        assert(table.contains(formats, format), "unsupported Xumi project format: %s", format)
     end
-    assert(extensions[format], "unknown XDL output format: %s", format)
+    assert(extensions[format], "unknown Xumi output format: %s", format)
     assert(target:is_binary(), "use the default binary kind and select the output with {format = '%s'}", format)
-    target:data_set("xdl.emit", format == "verilog" and "v" or format)
+    target:data_set("xumi.emit", format == "verilog" and "v" or format)
     if not target:get("extension") then
         target:set("extension", extensions[format])
     end
-    target:set("toolchains", "@addon/xdl/xdl")
-    local program = target:get("toolset.xdl")
+    target:set("toolchains", "@addon/xumi/xumi")
+    local program = target:get("toolset.xumi")
     if program then
-        target:set("toolset", "ld", "xdl@" .. program)
+        target:set("toolset", "ld", "xumi@" .. program)
     end
 end
 
@@ -72,7 +72,7 @@ function _watch(info, filename)
 end
 
 function _watch_library(info, roots, key)
-    local suffix = key:replace(".", "/", {plain = true}) .. ".xdl"
+    local suffix = key:replace(".", "/", {plain = true}) .. ".xum"
     for _, root in ipairs(roots) do
         _watch(info, path.join(root, suffix))
     end
@@ -110,7 +110,7 @@ function _changed(info, targetfile, program, argv)
 end
 
 function _dependencies(target, linker, files, roots, info)
-    local emit = target:data("xdl.emit")
+    local emit = target:data("xumi.emit")
     if emit ~= "extension-lock" then
         local graph
         if emit == "sources" or emit == "source-graph" then
@@ -125,12 +125,12 @@ function _dependencies(target, linker, files, roots, info)
         for _, binding in ipairs(graph.bindings) do
             _watch_library(info, roots, binding.key)
         end
-        table.join2(info.files, target:values("xdl.extension_lock"))
+        table.join2(info.files, target:values("xumi.extension_lock"))
     end
     local lock
     if emit == "extension-lock" then
         lock = json.loadfile(target:targetfile())
-    elseif target:values("xdl.extensions") then
+    elseif target:values("xumi.extensions") then
         local program, argv = linker:linkargv({}, nil, {emit = "extension-lock"})
         lock = json.decode((os.iorunv(program, argv)))
     end
@@ -162,7 +162,7 @@ function _project_dependencies(target, linker, files, info)
     _watch(info, report.design.lockfile)
     local output = path.absolute(target:targetfile())
     for _, file in ipairs(table.join(info.files, info.missing)) do
-        assert(path.absolute(file) ~= output, "XDL output would overwrite project input: %s", file)
+        assert(path.absolute(file) ~= output, "Xumi output would overwrite project input: %s", file)
     end
 end
 
@@ -177,13 +177,13 @@ function build(target, opt)
     if not dryrun and not target:is_rebuilt() and not _changed(depend.load(dependfile), targetfile, program, argv) then
         return
     end
-    progress.show(opt.progress, "${color.build.target}compiling.xdl %s", path.filename(targetfile))
+    progress.show(opt.progress, "${color.build.target}compiling.xumi %s", path.filename(targetfile))
     if dryrun then
         os.vexecv(program, argv, {dryrun = true})
         return
     end
     local info = {files = table.join(program, files), missing = {}}
-    local project = target:rule("@addon/xdl/project")
+    local project = target:rule("@addon/xumi/project")
     if project then
         _project_dependencies(target, linker, files, info)
     end
@@ -200,9 +200,9 @@ end
 function run(target)
     import("private.action.run.runenvs")
     local args = table.wrap(option.get("arguments") or target:get("runargs"))
-    local project = target:rule("@addon/xdl/project")
+    local project = target:rule("@addon/xumi/project")
     if not project then
-        assert(target:data("xdl.emit") ~= "extension-lock", "an extension lock has no design to simulate")
+        assert(target:data("xumi.emit") ~= "extension-lock", "an extension lock has no design to simulate")
         assert(table.contains(args, "--sim") or table.contains(args, "--events"),
                "use xmake run %s --sim VECTORS.jsonl or --events EVENTS.jsonl", target:name())
     end

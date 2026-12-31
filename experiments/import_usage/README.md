@@ -11,21 +11,21 @@
 
 ## 复测
 
-当前 [AudioMeter](../../examples/imports/AudioMeter.xdl) 和另两份示例通过相对路径显式导入 [Trial](../stdlib/trial.xdl)。下面的历史回放从 1.0.0 固定修订提取对应的示例与原库，保留当时的相对路径、锁与来源摘要。复核时请保留 Git 历史。
+当前 [AudioMeter](../../examples/imports/AudioMeter.xum) 和另两份示例通过相对路径显式导入 [Trial](../stdlib/trial.xum)。下面的历史回放从 1.0.0 固定修订提取对应的示例与原库，保留当时的相对路径、锁与来源摘要。复核时请保留 Git 历史。
 
 [最小例与两类库的直接用法](../../docs/import-usage.md)只需 Rust 工具。以下回归从仓库根运行，需 Python 3.11+。短测运行解释器、两种工作目录、来源清单、四输出文件和映射核对、拒绝及移动恢复。完整硬件复测另需 Icarus 和 Yosys。可选 ORC 在 Linux x86-64 按 [LLVM 21 构建条件](../../docs/stage-7d3.md)准备。
 
 ```sh
 cargo build --locked --release
-python3 -m experiments.import_usage --compiler target/release/xdl --quick
+python3 -m experiments.import_usage --compiler target/release/xumi --quick
 python3 -m unittest discover -s experiments/import_usage -t .
-python3 -m experiments.import_usage --compiler target/release/xdl --json target/import-usage.json
+python3 -m experiments.import_usage --compiler target/release/xumi --json target/import-usage.json
 cargo build --locked --release --features llvm-orc --target-dir target/import-jit
-python3 -m experiments.import_usage --compiler target/release/xdl \
-  --orc target/import-jit/release/xdl --json target/import-usage-orc.json
+python3 -m experiments.import_usage --compiler target/release/xumi \
+  --orc target/import-jit/release/xumi --json target/import-usage-orc.json
 ```
 
-预登记提交为 `3b45682`，两类工程和 Trial 声明为 `ba347b5`。另在 `db7820e` 增补最小组合例与迁移检查。XDL 0.6.0、Icarus 12.0、Yosys 0.52。两份实际程序摘要及每个输入、变异和输出的摘要见[归档](results.json)。使用当前试用库，包含 `693c49d` 的 XNarrow 修订。旧式显式文件清单在导入可用前作过逻辑对照，不计入下面的导入结果。
+预登记提交为 `3b45682`，两类工程和 Trial 声明为 `ba347b5`。另在 `db7820e` 增补最小组合例与迁移检查。Xumi 0.6.0、Icarus 12.0、Yosys 0.52。两份实际程序摘要及每个输入、变异和输出的摘要见[归档](results.json)。使用当前试用库，包含 `693c49d` 的 XNarrow 修订。旧式显式文件清单在导入可用前作过逻辑对照，不计入下面的导入结果。
 
 | 入口 | 参数与正例 | 每条执行路径 | 综合前后状态位 |
 | --- | --- | ---: | --- |

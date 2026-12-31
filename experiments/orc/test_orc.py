@@ -9,7 +9,7 @@ from .lljit import Kernel
 def swap():
     # Two registers with distinct initial values prove simultaneous updates.
     return {
-        "format": "xdl-ir-v1", "variant": "next", "latch": None, "sync_level": {},
+        "format": "xumi-ir-v1", "variant": "next", "latch": None, "sync_level": {},
         "domains": {"d": {"clock": "clk", "edge": "rising",
                           "reset": {"signal": "rst", "mode": "sync", "active_high": True,
                                     "priority": "before_update", "release_stages": 0}}},
@@ -73,7 +73,7 @@ class OrcTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Kernel("invalid")
         with self.assertRaises(ValueError):
-            Kernel("define void @xdl_step() { %x = add i1 %x, 1 ret void }")
+            Kernel("define void @xumi_step() { %x = add i1 %x, 1 ret void }")
 
 
 if __name__ == "__main__":

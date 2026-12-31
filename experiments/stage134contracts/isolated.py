@@ -1,4 +1,4 @@
-"""Host-side acceptance: run the native checker with only XDL and test data mounted."""
+"""Host-side acceptance: run the native checker with only Xumi and test data mounted."""
 
 import json
 from pathlib import Path
@@ -18,8 +18,8 @@ class Native(reference.Driver):
             source = Path("/lib/x86_64-linux-gnu") / name
             dest = "/lib64" if name.startswith("ld-") else "/lib/x86_64-linux-gnu"
             cmd.extend(["--ro-bind", source.resolve(strict=True), f"{dest}/{name}"])
-        cmd.extend(["--ro-bind", self.compiler, "/xdl", "--bind", self.work, "/project",
-                    "--chdir", "/project", "/xdl", "contracts", *args])
+        cmd.extend(["--ro-bind", self.compiler, "/xumi", "--bind", self.work, "/project",
+                    "--chdir", "/project", "/xumi", "contracts", *args])
         run = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
         if run.returncode != reference.CODES[want] or run.stderr:
             raise ValueError((args, run.returncode, run.stdout[:1500], run.stderr[:500]))
@@ -31,9 +31,9 @@ class Native(reference.Driver):
 
 def observations(driver):
     work = driver.work
-    for name in ("slot.xdl", "slot.jsonl"):
+    for name in ("slot.xum", "slot.jsonl"):
         shutil.copyfile(Path(__file__).with_name(name), work / name)
-    design = ["slot.xdl", "--sim", "slot.jsonl"]
+    design = ["slot.xum", "--sim", "slot.jsonl"]
     pulse = [*design, *reference.FIELD, *reference.ORDER, "--match", "valid_out", "zero",
              "data_out", "--completion", "pulse", "done", "--drain"]
     ok = driver.call([*pulse, "2"], "sampled")
@@ -44,7 +44,7 @@ def observations(driver):
     again = driver.call([*design, "--replay", "drain.json"], "failed")
     if not again["reproduced"] or again["first"] != failure["first"] or again["simulated"] != 3:
         raise ValueError(again)
-    source = work / "slot.xdl"
+    source = work / "slot.xum"
     correct = source.read_text()
     source.write_text(correct.replace("full ? payload : 0", "payload"))
     leak = driver.call([*pulse, "2"], "failed")
@@ -58,7 +58,7 @@ def observations(driver):
     rows = list(map(json.loads, (work / "partial.jsonl").read_text().splitlines()))
     rows[-1]["expect"] = {"data_out": {"known": 30, "value": 22}}
     reference.write(work / "masked.jsonl", rows)
-    args = ["UnknownRead.xdl", "--events", "masked.jsonl", "--observe", "default"]
+    args = ["UnknownRead.xum", "--events", "masked.jsonl", "--observe", "default"]
     mismatch = driver.call(args, "failed")
     if mismatch["first"]["masks"] != {"lost": 16, "gained": 1, "changed": 8}:
         raise ValueError(mismatch)
@@ -69,16 +69,16 @@ def observations(driver):
 
 
 def check(compiler):
-    with TemporaryDirectory(prefix="xdl native streams ") as temp:
+    with TemporaryDirectory(prefix="xumi native streams ") as temp:
         work = Path(temp)
         driver = Native(work, compiler.resolve(strict=True))
         reference.elastic(driver)
         for depth in (3, 4):
             reference.pipeline(driver, depth)
         reference.crossing(driver)
-        for name in ("UnknownRead.xdl", "partial.jsonl"):
+        for name in ("UnknownRead.xum", "partial.jsonl"):
             shutil.copyfile(reference.HERE / name, work / name)
-        driver.check("unknown", ["UnknownRead.xdl"], reference.FIELD, ["--events", "partial.jsonl"],
+        driver.check("unknown", ["UnknownRead.xum"], reference.FIELD, ["--events", "partial.jsonl"],
                      "unknown", (6, "after", "unknown", "data_out", "known", None))
         archive = json.loads((reference.HERE / "results.json").read_text())
         if archive["refusals"] != driver.refusals or archive["cases"].keys() != driver.cases.keys():

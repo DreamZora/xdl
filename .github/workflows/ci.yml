@@ -67,21 +67,21 @@ jobs:
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           sudo apt-get update -q
           sudo apt-get install -y --no-install-recommends bubblewrap libncurses6 iverilog yosys yosys-abc
-      - run: cargo build --release --locked --bin xdl
+      - run: cargo build --release --locked --bin xumi
       - name: Check the library and run examples without Python in the sandbox
         run: |
-          target/release/xdl catalog check --std --library-root stdlib
-          python3 -B .github/tests/examples.py target/release/xdl
-          sh .agents/skills/xdl/scripts/check-examples.sh target/release/xdl stdlib
+          target/release/xumi catalog check --std --library-root stdlib
+          python3 -B .github/tests/examples.py target/release/xumi
+          sh .agents/skills/xumi/scripts/check-examples.sh target/release/xumi stdlib
       - name: Package the Xmake addon and run it outside the checkout
         run: |
-          addon="$RUNNER_TEMP/xdl-xmake-addon.tar.gz"
+          addon="$RUNNER_TEMP/xumi-xmake-addon.tar.gz"
           python3 -B -m experiments.alpha addon HEAD "$addon"
-          .github/tests/xmake.sh target/release/xdl "$addon"
+          .github/tests/xmake.sh target/release/xumi "$addon"
       - name: Check both RTL dialects and both direct netlists
         run: |
-          python3 -B -m experiments.stage5.check_extra --compiler target/release/xdl
-          python3 -B -m experiments.stage8a.small --compiler target/release/xdl
+          python3 -B -m experiments.stage5.check_extra --compiler target/release/xumi
+          python3 -B -m experiments.stage8a.small --compiler target/release/xumi
 
   orc:
     name: LLVM ORC
@@ -103,4 +103,4 @@ jobs:
           cargo test --locked --features llvm-orc --test orc_cli --test orc_memory \
             --test orc_events --test orc_edits --test orc_semantics --test orc_wide \
             --test orc_width_source --test sim_expansion
-          sh .agents/skills/xdl/scripts/check-examples.sh target/debug/xdl stdlib orc
+          sh .agents/skills/xumi/scripts/check-examples.sh target/debug/xumi stdlib orc

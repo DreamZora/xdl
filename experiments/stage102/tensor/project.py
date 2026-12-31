@@ -17,7 +17,7 @@ FORMATS = ("sv", "v", "rtlil", "gates")
 def prepare(folder, compiler, job):
     copytree(HERE / "design", folder, dirs_exist_ok=True)
     copytree(HERE.parents[2] / "stdlib", folder / "stdlib")
-    args = [compiler, "engine.xdl", "--library-root", "grid", "--library-root", "spill",
+    args = [compiler, "engine.xum", "--library-root", "grid", "--library-root", "spill",
             "--library-root", "stdlib"]
     for name, value in job.params.items():
         args += ["-P", f"{name}={value}"]
@@ -39,9 +39,9 @@ def build(work, args, *options):
 def census(work, args, job, case):
     sources = json.loads(build(work, args[:args.index("-P")], "--emit", "sources"))
     libraries = {b["key"]: b["path"] for b in sources["bindings"]}
-    if libraries != {"std.queues": "stdlib/std/queues.xdl",
-                     "tensor.compute": "grid/tensor/compute.xdl",
-                     "tensor.results": "spill/tensor/results.xdl"}:
+    if libraries != {"std.queues": "stdlib/std/queues.xum",
+                     "tensor.compute": "grid/tensor/compute.xum",
+                     "tensor.results": "spill/tensor/results.xum"}:
         raise ValueError(f"wrong sources {libraries}")
     ir = json.loads(build(work, args, "--emit", "ir"))
     definitions, root = ir["definitions"], ir["top"]

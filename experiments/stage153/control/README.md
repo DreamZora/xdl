@@ -4,7 +4,7 @@
 
 ## 交易判据
 
-首次设想用 `!rst` 屏蔽组合应答。原程序在 `grant.xdl:6` 报 `E_RESET`（复位不能当数据）；仅移除此门控会在第 1 拍沿后出现 `ack` 实际 1、预期 0。改为分开检查原始组合应答与有效沿交付，不再要求复位期间的电平为 0。复位仍同时驱动两个有效请求，逐项检查所有输出及首个后续写入。
+首次设想用 `!rst` 屏蔽组合应答。原程序在 `grant.xum:6` 报 `E_RESET`（复位不能当数据）；仅移除此门控会在第 1 拍沿后出现 `ack` 实际 1、预期 0。改为分开检查原始组合应答与有效沿交付，不再要求复位期间的电平为 0。复位仍同时驱动两个有效请求，逐项检查所有输出及首个后续写入。
 
 `oracle.py` 用服务次序列表独立选择主端，按地址在整数表上累加，不取 DUT 输出作预期。先让 B 在停顿时到达，再让 A 加入，即使 A 是复位后的优先主端，交付的也必须是 B。随后轮流访问每个地址，专查加法回卷、未命中与复位，再送固定种子的竞争请求。每个完整配置都核对沿前和沿后；第一拍仅核对复位后。
 
@@ -14,23 +14,23 @@
 
 ## 复测
 
-从仓库根执行，首条只需开发版程序。矩阵中 `external` 替换的是地址 0 的 **XDL 模型**，其余地址仍调用原来的 `bucket`。独立 Verilog 实现由第二个命令显式选择，不能仅凭矩阵通过认定 IP 行为正确。
+从仓库根执行，首条只需开发版程序。矩阵中 `external` 替换的是地址 0 的 **Xumi 模型**，其余地址仍调用原来的 `bucket`。独立 Verilog 实现由第二个命令显式选择，不能仅凭矩阵通过认定 IP 行为正确。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage153/control
-"$x" project "$d/xdl.toml" --matrix
-"$x" rtl_ip "$d/control.xdl" --lib "$d/grant.xdl" --lib "$d/bucket.xdl" \
-    --lib "$d/ip/head_counter.xdl" -P N=3 --instance control.first \
+"$x" project "$d/xumi.toml" --matrix
+"$x" rtl_ip "$d/control.xum" --lib "$d/grant.xum" --lib "$d/bucket.xum" \
+    --lib "$d/ip/head_counter.xum" -P N=3 --instance control.first \
     --manifest "$d/ip/ip.toml" --sim "$d/default.jsonl" \
     --yosys "$(command -v yosys)" --iverilog "$(command -v iverilog)" --vvp "$(command -v vvp)"
 ```
 
-[检查器](__main__.py)用 Python 3.10+ 标准库重算全部预期，检查 IR 的每个实例、两处 XDL 注错和撤回。加 `--hardware` 需要 Yosys（含 ABC）、Icarus 和 vvp，另查四种输出、实际 IP、旧锁和恢复。`--scale` 单独复查展开限额；选择含 LLVM 的程序并加 `--jit` 复查 ORC。
+[检查器](__main__.py)用 Python 3.10+ 标准库重算全部预期，检查 IR 的每个实例、两处 Xumi 注错和撤回。加 `--hardware` 需要 Yosys（含 ABC）、Icarus 和 vvp，另查四种输出、实际 IP、旧锁和恢复。`--scale` 单独复查展开限额；选择含 LLVM 的程序并加 `--jit` 复查 ORC。
 
 ```sh
 python3 -m experiments.stage153.control "$x" --hardware --scale
-python3 -m experiments.stage153.control target/static-orc/x86_64-unknown-linux-gnu/release/xdl --jit
+python3 -m experiments.stage153.control target/static-orc/x86_64-unknown-linux-gnu/release/xumi --jit
 ```
 
 ## 哪一处修改影响交付
@@ -44,8 +44,8 @@ python3 -m experiments.stage153.control target/static-orc/x86_64-unknown-linux-g
 | stress | 98 | 100 | 285 | 251 / 1 | 393 | 2222 / 108 | 1828 / 107 |
 | external | 3 | 4 | 94 | 61 / 12 | 13 | 91 / 14 | 79 / 13 |
 
-四种配置各有 4 个定义。原首目标是薄包装，再例化共享的 `bucket`；外部模型 [ip/head_counter.xdl](ip/head_counter.xdl) 独立累加，因而层次少一个实例，但组合深度反而增加。压力配置逐个地址串接选择器，逻辑级数随目标数增加；100 个展开实例用于功能与规模复测，不用于承诺器件频率。
+四种配置各有 4 个定义。原首目标是薄包装，再例化共享的 `bucket`；外部模型 [ip/head_counter.xum](ip/head_counter.xum) 独立累加，因而层次少一个实例，但组合深度反而增加。压力配置逐个地址串接选择器，逻辑级数随目标数增加；100 个展开实例用于功能与规模复测，不用于承诺器件频率。
 
-- 将所有 [bucket](bucket.xdl) 更新改成减法，第 5 拍沿后 `value` 应为 9，实际为 7；只把首目标的输入改接 `inc_a`，同拍实际为 3。两者均保留 4 拍正确前缀，恢复后各通过 94 拍。
+- 将所有 [bucket](bucket.xum) 更新改成减法，第 5 拍沿后 `value` 应为 9，实际为 7；只把首目标的输入改接 `inc_a`，同拍实际为 3。两者均保留 4 拍正确前缀，恢复后各通过 94 拍。
 - [外部计数器](ip/external.v)漏接步长最高位时，原锁拒绝修改。单独测试修改版在第 5 拍沿后读到 1 而非 9，未交付绑定文件。还原后以原锁重放 94 拍，RTL 和综合后均通过。
 - 独立容量探测：N=16,384 时解释器通过 5 拍，覆写和读回最后两个地址，展开 16,386 个子实例。N=16,385 时 `j=16383` 超过 65,536 个静态绑定，报 `E_LIMIT`。此大档没有运行综合或 ORC，不能替代上表四档的完整检查。

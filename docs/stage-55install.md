@@ -1,10 +1,10 @@
 # 55d　独立交付与扩展包校验成本
 
-**默认版只交付一个 `xdl` 就能直接使用本地包。** 在安装了常规 Linux 运行库的主机上，检查、生成双 RTL、两级 RTLIL 和解释执行都无需 Python、厂商 SDK、LLVM 或包管理器。显式目录提供候选实现，`--device` 选择器件。以下命令从仓库根运行，第一条输出逻辑模型，第二条对同一源码选择工程自定义的物理实现。
+**默认版只交付一个 `xumi` 就能直接使用本地包。** 在安装了常规 Linux 运行库的主机上，检查、生成双 RTL、两级 RTLIL 和解释执行都无需 Python、厂商 SDK、LLVM 或包管理器。显式目录提供候选实现，`--device` 选择器件。以下命令从仓库根运行，第一条输出逻辑模型，第二条对同一源码选择工程自定义的物理实现。
 
 ```sh
-xdl examples/stage54bind/Bank.xdl --extension examples/stage54bind/local --emit sv
-xdl examples/stage54bind/Bank.xdl --extension examples/stage54bind/local --device lab --emit sv
+xumi examples/stage54bind/Bank.xum --extension examples/stage54bind/local --emit sv
+xumi examples/stage54bind/Bank.xum --extension examples/stage54bind/local --device lab --emit sv
 ```
 
 ## 隔离环境复核
@@ -19,9 +19,9 @@ xdl examples/stage54bind/Bank.xdl --extension examples/stage54bind/local --devic
 
 默认版增加 866,744 字节（20.36%）。均为原始 release 文件，未另做 strip，动态库体积另计。旧版只参与无库配对。
 
-- [Bank](../examples/stage54bind/Bank.xdl) 同时传入工程包与另一份器件包。[两层全积](../experiments/stage54perf/fixture.py) 只传根包，两个纯 XDL 包用清单声明私有依赖。分别使用精确 `--library`、`--extension`、显式目录加 `--extension-lock`，四种逻辑输出与同引擎轨迹逐字节相同。去掉入口均报 `E_IMPORT`。
+- [Bank](../examples/stage54bind/Bank.xum) 同时传入工程包与另一份器件包。[两层全积](../experiments/stage54perf/fixture.py) 只传根包，两个纯 Xumi 包用清单声明私有依赖。分别使用精确 `--library`、`--extension`、显式目录加 `--extension-lock`，四种逻辑输出与同引擎轨迹逐字节相同。去掉入口均报 `E_IMPORT`。
 - 独立计算 Bank 的 48 拍沿前与沿后值和 96 次显式事件结果，包含首次沿前的未知位。两层全积逐拍核对 4,096 拍，含 16 次复位。ORC 版用解释器和显式 ORC 分别核对隐式沿，默认版请求 ORC 报 `E_TARGET`。显式事件只测解释器。
-- Bank 加 `--device lab` 后两份 RTL 都出现 `LabReg` 和 `LabGate`。指定 `lab` 或 `ice40` 仿真仍逐条符合 XDL 模型，工具明确提示未运行物理验证。未知选择报 `E_SELECT`。隔离结果只证明物理实例的静态替换，实际引脚与外部模型由[独立数字回放](stage-55eda.md)核对。
+- Bank 加 `--device lab` 后两份 RTL 都出现 `LabReg` 和 `LabGate`。指定 `lab` 或 `ice40` 仿真仍逐条符合 Xumi 模型，工具明确提示未运行物理验证。未知选择报 `E_SELECT`。隔离结果只证明物理实例的静态替换，实际引脚与外部模型由[独立数字回放](stage-55eda.md)核对。
 - 初测发现 Rust 导出的 Unicode 路径使用原始 UTF-8，Python 按 ASCII 转义后的字节比较时拒绝等义锁。修复 `153933b2` 后，两边可直接读取对方生成的锁，包括含空格和非基本平面汉字的路径。交换输入次序与相对、绝对目录后仍通过。改写已登记的外部模型或私有依赖成员，带旧锁的 SV 输出和仿真均报 `E_LOCK`，恢复后可复现原始 SV。
 
 ## 编译与仿真开销
@@ -48,6 +48,6 @@ Linux x86-64、Ryzen 9 7945HX 的逻辑核 8、Rust 1.99.0。各版采用各自�
 
 无库与额外验锁均未触发[54f 筛查线](stage-54perf.md#怎样比较)。无库峰值两轮每对都较高，内存增长的组成尚未分解。目录组的 CLI 完整 SV、首条结果、首个非零结果和短轨迹首轮触发，复测未同时满足幅度、离差、次数三个条件。长回放包含输入输出和 JSON 处理，不能推断内核吞吐或硬件成本。
 
-**稳定的额外开销出现在重复校验。** 同一 V1 进程连续请求 8 次相同 SV，三个定义全部复用，仍每次多约 0.3 ms，两轮分别 12/12 对较慢。[文件探针](../experiments/stage55install/audit.json)独立统计增加一次热请求的系统调用。精确绑定与根包路径分别打开 5 和 9 次 XDL、0 和 2 次清单，`statx` 从 10 增至 34 次。短路径的 `readlink` 从 0 增至 83 次。再增加 8 层目录后分别为 0 与 179 次。探针能确认额外文件访问与路径深度的关系，无法分摊解析、摘要、权限检查和系统调用的时间。
+**稳定的额外开销出现在重复校验。** 同一 V1 进程连续请求 8 次相同 SV，三个定义全部复用，仍每次多约 0.3 ms，两轮分别 12/12 对较慢。[文件探针](../experiments/stage55install/audit.json)独立统计增加一次热请求的系统调用。精确绑定与根包路径分别打开 5 和 9 次 Xumi、0 和 2 次清单，`statx` 从 10 增至 34 次。短路径的 `readlink` 从 0 增至 83 次。再增加 8 层目录后分别为 0 与 179 次。探针能确认额外文件访问与路径深度的关系，无法分摊解析、摘要、权限检查和系统调用的时间。
 
 [第 56 阶段](stage-56.md)已分开核对路径长度与目录深度，在 Linux 上优化已登记路径的检查，仍保留登记与发现时的两次核验。重新请求仍须发现文件、路径指向和权限的变化，锁校验与首错位置保持一致。复测需同时保留新增冲突、越权和失败后恢复用例。

@@ -10,7 +10,7 @@
 | --- | --- |
 | 登记 | `8ac9861` 存放任务摘要、事前判据和[文件清单](../experiments/stage50hold/SHA256SUMS)的 SHA-256 |
 | 冻结和解封 | `051bcaa` 的 `experimental-product` 单独开启，程序前缀 `38b858a2`，启用 LLVM ORC 为 `1d307440`。`dc566c4` 公开合同与模型，清单摘要与登记一致 |
-| 首试 | `97c1fb1` 提交[普通库写法](../experiments/stage50hold/ordinary/Ledger.xdl)和[原生表达式](../experiments/stage50hold/native/Ledger.xdl)首稿。`3bcdf13` 保存[20 次执行记录](../experiments/stage50hold/first.json)，均无诊断，未修稿 |
+| 首试 | `97c1fb1` 提交[普通库写法](../experiments/stage50hold/ordinary/Ledger.xum)和[原生表达式](../experiments/stage50hold/native/Ledger.xum)首稿。`3bcdf13` 保存[20 次执行记录](../experiments/stage50hold/first.json)，均无诊断，未修稿 |
 | 旧版与复跑 | `c58d9ec` 对照 [`edc4926` 的旧版](../experiments/stage50hold/legacy.json)，程序 `e0306283`。普通写法的输入、解释器轨迹、四种输出及其映射文件逐字节相同。旧版分别拒绝两种新拼写，均报 `E_CALL`。`d367af0` 归档[完整结果](../experiments/stage50hold/results.json)和[编辑样本](../experiments/stage50hold/time.json) |
 
 ## 比对账单

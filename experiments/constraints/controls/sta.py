@@ -36,7 +36,7 @@ def check_model(liberty):
 
 
 def constraints(timing, mapping, scene):
-    if (timing["format"] != "xdl-timing-v1" or timing["scenario"] != "default"
+    if (timing["format"] != "xumi-timing-v1" or timing["scenario"] != "default"
             or timing["unconstrained_io"] != ["clear_n"] or timing["unconstrained_clocks"]
             or timing["exceptions"] or timing["clock_bindings"] or timing["requirements"]
             or len(timing["clocks"]) != 1):

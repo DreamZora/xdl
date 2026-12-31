@@ -38,8 +38,8 @@ result = re ? ((raddr == waddr) ? merged : old) : previous;
 
 ```sh
 python3 -m unittest discover -s experiments/stage39four -t .
-cargo build --release --locked --bin xdl
-cargo build --release --locked --bin xdl --features experimental-rtlil-forwarding --target-dir target/word
-python3 -m experiments.stage39four --baseline target/release/xdl \
-    --candidate target/word/release/xdl --out target/check39four --compare
+cargo build --release --locked --bin xumi
+cargo build --release --locked --bin xumi --features experimental-rtlil-forwarding --target-dir target/word
+python3 -m experiments.stage39four --baseline target/release/xumi \
+    --candidate target/word/release/xumi --out target/check39four --compare
 ```

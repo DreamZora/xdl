@@ -87,7 +87,7 @@ def verify(work, exe, lib, params):
                                          "Field", len(rows)))
     stats = dict(inputs=len(rows), partial=sum("x" in a+b for (a, b), _ in rows))
     for kind in ("explicit", "Field"):
-        path = HERE / (kind+".xdl")
+        path = HERE / (kind+".xum")
         args = opts + (["--library-root", lib] if kind == "Field" else [])
         notice = kind == "Field" and params != (8, 3, 3)
 
@@ -99,7 +99,7 @@ def verify(work, exe, lib, params):
                 "NOTICE N_UNVERIFIED_PARAMS: std.bits.select_range " in s for s in lines), lines)
             return p.stdout
 
-        events = run(HERE / "Cold.xdl", "--lib", path, "--events", "events",
+        events = run(HERE / "Cold.xum", "--lib", path, "--events", "events",
                      "--known-bits", "--batch-size", "64")
         samples = list(map(json.loads, events.splitlines()))
         require(samples.pop() == dict(checked=0, engine="interpreter", events=len(rows),
@@ -130,7 +130,7 @@ def verify(work, exe, lib, params):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--library-root", type=Path, default=HERE/"lib")
     args = parser.parse_args()
     result = {}

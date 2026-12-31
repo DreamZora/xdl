@@ -105,8 +105,9 @@ def project(name):
 
 
 def message(top, files, emit):
-    libs = sorted(f for f in files if f.endswith(".xdl") and f != top)
-    timing = sorted(f for f in files if f.endswith(".xdlt"))
+    suffix = Path(top).suffix
+    libs = sorted(f for f in files if f.endswith(suffix) and f != top)
+    timing = sorted(f for f in files if f.endswith(suffix + "t"))
     return dict(version=1, top=top, libs=libs, emit=emit, timing=timing, sim="read.jsonl")
 
 

@@ -18,16 +18,16 @@ def build(work, compiler, key):
     cfg, mode = key.split('_')
     original = mode == 'original'
     roots = ['--library-root', ROOT/'experiments/stage167/lib', '--library-root', ROOT/'stdlib']
-    path = HERE/'hand/replies.xdl'
+    path = HERE/'hand/replies.xum'
     if mode in ('fixed', 'param'):
-        path = work/'replies.xdl'
+        path = work/'replies.xum'
         path.write_text(run(work, compiler, 'wiring', 'emit', HERE/'replies.json', 'chain', *roots))
     source = HERE/'original' if original else HERE
-    args = [*roots, '--lib', path, '--lib', source/'burst.xdl']
-    run(work, compiler, 'expand', HERE/'sampler.xdl.in', '--config', HERE/(cfg+'.toml'),
-        '--root', ROOT, '-o', 'sampler.xdl', *args)
-    sampler = run(work, compiler, 'sampler.xdl', *args, '--emit', 'sv')
-    for f in ('tb.sv', 'digest.xdl'):
+    args = [*roots, '--lib', path, '--lib', source/'burst.xum']
+    run(work, compiler, 'expand', HERE/'sampler.xum.in', '--config', HERE/(cfg+'.toml'),
+        '--root', ROOT, '-o', 'sampler.xum', *args)
+    sampler = run(work, compiler, 'sampler.xum', *args, '--emit', 'sv')
+    for f in ('tb.sv', 'digest.xum'):
         copyfile(HERE/'receiver'/f, work/f)
     flags = ['BLUE'] if cfg == 'blue' else []
     if mode == 'param':

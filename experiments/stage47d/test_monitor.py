@@ -3,7 +3,7 @@
 from copy import deepcopy
 import unittest
 
-from xdl_tools.contracts.monitor import Contract, binding, inspect
+from xumi_tools.contracts.monitor import Contract, binding, inspect
 
 
 def port(name="rx", kind="bit", width=1):

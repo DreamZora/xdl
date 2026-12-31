@@ -7,12 +7,12 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from xdl_tools.editor.navigation import Index, navigate
-from xdl_tools.editor.rename import rename
-from xdl_tools.editor.server import Server
-from xdl_tools.editor.syntax import TOKEN, format_text
-from xdl_tools.editor.text import Document
-from xdl_tools.project import digest, encoded
+from xumi_tools.editor.navigation import Index, navigate
+from xumi_tools.editor.rename import rename
+from xumi_tools.editor.server import Server
+from xumi_tools.editor.syntax import TOKEN, format_text
+from xumi_tools.editor.text import Document
+from xumi_tools.project import digest, encoded
 from ..stage6a.oracle import vectors_text, verify_trace
 from ..stage13.cases import Case
 from ..stage45fmt.__main__ import TARGETS, normalize, require
@@ -21,7 +21,7 @@ from .test_layout import FUNCTION, PUBLIC
 
 
 def replay(compiler, work, case):
-    request = dict(version=1, top="Input.xdl", params=case.params, emit=TARGETS,
+    request = dict(version=1, top="Input.xum", params=case.params, emit=TARGETS,
                    no_source_comments=True, sim="inputs.jsonl")
     raw = subprocess.run([compiler, "--session-v1"], cwd=work, input=json.dumps(request)+"\n",
                          text=True, capture_output=True, timeout=30)
@@ -34,17 +34,17 @@ def replay(compiler, work, case):
 
 
 def roundtrip(compiler, work, case):
-    source = work / "Input.xdl"
+    source = work / "Input.xum"
     if case.name == "Pick":
         original = FUNCTION
     else:
-        text = (PUBLIC / f"{case.name}.xdl").read_text()
+        text = (PUBLIC / f"{case.name}.xum").read_text()
         original = "\n".join(line.lstrip() for line in text.split("\n"))
     source.write_text(original)
     vectors = work / "inputs.jsonl"
     vectors.write_text(vectors_text(case))
     before = replay(compiler, work, case)
-    command = [sys.executable, "-m", "xdl_tools", "editor", "fmt", "--compiler", compiler,
+    command = [sys.executable, "-m", "xumi_tools", "editor", "fmt", "--compiler", compiler,
                "--write", source]
     subprocess.run(command, check=True, timeout=30)
     final = source.read_text()
@@ -60,7 +60,7 @@ def roundtrip(compiler, work, case):
 
 
 def generated(compiler, work, extra=""):
-    top, library, cell = [work / name for name in ("Top.xdl", "lib.xdl", "Cell.xdl")]
+    top, library, cell = [work / name for name in ("Top.xum", "lib.xum", "Cell.xum")]
     top.write_text(f"""import bench.cells as A
 module Top(in x:bit, out y:bit){{
     for r in 2 {{
@@ -71,7 +71,7 @@ module Top(in x:bit, out y:bit){{
     {extra}
     drive y = u[1][1].q
 }}""")
-    library.write_text('library Cells {export Cell from "Cell.xdl"}')
+    library.write_text('library Cells {export Cell from "Cell.xum"}')
     cell.write_text('module Cell(in d:bit,out q:bit){drive q=d}')
     server = Server(compiler, libraries={"bench.cells": library})
     server.versioned = server.transactional = True

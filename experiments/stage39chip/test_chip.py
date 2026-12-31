@@ -33,7 +33,7 @@ class Chip(unittest.TestCase):
             self.assertEqual(row["mapped"], prior["cells"])
             self.assertEqual(row["sha256"]["ram.il"], prior["sha256"]["source"])
             self.assertEqual(row["sha256"]["mapped.v"], prior["sha256"]["mapped.v"])
-            self.assertEqual(row["sha256"]["Ram.xdl"], sha256(variant("new", case).encode()).hexdigest())
+            self.assertEqual(row["sha256"]["Ram.xum"], sha256(variant("new", case).encode()).hexdigest())
             for name in ("data.hex", "pins.pcf"):
                 self.assertEqual(row["sha256"][name], digest(SOCKET/name))
 

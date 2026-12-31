@@ -1,6 +1,6 @@
 //! A path-imported library can itself carry the key that distinguishes its peer.
 use std::{collections::BTreeMap, fs, sync::Arc};
-use xdl::project::{load_mapped_imports_at, source_manifest_with_libraries, Build, Project};
+use xumi::project::{load_mapped_imports_at, source_manifest_with_libraries, Build, Project};
 
 type Texts = BTreeMap<String, String>;
 
@@ -9,7 +9,7 @@ fn files() -> Texts {
         "Top", "host", "Wrap", "first", "second", "BaseCell", "WrapCell",
     ]
     .map(|stem| {
-        let path = format!("{stem}.xdl");
+        let path = format!("{stem}.xum");
         let text = fs::read_to_string(format!("experiments/stage44c/fixture/{path}")).unwrap();
         (path, text)
     })
@@ -17,7 +17,7 @@ fn files() -> Texts {
 }
 
 fn load(disk: &Texts, keys: &Texts) -> Texts {
-    let mut inputs = Texts::from([("Top.xdl".into(), disk["Top.xdl"].clone())]);
+    let mut inputs = Texts::from([("Top.xum".into(), disk["Top.xum"].clone())]);
     let mut reads = Vec::new();
     load_mapped_imports_at(&mut inputs, keys, |file, _, _| {
         reads.push(file.to_owned());
@@ -28,10 +28,10 @@ fn load(disk: &Texts, keys: &Texts) -> Texts {
     inputs
 }
 
-fn build(p: &mut Project, files: &Texts, keys: &Texts) -> xdl::Result<Build> {
+fn build(p: &mut Project, files: &Texts, keys: &Texts) -> xumi::Result<Build> {
     p.build_with_libraries(
         files,
-        "Top.xdl",
+        "Top.xum",
         &Default::default(),
         &[],
         &Texts::new(),
@@ -47,7 +47,7 @@ fn compare(p: &mut Project, disk: &Texts, keys: &Texts) -> Build {
     );
     let graph = source_manifest_with_libraries(&inputs, keys).unwrap();
     assert_eq!(graph["bindings"].as_array().unwrap().len(), 1);
-    assert_eq!(graph["bindings"][0]["source"], "WrapCell.xdl");
+    assert_eq!(graph["bindings"][0]["source"], "WrapCell.xum");
     assert_eq!(graph["bindings"][0]["key"], "common.src");
     let hot = build(p, &inputs, keys).unwrap();
     let cold = build(&mut Project::default(), disk, keys).unwrap();
@@ -71,12 +71,12 @@ fn compare(p: &mut Project, disk: &Texts, keys: &Texts) -> Build {
 fn an_import_inside_the_second_math_library_resolves_the_first() {
     let mut files = files();
     let keys = Texts::from([
-        ("common.src".into(), "./first.xdl".into()),
-        ("not.used".into(), "absent.xdl".into()),
+        ("common.src".into(), "./first.xum".into()),
+        ("not.used".into(), "absent.xum".into()),
     ]);
     let mut p = Project::default();
     let original = compare(&mut p, &files, &keys);
-    let top = files.get_mut("Top.xdl").unwrap();
+    let top = files.get_mut("Top.xum").unwrap();
     let mut lines: Vec<_> = top.lines().collect();
     lines.swap(0, 1);
     *top = lines.join("\n") + "\n";
@@ -89,8 +89,8 @@ fn an_import_inside_the_second_math_library_resolves_the_first() {
         ));
     }
     files.insert(
-        "BaseCell.xdl".into(),
-        files["BaseCell.xdl"].replace("!d", "d"),
+        "BaseCell.xum".into(),
+        files["BaseCell.xum"].replace("!d", "d"),
     );
     let edited = compare(&mut p, &files, &keys);
     assert_eq!(edited.rebuilt, edited.order);
@@ -100,24 +100,24 @@ fn an_import_inside_the_second_math_library_resolves_the_first() {
 #[test]
 fn invalid_graphs_cannot_replace_the_last_valid_snapshot() {
     let files = files();
-    let keys = Texts::from([("common.src".into(), "first.xdl".into())]);
+    let keys = Texts::from([("common.src".into(), "first.xum".into())]);
     let mut p = Project::default();
     let good = compare(&mut p, &files, &keys);
     for (name, text, code) in [
-        ("WrapCell.xdl", files["BaseCell.xdl"].clone(), "E_LIBRARY"),
+        ("WrapCell.xum", files["BaseCell.xum"].clone(), "E_LIBRARY"),
         (
-            "BaseCell.xdl",
-            format!("import Math from \"second.xdl\"\n{}", files["BaseCell.xdl"]),
+            "BaseCell.xum",
+            format!("import Math from \"second.xum\"\n{}", files["BaseCell.xum"]),
             "E_CYCLE",
         ),
         (
-            "first.xdl",
-            files["first.xdl"].replace("library Math", "library Wrong"),
+            "first.xum",
+            files["first.xum"].replace("library Math", "library Wrong"),
             "E_IMPORT",
         ),
         (
-            "WrapCell.xdl",
-            files["WrapCell.xdl"].replace("First.Cell", "First.Hidden"),
+            "WrapCell.xum",
+            files["WrapCell.xum"].replace("First.Cell", "First.Hidden"),
             "E_VISIBILITY",
         ),
     ] {
@@ -125,12 +125,12 @@ fn invalid_graphs_cannot_replace_the_last_valid_snapshot() {
         bad.insert(name.into(), text);
         if code == "E_VISIBILITY" {
             bad.insert(
-                "Hidden.xdl".into(),
-                files["BaseCell.xdl"].replace("Cell", "Hidden"),
+                "Hidden.xum".into(),
+                files["BaseCell.xum"].replace("Cell", "Hidden"),
             );
             bad.insert(
-                "first.xdl".into(),
-                files["first.xdl"].replace('}', "private Hidden from \"Hidden.xdl\" }"),
+                "first.xum".into(),
+                files["first.xum"].replace('}', "private Hidden from \"Hidden.xum\" }"),
             );
         }
         let hot = build(&mut p, &load(&bad, &keys), &keys).unwrap_err();

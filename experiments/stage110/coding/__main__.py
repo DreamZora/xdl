@@ -13,7 +13,7 @@ from ...stage22.hardware import replay
 from ...stage78lang import require, word
 from ...stage78lang.replay import interpreter
 from ...stage80select import ternary, unpack
-from ...stage97.components import FORMATS, LIB as OLD, compile_xdl
+from ...stage97.components import FORMATS, LIB as OLD, compile_xumi
 from ...stage97.components.select import outputs
 
 HERE = Path(__file__).resolve().parent
@@ -100,7 +100,7 @@ def march(width):
 
 
 def command(work, exe, name, width, lib, key):
-    filename = name + ".xdl"
+    filename = name + ".xum"
     path = HERE / filename if lib else HERE / "explicit" / filename
     text = path.read_text().replace("import trial.coding", f"import {key}.coding")
     (work / filename).write_text(text)
@@ -119,7 +119,7 @@ def test_pins(work, exe, width, lib, key):
                  for pins, want in rows if "x" not in pins])
     cmd = command(work, exe, case.name, width, lib, key)
     (work / "known.jsonl").write_text(vectors_text(case))
-    verify_trace(case, compile_xdl(work, *cmd, "--sim", "known.jsonl"))
+    verify_trace(case, compile_xumi(work, *cmd, "--sim", "known.jsonl"))
     mixed = [(dict(clk=0, rst=0, payload=int(p.replace("x", "0"), 2),
                    mask=int("".join("1" if c == "x" else "0" for c in p), 2)), result)
              for p, result in rows if "x" in p]
@@ -132,22 +132,22 @@ def test_pins(work, exe, width, lib, key):
 
 def project(work, exe, case, lib, key):
     cmd = command(work, exe, case.name, case.params["W"], lib, key)
-    meta = json.loads(compile_xdl(work, *cmd, "--emit", "netmap"))
+    meta = json.loads(compile_xumi(work, *cmd, "--emit", "netmap"))
     graph = {symbol: {k: v["definition"] for k, v in unit["instances"].items()}
              for symbol, unit in meta["definitions"].items()}
     if lib:
         children = {Path(unit["source"]) for symbol, unit in meta["definitions"].items()
                     if symbol != case.name}
-        require(children == {lib / key / (name + ".xdl") for name in
+        require(children == {lib / key / (name + ".xum") for name in
                              ("binary_to_gray", "gray_to_binary")}, children)
     vectors = work / "vectors.jsonl"
     vectors.write_text(vectors_text(case))
-    verify_trace(case, compile_xdl(work, *cmd, "--sim", vectors))
+    verify_trace(case, compile_xumi(work, *cmd, "--sim", vectors))
     costs = {}
     for fmt in FORMATS:
         dest = work / fmt
         dest.mkdir()
-        text = compile_xdl(work, *cmd, "--emit", fmt)
+        text = compile_xumi(work, *cmd, "--emit", fmt)
         costs[fmt] = replay(dest, case, graph, fmt, text, None, case.state_bits)
     if not lib:
         return dict(cost=costs)
@@ -157,21 +157,21 @@ def project(work, exe, case, lib, key):
                         ("gray = bad_address", "gray = ordinal", "last_failure"))
     require(text.count(term) == 1, term)
     path.write_text(text.replace(term, wrong))
-    error = compile_xdl(work, *cmd, "--sim", vectors, error="E_MISMATCH:")
+    error = compile_xumi(work, *cmd, "--sim", vectors, error="E_MISMATCH:")
     require(f"signal={pin} " in error, error)
     path.write_text(text)
-    verify_trace(case, compile_xdl(work, *cmd, "--sim", vectors))
+    verify_trace(case, compile_xumi(work, *cmd, "--sim", vectors))
     return dict(cost=costs, fault=error.split("E_MISMATCH: ")[1].split(" inputs=")[0])
 
 
 def boundaries(work, exe, lib, key):
     cmd = command(work, exe, "convert", 65, OLD, "trial")
-    old = compile_xdl(work, *cmd, "--emit", "ir", error="E_CONSTRAINT:")
+    old = compile_xumi(work, *cmd, "--emit", "ir", error="E_CONSTRAINT:")
     require("W <= 64" in old and "convert.decoder" in old, old)
     cmd = command(work, exe, "convert", 0, lib, key)
-    compile_xdl(work, *cmd, "--emit", "ir", error="E_PARAM:")
+    compile_xumi(work, *cmd, "--emit", "ir", error="E_PARAM:")
     cmd = command(work, exe, "convert", 66, lib, key)
-    compile_xdl(work, *cmd[:-2], "--emit", "ir", error="E_IMPORT:")
+    compile_xumi(work, *cmd[:-2], "--emit", "ir", error="E_IMPORT:")
     result = subprocess.run([*cmd, "--emit", "ir"], cwd=work, text=True,
                             capture_output=True, check=True, timeout=30)
     require(result.stderr.count("NOTICE N_UNVERIFIED_PARAMS:") == 2 and
@@ -200,7 +200,7 @@ def run(exe, lib, key):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--standard", type=Path, help="use an explicit std.coding root")
     args = parser.parse_args()
     lib, key = (args.standard.resolve(), "std") if args.standard else (HERE / "lib", "trial")

@@ -18,7 +18,7 @@ impl Work {
     }
 
     fn replay(&self) -> Command {
-        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xdl"));
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xumi"));
         cmd.current_dir(&self.0).args([
             "replay",
             "plan",
@@ -82,7 +82,7 @@ fn reject_ambiguous_or_executable_contracts_without_invoking_a_tool() {
 }
 
 #[test]
-#[ignore = "set XDL_YOSYS, XDL_IVERILOG and XDL_VVP to actual tool paths"]
+#[ignore = "set XUMI_YOSYS, XUMI_IVERILOG and XUMI_VVP to actual tool paths"]
 fn mapped_simultaneous_edges_and_overlapping_lsb_links() {
     let dir = Work::new();
     let tool = |name| {
@@ -90,9 +90,9 @@ fn mapped_simultaneous_edges_and_overlapping_lsb_links() {
             .canonicalize()
             .unwrap()
     };
-    let yosys = tool("XDL_YOSYS");
-    let iverilog = tool("XDL_IVERILOG");
-    let vvp = tool("XDL_VVP");
+    let yosys = tool("XUMI_YOSYS");
+    let iverilog = tool("XUMI_IVERILOG");
+    let vvp = tool("XUMI_VVP");
     let run = || {
         dir.replay()
             .arg("--yosys")
@@ -126,7 +126,7 @@ fn mapped_simultaneous_edges_and_overlapping_lsb_links() {
 {"inputs":{"rise":0,"fall":1,"d":0},"expect":{"q":18446744073709551617,"pulse":1}}
 {"inputs":{"rise":1,"fall":1,"d":0},"expect":{"q":0,"pulse":1}}
 "#;
-    let mut plan = json!({"format":"xdl-replay-v1","top":"Sample","inputs":{"rise":1,"fall":1,"d":65},
+    let mut plan = json!({"format":"xumi-replay-v1","top":"Sample","inputs":{"rise":1,"fall":1,"d":65},
         "outputs":{"q":65,"pulse":1},"cells":{"$dff":2},"clocks":{"rise":"rising","fall":"falling"},
         "links":[["d",format!("{name}.D")],[format!("{name}.D[64]"),"d[64]"]],"events":4,"warmup":0});
     let write_plan = |plan: &Value| fs::write(dir.0.join("plan"), plan.to_string()).unwrap();

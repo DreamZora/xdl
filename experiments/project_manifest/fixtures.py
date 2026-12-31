@@ -61,7 +61,7 @@ def verify(compiler):
             raise ValueError(f"{name}: fixture drift")
     with TemporaryDirectory() as tmp:
         path = Path(tmp)
-        fifo = run(path, compiler, ROOT / "examples/fifo2/next.xdl", "--emit", "v")
+        fifo = run(path, compiler, ROOT / "examples/fifo2/next.xum", "--emit", "v")
         write_dut(path, fifo + "\n" + (ROOT / "experiments/hierarchy_probe/Chain.v").read_text(), "v")
         simulate(path, pipe_design("Chain"), rows, "v")
     print("Rig: 96 reference samples. Chain: 101 samples checked against Verilog.")

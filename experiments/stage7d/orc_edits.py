@@ -21,7 +21,7 @@ from .summary import line, table
 REBUILT = dict(initial=4, unchanged=0, parameter=3, comment=3, leaf=3,
                other=2, timing=0, error=None, repair=0)
 FILES = ("examples/orc_edits.rs", "examples/orc_edits/scenario.rs",
-         "examples/counter/next.xdl", "examples/hierarchy/Lane.xdl")
+         "examples/counter/next.xum", "examples/hierarchy/Lane.xum")
 TIMES = ("build_ns", "plan_ns", "orc_ns", "prepare_ns", "replay_ns", "check_ns", "total_ns")
 FIELDS = ("round", "edit", "first", "mode", "outcome", "rebuilt", "reused",
           "timing_rebound", "plan_reused", "samples", *TIMES)

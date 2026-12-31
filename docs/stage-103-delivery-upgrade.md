@@ -3,7 +3,7 @@
 **先换程序，再换标准库与调用方。** [原私有版](1.0.1.md)和本地候选的 `--version` 都显示 `xdl 1.0.1`。用解包目录和签收记录区分它们。保留完整旧安装、工程和锁，在副本中操作。
 
 1. 用新程序和旧库编译原调用。核对 `--emit sources` 的来源和 `--emit signature` 的参数与引脚，再用原激励检查结果。
-2. 切换库根时对照[原调用](../experiments/patchkit/examples/std/LimitStage.xdl)与[迁移版](../experiments/stage103/delivery/examples/std/LimitStage.xdl)。`std.numeric` 下的 `XExtend`、`XNarrow` 改为 `extend`、`narrow`，`std.flow` 下的 `XStored` 改为 `stored`。保留原参数。只传一个标准库根，重新生成引用模块名的 RTL、测试台及映射。
+2. 切换库根时对照[原调用](https://github.com/DreamZora/xdl/blob/v0.1.0a1/experiments/patchkit/examples/std/LimitStage.xdl)与[迁移版](https://github.com/DreamZora/xdl/blob/v0.1.0a1/experiments/stage103/delivery/examples/std/LimitStage.xdl)。`std.numeric` 下的 `XExtend`、`XNarrow` 改为 `extend`、`narrow`，`std.flow` 下的 `XStored` 改为 `stored`。保留原参数。只传一个标准库根，重新生成引用模块名的 RTL、测试台及映射。
 3. 用工程自己的锁工具确认实际依赖后换锁。使用仓库可选工具时，先运行 `python3 -m xdl_tools project xdl.toml --compiler "$new/xdl" --write-lock`，再用 `--locked` 替换 `--write-lock` 验证。直接调用 `xdl` 不需要该工具。
 4. 回退时一起恢复程序、库、调用方和旧锁，对照干净构建与原激励。仅恢复库根会与新锁冲突。
 

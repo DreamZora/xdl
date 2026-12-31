@@ -2,13 +2,13 @@ schema = 1
 device = "lab.synthetic"
 
 [source]
-file = "../stage9b/SampleTop.xdl"
-libs = ["../stage9b/SampleReg.xdl"]
+file = "../stage9b/SampleTop.xum"
+libs = ["../stage9b/SampleReg.xum"]
 clock = "clk"
 inputs = { rst = "reset", enable = 1, data = 1 }
 
 [sink]
-file = "../stage9b/FastToggle.xdl"
+file = "../stage9b/FastToggle.xum"
 libs = []
 clock = "clk"
 inputs = { rst = "reset" }

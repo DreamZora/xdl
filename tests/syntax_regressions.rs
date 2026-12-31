@@ -1,5 +1,5 @@
 //! Stage 44a checks the parser itself, before unrelated elaboration diagnostics.
-use xdl::{compile, syntax, Error};
+use xumi::{compile, syntax, Error};
 
 fn reject(text: &str, code: &str, token: &str) -> Error {
     let e = syntax::parse(text).unwrap_err();
@@ -133,7 +133,7 @@ fn unclocked_state_errors_point_to_the_statement_and_require_a_clock() {
 #[test]
 fn memory_port_annotations_are_invalid_even_in_an_eligible_block() {
     reject("module T(in x:bit){ port y:bit = x }", "E_SYNTAX", ":");
-    let ram = include_str!("../examples/storage/ram.xdl");
+    let ram = include_str!("../examples/storage/ram.xum");
     compile("ram", ram, &Default::default()).unwrap();
     let annotated = ram.replace("port result =", "port result: uint[W] =");
     reject(&annotated, "E_SYNTAX", ":");
@@ -195,7 +195,7 @@ fn ambiguous_newlines_cannot_hide_hardware_or_constraints() {
                 .map(|p| timing[..p].chars().count() + 1)
                 .unwrap()
         );
-        let path = format!("import K from \"foo{separator}bar.xdl\" module T(in x:bit){{}}");
+        let path = format!("import K from \"foo{separator}bar.xum\" module T(in x:bit){{}}");
         let err = reject(&path, "E_SYNTAX", separator);
         assert_eq!(syntax::header(&path).unwrap_err().at, err.at);
         reject(
@@ -256,7 +256,7 @@ fn every_incomplete_prefix_is_rejected_without_a_panic() {
         drive q=y ? bit_at(u.bits_out,W-1) : 0
     }";
     let library =
-        "library L { export Probe from \"探针/甲.xdl\" private Inner from \"inner.xdl\" }";
+        "library L { export Probe from \"探针/甲.xum\" private Inner from \"inner.xum\" }";
     let timing = "timing for T.u { clock c=period(10ns,rise=0ns,fall=5ns) }";
     syntax::parse(module).unwrap();
     syntax::header(library).unwrap();

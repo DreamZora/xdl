@@ -1,4 +1,4 @@
-"""Host-only acceptance: run the selected xdl, native EDA and design data in an empty root."""
+"""Host-only acceptance: run the selected xumi, native EDA and design data in an empty root."""
 import argparse
 import json
 from pathlib import Path
@@ -30,7 +30,7 @@ def sandbox(compiler, config, chipdb, project, runs):
 
     # Preserve the relative locations of the EDA executables and data files.
     # Only nextpnr's external chip database has a compiled-in absolute path.
-    mount(compiler, "/xdl")
+    mount(compiler, "/xumi")
     mount(Path("/bin/sh"), "/bin/sh")
     mount(chipdb, chipdb)
     mount(project, "/project")
@@ -68,7 +68,7 @@ def sandbox(compiler, config, chipdb, project, runs):
             libs[path.name] = path
     for name, path in libs.items():
         mount(path, path if name.startswith("ld-linux") else "/libs/" + name)
-    prefix += ["--bind", runs, "/runs", "--chdir", "/project", "/xdl"]
+    prefix += ["--bind", runs, "/runs", "--chdir", "/project", "/xumi"]
     return prefix
 
 
@@ -76,10 +76,10 @@ def inputs(folder):
     for name in ["origin.toml", "tiles.toml", "hx.toml", "hx8k.pcf"]:
         shutil.copyfile(HERE / name, folder / name)
     for side in ("before", "after"):
-        shutil.copyfile(LOG / side / "try1.xdl", folder / f"{side}.xdl")
+        shutil.copyfile(LOG / side / "try1.xum", folder / f"{side}.xum")
     shutil.copyfile(LOG / "pins.pcf", folder / "hx1k.pcf")
     shutil.copyfile(HERE.parent / "stage36a/data.hex", folder / "data.hex")
-    shutil.copyfile(LOG / "ports.xdlt", folder / "ports.xdlt")
+    shutil.copyfile(LOG / "ports.xumt", folder / "ports.xumt")
     (folder / "log.jsonl").write_text("".join(json.dumps(v) + "\n" for v in oracle.rows()))
     for target in ("hx1k", "hx8k"):
         original = (HERE / f"{target}.toml").read_text()
@@ -146,8 +146,8 @@ def main():
     inputs(project)
     command = sandbox(args.compiler, args.tools, args.chipdb.resolve(), project, runs)
 
-    def run(label, target, timing="ports.xdlt", status=0, error=None):
-        invocation = [*command, "diff", "before.xdl", "after.xdl", "--image", "DATA=data.hex",
+    def run(label, target, timing="ports.xumt", status=0, error=None):
+        invocation = [*command, "diff", "before.xum", "after.xum", "--image", "DATA=data.hex",
                       "--timing", timing, "--toolchain", "tools.toml", "--target", target + ".toml",
                       "--physical-out", "/runs/" + label, "--json"]
         result = subprocess.run(invocation, text=True, capture_output=True, timeout=300)
@@ -159,9 +159,9 @@ def main():
         return json.loads(result.stdout)["physical"]
 
     base = (project / "hx1k.toml").read_text()
-    clocks = (project / "ports.xdlt").read_text()
-    (project / "bad.xdlt").write_text("\n".join(l for l in clocks.splitlines() if "input freeze" not in l))
-    run("missing", "hx1k", "bad.xdlt", 1, "E_PHYSICAL_TIMING")
+    clocks = (project / "ports.xumt").read_text()
+    (project / "bad.xumt").write_text("\n".join(l for l in clocks.splitlines() if "input freeze" not in l))
+    run("missing", "hx1k", "bad.xumt", 1, "E_PHYSICAL_TIMING")
     (project / "duplicate.toml").write_text(base.replace("[1, 7, 41]", "[1, 1]"))
     run("duplicate", "duplicate", status=1, error="unique seeds")
     for part in ["hx1k", "hx8k"]:
@@ -175,8 +175,8 @@ def main():
             and issues[0]["increase"] > 0 and issues[0]["seed"] == 41, issues)
     print("strict", issues, flush=True)
     (project / "single.toml").write_text(one)
-    (project / "fast.xdlt").write_text(clocks.replace("40ns", "1ns"))
-    issues = run("fast", "single", "fast.xdlt", 1)["budget"]["violations"]
+    (project / "fast.xumt").write_text(clocks.replace("40ns", "1ns"))
+    issues = run("fast", "single", "fast.xumt", 1)["budget"]["violations"]
     require({v["side"] for v in issues if v["quantity"] == "slack_ps" and v["value"] < 0}
             == {"old", "new"}, issues)
     print("fast", issues, flush=True)

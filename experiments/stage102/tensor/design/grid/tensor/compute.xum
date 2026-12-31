@@ -1,0 +1,6 @@
+library compute {
+    export panel from "panel.xum"
+    private column from "column.xum"
+    private mac from "mac.xum"
+    private product from "product.xum"
+}

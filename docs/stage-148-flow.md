@@ -1,10 +1,10 @@
 # 第 148 阶段：在不同分组宽度间传递有效项
 
-当两侧每拍传输的项数互不整除，或末组不足时，可用 [`repack`](../experiments/stage148flow/lib/trial/repack.xdl)。它改变分组方式，保留每个选中项的类型、顺序与帧边界。无需保留边界且恰好能凑齐组时，先考虑更简单的 [`gather` / `scatter`](stage-140-stream.md)。
+当两侧每拍传输的项数互不整除，或末组不足时，可用 [`repack`](../experiments/stage148flow/lib/trial/repack.xum)。它改变分组方式，保留每个选中项的类型、顺序与帧边界。无需保留边界且恰好能凑齐组时，先考虑更简单的 [`gather` / `scatter`](stage-140-stream.md)。
 
-[记录调用](../experiments/stage148flow/records.xdl)把每个被选中的 9 位记录从两项输入重排到三项输出。调用者给出本地数组形状与方向接口，再在同一个同步域连接：
+[记录调用](../experiments/stage148flow/records.xum)把每个被选中的 9 位记录从两项输入重排到三项输出。调用者给出本地数组形状与方向接口，再在同一个同步域连接：
 
-```xdl
+```xumi
 array Input[A]: Entry
 array Output[B]: Entry
 interface Chunk { out data: Input, out keep: uint[A], out last: bit, out valid: bit, in ready: bit }
@@ -29,12 +29,12 @@ sync rising(clk) reset high(rst) {
 公开判据 `77c66da6`，组件 `a39c9e68`。第 143 阶段程序 `3f2e46a8` 通过[两项独立用途与位串对照](../experiments/stage148flow/README.md)。[参考模型](../experiments/stage148flow/traffic.py)在接受时就将选中的项排成完整输出组及残余，而非模拟内部存储和偏移寄存器。八档共 1,948 拍，每个实现接受 1,432 项，交付 1,383 项，复位取消 49 项；332 个帧尾中 316 个交付、16 个取消，含 84 个空结束拍。另有 377 拍输出受阻和 548 拍同时收发。
 
 - **记录。** 同一个字节可以带不同标志，标志和掩码相互独立。2→3 档接受 180 项，交付 176 项，复位取消 4 项。将空结束拍的尾标压低，首次在第 2 拍沿后报 `dst_last` 应为 1、实际为 0。把元素换成同宽 `uint[9]` 在接线处报 `E_TYPE`。
-- **采集。** [补码窗口](../experiments/stage148flow/samples.xdl)只对实际交付的有效负数累计。3→2 档接受 212 项，交付 204 项，复位取消 8 项。漏掉就绪条件时，第 10 拍沿后 `negatives` 应为 0、实际为 2。换无符号类型在接线处拒绝。两项行为故障均由四种硬件输出综合前后复现了同一首差。
+- **采集。** [补码窗口](../experiments/stage148flow/samples.xum)只对实际交付的有效负数累计。3→2 档接受 212 项，交付 204 项，复位取消 8 项。漏掉就绪条件时，第 10 拍沿后 `negatives` 应为 0、实际为 2。换无符号类型在接线处拒绝。两项行为故障均由四种硬件输出综合前后复现了同一首差。
 - **未知位。** [部分初始化 RAM](../experiments/stage148flow/unknown/README.md)在第 10 个事件呈现待交付组 `1001x1x11100`，已知掩码 3935、规范化值 2396。受阻期间补写原 RAM，缓存里的未知位仍保持。34 个事件由解释器、ORC、四种输出综合前后分别核对。错把所有输入项视为有效时，第 10 个事件的尾标错误；修正后恢复。
 
 ## 逻辑成本与等待
 
-[手写版](../experiments/stage148flow/bit_buffer.xdl)用位偏移与可变移位，按外部约定打包和解包。组件版保留类型，用项索引写入。迁移两处调用各改一个文件，记录调用增 5 删 9 行，采集调用增 8 删 11 行。对照本身只说明这两种实现的取舍，不能据此断言所有形式的位串都更贵。
+[手写版](../experiments/stage148flow/bit_buffer.xum)用位偏移与可变移位，按外部约定打包和解包。组件版保留类型，用项索引写入。迁移两处调用各改一个文件，记录调用增 5 删 9 行，采集调用增 8 删 11 行。对照本身只说明这两种实现的取舍，不能据此断言所有形式的位串都更贵。
 
 下表为 SystemVerilog 经 Yosys 0.52 `synth -flatten -noabc` 后的 **触发器位 / 组合单元 / 最长级数 / 就绪反传级数**，含使用者逻辑。补码题含 16 位负数计数器。见[全部四种输出](../experiments/stage148flow/results.jsonl)。
 

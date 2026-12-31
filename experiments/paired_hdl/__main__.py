@@ -15,10 +15,15 @@ def replay(paths, suite, answers, workers):
     records = [json.loads(line) for line in (answers / "attempts.jsonl").read_text().splitlines()]
 
     def compare(job, event):
-        lang = job["lang"]
-        file = FILES[lang]
+        # Read each sealed answer under its historical name. The migrated
+        # starter is byte-identical; evaluate it under today's tool identifier.
+        archived = job["lang"] == "xdl"
+        if archived:
+            job = dict(job, lang="xumi")
+        file = FILES[job["lang"]]
         folder = suite / job["task"]
-        name = f"{job['id']}/{event['number']}/{file}"
+        saved = "Trial.xdl" if archived else file
+        name = f"{job['id']}/{event['number']}/{saved}"
         source = (answers / name).read_bytes()
         edits = changes((folder / "start" / file).read_bytes(), source)
         data = preflight["tasks"][job["task"]]
@@ -53,21 +58,21 @@ def replay(paths, suite, answers, workers):
 def main():
     parser = ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
-    for name, args in [("check", "xdl task"), ("create", "xdl suite root"), ("serve", "root"),
-                       ("finish", "root"), ("collect", "root out"), ("replay", "xdl suite out")]:
+    for name, args in [("check", "xumi task"), ("create", "xumi suite root"), ("serve", "root"),
+                       ("finish", "root"), ("collect", "root out"), ("replay", "xumi suite out")]:
         command = actions.add_parser(name)
         for key in args.split():
             command.add_argument(key, type=Path)
-        if "xdl" in args:
+        if "xumi" in args:
             command.add_argument("--cache", type=Path, default=Path("target/stage94"))
         if name not in ("finish", "collect"):
             command.add_argument("-j", type=int, default=4)
     opts = parser.parse_args()
     if opts.action == "check":
         folders = {opts.task.name: opts.task}
-        validate(tools(opts.xdl, opts.cache), folders, opts.j)
+        validate(tools(opts.xumi, opts.cache), folders, opts.j)
     elif opts.action == "create":
-        prepare(opts.xdl, opts.cache, opts.suite, opts.root, opts.j)
+        prepare(opts.xumi, opts.cache, opts.suite, opts.root, opts.j)
     elif opts.action == "serve":
         serve(opts.root, opts.j)
     elif opts.action == "finish":
@@ -75,7 +80,7 @@ def main():
     elif opts.action == "collect":
         print(collect(opts.root, opts.out)["by_language"])
     else:
-        replay(tools(opts.xdl, opts.cache), opts.suite, opts.out, opts.j)
+        replay(tools(opts.xumi, opts.cache), opts.suite, opts.out, opts.j)
 
 
 if __name__ == "__main__":

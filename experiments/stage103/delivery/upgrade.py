@@ -6,8 +6,8 @@ from shutil import copyfile, copytree
 import subprocess
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import require
-from xdl_tools.project import ProjectError, build, digest
+from xumi_tools.coverage import require
+from xumi_tools.project import ProjectError, build, digest
 from experiments.patch_migration import POINTS, samples, vectors
 from experiments.patch_migration.__main__ import call, signature
 from experiments.stage76 import inventory

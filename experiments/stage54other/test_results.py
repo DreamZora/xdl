@@ -16,7 +16,7 @@ class XC7Test(unittest.TestCase):
                                for sel in range(4) for mask in range(16))
 
     def test_original_failure_and_recovery(self):
-        top = Path("examples/stage54other/StatusMux.xdl").read_bytes()
+        top = Path("examples/stage54other/StatusMux.xum").read_bytes()
         initial = top.replace(b"index", b"channel")
         self.assertEqual(hashlib.sha256(initial).hexdigest(), self.report["initial_source_sha256"])
         self.assertIn("channel (reserved word)", self.report["initial_error"])

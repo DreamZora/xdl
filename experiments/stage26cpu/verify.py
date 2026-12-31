@@ -19,12 +19,12 @@ def canonical(text):
     # Preserve all operations, ports, wire names, cell types, widths and constants.
     # Only the package prefixes and source spans change in this experiment.
     text = re.sub(r'(?m)^  attribute \\src "[^"\n]+"$', "", unqualify(text))
-    return re.sub(r"(?m) +// xdl:[^\n]+$", "", text)
+    return re.sub(r"(?m) +// xumi:[^\n]+$", "", text)
 
 
 def emitted(design, compiler, folder):
     folder.mkdir(parents=True)
-    design.xdl(compiler, "--emit", "netmap", "-o", folder/"map.json")
+    design.xumi(compiler, "--emit", "netmap", "-o", folder/"map.json")
     mapping = json.loads((folder/"map.json").read_bytes())
     if mapping["top"] != TOP or mapping["images"] != {
         k: digest(design.work/(k.lower()+".hex")) for k in ("CODE", "DATA")
@@ -34,7 +34,7 @@ def emitted(design, compiler, folder):
         if digest(design.work/src) != expected:
             raise ValueError(f"changed source {src}")
     for target, name in FILES.items():
-        design.xdl(compiler, "--emit", target, "-o", folder/name)
+        design.xumi(compiler, "--emit", target, "-o", folder/name)
         if digest(folder/name) != mapping["outputs"][target]["sha256"]:
             raise ValueError(f"netmap disagrees with {target}")
     return mapping
@@ -69,7 +69,7 @@ def missing(design, compiler):
         run(design.work, compiler, *args, "--emit", "sources")
     except ToolFailure as error:
         msg = str(error).splitlines()[1]
-        if error.code != 1 or "PipeCore32.xdl:" not in msg or "E_IMPORT" not in msg or "soc.cpu.ops" not in msg:
+        if error.code != 1 or "PipeCore32.xum:" not in msg or "E_IMPORT" not in msg or "soc.cpu.ops" not in msg:
             raise
         return msg
     raise ValueError("unbound CPU arithmetic package accepted")

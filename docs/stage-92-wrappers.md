@@ -15,8 +15,8 @@
 路径数依次对应 (N,W) 为 (1,1)、(3,3)、(4,33)。N 是主链级数，镜像另有一个 W+1 位的特化。三列均只写一份 `choose`。原稿已把选择函数放在 Register 内，重复来自两个模块各自写下同一记录和同一方向接口。表中的改动按设计文件计，脚本与报告不在内。移出指不再给这个工程传入该模块和索引，原件未动。
 
 - 原稿中的 Stage 构造 `Word`，Register 接收和返回同名同布局的记录。只调换 Register 字段顺序时，三个参数点都在 Stage 第 7 行第 15 列得到 `E_TYPE`，指出第一项 data 与 valid 不匹配，并指向 Register 第 1 行第 68 列的形参。再同步修改 Stage 后通过。
-- [按字段接线](../experiments/stage92/wrappers/fields/Stage.xdl)时，原顶层和两个库索引不变。`d_valid`、`d_data` 进入 [Register](../experiments/stage92/wrappers/fields/Register.xdl)，由它构造记录、选择新旧值，再分别驱动 `q_valid` 和 `q_data`。记录次序从此属于 Register 内部。Stage 与 Top 两端仍分别声明 Link。
-- [合并状态](../experiments/stage92/wrappers/merged/Stage.xdl)后只从 `demo.pipe` 导入 Stage，使用普通字段端口。顶层对外仍为 `sink src:Link` 和 `source dst:Link`，对内改为 `a_data`、`b_ready` 等信号，Stage 上原来的六个接口字段不再带有 `interface_pins` 信息。每级时钟、复位和使能语义不变。
+- [按字段接线](../experiments/stage92/wrappers/fields/Stage.xum)时，原顶层和两个库索引不变。`d_valid`、`d_data` 进入 [Register](../experiments/stage92/wrappers/fields/Register.xum)，由它构造记录、选择新旧值，再分别驱动 `q_valid` 和 `q_data`。记录次序从此属于 Register 内部。Stage 与 Top 两端仍分别声明 Link。
+- [合并状态](../experiments/stage92/wrappers/merged/Stage.xum)后只从 `demo.pipe` 导入 Stage，使用普通字段端口。顶层对外仍为 `sink src:Link` 和 `source dst:Link`，对内改为 `a_data`、`b_ready` 等信号，Stage 上原来的六个接口字段不再带有 `interface_pins` 信息。每级时钟、复位和使能语义不变。
 
 ## 外部结果与内部排查
 
@@ -45,7 +45,7 @@
 | Stage 的 `r`、`bank.q` | 映射改为 `bank.q_valid` 和 `bank.q_data`。直接读旧 `bank.q` 报 `E_NAME` | 不再有 bank 层或 r，Stage 从 saved 驱动字段 |
 | `choose` 的内部结果名 | 名字中的调用行号由 6 变为 9 | 名字中的调用行号由 6 变为 10 |
 
-三列都拒绝从 Top 读 `mirror.r` 和 `mirror.saved`。能在 RTL 调试层次看到内部信号，并不赋予上层 XDL 对它的读取权限。调用行号生成的临时名也不宜作为跨版本接口。
+三列都拒绝从 Top 读 `mirror.r` 和 `mirror.saved`。能在 RTL 调试层次看到内部信号，并不赋予上层 Xumi 对它的读取权限。调用行号生成的临时名也不宜作为跨版本接口。
 
 **适用条件。** 生产和消费记录的逻辑能归同一处维护时，按字段封装可降低布局维护成本。如果多个独立模块都需要构造同一记录、静态核对同宽类型身份或调用同一函数，拆字段会失去跨模块记录核对，仍应与共享声明的方案比较。如果已有工程依赖内部端口、方向信息或状态路径，应先确认迁移范围。本例仅检验一个工程的三种组织方式，不能据此决定采用新语言语法。
 
@@ -58,4 +58,4 @@ python3 -m experiments.stage92.wrappers
 python3 -m unittest experiments.stage92.wrappers.test_wrappers
 ```
 
-运行入口默认逐项比对归档。要另存本轮结果，可加 `--save target/wrappers.json`，目标文件必须不存在。第一次使用本机工具环境时先执行 `source target/p38/env.sh`。双构建分别放在 `target/stage92/default/release/xdl` 和 `target/stage92/orc/release/xdl`。
+运行入口默认逐项比对归档。要另存本轮结果，可加 `--save target/wrappers.json`，目标文件必须不存在。第一次使用本机工具环境时先执行 `source target/p38/env.sh`。双构建分别放在 `target/stage92/default/release/xumi` 和 `target/stage92/orc/release/xumi`。

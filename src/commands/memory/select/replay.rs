@@ -6,7 +6,7 @@ use num_bigint::BigUint;
 use num_traits::{One, ToPrimitive, Zero};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
-use xdl::sim::{memory::Bits, EventInterpreter, ObservedBits, Values};
+use xumi::sim::{memory::Bits, EventInterpreter, ObservedBits, Values};
 
 pub(super) fn requests(text: &str) -> Result<Vec<Values>, String> {
     let mut rows = Vec::new();
@@ -212,7 +212,7 @@ impl Model<'_> {
 pub(super) fn run(
     intent: &Intent,
     plan: &Plan,
-    design: &xdl::ir::Design,
+    design: &xumi::ir::Design,
     rows: &[Values],
     capture: bool,
 ) -> Result<Replay, String> {

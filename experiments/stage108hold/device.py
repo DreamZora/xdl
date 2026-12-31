@@ -9,7 +9,7 @@ from experiments.stage94.check import leaves, run
 
 
 def mapped(work, job):
-    share = (Path(os.environ.get("XDL_ICE_ROOT", "/usr")) / "share").resolve()
+    share = (Path(os.environ.get("XUMI_ICE_ROOT", "/usr")) / "share").resolve()
     model = share / "yosys/ice40/cells_sim.v"
     run(work, "yosys", "-qp",
         f"read_verilog -sv dut.sv; synth_ice40 -device hx -top {job.top} -json ice.json; "

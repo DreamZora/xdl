@@ -2,4 +2,4 @@ kind = "asynchronous"
 source = "tx_clk"
 target = "rx_clk"
 reason = "Both independent toggle controls are held until acknowledgement."
-waive = ["EventMeter.link.ack -> EventMeter.link.xdl$confirmed$meta", "EventMeter.link.req -> EventMeter.link.xdl$arrived$meta"]
+waive = ["EventMeter.link.ack -> EventMeter.link.xum$confirmed$meta", "EventMeter.link.req -> EventMeter.link.xum$arrived$meta"]

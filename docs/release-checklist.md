@@ -1,4 +1,4 @@
-# XDL 交付验收
+# Xumi 交付验收
 
 ## GitHub Actions：从提交到发布
 
@@ -8,7 +8,7 @@
 
 ### 先演练，再推送一个版本标签
 
-1. 更新 `Cargo.toml` 中的包版本及 `Cargo.lock` 里对应的 `xdl` 条目，提交并推送待发修订。用 `python3 -B -m experiments.alpha identity HEAD` 确认[标签、通道和附件名](../experiments/alpha/README.md#先核对发布身份)。
+1. 更新 `Cargo.toml` 中的包版本及 `Cargo.lock` 里对应的 `xumi` 条目，提交并推送待发修订。用 `python3 -B -m experiments.alpha identity HEAD` 确认[标签、通道和附件名](../experiments/alpha/README.md#先核对发布身份)。
 2. 在 [Actions → Release](https://github.com/DreamZora/xdl/actions/workflows/release.yml) 选择 **Run workflow** 和待发分支，或执行 `gh workflow run release.yml --ref main`。手动运行只演练，不建立标签、草稿或发行版。检查该次运行的提交、测试、附件与校验表。
 3. 在同一提交上推送新标签。以下以 Cargo 版本 `0.1.0-alpha.2` 为例；已发布的标签不能复用。
 
@@ -16,7 +16,7 @@
 set -eu
 tag=v0.1.0a2
 python3 -B -m experiments.alpha identity HEAD --tag "$tag"
-git tag -a "$tag" -m "XDL $tag" HEAD
+git tag -a "$tag" -m "Xumi $tag" HEAD
 git push origin "refs/tags/$tag"
 ```
 
@@ -24,11 +24,13 @@ git push origin "refs/tags/$tag"
 
 ### 检查下载物与处理失败
 
+程序包和材料包按标签去掉开头的 `v` 命名。例如 `v0.1.0a2` 对应 `xumi-0.1.0a2-linux-x86_64.tar.gz` 和 `xumi-0.1.0a2-linux-x86_64-materials.tar.gz`。更名不改变已有标签或发行附件。
+
 - 两次独立构建的程序包、配套材料包和 [Xmake 插件](../integrations/xmake/README.md)各自必须逐字节相同。通过重链接、隔离执行和硬件回放后，连同 `verification.json` 和 `SHA256SUMS` 上传，下载到新目录对照原始构建记录和 Git 修订验包。用已验静态程序在[隔离环境](../.github/tests/README.md#验证-xmake-插件归档)安装并运行下载的插件。Actions 产物保留 7 天。
 - 只有新标签的发布任务有仓库写权限。全部检查通过后才创建草稿，回下载五件附件逐字节核对，再次确认远端标签指向后公开。核对已下载的附件时，使用该次运行摘要中的校验记录，参见[独立验包](../experiments/alpha/README.md#核对下载物)。
 - 网络或运行器故障可重跑失败任务。若已留下草稿，先核对其来源和附件，确认未发布后由维护者处理草稿再重跑。已有发行版或同标签草稿均阻止自动覆盖。源码或版本有误时应提交修正并使用新版本标签。
 
-## 0.1.0 Alpha 1 预发行
+## 0.1.0 Alpha 1 预发行（更名前）
 
 1. 记录候选源码与 [166～172 验收范围](../experiments/through172/README.md)。先按下面的许可清单核对材料。从同一提交构建普通和静态 ORC 两版，并按[打包入口](../experiments/alpha/README.md)两次独立构建 Linux x86-64 静态解释器。发行附件不含试用库或 LLVM。
 2. 核对打包与离线源码重建、程序和第三方重链接输入。使用解包程序执行新命令、独立工程与两版联验，检查失败、恢复和无 Python 环境。记录器件模型、实际覆盖和未证明项。按配对协议复测四语，结果提交与候选源码提交分别列出。
@@ -39,7 +41,7 @@ git push origin "refs/tags/$tag"
 以[源码修订及随附声明](../RIGHTS.md)区分开发版和[旧私有版](licensing/private-1.0.md)，不能只看 `1.0.1`。开发版未选用附约。历史包仍按原修订重建。
 
 1. 核对 [NCRL 固定来源](licensing/README.md)与根目录 `LICENSE`、`LICENSE.zh-CN.md` 全文一致。用 `cargo metadata --locked --offline --no-deps --format-version 1` 核对 `license_file` 指向 `LICENSE`。工程包和配套源码均须带这两份文件及 `RIGHTS.md`，逐份对照修订，缺件、替换或混用旧声明均不得签收。
-2. 单独分发的 `xdl-xmake-addon.tar.gz` 保留插件的 [Apache-2.0](../integrations/xmake/LICENSE) 和 [NOTICE](../integrations/xmake/NOTICE)，不含编译器。按本次实际依赖核对第三方告知、源码和重链接材料。非源码交付按第 6 条选择对应源码提供方式；本机测试包和依赖列表不能代替对应源码。对自行控制的公开下载入口，按第 4 条核实实际响应中的机器可读文本与数据挖掘权利保留信号。
+2. 单独分发的 `xumi-xmake-addon.tar.gz` 保留插件的 [Apache-2.0](../integrations/xmake/LICENSE) 和 [NOTICE](../integrations/xmake/NOTICE)，不含编译器。按本次实际依赖核对第三方告知、源码和重链接材料。非源码交付按第 6 条选择对应源码提供方式；本机测试包和依赖列表不能代替对应源码。对自行控制的公开下载入口，按第 4 条核实实际响应中的机器可读文本与数据挖掘权利保留信号。
 3. 分别核对修改版网络交互（第 13 条）、训练及平台义务（第 19～21 条）、修改版生产性使用（第 22 条）。必须公开的下载不得要求注册、审批或额外承诺；私有仓库地址不能代替公开下载。
 
 ## 验收证据与版本
@@ -50,10 +52,10 @@ git push origin "refs/tags/$tag"
 
 ## 新版的无 Python 验收
 
-依据[用户操作清单](python-independence.md)逐项核对实际解包程序。在隔离环境只提供用户输入、显式依赖和该项需要的外部工具。启用进程记录，核对从原始输入到交付物不需要 Python、`xdl_tools`、隐式缓存、源码仓库或预生成的必需中间文件。协作规则同样适用于编辑服务、验证和扩展任务；旧包已有签收记录不能代替新版本执行。
+依据[用户操作清单](python-independence.md)逐项核对实际解包程序。在隔离环境只提供用户输入、显式依赖和该项需要的外部工具。启用进程记录，核对从原始输入到交付物不需要 Python、`xumi_tools`、隐式缓存、源码仓库或预生成的必需中间文件。协作规则同样适用于编辑服务、验证和扩展任务；旧包已有签收记录不能代替新版本执行。
 
-- 带标准库的交付物包含 `stdlib/catalog.toml` 和清单指向的源码。移动目录后用 `xdl catalog check --catalog stdlib/catalog.toml` 核对真实签名，再用[隔离用例](../experiments/stage125/README.md#合并后的独立运行)检查未授权成员、布局不一致与恢复。
-- 用[本机验收包](../experiments/stage136delivery/README.md)核对程序、清单、递归源码和示例后，按[操作组](../experiments/through136/README.md#用解包的同一个程序复测)检查 `kit/xdl`。使用自定义任务时重验新旧锁和 `--check`，并检查隔离环境中实际使用的工具和模型。
+- 带标准库的交付物包含 `stdlib/catalog.toml` 和清单指向的源码。移动目录后用 `xumi catalog check --catalog stdlib/catalog.toml` 核对真实签名，再用[隔离用例](../experiments/stage125/README.md#合并后的独立运行)检查未授权成员、布局不一致与恢复。
+- 用[本机验收包](../experiments/stage136delivery/README.md)核对程序、清单、递归源码和示例后，按[操作组](../experiments/through136/README.md#用解包的同一个程序复测)检查 `kit/xumi`。使用自定义任务时重验新旧锁和 `--check`，并检查隔离环境中实际使用的工具和模型。
 - 每项能力分别标明原生已验、仍需迁移、外部依赖缺失或未测。仍需先运行 Python 的操作不能计为独立交付。下方各版历史清单按原修订保留。
 
 ## 1.0 正式发行（历史）
@@ -80,11 +82,11 @@ git push origin "refs/tags/$tag"
 | 判定 | 每个配置分别记录通过、预期拒绝、差异、未执行、缺模型或工具失败。拒绝说明哪类错误得到防护？正例的必查端点、事务、样本与未触发条件是否齐全？ |
 | 变更 | 与上一候选相比，哪些签名、诊断、行为、锁、资源和性能发生变化？是否已有原因、回归、迁移或撤回方案？ |
 
-主验收使用**从候选包解出的同一份默认 `xdl`**。普通动态构建和 LLVM ORC 构建另列。若交付静态 ORC，按[单文件验收](../experiments/iteration/README.md#静态-orc-单文件验收)复测解包后的程序，另核对实际链接的 LLVM、C++ 和系统库的来源、版本与随包材料。测试程序若写死开发树路径，先让它接收指定程序或在隔离副本放入该程序并核对摘要。候选修订变更后重新构建，按变化复测受影响项，最终再跑同版联合验收。
+主验收使用**从候选包解出的同一份默认 `xumi`**。普通动态构建和 LLVM ORC 构建另列。若交付静态 ORC，按[单文件验收](../experiments/iteration/README.md#静态-orc-单文件验收)复测解包后的程序，另核对实际链接的 LLVM、C++ 和系统库的来源、版本与随包材料。测试程序若写死开发树路径，先让它接收指定程序或在隔离副本放入该程序并核对摘要。候选修订变更后重新构建，按变化复测受影响项，最终再跑同版联合验收。
 
 ## 71 先让错误能被发现
 
-1. **交付预检。** 用 [F45](language-feedback.md#f45-试用包验收器误拒当前默认特性) 的失败输入校正[旧跨构建检查](../experiments/stage51/__main__.py)。按受信修订分别验旧包、当前包、改错的特性表和替换的程序。完成 [BlockFold](../examples/native/BlockFold.xdl)、[复位预算](stage-63.md#试用)与全积对照。静态包自检和跨构建验证都要通过。
+1. **交付预检。** 用 [F45](language-feedback.md#f45-试用包验收器误拒当前默认特性) 的失败输入校正[旧跨构建检查](../experiments/stage51/__main__.py)。按受信修订分别验旧包、当前包、改错的特性表和替换的程序。完成 [BlockFold](../examples/native/BlockFold.xum)、[复位预算](stage-63.md#试用)与全积对照。静态包自检和跨构建验证都要通过。
 2. **语言兼容。** 复用[历史清单和命名矩阵](stage-52compat.md)，加入 52 以后的具名类型、方向接口、显式库根、扩展和同步复位用例。逐例比较签名、位宽、驱动、实例与源位置、诊断码及支持的四种输出。覆盖未选分支、同宽错接、空展开、同名库、越界、组合环、非法跨域和失败后改回。记录因约定而有意不同的输出。
 3. **行为一致。** 对照独立预期、解释器、支持范围内的 ORC、Verilog、SystemVerilog 和两级 RTLIL 综合前后。覆盖上升与下降沿、显式事件、同时沿、复位、未知位、掩码冲突、符号和超宽值。双沿同写等拒绝例保留原判据。核对 [RTL 注释与源映射](rtl-readability.md)及关闭注释后的等价性。热构建和干净构建必须给出相同的可观察结果。
 4. **错误路径。** 复现 [F31 未知控制](stage-42four.md)、[F39 综合后恒零](stage-59packed.md)和[错误物理接线](stage-60.md)。可识别的危险组合应拒绝或引导到已验证的显式流程。对无法识别的外部流程，明确排除受影响的工具版本、配置和行为，给出独立回放命令。不能把综合器退出零当作功能一致。
@@ -95,7 +97,7 @@ git push origin "refs/tags/$tag"
 
 ### 解包后能独立完成一次修改
 
-- 复用[静态打包](../experiments/stage18/__main__.py)和[隔离验收](stage-55install.md#隔离环境复核)。交付默认单程序、普通 XDL 标准库、最小示例、快速上手、支持表、已知限制和校验清单。使用无仓库、无网络、无 Python 和 LLVM 的环境，检查 Blink、原生类型、多文件层次、用户库和本地扩展。扩展样例及所需依赖必须随对应交付物明确提供。
+- 复用[静态打包](../experiments/stage18/__main__.py)和[隔离验收](stage-55install.md#隔离环境复核)。交付默认单程序、普通 Xumi 标准库、最小示例、快速上手、支持表、已知限制和校验清单。使用无仓库、无网络、无 Python 和 LLVM 的环境，检查 Blink、原生类型、多文件层次、用户库和本地扩展。扩展样例及所需依赖必须随对应交付物明确提供。
 - 在空目录按说明完成建例、传入库和包目录、改一个参数、生成双 RTL 和两级逻辑网表、仿真、制造并定位一次错误、修复和重跑。交换目录顺序、搬到含空格和中文的路径、改动传递依赖或镜像、替换过期锁再恢复。核对错误码、源位置、引脚名和输出摘要。外部依赖只由调用方指定，不自动扫描源码同目录。
 - 单列可选的 [Python 工程工具](logical-project.md)、[编辑器](stage-14-editor.md)、ORC、目标包及 EDA 环境的获取方式、版本和命令。用所列环境验证清单、锁、未保存编辑、V1 重放与显式设备绑定。区分逻辑仿真、物理 RTL 绑定和真实映射网表回放，按[扩展入口](stage-55.md#选择路径与任务)写明不支持的组合。核心单程序不依赖这些外部任务。
 

@@ -1,6 +1,6 @@
 # 64d　联合复位的交付检查
 
-**[BufferedMeter](../examples/stage64/BufferedMeter.xdl) 使用双向翻转位握手。它要求两域一起请求清零，待两边都采样到复位后才能释放。** 独立清零在偶数相位可能不改变输出。只核对数字回放，会放过这类用法。
+**[BufferedMeter](../examples/stage64/BufferedMeter.xum) 使用双向翻转位握手。它要求两域一起请求清零，待两边都采样到复位后才能释放。** 独立清零在偶数相位可能不改变输出。只核对数字回放，会放过这类用法。
 
 [工程检查器](../experiments/stage64guard/__init__.py) `35f9fca2` 按[事前判据](../experiments/stage64guard/README.md) `b50aba77` 流式检查带 `inputs` 和 `expect` 的完整 JSONL 轨迹。先检查即将交付的向量，再按需核对同一份文件的可信映射回放报告。
 

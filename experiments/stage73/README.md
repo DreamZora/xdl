@@ -8,7 +8,7 @@
 
 ## 仓库根复测
 
-[实测与边界](../../docs/stage-73.md)。本次 Linux x86-64 使用 Rust 1.99.0、Python 3.14.4、Icarus 12.0 和 Yosys 0.52。静态构建需 Git、tar、readelf 和锁定依赖。离线检查只需 Python 3.11+。完整配对需要与首稿初检相同的 72 基线程序。可以直接用 72 交付包解出的 `xdl`（SHA-256 前缀 `5011bb6b`），也可以从冻结修订重建。以下命令在仓库根同一 shell 执行。
+[实测与边界](../../docs/stage-73.md)。本次 Linux x86-64 使用 Rust 1.99.0、Python 3.14.4、Icarus 12.0 和 Yosys 0.52。静态构建需 Git、tar、readelf 和锁定依赖。离线检查只需 Python 3.11+。完整配对需要与首稿初检相同的 72 基线程序。可以直接用 72 交付包解出的 `xumi`（SHA-256 前缀 `5011bb6b`），也可以从冻结修订重建。以下命令在仓库根同一 shell 执行。
 
 ```sh
 set -e
@@ -21,30 +21,30 @@ do
     python3 -m experiments.stage18 --revision "$rev" --out "$work/$rev.tar.gz"
     tar -xzf "$work/$rev.tar.gz" -C "$work/$rev"
 done
-base="$work/508d14f1/xdl"
-candidate="$work/1313455d/xdl"
+base="$work/508d14f1/xumi"
+candidate="$work/1313455d/xumi"
 python3 -m experiments.stage73 --baseline "$base" --compiler "$candidate" --out "$work/pair" --compare
 ```
 
 `--out` 只写新目录。可以替换候选路径复测。先校验首稿、记录的输入、初检程序和首次结果，再检验两版行为、每个首差、RTL 位置、综合工具版本和成本。两版相同的结果在 [results.json](results.json) 中存一份。候选程序摘要和本次测量时间随实跑保存，复核不要求耗时重复。单独查定位用 `python3 -m experiments.stage73.editor --compiler "$candidate"`，只对保留原坐标的旧版另加 `--legacy`。下列命令查询原生报告。
 
 ```sh
-"$candidate" examples/stage54bind/Bank.xdl --extension examples/stage54bind/local --device lab --emit binding
+"$candidate" examples/stage54bind/Bank.xum --extension examples/stage54bind/local --device lab --emit binding
 ```
 
-历史回放另需[第四轮历史补丁](../round4/README.md)、[第 63 阶段三角 Liberty](../../docs/stage-63edit.md)及 OpenSTA、[第 55 阶段数字模型](../../docs/stage-55eda.md)。先按各阶段说明准备 `XDL_LIBERTY` 和 `XDL_ICE_ROOT`。
+历史回放另需[第四轮历史补丁](../round4/README.md)、[第 63 阶段三角 Liberty](../../docs/stage-63edit.md)及 OpenSTA、[第 55 阶段数字模型](../../docs/stage-55eda.md)。先按各阶段说明准备 `XUMI_LIBERTY` 和 `XUMI_ICE_ROOT`。
 
 ```sh
 python3 -m experiments.round4.build
-for xdl in "$base" "$candidate"
+for xumi in "$base" "$candidate"
 do
     out=$(mktemp -d)
-    XDL_EDITOR_COMPILER="$xdl" python3 -m unittest discover -s experiments/editor -t .
-    python3 -m experiments.stage52editor --compiler "$xdl" --compare
-    python3 -m experiments.round4 --compiler "$xdl" > "$out/round4.json"
+    XUMI_EDITOR_COMPILER="$xumi" python3 -m unittest discover -s experiments/editor -t .
+    python3 -m experiments.stage52editor --compiler "$xumi" --compare
+    python3 -m experiments.round4 --compiler "$xumi" > "$out/round4.json"
     diff -u experiments/round4/results.json "$out/round4.json"
-    python3 -m experiments.round4.repair.score --compiler "$xdl" --verify
-    python3 -m experiments.stage63edit --compiler "$xdl" --liberty "$XDL_LIBERTY" --out "$out/63" --compare
+    python3 -m experiments.round4.repair.score --compiler "$xumi" --verify
+    python3 -m experiments.stage63edit --compiler "$xumi" --liberty "$XUMI_LIBERTY" --out "$out/63" --compare
 done
 python3 -m experiments.stage55eda --compiler "$candidate" --out "$work/eda" --compare
 ```

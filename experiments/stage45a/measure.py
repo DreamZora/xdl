@@ -24,10 +24,10 @@ FIELDS = ("kind", "round", "order", "mode", "arm", "ns", "hwm_kib")
 
 def bench(work, compiler, kind):
     rows, _ = trace(255)
-    (work/"DualFilter.xdl").write_text((HERE/"DualFilter.xdl").read_text())
+    (work/"DualFilter.xum").write_text((HERE/"DualFilter.xum").read_text())
     (work/"rows.jsonl").write_text(encoded(rows))
     normal, typed = sources()
-    request = dict(version=1, top="DualFilter.xdl", libs=["Qualifier.xdl"])
+    request = dict(version=1, top="DualFilter.xum", libs=["Qualifier.xum"])
     if kind == "sim":
         request.update(sim="rows.jsonl")
     else:
@@ -46,7 +46,7 @@ def bench(work, compiler, kind):
                 modes = ("cold", "warm") if (i+order) % 2 else ("warm", "cold")
                 for mode in modes:
                     start = perf_counter_ns()
-                    (work/"Qualifier.xdl").write_text(leaf)
+                    (work/"Qualifier.xum").write_text(leaf)
                     proc = warm[arm] if mode == "warm" else launch(work, args)
                     proc.stdin.write(data)
                     proc.stdin.flush()

@@ -10,12 +10,12 @@ from tempfile import TemporaryDirectory
 from . import hardware, oracle
 
 HERE = Path(__file__).resolve().parent
-SOURCES = ("Pair.xdl", "NegBank.xdl")
+SOURCES = ("Pair.xum", "NegBank.xum")
 REJECT = {
-    "implicit": ("Pair.xdl", "", "", "Pair.xdl:10:16: E_TARGET:"),
-    "domain": ("Pair.xdl", "next captured = journal.value", "next captured = previous", "Pair.xdl:15:25: E_CDC:"),
-    "binding": ("Pair.xdl", "n = falling(nclk)", "n = rising(nclk)", "Pair.xdl:13:38: E_CLOCK:"),
-    "registered": ("NegBank.xdl", "read_now(cells, addr)", "read_old(cells, addr, we)", "NegBank.xdl:8:13: E_RAM:"),
+    "implicit": ("Pair.xum", "", "", "Pair.xum:10:16: E_TARGET:"),
+    "domain": ("Pair.xum", "next captured = journal.value", "next captured = previous", "Pair.xum:15:25: E_CDC:"),
+    "binding": ("Pair.xum", "n = falling(nclk)", "n = rising(nclk)", "Pair.xum:13:38: E_CLOCK:"),
+    "registered": ("NegBank.xum", "read_now(cells, addr)", "read_old(cells, addr, we)", "NegBank.xum:8:13: E_RAM:"),
 }
 
 
@@ -37,7 +37,7 @@ def save_case(work, rows, expected):
 
 
 def invoke(work, binary, *args, failure=None):
-    cmd = [binary, "Pair.xdl", "--lib", "NegBank.xdl", *args]
+    cmd = [binary, "Pair.xum", "--lib", "NegBank.xum", *args]
     result = subprocess.run(cmd, cwd=work, text=True, capture_output=True, timeout=15)
     if failure:
         if result.returncode != 1 or result.stdout or not result.stderr.startswith(failure):
@@ -91,8 +91,8 @@ def faults(work, binary, rows, states, clean):
         rejected[label] = invoke(work, binary, *args, failure=prefix)
         (work/source).write_text(original)
     for label, file, old, new, event, name, bad in [
-        ("forward", "Pair.xdl", "read_old(prior", "read_new(prior", 5, "old_q", "1xxxx0101"),
-        ("mask", "NegBank.xdl", ", we, mask)", ", we)", 17, "now_q", "100010100"),
+        ("forward", "Pair.xum", "read_old(prior", "read_new(prior", 5, "old_q", "1xxxx0101"),
+        ("mask", "NegBank.xum", ", we, mask)", ", we)", 17, "now_q", "100010100"),
     ]:
         original = replace(work, file, old, new)
         _, diff = observe(work, binary, states, False)

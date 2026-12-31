@@ -1,8 +1,8 @@
 """Independent checks for both the current circuit and the last published build."""
 from hashlib import sha256
 
-from xdl_tools.coverage import require
-from xdl_tools.project import encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import encoded
 from . import CELL, INPUTS, REQUEST, model
 from .cases import ORDER
 

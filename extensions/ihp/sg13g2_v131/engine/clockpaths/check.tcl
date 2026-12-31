@@ -2,7 +2,7 @@ read_liberty view.lib
 foreach lib [get_libs *] {puts "LIB [get_name $lib]"}
 read_verilog mapped.v
 read_verilog board.v
-link_design XdlClockBoard
+link_design XumiClockBoard
 read_sdc design.sdc
 set sta_report_default_digits 6
 report_clock_properties

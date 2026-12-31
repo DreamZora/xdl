@@ -9,7 +9,7 @@ struct Case(PathBuf);
 
 impl Case {
     fn new(id: &str) -> Self {
-        let root = std::env::temp_dir().join(format!("xdl stream {id} {}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("xumi stream {id} {}", std::process::id()));
         fs::create_dir(&root).unwrap();
         Self(root)
     }
@@ -31,7 +31,7 @@ impl Drop for Case {
     }
 }
 
-const PAIR: &str = "experiments/stage150/pair.xdl";
+const PAIR: &str = "experiments/stage150/pair.xum";
 const LOCAL: &str = "experiments/stage150/local.json";
 const CROSS: &str = "experiments/stage150/cross.json";
 
@@ -40,7 +40,7 @@ fn spec(name: &str) -> Value {
 }
 
 fn run(args: &[&str], reject: &str) -> String {
-    let out = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let out = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .env_clear()
         .arg("wiring")
         .args(args)
@@ -86,10 +86,10 @@ fn source_clock_capacity_and_latency_have_separate_failures() {
 
     let original = fs::read_to_string(PAIR).unwrap();
     for (expected, actual) in [("a.data", "b.data"), ("x.ready", "y.ready")] {
-        let source = data.write("pair.xdl", &original.replace(expected, actual));
+        let source = data.write("pair.xum", &original.replace(expected, actual));
         let error = run(&["check", &contract, &source], actual);
         assert!(
-            error.contains(expected) && error.contains("pair.xdl:9:"),
+            error.contains(expected) && error.contains("pair.xum:9:"),
             "{error}"
         );
     }
@@ -118,12 +118,12 @@ fn plans_do_not_commit_a_choice_or_trust_the_requested_depth() {
         assert_eq!(option["sampled"]["latency"], delay);
         assert_eq!(option["estimate"]["state_bits"], bits);
         let src = run(&["emit", &path, kind], "");
-        let top = data.write("adapter.xdl", &src);
+        let top = data.write("adapter.xum", &src);
         let checked = report(&["check", &path, &top]);
         assert_eq!(checked["stream"]["sampled"], option["sampled"]);
         assert_eq!(checked["stream"]["estimate"], option["estimate"]);
         if i == 0 {
-            data.write("adapter.xdl", &src.replace("N = 3", "N = 1"));
+            data.write("adapter.xum", &src.replace("N = 3", "N = 1"));
             run(&["check", &path, &top], "accepted 1");
         }
     }
@@ -172,19 +172,19 @@ fn grouped_and_dual_clock_paths_observe_payload_order_and_effective_domains() {
         assert_eq!(candidate["estimate"]["state_bits"], bits);
         assert_eq!(candidate["sampled"]["latency"], delay);
         let src = run(&["emit", &path, kind], "");
-        let top = data.write("adapter.xdl", &src);
+        let top = data.write("adapter.xum", &src);
         let result = report(&["check", &path, &top]);
         assert_eq!(result["stream"]["sampled"], candidate["sampled"]);
         if kind == "gather" {
             let shifted = src.replace("pack(packer.dst.data)", "shl(pack(packer.dst.data), 8)");
-            data.write("adapter.xdl", &shifted);
+            data.write("adapter.xum", &shifted);
             run(&["check", &path, &top], "expected dst_data");
         }
     }
 }
 
 #[test]
-fn bad_specs_do_not_become_xdl_or_silently_rewire() {
+fn bad_specs_do_not_become_xumi_or_silently_rewire() {
     let data = Case::new("schema");
     // The last partial word must be counted too: 4+2+1 target
     // units appear to fit, but two complete groups cost 6+2+1.

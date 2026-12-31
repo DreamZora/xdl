@@ -7,7 +7,7 @@
 | 目标 | 失败原因 | 如何继续核验 |
 | --- | --- | --- |
 | 两个[扩展合同测试](../src/extensions/contract.rs) | 关闭局部类型标注后，`let mixed: bit` 和 `let tap: uint[2]` 在冒号处报 E_SYNTAX | 两处改为按运算和入参推导宽度。原有 IR 依赖、悬空引用和错接流水断言均保留 |
-| 五个[绑定测试](../tests/extension_binding.rs)和一个[会话测试](../tests/extension_session.rs) | 未绑定叶子 [Multiply](../examples/stage54bind/local/Multiply.xdl) 使用 `umul`，关闭全积后先在调用处报 E_CALL，未走到 F46 端口定位 | 关闭全积时要求原包明确拒绝。仅在临时副本使用[无符号部分积](../tests/fixtures/Multiply.xdl)，换入后再生成锁，继续运行原有绑定、双 RTL 和会话用例 |
+| 五个[绑定测试](../tests/extension_binding.rs)和一个[会话测试](../tests/extension_session.rs) | 未绑定叶子 [Multiply](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage54bind/local/Multiply.xdl) 使用 `umul`，关闭全积后先在调用处报 E_CALL，未走到 F46 端口定位 | 关闭全积时要求原包明确拒绝。仅在临时副本使用[无符号部分积](https://github.com/DreamZora/xdl/blob/v0.1.0a1/tests/fixtures/Multiply.xdl)，换入后再生成锁，继续运行原有绑定、双 RTL 和会话用例 |
 
 修复 `a0d294a7` 只改测试和测试输入，未改生产逻辑、原包和历史档案。逐对比较所有 8 位无符号输入的乘积和样本顺序。这项替代限于完全已知输入，未以它推断含未知位的等价性。
 

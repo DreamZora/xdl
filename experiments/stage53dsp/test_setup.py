@@ -6,8 +6,8 @@ from math import ceil
 from pathlib import Path
 from unittest import TestCase
 
-from xdl_tools.iceproduct.__main__ import check_period, load
-from xdl_tools.iceproduct.timing import DATABASE, Sdf
+from xumi_tools.iceproduct.__main__ import check_period, load
+from xumi_tools.iceproduct.timing import DATABASE, Sdf
 
 HERE = Path(__file__).resolve().parent
 

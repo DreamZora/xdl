@@ -1,7 +1,7 @@
 """Compare interpreter pins and first-error data with the independent models."""
 
-from xdl_tools.verify.formal import interface
-from xdl_tools.verify.trials import simulate
+from xumi_tools.verify.formal import interface
+from xumi_tools.verify.trials import simulate
 
 from .edit import explicit, property
 from .oracle import PRINTS, expected, print_jobs

@@ -30,9 +30,9 @@ def run(work, *command):
 
 
 def prepare(work, compiler, mode, writes, fmt):
-    (work/"Ram.xdl").write_text(variant(mode, writes))
+    (work/"Ram.xum").write_text(variant(mode, writes))
     shutil.copyfile(SOCKET/"data.hex", work/"data.hex")
-    args = [compiler, "Ram.xdl", "--image", "DATA=data.hex"]
+    args = [compiler, "Ram.xum", "--image", "DATA=data.hex"]
     (work/"source").write_text(run(work, *args, "--emit", fmt))
     if fmt in ("sv", "v"):
         run(work, "iverilog", "-g2012" if fmt == "sv" else "-g2001", "-tnull", "source")
@@ -74,10 +74,10 @@ def control(root, model):
     work.mkdir()
     base = root/"new-whole-sv"
     original = (base/"source").read_text()
-    old = "(xdl$cells$ram$write && xdl$cells$ram$ra == xdl$cells$ram$wa) ? xdl$cells$ram$data :"
-    new = ("(xdl$cells$ram$ra == xdl$cells$ram$wa) ? "
-           "((xdl$cells$ram$data & {16{xdl$cells$ram$write}}) | "
-           "(xdl$cells$ram$word & ~{16{xdl$cells$ram$write}})) :")
+    old = "(xumi$cells$ram$write && xumi$cells$ram$ra == xumi$cells$ram$wa) ? xumi$cells$ram$data :"
+    new = ("(xumi$cells$ram$ra == xumi$cells$ram$wa) ? "
+           "((xumi$cells$ram$data & {16{xumi$cells$ram$write}}) | "
+           "(xumi$cells$ram$word & ~{16{xumi$cells$ram$write}})) :")
     require(original.count(old) == 1, "missing forwarding expression")
     (work/"source").write_text(original.replace(old, new))
     shutil.copyfile(base/"stimulus.txt", work/"stimulus.txt")
@@ -98,13 +98,13 @@ def hashes(work):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--model", type=Path)
     cli.add_argument("--jobs", type=int, choices=range(1, 9), default=3)
     cli.add_argument("--compare", action="store_true")
     options = cli.parse_args()
     compiler = options.compiler.resolve(strict=True)
-    tools = {"xdl": compiler, **{n: Path(shutil.which(n)).resolve() for n in
+    tools = {"xumi": compiler, **{n: Path(shutil.which(n)).resolve() for n in
                                ("iverilog", "vvp", "yosys", "yosys-abc")}}
     model_dir = tools["yosys"].parents[1]/"share/yosys/ice40"
     model = (options.model or (model_dir/"cells_sim.v")).resolve(strict=True)
@@ -113,7 +113,7 @@ def main():
     parent.mkdir(parents=True, exist_ok=True)
     root = Path(mkdtemp(dir=parent, prefix="run-")).resolve()
     print(root, flush=True)
-    files = tools | {"control.sv": HERE/"control.sv"} | {k: SOCKET/k for k in ("Ram.xdl", "data.hex", "bench.sv")}
+    files = tools | {"control.sv": HERE/"control.sv"} | {k: SOCKET/k for k in ("Ram.xum", "data.hex", "bench.sv")}
     inputs = {n: digest(p) for n, p in files.items()}
     require(run(root, "yosys", "-V").startswith("Yosys 0.52 "), "unexpected Yosys version")
 

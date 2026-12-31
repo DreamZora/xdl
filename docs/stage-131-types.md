@@ -2,7 +2,7 @@
 
 **让同一个模块保存带标签的数据时，标签和数值可以各自绑定类型。** 例如，倾角记录器的标签是轴编号及校准位，数值是补码。调用方可直接传入 `sint[W]`，从寄存器读回后仍按补码比较。改读数位宽时，无需在保持槽两侧重新解释符号。
 
-```xdl
+```xumi
 inst sample = tagged_word[Tag = Axis, Value = sint[W]](
     clk = clk, rst = rst, enable = update, tag = source_id, data = angle)
 drive negative = sample.saved < 0
@@ -26,7 +26,7 @@ drive negative = sample.saved < 0
 
 ## 公开验收：错接从第 2 拍提前到实例处
 
-冻结候选 `0ff6efc2`，开发调试构建。[专项回归](../tests/word_payloads.rs)覆盖 1、65 位改宽与符号切换、嵌套记录、正反向接口、静态循环实参、独立形参之间的误接、非法类别、撤销和干净重建。原 [command_bank](../experiments/stage115/command_bank.xdl) 的项目 IR 与基线 `c1bfa25a` 一致。
+冻结候选 `0ff6efc2`，开发调试构建。[专项回归](../tests/word_payloads.rs)覆盖 1、65 位改宽与符号切换、嵌套记录、正反向接口、静态循环实参、独立形参之间的误接、非法类别、撤销和干净重建。原 [command_bank](../experiments/stage115/command_bank.xum) 的项目 IR 与基线 `c1bfa25a` 一致。
 
 [公开对照](../experiments/stage131types/README.md)的两种写法各运行 1,228 拍、2,451 个观察时刻。首拍只核对复位后，随后核对沿前和沿后。隔离进程的解释、四格式生成、注错及撤销均通过。宿主在 Yosys 0.52、Icarus 12.0 上按四种格式分别回放综合前后，共 80 条正常硬件轨迹。旧程序对位宽写法的五档结果与候选一致。
 
@@ -40,8 +40,8 @@ drive negative = sample.saved < 0
 
 两种写法同一格式的[综合成本](../experiments/stage131types/results.json)相同。路由组合单元的前值为双 RTL 和字级 RTLIL，后值为门级 RTLIL。这里用 `synth -flatten -noabc` 的通用逻辑深度，不推断布线时序。
 
-- 路由默认两路各传一位。将额度误接为暂停，无符号写法的适配结果仍是 `uint[1]`，第 2 拍沿后 `remaining` 才出错。新写法保留 `bit`，在[额度实例](../experiments/stage131types/route.xdl#L10)拒绝。子定义从一份增到两份，实例仍是两个，状态总数保持 6 位。
-- 倾角位宽版的输入和输出各需一次符号转换。绕过输出转换做比较时，1、5、65 位分别在第 4、34、8 拍的 `negative` 首错。新写法没有这两个转换点；只把数值实参改成 `uint[W]`，会在[读数接线](../experiments/stage131types/tilt.xdl#L8)拒绝。这是两种不同的失符号方式。
+- 路由默认两路各传一位。将额度误接为暂停，无符号写法的适配结果仍是 `uint[1]`，第 2 拍沿后 `remaining` 才出错。新写法保留 `bit`，在[额度实例](../experiments/stage131types/route.xum#L10)拒绝。子定义从一份增到两份，实例仍是两个，状态总数保持 6 位。
+- 倾角位宽版的输入和输出各需一次符号转换。绕过输出转换做比较时，1、5、65 位分别在第 4、34、8 拍的 `negative` 首错。新写法没有这两个转换点；只把数值实参改成 `uint[W]`，会在[读数接线](../experiments/stage131types/tilt.xum#L8)拒绝。这是两种不同的失符号方式。
 - 4 位路由把额度使能误接为暂停更新使能。两者都是 `bit`，两版都在第 2 拍沿后 `grant_class` 首错。静态类型不能判断同型来源的意图。
 
 两个工程各读取顶层和一个叶模块。位宽版与新写法都只改顶层即可改宽；新写法消除了符号和一位控制量与位串之间的双向转换。使用同一叶模块从位宽版迁移到类型版，需要一起调整叶签名和两个顶层的三个实例。保留工程和独立修改按[跨阶段登记](../experiments/through136/README.md)单独核对。

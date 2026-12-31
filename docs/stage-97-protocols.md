@@ -1,6 +1,6 @@
 # 第 97 阶段　可选协议库与引脚检查
 
-当工程要接入总线时，只传入所需的源码根。三个库都有独立的普通 XDL 实现。库把“什么时候有效”和“什么时候已经交付”分开，地址表、权限、响应内容和外设副作用仍由工程决定。
+当工程要接入总线时，只传入所需的源码根。三个库都有独立的普通 Xumi 实现。库把“什么时候有效”和“什么时候已经交付”分开，地址表、权限、响应内容和外设副作用仍由工程决定。
 
 | 需要复用的行为 | 源码根与入口 | 两个消费者的结果 |
 | --- | --- | --- |
@@ -14,11 +14,11 @@
 
 ## 从一次实际运行检查协议
 
-在仓库根执行。工程内 `import io.axi_lite`，写成 `axi_lite.inbox(...)`。运行只需 `xdl` 和明确指定的输入。使用已有 `target` 目录保存结果。
+在仓库根执行。工程内 `import io.axi_lite`，写成 `axi_lite.inbox(...)`。运行只需 `xumi` 和明确指定的输入。使用已有 `target` 目录保存结果。
 
 ```sh
 p=experiments/stage97/protocols/axi_lite
-target/release/xdl "$p/apb_bridge.xdl" --library-root "$p/lib" \
+target/release/xumi "$p/apb_bridge.xum" --library-root "$p/lib" \
   --sim "$p/short.jsonl" > target/axi97sim.jsonl
 ```
 

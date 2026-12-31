@@ -1,16 +1,16 @@
 # 映射网表与写入落地的原生回放
 
-两条数据通道的输入、输出和复位值一起调换后，10 个事件的顶层读数都不变。对同一份 Yosys 网表运行 `xdl replay`，结果为 `functional_replay: passed`、`pins.status: failed`，还会列出接错的 4 对端点。查故障时先看这两个字段，再看首次失配的事件和信号。只检查独立预期能观察到的行为，不能证明等价或时序。
+两条数据通道的输入、输出和复位值一起调换后，10 个事件的顶层读数都不变。对同一份 Yosys 网表运行 `xumi replay`，结果为 `functional_replay: passed`、`pins.status: failed`，还会列出接错的 4 对端点。查故障时先看这两个字段，再看首次失配的事件和信号。只检查独立预期能观察到的行为，不能证明等价或时序。
 
 ## 检查现有网表
 
-沿用[第 60 阶段的合同](stage-60.md#回放约定)与 JSONL 激励。使用可信的网表、模型和外部程序。下例从仓库根构建[带标签的两级流水线](../examples/stage58/Tagged.xdl)；已拿到网表时直接用最后一条命令。Linux 进程监督需要 procfs。
+沿用[第 60 阶段的合同](stage-60.md#回放约定)与 JSONL 激励。使用可信的网表、模型和外部程序。下例从仓库根构建[带标签的两级流水线](../examples/stage58/Tagged.xum)；已拿到网表时直接用最后一条命令。Linux 进程监督需要 procfs。
 
 ```sh
-exe=target/release/xdl
+exe=target/release/xumi
 case_dir=experiments/stage135replay
 work=$(mktemp -d)
-"$exe" examples/stage58/Tagged.xdl --extension examples/stage58/local \
+"$exe" examples/stage58/Tagged.xum --extension examples/stage58/local \
   --device lab --emit v -o "$work/bound.v"
 cp examples/stage58/local/LabTagged.v "$work/"
 (cd "$work" && yosys -qp 'read_verilog -lib LabTagged.v; read_verilog bound.v; hierarchy -check -top Tagged; proc; flatten; delete t:$scopeinfo; check -assert; write_json mapped.json')
@@ -29,7 +29,7 @@ cp examples/stage58/local/LabTagged.v "$work/"
 ## 从接受验证到实际写沿
 
 ```sh
-target/release/xdl replay writes experiments/stage135replay/writes.json
+target/release/xumi replay writes experiments/stage135replay/writes.json
 ```
 
 此命令只读一份 JSON，无需 EDA。把[写引脚观测](../experiments/stage135mapping/probe.v)按逻辑位序和有效高极性记录在 `observed`，独立的协议接受记录放在 `accepted`。每份文件核对一个逻辑写端口。接受条件、复位取消及地址换算由工程指定，不从最终读回推测。

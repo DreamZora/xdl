@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.holdout import submitted
 from experiments.iteration.standalone import isolated_run
 from experiments.stage78lang import require
 from experiments.stage96.runner import EMIT, session
@@ -36,13 +37,13 @@ def check_hardware(work, exe, top, req, reply, case, bits):
 def acquisition(work, exe, arm, width):
     # Only the parameter default changes, so the session and all four exports
     # consume exactly the same source without separate overrides.
-    path = work / "loom.xdl"
+    path = work / "loom.xum"
     text = replace((HERE / arm / path.name).read_text(), "pos=3", f"pos={width}")
     path.write_text(text)
-    (work / "slot.xdl").write_bytes((HERE / "slot.xdl").read_bytes())
+    (work / "slot.xum").write_bytes((HERE / "slot.xum").read_bytes())
     case = loom(width)
     write_rows(work, case[2], "loom.jsonl")
-    req = dict(version=1, top=path.name, libs=["slot.xdl"], emit=EMIT, sim="loom.jsonl")
+    req = dict(version=1, top=path.name, libs=["slot.xum"], emit=EMIT, sim="loom.jsonl")
 
     # Exchange equal-width physical inputs before slicing; enables and destinations stay put.
     swap = replace(text, "const SIZES", "const SRC = [5, 4, 0, 2]\n    const SIZES")
@@ -77,7 +78,7 @@ def acquisition(work, exe, arm, width):
     if arm == "migrated":
         run = isolated_run(work, exe)
         path.write_text(edits["mask"])
-        run(path.name, "--lib", "slot.xdl", "--emit", "ir", error="E_RANGE")
+        run(path.name, "--lib", "slot.xum", "--emit", "ir", error="E_RANGE")
         path.write_text(text)
         clean = run("--session-v1", data=(json.dumps(req) + "\n").encode())
         same(first, json.loads(clean))
@@ -97,11 +98,11 @@ def panel_variants(arm, text):
 
 
 def panel(work, exe, arm):
-    folder = HERE / "answers" / arm
+    folder = submitted(HERE / "answers") / arm
     start, end = json.loads((folder.parent / "times.json").read_text())[arm]
     seconds = (datetime.fromisoformat(end) - datetime.fromisoformat(start)).total_seconds()
     require(0 < seconds <= 900, arm)
-    path = work / "panel.xdl"
+    path = work / "panel.xum"
     template = (HERE / "edit" / path.name).read_text()
     path.write_text(template)
     req = dict(version=1, top=path.name, libs=[], emit=EMIT, sim="start.jsonl")
@@ -113,7 +114,7 @@ def panel(work, exe, arm):
     event = dict(index=3, phase="after", signal="lamps", expected=0, actual=1)
     require(diag["code"] == "E_MISMATCH" and event.items() <= diag["event"].items(), diag)
     names = ["first"] if arm == "old" else ["first", "fix1", "fix2"]
-    attempts = [(folder / (name + ".xdl")).read_text() for name in names]
+    attempts = [(folder / (name + ".xum")).read_text() for name in names]
     base = template.splitlines()
     for answer in attempts:
         lines = answer.splitlines()

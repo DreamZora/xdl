@@ -15,8 +15,8 @@ def falling(compiler, work):
 name = "local.cells"
 version = "1.0.0"
 [files]
-index = "Logic.xdl"
-register = "SampleReg.xdl"
+index = "Logic.xum"
+register = "SampleReg.xum"
 model = "LabReg.v"
 [libraries]
 logic = "index"
@@ -34,9 +34,9 @@ behavior = { kind = "register", clock = "clk", data = "data", output = "q", edge
 input_pins = { CK = "clk", CLR = "!rst", D = "data" }
 output_pins = { Q = "q" }
 """)
-    (local/"Logic.xdl").write_text('library Logic { export SampleReg from "SampleReg.xdl" }\n')
+    (local/"Logic.xum").write_text('library Logic { export SampleReg from "SampleReg.xum" }\n')
     header = "(in clk: clock, in rst: bit, in data: uint[2], out q: uint[2]) {\n    sync falling(clk) reset low(rst) {\n"
-    (local/"SampleReg.xdl").write_text("module SampleReg"+header+"""        reg stored: uint[2] = 3
+    (local/"SampleReg.xum").write_text("module SampleReg"+header+"""        reg stored: uint[2] = 3
         next stored = data
         drive q = stored
     }
@@ -46,7 +46,7 @@ output_pins = { Q = "q" }
     always @(negedge CK) if (CLR) Q <= 3; else Q <= D;
 endmodule
 """)
-    source = work/"Top.xdl"
+    source = work/"Top.xum"
     source.write_text("import local.cells.logic as M\nmodule Top"+header+"""        inst stage = M.SampleReg(clk = clk, rst = rst, data = data)
         drive q = stage.q
     }
@@ -57,7 +57,7 @@ endmodule
     site = report["instances"]["Top.stage"]
     require(entry["verification"] == dict(status="passed", cases=32), "missing two-bit transition")
     line = (work/"falling"/"bound.v").read_text().splitlines()[site["rtl_line"]-1]
-    require("// xdl:1:8 local.cells.logic.SampleReg" in line, "lost source declaration")
+    require("// xumi:1:8 local.cells.logic.SampleReg" in line, "lost source declaration")
     require(site["clock"]["root_port"] == "clk" and site["clock"]["status"] == "unconstrained",
             "missing unconstrained clock")
     edit(local/"LabReg.v", "negedge", "posedge")
@@ -66,11 +66,11 @@ endmodule
 
 def visibility(compiler, work):
     local = copytree(LOCAL, work/"local")
-    top = EXAMPLE/"Bank.xdl"
+    top = EXAMPLE/"Bank.xum"
     # A member read via a declared index still needs its own file entry.
     index = local/"package.toml"
     original = index.read_text()
-    edit(index, 'grant = "Gate.xdl"', "")
+    edit(index, 'grant = "Gate.xum"', "")
     bind(compiler, top, work/"missing", "lab", [local], error="E_EXTENSION")
     index.write_text(original)
 
@@ -80,24 +80,24 @@ def visibility(compiler, work):
 name = "shared.cells"
 version = "1.0.0"
 [files]
-index = "Shared.xdl"
-extra = "Flag.xdl"
+index = "Shared.xum"
+extra = "Flag.xum"
 [libraries]
 logic = "index"
 """)
-    (other/"Shared.xdl").write_text('library Shared { export Flag from "Flag.xdl" }\n')
-    (other/"Flag.xdl").write_text('module Flag(in d: bit, out q: bit) { drive q = d }\n')
-    lane = local/"Lane.xdl"
+    (other/"Shared.xum").write_text('library Shared { export Flag from "Flag.xum" }\n')
+    (other/"Flag.xum").write_text('module Flag(in d: bit, out q: bit) { drive q = d }\n')
+    lane = local/"Lane.xum"
     body = lane.read_text().replace(
         "drive q = stage.q", "inst check = Shared.Flag(d = stage.q)\n        drive q = check.q")
     dependency = '\n[dependencies]\n"shared.cells" = "../other"\n'
     for style, statement in (("logical", "import shared.cells.logic as Shared"),
-                             ("relative", 'import Shared from "../other/Shared.xdl"')):
+                             ("relative", 'import Shared from "../other/Shared.xum"')):
         lane.write_text(statement+"\n"+body)
         index.write_text(original)
         # Both packages are visible to the caller, but not to each other.
         error = bind(compiler, top, work/style, "lab", [local, other], error="E_EXTENSION")
-        require("Lane.xdl" in error and "Shared.xdl" in error, error)
+        require("Lane.xum" in error and "Shared.xum" in error, error)
         index.write_text(original+dependency)
         result = bind(compiler, top, work/style, "lab", [local])
         require(len(result["instances"]) == 3 and "shared.cells" not in result["lock"]["roots"]
@@ -108,7 +108,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--compiler", type=Path, required=True)
     args = cli.parse_args()
-    with tempfile.TemporaryDirectory(prefix="xdl bind checks ") as tmp:
+    with tempfile.TemporaryDirectory(prefix="xumi bind checks ") as tmp:
         work = Path(tmp)
         falling(args.compiler.resolve(), work)
         visibility(args.compiler.resolve(), work)

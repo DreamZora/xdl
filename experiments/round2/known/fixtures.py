@@ -6,7 +6,7 @@ from pathlib import Path
 
 from ...conv.oracle import corpus
 from ...conv.project import OUTPUTS, materialize
-from ...stage8b.simulation.runner import corpus_digest, prepare
+from ...stage8b.simulation.runner import corpus_digest
 from ...stage8b.storage.oracle import Case, word
 from ...syntax.check_ram import select_mode
 from ..banks import RAM
@@ -22,7 +22,11 @@ def storage(work, binary):
     saved = previous["configs"][case.name]
     if corpus_digest(source, case.params, rows) != saved["corpus_sha256"]:
         raise ValueError("8b fixture drift")
-    return prepare(work, str(binary), case, source), rows, case.ports[1]
+    # Reproduce the exact command and source inventory in the archived trace.
+    path = work / f"{case.top}.xdl"
+    path.write_text(source)
+    cmd = [str(binary), path.name, "-P", f"W={case.width}", "-P", f"D={case.depth}"]
+    return cmd, rows, case.ports[1]
 
 
 def mixed(work, binary):

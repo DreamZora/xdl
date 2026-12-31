@@ -102,7 +102,7 @@ def word_hardware(work, case, text, expected, failure):
 
 
 def execute(exe, jit, case, mutation, quick):
-    with TemporaryDirectory(prefix="xdl-50-op-") as tmp:
+    with TemporaryDirectory(prefix="xumi-50-op-") as tmp:
         work = Path(tmp)
         path = SOURCES[case.name]
         copy(work, [path])

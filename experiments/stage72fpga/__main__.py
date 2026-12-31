@@ -34,14 +34,14 @@ def collect(work, compiler, quick=False):
 
 def receipt(report, compiler):
     data = load(report)
-    package = report.parent / "xdl-linux-x86_64.tar.gz"
+    package = report.parent / "xumi-linux-x86_64.tar.gz"
     require(data["compiler"] == compiler and data["sha256"] == digest(package),
             "different package or compiler")
     with tarfile.open(package) as archive:
-        files = [f for f in archive.getmembers() if f.name == "xdl"]
+        files = [f for f in archive.getmembers() if f.name == "xumi"]
         require(len(files) == 1 and files[0].isfile()
                 and sha256(archive.extractfile(files[0]).read()).hexdigest() == compiler,
-                "compiler is not the packaged xdl")
+                "compiler is not the packaged xumi")
     return {key: data[key] for key in ("commit", "compiler", "channel", "sha256", "version")}
 
 
@@ -74,9 +74,9 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--compiler", type=Path, required=True)
     cli.add_argument("--out", type=Path, required=True)
-    cli.add_argument("--ecp-root", type=Path, default=Path(os.environ.get("XDL_ECP_ROOT", "/usr")))
+    cli.add_argument("--ecp-root", type=Path, default=Path(os.environ.get("XUMI_ECP_ROOT", "/usr")))
     cli.add_argument("--report", type=Path, help="optional package report to bind to this run")
-    cli.add_argument("--sha256", help="expected xdl SHA-256")
+    cli.add_argument("--sha256", help="expected xumi SHA-256")
     cli.add_argument("--quick", action="store_true")
     cli.add_argument("--development", action="store_true", help="non-release run, permit dynamic tool")
     args = cli.parse_args()

@@ -14,7 +14,7 @@ def archive(args, name, value):
     if args.compare:
         expected = json.loads((HERE/name).read_bytes())
         if name == "timing.json":
-            expected["tools"]["xdl"]["sha256"] = value["tools"]["xdl"]["sha256"]
+            expected["tools"]["xumi"]["sha256"] = value["tools"]["xumi"]["sha256"]
         require(expected == value, f"changed {name}")
 
 

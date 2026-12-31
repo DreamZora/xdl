@@ -4,10 +4,10 @@ import json
 from pathlib import Path
 import unittest
 
-from ...stage7d.measure import digest
+from ...evidence import read_bytes
 from .priority import ordered_bit, render, sticky_bit
 
-DUT = Path(__file__).with_name("Launch.xdl")
+DUT = Path(__file__).with_name("Launch.xum")
 
 
 class StatusPriority(unittest.TestCase):
@@ -36,9 +36,12 @@ class StatusPriority(unittest.TestCase):
         self.assertEqual(a["paths"], 10)
         for key in ("samples", "details", "engines", "paths", "tools"):
             self.assertEqual(a[key], b[key])
-        self.assertEqual(a["design"]["mapping"]["sources"], {DUT.name: digest(DUT)})
+        original = read_bytes("7eaade1561958400400f575d9ec6ba538c078b1ab2cece05d7929679ddc88bf1",
+                              "experiments/round1/control/Launch.xdl")
+        self.assertEqual(DUT.read_bytes(), original)
+        self.assertEqual(a["design"]["mapping"]["sources"], {"Launch.xdl": sha256(original).hexdigest()})
         self.assertEqual(b["design"]["mapping"]["sources"],
-                         {DUT.name: sha256(render(DUT.read_text(), True).encode()).hexdigest()})
+                         {"Launch.xdl": sha256(render(original.decode(), True).encode()).hexdigest()})
         self.assertEqual(a["design"]["vectors_sha256"], b["design"]["vectors_sha256"])
         self.assertEqual(len(a["faults"]), 6)
         self.assertEqual(a["faults"].keys(), b["faults"].keys())

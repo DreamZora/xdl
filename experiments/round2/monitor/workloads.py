@@ -1,6 +1,8 @@
 """Bindings and independent expectations of the frozen public workloads."""
 from dataclasses import dataclass
 from functools import partial
+from pathlib import Path
+from types import SimpleNamespace
 
 from ...baselines import rle
 from ...baselines.runner import project
@@ -15,7 +17,8 @@ from .check import Binding
 
 # The original FIFO used hand-packed words.
 ENCODER_FAULTS = {
-    **runner.EXTRA,
+    **{key: (Path(file).with_suffix(".xdl").name, old, new)
+       for key, (file, old, new) in runner.EXTRA.items()},
     "wrap": rle.FAULTS["wrap"][:3],
     "flag_bypass": ("BufferedRle.xdl", "bit_at(queue.data_out, 16)", "encoder.last_out"),
 }
@@ -67,7 +70,10 @@ class Workload:
 
 
 def _encoder(depth, work, compiler):
-    command = project(work, compiler, runner.spec(depth), source_root=ROOT)
+    # Read the pre-refresh sources by their original filenames, not the
+    # development wrapper and FIFO that carry the new suffix.
+    sources = [Path(file).with_suffix(".xdl") for file in runner.spec(depth).SOURCES]
+    command = project(work, compiler, SimpleNamespace(SOURCES=sources), source_root=ROOT)
     return command + (["-P", f"D={depth}"] if depth else [])
 
 

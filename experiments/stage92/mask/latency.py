@@ -42,7 +42,7 @@ def time_pairs(work, exe, w):
         for i in range(-1, PAIRS):
             values = {}
             for key in (list(LIBRARIES) if i % 2 == 0 else list(reversed(LIBRARIES))):
-                cmd = [exe, HERE / "Unit.xdl", "--library-root", LIBRARIES[key], "-P", f"W={w}", *opts]
+                cmd = [exe, HERE / "Unit.xum", "--library-root", LIBRARIES[key], "-P", f"W={w}", *opts]
                 t = perf_counter_ns()
                 data = run(work, *cmd, notice=w not in (8, 32))
                 values[key] = perf_counter_ns() - t
@@ -77,7 +77,7 @@ def summarize(report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     parser.add_argument("--run", type=Path)
     args = parser.parse_args()
     if args.run:

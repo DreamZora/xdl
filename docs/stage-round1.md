@@ -1,6 +1,6 @@
 # 第一轮通用候选筛选
 
-**保留显式 XDL。** 在[预登记](round1-protocol.md)的 `8bb8a97bde72` 基线上，试了 11 项候选。9 项运行任务和 45 项单测均通过。试验检出了候选增加状态、无法推断宽度和只看事件漏错等问题。先把可复用的检查、展开与数值策略留在工具或库中。8b 可以直接沿用[已有存储合同](storage.md)。
+**保留显式 Xumi。** 在[预登记](round1-protocol.md)的 `8bb8a97bde72` 基线上，试了 11 项候选。9 项运行任务和 45 项单测均通过。试验检出了候选增加状态、无法推断宽度和只看事件漏错等问题。先把可复用的检查、展开与数值策略留在工具或库中。8b 可以直接沿用[已有存储合同](storage.md)。
 
 ## 逐项决定
 
@@ -24,7 +24,7 @@ F06、F11、F14 分别在器件与时钟、存储、工程失效节点继续。�
 
 1. **保留和固定为零有不同代价。** [CSR 更新](../experiments/round1/fields/results.json)只写三位。其余位从固定零改为保持时，复位后的可见结果相同。双 RTL、字级 RTLIL 综合后从 161 增到 190 个触发器，直接门级仍是 161 个。把定点流水同一使能拆成两个子字更新，前三种输出的单元数由 757 增至 784。PE 只需一条权重更新，字段表也没有额外表达收益。
 2. **控制包装独立于计算。** [启动与末写响应](../experiments/round1/control/README.md)在 `f19eaf0`、`d2bc2c3`、`66c23a9` 先定预期，再验两种写法。各 3,736 拍、6 个首差、21 个触发器。740 次接受中成功 146、失败 145、复位取消 449，另拒绝忙时启动 98 次。开始时锁存旧配置，末写成功响应后才置完成。行为引脚尚未接真实事务。仍属寄存器控制，不能作为独立的第二类正向用途。
-3. **小数精度与位宽要分别验证。** 带 8 位输出上下文的饱和表达式移到无目标宽度的 `let`，在 `FixedPipe.xdl:39:72` 得到 `E_TYPE`。原乘加上限为 49,151，若扩到任意 17 位输入，65,472 除以 128 后的半值取偶得到 512，10 位补码会变成 −512。库要查进位边界。单换取偶或饱和对综合也有影响，见[三版数据](../experiments/round1/signed/results.json)。
+3. **小数精度与位宽要分别验证。** 带 8 位输出上下文的饱和表达式移到无目标宽度的 `let`，在 `FixedPipe.xum:39:72` 得到 `E_TYPE`。原乘加上限为 49,151，若扩到任意 17 位输入，65,472 除以 128 后的半值取偶得到 512，10 位补码会变成 −512。库要查进位边界。单换取偶或饱和对综合也有影响，见[三版数据](../experiments/round1/signed/results.json)。
 
 ## 复测与未测项
 
@@ -33,8 +33,8 @@ F06、F11、F14 分别在器件与时钟、存储、工程失效节点继续。�
 ```sh
 cargo build --locked --release
 python3 -m experiments.round1 --quick
-cargo build --release --locked --features llvm-orc --bin xdl --target-dir target/orc
-python3 -m experiments.round1 --orc target/orc/release/xdl --jobs 4
+cargo build --release --locked --features llvm-orc --bin xumi --target-dir target/orc
+python3 -m experiments.round1 --orc target/orc/release/xumi --jobs 4
 ```
 
 这次是公开样本上的筛选。生成器、带名事件与检查器是实验代码，未接入正式前端。已验证的硬件改写按四种输出综合前后核对，原样展开的片段复用原工程证据。没有在同一预算下比较人或 AI 首稿、修复轮数与 token，也未完成未见工程、全量增量编辑对照、器件面积与时序验证。不能据此宣布通用语法已选定，或声称缩短了实际开发时间。

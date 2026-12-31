@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from ..stage30c.measure import load
 from ..stage40b import HERE as PRIOR, reference, schedule
 from ..stage40b.run import FAULTS, READ, SYNTH, fault_target, inputs
@@ -35,11 +35,11 @@ class DispatchHardware(unittest.TestCase):
                 self.assertEqual(case["first"], target)
                 self.assertEqual(case["cycles"], target["cycle"] if target else 4396)
                 self.assertEqual(case["stats"], None if target else stats)
-                self.assertEqual(case["files"]["Dispatch.xdl"], sha256(caller(fault).encode()).hexdigest())
+                self.assertEqual(case["files"]["Dispatch.xum"], sha256(caller(fault).encode()).hexdigest())
                 with TemporaryDirectory() as tmp:
                     work = Path(tmp)/"case"
                     inputs(work, self.rows[:case["cycles"]], lag, None)
-                    for file in ("Probe.xdl", "bench.sv", "events.jsonl", "stim.txt"):
+                    for file in ("Probe.xum", "bench.sv", "events.jsonl", "stim.txt"):
                         self.assertEqual(case["files"][file], digest(work/file))
 
     def test_state_delta_and_structure(self):

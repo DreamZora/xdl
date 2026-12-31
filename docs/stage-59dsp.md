@@ -2,7 +2,7 @@
 
 **六种带寄存器的 DSP 配置仍缺少可靠的内部延迟。** 对固定的 8 位全积实验，如果工程需要额外两拍或三拍，已有一条可核对全部同步数据建立路径的实现。选同宽度的组合旁路 DSP，将乘积延迟移到普通逻辑单元，再按原规定拍数交付。六组重新布线后均在 20 ns 内，增加 32 或 48 个外部触发器。保留原一拍需求时，见[原版固定近邻或带时序数据的自动布局](stage-54dsp.md#为什么原版自动布局未达标)。
 
-[预登记](../experiments/stage59dsp/README.md) `bd4d3280`、[数字对照](../experiments/stage59dsp/replay.py) `b9370b98`、[内部依赖](../experiments/stage59dsp/internal.py) `94afeee8`、[逐脚验证与归档](../experiments/stage59dsp/results.json) `33ed13e1`。实验从 [Product](../experiments/stage51timing/Product.xdl) 的映射网表显式改造两份物理实现，二者拍数相同，都比原 XDL 多两拍或三拍。编译器不会自行增加寄存器或改动用户工程的时序。
+[预登记](../experiments/stage59dsp/README.md) `bd4d3280`、[数字对照](../experiments/stage59dsp/replay.py) `b9370b98`、[内部依赖](../experiments/stage59dsp/internal.py) `94afeee8`、[逐脚验证与归档](../experiments/stage59dsp/results.json) `33ed13e1`。实验从 [Product](../experiments/stage51timing/Product.xum) 的映射网表显式改造两份物理实现，二者拍数相同，都比原 Xumi 多两拍或三拍。编译器不会自行增加寄存器或改动用户工程的时序。
 
 ## 内部为什么仍不能确认频率
 
@@ -46,16 +46,16 @@
 
 ## 复测
 
-离线回归仅需 Python 3.11+。重新布局需按 [53db 环境](../experiments/stage53db/README.md#复测)准备固定版 IceStorm、隔离构建的 nextpnr、Yosys 0.52 和 Icarus 12。模型目录取 `XDL_ICE_ROOT` 下的 `share/yosys/ice40/cells_sim.v`，默认前缀为 `/usr`。从仓库根执行，输出目录须尚未创建。
+离线回归仅需 Python 3.11+。重新布局需按 [53db 环境](../experiments/stage53db/README.md#复测)准备固定版 IceStorm、隔离构建的 nextpnr、Yosys 0.52 和 Icarus 12。模型目录取 `XUMI_ICE_ROOT` 下的 `share/yosys/ice40/cells_sim.v`，默认前缀为 `/usr`。从仓库根执行，输出目录须尚未创建。
 
 ```sh
 python3 -m unittest discover -s experiments/stage59dsp -t .
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 d=target/p53/db
 work=$(mktemp -d)
-python3 -m experiments.stage59dsp --compiler target/release/xdl \
+python3 -m experiments.stage59dsp --compiler target/release/xumi \
     --icestorm "$d/icestorm" --patched "$d/rebuild/build/nextpnr-ice40" \
     --out "$work/replay" --compare
 ```
 
-每个模式下的 `internal` 和 `external` 保留网表、SDF、原始报告与回放产物。外移版的 `checks.json` 列出每条计算结果。两次完整运行一致。跨构建比对只允许 XDL 与隔离布线器程序本身的摘要变化，其余观测必须一致。
+每个模式下的 `internal` 和 `external` 保留网表、SDF、原始报告与回放产物。外移版的 `checks.json` 列出每条计算结果。两次完整运行一致。跨构建比对只允许 Xumi 与隔离布线器程序本身的摘要变化，其余观测必须一致。

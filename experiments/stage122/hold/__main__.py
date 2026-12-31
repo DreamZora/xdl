@@ -1,5 +1,6 @@
 """Replay the same registered traces at the interpreter and both hardware boundaries."""
 
+from experiments.holdout import submitted
 from difflib import SequenceMatcher
 import json
 from pathlib import Path
@@ -28,7 +29,7 @@ def check_children(case, arm, top, definitions):
         require(len(definitions) == 1, "unexpected dependency")
         return
     children = [definitions[i["definition"]] for i in top["instances"].values()]
-    expected = {LIB / "trial" / f"{name}.xdl"
+    expected = {LIB / "trial" / f"{name}.xum"
                 for name in ("pop_count", "priority_encoder", "magnitude")}
     require(len(children) == 3 and {Path(d["source"]) for d in children} == expected,
             "incorrect trial dependencies")
@@ -80,7 +81,7 @@ def synthesized(work, args, case):
 
 
 def evaluate(work, compiler, path, arm, case):
-    source = work / f"{case.top}.xdl"
+    source = work / f"{case.top}.xum"
     source.write_bytes(path.read_bytes())
     args = [*command(compiler, source.name, arm), "-P", f"W={case.params['W']}"]
     result = invoke(work, [*args, "--emit", "ir"])
@@ -115,8 +116,8 @@ def first_difference(work, args, original, altered):
 
 def faults(work, compiler, arm):
     original = scan(3)
-    source = (HERE / "scan" / f"{arm}.xdl").read_text()
-    top = work / "scan.xdl"
+    source = (HERE / "scan" / f"{arm}.xum").read_text()
+    top = work / "scan.xum"
     args = command(compiler, top.name, arm)
     mutations = {
         "masked_count": (("data_in = delta", "data_in = active") if arm == "trial" else
@@ -141,15 +142,15 @@ def faults(work, compiler, arm):
 
 
 def edits(work, compiler, arm):
-    template = (HERE / "edit/dispatch.xdl").read_text()
-    root = HERE / "answers" / arm
+    template = (HERE / "edit/dispatch.xum").read_text()
+    root = submitted(HERE / "answers") / arm
     attempts = sorted(d for d in root.iterdir() if d.is_dir())
     require(1 <= len(attempts) <= 3, "invalid attempt count")
     total_ns = 0
     public = []
     for index, folder in enumerate(attempts, 1):
         require(str(index) == folder.name, "missing attempt")
-        path = folder / "dispatch.xdl"
+        path = folder / "dispatch.xum"
         text = path.read_text()
         elapsed = int((folder / "end").read_text()) - int((folder / "start").read_text())
         require(elapsed > 0, "invalid time")
@@ -172,14 +173,14 @@ def edits(work, compiler, arm):
 def main(compiler):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        template = HERE / "edit/dispatch.xdl"
+        template = HERE / "edit/dispatch.xum"
         (work / template.name).write_bytes(template.read_bytes())
         before = simulate(work, [compiler, template.name], dispatch(5))
         require(before.returncode and "sample 3 phase=after signal=available expected=0 actual=1"
                 in before.stderr, before.stderr)
         result = {"baseline": before.stderr.strip()}
         for arm in ARMS:
-            path = HERE / "scan" / f"{arm}.xdl"
+            path = HERE / "scan" / f"{arm}.xum"
             result[arm] = dict(
                 hold={w: evaluate(work, compiler, path, arm, scan(w)) for w in HOLD_WIDTHS},
                 faults=faults(work, compiler, arm),

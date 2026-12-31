@@ -12,11 +12,11 @@
 
 本命令核验工作树中的实现与开发版判据。复现上表的历史快照用[旧运行器和原始输入](../../docs/stage-71.md#从仓库根复测)，不要用旧快照数来验收新网表。
 
-从仓库根执行。Python 3.11+，使用[第 42 阶段的原版工具及库](../../docs/stage-42four.md#从仓库根复测)、[第 59 阶段的第二套 Yosys](../../docs/stage-59compat.md#复测)和固定 iCE40 模型。将 `XDL_ICE_ROOT` 指向含 `share/yosys/ice40/cells_sim.v` 的安装目录，默认采用 `/usr`。指定已解包的默认程序和第二套工具的真实路径。该组只用默认程序生成设计，ORC 和试验性 RAM 输出不参与此组验收。
+从仓库根执行。Python 3.11+，使用[第 42 阶段的原版工具及库](../../docs/stage-42four.md#从仓库根复测)、[第 59 阶段的第二套 Yosys](../../docs/stage-59compat.md#复测)和固定 iCE40 模型。将 `XUMI_ICE_ROOT` 指向含 `share/yosys/ice40/cells_sim.v` 的安装目录，默认采用 `/usr`。指定已解包的默认程序和第二套工具的真实路径。该组只用默认程序生成设计，ORC 和试验性 RAM 输出不参与此组验收。
 
 ```sh
 python3 -m unittest experiments.stage71.test_errors
-export XDL_UPDATED_YOSYS="$work/alt/bin/yowasp-yosys"
+export XUMI_UPDATED_YOSYS="$work/alt/bin/yowasp-yosys"
 out=$(mktemp -d)
 python3 -m experiments.stage71.errors --compiler "$exe" --out "$out/observations" \
   > "$out/report.json"
@@ -26,7 +26,7 @@ python3 -m experiments.stage71.errors --compiler "$exe" --out "$out/observations
 
 ## 开发版四态基准
 
-在上述环境中把 `exe` 设为当前 `target/release/xdl`，另设全新输出目录。五组检查均重建实际电路。`60ram/lock.json` 记录本次 RAM 扩展；物理映射的网表、正常与故障回放各自保留。乘法器使用原设计的相对路径，避免随机临时目录进入网表来源属性。
+在上述环境中把 `exe` 设为当前 `target/release/xumi`，另设全新输出目录。五组检查均重建实际电路。`60ram/lock.json` 记录本次 RAM 扩展；物理映射的网表、正常与故障回放各自保留。乘法器使用原设计的相对路径，避免随机临时目录进入网表来源属性。
 
 [0.1.0 Alpha 1 的独立对照](evidence/v0.1.0a1/four.json)来自发布包中的程序 `612db20c`。相同的 8 组激励共 1,704 拍、1,152 个综合边界。现行整字写旁路将去重快照数从 184 改为 192。两个变化分别检查：
 
@@ -35,7 +35,7 @@ python3 -m experiments.stage71.errors --compiler "$exe" --out "$out/observations
 
 这是指定 Yosys 0.52 与 Icarus 12.0 下的四态差异，不能据此认为综合前后的 X/Z 行为等价。正常启动、保持和复位另有逐项检查。
 
-用含 `release.json` 和 `xdl` 的已核准解包目录重建对照。命令核验程序身份，要求原始电路、向量、独立预期和工具一致，写入新的目录。变更须审阅首差，再以独立名称收录。
+用含 `release.json` 和 `xumi` 的已核准解包目录重建对照。命令核验程序身份，要求原始电路、向量、独立预期和工具一致，写入新的目录。变更须审阅首差，再以独立名称收录。
 
 ```sh
 work=$(mktemp -d)

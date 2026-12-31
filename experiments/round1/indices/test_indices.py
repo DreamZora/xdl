@@ -6,7 +6,7 @@ from .layout import Index, View, pack
 
 
 class Indices(unittest.TestCase):
-    def test_current_xdl(self):
+    def test_current_xumi(self):
         observed = compare()
         self.assertEqual(observed["ApbIrq.configurations"], 32)
         self.assertEqual(len(observed), 13)

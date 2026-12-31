@@ -8,7 +8,7 @@ use std::process::Command;
 struct Work(PathBuf);
 impl Work {
     fn new(name: &str) -> Self {
-        let root = std::env::temp_dir().join(format!("xdl assist {name} {}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("xumi assist {name} {}", std::process::id()));
         fs::create_dir(&root).unwrap();
         Self(root)
     }
@@ -25,7 +25,7 @@ impl Drop for Work {
 }
 
 fn cli(status: i32, args: &[&str]) -> Value {
-    let out = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let out = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .args(args)
         .output()
         .unwrap();
@@ -38,7 +38,7 @@ fn cli(status: i32, args: &[&str]) -> Value {
     );
     let result: Value = serde_json::from_slice(&out.stdout).unwrap();
     if args[0] == "assist" {
-        assert_eq!(result["format"], "xdl-assist-v1");
+        assert_eq!(result["format"], "xumi-assist-v1");
     }
     result
 }
@@ -47,8 +47,8 @@ fn cli(status: i32, args: &[&str]) -> Value {
 fn complete_changes_capture_offline_replay_and_stale_baseline() {
     let temp = Work::new("changes");
     let root = "experiments/stage128trace/assist";
-    let top_text = fs::read_to_string(format!("{root}/top.xdl")).unwrap();
-    let top = temp.write("top.xdl", &top_text);
+    let top_text = fs::read_to_string(format!("{root}/top.xum")).unwrap();
+    let top = temp.write("top.xum", &top_text);
     let vectors = format!("{root}/vectors.jsonl");
     let bundle = temp.0.join("failure.json");
     let bundle = bundle.to_str().unwrap();
@@ -72,7 +72,7 @@ fn complete_changes_capture_offline_replay_and_stale_baseline() {
                     "--baseline",
                     &baseline,
                     "--replace",
-                    &format!("{top}={root}/{file}.xdl"),
+                    &format!("{top}={root}/{file}.xum"),
                 ],
             ]
             .concat(),
@@ -102,7 +102,7 @@ fn complete_changes_capture_offline_replay_and_stale_baseline() {
     let exists = cli(2, &[base.as_slice(), &["--capture", &top]].concat());
     assert_eq!(exists["diagnostic"]["code"], "E_IO");
     assert_eq!(fs::read_to_string(&top).unwrap(), top_text);
-    temp.write("top.xdl", &format!("{top_text}\n"));
+    temp.write("top.xum", &format!("{top_text}\n"));
     assert_eq!(patch("fix", 2)["diagnostic"]["code"], "E_STALE");
     assert_eq!(
         cli(1, &["--replay-bundle", bundle, "--verify-files"])["diagnostic"]["code"],
@@ -118,16 +118,16 @@ fn complete_changes_capture_offline_replay_and_stale_baseline() {
 #[test]
 fn query_follows_shared_private_state_and_imports() {
     let work = Work::new("library");
-    let source = include_str!("../examples/imports/AlarmPanel.xdl")
+    let source = include_str!("../examples/imports/AlarmPanel.xum")
         .replace("import alerts", "import events.alerts");
-    let top = work.write("panel.xdl", &source);
+    let top = work.write("panel.xum", &source);
     let result = cli(
         0,
         &[
             "assist",
             &top,
             "--library",
-            "events.alerts=examples/imports/alerts.xdl",
+            "events.alerts=examples/imports/alerts.xum",
             "-P",
             "W=9",
             "--path",
@@ -163,7 +163,7 @@ fn both_phases_are_counted_and_invalid_late_rows_never_pass() {
     let path = work.write("run.jsonl", vectors);
     let args = [
         "assist",
-        "examples/counter/next.xdl",
+        "examples/counter/next.xum",
         "--sim",
         &path,
         "--witnesses",
@@ -199,7 +199,7 @@ fn events_keep_null_separate_from_wrong_bits_and_follow_the_last_edge() {
 {"inputs":{"clk":1,"rst_n":0,"enable":1,"d":1},"expect":{"q":0}}
 "#,
     );
-    let top = "examples/clocks/rising.xdl";
+    let top = "examples/clocks/rising.xum";
     let result = cli(
         1,
         &[
@@ -227,11 +227,11 @@ fn workspace_lock_and_image_scope_are_checked_for_the_draft() {
     let work = Work::new("workspace");
     fs::create_dir(work.0.join("table")).unwrap();
     for name in [
-        "Pair.xdl",
-        "xdl.toml",
+        "Pair.xum",
+        "xumi.toml",
         "code.hex",
-        "table/xdl.toml",
-        "table/Table.xdl",
+        "table/xumi.toml",
+        "table/Table.xum",
         "table/data words.mem",
     ] {
         fs::copy(
@@ -240,7 +240,7 @@ fn workspace_lock_and_image_scope_are_checked_for_the_draft() {
         )
         .unwrap();
     }
-    let manifest = work.0.join("xdl.toml");
+    let manifest = work.0.join("xumi.toml");
     let manifest = manifest.to_str().unwrap();
     let events = work.write(
         "test.jsonl",
@@ -254,9 +254,9 @@ fn workspace_lock_and_image_scope_are_checked_for_the_draft() {
     let boundary = &report["query"]["rows"].as_array().unwrap().last().unwrap()["boundary"];
     assert_eq!(boundary["image"], "DATA");
     assert_eq!(boundary["init"]["line"], 3);
-    let source = work.0.join("table/Table.xdl");
+    let source = work.0.join("table/Table.xum");
     let draft = work.write(
-        "draft.xdl",
+        "draft.xum",
         &fs::read_to_string(&source)
             .unwrap()
             .replace("init DATA", "init CODE"),
@@ -274,7 +274,7 @@ fn workspace_lock_and_image_scope_are_checked_for_the_draft() {
     assert_eq!(changed["diagnostic"]["unit"], "table");
     let baseline = work.write("old.json", &report.to_string());
     let saved = fs::read_to_string(manifest).unwrap();
-    work.write("xdl.toml", &format!("{saved}\n"));
+    work.write("xumi.toml", &format!("{saved}\n"));
     assert_eq!(
         cli(2, &[args.as_slice(), &["--baseline", &baseline]].concat())["diagnostic"]["code"],
         "E_STALE"
@@ -286,7 +286,7 @@ fn workspace_lock_and_image_scope_are_checked_for_the_draft() {
 #[test]
 fn review_follows_both_callers_and_checks_budget_even_when_outputs_match() {
     let temp = Work::new("review-pair");
-    let project = "experiments/stage124/ports/xdl.toml";
+    let project = "experiments/stage124/ports/xumi.toml";
     let root = "experiments/stage156";
     let plan = format!("{root}/review.json");
     let args = ["assist", project, "--review", &plan, "--path", "left"];
@@ -303,9 +303,9 @@ fn review_follows_both_callers_and_checks_budget_even_when_outputs_match() {
         .unwrap()
         .contains("inst a = sample_stage")));
     let report = temp.write("base.json", &base.to_string());
-    let leaf = "experiments/stage124/ports/sample_stage.xdl";
-    let add = format!("{leaf}={root}/add.xdl");
-    let duplicate = format!("{leaf}={root}/duplicate.xdl");
+    let leaf = "experiments/stage124/ports/sample_stage.xum";
+    let add = format!("{leaf}={root}/add.xum");
+    let duplicate = format!("{leaf}={root}/duplicate.xum");
     let check = |status: i32, extra: &[&str]| {
         cli(
             status,
@@ -321,10 +321,10 @@ fn review_follows_both_callers_and_checks_budget_even_when_outputs_match() {
     assert_eq!(local["diff"]["new"]["metrics"]["register_bits"], 14);
     assert_eq!(local["wiring"]["checked"], 2);
 
-    let top = "experiments/stage124/ports/readout.xdl";
+    let top = "experiments/stage124/ports/readout.xum";
     let original = fs::read_to_string(top).unwrap();
     let swapped = temp.write(
-        "wrong.xdl",
+        "wrong.xum",
         &original.replace("din = first", "din = second"),
     );
     let both = check(
@@ -365,8 +365,8 @@ fn review_follows_both_callers_and_checks_budget_even_when_outputs_match() {
 fn review_pins_all_cases_and_distinguishes_a_local_pass_from_a_full_pass() {
     let t = Work::new("review-stale");
     let source="module top(in a:bit, in b:bit, out left:bit, out right:bit){drive left = b drive right = b}";
-    let top = t.write("top.xdl", source);
-    let fixed = t.write("draft.xdl", &source.replace("left = b", "left = a"));
+    let top = t.write("top.xum", source);
+    let fixed = t.write("draft.xum", &source.replace("left = b", "left = a"));
     let patch = format!("{top}={fixed}");
     let vector = r#"{"inputs":{"a":0,"b":1},"expect":{"left":0,"right":1}}"#;
     t.write("first.jsonl", vector);
@@ -398,9 +398,9 @@ fn review_pins_all_cases_and_distinguishes_a_local_pass_from_a_full_pass() {
     t.write("deferred.jsonl", vector);
     assert_eq!(cli(2, &review)["diagnostic"]["code"], "E_STALE");
     t.write("base.json", &cli(0, &args).to_string());
-    t.write("top.xdl", &format!("{source}\n"));
+    t.write("top.xum", &format!("{source}\n"));
     assert_eq!(cli(2, &review)["diagnostic"]["code"], "E_STALE");
-    t.write("top.xdl", source);
+    t.write("top.xum", source);
     assert_eq!(
         cli(0, &[review.as_slice(), &["--full"]].concat())["review"]["status"],
         "checked"
@@ -411,9 +411,9 @@ fn review_pins_all_cases_and_distinguishes_a_local_pass_from_a_full_pass() {
 #[test]
 fn stream_review_probes_the_replacement_instead_of_the_saved_file() {
     let temp = Work::new("draft-stream");
-    let original = fs::read_to_string("experiments/stage150/pair.xdl").unwrap();
-    let src = temp.write("pair.xdl", &original);
-    let wrong = temp.write("short.xdl", &original.replace("pos = 3", "pos = 2"));
+    let original = fs::read_to_string("experiments/stage150/pair.xum").unwrap();
+    let src = temp.write("pair.xum", &original);
+    let wrong = temp.write("short.xum", &original.replace("pos = 3", "pos = 2"));
     let spec = fs::read_to_string("experiments/stage150/pair.json").unwrap();
     temp.write("wiring.json", &spec);
     let mut row = json!({"inputs":{"rst":1},"expect":{}});
@@ -460,7 +460,7 @@ fn stream_review_probes_the_replacement_instead_of_the_saved_file() {
     let broken = check(&wrong, 1);
     assert_eq!(broken["tests"]["reset"]["status"], "passed", "{broken}");
     assert_eq!(broken["wiring"]["diagnostic"]["code"], "E_WIRING");
-    let fixed = check(&temp.write("fixed.xdl", &(original + "\n")), 0);
+    let fixed = check(&temp.write("fixed.xum", &(original + "\n")), 0);
     assert_eq!(fixed["wiring"]["status"], "matched", "{fixed}");
     assert!(fixed["wiring"]["stream"].is_object());
     assert_eq!(fixed["wiring"]["unchecked_changes"], json!([]));

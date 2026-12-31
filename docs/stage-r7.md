@@ -1,6 +1,6 @@
 # R7　取指缓存、写回和 DMA 所有权
 
-从 [R6c](stage-r6c.md) 独立出发，按[处理器路线](rv32-plan.md)固定验收范围。工程策略仅在普通 XDL 和工程连接中表达。保留 R6c 两核无缓存工程，另以两级核作同固件比较。
+从 [R6c](stage-r6c.md) 独立出发，按[处理器路线](rv32-plan.md)固定验收范围。工程策略仅在普通 Xumi 和工程连接中表达。保留 R6c 两核无缓存工程，另以两级核作同固件比较。
 
 ## 预登记
 
@@ -13,7 +13,7 @@
 
 ## 实现与复测
 
-[WordCache](../examples/r7/WordCache.xdl) 用四个独立的 [CacheLine](../examples/r7/CacheLine.xdl) 保存数据。只锁存当前请求，允许 CPU 在接受后立即改变地址，等待期间保持下游请求和上游响应。回填前三字暂存，最后一字成功才整行发布。替换或清理时，最后一个成功写响应清除脏位。写回出错前的部分写可能已落地，下一次完整重写只适用于普通 RAM。成功的确认命令才清除数据缓存，两组都失效。
+[WordCache](../examples/r7/WordCache.xum) 用四个独立的 [CacheLine](../examples/r7/CacheLine.xum) 保存数据。只锁存当前请求，允许 CPU 在接受后立即改变地址，等待期间保持下游请求和上游响应。回填前三字暂存，最后一字成功才整行发布。替换或清理时，最后一个成功写响应清除脏位。写回出错前的部分写可能已落地，下一次完整重写只适用于普通 RAM。成功的确认命令才清除数据缓存，两组都失效。
 
 [工程生成器](../experiments/r7/generate.py) 给四种配置使用相同启动代码。CPU 把 `0x80004040` 从 `deadbeef` 写为 `c0804000`，随后预读 `0x80004200` 得到 `3cc3a55a`。初始和最终镜像分开构造。[独立参考](../experiments/r7/system.py) 用指令解释、[缓存事务模型](../experiments/r7/model.py)、控制寄存器和共享存储产生逐拍预期。[另一路检查](../experiments/r7/audit.py) 从引脚重建提交、上下游传输、控制动作和每个物理字节。成功执行全部复查 64 对源与目的、四个保护字、IRQ 和 MRET。两份失败程序单独核对陈旧值与退出签名。
 
@@ -22,7 +22,7 @@
 ```sh
 python3 -m experiments.r7
 python3 -m experiments.r7.run --quick
-python3 -m experiments.r7.run --orc target/8b-orc/release/xdl --json target/r7-results.json
+python3 -m experiments.r7.run --orc target/8b-orc/release/xumi --json target/r7-results.json
 python3 -m unittest discover -s experiments/r7 -t .
 ```
 

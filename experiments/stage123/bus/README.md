@@ -1,6 +1,6 @@
 # 从同一份寄存器表接入两种总线
 
-[面板](../panel.toml)只有一份。把 [APB 调用方](apb_panel.xdl)接在主机上，或通过[带观测引脚的 AXI4-Lite 调用方](axi_panel.xdl)接入[单槽桥](../../stage97/protocols/axi_lite/apb_bridge.xdl)。两种接法都用生成的 `panel.xdl`，不从协议适配器复制地址或实现读写副作用。
+[面板](../panel.toml)只有一份。把 [APB 调用方](apb_panel.xum)接在主机上，或通过[带观测引脚的 AXI4-Lite 调用方](axi_panel.xum)接入[单槽桥](../../stage97/protocols/axi_lite/apb_bridge.xum)。两种接法都用生成的 `panel.xum`，不从协议适配器复制地址或实现读写副作用。
 
 从仓库根编译，以新目录保存生成结果。可用 `--emit sv` 替代下面的 `--emit signature` 查看 RTL。
 
@@ -9,18 +9,18 @@ set -eu
 p=experiments/stage97/protocols
 b=experiments/stage123/bus
 d=$(mktemp -d)
-python3 -m xdl_tools.regmap experiments/stage123/panel.toml --out "$d/generated"
-target/release/xdl "$b/apb_panel.xdl" --lib "$d/generated/panel.xdl" \
+python3 -m xumi_tools.regmap experiments/stage123/panel.toml --out "$d/generated"
+target/release/xumi "$b/apb_panel.xum" --lib "$d/generated/panel.xum" \
   --library-root "$b/lib" --library-root "$p/apb/lib" --emit signature
-target/release/xdl "$b/axi_panel.xdl" --lib "$d/generated/panel.xdl" \
-  --lib "$b/apb_panel.xdl" --lib "$p/axi_lite/apb_bridge.xdl" \
+target/release/xumi "$b/axi_panel.xum" --lib "$d/generated/panel.xum" \
+  --lib "$b/apb_panel.xum" --lib "$p/axi_lite/apb_bridge.xum" \
   --library-root "$b/lib" --library-root "$p/apb/lib" \
   --library-root "$p/axi_lite/lib" --emit signature
 ```
 
 ## 每次完成时才更新一次
 
-- [`io.regmap.apb_port`](lib/io/apb_port.xdl) 是显式试用库。它转发 32 位本地字节地址、数据、写方向和四位字节选择。准备阶段不发请求。访问阶段保持 `req`，由寄存器组用 `req & ready` 产生 `ack`。适配器用 [`io.apb.endpoint`](../../stage97/protocols/apb/lib/io/endpoint.xdl) 返回应答；本例未完成时 `pready=0`，无效数据归零。无额外状态，不允许将 `ready` 组合接回 `ack`。
+- [`io.regmap.apb_port`](lib/io/apb_port.xum) 是显式试用库。它转发 32 位本地字节地址、数据、写方向和四位字节选择。准备阶段不发请求。访问阶段保持 `req`，由寄存器组用 `req & ready` 产生 `ack`。适配器用 [`io.apb.endpoint`](../../stage97/protocols/apb/lib/io/endpoint.xum) 返回应答；本例未完成时 `pready=0`，无效数据归零。无额外状态，不允许将 `ready` 组合接回 `ack`。
 - AXI 桥采集 AW、W 和 AR 后才授权，串行访问同一 APB 目标。读数据在 APB 完成沿前取得，R/B 背压不会重做读清或写入。等待期间硬件仍可置位；清除和硬件置位同沿时保留新事件。同步高复位优先，取消尚未完成的请求，包括已经收了 W 却没收到 AW 的半写。
 - 单时钟，按 32 位对齐访问；高位地址不截断。非法地址及写只读、写读清返回错误，桥回送 SLVERR。PPROT 不参与权限判定。只覆盖此单拍协议子集，不含突发、多 ID、跨时钟或板级时序。
 
@@ -29,7 +29,7 @@ target/release/xdl "$b/axi_panel.xdl" --lib "$d/generated/panel.xdl" \
 需要 Python 3.11+、Yosys、Icarus 和 vvp。使用开发基线 `90e451d3` 的默认 release。按上面的命令准备 `d` 后从根执行：
 
 ```sh
-python3 -m experiments.stage123.bus --compiler target/release/xdl > "$d/results.json"
+python3 -m experiments.stage123.bus --compiler target/release/xumi > "$d/results.json"
 diff -u experiments/stage123/bus/results.json "$d/results.json"
 ```
 

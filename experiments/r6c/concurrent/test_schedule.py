@@ -1,4 +1,4 @@
-"""Reference-only checks. No XDL, ORC or hardware tool required."""
+"""Reference-only checks. No Xumi, ORC or hardware tool required."""
 from hashlib import sha256
 from types import SimpleNamespace
 import unittest

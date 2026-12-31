@@ -12,9 +12,9 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-const HELP: &str = "Usage: xdl replay CONTRACT --netlist NET.json --vectors EVENTS.jsonl
+const HELP: &str = "Usage: xumi replay CONTRACT --netlist NET.json --vectors EVENTS.jsonl
                   --yosys FILE --iverilog FILE --vvp FILE [--model-root DIR] [--receipt FILE]
-       xdl replay writes WRITES.json
+       xumi replay writes WRITES.json
 Use only trusted HDL models and tools. Events and write edges are numbered from 1.
 Exit: 0 matched, 1 mismatched or merged writes, 2 invalid input or unavailable evidence.";
 
@@ -186,7 +186,7 @@ fn simulate(
     execute(work, req.yosys, &["-qp", &elaborate])?;
     net.check_models(top, &read(&work.join("expanded.json"))?)?;
     store(work, "bench.v", events::bench(plan))?;
-    let mut args = vec!["-g2005", "-s", "xdl_replay_bench", "-o", "sim"];
+    let mut args = vec!["-g2005", "-s", "xumi_replay_bench", "-o", "sim"];
     args.extend(sources);
     args.push("bench.v");
     execute(work, req.iverilog, &args)?;
@@ -259,7 +259,7 @@ pub(super) fn replay(req: Replay<'_>) -> Result<Value, String> {
 
     let passed = mismatches == 0 && pins["status"] != "failed";
     Ok(json!({
-        "format":"xdl-replay-v1", "top":plan.top, "status":if passed {"passed"} else {"failed"},
+        "format":"xumi-replay-v1", "top":plan.top, "status":if passed {"passed"} else {"failed"},
         "inputs":hashes, "binding":if req.receipt.is_some() {"checked"} else {"unchecked"},
         "model":plan.model, "cells":plan.cells, "pins":pins, "timing":"not_run",
         "clocks":clocks, "warmup":plan.warmup, "outputs":plan.outputs.iter().cloned().collect::<BTreeMap<_,_>>(),

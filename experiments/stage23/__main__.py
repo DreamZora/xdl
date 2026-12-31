@@ -28,12 +28,12 @@ def capacity(work, base, new, n, full):
     if stats["names"] > 64 << 20 or (now > 1 << 20) != (n > 99):
         raise ValueError(f"{n}: unexpected limiting resource")
     row = dict(raw=stats["records"], names=stats["names"], charged=now,
-               instances=stats["children"], sources={p.name: digest(p) for p in work.glob("*.xdl")},
+               instances=stats["children"], sources={p.name: digest(p) for p in work.glob("*.xum")},
                images={p.name: digest(p) for p in work.glob("*.hex")})
     for key, exe, records in [("base", base, stats["records"]), ("new", new, now)]:
         blocked = records > 1 << 20
         result = simulate(work, [exe, *args], n, n+6, refuse=blocked)
-        if blocked and not result["diagnostic"].startswith("Fabric.xdl:1:8: E_TARGET: Fabric: simulation expansion"):
+        if blocked and not result["diagnostic"].startswith("Fabric.xum:1:8: E_TARGET: Fabric: simulation expansion"):
             raise ValueError("unrelated failure at boundary")
         row[key] = result
     if row["base"]["input"] != row["new"]["input"]:
@@ -46,7 +46,7 @@ def capacity(work, base, new, n, full):
 def mutation(work, exe, n):
     msg = message(work, n) | dict(sim="vectors.jsonl")
     stimulus(work, n, 4)
-    path = work / "Fabric.xdl"
+    path = work / "Fabric.xum"
     original = path.read_text()
     with session(work, exe, True) as warm:
         normal = pair(work, exe, warm, msg)

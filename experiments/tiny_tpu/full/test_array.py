@@ -1,4 +1,4 @@
-"""Standalone Array4 pin test. Run as a module to print XDL --events JSONL."""
+"""Standalone Array4 pin test. Run as a module to print Xumi --events JSONL."""
 import json
 import unittest
 

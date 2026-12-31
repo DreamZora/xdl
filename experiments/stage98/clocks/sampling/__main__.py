@@ -68,7 +68,7 @@ def cases():
 
 def faults(case):
     def edit(old, new):
-        return replace(case, xdl=replace_once(case.xdl, old, new))
+        return replace(case, xumi=replace_once(case.xumi, old, new))
 
     # Expected first mismatch (event, signal, actual) or static rejection before event 1.
     if case.name in ("rising", "falling"):
@@ -101,15 +101,15 @@ def faults(case):
 
 def hardware(cwd, exe, case):
     for fmt in FORMATS:
-        design = run(cwd, exe, "case.xdl", "--emit", fmt)
+        design = run(cwd, exe, "case.xum", "--emit", fmt)
         replay(cwd, case, fmt, design)
 
 
 def witness(cwd, exe, name, mutant, fault, destination):
-    (cwd / "case.xdl").write_text(mutant.xdl)
+    (cwd / "case.xum").write_text(mutant.xumi)
     text, _ = vectors(mutant, True)
     (cwd / "events.jsonl").write_text(text)
-    request = {"version": 1, "top": "case.xdl", "events": "events.jsonl", "capture": True}
+    request = {"version": 1, "top": "case.xum", "events": "events.jsonl", "capture": True}
     process = subprocess.run(
         [exe, "--session-v1"], input=json.dumps(request) + "\n", cwd=cwd, text=True,
         timeout=20, capture_output=True)
@@ -117,9 +117,9 @@ def witness(cwd, exe, name, mutant, fault, destination):
     answer = json.loads(process.stdout)
     diag = answer["diagnostic"]
     source = diag["primary"]
-    line = mutant.xdl.splitlines()[source["line"] - 1]
+    line = mutant.xumi.splitlines()[source["line"] - 1]
     word = line[source["column"] - 1:source["end_column"] - 1]
-    require(not answer["ok"] and source["file"] == "case.xdl" and word, diag)
+    require(not answer["ok"] and source["file"] == "case.xum" and word, diag)
     if fault is None:
         require(diag["code"] == "E_CDC" and word == "held" and diag["event"] is None
                 and not answer.get("trace"), diag)
@@ -156,9 +156,9 @@ def witness(cwd, exe, name, mutant, fault, destination):
 
 def check_case(cwd, exe, case, destination):
     def trace():
-        (cwd / "case.xdl").write_text(case.xdl)
+        (cwd / "case.xum").write_text(case.xumi)
         (cwd / "events.jsonl").write_text(vectors(case, True)[0])
-        result = run(cwd, exe, "case.xdl", "--events", "events.jsonl", "--known-bits")
+        result = run(cwd, exe, "case.xum", "--events", "events.jsonl", "--known-bits")
         verify_trace(case, result, True)
         return result
 
@@ -173,7 +173,7 @@ def check_case(cwd, exe, case, destination):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--bundles", type=Path, default=Path("target/stage98/sampling"))
     args = parser.parse_args()
     bundles = args.bundles.resolve()

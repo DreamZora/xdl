@@ -1,6 +1,6 @@
 # 两个发送源共享 UART
 
-[RoundRobinTx](../../examples/round_robin/RoundRobinTx.xdl) 把两个独立的 8 位 ready/valid 源各接到一份 [Fifo2](../../examples/fifo2/next.xdl)，两个队头由 [Grant](../../examples/round_robin/Grant.xdl) 轮询授权，再交给带两项队列的 [UART TX](../../examples/uart/UartTx.xdl)。顶层同时暴露串行线、源端就绪和仲裁输出，便于区别接收、授权与串行发送三个时刻。
+[RoundRobinTx](../../examples/round_robin/RoundRobinTx.xum) 把两个独立的 8 位 ready/valid 源各接到一份 [Fifo2](../../examples/fifo2/next.xum)，两个队头由 [Grant](../../examples/round_robin/Grant.xum) 轮询授权，再交给带两项队列的 [UART TX](../../examples/uart/UartTx.xum)。顶层同时暴露串行线、源端就绪和仲裁输出，便于区别接收、授权与串行发送三个时刻。
 
 ## 使用
 
@@ -8,9 +8,9 @@
 
 ```sh
 cargo build --locked --release
-python3 -m experiments.project_manifest examples/round_robin/xdl.toml --compiler target/release/xdl
+python3 -m experiments.project_manifest examples/round_robin/xumi.toml --compiler target/release/xumi
 python3 -m unittest discover -s experiments/round_robin -t .
-python3 -m experiments.round_robin --compiler target/release/xdl --json target/round-robin.json
+python3 -m experiments.round_robin --compiler target/release/xumi --json target/round-robin.json
 ```
 
 ## 硬件和判据

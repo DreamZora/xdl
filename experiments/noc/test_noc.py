@@ -12,7 +12,7 @@ from .oracle import rows, audit
 
 ROOT = Path(__file__).resolve().parents[2]
 EXAMPLE = ROOT / "examples/noc"
-COMPILER = Path(os.environ.get("XDL", ROOT / "target/release/xdl"))
+COMPILER = Path(os.environ.get("XUMI", ROOT / "target/release/xumi"))
 
 
 def vectors(trace, width):
@@ -53,16 +53,16 @@ class RouteTests(unittest.TestCase):
             actual = (EXAMPLE / (name + ".jsonl")).read_text().splitlines()
             self.assertEqual(list(map(json.loads, actual)), list(vectors(self.trace[:7], width)))
 
-    @unittest.skipUnless(COMPILER.is_file(), "build release or set XDL")
+    @unittest.skipUnless(COMPILER.is_file(), "build release or set XUMI")
     def test_current_routes(self):
         engines = {"interpreter": COMPILER}
-        if "XDL_ORC" in os.environ:
-            engines["orc"] = Path(os.environ["XDL_ORC"])
+        if "XUMI_ORC" in os.environ:
+            engines["orc"] = Path(os.environ["XUMI_ORC"])
         for engine, exe in engines.items():
             for width in (8, 65):
                 with self.subTest(engine=engine, width=width):
                     samples = list(vectors(self.trace, width))
-                    cmd = [exe, EXAMPLE / "Fabric.xdl", "--lib", EXAMPLE / "Merge.xdl",
+                    cmd = [exe, EXAMPLE / "Fabric.xum", "--lib", EXAMPLE / "Merge.xum",
                            "--library-root", ROOT / "stdlib", "-P", f"W={width}",
                            "--sim", "-", "--engine", engine]
                     text = "".join(json.dumps(r) + "\n" for r in samples)

@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 from experiments.evidence_output import new_report, save_report
 from experiments.stage78lang.replay import bench, call, compare, interpreter, require, word
-from experiments.stage91.widths.cost import run_xdl
+from experiments.stage91.widths.cost import run_xumi
 from experiments.stage92.delay import Case, replace
 from experiments.stage92.mask.replay import FORMATS, gate_cost, simulate
 from .oracle import WIDTHS, vectors
@@ -16,7 +16,7 @@ from .oracle import WIDTHS, vectors
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 LIB = HERE / "lib"
-BODY = Path("trial/gearbox.xdl")
+BODY = Path("trial/gearbox.xum")
 BASE = "698104c8"
 REPORT = HERE / "results.json"
 
@@ -50,13 +50,13 @@ def replay(work, cmd, case, *, faulty=False):
 def changed_root(work, source):
     folder = work / "lib"
     (folder / "trial").mkdir(parents=True, exist_ok=True)
-    (folder / "trial/streams.xdl").write_bytes((LIB / "trial/streams.xdl").read_bytes())
+    (folder / "trial/streams.xum").write_bytes((LIB / "trial/streams.xum").read_bytes())
     (folder / BODY).write_text(source)
     return folder
 
 
 def errors(work, exe):
-    cmd = [exe, HERE / "packetizer.xdl", "--emit", "signature"]
+    cmd = [exe, HERE / "packetizer.xum", "--emit", "signature"]
 
     def failure(*args, code):
         text = call(work, *cmd, *args, fails=True)
@@ -64,7 +64,7 @@ def errors(work, exe):
         return text.replace(str(HERE), "<gear>").replace(str(work), "<work>")
 
     root = ["--library-root", LIB]
-    run_xdl(work, *cmd, *root, "-P", "I=33", "-P", "O=1", notice=True)
+    run_xumi(work, *cmd, *root, "-P", "I=33", "-P", "O=1", notice=True)
     misuse = replace((LIB / BODY).read_text(), "valid = full_word", "valid = !rst & full_word")
     return dict(unbound=failure(code="E_IMPORT"),
                 zero_in=failure(*root, "-P", "I=0", code="E_PARAM"),
@@ -74,14 +74,14 @@ def errors(work, exe):
 
 def run(work, exe):
     data = dict(errors=errors(work, exe), cases={}, faults={})
-    old = call(ROOT, "git", "show", f"{BASE}:{(LIB / BODY).relative_to(ROOT)}")
+    old = call(ROOT, "git", "show", f"{BASE}:{(LIB / BODY).relative_to(ROOT).with_suffix('.xdl')}")
     previous = changed_root(work, old)
     for dims in (*WIDTHS, (8, 8, True)):
         i, o = dims[:2]
         loop = len(dims) == 3
         top = "serial_loop" if loop else "packetizer"
         params = dict(W=i) if loop else dict(I=i, O=o)
-        src = HERE / (top + ".xdl")
+        src = HERE / (top + ".xum")
         inputs, outputs, rows, counts = vectors(*dims)
         name = top if loop else f"{i}-{o}"
         case = Case(name, top, src.read_text(), inputs, outputs, params, rows, counts)
@@ -99,10 +99,10 @@ def run(work, exe):
             data["faults"]["serial_grounded"] = replay(
                 work, [exe, bad, "--library-root", LIB], case, faulty=True)
 
-    cmd = [exe, HERE / "packetizer.xdl", "--library-root", LIB]
+    cmd = [exe, HERE / "packetizer.xum", "--library-root", LIB]
     call(work, *cmd, "--sim", HERE / "packetizer.jsonl")
     inputs, outputs, rows, counts = vectors(3, 8)
-    case = Case("3-8", "packetizer", (HERE / "packetizer.xdl").read_text(), inputs, outputs,
+    case = Case("3-8", "packetizer", (HERE / "packetizer.xum").read_text(), inputs, outputs,
                 dict(I=3, O=8), rows, counts)
     for name, old, new in (
         ("wrong_head", "slice(buffer, O - 1, 0)", "slice(buffer, O, 1)"),
@@ -117,7 +117,7 @@ def run(work, exe):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
+    parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xumi")
     parser.add_argument("--write", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
@@ -125,7 +125,11 @@ def main():
     if args.write:
         save_report(args.write, json.dumps(data, indent=2) + "\n")
     else:
-        require(data == json.loads(REPORT.read_bytes()), "replay differs from results.json")
+        # Compare every field to the sealed result; only the source suffix changed.
+        errors = data["errors"]
+        require(all(".xdl" not in msg for msg in errors.values()), errors)
+        archived = {k: msg.replace(".xum:", ".xdl:") for k, msg in errors.items()}
+        require(dict(data, errors=archived) == json.loads(REPORT.read_bytes()), "replay differs from results.json")
     print(sum(c["samples"] for c in data["cases"].values()), "rising edges per implementation,",
           len(data["faults"]), "detected mutations,", len(data["errors"]), "rejections")
 

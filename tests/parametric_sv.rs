@@ -3,10 +3,10 @@
 #![cfg(all(feature = "named-data", feature = "static-generate"))]
 
 use serde_json::{json, Value};
-use xdl::{project::Project, rtl::parametric};
+use xumi::{project::Project, rtl::parametric};
 
-fn render(text: &str) -> xdl::Result<(String, Value, Value)> {
-    let source = "inputs/leaf.xdl";
+fn render(text: &str) -> xumi::Result<(String, Value, Value)> {
+    let source = "inputs/leaf.xum";
     let files = [(source.into(), text.into())].into();
     let build = Project::default().build(&files, source, &Default::default())?;
     parametric::emit(&build)
@@ -14,14 +14,14 @@ fn render(text: &str) -> xdl::Result<(String, Value, Value)> {
 
 #[test]
 fn zero_default_retains_the_loop_and_both_tag_orders() {
-    let (sv, params, map) = render(include_str!("../experiments/hdl_history/Trial.xdl")).unwrap();
+    let (sv, params, map) = render(include_str!("../experiments/hdl_history/Trial.xum")).unwrap();
     assert!(sv.contains("for (genvar i = 0;"));
     assert!(sv.contains("TAG_MSB ? {valid, data} : {data, valid}"));
     assert_eq!(params["parameters"][1]["default"], 0);
     assert_eq!(params["parameters"][2]["kind"], "bool");
     assert_eq!(params["parameters"][2]["default"], true);
-    assert!(sv.contains("XDL_INVALID_SHAPE_"));
-    assert_eq!(map["source"], "inputs/leaf.xdl");
+    assert!(sv.contains("XUMI_INVALID_SHAPE_"));
+    assert_eq!(map["source"], "inputs/leaf.xum");
     for (n, line) in sv.lines().enumerate() {
         let site = &map["lines"][n];
         assert_eq!(site["sv_line"], n + 1);
@@ -65,7 +65,7 @@ fn reject_unselected_or_unsupported_hardware_at_the_source() {
     assert_eq!(e.code, "E_PARAMETRIC");
     assert_eq!(e.at.line, 2);
     assert!(e.message.contains("shl"));
-    let e = render(include_str!("../examples/storage/ram.xdl")).unwrap_err();
+    let e = render(include_str!("../examples/storage/ram.xum")).unwrap_err();
     assert_eq!(e.code, "E_PARAMETRIC");
     assert_eq!(e.at.line, 9);
 }
@@ -77,7 +77,7 @@ fn exact_division_and_fit_have_independent_guards() {
             .unwrap();
     assert_eq!(contract["parameters"].as_array().unwrap().len(), 2);
     assert_eq!(contract["derived"][0]["name"], "Q");
-    assert!(sv.contains("XDL_INVALID_DIVISOR"));
-    assert!(sv.contains("XDL_INVALID_EXACT_DIVISION"));
-    assert!(sv.contains("XDL_INVALID_CONSTANT_FIT"));
+    assert!(sv.contains("XUMI_INVALID_DIVISOR"));
+    assert!(sv.contains("XUMI_INVALID_EXACT_DIVISION"));
+    assert!(sv.contains("XUMI_INVALID_CONSTANT_FIT"));
 }

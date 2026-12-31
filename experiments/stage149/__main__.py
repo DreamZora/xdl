@@ -46,7 +46,7 @@ def check(compiler, static, work):
                 and not (work / profile).exists(), blocked)
         plan.write_text(original)
         require(select(*selected)["selected"] == choice, "failed selection")
-        source = profile + "/capture.xdl"
+        source = profile + "/capture.xum"
         contract = json.loads(success(invoke(work, [*cmd, "memory", source,
                                                    "--check", profile + "/capture.json"])))
         require(contract["status"] == "matched" and contract["checked"] == 4, contract)

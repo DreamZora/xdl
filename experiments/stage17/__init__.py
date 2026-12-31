@@ -53,7 +53,7 @@ def original(work, top):
         return Project(project.INPUTS, project.OUTPUTS, ARRAY, observations(corpus()[0]),
                        tests, observations(corpus(quick=True)[0]))
     if top == "RoundRobinTx":
-        paths = [path.relative_to(ROOT) for path in uart.SOURCES]
+        paths = [path.relative_to(ROOT).with_suffix(".xdl") for path in uart.SOURCES]
         rows = [(i, a, b) for i, b, a in uart.vectors(3)]
         tests = {name: ("Grant.xdl", old, new, (n, "after", pin, rows[n-1][1][pin], value))
                  for name, (old, new, n, pin, value) in uart.FAULTS.items()}

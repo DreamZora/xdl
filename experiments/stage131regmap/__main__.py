@@ -15,7 +15,7 @@ from experiments.stage123 import __main__ as recorder
 from experiments.stage123.bus import __main__ as bus
 from experiments.stage123.hold import __main__ as meter
 from experiments.stage123.host import __main__ as host
-from xdl_tools.regmap.__main__ import generate as legacy
+from xumi_tools.regmap.__main__ import generate as legacy
 
 
 def generate(exe, source, root, error=None):
@@ -26,9 +26,9 @@ def generate(exe, source, root, error=None):
         dest = "/lib64" if lib.startswith("ld-") else "/lib/x86_64-linux-gnu"
         path = Path("/lib/x86_64-linux-gnu") / lib
         args.extend(["--ro-bind", path.resolve(strict=True), f"{dest}/{lib}"])
-    args.extend(["--ro-bind", exe, "/xdl", "--ro-bind", source, "/register 表.toml",
+    args.extend(["--ro-bind", exe, "/xumi", "--ro-bind", source, "/register 表.toml",
                  "--bind", root, "/work", "--chdir", "/work",
-                 "/xdl", "regmap", "/register 表.toml", "--out", "generated"])
+                 "/xumi", "regmap", "/register 表.toml", "--out", "generated"])
     p = subprocess.run(args, capture_output=True, text=True, timeout=30)
     if error:
         require(p.returncode == 1 and not p.stdout and p.stderr.startswith("E_REGMAP:")
@@ -58,7 +58,7 @@ def bank(exe, root, name, text, count):
         out.mkdir()
     source.write_text(text)
     generate(exe, source, work)
-    expected = {f"{name}.{suffix}" for suffix in ("xdl", "h", "rs", "md", "jsonl")}
+    expected = {f"{name}.{suffix}" for suffix in ("xum", "h", "rs", "md", "jsonl")}
     produced = files(out)
     require(set(produced) == expected, sorted(produced))
     generate(exe, source, work, "expected a new or empty output directory")
@@ -70,7 +70,7 @@ def bank(exe, root, name, text, count):
     for file in sorted(expected):
         require(produced[file] == reference[file], f"{root.name}: mismatch in {file}")
     run = isolated_run(out, exe)
-    trace = run(f"{name}.xdl", "--sim", f"{name}.jsonl")
+    trace = run(f"{name}.xum", "--sim", f"{name}.jsonl")
     require(json.loads(trace.splitlines()[-1]) == dict(samples=count, checked=count,
                                                        engine="interpreter", status="ok"), name)
     return out
@@ -103,9 +103,9 @@ def independent(exe, root):
     out = bank(exe, root / "capture", "capture", text, 20)
     case = SimpleNamespace(vectors=recorder.capture())
     run = isolated_run(out, exe)
-    trace = run("capture.xdl", "--sim", "-", data=vectors_text(case).encode())
+    trace = run("capture.xum", "--sim", "-", data=vectors_text(case).encode())
     verify_trace(case, trace.decode())
-    costs = hardware(out, [exe, "capture.xdl"], "capture", recorder.INPUTS, recorder.OUTPUTS,
+    costs = hardware(out, [exe, "capture.xum"], "capture", recorder.INPUTS, recorder.OUTPUTS,
                      case.vectors)
 
     text = (meter.HERE / "meter.toml").read_text()

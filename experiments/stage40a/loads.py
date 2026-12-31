@@ -3,7 +3,7 @@ from collections import Counter
 from decimal import Decimal
 import re
 
-from xdl_tools.timing import require
+from xumi_tools.timing import require
 from ..stage30c import FORMATS
 from ..stage30c.measure import load
 from .paths import SLOW, read

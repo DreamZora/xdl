@@ -1,17 +1,17 @@
-# 第 131 阶段：用 xdl 直接生成寄存器电路和软件接口
+# 第 131 阶段：用 xumi 直接生成寄存器电路和软件接口
 
-将原有命令中的 `python3 -m xdl_tools regmap` 换成 `xdl regmap`。同一个可执行文件从 [TOML 表](../experiments/stage123/panel.toml)生成电路、主机接口、地址表和自检激励，再执行仿真：
+将原有命令中的 `python3 -m xumi_tools regmap` 换成 `xumi regmap`。同一个可执行文件从 [TOML 表](../experiments/stage123/panel.toml)生成电路、主机接口、地址表和自检激励，再执行仿真：
 
 ```sh
 set -eu
 d=$(mktemp -d)
-xdl=target/release/xdl
-"$xdl" regmap experiments/stage123/panel.toml --out "$d"
-"$xdl" "$d/panel.xdl" --sim "$d/panel.jsonl"
-"$xdl" "$d/panel.xdl" --emit sv -o "$d/panel.sv"
+xumi=target/release/xumi
+"$xumi" regmap experiments/stage123/panel.toml --out "$d"
+"$xumi" "$d/panel.xum" --sim "$d/panel.jsonl"
+"$xumi" "$d/panel.xum" --emit sv -o "$d/panel.sv"
 ```
 
-仿真末行应有 `"checked":20`。C/C++ 用户包含 `panel.h`，Rust 用户加载 `panel.rs`，核对偏移、有效位和硬件输入时查 `panel.md`。这些文件与 `panel.xdl` 和 `panel.jsonl` 同批生成。改表后用新目录，随工程一起切换五个文件。目标目录只能不存在或为空，不能是软链接。失败返回 1，诊断以 `E_REGMAP` 开头。例如把 `version` 偏移改为 8 会报 `register[2].offset: 0x8 overlaps register[1]`。索引从零开始，修正第二项后可原地重试。
+仿真末行应有 `"checked":20`。C/C++ 用户包含 `panel.h`，Rust 用户加载 `panel.rs`，核对偏移、有效位和硬件输入时查 `panel.md`。这些文件与 `panel.xum` 和 `panel.jsonl` 同批生成。改表后用新目录，随工程一起切换五个文件。目标目录只能不存在或为空，不能是软链接。失败返回 1，诊断以 `E_REGMAP` 开头。例如把 `version` 偏移改为 8 会报 `register[2].offset: 0x8 overlaps register[1]`。索引从零开始，修正第二项后可原地重试。
 
 ## 哪些访问有副作用
 
@@ -25,7 +25,7 @@ xdl=target/release/xdl
 
 ## 迁移验收
 
-[隔离复测](../experiments/stage131regmap/README.md)只给 `xdl` 原始表、空输出区和系统运行库。地址重叠、最后一个文件写入失败均未发布部分结果，修复后成功。非空目录拒绝覆盖。宿主机再用[旧入口](../xdl_tools/regmap/)独立生成对照。面板原版、改版、采集器和仪表四张表共 20 个文件逐字节一致，附带激励分别通过 20、20、20、24 拍。
+[隔离复测](../experiments/stage131regmap/README.md)只给 `xumi` 原始表、空输出区和系统运行库。地址重叠、最后一个文件写入失败均未发布部分结果，修复后成功。非空目录拒绝覆盖。宿主机再用[旧入口](../xumi_tools/regmap/)独立生成对照。面板原版、改版、采集器和仪表四张表共 20 个文件逐字节一致，附带激励分别通过 20、20、20、24 拍。
 
 | 独立检查 | 本次结果 |
 | --- | --- |

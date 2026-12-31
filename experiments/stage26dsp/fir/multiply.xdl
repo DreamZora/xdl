@@ -1,3 +1,0 @@
-library Multiply {
-    export Mul8 from "../../../examples/mac/Mul8.xdl"
-}

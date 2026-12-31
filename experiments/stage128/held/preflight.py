@@ -27,6 +27,6 @@ def known(exe):
         for w in WIDTHS:
             cases, summary = expectations(w)
             for arm in ("old", "draft"):
-                summary[arm+"_cost"] = check_design(work, exe, PUBLIC/f"{arm}.xdl", cases[arm])
+                summary[arm+"_cost"] = check_design(work, exe, PUBLIC/f"{arm}.xum", cases[arm])
             report.append(summary)
         return report

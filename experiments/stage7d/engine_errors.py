@@ -190,37 +190,37 @@ def mismatch_case(case, files, compiler):
 
 
 def limitations():
-    single = {"rising.xdl": Path("examples/clocks/rising.xdl").read_text()}
+    single = {"rising.xum": Path("examples/clocks/rising.xum").read_text()}
     pins = dict(rst_n=0, enable=1, d=1)
     implicit = [dict(inputs=pins, expect=dict(q=0)),
                 dict(inputs=pins | dict(rst_n=1), before=dict(q=0), expect=dict(q=1))]
-    edge = span("rising.xdl", 1, 8, "EdgeSample")
+    edge = span("rising.xum", 1, 8, "EdgeSample")
     yield ("disabled", single, implicit, "sim", "sim", "ORC requires a build with --features llvm-orc",
            edge, "EdgeSample", {}, {})
     explicit = [dict(inputs=pins | dict(clk=c, rst_n=r), expect=dict(q=q))
                 for c, r, q in ((0, 0, None), (1, 0, 0), (0, 1, 0), (1, 1, 1))]
     yield "events", single, explicit, "events", "events", EVENTS, edge, "EdgeSample", {}, {}
 
-    bridge = {"level.xdl": Path("examples/clocks/level.xdl").read_text()}
+    bridge = {"level.xum": Path("examples/clocks/level.xum").read_text()}
     signals = [json.loads(row) for row in Path("examples/clocks/level.jsonl").read_text().splitlines()]
-    for label, mode, reason, at in (("clocks", "events", EVENTS, span("level.xdl", 1, 8, "LevelBridge")),
-                                    ("implicit", "sim", EDGE, span("level.xdl", 6, 18, "rising"))):
+    for label, mode, reason, at in (("clocks", "events", EVENTS, span("level.xum", 1, 8, "LevelBridge")),
+                                    ("implicit", "sim", EDGE, span("level.xum", 6, 18, "rising"))):
         yield label, bridge, signals, mode, "events", reason, at, "LevelBridge", {}, {}
 
     width = {"W": 129}
     carry = [dict(inputs=i, expect=e) for i, e in word_vectors(129)]
-    yield ("width", {"word.xdl": WORD}, carry, "sim", "sim", WIDTH,
-           span("word.xdl", 2, 8, "a"), "Word", width, width)
+    yield ("width", {"word.xum": WORD}, carry, "sim", "sim", WIDTH,
+           span("word.xum", 2, 8, "a"), "Word", width, width)
 
     child = {
-        "top.xdl": "module Top(in x:uint[128],out y:bit) {inst c = Mid(x=x) drive y = c.y}",
-        "mid.xdl": "module Mid(in x:uint[128],out y:bit) {inst d = Leaf(x=x) drive y = d.y}",
-        "leaf.xdl": ("module Leaf[W:pos=128](in x:uint[W],out y:bit) {\n"
+        "top.xum": "module Top(in x:uint[128],out y:bit) {inst c = Mid(x=x) drive y = c.y}",
+        "mid.xum": "module Mid(in x:uint[128],out y:bit) {inst d = Leaf(x=x) drive y = d.y}",
+        "leaf.xum": ("module Leaf[W:pos=128](in x:uint[W],out y:bit) {\n"
                      " let wide = x +& x\n drive y = bit_at(wide,W) }"),
     }
     probes = [dict(inputs=dict(x=x), expect=dict(y=x >> 127))
               for x in (0, 2**127-1, 2**127, 2**128-1)]
-    yield ("child", child, probes, "sim", "sim", WIDTH, span("leaf.xdl", 2, 6, "wide"),
+    yield ("child", child, probes, "sim", "sim", WIDTH, span("leaf.xum", 2, 6, "wide"),
            "Top.c.d", {}, {"W": 128})
 
 

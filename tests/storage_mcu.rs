@@ -1,7 +1,7 @@
 //! Replay accepted memory transactions, without running a CPU or an AXI adapter.
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
-use xdl::sim::memory::{Bits, Memory, Read, Write};
+use xumi::sim::memory::{Bits, Memory, Read, Write};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -147,9 +147,9 @@ fn little_endian_lanes_survive_reset() {
 }
 
 #[test]
-#[ignore = "set XDL_STORAGE_MCU to the JSON exported by python3 -m experiments.stage8b.mcu --export"]
+#[ignore = "set XUMI_STORAGE_MCU to the JSON exported by python3 -m experiments.stage8b.mcu --export"]
 fn archived_mcu_ports() {
-    let path = std::env::var_os("XDL_STORAGE_MCU").expect("missing XDL_STORAGE_MCU");
+    let path = std::env::var_os("XUMI_STORAGE_MCU").expect("missing XUMI_STORAGE_MCU");
     let bytes = std::fs::read(path).unwrap();
     let cases: Vec<Case> = serde_json::from_slice(&bytes).unwrap();
     let expected = [

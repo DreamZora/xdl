@@ -536,11 +536,11 @@ fn inventory(sources: &Texts, roots: &Texts, detailed: bool) -> Result<serde_jso
     }
     if let Some(relative) = bindings.relative {
         return Ok(serde_json::json!({
-            "format":"xdl-source-graph-v1", "files":files,
+            "format":"xumi-source-graph-v1", "files":files,
             "bindings":bindings.logical, "relative_bindings":relative
         }));
     }
-    let mut result = serde_json::json!({"format":"xdl-sources-v1","files":files});
+    let mut result = serde_json::json!({"format":"xumi-sources-v1","files":files});
     if !bindings.logical.is_empty() {
         result["bindings"] = bindings.logical.into();
     }

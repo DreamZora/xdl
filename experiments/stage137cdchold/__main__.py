@@ -98,9 +98,9 @@ def check_ir(ir, depth, edited, typed):
 
 def inject(work, exe, edited, typed, text, rows):
     """Every mutation starts from the same D=2 answer, never from the last error."""
-    path = work / "fault.xdl"
+    path = work / "fault.xum"
     isolated = isolated_run(work, exe)
-    args = ("fault.xdl", "-P", "D=2", "--events", "d2.jsonl")
+    args = ("fault.xum", "-P", "D=2", "--events", "d2.jsonl")
 
     def mismatch(broken, event, signal):
         path.write_text(broken)
@@ -166,12 +166,12 @@ def trace(rows):
 
 
 def check(work, exe, edited, arm):
-    src = HERE / "edit" / arm / "first.xdl" if edited else HERE / f"{arm}.xdl"
+    src = HERE / "edit" / arm / "first.xum" if edited else HERE / f"{arm}.xum"
     top = "notify" if edited else "lookup"
     text = src.read_text()
-    (work / "design.xdl").write_text(text)
+    (work / "design.xum").write_text(text)
     data = {d: stimuli(work, edited, d) for d in (2, 4, 8)}
-    requests = [dict(version=1, top="design.xdl", params={"D": d}, emit=[*FORMATS, "ir"],
+    requests = [dict(version=1, top="design.xum", params={"D": d}, emit=[*FORMATS, "ir"],
                      events=f"d{d}.jsonl") for d in (*data, 2)]
     replies = session(work, exe, requests)
     if replies[-1]["artifacts"] != replies[0]["artifacts"] or replies[-1]["trace"] != trace(data[2][0]):

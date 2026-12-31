@@ -8,14 +8,14 @@ import subprocess
 import sys
 import unittest
 
-from xdl_tools.properties.probe import probe
-from xdl_tools.verify.formal import interface, run
-from xdl_tools.verify.trials import simulate
+from xumi_tools.properties.probe import probe
+from xumi_tools.verify.formal import interface, run
+from xumi_tools.verify.trials import simulate
 
 
-COMPILER = os.environ.get("XDL_COMPILER", "target/release/xdl")
+COMPILER = os.environ.get("XUMI_COMPILER", "target/release/xumi")
 HERE = Path(__file__).parent / "probes"
-PANEL = [COMPILER, HERE / "panel.xdl", "--lib", HERE / "holder.xdl"]
+PANEL = [COMPILER, HERE / "panel.xum", "--lib", HERE / "holder.xum"]
 PATHS = ["panel.buf.always", "panel.peer.always", "panel.buf.large"]
 STIMULUS = HERE / "stimulus.jsonl"
 
@@ -27,13 +27,13 @@ def replay(cmd, stimulus):
 
 
 @unittest.skipUnless(shutil.which(COMPILER) and shutil.which("iverilog") and shutil.which("vvp"),
-                     "needs the XDL compiler and Icarus")
+                     "needs the Xumi compiler and Icarus")
 class ProbeTests(unittest.TestCase):
     def test_shared_definition_and_escaped_names(self):
         formats = ("v", "sv", "rtlil", "gates")
         original = [run([*PANEL, "--emit", fmt]) for fmt in formats]
         opts = [part for name in PATHS for part in ("--probe", name)]
-        raw = subprocess.run([sys.executable, "-m", "xdl_tools", "properties", *PANEL[1:],
+        raw = subprocess.run([sys.executable, "-m", "xumi_tools", "properties", *PANEL[1:],
                               "--compiler", COMPILER, "--sim", STIMULUS, *opts],
                              capture_output=True, text=True, timeout=30)
         self.assertEqual(raw.returncode, 0, raw.stdout + raw.stderr)
@@ -43,7 +43,7 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(result["engine"], "iverilog")
         signals = result["signals"]
         self.assertEqual(signals[PATHS[0]], signals[PATHS[1]])
-        self.assertEqual(signals[PATHS[0]], dict(file=str(HERE / "holder.xdl"), definition="holder",
+        self.assertEqual(signals[PATHS[0]], dict(file=str(HERE / "holder.xum"), definition="holder",
                                                 line=6, column=13, end_column=19, role="reg", width=4))
         self.assertEqual(signals[PATHS[2]]["role"], "let")
 
@@ -57,7 +57,7 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual([run([*PANEL, "--emit", fmt]) for fmt in formats], original)
 
     def test_generated_coordinates_and_invalid_paths(self):
-        cmd = [COMPILER, "examples/std/position_log.xdl", "--library-root", "stdlib"]
+        cmd = [COMPILER, "examples/std/position_log.xum", "--library-root", "stdlib"]
         top, frames = replay(cmd, Path("examples/std/position_log.jsonl"))
         pin = "position_log.readers.item[1]"
         result = probe(cmd, top, frames, [pin])

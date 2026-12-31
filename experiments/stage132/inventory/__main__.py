@@ -83,14 +83,14 @@ def exercise(compiler, depth):
     contract['banks'][0]['depth'] = depth
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        path = work / 'inventory.xdl'
+        path = work / 'inventory.xum'
         args = (path.name, '-P', f'D={depth}')
         run = isolated_run(work, compiler)
         (work/'contract.json').write_text(json.dumps(contract))
         (work/'trace.jsonl').write_text(vector_file(vectors))
         sim = (*args, '--sim', 'trace.jsonl')
         for arm in ('packed', 'inventory'):
-            source = (HERE/f'{arm}.xdl').read_text()
+            source = (HERE/f'{arm}.xum').read_text()
             path.write_text(source)
             typed = arm == 'inventory'
             label = 'typed' if typed else 'packed'
@@ -143,10 +143,10 @@ def resize(compiler):
     # Address 7 now exists. The old trace must fail at the first use of it.
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
-        for name in ('inventory.xdl', 'short.jsonl'):
+        for name in ('inventory.xum', 'short.jsonl'):
             (root / name).write_bytes((HERE / name).read_bytes())
         run = isolated_run(root, compiler)
-        edits = [dict(version=1, top='inventory.xdl', params=dict(D=d), sim='short.jsonl',
+        edits = [dict(version=1, top='inventory.xum', params=dict(D=d), sim='short.jsonl',
                       emit=['ir', 'sv', 'v', 'rtlil', 'gates']) for d in (5, 5, 8, 5)]
         rows = run('--session-v1', data=vector_file(edits).encode(), status=1)
         cold, hot, failed, back = map(json.loads, rows.splitlines())

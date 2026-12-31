@@ -2,7 +2,7 @@
 from copy import deepcopy
 import unittest
 
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from . import ARCHIVE, FINAL, check_edits, check_joint, check_long, mappings, read, review
 
 

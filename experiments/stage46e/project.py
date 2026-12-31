@@ -13,7 +13,7 @@ from . import BIND, FILES, HERE, STD
 
 
 def prepare(work, binary, case, grouped=True):
-    filename = case.name+".xdl"
+    filename = case.name+".xum"
     source = HERE if grouped else HERE/"reference"
     (work/filename).write_bytes((source/filename).read_bytes())
     cmd = [binary, filename]
@@ -61,7 +61,7 @@ def audit(work, cmd, case, grouped):
     for site, name in expected[case.top].items():
         item = m["definitions"][name]
         module = name.split("$$")[1].split("$")[0]
-        require(item["source"] == str(STD/(module+".xdl")) and
+        require(item["source"] == str(STD/(module+".xum")) and
                 token((work/item["source"]).read_bytes().splitlines(), item["at"]).decode() == module,
                 "library declaration")
         call = top["instances"][site]
@@ -70,7 +70,7 @@ def audit(work, cmd, case, grouped):
         for domain, (pin, clock) in controls(case)[site].items():
             info = item["domains"][domain]
             require(call["pins"][pin]["references"] == [clock] and info["clock"] == pin
-                    and info["edge"] == "rising" and info["reset"] == dict(signal=f"xdl${domain}$reset",
+                    and info["edge"] == "rising" and info["reset"] == dict(signal=f"xumi${domain}$reset",
                     release_stages=0, mode="async", priority="before_update", active_high=True),
                     "child reset chain")
     verify = ["--verify-map", "map.json"]

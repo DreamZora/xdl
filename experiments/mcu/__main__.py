@@ -54,7 +54,7 @@ def main():
     parser.add_argument("--compiler", required=True, type=Path)
     parser.add_argument("--orc", type=Path, help="also require the explicit LLVM ORC engine")
     parser.add_argument("--quick", action="store_true",
-                        help="XDL only, basic MCU by default, no RTL, synthesis or mutations")
+                        help="Xumi only, basic MCU by default, no RTL, synthesis or mutations")
     parser.add_argument("--only", choices=(*UNITS, *PROJECTS), help="run just one profile")
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()

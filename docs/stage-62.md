@@ -16,7 +16,7 @@
 
 ## 62d　一次编辑到收到完整响应
 
-[实验入口](../experiments/stage62/measure.py) `32045dd5` 和 [首轮](../experiments/stage62/first.json)、[复测](../experiments/stage62/second.json) `9f3f2493`。同一 Linux 主机 AMD Ryzen 9 7945HX，调用者与所有 XDL 进程固定到逻辑核 8。编译器 SHA-256 前缀 `83e5c88a`。先把每种工程以相同顶层文件名复制到各自临时目录，所需依赖显式传入。乘积固定无符号，深度参数为 STAGES，另两组为 N。
+[实验入口](../experiments/stage62/measure.py) `32045dd5` 和 [首轮](../experiments/stage62/first.json)、[复测](../experiments/stage62/second.json) `9f3f2493`。同一 Linux 主机 AMD Ryzen 9 7945HX，调用者与所有 Xumi 进程固定到逻辑核 8。编译器 SHA-256 前缀 `83e5c88a`。先把每种工程以相同顶层文件名复制到各自临时目录，所需依赖显式传入。乘积固定无符号，深度参数为 STAGES，另两组为 N。
 
 每组设置一个独立常驻 V1 进程，从深度 2 开始。依次执行加深到 3、回到 2、原请求重发、无效深度 0、恢复到 2、改顶层一处表达式、还原源码。三个源码编辑分别改变乘积的输入来源、帧尾标记和滤波判定。仅用于测量失效范围，错误变体不作为可用硬件。两种工作量分开进行，一种仅检查，另一种同时生成 SystemVerilog。成功时核对与相同输入的干净进程产物一致，失败时核对完整 E_PARAM 诊断，后续重复还必须收到完全相同的字节。包含错误请求的会话最终退出码为 1。
 
@@ -41,7 +41,7 @@
 
 1. 保留 [std.queues.XDelay](stage-46a.md) 的现有接口与无效载荷为零的约定。需要多级但只有最终结果可见时，优先一次传深度。需要观察所有级、独立推进或不同复位方式时按单独的硬件行为处理。
 2. 无复位乘积链和有复位的下降沿输入历史没有证明需要相同的新库接口。普通子模块已经能分别表达。出现共享边沿、控制和可见性约定的跨领域调用者后，再评估额外的通用组件。
-3. 当前没有无法表达的共性硬件行为。保留普通 XDL 写法，不引入静态块内状态声明。如果后续跨项目出现子实例无法等价保留局部类型、时钟域、更新检查或定位信息的最小反例，再按[四轮验证](circuit-validation.md#四轮验证与收录条件)进入提案。本轮没有独立 AI 修改或真人评审结论。
+3. 当前没有无法表达的共性硬件行为。保留普通 Xumi 写法，不引入静态块内状态声明。如果后续跨项目出现子实例无法等价保留局部类型、时钟域、更新检查或定位信息的最小反例，再按[四轮验证](circuit-validation.md#四轮验证与收录条件)进入提案。本轮没有独立 AI 修改或真人评审结论。
 
 ## 从仓库根复测
 
@@ -51,7 +51,7 @@
 for suite in stage62mul stage62flow stage62history stage62; do
     python3 -m unittest discover -s "experiments/$suite" -t .
 done
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 work=$(mktemp -d)
 for pass in first second; do
     python3 -m experiments.stage62.measure --cpu 8 --out "$work/$pass.json"

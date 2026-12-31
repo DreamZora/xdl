@@ -64,7 +64,7 @@ def report(compiler, rounds):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--rounds", type=int, default=21)
     dest = parser.add_mutually_exclusive_group()
     dest.add_argument("--json", type=Path)

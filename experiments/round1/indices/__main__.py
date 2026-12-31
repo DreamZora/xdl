@@ -21,7 +21,7 @@ from .compare import compare
 
 def columns(work, binaries, quick):
     report = {}
-    path = work / "Column.xdl"
+    path = work / "Column.xum"
     spec = SimpleNamespace(SOURCES=(path,), GRAPH={"Column": {}}, FAULTS=probe.faults(),
                            INPUTS=dict(rst=1, data=30, sel=2), OUTPUTS=dict(q=10))
     for mode in ("static", "tree", "dynamic"):
@@ -39,9 +39,9 @@ def columns(work, binaries, quick):
 def existing(work, binary):
     def check(top, rows, *libs):
         (work / "vectors.jsonl").write_text(vectors(rows))
-        command = [binary, f"{top}.xdl"]
+        command = [binary, f"{top}.xum"]
         for lib in libs:
-            command.extend(("--lib", f"{lib}.xdl"))
+            command.extend(("--lib", f"{lib}.xum"))
         simulation(work, command, "interpreter", rows)
         return len(rows)
 
@@ -53,12 +53,12 @@ def existing(work, binary):
         if name == "Array4":
             command.extend(("--lib", "Pe.xdl", "--lib", "Mul8.xdl"))
         result[name] = interpret(work, command, list(stimuli()), None)
-    (work / "RegFile.xdl").write_text(registers.source())
+    (work / "RegFile.xum").write_text(registers.source())
     rows = [(pins, after, before) for pins, before, after in registers.register_vectors()]
     result["RegFile"] = check("RegFile", rows)
     result["ApbIrq"] = {}
     for count in range(1, 33):
-        (work / "ApbIrq.xdl").write_text(controller.source(count))
+        (work / "ApbIrq.xum").write_text(controller.source(count))
         result["ApbIrq"][count] = check("ApbIrq", controller.suite(count)[0])
     result["IrqTree"] = {}
     for count in (30, 31, 32):

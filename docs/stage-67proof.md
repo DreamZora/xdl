@@ -4,9 +4,9 @@
 
 ## 从门图检查
 
-[事前判据](../experiments/stage67proof/README.md) `03e039b4`、[三模式工程](../examples/stage67/Recovery.xdl) `9779ee0c`、[状态转移核对](../experiments/stage67proof/reach.py) `de49739e`、[实测归档](../experiments/stage67proof/results.json) `8389da05`。
+[事前判据](../experiments/stage67proof/README.md) `03e039b4`、[三模式工程](../examples/stage67/Recovery.xum) `9779ee0c`、[状态转移核对](../experiments/stage67proof/reach.py) `de49739e`、[实测归档](../experiments/stage67proof/results.json) `8389da05`。
 
-1. 将各模式的 XDL 导出为 Verilog。用 Yosys 0.52 展平、拆成组合门和正沿触发器，检查驱动与实际的时钟接线。[提取器](../experiments/stage67proof/__init__.py)核对 6 位发送状态、9 位接收状态和全部输入输出。沿组合依赖检查 `serial` 和 `total` 两组计数器不能影响控制输出和控制触发器的 D。SAT 证明初始状态及五个业务输入任意时，联合复位采样能将全部 15 位清零。SAT 同时推进所有触发器，只用于这项初始条件。
+1. 将各模式的 Xumi 导出为 Verilog。用 Yosys 0.52 展平、拆成组合门和正沿触发器，检查驱动与实际的时钟接线。[提取器](../experiments/stage67proof/__init__.py)核对 6 位发送状态、9 位接收状态和全部输入输出。沿组合依赖检查 `serial` 和 `total` 两组计数器不能影响控制输出和控制触发器的 D。SAT 证明初始状态及五个业务输入任意时，联合复位采样能将全部 15 位清零。SAT 同时推进所有触发器，只用于这项初始条件。
 2. 从全零开始，撤销冷复位。对每个门图状态并行计算 32 种数据输入对应的全部输出和 D。分别考察无沿、仅发送沿、仅接收沿和同时沿。对同时沿，两个域均先取旧值再提交。每一步把实际的 15 位 Q 与独立的操作进度配对，直到没有新组合。
 3. 按[单槽合同](../experiments/stage67/README.md)验收。接受后，等两个接收沿、一次准备和允许取用的执行沿。执行沿可使外部计数器加一，下一接收沿才可发应答。随后经过两个发送沿、撤销请求、两个接收沿、撤销应答和两个发送沿才可再次接受。进度表不读取内部提交位或同步寄存器。若接收沿发生业务丢失，按所选模式和操作进度判断重新准备、保留提交、等待决断或保持已发布应答。未决项单列执行前与执行后两类历史。
 4. 逐步检查全部输出，按实际握手和副作用核对两组计数器加一、保持和模八回绕。只有执行阶段允许 `effect`，执行后至下次接受前没有再次进入该阶段的路径。放弃只可能来自未决状态，不能与执行同沿发生。`safe` 为真时，任意沿和任意 `lost` 都保持全部 Q。另从初始节点重搜仅在 `safe` 时采样 `lost` 的子图，三种模式均无未决项。
@@ -51,9 +51,9 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage67proof -t .
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 work=$(mktemp -d)
-python3 -m experiments.stage67proof --compiler target/release/xdl --out "$work/proof" --compare
+python3 -m experiments.stage67proof --compiler target/release/xumi --out "$work/proof" --compare
 ```
 
 以上验证基于二态单槽、联合冷启动和业务分区同步失效。管理与同步链仍在运行。未模拟整域掉电、异步清除、亚稳态、物理延迟或多个同时在途的操作。

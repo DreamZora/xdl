@@ -53,11 +53,11 @@ def workloads(suite="base"):
         from ..mac import oracle as mac
         from ..round_robin import oracle as rr
         return [
-            Case("pipe", "Pipe", (rig.FIXTURE.with_name("Pipe.xdl"), uart.FIFO), {},
+            Case("pipe", "Pipe", (rig.FIXTURE.with_name("Pipe.xum"), uart.FIFO), {},
                  dict(rst=1, valid_in=1, data_in=8, ready_out=1),
                  dict(ready_in=1, valid_out=1, data_out=8)),
             Case("round_robin", rr.TOP, rr.SOURCES, rr.PARAMS, rr.INPUTS, rr.OUTPUTS),
-            Case("alu32", "Alu32", (uart.EXAMPLES / "rv32/Alu32.xdl",), {},
+            Case("alu32", "Alu32", (uart.EXAMPLES / "rv32/Alu32.xum",), {},
                  dict(a=32, b=32, op=4), dict(y=32)),
             Case("mac2", "Mac2", mac.SOURCES, {}, mac.INPUTS, mac.OUTPUTS),
         ]
@@ -70,8 +70,8 @@ def workloads(suite="base"):
                        dict(rst=1, en_a=1, en_b=1), dict(a=8, b=16)))
     result.append(Case("uart", "UartTx", (uart.TOP, uart.FIFO), {"DIV": 8},
                        dict(rst=1, valid_in=1, data_in=8), dict(ready_in=1, tx=1)))
-    sources = (rig.FIXTURE / "Rig.xdl", rig.FIXTURE / "lanes/Dual.xdl",
-               rig.FIXTURE / "lanes/Sender.xdl", rig.FIXTURE / "monitor/Monitor.xdl",
+    sources = (rig.FIXTURE / "Rig.xum", rig.FIXTURE / "lanes/Dual.xum",
+               rig.FIXTURE / "lanes/Sender.xum", rig.FIXTURE / "monitor/Monitor.xum",
                *(uart.EXAMPLES / source for source in rig.LIBS.values()))
     result.append(Case("rig", "Rig", sources, {}, dict(rst=1, a=1, b=1, c=1, d=1),
                        dict(ta=1, tb=1, tc=1, td=1, n=16)))

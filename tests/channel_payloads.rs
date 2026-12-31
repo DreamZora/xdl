@@ -1,7 +1,7 @@
 #![cfg(feature = "named-data")]
 
 use std::collections::BTreeMap;
-use xdl::{compile, project::Project, sim::Values};
+use xumi::{compile, project::Project, sim::Values};
 
 const ROUTER: &str = "module route(in a:clock,in b:clock,in r:reset,
     in d:Item @tx,in f:Fault @tx,out q:Item @rx,out old:bit @rx) {
@@ -135,7 +135,7 @@ fn crossing_a_partly_written_record_keeps_unknown_bits_until_flush() {
          send link(1,sample)",
     );
     let design = compile("partial", &source, &Values::new()).unwrap();
-    let mut sim = xdl::sim::EventInterpreter::new(&design).unwrap();
+    let mut sim = xumi::sim::EventInterpreter::new(&design).unwrap();
     let mut event = |a: u32, b: u32, r: u32| {
         sim.event_bits(&Values::from([
             ("a".into(), a.into()),

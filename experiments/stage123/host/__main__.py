@@ -58,7 +58,7 @@ def access(addr=0, data=None, **extra):
 
 
 def run_panel(compiler, build, rows):
-    out = command(compiler, build / "panel.xdl", "--sim", "-",
+    out = command(compiler, build / "panel.xum", "--sim", "-",
                   data="".join(json.dumps(row) + "\n" for row in rows))
     frames = list(map(json.loads, out.splitlines()))
     summary = frames.pop()
@@ -104,7 +104,7 @@ def check(compiler, work):
         spec = work / (revision + ".toml")
         spec.write_text(desc)
         build = work / revision
-        command(sys.executable, "-m", "xdl_tools.regmap", spec, "--out", build)
+        command(sys.executable, "-m", "xumi_tools.regmap", spec, "--out", build)
         for program in clients(build):
             result = round_trip(compiler, build, program, offset, mask)
             if revision in records:
@@ -122,7 +122,7 @@ def check(compiler, work):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
         print(json.dumps(check(args.compiler.resolve(strict=True), Path(tmp)), indent=2))

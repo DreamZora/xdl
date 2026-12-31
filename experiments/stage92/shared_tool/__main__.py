@@ -8,7 +8,7 @@ import subprocess
 import sys
 from tempfile import NamedTemporaryFile
 
-from xdl_tools.expand.__main__ import check_destination, overrides, publish
+from xumi_tools.expand.__main__ import check_destination, overrides, publish
 from . import expand
 from .declarations import WORD
 from .mapping import check_map
@@ -70,7 +70,7 @@ def validate(source, generated, compiler, libs, libraries, library_roots):
         index += 1
     header = f"module ShareProbe{index}{suffix}(in probe_pin_{index}:bit) {{"
     spans = [None, *(span for span in generated.spans if "use" in span)]
-    with NamedTemporaryFile(suffix=".xdl") as probe:
+    with NamedTemporaryFile(suffix=".xum") as probe:
         probe.write("\n".join([header, *lines, "}", ""]).encode())
         probe.flush()
         run_compiler(Path(probe.name), compiler, generated, spans)
@@ -113,11 +113,11 @@ def main():
     parser.add_argument("-o", "--output", type=Path, required=True)
     parser.add_argument("--root", type=Path, default=Path("."), help="template map root")
     parser.add_argument("-P", action="append", default=[], metavar="NAME=NUMBER")
-    parser.add_argument("--compiler", type=Path, help="validate with this Rust xdl before publishing")
+    parser.add_argument("--compiler", type=Path, help="validate with this Rust xumi before publishing")
     parser.add_argument("--lib", type=Path, action="append", default=[])
     parser.add_argument("--library", action="append", default=[], metavar="KEY=PATH")
     parser.add_argument("--library-root", type=Path, action="append", default=[],
-                        help="explicit directory for #use and ordinary XDL imports (repeatable)")
+                        help="explicit directory for #use and ordinary Xumi imports (repeatable)")
     parser.add_argument("--check", action="store_true", help="compare both files without writing")
     args = parser.parse_args()
     try:

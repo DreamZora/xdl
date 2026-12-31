@@ -1,4 +1,5 @@
 """Replay the independent named-payload dispatch and undo operations."""
+from experiments.holdout import submitted
 import argparse
 from difflib import SequenceMatcher
 import json
@@ -16,10 +17,10 @@ HERE = Path(__file__).resolve().parent
 
 
 def setup(work, exe, arm, folder, case):
-    for source in (HERE / folder / arm).glob("*.xdl"):
+    for source in (HERE / folder / arm).glob("*.xum"):
         (work / source.name).write_bytes(source.read_bytes())
-    top = case.top + ".xdl"
-    leaves = sorted(p.name for p in work.glob("*.xdl") if p.name != top)
+    top = case.top + ".xum"
+    leaves = sorted(p.name for p in work.glob("*.xum") if p.name != top)
     args = [exe, top]
     for name in leaves:
         args.extend(["--lib", name])
@@ -80,7 +81,7 @@ def faults(work, args, leaves, arm, case):
             "swapped": (path, "d = d_west", "d = d_east"),
         }
         if arm == "plain":
-            changes["reordered"] = (work / "slot_parcel.xdl", "priority_id: bit, dest: Route",
+            changes["reordered"] = (work / "slot_parcel.xum", "priority_id: bit, dest: Route",
                                     "dest: Route, priority_id: bit")
         for name, (target, old, new) in changes.items():
             data = target.read_text()
@@ -129,7 +130,7 @@ def edit(work, exe, arm):
     case = panel()
     args, leaves = setup(work, exe, arm, "edit", case)
     change = check_template(work, args)
-    folders = sorted((HERE / "answers" / arm).iterdir())
+    folders = sorted((submitted(HERE / "answers") / arm).iterdir())
     require(0 < len(folders) <= 3, "missing or extra draft")
     drafts = []
     total = 0
@@ -171,13 +172,13 @@ def edit(work, exe, arm):
 def post_submission(work, exe, arm):
     case = undo_checks()
     args, leaves = setup(work, exe, arm, "edit", case)
-    final = sorted((HERE / "answers" / arm).iterdir())[-1]
+    final = sorted((submitted(HERE / "answers") / arm).iterdir())[-1]
     for leaf in leaves:
         (work / leaf).write_bytes((final / leaf).read_bytes())
     result = exercise(work, args, case)
 
     # Without the undo mux the original 512 observations still pass.
-    target = work / ("display_style.xdl" if arm == "plain" else "display.xdl")
+    target = work / ("display_style.xum" if arm == "plain" else "display.xum")
     source = target.read_text()
     broken = source.replace("back ? history : shown", "shown")
     require(broken != source, "undo fault not injected")

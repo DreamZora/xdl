@@ -14,7 +14,7 @@ NAMES = dict(bits="Bits", numeric="Numeric", flow="Flow", storage="Storage",
 
 
 def module(name):
-    return (LIB if name in NEW else LIB.parent / "trial") / (name + ".xdl")
+    return (LIB if name in NEW else LIB.parent / "trial") / (name + ".xum")
 
 
 def definition(group, name, **params):
@@ -49,12 +49,12 @@ def graph(case, variant):
 
 
 def prepare(work, binary, case, variant, *, rc1=False):
-    source = (REF if variant == "explicit" else EXAMPLES) / (case.name + ".xdl")
+    source = (REF if variant == "explicit" else EXAMPLES) / (case.name + ".xum")
     inputs = [source]
     cmd = [binary, str(source)]
     if variant != "explicit":
         for group in IMPORTS[case.name]:
-            lib = LIB / (group + ".xdl")
+            lib = LIB / (group + ".xum")
             inputs.extend([lib, *map(module, GROUPS[group])])
             cmd.extend(["--library", f"std.{group}={lib}"])
         for key, value in case.params.items():
@@ -122,7 +122,7 @@ def audit(work, cmd, case, variant, sources):
             if group == "flow" and case.name == "GrantPair":
                 alias = "F"
             require(row["library"] == NAMES[group] and row["local"] == alias
-                    and row["path"] == str(LIB / (group + ".xdl")) and row["source"] == cmd[1],
+                    and row["path"] == str(LIB / (group + ".xum")) and row["source"] == cmd[1],
                     f"binding {row}")
             public = {item["name"] for item in inventory["files"] if item.get("key") == row["key"]
                       and item["kind"] == "module" and item["public"]}
@@ -183,21 +183,21 @@ def boundaries(work, binary, cases, *, rc1=False):
 
     # All seven original files are now present. Mixing their two owners is
     # an input error, even if no additional instance is requested.
-    trial = LIB.parent / "trial.xdl"
+    trial = LIB.parent / "trial.xum"
     (work / trial).write_bytes(fixture(trial).read_bytes())
     path = work / pick[1]
     original = path.read_text()
-    path.write_text('import Trial from "../../stdlib/trial.xdl"\n' + original)
-    results["overlap"] = refusal(work, pick, "E_LIBRARY", "XMaskMerge.xdl")
+    path.write_text('import Trial from "../../stdlib/trial.xum"\n' + original)
+    results["overlap"] = refusal(work, pick, "E_LIBRARY", "XMaskMerge.xum")
     path.write_text(original)
 
     mapping = success(invoke(work, pick, "--emit", "netmap"))
     (work / "previous.json").write_text(mapping)
-    declaration = work / LIB / "bits.xdl"
+    declaration = work / LIB / "bits.xum"
     old = declaration.read_text()
     declaration.write_text("// declaration moved down one line\n" + old)
     results["stale"] = refusal(work, [*pick, "--verify-map", "previous.json"],
-                               "E_STALE_MAP", "bits.xdl")
+                               "E_STALE_MAP", "bits.xum")
     declaration.write_text(old)
     require(mapping == success(invoke(work, pick, "--emit", "netmap")), "failed to restore declaration")
     return results

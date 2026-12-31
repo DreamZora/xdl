@@ -31,7 +31,7 @@ def chain(source):
 def run(work, compiler):
     case = meters(5, 7, 4)
     top = "calibrate"
-    filename = top + ".xdl"
+    filename = top + ".xum"
     source = (HERE / "generic" / filename).read_text()
     (work / filename).write_text(chain(source))
     write_rows(work, case[2], "in.jsonl")

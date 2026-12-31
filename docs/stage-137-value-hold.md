@@ -4,11 +4,11 @@
 
 ## 第三轮：两条路线
 
-[预登记](../experiments/through142/README.md)为 `6b5983b0`，显式模块、独立字段模型与五个故障在 `c51f50d6` 固定。实现冻结为 `7be533d6` 后才迁移到[整体值写法](../experiments/stage137valuehold/whole/routes.xdl)，无需改变语义或实现。
+[预登记](../experiments/through142/README.md)为 `6b5983b0`，显式模块、独立字段模型与五个故障在 `c51f50d6` 固定。实现冻结为 `7be533d6` 后才迁移到[整体值写法](../experiments/stage137valuehold/whole/routes.xum)，无需改变语义或实现。
 
 每条路线含一位可见标志、两位出口和三位补码偏移。独立模型按字段记录两项，在输出端按 64 进制组合，0 号在低位。同步复位或清表优先，其次单项擦除，最后才允许未暂停时写入。初次复位后对 64 种字各驱动十拍，两版各 **641 拍、1281 次沿前或沿后观察**。
 
-[显式版](../experiments/stage137valuehold/plain/routes.xdl)维护三段取位、补码转换和三个零值。新写法只在入站处 `unpack(Route,raw)`，用 `Route.zero` 擦除选中项，用 `Pair.zero` 复位和清表。两项都是真实位置，没有用数组包裹单记录。声明中同宽的 `Copy` 仅用于检验身份。
+[显式版](../experiments/stage137valuehold/plain/routes.xum)维护三段取位、补码转换和三个零值。新写法只在入站处 `unpack(Route,raw)`，用 `Route.zero` 擦除选中项，用 `Pair.zero` 复位和清表。两项都是真实位置，没有用数组包裹单记录。声明中同宽的 `Copy` 仅用于检验身份。
 
 | 单处故障 | 首次发现（从 1 编号） |
 | --- | --- |
@@ -23,8 +23,8 @@
 
 ## 第四轮：修正状态更新
 
-- [双声道起点](../experiments/stage137valuehold/edit/cues.xdl)忽略冻结和右声道。隐藏检查第 4 拍沿后 `enabled` 应为 0，实为 1。两份首稿都按左右选择独立更新，支持同写，擦除优先于冻结。整体稿验证了 `Bank.zero` 与 `unpack(Cue, word_in)`。遍历 128 种输入，每种八拍，另加首次复位。
-- [标记撤销起点](../experiments/stage137valuehold/badge/badge.xdl)在锁定时仍写入。第 9 拍沿后 `active` 应为 1，实为 0。单记录的初值与清空不能由数组题代证，因此在 `aa4498b4` 另行登记第四轮配对题后派发。两份首稿均实现撤销优先于锁定。整体稿在初值和撤销处都用 `Badge.zero`，输入用 `unpack(Badge, word_in)`。遍历 32 种字和 16 种控制，每组预写互补值再观察，另加首次复位。
+- [双声道起点](../experiments/stage137valuehold/edit/cues.xum)忽略冻结和右声道。隐藏检查第 4 拍沿后 `enabled` 应为 0，实为 1。两份首稿都按左右选择独立更新，支持同写，擦除优先于冻结。整体稿验证了 `Bank.zero` 与 `unpack(Cue, word_in)`。遍历 128 种输入，每种八拍，另加首次复位。
+- [标记撤销起点](../experiments/stage137valuehold/badge/badge.xum)在锁定时仍写入。第 9 拍沿后 `active` 应为 1，实为 0。单记录的初值与清空不能由数组题代证，因此在 `aa4498b4` 另行登记第四轮配对题后派发。两份首稿均实现撤销优先于锁定。整体稿在初值和撤销处都用 `Badge.zero`，输入用 `unpack(Badge, word_in)`。遍历 32 种字和 16 种控制，每组预写互补值再观察，另加首次复位。
 
 | 任务与首稿 | 增行 / 删行 | 首稿落盘（UTC，2026-12-30） | 隐藏检查 |
 | --- | ---: | ---: | ---: |

@@ -32,9 +32,9 @@ def unguarded(work, binary):
     """A data image alone does not initialize the registered read output."""
     case = Case("read_old", 9, 3)
     source = edit(ram_source(case, "current"), "depth D", "depth D init EMPTY")
-    (work / "input.xdl").write_text(source)
+    (work / "input.xum").write_text(source)
     (work / "empty.hex").write_text("0\n" * 3)
-    command = [binary, "input.xdl", "-P", "W=9", "-P", "D=3", "--image", "EMPTY=empty.hex"]
+    command = [binary, "input.xum", "-P", "W=9", "-P", "D=3", "--image", "EMPTY=empty.hex"]
     rows = list(ram.defined_rows(case, 128, False))
     rows[0]["before"] = {"q": dict(known=0, value=0)}
     simulate(work, command, rows, case.ports[1])
@@ -59,8 +59,8 @@ def changed_width(work, binary, width, depth):
     rows = list(ram.defined_rows(case, 128, False))
     # Keep the original parameterized source intact. Only the extent of the
     # all-zero data image changes with depth.
-    (work / "Ram.xdl").write_text(ram.source(False, 128, False))
-    command = [binary, "Ram.xdl", "-P", f"W={width}", "-P", f"D={depth}", *ram.images(work, False)]
+    (work / "Ram.xum").write_text(ram.source(False, 128, False))
+    command = [binary, "Ram.xum", "-P", f"W={width}", "-P", f"D={depth}", *ram.images(work, False)]
     (work / "empty.hex").write_text("0\n" * depth)
     result = simulate(work, command, rows, case.ports[1])
     outputs = {}
@@ -74,7 +74,7 @@ def changed_width(work, binary, width, depth):
 
 def lost_lane(work, binary):
     files = files_for("explicit", 4, True)
-    files["ScaleLog.xdl"] = log.source(lost=True)
+    files["ScaleLog.xum"] = log.source(lost=True)
     command = [binary, *project(work, files, 4), *log.images(work)]
     case = log.case()
     rows = list(log.rows(lost=True))
@@ -94,14 +94,14 @@ def lost_lane(work, binary):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--json", type=Path)
     args = cli.parse_args()
     binary = args.compiler.resolve(strict=True)
     if args.json and args.json.resolve() == binary:
         cli.error("use a separate report path")
     data = dict(compiler=digest(binary), iverilog=version("iverilog", "-V"), yosys=version("yosys", "-V"))
-    with TemporaryDirectory(prefix="xdl-ram-defined-") as tmp:
+    with TemporaryDirectory(prefix="xumi-ram-defined-") as tmp:
         work = Path(tmp)
         data["bit"] = reduce_bit(work, binary)
         data["image_only"] = unguarded(work, binary)

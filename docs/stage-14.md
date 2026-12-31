@@ -1,28 +1,28 @@
 # 14 · 工程组织、依赖与独立编译
 
-[F14](language-feedback.md) 属于工程工具。验收目标是让另一个工程能够复用同一份模块和依赖说明，复查单元接口、私有改动、错误与恢复。XDL 仍按模块声明名绑定，同一硬件层次下不允许两个模块同名。包名只在工程工具中标记归属和版本。
+[F14](language-feedback.md) 属于工程工具。验收目标是让另一个工程能够复用同一份模块和依赖说明，复查单元接口、私有改动、错误与恢复。Xumi 仍按模块声明名绑定，同一硬件层次下不允许两个模块同名。包名只在工程工具中标记归属和版本。
 
 ## 本地清单与锁
 
-[双源仲裁示例](../experiments/stage14/xdl.toml) 把 [RoundRobinTx](../examples/round_robin/xdl.toml) 用到的 Grant、Fifo2 和 UartTx 分成三个包。[serial](../experiments/stage14/serial.toml) 和顶层都使用 [queue](../experiments/stage14/queue.toml)。保留原来的参数、时序与逐拍预期，硬件源文件不变。
+[双源仲裁示例](../experiments/stage14/xumi.toml) 把 [RoundRobinTx](../examples/round_robin/xumi.toml) 用到的 Grant、Fifo2 和 UartTx 分成三个包。[serial](../experiments/stage14/serial.toml) 和顶层都使用 [queue](../experiments/stage14/queue.toml)。保留原来的参数、时序与逐拍预期，硬件源文件不变。
 
 - 沿用[最小清单](../experiments/project_manifest/README.md)的 `version = 1`、`top`、`source`、`libs`、`timing`、`params` 与 `tests`。允许无测试的单元。只有根工程选择可选的 `[target]`，复用 [9a](stage-9a.md) 的本地解析器与模型。路径相对声明它的清单，允许引用相邻目录。只打开可信本地工程，不下载依赖、不执行包命令。
 - 每个包的 `[package]` 指定 `name` 和精确三段数字 `version`。调用方在 `[dependencies]` 写 `queue = { path = "queue.toml", version = "1.0.0" }`。同一文件的共同依赖只加载一次。拒绝缺件、循环、名称或版本不合、同名异源、重复文件和未知字段。
-- Python 3.11+ 可用 `from xdl_tools.project import resolve, ProjectError`。调用 `resolve(path)` 得到顶层、绝对源码路径、全部显式库、约束、参数和测试。编辑器可在未完成的 XDL 上解析清单。调用 `project.verify_lock()` 单独校验清单同名的 `.lock`。编辑后重新解析。
+- Python 3.11+ 可用 `from xumi_tools.project import resolve, ProjectError`。调用 `resolve(path)` 得到顶层、绝对源码路径、全部显式库、约束、参数和测试。编辑器可在未完成的 Xumi 上解析清单。调用 `project.verify_lock()` 单独校验清单同名的 `.lock`。编辑后重新解析。
 - 锁中保存根的直接依赖、各包相对路径、版本、依赖与清单及所有声明文件的 SHA-256，另保存选定目标包。根的源码、参数与测试属于工作区修改，不要求重新锁定。锁用于核对本地内容，不能证明来源可信。
 
 清单复测用 `python3 -m unittest experiments.stage14.test_manifest`。五项测试覆盖现有 Rig、目标包与搬移后的菱形依赖，另查错版、成环、重名、缺件、未知字段和过期锁。
 
 ## 独立单元与交付
 
-从仓库根运行，需 Python 3.11+ 和 Rust XDL。编译器路径由命令行给出，清单不能指定程序或额外参数。
+从仓库根运行，需 Python 3.11+ 和 Rust Xumi。编译器路径由命令行给出，清单不能指定程序或额外参数。
 
 ```sh
 cargo build --release --locked
-python3 -m xdl_tools.project experiments/stage14/xdl.toml --inputs --locked
-python3 -m xdl_tools.project experiments/stage14/xdl.toml --compiler target/release/xdl --locked --cache target/packages
-python3 -m xdl_tools.project experiments/stage14/rig/xdl.toml --compiler target/release/xdl --locked --cache target/packages
-python3 -m xdl_tools.project experiments/stage14/xdl.toml --compiler target/release/xdl --unit serial --emit signature
+python3 -m xumi_tools.project experiments/stage14/xumi.toml --inputs --locked
+python3 -m xumi_tools.project experiments/stage14/xumi.toml --compiler target/release/xumi --locked --cache target/packages
+python3 -m xumi_tools.project experiments/stage14/rig/xumi.toml --compiler target/release/xumi --locked --cache target/packages
+python3 -m xumi_tools.project experiments/stage14/xumi.toml --compiler target/release/xumi --unit serial --emit signature
 ```
 
 - `--inputs` 只报告声明和内容摘要，状态为 `not_run`。需要同时验证锁时加 `--locked`。编译时有模块依赖或已有锁即自动验证，`--locked` 还要求旧式平面工程提供锁。初次固定或有意更新依赖时，用 `--write-lock` 替换 `--locked`，完整构建成功后原子写入。不能只编一个子包就改整份锁。
@@ -36,11 +36,11 @@ python3 -m xdl_tools.project experiments/stage14/xdl.toml --compiler target/rele
 清单解析 `73ef53a`、构建 `bddfe04`、锁差异定位 `51c20ed`。本轮使用 Python 3.14.4 和冻结的 XDL 0.6.0（SHA-256 为 `86616c44124b1c0c820d260913182ef73a1aecfe1633dbf60ae38d7e0201af2f`）。[清单测试](../experiments/stage14/test_manifest.py)与[编译测试](../experiments/stage14/test_build.py)共 16 项通过，原清单 11 项回归通过。复测时用待验编译器替换下列路径。
 
 ```sh
-XDL_COMPILER=target/release/xdl python3 -m unittest discover -s experiments/stage14 -t .
-XDL_COMPILER=target/release/xdl python3 -m unittest discover -s experiments/project_manifest -t .
+XUMI_COMPILER=target/release/xumi python3 -m unittest discover -s experiments/stage14 -t .
+XUMI_COMPILER=target/release/xumi python3 -m unittest discover -s experiments/project_manifest -t .
 ```
 
-两份包化工程均与原清单的逐拍回放摘要一致。仲裁工程共四个单元，[Rig](../experiments/stage14/rig/xdl.toml) 共六个，均含顶层。从前者切到后者只复用 queue 和 serial。原有八份清单均能生成产物，其中仲裁、Rig、Pipe、目标演示、9b、10、11 分别检查 35、96、101、2、48、6、4 个样本或事件。10 使用 `--events`，targets7 未声明测试，只验证编译。编辑缓冲区与格式化另见[编辑验收](stage-14-editor.md)。
+两份包化工程均与原清单的逐拍回放摘要一致。仲裁工程共四个单元，[Rig](../experiments/stage14/rig/xumi.toml) 共六个，均含顶层。从前者切到后者只复用 queue 和 serial。原有八份清单均能生成产物，其中仲裁、Rig、Pipe、目标演示、9b、10、11 分别检查 35、96、101、2、48、6、4 个样本或事件。10 使用 `--events`，targets7 未声明测试，只验证编译。编辑缓冲区与格式化另见[编辑验收](stage-14-editor.md)。
 
 | 修改 | 实际结果 |
 | --- | --- |
@@ -53,13 +53,13 @@ XDL_COMPILER=target/release/xdl python3 -m unittest discover -s experiments/proj
 
 上述编辑与切回对照独立冷构建的顶层 IR、签名、两种 RTL、时序报告，以及全部单元的签名、摘要和轨迹计数。私有叶与仲裁故障逐项比对诊断。缓存命中数不代表加速比例，未测吞吐或延迟。
 
-另用 Icarus 12.0 单独解析两工程的两种 RTL，Yosys 0.52 检查结构，四个产物均通过。此处未重跑 RTL 行为、综合后回放或器件时序。以下命令核对仲裁，检查 Rig 时将前两行分别改为 `manifest=experiments/stage14/rig/xdl.toml` 与 `top=Rig`。
+另用 Icarus 12.0 单独解析两工程的两种 RTL，Yosys 0.52 检查结构，四个产物均通过。此处未重跑 RTL 行为、综合后回放或器件时序。以下命令核对仲裁，检查 Rig 时将前两行分别改为 `manifest=experiments/stage14/rig/xumi.toml` 与 `top=Rig`。
 
 ```sh
-manifest=experiments/stage14/xdl.toml
+manifest=experiments/stage14/xumi.toml
 top=RoundRobinTx
-python3 -m xdl_tools.project "$manifest" --compiler target/release/xdl --locked --emit sv > target/project.sv
-python3 -m xdl_tools.project "$manifest" --compiler target/release/xdl --locked --emit v > target/project.v
+python3 -m xumi_tools.project "$manifest" --compiler target/release/xumi --locked --emit sv > target/project.sv
+python3 -m xumi_tools.project "$manifest" --compiler target/release/xumi --locked --emit v > target/project.v
 iverilog -g2012 -t null -s "$top" target/project.sv
 iverilog -g2001 -t null -s "$top" target/project.v
 yosys -q -p "read_verilog -sv target/project.sv; hierarchy -check -top $top; proc; check -assert"

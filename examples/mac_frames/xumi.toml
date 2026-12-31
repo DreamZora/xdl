@@ -1,0 +1,20 @@
+version = 1
+top = "MacFrames"
+source = "MacFrames.xum"
+libs = ["CrcByte.xum"]
+tests = { frames = "short.jsonl" }
+
+[[config]]
+name = "duplex"
+
+[[config]]
+name = "odd"
+params = { BODY_BYTES = 61 }
+tests = { unaligned_fcs = "body61.jsonl" }
+
+[[config]]
+name = "crc"
+top = "CrcByte"
+source = "CrcByte.xum"
+libs = []
+tests = { digits = "digits.jsonl" }

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Build inputs once in a trusted directory; do not issue receipts for unknown artifacts.
 set -eu
-xdl=$(realpath "${1:?xdl path required}")
+xumi=$(realpath "${1:?xumi path required}")
 base=$(realpath -m "${2:?new output directory required}")
 repo=$PWD
 mkdir "$base"
@@ -24,27 +24,27 @@ for case in ram soft dsp blackbox; do
     cp "$repo/experiments/stage52coverage/$case.toml" contract.toml
     case "$case" in
         ram|blackbox)
-            cp "$repo/experiments/stage39b/Manual.xdl" Ram.xdl
+            cp "$repo/experiments/stage39b/Manual.xum" Ram.xum
             awk 'BEGIN {for (i=0;i<256;i++) printf "%04x\n", (40503*i+23185)%65536}' >data.hex
-            "$xdl" Ram.xdl --image DATA=data.hex --emit sv -o ram.sv
+            "$xumi" Ram.xum --image DATA=data.hex --emit sv -o ram.sv
             if [ "$case" = ram ]; then
                 yosys -qp 'read_verilog -sv ram.sv; synth_ice40 -device hx -top Ram -json mapped.json; check -assert'
                 grep -v 'addr\[8\]' "$repo/experiments/stage39b/pins.pcf" >pins.pcf
-                route "${XDL_ICE_ROOT:-/usr}" nextpnr-ice40 --hx1k --package tq144 --freq 25 \
+                route "${XUMI_ICE_ROOT:-/usr}" nextpnr-ice40 --hx1k --package tq144 --freq 25 \
                     --placer heap --router router1 --pcf pins.pcf --asc pins.asc
             else
                 yosys -qp 'read_verilog -sv ram.sv; synth_ecp5 -top Ram -json mapped.json; check -assert'
-                route "${XDL_ECP_ROOT:-/usr}" nextpnr-ecp5 --85k --package CABGA381 --speed 6 \
+                route "${XUMI_ECP_ROOT:-/usr}" nextpnr-ecp5 --85k --package CABGA381 --speed 6 \
                     --router router1 --placer heap --out-of-context --freq 25
             fi
             ;;
         soft|dsp)
-            cp "$repo/experiments/stage51timing/Product.xdl" .
-            "$xdl" Product.xdl --emit rtlil -o dut.il
+            cp "$repo/experiments/stage51timing/Product.xum" .
+            "$xumi" Product.xum --emit rtlil -o dut.il
             opt=
             if [ "$case" = dsp ]; then opt=-dsp; fi
             yosys -qp "read_rtlil dut.il; synth_ice40 -device u -top Product $opt; check -assert; scc -expect 0; write_json mapped.json"
-            route "${XDL_ICE_ROOT:-/usr}" nextpnr-ice40 --up5k --package sg48 --freq 50 \
+            route "${XUMI_ICE_ROOT:-/usr}" nextpnr-ice40 --up5k --package sg48 --freq 50 \
                 --timing-allow-fail --asc pins.asc
             ;;
     esac

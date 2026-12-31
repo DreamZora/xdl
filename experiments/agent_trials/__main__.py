@@ -8,6 +8,7 @@ from subprocess import TimeoutExpired
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
+from experiments.holdout import submitted
 from experiments.syntax.check import simulate
 from experiments.syntax.frontend import compile_source
 from experiments.syntax.outputs import INTERMEDIATE
@@ -88,10 +89,12 @@ def grade(task, source, target):
 
 
 def replay(folder, target):
+    if folder.resolve() == (HERE / "answers").resolve():
+        folder = submitted(folder)
     rows = {}
     for task in TASKS:
         def attempt(number):
-            file = folder / f"{task}.{number}.xdl"
+            file = folder / f"{task}.{number}.xum"
             source = file.read_text() if file.is_file() else None
             return grade(task, source, target)
 

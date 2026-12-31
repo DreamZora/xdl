@@ -1,6 +1,6 @@
 # 模块边界的回归合同
 
-在改动编译器和工具前，固定开发基线 `cedfa971`。本组是公开回归，采用普通 XDL，与 [92 的共享声明实验](../../../docs/stage-92-sharing.md)分开。另一项新应用由独立作者登记工程和判据，检验同宽接线与功能检查的边界。
+在改动编译器和工具前，固定开发基线 `cedfa971`。本组是公开回归，采用普通 Xumi，与 [92 的共享声明实验](../../../docs/stage-92-sharing.md)分开。另一项新应用由独立作者登记工程和判据，检验同宽接线与功能检查的边界。
 
 ## 输入与判据
 
@@ -14,19 +14,19 @@
 需要 Python 3.10+ 标准库、Icarus、vvp 和 Yosys。由仓库根执行，`--compiler` 直接选择本次回放的程序。原始输出是 JSON。
 
 ```sh
-cargo build --locked --release --bin xdl
-x=target/release/xdl
+cargo build --locked --release --bin xumi
+x=target/release/xumi
 python3 -m experiments.stage93.boundary --compiler "$x"
 python3 -m experiments.stage93.boundary.fresh --compiler "$x"
-XDL="$x" python3 -m unittest discover -s experiments/stage93/boundary -t .
+XUMI="$x" python3 -m unittest discover -s experiments/stage93/boundary -t .
 ```
 
 在本目录 [scope](scope/) 中，库键 `demo.devices` 的成员 `band` 和 `window` 只共用一个私有比较模块。无需配套工具便能编译工程：
 
 ```sh
 d=experiments/stage93/boundary/scope
-target/release/xdl "$d/Monitor.xdl" --library-root "$d" --emit source-graph
-target/release/xdl "$d/Monitor.xdl" --library-root "$d" --emit sv
+target/release/xumi "$d/Monitor.xum" --library-root "$d" --emit source-graph
+target/release/xumi "$d/Monitor.xum" --library-root "$d" --emit sv
 ```
 
 [双工位抽检](fresh/README.md)提供独立的同宽端点检查与激励。完整[对照结果](../../../docs/stage-93-boundary.md)含漏检、等价改写与校验来源的方法。

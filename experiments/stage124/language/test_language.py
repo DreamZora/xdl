@@ -1,7 +1,7 @@
-"""Exercise real LSP requests against the checked owners of modern XDL names."""
+"""Exercise real LSP requests against the checked owners of modern Xumi names."""
 
 from experiments.editor.test_server import LspClient
-from xdl_tools.editor.text import apply_changes, end_position
+from xumi_tools.editor.text import apply_changes, end_position
 
 
 class Language(LspClient):
@@ -15,11 +15,11 @@ class Language(LspClient):
 
     def workspace(self, top, **modules):
         self.sources = {k: v.replace("\n", "\r\n") for k, v in {**modules, "top": top}.items()}
-        files = [name + ".xdl" for name in modules]
-        manifest = self.root / "xdl.toml"
-        manifest.write_text(f'version=1\ntop="top"\nsource="top.xdl"\nlibs={files}\n')
+        files = [name + ".xum" for name in modules]
+        manifest = self.root / "xumi.toml"
+        manifest.write_text(f'version=1\ntop="top"\nsource="top.xum"\nlibs={files}\n')
         for name, text in self.sources.items():
-            (self.root / f"{name}.xdl").write_bytes(text.encode())
+            (self.root / f"{name}.xum").write_bytes(text.encode())
         self.start("--project", manifest, "--compiler-session", "persistent")
         opened = set()
         for name, text in self.sources.items():
@@ -30,7 +30,7 @@ class Language(LspClient):
                 self.assertEqual(self.diagnostics(u, 1), [])
 
     def file(self, name):
-        return {"uri": (self.root / f"{name}.xdl").as_uri()}
+        return {"uri": (self.root / f"{name}.xum").as_uri()}
 
     def site(self, marker, word, name="top"):
         text = self.sources[name]

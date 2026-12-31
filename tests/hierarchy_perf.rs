@@ -1,6 +1,6 @@
 //! Stage 16. No timing assertions in the ordinary test suite.
 use std::{collections::BTreeMap, fs, time::Instant};
-use xdl::{project::Project, sim::Values};
+use xumi::{project::Project, sim::Values};
 
 fn row(r: u32, we: u32, see: u32) -> Values {
     [("r", r), ("we", we), ("see", see)]
@@ -11,7 +11,7 @@ fn row(r: u32, we: u32, see: u32) -> Values {
 
 #[test]
 fn retries_after_unknown_output_or_control_never_skip_checks() {
-    let design = xdl::compile(
+    let design = xumi::compile(
         "test",
         "module Retry(in c:clock,in r:bit,in we:bit,in see:bit,out y:uint[8]){
             sync rising(c) reset high(r) {
@@ -27,7 +27,7 @@ fn retries_after_unknown_output_or_control_never_skip_checks() {
         &Default::default(),
     )
     .unwrap();
-    let mut sim = xdl::sim::Interpreter::new(&design).unwrap();
+    let mut sim = xumi::sim::Interpreter::new(&design).unwrap();
     assert!(sim.tracks_unknown());
     for (inputs, text) in [
         (row(1, 0, 1), "unknown bits on output y"),
@@ -111,7 +111,7 @@ fn probe() {
     let mut sources: BTreeMap<_, _> = fs::read_dir(".")
         .unwrap()
         .map(|entry| entry.unwrap().file_name().into_string().unwrap())
-        .filter(|name| name.ends_with(".xdl"))
+        .filter(|name| name.ends_with(".xum"))
         .map(|name| (name.clone(), fs::read_to_string(name).unwrap()))
         .collect();
     let images = [("CODE", "code.hex"), ("DATA", "data.hex")]
@@ -122,8 +122,8 @@ fn probe() {
     // repository root. The measurement driver supplies a separate directory.
     let input = if std::path::Path::new("tests/hierarchy_perf.rs").is_file() {
         sources.insert(
-            "Fabric.xdl".into(),
-            include_str!("../examples/counter/next.xdl").into(),
+            "Fabric.xum".into(),
+            include_str!("../examples/counter/next.xum").into(),
         );
         r#"{"inputs":{"rst":1,"clear":0,"enable":1},"expect":{"value":0}}
 {"inputs":{"rst":0,"clear":0,"enable":1},"before":{"value":0},"expect":{"value":1}}"#
@@ -135,7 +135,7 @@ fn probe() {
     let mut project = Project::default();
     let start = Instant::now();
     let build = project
-        .build_with_images(&sources, "Fabric.xdl", &Values::new(), &[], &images)
+        .build_with_images(&sources, "Fabric.xum", &Values::new(), &[], &images)
         .unwrap();
     let built = Instant::now();
     let plan = build.simulation_plan().unwrap();

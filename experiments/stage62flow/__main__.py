@@ -8,7 +8,8 @@ from pathlib import Path
 import shutil
 
 from experiments.legacy_release import ROOT as V1
-from xdl_tools.coverage import require
+from ..stage52.fixtures import copy_fixture
+from xumi_tools.coverage import require
 from ..stage33b.__main__ import digest, run
 from ..stage62mul.__main__ import inventory
 from . import events
@@ -73,12 +74,12 @@ def last_mask_only(work, text, compiler, depth, expected):
     local.mkdir()
     for name in ("events.jsonl", "inputs.txt"):
         shutil.copyfile(work / name, local / name)
-    (local / "XDelay.xdl").write_text(src.replace(old, "slice(stages, TOTAL - 2, TOTAL - FRAME)"))
-    (local / "library.xdl").write_text('library Internal { export XDelay from "XDelay.xdl" }\n')
+    (local / "XDelay.xum").write_text(src.replace(old, "slice(stages, TOTAL - 2, TOTAL - FRAME)"))
+    (local / "library.xum").write_text('library Internal { export XDelay from "XDelay.xum" }\n')
     top = text.replace("std.queues", "local.taps").replace("drive tag = visible",
                                                          "drive tag = present ? visible : 0")
-    (local / "FrameTags.xdl").write_text(top)
-    cmd = [compiler, "FrameTags.xdl", "--library", "local.taps=library.xdl", "-P", f"N={depth}"]
+    (local / "FrameTags.xum").write_text(top)
+    cmd = [compiler, "FrameTags.xum", "--library", "local.taps=library.xum", "-P", f"N={depth}"]
     require(not compare(interpret(local, cmd), expected), "moved mask changed frame tags")
     return {f: hardware(local, cmd, f, expected) for f in READ}
 
@@ -88,10 +89,12 @@ def check(root, compiler, form, depth):
     work.mkdir()
     dut = FLOW / form / "FrameTags.xdl"
     text = dut.read_text()
-    (work / dut.name).write_text(text)
-    command = [compiler, dut.name, "-P", f"N={depth}"]
+    top = work / "FrameTags.xum"
+    top.write_text(text)
+    command = [compiler, top.name, "-P", f"N={depth}"]
     if form != "explicit":
-        command += ["--library", f"std.queues={LIB}"]
+        library = copy_fixture(LIB.parent, work / "std")
+        command += ["--library", f"std.queues={library}/queues.xum"]
     ir = inventory(json.loads(run(work, *command, "--emit", "ir")))
     frames = 4 if form == "explicit" else depth
     require(ir["state_bits"] == 4 + 6 * frames, "wrong expanded bits")
@@ -107,7 +110,7 @@ def check(root, compiler, form, depth):
     # Deliberately ignore backpressure when incrementing the sequence counter.
     token = "valid_in & advance & last"
     require(text.count(token) == 1, "missing sequence increment")
-    (work / dut.name).write_text(text.replace(token, "valid_in & last"))
+    top.write_text(text.replace(token, "valid_in & last"))
     fault = interpret(work, command)
     errors = compare(fault, expected)
     require(errors, "missed duplicate increment")
@@ -120,7 +123,7 @@ def check(root, compiler, form, depth):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out", required=True, type=Path)
-    cli.add_argument("--compiler", type=Path, default="target/release/xdl")
+    cli.add_argument("--compiler", type=Path, default="target/release/xumi")
     cli.add_argument("--compare", action="store_true")
     args = cli.parse_args()
     compiler = args.compiler.resolve(strict=True)

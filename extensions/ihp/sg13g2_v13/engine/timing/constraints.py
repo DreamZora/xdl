@@ -17,7 +17,7 @@ class Constraints:
 
 def lower(meta, graph, tool):
     top, timing = identifier(meta["top"]), meta["timing"]
-    require(timing["format"] == "xdl-timing-v1" and timing["level"] == "L0"
+    require(timing["format"] == "xumi-timing-v1" and timing["level"] == "L0"
             and timing["instance"] == top and timing["scenario"] == "default"
             and not timing["exceptions"] and timing["sta"] == "not_run",
             "E_UNSUPPORTED", f"{top}: expected default L0 constraints without exceptions")

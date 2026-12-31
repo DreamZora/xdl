@@ -1,6 +1,6 @@
 # N1b.2 · 两个 PE 共用同一定义时怎样复测编辑
 
-[PeRow](../../../examples/tiny_tpu/PeRow.xdl) 把左侧激活值传到右侧，两颗 [Pe](../../../examples/tiny_tpu/Pe.xdl) 各自接收部分和，内部使用同一份 [Mul8](../../../examples/mac/Mul8.xdl) 定义。利用这两层调用关系，分别改变右侧实例的一处输入接线和共享 PE 的一条更新式，检查哪些定义失效。改动只在临时目录生效，用于检验缓存与诊断。
+[PeRow](../../../examples/tiny_tpu/PeRow.xum) 把左侧激活值传到右侧，两颗 [Pe](../../../examples/tiny_tpu/Pe.xum) 各自接收部分和，内部使用同一份 [Mul8](../../../examples/mac/Mul8.xum) 定义。利用这两层调用关系，分别改变右侧实例的一处输入接线和共享 PE 的一条更新式，检查哪些定义失效。改动只在临时目录生效，用于检验缓存与诊断。
 
 ## 从仓库根复测
 
@@ -9,8 +9,8 @@
 ```sh
 cargo build --release --locked
 python3 -m unittest experiments.tiny_tpu.pe.test_edits
-python3 -m experiments.tiny_tpu.pe.edits --compiler target/release/xdl --rounds 2
-python3 -m experiments.tiny_tpu.pe.edits --compiler target/release/xdl --json target/n1b2-edits.json
+python3 -m experiments.tiny_tpu.pe.edits --compiler target/release/xumi --rounds 2
+python3 -m experiments.tiny_tpu.pe.edits --compiler target/release/xumi --json target/n1b2-edits.json
 ```
 
 ## 每轮九步

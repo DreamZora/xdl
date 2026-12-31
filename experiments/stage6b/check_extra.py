@@ -38,7 +38,7 @@ def replay(binary, case, edge, batch_size=None):
     data = "".join(json.dumps(dict(inputs=inputs)) + "\n" for inputs, _ in events)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        (work / "input.xdl").write_text(source)
+        (work / "input.xum").write_text(source)
         result = invoke(work, binary, args, data)
         if batch_size is not None:
             grouped = invoke(work, binary, [*args, "--batch-size", str(batch_size)], data)

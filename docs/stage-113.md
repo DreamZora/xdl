@@ -1,11 +1,11 @@
-# 第 113 阶段　用 `xdl diff` 查看一次修改改变了什么硬件
+# 第 113 阶段　用 `xumi diff` 查看一次修改改变了什么硬件
 
-只在数据线上加寄存器，有效标记没有一起动。比较[修改前](../experiments/stage113/synth/axis/old.xdl)和[修改后](../experiments/stage113/synth/axis/new.xdl)的双轴控制器：
+只在数据线上加寄存器，有效标记没有一起动。比较[修改前](../experiments/stage113/synth/axis/old.xum)和[修改后](../experiments/stage113/synth/axis/new.xum)的双轴控制器：
 
 ```sh
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 d=experiments/stage113/synth/axis
-target/release/xdl diff "$d/old.xdl" "$d/new.xdl" --lib "$d/sample_word.xdl"
+target/release/xumi diff "$d/old.xum" "$d/new.xum" --lib "$d/sample_word.xum"
 ```
 
 报告显示 `register_bits: 17 -> 25 (+8)`，列出新增的 `axis_pair.delayed`，将 `axis_pair.pan_cmd` 的驱动定位到旧文件第 11 行和新文件第 13 行。`pan_cmd` 的寄存器距离由 1 变成 2，`execute` 和 `tilt_cmd` 仍为 1。末行提醒核对对齐关系。是否应该延迟 `execute` 要看它代表哪次交付，工具不凭名字猜测。
@@ -15,15 +15,15 @@ target/release/xdl diff "$d/old.xdl" "$d/new.xdl" --lib "$d/sample_word.xdl"
 程序分别读取两个完整工程。顶层路径之后，公共选项写在第一个 `--old` 或 `--new` 前，每个标记最多一次，之后的输入选项只用于该侧，直到下一个标记。公共与单侧参数会合并，重复的参数名将报错。用 `--json` 取得结构化结果：
 
 ```sh
-top=examples/storage/ram.xdl
-target/release/xdl diff "$top" "$top" --json -P W=8 --old -P D=3 --new -P D=5
+top=examples/storage/ram.xum
+target/release/xumi diff "$top" "$top" --json -P W=8 --old -P D=3 --new -P D=5
 ```
 
 这次比较的逻辑 RAM 从 24 位变为 40 位，两侧各有 8 位读寄存器。用 `--lib` 指定子模块，`--library-root` 或 `--library` 指定源码库，`--image` 指定初始化内容，`--timing` 指定约束，`--extension` 和 `--extension-lock` 指定扩展包和锁。两侧可以各自提供同名模块，不会串用定义。命令只比较逻辑模型，不接受 `--device` 或 `--select`。普通比较无需 Python、Yosys 或器件包。
 
 完整比较成功退出码为 0，无论有无变化。脚本读 `changed` 判断是否有差异。输入不合法时退出 1、诊断写到标准错误，不输出半份结果。合法但超出已验证范围的参数仍能比较，提示标明属于哪一侧。
 
-## 怎样读取 `xdl-diff-v1`
+## 怎样读取 `xumi-diff-v1`
 
 - **`old` / `new`。** 每侧含 `top`、`metrics` 和按顶层实际引脚名索引的 `outputs`。每个 `outputs[pin]` 给出 `depth` 和 `latency`。
 - **`changes`。** 每项含 `kind`、`path` 和两侧的 `old`、`new` 对象；新增或删除时缺少的一侧为 `null`。对象含 `source`、`line`、`column`，行列从 1 开始。按新顶层名和逻辑实例路径显示，按顶层以下的对象名配对。输出端口和驱动分开，子实例实际输入看 `connection`。镜像比较实际字值并给出首个不同地址。时钟约束和 I/O 预算比较精确值。
@@ -57,9 +57,9 @@ target/release/xdl diff "$top" "$top" --json -P W=8 --old -P D=3 --new -P D=5
 
 ```sh
 cargo test --locked --test diff_cli --test diff_paths
-cargo build --locked --release --bin xdl
-python3 -m experiments.stage113.synth.check --compiler target/release/xdl > target/diff-synth.json
+cargo build --locked --release --bin xumi
+python3 -m experiments.stage113.synth.check --compiler target/release/xumi > target/diff-synth.json
 cmp experiments/stage113/synth/results.json target/diff-synth.json
-python3 -m experiments.stage113.hold.check target/release/xdl > target/diff-hold.json
+python3 -m experiments.stage113.hold.check target/release/xumi > target/diff-hold.json
 cmp experiments/stage113/hold/results.json target/diff-hold.json
 ```

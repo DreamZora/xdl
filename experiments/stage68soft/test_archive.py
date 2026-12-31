@@ -2,7 +2,7 @@ from hashlib import sha256
 import json
 from unittest import TestCase
 
-from xdl_tools.project.manifest import encoded
+from xumi_tools.project.manifest import encoded
 from ..evidence import read_json
 from ..ram_evidence import RAM_1_1_0
 from ..stage66replay import stimulus
@@ -86,7 +86,7 @@ class Probe(TestCase):
         cells, nets = {}, {}
         for i in range(256):
             bits = [1000+16*i+b for b in range(16)]
-            nets[f"xdl$history${i}"] = dict(bits=bits)
+            nets[f"xumi$history${i}"] = dict(bits=bits)
             for b, q in enumerate(bits):
                 pins = dict(C=[1], E=[100+i], D=[b+2], Q=[q])
                 cells[str(q)] = dict(type="SB_DFFE", connections=pins)

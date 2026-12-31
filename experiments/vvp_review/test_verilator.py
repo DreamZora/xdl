@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.process import digest, save
+from xumi_tools.process import digest, save
 from ..n4a.hardware.bench import bench
 from .pins import challenge, layout, response
 from .verilator import source

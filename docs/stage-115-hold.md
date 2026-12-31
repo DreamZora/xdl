@@ -6,7 +6,7 @@
 
 ## 两个相同记录与一个等宽枚举
 
-[分拨顶层](../experiments/stage115hold/parcel/typed/dispatch.xdl)的东、西两路用含嵌套目的地的三位 `Parcel`；事件口用五个成员的三位 `EventCode`。三路都调用 [`slot[T]`](../experiments/stage115hold/parcel/typed/slot.xdl)，但东、西共享一个特化定义，事件口使用另一个。两路各自停顿，不得互相覆盖。只在外部观察输出时调用 `pack`。同步高复位沿取消所有待交付的词。空槽接受输入后，最早在下一沿消费；满槽可在交付旧词的同沿接受新词。
+[分拨顶层](../experiments/stage115hold/parcel/typed/dispatch.xum)的东、西两路用含嵌套目的地的三位 `Parcel`；事件口用五个成员的三位 `EventCode`。三路都调用 [`slot[T]`](../experiments/stage115hold/parcel/typed/slot.xum)，但东、西共享一个特化定义，事件口使用另一个。两路各自停顿，不得互相覆盖。只在外部观察输出时调用 `pack`。同步高复位沿取消所有待交付的词。空槽接受输入后，最早在下一沿消费；满槽可在交付旧词的同沿接受新词。
 
 524 拍中两种写法均通过独立队列模型。下表按输入词计数；每路排空后接受数恰好等于交付加取消。
 
@@ -16,7 +16,7 @@
 | 东 | 245 | 242 | 3 |
 | 事件 | 240 | 237 | 3 |
 
-- 事件口的数据改接东侧记录，两种写法都在父模块第 26 行 `d_east` 处报 `E_TYPE`。只在[显式记录叶](../experiments/stage115hold/parcel/plain/slot_parcel.xdl)中调换字段顺序，第 24 行 `d_west` 被拒。泛型叶没有第二处待同步的字段定义。
+- 事件口的数据改接东侧记录，两种写法都在父模块第 26 行 `d_east` 处报 `E_TYPE`。只在[显式记录叶](../experiments/stage115hold/parcel/plain/slot_parcel.xum)中调换字段顺序，第 24 行 `d_west` 被拒。泛型叶没有第二处待同步的字段定义。
 - 西侧改接东侧记录的类型完全匹配。两版都能编译，但第 2 拍沿后西侧输出应为 1、实际 4。还按错接后的独立规则复查了实际电路，再撤回恢复正确结果。泛型不替代来源或行为检查。
 - 两版在 Verilog、SystemVerilog、字级和门级 RTLIL 综合前后均通过。每路为一位占用和三位载荷，整机 12 位触发器、15 个组合单元。这里按 Yosys 0.52 通用综合计数，不代表具体器件频率。
 

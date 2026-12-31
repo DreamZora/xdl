@@ -2,7 +2,9 @@
 
 [首稿、时间和综合结果](../../docs/stage-165-hold.md)使用候选 `e5c589e8`。完成[预登记](../through165/README.md)后，出题者分别封存双钟控制、反压互连和并行计算三套工程。每套有独立的功能修改、故障修复、等价重构，三题都从原工程开始，不能累积前一题的修改。
 
-## 用一个 xdl 复现公开检查
+当前复验以 `.xum` 组织题包。封存的 XDL 答卷从改名前的 `7eaade15` 读取，仅在临时副本中将扩展名改为 `.xum`。复现当时的计时和派题流程请检出原修订，并使用记录所列程序。当前 Xumi 复验不改写原计时。
+
+## 用一个 xumi 复现公开检查
 
 | 工程与原生复查入口 | 功能修改 | 故障修复 | 等价重构 |
 | --- | --- | --- | --- |
@@ -44,7 +46,7 @@ wait "$judge"
 python3 -B -m experiments.stage165.packets collect "$p" "$p/answers"
 ```
 
-在编号目录中先执行 `python3 -B trial.py open`。只能修改 `draft/` 中题目指定的源码；按需运行 `python3 -B trial.py more 文件名.xdl ...`、`python3 -B trial.py more public.jsonl` 或 `python3 -B trial.py explain 主题`。每份稿只用 `python3 -B trial.py submit` 提交。只根据退回的公开检查修正，不读其他目录、脚本、隐藏判据、其他答卷或外部工具。
+在编号目录中先执行 `python3 -B trial.py open`。只能修改 `draft/` 中题目指定的源码；按需运行 `python3 -B trial.py more 文件名.xum ...`、`python3 -B trial.py more public.jsonl` 或 `python3 -B trial.py explain 主题`。每份稿只用 `python3 -B trial.py submit` 提交。只根据退回的公开检查修正，不读其他目录、脚本、隐藏判据、其他答卷或外部工具。
 
 ## 收卷后复查
 

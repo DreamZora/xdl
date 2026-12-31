@@ -1,9 +1,9 @@
-use xdl::compile;
+use xumi::compile;
 
 #[test]
 fn function_names_are_not_reserved() {
     compile(
-        "names.xdl",
+        "names.xum",
         "module P(in shl:bit,in shr:bit,out repeat:bit) {
         let sar=shl | shr
         drive repeat=sar
@@ -19,7 +19,7 @@ fn earlier_builds_reject_word_calls() {
     for name in ["shr", "shl", "sar", "repeat"] {
         let text = format!("module P(in x:uint[1],out y:uint[1]) {{ drive y={name}(x,1) }}");
         assert_eq!(
-            compile("old.xdl", &text, &Default::default())
+            compile("old.xum", &text, &Default::default())
                 .unwrap_err()
                 .code,
             "E_CALL"
@@ -30,7 +30,7 @@ fn earlier_builds_reject_word_calls() {
 #[cfg(feature = "word-ops")]
 mod enabled {
     use super::*;
-    use xdl::sim::{Interpreter, Values};
+    use xumi::sim::{Interpreter, Values};
 
     #[test]
     fn invalid_widths_and_locations() {
@@ -52,7 +52,7 @@ mod enabled {
             let text = format!(
                 "module P(in x:uint[4],in k:uint[8],in b:bit,out y:uint[4]) {{ drive y={expr} }}"
             );
-            let e = compile("bad.xdl", &text, &Default::default()).unwrap_err();
+            let e = compile("bad.xum", &text, &Default::default()).unwrap_err();
             assert_eq!(e.code, code, "{expr}: {e:?}");
             assert_eq!(&text[e.at.column - 1..e.at.end_column - 1], token, "{expr}");
         }
@@ -66,7 +66,7 @@ mod enabled {
                 drive s=sar(x,k)
                 drive z=repeat(x,3)
             }}",3*w);
-            let d = compile("all.xdl", &text, &Default::default()).unwrap();
+            let d = compile("all.xum", &text, &Default::default()).unwrap();
             let mut sim = Interpreter::new(&d).unwrap();
             let mask = (1u32 << w) - 1;
             for x in 0..=mask {
@@ -89,7 +89,7 @@ mod enabled {
     #[test]
     fn wide_distances_and_repetition_have_bounded_graphs() {
         let d = compile(
-            "huge.xdl",
+            "huge.xum",
             "module P(in x:uint[17],in k:uint[2000],out y:uint[17],out r:uint[1048576]) {
             drive y=shl(sar(x,k),18446744073709551616)
             drive r=repeat(bit_at(x,1),1048576)
@@ -99,7 +99,7 @@ mod enabled {
         .unwrap();
         assert!(d.nodes.len() < 150);
         for target in ["v", "sv"] {
-            let rtl = xdl::rtl::emit(&d, target, true).unwrap();
+            let rtl = xumi::rtl::emit(&d, target, true).unwrap();
             assert!(rtl.len() < 50000);
         }
     }

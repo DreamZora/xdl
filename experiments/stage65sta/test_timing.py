@@ -21,7 +21,7 @@ class Timing(unittest.TestCase):
         for row in data["sources"]["files"]:
             self.assertEqual(row["sha256"], digest(Path(row["path"])))
         for kind in ("related", "reviewed"):
-            self.assertEqual(data["cases"][kind]["timing"], digest(PROJECT/"budgets.xdlt"))
+            self.assertEqual(data["cases"][kind]["timing"], digest(PROJECT/"budgets.xumt"))
             self.assertEqual(data["cases"][kind]["relation"], digest(PROJECT/(kind+".toml")))
         for name, regs, gates in (("BufferedMeter", 14, 41), (TOP, 28, 73)):
             cost = data["cost"][name]

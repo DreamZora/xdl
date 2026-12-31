@@ -7,15 +7,15 @@ from tempfile import TemporaryDirectory
 import tomllib
 import unittest
 
-from xdl_tools.bind.schema import binding
-from xdl_tools.bind.verify import testbench, verify
+from xumi_tools.bind.schema import binding
+from xumi_tools.bind.verify import testbench, verify
 from ..stage54bind import run
 from ..stage54bind.trials import bind
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "examples/stage58"
 LOCAL = SOURCE / "local"
-EXE = Path(os.environ.get("XDL_COMPILER", ROOT / "target/release/xdl")).resolve()
+EXE = Path(os.environ.get("XUMI_COMPILER", ROOT / "target/release/xumi")).resolve()
 PACKAGE = tomllib.loads((LOCAL / "package.toml").read_text())
 
 
@@ -52,7 +52,7 @@ class Declaration(unittest.TestCase):
             binding(spec, PACKAGE["files"])
 
 
-@unittest.skipUnless(EXE.is_file(), "requires XDL")
+@unittest.skipUnless(EXE.is_file(), "requires Xumi")
 class Stages(unittest.TestCase):
     def test_actual_ir(self):
         for old, new in (
@@ -71,25 +71,25 @@ class Stages(unittest.TestCase):
             with self.subTest(new=new), TemporaryDirectory() as tmp:
                 work = Path(tmp)
                 local = copytree(LOCAL, work / "cells")
-                path = local / "TagPipe.xdl"
+                path = local / "TagPipe.xum"
                 text = path.read_text()
                 self.assertIn(old, text)
                 path.write_text(text.replace(old, new))
-                err = bind(EXE, SOURCE / "Tagged.xdl", work / "out", "lab", [local],
+                err = bind(EXE, SOURCE / "Tagged.xum", work / "out", "lab", [local],
                            verify=False, error="E_CONTRACT")
-                native = run(EXE, SOURCE / "Tagged.xdl", "--extension", local, "--device", "lab",
+                native = run(EXE, SOURCE / "Tagged.xum", "--extension", local, "--device", "lab",
                              "--emit", "binding", error="E_CONTRACT")
                 for diagnostic in (err, native):
                     self.assertIn("Tagged.pipe", diagnostic)
-                    self.assertIn("TagPipe.xdl", diagnostic)
+                    self.assertIn("TagPipe.xum", diagnostic)
 
 
-@unittest.skipUnless(EXE.is_file() and which("vvp") and which("iverilog"), "requires XDL and Icarus")
+@unittest.skipUnless(EXE.is_file() and which("vvp") and which("iverilog"), "requires Xumi and Icarus")
 class Digital(unittest.TestCase):
     def test_known_history_and_control_combinations(self):
         for top, count in (("Tagged", 256), ("Falling", 512)):
             with self.subTest(top=top), TemporaryDirectory() as tmp:
-                report = bind(EXE, SOURCE / f"{top}.xdl", Path(tmp) / "out", "lab", [LOCAL])
+                report = bind(EXE, SOURCE / f"{top}.xum", Path(tmp) / "out", "lab", [LOCAL])
                 entry, = report["definitions"].values()
                 self.assertEqual(entry["verification"], dict(status="passed", cases=count))
 
@@ -140,7 +140,7 @@ endmodule
                 text = model.read_text()
                 self.assertIn(old, text)
                 model.write_text(text.replace(old, new))
-                err = bind(EXE, SOURCE / "Tagged.xdl", work / "out", "lab", [local], error="E_SIM")
+                err = bind(EXE, SOURCE / "Tagged.xum", work / "out", "lab", [local], error="E_SIM")
                 self.assertIn("case=", err)
 
     def test_matching_duts_cannot_override_the_specification(self):
@@ -148,12 +148,12 @@ endmodule
         # the original reset value, then simulate them with a different expected value.
         with TemporaryDirectory() as tmp:
             out = Path(tmp) / "out"
-            report = bind(EXE, SOURCE / "Falling.xdl", out, "lab", [LOCAL], verify=False)
+            report = bind(EXE, SOURCE / "Falling.xum", out, "lab", [LOCAL], verify=False)
             entry, = report["definitions"].values()
             entry["behavior"]["lanes"]["q"]["reset_value"] = 1
             model = (out / "model.v").read_text()
             bound = (out / "bound.v").read_text()
             module = model.split("(", 1)[0].split()[1]
-            with self.assertRaisesRegex(ValueError, "XDL history="):
+            with self.assertRaisesRegex(ValueError, "Xumi history="):
                 verify(entry, entry["ports"], model, bound.split("endmodule", 1)[0] + "endmodule\n",
                        module, entry["model"]["path"])

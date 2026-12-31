@@ -6,7 +6,7 @@ mod bench;
 
 use bench::Snapshot;
 use std::{fmt::Write, time::Instant};
-use xdl::{
+use xumi::{
     project::{Build, Project},
     sim::{Interpreter, Sample, Values},
 };

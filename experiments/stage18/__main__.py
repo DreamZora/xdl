@@ -113,7 +113,7 @@ def archive(files):
         with tarfile.open(fileobj=gz, mode="w") as tar:
             for name, data in sorted(files.items()):
                 info = tarfile.TarInfo(name)
-                info.mode = 0o755 if name == "xdl" else 0o644
+                info.mode = 0o755 if name in ("xdl", "xumi") else 0o644
                 info.size = len(data)
                 tar.addfile(info, io.BytesIO(data))
     return buf.getvalue()

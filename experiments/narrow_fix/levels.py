@@ -46,8 +46,8 @@ def masks(word):
 
 
 def events(work, binary, w, n, words, *, mutant=False):
-    # The XDL simulator has no Z driver. A never-written RAM supplies unknowns.
-    (work / "Probe.xdl").write_bytes((HERE / "Probe.xdl").read_bytes())
+    # The Xumi simulator has no Z driver. A never-written RAM supplies unknowns.
+    (work / "Probe.xdl").write_bytes((HERE / "Probe.xum").read_bytes())
     with (work / "events.jsonl").open("w") as stream:
         for word in words:
             m = masks(word)

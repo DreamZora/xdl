@@ -36,7 +36,7 @@ class MultiSystem(unittest.TestCase):
             stats, costs = item["stats"], item["costs"]
             with TemporaryDirectory() as temp:
                 w = Path(temp)
-                project(w, n)
+                project(w, n, archived=True)
                 files = {p.name: digest(p) for p in w.glob("*.xdl")}
                 self.assertEqual(sha256(json.dumps(files, sort_keys=True).encode()).hexdigest(), item["source_sha256"])
                 self.assertEqual(item["images"], {"CODE": digest(w/"code.hex"), "DATA": digest(w/"data.hex")})

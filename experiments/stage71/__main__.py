@@ -14,16 +14,16 @@ def identity(compiler, orc, receipt):
 
     programs = dict(static=digest(compiler), orc=digest(orc))
     require(programs["static"] != programs["orc"], "use two different builds")
-    require(version(compiler, "--version") == version(orc, "--version"), "different xdl versions")
+    require(version(compiler, "--version") == version(orc, "--version"), "different xumi versions")
     for flag, field in [("-d", "NEEDED"), ("-l", "INTERP")]:
         output = subprocess.check_output(["readelf", flag, compiler], text=True)
-        require(field not in output, "expected static default xdl")
+        require(field not in output, "expected static default xumi")
     data = dict(programs=programs, version=version(compiler, "--version"),
                 tools={key: digest(Path(which(key))) for key in ("iverilog", "vvp", "yosys")})
     if receipt:
         report = json.loads(receipt.read_bytes())
         require(all(report["binaries"][k] == v for k, v in programs.items()), "71a binary mismatch")
-        require(len(report["commit"]) == 64, "expected full XDL source commit")
+        require(len(report["commit"]) == 64, "expected full Xumi source commit")
         data.update(commit=report["commit"], receipt=digest(receipt))
     return data
 
@@ -36,7 +36,7 @@ def core(compiler, orc, out):
     return dict(edits=rows, arithmetic=arithmetic.check(compiler, orc, out/"arithmetic"))
 
 
-def validate(suites, reference=archive.reference):
+def validate(suites, reference=archive.reference, *, historical=True):
     from . import edits, errors
 
     require(set(suites) == set(FEEDBACK), "missing mandatory suite")
@@ -45,7 +45,7 @@ def validate(suites, reference=archive.reference):
     rows = suites["edits"]
     require(len(rows) == 34 and {k for k, r in rows.items() if "code" in r} == set(edits.BAD), "edits")
     for name in edits.BAD:
-        edits.reject(name, rows[name])
+        edits.reject(name, rows[name], historical=historical)
     for name, entry in rows.items():
         if name.endswith(("-restore", "-repeat")):
             require(entry == rows[name.split("-")[0]], name)
@@ -100,7 +100,7 @@ def execute(compiler, orc, out, jobs, receipt, compare):
             suites.update(data)
             print(name, "checked", flush=True)
     require(identity(compiler, orc, receipt) == original, "program, receipt or tool changed")
-    validate(suites, current)
+    validate(suites, current, historical=False)
     report = dict(identity=original, feedback=FEEDBACK, suites=suites)
     save(out/"results.json", report)
 

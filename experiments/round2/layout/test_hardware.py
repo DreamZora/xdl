@@ -32,9 +32,9 @@ class PhysicalPorts(unittest.TestCase):
         module = dict(ports=dict(clk=dict(bits=[2])), cells={}, netnames={})
         for name, bit in zip(memories, [3, 4]):
             module["cells"][name] = dict(type="$_DFFE_PP_", connections=dict(C=[2], Q=[bit]))
-            module["netnames"]["xdl$" + name + "$0"] = dict(attributes={}, bits=[bit])
+            module["netnames"]["xumi$" + name + "$0"] = dict(attributes={}, bits=[bit])
         check_gates(module, memories, None)
-        module["netnames"]["xdl$b$0"]["bits"] = [3]
+        module["netnames"]["xumi$b$0"]["bits"] = [3]
         with self.assertRaisesRegex(ValueError, r"b\[0\]: aliased state"):
             check_gates(module, memories, None)
 

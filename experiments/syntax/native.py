@@ -1,4 +1,4 @@
-"""Load a two-state event simulator compiled directly from XDL's hardware IR."""
+"""Load a two-state event simulator compiled directly from Xumi's hardware IR."""
 
 from array import array
 from ctypes import CDLL, POINTER, c_size_t, c_uint64

@@ -2,13 +2,13 @@
 
 本入口从第 136 阶段沿用至今。重放第 136、142、143 和 156 阶段的原始结果分别用 `147caff2`、`75f7ce8e`、`1930cb20` 和 `2b786899` 对应的程序、脚本和库根。重建历史发行时，分别按 [1.0.0](../release/README.md)、[1.0.1](../patch_release/README.md)、[0.1.0 Alpha 1](../alpha/README.md#重建冻结版) 取原程序、库根和脚本。
 
-当前从仓库根传入已经构建的程序，输出到仓库外的新目录。命令返回成功后，后续原生验收一律使用同一个 `kit/xdl`。
+当前从仓库根传入已经构建的程序，输出到仓库外的新目录。命令返回成功后，后续原生验收一律使用同一个 `kit/xumi`。
 
 ```sh
 out=$(mktemp -d)
 python3 -m experiments.stage136delivery \
-  --compiler target/release/xdl --out "$out/default"
-compiler="$out/default/kit/xdl"
+  --compiler target/release/xumi --out "$out/default"
+compiler="$out/default/kit/xumi"
 "$compiler" catalog check --std --library-root "$out/default/kit/stdlib"
 ```
 
@@ -16,7 +16,7 @@ compiler="$out/default/kit/xdl"
 
 ```sh
 python3 -m experiments.stage136delivery --static-orc \
-  --compiler target/static-orc/x86_64-unknown-linux-gnu/release/xdl \
+  --compiler target/static-orc/x86_64-unknown-linux-gnu/release/xumi \
   --out "$out/orc"
 ```
 
@@ -24,11 +24,11 @@ python3 -m experiments.stage136delivery --static-orc \
 
 ## 包内能直接做什么
 
-`kit/` 解自同目录的 `xdl-local-linux-x86_64.tar.gz`。程序由调用方提供；[试用步骤](START.md)只用包内程序和输入。请传入同一源码修订构建的程序，不能用版本号推断材料修订。重放许可切换前的包时使用原修订的打包器、程序和输入。
+`kit/` 解自同目录的 `xumi-local-linux-x86_64.tar.gz`。程序由调用方提供；[试用步骤](START.md)只用包内程序和输入。请传入同一源码修订构建的程序，不能用版本号推断材料修订。重放许可切换前的包时使用原修订的打包器、程序和输入。
 
 本机验收包随附 [NCRL 1.0 Draft 12](../../LICENSE)、[中文译本](../../LICENSE.zh-CN.md)和[适用范围](../../RIGHTS.md)。打包前检查三份文件的版本标识，解包后核对全文。此包不是完整的发行材料；分发二进制前须另按[许可核对步骤](../../docs/release-checklist.md#当前许可核对)提供对应源码及第三方材料。
 
-- 归档前后核对全部字节和文件名，再核对解包内容及权限。标准库递归收录 55 份 XDL 和 `stdlib/catalog.toml`。包括同名的 `std.queues.fifo` 与 `std.stream.fifo`，不打包试用库或旧工具。
+- 归档前后核对全部字节和文件名，再核对解包内容及权限。标准库递归收录 55 份 Xumi 和 `stdlib/catalog.toml`。包括同名的 `std.queues.fifo` 与 `std.stream.fifo`，不打包试用库或旧工具。
 - 清空环境、断网，不挂载 Python、隐式缓存或源码仓库。默认程序只加系统基础运行库，静态 ORC 不挂系统库。宿主用 `strace` 记录每条隔离命令的启动链，检查只执行 bubblewrap 和解包程序。
 - 显式清单和标准根要给出相同的 7 库、40 个公开签名及 16 项类型样本。用 `std.stream.group_arbiter` 拒绝零路，改回五路后核对 `sint[17]` 载荷与逐路尾标。用 `std.stream.fifo` 测试非法深度 0，再以深度 5、`sint[17]` 核对输入、输出和计数器宽度。用 `std.stream.crossing` 拒绝深度 3，改回 2 后核对两端的类型、时钟与域。
 - [14 个工程](../iteration/README.md#同一程序的合并验收)在隔离区内检查缺库拒绝、导入恢复、引脚、实例、逐拍输出和连续请求。宿主对实际生成的四种产物各做综合前后回放，每条路径核对 318 个观察时刻。静态 ORC 另查显式引擎、含 RAM 和双钟的轨迹、千实例回放的首错恢复。

@@ -1,7 +1,7 @@
 """Reconstruct complete test expectations with the stage 26 driver and independent audits."""
 import json
 
-from xdl_tools.project.manifest import digest
+from xumi_tools.project.manifest import digest
 from ..r8 import system
 from ..stage26cpu import audit, workspace
 from ..stage26cpu.project import Build, EVENT, HERE, IMAGE, PINS
@@ -59,7 +59,7 @@ def scan(design, compiler):
     work = design.work
     stimulus = work / "scan-input.jsonl"
     stimulus.write_text("".join(json.dumps(dict(inputs=i)) + "\n" for i in pins))
-    lines = design.xdl(compiler, "--events", stimulus.name).splitlines()
+    lines = design.xumi(compiler, "--events", stimulus.name).splitlines()
     stimulus.unlink()
     require(json.loads(lines.pop()) == dict(status="ok", engine="interpreter", checked=0,
                                              events=256), "incomplete scan")

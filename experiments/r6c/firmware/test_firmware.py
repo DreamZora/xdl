@@ -1,4 +1,4 @@
-"""Check the frozen programs against scripted RAM/IRQ effects, without XDL or AXI."""
+"""Check the frozen programs against scripted RAM/IRQ effects, without Xumi or AXI."""
 from hashlib import sha256
 from struct import pack_into, unpack_from
 import unittest

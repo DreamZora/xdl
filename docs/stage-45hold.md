@@ -11,7 +11,7 @@
 | 登记 | `43a38db` 只含[登记摘要](../experiments/stage45hold/README.md)，不含输入和注入点 |
 | 默认候选冻结 | `abea642` 默认启用 `local-types`，同修订可关闭默认特性 |
 | 解封 | `18ae7af` 公开[完整合同](../experiments/stage45hold/contract.md)、[独立预期](../experiments/stage45hold/oracle.py)与[摘要清单](../experiments/stage45hold/SHA256SUMS)，与登记值一致 |
-| 写作与首试 | `a962ea2` 在首次编译前保存[原写法](../experiments/stage45hold/baseline/HexScan.xdl)和[标注版](../experiments/stage45hold/typed/HexScan.xdl)。`714a7e5` 保存[首试记录](../experiments/stage45hold/first.json)，含命令、编译器、源码、向量和输出摘要、状态及诊断 |
+| 写作与首试 | `a962ea2` 在首次编译前保存[原写法](../experiments/stage45hold/baseline/HexScan.xum)和[标注版](../experiments/stage45hold/typed/HexScan.xum)。`714a7e5` 保存[首试记录](../experiments/stage45hold/first.json)，含命令、编译器、源码、向量和输出摘要、状态及诊断 |
 | 完整回归 | `1403380` 保存[运行结果](../experiments/stage45hold/results.json)。`23c60be` 独立检查首试输入、改动范围、段码表和首差 |
 
 首试顺序为关闭默认特性的普通版、正式默认构建的标注版、正式默认构建的普通版。三次均通过 1,812 拍，完整输出摘要相同。再用关闭特性的构建检查标注，在第 18 行第 18 列冒号处收到预定的 `E_SYNTAX`，无仿真输出。最后一项只计入拒绝验证。
@@ -22,7 +22,7 @@
 
 需要固定宽度的两处局部值分别供八位输出拼接和数位使能使用。普通版借显示内容切片与步进状态生成定宽的零，再各在一处常量上补零。标注版删去两条额外依赖，直接给十五层常量选择的结果标上 `uint[7]`，给数位选择标上 `uint[2]`。保留有效字形、段码顺序、位选条件、寄存器和全部接线。
 
-```xdl
+```xumi
 let selected: uint[2] = first ? 1 : 2
 ```
 

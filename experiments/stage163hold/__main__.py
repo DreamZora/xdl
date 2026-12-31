@@ -9,7 +9,7 @@ from experiments.stage96.runner import equal
 from experiments.stage134properties.isolated import sandbox
 from .oracle import FIRST, HERE, SOURCES, TESTS, observations, text, variants
 
-COMMON = ["mutants", "pending.xdl", "--lib", "flag_bank.xdl", "--plan"]
+COMMON = ["mutants", "pending.xum", "--lib", "flag_bank.xum", "--plan"]
 BASE = [*COMMON, "plan.json"]
 
 
@@ -28,7 +28,7 @@ def witness(work, run, key, name, files, record):
     for path, source in files.items():
         (work / "bad" / path).write_text(source)
     (work / "small.jsonl").write_text(text(rows))
-    request = dict(version=1, top="bad/pending.xdl", libs=["bad/flag_bank.xdl"],
+    request = dict(version=1, top="bad/pending.xum", libs=["bad/flag_bank.xum"],
                    sim="small.jsonl", params={"W": width})
     reply = json.loads(run("--session-v1", codes=(1,), data=json.dumps(request) + "\n"))
     equal(reply["diagnostic"]["event"], reduced["first"], (key, name, "short replay"))
@@ -38,7 +38,7 @@ def witness(work, run, key, name, files, record):
 
 def audit(work, run):
     report = json.loads(run(*BASE, codes=(1,)))
-    equal(report["format"], "xdl-mutants-v1", "format")
+    equal(report["format"], "xumi-mutants-v1", "format")
     equal(set(report["detected"]), {"hold", "reset", "reroute", "duplicate"}, "public")
     equal(set(report["missed"]), {"priority", "whole_word"}, "blind spots")
     equal(set(report["unresolved"]), {"commute", "bit_four"}, "no evidence")

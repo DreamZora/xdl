@@ -19,8 +19,8 @@
 
 ```sh
 set -eu
-cargo build --locked --release --bin xdl
-compiler=target/release/xdl
+cargo build --locked --release --bin xumi
+compiler=target/release/xumi
 python3 -m experiments.stage94 target/iteration/matrix --compiler "$compiler"
 python3 -m experiments.stage94.review target/iteration/matrix/report.json
 "$compiler" catalog check --std --library-root stdlib
@@ -37,7 +37,7 @@ cmp experiments/iteration/standalone.json target/iteration/standalone.json
 在上述主机依赖之外需要 `readelf`。将 `jit` 指向[静态构建](../../docs/stage-7d3.md#静态单文件构建)的实际可执行文件：
 
 ```sh
-jit=target/static-orc/x86_64-unknown-linux-gnu/release/xdl
+jit=target/static-orc/x86_64-unknown-linux-gnu/release/xumi
 python3 -m experiments.iteration.standalone "$jit" --static-orc
 ```
 
@@ -76,9 +76,9 @@ PY
 
 ```sh
 out=$(mktemp -d)
-export XDL_STORAGE_DIR="$out/banks" XDL_STORAGE_MCU="$out/mcu.json"
-python3 -m experiments.stage8b.storage --export "$XDL_STORAGE_DIR"
-python3 -m experiments.stage8b.mcu --export "$XDL_STORAGE_MCU"
+export XUMI_STORAGE_DIR="$out/banks" XUMI_STORAGE_MCU="$out/mcu.json"
+python3 -m experiments.stage8b.storage --export "$XUMI_STORAGE_DIR"
+python3 -m experiments.stage8b.mcu --export "$XUMI_STORAGE_MCU"
 cargo test --locked --release --test expansion_limits --test timing_scale \
   --test timing_preflight --test sim_expansion --test storage_vectors \
   --test storage_mcu --test hierarchy_perf --test port_widths -- --ignored --test-threads=1

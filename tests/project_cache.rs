@@ -3,18 +3,18 @@
 use num_bigint::BigUint;
 use std::collections::BTreeMap;
 use std::sync::Arc;
-use xdl::project::{Build, Project};
+use xumi::project::{Build, Project};
 
 type Sources = BTreeMap<String, String>;
-const TOP: &str = "top.xdl";
-const LANE: &str = "lane.xdl";
-const LEAF: &str = "leaf.xdl";
+const TOP: &str = "top.xum";
+const LANE: &str = "lane.xum";
+const LEAF: &str = "leaf.xum";
 
 fn sources() -> Sources {
     [
-        (TOP, include_str!("../examples/hierarchy/Pair.xdl")),
-        (LANE, include_str!("../examples/hierarchy/Lane.xdl")),
-        (LEAF, include_str!("../examples/counter/next.xdl")),
+        (TOP, include_str!("../examples/hierarchy/Pair.xum")),
+        (LANE, include_str!("../examples/hierarchy/Lane.xum")),
+        (LEAF, include_str!("../examples/counter/next.xum")),
     ]
     .into_iter()
     .map(|(path, text)| (path.into(), text.into()))
@@ -108,7 +108,7 @@ fn deleting_moving_renaming_and_repairing_never_publishes_a_partial_snapshot() {
     let old = check(&mut p, &src, TOP, 8);
     let leaf = src.remove(LEAF).unwrap();
     failure(&mut p, &src, "E_MODULE");
-    let moved = "renamed.xdl";
+    let moved = "renamed.xum";
     src.insert(moved.into(), leaf.clone());
     let new = check(&mut p, &src, TOP, 8);
     assert_eq!(new.rebuilt.len(), 5);
@@ -147,7 +147,7 @@ fn top_constraints_do_not_follow_a_design_into_its_parent() {
     let mut p = Project::default();
     let mut src = sources();
     let params = BTreeMap::from([("W".into(), 8u32.into())]);
-    let files = [("board.xdlt", "timing for Lane { clock clk = 50MHz }")];
+    let files = [("board.xumt", "timing for Lane { clock clk = 50MHz }")];
     let lane = p.build_with_timing(&src, LANE, &params, &files).unwrap();
     assert_eq!(lane.timing.clocks.len(), 1);
     let pair = check(&mut p, &src, TOP, 8);
@@ -180,14 +180,14 @@ fn child_body_error_preserves_leaf_and_direct_call_coordinates() {
     assert_eq!(e.at.line, 8);
     assert_eq!(e.code, "E_NAME");
     assert!(e.message.contains("Pair.narrow.counter"));
-    assert!(e.message.contains("lane.xdl:5:14"), "{e:?}");
+    assert!(e.message.contains("lane.xum:5:14"), "{e:?}");
 }
 
 #[test]
 fn single_source_api_and_project_reject_recursion_at_the_same_site() {
     let text = "module A(in x:bit,out y:bit) { inst u=A(x=x) drive y=u.y }";
     let params = Default::default();
-    let a = xdl::compile(TOP, text, &params).unwrap_err();
+    let a = xumi::compile(TOP, text, &params).unwrap_err();
     let b = Project::default()
         .build(&BTreeMap::from([(TOP.into(), text.into())]), TOP, &params)
         .unwrap_err();

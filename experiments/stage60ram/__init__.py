@@ -16,7 +16,7 @@ LINKS.extend([f"raddr[{i}]", f"cells.0.0.RADDR[{i}]"] for i in range(8))
 
 
 def cycles():
-    # The manual XDL forwards enabled lanes to make the collision read return
+    # The manual Xumi forwards enabled lanes to make the collision read return
     # post-write data. The independent array applies one bit update at a time.
     delayed = None
     for name, pins, old, q in samples(new=True):
@@ -49,7 +49,7 @@ def inputs(work):
     with (work / "events.jsonl").open("w") as stream:
         for row in events():
             print(json.dumps(row, separators=(",", ":")), file=stream)
-    plan = dict(format="xdl-replay-v1", top="Ram", events=3*counts.total(), warmup=1,
+    plan = dict(format="xumi-replay-v1", top="Ram", events=3*counts.total(), warmup=1,
                 inputs=dict(clk=1, rst=1, re=1, raddr=8, we=1, waddr=8, wdata=16, mask=16),
                 outputs=dict(q=16, delayed=16), clocks=dict(clk="rising"), cells=CELLS, links=LINKS,
                 model=dict(files={"cells_sim.v": MODEL}, sources=["cells_sim.v"],

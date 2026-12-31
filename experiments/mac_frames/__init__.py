@@ -1,1 +1,1 @@
-"""Byte-clock TX/RX migration case for the ordinary XDL front end."""
+"""Byte-clock TX/RX migration case for the ordinary Xumi front end."""

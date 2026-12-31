@@ -13,7 +13,7 @@ from ..stage13.hardware import logic
 from ..stage62mul.__main__ import inventory
 from ..stage96 import HERE as FLOW, pipeline
 from ..stage96.runner import EMIT, equal, paths, session
-from xdl_tools.wiring.check import verify
+from xumi_tools.wiring.check import verify
 
 HERE = Path(__file__).resolve().parent
 PAIR = [["left", "a.cmd"], ["right", "b.cmd"]]
@@ -106,7 +106,7 @@ def mismatch(work, exe, req, text, original, case, graph):
     try:
         link_count(art, "control", PAIR)
     except ValueError as e:
-        if "expression at control.xdl:" not in str(e):
+        if "expression at control.xum:" not in str(e):
             raise
         return dict(rejected=str(e), first=diag["event"])
     raise ValueError("accepted crossed control endpoints")
@@ -114,7 +114,7 @@ def mismatch(work, exe, req, text, original, case, graph):
 
 def compare(work, exe, case):
     top = case.name
-    leaf = FLOW / "slot.xdl" if top == "pipeline" else HERE / "interlock.xdl"
+    leaf = FLOW / "slot.xum" if top == "pipeline" else HERE / "interlock.xum"
     status = "left_tripped" in case.outputs
     module = leaf.read_text()
     if status:
@@ -122,7 +122,7 @@ def compare(work, exe, case):
         module = module.replace("drive cmd.active", "drive cmd.tripped = trip\n        drive cmd.active")
     (work / leaf.name).write_text(module)
     (work / "pins.jsonl").write_text(vectors_text(case))
-    req = dict(version=1, top=top + ".xdl", params=case.params, libs=[leaf.name],
+    req = dict(version=1, top=top + ".xum", params=case.params, libs=[leaf.name],
                emit=[*EMIT, "map"], sim="pins.jsonl")
     plain = FLOW if top == "pipeline" else HERE / "plain"
     result = dict(samples=len(case.vectors))
@@ -185,5 +185,5 @@ def run(compiler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     print(json.dumps(run(parser.parse_args().compiler.resolve(strict=True)), indent=2))

@@ -17,7 +17,7 @@ from .fixture import decl
 
 DRIVERS = ('read_verilog -lib +/ice40/cells_sim.v; read_verilog decoded.v; '
            'hierarchy -check -top Chip; proc; check -assert; scc -expect 0')
-SHARE = Path(os.environ.get('XDL_ICE_ROOT', '/usr'), 'share').resolve()
+SHARE = Path(os.environ.get('XUMI_ICE_ROOT', '/usr'), 'share').resolve()
 
 
 def simulate(work, design, label, inventory):

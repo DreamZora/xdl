@@ -8,14 +8,14 @@ from .verify_ir import verify
 from .verify_rtl import ROOT
 
 
-EVENT = (ROOT / "examples/storage/event.xdl").read_text()
-FIFO = (ROOT / "examples/storage/async_fifo.xdl").read_text()
+EVENT = (ROOT / "examples/storage/event.xum").read_text()
+FIFO = (ROOT / "examples/storage/async_fifo.xum").read_text()
 
 
 class ChannelTests(unittest.TestCase):
     def test_event_ir(self):
         d = compile_source(EVENT)
-        ir = module_ir(d, "event.xdl")
+        ir = module_ir(d, "event.xum")
         ch = ir["channels"]["link"]
         self.assertEqual((ch["source"], ch["destination"]), ("src", "dst"))
         self.assertEqual((ch["stages"], ch["reset"], ch["depth"]), (2, "flush_both", 1))
@@ -63,13 +63,13 @@ class ChannelTests(unittest.TestCase):
                 send echo(link.valid)""")
         rtl = compile_source(text.replace("low(rst_n)", "high(rst_n)")).rtl()
         self.assertEqual(rtl.count("or posedge rst_n)"), 2)
-        self.assertIn("posedge clk_src or posedge xdl$src$reset", rtl)
-        self.assertIn("negedge clk_dst or posedge xdl$dst$reset", rtl)
+        self.assertIn("posedge clk_src or posedge xumi$src$reset", rtl)
+        self.assertIn("negedge clk_dst or posedge xumi$dst$reset", rtl)
 
     def test_pointer_width_and_payload(self):
         for depth in (2, 4, 8, 512):
             d = compile_source(FIFO, {"D": depth, "W": 17})
-            ir = module_ir(d, "async_fifo.xdl")
+            ir = module_ir(d, "async_fifo.xum")
             link = ir["channels"]["link"]
             self.assertEqual(link["mode"], "async_fifo")
             self.assertEqual((link["depth"], link["width"]), (depth, 17))

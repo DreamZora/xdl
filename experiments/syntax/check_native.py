@@ -1,4 +1,4 @@
-"""Replay independent XDL vectors and clock events through Clang and Icarus."""
+"""Replay independent Xumi vectors and clock events through Clang and Icarus."""
 
 from itertools import product
 from pathlib import Path
@@ -28,7 +28,7 @@ def suite():
                 batch = model.prepare(trace)
                 model.check(batch)
             except (AssertionError, ValueError, RuntimeError) as exc:
-                raise RuntimeError(f"{circuit}/{variant}.xdl {params}: {exc}") from exc
+                raise RuntimeError(f"{circuit}/{variant}.xum {params}: {exc}") from exc
             configs += 1
             vectors += len(samples)
             events += batch.length

@@ -1,5 +1,5 @@
 {
-  "format": "xdl-replay-v1",
+  "format": "xumi-replay-v1",
   "top": "Product",
   "inputs": {
     "clk": 1,

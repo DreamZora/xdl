@@ -110,7 +110,7 @@ def cpu_state(cpu):
 
 def swap_lanes(tool, work):
     # Change the operand, not the expected data, then restore the original source.
-    src = work.path / "history.xdl"
+    src = work.path / "history.xum"
     old = src.read_text()
     new = old.replace("bit_at(data, lane)", "bit_at(data, W - 1 - lane)")
     require(new != old, "missing edit target")
@@ -137,8 +137,8 @@ def run(args):
     out.mkdir(parents=True)
     with TemporaryDirectory() as tmp, ExitStack() as stack:
         root = Path(tmp)
-        binaries = {"old": args.old, "plain": programs / "plain/xdl",
-                    "interpreter": programs / "jit/xdl", "orc": programs / "jit/xdl"}
+        binaries = {"old": args.old, "plain": programs / "plain/xumi",
+                    "interpreter": programs / "jit/xumi", "orc": programs / "jit/xumi"}
         tools = {}
         for name, source in binaries.items():
             target = root / name.ljust(12, "_")

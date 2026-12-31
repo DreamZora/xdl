@@ -11,12 +11,12 @@ from . import HERE, require
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     exe = parser.parse_args().compiler.resolve(strict=True)
     with TemporaryDirectory() as folder:
-        core = Path(folder)/"Probe.xdl"
+        core = Path(folder)/"Probe.xum"
         core.write_text(source())
-        cmd = [exe, HERE/"Dispatch.xdl", "--lib", core, "--events", HERE/"short.jsonl"]
+        cmd = [exe, HERE/"Dispatch.xum", "--lib", core, "--events", HERE/"short.jsonl"]
         output = subprocess.check_output(cmd, text=True, timeout=30)
         summary = json.loads(output.splitlines()[-1])
         require(summary == dict(status="ok", events=22, checked=22, engine="interpreter"), summary)

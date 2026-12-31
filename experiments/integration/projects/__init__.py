@@ -2,7 +2,7 @@
 from collections import Counter
 from pathlib import Path
 
-from xdl_tools.coverage import decode, require
+from xumi_tools.coverage import decode, require
 from .. import RECEIPT
 from ..build import FINAL as PRODUCTION_RECEIPT
 from ... import stage86latef as late, stage87long as long

@@ -99,7 +99,7 @@ impl Drop for Work {
 }
 
 fn snapshot(files: Fields<Vec<u8>>, netlist: &[u8]) -> Result<Work, String> {
-    let dir = std::env::temp_dir().join(format!("xdl-coverage-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("xumi-coverage-{}", std::process::id()));
     let mut builder = fs::DirBuilder::new();
     #[cfg(unix)]
     {

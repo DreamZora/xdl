@@ -1,4 +1,4 @@
-"""Two R8 firmware variants. All functional XDL comes from the original project."""
+"""Two R8 firmware variants. All functional Xumi comes from the original project."""
 from dataclasses import dataclass
 from hashlib import sha256
 import json
@@ -98,7 +98,7 @@ def project(work, mode, fault=None):
     if sha256(rom).hexdigest() != pin:
         raise ValueError(f"unexpected {name}")
     (work/"code.hex").write_bytes(rom)
-    top = work / (TOP+".xdl")
+    top = work / (TOP+".xum")
     ports = generate.ports(DMA | dict(space=1), " @sys") + ",\n" + generate.ports(SERIAL, " @serial")
     text = edit(top.read_text(), "    in gpio_i:", ports + ",\n    in gpio_i:")
     drives = "".join(f"        drive {p} = machine.{p}\n" for p in DMA)
@@ -108,7 +108,7 @@ def project(work, mode, fault=None):
         drive take = transmitter.ready_in
         drive uart_tx =""")
     if fault == "store":
-        ram = work/"SharedRam.xdl"
+        ram = work/"SharedRam.xum"
         ram.write_text(edit(ram.read_text(), "store & !warm_reset", "store"))
     elif fault == "serial":
         text = edit(text, "data_in = bytes.data", "data_in = bytes.data ^ 1")
@@ -118,6 +118,6 @@ def project(work, mode, fault=None):
     path = work/"project.json"
     manifest = json.loads(path.read_bytes())
     manifest["images"]["CODE"]["sha256"] = pin
-    manifest["sources"] = {p.name: digest(p) for p in work.glob("*.xdl")}
+    manifest["sources"] = {p.name: digest(p) for p in work.glob("*.xum")}
     path.write_text(json.dumps(manifest, indent=2, sort_keys=True)+"\n")
     return args

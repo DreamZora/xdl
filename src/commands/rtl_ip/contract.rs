@@ -61,7 +61,7 @@ impl Contract {
             identifier(key)?;
         }
         if args.source.is_none() && !cfg.pins.is_empty() {
-            return Err("E_PORT: logical pin mapping requires an XDL model".into());
+            return Err("E_PORT: logical pin mapping requires a Xumi model".into());
         }
         if cfg.clock.is_some() != cfg.reset.is_some() {
             return Err("E_MODEL: specify clock and reset together".into());
@@ -126,7 +126,7 @@ impl Contract {
     }
 }
 
-// Contract expressions have no calls, strings or implicit inputs. Like XDL,
+// Contract expressions have no calls, strings or implicit inputs. Like Xumi,
 // '/' means exact division; every intermediate must be a nonnegative i32.
 fn expression(input: &mut &str, local: &Params, minimum: u8, depth: u8) -> Result<i32, String> {
     if depth >= 64 {

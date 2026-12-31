@@ -1,11 +1,11 @@
 //! Read-only in-design checks have their own state, not register outputs.
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
-use xdl::project::{Build, Project};
-use xdl::sim::Values;
-use xdl::verification::Sampling;
+use xumi::project::{Build, Project};
+use xumi::sim::Values;
+use xumi::verification::Sampling;
 
-fn row<const N: usize>(pins: [(&str, u32); N]) -> xdl::Result<Values> {
+fn row<const N: usize>(pins: [(&str, u32); N]) -> xumi::Result<Values> {
     Ok(pins
         .into_iter()
         .map(|(k, v)| (k.to_owned(), v.into()))
@@ -29,7 +29,7 @@ const LEAF: &str = "module Leaf[D:pos=1](in c:clock,in r:bit,in d:bit,out y:bit)
   }
 }";
 
-fn pair(project: &mut Project, leaf: &str) -> xdl::Result<Build> {
+fn pair(project: &mut Project, leaf: &str) -> xumi::Result<Build> {
     project.build(
         &BTreeMap::from([("top".into(), TOP.into()), ("leaf".into(), leaf.into())]),
         "top",
@@ -91,7 +91,7 @@ fn renamed_pins_and_child_state_are_local_even_after_an_assumption_failure() {
     assert_eq!(restored.verification_ir(), original.verification_ir());
 }
 
-fn checked(text: &str) -> xdl::Result<Build> {
+fn checked(text: &str) -> xumi::Result<Build> {
     Project::default().build(
         &BTreeMap::from([("test".into(), text.into())]),
         "test",
@@ -264,16 +264,16 @@ fn signed_comparisons_keep_bits_and_unsigned_mixing_is_rejected() {
 fn cli_emits_verification_and_probe_values_without_extra_hardware_ports() {
     let dir = "experiments/stage127";
     let run = |args: &[&str]| {
-        std::process::Command::new(env!("CARGO_BIN_EXE_xdl"))
+        std::process::Command::new(env!("CARGO_BIN_EXE_xumi"))
             .current_dir(dir)
-            .arg("blower.xdl")
+            .arg("blower.xum")
             .args(args)
             .output()
             .unwrap()
     };
     let emitted = run(&["--emit", "verification"]);
     let ir: Value = serde_json::from_slice(&emitted.stdout).unwrap();
-    assert_eq!(ir["format"], "xdl-verification-v1");
+    assert_eq!(ir["format"], "xumi-verification-v1");
     let checked = run(&["--sim", "blower.jsonl", "--verify"]);
     let report: Value = serde_json::from_slice(&checked.stdout).unwrap();
     assert_eq!(report["status"], "bounded_pass");

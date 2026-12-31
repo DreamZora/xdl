@@ -4,7 +4,7 @@
 
 ## 预登记
 
-独立 [WordCache](../../../examples/r7/WordCache.xdl) 采用[事务模型](../model.py)和[五组激励](../vectors.py)。先测取指、关闭取指缓存、写回、维护、旁路共 631 拍。用 Rust 解释器和 ORC 各核对一次。SV 和 Verilog 各自解析，字级与门级 RTLIL 直接读回。四路对照原始设计和独立综合后网表，每拍查全接口沿前与沿后，首次复位前除外。
+独立 [WordCache](../../../examples/r7/WordCache.xum) 采用[事务模型](../model.py)和[五组激励](../vectors.py)。先测取指、关闭取指缓存、写回、维护、旁路共 631 拍。用 Rust 解释器和 ORC 各核对一次。SV 和 Verilog 各自解析，字级与门级 RTLIL 直接读回。四路对照原始设计和独立综合后网表，每拍查全接口沿前与沿后，首次复位前除外。
 
 1. IR 与四路映射都要认出两个定义、四个独立行实例。每行含 4 个 32 位字、28 位标记和两个状态位，共 158 位。顶层 13 个寄存器共 203 位。展开后合计 41 个寄存器、835 位。综合可消去常量和等价寄存器，四行各 128 位有效载荷仍应独立。
 2. 基于独立模型首次非零的沿后值，分别注入三处清零故障。第 2 拍 `m_fetch` 应为 1，第 72 拍 `rsp_error` 应为 1，第 235 拍 `m_req_data` 应为 123。要求各条路径精确定位到同一首差，未编译或工具错误不能算检出。
@@ -16,7 +16,7 @@
 从仓库根运行以下命令。需 Python 3.11+、Icarus 12.0、Yosys 0.52 和一个支持 LLVM ORC 的二进制。另需普通 release 构建。默认路径是本机验证用构建，可通过参数替换。
 
 ```sh
-python3 -m experiments.r7.hardware --compiler target/release/xdl --orc target/8b-orc/release/xdl --json target/r7-cache.json
+python3 -m experiments.r7.hardware --compiler target/release/xumi --orc target/8b-orc/release/xumi --json target/r7-cache.json
 ```
 
 [实测](results.json)两引擎分别通过 631 拍，四路各通过原始与综合后回放。三项故障的首差均与预登记一致，每项均跑两个引擎和八次硬件反例。沿前未复位值仅跳过首拍。对照映射共查 SV 280、V 288、字级 711、门级 4,147 处。每份映射后设计均保留 512 个独立缓存数据位。
@@ -39,7 +39,7 @@ python3 -m experiments.r7.hardware --compiler target/release/xdl --orc target/8b
 同一环境另需 GNU time。整机使用 [R7 生成器](../generate.py)和[系统模型](../system.py)。以下命令将四路分进程并行，内存受限可去掉 `--jobs 4`。
 
 ```sh
-python3 -m experiments.r7.hardware.system --compiler target/release/xdl --jobs 4 --json target/r7-soc.json
+python3 -m experiments.r7.hardware.system --compiler target/release/xumi --jobs 4 --json target/r7-soc.json
 python3 -m unittest discover -s experiments/r7/hardware -t .
 ```
 

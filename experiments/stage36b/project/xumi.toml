@@ -1,0 +1,9 @@
+version = 1
+top = "Pixel"
+source = "Pixel.xum"
+
+[dependencies]
+palette = { path = "table/xumi.toml", version = "1.0.0" }
+
+[tests]
+preview = "preview.jsonl"

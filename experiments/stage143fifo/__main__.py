@@ -41,7 +41,7 @@ def layout(ir, n, w, depth):
 def simulate(work, compiler, engine, params, design, events, fault):
     # A separate cold observation checks every known bit before the first reset.
     opts = [arg for key, value in params.items() for arg in ("-P", f"{key}={value}")]
-    cmd = [*sandbox(compiler, work), "acquire.xdl", "--library-root", "lib", "--engine", engine, *opts]
+    cmd = [*sandbox(compiler, work), "acquire.xum", "--library-root", "lib", "--engine", engine, *opts]
     raw = invoke([*cmd, "--events", "cold", "--known-bits"])
     cold = list(map(json.loads, raw.splitlines()))
     for event, (_, outputs) in enumerate(events, 1):
@@ -56,7 +56,7 @@ def simulate(work, compiler, engine, params, design, events, fault):
         require(json.loads(short.splitlines()[-1]) == dict(engine=engine, events=19, checked=19, status="ok"),
                 "short replay")
 
-    src = work / "acquire.xdl"
+    src = work / "acquire.xum"
     body = src.read_text()
     wrong = body.replace("array Frame[N]: Sample", "array Frame[N]: Sample\n    array Other[N]: Sample")
     wrong = wrong.replace("T = Frame", "T = Other")
@@ -92,10 +92,10 @@ def run(work, compiler, jit, n, w, depth, *, simulation_only=False, baseline=Non
     swap = simulate(work, compiler, "interpreter", params, design, events, fault)
     if jit:
         simulate(work, jit, "orc", params, design, events, fault)
-    req = dict(version=1, top="acquire.xdl", params=params, library_roots=["lib"], emit=EMIT)
+    req = dict(version=1, top="acquire.xum", params=params, library_roots=["lib"], emit=EMIT)
     requests = [req]
     if w == 56:
-        requests.append(dict(req, overlays={str(work / "acquire.xdl"): swap}))
+        requests.append(dict(req, overlays={str(work / "acquire.xum"): swap}))
     replies = session(work, compiler, requests)
     layout(replies[0]["artifacts"]["ir"], n, w, depth)
     report = dict(width=design.outputs["dst_data"], depth=depth, events=len(events), totals=totals,
@@ -124,7 +124,7 @@ if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         copytree(args.library_root, work / "lib")
-        for name in ("acquire.xdl", "short.jsonl"):
+        for name in ("acquire.xum", "short.jsonl"):
             copyfile(HERE / name, work / name)
         for cfg in [(8, 24, 4), (8, 56, 4), (9, 49, 2)]:
             report = run(work, args.compiler.resolve(), args.jit and args.jit.resolve(), *cfg,

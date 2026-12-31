@@ -13,7 +13,7 @@ def check(ok, message, at=None):
 
 
 def check_leaf(ir):
-    check(ir["format"] == "xdl-ir-v1" and not ir["latch"] and len(ir["domains"]) == 1,
+    check(ir["format"] == "xumi-ir-v1" and not ir["latch"] and len(ir["domains"]) == 1,
           "expected a single clock domain")
     domain, spec = next(iter(ir["domains"].items()))
     check(spec["edge"] == "both" and spec["clock"] == "clk"
@@ -61,7 +61,7 @@ def main():
     raw = subprocess.check_output([args.compiler.resolve(), args.source.resolve(), "--emit", "ir"],
                                   timeout=30)
     loc = check_leaf(json.loads(raw))
-    print(f"// xdl:{loc['line']}:{loc['column']} dual-edge sample, after reset only")
+    print(f"// xumi:{loc['line']}:{loc['column']} dual-edge sample, after reset only")
     print(Path(__file__).with_name("dual_sample.v").read_text(), end="")
 
 

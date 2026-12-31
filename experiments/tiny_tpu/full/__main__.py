@@ -66,7 +66,7 @@ def boundary(jit, rows):
 
 def replay(name, binary, clean):
     """Every task has a private copy, including the fault-free verification."""
-    with TemporaryDirectory(prefix="xdl-n2-") as tmp:
+    with TemporaryDirectory(prefix="xumi-n2-") as tmp:
         work = Path(tmp)
         command = project(work, binary)
         mode = name if name in RESULTS else None
@@ -116,9 +116,9 @@ def main():
     cli.add_argument("--compiler", type=Path, required=True)
     mode = cli.add_mutually_exclusive_group(required=True)
     mode.add_argument("--quick", action="store_true", help="one job on the interpreter only")
-    mode.add_argument("--local", action="store_true", help="all XDL paths without Verilator")
+    mode.add_argument("--local", action="store_true", help="all Xumi paths without Verilator")
     mode.add_argument("--upstream", type=Path, help="also replay the pinned SystemVerilog project")
-    cli.add_argument("--jobs", type=int, default=1, help="concurrent independent XDL projects")
+    cli.add_argument("--jobs", type=int, default=1, help="concurrent independent Xumi projects")
     cli.add_argument("--orc", type=Path, help="also check explicit engine rejection and control")
     cli.add_argument("--json", type=Path)
     args = cli.parse_args()

@@ -3,7 +3,7 @@ from hashlib import sha256
 import json
 from time import perf_counter_ns
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..conv.edits.session import memory_kib, session
 from ..interconnect.measure import cold, inventory
 from ..r6c.edits.session import samples

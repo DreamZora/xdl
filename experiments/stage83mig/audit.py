@@ -5,8 +5,8 @@ import json
 from pathlib import Path
 
 from experiments.legacy_release import ROOT as V1
-from xdl_tools.coverage import require
-from xdl_tools.project import digest
+from xumi_tools.coverage import require
+from xumi_tools.project import digest
 from ..stage75 import contracts, fingerprint as report_hash
 from ..stage76 import PHASES, fingerprint
 from ..stage78.__main__ import SUITES

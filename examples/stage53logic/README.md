@@ -6,6 +6,6 @@ Booth 位窗。无符号模式把负数校正折入最低位；补码模式单�
 时钟上的 20 ns 是目标周期，实际裕量需要用当前网表重新布线检查。
 
 ```sh
-xdl project examples/stage53logic/xdl.toml --matrix
-xdl project examples/stage53logic/xdl.toml --config unsigned --emit sv > Product.sv
+xumi project examples/stage53logic/xumi.toml --matrix
+xumi project examples/stage53logic/xumi.toml --config unsigned --emit sv > Product.sv
 ```

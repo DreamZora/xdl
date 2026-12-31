@@ -27,7 +27,7 @@ class Archive(unittest.TestCase):
     def test_archive(self):
         rows, coverage = suite()
         data = json.loads(Path(__file__).with_name("results.json").read_text())
-        path = ROOT / control.SOURCES[0]
+        path = (ROOT / control.SOURCES[0]).with_suffix(".xdl")
         source = path.read_text()
         self.assertEqual(data["coverage"], coverage)
         self.assertEqual(data["vectors_sha256"], sha256(vectors_text(SimpleNamespace(vectors=rows)).encode()).hexdigest())
@@ -44,7 +44,7 @@ class Archive(unittest.TestCase):
         self.assertEqual(set(data["faults"]), set(FAULTS))
         for name, (file, old, _, first) in FAULTS.items():
             record = data["faults"][name]
-            self.assertEqual(record["source"], file)
+            self.assertEqual(record["source"], Path(file).with_suffix(".xdl").name)
             self.assertEqual(source.count(old), 1)
             self.assertEqual(record["line"], source[:source.index(old)].count("\n")+1)
             self.assertEqual(tuple(record["first_difference"]), first)

@@ -12,7 +12,7 @@
 
 ## 实测与落地
 
-[ConvEngine](../../../examples/n4a/ConvEngine.xdl) 每拍分别读取一个 32 位图像字和权重字，按地址低两位提取字节。设输出位置编号 `m=7*y+x`，卷积项 `k=9*dy+3*dx+c`，输入字节地址为 `3*m+6*y+k+18*dy`，权重地址为 `27*n+k`。前三拍字节暂存在各自 24 位寄存器，第四拍直接与最后一个字节合并。取数受阻时停止移动这两组寄存器和地址。通过握手的元素进入[可重启计算层](../restart/README.md)。每次输出在同一沿把累加和与量化结果合成一个 40 位字，写入结果 RAM。
+[ConvEngine](../../../examples/n4a/ConvEngine.xum) 每拍分别读取一个 32 位图像字和权重字，按地址低两位提取字节。设输出位置编号 `m=7*y+x`，卷积项 `k=9*dy+3*dx+c`，输入字节地址为 `3*m+6*y+k+18*dy`，权重地址为 `27*n+k`。前三拍字节暂存在各自 24 位寄存器，第四拍直接与最后一个字节合并。取数受阻时停止移动这两组寄存器和地址。通过握手的元素进入[可重启计算层](../restart/README.md)。每次输出在同一沿把累加和与量化结果合成一个 40 位字，写入结果 RAM。
 
 [完整回放](results.json)覆盖 12,232 拍。mixed 连续运行两次，第二次不重载。probe 逆序装载，取数中途重启一次，再在第一项即将写回时重启。limits 在最后一个写回沿同步复位，随后不重装恢复。四次完整运行各接受 486 组输入、因队列反压保持 172 拍、写回 175 项，末次输入接受在启动后第 2,116 沿。每次扫描 256 个索引，核对所有 175 个有效地址及其余 81 个返回零的地址。
 
@@ -34,7 +34,7 @@ Python 3.10+ 标准库可离线核对归档。短测运行解释器和五个故�
 
 ```sh
 python3 -m unittest discover -s experiments/n4a/engine -t .
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 python3 -m experiments.n4a.engine --quick
 python3 -m experiments.n4a.engine --jobs 4 --json target/n4a-engine-check.json
 diff -u experiments/n4a/engine/results.json target/n4a-engine-check.json

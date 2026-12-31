@@ -2,8 +2,8 @@
 import argparse
 from pathlib import Path
 
-from xdl_tools.coverage import decode, require
-from xdl_tools.project import digest, encoded
+from xumi_tools.coverage import decode, require
+from xumi_tools.project import digest, encoded
 from ..stage90resident import fingerprint
 from .review import PROGRAMS, RESULTS, review
 

@@ -33,7 +33,7 @@ def fabric(n, swap=False):
 
 def materialize(work, n):
     generate.materialize(work)
-    p = work / "R8Top.xdl"
+    p = work / "R8Top.xum"
     # Only a root may own an asynchronous input. Move the GPIO synchronizer
     # to the wrapper and expose the existing, read-only scan interface.
     text = edit(p.read_text(), "in gpio_i: bit @async,", """in gpio_i: bit @sys,
@@ -45,9 +45,9 @@ def materialize(work, n):
         drive gpio_o =""")
     p.write_text(text)
     (work / "project.json").unlink()
-    (work / "Boards.xdl").write_text(fabric(n))
-    libs = sorted(p.name for p in work.glob("*.xdl") if p.stem != "Boards")
-    return dict(version=1, top="Boards.xdl", libs=libs, images=dict(CODE="code.hex", DATA="data.hex"),
+    (work / "Boards.xum").write_text(fabric(n))
+    libs = sorted(p.name for p in work.glob("*.xum") if p.stem != "Boards")
+    return dict(version=1, top="Boards.xum", libs=libs, images=dict(CODE="code.hex", DATA="data.hex"),
                 events="run.jsonl")
 
 

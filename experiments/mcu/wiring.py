@@ -1,4 +1,4 @@
-"""Check MCU bus identity against the model, independently of generated XDL."""
+"""Check MCU bus identity against the model, independently of generated XUMI."""
 from itertools import zip_longest
 import json
 from pathlib import Path
@@ -204,7 +204,7 @@ def decode(name, ir, *, extra_slots=(), bindings=None):
 
 
 def _swap_select(source, left, right):
-    # XDL lets are ordered. Move the later declaration before its new use.
+    # Xumi lets are ordered. Move the later declaration before its new use.
     line = next(s for s in source.splitlines(True) if f"let select_{right} =" in s)
     text = edit(source, line, "")
     anchor = f"        let select_{left} ="

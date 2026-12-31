@@ -24,8 +24,8 @@ def run(work, args, text=None):
 
 
 def command(exe, n, d):
-    libs = [arg for name in LIBS for arg in ("--lib", name + ".xdl")]
-    return [exe, "beam.xdl", *libs, "-P", f"N={n}", "-P", f"D={d}"]
+    libs = [arg for name in LIBS for arg in ("--lib", name + ".xum")]
+    return [exe, "beam.xum", *libs, "-P", f"N={n}", "-P", f"D={d}"]
 
 
 def inputs(n, d):
@@ -42,7 +42,7 @@ def hardware_case(work, n, d, rows):
             values = {pin: word(frame[phase][pin], size) if phase in frame else "x" * size
                       for pin, size in outputs.items()}
             levels.append((dict(clk=clk, **frame["inputs"]), values))
-    return Case(f"beam-{n}-{d}", "beam", (work/"beam.xdl").read_text(),
+    return Case(f"beam-{n}-{d}", "beam", (work/"beam.xum").read_text(),
                 inputs(n, d), outputs, dict(N=n, D=d), levels, {})
 
 
@@ -184,7 +184,7 @@ def verify(exe, *, orc, hardware):
             work = Path(tmp)
             change = HERE / ("fix/start" if task == "broken" else f"{task}/solution")
             for folder in (HERE/"project", change):
-                for path in folder.glob("*.xdl"):
+                for path in folder.glob("*.xum"):
                     copyfile(path, work/path.name)
             if task != "broken":
                 public, _, _ = frames(*SHAPES[0], task == "feature", public=True)

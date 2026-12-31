@@ -1,24 +1,24 @@
 # 54d　显式选择 UP5K 乘法器与时序模型
 
-第 54 阶段的 [ice40.product 1.0.0](../extensions/ice40/product/package.toml)提供三项可选任务。[第 59 阶段的 1.1.0](stage-59.md) 新增 `external`，供显式保留外部流水级的工程使用。更新包后需重新制锁。普通 XDL 编译、仿真和门级输出照常运行。只有调用方显式运行受信任的包任务时才执行脚本。
+第 54 阶段的 [ice40.product 1.0.0](../extensions/ice40/product/package.toml)提供三项可选任务。[第 59 阶段的 1.1.0](stage-59.md) 新增 `external`，供显式保留外部流水级的工程使用。更新包后需重新制锁。普通 Xumi 编译、仿真和门级输出照常运行。只有调用方显式运行受信任的包任务时才执行脚本。
 
 | 任务 | 包提供 | 工程提供 |
 | --- | --- | --- |
-| `map` | [硬乘法配置](../extensions/ice40/product/up5k.toml)，调用[通用映射工具](../xdl_tools/mapping/__main__.py)核对符号、位宽、实际输出和资源 | 源码、库、编译器与输出目录。默认要求硬乘法，显式 `--logic` 保留门级对照 |
+| `map` | [硬乘法配置](../extensions/ice40/product/up5k.toml)，调用[通用映射工具](../xumi_tools/mapping/__main__.py)核对符号、位宽、实际输出和资源 | 源码、库、编译器与输出目录。默认要求硬乘法，显式 `--logic` 保留门级对照 |
 | `place` | [图检查](../extensions/ice40/product/engine/__init__.py)、[器件与时序策略](../extensions/ice40/product/policy.toml)、[逐脚建立时间计算](../extensions/ice40/product/engine/timing.py) | 映射 JSON、[端口、时钟周期和位置](../experiments/stage54dsp/product.toml)、布局选择与种子 |
 | `build` | [配置表生成器](../extensions/ice40/product/nextpnr/library.py)与[独立 nextpnr 补丁](../extensions/ice40/product/nextpnr/up5k.patch) | [固定版源码和依赖](../experiments/stage53db/README.md#复测)、新构建目录。只构建对照程序，保留系统安装 |
 
 ## 从仓库根使用
 
-按 [52m](stage-52mapping.md)、[53d](stage-53dsp.md) 准备编译器、Yosys、nextpnr-ice40、IceStorm 和 Icarus。使用独立安装前缀时设置 `XDL_ICE_ROOT`，使工具及其共享库可访问，并提供 `bwrap`。以下使用 Bash，在同一目录制锁和验锁。
+按 [52m](stage-52mapping.md)、[53d](stage-53dsp.md) 准备编译器、Yosys、nextpnr-ice40、IceStorm 和 Icarus。使用独立安装前缀时设置 `XUMI_ICE_ROOT`，使工具及其共享库可访问，并提供 `bwrap`。以下使用 Bash，在同一目录制锁和验锁。
 
 ```bash
 work=$(mktemp -d)
-pkg=(python3 -m xdl_tools extensions --extension extensions/ice40/product)
+pkg=(python3 -m xumi_tools extensions --extension extensions/ice40/product)
 "${pkg[@]}" --write-lock "$work/lock.json"
 pkg+=(--locked "$work/lock.json")
-"${pkg[@]}" --run ice40.product:map -- experiments/stage51timing/Product.xdl \
-  --compiler target/release/xdl --out "$work/map"
+"${pkg[@]}" --run ice40.product:map -- experiments/stage51timing/Product.xum \
+  --compiler target/release/xumi --out "$work/map"
 "${pkg[@]}" --run ice40.product:place -- "$work/map/mapped.json" \
   --target experiments/stage54dsp/product.toml --layout cluster --seed 41 --out "$work/route"
 ```
@@ -61,10 +61,10 @@ pkg+=(--locked "$work/lock.json")
 ```bash
 python3 -m unittest discover -s experiments/stage54dsp -t .
 python3 -m experiments.stage54dsp --out "$work/replay" --compare
-model="${XDL_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v"
+model="${XUMI_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v"
 python3 -m experiments.stage53dsp.routed --build "$work/replay" --model "$model" \
   --out "$work/pins" --compare
-python3 -m experiments.stage52mapping --compiler target/release/xdl --compare
+python3 -m experiments.stage52mapping --compiler target/release/xumi --compare
 ```
 
 在已准备 53db 源码和依赖的环境中继续。若使用系统 Boost，可去掉 `--prefix`。历史比较命令允许替换编译器与重新构建的布线器二进制摘要，仍核对归档中的结果。原实验数据保持不变。
@@ -76,9 +76,9 @@ old=target/p53/db
 patched="$work/rebuild/build/nextpnr-ice40"
 python3 -m experiments.stage54dsp.automatic --build "$work/replay" --icestorm "$old/icestorm" \
   --patched "$patched" --out "$work/automatic" --compare
-python3 -m experiments.stage53db --compiler target/release/xdl --icestorm "$old/icestorm" \
+python3 -m experiments.stage53db --compiler target/release/xumi --icestorm "$old/icestorm" \
   --patched "$patched" --out "$work/db" --compare
-python3 -m experiments.stage53dsp --compiler target/release/xdl --patched "$patched" \
+python3 -m experiments.stage53dsp --compiler target/release/xumi --patched "$patched" \
   --out "$work/dsp" --compare
 python3 -m experiments.stage53dsp.faults --build "$work/dsp" > "$work/faults.json"
 cmp "$work/faults.json" experiments/stage53dsp/faults.json

@@ -112,7 +112,7 @@ def shared_bits(post, gates):
                if "DFF" in cell["type"]}
 
     def bits(key):
-        names = [f"xdl${key}${addr}" if gates else f"{key}[{addr}]" for addr in range(2)]
+        names = [f"xumi${key}${addr}" if gates else f"{key}[{addr}]" for addr in range(2)]
         return [b for name in names for b in wires.get(name, {}).get("bits", [])]
 
     a, b = bits("act0"), bits("mirror")

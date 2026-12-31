@@ -2,12 +2,12 @@
 
 ## 验收前登记
 
-在 [阶段 11 的 HX1K TQ144](stage-11.md) 上运行 [R8](stage-r8-board.md) 的真实外设子系统。固定种子 41，以普通 XDL 给 [BoardIo](../examples/r8/BoardIo.xdl) 送地址、写数据和写脉冲，保留低有效外部复位、双时钟、异步队列、R8 的串口与队列实现。封装用双向 I/O 模型接 GPIO。系统和串口时钟由测试台分别提供 25 MHz 和 12.5 MHz。独立驱动替代固件和 AXI 总线。本项只验该配置的数字行为，不覆盖整机、电气或上板条件。
+在 [阶段 11 的 HX1K TQ144](stage-11.md) 上运行 [R8](stage-r8-board.md) 的真实外设子系统。固定种子 41，以普通 Xumi 给 [BoardIo](../examples/r8/BoardIo.xum) 送地址、写数据和写脉冲，保留低有效外部复位、双时钟、异步队列、R8 的串口与队列实现。封装用双向 I/O 模型接 GPIO。系统和串口时钟由测试台分别提供 25 MHz 和 12.5 MHz。独立驱动替代固件和 AXI 总线。本项只验该配置的数字行为，不覆盖整机、电气或上板条件。
 
-- 每次从 XDL 生成 SV，核对映射与来源。Yosys 映射到 HX，nextpnr 实际布局布线，icepack 生成位流并用 iceunpack 读回。从解包配置用 icebox_vlog 恢复逻辑，按封装脚号核验，不能从被测 PCF 反推预期连线。列出实际用到的单元、模型、状态和未测范围。缺驱动、未解析模块或黑盒不计通过。
+- 每次从 Xumi 生成 SV，核对映射与来源。Yosys 映射到 HX，nextpnr 实际布局布线，icepack 生成位流并用 iceunpack 读回。从解包配置用 icebox_vlog 恢复逻辑，按封装脚号核验，不能从被测 PCF 反推预期连线。列出实际用到的单元、模型、状态和未测范围。缺驱动、未解析模块或黑盒不计通过。
 - 分别在封装 RTL、映射器件模型、位流读回逻辑跑同一套独立引脚判据。检查复位、在途复位取消与恢复，GPIO 输入同步、驱高、驱低、释放、争用，64 拍看门狗及原因保持，状态输出，不合法写入，串口 500 kbit/s 8N1 连续发送十六进制 52 38 0a。监视多发、漏发及未知输出。
 - 故意改变真实布局的引脚分配并保持测试台不动，要求定位首个错误。另做串口时长和模型覆盖的反例。只验数字功能和路由证据，不以零延迟网表推断板级时序。
-- 复测入口为 `python3 -m experiments.stage33b --compiler target/release/xdl --out target/stage33b`，另用 `python3 -m unittest discover -s experiments/stage33b -t .`。工具、摘要及实际结果待测后登记。
+- 复测入口为 `python3 -m experiments.stage33b --compiler target/release/xumi --out target/stage33b`，另用 `python3 -m unittest discover -s experiments/stage33b -t .`。工具、摘要及实际结果待测后登记。
 
 ## 实测结论
 
@@ -15,22 +15,22 @@
 
 ### 重放与独立重建
 
-从仓库根运行，给每次重放或重建指定空目录。Python 3.11+ 标准库即可跑 8 项单测，包括归档摘要、外设来源、时序顺序、未知位、争用、帧错误、模型缺失、驱动和物理位置。重放需要 IceStorm 20250207 和 Icarus 12.0，重建另需 XDL、Yosys / ABC 0.52、nextpnr-ice40 0.9-3、对应 chipdb 及模型。本地解包工具用[阶段 11 的环境设置](stage-11.md#行为验证和重跑)，把 iverilog、vvp 也加入 PATH。工具放在系统默认目录时无需设置 XDL_ICE_ROOT。
+从仓库根运行，给每次重放或重建指定空目录。Python 3.11+ 标准库即可跑 8 项单测，包括归档摘要、外设来源、时序顺序、未知位、争用、帧错误、模型缺失、驱动和物理位置。重放需要 IceStorm 20250207 和 Icarus 12.0，重建另需 Xumi、Yosys / ABC 0.52、nextpnr-ice40 0.9-3、对应 chipdb 及模型。本地解包工具用[阶段 11 的环境设置](stage-11.md#行为验证和重跑)，把 iverilog、vvp 也加入 PATH。工具放在系统默认目录时无需设置 XUMI_ICE_ROOT。
 
 ```sh
 python3 -m unittest discover -s experiments/stage33b -t .
 python3 -m experiments.stage33b --replay --out target/stage33b-replay
-python3 -m experiments.stage33b --compiler target/release/xdl --out target/stage33b
+python3 -m experiments.stage33b --compiler target/release/xumi --out target/stage33b
 cmp experiments/stage33b/results.json target/stage33b/results.json
 ```
 
 - 重放直接使用归档的[正常配置](../experiments/stage33b/nominal.bin.gz)、[错脚配置](../experiments/stage33b/swap.bin.gz)、[分频故障配置](../experiments/stage33b/fast.bin.gz)。复核未压缩位流、解码文本和全部观测摘要，不读取 PCF、RTL 或布局布线网表。此处的硬件配置仅用于数字仿真，不应写入板卡。
-- [完整驱动](../experiments/stage33b/__main__.py)从 XDL 重新生成 SV 并验证映射和层次，三种配置都独立综合、布局布线和打包。两次在不同目录重建的报告及三份压缩配置均逐字节相同。报告含编译器和工具二进制摘要，其他构建的摘要差异需要分项核对。当前编译器摘要以 `5315edc0` 开头。
+- [完整驱动](../experiments/stage33b/__main__.py)从 Xumi 重新生成 SV 并验证映射和层次，三种配置都独立综合、布局布线和打包。两次在不同目录重建的报告及三份压缩配置均逐字节相同。报告含编译器和工具二进制摘要，其他构建的摘要差异需要分项核对。当前编译器摘要以 `5315edc0` 开头。
 - 要查看原始证据，打开输出目录中各组的 `decoded.log`，列依次为从零起计的系统周期、阶段和八个引脚的四态值。完整重建另存外设来源、生成 RTL、映射、布局布线、原始及处理后的仿真网表、报错和所有对照轨迹。运行失败或检出与预定不同的首错会终止，不生成通过报告。
 
 ### 独立引脚判据
 
-[外设封装](../experiments/stage33b/Peripheral.xdl)直接复用 BoardIo，UartTx、Fifo2 沿用 [R8 的复位转换](../experiments/r8/generate.py)。系统域把四种写选择译为地址 8208、8212、8216、8220，将 9 位输入补零为 32 位。串口经深度 4、宽度 8 的异步 FIFO 进入发送域。[GPIO 封装](../experiments/stage33b/pins.sv)使用无上拉的组合双向 SB_IO。
+[外设封装](../experiments/stage33b/Peripheral.xum)直接复用 BoardIo，UartTx、Fifo2 沿用 [R8 的复位转换](../experiments/r8/generate.py)。系统域把四种写选择译为地址 8208、8212、8216、8220，将 9 位输入补零为 32 位。串口经深度 4、宽度 8 的异步 FIFO 进入发送域。[GPIO 封装](../experiments/stage33b/pins.sv)使用无上拉的组合双向 SB_IO。
 
 [测试台](../experiments/stage33b/bench.sv)固定 23 个封装脚号，系统时钟 21、串口时钟 93、外部低有效复位 112。观测顺序为 87 GPIO、88 同步回读、90 发送就绪、91 串口、94 完成、95 故障、96 看门狗复位、97 复位原因。[独立判据](../experiments/stage33b/oracle.py)依据寄存器合同和串行帧定义生成期望，不从仿真结果学习。
 
@@ -41,7 +41,7 @@ cmp experiments/stage33b/results.json target/stage33b/results.json
 | 第 58、70、72 拍 | 启动、撤销、重启看门狗。第 75 拍非法写不刷新。第 136 拍输出复位脉冲，第 137 拍清状态并阻止同沿写入，原因保持到第 1800 拍外部复位 |
 | 第 150 至 152 拍写 52、38、0a | 第 156、656、1156 拍起连续三帧。8N1 低位先行，每位 50 系统周期，500 kbit/s。按实际起始沿和位中心另行解码得到 `52380a` |
 
-1,840 个系统周期，每拍在系统上升沿前 P、沿后 S、串口时钟翻转后 I 各采一次。系统上升沿和串口边沿相隔 20 ns。XDL 解释器按解析后的 GPIO 输入检查 5,520 个事件和九路输出，高阻未采样区间按 0 输入。四态仿真另查第 12 拍争用 X 和恢复 R，每条路径共比较 44,176 个标量。封装 RTL、映射单元、布线单元、位流读回四份完整轨迹摘要相同。双时钟使用固定相位，未穷举跨域相位或亚稳态。
+1,840 个系统周期，每拍在系统上升沿前 P、沿后 S、串口时钟翻转后 I 各采一次。系统上升沿和串口边沿相隔 20 ns。Xumi 解释器按解析后的 GPIO 输入检查 5,520 个事件和九路输出，高阻未采样区间按 0 输入。四态仿真另查第 12 拍争用 X 和恢复 R，每条路径共比较 44,176 个标量。封装 RTL、映射单元、布线单元、位流读回四份完整轨迹摘要相同。双时钟使用固定相位，未穷举跨域相位或亚稳态。
 
 ### 器件、模型和失败边界
 

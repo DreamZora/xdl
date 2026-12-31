@@ -28,7 +28,9 @@ class Frozen(unittest.TestCase):
             fault = name.split("-")[-1]
             fault = fault if fault in FAULTS or fault in LOG_FAULTS else None
             files = files_for(trial["style"], width, log, fault)
-            self.assertEqual(trial["sources"], {k: sha256(v.encode()).hexdigest() for k, v in files.items()})
+            # The archived netmap records original names as well as source bytes.
+            self.assertEqual(trial["sources"], {k.removesuffix(".xum") + ".xdl": sha256(v.encode()).hexdigest()
+                                                for k, v in files.items()})
             inputs = sha256()
             count = 0
             for row in (logged(False) if log else strip(width, False)):

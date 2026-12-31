@@ -5,9 +5,9 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require
-from xdl_tools.project.manifest import digest
-from xdl_tools.replay import pack
+from xumi_tools.coverage import require
+from xumi_tools.project.manifest import digest
+from xumi_tools.replay import pack
 from ..stage5.runner import edit
 from ..stage8c import bench
 from ..stage8c.hardware import FILES
@@ -89,7 +89,7 @@ def trial(root, compiler, mode, fault=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)

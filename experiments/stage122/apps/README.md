@@ -1,6 +1,6 @@
 # 在图像匹配和通道校准中组合三项运算
 
-[图像匹配](match_cost.xdl)与[批量校准](trim_batch.xdl)都把输入掩码送入置位计数和低位优先编码器，同时对一份独立的 `sint[W]` 求幅度。只依赖普通 XDL。两者对照[逐位展开的显式实现](explicit/)，沿用相同端口、时序、状态和实际样本。
+[图像匹配](match_cost.xum)与[批量校准](trim_batch.xum)都把输入掩码送入置位计数和低位优先编码器，同时对一份独立的 `sint[W]` 求幅度。只依赖普通 Xumi。两者对照[逐位展开的显式实现](explicit/)，沿用相同端口、时序、状态和实际样本。
 
 - **匹配代价**是可见特征的汉明距离加上有符号位移的绝对值，保留 W+1 位。最低编号的不匹配特征供下一步检查；没有不匹配项时编号为零，`found=0` 区别于第 0 项不匹配。组合电路，无状态。参考逐项比较两份描述子，仅对可见项记错。1 和 3 位各两组定向加全输入穷举，较宽配置另测单热点、多热和固定种子输入。
 - **校准分发**只在空闲沿载入目标通道集合与修正量。非空时输出编号最小的通道、幅度和减量标志。上升沿 `offered & take` 才交付一次，最后一项交付的同沿不能换批。同步高复位取消未发项，优先于装载和交付。只有通道位图和修正量共 2W 位状态。参考用有序清单模拟入批与逐项弹出，停顿期间改变外部输入，检查输出没有跟随变化。四档共接受 401 项，交付 346 项，复位取消 55 项，全部排空。
@@ -30,8 +30,8 @@
 
 ```sh
 d=experiments/stage122/apps
-target/release/xdl "$d/match_cost.xdl" --library-root experiments/stage122/lib --emit sv
-python3 -m experiments.stage122.apps --compiler target/release/xdl > target/apps122.json
+target/release/xumi "$d/match_cost.xum" --library-root experiments/stage122/lib --emit sv
+python3 -m experiments.stage122.apps --compiler target/release/xumi > target/apps122.json
 cmp "$d/results.json" target/apps122.json
 ```
 

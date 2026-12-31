@@ -10,8 +10,8 @@ import sys
 from threading import Event, Thread
 from time import monotonic
 
-from xdl_tools.process import execute
-from xdl_tools.process.vvp import plugins
+from xumi_tools.process import execute
+from xumi_tools.process.vvp import plugins
 from ..stage7d.measure import digest
 from .freeze import ARCHIVES, PROFILE, require
 

@@ -61,4 +61,4 @@ class Tree(unittest.TestCase):
                 snapshots.append(manifest["sources"])
         self.assertEqual(snapshots[0], snapshots[-1])
         changes = {k for k in snapshots[0] if len({s[k] for s in snapshots}) > 1}
-        self.assertEqual(changes, {"IrqTree.xdl"})
+        self.assertEqual(changes, {"IrqTree.xum"})

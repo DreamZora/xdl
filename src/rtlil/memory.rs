@@ -19,7 +19,7 @@ struct WriteBus<'a> {
 impl Writer<'_> {
     pub(super) fn port_op(&mut self, at: Span, op: Op, args: &[&Sig], width: usize) -> Sig {
         let y = Sig {
-            text: format!("$xdl$m{}", self.serial),
+            text: format!("$xumi$m{}", self.serial),
             width,
         };
         self.operation(at, &op, |id| args[id], y)
@@ -145,7 +145,7 @@ impl Writer<'_> {
                 // mux must stay OUTSIDE the merge: with X on re, selecting
                 // each operand separately can lose a known result bit.
                 let mut sample = |role: &str, input: &Sig, origin: Span| {
-                    let reg = Sig::named(&format!("xdl${}$ram${role}", mem.name), input.width);
+                    let reg = Sig::named(&format!("xumi${}$ram${role}", mem.name), input.width);
                     self.internal_wire(&reg, origin, false);
                     self.flop(origin, clk, &reg, input, &BigUint::ZERO);
                     reg
@@ -216,7 +216,7 @@ impl Writer<'_> {
         clk: &Clock,
     ) -> Sig {
         let y = Sig {
-            text: format!("$xdl$mem{}", self.serial),
+            text: format!("$xumi$mem{}", self.serial),
             width: mem.width,
         };
         self.internal_wire(&y, mem.read.at, false);
@@ -278,7 +278,7 @@ impl Writer<'_> {
         let serial = self.serial;
         let line = self.cell(mem.at, "$mem_v2", &params, &pins);
         if let Some(def) = self.trace.as_deref_mut() {
-            let name = format!("$xdl$c{serial}");
+            let name = format!("$xumi$c{serial}");
             def["memories"][&mem.name]["rtlil"] = json!({"name":name,"line":line});
         }
         y
@@ -300,7 +300,7 @@ impl Writer<'_> {
             "$_DFFE_NP_"
         };
         for row in 0..mem.depth {
-            let name = format!("xdl${}${row}", mem.name);
+            let name = format!("xumi${}${row}", mem.name);
             let word = Sig::named(&name, mem.width);
             let init = mem
                 .initial
@@ -360,7 +360,7 @@ mod tests {
     use crate::{compile, project::Project, rtl};
     use std::collections::BTreeMap;
 
-    const RAM: &str = include_str!("../../examples/storage/ram.xdl");
+    const RAM: &str = include_str!("../../examples/storage/ram.xum");
 
     #[test]
     fn falling_edge_and_no_reset_keep_a_distinct_read_register() {
@@ -419,11 +419,11 @@ mod tests {
             let gates = b.rtl("gates", false, false).unwrap();
             if writable {
                 assert_eq!(gates.matches("attribute \\init ").count(), 3);
-                assert!(gates.contains("attribute \\init 3'011\n  wire width 3 \\xdl$data$0"));
+                assert!(gates.contains("attribute \\init 3'011\n  wire width 3 \\xumi$data$0"));
                 assert_eq!(gates.matches("cell $_DFFE_PP_ ").count(), 9);
             } else {
                 assert!(!gates.contains("cell $_DFF"));
-                assert!(gates.contains("connect \\xdl$data$2 3'100"));
+                assert!(gates.contains("connect \\xumi$data$2 3'100"));
             }
         }
     }

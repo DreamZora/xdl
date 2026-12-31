@@ -14,7 +14,7 @@ from .oracle import trace
 
 TOOLS = Path(os.environ.get("TOOLS94", "target/stage94")).resolve()
 JAVA = ["java", "-XX:ActiveProcessorCount=2"]
-LANES = ("xdl", "chisel", "veryl", "spinal", "xdl-v1")
+LANES = ("xumi", "chisel", "veryl", "spinal", "xumi-v1")
 
 
 def prepare(work, lane, compiler):
@@ -22,11 +22,11 @@ def prepare(work, lane, compiler):
     work.mkdir()
     trial, = (ROOT / lang / "after").glob("Trial.*")
     code = trial.read_text()
-    if lang == "xdl":
+    if lang == "xumi":
         code = code.replace("module Trial(", "module Trial[T: pos = 6](")
         code = code.replace("uint[6]", "uint[T]").replace("15, 8)", "T + 9, T + 2)")
         (work / trial.name).write_text(code.replace("7, 2)", "T + 1, 2)"))
-        return [compiler, "--session-v1"] if lane == "xdl-v1" else None
+        return [compiler, "--session-v1"] if lane == "xumi-v1" else None
     if lang == "veryl":
         (work / trial.name).write_text(code.replace("logic<6>", "logic<$prop::TAG>"))
         return None
@@ -73,10 +73,10 @@ TAG={width}
     start = perf_counter_ns()
     if lane == "veryl":
         run(work, TOOLS / "veryl/bin/veryl", "build")
-    elif lane == "xdl":
-        run(work, compiler, "Trial.xdl", "-P", f"T={width}", "--emit", "sv", "-o", sv)
-    elif lane == "xdl-v1":
-        message = dict(version=1, top="Trial.xdl", params=dict(T=width), emit=["sv"])
+    elif lane == "xumi":
+        run(work, compiler, "Trial.xum", "-P", f"T={width}", "--emit", "sv", "-o", sv)
+    elif lane == "xumi-v1":
+        message = dict(version=1, top="Trial.xum", params=dict(T=width), emit=["sv"])
         print(json.dumps(message), file=server.stdin, flush=True)
         reply = json.loads(server.stdout.readline())
         if not reply["ok"]:
@@ -123,8 +123,8 @@ def measure(out, compiler):
                                     narrow if width == 5 else rows)
                     writer.writerow((i, lane, width, *timing, os.getloadavg()[0]))
                     log.flush()
-                if (out / "xdl/Trial.sv").read_bytes() != (out / "xdl-v1/Trial.sv").read_bytes():
-                    raise ValueError(f"XDL CLI/session mismatch: {i}, {width}")
+                if (out / "xumi/Trial.sv").read_bytes() != (out / "xumi-v1/Trial.sv").read_bytes():
+                    raise ValueError(f"Xumi CLI/session mismatch: {i}, {width}")
         for proc in servers.values():
             proc.stdin.close()
 

@@ -1,10 +1,10 @@
 # 67　接收服务失去记录之后
 
-基线 `f18a1cd3`。先按[丢失确认的两种历史](../stage67history/README.md)复现区分不了执行与未执行的情况。再以普通 XDL 构造对照工程。每项操作使接收侧外部计数器加一，操作不可重放。发送序号和计数器各三位，跨过 7→0 后仍按不回绕的软件序号验收。每次只允许一个未完成操作。没有跨时钟传多位数据。
+基线 `f18a1cd3`。先按[丢失确认的两种历史](../stage67history/README.md)复现区分不了执行与未执行的情况。再以普通 Xumi 构造对照工程。每项操作使接收侧外部计数器加一，操作不可重放。发送序号和计数器各三位，跨过 7→0 后仍按不回绕的软件序号验收。每次只允许一个未完成操作。没有跨时钟传多位数据。
 
 ## 共同合同
 
-- `examples/stage67/Recovery.xdl` 的 `Recovery[MODE]` 使用两个上升沿时钟和联合冷复位。输入为 `tx_clk rx_clk tx_rst rx_rst offer freeze take lost give_up`，输出为 `ready safe serial effect total uncertain abandoned`，除三位的 serial、total 外均为一位。offer、freeze 和 ready、safe、serial 在发送域，其余业务信号在接收域。所有动作均以本域沿前值判断。
+- `examples/stage67/Recovery.xum` 的 `Recovery[MODE]` 使用两个上升沿时钟和联合冷复位。输入为 `tx_clk rx_clk tx_rst rx_rst offer freeze take lost give_up`，输出为 `ready safe serial effect total uncertain abandoned`，除三位的 serial、total 外均为一位。offer、freeze 和 ready、safe、serial 在发送域，其余业务信号在接收域。所有动作均以本域沿前值判断。
 - 发送端在 ready 且 offer 时接受一项，serial 模八加一。四相请求一直保持到两级同步观察到应答，再撤回至两级观察到低。只有整个往返结束才可再接受。freeze 立即禁止新操作，保持到获得 safe 后才允许计划清除，并保持至服务恢复。已经在途的请求继续处理。停钟时允许无限等待。
 - 接收端两级同步请求。可见后用一个接收沿准备服务，随后在 take 允许时产生 effect，并在同沿使 total 加一。下一接收沿才发送应答，应答保持至观察到请求撤销。应答表示该槽已结束。total 是工程观察点，控制逻辑不得读它。四相握手禁止旧响应跨过序号回绕。
 - lost 是接收沿采样的业务状态丢失，优先于准备、执行、发送新应答或放弃。同步器、已经发出的应答和管理状态留在运行中的独立控制部分。lost 会清除准备状态，恢复后需重新准备。一次或多次丢失时，外部副作用不回滚。这里验证逻辑分区，未模拟断电、隔离、异步复位或亚稳态。

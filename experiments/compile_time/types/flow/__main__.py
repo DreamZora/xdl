@@ -15,19 +15,19 @@ HERE = Path(__file__).resolve().parent
 def run(exe, work, k):
     rows, counts = trace(k)
     (work / "rows.jsonl").write_text("".join(json.dumps(row)+"\n" for row in rows))
-    body = (HERE / "stream.xdl").read_text()
-    leaf = (PLAIN / "frame_mark.xdl").read_text()
+    body = (HERE / "stream.xum").read_text()
+    leaf = (PLAIN / "frame_mark.xum").read_text()
     expected = [dict(sample=i, before=row.get("before"), after=row["expect"])
                 for i, row in enumerate(rows, 1)]
     expected.append(dict(checked=len(rows), engine="interpreter", samples=len(rows), status="ok"))
 
     def check(text, module=leaf, failure=None):
-        (work / "stream.xdl").write_text(text)
+        (work / "stream.xum").write_text(text)
         opts = []
         if module:
-            (work / "frame_mark.xdl").write_text(module)
-            opts = ["--lib", "frame_mark.xdl"]
-        result = subprocess.run([exe, "stream.xdl", *opts, "-P", f"K={k}", "--sim", "rows.jsonl"],
+            (work / "frame_mark.xum").write_text(module)
+            opts = ["--lib", "frame_mark.xum"]
+        result = subprocess.run([exe, "stream.xum", *opts, "-P", f"K={k}", "--sim", "rows.jsonl"],
                                 cwd=work, text=True, capture_output=True, timeout=30)
         actual = [json.loads(line) for line in result.stdout.splitlines()]
         if failure:
@@ -38,7 +38,7 @@ def run(exe, work, k):
             require(not result.returncode and not result.stderr, result.stderr)
             require(actual == expected, "trajectory differs")
 
-    check((HERE / "inline.xdl").read_text(), module=None)
+    check((HERE / "inline.xum").read_text(), module=None)
     check(body)
     check(body, leaf.replace("Mark", "Kind"),
           ("16:60: E_TYPE: expected Kind with matching layout, got Mark", 0))

@@ -44,7 +44,7 @@ def rebuild(tree, out, expected):
     return link.read_text()
 
 
-def artifacts(records, target, keys, project):
+def artifacts(records, target, keys, project, *, compiler="xdl"):
     """Identify host and target products by artifact path, not by crate name."""
     roles = defaultdict(set)
     archives = {}
@@ -53,7 +53,7 @@ def artifacts(records, target, keys, project):
             continue
         package = row["package_id"]
         private = package == project
-        key = "xdl" if private else keys[package]
+        key = compiler if private else keys[package]
         for item in row["filenames"]:
             path = Path(item)
             kind = "target" if path.is_relative_to(target / TARGET) else "host"
@@ -61,7 +61,7 @@ def artifacts(records, target, keys, project):
             if kind == "target" and path.suffix == ".rlib":
                 require(path not in archives, str(path))
                 archives[path] = key
-    require("target" in roles["xdl"] and "xdl" in archives.values(), "missing xdl products")
+    require("target" in roles[compiler] and compiler in archives.values(), f"missing {compiler} products")
     return roles, archives
 
 

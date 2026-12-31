@@ -30,7 +30,7 @@ class TrialGradeTests(unittest.TestCase):
 
     def test_missing_drafts_and_one_repair(self):
         with TemporaryDirectory() as folder:
-            first = Path(folder) / "diagnostic_borrow.1.xdl"
+            first = Path(folder) / "diagnostic_borrow.1.xum"
             first.write_text(starter("diagnostic_borrow"))
             report = grader.replay(Path(folder), "rtl", None)
         self.assertEqual(report["total"], len(TASKS))
@@ -52,7 +52,7 @@ class TrialGradeTests(unittest.TestCase):
         for code in (0, 1):
             def fake(binary, work, width, flag, argument, **kwargs):
                 if flag == "--emit":
-                    ir = module_ir(compile_source(source, {"W": width}), "input.xdl")
+                    ir = module_ir(compile_source(source, {"W": width}), "input.xum")
                     return subprocess.CompletedProcess([], 0, json.dumps(ir), "")
                 return subprocess.CompletedProcess([], code, '{"status":"ok"}\n', "")
 

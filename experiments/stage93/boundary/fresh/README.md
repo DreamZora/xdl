@@ -1,6 +1,6 @@
 # 双工位错料抽检
 
-新工程独立检验 `cedfa971` 的[同宽接线检查](../../../../docs/stage-92-wiring.md)。先固定[端点合同](wiring.json)、[两张工单的输入与预期](samples.json)和下列改动，再写电路。工程只用普通 XDL，不引入新语义。
+新工程独立检验 `cedfa971` 的[同宽接线检查](../../../../docs/stage-92-wiring.md)。先固定[端点合同](wiring.json)、[两张工单的输入与预期](samples.json)和下列改动，再写电路。工程只用普通 Xumi，不引入新语义。
 
 每个工位的 4 位来料编码 `code` 和工单编码 `target` 均可为 0～15。上升沿按以下顺序处理：
 
@@ -23,16 +23,16 @@
 从仓库根用默认 release 与 Python 3.10+ 复测。第一条 Python 命令只检查当前接线，第二条还会在临时目录逐项编辑、运行解释器和恢复，向标准输出写入 JSON。
 
 ```sh
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 d=experiments/stage93/boundary/fresh
-python3 -m xdl_tools wiring check "$d/wiring.json" "$d/inspection.xdl" \
-  --library-root "$d/lib" --compiler target/release/xdl
-python3 -m experiments.stage93.boundary.fresh --compiler target/release/xdl
+python3 -m xumi_tools wiring check "$d/wiring.json" "$d/inspection.xum" \
+  --library-root "$d/lib" --compiler target/release/xumi
+python3 -m experiments.stage93.boundary.fresh --compiler target/release/xumi
 ```
 
-[首次登记](README.md#预登记的改动)于 `4141d4d0`。首稿把局部结清条件命名为 `east_ack`、`west_ack`，与方向接口的展开引脚冲突，首错为 `inspection.xdl:12:13 E_DUP`。在[顶层](inspection.xdl)及合同改名为 `clear_east`、`clear_west` 后通过。重放保留了原始失败。
+[首次登记](README.md#预登记的改动)于 `4141d4d0`。首稿把局部结清条件命名为 `east_ack`、`west_ack`，与方向接口的展开引脚冲突，首错为 `inspection.xdl:12:13 E_DUP`。在[顶层](inspection.xum)及合同改名为 `clear_east`、`clear_west` 后通过。重放保留了原始失败。
 
-[逐项诊断和首差](../../../../docs/measurements/stage-93/boundary/fresh.json)中，接线成功时记录检查项数，失败时保留诊断文本，临时目录前缀已去除。分单和共单各通过 14 次沿后、13 次沿前检查。顶层 15 个端口、两份[子实例](lib/plant/first_fault.xdl)各 8 个端口，加两个结清条件，共 33 项。首稿和 9 次修改撤回后，完整接线报告与逐拍结果均恢复。
+[逐项诊断和首差](../../../../docs/measurements/stage-93/boundary/fresh.json)中，接线成功时记录检查项数，失败时保留诊断文本，临时目录前缀已去除。分单和共单各通过 14 次沿后、13 次沿前检查。顶层 15 个端口、两份[子实例](lib/plant/first_fault.xum)各 8 个端口，加两个结清条件，共 33 项。首稿和 9 次修改撤回后，完整接线报告与逐拍结果均恢复。
 
 | 修改 | 接线结果与顶层表达式位置 | 解释器首差，均为沿后，预期 → 实际 |
 | --- | --- | --- |

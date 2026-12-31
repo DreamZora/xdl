@@ -21,8 +21,8 @@ PACKAGE = """schema=1
 name="local"
 version="1.0.0"
 [files]
-index="logic.xdl"
-body="Flip.xdl"
+index="logic.xum"
+body="Flip.xum"
 [libraries]
 logic="index"
 """
@@ -46,8 +46,8 @@ def setup(work):
     for where in ("first/local", "other/local", "extension"):
         folder = work/where
         folder.mkdir(parents=True)
-        (folder/"logic.xdl").write_text('library Logic { export Flip from "Flip.xdl" }')
-        (folder/"Flip.xdl").write_text("module Flip(in d: bit, out y: bit) { drive y = !d }")
+        (folder/"logic.xum").write_text('library Logic { export Flip from "Flip.xum" }')
+        (folder/"Flip.xum").write_text("module Flip(in d: bit, out y: bit) { drive y = !d }")
     (work/"extension/package.toml").write_text(PACKAGE)
     (work/"pair.jsonl").write_text('{"inputs":{"a":1,"b":0}}\n')
     (work/"flip.jsonl").write_text('{"inputs":{"d":1},"expect":{"y":0}}\n')
@@ -56,8 +56,8 @@ def setup(work):
 
 def requests(work):
     def case(name, text, **kwargs):
-        (work/"Design.xdl").write_text(text)
-        return name, dict(version=1, top="Design.xdl", emit=list(FULL), **kwargs)
+        (work/"Design.xum").write_text(text)
+        return name, dict(version=1, top="Design.xum", emit=list(FULL), **kwargs)
 
     yield case("native", NATIVE, sim="short.jsonl")
     yield case("native-repeat", NATIVE, sim="short.jsonl")
@@ -81,8 +81,8 @@ def requests(work):
     yield case("cross", EVENT.replace("accept link(ready_out)", "accept link(valid_in)"))
     yield case("domains-restore", EVENT)
     for name, edge in (("timing", "rising"), ("edge", "falling"), ("timing-restore", "rising")):
-        (work/"board.xdlt").write_text(TIMING.replace("rising", edge))
-        yield case(name, COUNTER, timing=["board.xdlt"])
+        (work/"board.xumt").write_text(TIMING.replace("rising", edge))
+        yield case(name, COUNTER, timing=["board.xumt"])
     yield case("root", IMPORT, library_roots=["first"], sim="flip.jsonl")
     yield case("loop", IMPORT.replace("d=d", "d=core.y"), library_roots=["first"])
     yield case("implicit", IMPORT)
@@ -94,7 +94,7 @@ def requests(work):
     yield name, req
     pinned = dict(req, extension_lock="pinned.json")
     yield "locked", pinned
-    body = work/"extension/Flip.xdl"
+    body = work/"extension/Flip.xum"
     original = body.read_text()
     body.write_text(original + "\n")
     yield "stale", pinned
@@ -112,12 +112,17 @@ BAD = {
     "implicit": ("E_IMPORT", 1, 8, 19), "duplicate": ("E_LIBRARY", 1, 8, 19),
     "reversed": ("E_LIBRARY", 1, 8, 19), "stale": ("E_LOCK", 1, 1, 1),
 }
-FILES = {"edge": "board.xdlt", "stale": "pinned.json"}
+FILES = {"edge": "board.xumt", "stale": "pinned.json"}
 
 
-def reject(name, diagnostic):
+def reject(name, diagnostic, *, historical=False):
     code, line, start, end = BAD[name]
-    expected = dict(file=FILES.get(name, "Design.xdl"), line=line, column=start, end_column=end)
+    # The sealed 71b reports record the original source and timing filenames.
+    if historical:
+        file = {"edge": "board.xdlt", "stale": "pinned.json"}.get(name, "Design.xdl")
+    else:
+        file = FILES.get(name, "Design.xum")
+    expected = dict(file=file, line=line, column=start, end_column=end)
     require(diagnostic["code"] == code and diagnostic["primary"] == expected, (name, diagnostic))
     return dict(code=code, primary=expected, diagnostic=fingerprint(diagnostic))
 
@@ -196,7 +201,7 @@ def step(work, name, request, reply):
     # file names after all original metadata, bytes and hot/cold replies match.
     if "extension-lock" in artifacts:
         canonical = json.dumps(artifacts)
-        for leaf in ("logic.xdl", "Flip.xdl"):
+        for leaf in ("logic.xum", "Flip.xum"):
             path = str(work/"extension"/leaf)
             require(path in artifacts["map"]["sources"], "missing extension source")
             canonical = canonical.replace(json.dumps(path), json.dumps(f"$ROOT/extension/{leaf}"))

@@ -50,8 +50,8 @@ class TimingScale(unittest.TestCase):
         conflict = deep["diagnostics"]["all"]
         self.assertEqual(conflict["instance"], deep["inputs"]["fault"])
         self.assertEqual(conflict["code"], "E_TIMING_CONFLICT")
-        self.assertEqual(conflict["primary"]["file"], "last.xdlt")
-        self.assertEqual(conflict["secondary"]["file"], "clock.xdlt")
+        self.assertEqual(conflict["primary"]["file"], "last.xumt")
+        self.assertEqual(conflict["secondary"]["file"], "clock.xumt")
         guard = n4b["diagnostics"]
         self.assertEqual(guard["base"], guard["repeat"])
         self.assertEqual(guard["candidate"]["primary"], guard["base"]["primary"])

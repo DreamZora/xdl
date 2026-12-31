@@ -31,7 +31,7 @@ def names(exe, out):
     with (out/"names.log").open("wb") as stream:
         status = run([sys.executable, "-m", "unittest", "-v", "experiments.syntax.test_bench_names"],
                      cwd=ROOT, stdout=stream, stderr=stream, timeout=420,
-                     env=dict(os.environ, XDL_COMPILER=str(exe)))
+                     env=dict(os.environ, XUMI_COMPILER=str(exe)))
     log = (out/"names.log").read_text()
     require(status.returncode == 0 and "skipped" not in log and "test_original_fft_ports" in log
             and "Ran 5 tests" in log and log.strip().endswith("OK"), "incomplete F21 replay")
@@ -102,9 +102,9 @@ def check_reset_map(work, exe, name, current, expected):
     fresh = sources(work, cmd, design)
     require(fresh["netmap_sha256"] == current, f"{name}: regenerated another netmap")
     mapping = json.loads((work/"map.json").read_bytes())
-    pins = [("Producer", "xdl$tx$reset"), ("Consumer", "xdl$rx$reset")]
+    pins = [("Producer", "xumi$tx$reset"), ("Consumer", "xumi$rx$reset")]
     if design == RELAY:
-        pins.extend([("AsyncFifo$W$8$D$4", "xdl$src$reset"), ("AsyncFifo$W$8$D$4", "xdl$dst$reset")])
+        pins.extend([("AsyncFifo$W$8$D$4", "xumi$src$reset"), ("AsyncFifo$W$8$D$4", "xumi$dst$reset")])
     for unit, signal in pins:
         module = mapping["definitions"][unit]
         port = module["signals"][signal]

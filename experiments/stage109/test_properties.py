@@ -1,8 +1,8 @@
 import unittest
 
-from xdl_tools.properties import Response
-from xdl_tools.verify.formal import Unknown, proved
-from xdl_tools.verify.trials import Frame
+from xumi_tools.properties import Response
+from xumi_tools.verify.formal import Unknown, proved
+from xumi_tools.verify.trials import Frame
 
 
 def evaluate(*events):

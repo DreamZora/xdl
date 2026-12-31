@@ -67,7 +67,7 @@ def rows(blue):
 
 def export(work, cmd, mode, *params):
     path = work / mode
-    args = [*cmd, "export", "digest.xdl", "--format", "sv", "--out", mode,
+    args = [*cmd, "export", "digest.xum", "--format", "sv", "--out", mode,
             "--example", "tb.sv", *params]
     manifest = json.loads(call(work, *args))
     call(work, *args, "--check")
@@ -82,17 +82,17 @@ def export(work, cmd, mode, *params):
 
 def produce(work, exe, engine, cases):
     work.mkdir()
-    for name in ("digest.xdl", "tb.sv"):
+    for name in ("digest.xum", "tb.sv"):
         copyfile(HERE / name, work / name)
-    cmd = [*isolate(exe, work), "/xdl"]
-    err = call(work, *cmd, "digest.xdl", "-P", "PARITY=2", "--emit", "sv", fails=True)
+    cmd = [*isolate(exe, work), "/xumi"]
+    err = call(work, *cmd, "digest.xum", "-P", "PARITY=2", "--emit", "sv", fails=True)
     require("E_PARAM: expected bool for PARITY, got 2" in err, err)
     packages = {"parametric": export(work, cmd, "parametric", "--parametric")}
     concrete = {}
     for case in cases:
         params = ["-P", "PARITY=" + str(case.params["PARITY"]).lower()]
         packages[case.name] = export(work, cmd, case.name, *params)
-        dut = [*cmd, "digest.xdl", *params]
+        dut = [*cmd, "digest.xum", *params]
         (work / "rows.jsonl").write_text("".join(json.dumps(row) + "\n" for row in case.rows))
         trace = call(work, *dut, "--engine", engine, "--sim", "rows.jsonl")
         observations = list(map(json.loads, trace.splitlines()))
@@ -142,7 +142,7 @@ def check(x: Path, jit: Path) -> dict:
         require(produce(work / "orc", jit, "orc", cases) == baseline, "different hardware")
         packages, concrete = baseline
         iv, ys = reject(work / "bad", packages["parametric"], "digest", {"PARITY": 2})
-        require(iv == ys and iv.startswith("XDL_INVALID_PARAMETER_"), (iv, ys))
+        require(iv == ys and iv.startswith("XUMI_INVALID_PARAMETER_"), (iv, ys))
         report = dict(rejected=dict(PARITY=2, native="E_PARAM", icarus=iv, yosys=ys))
         for case in cases:
             name = case.name

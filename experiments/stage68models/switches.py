@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 import re
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from .sources import SPEC
 
 

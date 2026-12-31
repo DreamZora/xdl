@@ -1,4 +1,6 @@
-# XDL 技能对照：一次交付正确电路的成本
+# Xumi 技能对照：一次交付正确电路的成本
+
+这轮测量使用改名前的 XDL。严格复现请检出 `7eaade15` 和下文指定的程序、技能修订。当前 Xumi 运行使用 `.xum` 题包，冻结技能仍按固定修订读取；原始答卷及计时从 `7eaade15` 载入，答卷只在硬件复验的临时目录内重命名。新技能见 [Xumi 入口](../../.agents/skills/xumi/SKILL.md)。
 
 ## 冻结前登记
 
@@ -56,7 +58,7 @@ python3 -B -m experiments.skill_edits.hardware "$jit" --report "$w/hardware.json
 
 ## 从已封存的作答复算
 
-[结果与取舍](../../docs/xdl-skill-edits.md)。初轮的 [answers](answers/) 和定向的 [followup](followup/) 分开保存。每个编号的子目录按提交次数存放该题所有允许修改的文件。其余文件取自原工程及该题的 `start/`。使用新的输出目录复算，避免修改已有记录：
+[结果与取舍](../../docs/xumi-skill-edits.md)。初轮的 [answers](answers/) 和定向的 [followup](followup/) 分开保存。每个编号的子目录按提交次数存放该题所有允许修改的文件。其余文件取自原工程及该题的 `start/`。使用新的输出目录复算，避免修改已有记录：
 
 ```sh
 out=$(mktemp -d)

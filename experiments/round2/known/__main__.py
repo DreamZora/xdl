@@ -92,7 +92,7 @@ def summary(report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--quick", action="store_true")
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--json", type=Path)
     output.add_argument("--summary", type=Path)

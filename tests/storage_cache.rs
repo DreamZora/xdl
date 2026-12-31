@@ -3,7 +3,7 @@
 use num_bigint::BigUint;
 use std::collections::BTreeMap;
 use std::sync::Arc;
-use xdl::project::{Build, Project};
+use xumi::project::{Build, Project};
 
 type Files = BTreeMap<String, String>;
 
@@ -51,7 +51,7 @@ fn images() -> Files {
     ])
 }
 
-fn build(project: &mut Project, files: &Files, images: &Files) -> xdl::Result<Build> {
+fn build(project: &mut Project, files: &Files, images: &Files) -> xumi::Result<Build> {
     project.build_with_images(files, "top", &Default::default(), &[], images)
 }
 

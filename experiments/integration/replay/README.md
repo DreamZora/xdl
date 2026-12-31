@@ -24,10 +24,10 @@ python3 -m unittest discover -s experiments/integration/replay -t .
 ```sh
 work=target/replay-repeat
 mkdir "$work"
-set -- "$work" --programs target/p83build/one/dist/kit/xdl \
-    target/integration/A/target/x86_64-unknown-linux-gnu/release/xdl \
-    target/integration/B/target/x86_64-unknown-linux-gnu/release/xdl \
-    target/p83build/one/jit/release/xdl
+set -- "$work" --programs target/p83build/one/dist/kit/xumi \
+    target/integration/A/target/x86_64-unknown-linux-gnu/release/xumi \
+    target/integration/B/target/x86_64-unknown-linux-gnu/release/xumi \
+    target/p83build/one/jit/release/xumi
 python3 -m experiments.integration.replay "$@" --controls
 python3 -m experiments.integration.replay.report "$work" --controls
 ```
@@ -54,10 +54,10 @@ python3 -m experiments.integration.replay.diagnose --production
 ```sh
 work=target/production-replay-repeat
 mkdir "$work"
-set -- "$work" --production --programs target/p83build/one/dist/kit/xdl \
-    target/production/A/target/x86_64-unknown-linux-gnu/release/xdl \
-    target/production/B/target/x86_64-unknown-linux-gnu/release/xdl \
-    target/p83build/one/jit/release/xdl
+set -- "$work" --production --programs target/p83build/one/dist/kit/xumi \
+    target/production/A/target/x86_64-unknown-linux-gnu/release/xumi \
+    target/production/B/target/x86_64-unknown-linux-gnu/release/xumi \
+    target/p83build/one/jit/release/xumi
 python3 -m experiments.integration.replay "$@" --controls
 python3 -m experiments.integration.replay.report "$work" --production --controls
 # 确认控制通过且符合采集前登记的窗口条件后执行

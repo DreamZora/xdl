@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 import subprocess
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest, encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import digest, encoded
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]

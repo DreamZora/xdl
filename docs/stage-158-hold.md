@@ -6,9 +6,9 @@
 
 ### 第三轮：按已接受的样本推导相邻差
 
-[登记](../experiments/through165/README.md) `becf9812`，独立工程与判据 `50861740`、`facce258`，候选 `1f646f1b`。在[交错版](../experiments/stage158hold/order/interleaved/sensor.xdl)中，`next last` 之后才实例化差值器并计算峰值，输出读数后再用静态循环计算奇校验。其余参数全部沿用正整数，不借用参数候选。
+[登记](../experiments/through165/README.md) `becf9812`，独立工程与判据 `50861740`、`facce258`，候选 `1f646f1b`。在[交错版](../experiments/stage158hold/order/interleaved/sensor.xum)中，`next last` 之后才实例化差值器并计算峰值，输出读数后再用静态循环计算奇校验。其余参数全部沿用正整数，不借用参数候选。
 
-```xdl
+```xumi
 next last = clear ? 0 : take ? sample : last
 inst measure = separation[W = W](observation = sample, reference = last)
 ```
@@ -25,7 +25,7 @@ inst measure = separation[W = W](observation = sample, reference = last)
 
 ## 参数类型：零级旁路不必写成一级
 
-[第二个独立工程](../experiments/stage158hold/params/README.md)按采样接受顺序保存两路测量历史。原编码用正整数减一表示延时，用 1、2 分别表示关闭和打开差分，且要手写取值限制。[候选](../experiments/stage158hold/params/typed/trail.xdl)用 `W: pos` 表示样本位宽、`N: nat` 表示延时级数、`DELTA: bool` 决定是否展开差分支路。程序冻结于 `f3853e8d`，题面、历史参考与显式基线分别在 `c4ae1bcf`、`1df1faa7` 封存，模块体仍按原语句顺序编写。
+[第二个独立工程](../experiments/stage158hold/params/README.md)按采样接受顺序保存两路测量历史。原编码用正整数减一表示延时，用 1、2 分别表示关闭和打开差分，且要手写取值限制。[候选](../experiments/stage158hold/params/typed/trail.xum)用 `W: pos` 表示样本位宽、`N: nat` 表示延时级数、`DELTA: bool` 决定是否展开差分支路。程序冻结于 `f3853e8d`，题面、历史参考与显式基线分别在 `c4ae1bcf`、`1df1faa7` 封存，模块体仍按原语句顺序编写。
 
 ### 第三轮：区分零次展开和零位宽
 
@@ -42,7 +42,7 @@ inst measure = separation[W = W](observation = sample, reference = last)
 | 正整数编码 | 6,208 B | 11.702 秒 | 11.711 秒 | 八档均过 |
 | 显式类型 | 6,092 B | 10.362 秒 | 10.371 秒 | 八档均过 |
 
-[两份独立首稿](../experiments/stage158hold/params/answers/attempts.json)在 `10bd92f8` 留存。两者都无修正和补读。在[工程矩阵](../experiments/stage158hold/params/xdl.toml)中，默认两路直通共 0 个寄存器；校准配置主轨 5 位、三级延时，参考轨 7 位、另加两级及差分，共 `5×3 + 7×(3+2+1) = 57` 个寄存器位。两档均与实际综合计数一致。
+[两份独立首稿](../experiments/stage158hold/params/answers/attempts.json)在 `10bd92f8` 留存。两者都无修正和补读。在[工程矩阵](../experiments/stage158hold/params/xumi.toml)中，默认两路直通共 0 个寄存器；校准配置主轨 5 位、三级延时，参考轨 7 位、另加两级及差分，共 `5×3 + 7×(3+2+1) = 57` 个寄存器位。两档均与实际综合计数一致。
 
 每组原工程 7 档、首稿 8 档，每档 193 拍，解释器和 ORC 分别按预期验收。两种写法共 240 次硬件回放，四种输出在综合前后均通过；同配置各路径的触发器、组合单元和最长组合级数与旧程序的显式实现相同。**建议保留按类型传参**：不再人工约定开关编号，消除了延时偏移计算中的重复减一，也不需要新增运行期状态。
 

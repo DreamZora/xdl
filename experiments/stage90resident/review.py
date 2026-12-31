@@ -6,7 +6,7 @@ from math import ceil
 from pathlib import Path
 from statistics import median
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..editor.test_server import span
 from ..stage86accept import HOLDOUT
 from ..stage90reuse import CPU, INPUTS, LEAF, PROGRAM, ROUNDS, WORKSPACE, starts, tree

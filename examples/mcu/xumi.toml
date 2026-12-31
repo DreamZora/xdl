@@ -1,0 +1,51 @@
+version = 1
+top = "ApbGpio"
+source = "ApbGpio.xum"
+tests = { masked_write = "gpio.jsonl" }
+
+[[config]]
+name = "gpio"
+
+[[config]]
+name = "bridge"
+top = "AxiApb"
+source = "AxiApb.xum"
+libs = ["../interconnect/AxiInbox.xum"]
+tests = { backpressure = "bridge.jsonl" }
+
+[[config]]
+name = "pwm"
+top = "ApbPwm"
+source = "ApbPwm.xum"
+tests = { duty = "pwm.jsonl" }
+
+[[config]]
+name = "timer"
+top = "ApbTimer"
+source = "ApbTimer.xum"
+tests = { expiry = "timer.jsonl" }
+
+[[config]]
+name = "watchdog"
+top = "ApbWatchdog"
+source = "ApbWatchdog.xum"
+tests = { feed = "watchdog.jsonl" }
+
+[[config]]
+name = "uart"
+top = "ApbUart"
+source = "ApbUart.xum"
+libs = ["../uart/UartTx.xum", "../fifo2/next.xum"]
+tests = { duplex = "uart.jsonl" }
+
+[[config]]
+name = "spi"
+top = "ApbSpi"
+source = "ApbSpi.xum"
+tests = { exchange = "spi.jsonl" }
+
+[[config]]
+name = "i2c"
+top = "ApbI2c"
+source = "ApbI2c.xum"
+tests = { stretch = "i2c.jsonl" }

@@ -28,8 +28,8 @@ def deny(call, reason):
 
 
 def diagnostics(work):
-    typed = files_for("typed", 4, False)["Strip.xdl"]
-    suffix = files_for("suffix", 4, False)["Strip.xdl"]
+    typed = files_for("typed", 4, False)["Strip.xum"]
+    suffix = files_for("suffix", 4, False)["Strip.xum"]
     context = STRIP.replace("? zero : 2", "? 0 : 2")
     report = {}
     for name, binary, source, width, code, token in (
@@ -43,8 +43,8 @@ def diagnostics(work):
         ("reserved_step", "current", STRIP.replace("advance_in", "step"), 4, "E_NAME", "step"),
         ("reserved_pos", "current", STRIP.replace("phase_q", "pos"), 4, "E_NAME", "pos"),
     ):
-        (work / "input.xdl").write_text(source)
-        p = invoke(work, [executable(binary), "input.xdl", "-P", f"W={width}", "--emit", "ir"])
+        (work / "input.xum").write_text(source)
+        p = invoke(work, [executable(binary), "input.xum", "-P", f"W={width}", "--emit", "ir"])
         d = rejection(p, source)
         require(d["code"] == code and d["token"] == token, f"{name}: {d}")
         report[name] = d | dict(advice=advice(d))
@@ -109,7 +109,7 @@ def assessment(matrix, quick):
                 continue
             info["nonleaf"] = deny(lambda: check_scope(report, "ScaleLog", "ScaleLog", on), "only leaf")
             info["wrong_child"] = deny(lambda: check_scope(report, "ScaleLog.pipe", "ScaleLog", on), "stale")
-            changed = files | {"Strip.xdl": "// one new line\n" + STRIP}
+            changed = files | {"Strip.xum": "// one new line\n" + STRIP}
             edited = snapshot(work, changed)
             _, live = collect(edited, changed, {}, params)
             info["stale_inputs"] = deny(lambda: collect(art, changed, {}, params), "stale")

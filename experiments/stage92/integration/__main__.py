@@ -7,7 +7,7 @@ from shutil import copyfile, copytree
 from tempfile import TemporaryDirectory
 
 from experiments.evidence_output import new_report, save_report
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from . import HERE, ROOT, BASE, POINTS
 from .check import (BOUNDARIES, DELAY, FROZEN, LIBRARY, MASK, OPTIMIZED, STATE_LIMIT, adopted,
                     checkout, engines, entrypoints, equal, lock_upgrade, manifest, prepare,
@@ -50,7 +50,7 @@ def compare(archive, report, ids, alternate=None):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--compiler', type=Path, default=ROOT / 'target/release/xdl')
+    cli.add_argument('--compiler', type=Path, default=ROOT / 'target/release/xumi')
     cli.add_argument('--jit', type=Path, default=ROOT / 'target/stage92/finalorc/release/xdl')
     cli.add_argument('--library-root', type=Path, help='run the selected implementation from this root')
     cli.add_argument('--mask-only', action='store_true', help='check the intermediate mask with the original delay')
@@ -76,7 +76,7 @@ def main():
         else:
             base, candidate = checkout(work, LIBRARY)
         requests = prepare(work)
-        report = dict(baseline=BASE, candidate=FROZEN, caller=digest(HERE / 'Blend.xdl'),
+        report = dict(baseline=BASE, candidate=FROZEN, caller=digest(HERE / 'Blend.xum'),
                       imports=entrypoints(work, normal), migration=lock_upgrade(work, normal, base, candidate),
                       engines=engines(work, normal, jit, requests, points))
         equal(entrypoints(work, jit), report['imports'], 'JIT source loading')

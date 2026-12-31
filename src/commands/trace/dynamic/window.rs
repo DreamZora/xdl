@@ -6,8 +6,8 @@ use num_bigint::BigUint;
 use num_traits::One;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
-use xdl::ir::{Design, Domain, Edge, Role};
-use xdl::sim::{memory::Bits, ClockAction, SamplingClock, SimulationPlan, Snapshot};
+use xumi::ir::{Design, Domain, Edge, Role};
+use xumi::sim::{memory::Bits, ClockAction, SamplingClock, SimulationPlan, Snapshot};
 
 pub(super) type Word = Bits<BigUint>;
 
@@ -50,7 +50,7 @@ pub(super) struct Window<'a> {
     frames: Vec<Frame>,
 }
 
-pub(super) fn error(e: xdl::Error) -> String {
+pub(super) fn error(e: xumi::Error) -> String {
     format!(
         "{}:{}:{}: {}: {}",
         e.source.as_deref().unwrap_or("design"),
@@ -88,7 +88,7 @@ impl<'a> Window<'a> {
             .map(|(i, s)| (s.name.as_str(), i))
             .collect();
         let mut frames = Vec::new();
-        let bad = |n: usize, e: xdl::Error| format!("row {n}: {}", error(e));
+        let bad = |n: usize, e: xumi::Error| format!("row {n}: {}", error(e));
         let rows = text.lines().take(end).zip(1..);
         if events {
             let mut sim = plan.event_interpreter().map_err(error)?;
@@ -102,7 +102,7 @@ impl<'a> Window<'a> {
                 }
             }
             for m in &design.memories {
-                if m.write.is_some() || m.read.mode != xdl::ir::ReadMode::Now {
+                if m.write.is_some() || m.read.mode != xumi::ir::ReadMode::Now {
                     clocks.entry(&m.domain).or_default();
                     clocks.entry(&m.read.domain).or_default();
                 }

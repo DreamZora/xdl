@@ -52,7 +52,7 @@ def verify_bindings(case, bindings):
 
 
 def verify_locations(case, bindings):
-    files = {"Pair.xdl": case.top, "Lane.xdl": case.lane, "Counter.xdl": case.leaf}
+    files = {"Pair.xum": case.top, "Lane.xum": case.lane, "Counter.xum": case.leaf}
 
     def token(file, at):
         row = files[file].splitlines()[at["line"] - 1]
@@ -61,8 +61,8 @@ def verify_locations(case, bindings):
     for b in bindings:
         path = b["instance"]
         name = path.rsplit(".", 1)[-1]
-        parent, child = (("Lane.xdl", "Counter.xdl") if name == "counter"
-                         else ("Pair.xdl", "Lane.xdl"))
+        parent, child = (("Lane.xum", "Counter.xum") if name == "counter"
+                         else ("Pair.xum", "Lane.xum"))
         call = b["call"]
         equal((call["file"], b["file"]), (parent, child), f"{path} source files")
         equal(token(parent, call), name, f"{path} instance token")
@@ -74,7 +74,7 @@ def verify_locations(case, bindings):
 
 def verify_report(case, text):
     report = json.loads(text, object_pairs_hook=_unique_object)
-    fields = dict(format="xdl-timing-v1", module="Pair", instance="Pair",
+    fields = dict(format="xumi-timing-v1", module="Pair", instance="Pair",
                   parameters={"W": case.width}, scenario="default", level="L0",
                   sta="not_run", exceptions=[], clock_relations="unverified",
                   unconstrained_clocks=[])
@@ -106,8 +106,8 @@ def verify_hardware(work, command):
     for board in (None, BOARD, SKEWED):
         options = []
         if board is not None:
-            (work / "Pair.xdlt").write_text(board)
-            options.extend(["--timing", "Pair.xdlt"])
+            (work / "Pair.xumt").write_text(board)
+            options.extend(["--timing", "Pair.xumt"])
         artifacts = {t: success(invoke(work, command, *options, "--emit", t))
                      for t in ("ir", "sv", "v")}
         check_hierarchy(json.loads(artifacts["ir"])["definitions"], hierarchy(8))
@@ -126,12 +126,12 @@ def verify_hardware(work, command):
 
 
 def exercise(work, binary, case):
-    files = {"Pair.xdl": case.top, "Lane.xdl": case.lane, "Counter.xdl": case.leaf}
-    constraints = {"Pair.xdlt": case.board} if case.board else {}
+    files = {"Pair.xum": case.top, "Lane.xum": case.lane, "Counter.xum": case.leaf}
+    constraints = {"Pair.xumt": case.board} if case.board else {}
     constraints.update(case.extras)
     for filename, text in (files | constraints).items():
         (work / filename).write_text(text)
-    command = [binary, "Pair.xdl", "--lib", "Lane.xdl", "--lib", "Counter.xdl"]
+    command = [binary, "Pair.xum", "--lib", "Lane.xum", "--lib", "Counter.xum"]
     if case.width != 8:
         command.extend(["-P", f"W={case.width}"])
     options = board_args(constraints)

@@ -43,12 +43,12 @@ class Design:
         leaf = EXAMPLES / "storage"
         folder = EXAMPLES / "stage8c"
         if self.top == "EventBridge":
-            return [leaf / "event.xdl"]
+            return [leaf / "event.xum"]
         if self.top == "AsyncFifo":
-            return [leaf / "async_fifo.xdl"]
-        files = [folder / f"{name}.xdl" for name in (self.top, "Producer", "Consumer")]
+            return [leaf / "async_fifo.xum"]
+        files = [folder / f"{name}.xum" for name in (self.top, "Producer", "Consumer")]
         if self.top == "Relay":
-            files.append(leaf / "async_fifo.xdl")
+            files.append(leaf / "async_fifo.xum")
         return files
 
     @property

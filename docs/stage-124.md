@@ -1,13 +1,13 @@
 # 第 124 阶段：在保存前定位硬件变化
 
-**先固定当前可编译的设计，再问这次修改改变了哪些实例。** [编辑器服务](../experiments/stage124/README.md)增加两个可选 LSP 请求。普通的诊断和导航不要求先固定基线。只比较磁盘上的两个工程时，直接用 [`xdl diff`](stage-113.md)，不需要编辑器或 Python。
+**先固定当前可编译的设计，再问这次修改改变了哪些实例。** [编辑器服务](../experiments/stage124/README.md)增加两个可选 LSP 请求。普通的诊断和导航不要求先固定基线。只比较磁盘上的两个工程时，直接用 [`xumi diff`](stage-113.md)，不需要编辑器或 Python。
 
 ## 在编辑器里看例化后的代价
 
-在[读数工程](../experiments/stage124/ports/readout.xdl)中，两个采样实例共用 [sample_stage](../experiments/stage124/ports/sample_stage.xdl)。清单把默认 3 位改为 7 位。用 `--compiler-session persistent` 启动编辑器，只打开这个叶文件。
+在[读数工程](../experiments/stage124/ports/readout.xum)中，两个采样实例共用 [sample_stage](../experiments/stage124/ports/sample_stage.xum)。清单把默认 3 位改为 7 位。用 `--compiler-session persistent` 启动编辑器，只打开这个叶文件。
 
-1. 以当前文件 URI 和版本发送 `xdl/hardwareBaseline`，保留返回的令牌。原设计每路一个 7 位寄存器。
-2. 在叶模块的 `sample` 后再插一级 `delayed`，用后者驱动 `q`。发送普通的增量或全文修改通知，再用新版本和令牌请求 `xdl/hardwareDiff`。收到的变化同时指向 `readout.a.delayed`、`readout.b.delayed` 和叶文件第 4 行第 13 列。虽然只改一个文件，两处状态都变了。
+1. 以当前文件 URI 和版本发送 `xumi/hardwareBaseline`，保留返回的令牌。原设计每路一个 7 位寄存器。
+2. 在叶模块的 `sample` 后再插一级 `delayed`，用后者驱动 `q`。发送普通的增量或全文修改通知，再用新版本和令牌请求 `xumi/hardwareDiff`。收到的变化同时指向 `readout.a.delayed`、`readout.b.delayed` 和叶文件第 4 行第 13 列。虽然只改一个文件，两处状态都变了。
 3. 数据路径各增加一级，`busy` 仍组合直通。差异里有 `latency` 警告；若 busy 表示**当前输入**是否活动，这个差别是有意的。是否应该一起延迟不能靠名字判定。
 4. 把寄存器输入误改为不存在的 `absent`，编辑器在 `readout.a` 上报 `E_NAME`，关联到顶层调用。此时回复 `status: invalid`，不显示上一次成功的代价。修好后原变化重新出现；撤销插拍后 `changed: false`。
 
@@ -34,4 +34,4 @@
 
 差异请求 `cf2e7c78`，原生命令 `55fd13da`，硬件对照 `79acacd4`，关闭文件修复 `618ed8cc`。在仓库根按[读数工程命令](../experiments/stage124/README.md#从工程根复测)和[保留工程命令](../experiments/stage124/hold/README.md)执行。
 
-合并修订 `70eb797f` 的默认 release（`target/engineering/xdl`）通过七项差异检查和五项新语法 LSP 检查。用同一程序复跑读数、雨量和停车场，两个结果文件均与归档逐字节一致。重放已有答案不增加独立作答次数。
+合并修订 `70eb797f` 的默认 release（`target/engineering/xumi`）通过七项差异检查和五项新语法 LSP 检查。用同一程序复跑读数、雨量和停车场，两个结果文件均与归档逐字节一致。重放已有答案不增加独立作答次数。

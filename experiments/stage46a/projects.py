@@ -14,8 +14,8 @@ from .oracle import PARAMS
 
 STD = Path("stdlib/std")
 IMPORT = "import std.queues as Q\n\n"
-BIND = ["--library", "std.queues=stdlib/std/queues.xdl"]
-FILES = [STD / f"{x}.xdl" for x in ("queues", *PARAMS)]
+BIND = ["--library", "std.queues=stdlib/std/queues.xum"]
+FILES = [STD / f"{x}.xum" for x in ("queues", *PARAMS)]
 FAULTS = {
     "XSyncFifo": ("read_new", "read_old", (2, "after", "data_out", 1, None)),
     "XSkid": ("capture ? data_in", "capture ? 0", (2, "after", "data_out", 1, 0)),
@@ -53,26 +53,26 @@ def project(work, binary, case, variant):
         children["unit"] = definition("queues", case.name, **case.params)
         case = replace(case, name="Probe")
     elif case.name == "SampleTap":
-        text = (ROOT / "experiments/stage46a/SampleTap.xdl").read_text()
+        text = (ROOT / "experiments/stage46a/SampleTap.xum").read_text()
         children = dict(skid=definition("queues", "XSkid", W=8),
                         pair=definition("queues", "XJoin2", A=8, B=8),
                         queue=definition("queues", "XSyncFifo", W=16, D=3),
                         tap=definition("queues", "XFork2", W=16),
                         delay=definition("queues", "XDelay", W=8, N=2))
     elif case.name == "UartTx":
-        text = (ROOT / "examples/uart/UartTx.xdl").read_text()
+        text = (ROOT / "examples/uart/UartTx.xum").read_text()
         if variant == "base":
-            deps.append(Path("examples/fifo2/next.xdl"))
+            deps.append(Path("examples/fifo2/next.xum"))
             children["queue"] = "Fifo2$W$8"
         else:
             text = IMPORT + edit(text, "Fifo2[W = 8]", "Q.XSyncFifo[W = 8, D = 2]")
             children["queue"] = definition("queues", "XSyncFifo", W=8, D=2)
     elif case.name == "BufferedRle":
-        text = (ROOT / "examples/rle_fifo/BufferedRle.xdl").read_text()
-        deps.append(Path("examples/rle/Rle.xdl"))
+        text = (ROOT / "examples/rle_fifo/BufferedRle.xum").read_text()
+        deps.append(Path("examples/rle/Rle.xum"))
         children["encoder"] = "Rle"
         if variant == "base":
-            deps.append(Path("examples/storage/fifo.xdl"))
+            deps.append(Path("examples/storage/fifo.xum"))
             children["queue"] = "Fifo$W$17$D$3"
         else:
             text = IMPORT + edit(text, "queue = Fifo[", "queue = Q.XSyncFifo[")
@@ -80,7 +80,7 @@ def project(work, binary, case, variant):
     else:
         raise ValueError(case.name)
 
-    top = case.name + ".xdl"
+    top = case.name + ".xum"
     (work / top).write_text(text)
     cmd = [binary, top]
     for path in deps:
@@ -108,7 +108,7 @@ def audit(work, cmd, case, graph, paths):
         if child.startswith("std$"):
             local, *params = child.split("$$")[1].split("$")
             entry = netmap["definitions"][child]
-            require(entry["source"] == str(STD / (local + ".xdl")), child)
+            require(entry["source"] == str(STD / (local + ".xum")), child)
             typed = dict(zip(params[::2], map(int, params[1::2]), strict=True))
             require(entry["parameters"] == typed, f"{child} parameters")
     return sources
@@ -120,14 +120,14 @@ def boundaries(work, binary, tap):
     errors = {"unbound": refusal(work, cmd[:2], "E_IMPORT", "std.queues")}
     for name, options in PARAMS.items():
         for param in options[0]:
-            path = STD / (name + ".xdl")
+            path = STD / (name + ".xum")
             errors[f"{name}.{param}"] = refusal(work, [binary, str(path), "-P", param+"=0"],
                                                  "E_PARAM", "positive "+param)
-        path = work / STD / (name + ".xdl")
+        path = work / STD / (name + ".xum")
         original = path.read_text()
         path.write_text("// moved\n" + original)
         errors[name+".stale"] = refusal(work, [*cmd, "--verify-map", "map.json"],
-                                         "E_STALE_MAP", name+".xdl")
+                                         "E_STALE_MAP", name+".xum")
         path.write_text(original)
         success(invoke(work, cmd, "--verify-map", "map.json"))
     return errors

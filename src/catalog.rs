@@ -5,12 +5,12 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
-use xdl::project::{source_path, valid_library_key, Project};
+use xumi::project::{source_path, valid_library_key, Project};
 
-const HELP: &str = "Usage: xdl catalog list [KEY...]
-       xdl catalog show KEY.MODULE [-P NAME=VALUE] [--type T=WORD] [--image NAME=FILE]
-       xdl catalog check [KEY...] [--image NAME=FILE]
-       xdl catalog select KEY... [--toml DIR]
+const HELP: &str = "Usage: xumi catalog list [KEY...]
+       xumi catalog show KEY.MODULE [-P NAME=VALUE] [--type T=WORD] [--image NAME=FILE]
+       xumi catalog check [KEY...] [--image NAME=FILE]
+       xumi catalog select KEY... [--toml DIR]
 Supply --catalog FILE or --library KEY=FILE (repeatable), or --std --library-root DIR
 for DIR/catalog.toml. With explicit keys, --library-root DIR resolves imports as
 for ordinary builds. Use --json for machine-readable output instead of --toml.
@@ -40,8 +40,8 @@ fn valid_type_argument(name: &str, value: &str) -> bool {
 }
 
 #[cfg(feature = "named-data")]
-fn word(raw: &str) -> Option<xdl::ir::Type> {
-    use xdl::ir::Type;
+fn word(raw: &str) -> Option<xumi::ir::Type> {
+    use xumi::ir::Type;
     if raw == "bit" {
         return Some(Type::Bit);
     }
@@ -290,7 +290,7 @@ impl Request {
                 read_source(path).map_err(|e| failure("E_IO", e))
             },
         )?;
-        let diagnostic = |e: xdl::Error| {
+        let diagnostic = |e: xumi::Error| {
             failure(
                 e.code,
                 format!(
@@ -420,7 +420,7 @@ impl Request {
             if self.member.as_ref().is_some_and(|wanted| wanted != &member) {
                 continue;
             }
-            let diagnostic = |e: xdl::Error| {
+            let diagnostic = |e: xumi::Error| {
                 let file = images::source(&self.args.images, entry.source, &e);
                 failure(
                     "E_SIGNATURE",

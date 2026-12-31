@@ -40,7 +40,7 @@ def measure_all(binary, rows, quick):
             work = Path(stack.enter_context(TemporaryDirectory()))
             spec = adapt.version(source, mode)
             command = measure.project(work, binary, spec)
-            files = {p.name: p.read_text() for p in work.glob("*.xdl")}
+            files = {p.name: p.read_text() for p in work.glob("*.xum")}
             mapping = measure.emit(work, command, "netmap")
             if mapping["sources"] != {k: measure.checksum(v) for k, v in files.items()}:
                 raise ValueError("stale source map")

@@ -8,8 +8,8 @@ from pathlib import Path
 from ..stage5.runner import edit
 
 EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
-TOP = EXAMPLES / "uart" / "UartTx.xdl"
-FIFO = EXAMPLES / "fifo2" / "next.xdl"
+TOP = EXAMPLES / "uart" / "UartTx.xum"
+FIFO = EXAMPLES / "fifo2" / "next.xum"
 DIVISORS = (3, 8)
 DIGEST = "93d9403400f1f298d735eded371054140d72e542c129244c41efe626c1c20a1c"
 WORDS = (0x00, 0xff, 0x55, 0xa3)

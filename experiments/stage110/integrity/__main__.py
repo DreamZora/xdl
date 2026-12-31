@@ -12,7 +12,7 @@ from experiments.stage6a.oracle import _samples, vectors_text, verify_trace
 from experiments.stage13.cases import Case
 from experiments.stage78lang import require
 from experiments.stage96.runner import session
-from experiments.stage97.components import FORMATS, compile_xdl
+from experiments.stage97.components import FORMATS, compile_xumi
 from experiments.stage97.additions.routing.__main__ import hardware
 from . import ecc
 
@@ -20,7 +20,7 @@ from . import ecc
 HERE = Path(__file__).resolve().parent
 LIB = HERE / "lib"
 TRIAL = LIB / "trial"
-MAC = HERE.parents[2] / "examples/mac_frames/CrcByte.xdl"
+MAC = HERE.parents[2] / "examples/mac_frames/CrcByte.xum"
 
 
 def reverse(x, width):
@@ -109,9 +109,9 @@ def run(work, case, exe, jit):
     if case.name == "CrcByte":
         top = MAC
     elif case.name in ("link", "fragments", "frame_byte"):
-        top = HERE / (case.name + ".xdl")
+        top = HERE / (case.name + ".xum")
     else:
-        top = TRIAL / (case.name + ".xdl")
+        top = TRIAL / (case.name + ".xum")
     vectors = work / "vectors.jsonl"
     vectors.write_text(vectors_text(case))
     request = dict(version=1, top=str(top), library_roots=[str(LIB)], params=case.params,
@@ -133,10 +133,10 @@ def run(work, case, exe, jit):
         for name, value in case.params.items():
             cmd.extend(("-P", f"{name}={value}"))
         if case.inputs.get("data_in", 0) > 128:
-            compile_xdl(work, *cmd, error="E_TARGET: LLVM ORC supports values up to 128 bits")
+            compile_xumi(work, *cmd, error="E_TARGET: LLVM ORC supports values up to 128 bits")
             result["orc"] = "E_TARGET"
         else:
-            trace = compile_xdl(work, *cmd).splitlines()
+            trace = compile_xumi(work, *cmd).splitlines()
             count = len(case.vectors)
             require(json.loads(trace.pop()) == dict(status="ok", engine="orc", samples=count,
                                                      checked=count), case.key)
@@ -158,10 +158,10 @@ def main():
     results = {}
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        compile_xdl(work, exe, TRIAL / "parity.xdl", "-P", "W=0", error="E_PARAM: expected positive W")
-        compile_xdl(work, exe, TRIAL / "crc_chunk.xdl", "-P", "ORDER=3",
+        compile_xumi(work, exe, TRIAL / "parity.xum", "-P", "W=0", error="E_PARAM: expected positive W")
+        compile_xumi(work, exe, TRIAL / "crc_chunk.xum", "-P", "ORDER=3",
                     error="E_CONSTRAINT: ORDER <= 2")
-        compile_xdl(work, exe, HERE / "frame_byte.xdl", error="E_IMPORT: unbound library trial.integrity")
+        compile_xumi(work, exe, HERE / "frame_byte.xum", error="E_IMPORT: unbound library trial.integrity")
         for case in examples():
             results[case.key] = run(work, case, exe, args.jit and args.jit.resolve())
     print(json.dumps(results, indent=2))

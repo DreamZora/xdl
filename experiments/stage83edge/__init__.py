@@ -4,7 +4,7 @@ from pathlib import Path
 
 from experiments.evidence import read_bytes
 from experiments.stage79c.edge import DUP, INVALID, STALE
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 
 HERE = Path(__file__).resolve().parent
 BASELINE = "4fdcee75599d9a490d314efa6630b1bf31dd89eb44b84ae62788509a8b4250d5"

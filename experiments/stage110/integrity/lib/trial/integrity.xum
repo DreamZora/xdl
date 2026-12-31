@@ -1,0 +1,6 @@
+library integrity {
+    export parity from "parity.xum"
+    export crc_chunk from "crc_chunk.xum"
+    export secded_encode from "secded_encode.xum"
+    export secded_decode from "secded_decode.xum"
+}

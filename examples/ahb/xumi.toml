@@ -1,0 +1,15 @@
+version = 1
+top = "AhbPair"
+source = "AhbPair.xum"
+libs = ["AhbWord.xum"]
+tests = { overlap = "pair.jsonl" }
+
+[[config]]
+name = "pair"
+
+[[config]]
+name = "bridge"
+top = "AhbBridge"
+source = "AhbBridge.xum"
+libs = []
+tests = { backpressure = "bridge.jsonl" }

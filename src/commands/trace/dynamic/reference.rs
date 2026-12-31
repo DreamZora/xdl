@@ -6,8 +6,8 @@ use num_traits::Zero;
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
-use xdl::ir::{Role, Type};
-use xdl::sim::ClockAction;
+use xumi::ir::{Role, Type};
+use xumi::sim::ClockAction;
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -38,7 +38,7 @@ fn number(raw: &Value, width: usize) -> Result<BigUint, String> {
 
 impl Trace<'_> {
     pub(super) fn check_reference(&mut self, file: &str, through: usize) -> Result<(), String> {
-        let raw = xdl::strict_json(&read_source(file)?)
+        let raw = xumi::strict_json(&read_source(file)?)
             .map_err(|e| format!("{file}: E_REFERENCE: {e}"))?;
         let checks: Vec<Expected> =
             serde_json::from_value(raw).map_err(|e| format!("{file}: E_REFERENCE: {e}"))?;

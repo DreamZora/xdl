@@ -7,9 +7,9 @@ from experiments.stage57sta.reference import require
 
 DESIGN = Path("examples/stage61")
 BOARD = Path("examples/stage63")
-SPEC = (BOARD/"budgets.xdlt").read_text()
+SPEC = (BOARD/"budgets.xumt").read_text()
 SOURCES = ("attribute", "module", "file")
-CIRCUIT = (DESIGN/"EventMeter.xdl").read_text()
+CIRCUIT = (DESIGN/"EventMeter.xum").read_text()
 
 
 def inputs(work, name):
@@ -31,9 +31,9 @@ def inputs(work, name):
         budgets = "\n".join(line for line in SPEC.splitlines() if "input offer" not in line)+"\n"
     else:
         budgets = SPEC
-    (work/"EventMeter.xdl").write_text(text)
-    (work/"board.xdlt").write_text(budgets)
-    return [work/"EventMeter.xdl", "--lib", DESIGN/"Toggle.xdl", "--timing", work/"board.xdlt"]
+    (work/"EventMeter.xum").write_text(text)
+    (work/"board.xumt").write_text(budgets)
+    return [work/"EventMeter.xum", "--lib", DESIGN/"Toggle.xum", "--timing", work/"board.xumt"]
 
 
 def validate(folder, name):
@@ -66,7 +66,7 @@ def validate(folder, name):
 
 def failures(work, compiler, project):
     results = {}
-    bad = work/"changed.xdlt"
+    bad = work/"changed.xumt"
     for key, body, code, detail in (
             ("period", "clock tx_clk = 10.000001ns", "E_TIMING_CONFLICT", "10000001/1000000ns"),
             ("phase", "clock rx_clk = period(20ns,rise=1ns,fall=10ns)", "E_TIMING_CONFLICT", "rise 1ns"),

@@ -15,7 +15,7 @@ transient = ["route.log", "mapped.vvp", "packed.vvp"]
 model = "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
 
 [[tasks.route.steps]]
-tool = "xdl"
+tool = "xumi"
 args = ["mapping", "${input.source}", "--image", "DATA=${input.image}",
         "--target", "${file.profile}", "--require", "product", "--require", "ram",
         "--yosys", "${tool.yosys}", "--abc", "${tool.abc}", "--out", "map"]
@@ -23,7 +23,7 @@ outputs = ["map/design.il", "map/ir.json", "map/raw.json", "map/mapped.json",
            "map/mapped.v", "map/report.json", "map/sources.json"]
 
 [[tasks.route.steps]]
-tool = "xdl"
+tool = "xumi"
 args = ["${input.source}", "--image", "DATA=${input.image}", "--emit", "map"]
 stdout = "source.json"
 

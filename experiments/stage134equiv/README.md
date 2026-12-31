@@ -1,6 +1,6 @@
 # 复测原生等价、反例与计分
 
-[使用方法](../../docs/stage-134-equivalence.md)包含只用 `xdl` 重放的反例。
+[使用方法](../../docs/stage-134-equivalence.md)包含只用 `xumi` 重放的反例。
 [三份计分表](trials/README.md)从原始输入和独立预期开始，不需要外部求解器。
 
 在仓库根执行。开发机需要 Rust、Python 3.10+、Linux x86-64、可创建用户命名空间的
@@ -10,21 +10,21 @@ Bubblewrap、`ldd` 和 Yosys 0.52。Python 仅在宿主准备测试输入、核�
 
 ```sh
 cargo build --release --locked
-cargo test --locked --bin xdl --test verify_sat --test verify_trials
-python3 -m experiments.stage134equiv target/release/xdl --yosys "$(command -v yosys)"
-python3 -m experiments.stage134equiv.trials.compare target/release/xdl
+cargo test --locked --bin xumi --test verify_sat --test verify_trials
+python3 -m experiments.stage134equiv target/release/xumi --yosys "$(command -v yosys)"
+python3 -m experiments.stage134equiv.trials.compare target/release/xumi
 ```
 
 [隔离验收器](__main__.py)沿用[第 25 阶段的故障和独立判据](../stage25/protocol.md)。
-每个入口分别比较外部 `Reference`、`Monitor` 和两份 XDL。两版 XDL 的正例交换加法或
+每个入口分别比较外部 `Reference`、`Monitor` 和两份 Xumi。两版 Xumi 的正例交换加法或
 逻辑或的操作数，或重排名实绑定；负例只改表中的一处。每项检查都分别读取 SV、Verilog、
 字级 RTLIL 和通用门网表。每个格式单独验预测、断言和前提，不比较求解器选出的任意具体数字。
 
 | 设计与输入 | 注错 | 形式首差 |
 | --- | --- | --- |
-| [八位加法器](../../examples/adder/next.xdl) | 忽略输入进位 | 第 1 组 |
-| [单槽](../../examples/elastic/next.xdl) | [阻塞时改写](overwrite/Elastic.xdl) | 第 4 拍沿前 |
-| [告警面板](../../examples/imports/AlarmPanel.xdl)的相对路径及逻辑库键入口 | 电源组误接热告警确认 | 第 4 拍沿前 |
+| [八位加法器](../../examples/adder/next.xum) | 忽略输入进位 | 第 1 组 |
+| [单槽](../../examples/elastic/next.xum) | [阻塞时改写](overwrite/Elastic.xum) | 第 4 拍沿前 |
+| [告警面板](../../examples/imports/AlarmPanel.xum)的相对路径及逻辑库键入口 | 电源组误接热告警确认 | 第 4 拍沿前 |
 
 四入口、四格式、两种参考、正反例共 64 项。预期 `proved=8`、`bounded=24`、
 `counterexample=32`。从各份报告取出 32 条等价反例、16 条断言反例和 32 条触发见证，

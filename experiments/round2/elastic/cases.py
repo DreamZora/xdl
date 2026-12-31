@@ -15,9 +15,9 @@ CHAIN_OUT = dict(ready_in=1, valid_out=1, data_out=8)
 # 1-based first errors. The library can be wrong even when all valid data match.
 STALE = ("next.xdl", "full ? payload : 0", "payload")
 CHAIN_FAULTS = {
-    "bypass": ("Chain.xdl", "data_in = s1.data_out", "data_in = s0.data_out",
+    "bypass": ("Chain.xum", "data_in = s1.data_out", "data_in = s0.data_out",
                (4, "after", "data_out", 1, 2)),
-    "loss": ("Chain.xdl", "valid_in = s0.valid_out", "valid_in = 0",
+    "loss": ("Chain.xum", "valid_in = s0.valid_out", "valid_in = 0",
              (4, "after", "ready_in", 0, 1)),
     "stall": ("next.xdl", "ready & valid_in", "valid_in", (5, "after", "data_out", 1, 2)),
     "duplicate": ("next.xdl", "ready & valid_in", "!full & valid_in",
@@ -25,12 +25,12 @@ CHAIN_FAULTS = {
     "stale": (*STALE, (9, "after", "data_out", 0, 4)),
 }
 FIXED_FAULTS = {
-    "early": ("FixedPipe.xdl", "drive valid_out = s2", "drive valid_out = s1",
+    "early": ("FixedPipe.xum", "drive valid_out = s2", "drive valid_out = s1",
               (3, "after", "valid_out", 0, 1)),
-    "tag": ("FixedPipe.xdl", "cat(tag2, bounded)", "cat(tag1, bounded)",
+    "tag": ("FixedPipe.xum", "cat(tag2, bounded)", "cat(tag1, bounded)",
             (4, "after", "seq_out", 1, 2)),
     "stale": (*STALE, (216, "after", "seq_out", 0, 209)),
-    "half_up": fixed.FAULTS["half_up"],
+    "half_up": ("FixedPipe.xum", *fixed.FAULTS["half_up"][1:]),
 }
 
 
@@ -76,7 +76,7 @@ def chain_suite():
 def experiment(work, top, library):
     """Keep the actual generated Chain unchanged. The other three tops are handwritten."""
     if top == "Chain":
-        path = work / "Chain.xdl" if library else HERE / "Chain.xdl"
+        path = work / "Chain.xum" if library else HERE / "Chain.xum"
         if library:
             path.write_text(chain(3).text())
             if sha256(path.read_bytes()).hexdigest() != "848f216c94e11bafc28a55cfde3a59a65d1cfe3368824575b1690595a4636417":
@@ -89,7 +89,7 @@ def experiment(work, top, library):
     elif top == "FixedPipe":
         sources = [ROOT / p for p in fixed.SOURCES]
         if library:
-            sources[0] = HERE / "FixedPipe.xdl"
+            sources[0] = HERE / "FixedPipe.xum"
         graph = {name: dict(children) for name, children in fixed.GRAPH.items()}
         widths = [33, 26, 24]
         rows, coverage = fixed.suite()

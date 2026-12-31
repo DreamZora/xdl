@@ -13,7 +13,7 @@ from . import BUSES, paths
 
 def constraints(unit, timing):
     buses = BUSES if unit == "TileQueue" else {}
-    if (timing["format"] != "xdl-timing-v1" or timing["instance"] != unit
+    if (timing["format"] != "xumi-timing-v1" or timing["instance"] != unit
             or timing["scenario"] != "default" or timing["unconstrained_clocks"]
             or timing["exceptions"] or any(b["root_port"] != "clk" for b in timing["clock_bindings"])):
         raise ValueError("unsupported Timing IR")

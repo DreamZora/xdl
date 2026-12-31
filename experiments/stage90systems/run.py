@@ -12,7 +12,7 @@ import shutil
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns, time_ns
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..editor.test_server import LspClient
 from ..stage90reuse import CPU, MODES, PROGRAM, ROUNDS, digest, schedule, tree, update
 from ..stage90reuse.__main__ import Watch

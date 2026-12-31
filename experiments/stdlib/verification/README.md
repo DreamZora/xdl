@@ -4,9 +4,9 @@
 
 | 任务 | 入口 | 条件与停止边界 |
 | --- | --- | --- |
-| 对齐沿前、沿后和有效期 | [points、Point](../../../xdl_tools/observe/points.py) | 单钟同步高有效复位。先校验两条轨迹的长度、序号、接口与完成行。只跳过首次复位的沿前样本。`known` 分开报告已知位丢失、新增及数值差异 |
-| 反压、完成和排空 | [Stream、Completion、Drain](../../../xdl_tools/observe/temporal.py) | 每次重放新建。分别检查保持与交付、脉冲或黏滞完成、无补充且前提连续成立时的限期排空。前提缺失或轨迹提前结束须单列 |
-| 查首差上游 | [Graph、mismatch](../../../xdl_tools/trace/__init__.py) | 从组合或同沿单钟 IR 与映射查静态依赖。存储读边界、历史和搜索上限会截断。候选位置仍需通过修改与独立回放确认 |
+| 对齐沿前、沿后和有效期 | [points、Point](../../../xumi_tools/observe/points.py) | 单钟同步高有效复位。先校验两条轨迹的长度、序号、接口与完成行。只跳过首次复位的沿前样本。`known` 分开报告已知位丢失、新增及数值差异 |
+| 反压、完成和排空 | [Stream、Completion、Drain](../../../xumi_tools/observe/temporal.py) | 每次重放新建。分别检查保持与交付、脉冲或黏滞完成、无补充且前提连续成立时的限期排空。前提缺失或轨迹提前结束须单列 |
+| 查首差上游 | [Graph、mismatch](../../../xumi_tools/trace/__init__.py) | 从组合或同沿单钟 IR 与映射查静态依赖。存储读边界、历史和搜索上限会截断。候选位置仍需通过修改与独立回放确认 |
 
 [GrantPair 的实际调用](../../stage22/runner.py)用 `Stream("valid_out", "ready_out", ["data_out", "source_b"])`，将来源与数据一起保持。单测只翻转停顿中的来源位，期望第 3 拍沿后出现 `Difference`，规则为 `hold`。从仓库根用 Python 3.10+ 复核。
 

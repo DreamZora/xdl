@@ -67,7 +67,7 @@ def audit(rows):
 def faults(work, cmd, case):
     # Inject failures only into the temporary copy. Keep the same expected trace.
     results = {}
-    files = {'client': 'lib/io/client.xdl', 'top': 'two_windows.xdl'}
+    files = {'client': 'lib/io/client.xum', 'top': 'two_windows.xum'}
     changes = [
         ('alias', 'top', 'addr = mux0.addr & 31', 'addr = mux0.addr & 15',
          '48 phase=after signal=s0_err expected=0 actual=1'),
@@ -106,7 +106,7 @@ def faults(work, cmd, case):
 
 
 def exercise(work, compiler, jit, move, synth):
-    copyfile(HERE/'two_windows.xdl', work/'two_windows.xdl')
+    copyfile(HERE/'two_windows.xum', work/'two_windows.xum')
     copytree(HERE/'lib', work/'lib')
     copytree(INGRESS, work/'ingress')
     text = PANEL.read_text()
@@ -116,7 +116,7 @@ def exercise(work, compiler, jit, move, synth):
         bases.reverse()
     (work/'map.toml').write_text(text)
     call(work, compiler, 'regmap', 'map.toml', '--out', 'generated')
-    cmd = ['two_windows.xdl', '--lib', 'generated/panel.xdl', '--library-root', 'lib',
+    cmd = ['two_windows.xum', '--lib', 'generated/panel.xum', '--library-root', 'lib',
            '--library-root', 'ingress']
     rows, stats = suite(bases, 16 if move else 0)
     require(stats['contended'] > 0, stats)

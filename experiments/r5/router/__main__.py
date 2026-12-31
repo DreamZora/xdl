@@ -37,7 +37,7 @@ def mutations(fast):
     expected = first(fast)
     if faults.keys() != expected.keys():
         raise ValueError("fault list does not match predeclared first differences")
-    return {key: ("AhbFabric.xdl", *edit, expected[key]) for key, edit in faults.items()}
+    return {key: ("AhbFabric.xum", *edit, expected[key]) for key, edit in faults.items()}
 
 
 def confirm_overlap(work, binary, source, case, change):
@@ -59,7 +59,7 @@ def confirm_overlap(work, binary, source, case, change):
 
 def check(binary, fast):
     with TemporaryDirectory() as tmp:
-        source = Path(tmp) / "AhbFabric.xdl"
+        source = Path(tmp) / "AhbFabric.xum"
         source.write_text(fabric(fast=fast))
         spec = SimpleNamespace(SOURCES=[source], INPUTS=INPUTS, OUTPUTS=OUTPUTS,
                                FAULTS=mutations(fast))
@@ -78,7 +78,7 @@ def check(binary, fast):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()
     binary = args.compiler.resolve(strict=True)

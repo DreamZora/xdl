@@ -1,4 +1,4 @@
-"""Check L0 primary clocks, diagnostics and unchanged hardware on one XDL binary."""
+"""Check L0 primary clocks, diagnostics and unchanged hardware on one Xumi binary."""
 import argparse
 import json
 from pathlib import Path

@@ -171,7 +171,7 @@ def verify(work, source, target="sv"):
 
 def main(target="sv"):
     with TemporaryDirectory() as tmp:
-        verify(Path(tmp), (ROOT / "examples/storage/ram.xdl").read_text(), target)
+        verify(Path(tmp), (ROOT / "examples/storage/ram.xum").read_text(), target)
 
 
 if __name__ == "__main__":

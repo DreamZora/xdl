@@ -2,7 +2,7 @@
 from decimal import Decimal
 from unittest import TestCase
 
-from xdl_tools.coverage import decode
+from xumi_tools.coverage import decode
 from . import ARCHIVE, GAPS, HERE, margins
 from .sources import sources, SPEC
 from .switches import chain

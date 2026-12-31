@@ -26,7 +26,7 @@ MODES = ("fresh", "resident")
 
 
 def fixtures(work, arm):
-    normal = concrete() if arm == "concrete" else (HERE / arm / "calibrate.xdl").read_text()
+    normal = concrete() if arm == "concrete" else (HERE / arm / "calibrate.xum").read_text()
     wide = edit(normal, "W: pos = 5,", "W: pos = 65,")
     wrong = edit(wide, "out pressure: sint[S]", "out pressure: uint[S]")
     for step, source, width in [("initial", normal, 5), ("widen", wide, 65),
@@ -35,7 +35,7 @@ def fixtures(work, arm):
         rows = meters(w=width)[2][:5]
         filename = f"w{width}.jsonl"
         write_rows(work, rows, filename)
-        payload = wire(dict(version=1, top="calibrate.xdl", sim=filename, emit=[]))
+        payload = wire(dict(version=1, top="calibrate.xum", sim=filename, emit=[]))
         yield step, (source, payload, expected(rows))
 
 
@@ -59,7 +59,7 @@ def sample(exe, root, out, arms):
     for arm in arms:
         work = root / arm
         work.mkdir()
-        copy(exe, work / "xdl")
+        copy(exe, work / "xumi")
         jobs[arm] = dict(fixtures(work, arm))
     with ExitStack() as stack:
         for i in range(FORMAL + 1):
@@ -70,16 +70,16 @@ def sample(exe, root, out, arms):
                         work = root / arm
                         job = jobs[arm][step]
                         start = perf_counter_ns()
-                        (work / "calibrate.xdl").write_text(job[0])
+                        (work / "calibrate.xum").write_text(job[0])
                         if mode == "fresh":
-                            with launch(work / "xdl", work) as proc:
+                            with launch(work / "xumi", work) as proc:
                                 reuse = verify(proc, job, step == "error")
                                 elapsed = perf_counter_ns() - start
                                 peak = memory(proc)[1]
                                 finish(proc, step == "error")
                         else:
                             if not i:
-                                servers[arm] = stack.enter_context(launch(work / "xdl", work))
+                                servers[arm] = stack.enter_context(launch(work / "xumi", work))
                             proc = servers[arm]
                             reuse = verify(proc, job, step == "error")
                             elapsed = perf_counter_ns() - start

@@ -3,9 +3,9 @@
 输出是 165，读它的那一刻另一个时钟正在把 66 写进同一块 RAM。哪一次写入提供了这个 165？从仓库根执行：
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=experiments/stage161
-"$x" trace "$d/lanes.xdl" --events "$d/lanes.jsonl" \
+"$x" trace "$d/lanes.xum" --events "$d/lanes.jsonl" \
   --path q --sample 10 --history 9 --reference "$d/writes.json"
 ```
 
@@ -19,8 +19,8 @@ d=experiments/stage161
 p=experiments/stage124/ports
 e=experiments/stage156
 w=$(mktemp -d)
-"$x" assist "$p/xdl.toml" --review "$e/review.json" --compact > "$w/base.json"
-"$x" trace "$p/readout.xdl" --lib "$p/sample_stage.xdl" --lib "$p/activity.xdl" \
+"$x" assist "$p/xumi.toml" --review "$e/review.json" --compact > "$w/base.json"
+"$x" trace "$p/readout.xum" --lib "$p/sample_stage.xum" --lib "$p/activity.xum" \
   -P W=7 --sim "$e/adjustments.jsonl" --mismatch "$w/base.json" --json
 ```
 

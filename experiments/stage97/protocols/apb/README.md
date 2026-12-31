@@ -1,6 +1,6 @@
 # APB 从端的访问资格与副作用
 
-对照 [ApbGpio](../../../../examples/mcu/ApbGpio.xdl) 与 [ApbTimer](../../../../examples/mcu/ApbTimer.xdl)（`cedfa971`）。保留解码、写掩码、周期、清除优先级与高有效同步复位。增加目标侧等待输入，检查读数据快照在完成沿前有效。库只适配 APB 从端响应和本地读写使能，不为地址表、等待周期或复位策略作决定。
+对照 [ApbGpio](../../../../examples/mcu/ApbGpio.xum) 与 [ApbTimer](../../../../examples/mcu/ApbTimer.xum)（`cedfa971`）。保留解码、写掩码、周期、清除优先级与高有效同步复位。增加目标侧等待输入，检查读数据快照在完成沿前有效。库只适配 APB 从端响应和本地读写使能，不为地址表、等待周期或复位策略作决定。
 
 显式传入 `--library-root experiments/stage97/protocols/apb/lib`，用 `import io.apb` 引用 `apb.endpoint[W = 32]`。数据线 `read_data`、`prdata` 宽 W，其余为 bit。W 是正整数。组合适配，无存储。上层复位须优先于读写使能，同一传输在 setup、access 等待期间保持请求不变，完成后退回 setup 或空闲。调用方保证不把本拍使能组合反馈给 ready_in、fault 或 read_data。
 
@@ -17,10 +17,10 @@
 
 ```sh
 d=experiments/stage97/protocols/apb
-target/release/xdl "$d/gpio_target.xdl" --library-root "$d/lib" --sim "$d/gpio.jsonl"
-target/release/xdl "$d/lib/io/endpoint.xdl" --sim "$d/probe.jsonl"
+target/release/xumi "$d/gpio_target.xum" --library-root "$d/lib" --sim "$d/gpio.jsonl"
+target/release/xumi "$d/lib/io/endpoint.xum" --sim "$d/probe.jsonl"
 ```
 
-[GPIO 写入](gpio_target.xdl)在第 2 拍准备，第 3 拍因未就绪等待，第 4 拍上升沿后才变为 `0xCAFEBABE`。[定时器](timer_target.xdl)遇到总线等待仍计时。换用 `--library-root "$d/v2"` 可从实例读到 `completed`，包括错误传输。不要同时传两个根。
+[GPIO 写入](gpio_target.xum)在第 2 拍准备，第 3 拍因未就绪等待，第 4 拍上升沿后才变为 `0xCAFEBABE`。[定时器](timer_target.xum)遇到总线等待仍计时。换用 `--library-root "$d/v2"` 可从实例读到 `completed`，包括错误传输。不要同时传两个根。
 
 [复测](../../../../docs/stage-97-protocols-apb.md)从根目录运行 `python3 -m experiments.stage97.protocols.apb`。

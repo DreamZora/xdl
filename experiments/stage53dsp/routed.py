@@ -10,8 +10,8 @@ import shutil
 import subprocess
 import tomllib
 
-from xdl_tools.iceio import replay
-from xdl_tools.iceproduct import mode, routed
+from xumi_tools.iceio import replay
+from xumi_tools.iceproduct import mode, routed
 from ..stage53io import NATIVE, LEGACY
 from .sim import HERE, BENCH, PAIRS, digest, dsp, require, vectors
 

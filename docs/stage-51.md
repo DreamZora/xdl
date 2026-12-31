@@ -1,6 +1,6 @@
-# 51　XDL 默认语言、标准库与工程验收
+# 51　Xumi 默认语言、标准库与工程验收
 
-**默认程序支持局部类型、定宽移位、位串重复和全积。** [标准库](../experiments/stdlib/std/README.md)从 6 组 10 个公开组件扩展到 14 组 45 个。库用普通 XDL 编写，沿用用户库的显式导入和身份检查。可从[全积和字段读写](../examples/word_view/ProductView.xdl)直接试用。模板、记录、枚举和有限事务检查由配套工具提供。
+**默认程序支持局部类型、定宽移位、位串重复和全积。** [标准库](../experiments/stdlib/std/README.md)从 6 组 10 个公开组件扩展到 14 组 45 个。库用普通 Xumi 编写，沿用用户库的显式导入和身份检查。可从[全积和字段读写](../examples/word_view/ProductView.xum)直接试用。模板、记录、枚举和有限事务检查由配套工具提供。
 
 ## 按工程问题查能力
 
@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 1　合法输入与误编译 | [44a](stage-44a.md)拒绝四种可令注释吞掉驱动的行分隔符。[44b](stage-44b.md)修正嵌套条件和常量诊断。[44c](stage-44c.md)消除同名库的导入顺序依赖。[43](stage-43.md)采纳显式局部类型 | 继续检查重复驱动、字面量越界与工程修改后恢复。缺类型的两个算术输入不能从输出猜位宽 |
 | 2　定宽算术 | [加减、补码、幅值](stage-46d.md)、[移位和重复](stage-48.md)、[精确全积](stage-50.md)、[动态位段与循环移位](stage-48e.md) | 比较完整距离，调用者决定掩码。外层的位型仍为无符号。ORC 任一中间值超过 128 位即拒绝 |
-| 3　批量实例与相邻接线 | [expand](stage-47a.md) 从模板生成普通 XDL，六组输入共 5,917 拍。错误回指模板及展开位置 | 静态选择仅处理展开期量，信号选择保留电路成本 |
+| 3　批量实例与相邻接线 | [expand](stage-47a.md) 从模板生成普通 Xumi，六组输入共 5,917 拍。错误回指模板及展开位置 | 静态选择仅处理展开期量，信号选择保留电路成本 |
 | 4　字段、端点和编码 | [records](stage-47b.md)检查布局、方向及独立端点意图。[enums](stage-47c.md)拒绝重码与漏分支，运行期给出非法标志 | 生成后仍用普通 bit 和 uint。两种同宽接口接反需要独立意图，非法编码恢复由调用者决定 |
 | 5　组件复用 | [catalog](stage-46f.md)核验 63 个库文件。[双别名工程](stage-47f.md)对照共享定义、逐实例状态、私有成员和变更锁。[流控复用](stage-46g.md)对照两种用途的停顿和容量 | 组合变换继续使用参数模块。未增加纯函数语法。库接口仍为试用，未将协议策略加入语言 |
 | 6　时序和器件 | [三级与四级流水](stage-41bind.md)、[两域事件和队列](stage-46e.md)、[存储和器件切换](stage-42b.md)、[实际端点](stage-51timing.md) | 保留反压、误切、镜像变化、模型缺口和负裕量。数字模型验证不包含板上电气行为 |
@@ -48,11 +48,11 @@ Rust 源码与测试冻结在 `26dc4db8419de585bf92121306c0e3f367453fb261e3d065c
 从仓库根运行以下命令。仅运行默认编译器和自带库无需 Python、LLVM 或第三方 HDL。
 
 ```sh
-cargo build --release --locked --bin xdl
-target/release/xdl examples/word_view/ProductView.xdl \
-  --library std.words=stdlib/std/words.xdl --sim examples/word_view/short.jsonl
-python3 -m xdl_tools catalog check --std
-python3 -m xdl_tools catalog show --std std.words.XWindow -P W=65 -P N=7
+cargo build --release --locked --bin xumi
+target/release/xumi examples/word_view/ProductView.xum \
+  --library-root stdlib --sim examples/word_view/short.jsonl
+python3 -m xumi_tools catalog check --std
+python3 -m xumi_tools catalog show --catalog experiments/stdlib/catalog.toml std.words.XWindow -P W=65 -P N=7
 ```
 
 [手册回归](../experiments/stage51/snippets.py)直接从[语法手册](syntax.md)提取 `Align` 和 `Gain`，避免重抄示例。用 `python3 -m experiments.stage51.snippets` 跑解释器，另加 `--jit 路径` 跑 ORC。每个引擎分别穷举 8,192 和 4,096 组，逐项比对补码和向下取整。在临时副本中将算术右移换成逻辑右移，或把补码乘法换成无符号乘法。两引擎分别在第 4,100 和第 2 组报沿后首差。

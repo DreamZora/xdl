@@ -80,7 +80,7 @@ def measure(exe, pair, *, baseline=None):
 
 if __name__ == "__main__":
     if len(sys.argv) not in (2, 3):
-        raise SystemExit("usage: python3 -m experiments.constant_math.domains.measure NEW_XDL [OLD_XDL]")
+        raise SystemExit("usage: python3 -m experiments.constant_math.domains.measure NEW_XUMI [OLD_XUMI]")
     exe = Path(sys.argv[1]).resolve(strict=True)
     baseline = Path(sys.argv[2]).resolve(strict=True) if len(sys.argv) == 3 else None
     out = dict(affinity=sorted(os.sched_getaffinity(0)), initial_load=os.getloadavg()[0])

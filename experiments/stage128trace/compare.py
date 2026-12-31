@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 from experiments.stage27 import fixture
 from experiments.stage32 import relay, inject
-from xdl_tools.trace import Graph
+from xumi_tools.trace import Graph
 
 
 def call(exe, *args, status=0):
@@ -48,7 +48,7 @@ def public(exe, root, name, expected):
     if actual != reference:
         raise ValueError(f"{name}: native trace differs from the earlier static graph")
     if name == "last":
-        file = root / "Cursor.xdl"
+        file = root / "Cursor.xum"
         partial = call(exe, *args, *patches({file: changes[file]}), status=1)["candidate"]
         if partial["introduced"]["count"] != 14 or partial["resolved"]["count"] != 92:
             raise ValueError(partial)

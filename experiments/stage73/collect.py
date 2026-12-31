@@ -7,15 +7,15 @@ import shutil
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns, time_ns
 
-from xdl_tools.coverage import require
-from xdl_tools.project.manifest import digest
+from xumi_tools.coverage import require
+from xumi_tools.project.manifest import digest
 from . import HERE, TOP, packet, public
 
 
 def changes(case, folder):
     original = HERE/case
     stats = {}
-    for p in sorted(original.glob("*.xdl*")):
+    for p in sorted(original.glob("*.xum*")):
         before, after = p.read_text().splitlines(), (folder/p.name).read_text().splitlines()
         diff = list(unified_diff(before, after))[2:]
         if diff:
@@ -35,7 +35,7 @@ def collect(compiler, case, source, dest, start, finish, *, repair=False):
                 or {p.name for p in source.iterdir()} != {p.name for p in fresh.iterdir()}
                 or (source/"TASK.md").read_bytes() != (fresh/"TASK.md").read_bytes()):
             error = "unexpected files or task changes"
-    for src in source.glob("*.xdl*"):
+    for src in source.glob("*.xum*"):
         require(src.is_file() and not src.is_symlink(), "invalid source")
         shutil.copyfile(src, dest/src.name)
     t = perf_counter_ns()

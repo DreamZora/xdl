@@ -202,7 +202,7 @@ def experiment(compiler, cases, emit, rounds, reference=None):
                             raise ValueError(f'{name}: lock does not track edited dependency')
                         if reply['ok']:
                             pinned = step['files']
-                        current = (dirs['warm'] / 'xdl.lock').read_bytes()
+                        current = (dirs['warm'] / 'xumi.lock').read_bytes()
                         if not j:
                             original = current
                         elif name == 'restore' and original != current:

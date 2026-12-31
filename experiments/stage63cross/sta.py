@@ -8,8 +8,8 @@ from extensions.ihp.sg13g2.engine.dual import intent, inventory, report
 from extensions.ihp.sg13g2.engine.timing import mapping
 from extensions.ihp.sg13g2.engine.timing.common import identity, ns
 from extensions.ihp.sg13g2.engine.timing.sg13g2 import LIBRARIES, LIBRARY_PREFIX, TYPICAL
-from xdl_tools.coverage import require
-from xdl_tools.project import digest
+from xumi_tools.coverage import require
+from xumi_tools.project import digest
 
 from ..mac.oracle import INPUTS, OUTPUTS
 from ..syntax.verify_rtl import run

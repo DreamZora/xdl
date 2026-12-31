@@ -1,28 +1,28 @@
 # 直接读取向量和矩形阵列
 
-[读一个字](pick_2d.xdl)时先用 `Grid(words)` 显式标明位串的行列形状。坐标从零开始，第一行的第一项放在最低位。运行时访问 `tile[row][col]` 返回对应元素；越界返回零，另用 `in_bounds(tile, row, col)` 区分无效和选中零。静态坐标越界在展开时拒绝。这些例子都是组合逻辑，没有存储端口、额外周期或状态。
+[读一个字](pick_2d.xum)时先用 `Grid(words)` 显式标明位串的行列形状。坐标从零开始，第一行的第一项放在最低位。运行时访问 `tile[row][col]` 返回对应元素；越界返回零，另用 `in_bounds(tile, row, col)` 区分无效和选中零。静态坐标越界在展开时拒绝。这些例子都是组合逻辑，没有存储端口、额外周期或状态。
 
 在仓库根用支持数组的开发版运行。两行三列，每个元素两位，低位起对应 0、1、2、3、0、0：
 
 ```sh
 d=experiments/stage114
-target/release/xdl "$d/pick_2d.xdl" -P R=2 -P C=3 -P W=2 --sim - <<'JSON'
+target/release/xumi "$d/pick_2d.xum" -P R=2 -P C=3 -P W=2 --sim - <<'JSON'
 {"inputs":{"words":228,"row":1,"col":0},"expect":{"value":3,"valid":1}}
 {"inputs":{"words":228,"row":0,"col":3},"expect":{"value":0,"valid":0}}
 {"inputs":{"words":228,"row":0,"col":0},"expect":{"value":0,"valid":1}}
 JSON
-target/release/xdl "$d/profiles.xdl" --lib "$d/transpose.xdl" \
-  --lib experiments/stage96/sum_tree.xdl --emit sv
-target/release/xdl "$d/interrupts.xdl" --lib "$d/transpose.xdl" --emit netmap
+target/release/xumi "$d/profiles.xum" --lib "$d/transpose.xum" \
+  --lib experiments/stage96/sum_tree.xum --emit sv
+target/release/xumi "$d/interrupts.xum" --lib "$d/transpose.xum" --emit netmap
 ```
 
 ## 出了模块，哪些信息还在
 
-- [图像列和](profiles.xdl)把数据从 `Grid[R,C]` 转为 `Columns[C,R]` 后才交给[按整列求和的树](../stage96/sum_tree.xdl)。列和保留 `W + $uint_bits(R - 1)` 位，另查独立行列坐标所指的像素。与[位串对照](../stage105/profiles.xdl)相比，两端仍各自声明布局，不再需要自行给动态选择器接线或传递字宽。只把顶层行列对调时位宽不变，`profiles.xdl:10:58` 在例化处以 `E_TYPE` 拒绝。
-- [按优先级汇集中断](interrupts.xdl)输入按设备分组，返回按优先级分组的请求，另核对当前请求能否清除。按坐标检查设备号和优先级，不能把越界的优先级误当成下一台设备的请求。若故意把有效位中的优先级编号替换为常量零，语法和类型都对，但第 11 组输入中有效位应为 0、实际为 1。
-- [温度监测](temperature.xdl)使用同一个动态下标分别读取单比特安装标志和补码测量值。与[显式对照](plain/temperature.xdl)相比，不再需要位选或重新解释符号。用整数参考检查安装掩码、负极值、−1、零和正极值，以及单元素、65 位、129 位等边界。只将数组元素从 `sint` 改为 `uint` 会在读数输出处拒绝。
+- [图像列和](profiles.xum)把数据从 `Grid[R,C]` 转为 `Columns[C,R]` 后才交给[按整列求和的树](../stage96/sum_tree.xum)。列和保留 `W + $uint_bits(R - 1)` 位，另查独立行列坐标所指的像素。与[位串对照](../stage105/profiles.xum)相比，两端仍各自声明布局，不再需要自行给动态选择器接线或传递字宽。只把顶层行列对调时位宽不变，`profiles.xum:10:58` 在例化处以 `E_TYPE` 拒绝。
+- [按优先级汇集中断](interrupts.xum)输入按设备分组，返回按优先级分组的请求，另核对当前请求能否清除。按坐标检查设备号和优先级，不能把越界的优先级误当成下一台设备的请求。若故意把有效位中的优先级编号替换为常量零，语法和类型都对，但第 11 组输入中有效位应为 0、实际为 1。
+- [温度监测](temperature.xum)使用同一个动态下标分别读取单比特安装标志和补码测量值。与[显式对照](plain/temperature.xum)相比，不再需要位选或重新解释符号。用整数参考检查安装掩码、负极值、−1、零和正极值，以及单元素、65 位、129 位等边界。只将数组元素从 `sint` 改为 `uint` 会在读数输出处拒绝。
 
-[静态转置](transpose.xdl)的六档都是纯连线。检查程序从 `lane$gen$r$c` 逆查切片、源码和四份导出的声明，并在综合后检查每一位的实际引脚。例如 3×5 个七位字中，`(2,3)` 的输入位 97:91 接到输出位 83:77。打包后仍只能看到等宽位串。重复读取同一行不会触发类型错误；第 3 组输入中正确转置结果为 3，错误版本为 63。
+[静态转置](transpose.xum)的六档都是纯连线。检查程序从 `lane$gen$r$c` 逆查切片、源码和四份导出的声明，并在综合后检查每一位的实际引脚。例如 3×5 个七位字中，`(2,3)` 的输入位 97:91 接到输出位 83:77。打包后仍只能看到等宽位串。重复读取同一行不会触发类型错误；第 3 组输入中正确转置结果为 3，错误版本为 63。
 
 ## 验收与复跑
 
@@ -37,10 +37,10 @@ set -eu
 work=$(mktemp -d)
 git archive 90e451d3 Cargo.toml Cargo.lock build.rs src examples | tar -x -C "$work"
 cargo build --release --locked --bin xdl --manifest-path "$work/Cargo.toml" --target-dir "$work/target"
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 python3 -m experiments.stage114 --baseline "$work/target/release/xdl" \
-  --compiler target/release/xdl > "$work/arrays.json"
+  --compiler target/release/xumi > "$work/arrays.json"
 cmp experiments/stage114/results.json "$work/arrays.json"
-python3 -m experiments.stage114.unknown --compiler target/release/xdl > "$work/unknown.json"
+python3 -m experiments.stage114.unknown --compiler target/release/xumi > "$work/unknown.json"
 cmp experiments/stage114/unknown/results.json "$work/unknown.json"
 ```

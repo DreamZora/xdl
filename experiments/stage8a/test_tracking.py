@@ -16,12 +16,12 @@ class OptimizationEvidence(unittest.TestCase):
     def setUpClass(cls):
         # Check the checker even before the Rust CLI has been built. The
         # acceptance command always constructs its inputs with the Rust CLI.
-        files = {p.name: p.read_text() for p in (ROOT/"examples/mapping").glob("*.xdl")}
+        files = {p.name: p.read_text() for p in (ROOT/"examples/mapping").glob("*.xum")}
         with TemporaryDirectory() as tmp:
             build = Project().build(files, "TraceTop")
             cls.word = opt.snapshots(Path(tmp), build.rtl(target="rtlil"))
             cls.bits = opt.snapshots(Path(tmp), build.rtl(target="gates"))
-            files["TraceLane.xdl"] = files["TraceLane.xdl"].replace("count ^ data", "count | data")
+            files["TraceLane.xum"] = files["TraceLane.xum"].replace("count ^ data", "count | data")
             isolated = Project().build(files, "TraceTop")
             cls.dead = opt.snapshots(Path(tmp), isolated.rtl(target="gates"))
 

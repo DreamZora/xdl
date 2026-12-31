@@ -1,8 +1,0 @@
-version = 1
-top = "Right"
-source = "Right.xdl"
-library_roots = ["../libs", "../../../stdlib"]
-
-[package]
-name = "right"
-version = "1.0.0"

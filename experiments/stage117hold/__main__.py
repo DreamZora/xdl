@@ -1,4 +1,5 @@
 """Verify two independent users of a paired-input buffer and a locked arbiter."""
+from experiments.holdout import submitted
 import argparse
 from difflib import SequenceMatcher
 import json
@@ -15,7 +16,7 @@ from .oracle import SHAPES, ports, trace
 HERE = Path(__file__).resolve().parent
 TRIAL = HERE.parent / "stage117/lib"
 STD = HERE.parents[1] / "stdlib"
-START = HERE / "edit/scheduler.xdl"
+START = HERE / "edit/scheduler.xum"
 FAULTS = {
     "pop_unselected": ("ready_out = feed.ready_a", "ready_out = post.ready_in", 13, "ra"),
     "skip_backpressure": ("ready_out = post.ready_in", "ready_out = 1", 8, "rc"),
@@ -77,7 +78,7 @@ def unmask(work, mode):
             ("merge", "valid ? (choose_b ? data_b : data_a) : 0", "choose_b ? data_b : data_a")):
         if name == "merge" and mode == "join":
             continue
-        path = root / "trial" / (name + ".xdl")
+        path = root / "trial" / (name + ".xum")
         original = path.read_text()
         require(original.count(before) == 1, name)
         path.write_text(original.replace(before, after))
@@ -88,15 +89,15 @@ def check(exe, top, arm, a, b, fault=None, *, numbered=False, mask=None):
     station = top == "station"
     using = arm == "library"
     if station:
-        src = HERE / "station" / ("using.xdl" if using else "direct.xdl")
+        src = HERE / "station" / ("using.xum" if using else "direct.xum")
     elif arm == "initial":
         src = START
     else:
-        src = HERE / "answers" / arm / "1/scheduler.xdl"
+        src = submitted(HERE / "answers") / arm / "1/scheduler.xum"
     inputs, outputs = ports(top, a, b)
     rows, counts = trace(top, a, b, numbered=numbered)
     text = src.read_text()
-    args = [exe, top+".xdl", "-P", f"A={a}", "-P", f"B={b}"]
+    args = [exe, top+".xum", "-P", f"A={a}", "-P", f"B={b}"]
     if station:
         args += ["--library-root", STD]
     # Both joins of the same specialization in scheduler produce one notice, not two.
@@ -110,7 +111,7 @@ def check(exe, top, arm, a, b, fault=None, *, numbered=False, mask=None):
         work = Path(temp)
         if using:
             args += ["--library-root", unmask(work, mask) if mask else TRIAL]
-        source = work / (top+".xdl")
+        source = work / (top+".xum")
         if fault:
             old, new, event, pin = FAULTS[fault]
             require(text.count(old) == 1, old)
@@ -141,7 +142,7 @@ def check(exe, top, arm, a, b, fault=None, *, numbered=False, mask=None):
 
 def score(exe, arm):
     original = START.read_text()
-    body = (HERE / "answers" / arm / "1/scheduler.xdl").read_text()
+    body = (submitted(HERE / "answers") / arm / "1/scheduler.xum").read_text()
     require(original.split("    sync")[0] in body and body.count("module ") == 1, arm)
     if arm == "library":
         require(body.count("flow.join[") == 2 and body.count("flow.merge[") == 1, arm)
@@ -159,8 +160,8 @@ def score(exe, arm):
 
 def run(exe):
     with TemporaryDirectory() as folder:
-        source = Path(folder) / "station.xdl"
-        source.write_text((HERE / "station/direct.xdl").read_text().replace("issue", "send"))
+        source = Path(folder) / "station.xum"
+        source.write_text((HERE / "station/direct.xum").read_text().replace("issue", "send"))
         error = call(source.parent, exe, source.name, "--library-root", STD, "--emit", "ir", fails=True)
         require("E_NAME" in error and "send" in error, error)
     return dict(first_direct_error=error,

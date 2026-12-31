@@ -45,7 +45,7 @@ def module_ir(design: Design, source):
             signals[name][field] = ids[expr]
 
     data = {
-        "format": "xdl-ir-v1", "source": str(source), "module": design.name,
+        "format": "xumi-ir-v1", "source": str(source), "module": design.name,
         "at": location(design.at), "variant": design.variant, "parameters": design.params,
         **timing(design.signature()),
         "sync_level": {
@@ -140,7 +140,7 @@ def dump_signature(signature: Signature, source):
                         "domain": p.domain, "at": location(p.at)} for p in items}
 
     data = {
-        "format": "xdl-signature-v1", "source": str(source), "module": signature.name,
+        "format": "xumi-signature-v1", "source": str(source), "module": signature.name,
         "parameters": dict(signature.params), "constraints": predicates(signature.constraints),
         "inputs": ports(signature.inputs), "outputs": ports(signature.outputs),
         **timing(signature),

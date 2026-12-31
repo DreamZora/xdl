@@ -33,7 +33,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=CASES)
     parser.add_argument("--seed", choices=(41, 67), type=int, default=41)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--out", type=Path, default=Path("target/r8/board"))
     parser.add_argument("--check", type=Path, nargs="?", const=HERE)
     args = parser.parse_args()

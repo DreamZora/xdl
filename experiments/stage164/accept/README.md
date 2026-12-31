@@ -7,7 +7,7 @@ python3 -B -m experiments.stage164.accept "$x" --baseline
 python3 -B -m experiments.stage164.accept "$jit" --static-orc --baseline
 ```
 
-宿主需要 Linux x86-64、Python 3.11+ 和 bubblewrap。沿用[只读隔离](../../iteration/standalone.py)，只挂载程序、试验输入和普通程序需用的系统运行库；不挂载仓库、Python 和外部工具。两个程序均用默认解释器。宿主只把输入值交给独立启动的 `xdl`，逐拍比较沿前、沿后引脚与原始预期，再与审阅结果核对。
+宿主需要 Linux x86-64、Python 3.11+ 和 bubblewrap。沿用[只读隔离](../../iteration/standalone.py)，只挂载程序、试验输入和普通程序需用的系统运行库；不挂载仓库、Python 和外部工具。两个程序均用默认解释器。宿主只把输入值交给独立启动的 `xumi`，逐拍比较沿前、沿后引脚与原始预期，再与审阅结果核对。
 
 - 修复：[原工程](../README.md)不清空。只改停采时的行为，会在同时清空和接收时错误输出 5。错标为只检查 `ready` 后，旧审阅只在全量发现。默认 4 位先通过的低四位掩码，改到 9 位则应把 257 完整存回，不能变成 1。
 - 重构：在正确版本中用 `take | flush` 统一控制更新，仍按清空优先。换成下降沿不是等价重构。[事件表](edges.jsonl)第二次输入是复位时的上升沿，此时原设计清零，下降沿版仍为未知。第 5、6 次输入符合停采清空条件但无上升沿；第 7 次才真正采到清空。

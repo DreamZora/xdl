@@ -1,10 +1,10 @@
 //! Parameterized exports need the original (pre-unrolling) source snapshot.
 use serde_json::Value;
-use xdl::project::Build;
+use xumi::project::Build;
 
 #[cfg(all(feature = "named-data", feature = "static-generate"))]
 pub(super) fn generate(build: &Build) -> Result<(String, Value, Value), String> {
-    xdl::rtl::parametric::emit(build).map_err(|err| {
+    xumi::rtl::parametric::emit(build).map_err(|err| {
         format!(
             "{}:{}:{}: {}: {}",
             build.root().design.source,

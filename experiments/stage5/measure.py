@@ -17,7 +17,7 @@ from .oracle import load_cases, validate
 
 
 def export(work, command, case, target):
-    src = work / "input.xdl"
+    src = work / "input.xum"
     src.write_bytes(case.source.read_bytes())
     out = work / f"dut.{target}"
     args = [*command, src.name, "--emit", target, "-o", out.name]

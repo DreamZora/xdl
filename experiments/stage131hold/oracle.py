@@ -1,4 +1,4 @@
-"""Pin-level reference, independent of XDL layouts and generated instances."""
+"""Pin-level reference, independent of Xumi layouts and generated instances."""
 
 from random import Random
 

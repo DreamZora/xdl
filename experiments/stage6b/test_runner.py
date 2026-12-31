@@ -20,7 +20,7 @@ def transcript(case):
 
 class RunnerTests(TestCase):
     def test_required_jobs_and_missing_binary(self):
-        report = runner.accept(Path("/nonexistent/xdl"))
+        report = runner.accept(Path("/nonexistent/xumi"))
         self.assertEqual(report["status"], "tool_error")
         self.assertEqual(len(report["results"]), 38)
         self.assertEqual({row["status"] for row in report["results"]}, {"not_run"})
@@ -49,7 +49,7 @@ class RunnerTests(TestCase):
     def test_fault_requires_exact_first_failure(self):
         case = CASES[0]
         prefix = "\n".join(transcript(case)[:4])
-        detail = 'input.xdl:7:19: E_MISMATCH: event 5 signal=q expected=1 actual=0 inputs='
+        detail = 'input.xum:7:19: E_MISMATCH: event 5 signal=q expected=1 actual=0 inputs='
         message = detail + json.dumps(case.events[4][0])
 
         def check(rc=1, out=prefix, err=message):

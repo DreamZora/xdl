@@ -148,8 +148,8 @@ def engines(root, suite, kernels, complete):
                     or int(r["validate_ns"])+int(r["drive_ns"]) > int(r["dispatch_ns"])
                     or min(int(r[k]) for k in ("kernel_ns", "pipe_ns", "file_ns")) <= 0):
                 raise ValueError(f"{name}: invalid profile, observation count or encoding")
-    table(["负载", "前两条 ms，XDL / I / V", "完整 ms，XDL / I / V", "内核 ms，XDL / I / V",
-           "峰值 KiB，XDL / I / V", "解码 / 编码 ms"])
+    table(["负载", "前两条 ms，Xumi / I / V", "完整 ms，Xumi / I / V", "内核 ms，Xumi / I / V",
+           "峰值 KiB，Xumi / I / V", "解码 / 编码 ms"])
     for name in frozen:
         runs = [direct[name, engine] for engine in ENGINES]
         raw = profile[name,]

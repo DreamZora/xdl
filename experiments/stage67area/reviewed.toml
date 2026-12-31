@@ -3,6 +3,6 @@ source = "tx_clk"
 target = "rx_clk"
 reason = "Request and answer stay asserted until sampled via the two-stage synchronizers."
 waive = [
-  "Recovery.request -> Recovery.xdl$visible$meta",
-  "Recovery.answer -> Recovery.xdl$confirmed$meta"
+  "Recovery.request -> Recovery.xumi$visible$meta",
+  "Recovery.answer -> Recovery.xumi$confirmed$meta"
 ]

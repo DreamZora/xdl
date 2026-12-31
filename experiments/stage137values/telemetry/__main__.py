@@ -92,7 +92,7 @@ def migrate(work, run, req, design, width, variant):
     updated = design.replace("sensor: uint[2], value: sint[W], fault: bit",
                              "fault: bit, value: sint[W], sensor: uint[2]")
     request = dict(req, sim="reordered.jsonl")
-    name = "/project/telemetry.xdl"
+    name = "/project/telemetry.xum"
     if variant != TOP:
         stale = dict(request, overlays={name: updated})
         rejected = json.loads(run("--session-v1", data=(json.dumps(stale) + "\n").encode(), status=1))
@@ -113,22 +113,22 @@ def migrate(work, run, req, design, width, variant):
 
 def variants():
     # Change just one rule between neighboring runs, keeping the datapath intact.
-    design = (HERE / "manual.xdl").read_text()
+    design = (HERE / "manual.xum").read_text()
     yield "manual", design
     design = design.replace("Sample(sensor = 0, value = 0, fault = 0)", "Sample.zero")
     yield "record_zero", design
     design = design.replace("Pair(0)", "Pair.zero")
     yield "array_zero", design
-    yield "telemetry", (HERE / "telemetry.xdl").read_text()
+    yield "telemetry", (HERE / "telemetry.xum").read_text()
 
 
 def replay(work, compiler, width, variant, design):
-    (work / "telemetry.xdl").write_text(design)
+    (work / "telemetry.xum").write_text(design)
     rows = list(samples(width))
     write_rows(work, rows, "samples.jsonl")
-    req = dict(version=1, top="telemetry.xdl", params=dict(W=width),
+    req = dict(version=1, top="telemetry.xum", params=dict(W=width),
                emit=[*FORMATS, "signature", "ir"], sim="samples.jsonl")
-    path = "/project/telemetry.xdl"
+    path = "/project/telemetry.xum"
     edits = [(design.replace("clear ? Pair.zero" if "Pair.zero" in design else "clear ? Pair(0)",
                              "clear ? history"), "E_MISMATCH")]
     if variant == TOP:

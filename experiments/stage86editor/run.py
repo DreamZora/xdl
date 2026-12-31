@@ -7,8 +7,8 @@ import shutil
 import signal
 from tempfile import TemporaryDirectory
 
-from xdl_tools.coverage import decode, require
-from xdl_tools.project import ProjectError, build, digest
+from xumi_tools.coverage import decode, require
+from xumi_tools.project import ProjectError, build, digest
 from ..editor.test_server import LspClient
 from ..stage74edits.measure import finish, launch, timeout
 from ..stage86accept.__main__ import tools

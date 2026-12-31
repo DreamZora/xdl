@@ -22,7 +22,7 @@ OMIT = ("finish & inject & !injected", "finish & inject & injected")
 
 
 def workload(name):
-    with TemporaryDirectory(prefix="xdl-r6c-source-") as tmp:
+    with TemporaryDirectory(prefix="xumi-r6c-source-") as tmp:
         work = Path(tmp)
         case = system.prepare(work, *name.split("/"))
         files = {p.name: p.read_text() for p in work.iterdir() if p.is_file()}

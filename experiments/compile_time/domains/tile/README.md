@@ -1,6 +1,6 @@
 # 张量整机：头部派生量和尾块复用
 
-本轮只迁移 `5b30046c` 的 [engine 顶层](../../../stage102/tensor/design/engine.xdl)。复用[第 102 阶段的预登记、输入、上游许可和替换范围](../../../stage102/tensor/README.md)。三组均显式提供相同的 compute、results 和 std.queues 三个库根；不改任何子模块。
+本轮只迁移 `5b30046c` 的 [engine 顶层](../../../stage102/tensor/design/engine.xum)。复用[第 102 阶段的预登记、输入、上游许可和替换范围](../../../stage102/tensor/README.md)。三组均显式提供相同的 compute、results 和 std.queues 三个库根；不改任何子模块。
 
 1. **现有工程**：主机还要传 X、Y 两个分块数，四条 `where` 排除块数多一或少一。原来和新编译器共同验收同一份源码。
 2. **派生量**：只传 M、K、N、B、U、C、P，按上取整推导两个分块数，地址宽度与存储深度共享同一个派生量；从签名外试图覆盖 X、Y、D 均应拒绝。尾行、列沿用工程各自的公式。

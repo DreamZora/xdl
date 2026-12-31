@@ -2,7 +2,7 @@
 from copy import deepcopy
 from time import monotonic_ns
 
-from xdl_tools.project import build, digest, encoded, ProjectError
+from xumi_tools.project import build, digest, encoded, ProjectError
 from ..stage30c.measure import load
 from . import configure, expression, require
 
@@ -14,14 +14,14 @@ def edit_transform(work, mode):
     """Insert a redundant zero XOR at every implementation of the transform."""
     if mode == "inline":
         sites = {expression(arg, w): arg for arg, w in [("x", 8), ("slice(x, 4, 0)", 5)]}
-        targets = ["left/Left.xdl", "right/Right.xdl"]
+        targets = ["left/Left.xum", "right/Right.xum"]
     elif mode == "std":
         sites = {"binary ^ slice(cat(z, binary), W, 1)": "binary"}
-        targets = ["std/XBinaryToGray.xdl"]
+        targets = ["std/XBinaryToGray.xum"]
     else:
         leaf = "codec" if mode == "user" else "alt"
         sites = {"gray.gray": "x"}
-        targets = [leaf+"/Encoder.xdl"]
+        targets = [leaf+"/Encoder.xum"]
     saved, changes = {}, 0
     for target in targets:
         original = body = saved[target] = (work/target).read_text()
@@ -41,8 +41,8 @@ def content(result):
 
 
 def apply_edits(work, compiler, mode, timings):
-    manifest = work/"xdl.toml"
-    lock, cache, cases = work/"xdl.lock", work/"cache", {}
+    manifest = work/"xumi.toml"
+    lock, cache, cases = work/"xumi.lock", work/"cache", {}
 
     def compare(label, expected, *, update=False):
         start = monotonic_ns()
@@ -83,7 +83,7 @@ def apply_edits(work, compiler, mode, timings):
     baseline = compare("prime", ALL, update=True)
     original = digest(lock)
     compare("hit", [])
-    left = work/"left/Left.xdl"
+    left = work/"left/Left.xum"
     source = left.read_text()
     alias = "QA" if mode == "inline" else "A"
     left.write_text(source.replace(f"as {alias}\n", "as Flip\n").replace(f"= {alias}.", "= Flip."))
@@ -107,13 +107,13 @@ def apply_edits(work, compiler, mode, timings):
 
     # Forge valid JSON, not a parse failure. Try it against a populated cache.
     saved, bad = lock.read_bytes(), load(lock)
-    bad["packages"]["left"]["sha256"]["codec/Encoder.xdl"] = "0"*64
+    bad["packages"]["left"]["sha256"]["codec/Encoder.xum"] = "0"*64
     lock.write_bytes(encoded(bad))
-    failure("tamper", "E_LOCK", "codec/Encoder.xdl")
+    failure("tamper", "E_LOCK", "codec/Encoder.xum")
     lock.write_bytes(saved)
     compare("undo_tamper", [])
 
-    path = work/"left/xdl.toml"
+    path = work/"left/xumi.toml"
     path.write_text(path.read_text().replace("../codec/", "../alt/"))
     failure("split", "E_LIBRARY", "conflicting library acme.codec")
     trace = work/"rows.jsonl"

@@ -131,13 +131,13 @@ def forwarding(compiler):
     ram = Case("read_new", 8, 3)
     rows = ram.rows()
     top = SimpleNamespace(name="Forward", top="Forward", ports=ram.ports)
-    source = (HERE / "Forward.xdl").read_text()
+    source = (HERE / "Forward.xum").read_text()
     # This case drives a full write and read at the unused address code.
     bad = next(i for i, r in enumerate(rows, 1) if r["inputs"]["raddr"] == ram.depth)
     expected = (bad, "after", "q", "00000000", "11111111")
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        cmd = [compiler, "Forward.xdl", "--library-root", LIB, "-P", "W=8", "-P", "D=3"]
+        cmd = [compiler, "Forward.xum", "--library-root", LIB, "-P", "W=8", "-P", "D=3"]
         costs = {}
         for failure in (None, expected):
             text = edit(source, " & (raddr <= D - 1)", "") if failure else source

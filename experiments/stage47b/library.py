@@ -18,11 +18,11 @@ from .__main__ import CATALOG, ROOT, TOOL
 def evaluate(work, compiler, jit):
     spec, fixture, _ = case("Mac2")
     project(work, compiler, spec)
-    caller = work / "Mac2.xdl"
-    source = work / "Mac2.xdl.in"
-    manifest = work / "math.xdl"
-    manifest.write_text('library Arithmetic {\n    export Mac1 from "Mac1.xdl"\n'
-                        '    private Mul8 from "Mul8.xdl"\n}\n')
+    caller = work / "Mac2.xum"
+    source = work / "Mac2.xum.in"
+    manifest = work / "math.xum"
+    manifest.write_text('library Arithmetic {\n    export Mac1 from "Mac1.xum"\n'
+                        '    private Mul8 from "Mul8.xum"\n}\n')
     original = 'import common.math as M\n' + template("Mac2").replace(" = Mac1(", " = M.Mac1(")
     source.write_text(original)
     plan = work / "plan.json"
@@ -42,9 +42,9 @@ def evaluate(work, compiler, jit):
     source.write_text(original)
     caller.write_text(run([*generate, *binding]).stdout)
     report = json.loads(run([*TOOL, "check", CATALOG, plan, caller, *params, *binding]).stdout)
-    wiring = json.loads(run([sys.executable, "-m", "xdl_tools.wiring", "check", intent, caller,
+    wiring = json.loads(run([sys.executable, "-m", "xumi_tools.wiring", "check", intent, caller,
                              "--compiler", compiler, *binding]).stdout)
-    expected = {str(path): digest(path) for path in work.glob("*.xdl")}
+    expected = {str(path): digest(path) for path in work.glob("*.xum")}
     if report["sources"] != expected or wiring["sources"] != expected or len(expected) != 4:
         raise ValueError("missing library manifest, private module or caller")
     (work / "vectors.jsonl").write_text(vectors_text(fixture))
@@ -56,7 +56,7 @@ def evaluate(work, compiler, jit):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--orc", type=Path, required=True)
     args = cli.parse_args()
     with TemporaryDirectory() as tmp:

@@ -1,3 +1,0 @@
-library order {
-    export reverse_groups from "reverse_groups.xdl"
-}

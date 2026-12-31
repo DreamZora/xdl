@@ -31,7 +31,7 @@ def mutation(path, old, new):
 
 def command(compiler, top):
     args = [compiler, top]
-    for lib in sorted(top.parent.glob("*.xdl")):
+    for lib in sorted(top.parent.glob("*.xum")):
         if lib != top:
             args += ["--lib", lib]
     return args
@@ -71,11 +71,11 @@ def original(report):
 
 def mcu(work, compiler):
     generate.materialize(work, "full")
-    top = work / "Mcu.xdl"
+    top = work / "Mcu.xum"
     cmd = command(compiler, top)
     clean = check("mcu", cmd)
     report = original(clean)
-    wd = work / "ApbWatchdog.xdl"
+    wd = work / "ApbWatchdog.xum"
     leaf = [compiler, wd]
     wd_rows = watchdog.suite()[0]
     rows = system.trace("full", firmware.expected(True))
@@ -88,17 +88,17 @@ def mcu(work, compiler):
         report["mask"] = check("mcu", cmd, "Mcu.local_addr", "Address.offset", "expected 15, got 7")
         report["mask_first"] = simulate(cmd, rows, (122, "pslverr", 0, 1))
     with mutation(wd, "expire | (cause & !clear)", "(expire | cause) & !clear"):
-        report["priority"] = check("mcu", cmd, "Mcu.watchdog.cause", "ApbWatchdog.xdl:36:")
+        report["priority"] = check("mcu", cmd, "Mcu.watchdog.cause", "ApbWatchdog.xum:36:")
         report["priority_first"] = simulate(leaf, wd_rows, (36, "wd_cause", 1, 0))
-    with mutation(work / "ApbGpio.xdl", "bit_at(pstrb, 1)", "bit_at(pstrb, 0)"):
-        report["lane"] = check("mcu", cmd, "Mcu.gpio.d1", "bit_at", "ApbGpio.xdl:17:")
+    with mutation(work / "ApbGpio.xum", "bit_at(pstrb, 1)", "bit_at(pstrb, 0)"):
+        report["lane"] = check("mcu", cmd, "Mcu.gpio.d1", "bit_at", "ApbGpio.xum:17:")
     with mutation(top, "psel = select_watchdog,", "psel = select_gpio,"):
         report["select"] = check("mcu", cmd, "Mcu.watchdog.psel", "Mcu.select_watchdog",
-                                 "Mcu.select_gpio", "ApbWatchdog.xdl:")
+                                 "Mcu.select_gpio", "ApbWatchdog.xum:")
     with mutation(top, "wd_reset = watchdog.wd_reset\n        drive wd_cause = watchdog.wd_cause",
                   "wd_reset = watchdog.wd_cause\n        drive wd_cause = watchdog.wd_reset"):
         report["swapped"] = check("mcu", cmd, "Mcu.wd_cause", "Mcu.watchdog.wd_reset",
-                                  "Mcu.watchdog.wd_cause", "ApbWatchdog.xdl:")
+                                  "Mcu.watchdog.wd_cause", "ApbWatchdog.xum:")
     if clean != check("mcu", cmd):
         raise ValueError("MCU not restored")
     return report
@@ -121,7 +121,7 @@ def video(work, compiler):
     for filename in SOURCES:
         path = Path(filename)
         (work / path.name).write_bytes(path.read_bytes())
-    top = work / "VideoEdge.xdl"
+    top = work / "VideoEdge.xum"
     cmd = command(compiler, top)
     clean = check("video", cmd)
     report = original(clean)
@@ -133,11 +133,11 @@ def video(work, compiler):
         ("missing", valid, "", ("E_PORT:", "missing inputs", "valid_in", "VideoEdge.stage")),
         ("direction", valid, "valid_out = window.valid_out,", ("E_PORT:", "has no input valid_out")),
         ("backpressure", "ready_out = stage.ready_in", "ready_out = ready_out",
-         ("VideoEdge.window.ready_out", "Window.xdl:", "VideoEdge.stage.ready_in", "next.xdl:")),
+         ("VideoEdge.window.ready_out", "Window.xum:", "VideoEdge.stage.ready_in", "next.xum:")),
         ("pack", "cat(window.top_y, window.left)", "cat(window.left, window.top_y)",
          ("VideoEdge.tag", "VideoEdge.window.top_y", "VideoEdge.window.left")),
         ("unpack", "drive x = slice(stage.data_out, 10, 8)", "drive x = slice(stage.data_out, 13, 11)",
-         ("VideoEdge.x", "Pixel.x", "slice", "VideoEdge.xdl:41:")),
+         ("VideoEdge.x", "Pixel.x", "slice", "VideoEdge.xum:41:")),
         ("pixel", "slice(window.pixels, 47, 40)", "slice(window.pixels, 39, 32)",
          ("VideoEdge.e", "Patch.e", "slice")),
     ):
@@ -152,7 +152,7 @@ def video(work, compiler):
     if clean != check("video", cmd):
         raise ValueError("video not restored")
     top.write_text(migrate(top.read_text()))
-    layout = work.parent / "Pixel.xdl"
+    layout = work.parent / "Pixel.xum"
     if baseline != events(work, [*cmd, "--lib", layout], rows, PORTS[1]):
         raise ValueError("video changed after migration")
     report["migrated"] = dict(source=digest(top), layout=digest(layout),
@@ -162,7 +162,7 @@ def video(work, compiler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--hardware", action="store_true", help="also synthesize layouts with Yosys")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)

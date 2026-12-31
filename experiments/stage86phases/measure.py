@@ -9,8 +9,8 @@ import signal
 from tempfile import TemporaryDirectory
 from time import monotonic_ns
 
-from xdl_tools.coverage import require
-from xdl_tools.project import digest
+from xumi_tools.coverage import require
+from xumi_tools.project import digest
 from ..stage74edits.measure import finish, launch, memory, timeout
 from ..stage86edits import RC2, SYSTEMS, Design, sha
 from ..stage86edits.measure import compare, exchange, populate, save, sched

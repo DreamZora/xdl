@@ -16,7 +16,7 @@ from .report import check_record, inputs
 
 
 def verify(compiler, bus, profile, target):
-    with TemporaryDirectory(prefix="xdl-r5-hw-") as tmp:
+    with TemporaryDirectory(prefix="xumi-r5-hw-") as tmp:
         work = Path(tmp)
         case = prepare(work, bus, profile)
         stimulus = inputs(work, bus, case)

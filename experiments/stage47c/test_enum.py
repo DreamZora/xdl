@@ -7,7 +7,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.enums import EnumError, generate, verify
+from xumi_tools.enums import EnumError, generate, verify
 
 HERE = Path(__file__).parent
 
@@ -96,17 +96,17 @@ class EnumTest(unittest.TestCase):
 
     def test_cli(self):
         with TemporaryDirectory() as tmp:
-            decl, xdl, trace = [Path(tmp)/name for name in ("test.json", "AudioMode.xdl", "map.json")]
+            decl, xumi, trace = [Path(tmp)/name for name in ("test.json", "AudioMode.xum", "map.json")]
             decl.write_bytes(raw())
-            cmd = [sys.executable, "-m", "xdl_tools.enums", decl]
-            xdl.write_bytes(run(cmd, capture_output=True, check=True).stdout)
+            cmd = [sys.executable, "-m", "xumi_tools.enums", decl]
+            xumi.write_bytes(run(cmd, capture_output=True, check=True).stdout)
             trace.write_bytes(run([*cmd, "--map"], capture_output=True, check=True).stdout)
-            run([*cmd, "--check", xdl, trace], capture_output=True, check=True)
-            mismatch = run([*cmd, "--compact", "--check", xdl, trace], capture_output=True)
+            run([*cmd, "--check", xumi, trace], capture_output=True, check=True)
+            mismatch = run([*cmd, "--compact", "--check", xumi, trace], capture_output=True)
             self.assertEqual(mismatch.returncode, 1)
             self.assertIn(b"E_STALE_SOURCE", mismatch.stderr)
             decl.write_bytes(raw() + b"\n")
-            result = run([*cmd, "--check", xdl, trace], capture_output=True)
+            result = run([*cmd, "--check", xumi, trace], capture_output=True)
             self.assertEqual((result.returncode, result.stdout), (1, b""))
             self.assertIn(b"E_STALE_MAP", result.stderr)
             decl.write_bytes(raw().replace(b'"Reverse": 2', b'"Reverse": 0'))

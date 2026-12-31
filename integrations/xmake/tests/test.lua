@@ -6,22 +6,22 @@ function _fails(argv, opt)
     return os.execv(os.programfile(), argv, failopt) ~= 0
 end
 
-function _test_outputs(dir, opt, xdl)
-    os.cp(path.join(os.scriptdir(), "src", "lane.xdl"), dir)
-    os.cp(path.join(os.scriptdir(), "src", "top.xdl"), path.join(dir, "top module.xdl"))
+function _test_outputs(dir, opt, xumi)
+    os.cp(path.join(os.scriptdir(), "src", "lane.xum"), dir)
+    os.cp(path.join(os.scriptdir(), "src", "top.xum"), path.join(dir, "top module.xum"))
     local project = path.join(dir, "xmake.lua")
     io.writefile(project, [[
 set_targetdir("out dir")
 target("implicit")
-    add_rules("@addon/xdl/build")
-    add_files("lane.xdl")
+    add_rules("@addon/xumi/build")
+    add_files("lane.xum")
 for _, mode in ipairs({"sv", "verilog", "rtlil", "gates", "ir", "timing", "signature", "verification",
                        "sources", "source-graph", "map", "netmap"}) do
     target(mode)
-        add_rules("@addon/xdl/build", {format = mode})
-        add_files("lane.xdl")
-        add_files("top module.xdl", {top = true})
-        add_values("xdl.params", "N=5")
+        add_rules("@addon/xumi/build", {format = mode})
+        add_files("lane.xum")
+        add_files("top module.xum", {top = true})
+        add_values("xumi.params", "N=5")
 end
 ]])
     local function read(name)
@@ -43,12 +43,12 @@ end
     local formats = {ir = "project", map = "rtl-map"}
     for _, mode in ipairs({"ir", "timing", "signature", "verification", "sources", "source-graph", "map", "netmap"}) do
         local data = json.decode(read(mode .. "." .. mode .. ".json"))
-        assert(data.format:startswith("xdl-" .. (formats[mode] or mode) .. "-"))
+        assert(data.format:startswith("xumi-" .. (formats[mode] or mode) .. "-"))
     end
     local info = os.iorunv(os.programfile(), {"show", "-t", "verilog", "--format=json"}, opt)
     local details = json.decode(info)
     assert(details.kind == "binary")
-    assert(details.linker.program == xdl)
+    assert(details.linker.program == xumi)
     assert(not os.iorunv(os.programfile(), {"-v"}, opt):find("--emit", 1, true))
     os.rm(path.join(dir, "out dir", "verilog.v"))
     os.runv(os.programfile(), {"build", "verilog"}, opt)
@@ -57,8 +57,8 @@ end
     assert(not os.isfile(path.join(dir, "out dir", "sv.sv")))
     io.writefile(project, [[
 target("ambiguous")
-    add_rules("@addon/xdl/build")
-    add_files("*.xdl")
+    add_rules("@addon/xumi/build")
+    add_files("*.xum")
 ]])
     os.runv(os.programfile(), {"f", "-c", "-y"}, opt)
     assert(_fails({}, opt))
@@ -69,27 +69,27 @@ function _test_roots(dir, opt)
     os.mkdir(path.join(dir, "b", "local"))
     io.writefile(path.join(dir, "xmake.lua"), [[
 target("imported")
-    add_rules("@addon/xdl/build")
+    add_rules("@addon/xumi/build")
     add_includedirs("a", "b")
-    add_files("top.xdl")
+    add_files("top.xum")
     set_targetdir("out")
 ]])
-    io.writefile(path.join(dir, "top.xdl"), [[
+    io.writefile(path.join(dir, "top.xum"), [[
 import local.arith
 module top(in a: uint[8], out y: uint[8]) {
     inst u = arith.lane(a = a)
     drive y = u.y
 }
 ]])
-    local index = path.join(dir, "a", "local", "arith.xdl")
-    local duplicate = path.join(dir, "b", "local", "arith.xdl")
-    io.writefile(index, 'library arith { export lane from "lane.xdl" }')
-    local lane = path.join(dir, "a", "local", "lane.xdl")
-    os.cp(path.join(os.scriptdir(), "src", "lane.xdl"), lane)
+    local index = path.join(dir, "a", "local", "arith.xum")
+    local duplicate = path.join(dir, "b", "local", "arith.xum")
+    io.writefile(index, 'library arith { export lane from "lane.xum" }')
+    local lane = path.join(dir, "a", "local", "lane.xum")
+    os.cp(path.join(os.scriptdir(), "src", "lane.xum"), lane)
     -- Only the edited leaf may invalidate the output, even on fast builders.
     local earlier = {mtime = os.time() - 10}
     os.touch(index, earlier)
-    os.touch(path.join(dir, "top.xdl"), earlier)
+    os.touch(path.join(dir, "top.xum"), earlier)
     os.runv(os.programfile(), {"build", "-y"}, opt)
     local artifact = path.join(dir, "out", "imported.sv")
     local before = io.readfile(artifact)
@@ -107,36 +107,36 @@ module top(in a: uint[8], out y: uint[8]) {
     os.runv(os.programfile(), {}, opt)
 end
 
-function _test_project(dir, opt, xdl)
+function _test_project(dir, opt, xumi)
     local board = path.join(dir, "my board")
     os.mkdir(board)
     io.writefile(path.join(dir, "xmake.lua"), [[
 target("echo")
-    add_rules("@addon/xdl/project", {format = "verilog"})
-    add_files("my board/xdl.toml")
-    set_values("xdl.config", "wide")
-    set_values("xdl.locked", true)
+    add_rules("@addon/xumi/project", {format = "verilog"})
+    add_files("my board/xumi.toml")
+    set_values("xumi.config", "wide")
+    set_values("xumi.locked", true)
     set_targetdir("out")
 ]])
-    local manifest = path.join(board, "xdl.toml")
+    local manifest = path.join(board, "xumi.toml")
     io.writefile(manifest, [=[
 version = 1
 top = "echo"
-source = "echo.xdl"
+source = "echo.xum"
 tests = { smoke = "test.jsonl" }
 
 [[config]]
 name = "wide"
 params = { N = 16 }
 ]=])
-    io.writefile(path.join(board, "echo.xdl"), [[
+    io.writefile(path.join(board, "echo.xum"), [[
 module echo[N: pos = 8](in a: uint[N], out y: uint[N]) {
     drive y = a
 }
 ]])
     local vectors = path.join(board, "test.jsonl")
     io.writefile(vectors, '{"inputs":{"a":3},"expect":{"y":3}}\n')
-    os.runv(xdl, {"project", manifest, "--write-lock"}, opt)
+    os.runv(xumi, {"project", manifest, "--write-lock"}, opt)
     os.runv(os.programfile(), {"build", "-y"}, opt)
     local output = path.join(dir, "out", "echo.v")
     local rtl = io.readfile(output)
@@ -149,13 +149,14 @@ module echo[N: pos = 8](in a: uint[N], out y: uint[N]) {
     assert(os.iorunv(os.programfile(), {"-v"}, opt):find("--emit v", 1, true))
     local report = os.iorunv(os.programfile(), {"run", "echo"}, opt)
     assert(json.decode(report).status == "passed")
-    os.rm(path.join(board, "xdl.lock"))
+    os.rm(path.join(board, "xumi.lock"))
     assert(_fails({}, opt))
 end
 
 function _test_create(dir, opt)
-    os.runv(os.programfile(), {"create", "-l", "xdl", "led-blink"}, opt)
+    os.runv(os.programfile(), {"create", "-l", "xumi", "led-blink"}, opt)
     opt.curdir = path.join(dir, "led-blink")
+    assert(os.isfile(path.join(opt.curdir, "src", "blink.xum")))
     os.runv(os.programfile(), {"build", "-y"}, opt)
     assert(#os.files(path.join(opt.curdir, "build", "**", "led-blink.sv")) == 1)
     local output = os.iorunv(os.programfile(), {"run", "led-blink"}, opt)
@@ -168,12 +169,25 @@ function _test_create(dir, opt)
 ]])
     local events = os.iorunv(os.programfile(), {"run", "-w", "tests", "led-blink", "--events", "events.jsonl"}, opt)
     assert(events:find('"events":2', 1, true))
+
+    -- Check that the timing file reaches the compiler as a constraint, not a module.
+    io.writefile(path.join(opt.curdir, "board.xumt"), "timing for blink { clock clk = 50MHz }")
+    io.writefile(path.join(opt.curdir, "xmake.lua"), [[
+target("board")
+    add_rules("@addon/xumi/build", {format = "timing"})
+    add_files("src/blink.xum", "board.xumt")
+    set_targetdir("out")
+]])
+    os.runv(os.programfile(), {"f", "-c", "-y"}, opt)
+    os.runv(os.programfile(), {}, opt)
+    local timing = json.loadfile(path.join(opt.curdir, "out", "board.timing.json"))
+    assert(timing.clocks[1].period_ns == "20")
 end
 
 -- Install only into a temporary registry. Accept an unpacked release directory
 -- so verification never falls back to the working tree for missing files.
 function main(addon)
-    local xdl = assert(find_program(os.getenv("XDL") or "xdl"), "set XDL to the path of the compiler")
+    local xumi = assert(find_program(os.getenv("XUMI") or "xumi"), "set XUMI to the path of the compiler")
     local root = path.absolute(os.tmpfile() .. ".dir")
     os.mkdir(root)
     local registry = path.join(root, "global")
@@ -185,9 +199,9 @@ function main(addon)
     for _, case in ipairs({"outputs", "roots", "project", "create"}) do
         local dir = path.join(root, case)
         os.mkdir(dir)
-        local opt = {curdir = dir, setenvs = {XMAKE_GLOBALDIR = registry, XMAKE_CONFIGDIR = dir, XDL = xdl}}
-        print("XDL: %s", case)
-        tests[case](dir, opt, xdl)
+        local opt = {curdir = dir, setenvs = {XMAKE_GLOBALDIR = registry, XMAKE_CONFIGDIR = dir, XUMI = xumi}}
+        print("Xumi: %s", case)
+        tests[case](dir, opt, xumi)
     end
     os.rm(root)
 end

@@ -1,4 +1,4 @@
-"""FIR landmarks computed from the accepted sequence, independently of XDL."""
+"""FIR landmarks computed from the accepted sequence, independently of XUMI."""
 import unittest
 
 from .fir import quantize, suite

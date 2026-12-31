@@ -34,12 +34,12 @@ def check(exe, static, minimal):
 
         def cases(name, rows, *args):
             data = "".join(json.dumps(dict(inputs=x, expect=y)) + "\n" for x, y in rows)
-            return replay(name + ".xdl", data.encode(), *args)
+            return replay(name + ".xum", data.encode(), *args)
 
         # Feed the published examples back unchanged, including all their comments.
         published = 0
         for name in sorted(topics):
-            file = name + ".xdl"
+            file = name + ".xum"
             source = run("explain", name)
             (work/file).write_bytes(source)
             samples = b"".join(line[3:] for line in source.splitlines(keepends=True)
@@ -49,8 +49,8 @@ def check(exe, static, minimal):
         # A query is not a language alias. The original sources must still fail.
         for name, code in [("concat", "E_CALL"), ("mode", "E_TYPE"),
                            ("bit", "E_SYNTAX" if minimal else "E_NAME")]:
-            (work/"bad.xdl").write_bytes((HERE/"missed"/(name + ".xdl")).read_bytes())
-            run("bad.xdl", error=code)
+            (work/"bad.xum").write_bytes((HERE/"missed"/(name + ".xum")).read_bytes())
+            run("bad.xum", error=code)
         searches = {
             "cat": ["concat"], "bit_at": ["bit", "bits", "slice"],
             "parameters": ["where"], "syntax": ["arithmetic", "+&"], "E_TYPE": ["signed", "sint"],
@@ -62,7 +62,7 @@ def check(exe, static, minimal):
         for name, terms in searches.items():
             for term in terms:
                 if name in topics:
-                    require(run("explain", term) == (work/(name+".xdl")).read_bytes(), term)
+                    require(run("explain", term) == (work/(name+".xum")).read_bytes(), term)
                 else:
                     run("explain", term, error="E_REQUEST")
         independent = cases("cat", [
@@ -85,9 +85,9 @@ def check(exe, static, minimal):
         independent += cases("E_DIV", [({}, {"bytes": 1})], "-P", "BITS=8")
         flip = "module flip(in d:uint[4], out q:uint[4]) { drive q = d ^ 15 }"
         for op in ("~d", "!d"):
-            (work/"flip.xdl").write_text(flip.replace("d ^ 15", op))
-            run("flip.xdl", error="word ^ mask")
-        (work/"flip.xdl").write_text(flip)
+            (work/"flip.xum").write_text(flip.replace("d ^ 15", op))
+            run("flip.xum", error="word ^ mask")
+        (work/"flip.xum").write_text(flip)
         independent += cases("flip", [({"d": n}, {"q": 15 - n}) for n in range(16)])
         if not minimal:
             independent += cases("sar", [
@@ -100,17 +100,17 @@ def check(exe, static, minimal):
             branch = "if ON { let v = d } else { let v = !d } "
             clock = "sync rising(c) reset high(r) { "
             end = "drive q = v } }"
-            (work/"mixed.xdl").write_text(head + branch + clock + end)
-            run("mixed.xdl", error="inside sync")
-            (work/"mixed.xdl").write_text(head + clock + branch + end)
+            (work/"mixed.xum").write_text(head + branch + clock + end)
+            run("mixed.xum", error="inside sync")
+            (work/"mixed.xum").write_text(head + clock + branch + end)
             for mode in (0, 1):
                 independent += cases("mixed", [
                     ({"r": 1 - d, "d": d}, {"q": d if mode else 1 - d}) for d in (0, 1)
                 ], "-P", "ON=true" if mode else "ON=false")
-            layout = (work/"unpack.xdl").read_text()
-            (work/"wrong.xdl").write_text(layout.replace("let items = Pair(raw)",
+            layout = (work/"unpack.xum").read_text()
+            (work/"wrong.xum").write_text(layout.replace("let items = Pair(raw)",
                                                          "let items = unpack(Pair, raw)"))
-            run("wrong.xdl", error="E_TYPE: unpack requires a concrete record")
+            run("wrong.xum", error="E_TYPE: unpack requires a concrete record")
             independent += cases("unpack", [
                 ({"raw": n}, dict(first_field=n//4, first_item=n % 4, from_record=n, from_array=n))
                 for n in range(16)
@@ -119,7 +119,7 @@ def check(exe, static, minimal):
                 params = ("-P", f"MODE={mode}")
                 independent += cases("if", [({"d": d}, {"q": d ^ (mode-1)}) for d in (0, 1)],
                                      *params)
-                ir = json.loads(run("if.xdl", *params, "--emit", "ir"))
+                ir = json.loads(run("if.xum", *params, "--emit", "ir"))
                 require({node["op"] for node in ir["nodes"]} ==
                         ({"ref", "!"} if mode == 2 else {"ref"}), ir)
             independent += cases("array_collect", [
@@ -130,46 +130,46 @@ def check(exe, static, minimal):
             for a in range(-8, 8) for b in range(-8, 8)
         ])
 
-        names = HERE / "missed" / "reserved.xdl"
-        (work / "reserved.xdl").write_bytes(names.read_bytes())
-        run("reserved.xdl", error="reserved.xdl:2:9: E_NAME: expected an identifier, got low "
-            "(reserved word). See 'xdl explain E_NAME'. Try 'low_data'")
+        names = HERE / "missed" / "reserved.xum"
+        (work / "reserved.xum").write_bytes(names.read_bytes())
+        run("reserved.xum", error="reserved.xum:2:9: E_NAME: expected an identifier, got low "
+            "(reserved word). See 'xumi explain E_NAME'. Try 'low_data'")
         repaired = run("explain", "E_NAME")
-        (work / "reserved.xdl").write_bytes(repaired)
+        (work / "reserved.xum").write_bytes(repaired)
         independent += cases("reserved", [
             ({"word": n}, {"q": (n % 16) * 16 + n // 16}) for n in range(256)
         ])
 
         # Integer 0 is not a boolean, even on a build without static if.
-        run("parameters.xdl", "-P", "HIGH=0", error="5:44: E_PARAM")
-        run("parameters.xdl", "-P", "INDEX=false", error="E_PARAM")
-        run("parameters.xdl", "-P", "W=0", error="E_PARAM")
-        require(run("explain", "parameters") == (work/"parameters.xdl").read_bytes(), "parameters")
+        run("parameters.xum", "-P", "HIGH=0", error="5:44: E_PARAM")
+        run("parameters.xum", "-P", "INDEX=false", error="E_PARAM")
+        run("parameters.xum", "-P", "W=0", error="E_PARAM")
+        require(run("explain", "parameters") == (work/"parameters.xum").read_bytes(), "parameters")
         independent += cases("parameters", [({"d": 4}, {"q": 1}), ({"d": 8}, {"q": 0})],
                              "-P", "HIGH=false", "-P", "INDEX=2")
 
         # A let after next is now legal. A late register still fails.
-        order = (HERE/"order.xdl").read_text()
+        order = (HERE/"order.xum").read_text()
         late = order.replace("reg saved: bit = 0\n        next saved = d",
                              "next saved = d\n        reg saved: bit = 0")
-        (work/"order.xdl").write_text(late)
-        run("order.xdl", error="order.xdl:4:9: E_SYNTAX")
-        require(run("explain", "E_SYNTAX") == (work/"E_SYNTAX.xdl").read_bytes(), "E_SYNTAX")
-        (work/"order.xdl").write_text(order)
-        independent += replay("order.xdl", (HERE/"order.jsonl").read_bytes())
+        (work/"order.xum").write_text(late)
+        run("order.xum", error="order.xum:4:9: E_SYNTAX")
+        require(run("explain", "E_SYNTAX") == (work/"E_SYNTAX.xum").read_bytes(), "E_SYNTAX")
+        (work/"order.xum").write_text(order)
+        independent += replay("order.xum", (HERE/"order.jsonl").read_bytes())
 
         # The nat parameter now works without changing the source.
         if not minimal:
-            (work/"flag.xdl").write_bytes((HERE/"flag.xdl").read_bytes())
-            independent += replay("flag.xdl", (HERE/"flag.jsonl").read_bytes())
+            (work/"flag.xum").write_bytes((HERE/"flag.xum").read_bytes())
+            independent += replay("flag.xum", (HERE/"flag.jsonl").read_bytes())
             independent += cases("flag", [({"d": 1}, {"q": 0})], "-P", "FLAG=1")
 
-        sign = (HERE/"sign.xdl").read_text()
-        (work/"sign.xdl").write_text(sign)
-        run("sign.xdl", error="sign.xdl:2:18: E_TYPE")
-        require(run("explain", "E_TYPE") == (work/"E_TYPE.xdl").read_bytes(), "E_TYPE")
-        (work/"sign.xdl").write_text(sign.replace("a < b", "a < as_sint(b)"))
-        independent += replay("sign.xdl", (HERE/"sign.jsonl").read_bytes())
+        sign = (HERE/"sign.xum").read_text()
+        (work/"sign.xum").write_text(sign)
+        run("sign.xum", error="sign.xum:2:18: E_TYPE")
+        require(run("explain", "E_TYPE") == (work/"E_TYPE.xum").read_bytes(), "E_TYPE")
+        (work/"sign.xum").write_text(sign.replace("a < b", "a < as_sint(b)"))
+        independent += replay("sign.xum", (HERE/"sign.jsonl").read_bytes())
         print(json.dumps(dict(topics=len(topics), published=published, independent=independent,
                               corrections=5 if minimal else 6, rejected_sources=6 if minimal else 8)))
 

@@ -1,13 +1,13 @@
 import unittest
 
-from xdl_tools.editor.syntax import symbols
-from xdl_tools.editor.text import offset
+from xumi_tools.editor.syntax import symbols
+from xumi_tools.editor.text import offset
 from .test_layout import FUNCTION, PUBLIC
 
 
 class Outline(unittest.TestCase):
     def outline(self, source):
-        uri = "file:///tmp/example.xdl"
+        uri = "file:///tmp/example.xum"
         result = symbols(uri, source)
         for item in result:
             loc = item["location"]
@@ -18,7 +18,7 @@ class Outline(unittest.TestCase):
         return [(s["name"], s["kind"], s.get("containerName")) for s in result]
 
     def test_duplicate_spellings_have_distinct_owners(self):
-        outline = self.outline((PUBLIC / "ClaimSet.xdl").read_text())
+        outline = self.outline((PUBLIC / "ClaimSet.xum").read_text())
         self.assertEqual(outline.count(("N", 14, "ClaimSet")), 1)
         self.assertEqual([n for n in outline if n[0] == "N"], [("N", 14, "ClaimSet")])
         for name, kind in [("Load", 10), ("Claim", 23), ("Snapshot", 11), ("prefer", 12),
@@ -46,6 +46,6 @@ class Outline(unittest.TestCase):
         self.assertIn(("side", 13, "Pick.greater"), outline)
         self.assertEqual([r for r in outline if r[0] == "a"],
                          [("a", 8, "Pick"), ("a", 13, "Pick.greater")])
-        outline = self.outline((PUBLIC / "library" / "XPopCount.xdl").read_text())
+        outline = self.outline((PUBLIC / "library" / "XPopCount.xum").read_text())
         self.assertEqual([r for r in outline if r[0] == "chunk"], [("chunk", 19, "XPopCount")])
         self.assertIn(("i", 14, "XPopCount"), outline)

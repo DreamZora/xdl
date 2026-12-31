@@ -26,7 +26,7 @@ def inventory(ir):
         levels = unit["sync_level"]
         for sync, level in levels.items():
             meta, final = level["stages"]
-            if sync != final or not meta.startswith("xdl$"):
+            if sync != final or not meta.startswith("xumi$"):
                 raise ValueError(f"unexpected synchronizer {name}.{sync}")
             for pin, source in [(meta, level["source"]), (final, meta)]:
                 obj = signals[pin]

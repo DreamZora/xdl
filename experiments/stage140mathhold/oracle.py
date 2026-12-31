@@ -1,4 +1,4 @@
-"""Integer reference, independent of tree topology and XDL width functions."""
+"""Integer reference, independent of tree topology and Xumi width functions."""
 from itertools import product
 from random import Random
 

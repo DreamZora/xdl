@@ -1,4 +1,4 @@
-"""Frozen per-pixel oracle and an explicit XDL implementation of the same wiring."""
+"""Frozen per-pixel oracle and an explicit Xumi implementation of the same wiring."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -9,7 +9,7 @@ from ..stage39b.shared import require
 from .oracle import GROUPS, FAULTS, rows
 
 HERE = Path(__file__).resolve().parent
-FILE = "Strip.xdl"
+FILE = "Strip.xum"
 SEAL = "602dfaf519832ca37ba3b390b24c58e184630dbe7eae5a1a1dfda2b2ad23e957"
 MUTATIONS = {
     "left": ("shl(dots, offset)", "shr(dots, offset)"),

@@ -4,8 +4,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STD = Path("stdlib/std")
-FILES = [STD/f"{name}.xdl" for name in ("crossing", "XResetReady", "XEventBridge", "XAsyncFifo")]
-BIND = ["--library", "std.crossing=stdlib/std/crossing.xdl"]
+FILES = [STD/f"{name}.xum" for name in ("crossing", "XResetReady", "XEventBridge", "XAsyncFifo")]
+BIND = ["--library", "std.crossing=stdlib/std/crossing.xum"]
 
 
 @dataclass(frozen=True)

@@ -12,10 +12,10 @@ cargo build --release --locked
 python3 -m experiments.round3.allocator.migrate
 python3 -m experiments.round3.allocator --quick --check
 LLVM_CONFIG=llvm-config-21 cargo build --release --locked --features llvm-orc --target-dir target/allocator-orc
-python3 -m experiments.round3.allocator --orc target/allocator-orc/release/xdl --check --json target/allocator.json
+python3 -m experiments.round3.allocator --orc target/allocator-orc/release/xumi --check --json target/allocator.json
 ```
 
-`--check` 核对已运行部分，排除可能随构建变化的编译器散列。硬件模式保留 Yosys 和 Icarus 的版本与计数。省略 `--orc` 时该项标为未查。原归档用当时已有的 ORC 版本。按上述命令独立重建后本次再次全量通过，与原档逐字节相同。ORC 返回 `E_TARGET` 并定位 [notes_a](Allocator.xdl#L12)，未执行存储仿真。
+`--check` 核对已运行部分，排除可能随构建变化的编译器散列。硬件模式保留 Yosys 和 Icarus 的版本与计数。省略 `--orc` 时该项标为未查。原归档用当时已有的 ORC 版本。按上述命令独立重建后本次再次全量通过，与原档逐字节相同。ORC 返回 `E_TARGET` 并定位 [notes_a](Allocator.xum#L12)，未执行存储仿真。
 
 ## 候选逐项判定
 
@@ -26,7 +26,7 @@ python3 -m experiments.round3.allocator --orc target/allocator-orc/release/xdl -
 | E · F14、F18 | 直接调用[冻结报告](../../round2/resources/report.py)和冷热对照。原版、六个单点故障、恢复共八步，每次换源只重建 Allocator，直接重复复用，冷构建产物相同。七次切换共拒绝 7 张旧映射、28 份旧产物。另将 B 的声明位置指向 A，按源身份拒绝。报告开关前后四份摘要一致，回滚恢复原始产物。保留可选工具。 |
 | E · F19 | [观测器](../../round2/known/observe.py)直接用同一独立参考检查普通值与逐位值。普通路径命中 5/6，逐位命中 6/6。正常轨迹原始输出分别 274,886 和 621,284 字节，含 JSON 传输。建议只在需要逐位证据时开启。 |
 
-[显式工程](Allocator.xdl) 44 行，[迁移函数](migrate.py#L32) 27 行另加分区描述，生成范围 13 行，其余 31 行沿用原文。未修改候选，也未将改写模板算入 XDL。此题未减轻手写量。完全相同的源文件只执行一次硬件对照，不能算两份独立样本。
+[显式工程](Allocator.xum) 44 行，[迁移函数](migrate.py#L32) 27 行另加分区描述，生成范围 13 行，其余 31 行沿用原文。未修改候选，也未将改写模板算入 XDL。此题未减轻手写量。完全相同的源文件只执行一次硬件对照，不能算两份独立样本。
 
 ## 逐拍证据
 
@@ -34,12 +34,12 @@ python3 -m experiments.round3.allocator --orc target/allocator-orc/release/xdl -
 
 | 单处故障 | 预登记首差，均为沿后 | 普通观测 |
 | --- | --- | --- |
-| [阻断同拍重发](Allocator.xdl#L22) | 第 3 拍 issued 从 `11` 变 `10` | 同拍 |
-| [同址读取新值](Allocator.xdl#L24) | 第 3 拍 tokens 从 `1010x1x1` 变 `10101000` | 同拍 |
-| [B 错用 A 标签](Allocator.xdl#L34) | 第 3 拍 tokens 变 `0101x1x1` | 第 6 拍才检出 |
-| [掩码少写一位](Allocator.xdl#L33) | 第 3 拍 tokens 变 `1010x1xx`，已知掩码从 `0xf5` 降为 `0xf4` | 全程漏检 |
-| [跨来源释放](Allocator.xdl#L20) | 第 4 拍 freed 从 `00` 变 `01` | 同拍 |
-| [错误授予末槽](Allocator.xdl#L23) | 第 5 拍 issued 从 `01` 变 `11` | 同拍 |
+| [阻断同拍重发](Allocator.xum#L22) | 第 3 拍 issued 从 `11` 变 `10` | 同拍 |
+| [同址读取新值](Allocator.xum#L24) | 第 3 拍 tokens 从 `1010x1x1` 变 `10101000` | 同拍 |
+| [B 错用 A 标签](Allocator.xum#L34) | 第 3 拍 tokens 变 `0101x1x1` | 第 6 拍才检出 |
+| [掩码少写一位](Allocator.xum#L33) | 第 3 拍 tokens 变 `1010x1xx`，已知掩码从 `0xf5` 降为 `0xf4` | 全程漏检 |
+| [跨来源释放](Allocator.xum#L20) | 第 4 拍 freed 从 `00` 变 `01` | 同拍 |
+| [错误授予末槽](Allocator.xum#L23) | 第 5 拍 issued 从 `01` 变 `11` | 同拍 |
 
 [四路验证](hardware.py)按语言模式单独解析两种 RTL。两种 IL 经 Yosys 读回并导出 Verilog。各路保留综合前版本，再独立执行 `synth -flatten -noabc`，检查无组合环与残留存储单元。Icarus 逐位检查原版全部输出和六处故障的首次差异。七份源码共 56 次回放。仿真器和综合器未获得预期值。
 

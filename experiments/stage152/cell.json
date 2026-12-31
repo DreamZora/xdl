@@ -1,5 +1,5 @@
 {
-  "format": "xdl-calendar-v1",
+  "format": "xumi-calendar-v1",
   "first": 2,
   "events": [
     {"inputs":{"w":0,"r":1,"rst":1,"clear":1,"save":0,"mask":0,"data":0,"fetch":0}},

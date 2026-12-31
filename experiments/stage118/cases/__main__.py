@@ -6,10 +6,10 @@ from tempfile import TemporaryDirectory
 
 from experiments.stage72 import require
 from experiments.stage103.delivery.isolate import playback
-from xdl_tools.properties import Cover, Ordered, Past, Response, Stable, replay
-from xdl_tools.properties.formal import check
-from xdl_tools.verify.formal import interface, READ, run
-from xdl_tools.verify.trials import simulate
+from xumi_tools.properties import Cover, Ordered, Past, Response, Stable, replay
+from xumi_tools.properties.formal import check
+from xumi_tools.verify.formal import interface, READ, run
+from xumi_tools.verify.trials import simulate
 from .oracle import optical_reference, dispatch_reference, optics, tickets, rows
 
 HERE = Path(__file__).resolve().parent
@@ -30,7 +30,7 @@ def compare(cmd, vectors, outputs):
 def inject(work, cmd, name, old, new):
     src = Path(cmd[1]).read_text()
     require(src.count(old) == 1, old)
-    out = work / (name + ".xdl")
+    out = work / (name + ".xum")
     out.write_text(src.replace(old, new))
     return [cmd[0], out]
 
@@ -62,8 +62,8 @@ def solver(rule, good, faulty, source, expected_status):
 
 
 def investigate(work, compiler):
-    photo = [compiler, HERE / "pixel_delay.xdl"]
-    queue = [compiler, HERE / "dispatch.xdl"]
+    photo = [compiler, HERE / "pixel_delay.xum"]
+    queue = [compiler, HERE / "dispatch.xum"]
     light, route = list(optics()), list(tickets())
     photo_files, queue_files = artifacts(photo), artifacts(queue)
     report = {
@@ -131,7 +131,7 @@ def investigate(work, compiler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", default="target/release/xdl")
+    parser.add_argument("--compiler", default="target/release/xumi")
     args = parser.parse_args()
     with TemporaryDirectory() as temp:
         print(json.dumps(investigate(Path(temp), args.compiler), indent=2))

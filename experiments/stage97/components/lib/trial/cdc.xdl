@@ -1,3 +1,0 @@
-library cdc {
-    export level_sync from "level_sync.xdl"
-}

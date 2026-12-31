@@ -10,11 +10,11 @@ PINS = (*OUTPUTS, "rsp_valid", "rsp_error", "rdata", "req_ready", "ack", "err",
         "read_byte", "irq", "ram")
 
 
-def build(xdl: Path, work: Path) -> Path:
+def build(xumi: Path, work: Path) -> Path:
     sources = ROOT / "examples/rv32"
-    libs = [arg for name in GRAPH if name != "Core32" for arg in ("--lib", f"{name}.xdl")]
+    libs = [arg for name in GRAPH if name != "Core32" for arg in ("--lib", f"{name}.xum")]
     core = work / "Core32.v"
-    core.write_text(invoke(sources, xdl.resolve(), "Core32.xdl", *libs, "--emit", "v"))
+    core.write_text(invoke(sources, xumi.resolve(), "Core32.xum", *libs, "--emit", "v"))
     check_language(work, "v", "Core32")
     return core
 

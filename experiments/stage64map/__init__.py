@@ -4,7 +4,7 @@ from pathlib import Path
 
 from extensions.ihp.sg13g2.engine.dual.inventory import GATES
 from extensions.ihp.sg13g2.engine.timing.sg13g2 import LIBRARIES, REGISTER
-from xdl_tools.coverage import decode, require
+from xumi_tools.coverage import decode, require
 from ..stage7d.measure import digest
 
 
@@ -14,9 +14,9 @@ DFF = REGISTER["cell"]
 # Each counter bit is directly visible. Interior synchronizer outputs are not.
 STATE = {
     "tx": {"accepted": (3, "sent"), "queue.count": (2, "queued"),
-           "link.req": (1, None), "link.confirmed": (1, None), "link.xdl$confirmed$meta": (1, None)},
+           "link.req": (1, None), "link.confirmed": (1, None), "link.xumi$confirmed$meta": (1, None)},
     "rx": {"delivered": (3, "received"), "link.ack": (1, None),
-           "link.arrived": (1, None), "link.xdl$arrived$meta": (1, None)},
+           "link.arrived": (1, None), "link.xumi$arrived$meta": (1, None)},
 }
 
 
@@ -59,7 +59,7 @@ def boundary(module, resources):
 
 def delivery(path):
     report = decode((path/"report.json").read_bytes())
-    require(report["format"] == "xdl-dual-v1" and report["top"] == TOP
+    require(report["format"] == "xumi-dual-v1" and report["top"] == TOP
             and report["liberty"] == LIBRARIES and report["checks"]["ram"] == "absent",
             "unexpected dual-clock mapping")
     files = {k: digest(path/k) for k in ("cells.json", "mapped.v")}

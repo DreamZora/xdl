@@ -24,7 +24,7 @@ class Contracts(TestCase):
             contracts(source.replace("试用，补", "稳定，补", 1))
 
     def test_implementation_identity(self):
-        text = stored.material("queue-lib")["Stored.xdl"]
+        text = stored.material("queue-lib")["Stored.xum"]
         stored.check_identity(text)
         with self.assertRaises(ValueError):
             stored.check_identity(text.replace("ready & valid_in", "valid_in"))

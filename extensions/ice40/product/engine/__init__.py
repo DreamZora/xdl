@@ -1,12 +1,12 @@
 """Target-specific adapter for an isolated, registered UP5K product.
 
-The caller supplies the port contract and region. No XDL source names are
+The caller supplies the port contract and region. No Xumi source names are
 used to infer the operation, clock, reset, sign or position in the data path.
 """
 from copy import deepcopy
 import re
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 
 
 def mode(cell):

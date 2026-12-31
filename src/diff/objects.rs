@@ -3,9 +3,9 @@
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::rc::Rc;
-use xdl::ir::{Design, Op, Role};
-use xdl::project::Build;
-use xdl::Span;
+use xumi::ir::{Design, Op, Role};
+use xumi::project::Build;
+use xumi::Span;
 
 use num_bigint::BigUint;
 
@@ -152,7 +152,7 @@ fn inspect<'a>(d: &'a Design, exprs: &mut Expressions) -> Objects<'a> {
         let mut ty = json!({"type":format!("{:?}",s.ty),"domain":s.domain});
         #[cfg(feature = "named-data")]
         if let Some(layout) = d.layouts.get(&s.name) {
-            ty["layout"] = xdl::data_layout(layout);
+            ty["layout"] = xumi::data_layout(layout);
         }
         let name = s.name.clone();
         #[cfg(feature = "interfaces")]
@@ -239,12 +239,12 @@ fn inspect<'a>(d: &'a Design, exprs: &mut Expressions) -> Objects<'a> {
                 "read":format!("{:?}",m.read.mode),"port":m.read.name,"image":m.image
             }),
         );
-        if m.read.mode == xdl::ir::ReadMode::Disjoint {
+        if m.read.mode == xumi::ir::ReadMode::Disjoint {
             bank.fields["read_domain"] = json!(m.read.domain);
         }
         #[cfg(feature = "named-data")]
         if let Some(layout) = d.layouts.get(&m.read.name) {
-            bank.fields["layout"] = xdl::data_layout(layout);
+            bank.fields["layout"] = xumi::data_layout(layout);
         }
         bank.image = m.initial.as_deref();
         bank.terms.push(("read_address", ids[m.read.address]));

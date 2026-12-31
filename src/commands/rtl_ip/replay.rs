@@ -84,7 +84,7 @@ fn vectors(
 }
 
 fn bench(top: &str, params: &Params, interface: &Interface, count: usize) -> String {
-    let mut source = "module XdlIpBench;\n".to_owned();
+    let mut source = "module XumiIpBench;\n".to_owned();
     let mut connections = Vec::new();
     let mut inputs = Vec::new();
     let mut outputs = Vec::new();
@@ -124,7 +124,7 @@ fn bench(top: &str, params: &Params, interface: &Interface, count: usize) -> Str
     let inputs = inputs.join(", ");
     let outputs = outputs.join(", ");
     let before = if interface.clock.is_some() {
-        format!("if(n) $display(\"XDL %0d before %b\",n+1,{{{outputs}}});")
+        format!("if(n) $display(\"Xumi %0d before %b\",n+1,{{{outputs}}});")
     } else {
         String::new()
     };
@@ -141,7 +141,7 @@ initial begin
     {{{inputs}}}=rows[n]; #1;
     {before}
     {edge}
-    $display("XDL %0d after %b",n+1,{{{outputs}}});
+    $display("Xumi %0d after %b",n+1,{{{outputs}}});
     {fall}
   end
   $finish;
@@ -170,7 +170,7 @@ fn observe(work: &Work, top: &str, files: &[&str], params: &Params) -> Result<St
     if let Some(file) = includes.lines().next() {
         return Err(format!("E_LOCK: undeclared simulation include {file:?}"));
     }
-    let mut command = vec!["-g2012", "-s", "XdlIpBench", "-o", "sim", "bench.sv"];
+    let mut command = vec!["-g2012", "-s", "XumiIpBench", "-o", "sim", "bench.sv"];
     command.extend_from_slice(files);
     work.invoke(compiler, &command)?;
     work.invoke(&work.args.vvp, &["sim"])
@@ -228,7 +228,7 @@ pub(super) fn compare(
         )?;
     }
     let synth = observe(work, top, &["net.v"], &Params::new())?;
-    let samples = |line: &&str| line.starts_with("XDL ");
+    let samples = |line: &&str| line.starts_with("Xumi ");
     let mut views = [
         ("rtl", rtl.lines().filter(samples)),
         ("synth", synth.lines().filter(samples)),
@@ -242,7 +242,7 @@ pub(super) fn compare(
             .map(|pins| ("before", pins))
             .chain([("after", &frame.after)])
         {
-            let prefix = format!("XDL {n} {phase} ");
+            let prefix = format!("Xumi {n} {phase} ");
             for (view, lines) in &mut views {
                 let mut bits = lines
                     .next()

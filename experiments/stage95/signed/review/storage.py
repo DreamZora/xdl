@@ -62,7 +62,7 @@ def replay(work, fmt, source):
 
 def check(work):
     vectors = list(rows())
-    cmd = [FIX, HERE / "typed/Memory.xdl"]
+    cmd = [FIX, HERE / "typed/Memory.xum"]
     trace(work, cmd, vectors)
     bench(work, vectors)
     for fmt, suffix in FORMATS.items():

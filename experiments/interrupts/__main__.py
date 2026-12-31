@@ -99,7 +99,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", required=True, type=Path)
     parser.add_argument("--orc", type=Path, help="also require explicit ORC execution")
-    parser.add_argument("--quick", action="store_true", help="XDL only, irq by default")
+    parser.add_argument("--quick", action="store_true", help="Xumi only, irq by default")
     parser.add_argument("--only", choices=(*UNITS, *generate.PROFILES))
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()

@@ -4,8 +4,8 @@ use super::{File, Index, Role, Site, LIMIT};
 use crate::commands::editor::edit::diagnostic;
 use serde::Deserialize;
 use std::collections::{BTreeMap, BTreeSet};
-use xdl::project::Build;
-use xdl::syntax::{self, Binding, Instance, Module, Name};
+use xumi::project::Build;
+use xumi::syntax::{self, Binding, Instance, Module, Name};
 
 type Texts = BTreeMap<String, String>;
 
@@ -146,7 +146,7 @@ impl Tree {
 
     fn call(&self, site: Site) -> Result<&Instance, String> {
         let at = self.source(site.file).words[site.token].at;
-        fn lookup(binding: &Binding, at: xdl::Span) -> Option<&Instance> {
+        fn lookup(binding: &Binding, at: xumi::Span) -> Option<&Instance> {
             match binding {
                 Binding::Instance(call) if call.name.at == at => Some(call),
                 #[cfg(feature = "static-generate")]
@@ -308,7 +308,7 @@ impl Patches {
         file: usize,
         first: usize,
         value: &str,
-        length: fn(&Module, &str) -> xdl::Result<usize>,
+        length: fn(&Module, &str) -> xumi::Result<usize>,
     ) -> Result<(), String> {
         let src = tree.source(file);
         let start = src.words[first].start;

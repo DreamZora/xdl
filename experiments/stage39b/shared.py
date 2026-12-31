@@ -13,7 +13,7 @@ VARIANTS = ("default_sv", "default_il", "manual_sv", "forward_sv", "forward_il")
 
 
 def design(depth, manual):
-    template = HERE/("Manual.xdl" if manual else "Ram.xdl")
+    template = HERE/("Manual.xum" if manual else "Ram.xum")
     return template.read_text().replace("D: pos = 256", f"D: pos = {depth}")
 
 
@@ -62,7 +62,7 @@ def samples(depth):
 
 def prepare(work: Path, depth: int, manual: bool = False) -> dict:
     require(depth in (*DEPTHS, 16, 32), "unsupported test depth")
-    (work/"Ram.xdl").write_text(design(depth, manual))
+    (work/"Ram.xum").write_text(design(depth, manual))
     (work/"data.hex").write_text("".join(f"{word(i):04x}\n" for i in range(depth)))
     bench = (HERE/"bench.sv").read_text().replace("ADDR_BITS", str((depth-1).bit_length()))
     (work/"bench.sv").write_text(bench)

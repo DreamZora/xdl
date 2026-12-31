@@ -20,9 +20,9 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage42ecp -t .
-cargo build --locked --release --bin xdl
-cargo build --locked --release --bin xdl --target-dir target/forward --features experimental-ram-forwarding
-cargo build --locked --release --bin xdl --target-dir target/word --features experimental-rtlil-forwarding
+cargo build --locked --release --bin xumi
+cargo build --locked --release --bin xumi --target-dir target/forward --features experimental-ram-forwarding
+cargo build --locked --release --bin xumi --target-dir target/word --features experimental-rtlil-forwarding
 mkdir -p target
 base=$(mktemp -d target/replay42ecp.XXXXXXXX)
 python3 -m experiments.stage37.fetch v0.72 "$base/new"

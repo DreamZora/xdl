@@ -15,8 +15,8 @@ def audit(app, box, libs):
         ("bypass", "cross", "drive dst.valid = mail.dst.valid", "drive dst.valid = pick.dst.valid",
          "E_CDC: pick.dst.valid belongs to tx, accessed from rx"),
     ):
-        source = (app / "generated" / (path + ".xdl")).read_text()
-        temporary = app / "edited.xdl"
+        source = (app / "generated" / (path + ".xum")).read_text()
+        temporary = app / "edited.xum"
         cmd = [*box, "wiring", "check", path + ".json", temporary.name, *libs]
         if key in ("swap", "ready"):
             # Exchange both wires: one copy of each source remains present.
@@ -26,7 +26,7 @@ def audit(app, box, libs):
             changed = edit(source, before, after)
         temporary.write_text(changed)
         msg = call(app, *cmd, fails=True)
-        require("E_WIRING" in msg and why in msg and "edited.xdl:" in msg, msg)
+        require("E_WIRING" in msg and why in msg and "edited.xum:" in msg, msg)
         temporary.write_text(source)
         call(app, *cmd)
         rejected[key] = why
@@ -44,5 +44,5 @@ def audit(app, box, libs):
         rejected[key] = why
     # Do not allow a rejected plan to replace the explicitly selected topology.
     got = call(app, *box, "wiring", "emit", "lanes.json", "chain", *libs)
-    require(got == (app / "generated/lanes.xdl").read_text(), "stale chain after budget recovery")
+    require(got == (app / "generated/lanes.xum").read_text(), "stale chain after budget recovery")
     return rejected

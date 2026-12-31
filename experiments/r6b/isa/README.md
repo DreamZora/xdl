@@ -18,7 +18,7 @@
 
 - 重新构建覆盖汇编、无运行库 C、种子 32、2026、65537 三份汇编。逐项核对 [R3 归档](../../../docs/measurements/rv32-r3.json) 的 ELF、镜像、逐条提交和最终内存摘要、指令计数及停止镜像。外部 Sail 和 PicoRV32 对照沿用 R3 已审阅结果，本轮未重跑。
 - [排程](./__init__.py)从提交记录和已约定的握手时序构造引脚，不读取 DUT 或 R6b 周期模型。沿用 R3 的 4 KiB 小端存储模型。只有前 1 KiB 可预取。每笔请求最早在下一拍应答。每条正常轨迹以退出写入被应答且退休为终点。复位后首个新请求和最后一拍沿后的取指也须正确。
-- 两个真实 XDL 核分别检查每拍沿前和沿后所有输出，首拍复位前除外。[事件复核](./events.py)另从每个引擎的真实沿前信号重放接受和应答，逐条核对取指来源、PC、指令、下一 PC、寄存器写回、访存方向、地址、通道、有效数据及整片 RAM 终态。两次审查共用 R3 的字节存储实现。负例绕过仿真器直接向检查器注入错误写回、过早应答、错误陷阱保存和截断。
+- 两个真实 Xumi 核分别检查每拍沿前和沿后所有输出，首拍复位前除外。[事件复核](./events.py)另从每个引擎的真实沿前信号重放接受和应答，逐条核对取指来源、PC、指令、下一 PC、寄存器写回、访存方向、地址、通道、有效数据及整片 RAM 终态。两次审查共用 R3 的字节存储实现。负例绕过仿真器直接向检查器注入错误写回、过早应答、错误陷阱保存和截断。
 - 每档 26 个同步停止点另有 25 次前缀提交。机器态核按约定检查 `trap`、故障 PC 和指令、`mepc`、`mcause`、`mtval` 及向量请求。ECALL、EBREAK 的原本地停止码 6、7 分别对应异常原因 11、3。失败取指的指令字为零。本组无异步中断，未执行处理程序。
 - [十个机器字的短程序](../baseline/README.md)复用[手排受阻输入](../local/__init__.py)独立补跑新核，用原 `baseline.audit(..., overlap=True)` 检查真实输出。共 53 拍含复位，8 次退休，第 25、33 拍排空两个错路错误，第 38 拍读清 0x5a，第 49 拍发出 0x64，各一次。
 - [结果归档](./results.json)逐档保留两核的程序拍数、事件、小计、源码及向量摘要。每个引擎分别核对旧核 60,775 拍、新核 58,785 拍，含复位与停止测试，另计上述 53 拍。移除新增的 `wait21` 和 `wait22` 后，按原格式序列化的报告与提交 `b41fa67` 逐字节一致，原三档及短程序结果不变。长程序只覆盖解释器与显式 ORC。硬件输出和综合由单独的短程序回归覆盖。
@@ -32,7 +32,7 @@ python3 -m unittest discover -s experiments/r6b/isa -t .
 cargo build --release --locked
 python3 -m experiments.r6b.isa --quick
 cargo build --release --locked --features llvm-orc --target-dir target/8b-orc
-python3 -m experiments.r6b.isa --orc target/8b-orc/release/xdl --json target/r6b-isa.json
+python3 -m experiments.r6b.isa --orc target/8b-orc/release/xumi --json target/r6b-isa.json
 ```
 
 `--quick` 仅跑首档和短程序，省略 `--orc` 仅跑解释器。归档的编译器摘要只适用于本次构建。

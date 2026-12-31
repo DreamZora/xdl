@@ -1,4 +1,4 @@
-"""Replay the frozen naming collisions. The Rust compiler always sees ordinary XDL."""
+"""Replay the frozen naming collisions. The Rust compiler always sees ordinary Xumi."""
 from dataclasses import asdict
 from hashlib import sha256
 import json
@@ -95,12 +95,12 @@ def sample(work, binary, key, quick):
     name, word, line, col, count = CASES[key]
     text = load(key)
     bad = conflict(text, name, word)
-    args = [binary, Path(key).name + ".xdl"]
+    args = [binary, Path(key).name + ".xum"]
     libs = ()
     if key == "dsp/Cordic":
         libs = (load("dsp/CordicShift"),)
-        (work / "CordicShift.xdl").write_text(libs[0])
-        args.extend(("--lib", "CordicShift.xdl"))
+        (work / "CordicShift.xum").write_text(libs[0])
+        args.extend(("--lib", "CordicShift.xum"))
     diagnostic = reject(work, args, bad,
                         f"{line}:{col}: E_NAME: expected an identifier, got {word} "
                         f"(end column {col + len(word)})")
@@ -166,7 +166,7 @@ def mixed(work, binary, name, text):
 
 def legacy(work, binary, key):
     text = load(key)
-    name = Path(key).name + ".xdl"
+    name = Path(key).name + ".xum"
     (work / name).write_text(text)
     raw = success(invoke(work, [binary, name], "--emit", "ir"))
     rust = json.loads(raw)
@@ -194,7 +194,7 @@ def legacy(work, binary, key):
 
 
 def run(binary, quick):
-    with TemporaryDirectory(prefix="xdl-names-") as tmp:
+    with TemporaryDirectory(prefix="xumi-names-") as tmp:
         work = Path(tmp)
         cases = {key: sample(work, binary, key, quick) for key in CASES}
         channels = {key: legacy(work, binary, key) for key in ("storage/event", "storage/async_fifo")}

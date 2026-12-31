@@ -3,8 +3,8 @@ import argparse
 import gzip
 import json
 from pathlib import Path
-from xdl_tools.coverage import require
-from xdl_tools.project import encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import encoded
 from ..stage86session.check import collect, verify
 from . import HERE, PATCH
 from .build import confirm

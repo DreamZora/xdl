@@ -10,14 +10,14 @@
 
 ## 从仓库根复跑
 
-Python 3.11+ 可离线核对[两组独立预检](report.json)。完整重建需要默认 release、[SG13G2 标准单元库](../sta_probe/ihp/README.md#复现)、Yosys 和 ABC 0.52、Icarus 12.0。用 `XDL_LIBERTY` 指向包含 `sg13g2_stdcell_typ_1p20V_25C.lib` 的目录。预检独立生成原始两拍字级和三拍门级映射，检验回放工具。与正式 STA 一起使用时应传入每套时序分析实际使用的网表和库。
+Python 3.11+ 可离线核对[两组独立预检](report.json)。完整重建需要默认 release、[SG13G2 标准单元库](../sta_probe/ihp/README.md#复现)、Yosys 和 ABC 0.52、Icarus 12.0。用 `XUMI_LIBERTY` 指向包含 `sg13g2_stdcell_typ_1p20V_25C.lib` 的目录。预检独立生成原始两拍字级和三拍门级映射，检验回放工具。与正式 STA 一起使用时应传入每套时序分析实际使用的网表和库。
 
 ```sh
 set -eu
 python3 -m unittest discover -s experiments/stage41replay -t .
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 log=$(mktemp target/preflight.XXXXXXXX)
-python3 -m experiments.stage41replay.preflight --liberty "$XDL_LIBERTY" --compare > "$log"
+python3 -m experiments.stage41replay.preflight --liberty "$XUMI_LIBERTY" --compare > "$log"
 work=$(head -1 "$log")
 python3 -m experiments.stage41replay "$work/rtlil-2" --lag 2
 python3 -m experiments.stage41replay "$work/gates-3" --lag 3

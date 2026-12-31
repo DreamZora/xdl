@@ -1,6 +1,6 @@
 # 第 61 阶段独立双时钟事件工程
 
-[EventMeter](../../examples/stage61/EventMeter.xdl) 在两侧分别计数源接受和目的交付，满八回绕。[Toggle](../../examples/stage61/Toggle.xdl) 允许一个在途事件，往返方向各有一条两级同步链。工程约定两侧复位必须在首次流量之前分别被本地上升沿采样。运行期如需重置，只允许停发、排空并确认返回后同步清零双方。
+[EventMeter](../../examples/stage61/EventMeter.xum) 在两侧分别计数源接受和目的交付，满八回绕。[Toggle](../../examples/stage61/Toggle.xum) 允许一个在途事件，往返方向各有一条两级同步链。工程约定两侧复位必须在首次流量之前分别被本地上升沿采样。运行期如需重置，只允许停发、排空并确认返回后同步清零双方。
 
 ## 事前判据
 

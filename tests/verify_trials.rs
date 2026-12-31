@@ -1,15 +1,15 @@
 use serde_json::{json, Value};
 use std::{fs, process::Command};
 
-const ADDER: &str = "examples/adder/next.xdl";
-const ELASTIC: &str = "examples/elastic/next.xdl";
+const ADDER: &str = "examples/adder/next.xum";
+const ELASTIC: &str = "examples/elastic/next.xum";
 const SEED: &str = "experiments/stage134equiv/trials/adder.json";
-const ALARMS: &str = "examples/imports/AlarmPanel.xdl";
+const ALARMS: &str = "examples/imports/AlarmPanel.xum";
 const ACK: &str = "experiments/stage134equiv/trials/alarmpanel.json";
 const STALL: &str = "experiments/stage134equiv/trials/elastic.json";
 
 fn verify(args: &[&str], status: i32) -> Value {
-    let output = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let output = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .arg("verify")
         .args(args)
         .env_clear()
@@ -61,7 +61,7 @@ fn first_post_edge_error_precedes_failed_hold_on_the_next_pre_edge() {
     );
     assert_eq!(pass["coverage"]["reset_occupied"]["first"], 4);
 
-    let path = std::env::temp_dir().join(format!("xdl verify stall {}.xdl", std::process::id()));
+    let path = std::env::temp_dir().join(format!("xumi verify stall {}.xum", std::process::id()));
     let mutant = fs::read_to_string(ELASTIC)
         .unwrap()
         .replace("(ready & valid_in) ?", "valid_in ?");
@@ -121,7 +121,7 @@ fn acknowledgement_mask_selects_previously_pending_bits() {
             "separate":{"hits":2,"first":3}, "both":{"hits":2,"first":2}
         })
     );
-    let path = std::env::temp_dir().join(format!("xdl ack {}.xdl", std::process::id()));
+    let path = std::env::temp_dir().join(format!("xumi ack {}.xum", std::process::id()));
     let mutant = fs::read_to_string(ALARMS)
         .unwrap()
         .replace("import alerts", "import platform.alerts")
@@ -134,7 +134,7 @@ fn acknowledgement_mask_selects_previously_pending_bits() {
             "--trials",
             ACK,
             "--library",
-            "platform.alerts=examples/imports/alerts.xdl",
+            "platform.alerts=examples/imports/alerts.xum",
         ],
         1,
     );
@@ -150,7 +150,7 @@ fn acknowledgement_mask_selects_previously_pending_bits() {
 
 #[test]
 fn missed_bins_empty_activation_and_invalid_contracts_are_not_passes() {
-    let path = std::env::temp_dir().join(format!("xdl verify cases {}.json", std::process::id()));
+    let path = std::env::temp_dir().join(format!("xumi verify cases {}.json", std::process::id()));
     let file = fs::read_to_string(SEED).unwrap();
     let run = |text: &str, status| {
         fs::write(&path, text).unwrap();

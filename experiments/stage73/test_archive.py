@@ -52,7 +52,7 @@ class Check(unittest.TestCase):
         self.assertIsNone(constraints["fault"]["day"]["failure"])
         fault = constraints["fault"]["night"]
         self.assertEqual(fault["failure"]["wrong"], ["trip_clear"])
-        self.assertEqual(fault["failure"]["source"]["file"], "night.xdlt")
+        self.assertEqual(fault["failure"]["source"]["file"], "night.xumt")
         self.assertEqual(fault["trace"], constraints["first"]["night"]["trace"])
         self.assertEqual(fault["timing"]["trip_clear"], ["215", "620"])
 
@@ -68,7 +68,7 @@ class Check(unittest.TestCase):
             for case in TOP:
                 packet(case, Path(root))
                 directory = Path(root)/case
-                path = directory/(TOP[case]+".xdl")
+                path = directory/(TOP[case]+".xum")
                 path.write_text("// unrelated\n"+path.read_text())
                 self.assertEqual(scope(case, directory), [path.name])
 

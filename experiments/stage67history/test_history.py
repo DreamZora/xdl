@@ -2,7 +2,7 @@ from hashlib import sha256
 import json
 from unittest import TestCase
 
-from xdl_tools.project.manifest import digest
+from xumi_tools.project.manifest import digest
 from . import (CLOCKS, HERE, INPUTS, NUMBERS, SOURCE, STATE, Trial,
                account, check_prefix, compare, trials)
 from .__main__ import inventory

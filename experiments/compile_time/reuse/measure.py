@@ -64,7 +64,7 @@ def measure(compiler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     data = dict(affinity=sorted(os.sched_getaffinity(0)), load=os.getloadavg()[0])
     data["stats"] = measure(parser.parse_args().compiler.resolve(strict=True))
     print(json.dumps(data))

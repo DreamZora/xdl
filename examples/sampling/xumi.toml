@@ -1,0 +1,12 @@
+version = 1
+top = "readout"
+source = "typed/readout.xum"
+libs = ["slot.xum", "typed/pick.xum"]
+tests = { reads = "short.jsonl" }
+
+[[config]]
+name = "compact"
+
+[[config]]
+name = "buffered"
+libs = ["slot.xum", "buffered/pick.xum"]

@@ -18,18 +18,18 @@ use std::fmt::Write;
 use std::io::Write as _;
 use std::process::ExitCode;
 use std::time::Duration;
-use xdl::ir::{Domain, Edge, ResetMode, Role, Type};
-use xdl::project::{Build, Project};
-use xdl::sim::{Observed, Values};
+use xumi::ir::{Domain, Edge, ResetMode, Role, Type};
+use xumi::project::{Build, Project};
+use xumi::sim::{Observed, Values};
 
 type Result<T> = std::result::Result<T, String>;
 
-const HELP: &str = "Usage: xdl properties FILE [design options] RULE MODE
+const HELP: &str = "Usage: xumi properties FILE [design options] RULE MODE
 Modes:
   --sim INPUTS.jsonl [--engine interpreter|orc]
   --events INPUTS.jsonl [--domain NAME] [--deliver-domain NAME]
   --formal sv|v|rtlil|gates --yosys PATH [--depth N]
-  --emit-monitor                 print a Verilog XdlCheck module
+  --emit-monitor                 print a Verilog XumiCheck module
 Rules (one per run):
   --assert PIN [--equals N] [--trigger BIT]...
   --response BIT --trigger BIT... --within N [--enable BIT]

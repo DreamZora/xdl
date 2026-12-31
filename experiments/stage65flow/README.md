@@ -12,10 +12,10 @@
 需要 Python 3.11+、Icarus、Yosys 及 ABC。归档使用 Icarus 12.0、Yosys 0.52。选用本机已解包工具时先执行 `. target/p38/env.sh`。
 
 ```sh
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 python3 -m unittest discover -s experiments/stage65flow -t .
 work=$(mktemp -d)
-python3 -m experiments.stage65flow --compiler target/release/xdl --out "$work/flow" --compare
+python3 -m experiments.stage65flow --compiler target/release/xumi --out "$work/flow" --compare
 ```
 
 离线八项测试重建参考轨迹，核对输入、所有端口、事务、故障编辑和归档。完整运行会创建新目录，主轨迹的 `contract.json` 和 `vectors.jsonl` 可供技术映射后再用，`tickets.jsonl` 给出逐项事件号，`legacy/` 是关闭热重启的第 64 阶段轨迹。`--compare` 比较归档时允许重新构建的编译器摘要变化，其他工具和所有结果都要一致。另测其他工具版本时去掉该选项，在新目录保留差异。见[结果与限制](../../docs/stage-65flow.md)。

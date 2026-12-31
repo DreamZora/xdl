@@ -43,7 +43,7 @@ def main():
     orc = args.orc.resolve(strict=True) if args.orc else None
     if args.json and args.json.resolve() in (compiler, orc):
         cli.error("choose a separate results path")
-    tools = dict(xdl=version(compiler, "--version"), xdl_sha256=digest(compiler))
+    tools = dict(xumi=version(compiler, "--version"), xumi_sha256=digest(compiler))
     if orc:
         tools["orc_sha256"] = digest(orc)
     if not args.quick:
@@ -51,13 +51,13 @@ def main():
     cases = {}
     profiles = (args.profile,) if args.profile else firmware.PROFILES
     for profile in profiles:
-        with TemporaryDirectory(prefix="xdl-n4b-") as tmp:
+        with TemporaryDirectory(prefix="xumi-n4b-") as tmp:
             work = args.export/profile if args.export else Path(tmp)
             record = run(work, profile, compiler, args.quick, orc)
             cases[profile] = record
             print(profile, record["samples"], "cycles,", record["cpu"]["retired"], "retired,",
                   record["memory"]["collisions"], "contested,", record["cpu"]["irq_count"], "IRQ", flush=True)
-    if digest(compiler) != tools["xdl_sha256"] or (orc and digest(orc) != tools["orc_sha256"]):
+    if digest(compiler) != tools["xumi_sha256"] or (orc and digest(orc) != tools["orc_sha256"]):
         raise ValueError("compiler changed during replay")
     result = dict(top=TOP, tools=tools, rebuilt=not args.quick, engine="interpreter",
                   outputs=len(OUTPUTS), bits=sum(OUTPUTS.values()), projects=cases)

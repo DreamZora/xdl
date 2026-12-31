@@ -1,8 +1,8 @@
 # 第 168 阶段保留题：多个终端能否共用匹配历史？
 
-**可以，但必须在接收命令末项后才换源。** 终端甲发出 `AB`，乙发出 `A`，即使字节相邻也不能报告命中。相反，同一终端送出 `A`、空一拍再送 `ABA`，必须命中。两种情况下都只用两位匹配状态。[冻结组件](../experiments/stage168/lib/trial/group_arbiter.xdl)能原样承担锁定和轮转。本轮五路比手写少 3 个触发器，原题双 RTL 最长逻辑级数持平，撤销版少一级。
+**可以，但必须在接收命令末项后才换源。** 终端甲发出 `AB`，乙发出 `A`，即使字节相邻也不能报告命中。相反，同一终端送出 `A`、空一拍再送 `ABA`，必须命中。两种情况下都只用两位匹配状态。[冻结组件](../experiments/stage168/lib/trial/group_arbiter.xum)能原样承担锁定和轮转。本轮五路比手写少 3 个触发器，原题双 RTL 最长逻辑级数持平，撤销版少一级。
 
-[预登记](../experiments/stage168/hold/plan.md) `0255f7d7` 在组件冻结 `b5989853` 前将与公开采样题重合的累加器改为命令匹配器。随后先提交[手写版](../experiments/stage168/hold/plain/scanner.xdl)与[独立模型](../experiments/stage168/hold/oracle.py) `eab15a17`，再接入[组件](../experiments/stage168/hold/library/scanner.xdl)并验题 `595a783f`。执行程序为 `09285f25` 的 0.1.0-alpha 默认与静态 ORC 两套解包构建。复跑时使用[复测入口](../experiments/stage168/hold/README.md)。原首稿和成绩不变；当前[逐项数据](../experiments/stage168/hold/results.jsonl)为 `bb43ba19` 对新候选 `7f5497c3` 的回归，不计为本轮新题。原结果在 `de0d78c8` 重放。
+[预登记](../experiments/stage168/hold/plan.md) `0255f7d7` 在组件冻结 `b5989853` 前将与公开采样题重合的累加器改为命令匹配器。随后先提交[手写版](../experiments/stage168/hold/plain/scanner.xum)与[独立模型](../experiments/stage168/hold/oracle.py) `eab15a17`，再接入[组件](../experiments/stage168/hold/library/scanner.xum)并验题 `595a783f`。执行程序为 `09285f25` 的 0.1.0-alpha 默认与静态 ORC 两套解包构建。复跑时使用[复测入口](../experiments/stage168/hold/README.md)。原首稿和成绩不变；当前[逐项数据](../experiments/stage168/hold/results.jsonl)为 `bb43ba19` 对新候选 `7f5497c3` 的回归，不计为本轮新题。原结果在 `de0d78c8` 重放。
 
 ## 第三轮：组内停顿不能让其他终端接管
 
@@ -19,7 +19,7 @@
 
 [公开题](../experiments/stage168/hold/TASK.md)要求用选中终端的标记撤销本组。原先标记仅供上报。撤销须服从执行许可，却不能被结果背压阻塞。两个起点在公开第 4 拍沿后均未轮转（`grant` 应为 2，实际 1）。[可编译错稿](../experiments/stage168/hold/preflight.py)仍等待结果口，同拍沿前 `accepted` 应为 1，实际 0。只改顶层的两份参考解均通过 11 拍公开样例与两档独立输入。
 
-使用两个无会话历史的独立作答者，默认模型设置相同。手写组先开题，组件组随后开题。各限 15 分钟、首稿后最多两次公开修正；隐藏结果不回传。两组首屏均为 XDL 技能、题面、本组起点和公开向量，无补读或重复读取。以下为 2026-12-30 UTC 的作答记录，首稿见 `0f6e1d70`。
+使用两个无会话历史的独立作答者，默认模型设置相同。手写组先开题，组件组随后开题。各限 15 分钟、首稿后最多两次公开修正；隐藏结果不回传。两组首屏均为 Xumi 技能、题面、本组起点和公开向量，无补读或重复读取。以下为 2026-12-30 UTC 的作答记录，首稿见 `0f6e1d70`。
 
 | 首稿 | 首次读题 → 交稿 → 公开通过 | 至交稿 | 增 / 删行 | 完整工具响应字节：预检 + 首屏 + 交稿与检查 |
 | --- | --- | ---: | ---: | ---: |

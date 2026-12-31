@@ -1,14 +1,14 @@
-//! Exercise the same checked IR and JSON stream a user pipes to xdl ranges.
+//! Exercise the same checked IR and JSON stream a user pipes to xumi ranges.
 use serde_json::{json, Value};
 use std::io::Write;
 use std::process::{Command, Stdio};
 
 fn ir(source: &str) -> Value {
-    xdl::dump(&xdl::compile("probe.xdl", source, &Default::default()).unwrap())
+    xumi::dump(&xumi::compile("probe.xum", source, &Default::default()).unwrap())
 }
 
 fn run(graph: &Value, args: &[&str], code: i32) -> Value {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .args(["ranges", "-"])
         .args(args)
         .stdin(Stdio::piped())
@@ -60,7 +60,7 @@ fn typed_mixed_project_and_legacy_unsigned_product_use_the_same_bits() {
     let source = "module A(in x:sint[3], in y:sint[2], out p:sint[5]) { drive p=smul(x,y) }";
     let plain = ir(&source.replace("sint", "uint"));
     let signed = ir(source);
-    let graph = json!({"format":"xdl-project-v2","top":"typed","definitions":{
+    let graph = json!({"format":"xumi-project-v2","top":"typed","definitions":{
         "typed":signed,"unsigned":plain
     }});
     let typed = run(&graph, &["p", "--bits", "4"], 1);

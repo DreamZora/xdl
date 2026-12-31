@@ -28,9 +28,9 @@ def reference(pair):
 
 
 def check(work, exe, root):
-    key = "std" if (root / "std/numeric.xdl").is_file() else "trial"
-    src = (HERE / "pair.xdl").read_text().replace("trial.numeric", key+".numeric")
-    (work / "pair.xdl").write_text(src)
+    key = "std" if (root / "std/numeric.xum").is_file() else "trial"
+    src = (HERE / "pair.xum").read_text().replace("trial.numeric", key+".numeric")
+    (work / "pair.xum").write_text(src)
     items = ["".join(p) for p in product("01x", repeat=6)]
     rows, expected = [], []
     for pair in items:
@@ -38,8 +38,8 @@ def check(work, exe, root):
         rows.append(dict(inputs=dict(clk=0, rst=0, bits=val["value"], holes=63-val["known"])))
         expected.append(reference(pair))
     write_rows(work, rows, "events.jsonl")
-    source_args = ["pair.xdl", "--library-root", root]
-    lines = call(work, exe, HERE / "cold.xdl", "--lib", *source_args,
+    source_args = ["pair.xum", "--library-root", root]
+    lines = call(work, exe, HERE / "cold.xum", "--lib", *source_args,
                  "--events", "events.jsonl", "--known-bits").splitlines()
     require(json.loads(lines.pop()) == dict(status="ok", events=len(rows), checked=0,
                                            engine="interpreter"), "summary")

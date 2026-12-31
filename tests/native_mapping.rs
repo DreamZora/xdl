@@ -12,30 +12,30 @@ struct Work(PathBuf);
 impl Work {
     fn new() -> Self {
         let path = std::env::temp_dir().join(format!(
-            "xdl mapping {} {}",
+            "xumi mapping {} {}",
             std::process::id(),
             std::thread::current().name().unwrap()
         ));
         fs::create_dir(&path).unwrap();
         fs::write(path.join("profile.toml"), TARGET).unwrap();
         fs::write(
-            path.join("child.xdl"),
+            path.join("child.xum"),
             "module Child(in x:uint[8],in y:uint[8],out z:uint[16]) {drive z=smul(x,y)}",
         )
         .unwrap();
-        fs::write(path.join("top.xdl"),
+        fs::write(path.join("top.xum"),
             "module Top(in a:uint[8],in b:uint[8],in c:uint[8],out u:uint[16],out v:uint[16]) {\n\
              inst left = Child(x=a,y=b) inst right = Child(x=b,y=c) drive u=left.z drive v=right.z }").unwrap();
         Self(path)
     }
 
     fn command(&self) -> Command {
-        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xdl"));
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_xumi"));
         cmd.current_dir(&self.0).args([
             "mapping",
-            "top.xdl",
+            "top.xum",
             "--lib",
-            "child.xdl",
+            "child.xum",
             "--target",
             "profile.toml",
             "--require",
@@ -75,7 +75,7 @@ fn reject_unsafe_profiles_and_unsupported_uses_before_tool_launch() {
         ("-dsp", "-top", "invalid product option"),
         ("B_SIGNED", "A_SIGNED", "sign parameters"),
         ("8, 8", "8, 0", "shapes"),
-        ("8, 8", "7, 8", "child.xdl:1:"),
+        ("8, 8", "7, 8", "child.xum:1:"),
         ("smul", "umul", "unsupported product smul"),
     ] {
         fs::write(work.0.join("profile.toml"), TARGET.replace(from, to)).unwrap();
@@ -94,11 +94,11 @@ fn reject_unsafe_profiles_and_unsupported_uses_before_tool_launch() {
 }
 
 #[test]
-#[ignore = "set XDL_YOSYS and XDL_ABC to explicit tool paths"]
+#[ignore = "set XUMI_YOSYS and XUMI_ABC to explicit tool paths"]
 fn check_distinct_instances_of_one_signed_product() {
     let work = Work::new();
     let mut cmd = work.command();
-    for (arg, var) in [("--yosys", "XDL_YOSYS"), ("--abc", "XDL_ABC")] {
+    for (arg, var) in [("--yosys", "XUMI_YOSYS"), ("--abc", "XUMI_ABC")] {
         cmd.arg(arg).arg(
             PathBuf::from(std::env::var_os(var).unwrap())
                 .canonicalize()
@@ -115,6 +115,6 @@ fn check_distinct_instances_of_one_signed_product() {
     for path in ["Top.left", "Top.right"] {
         assert!(rows
             .iter()
-            .any(|r| r["instance"] == path && r["source"] == "child.xdl" && r["op"] == "smul"));
+            .any(|r| r["instance"] == path && r["source"] == "child.xum" && r["op"] == "smul"));
     }
 }

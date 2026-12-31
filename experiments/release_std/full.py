@@ -5,8 +5,8 @@ from pathlib import Path
 import subprocess
 from unittest.mock import patch
 
-from xdl_tools.coverage import require
-from xdl_tools.project import encoded
+from xumi_tools.coverage import require
+from xumi_tools.project import encoded
 from ..stage78.__main__ import run as cross
 from ..stage83mig import audit, library
 from . import HERE, digest

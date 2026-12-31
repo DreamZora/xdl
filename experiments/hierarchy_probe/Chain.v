@@ -1,4 +1,4 @@
-// Only the top-level wiring is handwritten. Both FIFOs use XDL's actual RTL.
+// Only the top-level wiring is handwritten. Both FIFOs use Xumi's actual RTL.
 module Chain(
     input wire clk, rst, valid_in, input wire [7:0] data_in, input wire ready_out,
     output wire ready_in, valid_out, output wire [7:0] data_out

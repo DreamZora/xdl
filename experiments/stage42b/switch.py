@@ -3,7 +3,7 @@ from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from xdl_tools.project import ProjectError, build, digest, encoded
+from xumi_tools.project import ProjectError, build, digest, encoded
 
 from ..stage39b.shared import require
 from . import Choice, config, hexdigest
@@ -13,7 +13,7 @@ from .project import check, select
 def snapshot(path, result):
     files = {p.name: digest(p) for p in path.iterdir()}
     require(files[result["file"]] == result["output_sha256"] and
-            files["xdl.lock"] == result["lock"] and files["selection.json"] == hexdigest(encoded(result)),
+            files["xumi.lock"] == result["lock"] and files["selection.json"] == hexdigest(encoded(result)),
             "published files do not match the selected project")
     return dict(directory=hexdigest(encoded(files)), key=result["key"], lock=result["lock"],
                 trace=result["trace"]["sha256"], compiler=result["compiler_sha256"],
@@ -49,7 +49,7 @@ def faults(root, catalog, programs, refs, cache):
         good = file.read_bytes()
         file.write_bytes((peer / name).read_bytes())
         failed[label] = expect_error("E_LOCK", lambda: build(
-            current / "xdl.toml", compiler, cache=cache, locked=True))
+            current / "xumi.toml", compiler, cache=cache, locked=True))
         file.write_bytes(good)
         require(snapshot(current, original) == refs[base.name], "lock not restored")
 
@@ -136,7 +136,7 @@ def delivery(catalog, programs, output):
             file.write_bytes((stale / file.name).read_bytes())
             require(clean != file.read_bytes(), "inactive image change")
             before = digest(file)
-            root = build(fresh / "xdl.toml", compiler, locked=True)
+            root = build(fresh / "xumi.toml", compiler, locked=True)
             require(root.report["units"]["@root"]["traces"]["readback"] == result["trace"],
                     "unchanged input project failed")
             reason = expect_error(f"different file: {file.name}",

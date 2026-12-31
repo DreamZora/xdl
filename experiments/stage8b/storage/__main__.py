@@ -31,7 +31,7 @@ FAULTS = {
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--export", type=Path, help="write per-case XDL, params and traces here")
+    parser.add_argument("--export", type=Path, help="write per-case Xumi, params and traces here")
     parser.add_argument("--rtl", action="store_true", help="verify both Python RTL targets and faults")
     args = parser.parse_args()
     if not (args.export or args.rtl):

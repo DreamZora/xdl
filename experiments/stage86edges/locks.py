@@ -1,6 +1,6 @@
 """Exercise the existing project lock entry point separately from V1 reuse."""
-from xdl_tools.coverage import require
-from xdl_tools.project import build, digest
+from xumi_tools.coverage import require
+from xumi_tools.project import build, digest
 from ..stage86accept.replay import reject
 from . import CELL, fingerprint, snapshot, write
 from .cases import CHANGES

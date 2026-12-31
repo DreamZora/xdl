@@ -1,0 +1,4 @@
+library ahb_apb {
+    export bridge from "bridge.xum"
+    export monitor from "monitor.xum"
+}

@@ -57,7 +57,7 @@ def run(c, compiler, orc):
             work = Path(tmp)
             cmd = prepare(work, compiler, c, library)
             if mode == "first":
-                (work/LIB/"XBankSplit.xdl").write_bytes((HERE/"reference/XBankSplit.xdl").read_bytes())
+                (work/LIB/"XBankSplit.xum").write_bytes((HERE/"reference/XBankSplit.xum").read_bytes())
             build = export(work, cmd, c, library)
             simulation = simulate(work, cmd, c, rows, orc)
             hw = verify(work, c, rows, library)
@@ -67,7 +67,7 @@ def run(c, compiler, orc):
                 continue
             report["invalid"] = invalid(work, cmd, c)
             for key, (member, old, new, first) in mistakes(c).items():
-                source = work/LIB/(member+".xdl")
+                source = work/LIB/(member+".xum")
                 text = source.read_text()
                 source.write_text(edit(text, old, new))
                 export(work, cmd, c, library, key)
@@ -88,14 +88,14 @@ def components(compiler):
         for c in CASES:
             for width, depth in ((1, 1), (8, 3), (17, 8)):
                 ram = Ram(c.mode, width, depth)
-                cmd = [compiler, V1/LIB/(c.member+".xdl"), "-P", f"W={width}", "-P", f"D={depth}"]
+                cmd = [compiler, V1/LIB/(c.member+".xum"), "-P", f"W={width}", "-P", f"D={depth}"]
                 rows = ram.rows()
                 events(work, cmd, rows, ram.ports[1])
                 cases[ram.name] = len(rows)
         checked = 0
         for low in range(1, 9):
             for high in range(1, 9):
-                cmd = [compiler, V1/LIB/"XBankSplit.xdl", "-P", f"L={low}", "-P", f"H={high}"]
+                cmd = [compiler, V1/LIB/"XBankSplit.xum", "-P", f"L={low}", "-P", f"H={high}"]
                 pins = [dict(enable=e, addr=a) for e in (0, 1)
                         for a in range(1 << (low+high-1).bit_length())]
                 file = work/"decode.jsonl"
@@ -117,7 +117,7 @@ def components(compiler):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--orc", type=Path)
     cli.add_argument("--jobs", type=int, choices=(1, 2), default=1)
     cli.add_argument("--json", type=Path)
@@ -125,19 +125,19 @@ def main():
     args = cli.parse_args()
     compiler = args.compiler.resolve(strict=True)
     orc = args.orc and args.orc.resolve(strict=True)
-    tools = dict(xdl=digest(compiler), orc=orc and digest(orc), yosys=version("yosys", "-V"),
+    tools = dict(xumi=digest(compiler), orc=orc and digest(orc), yosys=version("yosys", "-V"),
                  iverilog=version("iverilog", "-V"))
     data = dict(tools=tools, components=components(compiler))
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         tasks = {c.name: pool.submit(run, c, compiler, orc) for c in CASES}
         data["cases"] = {k: v.result() for k, v in tasks.items()}
-    require(tools["xdl"] == digest(compiler) and (not orc or tools["orc"] == digest(orc)),
+    require(tools["xumi"] == digest(compiler) and (not orc or tools["orc"] == digest(orc)),
             "compiler changed")
     if args.json:
         args.json.write_text(json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False)+"\n")
     if args.compare:
         saved = json.loads((HERE/"results.json").read_text())
-        for key in ("xdl", "orc"):
+        for key in ("xumi", "orc"):
             print(f"different {key}", saved["tools"][key] != tools[key])
             saved["tools"][key] = tools[key]
         if not orc:

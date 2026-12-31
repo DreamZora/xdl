@@ -32,7 +32,7 @@ def verify_snapshot(work, args, design, old, artifacts):
     top, leaf = design.top, design.leaf
     run(work, *args, "--emit", "netmap", "-o", "map.json")
     meta = json.loads((work/"map.json").read_bytes())
-    sources = {k+".xdl": digest(work/f"{k}.xdl") for k in (top, leaf)}
+    sources = {k+".xum": digest(work/f"{k}.xum") for k in (top, leaf)}
     memory = meta["definitions"][leaf]["memories"]["cells"]
     require(meta["paths"] == {top: top, top+".bank": leaf} and meta["sources"] == sources and
             meta["images"] == {"DATA": digest(work/"data.hex")} and memory["image"] == "DATA" and
@@ -51,7 +51,7 @@ def verify_snapshot(work, args, design, old, artifacts):
 
 def exercise(work, design, exe, traces, first, unique):
     work.mkdir()
-    top, leaf = design.top+".xdl", design.leaf+".xdl"
+    top, leaf = design.top+".xum", design.leaf+".xum"
     shutil.copyfile(HERE/top, work/top)
     source = (HERE/leaf).read_text()
     require(source.count("read_new(") == 1, "ambiguous edit")

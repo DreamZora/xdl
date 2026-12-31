@@ -45,9 +45,9 @@ def registers(module):
 def synth(work, op, strategy, exe, model):
     work.mkdir()
     mode = MODES[op]
-    (work/"Product.xdl").write_text(SOURCE.read_text().replace("umul(", op+"("))
+    (work/"Product.xum").write_text(SOURCE.read_text().replace("umul(", op+"("))
     shutil.copyfile(HERE/"map.v", work/"map.v")
-    cmd = [exe, "Product.xdl"]
+    cmd = [exe, "Product.xum"]
     info = json.loads(run(work, *cmd, "--emit", "timing"))
     clk, = info["clocks"]
     require(clk["port"] == "clk" and clk["frequency_hz"] == "50000000" and
@@ -72,7 +72,7 @@ def route(root, share, plan):
     work.mkdir()
     shutil.copyfile(root/f"{op}-{strategy}"/"net.json", work/"net.json")
     prefix = []
-    if "XDL_ICE_ROOT" in os.environ:
+    if "XUMI_ICE_ROOT" in os.environ:
         prefix = ["bwrap", "--ro-bind", "/", "/", "--bind", work, work, "--ro-bind", share, "/usr/share"]
     cmd = [*prefix, "nextpnr-ice40", "--up5k", "--package", "sg48", "--seed", str(seed), "--freq", "50",
            "--json", "net.json", "--asc", "test.asc", "--report", "report.json",
@@ -103,13 +103,13 @@ def route(root, share, plan):
 
 
 def environment(exe):
-    share = Path(os.environ.get("XDL_ICE_ROOT", "/usr")).resolve()/"share"
+    share = Path(os.environ.get("XUMI_ICE_ROOT", "/usr")).resolve()/"share"
     model = Path(shutil.which("yosys")).resolve().parents[1]/"share/yosys/ice40/cells_sim.v"
     tools = {k: digest(Path(shutil.which(k))) for k in ("yosys", "yosys-abc", "nextpnr-ice40", "iverilog", "vvp")}
     tools.update(chipdb=digest(share/"nextpnr/ice40/chipdb-5k.bin"), model=digest(model))
     known = json.loads(BASE.read_bytes())["tools"]
     require(all(known[k] == value for k, value in tools.items()), "unverified tool, database or model")
-    tools["xdl"] = digest(exe)
+    tools["xumi"] = digest(exe)
     return share, model, tools
 
 

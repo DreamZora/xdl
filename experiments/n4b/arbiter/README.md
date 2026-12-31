@@ -17,8 +17,8 @@
 ```sh
 python3 -m unittest discover -s experiments/n4b/arbiter -t .
 cargo build --release --locked
-python3 -m experiments.n4b --compiler target/release/xdl --quick
-python3 -m experiments.n4b --compiler target/release/xdl --json target/n4b.json
+python3 -m experiments.n4b --compiler target/release/xumi --quick
+python3 -m experiments.n4b --compiler target/release/xumi --json target/n4b.json
 ```
 
 [主机与阵列判据](plan.py)从 N4a 原始向量预排阵列截止拍，检查每拍输入和存储有效、准备、下标和载荷。分段源和写数据直接从原始数据与独立卷积结果取得。以目标的 READY 与应答 VALID 驱动主机进度。[物理访问判据](__init__.py)另从握手重建授权，按原始字节独立验证每次访问。运行结果在整机记录的 `memory` 字段。

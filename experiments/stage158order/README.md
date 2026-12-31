@@ -6,7 +6,7 @@
 
 ```sh
 d=experiments/stage158order
-"$x" "$d/swap.xdl" --sim "$d/swap.jsonl"
+"$x" "$d/swap.xum" --sim "$d/swap.jsonl"
 ```
 
 必须拒绝：在局部值定义前读取它、跨同步块直接读取局部值、条件展开未选分支中的定义泄漏、环路、重复 `next` 或输出，以及把状态操作放在组合或静态生成块中。原有合法的跨实例输出引用必须继续工作。沿前、沿后和复位均按旧语义；硬件检查和独立保留题见[验收登记](../through165/README.md)。

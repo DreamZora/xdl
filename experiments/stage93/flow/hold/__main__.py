@@ -86,7 +86,7 @@ def simulate(compiler, work, stage):
     rows = oracle.workload(stage)
     vectors = work / "vectors.jsonl"
     vectors.write_text("".join(json.dumps(row) + "\n" for row in rows))
-    top = work / "tape_punch.xdl"
+    top = work / "tape_punch.xum"
     clean = circuit.source(stage)
 
     def run(source):
@@ -115,7 +115,7 @@ def simulate(compiler, work, stage):
         message = ("E_MISMATCH: sample {sample} phase={phase} signal={signal} "
                    "expected={expected} actual={actual}").format(**diff)
         check(message + " inputs=" in broken.stderr, (stage, fault, message, broken.stderr))
-        location = re.search(r"tape_punch\.xdl:(\d+):(\d+): E_MISMATCH: .*\(end column (\d+)\)",
+        location = re.search(r"tape_punch\.xum:(\d+):(\d+): E_MISMATCH: .*\(end column (\d+)\)",
                              broken.stderr)
         check(location, broken.stderr)
         line, start, end = map(int, location.groups())
@@ -130,7 +130,7 @@ def simulate(compiler, work, stage):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
         result = {stage: simulate(args.compiler, Path(tmp), stage) for stage in oracle.BUFFERS}

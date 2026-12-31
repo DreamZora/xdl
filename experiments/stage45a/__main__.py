@@ -26,7 +26,7 @@ def main():
     print(directory, flush=True)
     base, model, versions = tools(directory, resolve(MANIFEST))
     report = dict(tools=versions, builds={path.name: digest(path) for path in builds},
-                  seeds=list(SEEDS), top=digest(HERE/"DualFilter.xdl"), cases={})
+                  seeds=list(SEEDS), top=digest(HERE/"DualFilter.xum"), cases={})
     jobs = {}
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         for hold in HOLDS:

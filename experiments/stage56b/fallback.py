@@ -41,21 +41,21 @@ def verify(work, old, new):
     locked = [*dirs, "--extension-lock", "bank.lock"]
     lock = compare(work, old, new, "lock", [*dirs, "--emit", "extension-lock"])
     (work / "bank.lock").write_bytes(lock)
-    args = ["Bank.xdl", *locked, "--device", "lab", "--emit", "binding"]
+    args = ["Bank.xum", *locked, "--device", "lab", "--emit", "binding"]
     binding = compare(work, old, new, "binding", args)
-    request = line(dict(version=1, top="Bank.xdl", extensions=["local"],
+    request = line(dict(version=1, top="Bank.xum", extensions=["local"],
                         extension_lock="bank.lock", sim="short.jsonl", emit=["sv"]))
     result = compare(work, old, new, "V1", ["--session-v1"], request=2 * request)
     cold, warm = map(json.loads, result.splitlines())
     require(cold["ok"] and warm["ok"] and not warm["rebuilt"] and warm["reused"]
             and warm["trace"][-1]["checked"] == 4, "incomplete V1 checks")
-    member = work / "local/SampleReg.xdl"
+    member = work / "local/SampleReg.xum"
     good = member.read_bytes()
     member.write_bytes(good.replace(b"enable ?", b"stored ?"))
     require(member.read_bytes() != good and member.stat().st_size == len(good), "missing mutation")
     compare(work, old, new, "same-size edit", args, error=b"E_LOCK")
     member.write_bytes(good)
-    other = work / "moved.xdl"
+    other = work / "moved.xum"
     member.rename(other)
     member.symlink_to(other)
     compare(work, old, new, "file link", args, error=b"E_EXTENSION")

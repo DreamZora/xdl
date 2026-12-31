@@ -1,10 +1,10 @@
 # 60　停顿流水线的综合后回放与物理引脚
 
-[两路同步流水线](../examples/stage58/Tagged.xdl)的正常实现通过了全部 4,100 个事件和七条端点检查。**只回放数字行为会放过一份引脚接错的实现。** 该变体同时互换数据和标签的输入与输出，又相应调换两路复位编码。保留外部单元时，同一条轨迹的数字比较仍全部相符，七个物理引脚中四个接错。
+[两路同步流水线](../examples/stage58/Tagged.xum)的正常实现通过了全部 4,100 个事件和七条端点检查。**只回放数字行为会放过一份引脚接错的实现。** 该变体同时互换数据和标签的输入与输出，又相应调换两路复位编码。保留外部单元时，同一条轨迹的数字比较仍全部相符，七个物理引脚中四个接错。
 
 ## 判据
 
-[预登记](../experiments/stage60pipe/README.md) `43f0386b` 沿用[第 58 阶段](stage-58eda.md)的工程、独立移位队列和五种故障。每份独立副本均核对源码、包和事件摘要。XDL 原生制锁、验锁并选中器件后，六份工程的逻辑解释结果都符合预期。改动物理实现必须再检查真实网表。
+[预登记](../experiments/stage60pipe/README.md) `43f0386b` 沿用[第 58 阶段](stage-58eda.md)的工程、独立移位队列和五种故障。每份独立副本均核对源码、包和事件摘要。Xumi 原生制锁、验锁并选中器件后，六份工程的逻辑解释结果都符合预期。改动物理实现必须再检查真实网表。
 
 [构建程序](../experiments/stage60pipe/__init__.py) `19aa084f` 从原生输出的绑定 Verilog 生成两份真实的 Yosys `synth -flatten` 网表。仅删除记录作用域的 `$scopeinfo`，保留其余单元。前者把模型综合成实际触发器和逻辑门。后者以 `read_verilog -lib` 保留指定的 `LabTagged` 单元，在回放时显式传入锁定的外部模型。两种视图分别声明各个变体的准确单元数，便于观察真正的故障首差。外部视图还要求七个引脚连接正确。完整展平后这些引脚消失，连接检查标为 `not_run`。
 
@@ -37,12 +37,12 @@
 使用默认 release、Yosys 0.52 和 Icarus 12.0。只对可信输入执行。下列命令先核验离线归档，再创建新目录重新综合、回放并核对全部故障。比较时仅允许编译器摘要变化。
 
 ```sh
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 python3 -m unittest discover -s experiments/stage60pipe -t .
 work=$(mktemp -d)
-python3 -m experiments.stage60pipe --compiler target/release/xdl --out "$work/pipe" --compare
+python3 -m experiments.stage60pipe --compiler target/release/xumi --out "$work/pipe" --compare
 case_dir="$work/pipe/original"
-python3 -m xdl_tools replay "$case_dir/leaf.plan.json" \
+python3 -m xumi_tools replay "$case_dir/leaf.plan.json" \
   --netlist "$case_dir/leaf.json" --vectors "$work/pipe/vectors.jsonl" \
   --model-root "$case_dir/local" --receipt "$case_dir/leaf.receipt.json"
 ```

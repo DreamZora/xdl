@@ -2,7 +2,7 @@
 from collections import Counter, defaultdict, deque
 from functools import cache
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage65safety.closure import rounds, trace
 from . import LEVELS, counts
 

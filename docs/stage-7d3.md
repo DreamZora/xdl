@@ -4,7 +4,7 @@
 
 ## 使用
 
-默认构建只带解释器，构建和运行都不需要 LLVM。要在另一台 Linux x86-64 机器上直接运行 JIT，推荐静态构建。两种 ORC 构建都在同一个 `xdl` 进程内工作，默认仍走解释器，显式传 `--engine orc` 才编译本机代码。选用场景见[长轨迹与首次编译成本](stage-111.md)。
+默认构建只带解释器，构建和运行都不需要 LLVM。要在另一台 Linux x86-64 机器上直接运行 JIT，推荐静态构建。两种 ORC 构建都在同一个 `xumi` 进程内工作，默认仍走解释器，显式传 `--engine orc` 才编译本机代码。选用场景见[长轨迹与首次编译成本](stage-111.md)。
 
 ### 静态单文件构建
 
@@ -13,14 +13,14 @@
 ```sh
 LLVM_CONFIG=llvm-config-21 RUSTFLAGS="-C target-feature=+crt-static" \
   CARGO_PROFILE_RELEASE_STRIP=symbols cargo build --locked --release \
-  --features llvm-orc --bin xdl --target x86_64-unknown-linux-gnu \
+  --features llvm-orc --bin xumi --target x86_64-unknown-linux-gnu \
   --target-dir target/static-orc
-bin=target/static-orc/x86_64-unknown-linux-gnu/release/xdl
-"$bin" examples/blink/compare/Blink.xdl -P CLK_HZ=12 \
+bin=target/static-orc/x86_64-unknown-linux-gnu/release/xumi
+"$bin" examples/blink/compare/Blink.xum -P CLK_HZ=12 \
   --sim examples/blink/cycle.jsonl --engine orc
 ```
 
-末行应含 `"checked":7` 和 `"engine":"orc"`。部署时只需这个 `xdl`、工程输入和显式依赖，不用安装 LLVM、C++ 运行库或动态加载器。显式指定 `--target` 将静态参数限制在目标程序，避免影响构建机上运行的过程宏。不要省略 `+crt-static`，它同时控制 Rust 运行库和 LLVM 的链接方式。
+末行应含 `"checked":7` 和 `"engine":"orc"`。部署时只需这个 `xumi`、工程输入和显式依赖，不用安装 LLVM、C++ 运行库或动态加载器。显式指定 `--target` 将静态参数限制在目标程序，避免影响构建机上运行的过程宏。不要省略 `+crt-static`，它同时控制 Rust 运行库和 LLVM 的链接方式。
 
 [构建脚本](../build.rs)按 `llvm-config-21 --link-static --libs --system-libs orcjit x86codegen irreader passes` 指定的顺序链接组件和依赖。Ubuntu 本次还需要 `libz.a`、`libzstd.a` 和 `libxml2.a`，只有对应的 `.so` 不够。若提示找不到 `-lzstd`，可安装 `libzstd-dev`，或在无管理员权限时用以下命令准备本地库目录，再执行上面的构建命令：
 
@@ -36,8 +36,8 @@ export LIBRARY_PATH="$PWD/target/static-orc/deps/extracted/usr/lib/x86_64-linux-
 构建机和运行机可提供匹配的 LLVM 21 共享库时，保留原有方式：
 
 ```sh
-LLVM_CONFIG=llvm-config-21 cargo build --locked --release --features llvm-orc --bin xdl --target-dir target/orc
-bin=target/orc/release/xdl
+LLVM_CONFIG=llvm-config-21 cargo build --locked --release --features llvm-orc --bin xumi --target-dir target/orc
+bin=target/orc/release/xumi
 ```
 
 ### 选择引擎与复用计划
@@ -45,10 +45,10 @@ bin=target/orc/release/xdl
 沿用上面所选的 `bin`。下面两次会话请求都从初态开始，第二次 `plan_reused` 为 `true`。普通命令每次启动新进程，无法跨进程复用代码。
 
 ```sh
-"$bin" examples/blink/next.xdl -P CLK_HZ=18 -P BLINK_HZ=3 --sim examples/blink/short.jsonl --engine orc
+"$bin" examples/blink/next.xum -P CLK_HZ=18 -P BLINK_HZ=3 --sim examples/blink/short.jsonl --engine orc
 "$bin" --session-v1 <<'JSON'
-{"version":1,"top":"examples/blink/next.xdl","params":{"CLK_HZ":18,"BLINK_HZ":3},"sim":"examples/blink/short.jsonl","engine":"orc"}
-{"version":1,"top":"examples/blink/next.xdl","params":{"CLK_HZ":18,"BLINK_HZ":3},"sim":"examples/blink/short.jsonl","engine":"orc"}
+{"version":1,"top":"examples/blink/next.xum","params":{"CLK_HZ":18,"BLINK_HZ":3},"sim":"examples/blink/short.jsonl","engine":"orc"}
+{"version":1,"top":"examples/blink/next.xum","params":{"CLK_HZ":18,"BLINK_HZ":3},"sim":"examples/blink/short.jsonl","engine":"orc"}
 JSON
 ```
 

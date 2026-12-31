@@ -1,6 +1,6 @@
 # 修改 event_log
 
-从 [start.xdl](start.xdl) 出发，保留模块名、端口和单个 `read_old` RAM。同步高复位最高，沿后两个输出置零，RAM 保留且不允许写入。其余上升沿：
+从 [start.xum](start.xum) 出发，保留模块名、端口和单个 `read_old` RAM。同步高复位最高，沿后两个输出置零，RAM 保留且不允许写入。其余上升沿：
 
 - `freeze=1` 阻止读取和写入。否则，`offer=1` 写槽位 `slot`，`refresh=1` 将 `index` 指定字的沿前值读到 `current`。同址同时读写时本次读出旧值；不读就保持。
 - 每拍都要更新 `published`，包括冻结或不读时。其沿后值为沿前 `current` 的 16 位变换：原字与逻辑右移一位后的字按位异或。示例：复位后读到 0x1234，当拍 `published` 为 0，下一拍冻结时为 0x1b2e。

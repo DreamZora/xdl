@@ -1,0 +1,3 @@
+library regmap {
+    export apb_port from "apb_port.xum"
+}

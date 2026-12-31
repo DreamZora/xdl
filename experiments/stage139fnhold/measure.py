@@ -24,7 +24,7 @@ MODES = ("fresh", "resident")
 
 
 def cases(root, arm):
-    text = (HERE / arm / "selector.xdl").read_text()
+    text = (HERE / arm / "selector.xum").read_text()
     wide = edit(text, "pos = 4", "pos = 65")
     for name, source, width in [
         ("initial", text, 4), ("width", wide, 65),
@@ -33,7 +33,7 @@ def cases(root, arm):
         rows = selector(width)[2][:4]
         vector = f"{width}.jsonl"
         write_rows(root, rows, vector)
-        payload = wire(dict(version=1, top="selector.xdl", sim=vector, emit=[]))
+        payload = wire(dict(version=1, top="selector.xum", sim=vector, emit=[]))
         yield name, (source, payload, expected(rows))
 
 
@@ -68,7 +68,7 @@ def run(exe, root, writer):
                         work, case = folders[key], inputs[key][step]
                         create = not i or mode == "fresh"
                         start = perf_counter_ns()
-                        (work / "selector.xdl").write_text(case[0])
+                        (work / "selector.xum").write_text(case[0])
                         if create:
                             ready = perf_counter_ns()
                             proc = launch(exe, work)

@@ -1,0 +1,6 @@
+import Math from "second.xum"
+
+module Wrap(in d: bit, out q: bit) {
+    inst cell = Math.Cell(d=d)
+    drive q = cell.q
+}

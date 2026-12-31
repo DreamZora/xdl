@@ -7,15 +7,15 @@ use std::process::Command;
 
 #[test]
 fn output_views_share_the_receiver_clock_and_reject_stale_inputs() {
-    let work = std::env::temp_dir().join(format!("xdl clock model {}", std::process::id()));
+    let work = std::env::temp_dir().join(format!("xumi clock model {}", std::process::id()));
     fs::create_dir(&work).unwrap();
-    for file in ["Slow.xdl", "Delay.xdl", "double.toml"] {
+    for file in ["Slow.xum", "Delay.xum", "double.toml"] {
         fs::copy(Path::new("examples/stage54pll").join(file), work.join(file)).unwrap();
     }
     let project = work.join("double.toml");
     let original = fs::read_to_string(&project).unwrap();
     let run = |action: &str| {
-        Command::new(env!("CARGO_BIN_EXE_xdl"))
+        Command::new(env!("CARGO_BIN_EXE_xumi"))
             .env_clear()
             .arg("clock_model")
             .arg(&project)
@@ -58,7 +58,7 @@ fn output_views_share_the_receiver_clock_and_reject_stale_inputs() {
         assert!(text.contains(".pulse(fast)") && text.contains(".FAST(fast)"));
         assert_eq!(text.contains(".MULTIPLY(2)"), name == "wrapper.v");
     }
-    let sink = work.join("Delay.xdl");
+    let sink = work.join("Delay.xum");
     fs::write(
         &sink,
         fs::read_to_string(&sink).unwrap() + "\n// edited since simulation\n",

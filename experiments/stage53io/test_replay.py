@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from xdl_tools.iceio import EARLY, MODEL, MODES, PIN, TAIL, digest, first_error, replay
+from xumi_tools.iceio import EARLY, MODEL, MODES, PIN, TAIL, digest, first_error, replay
 from ..stage52ram import CASES
 from . import COLD, HERE, LEGACY, NATIVE
 

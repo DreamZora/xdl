@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..interrupts import generate
 from ..mcu.replay import command
 from ..stage6a.oracle import _unique_object

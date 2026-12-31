@@ -6,13 +6,13 @@
 
 ## 升级与回退
 
-[旧工程 LimitStage](../experiments/patchkit/examples/std/LimitStage.xdl) 只用 `XStored`、`XNarrow`、`XExtend`。保持路径、清单、源码、激励和程序不变，原地更换库根。新旧两次写锁后都查带缓存与无缓存构建，再回退并命中原有缓存。
+[旧工程 LimitStage](../experiments/patchkit/examples/std/LimitStage.xum) 只用 `XStored`、`XNarrow`、`XExtend`。保持路径、清单、源码、激励和程序不变，原地更换库根。新旧两次写锁后都查带缓存与无缓存构建，再回退并命中原有缓存。
 
 - 两个方向各试默认验锁和严格验锁，各含有缓存及无缓存两种情况。8 次均拒绝陈旧锁，报 `E_LOCK`，工程与缓存内容不变。
-- 库来源从 5 项变为 6 项。`std/numeric.xdl` 的摘要改变，新增 `std/XRoundEven.xdl`。逐文件检查锁及 netmap 的来源摘要。`std.bits` 与 `std.queues` 未导入，均不在锁中。
+- 库来源从 5 项变为 6 项。`std/numeric.xum` 的摘要改变，新增 `std/XRoundEven.xum`。逐文件检查锁及 netmap 的来源摘要。`std.bits` 与 `std.queues` 未导入，均不在锁中。
 - 新旧签名、IR、Verilog、SystemVerilog、RTLIL、门级输出和去掉来源表的 netmap 相同。仍只有顶层与三个子模块共 4 个可达定义。10 行激励、全部可见输出和预期一致，未增加参数提示。
 
-[Blend](../experiments/stage92/integration/Blend.xdl) 依次执行补码舍入、逐位替换、使能延迟。用 `--library-root` 和逐键 `--library` 接入同一组索引，V1 完整结果相同。另去掉三行导入和对应限定名，保留行号，用 `--lib` 逐个传入成员源码。三种入口逐一核对源路径，顶层签名其余部分和 64 行执行结果相同。两版程序都拒绝缺根的 `E_IMPORT` 和两个方向叠加同名试验根的 `E_LIBRARY`，位置均在首行导入。
+[Blend](../experiments/stage92/integration/Blend.xum) 依次执行补码舍入、逐位替换、使能延迟。用 `--library-root` 和逐键 `--library` 接入同一组索引，V1 完整结果相同。另去掉三行导入和对应限定名，保留行号，用 `--lib` 逐个传入成员源码。三种入口逐一核对源路径，顶层签名其余部分和 64 行执行结果相同。两版程序都拒绝缺根的 `E_IMPORT` 和两个方向叠加同名试验根的 `E_LIBRARY`，位置均在首行导入。
 
 ## 修改参数与执行引擎
 
@@ -59,7 +59,7 @@ V1 在正式根的绝对成员路径上分别覆盖旧掩码和旧延迟线。�
 
 [计时脚本](../experiments/stage92/integration/measure.py) 使用冻结候选与 Linux 默认构建的 V1 会话，`emit=[]`，普通解释，成功请求都查相同的 10 行激励。新进程从创建前开始，常驻从发送请求前开始，均计到读回、解析和校验。常驻先用一次不计时的正确请求预热，然后循环原样重放、将 `clipped` 写成 `clopped`、恢复并更换注释。分别检查计划复用、第 18 行第 15 列的 `E_NAME` 和仅重建顶层。每种操作每根各 101 次，轮换顺序。保留系统文件缓存，与其他任务共用 CPU。
 
-[预跑](../experiments/stage92/integration/pilot.json) 的旧根和候选原样重放中位为 167.15 和 190.34 µs，相差 23.19 µs。预跑的目录名不等长。后续[第一窗](../experiments/stage92/integration/latency.json)和[第二窗](../experiments/stage92/integration/repeat.json)连续采集，用等长目录名。旧根副本与旧根内容一致。独立键对照只在临时目录恢复旧 `numeric.xdl`，将 758 字节的 `XRoundEven.xdl` 改由未导入的 `std.rounding` 索引，所有新增源文件仍在。
+[预跑](../experiments/stage92/integration/pilot.json) 的旧根和候选原样重放中位为 167.15 和 190.34 µs，相差 23.19 µs。预跑的目录名不等长。后续[第一窗](../experiments/stage92/integration/latency.json)和[第二窗](../experiments/stage92/integration/repeat.json)连续采集，用等长目录名。旧根副本与旧根内容一致。独立键对照只在临时目录恢复旧 `numeric.xum`，将 758 字节的 `XRoundEven.xum` 改由未导入的 `std.rounding` 索引，所有新增源文件仍在。
 
 | 窗口与操作 | 旧根 | 旧根副本 | 候选 | 独立键对照 |
 | --- | ---: | ---: | ---: | ---: |
@@ -80,8 +80,8 @@ V1 在正式根的绝对成员路径上分别覆盖旧掩码和旧延迟线。�
 
 ```sh
 python3 -m unittest experiments.stage92.integration.test_integration
-cargo build --locked --release --bin xdl
-CARGO_TARGET_DIR=target/stage92/finalorc cargo build --locked --release --features llvm-orc --bin xdl
+cargo build --locked --release --bin xumi
+CARGO_TARGET_DIR=target/stage92/finalorc cargo build --locked --release --features llvm-orc --bin xumi
 python3 -m experiments.stage92.integration
 python3 -m experiments.stage92.integration --mask-only
 old=$(mktemp -d)
@@ -89,7 +89,7 @@ git archive e7146ae8 stdlib | tar -x -C "$old"
 python3 -m experiments.stage92.integration --library-root "$old/stdlib"
 python3 -m experiments.stage92.integration.measure
 python3 -m experiments.stage92.integration.measure --read experiments/stage92/integration/repeat.json
-python3 -m experiments.stage92.integration.measure --compiler target/release/xdl --out target/stage92/other.json
+python3 -m experiments.stage92.integration.measure --compiler target/release/xumi --out target/stage92/other.json
 ```
 
-联测入口可传 `--compiler` 和 `--jit`。项目缓存键包含程序摘要。相同普通版要求缓存键完全吻合，跨构建则报告实际程序摘要，要求新旧根切换导致键变化，仍逐项比对锁和全部行为。默认逐文件比对冻结候选的全部 XDL 路径和摘要，再在临时目录运行。`--mask-only` 临时组装中间版。`--library-root "$old/stdlib"` 读取收录修订 `e7146ae8` 的正式版。后两项需支持目录符号链接。计时命令加 `--pilot --out target/stage92/pilot.json` 可复跑三根预跑。
+联测入口可传 `--compiler` 和 `--jit`。项目缓存键包含程序摘要。相同普通版要求缓存键完全吻合，跨构建则报告实际程序摘要，要求新旧根切换导致键变化，仍逐项比对锁和全部行为。默认逐文件比对冻结候选的全部 Xumi 路径和摘要，再在临时目录运行。`--mask-only` 临时组装中间版。`--library-root "$old/stdlib"` 读取收录修订 `e7146ae8` 的正式版。后两项需支持目录符号链接。计时命令加 `--pilot --out target/stage92/pilot.json` 可复跑三根预跑。

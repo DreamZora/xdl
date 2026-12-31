@@ -1,5 +1,0 @@
-library SampleFormat {
-    export Pack from "Pack.xdl"
-    export Unpack from "Unpack.xdl"
-    private ByteMask from "ByteMask.xdl"
-}

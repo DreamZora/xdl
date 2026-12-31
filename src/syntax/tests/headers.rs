@@ -13,9 +13,9 @@ fn token(source: &str, at: Span) -> String {
 
 #[test]
 fn imports_and_library_members_retain_order_and_quoted_spans() {
-    let source = "// import Hidden from \"invalid\"\r\n\u{3000}import Blocks from \"../元件 甲/blocks.xdl\" // comment
+    let source = "// import Hidden from \"invalid\"\r\n\u{3000}import Blocks from \"../元件 甲/blocks.xum\" // comment
         import More // no semicolons
-        from \"./more.xdl\" module Top";
+        from \"./more.xum\" module Top";
     let Header::Module { name, imports } = header(source).unwrap() else {
         panic!("expected module header")
     };
@@ -25,9 +25,9 @@ fn imports_and_library_members_retain_order_and_quoted_spans() {
     assert_eq!(imports.len(), 2);
     assert_eq!(imports[0].name.text, "Blocks");
     assert_eq!(imports[0].name.at.column, 9);
-    assert_eq!(imports[0].path.text, "../元件 甲/blocks.xdl");
+    assert_eq!(imports[0].path.text, "../元件 甲/blocks.xum");
     assert_eq!(imports[1].name.text, "More");
-    assert_eq!(imports[1].path.text, "./more.xdl");
+    assert_eq!(imports[1].path.text, "./more.xum");
     for import in imports {
         assert!(!import.logical);
         assert_eq!(token(source, import.name.at), import.name.text);
@@ -38,8 +38,8 @@ fn imports_and_library_members_retain_order_and_quoted_spans() {
     }
 
     let catalog = r#"library Blocks {
-        private Leaf from "detail/Leaf.xdl"
-        export Buffer from "../共用 库/Buffer.xdl" export Other from "Other.xdl"
+        private Leaf from "detail/Leaf.xum"
+        export Buffer from "../共用 库/Buffer.xum" export Other from "Other.xum"
     } // eof"#;
     let Header::Library { name, members } = header(catalog).unwrap() else {
         panic!("expected library")
@@ -49,9 +49,9 @@ fn imports_and_library_members_retain_order_and_quoted_spans() {
     assert_eq!(members.len(), 3);
     assert!(!members[0].public && members[1].public && members[2].public);
     for (member, (name, path)) in members.iter().zip([
-        ("Leaf", "detail/Leaf.xdl"),
-        ("Buffer", "../共用 库/Buffer.xdl"),
-        ("Other", "Other.xdl"),
+        ("Leaf", "detail/Leaf.xum"),
+        ("Buffer", "../共用 库/Buffer.xum"),
+        ("Other", "Other.xum"),
     ]) {
         assert_eq!((&*member.name.text, &*member.path.text), (name, path));
         assert_eq!(token(catalog, member.name.at), name);
@@ -63,7 +63,7 @@ fn imports_and_library_members_retain_order_and_quoted_spans() {
 
 #[test]
 fn index_never_lexes_module_bodies_and_full_parse_consumes_one_module() {
-    for (prefix, expected_tokens) in [("", 2), ("import K from \"k.xdl\" ", 6)] {
+    for (prefix, expected_tokens) in [("", 2), ("import K from \"k.xum\" ", 6)] {
         let src = format!(
             "{prefix}module // split\n Unused(??? \"missing quote\n{}",
             "let ".repeat(8192)
@@ -83,7 +83,7 @@ fn index_never_lexes_module_bodies_and_full_parse_consumes_one_module() {
 
 #[test]
 fn qualified_calls_preserve_parameters_arguments_and_port_references() {
-    let src = r#"import Blocks from "lib/blocks.xdl"
+    let src = r#"import Blocks from "lib/blocks.xum"
         module Top(in x:bit, out y:bit) {
             inst first = Blocks.Buffer[W=8](data=x)
             inst second = Blocks // split name
@@ -123,13 +123,13 @@ fn library_keywords_are_contextual() {
 #[test]
 fn malformed_imports_are_rejected_by_index_and_full_parser() {
     for prefix in [
-        "import K from \"k.xdl\" import K from \"other.xdl\"",
-        "import K from \"k.xdl\" import Other from \"k.xdl\"",
-        "import K from k.xdl",
-        "import K from \"k.xdl",
-        "import K \"k.xdl\"",
-        "import from \"k.xdl\"",
-        "import K from \"a\nb.xdl\"",
+        "import K from \"k.xum\" import K from \"other.xum\"",
+        "import K from \"k.xum\" import Other from \"k.xum\"",
+        "import K from k.xum",
+        "import K from \"k.xum",
+        "import K \"k.xum\"",
+        "import from \"k.xum\"",
+        "import K from \"a\nb.xum\"",
     ] {
         let source = format!("{prefix}\n module M(in x:bit) {{}}");
         let error = header(&source).unwrap_err();
@@ -142,15 +142,15 @@ fn malformed_imports_are_rejected_by_index_and_full_parser() {
     }
     for path in [
         "",
-        ".xdl",
-        "part/.xdl",
-        "/abs.xdl",
-        "C:/abs.xdl",
-        "a\\b.xdl",
-        "a\0b.xdl",
-        "a\tb.xdl",
-        "a.xdlt",
-        "a.xdl ",
+        ".xum",
+        "part/.xum",
+        "/abs.xum",
+        "C:/abs.xum",
+        "a\\b.xum",
+        "a\0b.xum",
+        "a\tb.xum",
+        "a.xumt",
+        "a.xum ",
         "../no_extension",
     ] {
         let import = format!("import A from \"{path}\" module T");
@@ -167,14 +167,14 @@ fn malformed_imports_are_rejected_by_index_and_full_parser() {
 fn library_is_one_complete_declaration_with_at_least_one_export() {
     for source in [
         "library K {}",
-        "library K { private B from \"b.xdl\" }",
-        "library K { public B from \"b.xdl\" }",
-        "library K { export B from \"b.xdl\" private B from \"other.xdl\" }",
-        "library K { export B from \"b.xdl\" export C from \"b.xdl\" }",
-        "library K { export B from \"b.xdl\"",
-        "library K { export B from \"b.xdl\" } module B(in x:bit) {}",
-        "library K { export B from \"b.xdl\" } library W { export A from \"a.xdl\" }",
-        "import K from \"k.xdl\" library L { export B from \"b.xdl\" }",
+        "library K { private B from \"b.xum\" }",
+        "library K { public B from \"b.xum\" }",
+        "library K { export B from \"b.xum\" private B from \"other.xum\" }",
+        "library K { export B from \"b.xum\" export C from \"b.xum\" }",
+        "library K { export B from \"b.xum\"",
+        "library K { export B from \"b.xum\" } module B(in x:bit) {}",
+        "library K { export B from \"b.xum\" } library W { export A from \"a.xum\" }",
+        "import K from \"k.xum\" library L { export B from \"b.xum\" }",
     ] {
         assert!(header(source).is_err(), "{source}");
     }
@@ -186,7 +186,7 @@ fn logical_imports_keep_full_keys_and_only_bind_local_names() {
         import common.math
         import other.math as M
         import Utilities as U
-        import Blocks from "lib/blocks.xdl"
+        import Blocks from "lib/blocks.xum"
         module Top(in as:bit, out y:bit) {
             inst a = math.Buffer(data=as)
             inst b = M.Buffer(data=a.result)
@@ -244,8 +244,8 @@ fn repeated_keys_and_local_name_collisions_point_to_the_second_occurrence() {
         ("a.math as A", "a.math as B", "a.math"),
         ("Trial", "Trial as T", "Trial"),
         ("Trial as T", "lib.T", "T"),
-        ("T from \"t.xdl\"", "other as T", "T"),
-        ("other as T", "T from \"t.xdl\"", "T"),
+        ("T from \"t.xum\"", "other as T", "T"),
+        ("other as T", "T from \"t.xum\"", "T"),
     ] {
         let src = format!("import {first}\nimport {second}\nmodule T(in x:bit) {{}}");
         for err in [
@@ -277,9 +277,9 @@ fn logical_imports_reject_malformed_names_and_path_aliases() {
         "a as bit",
         "a as x.y",
         "a as x as y",
-        "a.b from \"a.xdl\"",
-        "a as A from \"a.xdl\"",
-        "a from \"a.xdl\" as A",
+        "a.b from \"a.xum\"",
+        "a as A from \"a.xum\"",
+        "a from \"a.xum\" as A",
     ] {
         let src = format!("import {item}\nmodule Top(in x:bit) {{}}");
         let err = header(&src).unwrap_err();
@@ -369,9 +369,9 @@ fn reserved_segments_are_valid_keys_but_require_usable_local_names() {
     }
     for src in [
         "import std.bits as bit module Top",
-        "import bit from \"bits.xdl\" module Top",
-        "library bit { export B from \"B.xdl\" }",
-        "library L { export bit from \"bits.xdl\" }",
+        "import bit from \"bits.xum\" module Top",
+        "library bit { export B from \"B.xum\" }",
+        "library L { export bit from \"bits.xum\" }",
     ] {
         assert_eq!(header(src).unwrap_err().code, "E_NAME", "{src}");
     }
@@ -386,6 +386,6 @@ fn reserved_segments_are_valid_keys_but_require_usable_local_names() {
         assert_eq!(imports[0].name.text, key.rsplit('.').next().unwrap());
         parse(&src).unwrap();
     }
-    header("library bits { export exact_div from \"exact_div.xdl\" }").unwrap();
-    parse("import bits from \"bits.xdl\" module Top(in x:bit) {inst u=bits.bits(x=x)}").unwrap();
+    header("library bits { export exact_div from \"exact_div.xum\" }").unwrap();
+    parse("import bits from \"bits.xum\" module Top(in x:bit) {inst u=bits.bits(x=x)}").unwrap();
 }

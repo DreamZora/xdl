@@ -1,4 +1,4 @@
-"""Replay independent clocks against public oracles, hand-written SV and four XDL outputs."""
+"""Replay independent clocks against public oracles, hand-written SV and four Xumi outputs."""
 import argparse
 import json
 from pathlib import Path
@@ -36,7 +36,7 @@ def separate():
     pulse(1, 1, "11", we=0)
     pulse(0, 1, "00", rrst=1, re=0)
     pulse(0, 1, "11")
-    return Case("separate", "separate", (HERE/"separate.xdl").read_text(),
+    return Case("separate", "separate", (HERE/"separate.xum").read_text(),
                 inputs, dict(q=2), {}, rows, {})
 
 
@@ -48,7 +48,7 @@ def capture():
         q = event["expect"]["q"]
         rows.append((event["inputs"], dict(q="x"*16 if q is None else word(q, 16))))
     inputs = dict(wc=1, wrst=1, we=1, wa=9, wd=8, mask=8, rc=1, rrst=1, re=1, ra=8)
-    return Case("dual_capture", "dual_capture", (PUBLIC/"dual_capture.xdl").read_text(),
+    return Case("dual_capture", "dual_capture", (PUBLIC/"dual_capture.xum").read_text(),
                 inputs, dict(q=16), {}, rows, counts)
 
 
@@ -78,11 +78,11 @@ def reject(work, cmd, case):
     }[case.top]
     for mode in ("read_old", "read_new"):
         source = replace(case.source, "read_disjoint", mode)
-        (work/"bad.xdl").write_text(source)
-        msg = call(work, cmd[0], "bad.xdl", "--emit", "ir", fails=True)
+        (work/"bad.xum").write_text(source)
+        msg = call(work, cmd[0], "bad.xum", "--emit", "ir", fails=True)
         line, = [n for n, s in enumerate(source.splitlines(), 1) if mode in s]
         column = source.splitlines()[line-1].index(bank) + 1
-        require(f"bad.xdl:{line}:{column}: E_CDC: {bank} belongs to" in msg and
+        require(f"bad.xum:{line}:{column}: E_CDC: {bank} belongs to" in msg and
                 f"(end column {column+len(bank)})" in msg, msg)
 
     collision(work, cmd, case, bank, event, change, address)
@@ -92,15 +92,15 @@ def reject(work, cmd, case):
 def mutation(work, exe, case, hand):
     # Modify only the lane rule; retain the public input and expected output at every event.
     if case.top == "dual_capture":
-        xdl = replace(case.source, "bit_at(wa, 0) ?", "!bit_at(wa, 0) ?")
+        xumi = replace(case.source, "bit_at(wa, 0) ?", "!bit_at(wa, 0) ?")
         sv = replace(hand, "wa[0] ?", "!wa[0] ?")
         first = (1028, 0xEDB8, 0xB8ED)
     else:
-        xdl = replace(case.source, "enable ? bit_at(addr, 0) : odd", "bit_at(addr, 0)")
+        xumi = replace(case.source, "enable ? bit_at(addr, 0) : odd", "bit_at(addr, 0)")
         sv = replace(hand, "odd <= addr[0];\n        end", "odd <= addr[0];\n        end else odd <= addr[0];")
         first = (242, 3, 21)
-    (work/"mutant.xdl").write_text(xdl)
-    cmd = [exe, "mutant.xdl"]
+    (work/"mutant.xum").write_text(xumi)
+    cmd = [exe, "mutant.xum"]
     fault = compare(case.rows, interpreted(work, cmd, case))
     pin, = case.outputs
     require(pin in fault, (case.name, "missed mutation"))
@@ -113,7 +113,7 @@ def mutation(work, exe, case, hand):
 def exercise(exe, case):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        path = (HERE if case.top == "separate" else PUBLIC)/f"{case.top}.xdl"
+        path = (HERE if case.top == "separate" else PUBLIC)/f"{case.top}.xum"
         cmd = [exe, path]
         state = ports(work, exe, path, case)
         rejected = reject(work, cmd, case)

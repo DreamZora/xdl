@@ -74,7 +74,7 @@ def check(work, spec, reply):
 def project(compiler, root, work, oracle, leaf, explicit):
     original, changed = oracle(False), oracle(True)
     top = original[0].name
-    filename = top + ".xdl"
+    filename = top + ".xum"
     source = ((HERE / "explicit" if explicit else HERE) / filename).read_text()
     (root / filename).write_text(source)
     shutil.copy(HERE / leaf, root)
@@ -127,7 +127,7 @@ def main():
     parser.add_argument("--compiler", required=True, type=Path)
     compiler = parser.parse_args().compiler.resolve(strict=True)
     results = {}
-    for oracle, leaf in [(samples, "extend.xdl"), (events, "prefer.xdl")]:
+    for oracle, leaf in [(samples, "extend.xum"), (events, "prefer.xum")]:
         with TemporaryDirectory() as project_dir, TemporaryDirectory() as synthesis:
             args = (compiler, Path(project_dir), Path(synthesis), oracle, leaf)
             old, before = project(*args, True)

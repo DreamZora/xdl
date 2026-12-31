@@ -117,7 +117,7 @@ impl Scratch {
             .duration_since(SystemTime::UNIX_EPOCH)
             .map_err(|e| e.to_string())?
             .as_nanos();
-        let dir = std::env::temp_dir().join(format!("xdl-sta-{}-{nonce}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("xumi-sta-{}-{nonce}", std::process::id()));
         let mut builder = fs::DirBuilder::new();
         #[cfg(unix)]
         {
@@ -215,8 +215,8 @@ fn execute(mut opt: Options) -> Result<Value> {
     } else {
         "two primary clocks"
     };
-    let mut report = json!({"format":"xdl-native-sta-v1","scope":scope,"status":"not_run","top":intent.top,
-        "tools":{"xdl":{"version":env!("CARGO_PKG_VERSION"),"sha256":digest(fs::read(std::env::current_exe().map_err(io)?).map_err(io)?) }},
+    let mut report = json!({"format":"xumi-native-sta-v1","scope":scope,"status":"not_run","top":intent.top,
+        "tools":{"xumi":{"version":env!("CARGO_PKG_VERSION"),"sha256":digest(fs::read(std::env::current_exe().map_err(io)?).map_err(io)?) }},
         "target":target,"relation":intent.spec,"project":opt.project,"parameters":meta["timing"]["parameters"],
         "sources":meta["sources"],"timing_files":meta["timing_files"],"time_unit":"fs","clocks":intent.clocks,
         "ports":intent.ports,"unconstrained_io":meta["timing"]["unconstrained_io"],

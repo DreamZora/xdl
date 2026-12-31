@@ -4,7 +4,7 @@ import csv
 import json
 import unittest
 
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 
 from . import EVIDENCE, HERE
 from .measure import ROUNDS, summarize

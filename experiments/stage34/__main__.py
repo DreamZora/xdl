@@ -31,7 +31,7 @@ def run_group(folder, group):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--jobs", type=int, default=1)
     args = parser.parse_args()
     if Path.cwd() != Path(__file__).resolve().parents[2]:
@@ -42,7 +42,7 @@ def main():
     modules = [path[:-3].replace("/", ".") for path in tracked.splitlines()]
     if not 1 <= args.jobs <= len(modules):
         parser.error(f"expected 1..{len(modules)} jobs")
-    for variable in ("XDL", "XDL_COMPILER", "XDL_EDITOR_COMPILER"):
+    for variable in ("XUMI", "XUMI_COMPILER", "XUMI_EDITOR_COMPILER"):
         os.environ[variable] = str(args.compiler)
     base = Path("target/stage34")
     base.mkdir(parents=True, exist_ok=True)

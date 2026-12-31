@@ -19,7 +19,7 @@ def inputs(domain, task, source, work, *, folder=None):
     if folder is None:
         folder = HERE / domain
     spec = json.loads((folder / task / "case.json").read_text())
-    for path in (folder / "project").glob("*.xdl"):
+    for path in (folder / "project").glob("*.xum"):
         start = folder / task / "start" / path.name
         chosen = start if start.exists() else path
         if path.name in spec["edit"] and (source / path.name).exists():

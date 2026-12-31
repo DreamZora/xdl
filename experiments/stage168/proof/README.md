@@ -1,15 +1,15 @@
 # 分组轮询的复位与归纳检查
 
-比较[采样帧](../frame.xdl)和[分段写回](../writeback.xdl)各自的组件版、[手写版](../plain/)与[独立协议模型](check.sv)。在仓库根运行，需 Python 3.10+、Yosys 0.52 和原生 `xdl`。指定正式标准根，执行器只将两个工程临时副本的 `import trial.packet` 换为 `import std.stream as packet`。重放冻结试验时改传 `experiments/stage168/lib`：
+比较[采样帧](../frame.xum)和[分段写回](../writeback.xum)各自的组件版、[手写版](../plain/)与[独立协议模型](check.sv)。在仓库根运行，需 Python 3.10+、Yosys 0.52 和原生 `xumi`。指定正式标准根，执行器只将两个工程临时副本的 `import trial.packet` 换为 `import std.stream as packet`。重放冻结试验时改传 `experiments/stage168/lib`：
 
 ```sh
 out=$(mktemp -d)
-python3 -B -m experiments.stage168.proof target/release/xdl \
+python3 -B -m experiments.stage168.proof target/release/xumi \
     --library-root stdlib > "$out/result.json"
 cmp "$out/result.json" experiments/stage168/proof/results.json
 ```
 
-对每个具体配置，逐一让两份 XDL 生成 Verilog、SystemVerilog、字级 RTLIL 和门级 RTLIL。Yosys 直接读取对应格式，展开层次，将真实寄存器额外引出作观察点，不切断或替换任何驱动。检查组合环和时钟，所有寄存器都必须由同一 `clk` 上升沿推进。求解失败、超时或反例不符合预期均令命令返回非零。
+对每个具体配置，逐一让两份 Xumi 生成 Verilog、SystemVerilog、字级 RTLIL 和门级 RTLIL。Yosys 直接读取对应格式，展开层次，将真实寄存器额外引出作观察点，不切断或替换任何驱动。检查组合环和时钟，所有寄存器都必须由同一 `clk` 上升沿推进。求解失败、超时或反例不符合预期均令命令返回非零。
 
 ## 如何从一步推出任意多步
 
@@ -34,4 +34,4 @@ cmp "$out/result.json" experiments/stage168/proof/results.json
 
 ## 实测范围
 
-`bb43ba19` 的 XDL 0.1.0-alpha 编译[冻结实现](../lib/trial/group_arbiter.xdl) `7f5497c3`，Yosys 0.52 解出[逐项结果](results.json)。每个工程分别检查 N/W = 1/1、2/4、3/65、5/8、8/8 和 17/4。一路和两路输入使用简化的选择逻辑，剩余四档使用环形前缀与平衡归并，包含跨字载荷及非二次幂路数。两工程 × 六档 × 四种输出共 48 组，复位基例和一步保持均通过；四个错接版本均得到上述反例。修改或移动内部寄存器时，按实际展开路径同步调整脚本的观察点和状态关系。
+`bb43ba19` 的 Xumi 0.1.0-alpha 编译[冻结实现](../lib/trial/group_arbiter.xum) `7f5497c3`，Yosys 0.52 解出[逐项结果](results.json)。每个工程分别检查 N/W = 1/1、2/4、3/65、5/8、8/8 和 17/4。一路和两路输入使用简化的选择逻辑，剩余四档使用环形前缀与平衡归并，包含跨字载荷及非二次幂路数。两工程 × 六档 × 四种输出共 48 组，复位基例和一步保持均通过；四个错接版本均得到上述反例。修改或移动内部寄存器时，按实际展开路径同步调整脚本的观察点和状态关系。

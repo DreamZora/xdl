@@ -14,7 +14,11 @@ def content(task, hidden):
 def freeze():
     record = {}
     for task in MODULES:
-        item = {key: sha256(text.encode()).hexdigest() for key, text in material(task).items()}
+        original = material(task, sealed=True)
+        current = material(task)
+        if current != {k.removesuffix(".xdl")+".xum": v for k, v in original.items()}:
+            raise ValueError(f"precommitted sources changed: {task}")
+        item = {key: sha256(text.encode()).hexdigest() for key, text in original.items()}
         for key in ("public", "hidden"):
             rows = content(task, key == "hidden")
             item[key] = dict(samples=rows.count("\n"), sha256=sha256(rows.encode()).hexdigest())

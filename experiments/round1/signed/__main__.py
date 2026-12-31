@@ -23,7 +23,7 @@ def experiment(binaries):
                   tools=[version("iverilog", "-V"), version("yosys", "-V")],
                   engines={k: digest(p) for k, p in binaries.items()})
     with TemporaryDirectory() as tmp:
-        top = Path(tmp) / "FixedPipe.xdl"
+        top = Path(tmp) / "FixedPipe.xum"
         spec = SimpleNamespace(SOURCES=(top, ROOT / fixed.SOURCES[1]), INPUTS=fixed.INPUTS,
                                OUTPUTS=fixed.OUTPUTS, GRAPH=fixed.GRAPH)
         case = interface(spec, rows)
@@ -36,7 +36,7 @@ def experiment(binaries):
         top.write_text(edit(fixed_variant("saturate"), "((slice(rounded, 7, 0) & 0) | 128)", "128"))
         rejected = invoke(Path(tmp), [binaries["interpreter"], top.name, "--lib", ROOT / fixed.SOURCES[1]],
                           "--emit", "ir")
-        if rejected.returncode != 1 or not rejected.stderr.startswith("FixedPipe.xdl:39:72: E_TYPE:"):
+        if rejected.returncode != 1 or not rejected.stderr.startswith("FixedPipe.xum:39:72: E_TYPE:"):
             raise ValueError(f"untyped inner operands: {rejected.stderr!r}")
         report["untyped"] = rejected.stderr.strip()
         for name in ("baseline", *failures):

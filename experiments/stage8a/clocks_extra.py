@@ -5,7 +5,7 @@ from ..stage6b.cases import _case
 def fixtures(work):
     # The same cases as tests/clock_rtl.rs with non-keyword bench inputs and a
     # separate output for observing when the source leaves reset.
-    (work / "pin.xdl").write_text("""module Pin(in clk: clock, in a: bit @async, out y: bit @sys) {
+    (work / "pin.xum").write_text("""module Pin(in clk: clock, in a: bit @async, out y: bit @sys) {
     domain sys = rising(clk) reset none
     sync sys {
         sync_level logic = a
@@ -18,7 +18,7 @@ def fixtures(work):
         ("10", "1"), ("00", "1"), ("11", "0"), ("01", "0"), ("11", "1"),
     ), work)
 
-    (work / "shared.xdl").write_text("""module SharedReset(
+    (work / "shared.xum").write_text("""module SharedReset(
     in clk: clock, in rst: reset, in a: bit @p, out held: bit @p, out y: bit @n
 ) {
     domain p = rising(clk) reset async_sync high(rst)

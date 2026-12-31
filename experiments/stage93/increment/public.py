@@ -54,7 +54,7 @@ def exchange(source, left, right):
 
 
 def irq():
-    top, provider, leaf = 'IrqTree.xdl', 'IrqBank.xdl', 'IrqCell.xdl'
+    top, provider, leaf = 'IrqTree.xum', 'IrqBank.xum', 'IrqCell.xum'
     source = edit(tree(32), 'module IrqTree(', 'module IrqTree[OFFSET: pos = 1](')
     source = edit(source, '= cat(chosen, lane)', '= any_irq ? cat(chosen, lane) +% OFFSET : 0')
     cell = (SOURCE / leaf).read_text()
@@ -145,9 +145,10 @@ def image_rows(threshold, *, bias=128, swap=False, extra=False):
 
 
 def conv():
-    top, provider, leaf = 'channels.xdl', 'Conv.xdl', 'Quant.xdl'
+    top, provider, leaf = 'channels.xum', 'Conv.xum', 'Quant.xum'
     with TemporaryDirectory() as tmp:
-        files = {p.name: p.read_text() for p in stage_sources(Path(tmp))}
+        # Historical convolution sources retain their original names in Git.
+        files = {p.with_suffix('.xum').name: p.read_text() for p in stage_sources(Path(tmp))}
     source = files[top] = channels()
     base = dict(name='baseline', files=files, top=top, dependency=provider,
                 params=dict(THRESHOLD=150), rows=image_rows(150), children=135)

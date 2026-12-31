@@ -16,9 +16,9 @@ def scale(compiler, work, mode):
     graph = json.loads(run(work, compiler, *ROOTS, "--emit", "source-graph"))
     units = json.loads(run(work, compiler, *ARGS, "--emit", "ir"))["definitions"]
     paths = json.loads(run(work, compiler, *ARGS, "--emit", "map"))["paths"]
-    files = sorted(work.rglob("*.xdl"))
+    files = sorted(work.rglob("*.xum"))
     _equal("library roots", {b["path"] for b in graph["bindings"]},
-           {f"packages/{lib}/soc/{lib}.xdl" for lib in GROUPS})
+           {f"packages/{lib}/soc/{lib}.xum" for lib in GROUPS})
     _equal("source inventory", len(graph["files"]), len(files))
     _equal("computed stations", set(paths.values()), set(units))
     _equal("cache", "station.machine.cache" in paths, mode == "handoff")
@@ -29,7 +29,7 @@ def scale(compiler, work, mode):
     for unit in instances:
         for store in unit.get("memories", {}).values():
             memory[store["kind"]] += store["width"] * store["depth"]
-    return dict(xdl_files=len(files), xdl_lines=sum(len(p.read_text().splitlines()) for p in files),
+    return dict(xumi_files=len(files), xumi_lines=sum(len(p.read_text().splitlines()) for p in files),
                 library_keys=sorted(b["key"] for b in graph["bindings"]),
                 children=len(paths)-1, specializations_including_root=len(units),
                 max_depth=max(key.count(".") for key in paths),

@@ -1,0 +1,7 @@
+library Control {
+    export XModulo from "XModulo.xum"
+    export XBoundedCounter from "XBoundedCounter.xum"
+    export XEdges from "XEdges.xum"
+    export XPulseStretch from "XPulseStretch.xum"
+    export XStickyBits from "XStickyBits.xum"
+}

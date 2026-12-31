@@ -21,14 +21,14 @@
 
 [题目](task.md)规定同时送出旧项、接收新项时，槽内留下两者的无符号绝对差。
 旧值等于输入时留下有效的零。单独接收、单独送出、停顿和清空沿用原规则。
-题目登记于 `49f7fb61`，[显式版](../priority/direct.xdl)和[记录版](../slot.xdl)
-固定于 `75dc9898`，以相同文件名 `slot.xdl` 分别发题。
+题目登记于 `49f7fb61`，[显式版](../priority/direct.xum)和[记录版](../slot.xum)
+固定于 `75dc9898`，以相同文件名 `slot.xum` 分别发题。
 两边各收到同一题面和自己的起始源码，修复时各自只收到自己的首条编译诊断。
 
 | 写法 | 首稿及诊断 | 终稿改名 | 相对起始源码 | 首稿 / 修复用时 |
 | --- | --- | --- | --- | --- |
-| 显式 | [首稿](direct/first.xdl)的 [both](direct/first.log) | [load_and_unload](direct/final.xdl)，2 处 | +5 / −2 行，修改两个寄存器的更新式 | 23 / 8 秒 |
-| 记录 | [首稿](record/first.xdl)的 [send](record/first.log) | [send_data](record/final.xdl)，3 处 | +4 / −1 行，修改一个记录更新式 | 17 / 8 秒 |
+| 显式 | [首稿](direct/first.xum)的 [both](direct/first.log) | [load_and_unload](direct/final.xum)，2 处 | +5 / −2 行，修改两个寄存器的更新式 | 23 / 8 秒 |
+| 记录 | [首稿](record/first.xum)的 [send](record/first.log) | [send_data](record/final.xum)，3 处 | +4 / −1 行，修改一个记录更新式 | 17 / 8 秒 |
 
 首稿正确率各 0/1，均在第 12 行第 13 列触发 `E_NAME`。修复各 1 轮，改名后与终稿逐字一致。
 两边只改一个文件，均保留每个寄存器唯一的 `next`。两版都净增 3 行，记录版把有效位和数据的优先级放在同一处。
@@ -53,7 +53,7 @@
 | 3 | 8 | 1,069 | 5 | 27 |
 | 5 | 65 | 1,107 | 7 | 330 |
 
-单级直接编译槽；多级只在原[流水](../pipeline.xdl)下替换该模块。W=1、3 分别覆盖
+单级直接编译槽；多级只在原[流水](../pipeline.xum)下替换该模块。W=1、3 分别覆盖
 3 × 2 × 32 = 192 和 9 × 8 × 32 = 2,304 个可达旧状态、输入数据与控制组合。
 每组先复位，再建立旧状态，最后执行目标沿。其他三档含定向及固定种子随机输入。
 输入在背压时也可改变，检查的是槽能否保持已接收的数据，不验证上游协议合规性。
@@ -80,6 +80,6 @@ RTLIL 先经 Yosys 写为 Verilog 再仿真。四种硬件输出各查综合前�
 工具版本不同可能改变单元和级数。
 
 ```sh
-python3 -m experiments.stage96.edit --compiler target/release/xdl >target/stage96-edit.json
+python3 -m experiments.stage96.edit --compiler target/release/xumi >target/stage96-edit.json
 diff -u experiments/stage96/edit/results.json target/stage96-edit.json
 ```

@@ -1,0 +1,8 @@
+library numeric {
+    export extend from "extend.xum"
+    export narrow from "narrow.xum"
+    export round_even from "round_even.xum"
+    export magnitude from "magnitude.xum"
+    export sum_tree from "sum_tree.xum"
+    export sat_add from "sat_add.xum"
+}

@@ -4,10 +4,10 @@
 
 ```sh
 d=experiments/stage141ram
-target/release/xdl "$d/capture.xdl" --engine orc --sim "$d/samples.jsonl"
+target/release/xumi "$d/capture.xum" --engine orc --sim "$d/samples.jsonl"
 ```
 
-[分段采样](../experiments/stage141ram/capture.xdl)在下降沿更新 12 位字的两个半字。第 3 拍读低半字得到 35；第 4 拍沿前读到完整的 163，沿后为 149；第 5 拍复位仍是 149。改用 `trouble.jsonl` 在高半字写入前读整字，只交付前两拍，第 3 拍报 `E_UNINITIALIZED`。成功重放的末行有 `"engine":"orc"` 和 `"checked":5`。
+[分段采样](../experiments/stage141ram/capture.xum)在下降沿更新 12 位字的两个半字。第 3 拍读低半字得到 35；第 4 拍沿前读到完整的 163，沿后为 149；第 5 拍复位仍是 149。改用 `trouble.jsonl` 在高半字写入前读整字，只交付前两拍，第 3 拍报 `E_UNINITIALIZED`。成功重放的末行有 `"engine":"orc"` 和 `"checked":5`。
 
 ## 原子更新与首错
 

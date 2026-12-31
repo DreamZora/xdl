@@ -17,6 +17,6 @@
 每份限时 15 分钟，首稿后最多两次公开修正。仅可查看本合同、build.sh、本人语言 before、相应第 94 阶段资料和公开语言文档；执行下列公开命令，不读测试驱动、隐藏判据、他人代码或结果。不改驱动和 before。每稿只交一次公开检查；记录墙钟起止、等待、首差、定位与每次修复。隐藏验收只在四份冻结后执行。
 
 ```sh
-# lang 取 xdl、chisel、spinal 或 veryl，n 依次取 1、2、3。
+# lang 取 xumi、chisel、spinal 或 veryl，n 依次取 1、2、3。
 python3 -m experiments.stage136.bench "$lang" "target/stage136/${lang}_$n"
 ```

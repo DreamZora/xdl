@@ -9,8 +9,8 @@ from ..shared_tool.__main__ import build
 
 from . import HERE
 
-BAND = "blocks/demo/Band.xdl"
-WINDOW = "blocks/demo/Window.xdl"
+BAND = "blocks/demo/Band.xum"
+WINDOW = "blocks/demo/Window.xum"
 TEMPLATES = {
     "pipe": {REG: ["word", "choose"], STAGE: ["word", "link", "choose"], TOP: ["link"]},
     "monitor": {BAND: ["range"], WINDOW: ["range"]},
@@ -34,7 +34,7 @@ def digest(path):
 
 
 def shared(key):
-    return f"decls/demo/{key}.xdld"
+    return f"decls/demo/{key}.xumd"
 
 
 def prepare(root, suite, automatic):
@@ -49,7 +49,7 @@ def prepare(root, suite, automatic):
                                       "Word(valid=0,data=0)))"))
     else:
         (root / BAND).parent.mkdir(parents=True)
-        for path in (BAND, WINDOW, "blocks/demo/devices.xdl", "Monitor.xdl"):
+        for path in (BAND, WINDOW, "blocks/demo/devices.xum", "Monitor.xum"):
             shutil.copyfile(HERE / "monitor" / Path(path).name, root / path)
     if automatic:
         shutil.copytree(HERE / "decls", root / "decls")

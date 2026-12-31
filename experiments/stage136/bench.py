@@ -7,7 +7,7 @@ from .oracle import ports, trace
 
 
 ROOT = Path(__file__).resolve().parent
-LANGS = ("xdl", "chisel", "spinal", "veryl")
+LANGS = ("xumi", "chisel", "spinal", "veryl")
 
 
 def bench(work, upgrade, rows, *, tag_bits=6):

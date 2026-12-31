@@ -6,7 +6,7 @@ use std::process::{Command, Output};
 struct Inputs(PathBuf);
 impl Inputs {
     fn new(test: &str) -> Self {
-        let p = std::env::temp_dir().join(format!("xdl-observe-{}-{test}", std::process::id()));
+        let p = std::env::temp_dir().join(format!("xumi-observe-{}-{test}", std::process::id()));
         fs::create_dir(&p).unwrap();
         Self(p)
     }
@@ -23,7 +23,7 @@ impl Drop for Inputs {
 }
 
 fn run(args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_xdl"))
+    Command::new(env!("CARGO_BIN_EXE_xumi"))
         .arg("trace")
         .args(args)
         .arg("--json")
@@ -57,7 +57,7 @@ fn row<'a>(result: &'a Value, path: &str) -> &'a Value {
         .unwrap()
 }
 
-const LANES: &str = "experiments/stage161/lanes.xdl";
+const LANES: &str = "experiments/stage161/lanes.xum";
 const EVENTS: &str = "experiments/stage161/lanes.jsonl";
 const WRITES: &str = "experiments/stage161/writes.json";
 
@@ -226,7 +226,7 @@ fn missing_write_wrong_tag_and_wrong_mask_are_not_equivalent() {
 fn actual_mux_choice_not_equality_distinguishes_hold_and_write() {
     let tmp = Inputs::new("selection");
     let top = tmp.put(
-        "slot.xdl",
+        "slot.xum",
         r#"
       module slot(in clk:clock, in rst:bit, in en:bit, in d:uint[8], out q:uint[8]){
         sync rising(clk) reset high(rst){
@@ -288,17 +288,17 @@ fn actual_mux_choice_not_equality_distinguishes_hold_and_write() {
 #[test]
 fn compact_review_is_a_query_not_a_substitute_for_measurements() {
     let tmp = Inputs::new("compact");
-    let mut report = json!({"format":"xdl-assist-v1","review":{"context":{"first":{
+    let mut report = json!({"format":"xumi-assist-v1","review":{"context":{"first":{
         "kind":"sample","phase":"after","index":2,"signal":"left","expected":0,"actual":127,
         "inputs":{"first":127,"second":4,"rst":0}
     }}}});
     let file = tmp.put("report.json", &report.to_string());
     let args = [
-        "experiments/stage124/ports/readout.xdl",
+        "experiments/stage124/ports/readout.xum",
         "--lib",
-        "experiments/stage124/ports/activity.xdl",
+        "experiments/stage124/ports/activity.xum",
         "--lib",
-        "experiments/stage124/ports/sample_stage.xdl",
+        "experiments/stage124/ports/sample_stage.xum",
         "-P",
         "W=7",
         "--mismatch",
@@ -323,7 +323,7 @@ fn compact_review_is_a_query_not_a_substitute_for_measurements() {
 #[test]
 fn synchronization_stages_read_pre_edge_state_across_stopped_clocks() {
     let r = ok(&[
-        "examples/clocks/level.xdl",
+        "examples/clocks/level.xum",
         "--events",
         "examples/clocks/level.jsonl",
         "--path",
@@ -343,7 +343,7 @@ fn synchronization_stages_read_pre_edge_state_across_stopped_clocks() {
 #[test]
 fn simultaneous_read_old_and_read_new_do_not_share_the_same_write() {
     let tmp = Inputs::new("forward");
-    let src = include_str!("../examples/storage/ram.xdl");
+    let src = include_str!("../examples/storage/ram.xum");
     let events = tmp.put(
         "events.jsonl",
         r#"{"inputs":{"clk":0,"rst":1,"re":0,"raddr":0,"we":0,"waddr":0,"wdata":0,"mask":0}}
@@ -359,7 +359,7 @@ fn simultaneous_read_old_and_read_new_do_not_share_the_same_write() {
         ("read_new(cells, raddr, re)", 7, 6),
         ("read_now(cells, raddr)", 7, 6),
     ] {
-        let top = tmp.put("Ram.xdl", &src.replace("read_old(cells, raddr, re)", mode));
+        let top = tmp.put("Ram.xum", &src.replace("read_old(cells, raddr, re)", mode));
         let r = ok(&[
             &top,
             "--events",
@@ -416,7 +416,7 @@ fn trace_accepts_an_event_diagnostic_with_an_unknown_port() {
         "events.jsonl",
         &include_str!("../experiments/stage161/lanes.jsonl").replacen("\"q\":null", "\"q\":255", 1),
     );
-    let result = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let result = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .args([LANES, "--events", &events])
         .output()
         .unwrap();

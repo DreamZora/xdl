@@ -1,1 +1,1 @@
-"""Integration tests for importing reusable XDL libraries."""
+"""Integration tests for importing reusable Xumi libraries."""

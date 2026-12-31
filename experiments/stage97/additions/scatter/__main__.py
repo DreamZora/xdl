@@ -31,13 +31,13 @@ def run_case(exe, top, n, w, fault=None):
     rows, counts = trace(n, w)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        path = work / f"{top}.xdl"
+        path = work / f"{top}.xum"
         path.write_text((HERE / path.name).read_text())
         root = BASE if baseline else HERE / "lib"
         if fault:
             module, old, new = FAULTS[fault]
             root = copytree(root, work / "mutated")
-            edited = path if module == top else root / "trial" / f"{module}.xdl"
+            edited = path if module == top else root / "trial" / f"{module}.xum"
             source = edited.read_text()
             require(source.count(old) == 1, (edited, old))
             edited.write_text(source.replace(old, new))
@@ -70,7 +70,7 @@ def run(exe):
         ("missing_root", (), "E_IMPORT"),
         ("zero_lanes", ("--library-root", "lib", "-P", "N=0"), "E_PARAM"),
     ):
-        error = call(HERE, exe, "sample_group.xdl", *args, "--emit", "signature", fails=True)
+        error = call(HERE, exe, "sample_group.xum", *args, "--emit", "signature", fails=True)
         require(code in error, error)
         errors[name] = error
     cases = [run_case(exe, "sample_group", n, w) for n, w in SHAPES]
@@ -81,6 +81,6 @@ def run(exe):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     args = parser.parse_args()
     print(json.dumps(run(args.compiler.resolve(strict=True)), indent=2))

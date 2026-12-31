@@ -1,6 +1,6 @@
 # 7d.2e　常驻编辑、结构化诊断与错误重放
 
-**编辑器和 AI 可以用同一个 `xdl --session-v1` 进程反复构建、生成多份产物、从初态重放。** 在带两份时序约束的 Pair 工程中，连续 1,000 次编辑的结果与逐次启动新进程完全一致，端到端 P95 从 1.734 ms 降至 1.103 ms。主动捕获的 30 个首错均在空目录复现。实测对象为短轨迹编辑，长仿真吞吐和十组内核目标留给 [7d.2f](roadmap.md#7d2-解释器与编译路径)。
+**编辑器和 AI 可以用同一个 `xumi --session-v1` 进程反复构建、生成多份产物、从初态重放。** 在带两份时序约束的 Pair 工程中，连续 1,000 次编辑的结果与逐次启动新进程完全一致，端到端 P95 从 1.734 ms 降至 1.103 ms。主动捕获的 30 个首错均在空目录复现。实测对象为短轨迹编辑，长仿真吞吐和十组内核目标留给 [7d.2f](roadmap.md#7d2-解释器与编译路径)。
 
 ## 直接使用
 
@@ -8,11 +8,11 @@
 
 ```sh
 cargo build --release --locked
-target/release/xdl --session-v1 <<'EOF'
-{"version":1,"top":"examples/blink/next.xdl","params":{"CLK_HZ":18,"BLINK_HZ":3},"sim":"examples/blink/short.jsonl"}
-{"version":1,"top":"examples/blink/next.xdl","params":{"CLK_HZ":18,"BLINK_HZ":3},"emit":["v","sv"],"sim":"examples/blink/short.jsonl"}
-{"version":1,"top":"examples/hierarchy/Pair.xdl","libs":["examples/hierarchy/Lane.xdl","examples/counter/next.xdl"],"timing":["examples/timing/Pair.xdlt"],"params":{"W":8},"emit":["ir","signature","v","sv","timing"]}
-{"version":1,"top":"examples/clocks/level.xdl","events":"examples/clocks/level.jsonl"}
+target/release/xumi --session-v1 <<'EOF'
+{"version":1,"top":"examples/blink/next.xum","params":{"CLK_HZ":18,"BLINK_HZ":3},"sim":"examples/blink/short.jsonl"}
+{"version":1,"top":"examples/blink/next.xum","params":{"CLK_HZ":18,"BLINK_HZ":3},"emit":["v","sv"],"sim":"examples/blink/short.jsonl"}
+{"version":1,"top":"examples/hierarchy/Pair.xum","libs":["examples/hierarchy/Lane.xum","examples/counter/next.xum"],"timing":["examples/timing/Pair.xumt"],"params":{"W":8},"emit":["ir","signature","v","sv","timing"]}
+{"version":1,"top":"examples/clocks/level.xum","events":"examples/clocks/level.jsonl"}
 EOF
 ```
 
@@ -24,9 +24,9 @@ EOF
 
 | 字段 | 含义 |
 | --- | --- |
-| `version`、`top` | 必填。整数 `1` 和顶层 XDL 源文件路径 |
+| `version`、`top` | 必填。整数 `1` 和顶层 Xumi 源文件路径 |
 | `libs`、`timing` | 额外的源文件与外置约束路径数组，默认空。相对路径从进程工作目录解析。文件名保留在 RTL 来源和诊断中 |
-| `params` | 默认空对象。XDL 标识符映射到非负十进制 JSON 整数，支持超过 64 位的值。调用方须保留整数精度 |
+| `params` | 默认空对象。Xumi 标识符映射到非负十进制 JSON 整数，支持超过 64 位的值。调用方须保留整数精度 |
 | `emit` | 从 `ir`、`signature`、`v`、`sv`、`timing` 和后续新增的 [`map`](stage-rtl-map.md) 选择的数组，默认空。省略可只检查或只重放。两种 RTL 返回字符串，其余返回 JSON 对象。`timing` 是 [L0 源码约束检查](stage-7b.md)，STA 尚未运行 |
 | `no_source_comments` | 默认 `false`。设置为 `true` 时需请求 `sv`、`v` 或 `map` 中至少一项 |
 | `sim`、`events` | 至多一项。分别指定[单步样本](stage-6a.md)或[显式事件](stage-6b.md)的 JSONL 文件。省略则只构建。显式多时钟仍限单模块 |
@@ -48,7 +48,7 @@ EOF
 
 ## 捕获并复现一个首错
 
-下例刻意省略 Blink 短测所需的两个参数。默认 50 MHz 输入下，第 4 拍沿后 `led` 的预期为 1，实际为 0。前三条观察值仍在 `trace`，主位置指向 `next.xdl:13:21`，次位置指向 `short.jsonl:4:1`。在下一条完整请求中加入 `"params":{"CLK_HZ":18,"BLINK_HZ":3}` 即可恢复。
+下例刻意省略 Blink 短测所需的两个参数。默认 50 MHz 输入下，第 4 拍沿后 `led` 的预期为 1，实际为 0。前三条观察值仍在 `trace`，主位置指向 `next.xum:13:21`，次位置指向 `short.jsonl:4:1`。在下一条完整请求中加入 `"params":{"CLK_HZ":18,"BLINK_HZ":3}` 即可恢复。
 
 ```sh
 python3 - <<'PY'
@@ -56,22 +56,22 @@ import json
 from pathlib import Path
 import subprocess
 
-req = {"version": 1, "top": "examples/blink/next.xdl",
+req = {"version": 1, "top": "examples/blink/next.xum",
        "sim": "examples/blink/short.jsonl", "capture": True, "seed": 42}
-run = subprocess.run(["target/release/xdl", "--session-v1"],
+run = subprocess.run(["target/release/xumi", "--session-v1"],
                      input=json.dumps(req) + "\n", text=True, capture_output=True)
 reply = json.loads(run.stdout)
 assert run.returncode == 1 and reply["diagnostic"]["code"] == "E_MISMATCH"
 print(reply["diagnostic"]["event"])
 Path("target/blink.failure.json").write_text(json.dumps(reply["bundle"]))
 PY
-target/release/xdl --replay-bundle target/blink.failure.json
-target/release/xdl --replay-bundle target/blink.failure.json --verify-files
+target/release/xumi --replay-bundle target/blink.failure.json
+target/release/xumi --replay-bundle target/blink.failure.json --verify-files
 ```
 
 只保存回复中的 `bundle` 对象。成功、无效请求和读取不完整的输入均不会生成包。CLI 不自动写出包。**包内含完整源文件、约束、路径、测试数据与预期，分享前请检查内容。**
 
-[错误包](../src/session/v1/bundle.rs)记录协议版本、编译器版本、命令、请求、输入文件及各自的 SHA-256、清单摘要、首条诊断与成功前缀的摘要。摘要用于发现内容变化。编译器版本为 `xdl --version` 的字符串，同版本的不同构建仍需自行保留二进制或提交号。摘要不提供身份认证。
+[错误包](../src/session/v1/bundle.rs)记录协议版本、编译器版本、命令、请求、输入文件及各自的 SHA-256、清单摘要、首条诊断与成功前缀的摘要。摘要用于发现内容变化。编译器版本为 `xumi --version` 的字符串，同版本的不同构建仍需自行保留二进制或提交号。摘要不提供身份认证。
 
 - 默认只使用包内快照重新构建，不执行包中的命令，不解压，不访问原工程。复现完整首诊断并核对成功 JSONL 前缀后返回 `ok: true`、`reproduced: true` 和原诊断，退出码为 0。此处成功意味着预期故障再次出现。
 - 对可信包加 `--verify-files`，先按记录的路径对照当前工作目录里的文件。文件缺失、内容变化或包内文件摘要失配时返回 `E_STALE`。协议、版本、命令、清单、首错或前缀不符返回 `E_BUNDLE`。错误包本身不可读返回 `E_IO`。失败退出码为 1。
@@ -99,7 +99,7 @@ target/release/xdl --replay-bundle target/blink.failure.json --verify-files
 
 ## 旧入口与交付校验
 
-基线 `b5d739f36023`，首版 `e91e22d59eba`，最终候选 `cbf390b34b09`。Linux x86-64、Ryzen 9 7945HX、逻辑 CPU 13、Rust 1.93.1、Python 3.14.4。各版本均从独立 Git 归档重建静态程序，逐字节匹配对应测量文件。最终二进制从 3,235,920 增至 3,580,664 字节，增加 10.7%。只复制 `xdl`，清空环境后仍能捕获、独立重放、核对当前文件并在同一会话恢复。
+基线 `b5d739f36023`，首版 `e91e22d59eba`，最终候选 `cbf390b34b09`。Linux x86-64、Ryzen 9 7945HX、逻辑 CPU 13、Rust 1.93.1、Python 3.14.4。各版本均从独立 Git 归档重建静态程序，逐字节匹配对应测量文件。最终二进制从 3,235,920 增至 3,580,664 字节，增加 10.7%。只复制 `xumi`，清空环境后仍能捕获、独立重放、核对当前文件并在同一会话恢复。
 
 - [修复前](measurements/stage-7d2e/before.csv) 1,010 对中，Blink 从故障输入到首错的 P95 从 28.994 增至 35.767 µs，增幅 23.4%，超过基线波动带 9.6%。原流式入口也创建了事件 JSON 并复制参数。[修复](../src/vectors.rs)在编译期只为 V1 打开这两项，逐拍检查和文本消息不变。
 - 最终版[首次 101 对](measurements/stage-7d2e/interactive.csv)有 6/12 项超限。[扩大至 1,010 对](measurements/stage-7d2e/interactive-repeat.csv)后为 0/12。Blink 同项从 24.726 到 25.688 µs，增幅 3.9%。启动至首条从 453.030 到 476.003 µs，接近阈值，继续跟踪。按未舍入值与 `max(5%, 3 × MAD / P50)` 比较。复测按同轮旧版计算，采集间的负载差异会影响绝对值。曾有两条测量任务同时绑定 CPU 13，丢弃重叠试跑，重新串行采集全套候选数据。

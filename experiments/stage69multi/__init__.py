@@ -10,8 +10,8 @@ from ..stage64sta import endpoints
 HERE = Path(__file__).resolve().parent
 BASE = Path("examples/stage64")
 TOP = "BufferedMeter"
-DESIGN = [Path("experiments/stage69multi/BufferedMeter.xdl"), "--lib", BASE/"EventQueue.xdl",
-          "--lib", Path("examples/stage61/Toggle.xdl"), "--timing", Path("experiments/stage69multi/budgets.xdlt")]
+DESIGN = [Path("experiments/stage69multi/BufferedMeter.xum"), "--lib", BASE/"EventQueue.xum",
+          "--lib", Path("examples/stage61/Toggle.xum"), "--timing", Path("experiments/stage69multi/budgets.xumt")]
 LAYOUTS = {1: ("marker", "q0", "q1", "one"), 2: ("zero", "marker", "one", "q0", "q1")}
 PKG = Path("extensions/ihp/sg13g2_v13")
 PREVIOUS = PKG.with_name("sg13g2")

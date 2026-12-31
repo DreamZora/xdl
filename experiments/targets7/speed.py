@@ -50,7 +50,7 @@ def audit(payload, grade):
 def route(work, share, mapped, grade):
     (work/"mapped.json").write_text(mapped)
     args = ["nextpnr-ecp5", "--speed", grade, *ARGS]
-    if os.environ.get("XDL_ECP_ROOT"):
+    if os.environ.get("XUMI_ECP_ROOT"):
         args = ["bwrap", "--ro-bind", "/", "/", "--bind", work, work,
                 "--ro-bind", share, "/usr/share", *args]
     run(work, *args)
@@ -60,7 +60,7 @@ def route(work, share, mapped, grade):
 
 def measure(compiler, out, rounds):
     out.mkdir(exist_ok=True, parents=True)
-    share = Path(os.environ.get("XDL_ECP_ROOT", "/usr")).resolve()/"share"
+    share = Path(os.environ.get("XUMI_ECP_ROOT", "/usr")).resolve()/"share"
     tool = "nextpnr-ecp5"
     models = Path(shutil.which("yosys")).resolve().parents[1]/"share/yosys/ecp5"
     env = dict(version=version(tool, "--version"), tool=sha(Path(shutil.which(tool))),

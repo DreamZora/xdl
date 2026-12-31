@@ -44,10 +44,11 @@ def _materialize(name, folder):
     if name == "ram":
         prepare(folder, 256, manual=True)
         expected = _archive("stage60ram")["inputs"]
-        for path in ("Ram.xdl", "data.hex"):
-            if digest(folder / path) != expected[path]:
+        # Compare the generated source bytes under the recorded RAM filename.
+        for path, key in (("Ram.xum", "Ram.xdl"), ("data.hex", "data.hex")):
+            if digest(folder / path) != expected[key]:
                 raise ValueError(f"RAM {path} changed since 60ram")
-        return (["Ram.xdl", "--image", "DATA=data.hex"],
+        return (["Ram.xum", "--image", "DATA=data.hex"],
                 ((inputs, after, before) for _, inputs, before, after in cycles()))
     if name == "r6c":
         profile = "pipe/race"

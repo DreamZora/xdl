@@ -21,8 +21,8 @@ def require(condition, why):
         raise ValueError(why)
 
 
-def sandbox(root, xdl, solver=None, external=None):
-    files = {"/xdl": xdl}
+def sandbox(root, xumi, solver=None, external=None):
+    files = {"/xumi": xumi}
     if solver:
         files["/usr/bin/yosys"] = solver
     if external:
@@ -46,7 +46,7 @@ def sandbox(root, xdl, solver=None, external=None):
     for dest, src in files.items():
         prefix += ["--ro-bind", src.resolve(strict=True), dest]
     prefix += ["--ro-bind", root, "/design", "--bind", root / "prefixes", "/prefixes",
-               "--chdir", "/design", "/xdl"]
+               "--chdir", "/design", "/xumi"]
 
     def run(*args, codes=(0,), data=""):
         proc = subprocess.run([*prefix, *args], input=data, capture_output=True,
@@ -66,7 +66,7 @@ def prop(run, design, rule, args, status, data=""):
     code = {"counterexample": 1, "error": 2, "not_triggered": 3, "pending": 3,
             "unobserved": 3, "unknown": 5}
     codes = tuple(code.get(name, 0) for name in status.split())
-    result = json.loads(run("properties", design + ".xdl", *rule.split(), *args,
+    result = json.loads(run("properties", design + ".xum", *rule.split(), *args,
                             data=data, codes=codes))
     require(result["status"] in status.split(), (design, rule, status, result))
     return result
@@ -74,9 +74,9 @@ def prop(run, design, rule, args, status, data=""):
 
 def check(root, args):
     (root / "prefixes").mkdir()
-    for path in [CASES / "pixel_delay.xdl", CASES / "dispatch.xdl",
-                 Path("experiments/stage109/guard.xdl"), Path("examples/storage/async_fifo.xdl"),
-                 Path("experiments/stage118/probes/panel.xdl"), Path("experiments/stage118/probes/holder.xdl"),
+    for path in [CASES / "pixel_delay.xum", CASES / "dispatch.xum",
+                 Path("experiments/stage109/guard.xum"), Path("examples/storage/async_fifo.xum"),
+                 Path("experiments/stage118/probes/panel.xum"), Path("experiments/stage118/probes/holder.xum"),
                  Path("experiments/stage118/probes/stimulus.jsonl")]:
         shutil.copyfile(path, root / path.name)
     for original, mutant, search, replacement in [
@@ -84,15 +84,15 @@ def check(root, args):
             ("dispatch", "noisy", "live ? front", "live ? (grant ? front : issue_id)"),
             ("dispatch", "swapped", "rp ? right", "(rp ^ (count == 2)) ? right"),
             ("dispatch", "lost", "count -% 1", "0")]:
-        text = (root / (original + ".xdl")).read_text()
+        text = (root / (original + ".xum")).read_text()
         require(text.count(search) == 1, search)
-        (root / (mutant + ".xdl")).write_text(text.replace(search, replacement))
+        (root / (mutant + ".xum")).write_text(text.replace(search, replacement))
     light, route = list(optics()), list(tickets())
     (root / "pixel.jsonl").write_text(lines(light))
     (root / "job.jsonl").write_text(lines(route))
     old = json.loads((CASES / "results.json").read_text())
-    native = sandbox(root, args.xdl)
-    dut = ("pixel_delay.xdl", "dispatch.xdl")
+    native = sandbox(root, args.xumi)
+    dut = ("pixel_delay.xum", "dispatch.xum")
     before = {(src, fmt): native(src, "--emit", fmt) for src in dut for fmt in TARGETS}
     engines = ["interpreter", "orc"] if args.orc else ["interpreter"]
     for engine in engines:
@@ -130,11 +130,11 @@ def check(root, args):
     require(failure["first"]["sample"] == 22 and failure["first"]["expected"] == 10, failure)
     good = prop(native, "async_fifo", crossing+" --within 4", clocks, "sampled", lines(stream))
     require([good[key] for key in ("accepted", "delivered", "cancelled", "pending")] == [4, 3, 1, []], good)
-    panel = ["--sim", "stimulus.jsonl", "--lib", "holder.xdl"]
+    panel = ["--sim", "stimulus.jsonl", "--lib", "holder.xum"]
     probes = "--probe panel.buf.always --probe panel.peer.always --probe panel.buf.large"
     tools = ["--iverilog", "/usr/bin/iverilog", "--vvp", "/usr/bin/vvp"]
     prop(native, "panel", probes, panel + tools, "error")
-    external = sandbox(root, args.xdl, external=(args.iverilog, args.vvp))
+    external = sandbox(root, args.xumi, external=(args.iverilog, args.vvp))
     result = prop(external, "panel", probes, panel + tools, "observed")["probes"]
     require(result["engine"] == "iverilog", result)
     for engine in engines:
@@ -144,7 +144,7 @@ def check(root, args):
     actual = [[row["after"][key] for key in keys] for row in result["samples"]]
     require(actual == [[0, 0, 0], [4, 0, 0], [4, 0, 5], [12, 1, 5],
                        [12, 1, 5], [0, 0, 0], [0, 0, 10]], actual)
-    solver = sandbox(root, args.xdl, solver=args.yosys)
+    solver = sandbox(root, args.xumi, solver=args.yosys)
     formal = ["--yosys", "/usr/bin/yosys", "--formal"]
     prop(native, "guard", RESPONSE, [*formal, "sv"], "error")
     prop(solver, "guard", RESPONSE, [*formal, "sv", "--depth", "2"], "unobserved")
@@ -172,9 +172,9 @@ def check(root, args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("xdl", type=Path)
+    parser.add_argument("xumi", type=Path)
     parser.add_argument("--orc", action="store_true")
     for tool in ("yosys", "iverilog", "vvp"):
         parser.add_argument("--"+tool, type=Path, required=True)
-    with TemporaryDirectory(prefix="xdl properties ") as tmp:
+    with TemporaryDirectory(prefix="xumi properties ") as tmp:
         check(Path(tmp), parser.parse_args())

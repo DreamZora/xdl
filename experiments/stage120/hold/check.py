@@ -1,4 +1,4 @@
-"""Independent XDL / Icarus replays against a third, transaction-level oracle."""
+"""Independent Xumi / Icarus replays against a third, transaction-level oracle."""
 from collections import Counter
 import json
 import subprocess
@@ -40,7 +40,7 @@ def rtl_trace(work, path, params, rows, bound=None):
     """The bench has no access to the candidate's extraction or generated trace."""
     mode = "-g2012" if path.suffix == ".sv" else "-g2005"
     files = [path, bound] if bound else [path]
-    top = "xdl_bound_" + path.stem if bound else path.stem
+    top = "xumi_bound_" + path.stem if bound else path.stem
     run("iverilog", mode, "-tnull", "-s", top, *files)
     ports, outputs = widths(path.stem, params)
     lines = ["module bench;", "reg clk;"]

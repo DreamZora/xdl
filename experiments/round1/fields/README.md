@@ -47,7 +47,7 @@
 
 ```sh
 python3 -m unittest experiments.round1.fields.test_fields
-python3 -m experiments.round1.fields --compiler target/release/xdl --quick
-python3 -m experiments.round1.fields --compiler target/release/xdl --orc "$jit" --json target/fields.json
-python3 -m experiments.round1.fields.system --compiler target/release/xdl
+python3 -m experiments.round1.fields --compiler target/release/xumi --quick
+python3 -m experiments.round1.fields --compiler target/release/xumi --orc "$jit" --json target/fields.json
+python3 -m experiments.round1.fields.system --compiler target/release/xumi
 ```

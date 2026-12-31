@@ -1,6 +1,6 @@
 # 从封存记录复算配对结果
 
-在仓库根运行，使用 Python 3.10+ 标准库。参数目录中须有收卷生成的 `attempts.jsonl`。只读取记录，不执行答卷，不重测时间。
+在仓库根运行，使用 Python 3.10+ 标准库。参数目录中须有收卷生成的 `attempts.jsonl`。仅在副本中生成结果，不执行答卷、不重测时间。改名前的原始记录使用 `xdl`，新记录使用 `xumi`；不得混合两类会话。
 
 ```sh
 python3 -B -m experiments.paired_hdl.report /path/to/answers

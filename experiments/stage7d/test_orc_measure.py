@@ -70,7 +70,7 @@ class OrcMeasurements(unittest.TestCase):
         refs = {name: dict(samples=n, vector_sha256=sha, encoded_bytes=99, orc_encoded_bytes=91)
                 for name, (n, sha) in m.CASES.items()}
         meta = dict(rounds=10, cpus=[6], kernel="linux", processor="cpu", python="3.11",
-                    time="GNU", time_sha256="c"*64, version="xdl 0.1", llvm="21.1.8",
+                    time="GNU", time_sha256="c"*64, version="xumi 0.1", llvm="21.1.8",
                     instrumented=False, compiler="a"*64, probe="b"*64,
                     sources=m.sources(cases), cases=refs)
         rows = []

@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
-from xdl_tools.project import build, digest, encoded
+from xumi_tools.project import build, digest, encoded
 from ..evidence import snapshot
 from ..stage30c.measure import run
 from ..stage40b.project import check_failure
@@ -15,20 +15,20 @@ from .traffic import reference, summary, transfers
 
 TOP = """version = 1
 top = "FixedPipe"
-source = "FixedPipe.xdl"
+source = "FixedPipe.xum"
 
 [params]
 STAGES = {stages}
 
 [dependencies]
-mul = {{ path = "mul/xdl.toml", version = "1.0.0" }}
+mul = {{ path = "mul/xumi.toml", version = "1.0.0" }}
 
 [tests]
 transactions = "events.jsonl"
 """
 CHILD = """version = 1
 top = "Mul8"
-source = "Mul8.xdl"
+source = "Mul8.xum"
 
 [package]
 name = "mul"
@@ -41,10 +41,10 @@ def generate(directory, stages):
     directory.mkdir(parents=True, exist_ok=False)
     child = directory/"mul"
     child.mkdir()
-    (child/"Mul8.xdl").write_text(multiplier(stages))
-    (child/"xdl.toml").write_text(CHILD)
-    (directory/"FixedPipe.xdl").write_text(caller(stages))
-    manifest = directory/"xdl.toml"
+    (child/"Mul8.xum").write_text(multiplier(stages))
+    (child/"xumi.toml").write_text(CHILD)
+    (directory/"FixedPipe.xum").write_text(caller(stages))
+    manifest = directory/"xumi.toml"
     manifest.write_text(TOP.format(stages=stages))
     with (directory/"events.jsonl").open("w") as f:
         for row in events:
@@ -69,16 +69,16 @@ def faults(base, stages, compiler, normal):
     with TemporaryDirectory() as tmp:
         directory = Path(tmp)/"bad"
         shutil.copytree(base, directory)
-        manifest = directory/"xdl.toml"
-        lock = directory/"xdl.lock"
+        manifest = directory/"xumi.toml"
+        lock = directory/"xumi.lock"
         original = digest(lock)
-        src = directory/"FixedPipe.xdl"
-        mul = directory/"mul/Mul8.xdl"
+        src = directory/"FixedPipe.xum"
+        mul = directory/"mul/Mul8.xum"
         manifest.write_text(TOP.format(stages=other))
         error = check_failure(manifest, compiler, "E_CONSTRAINT")
         require(f"STAGES == {stages} failed" in str(error), str(error))
         observed["wrong_param"] = error.code
-        manifest.write_bytes((base/"xdl.toml").read_bytes())
+        manifest.write_bytes((base/"xumi.toml").read_bytes())
         edits = dict(repin=(mul, multiplier(stages), multiplier(other)),
                      tag=(src, "move3 ? tag2", "move3 ? tag1"),
                      reset=(src, "next full3 = rst ? 0", "next full3 = rst ? (ready_out ? 0 : full3)"))
@@ -91,7 +91,7 @@ def faults(base, stages, compiler, normal):
             path.write_text(text.replace(before, after))
             if path == mul:
                 error = check_failure(manifest, compiler, "E_LOCK")
-                require(error.context["changed"] == ["packages", "mul", "sha256", "mul/Mul8.xdl"],
+                require(error.context["changed"] == ["packages", "mul", "sha256", "mul/Mul8.xum"],
                         error.context)
                 observed[name+"_locked"] = error.code
             failure = check_failure(manifest, compiler, "E_MISMATCH", repin=path == mul)
@@ -116,7 +116,7 @@ def replay(directory, compiler, stages, events, expected, trace, *, original=Fal
         with snapshot(REVISION, PIPE, MUL) as root:
             log = run(directory, compiler, root/PIPE, "--lib", root/MUL, *args)
     else:
-        log = run(directory, compiler, "FixedPipe.xdl", "--lib", "mul/Mul8.xdl",
+        log = run(directory, compiler, "FixedPipe.xum", "--lib", "mul/Mul8.xum",
                   "-P", f"STAGES={stages}", *args)
     rows = [json.loads(line) for line in log.splitlines()]
     require(trace["sha256"] == sha256(encoded(rows)).hexdigest(), "different project and CLI outputs")
@@ -137,7 +137,7 @@ def verify(directory, stages, compiler):
     require(locked == normal, "lock changed the build")
     graph = normal.artifacts["ir"]["definitions"]
     require(graph["FixedPipe"]["parameters"] == dict(STAGES=stages) and
-            graph["Mul8"]["source"] == "mul/Mul8.xdl", "unbound multiplier")
+            graph["Mul8"]["source"] == "mul/Mul8.xum", "unbound multiplier")
     events, expected, stats = reference(stages)
     trace = normal.report["units"]["@root"]["traces"]["transactions"]
     actual = replay(directory, compiler, stages, events, expected, trace)
@@ -146,6 +146,6 @@ def verify(directory, stages, compiler):
     observed = faults(directory, stages, compiler, normal)
     (directory/"transactions.json").write_bytes(encoded(actual))
     files = {name: digest(directory/name) for name in
-             ("FixedPipe.xdl", "mul/Mul8.xdl", "events.jsonl", "xdl.toml", "mul/xdl.toml", "xdl.lock")}
+             ("FixedPipe.xum", "mul/Mul8.xum", "events.jsonl", "xumi.toml", "mul/xumi.toml", "xumi.lock")}
     return dict(files=files, stages=stages, trace=trace, statistics=stats, faults=observed,
                 inputs=sha256(encoded([e["inputs"] for e in events])).hexdigest(), **summary(actual))

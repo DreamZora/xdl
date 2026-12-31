@@ -112,7 +112,7 @@ def mapped_outputs(work, command, case):
 
 
 def trial(binary, orc, quick, case, mutated, *, historical=False):
-    with TemporaryDirectory(prefix="xdl-trial-") as tmp:
+    with TemporaryDirectory(prefix="xumi-trial-") as tmp:
         work = Path(tmp)
         command, fault = prepare(work, binary, case, mutated, historical=historical)
         result = dict(rows=len(case.vectors), vectors=digest(work / "vectors.jsonl"),

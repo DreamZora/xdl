@@ -1,4 +1,4 @@
-"""Relink the captured XDL objects against the system libraries chosen by cc."""
+"""Relink the captured Xumi objects against the system libraries chosen by cc."""
 import argparse
 from hashlib import sha256
 import json
@@ -9,7 +9,7 @@ import subprocess
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--libdir", type=Path, help="prefer replacement C library and startup objects")
-    cli.add_argument("--output", type=Path, default=Path("xdl-relinked"))
+    cli.add_argument("--output", type=Path, default=Path("xumi-relinked"))
     options = cli.parse_args()
     root = Path(__file__).resolve().parent
     out = options.output.resolve()

@@ -1,0 +1,1 @@
+library sampling { export timer from "timer.xum" }

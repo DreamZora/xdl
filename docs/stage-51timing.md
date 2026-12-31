@@ -2,7 +2,7 @@
 
 > [53](stage-53.md)已用相同源例复核一拍布局和逐脚时序。原始两份 DSP 布线均违例，采用近邻约束后通过。以下保留 51 使用原始工具的观察。
 
-**本次 50 MHz 目标没有可确认通过的配置。** [50 的组合探针](stage-50hw.md#ultraplus-映射)能推断出 DSP。本轮使用同一[顶层](../experiments/stage51timing/Product.xdl)，只将 `umul` 替换成 `smul` 构造补码版。同步高复位，两个 8 位输入在上升沿装入，下一上升沿输出完整 16 位乘积，可连续接收。Yosys 0.52 映射后各有 32 个同钟 `SB_DFFSR`。从 `--emit timing` 读取 `@period(20ns)`，用 nextpnr-ice40 0.9-3、UP5K-SG48、种子 41、自动引脚布线。
+**本次 50 MHz 目标没有可确认通过的配置。** [50 的组合探针](stage-50hw.md#ultraplus-映射)能推断出 DSP。本轮使用同一[顶层](../experiments/stage51timing/Product.xum)，只将 `umul` 替换成 `smul` 构造补码版。同步高复位，两个 8 位输入在上升沿装入，下一上升沿输出完整 16 位乘积，可连续接收。Yosys 0.52 映射后各有 32 个同钟 `SB_DFFSR`。从 `--emit timing` 读取 `@period(20ns)`，用 nextpnr-ice40 0.9-3、UP5K-SG48、种子 41、自动引脚布线。
 
 | 运算、输出 | Yosys 映射 | 布线后 LC | 输出寄存器覆盖 | 内部建立路径引脚 | 最长路径 ns | 裕量 ns | 报告 MHz |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -22,5 +22,5 @@
 从仓库根按 [50 的构建命令](../experiments/stage50hw/README.md#从仓库根复测)准备 `26dc4db` 默认版及[阶段 11 的工具环境](stage-11.md#行为验证和重跑)。[归档](../experiments/stage51timing/results.json)含程序、模型、数据库、报告和 ASC 摘要，两次运行一致。重建允许编译器摘要变化。命令成功表示复现判据，包括时序违例和未覆盖。
 
 ```sh
-python3 -m experiments.stage51timing --compiler "$work/opt/release/xdl" --compare
+python3 -m experiments.stage51timing --compiler "$work/opt/release/xumi" --compare
 ```

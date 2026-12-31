@@ -3,7 +3,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -25,11 +25,13 @@ def fixture():
     request = dict(version=1, top="Probe.xdl", libs=["Counter.xdl", "Table.xdl"],
                    timing=["budget.xdlt"], images=dict(DATA="data.hex"), emit=["timing"],
                    sim="sample.jsonl", params=dict(W=8))
-    source = (ROOT/"examples/counter/next.xdl").read_bytes()
-    budget = (HERE/"budget.xdlt").read_bytes()
+    from ..holdout import recorded
+
+    source = recorded(ROOT/"examples/counter/next.xdl")
+    budget = recorded(HERE/"budget.xdlt")
     image = b"1\n2\n3\n"
-    files = {"Probe.xdl": (HERE/"Probe.xdl").read_bytes(), "Counter.xdl": source,
-             "Table.xdl": (ROOT/"experiments/stage31editor/fixture/table/Table.xdl").read_bytes(),
+    files = {"Probe.xdl": recorded(HERE/"Probe.xdl"), "Counter.xdl": source,
+             "Table.xdl": recorded(ROOT/"experiments/stage31editor/fixture/table/Table.xdl"),
              "budget.xdlt": budget, "data.hex": image,
              "sample.jsonl": wire(dict(inputs=dict(rst=1, run=1, addr=1)))}
     edits = {

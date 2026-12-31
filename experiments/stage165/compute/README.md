@@ -2,12 +2,12 @@
 
 阵列把一帧 N 个五位补码样本与所选行的复系数相乘，分别归约实部和虚部。六个源模块分别负责分发、通道、系数 RAM、混频、归约和输出。地址由 D 决定，采样通道 0 在最低五位。每根天线有自己的十位同步 RAM，实部在低五位，虚部在高五位。每个有效上升沿可以同时接受一帧和一笔带位掩码的系数更新。
 
-[原工程](project/beam.xdl)和[独立模型](vectors.py)冻结于 `d353070b`，题目和参考解冻结于 `839759f3`。三道修改从各自的起点开始，不累积其他题的改动。
+[原工程](project/beam.xum)和[独立模型](vectors.py)冻结于 `d353070b`，题目和参考解冻结于 `839759f3`。三道修改从各自的起点开始，不累积其他题的改动。
 
 | 任务 | 公开起点 | 通过条件 |
 | --- | --- | --- |
 | [feature](feature/task.md) | 第 8 拍沿后 `i_sum` 应为 180、实际 196 | 在通道内与 ADC 同步寄存旋转位，每个请求只旋转指定通道。对虚部系数 −16 取反必须保留足够的位数 |
-| [fix](fix/task.md) | 以 [start](fix/start/steering.xdl) 覆盖原件。第 9 拍沿后 `i_sum` 应为 196、实际 8084（13 位补码 −108） | 同址读写取旧值，后续请求使用合并后的系数。复位不得改写存储 |
+| [fix](fix/task.md) | 以 [start](fix/start/steering.xum) 覆盖原件。第 9 拍沿后 `i_sum` 应为 196、实际 8084（13 位补码 −108） | 同址读写取旧值，后续请求使用合并后的系数。复位不得改写存储 |
 | [refactor](refactor/task.md) | 行为已通过；接线检查报 `beam.frame` 不存在 | 分散的样本寄存器移入顶层，整帧同拍采样、同拍保持。原通道内不能留下副本，结果不能多等一拍 |
 
 ## 原生重放
@@ -15,19 +15,19 @@
 在仓库根设 `x` 为开发版程序的绝对路径。下例使用修复题的原生计划，不依赖 Python。第一条模拟应在第 9 拍返回 1；随后审阅、模拟和接线检查均应成功。只在临时副本中覆盖原件。
 
 ```sh
-x="$PWD/target/release/xdl"
+x="$PWD/target/release/xumi"
 d="$PWD/experiments/stage165/compute"
 w=$(mktemp -d)
-cp "$d"/project/*.xdl "$w/"
-cp "$d"/fix/start/steering.xdl "$w/"
+cp "$d"/project/*.xum "$w/"
+cp "$d"/fix/start/steering.xum "$w/"
 (
     cd "$w" || exit 1
-    set -- beam.xdl --lib capture.xdl --lib combine.xdl --lib mixer.xdl --lib receiver.xdl
-    "$x" "$@" --lib steering.xdl --sim "$d/fix/public.jsonl" || test "$?" = 1
-    "$x" assist "$@" --lib steering.xdl --review "$d/fix/review.json" --path i_sum > base.json
-    file="$d/fix/solution/steering.xdl"
-    "$x" assist "$@" --lib steering.xdl --review "$d/fix/review.json" --path i_sum \
-        --baseline base.json --replace steering.xdl="$file" --full
+    set -- beam.xum --lib capture.xum --lib combine.xum --lib mixer.xum --lib receiver.xum
+    "$x" "$@" --lib steering.xum --sim "$d/fix/public.jsonl" || test "$?" = 1
+    "$x" assist "$@" --lib steering.xum --review "$d/fix/review.json" --path i_sum > base.json
+    file="$d/fix/solution/steering.xum"
+    "$x" assist "$@" --lib steering.xum --review "$d/fix/review.json" --path i_sum \
+        --baseline base.json --replace steering.xum="$file" --full
     "$x" "$@" --lib "$file" --sim "$d/fix/public.jsonl"
     "$x" wiring check "$d/fix/wiring.json" "$@" --lib "$file"
 )
@@ -44,7 +44,7 @@ python3 -B -m experiments.stage165.compute.oracle "$x"
 python3 -B -m experiments.stage165.compute.oracle "$jit" --orc --hardware
 ```
 
-[评分器](oracle.py)按实际覆盖后的完整工程工作，独立检查复位首沿后的值及后续每拍的沿前和沿后值、位宽、实例、寄存器和 RAM 端口。用 `--probe` 读取各实例写脚，再按 `rst`、深度和掩码还原有效写位，由 `xdl replay writes` 与独立接受历史核对。这是逻辑写口的观测，实际综合后另从所有顶层输出来验证。每个可读字均先整字写入。测试含停采、在途复位、越界、零掩码、部分写和同址碰撞，最终按天线和地址逐字读回。
+[评分器](oracle.py)按实际覆盖后的完整工程工作，独立检查复位首沿后的值及后续每拍的沿前和沿后值、位宽、实例、寄存器和 RAM 端口。用 `--probe` 读取各实例写脚，再按 `rst`、深度和掩码还原有效写位，由 `xumi replay writes` 与独立接受历史核对。这是逻辑写口的观测，实际综合后另从所有顶层输出来验证。每个可读字均先整字写入。测试含停采、在途复位、越界、零掩码、部分写和同址碰撞，最终按天线和地址逐字读回。
 
 | N × D | 子实例 | 拍数 | 接受帧 / 交付 / 取消 | 写请求 / 非零写 | 部分写 / 同址碰撞 |
 | --- | ---: | ---: | ---: | ---: | ---: |

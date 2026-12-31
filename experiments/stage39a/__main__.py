@@ -21,14 +21,14 @@ RAW = "read_rtlil source; hierarchy -check -top Ram; check -assert; write_json r
 def baseline(path, tools):
     report = json.loads(path.read_bytes())
     original = json.loads((REF/"results.json").read_bytes())
-    original["inputs"]["xdl"] = digest(tools["xdl"])
+    original["inputs"]["xumi"] = digest(tools["xumi"])
     require(report == original and all(report["inputs"][k] == digest(v) for k, v in tools.items()),
             "different reference, tools or inputs")
     return report
 
 
 def isolate(before, after, changed):
-    for key in ("Ram.xdl", "data.hex", "tests.jsonl", "stimulus.txt"):
+    for key in ("Ram.xum", "data.hex", "tests.jsonl", "stimulus.txt"):
         require((before/key).read_bytes() == (after/key).read_bytes(), f"changed {key}")
     require(((before/"source").read_bytes() != (after/"source").read_bytes()) == changed,
             f"unexpected output change in {after.name}")
@@ -50,7 +50,7 @@ def replay(work, netlist, model=None):
 
 
 def direct(work, exe, mode, writes, trial, golden):
-    args = (exe, "Ram.xdl", "--image", "DATA=data.hex", "--verify-map", "netmap.json", "--verify-rtlil", "source")
+    args = (exe, "Ram.xum", "--image", "DATA=data.hex", "--verify-map", "netmap.json", "--verify-rtlil", "source")
     require(json.loads(run(work, *args)) == dict(ok=True, top="Ram", verified=["map", "rtlil"]),
             "map verification failure")
     (work/"raw.ys").write_text(RAW+"\n")
@@ -101,7 +101,7 @@ def candidate(work, log):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--reference", required=True, type=Path, help="fresh stage36c results.json")
-    cli.add_argument("--baseline", default=Path("target/release/xdl"), type=Path)
+    cli.add_argument("--baseline", default=Path("target/release/xumi"), type=Path)
     cli.add_argument("--candidate", required=True, type=Path)
     cli.add_argument("--jobs", type=int, default=3, choices=range(1, 9))
     cli.add_argument("--compare", action="store_true")
@@ -110,9 +110,9 @@ def main():
     compiler = opts.candidate.resolve(strict=True)
     tools = {n: Path(shutil.which(n)).resolve() for n in ("yosys", "yosys-abc", "iverilog", "vvp")}
     ice = tools["yosys"].parents[1]/"share/yosys/ice40"
-    tools.update(xdl=opts.baseline.resolve(strict=True), model=ice/"cells_sim.v",
+    tools.update(xumi=opts.baseline.resolve(strict=True), model=ice/"cells_sim.v",
                  library=ice/"brams.txt", mapper=ice/"brams_map.v")
-    tools.update({k: SOCKET/k for k in ("Ram.xdl", "data.hex", "bench.sv")})
+    tools.update({k: SOCKET/k for k in ("Ram.xum", "data.hex", "bench.sv")})
     base = baseline(ref, tools)
     files = tools | {"candidate": compiler, "reference": ref}
     inputs = {n: digest(p) for n, p in files.items()}
@@ -143,10 +143,10 @@ def main():
         if fmt == "rtlil":
             copy = work/"baseline"
             copy.mkdir()
-            for name in ("source", "netmap.json", "Ram.xdl", "data.hex", "early.json",
+            for name in ("source", "netmap.json", "Ram.xum", "data.hex", "early.json",
                          "coarse.json", "stimulus.txt"):
                 shutil.copyfile(before/name, copy/name)
-            row["baseline"] = direct(copy, tools["xdl"], mode, writes, False, original["sha256"])
+            row["baseline"] = direct(copy, tools["xumi"], mode, writes, False, original["sha256"])
             row["word"] = direct(work, compiler, mode, writes, trial, original["sha256"])
             if trial:
                 row["fault"] = fault(work, writes, tools["model"])

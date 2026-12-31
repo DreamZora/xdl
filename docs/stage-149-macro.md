@@ -8,11 +8,11 @@
 
 [配置](../experiments/stage149/macro/model.toml)明列宽度、深度、掩码粒度、顶层、目标单元类型和全部工具与输入。`models` 按顺序指定 `inputs` 中自包含的 Verilog 模型，不接受隐式头文件。扩展任务须经审阅，锁定后从头运行，交付 `mapped.json`、`mapped.v` 和检查实际引脚与写沿的 `physical.txt`。任务监督不代替沙箱，脚本和模拟输入的信任边界见[原生扩展任务](stage-133-packages.md)。
 
-1. [任务核验](../src/commands/memory/select/external.rs)按用户给定的清单启动同一个 `xdl`，核对任务输出、工具与模型文件身份；不从旧交付物读取命令。没有 `--trust` 时拒绝启动。
+1. [任务核验](../src/commands/memory/select/external.rs)按用户给定的清单启动同一个 `xumi`，核对任务输出、工具与模型文件身份；不从旧交付物读取命令。没有 `--trust` 时拒绝启动。
 2. [模型核验](../src/commands/memory/select/external/model.rs)分别查映射和加载实际模型后的端口与单元。综合库可以只声明接口；实际展开到的各层模块不能留有黑盒或白盒标记。顶层必须有且只有一块指定类型的宏，所有实际映射单元数须与展开结果相符。
 3. 在同一份 `mapped.v` 上加载相同数字模型。按用户请求产生低、高电平序列，插入重试，逐次比较授权、冲突和读出字。只排除首个复位沿之前的第一次观察。未覆盖输入、器件时序与实板行为不在这份数字结论内。
 
-只有用户指定 `--select macro --out DIR` 才会生成选定的 XDL 行为、逻辑端口合同、实际映射网表和选择锁。锁中的 `candidate.banks` 等逻辑计数描述模拟用 XDL；`candidate.macro.inventory` 才是外部映射的资源清单。本例外部顶层为 `mapped_pair`，XDL 顶层为 `dual_port`。本机锁包含实际工具与输入身份及路径，换目录或工具后重新选定。加 `--check` 会重做以上步骤并比较旧产物。
+只有用户指定 `--select macro --out DIR` 才会生成选定的 Xumi 行为、逻辑端口合同、实际映射网表和选择锁。锁中的 `candidate.banks` 等逻辑计数描述模拟用 Xumi；`candidate.macro.inventory` 才是外部映射的资源清单。本例外部顶层为 `mapped_pair`，Xumi 顶层为 `dual_port`。本机锁包含实际工具与输入身份及路径，换目录或工具后重新选定。加 `--check` 会重做以上步骤并比较旧产物。
 
 ## 实测与反例
 

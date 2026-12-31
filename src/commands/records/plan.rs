@@ -330,7 +330,7 @@ impl<'a> Plan<'a> {
         if let Some(text) = expanded {
             return Ok((Value::String(text), notices));
         }
-        report["format"] = "xdl-connections-v1".into();
+        report["format"] = "xumi-connections-v1".into();
         report["catalog"] = self.catalog.document.digest().into();
         report["plan"] = self.spec.digest().into();
         report["intent"] = json!({"path":intent.path,"sha256":intent.digest()});

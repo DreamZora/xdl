@@ -6,20 +6,20 @@
 
 ## 从端口得到位宽和符号
 
-[图像残差](../experiments/stage145/public/generic/energy.xdl)对三个 W 位补码求平方，取最大值。同时把两端残差相加，乘以补码增益。暂停采样时保持上次结果。下列函数与调用使用输入推导、编译期映射和相邻归约：
+[图像残差](../experiments/stage145/public/generic/energy.xum)对三个 W 位补码求平方，取最大值。同时把两端残差相加，乘以补码增益。暂停采样时保持上次结果。下列函数与调用使用输入推导、编译期映射和相邻归约：
 
-```xdl
+```xumi
 fn product[A: type(int), B: type(int)](a: A, b: B) -> auto { return mul(a, b) }
 ```
 
-```xdl
+```xumi
 let powers = array_map(Powers, errors, square)
 let high_power = array_reduce(powers, larger)
 let pair = plus(errors[0], errors[2])
 let adjusted = product(pair, gain)
 ```
 
-[队列预留](../experiments/stage145/public/generic/reserve.xdl)按同样的声明计算无符号全积。三个接收队列以两槽为单位报告容量。`array_map` 将每项加倍，`array_reduce` 取最少的空位。只有头部与载荷都放得下才批准，按请求总长度和无符号步长计算传输字节数。两个模块沿用同一条算术规则，各自完整声明所需的函数。
+[队列预留](../experiments/stage145/public/generic/reserve.xum)按同样的声明计算无符号全积。三个接收队列以两槽为单位报告容量。`array_map` 将每项加倍，`array_reduce` 取最少的空位。只有头部与载荷都放得下才批准，按请求总长度和无符号步长计算传输字节数。两个模块沿用同一条算术规则，各自完整声明所需的函数。
 
 两项应用都用 W+1 位保留加法结果。对 W=2 的改宽题，第 3 拍图像增益为 −8，`balance` 是 (−2−2)×(−8)=32；队列步长为 15，`transfer` 是 (3+3)×15=90。常驻会话检查改宽后重建、重复请求复用及撤回后全部轨迹和产物恢复。改宽题测到四份产物和原生轨迹，硬件回放采用下表的原始三位乘数。
 
@@ -31,7 +31,7 @@ let adjusted = product(pair, gain)
 
 ## 交换工程后能否复用旧计划
 
-将同一 `active.xdl` 路径的未保存源码在图像、预留之间交替，W 从 1 改到 2、5，再回到最初的图像配置。每个配置连续请求两次，每种引擎各 14 次。所有常驻结果均与各自干净构建的 IR、接口签名、引脚映射、四种硬件输出和独立轨迹一致。每组第二次请求均复用了执行计划。
+将同一 `active.xum` 路径的未保存源码在图像、预留之间交替，W 从 1 改到 2、5，再回到最初的图像配置。每个配置连续请求两次，每种引擎各 14 次。所有常驻结果均与各自干净构建的 IR、接口签名、引脚映射、四种硬件输出和独立轨迹一致。每组第二次请求均复用了执行计划。
 
 早期候选对未定宽的三元表达式有顺序依赖。例如 `x` 是 4 位无符号字，`s` 是一位使能，则 `plus(x, s ? 1 : 0)` 可从 `x` 推导，反过来却报 `E_TYPE`。候选 `f83cd207` 支持两种顺序。与 `plus(0, 0)` 不同，两者都含一个提供类型的实参。
 

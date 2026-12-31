@@ -91,7 +91,7 @@ fn digest(path: &Path) -> Result<String> {
     }
 }
 
-// xdl-lock-v1 and xdl-unit-v1 use canonical, sorted, ASCII JSON with a final LF.
+// xumi-lock-v1 and xumi-unit-v1 use canonical, sorted, ASCII JSON with a final LF.
 fn encoded(value: &Value) -> String {
     use std::fmt::Write;
     let text = serde_json::to_string_pretty(value).expect("JSON value");
@@ -125,11 +125,11 @@ struct Options {
     emit: Option<String>,
 }
 
-const HELP: &str = "Usage: xdl project MANIFEST [--extension DIR]... [--locked | --write-lock]
+const HELP: &str = "Usage: xumi project MANIFEST [--extension DIR]... [--locked | --write-lock]
                      [--unit NAME | --config NAME] [--cache DIR] [--events]
                      [--emit ir|signature|sv|v|timing|rtlil|gates]
-       xdl project MANIFEST --matrix [--cache DIR] [--events] [--locked] [--extension DIR]...
-       xdl project MANIFEST --inputs [--locked] [--extension DIR]...
+       xumi project MANIFEST --matrix [--cache DIR] [--events] [--locked] [--extension DIR]...
+       xumi project MANIFEST --inputs [--locked] [--extension DIR]...
 Inspect local inputs or build packages and replay all declared tests.
 --matrix compares each [[config]] to the first after checking the selected tests.
 --config selects one named configuration (also available with --inputs).

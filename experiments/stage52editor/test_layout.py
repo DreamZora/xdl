@@ -1,9 +1,9 @@
 from pathlib import Path
 import unittest
 
-from xdl_tools.editor.server import formatting
-from xdl_tools.editor.syntax import TOKEN, format_text
-from xdl_tools.editor.text import position
+from xumi_tools.editor.server import formatting
+from xumi_tools.editor.syntax import TOKEN, format_text
+from xumi_tools.editor.text import position
 
 
 PUBLIC = Path(__file__).resolve().parents[1] / "stage52public"
@@ -38,7 +38,7 @@ class Layout(unittest.TestCase):
 
     def test_modern_modules(self):
         for source in ("ClaimSet", "PatchRange"):
-            original = (PUBLIC / f"{source}.xdl").read_text()
+            original = (PUBLIC / f"{source}.xum").read_text()
             formatted = format_text(original)
             self.assertEqual(formatted, original)
             self.assertEqual(format_text(formatted), formatted)

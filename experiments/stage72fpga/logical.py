@@ -54,7 +54,7 @@ def edits(work, compiler):
             with (src / "events.jsonl").open() as stream:
                 lines = list(islice(stream, count))
             (hot / "prefix.jsonl").write_text("".join(lines))
-            request = dict(version=1, top="R8Top.xdl", libs=[f+".xdl" for f in manifest["libraries"]],
+            request = dict(version=1, top="R8Top.xum", libs=[f+".xum" for f in manifest["libraries"]],
                            images=images, events="prefix.jsonl")
             text = json.dumps(request) + "\n"
             start = perf_counter_ns()

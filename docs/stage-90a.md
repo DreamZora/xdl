@@ -4,7 +4,7 @@
 
 ## 相同的库名由谁选择
 
-- [编辑器](../xdl_tools/editor/diagnostics.py)按各自清单跟踪索引、成员和仅在内存中的候选。命令行补充的精确绑定只对根工程生效，不隐式搜索源码旁的目录。
+- [编辑器](../xumi_tools/editor/diagnostics.py)按各自清单跟踪索引、成员和仅在内存中的候选。命令行补充的精确绑定只对根工程生效，不隐式搜索源码旁的目录。
 - 先用无实例的临时顶层分别检查不同包的导入。只把本包可用的精确键和目录交给 Rust 解析。检查未声明根的包，避免链接时借用其他包的选择。
 - 收集 V1 返回的实际绑定。同键同索引可以链接，异源即使字节相同也报 `E_LIBRARY`，高亮原始拼写。整机只合并确认的精确映射。复查私有镜像时再按各依赖子树传递绑定。
 - 诊断允许在内存中试改锁定的叶模块。改名预览仍要核对原锁。没有扩大扩展包、符号链接、文件监视或物理仿真支持。修改清单仍需重新打开工程。
@@ -48,4 +48,4 @@ python3 -m experiments.stage90editor.latency target/p83build/one/dist/kit/xdl ta
 - 按[原系统环境](../experiments/stage77/README.md)启用 Icarus、Yosys 0.52、OpenSTA 2.0.17 与 SG13G2 三角库后，另一个副本的 2,914 项全部通过。
 - `4d8257c6` 包含新增[参数化有效位对照](stage-80select.md#参数化库补验)。716 个测试模块、2,915 项均通过，无跳过。RC2 归档六组联合复核和 88a 隔离试验复算也通过，后者仍报告六项噪声风险。
 
-复测时在干净副本准备相同的工具和库路径，把已验证的静态程序复制到 `target/release/xdl`，运行 `python3 -m experiments.stage34 --compiler "$PWD/target/release/xdl" --jobs 6`，再运行 `python3 -m experiments.stage83 --check` 及 `python3 -m experiments.stage88map.review`。这里的全仓回归指 Python 实验测试，未重新签收发行包或扩大物理时序覆盖。
+复测时在干净副本准备相同的工具和库路径，把已验证的静态程序复制到 `target/release/xumi`，运行 `python3 -m experiments.stage34 --compiler "$PWD/target/release/xumi" --jobs 6`，再运行 `python3 -m experiments.stage83 --check` 及 `python3 -m experiments.stage88map.review`。这里的全仓回归指 Python 实验测试，未重新签收发行包或扩大物理时序覆盖。

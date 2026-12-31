@@ -45,7 +45,7 @@ class PathTests(TestCase):
                         edge="rising", min_ns="1/10", max_ns="1/5")
                    for name, (direction, width) in BUSES.items()]
         clock = dict(port="clk", bit=0, period_ns="10", rise_ns="0", fall_ns="5")
-        timing = dict(format="xdl-timing-v1", instance="TileQueue", scenario="default",
+        timing = dict(format="xumi-timing-v1", instance="TileQueue", scenario="default",
                       clocks=[clock], clock_bindings=[], io_budgets=budgets, exceptions=[],
                       unconstrained_io=[], unconstrained_clocks=[])
         self.assertEqual(len(constraints("TileQueue", timing).splitlines()), 641)

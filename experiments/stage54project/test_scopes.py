@@ -6,9 +6,9 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from experiments.stage54perf.fixture import LIBS, PACKAGES, sources
-from xdl_tools.project import ProjectError, build, resolve
+from xumi_tools.project import ProjectError, build, resolve
 
-EXE = Path(os.getenv("XDL_COMPILER", "target/release/xdl")).resolve()
+EXE = Path(os.getenv("XUMI_COMPILER", "target/release/xumi")).resolve()
 
 
 class Scopes(unittest.TestCase):
@@ -19,17 +19,17 @@ class Scopes(unittest.TestCase):
         sources(self.work, True)
         self.a, self.b = [self.work / p for p in PACKAGES]
         self.package = self.a / "package.toml"
-        self.body = self.a / "Calculate.xdl"
-        self.top = self.work / "Product.xdl"
-        self.manifest = self.work / "xdl.toml"
-        self.lock = self.work / "xdl.lock"
+        self.body = self.a / "Calculate.xum"
+        self.top = self.work / "Product.xum"
+        self.manifest = self.work / "xumi.toml"
+        self.lock = self.work / "xumi.lock"
         self.cache = self.work / "cache"
-        self.common = 'version=1\ntop="Product"\nsource="Product.xdl"\n[tests]\nshort="base.jsonl"\n'
+        self.common = 'version=1\ntop="Product"\nsource="Product.xum"\n[tests]\nshort="base.jsonl"\n'
         self.manifest.write_text(self.common)
 
     def relative(self):
         self.body.write_text(self.body.read_text().replace(
-            'import bench.base.ops as Base', 'import Cells from "../../../second root/bench/base/ops.xdl"'
+            'import bench.base.ops as Base', 'import Cells from "../../../second root/bench/base/ops.xum"'
         ).replace('Base.', 'Cells.'))
 
     def check_denied(self, roots, message):
@@ -51,7 +51,7 @@ class Scopes(unittest.TestCase):
                      f'import Cells from "{LIBS["bench.base.ops"]}"'):
             with self.subTest(edge=edge):
                 self.top.write_text(edge + "\n" + good)
-                self.check_denied([self.a], "Product.xdl:1:")
+                self.check_denied([self.a], "Product.xum:1:")
                 self.assertEqual(self.lock.read_bytes(), lock)
 
     def test_unrelated_root_and_library_root_cannot_fill_a_missing_dependency(self):
@@ -65,7 +65,7 @@ class Scopes(unittest.TestCase):
         logical = self.body.read_text()
         self.relative()
         for roots in ([self.a], [self.a, self.b]):
-            self.check_denied(roots, "Calculate.xdl:1:")
+            self.check_denied(roots, "Calculate.xum:1:")
         self.package.write_text(old)
         self.body.write_text(logical)
         clean = build(self.manifest, EXE, extensions=[self.b, self.a], cache=self.cache, locked=True)
@@ -78,36 +78,36 @@ class Scopes(unittest.TestCase):
         dependency = self.b / "package.toml"
         old = dependency.read_text()
         dependency.write_text(old.split("[libraries]")[0])
-        self.check_denied([self.a], "Calculate.xdl:1:")
+        self.check_denied([self.a], "Calculate.xum:1:")
         dependency.write_text(old)
-        (self.b / "ops.xdl").write_text(
-            'library Cells { export Multiply from "../../../first root/bench/exec/Moved.xdl" }\n')
-        (self.b / "Multiply.xdl").rename(self.a / "Moved.xdl")
-        self.package.write_text(self.package.read_text().replace("[files]", '[files]\nmoved="Moved.xdl"'))
-        dependency.write_text(old.replace('body="Multiply.xdl"', ""))
-        self.check_denied([self.a], "Moved.xdl")
+        (self.b / "ops.xum").write_text(
+            'library Cells { export Multiply from "../../../first root/bench/exec/Moved.xum" }\n')
+        (self.b / "Multiply.xum").rename(self.a / "Moved.xum")
+        self.package.write_text(self.package.read_text().replace("[files]", '[files]\nmoved="Moved.xum"'))
+        dependency.write_text(old.replace('body="Multiply.xum"', ""))
+        self.check_denied([self.a], "Moved.xum")
 
     def test_same_package_relative_index_must_be_registered(self):
         self.relative()
         self.body.write_text(self.body.read_text().replace("../../../second root/bench/base/", ""))
-        for old, new in [("ops.xdl", "internal.xdl"), ("Multiply.xdl", "Multiply.xdl")]:
+        for old, new in [("ops.xum", "internal.xum"), ("Multiply.xum", "Multiply.xum")]:
             (self.b / old).rename(self.a / new)
-        self.body.write_text(self.body.read_text().replace("ops.xdl", "internal.xdl"))
+        self.body.write_text(self.body.read_text().replace("ops.xum", "internal.xum"))
         old = self.package.read_text().split("[dependencies]")[0]
         self.package.write_text(old)
-        self.check_denied([self.a], "internal.xdl")
-        self.package.write_text(old.replace("[files]", '[files]\ninternal="internal.xdl"\nleaf="Multiply.xdl"'))
+        self.check_denied([self.a], "internal.xum")
+        self.package.write_text(old.replace("[files]", '[files]\ninternal="internal.xum"\nleaf="Multiply.xum"'))
         build(self.manifest, EXE, extensions=[self.a], write_lock=True)
-        self.assertIn(PACKAGES[0] + "/internal.xdl", json.loads(self.lock.read_text())["imports"])
+        self.assertIn(PACKAGES[0] + "/internal.xum", json.loads(self.lock.read_text())["imports"])
 
     def test_unlisted_hard_links_cannot_publish_private_sources(self):
         alias = self.work / "linked"
         alias.mkdir()
-        for name in ("ops.xdl", "Multiply.xdl"):
+        for name in ("ops.xum", "Multiply.xum"):
             (alias / name).hardlink_to(self.b / name)
         # There is no other import of this private package. The compiler
         # thus sees just one path to each input, never the declared spelling.
-        self.top.write_text('import Cells from "linked/ops.xdl"\n'
+        self.top.write_text('import Cells from "linked/ops.xum"\n'
                             'module Product(in x:uint[8], in y:uint[8], out value:uint[16]) {\n'
                             '    inst op = Cells.Multiply(x=x, y=y)\n    drive value = op.value\n}\n')
         self.manifest.write_text(self.common.split("[tests]")[0])
@@ -124,7 +124,7 @@ class Scopes(unittest.TestCase):
                                 + '[dependencies]\nmiddle="../../../middle"\n')
         self.check_denied([self.a], "bench.base.ops")
         self.relative()
-        self.check_denied([self.a], "Calculate.xdl:1:")
+        self.check_denied([self.a], "Calculate.xum:1:")
 
     def test_rename_is_public_only_and_conflicts_fail_closed(self):
         self.manifest.write_text(f'extensions={{local="{PACKAGES[0]}"}}\n' + self.common)

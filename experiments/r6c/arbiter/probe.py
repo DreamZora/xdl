@@ -67,7 +67,7 @@ def main():
     compiler = args.compiler.resolve(strict=True)
     with TemporaryDirectory() as temp:
         positive = standalone(Path(temp), compiler)
-    report = dict(compiler=digest(compiler), xdl=version(compiler, "--version"),
+    report = dict(compiler=digest(compiler), xumi=version(compiler, "--version"),
                   source=digest(SOURCE), standalone=positive, indistinguishable={})
     for core in generate.CORES:
         for profile in firmware.PROFILES:

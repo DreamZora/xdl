@@ -10,7 +10,7 @@ use super::{
 };
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
-use xdl::{
+use xumi::{
     project::{Build, Project},
     Span,
 };
@@ -86,7 +86,7 @@ impl Server {
             "documentFormattingProvider":true,"documentRangeFormattingProvider":true,
             "documentSymbolProvider":true,"definitionProvider":true,"referencesProvider":true,
             "renameProvider":rename,
-            "experimental":{"xdlHardwareDiff":{"pin":"xdl/hardwareBaseline","compare":"xdl/hardwareDiff","edit":"xdl/hardwareEdit"}}
+            "experimental":{"xumiHardwareDiff":{"pin":"xumi/hardwareBaseline","compare":"xumi/hardwareDiff","edit":"xumi/hardwareEdit"}}
         }})
     }
 
@@ -108,7 +108,7 @@ impl Server {
                 for n in build.notices() {
                     issues.push((
                         n.source.clone(),
-                        json!({"source":"xdl","code":n.code,"severity":3,"message":n.message,
+                        json!({"source":"xumi","code":n.code,"severity":3,"message":n.message,
                             "range":range(group.text(&n.source),n.at),
                             "data":{"instance":n.instance,"params":n.parameters}
                         }),
@@ -126,7 +126,7 @@ impl Server {
                         message = format!("{instance} — {message}")
                     }
                 }
-                let mut diag = json!({"source":"xdl","code":e.code,"severity":1,"message":message,
+                let mut diag = json!({"source":"xumi","code":e.code,"severity":1,"message":message,
                     "range":range(group.text(&path),e.at),
                     "data":{"instance":context.instance,
                             "params":context.parameters.as_ref().unwrap_or(&group.params)}
@@ -209,7 +209,7 @@ impl Server {
         let version = || item["version"].as_i64().ok_or("expected document version");
         if method == "textDocument/didOpen" {
             if !self.workspace.accepts(&path) {
-                return Err("expected XDL source, project timing or declared image".into());
+                return Err("expected Xumi source, project timing or declared image".into());
             }
             if self.docs.contains_key(&path) {
                 return Err("document is already open".into());
@@ -258,26 +258,26 @@ impl Server {
             .get(&path)
             .filter(|doc| doc.uri == name)
             .ok_or("document is not open")?;
-        if (item.get("version").is_some() || method.starts_with("xdl/"))
+        if (item.get("version").is_some() || method.starts_with("xumi/"))
             && item["version"].as_i64() != Some(doc.version)
         {
             return Err(Error::stale("expected current document version"));
         }
         let image = self.workspace.image(&path);
         match method {
-            "xdl/hardwareBaseline" => self.baseline(&path),
-            "xdl/hardwareDiff" => self.compare(&path, &params["baseline"]),
-            "xdl/hardwareEdit" => self.edit(&path, params),
+            "xumi/hardwareBaseline" => self.baseline(&path),
+            "xumi/hardwareDiff" => self.compare(&path, &params["baseline"]),
+            "xumi/hardwareEdit" => self.edit(&path, params),
             "textDocument/prepareRename" | "textDocument/rename"
-                if image || !path.ends_with(".xdl") =>
+                if image || !path.ends_with(".xum") =>
             {
-                Err("rename requires an XDL source".into())
+                Err("rename requires a Xumi source".into())
             }
             "textDocument/prepareRename" => self.prepare(&path, params),
             "textDocument/rename" => self.rename(&path, params),
             "textDocument/definition" | "textDocument/references" => {
                 let definition = method == "textDocument/definition";
-                if image || !path.ends_with(".xdl") {
+                if image || !path.ends_with(".xum") {
                     return Ok(if definition { Value::Null } else { json!([]) });
                 }
                 let (index, _) = self.index(&path, &self.docs)?;

@@ -5,8 +5,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from xdl_tools.verify.formal import Interface, interface, verify
-from xdl_tools.verify.trials import Frame, score, simulate, stimulus
+from xumi_tools.verify.formal import Interface, interface, verify
+from xumi_tools.verify.trials import Frame, score, simulate, stimulus
 from .__main__ import check_formal, configure, controls
 from .models import CASES
 from .test_formal import COMPILER
@@ -60,11 +60,11 @@ class TrialTests(unittest.TestCase):
             simulate([], ELASTIC, [inputs[0] | {"rst": 0}])
         with self.assertRaises(ValueError):
             simulate([], ELASTIC, [inputs[0] | {"data_in": None}])
-        with patch("xdl_tools.verify.trials.run", return_value="{}\n"), self.assertRaises(RuntimeError):
+        with patch("xumi_tools.verify.trials.run", return_value="{}\n"), self.assertRaises(RuntimeError):
             simulate([], ELASTIC, inputs)
 
 
-@unittest.skipUnless(shutil.which(COMPILER) and shutil.which("yosys"), "need XDL and Yosys")
+@unittest.skipUnless(shutil.which(COMPILER) and shutil.which("yosys"), "need Xumi and Yosys")
 class ControlTests(unittest.TestCase):
     def test_inactive(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -73,7 +73,7 @@ class ControlTests(unittest.TestCase):
     def test_undefined_reference(self):
         with tempfile.TemporaryDirectory() as directory:
             spec = Path(directory) / "bad.v"
-            spec.write_text(SPEC.read_text().replace("xdl_trigger = cin;", "xdl_trigger = 1'bx;"))
+            spec.write_text(SPEC.read_text().replace("xumi_trigger = cin;", "xumi_trigger = 1'bx;"))
             with self.assertRaisesRegex(ValueError, "undefined bit"):
                 verify([COMPILER, CASES["Adder"].source], spec)
 

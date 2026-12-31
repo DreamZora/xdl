@@ -28,20 +28,20 @@ class Structure(unittest.TestCase):
             array(module, "ram", IMAGE, 1)
 
     def test_gate_rom_endianness(self):
-        nets = {f"xdl$cells${a}": dict(bits=list(f"{a:032b}"[::-1])) for a in range(DEPTH)}
+        nets = {f"xumi$cells${a}": dict(bits=list(f"{a:032b}"[::-1])) for a in range(DEPTH)}
         gate_rom(dict(netnames=nets), IMAGE)
-        nets["xdl$cells$255"]["bits"].reverse()
+        nets["xumi$cells$255"]["bits"].reverse()
         with self.assertRaisesRegex(ValueError, "constant at 255"):
             gate_rom(dict(netnames=nets), IMAGE)
 
     def test_distinct_rows(self):
         cells = {i: dict(type="$_DFFE_PP_", connections=dict(C=[2], Q=[3+i]))
                  for i in range(WIDTH * DEPTH)}
-        nets = {f"xdl$cells${a}": dict(bits=list(range(3+a*WIDTH, 3+(a+1)*WIDTH)),
+        nets = {f"xumi$cells${a}": dict(bits=list(range(3+a*WIDTH, 3+(a+1)*WIDTH)),
                                       attributes=dict(init=f"{a:032b}")) for a in range(DEPTH)}
         module = dict(cells=cells, netnames=nets, ports=dict(clk=dict(bits=[2])))
         gate_words(module, IMAGE)
-        nets["xdl$cells$255"]["bits"] = nets["xdl$cells$0"]["bits"]
+        nets["xumi$cells$255"]["bits"] = nets["xumi$cells$0"]["bits"]
         with self.assertRaisesRegex(ValueError, "missing row at 255"):
             gate_words(module, IMAGE)
 

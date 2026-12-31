@@ -30,7 +30,7 @@ def material(task):
         raise ValueError(task)
     kind, style = task.split("-")
     name = FILES[kind]
-    text = (HERE/name).read_text()
+    text = (HERE / Path(name).with_suffix(".xum")).read_text()
     if style == "short":
         old = text.split("\n\n")[1]
         replacement = ("        let shifted = shl(data_in, slice(distance, 2, 0))"

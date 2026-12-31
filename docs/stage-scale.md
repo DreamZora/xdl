@@ -10,7 +10,7 @@
 
 ## 实测结论
 
-**原尺寸的 XL 已跑解释器，原尺寸的 XXL 已跑外部层次回放。** XL 的两个项目在 XDL 解释器完整检查 10 拍。XXL 的解释器均触发保护。两档四个项目均从 XDL 分别导出 V、SV、字级 RTLIL、直接门级 RTLIL，经 Yosys 读回后逐实例执行。另有 1,000 和 10,000 子实例两档校准。全部结果来自同一预登记二进制，见[冷进程归档](../experiments/n4a/edits/scale/results.json)和[常驻归档](../experiments/n4a/edits/scale/cycles.json)。
+**原尺寸的 XL 已跑解释器，原尺寸的 XXL 已跑外部层次回放。** XL 的两个项目在 Xumi 解释器完整检查 10 拍。XXL 的解释器均触发保护。两档四个项目均从 Xumi 分别导出 V、SV、字级 RTLIL、直接门级 RTLIL，经 Yosys 读回后逐实例执行。另有 1,000 和 10,000 子实例两档校准。全部结果来自同一预登记二进制，见[冷进程归档](../experiments/n4a/edits/scale/results.json)和[常驻归档](../experiments/n4a/edits/scale/cycles.json)。
 
 | 子实例 | 输入 | 最大层深 | 特化定义 | 寄存位 | 仿真展开记录 | 原生解释器 |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
@@ -33,11 +33,11 @@
 
 ## 复测与边界
 
-从仓库根目录执行，需 Linux、Python 3.10+、GNU time、prlimit、Yosys 与 XDL release。两个实测入口都支持 `--quick`。第一个缩到 1,000 个子实例，第二个保留限额用例，将每组常驻编辑缩到 4 次。可用 `--compiler` 指定已冻结的二进制。重新构建后需重新核对工作量、产物和版本，性能值不作逐字比较。
+从仓库根目录执行，需 Linux、Python 3.10+、GNU time、prlimit、Yosys 与 Xumi release。两个实测入口都支持 `--quick`。第一个缩到 1,000 个子实例，第二个保留限额用例，将每组常驻编辑缩到 4 次。可用 `--compiler` 指定已冻结的二进制。重新构建后需重新核对工作量、产物和版本，性能值不作逐字比较。
 
 ```sh
 python3 -m unittest experiments.n4a.edits.scale.test_tree
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 python3 -m experiments.n4a.edits.scale --json target/scale.json
 (ulimit -v 2097152 && python3 -m experiments.n4a.edits.scale.cycles --json target/scale-cycles.json)
 ```

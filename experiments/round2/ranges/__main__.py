@@ -10,7 +10,7 @@ from .timing import measure
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=ROOT/"target/release/xdl")
+    cli.add_argument("--compiler", type=Path, default=ROOT/"target/release/xumi")
     cli.add_argument("--orc", type=Path, help="also check supported implicit-edge ORC paths")
     cli.add_argument("--quick", action="store_true", help="use shorter host and interpreter checks")
     cli.add_argument("--json", type=Path, help="write deterministic inference and replay results")

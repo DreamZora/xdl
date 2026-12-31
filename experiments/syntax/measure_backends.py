@@ -1,4 +1,4 @@
-"""Measure cold and edited XDL projects through independent generic netlist replay."""
+"""Measure cold and edited Xumi projects through independent generic netlist replay."""
 
 import argparse
 from itertools import product
@@ -29,15 +29,15 @@ MODES = ("cold", "edit")
 def snapshot(top, edited):
     if top == "Pair":
         files = {path: (ROOT / "examples" / path).read_text() for path in (
-            "hierarchy/Pair.xdl", "hierarchy/Lane.xdl", "counter/next.xdl"
+            "hierarchy/Pair.xum", "hierarchy/Lane.xum", "counter/next.xum"
         )}
         if not edited:
-            key = "hierarchy/Pair.xdl"
+            key = "hierarchy/Pair.xum"
             if files[key].count("run = en_a") != 1:
                 raise ValueError("Pair edit no longer applies")
             files[key] = files[key].replace("run = en_a", "run = !en_a")
         return files, {"W": 8}
-    path = "storage/fifo.xdl" if top == "Fifo" else f"{top.lower()}/next.xdl"
+    path = "storage/fifo.xum" if top == "Fifo" else f"{top.lower()}/next.xum"
     params = {
         "Blink": cases_blink.parameters(9 if edited else 5),
         "Adder": {"W": 65 if edited else 33},
@@ -84,7 +84,7 @@ def bench_ports(signature):
 def durations(log):
     # A single Yosys process avoids charging process startup twice or timing
     # an intermediate dump and reload. Require exactly one ordered marker set.
-    stamps = re.findall(r"^\[([0-9]+\.[0-9]+)\] XDL_(READ|SYNTH|DONE)$", log, re.M)
+    stamps = re.findall(r"^\[([0-9]+\.[0-9]+)\] XUMI_(READ|SYNTH|DONE)$", log, re.M)
     if [label for _, label in stamps] != ["READ", "SYNTH", "DONE"]:
         raise RuntimeError("missing or repeated Yosys timing markers")
     a, b, c = (round(float(stamp) * 1e6) for stamp, _ in stamps)
@@ -109,8 +109,8 @@ def sample(top, target, mode, start):
         path = work / READ[target].split()[-1]
         size = path.write_bytes(output.encode())
         log = run(work, "yosys", "-Q", "-T", "-t", "-p",
-                  f"log XDL_READ; {READ[target]}; log XDL_SYNTH; hierarchy -check -top {top}; "
-                  f"synth -top {top} -flatten -noabc; check -assert; log XDL_DONE; "
+                  f"log XUMI_READ; {READ[target]}; log XUMI_SYNTH; hierarchy -check -top {top}; "
+                  f"synth -top {top} -flatten -noabc; check -assert; log XUMI_DONE; "
                   "write_verilog -noattr dut.sv; write_json mapped.json")
         mapped = perf_counter_ns()
         trace = vectors(top)

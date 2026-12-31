@@ -4,9 +4,9 @@
 
 ## 一个新工程
 
-[临时工程](../experiments/stage81editor/__init__.py)有三个模块和两个库索引。顶层通过 `demo.panels` 实例化中间级，后者通过 `demo.ops` 实例化三位混合器。两个目录名都含空格和中文。清单写 `library_roots = ["甲 目录", "乙 目录"]`，路径相对清单。编辑服务用 `python3 -m xdl_tools.editor lsp --compiler "$xdl" --project "$manifest"`，清单变更后重启。客户端以标准输入输出交换 LSP 消息。
+[临时工程](../experiments/stage81editor/__init__.py)有三个模块和两个库索引。顶层通过 `demo.panels` 实例化中间级，后者通过 `demo.ops` 实例化三位混合器。两个目录名都含空格和中文。清单写 `library_roots = ["甲 目录", "乙 目录"]`，路径相对清单。编辑服务用 `python3 -m xumi_tools.editor lsp --compiler "$xumi" --project "$manifest"`，清单变更后重启。客户端以标准输入输出交换 LSP 消息。
 
-[编辑器](../xdl_tools/editor/diagnostics.py)随每次编辑重新跟踪已存在的候选和仅在内存中的索引。精确映射优先，原目录按请求传给 Rust 选取和判错。没有增加自动搜索目录、编辑器参数或新的语言规则。
+[编辑器](../xumi_tools/editor/diagnostics.py)随每次编辑重新跟踪已存在的候选和仅在内存中的索引。精确映射优先，原目录按请求传给 Rust 选取和判错。没有增加自动搜索目录、编辑器参数或新的语言规则。
 
 | 实际操作 | 观察 |
 | --- | --- |
@@ -17,7 +17,7 @@
 
 ## 常驻结果如何核实
 
-[复测脚本](../experiments/stage81editor/__main__.py)对每份程序各发 11 次 V1 请求，共用同一进程。另在 11 个空目录分别将对应修改真正写入磁盘，以新 V1 进程和 CLI 核对。7 次有效请求各穷举两个三位输入的 64 个组合，每份程序共 448 组。Python 整数运算给出独立预期，解释轨迹逐项比对。双 RTL 和来源图分别与新进程对照，叶赋值均落在两种 RTL 的第 6 行，注释指向 XDL 第 2 行第 17 列。
+[复测脚本](../experiments/stage81editor/__main__.py)对每份程序各发 11 次 V1 请求，共用同一进程。另在 11 个空目录分别将对应修改真正写入磁盘，以新 V1 进程和 CLI 核对。7 次有效请求各穷举两个三位输入的 64 个组合，每份程序共 448 组。Python 整数运算给出独立预期，解释轨迹逐项比对。双 RTL 和来源图分别与新进程对照，叶赋值均落在两种 RTL 的第 6 行，注释指向 Xumi 第 2 行第 17 列。
 
 - 相同请求和未知名修复后都复用原计划，重建 0 份。异或改按位与、切到仅在内存提供四个库文件的乙根、切回磁盘内容时各重建 3 份，切回后三项产物摘要全部恢复。
 - 未知名、两种根顺序的重名冲突及不给根分别得到 `E_NAME`、两次 `E_LIBRARY` 和 `E_IMPORT`。比较诊断的文件、行、起止列，未知名还核对调用实例。邻近目录故意放置损坏的同名索引，未被自动加载。
@@ -27,13 +27,13 @@
 
 ## 从仓库根复测
 
-用 Python 3.12 以上及 Rust 版 XDL，无需 EDA 工具。实测 Python 3.14.4。开发版 `f80900b2` 与静态版 `b7e186a6` 各通过三项真实编辑服务检查、常驻对照和锁检查。开发版另通过下列四组既有回归共 65 项。其它程序重测可只给一次 `--compiler`，输出新报告。核对原始两份程序和完整归档才加 `--check`。
+用 Python 3.12 以上及 Rust 版 Xumi，无需 EDA 工具。实测 Python 3.14.4。开发版 `f80900b2` 与静态版 `b7e186a6` 各通过三项真实编辑服务检查、常驻对照和锁检查。开发版另通过下列四组既有回归共 65 项。其它程序重测可只给一次 `--compiler`，输出新报告。核对原始两份程序和完整归档才加 `--check`。
 
 ```sh
-python3 -m experiments.stage81editor --compiler target/release/xdl
-python3 -m experiments.stage81editor --compiler target/release/xdl \
-  --compiler target/p78pr/fixed/xdl --check
-export XDL_EDITOR_COMPILER=target/release/xdl
+python3 -m experiments.stage81editor --compiler target/release/xumi
+python3 -m experiments.stage81editor --compiler target/release/xumi \
+  --compiler target/p78pr/fixed/xumi --check
+export XUMI_EDITOR_COMPILER=target/release/xumi
 for group in editor stage31editor stage52editor stage47e; do
     python3 -m unittest discover -s "experiments/$group" -t . || exit 1
 done

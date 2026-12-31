@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import json
 import shutil
 
-from xdl_tools.project.manifest import ProjectError, resolve
+from xumi_tools.project.manifest import ProjectError, resolve
 
 from ..stage5.runner import edit
 from ..syntax.verify_rtl import run, ToolFailure
@@ -23,14 +23,14 @@ class Fault:
         file.write_text(edit(file.read_text(), self.original, self.change))
 
 
-LATEST = "storage/Latest.xdl"
-CAPTURE = "capture/Capture.xdl"
+LATEST = "storage/Latest.xum"
+CAPTURE = "capture/Capture.xum"
 FAULTS = {
-    "endian": Fault("codec/Pack.xdl", "cat(lanes, reading)",
+    "endian": Fault("codec/Pack.xum", "cat(lanes, reading)",
                     "cat(lanes, cat(slice(reading, 7, 0), slice(reading, 15, 8)))"),
     "tag": Fault(LATEST, "next tag = request ? query_slot : tag",
                  "next tag = request ? (query_slot ^ 1) : tag"),
-    "mask": Fault("codec/ByteMask.xdl", "65535 : 65280", "65535 : 65535"),
+    "mask": Fault("codec/ByteMask.xum", "65535 : 65280", "65535 : 65535"),
     "dequeue": Fault(CAPTURE, "accept samples(enable)", "accept samples(1)"),
     "collision": Fault(LATEST, "request ? visible : snapshot",
                        "request ? ((update & (query_slot == index)) ? incoming.reading : visible) : snapshot"),
@@ -58,9 +58,9 @@ def reject(base, command):
         else:
             raise ValueError(f"accepted {name}")
     work = base/"missing"
-    Fault("capture/xdl.toml", '"sample.codec" = "../codec/entry.xdl"', "").inject(work)
+    Fault("capture/xumi.toml", '"sample.codec" = "../codec/entry.xum"', "").inject(work)
     try:
-        resolve(work/"xdl.toml", compiler=command[0])
+        resolve(work/"xumi.toml", compiler=command[0])
     except ProjectError as error:
         if error.code != "E_IMPORT" or "sample.codec" not in str(error):
             raise
@@ -72,7 +72,7 @@ def reject(base, command):
 
 def stale(project, compiler):
     try:
-        resolve(project/"xdl.toml", compiler=compiler).verify_lock()
+        resolve(project/"xumi.toml", compiler=compiler).verify_lock()
     except ProjectError as error:
         if error.code != "E_LOCK":
             raise

@@ -1,4 +1,0 @@
-version = 1
-top = "garage"
-source = "garage.xdl"
-libs = ["route.xdl", "lot.xdl"]

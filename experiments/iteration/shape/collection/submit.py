@@ -9,15 +9,15 @@ if (here/'done').exists() or number > 3:
     raise SystemExit('closed')
 folder = here / f"draft{number}"
 folder.mkdir()
-captured = list(here.glob("filters*.xdl*"))
+captured = list(here.glob("filters*.xum*"))
 for file in captured:
     (folder / file.name).write_bytes(file.read_bytes())
 log = []
 passed = True
 for layout in ("Tag", "Event"):
-    source = f"filters_{layout.lower()}.xdl"
+    source = f"filters_{layout.lower()}.xum"
     if here.name == "filters-new":
-        proc = subprocess.run(["python3","-m","experiments.stage107.bind",str(here / 'filters.xdl.in'),layout],
+        proc = subprocess.run(["python3","-m","experiments.stage107.bind",str(here / 'filters.xum.in'),layout],
                               cwd=root,text=True,capture_output=True)
         log.append(proc.stderr)
         if proc.returncode:

@@ -1,0 +1,78 @@
+version = 1
+top = "Core32"
+source = "Core32.xum"
+libs = ["Decode32.xum", "Imm32.xum", "Alu32.xum", "Lane32.xum", "RegFile.xum"]
+tests = { signed_byte = "byte.jsonl" }
+
+[[config]]
+name = "core"
+
+[[config]]
+name = "machine"
+top = "MachineCore32"
+source = "MachineCore32.xum"
+libs = ["Decode32.xum", "Imm32.xum", "Alu32.xum", "Lane32.xum", "RegFile.xum", "MachineCsr.xum"]
+tests = { load_fault = "trap.jsonl" }
+
+[[config]]
+name = "interrupt"
+top = "IrqCore32"
+source = "IrqCore32.xum"
+libs = ["Decode32.xum", "Imm32.xum", "Alu32.xum", "Lane32.xum", "RegFile.xum", "IrqCsr.xum"]
+tests = { priority = "interrupt.jsonl" }
+
+[[config]]
+name = "pipe"
+top = "PipeCore32"
+source = "PipeCore32.xum"
+libs = ["Decode32.xum", "Imm32.xum", "Alu32.xum", "Lane32.xum", "RegFile.xum", "IrqCsr.xum"]
+tests = { discard_wrong_path = "pipe.jsonl" }
+
+[[config]]
+name = "decode"
+top = "Decode32"
+source = "Decode32.xum"
+libs = []
+tests = { instruction_kind = "decode.jsonl" }
+
+[[config]]
+name = "immediate"
+top = "Imm32"
+source = "Imm32.xum"
+libs = []
+tests = { offsets = "immediate.jsonl" }
+
+[[config]]
+name = "alu"
+top = "Alu32"
+source = "Alu32.xum"
+libs = []
+tests = { shifts_and_order = "alu.jsonl" }
+
+[[config]]
+name = "lanes"
+top = "Lane32"
+source = "Lane32.xum"
+libs = []
+tests = { alignment = "lanes.jsonl" }
+
+[[config]]
+name = "registers"
+top = "RegFile"
+source = "RegFile.xum"
+libs = []
+tests = { same_address = "registers.jsonl" }
+
+[[config]]
+name = "csr"
+top = "MachineCsr"
+source = "MachineCsr.xum"
+libs = []
+tests = { entry_priority = "csr.jsonl" }
+
+[[config]]
+name = "irq_csr"
+top = "IrqCsr"
+source = "IrqCsr.xum"
+libs = []
+tests = { write_intent = "irq_csr.jsonl" }

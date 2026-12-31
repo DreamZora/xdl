@@ -10,7 +10,7 @@
 python3 -m unittest discover -s experiments/r6c/protocol -t .
 ```
 
-12 项测试使用手排引脚。下列命令另用[单槽](../single/__init__.py)与[并发](../concurrent/__init__.py)输入复测两种接口，仍是离线判据检查。实际 XDL、RTL 和综合网表须由各自工程另验。
+12 项测试使用手排引脚。下列命令另用[单槽](../single/__init__.py)与[并发](../concurrent/__init__.py)输入复测两种接口，仍是离线判据检查。实际 Xumi、RTL 和综合网表须由各自工程另验。
 
 ```python
 from experiments.r6c import concurrent, single

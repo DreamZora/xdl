@@ -74,11 +74,11 @@ class Words(TestCase):
             if tag == "prior":
                 paths = [V1/"stdlib/std/XShift.xdl"]
             elif tag == "explicit":
-                paths = [HERE/"explicit"/(case.name+".xdl")]
+                paths = [HERE/"explicit"/(case.name+".xum")]
             elif case.name in MEMBERS:
-                paths = [LIB.parent/(case.name+".xdl")]
+                paths = [LIB.parent/(case.name+".xum")]
             else:
-                paths = [HERE/(case.name+".xdl"), LIB, *(LIB.parent/(n+".xdl") for n in MEMBERS)]
+                paths = [HERE/(case.name+".xum"), LIB, *(LIB.parent/(n+".xum") for n in MEMBERS)]
             self.assertEqual(row["files"], {f.name: digest(f) for f in paths})
             self.assertEqual(row["engines"]["interpreter"], "passed")
             self.assertTrue(all(c["flops"] == case.state_bits for c in row["cost"].values()))
@@ -108,7 +108,7 @@ class Words(TestCase):
             if case.name not in ("XRotate", "XWindow"):
                 continue
             proof = proofs[case.key]
-            self.assertEqual(proof["base"]["source"], digest(LIB.parent/(case.name+".xdl")))
+            self.assertEqual(proof["base"]["source"], digest(LIB.parent/(case.name+".xum")))
             for mode in ("upper", "narrow"):
                 self.assertEqual(proof[mode]["status"], "equivalent")
                 if case.params["W"] in (1, 17, 64):

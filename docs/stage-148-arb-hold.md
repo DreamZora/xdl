@@ -6,7 +6,7 @@
 
 [判据](../experiments/stage148arbhold/plan.md) `2606f2b9`；库实现冻结于 `33ec2e65`。[独立模型](../experiments/stage148arbhold/oracle.py)和普通版在打开候选源码前提交为 `a28902e1`。模型按来源编号排队，不使用锁定掩码或仲裁器输出做参考。用上升沿前的实际握手判断服务顺序；沿后也检查相同激励下的新选择。[运行入口与完整结果](../experiments/stage148arbhold/README.md)使用 `3f2e46a8` 的静态 ORC 程序。
 
-[普通版](../experiments/stage148arbhold/plain/packing.xdl)直接按选择位给工位送数据。[组件版](../experiments/stage148arbhold/library/packing.xdl)将 `arbitrate.grant` 编成二进制地址，交给 `route` 选择工位。停顿时，分发器必须把选中工位的反压送回仲裁器。两个模块都在实际数据与确认路径上。
+[普通版](../experiments/stage148arbhold/plain/packing.xum)直接按选择位给工位送数据。[组件版](../experiments/stage148arbhold/library/packing.xum)将 `arbitrate.grant` 编成二进制地址，交给 `route` 选择工位。停顿时，分发器必须把选中工位的反压送回仲裁器。两个模块都在实际数据与确认路径上。
 
 | 工位 | 事件 | 申请 = 服务 + 复位取消 | 每个工位的服务次数 | 持续申请的最大等待（其他交付数） | 收据 = 成组交付 + 取消 |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -49,7 +49,7 @@ Yosys 0.52、Icarus Verilog 12.0，`synth -flatten -noabc`。各自的 3 路、5
 
 ## 为什么原收据题不能验收缓存汇合
 
-[直接替换试验](../experiments/stage148arbhold/receipt_probe.xdl)按各路有效与就绪相交查看实际接收。只有 2 号收据到达时，原题在第 3 个事件要求 `consumed=0`，缓存版已允许该路，实际为 4。故保留原先组合式收据，不把原装箱题任何结果作为 `join_many` 的收录依据。
+[直接替换试验](../experiments/stage148arbhold/receipt_probe.xum)按各路有效与就绪相交查看实际接收。只有 2 号收据到达时，原题在第 3 个事件要求 `consumed=0`，缓存版已允许该路，实际为 4。故保留原先组合式收据，不把原装箱题任何结果作为 `join_many` 的收录依据。
 
 ## 补验：确实需要独立缓存的光谱合帧
 

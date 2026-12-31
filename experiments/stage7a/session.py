@@ -116,10 +116,10 @@ def edits(process, command, work):
     relocated = snapshot(moved, defaults, BASE)
     moved_plain = snapshot(moved, defaults, set(), modes=("sv", "v"), plain=True)
     for mode in ("sv", "v"):
-        if "// xdl:" in moved_plain[mode] or moved_plain[mode] != plain[mode]:
+        if "// xumi:" in moved_plain[mode] or moved_plain[mode] != plain[mode]:
             raise ValueError(f"line move changed comment-free {mode}")
-        if (baseline[mode].count("xdl:" + leaf + ":1:8") != 2
-                or relocated[mode].count("xdl:" + leaf + ":3:8") != 2):
+        if (baseline[mode].count("xumi:" + leaf + ":1:8") != 2
+                or relocated[mode].count("xumi:" + leaf + ":3:8") != 2):
             raise ValueError(f"stale Counter source map in {mode}")
     for artifact, line in ((baseline, 1), (relocated, 3)):
         for width in (8, 16):

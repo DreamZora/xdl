@@ -4,11 +4,11 @@
 
 ## 公开改线例
 
-[改线题](TASK.md)将入口 i 的货品交给第 (i+1) mod N 个工位，仍向 i 确认接收。收据沿相反方向重排。第 3 个事件，2 号来源首先送往 0 号工位，因此 `offered` 应为 1 而非 4。以下[组件首稿](answers/library/1/packing.xdl)应通过 75 个事件；把文件换成[起点](library/packing.xdl)应在第 3 个事件报错：
+[改线题](TASK.md)将入口 i 的货品交给第 (i+1) mod N 个工位，仍向 i 确认接收。收据沿相反方向重排。第 3 个事件，2 号来源首先送往 0 号工位，因此 `offered` 应为 1 而非 4。以下[组件首稿](answers/library/1/packing.xdl)应通过 75 个事件；把文件换成[起点](library/packing.xum)应在第 3 个事件报错：
 
 ```sh
 d=experiments/stage148arbhold
-x=target/release/xdl
+x=target/release/xumi
 "$x" "$d/answers/library/1/packing.xdl" --library-root experiments/stage148arb/lib --events "$d/public.jsonl"
 ```
 
@@ -22,4 +22,4 @@ python3 -B -m experiments.stage148arbhold "$x"
 python3 -B -m experiments.stage148arbhold "$x" --std stdlib
 ```
 
-运行时仅改临时副本的导入名和故障注入点。输出 8 行 JSON，分别为原题与改线、两个参数和两种实现。查[原判据](plan.md)、[独立模型](oracle.py)、[各档硬件成本及交付](results.jsonl)，以及[验收报告](../../docs/stage-148-arb-hold.md)。收据必须组合汇合，因此[早收反例](receipt_probe.xdl)应在[第三事件](probe.jsonl)报告 `consumed` 实际为 4。寄存汇合的合适用途另见[独立预登记](buffered/PLAN.md)。
+运行时仅改临时副本的导入名和故障注入点。输出 8 行 JSON，分别为原题与改线、两个参数和两种实现。查[原判据](plan.md)、[独立模型](oracle.py)、[各档硬件成本及交付](results.jsonl)，以及[验收报告](../../docs/stage-148-arb-hold.md)。收据必须组合汇合，因此[早收反例](receipt_probe.xum)应在[第三事件](probe.jsonl)报告 `consumed` 实际为 4。寄存汇合的合适用途另见[独立预登记](buffered/PLAN.md)。

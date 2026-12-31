@@ -1,5 +1,5 @@
 {
-  "format": "xdl-memory-contract-v1",
+  "format": "xumi-memory-contract-v1",
   "top": "inventory",
   "banks": [{
     "path": "inventory.bins",

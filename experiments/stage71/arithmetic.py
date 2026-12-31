@@ -21,7 +21,7 @@ def vectors():
 
 def check(compiler, orc, work):
     work.mkdir()
-    source = "Arithmetic.xdl"
+    source = "Arithmetic.xum"
     (work/source).write_bytes((HERE/source).read_bytes())
     case = Case("Arithmetic", {}, dict(a=3, b=5, k=4),
                 dict(full_unsigned=8, full_signed=8, shifted=8, mask=8), list(vectors()))

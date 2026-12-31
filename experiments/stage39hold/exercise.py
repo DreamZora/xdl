@@ -5,16 +5,16 @@ import json
 from pathlib import Path
 import shutil
 
-from xdl_tools.project import build
+from xumi_tools.project import build
 from ..stage33b.__main__ import run, digest
 from ..stage33b.audit import require
 from . import oracle
 
 HERE = Path(__file__).resolve().parent
 FORMATS = {"default": ("sv", "v", "rtlil"), "rtl": ("sv", "v"), "word": ("rtlil",)}
-EDITS = {"old": ("Join.xdl", "read_new", "read_old", "payload", 44),
-         "poly": ("Crc8Byte.xdl", "POLY = 7", "POLY = 29", "check", 45)}
-ARGS = ("Join.xdl", "--lib", "Crc8Byte.xdl", "--image", "OLD=old.hex")
+EDITS = {"old": ("Join.xum", "read_new", "read_old", "payload", 44),
+         "poly": ("Crc8Byte.xum", "POLY = 7", "POLY = 29", "check", 45)}
+ARGS = ("Join.xum", "--lib", "Crc8Byte.xum", "--image", "OLD=old.hex")
 
 
 def trace(fault=None):
@@ -54,7 +54,7 @@ def replay(work, compiler, fault):
         message = (f"E_MISMATCH: sample 4 phase=after signal={signal} "
                    f"expected={value} actual={bad} ")
         error = (work/"native.log").read_text()
-        require(len(lines) == 3 and error.startswith(f"Join.xdl:{line}:") and message in error,
+        require(len(lines) == 3 and error.startswith(f"Join.xum:{line}:") and message in error,
                 f"wrong native failure at {work}: {error}")
     else:
         require(json.loads(lines.pop()) == dict(checked=len(expected), engine="interpreter",
@@ -67,7 +67,7 @@ def replay(work, compiler, fault):
 
 
 def snapshot(work, compiler, cache, state):
-    built = build(work/"xdl.toml", compiler, locked=True, cache=cache)
+    built = build(work/"xumi.toml", compiler, locked=True, cache=cache)
     root = built.report["units"]["@root"]
     require(root["state"] == state, f"wrong cache state, expected {state}")
     return built.artifacts

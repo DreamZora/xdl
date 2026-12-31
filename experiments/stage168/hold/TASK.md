@@ -1,6 +1,6 @@
 # 让终端能撤销当前命令
 
-只修改指定写法的 `scanner.xdl` 顶层，保持端口、参数和现有状态位数，不增加延迟。每个终端逐字节发出一条命令，最低字节是终端 0。时钟上升沿前按 `accepted` 接收；各终端须保持未被接收的项。调用方在同步复位时令 `online=0`，复位后才上线。
+只修改指定写法的 `scanner.xum` 顶层，保持端口、参数和现有状态位数，不增加延迟。每个终端逐字节发出一条命令，最低字节是终端 0。时钟上升沿前按 `accepted` 接收；各终端须保持未被接收的项。调用方在同步复位时令 `online=0`，复位后才上线。
 
 原版按 `tails` 分组。现在选中终端的 `marks` 位为 1 时，当前字节表示撤销：
 
@@ -12,7 +12,7 @@
 
 ```sh
 d=experiments/stage168/hold
-target/release/xdl "$d/answers/library/1/scanner.xdl" --library-root experiments/stage168/lib --sim "$d/public.jsonl"
+target/release/xumi "$d/answers/library/1/scanner.xdl" --library-root experiments/stage168/lib --sim "$d/public.jsonl"
 ```
 
 每份 15 分钟，交首稿后仅可根据公开检查再修两版，每一版单独保存。公开样例只有默认 3 路，仍需支持 5 路。

@@ -4,7 +4,7 @@
 
 ## 双核联调：接收端确实读完五个字节
 
-[无缓存和缓存交接](stage-102-soc.md)两档分别用 XDL 解释器核对 24,001 个事件，再把关闭调试口的 Verilog 与固定修订的 UART、PicoRV32 接在一起。两档均搬运 253 字节。接收端依次读到 `a5 e0 0d fc 44`，写回 `0x44fc0de0` 和成功码 1。末字节握手都在第 19,781 个时间步，分别比发送端完成信号晚 93.40 和 92.96 µs（20 ns 一步）。
+[无缓存和缓存交接](stage-102-soc.md)两档分别用 Xumi 解释器核对 24,001 个事件，再把关闭调试口的 Verilog 与固定修订的 UART、PicoRV32 接在一起。两档均搬运 253 字节。接收端依次读到 `a5 e0 0d fc 44`，写回 `0x44fc0de0` 和成功码 1。末字节握手都在第 19,781 个时间步，分别比发送端完成信号晚 93.40 和 92.96 µs（20 ns 一步）。
 
 另在第七次写接受后复位。两档均有六次写入落地、一次取消，扫描 64 个目的字确认。含局部修改、端口迁移、故障与回退的报告与[原始记录](measurements/stage-102/soc/results.json)逐字节相同。[F22 重启矩阵](measurements/stage-102/soc/reset.json)另跑六组轨迹与两项注错，四种格式共八份导出与归档一致。该项沿用相同导出的历史综合回放。
 
@@ -31,7 +31,7 @@
 
 ## 第 124 阶段合并复验
 
-本次使用 `70eb797f` 的同一个默认 release 程序 `target/engineering/xdl`。三类工程维持原接口和真实输入，张量工程的标准库依赖仍只有 `std.queues`。这里检验前端合并后的兼容性，新增组件由各自的调用工程验收。
+本次使用 `70eb797f` 的同一个默认 release 程序 `target/engineering/xumi`。三类工程维持原接口和真实输入，张量工程的标准库依赖仍只有 `std.queues`。这里检验前端合并后的兼容性，新增组件由各自的调用工程验收。
 
 - **双核与 DMA**：关闭缓存和缓存交接两档各核对 24,001 个事件，PicoRV32 均读到 `a5 e0 0d fc 44`。在途复位另验七次写接受、六次落地、一次取消。两档合并报告与[原记录](measurements/stage-102/soc/results.json)逐字节一致。
 - **F22 完整复测**：六组重启共 28,627 个解释事件，两项注错均在预期位置检出。重新生成八份硬件，在综合前后核对 48 条轨迹、229,016 个事件。[调度反例](measurements/stage-102/soc/reset.json)仍有六条路径在事件 738 多写。把复位与时钟合在一次阻塞赋值会造成竞争，这些结果与先稳定复位再送时钟的正常回放分开统计。
@@ -41,7 +41,7 @@
 按[三类整机复测入口](../experiments/iteration/systems/README.md)运行，用下列命令替换 F22 短测，另查硬件轨迹和调度反例。张量硬件可按输出格式分别在独立目录运行，本次采用四路并行，逐项核对同一份报告。
 
 ```sh
-python3 -m experiments.reset_review --compiler "$out/xdl" --jobs 4 \
+python3 -m experiments.reset_review --compiler "$out/xumi" --jobs 4 \
   --compare docs/measurements/stage-102/soc/reset.json --save "$out/reset.json"
 python3 - "$out/reset.json" <<'PY'
 import json, sys

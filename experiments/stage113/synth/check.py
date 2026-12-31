@@ -48,9 +48,9 @@ def exercise(compiler, directory, revision, cases):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         folder = HERE / directory
-        old = folder / "old.xdl"
+        old = folder / "old.xum"
         new = folder / revision
-        deps = ["--lib", folder / "sample_word.xdl"] if directory == "axis" else []
+        deps = ["--lib", folder / "sample_word.xum"] if directory == "axis" else []
         report = compare(work, compiler, old, new, deps)
         structure, measured = report["structure"], report["synthesis"]
         require(structure["changed"], (directory, revision))
@@ -73,7 +73,7 @@ def exercise(compiler, directory, revision, cases):
             require(diff == dict(sample=2, phase="after", signal="pan_cmd", old=37, new=0), diff)
         else:
             require(not any(measured["delta"].values()), measured["delta"])
-            if revision == "new.xdl":
+            if revision == "new.xum":
                 require(diff == dict(sample=17, phase="after", signal="address", old=1, new=0), diff)
             else:
                 require(diff is None and counts["old"]["logic_ops"] < counts["new"]["logic_ops"],
@@ -85,9 +85,9 @@ def exercise(compiler, directory, revision, cases):
 def controls(compiler):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        path = HERE / "axis/old.xdl"
-        deps = ["--lib", HERE / "axis/sample_word.xdl"]
-        same = work / "moved.xdl"
+        path = HERE / "axis/old.xum"
+        deps = ["--lib", HERE / "axis/sample_word.xum"]
+        same = work / "moved.xum"
         same.write_text("// Same logic in a new file.\n" + path.read_text())
         moved = compare(work, compiler, path, same, deps)
         require(not moved["structure"]["changed"] and not any(moved["synthesis"]["delta"].values()),
@@ -99,7 +99,7 @@ def controls(compiler):
 def storage(compiler):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        path = HERE.parents[2] / "examples/storage/ram.xdl"
+        path = HERE.parents[2] / "examples/storage/ram.xum"
         report = compare(work, compiler, path, path, ["--old", "-P", "D=3", "--new", "-P", "D=5"])
         summaries = {}
         for side, depth in (("old", 3), ("new", 5)):
@@ -113,10 +113,10 @@ def storage(compiler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
-    xdl = parser.parse_args().compiler.resolve(strict=True)
-    results = dict(controls=controls(xdl), storage=storage(xdl),
-                   axis=exercise(xdl, "axis", "new.xdl", [axes(8, False), axes(8, True)]),
-                   swap=exercise(xdl, "address", "new.xdl", [addresses(False), addresses(True)]),
-                   neutral=exercise(xdl, "address", "equivalent.xdl", [addresses(False)] * 2))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
+    xumi = parser.parse_args().compiler.resolve(strict=True)
+    results = dict(controls=controls(xumi), storage=storage(xumi),
+                   axis=exercise(xumi, "axis", "new.xum", [axes(8, False), axes(8, True)]),
+                   swap=exercise(xumi, "address", "new.xum", [addresses(False), addresses(True)]),
+                   neutral=exercise(xumi, "address", "equivalent.xum", [addresses(False)] * 2))
     print(json.dumps(results, indent=2, sort_keys=True))

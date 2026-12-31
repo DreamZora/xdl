@@ -1,0 +1,390 @@
+{
+  "dependencies": [
+    "left",
+    "right"
+  ],
+  "format": "xumi-lock-v1",
+  "packages": {
+    "left": {
+      "bindings": [
+        {
+          "column": 8,
+          "key": "std.coding",
+          "library": "coding",
+          "line": 1,
+          "local": "coding",
+          "path": "../../stdlib/std/coding.xum",
+          "source": "libs/acme/codec/lane.xum"
+        },
+        {
+          "column": 8,
+          "key": "std.queues",
+          "library": "queues",
+          "line": 2,
+          "local": "queues",
+          "path": "../../stdlib/std/queues.xum",
+          "source": "libs/acme/codec/lane.xum"
+        },
+        {
+          "column": 8,
+          "key": "acme.codec",
+          "library": "codec",
+          "line": 1,
+          "local": "codec",
+          "path": "libs/acme/codec.xum",
+          "source": "left/Left.xum"
+        }
+      ],
+      "dependencies": [],
+      "imports": {
+        "../../stdlib/std/binary_to_gray.xum": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "binary_to_gray",
+          "public": true
+        },
+        "../../stdlib/std/coding.xum": {
+          "key": "std.coding",
+          "kind": "library",
+          "library": "coding",
+          "name": "coding",
+          "public": true
+        },
+        "../../stdlib/std/delay.xum": {
+          "key": "std.queues",
+          "kind": "module",
+          "library": "queues",
+          "name": "delay",
+          "public": true
+        },
+        "../../stdlib/std/fifo.xum": {
+          "key": "std.queues",
+          "kind": "module",
+          "library": "queues",
+          "name": "fifo",
+          "public": true
+        },
+        "../../stdlib/std/fifo_pair.xum": {
+          "key": "std.queues",
+          "kind": "module",
+          "library": "queues",
+          "name": "fifo_pair",
+          "public": false
+        },
+        "../../stdlib/std/fifo_ring.xum": {
+          "key": "std.queues",
+          "kind": "module",
+          "library": "queues",
+          "name": "fifo_ring",
+          "public": false
+        },
+        "../../stdlib/std/gray_to_binary.xum": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "gray_to_binary",
+          "public": true
+        },
+        "../../stdlib/std/index_valid.xum": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "index_valid",
+          "public": false
+        },
+        "../../stdlib/std/mux.xum": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "mux",
+          "public": true
+        },
+        "../../stdlib/std/one_hot_decode.xum": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "one_hot_decode",
+          "public": true
+        },
+        "../../stdlib/std/pop_count.xum": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "pop_count",
+          "public": true
+        },
+        "../../stdlib/std/priority_encoder.xum": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "priority_encoder",
+          "public": true
+        },
+        "../../stdlib/std/queues.xum": {
+          "key": "std.queues",
+          "kind": "library",
+          "library": "queues",
+          "name": "queues",
+          "public": true
+        },
+        "../../stdlib/std/sync_fifo.xum": {
+          "key": "std.queues",
+          "kind": "module",
+          "library": "queues",
+          "name": "sync_fifo",
+          "public": true
+        },
+        "libs/acme/codec.xum": {
+          "key": "acme.codec",
+          "kind": "library",
+          "library": "codec",
+          "name": "codec",
+          "public": true
+        },
+        "libs/acme/codec/lane.xum": {
+          "key": "acme.codec",
+          "kind": "module",
+          "library": "codec",
+          "name": "lane",
+          "public": true
+        }
+      },
+      "libraries": {
+        "acme.codec": {
+          "path": "libs/acme/codec.xum",
+          "sha256": "49e7defe577a2cacc07f69863a74e65c0e2110563b4d20e0db783dc16a967301",
+          "used": true
+        },
+        "std.coding": {
+          "path": "../../stdlib/std/coding.xum",
+          "sha256": "9b0ead89ad5bb65652fff33e32518ff317ace96a766cd974c598edaa77e9a223",
+          "used": true
+        },
+        "std.queues": {
+          "path": "../../stdlib/std/queues.xum",
+          "sha256": "1e37bec30083bb9ad0058288170e74b581f9ea72861183e4fed1c2cc0518e6cb",
+          "used": true
+        }
+      },
+      "library_roots": [
+        "../../stdlib",
+        "libs"
+      ],
+      "path": "left/xumi.toml",
+      "sha256": {
+        "../../stdlib/std/binary_to_gray.xum": "b24d865639d546554ce925940c56faeb500ec6d58637cae75cdeac6d4c256c0a",
+        "../../stdlib/std/coding.xum": "9b0ead89ad5bb65652fff33e32518ff317ace96a766cd974c598edaa77e9a223",
+        "../../stdlib/std/delay.xum": "aa1658d5871e0b61e8597d76c73edd4a5f31aabc67eff97c0665569f04e01a77",
+        "../../stdlib/std/fifo.xum": "97b9763bd6df7c14d722421f01f3772e2de18249afe12d2cad242bd40e1fd111",
+        "../../stdlib/std/fifo_pair.xum": "3b4a02711d1cc17fc1294f5d56fd0a7c41a64cb03a32ffb3b83df4513bd8e030",
+        "../../stdlib/std/fifo_ring.xum": "2c004e06088444b8b7809313a3ca63f480c58421e0d0337b3600ef18e793d37c",
+        "../../stdlib/std/gray_to_binary.xum": "6ec00a12a4861befaec105cf3b1214b62022f8ec96db1f90d0a5adf68a202ca2",
+        "../../stdlib/std/index_valid.xum": "1f7e76d15160d818fa52cbbbaf8d5b3acea30f16e2a1fd002923cded9dd4d98b",
+        "../../stdlib/std/mux.xum": "190b3fcfa9fcbf12c0b38bffe2fcad88a536877ec1a04e6ef333b39fd07bfa2f",
+        "../../stdlib/std/one_hot_decode.xum": "1218f7d335cee926d64cdcce3f003851034e9989e2ac8fc6cb3d6c1d7b60c52d",
+        "../../stdlib/std/pop_count.xum": "cec2f9d1088eb1c07291aa03e1e8312a5695deafb436794e10a0296c7e234b1d",
+        "../../stdlib/std/priority_encoder.xum": "5d3548a8eedb95c4805af45657df5e86fbeb963f3c7076426dfa4d84c1cb8b50",
+        "../../stdlib/std/queues.xum": "1e37bec30083bb9ad0058288170e74b581f9ea72861183e4fed1c2cc0518e6cb",
+        "../../stdlib/std/sync_fifo.xum": "37013353cf0b9df90c48b51baf4a5dc728987f8c23e49c01d23374e96f267308",
+        "left/Left.xum": "e41a029b53eaa119ce8f8c246d994929a933c28627bdde0c2aede2c1451d2bd7",
+        "left/xumi.toml": "aa79af047e3fdaa68dd90c973797b7aee64a870d642ae63445ff2bc2dfd107c7",
+        "libs/acme/codec.xum": "49e7defe577a2cacc07f69863a74e65c0e2110563b4d20e0db783dc16a967301",
+        "libs/acme/codec/lane.xum": "99ff7517674e9e44ceedcd1d42124c602cd8cceff1531e108fab04602aa6bb6f"
+      },
+      "top": "Left",
+      "version": "1.0.0"
+    },
+    "right": {
+      "bindings": [
+        {
+          "column": 8,
+          "key": "std.coding",
+          "library": "coding",
+          "line": 1,
+          "local": "coding",
+          "path": "../../stdlib/std/coding.xum",
+          "source": "libs/acme/codec/lane.xum"
+        },
+        {
+          "column": 8,
+          "key": "std.queues",
+          "library": "queues",
+          "line": 2,
+          "local": "queues",
+          "path": "../../stdlib/std/queues.xum",
+          "source": "libs/acme/codec/lane.xum"
+        },
+        {
+          "column": 8,
+          "key": "acme.codec",
+          "library": "codec",
+          "line": 1,
+          "local": "gray",
+          "path": "libs/acme/codec.xum",
+          "source": "right/Right.xum"
+        }
+      ],
+      "dependencies": [],
+      "imports": {
+        "../../stdlib/std/binary_to_gray.xum": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "binary_to_gray",
+          "public": true
+        },
+        "../../stdlib/std/coding.xum": {
+          "key": "std.coding",
+          "kind": "library",
+          "library": "coding",
+          "name": "coding",
+          "public": true
+        },
+        "../../stdlib/std/delay.xum": {
+          "key": "std.queues",
+          "kind": "module",
+          "library": "queues",
+          "name": "delay",
+          "public": true
+        },
+        "../../stdlib/std/fifo.xum": {
+          "key": "std.queues",
+          "kind": "module",
+          "library": "queues",
+          "name": "fifo",
+          "public": true
+        },
+        "../../stdlib/std/fifo_pair.xum": {
+          "key": "std.queues",
+          "kind": "module",
+          "library": "queues",
+          "name": "fifo_pair",
+          "public": false
+        },
+        "../../stdlib/std/fifo_ring.xum": {
+          "key": "std.queues",
+          "kind": "module",
+          "library": "queues",
+          "name": "fifo_ring",
+          "public": false
+        },
+        "../../stdlib/std/gray_to_binary.xum": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "gray_to_binary",
+          "public": true
+        },
+        "../../stdlib/std/index_valid.xum": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "index_valid",
+          "public": false
+        },
+        "../../stdlib/std/mux.xum": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "mux",
+          "public": true
+        },
+        "../../stdlib/std/one_hot_decode.xum": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "one_hot_decode",
+          "public": true
+        },
+        "../../stdlib/std/pop_count.xum": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "pop_count",
+          "public": true
+        },
+        "../../stdlib/std/priority_encoder.xum": {
+          "key": "std.coding",
+          "kind": "module",
+          "library": "coding",
+          "name": "priority_encoder",
+          "public": true
+        },
+        "../../stdlib/std/queues.xum": {
+          "key": "std.queues",
+          "kind": "library",
+          "library": "queues",
+          "name": "queues",
+          "public": true
+        },
+        "../../stdlib/std/sync_fifo.xum": {
+          "key": "std.queues",
+          "kind": "module",
+          "library": "queues",
+          "name": "sync_fifo",
+          "public": true
+        },
+        "libs/acme/codec.xum": {
+          "key": "acme.codec",
+          "kind": "library",
+          "library": "codec",
+          "name": "codec",
+          "public": true
+        },
+        "libs/acme/codec/lane.xum": {
+          "key": "acme.codec",
+          "kind": "module",
+          "library": "codec",
+          "name": "lane",
+          "public": true
+        }
+      },
+      "libraries": {
+        "acme.codec": {
+          "path": "libs/acme/codec.xum",
+          "sha256": "49e7defe577a2cacc07f69863a74e65c0e2110563b4d20e0db783dc16a967301",
+          "used": true
+        },
+        "std.coding": {
+          "path": "../../stdlib/std/coding.xum",
+          "sha256": "9b0ead89ad5bb65652fff33e32518ff317ace96a766cd974c598edaa77e9a223",
+          "used": true
+        },
+        "std.queues": {
+          "path": "../../stdlib/std/queues.xum",
+          "sha256": "1e37bec30083bb9ad0058288170e74b581f9ea72861183e4fed1c2cc0518e6cb",
+          "used": true
+        }
+      },
+      "library_roots": [
+        "../../stdlib",
+        "libs"
+      ],
+      "path": "right/xumi.toml",
+      "sha256": {
+        "../../stdlib/std/binary_to_gray.xum": "b24d865639d546554ce925940c56faeb500ec6d58637cae75cdeac6d4c256c0a",
+        "../../stdlib/std/coding.xum": "9b0ead89ad5bb65652fff33e32518ff317ace96a766cd974c598edaa77e9a223",
+        "../../stdlib/std/delay.xum": "aa1658d5871e0b61e8597d76c73edd4a5f31aabc67eff97c0665569f04e01a77",
+        "../../stdlib/std/fifo.xum": "97b9763bd6df7c14d722421f01f3772e2de18249afe12d2cad242bd40e1fd111",
+        "../../stdlib/std/fifo_pair.xum": "3b4a02711d1cc17fc1294f5d56fd0a7c41a64cb03a32ffb3b83df4513bd8e030",
+        "../../stdlib/std/fifo_ring.xum": "2c004e06088444b8b7809313a3ca63f480c58421e0d0337b3600ef18e793d37c",
+        "../../stdlib/std/gray_to_binary.xum": "6ec00a12a4861befaec105cf3b1214b62022f8ec96db1f90d0a5adf68a202ca2",
+        "../../stdlib/std/index_valid.xum": "1f7e76d15160d818fa52cbbbaf8d5b3acea30f16e2a1fd002923cded9dd4d98b",
+        "../../stdlib/std/mux.xum": "190b3fcfa9fcbf12c0b38bffe2fcad88a536877ec1a04e6ef333b39fd07bfa2f",
+        "../../stdlib/std/one_hot_decode.xum": "1218f7d335cee926d64cdcce3f003851034e9989e2ac8fc6cb3d6c1d7b60c52d",
+        "../../stdlib/std/pop_count.xum": "cec2f9d1088eb1c07291aa03e1e8312a5695deafb436794e10a0296c7e234b1d",
+        "../../stdlib/std/priority_encoder.xum": "5d3548a8eedb95c4805af45657df5e86fbeb963f3c7076426dfa4d84c1cb8b50",
+        "../../stdlib/std/queues.xum": "1e37bec30083bb9ad0058288170e74b581f9ea72861183e4fed1c2cc0518e6cb",
+        "../../stdlib/std/sync_fifo.xum": "37013353cf0b9df90c48b51baf4a5dc728987f8c23e49c01d23374e96f267308",
+        "libs/acme/codec.xum": "49e7defe577a2cacc07f69863a74e65c0e2110563b4d20e0db783dc16a967301",
+        "libs/acme/codec/lane.xum": "99ff7517674e9e44ceedcd1d42124c602cd8cceff1531e108fab04602aa6bb6f",
+        "right/Right.xum": "1ddf31e58f7c8d33aeb53aeecf3b4e993916949f9ddc2125047979f6cb0e3cd3",
+        "right/xumi.toml": "96e0b0ab410663ccc9480fd80d57b7bd3e8f15bcfd2c3b62fecb5ffc60fb28df"
+      },
+      "top": "Right",
+      "version": "1.0.0"
+    }
+  },
+  "target": null
+}

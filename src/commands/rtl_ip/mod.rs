@@ -1,4 +1,4 @@
-//! Inspect trusted local RTL and bind a single leaf of a checked XDL snapshot.
+//! Inspect trusted local RTL and bind a single leaf of a checked Xumi snapshot.
 mod contract;
 mod model;
 mod replay;
@@ -14,12 +14,12 @@ use std::{collections::BTreeMap, fs, io::Write, process::ExitCode};
 use tools::Work;
 
 const USAGE: &str =
-    "Usage: xdl rtl_ip [TOP.xdl] (--manifest IP.toml | --module NAME --rtl FILE...) --yosys FILE
+    "Usage: xumi rtl_ip [TOP.xum] (--manifest IP.toml | --module NAME --rtl FILE...) --yosys FILE
        [-P NAME=VALUE]... [--instance TOP.path] [--lib FILE]... [--library-root DIR]...
        [--lock FILE | --write-lock FILE]
        [--sim ROWS.jsonl [--out NEW.v] | --cosim ROWS.jsonl] [--iverilog FILE --vvp FILE]
 Without TOP, inspect the external module or use --cosim with independent expected outputs.
-With TOP, default to binding the root. --sim compares both hardware views with the XDL
+With TOP, default to binding the root. --sim compares both hardware views with the Xumi
 interpreter. Provide explicit executable paths. Only load trusted, self-contained RTL.";
 
 type Params = BTreeMap<String, i32>;
@@ -88,12 +88,12 @@ impl Args {
                 || !cfg.design.library_roots.is_empty())
         {
             return Err(
-                "E_MODEL: binding and --sim require an XDL top; use --cosim for external RTL only"
+                "E_MODEL: binding and --sim require a Xumi top; use --cosim for external RTL only"
                     .into(),
             );
         }
         if cfg.source.is_some() && cfg.cosim.is_some() {
-            return Err("E_USAGE: with an XDL top use --sim".into());
+            return Err("E_USAGE: with a Xumi top use --sim".into());
         }
         if cfg.out.is_some() && cfg.sim.is_none() {
             return Err("E_USAGE: --out requires --sim".into());
@@ -166,7 +166,7 @@ fn check(args: Args) -> Result<Value, String> {
         .collect::<Result<Vec<_>, _>>()?;
     let rtl=contract.rtl.iter().zip(&sources).enumerate().map(|(i,(file,data))|
         json!({"file":file,"local":format!("ip{i}.sv"),"sha256":digest(data)})).collect::<Vec<_>>();
-    let lock = json!({"format":"xdl-rtl-ip-lock-v1","manifest":manifest.as_ref().map(digest),
+    let lock = json!({"format":"xumi-rtl-ip-lock-v1","manifest":manifest.as_ref().map(digest),
         "rtl":rtl,"module":contract.module,"parameters":requested,"top_parameters":args.design.params,
         "instance":model.as_ref().map(|m|&m.instance),"sources":model.as_ref().map(|m|&m.mapping["sources"])});
     let lock_text = serde_json::to_string_pretty(&lock).unwrap() + "\n";

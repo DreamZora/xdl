@@ -10,14 +10,14 @@ import subprocess
 import sys
 import tomllib
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ..stage52mapping.__main__ import portable_digests
 
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PACKAGE = ROOT/"extensions/ice40/product"
-SOURCE = HERE.parent/"stage51timing/Product.xdl"
+SOURCE = HERE.parent/"stage51timing/Product.xum"
 CONTRACT = HERE/"product.toml"
 
 
@@ -32,7 +32,7 @@ def archive(stage):
 def install(base):
     # Deliberately omit the compatibility entry points and the entire checkout.
     installation = base/"tools"
-    shutil.copytree(ROOT/"xdl_tools", installation/"xdl_tools",
+    shutil.copytree(ROOT/"xumi_tools", installation/"xumi_tools",
                     ignore=shutil.ignore_patterns("__pycache__", "iceproduct", "iceio"))
     directory = base/"external package"
     manifest = tomllib.loads((PACKAGE/"package.toml").read_text())
@@ -42,7 +42,7 @@ def install(base):
     env = dict(os.environ, PYTHONPATH=str(installation), PYTHONNOUSERSITE="1")
 
     def invoke(cwd, *args, status=0, error=None):
-        cmd = [sys.executable, "-m", "xdl_tools", "extensions",
+        cmd = [sys.executable, "-m", "xumi_tools", "extensions",
                "--extension", os.path.relpath(directory, cwd), *args]
         proc = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=240)
         require(proc.returncode == status, (cmd, proc.returncode, proc.stderr[-600:]))
@@ -80,11 +80,11 @@ def replay(base, compiler):
     mapped = {}
     for op in ("umul", "smul"):
         cwd = base/op
-        (cwd/"Product.xdl").write_text(SOURCE.read_text().replace("umul(", op+"("))
+        (cwd/"Product.xum").write_text(SOURCE.read_text().replace("umul(", op+"("))
         shutil.copyfile(CONTRACT, cwd/"product.toml")
         for mode in ("hard", "logic"):
             key = op+"-"+mode
-            args = ["Product.xdl", "--compiler", compiler, "--out", mode]
+            args = ["Product.xum", "--compiler", compiler, "--out", mode]
             if mode == "logic":
                 args.append("--logic")
             row = tool(cwd, "map", *args)
@@ -98,7 +98,7 @@ def replay(base, compiler):
 
     cwd = base/"smul"
     for option in ("--target=other", "--r=ram"):
-        tool(cwd, "map", "Product.xdl", "--out", "bad", option, status=2, error="E_PROFILE")
+        tool(cwd, "map", "Product.xum", "--out", "bad", option, status=2, error="E_PROFILE")
     (cwd/"fast.toml").write_text(CONTRACT.read_text().replace("20000", "19999"))
     for mode, config, error in (("hard", "fast.toml", "50 MHz"),
                                 ("logic", "product.toml", "expected synchronous register")):
@@ -129,7 +129,7 @@ def replay(base, compiler):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    cli.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--compare", action="store_true")
     args = cli.parse_args()

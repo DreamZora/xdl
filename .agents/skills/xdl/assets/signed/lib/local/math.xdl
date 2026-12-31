@@ -1,3 +1,0 @@
-library math {
-    export product from "product.xdl"
-}

@@ -1,4 +1,4 @@
-"""Alternate two fresh XDL processes per pair, timing through both checked replies."""
+"""Alternate two fresh Xumi processes per pair, timing through both checked replies."""
 
 import argparse
 import csv

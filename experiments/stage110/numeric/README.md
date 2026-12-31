@@ -6,19 +6,19 @@
 
 | 需求 | 实现与决定 | 可复现的边界 |
 | --- | --- | --- |
-| 饱和加法 | [balance](balance.xdl) 调用 [add_carry](../../stage97/components/lib/trial/add_carry.xdl)。同时需要进位、溢出和两种饱和结果时保留试用；只求和优先用 `+%` 或 `+&` | 3 位的 0 + 3 + 1 无无符号进位，但有补码溢出。无符号结果是 4，补码上限是 3 |
-| 饱和减法 | 同一调用方的 [sub_borrow](../../stage97/components/lib/trial/sub_borrow.xdl) 复用加法器，计算 a − b − extra。保留试用 | 3 位的 0 − 0 − 1 有借位而无补码溢出，饱和值分别为 0 和 7（补码 −1） |
-| 绝对值 | [magnitude](../../stage97/components/lib/trial/magnitude.xdl) 返回 W 位**无符号**幅值。保留试用；不要当有符号饱和绝对值 | 3 位补码最小值 −4 的幅值为 4，仍用 3 位补码解读会重新变成 −4 |
-| 比较 | [signed_order](../../stage97/components/lib/trial/signed_order.xdl) 同时比较并给出最小和最大值；位串接口保留此写法 | 把补码比较改成 `a < b` 时，3 位的 0 与 4（−4）在第 9 组首次读错 |
-| 取偶与截限 | [Quantize](../../stage95/signed/Quantize.xdl) 先用正式库 [round_even](../../../stdlib/std/round_even.xdl) 保留舍入进位，再由 [narrow](../../../stdlib/std/narrow.xdl) 饱和。不另建组合接口 | 10 位输入 508，右移 3 位得到 63.5，取偶为 64，7 位补码结果应限到 63。若只取低位，第 509 组返回 64（−64） |
+| 饱和加法 | [balance](balance.xum) 调用 [add_carry](../../stage97/components/lib/trial/add_carry.xum)。同时需要进位、溢出和两种饱和结果时保留试用；只求和优先用 `+%` 或 `+&` | 3 位的 0 + 3 + 1 无无符号进位，但有补码溢出。无符号结果是 4，补码上限是 3 |
+| 饱和减法 | 同一调用方的 [sub_borrow](../../stage97/components/lib/trial/sub_borrow.xum) 复用加法器，计算 a − b − extra。保留试用 | 3 位的 0 − 0 − 1 有借位而无补码溢出，饱和值分别为 0 和 7（补码 −1） |
+| 绝对值 | [magnitude](../../stage97/components/lib/trial/magnitude.xum) 返回 W 位**无符号**幅值。保留试用；不要当有符号饱和绝对值 | 3 位补码最小值 −4 的幅值为 4，仍用 3 位补码解读会重新变成 −4 |
+| 比较 | [signed_order](../../stage97/components/lib/trial/signed_order.xum) 同时比较并给出最小和最大值；位串接口保留此写法 | 把补码比较改成 `a < b` 时，3 位的 0 与 4（−4）在第 9 组首次读错 |
+| 取偶与截限 | [Quantize](../../stage95/signed/Quantize.xum) 先用正式库 [round_even](../../../stdlib/std/round_even.xum) 保留舍入进位，再由 [narrow](../../../stdlib/std/narrow.xum) 饱和。不另建组合接口 | 10 位输入 508，右移 3 位得到 63.5，取偶为 64，7 位补码结果应限到 63。若只取低位，第 509 组返回 64（−64） |
 
 [之前的单项替换](../../../docs/stage-97-components-arithmetic.md)已经对照直接表达式与试用组件。本次用相同的 a、b 与额外输入同时校验两种解读，不将整个 `balance` 的单元数算给某一组件。两条组合通路均无状态、不引入时钟。
 
 ## 计数到达端点后怎样处理
 
-- **只递增、循环使用**：试用 [modulo](../../stage97/components/lib/trial/modulo.xdl)，启用且到达 N−1 时返回 0。
-- **双向、禁止越界**：试用 [bounded_counter](../../stage97/components/lib/trial/bounded_counter.xdl)，上限 LIMIT 和 0 处饱和。若请求被阻塞需要单独通知，不能只读取这个计数。
-- **双向、两端循环**：用普通 XDL 的 [reversible](reversible.xdl)。N 为正整数，状态与输出为 `$uint_bits(N - 1)` 位，N=1 时位置恒为 0，单方向请求仍表示越界。该例保留在工程中，未独立通过跨领域迁移与修改验收。
+- **只递增、循环使用**：试用 [modulo](../../stage97/components/lib/trial/modulo.xum)，启用且到达 N−1 时返回 0。
+- **双向、禁止越界**：试用 [bounded_counter](../../stage97/components/lib/trial/bounded_counter.xum)，上限 LIMIT 和 0 处饱和。若请求被阻塞需要单独通知，不能只读取这个计数。
+- **双向、两端循环**：用普通 Xumi 的 [reversible](reversible.xum)。N 为正整数，状态与输出为 `$uint_bits(N - 1)` 位，N=1 时位置恒为 0，单方向请求仍表示越界。该例保留在工程中，未独立通过跨领域迁移与修改验收。
 
 三者均在上升沿同步高复位，优先于清零和本次操作。双向计数的 up 和 down 同时为 1 时抵消，即便正好处在边界。启用清零时不计越界。模计数的 wrap 与双向循环的 crossing 都是**沿前组合条件**，复位期间不消费，不能当作下一拍的事件或时钟。初稿用复位口直接屏蔽 crossing 被 `E_RESET` 拒绝，现与模计数器保持相同的采样约定。
 
@@ -26,11 +26,11 @@
 
 ```sh
 d=experiments/stage110/numeric
-target/release/xdl "$d/reversible.xdl" -P N=5 --sim - <<'END'
+target/release/xumi "$d/reversible.xum" -P N=5 --sim - <<'END'
 {"inputs":{"rst":1,"clear":0,"up":0,"down":0}}
 {"inputs":{"rst":0,"clear":0,"up":0,"down":1}}
 END
-target/release/xdl "$d/balance.xdl" --library-root experiments/stage97/components/lib --emit sv
+target/release/xumi "$d/balance.xum" --library-root experiments/stage97/components/lib --emit sv
 ```
 
 ## 实测与复跑
@@ -55,6 +55,6 @@ target/release/xdl "$d/balance.xdl" --library-root experiments/stage97/component
 三种计数行为不同，不能因单向模计数面积较小就替代双向循环。129 位加减例中，门级输出组合单元较少，组合级数却明显增加。采用前应在目标器件上复查关键路径。本轮为已知输入的数字行为和通用综合对照。
 
 ```sh
-python3 -m experiments.stage110.numeric target/release/xdl > target/stage110-numeric.json
+python3 -m experiments.stage110.numeric target/release/xumi > target/stage110-numeric.json
 cmp target/stage110-numeric.json experiments/stage110/numeric/results.json
 ```

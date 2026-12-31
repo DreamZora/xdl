@@ -11,8 +11,8 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 const HELP: &str =
-    "Usage: xdl vendor MANIFEST --cache DIR [--offline | --fetch | --write-lock] [--ca-file FILE]
-MANIFEST (vendor.toml) sits next to xdl.toml. Install only the declared files into vendor/.
+    "Usage: xumi vendor MANIFEST --cache DIR [--offline | --fetch | --write-lock] [--ca-file FILE]
+MANIFEST (vendor.toml) sits next to xumi.toml. Install only the declared files into vendor/.
 --offline     Use vendor.lock and the cache, without Git or the source repositories (default).
 --fetch       Fetch the pinned commits with Git and verify against the existing lock.
 --write-lock  Fetch the pinned commits with Git and create or update vendor.lock.
@@ -107,7 +107,7 @@ fn install(manifest: &Path, cache: &Path, action: &str, ca: Option<&Path>) -> Re
         recheck()?;
     }
     Ok(
-        json!({"format":"xdl-vendor-result-v1", "action":action, "installed":replace,
+        json!({"format":"xumi-vendor-result-v1", "action":action, "installed":replace,
         "libraries":spec.bindings, "files":contents.len(), "lock_sha256":digest(&encoded)}),
     )
 }

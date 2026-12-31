@@ -1,6 +1,6 @@
 # 第 140 阶段：成组传输，按项交付
 
-[短包](../experiments/stage140stream/packets.xdl)分两拍到达，却需要经过每组三项的双时钟通路。如果接收端把 `KEEP=0` 当成内部填充，合法的末拍就会丢失。工程在载荷里单独保留 `present`，只跳过自己补入的空项。[补码音频](../experiments/stage140stream/audio.xdl)无需分包策略，直接传样本。两个工程使用[同一份传输模块](../experiments/stage140stream/transport.xdl)。
+[短包](../experiments/stage140stream/packets.xum)分两拍到达，却需要经过每组三项的双时钟通路。如果接收端把 `KEEP=0` 当成内部填充，合法的末拍就会丢失。工程在载荷里单独保留 `present`，只跳过自己补入的空项。[补码音频](../experiments/stage140stream/audio.xum)无需分包策略，直接传样本。两个工程使用[同一份传输模块](../experiments/stage140stream/transport.xum)。
 
 ## 什么时候用三个组件
 
@@ -8,18 +8,18 @@
 - 需要在两端变宽、变窄，先用 `stream.gather[T = Item, N = 3]` 收齐三项，在中间传 `T = Batch`，再用 `stream.scatter[T = Item, N = 3]` 逐项送出。调用者须在本地声明 **`array Batch[N]: Item`**。只有形状相同而数组名不同不能直接连接。先到的项为第 0 项，位于最低位。收集器交出整组或拆分器交出最后一项时，可在同一沿换入新数据。两端没有直通，反压时保持输出。
 - 分组数 N 为正，默认 2。少于 N 项时不会自动交付，短包需要工程显式补齐。接收端停钟时仍可能先接受一组；填满两侧和队列时总容量为 `(D + 2) × N` 项，含填充。全路径共用高有效异步断言复位，未交付项立即取消。各自两沿释放；收集与拆分器在本域第三沿后开放接收。异步队列另需同步看到对端启动。
 
-使用正式根时写 `import std.stream` 并传 `--library-root stdlib`。见[原生例子](../examples/std/transport.xdl)、[资源与复位合同](../stdlib/README.md)和[短包复测](../experiments/stage140stream/README.md)。该例保留单字节握手、末拍和字节使能，未验证完整总线协议。
+使用正式根时写 `import std.stream` 并传 `--library-root stdlib`。见[原生例子](../examples/std/transport.xum)、[资源与复位合同](../stdlib/README.md)和[短包复测](../experiments/stage140stream/README.md)。该例保留单字节握手、末拍和字节使能，未验证完整总线协议。
 
 ## 首个错误能否定位
 
-试用根 `0dd2922b`，公开工程 `ff804c6f`。与[手写组装及倒计数拆分](../experiments/stage140stream/plain/transport.xdl)相比，工程不再维护收发计数、整组替换和跨域握手。改变 N 或样本宽度时，两版都只需改参数。首轮包含每组一项、一位补码、两格队列的最小路径。对默认配置注错，冷热诊断一致；撤销后重放和四种输出恢复。
+试用根 `0dd2922b`，公开工程 `ff804c6f`。与[手写组装及倒计数拆分](../experiments/stage140stream/plain/transport.xum)相比，工程不再维护收发计数、整组替换和跨域握手。改变 N 或样本宽度时，两版都只需改参数。首轮包含每组一项、一位补码、两格队列的最小路径。对默认配置注错，冷热诊断一致；撤销后重放和四种输出恢复。
 
 | 故障 | 首个差异 |
 | --- | --- |
-| 音频收集器将补码改为同宽无符号 | `transport.xdl:20:29`，`E_TYPE` |
-| 本地数组改名为 `Group` | `transport.xdl:21:34`，`E_TYPE` |
-| 拆分器只接两项 | `transport.xdl:28:55`，`E_TYPE` |
-| 异步深度改为 3 | `crossing.xdl:9:35`，`E_CHANNEL` |
+| 音频收集器将补码改为同宽无符号 | `transport.xum:20:29`，`E_TYPE` |
+| 本地数组改名为 `Group` | `transport.xum:21:34`，`E_TYPE` |
+| 拆分器只接两项 | `transport.xum:28:55`，`E_TYPE` |
+| 异步深度改为 3 | `crossing.xum:9:35`，`E_CHANNEL` |
 | 不管拆分器反压都弹出 | 两工程两版均在事件 57，`available` 预期 1、实际 0 |
 | 接收端按 `KEEP` 判断填充 | 分包两版均在事件 176，`m_tdata` 预期 4、实际 81 |
 
@@ -50,4 +50,4 @@
 
 组件版的常驻改参中位数增加 0.57 ms。每次改变整组宽度，组件版重建五个定义，手写版重建两个，两版都不能复用执行计划。组件的收益是多处调用共用一套握手和状态规则。
 
-[保留工程和两份独立修改](stage-140-stream-hold.md)验证了日志级别升级、同值字节的位序及半组取消。结合最小边界、两项工程和独立修改，三项均支持按普通 XDL 组件收录；分包策略、填充标志和音频计数留在工程。
+[保留工程和两份独立修改](stage-140-stream-hold.md)验证了日志级别升级、同值字节的位序及半组取消。结合最小边界、两项工程和独立修改，三项均支持按普通 Xumi 组件收录；分包策略、填充标志和音频计数留在工程。

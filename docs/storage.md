@@ -1,30 +1,30 @@
 # 第三阶段验收记录 · RAM、有限队列与跨时钟交付
 
-**开发版用同一个 `xdl` 编译、回放和检查存储结构。** 从[镜像与仿真](#rust-存储与镜像)开始，按[读写端口与冲突](#ram-端口与冲突)选择同址行为。用[类型化存储与独立读写时钟](stage-132.md)保留记录及采样域，用[独立合同](stage-132-contract.md)核对端口意图。原始单钟与跨域验收分别见 [8b](stage-8b.md) 和 [8c](stage-8c.md)。
+**开发版用同一个 `xumi` 编译、回放和检查存储结构。** 从[镜像与仿真](#rust-存储与镜像)开始，按[读写端口与冲突](#ram-端口与冲突)选择同址行为。用[类型化存储与独立读写时钟](stage-132.md)保留记录及采样域，用[独立合同](stage-132-contract.md)核对端口意图。原始单钟与跨域验收分别见 [8b](stage-8b.md) 和 [8c](stage-8c.md)。
 
-多个读写者需要混宽访问时，用 `xdl memory generate PLAN.toml --out DIR` 在新目录生成普通模块和合同。复查时追加 `--check`。能重试优先选轮转；并行写要承担额外的副本和归属表，重叠掩码仍须重试。见[可运行配置与成本](stage-138.md)。需要[单个双写硬宏](stage-138-macro.md)时显式选择目标包，生成器不自动替换存储。
+多个读写者需要混宽访问时，用 `xumi memory generate PLAN.toml --out DIR` 在新目录生成普通模块和合同。复查时追加 `--check`。能重试优先选轮转；并行写要承担额外的副本和归属表，重叠掩码仍须重试。见[可运行配置与成本](stage-138.md)。需要[单个双写硬宏](stage-138-macro.md)时显式选择目标包，生成器不自动替换存储。
 
-[同步 FIFO](../examples/storage/fifo.xdl)直接用普通寄存器方程和 RAM 写成，深度取实际容量。跨域原语把时钟、复位和握手两端保留在硬件 IR 中。
+[同步 FIFO](../examples/storage/fifo.xum)直接用普通寄存器方程和 RAM 写成，深度取实际容量。跨域原语把时钟、复位和握手两端保留在硬件 IR 中。
 
 | 需求 | 可运行示例 | 接口保证 |
 | --- | --- | --- |
-| 同域随机访问 | [Ram](../examples/storage/ram.xdl) | 一读一写，读延迟与同址冲突显式选择，可按位写入 |
-| 独立读写时钟 | [按字节写、按双字节读](../experiments/stage132/dual_capture.xdl) | 每端独立复位，读延迟一个读沿。工程必须保证无同址碰撞 |
-| 同域顺序传输 | [Fifo](../examples/storage/fifo.xdl) | 任意正深度，满时可同时出入，空时无旁路 |
-| 跨域观察稳定电平 | [LevelBridge](../examples/clocks/level.xdl) | 两级同步，允许漏掉短脉冲 |
-| 跨域交付事件 | [EventBridge](../examples/storage/event.xdl) | 无载荷，一次最多一件在途，消费后返回确认 |
-| 跨域按序交付数据 | [AsyncFifo](../examples/storage/async_fifo.xdl) | 带载荷，深度为至少 2 的二次幂，两端允许停顿 |
+| 同域随机访问 | [Ram](../examples/storage/ram.xum) | 一读一写，读延迟与同址冲突显式选择，可按位写入 |
+| 独立读写时钟 | [按字节写、按双字节读](../experiments/stage132/dual_capture.xum) | 每端独立复位，读延迟一个读沿。工程必须保证无同址碰撞 |
+| 同域顺序传输 | [Fifo](../examples/storage/fifo.xum) | 任意正深度，满时可同时出入，空时无旁路 |
+| 跨域观察稳定电平 | [LevelBridge](../examples/clocks/level.xum) | 两级同步，允许漏掉短脉冲 |
+| 跨域交付事件 | [EventBridge](../examples/storage/event.xum) | 无载荷，一次最多一件在途，消费后返回确认 |
+| 跨域按序交付数据 | [AsyncFifo](../examples/storage/async_fifo.xum) | 带载荷，深度为至少 2 的二次幂，两端允许停顿 |
 
 ## 复现
 
-从仓库根运行。第二条的两个时钟各控制一个端口。`xdl memory` 给出实例路径、声明容量、读写域、读延迟、掩码与共享写总线。它不推断实际硬块数。
+从仓库根运行。第二条的两个时钟各控制一个端口。`xumi memory` 给出实例路径、声明容量、读写域、读延迟、掩码与共享写总线。它不推断实际硬块数。
 
 ```sh
-xdl examples/storage/fifo.xdl -P D=5 -P W=17 --emit sv
-xdl memory experiments/stage132/dual_capture.xdl
-xdl memory experiments/stage132/score/score.xdl --check experiments/stage132/score/ports.json
-xdl experiments/stage132/dual_capture.xdl --events experiments/stage132/dual_capture.jsonl
-xdl examples/storage/async_fifo.xdl -P D=8 --emit ir
+xumi examples/storage/fifo.xum -P D=5 -P W=17 --emit sv
+xumi memory experiments/stage132/dual_capture.xum
+xumi memory experiments/stage132/score/score.xum --check experiments/stage132/score/ports.json
+xumi experiments/stage132/dual_capture.xum --events experiments/stage132/dual_capture.jsonl
+xumi examples/storage/async_fifo.xum -P D=8 --emit ir
 ```
 
 第三条将 `0xAB`、`0xCD` 分两拍写入第 17 行的低、高字节。第 8 个事件同时触发读写沿，但写掩码为零，读到 `0xCDAB`（52,651）。把最后一条改为 `-P D=3` 会在通道声明处收到 `E_CHANNEL`。同深度的同步 FIFO 可以使用。`W` 是字宽，`D` 是字数。具名域、复位与沿的含义见[时钟规则](clocking.md)。
@@ -33,14 +33,14 @@ xdl examples/storage/async_fifo.xdl -P D=8 --emit ir
 
 工程模式可用 [清单和锁绑定镜像](stage-31b.md)，包含本节 ROM 的完整示例。
 
-用 `cargo build --release --locked` 构建后，从仓库根运行[三字 ROM](../examples/storage/rom.xdl)。同一时钟电平下，改变地址就能读到新值。五个事件依次得到 10、165、255、0、165，地址 3 已越界。
+用 `cargo build --release --locked` 构建后，从仓库根运行[三字 ROM](../examples/storage/rom.xum)。同一时钟电平下，改变地址就能读到新值。五个事件依次得到 10、165、255、0、165，地址 3 已越界。
 
 ```sh
-target/release/xdl examples/storage/rom.xdl --image CODE=examples/storage/rom.hex \
+target/release/xumi examples/storage/rom.xum --image CODE=examples/storage/rom.hex \
   --events examples/storage/rom.jsonl --known-bits
-target/release/xdl examples/storage/rom.xdl --image CODE=examples/storage/rom.hex --emit ir
-target/release/xdl examples/storage/ram.xdl -P D=3 --emit sv
-target/release/xdl examples/storage/fifo.xdl -P D=3 --emit rtlil
+target/release/xumi examples/storage/rom.xum --image CODE=examples/storage/rom.hex --emit ir
+target/release/xumi examples/storage/ram.xum -P D=3 --emit sv
+target/release/xumi examples/storage/fifo.xum -P D=3 --emit rtlil
 ```
 
 ```text
@@ -56,7 +56,7 @@ port value = read_now(table, addr)
 
 [8b 验收](stage-8b.md)记录缓存、层次仿真、四种输出和容量边界。第三阶段原始实验使用 Python。Rust 已支持下文的事件桥、异步 FIFO 和多时钟层次，见 [8c 复测](stage-8c.md#复测结果)。
 
-[原生回放 `xdl replay writes`](stage-135-replay.md#从接受验证到实际写沿) 比较逻辑接受和实际写入，支持整字及掩码片段。[早期跨映射实测](stage-68.md)记录了当时使用的 Python 接口。复位前接受的写入可能到下一沿才在硬块生效。用例同时核对分配的物理引脚和可见读值。延迟来自具体映射，不能由物理写入拍数改变 XDL 的端口合同。
+[原生回放 `xumi replay writes`](stage-135-replay.md#从接受验证到实际写沿) 比较逻辑接受和实际写入，支持整字及掩码片段。[早期跨映射实测](stage-68.md)记录了当时使用的 Python 接口。复位前接受的写入可能到下一沿才在硬块生效。用例同时核对分配的物理引脚和可见读值。延迟来自具体映射，不能由物理写入拍数改变 Xumi 的端口合同。
 
 ## RAM 端口与冲突
 
@@ -69,7 +69,7 @@ write cells(waddr, wdata, we, mask)
 drive q = result
 ```
 
-地址类型为 `uint[$uint_bits(D - 1)]`，深度 1 仍有一位地址。读写使能为 `bit`。`ram` 和 `rom` 的字可为 `bit`、`uint`、`sint`、本模块记录、枚举、数组或显式绑定的类型形参。写数据与读口保留声明类型。可选掩码始终为 `uint[字宽]`，即使[数据为 `bit`](../experiments/stage132/flags.xdl) 也用 `uint[1]`。写使能为 1 时在有效沿提交，掩码中的 1 覆盖相应位，其余位保留。省略掩码即整字写。已知地址越界时忽略写入，实际发起的读返回零。
+地址类型为 `uint[$uint_bits(D - 1)]`，深度 1 仍有一位地址。读写使能为 `bit`。`ram` 和 `rom` 的字可为 `bit`、`uint`、`sint`、本模块记录、枚举、数组或显式绑定的类型形参。写数据与读口保留声明类型。可选掩码始终为 `uint[字宽]`，即使[数据为 `bit`](../experiments/stage132/flags.xum) 也用 `uint[1]`。写使能为 1 时在有效沿提交，掩码中的 1 覆盖相应位，其余位保留。省略掩码即整字写。已知地址越界时忽略写入，实际发起的读返回零。
 
 | 读表达式 | 延迟 | 同址且读写均有效时 |
 | --- | ---: | --- |
@@ -82,7 +82,7 @@ drive q = result
 
 **按类型存储，按位掩码。** 下例把一位有效标记和七位补码保存在同一个字。低四位可以独立更新，输出仍为 `Item`，不是 `uint[8]`。
 
-```xdl
+```xumi
 module table(in clk: clock, in rst: bit, in we: bit, in d: Item,
              in mask: uint[8], out q: Item) {
     struct Item { valid: bit, sample: sint[7] }
@@ -95,10 +95,10 @@ module table(in clk: clock, in rst: bit, in we: bit, in d: Item,
 }
 ```
 
-保存为 `table.xdl`。先整字写 `0xA5`，再用掩码 `0x0F` 写 `0x3C`。第二次同址读取，`read_new` 得到 `0xAC`，保留原有效位与高三位数据。若用 `read_old`，两次读取将依次得到未初始化值和 `0xA5`，用 `--events` 观察。
+保存为 `table.xum`。先整字写 `0xA5`，再用掩码 `0x0F` 写 `0x3C`。第二次同址读取，`read_new` 得到 `0xAC`，保留原有效位与高三位数据。若用 `read_old`，两次读取将依次得到未初始化值和 `0xA5`，用 `--events` 观察。
 
 ```sh
-xdl table.xdl --sim - <<'JSON'
+xumi table.xum --sim - <<'JSON'
 {"inputs":{"rst":1,"we":0,"d":0,"mask":0},"expect":{"q":0}}
 {"inputs":{"rst":0,"we":1,"d":165,"mask":255},"expect":{"q":165}}
 {"inputs":{"rst":0,"we":1,"d":60,"mask":15},"expect":{"q":172}}
@@ -107,9 +107,9 @@ JSON
 
 **独立读写时钟。** 在写域声明 RAM 和写口，在读域写 `port word = read_disjoint(rows, addr, re)`。两个域都要求单沿、同步复位或无复位，也可使用同一个域。若同一事件内读写沿都有效、同址且至少写入一位，解释器在提交前报 `E_RAM_COLLISION`。关读、关写、全零掩码或任一端复位时不触发冲突。该规则不检查物理时钟之间的最小间隔；跨域读写仍需由工程协议保证地址所有权及器件要求的安全窗口。
 
-**位宽和端口数。** [双钟采集器](../experiments/stage132/dual_capture.xdl)利用掩码只写一条字节通道，读取完整字；[系数表](../experiments/stage132/coefficients.xdl)一次写一对系数，读端仅在发起读时锁存奇偶选择位。需要多个并发写者时显式组织分银行、复制或仲裁，见[同拍双写与轮转仲裁的代价](../experiments/stage132/physical/README.md)。轮转只接受一笔，未获准的写者必须保留请求。
+**位宽和端口数。** [双钟采集器](../experiments/stage132/dual_capture.xum)利用掩码只写一条字节通道，读取完整字；[系数表](../experiments/stage132/coefficients.xum)一次写一对系数，读端仅在发起读时锁存奇偶选择位。需要多个并发写者时显式组织分银行、复制或仲裁，见[同拍双写与轮转仲裁的代价](../experiments/stage132/physical/README.md)。轮转只接受一笔，未获准的写者必须保留请求。
 
-**实现选择。** 用 [`xdl memory select`](stage-149.md) 按端口和负载比较实现，再显式选定、验锁。声明 RAM 位数相同不保证物理块数相同。传具名流时还可用 [`std.stream.ram_fifo`](stage-148-queue.md)，按需要选择空队直通和满队替换。
+**实现选择。** 用 [`xumi memory select`](stage-149.md) 按端口和负载比较实现，再显式选定、验锁。声明 RAM 位数相同不保证物理块数相同。传具名流时还可用 [`std.stream.ram_fifo`](stage-148-queue.md)，按需要选择空队直通和满队替换。
 
 **目标映射**　相同延迟与读值可能对应不同硬件。整字、无写掩码的 `read_new` 在深度 255 和 256 的独立端口对照中，双 RTL 和字级 RTLIL 均恢复[同步块 RAM 推断](stage-148-ram-mapping.md)。在 [iCE40 对照](stage-36c.md)里，带逐位掩码的 `read_new` 默认双 RTL 展开为触发器。项目可[显式旁路](stage-36a.md)，或按[试验构建](stage-36d.md#复跑)选择 `experimental-ram-forwarding`。该开关只改带掩码的同步读新值双 RTL，新增 2W+1 位寄存器与沿后组合逻辑，默认关闭。实际容量和时序需复核目标映射。初值验证见 [HX1K 位流](stage-36a.md)与 [ECP5 调色板](stage-36b.md)。
 
@@ -131,11 +131,11 @@ JSON
 
 ## 两个时钟如何交付
 
-发送整条记录时，写 [`channel link: async_fifo[Item, 4] from src to dst`](stage-137-cdc.md)，源端 `send link(valid, item)`，接收端直接读取 `link.data` 的字段。两端按有效沿前的握手计数，复位取消未交付项。已经使用握手接口的工程可以直接用 [`std.stream.crossing`](stage-140-stream.md)；需要同时改变每拍传输的项数时，参见[成组收发示例](../examples/std/transport.xdl)。
+发送整条记录时，写 [`channel link: async_fifo[Item, 4] from src to dst`](stage-137-cdc.md)，源端 `send link(valid, item)`，接收端直接读取 `link.data` 的字段。两端按有效沿前的握手计数，复位取消未交付项。已经使用握手接口的工程可以直接用 [`std.stream.crossing`](stage-140-stream.md)；需要同时改变每拍传输的项数时，参见[成组收发示例](../examples/std/transport.xum)。
 
-Rust 可直接编译原事件桥和异步 FIFO 示例。用 `--events` 指定所有时钟电平，必要时加 `--known-bits`。同一行内的多个有效沿都读取本次更新前的值。多时钟设计不用隐式单沿；显式事件可选 `--engine orc`。[Relay](../examples/stage8c/Relay.xdl) 展示如何让生产者、队列与消费者共享顶层各自域的复位释放链。完整命令见[多时钟复测](../experiments/stage8c/README.md)。
+Rust 可直接编译原事件桥和异步 FIFO 示例。用 `--events` 指定所有时钟电平，必要时加 `--known-bits`。同一行内的多个有效沿都读取本次更新前的值。多时钟设计不用隐式单沿；显式事件可选 `--engine orc`。[Relay](../examples/stage8c/Relay.xum) 展示如何让生产者、队列与消费者共享顶层各自域的复位释放链。完整命令见[多时钟复测](../experiments/stage8c/README.md)。
 
-通道写在具名域声明之后、各 `sync` 块之前。下例摘自[异步 FIFO](../examples/storage/async_fifo.xdl)。两个端点各写一次，`send` 与 `accept` 放在本域局部绑定和存储写端口之后、`next` 和 `drive` 之前。
+通道写在具名域声明之后、各 `sync` 块之前。下例摘自[异步 FIFO](../examples/storage/async_fifo.xum)。两个端点各写一次，`send` 与 `accept` 放在本域局部绑定和存储写端口之后、`next` 和 `drive` 之前。
 
 ```text
 domain src = rising(clk_src) reset async_sync low(rst_n)
@@ -167,8 +167,8 @@ sync dst {
 以下保留第三阶段 Python 原型的复测命令及原始测量。从仓库根运行，前两条只需 Python 3.10+。外部验收使用 Python 3.14.4、Icarus Verilog 12.0 和 Yosys 0.52，`iverilog`、`vvp`、`yosys` 需在 PATH 中。
 
 ```sh
-python3 -m experiments.syntax examples/storage/fifo.xdl -P D=5 -P W=17
-python3 -m experiments.syntax examples/storage/async_fifo.xdl -P D=8 --emit ir
+python3 -m experiments.syntax examples/storage/fifo.xum -P D=5 -P W=17
+python3 -m experiments.syntax examples/storage/async_fifo.xum -P D=8 --emit ir
 python3 -m unittest discover -s experiments/syntax -t .
 python3 -m experiments.syntax.check_ram
 python3 -m experiments.syntax.check_fifo

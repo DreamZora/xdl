@@ -31,20 +31,20 @@ def frames(width=8, *, reverse=False, invert=False, alternate=False):
 
 
 def cases(root, engine):
-    top = (HERE / "sample.xdl").read_text()
-    reg = (HERE / "register.xdl").read_text()
-    for name in ("sample.xdl", "lookup.xdl", "register.xdl", "code.hex", "alternate.hex"):
+    top = (HERE / "sample.xum").read_text()
+    reg = (HERE / "register.xum").read_text()
+    for name in ("sample.xum", "lookup.xum", "register.xum", "code.hex", "alternate.hex"):
         copyfile(HERE / name, root / name)
-    (root / "board.xdlt").write_text("timing for sample { clock clk = period(10ns) }\n")
-    base = dict(version=1, top="sample.xdl", libs=["lookup.xdl", "register.xdl"],
+    (root / "board.xumt").write_text("timing for sample { clock clk = period(10ns) }\n")
+    base = dict(version=1, top="sample.xum", libs=["lookup.xum", "register.xum"],
                 images=dict(CODE="code.hex"), engine=engine, emit=FORMATS, edit_history=True)
     adjusted = top.replace("code: uint[4], data: uint[W]", "data: uint[W], code: uint[4]")
     leaf = reg.replace("save ? item : prior", "save ? prior : item")
     changes = {
         "base": ({}, {}),
         "width": (dict(params=dict(W=9)), dict(width=9)),
-        "layout": (dict(overlays={"/case/sample.xdl": adjusted}), dict(reverse=True)),
-        "logic": (dict(overlays={"/case/register.xdl": leaf}), dict(invert=True)),
+        "layout": (dict(overlays={"/case/sample.xum": adjusted}), dict(reverse=True)),
+        "logic": (dict(overlays={"/case/register.xum": leaf}), dict(invert=True)),
         "image": (dict(images=dict(CODE="alternate.hex")), dict(alternate=True)),
     }
     jobs = {}
@@ -64,8 +64,8 @@ def check(root, compiler, engine, baseline):
     a = jobs["base", "sim"][0]
     ae = jobs["base", "events"][0]
     width = jobs["width", "sim"][0]
-    bad_type = a | dict(overlays={"/case/register.xdl":
-                                    (root / "register.xdl").read_text().replace(
+    bad_type = a | dict(overlays={"/case/register.xum":
+                                    (root / "register.xum").read_text().replace(
                                         "save ? item : prior", "save ? save : prior")})
     bad_image = a | dict(images=dict(CODE="invalid.hex"))
     (root / "invalid.hex").write_text("1\n10\n")
@@ -74,7 +74,7 @@ def check(root, compiler, engine, baseline):
         a, a | dict(stream_trace=True), ae, ae,
         width, expected_fault, bad_type, bad_image, ae, a,
         jobs["layout", "sim"][0], a, jobs["logic", "sim"][0], a,
-        jobs["image", "events"][0], a, a | dict(timing=["board.xdlt"]), a,
+        jobs["image", "events"][0], a, a | dict(timing=["board.xumt"]), a,
         width, jobs["image", "sim"][0], a,
     ]
     if baseline:
@@ -116,10 +116,10 @@ def check(root, compiler, engine, baseline):
         if i == 4:
             require(delta["params"] == ["W"] and "sample.box" in delta["specializations"], delta)
         if i == 10:
-            require(delta["sources"] == ["sample.xdl"] and "sample.item" in delta["layouts"]
+            require(delta["sources"] == ["sample.xum"] and "sample.item" in delta["layouts"]
                     and "sample.box" in delta["specializations"], delta)
         if i == 12:
-            require(delta["sources"] == ["register.xdl"] and reply["reused"] == ["lookup"], delta)
+            require(delta["sources"] == ["register.xum"] and reply["reused"] == ["lookup"], delta)
         if i == 14:
             require(delta["images"] == ["CODE"] and reply["rebuilt"] == ["lookup", "sample"], delta)
         if i in (16, 17):

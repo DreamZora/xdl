@@ -1,0 +1,6 @@
+library ports {
+    export wide_read from "wide_read.xum"
+    export wide_write from "wide_write.xum"
+    export typed_table from "typed_table.xum"
+    private lane_store from "lane_store.xum"
+}

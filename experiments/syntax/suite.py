@@ -19,8 +19,9 @@ def pin_contract(circuit, params):
 
 def cases(variants=VARIANTS, *, examples=None):
     root = corpus() if examples is None else examples
+    suffix = ".xdl" if examples is None else ".xum"
     sources = {
-        variant: {p.parent.name for p in root.glob(f"*/{variant}.xdl")}
+        variant: {p.parent.name for p in root.glob(f"*/{variant}{suffix}")}
         for variant in variants
     }
     defaults, seen = set(), set()

@@ -1,13 +1,13 @@
 # 延迟采样与有序交付
 
-[光电采样](pixel_delay.xdl)的有效位与五位读数同时到达；[派工](dispatch.xdl)的两个标号槽按先后顺序释放。两个电路都只用上升沿、同步高复位和普通 XDL。`clear` 是取消脚，高时清空旧项并抑制新项，不是保持。每条输入对应一次上升沿，样本号从 1 开始。
+[光电采样](pixel_delay.xum)的有效位与五位读数同时到达；[派工](dispatch.xum)的两个标号槽按先后顺序释放。两个电路都只用上升沿、同步高复位和普通 Xumi。`clear` 是取消脚，高时清空旧项并抑制新项，不是保持。每条输入对应一次上升沿，样本号从 1 开始。
 
 ## 从仓库根复测
 
-需要 Python 3.11+、已构建的开发版 `xdl`、Yosys 0.52、Icarus 与 vvp。
+需要 Python 3.11+、已构建的开发版 `xumi`、Yosys 0.52、Icarus 与 vvp。
 
 ```sh
-python3 -m experiments.stage118.cases --compiler target/release/xdl
+python3 -m experiments.stage118.cases --compiler target/release/xumi
 ```
 
 [入口](__main__.py)逐项核对解释结果、四种导出综合前后的真实引脚、故障触发位置和原电路恢复；比较检查前后导出的四份硬件文本。形式工具可返回不同的见证，因此每份反例都重放至该见证的首差，不能只比较两次运行得到的激励字节。
@@ -35,14 +35,14 @@ python3 -m experiments.stage118.cases --compiler target/release/xdl
 单独检查两级采样，可从命令行对导出的 SystemVerilog 求解：
 
 ```sh
-python3 -m xdl_tools properties experiments/stage118/cases/pixel_delay.xdl \
+python3 -m xumi_tools properties experiments/stage118/cases/pixel_delay.xum \
   --past code pixel --cycles 2 --trigger good --cancel clear --formal sv --depth 8
 ```
 
 派工约束可直接作用于输入记录。下例直接读取[前六拍输入](../tickets.jsonl)，不改动设计：
 
 ```sh
-python3 -m xdl_tools properties experiments/stage118/cases/dispatch.xdl \
+python3 -m xumi_tools properties experiments/stage118/cases/dispatch.xum \
   --ordered issue_id retire_id --accept accepted --deliver retired --within 3 \
   --cancel clear --probe dispatch.count --sim experiments/stage118/tickets.jsonl
 ```

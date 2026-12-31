@@ -9,10 +9,10 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-EXE = Path(os.environ.get("XDL_COMPILER", ROOT / "target/release/xdl")).resolve()
+EXE = Path(os.environ.get("XUMI_COMPILER", ROOT / "target/release/xumi")).resolve()
 
 
-@unittest.skipUnless(EXE.is_file(), "requires the native XDL compiler")
+@unittest.skipUnless(EXE.is_file(), "requires the native Xumi compiler")
 class LockEncoding(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()
@@ -20,7 +20,7 @@ class LockEncoding(unittest.TestCase):
         self.base = Path(tmp.name)
         package = copytree(ROOT / "examples/stage54bind/local", self.base / "器件 𠀀")
         self.native = [EXE, "--extension", package.name, "--emit", "extension-lock"]
-        self.python = [sys.executable, "-m", "xdl_tools", "extensions", "--extension", package.name]
+        self.python = [sys.executable, "-m", "xumi_tools", "extensions", "--extension", package.name]
         self.lock = self.base / "lock.json"
 
     def invoke(self, command, error=None):

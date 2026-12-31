@@ -1,13 +1,15 @@
 # 双主仲裁的独立规模复测
 
-[规模计划](../../../docs/scale-plan.md)要求把真实系统和受控展开分开报告。R6c.4 的[双主整机](README.md)有 13 个展开子实例。这里单独抽出 [SharedRam](../../../examples/dma/SharedRam.xdl) 的轮转规则，按路径增加**正在工作的仲裁器**。这一组测到 L 档和当前仿真上限附近，不包含核、突发队列或物理存储。
+[规模计划](../../../docs/scale-plan.md)要求把真实系统和受控展开分开报告。R6c.4 的[双主整机](README.md)有 13 个展开子实例。这里单独抽出 [SharedRam](../../../examples/dma/SharedRam.xum) 的轮转规则，按路径增加**正在工作的仲裁器**。这一组测到 L 档和当前仿真上限附近，不包含核、突发队列或物理存储。
+
+验收归档使用 `0496c739` 的生成器、`Turn.xdl` 和报告；[现行生成器](scale.py)读取 [Turn.xum](Turn.xum)，输出 `.xum` 文件。
 
 ## 复测
 
 在仓库根执行，需 Python 3.10+、Linux、GNU time 与默认 release 二进制。短测只跑 100 个子实例。完整入口串行执行，各冷命令超时 120 秒，V1 请求超时 30 秒。报告中的单次墙钟和峰值 RSS 随机器及负载变化，不用于排名。
 
 ```sh
-cargo build --locked --release --bin xdl
+cargo build --locked --release --bin xumi
 python3 -m unittest experiments.r6c.edits.test_scale
 python3 -m experiments.r6c.edits.capacity --quick
 python3 -m experiments.r6c.edits.capacity --json target/r6c-capacity.json
@@ -17,7 +19,7 @@ python3 -m experiments.r6c.edits.capacity --json target/r6c-capacity.json
 
 ## 判据
 
-- 每个 [Turn](Turn.xdl) 在两个请求同时挂起时选上次服务的另一方，仅成功授权后更新自身的优先位。复位后先选 CPU。每组通常放 24 个 Turn，末组可变宽。总数只计组与叶实例，不含根。每个请求和授权都能在根端口按组、位追溯。
+- 每个 [Turn](Turn.xum) 在两个请求同时挂起时选上次服务的另一方，仅成功授权后更新自身的优先位。复位后先选 CPU。每组通常放 24 个 Turn，末组可变宽。总数只计组与叶实例，不含根。每个请求和授权都能在根端口按组、位追溯。
 - 按展开位置从 1 给每个叶分配唯一编号。每轮用编号的一位决定单独申请者，接着两个主机同时请求，停一拍，再连续放行两拍。逐位检查沿前及沿后授权。叶子的选择历史互不相同。交换第 0、1 组整束请求后，六个可执行配置都在第 14 拍沿前首次出错，`dma0` 期望 8421248，实际 8355967。核对正确前缀与错误位置。
 - 源码清单独立枚举层次，用实际 IR、映射和 10 ns 测试时钟的 L0 绑定交叉检查。每个非根实例均需绑定到顶层时钟。工作量按[当前仿真实现](../../../src/sim/hierarchy.rs)累加实例含根、节点、信号和存储声明条数，本负载没有存储声明。
 
@@ -31,6 +33,6 @@ python3 -m experiments.r6c.edits.capacity --json target/r6c-capacity.json
 | 24,407 | 23,431 | 1,048,535 | 61 | 138,608 |
 | 24,408 | 23,432 | 1,048,579 | E_TARGET | 未采样 |
 
-**相邻边界。** 在同一结构中仅把末组 31 路改成 32 路，增加 44 条记录，超过 1,048,576 条上限 3 条。冷进程和常驻 V1 均在 `DmaMatrix.xdl` 第 1 行返回 `E_TARGET`，无仿真轨迹或交付物。回到 24,407 时只重建 `GrantTail` 与顶层。恢复后的 SV 与首次相同，61 拍完整重放与新进程和独立判据一致。
+**相邻边界。** 在同一结构中仅把末组 31 路改成 32 路，增加 44 条记录，超过 1,048,576 条上限 3 条。冷进程和常驻 V1 均在顶层 `DmaMatrix` 第 1 行返回 `E_TARGET`，无仿真轨迹或交付物。回到 24,407 时只重建 `GrantTail` 与顶层。恢复后的 SV 与首次相同，61 拍完整重放与新进程和独立判据一致。
 
 全部七个配置均能单独导出签名、IR、映射、V、SV、字级 RTLIL、直接门级 RTLIL 并完成测试时钟绑定。大配置受限的是解释器展开。当前只跑了解释器的完整功能检查，未在相同实例数下复测 ORC、四路外部仿真、综合、STA、布线或千轮常驻编辑。该边界只适用于本版本的这组电路层次。

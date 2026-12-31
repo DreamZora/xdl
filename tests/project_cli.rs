@@ -3,13 +3,13 @@ use std::fs;
 use std::io::Write;
 use std::process::{Command, Output, Stdio};
 
-const TOP: &str = "examples/hierarchy/Pair.xdl";
-const LANE: &str = "examples/hierarchy/Lane.xdl";
-const LEAF: &str = "examples/counter/next.xdl";
+const TOP: &str = "examples/hierarchy/Pair.xum";
+const LANE: &str = "examples/hierarchy/Lane.xum";
+const LEAF: &str = "examples/counter/next.xum";
 const PAIR: &[&str] = &[TOP, "--lib", LANE, "--lib", LEAF];
 
 fn command(args: &[&str]) -> Command {
-    let mut cmd = Command::new(env!("CARGO_BIN_EXE_xdl"));
+    let mut cmd = Command::new(env!("CARGO_BIN_EXE_xumi"));
     cmd.env_clear().args(args);
     cmd
 }
@@ -92,13 +92,13 @@ fn session_replaces_overrides_and_reports_the_clean_error() {
     assert_eq!(rows[0]["top"], "Pair");
     assert_eq!(rows[0]["rebuilt"].as_array().unwrap().len(), 5);
     assert_eq!(rows[1], json!({"ok":false,"error":cold}));
-    assert_eq!(rows[2]["ir"]["format"], "xdl-project-v1");
+    assert_eq!(rows[2]["ir"]["format"], "xumi-project-v1");
     assert_eq!(rows[2]["reused"].as_array().unwrap().len(), 5);
     assert_eq!(rows[3]["signature"]["parameters"]["W"], 16);
     assert_eq!(rows[3]["rebuilt"].as_array().unwrap().len(), 3);
     assert_eq!(rows[4]["signature"]["parameters"]["W"], 8);
-    assert!(!rows[5]["rtl"].as_str().unwrap().contains("// xdl:"));
-    assert!(rows[6]["sv"].as_str().unwrap().contains("// xdl:"));
+    assert!(!rows[5]["rtl"].as_str().unwrap().contains("// xumi:"));
+    assert!(rows[6]["sv"].as_str().unwrap().contains("// xumi:"));
 }
 
 #[test]
@@ -148,9 +148,9 @@ fn invalid_requests_do_not_poison_a_session() {
 #[test]
 fn single_file_session_preserves_flat_ir_and_checks_the_board() {
     let args = &[
-        "examples/blink/next.xdl",
+        "examples/blink/next.xum",
         "--timing",
-        "examples/timing/board50.xdlt",
+        "examples/timing/board50.xumt",
     ];
     let rows = exchange(
         args,
@@ -160,7 +160,7 @@ fn single_file_session_preserves_flat_ir_and_checks_the_board() {
 {"emit":"signature"}"#,
         0,
     );
-    assert_eq!(rows[0]["ir"]["format"], "xdl-ir-v1");
+    assert_eq!(rows[0]["ir"]["format"], "xumi-ir-v1");
     assert_eq!(rows[1]["timing"]["clocks"][0]["period_ns"], "20");
     let out = command(args)
         .args(["--emit", "signature"])
@@ -208,9 +208,9 @@ fn simulations_follow_independent_instance_enables() {
 
 #[test]
 fn output_cannot_overwrite_a_library() {
-    let dir = std::env::temp_dir().join(format!("xdl-project-cli-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("xumi-project-cli-{}", std::process::id()));
     fs::create_dir(&dir).unwrap();
-    let lane = dir.join("lane.xdl");
+    let lane = dir.join("lane.xum");
     fs::copy(LANE, &lane).unwrap();
     let err = command(&[TOP, "--lib", LEAF, "--lib"])
         .arg(&lane)
@@ -226,7 +226,7 @@ fn output_cannot_overwrite_a_library() {
 #[cfg(feature = "static-generate")]
 #[test]
 fn configuration_values_preserve_their_kind_in_cli_and_session() {
-    let design = ["experiments/stage158params/count.xdl"];
+    let design = ["experiments/stage158params/count.xum"];
     let rows = exchange(
         &design,
         &["--session"],

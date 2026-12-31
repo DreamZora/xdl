@@ -16,7 +16,7 @@ def emit(name, ram, edge, trigger, reset, expression, *, mark, target="sv"):
     # only a registered read result. A single-bit word is still a vector.
     r, w = ram.read, ram.write
     array, result = sv_id(name), sv_id(r.name)
-    prefix = f"xdl${name}$ram$"
+    prefix = f"xumi${name}$ram$"
     ra, wa, data, mask, we, word = (prefix + field for field in
                                    ("ra", "wa", "data", "mask", "we", "word"))
     width, depth = ram.width, ram.depth

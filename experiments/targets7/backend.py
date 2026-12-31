@@ -40,12 +40,12 @@ def tools(compiler, libs):
                 or cfg["speed"] != name[:2].upper() or prim["mapping"] != "synth_ice40"):
             raise ValueError(f"invalid device {name}")
         model = Path(shutil.which("yosys")).resolve().parents[1]/"share/yosys"/prim["simulation"]
-        share = Path(os.environ.get("XDL_ICE_ROOT", "/usr")).resolve()/"share"
+        share = Path(os.environ.get("XUMI_ICE_ROOT", "/usr")).resolve()/"share"
         if (sha(share/"nextpnr"/cfg["chipdb"]) != cfg["chipdb_sha256"]
                 or sha(model) != prim["simulation_sha256"]):
             raise ValueError(f"different model or chipdb for {name}")
     locks = {k: v.lock() for k, v in devices.items()}
-    return model, lib, dict(versions=versions, tools=dict(hashes, xdl=sha(compiler)),
+    return model, lib, dict(versions=versions, tools=dict(hashes, xumi=sha(compiler)),
                             libraries={k: sha(v) for k, v in lib.items()}, asic=ASIC.lock(), fpga=locks)
 
 
@@ -101,8 +101,8 @@ def pnr(work, device, mapped, period, routed):
             flow["router"], "--seed", str(flow["seed"]), "--freq", str(1000//period),
             "--sdf", "paths.sdf", "--report", "report.json", "--detailed-timing-report",
             "--write", "top.json", *([] if routed else ["--no-route"])]
-    if os.environ.get("XDL_ICE_ROOT"):
-        share = Path(os.environ["XDL_ICE_ROOT"]).resolve()/"share"
+    if os.environ.get("XUMI_ICE_ROOT"):
+        share = Path(os.environ["XUMI_ICE_ROOT"]).resolve()/"share"
         args = ["bwrap", "--ro-bind", "/", "/", "--bind", work, work,
                 "--ro-bind", share, "/usr/share", *args]
     p = subprocess.run(args, cwd=work, timeout=60, text=True, stdout=subprocess.PIPE,

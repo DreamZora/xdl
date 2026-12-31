@@ -2,7 +2,7 @@
 
 ## 实现前冻结的判据
 
-依据[时序设计](timing.md#进一步的约束能力)和[第十阶段](stage-10.md)，对同一份 [Stage](../examples/async_hierarchy/Stage.xdl) 分别从 Rust 的 Verilog 与字级 RTLIL 出发。工程层使用 Yosys 将两个共享使能的寄存器映射到同一只集成门控单元和两个异步清零触发器。门控是目标映射选择，不增加 XDL 语法。核对实际时钟、使能、复位、位序和状态节点连接。正常使能变化限时钟低电平，另测停钟期间异步断言与释放。这一等价性假设不能替代物理时序检查。
+依据[时序设计](timing.md#进一步的约束能力)和[第十阶段](stage-10.md)，对同一份 [Stage](../examples/async_hierarchy/Stage.xum) 分别从 Rust 的 Verilog 与字级 RTLIL 出发。工程层使用 Yosys 将两个共享使能的寄存器映射到同一只集成门控单元和两个异步清零触发器。门控是目标映射选择，不增加 Xumi 语法。核对实际时钟、使能、复位、位序和状态节点连接。正常使能变化限时钟低电平，另测停钟期间异步断言与释放。这一等价性假设不能替代物理时序检查。
 
 - 使用[固定的 SG13G2 库](../experiments/sta_probe/ihp/README.md)，典型角映射，快、典型、慢各跑独立 OpenSTA 进程。主钟周期和波形、使能及数据 I/O 预算来自同一源码快照的 Timing IR。复位是异步控制端口，工程层另行明确给出释放的最早和最晚时间。按 L2、理想时钟分析，不含布局布线、寄生、复位树、亚稳态和完整设计签核。
 - 从两个状态位各自要求低有效异步清零释放的恢复和移除检查。门控使能的上升和下降变化分别要求相对采样沿的建立、保持检查。每只触发器与门控单元的时钟输入各要求高低脉宽。每角共 4 + 4 + 6 个检查义务。按实际引脚逐一判定。复位断言本身的脉宽单独列为未验证，不能用时钟脉宽代替。
@@ -21,8 +21,8 @@
 | 高电平 0.25 ns | 3 | −0.514818 | −0.521552 | −0.531623 |
 | 低电平 0.25 ns | 3 | −1.000051 | −1.000042 | −1.000036 |
 
-- [源文件](../examples/async_hierarchy/Stage.xdl)第 2 行的 `enable` 通过第 8 行的保持逻辑映射到 `g1/GATE`。第 7 行的 `held[0]`、`held[1]` 分别绑定到 `g2`、`g3`，按 D/Q 位序和完整连接核对。第 2 行的 `clear_n` 在两个 `RESET_B` 上都要检查上升释放。门控和触发器的时钟引脚是各自的 `CLK`。Icarus 对源 Verilog 和两路映射模型各核对同一组 11 个采样点，模型只用于功能抽查。
-- [工程约束](../experiments/constraints/controls/board.xdlt)给出使能预算。异步复位直接作为 XDL 普通输入声明预算会触发 `E_TIMING_TARGET`，实验另在工程 SDC 中指定释放时间。两者基准都为相对主钟上升沿最早 2 ns、最晚 3 ns，单独改成 −1 ns 与 11 ns 后，对应移除或保持裕量减 3 ns，恢复或建立裕量减 8 ns。时钟下降沿从 5 ns 提前或推迟 4.75 ns 后，两个电平的裕量向相反方向各移动 4.75 ns。所有未选检查保持原值，差值容差 0.000005 ns。
+- [源文件](../examples/async_hierarchy/Stage.xum)第 2 行的 `enable` 通过第 8 行的保持逻辑映射到 `g1/GATE`。第 7 行的 `held[0]`、`held[1]` 分别绑定到 `g2`、`g3`，按 D/Q 位序和完整连接核对。第 2 行的 `clear_n` 在两个 `RESET_B` 上都要检查上升释放。门控和触发器的时钟引脚是各自的 `CLK`。Icarus 对源 Verilog 和两路映射模型各核对同一组 11 个采样点，模型只用于功能抽查。
+- [工程约束](../experiments/constraints/controls/board.xumt)给出使能预算。异步复位直接作为 Xumi 普通输入声明预算会触发 `E_TIMING_TARGET`，实验另在工程 SDC 中指定释放时间。两者基准都为相对主钟上升沿最早 2 ns、最晚 3 ns，单独改成 −1 ns 与 11 ns 后，对应移除或保持裕量减 3 ns，恢复或建立裕量减 8 ns。时钟下降沿从 5 ns 提前或推迟 4.75 ns 后，两个电平的裕量向相反方向各移动 4.75 ns。所有未选检查保持原值，差值容差 0.000005 ns。
 - 显式指定工程最小高电平 0.75 ns、低电平 1.25 ns，分别核对每个实际引脚的要求值、测得宽度、裕量和符号。输入及主钟过渡时间 0.1 ns，输出负载 0.02 pF。这里的最小脉宽是独立的工程要求，**库中时钟脉宽表是否参与计算仍未核实**。不能据此宣称满足器件最小脉宽。
 
 ## 必须保留的反例
@@ -43,7 +43,7 @@
 ```sh
 python3 -m unittest experiments.constraints.controls.test_controls
 cargo build --locked --release
-python3 -m experiments.constraints.controls --compiler target/release/xdl --libs "$IHP_LIBS" --compare
+python3 -m experiments.constraints.controls --compiler target/release/xumi --libs "$IHP_LIBS" --compare
 ```
 
 每次运行在 `target/timing-controls/` 新建独立目录，保留编译器摘要、板级约束、映射输入、网表、场景脚本、逐角日志和结果。要额外保留一份报告，可用 `--record target/controls.json` 替换 `--compare`，目标文件必须不存在。若工具升级使负例生效，需要先重新审查判据。

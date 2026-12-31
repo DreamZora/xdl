@@ -6,7 +6,9 @@ from pathlib import Path
 
 from .reference import INPUTS, OUTPUTS, replay, stimulus
 
-HERE = Path(__file__).parent
+from experiments.holdout import original
+
+HERE = original(Path(__file__).resolve().parent)
 
 
 def encode(x):

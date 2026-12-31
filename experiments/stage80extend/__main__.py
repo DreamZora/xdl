@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from xdl_tools.project import build
+from xumi_tools.project import build
 from ..stage80narrow.locks import FILES, install, stale
 from . import CASES, HERE, ROOT, SOURCE, apps, call, digest, fingerprint, require, unit, window
 

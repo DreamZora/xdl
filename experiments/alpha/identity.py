@@ -1,8 +1,10 @@
 """Resolve canonical release names from one committed Cargo manifest and lock."""
 from dataclasses import dataclass
 import re
+import subprocess
 import tomllib
 
+from experiments.release_bom import LAST_XDL
 from experiments.stage18.source import cargo, contents, revision
 from experiments.stage72 import require
 from .addon import name_at
@@ -18,11 +20,16 @@ class Release:
     version: str
     tag: str
     channel: str
+    compiler: str
     addon: str | None = None
 
     @property
+    def source_suffix(self):
+        return ".xdl" if self.compiler == "xdl" else ".xum"
+
+    @property
     def kit(self):
-        return f"xdl-{self.tag[1:]}-linux-x86_64.tar.gz"
+        return f"{self.compiler}-{self.tag[1:]}-linux-x86_64.tar.gz"
 
     @property
     def materials(self):
@@ -43,21 +50,27 @@ class Release:
 
 def from_cargo(commit, package, locked, *, addon=None):
     version = package["version"]
-    require(package["name"] == "xdl", "Cargo.toml must name the xdl package")
-    versions = [row["version"] for row in locked if row["name"] == "xdl"]
-    require(versions == [version], f"Cargo.toml xdl {version} disagrees with Cargo.lock: {versions}")
+    compiler = package["name"]
+    if compiler == "xdl":
+        legacy = subprocess.run(["git", "--no-replace-objects", "merge-base", "--is-ancestor", commit, LAST_XDL])
+        require(legacy.returncode == 0, "XDL release needs its original pre-rename revision and full history")
+    else:
+        require(compiler == "xumi", "Cargo.toml must name the xumi package")
+    versions = [row["version"] for row in locked if row["name"] == compiler]
+    require(versions == [version], f"Cargo.toml {compiler} {version} disagrees with Cargo.lock: {versions}")
     match = VERSION.fullmatch(version)
     require(match, f"unsupported release version {version!r}: use X.Y.Z or X.Y.Z-(alpha|beta|rc).N")
     base, channel, number = match.groups()
     suffix = SUFFIX[channel] + number if channel else ""
-    return Release(commit, version, f"v{base}{suffix}", channel or "stable", addon)
+    return Release(commit, version, f"v{base}{suffix}", channel or "stable", compiler, addon)
 
 
 def resolve(ref, expected_tag=None):
     commit = revision(ref)
     locked = tomllib.loads(contents(commit, "Cargo.lock").decode())
-    release = from_cargo(commit, cargo(commit)["package"], locked["package"], addon=name_at(commit))
+    package = cargo(commit)["package"]
+    release = from_cargo(commit, package, locked["package"], addon=name_at(commit, package["name"]))
     if expected_tag is not None:
         require(expected_tag == release.tag,
-                f"expected tag {release.tag} for xdl {release.version}, got {expected_tag!r}")
+                f"expected tag {release.tag} for {release.compiler} {release.version}, got {expected_tag!r}")
     return release

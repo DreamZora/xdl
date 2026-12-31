@@ -25,7 +25,7 @@ def storage(raw, case, grouped, target):
             name = case.domains[case.clocks.index(clock)]
             require(pins[pin] == top["ports"][clock]["bits"]
                     and pins["rst_n"] == top["ports"]["rst_n"]["bits"]
-                    and pins[f"xdl${domain}$reset"] == top["netnames"][f"xdl${name}$release"]["bits"][1:],
+                    and pins[f"xumi${domain}$reset"] == top["netnames"][f"xumi${name}$release"]["bits"][1:],
                     f"wrong parent release binding at {site}.{domain}")
     fifo = raw[graph[case.name][case.channels[0]]] if grouped else top
     clock = fifo["ports"]["clk_src" if grouped else case.clocks[0]]["bits"]
@@ -55,17 +55,17 @@ def mapped(module, c, grouped):
         cell = flip[q]
         pins = cell["connections"]
         domain = c.domains[c.clocks.index(clock)]
-        expected = "rst_n" if release else f"xdl${domain}$reset"
+        expected = "rst_n" if release else f"xumi${domain}$reset"
         require(cell["type"] == ("$_DFF_PN1_" if release else "$_DFF_PP0_")
                 and pins["C"] == bits(clock) and pins["D"] == [d] and pins["R"] == bits(expected),
                 f"{c.name}: invalid synchronizer wiring at Q={q}")
         seen.add(q)
 
     for name, clock in zip(c.domains, c.clocks, strict=True):
-        a, b = bits(f"xdl${name}$release")
+        a, b = bits(f"xumi${name}$release")
         check(a, "0", clock, True)
         check(b, a, clock, True)
-        require(bits(f"xdl${name}$reset") == [b], "release chain")
+        require(bits(f"xumi${name}$reset") == [b], "release chain")
     startup = {}
     for index, site in enumerate(c.channels):
         prefix, link = (site+".", "link") if grouped else ("", site)
@@ -82,7 +82,7 @@ def mapped(module, c, grouped):
             names.update(ack_sync=("src", "ack"), req_sync=("dst", "req"))
         for label, (domain, peer) in names.items():
             clk = controls(c)[site][domain][1]
-            first = bits(f"{prefix}xdl${link}${label}$meta")
+            first = bits(f"{prefix}xumi${link}${label}$meta")
             last = bits(f"{prefix}{link}${label}")
             inputs = bits(f"{prefix}{link}${peer}")
             require(len(first) == (c.depth.bit_length() if "gray" in label else 1), "sync width")

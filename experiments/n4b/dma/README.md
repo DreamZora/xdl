@@ -2,7 +2,7 @@
 
 ## 验证预登记
 
-沿用 [N4a 片内引擎](../../n4a/engine/README.md)、[R6c 单笔传输](../../r6c/contract.md)和 [DmaPlan](../../../examples/dma/DmaPlan.xdl)。32 位小端 INCR，每次一个 ID 0 突发，最多四拍。只接受整块基址 0x80004000 或 0x80004800。非法基址同步报错，全程无总线请求。忙时忽略新命令，结果和中断保持至 ack，复位取消在途项。
+沿用 [N4a 片内引擎](../../n4a/engine/README.md)、[R6c 单笔传输](../../r6c/contract.md)和 [DmaPlan](../../../examples/dma/DmaPlan.xum)。32 位小端 INCR，每次一个 ID 0 突发，最多四拍。只接受整块基址 0x80004000 或 0x80004800。非法基址同步报错，全程无总线请求。忙时忽略新命令，结果和中断保持至 ack，复位取消在途项。
 
 1. 读两段原始输入。相对偏移 0x40 的图像 189 字节，0x100 的权重 135 字节。分别 12、9 个突发。最后一次成功读后的下一拍清空并启动计算。读错排空当前突发，不能发起计算。
 2. 片内计算独立对照每任务 486 项输入及 175 项结果的地址和值。全部写入片内存储后，先回写 0x200 的 700 字节累加和，再回写 0x500 的 175 个量化字节。分别 44、11 个突发。末字低三字节有效，保护字节保持。
@@ -11,7 +11,7 @@
 
 ## 实现与独立检查
 
-[ConvDma](../../../examples/n4b/ConvDma.xdl) 锁存单个任务基址，按图像、权重、计算、累加和、量化结果的顺序工作。每段只访问当前基址所在 2 KiB 槽。复用 DmaPlan 的两端边界计算时，第二个地址输入采用另一槽的相同偏移。所有有效段都落在槽内，因此另一个边界不会缩短任何合法突发。该输入不产生第二笔总线请求。任务合法性由两个固定基址判定。
+[ConvDma](../../../examples/n4b/ConvDma.xum) 锁存单个任务基址，按图像、权重、计算、累加和、量化结果的顺序工作。每段只访问当前基址所在 2 KiB 槽。复用 DmaPlan 的两端边界计算时，第二个地址输入采用另一槽的相同偏移。所有有效段都落在槽内，因此另一个边界不会缩短任何合法突发。该输入不产生第二笔总线请求。任务合法性由两个固定基址判定。
 
 - 读应答按计划拍数接收，RID、RLAST 或 RRESP 错误使该笔读作废，但已经接受的整字可能已经写入引擎。重试会完整重装两段数据。最后一个 R 成功后下一沿 clear。clear 后第 2,161 沿保存最后一个结果，第 2,163 沿可接受第一笔 AW 和第一个 W。输入与回写的调试引脚沿用 N4a。
 - 每个累加结果占一拍。量化结果按升序每四项合成一个字，尾字高字节置零，WSTRB=7。AW 在打包期间即可独立被接受。W 受阻时保持字节、索引及 LAST，收齐 WLAST 和 AW 后才拉高 BREADY。失败 B 保留端点已经写入的内容。
@@ -54,7 +54,7 @@
 
 ```sh
 python3 -m unittest discover -s experiments/n4b/dma -t .
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 python3 -m experiments.n4b.dma --quick
 python3 -m experiments.n4b.dma.faults --json target/n4b-dma-faults.json
 diff -u experiments/n4b/dma/faults.json target/n4b-dma-faults.json

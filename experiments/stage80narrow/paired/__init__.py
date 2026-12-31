@@ -2,7 +2,7 @@
 from hashlib import sha256
 from pathlib import Path
 
-from xdl_tools.coverage import require
+from xumi_tools.coverage import require
 from ...narrow_fix import CURRENT
 from ...stage5.runner import edit
 from ...stage6a.oracle import vectors_text
@@ -12,7 +12,9 @@ from ...stage13.replay import simulate
 from ...stage22.hardware import FORMATS, replay
 from ..hold.oracle import trace
 
-HERE = Path(__file__).resolve().parent
+from experiments.holdout import original
+
+HERE = original(Path(__file__).resolve().parents[1]) / "paired"
 EXTRA = [sign*value for sign in (-1, 1) for value in
          (256, 257, 380, 381, 382, 383, 384, 385, 509, 510, 511, 512, 1024, 2047, 2048, 4064, 4094, 4095)]
 

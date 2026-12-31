@@ -3,7 +3,7 @@ from contextlib import contextmanager
 import json
 from shutil import copyfile
 
-from xdl_tools.project import build, ProjectError
+from xumi_tools.project import build, ProjectError
 from .fixtures import IMAGE, IMAGES, require
 from .projects import UNITS, check_lock, check_traces, states
 

@@ -85,8 +85,8 @@ impl Writer<'_> {
             if releases.contains(key) {
                 // Both stages assert immediately. Shift zero in on release.
                 let at = domain.at;
-                let chain = Sig::named(&format!("xdl${key}$release"), 2);
-                let reset = Sig::named(&format!("xdl${key}$reset"), 1);
+                let chain = Sig::named(&format!("xumi${key}$release"), 2);
+                let reset = Sig::named(&format!("xumi${key}$reset"), 1);
                 self.internal_wire(&chain, at, true);
                 self.internal_wire(&reset, at, false);
                 if self.gates {
@@ -112,7 +112,7 @@ impl Writer<'_> {
             }
             if domain.mode == ResetMode::AsyncSync {
                 clk.raw_reset = Some((clk.reset.expect("async_sync reset"), clk.high));
-                clk.reset = Some(name(&format!("xdl${key}$reset")));
+                clk.reset = Some(name(&format!("xumi${key}$reset")));
                 clk.high = true;
             }
             clocks.insert(key.clone(), clk);
@@ -199,7 +199,7 @@ impl Writer<'_> {
                     self.flop(s.at, clock(), &q, &nodes[*next], init);
                 }
                 Role::SyncLevel { source, source_at } => {
-                    let first = Sig::named(&format!("xdl${}$meta", s.name), q.width);
+                    let first = Sig::named(&format!("xumi${}$meta", s.name), q.width);
                     self.internal_wire(&first, s.at, true);
                     self.flop(
                         *source_at,

@@ -10,7 +10,7 @@ from ..edit.check import simulate
 from .oracle import FAULTS, faulty, vectors
 
 HERE = Path(__file__).resolve().parent
-SOURCE = "orientation.xdl"
+SOURCE = "orientation.xum"
 INPUTS = dict(ax=3, ay=3, bx=2, by=2)
 OUTPUTS = dict(xy=5, yx=5, ccw=1, cw=1)
 
@@ -89,7 +89,7 @@ def grade(work, exe, style, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--baseline", type=Path, default="target/stage94/xdl/target/release/xdl")
+    parser.add_argument("--baseline", type=Path, default="target/stage94/xumi/target/release/xdl")
     parser.add_argument("--compiler", type=Path, default="target/stage95signed/probe/target/release/xdl")
     parser.add_argument("--print", action="store_true", help="print fresh results instead of comparing")
     args = parser.parse_args()

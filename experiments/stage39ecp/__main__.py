@@ -18,7 +18,7 @@ def report(base, model):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
+    parser.add_argument("--compiler", type=Path, default=Path("target/release/xumi"))
     parser.add_argument("--rtl", type=Path, required=True)
     parser.add_argument("--word", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=4)

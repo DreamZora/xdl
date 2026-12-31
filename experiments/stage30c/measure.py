@@ -1,14 +1,14 @@
-"""Separate XDL snapshot, generic measurement, Liberty mapping and full OpenSTA queries."""
+"""Separate Xumi snapshot, generic measurement, Liberty mapping and full OpenSTA queries."""
 
 import json
 import re
 import shutil
 import subprocess
 
-from xdl_tools.project import digest
-from xdl_tools.resources.synthesis import combinational_depth, mapped_counts
-from xdl_tools.timing import LIBRARIES, REGISTER, TYPICAL, mapping, opensta, require
-from xdl_tools.timing.constraints import lower
+from xumi_tools.project import digest
+from xumi_tools.resources.synthesis import combinational_depth, mapped_counts
+from xumi_tools.timing import LIBRARIES, REGISTER, TYPICAL, mapping, opensta, require
+from xumi_tools.timing.constraints import lower
 from . import HERE, oracle, pairs, source, vectors
 
 READ = "read_rtlil design.il\nhierarchy -check -top Probe\n"
@@ -38,10 +38,10 @@ def load(path):
 
 
 def export(work, compiler, name, width, fmt, *, design=None):
-    (work/"XFirstOne.xdl").write_text(source(name, width) if design is None else design)
-    for file in ("Probe.xdl", "probe.xdlt", "bench.sv"):
+    (work/"XFirstOne.xum").write_text(source(name, width) if design is None else design)
+    for file in ("Probe.xum", "probe.xumt", "bench.sv"):
         shutil.copyfile(HERE/file, work/file)
-    cmd = [compiler, "Probe.xdl", "--lib", "XFirstOne.xdl", "-P", f"W={width}", "--timing", "probe.xdlt"]
+    cmd = [compiler, "Probe.xum", "--lib", "XFirstOne.xum", "-P", f"W={width}", "--timing", "probe.xumt"]
     for kind, file in (("netmap", "map.json"), ("ir", "ir.json"), (fmt, "design.il")):
         (work/file).write_text(run(work, *cmd, "--emit", kind))
     meta = load(work/"map.json")
@@ -159,7 +159,7 @@ def measure(work, compiler, models, name, width, fmt, observe, *,
                                                        mapping_script=mapping_script)
     count = replay(work, width)
     inputs = dict(name=name, width=width, fmt=fmt, model=LIBRARIES,
-                  sha256={k: digest(work/k) for k in ("XFirstOne.xdl", "Probe.xdl", "probe.xdlt",
+                  sha256={k: digest(work/k) for k in ("XFirstOne.xum", "Probe.xum", "probe.xumt",
                             "design.il", "design.sdc", "generic.ys", "map.ys", "mapped.v", "vectors.txt", "bench.sv")})
     if abc_constraints is not None:
         inputs["sha256"]["abc.constr"] = digest(work/"abc.constr")

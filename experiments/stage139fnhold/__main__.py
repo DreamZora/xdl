@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 
+from experiments.holdout import submitted
 from experiments.iteration.standalone import isolated_run
 from experiments.stage5.runner import edit
 from experiments.stage78lang import require
@@ -47,7 +48,7 @@ def fault(name, text, reply):
     diag = reply["diagnostic"]
     at = diag["primary"]
     token = text.splitlines()[at["line"]-1][at["column"]-1:at["end_column"]-1]
-    require(at["file"] == "selector.xdl" and diag["instance"] == "selector", diag)
+    require(at["file"] == "selector.xum" and diag["instance"] == "selector", diag)
     want = dict(same_width=("E_TYPE", "spare"), lost_sign=("E_TYPE", "spare_bias"),
                 category=("E_CONSTRAINT", "T"))[name]
     require((diag["code"], token) == want and not reply.get("trace"), diag)
@@ -74,7 +75,7 @@ def inspect(reply, width, flipped):
 
 
 def migrate(work, exe, arm):
-    path = work / "selector.xdl"
+    path = work / "selector.xum"
     text = (HERE / arm / path.name).read_text()
     path.write_text(text)
     req = dict(version=1, top=path.name, libs=[], emit=EMIT, sim="base.jsonl")
@@ -99,7 +100,7 @@ def migrate(work, exe, arm):
     require(first["ok"] and not repeat["rebuilt"] and repeat["plan_reused"], first.get("diagnostic"))
     same(first, repeat)
     inspect(first, 4, False)
-    # Isolate the actual XDL invocation, including a type error and its recovery.
+    # Isolate the actual Xumi invocation, including a type error and its recovery.
     run = isolated_run(work, exe)
     path.write_text(faults["same_width"])
     run(path.name, "--emit", "gates", error="E_TYPE")
@@ -140,12 +141,12 @@ def edits(arm, source, answer):
 
 
 def draft(work, exe, arm):
-    start = HERE / "edit" / ("generic/mailbox.xdl" if arm == "generic" else "mailbox.xdl")
-    folder = HERE / "answers" / arm
+    start = HERE / "edit" / ("generic/mailbox.xum" if arm == "generic" else "mailbox.xum")
+    folder = submitted(HERE / "answers") / arm
     elapsed = int((folder / "end").read_text()) - int((folder / "start").read_text())
     require(0 < elapsed <= 900_000_000_000, elapsed)
-    source, answer = start.read_text(), (folder / "mailbox.xdl").read_text()
-    path = work / "mailbox.xdl"
+    source, answer = start.read_text(), (folder / "mailbox.xum").read_text()
+    path = work / "mailbox.xum"
     path.write_text(source)
     req = dict(version=1, top=path.name, libs=[], emit=EMIT, sim="mailbox.jsonl")
     case = mailbox()

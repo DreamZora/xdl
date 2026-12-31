@@ -15,9 +15,9 @@ from .oracle import rows
 
 def check(compiler, work):
     extension = host(work, PACKAGE, compiler)
-    raw = (HERE/"after/try1.xdl").read_text()
+    raw = (HERE/"after/try1.xum").read_text()
     typed = raw.replace("sample: uint", "sample: sint").replace("slot, sample,", "slot, as_uint(sample),")
-    child = work/"forward.xdl"
+    child = work/"forward.xum"
     child.write_text("module forward(in arg: uint[16], out value: uint[16]) {\n    drive value = arg\n}\n")
     nested = typed.replace("        write entries",
                            "        inst pass = forward(arg = as_uint(sample))\n        write entries")
@@ -26,13 +26,13 @@ def check(compiler, work):
     inputs = rows()
     vectors.write_text("".join(json.dumps(v)+"\n" for v in inputs))
     for kind, text, libs in (("ir", typed, []), ("project", nested, ["--lib", child])):
-        src = work/(kind+".xdl")
+        src = work/(kind+".xum")
         src.write_text(text)
         cmd = [compiler, src, *libs, "--image", IMAGE]
         ir = json.loads(run(ROOT, *cmd, "--emit", "ir"))
-        require(ir["format"] == f"xdl-{kind}-v2", "signed format")
+        require(ir["format"] == f"xumi-{kind}-v2", "signed format")
         if libs:
-            require(ir["definitions"]["forward"]["format"] == "xdl-ir-v1", "expected unsigned leaf")
+            require(ir["definitions"]["forward"]["format"] == "xumi-ir-v1", "expected unsigned leaf")
             ir = ir["definitions"][TOP]
         require(ir["signals"]["sample"]["type"] == "sint[16]", "lost signed input")
         result = json.loads(run(ROOT, *cmd, "--sim", vectors).splitlines()[-1])

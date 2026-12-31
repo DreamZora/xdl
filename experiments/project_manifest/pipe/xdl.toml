@@ -1,7 +1,0 @@
-version = 1
-top = "Pipe"
-source = "../../hierarchy_probe/Pipe.xdl"
-libs = ["../../../examples/fifo2/next.xdl"]
-
-[tests]
-backpressure = "backpressure.jsonl"

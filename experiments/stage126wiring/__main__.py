@@ -16,8 +16,8 @@ from experiments.stage106.ports.__main__ import vectors as routes
 HERE = Path(__file__).parent
 FIXTURE = Path("experiments/stage91/composition/fixture")
 ROOTS = ["--library-root", "blocks", "--library-root", "storage"]
-BINDINGS = ["--library", "demo.pipe=blocks/demo/pipe.xdl",
-            "--library", "parts.regbank=storage/parts/regbank.xdl"]
+BINDINGS = ["--library", "demo.pipe=blocks/demo/pipe.xum",
+            "--library", "parts.regbank=storage/parts/regbank.xum"]
 
 
 def replay(root, compiler, hardware):
@@ -31,7 +31,7 @@ def replay(root, compiler, hardware):
     def legacy(*args, reject=False):
         # Use identical relative paths, compiler and original contracts. No
         # legacy output supplies inputs to the isolated implementation.
-        proc = subprocess.run([sys.executable, "-m", "xdl_tools", "wiring", *args],
+        proc = subprocess.run([sys.executable, "-m", "xumi_tools", "wiring", *args],
                               cwd=root, env={**os.environ, "PYTHONPATH": str(Path.cwd())},
                               timeout=60, capture_output=True)
         if proc.returncode != int(reject) or (reject and proc.stdout):
@@ -57,19 +57,20 @@ def replay(root, compiler, hardware):
         return len(rows)
 
     stage("experiments/stage12d", "video.json", "mcu.json")
-    stage(HISTORY / "examples", "video/VideoEdge.xdl", "window/Window.xdl", "elastic/next.xdl")
-    check(32, "video.json", "VideoEdge.xdl", "--lib", "Window.xdl", "--lib", "next.xdl")
+    for name in ("video/VideoEdge.xdl", "window/Window.xdl", "elastic/next.xdl"):
+        shutil.copyfile(HISTORY / "examples" / name, root / Path(name).with_suffix(".xum").name)
+    check(32, "video.json", "VideoEdge.xum", "--lib", "Window.xum", "--lib", "next.xum")
     layouts = {}
     for name, (group, fields) in WORDS.items():
         args = ("layout", group + ".json", name)
         text = layouts[name] = run("wiring", *args)
         if text != legacy(*args):
-            raise AssertionError(f"{name}: generated XDL changed")
-        (root / (name + ".xdl")).write_bytes(text)
-        result["layout_vectors"][name] = simulate([name + ".xdl"], vectors(fields))
+            raise AssertionError(f"{name}: generated Xumi changed")
+        (root / (name + ".xum")).write_bytes(text)
+        result["layout_vectors"][name] = simulate([name + ".xum"], vectors(fields))
         if hardware:
             with TemporaryDirectory() as work:
-                shutil.copyfile(root / (name + ".xdl"), Path(work) / (name + ".xdl"))
+                shutil.copyfile(root / (name + ".xum"), Path(work) / (name + ".xum"))
                 result.setdefault("synthesized", {})[name] = synthesize(Path(work), compiler, name, fields)
     (root / "overlap.json").write_text('{"layouts":{"X":{"width":3,"fields":[["a",0,2],["b",1,2]]}}}')
     run("wiring", "layout", "overlap.json", "X", error="X/fields/1: b overlap")
@@ -80,17 +81,17 @@ def replay(root, compiler, hardware):
 
     for group in ("blocks", "storage"):
         shutil.copytree(FIXTURE / group, root / group)
-    stage(FIXTURE, "Top.xdl")
+    stage(FIXTURE, "Top.xum")
     stage("experiments/stage92/wiring", "pipeline.json")
-    check(16, "pipeline.json", "Top.xdl", *BINDINGS, "-P", "N=3", "-P", "W=3")
-    stage("experiments/stage106/ports", "pair.json", "pair.xdl")
-    design = ["pair.xdl", *ROOTS]
+    check(16, "pipeline.json", "Top.xum", *BINDINGS, "-P", "N=3", "-P", "W=3")
+    stage("experiments/stage106/ports", "pair.json", "pair.xum")
+    design = ["pair.xum", *ROOTS]
     direct = check(12, "pair.json", *design)
-    run("wiring", "check", "pair.json", "pair.xdl", *ROOTS[:2], error="E_IMPORT")
+    run("wiring", "check", "pair.json", "pair.xum", *ROOTS[:2], error="E_IMPORT")
     cross = {"top": "pair", "links": {"pair": [
         ["right", "x.a"], ["left", "y.a"], ["x.b", "north"], ["y.b", "south"]]}}
     (root / "cross.json").write_text(json.dumps(cross))
-    file = root / "pair.xdl"
+    file = root / "pair.xum"
     original = file.read_text()
     result["pair_cycles"] = {"direct": simulate(design, routes("direct"))}
     for mode, old, new, at in [
@@ -104,7 +105,7 @@ def replay(root, compiler, hardware):
             result["pair_cycles"][mode] = simulate(design, routes(mode))
         args = ("check", contract, *design)
         error = legacy(*args, "--compiler", compiler, reject=True).decode().strip()
-        if not error.startswith("E_WIRING:") or f"expression at pair.xdl:{at}" not in error:
+        if not error.startswith("E_WIRING:") or f"expression at pair.xum:{at}" not in error:
             raise AssertionError(error)
         run("wiring", *args, error=error)
         file.write_text(original)
@@ -112,37 +113,37 @@ def replay(root, compiler, hardware):
             raise AssertionError(mode + ": recovery changed the report")
 
     fresh = Path("experiments/stage93/boundary/fresh")
-    stage(fresh, "inspection.xdl")
+    stage(fresh, "inspection.xum")
     shutil.copytree(fresh / "lib", root / "lib")
     stage("experiments/stage106", "inspection.json")
-    design = ["inspection.xdl", "--library-root", "lib"]
+    design = ["inspection.xum", "--library-root", "lib"]
     before = check(2, "inspection.json", *design)
-    file = root / "inspection.xdl"
+    file = root / "inspection.xum"
     original = file.read_text()
     file.write_text(original.replace("west.ack | ack_all", "east.ack | ack_all"))
     call = ("wiring", "check", "inspection.json", *design)
-    run(*call, error="inspection.xdl:13:31-34: expected inspection.west.ack")
+    run(*call, error="inspection.xum:13:31-34: expected inspection.west.ack")
     file.write_text(original)
     if json.loads(run(*call)) != before:
         raise AssertionError("inspection: failed to recover")
 
     stage(HERE, "queue.json", "readout.json")
-    stage("examples/sampling", "typed/readout.xdl", "typed/pick.xdl", "slot.xdl")
-    readout = ["readout.xdl", "--lib", "pick.xdl", "--lib", "slot.xdl"]
+    stage("examples/sampling", "typed/readout.xum", "typed/pick.xum", "slot.xum")
+    readout = ["readout.xum", "--lib", "pick.xum", "--lib", "slot.xum"]
     base = check(8, "readout.json", *readout)
-    pick = root / "pick.xdl"
+    pick = root / "pick.xum"
     original = pick.read_text()
     pick.write_text(original.replace("Grid[ROWS, COLS]", "Grid[COLS, ROWS]"))
     run("wiring", "check", "readout.json", *readout, error="E_TYPE")
     pick.write_text(original)
     if json.loads(run("wiring", "check", "readout.json", *readout)) != base:
         raise AssertionError("readout: failed to recover")
-    stage("experiments/stage125/public/queue/typed", "queue.xdl", "slot.xdl")
-    check(6, "queue.json", "queue.xdl", "--lib", "slot.xdl")
-    stage("examples/storage", "rom.xdl", "rom.hex")
+    stage("experiments/stage125/public/queue/typed", "queue.xum", "slot.xum")
+    check(6, "queue.json", "queue.xum", "--lib", "slot.xum")
+    stage("examples/storage", "rom.xum", "rom.hex")
     (root / "rom.json").write_text('{"top":"Rom","checks":{"Rom.q":["drive",8,"value"]}}')
-    run("wiring", "check", "rom.json", "rom.xdl", error="E_IMAGE")
-    check(1, "rom.json", "rom.xdl", "--image", "CODE=rom.hex")
+    run("wiring", "check", "rom.json", "rom.xum", error="E_IMAGE")
+    check(1, "rom.json", "rom.xum", "--image", "CODE=rom.hex")
     return result
 
 

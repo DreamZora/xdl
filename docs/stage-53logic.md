@@ -1,4 +1,4 @@
-# 53b　普通 XDL 的一拍全积与进位链
+# 53b　普通 Xumi 的一拍全积与进位链
 
 **UP5K-SG48 上的 8×8 软逻辑可以在一拍内达到 50 MHz，但自由布局结果对种子很敏感。** 固定选定工程的内部 LC 位置后，再用 71～75 五个种子分别布线，四种配置均通过，最小内部建立裕量只有 45 ps。同一批种子自由布局时共 4/20 通过。
 
@@ -6,7 +6,7 @@
 
 ## 两种实现
 
-参考[基 4 Booth 乘法器的编码与部分积组织](https://www.sciencedirect.com/science/article/pii/S0045790624001459)，在普通 XDL 中显式构造四个基 4 数位。第 i 位取 `y[2i-1] + y[2i] − 2·y[2i+1]`，最低组缺位补零。每行选择 0、x、2x，负行通过取反和独立加一实现。无符号输入还需补回 `y[7]·x·256`。两份顶层均支持 `MODE=1` 无符号、`MODE=2` 补码，默认无符号。
+参考[基 4 Booth 乘法器的编码与部分积组织](https://www.sciencedirect.com/science/article/pii/S0045790624001459)，在普通 Xumi 中显式构造四个基 4 数位。第 i 位取 `y[2i-1] + y[2i] − 2·y[2i+1]`，最低组缺位补零。每行选择 0、x、2x，负行通过取反和独立加一实现。无符号输入还需补回 `y[7]·x·256`。两份顶层均支持 `MODE=1` 无符号、`MODE=2` 补码，默认无符号。
 
 - [folded](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage53logic/folded/Product.xdl) 把每行的加一折入最低位。最低位为原幅值的最低位，进位为该位等于零且需要取反，分别置于后续行的 1、3、5、7 位。先压缩 0、1、3 行，再将和与 2、4 行压缩，最后把三行压为两行相加。
 - [explicit](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage53logic/explicit/Product.xdl) 保留取反后的最低位，修正量放在 0、2、4、6 位。先压缩 0、3、4 行，再将移位后的进位与 1、2 行压缩，最后相加三项。
@@ -23,7 +23,7 @@
 | folded | 47.918 / 170 | 48.690 / 157 | 27.908 / 179 | 33.563 / 160 |
 | explicit | 44.897 / 170 | **50.279 / 153** | 24.746 / 176 | 30.160 / 158 |
 
-**原始门级四项都违例。** 上表中的普通 XDL 门网络均未映射出 `SB_CARRY`。参考 [Yosys 的 iCE40 综合流程](https://github.com/YosysHQ/yosys/blob/main/docs/source/getting_started/example_synth.rst)，另做两项加法器结构恢复。用同一编译器生成[通用 16 位回绕加法器](../experiments/stage53logic/Ad.xdl)的门级与字级描述。对原始门级顶层执行 `extract -map gates.il -constports -nodefaultswaps`，只接受恰好匹配两处，再用 `techmap -map rtlil.il` 替换这两处。原门级顶层的摘要与恢复前相同，不重新生成字级乘法顶层。分别用 SAT 核对通用加法、用 `equiv_status -assert` 核对替换前后的整图，随后独立综合和仿真。恢复后的默认布局为无符号 44.715、补码 46.940 MHz，仍需调整布局。
+**原始门级四项都违例。** 上表中的普通 Xumi 门网络均未映射出 `SB_CARRY`。参考 [Yosys 的 iCE40 综合流程](https://github.com/YosysHQ/yosys/blob/main/docs/source/getting_started/example_synth.rst)，另做两项加法器结构恢复。用同一编译器生成[通用 16 位回绕加法器](../experiments/stage53logic/Ad.xum)的门级与字级描述。对原始门级顶层执行 `extract -map gates.il -constports -nodefaultswaps`，只接受恰好匹配两处，再用 `techmap -map rtlil.il` 替换这两处。原门级顶层的摘要与恢复前相同，不重新生成字级乘法顶层。分别用 SAT 核对通用加法、用 `equiv_status -assert` 核对替换前后的整图，随后独立综合和仿真。恢复后的默认布局为无符号 44.715、补码 46.940 MHz，仍需调整布局。
 
 选定结果如下。SA 指 `--placer sa --starttemp` 后的温度参数。种子 41 参与结构与布局选择，表中四项正常退出。
 
@@ -49,7 +49,7 @@
 
 ## 数字回放与复测
 
-[逐拍模型](../experiments/stage53logic/__init__.py)先检验连续复位、满速交付和两处在途单拍复位，然后把全部 65,536 对输入连续送入，末尾再送零读出最后一项。共 65,546 拍，首拍检查沿后，随后每拍同时检查沿前和沿后。四份 XDL 解释执行与十份 Yosys 映射后 Verilog 用 Icarus 12.0 加同版 `ice40/cells_sim.v` 均通过。
+[逐拍模型](../experiments/stage53logic/__init__.py)先检验连续复位、满速交付和两处在途单拍复位，然后把全部 65,536 对输入连续送入，末尾再送零读出最后一项。共 65,546 拍，首拍检查沿后，随后每拍同时检查沿前和沿后。四份 Xumi 解释执行与十份 Yosys 映射后 Verilog 用 Icarus 12.0 加同版 `ice40/cells_sim.v` 均通过。
 
 补充布局组还重放了四份按摘要去重的打包后 Verilog。按[相同模型控制](../experiments/stage53place/replay.py)，`-g2005` 各通过全部 65,546 拍，`-g2012` 均在首拍期望零时观察到 `xxxx`，保留为失败。仿真不包含物理延迟。
 
@@ -57,7 +57,7 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage53logic -t .
-exe="$work/opt/release/xdl"
+exe="$work/opt/release/xumi"
 python3 -m experiments.stage53logic --compiler "$exe"
 python3 -m experiments.stage53logic.fixed --compiler "$exe"
 ```

@@ -16,7 +16,7 @@
 
 ## R5.3　整机与时间敏感反例
 
-[原对照](../experiments/r5/README.md)的第二主端口保持空闲。`1970a30` 提取共用的本地接口、叶端接线和 APB 外设板生成器，保持原工程字节不变。`fc1472b` 将主干替换为 [AhbBridge](../examples/ahb/AhbBridge.xdl) 和 [AhbFabric](../examples/ahb/AhbFabric.xdl.in)。地址译码、等待、写数据相位和错误响应由 AHB 主干处理，移除原仲裁及两个主入口缓冲。原生 BootRom、ScratchRam 和 AxiApb 的叶端仍用原读写通道。核、两块 1 KiB 存储、十个 APB 端点、设备地址头文件、镜像及中断线路不变。
+[原对照](../experiments/r5/README.md)的第二主端口保持空闲。`1970a30` 提取共用的本地接口、叶端接线和 APB 外设板生成器，保持原工程字节不变。`fc1472b` 将主干替换为 [AhbBridge](../examples/ahb/AhbBridge.xum) 和 [AhbFabric](../examples/ahb/AhbFabric.xum.in)。地址译码、等待、写数据相位和错误响应由 AHB 主干处理，移除原仲裁及两个主入口缓冲。原生 BootRom、ScratchRam 和 AxiApb 的叶端仍用原读写通道。核、两块 1 KiB 存储、十个 APB 端点、设备地址头文件、镜像及中断线路不变。
 
 [交互重放](../experiments/r5/paired.py)逐拍从 Rust 解释器读回实际输出，再按本次 APB 交付安排 GPIO 和 RX。另用[独立模型](../experiments/r5/model.py)逐拍对照全部引脚。片上定时器按本地时钟递增，独立检查比较值、MTIP、MSIP、MEIP、领取及完成。用[传输解码器](../experiments/r5/decoder.md)分别恢复主机取数和存储实际写入，再用[提交检查器](../experiments/r5/retirement.py)从程序字节和寄存器值核对取指、分支、写回与访存。仅覆盖两份固件所用指令。最终复位扫描 256 拍，每拍同时比较 ROM 和 RAM 的沿前与沿后值，另查空闲总线及保护区。
 
@@ -49,22 +49,22 @@
 使用 Python 3.10+，默认 release 无需 LLVM。完整固件重建另需 Clang、LLD 和 LLVM 二进制工具。显式 ORC 使用 [LLVM 21 构建](stage-7d3.md)，含存储的整机应收到 `E_TARGET`。硬件回放另需 Linux、GNU time、Icarus 和 Yosys。
 
 ```sh
-cargo build --release --locked --bin xdl
+cargo build --release --locked --bin xumi
 python3 -m unittest discover -s experiments/r5 -t .
 python3 -m experiments.r5.bridge --quick
 python3 -m experiments.r5.targets --quick
 python3 -m experiments.r5.router
 python3 -m experiments.r5.paired --quick
 python3 -m experiments.r5.edits --json target/r5-edits.json
-python3 -m experiments.r5.hardware --check --compiler target/release/xdl
+python3 -m experiments.r5.hardware --check --compiler target/release/xumi
 ```
 
 [主机](../experiments/r5/bridge/README.md#复测)和[双目标](../experiments/r5/targets/README.md#复测)全量另跑 ORC、综合和注错。整机完整执行如下。`--check` 只复核归档和可选导出，重新综合使用最后一行。
 
 ```sh
-cargo build --release --locked --bin xdl --features llvm-orc --target-dir target/8b-orc
-python3 -m experiments.r5.paired --orc target/8b-orc/release/xdl --json target/r5-paired.json
+cargo build --release --locked --bin xumi --features llvm-orc --target-dir target/8b-orc
+python3 -m experiments.r5.paired --orc target/8b-orc/release/xumi --json target/r5-paired.json
 python3 -m experiments.r5.hardware --jobs 4 --json target/r5-hw.json
 ```
 
-要查看生成的完整 XDL 工程，执行 `python3 -m experiments.r5.system irq target/r5-irq`，指定一个空目录。命令会打印进入该目录和重放向量的命令，需将 `target/release` 的绝对路径加入 PATH。换用 `poll` 可看轮询程序，加 `--fast` 选择直通。无需改编译器或语言语义。
+要查看生成的完整 Xumi 工程，执行 `python3 -m experiments.r5.system irq target/r5-irq`，指定一个空目录。命令会打印进入该目录和重放向量的命令，需将 `target/release` 的绝对路径加入 PATH。换用 `poll` 可看轮询程序，加 `--fast` 选择直通。无需改编译器或语言语义。

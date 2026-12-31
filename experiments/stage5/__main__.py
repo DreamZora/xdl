@@ -1,4 +1,4 @@
-"""Validate the selected external XDL compiler without falling back to the reference."""
+"""Validate the selected external Xumi compiler without falling back to the reference."""
 
 import argparse
 from hashlib import sha256

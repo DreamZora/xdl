@@ -163,7 +163,7 @@ def timed(binary, case, engine, work, prepared):
     """Start a new toolchain. Do not feed the long replay until warmup passes."""
     inputs, expected = prepared
     warm, replay = inputs["bits" if engine == "rtl" else "jsonl"]
-    cmd = [binary, work / "input.xdl"]
+    cmd = [binary, work / "input.xum"]
     for name, value in case.params.items():
         cmd.extend(["-P", f"{name}={value}"])
     rss = work / "rss"
@@ -225,7 +225,7 @@ def measure(binary, rounds, repeats):
                     with TemporaryDirectory() as tmp:
                         work = Path(tmp)
                         (work / "tb.sv").write_text(bench(case))
-                        src = work / "input.xdl"
+                        src = work / "input.xum"
                         src.write_text(original)
                         first, reuse, peak = timed(binary, case, engine, work, prepared)
                         src.write_text(changed)

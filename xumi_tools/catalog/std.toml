@@ -1,0 +1,28 @@
+# The same opt-in mapping format is available for any collection of Xumi libraries.
+[libraries]
+"std.bits" = "../../stdlib/std/bits.xum"
+"std.coding" = "../../stdlib/std/coding.xum"
+"std.flow" = "../../stdlib/std/flow.xum"
+"std.memory" = "../../stdlib/std/memory.xum"
+"std.numeric" = "../../stdlib/std/numeric.xum"
+"std.queues" = "../../stdlib/std/queues.xum"
+"std.stream" = "../../stdlib/std/stream.xum"
+
+# Example payloads for signature checks only, not module defaults.
+[samples]
+"std.stream.arbitrate" = { T = "uint[8]" }
+"std.stream.broadcast" = { T = "uint[8]" }
+"std.stream.crossing" = { T = "uint[8]" }
+"std.stream.cut" = { T = "uint[8]" }
+"std.stream.fifo" = { T = "uint[8]" }
+"std.stream.gather" = { T = "uint[8]" }
+"std.stream.group_arbiter" = { T = "uint[8]" }
+"std.stream.join_many" = { T = "uint[8]" }
+"std.stream.merge" = { T = "uint[8]" }
+"std.stream.pipeline" = { T = "uint[8]" }
+"std.stream.ram_fifo" = { T = "uint[8]" }
+"std.stream.reorder" = { T = "uint[8]" }
+"std.stream.repack" = { T = "uint[8]" }
+"std.stream.route" = { T = "uint[8]" }
+"std.stream.scatter" = { T = "uint[8]" }
+"std.stream.slot" = { T = "uint[8]" }

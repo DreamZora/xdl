@@ -16,11 +16,11 @@ def replay(exe, draft, orc):
     src = HERE / "press"
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        top = (src / "press.xdl").read_text().splitlines(keepends=True)
+        top = (src / "press.xum").read_text().splitlines(keepends=True)
         top[8] = draft["right"]
-        (work / "press.xdl").write_text("".join(top))
-        (work / "press_lane.xdl").write_text(draft["lane"])
-        command = [exe, "press.xdl", "--lib", "press_lane.xdl", "--lib", src / "sample_delay.xdl",
+        (work / "press.xum").write_text("".join(top))
+        (work / "press_lane.xum").write_text(draft["lane"])
+        command = [exe, "press.xum", "--lib", "press_lane.xum", "--lib", src / "sample_delay.xum",
                    "--sim", src / "public.jsonl"]
         result = subprocess.run(command, cwd=work, capture_output=True, text=True, timeout=30)
         if result.returncode:

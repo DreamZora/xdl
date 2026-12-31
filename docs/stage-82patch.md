@@ -8,8 +8,8 @@
 
 | 修订 | 结果 |
 | --- | --- |
-| `75931dd7` 初稿 | `PatchTop.xdl:16:49` 报 `E_NAME`，使用了保留字 `accept` |
-| `5b050c29` 改名 | 改为 `rd_fire` 后，`PatchFlow.xdl:12:22` 报 `E_RESET`，声明为域复位的信号又用于输出屏蔽。诊断经 `PatchTop.flow` 定位到顶层第 9 行的实例 |
+| `75931dd7` 初稿 | `PatchTop.xum:16:49` 报 `E_NAME`，使用了保留字 `accept` |
+| `5b050c29` 改名 | 改为 `rd_fire` 后，`PatchFlow.xum:12:22` 报 `E_RESET`，声明为域复位的信号又用于输出屏蔽。诊断经 `PatchTop.flow` 定位到顶层第 9 行的实例 |
 | `d777b9ee` 第二次修复 | 声明 `reset none`，用普通输入 `rst` 实现即时输出屏蔽及同步清空有效位。三文件共 70 行 |
 | `832d8618` 首次修改 | 同址时可选择转发掩码合并后的值，将选择结果和应答一起锁存。三文件增 26 行、删 10 行，共 86 行 |
 
@@ -58,7 +58,7 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage82patch -t .
-exe=target/release/xdl
+exe=target/release/xumi
 jit=target/deliver/rc/jit/release/xdl
 work=$(mktemp -d)
 python3 -m experiments.stage82patch.check --compiler "$exe" --orc "$jit" \
@@ -67,7 +67,7 @@ python3 -m experiments.stage82patch.check --compiler "$exe" --orc "$jit" \
     --faults --compare --out "$work/full"
 ```
 
-单独检查初作不读取修改版文件。完整比较只剔除两份 XDL 程序身份、进程耗时和峰值 RSS，各程序的实际摘要仍须在新报告中单独核对。离线测试从独立预期复算显式已知位事件、硬件文本和故障输出的摘要，不调用编译器。
+单独检查初作不读取修改版文件。完整比较只剔除两份 Xumi 程序身份、进程耗时和峰值 RSS，各程序的实际摘要仍须在新报告中单独核对。离线测试从独立预期复算显式已知位事件、硬件文本和故障输出的摘要，不调用编译器。
 
 复现作者遇到的两次拒绝需完整 Git 历史。沿用上面的 `work` 和 `exe`，从仓库根另执行以下命令。
 

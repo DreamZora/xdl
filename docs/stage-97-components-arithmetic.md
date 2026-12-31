@@ -1,25 +1,25 @@
 # 第 97 阶段　算术与位段组件怎样选
 
-**全积和普通移位优先用原生表达式。** 需要同时输出进位、借位、溢出和两种饱和结果时，显式导入 [trial.math](../experiments/stage97/components/lib/trial/math.xdl) 在行地址例中省下了逻辑。试用 `rotate`、`window` 已保留部分未知距离下仍可确定的有效位。要在 128 位上运行 ORC，优先看[等宽中间量示例](../experiments/stage97/components/arithmetic/narrow_path.xdl)。十一项均为组合逻辑，不引入延迟拍、状态和握手。第 97 阶段没有将它们加入正式库。
+**全积和普通移位优先用原生表达式。** 需要同时输出进位、借位、溢出和两种饱和结果时，显式导入 [trial.math](../experiments/stage97/components/lib/trial/math.xum) 在行地址例中省下了逻辑。试用 `rotate`、`window` 已保留部分未知距离下仍可确定的有效位。要在 128 位上运行 ORC，优先看[等宽中间量示例](../experiments/stage97/components/arithmetic/narrow_path.xum)。十一项均为组合逻辑，不引入延迟拍、状态和握手。第 97 阶段没有将它们加入正式库。
 
 ## 逐项替换
 
-[预登记](../experiments/stage97/components/arithmetic/README.md) `5bf31b66`。同一批输入使用[独立的任意精度整数和逐位坐标参考](../experiments/stage97/components/arithmetic/vectors.py)。先以[普通 XDL 表达式](../experiments/stage97/components/arithmetic/__init__.py)实现全部功能，再每次仅换一个计算，最后比较原修订 `728c782b` 的实验根与当前小写根的整组调用。字段修改另跑初版小写根 `75e63bd0`。每次核对实际子实例来源和所有端口的位宽、数值。注错列是组合调用上第一个错误样本，从 1 开始。各项恢复后重跑原向量。
+[预登记](../experiments/stage97/components/arithmetic/README.md) `5bf31b66`。同一批输入使用[独立的任意精度整数和逐位坐标参考](../experiments/stage97/components/arithmetic/vectors.py)。先以[普通 Xumi 表达式](../experiments/stage97/components/arithmetic/__init__.py)实现全部功能，再每次仅换一个计算，最后比较原修订 `728c782b` 的实验根与当前小写根的整组调用。字段修改另跑初版小写根 `75e63bd0`。每次核对实际子实例来源和所有端口的位宽、数值。注错列是组合调用上第一个错误样本，从 1 开始。各项恢复后重跑原向量。
 
 表内成本是 **SV / 门级 RTLIL** 两条路径分别经 Yosys 0.52 `synth -flatten -noabc` 后的整个调用方组合单元数，不是模块独占单元数。三组连线及输出要求不同，只作组内比较。完整四格式及深度见[原始记录](../experiments/stage97/components/arithmetic/results.jsonl)。
 
 | 调用与单项替换 | SV / 门级 | 注错首差 | 取舍 |
 | --- | ---: | --- | --- |
-| [行地址](../experiments/stage97/components/arithmetic/row_address.xdl)，行号 3 位、步长 2 位。基线 | 146 / 117 | | 乘积、地址和余额均为 5 位，同时观察无符号和补码结果 |
+| [行地址](../experiments/stage97/components/arithmetic/row_address.xum)，行号 3 位、步长 2 位。基线 | 146 / 117 | | 乘积、地址和余额均为 5 位，同时观察无符号和补码结果 |
 | `unsigned_product` | 143 / 133 | 385，步长只剩最低位，偏移 2→0 | 保留原生 `umul`。固定部分积树限制 B ≤ 65，门级增 16 个单元 |
 | `add_carry` | 135 / 102 | 2，去掉额外进位，地址 1→0 | 同时要进位与两种饱和结果时可试用。W+2 位中间结果，单纯求和用 `+&` |
 | `sub_borrow` | 125 / 92 | 1，借位反相，余额 0→31 | 借入 1 表示再减 1。需要饱和和借出时可试用，内部复用加法器不另算 |
-| [滤波](../experiments/stage97/components/arithmetic/filter_pair.xdl)，两个 3 位补码采样、2 位系数、固定移 2 位。基线 | 53 / 46 | | 保留较小样本的无符号幅值和 5 位补码全积，再缩放 |
+| [滤波](../experiments/stage97/components/arithmetic/filter_pair.xum)，两个 3 位补码采样、2 位系数、固定移 2 位。基线 | 53 / 46 | | 保留较小样本的无符号幅值和 5 位补码全积，再缩放 |
 | `signed_order` | 55 / 45 | 5，交换来源，选择标志 1→0 | 输出严格小于及两个极值。相等时标志为零。直接异或符号掩码再作无符号比较也可 |
 | `magnitude` | 53 / 46 | 5，取大样本，幅度 0→1 | 幅值按无符号读取。最小负数可精确取幅，不适用于有符号饱和绝对值 |
 | `signed_product` | 84 / 70 | 18，误用无符号全积，28→4 | 采用原生 `smul`。固定树额外做补码修正，仍返回补码位型，不会改变下游普通比较含义 |
 | `shift_by` | 53 / 46 | 18，改为补零，31→7 | 用 `shl(x,N)` 和 `sar(x,N)`。相同单元数，避免 W+N 中间量 |
-| [非环形字段修改](../experiments/stage97/components/arithmetic/field_patch.xdl)，W=11、字段 3 位、距离 5 位。基线 | 338 / 336 | | 同时观察取低 4 位与完整距离两条移位、两种旋转、旧字段和更新字 |
+| [非环形字段修改](../experiments/stage97/components/arithmetic/field_patch.xum)，W=11、字段 3 位、距离 5 位。基线 | 338 / 336 | | 同时观察取低 4 位与完整距离两条移位、两种旋转、旧字段和更新字 |
 | `shift` | 350 / 348 | 281，取反填充控制，512→1536 | 固定桶形树仅适用 W ≤ 64。采用原生移位，若要屏蔽高位则显式切片 |
 | `wide_shift` | 344 / 341 | 111，去除距离高位，256→1 | K 独立，移满按符号或零填充。直接选择 `sar` 与 `shr` 可免 W+1 中间量 |
 | `rotate` | 379 / 378 | 101，方向调换，2→1024 | 距离 ≥ W 时保持原字且无效，不能替代模 W。原地计算反向距离适合避免拼双字 |
@@ -37,9 +37,9 @@
 | 字段修改，修复后 | 338 / 13 | 416 / 9 | 336 / 13 | 408 / 9 |
 
 - 滤波 64×64 位、固定移一位时，两个试用根的 `shift_by` 都产生 129 位中间量，ORC 在 `E_TARGET` 处停止。只把固定移位换回原生表达式，同一 173 组输入通过。乘积本身达到 130 位时，换移位无法恢复。
-- 字段修改在 65 位时，直接拼双字旋转会产生 130 位。保留试用旋转、将固定 64 位移位树换成原生移位，同一 498 组输入通过 ORC。到 128 位，试用 `wide_shift` 多拼的一位再次超限。[等宽方案](../experiments/stage97/components/arithmetic/narrow_path.xdl)用 W 位移位和按位差分写入，N=W 单列，避免空宽度。128 位的 498 组输入在 ORC 通过。129 位数据本身超限，使用解释器。11 位时等宽方案 SV 为 365 / 13，门级为 363 / 13。
-- 代入 `W=3, N=2, K=3` 穷举全部 1,728 组输入，含 1,216 组部分未知偏移。[冷启动寄存器](../experiments/stage97/components/arithmetic/cold.xdl)只给解释器提供未知位，外部电路直接在输入施加 X。[对所有二态补全求共识](../experiments/stage97/components/arithmetic/unknown.py)，没有发现错误确定位。偏移 `00x` 只能是 0 或 1，旋转和两位窗口都合法。整字比较却给出 X，旧根和初版在解释器与双 RTL 各丢失 512 个旋转有效位和 640 个窗口有效位。
-- 两个组件现在共用私有 [distance_valid](../experiments/stage97/components/lib/trial/distance_valid.xdl)。合法位置数分别为 W 和 W−N+1。按位与最后一个合法位置比较，只展开该常量的有效宽度，多余的高位要求全部为零。高位存在已知的 1 即判越界。原始旋转、提取和写入表达式沿用。修复版与等宽示例在解释器和四格式综合前后九条路径均恢复这两项全部可确定的有效位。[边界补验](../experiments/stage97/components/arithmetic/cold_bounds.xdl)在解释器另查 361 个距离，包含 K 取最小值、N=W 和 129 位距离。数据仍可保守未知，例如旧字段在解释器丢失的可确定位从 176 个降至 48 个。只依赖有效位决定能否发起写入的工程也要处理有效位本身应为 X 的情形。
+- 字段修改在 65 位时，直接拼双字旋转会产生 130 位。保留试用旋转、将固定 64 位移位树换成原生移位，同一 498 组输入通过 ORC。到 128 位，试用 `wide_shift` 多拼的一位再次超限。[等宽方案](../experiments/stage97/components/arithmetic/narrow_path.xum)用 W 位移位和按位差分写入，N=W 单列，避免空宽度。128 位的 498 组输入在 ORC 通过。129 位数据本身超限，使用解释器。11 位时等宽方案 SV 为 365 / 13，门级为 363 / 13。
+- 代入 `W=3, N=2, K=3` 穷举全部 1,728 组输入，含 1,216 组部分未知偏移。[冷启动寄存器](../experiments/stage97/components/arithmetic/cold.xum)只给解释器提供未知位，外部电路直接在输入施加 X。[对所有二态补全求共识](../experiments/stage97/components/arithmetic/unknown.py)，没有发现错误确定位。偏移 `00x` 只能是 0 或 1，旋转和两位窗口都合法。整字比较却给出 X，旧根和初版在解释器与双 RTL 各丢失 512 个旋转有效位和 640 个窗口有效位。
+- 两个组件现在共用私有 [distance_valid](../experiments/stage97/components/lib/trial/distance_valid.xum)。合法位置数分别为 W 和 W−N+1。按位与最后一个合法位置比较，只展开该常量的有效宽度，多余的高位要求全部为零。高位存在已知的 1 即判越界。原始旋转、提取和写入表达式沿用。修复版与等宽示例在解释器和四格式综合前后九条路径均恢复这两项全部可确定的有效位。[边界补验](../experiments/stage97/components/arithmetic/cold_bounds.xum)在解释器另查 361 个距离，包含 K 取最小值、N=W 和 129 位距离。数据仍可保守未知，例如旧字段在解释器丢失的可确定位从 176 个降至 48 个。只依赖有效位决定能否发起写入的工程也要处理有效位本身应为 X 的情形。
 
 ## 收录和复测
 

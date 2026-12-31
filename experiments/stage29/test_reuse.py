@@ -9,12 +9,12 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from xdl_tools.project import build, ProjectError
-from xdl_tools.project import reuse
+from xumi_tools.project import build, ProjectError
+from xumi_tools.project import reuse
 from .__main__ import ALL, FIXTURE, REPO, STEPS, cache_files, change
 
-COMPILER = Path(os.getenv("XDL_COMPILER", "target/release/xdl")).resolve()
-BUILDER = importlib.import_module("xdl_tools.project.build")
+COMPILER = Path(os.getenv("XUMI_COMPILER", "target/release/xumi")).resolve()
+BUILDER = importlib.import_module("xumi_tools.project.build")
 
 
 class ReuseTests(unittest.TestCase):
@@ -23,10 +23,10 @@ class ReuseTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = shutil.copytree(FIXTURE, Path(temp.name) / "workspace")
         change(self.root, "initial")
-        self.manifest = self.root / "xdl.toml"
-        self.lock = self.root / "xdl.lock"
+        self.manifest = self.root / "xumi.toml"
+        self.lock = self.root / "xumi.lock"
         self.cache = Path(temp.name) / "cache"
-        self.spare = self.root / "lib/Spare.xdl"
+        self.spare = self.root / "lib/Spare.xum"
         self.original = self.run_build()
 
     def run_build(self, *, enabled=True, locked=False, cold=False):
@@ -57,7 +57,7 @@ class ReuseTests(unittest.TestCase):
         return result
 
     def connect(self):
-        source = self.root / "lib/Sum.xdl"
+        source = self.root / "lib/Sum.xum"
         source.write_text(source.read_text().replace(
             "inst add =", "inst probe = Spare(d = bit_at(a, 0))\n    inst add ="))
 
@@ -85,7 +85,7 @@ class ReuseTests(unittest.TestCase):
         self.expect_failure("E_SYNTAX")
         change(self.root, "unused")
         result = self.expect_rebuilt(ALL)
-        self.assertIn("lib/Spare.xdl", result.report["units"]["@root"]["instantiated"])
+        self.assertIn("lib/Spare.xum", result.report["units"]["@root"]["instantiated"])
 
     def test_stale_hint_cannot_hide_active_source(self):
         hints = {p: p.read_bytes() for p in (self.cache / "unused-v1").iterdir()}
@@ -103,17 +103,17 @@ class ReuseTests(unittest.TestCase):
         self.spare.write_text("import unknown.lib\n" + text)
         self.expect_failure("E_IMPORT")
         change(self.root, "unused")
-        index = self.root / "lib/math.xdl"
+        index = self.root / "lib/math.xum"
         index.write_text(index.read_text().replace("export Sum", "private Sum")
                          .replace("private Spare", "export Spare"))
         self.expect_failure("E_VISIBILITY")
 
     def test_index_alias_and_shared_implementation(self):
         change(self.root, "unused")
-        index = self.root / "lib/math.xdl"
+        index = self.root / "lib/math.xum"
         index.write_text(index.read_text() + "\n")
         self.expect_rebuilt(ALL)
-        lower = self.root / "low/Lower.xdl"
+        lower = self.root / "low/Lower.xum"
         lower.write_text(lower.read_text().replace("Calc", "Alias"))
         self.expect_rebuilt(["@root", "low"])
         change(self.root, "private")
@@ -167,11 +167,11 @@ class ReuseTests(unittest.TestCase):
     def test_path_import_and_rom_inputs(self):
         rom = REPO / "examples/storage"
         self.manifest.write_text(
-            'version=1\ntop="Rom"\nsource="Rom.xdl"\n[images]\nCODE="rom.hex"\n'
+            'version=1\ntop="Rom"\nsource="Rom.xum"\n[images]\nCODE="rom.hex"\n'
             '[tests]\nread="rom.jsonl"\n')
-        (self.root / "Rom.xdl").write_text(
-            'import Bits from "Bits.xdl"\n' + (rom / "rom.xdl").read_text())
-        (self.root / "Bits.xdl").write_text('library Bits { export Spare from "lib/Spare.xdl" }\n')
+        (self.root / "Rom.xum").write_text(
+            'import Bits from "Bits.xum"\n' + (rom / "rom.xum").read_text())
+        (self.root / "Bits.xum").write_text('library Bits { export Spare from "lib/Spare.xum" }\n')
         image, vectors = self.root / "rom.hex", self.root / "rom.jsonl"
         shutil.copyfile(rom / image.name, image)
         shutil.copyfile(rom / vectors.name, vectors)
@@ -183,12 +183,12 @@ class ReuseTests(unittest.TestCase):
         self.expect_failure("E_MISMATCH")
         vectors.write_text(vectors.read_text().replace('"q":10', '"q":11'))
         self.expect_rebuilt(["@root"])
-        self.manifest.write_text(self.manifest.read_text().replace("rom.hex", "lib/Spare.xdl"))
+        self.manifest.write_text(self.manifest.read_text().replace("rom.hex", "lib/Spare.xum"))
         self.expect_failure("E_IMAGE")
 
     def test_move_and_restore(self):
         self.root = self.root.rename(self.root.with_name("new workspace"))
-        self.manifest = self.root / "xdl.toml"
+        self.manifest = self.root / "xumi.toml"
         change(self.root, "unused")
         self.expect_rebuilt([])
         change(self.root, "undo_unused")

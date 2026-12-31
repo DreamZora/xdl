@@ -9,9 +9,9 @@ from ..stage33b.audit import require
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CORE = ("Core32", "Alu32", "Decode32", "Imm32", "Lane32", "RegFile")
-LIBS = [HERE / "Fabric.xdl", ROOT / "examples/mcu/ApbGpio.xdl",
-        *(ROOT / f"examples/rv32/{name}.xdl" for name in CORE)]
-SOURCES = [HERE / name for name in ("Board.xdl", "boot.S", "board.pcf", "bench.v")] + LIBS
+LIBS = [HERE / "Fabric.xum", ROOT / "examples/mcu/ApbGpio.xum",
+        *(ROOT / f"examples/rv32/{name}.xum" for name in CORE)]
+SOURCES = [HERE / name for name in ("Board.xum", "boot.S", "board.pcf", "bench.v")] + LIBS
 REHEARSAL = "6c48ab739b10e0502672c9f85bfdf2b98e645bd1c1bb7eae84ea2267bd9159ee"
 RELEASE_INPUTS = "1957cad31394064f90c2968fe8abe0d636b05ca2d76ca396f3c9989ef9bdbd69"
 BASE = 0x80000000
@@ -34,7 +34,8 @@ def sources(revision):
     """Keep the firmware, pins, bench and all modules in one source tree."""
     if revision is None:
         return {f.name: f.read_bytes() for f in SOURCES}
-    return {f.name: read_bytes(revision, f.relative_to(ROOT)) for f in SOURCES}
+    archived = [f.with_suffix(".xdl") if f.suffix == ".xum" else f for f in SOURCES]
+    return {f.name: read_bytes(revision, f.relative_to(ROOT)) for f in archived}
 
 
 def memory(bad=False):

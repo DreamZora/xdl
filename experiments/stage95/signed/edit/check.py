@@ -137,7 +137,7 @@ def assess(work, template, exe, a, b, draft=None):
 
 
 def grade(work, exe, arm, path=None):
-    template = (HERE / f"{arm}.xdl").read_text()
+    template = (HERE / f"{arm}.xum").read_text()
     report = {}
     draft = None
     if path is not None:

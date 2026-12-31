@@ -2,7 +2,7 @@
 use num_bigint::BigUint;
 use num_traits::One;
 use std::collections::BTreeMap;
-use xdl::{
+use xumi::{
     compile,
     project::Project,
     sim::{EventInterpreter, Interpreter, Values},
@@ -18,7 +18,7 @@ fn pins(pairs: &[(&str, u32)]) -> Values {
 #[test]
 fn wide_slots_follow_declarations_not_names_or_drive_order() {
     let d = compile(
-        "wide.xdl",
+        "wide.xum",
         "module Wide(in x:uint[257], out z:uint[257], out a:bit, out m:uint[257]){
             drive m=x
             drive z=x -% 1
@@ -53,7 +53,7 @@ fn wide_slots_follow_declarations_not_names_or_drive_order() {
 #[test]
 fn rejected_rows_preserve_slots_and_state() {
     let d = compile(
-        "toggle.xdl",
+        "toggle.xum",
         "module Toggle(in c:clock,in r:bit,out q:bit){
             sync rising(c) reset high(r){reg v:bit=0 next v=!v drive q=v}
         }",
@@ -103,16 +103,16 @@ fn rejected_rows_preserve_slots_and_state() {
 fn two_full_fifos_sample_this_rows_ready_and_reset_together() {
     let sources = BTreeMap::from([
         (
-            "Pipe.xdl".into(),
-            include_str!("../experiments/hierarchy_probe/Pipe.xdl").into(),
+            "Pipe.xum".into(),
+            include_str!("../experiments/hierarchy_probe/Pipe.xum").into(),
         ),
         (
-            "Fifo2.xdl".into(),
-            include_str!("../examples/fifo2/next.xdl").into(),
+            "Fifo2.xum".into(),
+            include_str!("../examples/fifo2/next.xum").into(),
         ),
     ]);
     let d = Project::default()
-        .build(&sources, "Pipe.xdl", &Default::default())
+        .build(&sources, "Pipe.xum", &Default::default())
         .unwrap()
         .simulation_design()
         .unwrap();
@@ -154,7 +154,7 @@ fn two_full_fifos_sample_this_rows_ready_and_reset_together() {
 #[test]
 fn explicit_events_keep_unknowns_and_failed_edges_in_port_order() {
     let d = compile(
-        "word.xdl",
+        "word.xum",
         "module Word(in c:clock,in d:bit @r,out z:bit @r,out a:bit @r){
             domain r=rising(c) reset none
             sync r { reg word:uint[2] next word=cat(bit_at(word,0),d)
@@ -185,8 +185,8 @@ fn explicit_events_keep_unknowns_and_failed_edges_in_port_order() {
 #[test]
 fn latch_hold_survives_switches_between_interfaces() {
     let d = compile(
-        "latch.xdl",
-        include_str!("../examples/clocks/high.xdl"),
+        "latch.xum",
+        include_str!("../examples/clocks/high.xum"),
         &Default::default(),
     )
     .unwrap();

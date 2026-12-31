@@ -10,7 +10,7 @@ use std::{
     fs, io,
     path::Path,
 };
-use xdl::{
+use xumi::{
     project::{Build, Project},
     syntax::{self, Header},
     Error, Span,
@@ -37,7 +37,7 @@ struct Design {
     module: String,
     scopes: Vec<Scope>,
     libraries: Paths,
-    params: xdl::Parameters,
+    params: xumi::Parameters,
     timing: Vec<String>,
     images: Paths,
     manifests: Vec<String>,
@@ -94,7 +94,7 @@ pub(super) struct Group {
     pub members: Files,
     pub sources: Paths,
     pub bindings: Paths,
-    pub params: xdl::Parameters,
+    pub params: xumi::Parameters,
     candidates: Files,
     timing: Paths,
     images: Paths,
@@ -104,7 +104,7 @@ pub(super) struct Group {
 }
 
 impl Group {
-    fn load(&mut self, docs: &Documents, scope: &Scope, extra: &Paths) -> xdl::Result<()> {
+    fn load(&mut self, docs: &Documents, scope: &Scope, extra: &Paths) -> xumi::Result<()> {
         // A sibling's library must never satisfy a missing import. The linker
         // receives exact paths selected in each scope, not pooled roots.
         let mut bindings = scope.libraries.clone();
@@ -176,7 +176,7 @@ impl Group {
         Ok(())
     }
 
-    fn project(&mut self, docs: &Documents, design: &Design, extra: &Paths) -> xdl::Result<()> {
+    fn project(&mut self, docs: &Documents, design: &Design, extra: &Paths) -> xumi::Result<()> {
         self.expected = Some(design.module.clone());
         self.members
             .extend(design.timing.iter().chain(design.images.values()).cloned());
@@ -214,7 +214,7 @@ impl Group {
         Ok(())
     }
 
-    pub fn check(&self, project: &mut Project) -> xdl::Result<Option<Build>> {
+    pub fn check(&self, project: &mut Project) -> xumi::Result<Option<Build>> {
         if let Some(e) = &self.load_error {
             return Err(e.clone());
         }
@@ -226,7 +226,7 @@ impl Group {
                 Ok(Header::Library { .. })
             )
         {
-            xdl::project::source_manifest_with_libraries(&self.sources, &self.bindings)?;
+            xumi::project::source_manifest_with_libraries(&self.sources, &self.bindings)?;
             return Ok(None);
         }
         let timing: Vec<_> = self
@@ -404,7 +404,7 @@ impl Workspace {
     }
 
     pub fn accepts(&self, path: &str) -> bool {
-        path.ends_with(".xdl")
+        path.ends_with(".xum")
             || self.image(path)
             || self
                 .design
@@ -455,7 +455,7 @@ impl Workspace {
                 "{path}: refusing to format an initialization image"
             ));
         }
-        if path.ends_with(".xdlt") && self.design.is_none() {
+        if path.ends_with(".xumt") && self.design.is_none() {
             return Err("writing timing constraints requires --project".into());
         }
         let docs = Documents::from([(
@@ -482,7 +482,7 @@ impl Workspace {
                 e.message
             )
         })?;
-        if path.ends_with(".xdl")
+        if path.ends_with(".xum")
             && !matches!(syntax::header(text), Ok(Header::Library { .. }))
             && !build.is_some_and(|b| b.definitions.values().any(|d| d.design.source == path))
         {
@@ -491,7 +491,7 @@ impl Workspace {
         Ok(())
     }
 
-    pub fn check(&self, group: &Group, project: &mut Project) -> xdl::Result<Option<Build>> {
+    pub fn check(&self, group: &Group, project: &mut Project) -> xumi::Result<Option<Build>> {
         let result = group.check(project)?;
         if let (Some(build), Some(design)) = (&result, &self.design) {
             if design.dependencies && group.root == design.top {
@@ -505,7 +505,7 @@ impl Workspace {
 impl Design {
     // Walk the live graph: the disk project may describe a different set of
     // imports. An imported module inherits its caller's memory-image scope.
-    fn validate_edges(&self, build: &Build) -> xdl::Result<()> {
+    fn validate_edges(&self, build: &Build) -> xumi::Result<()> {
         let mut owners = BTreeMap::new();
         for scope in &self.scopes {
             for path in std::iter::once(&scope.top).chain(&scope.libs) {

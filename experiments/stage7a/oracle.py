@@ -11,9 +11,9 @@ from ..syntax.check_instances import WIDTHS, bank, testbench
 from ..syntax.verify_rtl import ROOT
 
 EXAMPLES = ROOT / "examples"
-PAIR = EXAMPLES / "hierarchy/Pair.xdl"
-LANE = EXAMPLES / "hierarchy/Lane.xdl"
-COUNTER = EXAMPLES / "counter/next.xdl"
+PAIR = EXAMPLES / "hierarchy/Pair.xum"
+LANE = EXAMPLES / "hierarchy/Lane.xum"
+COUNTER = EXAMPLES / "counter/next.xum"
 BANK_EDGES = 66131
 # The stage 2 four-snapshot sequence, then the two remaining edits from
 # measure_project. Reset each snapshot independently, including the final undo.

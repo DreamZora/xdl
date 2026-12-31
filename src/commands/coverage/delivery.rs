@@ -14,7 +14,7 @@ pub(super) fn artifacts(
 ) -> Result<BTreeMap<&'static str, Vec<u8>>, String> {
     let task: Value = decode("task", &read(receipt)?)?;
     let package = spec.task.split_once(':').ok_or("invalid task id")?.0;
-    if task["format"] != "xdl-task-v1"
+    if task["format"] != "xumi-task-v1"
         || task["task"] != spec.task
         || task["lock"]["packages"][package]["files"][&spec.contract] != inputs["contract"]
     {

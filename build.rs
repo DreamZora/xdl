@@ -60,7 +60,7 @@ fn main() {
     } else {
         link_shared(&dir, &query("--link-shared --libnames"));
     }
-    println!("cargo:rustc-env=XDL_LLVM_VERSION={version}");
+    println!("cargo:rustc-env=XUMI_LLVM_VERSION={version}");
 }
 
 fn link_shared(dir: &str, name: &str) {

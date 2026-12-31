@@ -6,7 +6,7 @@
 
 ## 校准记录：最后一份不能丢
 
-[直接实现](../experiments/stage108hold/calibration/direct.xdl)分别保存增益和三位版本号；[迁移版](../experiments/stage108hold/calibration/library.xdl)将它们打包后广播。仪表读高三位版本号，审计口读低三位版本号。每次都检查字段、路号和沿前后的有效位，包括版本改变时仍有旧记录待收的情况。
+[直接实现](../experiments/stage108hold/calibration/direct.xum)分别保存增益和三位版本号；[迁移版](../experiments/stage108hold/calibration/library.xum)将它们打包后广播。仪表读高三位版本号，审计口读低三位版本号。每次都检查字段、路号和沿前后的有效位，包括版本改变时仍有旧记录待收的情况。
 
 [独立预期](../experiments/stage108hold/oracle.py)给每端各维护一个待收队列。每档 328 拍，末尾排空，每端的交付数加取消数都等于接受数。直接版和首次迁移版全部通过。三档实际广播宽度 4、10、20 都超出试用库的声明覆盖，分别收到 `N_UNVERIFIED_PARAMS` 提示，仍可使用。
 

@@ -11,14 +11,18 @@ import sys
 import tarfile
 from tempfile import TemporaryDirectory
 
+from ..evidence import read_bytes
 from ..stage18.source import cargo, revision
 from ..stage72 import TARGET, archive, digest, encode, read_members, require
 from ..stage84bom import inventory, output
 from ..stage84bom.link import artifacts, native, sections
-from . import BASE, LIBC, VERSIONS, glibc_files, package_name, safe, sysroot
+from . import BASE, LAST_XDL, LIBC, VERSIONS, glibc_files, package_name, safe, sysroot
 from .review import check_release
 
-HERE = Path(__file__).resolve().parent
+
+def legacy_relink():
+    return read_bytes(LAST_XDL, "experiments/release_bom/relink.py")
+
 
 # Fat LTO merges crate objects. Ask only the final rustc process for its
 # resolved libraries and forward its JSON artifact notifications to Cargo.
@@ -40,7 +44,7 @@ def rebuild(work, tree, expected, version):
     from ..stage18.__main__ import static_environment
     driver = tree / "bin/cc"
     driver.parent.mkdir()
-    shutil.copyfile(HERE / "capture.py", driver)
+    driver.write_bytes(read_bytes(LAST_XDL, "experiments/release_bom/capture.py"))
     driver.chmod(0o755)
     env = dict(static_environment(tree, version), CARGO_TARGET_DIR=str(tree / "target"), XDL_REAL_CC=shutil.which("cc"),
                PATH=f'{driver.parent}:{os.environ["PATH"]}', XDL_SYSROOT=str(sysroot()),
@@ -65,10 +69,10 @@ def resolved_archives(work):
     return {Path(m[1]) for m in re.finditer(r"^ +rlib: (/[^\n]+\.rlib)$", resolved, re.MULTILINE)}
 
 
-def link(work, tree, dependencies, entries, notices, *, combined):
+def link(work, tree, dependencies, entries, notices, *, combined, compiler="xdl"):
     keys, project = inventory(tree, dependencies, notices)
     with (work / "cargo.jsonl").open() as log:
-        roles, archives = artifacts(map(json.loads, log), tree / "target", keys, project)
+        roles, archives = artifacts(map(json.loads, log), tree / "target", keys, project, compiler=compiler)
     args = json.loads((work / "args.json").read_bytes())
     entries["args.json"] = encode(args)
     objects = {arg for arg in args if arg.endswith(".rcgu.o")}
@@ -106,9 +110,9 @@ def link(work, tree, dependencies, entries, notices, *, combined):
         if name in rlibs:
             rust_inputs[name] = digest(rlibs[name].read_bytes())
         else:
-            require(name in closure or name == "xdl" or re.fullmatch(r"[a-z0-9]+", name)
+            require(name in closure or name == compiler or re.fullmatch(r"[a-z0-9]+", name)
                     and key.count(".") == 3, "unknown LTO object: " + key)
-        components[key] = dict(origin="rust" if name in rlibs else closure.get(name, "xdl"),
+        components[key] = dict(origin="rust" if name in rlibs else closure.get(name, compiler),
                                sections=sections_by_object.get(key, 0))
     extras = [Path(arg.replace("$RUST", str(rust))) for arg in args if arg.endswith(".rlib")]
     require(len(extras) == 1 and extras[0].parent == runtime and
@@ -129,13 +133,13 @@ def link(work, tree, dependencies, entries, notices, *, combined):
 
 
 def instructions(version):
-    template = (HERE / "README.md").read_text()
+    template = read_bytes(LAST_XDL, "experiments/release_bom/README.md").decode()
     if version == "1.0.0":
         return template.encode()
     preamble, _, _ = template.partition("## 从编译器源码构建")
     preamble = (preamble.replace("XDL 1.0.0 ", f"XDL {version} ", 1)
                 .replace("库存清单", "物料清单").replace("ThinLTO", "全程序链接优化后的"))
-    return (preamble + (HERE / "SOURCE-1.0.1.md").read_text()).encode()
+    return preamble.encode() + read_bytes(LAST_XDL, "experiments/release_bom/SOURCE-1.0.1.md")
 
 
 def companion(work, rev, compiler, cache, tree, entries, version):
@@ -144,7 +148,7 @@ def companion(work, rev, compiler, cache, tree, entries, version):
     links = link(work, tree, dependencies, entries, notices, combined=version == "1.0.1")
     entries.update({"notices/" + name: data for name, data in notices.items()})
     entries.update(glibc_files(cache))
-    entries["relink.py"] = (HERE / "relink.py").read_bytes()
+    entries["relink.py"] = legacy_relink()
     entries["README.md"] = instructions(version)
     if version == "1.0.1":
         links["profile"] = dict(lto="fat", opt_level=2, codegen_units=1, panic="unwind",

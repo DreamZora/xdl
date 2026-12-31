@@ -14,7 +14,7 @@ LIB = HERE.parent / "stage110/coding/lib"
 
 def measure(work, compiler, name, width):
     extra = ["--library-root", LIB] if name == "coding" else []
-    run(work, compiler, HERE / "ring" / f"{name}.xdl", *extra, "-P", f"W={width}",
+    run(work, compiler, HERE / "ring" / f"{name}.xum", *extra, "-P", f"W={width}",
         "--emit", "sv", "--no-source-comments", "-o", "design.sv")
     log = run(work, "yosys", "-p",
               "read_verilog -sv design.sv; hierarchy -check -top ring; proc; flatten; "

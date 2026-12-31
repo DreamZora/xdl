@@ -1,15 +1,15 @@
 # 第 28 阶段 · 逻辑库与复杂工程的本地候选
 
-**交付 0.6.0 本地试用包，暂不发布稳定版。** 本轮从 `fe1fd44` 开始，[执行顺序](roadmap.md#第-20-至-28-阶段执行顺序)在 `70ef6a1` 登记。默认 Rust 二进制能按名字导入 XDL 库。工程清单、外部工具和库获取由可选工具处理。没有更改硬件时钟、状态或存储碰撞规则。
+**交付 0.6.0 本地试用包，暂不发布稳定版。** 本轮从 `fe1fd44` 开始，[执行顺序](roadmap.md#第-20-至-28-阶段执行顺序)在 `70ef6a1` 登记。默认 Rust 二进制能按名字导入 Xumi 库。工程清单、外部工具和库获取由可选工具处理。没有更改硬件时钟、状态或存储碰撞规则。
 
 ## 如何试用
 
-从仓库根运行。使用静态包时在解包目录将 `target/release/xdl` 换为 `./xdl`，略过第一行。解包应使用空目录。
+从仓库根运行。使用静态包时在解包目录将 `target/release/xumi` 换为 `./xumi`，略过第一行。解包应使用空目录。
 
 ```sh
 cargo build --locked --release
-target/release/xdl examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bits.xdl --emit sources
-target/release/xdl examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bits.xdl --sim examples/std/MaskedPick.jsonl
+target/release/xumi examples/std/MaskedPick.xum --library std.bits=stdlib/std/bits.xum --emit sources
+target/release/xumi examples/std/MaskedPick.xum --library std.bits=stdlib/std/bits.xum --sim examples/std/MaskedPick.jsonl
 ```
 
 检查 `bindings` 中的逻辑键 `std.bits`、声明名 `Bits`、局部名 `B` 和实际文件。仿真检查四个样本，取消映射应报 `E_IMPORT`。也可从[自定义库](source-libraries.md#从零创建库)、[多包工作区](logical-project.md)和[试用组件](../experiments/stdlib/std/README.md)开始。
@@ -20,11 +20,11 @@ target/release/xdl examples/std/MaskedPick.xdl --library std.bits=stdlib/std/bit
 | --- | --- | --- |
 | [20a](stage-20a.md)、[20b](logical-libraries.md) | 六工程 17,151 个样本。五工程四格式综合前后 40 次回放。保留路径、原有 `--lib`、显式键和局部别名 | 两种写法混用时，发现顺序一度使 6 个排列中的 3 个漏读成员。[回归](../tests/logical_libraries.rs)与 `4dfb661` 修复后每种均读全十文件，各一次 |
 | [20c、20d](logical-project.md)、[20e](stage-20e.md) | 按包核验来源、依赖锁和离线恢复。20 轮共 260 对冷暖构建。编辑器支持未保存依赖。Git 支持固定 SHA-1、SHA-256 提交 | 共享私有实现及未实例化成员改动可令三个单元全重建。HTTPS 仅测本机回环。未测公共托管服务和并发写入 |
-| [21](stage-21.md)、[22](stage-22.md) | 四组同形错接全部由独立端点表检出。十个普通 XDL 模块分六组。含反例共 184 次硬件回放 | 未采纳自动配线语法。保留原局部类型试验。双槽断开反压路径的代价是满槽释放沿不能同时接收 |
+| [21](stage-21.md)、[22](stage-22.md) | 四组同形错接全部由独立端点表检出。十个普通 Xumi 模块分六组。含反例共 184 次硬件回放 | 未采纳自动配线语法。保留原局部类型试验。双槽断开反压路径的代价是满槽释放沿不能同时接收 |
 | [23 仿真](stage-23.md)和[时序](stage-23-timing.md) | 99 套完整 8,059 拍，100 套拒绝。88 套同负载峰值中位数下降 18%。时序 1,007 套可绑定，1,008 套冷拒绝中位数从 79.02 降至 29.05 ms | 总仿真耗时与合法输入时序绑定未证实整体提速。引用各阶段隔离配对测量，合并时复查边界与响应，未把并行回归用作测速 |
 | [24 多时钟](stage-24.md)和[25 验证](stage-25.md) | OpenSTA 82 项有数值，6 项显式豁免，含故意收紧后的 5 项建立违例。Yosys SAT 32 组，32 个反例和 32 个前提见证全部回到解释器 | 时序关系未知的路径仍未决。Adder 覆盖全部 17 个二态输入位的组合，时序例只检查第 2 到第 8 步 |
 | [26 处理器](stage-26-cpu.md) | 原布局、逻辑库、三层包各 63,362 个事件。脏行中途重启保留 0 到 4 字。硬件检查 56 次 | 写指令退休不承诺缓存已写回。修复 [F27](language-feedback.md#f27-综合流程的可比性) 后四路同流程综合计数各自相等 |
-| [26 加速器](stage-26-npu.md) | 上游 nv_small 保留控制与写回。十处 XDL 回接，点积验证 367,500 个向量。默认模型与无延迟调度组合使 58,328 次读取提前采入新行 | 完整模型与上游回接见独立阶段记录。合并核验只重跑移库、实例和四路输出。无冲突工作负载的结论不适用于同址读写 |
+| [26 加速器](stage-26-npu.md) | 上游 nv_small 保留控制与写回。十处 Xumi 回接，点积验证 367,500 个向量。默认模型与无延迟调度组合使 58,328 次读取提前采入新行 | 完整模型与上游回接见独立阶段记录。合并核验只重跑移库、实例和四路输出。无冲突工作负载的结论不适用于同址读写 |
 | [26 数据通路](stage-26-dsp.md) | FIR、Sobel 合计 1,303 拍，保留 12 个故障首差，144 次综合前后回放 | 视频单元数持平。FIR 的 Verilog-2001 多 11 个，其余少 4～6 个。尚未取得器件面积与时序证据 |
 | [27 编辑](stage-27.md) | 相同四道双故障题的首差覆盖 5/8，整段回放将 8/8 处改动纳入对差异有效的候选。八次单改均有残错，四次合改均通过 | 现有题复核只验证查询和修补。无新增盲测或人工提速证据 |
 

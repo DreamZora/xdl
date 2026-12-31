@@ -9,7 +9,7 @@ from statistics import median
 import subprocess
 from tempfile import TemporaryDirectory
 
-from xdl_tools.project import digest
+from xumi_tools.project import digest
 from .fixture import LONG, require, sources
 from .probe import prepare_lock, project, session
 

@@ -29,7 +29,7 @@ def main():
     p = ArgumentParser(description=__doc__)
     p.add_argument("--compiler", type=Path, required=True)
     p.add_argument("--orc", type=Path, required=True)
-    p.add_argument("--legacy", action="store_true", help="only ordinary XDL")
+    p.add_argument("--legacy", action="store_true", help="only ordinary Xumi")
     p.add_argument("--first", action="store_true", help="compare diagnostics with the original trial")
     p.add_argument("--quick", action="store_true", help="omit hardware checks")
     p.add_argument("--jobs", type=int, default=2)

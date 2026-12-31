@@ -102,7 +102,7 @@ def faults(top, text):
 
 
 def replay(work, exe, variant, top, width, inputs, outputs, rows):
-    filename = top + ".xdl"
+    filename = top + ".xum"
     default = 5 if top == "motion" else 3
     source = (HERE / variant / filename).read_text()
     source = source.replace(f"W: pos = {default}]", f"W: pos = {width}]")

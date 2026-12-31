@@ -1,0 +1,6 @@
+library Logic {
+    export Lane from "Lane.xum"
+    export SampleReg from "SampleReg.xum"
+    export Gate from "Gate.xum"
+    export Multiply from "Multiply.xum"
+}

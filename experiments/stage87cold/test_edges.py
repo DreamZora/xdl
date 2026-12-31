@@ -3,7 +3,7 @@ from copy import deepcopy
 import gzip
 import unittest
 
-from xdl_tools.coverage import decode
+from xumi_tools.coverage import decode
 from .edges import OUTPUT, sequences, validate
 
 

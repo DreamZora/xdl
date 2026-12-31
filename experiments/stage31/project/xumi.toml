@@ -1,0 +1,7 @@
+version = 1
+top = "SampleHub"
+source = "SampleHub.xum"
+
+[dependencies]
+capture = { path = "capture/xumi.toml", version = "1.0.0" }
+storage = { path = "storage/xumi.toml", version = "1.0.0" }

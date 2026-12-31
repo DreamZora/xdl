@@ -2,7 +2,7 @@
 
 **已排空的事件桥仍然不能单独清空一端。** 在同一笔事务已交付、确认也已回到发送端后，仅清发送端或仅清接收端，都在第 50 个事件多交付一次。先交付两笔再清一端，接收计数恰好正确，却仍会短暂丢失就绪。只测偶数笔或只查最终计数会漏掉问题。
 
-- 稳定电平可用 `sync_level`，两采样沿之间的脉冲可能整段漏掉。需要逐次交付时用[事件桥](../examples/storage/event.xdl)，保持请求直到源沿握手。携带数据并允许排队时用[异步 FIFO](../examples/storage/async_fifo.xdl)。这两个原生通道要求共同异步断言，各域分别同步释放。
+- 稳定电平可用 `sync_level`，两采样沿之间的脉冲可能整段漏掉。需要逐次交付时用[事件桥](../examples/storage/event.xum)，保持请求直到源沿握手。携带数据并允许排队时用[异步 FIFO](../examples/storage/async_fifo.xum)。这两个原生通道要求共同异步断言，各域分别同步释放。
 - 需要单独重启业务时，保留两端的队列、握手相位和在途确认，见[独立热重启](stage-65.md)。若通信状态也清空，需要工程另行约定恢复、丢弃和副作用，不能从两级同步推断事务安全。
 - [采样、透明锁存与独立电平复位](stage-98-clocks-sampling.md)另验 791 个事件。一个状态在两个沿上更新用 [`both`](stage-98-clocks-dual.md)，默认导出仍拒绝。显式 HX1K 试用包只验证特定单比特电路复位后的二态行为，冷启动保留 4 例数字模型为 0、逻辑为 X 的差异。绑定检查现已和普通 RTL 一样定位到 `both` 的原始范围。
 
@@ -11,10 +11,10 @@
 下列[错误包](measurements/stage-98/clocks/duplicate.json)包含一个可编译的源级反例和全部首差前缀。它把接收使能固定为 0，却仍让外部依据 `valid_out` 与 `ready_out` 接收。单个程序可以在空目录重放。`reproduced: true` 表示重现错误。
 
 ```sh
-target/release/xdl --replay-bundle docs/measurements/stage-98/clocks/duplicate.json
+target/release/xumi --replay-bundle docs/measurements/stage-98/clocks/duplicate.json
 ```
 
-第 34 个事件发送端接受，第 62 个事件两个域同时采样。外部已经接收，内部却没确认。沿后 `valid_out` 应为 0，实际为 1，报 `E_MISMATCH`，定位到 `event.xdl:16:32` 和向量第 62 行。[检查程序](../experiments/stage98/clocks/__main__.py)另跑到第 82 个事件，确认只在第 34 个事件发生过一次源握手，第 62 和第 82 个事件各交付了一次。
+第 34 个事件发送端接受，第 62 个事件两个域同时采样。外部已经接收，内部却没确认。沿后 `valid_out` 应为 0，实际为 1，报 `E_MISMATCH`，定位到 `event.xum:16:32` 和向量第 62 行。[检查程序](../experiments/stage98/clocks/__main__.py)另跑到第 82 个事件，确认只在第 34 个事件发生过一次源握手，第 62 和第 82 个事件各交付了一次。
 
 ## 先核对参考，再看电路
 
@@ -34,19 +34,19 @@ target/release/xdl --replay-bundle docs/measurements/stage-98/clocks/duplicate.j
 [同步链检查器](../experiments/stage98/clocks/synchronizers.py)用原始硬件 IR 对照 Yosys JSON 的实际单元端口。每位核对输入、两级连接、时钟与方向、复位来源和极性、复位值、`ASYNC_REG` 以及首级是否只驱动第二级。事件桥 6 对、FIFO 10 对，均含两个域的释放链。检查器仅支持保留这些名称的单模块、两级 `async_sync` 及 `$adff` 或对应单比特 DFF。它检查 IR 指定的链，不能从任意电路中发现全部未知跨域关系。
 
 ```sh
-x=target/release/xdl
+x=target/release/xumi
 d=$(mktemp -d)
-"$x" examples/storage/async_fifo.xdl --emit ir -o "$d/fifo.ir"
-"$x" examples/storage/async_fifo.xdl --emit sv -o "$d/fifo.sv"
+"$x" examples/storage/async_fifo.xum --emit ir -o "$d/fifo.ir"
+"$x" examples/storage/async_fifo.xum --emit sv -o "$d/fifo.sv"
 (cd "$d" && yosys -q -p 'read_verilog -sv fifo.sv; synth -top AsyncFifo -flatten -noabc; check -assert; write_json fifo.json')
 python3 -m experiments.stage98.clocks.synchronizers "$d/fifo.ir" "$d/fifo.json"
 ```
 
 | 故障注入位置 | 静态结果 | 动态首差，事件从 1 起算 |
 | --- | --- | --- |
-| XDL 漏掉发送端、端点复位拆开、两端共用同钟 | `E_CHANNEL` | 未执行 |
-| XDL 跨域读取原始载荷、拿源域信号作接收使能 | `E_CDC` | 未执行 |
-| XDL 关闭发送、关闭确认、无视背压、翻转载荷低位 | 可编译 | 依次为 34、62、142、52。解释与四种输出综合前后相同 |
+| Xumi 漏掉发送端、端点复位拆开、两端共用同钟 | `E_CHANNEL` | 未执行 |
+| Xumi 跨域读取原始载荷、拿源域信号作接收使能 | `E_CDC` | 未执行 |
+| Xumi 关闭发送、关闭确认、无视背压、翻转载荷低位 | 可编译 | 依次为 34、62、142、52。解释与四种输出综合前后相同 |
 | SV 有效判断读取同步首级 | 首级实际有两个负载 | 42 提前有效 |
 | SV 第二级直接采原始请求 | 第二级 D 接错 | 42 提前有效 |
 | SV 输出再延迟一沿 | 同步链正确 | 52 未按时有效 |
@@ -56,7 +56,7 @@ python3 -m experiments.stage98.clocks.synchronizers "$d/fifo.ir" "$d/fifo.json"
 
 ## 同步清空和即时屏蔽
 
-[F53 的配置表](stage-82patch.md)保留 `reset none`、同域普通位和显式状态更新。[停钟脉冲](../experiments/stage98/clocks/masking.py)在第 4 个事件挂起标签 5。第 6 个事件复位电平使接口立即显示零，没有上升沿，撤销后第 7 个事件原应答重新可见。第 9 个事件在上升沿复位并同时请求换入，第 10 个事件槽位为空。10 个事件在逐位解释和四种原始输出中一致。误将同一位声明成域复位又用于组合屏蔽时，`PatchFlow.xdl:16:22` 报 `E_RESET`。
+[F53 的配置表](stage-82patch.md)保留 `reset none`、同域普通位和显式状态更新。[停钟脉冲](../experiments/stage98/clocks/masking.py)在第 4 个事件挂起标签 5。第 6 个事件复位电平使接口立即显示零，没有上升沿，撤销后第 7 个事件原应答重新可见。第 9 个事件在上升沿复位并同时请求换入，第 10 个事件槽位为空。10 个事件在逐位解释和四种原始输出中一致。误将同一位声明成域复位又用于组合屏蔽时，`PatchFlow.xum:16:22` 报 `E_RESET`。
 
 另复测配置表三条 701 拍轨迹，各有 324 次接受、320 次交付、4 次取消，15 处故障按预期命中。F19、F49 复用[复位撞写沿](stage-78state.md)的 61 和 9 个事件。Yosys 转写的两级 RTLIL 在同一赋值驱动时钟与复位时仍会误写。先驱动数据与复位、同一时刻经 `#0` 再一起驱动时钟，四种输出都保留 414，删除原始复位门控后均误写为 0。提前完整时间单位会漏掉该故障。
 
@@ -66,7 +66,7 @@ python3 -m experiments.stage98.clocks.synchronizers "$d/fifo.ir" "$d/fifo.json"
 
 ```sh
 source target/p38/env.sh
-x=target/release/xdl
+x=target/release/xumi
 t=$(mktemp -d)
 python3 -m experiments.stage98.clocks --compiler "$x" --out "$t/channels" > "$t/results.json"
 diff -u docs/measurements/stage-98/clocks/results.json "$t/results.json"
@@ -78,7 +78,7 @@ python3 -m experiments.stage82patch.check --compiler "$x" --out "$t/table" --fau
 
 ```sh
 p="$t/channels/EventBridge"
-"$x" "$p/event.xdl" --events "$p/events.jsonl" --known-bits > "$t/trace"
-sed 's/accept link(ready_out)/accept link(0)/' "$p/event.xdl" > "$t/fault.xdl"
-"$x" "$t/fault.xdl" --events "$p/prefix.jsonl"
+"$x" "$p/event.xum" --events "$p/events.jsonl" --known-bits > "$t/trace"
+sed 's/accept link(ready_out)/accept link(0)/' "$p/event.xum" > "$t/fault.xum"
+"$x" "$t/fault.xum" --events "$p/prefix.jsonl"
 ```

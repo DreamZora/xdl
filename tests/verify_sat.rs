@@ -3,10 +3,10 @@ use serde_json::{json, Value};
 use std::fs;
 use std::process::Command;
 
-const ADDER: &str = "examples/adder/next.xdl";
+const ADDER: &str = "examples/adder/next.xum";
 
 fn verify(args: &[&str], code: i32) -> Value {
-    let output = Command::new(env!("CARGO_BIN_EXE_xdl"))
+    let output = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .arg("verify")
         .args(args)
         .output()
@@ -29,7 +29,7 @@ fn require_an_explicit_solver_and_comparable_interfaces() {
             vec![
                 ADDER,
                 "--equiv",
-                "examples/elastic/next.xdl",
+                "examples/elastic/next.xum",
                 "--yosys",
                 "missing",
             ],
@@ -37,7 +37,7 @@ fn require_an_explicit_solver_and_comparable_interfaces() {
         ),
         (
             vec![
-                "examples/storage/ram.xdl",
+                "examples/storage/ram.xum",
                 "--spec",
                 "spec.v",
                 "--yosys",
@@ -57,9 +57,9 @@ fn require_an_explicit_solver_and_comparable_interfaces() {
 
 #[test]
 fn replay_only_accepts_a_complete_prefix_ending_in_a_difference() {
-    let file = std::env::temp_dir().join(format!("xdl sat {}.json", std::process::id()));
+    let file = std::env::temp_dir().join(format!("xumi sat {}.json", std::process::id()));
     let mut report = json!({
-        "format":"xdl-verify-v1","module":"Adder","first":1,"last":1,
+        "format":"xumi-verify-v1","module":"Adder","first":1,"last":1,
         "checks":{"equivalence":{
             "status":"counterexample","step":1,
             "inputs":[{"a":1,"b":2,"cin":1}],

@@ -22,7 +22,7 @@ def sandbox(executable):
         command.extend(("--ro-bind", library.resolve(strict=True), library))
     for folder in ("examples", "extensions", "stdlib"):
         command.extend(("--ro-bind", folder, "/project/" + folder))
-    return [*command, "--ro-bind", executable, "/xdl", "--chdir", "/project", "/xdl"]
+    return [*command, "--ro-bind", executable, "/xumi", "--chdir", "/project", "/xumi"]
 
 
 def check_project(command, path, manifest):
@@ -37,7 +37,7 @@ def check_project(command, path, manifest):
     if path.with_suffix(".lock").is_file():
         args.append("--locked")
 
-    print("xdl", *args, flush=True)
+    print("xumi", *args, flush=True)
     report = json.loads(subprocess.check_output([*command, *args], timeout=120))
     rows = report["configs"] if configs else {"default": report}
     if report["status"] != "passed" or (configs and list(report["order"]) != [c["name"] for c in configs]):

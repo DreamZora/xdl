@@ -16,10 +16,10 @@ impl Drop for Case {
 impl Case {
     fn new(name: &str, old: &str, new: &str, input: &str) -> Self {
         let case =
-            Self(std::env::temp_dir().join(format!("xdl-diff-{name}-{}", std::process::id())));
+            Self(std::env::temp_dir().join(format!("xumi-diff-{name}-{}", std::process::id())));
         fs::create_dir(&case.0).unwrap();
-        case.write("old.xdl", old);
-        case.write("new.xdl", new);
+        case.write("old.xum", old);
+        case.write("new.xum", new);
         case.write("rows", input);
         case
     }
@@ -29,7 +29,7 @@ impl Case {
     }
 
     fn run(&self, args: &[&str]) -> Output {
-        Command::new(env!("CARGO_BIN_EXE_xdl"))
+        Command::new(env!("CARGO_BIN_EXE_xumi"))
             .current_dir(&self.0)
             .arg("diff")
             .args(args)
@@ -46,7 +46,7 @@ impl Case {
             String::from_utf8_lossy(&result.stderr)
         );
         let report: Value = serde_json::from_slice(&result.stdout).unwrap();
-        assert_eq!(report["format"], "xdl-diff-v1");
+        assert_eq!(report["format"], "xumi-diff-v1");
         report
     }
 
@@ -82,8 +82,8 @@ fn phase_before_uses_current_inputs_and_precommit_state() {
     let new = SHIFT.replace("drive q=first", "drive q=v ? first : 0");
     let case = Case::new("before", SHIFT, &new, INPUT);
     let report = case.report(&[
-        "old.xdl",
-        "new.xdl",
+        "old.xum",
+        "new.xum",
         "--sim",
         "rows",
         "--state",
@@ -116,8 +116,8 @@ fn a_shift_is_not_a_payload_mismatch_and_a_reset_breaks_pairing() {
     );
     let case = Case::new("shifts", SHIFT, &late, INPUT);
     let args = [
-        "old.xdl",
-        "new.xdl",
+        "old.xum",
+        "new.xum",
         "--sim",
         "rows",
         "--delay",
@@ -159,7 +159,7 @@ fn unknown_ports_compare_their_bit_masks_instead_of_two_nulls() {
         r#"{"inputs":{"clk":0,"d":1},"expect":{"q":null}}
 {"inputs":{"clk":1,"d":1},"expect":{"q":null}}"#,
     );
-    let report = case.report(&["old.xdl", "new.xdl", "--events", "rows"]);
+    let report = case.report(&["old.xum", "new.xum", "--events", "rows"]);
     let b = &report["behavior"];
     assert_eq!(b["before"]["status"], "unknown");
     assert_eq!(b["after"]["unknown"], 2);
@@ -191,8 +191,8 @@ fn multicycle_reset_stalls_and_simultaneous_edges_use_only_the_selected_clock() 
     .join("\n");
     let case = Case::new("domains", pair, pair, &rows);
     let args = [
-        "old.xdl",
-        "new.xdl",
+        "old.xum",
+        "new.xum",
         "--events",
         "rows",
         "--transaction",
@@ -223,14 +223,14 @@ fn bundle_replays_offline_and_live_repair_must_keep_old_inputs() {
     );
     fs::create_dir(case.0.join("box")).unwrap();
     case.write(
-        "box/cells.xdl",
-        r#"library cells {export pass from "pass.xdl"}"#,
+        "box/cells.xum",
+        r#"library cells {export pass from "pass.xum"}"#,
     );
     case.write(
-        "box/pass.xdl",
+        "box/pass.xum",
         "module pass[W:pos=8](in d:uint[W],out q:uint[W]) {drive q=d}",
     );
-    let common = ["old.xdl", "new.xdl", "--library-root", ".", "-P", "W=129"];
+    let common = ["old.xum", "new.xum", "--library-root", ".", "-P", "W=129"];
     let args = [
         &common[..],
         &[
@@ -250,13 +250,13 @@ fn bundle_replays_offline_and_live_repair_must_keep_old_inputs() {
     );
     case.fail(&args, "E_BUNDLE");
     case.write("rows", "invalid");
-    case.write("new.xdl", source);
+    case.write("new.xum", source);
     let edited = [&common[..], &["--replay-bundle", "case.json"]].concat();
     let after = case.report(&edited);
     assert_eq!(after["behavior"]["baseline_verified"], true);
     assert_eq!(after["behavior"]["rows"], 3);
     assert_eq!(after["behavior"]["different"], false);
-    case.write("old.xdl", &format!("// changed\n{source}"));
+    case.write("old.xum", &format!("// changed\n{source}"));
     case.fail(&edited, "E_STALE");
     fs::remove_dir_all(case.0.join("box")).unwrap();
     let offline = ["--replay-bundle", "case.json"];
@@ -276,7 +276,7 @@ fn bundle_replays_offline_and_live_repair_must_keep_old_inputs() {
 #[test]
 fn vector_or_contract_errors_never_emit_an_incomplete_comparison() {
     let case = Case::new("strict", SHIFT, SHIFT, INPUT);
-    let args = ["old.xdl", "new.xdl", "--sim", "rows"];
+    let args = ["old.xum", "new.xum", "--sim", "rows"];
     for (option, arg, error) in [
         ("--events", "rows", "conflicting"),
         ("--transaction", "q:mark", "one bit"),

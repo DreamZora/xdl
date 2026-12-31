@@ -85,7 +85,7 @@ def measure(task, actual, rounds):
 
 
 def run(task, binary, quick, rounds):
-    with TemporaryDirectory(prefix="xdl-monitor-") as tmp:
+    with TemporaryDirectory(prefix="xumi-monitor-") as tmp:
         work = Path(tmp)
         command = task.build(work, binary)
         snapshot = sources(work)
@@ -94,7 +94,7 @@ def run(task, binary, quick, rounds):
         metrics = named(task.binding, actual, task.rows)
         latency = measure(task, actual, rounds)
         if sources(work) != snapshot:
-            raise ValueError("monitor changed XDL sources")
+            raise ValueError("monitor changed Xumi sources")
         data = dict(edges=len(actual), sources=snapshot, inputs=digest(work / "vectors.jsonl"),
                     observed=metrics)
         if not quick:

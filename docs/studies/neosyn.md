@@ -8,7 +8,7 @@
 
 C⏚ 延续 Synflow Cx。[语法](https://github.com/Neosyn-Logic/cg-compiler/blob/e23c08974d6db81868d0a3640bdbf2b5bbe6b89d/plugins/com.neosyn.cg/src/com/neosyn/cg/Cg.xtext#L89-L170)允许叶子任务 `task` 和组合多个实例的 `network` 都接收常量参数。角括号形参归入常量声明，参数可以决定端口宽度和数组深度。[任务手册](https://neosyn.io/docs/language/tasks)说明每组不同实参生成一个特化模块。同一模块定义可以复用，每个硬件实例仍有自己的状态。
 
-任务内同拍语句顺序执行，`fence` 划出周期边界，编译器构造状态机。[仿真手册](https://neosyn.io/docs/bytecode-sim)区分同拍可见的普通端口、下一拍可见的 `push` 和有反压的 `stream`。例如同拍先写数组再读回做判断，C⏚ 预期读到新值，[3.6.0 修复记录](https://github.com/Neosyn-Logic/cg-compiler/blob/e23c08974d6db81868d0a3640bdbf2b5bbe6b89d/CHANGELOG.md#L102-L106)提到这里曾读到旧值。XDL 的 [next 草案](../clocking.md)按旧状态统一取样。移植此类算法时应显式传递新算出的值，RAM 读写冲突另订规则。
+任务内同拍语句顺序执行，`fence` 划出周期边界，编译器构造状态机。[仿真手册](https://neosyn.io/docs/bytecode-sim)区分同拍可见的普通端口、下一拍可见的 `push` 和有反压的 `stream`。例如同拍先写数组再读回做判断，C⏚ 预期读到新值，[3.6.0 修复记录](https://github.com/Neosyn-Logic/cg-compiler/blob/e23c08974d6db81868d0a3640bdbf2b5bbe6b89d/CHANGELOG.md#L102-L106)提到这里曾读到旧值。Xumi 的 [next 草案](../clocking.md)按旧状态统一取样。移植此类算法时应显式传递新算出的值，RAM 读写冲突另订规则。
 
 ## 时钟绑定和复位会改变结果
 
@@ -26,7 +26,7 @@ C⏚ 延续 Synflow Cx。[语法](https://github.com/Neosyn-Logic/cg-compiler/bl
 
 [许可说明](https://github.com/Neosyn-Logic/cg-compiler/blob/e23c08974d6db81868d0a3640bdbf2b5bbe6b89d/NOTICE#L10-L35)区分 MPL-2.0 的前端和 Verilog 生成器、单独授权且不可读的标准库实现，以及商业快仿和 VHDL 后端。[MCP 仿真入口](https://github.com/Neosyn-Logic/cg-agent-kit/blob/eb25d5e9f9b8e7cb155bd0b6d90ec4274a72b726/neosyn_fpga_mcp/cg_mcp_server.py#L3849-L3877)将后端不可用与设计错误分开，可显式选 Icarus。工具还会[检查编译器指纹](https://github.com/Neosyn-Logic/cg-agent-kit/blob/eb25d5e9f9b8e7cb155bd0b6d90ec4274a72b726/neosyn_fpga_mcp/cg_mcp_server.py#L787-L821)，提示会话期间的版本变化。[综合判定](https://github.com/Neosyn-Logic/cg-agent-kit/blob/eb25d5e9f9b8e7cb155bd0b6d90ec4274a72b726/neosyn_fpga_mcp/cg_mcp_server.py#L1754-L1768)按锁存器和数据通路单元计数分类，不能证明功能正确。
 
-## 建议加入 XDL 的验收用例
+## 建议加入 Xumi 的验收用例
 
 1. **参数隔离**　实例化两个同宽计数器，分别使能，再只改其中一个位宽。比较干净构建和增量结果，检查状态独立、特化数量与重建范围。
 2. **跨域路径**　参考 [T318 回归](https://github.com/Neosyn-Logic/cg-compiler/blob/e23c08974d6db81868d0a3640bdbf2b5bbe6b89d/plugins/com.neosyn.cg.tests/src/com/neosyn/cg/tests/ClockDomainCombinationalTest.java#L79-L143)，让 A 域信号穿过两级组合逻辑进入 B 域。要求报告完整路径，改为同域应通过。多域绑定缺失时拒绝按位置猜测。

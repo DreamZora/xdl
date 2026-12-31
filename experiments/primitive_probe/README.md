@@ -1,6 +1,6 @@
 # 能接上同名端口，复位仍会出错
 
-对照 [XDL ShiftIn](../../examples/shift/next.xdl) 取 `W=1` 后直接生成的 Verilog-2001，和 [Yosys v0.52 的 iCE40 SB_DFFESR 仿真模型](https://github.com/YosysHQ/yosys/blob/v0.52/techlibs/ice40/cells_sim.v#L566-L580)。XDL 上升沿优先同步清零，该模型则先查使能，再决定清零或采样。测试台手写两个候选绑定，未改动编译器，未调用自动工艺映射。
+对照 [Xumi ShiftIn](../../examples/shift/next.xum) 取 `W=1` 后直接生成的 Verilog-2001，和 [Yosys v0.52 的 iCE40 SB_DFFESR 仿真模型](https://github.com/YosysHQ/yosys/blob/v0.52/techlibs/ice40/cells_sim.v#L566-L580)。Xumi 上升沿优先同步清零，该模型则先查使能，再决定清零或采样。测试台手写两个候选绑定，未改动编译器，未调用自动工艺映射。
 
 ## 复现
 
@@ -14,7 +14,7 @@ sh experiments/primitive_probe/check.sh /usr/share/yosys/ice40/cells_sim.v
 
 | 绑定 | 使能引脚 | 实测符合预期 | 旧值 1，复位 1，使能 0，数据任意 |
 | --- | --- | ---: | --- |
-| XDL 直接导出的 RTL | 由逻辑描述 | 16/16 | 清零 |
+| Xumi 直接导出的 RTL | 由逻辑描述 | 16/16 | 清零 |
 | 原语按同名信号接线 | `en` | 14/16 | 保持 1，两个数据值都错 |
 | 原语加补偿逻辑 | `en \| rst` | 16/16 | 清零 |
 

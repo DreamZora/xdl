@@ -15,7 +15,7 @@ from .frontend import compile_source
 def load_baseline(root):
     # Give the old relative imports a private package in this same interpreter.
     init = root / "experiments/syntax/__init__.py"
-    spec = spec_from_file_location("_xdl_baseline", init)
+    spec = spec_from_file_location("_xumi_baseline", init)
     package = module_from_spec(spec)
     sys.modules[spec.name] = package
     spec.loader.exec_module(package)
@@ -28,14 +28,14 @@ def check(root, baseline, suite):
     count = 0
     for circuit, params, _ in suite.cases():
         for variant in suite.VARIANTS:
-            path = root / "examples" / circuit / f"{variant}.xdl"
+            path = root / "examples" / circuit / f"{variant}.xum"
             text = path.read_text()
             if baseline(text, params).rtl() != compile_source(text, params).rtl(comments=False):
                 raise SystemExit(f"RTL mismatch: {path} {params}")
             if not params:
                 defaults.append((variant, text))
             count += 1
-    clocks = sorted((root / "examples/clocks").glob("*.xdl"))
+    clocks = sorted((root / "examples/clocks").glob("*.xum"))
     if (count, len(defaults), len(clocks)) != (108, 42, 7):
         raise SystemExit("expected the 2a5d33c40f83 corpus of 108 configurations and 7 clock cases")
     for path in clocks:

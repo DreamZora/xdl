@@ -10,11 +10,11 @@
 
 ```sh
 w=$(mktemp -d)
-set -- assist hold.xdl --review legacy.json
+set -- assist hold.xum --review legacy.json
 "$x" "$@" > "$w/base.json"
-"$x" "$@" --baseline "$w/base.json" --replace hold.xdl=partial.xdl
-"$x" "$@" --baseline "$w/base.json" --replace hold.xdl=partial.xdl --full
-"$x" "$@" --baseline "$w/base.json" --replace hold.xdl=fixed.xdl --full
+"$x" "$@" --baseline "$w/base.json" --replace hold.xum=partial.xum
+"$x" "$@" --baseline "$w/base.json" --replace hold.xum=partial.xum --full
+"$x" "$@" --baseline "$w/base.json" --replace hold.xum=fixed.xum --full
 ```
 
 两套程序均复现：只修复停采清空的草稿局部只查 `stall`，退出 0；全量查出 `priority` 第 2 拍沿后 `value` 实为 5，退出 1。完整修复三项均通过。新流程必须保留独立的同时接收测试，在原件上复现故障，不能把标签当成不影响其余引脚的证明。
@@ -24,12 +24,12 @@ set -- assist hold.xdl --review legacy.json
 换用支持 `intent` 的程序，仍从本目录执行。修复计划中 `stall` 必须能在旧设计上复现错误，而且在候选上观察到停采清空。
 
 ```sh
-set -- assist hold.xdl --review fix.json
+set -- assist hold.xum --review fix.json
 w=$(mktemp -d)
 "$x" "$@" > "$w/base.json"
-"$x" "$@" --baseline "$w/base.json" --replace hold.xdl=partial.xdl
-"$x" "$@" --baseline "$w/base.json" --replace hold.xdl=fixed.xdl
-"$x" "$@" --baseline "$w/base.json" --replace hold.xdl=fixed.xdl --full
+"$x" "$@" --baseline "$w/base.json" --replace hold.xum=partial.xum
+"$x" "$@" --baseline "$w/base.json" --replace hold.xum=fixed.xum
+"$x" "$@" --baseline "$w/base.json" --replace hold.xum=fixed.xum --full
 ```
 
 第一份预览退出 1，第二份退出 0。两次都保留独有输入 `priority`，只跳过与 `stall` 完整前缀一致的 `short`。最后一次对同一稿件直接执行三项。查 `review.intent.decisions` 的理由和 `evidence.stall.original` 的原故障。无需外部工具。

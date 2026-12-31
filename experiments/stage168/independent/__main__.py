@@ -63,7 +63,7 @@ def check(work, exe, jit, arm, n, join):
     if arm == "library" and n == 2:
         for name, old, new, first in FAULTS[join]:
             require(text.count(old) == 1, name)
-            change = dict(overlays={"/project/encoder.xdl": text.replace(old, new)})
+            change = dict(overlays={"/project/encoder.xum": text.replace(old, new)})
             faults.append((name, change, first))
     good, *bad = replay(work, exe, req, rows, "interpreter", faults)
     replay(work, jit, req, rows, "orc", faults)

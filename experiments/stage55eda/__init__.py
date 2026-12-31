@@ -1,4 +1,4 @@
-"""Independent fixture expectations for native XDL package use and external EDA."""
+"""Independent fixture expectations for native Xumi package use and external EDA."""
 from dataclasses import dataclass
 from pathlib import Path
 from shutil import copytree
@@ -47,8 +47,8 @@ def fixtures(work, ice, xilinx, *, loom_package=loom.PACKAGE):
     double = work / "paired swap"
     xc7.swap(double, [(1, 2), (4, 5)])
 
-    reg = bank.EXAMPLE / "Bank.xdl"
-    weave = loom.EXAMPLE / "Braid.xdl"
+    reg = bank.EXAMPLE / "Bank.xum"
+    weave = loom.EXAMPLE / "Braid.xum"
     select = ROOT / xc7.TOP
     shared = (bank.LOCAL, bank.ICE)
     return {

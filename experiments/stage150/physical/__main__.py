@@ -1,4 +1,4 @@
-"""Validate the three explicitly emitted XDL adapters against independent traces."""
+"""Validate the three explicitly emitted Xumi adapters against independent traces."""
 from argparse import ArgumentParser
 from pathlib import Path
 from shutil import copytree, which
@@ -51,7 +51,7 @@ def first_visible(events):
 def check(work, exe, arm, case, engine, full):
     design, rows, counts, _, accepted = case
     mode = "events" if arm == "crossing" else "sim"
-    source = arm + ".xdl"
+    source = arm + ".xum"
     vectors = arm + ".jsonl"
     broken = corrupt(rows, accepted)
     (work / vectors).write_text(encode(rows))
@@ -90,7 +90,7 @@ def compare_variants(work, compiler, sources, reports):
             "sync schedule or delivered stream differs")
     yosys = which("yosys")
     require(yosys, "missing Yosys")
-    doc = json.loads(call(work, compiler, "diff", "fifo.xdl", "pipeline.xdl", *LIBRARY,
+    doc = json.loads(call(work, compiler, "diff", "fifo.xum", "pipeline.xum", *LIBRARY,
                           "--sim", "fifo.jsonl", "--transaction", "dst_valid&dst_ready:dst_data",
                           "--synth", "all", "--yosys", yosys, "--json"))
     run = doc["behavior"]
@@ -131,7 +131,7 @@ def verify(work, exe, library, jit):
             require(sample["latency"] == case[2]["first_delay"]
                     and sample["capacity_at_least"] == case[2]["cancelled"], sample)
             text = call(work, exe, "wiring", "emit", contract, arm, *LIBRARY)
-            name = arm + ".xdl"
+            name = arm + ".xum"
             (work / name).write_text(text)
             checked = json.loads(call(work, exe, "wiring", "check", contract, name, *LIBRARY))
             for key in ("sampled", "estimate"):
