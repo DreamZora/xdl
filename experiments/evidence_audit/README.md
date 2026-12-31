@@ -38,3 +38,17 @@ set -- '*.rs' '*.sh' '*.S' '*.tcl' '*.ys' '*.c' '*.cpp' '*.h' '*.sv' '*.v' '*.sc
 git ls-files "$@" | wc -l
 git grep -nE 'experiments/[^[:space:]"]+\.(json|jsonl|csv|tsv|gz|lock|log|txt)\b' -- "$@"
 ```
+
+## 原版失败与修复后的结果
+
+工作树中被替换的示例源码、激励不会全落在上述报告筛查范围内。对同一批 616 个模块逐项核验，在 `a52a4322` 有 **20 个模块的 26 项测试失败**。其中一项是 [71b 的 RAM 报告](../stage71/README.md)；其余 25 项涉及历史电路、激励和首差位置，例如 UART、RLE、AXI、RV32 与读写存储器。修复后在 `fec2967e` 的代码上，原选取的 **2,499 项均通过，没有跳过**。这是归档相关抽查，不覆盖所有工程和外部工具。
+
+从仓库根执行，使用完整 Git 历史和对应实验的工具环境，先构建 `target/release/xdl`。两份清单是原修订的测试选择器，不随测试新增而扩大。第一条复查[原失败项](evidence/a52a4322/failed.txt)，第二条按模块分进程复测[原抽样](evidence/a52a4322/sample.txt.gz)。
+
+```sh
+d=experiments/evidence_audit/evidence/a52a4322
+xargs python3 -B -m unittest < "$d/failed.txt"
+gzip -dc "$d/sample.txt.gz" | xargs -L 1 -P 4 python3 -B -m unittest -q
+```
+
+增加新测量时，按[防覆盖检查](../evidence_guard/README.md)将输出另存，不能替换上述选择器或发布报告。
