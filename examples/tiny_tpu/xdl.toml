@@ -1,0 +1,29 @@
+version = 1
+top = "TinyTpu"
+source = "TinyTpu.xdl"
+libs = ["Input4.xdl", "Controller4.xdl", "Array4.xdl", "Result4.xdl", "Pe.xdl", "../mac/Mul8.xdl"]
+tests = { signed_product = "matrix.jsonl" }
+
+[[config]]
+name = "array"
+
+[[config]]
+name = "cell"
+top = "Pe"
+source = "Pe.xdl"
+libs = ["../mac/Mul8.xdl"]
+tests = { reload = "short.jsonl" }
+
+[[config]]
+name = "row"
+top = "PeRow"
+source = "PeRow.xdl"
+libs = ["Pe.xdl", "../mac/Mul8.xdl"]
+tests = { pass_activation = "row.jsonl" }
+
+[[config]]
+name = "column"
+top = "PeColumn"
+source = "PeColumn.xdl"
+libs = ["Pe.xdl", "../mac/Mul8.xdl"]
+tests = { pass_sum = "column.jsonl" }
