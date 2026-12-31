@@ -1,0 +1,12 @@
+version = 1
+top = "frame"
+source = "frame.xdl"
+tests = { layout = "frame.jsonl" }
+
+[[config]]
+name = "padded"
+
+[[config]]
+name = "aligned"
+params = { W = 15 }
+tests = { layout = "aligned.jsonl" }

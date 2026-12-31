@@ -1,11 +1,8 @@
-import std.product as P
-
+// Interpret the same input bits as unsigned words and as two's-complement words.
 module Products[A: pos = 8, B: pos = 8](
     in a: uint[A], in b: uint[B],
     out unsigned_full: uint[A + B], out signed_full: uint[A + B]
 ) {
-    inst u = P.XUnsignedProduct[A = A, B = B](a = a, b = b)
-    inst s = P.XSignedProduct[A = A, B = B](a = a, b = b)
-    drive unsigned_full = u.product
-    drive signed_full = s.product
+    drive unsigned_full = umul(a, b)
+    drive signed_full = smul(a, b)
 }

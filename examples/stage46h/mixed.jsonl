@@ -1,0 +1,4 @@
+{"inputs":{"a":15,"b":2},"expect":{"unsigned_full":30,"signed_full":126}}
+{"inputs":{"a":8,"b":4},"expect":{"unsigned_full":32,"signed_full":32}}
+{"inputs":{"a":7,"b":4},"expect":{"unsigned_full":28,"signed_full":100}}
+{"inputs":{"a":15,"b":7},"expect":{"unsigned_full":105,"signed_full":1}}

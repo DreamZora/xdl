@@ -1,0 +1,5 @@
+version = 1
+top = "ProductView"
+source = "ProductView.xdl"
+library_roots = ["../../stdlib"]
+tests = { fields = "short.jsonl" }

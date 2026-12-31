@@ -1,0 +1,42 @@
+{
+  "dependencies": [],
+  "format": "xdl-lock-v1",
+  "imports": {
+    "../../stdlib/std/bits.xdl": {
+      "key": "std.bits",
+      "kind": "library",
+      "library": "bit_ops",
+      "name": "bit_ops",
+      "public": true,
+      "sha256": "dfba99ee6ead0e88c22bfeb4121fcd7c6730fedc6addd3bc957d7d9b3b9afdb4"
+    },
+    "../../stdlib/std/mask_merge.xdl": {
+      "key": "std.bits",
+      "kind": "module",
+      "library": "bit_ops",
+      "name": "mask_merge",
+      "public": true,
+      "sha256": "b92176df9547d283e33e443e59ddfc8fb33d8a4c95d9120409d73882077fab8d"
+    },
+    "../../stdlib/std/select_range.xdl": {
+      "key": "std.bits",
+      "kind": "module",
+      "library": "bit_ops",
+      "name": "select_range",
+      "public": true,
+      "sha256": "45cc9f215a6482f0492a93b4eeb0116f744edbe064d4b5e981d72e6318b9041a"
+    }
+  },
+  "libraries": {
+    "std.bits": {
+      "path": "../../stdlib/std/bits.xdl",
+      "sha256": "dfba99ee6ead0e88c22bfeb4121fcd7c6730fedc6addd3bc957d7d9b3b9afdb4",
+      "used": true
+    }
+  },
+  "library_roots": [
+    "../../stdlib"
+  ],
+  "packages": {},
+  "target": null
+}

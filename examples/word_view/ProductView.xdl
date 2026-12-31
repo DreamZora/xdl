@@ -1,18 +1,24 @@
-import std.words as Words
+import std.bits as bit_ops
 
-// Multiply, halve and read/replace a field. The low bit of the field is offset.
-// An invalid offset leaves the scaled value unchanged and returns no old field.
+// Halve the full product, then replace a three-bit field at the requested offset.
+// Reject partial writes: offsets 6..15 leave all eight bits untouched.
 module ProductView(
     in a: uint[4], in b: uint[4], in signed_mode: bit,
     in offset: uint[4], in patch: uint[3],
     out valid: bit, out old_field: uint[3], out updated: uint[8]
 ) {
-    let product: uint[8] = signed_mode ? smul(a, b) : umul(a, b)
-    let scaled = signed_mode ? sar(product, 1) : shr(product, 1)
-    inst field = Words.XWindow[W = 8, N = 3](
-        data_in = scaled, offset = offset, replacement = patch
+    let scaled = signed_mode ? sar(smul(a, b), 1) : shr(umul(a, b), 1)
+    // Only three bits steer the shifters. Never wrap offsets 8..15 to 0..7.
+    let start = slice(offset, 2, 0)
+    inst field = bit_ops.select_range[W = 8, N = 3](data = scaled, offset = start)
+    let fits = !bit_at(offset, 3) & field.valid
+    let mask: uint[8] = 7
+    let pad: uint[5] = 0
+    inst update = bit_ops.mask_merge[W = 8](
+        prior = scaled, replacement = shl(cat(pad, patch), start),
+        mask = fits ? shl(mask, start) : 0
     )
-    drive valid = field.valid
-    drive old_field = field.extracted
-    drive updated = field.updated
+    drive valid = fits
+    drive old_field = fits ? field.value : 0
+    drive updated = update.merged
 }
