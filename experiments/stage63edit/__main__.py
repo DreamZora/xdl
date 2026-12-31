@@ -7,6 +7,8 @@ import shutil
 import subprocess
 
 from experiments.stage61.__main__ import PKG, digest, require
+from ..holdout import original
+from ..stage52.fixtures import copy_fixture
 from . import HERE, ORDER, SCENARIOS, SOURCE, TIMING, TOP, write_packet
 from .grade import grade, invoke, public, review, expected, submission
 
@@ -89,7 +91,13 @@ def faults(key, path, out, compiler, liberty, lock):
 def score(args, lock, key):
     result = dict(passed=False, attempts={})
     for attempt, limit in (("first", 300), ("retry", 120)):
-        path = HERE/"answers"/key/attempt
+        answer = original(HERE/"answers")/key/attempt
+        if not answer.is_dir():
+            result["error"] = f"missing {attempt}"
+            break
+        path = copy_fixture(answer, args.out/"inputs"/key/attempt)
+        reviewed = path/"reviewed.toml"
+        reviewed.write_text(reviewed.read_text().replace(".xdl$", ".xumi$"))
         if not all((path/f).is_file() for f in ("start", "end", "extra.json", *SOURCE)):
             result["error"] = f"missing {attempt}"
             break

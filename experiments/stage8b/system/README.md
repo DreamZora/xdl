@@ -1,6 +1,6 @@
 # 8b.4 原生存储整机
 
-[NativeMcu 生成器](__init__.py)把 [BootRom](../../../examples/storage/mcu/BootRom.xdl) 与 [ScratchRam](../../../examples/storage/mcu/ScratchRam.xdl) 接到原 Mcu 的两路存储接口。CPU 的请求、ROM 取指数据、RAM 写入和响应都在 Xumi 内闭环。参考侧继续运行原系统模型，外设和第二主机的输入按原轨迹重放。逐拍比较在第一个偏差处停止，未检验新的外部输入序列。
+[NativeMcu 生成器](__init__.py)把 [BootRom](../../../examples/storage/mcu/BootRom.xum) 与 [ScratchRam](../../../examples/storage/mcu/ScratchRam.xum) 接到原 Mcu 的两路存储接口。CPU 的请求、ROM 取指数据、RAM 写入和响应都在 Xumi 内闭环。参考侧继续运行原系统模型，外设和第二主机的输入按原轨迹重放。逐拍比较在第一个偏差处停止，未检验新的外部输入序列。
 
 ## 复现
 

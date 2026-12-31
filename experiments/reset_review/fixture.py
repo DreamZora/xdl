@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from ..r8 import generate
-from ..r8.hardware.pins import INPUTS as BOARD, OUTPUTS, TOP
+from ..r8.hardware.pins import INPUTS as BOARD, OUTPUTS
 from ..stage5.runner import edit
 from ..stage7d.measure import digest
 from ..stage8b.system import image_text

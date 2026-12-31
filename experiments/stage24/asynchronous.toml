@@ -3,6 +3,6 @@ source = "clk_src"
 target = "clk_dst"
 reason = "Independent oscillators. Only request and response first stages were reviewed."
 waive = [
-    "EventBridge.link$req -> EventBridge.xum$link$req_sync$meta",
-    "EventBridge.link$ack -> EventBridge.xum$link$ack_sync$meta"
+    "EventBridge.link$req -> EventBridge.xumi$link$req_sync$meta",
+    "EventBridge.link$ack -> EventBridge.xumi$link$ack_sync$meta"
 ]

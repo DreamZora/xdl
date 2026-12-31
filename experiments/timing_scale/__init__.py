@@ -62,7 +62,7 @@ def n4b(work):
     return "Fabric", paths, rejected[65536][0]
 
 
-def cases(work, kind):
+def cases(work, kind, *, archived=False):
     top, paths, fault = (n4b if kind == "n4b" else deep)(work)
     n = kind == "n4b"
     files = sorted(p.name for p in work.glob("*.xum") if p.stem != top)
@@ -76,7 +76,12 @@ def cases(work, kind):
                    failure=(fail, broken, board.replace("10ns", "100MHz")))
     data = {p.name: digest(p) for p in work.iterdir() if p.name != req["top"]}
     data["updates"] = updates
-    fingerprint = sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+    # File names enter the request fingerprint. Reconstruct the archived names
+    # only for the previous report, leaving current workload identities intact.
+    payload = json.dumps(data, sort_keys=True)
+    if archived:
+        payload = payload.replace('.xumt"', '.xdlt"').replace('.xum"', '.xdl"')
+    fingerprint = sha256(payload.encode()).hexdigest()
     expected = [(p, m) for p, m, clock in paths if clock]
     stats = dict(paths=len(paths), path_bytes=sum(len(p) for p, _, _ in paths), pins=len(expected),
                  checks=0 if n else 32768, fault=fault, inputs_sha256=fingerprint)

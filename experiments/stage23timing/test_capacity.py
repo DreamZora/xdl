@@ -15,7 +15,7 @@ def load(name):
 class Capacity(unittest.TestCase):
     def test_same_inputs_and_first_error(self):
         with TemporaryDirectory() as tmp:
-            _, expected, inventory = cases(Path(tmp)/"n4b", "n4b")
+            _, expected, inventory = cases(Path(tmp)/"n4b", "n4b", archived=True)
         before = load("baseline")["cases"]["n4b"]
         data = load("results")["cases"]["n4b"]
         self.assertEqual(len(expected), 43364)

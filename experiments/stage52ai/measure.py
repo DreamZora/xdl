@@ -8,6 +8,7 @@ from statistics import median
 import subprocess
 from time import perf_counter_ns
 
+from ..holdout import submitted
 from ..stage33b.__main__ import digest
 from ..stage39c import require
 from . import FILES, HERE, WIDTHS
@@ -43,7 +44,7 @@ def main():
             answer = record["answers"][name]
             label = "first" if answer["first"]["passed"] else "repair"
             require(label in answer and answer[label]["passed"], "no comparable answer for "+name)
-            source = HERE/"answers"/name/label/FILES[kind]
+            source = submitted(HERE/"answers")/name/label/FILES[kind]
             require(digest(source) == answer[label]["answer"], "submission changed")
             path = root/name
             path.mkdir()

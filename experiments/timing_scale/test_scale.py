@@ -25,7 +25,7 @@ class TimingScale(unittest.TestCase):
         self.assertEqual(set(record["cases"]), {"deep", "n4b"})
         for kind, result in record["cases"].items():
             with TemporaryDirectory() as tmp:
-                _, expected, stats = cases(Path(tmp)/kind, kind)
+                _, expected, stats = cases(Path(tmp)/kind, kind, archived=True)
             self.assertEqual(result["inputs"], stats)
             before = self.baseline["cases"][kind]
             self.assertEqual(before["inputs"], stats)
@@ -50,8 +50,8 @@ class TimingScale(unittest.TestCase):
         conflict = deep["diagnostics"]["all"]
         self.assertEqual(conflict["instance"], deep["inputs"]["fault"])
         self.assertEqual(conflict["code"], "E_TIMING_CONFLICT")
-        self.assertEqual(conflict["primary"]["file"], "last.xumt")
-        self.assertEqual(conflict["secondary"]["file"], "clock.xumt")
+        self.assertEqual(conflict["primary"]["file"], "last.xdlt")
+        self.assertEqual(conflict["secondary"]["file"], "clock.xdlt")
         guard = n4b["diagnostics"]
         self.assertEqual(guard["base"], guard["repeat"])
         self.assertEqual(guard["candidate"]["primary"], guard["base"]["primary"])

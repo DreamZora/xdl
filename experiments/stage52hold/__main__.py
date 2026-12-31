@@ -40,7 +40,8 @@ def main():
     jobs = {}
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         for style in STYLES:
-            require(first["files"][style] == sources(style), "edited first submission")
+            expected = {Path(k).with_suffix(".xum").name: v for k, v in first["files"][style].items()}
+            require(expected == sources(style), "edited first submission")
             cases = report["results"][style] = {}
             for top, params_list in CASES.items():
                 for params in params_list:

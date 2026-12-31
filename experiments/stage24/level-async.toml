@@ -2,4 +2,4 @@ kind = "asynchronous"
 source = "clk_src"
 target = "clk_dst"
 reason = "The held level changes only at the source register and feeds this two-flop synchronizer."
-waive = ["LevelBridge.held -> LevelBridge.xum$sampled$meta"]
+waive = ["LevelBridge.held -> LevelBridge.xumi$sampled$meta"]

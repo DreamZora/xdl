@@ -114,7 +114,7 @@ class Inputs(unittest.TestCase):
         spec = tomllib.loads((HERE/"asynchronous.toml").read_text())
         clocks = model.clocks(meta, spec)
         bad = (dict(waive=["*"]), dict(reason=" "), dict(waive=spec["waive"]*2),
-               dict(waive=["EventBridge.xum$link$req_sync$meta -> EventBridge.link$req_sync"]))
+               dict(waive=["EventBridge.xumi$link$req_sync$meta -> EventBridge.link$req_sync"]))
         for change in bad:
             with self.assertRaisesRegex(ValueError, "E_WAIVER"):
                 model.chains(meta, graph, clocks, spec | change)
