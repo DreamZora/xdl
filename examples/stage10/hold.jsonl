@@ -1,0 +1,11 @@
+{"inputs":{"clk":0,"lhs":0,"rhs":0},"expect":{"sum":null}}
+{"inputs":{"clk":1,"lhs":15,"rhs":15},"expect":{"sum":null}}
+{"inputs":{"clk":1,"lhs":0,"rhs":0},"expect":{"sum":null}}
+{"inputs":{"clk":0,"lhs":1,"rhs":0},"expect":{"sum":null}}
+{"inputs":{"clk":1,"lhs":2,"rhs":1},"expect":{"sum":30}}
+{"inputs":{"clk":1,"lhs":3,"rhs":2},"expect":{"sum":30}}
+{"inputs":{"clk":0,"lhs":4,"rhs":3},"expect":{"sum":30}}
+{"inputs":{"clk":0,"lhs":5,"rhs":4},"expect":{"sum":30}}
+{"inputs":{"clk":1,"lhs":6,"rhs":5},"expect":{"sum":3}}
+{"inputs":{"clk":0,"lhs":7,"rhs":6},"expect":{"sum":3}}
+{"inputs":{"clk":1,"lhs":8,"rhs":7},"expect":{"sum":11}}

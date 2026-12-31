@@ -1,8 +1,9 @@
 """Hand-written L0 oracles. No results are inferred from the compiler's graph."""
 from dataclasses import dataclass
-from pathlib import Path
 
-EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
+from ..example_history import ROOT
+
+EXAMPLES = ROOT / "examples"
 PLAIN = (EXAMPLES / "blink/next.xdl").read_text()
 MERGED = (EXAMPLES / "timing/Blink.xdl").read_text()
 BOARDS = {f"board{n}.xdlt": (EXAMPLES / f"timing/board{n}.xdlt").read_text() for n in (50, 100)}

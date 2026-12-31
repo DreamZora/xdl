@@ -4,8 +4,9 @@ source = "PipeAdd.xdl"
 timing = ["p10.xdlt", "ports.xdlt"]
 
 [tests]
-# The stage10 adapter runs the resetless pipeline with --events.
+# Use --events: the two rising edges before the first known sum matter.
 events = "events.jsonl"
+hold = "hold.jsonl"
 
 [target]
 device = "sg13g2.toml"

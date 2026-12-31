@@ -1,0 +1,10 @@
+{"inputs":{"rst":1,"en_a":1,"en_b":1},"expect":{"a":0,"b":0}}
+{"inputs":{"rst":0,"en_a":1,"en_b":0},"before":{"a":0,"b":0},"expect":{"a":1,"b":0}}
+{"inputs":{"rst":0,"en_a":0,"en_b":1},"before":{"a":1,"b":0},"expect":{"a":1,"b":1}}
+{"inputs":{"rst":0,"en_a":1,"en_b":1},"before":{"a":1,"b":1},"expect":{"a":0,"b":2}}
+{"inputs":{"rst":0,"en_a":0,"en_b":0},"before":{"a":0,"b":2},"expect":{"a":0,"b":2}}
+{"inputs":{"rst":0,"en_a":1,"en_b":1},"before":{"a":0,"b":2},"expect":{"a":1,"b":3}}
+{"inputs":{"rst":0,"en_a":1,"en_b":1},"before":{"a":1,"b":3},"expect":{"a":0,"b":0}}
+{"inputs":{"rst":0,"en_a":1,"en_b":0},"before":{"a":0,"b":0},"expect":{"a":1,"b":0}}
+{"inputs":{"rst":1,"en_a":1,"en_b":1},"before":{"a":1,"b":0},"expect":{"a":0,"b":0}}
+{"inputs":{"rst":0,"en_a":0,"en_b":1},"before":{"a":0,"b":0},"expect":{"a":0,"b":1}}

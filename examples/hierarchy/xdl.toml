@@ -1,0 +1,14 @@
+version = 1
+top = "Pair"
+source = "Pair.xdl"
+libs = ["Lane.xdl", "../counter/next.xdl"]
+timing = ["../timing/Pair.xdlt", "../timing/wide.xdlt"]
+tests = { enables = "short.jsonl" }
+
+[[config]]
+name = "default"
+
+[[config]]
+name = "wrap"
+params = { W = 1 }
+tests = { enables = "wrap.jsonl" }

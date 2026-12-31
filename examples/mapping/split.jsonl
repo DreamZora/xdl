@@ -1,0 +1,7 @@
+{"inputs":{"rst":1,"data_a":4,"data_b":5},"expect":{"a":4,"b":5,"copy_a":4,"copy_b":5}}
+{"inputs":{"rst":0,"data_a":255,"data_b":254},"before":{"a":255,"b":254,"copy_a":255,"copy_b":254},"expect":{"a":0,"b":1,"copy_a":0,"copy_b":1}}
+{"inputs":{"rst":0,"data_a":250,"data_b":250},"before":{"a":251,"b":253,"copy_a":251,"copy_b":253},"expect":{"a":252,"b":0,"copy_a":252,"copy_b":0}}
+{"inputs":{"rst":0,"data_a":5,"data_b":200},"before":{"a":7,"b":206,"copy_a":7,"copy_b":206},"expect":{"a":8,"b":209,"copy_a":8,"copy_b":209}}
+{"inputs":{"rst":0,"data_a":252,"data_b":242},"before":{"a":255,"b":251,"copy_a":255,"copy_b":251},"expect":{"a":0,"b":254,"copy_a":0,"copy_b":254}}
+{"inputs":{"rst":1,"data_a":43,"data_b":101},"before":{"a":47,"b":113,"copy_a":47,"copy_b":113},"expect":{"a":43,"b":101,"copy_a":43,"copy_b":101}}
+{"inputs":{"rst":0,"data_a":64,"data_b":252},"before":{"a":64,"b":252,"copy_a":64,"copy_b":252},"expect":{"a":65,"b":255,"copy_a":65,"copy_b":255}}
