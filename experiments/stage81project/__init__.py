@@ -8,8 +8,10 @@ import select
 import shutil
 import subprocess
 
+from experiments.example_history import ROOT as SNAPSHOT
+
 HERE = Path(__file__).resolve().parent
-EXAMPLE = HERE.parents[1]/"examples/stage81"
+EXAMPLE = SNAPSHOT / "examples/stage81"
 CWD = "/独立 工程"
 TOP = "src/FrameCheck.xdl"
 HELPER = "src/Fold.xdl"

@@ -1,5 +1,6 @@
-module Fold(in data: uint[4], out parity: bit) {
-    let lo = bit_at(data, 0) ^ bit_at(data, 1)
-    let hi = bit_at(data, 2) ^ bit_at(data, 3)
-    drive parity = lo ^ hi
+module Fold[W: pos = 4](in data: uint[W], out parity: bit) {
+    array Bits[W]: bit
+    fn combine(a: bit, b: bit) -> bit { return a ^ b }
+    let bits_in = Bits(data)
+    drive parity = array_reduce(bits_in, combine)
 }

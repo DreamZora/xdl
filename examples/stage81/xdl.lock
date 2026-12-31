@@ -1,0 +1,76 @@
+{
+  "dependencies": [],
+  "extensions": {
+    "format": "xdl-extensions-v2",
+    "packages": {
+      "lab.status": {
+        "dependencies": [],
+        "files": {
+          "StatusCell.v": "276c0c04eab850d89b6107a8a4856cad1d3312a36dcb3e7f1dbc29068b1f81e5",
+          "held_bit.xdl": "604120b8180f08908da0d7b6268385e6c9f11c7b149cab5030c69026e22a6299",
+          "package.toml": "c3281651ff0c987ef03cc6be22ac49435706068e0bb69277095b75e48ed49afc",
+          "storage.xdl": "1990bcb7b229f6ceb29f6f427a69dedf6e6e7c996e21d13f8a365048e23d5de1"
+        },
+        "path": "status",
+        "schema": 2,
+        "tasks": [],
+        "version": "2.0.0"
+      }
+    },
+    "roots": {
+      "lab.status": "lab.status"
+    }
+  },
+  "format": "xdl-lock-v1",
+  "imports": {
+    "libs/even/demo/parity.xdl": {
+      "key": "demo.parity",
+      "kind": "library",
+      "library": "parity",
+      "name": "parity",
+      "public": true,
+      "sha256": "87083d675aa442f3ad800468140508d7c680efb7e59967b3c37968beb52ad620"
+    },
+    "libs/even/demo/rule.xdl": {
+      "key": "demo.parity",
+      "kind": "module",
+      "library": "parity",
+      "name": "rule",
+      "public": true,
+      "sha256": "fad046006e192a31f57b3e8304a228274d3a49533dff73bd5b71ae887796d17d"
+    },
+    "status/held_bit.xdl": {
+      "key": "lab.status.storage",
+      "kind": "module",
+      "library": "storage",
+      "name": "held_bit",
+      "public": true,
+      "sha256": "604120b8180f08908da0d7b6268385e6c9f11c7b149cab5030c69026e22a6299"
+    },
+    "status/storage.xdl": {
+      "key": "lab.status.storage",
+      "kind": "library",
+      "library": "storage",
+      "name": "storage",
+      "public": true,
+      "sha256": "1990bcb7b229f6ceb29f6f427a69dedf6e6e7c996e21d13f8a365048e23d5de1"
+    }
+  },
+  "libraries": {
+    "demo.parity": {
+      "path": "libs/even/demo/parity.xdl",
+      "sha256": "87083d675aa442f3ad800468140508d7c680efb7e59967b3c37968beb52ad620",
+      "used": true
+    },
+    "lab.status.storage": {
+      "path": "status/storage.xdl",
+      "sha256": "1990bcb7b229f6ceb29f6f427a69dedf6e6e7c996e21d13f8a365048e23d5de1",
+      "used": true
+    }
+  },
+  "library_roots": [
+    "libs/even"
+  ],
+  "packages": {},
+  "target": null
+}

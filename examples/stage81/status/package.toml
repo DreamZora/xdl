@@ -1,17 +1,17 @@
-schema = 1
+schema = 2
 name = "lab.status"
-version = "1.0.0"
+version = "2.0.0"
 
 [files]
 index = "storage.xdl"
-behavior = "HeldBit.xdl"
+behavior = "held_bit.xdl"
 model = "StatusCell.v"
 
 [libraries]
 storage = "index"
 
 [bindings.flag]
-logical = "lab.status.storage.HeldBit"
+logical = "lab.status.storage.held_bit"
 device = "bench"
 cell = "StatusCell"
 model = "model"

@@ -1,4 +1,4 @@
-module HeldBit(
+module held_bit(
     in clk: clock, in rst: bit, in update: bit, in value: bit, out q: bit
 ) {
     sync rising(clk) reset high(rst) {

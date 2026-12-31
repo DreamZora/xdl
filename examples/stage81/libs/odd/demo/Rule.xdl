@@ -1,3 +1,0 @@
-module Rule(in total: bit, in sent: bit, out mismatch: bit) {
-    drive mismatch = !(total ^ sent)
-}

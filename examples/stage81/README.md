@@ -1,38 +1,50 @@
-# 从半字节流校验一帧
+# 校验整帧数据的奇偶性
 
-将这个目录复制到任意空目录，准备 Linux x86-64 版 `xdl`、GNU Make、`/bin/sh`、`mkdir` 和 `rm`。进入复制后的目录。下面假定已将可信的 `xdl` 放在该目录里。也可将变量改为解包后可执行文件的绝对路径。
+从仓库根运行。两份清单选择同名库 `demo.parity` 的不同实现，各自的工程锁覆盖库根、成员和配套扩展。两组向量各检查 12 拍：第 4 拍接收帧尾，偶校验报告 `bad=1`，奇校验报告 `bad=0`。
 
 ```sh
-export XDL="$PWD/xdl"
-make
-cat build/trace.jsonl
+x="$PWD/target/release/xdl"
+"$x" project examples/stage81/xdl.toml --locked
+"$x" project examples/stage81/odd.toml --locked
+```
+
+[帧校验器](src/FrameCheck.xdl)只在上升沿前 `valid & ready` 成立时接收数据。[单字校验](src/Fold.xdl)将 W 位输入按位分组，用 `array_reduce` 生成异或树，默认 W=4。最后一个字也参与当前帧的校验，`parity` 只在这次交付时有意义。沿后 `done` 表示刚完成一帧，`bad` 保留最近一次结果。同步高复位优先，丢弃在途帧并清零。
+
+## 换成 9 位，检查尾项受阻
+
+进入本目录，使用显式根和扩展锁。换为奇校验时将 `libs/even` 改成 `libs/odd`，不要同时传入两根。
+
+```sh
+cd examples/stage81
+set -- src/FrameCheck.xdl --lib src/Fold.xdl --library-root libs/even \
+    --extension status --extension-lock status.lock
+"$x" "$@" -P W=9 --verify --sim vectors/stalled.jsonl
+```
+
+[7 拍输入](vectors/stalled.jsonl)将尾项阻塞两拍。预期 `completion` 检查 6 次，`hold_verdict` 检查 4 次，`blocked_tail` 命中 2 次。断言核对握手和结果保持；具体奇偶值由上面的工程向量另验。
+
+## 验证绑定后的实际单元
+
+[扩展清单](status/package.toml)把 [held_bit](status/held_bit.xdl) 绑定到 [StatusCell.v](status/StatusCell.v)。解释器只运行 XDL。审阅模型后，显式指定 Icarus 和 vvp，对两种 RTL 各验证 16 个寄存器转移。输出目录必须尚不存在。
+
+```sh
+out=$(mktemp -d)
+"$x" bind "$@" --device bench --out "$out/cell" --verify \
+    --iverilog "$(command -v iverilog)" --vvp "$(command -v vvp)"
+```
+
+在 `binding.json` 中确认 `physical_verification` 为 `passed`。实例 `FrameCheck.verdict` 的 `connections` 对应原始设计，`bound_connections` 对应替换后的引脚。这里验证数字行为，不判断器件时序。
+
+## 用 Make 切换根与检查恢复
+
+可选的 [Makefile](Makefile) 同时输出逐拍轨迹、源码图和逻辑、绑定两种 RTL。每次构建只在命令成功且 `build/verified` 存在时使用产物。
+
+```sh
+export XDL="$x"
 make MODE=odd
 make MODE=even
 ```
 
-默认用偶校验。每次构建先核对 12 拍轨迹，通过后输出逻辑和绑定后的 `.v`、`.sv`、来源图和绑定报告。只在本次 `make` 成功且 `build/verified` 存在时使用结果。失败后可能留下旧文件或前几拍轨迹。单个目录一次只跑一个 Make 命令。
+用 `make EXTRA_ROOT=libs/odd` 制造同键冲突，预期 `E_LIBRARY`；用 `make MODE=even ROOT=libs/odd` 将错误库接入偶校验向量，预期第 4 拍报告 `bad` 不同。恢复默认配置后重新运行 `make`。
 
-## 读电路
-
-`src/FrameCheck.xdl` 在时钟上升沿同步复位，复位丢弃未完成帧并清除两个输出。其他沿仅在 `valid` 和 `ready` 同时为 1 时接收四位 `data`。接收 `last=1` 的数据时，一并检查该帧的 `parity`。偶校验要求全帧数据和校验位里 1 的总数为偶数，奇校验相反。校验位只在最后一项有意义。沿后 `done` 指示这一拍完成帧，`bad` 保留最近完成帧的校验错误。连续两帧可以在相邻两拍完成。
-
-- `src/Fold.xdl` 是用 `--lib` 传入的普通模块。顶层还需要一个用户库和一个工程自带的器件包。
-- `libs/even` 与 `libs/odd` 各自提供同名 `demo.parity`。Make 的 `MODE` 同时选择给 `--library-root` 的目录与自检输入。自定义路径可设置 `ROOT` 和 `VECTORS`。用户库和顶层需通过自己的版本管理固定。
-- `status` 是显式 `--extension` 目录。逻辑状态单元位于 `status/HeldBit.xdl`，器件 `bench` 的独立模型为 `status/StatusCell.v`。物理 RTL 需要配套模型。解释器只跑 XDL，正常返回并不验证这个模型。同步复位优先于写使能。物理时序未验证。
-
-## 直接用命令行
-
-```sh
-"$XDL" src/FrameCheck.xdl --lib src/Fold.xdl --library-root libs/even \
-    --extension status --extension-lock status.lock --sim vectors/even.jsonl
-"$XDL" src/FrameCheck.xdl --lib src/Fold.xdl --library-root libs/even \
-    --extension status --extension-lock status.lock --device bench --emit binding
-```
-
-从 `build/binding.json` 的 `instances["FrameCheck.verdict"]` 查具体实例。`connections` 对应 `logical.v` 与 `logical.sv`。查 `bound.v` 和 `bound.sv` 时用 `bound_connections` 定位逻辑端口，`rtl_line` 和 `sv_line` 定位物理单元。
-
-## 验证失败后恢复
-
-用 `make EXTRA_ROOT=libs/odd` 同时提供两个根，预期在顶层第 1 行报告 `E_LIBRARY`。用 `make ROOT=libs/odd MODE=even` 故意让库和向量不匹配，预期在第 4 拍报告 `bad` 不同。再次 `make` 即可恢复默认配置。
-
-只有在确认扩展包的全部改动后才单独运行 `make lock`，检查 `status.lock` 的变化，再运行 `make`。回退时一起恢复 `status/` 内容和原锁。更改外部模型后还应独立回放两份绑定 RTL。
+改动库或扩展后先检查变更原因。确认变更时，在本目录用 `"$x" project xdl.toml --write-lock` 和 `"$x" project odd.toml --write-lock` 更新工程锁。如改了扩展，还要用 `"$x" --extension status --emit extension-lock -o status.lock` 更新独立绑定用的扩展锁，再运行数字验证。

@@ -1,16 +1,18 @@
 {
-  "format": "xdl-extensions-v1",
+  "format": "xdl-extensions-v2",
   "packages": {
     "lab.status": {
       "dependencies": [],
       "files": {
-        "HeldBit.xdl": "6a7d97c51d56a2710c21a032cee9591da60b05bc12bad8b075a37337337d3a8a",
         "StatusCell.v": "276c0c04eab850d89b6107a8a4856cad1d3312a36dcb3e7f1dbc29068b1f81e5",
-        "package.toml": "a491699d086c7c37b31bf679cf8a531047b98ab839a171ea09da72678c1fbc22",
-        "storage.xdl": "61c7332aba1f4dc368f35c255172ecb2d851b133abab66d5b2c50afca5d8d093"
+        "held_bit.xdl": "604120b8180f08908da0d7b6268385e6c9f11c7b149cab5030c69026e22a6299",
+        "package.toml": "c3281651ff0c987ef03cc6be22ac49435706068e0bb69277095b75e48ed49afc",
+        "storage.xdl": "1990bcb7b229f6ceb29f6f427a69dedf6e6e7c996e21d13f8a365048e23d5de1"
       },
       "path": "status",
-      "version": "1.0.0"
+      "schema": 2,
+      "tasks": [],
+      "version": "2.0.0"
     }
   },
   "roots": {

@@ -1,0 +1,9 @@
+version = 1
+top = "FrameCheck"
+source = "src/FrameCheck.xdl"
+libs = ["src/Fold.xdl"]
+library_roots = ["libs/odd"]
+extensions = ["status"]
+
+[tests]
+frames = "vectors/odd.jsonl"

@@ -1,10 +1,10 @@
-import demo.parity as Rules
-import lab.status.storage as Flags
+import demo.parity as rules
+import lab.status.storage as flags
 
-module FrameCheck(
+module FrameCheck[W: pos = 4](
     in clk: clock, in rst: bit,
     in valid: bit, in ready: bit, in last: bit,
-    in data: uint[4], in parity: bit,
+    in data: uint[W], in parity: bit,
     out done: bit, out bad: bit
 ) {
     sync rising(clk) reset high(rst) {
@@ -13,17 +13,24 @@ module FrameCheck(
 
         let transfer = valid & ready
         let final_word = transfer & last
-        inst nibble = Fold(data = data)
-        let total = rolling ^ nibble.parity
-        inst check = Rules.Rule(total = total, sent = parity)
-        inst verdict = Flags.HeldBit(
+        next completed = final_word
+        drive done = completed
+
+        // Include the accepted final word before resetting the accumulator.
+        inst word = Fold[W = W](data = data)
+        let total = rolling ^ word.parity
+        next rolling = final_word ? 0 : (transfer ? total : rolling)
+
+        inst check = rules.rule(total = total, sent = parity)
+        inst verdict = flags.held_bit(
             clk = clk, rst = rst, update = final_word, value = check.mismatch
         )
-
-        next rolling = transfer ? (last ? 0 : total) : rolling
-        next completed = final_word
-
-        drive done = completed
         drive bad = verdict.q
+    }
+
+    verify rising(clk) after reset high(rst) {
+        assert completion: done == (valid & ready & last)
+        assert hold_verdict: stable(bad) when !done
+        cover blocked_tail: valid & !ready & last
     }
 }
