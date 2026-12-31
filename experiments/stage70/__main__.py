@@ -11,10 +11,10 @@ import sys
 from xdl_tools.coverage import decode, require
 from xdl_tools.project.manifest import digest, encoded
 from xdl_tools.replay.writes import compare_masked_writes
-from ..stage60ram import HERE as FORWARD, MODEL
+from ..stage60ram import MODEL
 from ..stage60ram.__main__ import baseline
-from ..stage68 import HERE as BOTH, LATENCY, combine, reference
-from . import CASES, FULL, HERE, schedule
+from ..stage68 import LATENCY, combine, reference
+from . import CASES, FULL, HERE, check_forward, reference_report, schedule
 from .physical import simulate
 
 
@@ -51,7 +51,7 @@ def full_words(previous, compiler, rebuild):
             subprocess.run([sys.executable, "-m", "experiments.stage68"+k, "--compiler", compiler,
                             "--out", folder, "--compare"], check=True, timeout=300)
     old = combine(folders)
-    require(old == decode((BOTH/"results.json").read_bytes()), "stage 68 changed")
+    require(old == reference_report("stage68"), "stage 68 changed")
     ref = reference()
     accepted = [[*r, FULL] for r in ref["accepted"]]
     result = {}
@@ -79,8 +79,7 @@ def masked(work, compiler):
     model = Path(os.environ["XDL_ICE_ROOT"]).resolve()/"share/yosys/ice40/cells_sim.v"
     require(digest(model) == MODEL, "wrong iCE40 digital model")
     evidence, _ = baseline(work, compiler)
-    old = decode((FORWARD/"results.json").read_bytes())
-    require(all(old[k] == v for k, v in evidence.items()), "changed stage 60 RAM or reference")
+    swap = check_forward(evidence)
     workload, edges, accepted, proof = schedule()
     (work/"accepted.json").write_bytes(encoded(accepted))
     # Keep every variant in its own directory and simulator process.
@@ -90,7 +89,6 @@ def masked(work, compiler):
     nominal = cases["normal"]
     for key in ("same_value", "repeat"):
         require(cases[key]["outputs_sha256"] == nominal["outputs_sha256"], "unexpected visible update")
-    swap = old["cases"]["MASK"]
     require(swap["mismatches"] == cases["swap"]["counts"]["output_errors"]
             and swap["first"]["event"] == cases["swap"]["first_output"]["event"],
             "different physical mask-swap fault")

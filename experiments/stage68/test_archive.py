@@ -1,7 +1,7 @@
 import json
 from unittest import TestCase
 
-from . import CASES, HERE, LATENCY, reference
+from . import CASES, HERE, LATENCY, capture_reference, reference
 
 
 class Comparison(TestCase):
@@ -9,8 +9,7 @@ class Comparison(TestCase):
     def setUpClass(cls):
         cls.data = json.loads((HERE/"results.json").read_text())
         cls.runs = cls.data["configurations"]
-        cls.books = {k: json.loads((HERE.parent/("stage68"+k)/"results.json").read_text())
-                     for k in LATENCY}
+        cls.books = {k: capture_reference(k) for k in LATENCY}
 
     def test_common_acceptance(self):
         ref = reference()

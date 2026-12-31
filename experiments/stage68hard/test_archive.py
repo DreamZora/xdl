@@ -3,7 +3,8 @@ from hashlib import sha256
 import json
 from unittest import TestCase
 
-from ..stage66replay import HERE as ORIGINAL, bits, stimulus
+from ..evidence import read_json
+from ..stage66replay import ARCHIVE_REVISION, bits, stimulus
 from . import CASES, HERE, OUTPUTS, canonical, decode, ledger
 from .device import monitor
 
@@ -12,7 +13,7 @@ class HardWrites(TestCase):
     @classmethod
     def setUpClass(cls):
         cls.report = json.loads((HERE/"results.json").read_bytes())
-        cls.previous = json.loads((ORIGINAL/"results.json").read_bytes())
+        cls.previous = read_json(ARCHIVE_REVISION, "experiments/stage66replay/results.json")
         cls.rows, cls.reference = stimulus()
         cls.book, cls.commands = ledger(cls.rows)
         cls.runs = cls.report["runs"]

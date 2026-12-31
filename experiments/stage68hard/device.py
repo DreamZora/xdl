@@ -1,13 +1,13 @@
 """Rebuild seed 41 and inject faults only at the recovered block's input pins."""
 from pathlib import Path
-import json
 import os
 import re
 
 from xdl_tools.coverage import require
+from ..evidence import read_json
 from ..stage33b.__main__ import digest, run
 from ..stage36a.audit import elaborated
-from ..stage66replay import HERE as ARCHIVE, bench, socket
+from ..stage66replay import ARCHIVE_REVISION, bench, socket
 from ..stage66replay.decode import audit_route, replay
 from ..stage66route import prepare, route
 from . import CAPTURE
@@ -22,7 +22,7 @@ def rebuild(work, compiler, rows):
     run(work, "icepack", layout / "design.asc", "chip.bin")
     evidence, baseline = replay(work, model, rows)
     evidence["route"] = audit_route(layout, work, evidence["site"])
-    archive = json.loads((ARCHIVE/"results.json").read_bytes())
+    archive = read_json(ARCHIVE_REVISION, "experiments/stage66replay/results.json")
     require(evidence == archive["images"]["seed41"]["nominal"] and baseline == archive["nominal"],
             "different reconstruction or original trace")
     return evidence["files"] | {"model": digest(model), "stimulus": digest(work/"stimulus.txt")}

@@ -4,9 +4,9 @@ import json
 from unittest import TestCase
 
 from xdl_tools.project.manifest import digest
-from ..stage60ram import HERE as RAM, MODEL
-from ..stage68 import HERE as BOTH
-from . import CASES, HERE, checksum, schedule
+from ..ram_evidence import approved_package
+from ..stage60ram import MODEL
+from . import CASES, HERE, check_forward, checksum, reference_report, schedule
 from .physical import drive
 
 
@@ -14,7 +14,7 @@ class Capture(TestCase):
     @classmethod
     def setUpClass(cls):
         cls.report = json.loads((HERE/"results.json").read_bytes())
-        cls.prior = json.loads((RAM/"results.json").read_bytes())
+        cls.prior = reference_report("stage60ram")
         cls.workload, cls.calendar, cls.accepted, cls.proof = schedule()
         cls.forward = cls.report["forward"]
         cls.runs = cls.forward["runs"]
@@ -30,6 +30,17 @@ class Capture(TestCase):
         for name, report in self.runs.items():
             data = "".join(drive(self.workload, name)).encode()
             self.assertEqual(report["files"]["drive.txt"], sha256(data).hexdigest())
+
+    def test_identity_and_behavior_are_independent(self):
+        keys = ("counts", "cycles", "events", "artifacts", "inputs", "interpreter", "files")
+        evidence = {k: self.prior[k] for k in keys}
+        with self.assertRaisesRegex(ValueError, "different RAM package"):
+            check_forward(evidence)
+        evidence["files"] = approved_package()["files"]
+        self.assertEqual(check_forward(evidence), self.prior["cases"]["MASK"])
+        del evidence["inputs"]
+        with self.assertRaisesRegex(ValueError, "changed stage 60"):
+            check_forward(evidence)
 
     def test_commands(self):
         run = self.runs["normal"]
@@ -72,7 +83,7 @@ class Capture(TestCase):
         self.assertEqual(swap["check"]["first"]["extra"], 1)
 
     def test_full_word_regression(self):
-        previous = json.loads((BOTH/"results.json").read_bytes())["configurations"]
+        previous = reference_report("stage68")["configurations"]
         self.assertEqual(set(previous), set(self.report["paired"]))
         for variant, cases in self.report["paired"].items():
             self.assertEqual(set(cases), set(previous[variant]["runs"]))

@@ -6,11 +6,17 @@ from pathlib import Path
 from xdl_tools.coverage import decode, require
 from xdl_tools.project.manifest import digest
 from xdl_tools.replay.writes import compare_writes
+from ..evidence import read_bytes
 from ..stage64ram import vectors
 
 HERE = Path(__file__).resolve().parent
 LATENCY = {"soft": 0, "hard": 1}
 CASES = ("normal", "drop", "repeat", "reset")
+ARCHIVE_REVISION = "a6404b4e938a3a696c42e28ce7d60f12597c8414a3b8fc1b44afb58231032608"
+
+
+def capture_reference(mapping):
+    return decode(read_bytes(ARCHIVE_REVISION, f"experiments/stage68{mapping}/results.json"))
 
 
 def reference():
@@ -60,7 +66,7 @@ def combine(paths):
         book = decode(ledger.read_bytes())
         checks = inspect(book, ref, key)
         report = decode((folder/"results.json").read_bytes())
-        baseline = decode((HERE.parent/("stage68"+key)/"results.json").read_bytes())
+        baseline = capture_reference(key)
         require(report == baseline and digest(ledger) == report["ledger"], f"unbound evidence {key}")
         reports[key] = report
         writes = book["runs"]["normal"]["writes"]

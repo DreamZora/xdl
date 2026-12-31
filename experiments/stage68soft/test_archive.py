@@ -3,6 +3,8 @@ import json
 from unittest import TestCase
 
 from xdl_tools.project.manifest import encoded
+from ..evidence import read_json
+from ..ram_evidence import RAM_1_1_0
 from ..stage66replay import stimulus
 from . import HERE, NAMES, canonical, commands, identify, input_hash
 from .audit import apply, read_edge
@@ -16,7 +18,7 @@ class Archive(TestCase):
         cls.accepted = list(commands(cls.rows))
 
     def test_mapping_and_reference(self):
-        ref = json.loads((HERE.parent/"stage64ram/results.json").read_bytes())
+        ref = read_json(RAM_1_1_0, "experiments/stage64ram/results.json")
         self.assertEqual(self.data["mapping"], ref["maps"]["gates"]["artifacts"])
         self.assertEqual(self.data["model"], ref["model"])
         self.assertEqual(self.data["source"], self.source)

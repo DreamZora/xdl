@@ -11,6 +11,8 @@ from tempfile import TemporaryDirectory
 
 from xdl_tools.coverage import require
 from xdl_tools.project.manifest import digest, encoded
+from ..evidence import read_json
+from ..ram_evidence import RAM_1_1_0
 from ..stage52mapping.__main__ import portable_digests
 from ..stage60ram import MODEL
 from ..stage64ram.__main__ import CELLS, DESIGN, DUT, host, run
@@ -20,7 +22,7 @@ from .audit import trace
 
 
 def prepare(out, compiler):
-    ref = json.loads((HERE.parent/"stage64ram/results.json").read_bytes())["maps"]["gates"]
+    ref = read_json(RAM_1_1_0, "experiments/stage64ram/results.json")["maps"]["gates"]
     model = Path(os.environ["XDL_ICE_ROOT"]).resolve()/"share/yosys/ice40/cells_sim.v"
     require(digest(model) == MODEL, "wrong iCE40 model")
     ext = host(out, Path("extensions/ice40/ram"), compiler)

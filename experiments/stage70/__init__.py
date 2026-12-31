@@ -4,16 +4,33 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from xdl_tools.coverage import require
+from xdl_tools.coverage import decode, require
 from xdl_tools.replay.writes import compare_masked_writes
+from ..evidence import read_bytes
+from ..ram_evidence import approved_package
 from ..stage36a.oracle import FULL, image
 from ..stage60ram import cycles
 from ..stage66replay import packed, split
 
 HERE = Path(__file__).resolve().parent
+ARCHIVE_REVISION = "dd923c3f44bfa2dc5e15a2881e3f02e7e6ff96e1745cbfc30bee316a81643c9c"
 CASES = ("normal", "late", "swap", "zero", "repeat", "drop", "same_value")
 INPUT = dict(rst=1, re=1, raddr=8, we=1, waddr=8, wdata=16, mask=16)
 RAM = dict(RE=1, RCLKE=1, RADDR=11, WE=1, WCLKE=1, MASK=16, WADDR=11, WDATA=16)
+
+
+def reference_report(stage):
+    return decode(read_bytes(ARCHIVE_REVISION, f"experiments/{stage}/results.json"))
+
+
+def check_forward(evidence):
+    """Validate current lock separately; preserve all original hardware expectations."""
+    original = reference_report("stage60ram")
+    fields = ("counts", "cycles", "events", "artifacts", "inputs", "interpreter")
+    require(evidence["files"] == approved_package()["files"], "different RAM package")
+    require(evidence.keys() == {*fields, "files"} and all(evidence[k] == original[k] for k in fields),
+            "changed stage 60 RAM or reference")
+    return original["cases"]["MASK"]
 
 
 def checksum(value):
