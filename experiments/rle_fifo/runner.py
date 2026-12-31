@@ -40,7 +40,8 @@ DIFFERENCES = {
                         3: (5, "after", "valid_out", 1, 0)},
 }
 EXTRA = {
-    "flag_bypass": ("BufferedRle.xdl", "bit_at(queue.data_out, 16)", "encoder.last_out"),
+    "wrap": ("Rle.xdl", "(count0 != MAX_RUN)", "(count0 != 0)"),
+    "flag_bypass": ("BufferedRle.xdl", "drive last_out = front.last", "drive last_out = encoder.last_out"),
     "advance_blocked": ("fifo.xdl", "let pop = valid & ready_out", "let pop = valid"),
 }
 

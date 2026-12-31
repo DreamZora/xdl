@@ -7,7 +7,7 @@ import unittest
 
 from ..stage6a.oracle import vectors_text
 from ..stage7d.measure import digest
-from ..syntax.verify_rtl import ROOT
+from ..example_history import ROOT
 from .oracle import DEPTHS, suite
 from .runner import DIFFERENCES, TARGETS, pointer_bits, spec
 

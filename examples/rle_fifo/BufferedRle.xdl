@@ -1,23 +1,25 @@
-// Buffer sealed records. The FIFO fills on the edge after a run seals.
-// One indivisible word holds the frame boundary, count and byte.
+// A sealed run enters the FIFO on the following rising edge.
 module BufferedRle[D: pos = 3](
     in clk: clock, in rst: bit,
     in valid_in: bit, in data_in: uint[8], in last_in: bit, in ready_out: bit,
     out ready_in: bit, out valid_out: bit,
     out data_out: uint[8], out length_out: uint[8], out last_out: bit
 ) {
+    struct Run { last: bit, length: uint[8], value: uint[8] }
+
     sync rising(clk) reset high(rst) {
         inst encoder = Rle(clk = clk, rst = rst,
             valid_in = valid_in, data_in = data_in, last_in = last_in,
             ready_out = queue.ready_in)
-        let record = cat(encoder.last_out, cat(encoder.length_out, encoder.data_out))
-        inst queue = Fifo[W = 17, D = D](clk = clk, rst = rst,
-            valid_in = encoder.valid_out, data_in = record, ready_out = ready_out)
+        let record = Run(last = encoder.last_out, length = encoder.length_out, value = encoder.data_out)
+        inst queue = Fifo[W = $packed_width(Run), D = D](clk = clk, rst = rst,
+            valid_in = encoder.valid_out, data_in = pack(record), ready_out = ready_out)
 
+        let front = unpack(Run, queue.data_out)
         drive ready_in = encoder.ready_in
         drive valid_out = queue.valid_out
-        drive data_out = slice(queue.data_out, 7, 0)
-        drive length_out = slice(queue.data_out, 15, 8)
-        drive last_out = bit_at(queue.data_out, 16)
+        drive data_out = front.value
+        drive length_out = front.length
+        drive last_out = front.last
     }
 }

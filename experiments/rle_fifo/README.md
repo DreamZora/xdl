@@ -1,6 +1,6 @@
 # F20　给游程编码器增加显式记录队列
 
-[两槽 Rle](../../examples/rle/Rle.xdl)和 [8b 同步 FIFO](../../examples/storage/fifo.xdl)保持原样。[BufferedRle](../../examples/rle_fifo/BufferedRle.xdl)用 23 行 XDL 把一条封好的记录打包成 17 位。最高位标记帧尾，接下来是 8 位长度与 8 位字节。三档都保持原来的外部引脚。下面用 `D=0` 表示直接运行原编码器，带队列的模块只接受正深度。
+[BufferedRle](../../examples/rle_fifo/BufferedRle.xdl) 在[两槽 Rle](../../examples/rle/Rle.xdl) 后接[同步 FIFO](../../examples/storage/fifo.xdl)。每条记录为 17 位：最高位标记帧尾，接下来是 8 位长度与 8 位字节。三档都保持原来的外部引脚。下面用 `D=0` 表示直接运行原编码器，带队列的模块只接受正深度。
 
 **时序和容量。** 上升沿同步高有效复位，优先于所有交付。非复位沿依照沿前的有效与就绪计数。空队列无旁路，首个单字节帧在原编码器接收沿后可见，带队列时最早再过一拍可见。满队列同拍出入时先交付旧队首，再观察新状态。就绪仍有反向组合路径。输出受阻时字节、长度与末段标志必须一起保持。复位清指针和有效状态，未写入或已取消的存储字不应可见。
 
@@ -9,17 +9,16 @@
 
 ## 从仓库根复测
 
-Python 3.10+ 单测重算输入、独立预期、源码摘要、故障表和资源表。短测执行 Rust 解释器。全测还需 Yosys 和 Icarus。
+Python 3.10+ 单测从 [Git 归档输入](../example_history.py)复核历史报告的源码摘要、独立预期、故障表和资源表。短测和全测读取当前示例，按相同的引脚预期与首差验收。短测执行 Rust 解释器。全测还需 Yosys 和 Icarus。
 
 ```sh
 python3 -m unittest discover -s experiments/rle_fifo -t .
 cargo build --release --locked
 python3 -m experiments.rle_fifo --quick
 python3 -m experiments.rle_fifo --jobs 3 --json target/rle-fifo.json
-diff -u experiments/rle_fifo/results.json target/rle-fifo.json
 ```
 
-`80b8307` 添加接线，`1e90ea4` 固定激励，`d687cfe` 核对逐拍行为，`3f51763` 添加[归档](results.json)与读地址检查。用 Rust 源码 `29e324b` 的 release、Yosys 0.52 与 Icarus 12.0 跑完。2 和 3 个任务并发的两份归档逐字相同。程序和工具版本记录在 `tools`，更换二进制时应单独核对工具身份和输出差异。
+`80b8307` 添加接线，`1e90ea4` 固定激励，`d687cfe` 核对逐拍行为，`3f51763` 添加[归档](results.json)与读地址检查。用 Rust 源码 `29e324b` 的 release、Yosys 0.52 与 Icarus 12.0 跑完。2 和 3 个任务并发的两份归档逐字相同。仅在复用原源码和 `tools` 中列出的工具时，才用 `diff -u experiments/rle_fifo/results.json target/rle-fifo.json` 逐字比较。
 
 ## 同一组帧的吞吐与阻塞
 
