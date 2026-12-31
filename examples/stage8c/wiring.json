@@ -1,0 +1,13 @@
+{
+  "top": "Relay",
+  "checks": {
+    "Relay.source.space": ["input", 1, ["origin", "queue.ready_in"]],
+    "Relay.queue.valid_in": ["input", 1, ["origin", "source.offer"]],
+    "Relay.queue.data_in": ["input", 8, ["origin", "source.value"]],
+    "Relay.queue.ready_out": ["input", 1, ["origin", "sink.take"]],
+    "Relay.sink.present": ["input", 1, ["origin", "queue.valid_out"]],
+    "Relay.sink.value": ["input", 8, ["origin", "queue.data_out"]],
+    "Relay.prev_word": ["next", 8, ["origin", "source.value"]],
+    "Relay.prev_sum": ["next", 8, ["origin", "sink.total"]]
+  }
+}

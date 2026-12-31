@@ -1,0 +1,9 @@
+{
+  "top": "Pipeline",
+  "checks": {
+    "Pipeline.a.d": ["input", 2, ["origin", "data_in"]],
+    "Pipeline.b.d": ["input", 2, ["origin", "a.q"]],
+    "Pipeline.a.enable": ["input", 1, ["origin", "run"]],
+    "Pipeline.b.enable": ["input", 1, ["origin", "run"]]
+  }
+}
