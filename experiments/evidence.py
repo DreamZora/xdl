@@ -1,6 +1,7 @@
 """Read immutable experiment inputs from the repository that owns the tests."""
 from contextlib import contextmanager
 from functools import lru_cache
+import gzip
 import json
 from pathlib import Path
 import re
@@ -38,7 +39,8 @@ def read_bytes(revision, path):
 
 def read_json(revision, path):
     """Return a fresh object: callers may normalize their copy for comparison."""
-    return json.loads(read_bytes(revision, path))
+    raw = read_bytes(revision, path)
+    return json.loads(gzip.decompress(raw) if Path(path).suffix == ".gz" else raw)
 
 
 @contextmanager
