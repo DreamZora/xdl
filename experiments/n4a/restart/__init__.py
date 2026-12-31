@@ -1,6 +1,5 @@
 """Build the N4a clearable variant from the frozen N3 synchronous hierarchy."""
 from hashlib import sha256
-import json
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
@@ -8,6 +7,7 @@ from tempfile import TemporaryDirectory
 from ...conv import project
 from ...conv.audit import digest
 from ...conv.hardware.structure import GRAPH as ORIGINAL
+from ...evidence import read_json
 from ...tiny_tpu.sync import LICENSE
 
 TOP = "ReConv"
@@ -16,6 +16,7 @@ GRAPH = {TOP: ORIGINAL["Conv"], **{k: v for k, v in ORIGINAL.items() if k != "Co
 INPUTS = dict(project.INPUTS, clear=1)
 OUTPUTS = project.OUTPUTS.copy()
 _COMB = {"Quant", "Mul8"}
+_ARCHIVE = "da64e38bb54af7a634754419df658f192b3a48df7ba3441a87511cccc2672221"
 _N3_SOURCES = "e73e919f60204f2759a3f2ff5882827edc29002b9be9661be1686642d8f07918"
 
 
@@ -58,7 +59,7 @@ def _adapt(name, text):
 
 
 def _sources():
-    manifest = json.loads(Path(project.__file__).with_name("results.json").read_text())
+    manifest = read_json(_ARCHIVE, "experiments/conv/results.json")
     if digest(manifest["sources"]) != _N3_SOURCES:
         raise ValueError("N3 source inventory changed")
     with TemporaryDirectory() as tmp:
