@@ -56,9 +56,19 @@ def synth(work):
                          f"read_rtlil {il.name}; check; write_verilog -noattr {name}")
             warnings = re.findall(r"^Warning: (.*)$", status, re.M)
             if warnings:
-                net = {"MEMORY_MAP": "$rdmux", "MEMORY_DFF": "$xdl$mem"}.get(steps[i-1][1])
-                require(net and len(warnings) == 4 and all(
-                    net in w and "has no driver" in w for w in warnings), (number, warnings))
+                prior, transformation = steps[i-1]
+                if transformation == "MEMORY_DFF":
+                    # When a register is absorbed, only the former memory read
+                    # bus may be floating. Its internal wire name is not stable.
+                    before = (work / f"yosys_dump_{prior}.il").read_text()
+                    outputs = re.findall(r"connect \\RD_DATA (\S+)", before)
+                    require(len(outputs) == 1, (number, outputs))
+                    expected = {f"Wire Ram.{outputs[0]} [{bit}] is used but has no driver."
+                                for bit in range(4)}
+                    require(len(warnings) == 4 and set(warnings) == expected, (number, warnings))
+                else:
+                    require(transformation == "MEMORY_MAP" and len(warnings) == 4 and all(
+                        "$rdmux" in w and "has no driver" in w for w in warnings), (number, warnings))
             (work/f"view{index}.log").write_text(status)
             snapshots[fingerprint] = dict(index=index, before=number, file=name,
                                           sha256=digest(work/name), undriven=len(warnings))

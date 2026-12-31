@@ -3,6 +3,7 @@
 from itertools import product
 from pathlib import Path
 
+from ..evidence import read_json
 from ..stage36c import require
 from ..stage36d.replay import four_source
 from ..stage39four import expected
@@ -10,6 +11,11 @@ from ..stage39four import expected
 HERE = Path(__file__).resolve().parent
 CASES = tuple(product(("rising", "falling"), ("mask", "whole"), (3, 4)))
 BUILDS = {"default": "Base.il", "word": "Trial.il"}
+
+
+def original_inputs():
+    revision = "7303cc01418bef19658a61ed8435ff57622b91df3a4bf2bc7039241c8a323726"
+    return read_json(revision, "experiments/stage39four/results.json")
 
 
 def source(mode, writes):

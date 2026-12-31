@@ -40,16 +40,20 @@
 
 ## 从仓库根复测
 
+本节重建当时的两种网表，要求与原始 39a 输入逐项一致。现行整字写旁路的网表和四态变化另见[开发版故障回放](../experiments/stage71/errors.md#开发版四态基准)。
+
 [输入与预期](../experiments/stage42four/__init__.py)见 `422d921`，取快照见 `93923da`，控制项见 `b16a926`，[离线复查](../experiments/stage42four/test_report.py)见 `7303cc0`。两次完整重建的归档逐字节一致。Python 3.11+ 可离线复核。重建需 Rust、Yosys 0.52 及同一安装目录下的 `yosys-abc`、`share/yosys/simlib.v`、`techmap.v`，另需 Icarus 12.0 和 vvp。
 
 ```sh
 set -eu
 python3 -m unittest discover -s experiments/stage42four -t .
-cargo build --locked --release --bin xdl
-cargo build --locked --release --bin xdl --features experimental-rtlil-forwarding --target-dir target/word
-base=$(mktemp -d target/four42.XXXXXXXX)
-python3 -m experiments.stage42four --baseline target/release/xdl \
-  --candidate target/word/release/xdl --out "$base/run" --compare
+base=$(mktemp -d)
+git archive 7303cc01 | tar -x -C "$base"
+cargo build --locked --release --bin xdl --manifest-path "$base/Cargo.toml" --target-dir "$base/default"
+cargo build --locked --release --bin xdl --manifest-path "$base/Cargo.toml" \
+  --features experimental-rtlil-forwarding --target-dir "$base/word"
+python3 -m experiments.stage42four --baseline "$base/default/release/xdl" \
+  --candidate "$base/word/release/xdl" --out "$base/run" --compare
 ```
 
 `--compare` 单列实际编译器摘要变化，要求工具、输入和结果与归档相同。在 `$base/run/rising-mask-4x3-default` 中先看 `synth.log`、`history.json`，再查 `re-x.bin` 和 `re-x.log`。每拍两行，先沿前再沿后。最左列从编号 0 开始，按 `history.json` 的 `snapshot` 取该快照对应的列。第 12 行的第 4、5 列即读使能折叠前后的 `xxxx` 和 `1111`。

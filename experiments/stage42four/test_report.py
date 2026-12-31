@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 import unittest
 
-from . import BUILDS, CASES, HERE, differences, source, vectors
+from . import BUILDS, CASES, HERE, differences, original_inputs, source, vectors
 from .__main__ import fingerprint
 from .snapshot import boundaries
 
@@ -13,7 +13,7 @@ class Report(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.report = json.loads((HERE/"results.json").read_text())
-        cls.old = json.loads((HERE.parent/"stage39four/results.json").read_text())["cases"]
+        cls.old = original_inputs()["cases"]
 
     def restore(self, raw, pattern):
         samples = raw.copy()

@@ -9,7 +9,7 @@ from shutil import which
 from ..stage7d.measure import version
 from ..stage33b.__main__ import digest, run
 from ..stage36c import require
-from . import BUILDS, CASES, HERE, differences, source, vectors
+from . import BUILDS, CASES, HERE, differences, original_inputs, source, vectors
 from .snapshot import compile_views, controls, simulate, synth, write_json
 
 
@@ -17,7 +17,7 @@ def fingerprint(obj):
     return sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()
 
 
-def summarize(observations, events, raw, ff, build, patterns):
+def summarize(observations, events, raw, ff, build, patterns, *, forwarded_z_depth=None):
     require(observations[0] == raw, "raw output disagrees with the oracle")
     for observed in observations:
         require(all(observed[k] == raw[k] for k in ("startup", "hold", "reset")),
@@ -38,8 +38,22 @@ def summarize(observations, events, raw, ff, build, patterns):
                                     exit=event["before"], state=patterns.index(difference)))
             previous = observed
     if build == "default":
-        require(transitions[0]["step"] == "OPT_DFF" and
-                observations[events[transitions[0]["index"]]["snapshot"]] == ff,
+        feedback = 0
+        if forwarded_z_depth is not None:
+            # A direct whole-word bypass lets OPT_EXPR pass a high-impedance
+            # input through the write mux. Only the six held samples may differ.
+            require(len(transitions) >= 2 and transitions[0]["step"] == "OPT_EXPR",
+                    "missing whole-word data-Z transition")
+            changed = patterns[transitions[0]["state"]]
+            cycle = forwarded_z_depth + 3
+            expected = [[cycle + (i+1)//2, "before" if i % 2 else "after", "x0x1", "z0z1"]
+                        for i in range(6)]
+            require(changed == {"data-z": expected}, "unexpected data-Z transition")
+            prior = observations[events[transitions[0]["index"]]["snapshot"]]
+            ff = {**ff, "data-z": prior["data-z"]}
+            feedback = 1
+        require(len(transitions) > feedback and transitions[feedback]["step"] == "OPT_DFF" and
+                observations[events[transitions[feedback]["index"]]["snapshot"]] == ff,
                 "unable to reproduce the feedback counterexample")
     return transitions
 
@@ -51,6 +65,12 @@ def replay(work, compiler, build, args, simlib, old, patterns):
     run(work, compiler, "Ram.xdl", "-P", "W=4", "-P", f"D={depth}", "--emit", "rtlil", "-o", "ram.il")
     require(digest(work/"Ram.xdl") == old["Ram.xdl"] and digest(work/"ram.il") == old[BUILDS[build]],
             "source or input netlist changed since 39a")
+    return observe(work, build, args, simlib, patterns)
+
+
+def observe(work, build, args, simlib, patterns, *, forwarded_z=False):
+    """Replay an already emitted RTLIL file against independent pin-level oracles."""
+    mode, writes, depth = args
     views, events, report = synth(work)
     report["input"] = digest(work/"ram.il")
     variants = controls(work, events)
@@ -72,7 +92,8 @@ def replay(work, compiler, build, args, simlib, old, patterns):
     }
     require(report["faults"] == {"hold": [depth+3, "after", "1111", "0101"],
                                  "startup": [1, "before", "xxxx", "0000"]}, "missed fault")
-    report["transitions"] = summarize(observations, events, raw, ff, build, patterns)
+    report["transitions"] = summarize(observations, events, raw, ff, build, patterns,
+                                      forwarded_z_depth=depth if forwarded_z else None)
     report["observations"] = fingerprint([observations[e["snapshot"]] for e in events])
     return report
 
@@ -93,7 +114,7 @@ def main():
     hashes = {k: digest(v) for k, v in (compilers | tools).items()}
     require(hashes["default"] != hashes["word"], "identical compiler programs")
     cases, patterns = {}, [{}]
-    historic = json.loads((HERE.parent/"stage39four/results.json").read_bytes())
+    historic = original_inputs()
     for args in CASES:
         mode, writes, depth = args
         name = f"{mode}-{writes}-4x{depth}"
