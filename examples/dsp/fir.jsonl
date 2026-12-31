@@ -1,0 +1,16 @@
+{"inputs":{"rst":1,"clear":1,"valid_in":1,"data_in":128},"expect":{"acc":0,"data_out":0,"valid_out":0}}
+{"inputs":{"rst":0,"clear":0,"valid_in":1,"data_in":64},"before":{"acc":0,"data_out":0,"valid_out":0},"expect":{"acc":7104,"data_out":56,"valid_out":1}}
+{"inputs":{"rst":0,"clear":0,"valid_in":0,"data_in":169},"before":{"acc":7104,"data_out":56,"valid_out":1},"expect":{"acc":7104,"data_out":56,"valid_out":0}}
+{"inputs":{"rst":0,"clear":0,"valid_in":1,"data_in":0},"before":{"acc":7104,"data_out":56,"valid_out":0},"expect":{"acc":517824,"data_out":206,"valid_out":1}}
+{"inputs":{"rst":0,"clear":0,"valid_in":1,"data_in":0},"before":{"acc":517824,"data_out":206,"valid_out":1},"expect":{"acc":5696,"data_out":44,"valid_out":1}}
+{"inputs":{"rst":0,"clear":0,"valid_in":1,"data_in":0},"before":{"acc":5696,"data_out":44,"valid_out":1},"expect":{"acc":519360,"data_out":218,"valid_out":1}}
+{"inputs":{"rst":0,"clear":0,"valid_in":1,"data_in":0},"before":{"acc":519360,"data_out":218,"valid_out":1},"expect":{"acc":4160,"data_out":32,"valid_out":1}}
+{"inputs":{"rst":0,"clear":0,"valid_in":1,"data_in":0},"before":{"acc":4160,"data_out":32,"valid_out":1},"expect":{"acc":0,"data_out":0,"valid_out":1}}
+{"inputs":{"rst":0,"clear":0,"valid_in":1,"data_in":127},"before":{"acc":0,"data_out":0,"valid_out":1},"expect":{"acc":14097,"data_out":110,"valid_out":1}}
+{"inputs":{"rst":0,"clear":0,"valid_in":1,"data_in":128},"before":{"acc":14097,"data_out":110,"valid_out":1},"expect":{"acc":497253,"data_out":128,"valid_out":1}}
+{"inputs":{"rst":0,"clear":0,"valid_in":1,"data_in":127},"before":{"acc":497253,"data_out":128,"valid_out":1},"expect":{"acc":38328,"data_out":127,"valid_out":1}}
+{"inputs":{"rst":0,"clear":0,"valid_in":1,"data_in":128},"before":{"acc":38328,"data_out":127,"valid_out":1},"expect":{"acc":476082,"data_out":128,"valid_out":1}}
+{"inputs":{"rst":0,"clear":0,"valid_in":1,"data_in":127},"before":{"acc":476082,"data_out":128,"valid_out":1},"expect":{"acc":56439,"data_out":127,"valid_out":1}}
+{"inputs":{"rst":0,"clear":0,"valid_in":1,"data_in":128},"before":{"acc":56439,"data_out":127,"valid_out":1},"expect":{"acc":467762,"data_out":128,"valid_out":1}}
+{"inputs":{"rst":0,"clear":1,"valid_in":1,"data_in":22},"before":{"acc":467762,"data_out":128,"valid_out":1},"expect":{"acc":0,"data_out":0,"valid_out":0}}
+{"inputs":{"rst":0,"clear":0,"valid_in":1,"data_in":0},"before":{"acc":0,"data_out":0,"valid_out":0},"expect":{"acc":0,"data_out":0,"valid_out":1}}

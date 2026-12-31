@@ -1,53 +1,41 @@
-// Signed Q1.7 input, Q5.14 accumulator and saturated Q1.7 output.
+// Five Q1.7 taps, a registered Q5.14 accumulator and saturated Q1.7 output.
 module Fir5(
     in clk: clock, in rst: bit, in clear: bit, in valid_in: bit, in data_in: uint[8],
     out acc: uint[19], out data_out: uint[8], out valid_out: bit
 ) {
+    array History[4]: uint[8]
+    array Samples[5]: uint[8]
+    array Coefficients[5]: sint[8]
+    array Terms[5]: sint[19]
+    fn add(a: sint[19], b: sint[19]) -> sint[19] { return a +% b }
+
     sync rising(clk) reset high(rst) {
-        reg d1: uint[8] = 0
-        reg d2: uint[8] = 0
-        reg d3: uint[8] = 0
-        reg d4: uint[8] = 0
-        reg result: uint[19] = 0
+        reg history: History = History.zero
+        reg result: sint[19] = 0
         reg valid: bit = 0
 
-        // Newest to oldest: 111, -101, 89, -77, 65 in units of 1/128.
-        inst m0 = Mul8(a = data_in, b = 111)
-        inst m1 = Mul8(a = d1, b = 155)
-        inst m2 = Mul8(a = d2, b = 89)
-        inst m3 = Mul8(a = d3, b = 179)
-        inst m4 = Mul8(a = d4, b = 65)
-
-        // Each product needs three additional sign bits before summation.
-        let s0 = bit_at(m0.product, 15)
-        let s1 = bit_at(m1.product, 15)
-        let s2 = bit_at(m2.product, 15)
-        let s3 = bit_at(m3.product, 15)
-        let s4 = bit_at(m4.product, 15)
-        let p0 = cat(cat(s0, cat(s0, s0)), m0.product)
-        let p1 = cat(cat(s1, cat(s1, s1)), m1.product)
-        let p2 = cat(cat(s2, cat(s2, s2)), m2.product)
-        let p3 = cat(cat(s3, cat(s3, s3)), m3.product)
-        let p4 = cat(cat(s4, cat(s4, s4)), m4.product)
-        let total = ((p0 +% p1) +% (p2 +% p3)) +% p4
-
-        // Floor + nonnegative remainder works for negative half-way cases too.
-        let whole = slice(result, 18, 7)
-        let rem = slice(result, 6, 0)
-        let up = (rem > 64) | ((rem == 64) & bit_at(whole, 0))
-        let rounded = up ? whole +% 1 : whole
-        let high_bits = slice(rounded, 11, 7)
-        let fits = (high_bits == 0) | (high_bits == 31)
-
-        next d1 = clear ? 0 : valid_in ? data_in : d1
-        next d2 = clear ? 0 : valid_in ? d1 : d2
-        next d3 = clear ? 0 : valid_in ? d2 : d3
-        next d4 = clear ? 0 : valid_in ? d3 : d4
+        // Index zero is the newest sample. Bubbles never advance history.
+        let taps = Samples(cat(pack(history), data_in))
+        let coeff = array_of(Coefficients, 111, -101, 89, -77, 65)
+        for i in 5 {
+            inst m[i] = Mul8(a = taps[i], b = as_uint(coeff[i]))
+            let sign[i] = bit_at(m[i].product, 15)
+            let term[i] = as_sint(cat(repeat(sign[i], 3), m[i].product))
+        }
+        let terms = array_collect(Terms, term)
+        let total = array_reduce(terms, add)
+        let shifted = array_of(History, taps[0], taps[1], taps[2], taps[3])
+        next history = clear ? History.zero : valid_in ? shifted : history
         next result = clear ? 0 : valid_in ? total : result
         next valid = !clear & valid_in
 
-        drive acc = result
-        drive data_out = fits ? slice(rounded, 7, 0) : bit_at(rounded, 11) ? 128 : 127
+        // Floor and a nonnegative remainder handle negative ties too.
+        let whole = as_sint(slice(result, 18, 7))
+        let rem = slice(result, 6, 0)
+        let up = (rem > 64) | ((rem == 64) & bit_at(whole, 0))
+        let rounded = up ? whole +% 1 : whole
+        drive acc = as_uint(result)
+        drive data_out = rounded > 127 ? 127 : rounded < -128 ? 128 : slice(rounded, 7, 0)
         drive valid_out = valid
     }
 }
