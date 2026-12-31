@@ -4,8 +4,9 @@ import json
 from pathlib import Path
 import unittest
 
+from ...example_history import ROOT
 from . import BASE
-from .planner import SOURCE, cases, expectation, vectors, verify
+from .planner import cases, expectation, vectors, verify
 
 
 class Planner(unittest.TestCase):
@@ -16,7 +17,8 @@ class Planner(unittest.TestCase):
         self.assertLess(len(commands), 30000)
         self.assertEqual(len(commands), saved["samples"])
         self.assertEqual(sha256(vectors(commands).encode()).hexdigest(), saved["vectors_sha256"])
-        self.assertEqual(sha256(SOURCE.read_bytes()).hexdigest(), saved["source_sha256"])
+        source = ROOT / "examples/dma/DmaPlan.xdl"
+        self.assertEqual(sha256(source.read_bytes()).hexdigest(), saved["source_sha256"])
         for group in ("adjacent", "reverse_end"):
             self.assertEqual({n for name, (_, _, n) in commands if name == group}, set(range(1, 4097)))
         self.assertEqual(set(saved["count_histogram"]), {str(n) for n in range(1, 17)})

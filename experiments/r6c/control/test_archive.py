@@ -6,8 +6,8 @@ from types import SimpleNamespace
 import unittest
 
 from ...baselines.runner import FORMATS
+from ...example_history import ROOT
 from ...stage6a.oracle import vectors_text
-from ...syntax.verify_rtl import ROOT
 from .. import control
 from .vectors import suite
 from .verify import FAULTS, isolated

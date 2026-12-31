@@ -9,6 +9,7 @@ from types import SimpleNamespace
 
 from ...axi_lite.replay import simulation
 from ...baselines.runner import check_fault
+from ...example_history import ROOT
 from ...stage5.runner import edit
 from ...stage6a.oracle import vectors_text
 from ...stage7a.runner import check_ports, invoke, success
@@ -19,7 +20,7 @@ from ...stage8b.hardware.runner import TARGETS
 from ...stage8b.system import image_text
 from ...stage8b.system_hw.bench import replay
 from ...stage8b.system_hw.structure import array, gate_words
-from ...syntax.verify_rtl import ROOT, run, yosys_read
+from ...syntax.verify_rtl import run, yosys_read
 from . import INPUTS, OUTPUTS, DEBUG
 from .oracle import IMAGE, rows
 

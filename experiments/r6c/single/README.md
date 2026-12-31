@@ -1,5 +1,7 @@
 # R6c.2　单笔在途的 DMA 复制
 
+本节与[首差实验](../faults/README.md)使用 `612db20c` 的四个独立寄存器和原始注错位置。当前版改用定长数组，见[可直接运行的复制示例](../../../examples/dma/README.md)。
+
 [单笔引擎](../../../examples/dma/DmaCopy.xdl)与唯一子实例 [DmaPlan](../../../examples/dma/DmaPlan.xdl)按[传输约定](../contract.md)工作。输入为任务参数及目标应答，输出为任务状态和 AXI4 子集主机信号。这里独立验证数据通路，控制寄存器、CPU 和共享 RAM 分别验收。
 
 ## 如何判定

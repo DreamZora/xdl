@@ -1,11 +1,13 @@
 """Single-transaction DMA timing oracle, independent of DUT outputs and sources."""
 from dataclasses import dataclass
 
+from ...example_history import ROOT
 from .. import INPUTS, OUTPUTS
 from ..bytespec import BASE, SIZE, plan, valid
 from ..bytespec.cases import IMAGE
 
-SOURCES = ["examples/dma/DmaCopy.xdl", "examples/dma/DmaPlan.xdl"]
+# R6c checks four separate word registers and exact fault-injection sites.
+SOURCES = [ROOT / "examples/dma/DmaCopy.xdl", ROOT / "examples/dma/DmaPlan.xdl"]
 GRAPH = {"DmaCopy": {"plan": "DmaPlan"}, "DmaPlan": {}}
 IDLE = dict.fromkeys(OUTPUTS, 0)
 QUIET = dict.fromkeys(INPUTS, 0)
