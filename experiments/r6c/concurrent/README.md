@@ -55,7 +55,7 @@
 
 ## 复测
 
-在仓库根目录执行。单测只依赖 Python 3.10+ 标准库。短测用 release 解释器检查两档和全部软件反例。完整命令另需 ORC 构建、Icarus 和 Yosys。
+在仓库根目录执行。单测只依赖 Python 3.10+ 标准库。短测与完整重放从本地 Git 读取 [`612db20c` 的冻结输入](../../example_history.py)，保留原始注错位置和八个独立寄存器名。短测用 release 解释器检查两档和全部软件反例。完整命令另需 ORC 构建、Icarus 和 Yosys。当前数组版请用[手排全引脚验证](../pair/README.md#手排全引脚验证)。
 
 ```sh
 python3 -m unittest discover -s experiments/r6c/concurrent -t .

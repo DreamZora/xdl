@@ -7,10 +7,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ...baselines import runner
+from ...example_history import ROOT as HISTORY
 from ...stage5.runner import edit
 from ...stage7a.runner import invoke
 from ...stage7d.measure import digest, version
-from ...syntax.verify_rtl import ROOT
 from . import VECTORS, timeline
 from .audit import audit
 from .faults import SOFTWARE, negative
@@ -19,7 +19,8 @@ from .hardware import FAULTS, SPEC, replay
 
 def software(directory, engines, ids, rows, tags, reference):
     case = runner.interface(SPEC, rows)
-    command = runner.project(directory, engines["interpreter"], SPEC) + ["-P", f"IDS={ids}"]
+    command = runner.project(directory, engines["interpreter"], SPEC, source_root=HISTORY)
+    command.extend(("-P", f"IDS={ids}"))
     vectors = runner.vectors_text(case)
     if sha256(vectors.encode()).hexdigest() != VECTORS[ids]:
         raise ValueError("input or oracle drift")
@@ -76,7 +77,7 @@ def main():
     engines = {"interpreter": args.compiler.resolve(strict=True)}
     if args.orc:
         engines["orc"] = args.orc.resolve(strict=True)
-    paths = {Path(p).name: ROOT/p for p in SPEC.SOURCES} | engines
+    paths = {Path(p).name: HISTORY/p for p in SPEC.SOURCES} | engines
     if args.json and args.json.resolve() in paths.values():
         parser.error("output must differ from source and compiler")
     fingerprints = {k: digest(v) for k, v in paths.items()}

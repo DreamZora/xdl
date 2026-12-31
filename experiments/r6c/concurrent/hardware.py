@@ -128,9 +128,11 @@ def replay(compiler: Path, ids: int, rows: list[tuple[dict, dict, dict]]) -> dic
         raise ValueError("expected IDS=1 or IDS=2")
     case = runner.interface(SPEC, rows)
     vectors = sha256(vectors_text(case).encode()).hexdigest()
+    from ...example_history import ROOT as HISTORY
     with TemporaryDirectory(prefix=f"xdl-dma-pair-{ids}-") as tmp:
         work = Path(tmp)
-        command = runner.project(work, compiler.resolve(strict=True), SPEC) + ["-P", f"IDS={ids}"]
+        command = runner.project(work, compiler.resolve(strict=True), SPEC, source_root=HISTORY)
+        command.extend(("-P", f"IDS={ids}"))
         code = {fmt: success(invoke(work, command, "--emit", fmt)) for fmt in runner.FORMATS}
         mapping = runner.mapping(work, command, SPEC, code)
         if (mapping["registers"], mapping["state_bits"]) != (28, 373):
