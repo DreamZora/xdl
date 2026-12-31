@@ -1,14 +1,18 @@
 """Missing cells, lost evidence and invisible writes cannot become successful results."""
 import unittest
 
+from ..evidence import read_json
 from ..stage66replay import bits, packed
-from . import HERE, audit, load, raw_read
+from . import ARCHIVE_REVISION, HERE, audit, load, old, raw_read
 
 
 class Models(unittest.TestCase):
     def setUp(self):
         self.record = load(HERE / "results.json")
-        self.meta = load(HERE.parent / "release/build.json")["package"]
+        self.meta = read_json(ARCHIVE_REVISION, "experiments/release/build.json")["package"]
+
+    def test_dual_clock_reference_uses_the_release_lock(self):
+        self.assertEqual(old("stage54ram")["extensions"]["packages"]["ice40.ram"]["version"], "1.1.0")
 
     def test_original_compiler_and_evidence(self):
         audit(self.record, self.meta["compiler"], version=self.meta["version"])

@@ -5,10 +5,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from xdl_tools.coverage import require
+from ...evidence import read_bytes
+from ...ram_evidence import RAM_1_1_1, approved_package
 from ...stage33b.__main__ import digest, run
 from ...stage39b.flow import pinout
 from ...stage64ram.__main__ import DESIGN, TIMING, encode, host, interpret
-from ...stage66 import ARCHIVE as RAM_ARCHIVE
 from ...stage66replay import stimulus
 from ...stage66route import PCF, PERIODS, PACKAGE, sdc
 from ...verified_system.__main__ import prepare
@@ -28,9 +29,11 @@ def compare_ram(compiler, dual, prior):
     locked = dual / "ram.lock"
     archived = prior / "ram.lock"
     current = memory.load(locked)["packages"]["ice40.ram"]
-    require(current["files"] == memory.load(RAM_ARCHIVE)["package"], "unknown RAM package")
-    if archived.read_bytes() != locked.read_bytes():
-        same(archived, Path(__file__).with_name("ram-1.1.0.lock"))
+    approved = approved_package()
+    require(current["version"] == approved["version"] and current["files"] == approved["files"],
+            "unknown RAM package")
+    prior_lock = read_bytes(RAM_1_1_1, "experiments/stage101/devices/ram-1.1.0.lock")
+    require(archived.read_bytes() == prior_lock, "expected the original 1.1.0 RAM lock")
     mapped = dual / "map"
     run(Path.cwd(), *cmd, "ice40.ram:map", "--", *DESIGN, "--compiler", compiler, "--out", mapped)
     for name in ("design.il", "ir.json", "sources.json", "raw.json", "mapped.json", "mapped.v"):

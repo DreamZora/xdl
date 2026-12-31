@@ -4,10 +4,12 @@ import json
 from pathlib import Path
 
 from xdl_tools.coverage import require
+from ..evidence import read_json
 from ..stage66replay import bits, packed
 
 HERE = Path(__file__).resolve().parent
 CASE = "512_manual_sv"
+ARCHIVE_REVISION = "286225abac991ef2817a716873f118eec7a768ebc7a8c9adf4d4726db0813d60"
 
 
 def load(path):
@@ -15,7 +17,7 @@ def load(path):
 
 
 def old(suite):
-    return load(HERE.parent / suite / "results.json")
+    return read_json(ARCHIVE_REVISION, f"experiments/{suite}/results.json")
 
 
 def raw_read(rows, writes, trace, recovered):
@@ -83,6 +85,6 @@ def audit(data, compiler, *, version=None, exact=True):
                 and row["raw"]["first"]["event"] == 118, "raw RAM behavior")
     require(dual["mapped"]["raw"] == dual["routed"]["raw"], "different RAM waveforms")
     if exact:
-        reference = load(HERE / "results.json")
+        reference = old("verified_ram")
         require(data == dict(reference, compiler=compiler, version=data["version"]),
                 "changed compiler-independent evidence")
