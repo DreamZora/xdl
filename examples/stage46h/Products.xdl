@@ -1,8 +1,12 @@
-// Interpret the same input bits as unsigned words and as two's-complement words.
+// A and B can differ. The argument types select signed or unsigned multiplication.
 module Products[A: pos = 8, B: pos = 8](
     in a: uint[A], in b: uint[B],
     out unsigned_full: uint[A + B], out signed_full: uint[A + B]
 ) {
-    drive unsigned_full = umul(a, b)
-    drive signed_full = smul(a, b)
+    fn product[X: type(int), Y: type(int)](x: X, y: Y) -> auto {
+        return mul(x, y)
+    }
+
+    drive unsigned_full = product(a, b)
+    drive signed_full = as_uint(product(as_sint(a), as_sint(b)))
 }
