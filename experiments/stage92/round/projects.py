@@ -16,7 +16,7 @@ from experiments.stage13.hardware import logic
 from experiments.stage78lang.replay import digest, require
 from experiments.syntax.verify_rtl import run
 
-from . import FORMATS, ROOT, quant, transmitter, uart_rows
+from . import FORMATS, HISTORY, quant, transmitter, uart_rows
 
 
 def execute(work, command, *args, notices=()):
@@ -47,7 +47,7 @@ def setup(work, name, arm):
         rows = [(r["inputs"], r["after"], r["before"]) for r in corpus()[0]]
         require(len(rows) == 6770, "incomplete Conv oracle")
     else:
-        (work / "Fifo2.xdl").write_bytes((ROOT / "examples/fifo2/next.xdl").read_bytes())
+        (work / "Fifo2.xdl").write_bytes((HISTORY / "examples/fifo2/next.xdl").read_bytes())
         (work / "MeterTx.xdl").write_text(transmitter(arm))
         graph = dict(MeterTx=dict(queue="Fifo2$W$8"))
         graph["Fifo2$W$8"] = {}

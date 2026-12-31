@@ -3,6 +3,7 @@
 from collections import deque
 from pathlib import Path
 
+from experiments.example_history import ROOT as HISTORY
 from experiments.stage5.runner import edit
 
 HERE = Path(__file__).resolve().parent
@@ -23,7 +24,7 @@ def nearest(value, fractional):
 
 def quant(arm):
     """Change precision, then rounding alone. Bias, scaling and publication stay put."""
-    source = (ROOT / "examples/conv/Quant.xdl").read_text()
+    source = (HISTORY / "examples/conv/Quant.xdl").read_text()
     if arm == "original":
         return source
     prefix = "import std.numeric as Q\n" + source[:source.index("    // floor(")]
@@ -46,7 +47,7 @@ def quant(arm):
 
 def transmitter(arm):
     """Project adaptation: capture the measured divisor only when starting a frame."""
-    src = (ROOT / "examples/uart/UartTx.xdl").read_text()
+    src = (HISTORY / "examples/uart/UartTx.xdl").read_text()
     src = edit(src, "UartTx[DIV: pos = 3]", "MeterTx")
     src = edit(src, "out ready_in: bit, out tx: bit",
                "in elapsed: uint[9], out ready_in: bit, out tx: bit,\n"

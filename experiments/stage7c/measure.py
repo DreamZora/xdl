@@ -10,7 +10,8 @@ from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
 from . import rtl
-from .oracle import DIVISORS, TOP, FIFO, schedule, shorten
+from .frozen import FIFO, TOP
+from .oracle import DIVISORS, schedule, shorten
 from .runner import TARGETS, check, command, trace, validate_inputs, vectors
 
 TASKS = ("first", "fault", "burst")

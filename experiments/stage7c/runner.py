@@ -9,7 +9,8 @@ from ..stage6a.oracle import _check, _unique_object
 from ..stage7a.runner import invoke, success
 from ..syntax.verify_rtl import ToolFailure
 from . import rtl, session
-from .oracle import DIGEST, DIVISORS, FIFO, TOP, fingerprint, schedule, shorten
+from .frozen import FIFO, TOP
+from .oracle import DIGEST, DIVISORS, fingerprint, schedule, shorten
 
 TARGETS = ("interpreter", "sv", "v")
 CASES = ("frames", "burst", "reset", "fault")

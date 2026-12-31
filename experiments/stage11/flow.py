@@ -8,6 +8,7 @@ from shutil import which
 import subprocess
 from tempfile import TemporaryDirectory
 
+from ..example_history import ROOT as HISTORY
 from ..project_manifest.__main__ import command_for, digest, invoke, replay, snapshot
 from ..project_manifest.targets import resolve
 from ..stage7c import oracle, rtl, runner
@@ -15,7 +16,7 @@ from ..stage7d.measure import digest as file_hash, version
 from ..syntax.verify_rtl import run
 from .audit import NET, audit, clock, pinout
 
-MANIFEST = oracle.EXAMPLES / "stage11/xdl.toml"
+MANIFEST = HISTORY / "examples/stage11/xdl.toml"
 SYNTH = ("read_verilog -sv uart.sv; synth_ice40 -top UartTx -device hx -json mapped.json; "
          "check -assert; write_verilog -noattr mapped.v")
 PERIODS = (40, 2)

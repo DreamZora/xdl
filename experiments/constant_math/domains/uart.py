@@ -1,6 +1,7 @@
 """Drive a queued serial transmitter with three different line-rate constraints."""
 from experiments.stage5.runner import edit
-from experiments.stage7c.oracle import FIFO, TOP, schedule
+from experiments.stage7c.frozen import FIFO, TOP
+from experiments.stage7c.oracle import schedule
 
 POINTS = (("exact", 5, 5), ("exact", 12, 4), ("exact", 80, 10),
           ("floor", 13, 4), ("ceil", 13, 4))

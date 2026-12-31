@@ -32,7 +32,7 @@
       ],
       "path": "serial.toml",
       "sha256": {
-        "../../examples/uart/UartTx.xdl": "6f71eb32d45833bd7336bf53abb34dc66ccfebcb5e081022cac203d90876c39d",
+        "../../examples/uart/UartTx.xdl": "72190d4c628481ac3adaaabf7565cfb691a34e7f0f66451578c4ab6289f446b4",
         "serial.toml": "94bb68c87367a193fbc0dcfeb649785104ae81a67abcefe9c5e8d2cae7cc7174"
       },
       "top": "UartTx",

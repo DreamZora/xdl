@@ -31,7 +31,9 @@ def shorten(source):
 
 
 def snapshots():
-    base = TOP.read_text()
+    from . import frozen
+
+    base = frozen.TOP.read_text()
     comment = "// UART TX, 8N1.\n" + base
     return (Snapshot("base", base, 3), Snapshot("unchanged", base, 3),
             Snapshot("divider", base, 8), Snapshot("comment", comment, 8),

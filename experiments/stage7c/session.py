@@ -6,7 +6,8 @@ from tempfile import TemporaryDirectory
 
 from ..stage7a.runner import check_hierarchy, invoke
 from ..stage7a.session import compare, request
-from .oracle import FIFO as FIFO_PATH, snapshots
+from .frozen import FIFO as FIFO_PATH
+from .oracle import snapshots
 
 
 TOP = "UartTx"

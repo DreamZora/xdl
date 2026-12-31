@@ -8,8 +8,8 @@ module UartTx[DIV: pos = 3](
 
     sync rising(clk) reset high(rst) {
         // Symbol 0 is start, 1..8 are data bits in wire order.
-        reg symbol: uint[4] = IDLE
-        reg phase: uint[bits(DIV - 1)] = 0
+        reg symbol: uint[$uint_bits(IDLE)] = IDLE
+        reg phase: uint[$uint_bits(DIV - 1)] = 0
         reg payload: uint[8] = 0
         reg line: bit = 1
 
