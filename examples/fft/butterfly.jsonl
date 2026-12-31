@@ -1,0 +1,8 @@
+{"inputs":{"a":127,"b":128,"half":0},"expect":{"plus":255,"minus":127,"clipped":1}}
+{"inputs":{"a":127,"b":128,"half":1},"expect":{"plus":0,"minus":127,"clipped":1}}
+{"inputs":{"a":128,"b":127,"half":1},"expect":{"plus":0,"minus":128,"clipped":0}}
+{"inputs":{"a":128,"b":128,"half":0},"expect":{"plus":128,"minus":0,"clipped":1}}
+{"inputs":{"a":128,"b":128,"half":1},"expect":{"plus":128,"minus":0,"clipped":0}}
+{"inputs":{"a":5,"b":254,"half":1},"expect":{"plus":2,"minus":4,"clipped":0}}
+{"inputs":{"a":253,"b":2,"half":0},"expect":{"plus":255,"minus":251,"clipped":0}}
+{"inputs":{"a":0,"b":0,"half":0},"expect":{"plus":0,"minus":0,"clipped":0}}

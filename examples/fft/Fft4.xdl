@@ -1,56 +1,61 @@
-// Forward FFT. Each frame holds x3..x0, imaginary byte above real byte.
-// A frame sampled at edge N appears just after N+1 unless reset intervenes.
+// Four Q1.7 complex samples per word. Lane zero occupies the lowest 16 bits.
+// A frame accepted on edge N appears after edge N+1 unless reset intervenes.
 module Fft4(
     in clk: clock, in rst: bit, in valid_in: bit,
     in in_frame: uint[64], in scale: uint[2],
     out valid_out: bit, out spectrum: uint[64], out clip0: bit, out clip1: bit
 ) {
+    struct Complex { im: uint[8], re: uint[8] }
+    array Frame[4]: Complex
+
     sync rising(clk) reset high(rst) {
         reg pending: bit = 0
         reg second_half: bit = 0
         reg first_clip: bit = 0
-        reg even0: uint[16] = 0
-        reg even1: uint[16] = 0
-        reg odd0: uint[16] = 0
-        reg odd1: uint[16] = 0
+        reg even0: Complex = Complex.zero
+        reg even1: Complex = Complex.zero
+        reg odd0: Complex = Complex.zero
+        reg odd1: Complex = Complex.zero
         reg valid: bit = 0
-        reg result: uint[64] = 0
+        reg result: Frame = Frame.zero
         reg first_flag: bit = 0
         reg second_flag: bit = 0
 
-        // Two length-two transforms on even and odd sample indices.
+        // Stage 1: transform the even and odd pairs independently.
+        let frame = Frame(in_frame)
         let half0 = bit_at(scale, 0)
-        inst er = Butterfly8(a = slice(in_frame, 7, 0), b = slice(in_frame, 39, 32), half = half0)
-        inst ei = Butterfly8(a = slice(in_frame, 15, 8), b = slice(in_frame, 47, 40), half = half0)
-        inst orr = Butterfly8(a = slice(in_frame, 23, 16), b = slice(in_frame, 55, 48), half = half0)
-        inst oi = Butterfly8(a = slice(in_frame, 31, 24), b = slice(in_frame, 63, 56), half = half0)
-
-        // W4 = -j. Reverse the imaginary add/sub result instead of negating
-        // an 8-bit value, which would wrap for the most negative code.
-        let half1 = second_half
-        inst sr = Butterfly8(a = slice(even0, 7, 0), b = slice(odd0, 7, 0), half = half1)
-        inst si = Butterfly8(a = slice(even0, 15, 8), b = slice(odd0, 15, 8), half = half1)
-        inst rr = Butterfly8(a = slice(even1, 7, 0), b = slice(odd1, 15, 8), half = half1)
-        inst ri = Butterfly8(a = slice(even1, 15, 8), b = slice(odd1, 7, 0), half = half1)
-        let y0 = cat(si.plus, sr.plus)
-        let y2 = cat(si.minus, sr.minus)
-        let y1 = cat(ri.minus, rr.plus)
-        let y3 = cat(ri.plus, rr.minus)
+        inst er = Butterfly8(a = frame[0].re, b = frame[2].re, half = half0)
+        inst ei = Butterfly8(a = frame[0].im, b = frame[2].im, half = half0)
+        inst orr = Butterfly8(a = frame[1].re, b = frame[3].re, half = half0)
+        inst oi = Butterfly8(a = frame[1].im, b = frame[3].im, half = half0)
 
         next pending = valid_in
         next second_half = bit_at(scale, 1)
         next first_clip = er.clipped | ei.clipped | orr.clipped | oi.clipped
-        next even0 = cat(ei.plus, er.plus)
-        next even1 = cat(ei.minus, er.minus)
-        next odd0 = cat(oi.plus, orr.plus)
-        next odd1 = cat(oi.minus, orr.minus)
+        next even0 = Complex(re = er.plus, im = ei.plus)
+        next even1 = Complex(re = er.minus, im = ei.minus)
+        next odd0 = Complex(re = orr.plus, im = oi.plus)
+        next odd1 = Complex(re = orr.minus, im = oi.minus)
+
+        // Stage 2: use the previous frame's values and scaling bit.
+        // Multiply odd1 by -j by swapping lanes and reversing the imaginary
+        // add/sub selection. Negating an 8-bit -128 first would overflow.
+        let half1 = second_half
+        inst sr = Butterfly8(a = even0.re, b = odd0.re, half = half1)
+        inst si = Butterfly8(a = even0.im, b = odd0.im, half = half1)
+        inst rr = Butterfly8(a = even1.re, b = odd1.im, half = half1)
+        inst ri = Butterfly8(a = even1.im, b = odd1.re, half = half1)
+        let y0 = Complex(re = sr.plus, im = si.plus)
+        let y1 = Complex(re = rr.plus, im = ri.minus)
+        let y2 = Complex(re = sr.minus, im = si.minus)
+        let y3 = Complex(re = rr.minus, im = ri.plus)
 
         next valid = pending
-        next result = pending ? cat(cat(y3, y2), cat(y1, y0)) : 0
+        next result = pending ? array_of(Frame, y0, y1, y2, y3) : Frame.zero
         next first_flag = pending & first_clip
         next second_flag = pending & (sr.clipped | si.clipped | rr.clipped | ri.clipped)
         drive valid_out = valid
-        drive spectrum = result
+        drive spectrum = pack(result)
         drive clip0 = first_flag
         drive clip1 = second_flag
     }

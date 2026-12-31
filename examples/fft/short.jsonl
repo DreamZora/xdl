@@ -1,0 +1,14 @@
+{"inputs":{"rst":1,"valid_in":1,"in_frame":9187483429707480960,"scale":3},"expect":{"valid_out":0,"spectrum":0,"clip0":0,"clip1":0}}
+{"inputs":{"rst":0,"valid_in":1,"in_frame":3,"scale":1},"before":{"valid_out":0,"spectrum":0,"clip0":0,"clip1":0},"expect":{"valid_out":0,"spectrum":0,"clip0":0,"clip1":0}}
+{"inputs":{"rst":0,"valid_in":1,"in_frame":262144,"scale":2},"before":{"valid_out":0,"spectrum":0,"clip0":0,"clip1":0},"expect":{"valid_out":1,"spectrum":562958543486978,"clip0":0,"clip1":0}}
+{"inputs":{"rst":0,"valid_in":1,"in_frame":549755814015,"scale":1},"before":{"valid_out":1,"spectrum":562958543486978,"clip0":0,"clip1":0},"expect":{"valid_out":1,"spectrum":144116283258961922,"clip0":0,"clip1":0}}
+{"inputs":{"rst":0,"valid_in":1,"in_frame":9187201950435737471,"scale":0},"before":{"valid_out":1,"spectrum":144116283258961922,"clip0":0,"clip1":0},"expect":{"valid_out":1,"spectrum":35747322050576384,"clip0":1,"clip1":0}}
+{"inputs":{"rst":0,"valid_in":0,"in_frame":9259542123273814144,"scale":3},"before":{"valid_out":1,"spectrum":35747322050576384,"clip0":1,"clip1":0},"expect":{"valid_out":1,"spectrum":32639,"clip0":1,"clip1":1}}
+{"inputs":{"rst":0,"valid_in":1,"in_frame":9187201950435737471,"scale":0},"before":{"valid_out":1,"spectrum":32639,"clip0":1,"clip1":1},"expect":{"valid_out":0,"spectrum":0,"clip0":0,"clip1":0}}
+{"inputs":{"rst":1,"valid_in":1,"in_frame":1027,"scale":0},"before":{"valid_out":0,"spectrum":0,"clip0":0,"clip1":0},"expect":{"valid_out":0,"spectrum":0,"clip0":0,"clip1":0}}
+{"inputs":{"rst":0,"valid_in":1,"in_frame":18158514779956707332,"scale":0},"before":{"valid_out":0,"spectrum":0,"clip0":0,"clip1":0},"expect":{"valid_out":0,"spectrum":0,"clip0":0,"clip1":0}}
+{"inputs":{"rst":0,"valid_in":1,"in_frame":18158514779956707332,"scale":1},"before":{"valid_out":0,"spectrum":0,"clip0":0,"clip1":0},"expect":{"valid_out":1,"spectrum":1048576,"clip0":0,"clip1":0}}
+{"inputs":{"rst":0,"valid_in":1,"in_frame":18158514779956707332,"scale":2},"before":{"valid_out":1,"spectrum":1048576,"clip0":0,"clip1":0},"expect":{"valid_out":1,"spectrum":524288,"clip0":0,"clip1":0}}
+{"inputs":{"rst":0,"valid_in":1,"in_frame":18158514779956707332,"scale":3},"before":{"valid_out":1,"spectrum":524288,"clip0":0,"clip1":0},"expect":{"valid_out":1,"spectrum":524288,"clip0":0,"clip1":0}}
+{"inputs":{"rst":0,"valid_in":0,"in_frame":0,"scale":0},"before":{"valid_out":1,"spectrum":524288,"clip0":0,"clip1":0},"expect":{"valid_out":1,"spectrum":262144,"clip0":0,"clip1":0}}
+{"inputs":{"rst":0,"valid_in":0,"in_frame":0,"scale":0},"before":{"valid_out":1,"spectrum":262144,"clip0":0,"clip1":0},"expect":{"valid_out":0,"spectrum":0,"clip0":0,"clip1":0}}

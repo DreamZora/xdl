@@ -1,0 +1,15 @@
+{"inputs":{"value":256,"half":0},"expect":{"result":128,"clipped":1}}
+{"inputs":{"value":383,"half":0},"expect":{"result":128,"clipped":1}}
+{"inputs":{"value":384,"half":0},"expect":{"result":128,"clipped":0}}
+{"inputs":{"value":127,"half":0},"expect":{"result":127,"clipped":0}}
+{"inputs":{"value":128,"half":0},"expect":{"result":127,"clipped":1}}
+{"inputs":{"value":256,"half":1},"expect":{"result":128,"clipped":0}}
+{"inputs":{"value":507,"half":1},"expect":{"result":254,"clipped":0}}
+{"inputs":{"value":509,"half":1},"expect":{"result":254,"clipped":0}}
+{"inputs":{"value":511,"half":1},"expect":{"result":0,"clipped":0}}
+{"inputs":{"value":1,"half":1},"expect":{"result":0,"clipped":0}}
+{"inputs":{"value":3,"half":1},"expect":{"result":2,"clipped":0}}
+{"inputs":{"value":5,"half":1},"expect":{"result":2,"clipped":0}}
+{"inputs":{"value":253,"half":1},"expect":{"result":126,"clipped":0}}
+{"inputs":{"value":254,"half":1},"expect":{"result":127,"clipped":0}}
+{"inputs":{"value":255,"half":1},"expect":{"result":127,"clipped":1}}

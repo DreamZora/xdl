@@ -3,7 +3,7 @@
 module Narrow8(
     in value: uint[9], in half: bit, out result: uint[8], out clipped: bit
 ) {
-    let floor_half = cat(bit_at(value, 8), slice(value, 8, 1))
+    let floor_half = sar(value, 1)
     let increment = bit_at(value, 0) & bit_at(floor_half, 0)
     let nearest = increment ? floor_half +% 1 : floor_half
     let rounded = half ? nearest : value

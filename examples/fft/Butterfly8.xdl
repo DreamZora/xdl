@@ -1,12 +1,16 @@
-// One real lane, with a shared scaling policy for sum and difference.
+// One Q1.7 component. Widen before subtraction: 127 - (-128) needs 9 bits.
 module Butterfly8(
     in a: uint[8], in b: uint[8], in half: bit,
     out plus: uint[8], out minus: uint[8], out clipped: bit
 ) {
-    let x = cat(bit_at(a, 7), a)
-    let y = cat(bit_at(b, 7), b)
-    inst add_lane = Narrow8(value = x +% y, half = half)
-    inst sub_lane = Narrow8(value = x -% y, half = half)
+    fn widen(word: uint[8]) -> sint[9] {
+        return as_sint(cat(bit_at(word, 7), word))
+    }
+
+    let x = widen(a)
+    let y = widen(b)
+    inst add_lane = Narrow8(value = as_uint(x +% y), half = half)
+    inst sub_lane = Narrow8(value = as_uint(x -% y), half = half)
     drive plus = add_lane.result
     drive minus = sub_lane.result
     drive clipped = add_lane.clipped | sub_lane.clipped
