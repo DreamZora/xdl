@@ -1,7 +1,9 @@
 """Independent hashes of all source versions and public/private observations, before distribution."""
+import argparse
 from hashlib import sha256
 import json
 
+from ...evidence_output import new_report, save_report
 from . import HERE, MODULES, material, vectors
 
 
@@ -20,5 +22,19 @@ def freeze():
     return record
 
 
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--json", type=new_report, metavar="NEW_FILE",
+                     help="create a new snapshot instead of checking the sealed workloads")
+    args = cli.parse_args()
+    record = freeze()
+    if args.json:
+        save_report(args.json, json.dumps(record, sort_keys=True, indent=2)+"\n")
+    elif record != json.loads((HERE/"frozen.json").read_text()):
+        raise SystemExit("precommitted workloads changed")
+    else:
+        print("matched sealed workloads")
+
+
 if __name__ == "__main__":
-    (HERE/"frozen.json").write_text(json.dumps(freeze(), sort_keys=True, indent=2)+"\n")
+    main()

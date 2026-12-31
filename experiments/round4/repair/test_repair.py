@@ -2,6 +2,9 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 from . import HERE, ORDER, MODULES, mask, material, sequential, sign, vectors
@@ -17,6 +20,20 @@ def session(name):
 
 
 class Repair(unittest.TestCase):
+    def test_freeze_checks_by_default_and_never_truncates_a_snapshot(self):
+        cmd = [sys.executable, "-m", "experiments.round4.repair.freeze"]
+        check = subprocess.check_output(cmd, text=True)
+        self.assertIn("matched sealed workloads", check)
+        with TemporaryDirectory() as folder:
+            path = Path(folder)/"snapshot.json"
+            subprocess.check_call([*cmd, "--json", path])
+            self.assertEqual(path.read_bytes(), (HERE/"frozen.json").read_bytes())
+            path.write_text("retained")
+            replay = subprocess.run([*cmd, "--json", path], capture_output=True, text=True)
+            self.assertNotEqual(replay.returncode, 0)
+            self.assertIn(str(path), replay.stderr)
+            self.assertEqual(path.read_text(), "retained")
+
     def test_workloads(self):
         self.assertEqual(freeze(), json.loads((HERE/"frozen.json").read_text()))
         self.assertEqual(mask(dict(width_code=1, offset=2, valid=1, ready=0, data=0xDEADBEEF)),

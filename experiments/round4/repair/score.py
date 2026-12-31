@@ -8,6 +8,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
+from ...evidence_output import save_report
 from . import HERE, ORDER, command, material, vectors
 from .freeze import content, freeze
 
@@ -134,7 +135,10 @@ def main():
         print(name, *(grades[p]["result"] for p in PHASES), flush=True)
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
-        args.json.write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n")
+        try:
+            save_report(args.json, json.dumps(report, ensure_ascii=False, indent=2)+"\n")
+        except FileExistsError:
+            cli.error(f"{args.json}: refusing to overwrite scores; choose a new file")
     if args.verify:
         frozen = json.loads((HERE/"results.json").read_text())
         for item in (report, frozen):

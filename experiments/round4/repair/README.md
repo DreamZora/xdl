@@ -46,14 +46,19 @@ trace 在三题中较早交卷，帧末题却多用约 22 秒。首稿墙钟中�
 
 ```sh
 cargo build --release --locked
+python3 -m experiments.round4.repair.freeze
 python3 -m unittest discover -s experiments/round4/repair -t .
 python3 -m experiments.round4.repair.score --verify
 ```
 
+`freeze` 不带参数只核对已封存的题目。要另存一次复测，在新目录指定快照和评分文件；两条写入命令均拒绝覆盖。原题评分始终以 [frozen.json](frozen.json) 为准，`score --verify` 使用 [results.json](results.json) 中的原始成绩。
+
 重新生成题包时使用空目录。组织者只向每位参与者分发一个子目录，待全部交卷后再执行后两条命令。发题、归档及评分应使用同一份编译器，可各自指定 `--compiler`。归档只保留每个快照相对原题变动的源文件，所有文件摘要均保留。
 
 ```sh
-python3 -m experiments.round4.repair pack target/repair-new
-python3 -m experiments.round4.repair.collect target/repair-new target/repair-answers
-python3 -m experiments.round4.repair.score --answers target/repair-answers --json target/repair-result.json
+run=$(mktemp -d)
+python3 -m experiments.round4.repair.freeze --json "$run/frozen.json"
+python3 -m experiments.round4.repair pack "$run/tasks"
+python3 -m experiments.round4.repair.collect "$run/tasks" "$run/answers"
+python3 -m experiments.round4.repair.score --answers "$run/answers" --json "$run/results.json"
 ```
