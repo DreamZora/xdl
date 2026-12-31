@@ -3,20 +3,35 @@ import json
 from unittest import TestCase
 
 from xdl_tools.project.manifest import encoded
+from ..evidence import read_json
+from ..ram_evidence import RAM_1_1_1
 from ..stage46i import CASES, LINE, ROUTE
 from ..stage46i.oracle import generate
 from ..stage60ram import MODEL
-from . import HERE, accepted, injections
+from . import ARCHIVE_REVISION, HERE, accepted, injections
 from .audit import compare, unpack
 
 
 class Replay(TestCase):
     @classmethod
     def setUpClass(cls):
-        data = json.loads((HERE/"results.json").read_bytes())
+        data = read_json(RAM_1_1_1, "experiments/stage70soft/results.json")
         cls.cases = data["cases"]
         cls.model = data["model"]
         cls.rows = {c: generate(c) for c in CASES}
+
+    def test_recorded_packages(self):
+        original = read_json(ARCHIVE_REVISION, "experiments/stage70soft/results.json")
+        current = json.loads((HERE/"results.json").read_bytes())
+        self.assertEqual(current, read_json(RAM_1_1_1, "experiments/stage70soft/results.json"))
+        for record, revision in ((original, ARCHIVE_REVISION), (current, RAM_1_1_1)):
+            lock = read_json(revision, "experiments/stage54ram/results.json")["extensions"]
+            for case in record["cases"].values():
+                self.assertEqual(case["package"], lock["packages"]["ice40.ram"]["files"])
+        self.assertEqual(original["cases"].keys(), self.cases.keys())
+        for name, case in self.cases.items():
+            for key in case.keys() - {"package"}:
+                self.assertEqual(original["cases"][name][key], case[key], key)
 
     def test_reference(self):
         self.assertEqual(self.model, MODEL)

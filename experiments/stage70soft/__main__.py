@@ -11,12 +11,13 @@ from tempfile import TemporaryDirectory
 from experiments.legacy_release import ROOT as V1
 from xdl_tools.coverage import require
 from xdl_tools.project.manifest import digest, encoded
+from ..evidence import read_json
 from ..stage8b.simulation.runner import edit, events
 from ..stage46i import BIND, CASES, EXAMPLES, FILES, LIB
 from ..stage46i.__main__ import mistakes
 from ..stage46i.oracle import generate
 from ..stage60ram import MODEL
-from . import HERE, accepted, injections, stimulus
+from . import ARCHIVE_REVISION, HERE, accepted, injections, stimulus
 from .audit import audit
 from .device import build
 
@@ -30,7 +31,7 @@ def check(work, c, compiler, library, extension, model):
         shutil.copyfile(library/file.name, work/file)
     cmd = [compiler, top, *BIND]
     rows, source = generate(c)
-    previous = json.loads((HERE.parent/"stage46i/results.json").read_bytes())
+    previous = read_json(ARCHIVE_REVISION, "experiments/stage46i/results.json")
     require(source == previous["cases"][c.name]["inputs"], "different 46i input")
     commands = list(accepted(c, rows))
     require(len(commands) == source["updates"], "logical write disagreement")

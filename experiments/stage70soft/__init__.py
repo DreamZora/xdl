@@ -4,6 +4,7 @@ from pathlib import Path
 from ..stage46i import LINE
 
 HERE = Path(__file__).resolve().parent
+ARCHIVE_REVISION = "4a6a5fd3258d1b008a7faad51e041c47dee3ea15421a9a76c650b461857b0ea5"
 
 
 def operation(c, row):

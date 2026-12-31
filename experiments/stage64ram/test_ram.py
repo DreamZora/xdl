@@ -3,7 +3,10 @@ from hashlib import sha256
 import json
 import unittest
 
-from xdl_tools.project.manifest import digest
+from xdl_tools.extensions import resolve
+from xdl_tools.project.manifest import digest, encoded
+from ..evidence import read_json, snapshot
+from ..ram_evidence import RAM_1_0_0, RAM_1_1_0, RAM_1_1_1
 from ..stage60ram import MODEL
 from ..stage64flow import reference
 from . import DUT, HERE, WARMUP, encode, vectors
@@ -14,9 +17,23 @@ class Evidence(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rows, cls.counts = vectors()
-        cls.report = json.loads((HERE / "results.json").read_bytes())
+        cls.report = read_json(RAM_1_1_1, "experiments/stage64ram/results.json")
+
+    def test_recorded_locks_and_maps(self):
+        # The lock stores a repository-relative root, unlike the relocated 54d lock.
+        for revision in (RAM_1_0_0, RAM_1_1_0, RAM_1_1_1):
+            old = read_json(revision, "experiments/stage64ram/results.json")
+            source = snapshot(revision, "extensions/ice40/ram", *old["inputs"])
+            with self.subTest(revision=revision), source as tree:
+                lock = resolve(["extensions/ice40/ram"], base=tree).lock()
+                self.assertEqual(sha256(encoded(lock)).hexdigest(), old["packages"]["ram"])
+                self.assertEqual({name: digest(tree/name) for name in old["inputs"]}, old["inputs"])
+                self.assertEqual(old["packages"]["sg13g2"], self.report["packages"]["sg13g2"])
+                for key in self.report.keys() - {"packages", "compiler_sha256"}:
+                    self.assertEqual(old[key], self.report[key], key)
 
     def test_reproducible(self):
+        self.assertEqual(json.loads((HERE / "results.json").read_bytes()), self.report)
         for name, expected in self.report["inputs"].items():
             self.assertEqual(digest(ROOT/name), expected)
         self.assertEqual(self.counts, self.report["counts"])
