@@ -1,34 +1,18 @@
 // op is funct3 with bit 3 set only for SUB and SRA.
 module Alu32(in a: uint[32], in b: uint[32], in op: uint[4], out y: uint[32]) {
-    // Order two's complement values by moving the negative half below zero.
-    let signed_lt = (a ^ 2147483648) < (b ^ 2147483648)
+    let signed_lt = as_sint(a) < as_sint(b)
+    let amount = slice(b, 4, 0)
+    // Share one right shifter. Its extra sign bit selects zero or sign fill.
     let arith = op == 13
     let sign1 = arith & bit_at(a, 31)
-    let sign2 = cat(sign1, sign1)
-    let sign4 = cat(sign2, sign2)
-    let sign8 = cat(sign4, sign4)
-    let sign16 = cat(sign8, sign8)
-    let zero = a & 0
-
-    // Each enable adds its power of two to the shift amount. b[31:5] is ignored.
-    let l1 = bit_at(b, 0) ? cat(slice(a, 30, 0), bit_at(zero, 0)) : a
-    let l2 = bit_at(b, 1) ? cat(slice(l1, 29, 0), slice(zero, 1, 0)) : l1
-    let l4 = bit_at(b, 2) ? cat(slice(l2, 27, 0), slice(zero, 3, 0)) : l2
-    let l8 = bit_at(b, 3) ? cat(slice(l4, 23, 0), slice(zero, 7, 0)) : l4
-    let l16 = bit_at(b, 4) ? cat(slice(l8, 15, 0), slice(zero, 15, 0)) : l8
-
-    let r1 = bit_at(b, 0) ? cat(sign1, slice(a, 31, 1)) : a
-    let r2 = bit_at(b, 1) ? cat(sign2, slice(r1, 31, 2)) : r1
-    let r4 = bit_at(b, 2) ? cat(sign4, slice(r2, 31, 4)) : r2
-    let r8 = bit_at(b, 3) ? cat(sign8, slice(r4, 31, 8)) : r4
-    let r16 = bit_at(b, 4) ? cat(sign16, slice(r8, 31, 16)) : r8
+    let right = sar(cat(sign1, a), amount)
 
     drive y = op == 0 ? a +% b :
-              op == 1 ? l16 :
+              op == 1 ? shl(a, amount) :
               op == 2 ? (signed_lt ? 1 : 0) :
               op == 3 ? ((a < b) ? 1 : 0) :
               op == 4 ? a ^ b :
-              (op == 5) | arith ? r16 :
+              (op == 5) | arith ? slice(right, 31, 0) :
               op == 6 ? a | b :
               op == 7 ? a & b :
               op == 8 ? a -% b : 0

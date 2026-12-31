@@ -102,7 +102,7 @@ def probe(work, compiler):
             raise ValueError(f"unexpected {name} diagnostic: {result.stderr}")
         errors[name] = result.stderr.strip()
     # A malformed host-side address must be rejected, not silently wrapped to x0.
-    (work / "RegFile.xdl").write_text(registers.source())
+    (work / "RegFile.xdl").write_bytes((PARTS / "RegFile.xdl").read_bytes())
     bad = dict(rst=1, we=0, rd=32, wd=0, rs1=0, rs2=0)
     (work / "invalid.jsonl").write_text(json.dumps(dict(inputs=bad)) + "\n")
     result = invoke(work, [compiler, "RegFile.xdl"], "--sim", "invalid.jsonl")
@@ -115,11 +115,7 @@ def probe(work, compiler):
 
 def check(work, compiler, case, *, linear=False):
     path = work / f"{case.name}.xdl"
-    text = (PARTS / path.name).read_text()
-    if case.name == "RegFile":
-        if registers.source() != text:
-            raise ValueError("RegFile differs from its generator")
-        text = registers.source(linear=linear)
+    text = registers.source(linear=True) if linear else (PARTS / path.name).read_text()
     path.write_text(text)
     cmd = [compiler, path.name]
     vectors = vectors_text(case)

@@ -112,9 +112,9 @@ def lane_vectors():
 
 # Seed one behavioral error per module without changing the testbench.
 FAULTS = {
-    "RegFile": ("bit_at(rs1, 0) ? x1 : 0", "bit_at(rs1, 0) ? x1 : x1", "q1"),
+    "RegFile": ("bank[rs1]", "bank[(rs1 == 0) ? 1 : rs1]", "q1"),
     "Imm32": ("bit_at(insn, 7)", "bit_at(insn, 8)", "imm"),
     "Decode32": ("f7 == 32", "f7 == 33", "kind"),
     "Alu32": ("op == 13", "op == 14", "y"),
-    "Lane32": ("offset == 3 ? 8", "offset == 3 ? 4", "byte_en"),
+    "Lane32": ("shl(lanes, offset)", "shl(lanes, (offset == 3) ? 2 : offset)", "byte_en"),
 }

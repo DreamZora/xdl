@@ -4,21 +4,24 @@ module Lane32(
     in word: uint[32], in store_data: uint[32],
     out aligned: bit, out load: uint[32], out byte_en: uint[4], out wdata: uint[32]
 ) {
+    array Bytes[2]: uint[8]
+    array Halves[2]: uint[16]
     let one = size == 0
     let two = (size == 1) & !bit_at(offset, 0)
     let four = (size == 2) & (offset == 0)
-
-    let half = bit_at(offset, 1) ? slice(word, 31, 16) : slice(word, 15, 0)
-    let octet = bit_at(offset, 0) ? slice(half, 15, 8) : slice(half, 7, 0)
-    let zeros = word & 0
-    let high8 = (!unsigned_load & bit_at(octet, 7)) ? 16777215 : slice(zeros, 23, 0)
-    let high16 = (!unsigned_load & bit_at(half, 15)) ? 65535 : slice(zeros, 15, 0)
-    let payload = one ? store_data & 255 : two ? store_data & 65535 : four ? store_data : 0
-    let by8 = bit_at(offset, 0) ? cat(slice(payload, 23, 0), slice(zeros, 7, 0)) : payload
-
     drive aligned = one | two | four
+
+    let halves = Halves(word)
+    let half = halves[slice(offset, 1, 1)]
+    let bytes = Bytes(half)
+    let octet = bytes[slice(offset, 0, 0)]
+    let high8 = repeat(!unsigned_load & bit_at(octet, 7), 24)
+    let high16 = repeat(!unsigned_load & bit_at(half, 15), 16)
     drive load = one ? cat(high8, octet) : two ? cat(high16, half) : four ? word : 0
-    drive byte_en = one ? (offset == 3 ? 8 : offset == 2 ? 4 : offset == 1 ? 2 : 1) :
-                    two ? (offset == 2 ? 12 : 3) : four ? 15 : 0
-    drive wdata = bit_at(offset, 1) ? cat(slice(by8, 15, 0), slice(zeros, 15, 0)) : by8
+
+    let lanes: uint[4] = one ? 1 : two ? 3 : four ? 15 : 0
+    let payload = one ? store_data & 255 : two ? store_data & 65535 : four ? store_data : 0
+    let byte_shift: uint[3] = 0
+    drive byte_en = shl(lanes, offset)
+    drive wdata = shl(payload, cat(offset, byte_shift))
 }

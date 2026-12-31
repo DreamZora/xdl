@@ -26,7 +26,7 @@
 
 ## 复现
 
-从仓库根运行。实测 Rust 1.93.1、Python 3.14.4、Icarus 12.0 和 Yosys 0.52。清单需 Python 3.11+。Linux 上的共享路径测量另需 GNU time。
+从仓库根运行。本页测量所用的生成式寄存器堆为历史输入；[现行回归](../experiments/rv32/parts/README.md)直接读取 XDL 数组实现。实测 Rust 1.93.1、Python 3.14.4、Icarus 12.0 和 Yosys 0.52。清单需 Python 3.11+。Linux 上的共享路径测量另需 GNU time。
 
 ```sh
 set -e
@@ -38,7 +38,7 @@ do
 done
 python3 -m experiments.hierarchy_probe.rig --compiler "$bin"
 python3 -m experiments.hierarchy_probe.fanout --compiler "$bin"
-python3 -m experiments.rv32.parts.registers | cmp - examples/rv32/RegFile.xdl
+python3 -m unittest discover -s experiments/rv32/parts -t .
 python3 -m experiments.hierarchy_probe.pipe --compiler "$bin" --json target/pipe-gate.json
 python3 -m experiments.round_robin --compiler "$bin" --json target/round-robin.json
 python3 -m experiments.rv32.parts --compiler "$bin" --json target/rv32-r1.json
