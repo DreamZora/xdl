@@ -13,7 +13,7 @@ from experiments.stage7a.runner import check_ports
 from experiments.stage13.cases import Case
 from experiments.stage13.hardware import logic
 from experiments.stage62mul.__main__ import inventory
-from experiments.stage91.projects.__main__ import variants
+from experiments.stage91.projects.__main__ import EXAMPLES, variants
 from experiments.stage91.widths.cost import FORMATS, run_xdl
 from experiments.syntax.verify_rtl import run, write_dut
 from . import rle, uart
@@ -21,7 +21,6 @@ from . import rle, uart
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-EXAMPLES = ROOT / "examples"
 CANDIDATE = HERE.parent / "lib"
 REPORT = HERE / "results.json"
 CALLERS = {uart: EXAMPLES / "uart/UartTx.xdl", rle: EXAMPLES / "rle_fifo/BufferedRle.xdl"}

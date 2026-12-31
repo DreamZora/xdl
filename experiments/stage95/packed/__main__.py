@@ -6,6 +6,7 @@ from pathlib import Path
 from subprocess import PIPE, Popen
 from tempfile import TemporaryDirectory
 
+from experiments.example_history import ROOT as HISTORY
 from experiments.stage13.hardware import logic
 from experiments.stage7a.runner import check_ports
 from experiments.stage78lang.replay import bench, call, require
@@ -13,8 +14,7 @@ from experiments.stage91.types.check import bits
 from experiments.stage92.mask.replay import FORMATS, simulate
 from experiments.stage92.sharing.__main__ import cold, hot
 
-HERE = Path(__file__).resolve().parent
-EXAMPLE = HERE.parents[2] / "examples/signed"
+EXAMPLE = HISTORY / "examples/signed"
 TOP, LEAF = "threshold.xdl", "multiply.xdl"
 SOURCES = {name: (EXAMPLE / name).read_text() for name in (TOP, LEAF)}
 COMPARE = "greater(result, Signed(raw = limit))"

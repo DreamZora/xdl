@@ -67,9 +67,9 @@ Yosys 0.52，`synth -flatten -noabc`，排除 `$scopeinfo`。每格是总单元 
 
 任务登记 `8bbad94f`，候选 `81183966`，独立模型 `7f847f4f`。[归档](results.json)分列每种接法的首差、实例路径、源级寄存器、数组、同步读口、真实交付和四路结构。首个同步复位沿只查沿后，之后每拍核对沿前和沿后。15 种接法共 3,687 拍，解释器和四种输出综合前后均通过；每种接法还核对一次注错首差，恢复后跑正常轨迹。9 种无 RAM 接法的 ORC 共通过 2,190 拍，另 6 种含 RAM 接法按 `E_TARGET` 拒绝。UART 五种同合同接法另用解释器通过原 [33 拍短例](../../../../examples/uart/short.jsonl)。
 
-从仓库根运行。离线测试只复核判据与归档；[实跑](__main__.py)需 Python 3.11+、默认构建、[LLVM ORC 构建](../../../../docs/stage-7d3.md)、Yosys 0.52、Icarus Verilog 12.0 和 vvp。候选默认显式指定 `experiments/stage93/flow/lib`，可用 `--library-root` 指定另一候选目录。加 `--out target/flow-projects.json` 另存结果，省略时对照归档。
+从仓库根运行。[实跑](__main__.py)从本地 Git 读取[冻结的示例](../../../example_history.py)，使用第 93 阶段的默认程序和第 92 阶段的 [LLVM ORC 构建](../../../../docs/stage-7d3.md)。新版 ORC 已支持 RAM，不适用这里的六个拒绝判据。另需 Python 3.11+、Yosys 0.52、Icarus Verilog 12.0 和 vvp。用 `--library-root` 可替换候选目录 `experiments/stage93/flow/lib`。加 `--out target/flow-projects.json` 另存结果，省略时对照归档。
 
 ```sh
 python3 -m unittest experiments.stage93.flow.projects.test_projects
-python3 -m experiments.stage93.flow.projects --compiler target/release/xdl --orc target/stage92/finalorc/release/xdl
+python3 -m experiments.stage93.flow.projects --compiler target/stage93/increment/xdl --orc target/stage92/finalorc/release/xdl
 ```

@@ -16,12 +16,11 @@
 
 ## 复测
 
-源文件与五组向量在 [examples/signed](../../../examples/signed/)。从仓库根运行，
-使用 Python 3.11+、Icarus 12 和 Yosys 0.52。参数 `--compiler` 指定本次实际程序。
+记录版与五组向量从本地 Git 的 [`612db20c`](../../example_history.py) 读取。
+[当前示例](../../../examples/signed/)使用原生 `sint`。从仓库根运行，使用 Python 3.11+、Icarus 12 和 Yosys 0.52。
 
 ```sh
 x=target/release/xdl
-"$x" examples/signed/threshold.xdl --lib examples/signed/multiply.xdl --sim examples/signed/short.jsonl
 python3 -m experiments.stage95.packed --compiler "$x" > target/packed.json
 diff -u experiments/stage95/packed/results.json target/packed.json
 ```

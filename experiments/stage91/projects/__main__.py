@@ -8,10 +8,12 @@ import re
 import subprocess
 import tempfile
 
+from ...example_history import ROOT as HISTORY
 from ...legacy_patch import release_tree
 
 SAMPLE = """ahb axi_lite conv dma dsp fft interconnect interrupts irq_scale mac
 mac_frames mcu n4a n4b n5 noc r7 r8 rle rle_fifo rv32 sortnet tiny_tpu uart video window""".split()
+EXAMPLES = HISTORY / 'examples'
 SOURCES = dict(slot='noc/Slot', uart='fifo2/next', rle='storage/fifo',
                fft='fft/Narrow8', conv='conv/Quant', pair='fft/Butterfly8')
 CALLERS = dict(slot=('noc/Fabric', 'noc/Merge'), uart=('uart/UartTx',),
@@ -25,13 +27,13 @@ REJECT = {
 
 
 def scan():
-    paths = [p for name in SAMPLE for p in (Path('examples') / name).rglob('*.xdl')]
-    paths.extend(Path('examples') / (SOURCES[k] + '.xdl') for k in ('uart', 'rle'))
+    paths = [p for name in SAMPLE for p in (EXAMPLES / name).rglob('*.xdl')]
+    paths.extend(EXAMPLES / (SOURCES[k] + '.xdl') for k in ('uart', 'rle'))
     digest = hashlib.sha256()
     counts = Counter()
     words = 'module import inst sync reg ram port struct enum fn for if interface'
     for p in sorted(paths):
-        digest.update(str(p).encode() + b'\0' + p.read_bytes() + b'\0')
+        digest.update(str(p.relative_to(HISTORY)).encode() + b'\0' + p.read_bytes() + b'\0')
         lines = re.sub('//.*', '', p.read_text())
         for word in words.split():
             counts[word] += len(re.findall(r'^\s*' + word + r'\s+', lines, re.M))
@@ -41,7 +43,7 @@ def scan():
 def variants(name, src, *, narrow_member="XNarrow"):
     yield 'original', src, None
     if name == 'pair':
-        narrow = Path('examples/fft/Narrow8.xdl').read_text()
+        narrow = (EXAMPLES / 'fft/Narrow8.xdl').read_text()
         expr = narrow[narrow.index('    let floor_half'):narrow.index('    drive result')]
         result = narrow.split('drive result = ')[1].splitlines()[0]
         pre = src[:src.index('    let x')]
@@ -202,21 +204,21 @@ def check_log(stdout, expected):
 
 def caller(compiler, work, name, path, libs):
     top, *deps = CALLERS[name]
-    command = [compiler, f'examples/{top}.xdl', '--lib', path]
+    command = [compiler, EXAMPLES / f'{top}.xdl', '--lib', path]
     for dep in deps:
-        command.extend(['--lib', f'examples/{dep}.xdl'])
+        command.extend(['--lib', EXAMPLES / f'{dep}.xdl'])
     command.extend(libs)
     (work / 'caller.v').write_bytes(subprocess.check_output(command + ['--emit', 'v'], timeout=60))
     metrics = measure(work, 'caller', Path(top).name, False)
     if name == 'uart':
-        log = subprocess.check_output(command + ['--sim', 'examples/uart/short.jsonl'], timeout=60)
+        log = subprocess.check_output(command + ['--sim', EXAMPLES / 'uart/short.jsonl'], timeout=60)
         check_log(log, 33)
         metrics['short_vectors'] = 33
     return metrics
 
 
 def replay(compiler, work, name, tree):
-    src = (Path('examples') / (SOURCES[name] + '.xdl')).read_text()
+    src = (EXAMPLES / (SOURCES[name] + '.xdl')).read_text()
     if name == 'rle':
         trial = Path(TRIAL, 'trial/XFifo.xdl').read_text()
         if trial != src.replace('module Fifo[', 'module XFifo['):
@@ -234,7 +236,7 @@ def replay(compiler, work, name, tree):
             root = tree / root
         libs = ['--library-root', root] if root else []
         if name == 'pair' and tag == 'original':
-            libs = ['--lib', 'examples/fft/Narrow8.xdl']
+            libs = ['--lib', EXAMPLES / 'fft/Narrow8.xdl']
         cmd.extend(libs)
         if name == 'rle':
             cmd.extend(['-P', 'W=17', '-P', 'D=3'])
