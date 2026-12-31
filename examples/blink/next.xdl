@@ -1,10 +1,10 @@
 module Blink[CLK_HZ: pos = 50_000_000, BLINK_HZ: pos = 1](
     in clk: clock, in rst: bit, out led: bit
 ) {
-    const HALF = exact_div(CLK_HZ, 2 * BLINK_HZ)
+    const HALF = CLK_HZ / (2 * BLINK_HZ)
 
     sync rising(clk) reset high(rst) {
-        reg count: uint[bits(HALF - 1)] = 0
+        reg count: uint[$uint_bits(HALF - 1)] = 0
         reg lit: bit = 0
         let tick = count == HALF - 1
 

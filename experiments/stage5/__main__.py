@@ -69,7 +69,7 @@ def run(compiler, cases, targets, only):
     if "Blink" in tops:
         source = next(c.source for c in cases if c.top == "Blink").read_text()
         record("E_DIV", lambda: diagnostic(compiler, source, {"CLK_HZ": 13, "BLINK_HZ": 2},
-                                         "E_DIV", ["4:18", "13", "4"]))
+                                         "E_DIV", ["4:25", "13", "4"]))
         missing = edit(source, "next count = tick ? 0 : count +% 1", "")
         record("E_MISSING", lambda: diagnostic(compiler, missing, {}, "E_MISSING", ["14:5", "count"]))
     if only in (None, "LevelBridge"):

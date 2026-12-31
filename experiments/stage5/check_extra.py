@@ -5,16 +5,17 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from ..example_history import ROOT as ORIGINAL
 from ..syntax import check, suite, verilog_probes
 from ..syntax.frontend import compile_source
 from ..syntax.verify_rtl import ROOT, check_language, run, yosys_read
 from .runner import Compiler
 
 
-def verify(compiler, target, source, params, vectors):
-    # The reference provides the public interface and clock for the testbench.
-    # Only the external compiler writes the design.
-    interface = compile_source(source, params)
+def verify(compiler, target, source, params, vectors, *, reference=None):
+    # Keep the original pin contract independent of the modern design.
+    # The DUT always comes from the current example, never the frozen copy.
+    interface = compile_source(source if reference is None else reference, params)
     with TemporaryDirectory() as temp:
         work = Path(temp)
         compiler.invoke(work, source, params, target)
@@ -68,8 +69,9 @@ def main():
     for target in ("sv", "v"):
         check_concat(compiler, target)
         for name, params, vectors in cases:
-            source = (ROOT / "examples" / name / "next.xdl").read_text()
-            verify(compiler, target, source, params, vectors)
+            path = Path("examples") / name / "next.xdl"
+            verify(compiler, target, (ROOT / path).read_text(), params, vectors,
+                   reference=(ORIGINAL / path).read_text())
         nested = 0
         for width in (1, 2, 8, 33, 65):
             vectors = list(verilog_probes.vectors(width))

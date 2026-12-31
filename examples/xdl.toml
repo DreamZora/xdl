@@ -1,0 +1,93 @@
+version = 1
+top = "Adder"
+source = "adder/next.xdl"
+tests = { sum = "adder/short.jsonl" }
+
+[[config]]
+name = "adder"
+
+[[config]]
+name = "mux"
+top = "Mux"
+source = "mux/next.xdl"
+tests = { smoke = "mux/short.jsonl" }
+
+[[config]]
+name = "alu"
+top = "Alu"
+source = "alu/next.xdl"
+tests = { smoke = "alu/short.jsonl" }
+
+[[config]]
+name = "encoder"
+top = "Encoder"
+source = "encoder/next.xdl"
+tests = { smoke = "encoder/short.jsonl" }
+
+[[config]]
+name = "blink"
+top = "Blink"
+source = "blink/compare/Blink.xdl"
+params = { CLK_HZ = 12 }
+tests = { cycle = "blink/cycle.jsonl" }
+
+[[config]]
+name = "blink_reset"
+params = { CLK_HZ = 6 }
+top = "Blink"
+source = "blink/next.xdl"
+tests = { smoke = "blink/short.jsonl" }
+
+[[config]]
+name = "counter"
+top = "Counter"
+source = "counter/next.xdl"
+tests = { smoke = "counter/short.jsonl" }
+
+[[config]]
+name = "shift"
+top = "ShiftIn"
+source = "shift/next.xdl"
+tests = { smoke = "shift/short.jsonl" }
+
+[[config]]
+name = "pwm"
+top = "Pwm"
+source = "pwm/next.xdl"
+tests = { smoke = "pwm/short.jsonl" }
+
+[[config]]
+name = "edge_detect"
+top = "EdgeDetect"
+source = "edge_detect/next.xdl"
+tests = { smoke = "edge_detect/short.jsonl" }
+
+[[config]]
+name = "detect101"
+top = "Detect101"
+source = "detect101/next.xdl"
+tests = { smoke = "detect101/short.jsonl" }
+
+[[config]]
+name = "pipeline"
+top = "Pipeline"
+source = "pipeline/next.xdl"
+tests = { smoke = "pipeline/short.jsonl" }
+
+[[config]]
+name = "elastic"
+top = "Elastic"
+source = "elastic/next.xdl"
+tests = { smoke = "elastic/short.jsonl" }
+
+[[config]]
+name = "fifo2"
+top = "Fifo2"
+source = "fifo2/next.xdl"
+tests = { smoke = "fifo2/short.jsonl" }
+
+[[config]]
+name = "arbiter"
+top = "Arbiter"
+source = "arbiter/next.xdl"
+tests = { smoke = "arbiter/short.jsonl" }
