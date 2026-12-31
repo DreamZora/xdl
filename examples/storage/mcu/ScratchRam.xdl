@@ -1,35 +1,40 @@
 // 0x80000400..0x800007ff. Same single-transfer contract as BootRom.
 // The reset-time scan reuses the sole read port and cannot write.
-module ScratchRam(
+module ScratchRam[const LEN = 256, const INDEX_BITS = $uint_bits(LEN - 1),
+                  const PAGE = 2147483648 / (LEN * 4) + 1](
     in clk: clock, in rst: bit,
     in awvalid: bit, in awaddr: uint[32], in awprot: uint[3],
     in wvalid: bit, in wdata: uint[32], in wstrb: uint[4], in bready: bit,
     in arvalid: bit, in araddr: uint[32], in arprot: uint[3], in rready: bit,
-    in scan: bit, in scan_addr: uint[8],
+    in scan: bit, in scan_addr: uint[INDEX_BITS],
     out awready: bit, out wready: bit, out bvalid: bit, out bresp: uint[2],
     out arready: bit, out rvalid: bit, out rdata: uint[32], out rresp: uint[2],
     out probe: uint[32]
 ) {
+    array ByteMask[4]: uint[8]
+    fn allowed(addr: uint[32]) -> bit {
+        let in_page = slice(addr, 31, INDEX_BITS + 2) == PAGE
+        return in_page & (slice(addr, 1, 0) == 0)
+    }
+
     sync rising(clk) reset high(rst) {
         reg reading: bit = 0
         reg writing: bit = 0
         reg value: uint[32] = 0
         reg read_error: bit = 0
         reg write_error: bit = 0
-        ram cells: uint[32] depth 256 init DATA
+        ram cells: uint[32] depth LEN init DATA
 
-        let index = scan ? scan_addr : slice(araddr, 9, 2)
+        let index = scan ? scan_addr : slice(araddr, INDEX_BITS + 1, 2)
         port word = read_now(cells, index)
-        let readable = (slice(araddr, 31, 10) == 2097153) & (slice(araddr, 1, 0) == 0)
-        let writable = (slice(awaddr, 31, 10) == 2097153) & (slice(awaddr, 1, 0) == 0)
+        let readable = allowed(araddr)
+        let writable = allowed(awaddr)
         let store = awvalid & wvalid
-        let zero = slice(wdata, 7, 0) & 0
-        let b0 = bit_at(wstrb, 0) ? 255 : zero
-        let b1 = bit_at(wstrb, 1) ? 255 : zero
-        let b2 = bit_at(wstrb, 2) ? 255 : zero
-        let b3 = bit_at(wstrb, 3) ? 255 : zero
-        let mask = cat(cat(b3, b2), cat(b1, b0))
-        write cells(slice(awaddr, 9, 2), wdata, store & writable & !scan, mask)
+        for i in 4 {
+            let lane[i] = repeat(bit_at(wstrb, i), 8)
+        }
+        let mask = pack(array_collect(ByteMask, lane))
+        write cells(slice(awaddr, INDEX_BITS + 1, 2), wdata, store & writable & !scan, mask)
 
         next reading = arvalid
         next writing = store

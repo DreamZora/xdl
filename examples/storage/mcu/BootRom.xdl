@@ -1,11 +1,11 @@
-// 0x80000000..0x800003ff. The MCU fabric issues one aligned AR or paired
-// AW+W, and takes the registered response on the next edge. Writes fail.
-module BootRom(
+// 0x80000000..0x800003ff. Single AR or paired AW+W; writes always fail.
+module BootRom[const LEN = 256, const INDEX_BITS = $uint_bits(LEN - 1),
+               const PAGE = 2147483648 / (LEN * 4)](
     in clk: clock, in rst: bit,
     in awvalid: bit, in awaddr: uint[32], in awprot: uint[3],
     in wvalid: bit, in wdata: uint[32], in wstrb: uint[4], in bready: bit,
     in arvalid: bit, in araddr: uint[32], in arprot: uint[3], in rready: bit,
-    in scan: bit, in scan_addr: uint[8],
+    in scan: bit, in scan_addr: uint[INDEX_BITS],
     out awready: bit, out wready: bit, out bvalid: bit, out bresp: uint[2],
     out arready: bit, out rvalid: bit, out rdata: uint[32], out rresp: uint[2],
     out probe: uint[32]
@@ -15,15 +15,17 @@ module BootRom(
         reg writing: bit = 0
         reg value: uint[32] = 0
         reg error: bit = 0
-        rom cells: uint[32] depth 256 init CODE
+        rom cells: uint[32] depth LEN init CODE
 
-        let index = scan ? scan_addr : slice(araddr, 9, 2)
+        let index = scan ? scan_addr : slice(araddr, INDEX_BITS + 1, 2)
         port word = read_now(cells, index)
-        let aligned = (slice(araddr, 31, 10) == 2097152) & (slice(araddr, 1, 0) == 0)
+        let in_page = slice(araddr, 31, INDEX_BITS + 2) == PAGE
+        let readable = in_page & (slice(araddr, 1, 0) == 0)
+
         next reading = arvalid
         next writing = awvalid & wvalid
-        next value = (arvalid & aligned) ? word : 0
-        next error = arvalid & !aligned
+        next value = (arvalid & readable) ? word : 0
+        next error = arvalid & !readable
 
         drive awready = 1
         drive wready = 1

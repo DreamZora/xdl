@@ -1,0 +1,14 @@
+version = 1
+top = "BootRom"
+source = "BootRom.xdl"
+images = { CODE = "boot.hex", DATA = "scratch.hex" }
+tests = { read_only = "boot.jsonl" }
+
+[[config]]
+name = "boot"
+
+[[config]]
+name = "scratch"
+top = "ScratchRam"
+source = "ScratchRam.xdl"
+tests = { byte_writes = "scratch.jsonl" }

@@ -15,3 +15,5 @@ xdl project examples/storage/xdl.toml --locked --events
 | [event](event.xdl) | 只传事件。源端发出一次请求，等待接收与确认跨回源域才恢复就绪。 |
 
 [ROM](rom.xdl) 是组合读：地址 0、1、2 对应 [镜像](rom.hex) 的三个字节，地址 3 读零。同步 RAM 与 FIFO 在首次复位沿前的未知输出在向量中写作 `null`。
+
+[MCU 启动 ROM 与工作 RAM](mcu/README.md) 用同一组总线引脚演示地址译码、字节写入和复位扫描。
