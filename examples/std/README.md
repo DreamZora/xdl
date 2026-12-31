@@ -1,10 +1,45 @@
 # 在工程里组合标准库
 
-当前标准库示例 [Blend](Blend.xdl) 使用 `numeric.round_even`、`bit_ops.mask_merge` 和 `queues.delay`，检查复位、停顿、推进和空泡。默认示例的六拍全部带预期。其他旧名见[迁移表](../../stdlib/README.md#组件改名与迁移)。
+从仓库根验证全部示例。组合电路和单时钟电路使用[逐拍测试](xdl.toml)，双时钟电路使用[显式事件](events.toml)。两个清单都指定了[标准库根](../../stdlib/README.md)。
 
 ```sh
 cargo build --release --locked --bin xdl
-target/release/xdl examples/std/Blend.xdl --library-root stdlib --sim examples/std/blend.jsonl
+target/release/xdl project examples/std/xdl.toml --matrix
+target/release/xdl project examples/std/events.toml --matrix --events
+```
+
+## 逐位选择、舍入与限幅
+
+```sh
+xdl=target/release/xdl
+"$xdl" examples/std/Blend.xdl --library-root stdlib --sim examples/std/blend.jsonl
+"$xdl" examples/std/MaskedPick.xdl --library-root stdlib --sim examples/std/MaskedPick.jsonl
+"$xdl" examples/std/Quantize.xdl --library-root stdlib --sim examples/std/Quantize.jsonl
+```
+
+- [Blend](Blend.xdl) 将最近偶数舍入、掩码更新与可停顿流水线串联。停顿时组合结果仍然可见，流水线中的数据保持。
+- [MaskedPick](MaskedPick.xdl) 先按掩码更新候选，再清除最低置位，用异或找回该位。[第 1 行](MaskedPick.jsonl)候选为 3，选中 1，剩余 2，所以 `multiple=1`。
+- [Quantize](Quantize.xdl) 将补码输入舍入到 R = W − F + 1 位，再饱和到 N 位。[第 5 行](Quantize.jsonl)中 511 舍入为 64，限幅到 15，残差 49。`inexact` 表示舍去了非零小数，`clipped` 表示发生限幅。
+
+把 `--matrix` 换成 `--config quantize_one_bit` 可看 [N = 1 时的 −1 和 0](one_bit.jsonl)；换成 `--config quantize_same_width` 可看 [N = R 时的零残差](same_width.jsonl)。`N_UNVERIFIED_PARAMS` 表示参数超出组件标注的验证样本，仍会核对每条向量。
+
+## 辨别两种满队列握手
+
+```sh
+target/release/xdl examples/std/GrantPair.xdl --library-root stdlib --sim examples/std/GrantPair.jsonl
+target/release/xdl examples/std/StoredFifo.xdl --library-root stdlib --sim examples/std/StoredFifo.jsonl
+```
+
+- [GrantPair](GrantPair.xdl) 用 `stream.merge` 轮流选源，把来源和数据作为同一条记录送入双向隔断的 `stream.cut`。第 4 拍沿前两个槽都满，交付 A 的 43 时不能接收新项；沿后队头变成 B 的 149。输入交付看各自的 `valid_a & take_a`、`valid_b & take_b`，`ready_in` 只表示还有空槽。
+- [StoredFifo](StoredFifo.xdl) 用 `flow.stored` 暂存一项，后接 D 项 `queues.fifo`。第 10 拍从全满状态同时出入，沿前读出旧项。总占用为 `staged + fifo_used`，容量 D + 1。
+
+## 在两个时钟之间传递稳定电平
+
+[LevelMonitor](LevelMonitor.xdl) 显式例化[电平同步器](../clocks/level.xdl)，源端上升沿更新，目的端下降沿采样。[事件序列](../clocks/level.jsonl)包含停钟和同时沿。短脉冲可能落在两个采样沿之间，不适用这个电路。
+
+```sh
+target/release/xdl examples/std/LevelMonitor.xdl --lib examples/clocks/level.xdl \
+  --events examples/clocks/level.jsonl
 ```
 
 ## 一条命令，两个接收端
@@ -96,31 +131,3 @@ target/release/xdl examples/std/alert_log.xdl --library-root stdlib --sim exampl
 ```
 
 [13 拍预期](alert_log.jsonl)中，第 2 拍两路同时请求，A 先被接受。第 3 拍收到八位补码 −128。第 4 拍停顿，输出保持掩码 9 对应的计数 2 和编号 0。第 5 拍写入 128，低读口在同址读取时取得新值。第 12 拍复位取消半对数据，清空读输出但保留存储内容；第 13 拍两口读回 3 和 9，`readings=2307`。只有非复位沿的 `write_request` 才表示实际写入。
-
-## 历史试用库示例
-
-以下示例显式选择 `experiments/stdlib`，沿用实验时的名称。
-
-从仓库根运行 `cargo build --release --locked`。每条命令只绑定调用者实际导入的库。把 `--sim 文件` 或 `--events 文件` 换成 `--emit signature` 查顶层端口与时钟，换成 `--emit netmap` 查实例、参数和实现来源。
-
-```sh
-xdl=target/release/xdl
-"$xdl" examples/std/MaskedPick.xdl --library std.bits=experiments/stdlib/std/bits.xdl \
-  --sim examples/std/MaskedPick.jsonl
-"$xdl" examples/std/Quantize.xdl --library std.numeric=experiments/stdlib/std/numeric.xdl \
-  --sim examples/std/Quantize.jsonl
-"$xdl" examples/std/GrantPair.xdl --library std.arb=experiments/stdlib/std/arb.xdl \
-  --library std.flow=experiments/stdlib/std/flow.xdl --sim examples/std/GrantPair.jsonl
-"$xdl" examples/std/StoredFifo.xdl --library std.flow=experiments/stdlib/std/flow.xdl \
-  --library std.storage=experiments/stdlib/std/storage.xdl --sim examples/std/StoredFifo.jsonl
-"$xdl" examples/std/LevelMonitor.xdl --library std.cdc=experiments/stdlib/std/cdc.xdl \
-  --events examples/clocks/level.jsonl
-```
-
-- [MaskedPick](MaskedPick.xdl) 先按掩码更新 W 位候选，再挑最低置位。第一行候选为 3，选中 1，`multiple=1`。`changed` 比较合并前后的整字。优先策略和是否写回由调用者决定。
-- [Quantize](Quantize.xdl) 先最近偶数舍入，再补码饱和。令 R=W−F+1。为算出 R 位有符号残差 `rounded − data_out`，先把截到 N 位的结果符号扩回 R 位。因此这里额外限制 `2 ≤ N < R ≤ 2N`。第 5 行 511 得到 64，限幅到 15，残差 49。`inexact` 只描述小数，`clipped` 只描述限幅。
-- [GrantPair](GrantPair.xdl) 显式把来源和载荷同存。第 4 拍沿前队列满，先交付 A 的 43，两个 `take` 均为 0。沿后显示 B 的 149，下一拍才恢复接受。输入应分别使用 `valid_a & take_a`、`valid_b & take_b` 判断交付。`ready_in` 只表示队列有空间。
-- [StoredFifo](StoredFifo.xdl) 一级缓冲接 D 项队列，容量 D+1。第 2 拍沿后首字只在缓冲，第 3 拍沿后队头可见，最早第 4 拍交付。第 10 拍从全满同时出入，沿前读旧项。总占用为 `staged + fifo_used`。接口允许增加一拍和一个槽时才可放在原队列前。
-- [LevelMonitor](LevelMonitor.xdl) 复用[显式事件](../clocks/level.jsonl)检查源上升沿、目的下降沿、停钟及同时沿。单个长稳电平可见，短脉冲可能漏掉。
-
-[接口范围及复位合同](../../experiments/stdlib/std/README.md) · [验证工具](../../experiments/stdlib/verification/README.md) · [综合前后对照](../../docs/stage-22.md)

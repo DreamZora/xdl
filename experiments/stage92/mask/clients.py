@@ -8,7 +8,6 @@ from ...stage78lang.replay import bench, call, fingerprint, require
 from . import ROOT, gpio, view, pick
 from .replay import FORMATS, binding, gate_cost, simulate
 
-EXAMPLES = ROOT / "examples"
 EXPERIMENT = ROOT / "experiments/stdlib/std"
 CLIENTS = {
     "ApbGpio": (gpio, dict(clk=1, rst=1, psel=1, penable=1, pwrite=1, paddr=32,
@@ -27,10 +26,13 @@ def edit(text, old, new):
 
 
 def circuit(work, top, library, fault=False):
+    from ...legacy_release import ROOT as V1
+
+    examples = V1 / "examples"
     extra = []
     files = {}
     if top == "ApbGpio":
-        text = (EXAMPLES / "mcu/ApbGpio.xdl").read_text()
+        text = (examples / "mcu/ApbGpio.xdl").read_text()
         if library:
             start, end = text.index("        let d0"), text.index("        drive pready")
             text = 'import std.bits as B\n' + text[:start] + """        let m0 = repeat(bit_at(pstrb, 0), 8)
@@ -45,7 +47,7 @@ def circuit(work, top, library, fault=False):
         if fault:
             text = edit(text, "bit_at(pstrb, 1)", "bit_at(pstrb, 0)")
     elif top == "ProductView":
-        text = (EXAMPLES / "word_view/ProductView.xdl").read_text()
+        text = (examples / "word_view/ProductView.xdl").read_text()
         field = (EXPERIMENT / "XWindow.xdl").read_text()
         if library:
             field = 'import std.bits as B\n' + edit(
@@ -60,7 +62,7 @@ def circuit(work, top, library, fault=False):
         files["words.xdl"] = 'library Words { export XWindow from "XWindow.xdl" }\n'
         extra = ["--library", "std.words=words.xdl"]
     elif top == "MaskedPick":
-        text = (EXAMPLES / "std/MaskedPick.xdl").read_text()
+        text = (examples / "std/MaskedPick.xdl").read_text()
         # Give both clients exactly the same explicit XFirstOne dependency.
         text = edit(text, "B.XFirstOne", "XFirstOne")
         files["XFirstOne.xdl"] = (EXPERIMENT / "XFirstOne.xdl").read_text()

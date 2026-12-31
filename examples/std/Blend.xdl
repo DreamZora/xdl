@@ -3,14 +3,13 @@ import std.bits as bit_ops
 import std.queues
 
 // Keep all combinational outputs visible while the pipeline is held.
-module Blend[W: pos = 10, F: pos = 3, N: pos = 2](
+module Blend[W: pos = 10, F: pos = 3, N: pos = 2, const B = W - F + 1](
     in clk: clock, in rst: bit, in advance: bit, in valid_in: bit,
-    in data_in: uint[W], in prior: uint[W - F + 1], in mask: uint[W - F + 1],
-    out rounded: uint[W - F + 1], out inexact: bit,
-    out merged: uint[W - F + 1], out changed: bit,
-    out valid_out: bit, out data_out: uint[W - F + 1]
+    in data_in: uint[W], in prior: uint[B], in mask: uint[B],
+    out rounded: uint[B], out inexact: bit,
+    out merged: uint[B], out changed: bit,
+    out valid_out: bit, out data_out: uint[B]
 ) where F < W {
-    const B = W - F + 1
     sync rising(clk) reset high(rst) {
         inst rnd = numeric.round_even[W = W, F = F](data_in = data_in)
         inst mix = bit_ops.mask_merge[W = B](prior = prior, replacement = rnd.rounded, mask = mask)

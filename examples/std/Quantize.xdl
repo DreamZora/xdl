@@ -1,17 +1,21 @@
-import std.numeric as Q
+import std.numeric
 
 // Round signed fixed-point data, then clip. Residue is rounded minus clipped.
-module Quantize[W: pos = 10, F: pos = 3, N: pos = 5](
-    in data_in: uint[W], out rounded: uint[W - F + 1], out data_out: uint[N],
-    out residue: uint[W - F + 1], out inexact: bit, out clipped: bit
-) where F < W where N >= 2 where N < W - F + 1 where W - F + 1 <= N * 2 {
-    const R = W - F + 1
-    inst quant = Q.XRoundEven[W = W, F = F](data_in = data_in)
-    inst clip = Q.XNarrow[W = R, N = N](data_in = quant.rounded)
-    inst widen = Q.XExtend[W = N, E = R - N](data_in = clip.saturated)
+module Quantize[W: pos = 10, F: pos = 3, N: pos = 5, const R = W - F + 1](
+    in data_in: uint[W], out rounded: uint[R], out data_out: uint[N],
+    out residue: uint[R], out inexact: bit, out clipped: bit
+) where F < W where N <= R {
+    inst quant = numeric.round_even[W = W, F = F](data_in = data_in)
+    inst clip = numeric.narrow[W = R, N = N](data_in = quant.rounded)
+    if N < R {
+        inst widen = numeric.extend[W = N, E = R - N](data_in = clip.saturated)
+        let restored = widen.sign_ext
+    } else {
+        let restored = clip.saturated
+    }
     drive rounded = quant.rounded
     drive data_out = clip.saturated
-    drive residue = quant.rounded -% widen.sign_ext
+    drive residue = quant.rounded -% restored
     drive inexact = quant.inexact
     drive clipped = clip.clipped
 }

@@ -1,0 +1,4 @@
+{"inputs":{"data_in":511},"expect":{"rounded":64,"data_out":0,"residue":64,"inexact":1,"clipped":1}}
+{"inputs":{"data_in":512},"expect":{"rounded":192,"data_out":1,"residue":193,"inexact":0,"clipped":1}}
+{"inputs":{"data_in":1016},"expect":{"rounded":255,"data_out":1,"residue":0,"inexact":0,"clipped":0}}
+{"inputs":{"data_in":0},"expect":{"rounded":0,"data_out":0,"residue":0,"inexact":0,"clipped":0}}

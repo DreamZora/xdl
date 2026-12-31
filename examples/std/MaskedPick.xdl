@@ -1,13 +1,15 @@
-import std.bits as B
+import std.bits as bit_ops
 
 module MaskedPick[W: pos = 8](
     in prior: uint[W], in replacement: uint[W], in mask: uint[W],
     out selected: uint[W], out valid: bit, out multiple: bit, out changed: bit
 ) {
-    inst merged = B.XMaskMerge[W = W](prior = prior, replacement = replacement, mask = mask)
-    inst pick = B.XFirstOne[W = W](req = merged.merged)
-    drive selected = pick.selected
-    drive valid = pick.valid
-    drive multiple = pick.multiple
-    drive changed = merged.changed
+    inst update = bit_ops.mask_merge[W = W](prior = prior, replacement = replacement, mask = mask)
+    let candidates = update.merged
+    // Clear just the lowest set bit. XOR recovers its one-hot mask.
+    let remaining = candidates & (candidates -% 1)
+    drive selected = candidates ^ remaining
+    drive valid = candidates != 0
+    drive multiple = remaining != 0
+    drive changed = update.changed
 }

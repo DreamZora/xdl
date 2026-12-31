@@ -1,5 +1,4 @@
-import std.arb
-import std.flow as F
+import std.stream
 
 module GrantPair[W: pos = 8](
     in clk: clock, in rst: bit, in valid_a: bit, in data_a: uint[W],
@@ -7,17 +6,19 @@ module GrantPair[W: pos = 8](
     out ready_in: bit, out take_a: bit, out take_b: bit,
     out valid_out: bit, out source_b: bit, out data_out: uint[W]
 ) {
+    struct Entry { from_b: bit, value: uint[W] }
     sync rising(clk) reset high(rst) {
-        inst grant = arb.XRoundRobin[W = W](clk = clk, rst = rst,
-            valid_a = valid_a, data_a = data_a, valid_b = valid_b, data_b = data_b,
-            sink_ready = queue.ready_in)
-        inst queue = F.XCutReady[W = W + 1](clk = clk, rst = rst, valid_in = grant.offer,
-            data_in = cat(grant.source_b, grant.payload), ready_out = ready_out)
-        drive ready_in = queue.ready_in
-        drive take_a = grant.take_a
-        drive take_b = grant.take_b
-        drive valid_out = queue.valid_out
-        drive source_b = bit_at(queue.data_out, W)
-        drive data_out = slice(queue.data_out, W - 1, 0)
+        inst grant = stream.merge[T = Entry](clk = clk, rst = rst,
+            a.valid = valid_a, a.data = Entry(from_b = 0, value = data_a),
+            b.valid = valid_b, b.data = Entry(from_b = 1, value = data_b))
+        inst queue = stream.cut[T = Entry, MODE = 3](clk = clk, rst = rst, dst.ready = ready_out)
+        connect grant.dst -> queue.src
+        drive ready_in = queue.src.ready
+        // Only A has an idle grant, even when both inputs are ready.
+        drive take_a = grant.a.ready
+        drive take_b = grant.b.ready & valid_b
+        drive valid_out = queue.dst.valid
+        drive source_b = queue.dst.data.from_b
+        drive data_out = queue.dst.data.value
     }
 }
