@@ -8,6 +8,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
 from experiments.stage5.runner import edit
 from experiments.stage6a.oracle import vectors_text, verify_trace
 from experiments.stage78lang import require
@@ -104,7 +105,7 @@ def exercise(work, exe, i, o, p):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
-    parser.add_argument("--write", action="store_true")
+    parser.add_argument("--write", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     exe = args.compiler.resolve(strict=True)
     data = {}
@@ -116,7 +117,7 @@ def main():
             print(key, result["samples"], result["cost"]["v"], flush=True)
             data[key] = result
     if args.write:
-        REPORT.write_text(json.dumps(data, indent=2) + "\n")
+        save_report(args.write, json.dumps(data, indent=2) + "\n")
     else:
         require(data == json.loads(REPORT.read_text()), "combine replay differs from results.json")
 

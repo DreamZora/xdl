@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import tempfile
 
+from experiments.evidence_output import new_report, save_report
 from . import (ENTRY, FIXTURE, HERE, MUTATIONS, REG, REJECTIONS, STAGE, TOP,
                expected, vectors)
 
@@ -169,7 +170,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--published", default="target/v101/revised/published-download/kit/xdl")
     parser.add_argument("--default", default="target/v101/revised/matrix/default/release/xdl")
-    parser.add_argument("--save", action="store_true")
+    parser.add_argument("--save", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     programs = {k: Path(getattr(args, k)).resolve() for k in ("published", "default")}
     identities_by_build = identities(programs)
@@ -179,7 +180,7 @@ def main():
                for p in FIXTURE.rglob("*.xdl")}
     report = dict(compilers=identities_by_build, sources=sources, **result)
     if args.save:
-        OUTPUT.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+        save_report(args.save, json.dumps(report, indent=2, sort_keys=True) + "\n")
     else:
         check(report, json.loads(OUTPUT.read_text()))
     print(f"Both builds agree: {len(result['positive'])} accepted (one miswire), "

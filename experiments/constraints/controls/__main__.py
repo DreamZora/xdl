@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
+from experiments.evidence_output import new_report, save_report
 from ...sta_probe.ihp.check import CASES
 from .build import FORMATS, HERE, ROOT, SOURCE, compile_design, digest, map_design, run
 from .sta import ALL, BITS, GATE, PULSES, RESET, check_model, constraints, parse, script
@@ -120,7 +121,7 @@ def main():
     parser.add_argument("--compiler", type=Path, default=ROOT/"target/release/xdl")
     parser.add_argument("--libs", type=Path, required=True)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--record", action="store_true")
+    mode.add_argument("--record", type=new_report, metavar="NEW_FILE")
     mode.add_argument("--compare", action="store_true")
     args = parser.parse_args()
     output = ROOT/"target/timing-controls"
@@ -132,7 +133,7 @@ def main():
     (work/"results.json").write_text(text)
     saved = HERE/"results.json"
     if args.record:
-        saved.write_text(text)
+        save_report(args.record, text)
     if args.compare and text != saved.read_text():
         raise SystemExit(f"E_CTRL_REFERENCE: inspect diff -u {saved} {work}/results.json")
     print(f"Verified {len(FORMATS)} paths × {len(CASES)} corners × {len(SCENES)} cases including negative controls")

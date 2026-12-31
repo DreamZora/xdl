@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
 from xdl_tools.assist import assess, Diagnostic, digest, session
 from xdl_tools.project import ProjectError, resolve
 from . import hub, pipe, relay, inject, pin_test_copy
@@ -166,7 +167,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     mode = cli.add_mutually_exclusive_group()
-    mode.add_argument("--record", action="store_true")
+    mode.add_argument("--record", type=new_report, metavar="NEW_FILE")
     mode.add_argument("--verify", action="store_true")
     compiler_args = cli.parse_args()
     compiler = compiler_args.compiler.resolve(strict=True)
@@ -184,7 +185,7 @@ def main():
         raise ValueError("compiler changed during tests")
     path = Path(__file__).with_name("results.json")
     if compiler_args.record:
-        path.write_text(json.dumps(result, indent=2, sort_keys=True)+"\n")
+        save_report(compiler_args.record, json.dumps(result, indent=2, sort_keys=True) + "\n")
     if compiler_args.verify:
         old = json.loads(path.read_text())
         if old["compiler"] != result["compiler"]:

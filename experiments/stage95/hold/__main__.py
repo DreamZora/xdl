@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
 from experiments.stage13.hardware import logic
 from experiments.stage7a.runner import check_ports
 from experiments.stage78lang.replay import bench, call, require
@@ -145,7 +146,7 @@ def score(work, compiler, form, width=None, *, library=LIB):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
-    parser.add_argument("--record", action="store_true")
+    parser.add_argument("--record", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     history()
@@ -160,7 +161,7 @@ def main():
                      iverilog=call(work, "iverilog", "-V").splitlines()[0])
     archive = HERE / "results.json"
     if args.record:
-        archive.write_text(json.dumps(dict(tools=tools, cases=cases), indent=2) + "\n")
+        save_report(args.record, json.dumps(dict(tools=tools, cases=cases), indent=2) + "\n")
     else:
         expected = json.loads(archive.read_bytes())
         if tools != expected["tools"]:

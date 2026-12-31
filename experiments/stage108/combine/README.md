@@ -24,7 +24,7 @@ target/release/xdl "$d/pack_stream.xdl" --sim "$d/demo.jsonl" \
 
 ## 组合后的新验证
 
-从根运行 `python3 -m experiments.stage108.combine --compiler target/release/xdl`，需 Python 3.11+、Icarus 与 Yosys。基线 `b9e43c1a`，Icarus 12.0、Yosys 0.52。六档各 360 拍，[逐项记录](results.json)来自开发版解释器与四种输出综合前后对同一独立预期的重放。首次复位前的未知状态不计入本次判据。
+从根运行 `python3 -m experiments.stage108.combine --compiler target/release/xdl`，需 Python 3.11+、Icarus 与 Yosys。默认比对归档；加 `--write target/combine.json` 可另存到新文件。基线 `b9e43c1a`，Icarus 12.0、Yosys 0.52。六档各 360 拍，[逐项记录](results.json)来自开发版解释器与四种输出综合前后对同一独立预期的重放。首次复位前的未知状态不计入本次判据。
 
 [参考模型](__init__.py)复用第 97 阶段的逐位变宽队列，另按来源、握手次序与流水槽核对沿前和沿后引脚，再从**输入确认**单独登记位序和帧界，到**末端交付**逐位核销。六档合计确认 744 项，过滤 186 项（其中 80 项发生在变宽器不能接收时），保留 558 项。2,566 个保留位中交付 2,363 位、复位取消 203 位，最终排空。163 次帧尾交付中有 137 个短尾。
 

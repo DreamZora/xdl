@@ -55,3 +55,4 @@ target/release/xdl experiments/stage93/flow/compare_slots.xdl --library-root std
 
 从仓库根运行 `python3 -m experiments.stage93.flow.model` 自检判据；
 综合与采样入口为 `python3 -m experiments.stage93.flow --compiler target/release/xdl --orc target/stage92/finalorc/release/xdl`。
+默认比对归档；加 `--write target/flow.json` 可另存到新文件。

@@ -58,4 +58,4 @@ python3 -m experiments.stage92.wrappers
 python3 -m unittest experiments.stage92.wrappers.test_wrappers
 ```
 
-运行入口默认逐项比对归档，显式加 `--save` 才重写。第一次使用本机工具环境时先执行 `source target/p38/env.sh`。双构建分别放在 `target/stage92/default/release/xdl` 和 `target/stage92/orc/release/xdl`。
+运行入口默认逐项比对归档。要另存本轮结果，可加 `--save target/wrappers.json`，目标文件必须不存在。第一次使用本机工具环境时先执行 `source target/p38/env.sh`。双构建分别放在 `target/stage92/default/release/xdl` 和 `target/stage92/orc/release/xdl`。

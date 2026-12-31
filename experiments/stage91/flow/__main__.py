@@ -1,4 +1,4 @@
-"""Rebuild with --write, or run and compare to the committed evidence."""
+"""Compare to the committed evidence or collect a new report with --write NEW_FILE."""
 
 import argparse
 import hashlib
@@ -8,6 +8,7 @@ import re
 import subprocess
 import tempfile
 
+from experiments.evidence_output import new_report, save_report
 from . import KINDS, reference, workload, witness
 from ...legacy_patch import release_tree
 
@@ -157,7 +158,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--kit", type=Path, default=ROOT / "target/v101/revised/published-download/kit")
     ap.add_argument("--compiler", type=Path, default=ROOT / "target/v101/revised/matrix/default/release/xdl")
-    ap.add_argument("--write", action="store_true")
+    ap.add_argument("--write", type=new_report, metavar="NEW_FILE")
     args = ap.parse_args()
     kit, local = args.kit.resolve(), args.compiler.resolve()
     cases = audit(kit / "xdl", kit / "stdlib")
@@ -168,7 +169,7 @@ def main():
                   yosys=run(ROOT, "yosys", "-V").strip(),
                   iverilog=run(ROOT, "iverilog", "-V").splitlines()[0])
     if args.write:
-        REPORT.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+        save_report(args.write, json.dumps(report, indent=2, sort_keys=True) + "\n")
     elif report != json.loads(REPORT.read_text()):
         raise ValueError("archived evidence or tool versions differ")
     print("PASS: two builds, three components, two widths, 48 synthesized replays")

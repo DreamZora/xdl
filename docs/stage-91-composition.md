@@ -46,4 +46,4 @@ python3 -m experiments.stage91.composition
 python3 -m unittest experiments.stage91.composition.test_composition
 ```
 
-第二条只离线复核程序与样例摘要记录、轨迹判据和首错位置。第一条默认与归档比较，显式加 `--save` 才重写归档。
+第一条默认比对归档。要另存本轮结果，可加 `--save target/composition.json`，目标文件必须不存在。第二条只离线复核程序与样例摘要记录、轨迹判据和首错位置。

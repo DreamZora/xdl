@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
 from experiments.stage95.signed import check, cost, faults
 from experiments.stage95.signed.check import FORMATS, ROOT, equal, run, signed
 from experiments.stage95.signed.review import storage
@@ -159,7 +160,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("base", type=Path)
     parser.add_argument("candidate", type=Path)
-    parser.add_argument("--record", action="store_true")
+    parser.add_argument("--record", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     base, candidate = args.base.resolve(strict=True), args.candidate.resolve(strict=True)
     # Bind the archived stage-95 runners to this pair without modifying their old entry points.
@@ -182,7 +183,7 @@ def main():
     path = HERE / "results.json"
     data = json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
     if args.record:
-        path.write_text(data)
+        save_report(args.record, data)
     else:
         equal(data, path.read_text(), path)
 

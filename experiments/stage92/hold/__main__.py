@@ -8,6 +8,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
 from . import oracle
 
 HERE = Path(__file__).resolve().parent
@@ -290,12 +291,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
     parser.add_argument("--library-root", type=Path, default=CANDIDATE)
-    parser.add_argument("--record", action="store_true")
+    parser.add_argument("--record", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     data = run(args.compiler.resolve(), args.library_root.resolve())
     if args.record:
         check(args.library_root.resolve() == CANDIDATE.resolve(), "archive only frozen candidate")
-        ARCHIVE.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+        save_report(args.record, json.dumps(data, indent=2, sort_keys=True) + "\n")
     else:
         archived = json.loads(ARCHIVE.read_text())
         for key in data:

@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
 from .. import ADOPTED, snapshot
 from .__main__ import ARCHIVE, CANDIDATE, FROZEN, HERE, ROOT, check, git_data, run
 
@@ -61,7 +62,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
     parser.add_argument("--library-root", type=Path, help="stage 92 library root (default: Git at e7146ae8)")
-    parser.add_argument("--record", action="store_true")
+    parser.add_argument("--record", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     compiler = args.compiler.resolve()
     compiler_id = sha256(compiler.read_bytes()).hexdigest()
@@ -77,7 +78,7 @@ def main():
         check(sources == source_ids(library), "library changed during replay")
     record = summarize(result, sources)
     if args.record:
-        REPLAY.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
+        save_report(args.record, json.dumps(record, indent=2, sort_keys=True) + "\n")
     else:
         expected = json.loads(REPLAY.read_text())
         if expected["tools"] != record["tools"]:

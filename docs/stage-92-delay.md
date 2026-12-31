@@ -80,7 +80,7 @@ inst delay = Q.XDelay[W = 5, N = N](clk = clk, rst = rst, advance = advance,
 
 行数只计调用方非空、非整行注释的源码。通用成本来自 Yosys 0.52 的 `synth -flatten -noabc`，不计层次标记。Icarus 12.0 直接回放双 RTL，RTLIL 先经 Yosys 转写。未推断物理面积和频率。另见[独立保留任务](stage-92-hold.md)和独立修改评审。
 
-从仓库根使用 Python 3.11+ 复测。外部工具需在 PATH 中，ORC 需 LLVM 21 共享库。默认核对冻结根，传 `--library-root "$old/stdlib"` 核对收录修订 `e7146ae8` 的正式根，或用 `--library-root experiments/stage92/delay/optimization` 单独复测新版。按 XDelay 源码摘要选择归档。普通版和 ORC 版的程序摘要可随构建变化，运行中须保持稳定。仅新版支持 `--write`，先核对原 22 例，再写入单独的配对结果。
+从仓库根使用 Python 3.11+ 复测。外部工具需在 PATH 中，ORC 需 LLVM 21 共享库。默认核对冻结根，传 `--library-root "$old/stdlib"` 核对收录修订 `e7146ae8` 的正式根，或用 `--library-root experiments/stage92/delay/optimization` 单独复测新版。按 XDelay 源码摘要选择归档。普通版和 ORC 版的程序摘要可随构建变化，运行中须保持稳定。仅新版支持 `--write target/delay-pair.json`，先核对原 22 例，再将配对结果写入新文件。
 
 ```sh
 python3 -m unittest discover -s experiments/stage92/delay -t .

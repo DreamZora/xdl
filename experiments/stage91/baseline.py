@@ -8,6 +8,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
 from experiments.example_history import ROOT as ORIGINAL
 from experiments.syntax.suite import cases, VARIANTS
 from .types.check import ROOT, equal, identity, run
@@ -69,7 +70,7 @@ def main():
     parser.add_argument("--published", type=Path,
                         default=ROOT / "target/v101/revised/published-download/kit/xdl")
     parser.add_argument("--default", type=Path, default=ROOT / "target/v101/revised/matrix/default/release/xdl")
-    parser.add_argument("--write", action="store_true")
+    parser.add_argument("--write", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     release = json.loads((ROOT / "experiments/patch_release/build.json").read_text())
     first, second = args.published.resolve(), args.default.resolve()
@@ -79,7 +80,7 @@ def main():
     equal(data, exercise(second), "two builds")
     data["builds"] = builds
     if args.write:
-        ARCHIVE.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+        save_report(args.write, json.dumps(data, indent=2, sort_keys=True) + "\n")
     else:
         equal(data, json.loads(ARCHIVE.read_text()), "archive")
     print("PASS:", len(data["syntax"]), "triples,", len(data["replay"]), "configurations,",

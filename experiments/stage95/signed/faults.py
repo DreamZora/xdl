@@ -7,6 +7,7 @@ from pathlib import Path
 from subprocess import PIPE, Popen
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report
 from .check import BASE, PROBE, ARMS, HERE, ROOT, MAC, FORMATS, cli, run, cases, equal, trace, save
 from experiments.stage91.types.check import signed
 
@@ -198,7 +199,7 @@ def edits(work):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--record", action="store_true")
+    parser.add_argument("--record", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
         out = dict(names=names(), interface=interface(), memory=memory(),

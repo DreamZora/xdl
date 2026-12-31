@@ -89,4 +89,4 @@ python3 -m experiments.stage92.mask.latency
 taskset -c 27 python3 -m experiments.stage92.mask.latency --compiler target/mask-orc/release/xdl --run target/mask-latency.json
 ```
 
-计时命令最后一行用于 Linux 上另测，按实际可用核调整编号。硬件复测用 `--write` 才更新实验归档。两版均为普通 XDL，未添加核心特例。
+计时命令最后一行用于 Linux 上另测，按实际可用核调整编号。硬件复测默认核对归档；使用两份固定候选时，可加 `--write target/mask.json` 另存到新文件。两版均为普通 XDL，未添加核心特例。

@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
 from experiments.narrow_fix.levels import masks
 from experiments.stage78lang.replay import digest, fingerprint, require
 from experiments.stage92.mask.replay import run
@@ -116,7 +117,7 @@ def score(exe, form, width):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--compiler", type=Path, default=ROOT / "target/stage92/post/release/xdl")
-    cli.add_argument("--write", action="store_true")
+    cli.add_argument("--write", type=new_report, metavar="NEW_FILE")
     args = cli.parse_args()
     history()
     exe = args.compiler.resolve(strict=True)
@@ -130,7 +131,7 @@ def main():
                                          caller_lines=count, cases=cases)
     require(digest(exe) == data["compiler"], "compiler changed")
     if args.write:
-        ARCHIVE.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+        save_report(args.write, json.dumps(data, indent=2, sort_keys=True) + "\n")
     else:
         expected = json.loads(ARCHIVE.read_bytes())
         expected["compiler"] = data["compiler"]

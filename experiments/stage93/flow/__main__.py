@@ -7,6 +7,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
 from experiments.stage62mul.__main__ import inventory
 from experiments.stage78lang.replay import call, compare, require
 from experiments.stage91.flow import witness
@@ -180,7 +181,7 @@ def main():
     p.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
     p.add_argument("--orc", type=Path, default=ROOT / "target/stage92/finalorc/release/xdl")
     p.add_argument("--library-root", type=Path, default=LIBRARY)
-    p.add_argument("--write", action="store_true")
+    p.add_argument("--write", type=new_report, metavar="NEW_FILE")
     args = p.parse_args()
     exe, orc, lib = args.compiler.resolve(), args.orc.resolve(), args.library_root.resolve()
     errors = diagnostics(exe, lib)
@@ -188,8 +189,7 @@ def main():
         observed = dict(pool.map(lambda item: check(exe, orc, lib, item), matrix()))
     report = dict(errors=errors, cases=observed)
     if args.write:
-        REPORT.parent.mkdir(parents=True, exist_ok=True)
-        REPORT.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n")
+        save_report(args.write, json.dumps(report, sort_keys=True, indent=2) + "\n")
     else:
         require(json.loads(REPORT.read_text()) == report, "changed evidence")
     print(len(observed), "cases", sum(r["edges"] for r in observed.values()), "edges")

@@ -6,6 +6,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
 from .archive import HERE, LIBRARY, digest, equal
 from .__main__ import audit
 
@@ -67,11 +68,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     parser.add_argument("--library-root", type=Path, help="complete root for the final comparison")
-    parser.add_argument("--save", action="store_true")
+    parser.add_argument("--save", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     report = compare(args.compiler.resolve(), args.library_root)
     if args.save:
-        ARCHIVE.write_text(json.dumps(report, indent=2, sort_keys=True)+"\n")
+        save_report(args.save, json.dumps(report, indent=2, sort_keys=True) + "\n")
     else:
         equal(report, json.loads(ARCHIVE.read_text()))
     print("Both answers: 3116 cycles, eight faults, matching interfaces and notices on three roots.")

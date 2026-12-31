@@ -7,6 +7,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
 from ...stage13.hardware import logic
 from ...stage7a.runner import check_ports
 from ...stage78lang.replay import call, require
@@ -145,7 +146,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     p.add_argument("--library-root", type=Path, default=HERE.parent / "range/lib")
-    p.add_argument("--write", action="store_true")
+    p.add_argument("--write", type=new_report, metavar="NEW_FILE")
     args = p.parse_args()
     results = {}
     for key in (*spec.ARRAY, "admission"):
@@ -154,7 +155,7 @@ def main():
         results[key] = entry
         print(key, entry["observations"], "observations per variant", entry["faults"], flush=True)
     if args.write:
-        ARCHIVE.write_text(json.dumps(results, sort_keys=True, indent=2) + "\n")
+        save_report(args.write, json.dumps(results, sort_keys=True, indent=2) + "\n")
     else:
         require(results == json.loads(ARCHIVE.read_text()), "caller evidence differs from archive")
 

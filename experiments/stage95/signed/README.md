@@ -45,6 +45,8 @@ python3 -m experiments.stage95.signed.review
 python3 -m experiments.stage95.signed.review.storage
 ```
 
+`check`、`faults`、`cost`、`review` 默认核对[原始报告](../../../docs/measurements/stage-95/signed/)。要单独记录本轮结果，可在对应命令后加 `--record 新文件路径`，每份报告使用不同路径。
+
 [独立修改与评分](edit/README.md#隐藏判据与复核)另行运行。两份试验二进制分别在 `target/stage95signed/probe/target/release/xdl`（冻结版，只用于复现）和 `target/stage95signed/revised/target/release/xdl`（修订版）。检查有符号工程用修订版及其同目录树中的配套工具，不能将有符号 IR 当成旧工具的 v1 输入。以下用修订版核对四位和的界限，另跑相关 Rust 测试。148 项中包括需显式开启的外部端口检查。
 
 ```sh

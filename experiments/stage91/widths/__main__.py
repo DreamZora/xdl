@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
+
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = Path(__file__).with_name("Limit.xdl")
 REPORT = SOURCE.with_name("proofs.json")
@@ -83,11 +85,11 @@ def run(compiler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
-    parser.add_argument("--write", action="store_true")
+    parser.add_argument("--write", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     report = run(args.compiler.resolve())
     if args.write:
-        REPORT.write_text(json.dumps(report, sort_keys=True, separators=(",", ":")) + "\n")
+        save_report(args.write, json.dumps(report, sort_keys=True, separators=(",", ":")) + "\n")
     elif report != json.loads(REPORT.read_text()):
         raise ValueError("proof inventory differs")
     print(f"{len(POINTS)} signed-limit proofs, 3 required errors, 1 caught mutation")

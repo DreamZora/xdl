@@ -6,6 +6,7 @@ from pathlib import Path
 from shutil import copyfile, copytree
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
 from xdl_tools.project import digest
 from . import HERE, ROOT, BASE, POINTS
 from .check import (BOUNDARIES, DELAY, FROZEN, LIBRARY, MASK, OPTIMIZED, STATE_LIMIT, adopted,
@@ -53,7 +54,7 @@ def main():
     cli.add_argument('--jit', type=Path, default=ROOT / 'target/stage92/finalorc/release/xdl')
     cli.add_argument('--library-root', type=Path, help='run the selected implementation from this root')
     cli.add_argument('--mask-only', action='store_true', help='check the intermediate mask with the original delay')
-    cli.add_argument('--write', action='store_true')
+    cli.add_argument('--write', type=new_report, metavar='NEW_FILE')
     args = cli.parse_args()
     normal, jit = (p.resolve(strict=True) for p in [args.compiler, args.jit])
     ids = dict(compiler=digest(normal), jit=digest(jit))
@@ -91,7 +92,8 @@ def main():
             equal(manifest(live), accepted, 'live source mutation')
         equal(ids, dict(compiler=digest(normal), jit=digest(jit)), 'binary changed')
     if args.write:
-        archive_path.write_text(json.dumps(dict(programs=ids, checks=report), indent=2, sort_keys=True) + '\n')
+        data = dict(programs=ids, checks=report)
+        save_report(args.write, json.dumps(data, indent=2, sort_keys=True) + '\n')
     else:
         archive = json.loads(archive_path.read_text())
         compare(archive, report, ids, json.loads(alternate.read_text()))

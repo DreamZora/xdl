@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
 from experiments.stage62mul.__main__ import inventory
 from experiments.stage78lang.replay import call, fingerprint, require
 from experiments.stage91.widths.cost import FORMATS
@@ -163,7 +164,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for option, profile in [("compiler", "default"), ("orc", "orc")]:
         parser.add_argument("--"+option, type=Path, default=Path(f"target/stage92/{profile}/release/xdl"))
-    parser.add_argument("--save", action="store_true")
+    parser.add_argument("--save", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     results = {form: dict(files=summary(form), sizes={}) for form in VARIANTS}
     for n, w in SIZES:
@@ -176,7 +177,7 @@ def main():
                 check(row[field], original[field])
             print(form, key, row["cost"], row["second_word"], "->", row["layout"]["second_word"])
     if args.save:
-        REPORT.write_text(json.dumps(results, indent=2, sort_keys=True)+"\n")
+        save_report(args.save, json.dumps(results, indent=2, sort_keys=True) + "\n")
     else:
         check(results, json.loads(REPORT.read_text()))
 

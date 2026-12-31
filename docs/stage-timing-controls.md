@@ -46,4 +46,4 @@ cargo build --locked --release
 python3 -m experiments.constraints.controls --compiler target/release/xdl --libs "$IHP_LIBS" --compare
 ```
 
-每次运行在 `target/timing-controls/` 新建独立目录，保留编译器摘要、板级约束、映射输入、网表、场景脚本、逐角日志和结果。默认只写该目录，复核后可显式用 `--record` 替换 `--compare` 更新归档。若工具升级使负例生效，需要先重新审查判据。
+每次运行在 `target/timing-controls/` 新建独立目录，保留编译器摘要、板级约束、映射输入、网表、场景脚本、逐角日志和结果。要额外保留一份报告，可用 `--record target/controls.json` 替换 `--compare`，目标文件必须不存在。若工具升级使负例生效，需要先重新审查判据。

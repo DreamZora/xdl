@@ -7,6 +7,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from experiments import fft, noc, video
+from experiments.evidence_output import new_report, save_report
 from experiments.example_history import ROOT as HISTORY
 from experiments.mac_frames import oracle as frames
 from experiments.noc.oracle import rows as network_rows
@@ -182,7 +183,7 @@ def main():
     cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     mode = cli.add_mutually_exclusive_group()
     mode.add_argument("--verify", action="store_true")
-    mode.add_argument("--record", action="store_true")
+    mode.add_argument("--record", type=new_report, metavar="NEW_FILE")
     args = cli.parse_args()
     compiler = args.compiler.resolve(strict=True)
     checksum = digest(compiler.read_bytes())
@@ -199,7 +200,8 @@ def main():
         raise ValueError("compiler changed during replay")
     path = Path(__file__).with_name("results.json")
     if args.record:
-        path.write_text(json.dumps(dict(compiler=checksum, reports=reports), sort_keys=True, indent=2)+"\n")
+        data = dict(compiler=checksum, reports=reports)
+        save_report(args.record, json.dumps(data, sort_keys=True, indent=2) + "\n")
     if args.verify:
         previous = json.loads(path.read_text())
         if previous["compiler"] != checksum:

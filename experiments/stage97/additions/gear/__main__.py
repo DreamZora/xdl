@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
 from experiments.stage78lang.replay import bench, call, compare, interpreter, require, word
 from experiments.stage91.widths.cost import run_xdl
 from experiments.stage92.delay import Case, replace
@@ -117,12 +118,12 @@ def run(work, exe):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", type=Path, default=ROOT / "target/release/xdl")
-    parser.add_argument("--write", action="store_true")
+    parser.add_argument("--write", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
         data = run(Path(tmp), args.compiler.resolve(strict=True))
     if args.write:
-        REPORT.write_text(json.dumps(data, indent=2) + "\n")
+        save_report(args.write, json.dumps(data, indent=2) + "\n")
     else:
         require(data == json.loads(REPORT.read_bytes()), "replay differs from results.json")
     print(sum(c["samples"] for c in data["cases"].values()), "rising edges per implementation,",

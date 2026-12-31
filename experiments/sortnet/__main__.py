@@ -5,6 +5,7 @@ from functools import partial
 import json
 from pathlib import Path
 
+from experiments.evidence_output import new_report, save_report
 from ..baselines.runner import execute, interface
 from ..stage7d.measure import digest, version
 from . import oracle
@@ -38,13 +39,13 @@ def main():
     parser.add_argument("--jobs", type=int, choices=(1, 2, 3), default=1)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--quick", action="store_true", help="interpreter only")
-    mode.add_argument("--record", action="store_true", help="update the full evidence")
+    mode.add_argument("--record", type=new_report, metavar="NEW_FILE")
     mode.add_argument("--compare", action="store_true", help="verify the saved observations")
     args = parser.parse_args()
     report = run(args.compiler.resolve(strict=True), args.quick, args.jobs)
     saved = Path(__file__).with_name("results.json")
     if args.record:
-        saved.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+        save_report(args.record, json.dumps(report, indent=2, sort_keys=True) + "\n")
     if args.compare:
         old = json.loads(saved.read_text())
         if old["compiler"] != report["compiler"]:

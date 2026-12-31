@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report
 from ..check import (BASE, PROBE, HERE, ROOT, MAC, FORMATS, run, equal, trace, bench,
                      combinational, save, signed, cli, cases, control)
 
@@ -126,7 +127,7 @@ def ranges():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--record", action="store_true")
+    parser.add_argument("--record", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
         report = dict(errors=errors(Path(tmp)), accepted=compare(), ranges=ranges(),

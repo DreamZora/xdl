@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
 from experiments.stage91.types.check import equal, bits, run, signed, words
 from experiments.stage94 import check as shared
 from experiments.stage94.spec import MAC, cases, ports
@@ -203,16 +204,16 @@ def measure():
                           for p in [(2, 1, 1), (10, 3, 4), (10, 3, 8)]])
 
 
-def save(report, name, record):
+def save(report, name, output):
     data = json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
-    if record:
-        (MEASURE / name).write_text(data)
+    if output:
+        save_report(output, data)
     else:
         equal(data, (MEASURE / name).read_text(), name)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--record", action="store_true")
+    parser.add_argument("--record", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     save(measure(), "hardware.json", args.record)

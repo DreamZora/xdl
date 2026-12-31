@@ -7,6 +7,7 @@ from pathlib import Path
 from shutil import copytree, copyfile
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
 from ...stage78lang.replay import digest, require
 from ..hold import __main__ as revealed
 from . import DEFAULT, HERE, ROOT, WIDTHS
@@ -95,14 +96,14 @@ def main():
     p.add_argument("--library-root", type=Path, default=DEFAULT)
     p.add_argument("--optimized-root", type=Path, default=TREE)
     p.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
-    p.add_argument("--write", action="store_true")
+    p.add_argument("--write", type=new_report, metavar="NEW_FILE")
     args = p.parse_args()
     data = run(args.compiler.resolve(strict=True), (args.orc or args.compiler).resolve(strict=True),
                args.library_root.resolve(strict=True), args.optimized_root.resolve(strict=True), args.jobs)
     if args.write:
         require(DEFAULT == args.library_root.resolve() and TREE == args.optimized_root.resolve(),
                 "archive only the two fixed candidates")
-        ARCHIVE.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+        save_report(args.write, json.dumps(data, indent=2, sort_keys=True) + "\n")
     else:
         old = json.loads(ARCHIVE.read_text())
         old["compilers"] = data["compilers"]

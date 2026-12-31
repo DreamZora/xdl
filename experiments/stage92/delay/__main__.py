@@ -8,6 +8,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
 from experiments.stage13.hardware import logic
 from experiments.stage7a.runner import check_ports
 from experiments.stage62mul.__main__ import inventory
@@ -275,7 +276,7 @@ def main():
     ap.add_argument("--orc", type=Path, help="ORC-enabled xdl if separate from --compiler")
     ap.add_argument("--library-root", type=Path, default=LIBRARY)
     ap.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
-    ap.add_argument("--write", action="store_true")
+    ap.add_argument("--write", type=new_report, metavar="NEW_FILE")
     args = ap.parse_args()
     data = run(args.compiler.resolve(strict=True), (args.orc or args.compiler).resolve(strict=True),
                args.library_root.resolve(strict=True), args.jobs)
@@ -290,7 +291,7 @@ def main():
         delta = dict(compilers=data["compilers"], library=data["library"], original=digest(REPORT), cases=boundary)
         path = OPTIMIZED / "results.json"
         if args.write:
-            path.write_text(json.dumps(delta, sort_keys=True, indent=2) + "\n")
+            save_report(args.write, json.dumps(delta, sort_keys=True, indent=2) + "\n")
         else:
             expected = json.loads(path.read_bytes())
             expected["compilers"] = data["compilers"]

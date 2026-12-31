@@ -7,6 +7,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.evidence_output import new_report, save_report
 from . import HERE, POINTS, stimuli
 from .hardware import FORMATS, hardware
 from .layout import (BAND, EDIT, REG, ROOTS, STAGE, TEMPLATES, change, digest,
@@ -182,7 +183,7 @@ def audit(compiler, suite, params):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
-    parser.add_argument("--save", action="store_true")
+    parser.add_argument("--save", type=new_report, metavar="NEW_FILE")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     result = {name: [audit(compiler, name, point) for point in points]
@@ -192,7 +193,7 @@ def main():
         version = subprocess.run([name, flag], capture_output=True, text=True, check=True)
         result[name] = (version.stdout or version.stderr).splitlines()[0]
     if args.save:
-        OUTPUT.write_text(json.dumps(result, sort_keys=True, ensure_ascii=False, indent=2) + "\n")
+        save_report(args.save, json.dumps(result, sort_keys=True, ensure_ascii=False, indent=2) + "\n")
     else:
         same(result, json.loads(OUTPUT.read_text()), "archive")
     print("Compared 6 configurations, 15 states, 60 hardware replays and both edit recoveries.")
