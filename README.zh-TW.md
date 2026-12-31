@@ -13,11 +13,11 @@
 
 <p align="center">
   <a href="https://github.com/DreamZora/xumi"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/mark-github-dark.svg"><img
-    src="https://raw.githubusercontent.com/primer/octicons/29e4a4b83fd280f6bb05ac903e5ea36aa80001b7/icons/mark-github-16.svg" width="16" height="16" align="middle" alt=""></picture>&nbsp;GitHub</a>&nbsp;
+    src="https://raw.githubusercontent.com/primer/octicons/29e4a4b83fd280f6bb05ac903e5ea36aa80001b7/icons/mark-github-16.svg" width="20" height="20" align="middle" alt="GitHub"></picture></a>&nbsp;&nbsp;
   <a href="https://github.com/DreamZora/xumi/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/tag-dark.svg"><img
-    src="https://raw.githubusercontent.com/primer/octicons/29e4a4b83fd280f6bb05ac903e5ea36aa80001b7/icons/tag-16.svg" width="16" height="16" align="middle" alt=""></picture>&nbsp;發行版</a>&nbsp;
+    src="https://raw.githubusercontent.com/primer/octicons/29e4a4b83fd280f6bb05ac903e5ea36aa80001b7/icons/tag-16.svg" width="20" height="20" align="middle" alt="發行版"></picture></a>&nbsp;&nbsp;
   <a href="https://github.com/DreamZora/xumi/issues"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/issue-opened-dark.svg"><img
-    src="https://raw.githubusercontent.com/primer/octicons/29e4a4b83fd280f6bb05ac903e5ea36aa80001b7/icons/issue-opened-16.svg" width="16" height="16" align="middle" alt=""></picture>&nbsp;議題</a>&nbsp;
+    src="https://raw.githubusercontent.com/primer/octicons/29e4a4b83fd280f6bb05ac903e5ea36aa80001b7/icons/issue-opened-16.svg" width="20" height="20" align="middle" alt="議題"></picture></a>&nbsp;&nbsp;
   <a href="https://github.com/DreamZora/xumi/actions/workflows/ci.yml"><img src="https://github.com/DreamZora/xumi/actions/workflows/ci.yml/badge.svg?branch=main" align="middle" alt="CI"></a>
 </p>
 
@@ -211,7 +211,7 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 ![五路仲裁：Xumi 標準函式庫版 33 LC、10.539 ns，手寫版 34 LC、11.869 ns；Chisel 38 LC、8.859 ns；Veryl 43 LC、11.680 ns；SpinalHDL 46 LC、8.320 ns。](docs/measurements/hdl-2026-12-30/arbiter.svg)
 
-[完整報告與原始資料 · 2026-12-30](docs/hdl-comparison-2026-12-30.md) · 更名前的 XDL 1.0.1 開發版 (`abe0b15f`) · Chisel 7.17.0 · SpinalHDL 1.15.1 · Veryl 0.23.0
+[完整報告與原始資料 · 2026-12-30](docs/hdl-comparison-2026-12-30.md) · 更名前的 1.0.1 開發版 (`abe0b15f`) · Chisel 7.17.0 · SpinalHDL 1.15.1 · Veryl 0.23.0
 
 [Alpha · 四種語言獨立修改](docs/hdl-comparison-alpha-172.md)
 
@@ -224,6 +224,6 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 ---
 
-[歷史版 XDL 0.1.0 Alpha 1 · Linux x86-64](docs/0.1.0-alpha.md) · [固定 RTL 套件](docs/stage-170.md) · [可調參數的 SV](docs/stage-171.md) · [舊版移轉](docs/stage-103-delivery-upgrade.md)
+[歷史版 0.1.0 Alpha 1 · Linux x86-64](docs/0.1.0-alpha.md) · [固定 RTL 套件](docs/stage-170.md) · [可調參數的 SV](docs/stage-171.md) · [舊版移轉](docs/stage-103-delivery-upgrade.md)
 
 Xumi 自有材料採用 [NCRL 1.0 Draft 12](LICENSE)（原始碼可用） · [中文譯本](LICENSE.zh-CN.md) · [授權範圍](RIGHTS.md) · [修改版與編譯產物](docs/licensing/README.md)
