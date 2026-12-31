@@ -5,21 +5,21 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from ..projects.__main__ import arithmetic, check_log, measure, variants
+from ..projects.__main__ import EXAMPLES, arithmetic, check_log, measure, variants
 from .__main__ import execute, ROOT
 
 
 def compare(compiler, work):
     inputs = list(arithmetic("conv"))
     (work / "test.jsonl").write_text("".join(json.dumps(row) + "\n" for row in inputs))
-    original = (ROOT / "examples/conv/Quant.xdl").read_text()
+    original = (EXAMPLES / "conv/Quant.xdl").read_text()
     result = {}
     for tag, source, lib in variants("conv", original, narrow_member="narrow"):
         if tag not in ("original", "narrow"):
             continue
         (work / "Quant.xdl").write_text(source)
         args = ["--library-root", ROOT / lib] if lib else []
-        top = ROOT / "examples/conv/Writeback.xdl"
+        top = EXAMPLES / "conv/Writeback.xdl"
         for label, files, action in (
             ("sim", ["Quant.xdl"], ["--sim", "test.jsonl"]),
             (tag, ["Quant.xdl"], ["--emit", "v"]),

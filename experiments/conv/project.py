@@ -1,9 +1,10 @@
 """Keep CLI paths stable and independent of the temporary working directory."""
 from pathlib import Path
 
+from ..example_history import ROOT
 from ..tiny_tpu.sync import materialize as array
 
-SOURCE = Path(__file__).resolve().parents[2] / "examples" / "conv"
+SOURCE = ROOT / "examples" / "conv"
 LOCAL = ("Conv", "TileQueue", "Accumulate", "Writeback", "Quant")
 INPUTS = dict(rst=1, valid_in=1, a_in=32, b_in=32, ready_out=1)
 OUTPUTS = dict(ready_in=1, valid_out=1, out_addr=8, out_sum=32, out_value=8,

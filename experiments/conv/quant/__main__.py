@@ -6,11 +6,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from . import FAULTS, inputs, quantize
+from ...example_history import ROOT
 from ...stage5.runner import edit
 from ...stage7a.runner import check_ports, invoke, success
 from ...stage7d.measure import digest, version
 from ...stage8a.small import check_cells
-from ...syntax.verify_rtl import ROOT, check_language, run, write_dut, yosys_read
+from ...syntax.verify_rtl import check_language, run, write_dut, yosys_read
 
 SOURCE = ROOT / "examples/conv/Quant.xdl"
 SPEC = Path(__file__).with_name("Spec.v")

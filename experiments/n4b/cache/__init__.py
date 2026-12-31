@@ -10,7 +10,7 @@ from ...r7.generate import _jump
 from ...stage5.runner import edit
 from ...stage7d.measure import digest
 from ...stage8b.system import IMAGES, image_text
-from ...syntax.verify_rtl import ROOT
+from ...example_history import ROOT
 from .. import firmware, generate
 
 MODES = ("buffers", "handoff")

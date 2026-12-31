@@ -1,9 +1,9 @@
 """N4b register interface and one 1024-word shared memory with R6c handshakes."""
 from pathlib import Path
 
+from ...example_history import ROOT
 from ...interconnect.generate import FORWARD, REVERSE
 from ...r6c.shared import BASE, INPUTS as RAM_INPUTS, OUTPUTS as RAM_OUTPUTS
-from ...syntax.verify_rtl import ROOT
 
 SIZE = 4096
 SOURCES = ("ConvControl.xdl", "SharedRam.xdl")

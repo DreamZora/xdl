@@ -9,12 +9,12 @@ from ...stage6a.oracle import _check
 from ...stage7a.runner import invoke, success
 from ...syntax.verify_rtl import ROOT, run
 from ..__main__ import digest
+from ..full.project import EXAMPLES
 from ..replay import TARGETS, interpret, run_hardware
 from .hardware import PAIRS, structure
 from .oracle import INPUTS, OUTPUTS, SEED, vectors
 from .upstream import run_upstream
 
-EXAMPLES = ROOT / "examples" / "tiny_tpu"
 # Each edit changes the selected top only. First bad event, output and unsigned bits.
 FAULTS = {
     "new_weight": ("Pe", "b = weight)", "b = load_weight ? weight_in : weight)",
@@ -80,7 +80,7 @@ def check_map(work, command, top, hardware):
 def engine_boundary(binary):
     # A build without LLVM would reject every request. Prove the positive
     # control first using a clocked synchronous design on this same binary.
-    blink = ROOT / "examples" / "blink"
+    blink = EXAMPLES.parent / "blink"
     demo = [binary, blink / "next.xdl", "-P", "CLK_HZ=18", "-P", "BLINK_HZ=3"]
     with TemporaryDirectory() as temp:
         work = Path(temp)

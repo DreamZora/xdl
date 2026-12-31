@@ -14,7 +14,7 @@ from ...stage7d.edits import finish, launch
 from ...stage7d.interactive import percentiles
 from ...stage7d.long_session import CACHE, apply, encode
 from ...stage7d.measure import digest
-from ...syntax.verify_rtl import ROOT
+from ...example_history import ROOT
 from .oracle import vectors
 
 TOP, PE, MUL = "PeRow.xdl", "Pe.xdl", "Mul8.xdl"

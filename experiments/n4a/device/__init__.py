@@ -1,8 +1,8 @@
 """Assemble the accelerator peripheral with the same convolution engine as N4a.2."""
 from pathlib import Path
 
+from ...example_history import ROOT
 from ...interconnect.generate import FORWARD, REVERSE
-from ...syntax.verify_rtl import ROOT
 from ..engine import GRAPH as ENGINE_GRAPH
 
 BASE = 0x40000000

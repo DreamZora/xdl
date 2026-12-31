@@ -46,7 +46,7 @@ def inventory(rows):
 
 
 def boundary(jit, rows):
-    blink = ROOT / "examples" / "blink"
+    blink = EXAMPLES.parent / "blink"
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         demo = [jit, blink / "next.xdl", "-P", "CLK_HZ=18", "-P", "BLINK_HZ=3"]

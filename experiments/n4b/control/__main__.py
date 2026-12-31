@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 from ...baselines import runner
+from ...example_history import ROOT
 from ...r6c.control.verify import hardware
 from ...r6c.shared.__main__ import coverage
 from ...stage5.runner import edit
@@ -38,7 +39,7 @@ PAGE = {
 
 
 def registers(engines, quick):
-    spec = SimpleNamespace(SOURCES=["examples/n4b/"+SOURCES[0]], GRAPH={"ConvControl": {}},
+    spec = SimpleNamespace(SOURCES=[str(ROOT / "examples/n4b" / SOURCES[0])], GRAPH={"ConvControl": {}},
                            INPUTS=INPUTS, OUTPUTS=OUTPUTS,
                            FAULTS={k: (SOURCES[0], *v) for k, v in CONTROL.items()})
     rows, counters = control()

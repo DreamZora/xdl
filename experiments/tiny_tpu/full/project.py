@@ -1,7 +1,7 @@
 """Stage the seven original sources, using stable relative paths in diagnostics."""
 from shutil import copyfile
 
-from ...syntax.verify_rtl import ROOT
+from ...example_history import ROOT
 
 EXAMPLES = ROOT / "examples" / "tiny_tpu"
 LIBS = ("Input4", "Controller4", "Array4", "Result4", "Pe", "Mul8")

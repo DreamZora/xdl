@@ -1,8 +1,8 @@
 """Known answers at selected edges, independent of the vector generator."""
 import json
-from pathlib import Path
 import unittest
 
+from ..full.project import EXAMPLES
 from .oracle import INPUTS, OUTPUTS, vectors
 
 
@@ -36,7 +36,7 @@ class Arithmetic(unittest.TestCase):
         self.assertEqual(at("PeColumn", 18)["psum_out1"], 0)
 
     def test_short_replay_is_the_single_pe_prefix(self):
-        short = Path(__file__).resolve().parents[3] / "examples/tiny_tpu/short.jsonl"
+        short = EXAMPLES / "short.jsonl"
         self.assertEqual(list(map(json.loads, short.read_text().splitlines())),
                          list(vectors("Pe", quick=True)))
 
