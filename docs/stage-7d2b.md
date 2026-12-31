@@ -94,6 +94,6 @@ fn main() -> xdl::Result<()> {
 cargo test --locked --test output_slots --test sim_cli --test batch_cli
 python3 -m unittest experiments.stage7d.test_sampling
 saved=docs/measurements/stage-7d2b
-python3 -m experiments.stage7d.sampling --summary "$saved/sampling.csv"
+python3 -m experiments.stage7d.sampling --archived-summary "$saved/sampling.csv"
 python3 -m experiments.stage7d.summary_2a "$saved"
 ```
