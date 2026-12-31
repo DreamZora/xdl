@@ -9,6 +9,7 @@ import subprocess
 import sys
 from time import perf_counter_ns
 
+from ..example_history import ROOT as FIXTURE
 from . import ARCHIVE, CASE, REV, SOURCES
 from .overlay import create, extend, fetch, PARTS
 
@@ -104,7 +105,7 @@ def emit(names):
     RTL.mkdir(exist_ok=True)
     for name in names:
         with (RTL/f"{name}.sv").open("wb") as f:
-            subprocess.run([*unit(name), "--emit", "sv"], cwd=ROOT, stdout=f, check=True)
+            subprocess.run([*unit(name), "--emit", "sv"], cwd=FIXTURE, stdout=f, check=True)
 
 
 def run(label, jobs):

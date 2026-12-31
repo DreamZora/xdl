@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from random import Random
 
+from ...example_history import ROOT as FIXTURE
 from ...stage8b.storage.oracle import word
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -30,7 +31,7 @@ class Case:
 
     @property
     def source(self):
-        return (ROOT / "examples/n5" / (self.top + ".xdl")).read_text()
+        return (FIXTURE / "examples/n5" / (self.top + ".xdl")).read_text()
 
 
 CASES = (Case("N5Bank", 64, 256), Case("N5Partial", 272, 16), Case("N5Cursor"))

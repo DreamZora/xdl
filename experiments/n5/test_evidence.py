@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
+from .build import FIXTURE
 from .audit import select
 from .inputs import mutate
 from .overlay import one
@@ -62,7 +63,7 @@ class Evidence(unittest.TestCase):
             self.assertLessEqual(1, result["fault"]["sample"])
             self.assertLessEqual(result["fault"]["sample"], counts[key])
             self.assertEqual(result["fault"]["tick"] is None, key not in EXPECTED)
-            source = (HERE.parents[1]/"examples/n5"/(top+".xdl")).read_text()
+            source = (FIXTURE/"examples/n5"/(top+".xdl")).read_text()
             self.assertNotEqual(one(source, *FAULTS[key]), source)
 
     def test_runtime_scope(self):

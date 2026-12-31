@@ -10,7 +10,7 @@ from types import SimpleNamespace
 from ..syntax.check import simulate
 from ..syntax.verify_rtl import run, write_dut, yosys_read
 from ..stage7a.runner import check_ports
-from .build import ROOT, digest, environment, unit
+from .build import FIXTURE, ROOT, digest, environment, unit
 from .overlay import one
 from .vectors import INTERFACE, MODULES, WORK, export
 
@@ -31,14 +31,14 @@ def replay(binary, key, engine, count, *, mutation=False):
     args = [binary, *unit(top)[1:]]
     if mutation:
         changed = folder/(top+".xdl")
-        changed.write_text(one((ROOT/args[1]).read_text(), *FAULTS[key]))
+        changed.write_text(one((FIXTURE/args[1]).read_text(), *FAULTS[key]))
         args[1] = changed
     trace = folder/(engine+("-fault" if mutation else "")+".jsonl")
     start = perf_counter_ns()
     with trace.open("wb") as out:
         p = subprocess.run([*args, "--sim", folder/"vectors.jsonl", "--batch-size", "256",
                             "--engine", engine], stdout=out, stderr=subprocess.PIPE, text=True,
-                           cwd=ROOT, timeout=300)
+                           cwd=FIXTURE, timeout=300)
     elapsed = perf_counter_ns()-start
     if mutation:
         loc = re.search(r":(\d+):\d+: E_MISMATCH: sample (\d+) phase=after signal=(\w+)", p.stderr)
@@ -64,7 +64,7 @@ def hardware(binary, key, vectors, target):
     top = MODULES[key]
     inputs, outputs = INTERFACE[key]
     case = SimpleNamespace(inputs=inputs, outputs=outputs, domains={}, name=top, latch=None)
-    data = subprocess.check_output([binary, *unit(top)[1:], "--emit", target], cwd=ROOT, timeout=60)
+    data = subprocess.check_output([binary, *unit(top)[1:], "--emit", target], cwd=FIXTURE, timeout=60)
     if target in ("v", "sv"):
         write_dut(work, data.decode(), target)
         simulate(work, case, vectors, target)

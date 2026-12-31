@@ -6,7 +6,7 @@ import re
 import shutil
 import subprocess
 
-from ..n5.build import BASE, BLOCKS, OUT, ROOT, XDL, digest, unit, verify
+from ..n5.build import BASE, BLOCKS, FIXTURE, OUT, ROOT, XDL, digest, unit, verify
 from ..n5.overlay import PARTS, create, extend, fetch, one
 from ..n5.units import FAULTS
 from .system import compile_system, probe, simulate
@@ -25,10 +25,10 @@ def project(work):
     primitives.mkdir()
     (products / "entry.xdl").write_text('library Products { export N5Product from "N5Product.xdl" }\n')
     (primitives / "entry.xdl").write_text('library Arithmetic { export Mul8 from "Mul8.xdl" }\n')
-    shutil.copyfile(ROOT / "examples/mac/Mul8.xdl", primitives / "Mul8.xdl")
-    product = (ROOT / "examples/n5/N5Product.xdl").read_text()
+    shutil.copyfile(FIXTURE / "examples/mac/Mul8.xdl", primitives / "Mul8.xdl")
+    product = (FIXTURE / "examples/n5/N5Product.xdl").read_text()
     (products / "N5Product.xdl").write_text("import math.mul\n" + one(product, "= Mul8(", "= mul.Mul8("))
-    top = (ROOT / "examples/n5" / TOP).read_text()
+    top = (FIXTURE / "examples/n5" / TOP).read_text()
     if top.count("= N5Product(") != 8:
         raise ValueError("unexpected dot hierarchy")
     (work / TOP).write_text("import compute.product as P\n" + top.replace("= N5Product(", "= P.N5Product("))
@@ -67,7 +67,7 @@ def migrate(work, binary, baseline):
     ref = json.loads((HERE.parent / "n5/units.json").read_text())["units"]["N5Dot"]
     if digest(VECTORS) != ref["vectors"]:
         raise ValueError("N5Dot vectors changed")
-    legacy = [ROOT / part if not part.startswith("--") else part for part in unit("N5Dot")[1:]]
+    legacy = [FIXTURE / part if not part.startswith("--") else part for part in unit("N5Dot")[1:]]
     imports = project(work)
     old, a = check(work, baseline, "legacy", legacy, ref)
     new, b = check(work, binary, "imports", imports, ref)
@@ -84,7 +84,7 @@ def migrate(work, binary, baseline):
         if name == "N5Dot":
             output.write_text(sv)
         else:
-            output.write_bytes(execute(ROOT, [binary, *unit(name)[1:], "--emit", "sv"]))
+            output.write_bytes(execute(FIXTURE, [binary, *unit(name)[1:], "--emit", "sv"]))
     report = dict(vectors=ref["vectors"], legacy=a, imports=b, modules=NAMES, instances_per_definition=[8, 1])
     (work / "migration.json").write_text(json.dumps(report, indent=2) + "\n")
 
