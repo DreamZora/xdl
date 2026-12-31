@@ -5,8 +5,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from ...baselines import fixed
+from ...example_history import ROOT
 from ...round1.generate.__main__ import chain
-from ...syntax.verify_rtl import ROOT
 
 HERE = Path(__file__).resolve().parent
 ELASTIC = ROOT / "examples/elastic/next.xdl"

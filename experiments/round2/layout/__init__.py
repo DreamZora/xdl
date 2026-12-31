@@ -1,11 +1,11 @@
 """Round 2 A. Fixed coordinates expand in Python. Signals remain hardware."""
 from hashlib import sha256
 import inspect
-from pathlib import Path
 
+from ...example_history import ROOT as FROZEN_ROOT
 from ...round1.indices.layout import View, pack
+from ...syntax.verify_rtl import ROOT
 
-ROOT = Path(__file__).resolve().parents[3]
 
 # Whole-file identities of the explicit sources at be5cfb157fbe.
 FROZEN = {
@@ -18,7 +18,7 @@ FROZEN = {
 class Plan:
     """Patch positions belong to the frozen comparison, not the XDL syntax."""
     def __init__(self, path):
-        self.path = ROOT / "examples" / path
+        self.path = FROZEN_ROOT / "examples" / path
         self.digest = FROZEN[path]
         self.lines = {}
         self.origins = {}

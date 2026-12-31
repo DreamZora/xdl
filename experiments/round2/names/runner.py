@@ -6,10 +6,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from . import explain, parse, propose
+from ...example_history import ROOT
 from ...stage7a.runner import invoke, success
 from ...stage7d.measure import digest
 from ...syntax.parser import tokenize
-from ...syntax.verify_rtl import ROOT
 
 EXAMPLES = ROOT / "examples"
 INPUTS = {

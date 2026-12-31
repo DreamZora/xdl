@@ -8,6 +8,7 @@ from ...conv.edits.session import diagnostic, fingerprint, session
 from ...stage7d.check_session import request
 from ...stage7d.long_session import apply, encode
 from ...stage8b.resources import runner as ram
+from ..banks import RAM
 from .report import TARGETS, attach, changes, collect, lineage
 
 EMIT = ["ir", "netmap", *TARGETS]
@@ -86,7 +87,7 @@ def run_ram(work, binary, name, edits, archive, rounds, quick):
         for label, (depth, initial) in zip(("before", "after", "undo"), (*edits, edits[0])):
             case = ram.Case("read_old", 8, depth)
             msg = dict(version=1, top="ram.xdl", params=case.params, emit=EMIT)
-            source = case.source()
+            source = RAM.read_text()
             images = {}
             if initial:
                 source = ram.edit(source, "depth D", "depth D init CODE")

@@ -1,8 +1,8 @@
 """Predictions recorded independently of the interval evaluator."""
 from hashlib import sha256
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+from ...example_history import ROOT
+
 SOURCES = {
     "examples/conv/Quant.xdl": "c6c9748b28bc44fed687a62f06f60bf39ffa5f96ea029bff020076c2677ce6bf",
     "examples/conv/Writeback.xdl": "c641d23720b3898dfb3f8290dc07174b6b5a2ba66e154011bb933defc7b0c8cf",

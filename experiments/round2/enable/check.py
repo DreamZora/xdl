@@ -50,6 +50,7 @@ def faults(top, component):
 def prepare(directory, top, component):
     original, rows = inputs(top)
     filename, *libs = original.SOURCES
+    libs = [ROOT / source for source in libs]
     path = directory / f"{top}.xdl"
     text = (ROOT / filename).read_text()
     graph = {k: dict(v) for k, v in original.GRAPH.items()}

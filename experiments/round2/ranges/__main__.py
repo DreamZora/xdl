@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from .cases import ROOT
+from ...syntax.verify_rtl import ROOT
 from .runner import run
 from .timing import measure
 

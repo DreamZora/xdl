@@ -5,12 +5,21 @@ from functools import partial
 from ...baselines import rle
 from ...baselines.runner import project
 from ...conv import faults, oracle, project as conv
+from ...example_history import ROOT
 from ...rle_fifo import oracle as encoded, runner
 from ...round1.monitor.properties import Event
 from ...stage8b.simulation.trace import project as numeric
 from ...window import oracle as window
-from ...window.__main__ import SOURCE, FAULTS
+from ...window.__main__ import FAULTS
 from .check import Binding
+
+SOURCE = ROOT / "examples/window/Window.xdl"
+# The original FIFO and window both used hand-packed words.
+ENCODER_FAULTS = {
+    **runner.EXTRA,
+    "wrap": rle.FAULTS["wrap"][:3],
+    "flag_bypass": ("BufferedRle.xdl", "bit_at(queue.data_out, 16)", "encoder.last_out"),
+}
 
 
 class Bytes:
@@ -59,7 +68,7 @@ class Workload:
 
 
 def _encoder(depth, work, compiler):
-    command = project(work, compiler, runner.spec(depth))
+    command = project(work, compiler, runner.spec(depth), source_root=ROOT)
     return command + (["-P", f"D={depth}"] if depth else [])
 
 
@@ -78,7 +87,7 @@ def workloads(quick=False):
         mutations = {}
         for key, table in runner.DIFFERENCES.items():
             if depth in table:
-                src = runner.EXTRA[key] if key in runner.EXTRA else rle.FAULTS[key][:3]
+                src = ENCODER_FAULTS[key] if key in ENCODER_FAULTS else rle.FAULTS[key][:3]
                 mutations[key] = (*src, table[depth])
         binding = Binding("run", ("data_out", "length_out", "last_out"),
                           "last_out", "bytes", depth + 2, Bytes)
@@ -92,6 +101,8 @@ def workloads(quick=False):
         mutations = {}
         if case == window.CASES[0]:
             for key, (old, new, (n, phase, pin, want, got)) in FAULTS.items():
+                if key == "swap":
+                    old, new = "cat(lower, cat(middle, upper))", "cat(upper, cat(middle, lower))"
                 mutations[key] = SOURCE.name, old, new, (n, phase, pin, int(want, 2), int(got, 2))
         yield Workload(case.name, binding, rows, widths, partial(_raster, case), mutations)
     binding = Binding("write", ("out_addr", "out_sum", "out_value", "last"),

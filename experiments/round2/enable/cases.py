@@ -3,8 +3,8 @@ from hashlib import sha256
 from types import SimpleNamespace
 
 from ...baselines import fir, fixed
+from ...example_history import ROOT
 from ...stage6a.oracle import load_cases, vectors_text
-from ...syntax.verify_rtl import ROOT
 
 HASHES = {
     "examples/dsp/Fir5.xdl": "f04fd7c5081ebf2843156328d69d59684cd123da8e8f9b3729fabf455f5e8584",

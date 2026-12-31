@@ -8,6 +8,8 @@ from ...conv.oracle import corpus
 from ...conv.project import OUTPUTS, materialize
 from ...stage8b.simulation.runner import corpus_digest, prepare
 from ...stage8b.storage.oracle import Case, word
+from ...syntax.check_ram import select_mode
+from ..banks import RAM
 from .observe import observe, project
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -15,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def storage(work, binary):
     case = Case("read_new", 8, 3)
-    source, rows = case.source(), case.rows()
+    source, rows = select_mode(RAM.read_text(), case.mode), case.rows()
     previous = json.loads((ROOT / "stage8b/simulation/results.json").read_text())
     saved = previous["configs"][case.name]
     if corpus_digest(source, case.params, rows) != saved["corpus_sha256"]:

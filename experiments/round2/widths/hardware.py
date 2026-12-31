@@ -3,6 +3,7 @@ from hashlib import sha256
 import json
 
 from ...syntax.check import packed
+from ...syntax.check_ram import select_mode
 from ...syntax.verify_rtl import run
 from ...stage8b.storage.rtl import bench, bits
 
@@ -13,6 +14,7 @@ from ...stage7d.measure import digest
 from ...stage8b.hardware.runner import replay, synthesize
 from ...stage8b.simulation import trace
 from ...stage8b.storage.oracle import Case, ram
+from ..banks import RAM
 from .front import rejection
 
 VARIANTS = ("current", "local", "literal")
@@ -23,16 +25,17 @@ def checksum(text):
 
 
 def ram_source(case, variant, high=128):
+    source = select_mode(RAM.read_text(), case.mode)
     expr = f"re ? {high} : 127"
     if variant == "current":
-        return edit(case.source(), "waddr, wdata,", f"waddr, {expr},")
+        return edit(source, "waddr, wdata,", f"waddr, {expr},")
     if variant == "local":
         local = "let chosen: uint[W] = " + expr
     elif variant == "literal":
         local = f"let chosen = re ? {high}u{case.width} : 127"
     else:
         raise ValueError(variant)
-    return edit(case.source(), "write cells(waddr, wdata,",
+    return edit(source, "write cells(waddr, wdata,",
                 local + "\n        write cells(waddr, chosen,")
 
 
