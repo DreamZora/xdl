@@ -4,7 +4,7 @@
 
 硬件定义和可见性不变，只改变如何在使用处指明外部模块、在工程边界绑定库路径。现有逐文件相对路径允许只传顶层编译，代价是搬动调用文件可能要更新其内部依赖。拟比较三种拼法，另列工具链实际交付的语法。三种拼法只借用表达思路，适配器仅处理下列样本里的单行导入与实例头，再转成第 19 阶段的文件导入。第三方语言和工具不参与运行。
 
-- 固定旧编译器 SHA-256 为 `f163f4f81ec4898567095dcb112255d43b22291ce9fd4aa846a8453ff7ed13bb`。重建输入取第 19 阶段工程生成器与归档，按同一顺序重放 RoundRobinTx、Fft4、Fabric、BufferedRle、Conv 共 16,883 行。用 AudioMeter 加验两库同名 Channel、跨目录共享 Trial 和私有 Clip。只动临时副本。
+- 固定旧编译器 SHA-256 为 `f163f4f81ec4898567095dcb112255d43b22291ce9fd4aa846a8453ff7ed13bb`。重建输入取第 19 阶段工程生成器与 `cf36f244` 的[项目归档](../stage19/projects.json)，按同一顺序重放 RoundRobinTx、Fft4、Fabric、BufferedRle、Conv 共 16,883 行。用 AudioMeter 加验两库同名 Channel、跨目录共享 Trial 和私有 Clip。只动临时副本。
 - 原写法 `import Trial from "..."`。三个原型依次为 Rust 风格 `use common::math as Trial`、Zig 风格 `const Trial = @import("common.math")`、Veryl 风格从清单直接写 `common::math::XNarrow`。原生拟用 `import common.math as Trial`，另查末段短名与单段名。都用相同的键、声明与物理文件，相对路径基线无需额外绑定。
 - 可读性按文件头能否枚举直接依赖、限定符在实例处是否完整衡量。报告改动行、依赖声明与限定用字节数，另计映射开销。观察键更名与文件搬动的修复位置。不据此声称真人阅读速度、编译速度或工程规模上限。
 - 故意遗漏路径或键、重名、跨库访问私有成员。将 Clip 搬深一级，先查过期清单，再只修清单，必要时修 Clip 的内部路径。报告在哪一层失败及修复触点，不能把适配器报错误称编译器诊断。

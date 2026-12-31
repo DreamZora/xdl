@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 from types import SimpleNamespace
 
+from ..evidence import read_json
 from ..legacy_release import source
 from ..import_usage.cases import COMPONENTS, EXAMPLES, MODULES, TRIAL, meter
 from ..stage6a.oracle import vectors_text, verify_trace
@@ -14,10 +15,10 @@ from ..stage17 import SAMPLES, TARGETS, original
 from ..stage17.check import checked_rows, sources
 from ..stage17.migrate import replace
 from ..stage19.projects import wrap
-from ..syntax.verify_rtl import ROOT
 from .syntax import PROTOTYPES, lower, render
 
-ARCHIVE = json.loads((ROOT / "experiments/stage19/projects.json").read_bytes())
+ARCHIVE = read_json("cf36f2446bcc72783208a0ca75538bbb240d2ecd1231474b129ffde52051bb04",
+                    "experiments/stage19/projects.json")
 AUDIO = "AudioMeter"
 CLIP = MODULES["Samples$$Clip"]
 MOVED = CLIP.parent / "deeper" / CLIP.name

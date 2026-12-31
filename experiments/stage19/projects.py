@@ -6,10 +6,9 @@ from pathlib import Path
 import re
 
 from ..stage7d.measure import digest
-from ..stage17 import SAMPLES, TARGETS
+from ..stage17 import SAMPLES, TARGETS, updated_archive
 from ..stage17.__main__ import compare
 from ..stage17.check import project
-from .__main__ import ROOT
 
 
 def wrap(work, top, case):
@@ -40,7 +39,7 @@ def wrap(work, top, case):
 
 
 def run(compiler):
-    baseline = json.loads((ROOT / "narrow_fix/current17.json").read_bytes())["trial"]
+    baseline = updated_archive()["trial"]
     with ThreadPoolExecutor(max_workers=4) as pool:
         tasks = {top: pool.submit(project, compiler, top, True, 4, package=wrap)
                  for top in reversed(SAMPLES)}

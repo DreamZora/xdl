@@ -1,6 +1,6 @@
 # 合并版复测
 
-先按[隔离构建](../stage18/README.md#隔离构建)准备 `work`、`old`、`exe`、`typed`、`jit`、`both` 六个变量。需要对应版本的 Python、LLVM、Yosys 与 Icarus。默认选当前工程。不要向这些命令加历史选项，旧版测量另用[第 18 阶段入口](../stage18/README.md#对照八份报告)。
+先按[隔离构建](../stage18/README.md#隔离构建)准备 `work`、`old`、`exe`、`typed`、`jit`、`both` 六个变量。需要对应版本的 Python、LLVM、Yosys 与 Icarus。此处的“当前”指第 19 阶段选用的六组工程。历史报告锁定在 `80f31b80`，五个用户库工程的试用组件对照取自 `8589ee5e` 的[修正版](../narrow_fix/current17.json)。候选由调用方指定，并从新目录 `$now` 复核结果。不要向这些命令加历史选项，旧版测量另用[第 18 阶段入口](../stage18/README.md#对照八份报告)。
 
 ```sh
 now="$work/current"

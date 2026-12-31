@@ -4,17 +4,18 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from ..stage17 import SAMPLES, original
+from ..stage17 import SAMPLES, original, updated_archive
 from ..stage17.check import sources
 from ..stage17.migrate import replace
-from .projects import ROOT, check, wrap
+from .__main__ import ROOT
+from .projects import check, wrap
 
 
 class Projects(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.report = json.loads((ROOT / "stage19/projects.json").read_bytes())
-        cls.baseline = json.loads((ROOT / "narrow_fix/current17.json").read_bytes())["trial"]
+        cls.baseline = updated_archive()["trial"]
 
     def test_inputs_and_visibility(self):
         current = json.loads((ROOT / "stage19/current.json").read_bytes())

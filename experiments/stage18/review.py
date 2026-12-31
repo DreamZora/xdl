@@ -4,7 +4,10 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
+from ..evidence import read_json
+
 HERE = Path(__file__).resolve().parent
+REVISION = "f3b234a12a433ff4776705cd6e443788608ae183619fdd0df9f30b13427a3f94"
 REPORTS = {
     "range_checks": {"compiler_sha256": "default"},
     "stage12c": {"compilers.compiler": "default", "compilers.candidate": "types",
@@ -19,7 +22,7 @@ REPORTS = {
 
 
 def validate(stage, data, programs):
-    reference = json.loads((HERE.parent / stage / "results.json").read_bytes())
+    reference = read_json(REVISION, f"experiments/{stage}/results.json")
     if stage == "n4b/hardware":
         # Retain the entire source manifest, trace, replay and resource results
         # for the one profile and output that previously saw SIGSEGV.

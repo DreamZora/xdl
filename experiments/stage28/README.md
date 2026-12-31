@@ -1,5 +1,7 @@
 # 第 28 阶段合并复测
 
+[联合验收](__main__.py)从 `0c6e7f33` 取第 20～26 阶段的八份基准；前六份沿用[第 19 阶段](../stage19/README.md)的固定判据。待验的十四份报告都从本次工作目录读取。
+
 需要 Git 历史、Rust、Python 3.12+、Icarus、Yosys 和可选引擎所用的 LLVM 21。硬件对照以 Icarus 12.0 和 Yosys 0.52 的版本与输出为准。下面的路径都从仓库根执行。先做[四种构建](../stage18/README.md#隔离构建)并按[第 19 阶段](../stage19/README.md)生成 `$work/current` 下的六份报告。保留变量 `work`、`exe`、`jit`、`typed`、`both`。保留旧的 `old` 指向 `f3d6050`，另建本轮基线 `fe1fd44`。
 
 ```sh

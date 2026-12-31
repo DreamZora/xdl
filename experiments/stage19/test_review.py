@@ -4,7 +4,7 @@ import json
 import tempfile
 import unittest
 
-from ..stage18.review import REPORTS
+from ..stage18.review import REPORTS, REVISION as HISTORICAL
 from .__main__ import CASES, ROOT, bind, expected, verify
 
 
@@ -32,8 +32,8 @@ class Review(unittest.TestCase):
         self.assertEqual(archive["programs"], self.programs)
         reports = {}
         for stage, slots in REPORTS.items():
-            path = ROOT / ("stage18/n4b.json" if stage == "n4b/hardware" else stage + "/results.json")
-            data = bind(path, slots, self.programs)
+            archive_name = "stage18/n4b" if stage == "n4b/hardware" else stage + "/results"
+            data = bind(HISTORICAL, archive_name, slots, self.programs)
             raw = json.dumps(data, sort_keys=True, indent=2) + "\n"
             reports[stage] = sha256(raw.encode()).hexdigest()
         self.assertEqual(reports, archive["reports"])

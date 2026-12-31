@@ -29,7 +29,7 @@ python3 -m experiments.stage18.bundles --baseline "$old" --compiler "$exe"
 
 ## 对照八份报告
 
-这里固定使用 12c 的未初始化 RAM 和 13、17 的原版 XNarrow 复查历史数据。验收当前实现时去掉相应的历史选项，使用[当前 RAM 预期](../../docs/ram-defined.md)与[当前窄化成本](../../docs/narrow-fix.md)。
+[核验器](review.py)从 Git 修订 `f3b234a1` 读取八组历史判据。待验报告从命令指定的输出目录读取。这里固定使用 12c 的未初始化 RAM 和 13、17 的原版 XNarrow 复查历史数据。验收当前实现时去掉相应的历史选项，使用[当前 RAM 预期](../../docs/ram-defined.md)与[当前窄化成本](../../docs/narrow-fix.md)。
 
 按原有归档逐字段检查，只将指定的编译器摘要换成本轮实际文件的摘要。旧编译器、工具和输入也需要匹配，改用其他构建时先检查差异。脚本不改写原始档案。[实测摘要](merged.json)保存了这次收到的完整文件 SHA-256。N4b 仅取历史崩溃涉及的那条路径，另存[原始输出](n4b.json)及[分段成本](n4b-cost.json)。双引擎长轨迹另见[复测说明](../session_trace/README.md)。
 

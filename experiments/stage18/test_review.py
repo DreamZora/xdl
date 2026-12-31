@@ -3,7 +3,8 @@ import json
 import re
 import unittest
 
-from .review import HERE, REPORTS, validate
+from ..evidence import read_json
+from .review import HERE, REPORTS, REVISION, validate
 
 
 class Evidence(unittest.TestCase):
@@ -28,7 +29,7 @@ class Evidence(unittest.TestCase):
     def test_session_equivalence(self):
         programs = json.loads((HERE / "merged.json").read_bytes())["programs"]
         for mode, kind in (("interpreter", "default"), ("orc", "orc")):
-            original = json.loads((HERE.parent / "session_trace" / f"{mode}.json").read_bytes())
+            original = read_json(REVISION, f"experiments/session_trace/{mode}.json")
             merged = json.loads((HERE / f"check-{mode}.json").read_bytes())
             self.assertEqual(merged.pop("compiler"), programs[kind])
             original.pop("compiler")

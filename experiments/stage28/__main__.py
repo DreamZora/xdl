@@ -4,10 +4,11 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from experiments.stage19.__main__ import DEFAULT, ENGINES, ROOT, bind, verify as verify19
+from experiments.stage19.__main__ import DEFAULT, ENGINES, bind, verify as verify19
 
 # Only explicit executable identity fields vary. Preserve tool versions, failures,
 # witness traces, output identities, names and resource counts in the comparison.
+REVISION = "0c6e7f33b841ea8264e0d06bf66e3f2828c82f8cc64844d9ab3cdb298b3851e4"
 CASES = {
     "20a": ("stage20a/native", {"baseline": "old", **DEFAULT}),
     "21": ("stage21/results", DEFAULT),
@@ -23,7 +24,7 @@ CASES = {
 
 def expected(name, programs):
     archive, slots = CASES[name]
-    return bind(ROOT / (archive + ".json"), slots, programs)
+    return bind(REVISION, archive, slots, programs)
 
 
 def unique(pairs):

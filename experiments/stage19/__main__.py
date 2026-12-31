@@ -4,7 +4,10 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
+from ..evidence import read_json
+
 ROOT = Path(__file__).resolve().parent.parent
+REVISION = "80f31b80eaf1a61d97513c74abd4da60d5d0324b995e2a32efefbdb0b879a672"
 DEFAULT = {"compiler": "default"}
 ENGINES = {"tools.compiler": "default", "tools.orc": "orc"}
 CASES = {
@@ -20,11 +23,11 @@ CASES = {
 
 def expected(name, programs):
     archive, slots = CASES[name]
-    return bind(ROOT / (archive + ".json"), slots, programs)
+    return bind(REVISION, archive, slots, programs)
 
 
-def bind(archive, slots, programs):
-    data = json.loads(archive.read_bytes())
+def bind(revision, archive, slots, programs):
+    data = read_json(revision, f"experiments/{archive}.json")
     for key, kind in slots.items():
         *parents, leaf = key.split(".")
         target = data
