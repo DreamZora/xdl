@@ -1,12 +1,37 @@
-"""Rebuild the independent trace and fault positions without compilers or EDA tools."""
+"""Audit the archived fault positions and replay the same traffic on today's example."""
 from copy import deepcopy
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
+import subprocess
 import unittest
 
 from . import DESIGN, FAULTS, GRAPH, TARGETS
 from .oracle import rows, audit
+
+ROOT = Path(__file__).resolve().parents[2]
+EXAMPLE = ROOT / "examples/noc"
+COMPILER = Path(os.environ.get("XDL", ROOT / "target/release/xdl"))
+
+
+def vectors(trace, width):
+    def pins(group):
+        if width == 8:
+            return group
+        # Preserve the route, mirror the low tag bit above bit 63 and leave idle words zero.
+        result = group.copy()
+        names = ("a", "b", "c") if "offers" in group else ("item0", "item1", "item2")
+        for key in names:
+            word = group[key]
+            result[key] = ((word >> 8) << width) | ((word & 1) << (width - 1)) | (word & 255)
+        return result
+
+    for sample in trace:
+        row = dict(inputs=pins(sample["inputs"]), expect=pins(sample["after"]))
+        if sample["before"] is not None:
+            row["before"] = pins(sample["before"])
+        yield row
 
 
 class RouteTests(unittest.TestCase):
@@ -22,6 +47,33 @@ class RouteTests(unittest.TestCase):
         self.assertEqual([x["present"] for x in after], [0, 0, 0, 4, 7, 1, 0])
         self.assertEqual([after[4]["item"+str(i)] for i in range(3)], [0x122, 0x411, 0xa33])
         self.assertEqual(after[5]["item0"], 0x044)
+
+    def test_current_examples(self):
+        for width, name in ((8, "short"), (65, "wide")):
+            actual = (EXAMPLE / (name + ".jsonl")).read_text().splitlines()
+            self.assertEqual(list(map(json.loads, actual)), list(vectors(self.trace[:7], width)))
+
+    @unittest.skipUnless(COMPILER.is_file(), "build release or set XDL")
+    def test_current_routes(self):
+        engines = {"interpreter": COMPILER}
+        if "XDL_ORC" in os.environ:
+            engines["orc"] = Path(os.environ["XDL_ORC"])
+        for engine, exe in engines.items():
+            for width in (8, 65):
+                with self.subTest(engine=engine, width=width):
+                    samples = list(vectors(self.trace, width))
+                    cmd = [exe, EXAMPLE / "Fabric.xdl", "--lib", EXAMPLE / "Merge.xdl",
+                           "--library-root", ROOT / "stdlib", "-P", f"W={width}",
+                           "--sim", "-", "--engine", engine]
+                    text = "".join(json.dumps(r) + "\n" for r in samples)
+                    lines = subprocess.check_output(cmd, text=True, input=text).splitlines()
+                    summary = dict(status="ok", engine=engine, checked=296, samples=296)
+                    self.assertEqual(json.loads(lines.pop()), summary)
+                    self.assertEqual(len(lines), len(samples))
+                    if width == 8:
+                        pins = [dict(inputs=row["inputs"], **json.loads(line))
+                                for row, line in zip(samples, lines, strict=True)]
+                        self.assertEqual(audit(pins), self.results["coverage"])
 
     def test_ledger_and_full_reset(self):
         seen = audit(self.trace)

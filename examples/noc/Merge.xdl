@@ -1,25 +1,22 @@
-// Accept at most one upstream packet when the downstream slot can advance.
-module Merge(
-    in clk: clock, in rst: bit,
-    in left_valid: bit, in left_data: uint[12],
-    in right_valid: bit, in right_data: uint[12], in ready: bit,
-    out take_left: bit, out take_right: bit,
-    out active: bit, out packet: uint[12]
+import std.stream
+
+// Arbitrate on admission: a blocked input cannot reserve the next free slot.
+module Merge[T: type](
+    in clk: clock, in rst: bit, sink left: Link, sink right: Link, source dst: Link
 ) {
+    interface Link { out data: T, out valid: bit, in ready: bit }
+
     sync rising(clk) reset high(rst) {
-        reg full: bit = 0
-        reg stored: uint[12] = 0
         reg prefer_right: bit = 0
-        let space = !full | ready
-        let left = space & left_valid & (!right_valid | !prefer_right)
-        let right = space & right_valid & (!left_valid | prefer_right)
-        let push = left | right
-        next full = push | (full & !ready)
-        next stored = push ? (left ? left_data : right_data) : stored
-        next prefer_right = push ? left : prefer_right
-        drive take_left = left
-        drive take_right = right
-        drive active = full
-        drive packet = full ? stored : 0
+        let valid = left.valid | right.valid
+        let use_right = right.valid & (!left.valid | prefer_right)
+        inst buffer = stream.slot[T = T](clk = clk, rst = rst,
+            src.valid = valid, src.data = use_right ? right.data : left.data)
+        connect buffer.dst -> dst
+
+        let push = valid & buffer.src.ready
+        next prefer_right = push ? !use_right : prefer_right
+        drive left.ready = buffer.src.ready & !use_right
+        drive right.ready = buffer.src.ready & use_right
     }
 }

@@ -1,7 +1,6 @@
-"""Nonuniform three-source, three-destination single-flit network."""
-from pathlib import Path
+"""Historical three-source, three-destination single-flit network and fault locations."""
+from ..example_history import ROOT
 
-ROOT = Path(__file__).resolve().parents[2]
 DESIGN = ROOT / "examples/noc"
 GRAPH = {"Fabric": dict(pair="Merge", core="Merge", zero="Slot", transit="Slot", one="Slot", two="Slot"),
          "Merge": {}, "Slot": {}}

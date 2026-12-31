@@ -27,8 +27,10 @@ python3 -m unittest discover -s experiments/stage17 -t .
 
 ```sh
 python3 -m experiments.stage17.compatibility --baseline "$old" --compiler "$new"
-"$new" experiments/stage17/trial/Fabric.xdl --lib examples/noc/Merge.xdl \
-  --lib stdlib/trial/XStored.xdl --emit sv
+tmp=$(mktemp -d)
+git show 612db20c:examples/noc/Merge.xdl > "$tmp/Merge.xdl"
+"$new" experiments/stage17/trial/Fabric.xdl --lib "$tmp/Merge.xdl" \
+  --lib experiments/stdlib/trial/XStored.xdl --emit sv
 ```
 
 完整回放可加 `--jobs 1` 限制为串行。默认并行三个工程，每个 Conv 最多再并行三种格式。原工程和改写工程由各自临时目录中的文件编译。正常仿真只发输入，负例才给出预期并要求首个错误退出，静态追踪以三个历史采样间隔和 4,096 行为限。完整结果和未测项见[迁移报告](../../docs/stage-17.md)。

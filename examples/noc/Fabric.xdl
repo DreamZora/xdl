@@ -1,33 +1,44 @@
-// Packet[11:10] is the destination. Sources must hold the entire packet until taken.
-module Fabric(
+import std.stream
+
+// Destination and origin are 0..2. Each producer holds one complete word until taken.
+module Fabric[W: pos = 8, const BITS = W + 4](
     in clk: clock, in rst: bit, in offers: uint[3],
-    in a: uint[12], in b: uint[12], in c: uint[12], in ready: uint[3],
-    out present: uint[3], out item0: uint[12], out item1: uint[12],
-    out item2: uint[12], out taken: uint[3]
+    in a: uint[BITS], in b: uint[BITS], in c: uint[BITS], in ready: uint[3],
+    out present: uint[3], out item0: uint[BITS], out item1: uint[BITS],
+    out item2: uint[BITS], out taken: uint[3]
 ) {
+    struct Packet { destination: uint[2], origin: uint[2], tag: uint[W] }
+
     sync rising(clk) reset high(rst) {
-        inst pair = Merge(clk = clk, rst = rst,
-            left_valid = bit_at(offers, 0), left_data = a,
-            right_valid = bit_at(offers, 1), right_data = b,
-            ready = core.take_left)
-        let local = slice(core.packet, 11, 10) == 0
-        inst core = Merge(clk = clk, rst = rst,
-            left_valid = pair.active, left_data = pair.packet,
-            right_valid = bit_at(offers, 2), right_data = c,
-            ready = local ? zero.space : transit.space)
-        inst zero = Slot(clk = clk, rst = rst, offer = core.active & local,
-            data = core.packet, ready = bit_at(ready, 0))
-        let east = bit_at(transit.packet, 11)
-        inst transit = Slot(clk = clk, rst = rst, offer = core.active & !local,
-            data = core.packet, ready = east ? two.space : one.space)
-        inst one = Slot(clk = clk, rst = rst, offer = transit.active & !east,
-            data = transit.packet, ready = bit_at(ready, 1))
-        inst two = Slot(clk = clk, rst = rst, offer = transit.active & east,
-            data = transit.packet, ready = bit_at(ready, 2))
-        drive present = cat(two.active, cat(one.active, zero.active))
-        drive item0 = zero.packet
-        drive item1 = one.packet
-        drive item2 = two.packet
-        drive taken = cat(core.take_right, cat(pair.take_right, pair.take_left))
+        inst pair = Merge[T = Packet](clk = clk, rst = rst,
+            left.valid = bit_at(offers, 0), left.data = unpack(Packet, a),
+            right.valid = bit_at(offers, 1), right.data = unpack(Packet, b))
+        let nearby = core.dst.data.destination == 0
+        inst core = Merge[T = Packet](clk = clk, rst = rst,
+            right.valid = bit_at(offers, 2), right.data = unpack(Packet, c),
+            dst.ready = nearby ? zero.src.ready : transit.src.ready)
+        connect pair.dst -> core.left
+
+        // Destination 0 skips the transit register. Route by the header of each stored packet.
+        inst zero = stream.slot[T = Packet](clk = clk, rst = rst,
+            src.valid = core.dst.valid & nearby, src.data = core.dst.data,
+            dst.ready = bit_at(ready, 0))
+        // Only 01 and 10 reach transit. Their high bit selects the exit.
+        let east = bit_at(transit.dst.data.destination, 1)
+        inst transit = stream.slot[T = Packet](clk = clk, rst = rst,
+            src.valid = core.dst.valid & !nearby, src.data = core.dst.data,
+            dst.ready = east ? two.src.ready : one.src.ready)
+        inst one = stream.slot[T = Packet](clk = clk, rst = rst,
+            src.valid = transit.dst.valid & !east, src.data = transit.dst.data,
+            dst.ready = bit_at(ready, 1))
+        inst two = stream.slot[T = Packet](clk = clk, rst = rst,
+            src.valid = transit.dst.valid & east, src.data = transit.dst.data,
+            dst.ready = bit_at(ready, 2))
+
+        drive present = cat(two.dst.valid, cat(one.dst.valid, zero.dst.valid))
+        drive item0 = pack(zero.dst.data)
+        drive item1 = pack(one.dst.data)
+        drive item2 = pack(two.dst.data)
+        drive taken = offers & cat(core.right.ready, cat(pair.right.ready, pair.left.ready))
     }
 }

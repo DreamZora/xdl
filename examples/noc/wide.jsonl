@@ -1,0 +1,7 @@
+{"inputs":{"rst":1,"offers":0,"a":0,"b":0,"c":0,"ready":7},"expect":{"present":0,"item0":0,"item1":0,"item2":0,"taken":0}}
+{"inputs":{"rst":0,"offers":7,"a":166020696663385964561,"b":36893488147419103266,"c":387381625547900583987,"ready":3},"before":{"present":0,"item0":0,"item1":0,"item2":0,"taken":5},"expect":{"present":0,"item0":0,"item1":0,"item2":0,"taken":2}}
+{"inputs":{"rst":0,"offers":3,"a":68,"b":36893488147419103266,"c":0,"ready":3},"before":{"present":0,"item0":0,"item1":0,"item2":0,"taken":2},"expect":{"present":0,"item0":0,"item1":0,"item2":0,"taken":1}}
+{"inputs":{"rst":0,"offers":1,"a":68,"b":0,"c":0,"ready":3},"before":{"present":0,"item0":0,"item1":0,"item2":0,"taken":1},"expect":{"present":4,"item0":0,"item1":0,"item2":387381625547900583987,"taken":1}}
+{"inputs":{"rst":0,"offers":0,"a":0,"b":0,"c":0,"ready":3},"before":{"present":4,"item0":0,"item1":0,"item2":387381625547900583987,"taken":0},"expect":{"present":7,"item0":36893488147419103266,"item1":166020696663385964561,"item2":387381625547900583987,"taken":0}}
+{"inputs":{"rst":0,"offers":0,"a":0,"b":0,"c":0,"ready":7},"before":{"present":7,"item0":36893488147419103266,"item1":166020696663385964561,"item2":387381625547900583987,"taken":0},"expect":{"present":1,"item0":68,"item1":0,"item2":0,"taken":0}}
+{"inputs":{"rst":0,"offers":0,"a":0,"b":0,"c":0,"ready":7},"before":{"present":1,"item0":68,"item1":0,"item2":0,"taken":0},"expect":{"present":0,"item0":0,"item1":0,"item2":0,"taken":0}}

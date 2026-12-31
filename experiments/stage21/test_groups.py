@@ -106,8 +106,9 @@ class Compiled(unittest.TestCase):
                     exports(COMPILER, path, libs)
 
     def test_real_formals_and_same_width_alias(self):
-        ir, mapping = exports(COMPILER, Path("examples/noc/Fabric.xdl"),
-                              [Path("examples/noc/Merge.xdl"), Path("examples/noc/Slot.xdl")])
+        spec, _, _ = case("Fabric")
+        top, *libs = spec.SOURCES
+        ir, mapping = exports(COMPILER, top, libs)
         wires = expand(LINKS["Fabric"])
         self.assertEqual(len(verify_shape(wires, ir, mapping)), 3)
         for wire, text in (
