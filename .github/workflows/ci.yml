@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  RUSTUP_TOOLCHAIN: '1.99.0'
+  CARGO_INCREMENTAL: '0'
+  CARGO_PROFILE_DEV_DEBUG: '0'
+  CARGO_PROFILE_TEST_DEBUG: '0'
+  CARGO_TERM_COLOR: always
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  rust:
+    name: Rust and release contracts
+    runs-on: ubuntu-26.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check history and release metadata
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          test "$(git rev-parse --show-object-format)" = sha256
+          if [[ "$GITHUB_REF_TYPE" != tag && -n "$BASE" && ! "$BASE" =~ ^0+$ ]]; then
+            python3 -B -m experiments.evidence_guard "$BASE"
+          fi
+          python3 -B -m experiments.alpha identity HEAD
+          python3 -B -m unittest discover -s experiments/alpha -t .
+          python3 -B -m unittest experiments.test_evidence experiments.test_evidence_output \
+            experiments.evidence_guard.test_guard experiments.stage71.test_archive
+      - name: Install Rust
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rustfmt,clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked --all-targets --no-fail-fast
+
+  hardware:
+    name: Native projects, RTL and netlists
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Rust and hardware tools
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends bubblewrap iverilog yosys yosys-abc
+      - run: cargo build --release --locked --bin xdl
+      - name: Check the library and run examples without Python in the sandbox
+        run: |
+          target/release/xdl catalog check --std --library-root stdlib
+          python3 -B .github/tests/examples.py target/release/xdl
+          sh .agents/skills/xdl/scripts/check-examples.sh target/release/xdl stdlib
+      - name: Check both RTL dialects and both direct netlists
+        run: |
+          python3 -B -m experiments.stage5.check_extra --compiler target/release/xdl
+          python3 -B -m experiments.stage8a.small --compiler target/release/xdl
+
+  orc:
+    name: LLVM ORC
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    env:
+      LLVM_CONFIG: llvm-config-21
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust and LLVM 21
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends llvm-21-dev
+      - name: Check replay, memory, wide values and incremental edits
+        run: |
+          cargo test --locked --features llvm-orc --test orc_cli --test orc_memory \
+            --test orc_events --test orc_edits --test orc_semantics --test orc_wide \
+            --test orc_width_source --test sim_expansion
+          sh .agents/skills/xdl/scripts/check-examples.sh target/debug/xdl stdlib orc
