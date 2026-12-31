@@ -5,12 +5,15 @@ import unittest
 from extensions.ice40.io import adapter
 from extensions.ice40.ram.audit import inspect
 from xdl_tools import iceio
+from xdl_tools.extensions import resolve
+from ..evidence import read_json, snapshot
+from ..ram_evidence import RAM_1_0_0, RAM_1_1_0, RAM_1_1_1
 from ..stage33b.__main__ import digest
 from ..stage36a.audit import expected_init
 from ..stage36a.oracle import image
 from ..stage52ram import CASES
 from ..stage53io import LEGACY, NATIVE
-from . import HERE, PACKAGES
+from . import HERE, IO, PACKAGES, RAM
 
 
 def fixture():
@@ -54,19 +57,40 @@ class Audit(unittest.TestCase):
 class Delivery(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data = json.loads((HERE/"results.json").read_bytes())
+        cls.data = read_json(RAM_1_1_1, "experiments/stage54ram/results.json")
 
-    def test_real_inputs_and_shim(self):
+    def test_archived_locks_and_sources(self):
+        inputs = ("stage52mapping", "stage52ram", "stage53io")
+        paths = ["extensions/ice40/io", "extensions/ice40/ram", "experiments/stage52mapping/hx1k.toml"]
+        paths.extend(f"experiments/{name}/results.json" for name in inputs)
+        for version, revision in (("1.0.0", RAM_1_0_0), ("1.1.0", RAM_1_1_0), ("1.1.1", RAM_1_1_1)):
+            with self.subTest(version=version), snapshot(revision, *paths) as tree:
+                record = read_json(revision, "experiments/stage54ram/results.json")
+                # Recreate the original relocation, including the lock's relative paths.
+                for folder, destination in (("io", IO), ("ram", RAM)):
+                    (tree/destination).parent.mkdir()
+                    (tree/"extensions/ice40"/folder).rename(tree/destination)
+                lock = resolve((IO, RAM), base=tree).lock()
+                self.assertEqual(lock["packages"]["ice40.ram"]["version"], version)
+                self.assertEqual(lock, record["extensions"])
+                self.assertEqual((tree/RAM/"hx1k.toml").read_bytes(),
+                                 (tree/"experiments/stage52mapping/hx1k.toml").read_bytes())
+                self.assertEqual(record["sources"], {
+                    name: digest(tree/"experiments"/name/"results.json") for name in inputs
+                })
+
+    def test_current_package_and_shim(self):
+        self.assertEqual(json.loads((HERE/"results.json").read_bytes()), self.data)
         self.assertIs(iceio.replay, adapter.replay)
         self.assertEqual(iceio.PIN, PACKAGES/"io"/"pin.v")
         packages = self.data["extensions"]["packages"]
-        self.assertEqual(set(packages), {"ice40.io", "ice40.ram"})
+        current = resolve(("io", "ram"), base=PACKAGES).lock()["packages"]
+        self.assertEqual(set(current), {"ice40.io", "ice40.ram"})
         for name, pkg in packages.items():
-            folder = PACKAGES/name.split(".")[-1]
-            for path, checksum in pkg["files"].items():
-                self.assertEqual(digest(folder/path), checksum)
-        self.assertEqual(digest(PACKAGES/"ram"/"hx1k.toml"),
-                         digest(HERE.parent/"stage52mapping"/"hx1k.toml"))
+            self.assertEqual(current[name]["version"], pkg["version"])
+            self.assertEqual(current[name]["files"], pkg["files"])
+        self.assertEqual((PACKAGES/"ram"/"hx1k.toml").read_bytes(),
+                         (HERE.parent/"stage52mapping"/"hx1k.toml").read_bytes())
         for name, checksum in self.data["sources"].items():
             self.assertEqual(digest(HERE.parent/name/"results.json"), checksum)
 
@@ -79,7 +103,7 @@ class Delivery(unittest.TestCase):
         mapping = self.data["mapping"]
         self.assertEqual(mapping["audit"]["known_bits"], 4096)
         self.assertEqual(mapping["audit"]["source_binding"], "not_checked")
-        ref = json.loads((HERE.parent/"stage52mapping"/"results.json").read_bytes())["cases"]
+        ref = read_json(RAM_1_1_1, "experiments/stage52mapping/results.json")["cases"]
         for name in ("ram-hard", "ram-logic"):
             self.assertEqual(mapping[name]["trace"], ref[name]["replay"]["sha256"])
             self.assertEqual(mapping[name]["netlist"], ref[name]["artifacts"]["mapped.v"])

@@ -4,7 +4,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from xdl_tools.extensions import resolve
 from xdl_tools.project.manifest import digest
+from ..evidence import read_json
+from ..ram_evidence import RAM_1_0_0, RAM_1_1_0, RAM_1_1_1, approved_package
 from ..stage36a.oracle import word
 from ..stage39b.shared import prepare
 from . import HERE, LINKS, MODEL, PACKAGE, inputs
@@ -13,7 +16,32 @@ from . import HERE, LINKS, MODEL, PACKAGE, inputs
 class Evidence(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.report = json.loads((HERE / "results.json").read_bytes())
+        cls.report = read_json(RAM_1_1_1, "experiments/stage60ram/results.json")
+
+    def test_archived_packages_and_observations(self):
+        # The compiler and package changed. Everything else, including each
+        # fault's first mismatch, must agree across the three recorded runs.
+        def observations(report):
+            return {k: v for k, v in report.items() if k not in ("compiler", "files")}
+
+        compilers = set()
+        for version, revision in (("1.0.0", RAM_1_0_0), ("1.1.0", RAM_1_1_0), ("1.1.1", RAM_1_1_1)):
+            with self.subTest(version=version):
+                report = read_json(revision, "experiments/stage60ram/results.json")
+                lock = read_json(revision, "experiments/stage54ram/results.json")["extensions"]
+                package = lock["packages"]["ice40.ram"]
+                self.assertEqual(package["version"], version)
+                self.assertEqual(report["files"], package["files"])
+                self.assertEqual(observations(report), observations(self.report))
+                compilers.add(report["compiler"])
+        self.assertEqual(len(compilers), 3)
+
+    def test_current_package(self):
+        self.assertEqual(json.loads((HERE / "results.json").read_bytes()), self.report)
+        current = resolve([PACKAGE], base=PACKAGE.parent).lock()["packages"]["ice40.ram"]
+        approved = approved_package()
+        self.assertEqual(current["version"], approved["version"])
+        self.assertEqual(current["files"], approved["files"])
 
     def test_provenance(self):
         report = self.report
@@ -25,9 +53,7 @@ class Evidence(unittest.TestCase):
             for name, expected in report["inputs"].items():
                 self.assertEqual(digest(work / name), expected)
         self.assertEqual(report["model"], MODEL)
-        for name, expected in report["files"].items():
-            self.assertEqual(digest(PACKAGE / name), expected)
-        old = json.loads((HERE.parent / "stage52mapping/results.json").read_bytes())
+        old = read_json(RAM_1_1_1, "experiments/stage52mapping/results.json")
         self.assertEqual(report["artifacts"], old["cases"]["ram-hard"]["artifacts"])
 
     def test_coverage(self):
