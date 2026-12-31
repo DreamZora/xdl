@@ -1,0 +1,25 @@
+// Two combinational reads. A watchdog restart wins over writeback.
+module RegFile(
+    in clk: clock, in rst_n: reset, in warm_reset: bit @core,
+    in we: bit @core, in rd: uint[5] @core, in wd: uint[32] @core,
+    in rs1: uint[5] @core, in rs2: uint[5] @core,
+    out q1: uint[32] @core, out q2: uint[32] @core
+) {
+    array Stored[31]: uint[32]
+    array Bank[32]: uint[32]
+
+    domain core = rising(clk) reset async_sync low(rst_n)
+    sync core {
+        reg words: Stored = Stored.zero
+        for i in 31 {
+            let updated[i] = (rd == i + 1) ? wd : words[i]
+        }
+        next words = warm_reset ? Stored.zero : we ? array_collect(Stored, updated) : words
+
+        // Prepend x0 to the read view, without allocating a writable cell.
+        let x0: uint[32] = 0
+        let bank = Bank(cat(pack(words), x0))
+        drive q1 = bank[rs1]
+        drive q2 = bank[rs2]
+    }
+}

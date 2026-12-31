@@ -1,0 +1,143 @@
+// R8 uses a common asynchronous reset with local release, and a synchronous
+// watchdog restart. Keep one transfer outstanding on the shared cache port.
+module PipeCore32(
+    in clk: clock, in rst_n: reset, in warm_reset: bit @core,
+    in msip: bit @core, in mtip: bit @core, in meip: bit @core,
+    out req_valid: bit @core, in req_ready: bit @core, out fetch: bit @core,
+    out addr: uint[32] @core, out write_en: bit @core, out size_code: uint[2] @core,
+    out strb: uint[4] @core, out wdata: uint[32] @core,
+    in rsp_valid: bit @core, out rsp_ready: bit @core, in rsp_error: bit @core, in rdata: uint[32] @core
+) {
+    const BOOT = 2_147_483_648
+    enum Phase { Fresh, Offer, FetchWait, Execute, DataWait, Writeback, Enter }
+    struct Fault { cause: uint[32], value: uint[32] }
+    struct Prefetch { pc: uint[32], arbitrate: bit, killed: bit }
+
+    domain core = rising(clk) reset async_sync low(rst_n)
+    sync core {
+        reg phase: Phase = Phase.Fresh
+        reg ip: uint[32] = BOOT
+        reg instruction: uint[32] = 0
+        reg result: uint[32] = 0
+        reg pending: Fault = Fault.zero
+        reg offered: Prefetch = Prefetch.zero
+
+        let fresh = phase == Phase.Fresh
+        let held = phase == Phase.Offer
+        let fetch_wait = phase == Phase.FetchWait
+        let executing = phase == Phase.Execute
+        let data_wait = phase == Phase.DataWait
+        let exception = phase == Phase.Enter
+
+        // The shared Decode32 checks function fields before assigning a kind.
+        inst dec = Decode32(insn = instruction)
+        inst imm = Imm32(insn = instruction)
+        let kind = dec.kind
+        let lui = kind == 1
+        let auipc = kind == 2
+        let jalr = kind == 4
+        let jump = (kind == 3) | jalr
+        let branch = (kind >= 5) & (kind < 11)
+        let load = (kind >= 11) & (kind < 16)
+        let store = (kind >= 16) & (kind < 19)
+        let arithmetic = (kind >= 19) & (kind < 38)
+        let register_op = (kind >= 28) & (kind < 38)
+        let fence = kind == 38
+        let ecall = kind == 39
+        let ebreak = kind == 40
+        let memory = load | store
+        let writes = csr.legal | lui | auipc | jump | load | arithmetic
+        let normal = csr.is_mret | writes | store | branch | fence
+
+        let lhs = regs.q1
+        let rhs = regs.q2
+        // SUB, SRA, SRAI select the alternate ALU operation.
+        let alternate = (kind == 29) | (kind == 35) | (kind == 27)
+        let function_code = cat(alternate, slice(instruction, 14, 12))
+        inst alu = Alu32(a = lhs, b = register_op ? rhs : imm.imm,
+                         op = arithmetic ? function_code : 0)
+        let size = slice(instruction, 13, 12)
+        inst lane = Lane32(offset = slice(alu.y, 1, 0), size = size,
+                           unsigned_load = bit_at(instruction, 14),
+                           word = result, store_data = rhs)
+
+        let equal = lhs == rhs
+        let signed_lt = as_sint(lhs) < as_sint(rhs)
+        let unsigned_lt = lhs < rhs
+        let condition = (kind == 5) ? equal : (kind == 6) ? !equal :
+                        (kind == 7) ? signed_lt : (kind == 8) ? !signed_lt :
+                        (kind == 9) ? unsigned_lt : !unsigned_lt
+        let taken = jump | (branch & condition)
+        let relative = ip +% imm.imm
+        let fallthrough = ip +% 4
+        let target = jalr ? (alu.y & 4_294_967_294) : relative
+        let successor = csr.is_mret ? csr.mepc : taken ? target : fallthrough
+        let bad_target = taken & bit_at(target, 1)
+        let bad_addr = memory & !lane.aligned
+        let reject = !normal | bad_target | bad_addr
+        let immediate = executing & !reject & !memory
+        let wb = immediate | (phase == Phase.Writeback)
+        let accessing = executing & !reject & memory
+        inst csr = IrqCsr(
+            clk = clk, rst_n = rst_n, warm_reset = warm_reset,
+            insn = instruction, src = lhs, commit = wb, exception = exception,
+            boundary = fresh | offered.arbitrate, msip = msip, mtip = mtip, meip = meip,
+            trap_pc = ip, trap_cause = pending.cause, trap_value = pending.value
+        )
+        let entering = exception | csr.interrupt
+        let computed = lui ? imm.imm : auipc ? relative : jump ? fallthrough : alu.y
+        let value = csr.legal ? csr.old_value : load ? lane.load : computed
+        inst regs = RegFile(
+            clk = clk, rst_n = rst_n, warm_reset = warm_reset,
+            we = wb & writes & (dec.rd != 0), rd = dec.rd,
+            wd = value, rs1 = dec.rs1, rs2 = dec.rs2
+        )
+
+        // Speculate only in the 1 KiB read-only boot window. Even a killed
+        // request must hold its offered address until the response drains.
+        let in_rom = slice(ip, 31, 10) == BOOT / 1024
+        let predict = immediate & !csr.legal & !csr.is_mret & !fence
+                    & in_rom & (slice(ip, 9, 2) != 255)
+        let fetching = (fresh & !csr.interrupt) | held | predict
+        let discard = offered.killed | (offered.arbitrate & csr.interrupt)
+        let drain = fetch_wait & rsp_valid & discard
+        let delivered = fetch_wait & rsp_valid & !discard
+        let bus_error = (delivered | (data_wait & rsp_valid)) & rsp_error
+        let held_pc = predict ? fallthrough : fresh ? ip :
+                      drain ? (csr.interrupt ? csr.mtvec : ip) : offered.pc
+        let kill = predict ? (successor != fallthrough) : drain ? 0 : discard
+        next offered = warm_reset ? Prefetch.zero :
+                       Prefetch(pc = held_pc, arbitrate = predict, killed = kill)
+
+        next phase =
+            warm_reset ? Phase.Fresh :
+            fetching ? (req_ready ? Phase.FetchWait : Phase.Offer) :
+            fetch_wait ? (!rsp_valid ? Phase.FetchWait :
+                          discard ? Phase.Offer : rsp_error ? Phase.Enter : Phase.Execute) :
+            (executing & reject) ? Phase.Enter :
+            accessing ? (req_ready ? Phase.DataWait : Phase.Execute) :
+            data_wait ? (!rsp_valid ? Phase.DataWait : rsp_error ? Phase.Enter : Phase.Writeback) :
+            Phase.Fresh
+
+        let bus_fault = Fault(cause = fetch_wait ? 1 : store ? 7 : 5,
+                              value = fetch_wait ? ip : alu.y)
+        let local_fault = Fault(
+            cause = ecall ? 11 : ebreak ? 3 : bad_target ? 0 : bad_addr ? (store ? 6 : 4) : 2,
+            value = ecall ? 0 : ebreak ? ip : bad_target ? target : bad_addr ? alu.y : instruction
+        )
+        next pending = warm_reset ? Fault.zero : bus_error ? bus_fault :
+                       (executing & reject) ? local_fault : pending
+        next ip = warm_reset ? BOOT : entering ? csr.mtvec : wb ? successor : ip
+        next instruction = warm_reset ? 0 : delivered ? (rsp_error ? 0 : rdata) : instruction
+        next result = warm_reset ? 0 : (data_wait & rsp_valid & !rsp_error & load) ? rdata : result
+
+        drive req_valid = fetching | accessing
+        drive fetch = fetching
+        drive addr = predict ? fallthrough : held ? offered.pc : fetching ? ip : accessing ? alu.y : 0
+        drive write_en = accessing & store
+        drive size_code = fetching ? 2 : accessing ? size : 0
+        drive strb = fetching ? 15 : accessing ? lane.byte_en : 0
+        drive wdata = (accessing & store) ? lane.wdata : 0
+        drive rsp_ready = fetch_wait | data_wait
+    }
+}

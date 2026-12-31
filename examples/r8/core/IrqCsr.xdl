@@ -1,0 +1,101 @@
+// Machine-mode CSRs. External reset and watchdog restart both restore the boot vector.
+module IrqCsr(
+    in clk: clock, in rst_n: reset, in warm_reset: bit @core,
+    in insn: uint[32] @core, in src: uint[32] @core, in commit: bit @core,
+    in exception: bit @core, in boundary: bit @core,
+    in msip: bit @core, in mtip: bit @core, in meip: bit @core,
+    in trap_pc: uint[32] @core, in trap_cause: uint[32] @core, in trap_value: uint[32] @core,
+    out legal: bit @core, out is_mret: bit @core, out old_value: uint[32] @core,
+    out mtvec: uint[32] @core, out mepc: uint[32] @core, out interrupt: bit @core
+) {
+    const BOOT = 2_147_483_648
+    const MPP_M = 6144
+    struct Sources { external: bit, timer: bit, software: bit }
+    struct Trap { pc: uint[32], cause: uint[32], value: uint[32] }
+
+    fn aligned(address: uint[32]) -> uint[32] {
+        return address & 4_294_967_292
+    }
+
+    // Only these three bits of mie are writable. mip is supplied by the device.
+    fn bits(irqs: Sources) -> uint[32] {
+        let sw: uint[32] = irqs.software ? 8 : 0
+        let tm: uint[32] = irqs.timer ? 128 : 0
+        let ext: uint[32] = irqs.external ? 2048 : 0
+        return sw | tm | ext
+    }
+
+    domain core = rising(clk) reset async_sync low(rst_n)
+    sync core {
+        reg global_ie: bit = 0
+        reg mpie: bit = 0
+        reg enables: Sources = Sources.zero
+        reg vector: uint[32] = BOOT
+        reg scratch: uint[32] = 0
+        reg saved: Trap = Trap.zero
+
+        let pending = Sources(external = meip, timer = mtip, software = msip)
+        let external = enables.external & meip
+        let software = enables.software & msip
+        let timer = enables.timer & mtip
+        let irq = boundary & global_ie & (external | software | timer)
+        let enter = exception | irq
+        let irq_cause: uint[32] = external ? BOOT + 11 : software ? BOOT + 3 : BOOT + 7
+
+        let index = slice(insn, 31, 20)
+        let status_sel = index == 768
+        let enable_sel = index == 772
+        let vector_sel = index == 773
+        let scratch_sel = index == 832
+        let epc_sel = index == 833
+        let cause_sel = index == 834
+        let tval_sel = index == 835
+        let pending_sel = index == 836
+        let machine = status_sel | vector_sel | scratch_sel | epc_sel | cause_sel |
+                      tval_sel | enable_sel | pending_sel
+        let op = slice(insn, 13, 12)
+        let csr = (slice(insn, 6, 0) == 115) & (op != 0)
+        let returning = insn == 807_403_635
+        let replace = op == 1
+        let source = slice(insn, 19, 15)
+        // The encoded register number, not its contents, controls write intent.
+        let write_intent = replace | (source != 0)
+        let valid = csr & (machine | ((index == 3860) & !write_intent))
+        let update = commit & !enter & valid & write_intent
+
+        let ie_mask: uint[32] = global_ie ? 8 : 0
+        let pie_mask: uint[32] = mpie ? 128 : 0
+        let status = MPP_M | ie_mask | pie_mask
+        let current = status_sel ? status : vector_sel ? vector :
+                      enable_sel ? bits(enables) : pending_sel ? bits(pending) :
+                      scratch_sel ? scratch : epc_sel ? saved.pc :
+                      cause_sel ? saved.cause : tval_sel ? saved.value : 0
+        let pad: uint[27] = 0
+        let operand = bit_at(insn, 14) ? cat(pad, source) : (source == 0) ? 0 : src
+        let data = replace ? operand : (op == 2) ? (current | operand) :
+                   (current & (operand ^ 4_294_967_295))
+
+        // Trap entry and MRET update the interrupt-enable stack atomically.
+        let mask = Sources(external = bit_at(data, 11), timer = bit_at(data, 7), software = bit_at(data, 3))
+        next global_ie = (warm_reset | enter) ? 0 : (commit & returning) ? mpie :
+                         (update & status_sel) ? bit_at(data, 3) : global_ie
+        next mpie = warm_reset ? 0 : enter ? global_ie : (commit & returning) ? 1 :
+                    (update & status_sel) ? bit_at(data, 7) : mpie
+        next enables = warm_reset ? Sources.zero : (update & enable_sel) ? mask : enables
+        next vector = warm_reset ? BOOT : (update & vector_sel) ? aligned(data) : vector
+        next scratch = warm_reset ? 0 : (update & scratch_sel) ? data : scratch
+        let entry = Trap(pc = aligned(trap_pc), cause = exception ? trap_cause : irq_cause,
+                         value = exception ? trap_value : 0)
+        let edited = Trap(pc = (update & epc_sel) ? aligned(data) : saved.pc,
+                          cause = (update & cause_sel) ? data : saved.cause,
+                          value = (update & tval_sel) ? data : saved.value)
+        next saved = warm_reset ? Trap.zero : enter ? entry : edited
+
+        drive legal = valid
+        drive is_mret = returning
+        drive old_value = valid ? current : 0
+        drive interrupt = irq
+        drive mtvec = vector
+        drive mepc = saved.pc
+    }
+}
