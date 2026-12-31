@@ -1,0 +1,17 @@
+{"inputs":{"clk":0,"rst_n":0,"load":1,"start":510,"base":4,"span":1,"valid":0,"available":0,"required":8,"channel_end":0,"group_end":0},"expect":{"fetch":0,"address":2048}}
+{"inputs":{"clk":1,"rst_n":1,"load":1,"start":510,"base":4,"span":1,"valid":0,"available":0,"required":8,"channel_end":0,"group_end":0},"expect":{"fetch":0,"address":2558}}
+{"inputs":{"clk":0,"rst_n":1,"load":0,"start":510,"base":4,"span":1,"valid":1,"available":8,"required":8,"channel_end":0,"group_end":0},"expect":{"fetch":0,"address":2558}}
+{"inputs":{"clk":1,"rst_n":1,"load":0,"start":510,"base":4,"span":1,"valid":1,"available":8,"required":8,"channel_end":0,"group_end":0},"expect":{"fetch":0,"address":2558}}
+{"inputs":{"clk":0,"rst_n":1,"load":0,"start":510,"base":4,"span":1,"valid":1,"available":0,"required":8,"channel_end":0,"group_end":0},"expect":{"fetch":1,"address":2558}}
+{"inputs":{"clk":1,"rst_n":1,"load":0,"start":510,"base":4,"span":1,"valid":1,"available":0,"required":8,"channel_end":0,"group_end":0},"expect":{"fetch":1,"address":2559}}
+{"inputs":{"clk":0,"rst_n":1,"load":0,"start":510,"base":4,"span":1,"valid":1,"available":0,"required":8,"channel_end":0,"group_end":0},"expect":{"fetch":1,"address":2559}}
+{"inputs":{"clk":1,"rst_n":1,"load":0,"start":510,"base":4,"span":1,"valid":1,"available":0,"required":8,"channel_end":0,"group_end":0},"expect":{"fetch":1,"address":2048}}
+{"inputs":{"clk":0,"rst_n":1,"load":0,"start":510,"base":4,"span":1,"valid":1,"available":0,"required":8,"channel_end":1,"group_end":0},"expect":{"fetch":1,"address":2048}}
+{"inputs":{"clk":1,"rst_n":1,"load":0,"start":510,"base":4,"span":1,"valid":1,"available":0,"required":8,"channel_end":1,"group_end":0},"expect":{"fetch":1,"address":2558}}
+{"inputs":{"clk":0,"rst_n":1,"load":0,"start":510,"base":4,"span":1,"valid":1,"available":0,"required":8,"channel_end":1,"group_end":1},"expect":{"fetch":1,"address":2558}}
+{"inputs":{"clk":1,"rst_n":1,"load":0,"start":510,"base":4,"span":1,"valid":1,"available":0,"required":8,"channel_end":1,"group_end":1},"expect":{"fetch":1,"address":2559}}
+{"inputs":{"clk":0,"rst_n":1,"load":0,"start":510,"base":4,"span":1,"valid":1,"available":0,"required":8,"channel_end":0,"group_end":0},"expect":{"fetch":1,"address":2559}}
+{"inputs":{"clk":1,"rst_n":1,"load":0,"start":510,"base":4,"span":1,"valid":1,"available":0,"required":8,"channel_end":0,"group_end":0},"expect":{"fetch":1,"address":2048}}
+{"inputs":{"clk":0,"rst_n":1,"load":0,"start":510,"base":4,"span":1,"valid":1,"available":0,"required":8,"channel_end":1,"group_end":0},"expect":{"fetch":1,"address":2048}}
+{"inputs":{"clk":1,"rst_n":1,"load":0,"start":510,"base":4,"span":1,"valid":1,"available":0,"required":8,"channel_end":1,"group_end":0},"expect":{"fetch":1,"address":2559}}
+{"inputs":{"clk":1,"rst_n":0,"load":0,"start":510,"base":4,"span":1,"valid":0,"available":0,"required":8,"channel_end":0,"group_end":0},"expect":{"fetch":0,"address":2048}}

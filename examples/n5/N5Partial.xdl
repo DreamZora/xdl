@@ -1,12 +1,14 @@
-// A row of eight 34-bit partial sums for each position in a stripe.
+// A stripe holds 16 rows. Each row stores eight signed partial sums together.
 module N5Partial(
     in clk: clock, in rst: bit, in ra: uint[4], in re: bit,
-    in wa: uint[4], in we: bit, in di: uint[272], out dout: uint[272]
+    in wa: uint[4], in we: bit,
+    in di: uint[$packed_width(Row)], out dout: uint[$packed_width(Row)]
 ) {
+    array Row[8]: sint[34]
     sync rising(clk) reset high(rst) {
-        ram words: uint[272] depth 16
+        ram words: Row depth 16
         port q = read_old(words, ra, re)
-        write words(wa, di, we)
-        drive dout = q
+        write words(wa, Row(di), we)
+        drive dout = pack(q)
     }
 }

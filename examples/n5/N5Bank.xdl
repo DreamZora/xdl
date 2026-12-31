@@ -1,12 +1,14 @@
-// Even or odd half of one 512-entry CBUF bank.
+// One even/odd half-bank: 256 packed 8-byte words. Byte 0 is in bits 7:0.
 module N5Bank(
     in clk: clock, in rst: bit, in ra: uint[8], in re: bit,
-    in wa: uint[8], in we: bit, in di: uint[64], out dout: uint[64]
+    in wa: uint[8], in we: bit,
+    in di: uint[$packed_width(Word)], out dout: uint[$packed_width(Word)]
 ) {
+    array Word[8]: uint[8]
     sync rising(clk) reset high(rst) {
-        ram words: uint[64] depth 256
+        ram words: Word depth 256
         port q = read_old(words, ra, re)
-        write words(wa, di, we)
-        drive dout = q
+        write words(wa, Word(di), we)
+        drive dout = pack(q)
     }
 }

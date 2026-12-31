@@ -13,13 +13,15 @@ module N5Cursor(
         reg cursor: uint[14] = 0
         reg saved: uint[14] = 0
         let take = valid & (available < required)
-        let zeros = slice(start & 0, 8, 0)
-        let prefix = cat(base, zeros)
-        let limit = cat(span, zeros)
+        // Each bank contributes 512 addresses to the weight partition.
+        let offset: uint[$uint_bits(512 - 1)] = 0
+        let prefix = cat(base, offset)
+        let limit = cat(span, offset)
         let increment = cursor +% 1
         let step_value = increment == limit ? 0 : increment
         let advance = take ? step_value : cursor
-        let target = load ? start : ((channel_end & !group_end) ? saved : advance)
+        let rewind = channel_end & !group_end
+        let target = load ? start : rewind ? saved : advance
         next saved = (load | (valid & group_end)) ? target : saved
         next cursor = (load | take | (valid & channel_end)) ? target : cursor
         drive address = prefix +% cursor
