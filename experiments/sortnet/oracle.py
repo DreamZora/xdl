@@ -4,33 +4,35 @@ from itertools import product
 from random import Random
 
 SOURCES = tuple(f"examples/sortnet/{name}.xdl" for name in ("Sort8", "Record", "Exchange"))
-CHILDREN = {f"lane{i}": "Record" for i in range(8)}
-CHILDREN.update({f"cmp{level}_{pair}": "Exchange" for level in range(1, 7) for pair in range(4)})
-GRAPH = {"Sort8": CHILDREN, "Record": {}, "Exchange": {}}
+RECORD, EXCHANGE = "Record$KEY$4$TAG$4", "Exchange$KEY$4$TAG$4"
+CHILDREN = {f"lane$gen${i}": RECORD for i in range(8)}
+CHILDREN.update({f"cmp$gen${level}${pair}": EXCHANGE for level in range(6) for pair in range(4)})
+GRAPH = {"Sort8": CHILDREN, RECORD: {}, EXCHANGE: {}}
 INPUTS = dict(rst=1, valid_in=1, size_in=4, keys_in=32, tags_in=32)
 OUTPUTS = dict(valid_out=1, size_out=4, keys_out=32, tags_out=32)
 SEED = 82731
 FAULTS = {
-    "reverse_ties": ("Record.xdl", "cat(rank, tag)", "cat(rank ^ 7, tag)",
+    "reverse_ties": ("Record.xdl", "rank = rank,", "rank = rank ^ 7,",
                      (4, "after", "tags_out", 0x01234567, 0x76543210)),
-    "pad_leak": ("Sort8.xdl", "pad = size_in <= 5", "pad = size_in < 5",
+    "pad_leak": ("Sort8.xdl", "pad = size_in <= i", "pad = size_in < i",
                  (5, "after", "keys_out", 0x000ffc31, 0x000fc310)),
 }
 
 
-def pack(items):
-    return sum(item << (4*i) for i, item in enumerate(items))
+def pack(items, width=4):
+    return sum(item << (width*i) for i, item in enumerate(items))
 
 
-def result(pins):
+def result(pins, key_bits=4, tag_bits=4):
     n = pins["size_in"]
     if not 0 <= n <= 8:
         raise ValueError("invalid length")
-    items = [((pins["keys_in"] >> (4*i)) & 15, (pins["tags_in"] >> (4*i)) & 15)
+    items = [((pins["keys_in"] >> (key_bits*i)) & ((1 << key_bits) - 1),
+              (pins["tags_in"] >> (tag_bits*i)) & ((1 << tag_bits) - 1))
              for i in range(n)]
     items.sort(key=lambda pair: pair[0])
-    return dict(valid_out=1, size_out=n, keys_out=pack(k for k, _ in items),
-                tags_out=pack(t for _, t in items))
+    return dict(valid_out=1, size_out=n, keys_out=pack((k for k, _ in items), key_bits),
+                tags_out=pack((t for _, t in items), tag_bits))
 
 
 def suite():

@@ -8,12 +8,9 @@ from pathlib import Path
 from ..baselines.runner import execute, interface
 from ..stage7d.measure import digest, version
 from . import oracle
-from .generate import TOP, render
 
 
 def run(compiler, quick, jobs):
-    if TOP.read_text() != render():
-        raise ValueError("stale Sort8.xdl, regenerate with python3 -m experiments.sortnet.generate")
     rows, details = oracle.suite()
     case = interface(oracle, rows)
     checksum = digest(compiler)

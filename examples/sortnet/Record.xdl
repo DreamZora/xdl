@@ -1,4 +1,8 @@
-// The sort key is {pad, key, input position}. Payload bits never break ties.
-module Record(in pad: bit, in key: uint[4], in rank: uint[3], in tag: uint[4], out item: uint[12]) {
-    drive item = cat(cat(pad, key), cat(rank, tag))
+// The input position breaks ties; padding always ranks above a real key.
+module Record[KEY: pos = 4, TAG: pos = 4](
+    in pad: bit, in key: uint[KEY], in rank: uint[3], in tag: uint[TAG],
+    out item: Entry
+) {
+    struct Entry { pad: bit, key: uint[KEY], rank: uint[3], tag: uint[TAG] }
+    drive item = Entry(pad = pad, key = key, rank = rank, tag = tag)
 }

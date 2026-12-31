@@ -1,0 +1,12 @@
+{"inputs":{"rst":1,"valid_in":0,"size_in":0,"keys_in":0,"tags_in":281474976710655},"expect":{"valid_out":0,"size_out":0,"keys_out":0,"tags_out":0}}
+{"inputs":{"rst":0,"valid_in":1,"size_in":8,"keys_in":16777215,"tags_in":70918361479},"expect":{"valid_out":0,"size_out":0,"keys_out":0,"tags_out":0}}
+{"inputs":{"rst":0,"valid_in":1,"size_in":5,"keys_in":30543,"tags_in":281473971913343},"expect":{"valid_out":0,"size_out":0,"keys_out":0,"tags_out":0}}
+{"inputs":{"rst":0,"valid_in":0,"size_in":1,"keys_in":1,"tags_in":281474976710595},"expect":{"valid_out":1,"size_out":8,"keys_out":16777215,"tags_out":70918361479}}
+{"inputs":{"rst":0,"valid_in":1,"size_in":0,"keys_in":0,"tags_in":281474976710655},"expect":{"valid_out":1,"size_out":5,"keys_out":32601,"tags_out":83624393}}
+{"inputs":{"rst":0,"valid_in":1,"size_in":8,"keys_in":15208769,"tags_in":35402308136903},"expect":{"valid_out":0,"size_out":0,"keys_out":0,"tags_out":0}}
+{"inputs":{"rst":0,"valid_in":1,"size_in":1,"keys_in":7,"tags_in":281474976710600},"expect":{"valid_out":1,"size_out":0,"keys_out":0,"tags_out":0}}
+{"inputs":{"rst":0,"valid_in":1,"size_in":3,"keys_in":92,"tags_in":281474976448643},"expect":{"valid_out":1,"size_out":8,"keys_out":16060928,"tags_out":35326074331199}}
+{"inputs":{"rst":1,"valid_in":1,"size_in":2,"keys_in":8,"tags_in":281474976706561},"expect":{"valid_out":0,"size_out":0,"keys_out":0,"tags_out":0}}
+{"inputs":{"rst":0,"valid_in":1,"size_in":2,"keys_in":10,"tags_in":281474976706687},"expect":{"valid_out":0,"size_out":0,"keys_out":0,"tags_out":0}}
+{"inputs":{"rst":0,"valid_in":0,"size_in":0,"keys_in":0,"tags_in":281474976710655},"expect":{"valid_out":0,"size_out":0,"keys_out":0,"tags_out":0}}
+{"inputs":{"rst":0,"valid_in":0,"size_in":0,"keys_in":0,"tags_in":281474976710655},"expect":{"valid_out":1,"size_out":2,"keys_out":17,"tags_out":4033}}

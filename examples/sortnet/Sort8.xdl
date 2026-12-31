@@ -1,138 +1,84 @@
-// Generated with python3 -m experiments.sortnet.generate
-module Sort8(
+// Stable bitonic sort. Lane 0 is in the low bits; every two layers share one cycle.
+module Sort8[KEY: pos = 4, TAG: pos = 4](
     in clk: clock, in rst: bit, in valid_in: bit, in size_in: uint[4],
-    in keys_in: uint[32], in tags_in: uint[32],
+    in keys_in: uint[8 * KEY], in tags_in: uint[8 * TAG],
     out valid_out: bit, out size_out: uint[4],
-    out keys_out: uint[32], out tags_out: uint[32]
+    out keys_out: uint[8 * KEY], out tags_out: uint[8 * TAG]
 ) {
+    const NET = [
+        {span=2, gap=1}, {span=4, gap=2},
+        {span=4, gap=1}, {span=8, gap=4},
+        {span=8, gap=2}, {span=8, gap=1}
+    ]
+    const STAGES = $len(NET) / 2
+    // Insert a zero at the pair's gap bit; adding gap gives the partner.
+    const fn first(pair: nat, gap: pos) -> nat {
+        return pair + $floor_div(pair, gap) * gap
+    }
+    const fn second(pair: nat, gap: pos) -> nat {
+        return first(pair, gap) + gap
+    }
+    // Alternate ascending/descending merges on consecutive spans.
+    const fn descending(pair: nat, span: pos) -> bool {
+        return $floor_div(2 * pair, span) != 2 * $floor_div(pair, span)
+    }
+
+    struct Entry { pad: bit, key: uint[KEY], rank: uint[3], tag: uint[TAG] }
+    array Keys[8]: uint[KEY]
+    array Tags[8]: uint[TAG]
+    array Cells[STAGES, 8]: Entry
+    struct Header { valid: bit, size: uint[4] }
+    array Pipeline[STAGES]: Header
+
     sync rising(clk) reset high(rst) {
-        reg valid1: bit = 0
-        reg size1: uint[4] = 0
-        reg s1_0: uint[12] = 0
-        reg s1_1: uint[12] = 0
-        reg s1_2: uint[12] = 0
-        reg s1_3: uint[12] = 0
-        reg s1_4: uint[12] = 0
-        reg s1_5: uint[12] = 0
-        reg s1_6: uint[12] = 0
-        reg s1_7: uint[12] = 0
-        reg valid2: bit = 0
-        reg size2: uint[4] = 0
-        reg s2_0: uint[12] = 0
-        reg s2_1: uint[12] = 0
-        reg s2_2: uint[12] = 0
-        reg s2_3: uint[12] = 0
-        reg s2_4: uint[12] = 0
-        reg s2_5: uint[12] = 0
-        reg s2_6: uint[12] = 0
-        reg s2_7: uint[12] = 0
-        reg valid3: bit = 0
-        reg size3: uint[4] = 0
-        reg s3_0: uint[12] = 0
-        reg s3_1: uint[12] = 0
-        reg s3_2: uint[12] = 0
-        reg s3_3: uint[12] = 0
-        reg s3_4: uint[12] = 0
-        reg s3_5: uint[12] = 0
-        reg s3_6: uint[12] = 0
-        reg s3_7: uint[12] = 0
+        reg saved: Cells = Cells.zero
+        reg headers: Pipeline = Pipeline.zero
+        let keys = Keys(keys_in)
+        let tags = Tags(tags_in)
+        for i in 8 {
+            inst lane[i] = Record[KEY = KEY, TAG = TAG](
+                pad = size_in <= i, key = keys[i], rank = i, tag = tags[i])
+            let row[0][i] = lane[i].item
+        }
+        for l in $len(NET) {
+            for p in 4 {
+                inst cmp[l][p] = Exchange[KEY = KEY, TAG = TAG](
+                    a = row[l][first(p, $at(NET.gap, l))],
+                    b = row[l][second(p, $at(NET.gap, l))])
+                if descending(p, $at(NET.span, l)) {
+                    let left[l][p] = cmp[l][p].hi
+                    let right[l][p] = cmp[l][p].lo
+                } else {
+                    let left[l][p] = cmp[l][p].lo
+                    let right[l][p] = cmp[l][p].hi
+                }
+                let sorted[l][first(p, $at(NET.gap, l))] = left[l][p]
+                let sorted[l][second(p, $at(NET.gap, l))] = right[l][p]
+            }
+            for i in 8 {
+                if l == 2 * $floor_div(l, 2) {
+                    let row[l + 1][i] = sorted[l][i]
+                } else {
+                    let store[$floor_div(l, 2)][i] = sorted[l][i]
+                    let row[l + 1][i] = saved[$floor_div(l, 2)][i]
+                }
+            }
+        }
+        next saved = array_collect(Cells, store)
+        let meta[0] = Header(valid = valid_in, size = size_in)
+        for i in STAGES - 1 { let meta[i + 1] = headers[i] }
+        next headers = array_collect(Pipeline, meta)
 
-        inst lane0 = Record(pad = size_in <= 0, key = slice(keys_in, 3, 0),
-                            rank = 0, tag = slice(tags_in, 3, 0))
-        inst lane1 = Record(pad = size_in <= 1, key = slice(keys_in, 7, 4),
-                            rank = 1, tag = slice(tags_in, 7, 4))
-        inst lane2 = Record(pad = size_in <= 2, key = slice(keys_in, 11, 8),
-                            rank = 2, tag = slice(tags_in, 11, 8))
-        inst lane3 = Record(pad = size_in <= 3, key = slice(keys_in, 15, 12),
-                            rank = 3, tag = slice(tags_in, 15, 12))
-        inst lane4 = Record(pad = size_in <= 4, key = slice(keys_in, 19, 16),
-                            rank = 4, tag = slice(tags_in, 19, 16))
-        inst lane5 = Record(pad = size_in <= 5, key = slice(keys_in, 23, 20),
-                            rank = 5, tag = slice(tags_in, 23, 20))
-        inst lane6 = Record(pad = size_in <= 6, key = slice(keys_in, 27, 24),
-                            rank = 6, tag = slice(tags_in, 27, 24))
-        inst lane7 = Record(pad = size_in <= 7, key = slice(keys_in, 31, 28),
-                            rank = 7, tag = slice(tags_in, 31, 28))
-
-        // Layer 1, merge width 2, distance 1
-        inst cmp1_0 = Exchange(a = lane0.item, b = lane1.item)
-        inst cmp1_1 = Exchange(a = lane2.item, b = lane3.item)
-        inst cmp1_2 = Exchange(a = lane4.item, b = lane5.item)
-        inst cmp1_3 = Exchange(a = lane6.item, b = lane7.item)
-
-        // Layer 2, merge width 4, distance 2
-        inst cmp2_0 = Exchange(a = cmp1_0.lo, b = cmp1_1.hi)
-        inst cmp2_1 = Exchange(a = cmp1_0.hi, b = cmp1_1.lo)
-        inst cmp2_2 = Exchange(a = cmp1_2.lo, b = cmp1_3.hi)
-        inst cmp2_3 = Exchange(a = cmp1_2.hi, b = cmp1_3.lo)
-
-        // Layer 3, merge width 4, distance 1
-        inst cmp3_0 = Exchange(a = s1_0, b = s1_1)
-        inst cmp3_1 = Exchange(a = s1_2, b = s1_3)
-        inst cmp3_2 = Exchange(a = s1_4, b = s1_5)
-        inst cmp3_3 = Exchange(a = s1_6, b = s1_7)
-
-        // Layer 4, merge width 8, distance 4
-        inst cmp4_0 = Exchange(a = cmp3_0.lo, b = cmp3_2.hi)
-        inst cmp4_1 = Exchange(a = cmp3_0.hi, b = cmp3_2.lo)
-        inst cmp4_2 = Exchange(a = cmp3_1.lo, b = cmp3_3.hi)
-        inst cmp4_3 = Exchange(a = cmp3_1.hi, b = cmp3_3.lo)
-
-        // Layer 5, merge width 8, distance 2
-        inst cmp5_0 = Exchange(a = s2_0, b = s2_2)
-        inst cmp5_1 = Exchange(a = s2_1, b = s2_3)
-        inst cmp5_2 = Exchange(a = s2_4, b = s2_6)
-        inst cmp5_3 = Exchange(a = s2_5, b = s2_7)
-
-        // Layer 6, merge width 8, distance 1
-        inst cmp6_0 = Exchange(a = cmp5_0.lo, b = cmp5_1.lo)
-        inst cmp6_1 = Exchange(a = cmp5_0.hi, b = cmp5_1.hi)
-        inst cmp6_2 = Exchange(a = cmp5_2.lo, b = cmp5_3.lo)
-        inst cmp6_3 = Exchange(a = cmp5_2.hi, b = cmp5_3.hi)
-
-        let out0 = (valid3 & (size3 > 0)) ? s3_0 : 0
-        let out1 = (valid3 & (size3 > 1)) ? s3_1 : 0
-        let out2 = (valid3 & (size3 > 2)) ? s3_2 : 0
-        let out3 = (valid3 & (size3 > 3)) ? s3_3 : 0
-        let out4 = (valid3 & (size3 > 4)) ? s3_4 : 0
-        let out5 = (valid3 & (size3 > 5)) ? s3_5 : 0
-        let out6 = (valid3 & (size3 > 6)) ? s3_6 : 0
-        let out7 = (valid3 & (size3 > 7)) ? s3_7 : 0
-
-        next valid1 = valid_in
-        next size1 = size_in
-        next s1_0 = cmp2_0.lo
-        next s1_1 = cmp2_1.lo
-        next s1_2 = cmp2_0.hi
-        next s1_3 = cmp2_1.hi
-        next s1_4 = cmp2_2.hi
-        next s1_5 = cmp2_3.hi
-        next s1_6 = cmp2_2.lo
-        next s1_7 = cmp2_3.lo
-        next valid2 = valid1
-        next size2 = size1
-        next s2_0 = cmp4_0.lo
-        next s2_1 = cmp4_1.lo
-        next s2_2 = cmp4_2.lo
-        next s2_3 = cmp4_3.lo
-        next s2_4 = cmp4_0.hi
-        next s2_5 = cmp4_1.hi
-        next s2_6 = cmp4_2.hi
-        next s2_7 = cmp4_3.hi
-        next valid3 = valid2
-        next size3 = size2
-        next s3_0 = cmp6_0.lo
-        next s3_1 = cmp6_0.hi
-        next s3_2 = cmp6_1.lo
-        next s3_3 = cmp6_1.hi
-        next s3_4 = cmp6_2.lo
-        next s3_5 = cmp6_2.hi
-        next s3_6 = cmp6_3.lo
-        next s3_7 = cmp6_3.hi
-
-        drive valid_out = valid3
-        drive size_out = valid3 ? size3 : 0
-        drive keys_out = cat(cat(cat(slice(out7, 10, 7), slice(out6, 10, 7)), cat(slice(out5, 10, 7), slice(out4, 10, 7))), cat(cat(slice(out3, 10, 7), slice(out2, 10, 7)), cat(slice(out1, 10, 7), slice(out0, 10, 7))))
-        drive tags_out = cat(cat(cat(slice(out7, 3, 0), slice(out6, 3, 0)), cat(slice(out5, 3, 0), slice(out4, 3, 0))), cat(cat(slice(out3, 3, 0), slice(out2, 3, 0)), cat(slice(out1, 3, 0), slice(out0, 3, 0))))
+        let output = headers[STAGES - 1]
+        let size = output.valid ? output.size : 0
+        for i in 8 {
+            let item[i] = size > i ? row[$len(NET)][i] : Entry.zero
+            let key[i] = item[i].key
+            let tag[i] = item[i].tag
+        }
+        drive valid_out = output.valid
+        drive size_out = size
+        drive keys_out = pack(array_collect(Keys, key))
+        drive tags_out = pack(array_collect(Tags, tag))
     }
 }

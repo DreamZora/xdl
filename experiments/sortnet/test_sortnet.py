@@ -9,7 +9,8 @@ import unittest
 from ..baselines.runner import interface
 from ..stage6a.oracle import vectors_text
 from . import oracle
-from .generate import TOP, render
+
+TOP = Path(__file__).resolve().parents[2] / oracle.SOURCES[0]
 
 
 def lanes(value):
@@ -17,11 +18,22 @@ def lanes(value):
 
 
 class SortNet(unittest.TestCase):
+    def test_published_packets(self):
+        for name, key, tag in (("short", 4, 4), ("asymmetric", 3, 6)):
+            rows = [json.loads(line) for line in TOP.with_name(f"{name}.jsonl").read_text().splitlines()]
+            self.assertEqual(rows[0]["inputs"]["rst"], 1)
+            for i, row in enumerate(rows):
+                expected = dict.fromkeys(oracle.OUTPUTS, 0)
+                if i >= 2 and not any(r["inputs"]["rst"] for r in rows[i-2:i+1]):
+                    packet = rows[i-2]["inputs"]
+                    if packet["valid_in"]:
+                        expected = oracle.result(packet, key, tag)
+                self.assertEqual(row["expect"], expected, (name, i + 1))
+
     def test_vectors_and_saved_inputs(self):
         rows, stats = oracle.suite()
         saved = json.loads(Path(__file__).with_name("results.json").read_text())
         vectors = vectors_text(interface(oracle, rows))
-        self.assertEqual(TOP.read_text(), render())
         self.assertEqual(stats, saved["details"])
         self.assertEqual(len(rows), saved["edges"])
         self.assertEqual(sha256(vectors.encode()).hexdigest(), saved["design"]["vectors_sha256"])

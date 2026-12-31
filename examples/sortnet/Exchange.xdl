@@ -1,5 +1,12 @@
-module Exchange(in a: uint[12], in b: uint[12], out lo: uint[12], out hi: uint[12]) {
-    let swap = slice(a, 11, 4) > slice(b, 11, 4)
+// Move the entire record, but exclude the low tag bits from the ordering.
+module Exchange[KEY: pos = 4, TAG: pos = 4](
+    in a: Entry, in b: Entry, out lo: Entry, out hi: Entry
+) {
+    struct Entry { pad: bit, key: uint[KEY], rank: uint[3], tag: uint[TAG] }
+    fn order(item: Entry) -> uint[1 + KEY + 3] {
+        return cat(item.pad, cat(item.key, item.rank))
+    }
+    let swap = order(a) > order(b)
     drive lo = swap ? b : a
     drive hi = swap ? a : b
 }
