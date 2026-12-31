@@ -1,20 +1,35 @@
 from unittest import TestCase
 
 from xdl_tools.project.manifest import digest
+from ..evidence import read_json, snapshot
+from ..ram_evidence import RAM_1_1_0, RAM_1_1_1, approved_package
 from ..stage66route import PACKAGE, SEEDS
-from . import ARCHIVE, HERE, read
+from . import ARCHIVE, read
+
+
+class CurrentPackage(TestCase):
+    def test_installed_files(self):
+        files = approved_package()["files"]
+        self.assertEqual(files, {name: digest(PACKAGE/name) for name in files})
 
 
 class Archive(TestCase):
     def test_package(self):
-        files = read(ARCHIVE)["package"]
-        self.assertEqual(len(files), 7)
-        self.assertEqual(files, {name: digest(PACKAGE/name) for name in files})
+        current = read(ARCHIVE)
+        self.assertEqual(current["package"], approved_package()["files"])
+        for revision in (RAM_1_1_0, RAM_1_1_1):
+            with self.subTest(revision=revision), snapshot(revision, PACKAGE) as root:
+                record = read_json(revision, "experiments/stage66/results.json")
+                files = record["package"]
+                self.assertEqual(len(files), 7)
+                self.assertEqual(files, {name: digest(root/PACKAGE/name) for name in files})
+                self.assertEqual(record["cases"], current["cases"])
+                self.assertEqual(record["rejected"], current["rejected"])
 
     def test_coverage(self):
         data = read(ARCHIVE)["cases"]
-        references = read(HERE.parent/"stage66paths/results.json")
-        physical = read(HERE.parent/"stage66route/results.json")
+        references = read_json(RAM_1_1_1, "experiments/stage66paths/results.json")
+        physical = read_json(RAM_1_1_1, "experiments/stage66route/results.json")
         self.assertEqual(len(data), 4)
         for seed in SEEDS:
             name = f"seed{seed}"

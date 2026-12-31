@@ -1,15 +1,17 @@
 """Recovered package pins and an event oracle independent of the device mapper."""
 from collections import Counter
 from hashlib import sha256
-import json
 from pathlib import Path
 import re
 
 from xdl_tools.coverage import require
+from ..evidence import read_json
+from ..ram_evidence import RAM_1_0_0
 from ..stage64ram import INPUTS, OUTPUTS, WARMUP, encode, vectors
 from ..stage66route import PCF, SEEDS
 
 HERE = Path(__file__).resolve().parent
+ARCHIVE_REVISION = "9acee362a4c34d7723d8a85b9f8365f05d5112f70197fcb301d8318eff19d9d1"
 PORTS = dict(RCLK=1, WCLK=1, RE=1, RCLKE=1, RADDR=11, WE=1, WCLKE=1,
              MASK=16, WADDR=11, WDATA=16, RDATA=16)
 
@@ -28,7 +30,7 @@ def socket():
 def stimulus():
     rows, counts = vectors()
     logical = sha256(encode(rows).encode()).hexdigest()
-    ref = json.loads((HERE.parent / "stage64ram/results.json").read_bytes())
+    ref = read_json(RAM_1_0_0, "experiments/stage64ram/results.json")
     require(logical == ref["logical"] and counts == ref["counts"] and len(rows) == 21248,
             "64e event contract changed")
     return rows, dict(logical=logical, counts=counts)

@@ -5,8 +5,9 @@ from hashlib import sha256
 import json
 import unittest
 
+from ..evidence import read_json
 from ..stage60ram import MODEL
-from . import HERE, PCF, SEEDS, expected, stimulus
+from . import ARCHIVE_REVISION, HERE, PCF, SEEDS, expected, stimulus
 from .decode import change_mode
 
 
@@ -16,7 +17,7 @@ class Archive(unittest.TestCase):
         cls.report = json.loads((HERE / "results.json").read_bytes())
 
     def test_three_images_match_routing_receipts(self):
-        routes = json.loads((PCF.parent / "results.json").read_bytes())["seeds"]
+        routes = read_json(ARCHIVE_REVISION, "experiments/stage66route/results.json")["seeds"]
         images = self.report["images"]
         self.assertEqual(self.report["tools"]["model"], MODEL)
         self.assertEqual(self.report["tools"]["pcf"], sha256(PCF.read_bytes()).hexdigest())

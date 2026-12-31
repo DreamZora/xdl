@@ -5,6 +5,8 @@ from pathlib import Path
 
 from xdl_tools.coverage import require
 from xdl_tools.project.manifest import digest
+from ..evidence import read_json
+from ..ram_evidence import RAM_1_1_1
 from ..stage66route.__main__ import portable
 
 HERE = Path(__file__).resolve().parent
@@ -42,13 +44,13 @@ def validate(out, seed, lock, *, tight=False):
     if tight:
         require(summary["per_clock"]["tx_clk"]["min_slack_ps"] == "-3414", "wrong violated path")
         return result
-    route = read(HERE.parent/"stage66route/results.json")
+    route = read_json(RAM_1_1_1, "experiments/stage66route/results.json")
     files = route["seeds"][f"seed{seed}"]["files"]
     for name, expected in files.items():
         file, _, tag = name.partition("@")
         require((portable(out/file) if tag else digest(out/file)) == expected, f"wrong layout {name}")
     require(portable(out/"mapped.json") == route["mapping"]["mapped.json@YOSYS"], "different RAM map")
-    reference = read(HERE.parent/"stage66paths/results.json")[str(seed)]
+    reference = read_json(RAM_1_1_1, "experiments/stage66paths/results.json")[str(seed)]
     sha = sha256(json.dumps(read(out/"paths.json"), sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     require(sha == reference["paths_sha256"] and report["checked"] == reference["matched"], "path mismatch")
     return result | dict(paths_sha256=sha, bitstream=files["design.asc"], sdf=files["design.sdf"])

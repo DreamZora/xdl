@@ -5,8 +5,10 @@ from pathlib import Path
 import shutil
 import subprocess
 
-from xdl_tools.coverage import require
+from xdl_tools.coverage import decode, require
 from xdl_tools.project.manifest import digest
+from ..evidence import read_bytes
+from ..ram_evidence import RAM_1_0_0
 from ..stage52mapping.__main__ import portable_digests
 from ..stage64ram.__main__ import BASE, CELLS, DESIGN, DUT, LIBS, TIMING, TOP, host, run
 
@@ -15,6 +17,10 @@ PCF = HERE / "design.pcf"
 PACKAGE = Path("extensions/ice40/ram")
 PERIODS = {"tx_clk": 10, "rx_clk": 20}
 SEEDS = (41, 42, 43)
+
+
+def mapping_reference():
+    return decode(read_bytes(RAM_1_0_0, BASE / "results.json"))["maps"]["rtlil"]["artifacts"]
 
 
 def sdc(periods):
@@ -47,8 +53,7 @@ def prepare(work, compiler):
             and mapped["matches"] == {"ram": {"history.0.0": dict(live_bits=16, pin="RDATA")}}
             and mapped["timing"] == "not_run", "wrong memory mapping")
     artifacts = portable_digests(target, mapped)
-    old = json.loads((BASE / "results.json").read_text())
-    require(artifacts == old["maps"]["rtlil"]["artifacts"]
+    require(artifacts == mapping_reference()
             and all(digest(target / name) == value for name, value in mapped["artifacts"].items()),
             "different 64e mapping inputs, IR or netlist")
     return artifacts

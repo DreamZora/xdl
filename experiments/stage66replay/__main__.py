@@ -8,8 +8,9 @@ from pathlib import Path
 import shutil
 
 from xdl_tools.coverage import require
+from ..evidence import read_bytes, read_json
 from ..stage33b.__main__ import digest, run
-from . import HERE, PCF, SEEDS, stimulus
+from . import ARCHIVE_REVISION, PCF, SEEDS, stimulus
 from .decode import audit_route, inject, replay
 
 
@@ -35,13 +36,13 @@ def main():
     model = Path(os.environ["XDL_ICE_ROOT"]) / "share/yosys/ice40/cells_sim.v"
     report = dict(reference=reference, tools=tools(model), images={})
     if args.compare or args.archive:
-        expected = json.loads((HERE / "results.json").read_bytes())
+        expected = read_json(ARCHIVE_REVISION, "experiments/stage66replay/results.json")
     for seed in SEEDS:
         name = f"seed{seed}"
         work = args.out / name
         work.mkdir()
         if args.archive:
-            raw = gzip.decompress((HERE / (name + ".bin.gz")).read_bytes())
+            raw = gzip.decompress(read_bytes(ARCHIVE_REVISION, f"experiments/stage66replay/{name}.bin.gz"))
             require(sha256(raw).hexdigest() == expected["images"][name]["nominal"]["files"]["chip.bin"],
                     f"different archived bitstream for {name}")
             (work / "chip.bin").write_bytes(raw)

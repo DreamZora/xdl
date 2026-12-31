@@ -5,7 +5,7 @@ import unittest
 
 from xdl_tools.coverage import decode
 from xdl_tools.project.manifest import digest
-from . import BASE, HERE, PCF, PERIODS, SEEDS, sdc
+from . import HERE, PCF, PERIODS, SEEDS, mapping_reference, sdc
 from .audit import CLOCK_NET, RESOURCES, critical, mismatches
 
 
@@ -14,8 +14,7 @@ class Archive(unittest.TestCase):
         self.result = decode((HERE / "results.json").read_bytes())
 
     def test_same_map_different_layouts(self):
-        baseline = decode((BASE / "results.json").read_bytes())
-        self.assertEqual(self.result["mapping"], baseline["maps"]["rtlil"]["artifacts"])
+        self.assertEqual(self.result["mapping"], mapping_reference())
         self.assertEqual(self.result["periods_ns"], PERIODS)
         self.assertEqual(self.result["resources"], RESOURCES)
         seeds = self.result["seeds"]
