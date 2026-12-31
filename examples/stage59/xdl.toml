@@ -1,0 +1,12 @@
+version = 1
+top = "Product"
+source = "Product.xdl"
+tests = { pipeline = "unsigned.jsonl" }
+
+[[config]]
+name = "unsigned"
+
+[[config]]
+name = "signed"
+params = { MODE = 2, STAGES = 3 }
+tests = { pipeline = "signed.jsonl" }

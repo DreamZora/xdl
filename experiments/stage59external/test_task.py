@@ -6,6 +6,7 @@ import unittest
 
 from xdl_tools.mapping.__main__ import check_synthesis
 from xdl_tools.extensions import resolve
+from ..stage59source.__main__ import SOURCE
 
 
 class Task(unittest.TestCase):
@@ -39,7 +40,7 @@ class Task(unittest.TestCase):
                          ["packages"]["ice40.product"]["files"])
         original = json.loads((here.parent / "stage59source/results.json").read_bytes())
         self.assertEqual(len(data["cases"]), 8)
-        for form, source in (("explicit", root / "examples/stage59/Product.xdl"),
+        for form, source in (("explicit", SOURCE),
                              ("packed", here.parent / "stage59packed/Product.xdl")):
             for case in original["cases"]:
                 mode, stages = case["mode"], case["stages"]

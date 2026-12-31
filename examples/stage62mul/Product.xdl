@@ -1,27 +1,26 @@
 // MODE 1 uses unsigned operands, MODE 2 uses two's complement.
 // A synchronous clear at the two ends must not flush in-flight products.
-module Product[MODE: pos = 1, STAGES: pos = 2](
+module Product[MODE: pos = 1, STAGES: pos = 2, W: pos = 8, const PRODUCT_BITS = 2 * W](
     in clk: clock @period(20ns), in rst: bit @pipe,
-    in a: uint[8] @pipe, in b: uint[8] @pipe, out result: uint[16] @pipe
-) where MODE <= 2 where STAGES >= 2 where STAGES <= 3 {
+    in a: uint[W] @pipe, in b: uint[W] @pipe, out result: uint[PRODUCT_BITS] @pipe
+) where MODE <= 2 {
     domain pipe = rising(clk) reset none
     sync pipe {
-        reg x: uint[8]
-        reg y: uint[8]
-        reg p: uint[16]
+        reg x: uint[W]
+        reg y: uint[W]
+        reg p: uint[PRODUCT_BITS]
 
         if MODE == 1 { let product = umul(x, y) }
         else { let product = smul(x, y) }
         for i in STAGES {
             if i == 0 { let feed[i] = product }
             else { let feed[i] = delay[i - 1].q }
-            inst delay[i] = Stage[W = 16](clk = clk, d = feed[i])
+            inst delay[i] = Stage[W = PRODUCT_BITS](clk = clk, d = feed[i])
         }
-        let delayed = delay[STAGES - 1].q
 
         next x = rst ? 0 : a
         next y = rst ? 0 : b
-        next p = rst ? 0 : delayed
+        next p = rst ? 0 : delay[STAGES - 1].q
         drive result = p
     }
 }

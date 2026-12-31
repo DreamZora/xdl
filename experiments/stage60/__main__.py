@@ -8,12 +8,12 @@ import sys
 
 from xdl_tools.coverage import require
 from xdl_tools.project.manifest import digest
-from ..stage59source.__main__ import MODEL, ROWS, events, vectors
+from ..stage59source.__main__ import MODEL, ROWS, SOURCE, events, vectors
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PACKAGE = ROOT / "extensions/ice40/product"
-SOURCES = {"explicit": ROOT / "examples/stage59/Product.xdl", "packed": HERE.parent / "stage59packed/Product.xdl"}
+SOURCES = {"explicit": SOURCE, "packed": HERE.parent / "stage59packed/Product.xdl"}
 
 
 def call(*args, status=0, error=None):

@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import shutil
 
+from experiments.legacy_release import ROOT as V1
 from xdl_tools.coverage import require
 from ..stage7d.measure import digest
 from ..stage53db.__main__ import FLAGS, MODEL
@@ -16,7 +17,7 @@ from ..stage59dsp.replay import BENCH, simulate, unpack, vectors
 from ..syntax.verify_rtl import run, ToolFailure
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parents[1] / "examples/stage59/Product.xdl"
+SOURCE = V1 / "examples/stage59/Product.xdl"
 ROWS = 65567
 
 

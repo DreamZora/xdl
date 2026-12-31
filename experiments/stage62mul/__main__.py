@@ -8,13 +8,14 @@ from pathlib import Path
 import re
 import shutil
 
+from experiments.legacy_release import ROOT as V1
 from xdl_tools.coverage import require
 from ..stage7d.measure import digest
 from ..stage59source.__main__ import BENCH, ROWS, SOURCE, check_rtl, events, interpret, vectors
 from ..syntax.verify_rtl import ToolFailure, check_language, run
 
 HERE = Path(__file__).resolve().parent
-GENERATED = HERE.parents[1] / "examples/stage62mul"
+GENERATED = V1 / "examples/stage62mul"
 FORMS = dict(explicit=(SOURCE,), packed=(HERE.parent / "stage59packed/Product.xdl",),
              generated=(GENERATED / "Product.xdl", GENERATED / "Stage.xdl"))
 CASES = [(form, mode, n) for form in FORMS for mode in (1, 2) for n in (2, 3)]

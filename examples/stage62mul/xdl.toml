@@ -1,0 +1,18 @@
+version = 1
+top = "Product"
+source = "Product.xdl"
+libs = ["Stage.xdl"]
+tests = { pipeline = "../stage59/unsigned.jsonl" }
+
+[[config]]
+name = "unsigned"
+
+[[config]]
+name = "signed"
+params = { MODE = 2, STAGES = 3 }
+tests = { pipeline = "../stage59/signed.jsonl" }
+
+[[config]]
+name = "wide"
+params = { MODE = 2, STAGES = 1, W = 9 }
+tests = { pipeline = "wide.jsonl" }

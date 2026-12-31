@@ -3,27 +3,27 @@
 module Product[MODE: pos = 1, STAGES: pos = 2](
     in clk: clock @period(20ns), in rst: bit @pipe,
     in a: uint[8] @pipe, in b: uint[8] @pipe, out result: uint[16] @pipe
-) where MODE <= 2 where STAGES >= 2 where STAGES <= 3 {
+) where MODE <= 2 {
+    array History[STAGES]: uint[16]
     domain pipe = rising(clk) reset none
     sync pipe {
         reg x: uint[8]
         reg y: uint[8]
-        reg first: uint[16]
-        reg second: uint[16]
-        reg third: uint[16]
+        reg history: History
         reg p: uint[16]
 
         if MODE == 1 { let product = umul(x, y) }
         else { let product = smul(x, y) }
-        if STAGES == 2 { let delayed = second }
-        else { let delayed = third }
+        // Only the ends clear. Each entry advances even on reset.
+        for i in STAGES {
+            if i == 0 { let word[i] = product }
+            else { let word[i] = history[i - 1] }
+        }
 
         next x = rst ? 0 : a
         next y = rst ? 0 : b
-        next first = product
-        next second = first
-        next third = second
-        next p = rst ? 0 : delayed
+        next history = array_collect(History, word)
+        next p = rst ? 0 : history[STAGES - 1]
         drive result = p
     }
 }

@@ -12,9 +12,9 @@ import subprocess
 from ..stage54bind import require, run
 from ..stage54bind.trials import digest
 from ..stage59dsp.replay import BENCH, MODEL, vectors
+from ..stage59source.__main__ import SOURCE
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parents[1] / "examples/stage59/Product.xdl"
 READ = {"v": "read_verilog", "sv": "read_verilog -sv", "rtlil": "read_rtlil"}
 
 
