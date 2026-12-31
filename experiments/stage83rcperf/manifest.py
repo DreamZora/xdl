@@ -8,31 +8,39 @@ import re
 import subprocess
 import tarfile
 
+from .. import evidence
 from ..stage74 import digest
 from ..stage74.report import require
 from ..stage77.__main__ import package
 from ..stage79d import collect as replay
 from ..stage82cpu.report import collect
-from ..stage82delivery import read, reference
-from ..stage82events import HERE as PROBE
+from ..stage82delivery import read
 from ..stage82events.__main__ import identity
 from ..stage82events.build import snapshot
-from . import HERE
+from . import ARCHIVE, historical
 
-ROOT = HERE.parent
-RC = read(ROOT/"stage77/rc1/unified.json")
+RC = historical("stage77/rc1/unified.json")
+
+
+def reference():
+    first = historical("stage79a/1.json.gz")
+    return {key: first[key] for key in ("cases", "binaries")}
 
 
 def check_history():
-    require([RC[k]["compiler"] for k in ("baseline", "package")] == reference()["binaries"],
+    original = reference()
+    require([RC[k]["compiler"] for k in ("baseline", "package")] == original["binaries"],
             "incorrect historical reference")
-    events = ROOT/"stage79d"
-    delivery = ROOT/"stage82cpu/shared"
-    require(replay(events) == read(events/"summary.json") and collect(delivery) == read(delivery/"summary.json"),
-            "historical replay failed")
-    return {k: digest(ROOT/k) for k in ("stage77/rc1/unified.json", "stage79d/summary.json",
-                                      "stage82cpu/shared/summary.json", "stage79c/samples.json.gz",
-                                      "stage79c/edge/results.json.gz")}
+    files = ("stage77/rc1/unified.json", "stage79c/samples.json.gz", "stage79c/edge/results.json.gz")
+    paths = [Path("experiments") / name for name in (*files, "stage79d", "stage82cpu/shared")]
+    with evidence.snapshot(ARCHIVE, *paths) as tree:
+        root = tree/"experiments"
+        events, delivery = root/"stage79d", root/"stage82cpu/shared"
+        require(replay(events) == read(events/"summary.json")
+                and collect(delivery, expected=original) == read(delivery/"summary.json"),
+                "historical replay failed")
+        controls = (*files, "stage79d/summary.json", "stage82cpu/shared/summary.json")
+        return {key: digest(root/key) for key in controls}
 
 
 def sources(commit):
@@ -42,7 +50,8 @@ def sources(commit):
         result = {m.name: hashlib.sha256(archive.extractfile(m).read()).hexdigest()
                   for m in archive.getmembers() if m.isfile()
                   and (m.name.endswith(".rs") or m.name in ("Cargo.lock", "Cargo.toml"))}
-    result["examples/stage82.rs"] = digest(PROBE/"stage82.rs")
+    probe = evidence.read_bytes(ARCHIVE, "experiments/stage82events/stage82.rs")
+    result["examples/stage82.rs"] = hashlib.sha256(probe).hexdigest()
     return result
 
 

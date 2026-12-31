@@ -3,8 +3,9 @@ import unittest
 
 from ..stage74 import digest
 from ..stage82cpu.report import collect
-from ..stage82delivery import read, reference
-from . import HERE
+from ..stage82delivery import read
+from . import HERE, historical
+from .manifest import reference
 from .report import bad_inputs, edge
 
 
@@ -19,7 +20,7 @@ class CandidateWindows(unittest.TestCase):
         actual = read(root/"manifest.json.gz")["packages"]
         self.assertEqual(actual, result["packages"])
         self.assertEqual([actual[k] for k in ("B", "replica")],
-                         [b["package"] for b in read(HERE.parent/"stage83build/rc2/results.json")["builds"]])
+                         [b["package"] for b in historical("stage83build/rc2/results.json")["builds"]])
         expected = dict(binaries=[actual[k]["compiler"] for k in "AB"], cases=reference()["cases"])
         edge(read(root/"edge.json.gz"), expected)
         self.assertEqual(collect(root, expected=expected), result["delivery"])

@@ -13,18 +13,19 @@ from ..stage82cpu.report import collect
 from ..stage82delivery import read
 from ..stage82events.inputs import prepare
 from ..stage82events.report import validate
-from .manifest import ROOT, verify
+from . import historical
+from .manifest import verify
 
 
 def edge(observed, expected):
-    ref = read(ROOT/"stage79c/edge/results.json.gz")
+    ref = historical("stage79c/edge/results.json.gz")
     ref["programs"] = expected["binaries"]
     require(observed == ref and not observed["failed"] and len(observed["cases"]) == 86,
             "different map diagnostics")
 
 
 def bad_inputs(observed):
-    prior = read(ROOT/"stage79c/samples.json.gz")
+    prior = historical("stage79c/samples.json.gz")
     require(observed.keys() == PHASES.keys(), "missing duplicate workload")
     for name, data in observed.items():
         require(data["input"] == prior["runs"][name]["duplicate"]["input"]
@@ -137,7 +138,7 @@ def audit(directory, revision):
     require(all(w["manifest"] == stamp for w in [*raw, rss]), "different manifest")
     require(raw[0]["first"] == raw[1]["first"] and raw[0]["preflight"] != raw[1]["preflight"],
             "window mismatch")
-    baseline = read(ROOT/"stage79d/events/1.json.gz")
+    baseline = historical("stage79d/events/1.json.gz")
     with TemporaryDirectory() as tmp:
         cases = prepare(Path(tmp))
     extra = [window(w, cases, baseline) for w in raw]

@@ -12,9 +12,8 @@ from ..stage79a import ORDERS, PHASES
 from ..stage79a.__main__ import measured
 from ..stage79c.memory import inspect
 from ..stage79events import edits, events
-from ..stage82delivery import read
 from ..stage82events.report import validate
-from .manifest import ROOT
+from . import historical
 
 
 def triplets(fn):
@@ -42,7 +41,7 @@ def probe(folder, exe, case, cpu, audit):
 
 
 def duplicate(data, bins, audit=None):
-    prior = read(ROOT/"stage79c/samples.json.gz")
+    prior = historical("stage79c/samples.json.gz")
     records = {}
     for name, (folder, args, _) in data.items():
         meta = prior["cases"][name]

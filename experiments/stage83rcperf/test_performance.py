@@ -4,24 +4,27 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from ..evidence import snapshot
 from ..stage79a.__main__ import measured
 from ..stage82cpu.report import collect
-from .manifest import ROOT, check_history, read, reference
+from ..stage82delivery import read
+from . import ARCHIVE, HERE, historical
+from .manifest import check_history, reference
 from .report import check_session, edge, judge, memory
 
 
 class Performance(unittest.TestCase):
     def test_frozen(self):
-        self.assertIn("stage79d/summary.json", check_history())
-        expected = reference()
-        folder = ROOT/"stage82cpu/shared"
-        self.assertEqual(read(folder/"summary.json"), collect(folder, expected=expected))
-        expected["binaries"].reverse()
-        with self.assertRaises(ValueError):
-            collect(folder, expected=expected)
+        manifest = read(HERE/"rc2/shared/manifest.json.gz")
+        self.assertEqual(manifest["history"], check_history())
+        with snapshot(ARCHIVE, "experiments/stage82cpu/shared") as tree:
+            expected = reference()
+            expected["binaries"].reverse()
+            with self.assertRaises(ValueError):
+                collect(tree/"experiments/stage82cpu/shared", expected=expected)
 
     def test_edge_reference(self):
-        record = read(ROOT/"stage79c/edge/results.json.gz")
+        record = historical("stage79c/edge/results.json.gz")
         expected = dict(binaries=record["programs"])
         edge(record, expected)
         record["cases"]["map/duplicate"]["result"][2] += " "
@@ -29,7 +32,7 @@ class Performance(unittest.TestCase):
             edge(record, expected)
 
     def test_session(self):
-        sample = read(ROOT/"stage79d/events/1.json.gz")["events"][0]["values"]["A"]["session"]
+        sample = historical("stage79d/events/1.json.gz")["events"][0]["values"]["A"]["session"]
         check_session(sample, sample)
         for k in ("initial_ns", "checked_ns", "reply", "checksum"):
             with self.subTest(field=k), self.assertRaises(ValueError):
