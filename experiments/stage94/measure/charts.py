@@ -251,27 +251,27 @@ def detection_chart(path, recorder, *, title, before, errors, replay, mismatch):
 if __name__ == "__main__":
     root = Path(sys.argv[1])
     edits, startup = warm(timings(root / "warm.csv"))
-    chart(root / "mac.svg", "9-bit MAC: median time to SV and to 256 checked steps (ms)",
+    chart(root / "xumi-mac.svg", "9-bit MAC: median time to SV and to 256 checked steps (ms)",
           "9-bit MAC", [("SV", "ms", 24, 3), ("SV + Icarus", "ms", 24, 3)],
           edits, separate_cli=True)
-    cold_chart(root / "cold.svg", timings(root / "edits.csv"))
-    chart(root / "workloads.svg", "Median time to verified output: 5-bit MAC and dual-clock recorder (ms)",
+    cold_chart(root / "xumi-cold.svg", timings(root / "edits.csv"))
+    chart(root / "xumi-workloads.svg", "Median time to verified output: 5-bit MAC and dual-clock recorder (ms)",
           "Replay", [("5-bit MAC", "ms", 60, 3), ("Dual clock", "ms", 60, 3)],
           workloads(timings(root / "warm.csv", "mac0"), root / "recorder.csv"), separate_cli=True)
-    chart(root / "session.svg", "First verified resident request (ms) and peak RSS during warm SV generation (MiB)",
+    chart(root / "xumi-session.svg", "First verified resident request (ms) and peak RSS during warm SV generation (MiB)",
           "9-bit MAC", [("First request", "ms", 600, 3), ("Peak RSS", "MiB", 200, 2)],
           startup, separate_cli=True)
-    chart(root / "arbiter.svg", "Five-way arbiter: logic cells and worst internal setup path (ns)",
+    chart(root / "xumi-arbiter.svg", "Five-way arbiter: logic cells and worst internal setup path (ns)",
           "HX8K", [("Area", "LC", 50, 0), ("Setup", "ns", 12, 3)],
           arbiters(root / "stream.json", root.parent / "stage-94" / "baseline.json"))
 
     recorder = json.loads((root / "dual-clock.json").read_text())
-    detection_chart(root / "language.svg", recorder, title="漏接 last：何时发现？",
+    detection_chart(root / "xumi-language.svg", recorder, title="漏接 last：何时发现？",
                     before="生成 RTL 前", errors="字段缺失 · 寄存器未赋值",
                     replay="仿真第 {step} 步", mismatch="last 应为 {expected}，实际为 {actual}")
-    detection_chart(root / "language.zh-TW.svg", recorder, title="漏接 last：何時發現？",
+    detection_chart(root / "xumi-language.zh-TW.svg", recorder, title="漏接 last：何時發現？",
                     before="產生 RTL 前", errors="缺少欄位 · 暫存器未賦值",
                     replay="模擬第 {step} 步", mismatch="last 應為 {expected}，實際為 {actual}")
-    detection_chart(root / "language.en.svg", recorder, title="When was the missing last field caught?",
+    detection_chart(root / "xumi-language.en.svg", recorder, title="When was the missing last field caught?",
                     before="Before RTL output", errors="Missing field · Unassigned register",
                     replay="Simulation step {step}", mismatch="last: expected {expected}, got {actual}")

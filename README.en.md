@@ -181,7 +181,7 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 ### When does a missing `last` field surface?
 
-![Before emitting RTL, Xumi reported a missing field and SpinalHDL an unassigned register. Chisel and Veryl emitted RTL; simulation first found last at 0 instead of 1 at step 45.](docs/measurements/hdl-2026-12-30/language.en.svg)
+![Before emitting RTL, Xumi reported a missing field and SpinalHDL an unassigned register. Chisel and Veryl emitted RTL; simulation first found last at 0 instead of 1 at step 45.](docs/measurements/hdl-2026-12-30/xumi-language.en.svg)
 
 We omitted the end-of-frame flag on input A of the [dual-clock recorder](experiments/stage136/README.md). To [inject the fault](experiments/stage136/faults.py#L82-L89) in both Scala designs, we first split their whole-record connections into field assignments.
 
@@ -189,27 +189,27 @@ We omitted the end-of-frame flag on input A of the [dual-clock recorder](experim
 
 Median of 101 changes to a [9-bit MAC](experiments/stage94/README.md). Left: SV generation. Right: generation, Icarus compilation and 256 test steps. Xumi V1 and JVM sessions stay open; each CLI run starts a new process.
 
-![Resident Xumi: 0.248 ms to SV, 8.966 ms to verified output. Resident SpinalHDL and Chisel: 14.394 and 21.410 ms total. Fresh Xumi and Veryl CLI: 10.354 and 15.732 ms total.](docs/measurements/hdl-2026-12-30/mac.svg)
+![Resident Xumi: 0.248 ms to SV, 8.966 ms to verified output. Resident SpinalHDL and Chisel: 14.394 and 21.410 ms total. Fresh Xumi and Veryl CLI: 10.354 and 15.732 ms total.](docs/measurements/hdl-2026-12-30/xumi-mac.svg)
 
 Total time for a [5-bit MAC](docs/measurements/hdl-2026-12-30/warm.csv) over 256 steps and a [dual-clock recorder](docs/measurements/hdl-2026-12-30/recorder.csv) over 3,120 steps after switching back to a 6-bit tag. Medians of 101 and 11 runs, respectively.
 
-![5-bit MAC / dual-clock recorder (ms): resident Xumi 8.628 / 25.249, SpinalHDL 13.645 / 44.058, Chisel 21.131 / 51.139, Xumi CLI 9.944 / 26.396, Veryl CLI 15.627 / 35.927.](docs/measurements/hdl-2026-12-30/workloads.svg)
+![5-bit MAC / dual-clock recorder (ms): resident Xumi 8.628 / 25.249, SpinalHDL 13.645 / 44.058, Chisel 21.131 / 51.139, Xumi CLI 9.944 / 26.396, Veryl CLI 15.627 / 35.927.](docs/measurements/hdl-2026-12-30/xumi-workloads.svg)
 
 ### Cold builds, first requests and peak memory
 
 [Cold starts](docs/measurements/hdl-2026-12-30/edits.csv): medians of seven runs on a log scale. Build, operand swap, port rename and repair include verification. Diagnostic stops at the first undefined-name error. Scala recompiles each time.
 
-![Cold runs (build / swap / rename / diagnostic / repair, ms): Xumi 10.869 / 10.587 / 10.807 / 3.526 / 10.916; Veryl 16.052 / 16.298 / 16.117 / 7.889 / 16.519; SpinalHDL 2439.354 / 2425.987 / 2554.429 / 1198.863 / 2488.262; Chisel 2529.648 / 2535.706 / 2547.176 / 1238.122 / 2552.429.](docs/measurements/hdl-2026-12-30/cold.svg)
+![Cold runs (build / swap / rename / diagnostic / repair, ms): Xumi 10.869 / 10.587 / 10.807 / 3.526 / 10.916; Veryl 16.052 / 16.298 / 16.117 / 7.889 / 16.519; SpinalHDL 2439.354 / 2425.987 / 2554.429 / 1198.863 / 2488.262; Chisel 2529.648 / 2535.706 / 2547.176 / 1238.122 / 2552.429.](docs/measurements/hdl-2026-12-30/xumi-cold.svg)
 
 [First request](docs/measurements/hdl-2026-12-30/warm.csv) includes verification, measured once per resident process. Fresh CLI runs have no resident request (—). Peak RSS covers SV generation during parameter changes.
 
-![First resident request (ms): Xumi 8.931, SpinalHDL 554.512, Chisel 476.660. Peak RSS (MiB): 8.14, 182.26 and 168.23 respectively; Xumi CLI 7.50, Veryl CLI 24.08.](docs/measurements/hdl-2026-12-30/session.svg)
+![First resident request (ms): Xumi 8.931, SpinalHDL 554.512, Chisel 476.660. Peak RSS (MiB): 8.14, 182.26 and 168.23 respectively; Xumi CLI 7.50, Veryl CLI 24.08.](docs/measurements/hdl-2026-12-30/xumi-session.svg)
 
 ### Five-way arbitration: area and timing
 
 The [Xumi library](experiments/hdl_stream/README.md) (std) used one fewer logic cell than the [handwritten design](experiments/stage94/xumi/arb.xum) (base). Comparing the worst of three routing seeds, SpinalHDL had the shortest same-clock setup path.
 
-![Five-way arbitration: Xumi library 33 LC and 10.539 ns, handwritten Xumi 34 LC and 11.869 ns, Chisel 38 LC and 8.859 ns, Veryl 43 LC and 11.680 ns, SpinalHDL 46 LC and 8.320 ns.](docs/measurements/hdl-2026-12-30/arbiter.svg)
+![Five-way arbitration: Xumi library 33 LC and 10.539 ns, handwritten Xumi 34 LC and 11.869 ns, Chisel 38 LC and 8.859 ns, Veryl 43 LC and 11.680 ns, SpinalHDL 46 LC and 8.320 ns.](docs/measurements/hdl-2026-12-30/xumi-arbiter.svg)
 
 [Full report and raw data · 2026-12-30](docs/hdl-comparison-2026-12-30.md) · pre-rename 1.0.1 dev (`abe0b15f`) · Chisel 7.17.0 · SpinalHDL 1.15.1 · Veryl 0.23.0
 

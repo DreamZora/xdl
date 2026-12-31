@@ -181,7 +181,7 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 ### 漏接 `last`，何時能發現？
 
-![Xumi 和 SpinalHDL 在產生 RTL 前分別回報缺少欄位、暫存器未賦值；Chisel 和 Veryl 產生了 RTL，模擬第 45 步才發現 last 應為 1、實際為 0。](docs/measurements/hdl-2026-12-30/language.zh-TW.svg)
+![Xumi 和 SpinalHDL 在產生 RTL 前分別回報缺少欄位、暫存器未賦值；Chisel 和 Veryl 產生了 RTL，模擬第 45 步才發現 last 應為 1、實際為 0。](docs/measurements/hdl-2026-12-30/xumi-language.zh-TW.svg)
 
 在[雙時脈記錄器](experiments/stage136/README.md)中刻意漏接 A 路的訊框結束旗標。兩份 Scala 實作原本整組連接，[注入錯誤時](experiments/stage136/faults.py#L82-L89)先改為逐欄賦值。
 
@@ -189,27 +189,27 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 [9 位元乘加器](experiments/stage94/README.md)變更參數 101 次，取中位數。左欄為產生 SV 的時間，右欄包含產生 SV、Icarus 編譯與 256 步驗證。Xumi V1 與 JVM 常駐，CLI 每次重啟。
 
-![Xumi 常駐產生 SV 需 0.248 ms，完成驗證共 8.966 ms。常駐 SpinalHDL、Chisel 需 14.394、21.410 ms；重啟 CLI 時 Xumi、Veryl 需 10.354、15.732 ms。](docs/measurements/hdl-2026-12-30/mac.svg)
+![Xumi 常駐產生 SV 需 0.248 ms，完成驗證共 8.966 ms。常駐 SpinalHDL、Chisel 需 14.394、21.410 ms；重啟 CLI 時 Xumi、Veryl 需 10.354、15.732 ms。](docs/measurements/hdl-2026-12-30/xumi-mac.svg)
 
 [5 位元乘加器](docs/measurements/hdl-2026-12-30/warm.csv)驗證 256 步，[雙時脈記錄器](docs/measurements/hdl-2026-12-30/recorder.csv)改回 6 位元標籤後驗證 3,120 步。兩欄分別取 101 次、11 次中位數，均為總耗時。
 
-![5 位元乘加器 / 雙時脈記錄器（ms）：Xumi 常駐 8.628 / 25.249，SpinalHDL 13.645 / 44.058，Chisel 21.131 / 51.139，Xumi CLI 9.944 / 26.396，Veryl CLI 15.627 / 35.927。](docs/measurements/hdl-2026-12-30/workloads.svg)
+![5 位元乘加器 / 雙時脈記錄器（ms）：Xumi 常駐 8.628 / 25.249，SpinalHDL 13.645 / 44.058，Chisel 21.131 / 51.139，Xumi CLI 9.944 / 26.396，Veryl CLI 15.627 / 35.927。](docs/measurements/hdl-2026-12-30/xumi-workloads.svg)
 
 ### 冷啟動、常駐程序首次請求與記憶體峰值
 
 [冷啟動](docs/measurements/hdl-2026-12-30/edits.csv)取 7 輪中位數，橫軸為對數刻度。建置、交換乘數、連接埠改名與修正均計時至驗證通過；診斷只計時至首次回報未定義變數。Scala 每輪重新編譯。
 
-![冷啟動（ms），依圖中順序： Xumi 10.869 / 10.587 / 10.807 / 3.526 / 10.916；Veryl 16.052 / 16.298 / 16.117 / 7.889 / 16.519；SpinalHDL 2439.354 / 2425.987 / 2554.429 / 1198.863 / 2488.262；Chisel 2529.648 / 2535.706 / 2547.176 / 1238.122 / 2552.429。](docs/measurements/hdl-2026-12-30/cold.svg)
+![冷啟動（ms），依圖中順序： Xumi 10.869 / 10.587 / 10.807 / 3.526 / 10.916；Veryl 16.052 / 16.298 / 16.117 / 7.889 / 16.519；SpinalHDL 2439.354 / 2425.987 / 2554.429 / 1198.863 / 2488.262；Chisel 2529.648 / 2535.706 / 2547.176 / 1238.122 / 2552.429。](docs/measurements/hdl-2026-12-30/xumi-cold.svg)
 
 [常駐程序首次請求](docs/measurements/hdl-2026-12-30/warm.csv)計時至驗證通過，只測一次。CLI 每次重啟，不適用（—）。右欄是變更參數產生 SV 時的記憶體峰值。
 
-![常駐程序首次請求（ms）：Xumi 8.931，SpinalHDL 554.512，Chisel 476.660。峰值 RSS（MiB）依序為 8.14、182.26、168.23；Xumi CLI 7.50，Veryl CLI 24.08。](docs/measurements/hdl-2026-12-30/session.svg)
+![常駐程序首次請求（ms）：Xumi 8.931，SpinalHDL 554.512，Chisel 476.660。峰值 RSS（MiB）依序為 8.14、182.26、168.23；Xumi CLI 7.50，Veryl CLI 24.08。](docs/measurements/hdl-2026-12-30/xumi-session.svg)
 
 ### 五路仲裁：面積與時序
 
 [Xumi 標準函式庫版](experiments/hdl_stream/README.md)（std）比[手寫版](experiments/stage94/xumi/arb.xum)（base）少用 1 個邏輯單元。比較三個繞線種子的最差值，SpinalHDL 的同時脈域建立路徑最短。
 
-![五路仲裁：Xumi 標準函式庫版 33 LC、10.539 ns，手寫版 34 LC、11.869 ns；Chisel 38 LC、8.859 ns；Veryl 43 LC、11.680 ns；SpinalHDL 46 LC、8.320 ns。](docs/measurements/hdl-2026-12-30/arbiter.svg)
+![五路仲裁：Xumi 標準函式庫版 33 LC、10.539 ns，手寫版 34 LC、11.869 ns；Chisel 38 LC、8.859 ns；Veryl 43 LC、11.680 ns；SpinalHDL 46 LC、8.320 ns。](docs/measurements/hdl-2026-12-30/xumi-arbiter.svg)
 
 [完整報告與原始資料 · 2026-12-30](docs/hdl-comparison-2026-12-30.md) · 更名前的 1.0.1 開發版 (`abe0b15f`) · Chisel 7.17.0 · SpinalHDL 1.15.1 · Veryl 0.23.0
 

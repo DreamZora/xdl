@@ -181,7 +181,7 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 ### 漏接 `last`，什么时候能发现？
 
-![Xumi 和 SpinalHDL 在生成 RTL 前分别报字段缺失、寄存器未赋值；Chisel 和 Veryl 生成了 RTL，仿真第 45 步才发现 last 应为 1、实际为 0。](docs/measurements/hdl-2026-12-30/language.svg)
+![Xumi 和 SpinalHDL 在生成 RTL 前分别报字段缺失、寄存器未赋值；Chisel 和 Veryl 生成了 RTL，仿真第 45 步才发现 last 应为 1、实际为 0。](docs/measurements/hdl-2026-12-30/xumi-language.svg)
 
 在[双时钟记录器](experiments/stage136/README.md)中故意漏接 A 路的帧尾标志。两份 Scala 实现原本整组连接，[注错时](experiments/stage136/faults.py#L82-L89)先拆成逐字段赋值。
 
@@ -189,27 +189,27 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 [9 位乘加器](experiments/stage94/README.md)，101 次改参的中位数。左列是生成 SV 的时间，右列包含生成、Icarus 编译和 256 步验证。Xumi V1 和 JVM 常驻，CLI 每次重启。
 
-![Xumi 常驻生成 SV 用 0.248 ms，验完共 8.966 ms。常驻 SpinalHDL、Chisel 验完为 14.394、21.410 ms；重启 CLI 时 Xumi、Veryl 为 10.354、15.732 ms。](docs/measurements/hdl-2026-12-30/mac.svg)
+![Xumi 常驻生成 SV 用 0.248 ms，验完共 8.966 ms。常驻 SpinalHDL、Chisel 验完为 14.394、21.410 ms；重启 CLI 时 Xumi、Veryl 为 10.354、15.732 ms。](docs/measurements/hdl-2026-12-30/xumi-mac.svg)
 
 [5 位乘加器](docs/measurements/hdl-2026-12-30/warm.csv)验 256 步，[双时钟记录器](docs/measurements/hdl-2026-12-30/recorder.csv)改回 6 位标签后验 3,120 步。两列分别取 101 次、11 次中位数，均为总耗时。
 
-![5 位乘加 / 双钟记录器（ms）：Xumi 常驻 8.628 / 25.249，SpinalHDL 13.645 / 44.058，Chisel 21.131 / 51.139，Xumi CLI 9.944 / 26.396，Veryl CLI 15.627 / 35.927。](docs/measurements/hdl-2026-12-30/workloads.svg)
+![5 位乘加 / 双钟记录器（ms）：Xumi 常驻 8.628 / 25.249，SpinalHDL 13.645 / 44.058，Chisel 21.131 / 51.139，Xumi CLI 9.944 / 26.396，Veryl CLI 15.627 / 35.927。](docs/measurements/hdl-2026-12-30/xumi-workloads.svg)
 
 ### 冷启动、常驻首次请求与峰值内存
 
 [冷启动](docs/measurements/hdl-2026-12-30/edits.csv)取 7 轮中位数，横轴为对数刻度。构建、交换乘数、端口改名和修复均计到验证通过；诊断只计到首次报出未定义变量。Scala 每轮重新编译。
 
-![冷启动（ms），依图中行序： Xumi 10.869 / 10.587 / 10.807 / 3.526 / 10.916；Veryl 16.052 / 16.298 / 16.117 / 7.889 / 16.519；SpinalHDL 2439.354 / 2425.987 / 2554.429 / 1198.863 / 2488.262；Chisel 2529.648 / 2535.706 / 2547.176 / 1238.122 / 2552.429。](docs/measurements/hdl-2026-12-30/cold.svg)
+![冷启动（ms），依图中行序： Xumi 10.869 / 10.587 / 10.807 / 3.526 / 10.916；Veryl 16.052 / 16.298 / 16.117 / 7.889 / 16.519；SpinalHDL 2439.354 / 2425.987 / 2554.429 / 1198.863 / 2488.262；Chisel 2529.648 / 2535.706 / 2547.176 / 1238.122 / 2552.429。](docs/measurements/hdl-2026-12-30/xumi-cold.svg)
 
 [常驻首次请求](docs/measurements/hdl-2026-12-30/warm.csv)计到验证通过，只测一次。CLI 每次重启，不适用（—）。右列为改参生成 SV 时的峰值内存。
 
-![常驻首次请求（ms）：Xumi 8.931，SpinalHDL 554.512，Chisel 476.660。峰值 RSS（MiB）依次为 8.14、182.26、168.23；Xumi CLI 7.50，Veryl CLI 24.08。](docs/measurements/hdl-2026-12-30/session.svg)
+![常驻首次请求（ms）：Xumi 8.931，SpinalHDL 554.512，Chisel 476.660。峰值 RSS（MiB）依次为 8.14、182.26、168.23；Xumi CLI 7.50，Veryl CLI 24.08。](docs/measurements/hdl-2026-12-30/xumi-session.svg)
 
 ### 五路仲裁：面积与时序
 
 [Xumi 标准库版](experiments/hdl_stream/README.md)（std）比[手写版](experiments/stage94/xumi/arb.xum)（base）少用 1 个逻辑单元。按三个布线种子的最差值比较，SpinalHDL 的同域建立路径最短。
 
-![五路仲裁：Xumi 标准库版 33 LC、10.539 ns，手写版 34 LC、11.869 ns；Chisel 38 LC、8.859 ns；Veryl 43 LC、11.680 ns；SpinalHDL 46 LC、8.320 ns。](docs/measurements/hdl-2026-12-30/arbiter.svg)
+![五路仲裁：Xumi 标准库版 33 LC、10.539 ns，手写版 34 LC、11.869 ns；Chisel 38 LC、8.859 ns；Veryl 43 LC、11.680 ns；SpinalHDL 46 LC、8.320 ns。](docs/measurements/hdl-2026-12-30/xumi-arbiter.svg)
 
 [完整报告与原始数据 · 2026-12-30](docs/hdl-comparison-2026-12-30.md) · 更名前的 1.0.1 开发版 (`abe0b15f`) · Chisel 7.17.0 · SpinalHDL 1.15.1 · Veryl 0.23.0
 
