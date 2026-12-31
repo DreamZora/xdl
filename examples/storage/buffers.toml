@@ -1,0 +1,25 @@
+version = 1
+top = "Ram"
+source = "ram.xdl"
+tests = { masked = "ram.jsonl" }
+
+[[config]]
+name = "ram"
+
+[[config]]
+name = "fifo"
+top = "Fifo"
+source = "fifo.xdl"
+tests = { wrap = "fifo.jsonl" }
+
+[[config]]
+name = "async_fifo"
+top = "AsyncFifo"
+source = "async_fifo.xdl"
+tests = { crossing = "async_fifo.jsonl" }
+
+[[config]]
+name = "event"
+top = "EventBridge"
+source = "event.xdl"
+tests = { acknowledge = "event.jsonl" }

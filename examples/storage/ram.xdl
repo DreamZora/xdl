@@ -1,7 +1,7 @@
 module Ram[W: pos = 8, D: pos = 5](
     in clk: clock, in rst: bit,
-    in re: bit, in raddr: uint[bits(D - 1)],
-    in we: bit, in waddr: uint[bits(D - 1)],
+    in re: bit, in raddr: uint[$uint_bits(D - 1)],
+    in we: bit, in waddr: uint[$uint_bits(D - 1)],
     in wdata: uint[W], in mask: uint[W],
     out q: uint[W]
 ) {

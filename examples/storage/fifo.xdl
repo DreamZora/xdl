@@ -2,16 +2,19 @@ module Fifo[W: pos = 8, D: pos = 3](
     in clk: clock, in rst: bit,
     in valid_in: bit, in data_in: uint[W], in ready_out: bit,
     out ready_in: bit, out valid_out: bit, out data_out: uint[W],
-    out used: uint[bits(D)]
+    out used: uint[$uint_bits(D)]
 ) {
+    const PTR_BITS = $uint_bits(D - 1)
+
     sync rising(clk) reset high(rst) {
-        reg count: uint[bits(D)] = 0
-        reg head: uint[bits(D - 1)] = 0
-        reg tail: uint[bits(D - 1)] = 0
+        reg count: uint[$uint_bits(D)] = 0
+        reg head: uint[PTR_BITS] = 0
+        reg tail: uint[PTR_BITS] = 0
         ram cells: uint[W] depth D
 
         port front = read_now(cells, head)
         let valid = count != 0
+        // A full queue can replace the old front on the same edge.
         let ready = (count != D) | ready_out
         let push = valid_in & ready
         let pop = valid & ready_out
