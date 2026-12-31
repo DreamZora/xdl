@@ -14,23 +14,18 @@ module ConvDma(
     out arsize: uint[3], out arburst: uint[2], in arready: bit,
     in rvalid: bit, in rid: bit, in rdata: uint[32], in rresp: uint[2], in rlast: bit, out rready: bit
 ) {
-    const IDLE = 0
-    const ADDRESS = 1
-    const READ = 2
-    const START = 3
-    const COMPUTE = 4
-    const WRITE = 5
-    const RESPONSE = 6
-    const SUCCESS = 7
-    const FAILED = 8
-    const IMAGE = 0
-    const WEIGHT = 1
-    const SUMS = 2
-    const VALUES = 3
+    const RAM_BASE = 2_147_500_032
+    const STRIDE = 2048
+    const IMAGE_BYTES = 7 * 9 * 3
+    const FILTER_BYTES = 5 * 3 * 3 * 3
+    const RESULTS = 5 * 7 * 5
+
+    enum Phase { Idle, Address, Read, Start, Compute, Write, Response, Success, Failed }
+    enum Segment { Image, Weight, Sums, Values }
 
     sync rising(clk) reset high(rst) {
-        reg phase: uint[4] = IDLE
-        reg segment: uint[2] = IMAGE
+        reg phase: Phase = Phase.Idle
+        reg segment: Segment = Segment.Image
         reg home: uint[32] = 0
         reg cursor: uint[32] = 0
         reg remaining: uint[32] = 0
@@ -41,63 +36,70 @@ module ConvDma(
         reg data_sent: bit = 0
         reg index: uint[8] = 0
         reg lane: uint[2] = 0
-        reg pack: uint[24] = 0
+        reg buffered: uint[24] = 0
 
-        let idle = phase == IDLE
-        let outcome = (phase == SUCCESS) | (phase == FAILED)
+        let idle = phase == Phase.Idle
+        let outcome = (phase == Phase.Success) | (phase == Phase.Failed)
         let launch = idle & start
-        let legal = (base == 2147500032) | (base == 2147502080)
+        let legal = (base == RAM_BASE) | (base == RAM_BASE + STRIDE)
         // Single external span. Mirroring the address into the other 2 KiB
         // slot gives the same length bound and never generates a bus request.
-        inst plan = DmaPlan(src = cursor, dst = cursor ^ 2048, length = remaining)
+        inst plan = DmaPlan(src = cursor, dst = cursor ^ STRIDE, length = remaining)
         let at_end = beat == plan.beats_m1
         let last_chunk = remaining == plan.count
-        let encoded = cat(slice(cursor, 5, 0) & 0, plan.beats_m1)
-        let reading = phase == READ
+        let padding: uint[6] = 0
+        let encoded = cat(padding, plan.beats_m1)
+        let asking = phase == Phase.Address
+        let reading = phase == Phase.Read
         let take_r = reading & rvalid
         let bad = rid | (rresp != 0) | (rlast != at_end)
         let reject = poisoned | bad
         let complete_r = take_r & at_end
-        let next_span = complete_r & !reject & last_chunk & (segment == IMAGE)
-        let start_layer = phase == START
+        let next_span = complete_r & !reject & last_chunk & (segment == Segment.Image)
+        let start_layer = phase == Phase.Start
         let load = take_r & !reject
         inst engine = ConvEngine(clk = clk, rst = rst, clear = start_layer,
                                  load = load, offset = offset, data_in = rdata, index = index)
-        let publish = (phase == COMPUTE) & engine.finished
+        let publish = (phase == Phase.Compute) & engine.finished
 
         // AW runs independently of the W packer. The final byte is element 174.
-        let words = segment == SUMS
-        let sending = phase == WRITE
+        let words = segment == Segment.Sums
+        let sending = phase == Phase.Write
         let offer_aw = sending & !address_sent
         let active_w = sending & !data_sent
-        let tail = index == 174
+        let tail = index == RESULTS - 1
         let offer_w = active_w & (words | (lane == 3) | tail)
         let take_w = offer_w & wready
         let collect = active_w & !offer_w
-        let packed_tail = cat(cat(engine.value & 0, engine.value), slice(pack, 23, 8))
-        let payload = words ? engine.sum : tail ? packed_tail : cat(engine.value, pack)
+        let empty_byte: uint[8] = 0
+        let packed_tail = cat(cat(empty_byte, engine.value), slice(buffered, 23, 8))
+        let payload = words ? engine.sum : tail ? packed_tail : cat(engine.value, buffered)
         let sent = sending & (address_sent | awready) & (data_sent | (take_w & at_end))
-        let waiting = phase == RESPONSE
+        let waiting = phase == Phase.Response
         let response = waiting & bvalid
         let failed = bid | (bresp != 0)
         let convert = response & !failed & last_chunk & words
         let advance = (complete_r & !reject) | (response & !failed)
         let next_block = advance & !last_chunk
 
-        next phase = idle ? (start ? (legal ? ADDRESS : FAILED) : IDLE) :
-                     outcome ? (ack ? IDLE : phase) :
-                     phase == ADDRESS ? (arready ? READ : ADDRESS) :
-                     reading ? (complete_r ? (reject ? FAILED :
-                                last_chunk & (segment == WEIGHT) ? START : ADDRESS) : READ) :
-                     start_layer ? COMPUTE :
-                     phase == COMPUTE ? (publish ? WRITE : COMPUTE) :
-                     sending ? (sent ? RESPONSE : WRITE) :
-                     response ? (failed ? FAILED : (last_chunk & !words) ? SUCCESS : WRITE) : phase
+        let end_read = last_chunk & (segment == Segment.Weight)
+        let end_write = last_chunk & !words
+        next phase = launch ? (legal ? Phase.Address : Phase.Failed) :
+                     outcome & ack ? Phase.Idle :
+                     asking & arready ? Phase.Read :
+                     complete_r ? (reject ? Phase.Failed : end_read ? Phase.Start : Phase.Address) :
+                     start_layer ? Phase.Compute :
+                     publish ? Phase.Write :
+                     sent ? Phase.Response :
+                     response ? (failed ? Phase.Failed : end_write ? Phase.Success : Phase.Write) :
+                     phase
         next home = launch ? base : home
-        next segment = launch ? IMAGE : next_span ? WEIGHT : publish ? SUMS : convert ? VALUES : segment
+        next segment = launch ? Segment.Image : next_span ? Segment.Weight :
+                       publish ? Segment.Sums : convert ? Segment.Values : segment
         next cursor = launch ? base +% 64 : next_span ? home +% 256 : publish ? home +% 512 :
                       convert ? home +% 1280 : next_block ? cursor +% plan.count : cursor
-        next remaining = launch ? 189 : next_span ? 135 : publish ? 700 : convert ? 175 :
+        next remaining = launch ? IMAGE_BYTES : next_span ? FILTER_BYTES :
+                         publish ? RESULTS * 4 : convert ? RESULTS :
                          next_block ? remaining -% plan.count : remaining
         next offset = launch ? 256 : next_span ? 512 : take_r ? offset +% 4 : offset
         next poisoned = launch ? 0 : poisoned | (take_r & bad)
@@ -106,11 +108,11 @@ module ConvDma(
         next data_sent = sending & (data_sent | (take_w & at_end))
         next index = publish | convert ? 0 : (take_w | collect) ? index +% 1 : index
         next lane = publish | take_w ? 0 : collect ? lane +% 1 : lane
-        next pack = collect ? cat(engine.value, slice(pack, 23, 8)) : pack
+        next buffered = collect ? cat(engine.value, slice(buffered, 23, 8)) : buffered
 
         drive busy = !idle & !outcome
-        drive done = phase == SUCCESS
-        drive error = phase == FAILED
+        drive done = phase == Phase.Success
+        drive error = phase == Phase.Failed
         drive irq = outcome
         drive clear = start_layer
         drive beat_valid = engine.beat_valid
@@ -121,12 +123,12 @@ module ConvDma(
         drive store_index = engine.store_index
         drive store_sum = engine.store_sum
         drive store_value = engine.store_value
-        drive arvalid = phase == ADDRESS
+        drive arvalid = asking
         drive arid = 0
-        drive araddr = phase == ADDRESS ? cursor : 0
-        drive arlen = phase == ADDRESS ? encoded : 0
-        drive arsize = phase == ADDRESS ? 2 : 0
-        drive arburst = phase == ADDRESS ? 1 : 0
+        drive araddr = asking ? cursor : 0
+        drive arlen = asking ? encoded : 0
+        drive arsize = asking ? 2 : 0
+        drive arburst = asking ? 1 : 0
         drive rready = reading
         drive awvalid = offer_aw
         drive awid = 0

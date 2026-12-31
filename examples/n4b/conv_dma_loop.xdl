@@ -1,0 +1,63 @@
+// Register-controlled convolution. The DMA owns the shared page in this example.
+// After completion, hold rst and scan high to inspect any of the 1024 words.
+module conv_dma_loop(
+    in clk: clock, in rst: bit,
+    in awvalid: bit, in awaddr: uint[32], out awready: bit,
+    in wvalid: bit, in wdata: uint[32], in wstrb: uint[4], out wready: bit,
+    out bvalid: bit, in bready: bit, out bresp: uint[2],
+    in arvalid: bit, in araddr: uint[32], out arready: bit,
+    out rvalid: bit, in rready: bit, out rdata: uint[32], out rresp: uint[2],
+    out busy: bit, out done: bit, out error: bit, out irq: bit,
+    in scan: bit, in scan_addr: uint[10], out probe: uint[32],
+    out rd_fire: bit, out wr_fire: bit, out address: uint[32],
+    out data: uint[32], out mask: uint[4]
+) {
+    sync rising(clk) reset high(rst) {
+        inst ctrl = ConvControl(
+            clk = clk, rst = rst,
+            awvalid = awvalid, awaddr = awaddr, awprot = 0,
+            wvalid = wvalid, wdata = wdata, wstrb = wstrb, bready = bready,
+            arvalid = arvalid, araddr = araddr, arprot = 0, rready = rready,
+            busy = dma.busy, done = dma.done, error = dma.error
+        )
+        inst dma = ConvDma(
+            clk = clk, rst = rst, start = ctrl.start, ack = ctrl.ack, base = ctrl.base,
+            awready = page.d_awready, wready = page.d_wready,
+            bvalid = page.d_bvalid, bid = page.d_bid, bresp = page.d_bresp,
+            arready = page.d_arready, rvalid = page.d_rvalid, rid = page.d_rid,
+            rdata = page.d_rdata, rresp = page.d_rresp, rlast = page.d_rlast
+        )
+        inst page = SharedRam[D = 1024](
+            clk = clk, rst = rst, scan = scan, scan_addr = scan_addr, inject = 0,
+            c_awvalid = 0, c_awaddr = 0, c_awprot = 0,
+            c_wvalid = 0, c_wdata = 0, c_wstrb = 0, c_bready = 0,
+            c_arvalid = 0, c_araddr = 0, c_arprot = 0, c_rready = 0,
+            d_awvalid = dma.awvalid, d_awid = dma.awid, d_awaddr = dma.awaddr,
+            d_awlen = dma.awlen, d_awsize = dma.awsize, d_awburst = dma.awburst,
+            d_wvalid = dma.wvalid, d_wdata = dma.wdata, d_wstrb = dma.wstrb,
+            d_wlast = dma.wlast, d_bready = dma.bready,
+            d_arvalid = dma.arvalid, d_arid = dma.arid, d_araddr = dma.araddr,
+            d_arlen = dma.arlen, d_arsize = dma.arsize, d_arburst = dma.arburst,
+            d_rready = dma.rready
+        )
+
+        drive awready = ctrl.awready
+        drive wready = ctrl.wready
+        drive bvalid = ctrl.bvalid
+        drive bresp = ctrl.bresp
+        drive arready = ctrl.arready
+        drive rvalid = ctrl.rvalid
+        drive rdata = ctrl.rdata
+        drive rresp = ctrl.rresp
+        drive busy = dma.busy
+        drive done = dma.done
+        drive error = dma.error
+        drive irq = dma.irq
+        drive probe = page.probe
+        drive rd_fire = page.rd_fire
+        drive wr_fire = page.wr_fire
+        drive address = page.grant_addr
+        drive data = page.wr_fire ? page.wr_data : page.rd_data
+        drive mask = page.wr_strb
+    }
+}

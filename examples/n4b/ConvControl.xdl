@@ -10,8 +10,11 @@ module ConvControl(
     in busy: bit, in done: bit, in error: bit
 ) {
     const COMMAND = 8192
-    const BASE = 8196
+    const BASE = COMMAND + 4
     const SLVERR = 2
+
+    enum Pulse { Idle, Launch, Confirm }
+    struct Status { error: bit, done: bit, busy: bit }
 
     sync rising(clk) reset high(rst) {
         reg have_aw: bit = 0
@@ -26,8 +29,7 @@ module ConvControl(
         reg reply: uint[32] = 0
 
         reg address: uint[32] = 0
-        reg launch: bit = 0
-        reg confirm: bit = 0
+        reg pulse: Pulse = Pulse.Idle
 
         // The second handshake commits the pair, including on simultaneous AW/W.
         let aw_open = !have_aw & !pending_b
@@ -47,7 +49,9 @@ module ConvControl(
         // A concurrent read sees the old configuration and the current status.
         let take_ar = !pending_r & arvalid
         let readable = (araddr == BASE) | (araddr == COMMAND)
-        let status = cat(slice(address, 28, 0) & 0, cat(error, cat(done, busy)))
+        let padding: uint[29] = 0
+        let flags = Status(error = error, done = done, busy = busy)
+        let status = cat(padding, pack(flags))
         let value = (araddr == BASE) ? address : (araddr == COMMAND) ? status : 0
 
         next have_aw = (have_aw | take_aw) & !pair
@@ -62,8 +66,8 @@ module ConvControl(
         next reply = take_ar ? value : reply
 
         next address = (commit & configure) ? word : address
-        next launch = commit & begin_task
-        next confirm = commit & clear
+        next pulse = !commit ? Pulse.Idle : begin_task ? Pulse.Launch :
+                     clear ? Pulse.Confirm : Pulse.Idle
 
         drive awready = aw_open
         drive wready = w_open
@@ -73,8 +77,8 @@ module ConvControl(
         drive rvalid = pending_r
         drive rdata = pending_r ? reply : 0
         drive rresp = (pending_r & failed_r) ? SLVERR : 0
-        drive start = launch
-        drive ack = confirm
+        drive start = pulse == Pulse.Launch
+        drive ack = pulse == Pulse.Confirm
         drive base = address
     }
 }

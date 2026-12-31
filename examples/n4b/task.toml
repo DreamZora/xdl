@@ -1,0 +1,47 @@
+# Run the first 2 KiB slot. Each phase sets every non-clock input.
+seed = 1
+
+[[phase]]
+cycles = 1
+drive = { rst=1, awvalid=0, awaddr=0, wvalid=0, wdata=0, wstrb=0, bready=1, arvalid=0, araddr=0, rready=1, scan=0, scan_addr=0 }
+
+# Configure the page and read it back.
+[[phase]]
+cycles = 1
+drive = { rst=0, awvalid=1, awaddr=0x2004, wvalid=1, wdata=0x80004000, wstrb=15, bready=1, arvalid=0, araddr=0, rready=1, scan=0, scan_addr=0 }
+
+[[phase]]
+cycles = 1
+drive = { rst=0, awvalid=0, awaddr=0, wvalid=0, wdata=0, wstrb=0, bready=1, arvalid=1, araddr=0x2004, rready=1, scan=0, scan_addr=0 }
+
+# Start and wait for the DMA to publish both output spans.
+[[phase]]
+cycles = 1
+drive = { rst=0, awvalid=1, awaddr=0x2000, wvalid=1, wdata=1, wstrb=15, bready=1, arvalid=0, araddr=0, rready=1, scan=0, scan_addr=0 }
+
+[[phase]]
+cycles = 3200
+drive = { rst=0, awvalid=0, awaddr=0, wvalid=0, wdata=0, wstrb=0, bready=1, arvalid=0, araddr=0, rready=1, scan=0, scan_addr=0 }
+
+[[score]]
+name = "base"
+accept = { "in.awvalid"=1, "in.awaddr"=0x2004, "before.awready"=1, "in.wvalid"=1, "before.wready"=1 }
+deliver = { "in.arvalid"=1, "in.araddr"=0x2004, "before.arready"=1, "after.rvalid"=1 }
+expected = ["in.wdata"]
+actual = ["after.rdata"]
+
+# Independent reference words: first and last signed sums, then packed INT8.
+# The last beat contains only three bytes. Keep byte 3 untouched.
+[[cross]]
+name = "writes"
+when = { "before.wr_fire"=1 }
+axes = ["before.address", "before.data", "before.mask"]
+bins = [
+    [0x80004200, 0xffff77bf, 15], [0x800044b8, 0xfffff3cb, 15],
+    [0x80004500, 0xe21f5a80, 15], [0x800045ac, 0x00dbf90e, 7]
+]
+
+[[cross]]
+name = "completion"
+axes = ["before.busy", "after.done", "after.error", "after.irq"]
+bins = [[1, 1, 0, 1]]
