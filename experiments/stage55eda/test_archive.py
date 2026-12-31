@@ -6,6 +6,7 @@ import tomllib
 import unittest
 
 from . import HERE, fixtures, xc7
+from ..example_history import ROOT
 from ..stage54bind.trials import digest
 
 
@@ -18,7 +19,8 @@ class Evidence(unittest.TestCase):
     def test_inputs_and_execution(self):
         self.assertRegex(self.report["tools"]["compiler"], r"^[a-f0-9]{64}$")
         with tempfile.TemporaryDirectory() as temp:
-            paths = fixtures(Path(temp), Path("cells_sim.v"), Path("cells_sim.v"))
+            paths = fixtures(Path(temp), Path("cells_sim.v"), Path("cells_sim.v"),
+                             loom_package=ROOT / "examples/stage54local/loom")
             self.assertEqual(paths.keys(), self.cases.keys())
             for name, case in paths.items():
                 with self.subTest(case=name):

@@ -2,7 +2,8 @@
 import json
 import unittest
 
-from .__main__ import ANSWERS, HERE, PACKAGE, inputs, package_files
+from .__main__ import ANSWERS, HERE, inputs, package_files
+from ..example_history import ROOT
 
 
 class LocalResults(unittest.TestCase):
@@ -11,7 +12,7 @@ class LocalResults(unittest.TestCase):
         cls.record = json.loads((HERE / "results.json").read_text())
 
     def test_physical_and_logical_coverage(self):
-        self.assertEqual(self.record["package_sha256"], package_files(PACKAGE))
+        self.assertEqual(self.record["package_sha256"], package_files(ROOT / "examples/stage54local/loom"))
         self.assertEqual(self.record["Lanes"], self.record["Alternate"])
         lane = self.record["Lanes"]
         self.assertEqual(lane["simulation"], dict(checked=512, engine="interpreter",

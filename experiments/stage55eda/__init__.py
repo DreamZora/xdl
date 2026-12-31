@@ -38,10 +38,10 @@ class Case:
                          for i, value in enumerate(expected, 1)]
 
 
-def fixtures(work, ice, xilinx):
+def fixtures(work, ice, xilinx, *, loom_package=loom.PACKAGE):
     direct = copytree(bank.ICE, work / "direct enable")
     edit(direct / "package.toml", "enable | rst", "enable")
-    crossed = copytree(loom.PACKAGE, work / "data swap")
+    crossed = copytree(loom_package, work / "data swap")
     for a, b in (("P =", "TEMP ="), ("Q =", "P ="), ("TEMP =", "Q =")):
         edit(crossed / "package.toml", a, b)
     double = work / "paired swap"
@@ -54,7 +54,7 @@ def fixtures(work, ice, xilinx):
     return {
         "local": Case(reg, shared, "lab", (bank.LOCAL / "LabReg.v", bank.LOCAL / "LabGate.v")),
         "ice": Case(reg, shared, "ice40", (ice,)),
-        "loom": Case(weave, (loom.PACKAGE,), "loom4", (loom.PACKAGE / "LaneSwitch.v",)),
+        "loom": Case(weave, (loom_package,), "loom4", (loom_package / "LaneSwitch.v",)),
         "xc7": Case(select, (ROOT / xc7.PACKAGE,), "xc7", (xilinx,)),
         "direct": Case(reg, (bank.LOCAL, direct), "ice40", (ice,), "direct"),
         "crossed": Case(weave, (crossed,), "loom4", (crossed / "LaneSwitch.v",), "crossed"),

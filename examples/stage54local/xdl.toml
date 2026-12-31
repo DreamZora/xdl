@@ -1,0 +1,5 @@
+version = 1
+top = "Braid"
+source = "Braid.xdl"
+extensions = ["loom"]
+tests = { interleave = "pairs.jsonl" }
