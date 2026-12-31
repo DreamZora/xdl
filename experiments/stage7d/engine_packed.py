@@ -170,7 +170,7 @@ def measure(path, probe, rounds, short_only=False, extended=False):
     path.with_suffix(".json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n")
 
 
-def validate(path):
+def validate(path, *, source=Path):
     meta = json.loads(path.with_suffix(".json").read_text(), object_pairs_hook=unique_fields)
     if not isinstance(meta, dict):
         raise ValueError("missing packed measurement metadata")
@@ -188,7 +188,7 @@ def validate(path):
                    for k in ("processor", "kernel", "python", "time", "llvm"))
             or any(not isinstance(meta.get(k), str) or not re.fullmatch("[a-f0-9]{64}", meta[k])
                    for k in ("probe", "time_sha256"))
-            or meta.get("csv_sha256") != digest(path) or meta.get("sources") != sources(cases)):
+            or meta.get("csv_sha256") != digest(path) or meta.get("sources") != sources(cases, source=source)):
         raise ValueError("inconsistent rounds, builds, source inventory or digest")
     refs = {case.name: [] for case in cases}
     groups, nodes = {}, {}

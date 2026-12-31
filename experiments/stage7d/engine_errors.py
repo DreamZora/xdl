@@ -11,6 +11,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+from ..legacy_release import source as original
 from ..orc.measure import encoded
 from ..stage6a.oracle import _unique_object
 from .cases import SUITES, vectors, workloads
@@ -227,7 +228,9 @@ def report(hashes, tools=None):
     sources, faults, rejected = {}, {}, {}
     for suite, frozen in SUITES.items():
         for case in workloads(suite):
-            files = {str(p.relative_to(Path.cwd())): p.read_text() for p in case.sources}
+            # The recorded driver spans refer to the original source layout.
+            paths = (path.relative_to(Path.cwd()) for path in case.sources)
+            files = {str(path): original(path).read_text() for path in paths}
             sources.update(files)
             record = mismatch_case(case, files, tools and tools["compiler"])
             faults[case.name] = record | dict(frozen_sha256=frozen[case.name][1])

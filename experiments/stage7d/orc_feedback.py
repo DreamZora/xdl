@@ -134,12 +134,12 @@ def read_case(reader, index, name, ref, rounds):
     return groups
 
 
-def summary(path):
+def summary(path, *, source=Path):
     meta = json.loads(path.with_suffix(".json").read_text(), object_pairs_hook=unique_fields)
     cases = workloads() + workloads("extended")
     rounds = meta.get("rounds")
     if (type(rounds) is not int or rounds < ROUNDS or rounds % len(ORDERS)
-            or meta.get("batch") != BATCH or meta.get("sources") != sources(cases)
+            or meta.get("batch") != BATCH or meta.get("sources") != sources(cases, source=source)
             or meta.get("csv_sha256") != digest(path)
             or meta.get("compiler") == meta.get("standalone")
             or any(not re.fullmatch("[a-f0-9]{64}", meta.get(k, ""))

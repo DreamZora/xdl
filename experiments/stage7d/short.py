@@ -82,14 +82,14 @@ def measure(path, builds, rounds):
     path.with_suffix(".json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n")
 
 
-def validate(path):
+def validate(path, *, source=Path):
     meta = json.loads(path.with_suffix(".json").read_text())
     rounds = meta["rounds"]
     cases = workloads() + workloads("extended")
     if (type(rounds) is not int or rounds < ROUNDS or rounds % 2
             or any(not re.fullmatch("[0-9a-f]{64}", meta[b]) for b in BUILDS)
             or not meta["cpus"] or len(meta["versions"]) != 2 or meta["csv_sha256"] != digest(path)
-            or meta["sources"] != sources(cases)
+            or meta["sources"] != sources(cases, source=source)
             or meta["cases"] != {c.name: reference(c) for c in cases}):
         raise ValueError("incomplete rounds, invalid build, changed references or CSV")
     with path.open() as f:
@@ -107,8 +107,8 @@ def validate(path):
     return timings
 
 
-def summary(path):
-    timings = validate(path)
+def summary(path, *, source=Path):
+    timings = validate(path, source=source)
     table(["负载", "旧版 P50 / P95 µs", "新版 P50 / P95 µs", "旧版波动带", "P95 变化", "超限"])
     for case, (old, new) in timings.items():
         a, b = percentiles(old)

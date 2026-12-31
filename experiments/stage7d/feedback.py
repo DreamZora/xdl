@@ -71,11 +71,11 @@ def validate_trial(row, rtl):
         raise ValueError("invalid build, execution, verification or memory accounting")
 
 
-def summary(path):
+def summary(path, *, source=Path):
     meta = json.loads(path.with_suffix(".json").read_text())
     rounds = meta["rounds"]
     if (rounds < 12 or rounds % 4 or meta["batch_size"] != 256
-            or meta["sources"] != sources(workloads() + workloads("extended"))
+            or meta["sources"] != sources(workloads() + workloads("extended"), source=source)
             or meta["csv_sha256"] != digest(path)):
         raise ValueError("incomplete or changed feedback comparison")
     data = read(path, ("case", "mode"), product(CASES, MODES), rounds, CASES)

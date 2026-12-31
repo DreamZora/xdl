@@ -19,6 +19,7 @@ from ..orc.measure import encoded
 from ..stage7c.oracle import EXAMPLES
 from .cases import Case, vectors, workloads
 from .measure import compare, digest
+from .sampling import sources
 
 TIMES = ("first_ns", "next_ns", "cold_fault_ns", "warm_fault_ns")
 BUILDS = ("baseline", "candidate")
@@ -109,15 +110,14 @@ def exchange(cmd, rows, fault, timeout=5):
                 p.kill()
 
 
-def inputs(tests):
+def inputs(tests, *, source=Path):
     cases = {}
     for t in tests:
         marker = t.failure[-1][1].decode().removeprefix(str(t.case.sources[0].parent) + "/")
         cases[t.case.name] = dict(params=t.case.params, samples=len(t.normal), fault=marker.strip(),
                                   fault_sample=len(t.failure),
                                   checked_sha256=sha256(b"".join(r for r, _ in t.normal)).hexdigest())
-    sources = {str(p.relative_to(Path.cwd())): digest(p) for t in tests for p in t.case.sources}
-    return dict(cases=cases, sources=sources)
+    return dict(cases=cases, sources=sources((t.case for t in tests), source=source))
 
 
 def metadata(builds, tests, rounds):
@@ -139,13 +139,13 @@ def schedule(tests, rounds):
                 yield test, [test.case.name, str(r+1), order[0], name]
 
 
-def summarize(path):
+def summarize(path, *, source=Path):
     tests = streams()
     meta = json.loads(path.with_suffix(".json").read_text())
     rounds = meta["rounds"]
     if (not isinstance(rounds, int) or rounds < ROUNDS or meta["csv_sha256"] != digest(path)
             or any(not re.fullmatch("[0-9a-f]{64}", meta[name]) for name in BUILDS)
-            or any(meta[key] != expected for key, expected in inputs(tests).items())):
+            or any(meta[key] != expected for key, expected in inputs(tests, source=source).items())):
         raise ValueError("incomplete rounds or changed interactive inputs, binaries or CSV")
     rows = {(t.case.name, name): [] for t in tests for name in BUILDS}
     with path.open() as f:

@@ -144,7 +144,7 @@ def read_case(reader, index, name, hashes, rounds, short):
     return result
 
 
-def validate(path):
+def validate(path, *, source=Path):
     meta = json.loads(path.with_suffix(".json").read_text(), object_pairs_hook=unique_fields)
     cases = workloads() + workloads("extended")
     rounds, short = meta["rounds"], meta["short"]
@@ -155,7 +155,7 @@ def validate(path):
             or any(not re.fullmatch("[0-9a-f]{64}", meta[k])
                    for k in ("compiler", "standalone", "time_sha256"))
             or not all(meta[k] for k in ("cpus", "processor", "python", "kernel", "version", "time"))
-            or meta["sources"] != sources(cases) or meta["batch"] != BATCH
+            or meta["sources"] != sources(cases, source=source) or meta["batch"] != BATCH
             or meta["csv_sha256"] != digest(path)):
         raise ValueError("invalid environment, trials or archive digest")
     groups = {}

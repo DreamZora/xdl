@@ -11,6 +11,8 @@
 
 ## 重放方法
 
+复核 7d.2–7d.4 的历史归档需要本地 Git 保留 [1.0.0 的示例快照](../legacy_release.py)。`summary_*` 和首错回放按当时的电路、驱动位置和实例名检查。单独采样与 `--summary` 仍读取当前工程；重做历史测量请在相应修订下运行。
+
 在仓库根执行。需要 Rust、Python、Linux、GNU time、taskset、C/C++、Make、Icarus（含 VPI 头文件）与 Verilator（支持定时和 DPI-C）。CPU 编号按本机可用范围调整。另建一份插桩二进制，默认版测吞吐。请使用空输出目录。
 
 ```sh
@@ -85,9 +87,6 @@ python3 -m experiments.stage6b.check_extra --compiler "$new" --batch-size 7
 ```sh
 saved=docs/measurements/stage-7d2a
 python3 -m experiments.stage7d.summary_2a "$saved"
-python3 -m experiments.stage7d.interactive --summary "$saved/interactive.csv"
-python3 -m experiments.stage7d.interactive --summary "$saved/interactive-repeat.csv"
-python3 -m experiments.stage7d.transport --summary "$saved/transport.csv"
 ```
 
 ## 7d.2b 采样与分配
@@ -140,7 +139,7 @@ python3 -m experiments.stage7d.summary_2a "$out"
 
 ```sh
 saved=docs/measurements/stage-7d2b
-python3 -m experiments.stage7d.sampling --summary "$saved/sampling.csv"
+python3 -m experiments.stage7d.sampling --archived-summary "$saved/sampling.csv"
 python3 -m experiments.stage7d.summary_2a "$saved"
 ```
 

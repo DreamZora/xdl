@@ -153,7 +153,7 @@ def report(groups):
              ms(rows, "elapsed_ns"), f"{median(r['peak_kib'] for r in rows):g}")
 
 
-def summary(path):
+def summary(path, *, source=Path):
     meta = json.loads(path.with_suffix(".json").read_text(), object_pairs_hook=unique_fields)
     if not isinstance(meta, dict) or not isinstance(meta.get("cases"), dict):
         raise ValueError("missing ORC metadata or case inventory")
@@ -167,7 +167,7 @@ def summary(path):
                    for k in ("processor", "kernel", "python", "version", "time", "llvm"))
             or any(not isinstance(meta.get(k), str) or not re.fullmatch("[a-f0-9]{64}", meta[k])
                    for k in ("compiler", "probe", "time_sha256"))
-            or meta.get("csv_sha256") != digest(path) or meta.get("sources") != sources(cases)
+            or meta.get("csv_sha256") != digest(path) or meta.get("sources") != sources(cases, source=source)
             or meta["cases"].keys() != CASES.keys()):
         raise ValueError("incomplete rounds, invalid tools, changed sources or CSV digest")
     groups = {case.name: [] for case in cases}

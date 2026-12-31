@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from ..legacy_release import source as original
 from . import interactive, long_session, summary_2a
 
 
@@ -41,7 +42,7 @@ def report(root):
                 or (name == "before" and pair["candidate"] == cli["candidate"])):
             raise ValueError(f"{name}: inconsistent CLI comparison")
         print(f"\n### {label}与 7d.2d 对照\n")
-        interactive.summarize(root / f"{name}.csv")
+        interactive.summarize(root / f"{name}.csv", source=original)
 
 
 if __name__ == "__main__":

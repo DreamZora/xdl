@@ -84,11 +84,11 @@ def measure(args):
     args.csv.with_suffix(".json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n")
 
 
-def summary(path):
+def summary(path, *, source=Path):
     meta = json.loads(path.with_suffix(".json").read_text())
     rounds = meta["rounds"]
     if (rounds < 10 or rounds % 2 or meta["csv_sha256"] != digest(path)
-            or meta["sources"] != sources(workloads() + workloads("extended"))
+            or meta["sources"] != sources(workloads() + workloads("extended"), source=source)
             or set(meta["encoded_bytes"]) != CASES.keys()
             or not re.fullmatch("[0-9a-f]{64}", meta["probe"])):
         raise ValueError("incomplete rounds, incorrect digest or changed inputs")

@@ -9,6 +9,7 @@ from pathlib import Path
 import shutil
 from statistics import median
 
+from ..legacy_release import source as original
 from . import feedback, interactive, long_session, paired, sampling, short, transport
 from . import summary_2a, summary_2e
 from .cases import SUITES, workloads
@@ -88,7 +89,7 @@ def inventory(root):
             suite = "extended" if name.startswith("extended/") else "base"
             if meta.get("suite", "base") != suite:
                 raise ValueError(f"{name}: wrong suite")
-            if not name.endswith("/profile") and meta["sources"] != sources(workloads(suite)):
+            if not name.endswith("/profile") and meta["sources"] != sources(workloads(suite), source=original):
                 raise ValueError(f"{name}: different design sources")
         if name.endswith("edits-paired") and meta["csv_sha256"] != digest(root / f"{name}.csv"):
             raise ValueError(f"{name}: changed edits")
@@ -188,9 +189,9 @@ def summary(root):
     print("### 交互和构建\n")
     summary_2a.validate(root)
     for suffix in ("", "-repeat"):
-        interactive.summarize(root / f"interactive{suffix}.csv")
+        interactive.summarize(root / f"interactive{suffix}.csv", source=original)
         print()
-        short.summary(root / f"short{suffix}.csv")
+        short.summary(root / f"short{suffix}.csv", source=original)
         print()
     for suite in SUITES:
         path = (root / "extended" if suite == "extended" else root) / "edits-paired.csv"
@@ -203,13 +204,13 @@ def summary(root):
         print()
     print("### 完整耗时和输出路径\n")
     for name in ("feedback", "feedback-repeat"):
-        complete = feedback.summary(root / f"{name}.csv")
+        complete = feedback.summary(root / f"{name}.csv", source=original)
         print()
     transport.summary(root / "transport.csv")
     print("### 内核与分配\n")
     runs = []
     for name in ("overall", "overall-repeat"):
-        runs.append(sampling.summary(root / f"{name}.csv"))
+        runs.append(sampling.summary(root / f"{name}.csv", source=original))
         print()
     print("### 三引擎与目标\n")
     profiles = {}

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from statistics import median
 
+from ..legacy_release import source as original
 from . import interactive, transport
 from .cases import SUITES, workloads
 from .edits import changes, inventory
@@ -26,7 +27,7 @@ def validate(root):
         builds = pair
         if meta["csv_sha256"] != digest(root / f"{name}.csv"):
             raise ValueError(f"{name}: data changed")
-        if not meta["sources"] or any(digest(Path(p)) != h for p, h in meta["sources"].items()):
+        if not meta["sources"] or any(digest(original(p)) != h for p, h in meta["sources"].items()):
             raise ValueError(f"{name}: source changed")
     if rounds["interactive"] != 101 or rounds["interactive-repeat"] < 1010:
         raise ValueError("incomplete interactive or repeat run")
@@ -43,7 +44,7 @@ def edit_table(path, rounds, suite="base"):
     for case in workloads(suite):
         timings = []
         over = 0
-        files = {p: p.read_text() for p in case.sources}
+        files = {p: original(p.relative_to(Path.cwd())).read_text() for p in case.sources}
         for label, _, _, rebuilt in changes(case, files):
             rows = groups[case.name, label]
             orders = Counter((r["first"], r["first_build"]) for r in rows)
@@ -74,9 +75,9 @@ def main():
     root = cli.parse_args().root
     rounds = validate(root)
     print("### 持续交互，首次测量\n")
-    interactive.summarize(root / "interactive.csv")
+    interactive.summarize(root / "interactive.csv", source=original)
     print("\n### 持续交互，扩大样本复测\n")
-    interactive.summarize(root / "interactive-repeat.csv")
+    interactive.summarize(root / "interactive-repeat.csv", source=original)
     print("\n### 完整轨迹传输\n")
     transport.summary(root / "transport.csv")
     print("### 编译会话 P95，旧版与新版对照，单位 µs\n")

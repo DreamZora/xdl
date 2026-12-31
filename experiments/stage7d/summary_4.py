@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from statistics import median
 
+from ..legacy_release import source as original
 from . import engine_errors, engine_packed, engine_paths, long_session, short
 from .cases import workloads
 from .engine_cases import ENGINES, lengths
@@ -151,7 +152,7 @@ def extension(root, meta, results, defaults, full):
         pair = [json.loads(p.with_suffix(".json").read_text(), object_pairs_hook=unique_fields)
                 for p in files]
         check_extension(pair, meta[key], key)
-        target.extend(validator(path) for path in files)
+        target.extend(validator(path, source=original) for path in files)
     print("\n独立加测，保留原六档判定。\n")
     table(["负载", "入口", "加测长度", "原 2N 过线", "加测两轮相邻过线", "含强制短测的判定"])
     extra = []
@@ -186,10 +187,10 @@ def audit(root, full=False, baseline=None):
                 manifest(Path("docs/measurements/stage-7d3/feedback.json"))["standalone"])
     errors = engine_errors.validate(root / "errors.json")
     verify_meta(meta, errors, previous)
-    default = short.validate(root / "short.csv")
-    paths = [engine_paths.validate(root / f"{name}.csv") for name in PATHS]
-    packs = [engine_packed.validate(root / f"{name}.csv") for name in PACKED]
-    packed_short = engine_packed.validate(root / f"{SHORT_PACKED}.csv")
+    default = short.validate(root / "short.csv", source=original)
+    paths = [engine_paths.validate(root / f"{name}.csv", source=original) for name in PATHS]
+    packs = [engine_packed.validate(root / f"{name}.csv", source=original) for name in PACKED]
+    packed_short = engine_packed.validate(root / f"{SHORT_PACKED}.csv", source=original)
     cases = workloads() + workloads("extended")
     results = list(reports(cases, paths, packs, packed_short, default))
     print("两次采集均过线的相邻长度，以及两拍 ORC 对同构建解释器的 P95 变化。\n")
@@ -202,7 +203,7 @@ def audit(root, full=False, baseline=None):
         details(results)
     extension(root, meta, results, default, full)
     print("\n### 静态短测\n")
-    short.summary(root / "short.csv")
+    short.summary(root / "short.csv", source=original)
     sessions = [long_session.validate(root / f"{name}.csv") for name in SESSIONS]
     for pair in zip(*sessions, strict=True):
         for k in ("step", "edit", "outcome", "samples", "fault_index", "phase", *long_session.CACHE):

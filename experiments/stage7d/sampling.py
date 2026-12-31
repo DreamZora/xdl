@@ -27,8 +27,9 @@ FIELDS = ("case", "round", "first", "build", "capture", "samples", "vector_sha25
           *ORDINARY, "peak_kib", "instrumented_ns", *PROFILE)
 
 
-def sources(cases):
-    return {str(p.relative_to(Path.cwd())): digest(p) for case in cases for p in case.sources}
+def sources(cases, *, source=Path):
+    paths = (p.relative_to(Path.cwd()) for case in cases for p in case.sources)
+    return {str(path): digest(source(path)) for path in paths}
 
 
 def expected_arithmetic(case):
@@ -126,7 +127,7 @@ def measure(args):
     args.csv.with_suffix(".json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n")
 
 
-def summary(path):
+def summary(path, *, source=Path):
     meta = json.loads(path.with_suffix(".json").read_text())
     rounds = meta["rounds"]
     arithmetic = meta.get("arithmetic", False)
@@ -135,7 +136,7 @@ def summary(path):
         raise ValueError("invalid comparison mode")
     cases = workloads() + workloads("extended")
     if (not isinstance(arithmetic, bool) or rounds < 10 or rounds % 2 or meta["csv_sha256"] != digest(path)
-            or meta["sources"] != sources(cases) or set(meta["encoded_bytes"]) != CASES.keys()
+            or meta["sources"] != sources(cases, source=source) or set(meta["encoded_bytes"]) != CASES.keys()
             or any(not re.fullmatch("[0-9a-f]{64}", meta[b]) for b in BINARIES)):
         raise ValueError("incomplete rounds, incorrect digest or changed inputs")
     groups = read(path, ("case", "build"), product(CASES, BUILDS), rounds, CASES)
@@ -187,9 +188,13 @@ def main():
     out = cli.add_mutually_exclusive_group(required=True)
     out.add_argument("--csv", type=Path)
     out.add_argument("--summary", type=Path)
+    out.add_argument("--archived-summary", type=Path, help="check recorded sources from the 1.0.0 tree")
     args = cli.parse_args()
     if args.summary:
         return summary(args.summary)
+    if args.archived_summary:
+        from ..legacy_release import source as original
+        return summary(args.archived_summary, source=original)
     if (not all(getattr(args, k) for k in BINARIES) or args.rounds < 1
             or args.csv.suffix != ".csv"):
         cli.error("four probes, positive rounds and a .csv path required")

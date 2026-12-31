@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from ..legacy_release import source as original
 from . import paired, sampling, summary_2a
 from .cases import FROZEN
 from .measure import digest
@@ -42,7 +43,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
     root = cli.parse_args().root
-    sampling.summary(root / "sampling.csv")
+    sampling.summary(root / "sampling.csv", source=original)
     print("\n### 原六组无插桩复测\n")
     summary_2a.validate(root)
     recheck(root)

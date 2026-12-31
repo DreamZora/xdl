@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from statistics import median
 
+from ..legacy_release import source as original
 from . import paired, plans, reuse, summary_2a
 from .cases import SUITES, workloads
 from .profile import DISPATCH_PARTS
@@ -92,9 +93,9 @@ def summary(root):
     results = {}
     for name in PAIRS:
         print(f"\n### {name}\n")
-        results[name] = plans.summary(root / f"{name}.csv")
+        results[name] = plans.summary(root / f"{name}.csv", source=original)
     print("\n### 共享特化\n")
-    check_shapes(results, reuse.summary(root / "reuse.csv"))
+    check_shapes(results, reuse.summary(root / "reuse.csv", source=original))
     summary_2a.validate(root)
     print("\n### 插桩分项占比\n")
     profile(root, overall, load(root / "transport")["candidate"])
