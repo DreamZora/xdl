@@ -1,0 +1,78 @@
+// MODE 1 unsigned, 2 two's complement. Input n is delivered on edge n+1.
+module Product[MODE: pos = 1](
+    in clk: clock @period(20ns), in rst: bit,
+    in a: uint[8], in b: uint[8], out result: uint[16]
+) where MODE <= 2 {
+    // The carry row of a 3:2 compressor; its sum row is a ^ b ^ c.
+    fn carries(a: uint[16], b: uint[16], c: uint[16]) -> uint[16] {
+        return shl((a & b) | ((a ^ b) & c), 1)
+    }
+
+    sync rising(clk) reset high(rst) {
+        reg x: uint[8] = 0
+        reg y: uint[8] = 0
+        reg p: uint[16] = 0
+
+        let z: bit = 0
+        if MODE == 1 { let sign = z }
+        else { let sign = bit_at(x, 7) }
+        let xx = cat(sign, x)
+        let twice = cat(x, z)
+        let digits = cat(y, z)
+
+        // Overlapping radix-4 Booth triples select 0, ±x or ±2x.
+        for i in 4 {
+            let s[i] = bit_at(digits, 2 * i + 2)
+            let mid[i] = bit_at(digits, 2 * i + 1)
+            let one[i] = mid[i] ^ bit_at(digits, 2 * i)
+            let two[i] = mid[i] ^ s[i]
+            let magnitude[i] = one[i] ? xx : (twice & repeat(two[i], 9))
+            let raw[i] = magnitude[i] ^ repeat(s[i], 9)
+            if MODE == 1 {
+                // Fold +1 into the low bit; send the carry one column left.
+                let lsb[i] = bit_at(x, 0) & one[i]
+                let word[i] = cat(slice(raw[i], 8, 1), lsb[i])
+                let correction[i] = cat(s[i] & !lsb[i], z)
+                let tail[i] = s[i]
+            } else {
+                let word[i] = raw[i]
+                let correction[i] = cat(z, s[i])
+                let tail[i] = s[i] ^ ((one[i] | two[i]) & sign)
+            }
+        }
+
+        // Replace sign tails with inverted bits and a common 0x5000 bias.
+        let bias: uint[4] = 5
+        let r0 = cat(bias, cat(!tail[0], cat(repeat(tail[0], 2), word[0])))
+        let r1 = cat(repeat(z, 4), cat(!tail[1], cat(word[1], correction[0])))
+        let r2 = cat(repeat(z, 2), cat(!tail[2], cat(word[2], cat(correction[1], repeat(z, 2)))))
+        let r3 = cat(!tail[3], cat(word[3], cat(correction[2], repeat(z, 4))))
+        if MODE == 1 {
+            let r4 = cat(s[3] ? x : 0, cat(correction[3], repeat(z, 6)))
+            let u0 = r0 ^ r1 ^ r3
+            let v0 = carries(r0, r1, r3)
+            let u1 = u0 ^ r2 ^ r4
+            let v1 = carries(u0, r2, r4)
+            let u2 = v0 ^ u1 ^ v1
+            let v2 = carries(v0, u1, v1)
+            let product = u2 +% v2
+        } else {
+            let r4 = cat(repeat(z, 8), cat(correction[3], repeat(z, 6)))
+            let u0 = r0 ^ r3 ^ r4
+            let v0 = carries(r0, r3, r4)
+            let u1 = v0 ^ r1 ^ r2
+            let v1 = carries(v0, r1, r2)
+            let total = u0 +% u1 +% v1
+
+            // (-128)^2 is the only positive signed 8x8 result with bit 14 set.
+            let neg = (sign ^ bit_at(y, 7)) & (x != 0) & (y != 0)
+            let boundary = (x == 128) & (y == 128)
+            let product = cat(neg, cat(neg | boundary, slice(total, 13, 0)))
+        }
+
+        next x = a
+        next y = b
+        next p = product
+        drive result = p
+    }
+}

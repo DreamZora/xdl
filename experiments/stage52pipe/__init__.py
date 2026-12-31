@@ -3,8 +3,10 @@ from collections import deque
 from itertools import chain
 from pathlib import Path
 
+from experiments.legacy_release import ROOT as V1
+
 HERE = Path(__file__).resolve().parent
-SOURCES = dict(nibbles=HERE/"three/Product.xdl", rows=HERE.parents[1]/"examples/stage52pipe/Product.xdl")
+SOURCES = dict(nibbles=HERE/"three/Product.xdl", rows=V1/"examples/stage52pipe/Product.xdl")
 BASE = HERE.parent/"stage51timing/results.json"
 PLANS = {f"{name}/{op}/{fmt}": (name, mode, fmt) for name in SOURCES
          for op, mode in (("unsigned", 1), ("signed", 2)) for fmt in ("rtlil", "gates")}

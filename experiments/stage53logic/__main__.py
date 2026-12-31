@@ -10,6 +10,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.legacy_release import ROOT as V1
 from . import BASE, COUNT, HERE
 from .replay import BENCH, interpreter, mapped
 from ..rtl_map.audit import require
@@ -18,7 +19,7 @@ from ..stage52pipe.__main__ import evidence
 from ..stage52pipe.check import timing
 from ..syntax.verify_rtl import run
 
-EX = HERE.parents[1]/"examples/stage53logic"
+EX = V1/"examples/stage53logic"
 SOURCES = {k: EX/k/"Product.xdl" for k in ("folded", "explicit")}
 FILES = dict(SOURCES, adder=HERE/"Ad.xdl", bench=BENCH, baseline=BASE)
 # Seed 41 was used in tuning. Keep the independent seeds out of that search.

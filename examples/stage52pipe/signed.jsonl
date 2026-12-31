@@ -1,0 +1,12 @@
+{"inputs":{"rst":1,"a":0,"b":0},"expect":{"result":0}}
+{"inputs":{"rst":0,"a":3,"b":7},"expect":{"result":0}}
+{"inputs":{"rst":0,"a":255,"b":255},"expect":{"result":0}}
+{"inputs":{"rst":0,"a":128,"b":128},"expect":{"result":0}}
+{"inputs":{"rst":0,"a":128,"b":127},"expect":{"result":21}}
+{"inputs":{"rst":0,"a":0,"b":0},"expect":{"result":1}}
+{"inputs":{"rst":0,"a":255,"b":129},"expect":{"result":16384}}
+{"inputs":{"rst":1,"a":0,"b":0},"expect":{"result":0}}
+{"inputs":{"rst":0,"a":3,"b":7},"expect":{"result":0}}
+{"inputs":{"rst":0,"a":0,"b":0},"expect":{"result":0}}
+{"inputs":{"rst":0,"a":0,"b":0},"expect":{"result":0}}
+{"inputs":{"rst":0,"a":0,"b":0},"expect":{"result":21}}
