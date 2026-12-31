@@ -50,4 +50,14 @@ module CoreAxi(
         drive mem_data = cpu.mem_data
         drive fault = cpu.fault
     }
+
+    verify rising(clk) before reset high(rst) {
+        // READY is independent on each channel, including the two write halves.
+        assert aw_held: awvalid & stable(awaddr) & stable(awprot)
+                        when past(awvalid, 1) & !past(awready, 1)
+        assert w_held: wvalid & stable(wdata) & stable(wstrb)
+                       when past(wvalid, 1) & !past(wready, 1)
+        assert ar_held: arvalid & stable(araddr) & stable(arprot)
+                        when past(arvalid, 1) & !past(arready, 1)
+    }
 }

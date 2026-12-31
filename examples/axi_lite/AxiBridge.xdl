@@ -25,9 +25,10 @@ module AxiBridge[CLEAR_WORD: pos = 1025](
         reg mask: uint[4] = 0
 
         let lane = slice(addr, 1, 0)
-        let byte_ok = ((lane == 0) & (strb == 1)) | ((lane == 1) & (strb == 2))
-                    | ((lane == 2) & (strb == 4)) | ((lane == 3) & (strb == 8))
-        let half_ok = ((lane == 0) & (strb == 3)) | ((lane == 2) & (strb == 12))
+        let byte_mask: uint[4] = 1
+        let half_mask: uint[4] = 3
+        let byte_ok = strb == shl(byte_mask, lane)
+        let half_ok = !bit_at(lane, 0) & (strb == shl(half_mask, lane))
         let word_ok = (size_code == 2) & (lane == 0) & (strb == 15)
         let lanes_ok = ((size_code == 0) & byte_ok) | ((size_code == 1) & half_ok) | word_ok
         let destructive = (slice(addr, 31, 2) == CLEAR_WORD) & !write_en

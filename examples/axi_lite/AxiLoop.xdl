@@ -33,4 +33,10 @@ module AxiLoop(
         drive image = device.image
         drive effects = device.effects
     }
+
+    verify rising(clk) before reset high(rst) {
+        // Holding a response must not replay a write or a read-clear.
+        assert held: rsp_valid & stable(rsp_error) & stable(rsp_data) & stable(effects)
+                     when past(rsp_valid, 1) & !past(rsp_ready, 1)
+    }
 }

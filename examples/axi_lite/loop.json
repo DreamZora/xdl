@@ -1,0 +1,11 @@
+{
+  "top": "AxiLoop",
+  "checks": {
+    "AxiLoop.device.awaddr": ["input", 32, ["origin", "bridge.awaddr"]],
+    "AxiLoop.device.araddr": ["input", 32, ["origin", "bridge.araddr"]],
+    "AxiLoop.device.wdata":  ["input", 32, ["origin", "bridge.wdata"]],
+    "AxiLoop.bridge.rdata":  ["input", 32, ["origin", "device.rdata"]],
+    "AxiLoop.bridge.bresp":  ["input", 2, ["origin", "device.bresp"]],
+    "AxiLoop.bridge.rresp":  ["input", 2, ["origin", "device.rresp"]]
+  }
+}

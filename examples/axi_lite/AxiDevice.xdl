@@ -15,6 +15,8 @@ module AxiDevice(
     const SLVERR = 2
     const DECERR = 3
 
+    array Bytes[4]: uint[8]
+
     sync rising(clk) reset high(rst) {
         reg have_aw: bit = 0
         reg have_w: bit = 0
@@ -49,10 +51,12 @@ module AxiDevice(
 
         // Read-clear precedes the masked write; both count once on a collision.
         let base = clear ? 0 : data
-        let d0 = bit_at(mask, 0) ? slice(word, 7, 0) : slice(base, 7, 0)
-        let d1 = bit_at(mask, 1) ? slice(word, 15, 8) : slice(base, 15, 8)
-        let d2 = bit_at(mask, 2) ? slice(word, 23, 16) : slice(base, 23, 16)
-        let d3 = bit_at(mask, 3) ? slice(word, 31, 24) : slice(base, 31, 24)
+        let incoming = Bytes(word)
+        let saved = Bytes(base)
+        for i in 4 {
+            let changed[i] = bit_at(mask, i) ? incoming[i] : saved[i]
+        }
+        let merged = pack(array_collect(Bytes, changed))
 
         next have_aw = (have_aw | take_aw) & !pair
         next have_w = (have_w | take_w) & !pair
@@ -66,7 +70,7 @@ module AxiDevice(
         next read_code = take_ar ? (readable ? OKAY : araddr == FAULT ? SLVERR : DECERR) : read_code
         next reply = take_ar ? (readable ? data : 0) : reply
 
-        next data = update ? cat(cat(d3, d2), cat(d1, d0)) : base
+        next data = update ? merged : base
         next count = (update & clear) ? count +% 2 : (update | clear) ? count +% 1 : count
 
         drive awready = aw_open
