@@ -1,5 +1,6 @@
 """Read each location back from the source or separately exported RTL files."""
 from hashlib import sha256
+import re
 
 
 def require(condition, context):
@@ -8,10 +9,37 @@ def require(condition, context):
 
 
 def token(lines, at):
+    require(1 <= at["line"] <= len(lines), f"invalid location {at}")
     row = lines[at["line"] - 1]
     start, end = at["column"] - 1, at["end_column"] - 1
-    require(at["line"] > 0 and 0 <= start < end <= len(row), f"invalid location {at}")
+    require(0 <= start < end <= len(row), f"invalid location {at}")
     return row[start:end]
+
+
+def declaration(name):
+    """Static expansion appends one or more integer coordinates."""
+    return re.sub(r"\$gen\$[0-9]+(?:\$[0-9]+)*$", "", name)
+
+
+def signal_source(src, name, obj, nodes):
+    word = token(src, obj["at"]).decode()
+    local = name.split(".")[0]
+    if local.startswith("xdl$"):
+        require(obj["role"] == "wire" and "bind" in obj, name)
+    # Inlined locals point into the body, but each result points at its call.
+    while call := re.fullmatch(r"xdl\$fn\$(\w+)\$[0-9]+\$(.+)", local):
+        local = call[1] if call[2] == "$result" else call[2]
+    wire = re.fullmatch(r"xdl\$(\w+)\$[0-9]+", local)
+    if not wire:
+        require(word == declaration(local), name)
+    elif wire[1] in ("array", "index", "in_range", "replacement", "signed_add", "signed_order"):
+        # These temporary wires use the source span of the bound expression.
+        require(obj["at"] == nodes[obj["bind"]]["at"], name)
+    else:
+        calls = {"repeat": ("repeat", "sar"), "sign": ("sar",),
+                 "distance": ("shl", "shr", "sar"), "shl": ("shl",),
+                 "shr": ("shr",), "sar": ("sar",)}
+        require(word in calls.get(wire[1], ()), name)
 
 
 def audit(folder, artifacts):
@@ -54,7 +82,7 @@ def audit(folder, artifacts):
             role = {"wire": "let", "register": "reg"}.get(obj["role"], obj["role"])
             require((signal["lsb"], signal["msb"], signal["role"], signal["source"])
                     == (0, obj["width"] - 1, role, obj["at"]), f"{symbol}.{name} type")
-            require(token(src, signal["source"]).decode() == name.split(".")[0], name)
+            signal_source(src, name, obj, graph["nodes"])
             check(signal, name.replace(".", "$"))
             for key in ("reset_value", "next", "drive", "bind"):
                 if key not in obj:
@@ -68,14 +96,14 @@ def audit(folder, artifacts):
         require(unit["instances"].keys() == graph.get("instances", {}).keys(), symbol)
         for name, call in unit["instances"].items():
             check(call, name)
-            require(token(src, call["source"]).decode() == name, name)
+            require(token(src, call["source"]).decode() == declaration(name), name)
             instance = graph["instances"][name]
             require(call["definition"] == instance["definition"], name)
             ports = set(instance["inputs"]) | set(instance["controls"]) | set(instance["outputs"])
             require(ports == call["pins"].keys(), f"{symbol}.{name} pins")
             for port, pin in call["pins"].items():
                 check(pin, port)
-                expected = name if pin["direction"] == "output" else port
+                expected = declaration(name) if pin["direction"] == "output" else port
                 require(token(src, pin["source"]).decode() == expected, f"{name}.{port}")
         for name, wire in unit["generated"].items():
             check(wire, name, ("v",))  # Both fixtures only need V width wires.
