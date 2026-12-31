@@ -44,19 +44,21 @@ PY
 docker build --build-arg SNAPSHOT="$snapshot" --build-arg GLIBC="$libc" \
     --iidfile "$work/image" -f .github/release-env/Dockerfile "$work/context"
 
+# The BOM rejects any embedding of the checkout path. A generic /source would
+# also match legitimate relative names such as src/commands/physical/source.rs.
 # Bubblewrap needs unshare and mount inside a fresh user namespace. Drop all
 # outer capabilities and use a non-root user, no network and no Docker socket.
 docker run --rm --network none --read-only --user "$(id -u):$(id -g)" \
     --cap-drop ALL --security-opt no-new-privileges \
     --security-opt seccomp=unconfined --security-opt apparmor=unconfined \
-    --mount "type=bind,src=$work/source,dst=/source,readonly" \
+    --mount "type=bind,src=$work/source,dst=/xdl-release-checkout,readonly" \
     --mount "type=bind,src=$work/glibc,dst=/glibc,readonly" \
     --mount "type=bind,src=$rust,dst=/opt/rust,readonly" \
     --mount "type=bind,src=$work/cargo,dst=/cargo" \
     --mount "type=bind,src=$work/tmp,dst=/tmp" \
     -e PATH=/opt/rust/bin:/usr/bin:/bin -e HOME=/tmp/home -e RUSTUP_HOME=/opt/rust \
     -e CARGO_HOME=/cargo -e CARGO_NET_OFFLINE=true -e PYTHONDONTWRITEBYTECODE=1 \
-    -w /source "$(cat "$work/image")" \
+    -w /xdl-release-checkout "$(cat "$work/image")" \
     python3 -B -m experiments.alpha build "$rev" /tmp/release --glibc /glibc
 
 mkdir -- "$out"
