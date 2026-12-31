@@ -2,10 +2,12 @@
 from dataclasses import dataclass
 from pathlib import Path
 
+from ..legacy_release import ROOT as V1
 from ..syntax.verify_rtl import ROOT
 
 HERE = Path(__file__).resolve().parent
-EXAMPLES = ROOT/"examples/stage46i"
+# The archived instance graph and mutations require the original std.memory callers.
+EXAMPLES = V1 / "examples/stage46i"
 LIB = Path("stdlib/std")
 FILES = [LIB/(n+".xdl") for n in ("memory", "XBankSplit", "XMaskedReadOld", "XMaskedReadNew")]
 BIND = ["--library", "std.memory=stdlib/std/memory.xdl"]

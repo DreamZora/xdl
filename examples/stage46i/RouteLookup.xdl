@@ -1,26 +1,33 @@
-import std.memory as M
-
-// Entry 0 is the default route, entries 1..4 describe explicit paths.
-// Lookups include patches committed on the same edge.
+// Entry 0 is the default route. Entries 1..4 use the four-row bank.
 module RouteLookup(
     in clk: clock, in rst: bit, in lookup: bit, in destination: uint[3],
     in patch: bit, in slot: uint[3], in path: uint[12], in mask: uint[12],
     out hit: bit, out route: uint[12]
 ) {
+    struct Bank { base: bit, paths: bit }
+    struct Address { bank: Bank, row: uint[2] }
+
+    fn decode(index: uint[3], enable: bit) -> Address {
+        let first = index == 0
+        let bank = Bank(base = enable & first, paths = enable & !first & (index <= 4))
+        return Address(bank = bank, row = slice(index -% 1, 1, 0))
+    }
+
     sync rising(clk) reset high(rst) {
-        reg fallback: bit = 0
-        reg specific: bit = 0
-        inst rd = M.XBankSplit[L = 1, H = 4](enable = lookup, addr = destination)
-        inst wr = M.XBankSplit[L = 1, H = 4](enable = patch, addr = slot)
-        inst base = M.XMaskedReadNew[W = 12, D = 1](
-            clk = clk, rst = rst, re = rd.lo, raddr = rd.lo_row,
-            we = wr.lo, waddr = wr.lo_row, wdata = path, mask = mask)
-        inst paths = M.XMaskedReadNew[W = 12, D = 4](
-            clk = clk, rst = rst, re = rd.hi, raddr = rd.hi_row,
-            we = wr.hi, waddr = wr.hi_row, wdata = path, mask = mask)
-        next fallback = lookup ? rd.lo : fallback
-        next specific = lookup ? rd.hi : specific
-        drive hit = fallback | specific
-        drive route = fallback ? base.q : (specific ? paths.q : 0)
+        reg selected: Bank = Bank.zero
+        ram base: uint[12] depth 1
+        ram paths: uint[12] depth 4
+
+        // Independent requests. A same-entry lookup sees the newly merged word.
+        let rd = decode(destination, lookup)
+        let wr = decode(slot, patch)
+        port fallback = read_new(base, 0, rd.bank.base)
+        port specific = read_new(paths, rd.row, rd.bank.paths)
+        write base(0, path, wr.bank.base, mask)
+        write paths(wr.row, path, wr.bank.paths, mask)
+
+        next selected = lookup ? rd.bank : selected
+        drive hit = selected.base | selected.paths
+        drive route = selected.base ? fallback : (selected.paths ? specific : 0)
     }
 }

@@ -1,0 +1,11 @@
+{"inputs":{"rst":1,"lookup":0,"destination":0,"patch":0,"slot":0,"path":0,"mask":0},"expect":{"hit":0,"route":0}}
+{"inputs":{"rst":0,"lookup":1,"destination":0,"patch":1,"slot":0,"path":165,"mask":4095},"before":{"hit":0,"route":0},"expect":{"hit":1,"route":165}}
+{"inputs":{"rst":0,"lookup":1,"destination":0,"patch":1,"slot":0,"path":60,"mask":15},"before":{"hit":1,"route":165},"expect":{"hit":1,"route":172}}
+{"inputs":{"rst":0,"lookup":1,"destination":0,"patch":1,"slot":4,"path":291,"mask":4095},"before":{"hit":1,"route":172},"expect":{"hit":1,"route":172}}
+{"inputs":{"rst":0,"lookup":1,"destination":4,"patch":1,"slot":1,"path":1,"mask":4095},"before":{"hit":1,"route":172},"expect":{"hit":1,"route":291}}
+{"inputs":{"rst":0,"lookup":0,"destination":0,"patch":1,"slot":4,"path":3840,"mask":3840},"before":{"hit":1,"route":291},"expect":{"hit":1,"route":291}}
+{"inputs":{"rst":0,"lookup":1,"destination":4,"patch":0,"slot":0,"path":0,"mask":0},"before":{"hit":1,"route":291},"expect":{"hit":1,"route":3875}}
+{"inputs":{"rst":0,"lookup":1,"destination":5,"patch":1,"slot":5,"path":0,"mask":4095},"before":{"hit":1,"route":3875},"expect":{"hit":0,"route":0}}
+{"inputs":{"rst":0,"lookup":1,"destination":1,"patch":0,"slot":0,"path":0,"mask":0},"before":{"hit":0,"route":0},"expect":{"hit":1,"route":1}}
+{"inputs":{"rst":1,"lookup":1,"destination":0,"patch":1,"slot":0,"path":0,"mask":4095},"before":{"hit":1,"route":1},"expect":{"hit":0,"route":0}}
+{"inputs":{"rst":0,"lookup":1,"destination":0,"patch":0,"slot":0,"path":0,"mask":0},"before":{"hit":0,"route":0},"expect":{"hit":1,"route":172}}

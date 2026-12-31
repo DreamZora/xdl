@@ -1,25 +1,28 @@
-import std.memory as M
-
-// Columns 0..4 are active pixels, 5..6 are border samples. A stalled
-// advance holds the last response and cannot update the previous line.
+// Columns 0..4 are pixels, 5..6 are borders. A stalled input cannot modify either bank.
 module LineTap(
     in clk: clock, in rst: bit, in advance: bit, in column: uint[3],
     in replace: bit, in pixel: uint[8], in mask: uint[8],
     out hit: bit, out previous: uint[8]
 ) {
+    struct Bank { active: bit, border: bit }
+
     sync rising(clk) reset high(rst) {
-        reg active: bit = 0
-        reg border: bit = 0
-        inst col = M.XBankSplit[L = 5, H = 2](enable = advance, addr = column)
-        inst line = M.XMaskedReadOld[W = 8, D = 5](
-            clk = clk, rst = rst, re = col.lo, raddr = col.lo_row,
-            we = col.lo & replace, waddr = col.lo_row, wdata = pixel, mask = mask)
-        inst edge = M.XMaskedReadOld[W = 8, D = 2](
-            clk = clk, rst = rst, re = col.hi, raddr = col.hi_row,
-            we = col.hi & replace, waddr = col.hi_row, wdata = pixel, mask = mask)
-        next active = advance ? col.lo : active
-        next border = advance ? col.hi : border
-        drive hit = active | border
-        drive previous = active ? line.q : (border ? edge.q : 0)
+        reg selected: Bank = Bank.zero
+        ram line: uint[8] depth 5
+        ram edge: uint[8] depth 2
+
+        let active = column < 5
+        let read = Bank(active = advance & active,
+                        border = advance & !active & (column <= 6))
+        let row = slice(column -% 5, 0, 0)
+        port sample = read_old(line, column, read.active)
+        port margin = read_old(edge, row, read.border)
+        write line(column, pixel, read.active & replace, mask)
+        write edge(row, pixel, read.border & replace, mask)
+
+        // Hold the selector on the same edges as the read ports.
+        next selected = advance ? read : selected
+        drive hit = selected.active | selected.border
+        drive previous = selected.active ? sample : (selected.border ? margin : 0)
     }
 }
