@@ -30,6 +30,7 @@
     "std.stream.cut",
     "std.stream.fifo",
     "std.stream.gather",
+    "std.stream.group_arbiter",
     "std.stream.join_many",
     "std.stream.merge",
     "std.stream.pipeline",
@@ -221,6 +222,28 @@
         "dst_data": 5
       },
       "observations_per_path": 58,
+      "raw": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ],
+      "synthesized": [
+        "gates",
+        "rtlil",
+        "sv",
+        "v"
+      ]
+    },
+    "group_mux": {
+      "ports": {
+        "accepted": 2,
+        "grant": 2,
+        "data": 8,
+        "active": 1,
+        "tail": 1
+      },
+      "observations_per_path": 23,
       "raw": [
         "gates",
         "rtlil",

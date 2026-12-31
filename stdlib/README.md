@@ -1,6 +1,6 @@
 # XDL 标准库
 
-使用当前主分支构建的 `xdl`，显式传入 `--library-root stdlib`。用 [`xdl catalog list --catalog stdlib/catalog.toml`](../docs/native-catalog.md) 列出公开接口，查询和编译都无需 Python。当前 7 个库键下有 39 个公开模块。需要在队列、仲裁或流水中保留数据类型时，先看 [`std.stream`](#传递带类型的数据)。
+使用当前主分支构建的 `xdl`，显式传入 `--library-root stdlib`。用 [`xdl catalog list --catalog stdlib/catalog.toml`](../docs/native-catalog.md) 列出公开接口，查询和编译都无需 Python。当前 7 个库键下有 40 个公开模块。需要在队列、仲裁或流水中保留数据类型时，先看 [`std.stream`](#传递带类型的数据)。
 
 **库名和组件名统一用小写 `snake_case`。** 目录列出完整身份，如 `std.numeric.round_even`。在源码中先 `import std.numeric`，再写 `numeric.round_even`。开发版可直接写 `import std.bits` 和 `bits.mask_merge`，原来的 `as bit_ops` 别名仍然有效。新代码用 [`$uint_bits`](../docs/syntax.md#编译期运算) 计算无符号数所需位宽，用 [`$packed_width`](../docs/compile-time.md) 查询类型的打包宽度。从旧版升级请先看[改名表](#组件改名与迁移)。
 
@@ -69,8 +69,11 @@ module sensor(in clk: clock, in rst: bit, in pause: uint[2],
 | 组件 | 交付规则 | 声明的状态位 |
 | --- | --- | ---: |
 | [stream.arbitrate](std/stream/arbitrate.xdl) | N 路轮转，从低位起，受阻锁定，源须保持请求和数据。`grant` 给出独热选择，只有同时就绪的选中路才交付。直通，无缓存 | N |
+| [stream.group_arbiter](std/stream/group_arbiter.xdl) | [成组轮转](../examples/std/group_mux.xdl)。`last` 每路一位；只有选中项的 `final_item & dst.ready` 才换源。首项受阻、组中空拍或末项受阻时保留来源。直通，无缓存 | N+1 |
 | [stream.route](std/stream/route.xdl) | `index` 为 `$uint_bits(N - 1)` 位，只向一路交付。有效输入越界时 `miss=1` 并阻塞。受阻时连同编号一起保持 | 0 |
 | [stream.join_many](std/stream/join_many.xdl) | 各路独立接收一项，全部收齐后的下一沿起可整组交付。交付同沿各路可重新填入，不要求新组当拍齐备 | N×(B+1) |
+
+需要保持同组顺序时用 `group_arbiter`；若每项都能换源，用 `arbitrate`。受阻输入须保持有效、数据和尾标。组内空拍时 `grant` 和输出有效位为零，其他路仍不能插入；没有尾标的组可无限阻塞，复位取消整组。各组最终结束且下游持续接收时，持续请求的一路至多等其他 N−1 组结束。
 
 ### 帧内换宽与乱序返回
 

@@ -11,6 +11,7 @@ from experiments.stage84bom import check_tree
 
 KIT = "xdl-local-linux-x86_64.tar.gz"
 NOTICES = ("LICENSE", "LICENSE.zh-CN.md", "RIGHTS.md")
+SOURCE_COUNT = 55
 
 
 def sources():
@@ -18,8 +19,9 @@ def sources():
     # word components live in different files. Exclude all other materials.
     root = Path("stdlib")
     files = {p for p in root.rglob("*.xdl")}
-    require(len(files) == 54 and all(p.is_file() and p.resolve().is_relative_to(root.resolve())
-                                    for p in files), "expected 54 local standard-library sources")
+    require(len(files) == SOURCE_COUNT and all(
+        p.is_file() and p.resolve().is_relative_to(root.resolve()) for p in files
+    ), f"expected {SOURCE_COUNT} local standard-library sources")
     return {str(p): p.read_bytes() for p in files | {root / "catalog.toml"}}
 
 
@@ -28,7 +30,7 @@ def catalog(run):
     report = json.loads(run("catalog", "check", *root))
     samples = {"std.stream." + name: {"T": "uint[8]"} for name in PUBLIC["std.stream"]}
     require(report["status"] == "ok" and set(report["keys"]) == set(PUBLIC)
-            and set(report["checked"]) == MEMBERS and report["sources"] == 54
+            and set(report["checked"]) == MEMBERS and report["sources"] == SOURCE_COUNT
             and report["samples"] == samples, "unexpected installed signatures or samples")
     explicit = json.loads(run("catalog", "check", "--catalog", "stdlib/catalog.toml", "--json"))
     require(report == explicit, "explicit catalog and standard root disagree")
@@ -46,7 +48,16 @@ def catalog(run):
         for direction, pin, domain, clock in (
             ("inputs", "src_data", "tx", "clk_src"), ("outputs", "dst_data", "rx", "clk_dst"))
     ), "incorrect crossing payload or domains after recovery")
+    groups = ("catalog", "show", "std.stream.group_arbiter", *root, "--type", "T=sint[17]")
+    run(*groups, "-P", "N=0", error="E_PARAM")
+    sig = json.loads(run(*groups, "-P", "N=5"))["signature"]
+    require(sig["inputs"]["src_data"]["layout"] ==
+            dict(element="sint[17]", name="Lanes", shape=[5], width=85)
+            and sig["inputs"]["last"]["width"] == sig["outputs"]["grant"]["width"] == 5
+            and sig["outputs"]["dst_data"]["type"] == "sint[17]"
+            and sig["outputs"]["final_item"]["type"] == "bit", "wrong group or lane layout")
     return dict(keys=report["keys"], sources=report["sources"], samples=samples,
+                group_recovery="N=0: E_PARAM; N=5: five sint[17] inputs and five tail flags",
                 crossing_recovery="D=3: E_CHANNEL; D=2: sint[17], tx -> rx",
                 fifo_recovery="D=0: E_PARAM; D=5: sint[17], used:uint[3]")
 

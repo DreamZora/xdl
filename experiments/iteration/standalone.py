@@ -19,8 +19,9 @@ PUBLIC = {
     "std.flow": [*LEGACY["std.flow"], "broadcast", "join", "merge"],
     "std.memory": ["multi_read"],
     "std.numeric": [*LEGACY["std.numeric"], "magnitude", "sat_add", "sum_tree"],
-    "std.stream": ["arbitrate", "broadcast", "crossing", "cut", "fifo", "gather", "join_many",
-                   "merge", "pipeline", "ram_fifo", "reorder", "repack", "route", "scatter", "slot"],
+    "std.stream": ["arbitrate", "broadcast", "crossing", "cut", "fifo", "gather", "group_arbiter",
+                   "join_many", "merge", "pipeline", "ram_fifo", "reorder", "repack", "route",
+                   "scatter", "slot"],
 }
 MEMBERS = {f"{key}.{name}" for key, exports in PUBLIC.items() for name in exports}
 CASES = {
@@ -51,6 +52,11 @@ CASES = {
         "transport", 58, {"stream"}, {"make": "gather", "path": "crossing", "split": "scatter"},
         dict(clk_src=1, clk_dst=1, rst=1, src_valid=1, src_data=5, dst_ready=1),
         dict(src_ready=1, dst_valid=1, dst_data=5),
+    ),
+    "group_mux": (
+        "group_mux", 12, {"stream"}, {"select": "group_arbiter"},
+        dict(clk=1, rst=1, words=16, valid=2, last=2, take=1),
+        dict(accepted=2, grant=2, data=8, active=1, tail=1),
     ),
     "inspection": (
         "inspection", 11, {"stream"},

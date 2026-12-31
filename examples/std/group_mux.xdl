@@ -1,0 +1,20 @@
+import std.stream
+
+// Two sources share one output. A gap in a group cannot yield it to a waiting source.
+module group_mux(
+    in clk: clock, in rst: bit, in words: Lanes, in valid: uint[2], in last: uint[2],
+    in take: bit, out accepted: uint[2], out grant: uint[2],
+    out data: uint[8], out active: bit, out tail: bit
+) {
+    array Lanes[2]: uint[8]
+    sync rising(clk) reset high(rst) {
+        inst select = stream.group_arbiter[T = uint[8], N = 2](
+            clk = clk, rst = rst, src.valid = valid, src.data = words,
+            last = last, dst.ready = take)
+        drive accepted = select.src.ready
+        drive grant = select.grant
+        drive data = select.dst.data
+        drive active = select.dst.valid
+        drive tail = select.final_item
+    }
+}

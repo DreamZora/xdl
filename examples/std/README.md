@@ -37,6 +37,16 @@ target/release/xdl examples/std/packetizer.xdl --library-root stdlib --sim examp
 
 [18 拍输入](packetizer.jsonl)的第 2 拍，`src_keep=5` 从 `0x02ff01` 选出 1 和 2。接收端阻塞，队列在第 5 拍沿后占满。第 10 拍起首帧依次交付 `0x0201`、`0x0403` 和 `0x0005`，末项只有一个有效字节。第 16 拍沿前的空尾带有 `dst_valid=1` 和 `dst_last=1`，不能因掩码为零而忽略。
 
+## 一组传完再换源
+
+[两路字节流](group_mux.xdl)共用一个输出。每个来源的 `last` 位跟随自己的字节，只有该路被选中时才决定是否结束一组。第 0 路占 `words` 的低字节。无效时或组中空拍，数据和授权都为零。
+
+```sh
+target/release/xdl examples/std/group_mux.xdl --library-root stdlib --sim examples/std/group_mux.jsonl
+```
+
+[12 拍输入](group_mux.jsonl)中，第 1 路先送 177，首拍受阻。即使第 0 路也请求，第 3 拍仍由第 1 路交付。第 4 拍原来源暂时无数据，`grant=0`；第 5 拍尾字节 178 受阻，第 6 拍沿前才交付。第 0 路的 10 要到第 7 拍才交付。第 11 拍同步复位取消未完的组；复位沿不计交付。
+
 ## 将检查结果按目的地汇合
 
 [检查点收集器](inspection.xdl)每组对每个检查点收一项。`stream.arbitrate` 按来源轮转，`stream.route` 用结果高两位选目的地，`stream.join_many` 分别暂存并在收齐后交出一组。输入方须保证本组不会先重复发送某个检查点而阻塞尚缺的检查点。

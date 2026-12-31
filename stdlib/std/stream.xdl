@@ -8,6 +8,7 @@ library stream {
     export scatter from "stream/scatter.xdl"
     export crossing from "stream/crossing.xdl"
     export arbitrate from "stream/arbitrate.xdl"
+    export group_arbiter from "stream/group_arbiter.xdl"
     export cut from "stream/cut.xdl"
     export join_many from "stream/join_many.xdl"
     export ram_fifo from "stream/ram_fifo.xdl"

@@ -1,0 +1,76 @@
+// One-hot cursor: first lane to try, or the only owner while locked.
+// Hold valid, data and last until accepted. Only an accepted tail rotates.
+module group_arbiter[T: type, N: pos = 3](
+    in clk: clock, in rst: bit, sink src: Ports, source dst: Link,
+    in last: uint[N], out final_item: bit, out grant: uint[N]
+) {
+    array Item[1]: T
+    array Words[N]: uint[$packed_width(T)]
+    array Lanes[N]: T
+    interface Ports { out data: Lanes, out valid: uint[N], in ready: uint[N] }
+    interface Link { out data: T, out valid: bit, in ready: bit }
+
+    fn unite(a: uint[$packed_width(T)], b: uint[$packed_width(T)]) -> uint[$packed_width(T)] {
+        return a | b
+    }
+
+    sync rising(clk) reset high(rst) {
+        reg cursor: uint[N] = 1
+        reg locked: bit = 0
+        let one: bit = 1
+        let empty = src.valid ^ repeat(one, N)
+        let open_lanes = locked ? 0 : empty
+        let pass[0] = shl(open_lanes, 1) | shr(open_lanes, N - 1)
+        if N <= 2 {
+            // At most one other lane. An empty predecessor lets us pass.
+            let available = cursor | pass[0]
+        } else {
+            // At distance d = 2^i, pass[i] tests all d preceding lanes.
+            // Shift two copies and take the upper half for circular wiring.
+            let reach[0] = cursor
+            let stride[0]: uint[$uint_bits(N)] = 1
+            for i in $uint_bits(N - 1) {
+                if i == 0 {
+                    // Gate the cursor in parallel with the validity test.
+                    let start[i] = (locked ? 0 : cursor) & empty
+                    let add[i] = shl(start[i], 1) | shr(start[i], N - 1)
+                } else {
+                    let earlier[i] = slice(shl(cat(reach[i], reach[i]), stride[i]), 2 * N - 1, N)
+                    let add[i] = earlier[i] & pass[i]
+                }
+                let reach[i + 1] = reach[i] | add[i]
+                let prior[i] = slice(shl(cat(pass[i], pass[i]), stride[i]), 2 * N - 1, N)
+                let pass[i + 1] = pass[i] & prior[i]
+                let stride[i + 1] = shl(stride[i], 1)
+            }
+            let available = reach[$uint_bits(N - 1)]
+        }
+        let selected = src.valid & available
+        let active = selected != 0
+        let tail = (selected & last) != 0
+        let finished = dst.ready & tail
+        let rotated = shl(selected, 1) | shr(selected, N - 1)
+
+        if N <= 2 {
+            let data[0] = T.zero
+            for i in N {
+                let data[i + 1] = bit_at(selected, N - i - 1) ? src.data[N - i - 1] : data[i]
+            }
+            let payload = data[N]
+        } else {
+            // At most one word contributes. No priority chain through the data.
+            for i in N {
+                let words[i] = bit_at(selected, i) ? pack(src.data[i]) : 0
+            }
+            let item = Item(array_reduce(array_collect(Words, words), unite))
+            let payload = item[0]
+        }
+        next locked = active ? !finished : locked
+        next cursor = active ? (finished ? rotated : selected) : cursor
+        drive src.ready = selected & repeat(dst.ready, N)
+        drive dst.valid = active
+        drive dst.data = payload
+        drive grant = selected
+        drive final_item = tail
+    }
+}

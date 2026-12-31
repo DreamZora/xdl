@@ -30,11 +30,13 @@ echo '{"inputs":{"d":4},"expect":{"q":1}}' | ./xdl "$w/pick.xdl" -P HIGH=false -
 ./xdl examples/std/retirement.xdl --library-root stdlib --sim examples/std/retirement.jsonl
 ./xdl examples/std/packetizer.xdl --library-root stdlib --sim examples/std/packetizer.jsonl
 ./xdl examples/std/inspection.xdl --library-root stdlib --sim examples/std/inspection.jsonl
+./xdl examples/std/group_mux.xdl --library-root stdlib --sim examples/std/group_mux.jsonl
 ```
 
 - `retirement` 先收到标签 1 的响应，但要等标签 0 交付后才能交付它。观察第 8 拍沿前的 `available=0` 和 `can_issue=1`：交付一个旧结果的同一沿可以复用标签 0。
 - `packetizer` 从三个字节选取有效项，每两个字节成组。第 16 拍沿前 `dst_keep=0`、`dst_valid=dst_last=1`，这个空尾也要交付。
 - `inspection` 接受三路报告，按检查点重排。第 5 拍被阻塞，第 6 拍交付 17827 并开始收集下一组。
+- `group_mux` 按整组轮转。第 4 拍第 1 路没有新数据，`grant=0`，不准其他路插入。第 6 拍沿前第 1 路交付尾字节 178，第 7 拍第 0 路才交付 10。
 
 ## 用 512 位命令定位一次高位错误
 

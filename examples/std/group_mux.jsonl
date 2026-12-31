@@ -1,0 +1,12 @@
+{"inputs":{"rst":1,"words":0,"valid":0,"last":0,"take":0},"expect":{"accepted":0,"grant":0,"data":0,"active":0,"tail":0}}
+{"inputs":{"rst":0,"words":45312,"valid":2,"last":0,"take":0},"before":{"accepted":0,"grant":2,"data":177,"active":1,"tail":0},"expect":{"accepted":0,"grant":2,"data":177,"active":1,"tail":0}}
+{"inputs":{"rst":0,"words":45322,"valid":3,"last":1,"take":1},"before":{"accepted":2,"grant":2,"data":177,"active":1,"tail":0},"expect":{"accepted":2,"grant":2,"data":177,"active":1,"tail":0}}
+{"inputs":{"rst":0,"words":65290,"valid":1,"last":3,"take":1},"before":{"accepted":0,"grant":0,"data":0,"active":0,"tail":0},"expect":{"accepted":0,"grant":0,"data":0,"active":0,"tail":0}}
+{"inputs":{"rst":0,"words":45578,"valid":3,"last":3,"take":0},"before":{"accepted":0,"grant":2,"data":178,"active":1,"tail":1},"expect":{"accepted":0,"grant":2,"data":178,"active":1,"tail":1}}
+{"inputs":{"rst":0,"words":45578,"valid":3,"last":3,"take":1},"before":{"accepted":2,"grant":2,"data":178,"active":1,"tail":1},"expect":{"accepted":1,"grant":1,"data":10,"active":1,"tail":1}}
+{"inputs":{"rst":0,"words":45834,"valid":3,"last":3,"take":1},"before":{"accepted":1,"grant":1,"data":10,"active":1,"tail":1},"expect":{"accepted":2,"grant":2,"data":179,"active":1,"tail":1}}
+{"inputs":{"rst":0,"words":45824,"valid":2,"last":2,"take":1},"before":{"accepted":2,"grant":2,"data":179,"active":1,"tail":1},"expect":{"accepted":2,"grant":2,"data":179,"active":1,"tail":1}}
+{"inputs":{"rst":0,"words":46091,"valid":3,"last":2,"take":1},"before":{"accepted":1,"grant":1,"data":11,"active":1,"tail":0},"expect":{"accepted":1,"grant":1,"data":11,"active":1,"tail":0}}
+{"inputs":{"rst":0,"words":46335,"valid":2,"last":3,"take":1},"before":{"accepted":0,"grant":0,"data":0,"active":0,"tail":0},"expect":{"accepted":0,"grant":0,"data":0,"active":0,"tail":0}}
+{"inputs":{"rst":1,"words":46335,"valid":2,"last":3,"take":1},"before":{"accepted":0,"grant":0,"data":0,"active":0,"tail":0},"expect":{"accepted":2,"grant":2,"data":180,"active":1,"tail":1}}
+{"inputs":{"rst":0,"words":46348,"valid":3,"last":3,"take":1},"before":{"accepted":1,"grant":1,"data":12,"active":1,"tail":1},"expect":{"accepted":2,"grant":2,"data":181,"active":1,"tail":1}}

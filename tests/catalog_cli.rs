@@ -299,11 +299,11 @@ fn check_covers_public_signatures_and_warns_without_blocking_specialization() {
     let cwd = Path::new(".");
     let checked = query(cwd, &["check", "--catalog", "stdlib/catalog.toml"]);
     assert_eq!(checked["status"], "ok");
-    assert_eq!(checked["checked"].as_object().unwrap().len(), 39);
-    assert_eq!(checked["sources"], 54);
+    assert_eq!(checked["checked"].as_object().unwrap().len(), 40);
+    assert_eq!(checked["sources"], 55);
     assert_eq!(checked["keys"].as_array().unwrap().len(), 7);
     let samples = checked["samples"].as_object().unwrap();
-    assert_eq!(samples.len(), 15);
+    assert_eq!(samples.len(), 16);
     for op in [
         "slot",
         "fifo",
@@ -314,6 +314,7 @@ fn check_covers_public_signatures_and_warns_without_blocking_specialization() {
         "scatter",
         "crossing",
         "arbitrate",
+        "group_arbiter",
         "cut",
         "join_many",
         "ram_fifo",

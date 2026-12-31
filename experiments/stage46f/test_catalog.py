@@ -155,8 +155,9 @@ module User(in x:uint[8],out q:uint[8]) {{
     @unittest.skipUnless(XDL.is_file(), "build the release compiler")
     def test_shipped_components_require_no_experimental_catalog(self):
         result = json.loads(self.cli("check", "--std", "--json"))
-        stream = ("arbitrate", "broadcast", "crossing", "cut", "fifo", "gather", "join_many",
-                  "merge", "pipeline", "ram_fifo", "reorder", "repack", "route", "scatter", "slot")
+        stream = ("arbitrate", "broadcast", "crossing", "cut", "fifo", "gather", "group_arbiter",
+                  "join_many", "merge", "pipeline", "ram_fifo", "reorder", "repack", "route",
+                  "scatter", "slot")
         typed = {"std.stream." + name for name in stream}
         self.assertEqual(result["samples"], {member: {"T": "uint[8]"} for member in typed})
         self.assertEqual(set(result["checked"]), typed | {
