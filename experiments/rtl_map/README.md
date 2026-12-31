@@ -7,7 +7,7 @@
 | [TraceTop](../../examples/mapping/TraceTop.xdl#L7-L12) | `left` 和 `right` 共用 `TraceLane$STEP$1`，两条完整路径有各自的 `count[7:0]`。输入 `data_a/b` 对应左右 `data`。输出 `a/b` 分别由 `left.value/right.value` 驱动，对应父级 `left$value/right$value`。副本走 `twin` |
 | [TraceLane](../../examples/mapping/TraceLane.xdl#L6-L12) | 名为 `count` 的寄存器在复位后从 0 开始，每拍模 256 加 STEP。两个加法 `add_a`、`add_b` 各自连接到输出，同一实例内可合并，不得混用左右状态。`unused` 的异或无消费者，可删除。在两种原始 RTL 中三者均应存在 |
 | [顶层](../../examples/mapping/board.xdlt)与[右路](../../examples/mapping/right.xdlt) | 默认场景只有一个 10 ns 主钟。两路 `clk` 均接顶层，只有右路带外置子约束。只改 `data_a` 的最大输入预算要拒绝旧映射，RTL 和硬件保持不变 |
-| [Core32](../../examples/rv32/Core32.xdl#L2-L29) | 核实 `clk`、`req_valid`、`addr[31:0]`、`pc[31:0]`、`phase[2:0]`、`ip[31:0]`、`instruction[31:0]` 的声明、位与角色。`dec.insn` 和 `imm.insn` 均读 `instruction`，`regs` 接同一根时钟 |
+| [Core32](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/rv32/Core32.xdl#L2-L29) | 核实 `clk`、`req_valid`、`addr[31:0]`、`pc[31:0]`、`phase[2:0]`、`ip[31:0]`、`instruction[31:0]` 的声明、位与角色。`dec.insn` 和 `imm.insn` 均读 `instruction`，`regs` 接同一根时钟 |
 
 ## 基线复测
 

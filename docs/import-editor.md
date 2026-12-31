@@ -54,4 +54,4 @@ python3 -m xdl_tools.editor lsp --compiler target/release/xdl
 | --- | --- |
 | 语法和编译 | 除两种历史写法外，152 份示例第二遍排版不变。对 [AudioMeter](../examples/imports/AudioMeter.xdl) 用 `--emit sources` 列出的 15 份文件逐一排版，独立进程对照原件与内存覆盖版。只移除源列号后的 IR 相等，关闭源码注释后的 SV 和 Verilog-2001 相等 |
 | 标准流往返 | 未保存的 Leaf 触发 `E_NAME`，定位 `Top.u.v`。直接访问私有成员报 `E_VISIBILITY`。独立库清单内的 `"💡/gone.xdl"` 缺失时报 `E_IO`，落在第 2 行 UTF-16 区间 [22, 35)。传递导入的 Leaf 仅存在于内存时可以修复，关闭后重新报缺文件。时序约束只改内存也能发现错误和恢复 |
-| 共享成员 | 在 [Flags](../examples/imports/alerts/detail/Flags.xdl) 注入错误，同时定位 `AlarmPanel.supply.flags`（W=4）与 `AudioMeter.meter.flags`（W=2）。关闭 AlarmPanel 后只保留后一项，修复后清空 |
+| 共享成员 | 在 [Flags](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/imports/alerts/detail/Flags.xdl) 注入错误，同时定位 `AlarmPanel.supply.flags`（W=4）与 `AudioMeter.meter.flags`（W=2）。关闭 AlarmPanel 后只保留后一项，修复后清空 |

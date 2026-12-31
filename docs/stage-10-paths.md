@@ -30,7 +30,7 @@
 
 未缩小 R6a.2 的 `irq` 工程。用 [8b.4 生成器](../experiments/stage8b/system/__init__.py)核对工程源文件和固件清单。字级 RTLIL 中 BootRom 为 1 读 0 写，ScratchRam 为 1 读 1 写，两个 INIT 均按地址逐字核对。映射后 ROM 为常量解码，RAM 的每个位都落到寄存器。Liberty 触发器没有按镜像上电的保证，本项只检查映射前初值和映射后的时序，初始化行为另见 8b.4 功能验证。
 
-按位 0 和 31 各追踪七段传输。两端地址分别为 [ScratchRam](../examples/storage/mcu/ScratchRam.xdl#L19) 的第 0 与第 255 字，写入和读出分开查，共享的五段只计一次。各段以寄存器为界，不能把各自的最大延迟相加当作单周期路径。
+按位 0 和 31 各追踪七段传输。两端地址分别为 [ScratchRam](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/storage/mcu/ScratchRam.xdl#L19) 的第 0 与第 255 字，写入和读出分开查，共享的五段只计一次。各段以寄存器为界，不能把各自的最大延迟相加当作单周期路径。
 
 ```text
 IrqCore32.rhs → AxiBridge.payload → AxiInbox.write_data → Fabric.word
@@ -38,11 +38,11 @@ IrqCore32.rhs → AxiBridge.payload → AxiInbox.write_data → Fabric.word
              → Fabric.value → IrqCore32.result
 ```
 
-[违例报告](../experiments/stage10/paths/evidence/NativeMcu/max.txt)从 `g82733/Q` 到 `g82643/D`，对应 [CPU 操作数 rhs 的第 0 位](../examples/rv32/IrqCore32.xdl#L32) 至 [AXI 桥 payload 的第 0 位](../examples/axi_lite/AxiBridge.xdl#L55)。数据到达 11.428210 ns，要求在 9.863246 ns 前到达。该路径位于请求进入桥的第一段。该段是否能在特定指令下激活还需独立判定，没有添加例外。[每个端点](../experiments/stage10/paths/evidence/NativeMcu/endpoints.json)保留完整实例名，能区分多个同型接收器。未逐位验余下数据、地址、掩码、握手和外设，也未分析整套固件的动态路径。
+[违例报告](../experiments/stage10/paths/evidence/NativeMcu/max.txt)从 `g82733/Q` 到 `g82643/D`，对应 [CPU 操作数 rhs 的第 0 位](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/rv32/IrqCore32.xdl#L32) 至 [AXI 桥 payload 的第 0 位](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/axi_lite/AxiBridge.xdl#L55)。数据到达 11.428210 ns，要求在 9.863246 ns 前到达。该路径位于请求进入桥的第一段。该段是否能在特定指令下激活还需独立判定，没有添加例外。[每个端点](../experiments/stage10/paths/evidence/NativeMcu/endpoints.json)保留完整实例名，能区分多个同型接收器。未逐位验余下数据、地址、掩码、握手和外设，也未分析整套固件的动态路径。
 
 ### PE 和缓冲
 
-- [Pe](../experiments/stage10/paths/evidence/Pe/endpoints.json) 取 `weight[0,7]` 到 `result[15,31]` 的四个组合。[Mul8](../examples/mac/Mul8.xdl) 在字级已经展开成部分积及加减法，其中有 13 个加法单元。父层另有 [32 位累加](../examples/tiny_tpu/Pe.xdl#L22)。综合时只保留普通逻辑和寄存器。未检查整个阵列的级联、布线与广播。
+- [Pe](../experiments/stage10/paths/evidence/Pe/endpoints.json) 取 `weight[0,7]` 到 `result[15,31]` 的四个组合。[Mul8](../examples/mac/Mul8.xdl) 在字级已经展开成部分积及加减法，其中有 13 个加法单元。父层另有 [32 位累加](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/tiny_tpu/Pe.xdl#L22)。综合时只保留普通逻辑和寄存器。未检查整个阵列的级联、布线与广播。
 - [TileQueue](../experiments/stage10/paths/evidence/TileQueue/endpoints.json) 逐银行、逐槽取第 0 和 31 位。每个存储位各查输入至 D、Q 至输出两条路径。A 将输入的字节号放到行号，银行号放到行内字节号，B 直接按银行拼接。八个字级存储均保留异步读、同步写各一端口。只查原队列，未连同卷积整机一起映射。
 - [队列预算](../experiments/stage10/paths/evidence/TileQueue/base.xdlt)覆盖两个输入总线与两个输出总线的 320 位，输入转换时间 0.1 ns，输出负载 0.05 pF。这里只抽查上表的源终点对。Pe、TileQueue、NativeMcu 分别保留 8、11、158 个无预算 I/O 端口名，详见记录中的 `unconstrained_io`。未做复位释放检查或全设计收敛判定。
 

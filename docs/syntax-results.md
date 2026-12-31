@@ -2,7 +2,7 @@
 
 **采用 `next` 作为 XDL 初始核心语法。** 三套写法都通过了功能与等价检查。决定性差别出现在修改电路时。删掉状态更新后，`next` 能点名缺少定义的寄存器。只调整两个同类型输出的声明顺序，它也能保持原有接线。实现这些约束的代价很小，14 个电路的词法单元总数在本次样例里最低。
 
-这个选择限于[初始文法](syntax.md)中的组合逻辑和单时钟寄存器。保留 `clocked` 作为共享使能的对照，后续可以试验将一个具名使能作用到一组 `next` 方程。保留 `step` 研究整体状态转移，暂不采用依赖声明顺序的端口绑定。
+这个选择限于[初始文法](syntax.md)中的组合逻辑和单时钟寄存器。`clocked` 和 `step` 只在历史对照中使用。[当前示例](../examples/README.md)由原生 `xdl` 执行；复测本页时，[历史入口](../experiments/example_history.py)从 Git 读取同一修订的三套源码。
 
 ## 哪些修改改变了判断
 
@@ -26,20 +26,20 @@
 
 | 电路及重点 | 配置 | 向量 | next 单元 | clocked 单元 | step 单元 | 触发器 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MUX · 选择位与窄位宽 | 3 | 112 | [8](../examples/mux/next.xdl) | [8](../examples/mux/clocked.xdl) | [8](../examples/mux/step.xdl) | 0 |
-| 带进位加法器 · 进位输入与输出 | 3 | 112 | [78](../examples/adder/next.xdl) | [78](../examples/adder/clocked.xdl) | [78](../examples/adder/step.xdl) | 0 |
-| 优先编码器 · 最高位优先，零请求无效 | 1 | 16 | [6](../examples/encoder/next.xdl) | [6](../examples/encoder/clocked.xdl) | [6](../examples/encoder/step.xdl) | 0 |
-| ALU · 回绕加减、异或、与 | 3 | 224 | [120](../examples/alu/next.xdl) | [120](../examples/alu/clocked.xdl) | [120](../examples/alu/step.xdl) | 0 |
-| Blink · 半周期分频与复位 | 8 | 378 | [135](../examples/blink/next.xdl) | [135](../examples/blink/clocked.xdl) | [135](../examples/blink/step.xdl) | 26 |
-| 计数器 · 清零优先于使能 | 2 | 192 | [11](../examples/counter/next.xdl) | [11](../examples/counter/clocked.xdl) | [11](../examples/counter/step.xdl) | 4 |
-| 移位寄存器 · 新位进入最低位 | 2 | 192 | [8](../examples/shift/next.xdl) | [8](../examples/shift/clocked.xdl) | [8](../examples/shift/step.xdl) | 8 |
-| PWM · 零占空比与满刻度 | 2 | 260 | [26](../examples/pwm/next.xdl) | [26](../examples/pwm/clocked.xdl) | [26](../examples/pwm/step.xdl) | 4 |
-| 上升沿检测 · 复位首拍 | 1 | 160 | [4](../examples/edge_detect/next.xdl) | [4](../examples/edge_detect/clocked.xdl) | [4](../examples/edge_detect/step.xdl) | 2 |
-| 序列检测 · 10101 重叠匹配 | 1 | 192 | [10](../examples/detect101/next.xdl) | [9](../examples/detect101/clocked.xdl) | [9](../examples/detect101/step.xdl) | 3 |
-| 轮询仲裁 · 持续竞争和空闲 | 1 | 276 | [10](../examples/arbiter/next.xdl) | [10](../examples/arbiter/clocked.xdl) | [12](../examples/arbiter/step.xdl) | 3 |
-| 两级流水线 · 数据与气泡对齐 | 3 | 480 | [26](../examples/pipeline/next.xdl) | [26](../examples/pipeline/clocked.xdl) | [26](../examples/pipeline/step.xdl) | 18 |
-| 单项缓冲 · 阻塞及替换 | 3 | 576 | [20](../examples/elastic/next.xdl) | [20](../examples/elastic/clocked.xdl) | [20](../examples/elastic/step.xdl) | 9 |
-| 两项 FIFO · 满时同拍出入 | 3 | 576 | [50](../examples/fifo2/next.xdl) | [50](../examples/fifo2/clocked.xdl) | [50](../examples/fifo2/step.xdl) | 18 |
+| MUX · 选择位与窄位宽 | 3 | 112 | [8](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/mux/next.xdl) | [8](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/mux/clocked.xdl) | [8](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/mux/step.xdl) | 0 |
+| 带进位加法器 · 进位输入与输出 | 3 | 112 | [78](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/adder/next.xdl) | [78](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/adder/clocked.xdl) | [78](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/adder/step.xdl) | 0 |
+| 优先编码器 · 最高位优先，零请求无效 | 1 | 16 | [6](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/encoder/next.xdl) | [6](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/encoder/clocked.xdl) | [6](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/encoder/step.xdl) | 0 |
+| ALU · 回绕加减、异或、与 | 3 | 224 | [120](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/alu/next.xdl) | [120](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/alu/clocked.xdl) | [120](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/alu/step.xdl) | 0 |
+| Blink · 半周期分频与复位 | 8 | 378 | [135](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/blink/next.xdl) | [135](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/blink/clocked.xdl) | [135](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/blink/step.xdl) | 26 |
+| 计数器 · 清零优先于使能 | 2 | 192 | [11](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/counter/next.xdl) | [11](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/counter/clocked.xdl) | [11](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/counter/step.xdl) | 4 |
+| 移位寄存器 · 新位进入最低位 | 2 | 192 | [8](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/shift/next.xdl) | [8](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/shift/clocked.xdl) | [8](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/shift/step.xdl) | 8 |
+| PWM · 零占空比与满刻度 | 2 | 260 | [26](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/pwm/next.xdl) | [26](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/pwm/clocked.xdl) | [26](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/pwm/step.xdl) | 4 |
+| 上升沿检测 · 复位首拍 | 1 | 160 | [4](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/edge_detect/next.xdl) | [4](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/edge_detect/clocked.xdl) | [4](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/edge_detect/step.xdl) | 2 |
+| 序列检测 · 10101 重叠匹配 | 1 | 192 | [10](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/detect101/next.xdl) | [9](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/detect101/clocked.xdl) | [9](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/detect101/step.xdl) | 3 |
+| 轮询仲裁 · 持续竞争和空闲 | 1 | 276 | [10](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/arbiter/next.xdl) | [10](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/arbiter/clocked.xdl) | [12](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/arbiter/step.xdl) | 3 |
+| 两级流水线 · 数据与气泡对齐 | 3 | 480 | [26](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/pipeline/next.xdl) | [26](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/pipeline/clocked.xdl) | [26](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/pipeline/step.xdl) | 18 |
+| 单项缓冲 · 阻塞及替换 | 3 | 576 | [20](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/elastic/next.xdl) | [20](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/elastic/clocked.xdl) | [20](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/elastic/step.xdl) | 9 |
+| 两项 FIFO · 满时同拍出入 | 3 | 576 | [50](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/fifo2/next.xdl) | [50](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/fifo2/clocked.xdl) | [50](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/fifo2/step.xdl) | 18 |
 | 合计 | 36 | 3746 | 512 | 511 | 513 | 95 |
 
 - 101 检测器用逻辑与或条件选择器表达相同结果。仲裁器的 `step` 为整组状态增加忙闲选择，生成的逻辑略多。其余 12 项的总单元数一致，不能据此推断每个门都相同。

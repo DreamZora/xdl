@@ -56,7 +56,7 @@ yosys -p 'read_rtlil target/adder.gates.il; hierarchy -check -top Adder; check -
 [优化追溯](measurements/stage8a-tracking.json)检查同一夹具的十次新进程和常驻构建。改变源位置、特化、返回端口或约束再恢复，四份文件和位置表都与干净构建一致。注释开关两种模式下，Core32 分别核对 SV、V、字级和门级的 567、713、1,835、18,822 处位置。MCU 的两种直出另核对 7,220 和 49,849 处位置。
 
 - **F01 端点。** 交换固件不启用的 SPI 和 I²C 两条线，单看固件日志可能漏检。按四种文件各自读回的连接核对，均报 `Mcu.controller.sources[2]` 来源错误，可回到生成的 `Mcu.xdl` 第 283 行。对照[总线与中断的检查方法](../experiments/stage8a/SYSTEM.md#两类故障)。
-- **F04 字节地址。** 故意抹掉访存地址低位，中断核第 544 拍 `mtval` 从 `0x1079` 错成 `0x1078`，四种输出都回到 [IrqCore32 第 143 行](../examples/rv32/IrqCore32.xdl#L143)。同步陷阱核的旧反例仍在第 1,856 拍出错，对应 [MachineCore32 第 133 行](../examples/rv32/MachineCore32.xdl#L133)。两份直出还逐位查 D/Q 接线。
+- **F04 字节地址。** 故意抹掉访存地址低位，中断核第 544 拍 `mtval` 从 `0x1079` 错成 `0x1078`，四种输出都回到 [IrqCore32 第 143 行](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/rv32/IrqCore32.xdl#L143)。同步陷阱核的旧反例仍在第 1,856 拍出错，对应 [MachineCore32 第 133 行](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/rv32/MachineCore32.xdl#L133)。两份直出还逐位查 D/Q 接线。
 - **优化后的来源。** 字级两个加法器经 `opt_merge` 合并，两条输出均保留。字级未使用的 XOR 被清理，门级同一 XOR 却能与加法器传播位合并。穷举 65,536 对输入确认功能，另外用一个无负载 OR 证明 8 个门确实被删除。[测试](../experiments/stage8a/TRACKING.md)只覆盖该夹具与指定优化步骤。通用映射描述优化前交付物，不能凭线名消失判断任意优化后的对象去向。
 
 ## 导出成本
@@ -78,4 +78,4 @@ yosys -p 'read_rtlil target/adder.gates.il; hierarchy -check -top Adder; check -
 
 根据更新后的[主路线图](roadmap.md#实施顺序与依赖)，先完成 N1b 同钟父子异步复位与上游 PE、N2 完整阵列、DSP 和变长输出基线，再进行第一轮候选试验。8b 继续负责原生 ROM、RAM 与同步 FIFO。
 
-本阶段为 [F02 的八个场景](language-feedback.md#f02-的适用边界)保留两处控制类对照。固定 [IrqCsr](../examples/rv32/IrqCsr.xdl) 的 `mie` 更新与[控制器](../examples/interrupts/ApbIrq.xdl.in)的挂起位，比较现有 `next`、库和通用候选。验证写意图、屏蔽、复位、认领同拍新边沿以及四种输出能否指回字段。仅这两处通过不足以决定扩充语法。
+本阶段为 [F02 的八个场景](language-feedback.md#f02-的适用边界)保留两处控制类对照。固定 [IrqCsr](../examples/rv32/IrqCsr.xdl) 的 `mie` 更新与[控制器](../examples/interrupts/ApbIrq.xdl)的挂起位，比较现有 `next`、库和通用候选。验证写意图、屏蔽、复位、认领同拍新边沿以及四种输出能否指回字段。仅这两处通过不足以决定扩充语法。

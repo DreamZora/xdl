@@ -4,9 +4,9 @@
 
 ## 两份调用包和一个依赖
 
-[工程](../examples/stage47f/xdl.toml)固定左右两个包的版本。[Left](../examples/stage47f/left/Left.xdl) 以 A、[Right](../examples/stage47f/right/Right.xdl) 以 B 导入同一逻辑键 `acme.codec`。别名属于调用文件。同一文件重复导入同一键会报 `E_IMPORT`，不需要在全工程使用同一别名。
+[工程](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage47f/xdl.toml)固定左右两个包的版本。[Left](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage47f/left/Left.xdl) 以 A、[Right](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage47f/right/Right.xdl) 以 B 导入同一逻辑键 `acme.codec`。别名属于调用文件。同一文件重复导入同一键会报 `E_IMPORT`，不需要在全工程使用同一别名。
 
-[用户库](../examples/stage47f/codec/library.xdl)导出组合模块 Encode 和同步模块 Delay。前者经私有 Encoder 调用 `std.coding.XBinaryToGray`，后者调用 `std.queues.XDelay`。每路两次编码同一个 8 位字，另编码低 5 位作预览。两级延迟各存一个有效位和 8 位编码。同步高复位优先于推进。输出 `ready` 表示延迟后的有效位，无效时 `saved` 输出零。这里没有下游就绪握手。
+[用户库](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/stage47f/codec/library.xdl)导出组合模块 Encode 和同步模块 Delay。前者经私有 Encoder 调用 `std.coding.XBinaryToGray`，后者调用 `std.queues.XDelay`。每路两次编码同一个 8 位字，另编码低 5 位作预览。两级延迟各存一个有效位和 8 位编码。同步高复位优先于推进。输出 `ready` 表示延迟后的有效位，无效时 `saved` 输出零。这里没有下游就绪握手。
 
 [四份工程](../experiments/stage47f/__init__.py)使用同一顶层。std 直接使用标准库的组合和时序模块。inline 在六个调用处展开无状态表达式，仍使用标准库的时序模块。swap 保留键、库名、签名与参数，切换到另一个用户库副本并在私有叶逐位取反，故意使行为改变。试验使用独立副本及其锁，原工程另用入库锁校验。
 

@@ -22,7 +22,7 @@
 | 字级 RTLIL | 14,962 / 9,484 | 3,345 / 1,261 | 2 | 4,410 | 28.003 |
 | 门级 RTLIL | 14,557 / 9,484 | 11,555 / 9,484 | 0 | 申请 20,809，容量 7,680 | 放置失败 |
 
-双 RTL 映射后比字级多出的四个触发器可以追到 [Core32.phase](../examples/rv32/Core32.xdl#L23)。四份源码映射均指向同一个三位寄存器。两份 RTL 经器件综合后，`cpu.phase` 的 8 个位置中有 7 个是实际的 `SB_DFF` 输出，另一个位置为 `x`。七个输出与 `accessing`、`data_wait`、`decoding`、`executing`、`fetch_wait`、顶层 `instruction`、`retire` 共线。两级 RTLIL 对应 3 个 `SB_DFFSR` 输出。网表内编号仅在本次综合中有效。
+双 RTL 映射后比字级多出的四个触发器可以追到 [Core32.phase](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/rv32/Core32.xdl#L23)。四份源码映射均指向同一个三位寄存器。两份 RTL 经器件综合后，`cpu.phase` 的 8 个位置中有 7 个是实际的 `SB_DFF` 输出，另一个位置为 `x`。七个输出与 `accessing`、`data_wait`、`decoding`、`executing`、`fetch_wait`、顶层 `instruction`、`retire` 共线。两级 RTLIL 对应 3 个 `SB_DFFSR` 输出。网表内编号仅在本次综合中有效。
 
 **首次停止在门级的硬 RAM 数量检查。** [原有门级合同](stage-8b.md#8b3-仿真与四种输出)规定存储阵列逐位展开。补查直接读入的网表，`Fabric` 的 256 个字按地址与独立镜像相符，8,192 位与 8,192 个使能触发器的 Q 脚逐一对应。器件映射后仍为 8,192 个 `SB_DFFE`。继续实际放置，nextpnr 报告没有足够的 `ICESTORM_LC`。该路没有布线和回读结果，不能用其他三路的位流代替。
 

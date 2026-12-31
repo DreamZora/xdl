@@ -22,7 +22,7 @@ target/release/xdl "$d/typed/readout.xdl" --lib "$d/typed/pick.xdl" \
   --lib "$d/slot.xdl" --sim "$d/short.jsonl"
 ```
 
-默认 2×3，每格 4 位。第 6 拍读 (0,2)，沿后 `reply_value=6`。只把叶里的 `Grid[ROWS, COLS]` 改成 `Grid[COLS, ROWS]`，数据总宽仍为 24 位。[旧写法](../examples/sampling/compact/pick.xdl)在叶内恢复数组，进入叶前只有位串，四种输出都能生成，第 6 拍才得到错误的零。新写法在 [`connect` 处](../examples/sampling/typed/readout.xdl#L14)报 `E_TYPE`，同时给出[子模块字段声明](../examples/sampling/typed/pick.xdl#L8)和不同的维度。
+默认 2×3，每格 4 位。第 6 拍读 (0,2)，沿后 `reply_value=6`。只把叶里的 `Grid[ROWS, COLS]` 改成 `Grid[COLS, ROWS]`，数据总宽仍为 24 位。[旧写法](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/sampling/compact/pick.xdl)在叶内恢复数组，进入叶前只有位串，四种输出都能生成，第 6 拍才得到错误的零。新写法在 [`connect` 处](../examples/sampling/typed/readout.xdl#L14)报 `E_TYPE`，同时给出[子模块字段声明](../examples/sampling/typed/pick.xdl#L8)和不同的维度。
 
 ## 把载荷和回执按各自方向检查
 

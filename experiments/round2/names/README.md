@@ -21,10 +21,10 @@ python3 -m experiments.round2.names --check --json target/round2-names.json
 
 | 冻结源与冲突 | 当前 Rust 的 E_NAME 区间 | 工具建议 | 替换处 / 涉及行 | 限定上下文 | 移除七个全局保留词 |
 | --- | --- | --- | ---: | --- | --- |
-| [Cordic](../../../examples/dsp/Cordic.xdl#L17) 的 `launch` → `accept` | 17 行 [13,19) | `accept_data` | 5 / 5 | 接受 | 接受 |
-| [Rle](../../../examples/rle/Rle.xdl#L19) 的 `pop` → `send` | 19 行 [13,17) | `send_data` | 5 / 5 | 接受 | 接受 |
-| [Quant](../../../examples/conv/Quant.xdl#L3) 的 `lane` → `channel` | 3 行 [37,44) | `channel_data` | 5 / 3 | 接受 | 接受 |
-| [Window](../../../examples/window/Window.xdl#L24) 的 `take` → `from` | 24 行 [13,17) | `from_data` | 9 / 9 | E_NAME | 接受 |
+| [Cordic](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/dsp/Cordic.xdl#L17) 的 `launch` → `accept` | 17 行 [13,19) | `accept_data` | 5 / 5 | 接受 | 接受 |
+| [Rle](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/rle/Rle.xdl#L19) 的 `pop` → `send` | 19 行 [13,17) | `send_data` | 5 / 5 | 接受 | 接受 |
+| [Quant](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/conv/Quant.xdl#L3) 的 `lane` → `channel` | 3 行 [37,44) | `channel_data` | 5 / 3 | 接受 | 接受 |
+| [Window](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/window/Window.xdl#L24) 的 `take` → `from` | 24 行 [13,17) | `from_data` | 9 / 9 | E_NAME | 接受 |
 
 行列从 1 开始，结束列不含在内。前三例复用[已有反例](../../../docs/language-feedback.md#补充反馈的验证边界)。第四例是新增的流控局部绑定冲突。表中后两列的“接受”只表示候选解析成功。四份冲突源码直接交给 Rust 均被拒绝。
 

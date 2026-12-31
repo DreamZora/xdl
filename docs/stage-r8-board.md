@@ -34,7 +34,7 @@
 | iCE40 HX1K | 36 FF | 57 LC | 6,423 ps | +33,577 ps | phase[1] 到 queue.front[3] |
 | ECP5 85F | 36 FF | 67 COMB | 4,682 ps | +35,318 ps | phase[4] 到 queue.front[2] |
 
-两组起点均在 [UartTx 第 12 行](../examples/uart/UartTx.xdl#L12)，终点在 [Fifo2 第 8 行](../examples/fifo2/next.xdl#L8)。各自按映射后的实际单元和同一源对象回查。不同架构的 LC、COMB 打包口径不同。这组数据只说明单个设计在固定器件、速度模型和种子下的差异。
+两组起点均在 [UartTx 第 12 行](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/uart/UartTx.xdl#L12)，终点在 [Fifo2 第 8 行](../examples/fifo2/next.xdl#L8)。各自按映射后的实际单元和同一源对象回查。不同架构的 LC、COMB 打包口径不同。这组数据只说明单个设计在固定器件、速度模型和种子下的差异。
 
 复位修复和映射元数据更新后，用同一版 86616c44 编译器另行重跑两种器件上的 UART。iCE40 的两档时序和位流读回、ECP5 的布线和回源均保持一致。两份 JSON 摘要与各自初次归档逐字段对照时，只有编译器身份和证据摘要变化。
 

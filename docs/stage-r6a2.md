@@ -11,7 +11,7 @@
 
 [IrqCore32](../examples/rv32/IrqCore32.xdl) 和 [IrqCsr](../examples/rv32/IrqCsr.xdl) 延续 [R6a.1](stage-r6a1.md) 的单 hart、仅 M 模式、直接向量与同步复位。按 [RISC-V 机器态 1.13](https://docs.riscv.org/reference/isa/v20260120/priv/machine.html) 选择机器外部、软件、定时器三类中断及其优先级。`mie` 和 `mip` 只实现对应三位。新取指边界可采纳中断，已被反压的请求必须保持。在途访问先完成或触发同步异常。中断入口保存未执行 PC，没有指令提交、寄存器写回或取指请求。
 
-[十槽 MCU](../experiments/interrupts/generate.py) 保留原来的七个 APB 外设，另接[外部控制器](../examples/interrupts/ApbIrq.xdl.in)、[64 位机器定时器](../examples/interrupts/ApbMtime.xdl)和[软件中断寄存器](../examples/interrupts/ApbMsip.xdl)。机器定时器、软件中断直接连接核。外部源按 UART 电平、GPIO 位 0 上升沿、SPI 和 I²C 完成电平编号。控制器采用[项目定义的认领和完成协议](../experiments/interrupts/README.md#地址和副作用)，单一服务上下文，固定优先级，重复边沿可合并。未实现标准 PLIC、嵌套抢占、跨时钟同步或完整特权架构。
+[十槽 MCU](../experiments/interrupts/generate.py) 保留原来的七个 APB 外设，另接[外部控制器](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/interrupts/ApbIrq.xdl.in)、[64 位机器定时器](../examples/interrupts/ApbMtime.xdl)和[软件中断寄存器](../examples/interrupts/ApbMsip.xdl)。机器定时器、软件中断直接连接核。外部源按 UART 电平、GPIO 位 0 上升沿、SPI 和 I²C 完成电平编号。控制器采用[项目定义的认领和完成协议](../experiments/interrupts/README.md#地址和副作用)，单一服务上下文，固定优先级，重复边沿可合并。未实现标准 PLIC、嵌套抢占、跨时钟同步或完整特权架构。
 
 [配对固件](../experiments/interrupts/devices.S) 先使三类中断同时挂起。两版都做有界等待，检查 `PENDING=3` 和 `mip=0x888`。中断版第 415 拍打开 MIE，轮询版保持关闭，在软件中按类别分派。两版均发送 `0x41`、接收 `0x5a`，第一次 GPIO 服务期间再送一次上升沿。下表按复位为第 1 拍，列出中断版的实际采样。
 

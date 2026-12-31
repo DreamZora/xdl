@@ -4,7 +4,7 @@
 
 ## 为什么单独试这三项
 
-- [中断认领](../examples/interrupts/ApbIrq.xdl.in)从候选中取最低置位。位图分配也需要这个选择。`XFirstOne` 只产生独热位及空、多选信息。资格过滤、认领和撤销仍在调用方。[固定八位对照](../experiments/stage22/ref/MaskedPick.xdl)用逐位优先选择。
+- [中断认领](../examples/interrupts/ApbIrq.xdl)从候选中取最低置位。位图分配也需要这个选择。`XFirstOne` 只产生独热位及空、多选信息。资格过滤、认领和撤销仍在调用方。[固定八位对照](../experiments/stage22/ref/MaskedPick.xdl)用逐位优先选择。
 - [定点流水](../examples/dsp/FixedPipe.xdl)和[滤波器](../examples/dsp/Fir5.xdl)分别处理舍入与饱和。原 `XNarrow` 不移动小数点。`XRoundEven` 先保留进位再舍入，`Quantize` 另算饱和后的残差。[固定三位小数对照](../experiments/stage22/ref/Quantize.xdl)直接比较余数与半份，再做上下界判断。
 - [三级链](stage-round2.md)的反向就绪深度为 3。[原单槽和 FIFO](stage-13.md)各保留一级反向路径。沿用[接口组合](stage-21.md)的显式连接，分别验证允许满替换的 `StoredFifo` 和需要切断就绪路径的 `GrantPair`。后者把来源与载荷一起存入 `XCutReady`。[直写对照](../experiments/stage22/ref/GrantPair.xdl)使用两个固定字、计数器和首字指针。两版满时只允许出队，首次释放沿不能再接受。添加容量或延迟前都需调用者同意其时序合同。
 
