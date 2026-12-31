@@ -4,10 +4,12 @@
 
 | 采样工程 | 长阻塞可收几项 | 首笔延迟 / 满载间隔（拍） | SV 综合触发器 / 组合单元 | 最长逻辑级数 |
 | --- | ---: | ---: | ---: | ---: |
-| [先仲裁、直通](../experiments/stage169/frame/direct.json) | 0 | 0 / 1 | 19 / 99 | 19 |
-| [先仲裁、切反压、两级流水](../experiments/stage169/frame/cut.json) | 3 | 2 / 1 | 49 / 154 | 12 |
-| [先给每路切反压、再仲裁](../experiments/stage169/frame/lanes.json) | 2 | 0 / 1 | 39 / 149 | 20 |
-| [先仲裁、单槽换钟](../experiments/stage169/frame/cross.json) | 1 | 4 / 7 | 44 / 121 | 12 |
+| [先仲裁、直通](../experiments/stage169/frame/direct.json) | 0 | 0 / 1 | 19 / 91 | 17 |
+| [先仲裁、切反压、两级流水](../experiments/stage169/frame/cut.json) | 3 | 2 / 1 | 49 / 146 | 12 |
+| [先给每路切反压、再仲裁](../experiments/stage169/frame/lanes.json) | 2 | 0 / 1 | 39 / 141 | 18 |
+| [先仲裁、单槽换钟](../experiments/stage169/frame/cross.json) | 1 | 4 / 7 | 44 / 113 | 12 |
+
+[分组仲裁器](../stdlib/std/stream/group_arbiter.xdl)来自标准根，三个同钟方案不再依赖试用根。相对 `de0d78c8` 的掩码实现，四档各少 8 个通用组合单元，直通和分路缓冲各缩短 2 级。触发器数、1,514 个事件的逐脚记录、各档容量和延迟不变。
 
 时间从沿前接受算到沿前交付。换钟数字仅适用于两时钟同频同相，另以周期比 2:3 和 3:2 核对逐笔结果。面积与逻辑级数包含接收端的帧累加器和独立寄存器。每档[手写基线](../experiments/stage169/frame/hand)和[生成实现](../experiments/stage169/frame/generated)的同格式逻辑成本一致。只有直通档仍有从消费端 `take` 到入口 `ready` 的组合路径。最长链统计的是 Yosys 通用网表逻辑级数，器件上的最慢路径另按 [HX8K 引脚、时钟与回放合同](../experiments/through172/physical/plan.md)检查。
 
@@ -19,7 +21,7 @@
 x=target/release/xdl
 d=experiments/stage169/frame
 out=$(mktemp -d)
-set -- --library-root stdlib --library-root experiments/stage168/lib
+set -- --library-root stdlib
 "$x" wiring plan "$d/cut.json" "$@"
 "$x" wiring emit "$d/cut.json" chain "$@" > "$out/frame_path.xdl"
 "$x" wiring check "$d/cut.json" "$out/frame_path.xdl" "$@"
@@ -51,4 +53,4 @@ set -- --library-root stdlib --library-root experiments/stage168/lib
 
 [隔离反例](../experiments/stage169/rejections.py)分别交换两路数据和两路就绪信号，分别定位 `spill_0.src.data` 和 `spill_0.dst.ready`。去掉尾标在 `pick.last` 被拒绝；不经邮箱向接收端传有效位触发 `E_CDC`，让仲裁器就绪依赖自己触发 `E_COMB_LOOP`。反之，保持连接却在尾项受阻时提前清零，需要行为检查：第 70 个事件帧和应为 124，实际 41。
 
-合并程序 `4ead3aeb` 的普通版与静态 ORC 版分别在隔离环境复核[帧流四档](../experiments/stage169/frame/results.json)和[回执及整机轨迹](../experiments/stage169/response/results.json)。手写基线与判据：帧流 `70b74550`、响应 `1fcb60b2` 和 `3a3a2a4c`。原生实现 `deb537b8`。两组工程验收见 `e8afbde7`、`b5b134af`、`613126a7` 和 `85701da0`。从仓库根运行 `cargo test --locked --test wiring_chain --test wiring_cli --test wiring_stream`；按[帧流](../experiments/stage169/frame/README.md)和[响应](../experiments/stage169/response/README.md)命令复验独立日历、故障恢复、解释器、静态 ORC、双 RTL 和两级 RTLIL 综合前后结果。
+[帧流四档](../experiments/stage169/frame/results.json)在 `09ecfb9c` 切换到正式库 `761a26fb`，以 `bb43ba19` 的普通及静态 ORC 程序复测。旧实现用 `de0d78c8` 的输入与记录复验。[回执及整机轨迹](../experiments/stage169/response/results.json)不含该仲裁器，沿用 `4ead3aeb` 的两版隔离验收。手写基线与判据：帧流 `70b74550`、响应 `1fcb60b2` 和 `3a3a2a4c`。原生实现 `deb537b8`。两组工程验收见 `e8afbde7`、`b5b134af`、`613126a7` 和 `85701da0`。从仓库根运行 `cargo test --locked --test wiring_chain --test wiring_cli --test wiring_stream`；按[帧流](../experiments/stage169/frame/README.md)和[响应](../experiments/stage169/response/README.md)命令复验独立日历、故障恢复、解释器、静态 ORC、双 RTL 和两级 RTLIL 综合前后结果。
