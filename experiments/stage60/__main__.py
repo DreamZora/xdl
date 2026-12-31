@@ -2,22 +2,35 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 
 from xdl_tools.coverage import require
 from xdl_tools.project.manifest import digest
-from ..stage59source.__main__ import MODEL, ROWS, SOURCE, events, vectors
+from ..evidence import read_bytes, read_json
+from ..stage59source.__main__ import MODEL, ROWS, events, vectors
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PACKAGE = ROOT / "extensions/ice40/product"
-SOURCES = {"explicit": SOURCE, "packed": HERE.parent / "stage59packed/Product.xdl"}
+REVISION = "06d2a175080cf209154d982dfc5ef9c246f1fa61896066ab4d11d400cdb08948"
+SOURCES = {"explicit": "examples/stage59/Product.xdl", "packed": "experiments/stage59packed/Product.xdl"}
 
 
-def call(*args, status=0, error=None):
-    proc = subprocess.run(args, capture_output=True, text=True, timeout=180)
+def stage_sources(root):
+    # The path relative to the compiler's working directory survives as Yosys src.
+    root.mkdir()
+    for source in SOURCES.values():
+        path = root / source
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(read_bytes(REVISION, source))
+
+
+def call(*args, status=0, error=None, cwd=ROOT):
+    proc = subprocess.run(args, cwd=cwd, env=dict(os.environ, PYTHONPATH=str(ROOT)),
+                          capture_output=True, text=True, timeout=180)
     require(proc.returncode == status, f"{args[0]}: {proc.returncode} {proc.stderr[-512:]}")
     if error:
         require(error in proc.stderr and not proc.stdout, (error, proc.stderr[-512:]))
@@ -50,7 +63,7 @@ def exercise(args, name, mode, depth):
               SOURCES[name], "-P", f"MODE={mode}", "-P", f"STAGES={depth}", "--compiler", args.compiler]
     folder = work / "delivery"
     options = ["--replay", work/"plan.json", "--vectors", work/"events.jsonl", "--model-root", args.model_root]
-    result = call(*script, "--out", folder, *options)
+    result = call(*script, "--out", folder, *options, cwd=args.inputs)
     record = json.loads((folder/"replay.json").read_bytes())
     require(result["functional_replay"] == record["functional_replay"] == record["status"] == "passed"
             and result["artifacts"]["replay.json"] == digest(folder/"replay.json")
@@ -60,8 +73,9 @@ def exercise(args, name, mode, depth):
             and record["clocks"]["clk"]["checked"] == ROWS and record["events"] == 3*ROWS+2
             and record["checked"] == 3*ROWS+1 and not record["mismatches"] and record["first"] is None
             and record["timing"] == result["timing"] == record["pins"]["status"] == "not_run", case)
-    require(result == call(*script, "--out", folder, *options, "--check"), "non-reproducible delivery")
-    return case, dict(source=digest(SOURCES[name]), script=result["script"], replay=record)
+    require(result == call(*script, "--out", folder, *options, "--check", cwd=args.inputs),
+            "non-reproducible delivery")
+    return case, dict(source=digest(args.inputs / SOURCES[name]), script=result["script"], replay=record)
 
 
 def faults(args):
@@ -101,9 +115,14 @@ def main():
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--compare", action="store_true")
     args = cli.parse_args()
+    args.compiler = args.compiler.resolve(strict=True)
+    args.model_root = args.model_root.resolve(strict=True)
+    args.out = args.out.resolve()
     args.out.mkdir(parents=True)
+    args.inputs = args.out / "inputs"
+    stage_sources(args.inputs)
     subprocess.run([args.compiler, "--extension", PACKAGE, "--emit", "extension-lock",
-                    "-o", args.out/"lock"], check=True)
+                    "-o", args.out/"lock"], cwd=args.inputs, check=True)
     with ThreadPoolExecutor(max_workers=4) as pool:
         jobs = [pool.submit(exercise, args, name, mode, depth)
                 for name in SOURCES for mode in (1, 2) for depth in (2, 3)]
@@ -112,7 +131,7 @@ def main():
                   package=digest(PACKAGE/"package.toml"))
     (args.out/"results.json").write_text(json.dumps(report, sort_keys=True, indent=2) + "\n")
     if args.compare:
-        prior = json.loads((HERE/"results.json").read_bytes())
+        prior = read_json(REVISION, "experiments/stage60/results.json")
         require(dict(prior, compiler=report["compiler"]) == report, "changed arithmetic replay")
     print(f"{len(cases)} rebuilt cases, {ROWS} captures each", report["faults"])
 

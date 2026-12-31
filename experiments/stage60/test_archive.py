@@ -4,16 +4,22 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from pathlib import Path
 
-from .__main__ import HERE, SOURCES, MODEL, PACKAGE, ROWS, digest, prepare
+from ..evidence import read_json
+from .__main__ import HERE, REVISION, SOURCES, MODEL, PACKAGE, ROWS, digest, prepare, stage_sources
 
 
 class Archive(TestCase):
     def test_mapping_and_inputs(self):
         report = json.loads((HERE/"results.json").read_bytes())
-        previous = json.loads((HERE.parent/"stage59external/results.json").read_bytes())
+        self.assertEqual(report, read_json(REVISION, "experiments/stage60/results.json"))
+        previous = read_json(REVISION, "experiments/stage59external/results.json")
         self.assertEqual(report["package"], digest(PACKAGE/"package.toml"))
         self.assertEqual(report["cases"].keys(), previous["cases"].keys())
         with TemporaryDirectory() as tmp:
+            inputs = Path(tmp) / "inputs"
+            stage_sources(inputs)
+            self.assertEqual({str(p.relative_to(inputs)) for p in inputs.rglob("*.xdl")},
+                             {"examples/stage59/Product.xdl", "experiments/stage59packed/Product.xdl"})
             for depth in (2, 3):
                 for mode in (1, 2):
                     dest = Path(tmp) / f"{depth}-{mode}"
@@ -23,7 +29,7 @@ class Archive(TestCase):
                     for name, source in SOURCES.items():
                         case = f"{name}-{mode}-{depth}"
                         current, prior = report["cases"][case], previous["cases"][case]
-                        self.assertEqual(current["source"], digest(source))
+                        self.assertEqual(current["source"], digest(inputs / source))
                         self.assertEqual(current["script"], prior["script"])
                         row = current["replay"]
                         self.assertEqual(row["status"], "passed")
