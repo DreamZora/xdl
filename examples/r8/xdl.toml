@@ -1,0 +1,5 @@
+version = 1
+top = "BoardIo"
+source = "BoardIo.xdl"
+params = { TICKS = 3 }
+tests = { mmio = "mmio.jsonl" }

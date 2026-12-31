@@ -10,13 +10,15 @@ import re
 import shutil
 import subprocess
 
+from ..example_history import ROOT as HISTORY
 from ..r8.generate import named_domain
 from ..stage11.flow import MANIFEST, resolve, tools
 from . import audit, oracle
 from .audit import require
 
 HERE = Path(__file__).resolve().parent
-EXAMPLES = HERE.parents[1] / "examples"
+# Archive verification is tied to the exact three inputs used for the bitstreams.
+EXAMPLES = HISTORY / "examples"
 
 
 CASES = [

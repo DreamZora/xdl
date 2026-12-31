@@ -1,7 +1,7 @@
 // The AXI-Lite parent pairs AW and W, and gates write_req by full strobes.
 // A pulse resets the system state on the following system edge. The sticky
 // cause is cleared only by an external reset.
-module BoardIo(
+module BoardIo[TICKS: pos = 64](
     in clk: clock, in rst_n: reset, in write_req: bit @bus,
     in address: uint[32] @bus, in word: uint[32] @bus, in raddr: uint[32] @bus,
     in pin_sync: bit @bus, in tx_ready: bit @bus,
@@ -11,52 +11,58 @@ module BoardIo(
     out reboot: bit @bus, out cause: bit @bus,
     out success: bit @bus, out failure: bit @bus
 ) {
-    const TX = 8208
-    const GPIO = 8212
-    const WATCHDOG = 8216
-    const RESULT = 8220
+    // The DMA registers occupy the first four words at 0x2000.
+    const BASE = 8192
+    const TX = BASE + 16
+    const GPIO = BASE + 20
+    const WATCHDOG = BASE + 24
+    const RESULT = BASE + 28
+    const RELOAD = 165
+    struct Pad { enabled: bit, value: bit }
+    struct Flags { failed: bit, passed: bit }
+
     domain bus = rising(clk) reset async_sync low(rst_n)
     sync bus {
-        reg countdown: uint[7] = 0
+        reg countdown: uint[$uint_bits(TICKS)] = 0
         reg expired: bit = 0
         reg prior: bit = 0
-        reg high_out: bit = 0
-        reg driving: bit = 0
-        reg passed: bit = 0
-        reg failed: bit = 0
+        reg pad: Pad = Pad.zero
+        reg flags: Flags = Flags.zero
 
         let tx_ok = (address == TX) & tx_ready & (word < 256)
         let pin_ok = (address == GPIO) & (word < 4)
-        let wd_ok = (address == WATCHDOG) & ((word == 0) | (word == 165))
+        let wd_ok = (address == WATCHDOG) & ((word == 0) | (word == RELOAD))
         let report_ok = (address == RESULT) & ((word == 1) | (word == 2))
         let commit_io = write_req & !expired
         let kick = commit_io & wd_ok
         let timeout = (countdown == 1) & !kick
-        let zeros = word & 0
-        let pad = cat(slice(zeros, 28, 0), cat(pin_sync, cat(driving, high_out)))
-        let result = cat(slice(zeros, 29, 0), cat(failed, passed))
-
-        next countdown = kick ? (word == 165 ? 64 : 0) :
+        next countdown = kick ? (word == RELOAD ? TICKS : 0) :
                          (countdown == 0 ? 0 : countdown -% 1)
         next expired = timeout
         next prior = prior | timeout
-        next high_out = !expired & (commit_io & pin_ok ? bit_at(word, 0) : high_out)
-        next driving = !expired & (commit_io & pin_ok ? bit_at(word, 1) : driving)
-        next passed = !expired & (passed | (commit_io & report_ok & (word == 1)))
-        next failed = !expired & (failed | (commit_io & report_ok & (word == 2)))
+
+        let pin_write = unpack(Pad, slice(word, 1, 0))
+        let report = unpack(Flags, pack(flags) | slice(word, 1, 0))
+        next pad = expired ? Pad.zero : commit_io & pin_ok ? pin_write : pad
+        next flags = expired ? Flags.zero : commit_io & report_ok ? report : flags
+
+        let pin_pad: uint[32 - 1 - $packed_width(Pad)] = 0
+        let flag_pad: uint[32 - $packed_width(Flags)] = 0
+        let pins = cat(pin_pad, cat(pin_sync, pack(pad)))
+        let result = cat(flag_pad, pack(flags))
 
         drive allowed = tx_ok | pin_ok | wd_ok | report_ok
         drive readable = (raddr == TX) | (raddr == GPIO) | (raddr == WATCHDOG) | (raddr == RESULT)
         drive reply = raddr == TX ? (tx_ready ? 1 : 0) :
-                      raddr == GPIO ? pad : raddr == WATCHDOG ? (prior ? 1 : 0) :
+                      raddr == GPIO ? pins : raddr == WATCHDOG ? (prior ? 1 : 0) :
                       raddr == RESULT ? result : 0
-        drive pad_data = high_out
-        drive pad_drive = driving
+        drive pad_data = pad.value
+        drive pad_drive = pad.enabled
         drive push = commit_io & tx_ok
         drive payload = slice(word, 7, 0)
         drive reboot = expired
         drive cause = prior
-        drive success = passed
-        drive failure = failed
+        drive success = flags.passed
+        drive failure = flags.failed
     }
 }

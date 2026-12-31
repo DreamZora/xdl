@@ -1,5 +1,5 @@
-// Generated libraries bind these two domain names to board clock inputs.
-module R8Top[DIV: pos = 25](
+// The board's 12.5 MHz serial clock gives 25 clocks per bit at 500 kbaud.
+module R8Top[DIV: pos = 12500000 / 500000, DEPTH: pos = 4](
     in sys_clk: clock, in io_clk: clock, in rst_n: reset,
     in gpio_i: bit @async, out uart_tx: bit @serial,
     out gpio_o: bit @sys, out gpio_oe: bit @sys,
@@ -7,7 +7,7 @@ module R8Top[DIV: pos = 25](
 ) {
     domain sys = rising(sys_clk) reset async_sync low(rst_n)
     domain serial = rising(io_clk) reset async_sync low(rst_n)
-    channel bytes: async_fifo[8, 4] from sys to serial
+    channel bytes: async_fifo[8, DEPTH] from sys to serial
 
     sync sys {
         sync_level pad = gpio_i
