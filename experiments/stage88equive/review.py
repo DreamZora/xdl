@@ -8,8 +8,8 @@ from ..stage7d.measure import digest
 from ..stage74.report import require
 from ..stage88equiv.review import read
 from ..stage88equivd.review import RESULT as HARDWARE, review as replay
-from ..stage88verify import HERE as VERIFY, PROGRAMS
-from ..stage88verify.review import validate
+from ..stage88verify import PROGRAMS
+from ..stage88verify.review import original_controls
 from . import HERE
 from .matrix import inputs, matrix
 
@@ -46,8 +46,7 @@ def verify_matrix(rows):
 
 
 def review(data):
-    controls = read(VERIFY / "results/controls.json.gz")
-    validate(controls)
+    controls = original_controls()
     require(data["programs"] == PROGRAMS == controls["build"]["programs"], "wrong build")
     require(data["boundary"] == BOUNDARY, "changed source boundary")
     require(data["hardware"] == dict(archive=digest(HARDWARE), new_replays=0), "replay attribution")

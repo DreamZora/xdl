@@ -4,24 +4,36 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
+from ..evidence import read_json
 from ..stage72 import encode
 from ..stage74 import digest
 from ..stage74.report import require
 from ..stage82delivery import read
-from ..stage88generate import HERE as ORIGINAL
 from ..stage88generate.review import peaks as grouped, validate as freeze
 from ..stage88stream.ram import ram_source
 from . import HERE, PROGRAMS, SOURCES, PATCH
 from .probe import MODES
 from .rows import cases
 
+ARCHIVE = "a840021060ab4446e648f6a145a76d4838f7f3811fb14ab97b572083cf133ae9"
+
 
 def validate(data):
-    old = read(ORIGINAL / "results/controls.json.gz")
+    old = read_json(ARCHIVE, "experiments/stage88generate/results/controls.json.gz")
     freeze(old)
     old["build"].update(programs=PROGRAMS, sources=SOURCES, compact=digest(PATCH))
     old["edges"]["programs"] = list(PROGRAMS.values())
     require(encode(data) == encode(old), "changed inputs, output, programs or first error")
+
+
+def original_controls():
+    controls = read_json(ARCHIVE, "experiments/stage88verify/results/controls.json.gz")
+    validate(controls)
+    return controls
+
+
+def original_seed():
+    return read_json(ARCHIVE, "experiments/stage88verify/results/seed.json.gz")
 
 
 def peaks(rss, token):
@@ -76,7 +88,7 @@ def rows(report, tree):
 
 def probes(raw, systems):
     require(raw.keys() == PROGRAMS.keys(), "missing probes")
-    generated = read(ORIGINAL / "results/probe.json.gz")["A"]["cases"]
+    generated = read_json(ARCHIVE, "experiments/stage88generate/results/probe.json.gz")["A"]["cases"]
     expected = {f"{name}/{mode}" for name in systems for mode in MODES}
     result = {}
     for role, data in raw.items():

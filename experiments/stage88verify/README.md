@@ -28,7 +28,9 @@ taskset -c 3 python3 -m experiments.stage88verify.review "$work"
 
 [构建器](build.py)依次在 RC2 归档上加 [88b](../stage88stream/stream.patch) 和 [88d](../stage88generate/generate.patch)，再只对 B 应用[本轮补丁](verify.patch)。[功能录制](prepare.py)沿用原测试输入和完整 CLI 诊断。[解析探针](probe.py)另建带观察点的静态程序，只核对各阶段的驻留及最终回复。[紧凑行反例](rows.py)覆盖两种目标、单元和导线、非对象伪造、转义后重复键以及多个故障并存。[峰值](__main__.py)只用无插桩程序的独立进程高水位。采集器不含正式计时，重排和故障路径不计入完整交付。
 
-[离线验收](review.py)重建 91 份输入，查全部输入和首错摘要、解码路径与 378 次命令。诊断输出所用的定义顺序来自 88d，保留每次 `VmHWM` 读数的回落。峰值表的 `emit` 是 `netmap` 或 `map` 同一命令的分组名，不重复计数。
+[离线验收](review.py)以 `a8400210` 中的 88d 控制和探针记录为对照，核验调用方指定目录的实际结果。后续[首错对照](../stage88equive/review.py)与[恢复检查](../stage88guard/extra.py)读取同一修订的 88e 控制、种子和逐行结果；[集成验收](../integration/hardware/guards.py)另以 `d9a65193` 的 88f 记录核对新程序实测回复。
+
+复核时重建 91 份输入，查全部输入和首错摘要、解码路径与 378 次命令。诊断输出所用的定义顺序来自 88d，保留每次 `VmHWM` 读数的回落。峰值表的 `emit` 是 `netmap` 或 `map` 同一命令的分组名，不重复计数。
 
 ```sh
 python3 -m experiments.stage88verify.review

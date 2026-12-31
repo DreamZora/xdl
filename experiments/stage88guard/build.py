@@ -7,10 +7,8 @@ import subprocess
 from ..stage72 import encode
 from ..stage74 import digest
 from ..stage74.report import require
-from ..stage82delivery import read
-from ..stage88verify import HERE as BASE
 from ..stage88verify.build import binary, compile_tree, source, extract as previous
-from ..stage88verify.review import validate
+from ..stage88verify.review import original_controls
 from . import PATCH, PROGRAMS, SOURCES
 
 
@@ -22,8 +20,7 @@ def extract(tree, role):
 
 
 def baseline():
-    controls = read(BASE / "results/controls.json.gz")
-    validate(controls)
+    controls = original_controls()
     controls["build"].update(programs=PROGRAMS, sources=SOURCES, guard=digest(PATCH))
     controls["edges"]["programs"] = list(PROGRAMS.values())
     return controls
