@@ -1,11 +1,16 @@
 """Direct std.coding calls in the two public cross-domain fixtures."""
 from pathlib import Path
 
+from ...evidence import read_bytes
 from ...stage80second import hierarchy
 
 HERE = Path(__file__).resolve().parent
-PREVIOUS = HERE.parents[1]/"stage80second/results.json"
+SECOND = "20ebcc06f7d09cb80b20ceda68d5c332bc740907632f222a6f9df59663d951a5"
 ARMS = ("std-mux", "std-decode", "std-both")
+
+
+def second_input(name):
+    return read_bytes(SECOND, Path("experiments/stage80second") / name)
 
 
 def graph(top, arm):

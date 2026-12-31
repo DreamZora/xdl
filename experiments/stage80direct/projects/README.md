@@ -8,14 +8,17 @@
 
 ## 从仓库根复测
 
+从 Git 提交 `20ebcc06` 读取第二轮实测结果和原锁。RC2 工具身份按[原始双构建凭据](../../stage80select/README.md)核对。带锁与无锁工程共用[冻结的 CordicShift](../../stage80second/__init__.py)，不读取现行 DSP 示例。
+
 按[双构建说明](../../stage83build/README.md)准备 RC2 的静态包和同修订 ORC。使用 Python 3.14、LLVM 21、Yosys 0.52、Icarus 12.0。下列命令只执行候选的硬件回放。每个任务独立使用临时目录，四个任务并发，去掉 `--jobs 4` 可串行。
 
 ```sh
 set -eu
 build=target/p83build/one
+work=$(mktemp -d)
 python3 -m experiments.stage80direct.projects --compiler "$build/dist/kit/xdl" \
-    --orc "$build/jit/release/xdl" --jobs 4 --out target/stage80direct-projects.json
-cmp target/stage80direct-projects.json experiments/stage80direct/projects/results.json
+    --orc "$build/jit/release/xdl" --jobs 4 --out "$work/projects.json"
+cmp "$work/projects.json" experiments/stage80direct/projects/results.json
 python3 -m unittest discover -s experiments/stage80direct/projects -t .
 ```
 

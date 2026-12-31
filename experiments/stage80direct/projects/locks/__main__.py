@@ -12,11 +12,12 @@ from ....stage78lang.replay import fingerprint
 from ....stage76.__main__ import identify
 from ....stage80second import cases
 from ... import BASE, ORIGINAL, prepare_snapshot
-from . import ARMS, SECOND, exercise, expected_lock
+from .. import ARMS, second_input
+from . import exercise, expected_lock
 
 
 def run(exe, jobs):
-    kit = json.loads((SECOND/"locks/results.json").read_bytes())["kits"]["rc2"]
+    kit = json.loads(second_input("locks/results.json"))["kits"]["rc2"]
     require(digest(exe) == kit["compiler"] and identify(exe, "1.0.0-rc.2", False) == kit
             and {k: v for k, v in inventory(exe.parent/"stdlib").items() if k.endswith(".xdl")} == BASE, "wrong kit")
     with TemporaryDirectory() as tmp:

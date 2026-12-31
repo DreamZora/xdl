@@ -8,19 +8,18 @@ from xdl_tools.coverage import require
 from xdl_tools.project import ProjectError, build, digest, encoded
 from ....stage6a.oracle import vectors_text
 from ....stage7a.runner import check_hierarchy
-from ....stage46b.runner import SHIFT
 from ....stage76 import inventory
 from ....stage76.recovery import edit
-from ....stage80second import HERE as SECOND, ROOT, hierarchy, source
+from ....stage80second import CORDIC_SHIFT, hierarchy, source
 
-from .. import ARMS, graph
+from .. import graph, second_input
 
 HERE = Path(__file__).resolve().parent
 PRIVATE = "stdlib/std/XIndexValid.xdl"
 
 
 def expected_lock(library):
-    lock = json.loads((SECOND/"locks/rc1-lock.json").read_bytes())
+    lock = json.loads(second_input("locks/rc1-lock.json"))
     files = lock["imports"]
     files[PRIVATE] = dict(key="std.coding", kind="module", library="Coding",
                           name="XIndexValid", public=False)
@@ -30,16 +29,14 @@ def expected_lock(library):
     return encoded(lock)
 
 
-
-
 def project(work, case, arm):
     top = case.name
     (work/(top+".xdl")).write_text(source(top, arm))
     (work/"vectors.jsonl").write_text(vectors_text(case))
     libs = []
     if top == "Cordic":
-        shutil.copyfile(ROOT/SHIFT, work/SHIFT.name)
-        libs.append(SHIFT.name)
+        shutil.copyfile(CORDIC_SHIFT, work/CORDIC_SHIFT.name)
+        libs.append(CORDIC_SHIFT.name)
     (work/"xdl.toml").write_text(f'version=1\ntop="{top}"\nsource="{top}.xdl"\nlibs={json.dumps(libs)}\n'
                                  'library_roots=["stdlib"]\n[tests]\nsuite="vectors.jsonl"\n')
     return inventory(work)
@@ -66,7 +63,7 @@ def exercise(work, exe, case, arm, direct):
     cache = work.parent/"cache"
     manifest, lock = work/"xdl.toml", work/"xdl.lock"
     files = project(work, case, arm)
-    old = (SECOND/"locks/rc1-lock.json").read_bytes()
+    old = second_input("locks/rc1-lock.json")
     new = expected_lock(direct)
     errors = {}
 

@@ -1,4 +1,5 @@
 """Recompute the actual test vectors, lock delta and all recorded traces."""
+from hashlib import sha256
 import json
 from pathlib import Path
 from xdl_tools.project import digest, encoded
@@ -8,14 +9,15 @@ import unittest
 
 from ....stage78lang.replay import fingerprint as library_hash
 from ... import ORIGINAL, prepare_snapshot
-from . import ARMS, HERE, PRIVATE, SECOND, expected_lock, project
+from .. import ARMS, second_input
+from . import HERE, PRIVATE, expected_lock, project
 from ....stage80second import cases
 
 
 class Locks(unittest.TestCase):
     def test_inputs(self):
         data = json.loads((HERE/"results.json").read_bytes())
-        reference = json.loads((SECOND/"results.json").read_bytes())
+        reference = json.loads(second_input("results.json"))
         self.assertEqual(data["compiler"], reference["identity"]["compiler"])
         with TemporaryDirectory() as folder:
             library = Path(folder)/"lib"
@@ -39,9 +41,10 @@ class Locks(unittest.TestCase):
     def test_locks(self):
         data = json.loads((HERE/"results.json").read_bytes())
         self.assertEqual(digest(HERE/"results.json"), "24e3fb5544294aac52dc985842eed6c6943fcb66917a5fc80dbf1765dd48a9e9")
+        original_lock = sha256(second_input("locks/rc1-lock.json")).hexdigest()
         for group in data["projects"].values():
             old, new = group["rc2"], group["direct"]
-            self.assertEqual(old["lock"], digest(SECOND/"locks/rc1-lock.json"))
+            self.assertEqual(old["lock"], original_lock)
             self.assertEqual(new["lock"], fingerprint(data["lock"]))
             self.assertNotEqual(old["key"], new["key"])
             self.assertNotEqual(old["artifacts"]["ir"], new["artifacts"]["ir"])

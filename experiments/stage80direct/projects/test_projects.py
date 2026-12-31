@@ -9,13 +9,14 @@ from ...stage6a.oracle import vectors_text
 from ...stage78lang.replay import digest, fingerprint
 from ...stage80second import cases, source
 from .. import ORIGINAL, prepare_snapshot
-from . import ARMS, HERE, PREVIOUS, graph
+from . import ARMS, HERE, graph, second_input
 
 
 class DirectProjects(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.old = json.loads(PREVIOUS.read_bytes())
+        cls.previous = second_input("results.json")
+        cls.old = json.loads(cls.previous)
         cls.data = json.loads((HERE/"results.json").read_bytes())
         cls.locked = json.loads((HERE/"locks/results.json").read_bytes())
         cls.examples = {case.name: case for case, _ in cases()}
@@ -23,7 +24,7 @@ class DirectProjects(unittest.TestCase):
     def test_inputs(self):
         self.assertEqual(digest(HERE/"results.json"),
                          "92170b581d698df271e172f0188a36209aea7ab305f593c097586595fd5b34b2")
-        self.assertEqual(self.data["previous"], digest(PREVIOUS))
+        self.assertEqual(self.data["previous"], sha256(self.previous).hexdigest())
         self.assertEqual(self.data["projects"].keys(), self.examples.keys())
         for key in ("tools", "identity"):
             self.assertEqual(self.data[key], self.old[key])

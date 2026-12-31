@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
+from ...evidence_output import new_report, save_report
 from ...stage7a.runner import invoke, success
 from ...stage22.hardware import FORMATS, replay
 from ...stage22.project import refusal
@@ -16,7 +17,7 @@ from ...stage80second import cases
 from ...stage80second.__main__ import audit, prepare as install_rc2
 from ...stage80select.__main__ import identify, tools
 from .. import ORIGINAL, prepare_snapshot
-from . import ARMS, PREVIOUS, graph
+from . import ARMS, graph, second_input
 
 
 def project(work, compiler, orc, root, case, arm, reference):
@@ -67,13 +68,16 @@ def project(work, compiler, orc, root, case, arm, reference):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for arg in ("compiler", "orc", "out"):
+    for arg in ("compiler", "orc"):
         parser.add_argument("--"+arg, type=Path, required=True)
+    parser.add_argument("--out", type=new_report, required=True)
     parser.add_argument("--jobs", type=int, default=1)
     args = parser.parse_args()
     compiler, orc = (p.resolve(strict=True) for p in (args.compiler, args.orc))
-    baseline = json.loads(PREVIOUS.read_bytes())
-    report = dict(identity=identify(compiler, orc), tools=tools(), previous=digest(PREVIOUS), projects={})
+    previous = second_input("results.json")
+    baseline = json.loads(previous)
+    report = dict(identity=identify(compiler, orc), tools=tools(),
+                  previous=sha256(previous).hexdigest(), projects={})
     for key in ("identity", "tools"):
         require(report[key] == baseline[key], key)
     with TemporaryDirectory() as tmp:
@@ -95,7 +99,7 @@ def main():
                     samples=len(case.vectors), vectors=baseline["projects"][case.name]["vectors"], arms={}))
                 row["arms"][arm] = result
     require(report["identity"] == identify(compiler, orc), "RC2 drift")
-    args.out.write_text(json.dumps(report, sort_keys=True, indent=2)+"\n")
+    save_report(args.out, json.dumps(report, sort_keys=True, indent=2)+"\n")
 
 
 if __name__ == "__main__":
