@@ -1,0 +1,123 @@
+// Separate instruction and write-back data lines. DMA buffers are cached:
+// clean before starting a copy; invalidate after a successful acknowledgement.
+module WordCache(
+    in clk: clock, in rst_n: reset, in warm_reset: bit @core,
+    in clean: bit @core, in invalidate: bit @core,
+    in req_valid: bit @core, out req_ready: bit @core, in fetch: bit @core,
+    in addr: uint[32] @core, in write_en: bit @core, in req_data: uint[32] @core,
+    out rsp_valid: bit @core, in rsp_ready: bit @core,
+    out rsp_error: bit @core, out rsp_data: uint[32] @core,
+    out m_req_valid: bit @core, in m_req_ready: bit @core, out m_fetch: bit @core,
+    out m_addr: uint[32] @core, out m_write_en: bit @core, out m_req_data: uint[32] @core,
+    in m_rsp_valid: bit @core, out m_rsp_ready: bit @core,
+    in m_rsp_error: bit @core, in m_rsp_data: uint[32] @core
+) {
+    enum Phase { Idle, Send, Wait, Reply }
+    enum Mode { Pass, Fill, Evict, Clean }
+    struct Request {
+        addr: uint[32], data: uint[32], writing: bit, code: bit, invalidate: bit
+    }
+    array Prefix[3]: uint[32]
+    array Line[4]: uint[32]
+    domain core = rising(clk) reset async_sync low(rst_n)
+
+    sync core {
+        reg phase: Phase = Phase.Idle
+        reg mode: Mode = Mode.Pass
+        reg pending: Request = Request.zero
+        reg beat: uint[2] = 0
+        reg saved: Prefix = Prefix.zero
+        reg reply: uint[32] = 0
+        reg failed: bit = 0
+
+        let idle = phase == Phase.Idle
+        let take = idle & req_valid
+        let offering = phase == Phase.Send
+        let awaiting = phase == Phase.Wait
+        let reporting = phase == Phase.Reply
+        let accepted = awaiting & m_rsp_valid
+        let last = beat == 3
+
+        // Cache boot code and RAM, except for the final 16-byte signature line.
+        let rom = slice(addr, 31, 10) == 2097152
+        let ram_area = slice(addr, 31, 10) == 2097168
+        let cached = fetch ? (rom & !write_en) : (ram_area & (slice(addr, 9, 4) != 63))
+        let request = Request(addr = addr, data = req_data, writing = write_en,
+                              code = fetch, invalidate = invalidate & !cached)
+        next pending = warm_reset ? Request.zero : take ? request : pending
+        let active = idle ? request : pending
+        let base = slice(active.addr, 31, 4)
+        let index = slice(active.addr, 3, 2)
+        let bank = bit_at(active.addr, 4) ^ bit_at(active.addr, 6)
+
+        // Assemble the line from three earlier beats and the final response.
+        let fill = accepted & !m_rsp_error & (mode == Mode.Fill)
+        for i in 3 {
+            let capture[i] = fill & (beat == i) ? m_rsp_data : saved[i]
+        }
+        next saved = warm_reset ? Prefix.zero : array_collect(Prefix, capture)
+        let filled = array_of(Line, saved[0], saved[1], saved[2], m_rsp_data)
+        let publish = fill & last
+        let complete = accepted & (m_rsp_error | (mode == Mode.Pass) | publish)
+        let drop = complete & pending.invalidate & !m_rsp_error
+
+        // Clean dirty lines in bank order. Eviction writes just the victim.
+        let writeback = (mode == Mode.Evict) | (mode == Mode.Clean)
+        let victim_bank = (mode == Mode.Clean) ? !d[0].dirty : bank
+        let write_done = accepted & !m_rsp_error & writeback & last
+        let data_index = !idle & writeback ? beat : index
+        let found = fetch ? (bank ? ic[1].match : ic[0].match) : (bank ? d[1].match : d[0].match)
+        let hit = cached & found
+        let replace = (take & hit & write_en) | (publish & pending.writing)
+        for b in 2 {
+            let selected[b] = bank == b
+            inst ic[b] = CacheLine(
+                clk = clk, rst_n = rst_n, warm_reset = warm_reset, base = base, index = index,
+                install = publish & pending.code & selected[b], refill = pack(filled),
+                store = 0, value = 0, clean = 0, invalidate = 0
+            )
+            inst d[b] = CacheLine(
+                clk = clk, rst_n = rst_n, warm_reset = warm_reset, base = base, index = data_index,
+                install = publish & !pending.code & selected[b], refill = pack(filled),
+                store = replace & selected[b], value = active.data,
+                clean = write_done & (victim_bank == b), invalidate = drop
+            )
+        }
+        let selected_word = fetch ? (bank ? ic[1].data : ic[0].data) : (bank ? d[1].data : d[0].data)
+        let needs_clean = clean & (d[0].dirty | d[1].dirty)
+        let needs_evict = !fetch & (bank ? d[1].dirty : d[0].dirty)
+        let more_dirty = !victim_bank & d[1].dirty
+        let on_miss = needs_evict ? Mode.Evict : Mode.Fill
+        let on_bypass = needs_clean ? Mode.Clean : Mode.Pass
+        let after_write = (mode == Mode.Evict) ? Mode.Fill : more_dirty ? Mode.Clean : Mode.Pass
+
+        // A watchdog restart cancels the current transfer and invalidates all lines.
+        next phase = warm_reset ? Phase.Idle : take ? (hit ? Phase.Reply : Phase.Send) :
+                     (offering & m_req_ready) ? Phase.Wait :
+                     accepted ? (complete ? Phase.Reply : Phase.Send) :
+                     (reporting & rsp_ready) ? Phase.Idle : phase
+        next mode = warm_reset ? Mode.Pass : take ? (cached ? on_miss : on_bypass) :
+                    write_done ? after_write : mode
+        next beat = warm_reset | take ? 0 : (accepted & !complete) ? beat +% 1 : beat
+        next reply = warm_reset ? 0 : (take & hit) ? selected_word :
+                     complete ? (publish ? filled[index] : m_rsp_data) : reply
+        next failed = warm_reset | take ? 0 : complete ? m_rsp_error : failed
+
+        drive req_ready = idle
+        drive rsp_valid = reporting
+        drive rsp_error = reporting & failed
+        drive rsp_data = (reporting & !failed & !pending.writing) ? reply : 0
+
+        let old_base = victim_bank ? d[1].victim : d[0].victim
+        let old_data = victim_bank ? d[1].data : d[0].data
+        let aligned: uint[2] = 0
+        let target = cat(writeback ? old_base : base, cat(beat, aligned))
+        let bus_write = writeback | ((mode == Mode.Pass) & pending.writing)
+        drive m_req_valid = offering
+        drive m_addr = offering ? ((mode == Mode.Pass) ? pending.addr : target) : 0
+        drive m_fetch = offering & pending.code
+        drive m_write_en = offering & bus_write
+        drive m_req_data = (offering & bus_write) ? (writeback ? old_data : pending.data) : 0
+        drive m_rsp_ready = awaiting
+    }
+}

@@ -1,0 +1,35 @@
+// A line becomes visible only after all four beats arrive successfully.
+module CacheLine(
+    in clk: clock, in rst_n: reset, in warm_reset: bit @core,
+    in base: uint[28] @core, in index: uint[2] @core,
+    in install: bit @core, in refill: uint[$packed_width(Words)] @core,
+    in store: bit @core, in value: uint[32] @core,
+    in clean: bit @core, in invalidate: bit @core,
+    out match: bit @core, out data: uint[32] @core,
+    out dirty: bit @core, out victim: uint[28] @core
+) {
+    array Words[4]: uint[32]
+    domain core = rising(clk) reset async_sync low(rst_n)
+
+    sync core {
+        reg valid: bit = 0
+        reg modified: bit = 0
+        reg tag: uint[28] = 0
+        reg words: Words = Words.zero
+
+        // A store on the last refill beat overrides just its own word.
+        let incoming = Words(refill)
+        for i in 4 {
+            let merged[i] = store & (index == i) ? value : install ? incoming[i] : words[i]
+        }
+        next words = warm_reset ? Words.zero : array_collect(Words, merged)
+        next tag = warm_reset ? 0 : install ? base : tag
+        next valid = warm_reset ? 0 : !invalidate & (valid | install)
+        next modified = warm_reset ? 0 : !invalidate & (store | (modified & !install & !clean))
+
+        drive match = valid & (base == tag)
+        drive data = words[index]
+        drive dirty = valid & modified
+        drive victim = tag
+    }
+}
