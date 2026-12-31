@@ -3,7 +3,7 @@ import unittest
 
 from .audit import RELEASE, historical, review
 from .check import flip, image, validate
-from .oracle import HERE, trace
+from .oracle import HERE, REHEARSAL, RELEASE_INPUTS, sources, trace
 
 
 class System(unittest.TestCase):
@@ -13,6 +13,9 @@ class System(unittest.TestCase):
             enable_io=8, instruction=52, request=76, response=76, retire=50, store=12))
         self.assertEqual(item["coverage"]["write_lanes"], {"2": 2, "12": 2, "15": 8})
         self.assertEqual(item["coverage"]["stopped"], [6, 119])
+
+    def test_release_reuses_exact_rehearsal_inputs(self):
+        self.assertEqual(sources(REHEARSAL), sources(RELEASE_INPUTS))
 
     def test_physical_bit_and_site(self):
         sites = ["8 19", "8 17"]
@@ -42,7 +45,7 @@ class System(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "wrong release"):
             review(sample, sample["compiler"]["sha256"])
         sample["compiler"] = dict(sha256=RELEASE, version="xdl 1.0.1")
-        for field, value in (("traces", {}), ("database", "0"*64), ("nocarry", False),
+        for field, value in (("sources", {}), ("traces", {}), ("database", "0"*64), ("nocarry", False),
                              ("coverage", dict(sample["coverage"], cycles=311))):
             with self.subTest(field), self.assertRaisesRegex(ValueError, "changed"):
                 review(dict(sample, **{field: value}), RELEASE)

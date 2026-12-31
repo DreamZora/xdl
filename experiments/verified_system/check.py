@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 import re
 
-from .oracle import HERE, OUTPUTS, memory, require, trace
+from .oracle import OUTPUTS, memory, require, trace
 
 
 # Test harness wiring is frozen independently of nextpnr's PCF. Grouping each
@@ -22,13 +22,13 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def socket():
+def socket(board):
     require(len(set(INPUT + OUTPUT)) == 96 and len(INPUT) == 10
             and len(OUTPUT) == sum(OUTPUTS.values()), "wrong pin count")
     names = dict(clk=1, rst=1, switches=8, **OUTPUTS)
     nets = [k if width == 1 else f"{k}[{i}]" for k, width in names.items() for i in range(width)]
     expected = sorted(f"set_io {k} {p}" for k, p in zip(nets, INPUT + OUTPUT, strict=True))
-    require(sorted((HERE / "board.pcf").read_text().splitlines()) == expected, "wrong board pins")
+    require(sorted(board.splitlines()) == expected, "wrong board pins")
     return "".join(f"set_io {key}[{i}] {p}\n" for key, pins in (("pins_in", INPUT),
                    ("pins_out", OUTPUT)) for i, p in enumerate(pins))
 

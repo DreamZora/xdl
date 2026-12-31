@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 
+from ..evidence import read_bytes
 from ..stage33b.audit import require
 
 
@@ -10,6 +11,9 @@ ROOT = HERE.parents[1]
 CORE = ("Core32", "Alu32", "Decode32", "Imm32", "Lane32", "RegFile")
 LIBS = [HERE / "Fabric.xdl", ROOT / "examples/mcu/ApbGpio.xdl",
         *(ROOT / f"examples/rv32/{name}.xdl" for name in CORE)]
+SOURCES = [HERE / name for name in ("Board.xdl", "boot.S", "board.pcf", "bench.v")] + LIBS
+REHEARSAL = "6c48ab739b10e0502672c9f85bfdf2b98e645bd1c1bb7eae84ea2267bd9159ee"
+RELEASE_INPUTS = "1957cad31394064f90c2968fe8abe0d636b05ca2d76ca396f3c9989ef9bdbd69"
 BASE = 0x80000000
 IO = 0x40000000
 CONSTANT = 0x609BA7D4
@@ -24,6 +28,13 @@ CODE = (
 )
 OUTPUTS = dict(request=1, instruction=1, store=1, response=1, retire=1,
                select_io=1, enable_io=1, addr=32, lanes=4, payload=32, status=3, leds=8)
+
+
+def sources(revision):
+    """Keep the firmware, pins, bench and all modules in one source tree."""
+    if revision is None:
+        return {f.name: f.read_bytes() for f in SOURCES}
+    return {f.name: read_bytes(revision, f.relative_to(ROOT)) for f in SOURCES}
 
 
 def memory(bad=False):

@@ -11,6 +11,7 @@ from experiments.verified_system.__main__ import build, decode, replay, run
 from experiments.verified_system.check import cells, flip, memory_cells, validate
 from experiments.verified_system.oracle import LIBS, memory, require
 
+REVISION = "cedfa97192b44812fbfd8c58e09d8d1f2e4d8d8af6ada52eae6ffea8eb23ec27"
 INPUTS = {
     "v": ("board.v", "read_verilog"),
     "sv": ("board.sv", "read_verilog -sv"),
@@ -173,8 +174,8 @@ def report(work, carry, baseline, verified, formats):
 
 
 def compare(work, compiler):
-    carry = build(work / "carry", compiler, True)
-    baseline = build(work / "v", compiler, False)
+    carry = build(work / "carry", compiler, True, revision=REVISION)
+    baseline = build(work / "v", compiler, False, revision=REVISION)
     verified = export(work, compiler)
     formats = {}
     share = Path(os.environ.get("XDL_ICE_ROOT", "/usr")).resolve() / "share"

@@ -10,7 +10,7 @@ import subprocess
 
 from .check import (DATABASE, MODEL, cells, coverage, digest, flip, inspect_asc,
                     memory_cells, socket, validate)
-from .oracle import CODE, CORE, HERE, LIBS, require, stimulus
+from .oracle import CODE, CORE, LIBS, RELEASE_INPUTS, require, sources, stimulus
 
 
 def run(work, *args, log=None, expect_error=False):
@@ -23,11 +23,11 @@ def run(work, *args, log=None, expect_error=False):
     return p.stderr if expect_error else p.stdout
 
 
-def prepare(work, compiler):
-    files = [HERE / name for name in ("Board.xdl", "boot.S", "board.pcf", "bench.v")] + LIBS
-    for f in files:
-        shutil.copyfile(f, work / f.name)
-    (work / "socket.pcf").write_text(socket())
+def prepare(work, compiler, *, revision=None):
+    files = sources(revision)
+    for name, data in files.items():
+        (work / name).write_bytes(data)
+    (work / "socket.pcf").write_text(socket(files["board.pcf"].decode()))
     run(work, "clang", "--target=riscv32-unknown-elf", "-march=rv32i", "-mabi=ilp32",
         "-nostdlib", "-fuse-ld=lld", "-Wl,-Ttext=0x80000000,--no-relax", "-o", "boot.elf", "boot.S")
     run(work, "llvm-objcopy", "-j", ".text", "-O", "binary", "boot.elf", "boot.bin")
@@ -43,7 +43,7 @@ def prepare(work, compiler):
     run(work, *cmd, "--emit", "map", "-o", "map.json")
     require(json.loads(run(work, *cmd, "--verify-map", "map.json", "--verify-v", "board.v")) ==
             dict(ok=True, top="Board", verified=["map", "v"]), "map verification failed")
-    return {f.name: digest(f) for f in files}
+    return {name: digest(work / name) for name in files}
 
 
 def route(work, share, carry):
@@ -121,14 +121,14 @@ def decode(work, model, case, asc, sites, carry):
     return text, replay(work, model, case, {"SB_RAM40_4K": 2}, chip=True, bad=bad)
 
 
-def build(work, compiler, carry):
+def build(work, compiler, carry, *, revision=None):
     work.mkdir(parents=True)
     share = Path(os.environ.get("XDL_ICE_ROOT", "/usr")).resolve() / "share"
     model = share / "yosys/ice40/cells_sim.v"
     database = share / "nextpnr/ice40/chipdb-8k.bin"
     require(digest(model) == MODEL and digest(database) == DATABASE, "wrong model or chip database")
     identity = dict(sha256=digest(compiler), version=run(work, compiler, "--version").strip())
-    files = prepare(work, compiler)
+    files = prepare(work, compiler, revision=revision)
     layout = route(work, share, carry)
     print(layout, flush=True)
     traces = dict(board=replay(work, model, "board", {}),
@@ -159,9 +159,12 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--compiler", type=Path, required=True)
     cli.add_argument("--work", type=Path, required=True)
+    cli.add_argument("--historical", action="store_true",
+                     help="use the 1.0.1 input tree instead of working tree sources")
     cli.add_argument("--carry-diagnostic", action="store_true", help="only reproduce the rejected mapping")
     args = cli.parse_args()
     out = args.work.resolve()
-    report = build(out, args.compiler.resolve(strict=True), args.carry_diagnostic)
+    report = build(out, args.compiler.resolve(strict=True), args.carry_diagnostic,
+                   revision=RELEASE_INPUTS if args.historical else None)
     (out / "results.json").write_text(json.dumps(report, sort_keys=True, indent=2)+"\n")
     print(report["traces"])

@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from .check import (DATABASE, MODEL, coverage, digest, socket, validate)
-from .oracle import CODE, HERE, LIBS, require
+from .oracle import CODE, HERE, REHEARSAL, require, sources
 
 
 RELEASE = "a6eafa8abd91c293bc47568f4f3124fe3b624c3bc5cbc20b98e69a73cff69d34"
@@ -23,11 +23,13 @@ def historical():
             rejected["layout"]["floating_carry"] == ["X11/Y15/lc4"], "diagnostic accepted")
     for key in ("compiler", "sources", "tools", "coverage", "model", "database"):
         require(rejected[key] == base[key], "different diagnostic inputs")
-    sources = [HERE / name for name in ("Board.xdl", "boot.S", "board.pcf", "bench.v")] + LIBS
-    require({f.name: digest(f) for f in sources} == base["sources"], "system sources changed")
+    files = sources(REHEARSAL)
+    require({name: sha256(data).hexdigest() for name, data in files.items()} == base["sources"],
+            "system sources changed")
     boot = b"".join(word.to_bytes(4, "little") for word in CODE)
+    pins = socket(files["board.pcf"].decode()).encode()
     require(sha256(boot).hexdigest() == base["digests"]["boot.bin"] and
-            sha256(socket().encode()).hexdigest() == base["digests"]["socket.pcf"], "firmware or socket")
+            sha256(pins).hexdigest() == base["digests"]["socket.pcf"], "firmware or socket")
     valid, fault = (validate(gzip.decompress((HERE / (name+".trace.gz")).read_bytes()).decode(), flag)
                     for name, flag in (("nominal", False), ("bad", True)))
     require(valid != fault and base["traces"] == dict(

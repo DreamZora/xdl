@@ -79,7 +79,7 @@ def compare(work, kit, hx, board, origin):
 
     soc = work / "boot"
     (soc / "v").mkdir(parents=True)
-    prepare(soc / "v", compiler)
+    prepare(soc / "v", compiler, revision=boot.REVISION)
     boot.export(soc, compiler)
     for fmt, (name, _) in boot.INPUTS.items():
         same(soc / fmt / name, board / fmt / name)
