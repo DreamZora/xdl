@@ -1,0 +1,9 @@
+{
+  "top": "demo",
+  "checks": {
+    "demo.a.data": ["input", 1, ["origin", "x"]],
+    "demo.b.data": ["input", 1, ["origin", "a.y"]],
+    "demo.fast": ["drive", 1, ["origin", "a.y"]],
+    "demo.slow": ["drive", 1, ["origin", "b.y"]]
+  }
+}

@@ -4,9 +4,8 @@ name = "demo-opensta"
 version = "1.0.0"
 
 [files]
-script = "../../experiments/sta_probe/demo.tcl"
+script = "paths.tcl"
+mapping = "buffer_map.v"
 
 [config]
-adapter = "opensta-demo-v1"
 version = "2.0.17"
-timeout_s = 10

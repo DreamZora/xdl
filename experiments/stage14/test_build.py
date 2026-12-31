@@ -127,7 +127,7 @@ class BuildTests(BuildCase):
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(file, dest)
         manifest = self.work / project.manifest.relative_to(REPO)
-        script = self.work / "experiments/sta_probe/demo.tcl"
+        script = manifest.with_name("paths.tcl")
         script.write_text("this is not Tcl")
         build(manifest, COMPILER, write_lock=True)
         script.write_text("changed")

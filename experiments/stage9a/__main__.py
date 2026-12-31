@@ -8,11 +8,12 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from ..example_history import ROOT as ORIGINAL
 from .adapter import build
 from ..project_manifest.__main__ import digest, snapshot
 
 ROOT = Path(__file__).resolve().parents[2]
-MANIFEST = ROOT / "examples/targets/xdl.toml"
+MANIFEST = ORIGINAL / "examples/targets/xdl.toml"
 REFERENCE = ROOT / "experiments/sta_probe/demo.v"
 ALL = ("design", "sim", "bind", "sta")
 # Each edit starts from A, sharing a content-addressed cache across all steps.

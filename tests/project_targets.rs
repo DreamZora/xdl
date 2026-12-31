@@ -38,10 +38,9 @@ fn relocated_target_locks_support_files_and_replays_the_primitive_model() {
     assert_eq!(packages["demo-buffer"]["libs"], json!(["Buffer.xdl"]));
     assert_eq!(packages["family"]["requires"], json!({"views":"1.0.0"}));
     assert_eq!(packages["views"]["files"]["A"]["path"], "slow.lib");
-    assert_eq!(
-        packages["demo-opensta"]["files"]["script"]["path"],
-        "../../experiments/sta_probe/demo.tcl"
-    );
+    let tool = &packages["demo-opensta"]["files"];
+    assert_eq!(tool["script"]["path"], "paths.tcl");
+    assert_eq!(tool["mapping"]["path"], "buffer_map.v");
 
     let root = std::env::temp_dir().join(format!("xdl target {}", std::process::id()));
     fs::create_dir(&root).unwrap();
