@@ -1,0 +1,5 @@
+MASTERS = 1
+MODE = 1
+N = 1
+BASE = [0x1000]
+LAST = [0x100f]

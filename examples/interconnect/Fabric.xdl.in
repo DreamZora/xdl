@@ -1,59 +1,156 @@
-// Generated from Fabric.xdl.in. One registered service shared by all routes.
+#param MASTERS
+#param MODE
+#param N
+#param BASE[N]
+#param LAST[N]
+#require MASTERS >= 1
+#require MASTERS <= 2
+#require MODE >= 1
+#require MODE <= 2
+#for i in N
+#require BASE[i] <= LAST[i]
+#for j in N
+#if j < i
+#if BASE[i] < BASE[j]
+#require LAST[i] < BASE[j]
+#else
+#require LAST[j] < BASE[i]
+#end
+#end
+#end
+#end
+// One registered service, independent per-master buffers and disjoint windows.
 module Fabric(
-    in clk: clock, in rst: bit,
-$ports
+    in clk: clock, in rst: bit
+#for m in MASTERS
+    , in m${m}_awvalid: bit, in m${m}_awaddr: uint[32], in m${m}_awprot: uint[3],
+    in m${m}_wvalid: bit, in m${m}_wdata: uint[32], in m${m}_wstrb: uint[4], in m${m}_bready: bit,
+    in m${m}_arvalid: bit, in m${m}_araddr: uint[32], in m${m}_arprot: uint[3], in m${m}_rready: bit,
+    out m${m}_awready: bit, out m${m}_wready: bit, out m${m}_bvalid: bit, out m${m}_bresp: uint[2],
+    out m${m}_arready: bit, out m${m}_rvalid: bit, out m${m}_rdata: uint[32], out m${m}_rresp: uint[2]
+#end
+#for i in N
+    , out s${i}_awvalid: bit, out s${i}_awaddr: uint[32], out s${i}_awprot: uint[3],
+    out s${i}_wvalid: bit, out s${i}_wdata: uint[32], out s${i}_wstrb: uint[4], out s${i}_bready: bit,
+    out s${i}_arvalid: bit, out s${i}_araddr: uint[32], out s${i}_arprot: uint[3], out s${i}_rready: bit,
+    in s${i}_awready: bit, in s${i}_wready: bit, in s${i}_bvalid: bit, in s${i}_bresp: uint[2],
+    in s${i}_arready: bit, in s${i}_rvalid: bit, in s${i}_rdata: uint[32], in s${i}_rresp: uint[2]
+#end
 ) {
+    struct Request { writing: bit, addr: uint[32], prot: uint[3], data: uint[32], mask: uint[4] }
+    struct Reply {
+        awready: bit, wready: bit, bvalid: bit, bresp: uint[2],
+        arready: bit, rvalid: bit, rdata: uint[32], rresp: uint[2]
+    }
+    array Routes[${N}]: bit
+    array Replies[${N}]: Reply
+
+    // Non-selected ports contribute zero. No priority chain is needed.
+    fn merge(left: Reply, right: Reply) -> Reply {
+        return unpack(Reply, pack(left) | pack(right))
+    }
+
     sync rising(clk) reset high(rst) {
         reg busy: bit = 0
         reg owner: bit = 0
-        reg writing: bit = 0
-        reg address: uint[32] = 0
-        reg protection: uint[3] = 0
-        reg word: uint[32] = 0
-        reg strobe: uint[4] = 0
+        reg active: Request = Request.zero
+        reg route: Routes = Routes.zero
         reg send_aw: bit = 0
         reg send_w: bit = 0
         reg send_ar: bit = 0
         reg reply: bit = 0
         reg code: uint[2] = 0
         reg value: uint[32] = 0
-$routes
 
-        // Grant only complete, previously buffered requests.
-$queues
-        inst arb = BusGrant[MODE = $mode](
-            clk = clk, rst = rst, enable = !busy,
-            req0 = box0.pending, req1 = $second
+#for m in MASTERS
+        let returning${m} = reply & (owner == ${m})
+        inst box${m} = AxiInbox(
+            clk = clk, rst = rst,
+            awvalid = m${m}_awvalid, awaddr = m${m}_awaddr, awprot = m${m}_awprot,
+            wvalid = m${m}_wvalid, wdata = m${m}_wdata, wstrb = m${m}_wstrb, bready = m${m}_bready,
+            arvalid = m${m}_arvalid, araddr = m${m}_araddr, arprot = m${m}_arprot, rready = m${m}_rready,
+            take = arb.take${m}, return_read = returning${m} & !active.writing,
+            return_write = returning${m} & active.writing, code = code, value = value
+        )
+        let request${m} = Request(writing = box${m}.writing, addr = box${m}.addr, prot = box${m}.prot,
+                               data = box${m}.data, mask = box${m}.mask)
+        drive m${m}_awready = box${m}.awready
+        drive m${m}_wready = box${m}.wready
+        drive m${m}_bvalid = box${m}.bvalid
+        drive m${m}_bresp = box${m}.bresp
+        drive m${m}_arready = box${m}.arready
+        drive m${m}_rvalid = box${m}.rvalid
+        drive m${m}_rdata = box${m}.rdata
+        drive m${m}_rresp = box${m}.rresp
+
+#end
+        // Only complete, previously buffered requests are eligible.
+#if MASTERS == 2
+        let second = box1.pending
+        let chosen = arb.take1 ? request1 : request0
+        let upstream_bready = owner ? m1_bready : m0_bready
+        let upstream_rready = owner ? m1_rready : m0_rready
+#else
+        let second: bit = 0
+        let chosen = request0
+        let upstream_bready = m0_bready
+        let upstream_rready = m0_rready
+#end
+        inst arb = BusGrant[MODE = ${MODE}](
+            clk = clk, rst = rst, enable = !busy, req0 = box0.pending, req1 = second
         )
         let issue = arb.take0 | arb.take1
-$selection
-$decode
+        let hits = array_of(Routes
+#for i in N
+            , (chosen.addr >= ${BASE[i]}) & (chosen.addr <= ${LAST[i]})
+#end
+        )
+        let mapped = pack(hits) != 0
         let launch = issue & mapped
         let miss = issue & !mapped
 
-        // A target may take the data before the address, or vice versa.
+        // AW and W may finish in either order. Route replies to the original owner.
         let waiting = busy & !reply & !send_aw & !send_w & !send_ar
-        let get_b = waiting & writing
-        let get_r = waiting & !writing
-$mux
-        let received = (get_b & target_bvalid) | (get_r & target_rvalid)
-        let done = reply & (writing ? upstream_bready : upstream_rready)
+        let get_b = waiting & active.writing
+        let get_r = waiting & !active.writing
+        let ports = array_of(Replies
+#for i in N
+            , route[${i}] ? Reply(awready = s${i}_awready, wready = s${i}_wready,
+                               bvalid = s${i}_bvalid, bresp = s${i}_bresp,
+                               arready = s${i}_arready, rvalid = s${i}_rvalid,
+                               rdata = s${i}_rdata, rresp = s${i}_rresp) : Reply.zero
+#end
+        )
+        let target = array_reduce(ports, merge)
+        let received = (get_b & target.bvalid) | (get_r & target.rvalid)
+        let done = reply & (active.writing ? upstream_bready : upstream_rready)
 
         next busy = issue | (busy & !done)
         next owner = issue ? arb.take1 : owner
-        next writing = issue ? choose_write : writing
-        next address = issue ? choose_addr : address
-        next protection = issue ? choose_prot : protection
-        next word = issue ? choose_data : word
-        next strobe = issue ? choose_mask : strobe
-        next send_aw = (launch & choose_write) | (send_aw & !target_awready)
-        next send_w = (launch & choose_write) | (send_w & !target_wready)
-        next send_ar = (launch & !choose_write) | (send_ar & !target_arready)
+        next active = issue ? chosen : active
+        next route = issue ? hits : route
+        next send_aw = (launch & chosen.writing) | (send_aw & !target.awready)
+        next send_w = (launch & chosen.writing) | (send_w & !target.wready)
+        next send_ar = (launch & !chosen.writing) | (send_ar & !target.arready)
         next reply = miss | received | (reply & !done)
-        next code = miss ? 3 : received ? (writing ? target_bresp : target_rresp) : code
-        next value = miss ? 0 : received ? target_rdata : value
-$route_state
+        next code = miss ? 3 : received ? (active.writing ? target.bresp : target.rresp) : code
+        next value = miss ? 0 : received ? target.rdata : value
 
-$drivers
+#for i in N
+        let aw${i} = route[${i}] & send_aw
+        let w${i} = route[${i}] & send_w
+        let ar${i} = route[${i}] & send_ar
+        drive s${i}_awvalid = aw${i}
+        drive s${i}_awaddr = aw${i} ? active.addr : 0
+        drive s${i}_awprot = aw${i} ? active.prot : 0
+        drive s${i}_wvalid = w${i}
+        drive s${i}_wdata = w${i} ? active.data : 0
+        drive s${i}_wstrb = w${i} ? active.mask : 0
+        drive s${i}_bready = route[${i}] & get_b
+        drive s${i}_arvalid = ar${i}
+        drive s${i}_araddr = ar${i} ? active.addr : 0
+        drive s${i}_arprot = ar${i} ? active.prot : 0
+        drive s${i}_rready = route[${i}] & get_r
+#end
     }
 }

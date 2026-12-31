@@ -1,6 +1,6 @@
 # R4b 单时钟 AXI4-Lite 互连
 
-沿用 [R4a 的端口与复位](../axi_lite/README.md#端口和边界)，执行[系统计划](../../docs/rv32-plan.md#分步交付)的 R4b 和[规模计划](../../docs/scale-plan.md)的 S 档。用当前 XDL 表达硬件，工程生成器展开端口数量和拓扑。每个配置都应能重建地址表、C 头文件和完整 XDL 工程。测试预期独立手写。
+沿用 [R4a 的端口与复位](../axi_lite/README.md#端口和边界)，执行[系统计划](../../docs/rv32-plan.md#分步交付)的 R4b 和[规模计划](../../docs/scale-plan.md)的 S 档。此处的历史工程生成器从 [Alpha 1 输入](../example_history.py)重建端口和拓扑。使用开发版请看[原生展开与仿真示例](../../examples/interconnect/README.md)。每个配置都应能重建地址表、C 头文件和完整 XDL 工程。测试预期独立手写。
 
 ## 交付前固定的配置和判据
 
@@ -59,7 +59,7 @@ python3 -m experiments.interconnect.edits --compiler target/release/xdl \
 
 ## 怎样判断结果
 
-- [生成器](generate.py)从配置生成普通 XDL 文件，`Fabric.xdl` 的状态机保留在[模板](../../examples/interconnect/Fabric.xdl.in)。[仲裁器](../../examples/interconnect/BusGrant.xdl)和[独立队列](../../examples/interconnect/AxiInbox.xdl)由 XDL 表达。默认错误端是互连内部的本地响应逻辑。互连只负责窗口译码，读写权限由目标实现。`moved` 只迁移裸互连窗口，没有迁移 CoreAxi 和读清地址。
+- [生成器](generate.py)从配置生成普通 XDL 文件，`Fabric.xdl` 的状态机保留在[当时的模板](https://github.com/DreamZora/xdl/blob/v0.1.0a1/examples/interconnect/Fabric.xdl.in)。[仲裁器](../../examples/interconnect/BusGrant.xdl)和[独立队列](../../examples/interconnect/AxiInbox.xdl)由 XDL 表达。默认错误端是互连内部的本地响应逻辑。互连只负责窗口译码，读写权限由目标实现。`moved` 只迁移裸互连窗口，没有迁移 CoreAxi 和读清地址。
 - [总线激励](traffic.py)独立指定输入采样点、目标、请求和预期顺序，[事务模型](model.py)给出全部引脚的沿前、沿后值。另一套[协议检查](../axi_lite/protocol.py)从实际记录重建各端口事件。在首次复位后开始检查沿前信号，复位沿不交付。等待统计从完整请求入槽到授权，只使用持续争用段。
 - [CPU 联调](cpu.py)复用 R4a 的三份指令和提交表。激励由参考握手生成，复查时从仿真轨迹重新计算目标日志、应答归属、提交、错误与最终字节。ROM/RAM 在仿真边界外。独立测试主机同样访问 ROM、RAM、外设和未映射地址。
 - [S 档](banks.py)由两个外部主机驱动真实的 XDL 互连和[寄存器组](../../examples/interconnect/Bank.xdl)，使用完整地址选择端点，低四位转为设备内偏移。所有端点写满后才读。交错掩码、向读清地址写入、清除偶数端点，再核对每个保留值。

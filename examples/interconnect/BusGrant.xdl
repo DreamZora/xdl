@@ -5,11 +5,16 @@ module BusGrant[MODE: pos = 1](
 ) where MODE <= 2 {
     sync rising(clk) reset high(rst) {
         reg prefer1: bit = 0
+        if MODE == 1 {
+            let rotate: bit = 1
+        } else {
+            let rotate: bit = 0
+        }
         let win0 = enable & req0 & (!req1 | !prefer1)
         let win1 = enable & req1 & (!req0 | prefer1)
 
         // A busy fabric disables both grants without advancing the turn.
-        next prefer1 = win0 ? 2 - MODE : win1 ? 0 : prefer1
+        next prefer1 = win0 ? rotate : win1 ? 0 : prefer1
         drive take0 = win0
         drive take1 = win1
     }

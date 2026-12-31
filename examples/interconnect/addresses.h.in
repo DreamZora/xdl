@@ -1,0 +1,32 @@
+#param MASTERS
+#param MODE
+#param N
+#param BASE[N]
+#param LAST[N]
+#require MASTERS >= 1
+#require MASTERS <= 2
+#require MODE >= 1
+#require MODE <= 2
+#for i in N
+#require BASE[i] <= LAST[i]
+#for j in N
+#if j < i
+#if BASE[i] < BASE[j]
+#require LAST[i] < BASE[j]
+#else
+#require LAST[j] < BASE[i]
+#end
+#end
+#end
+#end
+##ifndef XDL_FABRIC_ADDRESSES_H
+##define XDL_FABRIC_ADDRESSES_H
+##define XDL_MASTERS ${MASTERS}u
+##define XDL_MODE ${MODE}u
+##define XDL_TARGETS ${N}u
+#for i in N
+##define XDL_S${i}_BASE ${BASE[i]}u
+##define XDL_S${i}_LAST ${LAST[i]}u
+##define XDL_S${i}_SIZE (1ull + XDL_S${i}_LAST - XDL_S${i}_BASE)
+#end
+##endif

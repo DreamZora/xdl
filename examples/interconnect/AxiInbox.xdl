@@ -11,16 +11,16 @@ module AxiInbox(
     out pending: bit, out writing: bit, out addr: uint[32], out prot: uint[3],
     out data: uint[32], out mask: uint[4]
 ) {
+    struct Address { addr: uint[32], prot: uint[3] }
+    struct Payload { data: uint[32], mask: uint[4] }
+
     sync rising(clk) reset high(rst) {
         reg have_aw: bit = 0
         reg have_w: bit = 0
         reg have_ar: bit = 0
-        reg write_addr: uint[32] = 0
-        reg write_prot: uint[3] = 0
-        reg write_data: uint[32] = 0
-        reg write_mask: uint[4] = 0
-        reg read_addr: uint[32] = 0
-        reg read_prot: uint[3] = 0
+        reg aw: Address = Address.zero
+        reg w: Payload = Payload.zero
+        reg ar: Address = Address.zero
         reg prefer_write: bit = 0
 
         let save_aw = !have_aw & awvalid
@@ -33,24 +33,22 @@ module AxiInbox(
         // while busy, even if the other direction becomes eligible meanwhile.
         let pair = have_aw & have_w
         let choose_write = pair & (!have_ar | prefer_write)
+        let chosen = choose_write ? aw : ar
 
         next have_aw = save_aw | (have_aw & !finish_w)
         next have_w = save_w | (have_w & !finish_w)
         next have_ar = save_ar | (have_ar & !finish_r)
-        next write_addr = save_aw ? awaddr : write_addr
-        next write_prot = save_aw ? awprot : write_prot
-        next write_data = save_w ? wdata : write_data
-        next write_mask = save_w ? wstrb : write_mask
-        next read_addr = save_ar ? araddr : read_addr
-        next read_prot = save_ar ? arprot : read_prot
+        next aw = save_aw ? Address(addr = awaddr, prot = awprot) : aw
+        next w = save_w ? Payload(data = wdata, mask = wstrb) : w
+        next ar = save_ar ? Address(addr = araddr, prot = arprot) : ar
         next prefer_write = take ? !choose_write : prefer_write
 
         drive pending = have_ar | pair
         drive writing = choose_write
-        drive addr = choose_write ? write_addr : read_addr
-        drive prot = choose_write ? write_prot : read_prot
-        drive data = write_data
-        drive mask = write_mask
+        drive addr = chosen.addr
+        drive prot = chosen.prot
+        drive data = w.data
+        drive mask = w.mask
 
         drive awready = !have_aw
         drive wready = !have_w
