@@ -7,13 +7,16 @@
 - [RAM](../stage8b/storage/oracle.py)读新值模式，8 位、深度 3，114 拍。未写的字在第 3 拍按 85 掩码写入全 1，沿后值和已知掩码均为 85。[三个独立源码修改](cases.py)分别改变、丢失和增加已知位。整口输出晚检，逐位输出应在第 6 个显式事件命中。
 - 另测连续完成、无效期、缺少前提、从未触发、中途停止、恰好到期、超时、复位取消和非法掩码。未触发不能计为通过。这里只验证有限轨迹，不推论无界进展。
 
-从仓库根执行，需 Python 3.10+ 和默认 Rust 编译器。前两条命令只复现故障基线。
+[历史回放](../../docs/stage-12f.md)从 Git 修订 `f3d6050` 提取批处理、IRQ 和 RAM 输入，旧监视器和新判据使用同一份批处理源码。卷积沿用[冻结的生成输入](../conv/project.py)。`--compiler` 指定实际受测程序，`--verify` 核对原有的源码、激励、覆盖和首差，不用新版示例替换原输入。检查现行电路用[存储](../../examples/storage/README.md)和 [RV32I](../../examples/rv32/README.md) 的原生工程。
+
+从仓库根执行，需含上述修订的 Git 历史、Python 3.12+ 和默认 Rust 编译器。
 
 ```sh
 cargo build --release --locked
 python3 -m experiments.stage12f.cases --compiler target/release/xdl
 python3 -m unittest discover -s experiments/stage12f -t .
-python3 -m experiments.stage12f --compiler target/release/xdl --verify --json target/12f.json
+out=$(mktemp -d)
+python3 -m experiments.stage12f --compiler target/release/xdl --verify --json "$out/12f.json"
 ```
 
 ## 补充 F04 异常字段

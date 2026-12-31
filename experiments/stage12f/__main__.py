@@ -8,7 +8,6 @@ import platform
 from tempfile import TemporaryDirectory
 
 from xdl_tools.observe import Difference
-from ..baselines.runner import project
 from ..conv import project as conv
 from ..interrupts import local
 from ..round1.monitor.cases import IRQ, control
@@ -69,7 +68,7 @@ def replay(work, command, widths, rows, fault_rows, mutations, checks):
 def batch_run(work, binary):
     spec = cases.batch
     rows = list(spec.frames())
-    report, actual = replay(work, project(work, binary, spec), spec.OUTPUTS,
+    report, actual = replay(work, cases.project(work, binary, spec), spec.OUTPUTS,
                             rows, rows, spec.FAULTS.items(), dict(stream=bindings.batches))
     report["prefix"] = spec.audit(actual)
     compare("batch prefix", report["prefix"], spec.audit(rows))
@@ -90,7 +89,7 @@ def conv_run(work, binary):
 
 def irq_run(work, binary):
     rows, _ = IRQ.suite()
-    report, _ = replay(work, project(work, binary, IRQ), local.OUTPUTS, rows, rows,
+    report, _ = replay(work, cases.project(work, binary, IRQ), local.OUTPUTS, rows, rows,
                        cases.irq_mutations(), dict(trap=bindings.irq))
     return report
 
@@ -100,9 +99,10 @@ def ram_run(work, binary):
     rows, widths = case.rows(), case.ports[1]
     reference = [(r["inputs"], r["after"], r["before"]) for r in rows]
     report = dict(samples=len(rows), faults={})
+    original = cases.ram_source()
     for name, mutation in [("clean", None), *cases.RAM_FAULTS.items()]:
         expected_bits = expected_plain = None
-        source = case.source()
+        source = original
         if mutation:
             replacement, (value, known), masks, expected_plain = mutation
             source = edit(source, cases.RAM_SITE, replacement)

@@ -2,12 +2,17 @@
 import argparse
 from pathlib import Path
 
+from ..baselines import runner
 from ..conv import faults, oracle
+from ..evidence import snapshot
 from ..round1.monitor.__main__ import IRQ_FAULTS
 from ..round3.batches import oracle as batch
 from ..round3.batches.__main__ import monitor_test
 from ..stage8b.storage.oracle import Case
 
+
+# The original public corpus shared by the 12f and 17 comparisons.
+REVISION = "f3d6050d0f0369d1655c389e30b4f0bc345d7183032d3c885501185f158b136d"
 
 # The first four concern observable writeback behavior. The fifth changes only
 # an input of the multiplier. No inference from the write stream can detect it.
@@ -28,6 +33,16 @@ RAM_FAULTS = {
     "lose": ("wdata, we, mask & 254", (84, 84), (1, 0, 0), (8, "after", "q", 255, None)),
     "gain": ("wdata, we, mask | 2", (87, 87), (0, 2, 0), (9, "after", "q", 170, 168)),
 }
+
+
+def project(work, binary, spec):
+    with snapshot(REVISION, *spec.SOURCES) as root:
+        return runner.project(work, binary, spec, source_root=root)
+
+
+def ram_source():
+    with snapshot(REVISION, "examples/storage/ram.xdl") as root:
+        return RAM.source(root / "examples/storage")
 
 
 def conv_rows(short):
@@ -55,7 +70,8 @@ def legacy(compiler):
     rows = list(batch.frames())
     if len(rows) != 685 or len(batch.FAULTS) != 8:
         raise ValueError("batch corpus changed")
-    report = monitor_test(compiler, rows)
+    with snapshot(REVISION, *batch.SOURCES) as root:
+        report = monitor_test(compiler, rows, source_root=root)
     return dict(sticky_false_positive=report["direct"]["key"],
                 pulse={k: v["pulse"] and v["pulse"]["key"] for k, v in report["faults"].items()})
 

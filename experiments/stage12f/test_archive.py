@@ -7,7 +7,6 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 
-from ..baselines.runner import project
 from ..conv.project import stage_sources
 from ..round1.monitor.cases import IRQ
 from ..round2.monitor.runner import sources
@@ -32,7 +31,7 @@ class ArchiveTests(unittest.TestCase):
             with self.subTest(group=name), TemporaryDirectory() as tmp:
                 work = Path(tmp)
                 if spec:
-                    project(work, None, spec)
+                    cases.project(work, None, spec)
                 else:
                     stage_sources(work)
                 self.assertEqual(sources(work), self.report[name]["sources"])
@@ -78,7 +77,7 @@ class ArchiveTests(unittest.TestCase):
     def test_known_bits(self):
         run = self.report["ram"]
         rows = cases.RAM.rows()
-        self.assertEqual(run["sources"], {"Ram.xdl": sha256(cases.RAM.source().encode()).hexdigest()})
+        self.assertEqual(run["sources"], {"Ram.xdl": sha256(cases.ram_source().encode()).hexdigest()})
         self.assertEqual(run["inputs"], sha256(stimuli(rows).encode()).hexdigest())
         for name, (_, (value, known), masks, plain) in cases.RAM_FAULTS.items():
             result = run["faults"][name]

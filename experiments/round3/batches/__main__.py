@@ -12,10 +12,10 @@ from ...stage7d.measure import digest, version
 from . import adapt, events, oracle
 
 
-def monitor_test(binary, rows):
+def monitor_test(binary, rows, *, source_root=runner.ROOT):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        cmd = runner.project(work, binary, oracle)
+        cmd = runner.project(work, binary, oracle, source_root=source_root)
         path = work / "Batch.xdl"
         original = path.read_text()
         expected = events.decode(rows)
@@ -43,7 +43,7 @@ def monitor_test(binary, rows):
             if (named and named["key"]) != key:
                 raise ValueError(f"{name}: different detection {named}")
             faults[name] = dict(pins=pins, pulse=named)
-        if digest(path) != digest(adapt.ORIGINAL):
+        if digest(path) != digest(source_root / oracle.SOURCES[0]):
             raise ValueError("monitor changed the design")
         return dict(prefix=audited, direct=sticky, pulse=pulse, faults=faults)
 
