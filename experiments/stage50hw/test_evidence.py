@@ -5,11 +5,13 @@ import unittest
 
 from . import address, cases
 from .baseline import HERE, SOURCES, inventory, paired
-from .device import REF, vectors
+from .device import vectors
 from .runner import FAULTS, expected_products
+from ..evidence import read_json
 from ..stage6a.oracle import vectors_text
 from ..stage7d.measure import digest
 from ..stage8a.tracking import FORMATS
+from ..stage46h.runner import HERE as REF, REVISION
 from ..syntax.verify_rtl import ROOT
 
 
@@ -38,7 +40,7 @@ class Evidence(unittest.TestCase):
 
     def test_library_rebuild(self):
         base = load("baseline.json")
-        original = json.loads((ROOT/REF/"results.json").read_bytes())["cases"]
+        original = read_json(REVISION, REF/"results.json")["cases"]
         self.assertEqual(base["files"], inventory())
         self.assertEqual(base["traffic"], address()[1])
         self.assertEqual(set(base["rejected"]), set(SOURCES) | {"library-b66"})
@@ -98,7 +100,7 @@ class Evidence(unittest.TestCase):
                 self.check_device(device)
 
     def check_device(self, device):
-        reference = json.loads((ROOT/REF/"device.json").read_bytes())
+        reference = read_json(REVISION, REF/"device.json")
         self.assertEqual(dict(device["hashes"], xdl=reference["hashes"]["xdl"]), reference["hashes"])
         self.assertEqual(len(device["cases"]), 23)
         for label, record in reference["cases"].items():

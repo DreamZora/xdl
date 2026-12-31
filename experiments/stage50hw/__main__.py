@@ -3,10 +3,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 from pathlib import Path
 
-from experiments.legacy_release import source as v1_source
 from . import cases
 from .baseline import HERE, inventory, library, paired, parser, tools
 from .runner import FAULTS, execute
+from ..evidence_output import save_report
 from ..rtl_map.audit import require
 from ..stage7d.measure import digest
 from ..syntax.verify_rtl import ROOT
@@ -64,7 +64,7 @@ def check(opts):
 
 
 def save(path, report):
-    path.write_text(json.dumps(report, sort_keys=True, indent=2)+"\n")
+    save_report(path, json.dumps(report, sort_keys=True, indent=2)+"\n")
 
 
 def main():
@@ -89,9 +89,6 @@ def main():
         else:
             require(saved == report, "changed full result")
     if opts.json:
-        protected = {opts.compiler.resolve(), opts.orc.resolve(), *(ROOT/p for p in report["files"]),
-                     *(v1_source(p) for p in report["files"])}
-        require(opts.json.resolve() not in protected, "use a separate report path")
         save(opts.json, report)
 
 

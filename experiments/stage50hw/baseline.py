@@ -5,8 +5,9 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from experiments.legacy_release import source as v1_source
 from . import address, apps, products, wide
+from ..evidence import read_json
+from ..evidence_output import new_report, save_report
 from ..rtl_map.audit import require
 from ..stage6a.oracle import vectors_text
 from ..stage7a.runner import invoke, success
@@ -14,7 +15,7 @@ from ..stage7d.measure import digest, version
 from ..stage22.hardware import FORMATS, replay
 from ..stage22.project import refusal
 from ..stage46b.runner import simulate
-from ..stage46h.runner import EX, IMPORT, LIB, MEMBERS
+from ..stage46h.runner import EX, HERE as REF, IMPORT, LIB, MEMBERS, REVISION, source, source_digests
 from ..syntax.verify_rtl import ROOT
 
 HERE = Path("experiments/stage50hw")
@@ -32,7 +33,7 @@ def paired():
 def copy(work, paths):
     for path in paths:
         (work/path).parent.mkdir(parents=True, exist_ok=True)
-        (work/path).write_bytes(v1_source(path).read_bytes())
+        (work/path).write_bytes((ROOT/path).read_bytes() if path.is_relative_to(HERE) else source(path))
 
 
 def stages(cmd, case):
@@ -43,7 +44,9 @@ def stages(cmd, case):
 
 
 def inventory():
-    return {str(p): digest(v1_source(p)) for p in (*LIBRARY, *OLD.values(), *SOURCES.values())}
+    original = source_digests([*LIBRARY, OLD["Products"], OLD["Fir5"]])
+    local = {str(p): digest(ROOT/p) for p in (OLD["BlockAddress"], *SOURCES.values())}
+    return original | local
 
 
 def old_refusals(exe):
@@ -100,7 +103,7 @@ def parser(description):
     cli.add_argument("--orc", type=Path, required=True)
     cli.add_argument("--quick", action="store_true")
     cli.add_argument("--jobs", type=int, default=3, choices=range(1, 9))
-    cli.add_argument("--json", type=Path)
+    cli.add_argument("--json", type=new_report)
     cli.add_argument("--compare", action="store_true")
     return cli
 
@@ -126,7 +129,7 @@ def main():
     with ThreadPoolExecutor(max_workers=opts.jobs) as pool:
         results = dict(pool.map(process, paired()))
     if not opts.quick:
-        prior = json.loads((ROOT/"experiments/stage46h/results.json").read_bytes())["cases"]
+        prior = read_json(REVISION, REF/"results.json")["cases"]
         for key, row in results.items():
             if key != "BlockAddress":
                 require(all(prior[key+"/group"][k] == v for k, v in row.items()),
@@ -138,7 +141,7 @@ def main():
     if opts.compare:
         require((ROOT/HERE/"baseline.json").read_text() == text, "library comparison changed")
     if opts.json:
-        opts.json.write_text(text)
+        save_report(opts.json, text)
 
 
 if __name__ == "__main__":

@@ -9,11 +9,14 @@ import shutil
 from tempfile import TemporaryDirectory
 
 from .baseline import HERE
+from ..evidence import read_json
+from ..evidence_output import new_report, save_report
 from ..rtl_map.audit import require
 from ..stage7a.runner import invoke, success
 from ..stage7d.measure import digest, version
 from ..stage8a.tracking import DIRECT, FORMATS
-from ..stage46h.device import HERE as REF, measure, plans, vectors
+from ..stage46h.device import bench, measure, plans, tool_hashes, vectors
+from ..stage46h.runner import HERE as REF, REVISION
 from ..syntax.verify_rtl import ROOT, run, write_dut, yosys_read
 
 SOURCE = """module Mul8(in a: uint[8], in b: uint[8], out product: uint[16]) {{
@@ -74,7 +77,7 @@ def candidate(exe, model, fmt, signed, dsp):
         require(dsp or not cells["SB_MAC16"], "DSP in software-only mapping")
         (work/"expected.hex").write_text(vectors(signed))
         run(work, "iverilog", "-g2012", "-s", "bench", "-o", "sim", model, "mapped.v",
-            ROOT/REF/"bench.sv")
+            bench(work))
         require(run(work, "vvp", "sim", timeout=120).strip() == "PASS 65536", "incomplete replay")
         return dict(source=digest(path), expected=digest(work/"expected.hex"), samples=65536,
                     shape=shape, cells=cells, register_flags=len(registers))
@@ -85,7 +88,7 @@ def main():
     cli.add_argument("--compiler", type=Path, required=True)
     cli.add_argument("--jobs", type=int, default=3, choices=range(1, 9))
     cli.add_argument("--model", type=Path)
-    cli.add_argument("--json", type=Path)
+    cli.add_argument("--json", type=new_report)
     cli.add_argument("--compare", action="store_true")
     cli.add_argument("--optimized", action="store_true", help="compare with the optimized gate archive")
     opts = cli.parse_args()
@@ -94,9 +97,9 @@ def main():
     exe = opts.compiler.resolve(strict=True)
     binaries = {k: Path(shutil.which(k)).resolve(strict=True) for k in ("yosys", "yosys-abc", "iverilog", "vvp")}
     model = (opts.model or binaries["yosys"].parents[1]/"share/yosys/ice40/cells_sim.v").resolve(strict=True)
-    files = dict(binaries, xdl=exe, model=model, bench=ROOT/REF/"bench.sv")
-    hashes = {k: digest(v) for k, v in files.items()}
-    old = json.loads((ROOT/REF/"device.json").read_bytes())
+    files = dict(binaries, xdl=exe, model=model)
+    hashes = tool_hashes(files)
+    old = read_json(REVISION, REF/"device.json")
     require(dict(old["hashes"], xdl=hashes["xdl"]) == hashes, "46h tool or model mismatch")
 
     def verify(plan):
@@ -113,7 +116,7 @@ def main():
     with ThreadPoolExecutor(max_workers=opts.jobs) as pool:
         sequence = [*plans(), *product(FORMATS, (False, True), (False, True))]
         results = dict(pool.map(verify, sequence))
-    require(hashes == {k: digest(v) for k, v in files.items()}, "changed model or compiler")
+    require(hashes == tool_hashes(files), "changed model or compiler")
     report = dict(hashes=hashes, cases=results, yosys=version("yosys", "-V"), iverilog=version("iverilog", "-V"))
     if opts.compare:
         reference = "device-optimized.json" if opts.optimized else "device.json"
@@ -121,8 +124,7 @@ def main():
         saved["hashes"]["xdl"] = hashes["xdl"]
         require(saved == report, "changed device results")
     if opts.json:
-        require(opts.json.resolve() not in set(files.values()), "use a separate report path")
-        opts.json.write_text(json.dumps(report, sort_keys=True, indent=2)+"\n")
+        save_report(opts.json, json.dumps(report, sort_keys=True, indent=2)+"\n")
 
 
 if __name__ == "__main__":
