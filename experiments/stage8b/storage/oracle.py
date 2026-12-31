@@ -102,8 +102,8 @@ class Case:
         return (dict(rst=1, re=1, raddr=address, we=1, waddr=address,
                      wdata=self.width, mask=self.width), dict(q=self.width))
 
-    def source(self):
-        source = (SOURCES / f"{self.top.lower()}.xdl").read_text()
+    def source(self, folder=SOURCES):
+        source = (folder / f"{self.top.lower()}.xdl").read_text()
         return source if self.mode == "fifo" else check_ram.select_mode(source, self.mode)
 
     def rows(self):

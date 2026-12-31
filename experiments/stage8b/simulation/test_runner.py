@@ -3,6 +3,7 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
+from ...example_history import ROOT as HISTORY
 from ..storage.oracle import cases, word
 from ..storage.__main__ import FAULTS
 from .runner import corpus_digest, edit, first_unknown, observed
@@ -19,7 +20,8 @@ class Checks(unittest.TestCase):
         for case in cases():
             rows = case.rows()
             archived = report["configs"][case.name]
-            self.assertEqual(archived["corpus_sha256"], corpus_digest(case.source(), case.params, rows))
+            source = case.source(HISTORY / "examples/storage")
+            self.assertEqual(archived["corpus_sha256"], corpus_digest(source, case.params, rows))
             self.assertEqual(archived["samples"], len(rows))
             self.assertEqual(archived["sim_rejected_at"], first_unknown(rows, case.ports[1]))
 
