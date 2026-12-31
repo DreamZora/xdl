@@ -9,6 +9,13 @@ module MachineCsr(
     out mstatus: uint[32], out mtvec: uint[32], out mscratch: uint[32],
     out mepc: uint[32], out mcause: uint[32], out mtval: uint[32]
 ) {
+    const MPP_M = 6144  // mstatus[12:11] = 3 (machine mode)
+
+    fn aligned(address: uint[32]) -> uint[32] {
+        let offset: uint[2] = 0
+        return cat(slice(address, 31, 2), offset)
+    }
+
     sync rising(clk) reset high(rst) {
         reg mie: bit = 0
         reg mpie: bit = 0
@@ -39,12 +46,14 @@ module MachineCsr(
         let access = commit & !enter & valid
         let update = access & write_intent
 
-        let zeros = insn & 0
-        let status = (zeros | 6144) | (mie ? 8 : zeros) | (mpie ? 128 : zeros)
+        let ie_mask: uint[32] = mie ? 8 : 0
+        let pie_mask: uint[32] = mpie ? 128 : 0
+        let status = MPP_M | ie_mask | pie_mask
         let current = status_sel ? status : vector_sel ? vector :
                       scratch_sel ? scratch : epc_sel ? epc :
                       cause_sel ? cause : tval_sel ? tval : 0
-        let operand = bit_at(insn, 14) ? cat(slice(zeros, 26, 0), source) :
+        let pad: uint[27] = 0
+        let operand = bit_at(insn, 14) ? cat(pad, source) :
                       (source == 0) ? 0 : src
         let data = replace ? operand : (op == 2) ? (current | operand) :
                    (current & (operand ^ 4294967295))
@@ -54,10 +63,10 @@ module MachineCsr(
                    (update & status_sel) ? bit_at(data, 3) : mie
         next mpie = enter ? mie : (commit & returning) ? 1 :
                     (update & status_sel) ? bit_at(data, 7) : mpie
-        next vector = (update & vector_sel) ? (data & 4294967292) : vector
+        next vector = (update & vector_sel) ? aligned(data) : vector
         next scratch = (update & scratch_sel) ? data : scratch
-        next epc = enter ? (trap_pc & 4294967292) :
-                   (update & epc_sel) ? (data & 4294967292) : epc
+        next epc = enter ? aligned(trap_pc) :
+                   (update & epc_sel) ? aligned(data) : epc
         next cause = enter ? trap_cause : (update & cause_sel) ? data : cause
         next tval = enter ? trap_value : (update & tval_sel) ? data : tval
 

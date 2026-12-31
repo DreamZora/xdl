@@ -11,6 +11,21 @@ module IrqCsr(
     out mepc: uint[32], out mcause: uint[32], out mtval: uint[32],
     out mie: uint[32], out mip: uint[32], out interrupt: bit
 ) {
+    const MPP_M = 6144  // mstatus[12:11] = 3 (machine mode)
+
+    fn aligned(address: uint[32]) -> uint[32] {
+        let offset: uint[2] = 0
+        return cat(slice(address, 31, 2), offset)
+    }
+
+    // mie and mip share the same source positions (bits 3, 7 and 11).
+    fn irq_bits(software: bit, timer: bit, external: bit) -> uint[32] {
+        let sw: uint[32] = software ? 8 : 0
+        let tm: uint[32] = timer ? 128 : 0
+        let ext: uint[32] = external ? 2048 : 0
+        return sw | tm | ext
+    }
+
     sync rising(clk) reset high(rst) {
         reg global_ie: bit = 0
         reg enables: uint[32] = 0
@@ -23,14 +38,13 @@ module IrqCsr(
 
         // The platform owns all three pending bits. CSR writes to mip are
         // legal, with no effect on the state of the external sources.
-        let zeros = insn & 0
-        let pending = (msip ? 8 : zeros) | (mtip ? 128 : zeros) | (meip ? 2048 : zeros)
+        let pending = irq_bits(msip, mtip, meip)
         let enabled = pending & enables
         let irq = boundary & global_ie & (enabled != 0)
         let enter = exception | irq
         // External, then software, then timer. Set bit 31 for an interrupt.
-        let irq_cause = bit_at(enabled, 11) ? (zeros | 2147483659) :
-                        bit_at(enabled, 3) ? (zeros | 2147483651) : (zeros | 2147483655)
+        let irq_cause: uint[32] = bit_at(enabled, 11) ? 2147483659 :
+                                  bit_at(enabled, 3) ? 2147483651 : 2147483655
 
         let index = slice(insn, 31, 20)
         let status_sel = index == 768   // 0x300
@@ -56,26 +70,29 @@ module IrqCsr(
         let access = commit & !enter & valid
         let update = access & write_intent
 
-        let status = (zeros | 6144) | (global_ie ? 8 : zeros) | (mpie ? 128 : zeros)
+        let ie_mask: uint[32] = global_ie ? 8 : 0
+        let pie_mask: uint[32] = mpie ? 128 : 0
+        let status = MPP_M | ie_mask | pie_mask
         let current = status_sel ? status : vector_sel ? vector :
                       enable_sel ? enables : pending_sel ? pending :
                       scratch_sel ? scratch : epc_sel ? epc :
                       cause_sel ? cause : tval_sel ? tval : 0
-        let operand = bit_at(insn, 14) ? cat(slice(zeros, 26, 0), source) :
+        let pad: uint[27] = 0
+        let operand = bit_at(insn, 14) ? cat(pad, source) :
                       (source == 0) ? 0 : src
         let data = replace ? operand : (op == 2) ? (current | operand) :
                    (current & (operand ^ 4294967295))
 
         // MPP is fixed at M. Entry pushes MIE onto MPIE, MRET restores it.
         next global_ie = enter ? 0 : (commit & returning) ? mpie :
-                   (update & status_sel) ? bit_at(data, 3) : global_ie
+                         (update & status_sel) ? bit_at(data, 3) : global_ie
         next mpie = enter ? global_ie : (commit & returning) ? 1 :
                     (update & status_sel) ? bit_at(data, 7) : mpie
-        next enables = (update & enable_sel) ? (data & 2184) : enables
-        next vector = (update & vector_sel) ? (data & 4294967292) : vector
+        next enables = (update & enable_sel) ? (data & irq_bits(1, 1, 1)) : enables
+        next vector = (update & vector_sel) ? aligned(data) : vector
         next scratch = (update & scratch_sel) ? data : scratch
-        next epc = enter ? (trap_pc & 4294967292) :
-                   (update & epc_sel) ? (data & 4294967292) : epc
+        next epc = enter ? aligned(trap_pc) :
+                   (update & epc_sel) ? aligned(data) : epc
         next cause = exception ? trap_cause : irq ? irq_cause : (update & cause_sel) ? data : cause
         next tval = exception ? trap_value : irq ? 0 : (update & tval_sel) ? data : tval
 

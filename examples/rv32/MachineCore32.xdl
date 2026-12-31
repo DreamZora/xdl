@@ -13,17 +13,11 @@ module MachineCore32(
     out mstatus: uint[32], out mtvec: uint[32], out mscratch: uint[32],
     out mepc: uint[32], out mcause: uint[32], out mtval: uint[32]
 ) {
-    const FETCH = 0
-    const FETCH_WAIT = 1
-    const DECODE = 2
-    const EXECUTE = 3
-    const ACCESS = 4
-    const ACCESS_WAIT = 5
-    const WRITEBACK = 6
-    const ENTER = 7
+    enum Phase { Fetch, FetchWait, Decode, Execute, Access, AccessWait, Writeback, Enter }
+    array Bytes[4]: uint[8]
 
     sync rising(clk) reset high(rst) {
-        reg phase: uint[3] = FETCH
+        reg phase: Phase = Phase.Fetch
         reg ip: uint[32] = 2147483648
         reg instruction: uint[32] = 0
         reg lhs: uint[32] = 0
@@ -32,14 +26,14 @@ module MachineCore32(
         reg pending_cause: uint[32] = 0
         reg pending_value: uint[32] = 0
 
-        let fetching = phase == FETCH
-        let fetch_wait = phase == FETCH_WAIT
-        let decoding = phase == DECODE
-        let executing = phase == EXECUTE
-        let accessing = phase == ACCESS
-        let data_wait = phase == ACCESS_WAIT
-        let wb = phase == WRITEBACK
-        let entering = phase == ENTER
+        let fetching = phase == Phase.Fetch
+        let fetch_wait = phase == Phase.FetchWait
+        let decoding = phase == Phase.Decode
+        let executing = phase == Phase.Execute
+        let accessing = phase == Phase.Access
+        let data_wait = phase == Phase.AccessWait
+        let wb = phase == Phase.Writeback
+        let entering = phase == Phase.Enter
 
         // Capture a fault separately from the architectural state. No new
         // request or register write can occur during the trap entry cycle.
@@ -80,7 +74,7 @@ module MachineCore32(
                          op = arithmetic ? function_code : 0)
 
         let equal = lhs == rhs
-        let signed_lt = (lhs ^ 2147483648) < (rhs ^ 2147483648)
+        let signed_lt = as_sint(lhs) < as_sint(rhs)
         let unsigned_lt = lhs < rhs
         let condition = (kind == 5) ? equal : (kind == 6) ? !equal :
                         (kind == 7) ? signed_lt : (kind == 8) ? !signed_lt :
@@ -99,11 +93,11 @@ module MachineCore32(
         inst lane = Lane32(offset = slice(alu.y, 1, 0), size = size,
                            unsigned_load = bit_at(instruction, 14),
                            word = result, store_data = rhs)
-        let byte0 = bit_at(lane.byte_en, 0) ? slice(result, 7, 0) : 0
-        let byte1 = bit_at(lane.byte_en, 1) ? slice(result, 15, 8) : 0
-        let byte2 = bit_at(lane.byte_en, 2) ? slice(result, 23, 16) : 0
-        let byte3 = bit_at(lane.byte_en, 3) ? slice(result, 31, 24) : 0
-        let read_data = cat(cat(byte3, byte2), cat(byte1, byte0))
+        let bytes = Bytes(result)
+        for i in 4 {
+            let observed[i] = bit_at(lane.byte_en, i) ? bytes[i] : 0
+        }
+        let read_data = pack(array_collect(Bytes, observed))
         let value = load ? lane.load : result
         inst regs = RegFile(clk = clk, rst = rst, we = writeback_en, rd = dec.rd,
                             wd = value, rs1 = dec.rs1, rs2 = dec.rs2)
@@ -117,13 +111,13 @@ module MachineCore32(
         next lhs = decoding ? regs.q1 : lhs
         next rhs = decoding ? regs.q2 : rhs
         next phase =
-            fetching ? (req_ready ? FETCH_WAIT : FETCH) :
-            fetch_wait ? (!rsp_valid ? FETCH_WAIT : (rsp_error ? ENTER : DECODE)) :
-            decoding ? EXECUTE :
-            executing ? (reject ? ENTER : (memory ? ACCESS : WRITEBACK)) :
-            accessing ? (req_ready ? ACCESS_WAIT : ACCESS) :
-            data_wait ? (!rsp_valid ? ACCESS_WAIT : (rsp_error ? ENTER : WRITEBACK)) :
-            FETCH
+            fetching ? (req_ready ? Phase.FetchWait : Phase.Fetch) :
+            fetch_wait ? (!rsp_valid ? Phase.FetchWait : (rsp_error ? Phase.Enter : Phase.Decode)) :
+            decoding ? Phase.Execute :
+            executing ? (reject ? Phase.Enter : (memory ? Phase.Access : Phase.Writeback)) :
+            accessing ? (req_ready ? Phase.AccessWait : Phase.Access) :
+            data_wait ? (!rsp_valid ? Phase.AccessWait : rsp_error ? Phase.Enter : Phase.Writeback) :
+            Phase.Fetch
         // Preserve the effective byte address even for an aligned AXI word
         // transaction. A fetch fault has no valid instruction word.
         next pending_cause = bus_error ? (fetch_wait ? 1 : store ? 7 : 5) :

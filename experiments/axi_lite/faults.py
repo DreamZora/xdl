@@ -49,8 +49,8 @@ FAULTS = {
                              17, "rsp_valid", 0),
     },
     "CoreAxi": {
-        "skip_x0": Fault("Core32", "(memory ? ACCESS : WRITEBACK)",
-                         "((memory & !(load & (dec.rd == 0))) ? ACCESS : WRITEBACK)",
+        "skip_x0": Fault("Core32", "(memory ? Phase.Access : Phase.Writeback)",
+                         "((memory & !(load & (dec.rd == 0))) ? Phase.Access : Phase.Writeback)",
                          96, "retire", 1, transaction=13),
         "repeat_ar": Fault("AxiBridge", "(send_ar & !arready)",
                            "(send_ar & (!arready | (address == 4100)))",
