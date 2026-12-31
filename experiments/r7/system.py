@@ -83,8 +83,8 @@ def reference(mode, profile):
             for ins, post, pre in rows]
 
 
-def prepare(work, mode, profile):
-    ports, graph, args = generate.materialize(work, mode, profile)
+def prepare(work, mode, profile, *, source_root=generate.ROOT):
+    ports, graph, args = generate.materialize(work, mode, profile, source_root=source_root)
     ports.vectors = reference(mode, profile)
     (work/"vectors.jsonl").write_text(vectors_text(ports))
     return soc.Case("pipe", profile, ports, graph, args, len(ports.vectors)-fw.SIZE//4)

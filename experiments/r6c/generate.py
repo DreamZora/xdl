@@ -110,7 +110,7 @@ def top_source(core):
     return "\n".join([*lines, "    }", "}", ""])
 
 
-def materialize(work, core, profile, *, rebuild=False):
+def materialize(work, core, profile, *, rebuild=False, examples=EXAMPLES):
     if any(work.iterdir()):
         raise ValueError("expected empty project directory")
     deps = graph(core)
@@ -122,7 +122,7 @@ def materialize(work, core, profile, *, rebuild=False):
         name = unit.split("$")[0]
         directory = {"BootRom": "storage/mcu", "AxiBridge": "axi_lite", "SharedRam": "dma"}.get(
             name, "dma" if name.startswith("Dma") else "rv32")
-        path = EXAMPLES / directory / (name+".xdl")
+        path = examples / directory / (name+".xdl")
         (work/path.name).write_bytes(path.read_bytes())
     args = replay.command(work, TOP)
     for key, image in (("CODE", rom), ("DATA", firmware.data())):

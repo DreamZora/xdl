@@ -11,6 +11,7 @@ from ..stage7d.measure import digest
 from ..stage8b.system import image_text, IMAGES
 from . import DEVICE, GRAPH, HOST, SOURCES
 
+ROOT = Path(__file__).resolve().parents[2]
 MODES = ("off", "i", "buffers", "handoff")
 NEGATIVE = ("stale-dma", "stale-cpu")
 LOWER = {"lower_"+k: v for k, v in soc.LOCAL.items()}
@@ -74,14 +75,14 @@ def source(mode):
     return edit(top, "        drive local_req_valid", probes+"\n        drive local_req_valid")
 
 
-def materialize(work, mode, profile):
+def materialize(work, mode, profile, *, source_root=ROOT):
     """The no-cache branch retains the exact R6c netlist with R7's same images."""
     config(mode)
-    interface, graph, _ = soc.materialize(work, "pipe", profile)
+    interface, graph, _ = soc.materialize(work, "pipe", profile, examples=source_root/"examples")
     if mode != "off":
         (work/f"{soc.TOP}.xdl").write_text(source(mode))
         for file in SOURCES:
-            path = Path(__file__).resolve().parents[2]/file
+            path = source_root/file
             (work/path.name).write_bytes(path.read_bytes())
         graph[soc.TOP]["cache"] = "WordCache"
         graph.update(GRAPH)

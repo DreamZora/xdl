@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from ..example_history import ROOT as HISTORY
 from ..stage7d.measure import digest
 from . import run, system
 
@@ -14,7 +15,7 @@ class HandoffTest(unittest.TestCase):
         run.compare(records)
         for mode, profile in run.CASES:
             with self.subTest(mode=mode, profile=profile), TemporaryDirectory() as tmp:
-                case = system.prepare(Path(tmp), mode, profile)
+                case = system.prepare(Path(tmp), mode, profile, source_root=HISTORY)
                 expected = records[f"{mode}/{profile}"].copy()
                 self.assertIn("E_TARGET: LLVM ORC does not support memory cells",
                               expected.pop("orc_rejection"))

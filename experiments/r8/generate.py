@@ -7,11 +7,14 @@ import re
 from tempfile import TemporaryDirectory
 
 from . import firmware
+from ..example_history import ROOT as HISTORY
 from ..r7 import generate as cache
 from ..stage5.runner import edit
 from ..stage8b.system import image_text
 
-EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
+# This archived watchdog experiment rewrites the original synchronous registers
+# and pins by source text. Keep the entire hierarchy on one revision.
+EXAMPLES = HISTORY / "examples"
 TOP = "R8Top"
 MODES = ("off", "handoff")
 STATUS = dict(pad_data=1, pad_drive=1, push=1, payload=8, reboot=1, cause=1, success=1, failure=1)
@@ -109,7 +112,7 @@ def materialize(work, mode="handoff", div=25, debug=False):
     sources = {}
     with TemporaryDirectory() as tmp:
         base = Path(tmp)
-        cache.materialize(base, mode, "quiet")
+        cache.materialize(base, mode, "quiet", source_root=HISTORY)
         for file in sorted(base.glob("*.xdl")):
             text = file.read_text()
             if file.stem == "DmaControl":
