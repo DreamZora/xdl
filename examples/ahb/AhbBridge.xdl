@@ -11,13 +11,10 @@ module AhbBridge(
     out hburst: uint[3], out hmastlock: bit,
     in hready: bit, in hresp: bit, in hrdata: uint[32]
 ) {
-    const IDLE = 0
-    const ADDRESS = 1
-    const DATA = 2
-    const HOLD = 3
+    enum Phase { Idle, Address, Data, Hold }
 
     sync rising(clk) reset high(rst) {
-        reg phase: uint[2] = IDLE
+        reg phase: Phase = Phase.Idle
         reg address: uint[32] = 0
         reg width: uint[2] = 0
         reg writing: bit = 0
@@ -26,9 +23,10 @@ module AhbBridge(
         reg fault: bit = 0
 
         let lane = slice(addr, 1, 0)
-        let byte_ok = ((lane == 0) & (strb == 1)) | ((lane == 1) & (strb == 2))
-                    | ((lane == 2) & (strb == 4)) | ((lane == 3) & (strb == 8))
-        let half_ok = ((lane == 0) & (strb == 3)) | ((lane == 2) & (strb == 12))
+        let byte_mask: uint[4] = 1
+        let half_mask: uint[4] = 3
+        let byte_ok = strb == shl(byte_mask, lane)
+        let half_ok = !bit_at(addr, 0) & (strb == shl(half_mask, lane))
         let word_ok = (size_code == 2) & (lane == 0) & (strb == 15)
         let lanes_ok = ((size_code == 0) & byte_ok) | ((size_code == 1) & half_ok) | word_ok
         // UART RX and interrupt claim consume the word even on a narrow read.
@@ -36,10 +34,10 @@ module AhbBridge(
         let destructive = ((index == 1025) | (index == 1054)) & !write_en
         let legal = lanes_ok & (!fetch | (word_ok & !write_en)) & (!destructive | word_ok)
 
-        let free = phase == IDLE
-        let sending = phase == ADDRESS
-        let active = phase == DATA
-        let held = phase == HOLD
+        let free = phase == Phase.Idle
+        let sending = phase == Phase.Address
+        let active = phase == Phase.Data
+        let held = phase == Phase.Hold
         let take = free & req_valid
         let launch = take & legal
         // HRESP=1 with HREADY=0 begins ERROR. Only its final beat may reply.
@@ -47,10 +45,10 @@ module AhbBridge(
         let result = (!writing & !hresp) ? hrdata : 0
         let save = done & !rsp_ready
 
-        next phase = take ? (legal ? ADDRESS : HOLD)
-                   : (sending & hready) ? DATA
-                   : done ? (rsp_ready ? IDLE : HOLD)
-                   : (held & rsp_ready) ? IDLE : phase
+        next phase = take ? (legal ? Phase.Address : Phase.Hold)
+                   : (sending & hready) ? Phase.Data
+                   : done ? (rsp_ready ? Phase.Idle : Phase.Hold)
+                   : (held & rsp_ready) ? Phase.Idle : phase
         next address = launch ? addr : address
         next width = launch ? size_code : width
         next writing = launch ? write_en : writing

@@ -25,12 +25,7 @@ module AhbPair(
         let aligned = byte_access | (half & !bit_at(haddr, 0)) | (word & (lane == 0))
         let permitted = (hprot == 3) | ((hprot == 2) & word & !hwrite)
         let normal = (hburst == 0) & !hmastlock & aligned & permitted
-        let lower = half & (lane == 0)
-        let upper = half & (lane == 2)
-        let lane0 = word | lower | (byte_access & (lane == 0))
-        let lane1 = word | lower | (byte_access & (lane == 1))
-        let lane2 = word | upper | (byte_access & (lane == 2))
-        let lane3 = word | upper | (byte_access & (lane == 3))
+        let span: uint[4] = word ? 15 : (half ? 3 : 1)
 
         // Present ERROR twice, low READY then high. Ordinary waits precede it.
         let stalled = remaining != 0
@@ -53,7 +48,7 @@ module AhbPair(
         next active = advance ? take : active
         next target = take ? bit_at(haddr, 10) : target
         next writing = take ? hwrite : writing
-        next mask = take ? cat(cat(lane3, lane2), cat(lane1, lane0)) : mask
+        next mask = take ? shl(span, lane) : mask
         next denied = take ? (!mapped | bit_at(haddr, 3) | !normal) : denied
         next remaining = advance ? (delay ? 2 : 0) : stalled ? remaining -% 1 : 0
         next last_error = first
