@@ -10,7 +10,7 @@ from experiments.stage103.delivery.isolate import playback
 from experiments.stage113.synth import compare
 
 HERE = Path("examples/sampling")
-TOP = HERE / "readout.xdl"
+TOP = HERE / "typed/readout.xdl"
 SLOT = HERE / "slot.xdl"
 
 
@@ -59,7 +59,7 @@ def vectors(rows, cols, width):
 
 
 def trial(compiler, jit, r, c, w):
-    labels = ("buffered", "compact")
+    labels = ("buffered", "typed")
     params = ["-P", f"ROWS={r}", "-P", f"COLS={c}", "-P", f"W={w}"]
     args = ["--lib", SLOT, *params]
     cases = vectors(r, c, w)

@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from experiments.engineering.sampling import vectors
+from experiments.example_history import ROOT as BASELINE
 from experiments.stage7a.runner import check_ports
 from experiments.stage13.hardware import logic
 from experiments.stage78lang.replay import call, require
@@ -15,7 +16,7 @@ from experiments.stage107.__main__ import expected, write_rows
 from . import queue
 
 HERE = Path(__file__).resolve().parent
-OLD = HERE.parents[2] / "examples/sampling"
+LIVE = HERE.parents[2] / "examples/sampling"
 PINS = {
     "readout": "clk rst request_words request_cursor request_valid request_ready "
                "reply_value reply_hit reply_valid reply_ready",
@@ -27,10 +28,13 @@ SIZES = {"readout": [(2, 3, 4), (1, 1, 1), (3, 5, 7)], "queue": [(5,), (1,), (65
 def sources(top, typed):
     if top == "queue":
         return queue.files(typed)
-    folder = OLD / "typed"
-    return {"readout.xdl": ((folder if typed else OLD) / "readout.xdl").read_text(),
-            "pick.xdl": ((folder if typed else OLD / "compact") / "pick.xdl").read_text(),
-            "slot.xdl": (OLD / "slot.xdl").read_text()}
+    # Compare the removed flat pin layout against the live typed example.
+    root = LIVE if typed else BASELINE / "examples/sampling"
+    top = root / "typed" if typed else root
+    picker = root / ("typed" if typed else "compact")
+    return {"readout.xdl": (top / "readout.xdl").read_text(),
+            "pick.xdl": (picker / "pick.xdl").read_text(),
+            "slot.xdl": (root / "slot.xdl").read_text()}
 
 
 def configuration(top, size):
@@ -40,7 +44,7 @@ def configuration(top, size):
     rows = vectors(r, c, w)
     if size == (2, 3, 4):
         # The published nine-cycle stimulus must stay a prefix of the full run.
-        require(list(map(json.loads, (OLD / "short.jsonl").read_text().splitlines())) == rows[:9],
+        require(list(map(json.loads, (LIVE / "short.jsonl").read_text().splitlines())) == rows[:9],
                 "changed short trace")
     inputs = dict(clk=1, rst=1, request_words=r*c*w,
                   request_cursor=max(1, (r-1).bit_length())+max(1, (c-1).bit_length()),
