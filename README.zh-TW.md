@@ -224,6 +224,6 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 ---
 
-[歷史版 0.1.0 Alpha 1 · Linux x86-64](docs/0.1.0-alpha.md) · [固定 RTL 套件](docs/stage-170.md) · [可調參數的 SV](docs/stage-171.md) · [舊版移轉](docs/stage-103-delivery-upgrade.md)
+[Xumi 0.1.0 Alpha 1 · Linux x86-64](docs/0.1.0-alpha.md) · [固定 RTL 套件](docs/stage-170.md) · [可調參數的 SV](docs/stage-171.md) · [舊版移轉](docs/stage-103-delivery-upgrade.md)
 
 Xumi 自有材料採用 [NCRL 1.0 Draft 12](LICENSE)（原始碼可用） · [中文譯本](LICENSE.zh-CN.md) · [授權範圍](RIGHTS.md) · [修改版與編譯產物](docs/licensing/README.md)

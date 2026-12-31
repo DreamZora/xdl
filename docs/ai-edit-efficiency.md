@@ -64,7 +64,7 @@
 | 192（默认） | 19/20 | 75,349 | 18,430 |
 | 512 | 20/20 | 114,501 | 26,727 |
 
-全部 560 行源码不含换行的中位数是 26,060 B。默认报告约为其 2.89 倍，包含机器需要的信号和实例信息，却仍漏掉 `miss_x5`：第 7 拍沿后 [rd_data](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/rv32/PipeCore32.xdl#L180) 应为 10、实际 0。错误在[寄存器组写使能](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/rv32/PipeCore32.xdl#L122)额外排除了 x5。只显示最后一次写入解释不了**本应发生但没发生的写入**；还要看当时的控制条件和独立预期。
+全部 560 行源码不含换行的中位数是 26,060 B。默认报告约为其 2.89 倍，包含机器需要的信号和实例信息，却仍漏掉 `miss_x5`：第 7 拍沿后 [rd_data](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/rv32/PipeCore32.xdl#L180) 应为 10、实际 0。错误在[寄存器组写使能](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/rv32/PipeCore32.xdl#L122)额外排除了 x5。只显示最后一次写入解释不了**本应发生但没发生的写入**；还要看当时的控制条件和独立预期。
 
 从中刻意选出 64 信号下命中的四题和漏掉的两题。两组都只给首差、只许改一行，完整组一次读全，聚焦组可补读。两组各 6/6 恢复原行并通过 700 + 321 拍。按文件分组显示的[源码字节](measurements/ai-edits/drafts/repair.csv)由 174,477 B 降至首屏 34,358 B；4/6 题补读后合计 128,535 B，实际少 **26.3%**。其中两题已见故障行仍需补读。这次没有测量 token 或作答时间。
 

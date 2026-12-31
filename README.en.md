@@ -224,6 +224,6 @@ The [Xumi library](experiments/hdl_stream/README.md) (std) used one fewer logic 
 
 ---
 
-[Legacy 0.1.0 Alpha 1 · Linux x86-64](docs/0.1.0-alpha.md) · [Fixed RTL bundles](docs/stage-170.md) · [Parameterized SV](docs/stage-171.md) · [Migrate older projects](docs/stage-103-delivery-upgrade.md)
+[Xumi 0.1.0 Alpha 1 · Linux x86-64](docs/0.1.0-alpha.md) · [Fixed RTL bundles](docs/stage-170.md) · [Parameterized SV](docs/stage-171.md) · [Migrate older projects](docs/stage-103-delivery-upgrade.md)
 
 Xumi sources: [NCRL 1.0 Draft 12](LICENSE) (source-available) · [Scope and third-party notices](RIGHTS.md) · [Modifications and compiler output](docs/licensing/README.md)

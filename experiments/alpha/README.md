@@ -44,11 +44,11 @@ xmake addon --install "$out/xumi-xmake-addon"
 
 ```sh
 work=$(mktemp -d)
-git worktree add --detach "$work/alpha1" refs/tags/v0.1.0a1
+git worktree add --detach "$work/alpha1" 612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89
 cd "$work/alpha1"
 ```
 
-`v0.1.0a1` 对应更名前的 XDL，尚未引入插件。核验器根据该提交的包名读取 `xdl-*.tar.gz`、`xdl` 和 `.xdl`，按原来的四件附件核对，不补包。重建历史发行物须在相应修订的工作树中运行当时的构建程序。`de0d78c8` 是未发布的 39 组件本地候选。若需复验该历史输入，按原提交检出，不要用本版验收器。
+`v0.1.0a1` 已用于 Xumi 重发。`612db20c` 对应更名前的 XDL，尚未引入插件。核验器根据该提交的包名读取 `xdl-*.tar.gz`、`xdl` 和 `.xdl`，按原来的四件附件核对，不补包。重建历史发行物须在相应修订的工作树中运行当时的构建程序。`de0d78c8` 是未发布的 39 组件本地候选。若需复验该历史输入，按原提交检出，不要用本版验收器。
 
 ## 构建与核对范围
 

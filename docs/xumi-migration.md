@@ -27,7 +27,7 @@ target/release/xumi project examples/xumi.toml --matrix
 
 ## 复现旧结果
 
-`v0.1.0a1` 发行物仍为 XDL。复现该版请取对应标签；要查看改名前最后一份开发树，运行：
+`v0.1.0a1` 已重新发布为 Xumi。复现旧 XDL 发行物请取提交 `612db20c`；要查看改名前最后一份开发树，运行：
 
 ```sh
 git worktree add --detach ../xdl-before-xumi 7eaade1561958400400f575d9ec6ba538c078b1ab2cece05d7929679ddc88bf1

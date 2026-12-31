@@ -7,7 +7,7 @@
 | 情况 | 迁移步骤 |
 | --- | --- |
 | 只切换程序，显式给出的标准库目录仍指向旧包 | 原有的库行为和缺陷会保留。若要取得 F47 修正，需要另行切换标准库来源 |
-| 导入 `std.bits` 或旧 `trial.xdl` | 核对 [XMaskMerge](https://github.com/DreamZora/xumi/blob/v0.1.0a1/experiments/stdlib/trial/XMaskMerge.xdl) 的来源变化。已加载的库索引即使只实例化其他成员，也会记录这个文件。单独导入 `std.flow` 不引入它 |
+| 导入 `std.bits` 或旧 `trial.xdl` | 核对 [XMaskMerge](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/experiments/stdlib/trial/XMaskMerge.xdl) 的来源变化。已加载的库索引即使只实例化其他成员，也会记录这个文件。单独导入 `std.flow` 不引入它 |
 | 使用掩码合并 | [F47](stage-78lang.md) 修正了旧值未知、掩码有效时新位丢失的问题。更新值可能已知，变化标志仍可能未知。重新核对依赖初值的断言、综合面积与时序，不从通用门数推测具体器件结果 |
 | 多个库根和 `-o` | [F48](stage-78output.md) 会提前拒绝占用备选库目录的输出。将产物改到独立目录。若旧程序已占用目录路径，先确认文件归属再移走 |
 | 使用项目编辑器 | [F51](stage-81editor.md) 的修正在 Python 编辑器。更新编辑器源码，用 `--project` 指向单工程清单并重启。保留显式目录或精确映射，不把多包工作区的私有根合并 |
@@ -21,7 +21,7 @@
 python3 -m xdl_tools project "$project" --compiler "$candidate" --locked
 ```
 
-若报告 `E_LOCK`，先检查变更项。例如 [Masked](https://github.com/DreamZora/xumi/blob/v0.1.0a1/experiments/stage78lang/Masked.xdl) 直接导入 std.bits 时，变化应限于 `imports / stdlib/trial/XMaskMerge.xdl / sha256`。来源和行为经确认后，在副本显式更新，再锁定复验。
+若报告 `E_LOCK`，先检查变更项。例如 [Masked](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/experiments/stage78lang/Masked.xdl) 直接导入 std.bits 时，变化应限于 `imports / stdlib/trial/XMaskMerge.xdl / sha256`。来源和行为经确认后，在副本显式更新，再锁定复验。
 
 ```sh
 python3 -m xdl_tools project "$project" --compiler "$candidate" --write-lock

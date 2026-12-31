@@ -74,7 +74,7 @@ module PackedMask(in a: uint[16], out y: uint[16]) {
 | `netmap` | 2,178,427 | 29.451 / 34.164 | 24,712 | — |
 | 完整事件解释 | 542,771 | 43.789 / 44.413 | 5,628 | — |
 
-全程含 870 个上升沿、全部调试数据与预期检查，按中位数约每秒 19,868 个上升沿。该数字包含 JSON 与进程开销，不能外推纯仿真内核吞吐。`netmap` 只在需要追溯时请求。[映射核对](../experiments/tiny_tpu/full/mapping.py)覆盖 37 个含根路径、120 个定义层输入绑定、27 处寄存器更新及四份产物摘要。例如 [Result4.xdl 第 63 行](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/tiny_tpu/Result4.xdl#L63)更新 `c33`，驱动起始行依次为 SV 336、Verilog 513、字级 3,326、门级 27,408。源或路径变更后必须重查。
+全程含 870 个上升沿、全部调试数据与预期检查，按中位数约每秒 19,868 个上升沿。该数字包含 JSON 与进程开销，不能外推纯仿真内核吞吐。`netmap` 只在需要追溯时请求。[映射核对](../experiments/tiny_tpu/full/mapping.py)覆盖 37 个含根路径、120 个定义层输入绑定、27 处寄存器更新及四份产物摘要。例如 [Result4.xdl 第 63 行](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/tiny_tpu/Result4.xdl#L63)更新 `c33`，驱动起始行依次为 SV 336、Verilog 513、字级 3,326、门级 27,408。源或路径变更后必须重查。
 
 ## 反馈与边界
 

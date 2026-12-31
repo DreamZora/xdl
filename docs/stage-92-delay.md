@@ -4,7 +4,7 @@
 
 ## 候选与使用边界
 
-[冻结候选](../experiments/stage92/candidate/std/XDelay.xdl) `9f303f4d` 来自 `601edc18` 的实验模块，增加 `@verified(W == 8, N == 2)`。下面是[帧标签调用](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/stage62flow/packed/FrameTags.xdl)中的关键连接，文件开头用 `import std.queues as Q`。
+[冻结候选](../experiments/stage92/candidate/std/XDelay.xdl) `9f303f4d` 来自 `601edc18` 的实验模块，增加 `@verified(W == 8, N == 2)`。下面是[帧标签调用](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/stage62flow/packed/FrameTags.xdl)中的关键连接，文件开头用 `import std.queues as Q`。
 
 ```xumi
 let advance = !delay.valid_out | consume
@@ -51,11 +51,11 @@ inst delay = Q.XDelay[W = 5, N = N](clk = clk, rst = rst, advance = advance,
 | 3 | 185 | 176 | 9 | 22 | 15 | 25 |
 | 4 | 184 | 173 | 11 | 28 | 15 | 30 |
 
-[手写](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/stage62flow/explicit/FrameTags.xdl)调用方 28 行，展开保留 28 位状态，综合会去掉未用级。[单实例](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/stage62flow/packed/FrameTags.xdl) 19 行，[逐级串接](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/stage62flow/generated/FrameTags.xdl) 28 行，两者展开状态均为 4+6N 位。各路综合深度均为 4。串接多出的 5×(N−1) 个单元来自中间级也要对外保证空载数据为零，[第 62 阶段的单项对照](stage-62flow.md#组合单元为什么会增加)验证过该来源。
+[手写](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/stage62flow/explicit/FrameTags.xdl)调用方 28 行，展开保留 28 位状态，综合会去掉未用级。[单实例](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/stage62flow/packed/FrameTags.xdl) 19 行，[逐级串接](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/stage62flow/generated/FrameTags.xdl) 28 行，两者展开状态均为 4+6N 位。各路综合深度均为 4。串接多出的 5×(N−1) 个单元来自中间级也要对外保证空载数据为零，[第 62 阶段的单项对照](stage-62flow.md#组合单元为什么会增加)验证过该来源。
 
 ## 工程二　固定吞吐率排序网络对齐长度
 
-[Sort8](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/sortnet/Sort8.xdl) 的键、标签和比较交换网络保持原状。三个流水级的长度与有效位改由 W=4、N=3、恒推进的延迟线传递。[稳定排序模型](../experiments/sortnet/oracle.py)检查 650 拍的全部输出，覆盖长度 0～8 的 511 种二值排列，最长连续 514 拍输入。共接受 613 组、交付 611 组、复位取消 2 组，另有 35 个空泡。16 组有效输入长度为零，必须保留单独的有效位。
+[Sort8](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/sortnet/Sort8.xdl) 的键、标签和比较交换网络保持原状。三个流水级的长度与有效位改由 W=4、N=3、恒推进的延迟线传递。[稳定排序模型](../experiments/sortnet/oracle.py)检查 650 拍的全部输出，覆盖长度 0～8 的 511 种二值排列，最长连续 514 拍输入。共接受 613 组、交付 611 组、复位取消 2 组，另有 35 个空泡。16 组有效输入长度为零，必须保留单独的有效位。
 
 | 写法 | 调用方行数 | 子实例 | 双 RTL 组合单元 | 字级 RTLIL | 门级 RTLIL |
 | --- | ---: | ---: | ---: | ---: | ---: |

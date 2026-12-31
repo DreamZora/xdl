@@ -8,11 +8,11 @@
 
 | 标准库工程 | 激励 | 每条硬件路径的观测 | 检查重点 |
 | --- | ---: | ---: | --- |
-| [LimitStage](https://github.com/DreamZora/xumi/blob/v0.1.0a1/experiments/stage103/delivery/examples/std/LimitStage.xdl) | 10 拍 | 19 | 补码饱和、标志与数据同时交付、复位 |
+| [LimitStage](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/experiments/stage103/delivery/examples/std/LimitStage.xdl) | 10 拍 | 19 | 补码饱和、标志与数据同时交付、复位 |
 | [Blend](https://github.com/DreamZora/xumi/blob/7a07f2812965bc58dafd55f5fd2fb093f66c3069013007f7c0fee273199c9693/examples/std/Blend.xdl) | 6 拍 | 11 | 舍入、掩码合并、暂停与气泡 |
-| [conveyor](https://github.com/DreamZora/xumi/blob/v0.1.0a1/experiments/stage93/flow/edit/usinglib/first.xdl) | 20 拍 | 39 | 旁路、切断反压、双队列占用、复位后首项 |
-| [Field](https://github.com/DreamZora/xumi/blob/v0.1.0a1/experiments/stage95/range/Field.xdl) | 7 组 | 7 | 有效的零、最后合法偏移和部分越界 |
-| [readout](https://github.com/DreamZora/xumi/blob/v0.1.0a1/experiments/stage103/delivery/examples/std/readout.xdl) | 4 组 | 4 | 三选一的低位顺序、独热码、两处有效位 |
+| [conveyor](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/experiments/stage93/flow/edit/usinglib/first.xdl) | 20 拍 | 39 | 旁路、切断反压、双队列占用、复位后首项 |
+| [Field](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/experiments/stage95/range/Field.xdl) | 7 组 | 7 | 有效的零、最后合法偏移和部分越界 |
+| [readout](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/experiments/stage103/delivery/examples/std/readout.xdl) | 4 组 | 4 | 三选一的低位顺序、独热码、两处有效位 |
 
 每个工程从隔离环境捕获双 RTL、字级和门级 RTLIL，并验证签名、实际依赖、映射与 V1 两次请求。复用仿真计划后，轨迹和网表映射与命令行相同。时序题跳过首次复位前的观察，之后沿前沿后分别查全部输出。四种原始输出与四种通用综合结果各验 80 组观测，未把重复安装计作额外向量。回放用宿主机 Icarus 和 Yosys，原始 RTLIL 先转成 Verilog。两种 RTL 各自独立解析再加入测试台。参见[隔离与回放](../experiments/stage103/delivery/isolate.py)。
 

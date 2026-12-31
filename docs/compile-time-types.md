@@ -10,7 +10,7 @@
 
 | 接法 | 要维护的内容 |
 | --- | --- |
-| 直接选择 | [排序](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/sortnet/Exchange.xdl)和[轮询](../experiments/compile_time/types/flow/inline.xum)各自选择数据，无额外模块 |
+| 直接选择 | [排序](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/sortnet/Exchange.xdl)和[轮询](../experiments/compile_time/types/flow/inline.xum)各自选择数据，无额外模块 |
 | 显式叶 | [两份独立模块](../experiments/compile_time/types/plain/)用 `uint[8 + K]` 和 `uint[2 + K]`，需要手工跟踪对象宽度 |
 | 布局查询 | 在显式叶中把 8 或 2 换成 `$packed_width(Pair)` 或 `$packed_width(Mark)` |
 | 数值派生 | [两份实现](../experiments/compile_time/types/derived/)的签名中 `const SIZE = widened($packed_width(Pair), K)`，`widened` 接受正整数，结果用作 `uint[SIZE]`。外部传 SIZE 在 1:37 报 `E_PARAM` |

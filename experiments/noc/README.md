@@ -11,7 +11,7 @@ XUMI=target/release/xumi XUMI_ORC=target/static-orc/x86_64-unknown-linux-gnu/rel
 
 ## 原始工程与归档
 
-以下历史复测固定读取 `612db20c` 的源文件和原故障位置，需本地 Git 历史。按[验收预登记](PLAN.md) `8ab7a1d` 实现[小型 NoC](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/noc/Fabric.xdl)。**九条来源到目的地的路径都有交付。** 296 拍接受 229 包，交付 223 包，满载复位取消 6 包。五个单点故障在解释器、ORC 和四种硬件格式综合前后均按预期首次出错。详细结果见[归档](results.json)。
+以下历史复测固定读取 `612db20c` 的源文件和原故障位置，需本地 Git 历史。按[验收预登记](PLAN.md) `8ab7a1d` 实现[小型 NoC](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/noc/Fabric.xdl)。**九条来源到目的地的路径都有交付。** 296 拍接受 229 包，交付 223 包，满载复位取消 6 包。五个单点故障在解释器、ORC 和四种硬件格式综合前后均按预期首次出错。详细结果见[归档](results.json)。
 
 ## 范围与路径
 
@@ -25,8 +25,8 @@ C ──────────┘        │
                                  └─ two ─ 2
 ```
 
-- [两处合并器](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/noc/Merge.xdl)各有独立轮询状态与一包容量。两路同时有效时先选左侧，每次成功接收后优先另一侧。A 和 B 先合并，再和 C 竞争。两次局部轮询不保证每个来源获得同等总带宽。
-- [中转和三个出口](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/noc/Slot.xdl)各有一个位置。数据前向逐级寄存，允许同拍取走和替换，反向空位信息可以组合传播。空闲网络中，C 到 0 经两级，A 或 B 到 1、2 经四级。已在队首等待的包可能阻塞本来可走另一方向的后续包。
+- [两处合并器](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/noc/Merge.xdl)各有独立轮询状态与一包容量。两路同时有效时先选左侧，每次成功接收后优先另一侧。A 和 B 先合并，再和 C 竞争。两次局部轮询不保证每个来源获得同等总带宽。
+- [中转和三个出口](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/noc/Slot.xdl)各有一个位置。数据前向逐级寄存，允许同拍取走和替换，反向空位信息可以组合传播。空闲网络中，C 到 0 经两级，A 或 B 到 1、2 经四级。已在队首等待的包可能阻塞本来可走另一方向的后续包。
 - 包为单个 12 位字，目的地、来源、序号分别占 2、2、8 位。同来源与目的地之间按序，允许不同目的地交错。输入协议只允许来源和目的地编号 0～2，来源与输入端对应。保留码 3 不在合同内，没有错误码处理，不能接收未校验的任意头部。
 - 生产者保持到上升沿前 `taken` 为 1。接收者只在沿前 `present & ready` 为 1 时取走。复位拍取消所有握手，同步清空六个位置与两个轮询状态。沿前引脚仍可能显示旧数据。第 24 拍三个出口均显示有效、就绪也全高，但正处于复位，不能记为交付。沿后全部清零。
 
@@ -66,11 +66,11 @@ python3 -m experiments.noc --compiler target/certify/build/release/xumi \
 | 故障及注入位置 | 首差，均在沿后 | 综合后单元数 / 触发器 |
 | --- | --- | ---: |
 | 原版 | 全程一致 | 232 / 80 |
-| [固定优先左侧](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/noc/Merge.xdl#L19) | 第 2 拍 taken 从 010 变 001 | 220 / 78 |
-| [互换两个邻居](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/noc/Fabric.xdl#L20) | 第 4 拍 present 从 100 变 010 | 232 / 80 |
-| [尾端不入槽](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/noc/Fabric.xdl#L25) | 第 4 拍 present 从 100 变 000 | 203 / 67 |
-| [出口 2 读出口 1 的状态](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/noc/Fabric.xdl#L30) | 第 4 拍 item2 从 0xa33 变 0 | 207 / 68 |
-| [出口 2 接到邻居的就绪位](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/noc/Fabric.xdl#L26) | 第 5 拍 present 从 111 变 011 | 232 / 80 |
+| [固定优先左侧](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/noc/Merge.xdl#L19) | 第 2 拍 taken 从 010 变 001 | 220 / 78 |
+| [互换两个邻居](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/noc/Fabric.xdl#L20) | 第 4 拍 present 从 100 变 010 | 232 / 80 |
+| [尾端不入槽](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/noc/Fabric.xdl#L25) | 第 4 拍 present 从 100 变 000 | 203 / 67 |
+| [出口 2 读出口 1 的状态](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/noc/Fabric.xdl#L30) | 第 4 拍 item2 从 0xa33 变 0 | 207 / 68 |
+| [出口 2 接到邻居的就绪位](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/noc/Fabric.xdl#L26) | 第 5 拍 present 从 111 变 011 | 232 / 80 |
 
 四种格式的上述计数一致。单元总数按综合后模块的 cells 条目统计，未做器件映射或时序分析。状态别名故障模拟读取另一实例的缓存，会使本来独立的 12 位数据在优化时被消除。没有据此断言编译器主动合并了实例。
 
@@ -78,7 +78,7 @@ python3 -m experiments.noc --compiler target/certify/build/release/xumi \
 
 1. **F01、F03，端点身份与实例状态。** 同宽反压位接错、互换邻居均能编译，综合面积计数也完全不变。建议优先试逐位连接检查和声明来源回溯，核对包、有效、反向许可是否属于同一路径。选择路由和仲裁优先级仍由工程定义。
 2. **F05、F10，采样相位与稳定性。** 第 2 拍沿前接受 A、C，沿后用本拍相同输入重算时显示 B。若把沿后组合值记成交付，账本立即错位。协议检查应明确区分采样相位、受阻保持与复位取消。这些要求可放在通用验证工具。
-3. **控制信号诊断。** 首稿用 `!rst & (!full | ready)` 试图压住握手，在 [Merge 第 13 行](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/noc/Merge.xdl#L13)第 22 列触发 `E_RESET`。保留专用复位角色，将同步复位时交易是否生效写入协议判据。建议诊断补充该输入在哪个域绑定为复位，并提示检查同步清空与组合屏蔽的差别。
-4. **组合依赖和可读性。** 把 `pair.ready` 回连 `pair.take_left` 时，[Fabric 第 12 行](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/noc/Fabric.xdl#L12)准确报告 `E_COMB_LOOP`，给出了跨模块引脚到局部 `space` 的完整路径。上述两种拒绝在 IR 和四种输出各重放一次，未计入行为故障。合法前向引用保持清晰，普通 `local` 绑定在两种 RTL 中均被转义并标明 Xumi 源位置。
+3. **控制信号诊断。** 首稿用 `!rst & (!full | ready)` 试图压住握手，在 [Merge 第 13 行](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/noc/Merge.xdl#L13)第 22 列触发 `E_RESET`。保留专用复位角色，将同步复位时交易是否生效写入协议判据。建议诊断补充该输入在哪个域绑定为复位，并提示检查同步清空与组合屏蔽的差别。
+4. **组合依赖和可读性。** 把 `pair.ready` 回连 `pair.take_left` 时，[Fabric 第 12 行](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/noc/Fabric.xdl#L12)准确报告 `E_COMB_LOOP`，给出了跨模块引脚到局部 `space` 的完整路径。上述两种拒绝在 IR 和四种输出各重放一次，未计入行为故障。合法前向引用保持清晰，普通 `local` 绑定在两种 RTL 中均被转义并标明 Xumi 源位置。
 
 本次只验证固定的三入三出小网络。未做任意规模拓扑生成、虚通道、多拍包、跨时钟、无死锁证明、压力性能或面积时序外推。

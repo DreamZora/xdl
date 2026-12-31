@@ -1,6 +1,6 @@
 # 9a · 以工程清单选择器件、原语与工具
 
-下文记录原版适配器。在 `v0.1.0a1` 修订复现原始清单；当前示例用[原生工程及两档延迟](../examples/targets/README.md)。
+下文记录原版适配器。在 `612db20c` 修订复现原始清单；当前示例用[原生工程及两档延迟](../examples/targets/README.md)。
 
 ## 预登记
 
@@ -13,7 +13,7 @@
 
 ## 实测与复现
 
-**9a 在上述边界内通过。** 工程入口见 [xdl.toml](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/targets/xdl.toml)，包格式与 Python API 见[清单实验](../experiments/project_manifest/README.md#可选目标包)。实测使用 Python 3.14.4、Rust release `xdl 0.6.0` 和 OpenSTA 2.0.17。Python 入口需 3.11 以上，`sta` 可经 PATH 或 `--sta` 指定。仅对可信工程显式运行此适配器，运行时会执行工具包引用的 Tcl。
+**9a 在上述边界内通过。** 工程入口见 [xdl.toml](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/targets/xdl.toml)，包格式与 Python API 见[清单实验](../experiments/project_manifest/README.md#可选目标包)。实测使用 Python 3.14.4、Rust release `xdl 0.6.0` 和 OpenSTA 2.0.17。Python 入口需 3.11 以上，`sta` 可经 PATH 或 `--sta` 指定。仅对可信工程显式运行此适配器，运行时会执行工具包引用的 Tcl。
 
 ```sh
 cargo build --locked --release
@@ -30,7 +30,7 @@ python3 -m experiments.stage9a --compiler target/release/xumi --check experiment
 ### 包如何影响结果
 
 - Device 从 `slow.toml` 切到 `fast.toml`，经 `family → views` 选择与速度级匹配的 Liberty。直接改速度级，或只改间接依赖的模型指向，均能复现 −1 到 +1 ns 的转变。只把 A 文件的单元延迟改为 1.75 ns，慢路变为 −0.5 ns。
-- Primitive 带入 `Buffer.xum` 供解释器重放两种输入。适配器从真实 IR 读取直接引用，和 Rust 输出的实例、引脚、位、来源映射核对。包将 `data/y` 对应到 `BUF.A/Y`。生成网表再与[手写对照](../experiments/sta_probe/demo.v)逐字核对，只统一虚构单元名。`demo.a` 与 `demo.b` 回指 [demo.xdl](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/targets/demo.xdl) 第 2、3 行第 10 列。前插空行后两处行号都加一。故意让第二级也直接接 x 时，两个测试输入仍正确，结构检查检出错接。
+- Primitive 带入 `Buffer.xum` 供解释器重放两种输入。适配器从真实 IR 读取直接引用，和 Rust 输出的实例、引脚、位、来源映射核对。包将 `data/y` 对应到 `BUF.A/Y`。生成网表再与[手写对照](../experiments/sta_probe/demo.v)逐字核对，只统一虚构单元名。`demo.a` 与 `demo.b` 回指 [demo.xdl](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/targets/demo.xdl) 第 2、3 行第 10 列。前插空行后两处行号都加一。故意让第二级也直接接 x 时，两个测试输入仍正确，结构检查检出错接。
 - Toolchain 明确选用版本固定的适配器、超时和[脚本](../experiments/sta_probe/demo.tcl)。逐端点核对覆盖和裕量，另查进程、警告数和报告指纹。五个场景的最大检查实测如下。每个完整场景还核对快、慢两条最小检查，A 为 +2/+4 ns，B 为 +1/+2 ns。
 
 | 场景 | A 快 / 慢 ns | B 快 / 慢 ns | 命中端口 | 缺项 |

@@ -10,7 +10,7 @@
 
 | 首稿 | 文件行数，旧→新 | 增 / 删行 | 作答墙钟，秒 | 其中公开检查，秒 |
 |---|---:|---:|---:|---:|
-| [XDL](https://github.com/DreamZora/xumi/blob/v0.1.0a1/experiments/stage136/xdl/after/Trial.xdl) | 64→73 | 19 / 10 | 97 | 0.021 |
+| [XDL](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/experiments/stage136/xdl/after/Trial.xdl) | 64→73 | 19 / 10 | 97 | 0.021 |
 | [Chisel](../experiments/stage136/chisel/after/Trial.scala) | 111→115 | 11 / 7 | 28 | 3.996 |
 | [SpinalHDL](../experiments/stage136/spinal/after/Trial.scala) | 98→101 | 10 / 7 | 26 | 3.710 |
 | [Veryl](../experiments/stage136/veryl/after/Trial.veryl) | 171→192 | 21 / 0 | 20 | 0.048 |
@@ -24,7 +24,7 @@
 
 ## 同一条记录只维护一份位序
 
-在四份答卷冻结后，另用开发版 `3688548c` 的[组合数组](stage-130.md)改写 [XDL 记录器](https://github.com/DreamZora/xumi/blob/v0.1.0a1/experiments/stage136/xdl/framed/Trial.xdl)。两路输入和目的端分别持有 `Pair[2]`，单笔传输使用 `Frame[1]`。三处寄存器可整体复位，发送端只打包一次，接收端从同一个 `Frame` 恢复 `Item`，不再维护五处逐字段清零和四段手写位号。`cache` 和 `store` 的状态路径随之改变，跟踪脚本须使用新路径。
+在四份答卷冻结后，另用开发版 `3688548c` 的[组合数组](stage-130.md)改写 [XDL 记录器](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/experiments/stage136/xdl/framed/Trial.xdl)。两路输入和目的端分别持有 `Pair[2]`，单笔传输使用 `Frame[1]`。三处寄存器可整体复位，发送端只打包一次，接收端从同一个 `Frame` 恢复 `Item`，不再维护五处逐字段清零和四段手写位号。`cache` 和 `store` 的状态路径随之改变，跟踪脚本须使用新路径。
 
 ```xdl
 array Frame[1]: Item

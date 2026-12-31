@@ -46,7 +46,7 @@
 | 错误提交、向量偏移、跳过返回首条、丢失字节偏移、存储报加载错误 | 本地核第 23、24、33、67、110 拍 |
 | 整机丢失加载字节偏移 | 第 1,856 拍沿后 `mtval` 期望 `0x40000003`，实际 `0x40000000` |
 
-整机用例的 PC 是 `0x800000c0`，反汇编为 `lb s5, 0x3(s7)`。AXI 第 1,853 拍接受对齐字地址，第 1,855 拍返回 DECERR。保留总线对齐和异常地址两种信息才能定位出错环节。变异编译的映射把 `Mcu.soc.core.cpu.pending_value` 指回 [MachineCore32.xdl 第 133 行](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/rv32/MachineCore32.xdl#L133)的更新表达式。报告还保留 ELF 摘要、变异 SV 第 895 行和 V 第 1,267 行的区间。行号只对本次源与输出有效。
+整机用例的 PC 是 `0x800000c0`，反汇编为 `lb s5, 0x3(s7)`。AXI 第 1,853 拍接受对齐字地址，第 1,855 拍返回 DECERR。保留总线对齐和异常地址两种信息才能定位出错环节。变异编译的映射把 `Mcu.soc.core.cpu.pending_value` 指回 [MachineCore32.xdl 第 133 行](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/rv32/MachineCore32.xdl#L133)的更新表达式。报告还保留 ELF 摘要、变异 SV 第 895 行和 V 第 1,267 行的区间。行号只对本次源与输出有效。
 
 ## 切换和恢复
 

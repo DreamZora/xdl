@@ -75,7 +75,7 @@ Xumi 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 [Xmake 插件](integrations/xmake/README.md)随 Xumi 维护，使用 Xmake 3.1.1+ 的 addon 接口，不改 Xmake 本体。修改插件或其依赖的 CLI 时，运行 `XUMI="$PWD/target/release/xumi" xmake lua integrations/xmake/tests/test.lua`，复核多文件输出、增量失效、清单和仿真。插件沿用[独立许可](integrations/xmake/LICENSE)。[单独打包](experiments/alpha/README.md#单独打包-xmake-插件)后按[隔离检查](.github/tests/README.md#验证-xmake-插件归档)测试实际归档。
 
-[更名前的 XDL 0.1.0 Alpha 1](docs/0.1.0-alpha.md) 的标签为 `v0.1.0a1`。两份旧私有发布已撤下，历史复测用 `legacy_v1.0.0`、`legacy_v1.0.1` 或原提交。
+[Xumi 0.1.0 Alpha 1](docs/0.1.0-alpha.md) 的标签为 `v0.1.0a1`。重放原 XDL 同名发行物必须使用 `612db20c`。两份旧私有发布已撤下，历史复测用 `legacy_v1.0.0`、`legacy_v1.0.1` 或原提交。
 
 [第 166～172 阶段](docs/roadmap.md#第-166-至-172-阶段)的入口见[联合验收](experiments/through172/README.md)与[无 Python 操作清单](docs/python-independence.md)。从仓库外[构建本机验收包](experiments/stage136delivery/README.md)，用解包后的两套 `kit/xumi` 和库根[联验硬件](experiments/through172/README.md#用解包程序复验-166172)。[Alpha 发行包](experiments/alpha/README.md)另核对静态程序和配套源码。改编辑或审阅功能另按[第 165 阶段分组复测](experiments/through165/README.md#用两套解包程序复验)。跨阶段变更按影响另选[四语言迁移](experiments/stage136/README.md)、[六类电路](experiments/iteration/README.md#同一程序的合并验收)或[三类整机](experiments/iteration/systems/README.md)。
 

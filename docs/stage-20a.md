@@ -4,7 +4,7 @@
 
 ## 同一个调用怎样写
 
-[现有 Clip](https://github.com/DreamZora/xumi/blob/v0.1.0a1/examples/imports/samples/detail/Clip.xdl) 用 Trial 的补码饱和组件。让工程把 `common.math` 绑定到 `stdlib/trial.xum`。库声明仍为 `Trial`。下表前三个候选借用语法思路，由小型适配器读回候选文本、解析绑定，再生成第 19 阶段的文件导入。只有文件写法和最后一行直接由 Xumi 编译器解析。
+[现有 Clip](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/examples/imports/samples/detail/Clip.xdl) 用 Trial 的补码饱和组件。让工程把 `common.math` 绑定到 `stdlib/trial.xum`。库声明仍为 `Trial`。下表前三个候选借用语法思路，由小型适配器读回候选文本、解析绑定，再生成第 19 阶段的文件导入。只有文件写法和最后一行直接由 Xumi 编译器解析。
 
 | 方案 | 文件头 | 调用目标 |
 | --- | --- | --- |

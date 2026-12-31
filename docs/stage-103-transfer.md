@@ -38,4 +38,4 @@
 | [事后对照：逐位判定](measurements/stage-103/transfer/control.json) | 34 | 34 | 34 | 36 |
 | [事后对照：故障改用等值判定](measurements/stage-103/transfer/equality.json) | 37 | 37 | 37 | 39 |
 
-[普通 XDL 对照](https://github.com/DreamZora/xumi/blob/v0.1.0a1/experiments/stage103/transfer/control/Trial.xdl)以 `changed = ab ^ prev` 检测变化。两位异或为 1 时移动，`bit_at(prev, 1) ^ bit_at(ab, 0)` 决定方向，两位相与表示非法跳变。仅把最后一项换成 `changed == 3`，同一路径多 3 个单元。两份事后对照都通过同一验收，未改动原答卷。差异取决于表达和综合选项；未测器件面积或频率。
+[普通 XDL 对照](https://github.com/DreamZora/xumi/blob/612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89/experiments/stage103/transfer/control/Trial.xdl)以 `changed = ab ^ prev` 检测变化。两位异或为 1 时移动，`bit_at(prev, 1) ^ bit_at(ab, 0)` 决定方向，两位相与表示非法跳变。仅把最后一项换成 `changed == 3`，同一路径多 3 个单元。两份事后对照都通过同一验收，未改动原答卷。差异取决于表达和综合选项；未测器件面积或频率。
