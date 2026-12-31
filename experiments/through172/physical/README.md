@@ -17,3 +17,17 @@ python3 -B -m experiments.through172.physical "$x" "$out/device" --jobs 4
 [三个反例](faults.py)只作用于种子 1 的副本：在五路帧的反解网表删掉一根真实进位驱动，另在接收侧互换授权位 0、4 的封装脚；在三窗独立域报告中删掉使能下降沿的检查弧。必须分别报出具体网名、首次错误和缺失弧。
 
 每项有 `socket.v`、`bench.v`、`drive.txt` 和 `result.json`。在种子目录查看 `pins.bin`、`decoded.v`、`placed.trace`、`decoded.trace`、`timing.json` 和 `timing.sdf`。总表 `report.json` 区分 `bare` 原电路映射、`mapped` 夹具映射和 `routes` 逐种子布线。缺少要求的弧、行为错误、超出资源或同域建立预算均不能通过。见[预登记判据](plan.md)、[40 个配置](results.json)和[结果解读](../../../docs/stage-172-physical.md)。
+
+## 只复验分组仲裁变更
+
+`761a26fb` 将组仲裁加入正式库。`packet.py` 在临时目录把原题导入换成 `import std.stream as packet`，不修改封存稿。帧流和双探头直接使用正式组件。复验本次改变与配对对照的 22 个配置：
+
+```sh
+python3 -B -m experiments.through172.physical "$x" "$out/group" --jobs 4 --only \
+    frame_plain frame_group writeback_plain writeback_group scanner_plain scanner_group \
+    cancel_plain cancel_group direct_hand direct_generated cut_hand cut_generated \
+    lanes_hand lanes_generated cross_hand cross_generated red_extended red_fixed red_param \
+    blue_extended blue_fixed blue_param
+```
+
+按 `runs` 中的完整名字和[总表](results.json)逐项比对；其余路径的输入与复测修订见[报告](../../../docs/stage-172-physical.md)。单独对比优化前、只改控制与最终两种库根用[第 168 阶段复测](../../stage168/README.md#复查面积和关键路径)。
