@@ -7,63 +7,48 @@ module Controller4(
     out drain_cyc: uint[2] @core, out fsm_state: uint[3] @core,
     out done: bit @core
 ) {
-    const IDLE = 0
-    const LOAD = 1
-    const STREAM = 2
-    const DRAIN = 3
+    enum Phase { Idle, Load, Stream, Drain }
+    array Matrix[4, 4]: uint[8]
+    array Lanes[4]: uint[8]
 
     domain core = rising(clk) reset async low(rst_n)
     sync core {
-        reg phase: uint[3] = IDLE
+        reg phase: Phase = Phase.Idle
         reg load_index: uint[2] = 0
         reg stream_index: uint[3] = 0
         reg drain_index: uint[2] = 0
         reg done_pulse: bit = 0
 
-        let idle = phase == IDLE
-        let loading = phase == LOAD
-        let sending = phase == STREAM
-        let draining = phase == DRAIN
+        let idle = phase == Phase.Idle
+        let loading = phase == Phase.Load
+        let sending = phase == Phase.Stream
+        let draining = phase == Phase.Drain
         let loaded = loading & (load_index == 3)
         let sent = sending & (stream_index == 6)
         let drained = draining & (drain_index == 2)
 
-        // The low byte of each column feeds row 0. Column select lives in Array4.
-        let w0 = load_index == 0 ? slice(b_buf, 7, 0) : load_index == 1 ? slice(b_buf, 15, 8) :
-                 load_index == 2 ? slice(b_buf, 23, 16) : slice(b_buf, 31, 24)
-        let w1 = load_index == 0 ? slice(b_buf, 39, 32) : load_index == 1 ? slice(b_buf, 47, 40) :
-                 load_index == 2 ? slice(b_buf, 55, 48) : slice(b_buf, 63, 56)
-        let w2 = load_index == 0 ? slice(b_buf, 71, 64) : load_index == 1 ? slice(b_buf, 79, 72) :
-                 load_index == 2 ? slice(b_buf, 87, 80) : slice(b_buf, 95, 88)
-        let w3 = load_index == 0 ? slice(b_buf, 103, 96) : load_index == 1 ? slice(b_buf, 111, 104) :
-                 load_index == 2 ? slice(b_buf, 119, 112) : slice(b_buf, 127, 120)
-
-        // a_buf is already transposed. Row i sends its four bytes starting in slot i.
-        let a0 = stream_index == 0 ? slice(a_buf, 7, 0) : stream_index == 1 ? slice(a_buf, 15, 8) :
-                 stream_index == 2 ? slice(a_buf, 23, 16) : stream_index == 3 ? slice(a_buf, 31, 24) : 0
-        let a1 = stream_index == 1 ? slice(a_buf, 39, 32) : stream_index == 2 ? slice(a_buf, 47, 40) :
-                 stream_index == 3 ? slice(a_buf, 55, 48) : stream_index == 4 ? slice(a_buf, 63, 56) : 0
-        let a2 = stream_index == 2 ? slice(a_buf, 71, 64) : stream_index == 3 ? slice(a_buf, 79, 72) :
-                 stream_index == 4 ? slice(a_buf, 87, 80) : stream_index == 5 ? slice(a_buf, 95, 88) : 0
-        let a3 = stream_index == 3 ? slice(a_buf, 103, 96) : stream_index == 4 ? slice(a_buf, 111, 104) :
-                 stream_index == 5 ? slice(a_buf, 119, 112) : stream_index == 6 ? slice(a_buf, 127, 120) : 0
-
-        next phase = idle ? (start ? LOAD : IDLE) :
-                     loading ? (loaded ? STREAM : LOAD) :
-                     sending ? (sent ? DRAIN : STREAM) :
-                     (draining & !drained) ? DRAIN : IDLE
-        next load_index = (idle | loaded) ? 0 : loading ? load_index +% 1 : load_index
-        next stream_index = (idle | sent) ? 0 : sending ? stream_index +% 1 : stream_index
-        next drain_index = (idle | drained) ? 0 : draining ? drain_index +% 1 : drain_index
-        // done goes high one edge before the last result register is written.
+        next phase = (idle & start) ? Phase.Load : loaded ? Phase.Stream :
+                     sent ? Phase.Drain : drained ? Phase.Idle : phase
+        next load_index = loaded ? 0 : loading ? load_index +% 1 : load_index
+        next stream_index = sent ? 0 : sending ? stream_index +% 1 : stream_index
+        next drain_index = drained ? 0 : draining ? drain_index +% 1 : drain_index
         next done_pulse = drained
 
+        // Row r sends A[k][r] in slot k+r. Out-of-window indices 4..7 read as zero.
+        let a_transposed = Matrix(a_buf)
+        let b = Matrix(b_buf)
+        for r in 4 {
+            let weight[r] = b[r][load_index]
+            let k[r] = stream_index -% r
+            let act[r] = a_transposed[r][k[r]]
+        }
         drive load_weight = loading
-        drive weight_col = loading ? cat(cat(w3, w2), cat(w1, w0)) : 0
-        drive act_west = sending ? cat(cat(a3, a2), cat(a1, a0)) : 0
+        drive weight_col = loading ? pack(array_collect(Lanes, weight)) : 0
+        drive act_west = sending ? pack(array_collect(Lanes, act)) : 0
         drive stream_cyc = stream_index
         drive drain_cyc = drain_index
-        drive fsm_state = phase
+        let pad: bit = 0
+        drive fsm_state = cat(pad, pack(phase))
         drive done = done_pulse
     }
 }

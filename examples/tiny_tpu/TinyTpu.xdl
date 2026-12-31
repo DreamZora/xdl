@@ -12,23 +12,25 @@ module TinyTpu(
     sync core {
         inst inputs4 = Input4(clk = clk, rst_n = rst_n, start = start,
                               a_in = a_in, b_in = b_in)
+
         inst ctrl = Controller4(clk = clk, rst_n = rst_n, start = start,
                                 a_buf = inputs4.a_buf, b_buf = inputs4.b_buf)
+        drive done = ctrl.done
+        drive dbg_fsm_state = ctrl.fsm_state
+        drive dbg_west = ctrl.act_west
+
         inst array4 = Array4(clk = clk, rst_n = rst_n,
                              load_weight = ctrl.load_weight,
                              weight_col = ctrl.weight_col, act_west = ctrl.act_west)
+        drive dbg_weight = array4.dbg_weight
+        drive dbg_act = array4.dbg_act
+        drive dbg_psum = array4.dbg_psum
+        drive dbg_south = array4.psum_south
+
         inst results = Result4(clk = clk, rst_n = rst_n,
                                fsm_state = ctrl.fsm_state, stream_cyc = ctrl.stream_cyc,
                                drain_cyc = ctrl.drain_cyc, done = ctrl.done,
                                psum_south = array4.psum_south)
-
         drive c_buf = results.c_buf
-        drive done = ctrl.done
-        drive dbg_fsm_state = ctrl.fsm_state
-        drive dbg_weight = array4.dbg_weight
-        drive dbg_act = array4.dbg_act
-        drive dbg_psum = array4.dbg_psum
-        drive dbg_west = ctrl.act_west
-        drive dbg_south = array4.psum_south
     }
 }

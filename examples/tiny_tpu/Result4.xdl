@@ -5,63 +5,27 @@ module Result4(
     in drain_cyc: uint[2] @core, in done: bit @core,
     in psum_south: uint[128] @core, out c_buf: uint[512] @core
 ) {
+    array South[4]: uint[32]
+    array Results[4, 4]: uint[32]
+
     domain core = rising(clk) reset async low(rst_n)
     sync core {
-        reg c00: uint[32] = 0
-        reg c01: uint[32] = 0
-        reg c02: uint[32] = 0
-        reg c03: uint[32] = 0
-        reg c10: uint[32] = 0
-        reg c11: uint[32] = 0
-        reg c12: uint[32] = 0
-        reg c13: uint[32] = 0
-        reg c20: uint[32] = 0
-        reg c21: uint[32] = 0
-        reg c22: uint[32] = 0
-        reg c23: uint[32] = 0
-        reg c30: uint[32] = 0
-        reg c31: uint[32] = 0
-        reg c32: uint[32] = 0
-        reg c33: uint[32] = 0
-
-        // Sample the pre-edge state and counters. Normal drain ends at 2,
-        // so the last element arrives on the edge that samples done high.
+        reg cells: Results = Results.zero
+        let south = South(psum_south)
         let streaming = fsm_state == 2
         let draining = fsm_state == 3
-        let diag0 = streaming & (stream_cyc == 4)
-        let diag1 = streaming & (stream_cyc == 5)
-        let diag2 = streaming & (stream_cyc == 6)
-        let diag3 = draining & (drain_cyc == 0)
-        let diag4 = draining & (drain_cyc == 1)
-        let diag5 = draining & (drain_cyc == 2)
-        let diag6 = done | (draining & (drain_cyc == 3))
-        let south0 = slice(psum_south, 31, 0)
-        let south1 = slice(psum_south, 63, 32)
-        let south2 = slice(psum_south, 95, 64)
-        let south3 = slice(psum_south, 127, 96)
-
-        let row0 = cat(cat(c03, c02), cat(c01, c00))
-        let row1 = cat(cat(c13, c12), cat(c11, c10))
-        let row2 = cat(cat(c23, c22), cat(c21, c20))
-        let row3 = cat(cat(c33, c32), cat(c31, c30))
-
-        next c00 = diag0 ? south0 : c00
-        next c01 = diag1 ? south1 : c01
-        next c02 = diag2 ? south2 : c02
-        next c03 = diag3 ? south3 : c03
-        next c10 = diag1 ? south0 : c10
-        next c11 = diag2 ? south1 : c11
-        next c12 = diag3 ? south2 : c12
-        next c13 = diag4 ? south3 : c13
-        next c20 = diag2 ? south0 : c20
-        next c21 = diag3 ? south1 : c21
-        next c22 = diag4 ? south2 : c22
-        next c23 = diag5 ? south3 : c23
-        next c30 = diag3 ? south0 : c30
-        next c31 = diag4 ? south1 : c31
-        next c32 = diag5 ? south2 : c32
-        next c33 = diag6 ? south3 : c33
-
-        drive c_buf = cat(cat(row3, row2), cat(row1, row0))
+        for i in 3 {
+            let diag[i] = streaming & (stream_cyc == i + 4)
+            let diag[i + 3] = draining & (drain_cyc == i)
+        }
+        // Drain normally ends at 2. The next edge samples done and commits C[3][3].
+        let diag[6] = done | (draining & (drain_cyc == 3))
+        for r in 4 {
+            for c in 4 {
+                let updated[r][c] = diag[r + c] ? south[c] : cells[r][c]
+            }
+        }
+        next cells = array_collect(Results, updated)
+        drive c_buf = pack(cells)
     }
 }

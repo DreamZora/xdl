@@ -4,24 +4,17 @@ module Input4(
     in a_in: uint[128] @core, in b_in: uint[128] @core,
     out a_buf: uint[128] @core, out b_buf: uint[128] @core
 ) {
+    array Matrix[4, 4]: uint[8]
+
     domain core = rising(clk) reset async low(rst_n)
     sync core {
-        reg a_store: uint[128] = 0
-        reg b_store: uint[128] = 0
+        reg a_store: Matrix = Matrix.zero
+        reg b_store: Matrix = Matrix.zero
 
-        let col0 = cat(cat(slice(a_in, 103, 96), slice(a_in, 71, 64)),
-                       cat(slice(a_in, 39, 32), slice(a_in, 7, 0)))
-        let col1 = cat(cat(slice(a_in, 111, 104), slice(a_in, 79, 72)),
-                       cat(slice(a_in, 47, 40), slice(a_in, 15, 8)))
-        let col2 = cat(cat(slice(a_in, 119, 112), slice(a_in, 87, 80)),
-                       cat(slice(a_in, 55, 48), slice(a_in, 23, 16)))
-        let col3 = cat(cat(slice(a_in, 127, 120), slice(a_in, 95, 88)),
-                       cat(slice(a_in, 63, 56), slice(a_in, 31, 24)))
-        let transposed = cat(cat(col3, col2), cat(col1, col0))
-
+        let transposed = array_permute(Matrix, Matrix(a_in), 1, 0)
         next a_store = start ? transposed : a_store
-        next b_store = start ? b_in : b_store
-        drive a_buf = a_store
-        drive b_buf = b_store
+        next b_store = start ? Matrix(b_in) : b_store
+        drive a_buf = pack(a_store)
+        drive b_buf = pack(b_store)
     }
 }

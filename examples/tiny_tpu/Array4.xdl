@@ -1,85 +1,44 @@
-// Fixed 4x4 array. Coordinate peRC is row R, column C. Lane 0 is at the LSB.
+// Fixed 4x4 array. Activations move east, partial sums south. Lane 0 is at the LSB.
 module Array4(
     in clk: clock, in rst_n: reset,
     in load_weight: bit @core, in weight_col: uint[32] @core, in act_west: uint[32] @core,
     out psum_south: uint[128] @core,
     out dbg_weight: uint[128] @core, out dbg_act: uint[128] @core, out dbg_psum: uint[512] @core
 ) {
+    array Lanes[4]: uint[8]
+    array Bytes[4, 4]: uint[8]
+    array Sums[4, 4]: uint[32]
+    array South[4]: uint[32]
+
     domain core = rising(clk) reset async low(rst_n)
     sync core {
-        // Consume one column per load. Gaps keep the next column selected.
+        // Rotate only on accepted columns. A gap must not skip a column.
         reg load_col_oh: uint[4] = 1
         let rotate = cat(slice(load_col_oh, 2, 0), bit_at(load_col_oh, 3))
-        let load0 = load_weight & bit_at(load_col_oh, 0)
-        let load1 = load_weight & bit_at(load_col_oh, 1)
-        let load2 = load_weight & bit_at(load_col_oh, 2)
-        let load3 = load_weight & bit_at(load_col_oh, 3)
-
-        // The north boundary provides zeros. Row skew is applied outside the array.
-        let row_weight0 = slice(weight_col, 7, 0)
-        let west0 = slice(act_west, 7, 0)
-        inst pe00 = Pe(clk = clk, rst_n = rst_n, load_weight = load0,
-                       weight_in = row_weight0, act_in = west0, psum_in = 0)
-        inst pe01 = Pe(clk = clk, rst_n = rst_n, load_weight = load1,
-                       weight_in = row_weight0, act_in = pe00.act_out, psum_in = 0)
-        inst pe02 = Pe(clk = clk, rst_n = rst_n, load_weight = load2,
-                       weight_in = row_weight0, act_in = pe01.act_out, psum_in = 0)
-        inst pe03 = Pe(clk = clk, rst_n = rst_n, load_weight = load3,
-                       weight_in = row_weight0, act_in = pe02.act_out, psum_in = 0)
-
-        let row_weight1 = slice(weight_col, 15, 8)
-        let west1 = slice(act_west, 15, 8)
-        inst pe10 = Pe(clk = clk, rst_n = rst_n, load_weight = load0,
-                       weight_in = row_weight1, act_in = west1, psum_in = pe00.psum_out)
-        inst pe11 = Pe(clk = clk, rst_n = rst_n, load_weight = load1,
-                       weight_in = row_weight1, act_in = pe10.act_out, psum_in = pe01.psum_out)
-        inst pe12 = Pe(clk = clk, rst_n = rst_n, load_weight = load2,
-                       weight_in = row_weight1, act_in = pe11.act_out, psum_in = pe02.psum_out)
-        inst pe13 = Pe(clk = clk, rst_n = rst_n, load_weight = load3,
-                       weight_in = row_weight1, act_in = pe12.act_out, psum_in = pe03.psum_out)
-
-        let row_weight2 = slice(weight_col, 23, 16)
-        let west2 = slice(act_west, 23, 16)
-        inst pe20 = Pe(clk = clk, rst_n = rst_n, load_weight = load0,
-                       weight_in = row_weight2, act_in = west2, psum_in = pe10.psum_out)
-        inst pe21 = Pe(clk = clk, rst_n = rst_n, load_weight = load1,
-                       weight_in = row_weight2, act_in = pe20.act_out, psum_in = pe11.psum_out)
-        inst pe22 = Pe(clk = clk, rst_n = rst_n, load_weight = load2,
-                       weight_in = row_weight2, act_in = pe21.act_out, psum_in = pe12.psum_out)
-        inst pe23 = Pe(clk = clk, rst_n = rst_n, load_weight = load3,
-                       weight_in = row_weight2, act_in = pe22.act_out, psum_in = pe13.psum_out)
-
-        let row_weight3 = slice(weight_col, 31, 24)
-        let west3 = slice(act_west, 31, 24)
-        inst pe30 = Pe(clk = clk, rst_n = rst_n, load_weight = load0,
-                       weight_in = row_weight3, act_in = west3, psum_in = pe20.psum_out)
-        inst pe31 = Pe(clk = clk, rst_n = rst_n, load_weight = load1,
-                       weight_in = row_weight3, act_in = pe30.act_out, psum_in = pe21.psum_out)
-        inst pe32 = Pe(clk = clk, rst_n = rst_n, load_weight = load2,
-                       weight_in = row_weight3, act_in = pe31.act_out, psum_in = pe22.psum_out)
-        inst pe33 = Pe(clk = clk, rst_n = rst_n, load_weight = load3,
-                       weight_in = row_weight3, act_in = pe32.act_out, psum_in = pe23.psum_out)
-
-        // Pack each observed register exactly once in row-major order.
-        let weight0 = cat(cat(pe03.dbg_weight, pe02.dbg_weight), cat(pe01.dbg_weight, pe00.dbg_weight))
-        let weight1 = cat(cat(pe13.dbg_weight, pe12.dbg_weight), cat(pe11.dbg_weight, pe10.dbg_weight))
-        let weight2 = cat(cat(pe23.dbg_weight, pe22.dbg_weight), cat(pe21.dbg_weight, pe20.dbg_weight))
-        let weight3 = cat(cat(pe33.dbg_weight, pe32.dbg_weight), cat(pe31.dbg_weight, pe30.dbg_weight))
-
-        let act0 = cat(cat(pe03.act_out, pe02.act_out), cat(pe01.act_out, pe00.act_out))
-        let act1 = cat(cat(pe13.act_out, pe12.act_out), cat(pe11.act_out, pe10.act_out))
-        let act2 = cat(cat(pe23.act_out, pe22.act_out), cat(pe21.act_out, pe20.act_out))
-        let act3 = cat(cat(pe33.act_out, pe32.act_out), cat(pe31.act_out, pe30.act_out))
-
-        let sum0 = cat(cat(pe03.psum_out, pe02.psum_out), cat(pe01.psum_out, pe00.psum_out))
-        let sum1 = cat(cat(pe13.psum_out, pe12.psum_out), cat(pe11.psum_out, pe10.psum_out))
-        let sum2 = cat(cat(pe23.psum_out, pe22.psum_out), cat(pe21.psum_out, pe20.psum_out))
-        let sum3 = cat(cat(pe33.psum_out, pe32.psum_out), cat(pe31.psum_out, pe30.psum_out))
-
         next load_col_oh = load_weight ? rotate : load_col_oh
-        drive dbg_weight = cat(cat(weight3, weight2), cat(weight1, weight0))
-        drive dbg_act = cat(cat(act3, act2), cat(act1, act0))
-        drive dbg_psum = cat(cat(sum3, sum2), cat(sum1, sum0))
-        drive psum_south = sum3
+
+        let weights = Lanes(weight_col)
+        let west = Lanes(act_west)
+        for c in 4 {
+            let load[c] = load_weight & bit_at(load_col_oh, c)
+            for r in 4 {
+                if c == 0 { let act[r][c] = west[r] }
+                else { let act[r][c] = pe[r][c - 1].act_out }
+                if r == 0 { let psum[r][c]: uint[32] = 0 }
+                else { let psum[r][c] = pe[r - 1][c].psum_out }
+
+                inst pe[r][c] = Pe(clk = clk, rst_n = rst_n, load_weight = load[c],
+                                   weight_in = weights[r], act_in = act[r][c], psum_in = psum[r][c])
+                let resident[r][c] = pe[r][c].dbg_weight
+                let east[r][c] = pe[r][c].act_out
+                let below[r][c] = pe[r][c].psum_out
+            }
+        }
+
+        let sums = array_collect(Sums, below)
+        drive psum_south = pack(array_slice(South, sums, 3, 0))
+        drive dbg_weight = pack(array_collect(Bytes, resident))
+        drive dbg_act = pack(array_collect(Bytes, east))
+        drive dbg_psum = pack(sums)
     }
 }

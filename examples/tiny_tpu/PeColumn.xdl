@@ -10,12 +10,12 @@ module PeColumn(
     sync core {
         inst upper = Pe(clk = clk, rst_n = rst_n, load_weight = load_weight,
                         weight_in = weight0, act_in = act0, psum_in = psum_in)
-        inst lower = Pe(clk = clk, rst_n = rst_n, load_weight = load_weight,
-                        weight_in = weight1, act_in = act1, psum_in = upper.psum_out)
-
         drive act_out0 = upper.act_out
         drive psum_out0 = upper.psum_out
         drive dbg_weight0 = upper.dbg_weight
+
+        inst lower = Pe(clk = clk, rst_n = rst_n, load_weight = load_weight,
+                        weight_in = weight1, act_in = act1, psum_in = upper.psum_out)
         drive act_out1 = lower.act_out
         drive psum_out1 = lower.psum_out
         drive dbg_weight1 = lower.dbg_weight
