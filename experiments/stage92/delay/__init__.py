@@ -86,7 +86,7 @@ def probe(width, depth):
 def frame(form, depth):
     events, counters = frame_events(depth)
     rows = [(pins, dict(ready_in=v[0], valid_out=v[1], tag=v[2:])) for pins, v in events]
-    source = (ROOT / "examples/stage62flow" / form / "FrameTags.xdl").read_text()
+    source = (HISTORY / "examples/stage62flow" / form / "FrameTags.xdl").read_text()
     return Case(f"frame-{form}-{depth}", "FrameTags", source,
                 dict(clk=1, rst=1, valid_in=1, last=1, consume=1),
                 dict(ready_in=1, valid_out=1, tag=5), dict(N=depth), rows, counters,

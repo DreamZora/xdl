@@ -1,0 +1,12 @@
+version = 1
+top = "Filter"
+source = "Filter.xdl"
+tests = { votes = "short.jsonl" }
+
+[[config]]
+name = "default"
+
+[[config]]
+name = "long"
+params = { N = 6 }
+tests = { votes = "long.jsonl" }

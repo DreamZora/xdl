@@ -1,7 +1,0 @@
-module Tap(in clk: clock, in rst_n: bit, in sample: bit, in d: bit, out q: bit) {
-    sync falling(clk) reset low(rst_n) {
-        reg prev: bit = 0
-        next prev = sample ? d : prev
-        drive q = prev
-    }
-}

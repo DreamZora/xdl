@@ -14,8 +14,7 @@ from ..stage62mul.__main__ import inventory
 from . import events
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-FLOW = ROOT / "examples/stage62flow"
+FLOW = V1 / "examples/stage62flow"
 LIB = V1 / "stdlib/std/queues.xdl"
 FORMS = ("explicit", "packed", "generated")
 READ = {"v": "read_verilog", "sv": "read_verilog -sv", "rtlil": "read_rtlil", "gates": "read_rtlil"}

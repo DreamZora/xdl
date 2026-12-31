@@ -1,0 +1,15 @@
+// Require N consecutive matching samples. The input is already synchronous.
+module Filter[N: pos = 3](
+    in clk: clock, in rst_n: bit, in sample: bit, in raw: bit, out stable: bit
+) where N >= 2 {
+    const PREVIOUS = N - 1
+    sync falling(clk) reset low(rst_n) {
+        reg held: bit = 0
+        reg history: uint[PREVIOUS] = 0
+        let agreed = history == repeat(raw, PREVIOUS)
+        let shifted = slice(cat(history, raw), PREVIOUS - 1, 0)
+        next history = sample ? shifted : history
+        next held = sample & agreed ? raw : held
+        drive stable = held
+    }
+}

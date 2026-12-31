@@ -2,12 +2,12 @@
 from itertools import permutations
 from pathlib import Path
 
+from ..stage62history import SOURCE as HISTORY
 from ..stage62flow.__main__ import FLOW, FORMS, LIB
 from ..stage62mul.__main__ import FORMS as MUL
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-HISTORY = ROOT / "examples/stage62history"
 EDITS = {
     "product": ("next x = rst ? 0 : a", "next x = rst ? 0 : b"),
     "frames": ("cat(last, frame)", "cat(!last, frame)"),

@@ -1,0 +1,25 @@
+import std.queues
+
+// Align the frame number and final beat through N enabled rising edges.
+module FrameTags[N: pos = 2, W: pos = 4, const TAG_BITS = $packed_width(Tag)](
+    in clk: clock, in rst: bit, in valid_in: bit, in last: bit, in consume: bit,
+    out ready_in: bit, out valid_out: bit, out tag: uint[TAG_BITS]
+) {
+    struct Tag { last: bit, number: uint[W] }
+
+    sync rising(clk) reset high(rst) {
+        reg frame: uint[W] = 0
+        let item = Tag(last = last, number = frame)
+        let advance = !delay.valid_out | consume
+        inst delay = queues.delay[W = TAG_BITS, N = N](
+            clk = clk, rst = rst, advance = advance,
+            valid_in = valid_in, data_in = pack(item)
+        )
+
+        // Count accepted tails only. A stalled tail must not advance the frame.
+        next frame = valid_in & advance & last ? frame +% 1 : frame
+        drive ready_in = advance
+        drive valid_out = delay.valid_out
+        drive tag = delay.data_out
+    }
+}

@@ -2,10 +2,10 @@
 from itertools import product
 from pathlib import Path
 
-from ..stage54bind import ROOT
+from experiments.legacy_release import ROOT as V1
 
 HERE = Path(__file__).resolve().parent
-SOURCE = ROOT / "examples/stage62history"
+SOURCE = V1 / "examples/stage62history"
 FORMS = ("explicit", "packed", "generated")
 DEPTHS = range(2, 6)
 
