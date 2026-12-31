@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from . import check_formats, equivalence, verify_rtl
 from .frontend import compile_source
+from ..example_history import ROOT as ORIGINAL
 from .suite import VARIANTS, cases
 
 
@@ -38,7 +39,7 @@ class FormatTests(unittest.TestCase):
         wanted = []
         for circuit, params, _ in cases():
             for variant in VARIANTS:
-                source = verify_rtl.ROOT / "examples" / circuit / f"{variant}.xdl"
+                source = ORIGINAL / "examples" / circuit / f"{variant}.xdl"
                 design = compile_source(source.read_text(), params)
                 wanted.append((design.name, variant, design.params))
         seen = []

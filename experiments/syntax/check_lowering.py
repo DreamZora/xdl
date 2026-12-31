@@ -12,12 +12,12 @@ from . import check_ram, verilog_probes
 from .frontend import compile_source
 from .outputs import INTERMEDIATE
 from .project import Project
-from .suite import VARIANTS, cases
-from .verify_rtl import ROOT, ToolFailure, run
+from .suite import corpus, VARIANTS, cases
+from .verify_rtl import ToolFailure, run
 
 
 def source(path):
-    return (ROOT / "examples" / (path + ".xdl")).read_text()
+    return (corpus() / (path + ".xdl")).read_text()
 
 
 def equivalent(work, name):

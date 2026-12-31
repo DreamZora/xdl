@@ -12,7 +12,8 @@ ROOT = Path(_tree.name).resolve()
 
 def _extract():
     data = subprocess.check_output(
-        ["git", "archive", REVISION, "--", "examples", "stdlib", "experiments/stdlib"],
+        ["git", "archive", REVISION, "--", "examples", "stdlib",
+         "experiments/stdlib", "experiments/sta_probe/demo.tcl"],
         cwd=Path(__file__).resolve().parents[1],
     )
     with tarfile.open(fileobj=BytesIO(data)) as tree:

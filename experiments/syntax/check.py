@@ -10,8 +10,8 @@ import tempfile
 from .frontend import compile_source
 from .ir import width as bit_width
 from .names import sv_id
-from .suite import VARIANTS, cases
-from .verify_rtl import ROOT, run, target_option, write_dut, yosys_read
+from .suite import corpus, VARIANTS, cases
+from .verify_rtl import run, target_option, write_dut, yosys_read
 
 
 # Even a child module may be called tb. XDL source names cannot contain '$'.
@@ -122,7 +122,7 @@ def verify(variant, target="sv"):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         for circuit, params, vectors in cases((variant,)):
-            source = ROOT / "examples" / circuit / f"{variant}.xdl"
+            source = corpus() / circuit / f"{variant}.xdl"
             row = results.setdefault(
                 circuit, dict(variant=variant, circuit=circuit, configs=0, vectors=0)
             )
@@ -135,7 +135,7 @@ def verify(variant, target="sv"):
                 if not params:
                     row["cells"], row["dffs"] = synthesize(work, design.name, target)
             except (ValueError, RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
-                raise SystemExit(f"{source.relative_to(ROOT)} {params}: {exc}") from exc
+                raise SystemExit(f"{source.relative_to(corpus().parent)} {params}: {exc}") from exc
             row["configs"] += 1
             row["vectors"] += len(vectors)
     return list(results.values())

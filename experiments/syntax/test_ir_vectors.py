@@ -5,7 +5,7 @@ import unittest
 
 from .frontend import compile_source
 from .suite import VARIANTS, cases
-from .verify_rtl import ROOT
+from ..example_history import ROOT
 
 
 BINARY = {

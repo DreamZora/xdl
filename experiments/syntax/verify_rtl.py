@@ -104,6 +104,8 @@ def yosys_read(target, stem="dut"):
 
 
 def verify(argv=None):
+    from ..example_history import ROOT as original
+
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("variants", nargs="+", choices=["next", "clocked", "step"])
     target_option(cli)
@@ -120,7 +122,7 @@ def verify(argv=None):
             params = [arg for k, v in parameters(n).items() for arg in ("-P", f"{k}={v}")]
             (work / "tb.sv").write_text(testbench(n))
             for variant in variants:
-                source = f"examples/blink/{variant}.xdl"
+                source = original / f"examples/blink/{variant}.xdl"
                 try:
                     rtl.unlink(missing_ok=True)
                     run(ROOT, sys.executable, "-m", "experiments.syntax", source, *params,

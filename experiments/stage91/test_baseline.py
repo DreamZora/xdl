@@ -20,7 +20,7 @@ class BaselineTests(unittest.TestCase):
         for name, variants in data["syntax"].items():
             self.assertEqual(set(variants), set(b.VARIANTS))
             for variant, result in variants.items():
-                path = b.ROOT / "examples" / name / f"{variant}.xdl"
+                path = b.ORIGINAL / "examples" / name / f"{variant}.xdl"
                 self.assertEqual(result["source"], sha256(path.read_bytes()).hexdigest())
                 if variant == "next":
                     self.assertRegex(result["ir"], r"^[0-9a-f]{64}$")

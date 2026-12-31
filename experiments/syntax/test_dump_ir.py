@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .dump_ir import dump
 from .frontend import compile_source
+from ..example_history import ROOT as ORIGINAL
 from .suite import VARIANTS, cases
 from .verify_rtl import ROOT
 
@@ -18,7 +19,7 @@ def cli(*args):
 
 class DumpTests(unittest.TestCase):
     def test_corpus_links_and_repeatability(self):
-        examples = ROOT / "examples"
+        examples = ORIGINAL / "examples"
         tasks = [(examples / name / f"{variant}.xdl", params)
                  for name, params, _ in cases() for variant in VARIANTS]
         tasks.extend((p, {}) for p in (examples / "clocks").glob("*.xdl"))

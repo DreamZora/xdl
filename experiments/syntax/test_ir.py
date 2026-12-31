@@ -4,7 +4,7 @@ import unittest
 from .frontend import compile_source
 from .ir import Expr
 from .verify_ir import verify
-from .verify_rtl import ROOT
+from ..example_history import ROOT
 
 
 class IRTests(unittest.TestCase):

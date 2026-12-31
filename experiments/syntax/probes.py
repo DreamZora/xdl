@@ -9,12 +9,12 @@ from .cases_flow import buffer, pipeline
 from .cases_fsm import arbiter
 from .check import simulate
 from .frontend import compile_source, tokenize
-from .suite import VARIANTS
-from .verify_rtl import ROOT, ToolFailure, run
+from .suite import corpus, VARIANTS
+from .verify_rtl import ToolFailure, run
 
 
 def source(circuit, variant):
-    return (ROOT / "examples" / circuit / f"{variant}.xdl").read_text()
+    return (corpus() / circuit / f"{variant}.xdl").read_text()
 
 
 def mutate(text, before, after):

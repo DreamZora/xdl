@@ -9,8 +9,8 @@ import subprocess
 import tempfile
 
 from .frontend import compile_source
-from .suite import VARIANTS, cases
-from .verify_rtl import ROOT, ToolFailure, run, target_arg, yosys_read
+from .suite import corpus, VARIANTS, cases
+from .verify_rtl import ToolFailure, run, target_arg, yosys_read
 
 
 def compare(work, gold, gate, target="sv", other=None):
@@ -29,7 +29,7 @@ def compare(work, gold, gate, target="sv", other=None):
 
 
 def negative_control(work, target="sv"):
-    path = ROOT / "examples" / "arbiter"
+    path = corpus() / "arbiter"
     gold = compile_source((path / "next.xdl").read_text())
     source = (path / "step.xdl").read_text()
     swapped = source.replace("emit (won_a, won_b)", "emit (won_b, won_a)")
@@ -47,7 +47,7 @@ def negative_control(work, target="sv"):
 def verify(work, target="sv"):
     counts = {}
     for circuit, params, _ in cases():
-        path = ROOT / "examples" / circuit
+        path = corpus() / circuit
         for variant in VARIANTS:
             try:
                 design = compile_source((path / f"{variant}.xdl").read_text(), params)

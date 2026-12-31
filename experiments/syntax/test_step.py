@@ -1,7 +1,7 @@
 import unittest
 
 from .frontend import compile_source
-from .verify_rtl import ROOT
+from ..example_history import ROOT
 
 
 class StepTests(unittest.TestCase):

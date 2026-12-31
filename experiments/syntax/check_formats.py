@@ -8,8 +8,8 @@ from tempfile import TemporaryDirectory
 from . import (check, check_channels, check_clocks, check_edges, check_fifo, check_instances,
                check_ram, check_storage_netlists, equivalence, verify_rtl, verilog_probes)
 from .frontend import compile_source
-from .suite import VARIANTS, cases
-from .verify_rtl import ROOT, ToolFailure, write_dut
+from .suite import corpus, VARIANTS, cases
+from .verify_rtl import ToolFailure, write_dut
 
 
 def dialect_control(work):
@@ -30,12 +30,12 @@ def cross_check(work):
     count = 0
     for circuit, params, _ in cases():
         for variant in VARIANTS:
-            source = ROOT / "examples" / circuit / f"{variant}.xdl"
+            source = corpus() / circuit / f"{variant}.xdl"
             try:
                 design = compile_source(source.read_text(), params)
                 equivalence.compare(work, design, design, "sv", "v")
             except (ValueError, RuntimeError, OSError, TimeoutExpired) as exc:
-                raise SystemExit(f"sv vs v {source.relative_to(ROOT)} {params}: {exc}") from exc
+                raise SystemExit(f"sv vs v {source.relative_to(corpus().parent)} {params}: {exc}") from exc
             count += 1
     print(f"sv vs v: {count} same-cycle equivalence checks passed")
 

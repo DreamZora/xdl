@@ -46,8 +46,7 @@ class Layout(unittest.TestCase):
         self.assertEqual(format_text("let x=$1bits(1)"), "let x = $1bits(1)")
 
     def test_examples(self):
-        paths = sorted(p for p in Path("examples").rglob("*.xdl")
-                       if p.name not in {"step.xdl", "clocked.xdl"})
+        paths = sorted(Path("examples").rglob("*.xdl"))
         self.assertGreaterEqual(len(paths), 144)
         for path in paths:
             with self.subTest(path=path):

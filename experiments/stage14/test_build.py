@@ -145,12 +145,15 @@ class BuildTests(BuildCase):
                          flat.report["units"]["@root"]["traces"])
 
     def test_legacy_inputs(self):
+        from experiments.example_history import ROOT as original
+
         cases = {"experiments/project_manifest/pipe": 101, "experiments/hierarchy_probe/rig": 96,
                  "examples/targets": 2, "examples/stage9b": 48, "examples/stage10": 6,
                  "examples/stage11": 4, "experiments/targets7": 0}
         for directory, count in cases.items():
             with self.subTest(directory=directory):
-                result = build(REPO / directory / "xdl.toml", COMPILER, events=directory == "examples/stage10")
+                root = original if directory.startswith("examples/") else REPO
+                result = build(root / directory / "xdl.toml", COMPILER, events=directory == "examples/stage10")
                 traces = result.report["units"]["@root"]["traces"]
                 self.assertEqual(sum(trace["checked"] for trace in traces.values()), count)
 

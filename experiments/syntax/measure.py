@@ -1,15 +1,15 @@
 """Compare example size and in-process compilation time at default parameters."""
 
-from pathlib import Path
 from random import Random
 from statistics import median
 from time import perf_counter_ns
 
+from ..example_history import ROOT
 from .frontend import compile_source, tokenize
+from .suite import VARIANTS
 
 
-EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
-VARIANTS = ("next", "clocked", "step")
+EXAMPLES = ROOT / "examples"
 ROUNDS = 21
 SEED = 42
 

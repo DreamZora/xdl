@@ -8,6 +8,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+from experiments.example_history import ROOT as ORIGINAL
 from experiments.syntax.suite import cases, VARIANTS
 from .types.check import ROOT, equal, identity, run
 
@@ -32,9 +33,9 @@ def exercise(compiler):
                 syntax[name] = {}
                 for variant in VARIANTS:
                     path = design / f"{variant}.xdl"
-                    job = subprocess.run([compiler, path, "--emit", "ir"], cwd=ROOT,
+                    job = subprocess.run([compiler, path, "--emit", "ir"], cwd=ORIGINAL,
                                          capture_output=True, text=True, timeout=20)
-                    row = dict(source=sha256((ROOT / path).read_bytes()).hexdigest())
+                    row = dict(source=sha256((ORIGINAL / path).read_bytes()).hexdigest())
                     if variant == "next":
                         equal(job.returncode, 0, (path, job.stderr))
                         row["ir"] = sha256(job.stdout.encode()).hexdigest()
@@ -48,7 +49,7 @@ def exercise(compiler):
             text = "".join(json.dumps(row, sort_keys=True) + "\n" for row in rows)
             trace.write_text(text)
             args = [a for k, v in params.items() for a in ("-P", f"{k}={v}")]
-            log = run(ROOT, compiler, design / "next.xdl", *args, "--sim", trace)
+            log = run(ORIGINAL, compiler, design / "next.xdl", *args, "--sim", trace)
             *samples, result = [json.loads(line) for line in log.splitlines()]
             equal(result, dict(checked=len(rows), engine="interpreter", samples=len(rows), status="ok"), name)
             equal(len(samples), len(rows), name)

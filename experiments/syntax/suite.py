@@ -1,15 +1,19 @@
-"""Inventory of the shared syntax comparison, excluding separate event benches."""
+"""The original three-way comparison reads a single frozen corpus, not current examples."""
 
 from . import cases_blink, cases_comb, cases_flow, cases_fsm, cases_seq
-from .verify_rtl import ROOT
 
 GROUPS = (cases_comb, cases_blink, cases_seq, cases_fsm, cases_flow)
 VARIANTS = ("next", "clocked", "step")
 
 
+def corpus():
+    from ..example_history import ROOT
+    return ROOT / "examples"
+
+
 def cases(variants=VARIANTS):
     sources = {
-        variant: {p.parent.name for p in (ROOT / "examples").glob(f"*/{variant}.xdl")}
+        variant: {p.parent.name for p in corpus().glob(f"*/{variant}.xdl")}
         for variant in variants
     }
     defaults, seen = set(), set()
