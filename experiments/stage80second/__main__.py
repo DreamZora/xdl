@@ -12,19 +12,19 @@ from ..stage6a.oracle import vectors_text
 from ..stage7a.runner import check_hierarchy, invoke, success
 from ..stage22.hardware import FORMATS, replay
 from ..stage22.project import refusal
-from ..stage46b.runner import MEMBERS, SHIFT, simulate
+from ..stage46b.runner import MEMBERS, simulate
 from ..stage78lang.replay import digest, fingerprint, require
 from ..stage80select.__main__ import identify, tools
 from ..stage80select.checked import LIBRARY
-from . import ARMS, ROOT, cases, faults, hierarchy, source
+from . import ARMS, CORDIC_SHIFT, cases, faults, hierarchy, source
 
 
 def prepare(work, compiler, case, arm):
     cmd = [str(compiler), case.name+".xdl"]
     (work/cmd[1]).write_text(source(case.name, arm))
     if case.name == "Cordic":
-        shutil.copyfile(ROOT/SHIFT, work/SHIFT.name)
-        cmd.extend(["--lib", SHIFT.name])
+        shutil.copyfile(CORDIC_SHIFT, work/CORDIC_SHIFT.name)
+        cmd.extend(["--lib", CORDIC_SHIFT.name])
     if arm != "explicit":
         for name in ("coding", *MEMBERS):
             path = Path("stdlib/std")/(name+".xdl")

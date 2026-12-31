@@ -24,18 +24,18 @@
 
 ## 复测
 
-从仓库根运行。离线检查只用 Python 3.11+ 标准库。完整回放需 Rust 版 XDL、Yosys 0.52、Icarus Verilog 12.0 及 `vvp`。
+从仓库根运行。离线检查使用 Python 3.11+ 和本地 Git 中 [`612db20c` 的原始输入](../example_history.py)，保留五个变异的源行。完整回放需 Rust 版 XDL、Yosys 0.52、Icarus Verilog 12.0 及 `vvp`。
 
 ```sh
 python3 -m unittest discover -s experiments/fft -t .
 cargo build --release --locked
 python3 -m experiments.fft --compiler target/release/xdl --quick
-python3 -m experiments.fft --compiler target/release/xdl --jobs 3 --compare
+python3 -m experiments.fft --compiler target/release/xdl --jobs 3
 ```
 
-[入口](./__main__.py)调用[共享工程回放](../baselines/runner.py)，每项用独立临时目录。省略 `--compare` 仍检查初始设计和五个变异。加上它会对照[归档](./results.json)，允许 XDL 编译器自身的文件摘要改变，其余记录须一致。可另加 `--json target/fft.json` 导出结果。快速模式只跑解释器。
+[入口](./__main__.py)调用[共享工程回放](../baselines/runner.py)，每项用独立临时目录。省略 `--compare` 仍检查初始设计和五个变异。使用原始版本的编译器和工具时，加上它可对照[归档](./results.json)，允许 XDL 编译器自身的文件摘要改变，其余记录须一致。可另加 `--json target/fft.json` 导出结果。快速模式只跑解释器。
 
-- [Fft4](../../examples/fft/Fft4.xdl) 的实、虚分量分别调用 [Butterfly8](../../examples/fft/Butterfly8.xdl)。每个加减结果各进一个 [Narrow8](../../examples/fft/Narrow8.xdl)。第一级寄存偶、奇两个二点变换的四个结果，且让第二级缩放位随帧寄存。旋转直接改变实部和虚部的配对及加减顺序，避免在 8 位内对 −128 取负。
+- `Fft4` 的实、虚分量分别调用 `Butterfly8`。每个加减结果各进一个 `Narrow8`。第一级寄存偶、奇两个二点变换的四个结果，且让第二级缩放位随帧寄存。旋转直接改变实部和虚部的配对及加减顺序，避免在 8 位内对 −128 取负。
 - [独立数学模型](./__init__.py)用整数对乘单位根。先对输入的偶、奇子序列分别直接求和，再按频点号旋转已量化的奇分支。分量除二用精确有理数取最近偶数。两级无精度损失时，另按输入自然序直接求四点 DFT，核实量化前后一致。离线测试还用 256 组正负号组合 × 四档缩放校验精确区间及正向单频输入。
 - 每路运行检查复位、气泡、结果、有效位和两个饱和标志。SV、Verilog 直接送 Icarus。两类 RTLIL 先由 Yosys 读回并导出可仿真的 Verilog。四类再各自走 `synth -flatten -noabc`，检查组合环、端口、锁存器和综合后行为。字级与门级另查原始单元，四种输出均检查层次和映射。五个变异由同一独立轨迹触发，在首个失配处停止，逐项核对相位、信号、期望、实际和输入。
 
@@ -55,5 +55,5 @@ python3 -m experiments.fft --compiler target/release/xdl --jobs 3 --compare
 ## 对 XDL 的反馈
 
 1. **量化策略可以先留在可选库。** 16 个缩位位置只维护一份 `Narrow8`，能够跨加、减两种结果复用。保留进位到饱和判断之后很重要，+255 除二舍入到 +128 的反例能查出先截断的错误。两个阶段的缩放不能合并。以实数帧 `[127, -1, 127, -1]` 为例，同样总共除二一次，先缩放的直流结果是 126，后缩放是 62。下次可和 FIR、定点流水共用精度边界测试。具体舍入策略和旋转仍由工程选择。
-2. **补强跨实例诊断。** 截断、回绕、旋转、错帧四项都定位到顶层 [Fft4.xdl 第 53 行](../../examples/fft/Fft4.xdl#L53)，实际改动却分散在两个文件。现有位置能找到观察点。工具可以从失配位与采样沿出发，列出前一沿的控制位、驱动实例和可能影响的分量，遇到饱和再显示缩位前值。用四个同观察点故障验定位效果，避免将输出行误报为根因。
+2. **补强跨实例诊断。** 截断、回绕、旋转、错帧四项都定位到顶层 `Fft4.xdl` 第 53 行，实际改动却分散在两个文件。现有位置能找到观察点。工具可以从失配位与采样沿出发，列出前一沿的控制位、驱动实例和可能影响的分量，遇到饱和再显示缩位前值。用四个同观察点故障验定位效果，避免将输出行误报为根因。
 3. **改善分段语法报错。** 初版把第一级 `next` 写在第二级 `let` 前，得到 `E_SYNTAX: expected }, got let`。将所有 `next` 移至组合声明之后可编译。建议报错指出当前已进入状态更新段及声明的合法位置。此项属前端提示，不需要改变同步提交语义。

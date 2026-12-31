@@ -7,9 +7,9 @@ from tempfile import TemporaryDirectory
 from ...stage6a.oracle import _samples, vectors_text
 from ...stage22.hardware import replay
 from ...stage46b import word
-from ...stage46b.runner import HERE as GROUP, SHIFT
+from ...stage46b.runner import HERE as GROUP
 from ...stage78lang import require
-from ...stage80second import cases, source
+from ...stage80second import CORDIC_SHIFT, cases, source
 from . import BASE, FORMATS, LIB, ROOT, compile_xdl
 from .defaults import lower
 from .select import migrate, options
@@ -20,7 +20,7 @@ def project(work, compiler, jit, case, text, lib):
     entry.write_text(text)
     args = [entry.name]
     if case.name == "Cordic":
-        args += ["--lib", ROOT / SHIFT]
+        args += ["--lib", CORDIC_SHIFT]
     if lib:
         args += ["--library-root", lib]
     if case.name == "Word":

@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 from xdl_tools.ranges import check
+from ..legacy_release import source as v1_source
 from ..round2.resources.report import TARGETS, digest
 from ..round3.scaling import ports
 from ..round3.scaling.hardware import replay, word
@@ -19,7 +20,6 @@ from ..round3.scaling.oracle import FAULTS, scale, strip
 from ..stage5.runner import edit
 from ..stage7a.runner import invoke, success
 
-ROOT = Path(__file__).resolve().parents[2]
 STRIP = "experiments/round3/scaling/Strip.xdl"
 COUNTER = "examples/counter/next.xdl"
 FIXED = "examples/dsp/FixedPipe.xdl"
@@ -65,13 +65,13 @@ def verify_trace(work, cmd, io, rows, fault):
 def design(compiler, results, name, path, *, lib=None, params=(), trace=None, mutation=None):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        source = (ROOT / path).read_text()
+        source = v1_source(path).read_text()
         if mutation:
             source = edit(source, *mutation[:2])
         (work / Path(path).name).write_text(source)
         cmd = [compiler, Path(path).name, *params]
         if lib:
-            (work / Path(lib).name).write_bytes((ROOT / lib).read_bytes())
+            (work / Path(lib).name).write_bytes(v1_source(lib).read_bytes())
             cmd += ["--lib", Path(lib).name]
 
         def emit():
@@ -84,7 +84,7 @@ def design(compiler, results, name, path, *, lib=None, params=(), trace=None, mu
         results[name] = record = dict(path=path, sha256=digest(products), reports=reports,
                                       inputs=digest({path: source}))
         if lib:
-            record["inputs"].update(digest({lib: (ROOT / lib).read_text()}))
+            record["inputs"].update(digest({lib: v1_source(lib).read_text()}))
         if trace:
             io, rows = trace
             fault = mutation[2] if mutation else None

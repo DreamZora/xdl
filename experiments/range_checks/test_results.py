@@ -6,8 +6,9 @@ import json
 from pathlib import Path
 from unittest import TestCase
 
+from ..legacy_release import source as v1_source
 from ..round3.scaling.oracle import FAULTS
-from .__main__ import COUNT_FAULT, ROOT, TARGETS, edit
+from .__main__ import COUNT_FAULT, TARGETS, edit
 
 
 class Archive(TestCase):
@@ -22,7 +23,7 @@ class Archive(TestCase):
         self.assertEqual(set(self.cases), {*normal, *faults, "fixed", "quant"})
         for name, case in self.cases.items():
             for path, digest in case["inputs"].items():
-                data = (ROOT / path).read_text()
+                data = v1_source(path).read_text()
                 if name in faults:
                     data = edit(data, *faults[name][:2])
                 self.assertEqual(sha256(data.encode()).hexdigest(), digest)

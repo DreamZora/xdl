@@ -46,8 +46,8 @@ class Migration(TestCase):
                 paths.update({f"{data.case.top}.{k}": v for k, v in children.items()})
                 self.assertEqual(case["paths"], paths)
                 for path, sha in case["sources"].items():
-                    src = migrated_source(name, path) if migrated else ROOT / next(
-                        f for f in data.sources if Path(f).name == path)
+                    src = migrated_source(name, path) if migrated else next(
+                        f for f in data.sources if f.name == path)
                     self.assertEqual(digest(src), sha)
                 self.assertEqual(set(case["hardware"]), set(TARGETS))
                 for record in case["hardware"].values():
@@ -67,8 +67,8 @@ class Migration(TestCase):
                     src, old, new, expected = fault_edit(data, key, migrated)
                     self.assertEqual(expected, tuple(record["first"]))
                     self.assertEqual(src, Path(record["file"]).name)
-                    file = migrated_source(name, record["file"]) if migrated else ROOT / next(
-                        f for f in data.sources if Path(f).name == src)
+                    file = migrated_source(name, record["file"]) if migrated else next(
+                        f for f in data.sources if f.name == src)
                     self.assertEqual(record["source_sha256"], fingerprint(edit(file.read_text(), old, new)))
                     if migrated:
                         self.assertEqual(set(record["hardware"]), set(TARGETS))

@@ -6,11 +6,11 @@ from ..stage5.runner import edit
 from ..syntax.verify_rtl import ROOT
 
 HERE = Path(__file__).resolve().parent
-OLD = (ROOT / "examples/dsp/Fir5.xdl").read_text()
+OLD = (V1 / "examples/dsp/Fir5.xdl").read_text()
 PRIOR = ROOT / "experiments/stage26dsp/fir"
 NEW = (PRIOR / "Fir5.xdl").read_text()
 ENTRY = (PRIOR / "multiply.xdl").read_text()
-MUL = (ROOT / "examples/mac/Mul8.xdl").read_text()
+MUL = (V1 / "examples/mac/Mul8.xdl").read_text()
 WIRED = (HERE / "Mul8.xdl").read_text()
 DOUBLE = WIRED[:WIRED.index("    let x1")] + MUL[MUL.index("    let x1"):]
 LIB = V1 / "stdlib"

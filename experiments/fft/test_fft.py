@@ -66,10 +66,9 @@ class FftTests(TestCase):
         self.assertEqual(details, archive["details"])
         vectors = vectors_text(interface(fft, rows))
         self.assertEqual(archive["design"]["vectors_sha256"], sha256(vectors.encode()).hexdigest())
-        for path in fft.SOURCES:
-            name = Path(path).name
-            source = Path(__file__).resolve().parents[2]/path
-            self.assertEqual(archive["design"]["mapping"]["sources"][name], sha256(source.read_bytes()).hexdigest())
+        for source in fft.SOURCES:
+            self.assertEqual(archive["design"]["mapping"]["sources"][source.name],
+                             sha256(source.read_bytes()).hexdigest())
         self.assertEqual(archive["faults"].keys(), fft.FAULTS.keys())
         for name, (_, _, _, fault) in fft.FAULTS.items():
             recorded = archive["faults"][name]

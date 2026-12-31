@@ -5,10 +5,10 @@ import unittest
 
 from ..stage5.runner import edit
 from ..stage6a.oracle import vectors_text
-from ..stage46b.runner import MEMBERS, SHIFT
+from ..stage46b.runner import MEMBERS
 from ..stage78lang.replay import digest, fingerprint
 from ..stage80select.checked import LIBRARY
-from . import ARMS, GROUP, HERE, ROOT, cases, faults, hierarchy, source
+from . import ARMS, CORDIC_SHIFT, GROUP, HERE, ROOT, cases, faults, hierarchy, source
 
 FORMATS = {"sv", "v", "rtlil", "gates"}
 
@@ -20,7 +20,7 @@ def checksum(text):
 def expected_files(top, arm, text):
     files = {top+".xdl": checksum(text)}
     if top == "Cordic":
-        files[SHIFT.name] = digest(ROOT/SHIFT)
+        files[CORDIC_SHIFT.name] = digest(CORDIC_SHIFT)
     if arm != "explicit":
         frozen = json.loads((HERE.parent/"stage83build/rc2/release.json").read_bytes())["sha256"]
         for name in ("coding", *MEMBERS):

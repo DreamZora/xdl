@@ -16,7 +16,7 @@ from ..stage13.replay import simulate
 from ..stage13.hardware import logic
 from ..stage17 import original, Project, TARGETS, migrate
 from ..stage17.check import hardware, inject, sources
-from . import HERE, ROOT
+from . import HERE
 
 ARMS = ("direct", "only", "group")
 TOPS = ("Conv", "Fft4", "Fir5", "Relocate")
@@ -66,7 +66,7 @@ def relocate(work, arm):
 
 def filter5(work, arm):
     for src in fir.SOURCES:
-        (work/Path(src).name).write_bytes((ROOT/src).read_bytes())
+        (work/Path(src).name).write_bytes((V1/src).read_bytes())
     path = work/"Fir5.xdl"
     graph = deepcopy(fir.GRAPH)
     fault = fir.FAULTS["wrap"]

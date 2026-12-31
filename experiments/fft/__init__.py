@@ -3,8 +3,10 @@ from collections import Counter
 from fractions import Fraction
 from random import Random
 
+from ..example_history import ROOT as HISTORY
+
 SEED = 20261227
-SOURCES = ("examples/fft/Fft4.xdl", "examples/fft/Butterfly8.xdl", "examples/fft/Narrow8.xdl")
+SOURCES = tuple(HISTORY / "examples/fft" / f"{name}.xdl" for name in ("Fft4", "Butterfly8", "Narrow8"))
 GRAPH = {
     "Fft4": dict.fromkeys(("er", "ei", "orr", "oi", "sr", "si", "rr", "ri"), "Butterfly8"),
     "Butterfly8": dict.fromkeys(("add_lane", "sub_lane"), "Narrow8"),

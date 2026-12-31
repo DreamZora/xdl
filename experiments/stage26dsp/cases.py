@@ -7,6 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from ..baselines import fir
+from ..legacy_release import ROOT as V1
 from ..video import CASE, SOURCES, oracle
 from ..video.__main__ import FAULTS
 from ..stage8b.storage.oracle import word
@@ -38,7 +39,8 @@ def corpus(name):
             faults[label] = src, old, new, (i, phase, pin, f"{want:0{width}b}", f"{got:0{width}b}")
     details = dict(samples=len(rows), coverage=detail,
                    sha256=sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest())
-    return SimpleNamespace(name=name, case=case, rows=rows, details=details, sources=sources, faults=faults)
+    return SimpleNamespace(name=name, case=case, rows=rows, details=details,
+                           sources=tuple(V1 / path for path in sources), faults=faults)
 
 
 def fault_edit(data, fault, migrated):
@@ -74,8 +76,8 @@ def graph(name, migrated):
 
 def edits(data):
     path = HERE / data.name
-    old = (ROOT / data.sources[0]).read_text().splitlines()
-    new = (path / Path(data.sources[0]).name).read_text().splitlines()
+    old = data.sources[0].read_text().splitlines()
+    new = (path / data.sources[0].name).read_text().splitlines()
     changes = list(ndiff(old, new))
     return dict(old_lines=len(old), new_lines=len(new),
                 added=sum(line.startswith("+ ") for line in changes),

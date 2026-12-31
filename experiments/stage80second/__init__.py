@@ -2,14 +2,16 @@
 from pathlib import Path
 
 from ..baselines import cordic
+from ..legacy_release import ROOT as V1
 from ..rv32.parts.oracle import lane_vectors
 from ..stage5.runner import edit
 from ..stage13.cases import Case
-from ..stage46b.runner import EXPLICIT, FAULTS as PRIOR, HERE as GROUP
+from ..stage46b.runner import EXPLICIT, FAULTS as PRIOR, HERE as GROUP, SHIFT
 from ..stage78lang import require
 from ..syntax.verify_rtl import ROOT
 
 HERE = Path(__file__).resolve().parent
+CORDIC_SHIFT = V1 / SHIFT
 ARMS = ("explicit", "std-mux", "std-decode", "std-both", "dual-mux", "dual-decode", "dual-both")
 FAULTS = {
     "Lane32": {
@@ -44,7 +46,7 @@ def cases():
 
 def source(top, arm):
     require(arm in ARMS, arm)
-    original = (ROOT/EXPLICIT[top]).read_text()
+    original = (V1/EXPLICIT[top]).read_text()
     if arm == "explicit":
         return original
     paired = (ROOT/GROUP/(top+".xdl")).read_text()
