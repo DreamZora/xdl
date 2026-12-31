@@ -1,0 +1,7 @@
+{"inputs":{"clk":0,"a":1,"b":0},"expect":{"a_q":null,"b_q":null}}
+{"inputs":{"clk":1,"a":1,"b":0},"expect":{"a_q":1,"b_q":null}}
+{"inputs":{"clk":1,"a":0,"b":1},"expect":{"a_q":1,"b_q":null}}
+{"inputs":{"clk":0,"a":0,"b":1},"expect":{"a_q":1,"b_q":1}}
+{"inputs":{"clk":0,"a":0,"b":0},"expect":{"a_q":1,"b_q":1}}
+{"inputs":{"clk":1,"a":0,"b":0},"expect":{"a_q":0,"b_q":1}}
+{"inputs":{"clk":0,"a":0,"b":0},"expect":{"a_q":0,"b_q":0}}

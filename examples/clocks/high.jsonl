@@ -1,0 +1,7 @@
+{"inputs":{"gate":0,"d":1},"expect":{"q":null}}
+{"inputs":{"gate":1,"d":1},"expect":{"q":1}}
+{"inputs":{"gate":1,"d":0},"expect":{"q":0}}
+{"inputs":{"gate":0,"d":1},"expect":{"q":0}}
+{"inputs":{"gate":0,"d":0},"expect":{"q":0}}
+{"inputs":{"gate":1,"d":1},"expect":{"q":1}}
+{"inputs":{"gate":1,"d":0},"expect":{"q":0}}
