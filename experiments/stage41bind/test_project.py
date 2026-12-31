@@ -6,7 +6,7 @@ import unittest
 
 from xdl_tools.project import digest, encoded, resolve
 from ..stage30c.measure import load
-from . import HERE, MUL, PIPE, STAGES, caller, multiplier
+from . import HERE, STAGES, caller, multiplier, source_digests
 from .project import fault_targets, generate
 from .traffic import BURST, reference, summary, transfers
 
@@ -22,7 +22,7 @@ class Alignment(unittest.TestCase):
         cls.report = load(HERE/"results.json")
 
     def test_bound_sources_and_lock(self):
-        self.assertEqual(self.report["sources"], {p.name: digest(p) for p in (PIPE, MUL)})
+        self.assertEqual(self.report["sources"], source_digests())
         self.assertEqual(set(self.report["cases"]), {"pipe3", "pipe4"})
         self.assertEqual(multiplier(3).split(") {")[0], multiplier(4).split(") {")[0])
         self.assertNotEqual(multiplier(3), multiplier(4))

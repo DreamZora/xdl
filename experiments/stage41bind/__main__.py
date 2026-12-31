@@ -5,7 +5,7 @@ from tempfile import mkdtemp
 
 from xdl_tools.project import digest, encoded
 from ..stage30c.measure import load
-from . import HERE, MUL, PIPE, STAGES, require
+from . import HERE, STAGES, require, source_digests
 from .project import verify
 
 
@@ -26,7 +26,7 @@ def main():
         print(name, cases[name]["statistics"])
     require(cases["pipe3"]["inputs"] == cases["pipe4"]["inputs"], "different stimuli")
     require(identity == digest(args.compiler), "changed executable")
-    report = dict(cases=cases, compiler=identity, sources={p.name: digest(p) for p in (PIPE, MUL)})
+    report = dict(cases=cases, compiler=identity, sources=source_digests())
     (root/"results.json").write_bytes(encoded(report))
     if args.compare:
         prior = load(HERE/"results.json")

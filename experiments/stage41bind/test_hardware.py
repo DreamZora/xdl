@@ -6,7 +6,7 @@ import unittest
 
 from xdl_tools.project import digest, encoded, resolve
 from ..stage30c.measure import load
-from . import HERE, MUL, PIPE
+from . import HERE, source_digests
 from .hardware import READ, STATE, SYNTH, check, stimulus
 from .project import generate
 
@@ -48,7 +48,7 @@ class Hardware(unittest.TestCase):
                     for fmt, hw in row["formats"].items():
                         with self.subTest(name=name, fmt=fmt):
                             self.assertEqual((hw["before"], hw["after"]), (wanted, wanted))
-        self.assertEqual(self.cases["original"]["sources"], {p.name: digest(p) for p in (PIPE, MUL)})
+        self.assertEqual(self.cases["original"]["sources"], source_digests())
         self.assertIsNone(self.cases["original"]["lock"])
         self.assertNotEqual(self.cases["3"]["lock"], self.cases["4"]["lock"])
 

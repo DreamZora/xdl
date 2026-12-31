@@ -3,11 +3,19 @@ from pathlib import Path
 from textwrap import indent
 import re
 
+from xdl_tools.project import digest
 from ..baselines.fixed import SOURCES
+from ..evidence import read_bytes, snapshot
 
 HERE = Path(__file__).resolve().parent
-PIPE, MUL = [HERE.parents[1]/file for file in SOURCES]
+REVISION = "bd5a2d6f21efbd49c2a754ed5959292ad11db18173d92f9991c1618c71a20003"
+PIPE, MUL = map(Path, SOURCES)
 STAGES = (3, 4)
+
+
+def source_digests():
+    with snapshot(REVISION, *SOURCES) as root:
+        return {p.name: digest(root/p) for p in (PIPE, MUL)}
 
 
 def require(condition, detail):
@@ -18,7 +26,7 @@ def require(condition, detail):
 def multiplier(stages):
     require(stages in STAGES, stages)
     # Keep the signed partial products and adder tree from the reference design.
-    body = MUL.read_text().split(") {\n", 1)[1]
+    body = read_bytes(REVISION, MUL).decode().split(") {\n", 1)[1]
     start, end = body.split("    drive product = ")
     require(end == "low_half +% high_half\n}\n", "check the original multiplier")
     register = '        reg saved: uint[16]\n' if stages == 4 else ''
@@ -44,7 +52,7 @@ def multiplier(stages):
 def caller(stages):
     """Preserve the existing ports and arithmetic. Bind only one pipeline depth per project."""
     require(stages in STAGES, stages)
-    text = PIPE.read_text()
+    text = read_bytes(REVISION, PIPE).decode()
     inputs, body = text.split("    sync rising(clk) reset high(rst) {\n")
     inputs = inputs[inputs.index("module FixedPipe"):]
     inputs = inputs.replace("FixedPipe(", f"FixedPipe[STAGES: pos = {stages}](")

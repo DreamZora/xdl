@@ -8,11 +8,12 @@ from tempfile import mkdtemp
 from xdl_tools.project import build, digest, encoded
 from xdl_tools.resources.synthesis import mapped_counts
 from ..baselines.fixed import GRAPH, INPUTS, OUTPUTS, SOURCES
+from ..evidence import read_bytes
 from ..stage7a.runner import check_hierarchy, check_ports
 from ..stage8a.small import ALLOWED
 from ..stage30c.measure import load, run
 from ..stage40b.run import READ
-from . import HERE
+from . import HERE, REVISION
 from .project import generate
 
 SYNTH = "synth -flatten -top FixedPipe -noabc; check -assert; scc -expect 0; "
@@ -97,7 +98,7 @@ def prepare(root, compiler, name):
     if original:
         work.mkdir()
         for source in SOURCES:
-            shutil.copyfile(source, work/Path(source).name)
+            (work/Path(source).name).write_bytes(read_bytes(REVISION, source))
         shutil.copyfile(root/"3/events.jsonl", work/"events.jsonl")
         lib = "Mul8.xdl"
     else:

@@ -6,10 +6,11 @@ import shutil
 from tempfile import TemporaryDirectory
 
 from xdl_tools.project import build, digest, encoded
+from ..evidence import snapshot
 from ..stage30c.measure import run
 from ..stage40b.project import check_failure
 
-from . import MUL, PIPE, caller, multiplier, require
+from . import MUL, PIPE, REVISION, caller, multiplier, require
 from .traffic import reference, summary, transfers
 
 TOP = """version = 1
@@ -110,9 +111,13 @@ def faults(base, stages, compiler, normal):
 
 
 def replay(directory, compiler, stages, events, expected, trace, *, original=False):
-    args = ([PIPE, "--lib", MUL] if original else
-            ["FixedPipe.xdl", "--lib", "mul/Mul8.xdl", "-P", f"STAGES={stages}"])
-    log = run(directory, compiler, *args, "--events", "events.jsonl", "--batch-size", "256")
+    args = ["--events", "events.jsonl", "--batch-size", "256"]
+    if original:
+        with snapshot(REVISION, PIPE, MUL) as root:
+            log = run(directory, compiler, root/PIPE, "--lib", root/MUL, *args)
+    else:
+        log = run(directory, compiler, "FixedPipe.xdl", "--lib", "mul/Mul8.xdl",
+                  "-P", f"STAGES={stages}", *args)
     rows = [json.loads(line) for line in log.splitlines()]
     require(trace["sha256"] == sha256(encoded(rows)).hexdigest(), "different project and CLI outputs")
     end = dict(status="ok", engine="interpreter", events=len(events), checked=len(events))
