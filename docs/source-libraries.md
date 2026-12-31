@@ -1,22 +1,18 @@
 # 使用 XDL 定义和导入库
 
-Rust 默认构建可以读取本地 XDL 源码库。**自己的库和试用标准库使用同一套声明、名字解析和实例机制。** 电脑上只需要 XDL 编译器和源码。对照基线 `986f401`，新增的是源码组织、模块可见性和依赖检查，时钟、端口、参数和状态规则不变。
-
-本页保留相对路径写法。要将调用方与磁盘布局分开，见[逻辑键和局部别名](logical-libraries.md)。两种写法共用下方的库定义，逻辑键由调用工程提供。
+自建库和标准库使用同一套[逻辑键和局部别名](logical-libraries.md)。在源码里导入库名，工程负责指定库根。库声明中的成员路径相对该声明文件。
 
 ## 编译一份完整工程
 
-从仓库根执行。只把顶层传给编译器。
+从仓库根执行：
 
 ```sh
 cargo build --release --locked
-target/release/xdl examples/imports/Widen.xdl --sim examples/imports/Widen.jsonl
-target/release/xdl examples/imports/AudioMeter.xdl --emit sources
-target/release/xdl examples/imports/AudioMeter.xdl --sim examples/imports/AudioMeter.jsonl
-target/release/xdl examples/imports/AudioMeter.xdl --emit sv
+target/release/xdl project examples/imports/xdl.toml --matrix
+target/release/xdl examples/imports/AudioMeter.xdl --library-root examples/imports --library-root stdlib --emit sources
 ```
 
-[Widen](../examples/imports/Widen.xdl)只引用[Trial](../experiments/stdlib/trial.xdl)的一个公开模块。[AudioMeter](../examples/imports/AudioMeter.xdl)同时实例化 `Samples.Channel` 和 `Alerts.Channel`，两边还会用到 Trial。调用方无需列出两个 Channel 的实现文件。要看告警清除与新事件同时发生时的行为，可从[完整的三份示例](import-usage.md)入手。
+[Widen](../examples/imports/Widen.xdl) 只用标准库的 `numeric.extend`。[AudioMeter](../examples/imports/AudioMeter.xdl) 同时例化 `samples.lane` 和 `alerts.lane`，不用逐项列出成员文件。见[导入示例和逐拍预期](import-usage.md)。
 
 ## 从零创建库
 
@@ -48,14 +44,14 @@ module buffer(in d: bit, out q: bit) {
 
 ```xdl
 // top.xdl
-import blocks from "blocks.xdl"
+import blocks
 module top(in d: bit, out q: bit) {
     inst u = blocks.buffer(d = d)
     drive q = u.q
 }
 ```
 
-执行 `xdl top.xdl --emit v`。两次取反是这里检查层次关系的最小例，综合可能把两次取反都消去。把顶层的 `blocks.buffer` 改为 `blocks.cell` 将在调用处报 `E_VISIBILITY`。
+在该目录执行 `xdl top.xdl --library-root . --emit v`。两次取反是这里检查层次关系的最小例，综合可能把两次取反都消去。把顶层的 `blocks.buffer` 改为 `blocks.cell` 将在调用处报 `E_VISIBILITY`。
 
 ## 作用域与依赖
 
@@ -64,7 +60,7 @@ module top(in d: bit, out q: bit) {
 - 旧的 `--lib` 仍可列出全局模块。库成员的短名只在本库查找。包含库声明的工程不能把私有成员用作顶层或通过第二个路径重新公开。可以选公开成员作顶层。可见性用于工程内绑定，不能禁止持有源文件的人在另一个工程里单独使用该文件。
 - 双引号内写使用正斜线的相对 `.xdl` 路径，基准为当前声明所在目录。可含空格、非 ASCII 字符、`.` 与 `..`。不处理转义、环境变量或通配符展开，不搜索目录，不下载依赖。导入可以引用相邻目录，仅在可信工程上操作。
 - 先读完整可达库清单和所有成员头，按实际实例检查模块体、生成特化并展开硬件。未实例化成员仍要存在且声明正确。要检查所有公开模块体，需分别编译使用它们的顶层及参数组。
-- `--emit sources` 输出 `xdl-sources-v1` 清单，列出路径、角色、所属库、可见性和 SHA-256。它可以直接读库声明，只验证文件头和依赖图。`--emit netmap` 还映射四种输出。生成名如 `Trial$$XNarrow$W$10$N$8`，双美元符分隔库与模块，后面是参数和值，RTL 注释继续指回原始文件和行列。
+- `--emit sources` 输出 `xdl-sources-v1` 清单，列出路径、角色、所属库、可见性和 SHA-256。它可以直接读库声明，只验证文件头和依赖图。`--emit netmap` 还映射四种输出。生成名如 `samples$$lane$W$10$N$8`，双美元符分隔库与模块，后面是参数和值，RTL 注释继续指回原始文件和行列。
 
 ## 工程与工具接口
 
@@ -76,4 +72,4 @@ Rust 调用方用 `xdl::project::load_imports` 或 `load_imports_at` 和自己�
 
 ## 验收范围
 
-[七组对照](../experiments/import_usage/README.md)用解释器和 ORC 检查 1,600 个样本与两个反例，另做 72 次综合前后回放。[工程测试](../tests/source_libraries.rs)和[会话测试](../tests/import_session.rs)保留冲突、私有访问、增量失效、恢复和故障重放。当前支持本地源码组合。暂不提供远程注册表、二进制链接或版本求解，库接口的稳定性按[收录规则](stdlib-plan.md)另行评审。
+[历史七组对照](../experiments/import_usage/README.md)用解释器和 ORC 检查 1,600 个样本与两个反例，另做 72 次综合前后回放。[工程测试](../tests/source_libraries.rs)和[会话测试](../tests/import_session.rs)保留冲突、私有访问、增量失效、恢复和故障重放。当前支持本地源码组合。暂不提供远程注册表、二进制链接或版本求解，库接口的稳定性按[收录规则](stdlib-plan.md)另行评审。

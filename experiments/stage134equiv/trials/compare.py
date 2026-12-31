@@ -13,12 +13,13 @@ from xdl_tools.verify.trials import Frame, score, stimulus
 
 
 def compare(binary, name, case, seed, trials):
-    command = [binary, case.source]
+    library = ["--library-root", "examples/imports"] if name == "AlarmPanel" else []
+    command = [binary, case.source, *library]
     top = interface(command)
     count = 4096 if name == "Adder" else 512
     expected = stimulus(top, seed, count)
     generated = subprocess.check_output(
-        [binary, "verify", "stimulus", case.source, "--seed", str(seed), "--count", str(count)]
+        [binary, "verify", "stimulus", case.source, *library, "--seed", str(seed), "--count", str(count)]
     )
     if json.loads(generated)["inputs"] != expected:
         raise ValueError(f"{name} seed {seed}: different input sequence")
@@ -45,7 +46,7 @@ def compare(binary, name, case, seed, trials):
     rules["frames"] = [dict(before=row.before, after=row.after) for row in rows]
     trials.write_text(json.dumps(rules))
     report = json.loads(subprocess.check_output(
-        [binary, "verify", "score", case.source, "--trials", trials]
+        [binary, "verify", "score", case.source, *library, "--trials", trials]
     ))
     for key, value in score(top, rows, case.reference, case.monitor, case.events).items():
         if report[key] != value:

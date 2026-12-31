@@ -1,4 +1,4 @@
-library Samples {
-    export Channel from "samples/Channel.xdl"
-    private Clip from "samples/detail/Clip.xdl"
+library samples {
+    export lane from "samples/lane.xdl"
+    private clip from "samples/detail/clip.xdl"
 }

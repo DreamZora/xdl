@@ -118,10 +118,8 @@ fn complete_changes_capture_offline_replay_and_stale_baseline() {
 #[test]
 fn query_follows_shared_private_state_and_imports() {
     let work = Work::new("library");
-    let source = include_str!("../examples/imports/AlarmPanel.xdl").replace(
-        r#"import Alerts from "alerts.xdl""#,
-        "import events.alerts as Alerts",
-    );
+    let source = include_str!("../examples/imports/AlarmPanel.xdl")
+        .replace("import alerts", "import events.alerts");
     let top = work.write("panel.xdl", &source);
     let result = cli(
         0,
@@ -142,13 +140,13 @@ fn query_follows_shared_private_state_and_imports() {
     );
     let query = &result["query"];
     assert_eq!(query["parameters"]["W"], 9);
-    assert_eq!(query["source"]["library"], "Alerts");
+    assert_eq!(query["source"]["library"], "alerts");
     assert_eq!(query["source"]["public"], false);
     assert_eq!(
         query["other_instances"],
         json!(["AlarmPanel.heat.flags.held"])
     );
-    assert_eq!(query["matching_imports"][0]["library"], "Alerts");
+    assert_eq!(query["matching_imports"][0]["library"], "alerts");
     let outputs = query["possible_outputs"].as_array().unwrap();
     assert!(!outputs.is_empty());
     assert!(outputs

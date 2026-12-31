@@ -5,6 +5,8 @@ import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
+from experiments.example_history import ROOT as SNAPSHOT
+
 from . import fixture
 from xdl_tools.assist import assess, Diagnostic, differences
 
@@ -32,7 +34,7 @@ class Queries(unittest.TestCase):
         self.root = Path(folder.name)
 
     def test_width_and_siblings(self):
-        r = assess(XDL, ROOT/"examples/imports/AlarmPanel.xdl", params=dict(W=9),
+        r = assess(XDL, SNAPSHOT / "examples/imports/AlarmPanel.xdl", params=dict(W=9),
                    path="AlarmPanel.supply.flags.held", sample=3, bit=7)
         q = r["query"]
         self.assertEqual(q["parameters"]["W"], 9)

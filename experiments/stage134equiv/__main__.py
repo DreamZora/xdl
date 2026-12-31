@@ -62,9 +62,8 @@ def sandbox(root, compiler, yosys=None):
 
 
 def prepare(root):
-    for name in ["examples/imports/alerts.xdl", "examples/imports/alerts/Channel.xdl",
-                 "examples/imports/alerts/detail/Flags.xdl", "experiments/stdlib/trial.xdl",
-                 *Path("experiments/stdlib/trial").glob("*.xdl")]:
+    for name in ["examples/imports/alerts.xdl", "examples/imports/alerts/lane.xdl",
+                 "examples/imports/alerts/detail/flags.xdl"]:
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(name, root / name)
     for name, case in CASES.items():
@@ -117,14 +116,20 @@ def formal(root, run, local):
             mutant = source.with_name("bad design.xdl")
             equivalent = source.with_name("equivalent.xdl")
             library = []
-            if logical:
-                library = ["--library", f"platform.alerts={source.with_name('alerts.xdl')}"]
+            if name == "AlarmPanel":
+                if logical:
+                    library = ["--library", f"platform.alerts={source.with_name('alerts.xdl')}"]
+                    binding = "import platform.alerts"
+                else:
+                    binding = 'import alerts from "alerts.xdl"'
+                # Cover both dependency forms without changing the checked-in example.
                 for path in (source, mutant, equivalent):
-                    text = (root / path).read_text()
-                    (root / path).write_text(text.replace(
-                        'import Alerts from "alerts.xdl"', 'import platform.alerts as Alerts'))
-                missing = run("error", source, "--spec", "AlarmPanel.v", "--yosys", "/yosys")
-                require("E_IMPORT" in missing["error"], missing)
+                    header, body = (root / path).read_text().split("\n", 1)
+                    require(header.startswith("import alerts"), header)
+                    (root / path).write_text(binding + "\n" + body)
+                if logical:
+                    missing = run("error", source, "--spec", "AlarmPanel.v", "--yosys", "/yosys")
+                    require("E_IMPORT" in missing["error"], missing)
             for target in ["sv", "v", "rtlil", "gates"]:
                 for pair in [False, True]:
                     for bad in [False, True]:
@@ -194,7 +199,8 @@ def controls(root, run, local):
     inputs = local("generated", "stimulus", elastic, "--seed", "2501", "--count", "8")["inputs"]
     require(inputs[0] == dict(rst=1, valid_in=0, ready_out=0, data_in=45), inputs)
     for design in ["Adder", "Elastic", "AlarmPanel"]:
-        local("sampled", "score", CASES[design].source, "--trials", f"{design.lower()}.json")
+        library = ["--library-root", "examples/imports"] if design == "AlarmPanel" else []
+        local("sampled", "score", CASES[design].source, *library, "--trials", f"{design.lower()}.json")
     bad = local("failed", "score", "examples/elastic/bad design.xdl", "--trials", "elastic.json")
     require(bad["first"]["difference"]["step"] == 3 and bad["first"]["assertion"]["step"] == 4, bad)
     table = json.loads((root / "adder.json").read_text())

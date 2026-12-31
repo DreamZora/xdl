@@ -13,13 +13,11 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage44a -t .
-cargo build --release --locked --bin xdl
-python3 -m experiments.stage44a --compiler target/release/xdl > target/44a.json
 cargo test --locked --test syntax_regressions --test local_types
 cargo test --locked --features experimental-local-types --test syntax_regressions --test local_types
 ```
 
-[前后对照](../../docs/stage-44a.md)使用相同的默认语义。要在主线后续有其他输出变更时独立复测，按下面的方式只替换词法与解析实现。源码和构建均写入新的临时目录。
+[前后对照](../../docs/stage-44a.md)逐字节核验五个合法工程。必须使用 `db05971` 的示例和库（含当时的 `Widen.xdl`），不能用当前工作树替代。按下面的方式只替换词法与解析实现。源码和构建均写入新的临时目录。
 
 ```sh
 set -eu

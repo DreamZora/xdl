@@ -1,4 +1,4 @@
-module Flags[W: pos = 4](
+module flags[W: pos = 4](
     in clk: clock, in rst: bit, in updated: uint[W], out pending: uint[W]
 ) {
     sync rising(clk) reset high(rst) {

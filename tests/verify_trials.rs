@@ -102,7 +102,17 @@ fn first_post_edge_error_precedes_failed_hold_on_the_next_pre_edge() {
 
 #[test]
 fn acknowledgement_mask_selects_previously_pending_bits() {
-    let pass = verify(&["score", ALARMS, "--trials", ACK], 0);
+    let pass = verify(
+        &[
+            "score",
+            ALARMS,
+            "--library-root",
+            "examples/imports",
+            "--trials",
+            ACK,
+        ],
+        0,
+    );
     assert_eq!(pass["counts"]["activation"], 2);
     assert_eq!(
         pass["coverage"],
@@ -114,10 +124,7 @@ fn acknowledgement_mask_selects_previously_pending_bits() {
     let path = std::env::temp_dir().join(format!("xdl ack {}.xdl", std::process::id()));
     let mutant = fs::read_to_string(ALARMS)
         .unwrap()
-        .replace(
-            "import Alerts from \"alerts.xdl\"",
-            "import platform.alerts as Alerts",
-        )
+        .replace("import alerts", "import platform.alerts")
         .replace("ack = ack_power", "ack = ack_thermal");
     fs::write(&path, mutant).unwrap();
     let result = verify(

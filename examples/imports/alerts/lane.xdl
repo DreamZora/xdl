@@ -1,0 +1,13 @@
+module lane[W: pos = 4](
+    in clk: clock, in rst: bit, in raised: uint[W], in ack: uint[W],
+    out pending: uint[W]
+) {
+    sync rising(clk) reset high(rst) {
+        // A new event wins over a simultaneous acknowledgement.
+        let one: bit = 1
+        let keep = ack ^ repeat(one, W)
+        inst flags = flags[W = W](clk = clk, rst = rst,
+            updated = raised | (flags.pending & keep))
+        drive pending = flags.pending
+    }
+}

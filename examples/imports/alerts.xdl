@@ -1,4 +1,4 @@
-library Alerts {
-    export Channel from "alerts/Channel.xdl"
-    private Flags from "alerts/detail/Flags.xdl"
+library alerts {
+    export lane from "alerts/lane.xdl"
+    private flags from "alerts/detail/flags.xdl"
 }

@@ -1,6 +1,8 @@
-import Trial from "../../experiments/stdlib/trial.xdl"
+import std.numeric
 
-module Widen(in sample_in: uint[8], out sample_out: uint[16]) {
-    inst ext = Trial.XExtend[W = 8, E = 8](data_in = sample_in)
+module Widen[W: pos = 8, EXTRA: pos = 8, const OUT = W + EXTRA](
+    in sample_in: uint[W], out sample_out: uint[OUT]
+) {
+    inst ext = numeric.extend[W = W, E = EXTRA](data_in = sample_in)
     drive sample_out = ext.sign_ext
 }

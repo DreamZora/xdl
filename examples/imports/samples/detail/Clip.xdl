@@ -1,8 +1,0 @@
-import Trial from "../../../../experiments/stdlib/trial.xdl"
-
-module Clip[W: pos = 10, N: pos = 8](
-    in sample_in: uint[W], out record: uint[N + 1]
-) where N >= 2 where N < W {
-    inst limit = Trial.XNarrow[W = W, N = N](data_in = sample_in)
-    drive record = cat(limit.clipped, limit.saturated)
-}

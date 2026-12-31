@@ -1,0 +1,21 @@
+import std.stream
+
+module lane[W: pos = 10, N: pos = 8](
+    in clk: clock, in rst: bit, in valid_in: bit, in sample_in: uint[W], in ready_out: bit,
+    out ready_in: bit, out valid_out: bit, out sample_out: uint[N], out clipped: bit
+) where N <= W {
+    struct Sample { value: sint[N], clipped: bit }
+    sync rising(clk) reset high(rst) {
+        inst clip = clip[W = W, N = N](sample_in = sample_in)
+        let sample = Sample(value = clip.value, clipped = clip.clipped)
+        inst buffer = stream.slot[T = Sample](clk = clk, rst = rst,
+            src.valid = valid_in, src.data = sample, dst.ready = ready_out)
+
+        // The flag and value advance together, including through backpressure.
+        let buffered = buffer.dst.data
+        drive ready_in = buffer.src.ready
+        drive valid_out = buffer.dst.valid
+        drive sample_out = as_uint(buffered.value)
+        drive clipped = buffered.clipped
+    }
+}

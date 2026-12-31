@@ -9,6 +9,8 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
+from experiments.example_history import ROOT as SNAPSHOT
+
 from xdl_tools.project import ProjectError, build, resolve
 
 
@@ -71,8 +73,8 @@ class ImportBuilds(DesignCase):
         self.compare({"@root"}, locked=True)
 
     def test_sibling_library_switch_and_implicit_samples(self):
-        directory = shutil.copytree(REFERENCE.parent / "imports", self.work / "examples/imports")
-        stdlib = REFERENCE.parents[1] / "experiments/stdlib"
+        directory = shutil.copytree(SNAPSHOT / "examples/imports", self.work / "examples/imports")
+        stdlib = SNAPSHOT / "experiments/stdlib"
         shutil.copytree(stdlib / "trial", self.work / "experiments/stdlib/trial")
         shutil.copyfile(stdlib / "trial.xdl", self.work / "experiments/stdlib/trial.xdl")
         self.path = directory / "xdl.toml"

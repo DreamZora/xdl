@@ -44,7 +44,7 @@ cd experiments/stage128trace/assist
 p=experiments/round4/repair/sources
 "$xdl" trace "$p/Pair.xdl" --lib "$p/Slot.xdl" --lib "$p/Join.xdl" \
     --path addr_in --sample 3 --phase before --direction downstream --bit 4 --json
-"$xdl" assist examples/imports/AlarmPanel.xdl -P W=9 \
+"$xdl" assist examples/imports/AlarmPanel.xdl --library-root examples/imports -P W=9 \
     --path AlarmPanel.supply.flags.held --sample 3 --bit 7
 "$xdl" trace examples/storage/ram.xdl --path q --sample 3 \
     --expected 255 --actual 0bx1x1x1x1 --json

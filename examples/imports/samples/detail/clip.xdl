@@ -1,0 +1,9 @@
+import std.numeric
+
+module clip[W: pos = 10, N: pos = 8](
+    in sample_in: uint[W], out value: sint[N], out clipped: bit
+) where N <= W {
+    inst limit = numeric.narrow[W = W, N = N](data_in = sample_in)
+    drive value = as_sint(limit.saturated)
+    drive clipped = limit.clipped
+}

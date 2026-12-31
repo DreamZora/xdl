@@ -1,20 +1,20 @@
-import Samples from "samples.xdl"
-import Alerts from "alerts.xdl"
+import samples
+import alerts
 
 module AudioMeter[W: pos = 10, N: pos = 8](
     in clk: clock, in rst: bit, in valid_in: bit, in sample_in: uint[W],
     in ready_out: bit, in ack: uint[2],
     out ready_in: bit, out valid_out: bit, out sample_out: uint[N],
     out clipped: bit, out pending: uint[2]
-) where N >= 2 where N < W {
+) where N <= W {
     sync rising(clk) reset high(rst) {
-        inst audio = Samples.Channel[W = W, N = N](clk = clk, rst = rst,
+        inst audio = samples.lane[W = W, N = N](clk = clk, rst = rst,
             valid_in = valid_in, sample_in = sample_in, ready_out = ready_out)
         // Record only clips delivered to the sink. Bit 1 is negative, bit 0 positive.
         let delivered = audio.valid_out & ready_out
         let report = delivered & audio.clipped
         let negative = bit_at(audio.sample_out, N - 1)
-        inst meter = Alerts.Channel[W = 2](clk = clk, rst = rst,
+        inst meter = alerts.lane[W = 2](clk = clk, rst = rst,
             raised = cat(report & negative, report & !negative), ack = ack)
         drive ready_in = audio.ready_in
         drive valid_out = audio.valid_out

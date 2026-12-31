@@ -8,7 +8,7 @@ dir=experiments/stage134equiv/trials
 "$xdl" verify stimulus examples/adder/next.xdl --seed 2501 --count 5
 "$xdl" verify score examples/adder/next.xdl --trials "$dir/adder.json"
 "$xdl" verify score examples/elastic/next.xdl --trials "$dir/elastic.json"
-"$xdl" verify score examples/imports/AlarmPanel.xdl --trials "$dir/alarmpanel.json"
+"$xdl" verify score examples/imports/AlarmPanel.xdl --library-root examples/imports --trials "$dir/alarmpanel.json"
 ```
 
 [加法器](adder.json)从同一种子重建这五组输入。输入进位在第 2、5 组触发监测，

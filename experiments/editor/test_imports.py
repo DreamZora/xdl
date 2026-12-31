@@ -4,6 +4,8 @@ from pathlib import Path
 import subprocess
 import unittest
 
+from experiments.example_history import ROOT as SNAPSHOT
+
 from xdl_tools.editor.syntax import format_text, symbols
 from . import COMPILER
 from .test_format import strip_columns
@@ -37,7 +39,7 @@ class ImportSyntax(unittest.TestCase):
 
 class CompileImports(unittest.TestCase):
     def test_roundtrip(self):
-        top = Path("examples/imports/AudioMeter.xdl").resolve()
+        top = SNAPSHOT / "examples/imports/AudioMeter.xdl"
         graph = json.loads(subprocess.check_output([COMPILER, top, "--emit", "sources"], timeout=10))
         paths = [row["path"] for row in graph["files"]]
         self.assertTrue({"trial.xdl", "samples.xdl", "alerts.xdl"} <= {Path(p).name for p in paths})
@@ -148,7 +150,7 @@ class ImportedDocuments(LspClient):
         self.assertFalse(self.leaf.exists())
 
     def test_shared_member_keeps_both_callers(self):
-        source = Path("examples/imports").resolve()
+        source = SNAPSHOT / "examples/imports"
         panel, audio, flags = [source / path for path in
                                ("AlarmPanel.xdl", "AudioMeter.xdl", "alerts/detail/Flags.xdl")]
         self.start()
@@ -170,7 +172,7 @@ class ImportedDocuments(LspClient):
         self.shutdown()
 
     def test_import_project_timing_overlay(self):
-        root = Path("examples/imports/AudioMeter.xdl").resolve()
+        root = SNAPSHOT / "examples/imports/AudioMeter.xdl"
         manifest = self.root / "xdl.toml"
         timing = self.root / "board.xdlt"
         timing.write_text("timing for AudioMeter { clock clk = 10ns }")
