@@ -8,7 +8,8 @@ import re
 import subprocess
 import tempfile
 
-from .cases import EXAMPLES, ROOT, RAM_ARGS, READ, cases, ram_source, replace_once, source
+from ...evidence import read_bytes, read_json
+from .cases import REVISION, ROOT, RAM_ARGS, READ, cases, ram_source, replace_once, source
 from .replay import replay, require, run
 
 ARCHIVE = Path(__file__).with_name("results.json")
@@ -23,9 +24,15 @@ def digest(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+def archived_report():
+    prior = read_json(REVISION, ARCHIVE.relative_to(ROOT))
+    require(json.loads(ARCHIVE.read_bytes()) == prior, "stage 91 record changed")
+    return prior
+
+
 def identities():
-    release = json.loads((ROOT / "experiments/patch_release/build.json").read_text())["package"]
-    matrix = json.loads((ROOT / "experiments/patch_matrix/results.json").read_text())
+    release = read_json(REVISION, "experiments/patch_release/build.json")["package"]
+    matrix = read_json(REVISION, "experiments/patch_matrix/results.json")
     require(release["commit"] == matrix["revision"], "mixed revisions")
     return {"revision": matrix["revision"], "published": release["compiler"],
             "default": matrix["hashes"]["default"], "jit": matrix["hashes"]["jit"]}
@@ -104,8 +111,8 @@ def verify_trace(case, text, explicit, engine="interpreter"):
 
 
 def fixture_digest(case):
-    return digest(json.dumps([case.xdl, case.args, case.inputs, case.outputs, case.events, case.samples,
-                              (EXAMPLES / "storage/rom.hex").read_text() if case.name == "rom" else None]))
+    rom = read_bytes(REVISION, "examples/storage/rom.hex").decode() if case.name == "rom" else None
+    return digest(json.dumps([case.xdl, case.args, case.inputs, case.outputs, case.events, case.samples, rom]))
 
 
 def exercise(cwd, exes, case):
@@ -164,24 +171,24 @@ def exercise(cwd, exes, case):
 
 
 def negatives(cwd, exes):
-    ram = source("storage/ram")
-    bridge = source("clocks/level")
-    fifo = source("storage/async_fifo")
+    ram = source("storage/ram", REVISION)
+    bridge = source("clocks/level", REVISION)
+    fifo = source("storage/async_fifo", REVISION)
     probes = [
         ("raw_cdc", replace_once(bridge, "sync_level sampled", "let sampled"),
          (), "E_CDC", "accessed from dst"),
         ("async_depth_3", fifo, RAM_ARGS, "E_CHANNEL", "power-of-two"),
         ("shared_direct_reset", fifo.replace("async_sync", "async"),
          (), "E_RESET", "incompatible sharing"),
-        ("rom_no_image", source("storage/rom"), (), "E_IMAGE", "missing memory image"),
+        ("rom_no_image", source("storage/rom", REVISION), (), "E_IMAGE", "missing memory image"),
         ("two_writes", replace_once(ram, "write cells", "write cells(waddr,wdata,we,mask)\n        write cells"),
          (), "E_RAM", "duplicate write"),
         ("two_reads", replace_once(ram, "port result", "port dupe = " + READ + "\n        port result"),
          (), "E_RAM", "duplicate read"),
         ("ram_both", replace_once(ram, "rising", "both"), (), "E_RAM", "single active edge"),
-        ("ram_direct", ram_source("read_now(cells, raddr)", "async"),
+        ("ram_direct", ram_source("read_now(cells, raddr)", "async", revision=REVISION),
          (), "E_RAM", "without direct asynchronous reset"),
-        ("ram_registered", ram_source(READ, "async_sync"), (), "E_RAM", "combinational read_now"),
+        ("ram_registered", ram_source(READ, "async_sync", revision=REVISION), (), "E_RAM", "combinational read_now"),
     ]
     result = {}
     for name, text, args, code, reason in probes:
@@ -205,8 +212,8 @@ def timing(cwd, exes):
                 data["clock_relations"] == "unverified", data)
         return data
 
-    blink = source("timing/Blink")
-    board = (EXAMPLES / "timing/board50.xdlt").read_text()
+    blink = source("timing/Blink", REVISION)
+    board = read_bytes(REVISION, "examples/timing/board50.xdlt").decode()
     board = replace_once(board, "}", """    reset rst relative rising(clk) min -1ps max 200ps
     output led relative falling(clk) min 0ns max 8ns
 }""")
@@ -219,7 +226,7 @@ def timing(cwd, exes):
             budgets["rst"]["register_bits"] == 26 and budgets["rst"]["edge"] == "rising" and
             budgets["rst"]["min_ns"] == "-1/1000" and budgets["rst"]["max_ns"] == "1/5" and
             budgets["led"]["edge"] == "falling" and budgets["led"]["max_ns"] == "8", budgets)
-    bridge = source("clocks/level")
+    bridge = source("clocks/level", REVISION)
     opened = check(bridge + "\n// timing clock clk_src = 50MHz\n")
     require(opened["unconstrained_clocks"] == ["clk_src", "clk_dst"] and not opened["clocks"], opened)
     dual = "timing for LevelBridge { clock clk_src = 50MHz clock clk_dst = 25MHz }"
@@ -241,7 +248,7 @@ def audit(exes):
               "iverilog": run(ROOT, "iverilog", "-V").splitlines()[0]}
     with tempfile.TemporaryDirectory() as td:
         cwd = Path(td)
-        (cwd / "rom.hex").write_bytes((EXAMPLES / "storage/rom.hex").read_bytes())
+        (cwd / "rom.hex").write_bytes(read_bytes(REVISION, "examples/storage/rom.hex"))
         result["designs"] = [exercise(cwd, exes, case) for case in cases()]
         result["rejected_ir"] = negatives(cwd, exes)
         result["timing"] = timing(cwd, exes)
@@ -256,7 +263,7 @@ def main():
     args = parser.parse_args()
     result = audit({key: getattr(args, key).resolve() for key in DEFAULTS})
     if args.compare:
-        require(result == json.loads(ARCHIVE.read_text()), "archive mismatch")
+        require(result == archived_report(), "archive mismatch")
         print("stage91/state replay matches")
     else:
         print(json.dumps(result, indent=2, sort_keys=True))

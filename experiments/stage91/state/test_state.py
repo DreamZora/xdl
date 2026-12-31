@@ -3,7 +3,7 @@
 import json
 import unittest
 
-from .__main__ import ARCHIVE, fixture_digest, identities, reject, vectors, verify_trace
+from .__main__ import archived_report, fixture_digest, identities, reject, vectors, verify_trace
 from .cases import cases
 from .replay import testbench
 
@@ -12,7 +12,7 @@ class Evidence(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.expected = list(cases())
-        cls.evidence = json.loads(ARCHIVE.read_text())
+        cls.evidence = archived_report()
         cls.designs = cls.evidence["designs"]
 
     def test_matrix(self):
