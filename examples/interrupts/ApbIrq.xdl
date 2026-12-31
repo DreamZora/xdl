@@ -1,0 +1,78 @@
+// One context. Source bit 0 is ID 1; ID 0 means no claim.
+// IDs 1, 3 and 4 (UART, SPI and I2C) follow live levels. Others latch rises.
+module ApbIrq[COUNT: pos = 4, const ID_BITS = $uint_bits(COUNT)](
+    in clk: clock, in rst: bit,
+    in psel: bit, in penable: bit, in pwrite: bit, in paddr: uint[32],
+    in pwdata: uint[32], in pstrb: uint[4], in pprot: uint[3],
+    out pready: bit, out pslverr: bit, out prdata: uint[32],
+    in sources: uint[32], out meip: bit,
+    out irq_pending: uint[32], out irq_active: uint[32]
+) where COUNT <= 32 {
+    array Ids[COUNT]: uint[ID_BITS]
+
+    fn unite(a: uint[ID_BITS], b: uint[ID_BITS]) -> uint[ID_BITS] {
+        return a | b
+    }
+
+    sync rising(clk) reset high(rst) {
+        reg enabled: uint[COUNT] = 0
+        reg previous: uint[COUNT] = 0
+        reg latched: uint[COUNT] = 0
+        reg active: uint[ID_BITS] = 0
+
+        let one: bit = 1
+        let ones = repeat(one, COUNT)
+        let zeros: uint[COUNT] = 0
+        let level_map: uint[32] = 13
+        let levels = slice(level_map, COUNT - 1, 0)
+        let lines = slice(sources, COUNT - 1, 0)
+        let edges = lines & (levels ^ ones)
+        let rises = edges & (previous ^ ones)
+        let pending = latched | (lines & levels)
+        let eligible = enabled & pending
+        let available = (active == 0) & (eligible != 0)
+
+        // Only the lowest eligible line contributes to this balanced OR tree.
+        let winner = eligible & (zeros -% eligible)
+        for i in COUNT {
+            let term[i]: uint[ID_BITS] = bit_at(winner, i) ? i + 1 : 0
+        }
+        let chosen = array_reduce(array_collect(Ids, term), unite)
+        let id_pad: uint[32 - ID_BITS] = 0
+        let offered = available ? cat(id_pad, chosen) : 0
+        let active_word = cat(id_pad, active)
+        if COUNT < 32 {
+            let pad: uint[32 - COUNT] = 0
+            let enable_word = cat(pad, enabled)
+            let pending_word = cat(pad, pending)
+        } else {
+            let enable_word = enabled
+            let pending_word = pending
+        }
+
+        let access = psel & penable
+        let enable_reg = paddr == 0
+        let service_reg = paddr == 8
+        let readable = (pstrb == 0) & (enable_reg | (paddr == 4) | service_reg | (paddr == 12))
+        let complete = service_reg & (active != 0) & (pwdata == active_word)
+        let writable = (pstrb == 15) & (enable_reg | complete)
+        let update = access & pwrite & writable
+        let read = access & !pwrite & readable
+        let claim = read & service_reg & available
+        let data = enable_reg ? enable_word : (paddr == 4) ? pending_word :
+                   service_reg ? offered : active_word
+
+        // A new edge wins over clearing an older event for the same source.
+        next enabled = (update & enable_reg) ? slice(pwdata, COUNT - 1, 0) : enabled
+        next previous = edges
+        next latched = rises | (claim ? (latched & (winner ^ ones)) : latched)
+        next active = claim ? chosen : (update & complete) ? 0 : active
+
+        drive pready = 1
+        drive pslverr = access & !(pwrite ? writable : readable)
+        drive prdata = read ? data : 0
+        drive meip = available
+        drive irq_pending = pending_word
+        drive irq_active = active_word
+    }
+}

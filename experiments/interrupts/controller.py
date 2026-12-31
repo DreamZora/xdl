@@ -1,11 +1,12 @@
 """A single-context APB controller and independent source-by-source scoreboard."""
-from pathlib import Path
 from string import Template
 from types import SimpleNamespace
 
+from ..example_history import ROOT
 from ..mcu.basic import transfer
 
-TEMPLATE = Path(__file__).resolve().parents[2] / "examples/interrupts/ApbIrq.xdl.in"
+# Archived source-rewriting trials need the original priority chain.
+TEMPLATE = ROOT / "examples/interrupts/ApbIrq.xdl.in"
 INPUTS = dict(rst=1, psel=1, penable=1, pwrite=1, paddr=32, pwdata=32, pstrb=4, pprot=3, sources=32)
 OUTPUTS = dict(pready=1, pslverr=1, prdata=32, meip=1, irq_pending=32, irq_active=32)
 GRAPH = {"ApbIrq": {}}

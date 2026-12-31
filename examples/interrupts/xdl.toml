@@ -1,0 +1,29 @@
+version = 1
+top = "ApbIrq"
+source = "ApbIrq.xdl"
+tests = { claim_race = "irq.jsonl" }
+
+[[config]]
+name = "irq"
+
+[[config]]
+name = "level"
+params = { COUNT = 1 }
+tests = { held_level = "level.jsonl" }
+
+[[config]]
+name = "wide"
+params = { COUNT = 32 }
+tests = { highest_id = "wide.jsonl" }
+
+[[config]]
+name = "mtime"
+top = "ApbMtime"
+source = "ApbMtime.xdl"
+tests = { rollover = "mtime.jsonl" }
+
+[[config]]
+name = "msip"
+top = "ApbMsip"
+source = "ApbMsip.xdl"
+tests = { software = "msip.jsonl" }

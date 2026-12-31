@@ -10,10 +10,14 @@ module ApbMsip(
         reg pending: bit = 0
         let access = psel & penable
         let legal = (paddr == 0) & (pwrite ? (pstrb == 15) : (pstrb == 0))
-        next pending = (access & legal & pwrite) ? bit_at(pwdata, 0) : pending
+        let store = access & legal & pwrite
+        let load = access & legal & !pwrite
+        let padding: uint[31] = 0
+
+        next pending = store ? bit_at(pwdata, 0) : pending
         drive pready = 1
         drive pslverr = access & !legal
-        drive prdata = (access & legal & !pwrite & pending) ? 1 : 0
+        drive prdata = load ? cat(padding, pending) : 0
         drive msip = pending
     }
 }
