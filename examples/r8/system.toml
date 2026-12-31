@@ -1,0 +1,13 @@
+version = 1
+top = "R8Top"
+source = "R8Top.xdl"
+libs = [
+    "DmaSoc.xdl", "SystemPage.xdl", "BoardIo.xdl", "SerialTx.xdl",
+    "core/PipeCore32.xdl", "core/RegFile.xdl", "core/IrqCsr.xdl",
+    "../rv32/Decode32.xdl", "../rv32/Imm32.xdl", "../rv32/Alu32.xdl", "../rv32/Lane32.xdl",
+    "cache/WordCache.xdl", "cache/CacheLine.xdl",
+    "bus/DmaCopy.xdl", "../dma/DmaPlan.xdl", "bus/SharedRam.xdl",
+]
+images = { CODE = "code.hex", DATA = "data.hex" }
+timing = ["board/board.xdlt"]
+tests = { boot = "boot.jsonl" }

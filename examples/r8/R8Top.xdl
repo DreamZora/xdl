@@ -12,8 +12,7 @@ module R8Top[DIV: pos = 12500000 / 500000, DEPTH: pos = 4](
     sync sys {
         sync_level pad = gpio_i
         inst machine = DmaSoc(
-            clk = sys_clk, rst_n = rst_n, pin_sync = pad, tx_ready = bytes.ready,
-            inject = 0, scan = 0, scan_addr = 0
+            clk = sys_clk, rst_n = rst_n, pin_sync = pad, tx_ready = bytes.ready
         )
         send bytes(machine.push, machine.payload)
         drive gpio_o = machine.pad_data
@@ -23,7 +22,7 @@ module R8Top[DIV: pos = 12500000 / 500000, DEPTH: pos = 4](
         drive wd_reset = machine.reboot
     }
     sync serial {
-        inst transmitter = UartTx[DIV = DIV](
+        inst transmitter = SerialTx[DIV = DIV](
             clk = io_clk, rst_n = rst_n, valid_in = bytes.valid, data_in = bytes.data
         )
         accept bytes(transmitter.ready_in)

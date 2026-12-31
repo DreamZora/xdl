@@ -1,0 +1,38 @@
+// Local two-byte queue. A completed stop bit can be followed immediately
+// by the start bit of the next byte, including when both slots were full.
+module SerialTx[DIV: pos = 25](
+    in clk: clock, in rst_n: reset, in valid_in: bit @io, in data_in: uint[8] @io,
+    out ready_in: bit @io, out tx: bit @io
+) {
+    const SYMBOLS = 10
+    domain io = rising(clk) reset async_sync low(rst_n)
+    sync io {
+        reg first: uint[8] = 0
+        reg second: uint[8] = 0
+        reg used: uint[2] = 0
+        reg phase: uint[$uint_bits(DIV - 1)] = 0
+        reg remaining: uint[$uint_bits(SYMBOLS)] = 0
+        reg frame: uint[SYMBOLS] = 1023
+
+        let idle = remaining == 0
+        let tick = phase == DIV - 1
+        let load = (used != 0) & (idle | (tick & (remaining == 1)))
+        let room = (used != 2) | load
+        let push = valid_in & room
+        let replace = push & ((used == 0) | ((used == 1) & load))
+
+        next used = (push & !load) ? used +% 1 : (load & !push) ? used -% 1 : used
+        next first = replace ? data_in : (load ? second : first)
+        next second = (push & !replace) ? data_in : second
+
+        // Shift out start, eight data bits (LSB first), then stop.
+        let start: bit = 0
+        let stop: bit = 1
+        let word = cat(stop, cat(first, start))
+        next phase = (idle | tick) ? 0 : phase +% 1
+        next remaining = load ? SYMBOLS : (tick & !idle) ? remaining -% 1 : remaining
+        next frame = load ? word : tick ? cat(stop, slice(frame, SYMBOLS - 1, 1)) : frame
+        drive ready_in = room
+        drive tx = bit_at(frame, 0)
+    }
+}

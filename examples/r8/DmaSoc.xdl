@@ -1,0 +1,115 @@
+// One outstanding cache transaction. The ROM and MMIO share a registered
+// local port. CPU and DMA have separate ingress queues at the shared RAM.
+module DmaSoc(
+    in clk: clock, in rst_n: reset, in pin_sync: bit @sys, in tx_ready: bit @sys,
+    out pad_data: bit @sys, out pad_drive: bit @sys,
+    out push: bit @sys, out payload: uint[8] @sys, out reboot: bit @sys,
+    out success: bit @sys, out failure: bit @sys
+) {
+    const MMIO = 8192
+    const COMMAND = MMIO + 12
+    const BOOT = 2_147_483_648
+    enum Phase { Idle, Issue, Response, Reject }
+    struct Transfer { addr: uint[32], data: uint[32], writing: bit, fetch: bit }
+
+    domain sys = rising(clk) reset async_sync low(rst_n)
+    sync sys {
+        reg phase: Phase = Phase.Idle
+        reg transfer: Transfer = Transfer.zero
+        reg accepted_aw: bit = 0
+        reg accepted_w: bit = 0
+
+        // A watchdog pulse cancels local work synchronously. BoardIo retains
+        // the cause; neither the serial clock nor the CDC queue is restarted.
+        let restart = page.reboot
+        inst cpu = PipeCore32(
+            clk = clk, rst_n = rst_n, warm_reset = restart,
+            req_ready = cache.req_ready, rsp_valid = cache.rsp_valid,
+            rsp_error = cache.rsp_error, rdata = cache.rsp_data,
+            msip = 0, mtip = 0, meip = dma.irq
+        )
+
+        // The cache sends aligned whole words. Hold the complete request,
+        // including its destination, across independent AW and W stalls.
+        let idle = phase == Phase.Idle
+        let take = idle & cache.m_req_valid
+        let legal = (slice(cache.m_addr, 1, 0) == 0) & !(cache.m_fetch & cache.m_write_en)
+        let command = Transfer(addr = cache.m_addr, data = cache.m_req_data,
+                               writing = cache.m_write_en, fetch = cache.m_fetch)
+        let issue = phase == Phase.Issue
+        let waiting = phase == Phase.Response
+        let bad = phase == Phase.Reject
+        let write_en = transfer.writing
+        let config = slice(transfer.addr, 31, 5) == MMIO / 32
+        let boot = !write_en & (slice(transfer.addr, 31, 10) == BOOT / 1024)
+        let on_page = config | boot
+        let to_ram = issue & !on_page
+        let feed_aw = to_ram & write_en & !accepted_aw
+        let feed_w = to_ram & write_en & !accepted_w
+        let sent_aw = accepted_aw | (feed_aw & shared.c_awready)
+        let sent_w = accepted_w | (feed_w & shared.c_wready)
+        let issued = issue & (on_page | (write_en ? sent_aw & sent_w : shared.c_arready))
+        let returned = on_page | (write_en ? shared.c_bvalid : shared.c_rvalid)
+        let reply = bad | (waiting & returned)
+        let ram_error = write_en ? shared.c_bresp != 0 : shared.c_rresp != 0
+        let failed = bad | (waiting & returned & (on_page ? page.failed : ram_error))
+        let read_data = on_page ? page.reply : shared.c_rdata
+        let finish = reply & cache.m_rsp_ready
+
+        next phase = restart ? Phase.Idle : take ? (legal ? Phase.Issue : Phase.Reject) :
+                     issued ? Phase.Response : finish ? Phase.Idle : phase
+        next transfer = restart ? Transfer.zero : take ? command : transfer
+        next accepted_aw = !restart & !issued & sent_aw
+        next accepted_w = !restart & !issued & sent_w
+
+        // Clean dirty lines before starting DMA. Invalidate stale data
+        // only after the peripheral acknowledges the completion command.
+        let maintenance = (cpu.addr == COMMAND) & cpu.write_en
+        inst cache = WordCache(
+            clk = clk, rst_n = rst_n, warm_reset = restart,
+            clean = maintenance & (cpu.wdata == 1), invalidate = maintenance & (cpu.wdata == 2),
+            req_valid = cpu.req_valid, fetch = cpu.fetch,
+            addr = cpu.addr, write_en = cpu.write_en, req_data = cpu.wdata,
+            rsp_ready = cpu.rsp_ready, m_req_ready = idle,
+            m_rsp_valid = reply, m_rsp_error = failed,
+            m_rsp_data = (reply & !failed & !write_en) ? read_data : 0
+        )
+        inst page = SystemPage(
+            clk = clk, rst_n = rst_n, issue = issue & on_page,
+            writing = write_en, addr = transfer.addr, data = transfer.data,
+            busy = dma.busy, done = dma.done, error = dma.error,
+            pin_sync = pin_sync, tx_ready = tx_ready
+        )
+        inst dma = DmaCopy(
+            clk = clk, rst_n = rst_n, warm_reset = restart,
+            start = page.start, ack = page.ack, src = page.src, dst = page.dst, length = page.length,
+            awready = shared.d_awready, wready = shared.d_wready,
+            bvalid = shared.d_bvalid, bid = shared.d_bid, bresp = shared.d_bresp,
+            arready = shared.d_arready, rvalid = shared.d_rvalid, rid = shared.d_rid,
+            rdata = shared.d_rdata, rresp = shared.d_rresp, rlast = shared.d_rlast
+        )
+        let consume = waiting & !on_page & cache.m_rsp_ready
+        inst shared = SharedRam(
+            clk = clk, rst_n = rst_n, warm_reset = restart, scan = 0, scan_addr = 0, inject = 0,
+            c_awvalid = feed_aw, c_awaddr = transfer.addr, c_awprot = 0,
+            c_wvalid = feed_w, c_wdata = transfer.data, c_wstrb = 15,
+            c_bready = consume & write_en,
+            c_arvalid = to_ram & !write_en, c_araddr = transfer.addr, c_arprot = transfer.fetch ? 4 : 0,
+            c_rready = consume & !write_en,
+            d_awvalid = dma.awvalid, d_awaddr = dma.awaddr, d_awid = dma.awid,
+            d_awlen = dma.awlen, d_awsize = dma.awsize, d_awburst = dma.awburst,
+            d_wvalid = dma.wvalid, d_wdata = dma.wdata, d_wstrb = dma.wstrb, d_wlast = dma.wlast,
+            d_bready = dma.bready,
+            d_arvalid = dma.arvalid, d_araddr = dma.araddr, d_arid = dma.arid,
+            d_arlen = dma.arlen, d_arsize = dma.arsize, d_arburst = dma.arburst, d_rready = dma.rready
+        )
+
+        drive pad_data = page.pad_data
+        drive pad_drive = page.pad_drive
+        drive push = page.push
+        drive payload = page.payload
+        drive reboot = restart
+        drive success = page.success
+        drive failure = page.failure
+    }
+}

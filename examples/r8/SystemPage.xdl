@@ -1,0 +1,76 @@
+// Registered local response to one aligned word. The requester holds the
+// transaction until reply. ROM, DMA setup and board I/O share this read path.
+module SystemPage(
+    in clk: clock, in rst_n: reset,
+    in issue: bit @sys, in writing: bit @sys, in addr: uint[32] @sys, in data: uint[32] @sys,
+    out reply: uint[32] @sys, out failed: bit @sys,
+    in busy: bit @sys, in done: bit @sys, in error: bit @sys,
+    out src: uint[32] @sys, out dst: uint[32] @sys, out length: uint[32] @sys,
+    out start: bit @sys, out ack: bit @sys,
+    in pin_sync: bit @sys, in tx_ready: bit @sys,
+    out pad_data: bit @sys, out pad_drive: bit @sys, out reboot: bit @sys,
+    out push: bit @sys, out payload: uint[8] @sys,
+    out success: bit @sys, out failure: bit @sys
+) {
+    const SOURCE = 8192
+    const DEST = SOURCE + 4
+    const LENGTH = SOURCE + 8
+    const COMMAND = SOURCE + 12
+    const ROM_WORDS = 256
+    const ROM_LAST = $uint_bits(ROM_WORDS - 1) + 1
+    struct Status { error: bit, done: bit, busy: bit }
+    struct Response { data: uint[32], failed: bit }
+    domain sys = rising(clk) reset async_sync low(rst_n)
+    sync sys {
+        reg source: uint[32] = 0
+        reg destination: uint[32] = 0
+        reg count: uint[32] = 0
+        reg launch: bit = 0
+        reg confirm: bit = 0
+        reg response: Response = Response.zero
+        rom code: uint[32] depth ROM_WORDS init CODE
+        port word = read_now(code, slice(addr, ROM_LAST, 2))
+
+        let store = issue & writing
+        inst io = BoardIo(
+            clk = clk, rst_n = rst_n, write_req = store, address = addr, word = data,
+            raddr = addr, pin_sync = pin_sync, tx_ready = tx_ready
+        )
+        let restart = io.reboot
+        let configure = (addr == SOURCE) | (addr == DEST) | (addr == LENGTH)
+        let begin_copy = (addr == COMMAND) & (data == 1) & !done & !error
+        let clear = (addr == COMMAND) & (data == 2)
+        let allowed = io.allowed | (!busy & (configure | begin_copy | clear))
+        let commit = store & allowed
+
+        next source = restart ? 0 : (commit & (addr == SOURCE)) ? data : source
+        next destination = restart ? 0 : (commit & (addr == DEST)) ? data : destination
+        next count = restart ? 0 : (commit & (addr == LENGTH)) ? data : count
+        next launch = !restart & commit & begin_copy
+        next confirm = !restart & commit & clear
+
+        let boot = slice(addr, 31, ROM_LAST + 1) == 2147483648 / (ROM_WORDS * 4)
+        let readable = boot | configure | (addr == COMMAND) | io.readable
+        let reserved: uint[32 - $packed_width(Status)] = 0
+        let status = Status(error = error, done = done, busy = busy)
+        let value = boot ? word : (addr == SOURCE) ? source : (addr == DEST) ? destination :
+                    (addr == LENGTH) ? count : (addr == COMMAND) ? cat(reserved, pack(status)) : io.reply
+        let result = Response(data = writing ? 0 : value, failed = writing ? !allowed : !readable)
+        next response = restart ? Response.zero : issue ? result : response
+
+        drive reply = response.data
+        drive failed = response.failed
+        drive src = source
+        drive dst = destination
+        drive length = count
+        drive start = launch
+        drive ack = confirm
+        drive pad_data = io.pad_data
+        drive pad_drive = io.pad_drive
+        drive push = io.push
+        drive payload = io.payload
+        drive reboot = restart
+        drive success = io.success
+        drive failure = io.failure
+    }
+}

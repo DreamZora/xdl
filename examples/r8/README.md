@@ -1,31 +1,37 @@
-# R8：看门狗与板级 I/O
+# R8：从 RV32 启动到串口输出
 
-[BoardIo](BoardIo.xdl) 可脱离 CPU 运行。上游把 AXI-Lite 的地址和数据配成一次整字写。写 `0x2010` 发送一个字节，`0x2014` 控制 GPIO，`0x2018` 喂狗，`0x201c` 记录固件结果。
+从仓库根运行[完整工程](system.toml)。两份[固件镜像](firmware.md)已随例提供，只需 `xdl`：
 
 ```sh
 x=target/release/xdl
-d=examples/r8
-"$x" project "$d/xdl.toml" --events
-"$x" "$d/BoardIo.xdl" --emit sv
+p=examples/r8/system.toml
+"$x" project "$p" --events
+"$x" project "$p" --events --emit sv > target/R8Top.sv
 ```
 
-[短测](mmio.jsonl) 把看门狗从默认 64 拍缩至 3 拍，计数器随之从 7 位缩至 2 位。第 23 个事件恰好在到期沿写入 `0xa5`，刷新优先；第 29 个事件写入非法值，`reboot` 拉高一拍。下一上升沿清除 GPIO 与结果位，`cause` 保持至第 34 个事件的无沿外部复位。
+[引脚回放](boot.jsonl)每行对应 20 ns。25 MHz 系统时钟和 12.5 MHz 串行时钟下，共检查 12,485 个时刻。
 
-## 接入完整 MCU
+| 行号 | 预期行为 |
+| --- | --- |
+| 258～259 | 看门狗请求重启，持续一个系统周期。 |
+| 430～461 | GPIO 驱动高电平，随后释放。 |
+| 9386、10386、11386 | UART 三帧的起始位，依次发送 `52 38 0a`（`R8\n`）。 |
+| 9578 | 固件置位 `done`，此时第一帧还没有发完。 |
 
-[R8Top](R8Top.xdl) 用四项异步 FIFO 把系统域的字节送往串行域。串行时钟 12.5 MHz，默认分频比由编译期整除得到，每位 25 拍。引脚和分频器在 [ULX3S 封装](board/board.sv)，两个逻辑时钟在 [board.xdlt](board/board.xdlt)。
+[串口](SerialTx.xdl)每位占 25 个串行周期，即 500 kbaud、100 行。每帧依次为低起始位、低位在先的 8 个数据位和高停止位。最后还要检查一位空闲高电平。`fault` 全程为零。
 
-整机需另备 [R8 handoff 非调试配置](../../docs/stage-r8.md#复现)的子模块与固件。以下命令使用本目录的两个新版模块；其余模块须采用 R8 的低有效外部复位和系统域暖重启接口，不能混用单钟 R7 源码。
+## 从源码跟踪一次 DMA 交接
+
+1. [CPU](core/PipeCore32.xdl) 复用 [RV32](../rv32) 的译码、立即数、运算和访存对齐逻辑。[缓存](cache/WordCache.xdl)先写回脏行，再把启动命令送到 [SystemPage](SystemPage.xdl)。
+2. [DMA](bus/DmaCopy.xdl) 复用 [DmaPlan](../dma/DmaPlan.xdl) 分块，向[共享 RAM](bus/SharedRam.xdl) 写入 253 字节。最后一拍只写低字节。CPU 接收中断并确认完成后，缓存使旧副本失效。
+3. [R8Top](R8Top.xdl) 用四项异步 FIFO 将字节交给串行域。两个域各自异步复位、同步释放。看门狗只在系统域同步重启，已写入的 RAM 内容和复位原因保留。
+
+[板级封装](board/board.sv)和[引脚约束](board/board.lpf)供 ULX3S 使用。[时钟约束](board/board.xdlt)描述目标周期；历史布线结果对应[原版工程](../../docs/stage-r8-board.md)。
+
+## 单独检查板级 I/O
 
 ```sh
-r8=target/r8/project
-set -- "$d/R8Top.xdl" --lib "$d/BoardIo.xdl" --timing "$d/board/board.xdlt" \
-    --image "CODE=$r8/code.hex" --image "DATA=$r8/data.hex"
-for unit in Alu32 AxiBridge BootRom CacheLine Decode32 DmaControl DmaCopy DmaPlan DmaSoc \
-    Fifo2 Imm32 IrqCsr Lane32 PipeCore32 RegFile SharedRam UartTx WordCache; do
-    set -- "$@" --lib "$r8/$unit.xdl"
-done
-"$x" "$@" --emit sv -o target/R8Top.sv
+"$x" project examples/r8/xdl.toml --events
 ```
 
-固件置位 `done` 时串口尚未发完。应在 `uart_tx` 上收齐 `52 38 0a`（`R8\n`）。
+[BoardIo](BoardIo.xdl) 接受整字写。`0x2010` 发送一个字节，`0x2014` 控制 GPIO，`0x2018` 喂狗，`0x201c` 记录固件结果。[短测](mmio.jsonl)将超时缩到 3 拍；第 23 行在到期沿写入 `0xa5`，刷新优先。第 29 行非法写不能阻止到期，`reboot` 拉高一拍。

@@ -1,4 +1,4 @@
-// The AXI-Lite parent pairs AW and W, and gates write_req by full strobes.
+// The parent supplies one aligned full-word write per write_req pulse.
 // A pulse resets the system state on the following system edge. The sticky
 // cause is cleared only by an external reset.
 module BoardIo[TICKS: pos = 64](
