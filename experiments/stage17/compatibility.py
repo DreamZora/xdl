@@ -9,19 +9,18 @@ from tempfile import TemporaryDirectory
 from ..baselines.runner import interface, replay_hw
 from .. import fft
 from ..conv.audit import digest
-from ..narrow_fix import HERE as FIX, library
+from ..narrow_fix import library
 from ..stage7a.runner import invoke, success
 from ..legacy_release import ROOT as V1
 from ..syntax.verify_rtl import run, write_dut
-from . import HERE, SAMPLES, TARGETS, original
+from . import HERE, SAMPLES, TARGETS, original, updated_archive
 from .check import sources
 from .migrate import replace
 
 
 def verify(old, new, *, historical=False):
     baseline = json.loads((HERE / "baseline.json").read_bytes())
-    archive = HERE / "results.json" if historical else FIX / "current17.json"
-    candidate = json.loads(archive.read_bytes())
+    candidate = json.loads((HERE / "results.json").read_bytes()) if historical else updated_archive()
     for top in SAMPLES:
         with TemporaryDirectory(prefix="xdl-17-signature-") as tmp:
             work = Path(tmp)

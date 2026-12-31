@@ -10,6 +10,7 @@ from xdl_tools.trace import Graph, mismatch
 from ..baselines.runner import check_fault
 from ..conv.audit import digest
 from ..conv.hardware.structure import banks, gate_banks, slots
+from ..evidence import read_json
 from ..r8.__main__ import run as replay_r8
 from ..stage5.runner import edit
 from ..stage6a.oracle import vectors_text, verify_trace
@@ -18,8 +19,8 @@ from ..stage7d.measure import digest as file_hash
 from ..stage8b.hardware.audit import direct, mapped, shape
 from ..stage8b.storage.oracle import Case
 from ..stage8b.system_hw.bench import replay
-from ..syntax.verify_rtl import ROOT, run, yosys_read
-from . import SAMPLES, TARGETS, original
+from ..syntax.verify_rtl import run, yosys_read
+from . import REVISION, SAMPLES, TARGETS, original
 
 
 def sources(work):
@@ -154,7 +155,7 @@ def regression(compiler):
         work = Path(folder)
         data = replay_r8(compiler, None, work)
         traces = {k: file_hash(work / k / "events.jsonl") for k in ("handoff", "off", "paused")}
-    pinned = json.loads((ROOT / "experiments/r8/results.json").read_bytes())
+    pinned = read_json(REVISION, "experiments/r8/results.json")
     del pinned["engines"]["orc"]
     if digest(data) != digest(pinned):
         raise ValueError("R8 differs from the archived interpreter, session or pin results")

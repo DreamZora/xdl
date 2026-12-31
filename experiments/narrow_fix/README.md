@@ -19,7 +19,8 @@ python3 -m experiments.stage17.compatibility --baseline "$old" --compiler "$new"
 python3 -m experiments.narrow_fix --compiler "$new" --orc "$jit" --json target/narrow.json
 python3 -m experiments.stage13 --compiler "$new" --orc "$jit" --json target/new13.json
 python3 -m experiments.stage13 --compiler "$new" --orc "$jit" --historical --json target/old13.json
-python3 -m experiments.stage17 --compiler "$new" --baseline experiments/stage17/baseline.json --json target/new17.json --jobs 4
+out=$(mktemp -d)
+python3 -m experiments.stage17 --compiler "$new" --baseline experiments/stage17/baseline.json --json "$out/new17.json" --jobs 4
 python3 -m experiments.stage17.compatibility --compiler "$new" --baseline "$old" --fft-cost
 python3 -m unittest discover -s experiments/narrow_fix -t .
 python3 -m unittest discover -s experiments/stage13 -t .

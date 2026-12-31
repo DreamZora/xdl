@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 
+from ..evidence_output import new_report, save_report
 from ..stage7d.measure import digest, version
 from . import SAMPLES, TARGETS
 from .check import project, regression
@@ -63,16 +64,16 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--original", action="store_true")
     mode.add_argument("--baseline", type=Path)
-    parser.add_argument("--json", type=Path, required=True)
+    parser.add_argument("--json", type=new_report, required=True)
     parser.add_argument("--jobs", type=int, default=3)
     parser.add_argument("--historical", action="store_true", help="use the original XNarrow snapshot")
     args = parser.parse_args()
     binary = args.compiler.resolve(strict=True)
     old = args.baseline.resolve(strict=True) if args.baseline else None
-    if args.jobs < 1 or args.json.resolve() in (old, binary):
-        parser.error("need a positive job count and distinct output")
+    if args.jobs < 1:
+        parser.error("need a positive job count")
     report = run(binary, old, args.jobs, args.historical)
-    args.json.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    save_report(args.json, json.dumps(report, indent=2, sort_keys=True) + "\n")
     print("Matched R8, 5 projects,", sum(SAMPLES.values()), "samples on 9 paths per arm")
 
 

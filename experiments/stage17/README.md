@@ -13,11 +13,12 @@
 
 五个改写工程的正常轨迹在解释器、SV、Verilog-2001、字级和门级 RTLIL 各自综合前后核对。首个复位沿前不作定义，其余每拍沿前和沿后检查全部输出，包括空闲、受阻、取消和无效数据。逐项核对输入输出名、方向、位宽、层次及实际替换，列出通用单元、触发器和源文件增删。Yosys 使用 `synth -flatten -noabc`，不从通用单元推算器件速度。故障在解释器独立执行，要求精确首差和正确前缀。用 12b 对实际差异追溯静态依赖，单列截断或未命中的修改位置。R8 只复跑默认解释器与会话，不声称重跑硬件、ORC 或上板。
 
-从仓库根运行，要求 Python 3.10+、Icarus、Yosys，旧版与候选分别用 `cargo build --release --locked` 构建并保留。独立预期和归档单测不启动外部工具。报告中的改写成本只计本次对源文件的改动及新增依赖，不据此推断编辑耗时或发布状态。
+从仓库根运行，要求完整 Git 历史、Python 3.12+、Icarus、Yosys，旧版与候选分别用 `cargo build --release --locked` 构建并保留。独立预期和归档单测不启动编译器或硬件工具。`--json` 只接受新文件。报告中的改写成本只计本次对源文件的改动及新增依赖，不据此推断编辑耗时或发布状态。
 
 ```sh
-python3 -m experiments.stage17 --compiler "$old" --original --json target/old17.json
-python3 -m experiments.stage17 --compiler "$new" --baseline target/old17.json --json target/new17.json
+out=$(mktemp -d)
+python3 -m experiments.stage17 --compiler "$old" --original --json "$out/old17.json"
+python3 -m experiments.stage17 --compiler "$new" --baseline "$out/old17.json" --json "$out/new17.json"
 python3 -m unittest discover -s experiments/stage17 -t .
 ```
 
@@ -28,7 +29,7 @@ python3 -m unittest discover -s experiments/stage17 -t .
 ```sh
 python3 -m experiments.stage17.compatibility --baseline "$old" --compiler "$new"
 tmp=$(mktemp -d)
-git show 612db20c:examples/noc/Merge.xdl > "$tmp/Merge.xdl"
+git show f3d6050:examples/noc/Merge.xdl > "$tmp/Merge.xdl"
 "$new" experiments/stage17/trial/Fabric.xdl --lib "$tmp/Merge.xdl" \
   --lib experiments/stdlib/trial/XStored.xdl --emit sv
 ```
@@ -37,4 +38,4 @@ git show 612db20c:examples/noc/Merge.xdl > "$tmp/Merge.xdl"
 
 给轻量命令加 `--fft-cost` 会额外启动 Icarus 和 Yosys。分别只换符号扩展、只换饱和、两项都换、维持原版，比较 SV 综合单元种类和数量，四种组合都核对综合前后的完整引脚轨迹。
 
-[单弃位饱和修正](../../docs/narrow-fix.md)后，完整命令和轻量命令都默认使用当前库，[新归档](../narrow_fix/current17.json)的 FFT 组合单元增量为零。向 `experiments.stage17` 或 `experiments.stage17.compatibility` 加 `--historical` 可加载[原版 XNarrow](../narrow_fix/before/XNarrow.xdl)复现原 +48 个组合单元。两份归档都保留，命令只对选定的归档作判断。
+[单弃位饱和修正](../../docs/narrow-fix.md)后，完整命令和轻量命令都默认使用修正后的试用库。轻量复查锁定 `8589ee5e` 的[修正归档](../narrow_fix/current17.json)，FFT 组合单元增量为零。向 `experiments.stage17` 或 `experiments.stage17.compatibility` 加 `--historical` 可加载[原版 XNarrow](../narrow_fix/before/XNarrow.xdl)复现原 +48 个组合单元。两份归档都保留，命令只对选定的归档作判断。
