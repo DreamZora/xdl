@@ -6,14 +6,19 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
+from ..evidence import read_bytes
 from ..stage6a.oracle import vectors_text
 from ..stage7d.measure import digest
+from . import REVISION
 from .__main__ import ARCHIVE, projects
 from .raster import audit, mask_case
 from .runner import FAULTS, materialize
 
 
 class Reuse(TestCase):
+    def test_archive_matches_the_recorded_run(self):
+        self.assertEqual(ARCHIVE.read_bytes(), read_bytes(REVISION, "experiments/stage46g/results.json"))
+
     def test_inputs_and_backends(self):
         report = json.loads(ARCHIVE.read_text())
         runs = report["runs"]

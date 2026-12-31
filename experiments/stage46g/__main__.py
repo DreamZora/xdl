@@ -6,11 +6,13 @@ from pathlib import Path
 import shlex
 import subprocess
 
+from ..evidence import read_json
+from ..evidence_output import new_report, save_report
 from ..rtl_map.audit import require
 from ..stage6a.oracle import vectors_text
 from ..stage7d.measure import digest
 from ..syntax.verify_rtl import ROOT
-from . import bus, video
+from . import REVISION, bus, video
 from .runner import FAULTS, materialize, run
 
 ARCHIVE = Path(__file__).with_name("results.json")
@@ -54,7 +56,7 @@ def main():
     cli.add_argument("--quick", action="store_true", help="skip hardware tools")
     mode = cli.add_mutually_exclusive_group()
     mode.add_argument("--compare", action="store_true")
-    mode.add_argument("--json", type=Path)
+    mode.add_argument("--json", type=new_report)
     mode.add_argument("--export", nargs=2, metavar=("TOP.VARIANT", "NEW_DIR"))
     args = cli.parse_args()
     if args.export:
@@ -73,9 +75,9 @@ def main():
         cli.error("--compare requires all hardware tools")
     result = collect(args.compiler.resolve(), args.orc and args.orc.resolve(), args.quick, args.jobs)
     if args.json:
-        args.json.write_text(json.dumps(result, indent=2, sort_keys=True)+"\n")
+        save_report(args.json, json.dumps(result, indent=2, sort_keys=True)+"\n")
     if args.compare:
-        expected = json.loads(ARCHIVE.read_text())
+        expected = read_json(REVISION, ARCHIVE.relative_to(ROOT))
         if not args.orc:
             del expected["orc"]
             for row in expected["runs"].values():

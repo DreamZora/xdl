@@ -2,13 +2,14 @@
 
 from ..axi_lite import protocol
 from ..axi_lite.replay import TOPS
+from ..evidence import read_bytes
 from ..interconnect import replay as fabric
 from ..interconnect.traffic import suite
 from ..stage5.runner import edit
 from ..stage13.cases import Case
 from ..stage22.project import definition
 from ..stage46a.projects import IMPORT
-from ..syntax.verify_rtl import ROOT
+from . import REVISION
 
 
 def span(text, start, end, replacement=""):
@@ -120,7 +121,7 @@ def project(work, top, variant):
         args = [top+".xdl"]
         for module in graph:
             path = module.split("$")[0] + ".xdl"
-            (work / path).write_bytes((ROOT / "examples/axi_lite" / path).read_bytes())
+            (work / path).write_bytes(read_bytes(REVISION, f"examples/axi_lite/{path}"))
             if path != args[0]:
                 args += ["--lib", path]
         rows = list(oracle.vectors())

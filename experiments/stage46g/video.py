@@ -1,14 +1,16 @@
 """Keep the original video front end. Replace one explicit stage at a time."""
 from pathlib import Path
 
+from ..evidence import read_bytes
 from ..stage5.runner import edit
 from ..stage22.project import definition
 from ..stage46a.projects import IMPORT
-from ..syntax.verify_rtl import ROOT
-from ..video import SOURCES
+from . import REVISION
 from .bus import span
 from .raster import edge_case, mask_case
 
+SOURCES = (Path("examples/video/VideoEdge.xdl"), Path("examples/window/Window.xdl"),
+           Path("examples/elastic/next.xdl"))
 VARIANTS = {"VideoEdge": ("base", "delay"),
             "EdgeMask": ("base", "skid", "join", "fork", "all")}
 
@@ -74,15 +76,14 @@ def project(work, top, variant):
     graph = {"VideoEdge": dict(window=window, stage=stage), window: {}, stage: {}}
     args = [top + ".xdl"]
     for path in SOURCES[:2] if replace else SOURCES:
-        path = ROOT / path
         if path.name != args[0]:
             args.extend(["--lib", path.name])
-        src = path.read_text()
+        src = read_bytes(REVISION, path).decode()
         if replace and path.stem == "VideoEdge":
             src = sobel(src)
         (work / path.name).write_text(src)
     if top == "EdgeMask":
-        text, children = mask(Path(__file__).with_name(args[0]).read_text(), variant)
+        text, children = mask(read_bytes(REVISION, "experiments/stage46g/EdgeMask.xdl").decode(), variant)
         (work / args[0]).write_text(text)
         graph[top] = children
         graph.update({v: {} for v in children.values() if v not in graph})

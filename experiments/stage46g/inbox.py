@@ -4,12 +4,13 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from ..evidence import read_bytes
 from ..rtl_map.audit import require
 from ..stage5.runner import edit
 from ..stage7a.runner import invoke, success
 from ..stage46a.projects import BIND
 from ..syntax.verify_rtl import ROOT
-from . import bus
+from . import REVISION, bus
 from .runner import materialize
 
 
@@ -19,7 +20,7 @@ def witness(binary, engine):
         materialize(work, bus, "Fabric", "join")
         path = work / "AxiInbox.xdl"
         candidate = path.read_text()
-        base = (ROOT / "examples/interconnect/AxiInbox.xdl").read_text()
+        base = read_bytes(REVISION, "examples/interconnect/AxiInbox.xdl").decode()
         blank = dict.fromkeys(("rst awvalid awaddr awprot wvalid wdata wstrb bready arvalid araddr "
                                "arprot rready take return_read return_write code value").split(), 0)
         stimuli = [dict(rst=1), dict(wvalid=1, wdata=37, wstrb=5),

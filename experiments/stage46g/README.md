@@ -14,20 +14,25 @@
 
 ## 复测与导出
 
-从仓库根运行。默认编译器与 LLVM 21 ORC 版本分别指定。已有二进制时可省略构建。离线单测使用 Python 3.10+，全量回放使用 Icarus 12.0 与 Yosys 0.52。
+本页只复核历史实验。AXI、视频、队列库和比较报告取自 `6677b254`。双主机工程复用 [R4b 生成器](../interconnect/generate.py)固定的 `612db20c` 输入；其 Fabric 模板、BusGrant 和 AxiInbox 与本轮原件逐字节一致。需要包含这些修订的 Git 历史。当前电路另见 [AXI](../../examples/axi_lite/)、[互连](../../examples/interconnect/)和[视频](../../examples/video/)。
+
+从仓库根运行。使用[阶段 43](../../docs/stage-43.md)的默认编译器和 LLVM 21 ORC 构建；已有二进制时可直接设置 `compiler`、`jit`。全量回放使用 Python 3.11+、Icarus 12.0 与 Yosys 0.52。
 
 ```sh
-cargo build --release --locked --target-dir target/p43/default
-LLVM_CONFIG=llvm-config-21 cargo build --release --locked --features llvm-orc --target-dir target/p43/jit
-compiler=target/p43/default/release/xdl
-jit=target/p43/jit/release/xdl
+work=$(mktemp -d)
+git archive abea642 Cargo.toml Cargo.lock build.rs src examples | tar -x -C "$work"
+cargo build --manifest-path "$work/Cargo.toml" --release --locked --bin xdl --target-dir "$work/default"
+LLVM_CONFIG=llvm-config-21 cargo build --manifest-path "$work/Cargo.toml" --release --locked \
+  --features llvm-orc --bin xdl --target-dir "$work/jit"
+compiler="$work/default/release/xdl"
+jit="$work/jit/release/xdl"
 python3 -m unittest discover -s experiments/stage46g -t .
 python3 -m experiments.stage46g --compiler "$compiler" --orc "$jit" --quick
 python3 -m experiments.stage46g.inbox --compiler "$compiler" --orc "$jit"
 python3 -m experiments.stage46g --compiler "$compiler" --orc "$jit" --jobs 4 --compare
 ```
 
-`--quick` 只省略 HDL 工具。未传 `--orc` 时不运行或对比 ORC。`--compare` 允许重建的二进制摘要不同，核对其他归档内容。另存新结果可换成 `--json target/queues-uses.json`。输入摘要、各实例、实际引擎、资源与覆盖在[结果](results.json)。分析见[阶段报告](../../docs/stage-46g.md)。
+`--quick` 只省略 HDL 工具。未传 `--orc` 时不运行或对比 ORC。`--compare` 允许重建的二进制摘要不同，核对其他归档内容。另存结果时换成 `--json "$work/queues-uses.json"`，指定尚不存在的文件。输入摘要、各实例、实际引擎、资源与覆盖在[结果](results.json)。分析见[阶段报告](../../docs/stage-46g.md)。
 
 每个 `runs` 键都可导出工程。指定未使用的新目录，程序会复制完整 XDL 工程和输入，打印该目录下的独立复测命令。故障版预期在报告列明的第一处差异退出。
 
