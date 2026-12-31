@@ -19,10 +19,10 @@ from ..syntax.check import packed, simulate
 from ..syntax.verify_rtl import ROOT, ToolFailure, check_language, run, write_dut, yosys_read
 
 
-def project(work, binary, spec):
+def project(work, binary, spec, *, source_root=ROOT):
     names = []
     for source in spec.SOURCES:
-        path = ROOT / source
+        path = source_root / source
         if path.name in names:
             raise ValueError(f"duplicate project file {source}")
         (work / path.name).write_bytes(path.read_bytes())
@@ -157,10 +157,10 @@ def hardware(work, spec, case, target, text, fault, bits):
                 cells=len(cells), flops=sum("DFF" in c["type"] for c in cells))
 
 
-def execute(spec, case, binaries, quick, name=None):
+def execute(spec, case, binaries, quick, name=None, *, source_root=ROOT):
     with TemporaryDirectory(prefix="xdl-baseline-") as tmp:
         work = Path(tmp)
-        command = project(work, binaries["interpreter"], spec)
+        command = project(work, binaries["interpreter"], spec, source_root=source_root)
         fault, stats = None, {}
         if name:
             file, src, replacement, fault = spec.FAULTS[name]

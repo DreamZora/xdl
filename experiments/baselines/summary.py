@@ -1,4 +1,4 @@
-"""Recheck archived baselines against the live sources, oracles and measurements."""
+"""Recheck archived baselines against their original sources, oracles and measurements."""
 import argparse
 from hashlib import sha256
 from importlib import import_module
@@ -7,6 +7,7 @@ from math import ceil
 from pathlib import Path
 from statistics import median
 
+from ..example_history import ROOT as HISTORY
 from .measure import ORDER, affected
 from .runner import ROOT, FORMATS, interface, vectors_text
 
@@ -27,7 +28,7 @@ def verify(name, report, cost):
     case = interface(spec, rows)
     design = report["design"]
     mapping = design["mapping"]
-    sources = {Path(p).name: (ROOT / p).read_bytes() for p in spec.SOURCES}
+    sources = {Path(p).name: (HISTORY / p).read_bytes() for p in spec.SOURCES}
     require(report["top"] == cost["top"] == case.name and report["paths"] == 10, "top")
     require(report["samples"] == cost["samples"] == len(rows)
             and report["seed"] == cost["seed"] == spec.SEED

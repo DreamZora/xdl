@@ -20,7 +20,7 @@ from ..stage7d.edits import finish, launch
 from ..stage7d.interactive import percentiles
 from ..stage7d.long_session import CACHE, apply, encode
 from ..stage7d.measure import digest, version
-from .runner import project
+from .runner import ROOT, project
 
 ORDER = ("sv", "v", "rtlil", "gates", "sim")
 
@@ -180,12 +180,12 @@ def cli_cost(work, command, mapping, rows, rounds):
                 vectors_sha256=digest(inputs), batch_size=64)
 
 
-def measure(binary, spec, rounds, cold_rounds):
+def measure(binary, spec, rounds, cold_rounds, *, source_root=ROOT):
     identity = digest(binary)
     rows, _ = spec.suite()
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        command = project(work, binary, spec)
+        command = project(work, binary, spec, source_root=source_root)
         files = {p.name: p.read_text() for p in work.glob("*.xdl")}
         mapping = emit(work, command, "netmap")
         counts = inventory(emit(work, command, "ir"), mapping, files, spec.GRAPH)
@@ -207,6 +207,8 @@ def measure(binary, spec, rounds, cold_rounds):
 
 
 def main():
+    from ..example_history import ROOT as HISTORY
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("case", choices=("fir", "cordic", "fixed", "rle"))
     parser.add_argument("--compiler", required=True, type=Path)
@@ -217,7 +219,8 @@ def main():
     binary = args.compiler.resolve(strict=True)
     if min(args.rounds, args.cold_rounds) < 1 or (args.json and args.json.resolve() == binary):
         parser.error("choose positive round counts and a separate report path")
-    report = measure(binary, import_module("." + args.case, __package__), args.rounds, args.cold_rounds)
+    spec = import_module("." + args.case, __package__)
+    report = measure(binary, spec, args.rounds, args.cold_rounds, source_root=HISTORY)
     print(report["top"], report["counts"], "fault", report["fault"], "prefix", report["prefix"])
     for key, pair in report["times_ns"].items():
         print(key, "cold/warm p50,p95 ns", *(percentiles(values) for values in pair.values()))

@@ -6,6 +6,7 @@ from importlib import import_module
 import json
 from pathlib import Path
 
+from ..example_history import ROOT as HISTORY
 from ..stage7d.measure import digest, version
 from .runner import execute, interface
 
@@ -38,7 +39,7 @@ def main():
                   samples=len(rows), details=details, paths=paths, faults={})
     tasks = [None, *spec.FAULTS]
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        runs = pool.map(partial(execute, spec, case, binaries, args.quick), tasks)
+        runs = pool.map(partial(execute, spec, case, binaries, args.quick, source_root=HISTORY), tasks)
         for name, item in zip(tasks, runs, strict=True):
             if name is None:
                 report["design"] = item

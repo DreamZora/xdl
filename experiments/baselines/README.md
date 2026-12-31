@@ -1,6 +1,6 @@
 # DSP 与变长输出回归
 
-从仓库根运行。Python 3.10+ 单测和[归档复核](summary.py)不需要 EDA 工具。`summary` 根据源码重新计算向量和统计值，检查首差、重建范围、四种产物摘要和轮数。它只校验已存报告。重新执行硬件请用下面的完整命令。
+从仓库根运行。回放、计时和[归档复核](summary.py)从 [Git 修订 `612db20c`](../example_history.py) 读取当时的工程，保留注错位置和网表结构。Python 单测和 `summary` 不需要 EDA 工具。`summary` 重新计算向量和统计值，检查首差、重建范围、四种产物摘要和轮数。重新执行硬件请用下面的完整命令。
 
 ```sh
 python3 -m unittest discover -s experiments/baselines -t .
