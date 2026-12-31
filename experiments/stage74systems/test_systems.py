@@ -6,7 +6,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from . import build, LENGTHS, PREFIX
+from . import _archive, build, LENGTHS, PREFIX
 from .__main__ import validate
 
 
@@ -28,6 +28,11 @@ class Workloads(unittest.TestCase):
             for row in project["rows"]:
                 self.assertEqual(row.keys(), {"inputs", "expect"})
                 self.assertEqual(row["expect"].keys(), project["rows"][0]["expect"].keys())
+
+    def test_ram_uses_original_package(self):
+        # 1.1.1 kept the same stimulus, so replaying the vectors alone cannot detect drift.
+        self.assertEqual(_archive("stage60ram")["files"]["package.toml"],
+                         "6bdd1a66ed7e24dfdb9262be18568b7e96259a61712e9b7347e0321330d45401")
 
     def test_prefix_exercises_real_work(self):
         r6c, n4b, r8, ram = [self.cases[k]["rows"] for k in ("r6c", "n4b", "r8", "ram")]

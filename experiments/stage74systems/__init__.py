@@ -1,9 +1,9 @@
 """Source and oracle inputs shared by both builds in stage 74. No compiler runs here."""
 from itertools import islice
-import json
 from pathlib import Path
 from tempfile import mkdtemp
 
+from ..evidence import read_json
 from ..n4b import board as conv, generate as n4b
 from ..r6c import generate as r6c, system as dma
 from ..r8 import generate as r8, system as mcu
@@ -13,13 +13,13 @@ from ..stage7d.measure import digest
 from ..stage39b.shared import prepare
 from ..stage60ram import cycles
 
-ROOT = Path(__file__).resolve().parents[1]
+ARCHIVE_REVISION = "e0ba2fd079c59acfd4f9f1e84762478dbb7d99d1fbbd714d07f71ca076f5caa6"
 LENGTHS = dict(r6c=3031, n4b=8153, r8=24001, ram=9546)
 PREFIX = 2048
 
 
 def _archive(name):
-    return json.loads((ROOT / name / "results.json").read_bytes())
+    return read_json(ARCHIVE_REVISION, f"experiments/{name}/results.json")
 
 
 def _board(folder):
