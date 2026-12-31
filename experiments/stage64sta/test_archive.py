@@ -5,11 +5,16 @@ import json
 from pathlib import Path
 import unittest
 
+from experiments.evidence import read_json
 from experiments.stage57sta.reference import CORNERS, FAST, SLOW, digest, fingerprint
 from extensions.ihp.sg13g2.engine.timing.sg13g2 import LIBRARIES
 from xdl_tools.extensions import resolve
 from .__main__ import DESIGN, HERE, PKG, STATUS
 from .endpoints import expected, verify
+
+
+# The unbuffered comparison preceded the stage 61 package refresh.
+BUFFERED_ARCHIVE = "1daa1f71aa8e83ed58738d73d22330a36198086454151e4393d29c3fd3dc6e3d"
 
 
 class Archive(unittest.TestCase):
@@ -52,7 +57,7 @@ class Archive(unittest.TestCase):
                 verify(other)
 
     def test_delta_from_unbuffered_meter(self):
-        prior = json.loads((HERE.parent/"stage61/results.json").read_bytes())["resources"]
+        prior = read_json(BUFFERED_ARCHIVE, "experiments/stage61/results.json")["resources"]
 
         def name(pin):
             if "/" not in pin:
