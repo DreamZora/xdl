@@ -5,7 +5,7 @@
     "clock": "sense_clk", "reset": "sense_rst",
     "output_clock": "clk", "output_reset": "rst",
     "steps": [
-      {"name": "select_group", "component": "trial.packet.group_arbiter",
+      {"name": "select_group", "component": "std.stream.group_arbiter",
        "lanes": 2, "max_state": 3},
       {"name": "response", "component": "io.handoff.mailbox",
        "width_param": "W", "crossing": true, "max_state": 25}

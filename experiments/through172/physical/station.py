@@ -17,8 +17,7 @@ def build(work, compiler, key):
 
     cfg, mode = key.split('_')
     original = mode == 'original'
-    roots = ['--library-root', ROOT/'experiments/stage167/lib',
-             '--library-root', ROOT/'experiments/stage168/lib']
+    roots = ['--library-root', ROOT/'experiments/stage167/lib', '--library-root', ROOT/'stdlib']
     path = HERE/'hand/replies.xdl'
     if mode in ('fixed', 'param'):
         path = work/'replies.xdl'

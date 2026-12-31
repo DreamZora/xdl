@@ -16,8 +16,7 @@ from ..rejections import audit
 
 ROOT = HERE.parents[2]
 APP = HERE.relative_to(ROOT)
-LIBS = ["--library-root", "../../../stdlib", "--library-root", "../../stage168/lib",
-        "--library-root", "../../stage167/lib"]
+LIBS = ["--library-root", "../../../stdlib", "--library-root", "../../stage167/lib"]
 
 
 def prepare(exe, work):
@@ -28,7 +27,7 @@ def prepare(exe, work):
         for source in HERE.glob(pattern):
             if source.name != "results.json":
                 copyfile(source, app/source.name)
-    for path in ("stdlib/std", "experiments/stage167/lib", "experiments/stage168/lib", APP/"hand"):
+    for path in ("stdlib/std", "experiments/stage167/lib", APP/"hand"):
         copytree(ROOT/path, root/path)
     (app/"generated").mkdir()
     box = sandbox(exe, root)

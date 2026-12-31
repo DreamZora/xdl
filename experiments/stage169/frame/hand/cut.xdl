@@ -1,4 +1,3 @@
-import trial.packet
 import std.stream
 
 module frame_path(
@@ -10,7 +9,7 @@ module frame_path(
     interface Link { out data: uint[9], out valid: bit, in ready: bit }
     domain tx = rising(clk) reset sync high(rst)
     sync tx {
-        inst pick = packet.group_arbiter[T = uint[8], N = 2](
+        inst pick = stream.group_arbiter[T = uint[8], N = 2](
             clk = clk, rst = rst, last = last, dst.ready = spill.src.ready)
         inst spill = stream.cut[T = uint[9], MODE = 2](
             clk = clk, rst = rst, src.data = cat(pick.final_item, pick.dst.data),

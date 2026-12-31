@@ -10,7 +10,7 @@
     "steps": [
       {
         "name": "pick",
-        "component": "trial.packet.group_arbiter",
+        "component": "std.stream.group_arbiter",
         "lanes": 2,
         "max_state": 4
       },

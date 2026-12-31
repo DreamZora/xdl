@@ -31,7 +31,7 @@ def build(work, compiler, key):
     d = ROOT/'experiments/stage169/frame'
     project = 'baseline.toml' if mode == 'hand' else 'xdl.toml'
     if mode == 'generated':
-        roots = [ROOT/'stdlib', ROOT/'experiments/stage167/lib', ROOT/'experiments/stage168/lib']
+        roots = [ROOT/'stdlib', ROOT/'experiments/stage167/lib']
         flags = [arg for root in roots for arg in ('--library-root', root)]
         source = run(work, compiler, 'wiring', 'emit', d/(path+'.json'), 'chain', *flags)
         require(source == (d/'generated'/(path+'.xdl')).read_text(), ('stale chain', path))

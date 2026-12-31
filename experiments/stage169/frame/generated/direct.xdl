@@ -1,4 +1,4 @@
-import trial.packet as lib_0
+import std.stream as lib_0
 
 module frame_path(
     in clk: clock, in rst: reset,
@@ -10,7 +10,7 @@ module frame_path(
     interface Link { out data: uint[9], out valid: bit, in ready: bit }
     domain tx = rising(clk) reset sync high(rst)
     sync tx {
-        // #/chain/steps/0: trial.packet.group_arbiter
+        // #/chain/steps/0: std.stream.group_arbiter
         inst pick = lib_0.group_arbiter[T = uint[8], N = 2](
             clk = clk,
             rst = rst,

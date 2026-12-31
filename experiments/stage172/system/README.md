@@ -11,14 +11,14 @@
 
 ## 生成并交付
 
-从仓库根运行。试用根只给这个工程。选择 [回程链](replies.json) 后应查到 3 位分组仲裁状态和 25 位邮箱状态。
+从仓库根运行。回程从标准根使用 [stream.group_arbiter](../../../stdlib/std/stream/group_arbiter.xdl)，从显式工程库使用 [io.handoff.mailbox](../../stage167/lib/io/mailbox.xdl)。选择 [回程链](replies.json) 后应查到 3 位分组仲裁状态和 25 位邮箱状态。
 
 ```sh
 set -eu
 x=target/release/xdl
 d=experiments/stage172/system
 out=$(mktemp -d)
-set -- --library-root experiments/stage167/lib --library-root experiments/stage168/lib
+set -- --library-root experiments/stage167/lib --library-root stdlib
 "$x" wiring plan "$d/replies.json" "$@"
 "$x" wiring emit "$d/replies.json" chain "$@" > "$out/replies.xdl"
 "$x" wiring check "$d/replies.json" "$out/replies.xdl" "$@"

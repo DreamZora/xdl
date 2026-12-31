@@ -1,4 +1,4 @@
-import trial.packet as lib_0
+import std.stream as lib_0
 import io.handoff as lib_1
 
 module frame_path(
@@ -12,7 +12,7 @@ module frame_path(
     domain tx = rising(clk) reset sync high(rst)
     domain rx = rising(aux) reset sync high(arst)
     sync tx {
-        // #/chain/steps/0: trial.packet.group_arbiter
+        // #/chain/steps/0: std.stream.group_arbiter
         inst pick = lib_0.group_arbiter[T = uint[8], N = 2](
             clk = clk,
             rst = rst,

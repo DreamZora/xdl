@@ -2,7 +2,7 @@
   "chain": {
     "checked": 17,
     "state_bits": {
-      "trial.packet.group_arbiter": 3,
+      "std.stream.group_arbiter": 3,
       "io.handoff.mailbox": 25
     }
   },
@@ -620,33 +620,33 @@
       "state_bits": 101,
       "v": {
         "flops": 93,
-        "combinational": 159,
-        "depth": 12
+        "combinational": 149,
+        "depth": 9
       },
       "sv": {
         "flops": 93,
-        "combinational": 159,
-        "depth": 12
+        "combinational": 149,
+        "depth": 9
       },
       "rtlil": {
         "flops": 93,
-        "combinational": 159,
-        "depth": 12
+        "combinational": 149,
+        "depth": 9
       },
       "gates": {
         "flops": 93,
-        "combinational": 161,
-        "depth": 12
+        "combinational": 151,
+        "depth": 9
       },
       "fixed": {
         "flops": 110,
-        "combinational": 201,
-        "depth": 12
+        "combinational": 191,
+        "depth": 11
       },
       "parametric": {
         "flops": 110,
-        "combinational": 201,
-        "depth": 12
+        "combinational": 191,
+        "depth": 11
       }
     },
     "blue-original": {
@@ -752,33 +752,33 @@
       "state_bits": 101,
       "v": {
         "flops": 93,
-        "combinational": 160,
-        "depth": 12
+        "combinational": 150,
+        "depth": 9
       },
       "sv": {
         "flops": 93,
-        "combinational": 160,
-        "depth": 12
+        "combinational": 150,
+        "depth": 9
       },
       "rtlil": {
         "flops": 93,
-        "combinational": 160,
-        "depth": 12
+        "combinational": 150,
+        "depth": 9
       },
       "gates": {
         "flops": 93,
-        "combinational": 162,
-        "depth": 12
+        "combinational": 152,
+        "depth": 9
       },
       "fixed": {
         "flops": 110,
-        "combinational": 170,
-        "depth": 12
+        "combinational": 160,
+        "depth": 9
       },
       "parametric": {
         "flops": 110,
-        "combinational": 170,
-        "depth": 12
+        "combinational": 160,
+        "depth": 9
       }
     }
   },

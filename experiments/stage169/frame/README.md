@@ -4,14 +4,14 @@
 
 ## 选择与验证
 
-从仓库根执行。三份库根分别提供普通标准组件、[换钟邮箱](../../stage167/lib/io/mailbox.xdl)和[分组仲裁](../../stage168/lib/trial/group_arbiter.xdl)。两项试用组件不从默认库取。
+从仓库根执行。同钟三档只用标准根的 [stream.group_arbiter](../../../stdlib/std/stream/group_arbiter.xdl)、切断级和流水。换钟档另用 [io.handoff.mailbox](../../stage167/lib/io/mailbox.xdl)，在手写和生成清单中均显式传入第 167 阶段的工程库。
 
 ```sh
 set -eu
 x=target/release/xdl
 d=experiments/stage169/frame
 out=$(mktemp -d)
-set -- --library-root stdlib --library-root experiments/stage167/lib --library-root experiments/stage168/lib
+set -- --library-root stdlib
 "$x" wiring plan "$d/cut.json" "$@"
 "$x" wiring emit "$d/cut.json" chain "$@" > "$out/frame_path.xdl"
 "$x" wiring check "$d/cut.json" "$out/frame_path.xdl" "$@"
@@ -24,10 +24,10 @@ set -- --library-root stdlib --library-root experiments/stage167/lib --library-r
 
 | 结构 | 满载首延迟 / 容量 | 每项间隔 | SV 综合触发器 / 组合单元 / 最长逻辑级数 |
 | --- | ---: | ---: | ---: |
-| [直通](direct.json) | 0 / 0 | 1 | 19 / 99 / 19 |
-| [切反压 + 两级流水](cut.json) | 2 / 3 | 1 | 49 / 154 / 12 |
-| [先给每一路切反压，再仲裁](lanes.json) | 0 / 2 | 1 | 39 / 149 / 20 |
-| [单槽换钟](cross.json) | 4 / 1 | 7 | 44 / 121 / 12 |
+| [直通](direct.json) | 0 / 0 | 1 | 19 / 91 / 17 |
+| [切反压 + 两级流水](cut.json) | 2 / 3 | 1 | 49 / 146 / 12 |
+| [先给每一路切反压，再仲裁](lanes.json) | 0 / 2 | 1 | 39 / 141 / 18 |
+| [单槽换钟](cross.json) | 4 / 1 | 7 | 44 / 113 / 12 |
 
 - 前三档共用[调用方](capture.xdl)。`lanes` 可在同一沿收两个来源的样本，`grant` 指示的是缓冲之后的当前选择，不代表两个上游的接收。换到[双域调用方](capture_cross.xdl)时，接收器改用 `aux` 和 `arst`，复位须覆盖两域的有效沿。表中换钟延迟和间隔仅指同频同相；另验 2:3 和 3:2 的事件日历。
 - [工程清单](xdl.toml)明确选择已生成的普通 XDL。修改配置后，先在临时目录生成和验证，再替换对应的 `generated/` 文件。以[手写清单](baseline.toml)跑同一命令可对照相同的行为与成本。`hand/lanes.xdl` 采用循环实例，内部路径名不同，逐脚行为对照不要求实例名也相同。
@@ -42,5 +42,6 @@ set -- --library-root stdlib --library-root experiments/stage167/lib --library-r
 宿主复验用 Python 3.10+、Linux bubblewrap、Icarus 12 和 Yosys 0.52。隔离区只提供单个程序、显式硬件输入和库。复测同时比较交付源码和重新生成的结果，逐档对照两种 RTL 和两级 RTLIL 的综合前后行为及成本。`--jit` 传入带静态 ORC 的同修订程序，`--simulation-only` 可跳过外部硬件回放。
 
 ```sh
-python3 -B -m experiments.stage169.frame "$x" --jit "$jit"
+python3 -B -m experiments.stage169.frame "$x" --jit "$jit" > "$out/frame.json"
+cmp "$out/frame.json" experiments/stage169/frame/results.json
 ```

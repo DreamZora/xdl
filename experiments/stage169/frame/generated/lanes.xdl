@@ -1,5 +1,4 @@
 import std.stream as lib_0
-import trial.packet as lib_1
 
 module frame_path(
     in clk: clock, in rst: reset,
@@ -28,8 +27,8 @@ module frame_path(
             dst.ready = bit_at(pick.src.ready, 1)
         )
         let lane_words = Lanes(cat(slice(spill_1.dst.data, 7, 0), slice(spill_0.dst.data, 7, 0)))
-        // #/chain/steps/1: trial.packet.group_arbiter
-        inst pick = lib_1.group_arbiter[T = uint[8], N = 2](
+        // #/chain/steps/1: std.stream.group_arbiter
+        inst pick = lib_0.group_arbiter[T = uint[8], N = 2](
             clk = clk,
             rst = rst,
             last = cat(bit_at(spill_1.dst.data, 8), bit_at(spill_0.dst.data, 8)),

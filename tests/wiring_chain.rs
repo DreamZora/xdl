@@ -33,11 +33,7 @@ impl Trial {
         } else if action == "emit" {
             cmd.arg("chain");
         }
-        for root in [
-            "stdlib",
-            "experiments/stage167/lib",
-            "experiments/stage168/lib",
-        ] {
+        for root in ["stdlib", "experiments/stage167/lib"] {
             cmd.args(["--library-root", root]);
         }
         let output = cmd.output().unwrap();

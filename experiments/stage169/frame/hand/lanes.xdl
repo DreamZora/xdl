@@ -1,4 +1,3 @@
-import trial.packet
 import std.stream
 
 module frame_path(
@@ -17,7 +16,7 @@ module frame_path(
             let held[i] = slice(slot[i].dst.data, 7, 0)
             let tail[i] = bit_at(slot[i].dst.data, 8)
         }
-        inst pick = packet.group_arbiter[T = uint[8], N = 2](
+        inst pick = stream.group_arbiter[T = uint[8], N = 2](
             clk = clk, rst = rst, last = cat(tail[1], tail[0]), dst.ready = dst.ready,
             src.valid = cat(slot[1].dst.valid, slot[0].dst.valid),
             src.data = array_collect(Lanes, held))

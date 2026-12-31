@@ -16,7 +16,7 @@ from .oracle import POLICY, suite
 from .receiver.check import check as receiver, export
 from .vectors import HERE, audit, jsonl
 
-LIBS = ["--library-root", "cdc", "--library-root", "packet"]
+LIBS = ["--library-root", "cdc", "--library-root", "stdlib"]
 STATES = {"original": 84, "swapped": 100, "repaired": 100, "chain": 101}
 
 
@@ -28,8 +28,8 @@ def prepare(work, exe):
         copyfile(HERE / name, work / name)
     for name in ("digest.xdl", "tb.sv"):
         copyfile(HERE / "receiver" / name, work / name)
-    for stage, dest in (("stage167", "cdc"), ("stage168", "packet")):
-        copytree(HERE.parents[1] / stage / "lib", work / dest)
+    copytree(HERE.parents[1] / "stage167/lib", work / "cdc")
+    copytree(HERE.parents[2] / "stdlib/std", work / "stdlib/std")
     cmd = [*isolate(exe, work), "/xdl"]
     wire = [*cmd, "wiring"]
     plan, = json.loads(call(work, *wire, "plan", "replies.json", *LIBS))["candidates"]
@@ -38,7 +38,7 @@ def prepare(work, exe):
     actual = json.loads(call(work, *wire, "check", "replies.json", "replies.xdl", *LIBS))
     require(set(plan["contract"]["checks"]) == set(actual["checked"]), actual)
     steps = {s["component"]: s["state_bits"] for s in actual["chain"]["steps"]}
-    require(steps == {"trial.packet.group_arbiter": 3, "io.handoff.mailbox": 25}, steps)
+    require(steps == {"std.stream.group_arbiter": 3, "io.handoff.mailbox": 25}, steps)
     return cmd, dict(checked=len(actual["checked"]), state_bits=steps)
 
 

@@ -1,4 +1,4 @@
-import trial.packet
+import std.stream
 
 module frame_path(
     in clk: clock, in rst: reset, sink src: Ports @tx, in last: uint[2] @tx,
@@ -9,7 +9,7 @@ module frame_path(
     interface Link { out data: uint[9], out valid: bit, in ready: bit }
     domain tx = rising(clk) reset sync high(rst)
     sync tx {
-        inst pick = packet.group_arbiter[T = uint[8], N = 2](
+        inst pick = stream.group_arbiter[T = uint[8], N = 2](
             clk = clk, rst = rst, last = last, dst.ready = dst.ready)
         connect src -> pick.src
         drive grant = pick.grant

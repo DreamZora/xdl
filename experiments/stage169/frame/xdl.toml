@@ -1,7 +1,7 @@
 version = 1
 top = "capture"
 source = "capture.xdl"
-library_roots = ["../../../stdlib", "../../stage167/lib", "../../stage168/lib"]
+library_roots = ["../../../stdlib", "../../stage167/lib"]
 libs = ["receiver.xdl", "generated/direct.xdl"]
 tests = { frames = "direct.jsonl" }
 

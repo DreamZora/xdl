@@ -571,88 +571,88 @@
     "direct": {
       "sv": {
         "flops": 19,
-        "combinational": 99,
-        "depth": 19
+        "combinational": 91,
+        "depth": 17
       },
       "v": {
         "flops": 19,
-        "combinational": 99,
-        "depth": 19
+        "combinational": 91,
+        "depth": 17
       },
       "rtlil": {
         "flops": 19,
-        "combinational": 99,
-        "depth": 19
+        "combinational": 91,
+        "depth": 17
       },
       "gates": {
         "flops": 19,
-        "combinational": 81,
-        "depth": 18
+        "combinational": 73,
+        "depth": 16
       }
     },
     "cut": {
       "sv": {
         "flops": 49,
-        "combinational": 154,
+        "combinational": 146,
         "depth": 12
       },
       "v": {
         "flops": 49,
-        "combinational": 154,
+        "combinational": 146,
         "depth": 12
       },
       "rtlil": {
         "flops": 49,
-        "combinational": 154,
+        "combinational": 146,
         "depth": 12
       },
       "gates": {
         "flops": 49,
-        "combinational": 136,
+        "combinational": 128,
         "depth": 11
       }
     },
     "lanes": {
       "sv": {
         "flops": 39,
-        "combinational": 149,
-        "depth": 20
+        "combinational": 141,
+        "depth": 18
       },
       "v": {
         "flops": 39,
-        "combinational": 149,
-        "depth": 20
+        "combinational": 141,
+        "depth": 18
       },
       "rtlil": {
         "flops": 39,
-        "combinational": 149,
-        "depth": 20
+        "combinational": 141,
+        "depth": 18
       },
       "gates": {
         "flops": 39,
-        "combinational": 131,
-        "depth": 19
+        "combinational": 123,
+        "depth": 17
       }
     },
     "cross": {
       "sv": {
         "flops": 44,
-        "combinational": 121,
+        "combinational": 113,
         "depth": 12
       },
       "v": {
         "flops": 44,
-        "combinational": 121,
+        "combinational": 113,
         "depth": 12
       },
       "rtlil": {
         "flops": 44,
-        "combinational": 121,
+        "combinational": 113,
         "depth": 12
       },
       "gates": {
         "flops": 44,
-        "combinational": 103,
+        "combinational": 95,
         "depth": 11
       }
     }
