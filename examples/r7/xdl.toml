@@ -1,0 +1,7 @@
+version = 1
+top = "WordCache"
+source = "WordCache.xdl"
+libs = ["CacheLine.xdl"]
+
+[tests]
+write_allocate = "short.jsonl"

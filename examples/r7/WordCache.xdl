@@ -9,41 +9,35 @@ module WordCache(
     out m_addr: uint[32], out m_write_en: bit, out m_req_data: uint[32],
     in m_rsp_valid: bit, out m_rsp_ready: bit, in m_rsp_error: bit, in m_rsp_data: uint[32]
 ) {
-    const IDLE = 0
-    const SEND = 1
-    const WAIT = 2
-    const REPLY = 3
-    const PASS = 0
-    const FILL = 1
-    const EVICT = 2
-    const CLEAN = 3
+    enum Phase { Idle, Send, Wait, Reply }
+    enum Mode { Pass, Fill, Evict, Clean }
+    struct Request {
+        addr: uint[32], data: uint[32], writing: bit, code: bit, invalidate: bit
+    }
+    array Prefix[3]: uint[32]
+    array Line[4]: uint[32]
 
     sync rising(clk) reset high(rst) {
-        reg phase: uint[3] = 0
-        reg mode: uint[2] = 0
-        reg address: uint[32] = 0
-        reg payload: uint[32] = 0
-        reg writing: bit = 0
-        reg code: bit = 0
-        reg drop_pending: bit = 0
+        reg phase: Phase = Phase.Idle
+        reg mode: Mode = Mode.Pass
+        reg pending: Request = Request.zero
         reg beat: uint[2] = 0
-        reg temp0: uint[32] = 0
-        reg temp1: uint[32] = 0
-        reg temp2: uint[32] = 0
+        reg saved: Prefix = Prefix.zero
         reg reply: uint[32] = 0
         reg failed: bit = 0
 
-        let idle = phase == IDLE
+        let idle = phase == Phase.Idle
         let take = idle & req_valid
-        let offering = phase == SEND
-        let awaiting = phase == WAIT
+        let offering = phase == Phase.Send
+        let awaiting = phase == Phase.Wait
+        let reporting = phase == Phase.Reply
         let accepted = awaiting & m_rsp_valid
         let last = beat == 3
-        let active_addr = idle ? addr : address
+        let active_addr = idle ? addr : pending.addr
         let base = slice(active_addr, 31, 4)
         let index = slice(active_addr, 3, 2)
         let bank = bit_at(active_addr, 4) ^ bit_at(active_addr, 6)
-        let fill = accepted & !m_rsp_error & (mode == FILL)
+        let fill = accepted & !m_rsp_error & (mode == Mode.Fill)
         let publish = fill & last
         let rom = slice(addr, 31, 10) == 2097152
         // The last data line is the uncached scratch/signature area.
@@ -51,33 +45,47 @@ module WordCache(
         let shared = (!(page < 4) & (page < 20)) | (!(page < 32) & (page < 48))
         let ram_area = (slice(addr, 31, 10) == 2097168) & (page != 63)
         let cached = fetch ? (i_on & rom & !write_en) : (d_on & ram_area & (cache_dma | !shared))
-        let writeback = (mode == EVICT) | (mode == CLEAN)
-        let victim_bank = (mode == CLEAN) ? !d0.dirty : bank
+        let writeback = (mode == Mode.Evict) | (mode == Mode.Clean)
+        let victim_bank = (mode == Mode.Clean) ? !d0.dirty : bank
         let write_done = accepted & !m_rsp_error & writeback & last
-        let complete = accepted & (m_rsp_error | (mode == PASS) | publish)
-        let drop = complete & drop_pending & !m_rsp_error
-        let new_value = idle ? req_data : payload
+        let complete = accepted & (m_rsp_error | (mode == Mode.Pass) | publish)
+        let drop = complete & pending.invalidate & !m_rsp_error
+        let new_value = idle ? req_data : pending.data
         let data_index = (!idle & writeback) ? beat : index
 
+        // Remember the request until the host accepts the response.
+        let request = Request(addr = addr, data = req_data, writing = write_en,
+                              code = fetch, invalidate = invalidate & !cached)
+        next pending = take ? request : pending
+
+        // Only the final successful response publishes a line. It supplies
+        // word 3 directly; words 0 to 2 are held across memory stalls.
+        let filled = array_of(Line, saved[0], saved[1], saved[2], m_rsp_data)
+        let fill_i = publish & pending.code
+        let fill_d = publish & !pending.code
         let found = fetch ? (bank ? i1.match : i0.match) : (bank ? d1.match : d0.match)
         let hit = cached & found
-        let replace = (take & hit & write_en) | (publish & writing)
+        let replace = (take & hit & write_en) | (publish & pending.writing)
         inst i0 = CacheLine(clk = clk, rst = rst, base = base, index = index,
-                            install = publish & code & !bank, a = temp0, b = temp1, c = temp2, d = m_rsp_data,
+                            install = fill_i & !bank,
+                            a = filled[0], b = filled[1], c = filled[2], d = filled[3],
                             store = 0, value = 0, clean = 0, invalidate = 0)
         inst i1 = CacheLine(clk = clk, rst = rst, base = base, index = index,
-                            install = publish & code & bank, a = temp0, b = temp1, c = temp2, d = m_rsp_data,
+                            install = fill_i & bank,
+                            a = filled[0], b = filled[1], c = filled[2], d = filled[3],
                             store = 0, value = 0, clean = 0, invalidate = 0)
         inst d0 = CacheLine(clk = clk, rst = rst, base = base, index = data_index,
-                            install = publish & !code & !bank, a = temp0, b = temp1, c = temp2, d = m_rsp_data,
+                            install = fill_d & !bank,
+                            a = filled[0], b = filled[1], c = filled[2], d = filled[3],
                             store = replace & !bank, value = new_value,
                             clean = write_done & !victim_bank, invalidate = drop)
         inst d1 = CacheLine(clk = clk, rst = rst, base = base, index = data_index,
-                            install = publish & !code & bank, a = temp0, b = temp1, c = temp2, d = m_rsp_data,
+                            install = fill_d & bank,
+                            a = filled[0], b = filled[1], c = filled[2], d = filled[3],
                             store = replace & bank, value = new_value,
                             clean = write_done & victim_bank, invalidate = drop)
         let selected = fetch ? (bank ? i1.data : i0.data) : (bank ? d1.data : d0.data)
-        let loaded = index == 0 ? temp0 : index == 1 ? temp1 : index == 2 ? temp2 : m_rsp_data
+        let loaded = filled[index]
 
         // Maintenance accompanies a bypass request. Clean both slots before
         // forwarding that request. Invalidation waits for its successful reply.
@@ -86,36 +94,35 @@ module WordCache(
         let more_dirty = !victim_bank & d1.dirty
         let old_base = victim_bank ? d1.victim : d0.victim
         let old_data = victim_bank ? d1.data : d0.data
-        let target = cat(writeback ? old_base : base, cat(beat, beat & 0))
-        let bus_write = writeback | ((mode == PASS) & writing)
+        let aligned: uint[2] = 0
+        let target = cat(writeback ? old_base : base, cat(beat, aligned))
+        let bus_write = writeback | ((mode == Mode.Pass) & pending.writing)
 
-        next phase = take ? (hit ? REPLY : SEND) :
-                     (offering & m_req_ready) ? WAIT :
-                     accepted ? (complete ? REPLY : SEND) :
-                     ((phase == REPLY) & rsp_ready) ? IDLE : phase
-        next mode = take ? (cached ? (needs_evict ? EVICT : FILL) : (needs_clean ? CLEAN : PASS)) :
-                    write_done ? ((mode == EVICT) ? FILL : more_dirty ? CLEAN : PASS) : mode
-        next drop_pending = take ? (invalidate & !cached) : drop_pending
-        next address = take ? addr : address
-        next payload = take ? req_data : payload
-        next writing = take ? write_en : writing
-        next code = take ? fetch : code
+        next phase = take ? (hit ? Phase.Reply : Phase.Send) :
+                     (offering & m_req_ready) ? Phase.Wait :
+                     accepted ? (complete ? Phase.Reply : Phase.Send) :
+                     (reporting & rsp_ready) ? Phase.Idle : phase
+        let on_miss = needs_evict ? Mode.Evict : Mode.Fill
+        let on_bypass = needs_clean ? Mode.Clean : Mode.Pass
+        let after_write = (mode == Mode.Evict) ? Mode.Fill : more_dirty ? Mode.Clean : Mode.Pass
+        next mode = take ? (cached ? on_miss : on_bypass) : write_done ? after_write : mode
         next beat = take ? 0 : (accepted & !complete) ? beat +% 1 : beat
-        next temp0 = (fill & (beat == 0)) ? m_rsp_data : temp0
-        next temp1 = (fill & (beat == 1)) ? m_rsp_data : temp1
-        next temp2 = (fill & (beat == 2)) ? m_rsp_data : temp2
+        for i in 3 {
+            let capture[i] = (fill & (beat == i)) ? m_rsp_data : saved[i]
+        }
+        next saved = array_collect(Prefix, capture)
         next reply = (take & hit) ? selected : complete ? (publish ? loaded : m_rsp_data) : reply
         next failed = take ? 0 : complete ? m_rsp_error : failed
 
         drive req_ready = idle
-        drive rsp_valid = phase == REPLY
-        drive rsp_error = (phase == REPLY) & failed
-        drive rsp_data = ((phase == REPLY) & !failed & !writing) ? reply : 0
+        drive rsp_valid = reporting
+        drive rsp_error = reporting & failed
+        drive rsp_data = (reporting & !failed & !pending.writing) ? reply : 0
         drive m_req_valid = offering
-        drive m_addr = offering ? ((mode == PASS) ? address : target) : 0
-        drive m_fetch = offering & code
+        drive m_addr = offering ? ((mode == Mode.Pass) ? pending.addr : target) : 0
+        drive m_fetch = offering & pending.code
         drive m_write_en = offering & bus_write
-        drive m_req_data = (offering & bus_write) ? (writeback ? old_data : payload) : 0
+        drive m_req_data = (offering & bus_write) ? (writeback ? old_data : pending.data) : 0
         drive m_rsp_ready = awaiting
     }
 }

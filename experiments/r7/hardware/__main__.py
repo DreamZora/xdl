@@ -19,11 +19,11 @@ from ...stage7d.measure import digest, version
 from ..__main__ import suite
 
 FAULTS = {
-    "fetch": ("WordCache.xdl", "drive m_fetch = offering & code", "drive m_fetch = 0",
+    "fetch": ("WordCache.xdl", "drive m_fetch = offering & pending.code", "drive m_fetch = 0",
               (2, "after", "m_fetch", 1, 0)),
-    "error": ("WordCache.xdl", "drive rsp_error = (phase == REPLY) & failed", "drive rsp_error = 0",
+    "error": ("WordCache.xdl", "drive rsp_error = reporting & failed", "drive rsp_error = 0",
               (72, "after", "rsp_error", 1, 0)),
-    "writeback": ("WordCache.xdl", "writeback ? old_data : payload", "writeback ? 0 : payload",
+    "writeback": ("WordCache.xdl", "writeback ? old_data : pending.data", "writeback ? 0 : pending.data",
                   (235, "after", "m_req_data", 123, 0)),
 }
 
@@ -32,12 +32,12 @@ def payload(top):
     flops = {q for c in top["cells"].values() if "DFF" in c["type"] for q in c["connections"]["Q"]}
     seen = set()
     for unit in ("i0", "i1", "d0", "d1"):
-        for slot in range(4):
-            name = f"{unit}.word{slot}"
-            bits = set(top["netnames"][name]["bits"])
-            if len(bits) != 32 or bits & seen or not bits <= flops:
-                raise ValueError(f"{name}: missing or shared payload flops")
-            seen.update(bits)
+        name = f"{unit}.words"
+        line = top["netnames"][name]["bits"]
+        bits = set(line)
+        if len(line) != 128 or len(bits) != 128 or bits & seen or not bits <= flops:
+            raise ValueError(f"{name}: missing or shared payload flops")
+        seen.update(bits)
     return len(seen)
 
 
@@ -77,7 +77,7 @@ def replay(engines):
             outputs[target] = success(invoke(work, command, "--emit", target))
             cost["export"][target] = perf_counter_ns() - start
         mapping = stats["mapping"] = runner.mapping(work, command, r7, outputs)
-        if (mapping["children"], mapping["registers"], mapping["state_bits"]) != (4, 41, 835):
+        if (mapping["children"], mapping["registers"], mapping["state_bits"]) != (4, 23, 834):
             raise ValueError("changed line or raw register inventory")
         for target, design in outputs.items():
             start = perf_counter_ns()

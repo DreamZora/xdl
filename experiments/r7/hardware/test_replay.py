@@ -6,7 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from .__main__ import FAULTS, payload, r7, runner, suite, vectors_text
+from ...example_history import ROOT as HISTORY
+from .__main__ import FAULTS, payload, r7, suite, vectors_text
 from .system import PROFILE, TARGETS, digest, inputs, prepare
 
 
@@ -17,16 +18,15 @@ class Evidence(unittest.TestCase):
     def test_distinct_payload_flops(self):
         top = dict(cells={}, netnames={})
         for i, slot in enumerate(("i0", "i1", "d0", "d1")):
-            for word in range(4):
-                start = 128*i + 32*word
-                bits = list(range(start, start+32))
-                top["netnames"][f"{slot}.word{word}"] = dict(bits=bits)
-                for bit in bits:
-                    top["cells"][bit] = dict(type="$_DFF_P_", connections=dict(Q=[bit]))
+            bits = list(range(128*i, 128*(i+1)))
+            top["netnames"][f"{slot}.words"] = dict(bits=bits)
+            for bit in bits:
+                top["cells"][bit] = dict(type="$_DFF_P_", connections=dict(Q=[bit]))
         self.assertEqual(payload(top), 512)
-        top["netnames"]["d1.word0"]["bits"][7] = 0
-        with self.assertRaisesRegex(ValueError, r"d1.word0"):
-            payload(top)
+        for duplicate in (0, 511):
+            top["netnames"]["d1.words"]["bits"][7] = duplicate
+            with self.assertRaisesRegex(ValueError, r"d1\.words"):
+                payload(top)
 
     def test_cache_archive(self):
         record = json.loads((HERE/"results.json").read_bytes())
@@ -35,7 +35,7 @@ class Evidence(unittest.TestCase):
         self.assertEqual(sum(groups.values()), 631)
         self.assertEqual(record["vectors_sha256"], sha256(vectors_text(case).encode()).hexdigest())
         self.assertEqual(record["mapping"]["sources"],
-                         {Path(p).name: digest(runner.ROOT / p) for p in r7.SOURCES})
+                         {Path(p).name: digest(HISTORY / p) for p in r7.SOURCES})
         self.assertEqual(set(record["hardware"]), set(TARGETS))
         for target, stats in record["hardware"].items():
             self.assertEqual(stats["payload_bits"], 512)
@@ -55,7 +55,7 @@ class Evidence(unittest.TestCase):
         self.assertEqual(set(record["targets"]), set(TARGETS))
         with TemporaryDirectory() as tmp:
             work = Path(tmp)
-            case = prepare(work, "handoff", PROFILE)
+            case = prepare(work, "handoff", PROFILE, source_root=HISTORY)
             for key, value in inputs(work, case).items():
                 self.assertEqual(record["inputs"][key], value)
             # Corrupt a guard word on both sides of one scan edge.
