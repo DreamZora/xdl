@@ -6,15 +6,14 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from experiments.legacy_release import source as v1_source
 from . import products
-from .runner import HERE, prepare
+from .runner import HERE, prepare, source, source_digests
+from ..evidence_output import new_report, save_report
 from ..rtl_map.audit import require
 from ..stage6a.oracle import vectors_text
 from ..stage7d.measure import digest
 from ..stage22.project import refusal
 from ..stage46b.runner import simulate
-from ..syntax.verify_rtl import ROOT
 
 
 def widths():
@@ -46,7 +45,7 @@ def sweep(exe, jit):
             else:
                 rejected[f"{a}x{b}"] = refusal(work, [*args, "--sim", "vectors.jsonl", "--engine", "orc"],
                                               "E_TARGET", "up to 128 bits")
-        require(hashes == {str(p): digest(v1_source(p)) for p in files}, "source drift")
+        require(hashes == source_digests(files), "source drift")
     return dict(cases=len(widths()), samples=count, orc_samples=checked, refused=rejected, files=hashes,
                 vectors=log.hexdigest(), compiler=digest(exe), orc=digest(jit))
 
@@ -56,7 +55,7 @@ def main():
     cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     cli.add_argument("--orc", type=Path, required=True)
     cli.add_argument("--compare", action="store_true")
-    cli.add_argument("--json", type=Path)
+    cli.add_argument("--json", type=new_report)
     args = cli.parse_args()
     exe = args.compiler.resolve(strict=True)
     orc = args.orc.resolve(strict=True)
@@ -64,12 +63,9 @@ def main():
     print(report["cases"], report["samples"], report["orc_samples"], list(report["refused"]))
     text = json.dumps(report, sort_keys=True, indent=2)+"\n"
     if args.compare:
-        require((ROOT/HERE/"sweep.json").read_text() == text, "different range report")
+        require(source(HERE/"sweep.json").decode() == text, "different range report")
     if args.json:
-        protected = {exe, orc, *(ROOT/p for p in report["files"]), *(v1_source(p) for p in report["files"])}
-        if args.json.resolve() in protected:
-            cli.error("use a separate report path")
-        args.json.write_text(text)
+        save_report(args.json, text)
 
 
 if __name__ == "__main__":

@@ -7,11 +7,12 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .runner import FORMATS, HERE, prepare
+from .runner import FORMATS, HERE, prepare, source as original_source
+from ..evidence_output import new_report, save_report
 from ..rtl_map.audit import require
 from ..stage7a.runner import invoke, success
 from ..stage7d.measure import digest, version
-from ..syntax.verify_rtl import run, ROOT
+from ..syntax.verify_rtl import run
 
 PATTERNS = ["".join(p) for p in product("01x", repeat=6)]
 BENCH = """module bench;
@@ -80,7 +81,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--compiler", type=Path, default=Path("target/release/xdl"))
     cli.add_argument("--compare", action="store_true")
-    cli.add_argument("--json", type=Path)
+    cli.add_argument("--json", type=new_report)
     args = cli.parse_args()
     exe = args.compiler.resolve(strict=True)
     expected = [consensus(bits) for bits in PATTERNS]
@@ -98,11 +99,9 @@ def main():
     for fmt, info in results.items():
         print(fmt, info["raw_lost"], info["mapped_lost"], info["changed"], info["first"])
     if args.compare:
-        require((ROOT/HERE/"ternary.json").read_text() == text, "different ternary report")
+        require(original_source(HERE/"ternary.json").decode() == text, "different ternary report")
     if args.json:
-        if args.json.resolve() in {exe, *(ROOT/p for p in files)}:
-            cli.error("use a separate report path")
-        args.json.write_text(text)
+        save_report(args.json, text)
 
 
 if __name__ == "__main__":

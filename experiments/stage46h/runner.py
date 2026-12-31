@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from experiments.legacy_release import source as v1_source
+from ..evidence import read_bytes
 from ..rtl_map.audit import require, token
 from ..stage5.runner import edit
 from ..stage6a.oracle import vectors_text
@@ -13,8 +13,8 @@ from ..stage7d.measure import digest
 from ..stage22.hardware import FORMATS, replay
 from ..stage22.project import refusal
 from ..stage46b.runner import simulate
-from ..syntax.verify_rtl import ROOT
 
+REVISION = "e003526f4f0675336d97536fa7c2f56a2c6cc8bd27c949dec72cc7433100566e"
 HERE = Path("experiments/stage46h")
 EX = Path("examples/stage46h")
 LIB = Path("stdlib/std")
@@ -37,6 +37,14 @@ FAULTS = {
 }
 
 
+def source(path):
+    return read_bytes(REVISION, path)
+
+
+def source_digests(files):
+    return {str(p): sha256(source(p)).hexdigest() for p in files}
+
+
 def paths(name, baseline):
     if name == "Products":
         main = [EX/"Products.xdl"]
@@ -53,7 +61,7 @@ def prepare(work, exe, name, baseline=False):
     cmd = [exe, str(files[0])]
     for p in files:
         (work/p).parent.mkdir(parents=True, exist_ok=True)
-        (work/p).write_bytes(v1_source(p).read_bytes())
+        (work/p).write_bytes(source(p))
         if p != files[0] and p.parent != LIB:
             cmd += ["--lib", str(p)]
     if not baseline:
@@ -143,7 +151,7 @@ def boundaries(exe):
     with TemporaryDirectory(prefix="xdl-product-bad-") as tmp:
         work = Path(tmp)
         cmd, _ = prepare(work, exe, "Products")
-        (work/"Native.xdl").write_bytes((ROOT/HERE/"Native.xdl").read_bytes())
+        (work/"Native.xdl").write_bytes(source(HERE/"Native.xdl"))
         errors = {
             "unbound": refusal(work, cmd[:2], "E_IMPORT", "std.product"),
             "native": refusal(work, [exe, "Native.xdl"], "E_CONST", "compile-time"),

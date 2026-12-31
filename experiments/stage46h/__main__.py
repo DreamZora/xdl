@@ -4,9 +4,9 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 
-from experiments.legacy_release import source as v1_source
 from . import cases
-from .runner import APPS, FAULTS, HERE, LIB, boundaries, execute, paths
+from .runner import APPS, FAULTS, HERE, LIB, boundaries, execute, paths, source, source_digests
+from ..evidence_output import new_report, save_report
 from ..rtl_map.audit import require
 from ..stage7d.measure import digest, version
 from ..syntax.verify_rtl import ROOT
@@ -17,7 +17,7 @@ def inventory():
     for name in APPS:
         for baseline in (True, False):
             files.update(paths(name, baseline))
-    return {str(p): digest(v1_source(p)) for p in files}
+    return source_digests(files)
 
 
 def plans():
@@ -36,7 +36,7 @@ def main():
     cli.add_argument("--jobs", type=int, choices=range(1, 9), default=3)
     cli.add_argument("--quick", action="store_true")
     cli.add_argument("--compare", action="store_true")
-    cli.add_argument("--json", type=Path)
+    cli.add_argument("--json", type=new_report)
     opts = cli.parse_args()
     exe = opts.compiler.resolve(strict=True)
     orc = opts.orc.resolve(strict=True) if opts.orc else None
@@ -63,12 +63,11 @@ def main():
     report = dict(files=files, tools=tools, cases=results, refusals=errors)
     text = json.dumps(report, indent=2, sort_keys=True)+"\n"
     if opts.compare:
-        require((ROOT/HERE/"results.json").read_text() == text, "different report")
+        require(source(HERE/"results.json").decode() == text, "different report")
     if opts.json:
-        protected = {exe, orc, *(ROOT/p for p in files), *(v1_source(p) for p in files)}
-        if opts.json.resolve().is_relative_to(ROOT/LIB) or opts.json.resolve() in protected:
+        if opts.json.resolve().is_relative_to(ROOT/LIB):
             cli.error("use a separate report path")
-        opts.json.write_text(text)
+        save_report(opts.json, text)
 
 
 if __name__ == "__main__":

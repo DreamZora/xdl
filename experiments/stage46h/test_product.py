@@ -7,10 +7,9 @@ from unittest import TestCase
 from . import products
 from .__main__ import inventory, plans
 from .device import vectors
-from .runner import APPS, EX, FAULTS, FORMATS, HERE
+from .runner import APPS, EX, FAULTS, FORMATS, HERE, source
 from .sweep import widths
 from ..stage6a.oracle import vectors_text
-from ..stage7d.measure import digest
 from ..syntax.verify_rtl import ROOT
 
 
@@ -51,12 +50,17 @@ class Arithmetic(TestCase):
 
     def test_application_edits(self):
         for sources in APPS.values():
-            old = (ROOT/sources[-1]).read_text()
-            new = (ROOT/EX/sources[-1].name).read_text()
+            old = source(sources[-1]).decode()
+            new = source(EX/sources[-1].name).decode()
             self.assertEqual(new, "import std.product as P\n\n"+old.replace(" = Mul8(", " = P.XSignedProduct("))
 
 
 class Evidence(TestCase):
+    def test_archives_match_the_recorded_revision(self):
+        for name in ("results.json", "device.json", "sweep.json", "ternary.json"):
+            with self.subTest(report=name):
+                self.assertEqual((ROOT/HERE/name).read_bytes(), source(HERE/name))
+
     def test_matrix(self):
         report = load("results.json")
         self.assertEqual(report["files"], inventory())
@@ -104,7 +108,7 @@ class Evidence(TestCase):
 
     def test_device(self):
         report = load("device.json")
-        self.assertEqual(report["hashes"]["bench"], digest(ROOT/HERE/"bench.sv"))
+        self.assertEqual(report["hashes"]["bench"], sha256(source(HERE/"bench.sv")).hexdigest())
         self.assertEqual(len(report["cases"]), 7)
         expected = {mode: sha256(vectors(mode == "signed").encode()).hexdigest()
                     for mode in ("signed", "unsigned")}

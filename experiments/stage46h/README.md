@@ -17,6 +17,8 @@
 
 ## 从仓库根复测
 
+历史验收从 Git 修订 `e003526f` 读取原始电路、乘法库、测试台和四份对照报告。验证现行示例用 `xdl project examples/stage46h/xdl.toml --matrix`。
+
 使用 Python 3.11+、Icarus 12.0、Yosys 0.52 和同一安装下的 `share/yosys/ice40/cells_sim.v`。设备模型也可用 `--model` 指定。两份编译器采用[阶段 43](../../docs/stage-43.md#从完整历史复跑)的默认构建和启用 `llvm-orc` 的构建。在单独签出的 `abea642` 构建二者，然后回到此版本的仓库根运行下列命令。用已有构建时直接提供绝对路径。
 
 ```sh
@@ -30,11 +32,14 @@ python3 -m experiments.stage46h.device --compiler "$exe" --compare
 python3 -m experiments.stage46h --compiler "$exe" --orc "$jit" --jobs 3 --compare
 ```
 
-`--quick` 仍查所有源、网表映射、参数、故障和软件轨迹，跳过外部硬件回放。省略 `--orc` 时不测 JIT。四种报告的 `--compare` 都严格核对工具或程序摘要，换编译器时改用 `--json target/新文件.json` 另存后复核。完整矩阵使用 `synth -flatten -noabc`，65×65 的大组合网表回放最慢。设备对照另走 `synth_ice40`。
+`--quick` 仍查所有源、网表映射、参数、故障和软件轨迹，跳过外部硬件回放。省略 `--orc` 时不测 JIT。四种报告的 `--compare` 都严格核对工具或程序摘要，换编译器时改用 `--json target/新文件.json` 另存后复核。目标文件必须不存在。完整矩阵使用 `synth -flatten -noabc`，65×65 的大组合网表回放最慢。设备对照另走 `synth_ice40`。
 
-示例中 `Mac2` 保留原顶层，只替换子模块 `Mac1`。直接查看四路输出之一可用以下命令。
+原版 `Mac2` 保留原顶层，只替换子模块 `Mac1`。将上文的 `exe` 设为绝对路径，再在临时目录中查看历史输出：
 
 ```sh
+work=$(mktemp -d)
+git archive e003526f examples/stage46h examples/mac stdlib/std | tar -x -C "$work"
+cd "$work"
 "$exe" examples/stage46h/Products.xdl --library std.product=stdlib/std/product.xdl -P A=17 -P B=8 --emit sv
 "$exe" examples/mac/Mac2.xdl --lib examples/stage46h/Mac1.xdl --library std.product=stdlib/std/product.xdl --emit v
 "$exe" examples/stage46h/Fir5.xdl --library std.product=stdlib/std/product.xdl --emit rtlil

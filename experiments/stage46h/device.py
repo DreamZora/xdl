@@ -3,17 +3,19 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
+from ..evidence_output import new_report, save_report
 from ..mac.oracle import signed
 from ..rtl_map.audit import require
 from ..stage7a.runner import invoke, success
 from ..stage7d.measure import digest, version
-from ..syntax.verify_rtl import ROOT, run
-from .runner import HERE, IMPORT, MAC, prepare
+from ..syntax.verify_rtl import run
+from .runner import HERE, IMPORT, MAC, prepare, source as original_source
 
 XDL = """import std.product as P
 module Mul8(in a: uint[8], in b: uint[8], out product: uint[16]) {{
@@ -37,7 +39,7 @@ def design(work, exe, kind, complement):
         expr = "$signed(a) * $signed(b)" if complement else "a * b"
         return VERILOG.format(expr=expr)
     if kind == "original":
-        source = (ROOT/MAC/"Mul8.xdl").read_text()
+        source = original_source(MAC/"Mul8.xdl").decode()
         extra = []
     else:
         prepare(work, exe, "Products")
@@ -46,6 +48,18 @@ def design(work, exe, kind, complement):
         extra = ["--library", IMPORT]
     (work/"Mul8.xdl").write_text(source)
     return success(invoke(work, [exe, "Mul8.xdl", *extra], "--emit", "v"))
+
+
+def bench(work):
+    path = work/"bench.sv"
+    path.write_bytes(original_source(HERE/"bench.sv"))
+    return path
+
+
+def tool_hashes(files):
+    hashes = {k: digest(p) for k, p in files.items()}
+    hashes["bench"] = sha256(original_source(HERE/"bench.sv")).hexdigest()
+    return hashes
 
 
 def measure(exe, model, kind, complement, dsp):
@@ -84,7 +98,7 @@ def measure(exe, model, kind, complement, dsp):
                     if "REG" in key:
                         require(int(value, 2) == 0, f"registered product: {key}")
         (work/"expected.hex").write_text(vectors(complement))
-        run(work, "iverilog", "-g2012", "-s", "bench", "-o", "sim", model, "mapped.v", ROOT/HERE/"bench.sv")
+        run(work, "iverilog", "-g2012", "-s", "bench", "-o", "sim", model, "mapped.v", bench(work))
         trace = run(work, "vvp", "sim", timeout=120)
         require(trace.strip() == "PASS 65536", f"incomplete replay: {trace[:120]}")
         return dict(source=digest(work/"source.v"), expected=digest(work/"expected.hex"),
@@ -106,13 +120,13 @@ def main():
     cli.add_argument("--jobs", type=int, default=2, choices=range(1, 8))
     cli.add_argument("--compare", action="store_true")
     cli.add_argument("--model", type=Path)
-    cli.add_argument("--json", type=Path)
+    cli.add_argument("--json", type=new_report)
     opts = cli.parse_args()
     exe = opts.compiler.resolve(strict=True)
     tools = {k: Path(shutil.which(k)).resolve(strict=True) for k in ("yosys", "yosys-abc", "iverilog", "vvp")}
     model = (opts.model or tools["yosys"].parents[1]/"share/yosys/ice40/cells_sim.v").resolve(strict=True)
-    files = dict(tools, xdl=exe, model=model, bench=ROOT/HERE/"bench.sv")
-    hashes = {k: digest(p) for k, p in files.items()}
+    files = dict(tools, xdl=exe, model=model)
+    hashes = tool_hashes(files)
 
     def check(plan):
         kind, signed_mode, dsp = plan
@@ -123,15 +137,13 @@ def main():
 
     with ThreadPoolExecutor(max_workers=opts.jobs) as pool:
         cases = dict(pool.map(check, plans()))
-    require(hashes == {k: digest(p) for k, p in files.items()}, "replay inputs changed")
+    require(hashes == tool_hashes(files), "replay inputs changed")
     report = dict(hashes=hashes, cases=cases, yosys=version("yosys", "-V"), iverilog=version("iverilog", "-V"))
     text = json.dumps(report, indent=2, sort_keys=True)+"\n"
     if opts.compare:
-        require((ROOT/HERE/"device.json").read_text() == text, "different device report")
+        require(original_source(HERE/"device.json").decode() == text, "different device report")
     if opts.json:
-        if opts.json.resolve() in set(files.values()):
-            cli.error("use a separate report path")
-        opts.json.write_text(text)
+        save_report(opts.json, text)
 
 
 if __name__ == "__main__":
