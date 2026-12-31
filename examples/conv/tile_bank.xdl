@@ -1,0 +1,19 @@
+// Each accepted beat writes both streams at the same slot. Reading
+// the slot being replaced presents its old pair until the active edge.
+module tile_bank(
+    in clk: clock, in rst: bit, in store: bit,
+    in fill: uint[1], in front: uint[1],
+    in a: uint[32], in b: uint[32],
+    out activation: uint[32], out weight: uint[32]
+) {
+    sync rising(clk) reset high(rst) {
+        ram act: uint[32] depth 2
+        ram wt: uint[32] depth 2
+        port left = read_now(act, front)
+        port right = read_now(wt, front)
+        write act(fill, a, store)
+        write wt(fill, b, store)
+        drive activation = left
+        drive weight = right
+    }
+}

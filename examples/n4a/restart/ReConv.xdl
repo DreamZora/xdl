@@ -10,6 +10,7 @@ module ReConv(
     out raw_done: bit, out commit: bit, out publish: bit, out tag: uint[7],
     out a_tile: uint[128], out b_tile: uint[128], out partial: uint[512]
 ) {
+    array Rows[4]: uint[128]
     sync rising(clk) reset high(rst) {
         reg busy: bit = 0
         reg settled: bit = 0
@@ -24,18 +25,16 @@ module ReConv(
         inst queue = TileQueue(clk = clk, rst = rst, clear = clear, valid_in = valid_in,
                                a_in = a_in, b_in = b_in, issue_ok = issue_ok,
                                short_k = final_k)
-        inst core = TinyTpu(clk = clk, rst = rst, clear = clear, start = queue.launch,
-                            a_in = queue.a_tile, b_in = queue.b_tile)
+        inst core = tile_engine(clk = clk, rst = rst, clear = clear, start = queue.launch,
+                                a_in = queue.a_tile, b_in = queue.b_tile)
 
-        inst r0 = Accumulate(clk = clk, rst = rst, clear = clear, update = settled,
-                             first = first_k, row = slice(core.c_buf, 127, 0))
-        inst r1 = Accumulate(clk = clk, rst = rst, clear = clear, update = settled,
-                             first = first_k, row = slice(core.c_buf, 255, 128))
-        inst r2 = Accumulate(clk = clk, rst = rst, clear = clear, update = settled,
-                             first = first_k, row = slice(core.c_buf, 383, 256))
-        inst r3 = Accumulate(clk = clk, rst = rst, clear = clear, update = settled,
-                             first = first_k, row = slice(core.c_buf, 511, 384))
-        let total = cat(cat(r3.total, r2.total), cat(r1.total, r0.total))
+        let rows = Rows(core.c_buf)
+        for r in 4 {
+            inst row[r] = Accumulate(clk = clk, rst = rst, clear = clear, update = settled,
+                                     first = first_k, row = rows[r])
+            let sums[r] = row[r].total
+        }
+        let total = pack(array_collect(Rows, sums))
         let emit_tile = settled & final_k
         inst back = Writeback(clk = clk, rst = rst, clear = clear, publish = emit_tile,
                               tile = total, ready_out = ready_out)

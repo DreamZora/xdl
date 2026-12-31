@@ -18,8 +18,8 @@ cd examples/n4b
 xdl bench conv_dma_loop.xdl --plan task.toml --image DATA=data.hex \
   --lib ConvControl.xdl --lib ConvDma.xdl --lib ../dma/DmaPlan.xdl --lib ../dma/SharedRam.xdl \
   --lib ../n4a/ConvEngine.xdl --lib ../n4a/restart/ReConv.xdl \
-  --lib ../conv/TileQueue.xdl --lib ../conv/tile_engine.xdl --lib ../conv/Accumulate.xdl \
-  --lib ../conv/Writeback.xdl --lib ../conv/Quant.xdl > report.json
+  --lib ../conv/TileQueue.xdl --lib ../conv/tile_bank.xdl --lib ../conv/tile_engine.xdl \
+  --lib ../conv/Accumulate.xdl --lib ../conv/Writeback.xdl --lib ../conv/Quant.xdl > report.json
 ```
 
 查看报告中的 `crosses`：第 2355 拍首个累加值应为 `0xffff77bf`（−34881）；第 2943 拍在 `0x800045ac` 写入末三个量化字节 `0x00dbf90e`，掩码 7 保留最高字节，第 2944 拍完成。两种引擎的全部 82 次读和 219 次写已逐笔对照[独立参考数据](../../experiments/n4a/layout.py)。

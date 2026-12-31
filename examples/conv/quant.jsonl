@@ -1,0 +1,14 @@
+{"inputs":{"value":0,"lane":0},"expect":{"q":2}}
+{"inputs":{"value":0,"lane":1},"expect":{"q":254}}
+{"inputs":{"value":0,"lane":2},"expect":{"q":1}}
+{"inputs":{"value":0,"lane":3},"expect":{"q":255}}
+{"inputs":{"value":0,"lane":4},"expect":{"q":0}}
+{"inputs":{"value":128,"lane":4},"expect":{"q":2}}
+{"inputs":{"value":384,"lane":4},"expect":{"q":4}}
+{"inputs":{"value":4294967168,"lane":4},"expect":{"q":254}}
+{"inputs":{"value":4294966912,"lane":4},"expect":{"q":252}}
+{"inputs":{"value":10879,"lane":4},"expect":{"q":127}}
+{"inputs":{"value":10880,"lane":4},"expect":{"q":127}}
+{"inputs":{"value":4294956330,"lane":4},"expect":{"q":128}}
+{"inputs":{"value":2147483648,"lane":1},"expect":{"q":128}}
+{"inputs":{"value":2147483647,"lane":0},"expect":{"q":127}}

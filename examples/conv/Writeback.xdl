@@ -1,12 +1,13 @@
 // One complete 4x4 result can drain independently of the next accumulation.
 // Deliver only valid cells. Address is an element index in the 35 x 5 array.
 module Writeback(
-    in clk: clock, in rst: bit, in publish: bit, in tile: uint[512], in ready_out: bit,
+    in clk: clock, in rst: bit, in clear: bit, in publish: bit, in tile: uint[512], in ready_out: bit,
     out valid_out: bit, out out_addr: uint[8], out out_sum: uint[32],
     out out_value: uint[8], out last: bit, out finished: bit
 ) {
+    array Tile[4,4]: uint[32]
     sync rising(clk) reset high(rst) {
-        reg held: uint[512] = 0
+        reg held: Tile = Tile.zero
         reg full: bit = 0
         reg base: uint[8] = 0
         reg right: bit = 0
@@ -15,14 +16,12 @@ module Writeback(
 
         let r = slice(index, 3, 2)
         let c = slice(index, 1, 0)
-        let row = r == 0 ? slice(held, 127, 0) : r == 1 ? slice(held, 255, 128) :
-                  r == 2 ? slice(held, 383, 256) : slice(held, 511, 384)
-        let sum = c == 0 ? slice(row, 31, 0) : c == 1 ? slice(row, 63, 32) :
-                  c == 2 ? slice(row, 95, 64) : slice(row, 127, 96)
+        let sum = held[r][c]
         let lane = cat(right, c)
-        let row_base = r == 0 ? base : r == 1 ? base +% 5 : r == 2 ? base +% 10 : base +% 15
-        let addr = right ? row_base +% 4 : c == 0 ? row_base :
-                   c == 1 ? row_base +% 1 : c == 2 ? row_base +% 2 : row_base +% 3
+        let zeros: uint[6] = 0
+        let row_offset = cat(slice(zeros, 3, 0), cat(r, r))
+        let column = cat(zeros, c)
+        let addr = base +% row_offset +% (right ? 4 : column)
         let final_row = base == 160 ? r == 2 : r == 3
         let end_tile = (right | (c == 3)) & final_row
         let final_word = full & end_tile & right & (base == 160)
@@ -30,12 +29,12 @@ module Writeback(
         let advance = take & end_tile
         inst convert = Quant(value = sum, lane = lane)
 
-        next held = publish ? tile : held
-        next full = publish ? 1 : advance ? 0 : full
-        next base = advance & right ? base +% 20 : base
-        next right = advance ? !right : right
-        next index = advance ? 0 : take ? (right ? index +% 4 : index +% 1) : index
-        next complete = complete | (final_word & ready_out)
+        next held = clear ? Tile.zero : publish ? Tile(tile) : held
+        next full = clear ? 0 : publish ? 1 : advance ? 0 : full
+        next base = clear ? 0 : advance & right ? base +% 20 : base
+        next right = clear ? 0 : advance ? !right : right
+        next index = clear ? 0 : advance ? 0 : take ? (right ? index +% 4 : index +% 1) : index
+        next complete = clear ? 0 : complete | (final_word & ready_out)
 
         drive valid_out = full
         drive out_addr = full ? addr : 0

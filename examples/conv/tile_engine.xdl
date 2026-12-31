@@ -1,0 +1,60 @@
+// Synchronous 4x4 INT8 array. A tile can be cancelled at any rising edge.
+// Phase p describes the work performed p edges after the launch edge.
+module tile_engine(
+    in clk: clock, in rst: bit, in clear: bit, in start: bit,
+    in a_in: uint[128], in b_in: uint[128],
+    out c_buf: uint[512], out done: bit
+) {
+    array Bytes[4, 4]: uint[8]
+    array Sums[4, 4]: uint[32]
+
+    fn mac(a: uint[8], b: uint[8], prior: uint[32]) -> uint[32] {
+        let product = smul(a, b)
+        return prior +% cat(repeat(bit_at(product, 15), 16), product)
+    }
+
+    sync rising(clk) reset high(rst) {
+        reg phase: uint[4] = 0
+        reg a: Bytes = Bytes.zero
+        reg b: Bytes = Bytes.zero
+        reg weights: Bytes = Bytes.zero
+        reg acts: Bytes = Bytes.zero
+        reg sums: Sums = Sums.zero
+        reg results: Sums = Sums.zero
+
+        // Load one weight column per edge (1..4). During 5..11 the
+        // activations travel east and partial products travel south.
+        for r in 4 {
+            let line[r] = phase -% (5 + r)
+            let west[r] = line[r] < 4 ? a[slice(line[r], 1, 0)][r] : 0
+            for c in 4 {
+                let w[r][c] = phase == c + 1 ? b[r][c] : weights[r][c]
+                if c == 0 {
+                    let x[r][c] = west[r]
+                } else {
+                    let x[r][c] = acts[r][c - 1]
+                }
+                if r == 0 {
+                    let north[r][c]: uint[32] = 0
+                } else {
+                    let north[r][c] = sums[r - 1][c]
+                }
+                let y[r][c] = mac(x[r][c], weights[r][c], north[r][c])
+                let result[r][c] = phase == 9 + r + c ? sums[3][c] : results[r][c]
+            }
+        }
+
+        next phase = clear ? 0 : phase != 0 ? phase +% 1 : start ? 1 : 0
+        next a = clear ? Bytes.zero : start ? Bytes(a_in) : a
+        next b = clear ? Bytes.zero : start ? Bytes(b_in) : b
+        next weights = clear ? Bytes.zero : array_collect(Bytes, w)
+        next acts = clear ? Bytes.zero : array_collect(Bytes, x)
+        next sums = clear ? Sums.zero : array_collect(Sums, y)
+        next results = clear ? Sums.zero : array_collect(Sums, result)
+
+        // done precedes the last diagonal by one edge. The parent
+        // therefore waits one more cycle before sampling the whole tile.
+        drive done = phase == 15
+        drive c_buf = pack(results)
+    }
+}
