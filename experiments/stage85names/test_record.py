@@ -2,12 +2,13 @@
 import json
 import unittest
 
+from ..evidence import read_json
 from ..round2.names import REDUCED
 from ..round2.names.runner import CASES, TARGETS
 from ..round_robin.oracle import score, vectors
 from ..stage82patch.oracle import replay
 from . import HERE, locate, preview, sites
-from .__main__ import holdout
+from .__main__ import HOLDOUT, holdout
 
 
 class Record(unittest.TestCase):
@@ -15,7 +16,7 @@ class Record(unittest.TestCase):
         self.data = json.loads((HERE/"results.json").read_text())
 
     def test_program_and_roles(self):
-        stamp = json.loads((HERE.parent/"stage83build/rc2/results.json").read_text())
+        stamp = read_json(HOLDOUT, "experiments/stage83build/rc2/results.json")
         self.assertEqual(stamp["builds"][0]["package"], self.data["package"])
         self.assertEqual(set(self.data["declarations"]), CASES.keys())
         for key, (_, word, line, column, count) in CASES.items():

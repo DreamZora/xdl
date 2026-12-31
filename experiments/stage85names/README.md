@@ -13,7 +13,9 @@
 
 ## 从仓库根复测
 
-Python 3.11+，完整 Git 历史，预备[第 83 阶段的实际程序](../stage83build/README.md)和 Yosys 0.52。Linux GNU time 用于调用第 82 阶段既有回放器，本轮不取用这些计时。将 exe 指向一份解包后的静态 xdl。验收器核对已封存的程序摘要。可用临时目录和以下命令保留或复核输出。
+Python 3.11+，完整 Git 历史，预备[第 83 阶段的实际程序](../stage83build/README.md)和 Yosys 0.52。Linux GNU time 用于调用第 82 阶段既有回放器，本轮不取用这些计时。将 exe 指向一份解包后的静态 xdl。验收器核对已封存的程序摘要。
+
+[保留题](hold/README.md)使用封题提交 `6f677a15` 的源码，不读取工作区示例。默认对照归档；指定 `--out` 时须提供新文件。
 
 ```sh
 set -eu

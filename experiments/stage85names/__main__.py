@@ -7,6 +7,8 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+from ..evidence import read_bytes, read_json
+from ..evidence_output import new_report, save_report
 from ..round2.names import parse, propose
 from ..round2.names.runner import CASES, conflict, load
 from ..stage82patch.check import FILES
@@ -14,7 +16,7 @@ from . import HERE, check, digest, hint, inspect, preview, sites
 from .compare import compare
 from . import context
 
-ROOT = HERE.parents[1]
+HOLDOUT = "6f677a156959c8fc9eab61a7f21861a76560d803e447fc33db7dcde2b0f7e91f"
 HISTORY = {
     "first": "75931dd75d441c44789eebe7b3fd6dbfbb5aaade1592c72ee6d332d8465aea99",
     "renamed": "5b050c298a8b5dad2965f53c9e93cca7f190c143534898d06a7bd4ad19e09a9e",
@@ -109,9 +111,8 @@ def logical(exe):
 def patch(exe):
     def sources(label):
         path = "modified" if label == "modified" else "initial"
-        return {name: subprocess.check_output(
-            ["git", "show", f"{HISTORY[label]}:experiments/stage82patch/{path}/{name}"],
-            cwd=ROOT).decode() for name in FILES}
+        return {name: read_bytes(HISTORY[label], f"experiments/stage82patch/{path}/{name}").decode()
+                for name in FILES}
 
     top = FILES[0]
     first = sources("first")
@@ -135,11 +136,11 @@ def patch(exe):
 
 
 def holdout():
-    spec = json.loads((HERE/"hold/fixture.json").read_bytes())
+    spec = read_json(HOLDOUT, "experiments/stage85names/hold/fixture.json")
     original = {}
     locations = set()
     for source in [spec["top"], *spec["libs"]]:
-        text = (ROOT/source).read_bytes().decode()
+        text = read_bytes(HOLDOUT, source).decode()
         check(spec["sha256"][source] == digest(text), source)
         original[Path(source).name] = text
         locations.update((Path(source).name, line, col) for line, col in spec["uses"].get(source, []))
@@ -180,7 +181,7 @@ def run(exe):
     def stamp():
         return sha256(exe.read_bytes()).hexdigest()
 
-    receipt = json.loads((HERE.parent/"stage83build/rc2/results.json").read_bytes())
+    receipt = read_json(HOLDOUT, "experiments/stage83build/rc2/results.json")
     package = receipt["builds"][0]["package"]
     check(stamp() == package["compiler"], "wrong program")
     report = dict(package=package, yosys=subprocess.check_output(["yosys", "-V"], text=True).strip(),
@@ -193,12 +194,11 @@ def run(exe):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--compiler", type=Path, required=True)
-    cli.add_argument("--out", type=Path)
+    cli.add_argument("--out", type=new_report)
     args = cli.parse_args()
     data = json.dumps(run(args.compiler.resolve(strict=True)), sort_keys=True, indent=2)+"\n"
     if args.out:
-        with args.out.open("x") as buf:
-            buf.write(data)
+        save_report(args.out, data)
     else:
         check(data == (HERE/"results.json").read_text(), "changed result")
         print("matched binding, channel, patch and independent task results")
