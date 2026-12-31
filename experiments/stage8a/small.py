@@ -52,7 +52,7 @@ def structure(target, design, modules):
 
 
 def inventory():
-    cases = list(suite.cases(("next",)))
+    cases = list(suite.cases(("next",), examples=ROOT / "examples"))
     data = json.dumps(cases, sort_keys=True, separators=(",", ":"))
     if sha256(data.encode()).hexdigest() != VECTORS:
         raise ValueError("reference configurations or vectors changed")
@@ -116,7 +116,8 @@ def replay(work, design, target, vectors, *, mismatch=None):
 def check_case(work, binary, name, params, vectors):
     text = source(name)
     # The prototype supplies only port and register widths and the clock contract.
-    design = compile_source(text, params)
+    design = (compile_source(text, params) if name == "sizing"
+              else suite.pin_contract(name, params))
     reference = emit(work, binary, "sv", text, params)
     write_dut(work, reference, "sv", stem="reference")
     mode = "induction" if design.domains else "sat"
@@ -164,7 +165,7 @@ def mutations(work, binary):
     defaults = {name: vectors for name, params, vectors in inventory() if not params}
     for key, (name, old, new, mismatch) in FAULTS.items():
         text = source(name)
-        design = compile_source(text)
+        design = suite.pin_contract(name, {})
         reference = emit(work, binary, "sv", text, {})
         write_dut(work, reference, "sv", stem="reference")
         bad = edit(text, old, new)

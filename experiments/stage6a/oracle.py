@@ -19,7 +19,7 @@ DRIVERS = {"Adder": "9:19", "Blink": "13:21", "Fifo2": "21:26"}
 
 
 def load_cases() -> tuple[Case, ...]:
-    cases = list(suite.cases(("next",)))
+    cases = list(suite.cases(("next",), examples=ROOT / "examples"))
     if (len(cases), sum(len(v) for _, _, v in cases)) != (36, 3746):
         raise ValueError("expected 36 common cases and 3746 samples")
     cases.append(("adder", {"W": 65}, measure_backends.vectors("Adder")))

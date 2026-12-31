@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 from subprocess import check_output
 
-from ..syntax.suite import cases
+from ..syntax.suite import cases, corpus
 
 
 def designs():
@@ -24,13 +24,14 @@ def main():
     parser.add_argument("--baseline", required=True, type=Path)
     parser.add_argument("--compiler", required=True, type=Path)
     args = parser.parse_args()
-    versions = (args.baseline, args.compiler)
+    versions = (args.baseline.resolve(), args.compiler.resolve())
     if args.baseline.read_bytes() == args.compiler.read_bytes():
         raise ValueError("expected two builds")
     count = 0
     for design in designs():
         for fmt in ("ir", "signature", "netmap", "sv", "v", "rtlil", "gates"):
-            old, new = (check_output([exe, *design, "--emit", fmt], timeout=15) for exe in versions)
+            old, new = (check_output([exe, *design, "--emit", fmt], cwd=corpus().parent, timeout=15)
+                        for exe in versions)
             if not new or old != new:
                 raise ValueError((design, fmt))
             count += 1

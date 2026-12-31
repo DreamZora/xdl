@@ -5,17 +5,13 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from ..example_history import ROOT as ORIGINAL
 from ..syntax import check, suite, verilog_probes
 from ..syntax.frontend import compile_source
 from ..syntax.verify_rtl import ROOT, check_language, run, yosys_read
 from .runner import Compiler
 
 
-def verify(compiler, target, source, params, vectors, *, reference=None):
-    # Keep the original pin contract independent of the modern design.
-    # The DUT always comes from the current example, never the frozen copy.
-    interface = compile_source(source if reference is None else reference, params)
+def verify(compiler, target, source, params, vectors, interface):
     with TemporaryDirectory() as temp:
         work = Path(temp)
         compiler.invoke(work, source, params, target)
@@ -62,7 +58,7 @@ def main():
     cli.add_argument("--compiler", type=Path, required=True)
     compiler = Compiler(cli.parse_args().compiler.resolve(strict=True))
     print(compiler.executable, sha256(compiler.executable.read_bytes()).hexdigest())
-    cases = list(suite.cases(("next",)))
+    cases = list(suite.cases(("next",), examples=ROOT / "examples"))
     total = sum(len(v) for _, _, v in cases)
     if (len({name for name, _, _ in cases}), len(cases), total) != (14, 36, 3746):
         raise ValueError("unexpected next inventory")
@@ -71,11 +67,13 @@ def main():
         for name, params, vectors in cases:
             path = Path("examples") / name / "next.xdl"
             verify(compiler, target, (ROOT / path).read_text(), params, vectors,
-                   reference=(ORIGINAL / path).read_text())
+                   suite.pin_contract(name, params))
         nested = 0
         for width in (1, 2, 8, 33, 65):
             vectors = list(verilog_probes.vectors(width))
-            verify(compiler, target, verilog_probes.SIZING, {"W": width}, vectors)
+            params = {"W": width}
+            verify(compiler, target, verilog_probes.SIZING, params, vectors,
+                   compile_source(verilog_probes.SIZING, params))
             nested += len(vectors)
         if nested != 190:
             raise ValueError("unexpected nested sizing inventory")

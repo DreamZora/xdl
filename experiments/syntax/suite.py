@@ -11,9 +11,16 @@ def corpus():
     return ROOT / "examples"
 
 
-def cases(variants=VARIANTS):
+def pin_contract(circuit, params):
+    """The prototype defines the original ports, clock and state budget, not the DUT."""
+    from .frontend import compile_source
+    return compile_source((corpus() / circuit / "next.xdl").read_text(), params)
+
+
+def cases(variants=VARIANTS, *, examples=None):
+    root = corpus() if examples is None else examples
     sources = {
-        variant: {p.parent.name for p in corpus().glob(f"*/{variant}.xdl")}
+        variant: {p.parent.name for p in root.glob(f"*/{variant}.xdl")}
         for variant in variants
     }
     defaults, seen = set(), set()
