@@ -13,13 +13,12 @@ from time import perf_counter_ns
 
 from xdl_tools.coverage import require
 from xdl_tools.project import digest
-from ..mac.oracle import SOURCES
 from ..stage54perf.__main__ import host
-from ..stage63cross import HERE as MAC
+from ..stage63cross import HERE as MAC, MAC_SOURCES, input_name
 
 HERE = Path(__file__).resolve().parent
 DESIGN = HERE.parents[1]/"examples/stage61"
-PROJECTS = {"Mac2": (SOURCES, MAC/"board.xdlt", "rst", "clk", 96),
+PROJECTS = {"Mac2": (MAC_SOURCES, MAC/"board.xdlt", "rst", "clk", 96),
             "EventMeter": ((DESIGN/"EventMeter.xdl", DESIGN/"Toggle.xdl"),
                            DESIGN/"budgets.xdlt", "tx_rst", "tx_clk", 6)}
 COLS = ["file-hot", "inline-hot", "file-fresh", "inline-fresh"]
@@ -181,7 +180,7 @@ def summary(rows):
 
 
 def sources():
-    return {str(path.relative_to(HERE.parents[1])): digest(path)
+    return {input_name(path): digest(path)
             for paths, board, *_ in PROJECTS.values() for path in (*paths, board)}
 
 

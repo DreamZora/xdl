@@ -2,8 +2,8 @@
 from pathlib import Path
 import shutil
 
+from ...example_history import ROOT as HISTORY
 from ...stage8b.system import prepare
-from .. import ROOT
 
 HERE = Path(__file__).resolve().parent
 TOPS = ("Pe", "TileQueue", "NativeMcu")
@@ -17,7 +17,7 @@ def project(work, unit):
     filenames = {"Pe": ["tiny_tpu/Pe.xdl", "mac/Mul8.xdl"],
                  "TileQueue": ["conv/TileQueue.xdl"]}[unit]
     for filename in filenames:
-        shutil.copyfile(ROOT/"examples"/filename, work/Path(filename).name)
+        shutil.copyfile(HISTORY/"examples"/filename, work/Path(filename).name)
     return [unit+".xdl"] + (["--lib", "Mul8.xdl"] if unit == "Pe" else [])
 
 

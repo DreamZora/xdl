@@ -4,6 +4,8 @@
 
 ## 复现
 
+这里比较的是手写部分积树与逐位 Horner 累加。回放从本地 Git 读取 [`612db20c` 的原始输入](../example_history.py)。当前[乘加示例](../../examples/mac/)改用 `smul`。
+
 从仓库根运行。需要 Python 3.10+、Rust、Icarus 与 Yosys，测试台自身使用 SystemVerilog。[验收报告](../../docs/measurements/mac-n1a.json)包含候选编译器与激励的 SHA-256、工具版本、实例、节点和综合结果。单测先固定输入与预期，完整验收使用临时目录，成功后才写入报告。展平的 Horner 两级网表在 vvp 中曾超过通用的 30 秒限时。此处仅网表重放给每次 vvp 120 秒，超时仍算失败。
 
 ```sh
@@ -13,19 +15,21 @@ python3 -m unittest discover -s experiments/mac -t .
 python3 -m experiments.mac --compiler target/release/xdl --json target/mac-n1a.json
 ```
 
-单独查看两级连接及源行可执行
+单独查看原树形版的连接与源行，或切换到 Horner 版：
 
 ```sh
-target/release/xdl examples/mac/Mac2.xdl --lib examples/mac/Mac1.xdl --lib examples/mac/Mul8.xdl --emit sv
+work=$(mktemp -d)
+git archive 612db20c -- examples/mac | tar -x -C "$work"
+src="$work/examples/mac"
+target/release/xdl "$src/Mac2.xdl" --lib "$src/Mac1.xdl" --lib "$src/Mul8.xdl" --emit sv
+target/release/xdl "$src/Mac2.xdl" --lib "$src/Mac1.xdl" --lib "$src/linear/Mul8.xdl" --emit sv
 ```
-
-换用 `examples/mac/linear/Mul8.xdl` 即可对照另一实现。两个文件定义相同模块，清单只选其一。
 
 ## 数值与采样合同
 
-- [Mul8](../../examples/mac/Mul8.xdl) 将 A 的符号位扩展到 16 位，B 依次贡献位权 1、2、4、8、16、32、64、−128。每次加减在 16 位内回绕。数学乘积范围为 −16,256～16,384，可由 16 位有符号数完整表示。`−128 × −128` 也要覆盖。[独立判据](oracle.py)使用 Python 有符号字节解码和整数乘法遍历全部 65,536 对。
-- [Mac1](../../examples/mac/Mac1.xdl) 在沿前读取驻留权重，将 16 位乘积符号扩展到 32 位后与本拍部分和相加，模 2³² 写寄存器。同时寄存激活值。`load` 只影响下一次乘法使用的权重，优先级低于同步复位。复位清空全部三组寄存器。
-- [Mac2](../../examples/mac/Mac2.xdl) 的两个实例各自持有权重。第二级读取第一级上一个上升沿之后的激活值与部分和。观察两级各三个端口，在首拍复位之后比较每次沿前和沿后值。单级验收只取同一模型的第一级。各 4,096 拍，包括装载、暂停更新权重、同时装载、溢出、中途复位及种子 192837 的混合输入。
+- `Mul8` 将 A 的符号位扩展到 16 位，B 依次贡献位权 1、2、4、8、16、32、64、−128。每次加减在 16 位内回绕。数学乘积范围为 −16,256～16,384，可由 16 位有符号数完整表示。`−128 × −128` 也要覆盖。[独立判据](oracle.py)使用 Python 有符号字节解码和整数乘法遍历全部 65,536 对。
+- `Mac1` 在沿前读取驻留权重，将 16 位乘积符号扩展到 32 位后与本拍部分和相加，模 2³² 写寄存器。同时寄存激活值。`load` 只影响下一次乘法使用的权重，优先级低于同步复位。复位清空全部三组寄存器。
+- `Mac2` 的两个实例各自持有权重。第二级读取第一级上一个上升沿之后的激活值与部分和。观察两级各三个端口，在首拍复位之后比较每次沿前和沿后值。单级验收只取同一模型的第一级。各 4,096 拍，包括装载、暂停更新权重、同时装载、溢出、中途复位及种子 192837 的混合输入。
 - `experiments.mac.oracle.chain()` 返回 `(输入, 沿前或 None, 沿后)`。`INPUTS`、`OUTPUTS`、`SOURCES` 供性能基准复用，沿前只在第一次复位缺省。状态由整数模型计算，独立于 XDL 输出。
 
 ## 验收与故障
@@ -49,7 +53,7 @@ target/release/xdl examples/mac/Mac2.xdl --lib examples/mac/Mac1.xdl --lib examp
 | 写法 | 乘法器源码行 | Mul8 图节点 | Mul8 单元 / 级数 | Mac1 单元 / 级数 | Mac2 单元 / 级数 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 平衡部分积树 | 25 | 90 | 449 / 25 | 744 / 38 | 1,456 / 40 |
-| [逐位 Horner 累加](../../examples/mac/linear/Mul8.xdl) | 13 | 82 | 602 / 39 | 871 / 54 | 1,744 / 54 |
+| 逐位 Horner 累加 | 13 | 82 | 602 / 39 | 871 / 54 | 1,744 / 54 |
 
 两种写法的 Mac1 和 Mac2 自身各有 28 和 14 个图节点，子模块定义共享。展平后分别需要 48 和 96 个触发器。两级 RTL 在平衡树下为 4,154 字节 SV、5,959 字节 V，Horner 下为 3,752 字节 SV、5,246 字节 V。两个方言都保留 `first$sum_out`、`second$sum_out` 和顶层源行。树形实现显式命名八个部分积及七次倍增，Horner 反复写七次倍增再加的表达式，代码更短但形成较长组合路径。
 

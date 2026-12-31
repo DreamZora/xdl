@@ -8,10 +8,10 @@ import shutil
 import subprocess
 import tempfile
 
+from ..example_history import ROOT as HISTORY
 from .oracle import meter
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
 ENGINES = ("interpreter", "orc")
 COUNT = 4096
 
@@ -157,7 +157,7 @@ def check(prefix, name, libs, rows):
 
 def prepare(project):
     rows, probes, counts = meter(COUNT)
-    for src in [HERE / "meter.xdl", ROOT / "examples/tiny_tpu/Pe.xdl", ROOT / "examples/mac/Mul8.xdl"]:
+    for src in [HERE / "meter.xdl", HISTORY / "examples/tiny_tpu/Pe.xdl", HISTORY / "examples/mac/Mul8.xdl"]:
         shutil.copyfile(src, project / src.name)
     cases = {"meter": (rows, []), "Pe": (list(pe(COUNT)), ["Mul8.xdl"])}
     for name, (trace, _) in cases.items():

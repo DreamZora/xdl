@@ -21,7 +21,7 @@ cargo test --locked --features llvm-orc --test orc_events --test orc_cli \
   --test storage_ports --test storage_session --test orc_width_source --test native_contracts
 ```
 
-[隔离复测](__main__.py)只挂入程序、必需的动态库及测试输入，不挂入仓库。分别对照[按脉冲历史计算的模型](oracle.py)与带符号乘法模型，每题 4,096 行，检查 CLI 和 V1 冷、热响应。双钟题另查内部观测、验证前后相位、首错和离线重放，条件见[预登记](plan.md)。第二题使用 [Pe](../../examples/tiny_tpu/Pe.xdl) 和 [Mul8](../../examples/mac/Mul8.xdl) 的分层表达式，输入语义为加载新权重时仍使用旧权重计算。
+[隔离复测](__main__.py)只挂入程序、必需的动态库及测试输入，不挂入仓库。分别对照[按脉冲历史计算的模型](oracle.py)与带符号乘法模型，每题 4,096 行，检查 CLI 和 V1 冷、热响应。双钟题另查内部观测、验证前后相位、首错和离线重放，条件见[预登记](plan.md)。第二题从本地 Git 读取 [`612db20c` 的 Pe 和 Mul8](../example_history.py)，保留原始移位加法负载。加载新权重时仍使用旧权重计算。
 
 ## 分开测量启动和重复请求
 

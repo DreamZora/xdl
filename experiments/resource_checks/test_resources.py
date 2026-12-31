@@ -147,9 +147,10 @@ class ResourceTests(unittest.TestCase):
 
     def test_duplicate_bank_and_compile_failure(self):
         from experiments.conv.edits import duplicate
+        from experiments.example_history import ROOT as HISTORY
 
         path = self.work / "TileQueue.xdl"
-        path.write_bytes(Path("examples/conv/TileQueue.xdl").read_bytes())
+        path.write_bytes((HISTORY / "examples/conv/TileQueue.xdl").read_bytes())
         before = self.cli(path, *ALL)
         edit = duplicate(path.read_text())
         path.write_text(edit)

@@ -9,12 +9,13 @@ import subprocess
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
+from ..example_history import ROOT as HISTORY
 from ..stage5.runner import edit
 from ..stage6a.oracle import vectors_text, verify_trace
 from ..stage7a.runner import check_hierarchy, check_ports, invoke, success
 from ..syntax.check import simulate
 from ..syntax.verify_rtl import ToolFailure, run, write_dut, yosys_read
-from .oracle import FAULTS, INPUTS, OUTPUTS, ROOT, SEED, SOURCES, chain, products
+from .oracle import FAULTS, INPUTS, OUTPUTS, SEED, SOURCES, chain, products
 
 GRAPH = {"Mac2": {"first": "Mac1", "second": "Mac1"}, "Mac1": {"mul": "Mul8"}, "Mul8": {}}
 DIALECTS = ("sv", "v")
@@ -164,9 +165,10 @@ def main():
     report = dict(compiler_sha256=candidate, versions=versions, seed=SEED)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        for variant, mul in [("tree", ROOT / "Mul8.xdl"), ("linear", ROOT / "linear/Mul8.xdl")]:
+        original = HISTORY / "examples/mac"
+        for variant, mul in [("tree", original / "Mul8.xdl"), ("linear", original / "linear/Mul8.xdl")]:
             sources = {}
-            for path in (*SOURCES[:2], mul):
+            for path in (original / "Mac2.xdl", original / "Mac1.xdl", mul):
                 data = path.read_bytes()
                 (work / path.name).write_bytes(data)
                 sources[path.name] = dict(sha256=sha256(data).hexdigest(), lines=len(data.splitlines()))

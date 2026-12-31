@@ -3,16 +3,15 @@ import json
 import subprocess
 
 from xdl_tools.coverage import require
-from ..mac.oracle import SOURCES
 from ..stage5.runner import edit
-from . import HERE
+from . import HERE, MAC_SOURCES
 
 FORMATS = ("v", "sv", "rtlil", "gates")
 QUERY = dict(version=1, top="Mac2.xdl", libs=["Mac1.xdl", "Mul8.xdl"],
              emit=["ir", "timing", "netmap", *FORMATS])
 EXTERNAL = ["board.xdlt", "reset.xdlt"]
-FILES = (*SOURCES, HERE/"board.xdlt", HERE/"reset.xdlt")
-TOP = SOURCES[0].read_text()
+FILES = (*MAC_SOURCES, HERE/"board.xdlt", HERE/"reset.xdlt")
+TOP = MAC_SOURCES[0].read_text()
 RESET = (HERE/"reset.xdlt").read_text()
 INPUT = edit(RESET, "reset rst", "input rst")
 INLINE = edit(TOP, "    sync rising", "    timing reset rst relative rising(clk) min 0.1ns max 0.2ns\n    sync rising")

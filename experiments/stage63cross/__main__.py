@@ -17,7 +17,7 @@ from ..stage5.runner import edit
 from ..stage6a.oracle import vectors_text, verify_trace
 from ..syntax.check import simulate
 from ..syntax.verify_rtl import ToolFailure, run, write_dut
-from . import HERE, edits, sta
+from . import HERE, edits, input_name, sta
 
 
 def simulate_export(work, case, fmt, rtl, fault=None):
@@ -86,7 +86,7 @@ def logic(work, exe, name, build, case):
 
 def inputs():
     files = [*edits.FILES, HERE/"scene.toml", HERE.parent/"mac/oracle.py"]
-    return {str(path.relative_to(HERE.parents[1])): digest(path) for path in files}
+    return {input_name(path): digest(path) for path in files}
 
 
 def main():
