@@ -1,0 +1,236 @@
+{
+  "compiler": "xdl 0.1.0-alpha",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "cases": [
+    {
+      "top": "frame",
+      "n": 1,
+      "w": 1,
+      "reset_and_induction": [
+        "v",
+        "sv",
+        "rtlil",
+        "gates"
+      ]
+    },
+    {
+      "top": "frame",
+      "n": 2,
+      "w": 4,
+      "reset_and_induction": [
+        "v",
+        "sv",
+        "rtlil",
+        "gates"
+      ]
+    },
+    {
+      "top": "frame",
+      "n": 3,
+      "w": 65,
+      "reset_and_induction": [
+        "v",
+        "sv",
+        "rtlil",
+        "gates"
+      ]
+    },
+    {
+      "top": "frame",
+      "n": 5,
+      "w": 8,
+      "reset_and_induction": [
+        "v",
+        "sv",
+        "rtlil",
+        "gates"
+      ]
+    },
+    {
+      "top": "frame",
+      "n": 8,
+      "w": 8,
+      "reset_and_induction": [
+        "v",
+        "sv",
+        "rtlil",
+        "gates"
+      ]
+    },
+    {
+      "top": "frame",
+      "n": 17,
+      "w": 4,
+      "reset_and_induction": [
+        "v",
+        "sv",
+        "rtlil",
+        "gates"
+      ]
+    },
+    {
+      "top": "writeback",
+      "n": 1,
+      "w": 1,
+      "reset_and_induction": [
+        "v",
+        "sv",
+        "rtlil",
+        "gates"
+      ]
+    },
+    {
+      "top": "writeback",
+      "n": 2,
+      "w": 4,
+      "reset_and_induction": [
+        "v",
+        "sv",
+        "rtlil",
+        "gates"
+      ]
+    },
+    {
+      "top": "writeback",
+      "n": 3,
+      "w": 65,
+      "reset_and_induction": [
+        "v",
+        "sv",
+        "rtlil",
+        "gates"
+      ]
+    },
+    {
+      "top": "writeback",
+      "n": 5,
+      "w": 8,
+      "reset_and_induction": [
+        "v",
+        "sv",
+        "rtlil",
+        "gates"
+      ]
+    },
+    {
+      "top": "writeback",
+      "n": 8,
+      "w": 8,
+      "reset_and_induction": [
+        "v",
+        "sv",
+        "rtlil",
+        "gates"
+      ]
+    },
+    {
+      "top": "writeback",
+      "n": 17,
+      "w": 4,
+      "reset_and_induction": [
+        "v",
+        "sv",
+        "rtlil",
+        "gates"
+      ]
+    }
+  ],
+  "last_tied_to_valid": {
+    "v": [
+      {
+        "step": 2,
+        "correct": 0,
+        "expected_grant": 1,
+        "final_item": 1,
+        "grant": 1,
+        "hand_final": 0,
+        "hand_grant": 1,
+        "related": 1,
+        "tail": 0
+      },
+      {
+        "step": 3,
+        "correct": 0,
+        "expected_grant": 1,
+        "final_item": 1,
+        "grant": 2,
+        "hand_final": 0,
+        "hand_grant": 1,
+        "related": 0,
+        "tail": 0
+      }
+    ],
+    "sv": [
+      {
+        "step": 2,
+        "correct": 0,
+        "expected_grant": 1,
+        "final_item": 1,
+        "grant": 1,
+        "hand_final": 0,
+        "hand_grant": 1,
+        "related": 1,
+        "tail": 0
+      },
+      {
+        "step": 3,
+        "correct": 0,
+        "expected_grant": 1,
+        "final_item": 1,
+        "grant": 2,
+        "hand_final": 0,
+        "hand_grant": 1,
+        "related": 0,
+        "tail": 0
+      }
+    ],
+    "rtlil": [
+      {
+        "step": 2,
+        "correct": 0,
+        "expected_grant": 1,
+        "final_item": 1,
+        "grant": 1,
+        "hand_final": 0,
+        "hand_grant": 1,
+        "related": 1,
+        "tail": 0
+      },
+      {
+        "step": 3,
+        "correct": 0,
+        "expected_grant": 1,
+        "final_item": 1,
+        "grant": 2,
+        "hand_final": 0,
+        "hand_grant": 1,
+        "related": 0,
+        "tail": 0
+      }
+    ],
+    "gates": [
+      {
+        "step": 2,
+        "correct": 0,
+        "expected_grant": 1,
+        "final_item": 1,
+        "grant": 1,
+        "hand_final": 0,
+        "hand_grant": 1,
+        "related": 1,
+        "tail": 0
+      },
+      {
+        "step": 3,
+        "correct": 0,
+        "expected_grant": 1,
+        "final_item": 1,
+        "grant": 2,
+        "hand_final": 0,
+        "hand_grant": 1,
+        "related": 0,
+        "tail": 0
+      }
+    ]
+  }
+}
