@@ -12,9 +12,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/DreamZora/xdl"><img src="docs/badges/github.svg" height="24" alt="GitHub 儲存庫"></a>
-  <a href="https://github.com/DreamZora/xdl/releases/tag/v0.1.0a1"><img src="docs/badges/release.svg" height="24" alt="預發行版 0.1.0 Alpha 1"></a>
-  <a href="https://github.com/DreamZora/xdl/issues"><img src="docs/badges/issues.svg" height="24" alt="回報問題"></a>
+  <a href="https://github.com/DreamZora/xdl"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/mark-github-dark.svg"><img
+    src="https://raw.githubusercontent.com/primer/octicons/29e4a4b83fd280f6bb05ac903e5ea36aa80001b7/icons/mark-github-16.svg" width="16" height="16" align="middle" alt=""></picture>&nbsp;GitHub</a>&nbsp;
+  <a href="https://github.com/DreamZora/xdl/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/tag-dark.svg"><img
+    src="https://raw.githubusercontent.com/primer/octicons/29e4a4b83fd280f6bb05ac903e5ea36aa80001b7/icons/tag-16.svg" width="16" height="16" align="middle" alt=""></picture>&nbsp;發行版</a>&nbsp;
+  <a href="https://github.com/DreamZora/xdl/issues"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/issue-opened-dark.svg"><img
+    src="https://raw.githubusercontent.com/primer/octicons/29e4a4b83fd280f6bb05ac903e5ea36aa80001b7/icons/issue-opened-16.svg" width="16" height="16" align="middle" alt=""></picture>&nbsp;議題</a>&nbsp;
+  <a href="https://github.com/DreamZora/xdl/actions/workflows/ci.yml"><img src="https://github.com/DreamZora/xdl/actions/workflows/ci.yml/badge.svg?branch=main" align="middle" alt="CI"></a>
 </p>
 
 <p align="center">
