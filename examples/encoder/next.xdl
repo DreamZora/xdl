@@ -1,8 +1,18 @@
-module Encoder(
-    in req: uint[4], out valid: bit, out index_out: uint[2]
+module Encoder[W: pos = 4, const INDEX_BITS = $uint_bits(W - 1)](
+    in req: uint[W], out valid: bit, out index_out: uint[INDEX_BITS]
 ) {
-    drive valid = req != 0
-    drive index_out = bit_at(req, 3) ? 3 :
-                      bit_at(req, 2) ? 2 :
-                      bit_at(req, 1) ? 1 : 0
+    struct Choice { requested: bit, index: uint[INDEX_BITS] }
+    array Lanes[W]: Choice
+
+    // Higher lanes win. With no requests, the leftmost lane (index 0) survives.
+    fn higher(left: Choice, right: Choice) -> Choice {
+        return right.requested ? right : left
+    }
+
+    for i in W {
+        let lane[i] = Choice(requested = bit_at(req, i), index = i)
+    }
+    let winner = array_reduce(array_collect(Lanes, lane), higher)
+    drive valid = winner.requested
+    drive index_out = winner.index
 }

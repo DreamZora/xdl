@@ -1,0 +1,5 @@
+{"inputs":{"rst":1,"req_a":0,"req_b":0}}
+{"inputs":{"rst":0,"req_a":0,"req_b":0}}
+{"inputs":{"rst":0,"req_a":1,"req_b":0}}
+{"inputs":{"rst":0,"req_a":1,"req_b":1}}
+{"inputs":{"rst":0,"req_a":1,"req_b":1}}

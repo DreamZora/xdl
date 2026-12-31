@@ -1,0 +1,8 @@
+{"inputs":{"req":0},"expect":{"valid":0,"index_out":0}}
+{"inputs":{"req":1},"expect":{"valid":1,"index_out":0}}
+{"inputs":{"req":2},"expect":{"valid":1,"index_out":1}}
+{"inputs":{"req":3},"expect":{"valid":1,"index_out":1}}
+{"inputs":{"req":4},"expect":{"valid":1,"index_out":2}}
+{"inputs":{"req":6},"expect":{"valid":1,"index_out":2}}
+{"inputs":{"req":8},"expect":{"valid":1,"index_out":3}}
+{"inputs":{"req":15},"expect":{"valid":1,"index_out":3}}

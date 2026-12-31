@@ -1,0 +1,14 @@
+{"inputs":{"rst":1,"req_a":1,"req_b":1},"expect":{"grant_a":0,"grant_b":0}}
+{"inputs":{"rst":0,"req_a":1,"req_b":1},"before":{"grant_a":0,"grant_b":0},"expect":{"grant_a":1,"grant_b":0}}
+{"inputs":{"rst":0,"req_a":1,"req_b":1},"before":{"grant_a":1,"grant_b":0},"expect":{"grant_a":0,"grant_b":1}}
+{"inputs":{"rst":0,"req_a":1,"req_b":1},"before":{"grant_a":0,"grant_b":1},"expect":{"grant_a":1,"grant_b":0}}
+{"inputs":{"rst":0,"req_a":0,"req_b":0},"before":{"grant_a":1,"grant_b":0},"expect":{"grant_a":0,"grant_b":0}}
+{"inputs":{"rst":0,"req_a":1,"req_b":1},"before":{"grant_a":0,"grant_b":0},"expect":{"grant_a":0,"grant_b":1}}
+{"inputs":{"rst":0,"req_a":1,"req_b":0},"before":{"grant_a":0,"grant_b":1},"expect":{"grant_a":1,"grant_b":0}}
+{"inputs":{"rst":0,"req_a":1,"req_b":0},"before":{"grant_a":1,"grant_b":0},"expect":{"grant_a":1,"grant_b":0}}
+{"inputs":{"rst":0,"req_a":1,"req_b":1},"before":{"grant_a":1,"grant_b":0},"expect":{"grant_a":0,"grant_b":1}}
+{"inputs":{"rst":0,"req_a":0,"req_b":1},"before":{"grant_a":0,"grant_b":1},"expect":{"grant_a":0,"grant_b":1}}
+{"inputs":{"rst":0,"req_a":0,"req_b":0},"before":{"grant_a":0,"grant_b":1},"expect":{"grant_a":0,"grant_b":0}}
+{"inputs":{"rst":0,"req_a":1,"req_b":1},"before":{"grant_a":0,"grant_b":0},"expect":{"grant_a":1,"grant_b":0}}
+{"inputs":{"rst":1,"req_a":1,"req_b":1},"before":{"grant_a":1,"grant_b":0},"expect":{"grant_a":0,"grant_b":0}}
+{"inputs":{"rst":0,"req_a":1,"req_b":1},"before":{"grant_a":0,"grant_b":0},"expect":{"grant_a":1,"grant_b":0}}

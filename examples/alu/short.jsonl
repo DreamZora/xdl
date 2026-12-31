@@ -1,0 +1,6 @@
+{"inputs":{"a":255,"b":3,"op":0},"expect":{"y":2}}
+{"inputs":{"a":2,"b":5,"op":1},"expect":{"y":253}}
+{"inputs":{"a":204,"b":170,"op":2},"expect":{"y":102}}
+{"inputs":{"a":204,"b":170,"op":3},"expect":{"y":136}}
+{"inputs":{"a":127,"b":1,"op":0},"expect":{"y":128}}
+{"inputs":{"a":255,"b":255,"op":1},"expect":{"y":0}}

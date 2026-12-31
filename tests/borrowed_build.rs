@@ -77,9 +77,9 @@ fn timing_failure_and_rebinding_preserve_observations_and_existing_snapshots() {
     let mut p = Project::default();
     let files = Files::from([(
         "top".into(),
-        include_str!("../examples/pipeline/next.xdl").to_owned(),
+        include_str!("../examples/edge_detect/next.xdl").to_owned(),
     )]);
-    let timing = [("budget", "timing for Pipeline { clock clk = 50MHz }")];
+    let timing = [("budget", "timing for EdgeDetect { clock clk = 50MHz }")];
     let params = BTreeMap::new();
     let old = p
         .build_with_timing(&files, "top", &params, &timing)
@@ -90,17 +90,17 @@ fn timing_failure_and_rebinding_preserve_observations_and_existing_snapshots() {
         .build_with_libraries_ref(&files, "top", &params, &timing, &empty, &empty)
         .unwrap();
     assert!(Arc::ptr_eq(&reused.timing, &old.timing));
-    assert_eq!(reused.reused, ["Pipeline"]);
+    assert_eq!(reused.reused, ["EdgeDetect"]);
     assert!(reused.rebuilt.is_empty() && !reused.timing_rebound);
     assert!(p
         .build_with_libraries_ref(&files, "top", &params, &[("budget", "bad")], &empty, &empty)
         .is_err());
     let (again, _) = p.build_profiled(&files, "top", &params, &timing).unwrap();
     assert!(!again.timing_rebound && again.rebuilt.is_empty());
-    assert_eq!(again.reused, ["Pipeline"]);
+    assert_eq!(again.reused, ["EdgeDetect"]);
     let rebound = borrowed(&mut p, &files).unwrap();
     assert!(rebound.timing_rebound && rebound.timing.clocks.is_empty());
-    assert_eq!(rebound.reused, ["Pipeline"]);
+    assert_eq!(rebound.reused, ["EdgeDetect"]);
     assert_eq!(old.timing.clocks.len(), 1);
     assert!(old.timing_rebound && old.reused.is_empty());
 }

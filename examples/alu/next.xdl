@@ -1,7 +1,12 @@
 module Alu[W: pos = 8](
     in a: uint[W], in b: uint[W], in op: uint[2], out y: uint[W]
 ) {
-    drive y = op == 0 ? a +% b :
-              op == 1 ? a -% b :
-              op == 2 ? a ^ b : a & b
+    const ADD = 0
+    const SUB = 1
+    const XOR = 2
+
+    // Arithmetic wraps at W bits. Opcode 3 selects AND.
+    drive y = op == ADD ? a +% b :
+              op == SUB ? a -% b :
+              op == XOR ? a ^ b : a & b
 }

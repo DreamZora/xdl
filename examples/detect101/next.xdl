@@ -1,16 +1,16 @@
 module Detect101(
     in clk: clock, in rst: bit, in serial_in: bit, out hit: bit
 ) {
-    const IDLE = 0
-    const SEEN_1 = 1
-    const SEEN_10 = 2
+    enum Prefix { Empty, One, OneZero }
 
     sync rising(clk) reset high(rst) {
-        reg prefix: uint[2] = IDLE
+        reg prefix: Prefix = Prefix.Empty
         reg matched: bit = 0
 
-        next prefix = serial_in ? SEEN_1 : ((prefix == SEEN_1) ? SEEN_10 : IDLE)
-        next matched = serial_in & (prefix == SEEN_10)
+        // The final 1 of a match also starts the next prefix: 10101 hits twice.
+        next prefix = serial_in ? Prefix.One :
+                      (prefix == Prefix.One ? Prefix.OneZero : Prefix.Empty)
+        next matched = serial_in & (prefix == Prefix.OneZero)
         drive hit = matched
     }
 }

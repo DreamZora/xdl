@@ -2,17 +2,16 @@ module Pipeline[W: pos = 8](
     in clk: clock, in rst: bit, in valid_in: bit, in data_in: uint[W],
     out valid_out: bit, out data_out: uint[W]
 ) {
-    sync rising(clk) reset high(rst) {
-        reg v1: bit = 0
-        reg v2: bit = 0
-        reg d1: uint[W] = 0
-        reg d2: uint[W] = 0
+    struct Token { valid: bit, data: uint[W] }
 
-        next v1 = valid_in
-        next v2 = v1
-        next d1 = data_in
-        next d2 = d1
-        drive valid_out = v2
-        drive data_out = v2 ? d2 : 0
+    sync rising(clk) reset high(rst) {
+        reg first: Token = Token.zero
+        reg second: Token = Token.zero
+
+        // The whole token advances, including bubbles. Only mask the output.
+        next first = Token(valid = valid_in, data = data_in)
+        next second = first
+        drive valid_out = second.valid
+        drive data_out = second.valid ? second.data : 0
     }
 }

@@ -15,4 +15,11 @@ module Arbiter(
         drive grant_a = won_a
         drive grant_b = won_b
     }
+
+    // The registered grants answer the requests sampled on this same edge.
+    verify rising(clk) after reset high(rst) {
+        assert exclusive: !(grant_a & grant_b)
+        assert answered: (grant_a | grant_b) == (req_a | req_b)
+        cover contention: req_a & req_b
+    }
 }

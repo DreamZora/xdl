@@ -4,7 +4,9 @@ module Pwm[W: pos = 3](
     sync rising(clk) reset high(rst) {
         reg phase: uint[W] = 0
         reg level: bit = 0
-        let active = (phase +& 0) < duty
+        // The extra duty bit permits a full period at 100%.
+        let zero: bit = 0
+        let active = cat(zero, phase) < duty
 
         next phase = phase +% 1
         next level = active

@@ -1,5 +1,0 @@
-module Mux[W: pos = 8](
-    in a: uint[W], in b: uint[W], in sel: bit, out y: uint[W]
-) {
-    emit (sel ? b : a)
-}

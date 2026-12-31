@@ -1,0 +1,10 @@
+{"inputs":{"rst":1,"sample_in":1},"expect":{"pulse":0}}
+{"inputs":{"rst":0,"sample_in":1},"before":{"pulse":0},"expect":{"pulse":1}}
+{"inputs":{"rst":0,"sample_in":1},"before":{"pulse":1},"expect":{"pulse":0}}
+{"inputs":{"rst":0,"sample_in":0},"before":{"pulse":0},"expect":{"pulse":0}}
+{"inputs":{"rst":0,"sample_in":0},"before":{"pulse":0},"expect":{"pulse":0}}
+{"inputs":{"rst":0,"sample_in":1},"before":{"pulse":0},"expect":{"pulse":1}}
+{"inputs":{"rst":0,"sample_in":0},"before":{"pulse":1},"expect":{"pulse":0}}
+{"inputs":{"rst":0,"sample_in":1},"before":{"pulse":0},"expect":{"pulse":1}}
+{"inputs":{"rst":1,"sample_in":1},"before":{"pulse":1},"expect":{"pulse":0}}
+{"inputs":{"rst":0,"sample_in":1},"before":{"pulse":0},"expect":{"pulse":1}}

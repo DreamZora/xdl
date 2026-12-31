@@ -1,0 +1,13 @@
+{"inputs":{"rst":1,"serial_in":1},"expect":{"hit":0}}
+{"inputs":{"rst":0,"serial_in":1},"before":{"hit":0},"expect":{"hit":0}}
+{"inputs":{"rst":0,"serial_in":0},"before":{"hit":0},"expect":{"hit":0}}
+{"inputs":{"rst":0,"serial_in":1},"before":{"hit":0},"expect":{"hit":1}}
+{"inputs":{"rst":0,"serial_in":0},"before":{"hit":1},"expect":{"hit":0}}
+{"inputs":{"rst":0,"serial_in":1},"before":{"hit":0},"expect":{"hit":1}}
+{"inputs":{"rst":0,"serial_in":1},"before":{"hit":1},"expect":{"hit":0}}
+{"inputs":{"rst":0,"serial_in":1},"before":{"hit":0},"expect":{"hit":0}}
+{"inputs":{"rst":0,"serial_in":0},"before":{"hit":0},"expect":{"hit":0}}
+{"inputs":{"rst":0,"serial_in":1},"before":{"hit":0},"expect":{"hit":1}}
+{"inputs":{"rst":0,"serial_in":0},"before":{"hit":1},"expect":{"hit":0}}
+{"inputs":{"rst":1,"serial_in":0},"before":{"hit":0},"expect":{"hit":0}}
+{"inputs":{"rst":0,"serial_in":1},"before":{"hit":0},"expect":{"hit":0}}

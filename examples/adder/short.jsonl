@@ -1,0 +1,6 @@
+{"inputs":{"a":0,"b":0,"cin":0},"expect":{"sum_out":0,"carry":0}}
+{"inputs":{"a":34,"b":17,"cin":1},"expect":{"sum_out":52,"carry":0}}
+{"inputs":{"a":128,"b":127,"cin":0},"expect":{"sum_out":255,"carry":0}}
+{"inputs":{"a":128,"b":127,"cin":1},"expect":{"sum_out":0,"carry":1}}
+{"inputs":{"a":255,"b":1,"cin":0},"expect":{"sum_out":0,"carry":1}}
+{"inputs":{"a":255,"b":255,"cin":1},"expect":{"sum_out":255,"carry":1}}

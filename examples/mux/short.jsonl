@@ -1,0 +1,4 @@
+{"inputs":{"a":0,"b":255,"sel":0},"expect":{"y":0}}
+{"inputs":{"a":0,"b":255,"sel":1},"expect":{"y":255}}
+{"inputs":{"a":170,"b":85,"sel":0},"expect":{"y":170}}
+{"inputs":{"a":170,"b":85,"sel":1},"expect":{"y":85}}
