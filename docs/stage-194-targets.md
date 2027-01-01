@@ -66,6 +66,8 @@
 
 [后续实际配置](stage-194-cv.md)将原表中的六个片内来源接到两个水平输出。直接声明与编制包各交付 36 种组合并撤回，读取四字节就能恢复每条线和极性。逐一翻转 32 个选择位均被检出。上游 V11 还需要 PRAM 选源信息，不能把两个 RCLK 输入当作两个独立封装脚。
 
+[双五输入表和跨区数据](stage-194-cv-logic.md)另经公开位表独立复查。ALM 0 和 5 行坐标方向相反，两半共用地址位。跨区题的两条 H3 数据线占两份容量，三条时钟分支中两条共用前五个开关。没有从地址输入端的逻辑电平推断 GOUT 和 GIN 实际极性。
+
 ## Titanium Ti60F225C4
 
 [Efinix 型号表](https://www.efinixinc.com/shop/ti60.php)和[套件手册 v2.0](https://www.efinixinc.com/docs/ti60f225-devkit-ug-v2.0.pdf#page=17)支持选择 FBGA225、商规速度级 4。锁定的 [LiteX-Boards 平台](https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/efinix_ti60_f225_dev_kit.py)却声明 C3。其 B7/A7 是检查[差分时钟漏接](https://github.com/litex-hub/litex-boards/pull/932)的板级样本，不能替换目标料号、给 C4 提供时序或导入为器件默认接线。
