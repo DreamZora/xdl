@@ -1,2 +1,9 @@
 __pycache__/
+
+# Rebuildable output
 /target/
+
+# Local tools, private archives and Git checkouts are not build caches.
+/.tools/
+/.archives/
+/.worktrees/
