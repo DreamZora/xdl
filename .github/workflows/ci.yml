@@ -3,6 +3,11 @@ name: CI
 on:
   pull_request:
   workflow_dispatch:
+    inputs:
+      rtl_baseline:
+        description: 'Optional full ancestor commit for a paired RTL and map benchmark'
+        required: false
+        type: string
   workflow_call:
 
 permissions:
@@ -81,6 +86,15 @@ jobs:
           python3 -B -m experiments.stage5.check_extra --compiler target/release/xumi
           python3 -B -m experiments.stage8a.small --compiler target/release/xumi
 
+      - name: Replay RTL locations, compare both languages and check all four synthesis targets
+        run: |
+          x=target/release/xumi
+          python3 -B -m experiments.rtl_map --compiler "$x"
+          "$x" examples/storage/ram.xum -P D=3 --emit netmap -o "$RUNNER_TEMP/ram.netmap"
+          "$x" resources examples/storage/ram.xum -P D=3 --verify-map "$RUNNER_TEMP/ram.netmap" \
+            --synth all --yosys "$(command -v yosys)" > "$RUNNER_TEMP/resources.json"
+          jq -e '.status == "ok" and (.generic | length == 4)' "$RUNNER_TEMP/resources.json"
+
   orc:
     name: LLVM ORC
     runs-on: ubuntu-26.04
@@ -102,3 +116,38 @@ jobs:
             --test orc_events --test orc_edits --test orc_semantics --test orc_wide \
             --test orc_width_source --test sim_expansion
           sh .agents/skills/xumi/scripts/check-examples.sh target/debug/xumi stdlib orc
+
+  compare-rtl:
+    if: github.event_name == 'workflow_dispatch' && inputs.rtl_baseline != ''
+    name: Paired RTL and map delivery
+    runs-on: ubuntu-26.04
+    timeout-minutes: 35
+    env:
+      BASE: ${{ inputs.rtl_baseline }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build both revisions with the same toolchain
+        run: |
+          [[ "$BASE" =~ ^[0-9a-f]{64}$ ]]
+          git merge-base --is-ancestor "$BASE" HEAD
+          python3 -B -m experiments.evidence_guard "$BASE"
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends time
+          mkdir "$RUNNER_TEMP/base"
+          git archive "$BASE" | tar -xf - -C "$RUNNER_TEMP/base"
+          (cd "$RUNNER_TEMP/base" && cargo build --locked --release --bin xumi)
+          cargo build --locked --release --bin xumi
+      - name: Check identical outputs before timing
+        run: |
+          python3 -B -m experiments.rtl_map.bench "$RUNNER_TEMP/base/target/release/xumi" \
+            target/release/xumi --base-rev "$BASE" --candidate-rev "$GITHUB_SHA" \
+            --out "$RUNNER_TEMP/rtl-map.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: rtl-map-bench
+          path: ${{ runner.temp }}/rtl-map.json
+          if-no-files-found: error
