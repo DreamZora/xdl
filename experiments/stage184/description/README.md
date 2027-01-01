@@ -45,3 +45,21 @@ xumi implement "$d/examples/demo.xum" --device-data "$d" --pins "$d/examples/pin
 仅给裸图会遗漏这条条件。无论使用 `implement`、显式布局提案、带索引的交付还是 CLI，
 都不能把该图当成不需要绑定的旧包。具名提案必须用原始描述和时序条件复查，改回总量 2 后输出 `6e`。
 尝试把相同名称的另一物理图的绑定给当前候选，必须在交付前拒绝。旧二进制开关包保持原调用。
+
+## 同一物理位跨站时，先报表内别名，再给出声明位置
+
+[第三轮首次运行](https://github.com/DreamZora/xumi/actions/runs/53183405584)中，
+[rye](../../stage196/devices/rye/device.toml) 的小表第 7 行也指向位 5 后，
+`43051ffc` 在 `device.toml` 第 74 行只报 `row 7: aliased parameter offset 5`。
+位 5 同时出现在 oat 表的物理行 2、7 和 furrow 表的物理行 7。
+不能把编制时的站内别名检查推迟到布局，也不能把不同站同位声明直接判成同时反写。
+[FPGA Interchange #76](https://github.com/chipsalliance/python-fpga-interchange/issues/76)
+同样需要区分共用一张物理表和实际方程不相容；这里核对的是声明，未选定任何方程。
+
+用[双出口公开器件](../../stage187/fracture/part/device.toml)独立回归。只在 upper 把
+`start=0` 展开为 0～31 的偏移序列，再将第 16 项（从 0 起）改为 1。
+`inputs` 顺序下的逻辑行 4、8 都指向偏移 1，物理表行却是 1、16。故障应仍在
+upper 模式拒绝，并定位到站点、表名、物理行和位 33（基址 32 加偏移 1），
+另列 wide 的物理行 33；tap 不含此位。单独改回 16，跨站重叠仍须允许制包。
+另在[表树](../../stage187/structures/tree/device.toml)把根起点从 8 改为 7，
+应报根表第 0 行与 right 第 3 行共用位 7。补充定位不能掩盖此前的自环、错脚等错误。
