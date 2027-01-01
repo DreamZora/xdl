@@ -9,3 +9,24 @@
 - **不对齐和分区**。复用[三条 101 字记录](../experiments/stage191/device.toml)，改变第 3,219 位，只重算一个记录，位于同一存储字节内的相邻帧不能误失效。独立检查字 0 为 1 和字 50 为 `0320`，其他记录、填充不变，重新计算流校验。清零后保留全零记录。
 - **身份**。[上游反例](studies/pir-regressions.md)中相同局部编号不代表相同物理对象；在传输层同序号也不代表同一帧。更改任一包头、协议、帧地址或位序，整份传输缓存失效。错位数、非二进制值、遗漏来源或过长字段不得命中旧缓存。缓存自身不作可搬移检查点。
 - **采用条件**。每次与干净编码逐字节对照，核对真实复用、重算与未发送数量。Actions 运行 `cargo test --locked --test fabric_frame_cache --test fabric_encode --test fabric_frames --test fabric_incremental`。另按[两族连续改稿与 RAM 回放](../experiments/stage193/README.md)检查生产、恢复和等待时间。不能用复用数量推断加速。
+
+## 改一个位，哪些字节需要重算？
+
+[常驻交付](stage-193.md)给[增量编码器](../src/fabric/encode/cache.rs)传入本次复查后的完整配置和上一次成功发布的帧缓存。每次都检查二进制值、范围、扫描预算、来源覆盖和非零位实际发送。配方按内容逐项匹配，不凭地址、帧编号或文件名判断。普通 `encode` 不建立缓存。
+
+1. 按当前配置重新判断 `when`。关闭的帧不写任何字节，连该帧的重置也不执行。刚打开的帧需要重新组包。普通来源比较完整位区间，包括上一次裁掉的尾部零。
+2. [分区帧](stage-191.md)用位掩码逐条比对来源，未变记录沿用原数据字节和纠错位；字段、覆盖与区间填充仍逐条处理。固定宽度记录按本包内偏移读取，前一包长度变化不会使后面的记录错位。
+3. 数据相同且本帧有效的 CRC 初值相同时，复用整包和末尾寄存器。有效初值不同而本包不含校验字时，沿用字节并续算 CRC；有校验字时，用原负载重新组包。从上次结果独立构造的新缓存随本次交付一起提交，失败不修改旧缓存。
+
+### 复用报告
+
+| 字段 | 口径 |
+| --- | --- |
+| `invalidated` | 首稿为 `cold`。配方或配置规模不符为 `recipe` 或 `size`；可比较时为 `null`。 |
+| `frames` | `recipe.frames` 总项数，等于 `reused_frames`、`rebuilt_frames` 与 `skipped_frames` 之和。未触发单列，不计复用。 |
+| `reused_bytes`、`rebuilt_bytes` | 按整包归类，合计为完整镜像字节数；不按恰好同值的字节推算。 |
+| `replayed_crc_frames` | 已复用字节但需要续算 CRC 的包数，是复用包的子集。 |
+| `newly_enabled_frames`、`changed_payload_frames`、`changed_crc_frames` | 有可比基线时，按刚激活、来源变化、仅校验依赖变化区分重组原因。`first_rebuilt_frame` 是第一个重组的配方下标，从零起。 |
+| `reused_records`、`rebuilt_records` | 仅指 `bank.records` 的数据部分，和整包计数不可相加。包内一条记录变化会重组该包，其余记录可继续复用。 |
+
+[回归](../tests/fabric_frame_cache.rs)与[两族连续改稿](../experiments/stage193/README.md)分别验证传输行为和端到端结果。计时须包含重做的物理复查、全量镜像落盘和发布。

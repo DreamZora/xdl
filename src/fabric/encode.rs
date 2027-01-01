@@ -3,11 +3,13 @@
 //! device data. CRC fields cover every byte since reset, including prior CRCs.
 use serde::{Deserialize, Serialize};
 mod bank;
+mod cache;
 mod packed;
 pub use bank::Bank;
+pub use cache::{encode_incremental, FrameCache};
 use packed::Config;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Recipe {
     pub order: Order,
@@ -15,21 +17,21 @@ pub struct Recipe {
     pub frames: Vec<Frame>,
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Copy, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Order {
     Msb,
     Lsb,
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Copy, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Crc {
     CcittFalse,
     X25,
 }
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Frame {
     /// (First bit, bit count). Issue this record if any selected bit is set.
@@ -82,6 +84,22 @@ struct Stream {
 }
 
 impl Stream {
+    fn new(crc: Crc) -> Self {
+        Self {
+            bytes: Vec::new(),
+            crc,
+            register: u16::MAX,
+        }
+    }
+
+    fn incoming(&self, frame: &Frame) -> u16 {
+        if frame.reset {
+            u16::MAX
+        } else {
+            self.register
+        }
+    }
+
     fn write(&mut self, bytes: &[u8]) {
         self.bytes.extend_from_slice(bytes);
         let mut reg = self.register;
@@ -110,9 +128,7 @@ impl Stream {
     }
 
     fn packet(&mut self, frame: &Frame, payload: &[u8]) -> Result<(), String> {
-        if frame.reset {
-            self.register = u16::MAX;
-        }
+        self.register = self.incoming(frame);
         self.write(&frame.prefix);
         match frame.length {
             0 => (),
@@ -141,13 +157,7 @@ impl Stream {
 }
 
 impl Config {
-    fn frame(
-        &mut self,
-        stream: &mut Stream,
-        frame: &Frame,
-        order: Order,
-        payload: &mut Vec<u8>,
-    ) -> Result<(), String> {
+    fn enabled(&mut self, frame: &Frame) -> Result<bool, String> {
         if frame.prefix.len() + frame.data.len() + frame.suffix.len() > 256 {
             return Err("more than 256 fixed bytes in a frame".into());
         }
@@ -165,9 +175,10 @@ impl Config {
             let size = bytes.checked_mul(8).ok_or("source bit count overflow")?;
             self.cover(start, size, enabled)?;
         }
-        if !enabled {
-            return Ok(());
-        }
+        Ok(enabled)
+    }
+
+    fn payload(&self, frame: &Frame, order: Order, payload: &mut Vec<u8>) {
         payload.clear();
         payload.extend_from_slice(&frame.data);
         if let Some((start, bytes)) = frame.source {
@@ -178,15 +189,35 @@ impl Config {
                 }
             }
         }
-        if let Some(bank) = &frame.bank {
-            bank.append(self, order, payload)?;
-        }
         if frame.trim {
             while payload.last() == Some(&0) {
                 payload.pop();
             }
         }
+    }
+
+    fn frame(
+        &mut self,
+        stream: &mut Stream,
+        frame: &Frame,
+        order: Order,
+        payload: &mut Vec<u8>,
+    ) -> Result<(), String> {
+        if !self.enabled(frame)? {
+            return Ok(());
+        }
+        self.payload(frame, order, payload);
+        if let Some(bank) = &frame.bank {
+            bank.append(self, order, payload, |_, _, _, _| false)?;
+        }
         stream.packet(frame, payload)
+    }
+
+    fn finish(&self, stream: &Stream) -> Result<(), String> {
+        if !self.verify()? || stream.bytes.is_empty() {
+            return Err("no active configuration payload".into());
+        }
+        Ok(())
     }
 }
 
@@ -194,19 +225,13 @@ impl Config {
 /// independent of host byte order. Never return a prefix on an invalid frame.
 pub fn encode(bits: &[u8], recipe: &Recipe) -> Result<Vec<u8>, String> {
     let mut config = Config::new(bits)?;
-    let mut stream = Stream {
-        bytes: Vec::new(),
-        crc: recipe.crc,
-        register: u16::MAX,
-    };
+    let mut stream = Stream::new(recipe.crc);
     let mut payload = Vec::new();
     for (index, frame) in recipe.frames.iter().enumerate() {
         config
             .frame(&mut stream, frame, recipe.order, &mut payload)
             .map_err(|message| format!("frame {index}: {message}"))?;
     }
-    if !config.verify()? || stream.bytes.is_empty() {
-        return Err("no active configuration payload".into());
-    }
+    config.finish(&stream)?;
     Ok(stream.bytes)
 }

@@ -138,6 +138,26 @@ impl Config {
         }
     }
 
+    pub fn into_packed(self) -> Vec<u8> {
+        self.bits
+    }
+
+    // Compare only the requested physical bits. Adjacent records can share
+    // both boundary bytes without depending on any of the same bits.
+    pub fn unchanged(&self, prior: &[u8], range: Range<usize>) -> bool {
+        let (bytes, left, right) = masks(range);
+        let old = &prior[bytes.clone()];
+        let new = &self.bits[bytes];
+        let last = old.len() - 1;
+        if last == 0 {
+            (old[0] ^ new[0]) & left & right == 0
+        } else {
+            (old[0] ^ new[0]) & left == 0
+                && (old[last] ^ new[last]) & right == 0
+                && old[1..last] == new[1..last]
+        }
+    }
+
     pub fn verify(&self) -> Result<bool, String> {
         let mut active = false;
         for (i, &source) in self.source.iter().enumerate() {

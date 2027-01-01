@@ -3,8 +3,9 @@
 use super::{Config, Order};
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
+use std::ops::Range;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Bank {
     frame_bytes: usize,
@@ -17,14 +18,14 @@ pub struct Bank {
     ecc: Option<Ecc>,
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Copy, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 enum Endian {
     Big,
     Little,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Record {
     region: u32,
@@ -32,7 +33,7 @@ struct Record {
     source: usize,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Field {
     field: Value,
@@ -40,7 +41,7 @@ struct Field {
     endian: Endian,
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Copy, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 enum Value {
     Region,
@@ -77,14 +78,14 @@ impl Field {
 
 /// Extended Hamming code. Supply parity-check column labels in physical
 /// bit order, including the gap where the check bits themselves will go.
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Ecc {
     at: usize,
     runs: Vec<Run>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Run {
     bits: u32,
@@ -158,6 +159,7 @@ impl Bank {
         config: &mut Config,
         order: Order,
         out: &mut Vec<u8>,
+        mut reuse: impl FnMut(&Config, Range<usize>, usize, &mut Vec<u8>) -> bool,
     ) -> Result<(), String> {
         if self.records.is_empty()
             || self.frame_bytes == 0
@@ -202,21 +204,24 @@ impl Bank {
                     .append(self, record, out)
                     .map_err(|e| format!("record {i}: {e}"))?;
             }
-            let start = out.len();
-            if let Some(ecc) = &self.ecc {
-                out.resize(start + self.frame_bytes, 0);
-                ecc.fill(config, record.source, width, &mut out[start..]);
-            } else {
-                config.append(record.source, self.frame_bytes, out);
-            }
-            if matches!(order, Order::Msb) {
-                for byte in &mut out[start..] {
-                    *byte = byte.reverse_bits();
+            let source = record.source..record.source + (bits - width);
+            if !reuse(config, source, self.frame_bytes, out) {
+                let start = out.len();
+                if let Some(ecc) = &self.ecc {
+                    out.resize(start + self.frame_bytes, 0);
+                    ecc.fill(config, record.source, width, &mut out[start..]);
+                } else {
+                    config.append(record.source, self.frame_bytes, out);
                 }
-            }
-            if matches!(self.endian, Endian::Big) {
-                for word in out[start..].chunks_exact_mut(self.word_bytes) {
-                    word.reverse();
+                if matches!(order, Order::Msb) {
+                    for byte in &mut out[start..] {
+                        *byte = byte.reverse_bits();
+                    }
+                }
+                if matches!(self.endian, Endian::Big) {
+                    for word in out[start..].chunks_exact_mut(self.word_bytes) {
+                        word.reverse();
+                    }
                 }
             }
             if self
