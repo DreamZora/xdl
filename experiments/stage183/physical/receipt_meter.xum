@@ -1,0 +1,14 @@
+// A delivery is posted only on its accepted final beat. Audit sees the
+// registered pulse one edge later, just as it does in the full system.
+module receipt_meter(
+    in clk: clock, in rst: bit, in valid: bit, in ready: bit, in last: bit,
+    out pending: bit, out count: uint[4]
+) {
+    sync rising(clk) reset high(rst) {
+        reg posted: bit = 0
+        inst ledger = audit(clk = clk, rst = rst, posted = posted)
+        next posted = valid & ready & last
+        drive pending = posted
+        drive count = ledger.count
+    }
+}

@@ -1,0 +1,5 @@
+version = 1
+top = "receipt_meter"
+source = "receipt_meter.xum"
+libs = ["../audit.xum"]
+tests = { commits = "commits.jsonl" }

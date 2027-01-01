@@ -1,0 +1,10 @@
+Pin_in "clk" Loc = "IO_SB_A8";
+Pin_in "rst" Loc = "IO_EB_B0";
+Pin_in "valid" Loc = "IO_EB_B1";
+Pin_in "ready" Loc = "IO_EB_B2";
+Pin_in "last" Loc = "IO_EB_B3";
+Pin_out "pending" Loc = "IO_EB_B4";
+Pin_out "count[0]" Loc = "IO_EB_B5";
+Pin_out "count[1]" Loc = "IO_EB_B6";
+Pin_out "count[2]" Loc = "IO_EB_B7";
+Pin_out "count[3]" Loc = "IO_EB_B8";

@@ -1,0 +1,8 @@
+// Count publications received on prior destination edges, not offers.
+module audit(in clk: clock, in rst: bit, in posted: bit, out count: uint[4]) {
+    sync rising(clk) reset high(rst) {
+        reg total: uint[4] = 0
+        next total = posted ? total +% 1 : total
+        drive count = total
+    }
+}
