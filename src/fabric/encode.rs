@@ -1,13 +1,15 @@
 //! Device packets are ordered records, not code. The only variable inputs are
 //! configuration bits assigned by the implementation and address ranges in the
-//! device data. CRC fields cover every byte since reset, including prior CRCs.
+//! device data. Local CRCs include prior check words but not transport framing.
 use serde::{Deserialize, Serialize};
 mod bank;
 mod cache;
 mod packed;
+mod transport;
 pub use bank::Bank;
 pub use cache::{encode_incremental, FrameCache};
 use packed::Config;
+pub use transport::{Header, Scope};
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -15,6 +17,24 @@ pub struct Recipe {
     pub order: Order,
     pub crc: Crc,
     pub frames: Vec<Frame>,
+    /// Width in bytes of the big-endian bit count outside each emitted packet.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub block_length: Option<u8>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub header: Vec<Header>,
+}
+
+impl Recipe {
+    /// A raw packet stream with no outer length fields or file header.
+    pub fn new(order: Order, crc: Crc, frames: Vec<Frame>) -> Self {
+        Self {
+            order,
+            crc,
+            frames,
+            block_length: None,
+            header: Vec::new(),
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Copy, Serialize, Deserialize)]
@@ -29,6 +49,7 @@ pub enum Order {
 pub enum Crc {
     CcittFalse,
     X25,
+    Umts,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
@@ -50,18 +71,24 @@ pub struct Frame {
     pub trim: bool,
     pub checksum: bool,
     pub suffix: Vec<u8>,
+    /// Zero bytes following the suffix, charged against the configuration budget.
+    #[serde(skip_serializing_if = "no_padding")]
+    pub zero_pad: usize,
 }
 
-// Both protocols use x^16+x^12+x^5+1. Keep the X25 register in
-// reflected form so the inner loop does not have to reverse each byte.
-const fn crc_table(reflected: bool) -> [u16; 256] {
+fn no_padding(bytes: &usize) -> bool {
+    *bytes == 0
+}
+
+// Keep X25 reflected to avoid reversing each byte in the inner loop.
+const fn crc_table(polynomial: u16, reflected: bool) -> [u16; 256] {
     let mut table = [0; 256];
     let mut i = 0;
     while i < 256 {
         let mut word = (i as u16) << 8;
         let mut n = 0;
         while n < 8 {
-            word = (word << 1) ^ if word & 0x8000 != 0 { 0x1021 } else { 0 };
+            word = (word << 1) ^ if word & 0x8000 != 0 { polynomial } else { 0 };
             n += 1;
         }
         if reflected {
@@ -74,40 +101,25 @@ const fn crc_table(reflected: bool) -> [u16; 256] {
     table
 }
 
-static NORMAL: [u16; 256] = crc_table(false);
-static REFLECTED: [u16; 256] = crc_table(true);
+static NORMAL: [u16; 256] = crc_table(0x1021, false);
+static REFLECTED: [u16; 256] = crc_table(0x1021, true);
+static UMTS: [u16; 256] = crc_table(0x8005, false);
 
-struct Stream {
-    bytes: Vec<u8>,
-    crc: Crc,
-    register: u16,
-}
-
-impl Stream {
-    fn new(crc: Crc) -> Self {
-        Self {
-            bytes: Vec::new(),
-            crc,
-            register: u16::MAX,
+impl Crc {
+    fn initial(self) -> u16 {
+        match self {
+            Crc::Umts => 0,
+            Crc::CcittFalse | Crc::X25 => u16::MAX,
         }
     }
 
-    fn incoming(&self, frame: &Frame) -> u16 {
-        if frame.reset {
-            u16::MAX
-        } else {
-            self.register
-        }
-    }
-
-    fn write(&mut self, bytes: &[u8]) {
-        self.bytes.extend_from_slice(bytes);
-        let mut reg = self.register;
-        match self.crc {
-            Crc::CcittFalse => {
+    fn update(self, mut reg: u16, bytes: &[u8]) -> u16 {
+        match self {
+            Crc::CcittFalse | Crc::Umts => {
+                let table = if self == Crc::Umts { &UMTS } else { &NORMAL };
                 for &byte in bytes {
                     let index = (reg >> 8) as u8 ^ byte;
-                    reg = (reg << 8) ^ NORMAL[index as usize];
+                    reg = (reg << 8) ^ table[index as usize];
                 }
             }
             Crc::X25 => {
@@ -117,12 +129,37 @@ impl Stream {
                 }
             }
         }
-        self.register = reg;
+        reg
+    }
+}
+
+struct Stream {
+    bytes: Vec<u8>,
+    crc: Crc,
+    register: u16,
+    block_length: usize,
+    header_len: usize,
+    overhead: usize,
+    blocks_crc: Option<u32>,
+}
+
+impl Stream {
+    fn incoming(&self, frame: &Frame) -> u16 {
+        if frame.reset {
+            self.crc.initial()
+        } else {
+            self.register
+        }
+    }
+
+    fn write(&mut self, bytes: &[u8]) {
+        self.bytes.extend_from_slice(bytes);
+        self.register = self.crc.update(self.register, bytes);
     }
 
     fn checksum(&mut self) {
         self.write(&match self.crc {
-            Crc::CcittFalse => self.register.to_be_bytes(),
+            Crc::CcittFalse | Crc::Umts => self.register.to_be_bytes(),
             Crc::X25 => (!self.register).to_le_bytes(),
         });
     }
@@ -152,6 +189,14 @@ impl Stream {
             self.checksum();
         }
         self.write(&frame.suffix);
+        if frame.zero_pad != 0 {
+            let start = self.bytes.len();
+            self.bytes
+                .try_reserve(frame.zero_pad)
+                .map_err(|_| "zero_pad exceeds output capacity")?;
+            self.bytes.resize(start + frame.zero_pad, 0);
+            self.register = self.crc.update(self.register, &self.bytes[start..]);
+        }
         Ok(())
     }
 }
@@ -174,6 +219,14 @@ impl Config {
         if let Some((start, bytes)) = frame.source {
             let size = bytes.checked_mul(8).ok_or("source bit count overflow")?;
             self.cover(start, size, enabled)?;
+        }
+        if frame.zero_pad != 0 {
+            self.charge(
+                frame
+                    .zero_pad
+                    .checked_mul(8)
+                    .ok_or("zero_pad bit count overflow")?,
+            )?;
         }
         Ok(enabled)
     }
@@ -210,11 +263,13 @@ impl Config {
         if let Some(bank) = &frame.bank {
             bank.append(self, order, payload, |_, _, _, _| false)?;
         }
-        stream.packet(frame, payload)
+        let start = stream.begin_block();
+        stream.packet(frame, payload)?;
+        stream.end_block(start)
     }
 
     fn finish(&self, stream: &Stream) -> Result<(), String> {
-        if !self.verify()? || stream.bytes.is_empty() {
+        if !self.verify()? || stream.bytes.len() == stream.overhead {
             return Err("no active configuration payload".into());
         }
         Ok(())
@@ -225,7 +280,7 @@ impl Config {
 /// independent of host byte order. Never return a prefix on an invalid frame.
 pub fn encode(bits: &[u8], recipe: &Recipe) -> Result<Vec<u8>, String> {
     let mut config = Config::new(bits)?;
-    let mut stream = Stream::new(recipe.crc);
+    let mut stream = Stream::new(recipe)?;
     let mut payload = Vec::new();
     for (index, frame) in recipe.frames.iter().enumerate() {
         config
@@ -233,5 +288,5 @@ pub fn encode(bits: &[u8], recipe: &Recipe) -> Result<Vec<u8>, String> {
             .map_err(|message| format!("frame {index}: {message}"))?;
     }
     config.finish(&stream)?;
-    Ok(stream.bytes)
+    Ok(stream.finish(&recipe.header))
 }

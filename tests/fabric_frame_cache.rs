@@ -183,3 +183,57 @@ fn cache_never_suppresses_coverage_errors_or_commits_a_failed_length() {
     let (_, _, miss) = transfer(&input, &recipe, Some(&second), [0, 1, 0]);
     assert_eq!(miss["invalidated"], "recipe");
 }
+
+#[test]
+fn outer_checksums_follow_hits_skips_and_crc_replay() {
+    let mut recipe: Recipe = serde_json::from_value(json!({
+        "order":"lsb", "crc":"umts","block_length":2,
+        "header":[{"crc32_mpeg2":"blocks"},{"crc32_mpeg2":"transfer"}],
+        "frames":[
+            {"source":[0,1]},
+            {"when":[0,1],"data":[27]},
+            {"data":[99],"zero_pad":2},
+            {"source":[8,1],"checksum":true,"zero_pad":4},
+            {"reset":true,"source":[16,1],"checksum":true}
+        ]
+    }))
+    .unwrap();
+    let off = bits(&[2, 3, 7]);
+    let (base, cold, _) = transfer(&off, &recipe, None, [0, 4, 1]);
+    assert_eq!(&base[64..74], &[0, 8, 2, 0, 24, 99, 0, 0, 0, 56]);
+    let (hit, _, report) = transfer(&off, &recipe, Some(&cold), [4, 0, 1]);
+    assert_eq!(hit, base);
+    assert_eq!(report["rebuilt_bytes"], 64 + 4 * 2);
+    let on = bits(&[1, 3, 7]);
+    let (edited, warm, report) = transfer(&on, &recipe, Some(&cold), [2, 3, 0]);
+    assert_eq!(report["newly_enabled_frames"], 1);
+    assert_eq!(report["replayed_crc_frames"], 1);
+    assert_eq!(report["changed_crc_frames"], 1);
+    assert_ne!(&edited[..32], &base[..32]);
+    assert_ne!(&edited[32..64], &base[32..64]);
+    assert_eq!(&edited[edited.len() - 5..], &base[base.len() - 5..]);
+    assert_eq!(transfer(&off, &recipe, Some(&warm), [2, 2, 1]).0, base);
+
+    recipe.header.reverse();
+    let (swapped, _, report) = transfer(&on, &recipe, Some(&warm), [0, 5, 0]);
+    assert_eq!(report["invalidated"], "recipe");
+    assert_eq!(&swapped[32..64], &edited[..32]);
+    assert_eq!(&swapped[..32], &edited[32..64]);
+}
+
+#[test]
+fn failed_block_overflow_does_not_poison_cached_packet_or_header() {
+    let recipe = serde_json::from_value(json!({
+        "order":"lsb","crc":"umts","block_length":1,
+        "header":[{"text":"tag"},{"crc32_mpeg2":"transfer"}],
+        "frames":[{"source":[0,32],"trim":true}]
+    }))
+    .unwrap();
+    let mut input = [0; 256];
+    input[0] = 1;
+    let (image, old, _) = transfer(&input, &recipe, None, [0, 1, 0]);
+    input[255] = 1;
+    rejected(&input, &recipe, &old, "256 bits");
+    input[255] = 0;
+    assert_eq!(transfer(&input, &recipe, Some(&old), [1, 0, 0]).0, image);
+}

@@ -1,0 +1,104 @@
+schema = 2
+part = "demo"
+package = "three"
+revision = "transport-r1"
+requires = ["logic", "routing", "timing", "frames"]
+wires = ["east", "west", "south", "north", "source", "sink"]
+resources = ["a_pad", "b_pad", "core", "q_pad"]
+bits = 8
+ones = [0]
+timing_source = "synthetic, integer ps"
+
+[recipe]
+order = "msb"
+crc = "umts"
+block_length = 2
+header = [
+    {text="lane:"}, {crc32_mpeg2="blocks"},
+    {text="\nwire:"}, {crc32_mpeg2="transfer"},
+    {text="\n\n"},
+]
+frames = [
+    {data=[0x53, 0x13]},
+    {source=[0, 1], checksum=true, zero_pad=4},
+    {reset=true, data=[0xd3, 0xa5], checksum=true},
+    {zero_pad=1162},
+]
+
+[modes.read]
+role = "input"
+output = "drive"
+arcs = [{kind = "comb", from = "PAD", to = "drive", delay_ps = 11}]
+
+[modes.send]
+role = "output"
+input = "sense"
+arcs = [{kind = "comb", from = "sense", to = "PAD", delay_ps = 13}]
+
+[modes.lookup]
+role = "logic"
+inputs = ["low", "high"]
+output = "z"
+result = "f"
+nodes = [{name = "f", op = "table", address = ["high", "low"], offsets = [0, 2, 1, 3]}]
+arcs = [
+  {kind = "comb", from = "low",  to = "z", delay_ps = 17},
+  {kind = "comb", from = "high", to = "z", delay_ps = 19},
+]
+
+[[sites]]
+name = "first"
+mode = "read"
+x = 0
+y = 0
+resources = ["a_pad"]
+pad = "1"
+pins = {drive = "east"}
+
+[[sites]]
+name = "second"
+mode = "read"
+x = 0
+y = 1
+resources = ["b_pad"]
+pad = "2"
+pins = {drive = "west"}
+
+[[sites]]
+name = "cell"
+mode = "lookup"
+x = 1
+y = 0
+resources = ["core"]
+pins = {low = "south", high = "north", z = "source"}
+base = 0
+
+[[sites]]
+name = "final"
+mode = "send"
+x = 2
+y = 0
+resources = ["q_pad"]
+pad = "3"
+pins = {sense = "sink"}
+
+[[switches]]
+name = "a"
+from = "east"
+to = "south"
+delay_ps = 7
+writes = [{bit = 4, value = true}]
+
+[[switches]]
+name = "b"
+from = "west"
+to = "north"
+delay_ps = 7
+writes = [{bit = 5, value = true}]
+
+[[switches]]
+name = "q"
+from = "source"
+to = "sink"
+delay_ps = 7
+writes = [{bit = 6, value = true}]

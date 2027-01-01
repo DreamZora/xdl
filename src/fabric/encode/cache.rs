@@ -26,7 +26,7 @@ impl Packet {
     fn payload(&self, frame: &Frame) -> &[u8] {
         let head =
             frame.prefix.len() + frame.length as usize + 2 * usize::from(frame.header_checksum);
-        let tail = frame.suffix.len() + 2 * usize::from(frame.checksum);
+        let tail = frame.suffix.len() + frame.zero_pad + 2 * usize::from(frame.checksum);
         &self.bytes[head..self.bytes.len() - tail]
     }
 }
@@ -69,6 +69,22 @@ impl Transfer {
             self.report.skipped_frames += 1;
             return Ok(None);
         }
+        // Cache only inner bytes. Even a hit contributes to the current
+        // transfer's lengths and both whole-image checksum domains.
+        let start = self.stream.begin_block();
+        let packet = self.packet(index, config, frame, order, prior)?;
+        self.stream.end_block(start)?;
+        Ok(Some(packet))
+    }
+
+    fn packet(
+        &mut self,
+        index: usize,
+        config: &mut Config,
+        frame: &Frame,
+        order: Order,
+        prior: Option<&FrameCache>,
+    ) -> Result<Packet, String> {
         let old = prior.and_then(|cache| {
             cache.packets[index]
                 .as_ref()
@@ -117,17 +133,17 @@ impl Transfer {
                 if packet.incoming == incoming {
                     self.stream.bytes.extend_from_slice(&packet.bytes);
                     self.stream.register = packet.outgoing;
-                    return Ok(Some(packet.clone()));
+                    return Ok(packet.clone());
                 }
                 // No checksum field in this packet, but a later packet may
                 // depend on the new result of processing the same bytes.
                 self.stream.write(&packet.bytes);
                 self.report.replayed_crc_frames += 1;
-                return Ok(Some(Packet {
+                return Ok(Packet {
                     bytes: Arc::clone(&packet.bytes),
                     incoming,
                     outgoing: self.stream.register,
-                }));
+                });
             }
             self.report.changed_crc_frames += 1;
             self.stream.packet(frame, packet.payload(frame))?;
@@ -143,11 +159,11 @@ impl Transfer {
         self.report.first_rebuilt_frame.get_or_insert(index);
         self.report.rebuilt_frames += 1;
         self.report.rebuilt_bytes += bytes.len();
-        Ok(Some(Packet {
+        Ok(Packet {
             bytes: Arc::from(bytes),
             incoming,
             outgoing: self.stream.register,
-        }))
+        })
     }
 }
 
@@ -168,7 +184,7 @@ pub fn encode_incremental(
     };
     let prior = prior.filter(|_| invalidated.is_none());
     let mut transfer = Transfer {
-        stream: Stream::new(recipe.crc),
+        stream: Stream::new(recipe)?,
         payload: Vec::new(),
         report: Report {
             invalidated,
@@ -193,6 +209,7 @@ pub fn encode_incremental(
         packed: Arc::new(config.into_packed()),
         packets,
     };
+    transfer.report.rebuilt_bytes += transfer.stream.overhead;
     let report = serde_json::to_value(transfer.report).map_err(|e| e.to_string())?;
-    Ok((transfer.stream.bytes, cache, report))
+    Ok((transfer.stream.finish(&recipe.header), cache, report))
 }

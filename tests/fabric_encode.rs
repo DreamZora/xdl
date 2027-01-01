@@ -151,3 +151,100 @@ fn reject_missing_and_invalid_sources_even_in_disabled_records() {
     config[1] = 0;
     assert_eq!(encode(&config, &recipe).unwrap(), [0, 128]);
 }
+
+#[test]
+fn raw_recipes_keep_their_serialized_form_and_byte_order() {
+    use xumi::fabric::encode::{Crc, Frame};
+    let recipe = Recipe::new(
+        Order::Msb,
+        Crc::CcittFalse,
+        vec![Frame {
+            source: Some((0, 1)),
+            ..Frame::default()
+        }],
+    );
+    let original = r#"{"order":"msb","crc":"ccitt_false","frames":[{"when":null,"reset":false,"prefix":[],"length":0,"header_checksum":false,"data":[],"source":[0,1],"trim":false,"checksum":false,"suffix":[]}]}"#;
+    assert_eq!(serde_json::to_string(&recipe).unwrap(), original);
+    assert_eq!(serde_json::from_str::<Recipe>(original).unwrap(), recipe);
+    assert_eq!(encode(&bits(&[0x6e]), &recipe).unwrap(), [0x6e]);
+}
+
+#[test]
+fn block_lengths_are_excluded_from_local_crc_and_only_one_file_checksum() {
+    let input = bits(b"123456789");
+    let mut recipe = parse(json!({
+        "order":"msb","crc":"umts","block_length":2,
+        "header":[{"crc32_mpeg2":"blocks"}],
+        "frames":[{"source":[0,4]}, {"source":[32,5]}]
+    }));
+    let image = encode(&input, &recipe).unwrap();
+    let from_catalogue: Vec<_> = (0..32)
+        .map(|i| b'0' + ((0x0376_e6e7u32 >> i) & 1) as u8)
+        .collect();
+    assert_eq!(&image[..32], from_catalogue.as_slice());
+    assert_eq!(&image[32..], b"\x00\x201234\x00\x2856789");
+
+    recipe.header.clear();
+    recipe.frames[1].checksum = true;
+    assert_eq!(
+        encode(&input, &recipe).unwrap(),
+        b"\x00\x201234\x00\x3856789\xfe\xe8"
+    );
+    recipe.block_length = None;
+    recipe.frames[0].prefix = vec![0xab];
+    recipe.frames[1].reset = true;
+    recipe.frames[1].source = Some((0, 9));
+    assert_eq!(
+        encode(&input, &recipe).unwrap(),
+        b"\xab1234123456789\xfe\xe8"
+    );
+}
+
+#[test]
+fn count_all_packet_fields_without_truncating_lengths_or_expanding_unbounded_padding() {
+    let mut recipe = parse(json!({
+        "order":"msb","crc":"ccitt_false","block_length":1,
+        "frames":[{"prefix":[255],"length":1,"source":[0,1],
+                   "suffix":[1],"zero_pad":27}]
+    }));
+    let bytes = encode(&[1; 8], &recipe).unwrap();
+    assert_eq!(&bytes[..5], &[248, 255, 1, 255, 1]);
+    assert_eq!(bytes.len(), 32);
+    recipe.frames[0].zero_pad = 28;
+    let bad = |recipe: &Recipe, cause: &str| {
+        let message = encode(&[1; 8], recipe).unwrap_err();
+        assert!(message.contains(cause), "{message}");
+    };
+    bad(&recipe, "256 bits");
+    recipe.frames[0].zero_pad = usize::MAX;
+    bad(&recipe, "overflow");
+    recipe.frames[0].zero_pad = 8192;
+    bad(&recipe, "budget");
+    recipe.frames[0].zero_pad = 0;
+    for width in [0, 9] {
+        recipe.block_length = Some(width);
+        bad(&recipe, "block_length");
+    }
+}
+
+#[test]
+fn a_header_cannot_mask_an_empty_image_or_smuggle_an_unknown_field() {
+    let mut data = json!({
+        "order":"msb", "crc":"x25", "block_length":2, "header":[{"text":"tag"}],
+        "frames":[{"trim":true,"source":[0,1]}]
+    });
+    assert_eq!(
+        encode(&[0; 8], &parse(data.clone())).unwrap_err(),
+        "no active configuration payload"
+    );
+    for header in [
+        json!({"text":"tag","crc32_mpeg2":"blocks"}),
+        json!({"text":"tag","command":"run"}),
+        json!({"crc32_mpeg2":"unknown"}),
+    ] {
+        data["header"][0] = header;
+        assert!(serde_json::from_value::<Recipe>(data.clone()).is_err());
+    }
+    data["header"][0] = json!({"text":"a".repeat(4097)});
+    assert!(encode(&[1; 8], &parse(data)).unwrap_err().contains("4096"));
+}
