@@ -1,0 +1,60 @@
+{
+  "programs": {
+    "A": {
+      "source": "db834c3366b997ec78c8b6940c13294767cdef9986088147d2a58592533ea360",
+      "search": "a11470cfad45f0865d86461130346f4b20b014429b4d3a60191d437d80aaae5e",
+      "version": "xumi 0.1.0-alpha.1",
+      "executable_bytes": 22825008,
+      "probe_bytes": 1783768
+    },
+    "R": {
+      "source": "db834c3366b997ec78c8b6940c13294767cdef9986088147d2a58592533ea360",
+      "search": "a11470cfad45f0865d86461130346f4b20b014429b4d3a60191d437d80aaae5e",
+      "version": "xumi 0.1.0-alpha.1",
+      "executable_bytes": 22825008,
+      "probe_bytes": 1783768
+    },
+    "B": {
+      "source": "db834c3366b997ec78c8b6940c13294767cdef9986088147d2a58592533ea360",
+      "search": "db834c3366b997ec78c8b6940c13294767cdef9986088147d2a58592533ea360",
+      "version": "xumi 0.1.0-alpha.1",
+      "executable_bytes": 22829048,
+      "probe_bytes": 1787728
+    }
+  },
+  "family": "gatemate",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "windows": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "uname": [
+    "Linux",
+    "runnervmtxfie",
+    "7.0.0-1024-azure",
+    "#25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026",
+    "x86_64",
+    ""
+  ],
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\nLLVM version: 23.1.1",
+  "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+  "python": "3.14.4",
+  "time": "time (GNU Time) UNKNOWN",
+  "bwrap": "bubblewrap 0.11.1",
+  "data_sources": "https://github.com/YosysHQ/prjpeppercorn/tree/c9fbd13c7d671a41285d2cc176842a601611ea3e\nConverter tree: dab7441281b3adc4e5ebc7054dab28dea0ad2cf6cc74bddbadcf8d4f447530e8\n",
+  "seeds": [
+    1,
+    7,
+    41
+  ],
+  "rounds": 9,
+  "branch_cli_rounds": 9,
+  "board": "not_run",
+  "resident": "not_run"
+}

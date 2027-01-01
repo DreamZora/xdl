@@ -60,3 +60,24 @@
 - [CCGM1A1-FBGA324](../experiments/stage192/queue/evidence/53179368662/gatemate/checks.json) 每份回放 4,125 个样本并核对实际存储写入。完整同域最慢路径整网为 14849 / 14334 / 15274 ps，支路为 14849 / 14598 / 15421 ps。后两种子支路比整网长 264 / 147 ps；两算法均有 47 条路由缺时延、49 条路径缺项、20 条未约束。
 
 [HX8K 原件](../experiments/stage192/queue/evidence/53179368662/ice40/deliveries.tar.gz)与 [GateMate 原件](../experiments/stage192/queue/evidence/53179368662/gatemate/deliveries.tar.gz)解压后，`inputs/` 是此次实际输入，`products/{negotiated,branch}/{1,7,41}/` 是各组首份真实产物。两族均未签核时序或上板。本次结果支持采用该寻路工作区，不用于判断综合速度或厂商胜负。
+
+## 紧凑距离与前驱：GateMate 峰值下降，整程仍未过提速线
+
+**采用紧凑表示，仍不切换默认求解器。** [工作区](../experiments/stage192/queue/workspace.md)把常见状态的距离标签和前驱放在同一条 8 字节记录内，代价过大或开关编号放不下时仍用完整记录。上文 64 位标签和按图规模取间隔的说明对应上轮对照。新表示换轮时前进 65,536；达到 65,535 的距离用例外表，不裁短路径。前驱仍以源线和源内序号标识；相同端点的不同开关不能合并。
+
+[Actions 53194734509](https://github.com/DreamZora/xumi/actions/runs/53194734509) 在 [`db834c33`](../experiments/stage192/queue/evidence/53194734509/gatemate/revision) 只换 `search.rs`：A/R 用 `a11470cf`，B 用 `11a252c5` 的工作区。优先队列、费用、检查、编译参数不变。每族 2 窗 × 9 轮 × 3 组算法及线程设置 × 3 臂，162 次新进程交付及同数分段探针。两个族各用自己的主机；单线程窗口用核 0、3，双线程用 0+1、2+3。所有臂同算法、同种子的电路、布局、镜像、时序一致，支路访问次数和重试一致。原始样本：[HX8K](../experiments/stage192/queue/evidence/53194734509/ice40/rows.jsonl)、[CCGM1A1](../experiments/stage192/queue/evidence/53194734509/gatemate/rows.jsonl)。
+
+各格顺序为窗 0 / 窗 1，按同一轮相对两个基线副本的几何均值计算百分比变化，再取中位数。负数表示减少。搜索列不含建立索引，完整命令含启动与写盘。按[原筛查线](../experiments/stage192/queue/README.md#独立测量寻路工作区)判定，不跨算法相除。
+
+| 负载与求解方式 | 搜索变化 | 完整等待变化 | 峰值变化 |
+| --- | ---: | ---: | ---: |
+| [HX8K 双计数](../experiments/stage192/queue/evidence/53194734509/ice40/summary.json) · 整网 | +3.98% / +1.87% | +1.32% / +0.73% | +0.02% / +0.03% |
+| HX8K · 支路单线程 | +3.08% / +1.95% | +0.75% / +1.14% | −0.02% / +0.05% |
+| HX8K · 支路双线程 | −5.01% / −5.74% | −0.88% / −1.02% | +0.03% / +0.14% |
+| [CCGM1A1 掩码 RAM](../experiments/stage192/queue/evidence/53194734509/gatemate/summary.json) · 整网 | −3.37% / −3.19% | −3.96% / −2.46% | −5.94% / −5.96% |
+| CCGM1A1 · 支路单线程 | −5.33% / −5.81% | −4.64% / −3.44% | −5.98% / −5.98% |
+| CCGM1A1 · 支路双线程 | −5.65% / −6.50% | −2.88% / −4.06% | −8.94% / −8.97% |
+
+- GateMate 双线程支路的两窗峰值从约 700 MiB 均降至约 638 MiB。该族三组峰值都超过 5% 和同版波动，95% 节省区间下界均不低于 5.89%，P95 均下降。HX8K 未见同类收益。
+- 搜索过线的只有 HX8K 双线程支路和 GateMate 单线程支路。GateMate 双线程在第一窗 P95 从 2,425.51 升至 2,451.78 ms。HX8K 整网第一窗第五轮种子 7，B 的单独搜索为 131.38 ms，A/R 为 66.44/66.53 ms；该轮独立完整交付分别为 273.53、267.28、273.85 ms。保留尖峰，不推断成因。没有任何一组的完整等待达到提速线，也没有跨窗超线退化。
+- [HX8K](../experiments/stage192/queue/evidence/53194734509/ice40/checks.json) 与 [GateMate](../experiments/stage192/queue/evidence/53194734509/gatemate/checks.json) 各独立解码两算法、三种子的六个不同交付。双线程复用的是经逐字节核对相同的实物，不重复计数。原始输入、工作量与交付分别见两族同目录的 `deliveries.tar.gz` 和 `rows.jsonl`。常驻、热编辑、厂家比较、完整时序签核和实板不在本次范围内。
