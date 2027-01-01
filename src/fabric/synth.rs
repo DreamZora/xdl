@@ -5,6 +5,8 @@ mod heterogeneous;
 mod lut;
 mod memory;
 mod registered;
+mod tree;
+pub use tree::validate_tree;
 
 use super::{Cell, Circuit, Device, Net};
 use crate::ir::{Bin, Design, Edge, Op, ResetMode, Role, Signal, Type};

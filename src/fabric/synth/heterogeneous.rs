@@ -1,9 +1,9 @@
 //! Schema 2: enumerate cuts once, then cover the live cones with actual
-//! table sizes and fixed functions. Counts guide selection; shared resources,
+//! tables, trees and fixed gates. Counts guide selection; shared resources,
 //! reachability and configuration conflicts are checked on the physical graph.
 use super::lut::{repack, Cut, Network};
-use super::{Cell, Circuit, Device, Net};
-use std::collections::{BTreeMap, HashMap};
+use super::{tree, Cell, Circuit, Device, Net};
+use std::collections::{btree_map::Entry, BTreeMap, HashMap};
 use std::rc::Rc;
 
 // Search and storage budgets, not bounds on device or design arity.
@@ -14,6 +14,7 @@ const ROW_BUDGET: usize = 1 << 25;
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 enum Mode<'d> {
     Fixed(&'d str),
+    Tree(&'d str, usize),
     Table(usize), // physical rows, including unused address pins
 }
 
@@ -21,7 +22,7 @@ impl Mode<'_> {
     fn rows(self) -> usize {
         match self {
             Self::Fixed(_) => 0,
-            Self::Table(rows) => rows,
+            Self::Table(rows) | Self::Tree(_, rows) => rows,
         }
     }
 }
@@ -30,6 +31,7 @@ impl Mode<'_> {
 struct Library<'d> {
     supply: BTreeMap<Mode<'d>, usize>,
     fixed: HashMap<Vec<u8>, &'d str>,
+    trees: BTreeMap<Mode<'d>, tree::Shape>,
     arity: usize,
 }
 
@@ -37,6 +39,19 @@ impl<'d> Library<'d> {
     fn read(device: &'d Device) -> Result<Self, String> {
         let mut library = Self::default();
         for site in &device.sites {
+            if site.kind.starts_with("table_tree:") {
+                let mode = Mode::Tree(&site.kind, site.params.len());
+                if let Entry::Vacant(entry) = library.trees.entry(mode) {
+                    let shape = tree::Shape::read(site)?;
+                    // One step past the search budget lets through() report
+                    // truncation before trying to allocate a dense cut.
+                    let limit = shape.arity.min(ROW_BUDGET.ilog2() as usize + 1);
+                    library.arity = library.arity.max(limit);
+                    entry.insert(shape);
+                }
+                *library.supply.entry(mode).or_default() += 1;
+                continue;
+            }
             let (mode, rows) = if site.kind == "lut" {
                 let rows = site.params.len();
                 (Mode::Table(rows), rows)
@@ -84,22 +99,25 @@ struct Estimate {
     depth: usize,
 }
 
-struct Choice {
+struct Choice<'d> {
+    trees: BTreeMap<Mode<'d>, tree::Plan>,
     cut: Rc<Cut>,
     estimate: Estimate,
 }
 
-struct Search {
+struct Search<'d> {
+    tree_budget: usize,
     rows: usize,
     truncated: bool,
-    choices: Vec<Vec<Choice>>,
+    choices: Vec<Vec<Choice<'d>>>,
 }
 
-impl Search {
-    fn grow(gates: Vec<Option<Rc<Cut>>>, library: &Library<'_>) -> Self {
+impl<'d> Search<'d> {
+    fn grow(gates: Vec<Option<Rc<Cut>>>, library: &Library<'d>) -> Self {
         let mut search = Self {
             choices: Vec::with_capacity(gates.len()),
             rows: ROW_BUDGET,
+            tree_budget: ROW_BUDGET,
             truncated: false,
         };
         for gate in gates {
@@ -112,7 +130,7 @@ impl Search {
         search
     }
 
-    fn expand(&mut self, gate: Rc<Cut>, library: &Library<'_>) -> Vec<Choice> {
+    fn expand(&mut self, gate: Rc<Cut>, library: &Library<'d>) -> Vec<Choice<'d>> {
         let mut cuts = vec![Rc::clone(&gate)];
         // For each direct child, either stop at that wire or cross one of
         // its cuts. Intermediate equations need not have a matching site:
@@ -142,8 +160,18 @@ impl Search {
         let mut options: Vec<_> = cuts
             .into_iter()
             .map(|cut| {
+                let mut trees = BTreeMap::new();
+                for (&mode, shape) in &library.trees {
+                    if let Some(plan) = shape.fit(&cut, &mut self.tree_budget) {
+                        trees.insert(mode, plan);
+                    }
+                    if self.tree_budget == 0 {
+                        self.truncated = true;
+                        break;
+                    }
+                }
                 let mut estimate = Estimate {
-                    blocked: library.modes(&cut).next().is_none(),
+                    blocked: trees.is_empty() && library.modes(&cut).next().is_none(),
                     cells: 1,
                     depth: 1,
                 };
@@ -154,7 +182,11 @@ impl Search {
                         estimate.depth = estimate.depth.max(1 + child.estimate.depth);
                     }
                 }
-                Choice { cut, estimate }
+                Choice {
+                    cut,
+                    estimate,
+                    trees,
+                }
             })
             .collect();
         options.sort_by_key(|c| (c.estimate, c.cut.pins.len()));
@@ -213,8 +245,8 @@ struct Pick<'d> {
     mode: Mode<'d>,
 }
 
-impl Search {
-    fn select<'d>(
+impl<'d> Search<'d> {
+    fn select(
         &self,
         cells: &[Cell],
         library: &Library<'d>,
@@ -235,7 +267,10 @@ impl Search {
                 if option.estimate.blocked {
                     continue;
                 }
-                for mode in library.modes(&option.cut) {
+                for mode in library
+                    .modes(&option.cut)
+                    .chain(option.trees.keys().copied())
+                {
                     let key = (
                         supply[&mode] == 0,
                         pref.rank(option, mode.rows()),
@@ -248,8 +283,10 @@ impl Search {
             let Some((_, _, index, mode)) = best else {
                 let reason = if self.truncated {
                     "cut search budget reached"
-                } else {
+                } else if library.trees.is_empty() {
                     "no matching table or fixed truth"
+                } else {
+                    "no matching table, tree or fixed truth"
                 };
                 return Err(format!("logic net {net}: {reason}"));
             };
@@ -264,11 +301,13 @@ impl Search {
         Ok(picks)
     }
 
-    fn materialize(&self, cells: &[Cell], picks: &[Pick<'_>]) -> Circuit {
+    fn materialize(&self, cells: &[Cell], picks: &[Pick<'d>]) -> Circuit {
         let mut result = cells.to_vec();
         for pick in picks {
-            let cut = &self.choices[pick.net][pick.index].cut;
+            let choice = &self.choices[pick.net][pick.index];
+            let cut = &choice.cut;
             let cell = match pick.mode {
+                Mode::Tree(name, _) => choice.trees[&pick.mode].cell(cut, pick.net, name),
                 Mode::Fixed(name) => cut.cell(pick.net, name, Vec::new()),
                 Mode::Table(rows) => {
                     cut.cell(pick.net, "lut", cut.table.repeat(rows / cut.table.len()))
