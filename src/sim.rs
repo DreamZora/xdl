@@ -204,7 +204,9 @@ impl<'a> Interpreter<'a> {
             }
         }
         for s in &design.signals {
-            if (s.ty == Type::Clock && domain.is_none_or(|d| d.clock != s.name))
+            // Without a sampling domain the sole clock input can be an I/O
+            // timing reference. Elaboration prohibits reading it as data.
+            if (s.ty == Type::Clock && domain.is_some_and(|d| d.clock != s.name))
                 || matches!(
                     s.role,
                     Role::Released | Role::SyncLevel { .. } | Role::Reg { reset: None, .. }

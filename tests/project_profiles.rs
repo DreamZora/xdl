@@ -145,6 +145,63 @@ fn one_lock_covers_nine_profiles_without_changing_the_front_end() {
 }
 
 #[test]
+fn io_timing_does_not_require_clock_levels_in_implicit_project_tests() {
+    let work = Work::new("reference clock");
+    let top = include_str!("../experiments/stage185/hardware/lanes/lanes.xum").replace(
+        "drive q = a ^ b",
+        "inst logic_pair = demo(a = a, b = b) drive q = logic_pair.q",
+    );
+    work.write("lanes.xum", top);
+    work.write(
+        "xumi.toml",
+        MANIFEST
+            .replace("top = \"demo\"", "top = \"lanes\"")
+            .replace(
+                "source = \"demo.xum\"",
+                "source = \"lanes.xum\"\nlibs = [\"demo.xum\"]",
+            ),
+    );
+    let root = work.run("--write-lock", None);
+    let trace = &root["units"]["@root"]["traces"]["truth"];
+    assert_eq!(trace["checked"], 4);
+    let lock = work.0.join("xumi.lock");
+    let saved = fs::read(&lock).unwrap();
+    let truth = include_str!("../experiments/stage185/project/truth.jsonl");
+    for (edit, message) in [
+        (
+            truth.replacen("\"b\":1", "\"b\":1,\"clk\":1", 1),
+            "unexpected input clk",
+        ),
+        (truth.replacen(",\"b\":1", "", 1), "missing input b"),
+    ] {
+        work.write("truth.jsonl", edit);
+        let err = work.run("--write-lock", Some("E_VECTOR"));
+        assert_eq!(err["diagnostic"]["event"]["index"], 2);
+        assert!(err["message"].as_str().unwrap().contains(message), "{err}");
+        assert_eq!(fs::read(&lock).unwrap(), saved);
+    }
+    work.write("truth.jsonl", truth);
+    let err = work.run("--events --locked", Some("E_VECTOR"));
+    assert!(
+        err["message"]
+            .as_str()
+            .unwrap()
+            .contains("missing input clk"),
+        "{err}"
+    );
+    work.write("truth.jsonl", truth.replace("\"a\":", "\"clk\":0,\"a\":"));
+    let events = work.run("--events --locked", None);
+    assert_eq!(events["units"]["@root"]["traces"]["truth"]["events"], 4);
+    work.write("truth.jsonl", truth);
+    let matrix = work.run("--matrix --locked", None);
+    let rows = matrix["configs"].as_object().unwrap();
+    assert_eq!(rows.len(), 9);
+    for row in rows.values() {
+        assert_eq!(&row["units"]["@root"]["traces"]["truth"], trace);
+    }
+}
+
+#[test]
 fn reject_stale_overrides_and_revision_then_restore_the_original_identity() {
     let work = Work::new("change");
     let matrix = "--matrix --locked --cache cache";

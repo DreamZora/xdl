@@ -56,6 +56,10 @@ inline ../references/language.md word_ops <<'JSONL'
 {"inputs":{"d":250},"expect":{"inverted":5,"half":253}}
 {"inputs":{"d":3},"expect":{"inverted":252,"half":1}}
 JSONL
+inline ../references/clocking.md io_reference <<'JSONL'
+{"inputs":{"d":9},"expect":{"q":9}}
+{"inputs":{"d":2},"expect":{"q":2}}
+JSONL
 
 inline ../references/language.md optional_sample <<'JSONL'
 {"inputs":{"rst":1,"en":1,"d":255},"expect":{"q":0}}
