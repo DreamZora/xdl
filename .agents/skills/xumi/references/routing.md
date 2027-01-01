@@ -1,0 +1,17 @@
+# 对比整网和支路重布
+
+若同一网络有很多接收脚，但只有少数支路争用导线或配置位，可在 [`implement`](implement.md) 显式选 `--solver branch`。先固定器件、引脚、工程和种子，只改线程数。以下用[具名异或器件](device-description.md)，从仓库根操作，三个输出目录都须是新目录：
+
+```sh
+d=experiments/stage184/description
+for n in 1 2; do
+  "$x" implement "$d/examples/demo.xum" --device-data "$d" --pins "$d/examples/pins.json" \
+    --seed 7 --solver branch --threads "$n" --out "xor-branch-$n"
+done
+"$x" implement "$d/examples/demo.xum" --device-data "$d" --pins "$d/examples/pins.json" \
+  --seed 7 --solver negotiated --out xor-whole
+```
+
+这三个镜像都应只有一个字节 `6e`。同种子的支路结果应有相同布局和镜像。一般电路的两种求解器可以选中不同合法路径。省略求解器时沿用工程原流程；`--threads` 只与显式 `--solver branch` 搭配，省略时按一个线程运行。
+
+查看 `report.json` 的 `router`：`searched_sinks` 是实际发起的寻路次数，含初次和重试；`retained_edges` 是冲突修复中累计保留的边数，`whole_retries` 表示重开整网的次数。预算用尽表示本次搜索未找到合法解，不能据此判断器件无解。核对引脚、[共享资源](shared-routing.md)和远端开关的配置要求后重试；实际时序以 `timing_analysis` 为准。
