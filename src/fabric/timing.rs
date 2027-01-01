@@ -68,9 +68,15 @@ fn clock_pin(cell: &Cell, pin: &str) -> Option<&'static str> {
 }
 
 fn ram(kind: &str) -> bool {
-    ["ram_old_", "ram_new_", "ram_fall_", "ram_hold_"]
-        .into_iter()
-        .any(|prefix| kind.starts_with(prefix))
+    [
+        "ram_old_",
+        "ram_new_",
+        "ram_fall_",
+        "ram_hold_",
+        "ram_collision_undefined_",
+    ]
+    .into_iter()
+    .any(|prefix| kind.starts_with(prefix))
 }
 
 fn register(kind: &str) -> bool {

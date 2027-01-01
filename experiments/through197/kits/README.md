@@ -29,7 +29,7 @@ bash experiments/through197/kits/images.sh gatemate
 下载 `paired-physical-kits-<运行次数>`，从 `revision.txt` 和两份 `kit-*.json` 确认实际程序。查看 `physical/` 下的结果：
 
 - `models/{default,static-orc}/report.json`：按**接收者**记录交接镜像、必拒诊断、时钟和九档判定、帧故障。该组以两份报告和成功交付件一致为最终检查。
-- `features/*.json`：下列九组及[异宽存储](#异宽存储)分别保留两套工具的镜像字节、时序、复用范围或拒绝原因。失败时记录对应异常并继续独立项，最终有失败或两套结果不同均返回非零。
+- `features/*.json`：下列九组、[异宽存储](#异宽存储)及[互斥读写](#互斥读写)分别保留两套工具的镜像字节、时序、复用范围或拒绝原因。失败时记录对应异常并继续独立项，最终有失败或两套结果不同均返回非零。
 - `{ice40,gatemate}/paired.json`：各 30、18 份每套。先用[既有配对入口](../../through183/images.py)核对审计稿的旧回执，再用本次的每份镜像重新解码和回放。首次错配在第 5 拍检出。独立观测与生产图对账分列。
 - 两族各自的 `{default,static-orc}/evidence/`：`native/多级路径` 下有交付和故障摘要，`timing.json` 保留旧包缺弧与未签核项。单项失败看对应步骤的首个异常与已上传材料；缺报告不能按通过处理。
 
@@ -62,6 +62,18 @@ bash experiments/through197/kits/images.sh gatemate
 另在隔离目录用 `xumi split.xum --image DATA=rows.hex --events -` 对照同一预期。
 无复位，初始输出未知；每拍依次给低、高电平，解释器须核对全部 2,060 个事件。
 这些判据只适用于本题的合成器件。
+
+## 互斥读写
+
+[`8da3ea36` 的公开题](../../stage190/storage/noncolliding/README.md)使用同沿同址碰撞时读值无保证的合成器件。
+两套程序分别对 `read_old`、`read_new` 选 `area-3`。把写使能 `!re` 改为 `re` 时，
+两种写法都必须报 `cannot exclude same-word collision`，且不留下交付目录。
+恢复后均应交付 `a9 74 01`。从实际镜像读完 8 个窄字，再对末行做掩码写、零掩码写和回读，
+按公开题核对 14 拍输出。结果见 `features/noncolliding.json`。
+
+核对电路时，除 17 个 I/O 外应只有一个存储块。高有效 RE 和低有效 WE 共接 `re`，
+各自都须有建立和保持检查。含其余输入、两个输出、两个时钟脚的高低脉宽，共 38 项；
+两个输出的建立余量均为 280 ps。
 
 ## 首次两套程序复验 · 53177619689
 

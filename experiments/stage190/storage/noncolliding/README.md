@@ -35,3 +35,18 @@
   零掩码写全零后，行 3 仍为 D。不把保持值误认作指定碰撞行为。
 - 将写使能改成 `re`，读旧和读新都必须在映射时拒绝，不能留下半包。还原后在同一输出路径重新生成。
   两个物理使能脚都须有时序检查，不能因接线相同丢掉一份。
+
+## 复跑
+
+在仓库根，每次交付选新目录：
+
+```sh
+d=experiments/stage190/storage/noncolliding
+xumi device check "$d"
+xumi implement "$d/split.xum" --device-data "$d" --image "DATA=$d/rows.hex" \
+  --pins "$d/pins.json" --opt area-3 --out guarded-build
+```
+
+[映射和隔离输入回归](../../../../tests/fabric_storage.rs)：Actions 选 `validation=pir`。
+[两套隔离交付](../../../through197/kits/README.md#互斥读写)：选 `validation=physical-kits`，
+检查 `physical/features/noncolliding.json`。两种读法都要确认 RE、WE 分别计时。

@@ -59,12 +59,17 @@ fn choices(
     }
     widths.sort_unstable_by(|a, b| b.cmp(a));
     let behaviors: &[_] = if memory.read.mode == ReadMode::New {
-        &[PortMode::ReadNew, PortMode::SharedHold]
+        &[
+            PortMode::ReadNew,
+            PortMode::SharedHold,
+            PortMode::CollisionUndefined,
+        ]
     } else {
         &[
             PortMode::ReadOld,
             PortMode::FallingWrite,
             PortMode::SharedHold,
+            PortMode::CollisionUndefined,
         ]
     };
     let mut choices = Vec::new();
@@ -90,7 +95,9 @@ fn choices(
                     }
                     // Splitting the write word across independent banks would
                     // also split its lanes. Only a full-word bank fits here.
-                    if width == memory.width && mode == PortMode::ReadOld {
+                    if width == memory.width
+                        && matches!(mode, PortMode::ReadOld | PortMode::CollisionUndefined)
+                    {
                         if let Some(read) = narrow {
                             let shape = Shape {
                                 read_width: read.width,
@@ -134,7 +141,7 @@ pub(super) fn covers(
     let mut count = 1usize;
     let narrow = modes
         .keys()
-        .any(|m| m.starts_with("ram_old_") && m.contains(":read-"))
+        .any(|m| m.starts_with("ram_") && m.contains(":read-"))
         .then(|| narrow::find(design, bindings));
     for (i, memory) in design.memories.iter().enumerate() {
         let variants = choices(memory, modes, narrow.as_ref().and_then(|reads| reads[i]))?;
@@ -288,6 +295,21 @@ impl<'a> Bank<'a> {
         } else {
             (request, writing)
         };
+        if self.shape.mode == PortMode::CollisionUndefined
+            && !logic.exclusive(read_enable, write_enable)
+        {
+            // The collision unit is the whole write word, not the lane.
+            // Test accepted requests before address expansion and before
+            // encoding physical polarities. Even a zero mask may collide.
+            let same_word = binary(logic, Bin::Eq, ra, wa)[0];
+            let reading_here = logic.and(read_enable, same_word);
+            if !logic.exclusive(reading_here, write_enable) {
+                return Err(failure(
+                    m,
+                    "cannot exclude same-word collision: split port does not guarantee a read value",
+                ));
+            }
+        }
         if let Some(q) = self.valid {
             // An invalid request clears the visible word at the edge;
             // no request holds it even if the address has since changed.

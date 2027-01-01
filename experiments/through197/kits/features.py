@@ -213,6 +213,51 @@ def asymmetric(exe):
                 checks=timing["checks"], output_setup_ps=outputs, bad_width=rejected, bad_lane=unsynced)
 
 
+def noncolliding(exe):
+    old = inputs(EXPERIMENTS / "stage190/storage/noncolliding", "split.xum", extra=["rows.hex"])
+    new = changed(old, "split.xum", b"read_old", b"read_new")
+    flags = ("--image", "DATA=rows.hex", "--opt", "area-3")
+    results = {}
+    for label, source in (("read_old", old), ("read_new", new)):
+        overlap = changed(source, "split.xum", b"!re", b"re")
+        rejected = build(exe, overlap, *flags, error="cannot exclude same-word collision")
+        report, delivery = build(exe, source, *flags)
+        image = delivery["image.bit"]
+        require(image == bytes.fromhex("a9 74 01"), (label, image.hex()))
+        # One pad drives RE and active-low WE. No value is assumed for a
+        # collision: every edge either reads two bits or writes four.
+        bits = int.from_bytes(image[:2], "little")
+        cycles = [(1, rd, rd // 2, 0, 15) for rd in range(8)]
+        cycles.extend([(0, 4, 3, 8, 10), (1, 7, 3, 0, 15), (1, 6, 3, 0, 15),
+                       (0, 7, 3, 0, 0), (1, 7, 3, 0, 15), (1, 6, 3, 0, 15)])
+        q = None
+        trace = []
+        for re, rd, wr, data, mask in cycles:
+            if re:
+                q = (bits >> (2 * rd)) & 3
+            else:
+                bits = (bits & ~(mask << (4 * wr))) | ((data & mask) << (4 * wr))
+            trace.append(q)
+        require(trace == [1, 2, 2, 2, 0, 1, 3, 1, 1, 3, 1, 1, 3, 1], (label, trace))
+
+        cells = {c["name"]: c for c in json.loads(delivery["circuit.json"])["cells"]}
+        ram = cells["rows"]
+        require(len(cells) == 18 and ram["kind"] == "ram_collision_undefined_4x4:we-low:mask-high:read-2"
+                and ram["inputs"]["RE"] == ram["inputs"]["WE"] == cells["re"]["outputs"]["O"],
+                (label, ram))
+        timing = report["timing_analysis"]["scenarios"]
+        checks = timing["corners"]["bench"]["checks"]
+        enables = sorted((r["pin"], r["check"]) for r in checks if r["pin"] in ("RE", "WE"))
+        outputs = [r["slack_ps"] for r in checks
+                   if r["check"] == "setup" and r["path"]["class"] == "output"]
+        require(timing["checks"] == 38 and outputs == ["280", "280"]
+                and enables == [("RE", "hold"), ("RE", "setup"), ("WE", "hold"), ("WE", "setup")],
+                (label, timing["checks"], outputs, enables))
+        results[label] = dict(image=image.hex(), trace=trace, rejected=rejected, checks=timing["checks"],
+                              enables=enables, output_setup_ps=outputs)
+    return results
+
+
 def interfaces(exe):
     d = EXPERIMENTS / "stage190/interfaces"
     serial = inputs(d, "sample.xum", pins="serial.json")
@@ -366,7 +411,8 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True)
     errors = []
-    for check in (fracture, pfb, reset, feedback, banks, asymmetric, interfaces, routing, edits, inspect):
+    for check in (fracture, pfb, reset, feedback, banks, asymmetric, noncolliding,
+                  interfaces, routing, edits, inspect):
         results = {}
         for name, exe in (("default", args.default), ("static-orc", args.static)):
             print(check.__name__, name, flush=True)
