@@ -8,7 +8,12 @@ on:
         description: 'Select the full CI or a manual acceptance group'
         type: choice
         default: standard
-        options: [standard, kits]
+        options: [standard, kits, targets]
+      target_scope:
+        description: 'Boardless checks when validation is targets'
+        type: choice
+        default: tools
+        options: [tools, probe, '175', '179', '181', all]
       rtl_baseline:
         description: 'Optional full ancestor commit for a paired RTL and map benchmark'
         required: false
@@ -181,3 +186,9 @@ jobs:
           name: verified-${{ matrix.flavor }}
           path: ${{ runner.temp }}/evidence/
           if-no-files-found: error
+
+  targets:
+    if: github.event_name == 'workflow_dispatch' && inputs.validation == 'targets'
+    uses: ./.github/workflows/targets.yml
+    with:
+      scope: ${{ inputs.target_scope }}

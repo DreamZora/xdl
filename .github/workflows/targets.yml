@@ -29,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        family: ${{ fromJSON((inputs.scope == '175' || inputs.scope == '179') && '["ice40"]' || (inputs.scope == '181' || inputs.scope == 'probe') && '["gatemate"]' || '["ice40","gatemate"]') }}
+        family: ${{ fromJSON((inputs.scope == '175' || inputs.scope == '179') && '["ice40"]' || (inputs.scope == '181') && '["gatemate"]' || '["ice40","gatemate"]') }}
     env:
       RUSTUP_TOOLCHAIN: '1.99.0'
       FAMILY: ${{ matrix.family }}
@@ -88,7 +88,7 @@ jobs:
         if: matrix.family == 'gatemate'
         run: bash .github/targets/gatemate.sh
       - name: Probe the two GateMate designs before adapter integration
-        if: "!cancelled() && inputs.scope == 'probe' && steps.build.outcome == 'success'"
+        if: "!cancelled() && matrix.family == 'gatemate' && inputs.scope == 'probe' && steps.build.outcome == 'success'"
         run: bash experiments/stage181/probe.sh "$XUMI" "$RUNNER_TEMP/evidence/stage181"
       - name: Verify stage 175 iCE40 package
         if: "!cancelled() && matrix.family == 'ice40' && (inputs.scope == 'all' || inputs.scope == '175') && steps.build.outcome == 'success'"
