@@ -1,0 +1,15 @@
+module shift_slice(in clk: clock, in x: sint[2] @d, out q: bit @d, out sign_copy: bit @d) {
+    domain d = rising(clk) reset none
+    sync d {
+        reg observed: bit
+        let data = as_uint(x)
+        let zeros: uint[2] = 0
+        let shifted = slice(cat(zeros, data), 3, 2)
+        let padded = cat(zeros, shifted)
+        let again = bit_at(data, 0) ? slice(padded, 3, 2) : slice(padded, 2, 1)
+        let extended = cat(repeat(bit_at(data, 1), 2), data)
+        next observed = again == 0
+        drive q = observed
+        drive sign_copy = bit_at(slice(extended, 3, 2), 0)
+    }
+}

@@ -10,10 +10,10 @@ use std::rc::Rc;
 pub(super) const LOW: Net = 0;
 pub(super) const HIGH: Net = 1;
 
-#[derive(Hash, PartialEq, Eq)]
-struct Cut {
-    pins: Vec<Net>,
-    table: Vec<u8>,
+#[derive(Clone, Hash, PartialEq, Eq)]
+pub(super) struct Cut {
+    pub pins: Vec<Net>,
+    pub table: Vec<u8>,
 }
 
 impl Cut {
@@ -42,16 +42,25 @@ impl Cut {
         Self { pins, table }
     }
 
-    fn through(&self, input: Net, child: &Self, limit: usize) -> Option<Self> {
+    pub(super) fn through(
+        &self,
+        input: Net,
+        child: &Self,
+        limit: usize,
+        reserve: impl FnOnce(usize) -> bool,
+    ) -> Option<Self> {
         let mut pins = self.pins.clone();
         pins.retain(|&net| net != input);
         for &net in &child.pins {
             if !pins.contains(&net) {
-                if pins.len() == limit {
+                if pins.len() >= limit {
                     return None;
                 }
                 pins.push(net);
             }
+        }
+        if !reserve(1usize << pins.len()) {
+            return None;
         }
         Some(Self::build(pins, |pins, index| {
             let value = |net| pin_value(pins, index, net);
@@ -81,6 +90,7 @@ fn address(pins: &[Net], sample: impl Fn(Net) -> usize) -> usize {
 
 pub(super) struct Network {
     limit: usize,
+    keep_gates: bool,
     cuts: Vec<Option<Rc<Cut>>>,
     reuse: HashMap<Rc<Cut>, Net>,
     pub cells: Vec<Cell>,
@@ -90,9 +100,19 @@ impl Network {
     pub fn new(limit: usize) -> Self {
         Self {
             limit,
+            keep_gates: false,
             cuts: vec![None, None],
             reuse: HashMap::new(),
             cells: vec![],
+        }
+    }
+
+    // The two-input graph is an internal basis, independent of whether
+    // any physical site can implement a two-input table.
+    pub fn gates() -> Self {
+        Self {
+            keep_gates: true,
+            ..Self::new(2)
         }
     }
 
@@ -117,6 +137,9 @@ impl Network {
             let negative = self.function(&[args[0], args[2]], 0b0100);
             return self.or(positive, negative);
         }
+        // Keep the gate boundary for later covers but still use local
+        // reductions, e.g. proving mutually exclusive memory enables.
+        let gate = self.keep_gates.then(|| cut.clone());
         loop {
             if cut.pins.is_empty() {
                 return cut.table[0] as Net;
@@ -129,18 +152,15 @@ impl Network {
             }
             // Newer gates depend only on older nets. Prefer the newest
             // absorbable child; each step strictly decreases the cut.
-            let Some(merged) = cut
-                .pins
-                .iter()
-                .rev()
-                .find_map(|&input| cut.through(input, self.cuts[input].as_ref()?, self.limit))
-            else {
+            let Some(merged) = cut.pins.iter().rev().find_map(|&input| {
+                cut.through(input, self.cuts[input].as_ref()?, self.limit, |_| true)
+            }) else {
                 break;
             };
             cut = merged;
         }
         let net = self.net();
-        let cut = Rc::new(cut);
+        let cut = Rc::new(gate.unwrap_or(cut));
         self.reuse.insert(Rc::clone(&cut), net);
         self.cuts[net] = Some(cut);
         net
@@ -164,7 +184,7 @@ impl Network {
         });
     }
 
-    pub fn finish(self) -> Circuit {
+    pub fn live(mut self) -> (Vec<Cell>, Vec<Option<Rc<Cut>>>) {
         // Trace actual output cones, including feedback through state. Do
         // not spend resources on dead local bindings or absorbed LUTs.
         let mut driver = vec![None; self.cuts.len()];
@@ -192,50 +212,66 @@ impl Network {
                 queue.extend(cut.pins.iter().copied());
             }
         }
-        let mut cells: Vec<_> = self
+        let cells: Vec<_> = self
             .cells
             .into_iter()
             .zip(keep)
             .filter_map(|(cell, live)| live.then_some(cell))
             .collect();
-        let rows = 1 << self.limit;
-        for (net, cut) in self.cuts.into_iter().enumerate() {
+        for (net, cut) in self.cuts.iter_mut().enumerate() {
             if !seen[net] || driver[net].is_some() {
-                continue;
+                *cut = None;
+            } else if net <= HIGH {
+                *cut = Some(Rc::new(Cut {
+                    pins: vec![],
+                    table: vec![net as u8],
+                }));
             }
-            let (inputs, params) = if let Some(cut) = cut {
-                (
-                    bus("I", &cut.pins).collect(),
-                    cut.table.repeat(rows / cut.table.len()),
-                )
-            } else {
-                debug_assert!(net <= HIGH);
-                (Default::default(), vec![net as u8; rows])
-            };
-            cells.push(Cell {
-                name: format!("$lut{net}"),
-                kind: "lut".into(),
-                inputs,
-                outputs: [("O".into(), net)].into(),
-                params,
-            });
         }
-        // Repack live IDs after pruning; no reserved literal nets leak out.
-        let mut ids = vec![usize::MAX; seen.len()];
-        for (id, net) in cells
-            .iter_mut()
-            .flat_map(|c| c.outputs.values_mut())
-            .enumerate()
-        {
-            ids[*net] = id;
-            *net = id;
-        }
-        for net in cells.iter_mut().flat_map(|c| c.inputs.values_mut()) {
-            *net = ids[*net];
-            debug_assert_ne!(*net, usize::MAX);
-        }
-        Circuit { cells }
+        (cells, self.cuts)
     }
+
+    pub fn finish(self) -> Circuit {
+        let rows = 1 << self.limit;
+        let (mut cells, cuts) = self.live();
+        let nets = cuts.len();
+        for (net, cut) in cuts.into_iter().enumerate() {
+            if let Some(cut) = cut {
+                cells.push(cut.cell(net, "lut", cut.table.repeat(rows / cut.table.len())));
+            }
+        }
+        repack(cells, nets)
+    }
+}
+
+impl Cut {
+    pub(super) fn cell(&self, net: Net, kind: &str, params: Vec<u8>) -> Cell {
+        Cell {
+            name: format!("$lut{net}"),
+            kind: kind.into(),
+            inputs: bus("I", &self.pins).collect(),
+            outputs: [("O".into(), net)].into(),
+            params,
+        }
+    }
+}
+
+// Repack live IDs after pruning; no reserved literal nets leak out.
+pub(super) fn repack(mut cells: Vec<Cell>, nets: usize) -> Circuit {
+    let mut ids = vec![usize::MAX; nets];
+    for (id, net) in cells
+        .iter_mut()
+        .flat_map(|c| c.outputs.values_mut())
+        .enumerate()
+    {
+        ids[*net] = id;
+        *net = id;
+    }
+    for net in cells.iter_mut().flat_map(|c| c.inputs.values_mut()) {
+        *net = ids[*net];
+        debug_assert_ne!(*net, usize::MAX);
+    }
+    Circuit { cells }
 }
 
 impl Logic for Network {

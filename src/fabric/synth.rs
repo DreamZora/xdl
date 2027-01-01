@@ -1,6 +1,7 @@
 //! Technology map an expanded hardware graph directly into fabric cells.
 //! No text netlist or simulator is involved. The arithmetic decomposition
 //! is the same one used for direct generic gate emission.
+mod heterogeneous;
 mod lut;
 mod memory;
 
@@ -46,13 +47,21 @@ impl Clock {
 /// Synthesize the checked, instance-expanded design returned by
 /// `Build::simulation_design`. Placement checks physical mode conflicts.
 pub fn synthesize(design: &Design, device: &Device) -> Result<Circuit, String> {
+    let mut candidates = alternatives(design, device)?;
+    Ok(candidates.swap_remove(0).1)
+}
+
+/// Produce logical covers of the same expanded design. Schema 1 has exactly
+/// its original cover. A cover is not a certificate of physical feasibility:
+/// actual resources, shared bits, pin access and timing belong to placement.
+pub fn alternatives(design: &Design, device: &Device) -> Result<Vec<(String, Circuit)>, String> {
     if !design.instances.is_empty() {
         return Err("fabric synthesis requires an instance-expanded design".into());
     }
     if design.latch.is_some() {
         return Err("no level-sensitive storage mode in this fabric schema".into());
     }
-    if !(2..=8).contains(&device.lut_inputs) {
+    if device.schema != 2 && !(2..=8).contains(&device.lut_inputs) {
         return Err("fabric requires LUT arity in 2..=8".into());
     }
 
@@ -60,7 +69,11 @@ pub fn synthesize(design: &Design, device: &Device) -> Result<Circuit, String> {
     for site in &device.sites {
         *modes.entry(site.kind.as_str()).or_insert(0usize) += 1;
     }
-    let mut logic = Network::new(device.lut_inputs);
+    let mut logic = if device.schema == 2 {
+        Network::gates()
+    } else {
+        Network::new(device.lut_inputs)
+    };
     let mut wires = HashMap::new();
     // Bound the actual expanded work, not the width of an individual value.
     let mut budget = 1 << 20;
@@ -240,8 +253,13 @@ pub fn synthesize(design: &Design, device: &Device) -> Result<Circuit, String> {
             _ => (),
         }
     }
-    let circuit = logic.finish();
-    if let Some(cell) = circuit
+    let candidates = if device.schema == 2 {
+        heterogeneous::covers(logic, device)?
+    } else {
+        vec![("legacy".into(), logic.finish())]
+    };
+    if let Some(cell) = candidates[0]
+        .1
         .cells
         .iter()
         .find(|cell| !modes.contains_key(cell.kind.as_str()))
@@ -251,5 +269,5 @@ pub fn synthesize(design: &Design, device: &Device) -> Result<Circuit, String> {
             design.module, cell.kind, cell.name
         ));
     }
-    Ok(circuit)
+    Ok(candidates)
 }
