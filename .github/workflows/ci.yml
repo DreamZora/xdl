@@ -8,12 +8,12 @@ on:
         description: 'Select the full CI or a manual acceptance group'
         type: choice
         default: standard
-        options: [standard, kits, delivery, targets, systems, measure, '183', replay-edits, pir, devices, physical-kits]
+        options: [standard, kits, delivery, targets, systems, measure, '183', replay-edits, pir, devices, physical-kits, ai196]
       target_scope:
         description: 'Boardless checks when validation is targets'
         type: choice
         default: tools
-        options: [tools, probe, data, native, '175', '179', '181', '183', all, reference, '186', '187', '192', router, '195']
+        options: [tools, probe, data, native, '175', '179', '181', '183', all, reference, '186', '187', '192', router, '193', '195']
       ai_action:
         description: 'Frozen paired editing: prepare or grade'
         required: false
@@ -366,11 +366,14 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.validation == 'measure'
     uses: ./.github/workflows/measure.yml
 
-  ai183:
-    if: github.event_name == 'workflow_dispatch' && inputs.validation == 'standard' && (inputs.ai_action == 'prepare' || inputs.ai_action == 'grade')
+  paired-edits:
+    if: github.event_name == 'workflow_dispatch' && (inputs.validation == 'standard' || inputs.validation == 'ai196') && (inputs.ai_action == 'prepare' || inputs.ai_action == 'grade')
     name: Independent paired editing workload
     runs-on: ubuntu-26.04
     timeout-minutes: 30
+    env:
+      EDIT_SUITE: ${{ inputs.validation == 'ai196' && 'experiments.stage196ai.host' || 'experiments.stage183ai' }}
+      EDIT_ID: ${{ inputs.validation == 'ai196' && 'ai196' || 'ai183' }}
     permissions:
       contents: read
       actions: read
@@ -388,12 +391,12 @@ jobs:
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           cargo build --release --locked --bin xumi
-          python3 -B -m experiments.stage183ai.runner prepare target/release/xumi "$RUNNER_TEMP/ai183"
+          python3 -B -m "$EDIT_SUITE.runner" prepare target/release/xumi "$RUNNER_TEMP/$EDIT_ID"
       - name: Save the checked binary
         if: inputs.ai_action == 'prepare'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ai183-compiler
+          name: ${{ env.EDIT_ID }}-compiler
           retention-days: 7
           path: target/release/xumi
           if-no-files-found: error
@@ -401,15 +404,15 @@ jobs:
         if: inputs.ai_action == 'prepare'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: ai183-public
-          path: ${{ runner.temp }}/ai183/packets.json
+          name: ${{ env.EDIT_ID }}-public
+          path: ${{ runner.temp }}/${{ env.EDIT_ID }}/packets.json
           if-no-files-found: error
       - name: Save preflight observations
         if: always() && inputs.ai_action == 'prepare'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: ai183-preflight
-          path: ${{ runner.temp }}/ai183/preflight.json
+          name: ${{ env.EDIT_ID }}-preflight
+          path: ${{ runner.temp }}/${{ env.EDIT_ID }}/preflight.json
           if-no-files-found: warn
       - name: Require a successful preflight on this exact workflow revision
         if: inputs.ai_action == 'grade'
@@ -418,7 +421,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
         run: |
-          rid=$(python3 -B -m experiments.stage183ai.transport)
+          rid=$(python3 -B -m "$EDIT_SUITE.transport")
           gh api "repos/$REPOSITORY/actions/runs/$rid" > "$RUNNER_TEMP/prepare.json"
           jq -e --arg sha "$GITHUB_SHA" --arg branch "$GITHUB_REF_NAME" --arg repo "$REPOSITORY" '
             .head_sha == $sha and .head_branch == $branch and .head_repository.full_name == $repo
@@ -429,7 +432,7 @@ jobs:
         if: inputs.ai_action == 'grade'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: ai183-compiler
+          name: ${{ env.EDIT_ID }}-compiler
           run-id: ${{ steps.auth.outputs.prepare }}
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/candidate
@@ -438,11 +441,11 @@ jobs:
         if: inputs.ai_action == 'grade'
         run: |
           chmod 500 "$RUNNER_TEMP/candidate/xumi"
-          python3 -B -m experiments.stage183ai.runner grade "$RUNNER_TEMP/candidate/xumi" "$RUNNER_TEMP/ai183"
+          python3 -B -m "$EDIT_SUITE.runner" grade "$RUNNER_TEMP/candidate/xumi" "$RUNNER_TEMP/$EDIT_ID"
       - name: Return marks to the session host
         if: inputs.ai_action == 'grade'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: ai183-score
-          path: ${{ runner.temp }}/ai183/scores.json
+          name: ${{ env.EDIT_ID }}-score
+          path: ${{ runner.temp }}/${{ env.EDIT_ID }}/scores.json
           if-no-files-found: error
