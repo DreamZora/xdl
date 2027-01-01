@@ -187,6 +187,7 @@ def main():
     parser.add_argument("xumi", type=Path)
     parser.add_argument("family", choices=[*PARTS, "model"])
     parser.add_argument("out", type=Path)
+    parser.add_argument("--compare", action="store_true", help="check device diff on replayed instance placements")
     args = parser.parse_args()
     xumi = args.xumi.resolve(strict=True)
     out = args.out.absolute()
@@ -220,6 +221,9 @@ def main():
                                     **comparison(results, args.family), cases=results))
     print(dict(counts), flush=True)
     require(not counts["failed"], [k for k, r in results.items() if r["status"] == "failed"])
+    if args.compare:
+        from experiments.stage195.compare.instances import compare
+        compare(xumi, data, args.family, out, results, SEEDS)
 
 
 if __name__ == "__main__":
