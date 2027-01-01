@@ -46,6 +46,8 @@
 
 [键值过滤器的帧交付](stage-194-xc7.md)已经把上述八种位置对从可达性检查推进到字节读回：两张表的真值、选源和 ECC 均从二十个 101 字帧恢复。98 份交付覆盖换值、三种子、两种入口和撤回。133 处重新计算 ECC 的单比特故障仍能检出。
 
+[跨时钟区域的双向数据](stage-194-xc7-link.md)通过同一片内边界上的四张表和两条有向线路，50 份交付各回放 65,536 组输入，检出 270 处重算 ECC 的单比特故障。两区间传输的是组合数据，没有恢复出器件时钟树或封装脚。
+
 ## Cyclone V SE 5CSEBA6U23I7（仅 FPGA）
 
 **封装为 U672。** [PT-5CSEBA6 v1.5 第 6 页](https://docs.altera.com/api/khub/documents/TtkskHU7pd5qqLe6zRuaKQ/content#page=6)才是 U23；第 1 页的 U484 属 U19。同一个 V11 在 U23 属 3B，在 U19 属 4A。[Mistral 料号](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/data/models.txt)将目标绑定到 `se120b / sx120f / I7`，同封装的 5CSEBA4U23I7 却是 `se50b / sx50f`。HPS 引脚不作通用 FPGA IO，启动和系统桥另验。
