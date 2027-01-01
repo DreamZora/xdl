@@ -573,3 +573,48 @@ fn resident_transfer_reuses_only_unchanged_records_after_publication() {
     assert!(saved.get("frames").is_none() && saved.get("timing").is_none());
     fs::remove_dir_all(root).unwrap();
 }
+
+#[test]
+fn a_compiled_span_still_tracks_each_independently_reset_packet() {
+    let root = fixture("span");
+    let raw = include_str!("../experiments/stage191/span/device.toml");
+    fs::write(root.join("part/device.toml"), raw).unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_xumi"))
+        .env_clear()
+        .current_dir(&root)
+        .args(["device", "compile", "part", "--out", "handoff"])
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    fs::remove_file(root.join("part/device.toml")).unwrap();
+    fs::rename(
+        root.join("handoff/device.pir.json"),
+        root.join("part/device.pir.json"),
+    )
+    .unwrap();
+    fs::write(root.join("changed.xum"), XOR.replace("a ^ b", "a & !b")).unwrap();
+    let steps = [
+        request("demo.xum", "before", &[]),
+        request("changed.xum", "after", &[]),
+        request("demo.xum", "undo", &[]),
+    ];
+    let replies = session(&root, &steps);
+    let original = fs::read(root.join("before/image.bit")).unwrap();
+    assert_eq!(original[312233], 0x6e);
+    for i in [1, 2] {
+        let report = &replies[i]["incremental"]["transfer"];
+        assert_eq!(report["first_rebuilt_frame"], 630, "{report}");
+        assert_eq!(report["reused_frames"], 1259);
+        assert_eq!(report["rebuilt_frames"], 1);
+    }
+    once(&root, request("changed.xum", "clean", &[]), None);
+    let edited = fs::read(root.join("after/image.bit")).unwrap();
+    assert_eq!(edited[312233], 0x4e);
+    assert_eq!(edited, fs::read(root.join("clean/image.bit")).unwrap());
+    assert_eq!(original, fs::read(root.join("undo/image.bit")).unwrap());
+    fs::remove_dir_all(root).unwrap();
+}

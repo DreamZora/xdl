@@ -1,6 +1,7 @@
 //! Schema 2: a self-contained, named fabric. Only data enters this compiler;
 //! board pins, designs, solver state and search policy are not device facts.
 pub(super) mod channels;
+mod frames;
 mod groups;
 mod logic;
 pub(super) mod memory;
@@ -58,7 +59,7 @@ struct Source {
     sites: Vec<Spanned<Site>>,
     #[serde(default)]
     switches: Vec<Spanned<Switch>>,
-    recipe: encode::Recipe,
+    recipe: frames::Spec,
     scenarios: Option<timing::Scenarios>,
     interfaces: Option<super::interface::Interfaces>,
 }
@@ -104,12 +105,7 @@ impl Source {
         }
         if let Some(source) = &self.zero_reset {
             check_name("zero_reset", source)?;
-        } else if let Some(i) = self
-            .recipe
-            .frames
-            .iter()
-            .position(|frame| frame.source.is_some() && (frame.when.is_some() || frame.trim))
-        {
+        } else if let Some(i) = self.recipe.first_omission() {
             return Err(format!(
                 "recipe: frame {i}: omitting configuration bytes requires a zero_reset source"
             ));
@@ -211,7 +207,8 @@ impl Source {
 
         // An all-set bank activates every condition and exercises the largest
         // payload in each frame. Do not defer malformed ranges to a design.
-        encode::encode(&vec![1; self.bits as usize], &self.recipe)
+        let recipe = self.recipe.take_recipe(self.bits, line)?;
+        encode::encode(&vec![1; self.bits as usize], &recipe)
             .map_err(|e| format!("recipe: {e}"))?;
         let mut bindings = json!({
             "schema": self.schema, "revision": self.revision, "requires": self.requires,
@@ -239,7 +236,7 @@ impl Source {
             bits: self.bits,
             ones: self.ones,
             sites,
-            recipe: self.recipe,
+            recipe,
             timing,
             lut_inputs,
         };
