@@ -12,6 +12,7 @@ from experiments.stage181.native.cpe import _halves, _uses
 from experiments.stage197.quality.__main__ import negative
 from experiments.stage197.quality.replay import decode
 from experiments.stage197.reference import SEEDS, require
+from . import sampled_timing
 from .check import TREE, audit
 
 
@@ -116,7 +117,7 @@ def run(xumi, data, out):
         audit_timing.check_library(device["part"], device["timing"]["cells"])
         if variant == "sampled":
             observed = device["timing"]["cells"]["registered_table"]
-            require(observed == {"setup": {"I0": 654, "I1": 614}, "tcq": {"Q": 475}}, observed)
+            check.save(out / "sampled-timing.json", sampled_timing.verify(observed))
         graph = device["switches_sha256"], device["timing"]["composite"]
         if identity is None:
             identity = graph

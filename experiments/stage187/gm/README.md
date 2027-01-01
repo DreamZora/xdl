@@ -125,9 +125,10 @@ bash experiments/stage187/gm/counter.sh "$XUMI" "$DATA_ROOT" "$RUNNER_TEMP/evide
 [制包](pack.py)在原有隔离目录之外另建 `ccgm1a1-fbga324-tree-sampled`，
 每处释放原先固定为 `1010` 的第一叶，改接四个独立配置位。保留第二叶、根直通、时钟、
 使能和两个异步控制的原始设置。每半块只提供两输入寄存表，不能将整个 L2T4 视作四输入寄存表。
-上半用 IN1/2 到 FF2，下半用 IN5/6 到 FF1。两处转发最大值依次为 452/417、601/561 ps；
-各自取两半较慢者再加 53 ps，得到两个输入的建立要求 654、614 ps。时钟至 Q 上界仍为 475 ps。
-这是同包 `worst_spd` 末列口径的估计。
+上半用 IN1/2 到 FF2，下半用 IN5/6 到 FF1。按 `worst_spd` 末列，两个输入的建立要求是
+654、619 ps。时钟至 Q 上界为 `max(232+243,232+231)=475` ps。
+[独立检查](sampled_timing.py)直接读锁定原件，见 `counter-197/sampled-timing.json` 的
+`records`、`rejected` 与 `verified`。下文保留首次手算与更正依据。
 
 [对照入口](counter.py)生成 `counter-197/summary.json`，每项 `positions` 为配置槽数，
 `roles` 区分透传寄存、表内寄存、组合树、简单表与桥。按同一标签查看
@@ -139,7 +140,7 @@ bash experiments/stage187/gm/counter.sh "$XUMI" "$DATA_ROOT" "$RUNNER_TEMP/evide
 
 [Actions 53185555446](https://github.com/DreamZora/xumi/actions/runs/53185555446/job/164698874260)
 在 [`140eb07e`](evidence/53185555446/revision) 的 [counter.py 第 119 行](https://github.com/DreamZora/xumi/blob/140eb07e489f496aec1aab5b721b8dff2d41587441df0810eca7c80fb6d85744/experiments/stage187/gm/counter.py#L119)
-[拒绝了 619 ps](evidence/53185555446/failure.log)，上文首次手算的 614 ps 是错的。
+[拒绝了 619 ps](evidence/53185555446/failure.log)，首次手算的 614 ps 是错的。
 保留该次 [12 份交付和回放](evidence/53185555446/counter.tar.gz)
 及[故障记录](evidence/53185555446/faults.json)。三种子都观察到 29 → 17 → 14 个配置槽，
 但未执行完表内寄存模式的逐路时序复核，不能把该次计作通过。
@@ -147,7 +148,7 @@ bash experiments/stage187/gm/counter.sh "$XUMI" "$DATA_ROOT" "$RUNNER_TEMP/evide
 **错在读取了下一条记录。** [Peppercorn 1.15 原始库](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/delay/cc_worst_spd_dly.dly)
 解压后，[80 字节的 Tdel_rec](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/timing.py#L74-L105)
 先存六个小端有符号整数，再存 4 字节选择、1 字节名长，之后才是名称。初次按名称后面读到的数值
-是下一条弧的转发列。[48 字节的 Tdel_rec_tri](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/timing.py#L108-L131)
+是下一条弧的转发列；原来记录的 452/417 属于 IN1/2 → LH1，601/561 属于 IN5/6 → FF2。[48 字节的 Tdel_rec_tri](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/timing.py#L108-L131)
 从名称前 17 字节取三列建立时间，不能从旧包总值倒减。
 
 | 名称 | 记录起始字节 | 上升 min / typ / max (ps) | 下降 min / typ / max (ps) |
