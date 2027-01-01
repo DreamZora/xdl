@@ -263,6 +263,7 @@ pub struct Delivery {
     pub router: Option<Value>,
     pub transfer: Value,
     frames: Option<encode::FrameCache>,
+    ranked: Option<selection::Covers>,
 }
 
 // All fresh, repaired and restored proposals cross the same boundary. Neither
@@ -440,6 +441,7 @@ impl Synthesis<'_> {
             frames: transfer.frames,
             transfer: transfer.report,
             mapping: "legacy".into(),
+            ranked: None,
             optimization: Value::Null,
             router: None,
         })
