@@ -2,7 +2,23 @@
 
 [公开输入与复跑入口](../experiments/stage194/eg4/README.md) · [事先登记的独立预期](../experiments/stage194/eg4/oracle.md) · [第 194、197 阶段验收](roadmap.md#从算法改进到厂家对照)
 
-**两项数字输入可以脱离 TD 使用。** 它们用于在布局布线前查出频率、极性、复位、错脚和串口时序差异。第 194 阶段的 EG4 迁移仍缺可用的器件数据和独立回读。两项数字题也不能替代换钟或硬块、跨区通路与整机测试。
+**灯与串口通过主机数字验证，YADAN 实板未测。** [Actions 53167709465](https://github.com/DreamZora/xumi/actions/runs/53167709465) 的 [EG4 作业](https://github.com/DreamZora/xumi/blob/4bfa49e7faaea1857c523a912c7eda316569f1c60b09ae7fb6b8f4a50299ca6e/.github/workflows/ci.yml#L67-L98)在 Ubuntu 26.04 用 Rust 1.99.0 构建 [Xumi 0.1.0-alpha.1，修订 `4bfa49e7`](https://github.com/DreamZora/xumi/tree/4bfa49e7faaea1857c523a912c7eda316569f1c60b09ae7fb6b8f4a50299ca6e)。[本次原始报告](../experiments/stage194/evidence/actions-53167709465/yadan.json)将原生器件镜像、独立器件回读、STA 和实板均记为 `not_run`。第 194 阶段 EG4 迁移尚未完成。
+
+## 从故障首差到恢复
+
+[四个故障](../experiments/stage194/evidence/actions-53167709465/yadan.json#L10-L58)的首差均命中[预登记](https://github.com/DreamZora/xumi/blob/593f8f479e5507cc6876faafa558133865d75a8ec3a918d36caaf071b01b8e8f/experiments/stage194/eg4/oracle.md)。灯反相在复位 tick 0 已错；提前一拍在 tick 12,000,003 首错，均应灭却亮。串口每位多一拍在 tick 59,257 首错，漏报 RX 告警在 tick 109,757 首错，均应高却低。tick 从 0 计，一个时钟周期占两个 tick，停钟断言单计。
+
+恢复原稿后，解释器[逐段检查数](../experiments/stage194/evidence/actions-53167709465/yadan.json#L250-L319)与三份预登记输入的全部 47 段相符：
+
+| 输入 | tick 数 | 输出检查次数 | 数字结果 |
+| --- | ---: | ---: | --- |
+| 原版 Blink，24 MHz、2 Hz | 24,000,002 | 12,000,001 | 工作拍 5,999,999 / 6,000,000 / 12,000,000 为灭 / 亮 / 灭 |
+| 板级灯 | 36,000,011 | 18,000,007 | 灯亮时停钟按键，立即熄灭；松开后重新走完一个周期 |
+| 板级串口 | 265,013 | 132,508 | 发出 `00 00 01 E1 02 00`，下一起始位停钟复位后从 `00 00` 重启 |
+
+另外，Icarus Verilog 12.0 用[独立测试台](../experiments/stage194/eg4/tb.sv)逐沿检查了两个板级顶层的 [Verilog、SystemVerilog、字级与通用门级 RTLIL](../experiments/stage194/evidence/actions-53167709465/yadan.json#L320-L337)，四路结果一致。后两路由 Yosys 0.52 读取转写。观察点是顶层数字信号，没有经过 EG4 布线或板上 I/O。
+
+[板级检查器](../experiments/stage194/evidence/actions-53167709465/yadan.json#L173-L249)拒绝了 13 个错误声明，包括 P35 冒充晶振脚、P8 冒充用户灯、串口收发互换和供电不符。Xumi 在默认 50 MHz 与板频冲突时报 `E_TIMING_CONFLICT`，删去外置约束时列出未约束的 `clk`。将板图目录误当器件数据时，两次 `implement` 均因缺 `device.json` 报 `E_DEVICE_DATA`，没有发布产物。
 
 ## 哪些信号可以直接比
 
@@ -17,7 +33,7 @@
 | --- | --- |
 | 器件身份 | [Project Tang 1d8b3c90](https://github.com/mmicko/prjtang/blob/1d8b3c90aa2edb3fc53eec679f51a434a81a5cf4/devices.json#L18-L45)中 EG4S20NG88 为 `eagle_s20/QFN88`、`0x06014c35`，EG4A20NG88 为 `eagle_20/QFN88`、`0x0c014c35`。两者主帧均为 1,259 × 3,904 位，即 614,392 字节主帧载荷。每帧数据库为 3,892 位。帧长不能区分型号或证明其余 12 位的语义。 |
 | 可生产的数据 | 固定修订的[数据库读取器](https://github.com/mmicko/prjtang/blob/1d8b3c90aa2edb3fc53eec679f51a434a81a5cf4/libtang/src/Database.cpp#L101-L157)依赖器件的 `tilegrid.json` 和各类型的 `bits.db`。[该源码树](https://github.com/mmicko/prjtang/tree/1d8b3c90aa2edb3fc53eec679f51a434a81a5cf4)未附这些表。还需明确来源与使用范围的逐位置资源、方向开关、时钟可达性、实际速度角延迟、配置默认值和帧地址关系。[公开结构说明](studies/fabric-eg4-yadan.md#让真实物理结构决定选择)能用来审查规则，不能据此补齐缺表。 |
-| 复位和布线 | 基线 `f2976c1e` 的[物理综合](../src/fabric/synth.rs)只接收上升沿同步或无复位的域。即使取得器件数据，也要保证异步断言、释放链及 RX 同步器从描述映射到真实寄存器，复核时钟、恢复移除和同步路径。改成普通同步复位将违反停钟反例。 |
-| 原生镜像和独立反解 | `not_run`。需从原生生成的完整字节独立恢复引脚、开关、单元方程、寄存器和控制极性，回放原预期。再验同封装换错器件、删实际使用的位映射、错数据修订、修改真值和换脚后撤回。单纯读取帧或厂商自己的镜像不能代替。 |
+| 复位和布线 | 本次修订 `4bfa49e7` 的[物理综合](https://github.com/DreamZora/xumi/blob/4bfa49e7faaea1857c523a912c7eda316569f1c60b09ae7fb6b8f4a50299ca6e/src/fabric/synth.rs#L112-L118)只接收上升沿同步或无复位的域。即使取得器件数据，也要保证异步断言、释放链及 RX 同步器从描述映射到真实寄存器，复核时钟、恢复移除和同步路径。改成普通同步复位将违反停钟反例。 |
+| 原生镜像和独立反解 | `not_run`。按逻辑、换钟或硬块、跨区通路三类实际电路，从原生生成的完整字节独立恢复引脚、开关、单元方程、寄存器和控制极性，回放原预期。再验同封装换错器件、删实际使用的位映射、错数据修订、修改真值和换脚后撤回。单纯读取帧或厂商自己的镜像不能代替。 |
 | 厂商比较 | 维护者已确认本机已有许可。第 197 阶段须另按[同等质量和计时口径](studies/fabric-benchmark.md)核对两端的实际时序覆盖、有效配置、可隔离的阶段和整程。这里的主机回放时间不计入厂家比较。 |
 | 实板 | `not_run`。先补原生镜像与反解，确认实物修订、电气条件、P23 排针负载、操作窗口和原程序恢复方法，另获授权后方可做易失配置。按键需实际按下以建立初态；两级释放不等于机械去抖。 |

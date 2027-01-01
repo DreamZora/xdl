@@ -1,0 +1,338 @@
+{
+  "checkout": "4bfa49e7faaea1857c523a912c7eda316569f1c60b09ae7fb6b8f4a50299ca6e",
+  "compiler": "xumi 0.1.0-alpha.1",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "native_image": "not_run",
+  "independent_device_readback": "not_run",
+  "board_test": "not_run",
+  "sta": "not_run",
+  "negative": {
+    "wrong_clock": "E_TIMING_CONFLICT",
+    "unconstrained": [
+      "clk"
+    ],
+    "board_only": "E_DEVICE_DATA",
+    "first": {
+      "early": {
+        "actual": 1,
+        "expected": 0,
+        "kind": "expect",
+        "phase": 3,
+        "pin": "after.led",
+        "source_step": 12000004,
+        "step": 12000004,
+        "tick": 12000003
+      },
+      "inverted": {
+        "actual": 1,
+        "expected": 0,
+        "kind": "expect",
+        "phase": 1,
+        "pin": "after.led",
+        "source_step": 1,
+        "step": 1,
+        "tick": 0
+      },
+      "baud": {
+        "actual": 0,
+        "expected": 1,
+        "kind": "expect",
+        "phase": 5,
+        "pin": "after.tx",
+        "source_step": 59258,
+        "step": 59258,
+        "tick": 59257
+      },
+      "silent": {
+        "actual": 0,
+        "expected": 1,
+        "kind": "expect",
+        "phase": 16,
+        "pin": "after.tx",
+        "source_step": 109758,
+        "step": 109758,
+        "tick": 109757
+      }
+    }
+  },
+  "l0": {
+    "Blink": {
+      "clock": {
+        "bit": 0,
+        "declared_at": {
+          "column": 8,
+          "end_column": 11,
+          "line": 2
+        },
+        "default_waveform": true,
+        "direction": "input",
+        "fall_ns": "125/6",
+        "frequency_hz": "24000000",
+        "period_ns": "125/3",
+        "port": "clk",
+        "rise_ns": "0",
+        "sources": [
+          {
+            "column": 5,
+            "end_column": 10,
+            "file": "/home/runner/work/xumi/xumi/experiments/stage194/eg4/Blink.xumt",
+            "kind": "file",
+            "line": 2
+          }
+        ]
+      },
+      "unconstrained_io": [
+        "rst",
+        "led"
+      ],
+      "reset": {
+        "active_high": true,
+        "mode": "sync",
+        "priority": "before_update",
+        "release_stages": 0,
+        "signal": "rst"
+      }
+    },
+    "yadan_blink": {
+      "clock": {
+        "bit": 0,
+        "declared_at": {
+          "column": 8,
+          "end_column": 11,
+          "line": 3
+        },
+        "default_waveform": true,
+        "direction": "input",
+        "fall_ns": "125/6",
+        "frequency_hz": "24000000",
+        "period_ns": "125/3",
+        "port": "clk",
+        "rise_ns": "0",
+        "sources": [
+          {
+            "column": 5,
+            "end_column": 10,
+            "file": "/home/runner/work/xumi/xumi/experiments/stage194/eg4/yadan_blink.xumt",
+            "kind": "file",
+            "line": 2
+          }
+        ]
+      },
+      "unconstrained_io": [
+        "key_n",
+        "led"
+      ],
+      "reset": {
+        "active_high": false,
+        "mode": "async_sync",
+        "priority": "before_update",
+        "release_stages": 2,
+        "signal": "key_n"
+      }
+    },
+    "yadan_monitor": {
+      "clock": {
+        "bit": 0,
+        "declared_at": {
+          "column": 8,
+          "end_column": 11,
+          "line": 3
+        },
+        "default_waveform": true,
+        "direction": "input",
+        "fall_ns": "125/6",
+        "frequency_hz": "24000000",
+        "period_ns": "125/3",
+        "port": "clk",
+        "rise_ns": "0",
+        "sources": [
+          {
+            "column": 5,
+            "end_column": 10,
+            "file": "/home/runner/work/xumi/xumi/experiments/stage194/eg4/yadan_monitor.xumt",
+            "kind": "file",
+            "line": 2
+          }
+        ]
+      },
+      "unconstrained_io": [
+        "key_n",
+        "rx",
+        "tx"
+      ],
+      "reset": {
+        "active_high": false,
+        "mode": "async_sync",
+        "priority": "before_update",
+        "release_stages": 2,
+        "signal": "key_n"
+      }
+    }
+  },
+  "pin_checks": {
+    "board": {
+      "board": "YADAN v1.0.1",
+      "part": "EG4S20NG88",
+      "package": "QFN88",
+      "vccio_mv": {
+        "3": 3300,
+        "5": 3300
+      },
+      "reserved": {
+        "P8": "DONE"
+      },
+      "bindings": {
+        "clk": {
+          "pin": "P34",
+          "bank": 3,
+          "frequency_hz": 24000000
+        },
+        "key_n": {
+          "pin": "P50",
+          "bank": 5,
+          "active_level": 0
+        },
+        "led": {
+          "pin": "P23",
+          "bank": 3,
+          "active_level": 1
+        },
+        "rx": {
+          "pin": "P54",
+          "bank": 5,
+          "idle_level": 1
+        },
+        "tx": {
+          "pin": "P52",
+          "bank": 5,
+          "idle_level": 1
+        }
+      }
+    },
+    "assignments": {
+      "yadan_blink": {
+        "part": "EG4S20NG88",
+        "package": "QFN88",
+        "pins": {
+          "clk": "P34",
+          "key_n": "P50",
+          "led": "P23"
+        }
+      },
+      "yadan_monitor": {
+        "part": "EG4S20NG88",
+        "package": "QFN88",
+        "pins": {
+          "clk": "P34",
+          "key_n": "P50",
+          "rx": "P54",
+          "tx": "P52"
+        }
+      }
+    },
+    "rejected": {
+      "other_part": "part",
+      "other_package": "package",
+      "other_pcb": "board",
+      "other_gclk": "connection",
+      "other_key": "connection",
+      "done": "reserved",
+      "other_led": "connection",
+      "swap_uart": "connection",
+      "missing": "ports",
+      "shared": "collision",
+      "bank": "wiring",
+      "vccio": "supply",
+      "level": "polarity"
+    }
+  },
+  "recovered": {
+    "Blink": {
+      "status": "sampled",
+      "engine": "interpreter",
+      "steps": 24000002,
+      "checks": [
+        1,
+        5999999,
+        6000000,
+        1
+      ]
+    },
+    "yadan_blink": {
+      "status": "sampled",
+      "engine": "interpreter",
+      "steps": 36000011,
+      "checks": [
+        2,
+        2,
+        5999999,
+        1,
+        1,
+        2,
+        5999999,
+        6000000,
+        1
+      ]
+    },
+    "yadan_monitor": {
+      "status": "sampled",
+      "engine": "interpreter",
+      "steps": 265013,
+      "checks": [
+        2,
+        2,
+        24000,
+        5625,
+        625,
+        5625,
+        625,
+        11497,
+        1,
+        2,
+        625,
+        625,
+        4375,
+        625,
+        625,
+        625,
+        2500,
+        2500,
+        11500,
+        1250,
+        625,
+        3750,
+        625,
+        5625,
+        625,
+        11500,
+        1,
+        1,
+        2,
+        24000,
+        5625,
+        625,
+        5625,
+        625
+      ]
+    }
+  },
+  "external": {
+    "v": [
+      "PASS UART 00 00 01 E1 02 00 / 00 00",
+      "PASS LED 0 1 0"
+    ],
+    "sv": [
+      "PASS UART 00 00 01 E1 02 00 / 00 00",
+      "PASS LED 0 1 0"
+    ],
+    "rtlil": [
+      "PASS UART 00 00 01 E1 02 00 / 00 00",
+      "PASS LED 0 1 0"
+    ],
+    "gates": [
+      "PASS UART 00 00 01 E1 02 00 / 00 00",
+      "PASS LED 0 1 0"
+    ]
+  }
+}
