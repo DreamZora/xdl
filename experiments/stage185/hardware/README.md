@@ -36,3 +36,17 @@
 在同一输入、种子与预算下用 `xumi implement` 逐档生产。核对实际网表、布局、配置位及按原始描述复算的逐路径最小和最大延迟、池占用、首选与次选。工程默认 area-2，具名配置 timing-3，临时覆盖 balanced-1，撤回还原；已锁定时拒绝换档与陈旧锁。错误修复后在全新目录再生产。
 
 [上游反例](../../../docs/studies/pir-regressions.md)中 Yosys 0.69 [#6214](https://github.com/YosysHQ/yosys/issues/6214) 的移位裁切由 [#6238](https://github.com/YosysHQ/yosys/pull/6238) 修复。这里的组合网络没有移位、寄存器或未知态，不能代替该项回归。这里覆盖的是改写改变真值、只计 LUT 不计开关、漏掉一个负载仍通过、缺弧被当成更快等可触发错误；对行为判定必须先读真实字节，再与网表和报告交叉核对。
+
+## 复跑
+
+从仓库根运行。先看[直接命令与读回方法](../../../docs/stage-185-hardware.md)。在 GitHub Actions 使用同一源码修订，快检依赖 Rust；独立验收另需 Linux、Python 3.11+、`bubblewrap`、`ldd` 和用户命名空间。最后一条用本次构建，目的目录须不存在。
+
+```sh
+cargo test --locked --test fabric_profile_cli
+cargo build --locked --release --bin xumi
+python3 -B -m experiments.stage185.hardware target/release/xumi "$RUNNER_TEMP/hardware"
+```
+
+[宿主入口](__main__.py)逐项隔离生产程序，仅挂载原生程序、运行库、只读输入与空输出；制锁时另给工程副本写权限。每个子目录含 `input/`、命令参数、标准错误和 `delivery/`；拒绝时交付目录必须为空。汇总见输出根的 `report.json`。若因偏差中断，看最后一项的原始输入与交付物，修复后改用新目录。
+
+[独立核验](audit.py)只处理这两种直连结构。先从镜像取出每个输出唯一的驱动，穷举真值，再从器件声明枚举互不冲突的驱动组合、按开关和站点算实际资源，从逐段 min/max 算每条路径。最后比对生产网表、实际走线、逐端点检查、精确分数和排名；期望排序不读取生产结果。三种镜像故障直接对复制版交付字节的副本翻位。

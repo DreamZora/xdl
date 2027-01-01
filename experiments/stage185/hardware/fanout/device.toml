@@ -1,0 +1,222 @@
+schema = 2
+part = "tracks_fanout"
+package = "pads_5"
+revision = "r1"
+requires = ["logic", "routing", "pools", "timing", "scenarios"]
+timing_source = "synthetic, integer ps"
+bits = 24
+resources = ["a", "b", "clk", "q", "r", "west", "east"]
+wires = [
+    "a", "b", "clk", "q", "r",
+    "x0", "y0", "z0",
+    "x1", "y1", "z1",
+    "x2", "y2", "z2",
+]
+
+[pools]
+tracks = 100
+
+[recipe]
+order = "msb"
+crc = "ccitt_false"
+frames = [{source = [0, 3]}]
+
+[modes.source]
+role = "input"
+output = "drive"
+arcs = [{kind = "comb", from = "PAD", to = "drive", delay_ps = 20}]
+
+[modes.reference]
+role = "clock"
+output = "ref"
+arcs = [{kind = "comb", from = "PAD", to = "ref", delay_ps = 8}]
+
+[modes.sink]
+role = "output"
+input = "receive"
+arcs = [{kind = "comb", from = "receive", to = "PAD", delay_ps = 20}]
+
+[modes.pair]
+role = "logic"
+inputs = ["x", "y"]
+output = "z"
+result = "par"
+nodes = [{name = "par", op = "table", address = ["x", "y"], start = 0}]
+arcs = [
+    {kind = "comb", from = "x", to = "z", delay_ps = 35},
+    {kind = "comb", from = "y", to = "z", delay_ps = 35},
+]
+
+[[sites]]
+name = "pad_a"
+mode = "source"
+pad = "1"
+x = 0
+y = 0
+resources = ["a"]
+pins = {drive = "a"}
+
+[[sites]]
+name = "pad_b"
+mode = "source"
+pad = "2"
+x = 0
+y = 1
+resources = ["b"]
+pins = {drive = "b"}
+
+[[sites]]
+name = "pad_clk"
+mode = "reference"
+pad = "3"
+x = 0
+y = 2
+resources = ["clk"]
+pins = {ref = "clk"}
+
+[[sites]]
+name = "pad_q"
+mode = "sink"
+pad = "4"
+x = 4
+y = 0
+resources = ["q"]
+pins = {receive = "q"}
+
+[[sites]]
+name = "pad_r"
+mode = "sink"
+pad = "5"
+x = 4
+y = 1
+resources = ["r"]
+pins = {receive = "r"}
+
+[[sites]]
+name = "center"
+mode = "pair"
+x = 2
+y = 1
+resources = ["west", "east"]
+claims = {tracks = 40}
+base = 0
+pins = {x = "x0", y = "y0", z = "z0"}
+
+[[sites]]
+name = "west"
+mode = "pair"
+x = 1
+y = 0
+resources = ["west"]
+claims = {tracks = 30}
+base = 8
+pins = {x = "x1", y = "y1", z = "z1"}
+
+[[sites]]
+name = "east"
+mode = "pair"
+x = 3
+y = 2
+resources = ["east"]
+claims = {tracks = 30}
+base = 16
+pins = {x = "x2", y = "y2", z = "z2"}
+
+[[switches]]
+name = "a0"
+from = "a"
+to = "x0"
+delay_ps = 25
+writes = [{bit = 4, value = true}]
+
+[[switches]]
+name = "b0"
+from = "b"
+to = "y0"
+delay_ps = 23
+writes = [{bit = 5, value = true}]
+
+[[switches]]
+name = "q0"
+from = "z0"
+to = "q"
+delay_ps = 700
+writes = [{bit = 6, value = true}]
+
+[[switches]]
+name = "r0"
+from = "z0"
+to = "r"
+delay_ps = 700
+writes = [{bit = 7, value = true}]
+
+[[switches]]
+name = "a1"
+from = "a"
+to = "x1"
+delay_ps = 25
+writes = [{bit = 12, value = true}]
+
+[[switches]]
+name = "b1"
+from = "b"
+to = "y1"
+delay_ps = 23
+writes = [{bit = 13, value = true}]
+
+[[switches]]
+name = "q1"
+from = "z1"
+to = "q"
+delay_ps = 550
+writes = [{bit = 14, value = true}]
+
+[[switches]]
+name = "a2"
+from = "a"
+to = "x2"
+delay_ps = 25
+writes = [{bit = 20, value = true}]
+
+[[switches]]
+name = "b2"
+from = "b"
+to = "y2"
+delay_ps = 23
+writes = [{bit = 21, value = true}]
+
+[[switches]]
+name = "r2"
+from = "z2"
+to = "r"
+delay_ps = 550
+writes = [{bit = 23, value = true}]
+
+[scenarios]
+source = "synthetic, one corner, integer ps"
+hold_scale_ps = 5
+pulse_scale_ps = 5
+
+[scenarios.corners.bench.cells.source]
+comb = {PAD = {drive = [5, 20]}}
+
+[scenarios.corners.bench.cells.reference]
+comb = {PAD = {ref = [5, 8]}}
+
+[scenarios.corners.bench.cells.sink]
+comb = {receive = {PAD = [5, 20]}}
+
+[scenarios.corners.bench.cells.pair]
+comb = {x = {z = [5, 35]}, y = {z = [5, 35]}}
+
+[scenarios.corners.bench.switches]
+a0 = [5, 25]
+b0 = [5, 23]
+q0 = [15, 700]
+r0 = [15, 700]
+a1 = [5, 25]
+b1 = [5, 23]
+q1 = [15, 550]
+a2 = [5, 25]
+b2 = [5, 23]
+r2 = [15, 550]

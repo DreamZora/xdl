@@ -1,0 +1,12 @@
+module fanout(in a: bit, in b: bit, in clk: clock, out q: bit, out r: bit) {
+    timing {
+        clock clk = period(1000ps)
+        input a relative rising(clk) min 0ps max 0ps
+        input b relative rising(clk) min 0ps max 0ps
+        output q relative rising(clk) min 0ps max 0ps
+        output r relative rising(clk) min 0ps max 0ps
+    }
+    let enabled = a & !b
+    drive q = enabled
+    drive r = enabled
+}

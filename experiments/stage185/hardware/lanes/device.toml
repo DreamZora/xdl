@@ -1,0 +1,424 @@
+schema = 2
+part = "tracks_lanes"
+package = "pads_4"
+revision = "r1"
+requires = ["logic", "routing", "pools", "timing", "scenarios"]
+timing_source = "synthetic, integer ps"
+bits = 72
+resources = ["a", "b", "clk", "q", "lane0", "lane1", "lane2", "lane3", "lane4", "lane5", "lane6", "lane7", "lane8"]
+wires = [
+    "a", "b", "clk", "q",
+    "x0", "y0", "z0",
+    "x1", "y1", "z1",
+    "x2", "y2", "z2",
+    "x3", "y3", "z3",
+    "x4", "y4", "z4",
+    "x5", "y5", "z5",
+    "x6", "y6", "z6",
+    "x7", "y7", "z7",
+    "x8", "y8", "z8",
+]
+
+[pools]
+tracks = 100
+
+[recipe]
+order = "msb"
+crc = "ccitt_false"
+frames = [{source = [0, 9]}]
+
+[modes.source]
+role = "input"
+output = "drive"
+arcs = [{kind = "comb", from = "PAD", to = "drive", delay_ps = 20}]
+
+[modes.reference]
+role = "clock"
+output = "ref"
+arcs = [{kind = "comb", from = "PAD", to = "ref", delay_ps = 8}]
+
+[modes.sink]
+role = "output"
+input = "receive"
+arcs = [{kind = "comb", from = "receive", to = "PAD", delay_ps = 20}]
+
+[modes.pair]
+role = "logic"
+inputs = ["x", "y"]
+output = "z"
+result = "par"
+nodes = [{name = "par", op = "table", address = ["x", "y"], start = 0}]
+arcs = [
+    {kind = "comb", from = "x", to = "z", delay_ps = 35},
+    {kind = "comb", from = "y", to = "z", delay_ps = 35},
+]
+
+[[sites]]
+name = "pad_a"
+mode = "source"
+pad = "1"
+x = 0
+y = 0
+resources = ["a"]
+pins = {drive = "a"}
+
+[[sites]]
+name = "pad_b"
+mode = "source"
+pad = "2"
+x = 0
+y = 1
+resources = ["b"]
+pins = {drive = "b"}
+
+[[sites]]
+name = "pad_clk"
+mode = "reference"
+pad = "3"
+x = 0
+y = 2
+resources = ["clk"]
+pins = {ref = "clk"}
+
+[[sites]]
+name = "pad_q"
+mode = "sink"
+pad = "4"
+x = 4
+y = 0
+resources = ["q"]
+pins = {receive = "q"}
+
+[[sites]]
+name = "lane0"
+mode = "pair"
+x = 1
+y = 0
+resources = ["lane0"]
+claims = {tracks = 10}
+base = 0
+pins = {x = "x0", y = "y0", z = "z0"}
+
+[[sites]]
+name = "lane1"
+mode = "pair"
+x = 1
+y = 1
+resources = ["lane1"]
+claims = {tracks = 10}
+base = 8
+pins = {x = "x1", y = "y1", z = "z1"}
+
+[[sites]]
+name = "lane2"
+mode = "pair"
+x = 1
+y = 2
+resources = ["lane2"]
+claims = {tracks = 10}
+base = 16
+pins = {x = "x2", y = "y2", z = "z2"}
+
+[[sites]]
+name = "lane3"
+mode = "pair"
+x = 2
+y = 0
+resources = ["lane3"]
+claims = {tracks = 10}
+base = 24
+pins = {x = "x3", y = "y3", z = "z3"}
+
+[[sites]]
+name = "lane4"
+mode = "pair"
+x = 2
+y = 1
+resources = ["lane4"]
+claims = {tracks = 10}
+base = 32
+pins = {x = "x4", y = "y4", z = "z4"}
+
+[[sites]]
+name = "lane5"
+mode = "pair"
+x = 2
+y = 2
+resources = ["lane5"]
+claims = {tracks = 10}
+base = 40
+pins = {x = "x5", y = "y5", z = "z5"}
+
+[[sites]]
+name = "lane6"
+mode = "pair"
+x = 3
+y = 0
+resources = ["lane6"]
+claims = {tracks = 10}
+base = 48
+pins = {x = "x6", y = "y6", z = "z6"}
+
+[[sites]]
+name = "lane7"
+mode = "pair"
+x = 3
+y = 1
+resources = ["lane7"]
+claims = {tracks = 10}
+base = 56
+pins = {x = "x7", y = "y7", z = "z7"}
+
+[[sites]]
+name = "lane8"
+mode = "pair"
+x = 3
+y = 2
+resources = ["lane8"]
+claims = {tracks = 10}
+base = 64
+pins = {x = "x8", y = "y8", z = "z8"}
+
+[[switches]]
+name = "a0"
+from = "a"
+to = "x0"
+delay_ps = 25
+writes = [{bit = 4, value = true}]
+
+[[switches]]
+name = "b0"
+from = "b"
+to = "y0"
+delay_ps = 23
+writes = [{bit = 5, value = true}]
+
+[[switches]]
+name = "q0"
+from = "z0"
+to = "q"
+delay_ps = 420
+claims = {tracks = 42}
+writes = [{bit = 6, value = true}]
+
+[[switches]]
+name = "a1"
+from = "a"
+to = "x1"
+delay_ps = 25
+writes = [{bit = 12, value = true}]
+
+[[switches]]
+name = "b1"
+from = "b"
+to = "y1"
+delay_ps = 23
+writes = [{bit = 13, value = true}]
+
+[[switches]]
+name = "q1"
+from = "z1"
+to = "q"
+delay_ps = 890
+claims = {tracks = 5}
+writes = [{bit = 14, value = true}]
+
+[[switches]]
+name = "a2"
+from = "a"
+to = "x2"
+delay_ps = 25
+writes = [{bit = 20, value = true}]
+
+[[switches]]
+name = "b2"
+from = "b"
+to = "y2"
+delay_ps = 23
+writes = [{bit = 21, value = true}]
+
+[[switches]]
+name = "q2"
+from = "z2"
+to = "q"
+delay_ps = 300
+claims = {tracks = 62}
+writes = [{bit = 22, value = true}]
+
+[[switches]]
+name = "a3"
+from = "a"
+to = "x3"
+delay_ps = 25
+writes = [{bit = 28, value = true}]
+
+[[switches]]
+name = "b3"
+from = "b"
+to = "y3"
+delay_ps = 23
+writes = [{bit = 29, value = true}]
+
+[[switches]]
+name = "q3"
+from = "z3"
+to = "q"
+delay_ps = 650
+claims = {tracks = 13}
+writes = [{bit = 30, value = true}]
+
+[[switches]]
+name = "a4"
+from = "a"
+to = "x4"
+delay_ps = 25
+writes = [{bit = 36, value = true}]
+
+[[switches]]
+name = "b4"
+from = "b"
+to = "y4"
+delay_ps = 23
+writes = [{bit = 37, value = true}]
+
+[[switches]]
+name = "q4"
+from = "z4"
+to = "q"
+delay_ps = 240
+claims = {tracks = 89}
+writes = [{bit = 38, value = true}]
+
+[[switches]]
+name = "a5"
+from = "a"
+to = "x5"
+delay_ps = 25
+writes = [{bit = 44, value = true}]
+
+[[switches]]
+name = "b5"
+from = "b"
+to = "y5"
+delay_ps = 23
+writes = [{bit = 45, value = true}]
+
+[[switches]]
+name = "q5"
+from = "z5"
+to = "q"
+delay_ps = 690
+claims = {tracks = 10}
+writes = [{bit = 46, value = true}]
+
+[[switches]]
+name = "a6"
+from = "a"
+to = "x6"
+delay_ps = 25
+writes = [{bit = 52, value = true}]
+
+[[switches]]
+name = "b6"
+from = "b"
+to = "y6"
+delay_ps = 23
+writes = [{bit = 53, value = true}]
+
+[[switches]]
+name = "q6"
+from = "z6"
+to = "q"
+delay_ps = 540
+claims = {tracks = 25}
+writes = [{bit = 54, value = true}]
+
+[[switches]]
+name = "a7"
+from = "a"
+to = "x7"
+delay_ps = 25
+writes = [{bit = 60, value = true}]
+
+[[switches]]
+name = "b7"
+from = "b"
+to = "y7"
+delay_ps = 23
+writes = [{bit = 61, value = true}]
+
+[[switches]]
+name = "q7"
+from = "z7"
+to = "q"
+delay_ps = 260
+claims = {tracks = 73}
+writes = [{bit = 62, value = true}]
+
+[[switches]]
+name = "a8"
+from = "a"
+to = "x8"
+delay_ps = 25
+writes = [{bit = 68, value = true}]
+
+[[switches]]
+name = "b8"
+from = "b"
+to = "y8"
+delay_ps = 23
+writes = [{bit = 69, value = true}]
+
+[[switches]]
+name = "q8"
+from = "z8"
+to = "q"
+delay_ps = 780
+claims = {tracks = 7}
+writes = [{bit = 70, value = true}]
+
+[scenarios]
+source = "synthetic, one corner, integer ps"
+hold_scale_ps = 5
+pulse_scale_ps = 5
+
+[scenarios.corners.bench.cells.source]
+comb = {PAD = {drive = [5, 20]}}
+
+[scenarios.corners.bench.cells.reference]
+comb = {PAD = {ref = [5, 8]}}
+
+[scenarios.corners.bench.cells.sink]
+comb = {receive = {PAD = [5, 20]}}
+
+[scenarios.corners.bench.cells.pair]
+comb = {x = {z = [5, 35]}, y = {z = [5, 35]}}
+
+[scenarios.corners.bench.switches]
+a0 = [5, 25]
+b0 = [5, 23]
+q0 = [15, 420]
+a1 = [5, 25]
+b1 = [5, 23]
+q1 = [15, 890]
+a2 = [5, 25]
+b2 = [5, 23]
+q2 = [15, 300]
+a3 = [5, 25]
+b3 = [5, 23]
+q3 = [15, 650]
+a4 = [5, 25]
+b4 = [5, 23]
+q4 = [5, 240]
+a5 = [5, 25]
+b5 = [5, 23]
+q5 = [15, 690]
+a6 = [5, 25]
+b6 = [5, 23]
+q6 = [15, 540]
+a7 = [5, 25]
+b7 = [5, 23]
+q7 = [15, 260]
+a8 = [5, 25]
+b8 = [5, 23]
+q8 = [15, 780]

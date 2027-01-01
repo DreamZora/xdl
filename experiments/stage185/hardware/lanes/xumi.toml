@@ -1,0 +1,10 @@
+version = 1
+top = "lanes"
+source = "lanes.xum"
+
+[implementation]
+opt = "area-2"
+
+[[config]]
+name = "fast"
+implementation = {opt = "timing-3"}
