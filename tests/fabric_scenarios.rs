@@ -1,0 +1,411 @@
+//! Hand calculations in experiments/stage189/README.md. The physical pin
+//! "CLK" below is a data input; the clock terminal is called "trigger".
+use serde_json::{json, Value};
+use xumi::fabric::{
+    timing::{analyze, analyze_bound, objectives},
+    Cell, Circuit, Device, Edge, Graph, Layout, Net, PinMap, Site, Wire,
+};
+use xumi::timing::TimingIr;
+
+struct Fixture {
+    device: Device,
+    graph: Graph,
+    circuit: Circuit,
+    pins: PinMap,
+    layout: Layout,
+    bindings: Value,
+}
+
+fn constraints() -> TimingIr {
+    let design = "module probe(in clk: clock, in d: bit, out q: bit) { drive q = d }";
+    let budgets = "timing for probe {
+        clock clk = period(200ps, rise=10ps, fall=90ps)
+        input d relative rising(clk) min 2ps max 25ps
+        output q relative falling(clk) min -5ps max 20ps
+    }";
+    xumi::compile_with_timing(
+        "probe.xum",
+        design,
+        &Default::default(),
+        &[("probe.xumt", budgets)],
+    )
+    .unwrap()
+    .timing
+}
+
+impl Fixture {
+    fn new() -> Self {
+        let device = serde_json::from_value(json!({
+            "schema":1,"part":"demo","package":"p","revision":"r","switches_sha256":"",
+            "bits":8,"wires":16,"ones":[0],"sites":[],"lut_inputs":2,
+            "recipe":{"order":"msb","crc":"ccitt_false","frames":[{"source":[0,1]}]},
+            "timing":{"source":"ideal-reference-only","cells":{}}
+        }))
+        .unwrap();
+        let bindings = json!({
+            "schema":2,"modes":{
+                "osc":{"kind":"clock","ports":{"O":"ref"},"timing":{"comb":{"PAD":{"O":12}}}},
+                "register":{"kind":"dff","ports":{"D":"CLK","Q":"out","CLK":"trigger"},
+                    "timing":{"setup":{"D":12},"tcq":{"Q":25}}},
+                "invert":{"kind":"truth:10","ports":{"I0":"x","O":"y"},"timing":{"comb":{"I0":{"O":50}}}},
+                "tied":{"kind":"truth:1","ports":{"O":"y"},"timing":{}},
+                "receive":{"kind":"input","ports":{"O":"drive"},"timing":{"comb":{"PAD":{"O":12}}}},
+                "send":{"kind":"output","ports":{"I":"sense"},"timing":{"comb":{"I":{"PAD":9}}}}
+            },
+            "sites":[], "switches":[],
+            "scenarios":{"source":"independent fixture","pulse_scale_ps":10,"hold_scale_ps":5,
+                "corners":{"slow":{"switches":{},"cells":{
+                    "osc":{"comb":{"PAD":{"ref":[8,12]}}},
+                    "register":{"tcq":{"out":[5,25]},"setup":{"CLK":12},"hold":{"CLK":5},"pulse":{"trigger":[20,30]}},
+                    "invert":{"comb":{"x":{"y":[7,50]}}},
+                    "receive":{"comb":{"PAD":{"drive":[5,12]}}},
+                    "send":{"comb":{"sense":{"PAD":[4,9]}}}
+                }}}
+            }
+        });
+        Self {
+            device,
+            graph: Graph {
+                edges: vec![vec![]; 16],
+                writes: vec![],
+            },
+            circuit: Circuit::default(),
+            pins: PinMap::new(),
+            layout: Layout {
+                sites: vec![],
+                routes: Default::default(),
+            },
+            bindings,
+        }
+    }
+
+    fn cell(
+        &mut self,
+        mode: &str,
+        name: &str,
+        inputs: &[(&str, Net, Wire)],
+        outputs: &[(&str, Net, Wire)],
+    ) {
+        let kind = self.bindings["modes"][mode]["kind"].as_str().unwrap();
+        let mut cell = Cell {
+            name: name.into(),
+            kind: kind.into(),
+            ..Default::default()
+        };
+        let id = self.device.sites.len();
+        let mut site = Site {
+            name: format!("site{id}"),
+            kind: kind.into(),
+            resources: vec![id as u32],
+            ..Default::default()
+        };
+        if matches!(kind, "input" | "output" | "clock") {
+            self.pins.insert(name.into(), name.into());
+            site.pad = Some(name.into());
+        }
+        for &(pin, net, wire) in inputs {
+            cell.inputs.insert(pin.into(), net);
+            site.pins.insert(pin.into(), wire);
+        }
+        for &(pin, net, wire) in outputs {
+            cell.outputs.insert(pin.into(), net);
+            site.pins.insert(pin.into(), wire);
+            self.layout.routes.insert(net, vec![]);
+        }
+        self.circuit.cells.push(cell);
+        self.device.sites.push(site);
+        self.layout.sites.push(id);
+        self.bindings["sites"]
+            .as_array_mut()
+            .unwrap()
+            .push(json!({"mode":mode}));
+    }
+
+    fn route(&mut self, net: Net, from: Wire, to: Wire, name: &str, delay: [u32; 2]) {
+        let edges = &mut self.graph.edges[from as usize];
+        let index = edges.len();
+        edges.push(Edge {
+            to,
+            start: 0,
+            count: 0,
+            delay_ps: delay[1],
+            invert: false,
+        });
+        self.layout
+            .routes
+            .get_mut(&net)
+            .unwrap()
+            .push((from, index));
+        self.bindings["switches"]
+            .as_array_mut()
+            .unwrap()
+            .push(json!({
+            "name":name,"from":from,"to":to,"index":index}));
+        self.bindings["scenarios"]["corners"]["slow"]["switches"][name] = json!(delay);
+    }
+
+    fn sequential() -> Self {
+        let mut d = Self::new();
+        d.cell("osc", "clk", &[], &[("O", 0, 0)]);
+        d.cell("tied", "one", &[], &[("O", 4, 9)]);
+        d.cell(
+            "register",
+            "start",
+            &[("CLK", 0, 1), ("D", 4, 9)],
+            &[("Q", 1, 2)],
+        );
+        d.cell("invert", "logic", &[("I0", 1, 3)], &[("O", 2, 4)]);
+        d.cell(
+            "register",
+            "end",
+            &[("CLK", 0, 6), ("D", 2, 5)],
+            &[("Q", 3, 7)],
+        );
+        d.route(0, 0, 1, "launch", [2, 6]);
+        d.route(0, 0, 6, "capture", [6, 10]);
+        d.route(1, 2, 3, "first", [4, 15]);
+        d.route(2, 4, 5, "second", [3, 10]);
+        d
+    }
+
+    fn run(&self, ir: &TimingIr) -> Result<Value, String> {
+        self.device
+            .configure(&self.graph, &self.circuit, &self.pins, &self.layout)?;
+        analyze_bound(
+            &self.device,
+            &self.graph,
+            &self.circuit,
+            &self.layout,
+            ir,
+            &self.bindings,
+        )
+    }
+
+    fn report(&self) -> Value {
+        self.run(&constraints()).unwrap()
+    }
+}
+
+fn row<'a>(report: &'a Value, corner: &str, endpoint: &str, check: &str) -> &'a Value {
+    report["scenarios"]["corners"][corner]["checks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|v| v["endpoint"] == endpoint && v["check"] == check)
+        .unwrap()
+}
+
+#[test]
+fn independent_min_max_and_pulse_checks_are_required_in_every_corner() {
+    let mut design = Fixture::sequential();
+    let slow = design.report();
+    assert_eq!(slow["signoff"], "not_verified");
+    assert_eq!(slow["scenarios"]["status"], "met");
+    assert_eq!(row(&slow, "slow", "end", "setup")["slack_ps"], "84");
+    assert_eq!(row(&slow, "slow", "end", "hold")["slack_ps"], "2");
+    assert_eq!(row(&slow, "slow", "end", "setup")["path"]["skew_ps"], -4);
+    for endpoint in ["start", "end"] {
+        assert_eq!(row(&slow, "slow", endpoint, "pulse_high")["slack_ps"], "52");
+        assert_eq!(row(&slow, "slow", endpoint, "pulse_low")["slack_ps"], "82");
+    }
+    let corners = &mut design.bindings["scenarios"]["corners"];
+    corners["fast"] = corners["slow"].clone();
+    corners["fast"]["cells"]["invert"]["comb"]["x"]["y"] = json!([4, 30]);
+    let both = design.report();
+    assert_eq!(both["scenarios"]["status"], "violated");
+    assert_eq!(both["scenarios"]["negative_slack"], 1);
+    assert_eq!(row(&both, "fast", "end", "setup")["slack_ps"], "104");
+    assert_eq!(row(&both, "fast", "end", "hold")["slack_ps"], "-1");
+    let metrics = objectives(&both).unwrap();
+    assert_eq!(metrics.required.len(), 12);
+    assert_eq!(metrics.slacks.len(), 12);
+    assert!(metrics.missing.is_empty());
+    design.bindings["scenarios"]["corners"]
+        .as_object_mut()
+        .unwrap()
+        .remove("fast");
+    assert_eq!(design.report(), slow);
+}
+
+#[test]
+fn removing_a_required_measurement_does_not_remove_the_target() {
+    let mut design = Fixture::sequential();
+    let original = design.report();
+    for (pointer, key) in [
+        ("/cells/register/hold", "CLK"),
+        ("/cells/register/pulse", "trigger"),
+        ("/switches", "capture"),
+        ("/switches", "first"),
+        ("/cells/osc/comb", "PAD"),
+    ] {
+        let corner = &mut design.bindings["scenarios"]["corners"]["slow"];
+        let old = corner
+            .pointer_mut(pointer)
+            .unwrap()
+            .as_object_mut()
+            .unwrap()
+            .remove(key)
+            .unwrap();
+        let partial = design.report();
+        assert_eq!(partial["scenarios"]["status"], "incomplete");
+        let metrics = objectives(&partial).unwrap();
+        assert_eq!(metrics.required, objectives(&original).unwrap().required);
+        assert!(!metrics.missing.is_empty());
+        design.bindings["scenarios"]["corners"]["slow"]
+            .pointer_mut(pointer)
+            .unwrap()[key] = old;
+        assert_eq!(design.report(), original);
+    }
+    design.bindings["scenarios"]["corners"]["slow"]["cells"]["register"]["setup"]["D"] = json!(12);
+    assert!(design
+        .run(&constraints())
+        .unwrap_err()
+        .contains("invalid D timing pin"));
+}
+
+#[test]
+fn a_conditional_fall_does_not_suppress_the_default_rise() {
+    let mut design = Fixture::sequential();
+    let corner = &mut design.bindings["scenarios"]["corners"]["slow"];
+    corner["clock_edges"] = json!([{"switch":"launch","bit":0,"value":true,
+        "rising":false,"delay_ps":[12,16]}]);
+    let active = design.report();
+    assert_eq!(
+        row(&active, "slow", "start", "pulse_high")["slack_ps"],
+        "62"
+    );
+    assert_eq!(row(&active, "slow", "start", "pulse_low")["slack_ps"], "72");
+    assert_eq!(row(&active, "slow", "end", "setup")["slack_ps"], "84");
+    design.device.ones.clear();
+    assert_eq!(
+        row(&design.report(), "slow", "start", "pulse_high")["slack_ps"],
+        "52"
+    );
+    design.device.ones.push(0);
+    design.bindings["scenarios"]["corners"]["slow"]["switches"]
+        .as_object_mut()
+        .unwrap()
+        .remove("launch");
+    let partial = design.report();
+    assert_eq!(partial["scenarios"]["status"], "incomplete");
+    assert!(row(&partial, "slow", "end", "setup")["slack_ps"].is_null());
+}
+
+#[test]
+fn io_uses_real_reference_edges_and_the_previous_hold_edge() {
+    let mut design = Fixture::new();
+    design.cell("receive", "d", &[], &[("O", 0, 0)]);
+    design.cell("send", "q", &[("I", 0, 1)], &[]);
+    design.route(0, 0, 1, "io", [6, 17]);
+    let report = design.report();
+    let setup = row(&report, "slow", "q", "setup");
+    assert_eq!(setup["reference_ps"], "80");
+    assert_eq!(setup["slack_ps"], "-3");
+    assert_eq!(row(&report, "slow", "q", "hold")["slack_ps"], "132");
+    let mut ir = constraints();
+    let second = constraints().clocks.remove("clk").unwrap();
+    ir.clocks.insert("other".into(), second);
+    ir.io.get_mut("q").unwrap().clock = "other".into();
+    let unrelated = design.run(&ir).unwrap();
+    assert_eq!(unrelated["scenarios"]["status"], "incomplete");
+    assert!(row(&unrelated, "slow", "q", "setup")["slack_ps"].is_null());
+    ir.io.remove("q");
+    assert!(!objectives(&design.run(&ir).unwrap())
+        .unwrap()
+        .missing
+        .is_empty());
+}
+
+#[test]
+fn a_constant_output_is_not_a_missing_dynamic_model() {
+    let mut design = Fixture::new();
+    design.cell("tied", "one", &[], &[("O", 0, 0)]);
+    design.cell("send", "q", &[("I", 0, 0)], &[]);
+    let result = design.run(&TimingIr::default()).unwrap();
+    assert_eq!(result["scenarios"]["status"], "not_applicable");
+    let empty = objectives(&result).unwrap();
+    assert!(empty.required.is_empty() && empty.slacks.is_empty() && empty.missing.is_empty());
+    let mut dynamic = Fixture::sequential();
+    dynamic.bindings = Value::Null;
+    let legacy = dynamic.report();
+    assert_eq!(
+        legacy,
+        analyze(
+            &dynamic.device,
+            &dynamic.graph,
+            &dynamic.circuit,
+            &dynamic.layout,
+            &constraints()
+        )
+        .unwrap()
+    );
+    assert!(!objectives(&legacy).unwrap().missing.is_empty());
+}
+
+#[test]
+fn parallel_switch_names_and_actual_site_modes_survive_reordering() {
+    let mut design = Fixture::sequential();
+    let exact = design.report();
+    design.route(1, 2, 3, "parallel", [4, 35]);
+    design.graph.writes = vec![4, 5];
+    for (index, edge) in design.graph.edges[2].iter_mut().enumerate() {
+        edge.start = index as u32;
+        edge.count = 1;
+    }
+    design.layout.routes.insert(1, vec![(2, 1)]);
+    let alternative = design.report();
+    assert_eq!(row(&alternative, "slow", "end", "setup")["slack_ps"], "64");
+    assert_eq!(
+        objectives(&alternative).unwrap().required,
+        objectives(&exact).unwrap().required
+    );
+    design.graph.edges[2].swap(0, 1);
+    design.layout.routes.insert(1, vec![(2, 0)]);
+    design.bindings["switches"][2]["index"] = json!(1);
+    design.bindings["switches"][4]["index"] = json!(0);
+    assert_eq!(design.report(), alternative);
+    let modes = &mut design.bindings["modes"];
+    modes["other"] = modes["invert"].clone();
+    modes["other"]["timing"]["comb"]["I0"]["O"] = json!(30);
+    design.bindings["scenarios"]["corners"]["slow"]["cells"]["other"] =
+        json!({"comb":{"x":{"y":[7,30]}}});
+    design.bindings["sites"][3]["mode"] = json!("other");
+    let moved = design.report();
+    assert_eq!(row(&moved, "slow", "end", "setup")["slack_ps"], "84");
+    let arc = moved["arcs"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|a| a["cell"] == 3)
+        .unwrap();
+    assert_eq!(arc["delay_ps"], 30);
+}
+
+#[test]
+fn earliest_and_latest_may_follow_different_branches() {
+    let mut design = Fixture::sequential();
+    design.bindings["modes"]["merge"] = json!({
+        "kind":"truth:0111","ports":{"I0":"x","I1":"z","O":"y"},"timing":{}
+    });
+    design.bindings["sites"][3]["mode"] = json!("merge");
+    design.device.sites[3].kind = "truth:0111".into();
+    design.device.sites[3].pins.insert("I1".into(), 8);
+    design.circuit.cells[3].kind = "truth:0111".into();
+    design.circuit.cells[3].inputs.insert("I1".into(), 1);
+    design.bindings["scenarios"]["corners"]["slow"]["cells"]["merge"] =
+        json!({"comb":{"x":{"y":[7,50]},"z":{"y":[3,10]}}});
+    design.route(1, 2, 8, "shortcut", [2, 4]);
+    let combined = design.report();
+    assert_eq!(row(&combined, "slow", "end", "setup")["slack_ps"], "84");
+    assert_eq!(row(&combined, "slow", "end", "hold")["slack_ps"], "-4");
+    design.bindings["scenarios"]["corners"]["slow"]["switches"]
+        .as_object_mut()
+        .unwrap()
+        .remove("shortcut");
+    let incomplete = design.report();
+    assert_eq!(incomplete["scenarios"]["status"], "incomplete");
+    let metrics = objectives(&incomplete).unwrap();
+    assert_eq!(metrics.required.len(), 6);
+    assert_eq!(metrics.slacks.len(), 6);
+    assert_eq!(metrics.missing.len(), 2);
+}
