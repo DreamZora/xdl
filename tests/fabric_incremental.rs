@@ -605,13 +605,39 @@ fn a_compiled_span_still_tracks_each_independently_reset_packet() {
     let replies = session(&root, &steps);
     let original = fs::read(root.join("before/image.bit")).unwrap();
     assert_eq!(original[312233], 0x6e);
+    let lut_name = |folder: &str| {
+        let netlist: Value =
+            serde_json::from_slice(&fs::read(root.join(folder).join("circuit.json")).unwrap())
+                .unwrap();
+        netlist["cells"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|c| c["kind"] == "lut")
+            .unwrap()["name"]
+            .clone()
+    };
+    assert_ne!(lut_name("before"), lut_name("after"));
     for i in [1, 2] {
-        let report = &replies[i]["incremental"]["transfer"];
+        let inc = &replies[i]["incremental"];
+        assert_eq!(inc["action"], "reuse", "{inc}");
+        assert_eq!(inc["reused_edges"], 3);
+        assert_eq!(inc["changed_parameter_bits"]["cell"], 1);
+        assert_eq!(inc["timing"]["action"], "recompute");
+        assert_eq!(inc["timing"]["reused_paths"], 0);
+        let report = &inc["transfer"];
         assert_eq!(report["first_rebuilt_frame"], 630, "{report}");
         assert_eq!(report["reused_frames"], 1259);
         assert_eq!(report["rebuilt_frames"], 1);
     }
-    once(&root, request("changed.xum", "clean", &[]), None);
+    let clean = once(&root, request("changed.xum", "clean", &[]), None);
+    assert_eq!(clean["timing_analysis"], replies[1]["timing_analysis"]);
+    for file in ["circuit.json", "layout.json"] {
+        assert_eq!(
+            fs::read(root.join("after").join(file)).unwrap(),
+            fs::read(root.join("clean").join(file)).unwrap()
+        );
+    }
     let edited = fs::read(root.join("after/image.bit")).unwrap();
     assert_eq!(edited[312233], 0x4e);
     assert_eq!(edited, fs::read(root.join("clean/image.bit")).unwrap());

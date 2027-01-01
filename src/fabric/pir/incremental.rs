@@ -233,13 +233,33 @@ impl Proposal {
         if circuit.cells.len() != self.cells.len() {
             return Ok(None);
         }
-        let drivers = drivers(&circuit);
+        // A gate absorbed into a table can shift its temporary $lut number.
+        // Only the last live delivery has an ordered circuit for comparison;
+        // a checkpoint must still match the actual names.
+        let renames = self
+            .timing
+            .as_ref()
+            .filter(|_| fabric.device.schema == 2 && self.ranked.is_none())
+            .and_then(|cache| cache.lut_renames(&circuit))
+            .unwrap_or_default();
+        let mut drivers = drivers(&circuit);
+        if !renames.is_empty() {
+            for (name, _) in drivers.values_mut() {
+                if let Some(prior) = renames.get(name.as_str()) {
+                    *name = (*prior).to_owned();
+                }
+            }
+        }
         let mut sites = Vec::new();
         let mut routes = BTreeMap::new();
         let mut changed = BTreeMap::new();
         let mut rewired = Vec::new();
         for cell in &circuit.cells {
-            let Some(old) = self.cells.get(&cell.name) else {
+            let name = renames
+                .get(cell.name.as_str())
+                .copied()
+                .unwrap_or(&cell.name);
+            let Some(old) = self.cells.get(name) else {
                 return Ok(None);
             };
             if old.kind != cell.kind
