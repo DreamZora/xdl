@@ -4,6 +4,7 @@ use serde::Deserialize;
 use serde_json::json;
 use std::error::Error;
 use std::fs;
+use std::io::Write;
 use std::path::Path;
 use std::time::Instant;
 use xumi::fabric::{encode::encode, pnr, Circuit, Device, Graph, Layout, PinMap};
@@ -71,6 +72,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let indexed_route_ns = cfg!(indexed).then(|| route.elapsed().as_nanos());
     let pnr_ns = pnr.elapsed().as_nanos();
 
+    let copy = format!(".probe-{}.bit", std::process::id());
     let check = Instant::now();
     #[cfg(indexed)]
     let bits = device.configure_indexed(&graph, &circuit, &pins, &layout, &incoming)?;
@@ -80,13 +82,20 @@ fn main() -> Result<(), Box<dyn Error>> {
     let pack = Instant::now();
     let image = encode(&bits, &device.recipe)?;
     let encode_ns = pack.elapsed().as_nanos();
+    // Each trial has its own directory. Match the CLI's write/close boundary,
+    // leaving the CLI products intact for the independent byte comparison.
+    fs::File::create_new(&copy)?.write_all(&image)?;
+    let closed = Instant::now();
+    let pack_write_ns = closed.duration_since(pack).as_nanos();
+    let configure_write_ns = closed.duration_since(check).as_nanos();
 
     if serde_json::to_vec(&layout)? != fs::read("layout.json")? {
         return Err("layout differs from CLI".into());
     }
-    if image != fs::read("image.bit")? {
+    if image != fs::read(&copy)? || image != fs::read("image.bit")? {
         return Err("image differs from CLI".into());
     }
+    fs::remove_file(&copy)?;
     let (edges, inbound) = domains(&device, &graph, &circuit, &layout);
     println!(
         "{}",
@@ -94,6 +103,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             "read_ns": read_ns, "graph_ns": graph_ns,
             "index_ns": index_ns, "indexed_route_ns": indexed_route_ns, "pnr_ns": pnr_ns,
             "configure_ns": configure_ns, "encode_ns": encode_ns,
+            "pack_write_ns": pack_write_ns, "configure_write_ns": configure_write_ns,
             "edges": edges, "inbound": inbound,
         })
     );

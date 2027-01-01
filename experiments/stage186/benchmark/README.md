@@ -17,5 +17,6 @@ python3 -B -m experiments.stage186.benchmark "$RUNNER_TEMP/pir186" \
 - `environment.json` 记录修订、程序版本、工具链、器件数据来源与窗口逻辑核。`rows.jsonl` 每次执行写一行。每个新进程限时 240 秒，首错停止，保留已有行与诊断，不从残缺数据生成摘要。
 - `wall_ns`、`cpu_ns`、`peak_kib` 是整条隔离命令的墙钟、用户加系统 CPU 时间与进程高水位。宿主验值、额外探针、独立回放不在这个时间内。
 - 探针的 `read_ns` 只读两个器件文件，`graph_ns` 含完整校验及建图；`pnr_ns` 含建入边索引、放置和布线。候选另列 `index_ns`、`indexed_route_ns`，旧版这两栏为 `null`。`configure_ns` 计配置生成与复查，`encode_ns` 计内存编码。以同种子的布局与镜像逐字节核对探针，再独立遍历得到全图边数 `edges` 和终点有属主的入边数 `inbound`；这些是两种遍历的应查范围，不是路由选边数 `switches`。
+- [191](../../../docs/stage-191.md) 起每个新探针样本同时给出 `pack_write_ns`（编码起至完整镜像写入新文件并关闭）与 `configure_write_ns`（配置复查起至同一终点）。两者包含 `encode_ns`，后者还包含 `configure_ns`，不能相加。与 CLI 一样不执行 `fsync`。探针在该次临时目录内独占新建副本，计时后重新打开，核对与内存结果和 CLI 镜像逐字节相同。整个交付目录的发布只计入 `wall_ns`。旧记录保留原字段，不能补算或与新探针混组。
 - `summary.json` 的 `screen` 按料号列每窗九对单 LUT 结果；`change` 为相对变化，负值代表缩短或减少。每窗保留三种种子各三对，逐种子有放回重采样，枚举 3⁹ 种配对组合取节省的 2.5% 和 97.5% 分位。`configure_improved` 与整程、峰值的 `investigate` 分开判断。完整运行另有 `coverage_cases`：iCE40 为 30，GateMate 为 18；每项三组各一次，分段原值在逐行记录中。诊断时可追加 `--screen-only`，这时覆盖数为零。
 - `inputs/<part>/<workload>` 是实测输入，`products/<part>/<seed>/<workload>/chip` 保存首个成功交付，后续逐一核对电路、布局、镜像及约束和时序结果。交付一致性不代替[从镜像独立解码](../../../docs/stage-183.md#哪一步证明了什么)。

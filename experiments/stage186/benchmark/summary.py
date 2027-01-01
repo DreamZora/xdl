@@ -7,6 +7,7 @@ from .cases import LUT, SEEDS, require, workloads
 
 METRICS = ("wall_ns", "cpu_ns", "peak_kib", "read_ns", "graph_ns", "pnr_ns",
            "configure_ns", "encode_ns")
+DELIVERY = ("pack_write_ns", "configure_write_ns")
 ROUNDS = 9
 
 
@@ -43,7 +44,14 @@ def paired(trials, metric):
 
 def summarize(rows, parts, screen_only):
     index = {}
+    # Old records contain neither delivery span. Do not invent one by
+    # adding the in-memory phases, or mix the two probe versions.
+    delivery = None
     for row in rows:
+        if delivery is None:
+            delivery = DELIVERY if any(key in row for key in DELIVERY) else ()
+        require(tuple(key for key in DELIVERY if key in row) == delivery,
+                "incomplete or mixed image-delivery samples")
         key = (row["part"], row["workload"], row["window"], row["round"])
         trial = index.setdefault(key, {})
         arm = row["arm"]
@@ -57,11 +65,11 @@ def summarize(rows, parts, screen_only):
         windows = []
         for window in range(2):
             trials = [index.pop((part, LUT, window, i + 1)) for i in range(ROUNDS)]
-            metrics = {key: paired(trials, key) for key in METRICS}
+            metrics = {key: paired(trials, key) for key in METRICS + delivery}
             for key in ("index_ns", "indexed_route_ns"):
                 metrics[key] = dict(arms={"B": stats([t["B"][key] for t in trials])})
             windows.append(metrics)
-            for key in ("configure_ns", "wall_ns", "peak_kib"):
+            for key in ("configure_ns", *delivery, "wall_ns", "peak_kib"):
                 m = metrics[key]
                 print(part, "window", window, key, round(m["arms"]["baseline"]["p50"]),
                       "->", round(m["arms"]["B"]["p50"]),

@@ -1,0 +1,150 @@
+"""Run isolated native deliveries. Read only image.bit to check the wire protocol."""
+import argparse
+from binascii import crc_hqx
+from itertools import product
+import json
+from pathlib import Path
+from struct import unpack_from
+import subprocess
+from tempfile import TemporaryDirectory
+
+from experiments.stage133bind.sandbox import isolate
+
+
+HERE = Path(__file__).resolve().parent
+PART = (HERE / "device.toml").read_text()
+DESIGN = (HERE / "timed.xum").read_text()
+PINS = (HERE / "pins.json").read_text()
+# Expected columns, calculated from individual low-word bits before delivery.
+# The three control bits at 7..9 are above the truth and route bits.
+CHECK = {0: 0, 1: 0x320, 0x376: 0x325, 0x0f6: 3, 0x378: 5}
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def checksum(body):
+    return crc_hqx(body, 0xffff).to_bytes(2, 'big')
+
+
+def decode(image, expected):
+    require(len(image) == 2847, "image length")
+    require(image[:2] == b'\xaa\x55', "preamble")
+    require(image[-2:] == checksum(image[:-2]), "stream CRC")
+    records = [(0, 0x1234, 1), (0, 0x1235, 0), (1, 0x2010, expected)]
+    pos = 2
+    for i, (region, address, low) in enumerate(records):
+        require(unpack_from('<BH', image, pos) == (region, address), f"record {i}: address")
+        require(unpack_from('>H', image, pos+3)[0] == 101, f"record {i}: size")
+        words = unpack_from('>101I', image, pos+5)
+        require(words[0] == low, f"record {i}: data {words[0]:#x} != {low:#x}")
+        require(words[50] == CHECK[low], f"record {i}: ECC")
+        require(not any(words[1:50] + words[51:]), f"record {i}: extra data")
+        pos += 409
+        if i in (1, 2):
+            require(image[pos:pos+808] == bytes(808), f"record {i}: padding")
+            pos += 808
+    require(pos == len(image) - 2, "unexpected tail")
+    value = words[0]
+    require(value & 0x70 == 0x70, "open switch")
+    for a, b in product(range(2), repeat=2):
+        q = (value >> (a + 2*b)) & 1
+        require(q == (a & b if expected == 0x378 else a ^ b), f"bad output for {a},{b}")
+
+
+def controls(image):
+    # Recheck the CRC after editing to distinguish structural failures from
+    # a decoder that only sees a bad stream checksum.
+    def flip(index):
+        return image[:index] + bytes([image[index] ^ 1]) + image[index+1:]
+
+    cases = {
+        "image length": image[:820] + image[1224:],
+        "record 0: address": flip(3),
+        "record 0: ECC": flip(210),
+        "record 1: data": flip(419),
+        "record 1: padding": flip(820),
+        "stream CRC": flip(len(image) - 1),
+    }
+    for label, bad in cases.items():
+        if label != "stream CRC":
+            bad = bad[:-2] + checksum(bad[:-2])
+        try:
+            decode(bad, 0x376)
+        except ValueError as exc:
+            require(str(exc).startswith(label), f"{label}: wrong rejection: {exc}")
+        else:
+            raise ValueError(f"undetected: {label}")
+    return list(cases)
+
+
+def run(binary, root):
+    prefix = isolate(binary, root) + ["/xumi", "implement", "timed.xum",
+                                     "--pins", "pins.json", "--device-data", "part"]
+    (root / "part").mkdir()
+
+    def deliver(name, *, opt=None, device=PART, design=DESIGN, pins=PINS, error=None):
+        (root / "part/device.toml").write_text(device)
+        (root / "timed.xum").write_text(design)
+        (root / "pins.json").write_text(pins)
+        args = [] if opt is None else ["--opt", opt]
+        p = subprocess.run([*prefix, *args, "--out", name], capture_output=True,
+                           text=True, timeout=30)
+        bundle = root / name
+        if error is not None:
+            require(p.returncode != 0 and error in p.stderr,
+                    f"{name}: expected {error}: {p.stderr}")
+            require(not bundle.exists(), f"{name}: partial output")
+            return None
+        require(p.returncode == 0, f"{name}: {p.stderr}")
+        receipt = json.loads(p.stdout)
+        require(receipt["implementation"] == "native", f"{name}: wrong producer")
+        if opt is not None:
+            require(receipt["optimization"]["opt"] == opt, f"{name}: wrong profile")
+        return (bundle / "image.bit").read_bytes()
+
+    reference = deliver("base")
+    decode(reference, 0x376)
+    detected = controls(reference)
+    decode(deliver("other", pins=PINS.replace('"a":"1"', '"a":"4"')), 0x0f6)
+    decode(deliver("edit", design=DESIGN.replace("a ^ b", "a & b")), 0x378)
+    profiles = [f"{goal}-{level}" for goal in ("area", "balanced", "timing")
+                for level in (1, 2, 3)]
+    for profile in profiles:
+        image = deliver(profile, opt=profile)
+        decode(image, 0x376)
+        require(reference == image, f"{profile}: profile changed the transfer")
+
+    faults = {
+        "conflicting writes at bit 8": PART + """
+[[groups]]
+name = "inhibit"
+triggers = ["first"]
+members = [{site="first",bit=8,value=false}]
+""",
+        "does not fit": PART.replace("address=0x1235", "address=0x10000"),
+        "unreferenced configuration bit at 9656": PART.replace("source=6438", "source=6437"),
+        "zero_reset": PART.replace("[[recipe.frames]]",
+                                   "[[recipe.frames]]\nsource=[0,1]\ntrim=true\n[[recipe.frames]]"),
+    }
+    for message, bad in faults.items():
+        deliver("retry", device=bad, error=message)
+    recovered = deliver("retry")
+    decode(recovered, 0x376)
+    require(recovered == reference, "restore differs")
+    return {"bytes": len(reference), "profiles": profiles, "image_controls": detected,
+            "device_controls": list(faults), "restored": True}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("xumi", type=Path)
+    args = parser.parse_args()
+    with TemporaryDirectory() as work:
+        print(json.dumps(run(args.xumi, Path(work))))
+
+
+if __name__ == "__main__":
+    main()

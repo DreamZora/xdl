@@ -102,6 +102,8 @@ def measure(program, source, data, result, row):
         for key in ("index_ns", "indexed_route_ns"):
             require((phases[key] is not None) == (row["arm"] == "B"), "incorrect probe build")
         require(phases["edges"] >= phases["inbound"] >= report["switches"] > 0, phases)
+        require(phases["configure_write_ns"] >= phases["configure_ns"] + phases["pack_write_ns"]
+                and phases["pack_write_ns"] >= phases["encode_ns"] > 0, phases)
         row.update(phases)
 
 
