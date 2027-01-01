@@ -61,3 +61,12 @@ bash experiments/through197/kits/images.sh gatemate
 - [普通版接收](evidence/53177619689/physical/models/default/report.json)与[静态版接收](evidence/53177619689/physical/models/static-orc/report.json)都重建出 `6e → 1e → 6e` 和 `4e → 2e`。两角十二项裕量与单字节预期一致，九档 59 项及三个坏镜像符合判据；2,847 字节帧另检出六种镜像损坏与四种设备声明错误。
 - [解释器](evidence/53177619689/skill-default.log)和 [ORC](evidence/53177619689/skill-static-orc.log)均通过技能八组示例。另查 HX1K 50 MHz → 2 Hz 分频灯为 25 个触发器、56 个 LUT，镜像 32,216 字节。[交付原件](evidence/53177619689/native.tar.gz)保留上述 96 套及两份分频灯的镜像、电路、布局与报告，不含工具或器件数据库。
 - [iCE40 时序](evidence/53177619689/physical/ice40/default/evidence/timing.json)与[GateMate 时序](evidence/53177619689/physical/gatemate/default/evidence/timing.json)仍为 `not_verified`。例如 GateMate 计数器种子 1 的四条同钟路径可估算，另八条路径缺少时延。无板复验不推断上电与电气行为。
+
+## 追加九组能力与四包联验 · 53182318353
+
+[Actions 53182318353](https://github.com/DreamZora/xumi/actions/runs/53182318353/job/164688647813) 在 [`a5842d9f`](evidence/53182318353/revision.txt) 验收了[冻结版](../../../docs/stage-196-freeze.md)的程序和技能。普通与静态 ORC 解包后，九组实际交付、拒绝与恢复全部一致。每套另从 [iCE40 的 30 份](evidence/53182318353/physical/ice40/paired.json)和 [GateMate 的 18 份](evidence/53182318353/physical/gatemate/paired.json)实际镜像恢复电路。两份技能记录分别为[解释器](evidence/53182318353/skill-default.log)、[静态版](evidence/53182318353/skill-static-orc.log)。
+
+- [共表与分表](evidence/53182318353/physical/features/fracture.json)末字节为 `c0` 与 `d0`；[PFB](evidence/53182318353/physical/features/pfb.json)镜像末尾为 `ff 3e`，同址可能冲突的写法被拒。
+- [异步复位](evidence/53182318353/physical/features/reset.json)的 `e556 → e576 → e556`、[乘加反馈](evidence/53182318353/physical/features/feedback.json)的 `5f → 7f` 和 2990 ps 裕量、[双银行](evidence/53182318353/physical/features/banks.json)的 56 项检查及[五种接口绑定](evidence/53182318353/physical/features/interfaces.json)均符合登记值。
+- [整网与支路](evidence/53182318353/physical/features/routing.json)都交付 `6e`；[连续改稿](evidence/53182318353/physical/features/edits.json)在输出冲突后仍能回到 `6e80`；[报告查询](evidence/53182318353/physical/features/inspect.json)检出越界配置位和伪造胜者。
+- [完整物理附件](evidence/53182318353/physical.tar.xz)含两套程序交接记录、镜像、实测路径和反例。本次尚未支持单侧延迟声明；该能力须在新修订另验。

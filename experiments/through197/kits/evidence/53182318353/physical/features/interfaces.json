@@ -1,0 +1,22 @@
+{
+  "default": {
+    "images": {
+      "packet": "3d02",
+      "serial": "450a",
+      "memory": "8604",
+      "network": "0503",
+      "shared": "3d03"
+    },
+    "rejected": "E_DEVICE_DATA: interface serial.data: differential partner N of P already occupied"
+  },
+  "static-orc": {
+    "images": {
+      "packet": "3d02",
+      "serial": "450a",
+      "memory": "8604",
+      "network": "0503",
+      "shared": "3d03"
+    },
+    "rejected": "E_DEVICE_DATA: interface serial.data: differential partner N of P already occupied"
+  }
+}

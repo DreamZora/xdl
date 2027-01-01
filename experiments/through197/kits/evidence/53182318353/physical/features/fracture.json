@@ -1,0 +1,16 @@
+{
+  "default": {
+    "images": {
+      "shared": "6996966996696996c0",
+      "split": "6996966900000001d0"
+    },
+    "rejected": "E_IMPLEMENT: no verified implementation: compact: $lut15 + $lut19 need 9 distinct signals; tap + upper have 8 input wires; compact: $lut15 + $lut19 need 9 distinct signals; upper + tap have 8 input wires; cut-6: $lut15 + $lut19 need 9 distinct signals; tap + wide have 6 input wires; cut-6: $lut15 + $lut19 need 9 distinct signals; upper + wide have 8 input wires; compact: no feasible placement and routing for this mapping: tap: nets 3 and 1 contend for wire 3; upper: nets 6 and 1 contend for wire 6; cut-2: no feasible placement and routing for this mapping: wide: nets 5 and 14 contend for wire 5; cut-6: no feasible placement and routing for this mapping: wide: nets 5 and 6 contend for wire 5; compact-swap: no feasible placement and routing for this mapping: tap: nets 3 and 5 contend for wire 3; upper: nets 6 and 5 contend for wire 6; cut-2-swap: no feasible placement and routing for this mapping: wide: nets 5 and 14 contend for wire 5; cut-6-swap: no feasible placement and routing for this mapping: wide: nets 5 and 6 contend for wire 5"
+  },
+  "static-orc": {
+    "images": {
+      "shared": "6996966996696996c0",
+      "split": "6996966900000001d0"
+    },
+    "rejected": "E_IMPLEMENT: no verified implementation: compact: $lut15 + $lut19 need 9 distinct signals; tap + upper have 8 input wires; compact: $lut15 + $lut19 need 9 distinct signals; upper + tap have 8 input wires; cut-6: $lut15 + $lut19 need 9 distinct signals; tap + wide have 6 input wires; cut-6: $lut15 + $lut19 need 9 distinct signals; upper + wide have 8 input wires; compact: no feasible placement and routing for this mapping: tap: nets 3 and 1 contend for wire 3; upper: nets 6 and 1 contend for wire 6; cut-2: no feasible placement and routing for this mapping: wide: nets 5 and 14 contend for wire 5; cut-6: no feasible placement and routing for this mapping: wide: nets 5 and 6 contend for wire 5; compact-swap: no feasible placement and routing for this mapping: tap: nets 3 and 5 contend for wire 3; upper: nets 6 and 5 contend for wire 6; cut-2-swap: no feasible placement and routing for this mapping: wide: nets 5 and 14 contend for wire 5; cut-6-swap: no feasible placement and routing for this mapping: wide: nets 5 and 6 contend for wire 5"
+  }
+}
