@@ -40,6 +40,8 @@
 
 [Actions 53170740429](https://github.com/DreamZora/xumi/actions/runs/53170740429) 在 [`78e594f1`](https://github.com/DreamZora/xumi/blob/78e594f105837a91ac458e6222c825e89c83bf636df7b00cb804d03f6b3dc937/.github/workflows/ci.yml#L136-L143) 直接检查、编制并重新检查此描述。对照[七张上游表](../experiments/stage194/evidence/actions-53170740429/xc7-window.json)，编制后的 512 个真值位、56 条固定边和 48 条可编程边符合[追加预期](../experiments/stage194/targets/xc7-plan.md)。独立检查器分别定位到第 8 行被换到 911（应为 975）、位 193 被置一（应清零）、IMUX_L0 到 CLBLL_L_A3 的固定边丢失；恢复原图后通过。
 
+[第二次运行 53184073654](https://github.com/DreamZora/xumi/actions/runs/53184073654/job/164694181096) 在 `584511d4` 上用[原生搜索与独立复查](../tests/fabric_xc7_quota.rs)验证同一对 LUT：剩余两份配额时八组接法全部可用，仅剩一份时搜索拒绝，旧八解也都未通过复核。恢复配额后重新得到八解。[编制包与源表核对](../experiments/stage194/evidence/actions-53184073654/xc7-window.json)保留首轮三项故障，另检出缺少配额、错用 32,600 份、末站漏记占用和两处 RC 双驱动。四条 RC 的时延仍为空。
+
 [复跑](../experiments/stage194/targets/README.md#单独编制-xc7-两瓦片子图)只需给制包端该目录；公开表另交检查端。本次子图不提供外围、跨区连接、35T 变体可用性或可烧写镜像。
 
 ## Cyclone V SE 5CSEBA6U23I7（仅 FPGA）
