@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/runner/work/xumi/xumi/experiments/stage195/systems/__main__.py", line 209, in main
+    result = run(xumi, args.family, device, row, top, seed, width)
+  File "/home/runner/work/xumi/xumi/experiments/stage195/systems/__main__.py", line 143, in run
+    analysis = model.audit(row, width, events, opt)
+  File "/home/runner/work/xumi/xumi/experiments/stage195/systems/model.py", line 219, in audit
+    selection = check_selection(opt, report, layout, pools, margins) if opt else None
+                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/xumi/xumi/experiments/stage195/systems/model.py", line 176, in check_selection
+    require(mapping == report["mapping"] and sites == [declarations[k]["name"] for k in layout["sites"]]
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            and dict(routes) == {int(k): sorted(path) for k, path in layout["routes"].items()},
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "winner and published layout differ")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/xumi/xumi/experiments/stage175/native/verify.py", line 19, in require
+    raise ValueError(detail)
+ValueError: winner and published layout differ

@@ -58,3 +58,9 @@ GateMate 的手写费用方程三个种子都少占 5 处，已知最差裕量�
 [IceStorm 原件](../experiments/stage195/systems/evidence/53173444734/ice40/native.tar.gz)中，时钟脚缺弧影响四条时钟路径。[Peppercorn 原件](../experiments/stage195/systems/evidence/53173444734/gatemate/native.tar.gz)中，闸机缺 11 条输入和 1 条直通路径的时延，告警缺 15 条输入和 1 条直通路径的时延。两包都缺早晚角场景，显式九档在两项工程上各拒绝 18 次且未发布。手写修改的差值不能当作编译器跨阶段优化收益。两包均未签核，不判厂商速度，不操作板卡。
 
 从各自归档中的 `systems195/工程-位宽/种子/变体/` 查原输入、镜像、布局、解码结果和逐沿回执；拒绝项查 `stderr`。第三方模型与工具版本见 [iCE40 清单](../experiments/stage195/systems/evidence/53173444734/ice40/packages.tsv)和 [GateMate 模型来源](../experiments/stage195/systems/evidence/53173444734/gatemate/model-source)。
+
+## 压力模型的首次偏差：具名开关与图内编号
+
+[Actions 53174196056](https://github.com/DreamZora/xumi/actions/runs/53174196056) 的修订 `d5321c4832213b347a6fefb2f765e9328836042340a0a2ab4940cdc6e6601e3a` 在[原始汇总](../experiments/stage195/systems/evidence/53174196056/summary.json)中留下 8 项回放通过、13 项受控拒绝、38 项失败。36 项显式选档和两次恢复都在获选键核对时失败，不能计为通过。
+
+[首错](../experiments/stage195/systems/evidence/53174196056/toll-2/1/area-1/failure.log)是闸机、种子 1、`area-1`。[原布局](../experiments/stage195/systems/evidence/53174196056/toll-2/1/area-1/chip/layout.json)中时钟网 0 的四条边是 `[0,4]、[0,1]、[0,6]、[0,2]`；[获选键](../experiments/stage195/systems/evidence/53174196056/toll-2/1/area-1/winner-key.json)（摘自 `chip/report.json` 的 `optimization.winner`）则使用按名称排序的 `s21、s22、s24、s26`。[核验器](../experiments/stage195/systems/model.py)改用配置位地址独立还原名称：时钟开关为 `20 + 分支`，数据开关为 `1944 + 490 × 数据源序号 + 接收脚序号`。布线与字节仍先按实际连接检查。

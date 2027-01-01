@@ -1,0 +1,9 @@
+{
+  "project": "toll",
+  "seed": 1,
+  "flags": [
+    "--opt",
+    "area-1"
+  ],
+  "device": "crossbar"
+}
