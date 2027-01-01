@@ -279,3 +279,68 @@ fn an_omitted_path_index_requires_an_explicit_instance() {
     assert_eq!(hit["instances"], json!([path]));
     assert_eq!(hit["matches"][0]["source"]["file"], "M0.xum");
 }
+
+#[cfg(feature = "static-generate")]
+#[test]
+fn source_coordinates_and_internal_names_select_the_same_generated_path() {
+    let work = Work::new("generated");
+    fs::write(
+        work.0.join("top.xum"),
+        "module Top(in d:bit, out q:bit) {
+            for i in 2 { inst u[i]=Branch(d=d) }
+            drive q=u[0].q & u[1].q
+        }",
+    )
+    .unwrap();
+    fs::write(
+        work.0.join("branch.xum"),
+        "module Branch(in d:bit, out q:bit) {
+            for r in 2 {
+                for i in 2 { inst v[r][i]=Leaf(d=d) }
+            }
+            drive q=v[0][0].q | v[1][0].q | v[0][1].q | v[1][1].q
+        }",
+    )
+    .unwrap();
+    fs::write(
+        work.0.join("lane.xum"),
+        "module Leaf(in d:bit,out q:bit) { drive q=!d }",
+    )
+    .unwrap();
+    let args = [SOURCE, &["--lib", "branch.xum"]].concat();
+    work.emit(&args, "map");
+    let text = work.emit(&args, "sv");
+    for (module, source, actual) in [
+        ("Branch", "Top.u[1]", "Top.u$gen$1"),
+        ("Leaf", "Top.u[1].v[0][1]", "Top.u$gen$1.v$gen$0$1"),
+    ] {
+        let (line, _) = find(&text, &format!("module {module}("));
+        let lookup =
+            |path: &str| work.locate(&args, "sv", "map", &["--line", &line, "--instance", path]);
+        let hit = lookup(source);
+        assert_eq!(hit, lookup(actual));
+        assert_eq!(hit["status"], "unique");
+        assert_eq!(hit["instances"], json!([actual]));
+        assert_eq!(hit["definition"], module);
+    }
+    for path in ["Top.u[2]", "Top.u[0].v[1]", "Top.u[01]"] {
+        let cmd = [
+            &["wave", "locate"][..],
+            args.as_slice(),
+            &[
+                "--map",
+                "map",
+                "--target",
+                "sv",
+                "--rtl",
+                "sv",
+                "--line",
+                "1",
+                "--instance",
+                path,
+            ],
+        ]
+        .concat();
+        work.run(&cmd, Some("E_INSTANCE"));
+    }
+}
