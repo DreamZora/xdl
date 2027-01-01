@@ -300,3 +300,40 @@ fn changing_the_shared_parameter_compiles_once_and_keeps_the_other_branch() {
         }
     }
 }
+
+#[test]
+fn replay_metadata_follows_the_actual_plan_including_probe_ports() {
+    let source = "module inspect(in c:clock, in r:bit, in d:uint[257], out a:uint[257]) {
+        sync rising(c) reset high(r) {
+            reg held:uint[257] = 0
+            next held = d
+            drive a = held
+        }
+    }";
+    let build = Project::default()
+        .build(
+            &BTreeMap::from([("top".into(), source.into())]),
+            "top",
+            &Values::new(),
+        )
+        .unwrap();
+    let (plan, first) = build.incremental_simulation_plan(false).unwrap();
+    let probed = build
+        .probed_simulation_plan(&["inspect.held".into()])
+        .unwrap();
+    for active in [plan, &probed, plan] {
+        let inputs: Vec<_> = active.input_signals().map(|p| p.name.as_str()).collect();
+        let outputs: Vec<_> = active.output_signals().map(|p| p.name.as_str()).collect();
+        assert_eq!(inputs, ["c", "r", "d"]);
+        if std::ptr::eq(active, plan) {
+            assert_eq!(outputs, ["a"]);
+        } else {
+            assert_eq!(outputs, ["a", "inspect.held"]);
+        }
+    }
+    let (_, events) = build.incremental_simulation_plan(true).unwrap();
+    let (_, hit) = build.incremental_simulation_plan(false).unwrap();
+    assert!(first.linked && events.linked && !hit.linked);
+    assert_eq!(events.instances, first.instances);
+    assert_eq!(hit.instances, first.instances);
+}

@@ -115,28 +115,19 @@ impl<'a, T> Refresh<'a, T> {
 }
 
 // Input and both observation phases, in 128-bit chunks.
-pub(super) fn cells(design: &Design) -> usize {
-    design
-        .signals
-        .iter()
-        .map(|s| {
-            let repeats = match s.role {
-                Role::Input => 1,
-                Role::Output { .. } => 2,
-                _ => 0,
-            };
-            repeats * s.ty.width().div_ceil(128)
-        })
-        .sum()
+pub(super) fn cells(plan: &SimulationPlan) -> usize {
+    let chunks = |s: &Signal| s.ty.width().div_ceil(128);
+    plan.input_signals().map(chunks).sum::<usize>()
+        + 2 * plan.output_signals().map(chunks).sum::<usize>()
 }
 
 // This is a retention policy, not a limit on accepted files. Large streams
 // still use bounded read-ahead. Charge expected ports as well as inputs.
-fn admitted<'a>(design: &Design, text: &'a str) -> Option<Vec<&'a str>> {
+fn admitted<'a>(plan: &SimulationPlan, text: &'a str) -> Option<Vec<&'a str>> {
     if text.len() > 4 << 20 {
         return None;
     }
-    let limit = (256 * 1024 / cells(design).max(1)).min(8192);
+    let limit = (256 * 1024 / cells(plan).max(1)).min(8192);
     let lines: Vec<_> = text.split_inclusive('\n').take(limit + 1).collect();
     (lines.len() <= limit).then_some(lines)
 }
@@ -151,7 +142,7 @@ pub(crate) fn orc_snapshot(
 ) -> Result<()> {
     debug_assert!(cache.as_deref().is_none_or(|state| !state.reused()));
     let design = plan.design();
-    let lines = cache.as_ref().and_then(|_| admitted(design, text));
+    let lines = cache.as_ref().and_then(|_| admitted(plan, text));
     let source = lines.as_deref().map(|lines| Source { text, lines });
     let cache = cache.zip(source);
     if !events {

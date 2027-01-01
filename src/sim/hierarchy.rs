@@ -111,6 +111,16 @@ impl Build {
             });
             plan
         };
+        // The immutable root owns a fixed transitive hierarchy. Do not walk
+        // every instance on a hit merely to describe this identical plan.
+        linker.stats.instances = plan
+            .instances
+            .get_or_init(|| self.instance_counts())
+            .clone();
+        Ok((plan, linker.stats))
+    }
+
+    fn instance_counts(&self) -> BTreeMap<String, usize> {
         // Charge each call site by its caller's actual multiplicity. Traverse
         // definitions only after the expansion budget has been checked.
         let mut counts = BTreeMap::from([(self.top.as_str(), 1)]);
@@ -120,8 +130,7 @@ impl Build {
                 *counts.entry(call.definition.as_str()).or_default() += count;
             }
         }
-        linker.stats.instances = counts.into_iter().map(|(k, n)| (k.to_owned(), n)).collect();
-        Ok((plan, linker.stats))
+        counts.into_iter().map(|(k, n)| (k.to_owned(), n)).collect()
     }
 
     /// Run a checked specialization independently, with its own port boundary.

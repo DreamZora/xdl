@@ -6,7 +6,7 @@ mod lower;
 mod native;
 mod wide;
 
-use super::{first_reset, storage, validate_ports, Role, Sample, Signal, SimulationPlan, Values};
+use super::{first_reset, validate_ports, Sample, Signal, SimulationPlan, Type, Values};
 use super::{Bank, Interpreter};
 use crate::{Error, Result};
 use num_bigint::BigUint;
@@ -77,15 +77,11 @@ impl SimulationPlan {
             .get_or_init(|| self.compile_orc())
             .as_ref()
             .map_err(Clone::clone)?;
-        let inputs = storage(self.design(), false)
-            .take_while(|s| matches!(s.role, Role::Input))
+        let inputs = self
+            .input_signals()
+            .filter(|s| s.ty != Type::Clock)
             .collect();
-        let outputs: Vec<_> = self
-            .design()
-            .signals
-            .iter()
-            .filter(|s| matches!(s.role, Role::Output { .. }))
-            .collect();
+        let outputs: Vec<_> = self.output_signals().collect();
         let runner = match &compiled.layout {
             Layout::Batch(layout) => Runner::Batch(layout.initial(self.design())),
             Layout::Wide(layout) => {

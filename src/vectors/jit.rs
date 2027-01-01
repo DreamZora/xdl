@@ -73,7 +73,7 @@ pub(super) fn run<const STRUCTURED: bool>(
     });
     // Do not let the decoded input and expectation maps evict each other
     // before comparison. Limit the packed cells as well as the row count.
-    let cells = snapshot::cells(design);
+    let cells = snapshot::cells(plan);
     let limit = if interactive {
         1
     } else {

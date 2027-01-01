@@ -56,12 +56,20 @@ pub struct ReplayProfile {
 
 type ProgramCache = OnceLock<Result<Program>>;
 
+#[derive(Default, Debug)]
+struct PortIndex {
+    inputs: Vec<usize>,
+    outputs: Vec<usize>,
+}
+
 /// A checked specialization and its lazily compiled execution plans. Only
 /// immutable data is shared. Explicit events have a different input layout
 /// from implicit steps, so each mode compiles at most once independently.
 #[derive(Debug)]
 pub struct SimulationPlan {
     graph: Arc<DefinitionIr>,
+    ports: OnceLock<PortIndex>,
+    instances: OnceLock<BTreeMap<String, usize>>,
     steps: ProgramCache,
     events: ProgramCache,
     #[cfg(feature = "llvm-orc")]
@@ -78,6 +86,8 @@ impl SimulationPlan {
     fn shared(graph: Arc<DefinitionIr>) -> Self {
         Self {
             graph,
+            ports: OnceLock::new(),
+            instances: OnceLock::new(),
             steps: OnceLock::new(),
             events: OnceLock::new(),
             #[cfg(feature = "llvm-orc")]
@@ -89,6 +99,34 @@ impl SimulationPlan {
 
     pub fn design(&self) -> &Design {
         &self.graph.design
+    }
+
+    fn port_index(&self) -> &PortIndex {
+        // Expanded children contribute many internal wires but no external
+        // pins. Keep just the indices, not a second set of signals or names.
+        self.ports.get_or_init(|| {
+            let mut index = PortIndex::default();
+            for (id, signal) in self.design().signals.iter().enumerate() {
+                match signal.role {
+                    Role::Input => index.inputs.push(id),
+                    Role::Output { .. } => index.outputs.push(id),
+                    _ => (),
+                }
+            }
+            index
+        })
+    }
+
+    /// External inputs in declaration order, including explicit clock pins.
+    pub fn input_signals(&self) -> impl ExactSizeIterator<Item = &Signal> {
+        let signals = &self.design().signals;
+        self.port_index().inputs.iter().map(move |&i| &signals[i])
+    }
+
+    /// External outputs in declaration order, including requested probes.
+    pub fn output_signals(&self) -> impl ExactSizeIterator<Item = &Signal> {
+        let signals = &self.design().signals;
+        self.port_index().outputs.iter().map(move |&i| &signals[i])
     }
 
     /// Whether a replay in this mode would reuse compiled instructions.
