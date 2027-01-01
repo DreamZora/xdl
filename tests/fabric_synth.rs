@@ -1,0 +1,433 @@
+//! Execute the mapped cells, not the compiler's graph or simulator. These are
+//! technology-mapping checks; the fixture supplies modes, not a routable die.
+use std::collections::{BTreeMap, HashSet};
+use xumi::{
+    fabric::{synth::synthesize, Cell, Circuit, Device, Site},
+    ir::Design,
+    project::Project,
+};
+
+const OLD: &str = "ram_old_256x16";
+const HOLD: &str = "ram_hold_2048x10";
+const COUNTER: &str = include_str!("../experiments/stage181/pulse_count.xum");
+const BANK: &str = include_str!("../experiments/stage181/masked_bank.xum");
+const BANK_IMAGE: &str = include_str!("../experiments/stage181/table.hex");
+const WORDS: &str = include_str!("../experiments/stage36a/data.hex");
+
+fn device(k: usize, macros: &[&str]) -> Device {
+    let sites = ["clock", "input", "output", "lut", "dff"]
+        .into_iter()
+        .chain(macros.iter().copied())
+        .map(|kind| Site {
+            name: kind.into(),
+            kind: kind.into(),
+            ..Site::default()
+        })
+        .collect();
+    Device {
+        schema: 1,
+        part: "logic".into(),
+        package: "fixture".into(),
+        revision: "1".into(),
+        lut_inputs: k,
+        wires: 1,
+        bits: 8,
+        ones: vec![],
+        sites,
+        recipe: serde_json::from_value(serde_json::json!({
+            "order":"msb", "crc":"ccitt_false",
+            "frames":[{"reset":true, "source":[0,1], "checksum":true}]
+        }))
+        .unwrap(),
+    }
+}
+
+fn compile(text: &str) -> Design {
+    xumi::compile("top.xum", text, &Default::default()).unwrap()
+}
+
+fn with_image(text: &str, image: &str) -> Design {
+    Project::default()
+        .build_with_images(
+            &BTreeMap::from([("top.xum".into(), text.into())]),
+            "top.xum",
+            &Default::default(),
+            &[],
+            &BTreeMap::from([("DATA".into(), image.into())]),
+        )
+        .unwrap()
+        .simulation_design()
+        .unwrap()
+}
+
+fn value(bits: &[u8]) -> u32 {
+    bits.iter().rev().fold(0, |v, &b| v * 2 + u32::from(b))
+}
+
+fn read(v: &[u8], cell: &Cell, prefix: &str, width: usize) -> u32 {
+    (0..width).rev().fold(0, |word, i| {
+        word * 2 + u32::from(v[cell.inputs[&format!("{prefix}{i}")]])
+    })
+}
+
+fn drive(v: &mut [u8], cell: &Cell, word: u32) {
+    for (port, &net) in &cell.outputs {
+        let bit: usize = port.strip_prefix('Q').unwrap().parse().unwrap();
+        v[net] = ((word >> bit) & 1) as u8;
+    }
+}
+
+fn port(name: &str) -> (&str, usize) {
+    match name.split_once('[') {
+        None => (name, 0),
+        Some((word, index)) => (word, index.trim_end_matches(']').parse().unwrap()),
+    }
+}
+
+struct Model {
+    cells: Vec<Cell>,
+    values: Vec<u8>,
+    words: Vec<u32>,
+}
+
+impl Model {
+    fn new(design: &Design, device: &Device) -> Self {
+        let Circuit { cells } = synthesize(design, device).unwrap();
+        let mut words = vec![];
+        let mut drivers = HashSet::new();
+        let loads: HashSet<_> = cells
+            .iter()
+            .flat_map(|c| c.inputs.values().copied())
+            .collect();
+        for c in &cells {
+            for &net in c.outputs.values() {
+                assert!(drivers.insert(net), "multiple drivers of {net}");
+            }
+            match c.kind.as_str() {
+                "lut" => {
+                    assert!(loads.contains(&c.outputs["O"]), "dead LUT: {}", c.name);
+                    let arity = c.inputs.len();
+                    assert!(arity <= device.lut_inputs);
+                    assert_eq!(c.inputs.values().collect::<HashSet<_>>().len(), arity);
+                    assert_eq!(c.params.len(), 1 << device.lut_inputs);
+                    for (i, &bit) in c.params.iter().enumerate() {
+                        assert!(bit <= 1);
+                        assert_eq!(bit, c.params[i % (1 << arity)]);
+                    }
+                }
+                OLD | HOLD => {
+                    assert!(words.is_empty(), "one bank expected");
+                    let (depth, width) = if c.kind == OLD { (256, 16) } else { (2048, 10) };
+                    assert_eq!(c.params.len(), depth * width);
+                    words = c.params.chunks_exact(width).map(value).collect();
+                }
+                "clock" | "input" | "output" | "dff" | "umul_8x8" => (),
+                kind => panic!("unmodeled cell {kind}"),
+            }
+        }
+        assert!(loads.is_subset(&drivers), "undriven input");
+        // Nonzero power-up values force the first synchronous reset to matter.
+        let values = vec![1; *drivers.iter().max().unwrap() + 1];
+        let (mut ordered, mut rest): (Vec<_>, Vec<_>) = cells
+            .into_iter()
+            .partition(|c| !matches!(c.kind.as_str(), "lut" | "umul_8x8"));
+        let mut live: HashSet<_> = ordered
+            .iter()
+            .flat_map(|c| c.outputs.values().copied())
+            .collect();
+        while !rest.is_empty() {
+            let (ready, wait): (Vec<_>, Vec<_>) = rest
+                .into_iter()
+                .partition(|c| c.inputs.values().all(|n| live.contains(n)));
+            assert!(!ready.is_empty(), "combinational cycle");
+            live.extend(ready.iter().flat_map(|c| c.outputs.values().copied()));
+            ordered.extend(ready);
+            rest = wait;
+        }
+        Self {
+            cells: ordered,
+            values,
+            words,
+        }
+    }
+
+    fn count(&self, kind: &str) -> usize {
+        self.cells.iter().filter(|c| c.kind == kind).count()
+    }
+
+    fn settle(&mut self) {
+        let v = &mut self.values;
+        for c in &self.cells {
+            match c.kind.as_str() {
+                "lut" => {
+                    let index = read(v, c, "I", c.inputs.len());
+                    v[c.outputs["O"]] = c.params[index as usize];
+                }
+                "umul_8x8" => {
+                    let product = read(v, c, "A", 8) * read(v, c, "B", 8);
+                    drive(v, c, product);
+                }
+                _ => (),
+            }
+        }
+    }
+
+    // A clock flag denotes one rising edge; all inputs settle before sampling.
+    fn tick(&mut self, pins: &[(&str, u32)]) -> BTreeMap<String, u32> {
+        for c in &self.cells {
+            if matches!(c.kind.as_str(), "input" | "clock") {
+                let (pin, i) = port(&c.name);
+                let &(_, data) = pins.iter().find(|&&(name, _)| name == pin).unwrap();
+                self.values[c.outputs["O"]] = ((data >> i) & 1) as u8;
+            }
+        }
+        self.settle();
+        let v = &self.values;
+        let mut next = v.clone();
+        for c in &self.cells {
+            let active = |p: &str| v[c.inputs[p]] == 1;
+            match c.kind.as_str() {
+                "dff" if active("CLK") => next[c.outputs["Q"]] = v[c.inputs["D"]],
+                OLD => {
+                    if active("RCLK") && active("RE") {
+                        drive(&mut next, c, self.words[read(v, c, "R", 8) as usize]);
+                    }
+                    if active("WCLK") && active("WE") {
+                        let a = read(v, c, "W", 8) as usize;
+                        let keep = read(v, c, "N", 16);
+                        self.words[a] = (self.words[a] & keep) | (read(v, c, "D", 16) & !keep);
+                    }
+                }
+                HOLD if active("CLK") && active("EN") => {
+                    let a = read(v, c, "A", 11) as usize;
+                    if active("WE") {
+                        let mask = read(v, c, "M", 10);
+                        self.words[a] = (self.words[a] & !mask) | (read(v, c, "D", 10) & mask);
+                    } else {
+                        drive(&mut next, c, self.words[a]);
+                    }
+                }
+                _ => (),
+            }
+        }
+        self.values = next;
+        self.settle();
+        let mut outputs = BTreeMap::new();
+        for c in &self.cells {
+            if c.kind == "output" {
+                let (name, i) = port(&c.name);
+                *outputs.entry(name.to_owned()).or_default() |=
+                    u32::from(self.values[c.inputs["I"]]) << i;
+            }
+        }
+        outputs
+    }
+}
+
+#[test]
+fn lut_index_order_and_full_carry_are_independent_of_site_arity() {
+    let d = compile(
+        "module select_add(in a:uint[3], in b:uint[3], in sel:bit,
+        out y:uint[4], out less:bit, out one:bit) {
+        let unused = a ^ b
+        drive y = sel ? (a +& b) : cat(as_sint(a) < as_sint(b),a)
+        drive less = as_sint(a) < as_sint(b)
+        drive one = 1
+    }",
+    );
+    for k in [2, 4] {
+        let mut m = Model::new(&d, &device(k, &[]));
+        assert_eq!(m.count("dff"), 0);
+        for a in 0..8 {
+            for b in 0..8 {
+                for sel in [0, 1] {
+                    let result = m.tick(&[("a", a), ("b", b), ("sel", sel)]);
+                    let less = u32::from((a ^ 4) < (b ^ 4));
+                    assert_eq!(result["y"], if sel == 1 { a + b } else { 8 * less + a });
+                    assert_eq!(result["less"], less);
+                    assert_eq!(result["one"], 1);
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn enable_reset_wrap_and_absent_edge() {
+    for k in [2, 4] {
+        let device = device(k, &[]);
+        let bad = compile(&COUNTER.replace("rising", "falling"));
+        assert!(synthesize(&bad, &device).is_err());
+        let mut m = Model::new(&compile(COUNTER), &device);
+        assert_eq!(m.count("clock"), 1);
+        assert_eq!(m.count("dff"), 4);
+        let mut edge = |clk, rst, en| m.tick(&[("clk", clk), ("rst", rst), ("en", en)])["q"];
+        assert_eq!(edge(1, 1, 1), 0);
+        for i in 1..=15 {
+            assert_eq!(edge(1, 0, 1), i);
+        }
+        assert_eq!(edge(0, 1, 1), 15);
+        assert_eq!(edge(1, 0, 0), 15);
+        assert_eq!(edge(1, 0, 1), 0);
+        assert_eq!(edge(1, 0, 1), 1);
+        assert_eq!(edge(1, 1, 1), 0);
+    }
+}
+
+#[test]
+fn specialization_shares_only_combinational_logic() {
+    let sources = BTreeMap::from([
+        (
+            "top.xum".into(),
+            include_str!("../examples/mapping/TraceTop.xum").into(),
+        ),
+        (
+            "lane.xum".into(),
+            include_str!("../examples/mapping/TraceLane.xum").into(),
+        ),
+    ]);
+    let mut project = Project::default();
+    for step in [1u32, 7] {
+        let parameters = BTreeMap::from([("RIGHT_STEP".into(), step.into())]);
+        let build = project.build(&sources, "top.xum", &parameters).unwrap();
+        let mut m = Model::new(&build.simulation_design().unwrap(), &device(4, &[]));
+        assert_eq!(m.count("dff"), 16);
+        let drivers: BTreeMap<_, _> = m
+            .cells
+            .iter()
+            .filter(|c| c.kind == "output")
+            .map(|c| (c.name.clone(), c.inputs["I"]))
+            .collect();
+        for lane in ["a", "b"] {
+            for i in 0..8 {
+                assert_eq!(
+                    drivers[&format!("{lane}[{i}]")],
+                    drivers[&format!("copy_{lane}[{i}]")]
+                );
+            }
+        }
+        for t in 0..40 {
+            let y = m.tick(&[
+                ("clk", 1),
+                ("rst", u32::from(t == 0)),
+                ("data_a", 241),
+                ("data_b", 17),
+            ]);
+            assert_eq!(y["a"], (t + 241) & 255);
+            assert_eq!(y["b"], (t * step + 17) & 255);
+        }
+    }
+}
+
+#[test]
+fn active_low_masks_bypass_and_read_recovery() {
+    let d = with_image(include_str!("../experiments/stage39b/Manual.xum"), WORDS);
+    let mut m = Model::new(&d, &device(4, &[OLD]));
+    assert_eq!(m.count(OLD), 1);
+    for (a, &word) in m.words.iter().enumerate() {
+        assert_eq!(word, (a as u32 * 0x9e37 + 0x5a91) & 0xffff, "word {a}");
+    }
+    for (rst, re, ra, we, wa, data, mask, q, delayed) in [
+        (1, 1, 0, 1, 0, 0, 0xffff, 0, 0),
+        (0, 1, 255, 0, 0, 0, 0, 0xf35a, 0),
+        (0, 1, 255, 1, 255, 1, 0x8001, 0x735b, 0xf35a),
+        (0, 0, 0, 1, 255, 0x0a50, 0x0ff0, 0x735b, 0x735b),
+        (0, 1, 0, 1, 255, 0x8000, 0x8000, 0x5a91, 0x735b),
+        (0, 1, 255, 0, 0, 0, 0, 0xfa5b, 0x5a91),
+        (1, 1, 255, 1, 255, 0, 0xffff, 0, 0),
+        (0, 0, 255, 0, 0, 0, 0, 0, 0),
+        (0, 1, 255, 0, 0, 0, 0, 0xfa5b, 0),
+    ] {
+        let y = m.tick(&[
+            ("clk", 1),
+            ("rst", rst),
+            ("re", re),
+            ("raddr", ra),
+            ("we", we),
+            ("waddr", wa),
+            ("wdata", data),
+            ("mask", mask),
+        ]);
+        assert_eq!((y["q"], y["delayed"]), (q, delayed));
+    }
+}
+
+#[test]
+fn hold_mode_requires_exclusive_access_and_preserves_the_last_word() {
+    let device = device(2, &[HOLD]);
+    let collision = with_image(&BANK.replace("re & !we", "re"), BANK_IMAGE);
+    assert!(synthesize(&collision, &device).is_err());
+    let changed = format!(
+        "{}18e\n",
+        BANK_IMAGE.trim_end().strip_suffix("38e").unwrap()
+    );
+    for (image, last) in [(BANK_IMAGE, 0x38e), (changed.as_str(), 0x18e)] {
+        let mut m = Model::new(&with_image(BANK, image), &device);
+        assert_eq!(m.count(HOLD), 1);
+        for (a, &word) in m.words.iter().enumerate() {
+            let expected = if a == 2047 {
+                last
+            } else {
+                (a as u32 * 137 + 23) & 1023
+            };
+            assert_eq!(word, expected, "word {a}");
+        }
+        for (rst, re, we, addr, data, mask, q, prev) in [
+            (1, 1, 1, 2047, 0, 0x3ff, 0, 0),
+            (0, 1, 0, 2047, 0, 0, last, 0),
+            (0, 1, 0, 0, 0, 0, 23, last),
+            (0, 1, 1, 2047, 1, 0x201, 23, 23),
+            (0, 0, 0, 1, 0, 0, 23, 23),
+            (0, 1, 0, 2047, 0, 0, 0x18f, 23),
+            (1, 0, 1, 2047, 0, 0x3ff, 0, 0),
+            (0, 1, 0, 2047, 0, 0, 0x18f, 0),
+        ] {
+            let y = m.tick(&[
+                ("clk", 1),
+                ("rst", rst),
+                ("re", re),
+                ("we", we),
+                ("addr", addr),
+                ("data", data),
+                ("mask", mask),
+            ]);
+            assert_eq!((y["q"], y["prev"]), (q, prev));
+        }
+    }
+}
+
+#[cfg(feature = "full-product")]
+#[test]
+fn product_sees_the_previous_pair_and_only_probe_edges_move_the_synchronizer() {
+    let d = with_image(include_str!("../experiments/stage154/lookup.xum"), WORDS);
+    let mut m = Model::new(&d, &device(4, &[OLD, "umul_8x8"]));
+    assert_eq!(m.count(OLD), 1);
+    assert_eq!(m.count("clock"), 2);
+    assert_eq!(m.count("umul_8x8"), 1);
+    let first = 0x5a * 0x91;
+    let second = 0xf8 * 0xc8;
+    for (clk, probe, rst, clear, step, we, product, seen) in [
+        (1, 1, 1, 1, 1, 0, 0, 0),
+        (1, 0, 0, 0, 1, 0, 0, 0),
+        (1, 1, 0, 0, 1, 1, first, 0), // read 0xf8c8, store 0x0124
+        (0, 1, 0, 0, 0, 0, first, 0),
+        (1, 1, 0, 0, 0, 0, second, 0),
+        (1, 0, 0, 0, 0, 0, second, 0),
+        (0, 1, 0, 0, 0, 0, second, 1),
+        (1, 0, 1, 0, 0, 0, 0, 1),
+        (1, 1, 0, 1, 1, 0, 0, 0),
+        (1, 0, 0, 0, 1, 0, first, 0),
+        (1, 1, 0, 0, 0, 0, 0x24, 0),
+    ] {
+        let y = m.tick(&[
+            ("clk", clk),
+            ("probe", probe),
+            ("rst", rst),
+            ("clear", clear),
+            ("step_in", step),
+            ("we", we),
+            ("data", 0x24),
+        ]);
+        assert_eq!((y["product"], y["seen"]), (product, seen));
+    }
+}

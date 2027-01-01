@@ -1,6 +1,6 @@
 //! Structural RTLIL. Both targets share declarations, hierarchy and clocks.
 //! No external tools or Verilog intermediate are needed.
-mod bits;
+pub(crate) mod bits;
 mod logic;
 mod memory;
 mod state;

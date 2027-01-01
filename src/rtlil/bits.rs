@@ -1,7 +1,7 @@
 //! LSB-first lowering of binary operations on width-checked bit vectors.
 use crate::ir::Bin;
 
-pub(super) trait Logic {
+pub(crate) trait Logic {
     type Bit: Clone;
     fn zero(&mut self) -> Self::Bit;
     fn one(&mut self) -> Self::Bit;
@@ -10,7 +10,7 @@ pub(super) trait Logic {
     fn choose(&mut self, sel: Self::Bit, t: Self::Bit, f: Self::Bit) -> Self::Bit;
 }
 
-pub(super) fn binary<L: Logic>(ctx: &mut L, op: Bin, a: &[L::Bit], b: &[L::Bit]) -> Vec<L::Bit> {
+pub(crate) fn binary<L: Logic>(ctx: &mut L, op: Bin, a: &[L::Bit], b: &[L::Bit]) -> Vec<L::Bit> {
     use Bin::*;
     debug_assert!(!a.is_empty() && !b.is_empty());
     debug_assert!(matches!(op, Cat | UMul | SMul) || a.len() == b.len());
