@@ -8,6 +8,8 @@ use xumi::{
 };
 
 const OLD: &str = "ram_old_256x16";
+const THREE: &str = "ram_old_3x1";
+const ONE: &str = "ram_old_1x1";
 const FALL: &str = "ram_fall_256x16";
 const HOLD: &str = "ram_hold_2048x10";
 const COUNTER: &str = include_str!("../experiments/stage181/pulse_count.xum");
@@ -118,12 +120,13 @@ impl Model {
                         assert_eq!(bit, c.params[i % (1 << arity)]);
                     }
                 }
-                OLD | FALL | HOLD => {
+                OLD | FALL | HOLD | THREE | ONE => {
                     assert!(words.is_empty(), "one bank expected");
-                    let (depth, width) = if c.kind == HOLD {
-                        (2048, 10)
-                    } else {
-                        (256, 16)
+                    let (depth, width) = match c.kind.as_str() {
+                        HOLD => (2048, 10),
+                        THREE => (3, 1),
+                        ONE => (1, 1),
+                        _ => (256, 16),
                     };
                     assert_eq!(c.params.len(), depth * width);
                     words = c.params.chunks_exact(width).map(value).collect();
@@ -200,15 +203,20 @@ impl Model {
             let active = |p: &str| v[c.inputs[p]] == 1;
             match c.kind.as_str() {
                 "dff" if !falling && active("CLK") => next[c.outputs["Q"]] = v[c.inputs["D"]],
-                OLD | FALL => {
+                OLD | FALL | THREE | ONE => {
+                    let (bits, width) = match c.kind.as_str() {
+                        THREE => (2, 1),
+                        ONE => (1, 1),
+                        _ => (8, 16),
+                    };
                     if !falling && active("RCLK") && active("RE") {
-                        drive(&mut next, c, self.words[read(v, c, "R", 8) as usize]);
+                        drive(&mut next, c, self.words[read(v, c, "R", bits) as usize]);
                     }
                     if (c.kind == FALL) == falling && active("WCLK") && active("WE") {
                         self.falling_writes += usize::from(falling);
-                        let a = read(v, c, "W", 8) as usize;
-                        let keep = read(v, c, "N", 16);
-                        self.words[a] = (self.words[a] & keep) | (read(v, c, "D", 16) & !keep);
+                        let a = read(v, c, "W", bits) as usize;
+                        let keep = read(v, c, "N", width);
+                        self.words[a] = (self.words[a] & keep) | (read(v, c, "D", width) & !keep);
                     }
                 }
                 HOLD if !falling && active("CLK") && active("EN") => {
@@ -524,5 +532,60 @@ fn opposite_edge_captures_a_whole_transaction_and_returns_the_old_word() {
             expected[0] = 0x5a80;
         }
         assert_eq!(m.words, expected);
+    }
+}
+
+#[test]
+fn spare_addresses_never_reach_the_array_and_clear_only_on_enabled_reads() {
+    for (depth, bits, kind) in [(3, 2, THREE), (1, 1, ONE)] {
+        for reset in ["none", "sync high(rst)"] {
+            let source = format!("module spare(in clk:clock, in rst:reset, in we:bit @d, in re:bit @d,
+                    in ra:uint[{bits}] @d, in wa:uint[{bits}] @d, in data:uint[1] @d, out q:uint[1] @d) {{
+                domain d = rising(clk) reset {reset}
+                sync d {{
+                    ram cells:uint[1] depth {depth} init DATA
+                    port saved = read_old(cells, ra, re)
+                    write cells(wa, data, we)
+                    drive q=saved
+                }}
+            }}");
+            let d = with_image(&source, &"1\n".repeat(depth as usize));
+            let mut m = Model::new(&d, &device(2, &[kind]));
+            let last = depth - 1;
+            for (re, ra, we, wa, data, q, stored) in [
+                (1, depth, 0, 0, 1, 0, 1),
+                (0, last, 1, depth, 0, 0, 1),
+                (1, last, 1, depth, 0, 1, 1),
+                (0, depth, 0, last, 0, 1, 1),
+                (1, depth, 1, last, 0, 0, 0),
+                (1, last, 1, last, 1, 0, 1),
+                (1, last, 0, depth, 0, 1, 1),
+            ] {
+                let out = m.tick(&[
+                    ("clk", 1),
+                    ("rst", 0),
+                    ("re", re),
+                    ("ra", ra),
+                    ("we", we),
+                    ("wa", wa),
+                    ("data", data),
+                ]);
+                assert_eq!(out["q"], q);
+                assert_eq!(m.words[last as usize], stored);
+            }
+            if reset != "none" {
+                let out = m.tick(&[
+                    ("clk", 1),
+                    ("rst", 1),
+                    ("re", 1),
+                    ("ra", last),
+                    ("we", 1),
+                    ("wa", last),
+                    ("data", 0),
+                ]);
+                assert_eq!(out["q"], 0);
+                assert_eq!(m.words[last as usize], 1);
+            }
+        }
     }
 }

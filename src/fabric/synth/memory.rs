@@ -2,8 +2,8 @@
 //! to the visible read result, never to the initialized storage array.
 use super::lut::{Network, HIGH, LOW};
 use super::{bus, Cell, Clock, Net, Word};
-use crate::ir::{Memory, ReadMode};
-use crate::rtlil::bits::Logic;
+use crate::ir::{Bin, Memory, ReadMode};
+use crate::rtlil::bits::{binary, Logic};
 use std::collections::HashMap;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -55,7 +55,7 @@ impl<'a> Bank<'a> {
             kind,
             mode,
             raw: logic.word(memory.width),
-            valid: clock.reset.map(|_| logic.net()),
+            valid: (clock.reset.is_some() || has_spare_address(memory.depth)).then(|| logic.net()),
         })
     }
 
@@ -93,10 +93,19 @@ impl<'a> Bank<'a> {
 
         let clk = self.clock.pin;
         let run = self.clock.reset.map_or(HIGH, |r| logic.invert(r));
-        let read_enable = logic.and(re, run);
-        let write_enable = logic.and(we, run);
+        let request = logic.and(re, run);
+        let writing = logic.and(we, run);
+        let (read_enable, write_enable) = if has_spare_address(m.depth) {
+            let readable = in_bounds(logic, ra, m.depth);
+            let writable = in_bounds(logic, wa, m.depth);
+            (logic.and(request, readable), logic.and(writing, writable))
+        } else {
+            (request, writing)
+        };
         if let Some(q) = self.valid {
-            let next = logic.or(q, read_enable);
+            // An invalid request clears the visible word at the edge;
+            // no request holds it even if the address has since changed.
+            let next = logic.choose(request, read_enable, q);
             self.clock
                 .sample(logic, format!("{}$valid", m.name), next, q, LOW);
         }
@@ -147,6 +156,15 @@ impl<'a> Bank<'a> {
         logic.cells.push(cell);
         Ok(())
     }
+}
+
+fn has_spare_address(depth: usize) -> bool {
+    depth == 1 || !depth.is_power_of_two()
+}
+
+fn in_bounds(logic: &mut Network, address: &[Net], depth: usize) -> Net {
+    let limit: Word = (0..address.len()).map(|i| (depth >> i) & 1).collect();
+    binary(logic, Bin::Lt, address, &limit)[0]
 }
 
 fn failure(m: &Memory, why: &str) -> String {
