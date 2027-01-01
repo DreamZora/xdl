@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from experiments.stage133bind.sandbox import isolate
-from . import (LEAF, PATTERN, arguments, arguments_for, bits_at, compare, fixture, indexed,
+from . import (LEAF, PATTERN, TOP, arguments, arguments_for, bits_at, compare, fixture, indexed,
                prepare, probes, publish, reference, require, vcd, write_rows)
 
 
