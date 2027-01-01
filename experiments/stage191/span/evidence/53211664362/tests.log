@@ -1,0 +1,12 @@
+cf6cf980e06b42d187f09b8fe69deb60133a6d30a246d574ea66b10b161fb963
+cf6cf980e06b42d187f09b8fe69deb60133a6d30a246d574ea66b10b161fb963
+cargo fmt --check
+cargo test --locked --lib fabric::
+cargo test --locked --test implement --test project_profiles --test project_matrix --test native_project --test 'fabric_*' --no-fail-fast
+cargo clippy --locked --all-targets -- -D warnings
+test fabric::timing::cache::tests::table_numbers_may_change_but_the_driver_load_bijection_may_not ... ok
+test source_stride_uses_bits_and_does_not_skip_coverage_or_crc_dependencies ... ok
+test source_spans_reject_bad_or_unbounded_ranges_before_expansion ... ok
+test editing_one_midframe_bit_preserves_all_other_packets ... ok
+test a_compiled_span_still_tracks_each_independently_reset_packet ... ok
+python3 -B -m experiments.stage191 target/release/xumi > "$RUNNER_TEMP/hardware/frames.json"
