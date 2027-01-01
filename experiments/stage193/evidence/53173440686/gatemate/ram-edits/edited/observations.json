@@ -1,0 +1,304 @@
+{
+  "board": "not_run",
+  "clock": "clk",
+  "counts": {
+    "clock": 1,
+    "dff": 11,
+    "input": 34,
+    "logic_lut": 26,
+    "lut": 95,
+    "output": 20,
+    "ram_hold_2048x10": 1
+  },
+  "log": "PASS samples=4125\nbench.v:94: $finish called at 412500000 (1ps)\n",
+  "observed_terminals": 193,
+  "pins": {
+    "addr[0]": "IO_NA_A0",
+    "addr[10]": "IO_NA_A5",
+    "addr[1]": "IO_NA_B0",
+    "addr[2]": "IO_NA_A1",
+    "addr[3]": "IO_NA_B1",
+    "addr[4]": "IO_NA_A2",
+    "addr[5]": "IO_NA_B2",
+    "addr[6]": "IO_NA_A3",
+    "addr[7]": "IO_NA_B3",
+    "addr[8]": "IO_NA_A4",
+    "addr[9]": "IO_NA_B4",
+    "clk": "IO_SB_A8",
+    "data[0]": "IO_EA_A0",
+    "data[1]": "IO_EA_B0",
+    "data[2]": "IO_EA_A1",
+    "data[3]": "IO_EA_B1",
+    "data[4]": "IO_EA_A2",
+    "data[5]": "IO_EA_B2",
+    "data[6]": "IO_EA_A3",
+    "data[7]": "IO_EA_B3",
+    "data[8]": "IO_EA_A4",
+    "data[9]": "IO_EA_B4",
+    "mask[0]": "IO_WB_A0",
+    "mask[1]": "IO_WB_B0",
+    "mask[2]": "IO_WB_A1",
+    "mask[3]": "IO_WB_B1",
+    "mask[4]": "IO_WB_A2",
+    "mask[5]": "IO_WB_B2",
+    "mask[6]": "IO_WB_A3",
+    "mask[7]": "IO_WB_B3",
+    "mask[8]": "IO_WB_A4",
+    "mask[9]": "IO_WB_B4",
+    "prev[0]": "IO_WC_A0",
+    "prev[1]": "IO_WC_B0",
+    "prev[2]": "IO_WC_A1",
+    "prev[3]": "IO_WC_B1",
+    "prev[4]": "IO_WC_A2",
+    "prev[5]": "IO_WC_B2",
+    "prev[6]": "IO_WC_A3",
+    "prev[7]": "IO_WC_B3",
+    "prev[8]": "IO_WC_A4",
+    "prev[9]": "IO_WC_B4",
+    "q[0]": "IO_SA_A0",
+    "q[1]": "IO_SA_B0",
+    "q[2]": "IO_SA_A1",
+    "q[3]": "IO_SA_B1",
+    "q[4]": "IO_SA_A2",
+    "q[5]": "IO_SA_B2",
+    "q[6]": "IO_SA_A3",
+    "q[7]": "IO_SA_B3",
+    "q[8]": "IO_SA_A4",
+    "q[9]": "IO_SA_B4",
+    "re": "IO_NB_A0",
+    "rst": "IO_EB_B0",
+    "we": "IO_NB_A1"
+  },
+  "recovered_wires": 3137,
+  "routing": "independent",
+  "sites": [
+    [
+      "dff",
+      84,
+      57,
+      1
+    ],
+    [
+      "dff",
+      94,
+      14,
+      2
+    ],
+    [
+      "dff",
+      94,
+      15,
+      1
+    ],
+    [
+      "dff",
+      97,
+      15,
+      2
+    ],
+    [
+      "dff",
+      98,
+      15,
+      1
+    ],
+    [
+      "dff",
+      100,
+      15,
+      1
+    ],
+    [
+      "dff",
+      101,
+      15,
+      2
+    ],
+    [
+      "dff",
+      103,
+      15,
+      2
+    ],
+    [
+      "dff",
+      105,
+      15,
+      2
+    ],
+    [
+      "dff",
+      106,
+      15,
+      1
+    ],
+    [
+      "dff",
+      107,
+      15,
+      2
+    ],
+    [
+      "lut",
+      70,
+      47,
+      1
+    ],
+    [
+      "lut",
+      70,
+      48,
+      2
+    ],
+    [
+      "lut",
+      70,
+      49,
+      1
+    ],
+    [
+      "lut",
+      71,
+      48,
+      1
+    ],
+    [
+      "lut",
+      71,
+      49,
+      2
+    ],
+    [
+      "lut",
+      71,
+      50,
+      1
+    ],
+    [
+      "lut",
+      72,
+      47,
+      1
+    ],
+    [
+      "lut",
+      72,
+      51,
+      1
+    ],
+    [
+      "lut",
+      72,
+      52,
+      2
+    ],
+    [
+      "lut",
+      73,
+      50,
+      1
+    ],
+    [
+      "lut",
+      87,
+      30,
+      1
+    ],
+    [
+      "lut",
+      88,
+      30,
+      2
+    ],
+    [
+      "lut",
+      89,
+      31,
+      2
+    ],
+    [
+      "lut",
+      90,
+      31,
+      1
+    ],
+    [
+      "lut",
+      91,
+      31,
+      2
+    ],
+    [
+      "lut",
+      92,
+      31,
+      1
+    ],
+    [
+      "lut",
+      93,
+      31,
+      2
+    ],
+    [
+      "lut",
+      94,
+      63,
+      1
+    ],
+    [
+      "lut",
+      95,
+      32,
+      1
+    ],
+    [
+      "lut",
+      96,
+      32,
+      2
+    ],
+    [
+      "lut",
+      96,
+      33,
+      1
+    ],
+    [
+      "lut",
+      104,
+      66,
+      2
+    ],
+    [
+      "lut",
+      112,
+      68,
+      2
+    ],
+    [
+      "lut",
+      122,
+      72,
+      2
+    ],
+    [
+      "lut",
+      127,
+      70,
+      1
+    ],
+    [
+      "lut",
+      148,
+      71,
+      1
+    ],
+    [
+      "ram_hold_2048x10",
+      97,
+      65,
+      0
+    ]
+  ]
+}

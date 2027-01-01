@@ -1,0 +1,23 @@
+{
+  "revision": "e53142d61152a98de3a19f87fc2fa8d08a8340f542b9b0b5dece26fa625a6557",
+  "compiler": "xumi 0.1.0-alpha.1",
+  "part": "hx8k",
+  "package": "ct256",
+  "seeds": [
+    1,
+    7,
+    41
+  ],
+  "windows": [
+    0,
+    3
+  ],
+  "screen_only": false,
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\nLLVM version: 23.1.1",
+  "bwrap": "bubblewrap 0.11.1",
+  "timer": "time (GNU Time) UNKNOWN\nCopyright (C) 2018 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by David Keppel, David MacKenzie, and Assaf Gordon.",
+  "data_sources": "Ubuntu resolute fpga-icestorm-chipdb=0~20250207git7fbf8c0+dfsg1-1build1\nConverter tree: 6d3e383636b50c17e112608afa3e27c75a9cd90d2cb75c29e25d16d1a6c8154e\n",
+  "independent_readback": "not_run"
+}

@@ -1,0 +1,2 @@
+FATAL: bench.v:62: RAM word or missing clock at 0
+       Time: 75000  Scope: bench.step

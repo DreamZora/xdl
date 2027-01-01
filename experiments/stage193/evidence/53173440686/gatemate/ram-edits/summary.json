@@ -1,0 +1,153 @@
+{
+  "revision": "e53142d61152a98de3a19f87fc2fa8d08a8340f542b9b0b5dece26fa625a6557",
+  "part": "ccgm1a1",
+  "package": "fbga324",
+  "seed": 41,
+  "board": "not_run",
+  "decoded": {
+    "original": {
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 34,
+          "dff": 11,
+          "ram_hold_2048x10": 1,
+          "output": 20,
+          "lut": 26
+        },
+        "occupied": 189,
+        "paths": {
+          "wires": 1511,
+          "switches": 1429,
+          "records": 7003384,
+          "sinks": 128,
+          "other_active_inputs": 0,
+          "switches_without_delay": 368
+        },
+        "bits": 6166960,
+        "explicit_bits": 26536,
+        "image_bytes": 48904,
+        "image_sha256": "a4f3c4822c7725fe4435231edb012eb4faf2927595dd8e66445c95ede25c8166"
+      },
+      "behavior": "PASS samples=4125"
+    },
+    "edited": {
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 34,
+          "dff": 11,
+          "ram_hold_2048x10": 1,
+          "output": 20,
+          "lut": 26
+        },
+        "occupied": 189,
+        "paths": {
+          "wires": 1511,
+          "switches": 1429,
+          "records": 7003384,
+          "sinks": 128,
+          "other_active_inputs": 0,
+          "switches_without_delay": 368
+        },
+        "bits": 6166960,
+        "explicit_bits": 26536,
+        "image_bytes": 48904,
+        "image_sha256": "b0e52e8e6e5dc417bb6f8f3f263e8751c4f9c6d690de32910c7aacb616c4bcf1"
+      },
+      "behavior": "PASS samples=4125",
+      "old_oracle": "FATAL: bench.v:62: RAM word or missing clock at 0"
+    },
+    "restored": {
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 34,
+          "dff": 11,
+          "ram_hold_2048x10": 1,
+          "output": 20,
+          "lut": 26
+        },
+        "occupied": 189,
+        "paths": {
+          "wires": 1511,
+          "switches": 1429,
+          "records": 7003384,
+          "sinks": 128,
+          "other_active_inputs": 0,
+          "switches_without_delay": 368
+        },
+        "bits": 6166960,
+        "explicit_bits": 26536,
+        "image_bytes": 48904,
+        "image_sha256": "a4f3c4822c7725fe4435231edb012eb4faf2927595dd8e66445c95ede25c8166"
+      },
+      "behavior": "PASS samples=4125"
+    }
+  },
+  "resume": {
+    "action": "reuse",
+    "changed_parameter_bits": {
+      "RAM_X2Y4_H": 1
+    },
+    "checkpoint_written": false,
+    "definitions_rebuilt": [
+      "masked_bank"
+    ],
+    "definitions_reused": [],
+    "device_index_reused": false,
+    "from": "checkpoint",
+    "reused_edges": 1429,
+    "reused_sites": 93,
+    "rewired_sinks": []
+  },
+  "session": {
+    "original": {
+      "action": "rebuild",
+      "checkpoint_written": true,
+      "definitions_rebuilt": [
+        "masked_bank"
+      ],
+      "definitions_reused": [],
+      "device_index_reused": false,
+      "from": "none",
+      "invalidated": [
+        "initial"
+      ],
+      "reused_edges": 0,
+      "reused_sites": 0
+    },
+    "edited": {
+      "action": "reuse",
+      "changed_parameter_bits": {
+        "RAM_X2Y4_H": 1
+      },
+      "checkpoint_written": false,
+      "definitions_rebuilt": [
+        "masked_bank"
+      ],
+      "definitions_reused": [],
+      "device_index_reused": true,
+      "from": "session",
+      "reused_edges": 1429,
+      "reused_sites": 93,
+      "rewired_sinks": []
+    },
+    "restored": {
+      "action": "reuse",
+      "changed_parameter_bits": {
+        "RAM_X2Y4_H": 1
+      },
+      "checkpoint_written": false,
+      "definitions_rebuilt": [
+        "masked_bank"
+      ],
+      "definitions_reused": [],
+      "device_index_reused": true,
+      "from": "session",
+      "reused_edges": 1429,
+      "reused_sites": 93,
+      "rewired_sinks": []
+    }
+  }
+}
