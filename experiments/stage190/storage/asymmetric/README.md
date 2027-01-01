@@ -43,3 +43,19 @@
   只有异宽硬块时拒绝，不能无声改接；恢复后重试同一输出位置并核对完整镜像。
 - 选择寄存器另有消费者时保留其可见行为。带复位时不可省去清可见结果、保留数组和抑制新写的逻辑。
 - 换成非 18 位写、四分量选择树，核对每一层的地址位与切片顺序。原等宽题及 schema 1 结果保留。
+
+## 复跑
+
+从仓库根用单个程序交付到一个新目录：
+
+```sh
+d=experiments/stage190/storage/asymmetric
+xumi device check "$d"
+xumi implement "$d/split.xum" --device-data "$d" --image "DATA=$d/rows.hex" \
+  --pins "$d/pins.json" --opt area-3 --out narrow-build
+```
+
+[映射与镜像回归](../../../../tests/fabric_asymmetric.rs)用
+`cargo test --locked --test fabric_asymmetric --test fabric_storage --test fabric_synth`。
+[普通与静态版的独立复测](../../../through197/kits/README.md#异宽存储)用 Actions 的
+`validation=physical-kits`，读取 `physical/features/asymmetric.json`。

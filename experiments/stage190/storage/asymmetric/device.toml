@@ -1,0 +1,215 @@
+# Synthetic single bank with direct pad wires. R0 chooses the low or high half.
+schema = 2
+part = "asymmetric"
+package = "direct"
+revision = "split-r1"
+requires = ["memory", "timing", "scenarios"]
+bits = 9224
+timing_source = "synthetic direct connections, ps"
+
+wires = [
+  "c","r","w","r0","r1","r2","r3","r4","r5","r6","r7","r8",
+  "r9","w0","w1","w2","w3","w4","w5","w6","w7","w8","d0","d1",
+  "d2","d3","d4","d5","d6","d7","d8","d9","d10","d11","d12","d13",
+  "d14","d15","d16","d17","m0","m1","m2","m3","m4","m5","m6","m7",
+  "m8","m9","m10","m11","m12","m13","m14","m15","m16","m17","q0","q1",
+  "q2","q3","q4","q5","q6","q7","q8",
+]
+
+resources = [
+  "c","r","w","r0","r1","r2","r3","r4","r5","r6","r7","r8",
+  "r9","w0","w1","w2","w3","w4","w5","w6","w7","w8","d0","d1",
+  "d2","d3","d4","d5","d6","d7","d8","d9","d10","d11","d12","d13",
+  "d14","d15","d16","d17","m0","m1","m2","m3","m4","m5","m6","m7",
+  "m8","m9","m10","m11","m12","m13","m14","m15","m16","m17","q0","q1",
+  "q2","q3","q4","q5","q6","q7","q8","bank",
+]
+
+sites = [
+  {name="c", mode="reference", x=0, y=0, resources=["c"], pad="c", pins={p="c"}},
+  {name="r", mode="drive", x=0, y=1, resources=["r"], pad="r", pins={p="r"}},
+  {name="w", mode="drive", x=0, y=2, resources=["w"], pad="w", pins={p="w"}},
+  {name="r0", mode="drive", x=0, y=3, resources=["r0"], pad="r0", pins={p="r0"}},
+  {name="r1", mode="drive", x=0, y=4, resources=["r1"], pad="r1", pins={p="r1"}},
+  {name="r2", mode="drive", x=0, y=5, resources=["r2"], pad="r2", pins={p="r2"}},
+  {name="r3", mode="drive", x=0, y=6, resources=["r3"], pad="r3", pins={p="r3"}},
+  {name="r4", mode="drive", x=0, y=7, resources=["r4"], pad="r4", pins={p="r4"}},
+  {name="r5", mode="drive", x=0, y=8, resources=["r5"], pad="r5", pins={p="r5"}},
+  {name="r6", mode="drive", x=0, y=9, resources=["r6"], pad="r6", pins={p="r6"}},
+  {name="r7", mode="drive", x=0, y=10, resources=["r7"], pad="r7", pins={p="r7"}},
+  {name="r8", mode="drive", x=0, y=11, resources=["r8"], pad="r8", pins={p="r8"}},
+  {name="r9", mode="drive", x=0, y=12, resources=["r9"], pad="r9", pins={p="r9"}},
+  {name="w0", mode="drive", x=0, y=13, resources=["w0"], pad="w0", pins={p="w0"}},
+  {name="w1", mode="drive", x=0, y=14, resources=["w1"], pad="w1", pins={p="w1"}},
+  {name="w2", mode="drive", x=0, y=15, resources=["w2"], pad="w2", pins={p="w2"}},
+  {name="w3", mode="drive", x=0, y=16, resources=["w3"], pad="w3", pins={p="w3"}},
+  {name="w4", mode="drive", x=0, y=17, resources=["w4"], pad="w4", pins={p="w4"}},
+  {name="w5", mode="drive", x=0, y=18, resources=["w5"], pad="w5", pins={p="w5"}},
+  {name="w6", mode="drive", x=0, y=19, resources=["w6"], pad="w6", pins={p="w6"}},
+  {name="w7", mode="drive", x=0, y=20, resources=["w7"], pad="w7", pins={p="w7"}},
+  {name="w8", mode="drive", x=0, y=21, resources=["w8"], pad="w8", pins={p="w8"}},
+  {name="d0", mode="drive", x=0, y=22, resources=["d0"], pad="d0", pins={p="d0"}},
+  {name="d1", mode="drive", x=0, y=23, resources=["d1"], pad="d1", pins={p="d1"}},
+  {name="d2", mode="drive", x=0, y=24, resources=["d2"], pad="d2", pins={p="d2"}},
+  {name="d3", mode="drive", x=0, y=25, resources=["d3"], pad="d3", pins={p="d3"}},
+  {name="d4", mode="drive", x=0, y=26, resources=["d4"], pad="d4", pins={p="d4"}},
+  {name="d5", mode="drive", x=0, y=27, resources=["d5"], pad="d5", pins={p="d5"}},
+  {name="d6", mode="drive", x=0, y=28, resources=["d6"], pad="d6", pins={p="d6"}},
+  {name="d7", mode="drive", x=0, y=29, resources=["d7"], pad="d7", pins={p="d7"}},
+  {name="d8", mode="drive", x=0, y=30, resources=["d8"], pad="d8", pins={p="d8"}},
+  {name="d9", mode="drive", x=0, y=31, resources=["d9"], pad="d9", pins={p="d9"}},
+  {name="d10", mode="drive", x=0, y=32, resources=["d10"], pad="d10", pins={p="d10"}},
+  {name="d11", mode="drive", x=0, y=33, resources=["d11"], pad="d11", pins={p="d11"}},
+  {name="d12", mode="drive", x=0, y=34, resources=["d12"], pad="d12", pins={p="d12"}},
+  {name="d13", mode="drive", x=0, y=35, resources=["d13"], pad="d13", pins={p="d13"}},
+  {name="d14", mode="drive", x=0, y=36, resources=["d14"], pad="d14", pins={p="d14"}},
+  {name="d15", mode="drive", x=0, y=37, resources=["d15"], pad="d15", pins={p="d15"}},
+  {name="d16", mode="drive", x=0, y=38, resources=["d16"], pad="d16", pins={p="d16"}},
+  {name="d17", mode="drive", x=0, y=39, resources=["d17"], pad="d17", pins={p="d17"}},
+  {name="m0", mode="drive", x=0, y=40, resources=["m0"], pad="m0", pins={p="m0"}},
+  {name="m1", mode="drive", x=0, y=41, resources=["m1"], pad="m1", pins={p="m1"}},
+  {name="m2", mode="drive", x=0, y=42, resources=["m2"], pad="m2", pins={p="m2"}},
+  {name="m3", mode="drive", x=0, y=43, resources=["m3"], pad="m3", pins={p="m3"}},
+  {name="m4", mode="drive", x=0, y=44, resources=["m4"], pad="m4", pins={p="m4"}},
+  {name="m5", mode="drive", x=0, y=45, resources=["m5"], pad="m5", pins={p="m5"}},
+  {name="m6", mode="drive", x=0, y=46, resources=["m6"], pad="m6", pins={p="m6"}},
+  {name="m7", mode="drive", x=0, y=47, resources=["m7"], pad="m7", pins={p="m7"}},
+  {name="m8", mode="drive", x=0, y=48, resources=["m8"], pad="m8", pins={p="m8"}},
+  {name="m9", mode="drive", x=0, y=49, resources=["m9"], pad="m9", pins={p="m9"}},
+  {name="m10", mode="drive", x=0, y=50, resources=["m10"], pad="m10", pins={p="m10"}},
+  {name="m11", mode="drive", x=0, y=51, resources=["m11"], pad="m11", pins={p="m11"}},
+  {name="m12", mode="drive", x=0, y=52, resources=["m12"], pad="m12", pins={p="m12"}},
+  {name="m13", mode="drive", x=0, y=53, resources=["m13"], pad="m13", pins={p="m13"}},
+  {name="m14", mode="drive", x=0, y=54, resources=["m14"], pad="m14", pins={p="m14"}},
+  {name="m15", mode="drive", x=0, y=55, resources=["m15"], pad="m15", pins={p="m15"}},
+  {name="m16", mode="drive", x=0, y=56, resources=["m16"], pad="m16", pins={p="m16"}},
+  {name="m17", mode="drive", x=0, y=57, resources=["m17"], pad="m17", pins={p="m17"}},
+  {name="q0", mode="sense", x=2, y=58, resources=["q0"], pad="q0", pins={p="q0"}},
+  {name="q1", mode="sense", x=2, y=59, resources=["q1"], pad="q1", pins={p="q1"}},
+  {name="q2", mode="sense", x=2, y=60, resources=["q2"], pad="q2", pins={p="q2"}},
+  {name="q3", mode="sense", x=2, y=61, resources=["q3"], pad="q3", pins={p="q3"}},
+  {name="q4", mode="sense", x=2, y=62, resources=["q4"], pad="q4", pins={p="q4"}},
+  {name="q5", mode="sense", x=2, y=63, resources=["q5"], pad="q5", pins={p="q5"}},
+  {name="q6", mode="sense", x=2, y=64, resources=["q6"], pad="q6", pins={p="q6"}},
+  {name="q7", mode="sense", x=2, y=65, resources=["q7"], pad="q7", pins={p="q7"}},
+  {name="q8", mode="sense", x=2, y=66, resources=["q8"], pad="q8", pins={p="q8"}},
+  {name="bank", mode="split", x=1, y=0, resources=["bank"], base=0, writes=[{bit=9216,value=true}], pins={tick="c",commit="c",fetch="r",store="w",R0="r0",R1="r1",R2="r2",R3="r3",R4="r4",R5="r5",R6="r6",R7="r7",R8="r8",R9="r9",W0="w0",W1="w1",W2="w2",W3="w3",W4="w4",W5="w5",W6="w6",W7="w7",W8="w8",D0="d0",D1="d1",D2="d2",D3="d3",D4="d4",D5="d5",D6="d6",D7="d7",D8="d8",D9="d9",D10="d10",D11="d11",D12="d12",D13="d13",D14="d14",D15="d15",D16="d16",D17="d17",M0="m0",M1="m1",M2="m2",M3="m3",M4="m4",M5="m5",M6="m6",M7="m7",M8="m8",M9="m9",M10="m10",M11="m11",M12="m12",M13="m13",M14="m14",M15="m15",M16="m16",M17="m17",Q0="q0",Q1="q1",Q2="q2",Q3="q3",Q4="q4",Q5="q5",Q6="q6",Q7="q7",Q8="q8"}},
+]
+
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+frames = [{source = [0, 1153]}]
+
+[modes.reference]
+role = "clock"
+output = "p"
+arcs = [{kind="comb", from="PAD", to="p", delay_ps=10}]
+
+[modes.drive]
+role = "input"
+output = "p"
+arcs = [{kind="comb", from="PAD", to="p", delay_ps=10}]
+
+[modes.sense]
+role = "output"
+input = "p"
+arcs = [{kind="comb", from="p", to="PAD", delay_ps=10}]
+
+[modes.split]
+role = "memory"
+depth = 512
+width = 18
+read_width = 9
+behavior = "read_old"
+ports = {type="split", read_clock="tick", write_clock="commit", read_enable="fetch", read_address=["R0","R1","R2","R3","R4","R5","R6","R7","R8","R9"], write_address=["W0","W1","W2","W3","W4","W5","W6","W7","W8"]}
+write_enable = "store"
+write_active_high = true
+data = ["D0","D1","D2","D3","D4","D5","D6","D7","D8","D9","D10","D11","D12","D13","D14","D15","D16","D17"]
+output = ["Q0","Q1","Q2","Q3","Q4","Q5","Q6","Q7","Q8"]
+mask = {active_high=true, pins=["M0","M1","M2","M3","M4","M5","M6","M7","M8","M9","M10","M11","M12","M13","M14","M15","M16","M17"]}
+init = {start=0}
+arcs = [
+  {kind="setup", from="fetch", to="tick", delay_ps=10},
+  {kind="setup", from="R0", to="tick", delay_ps=10},
+  {kind="setup", from="R1", to="tick", delay_ps=10},
+  {kind="setup", from="R2", to="tick", delay_ps=10},
+  {kind="setup", from="R3", to="tick", delay_ps=10},
+  {kind="setup", from="R4", to="tick", delay_ps=10},
+  {kind="setup", from="R5", to="tick", delay_ps=10},
+  {kind="setup", from="R6", to="tick", delay_ps=10},
+  {kind="setup", from="R7", to="tick", delay_ps=10},
+  {kind="setup", from="R8", to="tick", delay_ps=10},
+  {kind="setup", from="R9", to="tick", delay_ps=10},
+  {kind="setup", from="store", to="commit", delay_ps=10},
+  {kind="setup", from="W0", to="commit", delay_ps=10},
+  {kind="setup", from="W1", to="commit", delay_ps=10},
+  {kind="setup", from="W2", to="commit", delay_ps=10},
+  {kind="setup", from="W3", to="commit", delay_ps=10},
+  {kind="setup", from="W4", to="commit", delay_ps=10},
+  {kind="setup", from="W5", to="commit", delay_ps=10},
+  {kind="setup", from="W6", to="commit", delay_ps=10},
+  {kind="setup", from="W7", to="commit", delay_ps=10},
+  {kind="setup", from="W8", to="commit", delay_ps=10},
+  {kind="setup", from="D0", to="commit", delay_ps=10},
+  {kind="setup", from="D1", to="commit", delay_ps=10},
+  {kind="setup", from="D2", to="commit", delay_ps=10},
+  {kind="setup", from="D3", to="commit", delay_ps=10},
+  {kind="setup", from="D4", to="commit", delay_ps=10},
+  {kind="setup", from="D5", to="commit", delay_ps=10},
+  {kind="setup", from="D6", to="commit", delay_ps=10},
+  {kind="setup", from="D7", to="commit", delay_ps=10},
+  {kind="setup", from="D8", to="commit", delay_ps=10},
+  {kind="setup", from="D9", to="commit", delay_ps=10},
+  {kind="setup", from="D10", to="commit", delay_ps=10},
+  {kind="setup", from="D11", to="commit", delay_ps=10},
+  {kind="setup", from="D12", to="commit", delay_ps=10},
+  {kind="setup", from="D13", to="commit", delay_ps=10},
+  {kind="setup", from="D14", to="commit", delay_ps=10},
+  {kind="setup", from="D15", to="commit", delay_ps=10},
+  {kind="setup", from="D16", to="commit", delay_ps=10},
+  {kind="setup", from="D17", to="commit", delay_ps=10},
+  {kind="setup", from="M0", to="commit", delay_ps=10},
+  {kind="setup", from="M1", to="commit", delay_ps=10},
+  {kind="setup", from="M2", to="commit", delay_ps=10},
+  {kind="setup", from="M3", to="commit", delay_ps=10},
+  {kind="setup", from="M4", to="commit", delay_ps=10},
+  {kind="setup", from="M5", to="commit", delay_ps=10},
+  {kind="setup", from="M6", to="commit", delay_ps=10},
+  {kind="setup", from="M7", to="commit", delay_ps=10},
+  {kind="setup", from="M8", to="commit", delay_ps=10},
+  {kind="setup", from="M9", to="commit", delay_ps=10},
+  {kind="setup", from="M10", to="commit", delay_ps=10},
+  {kind="setup", from="M11", to="commit", delay_ps=10},
+  {kind="setup", from="M12", to="commit", delay_ps=10},
+  {kind="setup", from="M13", to="commit", delay_ps=10},
+  {kind="setup", from="M14", to="commit", delay_ps=10},
+  {kind="setup", from="M15", to="commit", delay_ps=10},
+  {kind="setup", from="M16", to="commit", delay_ps=10},
+  {kind="setup", from="M17", to="commit", delay_ps=10},
+  {kind="tcq", from="tick", to="Q0", delay_ps=650},
+  {kind="tcq", from="tick", to="Q1", delay_ps=650},
+  {kind="tcq", from="tick", to="Q2", delay_ps=650},
+  {kind="tcq", from="tick", to="Q3", delay_ps=650},
+  {kind="tcq", from="tick", to="Q4", delay_ps=650},
+  {kind="tcq", from="tick", to="Q5", delay_ps=650},
+  {kind="tcq", from="tick", to="Q6", delay_ps=650},
+  {kind="tcq", from="tick", to="Q7", delay_ps=650},
+  {kind="tcq", from="tick", to="Q8", delay_ps=650},
+]
+
+[scenarios]
+source = "synthetic, one corner, ps"
+hold_scale_ps = 10
+pulse_scale_ps = 10
+
+[scenarios.corners.bench.cells]
+reference.comb.PAD.p = [5,10]
+drive.comb.PAD.p = [5,10]
+sense.comb.p.PAD = [5,10]
+
+[scenarios.corners.bench.cells.split]
+pulse = {tick=[20,20],commit=[20,20]}
+tcq = {Q0=[20,650],Q1=[20,650],Q2=[20,650],Q3=[20,650],Q4=[20,650],Q5=[20,650],Q6=[20,650],Q7=[20,650],Q8=[20,650]}
+setup = {fetch=10,R0=10,R1=10,R2=10,R3=10,R4=10,R5=10,R6=10,R7=10,R8=10,R9=10,store=10,W0=10,W1=10,W2=10,W3=10,W4=10,W5=10,W6=10,W7=10,W8=10,D0=10,D1=10,D2=10,D3=10,D4=10,D5=10,D6=10,D7=10,D8=10,D9=10,D10=10,D11=10,D12=10,D13=10,D14=10,D15=10,D16=10,D17=10,M0=10,M1=10,M2=10,M3=10,M4=10,M5=10,M6=10,M7=10,M8=10,M9=10,M10=10,M11=10,M12=10,M13=10,M14=10,M15=10,M16=10,M17=10}
+hold = {fetch=3,R0=3,R1=3,R2=3,R3=3,R4=3,R5=3,R6=3,R7=3,R8=3,R9=3,store=3,W0=3,W1=3,W2=3,W3=3,W4=3,W5=3,W6=3,W7=3,W8=3,D0=3,D1=3,D2=3,D3=3,D4=3,D5=3,D6=3,D7=3,D8=3,D9=3,D10=3,D11=3,D12=3,D13=3,D14=3,D15=3,D16=3,D17=3,M0=3,M1=3,M2=3,M3=3,M4=3,M5=3,M6=3,M7=3,M8=3,M9=3,M10=3,M11=3,M12=3,M13=3,M14=3,M15=3,M16=3,M17=3}

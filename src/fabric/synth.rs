@@ -169,7 +169,7 @@ fn lower(
     plan: &products::Plan,
 ) -> Result<Vec<(String, Circuit)>, String> {
     if device.schema == 2 && !design.memories.is_empty() {
-        return memory::covers(design, &modes, |banks| {
+        return memory::covers(design, bindings, &modes, |banks| {
             lower_plan(design, device, modes.clone(), bindings, plan, banks)
         });
     }
@@ -182,7 +182,7 @@ fn lower_plan<'d>(
     mut modes: HashMap<&'d str, usize>,
     bindings: &HashMap<&str, usize>,
     plan: &products::Plan,
-    memories: &[super::description::memory::Shape],
+    memories: &[memory::Plan],
 ) -> Result<Vec<(String, Circuit)>, String> {
     let mut logic = if device.schema == 2 {
         Network::gates()

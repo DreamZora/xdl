@@ -20,6 +20,7 @@ pub(in crate::fabric) enum PortMode {
 pub(in crate::fabric) struct Shape {
     pub mode: PortMode,
     pub width: usize,
+    pub read_width: usize,
     pub write_high: bool,
     pub mask_high: Option<bool>,
 }
@@ -33,12 +34,16 @@ impl Shape {
             PortMode::SharedHold => "hold",
         };
         let polarity = |high| if high { "high" } else { "low" };
-        format!(
+        let mut kind = format!(
             "ram_{mode}_{depth}x{}:we-{}:mask-{}",
             self.width,
             polarity(self.write_high),
             self.mask_high.map_or("none", polarity)
-        )
+        );
+        if self.read_width != self.width {
+            kind.push_str(&format!(":read-{}", self.read_width));
+        }
+        kind
     }
 }
 
@@ -47,6 +52,8 @@ impl Shape {
 pub(super) struct Memory {
     depth: usize,
     width: usize,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    read_width: Option<usize>,
     behavior: PortMode,
     ports: Ports,
     write_enable: String,
@@ -163,7 +170,20 @@ impl Memory {
             .checked_mul(self.depth)
             .ok_or("memory size overflow")?;
         budget.charge(count)?;
-        let address_bits = (self.depth - 1).max(1).ilog2() as usize + 1;
+        let read_width = self.read_width.unwrap_or(self.width);
+        if read_width == 0
+            || !self.width.is_multiple_of(read_width)
+            || !(self.width / read_width).is_power_of_two()
+        {
+            return Err(
+                "memory width must be a power-of-two multiple of positive read_width".into(),
+            );
+        }
+        if read_width != self.width && self.behavior != PortMode::ReadOld {
+            return Err("narrow read_width requires split read_old ports".into());
+        }
+        let address_bits = |rows: usize| (rows - 1).max(1).ilog2() as usize + 1;
+        let write_bits = address_bits(self.depth);
         match (&self.ports, self.behavior) {
             (
                 Ports::Shared {
@@ -175,7 +195,7 @@ impl Memory {
             ) => {
                 ports.insert("CLK".into(), clock.clone());
                 ports.insert("EN".into(), enable.clone());
-                bus(ports, "A", address, address_bits)?;
+                bus(ports, "A", address, write_bits)?;
             }
             (
                 Ports::Split {
@@ -190,8 +210,8 @@ impl Memory {
                 ports.insert("RCLK".into(), read_clock.clone());
                 ports.insert("WCLK".into(), write_clock.clone());
                 ports.insert("RE".into(), read_enable.clone());
-                bus(ports, "R", read_address, address_bits)?;
-                bus(ports, "W", write_address, address_bits)?;
+                bus(ports, "R", read_address, address_bits(count / read_width))?;
+                bus(ports, "W", write_address, write_bits)?;
             }
             _ => {
                 return Err(
@@ -202,7 +222,7 @@ impl Memory {
         }
         ports.insert("WE".into(), self.write_enable.clone());
         bus(ports, "D", &self.data, self.width)?;
-        bus(ports, "Q", &self.output, self.width)?;
+        bus(ports, "Q", &self.output, read_width)?;
         if let Some(mask) = &self.mask {
             bus(
                 ports,
@@ -214,6 +234,7 @@ impl Memory {
         let shape = Shape {
             mode: self.behavior,
             width: self.width,
+            read_width,
             write_high: self.write_active_high,
             mask_high: self.mask.as_ref().map(|m| m.active_high),
         };
