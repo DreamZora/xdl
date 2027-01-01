@@ -8,7 +8,7 @@ on:
         description: 'Select the full CI or a manual acceptance group'
         type: choice
         default: standard
-        options: [standard, kits, delivery, targets, systems, measure, '183']
+        options: [standard, kits, delivery, targets, systems, measure, '183', replay-edits]
       target_scope:
         description: 'Boardless checks when validation is targets'
         type: choice
@@ -174,14 +174,14 @@ jobs:
           if-no-files-found: error
 
   kits:
-    if: github.event_name == 'workflow_dispatch' && (inputs.validation == 'kits' || inputs.validation == 'delivery')
+    if: github.event_name == 'workflow_dispatch' && (inputs.validation == 'kits' || inputs.validation == 'delivery' || inputs.validation == 'replay-edits')
     name: Isolated ${{ matrix.flavor }} kit
     runs-on: ubuntu-26.04
     timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
-        flavor: [default, static-orc]
+        flavor: ${{ fromJSON(inputs.validation == 'replay-edits' && '["static-orc"]' || '["default","static-orc"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -189,6 +189,11 @@ jobs:
           persist-credentials: false
       - name: Build and exercise the extracted program outside the repository
         run: bash .github/tests/accept-kit.sh "${{ matrix.flavor }}"
+      - name: Verify each archived attempt with the extracted static ORC program
+        if: inputs.validation == 'replay-edits'
+        run: |
+          python3 -B -m experiments.stage183ai.replay "$RUNNER_TEMP/static-orc/kit/xumi" \
+            "$RUNNER_TEMP/evidence/archived-edits.json" --archive experiments/stage183ai/evidence/53146810761
       - name: Compare project checks, waveform-independent pin expectations and hardware
         if: inputs.validation == 'delivery'
         env:
@@ -286,7 +291,6 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ai183-compiler
-          retention-days: 7
           run-id: ${{ steps.auth.outputs.prepare }}
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/candidate
