@@ -194,6 +194,33 @@ jobs:
         run: |
           python3 -B -m experiments.stage183ai.replay "$RUNNER_TEMP/static-orc/kit/xumi" \
             "$RUNNER_TEMP/evidence/archived-edits.json" --archive experiments/stage183ai/evidence/53146810761
+      - name: Diagnose saved submissions without a transport verdict, never change the timed result
+        if: inputs.validation == 'replay-edits'
+        run: |
+          python3 -B - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          from time import monotonic_ns
+          from experiments.evidence_output import save_report
+          from experiments.stage183ai import assessment, host, runner
+
+          root = Path("experiments/stage183ai/evidence/53146810761")
+          temp = Path(os.environ["RUNNER_TEMP"])
+          exe = temp / "static-orc/kit/xumi"
+          tasks = runner.tasks()
+          results = {}
+          for raw in (root / "attempts.jsonl").read_text().splitlines():
+              record = json.loads(raw)
+              for event in record["events"]:
+                  if event["action"] != "submit" or event["result"] is not None:
+                      continue
+                  key = f"{record['id']}/{event['number']}"
+                  task = tasks[record["task"]]
+                  files = host.read_draft(root / key, task.start)
+                  results[key] = assessment.assess(exe, task, files, monotonic_ns(), orc=True)
+          report = dict(revision=os.environ["GITHUB_SHA"], scored=False, diagnostic=results)
+          save_report(temp / "evidence/unscored.json", json.dumps(report) + "\n")
+          PYTHON
       - name: Compare project checks, waveform-independent pin expectations and hardware
         if: inputs.validation == 'delivery'
         env:
