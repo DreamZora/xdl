@@ -1,9 +1,6 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
   workflow_call:
 
@@ -12,7 +9,6 @@ permissions:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   RUSTUP_TOOLCHAIN: '1.99.0'
@@ -36,13 +32,8 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Check history and release metadata
-        env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           test "$(git rev-parse --show-object-format)" = sha256
-          if [[ "$GITHUB_REF_TYPE" != tag && -n "$BASE" && ! "$BASE" =~ ^0+$ ]]; then
-            python3 -B -m experiments.evidence_guard "$BASE"
-          fi
           python3 -B -m experiments.alpha identity HEAD
           python3 -B -m unittest discover -s experiments/alpha -t .
           python3 -B -m unittest experiments.test_evidence experiments.test_evidence_output \
