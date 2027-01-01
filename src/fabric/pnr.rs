@@ -1,11 +1,13 @@
 //! Placement followed by negotiated-congestion routing on a data-only graph.
 //! Site pins and site settings are hard requirements. Other nets' routes may
 //! compete during search, but no contested conductor or setting can be emitted.
+mod branch;
 mod index;
 mod place;
 mod search;
 
 use super::{site_writes, Circuit, Device, Edge, Graph, Layout, Net, PinMap, Wire, Write};
+pub use branch::{BranchRouter, RouteStats};
 pub use index::Incoming;
 use search::Search;
 use std::cell::OnceCell;
