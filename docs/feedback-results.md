@@ -10,7 +10,7 @@ F01～F65 的主复核点按[反馈分工](language-feedback.md#第-93-至-103-�
 | --- | --- | --- |
 | F96 | 通过[具名声明](stage-184-device.md)换引脚、表序、模式与时序角色；用 [`device inspect`](stage-196-inspect.md) 从配置位反查来源 | [两套解包程序](../experiments/through197/kits/README.md)均可交接编制包。改非对称表的地址序使镜像由 `4e` 变为 `2e`。[闸口工程](stage-196-fresh.md)两套程序各通过 316 项独立接入；[Artix-7 双向跨区回读](stage-194-xc7-link.md)检出全部 270 处单比特故障，仍为局部验证 |
 | F97 | [九档](stage-185-project.md)实际改变映射、布局和接脚 | [59 项](stage-185-hardware.md)中 44 项获选、14 项按预期拒绝、1 项保留估计。按到达时间[重排表脚](stage-195-pins.md)后，单角模型的闸机和告警基础配置在 `timing-3` 分别增加 1.6、2.2 ns 建立裕量，未增表。[独立工程](stage-196-policy.md)的 25 个合法解中分别选出 9 种硬件。两族旧包缺完整场景，显式选档拒绝 |
-| F98 | 复用入边索引，按需查站点，用[距离桶](stage-192-queue.md)保持原出队次序 | [四款单 LUT](stage-186-bench.md)合并复测整程节省 16.18%～30.41%，UP5K 旧窗 P95 尖峰未再现；HX8K 复杂原稿单组慢 21.47%。[相对模板](stage-186-index.md)未采纳。[单测映射](stage-192-synthesis.md)与整程分列；队列改动让 HX8K 计数、GateMate RAM 的默认整程分别节省 8.82%～9.05%、24.54%～24.55% |
+| F98 | 复用入边索引，按需查站点，用[距离桶](stage-192-queue.md)保持原出队次序 | [四款单 LUT](stage-186-bench.md)合并复测整程节省 16.18%～30.41%，UP5K 旧窗 P95 尖峰未再现；HX8K 原稿单组慢 21.47%，后续两窗分别快 17.04%、17.37%。[相对模板](stage-186-index.md)未采纳。[单测映射](stage-192-synthesis.md)与整程分列；队列改动让 HX8K 计数、GateMate RAM 的默认整程分别节省 8.82%～9.05%、24.54%～24.55% |
 | F99 | [异构逻辑割、表树与固定门](stage-187-logic.md)支持不同尺寸和[共享真值位](stage-187-fracture.md) | 三个种子均从镜像恢复 [HX8K 9→7](stage-187-ice.md) 和 [GateMate 5→3](stage-187-gm.md) 个位置。[树形与寄存联合](stage-197-trees.md)在计数器上 29→14。工作量不同，不互比数量；时序仍未签核 |
 | F100 | [放置和布线](stage-188.md)共用占用与配置检查；大图同线换位无需另跑布线 | [48 组小图](../tests/fabric_joint.rs)对比完整合法集合。[双 M 存储与写控制](stage-188-eg4.md)迫使六输入函数换到剩下的 L。封出口后九档均须拒绝，小图不计作 EG4 迁移 |
 | F101 | [多角时序](stage-189.md)按支路、沿和条件弧检查 | 数字例检出 −12 ps 半周期违例。[GateMate 已知部分](stage-189-coverage.md)的 180 项与 OpenSTA 最大差 0.01467 ps；IOES、RAM 时钟抽头等未覆盖，不签核 |
