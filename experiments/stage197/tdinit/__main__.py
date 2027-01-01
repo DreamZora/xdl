@@ -16,7 +16,17 @@ CASES = ("sparse", "dense", "zero", "none", "missing", "restore")
 def inputs(out, case):
     init = "NONE" if case == "none" else "words.mif"
     save_report(out / "sample.v", f'`define INIT_SOURCE "{init}"\n' + (HERE / "sample.v").read_text())
-    save_report(out / "top.adc", "set_pin_assignment {clk} {LOCATION=P34; IOSTANDARD=LVCMOS33;}\n")
+    # Package-only test: these are not board connections.
+    pins = {"clk": 34, "enable": 16, "write": 17}
+    for bus, pads in (
+        ("addr", [2, 3, 4, 5, 10, 11, 12, 13, 14]),
+        ("data", [18, 19, 23, 27, 28, 29, 30, 31, 32, 33, 35, 37, 38, 39, 40, 41, 42, 45]),
+        ("value", [47, 48, 49, 50, 51, 52, 54, 55, 57, 59, 60, 61, 62, 63, 64, 66, 75, 77]),
+    ):
+        pins.update({f"{bus}[{i}]": pad for i, pad in enumerate(pads)})
+    adc = "".join(f"set_pin_assignment {{{port}}} {{LOCATION=P{n}; IOSTANDARD=LVCMOS33;}}\n"
+                  for port, n in pins.items())
+    save_report(out / "top.adc", adc)
     save_report(out / "top.sdc", "create_clock -name clk -period 41.666666 [get_ports {clk}]\n")
     shutil.copyfile(HERE / "flow.tcl", out / "flow.tcl")
     names = ["sample.v", "top.adc", "top.sdc", "flow.tcl"]

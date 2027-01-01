@@ -28,3 +28,7 @@
 `bb9d9bb9` 的 `sparse` 在 `optimize_gate` 退出 1。原 dat 文件每行是五位十六进制数字，没有进制声明；TD 报 `SYN-2543` 按 BIN 读取，`SYN-8418` 指向行 510 的 `00200`。按 TN308 §4.1.1 换成指定 DEPTH、WIDTH、地址和数据进制均为 HEX 的 mif，所有值和向量不改。稠密图案仍以 73 为起点，先算 `s = (1664525 × s + 1013904223) mod 2³²`，再取高 18 位，重复 512 次。
 
 [开源映射器](https://github.com/YosysHQ/yosys/blob/890d930490ade901aa9cd5f9406ac8a476d7964f/techlibs/anlogic/brams_map.v#L156-L218)把每 9 位的低 8 位放入 INIT、高位放入 INITP。额外验证第二个候选：一个字由两个高位在前的 9 位组构成，低组先传，高组后传。按此假设，组号 `q = 2×地址 + 位号/9 向下取整`，组内位 `r = 位号 mod 9`，载荷位置为 `9q + 8 − r`（首字节最高位为 0）。它来自 9 位物理分组假设，**不是**引用 PLL 的公式证明 RAM。另按 INIT、INITP 的公开关系独立重建网表声明后与输入逐字比对；未报告的字段不猜默认值。
+
+## 引脚检查
+
+`fed49e08` 的 `sparse` 在综合和布线后均报告单块 9 Kbit，`bitgen` 因缺少 47 个 I/O 的位置约束以 `BIT-8123` 拒绝。自动分配还把 addr[4] 接到 P8，并为多组引脚选了 LVCMOS25。根据 [DS301 v2.7.8 印刷页 12–14](https://anlogic.oss-cn-shanghai.aliyuncs.com/web_doc/工具与资料下载/技术文档/EG4/数据手册/DS301_EG4S20_Datasheet.pdf#page=16)，改为**仅用于离线器件对照**的完整引脚表，全为 LVCMOS33，避开 DONE、JTAG、配置和模式管脚。六个样本保持此表不变。该表不对应实际板级连接，不能下载到 YADAN。
