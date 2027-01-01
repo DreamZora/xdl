@@ -23,7 +23,7 @@
 
 ## 在 Actions 复跑
 
-仓库根使用完整历史、Rust 1.99.0、Python 3.11+、bubblewrap、ldd 以及至少两个可用逻辑核。先按[器件任务](../../../.github/targets/README.md)准备本族数据，`FAMILY` 为 `ice40` 或 `gatemate`，`DATA_ROOT` 指向含 `SOURCES` 和器件目录的根。构建和输出目录不能已存在，父目录须存在。
+仓库根使用完整历史、Rust 1.99.0、Python 3.11+、bubblewrap、GNU time、ldd 以及至少两个可用逻辑核。先按[器件任务](../../../.github/targets/README.md)准备本族数据，`FAMILY` 为 `ice40` 或 `gatemate`，`DATA_ROOT` 指向含 `SOURCES` 和器件目录的根。构建和输出目录不能已存在，父目录须存在。
 
 ```sh
 cargo test --locked --lib fabric::pnr::place
@@ -36,5 +36,5 @@ python3 -B -m experiments.stage192.placement --build "$RUNNER_TEMP/pir192-place"
 [构建脚本](build.sh)用同一份[分段探针](../../stage186/benchmark/fabric_measure.rs)编译两版独立程序，均使用共享入边索引。最后一条命令在两个窗口结束后，自动用测试构建运行 [`delivered_placement_work`](../../../src/fabric/pnr/place/tests.rs)，不把核对全扫的开销混入计时。
 
 - `environment.json` 的 `source` 是公共源码修订，`placer` 是放置器来源修订。`inputs` 是电路和约束；`products/<seed>` 保留每个种子的首份交付，其他 17 份逐一核对。
-- `rows.jsonl` 按执行顺序写入 54 条样本及首错（若有）。`indexed_route_ns` 从已建入边索引计到返回布局和路径；`pnr_ns` 另计索引构造。`wall_ns`、`cpu_ns`、`peak_kib` 只量隔离 CLI，从提交输入到退出，含交付落盘。
+- `rows.jsonl` 按执行顺序写入 54 条样本及首错（若有）。`indexed_route_ns` 从已建入边索引计到返回布局和路径；`pnr_ns` 另计索引构造。`wall_ns`、`cpu_ns`、`peak_kib` 只量隔离命令。墙钟从外层提交输入到退出，含沙箱和交付落盘；CPU 与峰值由沙箱内 GNU time 直接测 xumi 子进程，不取 bubblewrap 监控进程的资源值。
 - `summary.json` 的 `work` 分种子列出放置尝试次数、含重试的单元数、原扫描与实际评估数（`full`、`evaluated`）及兼容性检查数（`full_checks`、`checks`）。`windows` 的 `change` 为相对变化，负值表示减少；`search_improved` 只判搜索，`investigate` 标明跨窗超线的整程或峰值。

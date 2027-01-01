@@ -9,9 +9,8 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from experiments.evidence_output import new_report
-from experiments.stage133bind.sandbox import libs
 from experiments.stage186.benchmark import cases
-from experiments.stage186.benchmark.__main__ import run_cli, save, version
+from experiments.stage186.benchmark.__main__ import measurement_prefix, run_cli, save, version
 from experiments.stage186.benchmark.cases import SEEDS, require
 from experiments.stage186.benchmark.summary import METRICS, ROUNDS, paired
 
@@ -32,15 +31,14 @@ def prepare(args, work, windows):
         probe = shutil.copy(release / "examples/fabric_measure", work / f"{arm}-probe")
         versions[arm] = dict(source=source, placer=placer, version=version(exe, "--version"),
                              executable_bytes=exe.stat().st_size, probe_bytes=probe.stat().st_size)
-        prefix = ["bwrap", "--die-with-parent", "--unshare-all", "--clearenv", "--tmpfs", "/tmp",
-                  "--ro-bind", exe, "/xumi", *libs([exe])]
-        programs[arm] = prefix, probe
+        programs[arm] = measurement_prefix(exe), probe
     cpu = next(line.split(":", 1)[1].strip() for line in Path("/proc/cpuinfo").read_text().splitlines()
                if line.startswith("model name"))
     save(args.out / "environment.json",
          dict(programs=versions, family=args.family, cpu=cpu, windows=windows,
               uname=list(platform.uname()), python=platform.python_version(),
               rustc=version("rustc", "-Vv"), cargo=version("cargo", "-V"),
+              time=version("/usr/bin/time", "--version").splitlines()[0],
               bwrap=version("bwrap", "--version"), data_sources=(args.data_root / "SOURCES").read_text(),
               rounds=ROUNDS, seeds=SEEDS, resident="not_run", board="not_run"))
     return programs
@@ -51,11 +49,7 @@ def measure(program, data, out, row):
     source = out / "inputs"
     result = out / "products" / str(row["seed"])
     with TemporaryDirectory() as tmp:
-        command = [*prefix, "--ro-bind", source, "/input", "--chdir", "/input",
-                   "--ro-bind", data, "/data", "--bind", tmp, "/out", "/xumi",
-                   "implement", *row["design"], "--device-data", "/data", "--pins", "pins.json",
-                   "--seed", str(row["seed"]), "--out", "/out/design"]
-        receipt = run_cli(command, row)
+        receipt = run_cli(prefix, source, data, Path(tmp), row)
         chip = Path(tmp) / "design"
         report = cases.inspect(chip, receipt, source, row["workload"], row["seed"])
         for key in ("revision", "resources", "switches", "image_bytes"):
