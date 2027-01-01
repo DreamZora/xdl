@@ -444,3 +444,39 @@ fn asynchronous_release_is_not_a_data_setup_arc() {
     design.bindings["clock_plan"] = Value::Null;
     assert!(row(&design.report(), "slow", "end", "recovery")["slack_ps"].is_null());
 }
+
+#[test]
+fn packed_table_inputs_and_tree_leaves_retain_their_own_arcs() {
+    let mut design = Fixture::sequential();
+    for (id, kind) in [(3, "table_tree:2,2"), (4, "registered_table")] {
+        design.device.sites[id].kind = kind.into();
+        design.circuit.cells[id].kind = kind.into();
+    }
+    let register = &mut design.circuit.cells[4];
+    register.inputs.remove("D");
+    register.inputs.insert("I0".into(), 2);
+    register.inputs.insert("I1".into(), 1);
+    let site = &mut design.device.sites[4];
+    site.pins.remove("D");
+    site.pins.insert("I0".into(), 5);
+    site.pins.insert("I1".into(), 8);
+    design.route(1, 2, 8, "direct", [3, 6]);
+    design.device.timing.cells = serde_json::from_value(json!({
+        "dff":{"tcq":{"Q":25}},
+        "table_tree:2,2":{"comb":{"I0":{"O":50}}},
+        "registered_table":{"setup":{"I0":12,"I1":30}}
+    }))
+    .unwrap();
+    design.bindings = Value::Null;
+    let report = design.report();
+    let paths = report["paths"].as_array().unwrap();
+    let arrival = |pin: &str| {
+        paths
+            .iter()
+            .find(|p| p["to"] == 4 && p["to_pin"] == pin)
+            .unwrap()
+    };
+    assert_eq!(arrival("I0")["delay_ps"], 112);
+    assert_eq!(arrival("I1")["delay_ps"], 61);
+    assert_eq!(report["hold"], "not_run");
+}

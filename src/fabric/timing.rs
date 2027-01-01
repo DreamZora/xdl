@@ -65,11 +65,11 @@ fn clock_pin(cell: &Cell, pin: &str) -> Option<&'static str> {
 }
 
 fn register(kind: &str) -> bool {
-    kind == "dff" || kind.starts_with("adff_")
+    matches!(kind, "dff" | "registered_table") || kind.starts_with("adff_")
 }
 
 fn logic(kind: &str) -> bool {
-    kind == "lut" || kind.starts_with("truth:")
+    kind == "lut" || kind.starts_with("truth:") || kind.starts_with("table_tree:")
 }
 
 fn is_clock(pin: &str) -> bool {

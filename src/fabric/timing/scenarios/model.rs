@@ -133,7 +133,17 @@ impl Delays {
             propagation(&format!("{at}.{pin}"), *delay)?;
         }
         for pin in self.setup.keys().chain(self.hold.keys()) {
-            port(pin, "D")?;
+            if mode.kind == "registered_table" {
+                if !mode
+                    .ports
+                    .iter()
+                    .any(|(input, physical)| input.starts_with('I') && physical == pin)
+                {
+                    return Err(format!("{at}: invalid registered input timing pin {pin}"));
+                }
+            } else {
+                port(pin, "D")?;
+            }
         }
         for pin in self.recovery.keys().chain(self.removal.keys()) {
             port(pin, "ARST")?;
