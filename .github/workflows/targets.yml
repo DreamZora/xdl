@@ -6,7 +6,7 @@ on:
       scope:
         type: choice
         description: Select target checks
-        options: [all, tools, probe, data, native, '175', '179', '181', '183', reference, '186', '187', '192']
+        options: [all, tools, probe, data, native, '175', '179', '181', '183', reference, '186', '187', '192', router, '195']
         default: all
   workflow_call:
     inputs:
@@ -34,6 +34,7 @@ jobs:
       RUSTUP_TOOLCHAIN: '1.99.0'
       FAMILY: ${{ matrix.family }}
       SCOPE: ${{ inputs.scope }}
+      NATIVE_TOOLS: ${{ contains(fromJSON('["native","187","router","195"]'), inputs.scope) }}
       XUMI: ${{ github.workspace }}/target/release/xumi
       XUMI_ICE_ROOT: /usr
     steps:
@@ -43,7 +44,7 @@ jobs:
           fetch-depth: 0
       - name: Record candidate and target scope
         run: |
-          case "$SCOPE" in all|tools|probe|data|native|175|179|181|183|reference|186|187|192) ;; *) exit 2 ;; esac
+          case "$SCOPE" in all|tools|probe|data|native|175|179|181|183|reference|186|187|192|router|195) ;; *) exit 2 ;; esac
           mkdir "$RUNNER_TEMP/evidence"
           git rev-parse HEAD > "$RUNNER_TEMP/evidence/revision"
           echo "DATA_ROOT=$RUNNER_TEMP/device-data" >> "$GITHUB_ENV"
@@ -52,7 +53,7 @@ jobs:
           echo "$RUNNER_TEMP/eda-$FAMILY/bin" >> "$GITHUB_PATH"
       - name: Stage fixed database inputs
         id: sources
-        if: inputs.scope == 'data' || inputs.scope == '186' || inputs.scope == '192' || inputs.scope == '187' || inputs.scope == 'native' || inputs.scope == '183'
+        if: inputs.scope == 'data' || inputs.scope == '186' || inputs.scope == '192' || env.NATIVE_TOOLS == 'true' || inputs.scope == '183'
         run: bash .github/targets/data.sh prepare
       - name: Restore data only for the exact converter and database versions
         if: steps.sources.outcome == 'success'
@@ -85,7 +86,7 @@ jobs:
           if-no-files-found: error
           compression-level: 3
       - name: Measure the producer inside the isolated environment
-        if: inputs.scope == '186' || inputs.scope == '192'
+        if: inputs.scope == '186' || inputs.scope == '192' || inputs.scope == 'router'
         run: sudo apt-get install -y --no-install-recommends time
       - name: Compare native fixed costs and switch table layouts
         if: inputs.scope == '186'
@@ -108,10 +109,10 @@ jobs:
       - name: Install independent hardware tools and model data
         if: inputs.scope != 'data' && inputs.scope != '186' && inputs.scope != '192'
         env:
-          SCOPE: ${{ inputs.scope == '187' && 'native' || inputs.scope }}
+          SCOPE: ${{ env.NATIVE_TOOLS == 'true' && 'native' || inputs.scope }}
         run: bash .github/targets/install.sh "$FAMILY"
       - name: Restore the selected third-party tools
-        if: inputs.scope != 'data' && inputs.scope != '186' && inputs.scope != '192' && inputs.scope != 'native' && inputs.scope != '187'
+        if: inputs.scope != 'data' && inputs.scope != '186' && inputs.scope != '192' && env.NATIVE_TOOLS != 'true'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: tools
         with:
@@ -138,15 +139,15 @@ jobs:
           path: ${{ runner.temp }}/eda-${{ matrix.family }}
           key: ${{ steps.tools.outputs.cache-primary-key }}
       - name: Prepare independent GateMate decoder and reference model
-        if: matrix.family == 'gatemate' && (inputs.scope == 'native' || inputs.scope == '187' || inputs.scope == '183')
+        if: matrix.family == 'gatemate' && (env.NATIVE_TOOLS == 'true' || inputs.scope == '183')
         env:
-          SCOPE: ${{ inputs.scope == '187' && 'native' || inputs.scope }}
+          SCOPE: ${{ env.NATIVE_TOOLS == 'true' && 'native' || inputs.scope }}
         run: bash .github/targets/data.sh reference
       - name: Record reference and board boundaries
         run: |
           jq -n --arg family "$FAMILY" --arg scope "$SCOPE" --arg source "$GITHUB_SHA" \
             '{family:$family,scope:$scope,revision:$source,reference_flow:"external_only",
-              verification:(if $scope == "data" then "device_data" elif ($scope == "186" or $scope == "192") then "native_measurement" elif ($scope == "native" or $scope == "187") then "native_readback"
+              verification:(if $scope == "data" then "device_data" elif ($scope == "186" or $scope == "192") then "native_measurement" elif ($scope == "native" or $scope == "187" or $scope == "router" or $scope == "195") then "native_readback"
                             elif $scope == "183" then "independent_system" else "external_only" end),
               board:{programming:"not_run",power_on:"not_run",electrical:"not_run"}}' \
             > "$RUNNER_TEMP/evidence/scope.json"
@@ -186,6 +187,16 @@ jobs:
         run: |
           bash experiments/stage187/gm/package.sh "$DATA_ROOT"
           python3 -B -m experiments.stage187.gm.check "$XUMI" "$DATA_ROOT" "$RUNNER_TEMP/evidence/stage187"
+      - name: Measure both solvers and decode every seed independently
+        if: inputs.scope == 'router'
+        run: |
+          python3 -B -m experiments.stage192.router --xumi "$XUMI" --family "$FAMILY" \
+            --data-root "$DATA_ROOT" --out "$RUNNER_TEMP/evidence/router"
+          python3 -B -m experiments.stage192.router.replay --family "$FAMILY" \
+            --data-root "$DATA_ROOT" --run "$RUNNER_TEMP/evidence/router" --out "$RUNNER_TEMP/evidence/router-replay"
+      - name: Replay full systems on original device data
+        if: inputs.scope == '195'
+        run: python3 -B -m experiments.stage195.systems "$XUMI" "$FAMILY" "$RUNNER_TEMP/evidence/systems195"
       - name: Produce native images in isolation and verify by independent decoding
         if: inputs.scope == 'native'
         run: bash .github/targets/native.sh

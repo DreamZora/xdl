@@ -8,12 +8,12 @@ on:
         description: 'Select the full CI or a manual acceptance group'
         type: choice
         default: standard
-        options: [standard, kits, delivery, targets, systems, measure, '183', replay-edits, pir, devices]
+        options: [standard, kits, delivery, targets, systems, measure, '183', replay-edits, pir, devices, physical-kits]
       target_scope:
         description: 'Boardless checks when validation is targets'
         type: choice
         default: tools
-        options: [tools, probe, data, native, '175', '179', '181', '183', all, reference, '186', '187', '192']
+        options: [tools, probe, data, native, '175', '179', '181', '183', all, reference, '186', '187', '192', router, '195']
       ai_action:
         description: 'Frozen paired editing: prepare or grade'
         required: false
@@ -141,6 +141,17 @@ jobs:
           target/release/xumi device check "$RUNNER_TEMP/xc7pack"
           python3 -B -m experiments.stage194.targets.xc7_window \
             --compiled "$RUNNER_TEMP/xc7pack/device.pir.json" --report "$RUNNER_TEMP/hardware/xc7-window.json"
+      - name: Check the two-stage Cyclone V sector clock selectors
+        run: |
+          d=experiments/stage194/targets/cv-window
+          target/release/xumi device check "$d"
+          target/release/xumi device compile "$d" --out "$RUNNER_TEMP/cvpack"
+          target/release/xumi device check "$RUNNER_TEMP/cvpack"
+          python3 -B -m experiments.stage194.targets.cv_window \
+            --compiled "$RUNNER_TEMP/cvpack/device.pir.json" --report "$RUNNER_TEMP/hardware/cv-window.json"
+      - name: Exercise the system matrix on the fixed pressure model
+        run: |
+          python3 -B -m experiments.stage195.systems target/release/xumi model "$RUNNER_TEMP/hardware/systems195"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
@@ -346,7 +357,7 @@ jobs:
       scope: ${{ inputs.target_scope }}
 
   systems:
-    if: github.event_name == 'workflow_dispatch' && (inputs.validation == 'systems' || inputs.validation == '183')
+    if: github.event_name == 'workflow_dispatch' && (inputs.validation == 'systems' || inputs.validation == '183' || inputs.validation == 'physical-kits')
     uses: ./.github/workflows/systems.yml
     with:
       scope: ${{ inputs.validation }}
