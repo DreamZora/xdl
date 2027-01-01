@@ -1,0 +1,33 @@
+# 新器件的公开输入：先查能否把每一位追到实际硬件
+
+2027-01-01 · [迁移合同](roadmap.md#从算法改进到厂家对照) · [公开判据](../experiments/stage194/targets/plan.md) · [Actions 复跑](../experiments/stage194/targets/README.md)
+
+**三个目标均未完成迁移。** 按原顺序在 [EG4S20NG88](studies/fabric-eg4-yadan.md) 之后，先用 Artix-7 检查“共用网格但可售资源不同”，再用 Cyclone V 检查“同一个时钟字段换修订后落到不同位”。Titanium 已可确定真实料号和部分约束，仍缺可用于生产与独立读回的逐项配置资料。以下为锁定上游的资料核对，运行结果由复跑命令另存。
+
+## Artix-7 xc7a35tcpg236-1
+
+**有完整型号，不可直接启用整个网格。** [X-Ray 料号表](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/parts.yaml)指定 CPG236、速度级 −1，[网格映射](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/devices.yaml)却把 35T 和 50T 指向同一份 `xc7a50t`。按 [DS180 表 4](https://docs.amd.com/api/khub/documents/2LByHkO~nSZXcei2D55fTg/content#page=3)，两者分别有 5,200 和 8,150 个 slice。报告的 `grid_slices` 只数网格声明。即使总量设对了，也仍需说明可售变体可用哪些位置、哪些专线能穿过。不能只换布局种子或修改总量。
+
+- **配置。** [35T 列表与引脚](https://github.com/f4pga/prjxray-db/tree/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1)给出 IDCODE 56807571、分区列长和引出的站点。[ALUT 位表](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_clbll_l.db#L13-L76)中 `INIT[8]`、`INIT[9]` 的帧顺序为 35、34，不能顺序复制。对 `CLBLL_L_X2Y25`，101 字帧中必须从字 51 开始。反例仅删第 63 项，仍要在制包前拒绝；单站别名减出负字索引也须先报错，不能写到别处。
+- **连接和时序。** [LIOI3 的四条有向边](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_LIOI3.json#L1-L182)的正向 delay 均为 null。[固定边表](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_lioi3.db)仅列 RC2/3，RC0/1 也不见于[配置表](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_lioi3.db)。[补齐提议](https://github.com/f4pga/prjxray-db/pull/16)不能作锁定版已经具备的证据。先查传输开关的模型和适用条件，不能把空延迟直接填为 0。
+- **仍需补齐。** 核实 35T 的位置差异、用到的全部直连、−1 角和时钟/进位/IO 的模式与控制关系。以 [bitread → bit2fasm](https://github.com/f4pga/prjxray/blob/c9f02d8576042325425824647ab5555b1bc77833/utils/bit2fasm.py)作外部读回候选，另核对列边界、行填充、ECC、组级 I/O 补写、默认导通和实际逐拍行为。仅得到一份 FASM 不能证明恢复成功；不得用 ROI harness 提供外围。
+
+## Cyclone V SE 5CSEBA6U23I7（仅 FPGA）
+
+**封装为 U672。** [PT-5CSEBA6 v1.5 第 6 页](https://docs.altera.com/api/khub/documents/TtkskHU7pd5qqLe6zRuaKQ/content#page=6)才是 U23；第 1 页的 U484 属 U19。同一个 V11 在 U23 属 3B，在 U19 属 4A。[Mistral 料号](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/data/models.txt)将目标绑定到 `se120b / sx120f / I7`，同封装的 5CSEBA4U23I7 却是 `se50b / sx50f`。HPS 引脚不作通用 FPGA IO，启动和系统桥另验。
+
+- **同名不同位。** [主线修订](https://github.com/Ravenslofty/mistral/commit/665cb3c249458018d34f9edac6fdccd43fe797c4)交换了 LAB 与 MLAB 三路选源和反相位置。旧表中 LAB 的 CLK0 选源位 (10,44) 在新版是反相位；按相同字段名复用会改变时钟行为。用父修订作反例。[#24](https://github.com/Ravenslofty/mistral/pull/24) 未合入，不能据此假定同一问题单中的 DSP 上半部端口也已修好。
+- **可追踪到开关，尚不能签核时序。** 从 [sx120f 路由表](https://github.com/Ravenslofty/mistral/tree/665cb3c249458018d34f9edac6fdccd43fe797c4/data)的 SCLK.015.000.0000 追到[模式 6 表](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cv-rpats.cc)，五个位中只有三个选择码有实际源。驱动表按 7 级列出六组温度样本，不能代替触发器建立/保持、PLL、线路负载及合法角组合。[封装表](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-pkg.txt#L742)中 V11 没有 AH17 所带的 `d` 字段；报告保留原值和缺失，不猜时间单位。
+- **仍需补齐。** 裸片的列类型、有效行区间、PRAM 分段与例外区在[裸片常量](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cvd-sx120f.cc)，没有一张文本表可直接当成完整包。须独立核实 LAB/MLAB 可达模式、DSP 两层端口、时钟合法组合与片上存储语义。[RBF 读写](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cv-files.cc#L47-L118)可作外部参考；加载路径解压和重排位，不等于复核输入长度、帧校验、未识别位或恢复电路行为。
+
+## Titanium Ti60F225C4
+
+[Efinix 型号表](https://www.efinixinc.com/shop/ti60.php)和[套件手册 v2.0](https://www.efinixinc.com/docs/ti60f225-devkit-ug-v2.0.pdf#page=17)支持选择 FBGA225、商规速度级 4。锁定的 [LiteX-Boards 平台](https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/efinix_ti60_f225_dev_kit.py)却声明 C3。其 B7/A7 是检查[差分时钟漏接](https://github.com/litex-hub/litex-boards/pull/932)的板级样本，不能替换目标料号、给 C4 提供时序或导入为器件默认接线。
+
+[Ti60 v3.7 第 5–7 页](https://www.efinixinc.com/docs/titanium60-ds-v3.7.pdf#page=5)说明 60,800 个 XLR 中 14,720 个可作移位寄存器，也有 3+2 输入分裂模式；[第 61 页](https://www.efinixinc.com/docs/titanium60-ds-v3.7.pdf#page=61)说明配置通道。现有材料不能把这些数量还原为坐标和共用约束。仍需可用的 F225 逐球与时钟关系、逐站 XLR 模式和走线共存条件、逐开关 CRAM 位、C4 角、完整原语模型及独立镜像解码。不能把逻辑单元折算系数、开发套件连线或[自建压力图](studies/fabric-vendors.md#efinix逻辑占用后还能不能走线)当器件包。
+
+## 交给冻结入口的材料
+
+1. **来源和权限分项。** [X-Ray DB](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/LICENSE)标示 CC0 1.0，[Mistral](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/LICENSE)为 BSD-3-Clause，LiteX-Boards 依据上述文件头为 BSD-2-Clause。公开手册仅用作事实对照。正式制包须逐来源核对适用范围、声明与再分发条件，不能从一个目录的许可推导其他材料许可。
+2. **数据作者**提交具名模板、稳定身份和适用范围，按裸片→变体→封装→速度级显式绑定；每个例外到原始记录可追溯。物理地址须支持有符号别名位移、分区列长、非连续位序和跨瓦片占用。每个可选源要有方向、选择码、默认导通条件、模型索引及可定位的写集。找不到映射或声明无效要先拒绝，不能凭默认码推断连接。冻结的制包入口只消费数据，不移入本实验的解析代码。
+3. **独立验证方**另备原语行为与引脚预期。Yosys `890d930490ade901aa9cd5f9406ac8a476d7964f` 的 [LUT6_2](https://github.com/YosysHQ/yosys/blob/890d930490ade901aa9cd5f9406ac8a476d7964f/techlibs/xilinx/cells_sim.v)、[ALM](https://github.com/YosysHQ/yosys/blob/890d930490ade901aa9cd5f9406ac8a476d7964f/techlibs/intel_alm/common/alm_sim.v)、[EFX_LUT4 与 FF](https://github.com/YosysHQ/yosys/blob/890d930490ade901aa9cd5f9406ac8a476d7964f/techlibs/efinix/cells_sim.v)可作部分数字对照；不覆盖每种物理模式、共用资源和初始化。冻结后逐目标对三类实际电路改真值、换脚、撤回；只给读回方实际镜像与独立资料，按真实引脚重建连接、状态和每次交付。不能使用生产网表、预制外围或同一套生成表的往返代替独立证据。
