@@ -23,6 +23,8 @@
 
 ## 在 Actions 复跑
 
+手动 CI 选择 `validation=targets`、`target_scope=192`。[首次结果](../../../docs/stage-192-placement.md)保留[实测修订、环境、原始样本、汇总与各种子交付报告](evidence/53171838912/)。完整运行附件还包含 `inputs`、实际网表、布局和镜像。
+
 仓库根使用完整历史、Rust 1.99.0、Python 3.11+、bubblewrap、GNU time、ldd 以及至少两个可用逻辑核。先按[器件任务](../../../.github/targets/README.md)准备本族数据，`FAMILY` 为 `ice40` 或 `gatemate`，`DATA_ROOT` 指向含 `SOURCES` 和器件目录的根。构建和输出目录不能已存在，父目录须存在。
 
 ```sh
