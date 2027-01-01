@@ -1,0 +1,21 @@
+module detector[HAND: bool = false](
+    in clk: clock, in rst: bit, in valid: bit, in data: bit, in go: bit,
+    out ready: bit, out pending: bit, out tag: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg previous: bit = 0
+        reg raised: bit = 0
+        let room = !raised | go
+        let repeat_hit = previous & data
+        if HAND {
+            let alarmed = (raised & !go) | (valid & repeat_hit)
+        } else {
+            let alarmed = room ? (valid & repeat_hit) : raised
+        }
+        next previous = (room & valid) ? data : previous
+        next raised = alarmed
+        drive ready = room
+        drive pending = raised
+        drive tag = previous
+    }
+}

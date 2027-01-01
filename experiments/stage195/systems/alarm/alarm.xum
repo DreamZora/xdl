@@ -1,0 +1,15 @@
+module alarm[W: pos = 2, HAND: bool = false](
+    in clk: clock, in rst: bit, in valid: bit, in data: bit, in go: bit,
+    out ready: bit, out pending: bit, out tag: bit, out total: uint[W]
+) where W >= 2 {
+    sync rising(clk) reset high(rst) {
+        inst sensor = detector[HAND = HAND](
+            clk = clk, rst = rst, valid = valid, data = data, go = go)
+        inst recorder = sample_log[W = W](
+            clk = clk, rst = rst, record = valid & sensor.ready, data = data)
+        drive ready = sensor.ready
+        drive pending = sensor.pending
+        drive tag = sensor.tag
+        drive total = recorder.history
+    }
+}

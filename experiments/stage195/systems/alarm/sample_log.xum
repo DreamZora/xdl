@@ -1,0 +1,9 @@
+module sample_log[W: pos = 2](
+    in clk: clock, in rst: bit, in record: bit, in data: bit, out history: uint[W]
+) where W >= 2 {
+    sync rising(clk) reset high(rst) {
+        reg samples: uint[W] = 0
+        next samples = record ? cat(slice(samples, W - 2, 0), data) : samples
+        drive history = samples
+    }
+}

@@ -1,0 +1,30 @@
+version = 1
+top = "alarm"
+source = "alarm.xum"
+libs = ["detector.xum", "sample_log.xum"]
+timing = ["window.xumt"]
+
+[[config]]
+name = "hand"
+params = { HAND = true }
+
+[[config]]
+name = "w10"
+params = { W = 10 }
+[[config]]
+name = "hand10"
+params = { W = 10, HAND = true }
+
+[[config]]
+name = "w15"
+params = { W = 15 }
+[[config]]
+name = "hand15"
+params = { W = 15, HAND = true }
+
+[[config]]
+name = "w19"
+params = { W = 19 }
+[[config]]
+name = "hand19"
+params = { W = 19, HAND = true }

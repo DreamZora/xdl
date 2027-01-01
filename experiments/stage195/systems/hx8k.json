@@ -1,0 +1,8 @@
+{
+  "part": "hx8k",
+  "package": "ct256",
+  "pins": {
+    "clk": "J3", "rst": "A1", "valid": "A5", "data": "A7", "go": "A10",
+    "ready": "A15", "pending": "B1", "tag": "B3", "total[0]": "B5", "total[1]": "B7"
+  }
+}

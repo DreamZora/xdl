@@ -1,0 +1,14 @@
+module toll[HAND: bool = false](
+    in clk: clock, in rst: bit, in valid: bit, in data: bit, in go: bit,
+    out ready: bit, out pending: bit, out tag: bit, out total: uint[2]
+) {
+    sync rising(clk) reset high(rst) {
+        inst box = ticket_slot(clk = clk, rst = rst, valid = valid, data = data, go = go)
+        inst ledger = fare[HAND = HAND](
+            clk = clk, rst = rst, charge = box.pending & go, express = box.tag)
+        drive ready = box.ready
+        drive pending = box.pending
+        drive tag = box.tag
+        drive total = ledger.balance
+    }
+}

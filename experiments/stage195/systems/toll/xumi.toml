@@ -1,0 +1,9 @@
+version = 1
+top = "toll"
+source = "toll.xum"
+libs = ["ticket_slot.xum", "fare.xum"]
+timing = ["window.xumt"]
+
+[[config]]
+name = "hand"
+params = { HAND = true }

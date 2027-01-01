@@ -16,3 +16,19 @@
 1. HX8K-CT256 与 CCGM1A1-FBGA324 用原[器件包](../../../.github/targets/README.md)及同一接口，100 ns 周期。默认与手写各跑种子 1、7、41；反例和恢复用种子 1。生产时只交给隔离的 xumi 必需源码、约束与纯数据。用[IceStorm](../../stage175/native/README.md)或[Peppercorn 1.15](../../stage181/native/README.md)从实际字节恢复管脚、路由、寄存器和行为，随后才比对生产网表、位置与路径。核对每项首差、每个实例和 4 位状态。旧包没有早晚角场景，逐一显式要求九档须拒绝且不发布；不得拿理想时钟估算或补零延时作签核。
 2. 另用**固定的数字压力模型**，独立的 20 个寄存器、充足的四输入表、直连开关和完整单角 min/max 时序。告警历史宽度取 2、10、15、19；含两位控制状态，寄存器实占依次为 4、12、17、21，目标为 20%、60%、85% 和超过容量。后三档也须看最高位对应的引脚或容量拒绝。三档均跑默认、手写与九档，超限时不得少接一位、改语义或发半包。闸机同样跑默认、手写与九档。模型用种子 1，逐档核对真实镜像恢复的选择、状态、资源和时序，允许同一合法方案胜出。缺保持值时显式选档须拒绝，恢复后重新交付。
 3. 依据[上游反例清单](../../../docs/studies/pir-regressions.md)保留全部种子、失败与未执行项；不把漏阶段、最快种子或未优化基线用作速度证据。此处复用原独立解码，不借用 FineMap 或 CUFR 的计时方法，不判厂商胜负。完整模型不能代替原包时序、真实器件压力或新目标；上板、电气和启动均为 `not_run`。两个用途上的跨阶段优化须按相同硬约束另核实际收益，不能凭跑通判结项。
+
+## 在 Actions 复跑
+
+在仓库根操作，Linux、Python 3.11+、可用用户命名空间的 bubblewrap、ldd 及本次构建的 `XUMI`。输出目录必须不存在。[压力模型](crossbar.py)只依赖这些输入；宿主一次准备通用器件数据，设计不会进入制包过程。
+
+```sh
+python3 -B -m experiments.stage195.systems "$XUMI" model "$RUNNER_TEMP/evidence/systems195"
+```
+
+两族原包分别在现有 [native 作业环境](../../../.github/targets/README.md)中运行。沿用 `FAMILY=ice40` 或 `FAMILY=gatemate`，`DATA_ROOT` 指向制包根。IceStorm 需要独立解包工具、原始芯片表、Icarus、Yosys 和模型；GateMate 需要 `XUMI_GM_ROOT` 下的独立 Peppercorn 数据、gmunpack、cpesim.v 及宿主 Icarus 和 GateMate 单元模型。
+
+```sh
+python3 -B -m experiments.stage195.systems "$XUMI" "$FAMILY" "$RUNNER_TEMP/evidence/systems195"
+```
+
+查看输出根的 `summary.json`。正例按工程和宽度列出计划、原生交付和独立验收数量，同种子对照查 `versus_same_seed_default`。逐项原件见 `工程-位宽/种子/变体/`，含实际请求、输入、交付和独立账目；拒绝查 `stderr`，失败查 `failure.log`，硬件恢复过程见[判据说明](../../../docs/stage-195-systems.md)。回放只核对数字路径。档位因缺模型而受控拒绝，不能算作该档交付成功。

@@ -1,0 +1,17 @@
+module fare[HAND: bool = false](
+    in clk: clock, in rst: bit, in charge: bit, in express: bit, out balance: uint[2]
+) {
+    sync rising(clk) reset high(rst) {
+        reg earned: uint[2] = 0
+        if HAND {
+            let a = bit_at(earned, 0)
+            let b = bit_at(earned, 1)
+            let bill = cat(b ^ (charge & (express | a)), a ^ (charge & !express))
+        } else {
+            let price: uint[2] = express ? 2 : 1
+            let bill = charge ? earned +% price : earned
+        }
+        next earned = bill
+        drive balance = earned
+    }
+}

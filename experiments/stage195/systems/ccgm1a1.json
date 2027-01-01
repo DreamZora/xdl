@@ -1,0 +1,9 @@
+{
+  "part": "ccgm1a1",
+  "package": "fbga324",
+  "pins": {
+    "clk": "IO_SB_A8", "rst": "IO_EB_B0", "valid": "IO_EB_B1", "data": "IO_EB_B2",
+    "go": "IO_EB_B3", "ready": "IO_EB_B4", "pending": "IO_EB_B5", "tag": "IO_EB_B6",
+    "total[0]": "IO_EB_B7", "total[1]": "IO_EB_B8"
+  }
+}

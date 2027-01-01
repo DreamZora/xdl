@@ -1,0 +1,15 @@
+module ticket_slot(
+    in clk: clock, in rst: bit, in valid: bit, in data: bit, in go: bit,
+    out ready: bit, out pending: bit, out tag: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg full: bit = 0
+        reg kind: bit = 0
+        let room = !full | go
+        next full = room ? valid : full
+        next kind = (room & valid) ? data : kind
+        drive ready = room
+        drive pending = full
+        drive tag = kind
+    }
+}

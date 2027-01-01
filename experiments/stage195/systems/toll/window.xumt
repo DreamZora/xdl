@@ -1,0 +1,11 @@
+timing for toll {
+    clock clk = 100ns
+    reset rst relative rising(clk) min 50ps max 100ps
+    input valid relative rising(clk) min 50ps max 100ps
+    input data relative rising(clk) min 50ps max 100ps
+    input go relative rising(clk) min 50ps max 100ps
+    output ready relative rising(clk) min 0ps max 100ps
+    output pending relative rising(clk) min 0ps max 100ps
+    output tag relative rising(clk) min 0ps max 100ps
+    output total relative rising(clk) min 0ps max 100ps
+}
