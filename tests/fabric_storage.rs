@@ -401,11 +401,11 @@ fn falling_transaction(circuit: &Circuit) {
                     };
                 }
                 "lut" => {
-                    let address = cell
-                        .inputs
-                        .values()
-                        .rev()
-                        .fold(0, |a, &net| 2 * a + usize::from(signals[net]));
+                    // In a swapped cover the inverter can use I1 alone.
+                    let address = cell.inputs.iter().fold(0usize, |a, (pin, &net)| {
+                        let i = pin.strip_prefix('I').unwrap().parse::<usize>().unwrap();
+                        a | (usize::from(signals[net]) << i)
+                    });
                     signals[cell.outputs["O"]] = cell.params[address];
                 }
                 _ => (),
