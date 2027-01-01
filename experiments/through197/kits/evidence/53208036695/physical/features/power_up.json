@@ -1,0 +1,8 @@
+{
+  "default": {
+    "failure": "Traceback (most recent call last):\n  File \"/home/runner/work/xumi/xumi/experiments/through197/kits/features.py\", line 605, in main\n    results[name] = check(exe)\n                    ~~~~~^^^^^\n  File \"/home/runner/work/xumi/xumi/experiments/through197/kits/features.py\", line 228, in power_up\n    and replay(mode ^ 1)[0] != trace[0], trace)\n        ~~~~~~^^^^^^^^^^\n  File \"/home/runner/work/xumi/xumi/experiments/through197/kits/features.py\", line 206, in replay\n    require(mode in (6,7,14), mode)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/xumi/xumi/experiments/stage175/native/verify.py\", line 19, in require\n    raise ValueError(detail)\nValueError: 15\n"
+  },
+  "static-orc": {
+    "failure": "Traceback (most recent call last):\n  File \"/home/runner/work/xumi/xumi/experiments/through197/kits/features.py\", line 605, in main\n    results[name] = check(exe)\n                    ~~~~~^^^^^\n  File \"/home/runner/work/xumi/xumi/experiments/through197/kits/features.py\", line 228, in power_up\n    and replay(mode ^ 1)[0] != trace[0], trace)\n        ~~~~~~^^^^^^^^^^\n  File \"/home/runner/work/xumi/xumi/experiments/through197/kits/features.py\", line 206, in replay\n    require(mode in (6,7,14), mode)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/xumi/xumi/experiments/stage175/native/verify.py\", line 19, in require\n    raise ValueError(detail)\nValueError: 15\n"
+  }
+}

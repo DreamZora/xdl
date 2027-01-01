@@ -1,0 +1,54 @@
+{
+  "default": {
+    "area-3": {
+      "selector": 8,
+      "trials": {
+        "first_checked": "[\"compact\",[\"a\",\"b\",\"clk\",\"q\",\"bank1\"],[[0,[\"in_a\"]],[1,[\"in_b\"]],[2,[]],[3,[\"out\"]]]]",
+        "route_calls": 8,
+        "same_terminal_proposals": 8
+      }
+    },
+    "balanced-2": {
+      "selector": 0,
+      "trials": {
+        "first_checked": "[\"compact\",[\"a\",\"b\",\"clk\",\"q\",\"bank6\"],[[0,[\"in_a\"]],[1,[\"in_b\"]],[2,[]],[3,[\"out\"]]]]",
+        "route_calls": 8,
+        "same_terminal_proposals": 8
+      }
+    },
+    "timing-3": {
+      "selector": 4,
+      "trials": {
+        "first_checked": "[\"compact\",[\"a\",\"b\",\"clk\",\"q\",\"bank4\"],[[0,[\"in_a\"]],[1,[\"in_b\"]],[2,[]],[3,[\"out\"]]]]",
+        "route_calls": 8,
+        "same_terminal_proposals": 8
+      }
+    }
+  },
+  "static-orc": {
+    "area-3": {
+      "selector": 8,
+      "trials": {
+        "first_checked": "[\"compact\",[\"a\",\"b\",\"clk\",\"q\",\"bank1\"],[[0,[\"in_a\"]],[1,[\"in_b\"]],[2,[]],[3,[\"out\"]]]]",
+        "route_calls": 8,
+        "same_terminal_proposals": 8
+      }
+    },
+    "balanced-2": {
+      "selector": 0,
+      "trials": {
+        "first_checked": "[\"compact\",[\"a\",\"b\",\"clk\",\"q\",\"bank6\"],[[0,[\"in_a\"]],[1,[\"in_b\"]],[2,[]],[3,[\"out\"]]]]",
+        "route_calls": 8,
+        "same_terminal_proposals": 8
+      }
+    },
+    "timing-3": {
+      "selector": 4,
+      "trials": {
+        "first_checked": "[\"compact\",[\"a\",\"b\",\"clk\",\"q\",\"bank4\"],[[0,[\"in_a\"]],[1,[\"in_b\"]],[2,[]],[3,[\"out\"]]]]",
+        "route_calls": 8,
+        "same_terminal_proposals": 8
+      }
+    }
+  }
+}

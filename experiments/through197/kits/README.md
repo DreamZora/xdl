@@ -133,3 +133,9 @@ bash experiments/through197/kits/images.sh gatemate
 - [普通版](evidence/53204444063/physical/models/default/report.json)与[静态 ORC](evidence/53204444063/physical/models/static-orc/report.json) 的两份瓦片从 `6f 1f` 改为 `6f 7f` 再复原。缺少东侧端口定位到第 21 行；让两侧反写同址时，配置位 1 冲突。可从东侧单元查回模板第 29 行及基址 8。
 - [四路乘积](evidence/53204444063/physical/features/truncated.json)：共享符号下两份镜像为 `1f`、`0f`，分别恢复 `0x101e806`、`0xf41e11806`；只有一条支路换符号时因位 4 冲突拒绝。[选档改稿](evidence/53204444063/physical/features/edits.json)中只改行号、收紧周期被拒、再撤回，成功稿始终是 `00 4e 4d`，两次复用时序和传输帧。[选档解释](evidence/53204444063/physical/features/inspect.json)另查非法胜者和缺口。
 - 每套分别核对 [iCE40 的 30 份](evidence/53204444063/physical/ice40/paired.json)和 [GateMate 的 18 份](evidence/53204444063/physical/gatemate/paired.json)镜像，报告、布局、电路及镜像一致。未签核时序。技能[默认](evidence/53204444063/skill-default.log)与[静态](evidence/53204444063/skill-static-orc.log)均通过。同线换位在此修订之后加入。
+
+## 首次未知上电故障注入 · 53208036695
+
+[Actions 53208036695](https://github.com/DreamZora/xumi/actions/runs/53208036695/job/164770204903) 运行 [`25e8675e`](evidence/53208036695/revision.txt)。两套程序均在[故障注入](evidence/53208036695/physical/features/power_up.json)遇到 `ValueError: 15`。仅按位翻转快速读旧模式 `0e` 的最低位会得到 `0f`，器件没有快速读新模式，故不能把它当成另一个有效交付。仍严格要求合法字节和每档手算值；独立重放在解码后反转读值选择，必须在第一次同址操作检出。原轮未完成三种读写方式的核对。
+
+[同线换位](evidence/53208036695/physical/features/placement.json)已通过。两映射各保留四次路由调用；有可行树的映射另试八次同线位置，面积三级、均衡二级和时序三级分别选中 8、0、4。独立的 [30 份 iCE40](evidence/53208036695/physical/ice40/paired.json)和 [18 份 GateMate](evidence/53208036695/physical/gatemate/paired.json)每套均通过无板回放。[完整原件](evidence/53208036695/physical.tar.xz)保留失败和同时执行的成功项。

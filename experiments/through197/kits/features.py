@@ -267,8 +267,7 @@ def power_up(exe):
     # after a full write. A disabled read keeps the previous observation.
     cycles = [(1,0,1,0,6,10), (1,0,1,0,5,5), (1,0,1,0,0,0),
               (1,3,0,0,0,0), (0,0,1,3,3,15), (1,3,0,0,0,0)]
-    def replay(mode):
-        require(mode in (6,7,14), mode)
+    def replay(forward):
         words = [(0,0)] * 4
         q = (0,0)
         trace = []
@@ -278,7 +277,7 @@ def power_up(exe):
                 value, valid = words[wr]
                 words[wr] = (value & ~mask | data & mask, valid | mask)
             if re:
-                q = words[rd] if mode & 1 else prior
+                q = words[rd] if forward else prior
             trace.append(q)
         return trace
 
@@ -287,10 +286,14 @@ def power_up(exe):
         files = unconfigured if name == "read_old" else changed(unconfigured, "tensor.xum", b"read_old", b"read_new")
         report, delivery = build(exe, files, "--opt", opt)
         mode, = delivery["image.bit"]
-        trace = replay(mode)
+        # A flipped timing-3 mode byte (0x0f) is not a legal physical
+        # mode. Inject the semantic fault in the read mux, not the codec.
+        require(mode in (6, 7, 14) and mode == control, mode)
+        forward = bool(mode & 1)
+        trace = replay(forward)
         expected = [(0,0),(2,10)] if name == "read_old" else [(2,10),(7,15)]
-        require(mode == control and trace == expected + [(7,15),(0,0),(0,0),(3,15)]
-                and replay(mode ^ 1)[0] != trace[0], trace)
+        require(trace == expected + [(7,15),(0,0),(0,0),(3,15)]
+                and replay(not forward)[0] != trace[0], trace)
         events = []
         for re, rd, we, wr, data, mask in cycles:
             events.extend(dict(inputs=dict(clk=c, re=re, rd=rd, we=we, wr=wr, d=data, mask=mask))
