@@ -721,3 +721,114 @@ fn product_missing_high_bit_arc_does_not_hide_the_other_outputs() {
     assert_eq!(missing.len(), 2);
     assert!(missing.iter().all(|message| message.contains("A1->Q3")));
 }
+
+#[test]
+fn simultaneous_events_do_not_merge_two_independent_controllers() {
+    let (mut design, mut ir) = controller();
+    design.cell("osc", "other", &[], &[("O", 6, 13)]);
+    design.cell(
+        "register",
+        "remote",
+        &[("CLK", 6, 14), ("D", 4, 9)],
+        &[("Q", 7, 15)],
+    );
+    design.route(6, 13, 14, "remote", [6, 10]);
+    let second = xumi::compile_with_timing(
+        "second.xum",
+        "module second(in other: clock, in d: bit, out q: bit) { drive q = d }",
+        &Default::default(),
+        &[("second.xumt", "timing for second { clock other = 50MHz }")],
+    )
+    .unwrap();
+    ir.clocks.extend(second.timing.clocks);
+    let network = &mut design.bindings["scenarios"]["network"];
+    network["banks"]["other"] = json!("b");
+    let controls = &mut network["controllers"];
+    controls["backup"] = controls["unit"].clone();
+    controls["backup"]["sources"] = json!(["other"]);
+    controls["backup"]["outputs"] = json!({"remote":{"divide":20,"rise":[0,1],"fall":[1,2]}});
+    controls["backup"]["pll"]["multiply"] = json!(20);
+    controls["backup"]["pll"]["feedback"] = json!("internal");
+    controls["backup"]["pll"]["loss"] = json!("retain");
+    let board = &mut design.bindings["clock_plan"];
+    board["references_hz"]["other"] = json!(50000000);
+    for (id, pad, retained) in [("unit", "clk", false), ("backup", "other", true)] {
+        board["events"][id] = json!([
+            {"at_ps":0,"source":pad,"present":true,"enable":true,"reset":false,"acquired":true,"expect_locked":true,"expect_valid":true},
+            {"at_ps":100,"source":pad,"present":false,"enable":true,"reset":false,"acquired":false,"expect_locked":retained,"expect_valid":false}
+        ]);
+    }
+    let report = design.run(&ir).unwrap();
+    let clocks = &report["scenarios"]["network"]["controllers"];
+    assert_eq!(clocks["unit"]["events"][1]["locked"], false);
+    assert_eq!(clocks["backup"]["events"][1]["locked"], true);
+    for id in ["unit", "backup"] {
+        assert_eq!(clocks[id]["events"][1]["valid"], false);
+    }
+    let clean = design.bindings["clock_plan"].clone();
+    for (path, value, issue) in [
+        ("/events/backup/1/source", json!("ghost"), "cannot switch"),
+        ("/events/backup/1/at_ps", json!(0), "non-increasing"),
+        ("/events/unit/1/acquired", json!(true), "impossible lock"),
+        ("/references_hz/other", json!(50000001), "instead of"),
+    ] {
+        *design.bindings["clock_plan"].pointer_mut(path).unwrap() = value;
+        assert!(design.run(&ir).unwrap_err().contains(issue));
+        design.bindings["clock_plan"] = clean.clone();
+    }
+    design.bindings["clock_plan"]["events"]["ghost"] = json!([]);
+    assert!(design
+        .run(&ir)
+        .unwrap_err()
+        .contains("unused clock controller"));
+    design.bindings["clock_plan"] = clean;
+    assert_eq!(design.run(&ir).unwrap(), report);
+    let duplicate = r#"{"releases":{"rst":{"clock":"clk","rising":true,"min_ps":5,"max_ps":20},
+        "rst":{"clock":"other","rising":true,"min_ps":5,"max_ps":20}}}"#;
+    assert!(serde_json::from_str::<xumi::fabric::timing::ClockPlan>(duplicate).is_err());
+}
+
+#[test]
+fn dual_port_storage_uses_distinct_clock_branches_and_actual_write_edges() {
+    let mut design = Fixture::new();
+    design.bindings["modes"]["memory"] = json!({"kind":"ram_new_2x1",
+        "ports":{"RCLK":"read","WCLK":"write","WE":"commit","Q0":"value"},"timing":{}});
+    let corner = &mut design.bindings["scenarios"]["corners"]["slow"];
+    corner["cells"]["memory"] = json!({"tcq":{"value":[5,25]},"setup":{"commit":12},"hold":{"commit":5},
+        "pulse":{"read":[20,30],"write":[20,30]}});
+    corner["clock_edges"] =
+        json!([{"switch":"right","bit":0,"value":true,"rising":false,"delay_ps":[16,20]}]);
+    design.cell("osc", "clk", &[], &[("O", 0, 0)]);
+    design.cell("receive", "d", &[], &[("O", 1, 3)]);
+    design.cell(
+        "memory",
+        "ram",
+        &[("RCLK", 0, 1), ("WCLK", 0, 2), ("WE", 1, 3)],
+        &[("Q0", 2, 4)],
+    );
+    design.cell("send", "q", &[("I", 2, 4)], &[]);
+    design.route(0, 0, 1, "left", [2, 6]);
+    design.route(0, 0, 2, "right", [6, 10]);
+    for (kind, setup) in [
+        ("ram_new_2x1", "165"),
+        ("ram_old_2x1", "165"),
+        ("ram_fall_2x1", "55"),
+    ] {
+        design.bindings["modes"]["memory"]["kind"] = json!(kind);
+        design.device.sites[2].kind = kind.into();
+        design.circuit.cells[2].kind = kind.into();
+        let report = design.report();
+        assert_eq!(row(&report, "slow", "ram", "setup")["slack_ps"], setup);
+        assert_eq!(row(&report, "slow", "q", "setup")["path"]["launch_ps"], 18);
+        assert_eq!(row(&report, "slow", "q", "hold")["path"]["launch_ps"], 10);
+        let checks = report["scenarios"]["corners"]["slow"]["checks"]
+            .as_array()
+            .unwrap();
+        for pin in ["RCLK", "WCLK"] {
+            assert_eq!(checks.iter().filter(|r| r["pin"] == pin).count(), 2);
+        }
+        if kind == "ram_fall_2x1" {
+            assert_eq!(row(&report, "slow", "ram", "hold")["slack_ps"], "90");
+        }
+    }
+}

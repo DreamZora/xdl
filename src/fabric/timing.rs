@@ -53,15 +53,19 @@ fn clock_pin(cell: &Cell, pin: &str) -> Option<&'static str> {
     match cell.kind.as_str() {
         kind if register(kind) => Some("CLK"),
         kind if kind.starts_with("ram_hold_") => Some("CLK"),
-        kind if kind.starts_with("ram_old_") || kind.starts_with("ram_fall_") => {
-            Some(if pin.starts_with(['R', 'Q']) {
-                "RCLK"
-            } else {
-                "WCLK"
-            })
-        }
+        kind if ram(kind) => Some(if pin.starts_with(['R', 'Q']) {
+            "RCLK"
+        } else {
+            "WCLK"
+        }),
         _ => None,
     }
+}
+
+fn ram(kind: &str) -> bool {
+    ["ram_old_", "ram_new_", "ram_fall_", "ram_hold_"]
+        .into_iter()
+        .any(|prefix| kind.starts_with(prefix))
 }
 
 fn register(kind: &str) -> bool {
@@ -178,10 +182,11 @@ impl<'a> Analysis<'a> {
         let mut arrival = self
             .trace
             .start(index, arc.map(|i| (i, self.arcs[i].delay_ps)));
-        if let (Launch::Clock(_), Pass::Corner(view, early)) = (launch, &self.pass) {
+        if let (Launch::Clock(_), Some(id), Pass::Corner(view, early)) = (launch, arc, &self.pass) {
+            let route = self.wiring.sinks[index][self.arcs[id].from];
             arrival.delay_ps = arrival
                 .delay_ps
-                .zip(view.insertion(index, *early))
+                .zip(view.insertion(route, true, *early))
                 .map(|(data, clock)| data + clock);
         }
         self.arrivals

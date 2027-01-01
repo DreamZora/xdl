@@ -30,6 +30,8 @@ xumi implement "$sample/one.xum" --device-data "$sample" --pins "$sample/pins.js
 - `clock_edges` 的静态条件只覆盖一个开关的指定**输出沿**。在已选单元与开关的真实配置中读取 `bit`，值与 `value` 匹配才采用 `delay_ps`；经过反相开关要翻转沿。另一沿继续查默认表。缺默认上升弧不能因下降弧成立而忽略寄存器。[预登记反例及上游修复](../experiments/stage189/README.md#上游失效与时钟专项)。
 - 设计主钟与 I/O 窗口来自同一 Timing IR。异步复位的释放窗口单独写在 [引脚文件](../experiments/stage189/sample/pins.json) 的 `clock_plan.releases`，例如 `{"rst":{"clock":"clk","rising":true,"min_ps":10,"max_ps":30}}`。这是相对上升参考沿的到达时间；高有效复位自身的释放是下降沿。要求真实直连的异步脚，不能把同步复位预算当作恢复和移除。
 
+存储端口按实际接收脚分别套用时钟插入延迟。双口的读地址、读使能和读数据发射用读钟，写地址、数据、掩码与写使能用写钟；共享主钟名不代表两条支路同延迟。负沿写模式要取写脚的下降沿时延。单口模式则查共享的时钟脚。
+
 ### 逐项复算
 
 设周期为 P，发射参考到下一个有效捕获沿为 Δ。相同沿时 Δ=P；上升到下降取高脉宽，下降到上升取低脉宽。L、C 为发射和捕获时钟的插入延迟；D 含时钟到 Q、数据路径与 I/O 窗口，外部参考点本身不另加片内时钟延迟。
@@ -45,7 +47,7 @@ xumi implement "$sample/one.xum" --device-data "$sample" --pins "$sample/pins.js
 
 `controllers` 将模式绑定到实际选中的输出开关。每个控制器列出可用来源、是否能动态切换、是否限同 bank、能否门控和切换所需最小复位时间。含 PLL 时按 `参考 / input_divide` 算鉴相频率，再乘 `multiply` 得共用 VCO。逐路除以 `divide`，对照允许区间、逻辑主钟频率与升降沿占周期的分数。反馈为 `"internal"` 或 `{tap="开关名"}`；后者表示该输出有专用硬接反馈，必须实际选中。参考脚频率来自 `clock_plan.references_hz`，不以待满足的输出频率反推输入。
 
-控制事件按独立时间 `at_ps` 严格递增。`source` 指物理参考脚；`present` 指参考已稳定可用。`reset`、`enable` 为逻辑有效值。`acquired` 是外部提供的锁定观察，不推算 PLL 的模拟锁定时间。检查每步的 `expect_locked`（无 PLL 时省略）、`expect_valid`。参考中断时 `loss="retain"` 保留锁定位，`"clear"` 清除；二者均停止认可有效输出。需要复位的换源必须在已进入复位后进行，释放时须达到最小时长且输入已稳定。门控停止输出不等于撤销锁定。
+每个控制器的事件按独立时间基准 `at_ps` 严格递增。不同控制器可在同一时刻失去参考，各自按本身的合同检查，不能借用另一控制器的锁定状态。`source` 指物理参考脚；`present` 指参考已稳定可用。`reset`、`enable` 为逻辑有效值。`acquired` 是外部提供的锁定观察，不推算 PLL 的模拟锁定时间。检查每步的 `expect_locked`（无 PLL 时省略）、`expect_valid`。参考中断时 `loss="retain"` 保留锁定位，`"clear"` 清除；二者均停止认可有效输出。需要复位的换源必须在已进入复位后进行，释放时须达到最小时长且输入已稳定。门控停止输出不等于撤销锁定。
 
 ## 证据边界
 

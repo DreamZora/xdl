@@ -174,7 +174,6 @@ fn sum(left: Window, right: Window) -> Window {
 struct ClockPath {
     rise: Window,
     fall: Window,
-    route: usize,
 }
 
 pub(super) struct View<'a> {
@@ -220,11 +219,10 @@ impl View<'_> {
                     .comb(route.from, "PAD", route.from_pin)
                     .map(|r| r.map(i64::from));
                 self.clocks.insert(
-                    route.to,
+                    id,
                     ClockPath {
                         rise: sum(pad, rise),
                         fall: sum(pad, delay(false)),
-                        route: id,
                     },
                 );
             }
@@ -261,8 +259,10 @@ impl View<'_> {
         }
     }
 
-    pub(super) fn insertion(&self, cell: usize, early: bool) -> Option<i64> {
-        self.clocks.get(&cell)?.rise.map(|r| r[usize::from(!early)])
+    pub(super) fn insertion(&self, route: usize, rising: bool, early: bool) -> Option<i64> {
+        let clock = self.clocks.get(&route)?;
+        let transition = if rising { clock.rise } else { clock.fall };
+        transition.map(|r| r[usize::from(!early)])
     }
 
     pub(super) fn route(&self, id: usize, early: bool) -> Option<i64> {

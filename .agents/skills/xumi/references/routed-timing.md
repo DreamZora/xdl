@@ -18,4 +18,6 @@ timing {
 
 若器件声明 PLL，板级 `pins.json` 的 `clock_plan.references_hz` 按物理脚给参考频率，例如 `{"1":100000000}`。逻辑主钟仍写设计要求的频率。出现 VCO、反馈、时钟轨或 bank 错误时，先核对真实接线、允许的输出模式和接收区域。参考钟中断后，即使锁定位保持，也不能继续认定时钟有效。
 
+存储的读写脚即使同源也要各查时钟插入延迟。反沿写入要查写时钟的下降沿，不能套读口的上升沿或整周期预算。
+
 异步复位的释放窗口放在 `clock_plan.releases`，如 `{"rst":{"clock":"clk","rising":true,"min_ps":10,"max_ps":30}}`。查实际异步脚的 `recovery` 和 `removal`；同步复位的 `timing reset` 不代替这两项。

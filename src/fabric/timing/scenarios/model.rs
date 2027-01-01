@@ -1,6 +1,6 @@
 //! Device facts are keyed by mode and physical terminal. Logical names only
 //! occur at the boundary to the normalized circuit and route graph.
-use super::super::{register, CellDelays, Device, Wire};
+use super::super::{is_clock, ram, register, CellDelays, Device, Wire};
 use super::network::{Event, Network};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -132,7 +132,20 @@ fn propagation(at: &str, delay: Range) -> Result<(), String> {
 impl Delays {
     fn validate(&self, at: &str, mode: &Mode) -> Result<(), String> {
         let port = |pin: &str, role: &str| {
-            if register(&mode.kind) && mode.ports.get(role).is_some_and(|p| p == pin) {
+            let valid = if ram(&mode.kind) {
+                mode.ports.iter().any(|(terminal, physical)| {
+                    physical == pin
+                        && match role {
+                            "Q" => terminal.starts_with('Q'),
+                            "CLK" => is_clock(terminal),
+                            "D" => !is_clock(terminal) && !terminal.starts_with('Q'),
+                            _ => false,
+                        }
+                })
+            } else {
+                register(&mode.kind) && mode.ports.get(role).is_some_and(|p| p == pin)
+            };
+            if valid {
                 Ok(())
             } else {
                 Err(format!("{at}: invalid {role} timing pin {pin}"))
@@ -165,7 +178,7 @@ impl Delays {
             let valid = match mode.kind.as_str() {
                 "output" => from == mode.physical("I"),
                 "clock" | "input" => from == "PAD",
-                kind if register(kind) => false,
+                kind if register(kind) || ram(kind) => false,
                 kind if kind.starts_with("product:") => mode
                     .ports
                     .iter()

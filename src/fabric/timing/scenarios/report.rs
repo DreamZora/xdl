@@ -1,4 +1,4 @@
-use super::super::{base_port, Arc, Path};
+use super::super::{base_port, clock_pin, Arc, Path};
 use super::{Analysis, Circuit, ClockPlan, Pass, Scenarios, TimingIr, View, Wiring};
 use num_bigint::BigInt;
 use num_rational::BigRational as Ps;
@@ -229,8 +229,9 @@ struct Context<'a> {
 
 impl Context<'_> {
     fn pulses(&self, evidence: &mut Evidence) {
-        for (&cell, path) in &self.view.clocks {
-            let route = &self.wiring.routes[path.route];
+        for (&id, path) in &self.view.clocks {
+            let route = &self.wiring.routes[id];
+            let cell = route.to;
             let clock = self.wiring.clocks.get(&route.net).copied();
             let (mode, table) = self.view.cells[cell];
             let endpoint = &self.circuit.cells[cell].name;
@@ -246,7 +247,7 @@ impl Context<'_> {
                     missing.insert("unconstrained clock".into());
                 }
                 if start.is_none() || end.is_none() {
-                    missing.insert(format!("missing clock edge on route {}", path.route));
+                    missing.insert(format!("missing clock edge on route {id}"));
                 }
                 if minimum.is_none() {
                     missing.insert(format!("missing pulse requirement at {endpoint}.{pin}"));
@@ -271,7 +272,7 @@ impl Context<'_> {
                     reference: Some(integer(self.model.pulse_scale_ps)),
                     slack,
                     missing,
-                    details: json!({"clock_route":path.route,"rise_ps":path.rise,
+                    details: json!({"clock_route":id,"rise_ps":path.rise,
                         "fall_ps":path.fall,"minimum_ps":limit}),
                 });
             }
@@ -352,12 +353,18 @@ impl Context<'_> {
             segments.push(json!({"cell":arc.cell,"from":arc.from,"to":arc.to,
                 "kind":role,"delay_ps":delay}));
         }
-        let insertion = |index: usize, min: bool| match self.circuit.cells[index].kind.as_str() {
-            "input" | "output" => Some(0),
-            _ => self.view.insertion(index, min),
+        let insertion = |index: usize, pin: &str, rising: bool, min: bool| {
+            let cell = &self.circuit.cells[index];
+            if matches!(cell.kind.as_str(), "input" | "output") {
+                return Some(0);
+            }
+            let clock = clock_pin(cell, pin)?;
+            self.view
+                .insertion(self.wiring.sinks[index][clock], rising, min)
         };
-        let launch = insertion(path.from, early);
-        let capture = insertion(path.to, !early);
+        let source_pin = self.wiring.routes[path.routes[0]].from_pin;
+        let launch = insertion(path.from, source_pin, launch_rising, early);
+        let capture = insertion(path.to, path.to_pin, path.capture_rising, !early);
         if launch.is_none() || capture.is_none() {
             missing.insert("missing clock insertion delay".into());
         }
