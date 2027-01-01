@@ -25,3 +25,5 @@ xumi implement xumi.toml --device-data "$PART" --pins pins.json \
 ```
 
 检查点版本、完整性或当前输入下的原布局核对失败时，去掉 `--resume`，显式重建并另存新检查点。成功生成镜像不代表时序签核或上板通过。参阅[位流交付](implement.md)与[优化档位](profile.md)。
+
+常驻命令会报告 `incremental.transfer`。例如只改一处初始化，核对 `rebuilt_frames` 和 `reused_frames`；连续校验可能使后续帧也需要重建。只复用了数据而重新计算流校验的帧另见 `replayed_crc_frames`。检查点不携带这个缓存，恢复时重新编码并交付完整镜像。

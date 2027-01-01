@@ -229,14 +229,16 @@ pub(super) fn choose(
                 }
             };
             if profile.is_none() {
-                let image = checked.encode()?;
+                let transfer = checked.transmit(None)?;
                 let layout = checked.physical.layout;
                 let (mapping, circuit) = covers.swap_remove(id);
                 return Ok(Delivery {
                     circuit,
                     layout,
                     analysis,
-                    image,
+                    image: transfer.image,
+                    frames: transfer.frames,
+                    transfer: transfer.report,
                     mapping,
                     optimization: Value::Null,
                     router,
@@ -301,7 +303,7 @@ pub(super) fn choose(
         layout,
         view.timing,
     )?;
-    let image = checked.encode()?;
+    let transfer = checked.transmit(None)?;
     let layout = checked.physical.layout;
     result.report["mapping_failures"] = json!(conflicts);
     result.report["search_conflicts"] = Value::Array(search_conflicts);
@@ -310,7 +312,9 @@ pub(super) fn choose(
         circuit,
         layout,
         analysis,
-        image,
+        image: transfer.image,
+        frames: transfer.frames,
+        transfer: transfer.report,
         mapping,
         optimization: result.report,
         router,

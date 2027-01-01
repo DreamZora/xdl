@@ -431,13 +431,13 @@ impl Session {
                 Value::Null
             },
         };
-        let (delivery, mut reuse) = attempt.choose(self.previous.as_ref())?;
+        let (mut delivery, mut reuse) = attempt.choose(self.previous.as_ref())?;
         let next = if pinned.is_some() || req.checkpoint {
             Some(State {
                 controls: attempt.controls,
                 design: attempt.design,
                 ranking: opt.map(|_| delivery.optimization.clone()),
-                proposal: Proposal::capture(&target.fabric, &delivery)
+                proposal: Proposal::capture(&target.fabric, &mut delivery)
                     .map_err(|e| format!("E_CHECKPOINT: {e}"))?,
             })
         } else {
@@ -451,6 +451,8 @@ impl Session {
             mapping,
             optimization,
             router,
+            transfer,
+            ..
         } = delivery;
         let device = target.fabric.device;
         let graph = target.fabric.graph;
@@ -500,6 +502,9 @@ impl Session {
             report["optimization"]["source"] = source.into();
         }
         if incremental {
+            if pinned.is_some() {
+                reuse["transfer"] = transfer;
+            }
             reuse["from"] = json!(if req.resume.is_some() {
                 "checkpoint"
             } else if self.previous.is_some() {
@@ -536,7 +541,8 @@ impl Session {
 
 fn session(data: &Path) -> Result<ExitCode, String> {
     let loaded = device::load(data).map_err(|e| format!("E_DEVICE_DATA: {e}"))?;
-    let target = Target::new(&loaded);
+    let mut target = Target::new(&loaded);
+    target.fabric = target.fabric.for_session();
     let mut session = Session::default();
     let mut output = io::stdout().lock();
     let io_error = |e| format!("E_IO: {e}");

@@ -27,6 +27,7 @@ pub struct Fabric<'a> {
     pub device: &'a Device,
     pub graph: &'a Graph,
     pub(super) incoming: pnr::Incoming<'a>,
+    resident: bool,
 }
 
 impl<'a> Fabric<'a> {
@@ -35,7 +36,14 @@ impl<'a> Fabric<'a> {
             device,
             graph,
             incoming: pnr::Incoming::new(graph),
+            resident: false,
         }
+    }
+
+    /// Retain transfer dependencies only for a live, device-pinned session.
+    pub fn for_session(mut self) -> Self {
+        self.resident = true;
+        self
     }
 }
 
@@ -149,9 +157,34 @@ impl Configuration<'_> {
         encode::encode(&self.bits, &self.physical.problem.fabric.device.recipe)
     }
 
+    fn transmit(&self, prior: Option<&encode::FrameCache>) -> Result<Transfer, String> {
+        let fabric = self.physical.problem.fabric;
+        if fabric.resident {
+            let (image, cache, report) =
+                encode::encode_incremental(&self.bits, &fabric.device.recipe, prior)?;
+            Ok(Transfer {
+                image,
+                frames: Some(cache),
+                report,
+            })
+        } else {
+            Ok(Transfer {
+                image: self.encode()?,
+                frames: None,
+                report: Value::Null,
+            })
+        }
+    }
+
     pub fn layout(&self) -> &Layout {
         &self.physical.layout
     }
+}
+
+struct Transfer {
+    image: Vec<u8>,
+    frames: Option<encode::FrameCache>,
+    report: Value,
 }
 
 pub struct Delivery {
@@ -162,6 +195,8 @@ pub struct Delivery {
     pub mapping: String,
     pub optimization: Value,
     pub router: Option<Value>,
+    pub transfer: Value,
+    frames: Option<encode::FrameCache>,
 }
 
 // All fresh, repaired and restored proposals cross the same boundary. Neither
@@ -297,15 +332,17 @@ impl Synthesis<'_> {
             .map_err(|e| format!("E_IMPLEMENT: configuration: {e}"))?;
         let analysis = timing::analyze(target, graph, &circuit, checked.layout(), self.timing)
             .map_err(|e| format!("E_IMPLEMENT: routed timing: {e}"))?;
-        let image = checked
-            .encode()
+        let transfer = checked
+            .transmit(None)
             .map_err(|e| format!("E_DEVICE_DATA: encoding: {e}"))?;
         let layout = checked.physical.layout;
         Ok(Delivery {
             circuit,
             layout,
             analysis,
-            image,
+            image: transfer.image,
+            frames: transfer.frames,
+            transfer: transfer.report,
             mapping: "legacy".into(),
             optimization: Value::Null,
             router: None,

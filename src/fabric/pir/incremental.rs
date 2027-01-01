@@ -1,7 +1,9 @@
 //! Retain a proposal, never an authorization to encode. The current source
 //! owns the concrete cells, parameters and net IDs, including after restart.
 use super::{selection, Algorithm, Checks, Delivery, Fabric, Mapping, Synthesis};
-use crate::fabric::{pnr::BranchRouter, Circuit, Layout, Net, PinMap, Wire, Write};
+use crate::fabric::{
+    encode::FrameCache, pnr::BranchRouter, Circuit, Layout, Net, PinMap, Wire, Write,
+};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -12,6 +14,8 @@ pub struct Proposal {
     mapping: String,
     #[serde(deserialize_with = "crate::fabric::unique_pins")]
     cells: BTreeMap<String, Placed>,
+    #[serde(skip)]
+    frames: Option<FrameCache>,
 }
 
 // A net's key is its driving cell and formal output. A cell's inputs refer to
@@ -74,7 +78,7 @@ fn drivers(circuit: &Circuit) -> BTreeMap<Net, Endpoint> {
 
 impl Proposal {
     /// The CLI calls this only on a delivery that passed the shared checker.
-    pub fn capture(fabric: &Fabric<'_>, delivery: &Delivery) -> Result<Self, String> {
+    pub fn capture(fabric: &Fabric<'_>, delivery: &mut Delivery) -> Result<Self, String> {
         let circuit = &delivery.circuit;
         let layout = &delivery.layout;
         let graph = fabric.graph;
@@ -117,6 +121,7 @@ impl Proposal {
         }
         Ok(Self {
             mapping: delivery.mapping.clone(),
+            frames: delivery.frames.take(),
             cells,
         })
     }
@@ -209,7 +214,7 @@ impl Proposal {
         }
         let (checked, analysis, _) =
             Checks::new(fabric, bindings)?.check(problem, layout, view.timing)?;
-        let image = checked.encode()?;
+        let transfer = checked.transmit(self.frames.as_ref())?;
         let layout = checked.physical.layout;
         let reuse = json!({
             "action": if router.is_some() { "repair" } else { "reuse" },
@@ -224,7 +229,9 @@ impl Proposal {
             circuit,
             layout,
             analysis,
-            image,
+            image: transfer.image,
+            frames: transfer.frames,
+            transfer: transfer.report,
             mapping: self.mapping.clone(),
             optimization: Value::Null,
             router,

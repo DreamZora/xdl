@@ -412,3 +412,58 @@ fn branch_solver_preserves_a_trunk_and_rolls_back_an_unreachable_load() {
     assert_eq!(replies[1]["timing_analysis"], reference["timing_analysis"]);
     fs::remove_dir_all(root).unwrap();
 }
+
+#[test]
+fn resident_transfer_reuses_only_unchanged_records_after_publication() {
+    let root = fixture("packets");
+    let part = DEVICE
+        .replace("bits = 8", "bits = 16")
+        .replace("ones = [0]", "ones = [0, 8]")
+        .replace(
+            "{source = [0, 1]}",
+            "{reset=true,source=[0,1]}, {reset=true,source=[8,1]}",
+        );
+    fs::write(root.join("part/device.toml"), part).unwrap();
+    fs::write(root.join("line.xum"), format!("\n{XOR}")).unwrap();
+    let steps = [
+        request("demo.xum", "start", &["--checkpoint"]),
+        request("line.xum", "same", &[]),
+        request("and.xum", "changed", &[]),
+        request("demo.xum", "same", &[]),
+        request("demo.xum", "restored", &[]),
+        request("demo.xum", "other", &["--seed", "41"]),
+        request("and.xum", "resumed", &["--resume", "start/checkpoint.json"]),
+    ];
+    let replies = session(&root, &steps);
+    assert_eq!(replies[3]["status"], "failed");
+    for (i, byte, hits) in [
+        (0, 0x6e, 0),
+        (1, 0x6e, 2),
+        (2, 0x1e, 1),
+        (4, 0x6e, 1),
+        (5, 0x6e, 0),
+        (6, 0x1e, 0),
+    ] {
+        let inc = &replies[i]["incremental"];
+        let transfer = &inc["transfer"];
+        assert_eq!(transfer["reused_frames"], hits, "{}", replies[i]);
+        assert_eq!(transfer["rebuilt_frames"], 2 - hits);
+        let image = fs::read(root.join(&steps[i][4]).join("image.bit")).unwrap();
+        assert_eq!(image, [byte, 0x80]);
+        let clean = format!("clean-{i}");
+        let mut args = steps[i].clone();
+        args[4] = clean.clone();
+        if i != 5 {
+            args.truncate(5);
+        }
+        let reference = once(&root, args, None);
+        assert_eq!(fs::read(root.join(clean).join("image.bit")).unwrap(), image);
+        assert_eq!(reference["timing_analysis"], replies[i]["timing_analysis"]);
+        assert_eq!(reference["sources"], replies[i]["sources"]);
+    }
+    let state: Value =
+        serde_json::from_slice(&fs::read(root.join("start/checkpoint.json")).unwrap()).unwrap();
+    let saved = &state["payload"]["state"]["proposal"];
+    assert!(saved.get("frames").is_none() && saved.get("timing").is_none());
+    fs::remove_dir_all(root).unwrap();
+}
