@@ -134,3 +134,32 @@ bash experiments/stage187/gm/counter.sh "$XUMI" "$DATA_ROOT" "$RUNNER_TEMP/evide
 `decoded/decoded.txt`、`decoded/replay.v` 和 `decoded/reference.log`，
 再看 `occupancy.json` 的配置与路线核对、汇总中的 `timing` 和 `faults.json` 的拒绝与恢复。
 若末尾的资源门槛失败，保留各项已完成的结果；未执行的项不作通过处理。
+
+### 首次偏差：表内寄存 I1 的建立时间
+
+[Actions 53185555446](https://github.com/DreamZora/xumi/actions/runs/53185555446/job/164698874260)
+在 [`140eb07e`](evidence/53185555446/revision) 的 [counter.py 第 119 行](https://github.com/DreamZora/xumi/blob/140eb07e489f496aec1aab5b721b8dff2d41587441df0810eca7c80fb6d85744/experiments/stage187/gm/counter.py#L119)
+[拒绝了 619 ps](evidence/53185555446/failure.log)，上文首次手算的 614 ps 是错的。
+保留该次 [12 份交付和回放](evidence/53185555446/counter.tar.gz)
+及[故障记录](evidence/53185555446/faults.json)。三种子都观察到 29 → 17 → 14 个配置槽，
+但未执行完表内寄存模式的逐路时序复核，不能把该次计作通过。
+
+**错在读取了下一条记录。** [Peppercorn 1.15 原始库](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/delay/cc_worst_spd_dly.dly)
+解压后，[80 字节的 Tdel_rec](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/timing.py#L74-L105)
+先存六个小端有符号整数，再存 4 字节选择、1 字节名长，之后才是名称。初次按名称后面读到的数值
+是下一条弧的转发列。[48 字节的 Tdel_rec_tri](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/timing.py#L108-L131)
+从名称前 17 字节取三列建立时间，不能从旧包总值倒减。
+
+| 名称 | 记录起始字节 | 上升 min / typ / max (ps) | 下降 min / typ / max (ps) |
+| --- | ---: | --- | --- |
+| `_SEQ_IN1_FF2_D` | 1915728 | 428 / 486 / 545 | 421 / 487 / 554 |
+| `_SEQ_IN2_FF2_D` | 1916528 | 386 / 452 / 519 | 400 / 453 / 507 |
+| `_SEQ_IN5_FF1_D` | 1918848 | 328 / 361 / 394 | 326 / 373 / 420 |
+| `_SEQ_IN6_FF1_D` | 1919648 | 278 / 329 / 380 | 295 / 326 / 358 |
+| `Setup_time_D_L_to_CL` | 12809764 | 100 / 100 / 100 | 同一要求 |
+
+因此 I0 为 `max(554,420)+100=654`，I1 为 `max(519,380)+100=619`。
+旧手算用 601 代替 554，又从 654 倒减得到错误的建立项 53，两个错误在 I0 上相消。
+在 I1 上，转发高估 42 ps，建立项低估 47 ps，故合计恰少 5 ps。
+复验须从独立原件解析所有表项和两路时钟至 Q，显式拒绝原 614 ps 后核对真实包，
+复跑三种子、故障与全部路径。不能把正常解码或原生报告用作时间预期。

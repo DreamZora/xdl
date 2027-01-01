@@ -1,0 +1,12 @@
+2027-01-01T19:17:02.7079604Z Traceback (most recent call last):
+2027-01-01T19:17:02.7082533Z   File "<frozen runpy>", line 198, in _run_module_as_main
+2027-01-01T19:17:02.7082852Z   File "<frozen runpy>", line 88, in _run_code
+2027-01-01T19:17:02.7083289Z   File "/home/runner/work/xumi/xumi/experiments/stage187/gm/counter.py", line 144, in <module>
+2027-01-01T19:17:02.7083860Z     run(*(Path(arg) for arg in sys.argv[1:]))
+2027-01-01T19:17:02.7084148Z     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2027-01-01T19:17:02.7084679Z   File "/home/runner/work/xumi/xumi/experiments/stage187/gm/counter.py", line 119, in run
+2027-01-01T19:17:02.7085362Z     require(observed == {"setup": {"I0": 654, "I1": 614}, "tcq": {"Q": 475}}, observed)
+2027-01-01T19:17:02.7085795Z     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2027-01-01T19:17:02.7086197Z   File "/home/runner/work/xumi/xumi/experiments/stage197/reference.py", line 22, in require
+2027-01-01T19:17:02.7086565Z     raise ValueError(reason)
+2027-01-01T19:17:02.7086838Z ValueError: {'setup': {'I0': 654, 'I1': 619}, 'tcq': {'Q': 475}}
