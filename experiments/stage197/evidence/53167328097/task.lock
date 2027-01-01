@@ -1,0 +1,25 @@
+{
+  "format": "xumi-extensions-v2",
+  "packages": {
+    "gatemate.ccgm1a1": {
+      "dependencies": [],
+      "files": {
+        "cpe.hpp": "785a4a18f40bf0b35f78fe3c89e146162ca685e738787a6a57410d7e427b9132",
+        "package.toml": "e2fb24bddc21b06a27a88053117005d2ff361e8b5f05d55a3f6df9367cf34e02",
+        "physical.toml": "19674c65f9021654e3ae9235f02e973034f8666d648d3adcc8b658eadf0ff251",
+        "ram.hpp": "29dcff7fc89fcb27cff5c0f82edbb6fc72890e459e30e3a833f54ac63274a032",
+        "restore.cpp": "1acf5c76775b849b54ed756ca4f4a889a385f48dcd7a137b8b0325cdcb5abc79",
+        "synth.ys": "2985cd0aaae420ffbfcaa3556178051715e7eb9e2ad0d251fff772fa911becbc"
+      },
+      "path": "extensions/gatemate/ccgm1a1",
+      "schema": 2,
+      "tasks": [
+        "route"
+      ],
+      "version": "1.0.0"
+    }
+  },
+  "roots": {
+    "gatemate.ccgm1a1": "gatemate.ccgm1a1"
+  }
+}

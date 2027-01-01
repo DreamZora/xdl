@@ -1,0 +1,20 @@
+{
+  "debug": "build",
+  "fastest_seed": "sample count",
+  "no_pnr_sta": "stage list",
+  "timing_disabled": "tool arguments",
+  "zero_duration": "timeline",
+  "truncated_total": "elapsed",
+  "lost_pin": "coverage",
+  "bad_frequency": "setup estimate",
+  "failed_replay": "failed step",
+  "timeout": "failed step",
+  "deleted_endpoint": {
+    "rejected": [
+      "$auto$ff.cc:266:slice$6542",
+      "DIN",
+      "posedge $iopadmap$clk"
+    ],
+    "restored_endpoints": 44
+  }
+}

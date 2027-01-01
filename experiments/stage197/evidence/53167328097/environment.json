@@ -1,0 +1,45 @@
+{
+  "execution": "external_only",
+  "board": "not_run",
+  "signoff": false,
+  "independent_routing": false,
+  "hold": "not_checked",
+  "external_io": "not_checked",
+  "part": "CCGM1A1-FBGA324",
+  "date_utc": "2027-01-01T16:46:32.496229+00:00",
+  "revision": "952f18eea72ef5b24f2760a6d9853f137ddf7687ef2e20d108c3ea94e8a532cb",
+  "checkout_revision": "952f18eea72ef5b24f2760a6d9853f137ddf7687ef2e20d108c3ea94e8a532cb",
+  "run": "53167328097",
+  "attempt": "1",
+  "host": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "paths": {
+    "xumi": "/home/runner/work/xumi/xumi/target/release/xumi",
+    "checkout": "/home/runner/work/xumi/xumi",
+    "gm": "/home/runner/work/_temp/eda-gatemate",
+    "helper": "/tmp/tmp3_drgn4r/gmrestore"
+  },
+  "sources": [
+    "gatemate",
+    "https://github.com/YosysHQ/nextpnr/tree/4f840b1d7d5fddc0f15aebb8126e65423e70dfd6",
+    "https://github.com/YosysHQ/prjpeppercorn/tree/c9fbd13c7d671a41285d2cc176842a601611ea3e",
+    "https://github.com/YosysHQ/prjpeppercorn-test-cases/tree/d803f0b5b5578d0452d0db894e43ee31fb01ffa0"
+  ],
+  "packages": {
+    "iverilog": "12.0-3",
+    "yosys": "0.52-2",
+    "yosys-abc": "0.52-2"
+  },
+  "xumi_version": "xumi 0.1.0-alpha.1",
+  "xumi_profile": "release",
+  "cmake_recipe": "MinSizeRel",
+  "yosys_version": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "nextpnr_version": "\"nextpnr-himbaechel\" -- Next Generation Place and Route (Version 4f840b1d7d5fddc0f15aebb8126e65423e70dfd6)",
+  "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+}
