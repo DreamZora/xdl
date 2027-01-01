@@ -1,0 +1,285 @@
+//! Placement followed by negotiated-congestion routing on a data-only graph.
+//! Site pins and site settings are hard requirements. Other nets' routes may
+//! compete during search, but no contested conductor or setting can be emitted.
+mod place;
+mod search;
+
+use super::{site_writes, Circuit, Device, Edge, Graph, Layout, Net, PinMap, Wire, Write};
+use search::Search;
+use std::cmp::Reverse;
+use std::collections::{BTreeMap, HashSet};
+
+type Hop = (Wire, usize);
+
+fn check_bindings(circuit: &Circuit, pins: &PinMap) -> Result<(), String> {
+    let mut bound = HashSet::new();
+    let mut driven = HashSet::new();
+    for cell in &circuit.cells {
+        if matches!(cell.kind.as_str(), "input" | "clock" | "output") {
+            let pad = pins
+                .get(&cell.name)
+                .ok_or_else(|| format!("{}: missing pad", cell.name))?;
+            if !bound.insert(pad) {
+                return Err(format!("{}: pad {pad} already used", cell.name));
+            }
+        }
+        for net in cell.outputs.values() {
+            if !driven.insert(net) {
+                return Err(format!("{}: multiple drivers for net {net}", cell.name));
+            }
+        }
+    }
+    if bound.len() != pins.len() {
+        return Err("pin constraint without a port".into());
+    }
+    for cell in &circuit.cells {
+        for (pin, net) in &cell.inputs {
+            if !driven.contains(net) {
+                return Err(format!("{}.{pin}: no driver for net {net}", cell.name));
+            }
+        }
+    }
+    Ok(())
+}
+
+struct Tree {
+    net: Net,
+    source: Wire,
+    sinks: Vec<Wire>,
+    route: Vec<Hop>,
+}
+
+#[derive(Default)]
+struct Load {
+    terminal: Option<Net>,
+    users: u32,
+    history: u32,
+    // During a single net's search: 0 = unset, 1 = true phase, 2 = inverse.
+    branch: u8,
+}
+
+struct Occupancy<'a> {
+    graph: &'a Graph,
+    wires: Vec<Load>,
+    // 0 = free, 1 = explicitly low, 2 = explicitly high.
+    fixed: Vec<u8>,
+    // Count all requests by address and value. Sharing identical settings
+    // (for example enabling a clock column) consumes no extra capacity.
+    requests: Vec<[u32; 2]>,
+    penalty: u32,
+}
+
+impl<'a> Occupancy<'a> {
+    fn bind(
+        graph: &'a Graph,
+        circuit: &Circuit,
+        device: &Device,
+        sites: &[usize],
+    ) -> Result<(Self, Vec<Tree>), String> {
+        let mut wires: Vec<Load> = (0..device.wires).map(|_| Load::default()).collect();
+        let mut fixed = vec![0; device.bits as usize];
+        let mut trees = BTreeMap::new();
+        for (cell, &index) in circuit.cells.iter().zip(sites) {
+            let site = &device.sites[index];
+            for w in site_writes(cell, site)? {
+                fixed[(w >> 1) as usize] = setting(w);
+            }
+            for (pin, &net) in &cell.outputs {
+                let source = site.pins[pin];
+                wires[source as usize].terminal = Some(net);
+                trees.insert(
+                    net,
+                    Tree {
+                        net,
+                        source,
+                        sinks: Vec::new(),
+                        route: Vec::new(),
+                    },
+                );
+            }
+        }
+        for (cell, &index) in circuit.cells.iter().zip(sites) {
+            for (pin, net) in &cell.inputs {
+                let wire = device.sites[index].pins[pin];
+                wires[wire as usize].terminal = Some(*net);
+                trees.get_mut(net).unwrap().sinks.push(wire);
+            }
+        }
+        let mut trees: Vec<_> = trees.into_values().collect();
+        trees.sort_by_key(|tree| Reverse(tree.sinks.len()));
+        let usage = Self {
+            graph,
+            wires,
+            fixed,
+            requests: vec![[0; 2]; device.bits as usize],
+            penalty: 16,
+        };
+        Ok((usage, trees))
+    }
+
+    fn conflicts(&self, edge: Edge) -> bool {
+        self.graph
+            .settings(edge)
+            .iter()
+            .any(|&w| self.requests[(w >> 1) as usize][((w & 1) ^ 1) as usize] != 0)
+    }
+
+    fn step_cost(&self, edge: Edge) -> Option<u32> {
+        let load = &self.wires[edge.to as usize];
+        let mut contested = load.users > 0;
+        for &w in self.graph.settings(edge) {
+            let addr = (w >> 1) as usize;
+            if self.fixed[addr] != 0 && self.fixed[addr] != setting(w) {
+                return None;
+            }
+            contested |= self.requests[addr][((w & 1) ^ 1) as usize] != 0;
+        }
+        // Delay is a tie breaker for routing, not a timing analysis.
+        Some(
+            8 + (edge.delay_ps / 256).min(3)
+                + load.history
+                + if contested { self.penalty } else { 0 },
+        )
+    }
+
+    fn account(&mut self, route: &[Hop], add: bool) {
+        let change = |count: &mut u32| {
+            if add {
+                *count += 1;
+            } else {
+                *count -= 1;
+            }
+        };
+        for &(from, index) in route {
+            let edge = self.graph.edges[from as usize][index];
+            change(&mut self.wires[edge.to as usize].users);
+            for &w in self.graph.settings(edge) {
+                change(&mut self.requests[(w >> 1) as usize][(w & 1) as usize]);
+            }
+        }
+    }
+
+    fn contested(&mut self, tree: &Tree) -> bool {
+        let mut reroute = false;
+        for &(from, index) in &tree.route {
+            let edge = self.graph.edges[from as usize][index];
+            if self.wires[edge.to as usize].users > 1 || self.conflicts(edge) {
+                self.wires[edge.to as usize].history += 8;
+                reroute = true;
+            }
+        }
+        reroute
+    }
+
+    fn connect(&mut self, search: &mut Search, tree: &mut Tree, seed: u64) -> Result<(), String> {
+        self.account(&tree.route, false);
+        tree.route.clear();
+        let mut temporary = Vec::new();
+        let mut trunk = vec![tree.source];
+        self.wires[tree.source as usize].branch = 1;
+        tree.sinks
+            .sort_unstable_by_key(|&wire| place::mix(seed ^ u64::from(wire)));
+        for &sink in &tree.sinks {
+            if self.wires[sink as usize].branch == 1 {
+                continue;
+            }
+            let path = search.branch(self, tree.net, &trunk, sink).ok_or_else(|| {
+                format!(
+                    "net {}: no compatible path from wire {} to wire {sink} with positive polarity",
+                    tree.net, tree.source
+                )
+            })?;
+            for &(from, index) in &path {
+                let edge = self.graph.edges[from as usize][index];
+                let inverted = self.wires[from as usize].branch == 2;
+                self.wires[edge.to as usize].branch = 1 + u8::from(inverted ^ edge.invert);
+                trunk.push(edge.to);
+                for &w in self.graph.settings(edge) {
+                    let addr = (w >> 1) as usize;
+                    if self.fixed[addr] == 0 {
+                        self.fixed[addr] = setting(w);
+                        temporary.push(addr);
+                    }
+                }
+            }
+            tree.route.extend(path);
+        }
+        for wire in trunk {
+            self.wires[wire as usize].branch = 0;
+        }
+        for addr in temporary {
+            self.fixed[addr] = 0;
+        }
+        self.account(&tree.route, true);
+        Ok(())
+    }
+
+    fn route(
+        mut self,
+        mut trees: Vec<Tree>,
+        search: &mut Search,
+        seed: u64,
+    ) -> Result<BTreeMap<Net, Vec<Hop>>, String> {
+        let mut pending: Vec<_> = (0..trees.len()).collect();
+        for round in 0..32 {
+            let salt = place::mix(seed ^ round);
+            for &index in &pending {
+                self.connect(search, &mut trees[index], salt)?;
+            }
+            pending.clear();
+            for (index, tree) in trees.iter().enumerate() {
+                if self.contested(tree) {
+                    pending.push(index);
+                }
+            }
+            if pending.is_empty() {
+                return Ok(trees.into_iter().map(|t| (t.net, t.route)).collect());
+            }
+            pending.sort_unstable_by_key(|&i| place::mix(salt ^ i as u64));
+            self.penalty += 12;
+        }
+        Err(format!(
+            "routing congestion: {} nets still share wires or require conflicting settings (including net {})",
+            pending.len(), trees[pending[0]].net
+        ))
+    }
+}
+
+fn setting(w: Write) -> u8 {
+    1 + (w & 1) as u8
+}
+
+/// Place and route using an explicit, validated device graph. Routing failure
+/// means no legal answer was found in the search budget, not impossibility.
+pub fn place_route(
+    circuit: &Circuit,
+    device: &Device,
+    graph: &Graph,
+    pins: &PinMap,
+    mut seed: u64,
+) -> Result<Layout, String> {
+    check_bindings(circuit, pins)?;
+    if graph.edges.len() != device.wires as usize {
+        return Err("routing graph and device wire counts differ".into());
+    }
+    let mut search = None;
+    let mut failure = String::new();
+    for _ in 0..6 {
+        let sites = match place::place(circuit, device, graph, pins, seed) {
+            Ok(sites) => sites,
+            Err(reason) => {
+                failure = reason;
+                seed = place::mix(seed);
+                continue;
+            }
+        };
+        let (usage, trees) = Occupancy::bind(graph, circuit, device, &sites)?;
+        let search = search.get_or_insert_with(|| Search::new(graph));
+        match usage.route(trees, search, seed) {
+            Ok(routes) => return Ok(Layout { sites, routes }),
+            Err(reason) => failure = reason,
+        }
+        seed = place::mix(seed);
+    }
+    Err(failure)
+}
