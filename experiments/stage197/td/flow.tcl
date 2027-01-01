@@ -40,6 +40,8 @@ measure settings {
     preset phy.txt
     set_param flow thread 1
     set_param flow qor_monitor on
+    set_param rtl directive:async_reg on
+    set_param place async_reg on
     # This is the placement command emitted by TD's multi-seed run.
     set_param place seed $env(SEED)
     report_param -detail
@@ -56,6 +58,7 @@ measure gate_reports {
     read_sdc ./top.sdc
     report_qor -step gate -file gate_report.qor
     report_area -io_info -file gate.area
+    get_cells -filter {ASYNC_REG == true} -verbose
 }
 measure place {place}
 measure place_reports {

@@ -71,21 +71,31 @@ def inspect(work, sample, pins, log):
         settings = (work / (stem + ".txt")).read_text().splitlines()
         require(bool(settings) == (case[stem] != default), "unexpected preset export")
         require(all(f'start command "{line}"' in log for line in settings), "missing preset assignments")
-    require(not re.search(r"\b(?:ERROR:|SYN-6021|USR-8226)", log), "TD diagnostic")
+    require(not re.search(r"\b(?:ERROR:|SYN-5011|SYN-6021|USR-8226)", log), "TD diagnostic")
 
     image = work / "design.bit"
     require(image.is_file() and image.stat().st_size > 0, "missing bitstream")
     sample["image_bytes"] = image.stat().st_size
     sample["resources"] = {name: stage(work, name, case["top"]) for name in ("gate", "place", "route")}
+    # A nonzero QoR count alone misses the first RX stage absorbed by a PAD.
+    release = "released_reg" if case["design"] == "hand_blink" else "xumi$sys$release_reg"
+    wanted = {f"{release}[0]", f"{release}[1]"}
+    if case["top"] == "yadan_monitor":
+        wanted.update(("sampled_reg", "xumi$sampled$meta_reg"))
+    cells = field(log, r"^get_cells num\[\d+\] : (.+)$", "synchronizer cells").split()
+    require(set(cells) == wanted and len(cells) == sample["resources"]["gate"]["qor"]["#async_reg"],
+            "missing or extra synchronizer")
+    sample["gate_sync_cells"] = cells
     route_log = log.partition('start command "route"')[2]
     slices = require(re.search(r"(\d+) mslices, (\d+) lslices", route_log), "route input mix")
     sample["route_input"] = dict(mslices=int(slices[1]), lslices=int(slices[2]))
     area = report(work, "route.area")
-    io = re.findall(r"^\s*(\w+)\s+(INPUT|OUTPUT|INOUT)\s+(P\d+)\s+(\w+)\s+PAD\s+(\S+)\s+(\w+)", area, re.M)
+    io = re.findall(r"^\s*(\w+)\s+(INPUT|OUTPUT|INOUT)\s+(P\d+)\s+(\w+)\s+PAD\s+(\S+)\s+(\w+)\s+(\w+)", area, re.M)
     require(len(io) == len(pins) == sample["resources"]["route"]["utilization"]["pad"], "IO count")
-    require({p: (direction, pin, standard) for p, direction, pin, standard, _, _ in io} == pins, "pin binding")
-    sample["io"] = [dict(name=p, direction=d, pin=n, standard=s, drive=drive, pull=pull)
-                    for p, d, n, s, drive, pull in io]
+    require({p: (direction, pin, standard) for p, direction, pin, standard, _, _, _ in io} == pins, "pin binding")
+    sample["io"] = [dict(name=p, direction=d, pin=n, standard=s, drive=drive, pull=pull, pack=pack)
+                    for p, d, n, s, drive, pull, pack in io]
+    require(all(p["pack"] == "NONE" for p in sample["io"] if p["name"] == "rx"), "RX register packed")
 
     for name in ("exceptions", "ignored"):
         report(work, name + ".rpt")

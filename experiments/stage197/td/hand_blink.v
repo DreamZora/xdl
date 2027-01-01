@@ -1,6 +1,6 @@
 // Independently written YADAN reference. The button asserts reset asynchronously.
 module yadan_blink(input clk, input key_n, output reg led);
-    reg [1:0] released;
+    (* ASYNC_REG = "TRUE" *) reg [1:0] released;
     reg [22:0] phase;
 
     always @(posedge clk or negedge key_n) begin

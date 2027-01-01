@@ -92,8 +92,11 @@ def inputs(args, sample, work, deadline):
         code = execute(args.out, sample, "xumi", mounts, command, deadline)
         require(code == 0, "timeout" if code == 124 else "xumi_failed")
         shutil.copyfile(rtl / "top.v", src / "top.v")
-    adc = "".join(f"set_pin_assignment {{{port}}} {{LOCATION={pin}; IOSTANDARD=LVCMOS33;}}\n"
-                  for port, (_, pin) in pins.items())
+    adc = ""
+    for port, (_, pin) in pins.items():
+        # Keep the first RX synchronizer register visible beside the second one.
+        pack = " PACKREG=OFF;" if port == "rx" else ""
+        adc += f"set_pin_assignment {{{port}}} {{LOCATION={pin}; IOSTANDARD=LVCMOS33;{pack}}}\n"
     save_report(src / "top.adc", adc)
     save_report(src / "top.sdc", "create_clock -name clk -period 41.666666 [get_ports {clk}]\n")
     shutil.copyfile(HERE / "flow.tcl", src / "flow.tcl")
