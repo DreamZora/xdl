@@ -30,6 +30,7 @@ echo "$out"
 | CI 的 `target_scope` 或独立工作流的 `scope` | 实际执行 |
 | --- | --- |
 | `tools` | 两种工具链、上述 HX / UP5K 独立回放和 GateMate 寄存器自检 |
+| `reference` | [GateMate 外部参考计时](../../experiments/stage197/README.md)，单独运行两窗共 28 轮。只测仓库固定的工具链，不能用来判定原生实现或厂商胜负 |
 | `probe` | 两种工具链自检、iCE40 基线及 181 的两组独立工具探针。仅用于调试适配器 |
 | `175` | iCE40 基线和 `bash experiments/stage175/check.sh "$XUMI" "$RUNNER_TEMP/evidence/stage175"` |
 | `179` | `python3 -B -m experiments.stage179.hardware "$XUMI" "$RUNNER_TEMP/evidence/stage179"`，以 HX8K 对照类型化通路 |

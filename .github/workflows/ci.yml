@@ -8,12 +8,12 @@ on:
         description: 'Select the full CI or a manual acceptance group'
         type: choice
         default: standard
-        options: [standard, kits, delivery, targets, systems, measure, '183', replay-edits]
+        options: [standard, kits, delivery, targets, systems, measure, '183', replay-edits, pir]
       target_scope:
         description: 'Boardless checks when validation is targets'
         type: choice
         default: tools
-        options: [tools, probe, data, native, '175', '179', '181', '183', all]
+        options: [tools, probe, data, native, '175', '179', '181', '183', all, reference]
       ai_action:
         description: 'Frozen paired editing: prepare or grade'
         required: false
@@ -47,6 +47,36 @@ defaults:
     shell: bash
 
 jobs:
+  pir:
+    if: github.event_name == 'workflow_dispatch' && inputs.validation == 'pir'
+    name: Physical implementation and device contracts
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check evidence and compiler interfaces
+        run: |
+          python3 -B -m experiments.evidence_guard f2976c1e
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rustfmt,clippy
+          cargo fmt --check
+          cargo test --locked --test implement --test 'fabric_*' --no-fail-fast
+          cargo clippy --locked --all-targets -- -D warnings
+      - name: Build the release executable for same-host comparisons
+        run: |
+          cargo build --locked --release --bin xumi
+          git rev-parse HEAD > target/release/revision.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pir-linux-x86_64
+          retention-days: 7
+          path: |
+            target/release/xumi
+            target/release/revision.txt
+          if-no-files-found: error
+
   rust:
     if: github.event_name != 'workflow_dispatch' || (inputs.ai_action == '' && (inputs.validation == 'standard' || inputs.validation == ''))
     name: Rust and release contracts

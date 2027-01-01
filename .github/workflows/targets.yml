@@ -6,7 +6,7 @@ on:
       scope:
         type: choice
         description: Select target checks
-        options: [all, tools, probe, data, native, '175', '179', '181', '183']
+        options: [all, tools, probe, data, native, '175', '179', '181', '183', reference]
         default: all
   workflow_call:
     inputs:
@@ -29,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        family: ${{ fromJSON((inputs.scope == '175' || inputs.scope == '179') && '["ice40"]' || (inputs.scope == '181') && '["gatemate"]' || '["ice40","gatemate"]') }}
+        family: ${{ fromJSON((inputs.scope == '175' || inputs.scope == '179') && '["ice40"]' || (inputs.scope == '181' || inputs.scope == 'reference') && '["gatemate"]' || '["ice40","gatemate"]') }}
     env:
       RUSTUP_TOOLCHAIN: '1.99.0'
       FAMILY: ${{ matrix.family }}
@@ -43,7 +43,7 @@ jobs:
           fetch-depth: 0
       - name: Record candidate and target scope
         run: |
-          case "$SCOPE" in all|tools|probe|data|native|175|179|181|183) ;; *) exit 2 ;; esac
+          case "$SCOPE" in all|tools|probe|data|native|175|179|181|183|reference) ;; *) exit 2 ;; esac
           mkdir "$RUNNER_TEMP/evidence"
           git rev-parse HEAD > "$RUNNER_TEMP/evidence/revision"
           echo "DATA_ROOT=$RUNNER_TEMP/device-data" >> "$GITHUB_ENV"
@@ -138,6 +138,9 @@ jobs:
       - name: Exercise GateMate capture, hold, missing DB and image decoding
         if: steps.tools.outcome == 'success' && matrix.family == 'gatemate'
         run: bash .github/targets/gatemate.sh
+      - name: Time the pinned external GateMate reference with independent checks
+        if: inputs.scope == 'reference'
+        run: python3 -B -m experiments.stage197.gatemate "$XUMI" --out "$RUNNER_TEMP/evidence/stage197"
       - name: Probe the two GateMate designs before adapter integration
         if: "!cancelled() && matrix.family == 'gatemate' && inputs.scope == 'probe' && steps.build.outcome == 'success'"
         run: bash experiments/stage181/probe.sh "$XUMI" "$RUNNER_TEMP/evidence/stage181"
