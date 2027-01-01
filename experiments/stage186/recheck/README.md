@@ -26,3 +26,5 @@
 - [上游局部回滚](../../../docs/studies/pir-regressions.md)的风险在于误释放其他支路。使用[现有重布测试](../../../tests/fabric_router.rs)覆盖共享、撤回、重试与支路多线程；复用[配置崩坏与恢复](../../../tests/fabric_configuration.rs)，分别在整网与支路回归中核对原开关身份。
 - 两族在原 186 任务末尾各做单项消融。A/R 仅还原 `057a3677f440d4a3563f671aa7197a4612fabc7bb10aa17bd596bc7df9148699:src/fabric/pnr.rs`，B 原样，另有相同的 CLI 原件。各族固定 HX8K 的 `single_lut`、`workload` 或 CCGM1A1 的 `single_lut`、`masked_bank`，仍分两窗各九轮，三个种子轮换。每次用[原分段探针](../benchmark/fabric_measure.rs)重新放置、寻路，比较交付的布局与镜像。两族均需额外核实四器件 48 项原覆盖无交付差异。
 - 主项是单 LUT 已建索引后的搜索 `indexed_route_ns`，另列 `pnr_ns` 及配置复查时间；同上两窗门槛。组内任一复杂设计的搜索或含索引时间两窗都增加超过 5% 和同版波动，不采用。单项消融不推算 CLI 峰值或等待，后者仍按 186 全程相对起点的独立结果判定。双峰是否消除另看固定种子在默认分配器下的实际记录。
+
+同一 `target_scope=186` 在表扫描之后分别执行 `bash experiments/stage186/recheck/run.sh "$RUNNER_TEMP/pir186"`。两族的 `pages/rows.jsonl` 和 `pages/summary.json` 记录每个设计的原始数据和两窗分位数，合计每族 108 次。此后仅 GateMate 任务继续执行前述标记消融，沿用原 `recheck/` 路径及字段。
