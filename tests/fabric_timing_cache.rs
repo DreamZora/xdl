@@ -201,7 +201,7 @@ delay_ps=7
     }
 }
 
-fn condition_fixture() -> Case {
+fn condition_fixture(alternate: bool) -> Case {
     let extra = r#"
 [modes.select]
 role="logic"
@@ -232,8 +232,62 @@ base=5
         .replace("\"stored\"]", "\"stored\",\"select\",\"extra\"]")
         .replacen("\"state\"]", "\"state\",\"select\",\"extra\"]", 1)
         .replace("rising = false, bit = 3", "rising = false, bit = 4");
-    let mut part = compile(&format!("{source}\n{extra}")).unwrap();
+    let mut data = format!("{source}\n{extra}");
+    if alternate {
+        data = data
+            .replacen(
+                r#""stored","select","extra"]"#,
+                r#""stored","select","extra","alternate","secondary"]"#,
+                1,
+            )
+            .replacen(
+                r#""state","select","extra"]"#,
+                r#""state","select","extra","spare"]"#,
+                1,
+            )
+            .replace(
+                r#"banks = {"1" = "west"}"#,
+                r#"banks = {"1" = "west","4" = "west"}"#,
+            )
+            .replace(r#"sources = ["1"]"#, r#"sources = ["1","4"]"#)
+            .replace("dynamic = false", "dynamic = true")
+            .replace("switches = {tree =", "switches = {port_b=[1,2],tree =");
+        data.push_str(
+            r#"
+[scenarios.network.controllers.unit.inputs."4"]
+site="spare"
+terminal="secondary"
+switches=["port_b"]
+
+[[sites]]
+name="spare"
+mode="reference"
+pad="4"
+resources=["spare"]
+x=0
+y=4
+pins={pulse="alternate"}
+
+[[switches]]
+name="port_b"
+from="alternate"
+to="secondary"
+writes=[{bit=5,value=false}]
+"#,
+        );
+    }
+    let mut part = compile(&data).unwrap();
     let mut pins: Value = serde_json::from_str(CLOCK_PINS).unwrap();
+    if alternate {
+        pins["clock_plan"]["references_hz"]["4"] = json!(100000000);
+        pins["clock_plan"]["events"]["unit"]
+            .as_array_mut()
+            .unwrap()
+            .push(json!({
+                "at_ps":20000,"source":"4","present":true,"enable":true,
+                "reset":false,"acquired":true,"expect_locked":true,"expect_valid":true
+            }));
+    }
     part.bindings["clock_plan"] = pins["clock_plan"].take();
     let circuit = serde_json::from_value(json!({"cells":[
         {"name":"clk","kind":"clock","inputs":{},"outputs":{"O":0},"params":[]},
@@ -269,7 +323,7 @@ base=5
 
 #[test]
 fn a_conditional_falling_arc_cannot_mask_the_default_rising_arc() {
-    let mut case = condition_fixture();
+    let mut case = condition_fixture(false);
     let (before, _) = case.run(None);
     let mut cache = case.capture(&before);
     for (cell, bit, high, low) in [
@@ -307,4 +361,32 @@ fn a_conditional_falling_arc_cannot_mask_the_default_rising_arc() {
         }
         cache = case.capture(&report);
     }
+}
+
+#[test]
+fn an_edit_that_disables_the_alternate_clock_must_not_reuse_the_old_report() {
+    let mut case = condition_fixture(true);
+    let (original, _) = case.run(None);
+    assert_eq!(original["scenarios"]["network"]["backup_roots"], json!([8]));
+    let prior = case.capture(&original);
+    case.circuit.cells[5].params[0] = 1;
+    for saved in [None, Some(&prior)] {
+        let error = analyze_incremental(
+            &case.part.device,
+            &case.part.graph,
+            &case.circuit,
+            &case.layout,
+            &case.constraints,
+            &case.part.bindings,
+            saved,
+        )
+        .unwrap_err();
+        assert!(
+            error.contains("conflicting configuration writes at bit 5"),
+            "{error}"
+        );
+    }
+    case.circuit.cells[5].params[0] = 0;
+    let (recovered, _) = case.run(Some(&prior));
+    assert_eq!(original, recovered);
 }

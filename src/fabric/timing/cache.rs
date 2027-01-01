@@ -53,7 +53,13 @@ impl TimingCache {
             .flat_map(|c| c["clock_edges"].as_array().into_iter().flatten())
             .filter_map(|edge| edge["bit"].as_u64().map(|b| b as u32))
             .collect();
-        if relevant.is_empty() {
+        // A selected backup can depend on a configuration bit even when
+        // that bit is not a clock_edges condition. Recheck its physical
+        // path, capacity and alternate input delays on parameter changes.
+        let backup = self.report["scenarios"]["network"]
+            .get("backup_roots")
+            .is_some();
+        if relevant.is_empty() && !backup {
             return false;
         }
         for ((a, b), &id) in self
@@ -63,6 +69,9 @@ impl TimingCache {
             .zip(&circuit.cells)
             .zip(&self.layout.sites)
         {
+            if backup && a.params != b.params {
+                return true;
+            }
             for (i, (old, new)) in a.params.iter().zip(&b.params).enumerate() {
                 if old != new
                     && device.sites[id].params[i]
