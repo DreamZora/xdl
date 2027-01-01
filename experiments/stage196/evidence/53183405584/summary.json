@@ -1,0 +1,75 @@
+{
+  "frozen": "43051ffcd529a2b0762adc55377ea27983132b993e6634707b5b2936b585560f",
+  "sealed": "6e7099379bcc59ed38ec18f25044c715d3c164979f37fbdbfe9f304386e2a308",
+  "revision": "81804ece64ef970ffe01c2ccdf40e1365da76a3594fdddd1bd142088de36206c",
+  "run": "53183405584",
+  "host": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "seeds": [
+    1,
+    7,
+    41
+  ],
+  "builds": {
+    "default": {
+      "delta": {
+        "status": "failed",
+        "counts": {
+          "passed": 48,
+          "failed": 66,
+          "not_run": 9
+        },
+        "first_failure": [
+          "delta/iris/1/base"
+        ],
+        "diagnostic": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: palm: resource 10 occupied by palm; cut-2: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-3: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-4: no feasible placement and routing for this mapping: palm: resource 10 occupied by palm; compact-swap: no feasible placement and routing for this mapping: palm: resource 10 occupied by palm; cut-2-swap: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-3-swap: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-4-swap: no feasible placement and routing for this mapping: palm: resource 10 occupied by palm; cut-2-replicated: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-2-swap-replicated: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed\n"
+      },
+      "relay": {
+        "status": "failed",
+        "counts": {
+          "passed": 28,
+          "failed": 295,
+          "not_run": 15
+        },
+        "first_failure": [
+          "relay/lock"
+        ],
+        "diagnostic": "{\"code\":\"E_TIMING_TARGET\",\"diagnostic\":{\"code\":\"E_TIMING_TARGET\",\"event\":null,\"instance\":\"beam_relay\",\"message\":\"expected a data input port, got beam_relay.rst\",\"params\":{},\"primary\":{\"column\":11,\"end_column\":14,\"file\":\"bench.xumt\",\"line\":3},\"secondary\":null},\"message\":\"expected a data input port, got beam_relay.rst\",\"status\":\"failed\",\"test\":null,\"unit\":\"@root\"}\n"
+      }
+    },
+    "static-orc": {
+      "delta": {
+        "status": "failed",
+        "counts": {
+          "passed": 48,
+          "failed": 66,
+          "not_run": 9
+        },
+        "first_failure": [
+          "delta/iris/1/base"
+        ],
+        "diagnostic": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: palm: resource 10 occupied by palm; cut-2: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-3: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-4: no feasible placement and routing for this mapping: palm: resource 10 occupied by palm; compact-swap: no feasible placement and routing for this mapping: palm: resource 10 occupied by palm; cut-2-swap: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-3-swap: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-4-swap: no feasible placement and routing for this mapping: palm: resource 10 occupied by palm; cut-2-replicated: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-2-swap-replicated: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed\n"
+      },
+      "relay": {
+        "status": "failed",
+        "counts": {
+          "passed": 28,
+          "failed": 295,
+          "not_run": 15
+        },
+        "first_failure": [
+          "relay/lock"
+        ],
+        "diagnostic": "{\"code\":\"E_TIMING_TARGET\",\"diagnostic\":{\"code\":\"E_TIMING_TARGET\",\"event\":null,\"instance\":\"beam_relay\",\"message\":\"expected a data input port, got beam_relay.rst\",\"params\":{},\"primary\":{\"column\":11,\"end_column\":14,\"file\":\"bench.xumt\",\"line\":3},\"secondary\":null},\"message\":\"expected a data input port, got beam_relay.rst\",\"status\":\"failed\",\"test\":null,\"unit\":\"@root\"}\n"
+      }
+    }
+  },
+  "images": {
+    "decoded": {
+      "default": 0,
+      "static-orc": 0
+    },
+    "different": []
+  },
+  "status": "failed"
+}

@@ -28,3 +28,18 @@ python3 -B -m experiments.stage196 "$XUMI" --jit "$JIT" --out "$OUT/196"
 从作业附件 `paired-196-<尝试序号>` 的 `196/summary.json` 看各题的 `first_failure` 和逐项结果。失败返回非零，仍保留其他项目和两套程序的证据。按案例路径打开 `command.json`、`work/` 的实际输入与产物、`process.json` 及 `check.json`。有镜像时，`work/out/reader.json` 是独立读回原始记录；诊断复核在 `explain/`。复跑原错误时复制该稿输入至空目录，不带已有 `out/`，按 `command.json` 复用同一参数；按题面撤回单项编辑后，对照相应恢复稿。缺少前置交付的读回或位翻转记为 `not_run`，不能凭未发布镜像推断故障检出。
 
 这两题是数字模型。结果不用于判断实器件支持、厂家性能或实板行为。若必须修改冻结程序，保留本轮首差，原题以后只作回归。
+
+## 首轮：两份工程均未交付镜像
+
+[Actions 53183405584](https://github.com/DreamZora/xumi/actions/runs/53183405584)，实际检出 `81804ece64ef970ffe01c2ccdf40e1365da76a3594fdddd1bd142088de36206c`，物理程序与冻结点相同。[首差摘要](../experiments/stage196/evidence/53183405584/summary.json) · [完整附件](../experiments/stage196/evidence/53183405584/paired.tar.xz)（含两套程序的包回执、原始 `196/summary.json`、命令、逐项输入与诊断）。
+
+| 工程 | 每套通过 / 失败 / 未测 | 最先发生的偏差 |
+| --- | --- | --- |
+| D1 | 48 / 66 / 9 | `delta/iris/1/base` 报 `E_IMPLEMENT`，首个 compact 映射在 palm 上重复申请资源 10。两款目标合计 63 次未找到通过检查的映射。其余 3 次是冲突稿：只指出 shallow 行 7 别名偏移 5，没有定位两个站点。缺原生镜像，不能做错序、翻位复验。 |
+| P1 | 28 / 295 / 15 | `relay/lock` 在 `bench.xumt:3:11` 报 `E_TIMING_TARGET`。原题误用普通输入声明来约束同步复位。全部 295 次失败止于这里；既未比较九档，也无法核对锁定换档和镜像故障。 |
+
+普通版与静态 ORC 版的上述计数逐项相同。D1 的 272 个事件中，同宽错接使第 12 个事件的 `warning` 提前从 0 变成 1，第 13 个事件漏报指定脉冲。P1 的 78 个事件中，第 8 个事件错发音调。这些是源级仿真检查；两套程序从实际交付镜像完成的回放均为 0。
+
+### P1 复测：只改同步复位的约束关键字
+
+[原稿](../experiments/stage196/relay/bench.xumt)保留不动，`relay/original-reset` 重放原始建锁失败并核对 `E_TIMING_TARGET`、`beam_relay.rst` 和 `bench.xumt`。按[同步复位预算](stage-63.md)，[复测入口](../experiments/stage196/profiles.py)在工作副本把 `input rst relative` 改为 `reset rst relative`；参考仍是 clk 上升沿，最小 10 ps、最大 20 ps。复测另记一次拒绝检查；若建锁成功，三个种子的 `locked-restored` 恢复项也会分别执行。首轮未通过的结果单列。

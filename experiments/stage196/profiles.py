@@ -21,8 +21,15 @@ def relay(kit):
     plain = project("relay")
     manifest = edit(plain["xumi.toml"], '[[config]]\nname = "plain"',
                     '[implementation]\nopt = "area-3"\n\n[[config]]\nname = "plain"')
+    configured = manifest + 'implementation = { opt = "timing-3" }\n'
+    # Preserve the first submission as a negative control. The synchronous
+    # reset has its own timing declaration; its pin, clock and window are fixed.
+    kit.run("relay/original-reset", kit.command, {**plain, "xumi.toml": configured},
+            "project", "xumi.toml", "--write-lock",
+            reject=("E_TIMING_TARGET", "beam_relay.rst", "bench.xumt"))
+    plain["bench.xumt"] = edit(plain["bench.xumt"], "input rst relative", "reset rst relative")
     common = {**plain, "xumi.toml": manifest}
-    files = {**plain, "xumi.toml": manifest + 'implementation = { opt = "timing-3" }\n'}
+    files = {**plain, "xumi.toml": configured}
     bad = {**files, "beam_relay.xum": edit(files["beam_relay.xum"], "trim = t", "trim = p")}
     rebuilt = {**files, "aperture.xum": edit(files["aperture.xum"], "near ^ far",
                                                "(near & !far) | (!near & far)")}
