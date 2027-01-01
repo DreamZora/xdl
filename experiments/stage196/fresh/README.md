@@ -23,7 +23,7 @@
 
 ## 开封后在 Actions 运行
 
-冻结点 `a11470cf`，原件 `0dcd923d` 已在 `94ecdf75` 原样引入。用手动 CI 的 [validation=holdout](../../../.github/tests/systems/README.md#物理实现回归与保留题)。两份解包程序来自同一受测修订；宿主需 Python 3.11+、bubblewrap 和 ldd，输出选新目录：
+冻结点 `a11470cf`，原件 `0dcd923d` 已在 `94ecdf75` 原样引入。当时使用 `validation=holdout`，当前回归用手动 CI 的 [validation=196](../../../.github/tests/systems/README.md#物理实现回归与保留题)。两份解包程序来自同一受测修订；宿主需 Python 3.11+、bubblewrap 和 ldd，输出选新目录：
 
 ```sh
 python3 -B -m experiments.stage196.fresh "$XUMI" --jit "$JIT" --out "$OUT/196-fresh"

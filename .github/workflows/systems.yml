@@ -99,8 +99,8 @@ jobs:
           python3 -B -m experiments.stage196.fresh "$XUMI" --jit "$JIT" --out "$OUT/196-fresh"
           test -s "$OUT/196-fresh/summary.json"
 
-      - name: Check the separately sealed profile project
-        if: inputs.scope == 'holdout'
+      - name: Replay the published scan-line profile matrix
+        if: "!cancelled() && (inputs.scope == '196' || inputs.scope == 'holdout') && steps.kits.outcome == 'success'"
         run: |
           python3 -B -m experiments.stage196.reserve.policy "$XUMI" --jit "$JIT" --out "$OUT/196-policy"
           test -s "$OUT/196-policy/summary.json"

@@ -27,3 +27,5 @@
 仅 F97。采用 Xumi 0.1.0-alpha.1 [`9f16e7eb1901a6826a808f753ea971db57f4e80c436a05d2d6306ac09f725f31`](https://github.com/DreamZora/xumi/tree/9f16e7eb1901a6826a808f753ea971db57f4e80c436a05d2d6306ac09f725f31)。程序、IR、运算、制包、技能、库根、锁、策略、并行支路尝试顺序、搜索和验证预算、工作流均按此提交。在 `133e66d2` 通过[原工程回归](stage-196-fresh.md#原工程再次写锁不需要补入时钟电平)后，此修订另含并行开关的候选顺序；[原生测试](https://github.com/DreamZora/xumi/actions/runs/53196063272)的受测程序为 `507e3e5c`，两者程序相同。
 
 [预登记](../experiments/stage196/reserve/policy/README.md)为 `cf0cd5e8`，独立分支的原件封存于 `4a8d7232615f86818b7031b66689aa549529e3d9a04a937db5b01a778a19cc4a`。原件和验收由独立作者在冻结修订上开封。手动运行 [`validation=holdout`](../.github/tests/systems/README.md#物理实现回归与保留题)，从两套实际解包程序核对原始工程与独立预期。F96 的独立接入和 72 份修改按各自受测程序计。
+
+[扫描线工程首次验收](stage-196-policy.md)在 `e314f57f` 通过：每套 272 项、195 份独立镜像。对应 F97 的第三轮，不追补上一轮失败，也不能把此前 72 次独立修改记为对后加功能的独立编辑。

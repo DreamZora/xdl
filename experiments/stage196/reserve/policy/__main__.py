@@ -1,4 +1,4 @@
-"""Run the F97 holdout on the two actual Actions kits, preserving failures and retries."""
+"""Replay the published scan-line project, preserving failures and retries."""
 from argparse import ArgumentParser
 from collections import Counter
 import json
@@ -182,7 +182,8 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     args.out.mkdir(parents=True)
-    record = dict(frozen=FROZEN, sealed=SEALED, revision=os.environ["GITHUB_SHA"],
+    record = dict(scope="public_regression", revision=os.environ["GITHUB_SHA"],
+                  independent_trial=dict(frozen=FROZEN, sealed=SEALED, runs=["53197065018"]),
                   run=os.environ["GITHUB_RUN_ID"], attempt=os.environ["GITHUB_RUN_ATTEMPT"],
                   host=platform.platform(), python=sys.version, seeds=SEEDS, builds={})
     images = {}

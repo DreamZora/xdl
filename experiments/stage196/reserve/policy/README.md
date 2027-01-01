@@ -14,6 +14,8 @@
 
 ## 开封后在 Actions 验收
 
+[首次验收](../../../../docs/stage-196-policy.md)已结束。当前版本的 `validation=196` 联验五个公开工程，`validation=holdout` 仍可单跑本题；两条路径都在 `summary.json` 中分开记录 `revision` 与 `independent_trial`。
+
 [封存题与逐项独立推导](fleck/README.md)来自 `4a8d7232`，原样合入冻结修订 `9f16e7eb`。使用手动 CI 的 `validation=holdout`。两套程序分别来自该次 Actions 构建的解包目录，宿主依赖 Python 3.11+、bubblewrap、ldd，输出须用新目录：
 
 ```sh
