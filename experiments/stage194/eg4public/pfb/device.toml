@@ -1,0 +1,129 @@
+# Functional slice choices, DS300 v3.9.8 pp. 4-7. No routing or physical addresses.
+# A..G and O are logical mode terminals. INIT rows are indexed with A as the LSB.
+schema = 2
+part = "eg4-pfb-x15y18-init-window"
+package = "internal-no-pads"
+revision = "ds300-3.9.8-tang-9c14c7bf-1"
+requires = ["logic"]
+bits = 192
+resources = ["MSLICE0", "MSLICE1", "LSLICE2", "LSLICE3"]
+wires = [
+    "M0.A", "M0.B", "M0.C", "M0.D", "M0.E", "M0.O",
+    "M1.A", "M1.B", "M1.C", "M1.D", "M1.E", "M1.O",
+    "M01.A", "M01.B", "M01.C", "M01.D", "M01.E", "M01.F", "M01.O",
+    "L2.A", "L2.B", "L2.C", "L2.D", "L2.E", "L2.F", "L2.O",
+    "L3.A", "L3.B", "L3.C", "L3.D", "L3.E", "L3.F", "L3.O",
+    "L23.A", "L23.B", "L23.C", "L23.D", "L23.E", "L23.F", "L23.G", "L23.O",
+]
+
+# 24-byte logical observation only. This is not an EG4 configuration frame.
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+frames = [{source = [0, 24]}]
+
+[modes.m5]
+role = "logic"
+inputs = ["A", "B", "C", "D", "E"]
+output = "O"
+nodes = [
+    {op="table", name="p", address=["A","B","C","D"], start=0},
+    {op="table", name="q", address=["A","B","C","D"], start=16},
+    {op="mux", name="m", select="E", low="p", high="q"},
+]
+result = "m"
+
+[modes.mm6]
+role = "logic"
+inputs = ["A", "B", "C", "D", "E", "F"]
+output = "O"
+nodes = [
+    {op="table", name="p", address=["A","B","C","D"], start=0},
+    {op="table", name="q", address=["A","B","C","D"], start=16},
+    {op="table", name="r", address=["A","B","C","D"], start=32},
+    {op="table", name="s", address=["A","B","C","D"], start=48},
+    {op="mux", name="m0", select="E", low="p", high="q"},
+    {op="mux", name="m1", select="E", low="r", high="s"},
+    {op="mux", name="mm", select="F", low="m0", high="m1"},
+]
+result = "mm"
+
+[modes.l6]
+role = "logic"
+inputs = ["A", "B", "C", "D", "E", "F"]
+output = "O"
+nodes = [
+    {op="table", name="p", address=["A","B","C","D","E"], start=0},
+    {op="table", name="q", address=["A","B","C","D","E"], start=32},
+    {op="mux", name="l", select="F", low="p", high="q"},
+]
+result = "l"
+
+[modes.ll7]
+role = "logic"
+inputs = ["A", "B", "C", "D", "E", "F", "G"]
+output = "O"
+nodes = [
+    {op="table", name="p", address=["A","B","C","D","E"], start=0},
+    {op="table", name="q", address=["A","B","C","D","E"], start=32},
+    {op="table", name="r", address=["A","B","C","D","E"], start=64},
+    {op="table", name="s", address=["A","B","C","D","E"], start=96},
+    {op="mux", name="l2", select="F", low="p", high="q"},
+    {op="mux", name="l3", select="F", low="r", high="s"},
+    {op="mux", name="ll", select="G", low="l2", high="l3"},
+]
+result = "ll"
+
+[[sites]]
+name = "M0"
+mode = "m5"
+x = 15
+y = 18
+resources = ["MSLICE0"]
+base = 0
+pins = {A="M0.A", B="M0.B", C="M0.C", D="M0.D", E="M0.E", O="M0.O"}
+
+[[sites]]
+name = "M1"
+mode = "m5"
+x = 15
+y = 18
+resources = ["MSLICE1"]
+base = 32
+pins = {A="M1.A", B="M1.B", C="M1.C", D="M1.D", E="M1.E", O="M1.O"}
+
+[[sites]]
+name = "M01"
+mode = "mm6"
+x = 15
+y = 18
+resources = ["MSLICE0", "MSLICE1"]
+base = 0
+pins = {A="M01.A", B="M01.B", C="M01.C", D="M01.D", E="M01.E", F="M01.F", O="M01.O"}
+
+[[sites]]
+name = "L2"
+mode = "l6"
+x = 15
+y = 18
+resources = ["LSLICE2"]
+base = 64
+pins = {A="L2.A", B="L2.B", C="L2.C", D="L2.D", E="L2.E", F="L2.F", O="L2.O"}
+
+[[sites]]
+name = "L3"
+mode = "l6"
+x = 15
+y = 18
+resources = ["LSLICE3"]
+base = 128
+pins = {A="L3.A", B="L3.B", C="L3.C", D="L3.D", E="L3.E", F="L3.F", O="L3.O"}
+
+[[sites]]
+name = "L23"
+mode = "ll7"
+x = 15
+y = 18
+resources = ["LSLICE2", "LSLICE3"]
+base = 64
+pins = {A="L23.A", B="L23.B", C="L23.C", D="L23.D", E="L23.E", F="L23.F", G="L23.G", O="L23.O"}
