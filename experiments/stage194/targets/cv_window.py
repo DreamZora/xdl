@@ -149,6 +149,7 @@ def compare(groups, polarity, codes, inv, defaults):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiled", type=Path, required=True)
+    parser.add_argument("--xumi", type=Path, help="also deliver the internal selector projection")
     parser.add_argument("--report", type=new_report, required=True)
     args = parser.parse_args()
     package = json.loads(args.compiled.read_bytes())
@@ -176,6 +177,15 @@ def main():
         "codes_checked": tested, "inverting_paths": paths,
         "native_port": "not_run", "image_replay": "not_run",
     }
+    if args.xumi:
+        from .cv_select import exercise
+        sample = report["selector_projection"] = {"status": "failed"}
+        try:
+            exercise(args.xumi, audit, groups, polarity, sample)
+        except Exception as exc:
+            sample["failure"] = str(exc)
+            save_report(args.report, json.dumps(report, indent=2) + "\n")
+            raise
     save_report(args.report, json.dumps(report, indent=2) + "\n")
 
 

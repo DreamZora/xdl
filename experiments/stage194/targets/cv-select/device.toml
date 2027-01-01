@@ -1,0 +1,288 @@
+# Internal clock projection. Mistral 665cb3c249458018d34f9edac6fdccd43fe797c4.
+# Includes public route facts and pattern values under the following license:
+# BSD 3-Clause License
+#
+# Copyright (c) 2020-2021, Olivier Galibert.
+# All rights reserved.
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions are met:
+#
+# 1. Redistributions of source code must retain the above copyright notice, this
+#    list of conditions and the following disclaimer.
+#
+# 2. Redistributions in binary form must reproduce the above copyright notice,
+#    this list of conditions and the following disclaimer in the documentation
+#    and/or other materials provided with the distribution.
+#
+# 3. Neither the name of the copyright holder nor the names of its
+#    contributors may be used to endorse or promote products derived from
+#    this software without specific prior written permission.
+#
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+# DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+# FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+# DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+# SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+# CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+# OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+# OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+# The "pads" of this window are node outputs, never package balls.
+schema = 2
+part = "sx120f-sector-observation"
+package = "internal-no-pads"
+revision = "mistral-665cb3c2-select-1"
+requires = ["fixed", "routing"]
+bits = 32
+ones = [4, 9, 15, 19, 26, 30]
+resources = [
+    "GCLK.000.036.0004", "RCLK.000.018.0018", "GCLKFB.022.018.0000",
+    "GCLK.000.036.0012", "RCLK.000.018.0021", "RCLK.000.018.0016",
+    "SCLK.015.000.0000", "SCLK.015.000.0001", "HCLK.000.018.0000", "HCLK.016.018.0000",
+]
+wires = [
+    "GCLK.000.036.0004", "RCLK.000.018.0018", "GCLKFB.022.018.0000",
+    "GCLK.000.036.0012", "RCLK.000.018.0021", "RCLK.000.018.0016",
+    "SCLK.015.000.0000", "SCLK.015.000.0001",
+    "SCLKB1.015.018.0000", "SCLKB1.015.018.0006",
+    "SCLKB2.015.018.0002", "SCLKB2.015.018.0008",
+    "HCLK.000.018.0000", "HCLK.016.018.0000",
+]
+
+# SCLK0, SCLK1 (5 bits each), HCLK0, HCLK16 (11 bits each). Not an RBF.
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+frames = [{source = [0, 4]}]
+
+[modes.source]
+role = "input"
+output = "drive"
+
+[modes.observe]
+role = "output"
+input = "sense"
+
+# Each SCLK mux selects one source and inverts its level.
+[modes.sclk]
+role = "fixed"
+inputs = ["tap"]
+output = "branch"
+truth = "10"
+
+[[sites]]
+name = "GCLK.000.036.0004"
+mode = "source"
+x = 0
+y = 36
+resources = ["GCLK.000.036.0004"]
+pad = "GCLK.000.036.0004"
+pins = {drive = "GCLK.000.036.0004"}
+
+[[sites]]
+name = "RCLK.000.018.0018"
+mode = "source"
+x = 0
+y = 18
+resources = ["RCLK.000.018.0018"]
+pad = "RCLK.000.018.0018"
+pins = {drive = "RCLK.000.018.0018"}
+
+[[sites]]
+name = "GCLKFB.022.018.0000"
+mode = "source"
+x = 22
+y = 18
+resources = ["GCLKFB.022.018.0000"]
+pad = "GCLKFB.022.018.0000"
+pins = {drive = "GCLKFB.022.018.0000"}
+
+[[sites]]
+name = "GCLK.000.036.0012"
+mode = "source"
+x = 0
+y = 36
+resources = ["GCLK.000.036.0012"]
+pad = "GCLK.000.036.0012"
+pins = {drive = "GCLK.000.036.0012"}
+
+[[sites]]
+name = "RCLK.000.018.0021"
+mode = "source"
+x = 0
+y = 18
+resources = ["RCLK.000.018.0021"]
+pad = "RCLK.000.018.0021"
+pins = {drive = "RCLK.000.018.0021"}
+
+[[sites]]
+name = "RCLK.000.018.0016"
+mode = "source"
+x = 0
+y = 18
+resources = ["RCLK.000.018.0016"]
+pad = "RCLK.000.018.0016"
+pins = {drive = "RCLK.000.018.0016"}
+
+[[sites]]
+name = "HCLK.000.018.0000"
+mode = "observe"
+x = 0
+y = 18
+resources = ["HCLK.000.018.0000"]
+pad = "HCLK.000.018.0000"
+pins = {sense = "HCLK.000.018.0000"}
+
+[[sites]]
+name = "HCLK.016.018.0000"
+mode = "observe"
+x = 16
+y = 18
+resources = ["HCLK.016.018.0000"]
+pad = "HCLK.016.018.0000"
+pins = {sense = "HCLK.016.018.0000"}
+
+[[sites]]
+name = "GCLK.000.036.0004->SCLK.015.000.0000"
+mode = "sclk"
+x = 15
+y = 0
+resources = ["SCLK.015.000.0000"]
+pins = {tap = "GCLK.000.036.0004", branch = "SCLK.015.000.0000"}
+writes = [
+    {bit = 0, value = true}, {bit = 1, value = false}, {bit = 2, value = false},
+    {bit = 3, value = false}, {bit = 4, value = false},
+]
+
+[[sites]]
+name = "RCLK.000.018.0018->SCLK.015.000.0000"
+mode = "sclk"
+x = 15
+y = 0
+resources = ["SCLK.015.000.0000"]
+pins = {tap = "RCLK.000.018.0018", branch = "SCLK.015.000.0000"}
+writes = [
+    {bit = 0, value = false}, {bit = 1, value = true}, {bit = 2, value = false},
+    {bit = 3, value = false}, {bit = 4, value = false},
+]
+
+[[sites]]
+name = "GCLKFB.022.018.0000->SCLK.015.000.0000"
+mode = "sclk"
+x = 15
+y = 0
+resources = ["SCLK.015.000.0000"]
+pins = {tap = "GCLKFB.022.018.0000", branch = "SCLK.015.000.0000"}
+writes = [
+    {bit = 0, value = false}, {bit = 1, value = false}, {bit = 2, value = true},
+    {bit = 3, value = false}, {bit = 4, value = false},
+]
+
+[[sites]]
+name = "GCLK.000.036.0012->SCLK.015.000.0001"
+mode = "sclk"
+x = 15
+y = 0
+resources = ["SCLK.015.000.0001"]
+pins = {tap = "GCLK.000.036.0012", branch = "SCLK.015.000.0001"}
+writes = [
+    {bit = 5, value = true}, {bit = 6, value = false}, {bit = 7, value = false},
+    {bit = 8, value = false}, {bit = 9, value = false},
+]
+
+[[sites]]
+name = "RCLK.000.018.0021->SCLK.015.000.0001"
+mode = "sclk"
+x = 15
+y = 0
+resources = ["SCLK.015.000.0001"]
+pins = {tap = "RCLK.000.018.0021", branch = "SCLK.015.000.0001"}
+writes = [
+    {bit = 5, value = false}, {bit = 6, value = false}, {bit = 7, value = true},
+    {bit = 8, value = false}, {bit = 9, value = false},
+]
+
+[[sites]]
+name = "RCLK.000.018.0016->SCLK.015.000.0001"
+mode = "sclk"
+x = 15
+y = 0
+resources = ["SCLK.015.000.0001"]
+pins = {tap = "RCLK.000.018.0016", branch = "SCLK.015.000.0001"}
+writes = [
+    {bit = 5, value = false}, {bit = 6, value = false}, {bit = 7, value = false},
+    {bit = 8, value = true}, {bit = 9, value = false},
+]
+
+[[switches]]
+name = "SCLK.015.000.0000->SCLKB1.015.018.0000"
+from = "SCLK.015.000.0000"
+to = "SCLKB1.015.018.0000"
+writes = []
+
+[[switches]]
+name = "SCLK.015.000.0001->SCLKB1.015.018.0006"
+from = "SCLK.015.000.0001"
+to = "SCLKB1.015.018.0006"
+writes = []
+
+[[switches]]
+name = "SCLKB2.015.018.0008->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0008"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = true}, {bit = 12, value = true}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = false}, {bit = 17, value = false},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0002->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0002"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = true}, {bit = 12, value = false}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = false}, {bit = 17, value = true},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0008->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0008"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = true}, {bit = 23, value = true}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = false}, {bit = 28, value = false},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0002->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0002"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = true}, {bit = 23, value = false}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = false}, {bit = 28, value = true},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB1.015.018.0000->SCLKB2.015.018.0002"
+from = "SCLKB1.015.018.0000"
+to = "SCLKB2.015.018.0002"
+invert = true
+writes = []
+
+[[switches]]
+name = "SCLKB1.015.018.0006->SCLKB2.015.018.0008"
+from = "SCLKB1.015.018.0006"
+to = "SCLKB2.015.018.0008"
+invert = true
+writes = []

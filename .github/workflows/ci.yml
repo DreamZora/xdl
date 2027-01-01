@@ -188,7 +188,7 @@ jobs:
           target/release/xumi device compile "$d" --out "$RUNNER_TEMP/cvpack"
           target/release/xumi device check "$RUNNER_TEMP/cvpack"
           python3 -B -m experiments.stage194.targets.cv_window \
-            --compiled "$RUNNER_TEMP/cvpack/device.pir.json" --report "$RUNNER_TEMP/hardware/cv-window.json"
+            --xumi target/release/xumi --compiled "$RUNNER_TEMP/cvpack/device.pir.json" --report "$RUNNER_TEMP/hardware/cv-window.json"
       - name: Verify the public EG4 local resource graph
         if: "!cancelled() && steps.profiles.outcome == 'success'"
         run: |

@@ -1,0 +1,4 @@
+module fork_pair(in a: bit, out x: bit, out y: bit) {
+    drive x = !a
+    drive y = !a
+}
