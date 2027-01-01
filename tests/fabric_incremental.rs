@@ -446,6 +446,21 @@ fn resident_transfer_reuses_only_unchanged_records_after_publication() {
     ] {
         let inc = &replies[i]["incremental"];
         let transfer = &inc["transfer"];
+        let timing = &inc["timing"];
+        if matches!(i, 1 | 2 | 4) {
+            assert_eq!(timing["action"], "reuse");
+            assert_eq!(
+                timing["reused_paths"],
+                replies[i]["timing_analysis"]["paths"]
+                    .as_array()
+                    .unwrap()
+                    .len()
+            );
+            assert_eq!(timing["recomputed_paths"], 0);
+        } else {
+            assert_eq!(timing["action"], "recompute");
+            assert_eq!(timing["reused_paths"], 0);
+        }
         assert_eq!(transfer["reused_frames"], hits, "{}", replies[i]);
         assert_eq!(transfer["rebuilt_frames"], 2 - hits);
         let image = fs::read(root.join(&steps[i][4]).join("image.bit")).unwrap();

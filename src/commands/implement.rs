@@ -309,6 +309,7 @@ impl Attempt<'_> {
             Ok((
                 delivery,
                 json!({"action":"rebuild","invalidated":reason,
+                "timing":{"action":"recompute", "reason":"rebuild", "reused_paths":0, "reused_corners":[]},
                 "reused_edges":0,"reused_sites":0}),
             ))
         };

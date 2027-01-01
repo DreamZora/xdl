@@ -2,7 +2,10 @@
 //! owns the concrete cells, parameters and net IDs, including after restart.
 use super::{selection, Algorithm, Checks, Delivery, Fabric, Mapping, Synthesis};
 use crate::fabric::{
-    encode::FrameCache, pnr::BranchRouter, Circuit, Layout, Net, PinMap, Wire, Write,
+    encode::FrameCache,
+    pnr::BranchRouter,
+    timing::{self, TimingCache},
+    Circuit, Layout, Net, PinMap, Wire, Write,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -16,6 +19,8 @@ pub struct Proposal {
     cells: BTreeMap<String, Placed>,
     #[serde(skip)]
     frames: Option<FrameCache>,
+    #[serde(skip)]
+    timing: Option<TimingCache>,
 }
 
 // A net's key is its driving cell and formal output. A cell's inputs refer to
@@ -122,6 +127,9 @@ impl Proposal {
         Ok(Self {
             mapping: delivery.mapping.clone(),
             frames: delivery.frames.take(),
+            timing: fabric
+                .resident
+                .then(|| TimingCache::capture(circuit, layout, &delivery.analysis)),
             cells,
         })
     }
@@ -212,8 +220,16 @@ impl Proposal {
             layout = repaired;
             router = Some(json!(stats));
         }
-        let (checked, analysis, _) =
-            Checks::new(fabric, bindings)?.check(problem, layout, view.timing)?;
+        let (checked, _) = Checks::new(fabric, bindings)?.physical(problem, layout)?;
+        let (analysis, work) = timing::analyze_incremental(
+            fabric.device,
+            fabric.graph,
+            &circuit,
+            checked.layout(),
+            view.timing,
+            bindings,
+            self.timing.as_ref(),
+        )?;
         let transfer = checked.transmit(self.frames.as_ref())?;
         let layout = checked.physical.layout;
         let reuse = json!({
@@ -222,6 +238,7 @@ impl Proposal {
             "reused_edges": router.as_ref().map_or_else(
                 || json!(layout.routes.values().map(Vec::len).sum::<usize>()),
                 |stats| stats["reused_edges"].clone()),
+            "timing": work,
             "changed_parameter_bits": changed,
             "rewired_sinks": rewired,
         });
