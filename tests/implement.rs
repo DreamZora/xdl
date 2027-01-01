@@ -4,6 +4,15 @@ use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{fs, path::Path, process::Command};
 
+fn checksum(bytes: &[u8]) -> String {
+    use std::fmt::Write;
+    let mut result = String::new();
+    for byte in Sha256::digest(bytes) {
+        write!(result, "{byte:02x}").unwrap();
+    }
+    result
+}
+
 fn implement(root: &Path, top: &str, dest: &str, error: Option<&str>) {
     let result = Command::new(env!("CARGO_BIN_EXE_xumi"))
         .current_dir(root)
@@ -62,7 +71,7 @@ fn editing_logic_changes_real_configuration_and_failures_never_publish() {
         .into_iter()
         .flat_map(u32::to_le_bytes)
         .collect();
-    device["switches_sha256"] = json!(format!("{:x}", Sha256::digest(&graph)));
+    device["switches_sha256"] = json!(checksum(&graph));
     fs::write(root.join("parts/switches.bin"), &graph).unwrap();
     fs::write(root.join("pins.json"), pins.to_string()).unwrap();
     fs::write(
@@ -107,7 +116,7 @@ fn editing_logic_changes_real_configuration_and_failures_never_publish() {
     fs::write(root.join("parts/switches.bin"), other).unwrap();
     implement(root, "demo.xum", "retry", Some("integrity mismatch"));
     let mut incomplete = device.clone();
-    incomplete["switches_sha256"] = json!(format!("{:x}", Sha256::digest(&graph[..40])));
+    incomplete["switches_sha256"] = json!(checksum(&graph[..40]));
     fs::write(root.join("parts/device.json"), incomplete.to_string()).unwrap();
     fs::write(root.join("parts/switches.bin"), &graph[..40]).unwrap();
     implement(root, "demo.xum", "retry", Some("E_IMPLEMENT"));
@@ -138,7 +147,7 @@ fn editing_logic_changes_real_configuration_and_failures_never_publish() {
         .unwrap();
         implement(root, "xumi.toml", "retry", Some("project target"));
     }
-    let identity = format!("{:x}", Sha256::digest(device.to_string()));
+    let identity = checksum(device.to_string().as_bytes());
     fs::write(root.join("device.toml"),format!("{descriptor}[config]\npart = 'demo'\npackage = 'three'\nfabric_sha256 = '{identity}'\n")).unwrap();
     fs::write(root.join("demo.xum"), source).unwrap();
     implement(root, "xumi.toml", "retry", None);

@@ -4,9 +4,18 @@ use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use xumi::fabric::{Cell, Circuit, Device, Layout, PinMap};
 
+fn checksum(bytes: &[u8]) -> String {
+    use std::fmt::Write;
+    let mut result = String::new();
+    for byte in Sha256::digest(bytes) {
+        write!(result, "{byte:02x}").unwrap();
+    }
+    result
+}
+
 fn description(switches: &[u8]) -> Value {
     json!({
-        "schema":1,"switches_sha256":format!("{:x}",Sha256::digest(switches)),"part":"crossbar","package":"p3","revision":"1",
+        "schema":1,"switches_sha256":checksum(switches),"part":"crossbar","package":"p3","revision":"1",
         "lut_inputs":2,"wires":5,"bits":8,"ones":[5],
         "sites":[
             {"name":"in","kind":"input","x":0,"y":0,"resources":[1],"pad":"A","pins":{"O":0}},

@@ -41,7 +41,7 @@ impl Device {
     pub fn read(metadata: &[u8], switches: &[u8]) -> Result<(Self, Graph), String> {
         let device: Self =
             serde_json::from_slice(metadata).map_err(|e| format!("device.json: {e}"))?;
-        if device.switches_sha256 != format!("{:x}", Sha256::digest(switches)) {
+        if device.switches_sha256 != crate::dump::hex(Sha256::digest(switches)) {
             return Err("switches.bin: integrity mismatch with device.json".into());
         }
         device.validate()?;
