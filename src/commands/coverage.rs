@@ -102,7 +102,7 @@ fn decode<T: serde::de::DeserializeOwned>(label: &str, bytes: &[u8]) -> Result<T
     serde_json::from_str(text).map_err(|e| format!("{label}: {e}"))
 }
 
-fn inspect(files: &Fields<PathBuf>, elaborate: bool) -> Result<Value, String> {
+pub(super) fn inspect(files: &Fields<PathBuf>, elaborate: bool) -> Result<Value, String> {
     let contract = read(&files["contract"])?;
     let plan = contract::Contract::parse(&contract)?;
     let mut inputs = Fields::from([("contract".to_string(), digest(&contract))]);

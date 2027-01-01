@@ -1,8 +1,10 @@
 //! Inspect and lock explicit package roots or run one trusted public task.
+mod crosscheck;
 use super::process;
 use crate::extensions::output::Staging;
 use crate::extensions::tasks::{expand, local_name, simple_identifier, Selection, Step};
 use crate::extensions::{digest, load, native_tool, Registry};
+pub(super) use crosscheck::physical;
 use serde::Serialize;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
@@ -53,6 +55,37 @@ fn new_file(path: &Path, bytes: &[u8]) -> Result<(), String> {
         .map_err(|e| format!("E_OUTPUT: {}: {e}", path.display()))
 }
 
+impl Invocation {
+    fn option(
+        &mut self,
+        arg: &str,
+        mut take: impl FnMut() -> Result<String, String>,
+    ) -> Result<(), String> {
+        match arg {
+            "--trust" if !self.trust => self.trust = true,
+            "--check" if !self.check => self.check = true,
+            "--out" if self.out.is_none() => self.out = Some(take()?.into()),
+            "--tool" => assignment(&mut self.tools, arg, take()?)?,
+            "--input" => assignment(&mut self.inputs, arg, take()?)?,
+            "--param" => assignment(&mut self.params, arg, take()?)?,
+            "--data" => self.data.push(take()?),
+            "-P" | "--lib" => {
+                self.design.option(arg, take)?;
+            }
+            "--timeout" if self.timeout.is_none() => {
+                let seconds = take()?
+                    .parse::<u64>()
+                    .ok()
+                    .filter(|n| *n > 0)
+                    .ok_or("E_TASK: expected a positive timeout in seconds")?;
+                self.timeout = Some(Duration::from_secs(seconds));
+            }
+            _ => return Err(format!("E_EXTENSION: unexpected argument {arg}\n{HELP}")),
+        }
+        Ok(())
+    }
+}
+
 pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
     let mut dirs = vec![];
     let (mut locked, mut write, mut request) = (None, None, None);
@@ -74,27 +107,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
             "--run" if request.is_none() => request = Some(take()?),
             _ => {
                 task_options = true;
-                match arg.as_str() {
-                    "--trust" if !task.trust => task.trust = true,
-                    "--check" if !task.check => task.check = true,
-                    "--out" if task.out.is_none() => task.out = Some(take()?.into()),
-                    "--tool" => assignment(&mut task.tools, &arg, take()?)?,
-                    "--input" => assignment(&mut task.inputs, &arg, take()?)?,
-                    "--param" => assignment(&mut task.params, &arg, take()?)?,
-                    "--data" => task.data.push(take()?),
-                    "-P" | "--lib" => {
-                        task.design.option(&arg, take)?;
-                    }
-                    "--timeout" if task.timeout.is_none() => {
-                        let seconds = take()?
-                            .parse::<u64>()
-                            .ok()
-                            .filter(|n| *n > 0)
-                            .ok_or("E_TASK: expected a positive timeout in seconds")?;
-                        task.timeout = Some(Duration::from_secs(seconds));
-                    }
-                    _ => return Err(format!("E_EXTENSION: unexpected argument {arg}\n{HELP}")),
-                }
+                task.option(&arg, take)?;
             }
         }
     }
@@ -112,6 +125,9 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
     }
     if let Some(name) = request {
         let selected = registry.task(&name)?;
+        if selected.task.physical.is_some() {
+            return Err("E_TASK: use physical crosscheck with --locked for a physical task".into());
+        }
         if !task.trust {
             return Err(format!(
                 "E_TRUST: review {name}, then specify --trust to run it"
@@ -119,7 +135,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
         }
         let out = task.out.take().ok_or("E_TASK: --run requires --out DIR")?;
         let plan = task.prepare(&selected)?;
-        let report = plan.execute(&registry, &selected, &dirs, locked.as_deref(), &out)?;
+        let report = plan.execute(&registry, &selected, &dirs, locked.as_deref(), &out, None)?;
         print!("{report}");
     } else {
         let text = format!("{:#}\n", registry.lock);
@@ -159,6 +175,9 @@ struct Call {
 struct Plan {
     inputs: BTreeMap<String, Input>,
     libraries: Vec<Input>,
+    images: BTreeMap<String, Input>,
+    exact: BTreeMap<String, Input>,
+    timing: Vec<Input>,
     data: BTreeMap<String, Input>,
     tools: BTreeMap<String, PathBuf>,
     params: BTreeMap<String, Value>,
@@ -254,6 +273,18 @@ impl Invocation {
         for path in self.design.libs {
             plan.libraries.push(Input::open(&path)?);
         }
+        if !self.design.images.is_empty() && !recipe.steps.iter().any(|s| s.libraries) {
+            return Err("E_TASK: task does not forward image bindings".into());
+        }
+        for (key, path) in self.design.images {
+            plan.images.insert(key, Input::open(&path)?);
+        }
+        for (key, path) in self.design.libraries {
+            plan.exact.insert(key, Input::open(&path)?);
+        }
+        for path in self.design.timing {
+            plan.timing.push(Input::open(&path)?);
+        }
         let mut used = BTreeSet::new();
         for step in &recipe.steps {
             let mut resolve = |role: &str, id: &str| -> Result<String, String> {
@@ -306,6 +337,18 @@ impl Invocation {
             if step.libraries {
                 for input in &plan.libraries {
                     args.extend(["--lib".into(), input.path.display().to_string()]);
+                }
+                for (key, input) in &plan.images {
+                    args.extend(["--image".into(), format!("{key}={}", input.path.display())]);
+                }
+                for (key, input) in &plan.exact {
+                    args.extend([
+                        "--library".into(),
+                        format!("{key}={}", input.path.display()),
+                    ]);
+                }
+                for input in &plan.timing {
+                    args.extend(["--timing".into(), input.path.display().to_string()]);
                 }
             }
             let mut env = Names::new();
@@ -507,6 +550,9 @@ impl Plan {
             .values()
             .chain(self.data.values())
             .chain(&self.libraries)
+            .chain(self.images.values())
+            .chain(self.exact.values())
+            .chain(&self.timing)
         {
             if digest(&input.path).map_err(|e| format!("E_CHANGED: {e}"))? != input.sha256 {
                 return Err(format!(
@@ -525,6 +571,7 @@ impl Plan {
         dirs: &[String],
         locked: Option<&str>,
         out: &Path,
+        physical: Option<&crosscheck::Audit>,
     ) -> Result<String, String> {
         let stage = if self.check {
             Staging::rebuild(out)?
@@ -535,6 +582,12 @@ impl Plan {
         let mut report = json!({"format":"xumi-task-v1","task":selected.name,"lock":registry.lock,
                 "inputs":self.inputs,"libraries":self.libraries,"data":self.data,"tools":self.tools,"params":self.params,
                 "parameters":self.parameters, "executables":executables});
+        if let Some(audit) = physical {
+            report["project"] = audit.plan["project"].clone();
+            report["images"] = json!(self.images);
+            report["timing"] = json!(self.timing);
+            report["libraries_by_key"] = json!(self.exact);
+        }
         let saved = if self.check {
             Some(self.saved_steps(out, selected, &report)?)
         } else {
@@ -567,7 +620,7 @@ impl Plan {
         if self.tool_ids()? != executables {
             return Err("E_CHANGED: tool changed during task".into());
         }
-        if let Some(previous) = saved {
+        if let Some(previous) = &saved {
             for (i, step) in steps.iter().enumerate() {
                 for (name, sha) in step["outputs"].as_object().unwrap() {
                     if !selected.task.transient.contains(name)
@@ -577,6 +630,39 @@ impl Plan {
                     }
                 }
             }
+        }
+        if let Some(audit) = physical {
+            let mut observed = audit.profile.observe(dir, &steps)?;
+            // The coverage checker reads the freshly produced task, never the
+            // caller's old commands or paths. Only declared stable outputs are
+            // compared to the prior build, as in ordinary --check.
+            report["steps"] = Value::Array(steps);
+            new_file(&dir.join("task.json"), format!("{report:#}\n").as_bytes())?;
+            if let Some(id) = &audit.profile.coverage {
+                let coverage = self.coverage(dir, &selected.files[id])?;
+                new_file(
+                    &dir.join("coverage.json"),
+                    format!("{coverage:#}\n").as_bytes(),
+                )?;
+                observed["coverage"] = json!({"status":"checked","file":"coverage.json","sha256":check_output(dir,"coverage.json")?});
+                self.recheck(dir, registry, dirs, locked)?;
+                if self.tool_ids()? != executables {
+                    return Err("E_CHANGED: tool changed during coverage".into());
+                }
+            } else {
+                observed["coverage"] = json!({"status":"not_run"});
+            }
+            audit.recheck_project()?;
+            if let Some(previous) = saved {
+                report["steps"] = Value::Array(previous);
+            }
+            let output = audit.finish(out, dir, &report, observed, self.check)?;
+            if !self.check {
+                stage.publish()?;
+            }
+            return Ok(output);
+        }
+        if let Some(previous) = saved {
             report["verified"] = json!(true);
             report["steps"] = Value::Array(previous);
             return Ok(format!("{report:#}\n"));

@@ -9,6 +9,8 @@ use std::path::PathBuf;
 #[serde(deny_unknown_fields)]
 pub(crate) struct Task {
     pub alias: Option<String>,
+    // A locked file ID, not a path to a plugin.
+    pub physical: Option<String>,
     #[serde(default)]
     pub defaults: BTreeMap<String, u64>,
     #[serde(default)]
@@ -108,6 +110,31 @@ pub(crate) fn expand(
 }
 
 impl Task {
+    /// Task compatibility and physical preflight must agree on references,
+    /// including paths passed to another executable or through an environment.
+    pub(crate) fn references(&self) -> Result<BTreeSet<String>, String> {
+        let mut required = BTreeSet::new();
+        for step in &self.steps {
+            if step.tool != "xumi" {
+                required.insert(format!("tool.{}", step.tool));
+            }
+            for argument in step
+                .args
+                .iter()
+                .chain(step.env.values())
+                .chain(&step.expect)
+            {
+                expand(argument, |kind, id| {
+                    if kind != "file" {
+                        required.insert(format!("{kind}.{id}"));
+                    }
+                    Ok(String::new())
+                })?;
+            }
+        }
+        Ok(required)
+    }
+
     pub(super) fn validate(
         &self,
         name: &str,
@@ -118,6 +145,13 @@ impl Task {
             || self.steps.is_empty()
         {
             return Err("expected a task name and at least one step".into());
+        }
+        if self
+            .physical
+            .as_ref()
+            .is_some_and(|id| !files.contains_key(id))
+        {
+            return Err("physical requires an explicit package file ID".into());
         }
         let mut outputs = BTreeSet::new();
         let mut inputs = BTreeSet::new();
@@ -139,6 +173,14 @@ impl Task {
                 );
             }
             if step.tool == "xumi" {
+                if step.args[0] == "physical"
+                    && !matches!(
+                        step.args.get(1).map(String::as_str),
+                        Some("check" | "restore")
+                    )
+                {
+                    return Err("a task cannot select another physical task".into());
+                }
                 if self
                     .identifiers
                     .keys()
@@ -200,7 +242,11 @@ impl Task {
                 })?;
             }
             for path in step.products() {
-                if !path.split('/').all(local_name) || path == "task.json" || !outputs.insert(path)
+                if !path.split('/').all(local_name)
+                    || path == "task.json"
+                    || self.physical.is_some()
+                        && matches!(path.as_str(), "physical.json" | "coverage.json")
+                    || !outputs.insert(path)
                 {
                     return Err(format!("invalid or duplicate task output {path:?}"));
                 }

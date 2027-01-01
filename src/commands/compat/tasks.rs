@@ -1,7 +1,7 @@
 //! The task interface is determined by the checked recipe. Do not run a
 //! tool, expand a caller's filesystem paths, or infer trust from a lock.
 use super::{failure, Result};
-use crate::extensions::tasks::{expand, Task};
+use crate::extensions::tasks::Task;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
@@ -11,38 +11,18 @@ fn conflict(message: impl std::fmt::Display) -> Value {
 }
 
 pub(super) fn interface(task: &Task) -> Result<Value> {
-    let mut required = BTreeSet::new();
-    let mut products = BTreeSet::new();
-    let mut parameters = false;
-    let mut libraries = false;
-    for step in &task.steps {
-        parameters |= step.parameters;
-        libraries |= step.libraries;
-        if step.tool != "xumi" {
-            required.insert(format!("tool.{}", step.tool));
-        }
-        for argument in step
-            .args
-            .iter()
-            .chain(step.env.values())
-            .chain(&step.expect)
-        {
-            expand(argument, |kind, id| {
-                if kind != "file" {
-                    required.insert(format!("{kind}.{id}"));
-                }
-                Ok(String::new())
-            })
-            .map_err(conflict)?;
-        }
-        products.extend(step.products());
-    }
-    Ok(json!({
-        "alias":task.alias, "references":required, "outputs":products,
+    let products: BTreeSet<_> = task.steps.iter().flat_map(|s| s.products()).collect();
+    let mut result = json!({
+        "alias":task.alias, "references":task.references().map_err(conflict)?, "outputs":products,
         "transient":task.transient, "inputs":task.sha256, "defaults":task.defaults,
         "identifiers":task.identifiers, "optional":task.optional_inputs.keys().collect::<Vec<_>>(),
-        "parameters":parameters, "libraries":libraries, "data":task.data
-    }))
+        "parameters":task.steps.iter().any(|s| s.parameters),
+        "libraries":task.steps.iter().any(|s| s.libraries), "data":task.data
+    });
+    if let Some(profile) = &task.physical {
+        result["physical"] = profile.clone().into();
+    }
+    Ok(result)
 }
 
 fn exports(build: &Value) -> Result<BTreeMap<String, Value>> {

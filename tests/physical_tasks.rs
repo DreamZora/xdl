@@ -157,7 +157,7 @@ fn target_selection_and_lock_cannot_replace_authorization() {
     }
     let build = [
         "physical",
-        "build",
+        "crosscheck",
         TASK,
         "--extension",
         "target",
@@ -220,7 +220,7 @@ name="owner"
 version="1.0.0"
 [[tasks.nested.steps]]
 tool="xumi"
-args=["physical","build","ice40.hx8k:route","--trust","--out","out"]
+args=["physical","crosscheck","ice40.hx8k:route","--trust","--out","out"]
 "#;
     fs::write(owner.join("package.toml"), nested).unwrap();
     work.reject(&["extensions", "--extension", "owner"], "E_EXTENSION");
