@@ -218,7 +218,7 @@ impl<'a> Bank<'a> {
             }
             // Prove exclusion from the actual logic, not port names or a
             // user promise. A nonconstant result is not sufficient evidence.
-            if logic.and(re, we) != LOW {
+            if !logic.exclusive(re, we) {
                 return Err(failure(
                     m,
                     if read.mode == ReadMode::Old {

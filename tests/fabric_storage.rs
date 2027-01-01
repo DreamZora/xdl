@@ -304,6 +304,7 @@ fn one_port_needs_proof_and_cannot_silently_drop_a_mask() {
     for (source, reason) in [
         (TENSOR, "identical"),
         (&same, "exclusive"),
+        (&exclusive.replace("re & !we", "re | !we"), "exclusive"),
         (&same.replace("read_old", "read_new"), "exclusive"),
         (&same.replace(" init DATA", ""), "uninitialized"),
     ] {
@@ -439,8 +440,8 @@ fn falling_transaction(circuit: &Circuit) {
 #[test]
 fn opposite_edge_keeps_the_accepted_transaction_not_the_live_inputs() {
     let source = TENSOR
-        .replace("in clk: clock", "in clk: clock, in rst: bit")
-        .replace("reset none", "reset high(rst)");
+        .replace("in clk: clock", "in clk: clock, in rst: reset")
+        .replace("reset none", "reset sync high(rst)");
     let storage = DEVICE
         .replace("behavior = \"read_new\"", "behavior = \"falling_write\"")
         .replace("write_active_high = true", "write_active_high = false")

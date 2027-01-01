@@ -174,6 +174,45 @@ impl Network {
         self.function(&[a, b], 0b1110)
     }
 
+    // A retained gate boundary can make an intermediate cut too large:
+    // (request & !write) & write first exposes request, !write and write.
+    // Prove exclusion independently of the physical cut size. A required
+    // output implies only inputs fixed in every matching truth-table row.
+    pub fn exclusive(&mut self, a: Net, b: Net) -> bool {
+        let reduced = self.and(a, b) == LOW;
+        if reduced || !self.keep_gates {
+            return reduced;
+        }
+        let mut required = HashMap::from([(LOW, 0u8), (HIGH, 1u8)]);
+        let mut pending = vec![(a, 1), (b, 1)];
+        while let Some((net, value)) = pending.pop() {
+            if let Some(previous) = required.insert(net, value) {
+                if previous != value {
+                    return true;
+                }
+                continue;
+            }
+            let Some(cut) = &self.cuts[net] else {
+                continue;
+            };
+            let mut rows = cut
+                .table
+                .iter()
+                .enumerate()
+                .filter_map(|(row, &bit)| (bit == value).then_some(row));
+            let Some(first) = rows.next() else {
+                return true;
+            };
+            let varying = rows.fold(0, |mask, row| mask | (first ^ row));
+            for (i, &input) in cut.pins.iter().enumerate() {
+                if (varying >> i) & 1 == 0 {
+                    pending.push((input, ((first >> i) & 1) as u8));
+                }
+            }
+        }
+        false
+    }
+
     pub fn dff(&mut self, name: String, clk: Net, d: Net, q: Net) {
         self.cells.push(Cell {
             name,
