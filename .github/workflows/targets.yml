@@ -207,6 +207,7 @@ jobs:
         run: |
           bash experiments/stage187/gm/package.sh "$DATA_ROOT"
           python3 -B -m experiments.stage187.gm.check "$XUMI" "$DATA_ROOT" "$RUNNER_TEMP/evidence/stage187"
+          bash experiments/stage187/gm/counter.sh "$XUMI" "$DATA_ROOT" "$RUNNER_TEMP/evidence/counter-197"
       - name: Measure both solvers and decode every seed independently
         if: inputs.scope == 'router'
         run: |

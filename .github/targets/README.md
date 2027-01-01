@@ -31,7 +31,7 @@ echo "$out"
 
 | CI 的 `target_scope` 或独立工作流的 `scope` | 实际执行 |
 | --- | --- |
-| `187` | 在旧包之外制备试用模式，在 [HX8K](../../experiments/stage187/ice/README.md) 与 [CCGM1A1](../../experiments/stage187/gm/README.md) 独立解码和核对物理位置 |
+| `187` | 在旧包之外制备试用模式，在 [HX8K](../../experiments/stage187/ice/README.md) 与 [CCGM1A1](../../experiments/stage187/gm/README.md) 独立解码和核对物理位置。GateMate 的 `counter-197/` 另用同一计数器对照原包、树形与表内寄存模式 |
 | `192` | [单独替换放置算法](../../experiments/stage192/placement/README.md)的两窗完整交付对照。使用原数据包，不计外部工具 |
 | `synthesis` | [双族技术映射计时](../../experiments/stage192/synthesis/README.md)，单独替换模式查询并核对真实网表和解码 |
 | `queue` | [队列消融](../../experiments/stage192/queue/README.md)，核对同分次序、两算法的布局布线代价与独立镜像 |
