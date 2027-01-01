@@ -1,0 +1,107 @@
+seed 183
+trace true
+clock belt_clk period 2 high 1 first 1
+clock gate_clk period 4 high 1 first 1
+
+driver gross {
+    drive tag_b = 0 drive mass_b = 0 drive tare_b = 0 drive tare_a = 0
+}
+driver idle {
+    drive valid = 0 drive last = 0 drive tag_a = 0 drive mass_a = 0
+}
+driver offer {
+    drive belt_rst = 0 drive gate_rst = 0 drive valid = 1
+}
+driver finish {
+    drive belt_rst = 0 drive gate_rst = 0 drive take = prev.active
+}
+
+// Stop the gate with one item outstanding; cancel it at the joint reset edge.
+phase 2 {
+    use gross use idle
+    drive belt_rst = 1 drive gate_rst = 1 drive take = 0
+    on rising(gate_clk)
+    expect after.active == 0
+}
+phase 2 {
+    use gross use offer
+    drive last = 1 drive tag_a = 11 drive mass_a = 222 drive take = 0
+}
+phase 4 {
+    use gross use idle
+    stop gate_clk
+    drive belt_rst = 0 drive gate_rst = 0 drive take = 0
+}
+phase 2 {
+    use gross use idle
+    drive belt_rst = 1 drive gate_rst = 1 drive take = 0
+}
+phase 8 {
+    use gross use idle
+    drive belt_rst = 0 drive gate_rst = 0 drive take = 0
+    expect after.active == 0 & after.posted == 0
+}
+
+// Occupy the crossing and both staging slots. The first item is the heaviest.
+phase 2 {
+    use gross use offer
+    drive last = 0 drive tag_a = 1 drive mass_a = 201 drive take = 0
+}
+phase 2 {
+    use gross use offer
+    drive last = 0 drive tag_a = 2 drive mass_a = 17 drive take = 0
+}
+phase 2 {
+    use gross use offer
+    drive last = 0 drive tag_a = 3 drive mass_a = 81 drive take = 0
+}
+
+// Keep item 4 stable through the stall and the delayed return of credit.
+phase 14 {
+    use gross use offer
+    drive last = 1 drive tag_a = 4 drive mass_a = 41 drive take = 0
+    on rising(belt_clk)
+    expect before.ready == 0
+}
+phase 30 {
+    use gross use offer
+    drive last = 1 drive tag_a = 4 drive mass_a = 41 drive take = prev.active
+    on rising(belt_clk)
+    until before.ready == 1
+}
+phase 100 {
+    use gross use idle use finish
+    on rising(gate_clk)
+    until after.posted == 1
+}
+phase 4 {
+    use gross use idle use finish
+    on rising(gate_clk)
+    expect before.posted == 1 & after.count == 1 & after.peak == 201
+}
+phase 4 {
+    use gross use idle use finish
+    on rising(gate_clk)
+    expect before.posted == 0 & after.count == 1 & after.peak == 201
+}
+
+score ordered {
+    order fifo
+    accept (in.tag_a, in.mass_a) on rising(belt_clk) when in.valid == 1 & before.ready == 1
+    deliver (before.ticket, before.amount) on rising(gate_clk) when in.take == 1 & before.active == 1
+    cancel in.belt_rst == 1
+    timeout 60
+}
+score tagged {
+    order id
+    accept (in.tag_a, in.mass_a) on rising(belt_clk) when in.valid == 1 & before.ready == 1
+    deliver (before.ticket, before.amount) on rising(gate_clk) when in.take == 1 & before.active == 1
+    cancel in.belt_rst == 1
+    timeout 60
+}
+cross receipt {
+    on rising(gate_clk)
+    axes (before.active, in.take)
+    bins [(0, 0), (1, 0), (1, 1)]
+    when in.gate_rst == 0
+}
