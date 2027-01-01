@@ -10,6 +10,7 @@ pub use data::unique_pins;
 pub mod encode;
 pub mod pir;
 pub mod pnr;
+pub mod profile;
 pub mod synth;
 pub mod timing;
 
