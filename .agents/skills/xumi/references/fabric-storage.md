@@ -20,13 +20,28 @@ d=experiments/stage190/storage
 两者下一次读都为 3。确认 `report.json` 的 `timing_analysis.scenarios` 包含读写两个时钟脚的检查。
 
 编写[器件描述](../../../../docs/stage-190-storage.md)时，`role="memory"` 使用 `behavior`
-指定同沿读旧、读新、反沿写或互斥单口。必须显式给出写使能极性、精确几何、初始位映射和各个物理脚。
+指定同沿读旧、读新、跨口碰撞读值未知、反沿写或互斥单口。必须显式给出写使能极性、精确几何、初始位映射和各个物理脚。
 反沿写模式检查事务捕获寄存器和高电平半周期预算。共享单口要求同址且能证明读写互斥。
 缺初值、掩码、时序弧或配置映射时补齐原始数据，不把未核对项当作零。
 
 初值按连续位分组映射时，在器件的存储模式写 `init = {start=0, repeat=[2,0,1]}`。
 逻辑位 0…5 分别落到站点基址加 2、0、1、5、3、4。每组偏移必须是完整排列，组长须整除总位数。
 不规则映射改用完整 `offsets`，不能与 `repeat` 混用。再按[实际传输](fabric-encoding.md)核对每字节的位序。
+
+## 两个端口不能保证同址读值
+
+在器件包声明 `behavior = "collision_undefined"`，设计里仍用 `read_old` 或 `read_new`。
+[直连例子](../../../../experiments/stage190/storage/noncolliding/split.xum)读请求为 `re`，
+写请求为 `!re`。可并行读写时，按**写字的行号**排除同址；选字位和掩码不能替代互斥。
+若出现 `cannot exclude same-word collision`，检查原请求或选择有相应保证的块，不擅自丢弃请求。
+
+```sh
+d=experiments/stage190/storage/noncolliding
+"$x" implement "$d/split.xum" --device-data "$d" --image "DATA=$d/rows.hex" \
+  --pins "$d/pins.json" --opt area-3 --out guarded-build
+```
+
+`image.bit` 应为 `a9 74 01`。把逻辑写使能从 `!re` 改为 `re` 应拒绝。改为读新也须拒绝碰撞。
 
 ## 宽写窄读
 
@@ -47,5 +62,5 @@ d=experiments/stage190/storage/asymmetric
 
 `circuit.json` 除 I/O 外应只有一个块，`image.bit` 应为 1,153 字节，末字节为 `01`。
 [物理模式](../../../../docs/stage-190-storage.md#宽写窄读)用 `width = 18`、`read_width = 9`。
-只对整比为 2 的幂、同域 `split` 读旧且没有额外宽字消费者的图尝试折叠。
+写读宽比须为 2 的幂，只对同域分离端口且没有额外宽字消费者的图尝试折叠。
 改读宽为 8 或用 `we` 更新选择位，此合成器件必须拒绝。实际器件另查跨口冲突保证。

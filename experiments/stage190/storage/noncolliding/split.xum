@@ -1,0 +1,24 @@
+module split(
+    in clk: clock, in re: bit @tile,
+    in rd: uint[3] @tile, in wr: uint[2] @tile,
+    in d: uint[4] @tile, in mask: uint[4] @tile, out q: uint[2] @tile
+) {
+    timing {
+        clock clk = period(1000ps)
+        input re relative rising(clk) min 30ps max 50ps
+        input rd relative rising(clk) min 30ps max 50ps
+        input wr relative rising(clk) min 30ps max 50ps
+        input d relative rising(clk) min 30ps max 50ps
+        input mask relative rising(clk) min 30ps max 50ps
+        output q relative rising(clk) min 10ps max 50ps
+    }
+    domain tile = rising(clk) reset none
+    sync tile {
+        reg lane: bit
+        ram rows: uint[4] depth 4 init DATA
+        port sample = read_old(rows, slice(rd, 2, 1), re)
+        write rows(wr, d, !re, mask)
+        next lane = re ? bit_at(rd, 0) : lane
+        drive q = lane ? slice(sample, 3, 2) : slice(sample, 1, 0)
+    }
+}

@@ -552,3 +552,234 @@ pins = {{r="c",w="c",en="r",go="w",a="a0",b="a1",x="b0",y="b1"{pins}}}
         .unwrap_err()
         .contains("geometry"));
 }
+
+#[test]
+fn an_unknown_cross_port_read_is_not_a_read_first_or_write_first_guarantee() {
+    const MODEL: &str = include_str!("../experiments/stage190/storage/noncolliding/device.toml");
+    const SOURCE: &str = include_str!("../experiments/stage190/storage/noncolliding/split.xum");
+    const PADS: &str = include_str!("../experiments/stage190/storage/noncolliding/pins.json");
+    const IMAGE: &str = include_str!("../experiments/stage190/storage/noncolliding/rows.hex");
+    let tmp = std::env::temp_dir().join(format!("xumi-guarded-{}", std::process::id()));
+    fs::create_dir(&tmp).unwrap();
+    fs::create_dir(tmp.join("part")).unwrap();
+    fs::write(tmp.join("part/device.toml"), MODEL).unwrap();
+    fs::write(tmp.join("pins.json"), PADS).unwrap();
+    fs::write(tmp.join("rows.hex"), IMAGE).unwrap();
+    for mode in ["read_old", "read_new"] {
+        let good = SOURCE.replace("read_old", mode);
+        let out = tmp.join(mode);
+        for source in [
+            good.replace("!re", "re"),
+            good.replace("!re, mask", "re, 0"),
+            good,
+        ] {
+            fs::write(tmp.join("split.xum"), &source).unwrap();
+            let result = Command::new(env!("CARGO_BIN_EXE_xumi"))
+                .current_dir(&tmp)
+                .env_clear()
+                .args([
+                    "implement",
+                    "split.xum",
+                    "--device-data",
+                    "part",
+                    "--image",
+                    "DATA=rows.hex",
+                    "--pins",
+                    "pins.json",
+                    "--opt",
+                    "area-3",
+                    "--out",
+                    mode,
+                ])
+                .output()
+                .unwrap();
+            let stderr = String::from_utf8_lossy(&result.stderr);
+            if !source.contains("!re") {
+                assert!(!result.status.success());
+                assert!(
+                    stderr.contains("cannot exclude same-word collision"),
+                    "{stderr}"
+                );
+                assert!(!out.exists());
+                continue;
+            }
+            assert!(result.status.success(), "{stderr}");
+            let report: Value = serde_json::from_slice(&result.stdout).unwrap();
+            let timing = &report["timing_analysis"]["scenarios"];
+            assert_eq!(timing["checks"], 38);
+            for pin in ["RE", "WE"] {
+                for check in ["setup", "hold"] {
+                    assert!(
+                        timing["corners"]["bench"]["checks"]
+                            .as_array()
+                            .unwrap()
+                            .iter()
+                            .any(|row| row["pin"] == pin && row["check"] == check),
+                        "{pin} {check}"
+                    );
+                }
+            }
+            let circuit: Circuit =
+                serde_json::from_slice(&fs::read(out.join("circuit.json")).unwrap()).unwrap();
+            assert_eq!(circuit.cells.len(), 18);
+            let bank = circuit.cells.iter().find(|c| c.name == "rows").unwrap();
+            assert_eq!(
+                bank.kind,
+                "ram_collision_undefined_4x4:we-low:mask-high:read-2"
+            );
+            let pin = circuit
+                .cells
+                .iter()
+                .find(|c| c.name == "re")
+                .unwrap()
+                .outputs["O"];
+            assert_eq!(bank.inputs["WE"], pin);
+            assert_eq!(bank.inputs["RE"], pin);
+            let bytes = fs::read(out.join("image.bit")).unwrap();
+            assert_eq!(bytes, [0xa9, 0x74, 0x01]);
+            let mut contents = u16::from_le_bytes([bytes[0], bytes[1]]);
+            let mut q = 0;
+            for (re, rd, data, mask, expected) in [
+                (true, 0usize, 0u16, 0u16, 1u16),
+                (true, 1, 0, 0, 2),
+                (true, 2, 0, 0, 2),
+                (true, 3, 0, 0, 2),
+                (true, 4, 0, 0, 0),
+                (true, 5, 0, 0, 1),
+                (true, 6, 0, 0, 3),
+                (true, 7, 0, 0, 1),
+                (false, 0, 8, 10, 1),
+                (true, 7, 0, 0, 3),
+                (true, 6, 0, 0, 1),
+                (false, 0, 0, 0, 1),
+                (true, 7, 0, 0, 3),
+            ] {
+                // Fixed wiring: one pad drives both active-high RE and active-low WE.
+                // Every write targets row 3.
+                if re {
+                    q = (contents >> (2 * rd)) & 3;
+                } else {
+                    contents = (contents & !(mask << 12)) | ((data & mask) << 12);
+                }
+                assert_eq!(q, expected);
+            }
+            assert_eq!(contents, 0xd4a9);
+        }
+    }
+    fs::remove_dir_all(tmp).unwrap();
+}
+
+#[test]
+fn disjoint_rows_allow_parallel_access_but_a_mask_is_not_an_interlock() {
+    let undefined = DEVICE
+        .replace("read_old", "collision_undefined")
+        .replace("read_new", "collision_undefined");
+    let dev = compile(&format!("{undefined}{CONTROLS}")).unwrap().device;
+    for mode in ["read_old", "read_new"] {
+        let source = TENSOR.replace("read_old", mode);
+        for good in [
+            source.replace("rd, re)", "rd, re & !we)"),
+            source.replace("rd, re)", "rd, re & (rd != wr))"),
+            source.replace("d, we, mask", "d, we & (wr != rd), mask"),
+            source
+                .replace("rd, re)", "1, re)")
+                .replace("weights(wr,", "weights(0,"),
+        ] {
+            let mapped = synthesize(&design(&good, DATA), &dev).unwrap();
+            assert_eq!(
+                mapped
+                    .cells
+                    .iter()
+                    .filter(|c| c.kind.starts_with("ram_collision_undefined_"))
+                    .count(),
+                2
+            );
+        }
+        for bad in [
+            source.replace("rd, re)", "rd, re | (rd != wr))"),
+            source.replace("we, mask)", "we, 0)"),
+            source.replace("weights(wr,", "weights(rd,"),
+            source.clone(),
+        ] {
+            let err = synthesize(&design(&bad, DATA), &dev).unwrap_err();
+            assert!(err.contains("cannot exclude same-word collision"), "{err}");
+        }
+    }
+
+    // The old pack keeps its exact signatures. If the quick site loses its
+    // guarantee, only the plain site can still serve the original collision.
+    let old = compile(DEVICE).unwrap();
+    assert_eq!(
+        old.bindings["modes"]["plain"]["kind"],
+        "ram_old_4x2:we-high:mask-high"
+    );
+    let (head, tail) = DEVICE.split_once("[modes.quick]").unwrap();
+    let mixed = format!(
+        "{head}[modes.quick]{}",
+        tail.replace("read_old", "collision_undefined")
+    );
+    let dev = compile(&mixed).unwrap().device;
+    let plans = alternatives(&design(TENSOR, DATA), &dev).unwrap();
+    assert!(!plans.is_empty());
+    for (_, c) in plans {
+        assert_eq!(
+            c.cells
+                .iter()
+                .filter(|c| c.kind.starts_with("ram_old_"))
+                .count(),
+            2
+        );
+        assert!(c
+            .cells
+            .iter()
+            .all(|c| !c.kind.starts_with("ram_collision_undefined_")));
+    }
+}
+
+#[test]
+fn for_narrow_reads_compare_write_rows_not_lane_bits_or_masked_subwords() {
+    let source = include_str!("../experiments/stage190/storage/asymmetric/split.xum");
+    let data = include_str!("../experiments/stage190/storage/asymmetric/rows.hex");
+    let model = include_str!("../experiments/stage190/storage/asymmetric/device.toml")
+        .replace("read_old", "collision_undefined");
+    // Use the existing 9 Kbit description with a mapping-only logic library.
+    let logic = compile(&format!("{DEVICE}{CONTROLS}")).unwrap().device;
+    let mut dev = compile(&model).unwrap().device;
+    dev.sites.extend(
+        logic
+            .sites
+            .into_iter()
+            .filter(|site| matches!(site.kind.as_str(), "lut" | "dff")),
+    );
+    for read in ["read_old", "read_new"] {
+        let source = source.replace("read_old", read);
+        for condition in ["we & !re", "we & (slice(rd, 9, 1) != wr)"] {
+            let good = source.replace("we, mask)", &format!("{condition}, mask)"));
+            for design_text in [
+                good.clone(),
+                good.replace("in clk: clock", "in clk: clock, in rst: reset")
+                    .replace("reset none", "reset sync high(rst)")
+                    .replace("reg lane: bit", "reg lane: bit = 1"),
+            ] {
+                let c = synthesize(&design(&design_text, data), &dev).unwrap();
+                let bank = c.cells.iter().find(|c| c.name == "rows").unwrap();
+                assert_eq!(
+                    bank.kind,
+                    "ram_collision_undefined_512x18:we-high:mask-high:read-9"
+                );
+                let lane = c.cells.iter().find(|c| c.name == "rd[0]").unwrap();
+                assert_eq!(bank.inputs["R0"], lane.outputs["O"]);
+            }
+        }
+        for expression in [
+            "we, 0",
+            "we & bit_at(rd, 0), 511",
+            "we & !bit_at(rd, 0), 261632",
+            "we & (slice(rd, 8, 0) != wr), mask",
+        ] {
+            let bad = source.replace("we, mask)", &format!("{expression})"));
+            let err = synthesize(&design(&bad, data), &dev).unwrap_err();
+            assert!(err.contains("cannot exclude same-word collision"), "{err}");
+        }
+    }
+}

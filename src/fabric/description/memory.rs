@@ -12,6 +12,7 @@ pub(in crate::fabric) enum PortMode {
     ReadNew,
     FallingWrite,
     SharedHold,
+    CollisionUndefined,
 }
 
 /// The normalized key encodes only interchangeable physical behaviors.
@@ -32,6 +33,7 @@ impl Shape {
             PortMode::ReadNew => "new",
             PortMode::FallingWrite => "fall",
             PortMode::SharedHold => "hold",
+            PortMode::CollisionUndefined => "collision_undefined",
         };
         let polarity = |high| if high { "high" } else { "low" };
         let mut kind = format!(
@@ -216,8 +218,15 @@ impl Memory {
                 "memory width must be a power-of-two multiple of positive read_width".into(),
             );
         }
-        if read_width != self.width && self.behavior != PortMode::ReadOld {
-            return Err("narrow read_width requires split read_old ports".into());
+        if read_width != self.width
+            && !matches!(
+                self.behavior,
+                PortMode::ReadOld | PortMode::CollisionUndefined
+            )
+        {
+            return Err(
+                "narrow read_width requires split read_old or collision_undefined ports".into(),
+            );
         }
         let address_bits = |rows: usize| (rows - 1).max(1).ilog2() as usize + 1;
         let write_bits = address_bits(self.depth);
@@ -242,7 +251,10 @@ impl Memory {
                     write_address,
                     read_enable,
                 },
-                PortMode::ReadOld | PortMode::ReadNew | PortMode::FallingWrite,
+                PortMode::ReadOld
+                | PortMode::ReadNew
+                | PortMode::FallingWrite
+                | PortMode::CollisionUndefined,
             ) => {
                 ports.insert("RCLK".into(), read_clock.clone());
                 ports.insert("WCLK".into(), write_clock.clone());
