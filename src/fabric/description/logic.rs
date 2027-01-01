@@ -30,7 +30,7 @@ pub(super) enum Node {
 }
 
 impl Node {
-    fn name(&self) -> &str {
+    pub(super) fn name(&self) -> &str {
         match self {
             Self::Table { name, .. }
             | Self::Mux { name, .. }
@@ -116,7 +116,7 @@ pub(super) fn rows(arity: usize) -> Result<usize, String> {
     })
 }
 
-fn table_offsets(
+pub(super) fn table_offsets(
     address: &[String],
     offsets: Option<&[u32]>,
     start: Option<u32>,

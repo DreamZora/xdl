@@ -1,95 +1,103 @@
-//! A registered table exposes Q but no combinational tap. Folding is legal
-//! only if the table's sole consumer is the D pin of that register.
-use super::lut::repack;
-use super::{Circuit, Device};
+//! Match a register's *input cut* to a sampled table before covering any
+//! remaining combinational logic. Neither a separate LUT nor a standalone
+//! register is necessary. A sampled table exposes Q only, never a data tap.
+use super::lut::Cut;
+use super::{bus, Cell, Net};
 use std::collections::BTreeMap;
 
-pub(super) fn variants(
-    covers: &mut Vec<(String, Circuit)>,
-    device: &Device,
-    remaining: &mut usize,
-    limit: usize,
-) {
-    let mut supply = BTreeMap::new();
-    for site in &device.sites {
-        if site.kind == "registered_table" && site.params.len().is_power_of_two() {
-            *supply.entry(site.params.len()).or_insert(0usize) += 1;
-        }
-    }
-    if supply.is_empty() {
-        return;
-    }
-    let mut packed = Vec::new();
-    for (key, circuit) in covers.iter().take(limit - covers.len()) {
-        if let Some(next) = fold(circuit, supply.clone(), remaining) {
-            packed.push((format!("{key}-registered"), next));
-        }
-    }
-    // Leave each separate solution available: a shared clock, an occupied
-    // site, or an inaccessible pin can still invalidate a packed choice.
-    covers.splice(..0, packed);
+#[derive(Default)]
+pub(super) struct Inventory {
+    tables: BTreeMap<usize, usize>,
+    pub standalone: usize,
 }
 
-fn fold(
-    circuit: &Circuit,
-    mut supply: BTreeMap<usize, usize>,
-    remaining: &mut usize,
-) -> Option<Circuit> {
-    let cells = &circuit.cells;
-    let nets = cells.iter().map(|c| c.outputs.len()).sum();
-    let mut users = vec![0usize; nets];
-    let mut drivers = vec![None; nets];
-    for (index, cell) in cells.iter().enumerate() {
-        for &net in cell.inputs.values() {
-            users[net] += 1;
-        }
-        if cell.kind == "lut" {
-            drivers[cell.outputs["O"]] = Some(index);
-        }
+impl Inventory {
+    pub fn add(&mut self, rows: usize) {
+        *self.tables.entry(rows).or_default() += 1;
     }
 
-    let mut omit = vec![false; cells.len()];
-    let mut replacements = vec![None; cells.len()];
-    let mut rows = cells.iter().map(|c| c.params.len()).sum::<usize>();
-    for (index, cell) in cells.iter().enumerate() {
-        if cell.kind != "dff" {
-            continue;
+    pub fn sampled<'a>(
+        &self,
+        cells: &[Cell],
+        remaining: &mut usize,
+        // Return an eligible input cut and whether the ordinary combinational
+        // driver exists. Its input cones must have real, independent drivers.
+        lookup: impl Fn(Net, usize) -> (Option<&'a Cut>, bool),
+    ) -> Result<Option<Vec<Cell>>, String> {
+        if self.tables.is_empty() {
+            return Ok(None);
         }
-        let d = cell.inputs["D"];
-        let Some(driver) = drivers[d].filter(|_| users[d] == 1) else {
-            continue;
-        };
-        // Before pin permutations, active address bits are contiguous and
-        // the unused high bits repeat the same function. Match on support,
-        // not the padding width of the original unregistered site.
-        let table = &cells[driver];
-        let active = 1usize << table.inputs.len();
-        if let Some((&size, count)) = supply.range_mut(active..).find(|(_, n)| **n != 0) {
+        let mut registers = Vec::new();
+        let mut users = BTreeMap::new();
+        for (i, cell) in cells.iter().enumerate() {
+            for &net in cell.inputs.values() {
+                *users.entry(net).or_insert(0usize) += 1;
+            }
+            if cell.kind == "dff" {
+                registers.push(i);
+            }
+        }
+        let mut supply = self.tables.clone();
+        let mut packed = None;
+        let mut budget = *remaining;
+        // Reserve sampled tables for otherwise impossible captures before
+        // folding optional equations. Keep shared combinational taps live.
+        let mut candidates = Vec::new();
+        for &i in &registers {
+            let d = cells[i].inputs["D"];
+            let (cut, driver) = lookup(d, *self.tables.last_key_value().unwrap().0);
+            let required = self.standalone == 0 || !driver;
+            if !required && (users[&d] > 1 || cut.is_none()) && self.standalone >= registers.len() {
+                continue;
+            }
+            let width = cut.map_or(2, |c| c.table.len());
+            candidates.push((!required, std::cmp::Reverse(width), i, cut, driver));
+        }
+        candidates.sort_by_key(|&(optional, width, i, ..)| (optional, width, i));
+        for (optional, _, i, cut, driver) in candidates {
+            let d = cells[i].inputs["D"];
+            if !driver && cut.is_none() {
+                return Err(format!("{}: no registered input cut", cells[i].name));
+            }
+            let mut cut = cut;
+            let active = cut.map_or(2, |c| c.table.len());
+            let size = supply.range(active..).next().map(|(&n, _)| n).or_else(|| {
+                if optional || !driver {
+                    return None;
+                }
+                // A separately realizable function can feed an identity
+                // sampled table when only a narrower site remains.
+                cut = None;
+                supply.range(2..).next().map(|(&n, _)| n)
+            });
+            let Some(size) = size else {
+                if optional {
+                    continue;
+                }
+                return Err(format!(
+                    "{}: no available registered table for {active} rows",
+                    cells[i].name
+                ));
+            };
+            let count = supply.get_mut(&size).unwrap();
             *count -= 1;
-            rows = (rows - table.params.len()).checked_add(size)?;
-            omit[driver] = true;
-            replacements[index] = Some((driver, size));
+            if *count == 0 {
+                supply.remove(&size);
+            }
+            budget = budget
+                .checked_sub(size)
+                .ok_or("registered table row budget exceeded")?;
+            let cell = &mut packed.get_or_insert_with(|| cells.to_vec())[i];
+            cell.kind = "registered_table".into();
+            cell.inputs.remove("D");
+            let (pins, truth): (&[Net], &[u8]) = match cut {
+                Some(cut) => (&cut.pins, &cut.table),
+                None => (std::slice::from_ref(&d), &[0, 1]),
+            };
+            cell.inputs.extend(bus("I", pins));
+            cell.params = truth.repeat(size / truth.len());
         }
+        *remaining = budget;
+        Ok(packed)
     }
-    if !omit.contains(&true) {
-        return None;
-    }
-    *remaining = remaining.checked_sub(rows)?;
-    let mut result = Vec::new();
-    for (index, cell) in cells.iter().enumerate() {
-        if omit[index] {
-            continue;
-        }
-        let mut next = cell.clone();
-        if let Some((driver, size)) = replacements[index] {
-            let table = &cells[driver];
-            next.kind = "registered_table".into();
-            next.inputs.remove("D");
-            next.inputs.extend(table.inputs.clone());
-            let active = 1usize << table.inputs.len();
-            next.params = table.params[..active].repeat(size / active);
-        }
-        result.push(next);
-    }
-    Some(repack(result, nets))
 }

@@ -59,6 +59,26 @@ pub(super) enum Mode {
         #[serde(default)]
         arcs: Vec<Arc>,
     },
+    #[serde(rename = "table_tree")]
+    TableTree {
+        inputs: Vec<String>,
+        output: String,
+        nodes: Vec<Node>,
+        result: String,
+        #[serde(default)]
+        arcs: Vec<Arc>,
+    },
+    #[serde(rename = "registered_table")]
+    RegisteredTable {
+        inputs: Vec<String>,
+        output: String,
+        clock: String,
+        edge: String,
+        nodes: Vec<Node>,
+        result: String,
+        #[serde(default)]
+        arcs: Vec<Arc>,
+    },
     Product(Product),
     Memory(Box<Memory>),
     Fixed {
@@ -127,6 +147,43 @@ impl Mode {
                 };
                 (kind.into(), arcs)
             }
+            Self::TableTree {
+                inputs,
+                output,
+                nodes,
+                result,
+                arcs,
+            } => {
+                let (kind, tables) =
+                    super::tree::lower(inputs, output, nodes, result, &mut ports, budget)?;
+                fields = tables;
+                rows = fields.len();
+                (kind, arcs)
+            }
+            Self::RegisteredTable {
+                inputs,
+                output,
+                clock,
+                edge,
+                nodes,
+                arcs,
+                ..
+            } => {
+                if edge != "rising" {
+                    return Err(format!(
+                        "unsupported registered table edge {edge:?}; expected rising"
+                    ));
+                }
+                if nodes.iter().any(|node| node.name() == clock) {
+                    return Err(format!("local name conflicts with clock {clock:?}"));
+                }
+                for (i, input) in inputs.iter().enumerate() {
+                    ports.insert(format!("I{i}"), input.clone());
+                }
+                ports.insert("CLK".into(), clock.clone());
+                ports.insert("Q".into(), output.clone());
+                ("registered_table".into(), arcs)
+            }
             Self::Memory(memory) => {
                 let (kind, init) = memory.bind(&mut ports, budget)?;
                 fields = init;
@@ -176,6 +233,13 @@ impl Mode {
             }
         }
         if let Self::Logic {
+            inputs,
+            output,
+            nodes,
+            result,
+            ..
+        }
+        | Self::RegisteredTable {
             inputs,
             output,
             nodes,
@@ -238,11 +302,15 @@ impl Arc {
             {
                 table.tcq.insert(to.into(), propagation()?).is_some()
             }
+            ("setup", Mode::RegisteredTable { .. }, _, "CLK") if from.starts_with('I') => {
+                let ps = i32::try_from(self.delay_ps).map_err(|_| "setup delay_ps out of range")?;
+                table.setup.insert(from.into(), ps).is_some()
+            }
             ("setup", Mode::Register { .. }, "D", "CLK") => {
                 let ps = i32::try_from(self.delay_ps).map_err(|_| "setup delay_ps out of range")?;
                 table.setup.insert(from.into(), ps).is_some()
             }
-            ("tcq", Mode::Register { .. }, "CLK", "Q") => {
+            ("tcq", Mode::Register { .. } | Mode::RegisteredTable { .. }, "CLK", "Q") => {
                 table.tcq.insert(to.into(), propagation()?).is_some()
             }
             ("comb", Mode::Input { .. } | Mode::Clock { .. }, "PAD", "O")
@@ -271,12 +339,16 @@ impl Arc {
                     .insert(to.into(), propagation()?)
                     .is_some()
             }
-            ("comb", Mode::Logic { .. } | Mode::Fixed { .. }, _, "O") if from != "O" => table
-                .comb
-                .entry(from.into())
-                .or_default()
-                .insert(to.into(), propagation()?)
-                .is_some(),
+            ("comb", Mode::Logic { .. } | Mode::Fixed { .. } | Mode::TableTree { .. }, _, "O")
+                if from != "O" =>
+            {
+                table
+                    .comb
+                    .entry(from.into())
+                    .or_default()
+                    .insert(to.into(), propagation()?)
+                    .is_some()
+            }
             _ => return Err(format!("incompatible timing role {from} -> {to}")),
         };
         if duplicate {

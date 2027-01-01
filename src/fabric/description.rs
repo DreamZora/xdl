@@ -6,6 +6,7 @@ pub(super) mod memory;
 mod modes;
 pub(super) mod products;
 mod resources;
+mod tree;
 
 use super::{encode, timing, Device, Graph};
 use logic::Budget;
@@ -82,7 +83,8 @@ impl Source {
         for capability in names("capability", &self.requires)?.keys() {
             match *capability {
                 "logic" | "routing" | "fixed" | "register" | "timing" | "scenarios" | "regions"
-                | "pools" | "groups" | "frames" | "product" | "memory" | "interfaces" => (),
+                | "pools" | "groups" | "frames" | "product" | "memory" | "interfaces"
+                | "table_tree" | "registered_table" => (),
                 _ => return Err(format!("unknown required capability {capability:?}")),
             }
         }

@@ -2,7 +2,7 @@
 //! tables, trees and fixed gates. Counts guide selection; shared resources,
 //! reachability and configuration conflicts are checked on the physical graph.
 use super::lut::{repack, Cut, Network};
-use super::{tree, Cell, Circuit, Device, Net};
+use super::{registered, tree, Cell, Circuit, Device, Net};
 use std::collections::{btree_map::Entry, BTreeMap, HashMap};
 use std::rc::Rc;
 
@@ -33,12 +33,29 @@ struct Library<'d> {
     fixed: HashMap<Vec<u8>, &'d str>,
     trees: BTreeMap<Mode<'d>, tree::Shape>,
     arity: usize,
+    registers: registered::Inventory,
 }
 
 impl<'d> Library<'d> {
     fn read(device: &'d Device) -> Result<Self, String> {
         let mut library = Self::default();
         for site in &device.sites {
+            if site.kind == "dff" {
+                library.registers.standalone += 1;
+                continue;
+            }
+            if site.kind == "registered_table" {
+                let rows = site.params.len();
+                if !rows.is_power_of_two() {
+                    return Err(format!(
+                        "{}: invalid registered row count {rows}",
+                        site.name
+                    ));
+                }
+                library.arity = library.arity.max(rows.ilog2() as usize);
+                library.registers.add(rows);
+                continue;
+            }
             if site.kind.starts_with("table_tree:") {
                 let mode = Mode::Tree(&site.kind, site.params.len());
                 if let Entry::Vacant(entry) = library.trees.entry(mode) {
@@ -336,25 +353,62 @@ pub(super) fn covers(logic: Network, device: &Device) -> Result<Vec<(String, Cir
         }
     }
     let mut covers = Vec::new();
-    let mut previous = Vec::new();
-    let mut remaining: usize = ROW_BUDGET;
-    for pref in preferences {
-        let picks = search.select(&cells, &library, pref)?;
-        if previous.contains(&picks) {
-            continue;
-        }
-        // Check the padded physical rows before allocating or copying.
-        let Some(left) = picks
-            .iter()
-            .try_fold(remaining, |rows, p| rows.checked_sub(p.mode.rows()))
-        else {
-            continue;
-        };
-        remaining = left;
-        covers.push((pref.label(), search.materialize(&cells, &picks)));
-        previous.push(picks);
-        if covers.len() == MAX_COVERS {
-            break;
+    let mut remaining = ROW_BUDGET;
+    let realizable = |net: Net| {
+        search.choices[net]
+            .first()
+            .is_none_or(|c| !c.estimate.blocked)
+    };
+    let sampled = library
+        .registers
+        .sampled(&cells, &mut remaining, |d, max_rows| {
+            let cut = search.choices[d]
+                .iter()
+                .filter(|c| {
+                    c.cut.table.len() <= max_rows && c.cut.pins.iter().all(|&n| realizable(n))
+                })
+                .min_by_key(|c| (c.estimate.cells, c.estimate.depth, c.cut.table.len()))
+                .map(|c| c.cut.as_ref());
+            (cut, realizable(d))
+        })?;
+    let separate = sampled.is_none()
+        || (library.registers.standalone != 0
+            && cells
+                .iter()
+                .filter(|c| c.kind == "dff")
+                .all(|c| realizable(c.inputs["D"])));
+    let plans = sampled
+        .as_deref()
+        .map(|roots| (roots, "-registered"))
+        .into_iter()
+        .chain(separate.then_some((cells.as_slice(), "")));
+    for (roots, suffix) in plans {
+        let mut previous = Vec::new();
+        for &pref in &preferences {
+            if covers.len() == MAX_COVERS {
+                break;
+            }
+            let picks = search.select(roots, &library, pref)?;
+            if previous.contains(&picks) {
+                continue;
+            }
+            // Charge each copy of a sampled table as well as the padded
+            // physical rows for the combinational part of this cover.
+            let Some(left) = roots
+                .iter()
+                .filter(|c| c.kind == "registered_table")
+                .map(|c| c.params.len())
+                .chain(picks.iter().map(|p| p.mode.rows()))
+                .try_fold(remaining, |rows, count| rows.checked_sub(count))
+            else {
+                continue;
+            };
+            remaining = left;
+            covers.push((
+                format!("{}{suffix}", pref.label()),
+                search.materialize(roots, &picks),
+            ));
+            previous.push(picks);
         }
     }
     if covers.is_empty() {
@@ -362,7 +416,6 @@ pub(super) fn covers(logic: Network, device: &Device) -> Result<Vec<(String, Cir
             "logic covers exceed {ROW_BUDGET} physical table rows"
         ));
     }
-    super::registered::variants(&mut covers, device, &mut remaining, MAX_COVERS);
     pin_variants(&mut covers, remaining);
     Ok(covers)
 }
