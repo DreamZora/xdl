@@ -53,3 +53,47 @@
 单表的两条组合路径在 HX8K 上均无预算，在 GateMate 上均缺延迟。保持、时钟偏斜、实板烧写和上电均未执行。
 
 本轮使用 [iCE40](../experiments/stage193/evidence/53173440686/ice40/edits/environment.json)及 [GateMate](../experiments/stage193/evidence/53173440686/gatemate/edits/environment.json) 各自的 Ubuntu 26.04 运行器，两窗分别固定逻辑核 0、3。Rust 1.99.0、Xumi 0.1.0-alpha.1 默认特性 release 构建，使用 schema 1 数据及默认求解方式。[该修订的复查路径](https://github.com/DreamZora/xumi/blob/e53142d61152a98de3a19f87fc2fa8d08a8340f542b9b0b5dece26fa625a6557/src/fabric/pir/incremental.rs#L126-L231)仍从当前设计生成候选，重查完整配置和时序并重编码。数据说明的是**固定器件、拓扑不变**时的交付收益。没有单独量出各算法分段，也未覆盖九档、支路冲突、连续换脚换角或整机改稿；不能代替第 193 阶段全部验收。
+
+## 第二轮：同一稿的时序路径和发送帧能否复用
+
+2027-01-01 · [Actions 53177624680](https://github.com/DreamZora/xumi/actions/runs/53177624680) · [受测源码 d6a99eff](https://github.com/DreamZora/xumi/tree/d6a99eff659fb8f3a367d72d54a9f03e239aed9fc6531c39aa3983c4e5d5eca5)
+
+**两族共 408 次真值修改都保留了全部布线和两条路径的时序结果。** HX8K 每次只需重组一个负载帧和一个校验帧；GateMate 只重组一个负载帧。原样重发时所有实际发送的字节都能复用。首次从检查点重启则重新计算两条路径，未引用会话里的帧缓存。
+
+这次仍用 Rust 1.99.0 的 release 构建，每个器件在各自运行器的逻辑核 0、3 分两窗计时。与第一轮的修订不同；下表比较的都是**本轮同版**新进程全量交付与常驻新稿，不把两次 Actions 的绝对时间相除。各窗 102 对，含准备、重发及重启每族 648 份回执、432 个进程，未见失败或超时。原始记录：[iCE40](../experiments/stage193/evidence/53177624680/ice40/edits/rows.jsonl)、[GateMate](../experiments/stage193/evidence/53177624680/gatemate/edits/rows.jsonl)。
+
+| 目标 · 窗口 | P50，ms | P95，ms | 配对节省 | 同版波动 | 节省的 95% 区间 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| HX8K · 0 | 212.844 → 1.688 | 219.902 → 1.800 | 99.204% | 1.256% | 99.196%～99.209% |
+| HX8K · 1 | 217.422 → 1.704 | 222.469 → 1.890 | 99.216% | 1.418% | 99.209%～99.221% |
+| CCGM1A1 · 0 | 908.673 → 5.878 | 937.620 → 6.115 | 99.352% | 0.974% | 99.350%～99.353% |
+| CCGM1A1 · 1 | 884.869 → 5.795 | 914.374 → 5.908 | 99.346% | 0.668% | 99.344%～99.348% |
+
+### 检查点与回本
+
+沿用第一轮计费方法。各列为三种子中位数，单位 ms；回本次数按 1、7、41 列出。下表和节省区间均从逐次记录复算。含额外一次完整保存，三批在首次改稿前已回本，其余九批在第一次真值改动后回本。另计的跨进程恢复与同种子首个全量与门相比，12 次有 10 次更慢。详见 [HX8K 摘要](../experiments/stage193/evidence/53177624680/ice40/edits/summary.json)和 [GateMate 摘要](../experiments/stage193/evidence/53177624680/gatemate/edits/summary.json)。
+
+| 目标 · 窗口 | 全量首次 | 常驻首次 | 原样重发 | 原样保存检查点 | 移入后改稿 | 回本次数 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| HX8K · 0 | 212.097 | 199.896 | 0.986 | 13.297 | 226.187 | 0 / 1 / 1 |
+| HX8K · 1 | 218.035 | 203.879 | 1.017 | 13.715 | 231.187 | 1 / 0 / 1 |
+| CCGM1A1 · 0 | 913.529 | 858.631 | 7.958 | 60.945 | 890.045 | 0 / 1 / 1 |
+| CCGM1A1 · 1 | 889.791 | 841.801 | 7.711 | 60.349 | 884.646 | 1 / 1 / 1 |
+
+[HX8K](../experiments/stage193/evidence/53177624680/ice40/edits/processes.jsonl) 两窗常驻整批 37 次请求的 CPU 中位数均为 0.28 秒，峰值中位数 152.50 / 152.44 MiB；[CCGM1A1](../experiments/stage193/evidence/53177624680/gatemate/edits/processes.jsonl) 为 1.20 / 1.17 秒和 558.10 / 557.96 MiB。相应的新进程单次全量峰值中位数，HX8K 为 154.86 / 154.88 MiB，CCGM1A1 为 560.49 / 560.50 MiB。
+
+### 改动落在哪些帧
+
+下表的分母只计**实际发送**的帧。未触发的条件帧单列，不计复用。续算 CRC 的帧字节保持原样，仍需处理它们对后继校验寄存器的影响。复用与重组的字节合计等于完整交付镜像；本轮没有改为局部镜像。
+
+| 改动 | 复用时序路径 | 复用帧 / 实发帧 | 未触发 | 其中续算 CRC 的复用帧 | 复用 / 重组字节 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| HX8K 单表，全部种子 | 2 | 13 / 15 | 0 | 10 | 105,436 / 29,660 |
+| CCGM1A1 单表，种子 1、41 | 2 | 39 / 40 | 21,191 | 0 | 1,440 / 44 |
+| CCGM1A1 单表，种子 7 | 2 | 35 / 36 | 21,195 | 0 | 1,393 / 24 |
+| HX1K 掩码 RAM，种子 41 | 428 | 13 / 15 | 0 | 6 | 31,179 / 1,037 |
+| CCGM1A1 掩码 RAM，种子 41 | 92 | 1,080 / 1,081 | 20,150 | 0 | 43,777 / 5,127 |
+
+[HX1K RAM](../experiments/stage193/evidence/53177624680/ice40/ram-edits/summary.json) 首个重组帧为 7，除负载外还有一帧只因校验依赖变化而重组。[GateMate RAM](../experiments/stage193/evidence/53177624680/gatemate/ram-edits/summary.json) 只需重组第 109 帧（均从 0 计）。修改与撤回的帧计数相同，分别保留 1,677 和 1,429 条开关。两族修改版都与同稿的干净重建和跨进程恢复逐字节一致；各族五份交付的时序分析相同，跨进程恢复重新计算了全部 428 / 92 条路径。
+
+单表仍是网表真值和交付物对照。RAM 则由独立镜像解码，三份会话原件每稿分别通过 3,079 和 4,125 个观察点。[HX1K 旧预期](../experiments/stage193/evidence/53177624680/ice40/ram-edits/edited/trace.log)在第一个有效沿前检出地址 173 的错位，[GateMate 旧预期](../experiments/stage193/evidence/53177624680/gatemate/ram-edits/old-reference/replay.log)在样本 0 检出不同的存储字。复用路径数包括缺延迟和未约束的记录；[HX1K](../experiments/stage193/evidence/53177624680/ice40/ram-edits/session/edited/report.json) 仍只有 49 / 90 条同域路径可估计，[GateMate](../experiments/stage193/evidence/53177624680/gatemate/ram-edits/session/edited/report.json) 为 11 / 11，但 49 条输入路径缺延迟。两族均未进行时序签核或上板。

@@ -1,0 +1,258 @@
+{
+  "revision": "d6a99eff659fb8f3a367d72d54a9f03e239aed9fc6531c39aa3983c4e5d5eca5",
+  "part": "hx1k",
+  "package": "tq144",
+  "seed": 41,
+  "board": "not_run",
+  "decoded": {
+    "original": {
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 51,
+          "dff": 90,
+          "ram_fall_256x16": 1,
+          "output": 32,
+          "lut": 109
+        },
+        "occupied": 285,
+        "paths": {
+          "wires": 1944,
+          "switches": 1677,
+          "records": 319904,
+          "sinks": 615,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 256768,
+        "explicit_bits": 14820,
+        "image_bytes": 32216,
+        "image_sha256": "b9a0bb278b48d71741b0a050df7721c10c7fcfa63d2b17e88be3cfe653af3c38",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "behavior": {
+        "status": "checked",
+        "pin_samples": 3079,
+        "measured": [
+          "RAM edges=1540 writes=736 bits=5952 reads=1280 holds=257 falling=1540 reset_after_accept=736 paused=1",
+          "PASS samples=3079"
+        ]
+      }
+    },
+    "edited": {
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 51,
+          "dff": 90,
+          "ram_fall_256x16": 1,
+          "output": 32,
+          "lut": 109
+        },
+        "occupied": 285,
+        "paths": {
+          "wires": 1944,
+          "switches": 1677,
+          "records": 319904,
+          "sinks": 615,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 256768,
+        "explicit_bits": 14820,
+        "image_bytes": 32216,
+        "image_sha256": "85016aef7a5f3270e5406bd8a6c62531a74436e1c0455666bc0ba0cfa3e91087",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "behavior": {
+        "old_oracle": {
+          "rejected": "FATAL: ram_probe.v:67: edge=0 RAM[173] expected=45bc got=4dbc"
+        },
+        "measured": [
+          "RAM edges=1540 writes=736 bits=5952 reads=1280 holds=257 falling=1540 reset_after_accept=736 paused=1",
+          "PASS samples=3079"
+        ]
+      }
+    },
+    "restored": {
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 51,
+          "dff": 90,
+          "ram_fall_256x16": 1,
+          "output": 32,
+          "lut": 109
+        },
+        "occupied": 285,
+        "paths": {
+          "wires": 1944,
+          "switches": 1677,
+          "records": 319904,
+          "sinks": 615,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 256768,
+        "explicit_bits": 14820,
+        "image_bytes": 32216,
+        "image_sha256": "b9a0bb278b48d71741b0a050df7721c10c7fcfa63d2b17e88be3cfe653af3c38",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "behavior": {
+        "status": "checked",
+        "pin_samples": 3079,
+        "measured": [
+          "RAM edges=1540 writes=736 bits=5952 reads=1280 holds=257 falling=1540 reset_after_accept=736 paused=1",
+          "PASS samples=3079"
+        ]
+      }
+    }
+  },
+  "resume": {
+    "action": "reuse",
+    "changed_parameter_bits": {
+      "X3Y7/ram": 1
+    },
+    "checkpoint_written": false,
+    "definitions_rebuilt": [
+      "Ram"
+    ],
+    "definitions_reused": [],
+    "device_index_reused": false,
+    "from": "checkpoint",
+    "reused_edges": 1677,
+    "reused_sites": 284,
+    "rewired_sinks": [],
+    "timing": {
+      "action": "recompute",
+      "reason": "initial",
+      "recomputed_corners": [],
+      "recomputed_paths": 428,
+      "reused_corners": [],
+      "reused_paths": 0
+    }
+  },
+  "session": {
+    "original": {
+      "action": "rebuild",
+      "checkpoint_written": true,
+      "definitions_rebuilt": [
+        "Ram"
+      ],
+      "definitions_reused": [],
+      "device_index_reused": false,
+      "from": "none",
+      "invalidated": [
+        "initial"
+      ],
+      "reused_edges": 0,
+      "reused_sites": 0,
+      "timing": {
+        "action": "recompute",
+        "reason": "rebuild",
+        "reused_corners": [],
+        "reused_paths": 0
+      },
+      "transfer": {
+        "changed_crc_frames": 0,
+        "changed_payload_frames": 0,
+        "first_rebuilt_frame": 0,
+        "frames": 15,
+        "invalidated": "cold",
+        "newly_enabled_frames": 0,
+        "rebuilt_bytes": 32216,
+        "rebuilt_frames": 15,
+        "rebuilt_records": 0,
+        "replayed_crc_frames": 0,
+        "reused_bytes": 0,
+        "reused_frames": 0,
+        "reused_records": 0,
+        "skipped_frames": 0
+      }
+    },
+    "edited": {
+      "action": "reuse",
+      "changed_parameter_bits": {
+        "X3Y7/ram": 1
+      },
+      "checkpoint_written": false,
+      "definitions_rebuilt": [
+        "Ram"
+      ],
+      "definitions_reused": [],
+      "device_index_reused": true,
+      "from": "session",
+      "reused_edges": 1677,
+      "reused_sites": 284,
+      "rewired_sinks": [],
+      "timing": {
+        "action": "reuse",
+        "reason": "unchanged",
+        "recomputed_corners": [],
+        "recomputed_paths": 0,
+        "reused_corners": [],
+        "reused_paths": 428
+      },
+      "transfer": {
+        "changed_crc_frames": 1,
+        "changed_payload_frames": 1,
+        "first_rebuilt_frame": 7,
+        "frames": 15,
+        "invalidated": null,
+        "newly_enabled_frames": 0,
+        "rebuilt_bytes": 1037,
+        "rebuilt_frames": 2,
+        "rebuilt_records": 0,
+        "replayed_crc_frames": 6,
+        "reused_bytes": 31179,
+        "reused_frames": 13,
+        "reused_records": 0,
+        "skipped_frames": 0
+      }
+    },
+    "restored": {
+      "action": "reuse",
+      "changed_parameter_bits": {
+        "X3Y7/ram": 1
+      },
+      "checkpoint_written": false,
+      "definitions_rebuilt": [
+        "Ram"
+      ],
+      "definitions_reused": [],
+      "device_index_reused": true,
+      "from": "session",
+      "reused_edges": 1677,
+      "reused_sites": 284,
+      "rewired_sinks": [],
+      "timing": {
+        "action": "reuse",
+        "reason": "unchanged",
+        "recomputed_corners": [],
+        "recomputed_paths": 0,
+        "reused_corners": [],
+        "reused_paths": 428
+      },
+      "transfer": {
+        "changed_crc_frames": 1,
+        "changed_payload_frames": 1,
+        "first_rebuilt_frame": 7,
+        "frames": 15,
+        "invalidated": null,
+        "newly_enabled_frames": 0,
+        "rebuilt_bytes": 1037,
+        "rebuilt_frames": 2,
+        "rebuilt_records": 0,
+        "replayed_crc_frames": 6,
+        "reused_bytes": 31179,
+        "reused_frames": 13,
+        "reused_records": 0,
+        "skipped_frames": 0
+      }
+    }
+  }
+}
