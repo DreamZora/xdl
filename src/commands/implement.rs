@@ -9,15 +9,20 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use xumi::fabric::{
+    description::Description,
     pir::{Delivery, Synthesis},
-    Device, Graph, PinMap,
+    profile::Profile,
+    timing::ClockPlan,
+    PinMap,
 };
 use xumi::project::Build;
 
 const HELP: &str =
     "Usage: xumi implement TOP.xum [design options] | MANIFEST.toml [--config NAME] [--locked]
-       --device-data DIR --pins PINS.json [--seed N] --out NEW_DIR
-Read device.json and switches.bin from DIR. The pin file names the part, package
+       --device-data DIR --pins PINS.json [--seed N] [--opt PROFILE] --out NEW_DIR
+Profiles: area-1..3, balanced-1..3, timing-1..3. Explicit optimization requires
+complete models for applicable paths. Check device data with xumi device check DIR.
+Read named, compiled or legacy device data. The pin file names the part, package
 and every port bit's pad. No external tool or package command is executed.
 Writes image.bit, circuit.json, layout.json and report.json together.
 A generated image is not timing sign-off, independent readback or board validation.";
@@ -29,6 +34,7 @@ struct Constraints {
     package: String,
     #[serde(deserialize_with = "xumi::fabric::unique_pins")]
     pins: PinMap,
+    clock_plan: Option<ClockPlan>,
 }
 
 struct Request {
@@ -40,6 +46,7 @@ struct Request {
     pins: PathBuf,
     out: PathBuf,
     seed: u64,
+    opt: Option<Profile>,
 }
 
 impl Request {
@@ -48,6 +55,7 @@ impl Request {
         let (mut top, mut config, mut data, mut pins, mut out, mut seed) =
             (None, None, None, None, None, None);
         let mut locked = false;
+        let mut opt = None;
         while let Some(arg) = args.next() {
             let mut take = || {
                 args.next()
@@ -56,6 +64,13 @@ impl Request {
             match arg.as_str() {
                 "--config" if config.is_none() => config = Some(take()?),
                 "--locked" if !locked => locked = true,
+                "--opt" if opt.is_none() => {
+                    opt = Some(
+                        take()?
+                            .parse()
+                            .map_err(|e: String| format!("E_IMPLEMENT: {e}"))?,
+                    );
+                }
                 "--device-data" if data.is_none() => data = Some(PathBuf::from(take()?)),
                 "--pins" if pins.is_none() => pins = Some(PathBuf::from(take()?)),
                 "--seed" if seed.is_none() => {
@@ -91,6 +106,7 @@ impl Request {
             pins,
             out,
             seed: seed.unwrap_or(1),
+            opt,
         })
     }
 
@@ -135,20 +151,45 @@ impl Request {
         Ok((files, build, plan))
     }
 
-    fn load(&self, plan: &Value) -> Result<(Device, Graph, PinMap, Value), String> {
+    fn profile<'a>(&self, plan: &'a Value) -> Result<Option<(Profile, &'a str)>, String> {
+        let selected = &plan["implementation"];
+        let declared = selected["opt"].as_str().map(str::parse).transpose()?;
+        if let Some(profile) = self.opt {
+            if self.locked && declared != Some(profile) {
+                return Err(format!(
+                    "E_LOCK: --opt {profile} differs from the locked implementation"
+                ));
+            }
+            return Ok(Some((profile, "cli")));
+        }
+        Ok(declared.map(|p| {
+            (
+                p,
+                selected["source"]
+                    .as_str()
+                    .expect("selected implementation origin"),
+            )
+        }))
+    }
+
+    fn load(&self, plan: &Value) -> Result<(Description, PinMap, Value), String> {
         let read = |path: &Path| fs::read(path).map_err(|e| format!("{}: {e}", path.display()));
         let constraints: Constraints = serde_json::from_slice(&read(&self.pins)?)
             .map_err(|e| format!("{}: {e}", self.pins.display()))?;
-        let metadata = read(&self.data.join("device.json"))?;
-        let switches = read(&self.data.join("switches.bin"))?;
-        let (device, graph) = Device::read(&metadata, &switches)?;
+        let (mut desc, identity, metadata_id) = super::device::load(&self.data)?;
+        let device = &desc.device;
         if constraints.part != device.part || constraints.package != device.package {
             return Err(format!(
                 "target part/package mismatch: pins require {}-{}, data describes {}-{}",
                 constraints.part, constraints.package, device.part, device.package
             ));
         }
-        let metadata_id = digest(&metadata);
+        if let Some(clock_plan) = constraints.clock_plan {
+            if desc.bindings.is_null() {
+                return Err("clock_plan requires named device data with timing scenarios".into());
+            }
+            desc.bindings["clock_plan"] = json!(clock_plan);
+        }
         let target = &plan["lock"]["target"];
         if let Some(name) = target["selected"]["device"].as_str() {
             let config = &target["packages"][name]["config"];
@@ -166,8 +207,7 @@ impl Request {
                 }
             }
         }
-        let identity = json!({"device.json":metadata_id,"switches.bin":device.switches_sha256});
-        Ok((device, graph, constraints.pins, identity))
+        Ok((desc, constraints.pins, identity))
     }
 }
 
@@ -183,19 +223,24 @@ pub(super) fn run(args: impl Iterator<Item = String>) -> Result<ExitCode, String
         eprintln!("{notice}");
     }
     let design = build.simulation_design().map_err(|e| files.diagnostic(e))?;
-    let (device, graph, pins, data) = req
+    let profile = req.profile(&project)?;
+    let (desc, pins, data) = req
         .load(&project)
         .map_err(|e| format!("E_DEVICE_DATA: {e}"))?;
     let synthesis = Synthesis {
         design: &design,
         timing: &build.timing,
     };
+    let device = &desc.device;
+    let graph = &desc.graph;
     let Delivery {
         circuit,
         layout,
         analysis,
         image,
-    } = synthesis.implement(&device, &graph, &pins, req.seed)?;
+        mapping,
+        optimization,
+    } = synthesis.run(&desc, &pins, req.seed, profile.map(|p| p.0))?;
     let mut resources = BTreeMap::new();
     for cell in &circuit.cells {
         *resources.entry(&cell.kind).or_insert(0usize) += 1;
@@ -225,6 +270,17 @@ pub(super) fn run(args: impl Iterator<Item = String>) -> Result<ExitCode, String
         "timing":"not_verified","board":"not_run","independent_readback":"not_run"
     });
     report["timing_analysis"] = analysis;
+    if device.schema != 1 {
+        report["mapping"] = mapping.into();
+        if !desc.bindings.is_null() {
+            report["device_bindings"] = desc.bindings;
+        }
+    }
+    if let Some((opt, source)) = profile {
+        report["optimization"] = optimization;
+        report["optimization"]["opt"] = json!(opt);
+        report["optimization"]["source"] = source.into();
+    }
     let receipt = serde_json::to_string(&report).map_err(json_error)?;
     let stage = Staging::new(&req.out)?;
     for (name, bytes) in [

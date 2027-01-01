@@ -1,7 +1,11 @@
 //! Solver-independent physical implementation. A proposed route is not an
 //! encoding input. Only the checks against the original problem can turn it
 //! into one. Indices are local to the borrowed device and circuit.
-use super::{encode, pnr, synth, timing, Circuit, Device, Graph, Layout, PinMap, Wire};
+mod selection;
+use super::{
+    description::Description, encode, pnr, profile::Profile, synth, timing, Circuit, Device, Graph,
+    Layout, PinMap, Wire,
+};
 use crate::{ir::Design, timing::TimingIr};
 use serde_json::Value;
 
@@ -146,9 +150,24 @@ pub struct Delivery {
     pub layout: Layout,
     pub analysis: Value,
     pub image: Vec<u8>,
+    pub mapping: String,
+    pub optimization: Value,
 }
 
 impl Synthesis<'_> {
+    pub fn run(
+        &self,
+        desc: &Description,
+        pins: &PinMap,
+        seed: u64,
+        profile: Option<Profile>,
+    ) -> Result<Delivery, String> {
+        if desc.device.schema == 1 && profile.is_none() {
+            return self.implement(&desc.device, &desc.graph, pins, seed);
+        }
+        selection::choose(self, desc, pins, seed, profile).map_err(|e| format!("E_IMPLEMENT: {e}"))
+    }
+
     pub fn implement(
         &self,
         target: &Device,
@@ -181,6 +200,8 @@ impl Synthesis<'_> {
             layout,
             analysis,
             image,
+            mapping: "legacy".into(),
+            optimization: Value::Null,
         })
     }
 }

@@ -46,7 +46,7 @@ struct Problem<'a> {
     graph: &'a Graph,
     pins: &'a PinMap,
     rules: Rules,
-    index: pnr::Incoming<'a>,
+    index: &'a pnr::Incoming<'a>,
 }
 
 impl Problem<'_> {
@@ -56,7 +56,7 @@ impl Problem<'_> {
             self.circuit,
             self.pins,
             layout,
-            &self.index,
+            self.index,
         )?;
         self.rules
             .check(self.circuit, self.device, self.graph, layout, &bits)?;
@@ -74,7 +74,7 @@ impl Problem<'_> {
                 self.graph,
                 self.pins,
                 seed.wrapping_add(i),
-                &self.index,
+                self.index,
             ) {
                 Ok(layout) => {
                     if result
@@ -106,6 +106,27 @@ pub fn solve_with_report(
     bindings: &Value,
     seed: u64,
 ) -> Result<SearchReport, String> {
+    solve_indexed(
+        circuit,
+        device,
+        graph,
+        pins,
+        bindings,
+        seed,
+        &pnr::Incoming::new(graph),
+    )
+}
+
+pub(super) fn solve_indexed(
+    circuit: &Circuit,
+    device: &Device,
+    graph: &Graph,
+    pins: &PinMap,
+    bindings: &Value,
+    seed: u64,
+    index: &pnr::Incoming<'_>,
+) -> Result<SearchReport, String> {
+    index.check_graph(graph)?;
     pnr::check_bindings(circuit, pins)?;
     let problem = Problem {
         circuit,
@@ -113,7 +134,7 @@ pub fn solve_with_report(
         graph,
         pins,
         rules: Rules::read(device, graph, bindings)?,
-        index: pnr::Incoming::new(graph),
+        index,
     };
     // Limits on candidate lists, active graph and per-witness rechecks,
     // independent of truth-table arity, mode names or optimization profile.

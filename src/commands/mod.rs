@@ -12,6 +12,7 @@ mod clockpaths;
 mod compat;
 mod contracts;
 mod coverage;
+mod device;
 mod editor;
 mod enums;
 mod expand;
@@ -68,6 +69,7 @@ tools! {
     compat => "Negotiate interface versions, inspect tasks or migrate a locked project",
     contracts => "Check and replay stream contracts, transfers, stalls and cancellation",
     coverage => "Audit mapped models, routed connectivity and timing coverage",
+    device => "Check device data or compile a named device package",
     editor => "Format files, preview checked edits or serve LSP with xumi editor fmt|edit|lsp",
     enums => "Generate or verify a decoder and its line map from an encoding table",
     expand => "Expand a bounded Xumi template and check its source map",

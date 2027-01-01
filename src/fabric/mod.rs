@@ -7,7 +7,9 @@ mod configure;
 pub use configure::site_writes;
 mod data;
 pub use data::unique_pins;
+pub mod description;
 pub mod encode;
+pub mod joint;
 pub mod pir;
 pub mod pnr;
 pub mod profile;
@@ -75,7 +77,7 @@ pub struct Site {
     pub params: Vec<Vec<Write>>,
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, Serialize)]
 pub struct Edge {
     pub to: Wire,
     pub start: u32,
@@ -84,7 +86,7 @@ pub struct Edge {
     pub invert: bool,
 }
 
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Serialize)]
 pub struct Graph {
     pub edges: Vec<Vec<Edge>>,
     pub writes: Vec<Write>,
