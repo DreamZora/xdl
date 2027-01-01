@@ -77,9 +77,10 @@ struct WireLoads {
 
 impl WireLoads {
     fn new(len: usize) -> Self {
+        let empty = Arc::new([Load::default(); PAGE]);
         Self {
             len,
-            pages: vec![Arc::new([Load::default(); PAGE]); len.div_ceil(PAGE)],
+            pages: vec![empty; len.div_ceil(PAGE)],
         }
     }
 
