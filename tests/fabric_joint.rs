@@ -457,3 +457,86 @@ fn an_enabled_loop_is_not_a_tree_even_when_the_polarity_matches() {
     c.device.ones.clear();
     assert_eq!(c.solve().unwrap().layouts[0].routes, good.routes);
 }
+
+#[test]
+fn fixed_islands_do_not_spend_the_search_budget_permuting_unreachable_sites() {
+    let lanes = |cut: bool, reverse: bool, invert: bool| {
+        let mut c = Case::new(json!({"A": 10}));
+        c.device.wires = 50;
+        c.device.bits = 32;
+        c.device.recipe = serde_json::from_value(json!({
+            "order":"msb", "crc":"ccitt_false", "frames":[{"source":[0,4]}]
+        }))
+        .unwrap();
+        c.graph.edges.resize(50, vec![]);
+        for i in 0..10 {
+            let w = 5 * i;
+            c.pad(&format!("source{i}"), "input", w, i as usize);
+            c.pad(&format!("sink{i}"), "output", w + 4, i as usize + 10);
+            c.arc(w, w + 1, &[6 * i + 1], json!({}));
+            c.graph.edges[w as usize][0].invert = true;
+            if i != 4 || !cut {
+                let (a, b) = if i == 4 && reverse {
+                    (w + 2, w + 1)
+                } else {
+                    (w + 1, w + 2)
+                };
+                c.arc(a, b, &[6 * i + 3], json!({}));
+                c.graph.edges[a as usize][0].invert = i != 4 || !invert;
+            }
+            c.arc(w + 3, w + 4, &[6 * i + 5], json!({}));
+        }
+        for i in 0..10 {
+            c.circuit.cells.push(Cell {
+                name: format!("inv{i}"),
+                kind: "truth:10".into(),
+                inputs: [("I0".into(), i)].into(),
+                outputs: [("O".into(), i + 10)].into(),
+                ..Cell::default()
+            });
+            let w = 5 * (9 - i as u32);
+            c.site(
+                Site {
+                    name: format!("place{w}"),
+                    kind: "truth:10".into(),
+                    pins: [("I0".into(), w + 2), ("O".into(), w + 3)].into(),
+                    ..Site::default()
+                },
+                json!({"A":1}),
+            );
+        }
+        c
+    };
+    let check = || {
+        let c = lanes(false, false, false);
+        let report = c.solve().unwrap();
+        assert!(report.exhaustive);
+        assert_eq!(report.layouts.len(), 1);
+        let layout = report.layouts.into_iter().next().unwrap();
+        assert_eq!(c.used(&layout).unwrap(), 10);
+        for i in 0..10 {
+            assert_eq!(layout.sites[20 + i], 29 - i);
+            assert_eq!(layout.routes[&i].len(), 2);
+            assert_eq!(layout.routes[&(i + 10)].len(), 1);
+        }
+        let bits = c
+            .device
+            .configure(&c.graph, &c.circuit, &c.pins, &layout)
+            .unwrap();
+        let image = xumi::fabric::encode::encode(&bits, &c.device.recipe).unwrap();
+        assert_eq!(image, [255, 255, 255, 252]);
+        layout
+    };
+    let first = check();
+    for broken in [
+        lanes(true, false, false),
+        lanes(false, true, false),
+        lanes(false, false, true),
+    ] {
+        assert!(broken.solve().unwrap_err().contains("no feasible"));
+        assert!(broken.used(&first).is_err());
+    }
+    let restored = check();
+    assert_eq!(first.sites, restored.sites);
+    assert_eq!(first.routes, restored.routes);
+}
