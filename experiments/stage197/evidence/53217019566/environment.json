@@ -1,0 +1,16 @@
+{
+  "revision": "1be9b520b06217aa9139716c774ce9fdb3f6404a82eccce8db91db3093f4abe2",
+  "run": "53217019566",
+  "host": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "xumi": "xumi 0.1.0-alpha.1",
+  "suite": "Yosys 0.72+165 (git sha1 890d93049, Release, Clang /usr/bin/clang++ 21.1.8)\n\"nextpnr-himbaechel\" -- Next Generation Place and Route (Version nextpnr-0.11.1-266-g4f840b1d)\n",
+  "source": "https://github.com/YosysHQ/prjpeppercorn/tree/c9fbd13c7d671a41285d2cc176842a601611ea3e\nConverter tree: dab7441281b3adc4e5ebc7054dab28dea0ad2cf6cc74bddbadcf8d4f447530e8\n",
+  "release": "43b51c4a3a869937f5fa8bdd8af77dba66bc448e7a20453ab0a32724e6b452f5  https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2027-01-01/oss-cad-suite-linux-x64-20270101.tgz\n",
+  "board": "not_run"
+}
