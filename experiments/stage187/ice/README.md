@@ -59,3 +59,7 @@ bash experiments/stage187/ice/check.sh "$XUMI" "$DATA_ROOT" "$OUT"
 `$OUT/<seed>/{separate,packed}/{native,reference}`。在测试副本把最低输出的异或改为或，
 第 3 行正沿应得到 `1101` 而非 `1100`。把解包副本的初始进位改为 1，
 第 0 行高电平改输入为 5 时应得到进位 1 而非 0。行号从 0 起。
+
+[三种子读回与故障记录](evidence/53170745986/summary.json)及[结果分析](../../../docs/stage-187-ice.md#hx8k-实测三个种子均由-9-处降到-7-处)
+对应 `validation=targets`、`target_scope=187` 的 iCE40 作业。仓库内附[工具版本](evidence/53170745986/packages.tsv)、
+六份生产报告和种子 41 的两份解码电路。完整运行附件为 `boardless-ice40-1`。

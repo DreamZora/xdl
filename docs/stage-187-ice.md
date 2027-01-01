@@ -37,3 +37,34 @@ IceStorm 从原生镜像恢复线网，Icarus 回放输入；另查每个 LC 的
 [输入选择器](https://github.com/YosysHQ/nextpnr/blob/9715a1d56580d0652b4a90d58eb4096ba537e3ce/ice40/chipdb.py#L421-L425)
 和 I3 到输出。缺少完整早晚角和外部路径约束，本例使用默认映射，
 不能据此判定九档取舍或签核频率。无板卡条件下，烧写、上电和电气行为均为 `not_run`。
+
+## HX8K 实测：三个种子均由 9 处降到 7 处
+
+[Actions 53170745986 的 iCE40 作业](https://github.com/DreamZora/xumi/actions/runs/53170745986/job/164652071686)
+在修订 `78e594f105837a91ac458e6222c825e89c83bf636df7b00cb804d03f6b3dc937` 上通过。
+用[同一组引脚与 25 MHz 约束](../experiments/stage187/ice/README.md)比较
+`icestorm-20250207-xumi-2` 和 `icestorm-20250207-lc-1`。
+[独立读回](../experiments/stage187/ice/evidence/53170745986/summary.json)覆盖六份原生镜像。
+每份 16 行，逐行核对上升沿后、高电平改变输入后、下降沿后的输出，共 48 次。
+
+| 种子 | 逻辑位置（原包 → 新包） | 报告中的路由开关（原包 → 新包） | 进位所在块 |
+| --- | --- | --- | --- |
+| 1 | 9 → 7 | [88](../experiments/stage187/ice/evidence/53170745986/1/separate/report.json) → [77](../experiments/stage187/ice/evidence/53170745986/1/packed/report.json) | X10Y30 |
+| 7 | 9 → 7 | [88](../experiments/stage187/ice/evidence/53170745986/7/separate/report.json) → [80](../experiments/stage187/ice/evidence/53170745986/7/packed/report.json) | X10Y32 |
+| 41 | 9 → 7 | [83](../experiments/stage187/ice/evidence/53170745986/41/separate/report.json) → [77](../experiments/stage187/ice/evidence/53170745986/41/packed/report.json) | X10Y31 |
+
+以种子 41 为例，[原包回读](../experiments/stage187/ice/evidence/53170745986/41/separate/chip.v)
+的四个 FF 前都是 I0 直通；[新包回读](../experiments/stage187/ice/evidence/53170745986/41/packed/chip.v)
+的四个 FF 分别采样两输入函数。X10Y31 的 0、1 号位置计算进位，
+2 号位置经 I3 导出到 D2。三次都选中 `compact-registered`，净省 2 处（22.2%）。
+开关列只计逻辑网络的路由，进位出口选择器已计入站点配置。每份镜像均为 135,096 字节。
+
+种子 41 的[异或改或](../experiments/stage187/ice/evidence/53170745986/bad-function/reference/trace.log)
+在第 3 行正沿得到 `1101`，期望 `1100`。
+[修改解包副本的初始进位](../experiments/stage187/ice/evidence/53170745986/bad-carry/trace.log)
+在第 0 行高电平把输入改为 5 后得到 1，期望 0。
+错误封装 `tq144` 被拒绝，恢复后镜像逐字节一致且[重新通过 48 次观测](../experiments/stage187/ice/evidence/53170745986/restored/reference/trace.log)。
+
+两包均缺时钟引脚的一条弧，影响四条时钟路径。新包分别检查两个数据输入的建立时间，
+输入路径由 4 条增至 8 条；没有外部约束的路径总数由 9 条增至 13 条。
+本轮只验证初始进位为 0 的两级链；同一轮的 GateMate 作业失败，须独立判定。

@@ -1,0 +1,2 @@
+overflow row=0 phase=1 x=5 got=1 expected=0
+bench.v:20: $stop called at 25000 (1ps)

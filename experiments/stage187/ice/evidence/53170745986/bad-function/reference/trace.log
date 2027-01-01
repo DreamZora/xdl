@@ -1,0 +1,2 @@
+q row=3 phase=0 x=3 got=1101 expected=1100
+bench.v:25: $stop called at 130000 (1ps)
