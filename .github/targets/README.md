@@ -39,12 +39,12 @@ echo "$out"
 | `router` | [更换求解器及线程数](../../experiments/stage192/router/timing.md)，测完整交付和布局布线，另从各个种子的镜像回放 |
 | `193` | [改真值与单比特存储初始化](../../experiments/stage193/README.md)，复核常驻、恢复、全量及回本次数 |
 | `series` | [连续多文件改稿](../../experiments/stage193/series/README.md)逐稿与全量实现比对，独立恢复实际接线、改价和换角结果 |
-| `195` | 在两族原包运行[闸机与告警整机](../../experiments/stage195/systems/README.md)，验证副作用、缺时序拒绝和恢复 |
+| `195` | 在两族原包运行[闸机与告警整机](../../experiments/stage195/systems/README.md)，验证副作用、缺时序拒绝和恢复，再[按实例对照两次交付](../../experiments/stage195/compare/README.md) |
 | `tools` | 两种工具链、上述 HX / UP5K 独立回放和 GateMate 寄存器自检 |
 | `load` | [GateMate 装载成本](../../experiments/stage197/load/README.md)，在原包和树形寄存包上分别复核 |
 | `quality` | [GateMate 推荐工具链对照](../../experiments/stage197/quality/README.md)，两份套件与原生程序轮换，从双方输出镜像独立回放 |
 | `reference` | [GateMate 外部参考计时](../../experiments/stage197/README.md)，单独运行两窗共 28 轮。只测仓库固定的工具链，不能用来判定原生实现或厂商胜负 |
-| `186` | [四器件固定成本与 48 份物理实现](../../experiments/stage186/benchmark/README.md)，另测直接表与相对模板。按族计时，不执行外部 EDA |
+| `186` | [四器件固定成本与 48 份物理实现](../../experiments/stage186/benchmark/README.md)，另测直接表与相对模板、[PIR 配置复查至镜像关闭](../../experiments/stage186/packed/README.md)。按族计时，不执行外部 EDA |
 | `probe` | 两种工具链自检、iCE40 基线及 181 的两组独立工具探针。仅用于调试适配器 |
 | `175` | iCE40 基线和 `bash experiments/stage175/check.sh "$XUMI" "$RUNNER_TEMP/evidence/stage175"` |
 | `179` | `python3 -B -m experiments.stage179.hardware "$XUMI" "$RUNNER_TEMP/evidence/stage179"`，以 HX8K 对照类型化通路 |
