@@ -323,6 +323,7 @@ pub(super) fn covers(logic: Network, device: &Device) -> Result<Vec<(String, Cir
             "logic covers exceed {ROW_BUDGET} physical table rows"
         ));
     }
+    super::registered::variants(&mut covers, device, &mut remaining, MAX_COVERS);
     pin_variants(&mut covers, remaining);
     Ok(covers)
 }
@@ -335,7 +336,10 @@ fn pin_variants(covers: &mut Vec<(String, Circuit)>, mut remaining: usize) {
         let (label, circuit) = &covers[i];
         let mut swaps = Vec::new();
         for (index, cell) in circuit.cells.iter().enumerate() {
-            if cell.kind == "lut" && !cell.inputs.is_empty() && cell.params.len() >= 4 {
+            if matches!(cell.kind.as_str(), "lut" | "registered_table")
+                && cell.inputs.contains_key("I0")
+                && cell.params.len() >= 4
+            {
                 swaps.push((index, cell.params.len().ilog2() as usize - 1));
             }
         }

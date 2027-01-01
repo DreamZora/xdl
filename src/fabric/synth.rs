@@ -4,6 +4,7 @@
 mod heterogeneous;
 mod lut;
 mod memory;
+mod registered;
 
 use super::{Cell, Circuit, Device, Net};
 use crate::ir::{Bin, Design, Edge, Op, ResetMode, Role, Signal, Type};
