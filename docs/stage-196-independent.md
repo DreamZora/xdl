@@ -43,3 +43,12 @@ python3 -B -m experiments.stage196 "$XUMI" --jit "$JIT" --out "$OUT/196"
 ### P1 复测：只改同步复位的约束关键字
 
 [原稿](../experiments/stage196/relay/bench.xumt)保留不动，`relay/original-reset` 重放原始建锁失败并核对 `E_TIMING_TARGET`、`beam_relay.rst` 和 `bench.xumt`。按[同步复位预算](stage-63.md)，[复测入口](../experiments/stage196/profiles.py)在工作副本把 `input rst relative` 改为 `reset rst relative`；参考仍是 clk 上升沿，最小 10 ps、最大 20 ps。复测另记一次拒绝检查；若建锁成功，三个种子的 `locked-restored` 恢复项也会分别执行。首轮未通过的结果单列。
+
+## 同一冻结程序的复测：建锁恢复，仍无可交付映射
+
+[Actions 53185119443](https://github.com/DreamZora/xumi/actions/runs/53185119443) 检出 `7bb95e54d96feedf31ddea7d10f51c7a0428564a41b043070b9b1826196c1be5`。程序仍为 `43051ffc` 的冻结实现。见[首差和两套计数](../experiments/stage196/evidence/53185119443/summary.json)及[原始附件](../experiments/stage196/evidence/53185119443/paired.tar.xz)。
+
+- D1 每套仍为 48 通过、66 失败、9 未测。首差和跨站别名定位缺口与首轮相同。
+- P1 每套 33 通过、297 失败、12 未测。相对首轮，新增原稿拒绝检查，建锁从失败转为通过，三个种子的锁定换档拒绝从未测转为通过，同时新增三个恢复实现。两次运行各自保留原分母。
+- 首次失败在 `relay/1/inherited`。compact 试图把需要六根不同信号的两单元放在只有三根输入线的 mica 和 cinder 上。共 243 次未取得通过检查的映射，包括完整角、收紧时限和恢复。其余 54 次在读表时拒绝单元素数组，每种子九档各有两份缺弧稿。没有走到按单侧已知延迟淘汰方案的步骤。
+- 两套程序均没有可供独立读回的镜像。D1、P1 的本轮独立迁移均未通过；之后的修复只能用这两题作公开回归。

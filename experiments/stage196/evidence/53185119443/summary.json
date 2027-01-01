@@ -1,0 +1,75 @@
+{
+  "frozen": "43051ffcd529a2b0762adc55377ea27983132b993e6634707b5b2936b585560f",
+  "sealed": "6e7099379bcc59ed38ec18f25044c715d3c164979f37fbdbfe9f304386e2a308",
+  "revision": "7bb95e54d96feedf31ddea7d10f51c7a0428564a41b043070b9b1826196c1be5",
+  "run": "53185119443",
+  "host": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "seeds": [
+    1,
+    7,
+    41
+  ],
+  "builds": {
+    "default": {
+      "delta": {
+        "status": "failed",
+        "counts": {
+          "passed": 48,
+          "failed": 66,
+          "not_run": 9
+        },
+        "first_failure": [
+          "delta/iris/1/base"
+        ],
+        "diagnostic": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: palm: resource 10 occupied by palm; cut-2: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-3: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-4: no feasible placement and routing for this mapping: palm: resource 10 occupied by palm; compact-swap: no feasible placement and routing for this mapping: palm: resource 10 occupied by palm; cut-2-swap: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-3-swap: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-4-swap: no feasible placement and routing for this mapping: palm: resource 10 occupied by palm; cut-2-replicated: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-2-swap-replicated: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed\n"
+      },
+      "relay": {
+        "status": "failed",
+        "counts": {
+          "passed": 33,
+          "failed": 297,
+          "not_run": 12
+        },
+        "first_failure": [
+          "relay/1/inherited"
+        ],
+        "diagnostic": "E_IMPLEMENT: no verified implementation: compact: $lut18 + $lut26 need 6 distinct signals; mica + cinder have 3 input wires; compact: $lut18 + $lut26 need 6 distinct signals; mica + ivy have 3 input wires; compact: $lut18 + $lut26 need 6 distinct signals; cinder + mica have 3 input wires; compact: $lut18 + $lut26 need 6 distinct signals; cinder + ivy have 3 input wires; compact: no feasible placement and routing for this mapping: mica: resource 23 occupied by mica; cinder: nets 7 and 1 contend for wire 21; ivy: nets 7 and 1 contend for wire 21; mica: nets 7 and 1 contend for wire 21; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy; cut-2: no feasible placement and routing for this mapping: silver: resource 26 occupied by silver; mica: resource 23 occupied by mica; cinder: nets 7 and 11 contend for wire 21; ivy: nets 7 and 11 contend for wire 21; mica: nets 7 and 11 contend for wire 21; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy; kite: resource 27 occupied by kite; cut-3: no feasible placement and routing for this mapping: silver: resource 26 occupied by silver; mica: resource 23 occupied by mica; cinder: nets 7 and 1 contend for wire 21; ivy: nets 7 and 1 contend for wire 21; mica: nets 7 and 1 contend for wire 21; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy; kite: resource 27 occupied by kite; compact-swap: no feasible placement and routing for this mapping: mica: resource 23 occupied by mica; cinder: nets 9 and 14 contend for wire 21; ivy: nets 9 and 14 contend for wire 21; mica: nets 9 and 14 contend for wire 21; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy; cut-2-swap: no feasible placement and routing for this mapping: silver: resource 26 occupied by silver; mica: resource 23 occupied by mica; cinder: nets 8 and 15 contend for wire 22; ivy: nets 8 and 15 contend for wire 22; mica: nets 8 and 15 contend for wire 22; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy; kite: resource 27 occupied by kite; cut-3-swap: no feasible placement and routing for this mapping: silver: resource 26 occupied by silver; mica: resource 23 occupied by mica; cinder: nets 8 and 6 contend for wire 22; ivy: nets 8 and 6 contend for wire 22; mica: nets 8 and 6 contend for wire 22; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy; kite: resource 27 occupied by kite; cut-2-paired-0: no feasible placement and routing for this mapping: silver: resource 26 occupied by silver; mica: resource 23 occupied by mica; cinder: nets 7 and 15 contend for wire 21; ivy: nets 7 and 15 contend for wire 21; mica: nets 7 and 15 contend for wire 21; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy; kite: resource 27 occupied by kite; cut-2-swap-paired-0: no feasible placement and routing for this mapping: silver: resource 26 occupied by silver; mica: resource 23 occupied by mica; cinder: nets 8 and 11 contend for wire 22; ivy: nets 8 and 11 contend for wire 22; mica: nets 8 and 11 contend for wire 22; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy; kite: resource 27 occupied by kite; compact-replicated: no feasible placement and routing for this mapping: mica: resource 23 occupied by mica; cinder: nets 7 and 1 contend for wire 21; ivy: nets 7 and 1 contend for wire 21; mica: nets 7 and 1 contend for wire 21; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy; compact-swap-replicated: no feasible placement and routing for this mapping: mica: resource 23 occupied by mica; cinder: nets 9 and 14 contend for wire 21; ivy: nets 9 and 14 contend for wire 21; mica: nets 9 and 14 contend for wire 21; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy\n"
+      }
+    },
+    "static-orc": {
+      "delta": {
+        "status": "failed",
+        "counts": {
+          "passed": 48,
+          "failed": 66,
+          "not_run": 9
+        },
+        "first_failure": [
+          "delta/iris/1/base"
+        ],
+        "diagnostic": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: palm: resource 10 occupied by palm; cut-2: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-3: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-4: no feasible placement and routing for this mapping: palm: resource 10 occupied by palm; compact-swap: no feasible placement and routing for this mapping: palm: resource 10 occupied by palm; cut-2-swap: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-3-swap: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-4-swap: no feasible placement and routing for this mapping: palm: resource 10 occupied by palm; cut-2-replicated: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed; cut-2-swap-replicated: no feasible placement and routing for this mapping: reedbed: resource 11 occupied by reedbed\n"
+      },
+      "relay": {
+        "status": "failed",
+        "counts": {
+          "passed": 33,
+          "failed": 297,
+          "not_run": 12
+        },
+        "first_failure": [
+          "relay/1/inherited"
+        ],
+        "diagnostic": "E_IMPLEMENT: no verified implementation: compact: $lut18 + $lut26 need 6 distinct signals; mica + cinder have 3 input wires; compact: $lut18 + $lut26 need 6 distinct signals; mica + ivy have 3 input wires; compact: $lut18 + $lut26 need 6 distinct signals; cinder + mica have 3 input wires; compact: $lut18 + $lut26 need 6 distinct signals; cinder + ivy have 3 input wires; compact: no feasible placement and routing for this mapping: mica: resource 23 occupied by mica; cinder: nets 7 and 1 contend for wire 21; ivy: nets 7 and 1 contend for wire 21; mica: nets 7 and 1 contend for wire 21; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy; cut-2: no feasible placement and routing for this mapping: silver: resource 26 occupied by silver; mica: resource 23 occupied by mica; cinder: nets 7 and 11 contend for wire 21; ivy: nets 7 and 11 contend for wire 21; mica: nets 7 and 11 contend for wire 21; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy; kite: resource 27 occupied by kite; cut-3: no feasible placement and routing for this mapping: silver: resource 26 occupied by silver; mica: resource 23 occupied by mica; cinder: nets 7 and 1 contend for wire 21; ivy: nets 7 and 1 contend for wire 21; mica: nets 7 and 1 contend for wire 21; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy; kite: resource 27 occupied by kite; compact-swap: no feasible placement and routing for this mapping: mica: resource 23 occupied by mica; cinder: nets 9 and 14 contend for wire 21; ivy: nets 9 and 14 contend for wire 21; mica: nets 9 and 14 contend for wire 21; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy; cut-2-swap: no feasible placement and routing for this mapping: silver: resource 26 occupied by silver; mica: resource 23 occupied by mica; cinder: nets 8 and 15 contend for wire 22; ivy: nets 8 and 15 contend for wire 22; mica: nets 8 and 15 contend for wire 22; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy; kite: resource 27 occupied by kite; cut-3-swap: no feasible placement and routing for this mapping: silver: resource 26 occupied by silver; mica: resource 23 occupied by mica; cinder: nets 8 and 6 contend for wire 22; ivy: nets 8 and 6 contend for wire 22; mica: nets 8 and 6 contend for wire 22; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy; kite: resource 27 occupied by kite; cut-2-paired-0: no feasible placement and routing for this mapping: silver: resource 26 occupied by silver; mica: resource 23 occupied by mica; cinder: nets 7 and 15 contend for wire 21; ivy: nets 7 and 15 contend for wire 21; mica: nets 7 and 15 contend for wire 21; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy; kite: resource 27 occupied by kite; cut-2-swap-paired-0: no feasible placement and routing for this mapping: silver: resource 26 occupied by silver; mica: resource 23 occupied by mica; cinder: nets 8 and 11 contend for wire 22; ivy: nets 8 and 11 contend for wire 22; mica: nets 8 and 11 contend for wire 22; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy; kite: resource 27 occupied by kite; compact-replicated: no feasible placement and routing for this mapping: mica: resource 23 occupied by mica; cinder: nets 7 and 1 contend for wire 21; ivy: nets 7 and 1 contend for wire 21; mica: nets 7 and 1 contend for wire 21; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy; compact-swap-replicated: no feasible placement and routing for this mapping: mica: resource 23 occupied by mica; cinder: nets 9 and 14 contend for wire 21; ivy: nets 9 and 14 contend for wire 21; mica: nets 9 and 14 contend for wire 21; cinder: resource 24 occupied by cinder; ivy: resource 25 occupied by ivy\n"
+      }
+    }
+  },
+  "images": {
+    "decoded": {
+      "default": 0,
+      "static-orc": 0
+    },
+    "different": []
+  },
+  "status": "failed"
+}
