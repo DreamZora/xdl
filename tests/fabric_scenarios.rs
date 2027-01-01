@@ -616,6 +616,119 @@ fn pll_checks_every_physical_output_pfd_vco_and_feedback() {
         .run(&ir)
         .unwrap_err()
         .contains("not on an active branch"));
+    design.bindings.pointer_mut(pointer).unwrap()["pll"]["feedback"] = json!({"counter":"unused"});
+    assert!(design
+        .run(&ir)
+        .unwrap_err()
+        .contains("feedback counter unused is not on an active branch"));
+}
+
+#[test]
+fn feedback_position_sets_the_shared_carrier_for_all_active_outputs() {
+    let (mut design, ir) = controller();
+    let unit = "/scenarios/network/controllers/unit";
+    let control = design.bindings.pointer_mut(unit).unwrap();
+    control["outputs"]["capture"]["divide"] = json!(20);
+    control["outputs"]["launch"]["divide"] = json!(20);
+    control["pll"]["vco_hz"] = json!([2_200_000_000u64, 5_500_000_000u64]);
+    control["pll"]["post_divider"] =
+        json!({"divide":2,"divide_range":[1,4],"max_hz":4_000_000_000u64});
+    for (feedback, multiplier) in [
+        (json!("internal"), 40),
+        (json!({"tap":"capture"}), 40),
+        (json!("post_divider"), 20),
+        (json!({"counter":"capture"}), 1),
+    ] {
+        let control = design.bindings.pointer_mut(unit).unwrap();
+        control["pll"]["multiply"] = json!(multiplier);
+        control["pll"]["feedback"] = feedback;
+        let report = design.run(&ir).unwrap();
+        let src = &report["scenarios"]["network"]["controllers"]["unit"]["sources"]["clk"];
+        assert_eq!(src["vco_hz"], "4000000000");
+        assert_eq!(src["post_hz"], "2000000000");
+        assert_eq!(src["outputs"]["capture"]["hz"], "100000000");
+        assert_eq!(src["outputs"]["launch"]["hz"], "100000000");
+    }
+
+    // The reference divided by three is not an integer number of Hz.
+    let control = design.bindings.pointer_mut(unit).unwrap();
+    control["pll"]["multiply"] = json!(3);
+    control["pll"]["input_divide"] = json!(3);
+    let good = control.clone();
+    let original = design.run(&ir).unwrap();
+    let src = &original["scenarios"]["network"]["controllers"]["unit"]["sources"]["clk"];
+    assert_eq!(src["pfd_hz"], "100000000/3");
+    assert_eq!(src["feedback_divide"], 20);
+    for (path, value, why) in [
+        (
+            "/outputs/launch/divide",
+            json!(10),
+            "launch supplies 200000000 Hz",
+        ),
+        (
+            "/outputs/capture/divide",
+            json!(25),
+            "launch supplies 125000000 Hz",
+        ),
+        (
+            "/pll/post_divider/divide",
+            json!(0),
+            "invalid PLL post-divider",
+        ),
+        (
+            "/pll/post_divider/divide",
+            json!(5),
+            "invalid PLL post-divider",
+        ),
+        (
+            "/pll/post_divider/divide_range",
+            json!([0, 4]),
+            "invalid PLL post-divider",
+        ),
+        (
+            "/pll/post_divider/max_hz",
+            json!(0),
+            "invalid post-divider frequency",
+        ),
+        (
+            "/pll/feedback",
+            json!({"counter":"absent"}),
+            "unknown feedback tap",
+        ),
+    ] {
+        let control = design.bindings.pointer_mut(unit).unwrap();
+        *control.pointer_mut(path).unwrap() = value;
+        assert!(design.run(&ir).unwrap_err().contains(why), "{path}");
+        *design.bindings.pointer_mut(unit).unwrap() = good.clone();
+    }
+    for (min, why) in [
+        (0, "invalid post-divider frequency"),
+        (4_000_000_001u64, "invalid post-divider frequency"),
+        (2_000_000_001, "post-divider 2000000000 Hz outside"),
+    ] {
+        design.bindings.pointer_mut(unit).unwrap()["pll"]["post_divider"]["min_hz"] = json!(min);
+        assert!(design.run(&ir).unwrap_err().contains(why));
+    }
+    let control = design.bindings.pointer_mut(unit).unwrap();
+    control["pll"]["feedback"] = json!("post_divider");
+    control["pll"]
+        .as_object_mut()
+        .unwrap()
+        .remove("post_divider");
+    assert!(design
+        .run(&ir)
+        .unwrap_err()
+        .contains("requires post_divider"));
+    let control = design.bindings.pointer_mut(unit).unwrap();
+    control["pll"]["feedback"] = json!({"counter":"launch"});
+    control["pll"]["vco_hz"] = json!([2_000_000_000, 2_000_000_000]);
+    let report = design.run(&ir).unwrap();
+    let src = &report["scenarios"]["network"]["controllers"]["unit"]["sources"]["clk"];
+    assert_eq!(src["vco_hz"], "2000000000");
+    assert_eq!(src["feedback_divide"], 20);
+    assert!(src.get("post_hz").is_none());
+    *design.bindings.pointer_mut(unit).unwrap() = good;
+    assert_eq!(design.run(&ir).unwrap(), original);
 }
 
 // Physical connection from the alternate pad to an independent mux input.

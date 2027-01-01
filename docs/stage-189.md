@@ -59,9 +59,33 @@ switches = {tree = [2, 6], entry = {max = 17}, exit = [3, 10]}
 
 在 `scenarios.network` 中，`banks` 关联实际可作时钟的封装脚和 bank。`tracks` 可描述全局、区域、局部、专用四类轨道。每项列出实际开关、容量，按需限定来源 bank、接收区域和模式。同一逻辑网的扇出只占一份，不同主钟即使同频也各占一份。标为时钟轨的开关不能用于普通数据。限制来自这些集合，不从轨道名称推断。
 
-`controllers` 将模式绑定到实际选中的输出开关。每个控制器列出可用来源、是否能动态切换、是否限同 bank、能否门控和切换所需最小复位时间。含 PLL 时按 `参考 / input_divide` 算鉴相频率，再乘 `multiply` 得共用 VCO。逐路除以 `divide`，对照允许区间、逻辑主钟频率与升降沿占周期的分数。反馈为 `"internal"` 或 `{tap="开关名"}`；后者表示该输出有专用硬接反馈，必须实际选中。参考脚频率来自 `clock_plan.references_hz`，不以待满足的输出频率反推输入。
+`controllers` 将模式绑定到实际选中的输出开关。每个控制器列出可用来源、是否能动态切换、是否限同 bank、能否门控和切换所需最小复位时间。参考脚频率来自 `clock_plan.references_hz`，不以待满足的输出频率反推输入。使用 PLL 时，先[按反馈位置检查内部频率](#相同的输出频率不同的内部频率)，再逐路对照允许区间、逻辑主钟频率与升降沿占周期的分数。
 
 每个控制器的事件按独立时间基准 `at_ps` 严格递增。不同控制器可在同一时刻失去参考，各自按本身的合同检查，不能借用另一控制器的锁定状态。`source` 指物理参考脚；`present` 指参考已稳定可用。`reset`、`enable` 为逻辑有效值。`acquired` 是外部提供的锁定观察，不推算 PLL 的模拟锁定时间。检查每步的 `expect_locked`（无 PLL 时省略）、`expect_valid`。参考中断时 `loss="retain"` 保留锁定位，`"clear"` 清除；二者均停止认可有效输出。需要复位的换源必须在已进入复位后进行，释放时须达到最小时长且输入已稳定。门控停止输出不等于撤销锁定。
+
+### 相同的输出频率，不同的内部频率
+
+在[单寄存器样例](../experiments/stage189/sample/device.toml)副本中，把控制器的 `outputs` 和整段 `pll` 换成[后分频样例](../experiments/stage189/post-divider.toml)，保留两个时序角。运行相同的 `implement` 命令。参考和输出都是 100 MHz；中间有一个共用后分频器，之后才是各路输出计数器：
+
+```toml
+post_divider = {divide = 2, divide_range = [1, 4], max_hz = 4000000000}
+feedback = {counter = "tree"}
+```
+
+设鉴相频率为 `PFD = 参考频率 / input_divide`，M 为 `multiply`，O 为 `post_divider.divide`，C 为各输出的 `divide`。未声明后分频器时按 O=1 计算，旧包和报告不添加后分频字段。
+
+| `feedback` | VCO 频率 | 哪条支路必须实际连接 |
+| --- | --- | --- |
+| `"internal"` | PFD × M | 内部反馈，不指定输出 |
+| `{tap="tree"}` | PFD × M | 专用反馈抽头要求 tree 已用，不把输出计数器的除数计入环路 |
+| `"post_divider"` | PFD × M × O | 反馈取自共用后分频器之后、各输出之前；必须声明后分频器 |
+| `{counter="tree"}` | PFD × M × O × Cfb | tree 已用，Cfb 直接取它的 C，不另写一份除数 |
+
+检查 VCO 后，共用频率 `FPLL = VCO / O`，每路输出 `Fout = FPLL / C`。后分频器的 `divide_range` 是正整数闭区间，`max_hz` 是必需的正上限；另有下限时加 `min_hz`。在 `timing_analysis.scenarios.network.controllers.unit.sources.1` 查 `pfd_hz`、`vco_hz`、`post_hz` 与 `outputs.tree.hz`。报告以 Hz 给出精确分数，另列实际用到的 `post_divide`、`feedback_divide`。
+
+本例 N=M=1，O=2，Cfb=C=20。VCO 为 4 GHz，共用频率为 2 GHz。只改 O=1 时输出未变，但 VCO 降至 2 GHz，低于 2.2 GHz。再把 C 改为 41，VCO 合格，后分频输出却为 4.1 GHz，超过 4 GHz。两种设置都不能交付，即使不选优化档也一样。切回原设置应恢复镜像 `0f` 和两角十二项。
+
+公式及频率窗口出自 [Ti60 v3.7 第 47 页](https://www.efinixinc.com/docs/titanium60-ds-v3.7.pdf#page=47)和[表 62](https://www.efinixinc.com/docs/titanium60-ds-v3.7.pdf#page=74)。[预登记](../experiments/stage189/README.md#追加判据后分频和输出计数器反馈)列明乘积限制的资料矛盾。后分频和反馈是本题的固定器件关系，镜像仅配置三条通路和寄存器。本例不证明 Ti60 支持这些计数值、实际连接、速度级或位流。
 
 ### 备用脚必须接到控制器的独立输入
 

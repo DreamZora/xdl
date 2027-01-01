@@ -1,0 +1,18 @@
+# Replace the outputs and PLL of sample/device.toml, before the first corner.
+# Frequency windows use the Ti60 v3.7 table 62 subset. Divider ranges belong
+# to this synthetic model. There is no programmable divider in the image.
+outputs = {tree = {divide = 20, rise = [0, 1], fall = [1, 2]}}
+
+[scenarios.network.controllers.unit.pll]
+input_divide = 1
+multiply = 1
+input_range = [1, 128]
+multiply_range = [1, 128]
+divide_range = [1, 128]
+reference_hz = [16000000, 800000000]
+pfd_hz = [16000000, 800000000]
+vco_hz = [2200000000, 5500000000]
+output_hz = [134200, 1000000000]
+feedback = {counter = "tree"}
+loss = "retain"
+post_divider = {divide = 2, divide_range = [1, 4], max_hz = 4000000000}
