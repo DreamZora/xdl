@@ -1,93 +1,57 @@
 //! Bidirectional shortest paths in (conductor, polarity) space. The reverse
 //! index refers to the original directed switches, never to invented edges.
-use super::{Hop, Occupancy};
+use super::{index::Switch, Hop, Incoming, Occupancy};
 use crate::fabric::{Graph, Net, Wire};
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap};
 
-type Switch = (Wire, u32);
-
-struct Incoming {
-    starts: Vec<usize>,
-    links: Vec<Switch>,
-}
-
-impl Incoming {
-    fn new(graph: &Graph) -> Self {
-        let mut starts = vec![0; graph.edges.len() + 1];
-        for edge in graph.edges.iter().flatten() {
-            starts[edge.to as usize] += 1;
-        }
-        let mut end = 0;
-        for pos in &mut starts {
-            end += *pos;
-            *pos = end;
-        }
-        let mut links = vec![(0, 0); end];
-        for (from, edges) in graph.edges.iter().enumerate() {
-            for (index, edge) in edges.iter().enumerate() {
-                let pos = &mut starts[edge.to as usize];
-                *pos -= 1;
-                links[*pos] = (from as Wire, index as u32);
-            }
-        }
-        Self { starts, links }
-    }
-
-    fn at(&self, wire: Wire) -> &[Switch] {
-        let w = wire as usize;
-        &self.links[self.starts[w]..self.starts[w + 1]]
-    }
-}
-
-#[derive(Clone, Copy)]
-struct Visit {
-    cost: u64,
-    via: Switch,
-}
-
 struct Front {
-    reach: Vec<Visit>,
+    // Zero means unseen. Separate zero-filled arrays avoid initializing a
+    // predecessor and a nonzero cost for every unused wire and polarity.
+    inverted_cost: Vec<u64>,
+    via: Vec<Switch>,
     queue: BinaryHeap<Reverse<(u64, usize)>>,
     touched: Vec<usize>,
 }
 
 impl Front {
     fn new(wires: usize) -> Self {
-        let unseen = Visit {
-            cost: u64::MAX,
-            via: (0, 0),
-        };
         Self {
-            reach: vec![unseen; 2 * wires],
+            inverted_cost: vec![0; 2 * wires],
+            via: vec![(0, 0); 2 * wires],
             queue: BinaryHeap::new(),
             touched: Vec::new(),
         }
     }
 
+    fn cost(&self, state: usize) -> u64 {
+        !self.inverted_cost[state]
+    }
+
     fn clear(&mut self) {
         for index in self.touched.drain(..) {
-            self.reach[index].cost = u64::MAX;
+            self.inverted_cost[index] = 0;
         }
         self.queue.clear();
     }
 
     fn relax(&mut self, state: usize, cost: u64, via: Switch) -> bool {
-        let current = &mut self.reach[state];
-        if cost >= current.cost {
+        let current = self.cost(state);
+        if cost >= current {
             return false;
         }
-        if current.cost == u64::MAX {
+        if current == u64::MAX {
             self.touched.push(state);
         }
-        *current = Visit { cost, via };
+        self.inverted_cost[state] = !cost;
+        self.via[state] = via;
         self.queue.push(Reverse((cost, state)));
         true
     }
 
     fn follow(&self, graph: &Graph, mut state: usize, reverse: bool, path: &mut Vec<Hop>) {
-        while self.reach[state].cost != 0 {
-            let (from, index) = self.reach[state].via;
+        while self.cost(state) != 0 {
+            let (from, index) = self.via[state];
             let edge = graph.edges[from as usize][index as usize];
             path.push((from, index as usize));
             let previous = if reverse { edge.to } else { from };
@@ -96,18 +60,18 @@ impl Front {
     }
 }
 
-pub(super) struct Search {
-    incoming: Incoming,
+pub(super) struct Search<'a> {
+    incoming: &'a Incoming<'a>,
     forward: Front,
     backward: Front,
 }
 
-impl Search {
-    pub(super) fn new(graph: &Graph) -> Self {
+impl<'a> Search<'a> {
+    pub(super) fn new(incoming: &'a Incoming<'a>, wires: usize) -> Self {
         Self {
-            incoming: Incoming::new(graph),
-            forward: Front::new(graph.edges.len()),
-            backward: Front::new(graph.edges.len()),
+            incoming,
+            forward: Front::new(wires),
+            backward: Front::new(wires),
         }
     }
 
@@ -143,7 +107,7 @@ impl Search {
                 (&mut self.forward, &self.backward)
             };
             let Reverse((cost, state)) = front.queue.pop().unwrap();
-            if cost != front.reach[state].cost {
+            if cost != front.cost(state) {
                 continue;
             }
             let wire = (state / 2) as Wire;
@@ -164,7 +128,7 @@ impl Search {
                 let code = 2 * next as usize + usize::from(phase);
                 let distance = cost + u64::from(step);
                 if front.relax(code, distance, (from, index as u32)) {
-                    let sum = distance.saturating_add(other.reach[code].cost);
+                    let sum = distance.saturating_add(other.cost(code));
                     if sum < best {
                         best = sum;
                         meeting = Some(code);

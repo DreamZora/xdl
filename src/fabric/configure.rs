@@ -1,6 +1,6 @@
 //! Reconstruct the driven trees from the proposed placement and routes.
 //! A path search is not proof that the final switches implement those paths.
-use super::{Cell, Circuit, Device, Graph, Layout, Net, PinMap, Site, Wire, Write};
+use super::{pnr::Incoming, Cell, Circuit, Device, Graph, Layout, Net, PinMap, Site, Wire, Write};
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 pub fn site_writes(cell: &Cell, site: &Site) -> Result<Vec<Write>, String> {
@@ -40,6 +40,38 @@ impl Configuration {
         writes
             .iter()
             .all(|&w| self.bits[(w >> 1) as usize] == (w & 1) as u8)
+    }
+
+    // A default selector, shared field or enabled pass gate can connect
+    // another driver to a reached wire even when the route omitted that arc.
+    fn check_incoming(
+        &self,
+        graph: &Graph,
+        incoming: &Incoming<'_>,
+        owner: &HashMap<Wire, (Net, bool)>,
+    ) -> Result<usize, String> {
+        let mut first = None;
+        let mut visited = 0;
+        for (&to, &(net, negative)) in owner {
+            for &(from, id) in incoming.at(to) {
+                visited += 1;
+                let edge = graph.edges[from as usize][id as usize];
+                if self.enabled(graph.settings(edge))
+                    && owner.get(&from) != Some(&(net, negative ^ edge.invert))
+                {
+                    // Retain the source/ordinal priority of the full scan
+                    // regardless of owner map or reverse adjacency order.
+                    let fault = (from, id, net, to);
+                    if first.is_none_or(|prior| fault < prior) {
+                        first = Some(fault);
+                    }
+                }
+            }
+        }
+        if let Some((from, _, net, to)) = first {
+            return Err(format!("net {net}: unintended switch {from} -> {to}"));
+        }
+        Ok(visited)
     }
 }
 
@@ -108,6 +140,20 @@ impl Device {
         pins: &PinMap,
         layout: &Layout,
     ) -> Result<Vec<u8>, String> {
+        self.configure_indexed(graph, circuit, pins, layout, &Incoming::new(graph))
+    }
+
+    /// Check all incoming arcs to independently reconstructed owners,
+    /// reusing only the immutable device index from the search.
+    pub fn configure_indexed(
+        &self,
+        graph: &Graph,
+        circuit: &Circuit,
+        pins: &PinMap,
+        layout: &Layout,
+        index: &Incoming<'_>,
+    ) -> Result<Vec<u8>, String> {
+        index.check_graph(graph)?;
         let mut config = Configuration {
             bits: vec![0; self.bits as usize],
             assigned: vec![false; self.bits as usize],
@@ -155,22 +201,46 @@ impl Device {
                 ));
             }
         }
-        // A default selector, shared field or enabled pass gate can connect
-        // another driver to a used wire even if the route omitted that arc.
-        for (from, edges) in graph.edges.iter().enumerate() {
-            for &edge in edges {
-                if let Some(&(net, negative)) = owner.get(&edge.to) {
-                    if config.enabled(graph.settings(edge))
-                        && owner.get(&(from as Wire)) != Some(&(net, negative ^ edge.invert))
-                    {
-                        return Err(format!(
-                            "net {net}: unintended switch {from} -> {}",
-                            edge.to
-                        ));
-                    }
-                }
-            }
-        }
+        config.check_incoming(graph, index, &owner)?;
         Ok(config.bits)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::fabric::Edge;
+
+    #[test]
+    fn inspect_only_the_incoming_rows_of_reached_wires() {
+        let disabled = |to| Edge {
+            to,
+            start: 0,
+            count: 1,
+            delay_ps: 1,
+            invert: false,
+        };
+        let graph = Graph {
+            edges: vec![
+                vec![disabled(1), disabled(1)],
+                vec![],
+                vec![disabled(1), disabled(0)],
+                vec![disabled(0)],
+                vec![disabled(5)],
+                vec![],
+            ],
+            writes: vec![1],
+        };
+        let index = Incoming::new(&graph);
+        let config = Configuration {
+            bits: vec![0],
+            assigned: vec![false],
+        };
+        let mut owners = HashMap::from([(0, (7, false)), (1, (7, false))]);
+        assert_eq!(config.check_incoming(&graph, &index, &owners).unwrap(), 5);
+        owners.insert(5, (8, false));
+        assert_eq!(config.check_incoming(&graph, &index, &owners).unwrap(), 6);
+        owners.clear();
+        assert_eq!(config.check_incoming(&graph, &index, &owners).unwrap(), 0);
     }
 }

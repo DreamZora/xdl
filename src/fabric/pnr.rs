@@ -1,10 +1,12 @@
 //! Placement followed by negotiated-congestion routing on a data-only graph.
 //! Site pins and site settings are hard requirements. Other nets' routes may
 //! compete during search, but no contested conductor or setting can be emitted.
+mod index;
 mod place;
 mod search;
 
 use super::{site_writes, Circuit, Device, Edge, Graph, Layout, Net, PinMap, Wire, Write};
+pub use index::Incoming;
 use search::Search;
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, HashSet};
@@ -171,7 +173,12 @@ impl<'a> Occupancy<'a> {
         reroute
     }
 
-    fn connect(&mut self, search: &mut Search, tree: &mut Tree, seed: u64) -> Result<(), String> {
+    fn connect(
+        &mut self,
+        search: &mut Search<'_>,
+        tree: &mut Tree,
+        seed: u64,
+    ) -> Result<(), String> {
         self.account(&tree.route, false);
         tree.route.clear();
         let mut temporary = Vec::new();
@@ -217,7 +224,7 @@ impl<'a> Occupancy<'a> {
     fn route(
         mut self,
         mut trees: Vec<Tree>,
-        search: &mut Search,
+        search: &mut Search<'_>,
         seed: u64,
     ) -> Result<BTreeMap<Net, Vec<Hop>>, String> {
         let mut pending: Vec<_> = (0..trees.len()).collect();
@@ -256,9 +263,22 @@ pub fn place_route(
     device: &Device,
     graph: &Graph,
     pins: &PinMap,
+    seed: u64,
+) -> Result<Layout, String> {
+    place_route_indexed(circuit, device, graph, pins, seed, &Incoming::new(graph))
+}
+
+/// Reuse the graph index, not a previous candidate's placement or occupancy.
+pub fn place_route_indexed(
+    circuit: &Circuit,
+    device: &Device,
+    graph: &Graph,
+    pins: &PinMap,
     mut seed: u64,
+    index: &Incoming<'_>,
 ) -> Result<Layout, String> {
     check_bindings(circuit, pins)?;
+    index.check_graph(graph)?;
     if graph.edges.len() != device.wires as usize {
         return Err("routing graph and device wire counts differ".into());
     }
@@ -274,7 +294,7 @@ pub fn place_route(
             }
         };
         let (usage, trees) = Occupancy::bind(graph, circuit, device, &sites)?;
-        let search = search.get_or_insert_with(|| Search::new(graph));
+        let search = search.get_or_insert_with(|| Search::new(index, graph.edges.len()));
         match usage.route(trees, search, seed) {
             Ok(routes) => return Ok(Layout { sites, routes }),
             Err(reason) => failure = reason,

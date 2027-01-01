@@ -72,7 +72,7 @@ impl Device {
         if self.ones.iter().any(|&addr| addr >= self.bits) {
             return Err("initial bit outside configuration memory".into());
         }
-        let mut names = HashSet::new();
+        let mut names = HashSet::with_capacity(self.sites.len());
         let mut fields = HashSet::new();
         for site in &self.sites {
             if site.name.is_empty()
@@ -129,9 +129,30 @@ impl Device {
         Ok(())
     }
 
+    // Count complete records by source so even interleaved rows allocate
+    // once. This pass only sizes buffers; the decoder reports all errors in
+    // file order, including bad writes before later truncated records.
+    fn switch_sizes(&self, bytes: &[u8]) -> (Vec<usize>, usize) {
+        let mut rows = vec![0; self.wires as usize];
+        let mut writes = 0;
+        let mut words = bytes.as_chunks::<4>().0;
+        while let Some((header, rest)) = words.split_first_chunk::<4>() {
+            let from = Wire::from_le_bytes(header[0]) as usize;
+            let count = u32::from_le_bytes(header[3]) as usize;
+            let (Some(row), Some(tail)) = (rows.get_mut(from), rest.get(count..)) else {
+                break;
+            };
+            *row += 1;
+            writes += count;
+            words = tail;
+        }
+        (rows, writes)
+    }
+
     fn switches(&self, mut bytes: &[u8]) -> Result<Graph, String> {
-        let mut edges = vec![Vec::new(); self.wires as usize];
-        let mut writes = Vec::new();
+        let (rows, total) = self.switch_sizes(bytes);
+        let mut edges: Vec<_> = rows.into_iter().map(Vec::with_capacity).collect();
+        let mut writes = Vec::with_capacity(total);
         while !bytes.is_empty() {
             let Some((header, rest)) = bytes.split_first_chunk::<16>() else {
                 return Err("switches.bin: truncated switch header".into());
