@@ -1,0 +1,2688 @@
+{
+  "revision": "689f8730367f6bebb9ce6334152b97a572ae93ca06aac30f08786250c831c3b9",
+  "sample": "xc7a50t-grid-X2Y25-O6-window",
+  "inputs": [
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tilegrid.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tileconn.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_CLBLL_L.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_clbll_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_clbll_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_INT_L.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_int_l.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/parts.yaml",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/devices.yaml",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/part.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_LIOI3.json",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_lioi3.db",
+    "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_lioi3.db"
+  ],
+  "rejected": [
+    {
+      "field": "O6 quota",
+      "actual": {},
+      "expected": {
+        "xc7a35t_lut6": 20800
+      }
+    },
+    {
+      "field": "O6 quota",
+      "actual": {
+        "xc7a35t_lut6": 32600
+      },
+      "expected": {
+        "xc7a35t_lut6": 20800
+      }
+    },
+    {
+      "field": "SLICE_X1Y25.D6LUT claims",
+      "actual": {},
+      "expected": {
+        "xc7a35t_lut6": 1
+      }
+    },
+    {
+      "field": "LIOI3_X0Y127.IOI_IMUX_RC0 drivers",
+      "actual": 2,
+      "expected": 1
+    },
+    {
+      "field": "LIOI3_X0Y127.IOI_IMUX_RC1 drivers",
+      "actual": 2,
+      "expected": 1
+    },
+    {
+      "field": "SLICE_X0Y25.A6LUT[8]",
+      "actual": 911,
+      "expected": 975
+    },
+    {
+      "field": "LOGIC_OUTS_L12->IMUX_L0[193]",
+      "actual": 1,
+      "expected": 0
+    },
+    {
+      "field": "IMUX_L0->CLBLL_L_A3",
+      "actual": null,
+      "expected": {}
+    },
+    {
+      "field": "length",
+      "actual": 8484,
+      "expected": 8888
+    },
+    {
+      "field": "padding",
+      "actual": 807,
+      "expected": 808
+    },
+    {
+      "field": "ECC 20",
+      "actual": 2497,
+      "expected": 0
+    },
+    {
+      "field": "active PIPs",
+      "actual": 0,
+      "expected": 1
+    },
+    {
+      "field": "outside source",
+      "actual": "LOGIC_OUTS_L0",
+      "expected": null
+    },
+    {
+      "field": "output row 33 spare 0",
+      "actual": 0,
+      "expected": 1
+    }
+  ],
+  "lut_bits": 512,
+  "switches": 104,
+  "programmable": 48,
+  "witness": [
+    "CLBLL_LL_A",
+    "LOGIC_OUTS_L12",
+    "IMUX_L0",
+    "CLBLL_L_A3"
+  ],
+  "settings": {
+    "1": 1,
+    "129": 1,
+    "193": 0,
+    "257": 1,
+    "321": 1
+  },
+  "src_to_dst_delay_raw": {
+    "IMUX_L0": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L1": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L2": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L3": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L4": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L5": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L6": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L7": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L8": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L9": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L10": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L11": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L12": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L13": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L14": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L15": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L16": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L17": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L18": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L19": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L20": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L21": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L22": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L23": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L24": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L25": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L26": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L27": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L28": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L29": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L30": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L31": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L32": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L33": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L34": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L35": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L36": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L37": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L38": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L39": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L40": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L41": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L42": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L43": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L44": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L45": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L46": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ],
+    "IMUX_L47": [
+      "0.038",
+      "0.047",
+      "0.114",
+      "0.138"
+    ]
+  },
+  "capacity": {
+    "part": "xc7a35tcpg236-1",
+    "idcode": 56807571,
+    "grid_positions": {
+      "SLICEL": 5750,
+      "SLICEM": 2400,
+      "DSP48E1": 120,
+      "RAMBFIFO36E1": 75
+    },
+    "part_limits": {
+      "lut6": 20800,
+      "flip_flops": 41600,
+      "dsp48e1": 90,
+      "bram36": 50
+    },
+    "window_pools": {
+      "xc7a35t_lut6": 20800
+    },
+    "window_claims": {
+      "SLICE_X0Y25.A6LUT": {
+        "xc7a35t_lut6": 1
+      },
+      "SLICE_X0Y25.B6LUT": {
+        "xc7a35t_lut6": 1
+      },
+      "SLICE_X0Y25.C6LUT": {
+        "xc7a35t_lut6": 1
+      },
+      "SLICE_X0Y25.D6LUT": {
+        "xc7a35t_lut6": 1
+      },
+      "SLICE_X1Y25.A6LUT": {
+        "xc7a35t_lut6": 1
+      },
+      "SLICE_X1Y25.B6LUT": {
+        "xc7a35t_lut6": 1
+      },
+      "SLICE_X1Y25.C6LUT": {
+        "xc7a35t_lut6": 1
+      },
+      "SLICE_X1Y25.D6LUT": {
+        "xc7a35t_lut6": 1
+      }
+    }
+  },
+  "clock_nodes": {
+    "shared_between": [
+      "LIOI3_X0Y127",
+      "LIOI3_X0Y125"
+    ],
+    "shared": {
+      "IOI_IMUX_RC0": "IOI_IMUX_RC2",
+      "IOI_IMUX_RC1": "IOI_IMUX_RC3"
+    },
+    "known_drivers": {
+      "IOI_IMUX_RC0": "L_TERM_INT_X2Y132.TERM_INT_BYP4",
+      "IOI_IMUX_RC1": "L_TERM_INT_X2Y132.TERM_INT_BYP3"
+    },
+    "clock": "HCLK_IOI3_X1Y130",
+    "taps": {
+      "LIOI3_X0Y125": {
+        "HCLK_IOI_RCLK_IMUX0": "IOI_IMUX_RC0",
+        "HCLK_IOI_RCLK_IMUX1": "IOI_IMUX_RC1"
+      },
+      "LIOI3_X0Y123": {
+        "HCLK_IOI_RCLK_IMUX2": "IOI_IMUX_RC2",
+        "HCLK_IOI_RCLK_IMUX3": "IOI_IMUX_RC3"
+      }
+    },
+    "missing_mapping": [
+      "IOI_IMUX_RC0",
+      "IOI_IMUX_RC1"
+    ],
+    "delay_null": [
+      "IOI_IMUX_RC0",
+      "IOI_IMUX_RC1",
+      "IOI_IMUX_RC2",
+      "IOI_IMUX_RC3"
+    ]
+  },
+  "native_port": "not_run",
+  "image_replay": "not_run",
+  "frame_projection": {
+    "status": "pass",
+    "simulation": {
+      "8": {
+        "checked": 256,
+        "engine": "interpreter",
+        "samples": 256,
+        "status": "ok"
+      },
+      "9": {
+        "checked": 256,
+        "engine": "interpreter",
+        "samples": 256,
+        "status": "ok"
+      }
+    },
+    "compile": {
+      "bits": 64380,
+      "data_sha256": {
+        "device.pir.json": "1e9589a8fa7bb9217c0bb88a7ddfd762e341bc3e9444623e6d34cb095a9f84ce",
+        "device.toml": "537c48d2848e1ea0e3f78a9b80a98acfab38a59d4fb1f9e8750f62db2393f7e7"
+      },
+      "fabric_sha256": "537c48d2848e1ea0e3f78a9b80a98acfab38a59d4fb1f9e8750f62db2393f7e7",
+      "package": "internal-no-pads",
+      "part": "xc7a50t-grid-X2Y25-O6-transfer",
+      "revision": "xray-0a0added-frames-1",
+      "schema": 2,
+      "sites": 48,
+      "status": "ok",
+      "switches": 64,
+      "wires": 112
+    },
+    "selector_alternatives": 1152,
+    "deliveries": [
+      {
+        "label": 0,
+        "seed": 1,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L7",
+          "key[1]": "IMUX_L2",
+          "key[2]": "IMUX_L1",
+          "key[3]": "IMUX_L11",
+          "key[4]": "IMUX_L8",
+          "key[5]": "IMUX_L4",
+          "x": "IMUX_L6",
+          "y": "IMUX_L3",
+          "valid": "LOGIC_OUTS_L8"
+        },
+        "first": "SLICE_X0Y25.A6LUT",
+        "second": "SLICE_X1Y25.A6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L12",
+          "IMUX_L0"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 0,
+        "seed": 1,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L7",
+          "key[1]": "IMUX_L2",
+          "key[2]": "IMUX_L1",
+          "key[3]": "IMUX_L11",
+          "key[4]": "IMUX_L8",
+          "key[5]": "IMUX_L4",
+          "x": "IMUX_L6",
+          "y": "IMUX_L3",
+          "valid": "LOGIC_OUTS_L8"
+        },
+        "first": "SLICE_X0Y25.A6LUT",
+        "second": "SLICE_X1Y25.A6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L12",
+          "IMUX_L0"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 0,
+        "seed": 7,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L7",
+          "key[1]": "IMUX_L2",
+          "key[2]": "IMUX_L1",
+          "key[3]": "IMUX_L11",
+          "key[4]": "IMUX_L8",
+          "key[5]": "IMUX_L4",
+          "x": "IMUX_L6",
+          "y": "IMUX_L3",
+          "valid": "LOGIC_OUTS_L8"
+        },
+        "first": "SLICE_X0Y25.A6LUT",
+        "second": "SLICE_X1Y25.A6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L12",
+          "IMUX_L0"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 0,
+        "seed": 7,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L7",
+          "key[1]": "IMUX_L2",
+          "key[2]": "IMUX_L1",
+          "key[3]": "IMUX_L11",
+          "key[4]": "IMUX_L8",
+          "key[5]": "IMUX_L4",
+          "x": "IMUX_L6",
+          "y": "IMUX_L3",
+          "valid": "LOGIC_OUTS_L8"
+        },
+        "first": "SLICE_X0Y25.A6LUT",
+        "second": "SLICE_X1Y25.A6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L12",
+          "IMUX_L0"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 0,
+        "seed": 41,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L7",
+          "key[1]": "IMUX_L2",
+          "key[2]": "IMUX_L1",
+          "key[3]": "IMUX_L11",
+          "key[4]": "IMUX_L8",
+          "key[5]": "IMUX_L4",
+          "x": "IMUX_L6",
+          "y": "IMUX_L3",
+          "valid": "LOGIC_OUTS_L8"
+        },
+        "first": "SLICE_X0Y25.A6LUT",
+        "second": "SLICE_X1Y25.A6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L12",
+          "IMUX_L0"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 0,
+        "seed": 41,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L7",
+          "key[1]": "IMUX_L2",
+          "key[2]": "IMUX_L1",
+          "key[3]": "IMUX_L11",
+          "key[4]": "IMUX_L8",
+          "key[5]": "IMUX_L4",
+          "x": "IMUX_L6",
+          "y": "IMUX_L3",
+          "valid": "LOGIC_OUTS_L8"
+        },
+        "first": "SLICE_X0Y25.A6LUT",
+        "second": "SLICE_X1Y25.A6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L12",
+          "IMUX_L0"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 1,
+        "seed": 1,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L7",
+          "key[1]": "IMUX_L2",
+          "key[2]": "IMUX_L1",
+          "key[3]": "IMUX_L11",
+          "key[4]": "IMUX_L8",
+          "key[5]": "IMUX_L4",
+          "x": "IMUX_L14",
+          "y": "IMUX_L19",
+          "valid": "LOGIC_OUTS_L9"
+        },
+        "first": "SLICE_X0Y25.A6LUT",
+        "second": "SLICE_X1Y25.B6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L12",
+          "IMUX_L16"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 1,
+        "seed": 1,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L7",
+          "key[1]": "IMUX_L2",
+          "key[2]": "IMUX_L1",
+          "key[3]": "IMUX_L11",
+          "key[4]": "IMUX_L8",
+          "key[5]": "IMUX_L4",
+          "x": "IMUX_L14",
+          "y": "IMUX_L19",
+          "valid": "LOGIC_OUTS_L9"
+        },
+        "first": "SLICE_X0Y25.A6LUT",
+        "second": "SLICE_X1Y25.B6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L12",
+          "IMUX_L16"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 1,
+        "seed": 7,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L7",
+          "key[1]": "IMUX_L2",
+          "key[2]": "IMUX_L1",
+          "key[3]": "IMUX_L11",
+          "key[4]": "IMUX_L8",
+          "key[5]": "IMUX_L4",
+          "x": "IMUX_L14",
+          "y": "IMUX_L19",
+          "valid": "LOGIC_OUTS_L9"
+        },
+        "first": "SLICE_X0Y25.A6LUT",
+        "second": "SLICE_X1Y25.B6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L12",
+          "IMUX_L16"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 1,
+        "seed": 7,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L7",
+          "key[1]": "IMUX_L2",
+          "key[2]": "IMUX_L1",
+          "key[3]": "IMUX_L11",
+          "key[4]": "IMUX_L8",
+          "key[5]": "IMUX_L4",
+          "x": "IMUX_L14",
+          "y": "IMUX_L19",
+          "valid": "LOGIC_OUTS_L9"
+        },
+        "first": "SLICE_X0Y25.A6LUT",
+        "second": "SLICE_X1Y25.B6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L12",
+          "IMUX_L16"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 1,
+        "seed": 41,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L7",
+          "key[1]": "IMUX_L2",
+          "key[2]": "IMUX_L1",
+          "key[3]": "IMUX_L11",
+          "key[4]": "IMUX_L8",
+          "key[5]": "IMUX_L4",
+          "x": "IMUX_L14",
+          "y": "IMUX_L19",
+          "valid": "LOGIC_OUTS_L9"
+        },
+        "first": "SLICE_X0Y25.A6LUT",
+        "second": "SLICE_X1Y25.B6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L12",
+          "IMUX_L16"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 1,
+        "seed": 41,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L7",
+          "key[1]": "IMUX_L2",
+          "key[2]": "IMUX_L1",
+          "key[3]": "IMUX_L11",
+          "key[4]": "IMUX_L8",
+          "key[5]": "IMUX_L4",
+          "x": "IMUX_L14",
+          "y": "IMUX_L19",
+          "valid": "LOGIC_OUTS_L9"
+        },
+        "first": "SLICE_X0Y25.A6LUT",
+        "second": "SLICE_X1Y25.B6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L12",
+          "IMUX_L16"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 2,
+        "seed": 1,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L40",
+          "key[1]": "IMUX_L45",
+          "key[2]": "IMUX_L38",
+          "key[3]": "IMUX_L44",
+          "key[4]": "IMUX_L47",
+          "key[5]": "IMUX_L43",
+          "x": "IMUX_L33",
+          "y": "IMUX_L20",
+          "valid": "LOGIC_OUTS_L10"
+        },
+        "first": "SLICE_X0Y25.D6LUT",
+        "second": "SLICE_X1Y25.C6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L15",
+          "IMUX_L23"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 2,
+        "seed": 1,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L40",
+          "key[1]": "IMUX_L45",
+          "key[2]": "IMUX_L38",
+          "key[3]": "IMUX_L44",
+          "key[4]": "IMUX_L47",
+          "key[5]": "IMUX_L43",
+          "x": "IMUX_L33",
+          "y": "IMUX_L20",
+          "valid": "LOGIC_OUTS_L10"
+        },
+        "first": "SLICE_X0Y25.D6LUT",
+        "second": "SLICE_X1Y25.C6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L15",
+          "IMUX_L23"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 2,
+        "seed": 7,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L40",
+          "key[1]": "IMUX_L45",
+          "key[2]": "IMUX_L38",
+          "key[3]": "IMUX_L44",
+          "key[4]": "IMUX_L47",
+          "key[5]": "IMUX_L43",
+          "x": "IMUX_L33",
+          "y": "IMUX_L20",
+          "valid": "LOGIC_OUTS_L10"
+        },
+        "first": "SLICE_X0Y25.D6LUT",
+        "second": "SLICE_X1Y25.C6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L15",
+          "IMUX_L23"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 2,
+        "seed": 7,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L40",
+          "key[1]": "IMUX_L45",
+          "key[2]": "IMUX_L38",
+          "key[3]": "IMUX_L44",
+          "key[4]": "IMUX_L47",
+          "key[5]": "IMUX_L43",
+          "x": "IMUX_L33",
+          "y": "IMUX_L20",
+          "valid": "LOGIC_OUTS_L10"
+        },
+        "first": "SLICE_X0Y25.D6LUT",
+        "second": "SLICE_X1Y25.C6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L15",
+          "IMUX_L23"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 2,
+        "seed": 41,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L40",
+          "key[1]": "IMUX_L45",
+          "key[2]": "IMUX_L38",
+          "key[3]": "IMUX_L44",
+          "key[4]": "IMUX_L47",
+          "key[5]": "IMUX_L43",
+          "x": "IMUX_L33",
+          "y": "IMUX_L20",
+          "valid": "LOGIC_OUTS_L10"
+        },
+        "first": "SLICE_X0Y25.D6LUT",
+        "second": "SLICE_X1Y25.C6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L15",
+          "IMUX_L23"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 2,
+        "seed": 41,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L40",
+          "key[1]": "IMUX_L45",
+          "key[2]": "IMUX_L38",
+          "key[3]": "IMUX_L44",
+          "key[4]": "IMUX_L47",
+          "key[5]": "IMUX_L43",
+          "x": "IMUX_L33",
+          "y": "IMUX_L20",
+          "valid": "LOGIC_OUTS_L10"
+        },
+        "first": "SLICE_X0Y25.D6LUT",
+        "second": "SLICE_X1Y25.C6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L15",
+          "IMUX_L23"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 3,
+        "seed": 1,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L40",
+          "key[1]": "IMUX_L45",
+          "key[2]": "IMUX_L38",
+          "key[3]": "IMUX_L44",
+          "key[4]": "IMUX_L47",
+          "key[5]": "IMUX_L43",
+          "x": "IMUX_L41",
+          "y": "IMUX_L36",
+          "valid": "LOGIC_OUTS_L11"
+        },
+        "first": "SLICE_X0Y25.D6LUT",
+        "second": "SLICE_X1Y25.D6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L15",
+          "IMUX_L39"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 3,
+        "seed": 1,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L40",
+          "key[1]": "IMUX_L45",
+          "key[2]": "IMUX_L38",
+          "key[3]": "IMUX_L44",
+          "key[4]": "IMUX_L47",
+          "key[5]": "IMUX_L43",
+          "x": "IMUX_L41",
+          "y": "IMUX_L36",
+          "valid": "LOGIC_OUTS_L11"
+        },
+        "first": "SLICE_X0Y25.D6LUT",
+        "second": "SLICE_X1Y25.D6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L15",
+          "IMUX_L39"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 3,
+        "seed": 7,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L40",
+          "key[1]": "IMUX_L45",
+          "key[2]": "IMUX_L38",
+          "key[3]": "IMUX_L44",
+          "key[4]": "IMUX_L47",
+          "key[5]": "IMUX_L43",
+          "x": "IMUX_L41",
+          "y": "IMUX_L36",
+          "valid": "LOGIC_OUTS_L11"
+        },
+        "first": "SLICE_X0Y25.D6LUT",
+        "second": "SLICE_X1Y25.D6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L15",
+          "IMUX_L39"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 3,
+        "seed": 7,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L40",
+          "key[1]": "IMUX_L45",
+          "key[2]": "IMUX_L38",
+          "key[3]": "IMUX_L44",
+          "key[4]": "IMUX_L47",
+          "key[5]": "IMUX_L43",
+          "x": "IMUX_L41",
+          "y": "IMUX_L36",
+          "valid": "LOGIC_OUTS_L11"
+        },
+        "first": "SLICE_X0Y25.D6LUT",
+        "second": "SLICE_X1Y25.D6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L15",
+          "IMUX_L39"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 3,
+        "seed": 41,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L40",
+          "key[1]": "IMUX_L45",
+          "key[2]": "IMUX_L38",
+          "key[3]": "IMUX_L44",
+          "key[4]": "IMUX_L47",
+          "key[5]": "IMUX_L43",
+          "x": "IMUX_L41",
+          "y": "IMUX_L36",
+          "valid": "LOGIC_OUTS_L11"
+        },
+        "first": "SLICE_X0Y25.D6LUT",
+        "second": "SLICE_X1Y25.D6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L15",
+          "IMUX_L39"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 3,
+        "seed": 41,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L40",
+          "key[1]": "IMUX_L45",
+          "key[2]": "IMUX_L38",
+          "key[3]": "IMUX_L44",
+          "key[4]": "IMUX_L47",
+          "key[5]": "IMUX_L43",
+          "x": "IMUX_L41",
+          "y": "IMUX_L36",
+          "valid": "LOGIC_OUTS_L11"
+        },
+        "first": "SLICE_X0Y25.D6LUT",
+        "second": "SLICE_X1Y25.D6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L15",
+          "IMUX_L39"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 4,
+        "seed": 1,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L6",
+          "key[1]": "IMUX_L3",
+          "key[2]": "IMUX_L0",
+          "key[3]": "IMUX_L10",
+          "key[4]": "IMUX_L9",
+          "key[5]": "IMUX_L5",
+          "x": "IMUX_L7",
+          "y": "IMUX_L2",
+          "valid": "LOGIC_OUTS_L12"
+        },
+        "first": "SLICE_X1Y25.A6LUT",
+        "second": "SLICE_X0Y25.A6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L8",
+          "IMUX_L1"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 4,
+        "seed": 1,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L6",
+          "key[1]": "IMUX_L3",
+          "key[2]": "IMUX_L0",
+          "key[3]": "IMUX_L10",
+          "key[4]": "IMUX_L9",
+          "key[5]": "IMUX_L5",
+          "x": "IMUX_L7",
+          "y": "IMUX_L2",
+          "valid": "LOGIC_OUTS_L12"
+        },
+        "first": "SLICE_X1Y25.A6LUT",
+        "second": "SLICE_X0Y25.A6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L8",
+          "IMUX_L1"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 4,
+        "seed": 7,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L6",
+          "key[1]": "IMUX_L3",
+          "key[2]": "IMUX_L0",
+          "key[3]": "IMUX_L10",
+          "key[4]": "IMUX_L9",
+          "key[5]": "IMUX_L5",
+          "x": "IMUX_L7",
+          "y": "IMUX_L2",
+          "valid": "LOGIC_OUTS_L12"
+        },
+        "first": "SLICE_X1Y25.A6LUT",
+        "second": "SLICE_X0Y25.A6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L8",
+          "IMUX_L1"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 4,
+        "seed": 7,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L6",
+          "key[1]": "IMUX_L3",
+          "key[2]": "IMUX_L0",
+          "key[3]": "IMUX_L10",
+          "key[4]": "IMUX_L9",
+          "key[5]": "IMUX_L5",
+          "x": "IMUX_L7",
+          "y": "IMUX_L2",
+          "valid": "LOGIC_OUTS_L12"
+        },
+        "first": "SLICE_X1Y25.A6LUT",
+        "second": "SLICE_X0Y25.A6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L8",
+          "IMUX_L1"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 4,
+        "seed": 41,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L6",
+          "key[1]": "IMUX_L3",
+          "key[2]": "IMUX_L0",
+          "key[3]": "IMUX_L10",
+          "key[4]": "IMUX_L9",
+          "key[5]": "IMUX_L5",
+          "x": "IMUX_L7",
+          "y": "IMUX_L2",
+          "valid": "LOGIC_OUTS_L12"
+        },
+        "first": "SLICE_X1Y25.A6LUT",
+        "second": "SLICE_X0Y25.A6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L8",
+          "IMUX_L1"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 4,
+        "seed": 41,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L6",
+          "key[1]": "IMUX_L3",
+          "key[2]": "IMUX_L0",
+          "key[3]": "IMUX_L10",
+          "key[4]": "IMUX_L9",
+          "key[5]": "IMUX_L5",
+          "x": "IMUX_L7",
+          "y": "IMUX_L2",
+          "valid": "LOGIC_OUTS_L12"
+        },
+        "first": "SLICE_X1Y25.A6LUT",
+        "second": "SLICE_X0Y25.A6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L8",
+          "IMUX_L1"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 5,
+        "seed": 1,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L6",
+          "key[1]": "IMUX_L3",
+          "key[2]": "IMUX_L0",
+          "key[3]": "IMUX_L10",
+          "key[4]": "IMUX_L9",
+          "key[5]": "IMUX_L5",
+          "x": "IMUX_L15",
+          "y": "IMUX_L18",
+          "valid": "LOGIC_OUTS_L13"
+        },
+        "first": "SLICE_X1Y25.A6LUT",
+        "second": "SLICE_X0Y25.B6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L8",
+          "IMUX_L17"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 5,
+        "seed": 1,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L6",
+          "key[1]": "IMUX_L3",
+          "key[2]": "IMUX_L0",
+          "key[3]": "IMUX_L10",
+          "key[4]": "IMUX_L9",
+          "key[5]": "IMUX_L5",
+          "x": "IMUX_L15",
+          "y": "IMUX_L18",
+          "valid": "LOGIC_OUTS_L13"
+        },
+        "first": "SLICE_X1Y25.A6LUT",
+        "second": "SLICE_X0Y25.B6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L8",
+          "IMUX_L17"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 5,
+        "seed": 7,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L6",
+          "key[1]": "IMUX_L3",
+          "key[2]": "IMUX_L0",
+          "key[3]": "IMUX_L10",
+          "key[4]": "IMUX_L9",
+          "key[5]": "IMUX_L5",
+          "x": "IMUX_L15",
+          "y": "IMUX_L18",
+          "valid": "LOGIC_OUTS_L13"
+        },
+        "first": "SLICE_X1Y25.A6LUT",
+        "second": "SLICE_X0Y25.B6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L8",
+          "IMUX_L17"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 5,
+        "seed": 7,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L6",
+          "key[1]": "IMUX_L3",
+          "key[2]": "IMUX_L0",
+          "key[3]": "IMUX_L10",
+          "key[4]": "IMUX_L9",
+          "key[5]": "IMUX_L5",
+          "x": "IMUX_L15",
+          "y": "IMUX_L18",
+          "valid": "LOGIC_OUTS_L13"
+        },
+        "first": "SLICE_X1Y25.A6LUT",
+        "second": "SLICE_X0Y25.B6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L8",
+          "IMUX_L17"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 5,
+        "seed": 41,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L6",
+          "key[1]": "IMUX_L3",
+          "key[2]": "IMUX_L0",
+          "key[3]": "IMUX_L10",
+          "key[4]": "IMUX_L9",
+          "key[5]": "IMUX_L5",
+          "x": "IMUX_L15",
+          "y": "IMUX_L18",
+          "valid": "LOGIC_OUTS_L13"
+        },
+        "first": "SLICE_X1Y25.A6LUT",
+        "second": "SLICE_X0Y25.B6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L8",
+          "IMUX_L17"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 5,
+        "seed": 41,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L6",
+          "key[1]": "IMUX_L3",
+          "key[2]": "IMUX_L0",
+          "key[3]": "IMUX_L10",
+          "key[4]": "IMUX_L9",
+          "key[5]": "IMUX_L5",
+          "x": "IMUX_L15",
+          "y": "IMUX_L18",
+          "valid": "LOGIC_OUTS_L13"
+        },
+        "first": "SLICE_X1Y25.A6LUT",
+        "second": "SLICE_X0Y25.B6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L8",
+          "IMUX_L17"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 6,
+        "seed": 1,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L41",
+          "key[1]": "IMUX_L36",
+          "key[2]": "IMUX_L39",
+          "key[3]": "IMUX_L37",
+          "key[4]": "IMUX_L46",
+          "key[5]": "IMUX_L42",
+          "x": "IMUX_L32",
+          "y": "IMUX_L29",
+          "valid": "LOGIC_OUTS_L14"
+        },
+        "first": "SLICE_X1Y25.D6LUT",
+        "second": "SLICE_X0Y25.C6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L11",
+          "IMUX_L22"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 6,
+        "seed": 1,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L41",
+          "key[1]": "IMUX_L36",
+          "key[2]": "IMUX_L39",
+          "key[3]": "IMUX_L37",
+          "key[4]": "IMUX_L46",
+          "key[5]": "IMUX_L42",
+          "x": "IMUX_L32",
+          "y": "IMUX_L29",
+          "valid": "LOGIC_OUTS_L14"
+        },
+        "first": "SLICE_X1Y25.D6LUT",
+        "second": "SLICE_X0Y25.C6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L11",
+          "IMUX_L22"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 6,
+        "seed": 7,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L41",
+          "key[1]": "IMUX_L36",
+          "key[2]": "IMUX_L39",
+          "key[3]": "IMUX_L37",
+          "key[4]": "IMUX_L46",
+          "key[5]": "IMUX_L42",
+          "x": "IMUX_L32",
+          "y": "IMUX_L29",
+          "valid": "LOGIC_OUTS_L14"
+        },
+        "first": "SLICE_X1Y25.D6LUT",
+        "second": "SLICE_X0Y25.C6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L11",
+          "IMUX_L22"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 6,
+        "seed": 7,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L41",
+          "key[1]": "IMUX_L36",
+          "key[2]": "IMUX_L39",
+          "key[3]": "IMUX_L37",
+          "key[4]": "IMUX_L46",
+          "key[5]": "IMUX_L42",
+          "x": "IMUX_L32",
+          "y": "IMUX_L29",
+          "valid": "LOGIC_OUTS_L14"
+        },
+        "first": "SLICE_X1Y25.D6LUT",
+        "second": "SLICE_X0Y25.C6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L11",
+          "IMUX_L22"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 6,
+        "seed": 41,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L41",
+          "key[1]": "IMUX_L36",
+          "key[2]": "IMUX_L39",
+          "key[3]": "IMUX_L37",
+          "key[4]": "IMUX_L46",
+          "key[5]": "IMUX_L42",
+          "x": "IMUX_L32",
+          "y": "IMUX_L29",
+          "valid": "LOGIC_OUTS_L14"
+        },
+        "first": "SLICE_X1Y25.D6LUT",
+        "second": "SLICE_X0Y25.C6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L11",
+          "IMUX_L22"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 6,
+        "seed": 41,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L41",
+          "key[1]": "IMUX_L36",
+          "key[2]": "IMUX_L39",
+          "key[3]": "IMUX_L37",
+          "key[4]": "IMUX_L46",
+          "key[5]": "IMUX_L42",
+          "x": "IMUX_L32",
+          "y": "IMUX_L29",
+          "valid": "LOGIC_OUTS_L14"
+        },
+        "first": "SLICE_X1Y25.D6LUT",
+        "second": "SLICE_X0Y25.C6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L11",
+          "IMUX_L22"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 7,
+        "seed": 1,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L41",
+          "key[1]": "IMUX_L36",
+          "key[2]": "IMUX_L39",
+          "key[3]": "IMUX_L37",
+          "key[4]": "IMUX_L46",
+          "key[5]": "IMUX_L42",
+          "x": "IMUX_L40",
+          "y": "IMUX_L45",
+          "valid": "LOGIC_OUTS_L15"
+        },
+        "first": "SLICE_X1Y25.D6LUT",
+        "second": "SLICE_X0Y25.D6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L11",
+          "IMUX_L38"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 7,
+        "seed": 1,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L41",
+          "key[1]": "IMUX_L36",
+          "key[2]": "IMUX_L39",
+          "key[3]": "IMUX_L37",
+          "key[4]": "IMUX_L46",
+          "key[5]": "IMUX_L42",
+          "x": "IMUX_L40",
+          "y": "IMUX_L45",
+          "valid": "LOGIC_OUTS_L15"
+        },
+        "first": "SLICE_X1Y25.D6LUT",
+        "second": "SLICE_X0Y25.D6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L11",
+          "IMUX_L38"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 7,
+        "seed": 7,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L41",
+          "key[1]": "IMUX_L36",
+          "key[2]": "IMUX_L39",
+          "key[3]": "IMUX_L37",
+          "key[4]": "IMUX_L46",
+          "key[5]": "IMUX_L42",
+          "x": "IMUX_L40",
+          "y": "IMUX_L45",
+          "valid": "LOGIC_OUTS_L15"
+        },
+        "first": "SLICE_X1Y25.D6LUT",
+        "second": "SLICE_X0Y25.D6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L11",
+          "IMUX_L38"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 7,
+        "seed": 7,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L41",
+          "key[1]": "IMUX_L36",
+          "key[2]": "IMUX_L39",
+          "key[3]": "IMUX_L37",
+          "key[4]": "IMUX_L46",
+          "key[5]": "IMUX_L42",
+          "x": "IMUX_L40",
+          "y": "IMUX_L45",
+          "valid": "LOGIC_OUTS_L15"
+        },
+        "first": "SLICE_X1Y25.D6LUT",
+        "second": "SLICE_X0Y25.D6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L11",
+          "IMUX_L38"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 7,
+        "seed": 41,
+        "code": 8,
+        "pins": {
+          "key[0]": "IMUX_L41",
+          "key[1]": "IMUX_L36",
+          "key[2]": "IMUX_L39",
+          "key[3]": "IMUX_L37",
+          "key[4]": "IMUX_L46",
+          "key[5]": "IMUX_L42",
+          "x": "IMUX_L40",
+          "y": "IMUX_L45",
+          "valid": "LOGIC_OUTS_L15"
+        },
+        "first": "SLICE_X1Y25.D6LUT",
+        "second": "SLICE_X0Y25.D6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L11",
+          "IMUX_L38"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": 7,
+        "seed": 41,
+        "code": 9,
+        "pins": {
+          "key[0]": "IMUX_L41",
+          "key[1]": "IMUX_L36",
+          "key[2]": "IMUX_L39",
+          "key[3]": "IMUX_L37",
+          "key[4]": "IMUX_L46",
+          "key[5]": "IMUX_L42",
+          "x": "IMUX_L40",
+          "y": "IMUX_L45",
+          "valid": "LOGIC_OUTS_L15"
+        },
+        "first": "SLICE_X1Y25.D6LUT",
+        "second": "SLICE_X0Y25.D6LUT",
+        "source": "fffffffffffffdff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L11",
+          "IMUX_L38"
+        ],
+        "checks": 2048
+      },
+      {
+        "label": "restored",
+        "seed": 1,
+        "code": 8,
+        "pins": {
+          "x": "IMUX_L6",
+          "y": "IMUX_L3",
+          "key[0]": "IMUX_L7",
+          "key[1]": "IMUX_L2",
+          "key[2]": "IMUX_L1",
+          "key[3]": "IMUX_L11",
+          "key[4]": "IMUX_L8",
+          "key[5]": "IMUX_L4",
+          "valid": "LOGIC_OUTS_L8"
+        },
+        "first": "SLICE_X0Y25.A6LUT",
+        "second": "SLICE_X1Y25.A6LUT",
+        "source": "fffffffffffffeff",
+        "sink": "6060606060606060",
+        "pip": [
+          "LOGIC_OUTS_L12",
+          "IMUX_L0"
+        ],
+        "checks": 2048
+      }
+    ],
+    "corrected_ecc_faults": [
+      {
+        "minor": 32,
+        "bit": 15,
+        "field": "output row 1 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 33,
+        "bit": 15,
+        "field": "output row 5 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 32,
+        "bit": 14,
+        "field": "output row 9 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 33,
+        "bit": 14,
+        "field": "output row 13 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 32,
+        "bit": 13,
+        "field": "output row 17 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 33,
+        "bit": 13,
+        "field": "output row 21 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 32,
+        "bit": 12,
+        "field": "output row 25 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 33,
+        "bit": 12,
+        "field": "output row 29 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 35,
+        "bit": 15,
+        "field": "output row 33 spare 0",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 34,
+        "bit": 15,
+        "field": "output row 37 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 35,
+        "bit": 14,
+        "field": "output row 41 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 34,
+        "bit": 14,
+        "field": "output row 45 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 35,
+        "bit": 13,
+        "field": "output row 49 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 34,
+        "bit": 13,
+        "field": "output row 53 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 35,
+        "bit": 12,
+        "field": "output row 57 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 34,
+        "bit": 12,
+        "field": "output row 61 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 32,
+        "bit": 11,
+        "field": "output row 65 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 33,
+        "bit": 11,
+        "field": "output row 69 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 32,
+        "bit": 10,
+        "field": "output row 73 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 33,
+        "bit": 10,
+        "field": "output row 77 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 32,
+        "bit": 9,
+        "field": "output row 81 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 33,
+        "bit": 9,
+        "field": "output row 85 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 32,
+        "bit": 8,
+        "field": "output row 89 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 33,
+        "bit": 8,
+        "field": "output row 93 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 35,
+        "bit": 11,
+        "field": "output row 97 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 34,
+        "bit": 11,
+        "field": "output row 101 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 35,
+        "bit": 10,
+        "field": "output row 105 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 34,
+        "bit": 10,
+        "field": "output row 109 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 35,
+        "bit": 9,
+        "field": "output row 113 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 34,
+        "bit": 9,
+        "field": "output row 117 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 35,
+        "bit": 8,
+        "field": "output row 121 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 34,
+        "bit": 8,
+        "field": "output row 125 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 32,
+        "bit": 7,
+        "field": "output row 129 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 33,
+        "bit": 7,
+        "field": "output row 133 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 32,
+        "bit": 6,
+        "field": "output row 137 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 33,
+        "bit": 6,
+        "field": "output row 141 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 32,
+        "bit": 5,
+        "field": "output row 145 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 33,
+        "bit": 5,
+        "field": "output row 149 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 32,
+        "bit": 4,
+        "field": "output row 153 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 33,
+        "bit": 4,
+        "field": "output row 157 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 35,
+        "bit": 7,
+        "field": "output row 161 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 34,
+        "bit": 7,
+        "field": "output row 165 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 35,
+        "bit": 6,
+        "field": "output row 169 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 34,
+        "bit": 6,
+        "field": "output row 173 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 35,
+        "bit": 5,
+        "field": "output row 177 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 34,
+        "bit": 5,
+        "field": "output row 181 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 35,
+        "bit": 4,
+        "field": "output row 185 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 34,
+        "bit": 4,
+        "field": "output row 189 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 32,
+        "bit": 3,
+        "field": "output row 193 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 33,
+        "bit": 3,
+        "field": "output row 197 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 32,
+        "bit": 2,
+        "field": "output row 201 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 33,
+        "bit": 2,
+        "field": "output row 205 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 32,
+        "bit": 1,
+        "field": "output row 209 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 33,
+        "bit": 1,
+        "field": "output row 213 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 32,
+        "bit": 0,
+        "field": "output row 217 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 33,
+        "bit": 0,
+        "field": "output row 221 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 35,
+        "bit": 3,
+        "field": "output row 225 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 34,
+        "bit": 3,
+        "field": "output row 229 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 35,
+        "bit": 2,
+        "field": "output row 233 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 34,
+        "bit": 2,
+        "field": "output row 237 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 35,
+        "bit": 1,
+        "field": "output row 241 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 34,
+        "bit": 1,
+        "field": "output row 245 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 35,
+        "bit": 0,
+        "field": "output row 249 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 34,
+        "bit": 0,
+        "field": "output row 253 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 26,
+        "bit": 15,
+        "field": "output row 32 spare 0",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 27,
+        "bit": 15,
+        "field": "output row 33 spare 0",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 26,
+        "bit": 14,
+        "field": "output row 34 spare 0",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 27,
+        "bit": 14,
+        "field": "output row 35 spare 0",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 26,
+        "bit": 13,
+        "field": "output row 0 spare 0",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 27,
+        "bit": 13,
+        "field": "output row 1 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 26,
+        "bit": 12,
+        "field": "output row 2 spare 0",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 27,
+        "bit": 12,
+        "field": "output row 3 spare 0",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 29,
+        "bit": 15,
+        "field": "output row 32 spare 1",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 28,
+        "bit": 15,
+        "field": "output row 33 spare 1",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 29,
+        "bit": 14,
+        "field": "output row 34 spare 1",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 28,
+        "bit": 14,
+        "field": "output row 35 spare 1",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 29,
+        "bit": 13,
+        "field": "output row 0 spare 1",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 28,
+        "bit": 13,
+        "field": "output row 1 spare 1",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 29,
+        "bit": 12,
+        "field": "output row 2 spare 1",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 28,
+        "bit": 12,
+        "field": "output row 3 spare 1",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 26,
+        "bit": 11,
+        "field": "output row 32 spare 2",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 27,
+        "bit": 11,
+        "field": "output row 33 spare 2",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 26,
+        "bit": 10,
+        "field": "output row 34 spare 2",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 27,
+        "bit": 10,
+        "field": "output row 35 spare 2",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 26,
+        "bit": 9,
+        "field": "output row 0 spare 2",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 27,
+        "bit": 9,
+        "field": "output row 1 spare 2",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 26,
+        "bit": 8,
+        "field": "output row 2 spare 2",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 27,
+        "bit": 8,
+        "field": "output row 3 spare 2",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 29,
+        "bit": 11,
+        "field": "output row 32 spare 3",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 28,
+        "bit": 11,
+        "field": "output row 33 spare 3",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 29,
+        "bit": 10,
+        "field": "output row 34 spare 3",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 28,
+        "bit": 10,
+        "field": "output row 35 spare 3",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 29,
+        "bit": 9,
+        "field": "output row 0 spare 3",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 28,
+        "bit": 9,
+        "field": "output row 1 spare 3",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 29,
+        "bit": 8,
+        "field": "output row 2 spare 3",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 28,
+        "bit": 8,
+        "field": "output row 3 spare 3",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 26,
+        "bit": 7,
+        "field": "output row 32 spare 4",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 27,
+        "bit": 7,
+        "field": "output row 33 spare 4",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 26,
+        "bit": 6,
+        "field": "output row 34 spare 4",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 27,
+        "bit": 6,
+        "field": "output row 35 spare 4",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 26,
+        "bit": 5,
+        "field": "output row 0 spare 4",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 27,
+        "bit": 5,
+        "field": "output row 1 spare 4",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 26,
+        "bit": 4,
+        "field": "output row 2 spare 4",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 27,
+        "bit": 4,
+        "field": "output row 3 spare 4",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 29,
+        "bit": 7,
+        "field": "output row 32 spare 5",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 28,
+        "bit": 7,
+        "field": "output row 33 spare 5",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 29,
+        "bit": 6,
+        "field": "output row 34 spare 5",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 28,
+        "bit": 6,
+        "field": "output row 35 spare 5",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 29,
+        "bit": 5,
+        "field": "output row 0 spare 5",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 28,
+        "bit": 5,
+        "field": "output row 1 spare 5",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 29,
+        "bit": 4,
+        "field": "output row 2 spare 5",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 28,
+        "bit": 4,
+        "field": "output row 3 spare 5",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 26,
+        "bit": 3,
+        "field": "output row 32 spare 6",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 27,
+        "bit": 3,
+        "field": "output row 33 spare 6",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 26,
+        "bit": 2,
+        "field": "output row 34 spare 6",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 27,
+        "bit": 2,
+        "field": "output row 35 spare 6",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 26,
+        "bit": 1,
+        "field": "output row 0 spare 6",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 27,
+        "bit": 1,
+        "field": "output row 1 spare 6",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 26,
+        "bit": 0,
+        "field": "output row 2 spare 6",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 27,
+        "bit": 0,
+        "field": "output row 3 spare 6",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 29,
+        "bit": 3,
+        "field": "output row 32 spare 7",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 28,
+        "bit": 3,
+        "field": "output row 33 spare 7",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 29,
+        "bit": 2,
+        "field": "output row 34 spare 7",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 28,
+        "bit": 2,
+        "field": "output row 35 spare 7",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 29,
+        "bit": 1,
+        "field": "output row 0 spare 7",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 28,
+        "bit": 1,
+        "field": "output row 1 spare 7",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 29,
+        "bit": 0,
+        "field": "output row 2 spare 7",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 28,
+        "bit": 0,
+        "field": "output row 3 spare 7",
+        "actual": 1,
+        "expected": 0
+      },
+      {
+        "minor": 20,
+        "bit": 1,
+        "field": "active PIPs",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 22,
+        "bit": 1,
+        "field": "active PIPs",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 23,
+        "bit": 1,
+        "field": "active PIPs",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 24,
+        "bit": 1,
+        "field": "active PIPs",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "minor": 25,
+        "bit": 1,
+        "field": "active PIPs",
+        "actual": 0,
+        "expected": 1
+      }
+    ],
+    "producer_errors": {
+      "unreachable": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: SLICE_X0Y25.A6LUT: resource 0 occupied by SLICE_X0Y25.A6LUT; net 0: no path between wire 97 and SLICE_X0Y25.B6LUT.I0 on wire 7; net 0: no path between wire 97 and SLICE_X0Y25.C6LUT.I0 on wire 14; net 0: no path between wire 97 and SLICE_X0Y25.D6LUT.I0 on wire 21; net 0: no path between wire 97 and SLICE_X1Y25.A6LUT.I0 on wire 28; net 0: no path between wire 97 and SLICE_X1Y25.B6LUT.I0 on wire 35; net 8: no path between wire 6 and SLICE_X1Y25.C6LUT.I2 on wire 44; net 0: no path between wire 97 and SLICE_X1Y25.D6LUT.I0 on wire 49; net 2: no path between wire 71 and SLICE_X0Y25.B6LUT.I0 on wire 7; net 2: no path between wire 71 and SLICE_X0Y25.C6LUT.I0 on wire 14; net 2: no path between wire 71 and SLICE_X0Y25.D6LUT.I0 on wire 21; net 2: no path between wire 71 and SLICE_X1Y25.A6LUT.I0 on wire 28; net 2: no path between wire 71 and SLICE_X1Y25.B6LUT.I0 on wire 35; net 2: no path between wire 71 and SLICE_X1Y25.C6LUT.I0 on wire 42; net 2: no path between wire 71 and SLICE_X1Y25.D6LUT.I0 on wire 49; cut-2: no feasible placement and routing for this mapping: net 0: no path between wire 97 and SLICE_X0Y25.A6LUT.I0 on wire 0; net 0: no path between wire 97 and SLICE_X0Y25.B6LUT.I0 on wire 7; net 0: no path between wire 97 and SLICE_X0Y25.C6LUT.I0 on wire 14; net 0: no path between wire 97 and SLICE_X0Y25.D6LUT.I0 on wire 21; net 0: no path between wire 97 and SLICE_X1Y25.A6LUT.I0 on wire 28; net 0: no path between wire 97 and SLICE_X1Y25.B6LUT.I0 on wire 35; net 3: no path between wire 66 and SLICE_X0Y25.A6LUT.I0 on wire 0; net 3: no path between wire 66 and SLICE_X0Y25.B6LUT.I0 on wire 7; net 3: no path between wire 66 and SLICE_X0Y25.C6LUT.I0 on wire 14; net 3: no path between wire 66 and SLICE_X0Y25.D6LUT.I0 on wire 21; net 3: no path between wire 66 and SLICE_X1Y25.A6LUT.I0 on wire 28; net 3: no path between wire 66 and SLICE_X1Y25.B6LUT.I0 on wire 35; SLICE_X1Y25.C6LUT: resource 6 occupied by SLICE_X1Y25.C6LUT; net 3: no path between wire 66 and SLICE_X1Y25.D6LUT.I0 on wire 49; net 0: no path between wire 97 and SLICE_X1Y25.D6LUT.I0 on wire 49; compact-swap: no feasible placement and routing for this mapping: net 7: no path between wire 68 and SLICE_X0Y25.A6LUT.I0 on wire 0; net 7: no path between wire 68 and SLICE_X0Y25.B6LUT.I0 on wire 7; net 7: no path between wire 68 and SLICE_X0Y25.C6LUT.I0 on wire 14; net 7: no path between wire 68 and SLICE_X0Y25.D6LUT.I0 on wire 21; net 7: no path between wire 68 and SLICE_X1Y25.A6LUT.I0 on wire 28; net 7: no path between wire 68 and SLICE_X1Y25.B6LUT.I0 on wire 35; net 7: no path between wire 68 and SLICE_X1Y25.C6LUT.I0 on wire 42; net 7: no path between wire 68 and SLICE_X1Y25.D6LUT.I0 on wire 49; cut-2-swap: no feasible placement and routing for this mapping: net 1: no path between wire 84 and SLICE_X0Y25.A6LUT.I1 on wire 1; net 1: no path between wire 84 and SLICE_X0Y25.B6LUT.I1 on wire 8; net 1: no path between wire 84 and SLICE_X0Y25.C6LUT.I1 on wire 15; net 1: no path between wire 84 and SLICE_X0Y25.D6LUT.I1 on wire 22; net 1: no path between wire 84 and SLICE_X1Y25.A6LUT.I1 on wire 29; net 1: no path between wire 84 and SLICE_X1Y25.B6LUT.I1 on wire 36; net 0: no path between wire 97 and SLICE_X1Y25.C6LUT.I5 on wire 47; net 1: no path between wire 84 and SLICE_X1Y25.D6LUT.I1 on wire 50",
+      "package": "E_DEVICE_DATA: target part/package mismatch: pins require xc7a50t-grid-X2Y25-O6-transfer-CPG236, data describes xc7a50t-grid-X2Y25-O6-transfer-internal-no-pads",
+      "timing": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"xc7a35t_lut6\":20800},\"candidates\":[{\"area\":\"1/10400\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"IMUX_L6\\\",\\\"IMUX_L3\\\",\\\"IMUX_L7\\\",\\\"IMUX_L2\\\",\\\"IMUX_L1\\\",\\\"IMUX_L11\\\",\\\"IMUX_L8\\\",\\\"IMUX_L4\\\",\\\"LOGIC_OUTS_L8\\\",\\\"SLICE_X0Y25.A6LUT\\\",\\\"SLICE_X1Y25.A6LUT\\\"],[[0,[\\\"CLBLL_L.CLBLL_L_A1.CLBLL_IMUX6\\\"]],[1,[\\\"CLBLL_L.CLBLL_L_A2.CLBLL_IMUX3\\\"]],[2,[\\\"CLBLL_L.CLBLL_LL_A1.CLBLL_IMUX7\\\"]],[3,[\\\"CLBLL_L.CLBLL_LL_A2.CLBLL_IMUX2\\\"]],[4,[\\\"CLBLL_L.CLBLL_LL_A3.CLBLL_IMUX1\\\"]],[5,[\\\"CLBLL_L.CLBLL_LL_A4.CLBLL_IMUX11\\\"]],[6,[\\\"CLBLL_L.CLBLL_LL_A5.CLBLL_IMUX8\\\"]],[7,[\\\"CLBLL_L.CLBLL_LL_A6.CLBLL_IMUX4\\\"]],[8,[\\\"CLBLL_L.CLBLL_LOGIC_OUTS12.CLBLL_LL_A\\\",\\\"CLBLL_L.CLBLL_L_A3.CLBLL_IMUX0\\\",\\\"INT_L.IMUX_L0.LOGIC_OUTS_L12\\\"]],[9,[\\\"CLBLL_L.CLBLL_LOGIC_OUTS8.CLBLL_L_A\\\"]]]]\",\"limiting_endpoint\":null,\"limiting_pool\":\"xc7a35t_lut6\",\"occupied\":{\"xc7a35t_lut6\":2},\"peak\":\"1/10400\",\"rejected\":[\"no early/late timing scenarios; ideal-clock estimates are not comparable\"],\"score\":null,\"slack_ps\":{},\"timing\":null,\"total_negative_slack_ps\":null,\"worst_slack_ps\":null}],\"decided_by\":null,\"layouts_exhaustive\":false,\"mapping_failures\":[\"cut-2: no feasible placement and routing for this mapping: net 0: no path between wire 70 and SLICE_X0Y25.A6LUT.I0 on wire 0; net 0: no path between wire 70 and SLICE_X0Y25.B6LUT.I0 on wire 7; net 0: no path between wire 70 and SLICE_X0Y25.C6LUT.I0 on wire 14; net 0: no path between wire 70 and SLICE_X0Y25.D6LUT.I0 on wire 21; net 3: no path between wire 66 and SLICE_X0Y25.A6LUT.I0 on wire 0; net 3: no path between wire 66 and SLICE_X0Y25.B6LUT.I0 on wire 7; net 3: no path between wire 66 and SLICE_X0Y25.C6LUT.I0 on wire 14; net 3: no path between wire 66 and SLICE_X0Y25.D6LUT.I0 on wire 21; SLICE_X1Y25.A6LUT: resource 4 occupied by SLICE_X1Y25.A6LUT; net 3: no path between wire 66 and SLICE_X1Y25.B6LUT.I0 on wire 35; net 3: no path between wire 66 and SLICE_X1Y25.C6LUT.I0 on wire 42; net 3: no path between wire 66 and SLICE_X1Y25.D6LUT.I0 on wire 49; net 0: no path between wire 70 and SLICE_X1Y25.B6LUT.I0 on wire 35; net 0: no path between wire 70 and SLICE_X1Y25.C6LUT.I0 on wire 42; net 0: no path between wire 70 and SLICE_X1Y25.D6LUT.I0 on wire 49\",\"compact-swap: no feasible placement and routing for this mapping: net 7: no path between wire 68 and SLICE_X0Y25.A6LUT.I0 on wire 0; net 7: no path between wire 68 and SLICE_X0Y25.B6LUT.I0 on wire 7; net 7: no path between wire 68 and SLICE_X0Y25.C6LUT.I0 on wire 14; net 7: no path between wire 68 and SLICE_X0Y25.D6LUT.I0 on wire 21; net 7: no path between wire 68 and SLICE_X1Y25.A6LUT.I0 on wire 28; net 7: no path between wire 68 and SLICE_X1Y25.B6LUT.I0 on wire 35; net 7: no path between wire 68 and SLICE_X1Y25.C6LUT.I0 on wire 42; net 7: no path between wire 68 and SLICE_X1Y25.D6LUT.I0 on wire 49\",\"cut-2-swap: no feasible placement and routing for this mapping: net 1: no path between wire 67 and SLICE_X0Y25.A6LUT.I1 on wire 1; net 1: no path between wire 67 and SLICE_X0Y25.B6LUT.I1 on wire 8; net 1: no path between wire 67 and SLICE_X0Y25.C6LUT.I1 on wire 15; net 1: no path between wire 67 and SLICE_X0Y25.D6LUT.I1 on wire 22; net 0: no path between wire 70 and SLICE_X1Y25.A6LUT.I5 on wire 33; net 1: no path between wire 67 and SLICE_X1Y25.B6LUT.I1 on wire 36; net 1: no path between wire 67 and SLICE_X1Y25.C6LUT.I1 on wire 43; net 1: no path between wire 67 and SLICE_X1Y25.D6LUT.I1 on wire 50\"],\"peak_basis\":\"legacy_pool\",\"profile\":\"timing-3\",\"reference_ps\":{},\"revision\":\"xumi-profile-v1\",\"runner_up\":null,\"search_conflicts\":[{\"mapping\":\"compact\",\"reason\":\"SLICE_X0Y25.A6LUT: resource 0 occupied by SLICE_X0Y25.A6LUT\"},{\"mapping\":\"compact\",\"reason\":\"net 0: no path between wire 70 and SLICE_X0Y25.B6LUT.I0 on wire 7\"},{\"mapping\":\"compact\",\"reason\":\"net 0: no path between wire 70 and SLICE_X0Y25.C6LUT.I0 on wire 14\"},{\"mapping\":\"compact\",\"reason\":\"net 0: no path between wire 70 and SLICE_X0Y25.D6LUT.I0 on wire 21\"},{\"mapping\":\"compact\",\"reason\":\"net 0: no path between wire 70 and SLICE_X1Y25.B6LUT.I0 on wire 35\"},{\"mapping\":\"compact\",\"reason\":\"net 0: no path between wire 70 and SLICE_X1Y25.C6LUT.I0 on wire 42\"},{\"mapping\":\"compact\",\"reason\":\"net 0: no path between wire 70 and SLICE_X1Y25.D6LUT.I0 on wire 49\"},{\"mapping\":\"compact\",\"reason\":\"net 2: no path between wire 71 and SLICE_X0Y25.B6LUT.I0 on wire 7\"},{\"mapping\":\"compact\",\"reason\":\"net 2: no path between wire 71 and SLICE_X0Y25.C6LUT.I0 on wire 14\"},{\"mapping\":\"compact\",\"reason\":\"net 2: no path between wire 71 and SLICE_X0Y25.D6LUT.I0 on wire 21\"},{\"mapping\":\"compact\",\"reason\":\"net 2: no path between wire 71 and SLICE_X1Y25.A6LUT.I0 on wire 28\"},{\"mapping\":\"compact\",\"reason\":\"net 2: no path between wire 71 and SLICE_X1Y25.B6LUT.I0 on wire 35\"},{\"mapping\":\"compact\",\"reason\":\"net 2: no path between wire 71 and SLICE_X1Y25.C6LUT.I0 on wire 42\"},{\"mapping\":\"compact\",\"reason\":\"net 2: no path between wire 71 and SLICE_X1Y25.D6LUT.I0 on wire 49\"}],\"search_trials\":{\"edge\":12,\"first_checked\":\"[\\\"compact\\\",[\\\"IMUX_L6\\\",\\\"IMUX_L3\\\",\\\"IMUX_L7\\\",\\\"IMUX_L2\\\",\\\"IMUX_L1\\\",\\\"IMUX_L11\\\",\\\"IMUX_L8\\\",\\\"IMUX_L4\\\",\\\"LOGIC_OUTS_L8\\\",\\\"SLICE_X0Y25.A6LUT\\\",\\\"SLICE_X1Y25.A6LUT\\\"],[[0,[\\\"CLBLL_L.CLBLL_L_A1.CLBLL_IMUX6\\\"]],[1,[\\\"CLBLL_L.CLBLL_L_A2.CLBLL_IMUX3\\\"]],[2,[\\\"CLBLL_L.CLBLL_LL_A1.CLBLL_IMUX7\\\"]],[3,[\\\"CLBLL_L.CLBLL_LL_A2.CLBLL_IMUX2\\\"]],[4,[\\\"CLBLL_L.CLBLL_LL_A3.CLBLL_IMUX1\\\"]],[5,[\\\"CLBLL_L.CLBLL_LL_A4.CLBLL_IMUX11\\\"]],[6,[\\\"CLBLL_L.CLBLL_LL_A5.CLBLL_IMUX8\\\"]],[7,[\\\"CLBLL_L.CLBLL_LL_A6.CLBLL_IMUX4\\\"]],[8,[\\\"CLBLL_L.CLBLL_LOGIC_OUTS12.CLBLL_LL_A\\\",\\\"CLBLL_L.CLBLL_L_A3.CLBLL_IMUX0\\\",\\\"INT_L.IMUX_L0.LOGIC_OUTS_L12\\\"]],[9,[\\\"CLBLL_L.CLBLL_LOGIC_OUTS8.CLBLL_L_A\\\"]]]]\",\"reordered_rows\":0,\"site\":84},\"timing_applicable\":false,\"winner\":null,\"winner_minus_runner_up\":null,\"witness\":null}"
+    },
+    "full_bitstream": "not_run",
+    "board": "not_run"
+  }
+}
