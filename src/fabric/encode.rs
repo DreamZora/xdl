@@ -167,7 +167,7 @@ impl Config<'_> {
         payload.clear();
         payload.extend_from_slice(&frame.data);
         if let Some(range) = source {
-            payload.extend(self.bits[range].chunks_exact(8).map(|chunk| {
+            payload.extend(self.bits[range].as_chunks::<8>().0.iter().map(|chunk| {
                 let byte = chunk.iter().fold(0u8, |packed, &bit| (packed << 1) | bit);
                 match order {
                     Order::Msb => byte,

@@ -48,7 +48,7 @@ fn reflected_crc_chains_the_header_check_word_into_the_payload() {
         ]
     }));
     let mut config = bits(b"\x10123456789");
-    for byte in config.chunks_exact_mut(8) {
+    for byte in config.as_chunks_mut::<8>().0 {
         byte.reverse();
     }
     let image = encode(&config, &recipe).unwrap();
