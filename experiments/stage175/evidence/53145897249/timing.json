@@ -1,0 +1,588 @@
+{
+  "verification": "routed_setup_crosscheck",
+  "signoff": "not_verified",
+  "targets": {
+    "hx1k-tq144": {
+      "source": "IceStorm 20250207 timings_hx1k.txt max, edge-specific, ps",
+      "cases": [
+        {
+          "case": "hx1k/counter",
+          "seed": 1,
+          "period_ps": 40000,
+          "coverage": {
+            "routes": 22,
+            "missing_routes": 0,
+            "arcs": 25,
+            "missing_arcs": 1,
+            "paths": 15,
+            "missing_paths": 3,
+            "negative_slack": 0,
+            "unconstrained": 9,
+            "classes": {
+              "output": 3,
+              "clock": 3,
+              "input": 6,
+              "same_clock": 3
+            }
+          },
+          "statuses": {
+            "unconstrained": 9,
+            "clock_route": 3,
+            "estimated": 3
+          },
+          "missing_arcs_by_type": {
+            "clock.comb": 1
+          },
+          "worst_complete_same_clock_ps": 4241
+        },
+        {
+          "case": "hx1k/counter",
+          "seed": 7,
+          "period_ps": 40000,
+          "coverage": {
+            "routes": 22,
+            "missing_routes": 0,
+            "arcs": 25,
+            "missing_arcs": 1,
+            "paths": 15,
+            "missing_paths": 3,
+            "negative_slack": 0,
+            "unconstrained": 9,
+            "classes": {
+              "output": 3,
+              "clock": 3,
+              "input": 6,
+              "same_clock": 3
+            }
+          },
+          "statuses": {
+            "unconstrained": 9,
+            "clock_route": 3,
+            "estimated": 3
+          },
+          "missing_arcs_by_type": {
+            "clock.comb": 1
+          },
+          "worst_complete_same_clock_ps": 4325
+        },
+        {
+          "case": "hx1k/counter",
+          "seed": 41,
+          "period_ps": 40000,
+          "coverage": {
+            "routes": 22,
+            "missing_routes": 0,
+            "arcs": 25,
+            "missing_arcs": 1,
+            "paths": 15,
+            "missing_paths": 3,
+            "negative_slack": 0,
+            "unconstrained": 9,
+            "classes": {
+              "output": 3,
+              "clock": 3,
+              "input": 6,
+              "same_clock": 3
+            }
+          },
+          "statuses": {
+            "unconstrained": 9,
+            "clock_route": 3,
+            "estimated": 3
+          },
+          "missing_arcs_by_type": {
+            "clock.comb": 1
+          },
+          "worst_complete_same_clock_ps": 4473
+        },
+        {
+          "case": "hx1k/workload",
+          "seed": 1,
+          "period_ps": 40000,
+          "coverage": {
+            "routes": 615,
+            "missing_routes": 0,
+            "arcs": 681,
+            "missing_arcs": 42,
+            "paths": 428,
+            "missing_paths": 133,
+            "negative_slack": 0,
+            "unconstrained": 246,
+            "classes": {
+              "clock": 92,
+              "input": 214,
+              "same_clock": 90,
+              "output": 32
+            }
+          },
+          "statuses": {
+            "clock_route": 92,
+            "unconstrained": 246,
+            "estimated": 49,
+            "missing_delay": 41
+          },
+          "missing_arcs_by_type": {
+            "clock.comb": 1,
+            "ram_fall_256x16.setup": 41
+          },
+          "worst_complete_same_clock_ps": 7644
+        },
+        {
+          "case": "hx1k/workload",
+          "seed": 7,
+          "period_ps": 40000,
+          "coverage": {
+            "routes": 615,
+            "missing_routes": 0,
+            "arcs": 681,
+            "missing_arcs": 42,
+            "paths": 428,
+            "missing_paths": 133,
+            "negative_slack": 0,
+            "unconstrained": 246,
+            "classes": {
+              "clock": 92,
+              "input": 214,
+              "same_clock": 90,
+              "output": 32
+            }
+          },
+          "statuses": {
+            "clock_route": 92,
+            "unconstrained": 246,
+            "estimated": 49,
+            "missing_delay": 41
+          },
+          "missing_arcs_by_type": {
+            "clock.comb": 1,
+            "ram_fall_256x16.setup": 41
+          },
+          "worst_complete_same_clock_ps": 8298
+        },
+        {
+          "case": "hx1k/workload",
+          "seed": 41,
+          "period_ps": 40000,
+          "coverage": {
+            "routes": 615,
+            "missing_routes": 0,
+            "arcs": 681,
+            "missing_arcs": 42,
+            "paths": 428,
+            "missing_paths": 133,
+            "negative_slack": 0,
+            "unconstrained": 246,
+            "classes": {
+              "clock": 92,
+              "input": 214,
+              "same_clock": 90,
+              "output": 32
+            }
+          },
+          "statuses": {
+            "clock_route": 92,
+            "unconstrained": 246,
+            "estimated": 49,
+            "missing_delay": 41
+          },
+          "missing_arcs_by_type": {
+            "clock.comb": 1,
+            "ram_fall_256x16.setup": 41
+          },
+          "worst_complete_same_clock_ps": 7974
+        }
+      ]
+    },
+    "hx8k-ct256": {
+      "source": "IceStorm 20250207 timings_hx8k.txt max, edge-specific, ps",
+      "cases": [
+        {
+          "case": "hx8k/counter",
+          "seed": 1,
+          "period_ps": 10000,
+          "coverage": {
+            "routes": 22,
+            "missing_routes": 0,
+            "arcs": 25,
+            "missing_arcs": 1,
+            "paths": 15,
+            "missing_paths": 3,
+            "negative_slack": 0,
+            "unconstrained": 9,
+            "classes": {
+              "output": 3,
+              "clock": 3,
+              "input": 6,
+              "same_clock": 3
+            }
+          },
+          "statuses": {
+            "unconstrained": 9,
+            "clock_route": 3,
+            "estimated": 3
+          },
+          "missing_arcs_by_type": {
+            "clock.comb": 1
+          },
+          "worst_complete_same_clock_ps": 5267
+        },
+        {
+          "case": "hx8k/counter",
+          "seed": 7,
+          "period_ps": 10000,
+          "coverage": {
+            "routes": 22,
+            "missing_routes": 0,
+            "arcs": 25,
+            "missing_arcs": 1,
+            "paths": 15,
+            "missing_paths": 3,
+            "negative_slack": 0,
+            "unconstrained": 9,
+            "classes": {
+              "output": 3,
+              "clock": 3,
+              "input": 6,
+              "same_clock": 3
+            }
+          },
+          "statuses": {
+            "unconstrained": 9,
+            "clock_route": 3,
+            "estimated": 3
+          },
+          "missing_arcs_by_type": {
+            "clock.comb": 1
+          },
+          "worst_complete_same_clock_ps": 4501
+        },
+        {
+          "case": "hx8k/counter",
+          "seed": 41,
+          "period_ps": 10000,
+          "coverage": {
+            "routes": 22,
+            "missing_routes": 0,
+            "arcs": 25,
+            "missing_arcs": 1,
+            "paths": 15,
+            "missing_paths": 3,
+            "negative_slack": 0,
+            "unconstrained": 9,
+            "classes": {
+              "output": 3,
+              "clock": 3,
+              "input": 6,
+              "same_clock": 3
+            }
+          },
+          "statuses": {
+            "unconstrained": 9,
+            "clock_route": 3,
+            "estimated": 3
+          },
+          "missing_arcs_by_type": {
+            "clock.comb": 1
+          },
+          "worst_complete_same_clock_ps": 5273
+        },
+        {
+          "case": "hx8k/workload",
+          "seed": 1,
+          "period_ps": 10000,
+          "coverage": {
+            "routes": 228,
+            "missing_routes": 0,
+            "arcs": 246,
+            "missing_arcs": 1,
+            "paths": 112,
+            "missing_paths": 16,
+            "negative_slack": 0,
+            "unconstrained": 80,
+            "classes": {
+              "feedthrough": 32,
+              "output": 32,
+              "clock": 16,
+              "input": 16,
+              "same_clock": 16
+            }
+          },
+          "statuses": {
+            "unconstrained": 80,
+            "clock_route": 16,
+            "estimated": 16
+          },
+          "missing_arcs_by_type": {
+            "clock.comb": 1
+          },
+          "worst_complete_same_clock_ps": 6340
+        },
+        {
+          "case": "hx8k/workload",
+          "seed": 7,
+          "period_ps": 10000,
+          "coverage": {
+            "routes": 228,
+            "missing_routes": 0,
+            "arcs": 246,
+            "missing_arcs": 1,
+            "paths": 112,
+            "missing_paths": 16,
+            "negative_slack": 0,
+            "unconstrained": 80,
+            "classes": {
+              "feedthrough": 32,
+              "output": 32,
+              "clock": 16,
+              "input": 16,
+              "same_clock": 16
+            }
+          },
+          "statuses": {
+            "unconstrained": 80,
+            "clock_route": 16,
+            "estimated": 16
+          },
+          "missing_arcs_by_type": {
+            "clock.comb": 1
+          },
+          "worst_complete_same_clock_ps": 6937
+        },
+        {
+          "case": "hx8k/workload",
+          "seed": 41,
+          "period_ps": 10000,
+          "coverage": {
+            "routes": 228,
+            "missing_routes": 0,
+            "arcs": 246,
+            "missing_arcs": 1,
+            "paths": 112,
+            "missing_paths": 16,
+            "negative_slack": 0,
+            "unconstrained": 80,
+            "classes": {
+              "feedthrough": 32,
+              "output": 32,
+              "clock": 16,
+              "input": 16,
+              "same_clock": 16
+            }
+          },
+          "statuses": {
+            "unconstrained": 80,
+            "clock_route": 16,
+            "estimated": 16
+          },
+          "missing_arcs_by_type": {
+            "clock.comb": 1
+          },
+          "worst_complete_same_clock_ps": 6509
+        }
+      ]
+    },
+    "up5k-sg48": {
+      "source": "IceStorm 20250207 timings_up5k.txt max, edge-specific, ps",
+      "cases": [
+        {
+          "case": "up5k/counter",
+          "seed": 1,
+          "period_ps": 50000,
+          "coverage": {
+            "routes": 22,
+            "missing_routes": 0,
+            "arcs": 25,
+            "missing_arcs": 1,
+            "paths": 15,
+            "missing_paths": 3,
+            "negative_slack": 0,
+            "unconstrained": 9,
+            "classes": {
+              "output": 3,
+              "clock": 3,
+              "input": 6,
+              "same_clock": 3
+            }
+          },
+          "statuses": {
+            "unconstrained": 9,
+            "clock_route": 3,
+            "estimated": 3
+          },
+          "missing_arcs_by_type": {
+            "clock.comb": 1
+          },
+          "worst_complete_same_clock_ps": 13054
+        },
+        {
+          "case": "up5k/counter",
+          "seed": 7,
+          "period_ps": 50000,
+          "coverage": {
+            "routes": 22,
+            "missing_routes": 0,
+            "arcs": 25,
+            "missing_arcs": 1,
+            "paths": 15,
+            "missing_paths": 3,
+            "negative_slack": 0,
+            "unconstrained": 9,
+            "classes": {
+              "output": 3,
+              "clock": 3,
+              "input": 6,
+              "same_clock": 3
+            }
+          },
+          "statuses": {
+            "unconstrained": 9,
+            "clock_route": 3,
+            "estimated": 3
+          },
+          "missing_arcs_by_type": {
+            "clock.comb": 1
+          },
+          "worst_complete_same_clock_ps": 14325
+        },
+        {
+          "case": "up5k/counter",
+          "seed": 41,
+          "period_ps": 50000,
+          "coverage": {
+            "routes": 22,
+            "missing_routes": 0,
+            "arcs": 25,
+            "missing_arcs": 1,
+            "paths": 15,
+            "missing_paths": 3,
+            "negative_slack": 0,
+            "unconstrained": 9,
+            "classes": {
+              "output": 3,
+              "clock": 3,
+              "input": 6,
+              "same_clock": 3
+            }
+          },
+          "statuses": {
+            "unconstrained": 9,
+            "clock_route": 3,
+            "estimated": 3
+          },
+          "missing_arcs_by_type": {
+            "clock.comb": 1
+          },
+          "worst_complete_same_clock_ps": 13159
+        },
+        {
+          "case": "up5k/workload",
+          "seed": 1,
+          "period_ps": 50000,
+          "coverage": {
+            "routes": 321,
+            "missing_routes": 0,
+            "arcs": 537,
+            "missing_arcs": 43,
+            "paths": 217,
+            "missing_paths": 97,
+            "negative_slack": 0,
+            "unconstrained": 68,
+            "classes": {
+              "clock": 56,
+              "input": 51,
+              "same_clock": 76,
+              "constant": 16,
+              "output": 17,
+              "cross_clock": 1
+            }
+          },
+          "statuses": {
+            "clock_route": 56,
+            "unconstrained": 68,
+            "estimated": 51,
+            "missing_delay": 25,
+            "constant": 16,
+            "cross_clock": 1
+          },
+          "missing_arcs_by_type": {
+            "clock.comb": 2,
+            "ram_fall_256x16.setup": 41
+          },
+          "worst_complete_same_clock_ps": 26901
+        },
+        {
+          "case": "up5k/workload",
+          "seed": 7,
+          "period_ps": 50000,
+          "coverage": {
+            "routes": 321,
+            "missing_routes": 0,
+            "arcs": 537,
+            "missing_arcs": 43,
+            "paths": 217,
+            "missing_paths": 97,
+            "negative_slack": 0,
+            "unconstrained": 68,
+            "classes": {
+              "clock": 56,
+              "input": 51,
+              "same_clock": 76,
+              "constant": 16,
+              "output": 17,
+              "cross_clock": 1
+            }
+          },
+          "statuses": {
+            "clock_route": 56,
+            "unconstrained": 68,
+            "estimated": 51,
+            "missing_delay": 25,
+            "constant": 16,
+            "cross_clock": 1
+          },
+          "missing_arcs_by_type": {
+            "clock.comb": 2,
+            "ram_fall_256x16.setup": 41
+          },
+          "worst_complete_same_clock_ps": 27282
+        },
+        {
+          "case": "up5k/workload",
+          "seed": 41,
+          "period_ps": 50000,
+          "coverage": {
+            "routes": 321,
+            "missing_routes": 0,
+            "arcs": 537,
+            "missing_arcs": 43,
+            "paths": 217,
+            "missing_paths": 97,
+            "negative_slack": 0,
+            "unconstrained": 68,
+            "classes": {
+              "clock": 56,
+              "input": 51,
+              "same_clock": 76,
+              "constant": 16,
+              "output": 17,
+              "cross_clock": 1
+            }
+          },
+          "statuses": {
+            "clock_route": 56,
+            "unconstrained": 68,
+            "estimated": 51,
+            "missing_delay": 25,
+            "constant": 16,
+            "cross_clock": 1
+          },
+          "missing_arcs_by_type": {
+            "clock.comb": 2,
+            "ram_fall_256x16.setup": 41
+          },
+          "worst_complete_same_clock_ps": 27872
+        }
+      ]
+    }
+  }
+}
