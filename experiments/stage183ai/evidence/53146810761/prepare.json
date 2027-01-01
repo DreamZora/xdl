@@ -1,0 +1,12 @@
+{
+  "id": 53146810761,
+  "workflow_id": 475303736,
+  "event": "workflow_dispatch",
+  "path": ".github/workflows/ci.yml",
+  "head_branch": "dev/stage183-frozen",
+  "head_sha": "6a377abd04dac4ad99e9978bf84d0d518d2deef924a1a67ec3945939b0023490",
+  "conclusion": "success",
+  "created_at": "2027-01-01T13:43:49Z",
+  "run_started_at": "2027-01-01T13:43:49Z",
+  "updated_at": "2027-01-01T13:48:03Z"
+}

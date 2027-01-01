@@ -1,0 +1,18 @@
+module top(in clk: clock, in rst: bit, in close: bit, in refill: uint[7],
+           in request: bit, in amount: uint[7],
+           out quote: uint[7], out balance: uint[7], out paid: bit) {
+    sync rising(clk) reset high(rst) {
+        reg funds: uint[7] = 0
+        reg granted: bit = 0
+        inst bucket = credit_cap(funds = funds, refill = refill)
+        // BEGIN update
+        let approve = request & !(bucket.total < amount)
+        let remaining = approve ? (bucket.total -% amount) : bucket.total
+        next funds = close ? 0 : remaining
+        next granted = !close & approve
+        // END update
+        drive quote = bucket.total
+        drive balance = funds
+        drive paid = granted
+    }
+}

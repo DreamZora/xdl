@@ -1,0 +1,15 @@
+module open_marker(
+    in clk: clock, in rst: bit, in clear: bit, in take: bit, in code: uint[3],
+    out found: bit
+) {
+    sync rising(clk) reset high(rst) {
+        // BEGIN open_detect
+        reg open_len: uint[2] = 0
+        let ends_two = (open_len == 1) | (open_len == 3)
+        next open_len = clear ? 0 : !take ? open_len :
+            (code == 2) ? ((open_len == 2) ? 3 : 1) :
+            ((code == 5) & ends_two) ? 2 : 0
+        drive found = open_len == 3
+        // END open_detect
+    }
+}

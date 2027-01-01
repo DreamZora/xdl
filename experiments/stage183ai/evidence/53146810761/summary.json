@@ -1,0 +1,5926 @@
+{
+  "revision": "6a377abd04dac4ad99e9978bf84d0d518d2deef924a1a67ec3945939b0023490",
+  "prepare": 53146810761,
+  "budget_ns": 900000000000,
+  "runs": [
+    53147528366,
+    53147543330,
+    53147567853,
+    53147584213,
+    53147596193,
+    53147620250,
+    53147643291,
+    53147670575,
+    53147681158,
+    53147691247,
+    53147707046,
+    53147733101,
+    53147750942,
+    53147769563,
+    53147798898,
+    53147814061,
+    53147832554,
+    53147858658,
+    53147902634,
+    53147913446,
+    53147928552,
+    53147947980,
+    53147965267,
+    53147973603,
+    53147988848,
+    53148016848,
+    53148030140,
+    53148068320,
+    53148080439,
+    53148094233,
+    53148116160,
+    53148144846,
+    53148161536,
+    53148181898,
+    53148217901,
+    53148256825,
+    53148257109,
+    53148267239,
+    53148311103,
+    53148320719,
+    53148368890,
+    53148384158,
+    53148416966,
+    53148428176,
+    53148445758,
+    53148479246,
+    53148489667,
+    53148498948
+  ],
+  "by_arm": {
+    "lean": {
+      "sessions": 36,
+      "opened": 36,
+      "attempts": 36,
+      "corrections": 0,
+      "first_elaboration": 36,
+      "first_compile": 36,
+      "first_public": 36,
+      "first_verified": 36,
+      "public": 36,
+      "completed": 36,
+      "false_accept": 0,
+      "public_fail_hidden_pass": 0,
+      "scope_errors": 0,
+      "invalid_drafts": 0,
+      "tool_failures": 0,
+      "unsubmitted": 0,
+      "late": 0,
+      "within_seconds": {
+        "5": 0,
+        "10": 0,
+        "15": 0,
+        "900": 36
+      }
+    },
+    "context": {
+      "sessions": 36,
+      "opened": 36,
+      "attempts": 36,
+      "corrections": 0,
+      "first_elaboration": 35,
+      "first_compile": 35,
+      "first_public": 35,
+      "first_verified": 35,
+      "public": 35,
+      "completed": 35,
+      "false_accept": 0,
+      "public_fail_hidden_pass": 0,
+      "scope_errors": 0,
+      "invalid_drafts": 0,
+      "tool_failures": 1,
+      "unsubmitted": 0,
+      "late": 0,
+      "within_seconds": {
+        "5": 0,
+        "10": 0,
+        "15": 0,
+        "900": 35
+      }
+    }
+  },
+  "pairs": {
+    "n": 35,
+    "context_faster": 20,
+    "elapsed_ns": {
+      "lean": {
+        "p50": 56369486370,
+        "p95": 86163118662
+      },
+      "context": {
+        "p50": 54046145220,
+        "p95": 96247047385
+      },
+      "context_minus_lean": {
+        "p50": -3045175694,
+        "p95": 37426571998
+      }
+    },
+    "first_saved_ns": {
+      "lean": {
+        "p50": 8718475902,
+        "p95": 18371203520
+      },
+      "context": {
+        "p50": 8970149441,
+        "p95": 18065753694
+      },
+      "context_minus_lean": {
+        "p50": -231427622,
+        "p95": 2954202685
+      }
+    },
+    "saved_ns": {
+      "lean": {
+        "p50": 8718475902,
+        "p95": 18371203520
+      },
+      "context": {
+        "p50": 8970149441,
+        "p95": 18065753694
+      },
+      "context_minus_lean": {
+        "p50": -231427622,
+        "p95": 2954202685
+      }
+    },
+    "batch_wait_ns": {
+      "lean": {
+        "p50": 5000581124,
+        "p95": 26586020739
+      },
+      "context": {
+        "p50": 7442438224,
+        "p95": 28684763254
+      },
+      "context_minus_lean": {
+        "p50": 43841502,
+        "p95": 10625827695
+      }
+    },
+    "remote_wait_ns": {
+      "lean": {
+        "p50": 35973018248,
+        "p95": 64250515679
+      },
+      "context": {
+        "p50": 35636889565,
+        "p95": 65686307733
+      },
+      "context_minus_lean": {
+        "p50": -100438,
+        "p95": 32406353958
+      }
+    },
+    "queue_ns": {
+      "lean": {
+        "p50": 180432,
+        "p95": 352893
+      },
+      "context": {
+        "p50": 197357,
+        "p95": 262085
+      },
+      "context_minus_lean": {
+        "p50": 16361,
+        "p95": 86165
+      }
+    },
+    "public_ns": {
+      "lean": {
+        "p50": 575372847,
+        "p95": 748869378
+      },
+      "context": {
+        "p50": 570208738,
+        "p95": 767351623
+      },
+      "context_minus_lean": {
+        "p50": 11785898,
+        "p95": 206724040
+      }
+    },
+    "oracle_ns": {
+      "lean": {
+        "p50": 251899474,
+        "p95": 438589190
+      },
+      "context": {
+        "p50": 260390312,
+        "p95": 398156107
+      },
+      "context_minus_lean": {
+        "p50": -1437718,
+        "p95": 96873681
+      }
+    },
+    "tool_ns": {
+      "lean": {
+        "p50": 495729991,
+        "p95": 652386455
+      },
+      "context": {
+        "p50": 490623720,
+        "p95": 677411831
+      },
+      "context_minus_lean": {
+        "p50": 8405254,
+        "p95": 181281901
+      }
+    },
+    "hidden_tool_ns": {
+      "lean": {
+        "p50": 236231996,
+        "p95": 342385260
+      },
+      "context": {
+        "p50": 243165402,
+        "p95": 317261898
+      },
+      "context_minus_lean": {
+        "p50": -963695,
+        "p95": 92649999
+      }
+    },
+    "tool_bytes": {
+      "lean": {
+        "p50": 67492,
+        "p95": 137306
+      },
+      "context": {
+        "p50": 65891,
+        "p95": 137306
+      },
+      "context_minus_lean": {
+        "p50": 0,
+        "p95": 6372
+      }
+    },
+    "hidden_tool_bytes": {
+      "lean": {
+        "p50": 83177,
+        "p95": 272906
+      },
+      "context": {
+        "p50": 77127,
+        "p95": 272906
+      },
+      "context_minus_lean": {
+        "p50": 0,
+        "p95": 6424
+      }
+    },
+    "initial_bytes": {
+      "lean": {
+        "p50": 4878,
+        "p95": 6868
+      },
+      "context": {
+        "p50": 5902,
+        "p95": 7888
+      },
+      "context_minus_lean": {
+        "p50": 1023,
+        "p95": 1485
+      }
+    },
+    "more": {
+      "lean": {
+        "p50": 0,
+        "p95": 1
+      },
+      "context": {
+        "p50": 0,
+        "p95": 1
+      },
+      "context_minus_lean": {
+        "p50": 0,
+        "p95": 0
+      }
+    },
+    "extra_bytes": {
+      "lean": {
+        "p50": 0,
+        "p95": 4580
+      },
+      "context": {
+        "p50": 0,
+        "p95": 4580
+      },
+      "context_minus_lean": {
+        "p50": 0,
+        "p95": 0
+      }
+    },
+    "repeated_bytes": {
+      "lean": {
+        "p50": 0,
+        "p95": 0
+      },
+      "context": {
+        "p50": 0,
+        "p95": 0
+      },
+      "context_minus_lean": {
+        "p50": 0,
+        "p95": 0
+      }
+    },
+    "visible_bytes": {
+      "lean": {
+        "p50": 5615,
+        "p95": 10109
+      },
+      "context": {
+        "p50": 7100,
+        "p95": 11169
+      },
+      "context_minus_lean": {
+        "p50": 1023,
+        "p95": 1485
+      }
+    },
+    "files": {
+      "lean": {
+        "p50": 2,
+        "p95": 3
+      },
+      "context": {
+        "p50": 2,
+        "p95": 3
+      },
+      "context_minus_lean": {
+        "p50": 0,
+        "p95": 0
+      }
+    },
+    "sites": {
+      "lean": {
+        "p50": 2,
+        "p95": 3
+      },
+      "context": {
+        "p50": 2,
+        "p95": 3
+      },
+      "context_minus_lean": {
+        "p50": 0,
+        "p95": 0
+      }
+    },
+    "hunks": {
+      "lean": {
+        "p50": 3,
+        "p95": 3
+      },
+      "context": {
+        "p50": 3,
+        "p95": 3
+      },
+      "context_minus_lean": {
+        "p50": 0,
+        "p95": 0
+      }
+    },
+    "elapsed_reduction": {
+      "p50": 0.0555583892510394,
+      "p95": 0.4706439877991343
+    },
+    "task_bootstrap": {
+      "tasks": 12,
+      "matched_tasks": 12,
+      "draws": 10000,
+      "nonempty": 10000,
+      "seed": 183,
+      "median_reduction_ci95": [
+        -0.020290238965751772,
+        0.11834166901215704
+      ]
+    }
+  },
+  "by_kind": {
+    "add": {
+      "by_arm": {
+        "lean": {
+          "sessions": 9,
+          "opened": 9,
+          "attempts": 9,
+          "corrections": 0,
+          "first_elaboration": 9,
+          "first_compile": 9,
+          "first_public": 9,
+          "first_verified": 9,
+          "public": 9,
+          "completed": 9,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 9
+          }
+        },
+        "context": {
+          "sessions": 9,
+          "opened": 9,
+          "attempts": 9,
+          "corrections": 0,
+          "first_elaboration": 8,
+          "first_compile": 8,
+          "first_public": 8,
+          "first_verified": 8,
+          "public": 8,
+          "completed": 8,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 1,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 8
+          }
+        }
+      },
+      "pairs": {
+        "n": 8,
+        "context_faster": 6,
+        "elapsed_ns": {
+          "lean": {
+            "p50": 55966017332.0,
+            "p95": 86163118662
+          },
+          "context": {
+            "p50": 51645405685.5,
+            "p95": 73546938277
+          },
+          "context_minus_lean": {
+            "p50": -5720249411.5,
+            "p95": 5708296340
+          }
+        },
+        "first_saved_ns": {
+          "lean": {
+            "p50": 8544617966.5,
+            "p95": 10277398907
+          },
+          "context": {
+            "p50": 8926330066.5,
+            "p95": 9708047773
+          },
+          "context_minus_lean": {
+            "p50": -573241039.5,
+            "p95": 1931818844
+          }
+        },
+        "saved_ns": {
+          "lean": {
+            "p50": 8544617966.5,
+            "p95": 10277398907
+          },
+          "context": {
+            "p50": 8926330066.5,
+            "p95": 9708047773
+          },
+          "context_minus_lean": {
+            "p50": -573241039.5,
+            "p95": 1931818844
+          }
+        },
+        "batch_wait_ns": {
+          "lean": {
+            "p50": 5000531766.0,
+            "p95": 27932623794
+          },
+          "context": {
+            "p50": 11393061725.0,
+            "p95": 28684763254
+          },
+          "context_minus_lean": {
+            "p50": 1350369128.0,
+            "p95": 7445602833
+          }
+        },
+        "remote_wait_ns": {
+          "lean": {
+            "p50": 37516604449.0,
+            "p95": 63745825620
+          },
+          "context": {
+            "p50": 31196729599.0,
+            "p95": 36572806496
+          },
+          "context_minus_lean": {
+            "p50": -7868285636.0,
+            "p95": 6623412903
+          }
+        },
+        "queue_ns": {
+          "lean": {
+            "p50": 197343.0,
+            "p95": 352893
+          },
+          "context": {
+            "p50": 187957.5,
+            "p95": 217352
+          },
+          "context_minus_lean": {
+            "p50": -1193.0,
+            "p95": 78485
+          }
+        },
+        "public_ns": {
+          "lean": {
+            "p50": 597440369.5,
+            "p95": 669040000
+          },
+          "context": {
+            "p50": 585257869.5,
+            "p95": 799497825
+          },
+          "context_minus_lean": {
+            "p50": 60963197.0,
+            "p95": 189834725
+          }
+        },
+        "oracle_ns": {
+          "lean": {
+            "p50": 242841969.5,
+            "p95": 326222181
+          },
+          "context": {
+            "p50": 271207577.0,
+            "p95": 306438253
+          },
+          "context_minus_lean": {
+            "p50": 19061058.5,
+            "p95": 83684813
+          }
+        },
+        "tool_ns": {
+          "lean": {
+            "p50": 517700301.5,
+            "p95": 575467287
+          },
+          "context": {
+            "p50": 503276459.0,
+            "p95": 698477083
+          },
+          "context_minus_lean": {
+            "p50": 54843134.0,
+            "p95": 175232132
+          }
+        },
+        "hidden_tool_ns": {
+          "lean": {
+            "p50": 232794845.0,
+            "p95": 314535744
+          },
+          "context": {
+            "p50": 259830681.5,
+            "p95": 296184190
+          },
+          "context_minus_lean": {
+            "p50": 27030085.0,
+            "p95": 82524076
+          }
+        },
+        "tool_bytes": {
+          "lean": {
+            "p50": 67519.0,
+            "p95": 70825
+          },
+          "context": {
+            "p50": 66683.0,
+            "p95": 69828
+          },
+          "context_minus_lean": {
+            "p50": -836.0,
+            "p95": 126
+          }
+        },
+        "hidden_tool_bytes": {
+          "lean": {
+            "p50": 74582.0,
+            "p95": 89308
+          },
+          "context": {
+            "p50": 74404.0,
+            "p95": 88434
+          },
+          "context_minus_lean": {
+            "p50": -444.0,
+            "p95": 8
+          }
+        },
+        "initial_bytes": {
+          "lean": {
+            "p50": 5493.0,
+            "p95": 5501
+          },
+          "context": {
+            "p50": 6515.0,
+            "p95": 6561
+          },
+          "context_minus_lean": {
+            "p50": 1027.0,
+            "p95": 1060
+          }
+        },
+        "more": {
+          "lean": {
+            "p50": 0.0,
+            "p95": 1
+          },
+          "context": {
+            "p50": 0.0,
+            "p95": 1
+          },
+          "context_minus_lean": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "lean": {
+            "p50": 0.0,
+            "p95": 4580
+          },
+          "context": {
+            "p50": 0.0,
+            "p95": 4580
+          },
+          "context_minus_lean": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "lean": {
+            "p50": 0.0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0.0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "lean": {
+            "p50": 5521.0,
+            "p95": 10109
+          },
+          "context": {
+            "p50": 6543.0,
+            "p95": 11169
+          },
+          "context_minus_lean": {
+            "p50": 1027.0,
+            "p95": 1060
+          }
+        },
+        "files": {
+          "lean": {
+            "p50": 2.0,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2.0,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "sites": {
+          "lean": {
+            "p50": 2.0,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2.0,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "lean": {
+            "p50": 3.0,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3.0,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.10197149758001162,
+          "p95": 0.2973617424586066
+        },
+        "task_bootstrap": {
+          "tasks": 3,
+          "matched_tasks": 3,
+          "draws": 10000,
+          "nonempty": 10000,
+          "seed": 183,
+          "median_reduction_ci95": [
+            0.04399849151008317,
+            0.10631566763672873
+          ]
+        }
+      }
+    },
+    "fix": {
+      "by_arm": {
+        "lean": {
+          "sessions": 9,
+          "opened": 9,
+          "attempts": 9,
+          "corrections": 0,
+          "first_elaboration": 9,
+          "first_compile": 9,
+          "first_public": 9,
+          "first_verified": 9,
+          "public": 9,
+          "completed": 9,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 9
+          }
+        },
+        "context": {
+          "sessions": 9,
+          "opened": 9,
+          "attempts": 9,
+          "corrections": 0,
+          "first_elaboration": 9,
+          "first_compile": 9,
+          "first_public": 9,
+          "first_verified": 9,
+          "public": 9,
+          "completed": 9,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 9
+          }
+        }
+      },
+      "pairs": {
+        "n": 9,
+        "context_faster": 5,
+        "elapsed_ns": {
+          "lean": {
+            "p50": 49776962029,
+            "p95": 80114076834
+          },
+          "context": {
+            "p50": 50640271442,
+            "p95": 59156893586
+          },
+          "context_minus_lean": {
+            "p50": -3045175694,
+            "p95": 20172317849
+          }
+        },
+        "first_saved_ns": {
+          "lean": {
+            "p50": 3960079679,
+            "p95": 6920397742
+          },
+          "context": {
+            "p50": 4217980585,
+            "p95": 7134845546
+          },
+          "context_minus_lean": {
+            "p50": 102197905,
+            "p95": 2745532365
+          }
+        },
+        "saved_ns": {
+          "lean": {
+            "p50": 3960079679,
+            "p95": 6920397742
+          },
+          "context": {
+            "p50": 4217980585,
+            "p95": 7134845546
+          },
+          "context_minus_lean": {
+            "p50": 102197905,
+            "p95": 2745532365
+          }
+        },
+        "batch_wait_ns": {
+          "lean": {
+            "p50": 6797681939,
+            "p95": 12548877071
+          },
+          "context": {
+            "p50": 7442438224,
+            "p95": 11611939403
+          },
+          "context_minus_lean": {
+            "p50": -123662,
+            "p95": 6594694425
+          }
+        },
+        "remote_wait_ns": {
+          "lean": {
+            "p50": 35844572873,
+            "p95": 64250515679
+          },
+          "context": {
+            "p50": 36258740960,
+            "p95": 43621013870
+          },
+          "context_minus_lean": {
+            "p50": 41598,
+            "p95": 15014515873
+          }
+        },
+        "queue_ns": {
+          "lean": {
+            "p50": 180432,
+            "p95": 358582
+          },
+          "context": {
+            "p50": 161604,
+            "p95": 262085
+          },
+          "context_minus_lean": {
+            "p50": -18828,
+            "p95": 31835
+          }
+        },
+        "public_ns": {
+          "lean": {
+            "p50": 506256788,
+            "p95": 747124463
+          },
+          "context": {
+            "p50": 570208738,
+            "p95": 656385972
+          },
+          "context_minus_lean": {
+            "p50": 14390759,
+            "p95": 206724040
+          }
+        },
+        "oracle_ns": {
+          "lean": {
+            "p50": 313216735,
+            "p95": 505839798
+          },
+          "context": {
+            "p50": 273812064,
+            "p95": 477099829
+          },
+          "context_minus_lean": {
+            "p50": -1437718,
+            "p95": 163883094
+          }
+        },
+        "tool_ns": {
+          "lean": {
+            "p50": 425036871,
+            "p95": 652386455
+          },
+          "context": {
+            "p50": 490623720,
+            "p95": 565648986
+          },
+          "context_minus_lean": {
+            "p50": 18634027,
+            "p95": 181281901
+          }
+        },
+        "hidden_tool_ns": {
+          "lean": {
+            "p50": 270353336,
+            "p95": 367810500
+          },
+          "context": {
+            "p50": 253183804,
+            "p95": 353179595
+          },
+          "context_minus_lean": {
+            "p50": -963695,
+            "p95": 129058116
+          }
+        },
+        "tool_bytes": {
+          "lean": {
+            "p50": 38621,
+            "p95": 137306
+          },
+          "context": {
+            "p50": 38621,
+            "p95": 137306
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 1134
+          }
+        },
+        "hidden_tool_bytes": {
+          "lean": {
+            "p50": 227952,
+            "p95": 272906
+          },
+          "context": {
+            "p50": 227952,
+            "p95": 272906
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 1444
+          }
+        },
+        "initial_bytes": {
+          "lean": {
+            "p50": 5587,
+            "p95": 6868
+          },
+          "context": {
+            "p50": 7072,
+            "p95": 7888
+          },
+          "context_minus_lean": {
+            "p50": 1020,
+            "p95": 1485
+          }
+        },
+        "more": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "lean": {
+            "p50": 5615,
+            "p95": 6896
+          },
+          "context": {
+            "p50": 7100,
+            "p95": 7916
+          },
+          "context_minus_lean": {
+            "p50": 1020,
+            "p95": 1485
+          }
+        },
+        "files": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "sites": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.0555583892510394,
+          "p95": 0.4706439877991343
+        },
+        "task_bootstrap": {
+          "tasks": 3,
+          "matched_tasks": 3,
+          "draws": 10000,
+          "nonempty": 10000,
+          "seed": 183,
+          "median_reduction_ci95": [
+            -0.22462590377748826,
+            0.12215913215951957
+          ]
+        }
+      }
+    },
+    "new": {
+      "by_arm": {
+        "lean": {
+          "sessions": 9,
+          "opened": 9,
+          "attempts": 9,
+          "corrections": 0,
+          "first_elaboration": 9,
+          "first_compile": 9,
+          "first_public": 9,
+          "first_verified": 9,
+          "public": 9,
+          "completed": 9,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 9
+          }
+        },
+        "context": {
+          "sessions": 9,
+          "opened": 9,
+          "attempts": 9,
+          "corrections": 0,
+          "first_elaboration": 9,
+          "first_compile": 9,
+          "first_public": 9,
+          "first_verified": 9,
+          "public": 9,
+          "completed": 9,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 9
+          }
+        }
+      },
+      "pairs": {
+        "n": 9,
+        "context_faster": 5,
+        "elapsed_ns": {
+          "lean": {
+            "p50": 60856870309,
+            "p95": 307394493029
+          },
+          "context": {
+            "p50": 60641357607,
+            "p95": 86200067607
+          },
+          "context_minus_lean": {
+            "p50": -8660095303,
+            "p95": 26512545692
+          }
+        },
+        "first_saved_ns": {
+          "lean": {
+            "p50": 15683939854,
+            "p95": 18371203520
+          },
+          "context": {
+            "p50": 10681986855,
+            "p95": 19123471050
+          },
+          "context_minus_lean": {
+            "p50": 349693131,
+            "p95": 4719675663
+          }
+        },
+        "saved_ns": {
+          "lean": {
+            "p50": 15683939854,
+            "p95": 18371203520
+          },
+          "context": {
+            "p50": 10681986855,
+            "p95": 19123471050
+          },
+          "context_minus_lean": {
+            "p50": 349693131,
+            "p95": 4719675663
+          }
+        },
+        "batch_wait_ns": {
+          "lean": {
+            "p50": 5000558282,
+            "p95": 21568601574
+          },
+          "context": {
+            "p50": 5000627752,
+            "p95": 25021408798
+          },
+          "context_minus_lean": {
+            "p50": 10930,
+            "p95": 4223004334
+          }
+        },
+        "remote_wait_ns": {
+          "lean": {
+            "p50": 39761118166,
+            "p95": 289935867237
+          },
+          "context": {
+            "p50": 36572864244,
+            "p95": 65686307733
+          },
+          "context_minus_lean": {
+            "p50": -100438,
+            "p95": 32406353958
+          }
+        },
+        "queue_ns": {
+          "lean": {
+            "p50": 182750,
+            "p95": 235215
+          },
+          "context": {
+            "p50": 204610,
+            "p95": 312399
+          },
+          "context_minus_lean": {
+            "p50": 29700,
+            "p95": 129649
+          }
+        },
+        "public_ns": {
+          "lean": {
+            "p50": 575372847,
+            "p95": 748869378
+          },
+          "context": {
+            "p50": 559023090,
+            "p95": 746665925
+          },
+          "context_minus_lean": {
+            "p50": 430920,
+            "p95": 214773094
+          }
+        },
+        "oracle_ns": {
+          "lean": {
+            "p50": 261019927,
+            "p95": 370178284
+          },
+          "context": {
+            "p50": 247877273,
+            "p95": 342974517
+          },
+          "context_minus_lean": {
+            "p50": -9672001,
+            "p95": 61347717
+          }
+        },
+        "tool_ns": {
+          "lean": {
+            "p50": 495729991,
+            "p95": 650818142
+          },
+          "context": {
+            "p50": 487115480,
+            "p95": 646986447
+          },
+          "context_minus_lean": {
+            "p50": 295810,
+            "p95": 194823968
+          }
+        },
+        "hidden_tool_ns": {
+          "lean": {
+            "p50": 249700482,
+            "p95": 342385260
+          },
+          "context": {
+            "p50": 238284549,
+            "p95": 317261898
+          },
+          "context_minus_lean": {
+            "p50": -11339577,
+            "p95": 59746732
+          }
+        },
+        "tool_bytes": {
+          "lean": {
+            "p50": 67113,
+            "p95": 95785
+          },
+          "context": {
+            "p50": 65891,
+            "p95": 96395
+          },
+          "context_minus_lean": {
+            "p50": -1260,
+            "p95": 6372
+          }
+        },
+        "hidden_tool_bytes": {
+          "lean": {
+            "p50": 77641,
+            "p95": 132202
+          },
+          "context": {
+            "p50": 77111,
+            "p95": 133470
+          },
+          "context_minus_lean": {
+            "p50": -530,
+            "p95": 7890
+          }
+        },
+        "initial_bytes": {
+          "lean": {
+            "p50": 4878,
+            "p95": 4879
+          },
+          "context": {
+            "p50": 5902,
+            "p95": 5902
+          },
+          "context_minus_lean": {
+            "p50": 1023,
+            "p95": 1024
+          }
+        },
+        "more": {
+          "lean": {
+            "p50": 1,
+            "p95": 1
+          },
+          "context": {
+            "p50": 1,
+            "p95": 1
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 1
+          }
+        },
+        "extra_bytes": {
+          "lean": {
+            "p50": 4580,
+            "p95": 4580
+          },
+          "context": {
+            "p50": 4580,
+            "p95": 4580
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 4580
+          }
+        },
+        "repeated_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "lean": {
+            "p50": 9486,
+            "p95": 9487
+          },
+          "context": {
+            "p50": 10510,
+            "p95": 10510
+          },
+          "context_minus_lean": {
+            "p50": 1023,
+            "p95": 5601
+          }
+        },
+        "files": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "sites": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.14230267279648912,
+          "p95": 0.7860092433412779
+        },
+        "task_bootstrap": {
+          "tasks": 3,
+          "matched_tasks": 3,
+          "draws": 10000,
+          "nonempty": 10000,
+          "seed": 183,
+          "median_reduction_ci95": [
+            -0.020290238965751772,
+            0.14450103635492761
+          ]
+        }
+      }
+    },
+    "refactor": {
+      "by_arm": {
+        "lean": {
+          "sessions": 9,
+          "opened": 9,
+          "attempts": 9,
+          "corrections": 0,
+          "first_elaboration": 9,
+          "first_compile": 9,
+          "first_public": 9,
+          "first_verified": 9,
+          "public": 9,
+          "completed": 9,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 9
+          }
+        },
+        "context": {
+          "sessions": 9,
+          "opened": 9,
+          "attempts": 9,
+          "corrections": 0,
+          "first_elaboration": 9,
+          "first_compile": 9,
+          "first_public": 9,
+          "first_verified": 9,
+          "public": 9,
+          "completed": 9,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 9
+          }
+        }
+      },
+      "pairs": {
+        "n": 9,
+        "context_faster": 4,
+        "elapsed_ns": {
+          "lean": {
+            "p50": 56369486370,
+            "p95": 71997663309
+          },
+          "context": {
+            "p50": 61356219704,
+            "p95": 96684531663
+          },
+          "context_minus_lean": {
+            "p50": 984065908,
+            "p95": 47799691061
+          }
+        },
+        "first_saved_ns": {
+          "lean": {
+            "p50": 13479676088,
+            "p95": 20768066897
+          },
+          "context": {
+            "p50": 13635305492,
+            "p95": 17515780789
+          },
+          "context_minus_lean": {
+            "p50": -890173030,
+            "p95": 2116602866
+          }
+        },
+        "saved_ns": {
+          "lean": {
+            "p50": 13479676088,
+            "p95": 20768066897
+          },
+          "context": {
+            "p50": 13635305492,
+            "p95": 17515780789
+          },
+          "context_minus_lean": {
+            "p50": -890173030,
+            "p95": 2116602866
+          }
+        },
+        "batch_wait_ns": {
+          "lean": {
+            "p50": 5000581124,
+            "p95": 22981098337
+          },
+          "context": {
+            "p50": 7777130351,
+            "p95": 34578612838
+          },
+          "context_minus_lean": {
+            "p50": 3181167803,
+            "p95": 11597514501
+          }
+        },
+        "remote_wait_ns": {
+          "lean": {
+            "p50": 35506808779,
+            "p95": 62076017226
+          },
+          "context": {
+            "p50": 36091733231,
+            "p95": 66394415183
+          },
+          "context_minus_lean": {
+            "p50": 320103578,
+            "p95": 35057260500
+          }
+        },
+        "queue_ns": {
+          "lean": {
+            "p50": 166447,
+            "p95": 345713
+          },
+          "context": {
+            "p50": 197357,
+            "p95": 252612
+          },
+          "context_minus_lean": {
+            "p50": 57379,
+            "p95": 86165
+          }
+        },
+        "public_ns": {
+          "lean": {
+            "p50": 592235856,
+            "p95": 778429835
+          },
+          "context": {
+            "p50": 488004930,
+            "p95": 694791874
+          },
+          "context_minus_lean": {
+            "p50": 1269954,
+            "p95": 153732468
+          }
+        },
+        "oracle_ns": {
+          "lean": {
+            "p50": 226539319,
+            "p95": 274772285
+          },
+          "context": {
+            "p50": 212980309,
+            "p95": 280942946
+          },
+          "context_minus_lean": {
+            "p50": -10830160,
+            "p95": 77769189
+          }
+        },
+        "tool_ns": {
+          "lean": {
+            "p50": 504162174,
+            "p95": 678570924
+          },
+          "context": {
+            "p50": 419985549,
+            "p95": 609178482
+          },
+          "context_minus_lean": {
+            "p50": 5033002,
+            "p95": 139622576
+          }
+        },
+        "hidden_tool_ns": {
+          "lean": {
+            "p50": 215914320,
+            "p95": 263366460
+          },
+          "context": {
+            "p50": 202604565,
+            "p95": 269121596
+          },
+          "context_minus_lean": {
+            "p50": -13309755,
+            "p95": 79077179
+          }
+        },
+        "tool_bytes": {
+          "lean": {
+            "p50": 77822,
+            "p95": 112308
+          },
+          "context": {
+            "p50": 79876,
+            "p95": 112176
+          },
+          "context_minus_lean": {
+            "p50": 116,
+            "p95": 6389
+          }
+        },
+        "hidden_tool_bytes": {
+          "lean": {
+            "p50": 90093,
+            "p95": 114291
+          },
+          "context": {
+            "p50": 91841,
+            "p95": 114259
+          },
+          "context_minus_lean": {
+            "p50": 32,
+            "p95": 6424
+          }
+        },
+        "initial_bytes": {
+          "lean": {
+            "p50": 4612,
+            "p95": 4800
+          },
+          "context": {
+            "p50": 5633,
+            "p95": 5819
+          },
+          "context_minus_lean": {
+            "p50": 1021,
+            "p95": 1025
+          }
+        },
+        "more": {
+          "lean": {
+            "p50": 0,
+            "p95": 1
+          },
+          "context": {
+            "p50": 0,
+            "p95": 1
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 4580
+          },
+          "context": {
+            "p50": 0,
+            "p95": 4580
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "lean": {
+            "p50": 4640,
+            "p95": 9408
+          },
+          "context": {
+            "p50": 5661,
+            "p95": 10427
+          },
+          "context_minus_lean": {
+            "p50": 1021,
+            "p95": 1025
+          }
+        },
+        "files": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "sites": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": -0.019312455354648206,
+          "p95": 0.14780262463976068
+        },
+        "task_bootstrap": {
+          "tasks": 3,
+          "matched_tasks": 3,
+          "draws": 10000,
+          "nonempty": 10000,
+          "seed": 183,
+          "median_reduction_ci95": [
+            -0.45243854747655265,
+            0.0021455024927981015
+          ]
+        }
+      }
+    }
+  },
+  "by_task": {
+    "delimiters": {
+      "by_arm": {
+        "lean": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        },
+        "context": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "context_faster": 1,
+        "elapsed_ns": {
+          "lean": {
+            "p50": 50954986817,
+            "p95": 55997662965
+          },
+          "context": {
+            "p50": 51939052725,
+            "p95": 96247047385
+          },
+          "context_minus_lean": {
+            "p50": 984065908,
+            "p95": 47799691061
+          }
+        },
+        "first_saved_ns": {
+          "lean": {
+            "p50": 13479676088,
+            "p95": 14758328873
+          },
+          "context": {
+            "p50": 13635305492,
+            "p95": 16874931739
+          },
+          "context_minus_lean": {
+            "p50": 691342377,
+            "p95": 2116602866
+          }
+        },
+        "saved_ns": {
+          "lean": {
+            "p50": 13479676088,
+            "p95": 14758328873
+          },
+          "context": {
+            "p50": 13635305492,
+            "p95": 16874931739
+          },
+          "context_minus_lean": {
+            "p50": 691342377,
+            "p95": 2116602866
+          }
+        },
+        "batch_wait_ns": {
+          "lean": {
+            "p50": 5000496075,
+            "p95": 7484349783
+          },
+          "context": {
+            "p50": 7777130351,
+            "p95": 15626323770
+          },
+          "context_minus_lean": {
+            "p50": 3395721897,
+            "p95": 10625827695
+          }
+        },
+        "remote_wait_ns": {
+          "lean": {
+            "p50": 30526673919,
+            "p95": 40913235552
+          },
+          "context": {
+            "p50": 30941250363,
+            "p95": 63745791876
+          },
+          "context_minus_lean": {
+            "p50": -57037,
+            "p95": 35057260500
+          }
+        },
+        "queue_ns": {
+          "lean": {
+            "p50": 135207,
+            "p95": 184269
+          },
+          "context": {
+            "p50": 205134,
+            "p95": 224945
+          },
+          "context_minus_lean": {
+            "p50": 57379,
+            "p95": 85428
+          }
+        },
+        "public_ns": {
+          "lean": {
+            "p50": 489004450,
+            "p95": 612475745
+          },
+          "context": {
+            "p50": 613745699,
+            "p95": 620431753
+          },
+          "context_minus_lean": {
+            "p50": 53323822,
+            "p95": 131427303
+          }
+        },
+        "oracle_ns": {
+          "lean": {
+            "p50": 176619042,
+            "p95": 274772285
+          },
+          "context": {
+            "p50": 254388231,
+            "p95": 280942946
+          },
+          "context_minus_lean": {
+            "p50": 59258291,
+            "p95": 77769189
+          }
+        },
+        "tool_ns": {
+          "lean": {
+            "p50": 411109622,
+            "p95": 504528907
+          },
+          "context": {
+            "p50": 509561909,
+            "p95": 531429203
+          },
+          "context_minus_lean": {
+            "p50": 38455506,
+            "p95": 120319581
+          }
+        },
+        "hidden_tool_ns": {
+          "lean": {
+            "p50": 163664027,
+            "p95": 263366460
+          },
+          "context": {
+            "p50": 242741206,
+            "p95": 269121596
+          },
+          "context_minus_lean": {
+            "p50": 56242426,
+            "p95": 79077179
+          }
+        },
+        "tool_bytes": {
+          "lean": {
+            "p50": 77822,
+            "p95": 81024
+          },
+          "context": {
+            "p50": 79876,
+            "p95": 81788
+          },
+          "context_minus_lean": {
+            "p50": 2054,
+            "p95": 6389
+          }
+        },
+        "hidden_tool_bytes": {
+          "lean": {
+            "p50": 90093,
+            "p95": 90519
+          },
+          "context": {
+            "p50": 91841,
+            "p95": 92987
+          },
+          "context_minus_lean": {
+            "p50": 2894,
+            "p95": 6424
+          }
+        },
+        "initial_bytes": {
+          "lean": {
+            "p50": 4454,
+            "p95": 4454
+          },
+          "context": {
+            "p50": 5479,
+            "p95": 5479
+          },
+          "context_minus_lean": {
+            "p50": 1025,
+            "p95": 1025
+          }
+        },
+        "more": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "lean": {
+            "p50": 4482,
+            "p95": 4482
+          },
+          "context": {
+            "p50": 5507,
+            "p95": 5507
+          },
+          "context_minus_lean": {
+            "p50": 1025,
+            "p95": 1025
+          }
+        },
+        "files": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "sites": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": -0.019312455354648206,
+          "p95": 0.1455912208353355
+        }
+      }
+    },
+    "envelope": {
+      "by_arm": {
+        "lean": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        },
+        "context": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "context_faster": 2,
+        "elapsed_ns": {
+          "lean": {
+            "p50": 64578309560,
+            "p95": 71997663309
+          },
+          "context": {
+            "p50": 61356219704,
+            "p95": 77267552117
+          },
+          "context_minus_lean": {
+            "p50": -95497409,
+            "p95": 12689242557
+          }
+        },
+        "first_saved_ns": {
+          "lean": {
+            "p50": 7927120612,
+            "p95": 8081857601
+          },
+          "context": {
+            "p50": 6597206048,
+            "p95": 8567708172
+          },
+          "context_minus_lean": {
+            "p50": -344817752,
+            "p95": 485850571
+          }
+        },
+        "saved_ns": {
+          "lean": {
+            "p50": 7927120612,
+            "p95": 8081857601
+          },
+          "context": {
+            "p50": 6597206048,
+            "p95": 8567708172
+          },
+          "context_minus_lean": {
+            "p50": -344817752,
+            "p95": 485850571
+          }
+        },
+        "batch_wait_ns": {
+          "lean": {
+            "p50": 5901916864,
+            "p95": 22981098337
+          },
+          "context": {
+            "p50": 5000474534,
+            "p95": 34578612838
+          },
+          "context_minus_lean": {
+            "p50": 3005949063,
+            "p95": 11597514501
+          }
+        },
+        "remote_wait_ns": {
+          "lean": {
+            "p50": 34655187423,
+            "p95": 62076017226
+          },
+          "context": {
+            "p50": 36091733231,
+            "p95": 50847050673
+          },
+          "context_minus_lean": {
+            "p50": 320103578,
+            "p95": 1436545808
+          }
+        },
+        "queue_ns": {
+          "lean": {
+            "p50": 131743,
+            "p95": 345713
+          },
+          "context": {
+            "p50": 192284,
+            "p95": 197357
+          },
+          "context_minus_lean": {
+            "p50": 65614,
+            "p95": 77444
+          }
+        },
+        "public_ns": {
+          "lean": {
+            "p50": 592235856,
+            "p95": 660634438
+          },
+          "context": {
+            "p50": 488004930,
+            "p95": 637123242
+          },
+          "context_minus_lean": {
+            "p50": -160273520,
+            "p95": 44887386
+          }
+        },
+        "oracle_ns": {
+          "lean": {
+            "p50": 198174463,
+            "p95": 264559964
+          },
+          "context": {
+            "p50": 212980309,
+            "p95": 270835567
+          },
+          "context_minus_lean": {
+            "p50": -43927903,
+            "p95": 72661104
+          }
+        },
+        "tool_ns": {
+          "lean": {
+            "p50": 504162174,
+            "p95": 556463586
+          },
+          "context": {
+            "p50": 419985549,
+            "p95": 551083273
+          },
+          "context_minus_lean": {
+            "p50": -136478037,
+            "p95": 46921099
+          }
+        },
+        "hidden_tool_ns": {
+          "lean": {
+            "p50": 186052083,
+            "p95": 254562741
+          },
+          "context": {
+            "p50": 204062481,
+            "p95": 259264562
+          },
+          "context_minus_lean": {
+            "p50": -41108058,
+            "p95": 73212479
+          }
+        },
+        "tool_bytes": {
+          "lean": {
+            "p50": 59651,
+            "p95": 59767
+          },
+          "context": {
+            "p50": 59767,
+            "p95": 59767
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 116
+          }
+        },
+        "hidden_tool_bytes": {
+          "lean": {
+            "p50": 66564,
+            "p95": 66596
+          },
+          "context": {
+            "p50": 66596,
+            "p95": 66596
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 32
+          }
+        },
+        "initial_bytes": {
+          "lean": {
+            "p50": 4612,
+            "p95": 4612
+          },
+          "context": {
+            "p50": 5633,
+            "p95": 5633
+          },
+          "context_minus_lean": {
+            "p50": 1021,
+            "p95": 1021
+          }
+        },
+        "more": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "lean": {
+            "p50": 4640,
+            "p95": 4640
+          },
+          "context": {
+            "p50": 5661,
+            "p95": 5661
+          },
+          "context_minus_lean": {
+            "p50": 1021,
+            "p95": 1021
+          }
+        },
+        "files": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "sites": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.0021455024927981015,
+          "p95": 0.14780262463976068
+        }
+      }
+    },
+    "grid_scan": {
+      "by_arm": {
+        "lean": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        },
+        "context": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "context_faster": 1,
+        "elapsed_ns": {
+          "lean": {
+            "p50": 61628178926,
+            "p95": 66567037780
+          },
+          "context": {
+            "p50": 93796058368,
+            "p95": 96684531663
+          },
+          "context_minus_lean": {
+            "p50": 30117493883,
+            "p95": 37426571998
+          }
+        },
+        "first_saved_ns": {
+          "lean": {
+            "p50": 17442604101,
+            "p95": 20768066897
+          },
+          "context": {
+            "p50": 14972002936,
+            "p95": 17515780789
+          },
+          "context_minus_lean": {
+            "p50": -3199473668,
+            "p95": -890173030
+          }
+        },
+        "saved_ns": {
+          "lean": {
+            "p50": 17442604101,
+            "p95": 20768066897
+          },
+          "context": {
+            "p50": 14972002936,
+            "p95": 17515780789
+          },
+          "context_minus_lean": {
+            "p50": -3199473668,
+            "p95": -890173030
+          }
+        },
+        "batch_wait_ns": {
+          "lean": {
+            "p50": 5000581124,
+            "p95": 12865818244
+          },
+          "context": {
+            "p50": 14573598423,
+            "p95": 16046986047
+          },
+          "context_minus_lean": {
+            "p50": 3181167803,
+            "p95": 9573096798
+          }
+        },
+        "remote_wait_ns": {
+          "lean": {
+            "p50": 35859530905,
+            "p95": 36258615435
+          },
+          "context": {
+            "p50": 64250457009,
+            "p95": 66394415183
+          },
+          "context_minus_lean": {
+            "p50": 28743648230,
+            "p95": 30135799748
+          }
+        },
+        "queue_ns": {
+          "lean": {
+            "p50": 167735,
+            "p95": 224127
+          },
+          "context": {
+            "p50": 217858,
+            "p95": 252612
+          },
+          "context_minus_lean": {
+            "p50": 9033,
+            "p95": 86165
+          }
+        },
+        "public_ns": {
+          "lean": {
+            "p50": 629037991,
+            "p95": 778429835
+          },
+          "context": {
+            "p50": 476924117,
+            "p95": 694791874
+          },
+          "context_minus_lean": {
+            "p50": -152113874,
+            "p95": 153732468
+          }
+        },
+        "oracle_ns": {
+          "lean": {
+            "p50": 241637480,
+            "p95": 272231819
+          },
+          "context": {
+            "p50": 145792678,
+            "p95": 215709159
+          },
+          "context_minus_lean": {
+            "p50": -95844802,
+            "p95": -10830160
+          }
+        },
+        "tool_ns": {
+          "lean": {
+            "p50": 554989059,
+            "p95": 678570924
+          },
+          "context": {
+            "p50": 380264020,
+            "p95": 609178482
+          },
+          "context_minus_lean": {
+            "p50": -174725039,
+            "p95": 139622576
+          }
+        },
+        "hidden_tool_ns": {
+          "lean": {
+            "p50": 230364524,
+            "p95": 257753907
+          },
+          "context": {
+            "p50": 136773315,
+            "p95": 202604565
+          },
+          "context_minus_lean": {
+            "p50": -93591209,
+            "p95": -13309755
+          }
+        },
+        "tool_bytes": {
+          "lean": {
+            "p50": 111780,
+            "p95": 112308
+          },
+          "context": {
+            "p50": 111780,
+            "p95": 112176
+          },
+          "context_minus_lean": {
+            "p50": 396,
+            "p95": 3999
+          }
+        },
+        "hidden_tool_bytes": {
+          "lean": {
+            "p50": 114163,
+            "p95": 114291
+          },
+          "context": {
+            "p50": 114163,
+            "p95": 114259
+          },
+          "context_minus_lean": {
+            "p50": 96,
+            "p95": 2478
+          }
+        },
+        "initial_bytes": {
+          "lean": {
+            "p50": 4800,
+            "p95": 4800
+          },
+          "context": {
+            "p50": 5819,
+            "p95": 5819
+          },
+          "context_minus_lean": {
+            "p50": 1019,
+            "p95": 1019
+          }
+        },
+        "more": {
+          "lean": {
+            "p50": 1,
+            "p95": 1
+          },
+          "context": {
+            "p50": 1,
+            "p95": 1
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "lean": {
+            "p50": 4580,
+            "p95": 4580
+          },
+          "context": {
+            "p50": 4580,
+            "p95": 4580
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "lean": {
+            "p50": 9408,
+            "p95": 9408
+          },
+          "context": {
+            "p50": 10427,
+            "p95": 10427
+          },
+          "context_minus_lean": {
+            "p50": 1019,
+            "p95": 1019
+          }
+        },
+        "files": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "sites": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": -0.45243854747655265,
+          "p95": 0.12302868327659211
+        }
+      }
+    },
+    "lane_reservation": {
+      "by_arm": {
+        "lean": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        },
+        "context": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "context_faster": 3,
+        "elapsed_ns": {
+          "lean": {
+            "p50": 52901954371,
+            "p95": 86163118662
+          },
+          "context": {
+            "p50": 47737277945,
+            "p95": 60541503561
+          },
+          "context_minus_lean": {
+            "p50": -5164676426,
+            "p95": -1303122640
+          }
+        },
+        "first_saved_ns": {
+          "lean": {
+            "p50": 8370760031,
+            "p95": 8841263930
+          },
+          "context": {
+            "p50": 6916866765,
+            "p95": 7387506408
+          },
+          "context_minus_lean": {
+            "p50": -1863313983,
+            "p95": -231427622
+          }
+        },
+        "saved_ns": {
+          "lean": {
+            "p50": 8370760031,
+            "p95": 8841263930
+          },
+          "context": {
+            "p50": 6916866765,
+            "p95": 7387506408
+          },
+          "context_minus_lean": {
+            "p50": -1863313983,
+            "p95": -231427622
+          }
+        },
+        "batch_wait_ns": {
+          "lean": {
+            "p50": 5000499791,
+            "p95": 14798359012
+          },
+          "context": {
+            "p50": 10340053096,
+            "p95": 22098576056
+          },
+          "context_minus_lean": {
+            "p50": 5339553305,
+            "p95": 7300217044
+          }
+        },
+        "remote_wait_ns": {
+          "lean": {
+            "p50": 39060190650,
+            "p95": 63745825620
+          },
+          "context": {
+            "p50": 31055421097,
+            "p95": 33349222928
+          },
+          "context_minus_lean": {
+            "p50": -8579832566,
+            "p95": 560233102
+          }
+        },
+        "queue_ns": {
+          "lean": {
+            "p50": 161543,
+            "p95": 352893
+          },
+          "context": {
+            "p50": 197191,
+            "p95": 215716
+          },
+          "context_minus_lean": {
+            "p50": 35648,
+            "p95": 57355
+          }
+        },
+        "public_ns": {
+          "lean": {
+            "p50": 460298813,
+            "p95": 656604597
+          },
+          "context": {
+            "p50": 569918241,
+            "p95": 600021278
+          },
+          "context_minus_lean": {
+            "p50": 98264203,
+            "p95": 112418970
+          }
+        },
+        "oracle_ns": {
+          "lean": {
+            "p50": 213455701,
+            "p95": 326222181
+          },
+          "context": {
+            "p50": 252585001,
+            "p95": 289830153
+          },
+          "context_minus_lean": {
+            "p50": 28772271,
+            "p95": 63368156
+          }
+        },
+        "tool_ns": {
+          "lean": {
+            "p50": 390731319,
+            "p95": 561033215
+          },
+          "context": {
+            "p50": 481467499,
+            "p95": 512877065
+          },
+          "context_minus_lean": {
+            "p50": 88634448,
+            "p95": 90736180
+          }
+        },
+        "hidden_tool_ns": {
+          "lean": {
+            "p50": 191153462,
+            "p95": 314535744
+          },
+          "context": {
+            "p50": 243165402,
+            "p95": 276564519
+          },
+          "context_minus_lean": {
+            "p50": 41810213,
+            "p95": 60981170
+          }
+        },
+        "tool_bytes": {
+          "lean": {
+            "p50": 60435,
+            "p95": 61520
+          },
+          "context": {
+            "p50": 60379,
+            "p95": 60401
+          },
+          "context_minus_lean": {
+            "p50": -1141,
+            "p95": 22
+          }
+        },
+        "hidden_tool_bytes": {
+          "lean": {
+            "p50": 71999,
+            "p95": 72209
+          },
+          "context": {
+            "p50": 71979,
+            "p95": 71987
+          },
+          "context_minus_lean": {
+            "p50": -230,
+            "p95": 8
+          }
+        },
+        "initial_bytes": {
+          "lean": {
+            "p50": 5126,
+            "p95": 5126
+          },
+          "context": {
+            "p50": 6153,
+            "p95": 6153
+          },
+          "context_minus_lean": {
+            "p50": 1027,
+            "p95": 1027
+          }
+        },
+        "more": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "lean": {
+            "p50": 5154,
+            "p95": 5154
+          },
+          "context": {
+            "p50": 6181,
+            "p95": 6181
+          },
+          "context_minus_lean": {
+            "p50": 1027,
+            "p95": 1027
+          }
+        },
+        "files": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "sites": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.0976273275232945,
+          "p95": 0.2973617424586066
+        }
+      }
+    },
+    "meter_relay": {
+      "by_arm": {
+        "lean": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        },
+        "context": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "context_faster": 2,
+        "elapsed_ns": {
+          "lean": {
+            "p50": 49776962029,
+            "p95": 80114076834
+          },
+          "context": {
+            "p50": 43696251546,
+            "p95": 55284936745
+          },
+          "context_minus_lean": {
+            "p50": -6080710483,
+            "p95": 8982540737
+          }
+        },
+        "first_saved_ns": {
+          "lean": {
+            "p50": 3863272411,
+            "p95": 3867876923
+          },
+          "context": {
+            "p50": 3965470316,
+            "p95": 4633232927
+          },
+          "context_minus_lean": {
+            "p50": 102197905,
+            "p95": 765356004
+          }
+        },
+        "saved_ns": {
+          "lean": {
+            "p50": 3863272411,
+            "p95": 3867876923
+          },
+          "context": {
+            "p50": 3965470316,
+            "p95": 4633232927
+          },
+          "context_minus_lean": {
+            "p50": 102197905,
+            "p95": 765356004
+          }
+        },
+        "batch_wait_ns": {
+          "lean": {
+            "p50": 6797681939,
+            "p95": 12548877071
+          },
+          "context": {
+            "p50": 5168614909,
+            "p95": 7442438224
+          },
+          "context_minus_lean": {
+            "p50": 168126098,
+            "p95": 644756285
+          }
+        },
+        "remote_wait_ns": {
+          "lean": {
+            "p50": 40913200807,
+            "p95": 64250515679
+          },
+          "context": {
+            "p50": 35506861548,
+            "p95": 43209265594
+          },
+          "context_minus_lean": {
+            "p50": -6351034486,
+            "p95": 7572428448
+          }
+        },
+        "queue_ns": {
+          "lean": {
+            "p50": 172310,
+            "p95": 245899
+          },
+          "context": {
+            "p50": 125746,
+            "p95": 255588
+          },
+          "context_minus_lean": {
+            "p50": 9689,
+            "p95": 16361
+          }
+        },
+        "public_ns": {
+          "lean": {
+            "p50": 499728524,
+            "p95": 747124463
+          },
+          "context": {
+            "p50": 572347999,
+            "p95": 604434091
+          },
+          "context_minus_lean": {
+            "p50": 104705567,
+            "p95": 135470967
+          }
+        },
+        "oracle_ns": {
+          "lean": {
+            "p50": 212578788,
+            "p95": 345467526
+          },
+          "context": {
+            "p50": 268432512,
+            "p95": 273812064
+          },
+          "context_minus_lean": {
+            "p50": 47811524,
+            "p95": 96873681
+          }
+        },
+        "tool_ns": {
+          "lean": {
+            "p50": 416217168,
+            "p95": 652386455
+          },
+          "context": {
+            "p50": 497799359,
+            "p95": 523034258
+          },
+          "context_minus_lean": {
+            "p50": 106817090,
+            "p95": 144584637
+          }
+        },
+        "hidden_tool_ns": {
+          "lean": {
+            "p50": 190903289,
+            "p95": 319309421
+          },
+          "context": {
+            "p50": 244970023,
+            "p95": 253183804
+          },
+          "context_minus_lean": {
+            "p50": 43366107,
+            "p95": 92649999
+          }
+        },
+        "tool_bytes": {
+          "lean": {
+            "p50": 137306,
+            "p95": 137306
+          },
+          "context": {
+            "p50": 137306,
+            "p95": 137306
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hidden_tool_bytes": {
+          "lean": {
+            "p50": 227952,
+            "p95": 227952
+          },
+          "context": {
+            "p50": 227952,
+            "p95": 227952
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "initial_bytes": {
+          "lean": {
+            "p50": 5587,
+            "p95": 5587
+          },
+          "context": {
+            "p50": 7072,
+            "p95": 7072
+          },
+          "context_minus_lean": {
+            "p50": 1485,
+            "p95": 1485
+          }
+        },
+        "more": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "lean": {
+            "p50": 5615,
+            "p95": 5615
+          },
+          "context": {
+            "p50": 7100,
+            "p95": 7100
+          },
+          "context_minus_lean": {
+            "p50": 1485,
+            "p95": 1485
+          }
+        },
+        "files": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "sites": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.12215913215951957,
+          "p95": 0.4706439877991343
+        }
+      }
+    },
+    "optical_pedestal": {
+      "by_arm": {
+        "lean": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        },
+        "context": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "context_faster": 2,
+        "elapsed_ns": {
+          "lean": {
+            "p50": 59030080293,
+            "p95": 71306333306
+          },
+          "context": {
+            "p50": 52754257896,
+            "p95": 63140032111
+          },
+          "context_minus_lean": {
+            "p50": -6275822397,
+            "p95": 5708296340
+          }
+        },
+        "first_saved_ns": {
+          "lean": {
+            "p50": 9878299801,
+            "p95": 10277398907
+          },
+          "context": {
+            "p50": 8970149441,
+            "p95": 9708047773
+          },
+          "context_minus_lean": {
+            "p50": -915054457,
+            "p95": 989571871
+          }
+        },
+        "saved_ns": {
+          "lean": {
+            "p50": 9878299801,
+            "p95": 10277398907
+          },
+          "context": {
+            "p50": 8970149441,
+            "p95": 9708047773
+          },
+          "context_minus_lean": {
+            "p50": -915054457,
+            "p95": 989571871
+          }
+        },
+        "batch_wait_ns": {
+          "lean": {
+            "p50": 5000563741,
+            "p95": 27932623794
+          },
+          "context": {
+            "p50": 12446070354,
+            "p95": 25933489434
+          },
+          "context_minus_lean": {
+            "p50": -62106,
+            "p95": 7445602833
+          }
+        },
+        "remote_wait_ns": {
+          "lean": {
+            "p50": 34655233610,
+            "p95": 43752213865
+          },
+          "context": {
+            "p50": 31338038101,
+            "p95": 36572806496
+          },
+          "context_minus_lean": {
+            "p50": -7156738706,
+            "p95": 6623412903
+          }
+        },
+        "queue_ns": {
+          "lean": {
+            "p50": 219930,
+            "p95": 275674
+          },
+          "context": {
+            "p50": 174948,
+            "p95": 177165
+          },
+          "context_minus_lean": {
+            "p50": -46068,
+            "p95": -10291
+          }
+        },
+        "public_ns": {
+          "lean": {
+            "p50": 609663100,
+            "p95": 664589424
+          },
+          "context": {
+            "p50": 767351623,
+            "p95": 799497825
+          },
+          "context_minus_lean": {
+            "p50": 182133984,
+            "p95": 189834725
+          }
+        },
+        "oracle_ns": {
+          "lean": {
+            "p50": 240288481,
+            "p95": 245395458
+          },
+          "context": {
+            "p50": 301098659,
+            "p95": 306438253
+          },
+          "context_minus_lean": {
+            "p50": 61042795,
+            "p95": 83684813
+          }
+        },
+        "tool_ns": {
+          "lean": {
+            "p50": 523244951,
+            "p95": 575467287
+          },
+          "context": {
+            "p50": 677411831,
+            "p95": 698477083
+          },
+          "context_minus_lean": {
+            "p50": 165256179,
+            "p95": 175232132
+          }
+        },
+        "hidden_tool_ns": {
+          "lean": {
+            "p50": 229357694,
+            "p95": 236231996
+          },
+          "context": {
+            "p50": 291218065,
+            "p95": 296184190
+          },
+          "context_minus_lean": {
+            "p50": 59952194,
+            "p95": 82524076
+          }
+        },
+        "tool_bytes": {
+          "lean": {
+            "p50": 69702,
+            "p95": 70825
+          },
+          "context": {
+            "p50": 69678,
+            "p95": 69828
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 126
+          }
+        },
+        "hidden_tool_bytes": {
+          "lean": {
+            "p50": 74585,
+            "p95": 75669
+          },
+          "context": {
+            "p50": 74579,
+            "p95": 74579
+          },
+          "context_minus_lean": {
+            "p50": -356,
+            "p95": 0
+          }
+        },
+        "initial_bytes": {
+          "lean": {
+            "p50": 5501,
+            "p95": 5501
+          },
+          "context": {
+            "p50": 6561,
+            "p95": 6561
+          },
+          "context_minus_lean": {
+            "p50": 1060,
+            "p95": 1060
+          }
+        },
+        "more": {
+          "lean": {
+            "p50": 1,
+            "p95": 1
+          },
+          "context": {
+            "p50": 1,
+            "p95": 1
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "lean": {
+            "p50": 4580,
+            "p95": 4580
+          },
+          "context": {
+            "p50": 4580,
+            "p95": 4580
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "lean": {
+            "p50": 10109,
+            "p95": 10109
+          },
+          "context": {
+            "p50": 11169,
+            "p95": 11169
+          },
+          "context_minus_lean": {
+            "p50": 1060,
+            "p95": 1060
+          }
+        },
+        "files": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "sites": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.10631566763672873,
+          "p95": 0.1145242058647945
+        }
+      }
+    },
+    "pixel_line_packing": {
+      "by_arm": {
+        "lean": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        },
+        "context": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 2,
+          "first_compile": 2,
+          "first_public": 2,
+          "first_verified": 2,
+          "public": 2,
+          "completed": 2,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 1,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 2
+          }
+        }
+      },
+      "pairs": {
+        "n": 2,
+        "context_faster": 1,
+        "elapsed_ns": {
+          "lean": {
+            "p50": 60618817844.0,
+            "p95": 69619676119
+          },
+          "context": {
+            "p50": 58855446001.5,
+            "p95": 73546938277
+          },
+          "context_minus_lean": {
+            "p50": -1763371842.5,
+            "p95": 3927262158
+          }
+        },
+        "first_saved_ns": {
+          "lean": {
+            "p50": 7259527062.0,
+            "p95": 7458416992
+          },
+          "context": {
+            "p50": 9139825312.5,
+            "p95": 9390235836
+          },
+          "context_minus_lean": {
+            "p50": 1880298250.5,
+            "p95": 1931818844
+          }
+        },
+        "saved_ns": {
+          "lean": {
+            "p50": 7259527062.0,
+            "p95": 7458416992
+          },
+          "context": {
+            "p50": 9139825312.5,
+            "p95": 9390235836
+          },
+          "context_minus_lean": {
+            "p50": 1880298250.5,
+            "p95": 1931818844
+          }
+        },
+        "batch_wait_ns": {
+          "lean": {
+            "p50": 15492200368.5,
+            "p95": 26586020739
+          },
+          "context": {
+            "p50": 16842569496.5,
+            "p95": 28684763254
+          },
+          "context_minus_lean": {
+            "p50": 1350369128.0,
+            "p95": 2098742515
+          }
+        },
+        "remote_wait_ns": {
+          "lean": {
+            "p50": 37867090413.5,
+            "p95": 39761162579
+          },
+          "context": {
+            "p50": 32873051192.5,
+            "p95": 35972760234
+          },
+          "context_minus_lean": {
+            "p50": -4994039221.0,
+            "p95": -258014
+          }
+        },
+        "queue_ns": {
+          "lean": {
+            "p50": 172225.5,
+            "p95": 209447
+          },
+          "context": {
+            "p50": 215420.5,
+            "p95": 217352
+          },
+          "context_minus_lean": {
+            "p50": 43195.0,
+            "p95": 78485
+          }
+        },
+        "public_ns": {
+          "lean": {
+            "p50": 611877457.5,
+            "p95": 669040000
+          },
+          "context": {
+            "p50": 537170381.0,
+            "p95": 692702191
+          },
+          "context_minus_lean": {
+            "p50": -74707076.5,
+            "p95": 23662191
+          }
+        },
+        "oracle_ns": {
+          "lean": {
+            "p50": 271851117.0,
+            "p95": 291802760
+          },
+          "context": {
+            "p50": 214551239.5,
+            "p95": 290488482
+          },
+          "context_minus_lean": {
+            "p50": -57299877.5,
+            "p95": -1314278
+          }
+        },
+        "tool_ns": {
+          "lean": {
+            "p50": 517352560.5,
+            "p95": 564011191
+          },
+          "context": {
+            "p50": 449955218.5,
+            "p95": 585063011
+          },
+          "context_minus_lean": {
+            "p50": -67397342.0,
+            "p95": 21051820
+          }
+        },
+        "hidden_tool_ns": {
+          "lean": {
+            "p50": 259411271.5,
+            "p95": 279646988
+          },
+          "context": {
+            "p50": 203909987.0,
+            "p95": 276495961
+          },
+          "context_minus_lean": {
+            "p50": -55501284.5,
+            "p95": -3151027
+          }
+        },
+        "tool_bytes": {
+          "lean": {
+            "p50": 67519.0,
+            "p95": 67546
+          },
+          "context": {
+            "p50": 66683.0,
+            "p95": 66711
+          },
+          "context_minus_lean": {
+            "p50": -836.0,
+            "p95": -835
+          }
+        },
+        "hidden_tool_bytes": {
+          "lean": {
+            "p50": 89125.0,
+            "p95": 89308
+          },
+          "context": {
+            "p50": 88422.0,
+            "p95": 88434
+          },
+          "context_minus_lean": {
+            "p50": -703.0,
+            "p95": -532
+          }
+        },
+        "initial_bytes": {
+          "lean": {
+            "p50": 5493.0,
+            "p95": 5493
+          },
+          "context": {
+            "p50": 6515.0,
+            "p95": 6515
+          },
+          "context_minus_lean": {
+            "p50": 1022.0,
+            "p95": 1022
+          }
+        },
+        "more": {
+          "lean": {
+            "p50": 0.0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0.0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "lean": {
+            "p50": 0.0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0.0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "lean": {
+            "p50": 0.0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0.0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "lean": {
+            "p50": 5521.0,
+            "p95": 5521
+          },
+          "context": {
+            "p50": 6543.0,
+            "p95": 6543
+          },
+          "context_minus_lean": {
+            "p50": 1022.0,
+            "p95": 1022
+          }
+        },
+        "files": {
+          "lean": {
+            "p50": 2.0,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2.0,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "sites": {
+          "lean": {
+            "p50": 2.0,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2.0,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "lean": {
+            "p50": 3.0,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3.0,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.04399849151008317,
+          "p95": 0.14440721611701646
+        }
+      }
+    },
+    "quota": {
+      "by_arm": {
+        "lean": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        },
+        "context": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "context_faster": 1,
+        "elapsed_ns": {
+          "lean": {
+            "p50": 58235194858,
+            "p95": 58836859959
+          },
+          "context": {
+            "p50": 55321142416,
+            "p95": 64749785043
+          },
+          "context_minus_lean": {
+            "p50": 1100156756,
+            "p95": 5912925084
+          }
+        },
+        "first_saved_ns": {
+          "lean": {
+            "p50": 9526098322,
+            "p95": 10518175635
+          },
+          "context": {
+            "p50": 9875791453,
+            "p95": 10006194202
+          },
+          "context_minus_lean": {
+            "p50": 349693131,
+            "p95": 2460151153
+          }
+        },
+        "saved_ns": {
+          "lean": {
+            "p50": 9526098322,
+            "p95": 10518175635
+          },
+          "context": {
+            "p50": 9875791453,
+            "p95": 10006194202
+          },
+          "context_minus_lean": {
+            "p50": 349693131,
+            "p95": 2460151153
+          }
+        },
+        "batch_wait_ns": {
+          "lean": {
+            "p50": 8947978370,
+            "p95": 21568601574
+          },
+          "context": {
+            "p50": 5000627752,
+            "p95": 25021408798
+          },
+          "context_minus_lean": {
+            "p50": 69470,
+            "p95": 3452807224
+          }
+        },
+        "remote_wait_ns": {
+          "lean": {
+            "p50": 38702251743,
+            "p95": 39761118166
+          },
+          "context": {
+            "p50": 31168521504,
+            "p95": 40314320462
+          },
+          "context_minus_lean": {
+            "p50": -33293,
+            "p95": 1612068719
+          }
+        },
+        "queue_ns": {
+          "lean": {
+            "p50": 172780,
+            "p95": 186240
+          },
+          "context": {
+            "p50": 183424,
+            "p95": 215940
+          },
+          "context_minus_lean": {
+            "p50": 29700,
+            "p95": 64236
+          }
+        },
+        "public_ns": {
+          "lean": {
+            "p50": 577589736,
+            "p95": 680422460
+          },
+          "context": {
+            "p50": 559023090,
+            "p95": 577194818
+          },
+          "context_minus_lean": {
+            "p50": -87809158,
+            "p95": 8627630
+          }
+        },
+        "oracle_ns": {
+          "lean": {
+            "p50": 285571153,
+            "p95": 309922369
+          },
+          "context": {
+            "p50": 247877273,
+            "p95": 313973211
+          },
+          "context_minus_lean": {
+            "p50": -37693880,
+            "p95": 4050842
+          }
+        },
+        "tool_ns": {
+          "lean": {
+            "p50": 495729991,
+            "p95": 590517526
+          },
+          "context": {
+            "p50": 487115480,
+            "p95": 504135245
+          },
+          "context_minus_lean": {
+            "p50": -71326573,
+            "p95": 8405254
+          }
+        },
+        "hidden_tool_ns": {
+          "lean": {
+            "p50": 271574843,
+            "p95": 295198425
+          },
+          "context": {
+            "p50": 238284549,
+            "p95": 300018909
+          },
+          "context_minus_lean": {
+            "p50": -33290294,
+            "p95": 4820484
+          }
+        },
+        "tool_bytes": {
+          "lean": {
+            "p50": 66860,
+            "p95": 66977
+          },
+          "context": {
+            "p50": 64585,
+            "p95": 66315
+          },
+          "context_minus_lean": {
+            "p50": -545,
+            "p95": 100
+          }
+        },
+        "hidden_tool_bytes": {
+          "lean": {
+            "p50": 68505,
+            "p95": 68529
+          },
+          "context": {
+            "p50": 65685,
+            "p95": 67985
+          },
+          "context_minus_lean": {
+            "p50": -520,
+            "p95": 32
+          }
+        },
+        "initial_bytes": {
+          "lean": {
+            "p50": 4878,
+            "p95": 4878
+          },
+          "context": {
+            "p50": 5902,
+            "p95": 5902
+          },
+          "context_minus_lean": {
+            "p50": 1024,
+            "p95": 1024
+          }
+        },
+        "more": {
+          "lean": {
+            "p50": 1,
+            "p95": 1
+          },
+          "context": {
+            "p50": 1,
+            "p95": 1
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "lean": {
+            "p50": 4580,
+            "p95": 4580
+          },
+          "context": {
+            "p50": 4580,
+            "p95": 4580
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "lean": {
+            "p50": 9486,
+            "p95": 9486
+          },
+          "context": {
+            "p50": 10510,
+            "p95": 10510
+          },
+          "context_minus_lean": {
+            "p50": 1024,
+            "p95": 1024
+          }
+        },
+        "files": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "sites": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": -0.020290238965751772,
+          "p95": 0.2093313667572514
+        }
+      }
+    },
+    "sealed_valve": {
+      "by_arm": {
+        "lean": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        },
+        "context": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "context_faster": 1,
+        "elapsed_ns": {
+          "lean": {
+            "p50": 41351625248,
+            "p95": 79011258593
+          },
+          "context": {
+            "p50": 50640271442,
+            "p95": 52464231336
+          },
+          "context_minus_lean": {
+            "p50": 9288646194,
+            "p95": 15188703337
+          }
+        },
+        "first_saved_ns": {
+          "lean": {
+            "p50": 3960079679,
+            "p95": 4891241186
+          },
+          "context": {
+            "p50": 4219293088,
+            "p95": 4327946609
+          },
+          "context_minus_lean": {
+            "p50": 130345962,
+            "p95": 259213409
+          }
+        },
+        "saved_ns": {
+          "lean": {
+            "p50": 3960079679,
+            "p95": 4891241186
+          },
+          "context": {
+            "p50": 4219293088,
+            "p95": 4327946609
+          },
+          "context_minus_lean": {
+            "p50": 130345962,
+            "p95": 259213409
+          }
+        },
+        "batch_wait_ns": {
+          "lean": {
+            "p50": 5000759068,
+            "p95": 11305300966
+          },
+          "context": {
+            "p50": 5044316437,
+            "p95": 8642325925
+          },
+          "context_minus_lean": {
+            "p50": -123662,
+            "p95": 43841502
+          }
+        },
+        "remote_wait_ns": {
+          "lean": {
+            "p50": 31459624994,
+            "p95": 63745877948
+          },
+          "context": {
+            "p50": 41311689427,
+            "p95": 43620953967
+          },
+          "context_minus_lean": {
+            "p50": 9852064433,
+            "p95": 15014515873
+          }
+        },
+        "queue_ns": {
+          "lean": {
+            "p50": 180432,
+            "p95": 244051
+          },
+          "context": {
+            "p50": 205373,
+            "p95": 262085
+          },
+          "context_minus_lean": {
+            "p50": 18034,
+            "p95": 31835
+          }
+        },
+        "public_ns": {
+          "lean": {
+            "p50": 506256788,
+            "p95": 564987987
+          },
+          "context": {
+            "p50": 518042686,
+            "p95": 554283437
+          },
+          "context_minus_lean": {
+            "p50": 11785898,
+            "p95": 132640150
+          }
+        },
+        "oracle_ns": {
+          "lean": {
+            "p50": 438589190,
+            "p95": 505839798
+          },
+          "context": {
+            "p50": 398156107,
+            "p95": 477099829
+          },
+          "context_minus_lean": {
+            "p50": -40433083,
+            "p95": 163883094
+          }
+        },
+        "tool_ns": {
+          "lean": {
+            "p50": 425036871,
+            "p95": 471305628
+          },
+          "context": {
+            "p50": 428551823,
+            "p95": 461336856
+          },
+          "context_minus_lean": {
+            "p50": 3514952,
+            "p95": 113124255
+          }
+        },
+        "hidden_tool_ns": {
+          "lean": {
+            "p50": 319427371,
+            "p95": 367810500
+          },
+          "context": {
+            "p50": 285465160,
+            "p95": 353179595
+          },
+          "context_minus_lean": {
+            "p50": -33962211,
+            "p95": 129058116
+          }
+        },
+        "tool_bytes": {
+          "lean": {
+            "p50": 27093,
+            "p95": 27093
+          },
+          "context": {
+            "p50": 27093,
+            "p95": 27093
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hidden_tool_bytes": {
+          "lean": {
+            "p50": 272906,
+            "p95": 272906
+          },
+          "context": {
+            "p50": 272906,
+            "p95": 272906
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "initial_bytes": {
+          "lean": {
+            "p50": 4686,
+            "p95": 4686
+          },
+          "context": {
+            "p50": 5706,
+            "p95": 5706
+          },
+          "context_minus_lean": {
+            "p50": 1020,
+            "p95": 1020
+          }
+        },
+        "more": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "lean": {
+            "p50": 4714,
+            "p95": 4714
+          },
+          "context": {
+            "p50": 5734,
+            "p95": 5734
+          },
+          "context_minus_lean": {
+            "p50": 1020,
+            "p95": 1020
+          }
+        },
+        "files": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "sites": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": -0.22462590377748826,
+          "p95": 0.44597236757752146
+        }
+      }
+    },
+    "sector": {
+      "by_arm": {
+        "lean": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        },
+        "context": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "context_faster": 2,
+        "elapsed_ns": {
+          "lean": {
+            "p50": 60856870309,
+            "p95": 307394493029
+          },
+          "context": {
+            "p50": 65779580156,
+            "p95": 80476849704
+          },
+          "context_minus_lean": {
+            "p50": -8660095303,
+            "p95": 26512545692
+          }
+        },
+        "first_saved_ns": {
+          "lean": {
+            "p50": 15683939854,
+            "p95": 18371203520
+          },
+          "context": {
+            "p50": 10681986855,
+            "p95": 17177831038
+          },
+          "context_minus_lean": {
+            "p50": -5893861536,
+            "p95": 4719675663
+          }
+        },
+        "saved_ns": {
+          "lean": {
+            "p50": 15683939854,
+            "p95": 18371203520
+          },
+          "context": {
+            "p50": 10681986855,
+            "p95": 17177831038
+          },
+          "context_minus_lean": {
+            "p50": -5893861536,
+            "p95": 4719675663
+          }
+        },
+        "batch_wait_ns": {
+          "lean": {
+            "p50": 5000470417,
+            "p95": 11996326328
+          },
+          "context": {
+            "p50": 5000481347,
+            "p95": 11025392406
+          },
+          "context_minus_lean": {
+            "p50": 10930,
+            "p95": 53270
+          }
+        },
+        "remote_wait_ns": {
+          "lean": {
+            "p50": 33279953775,
+            "p95": 289935867237
+          },
+          "context": {
+            "p50": 43601267771,
+            "p95": 65686307733
+          },
+          "context_minus_lean": {
+            "p50": 55284,
+            "p95": 32406353958
+          }
+        },
+        "queue_ns": {
+          "lean": {
+            "p50": 207574,
+            "p95": 235215
+          },
+          "context": {
+            "p50": 236155,
+            "p95": 312399
+          },
+          "context_minus_lean": {
+            "p50": 28581,
+            "p95": 129649
+          }
+        },
+        "public_ns": {
+          "lean": {
+            "p50": 622626679,
+            "p95": 748869378
+          },
+          "context": {
+            "p50": 547055316,
+            "p95": 623057599
+          },
+          "context_minus_lean": {
+            "p50": -28317531,
+            "p95": 430920
+          }
+        },
+        "oracle_ns": {
+          "lean": {
+            "p50": 345204588,
+            "p95": 370178284
+          },
+          "context": {
+            "p50": 192858328,
+            "p95": 342974517
+          },
+          "context_minus_lean": {
+            "p50": -64653460,
+            "p95": -2230071
+          }
+        },
+        "tool_ns": {
+          "lean": {
+            "p50": 546014333,
+            "p95": 650818142
+          },
+          "context": {
+            "p50": 442516255,
+            "p95": 546310143
+          },
+          "context_minus_lean": {
+            "p50": -60180454,
+            "p95": 295810
+          }
+        },
+        "hidden_tool_ns": {
+          "lean": {
+            "p50": 316729844,
+            "p95": 342385260
+          },
+          "context": {
+            "p50": 177442385,
+            "p95": 317261898
+          },
+          "context_minus_lean": {
+            "p50": -58873745,
+            "p95": 532054
+          }
+        },
+        "tool_bytes": {
+          "lean": {
+            "p50": 93321,
+            "p95": 95785
+          },
+          "context": {
+            "p50": 90633,
+            "p95": 96395
+          },
+          "context_minus_lean": {
+            "p50": -2726,
+            "p95": 6372
+          }
+        },
+        "hidden_tool_bytes": {
+          "lean": {
+            "p50": 129550,
+            "p95": 132202
+          },
+          "context": {
+            "p50": 126834,
+            "p95": 133470
+          },
+          "context_minus_lean": {
+            "p50": -2732,
+            "p95": 7890
+          }
+        },
+        "initial_bytes": {
+          "lean": {
+            "p50": 4833,
+            "p95": 4833
+          },
+          "context": {
+            "p50": 5854,
+            "p95": 5854
+          },
+          "context_minus_lean": {
+            "p50": 1021,
+            "p95": 1021
+          }
+        },
+        "more": {
+          "lean": {
+            "p50": 1,
+            "p95": 1
+          },
+          "context": {
+            "p50": 0,
+            "p95": 1
+          },
+          "context_minus_lean": {
+            "p50": -1,
+            "p95": 1
+          }
+        },
+        "extra_bytes": {
+          "lean": {
+            "p50": 4580,
+            "p95": 4580
+          },
+          "context": {
+            "p50": 0,
+            "p95": 4580
+          },
+          "context_minus_lean": {
+            "p50": -4580,
+            "p95": 4580
+          }
+        },
+        "repeated_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "lean": {
+            "p50": 9441,
+            "p95": 9441
+          },
+          "context": {
+            "p50": 5882,
+            "p95": 10462
+          },
+          "context_minus_lean": {
+            "p50": -3559,
+            "p95": 5601
+          }
+        },
+        "files": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "sites": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.14230267279648912,
+          "p95": 0.7860092433412779
+        }
+      }
+    },
+    "service_cancel": {
+      "by_arm": {
+        "lean": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        },
+        "context": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "context_faster": 2,
+        "elapsed_ns": {
+          "lean": {
+            "p50": 54810366806,
+            "p95": 54858327208
+          },
+          "context": {
+            "p50": 51765191112,
+            "p95": 59156893586
+          },
+          "context_minus_lean": {
+            "p50": -3045175694,
+            "p95": 20172317849
+          }
+        },
+        "first_saved_ns": {
+          "lean": {
+            "p50": 6015626654,
+            "p95": 6920397742
+          },
+          "context": {
+            "p50": 4217980585,
+            "p95": 7134845546
+          },
+          "context_minus_lean": {
+            "p50": -2121115905,
+            "p95": 2745532365
+          }
+        },
+        "saved_ns": {
+          "lean": {
+            "p50": 6015626654,
+            "p95": 6920397742
+          },
+          "context": {
+            "p50": 4217980585,
+            "p95": 7134845546
+          },
+          "context_minus_lean": {
+            "p50": -2121115905,
+            "p95": 2745532365
+          }
+        },
+        "batch_wait_ns": {
+          "lean": {
+            "p50": 12093356593,
+            "p95": 12536040790
+          },
+          "context": {
+            "p50": 10440948997,
+            "p95": 11611939403
+          },
+          "context_minus_lean": {
+            "p50": -924101387,
+            "p95": 6594694425
+          }
+        },
+        "remote_wait_ns": {
+          "lean": {
+            "p50": 35844572873,
+            "p95": 36258699362
+          },
+          "context": {
+            "p50": 36258740960,
+            "p95": 43621013870
+          },
+          "context_minus_lean": {
+            "p50": 41598,
+            "p95": 10832091059
+          }
+        },
+        "queue_ns": {
+          "lean": {
+            "p50": 301600,
+            "p95": 358582
+          },
+          "context": {
+            "p50": 139374,
+            "p95": 242242
+          },
+          "context_minus_lean": {
+            "p50": -116340,
+            "p95": -31451
+          }
+        },
+        "public_ns": {
+          "lean": {
+            "p50": 625825450,
+            "p95": 641995213
+          },
+          "context": {
+            "p50": 655048712,
+            "p95": 656385972
+          },
+          "context_minus_lean": {
+            "p50": 14390759,
+            "p95": 206724040
+          }
+        },
+        "oracle_ns": {
+          "lean": {
+            "p50": 283203747,
+            "p95": 322305058
+          },
+          "context": {
+            "p50": 263998118,
+            "p95": 281766029
+          },
+          "context_minus_lean": {
+            "p50": -1437718,
+            "p95": 66479938
+          }
+        },
+        "tool_ns": {
+          "lean": {
+            "p50": 533727371,
+            "p95": 547014959
+          },
+          "context": {
+            "p50": 559646896,
+            "p95": 565648986
+          },
+          "context_minus_lean": {
+            "p50": 18634027,
+            "p95": 181281901
+          }
+        },
+        "hidden_tool_ns": {
+          "lean": {
+            "p50": 270353336,
+            "p95": 306826531
+          },
+          "context": {
+            "p50": 251350761,
+            "p95": 269389641
+          },
+          "context_minus_lean": {
+            "p50": -963695,
+            "p95": 63404380
+          }
+        },
+        "tool_bytes": {
+          "lean": {
+            "p50": 38621,
+            "p95": 38621
+          },
+          "context": {
+            "p50": 38621,
+            "p95": 39755
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 1134
+          }
+        },
+        "hidden_tool_bytes": {
+          "lean": {
+            "p50": 51979,
+            "p95": 51979
+          },
+          "context": {
+            "p50": 51979,
+            "p95": 53423
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 1444
+          }
+        },
+        "initial_bytes": {
+          "lean": {
+            "p50": 6868,
+            "p95": 6868
+          },
+          "context": {
+            "p50": 7888,
+            "p95": 7888
+          },
+          "context_minus_lean": {
+            "p50": 1020,
+            "p95": 1020
+          }
+        },
+        "more": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "lean": {
+            "p50": 6896,
+            "p95": 6896
+          },
+          "context": {
+            "p50": 7916,
+            "p95": 7916
+          },
+          "context_minus_lean": {
+            "p50": 1020,
+            "p95": 1020
+          }
+        },
+        "files": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "sites": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "lean": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context": {
+            "p50": 3,
+            "p95": 3
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.0555583892510394,
+          "p95": 0.16153062506630267
+        }
+      }
+    },
+    "shaft": {
+      "by_arm": {
+        "lean": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        },
+        "context": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_elaboration": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_verified": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          }
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "context_faster": 2,
+        "elapsed_ns": {
+          "lean": {
+            "p50": 70884197625,
+            "p95": 79022961026
+          },
+          "context": {
+            "p50": 60641357607,
+            "p95": 86200067607
+          },
+          "context_minus_lean": {
+            "p50": -10242840018,
+            "p95": 7177106581
+          }
+        },
+        "first_saved_ns": {
+          "lean": {
+            "p50": 16169268365,
+            "p95": 16827244459
+          },
+          "context": {
+            "p50": 18065753694,
+            "p95": 19123471050
+          },
+          "context_minus_lean": {
+            "p50": 1238509235,
+            "p95": 2954202685
+          }
+        },
+        "saved_ns": {
+          "lean": {
+            "p50": 16169268365,
+            "p95": 16827244459
+          },
+          "context": {
+            "p50": 18065753694,
+            "p95": 19123471050
+          },
+          "context_minus_lean": {
+            "p50": 1238509235,
+            "p95": 2954202685
+          }
+        },
+        "batch_wait_ns": {
+          "lean": {
+            "p50": 5000490384,
+            "p95": 11824355905
+          },
+          "context": {
+            "p50": 5000645956,
+            "p95": 9662659368
+          },
+          "context_minus_lean": {
+            "p50": -2161696537,
+            "p95": 4223004334
+          }
+        },
+        "remote_wait_ns": {
+          "lean": {
+            "p50": 45984641029,
+            "p95": 62076051039
+          },
+          "context": {
+            "p50": 36572864244,
+            "p95": 62075950601
+          },
+          "context_minus_lean": {
+            "p50": -7572344821,
+            "p95": -100438
+          }
+        },
+        "queue_ns": {
+          "lean": {
+            "p50": 162837,
+            "p95": 183438
+          },
+          "context": {
+            "p50": 204610,
+            "p95": 221476
+          },
+          "context_minus_lean": {
+            "p50": 38038,
+            "p95": 44676
+          }
+        },
+        "public_ns": {
+          "lean": {
+            "p50": 513730479,
+            "p95": 568920561
+          },
+          "context": {
+            "p50": 719622720,
+            "p95": 746665925
+          },
+          "context_minus_lean": {
+            "p50": 177745364,
+            "p95": 214773094
+          }
+        },
+        "oracle_ns": {
+          "lean": {
+            "p50": 230484234,
+            "p95": 244501949
+          },
+          "context": {
+            "p50": 274764441,
+            "p95": 305849666
+          },
+          "context_minus_lean": {
+            "p50": 44280207,
+            "p95": 61347717
+          }
+        },
+        "tool_ns": {
+          "lean": {
+            "p50": 439216296,
+            "p95": 490580402
+          },
+          "context": {
+            "p50": 629736782,
+            "p95": 646986447
+          },
+          "context_minus_lean": {
+            "p50": 156406045,
+            "p95": 194823968
+          }
+        },
+        "hidden_tool_ns": {
+          "lean": {
+            "p50": 221208351,
+            "p95": 233696370
+          },
+          "context": {
+            "p50": 264432005,
+            "p95": 293443102
+          },
+          "context_minus_lean": {
+            "p50": 43223654,
+            "p95": 59746732
+          }
+        },
+        "tool_bytes": {
+          "lean": {
+            "p50": 67113,
+            "p95": 77386
+          },
+          "context": {
+            "p50": 65853,
+            "p95": 65891
+          },
+          "context_minus_lean": {
+            "p50": -1260,
+            "p95": -404
+          }
+        },
+        "hidden_tool_bytes": {
+          "lean": {
+            "p50": 77641,
+            "p95": 83177
+          },
+          "context": {
+            "p50": 77111,
+            "p95": 77127
+          },
+          "context_minus_lean": {
+            "p50": -530,
+            "p95": 836
+          }
+        },
+        "initial_bytes": {
+          "lean": {
+            "p50": 4879,
+            "p95": 4879
+          },
+          "context": {
+            "p50": 5902,
+            "p95": 5902
+          },
+          "context_minus_lean": {
+            "p50": 1023,
+            "p95": 1023
+          }
+        },
+        "more": {
+          "lean": {
+            "p50": 1,
+            "p95": 1
+          },
+          "context": {
+            "p50": 1,
+            "p95": 1
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "lean": {
+            "p50": 4580,
+            "p95": 4580
+          },
+          "context": {
+            "p50": 4580,
+            "p95": 4580
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "lean": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context": {
+            "p50": 0,
+            "p95": 0
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "lean": {
+            "p50": 9487,
+            "p95": 9487
+          },
+          "context": {
+            "p50": 10510,
+            "p95": 10510
+          },
+          "context_minus_lean": {
+            "p50": 1023,
+            "p95": 1023
+          }
+        },
+        "files": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "sites": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "lean": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context": {
+            "p50": 2,
+            "p95": 2
+          },
+          "context_minus_lean": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.14450103635492761,
+          "p95": 0.15277826136862716
+        }
+      }
+    }
+  }
+}

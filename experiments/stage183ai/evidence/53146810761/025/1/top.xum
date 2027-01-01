@@ -1,0 +1,21 @@
+module top(
+    in clk: clock, in rst: bit, in clear: bit, in take: bit, in code: uint[3],
+    out opener: bit, out closer: bit
+) {
+    sync rising(clk) reset high(rst) {
+        // BEGIN close_storage
+        reg matched: uint[2] = 0
+        // END close_storage
+        inst prefix = open_marker(clk = clk, rst = rst, clear = clear, take = take, code = code)
+        // BEGIN close_detect
+        // Longest suffix matching a prefix of 5,5,7. Extra fives keep both.
+        let ends_five = (matched == 1) | (matched == 2)
+        let on_five: uint[2] = ends_five ? 2 : 1
+        let complete = (matched == 2) & (code == 7)
+        let progress: uint[2] = (code == 5) ? on_five : complete ? 3 : 0
+        next matched = clear ? 0 : take ? progress : matched
+        drive closer = matched == 3
+        // END close_detect
+        drive opener = prefix.found
+    }
+}

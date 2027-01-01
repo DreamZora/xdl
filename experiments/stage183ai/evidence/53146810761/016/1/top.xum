@@ -1,0 +1,22 @@
+module top(
+    in clk: clock, in rst: bit, in commit: bit, in strict: bit,
+    in x: uint[4], in y: uint[4], in ack: uint[4],
+    out grant_x: uint[4], out grant_y: uint[4], out blocked: uint[4]
+) {
+    sync rising(clk) reset high(rst) {
+        reg gx: uint[4] = 0
+        reg gy: uint[4] = 0
+        reg sticky: uint[4] = 0
+        // BEGIN policy
+        inst chooser = lane_policy(a = x, b = y, exclusive = strict)
+        let ones: uint[4] = 15
+        let pending = sticky & (ack ^ ones)
+        next sticky = pending | (commit ? chooser.clash : 0)
+        // END policy
+        next gx = commit ? chooser.ga : 0
+        next gy = commit ? chooser.gb : 0
+        drive grant_x = gx
+        drive grant_y = gy
+        drive blocked = sticky
+    }
+}

@@ -1,0 +1,16 @@
+module top(in clk: clock, in rst: bit, in offer: bit, in token: uint[7], in grant: bit,
+           out ready: bit, out code: uint[7], out busy: bit) {
+    sync rising(clk) reset high(rst) {
+        reg pending: bit = 0
+        reg saved: uint[7] = 0
+        inst view = response(valid = pending, data = saved)
+        let take = !pending | grant
+        // BEGIN update
+        next pending = take ? offer : pending
+        next saved = (take & offer) ? token : saved
+        // END update
+        drive ready = take
+        drive code = view.code
+        drive busy = pending
+    }
+}

@@ -1,0 +1,19 @@
+module top(
+    in clk: clock, in rst: bit, in home: bit, in move: bit, in reverse: bit,
+    out row_mask: uint[7], out col_mask: uint[8]
+) {
+    sync rising(clk) reset high(rst) {
+        // BEGIN row_storage
+        reg row_id: uint[3] = 0
+        // END row_storage
+        inst scan = columns(clk = clk, rst = rst, home = home, move = move, reverse = reverse)
+        // BEGIN row_update
+        let forward = (row_id == 6) ? 0 : (row_id +% 1)
+        let backward = (row_id == 0) ? 6 : (row_id -% 1)
+        next row_id = home ? 0 : scan.wrap ? (reverse ? backward : forward) : row_id
+        let first_row: uint[7] = 1
+        drive row_mask = shl(first_row, row_id)
+        // END row_update
+        drive col_mask = scan.mask
+    }
+}

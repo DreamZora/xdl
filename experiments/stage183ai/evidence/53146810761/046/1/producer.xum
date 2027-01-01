@@ -1,0 +1,6 @@
+module producer(in tag: bit, in value: uint[7], out q: Report) {
+    struct Report { tag: bit, value: uint[7] }
+    // BEGIN compose
+    drive q = Report(tag = tag, value = value)
+    // END compose
+}

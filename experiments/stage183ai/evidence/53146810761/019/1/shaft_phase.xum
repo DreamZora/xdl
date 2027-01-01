@@ -1,0 +1,5 @@
+module shaft_phase(in ab: uint[2], out code: uint[2]) {
+    // BEGIN decode
+    drive code = ab ^ shr(ab, 1)
+    // END decode
+}

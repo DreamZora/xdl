@@ -1,0 +1,6 @@
+module shaft_phase(in ab: uint[2], out code: uint[2]) {
+    // BEGIN decode
+    let msb = bit_at(ab, 1)
+    drive code = cat(msb, msb ^ bit_at(ab, 0))
+    // END decode
+}

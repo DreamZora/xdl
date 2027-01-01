@@ -1,0 +1,13 @@
+module minimum(
+    in clk: clock, in rst: bit, in flush: bit, in take: bit, in sample: uint[12],
+    out level: uint[4]
+) {
+    sync rising(clk) reset high(rst) {
+        // BEGIN lower_update
+        reg smallest: uint[4] = 15
+        let band = slice(sample, 11, 8)
+        next smallest = flush ? 15 : (take & (band < smallest)) ? band : smallest
+        drive level = smallest
+        // END lower_update
+    }
+}

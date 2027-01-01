@@ -1,0 +1,20 @@
+module top(in clk: clock, in rst: reset,
+           in put: bit @tx, in reading: uint[7] @tx, in instrument: bit @tx, in pop: bit @tx,
+           out ready: bit @tx, out valid: bit @tx, out word: uint[8] @tx,
+           out seen: bit @tx, out magnitude: uint[7] @tx) {
+    struct Report { tag: bit, value: uint[7] }
+    domain tx = rising(clk) reset sync high(rst)
+    sync tx {
+        inst make = producer(tag = instrument, value = reading)
+        inst buffer = relay(clk = clk, rst = rst, src.data = make.q,
+                            src.valid = put, dst.ready = pop)
+        let restored = buffer.dst.data
+        // BEGIN observe
+        drive seen = restored.tag
+        drive magnitude = restored.value
+        // END observe
+        drive word = pack(restored)
+        drive valid = buffer.dst.valid
+        drive ready = buffer.src.ready
+    }
+}

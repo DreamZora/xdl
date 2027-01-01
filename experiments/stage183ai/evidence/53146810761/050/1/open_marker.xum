@@ -1,0 +1,16 @@
+module open_marker(
+    in clk: clock, in rst: bit, in clear: bit, in take: bit, in code: uint[3],
+    out found: bit
+) {
+    sync rising(clk) reset high(rst) {
+        // BEGIN open_detect
+        reg history: uint[2] = 0
+        // 00: empty, 01: 2, 10: 25, 11: 252 (also ends in 2)
+        let is_two = code == 2
+        let pair_25 = bit_at(history, 0) & (code == 5)
+        let hit = (history == 2) & is_two
+        next history = clear ? 0 : take ? cat(pair_25 | hit, is_two) : history
+        drive found = history == 3
+        // END open_detect
+    }
+}

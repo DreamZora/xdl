@@ -1,0 +1,6 @@
+module response(in valid: bit, in data: uint[7], out code: uint[7]) {
+    // BEGIN output
+    let idle_code: uint[7] = 0
+    drive code = valid ? data : idle_code
+    // END output
+}

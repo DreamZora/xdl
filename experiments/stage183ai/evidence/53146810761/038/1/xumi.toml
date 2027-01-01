@@ -1,0 +1,10 @@
+version = 1
+top = "top"
+source = "top.xum"
+libs = ["permit.xum"]
+[target]
+# BEGIN board
+device = "safe.toml"
+# END board
+primitive = "seal.toml"
+toolchain = "logic.toml"

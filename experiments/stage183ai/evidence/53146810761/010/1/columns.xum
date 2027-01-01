@@ -1,0 +1,16 @@
+module columns(
+    in clk: clock, in rst: bit, in home: bit, in move: bit, in reverse: bit,
+    out mask: uint[8], out wrap: bit
+) {
+    sync rising(clk) reset high(rst) {
+        // BEGIN column_update
+        reg col: uint[3] = 0
+        let forward = col +% 1
+        let backward = col -% 1
+        next col = home ? 0 : move ? (reverse ? backward : forward) : col
+        let first_col: uint[8] = 1
+        drive mask = shl(first_col, col)
+        drive wrap = !home & move & (reverse ? (col == 0) : (col == 7))
+        // END column_update
+    }
+}
