@@ -125,3 +125,11 @@ bash experiments/through197/kits/images.sh gatemate
 
 - [普通版](evidence/53198285670/physical/models/default/report.json)与[静态 ORC 版](evidence/53198285670/physical/models/static-orc/report.json)交接后，100 MHz 输入和输出、4 GHz 振荡和 2 GHz 后分频均符合模型。拒绝 5 组坏声明或派生数据；恢复镜像 `0f` 和 12 项检查。另从原生单口存储报文恢复全部 9,216 个初值位标签，见[TD 同机字节对照](../../../docs/stage-197-init.md)。
 - [互斥访问](evidence/53198285670/physical/features/noncolliding.json)按读旧、读新分别拒绝可能碰撞的两口，恢复后均为 `a9 74 01`。38 项完整检查中，RE、WE 各有独立的建立与保持。双套件的[原件](evidence/53198285670/physical.tar.xz)、[解释器](evidence/53198285670/skill-default.log)与[静态版技能结果](evidence/53198285670/skill-static-orc.log)分开收录。
+
+## 瓦片、四路乘积与选档缓存 · 53204444063
+
+[Actions 53204444063](https://github.com/DreamZora/xumi/actions/runs/53204444063/job/164758789218) 以 [`7babd6ec`](evidence/53204444063/revision.txt) 核对 12 组特性，另有[两份解包程序的交付原件](evidence/53204444063/physical.tar.xz)。此前 [`1385929f`](https://github.com/DreamZora/xumi/actions/runs/53202117343) 的隔离回放不含四路乘积与缓存未命中时的单次生成改动。
+
+- [普通版](evidence/53204444063/physical/models/default/report.json)与[静态 ORC](evidence/53204444063/physical/models/static-orc/report.json) 的两份瓦片从 `6f 1f` 改为 `6f 7f` 再复原。缺少东侧端口定位到第 21 行；让两侧反写同址时，配置位 1 冲突。可从东侧单元查回模板第 29 行及基址 8。
+- [四路乘积](evidence/53204444063/physical/features/truncated.json)：共享符号下两份镜像为 `1f`、`0f`，分别恢复 `0x101e806`、`0xf41e11806`；只有一条支路换符号时因位 4 冲突拒绝。[选档改稿](evidence/53204444063/physical/features/edits.json)中只改行号、收紧周期被拒、再撤回，成功稿始终是 `00 4e 4d`，两次复用时序和传输帧。[选档解释](evidence/53204444063/physical/features/inspect.json)另查非法胜者和缺口。
+- 每套分别核对 [iCE40 的 30 份](evidence/53204444063/physical/ice40/paired.json)和 [GateMate 的 18 份](evidence/53204444063/physical/gatemate/paired.json)镜像，报告、布局、电路及镜像一致。未签核时序。技能[默认](evidence/53204444063/skill-default.log)与[静态](evidence/53204444063/skill-static-orc.log)均通过。同线换位在此修订之后加入。
