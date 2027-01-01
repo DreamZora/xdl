@@ -15,3 +15,23 @@
 沿用[路由计时题面](../router/timing.md)：HX8K-CT256 双路计数与 CCGM1A1-FBGA324 掩码 RAM，Linux Actions 每族一台主机。A、R 两个独立程序副本采用上述旧 `search.rs`；B 为当前程序，其他源码、锁、优化等级、数据、引脚和约束相同。每窗九轮，种子 1、7、41 各三次，程序轮转首中末。旧默认整网和单线程支路分开比较，不能把支路协商方式改变当作队列收益。
 
 主项为已建好入边索引的放置和寻路，包含重试；另列含索引时间。两窗分别按[原门槛](../../../docs/stage-186-bench.md)判定：配对节省超过 5% 和同版波动，按种子分层重采样的 95% 区间下界为正且 P95 不升。整网整程用实际隔离命令，另查 CPU 和实际生产进程峰值。支路整程仅取每窗前三轮、每种子一组作观察。逐次核对同算法、同种子交付的网表、布局、镜像、约束和时序；支路还要对照每个计数。分段探针从真实电路重跑求解，实际六份镜像交由独立读取器恢复行为。超时、首差、缺失或失败不判胜。不推断热编辑、器件时序签核、实板或厂家胜负。
+
+## 在 Actions 复跑
+
+在 Linux x86-64、Rust 1.99.0、Python 3.11+ 的运行器上先按[原生回读](../../../.github/targets/README.md#原生镜像的数据与解码判据)准备本族独立工具与器件数据，另需两个可用 CPU、GNU time、jq、bubblewrap、ldd 和完整 Git 历史。令 `FAMILY` 为 `ice40` 或 `gatemate`；`DATA_ROOT` 指向包含 `SOURCES` 和器件目录的根；构建与输出目录须是新的。
+
+```sh
+cargo test --locked --lib fabric::pnr::search
+cargo test --locked --test fabric_queue --test fabric_pnr --test fabric_router
+bash experiments/stage192/queue/build.sh "$RUNNER_TEMP/pir192-queue"
+python3 -B -m experiments.stage192.queue --build "$RUNNER_TEMP/pir192-queue" \
+  --family "$FAMILY" --data-root "$DATA_ROOT" --out "$RUNNER_TEMP/evidence/queue"
+```
+
+[构建](build.sh)只替换 A、R 的队列与距离工作区所在的 `search.rs`。B 是原样候选。新增子模块只有 B 调用。[调度器](__main__.py)复用[独立分段探针](../../../tests/fabric_router_probe.rs)与[镜像回放](../router/replay.py)。每族每种算法两窗各九轮，A、R、B 分别重跑每次分段探针，合计 108 次。整网每次另起进程走默认命令；支路每窗前三轮用 `--solver branch --threads 1`，合计 72 次隔离交付。
+
+- `environment.json` 按实际构建记录修订、工具及环境；`rows.jsonl` 保留每次探针和已有的完整命令结果。探针在计时后检查电路、布局和镜像。`full_delivery=false` 的支路样本只重跑探针，不计入 CLI。
+- `products/<算法>/<种子>/` 保留第一份通过产物；同组其余交付应字节一致。先读 `replay.log` 与 `checks.json` 核对每族 6 份实际镜像、数字行为和时序覆盖。没有完整原件不判通过。
+- `summary.json` 分 `negotiated` 与 `branch`。分别看 `indexed_route_ns`（放置与寻路）和 `pnr_ns`（还含索引），不能相加。整网的 `wall_ns`、`cpu_ns`、`peak_kib` 是直接启动程序的等待、CPU 和峰值。读数变化为候选相对两基线几何均值的配对变化，负数表示降低。
+
+实现和边界见[寻路队列](../../../docs/stage-192-queue.md)。
