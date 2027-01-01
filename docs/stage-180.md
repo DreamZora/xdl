@@ -40,7 +40,7 @@ vvp ../sim
 
 ## 复验
 
-[公开判据](../experiments/stage180/plan.md)在 `541ae02f` 预登记。[隔离复测](../experiments/stage180/README.md#复验)核对三档、两档并存、旁路故障、未触发、错误参数、错件恢复和关闭检查时的硬件。旁路故障在第 2 拍沿后就应由独立预期检出，断言须到第 4 拍沿前才有足够历史。这两项不能互相代替。
+[公开判据](../experiments/stage180/plan.md)在 `4975523e` 预登记。[隔离复测](../experiments/stage180/README.md#复验)核对三档、两档并存、旁路故障、未触发、错误参数、错件恢复和关闭检查时的硬件。旁路故障在第 2 拍沿后就应由独立预期检出，断言须到第 4 拍沿前才有足够历史。这两项不能互相代替。
 
 ```sh
 cargo test --locked --test rtl_export --test parametric_sv --test parametric_hierarchy --test parametric_checks

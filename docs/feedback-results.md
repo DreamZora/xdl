@@ -2,6 +2,13 @@
 
 F01～F65 的主复核点按[反馈分工](language-feedback.md#第-93-至-103-阶段的复核入口)查阅。以下记录实际结果，计划中的检查不计入通过项。
 
+## 第 173 至 183 阶段
+
+- **F86、F87：用工程配置核对最后一帧。** `53e29863`、`0b0f2363` 复用[同一配置](stage-173.md)，`ca89fbff` 让[回放按需编码](stage-174.md)。[R8 联验](https://github.com/DreamZora/xumi/actions/runs/53141778051)在 `0b0f2363` 的[普通版](../experiments/through183/evidence/53141778051/verified-default/r8.json)和[静态 ORC 版](../experiments/through183/evidence/53141778051/verified-static-orc/r8.json)分别执行。直接逐事件轨迹为 1,150,069 / 1,150,061 字节；工程检查都用解释器，核对 12,485 个事件和 74,910 个沿后值，回执 287 字节。故意改坏完成位之后的串口末帧，两套程序均先报 `boot.jsonl:11386`，恢复后通过。四种输出的外部核验在普通版完成。回包大小不等于耗时。
+- **F88：独立对照。** [iCE40 三种目标](stage-175.md)和 [GateMate 两个设计](stage-181.md)各跑种子 1、7、41。15 份外部参考实现均有独立回放，配置恢复与时序的实际范围见各报告。它们不计入原生镜像。
+- **F92：多段通路硬件成本。** `3b8c650a` 将端点类型保留到各段。对照[24 次 HX8K 实现](stage-179.md)和 10,968 个解码样本，窄采集版比手写多 1 个 LUT4 和 1 个逻辑单元。
+- **F95：器件数据与工程解耦。** [隔离制包](https://github.com/DreamZora/xumi/actions/runs/53143111459)只读取公开器件资料，不挂载设计。[三份 iCE40 数据](../experiments/through183/evidence/53143111459/boardless-ice40-1/devices.jsonl)和[一份 CCGM1A1 数据](../experiments/through183/evidence/53143111459/boardless-gatemate-1/devices.jsonl)已通过结构与错误输入检查。原生生产和独立镜像行为另验。
+
 ## 第 166 至 172 阶段
 
 - **F80：地址与权限。** `09285f25`、`612c7884` 让[第三个窗口](stage-166.md)和软件基址共用一张表。`e7f13fb2` 的独立模型既查越权响应，也查越权读清的实际落地。

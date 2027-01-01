@@ -1,0 +1,63 @@
+{
+  "revision": "0b0f236382943ecae510237835075ddde50eb871001bd55c313e8cdda4de296d",
+  "tools": {
+    "xumi": "xumi 0.1.0-alpha.1",
+    "compiler_sha256": "3b7e40b07fc10a5453a986a68c234127b9d2f73cbf5b4f710b374b6e0d688388",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()"
+  },
+  "raw_engine": "orc",
+  "full_bytes": 1150061,
+  "receipt_bytes": 287,
+  "receipt": {
+    "after_values": 74910,
+    "checked": 12485,
+    "config": null,
+    "engine": "interpreter",
+    "events": 12485,
+    "format": "xumi-project-summary-v1",
+    "identity": "5450e7ff8dfb6623ac122833dd8ed562c3931282e3f1f5868751f6ad438bf1b6",
+    "status": "passed",
+    "tests": 1,
+    "top": "R8Top"
+  },
+  "project_trace": "235a84f1aeda498b76220faa419aec99867f677b3a2d5d9966ac94f20a66cb13",
+  "late_error": {
+    "code": "E_MISMATCH",
+    "event": {
+      "actual": 0,
+      "expected": 1,
+      "index": 11386,
+      "inputs": {
+        "gpio_i": 0,
+        "io_clk": 1,
+        "rst_n": 1,
+        "sys_clk": 1
+      },
+      "kind": "event",
+      "phase": "after",
+      "signal": "uart_tx"
+    },
+    "instance": "R8Top",
+    "message": "event 11386 signal=uart_tx expected=1 actual=0 inputs={\"gpio_i\":0,\"io_clk\":1,\"rst_n\":1,\"sys_clk\":1} in R8Top {\"DEPTH\": 4, \"DIV\": 25}",
+    "params": {
+      "DEPTH": 4,
+      "DIV": 25
+    },
+    "primary": {
+      "column": 37,
+      "end_column": 39,
+      "file": "R8Top.xum",
+      "line": 29
+    },
+    "secondary": {
+      "column": 1,
+      "end_column": 156,
+      "file": "boot.jsonl",
+      "line": 11386
+    }
+  },
+  "recovered": true,
+  "plan_identity": "5450e7ff8dfb6623ac122833dd8ed562c3931282e3f1f5868751f6ad438bf1b6"
+}

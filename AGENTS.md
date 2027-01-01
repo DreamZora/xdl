@@ -95,6 +95,8 @@ Xumi 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 [第 173～183 阶段](docs/roadmap.md#第-173-至-183-阶段)从工程配置、流式核验与目标包三条线并行推进。**iCE40 和 GateMate 均按无板卡条件验收。** 不采购、不安排上板；实板烧写、上电启动与电气行为记为 `not_run`，不阻塞数字验收。按[分项判据](docs/roadmap.md#第-173-至-183-阶段的共同验收)分别核对模型、布线、时序和位流。[器件复验](.github/targets/README.md)用手动 CI 的 `validation=targets` 和 `target_scope` 选择，183 的保留题只在候选冻结后运行。文件解包成功不能代替解码后行为回放。
 
+手动 CI：`validation=delivery` 用两套解包程序核对 [R8 最后一帧](experiments/through183/delivery.md)；`systems` 运行[公开工程](.github/tests/systems/README.md)，`measure` 比较[基线和候选两窗](.github/tests/measure/README.md)。`183` 仅用于冻结后开放的保留题。改原生物理后端同时检查 [资源图](experiments/fabric/contract.md)、[综合](experiments/fabric/synthesis.md)、[布线](experiments/fabric/routing.md)和[编码](experiments/fabric/encoding.md)。`target_scope=data` 隔离制包；`native` 另做无工具生产和独立解码。
+
 **[Xumi 命名与迁移](docs/xumi-migration.md)。** 源码用 `.xum`，外置时序用 `.xumt`，默认清单和锁为 `xumi.toml`、`xumi.lock`。命令、Rust 包及技能名统一为 `xumi`，脚本环境变量使用 `XUMI_` 前缀。旧名只用于原始出处、实际仓库链接和冻结修订的重放，不得为改名重写历史证据。
 
 [自动化测试与发布](docs/release-checklist.md#github-actions从提交到发布)：拉取请求触发 CI，同一请求的新提交取消旧检查。普通分支推送不单独触发；保留手动运行和新版本标签发布。改发布版本时同步 `Cargo.toml` 与 `Cargo.lock`，用 `python3 -B -m experiments.alpha identity HEAD` 读取提交对应的唯一标签。手动运行 Release 只演练；推送新版本标签会在 CI、双构建与回下载核验通过后自动公开，须先获得发布授权。不得用真实标签测试流程。跨平台编译和验证使用 GitHub Actions；运行 [Release](.github/workflows/release.yml) 核对八个目标的实际归档与解包执行，不用交叉编译成功代替运行结果。
