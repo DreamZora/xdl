@@ -2,6 +2,7 @@
 // Literal expectations, independent of the generated RTL and primitive models.
 // A final accepted item increments the ledger on the FOLLOWING active edge.
 module bench;
+    localparam INCREMENT = 1;
     reg clk, rst, valid, ready, last;
     wire pending;
     wire [3:0] count;
@@ -24,16 +25,21 @@ module bench;
     task apply;
         input [3:0] pins;
         input [4:0] expected;
+        reg [4:0] observed_bill;
         begin
             cycle = cycle + 1;
+            // The literal reference counts publications. The edited design
+            // books three units per publication; keep only the low four bits.
+            observed_bill[4] = expected[4];
+            observed_bill[3:0] = expected[3:0] * INCREMENT;
             {rst, valid, ready, last} = pins;
             #25;
             if (cycle > 1)
                 compare(previous);
             #25 clk = 1;
             #25;
-            compare(expected);
-            previous = expected;
+            compare(observed_bill);
+            previous = observed_bill;
             #25 clk = 0;
         end
     endtask

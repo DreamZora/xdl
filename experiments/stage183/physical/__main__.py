@@ -1,4 +1,4 @@
-"""External boardless cross-check of the audit subdesign, not native image generation."""
+"""Audit native images and independently cross-check two external boardless flows."""
 
 import argparse
 from collections import Counter
@@ -10,11 +10,14 @@ import re
 import shutil
 import subprocess
 import tempfile
+from time import monotonic
+import traceback
 
 from experiments.evidence_output import new_report, save_report
 from experiments.stage133bind.sandbox import isolate
 from experiments.stage135packages.isolate import isolate as ice_sandbox
 from experiments.through172.physical.coverage import endpoints
+from . import native_images
 
 
 HERE = Path(__file__).resolve().parent
@@ -300,25 +303,80 @@ def check_external(compiler, part, out, helper, archive):
     return runs, rejected
 
 
-def check(compiler, part, out, jit=None):
-    compiler = compiler.resolve(strict=True)
-    out = out.absolute()
+def simulate(compiler, engine):
+    with tempfile.TemporaryDirectory() as temp:
+        source_inputs(Path(temp))
+        return check_native(compiler, Path(temp), engine)
+
+
+def reference(compiler, part, out):
     out.mkdir()
     with tempfile.TemporaryDirectory() as temp:
         work = Path(temp) / "work"
         work.mkdir()
         source_inputs(work)
-        native = [check_native(compiler, work, "interpreter")]
-        if jit is not None:
-            native.append(check_native(jit, work, "orc"))
         runs, rejected = check_external(compiler, part, work, Path(temp) / "gmrestore", out)
-    summary = dict(scope=TOP, target=part, native_samples=native, external_crosschecks=runs,
-                   execution="external_only", rejected=rejected, recovered_seed=SEEDS[-1],
-                   independent_routing=False, signoff=False,
+    return dict(execution="external_only", crosschecks=runs, rejected=rejected,
+                recovered_seed=SEEDS[-1], independent_routing=False, signoff=False)
+
+
+def check(compiler, part, out, jit=None):
+    compiler = compiler.resolve(strict=True)
+    out = out.absolute()
+    out.mkdir()
+    archive = out / "native"
+    archive.mkdir()
+    layers = {}
+    errors = []
+
+    def run(name, operation, *args, needs=()):
+        started = monotonic()
+        missing = [key for key in needs if layers[key]["status"] != "passed"]
+        if missing:
+            result = dict(status="not_run", requires=missing)
+        else:
+            try:
+                result = dict(status="passed", result=operation(*args))
+            except Exception as error:
+                # Keep the first exception for each layer. A production failure
+                # must not prevent independent external tools from running.
+                errors.append(error)
+                result = dict(status="failed", error=traceback.format_exc())
+        result["elapsed_seconds"] = monotonic() - started
+        destination = out / f"{name}.json"
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        native_images.record(destination, result)
+        layers[name] = dict(status=result["status"], elapsed_seconds=result["elapsed_seconds"])
+        print(part, name, result["status"], flush=True)
+
+    run("interpreter", simulate, compiler, "interpreter")
+    if jit is not None:
+        run("orc", simulate, jit, "orc")
+    run("native/rejections", native_images.rejects, compiler, part)
+    for seed in SEEDS:
+        made = []
+        for variant in native_images.VARIANTS:
+            row = archive / str(seed) / variant
+            prefix = f"native/{seed}/{variant}/"
+            production, replay = prefix + "production", prefix + "image_replay"
+            run(production, native_images.produce, compiler, part, row, seed)
+            made.append(production)
+            run(replay, native_images.replay, part, row, needs=[production])
+            run(prefix + "graph", native_images.graph, part, row, seed, needs=[replay])
+            if variant in native_images.FIRST:
+                run(prefix + "first_difference", native_images.replay, part, row, True, needs=[production])
+        run(f"native/{seed}/changes", native_images.compare, archive / str(seed), needs=made)
+    run("native/mixed_report", native_images.mixed_report, part, archive / str(SEEDS[-1]), SEEDS[-1],
+        needs=[f"native/{SEEDS[-1]}/original/production", f"native/{SEEDS[-1]}/triple/production"])
+    run("external", reference, compiler, part, out / "reference")
+    summary = dict(scope=TOP, target=part, layers=layers, seeds=SEEDS, signoff=False,
+                   status="failed" if errors else "passed",
                    board=dict(programming="not_run", power_on="not_run", electrical="not_run"))
     text = json.dumps(summary, indent=2) + "\n"
     save_report(new_report(out / "summary.json"), text)
     print(text, end="")
+    if errors:
+        raise ExceptionGroup("Stage 183 boardless acceptance failed", errors)
 
 
 if __name__ == "__main__":

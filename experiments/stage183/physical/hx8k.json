@@ -1,0 +1,16 @@
+{
+  "part": "hx8k",
+  "package": "ct256",
+  "pins": {
+    "clk": "J3",
+    "rst": "A1",
+    "valid": "A5",
+    "ready": "A7",
+    "last": "A10",
+    "pending": "A15",
+    "count[0]": "B1",
+    "count[1]": "B3",
+    "count[2]": "B5",
+    "count[3]": "B7"
+  }
+}
