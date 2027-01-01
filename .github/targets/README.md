@@ -13,3 +13,25 @@
 - [第 135 阶段](../../experiments/stage135/README.md)：HX1K 与 HX8K 两组、种子 1 / 7 / 41，按原始独立预期复核映射、布线和回读后 2,089 个观察点。故意换错 RAM 初始化位须在第 175 拍拒绝，恢复后通过。布线连接来自 nextpnr，未从位流独立恢复全部互连。
 - [第 154 阶段](../../experiments/stage154/README.md)：UP5K 查表乘积，同三个种子。两份数字模型分别检查 2,399 个观察点和 121 次写入，另核对 50 个 RAM 引脚、16 条 RAM 读弧与 204 条组合 DSP 弧。漏弧、错脚、错误凭据、黑盒必须被发现，恢复原件后重建。打包位流只计生成，不计独立反解。
 - 新任务按 175、179 和 181 分开核对，不得用之前两组的结果或工具自检代替。缺少某一任务的入口、工具、数据、输出或必需判据时该项失败；保留第一次错误，不修改旧证据。两种器件的实物烧写、上电启动、电气行为均为 `not_run`，不以任何数字模型代签。
+
+## 在 Actions 运行
+
+[Boardless FPGA checks](../workflows/targets.yml) 只接受手动触发和其他工作流的显式调用。选定已审阅的分支和范围：
+
+```sh
+gh workflow run targets.yml --ref "$branch" -f scope=all
+gh run download "$run_id" --pattern 'boardless-*' --dir "$(mktemp -d)"
+```
+
+| scope | 实际执行 |
+| --- | --- |
+| `tools` | 两种工具链、上述 HX / UP5K 独立回放和 GateMate 寄存器自检 |
+| `probe` | GateMate 自检及 181 的两组独立工具探针。仅用于调试适配器 |
+| `175` | iCE40 基线和 `bash experiments/stage175/check.sh "$XUMI" "$RUNNER_TEMP/evidence/stage175"` |
+| `179` | `python3 -B -m experiments.stage179.hardware "$XUMI" "$RUNNER_TEMP/evidence/stage179"`，以 HX8K 对照类型化通路 |
+| `181` | GateMate 自检和 `bash experiments/stage181/check.sh "$XUMI" "$RUNNER_TEMP/evidence/stage181"` |
+| `all` | 175、179、181 两家并行。阶段结果分开，单项失败不算全轮通过 |
+
+仅缓存由固定源修订构建的第三方程序和数据。Xumi 每次从实际 Git 修订重新构建，原始结果不复用。每个 `boardless-器件族-运行次数` 附件有 `revision`、Ubuntu 软件包版本、外部工具来源、运行依赖及本次生成的报告。失败也上传已有文件供核查；以对应步骤的退出状态为准。正式收录时按[证据归档](../../experiments/evidence_guard/README.md)写入新目录。
+
+[准备器](install.sh)只用于一次性 CI 运行器。iCE40 任务使用 `XUMI_ICE_ROOT=/usr`、显式 `XUMI_PNR`，官方工具及模型在 `/usr/bin` 和 `/usr/share/yosys/ice40`。GateMate 在 `XUMI_GM_ROOT/bin` 使用 nextpnr-himbaechel、gmpack 和 gmunpack，数据库为 `$XUMI_GM_ROOT/share/nextpnr/himbaechel/gatemate/chipdb-CCGM1A1.bin`，上游模型和许可在同前缀下的 `cpesim.v` 与 `COPYING`。不向开发机安装这些依赖。

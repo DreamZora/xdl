@@ -1,0 +1,107 @@
+name: Boardless FPGA checks
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        type: choice
+        description: Select target checks
+        options: [all, tools, probe, '175', '179', '181']
+        default: all
+  workflow_call:
+    inputs:
+      scope:
+        type: string
+        default: all
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    name: ${{ matrix.family }} / ${{ inputs.scope }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        family: ${{ fromJSON((inputs.scope == '175' || inputs.scope == '179') && '["ice40"]' || (inputs.scope == '181' || inputs.scope == 'probe') && '["gatemate"]' || '["ice40","gatemate"]') }}
+    env:
+      RUSTUP_TOOLCHAIN: '1.99.0'
+      FAMILY: ${{ matrix.family }}
+      SCOPE: ${{ inputs.scope }}
+      XUMI: ${{ github.workspace }}/target/release/xumi
+      XUMI_ICE_ROOT: /usr
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install matching hardware tools and model data
+        run: |
+          case "$SCOPE" in all|tools|probe|175|179|181) ;; *) exit 2 ;; esac
+          mkdir "$RUNNER_TEMP/evidence"
+          git rev-parse HEAD > "$RUNNER_TEMP/evidence/revision"
+          bash .github/targets/install.sh "$FAMILY"
+          echo "XUMI_PNR=$RUNNER_TEMP/eda-ice40/bin/nextpnr-ice40" >> "$GITHUB_ENV"
+          echo "XUMI_GM_ROOT=$RUNNER_TEMP/eda-gatemate" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/eda-$FAMILY/bin" >> "$GITHUB_PATH"
+      - name: Restore the selected third-party tools
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: tools
+        with:
+          path: ${{ runner.temp }}/eda-${{ matrix.family }}
+          key: resolute-${{ runner.arch }}-${{ matrix.family }}-${{ hashFiles('.github/targets/build.sh', '.github/targets/install.sh', 'extensions/ice40/product/nextpnr/**') }}
+      - name: Build the selected tools and database
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: bash .github/targets/build.sh "$FAMILY" "$RUNNER_TEMP/eda-$FAMILY"
+      - name: Verify native router and packer dependencies
+        run: |
+          prefix="$RUNNER_TEMP/eda-$FAMILY"
+          cp "$prefix/sources" "$RUNNER_TEMP/evidence/"
+          for tool in "$prefix"/bin/* /usr/bin/{yosys,yosys-abc,iverilog,vvp}; do
+            ldd "$tool" >> "$RUNNER_TEMP/evidence/libraries"
+          done
+          if grep -Ei 'libpython|not found' "$RUNNER_TEMP/evidence/libraries"; then exit 1; fi
+          "$prefix"/bin/nextpnr-* --version
+          /usr/bin/yosys -V
+          echo "Board programming, power-on and electrical tests: not_run" >> "$GITHUB_STEP_SUMMARY"
+      - name: Cache only the third-party tools
+        if: steps.tools.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/eda-${{ matrix.family }}
+          key: ${{ steps.tools.outputs.cache-primary-key }}
+      - name: Build Xumi for this revision
+        id: build
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          cargo build --release --locked --bin xumi
+      - name: Replay HX readback and UP5K DSP timing with independent checks
+        if: matrix.family == 'ice40' && inputs.scope != '179'
+        run: bash .github/targets/ice40.sh
+      - name: Exercise GateMate capture, hold, missing DB and image decoding
+        if: matrix.family == 'gatemate'
+        run: bash .github/targets/gatemate.sh
+      - name: Probe the two GateMate designs before adapter integration
+        if: "!cancelled() && inputs.scope == 'probe' && steps.build.outcome == 'success'"
+        run: bash experiments/stage181/probe.sh "$XUMI" "$RUNNER_TEMP/evidence/stage181"
+      - name: Verify stage 175 iCE40 package
+        if: "!cancelled() && matrix.family == 'ice40' && (inputs.scope == 'all' || inputs.scope == '175') && steps.build.outcome == 'success'"
+        run: bash experiments/stage175/check.sh "$XUMI" "$RUNNER_TEMP/evidence/stage175"
+      - name: Verify stage 179 typed channels on HX8K
+        if: "!cancelled() && matrix.family == 'ice40' && (inputs.scope == 'all' || inputs.scope == '179') && steps.build.outcome == 'success'"
+        run: python3 -B -m experiments.stage179.hardware "$XUMI" "$RUNNER_TEMP/evidence/stage179"
+      - name: Verify stage 181 GateMate package
+        if: "!cancelled() && matrix.family == 'gatemate' && (inputs.scope == 'all' || inputs.scope == '181') && steps.build.outcome == 'success'"
+        run: bash experiments/stage181/check.sh "$XUMI" "$RUNNER_TEMP/evidence/stage181"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: boardless-${{ matrix.family }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
