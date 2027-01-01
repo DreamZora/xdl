@@ -180,6 +180,71 @@ def banks(exe):
     return dict(images=images, rejected=rejected)
 
 
+def enabled(exe):
+    from experiments.stage191.initialization import decode
+
+    files = inputs(EXPERIMENTS / "stage190/storage/enabled", "enabled.xum", extra=["rows.hex"])
+    flags = ("--image", "DATA=rows.hex")
+    report, first = build(exe, files, *flags)
+    denied = build(exe, changed(files, "enabled.xum", b"en & !we", b"en"), *flags,
+                   error="cannot prove exclusive read/write")
+    _, bundle = build(exe, files, *flags)
+    require(first == bundle, "enable rollback")
+    image = bundle["image.bit"]
+    initial = decode(image)
+    require(initial == [1,256] + [0]*508 + [512,131072], "sparse contents")
+    # EN, WE, address, data. Infer expected values from the byte stream
+    # and published port roles, never the producer's internal control logic.
+    cycles = [(1,0,511,0), (0,1,511,3), (1,0,511,0), (1,1,511,3),
+              (1,0,511,0), (1,0,0,0), (0,0,510,0), (1,0,510,0)]
+    def replay(controls):
+        words = initial.copy()
+        trace, q = [], None
+        for en, we, row, data in cycles:
+            active, writing = controls(en, we)
+            if active:
+                if writing:
+                    words[row] = data
+                else:
+                    q = words[row]
+            trace.append(q)
+        return trace
+
+    values = replay(lambda e,w: (e,w))
+    require(values == [131072]*4 + [3,1,1,512], values)
+    require(replay(lambda e,w: (1,w))[2] == 3 and replay(lambda e,w: (w,e))[0] is None, "faults")
+    events = []
+    before = None
+    for (en, we, addr, data), after in zip(cycles, values, strict=True):
+        pins = dict(en=en, we=we, addr=addr, data=data)
+        for clk, q in enumerate((before, after)):
+            events.append(dict(inputs=dict(clk=clk, **pins), expect=dict(value=q)))
+        before = after
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for path in ("enabled.xum", "rows.hex"):
+            (root / path).write_bytes(files[path])
+        run = subprocess.run([*isolate(exe, root), "/xumi", "enabled.xum", *flags, "--events", "-"],
+                             capture_output=True, text=True, timeout=60,
+                             input="".join(json.dumps(row) + "\n" for row in events))
+    require(run.returncode == 0, run.stderr)
+    summary = json.loads(run.stdout.splitlines()[-1])
+    require(summary["checked"] == summary["events"] == 16 and summary["status"] == "ok", summary)
+    cells = json.loads(bundle["circuit.json"])["cells"]
+    ram, = [c for c in cells if c["kind"] not in {"input", "clock", "output"}]
+    require(len(cells) == 49 and ram["kind"] == "ram_hold_512x18:we-high:mask-none"
+            and report["switches"] == 0, report["resources"])
+    pins = {c["name"]: c["outputs"]["O"] for c in cells if c["kind"] in ("input", "clock")}
+    outgoing = {c["name"]: c["inputs"]["I"] for c in cells if c["kind"] == "output"}
+    incoming = dict(CLK=pins["clk"], EN=pins["en"], WE=pins["we"])
+    for prefix, port, width in (("D", "data", 18), ("A", "addr", 9)):
+        incoming.update({f"{prefix}{i}":pins[f"{port}[{i}]"] for i in range(width)})
+    require(incoming == ram["inputs"] and ram["outputs"] == {f"Q{i}":outgoing[f"value[{i}]"] for i in range(18)},
+            "RAM port wiring")
+    return dict(resources=report["resources"], inputs=incoming, image=image.hex(),
+                replay=values, events=summary, rejected=denied)
+
+
 def power_up(exe):
     d = EXPERIMENTS / "stage190/storage"
     known = inputs(d, "examples/tensor.xum", pins="examples/pins.json")
@@ -596,7 +661,7 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True)
     errors = []
-    for check in (fracture, pfb, reset, feedback, truncated, banks, power_up, asymmetric, noncolliding,
+    for check in (fracture, pfb, reset, feedback, truncated, banks, enabled, power_up, asymmetric, noncolliding,
                   interfaces, routing, edits, inspect, placement):
         results = {}
         for name, exe in (("default", args.default), ("static-orc", args.static)):
