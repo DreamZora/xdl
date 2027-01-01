@@ -103,14 +103,14 @@ fn either_live_product_can_claim_the_only_lane_regardless_of_binding_order() {
     let b = "let right = umul(y, z)";
     for (first, second) in [(a, b), (b, a)] {
         let source = format!(
-            "module both(in x:uint[2],in y:uint[2],in z:uint[2],out q:uint[4],out p:uint[4]) {{
+            "module paired_products(in x:uint[2],in y:uint[2],in z:uint[2],out q:uint[4],out p:uint[4]) {{
              {first}
              {second}
              drive q = left
              drive p = right
         }}"
         );
-        let design = xumi::compile("both.xum", &source, &Default::default()).unwrap();
+        let design = xumi::compile("paired_products.xum", &source, &Default::default()).unwrap();
         let mut owners = BTreeSet::new();
         for (_, circuit) in alternatives(&design, &device).unwrap() {
             let Some(lane) = circuit.cells.iter().find(|c| c.kind == "product:u2xu2") else {
