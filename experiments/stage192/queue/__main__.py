@@ -17,6 +17,7 @@ from experiments.stage186.benchmark.summary import ROUNDS, paired
 from experiments.stage192.placement.__main__ import DESIGNS
 
 BASE = "7719ed931b453e9d2beccb9a683c404fd8a7df31e9726f6f5baa3cd39e61e807"
+BUCKETED = "a11470cfad45f0865d86461130346f4b20b014429b4d3a60191d437d80aaae5e"
 SOLVERS = ("negotiated", "branch")
 PHASES = ("indexed_route_ns", "pnr_ns")
 CLI = ("wall_ns", "cpu_ns", "peak_kib")
@@ -24,11 +25,12 @@ CLI = ("wall_ns", "cpu_ns", "peak_kib")
 
 def prepare(args, work, windows):
     revision = version("git", "rev-parse", "HEAD")
+    base = BUCKETED if args.workspace else BASE
     programs, versions = {}, {}
     for arm in "ARB":
         build = args.build / ("candidate" if arm == "B" else "baseline")
         source, search = (build / "revision").read_text().splitlines()
-        require(source == revision and search == (revision if arm == "B" else BASE),
+        require(source == revision and search == (revision if arm == "B" else base),
                 ("wrong search revision", source, search))
         release = build / "target/release"
         exe = shutil.copy(release / "xumi", work / arm)
@@ -43,7 +45,8 @@ def prepare(args, work, windows):
               rustc=version("rustc", "-Vv"), cargo=version("cargo", "-V"), python=platform.python_version(),
               time=version("/usr/bin/time", "--version").splitlines()[0], bwrap=version("bwrap", "--version"),
               data_sources=(args.data_root / "SOURCES").read_text(), seeds=SEEDS, rounds=ROUNDS,
-              branch_cli_rounds=len(SEEDS), board="not_run", resident="not_run"))
+              branch_cli_rounds=ROUNDS if args.workspace else len(SEEDS),
+              board="not_run", resident="not_run"))
     return programs
 
 
@@ -56,7 +59,7 @@ def produce(prefix, data, out, row, result):
             receipt = run_cli(prefix, source, data, tmp, row)
             report = cases.inspect(chip, receipt, source, row["workload"], seed)
             if solver == "branch":
-                require(report["solver"] == {"branch": {"threads": 1}}, report["solver"])
+                require(report["solver"] == {"branch": {"threads": row["threads"]}}, report["solver"])
                 row["work"] = report["router"]
                 require(row["work"]["visited_edges"] > 0, "no branch search recorded")
             else:
@@ -90,7 +93,7 @@ def measure(program, data, out, row):
         produce(prefix, data, out, row, result)
     # The probe restores the same verified circuit, then checks its own
     # solution against the saved layout and image after both timers stop.
-    mode = "branch-1" if row["solver"] == "branch" else "negotiated"
+    mode = f'branch-{row["threads"]}' if row["solver"] == "branch" else "negotiated"
     run = subprocess.run([probe, "--ignored", "--exact", "delivered_route", "--nocapture"],
                          cwd=result, text=True, capture_output=True, timeout=240,
                          env=dict(os.environ, XUMI_ROUTER_SOLVER=mode, XUMI_ROUTER_DATA=str(data),
@@ -103,13 +106,17 @@ def measure(program, data, out, row):
     row.update(phases)
 
 
-def summarize(solver, windows):
-    metrics = PHASES + CLI if solver == "negotiated" else PHASES
+def summarize(solver, windows, workspace):
+    complete = solver == "negotiated" or workspace
+    metrics = PHASES + CLI if complete else PHASES
     values = [{name: paired(trials, name) for name in metrics} for trials in windows]
     result = dict(windows=values, search_improved=all(w["indexed_route_ns"]["improved"] for w in values),
                   pnr_improved=all(w["pnr_ns"]["improved"] for w in values))
-    if solver == "negotiated":
-        result["investigate"] = [k for k in ("wall_ns", "peak_kib") if all(w[k]["regression"] for w in values)]
+    if complete:
+        tracked = ("wall_ns", "peak_kib", *PHASES) if workspace else ("wall_ns", "peak_kib")
+        result["investigate"] = [k for k in tracked if all(w[k]["regression"] for w in values)]
+        if workspace:
+            result["peak_improved"] = all(w["peak_kib"]["improved"] for w in values)
     else:
         # Three CLI comparisons per window are checks, not a performance verdict.
         result["cli_observations"] = [sum(r["full_delivery"] for trial in w for r in trial.values())
@@ -138,6 +145,7 @@ def main():
     parser.add_argument("--family", choices=DESIGNS, required=True)
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--out", type=new_report, required=True)
+    parser.add_argument("--workspace", action="store_true", help="compare against bucketed search")
     args = parser.parse_args()
     args.out.mkdir()
     args.out = args.out.resolve()
@@ -149,27 +157,31 @@ def main():
     cpus = sorted(os.sched_getaffinity(0))
     require(len(cpus) >= 2 and ROUNDS == 9 and SEEDS == (1, 7, 41), "need two CPUs and nine rounds")
     windows = [cpus[0], cpus[-1]]
-    samples = {s: [[], []] for s in SOLVERS}
+    pairs = [cpus[:2], cpus[-2:]]
+    modes = (*SOLVERS, "parallel") if args.workspace else SOLVERS
+    samples = {s: [[], []] for s in modes}
     with TemporaryDirectory() as tmp, new_report(args.out / "rows.jsonl").open("x") as log:
-        programs = prepare(args, Path(tmp).resolve(), windows)
+        programs = prepare(args, Path(tmp).resolve(), pairs if args.workspace else windows)
         for window, cpu in enumerate(windows):
-            os.sched_setaffinity(0, {cpu})
             for i in range(ROUNDS):
                 seed = SEEDS[i % 3]
                 # Each seed sees every arm in all positions; reverse in window 2.
                 cycle = "ARB" if (i % 3 + window) % 2 else "ABR"
                 start = (i // 3 + i % 3 + window) % 3
                 order = cycle[start:] + cycle[:start]
-                for solver in (reversed(SOLVERS) if (i + window) % 2 else SOLVERS):
-                    print(part, solver, "window", window, "round", i + 1, "seed", seed, order, flush=True)
+                for mode in (reversed(modes) if (i + window) % 2 else modes):
+                    solver = "branch" if mode == "parallel" else mode
+                    threads = 2 if mode == "parallel" else 1
+                    os.sched_setaffinity(0, pairs[window] if threads == 2 else {cpu})
+                    print(part, mode, "window", window, "round", i + 1, "seed", seed, order, flush=True)
                     trial = {}
                     for position, arm in enumerate(order):
                         row = dict(part=part, package=package, workload=name, window=window, round=i + 1,
                                    seed=seed, position=position, arm=arm, solver=solver,
-                                   full_delivery=solver == "negotiated" or i < len(SEEDS))
+                                   threads=threads, full_delivery=args.workspace or solver == "negotiated" or i < len(SEEDS))
                         if row["full_delivery"]:
                             row["design"] = design if solver == "negotiated" else [
-                                *design, "--solver", "branch", "--threads", "1"]
+                                *design, "--solver", "branch", "--threads", str(threads)]
                         try:
                             measure(programs[arm], data, args.out, row)
                         except Exception as error:
@@ -178,11 +190,11 @@ def main():
                         finally:
                             print(json.dumps(row, separators=(",", ":")), file=log, flush=True)
                         trial[arm] = row
-                    samples[solver][window].append(trial)
+                    samples[mode][window].append(trial)
     os.sched_setaffinity(0, cpus)
     replay(args)
     save(args.out / "summary.json", dict(part=part, workload=name,
-                                         **{s: summarize(s, trials) for s, trials in samples.items()}))
+                                         **{s: summarize(s, trials, args.workspace) for s, trials in samples.items()}))
 
 
 if __name__ == "__main__":

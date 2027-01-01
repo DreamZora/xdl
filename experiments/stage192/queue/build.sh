@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # Compile two copies of the candidate; restore only the old search in A/R.
 set -euo pipefail
-base=7719ed931b453e9d2beccb9a683c404fd8a7df31e9726f6f5baa3cd39e61e807
+case "${2:-queue}" in
+    queue) base=7719ed931b453e9d2beccb9a683c404fd8a7df31e9726f6f5baa3cd39e61e807 ;;
+    workspace) base=a11470cfad45f0865d86461130346f4b20b014429b4d3a60191d437d80aaae5e ;;
+    *) echo "Unknown routing comparison: $2" >&2; exit 2 ;;
+esac
 revision=$(git rev-parse HEAD)
 git merge-base --is-ancestor "$base" "$revision"
 root=${1:?new build directory}
