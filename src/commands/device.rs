@@ -1,0 +1,200 @@
+//! Device authoring and the shared input boundary for native implementation.
+use super::digest;
+use crate::extensions::output::{output_error, Staging};
+use serde::{Deserialize, Serialize};
+use serde_json::{json, value::RawValue, Value};
+use std::{fs, io, path::Path, process::ExitCode};
+use xumi::fabric::{
+    description::{self, Description},
+    Device,
+};
+
+const HELP: &str = "Usage: xumi device check DIR
+       xumi device compile DIR --out NEW_DIR
+Check a named device.toml, a compiled device.pir.json or a schema 1 device.json
+and switches.bin pair. Compile a schema 2 device.toml into a standalone package.
+Use the directory directly with xumi implement --device-data DIR.
+No design, board constraints or external tools are needed.";
+
+const SOURCE: &str = "device.toml";
+const PACK: &str = "device.pir.json";
+const FORMAT: &str = "xumi.device";
+const VERSION: u32 = 1;
+
+// Serialize from the checked graph. On input, borrow the three derived sections
+// as opaque bytes: no index, range or binding from a package is ever followed.
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Package<D, G, B> {
+    format: String,
+    version: u32,
+    source: String,
+    source_sha256: String,
+    device: D,
+    graph: G,
+    bindings: B,
+}
+
+fn verify(section: &str, raw: &RawValue, value: &impl Serialize) -> Result<(), String> {
+    let expected = serde_json::to_vec(value).map_err(|e| e.to_string())?;
+    if raw.get().as_bytes() != expected {
+        return Err(format!(
+            "{section}: canonical data differs from compiled {SOURCE}; recompile the package"
+        ));
+    }
+    Ok(())
+}
+
+fn replay(bytes: &[u8]) -> Result<(Description, String), String> {
+    let package: Package<&RawValue, &RawValue, &RawValue> =
+        serde_json::from_slice(bytes).map_err(|e| e.to_string())?;
+    if package.format != FORMAT || package.version != VERSION {
+        return Err(format!(
+            "expected format {FORMAT} version {VERSION}, got {} version {}",
+            package.format, package.version
+        ));
+    }
+    let id = digest(&package.source);
+    if package.source_sha256 != id {
+        return Err(format!("source_sha256: integrity mismatch with {SOURCE}"));
+    }
+    let desc = description::compile(&package.source)?;
+    verify("device", package.device, &desc.device)?;
+    verify("graph", package.graph, &desc.graph)?;
+    verify("bindings", package.bindings, &desc.bindings)?;
+    Ok((desc, id))
+}
+
+enum Input {
+    Legacy,
+    Source,
+    Compiled,
+}
+
+fn input(dir: &Path) -> Result<Input, String> {
+    let present = |name| {
+        let path = dir.join(name);
+        match path.symlink_metadata() {
+            Ok(_) => Ok(true),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(false),
+            Err(e) => Err(format!("{}: {e}", path.display())),
+        }
+    };
+    match (
+        present(SOURCE)?,
+        present(PACK)?,
+        present("device.json")? || present("switches.bin")?,
+    ) {
+        (true, false, false) => Ok(Input::Source),
+        (false, true, false) => Ok(Input::Compiled),
+        (false, false, true) => Ok(Input::Legacy),
+        (false, false, false) => Err(format!(
+            "{}: expected {SOURCE}, {PACK} or device.json and switches.bin",
+            dir.display()
+        )),
+        _ => Err(format!("{}: mixed device formats", dir.display())),
+    }
+}
+
+fn read(dir: &Path, name: &str) -> Result<Vec<u8>, String> {
+    let path = dir.join(name);
+    fs::read(&path).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+fn source(dir: &Path) -> Result<(Description, String, String), String> {
+    let text = String::from_utf8(read(dir, SOURCE)?).map_err(|e| format!("{SOURCE}: {e}"))?;
+    let desc = description::compile(&text)?;
+    Ok((desc, digest(&text), text))
+}
+
+/// Project locks cover the original metadata, including all inline switches.
+/// A legacy device.json instead binds the bytes of its separate switches.bin.
+pub(super) fn load(dir: &Path) -> Result<(Description, Value, String), String> {
+    match input(dir)? {
+        Input::Legacy => {
+            let metadata = read(dir, "device.json")?;
+            let switches = read(dir, "switches.bin")?;
+            let (device, graph) = Device::read(&metadata, &switches)?;
+            let id = digest(&metadata);
+            let data = json!({"device.json":id, "switches.bin":device.switches_sha256});
+            let desc = Description {
+                device,
+                graph,
+                bindings: Value::Null,
+            };
+            Ok((desc, data, id))
+        }
+        Input::Source => {
+            let (desc, id, _) = source(dir)?;
+            Ok((desc, json!({(SOURCE): id}), id))
+        }
+        Input::Compiled => {
+            let bytes = read(dir, PACK)?;
+            let (desc, id) = replay(&bytes).map_err(|e| format!("{PACK}: {e}"))?;
+            Ok((desc, json!({(SOURCE): id, (PACK): digest(&bytes)}), id))
+        }
+    }
+}
+
+fn receipt(desc: &Description, data: Value, id: String) -> Value {
+    let device = &desc.device;
+    json!({
+        "status":"ok", "schema":device.schema, "part":device.part,
+        "package":device.package, "revision":device.revision,
+        "wires":device.wires, "bits":device.bits, "sites":device.sites.len(),
+        "switches":desc.graph.edges.iter().map(Vec::len).sum::<usize>(),
+        "data_sha256":data, "fabric_sha256":id,
+    })
+}
+
+fn compile(dir: &Path, out: &Path) -> Result<Value, String> {
+    if out.file_name().is_none() {
+        return Err("E_OUTPUT: expected a new named directory".into());
+    }
+    let data_error = |e| format!("E_DEVICE_DATA: {e}");
+    if !matches!(input(dir).map_err(data_error)?, Input::Source) {
+        return Err(format!(
+            "E_DEVICE_DATA: compile requires a schema 2 {SOURCE}"
+        ));
+    }
+    let (desc, id, source) = source(dir).map_err(data_error)?;
+    let package = Package {
+        format: FORMAT.into(),
+        version: VERSION,
+        source,
+        source_sha256: id.clone(),
+        device: &desc.device,
+        graph: &desc.graph,
+        bindings: &desc.bindings,
+    };
+    let bytes = serde_json::to_vec(&package).map_err(|e| format!("E_OUTPUT: {e}"))?;
+    let stage = Staging::new(out)?;
+    fs::write(stage.products.join(PACK), &bytes).map_err(output_error)?;
+    stage.publish()?;
+    Ok(receipt(
+        &desc,
+        json!({(SOURCE):id, (PACK):digest(&bytes)}),
+        id,
+    ))
+}
+
+pub(super) fn run(args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
+    let args: Vec<_> = args.collect();
+    let result = match args.as_slice() {
+        [flag] if matches!(flag.as_str(), "--help" | "-h") => {
+            println!("{HELP}");
+            return Ok(ExitCode::SUCCESS);
+        }
+        [op, dir] if op == "check" => {
+            let (desc, data, id) =
+                load(Path::new(dir)).map_err(|e| format!("E_DEVICE_DATA: {e}"))?;
+            receipt(&desc, data, id)
+        }
+        [op, dir, option, out] if op == "compile" && option == "--out" => {
+            compile(Path::new(dir), Path::new(out))?
+        }
+        _ => return Err(format!("E_DEVICE: invalid arguments\n{HELP}")),
+    };
+    println!("{result}");
+    Ok(ExitCode::SUCCESS)
+}
