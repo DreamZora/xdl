@@ -13,7 +13,7 @@ on:
         description: 'Boardless checks when validation is targets'
         type: choice
         default: tools
-        options: [tools, probe, data, native, '175', '179', '181', '183', all, reference, '186']
+        options: [tools, probe, data, native, '175', '179', '181', '183', all, reference, '186', '187', '192']
       ai_action:
         description: 'Frozen paired editing: prepare or grade'
         required: false
@@ -132,6 +132,15 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y --no-install-recommends bubblewrap
           python3 -B -m experiments.stage185.hardware target/release/xumi "$RUNNER_TEMP/hardware"
+          python3 -B -m experiments.stage191 target/release/xumi > "$RUNNER_TEMP/hardware/frames.json"
+      - name: Check compiled XC7 local data against the published device tables
+        run: |
+          d=experiments/stage194/targets/xc7-window
+          target/release/xumi device check "$d"
+          target/release/xumi device compile "$d" --out "$RUNNER_TEMP/xc7pack"
+          target/release/xumi device check "$RUNNER_TEMP/xc7pack"
+          python3 -B -m experiments.stage194.targets.xc7_window \
+            --compiled "$RUNNER_TEMP/xc7pack/device.pir.json" --report "$RUNNER_TEMP/hardware/xc7-window.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:

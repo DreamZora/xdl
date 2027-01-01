@@ -31,6 +31,8 @@ echo "$out"
 
 | CI 的 `target_scope` 或独立工作流的 `scope` | 实际执行 |
 | --- | --- |
+| `187` | 在旧包之外制备试用模式，在 [HX8K](../../experiments/stage187/ice/README.md) 与 [CCGM1A1](../../experiments/stage187/gm/README.md) 独立解码和核对物理位置 |
+| `192` | [单独替换放置算法](../../experiments/stage192/placement/README.md)的两窗完整交付对照。使用原数据包，不计外部工具 |
 | `tools` | 两种工具链、上述 HX / UP5K 独立回放和 GateMate 寄存器自检 |
 | `reference` | [GateMate 外部参考计时](../../experiments/stage197/README.md)，单独运行两窗共 28 轮。只测仓库固定的工具链，不能用来判定原生实现或厂商胜负 |
 | `186` | [四器件固定成本与 48 份物理实现](../../experiments/stage186/benchmark/README.md)，另测直接表与相对模板。按族计时，不执行外部 EDA |
