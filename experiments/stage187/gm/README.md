@@ -29,3 +29,28 @@
   这里保留整颗 CPE 的排他占用，不验证两个半块同时打包。
 
 公开试验走 GitHub Actions。估算的最大时延不代替早晚角，板级行为为 `not_run`。
+
+## 在 Actions 中复跑
+
+从仓库根执行，使用 Linux 原生验证环境。按[目标依赖](../../../.github/targets/install.sh)
+和[原始制包入口](../../../.github/targets/data.sh)的 `FAMILY=gatemate`、`SCOPE=native`
+先做 `prepare`、`generate`、`reference`。使用固定的 Peppercorn `c9fbd13c` 和单元模型
+`d803f0b5`；保留 `$DATA_ROOT` 下的原包、`SOURCES`、`PEPPERCORN-LICENSE`。
+`$XUMI` 是本次构建，`$OUT` 必须是新目录，`$XUMI_GM_ROOT` 指向已安装的参考工具和模型。
+
+```sh
+cargo test --locked --lib fabric::synth::tree
+bash experiments/stage187/gm/package.sh "$DATA_ROOT"
+python3 -B -m experiments.stage187.gm.check "$XUMI" "$DATA_ROOT" "$OUT"
+```
+
+[离线转换器](pack.py)只读原包和受信任的器件库。它按 IM 的物理选择位查找输入线，
+核对旧绑定，给 20,480 个逻辑位置各添加一种树形选择。地址、开关文件、互斥资源、
+位流帧和旧模式均取自原包。新增 `ccgm1a1-fbga324-tree/` 是独立试用包，不覆盖原件；
+原包的校验清单只适用于原包。转换过程不挂载设计目录。
+
+[核验器](check.py)借用[隔离生产](../../stage175/native/run.py)和[独立解码](../../stage181/native/README.md)，
+生产时只挂载一个器件包、工程与引脚；宿主解码完成后才用生产网表审计物理配置与所有接收端。
+`$OUT/summary.json` 对比坐标、表内容、独立回放、首次偏差、恢复与时序覆盖；
+`decode-*/` 下有解包文本、复原电路和回放日志。未提供早晚角和完整 I/O 时序，此处使用原命令，
+不以九档选择或时序签核验收。见[器件包与运行入口](../../../docs/stage-187-gm.md)。
