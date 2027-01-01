@@ -96,6 +96,9 @@ struct Mask {
 struct Initialization {
     start: Option<u32>,
     offsets: Option<Vec<u32>>,
+    /// Local offsets repeated over consecutive groups of logical bits.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    repeat: Option<Vec<u32>>,
     #[serde(default)]
     invert: bool,
 }
@@ -106,6 +109,40 @@ impl Initialization {
             offset,
             invert: self.invert,
         };
+        if let Some(pattern) = &self.repeat {
+            let Some(start) = self.start.filter(|_| self.offsets.is_none()) else {
+                return Err("init.repeat requires start without offsets".into());
+            };
+            let size = pattern.len();
+            if size == 0 || !count.is_multiple_of(size) {
+                return Err(format!(
+                    "init.repeat: group size {size} must divide {count} bits"
+                ));
+            }
+            let mut used = vec![false; size];
+            for &offset in pattern {
+                let Some(slot) = used.get_mut(offset as usize) else {
+                    return Err(format!(
+                        "init.repeat: offset {offset} outside group of {size}"
+                    ));
+                };
+                if std::mem::replace(slot, true) {
+                    return Err(format!("init.repeat: duplicate offset {offset}"));
+                }
+            }
+            start
+                .checked_add((count - 1) as u32)
+                .ok_or("init: offset overflow")?;
+            let mut fields = Vec::with_capacity(count);
+            for base in (0..count).step_by(size) {
+                fields.extend(
+                    pattern
+                        .iter()
+                        .map(|&offset| field(start + base as u32 + offset)),
+                );
+            }
+            return Ok(fields);
+        }
         match (&self.offsets, self.start) {
             (Some(offsets), None) => {
                 if offsets.len() != count {

@@ -77,6 +77,18 @@ frames = [
 
 [独立读取器](../experiments/stage191/transport.py)从镜像逐位复算，检查长度、命令、尾部、两级校验与四种输入。用两级校验均正确的与门镜像作为异或错稿。该夹具只检验传输层；真实器件还需独立的资源、路由和配置位映射。
 
+### 从 RAM 初值发出一个独立传输块
+
+[直连样例](../experiments/stage191/initialization/device.toml)用 `init.repeat` 控制组内位序，`order` 控制字节内位序。使用 512 行、每行一个 18 位十六进制字的文件：
+
+```sh
+d=experiments/stage191/initialization
+xumi implement "$d/initial.xum" --image DATA=experiments/stage190/storage/asymmetric/rows.hex \
+    --device-data "$d" --pins "$d/pins.json" --out target/one-block
+```
+
+图只含内部观察点和固定直连。输出应为 1,164 字节，起始六字节为 `24 50 ed 00 00 04`。[独立判据](../experiments/stage191/initialization/README.md)另用位置标签排除跨字、跨字节错序。这个块没有配置整片器件所需的命令和主帧，不能用于下载。
+
 ## 独立回读和性能判据
 
 GitHub Actions 中执行[预登记命令](../experiments/stage191/README.md#复跑)。另在 Linux 宿主分别给普通版、静态 ORC 版运行：

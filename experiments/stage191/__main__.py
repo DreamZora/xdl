@@ -9,6 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from experiments.stage133bind.sandbox import isolate
+from experiments.stage191 import initialization
 from experiments.stage191.transport import exercise
 
 
@@ -87,11 +88,14 @@ def run(binary, root):
     (root / "part").mkdir()
 
     def deliver(name, *, opt=None, device=PART, design=DESIGN, pins=PINS, error=None,
-                source="timed.xum"):
+                source="timed.xum", words=None):
         (root / "part/device.toml").write_text(device)
         (root / source).write_text(design)
         (root / "pins.json").write_text(pins)
         args = [] if opt is None else ["--opt", opt]
+        if words is not None:
+            (root / "rows.hex").write_text("".join(f"{w:05x}\n" for w in words))
+            args += ["--image", "DATA=rows.hex"]
         p = subprocess.run([*prefix, source, "--pins", "pins.json", "--device-data", "part",
                             *args, "--out", name], capture_output=True, text=True, timeout=30)
         bundle = root / name
@@ -140,7 +144,7 @@ members = [{site="first",bit=8,value=false}]
     require(recovered == reference, "restore differs")
     return {"bytes": len(reference), "profiles": profiles, "image_controls": detected,
             "device_controls": list(faults), "restored": True,
-            "blocks": exercise(deliver, ORIGINAL)}
+            "blocks": exercise(deliver, ORIGINAL), "initialization": initialization.exercise(deliver)}
 
 
 def main():
