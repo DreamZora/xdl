@@ -1,0 +1,6528 @@
+{
+  "revision": "faa4f374e7253198114760d690d5607797a60b77c2dd2ed96738656b299cb11f",
+  "prepare": 53183580064,
+  "candidate": "43051ffcd529a2b0762adc55377ea27983132b993e6634707b5b2936b585560f",
+  "budget_ns": 900000000000,
+  "runs": [
+    53184507429,
+    53184518927,
+    53184533895,
+    53184550859,
+    53184596876,
+    53184616524,
+    53184669487,
+    53184677327,
+    53184718142,
+    53184724681,
+    53184738744,
+    53184742282,
+    53184781935,
+    53184818147,
+    53184820396,
+    53184866509,
+    53184876093,
+    53184894756,
+    53184926691,
+    53185519671,
+    53185534188,
+    53185546344,
+    53185563219,
+    53185610021,
+    53185614668,
+    53185621666,
+    53185645100,
+    53185670803,
+    53185683842,
+    53185687353,
+    53185722668,
+    53185748757,
+    53185764700,
+    53185773735,
+    53185812422,
+    53185814863,
+    53185840015,
+    53185848020,
+    53186116576,
+    53186128792,
+    53186154089,
+    53186166266,
+    53186189344,
+    53186196360,
+    53186218419,
+    53186259107,
+    53186277338,
+    53186279609,
+    53186290916,
+    53186324271,
+    53186334447,
+    53186356196,
+    53186396260,
+    53186414409,
+    53186462659
+  ],
+  "by_arm": {
+    "explicit": {
+      "sessions": 36,
+      "opened": 36,
+      "attempts": 36,
+      "corrections": 0,
+      "first_syntax_known": 36,
+      "first_syntax": 36,
+      "first_compile": 36,
+      "first_public": 36,
+      "first_independent": 36,
+      "first_verified": 36,
+      "first_on_time": 36,
+      "public": 36,
+      "completed": 36,
+      "false_accept": 0,
+      "public_fail_hidden_pass": 0,
+      "scope_errors": 0,
+      "invalid_drafts": 0,
+      "tool_failures": 0,
+      "unsubmitted": 0,
+      "late": 0,
+      "within_seconds": {
+        "5": 0,
+        "10": 0,
+        "15": 0,
+        "900": 36
+      },
+      "missed": {}
+    },
+    "assisted": {
+      "sessions": 36,
+      "opened": 36,
+      "attempts": 36,
+      "corrections": 0,
+      "first_syntax_known": 36,
+      "first_syntax": 36,
+      "first_compile": 36,
+      "first_public": 36,
+      "first_independent": 36,
+      "first_verified": 36,
+      "first_on_time": 36,
+      "public": 36,
+      "completed": 36,
+      "false_accept": 0,
+      "public_fail_hidden_pass": 0,
+      "scope_errors": 0,
+      "invalid_drafts": 0,
+      "tool_failures": 0,
+      "unsubmitted": 0,
+      "late": 0,
+      "within_seconds": {
+        "5": 0,
+        "10": 0,
+        "15": 0,
+        "900": 36
+      },
+      "missed": {}
+    }
+  },
+  "pairs": {
+    "n": 36,
+    "assisted_faster": 17,
+    "elapsed_ns": {
+      "explicit": {
+        "p50": 61042088200.5,
+        "p95": 344528661851
+      },
+      "assisted": {
+        "p50": 58952963544.5,
+        "p95": 80507704984
+      },
+      "assisted_minus_explicit": {
+        "p50": 1723318403.5,
+        "p95": 30975595565
+      }
+    },
+    "first_saved_ns": {
+      "explicit": {
+        "p50": 4894374262.5,
+        "p95": 27228837099
+      },
+      "assisted": {
+        "p50": 4209407512.0,
+        "p95": 26164188706
+      },
+      "assisted_minus_explicit": {
+        "p50": 16006780.5,
+        "p95": 4001745628
+      }
+    },
+    "saved_ns": {
+      "explicit": {
+        "p50": 4894374262.5,
+        "p95": 27228837099
+      },
+      "assisted": {
+        "p50": 4209407512.0,
+        "p95": 26164188706
+      },
+      "assisted_minus_explicit": {
+        "p50": 16006780.5,
+        "p95": 4001745628
+      }
+    },
+    "batch_wait_ns": {
+      "explicit": {
+        "p50": 8499885393.5,
+        "p95": 39833699374
+      },
+      "assisted": {
+        "p50": 8374378404.5,
+        "p95": 34678367055
+      },
+      "assisted_minus_explicit": {
+        "p50": -88055.5,
+        "p95": 16394951293
+      }
+    },
+    "remote_wait_ns": {
+      "explicit": {
+        "p50": 36513823863.5,
+        "p95": 315943311141
+      },
+      "assisted": {
+        "p50": 36824698359.5,
+        "p95": 63679975560
+      },
+      "assisted_minus_explicit": {
+        "p50": -49119656.0,
+        "p95": 31348978649
+      }
+    },
+    "queue_ns": {
+      "explicit": {
+        "p50": 214863.5,
+        "p95": 570431
+      },
+      "assisted": {
+        "p50": 219913.5,
+        "p95": 340959
+      },
+      "assisted_minus_explicit": {
+        "p50": 9204.5,
+        "p95": 146408
+      }
+    },
+    "public_ns": {
+      "explicit": {
+        "p50": 60934066.0,
+        "p95": 330949588
+      },
+      "assisted": {
+        "p50": 59202414.0,
+        "p95": 362361877
+      },
+      "assisted_minus_explicit": {
+        "p50": 6152837.5,
+        "p95": 119620110
+      }
+    },
+    "oracle_ns": {
+      "explicit": {
+        "p50": 449912912.5,
+        "p95": 974750393
+      },
+      "assisted": {
+        "p50": 356614331.0,
+        "p95": 1281431444
+      },
+      "assisted_minus_explicit": {
+        "p50": 13362049.5,
+        "p95": 542677568
+      }
+    },
+    "tool_ns": {
+      "explicit": {
+        "p50": 42201784.0,
+        "p95": 259674665
+      },
+      "assisted": {
+        "p50": 40333524.5,
+        "p95": 79933204
+      },
+      "assisted_minus_explicit": {
+        "p50": 1695036.5,
+        "p95": 26410448
+      }
+    },
+    "hidden_tool_ns": {
+      "explicit": {
+        "p50": 247002747.0,
+        "p95": 703618762
+      },
+      "assisted": {
+        "p50": 228290507.5,
+        "p95": 890703691
+      },
+      "assisted_minus_explicit": {
+        "p50": -5008855.5,
+        "p95": 187084929
+      }
+    },
+    "tool_bytes": {
+      "explicit": {
+        "p50": 57071.5,
+        "p95": 111652
+      },
+      "assisted": {
+        "p50": 57071.5,
+        "p95": 111652
+      },
+      "assisted_minus_explicit": {
+        "p50": 0.0,
+        "p95": 24
+      }
+    },
+    "hidden_tool_bytes": {
+      "explicit": {
+        "p50": 545089.5,
+        "p95": 1670062
+      },
+      "assisted": {
+        "p50": 545089.5,
+        "p95": 1670062
+      },
+      "assisted_minus_explicit": {
+        "p50": 0.0,
+        "p95": 60
+      }
+    },
+    "initial_bytes": {
+      "explicit": {
+        "p50": 4816.5,
+        "p95": 10107
+      },
+      "assisted": {
+        "p50": 6974.0,
+        "p95": 14437
+      },
+      "assisted_minus_explicit": {
+        "p50": 1575.5,
+        "p95": 4330
+      }
+    },
+    "more": {
+      "explicit": {
+        "p50": 0.0,
+        "p95": 4
+      },
+      "assisted": {
+        "p50": 0.0,
+        "p95": 3
+      },
+      "assisted_minus_explicit": {
+        "p50": 0.0,
+        "p95": 0
+      }
+    },
+    "extra_bytes": {
+      "explicit": {
+        "p50": 0.0,
+        "p95": 9518
+      },
+      "assisted": {
+        "p50": 0.0,
+        "p95": 9415
+      },
+      "assisted_minus_explicit": {
+        "p50": 0.0,
+        "p95": 0
+      }
+    },
+    "repeated_bytes": {
+      "explicit": {
+        "p50": 0.0,
+        "p95": 0
+      },
+      "assisted": {
+        "p50": 0.0,
+        "p95": 0
+      },
+      "assisted_minus_explicit": {
+        "p50": 0.0,
+        "p95": 0
+      }
+    },
+    "visible_bytes": {
+      "explicit": {
+        "p50": 6471.0,
+        "p95": 15438
+      },
+      "assisted": {
+        "p50": 7926.0,
+        "p95": 16912
+      },
+      "assisted_minus_explicit": {
+        "p50": 1569.5,
+        "p95": 4330
+      }
+    },
+    "files": {
+      "explicit": {
+        "p50": 2.0,
+        "p95": 2
+      },
+      "assisted": {
+        "p50": 2.0,
+        "p95": 2
+      },
+      "assisted_minus_explicit": {
+        "p50": 0.0,
+        "p95": 0
+      }
+    },
+    "hunks": {
+      "explicit": {
+        "p50": 2.0,
+        "p95": 6
+      },
+      "assisted": {
+        "p50": 2.0,
+        "p95": 6
+      },
+      "assisted_minus_explicit": {
+        "p50": 0.0,
+        "p95": 0
+      }
+    },
+    "elapsed_reduction": {
+      "p50": -0.02477594954643425,
+      "p95": 0.8021772199279403
+    },
+    "task_bootstrap": {
+      "tasks": 12,
+      "matched_tasks": 12,
+      "draws": 10000,
+      "nonempty": 10000,
+      "seed": 196,
+      "median_reduction_ci95": [
+        -0.10845061317625049,
+        0.1491643869388905
+      ]
+    }
+  },
+  "by_kind": {
+    "add": {
+      "by_arm": {
+        "explicit": {
+          "sessions": 9,
+          "opened": 9,
+          "attempts": 9,
+          "corrections": 0,
+          "first_syntax_known": 9,
+          "first_syntax": 9,
+          "first_compile": 9,
+          "first_public": 9,
+          "first_independent": 9,
+          "first_verified": 9,
+          "first_on_time": 9,
+          "public": 9,
+          "completed": 9,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 9
+          },
+          "missed": {}
+        },
+        "assisted": {
+          "sessions": 9,
+          "opened": 9,
+          "attempts": 9,
+          "corrections": 0,
+          "first_syntax_known": 9,
+          "first_syntax": 9,
+          "first_compile": 9,
+          "first_public": 9,
+          "first_independent": 9,
+          "first_verified": 9,
+          "first_on_time": 9,
+          "public": 9,
+          "completed": 9,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 9
+          },
+          "missed": {}
+        }
+      },
+      "pairs": {
+        "n": 9,
+        "assisted_faster": 3,
+        "elapsed_ns": {
+          "explicit": {
+            "p50": 56915768129,
+            "p95": 350664858429
+          },
+          "assisted": {
+            "p50": 69369497168,
+            "p95": 80507704984
+          },
+          "assisted_minus_explicit": {
+            "p50": 9405177766,
+            "p95": 33173668569
+          }
+        },
+        "first_saved_ns": {
+          "explicit": {
+            "p50": 4861223397,
+            "p95": 13800024710
+          },
+          "assisted": {
+            "p50": 4049121921,
+            "p95": 13846299142
+          },
+          "assisted_minus_explicit": {
+            "p50": -185527518,
+            "p95": 725251594
+          }
+        },
+        "saved_ns": {
+          "explicit": {
+            "p50": 4861223397,
+            "p95": 13800024710
+          },
+          "assisted": {
+            "p50": 4049121921,
+            "p95": 13846299142
+          },
+          "assisted_minus_explicit": {
+            "p50": -185527518,
+            "p95": 725251594
+          }
+        },
+        "batch_wait_ns": {
+          "explicit": {
+            "p50": 10084114298,
+            "p95": 36252693313
+          },
+          "assisted": {
+            "p50": 15593431789,
+            "p95": 34451452201
+          },
+          "assisted_minus_explicit": {
+            "p50": 3765300249,
+            "p95": 16394951293
+          }
+        },
+        "remote_wait_ns": {
+          "explicit": {
+            "p50": 36691030031,
+            "p95": 315943311141
+          },
+          "assisted": {
+            "p50": 32875376405,
+            "p95": 68842454041
+          },
+          "assisted_minus_explicit": {
+            "p50": -277921486,
+            "p95": 36717054821
+          }
+        },
+        "queue_ns": {
+          "explicit": {
+            "p50": 220976,
+            "p95": 242266
+          },
+          "assisted": {
+            "p50": 222984,
+            "p95": 340959
+          },
+          "assisted_minus_explicit": {
+            "p50": 15453,
+            "p95": 119983
+          }
+        },
+        "public_ns": {
+          "explicit": {
+            "p50": 70493152,
+            "p95": 331155592
+          },
+          "assisted": {
+            "p50": 77992604,
+            "p95": 222017525
+          },
+          "assisted_minus_explicit": {
+            "p50": 1859628,
+            "p95": 119620110
+          }
+        },
+        "oracle_ns": {
+          "explicit": {
+            "p50": 682356635,
+            "p95": 974750393
+          },
+          "assisted": {
+            "p50": 455027803,
+            "p95": 1211165892
+          },
+          "assisted_minus_explicit": {
+            "p50": -21863317,
+            "p95": 428657800
+          }
+        },
+        "tool_ns": {
+          "explicit": {
+            "p50": 49919668,
+            "p95": 266232208
+          },
+          "assisted": {
+            "p50": 54189413,
+            "p95": 62622525
+          },
+          "assisted_minus_explicit": {
+            "p50": 640692,
+            "p95": 17736086
+          }
+        },
+        "hidden_tool_ns": {
+          "explicit": {
+            "p50": 450195275,
+            "p95": 690243788
+          },
+          "assisted": {
+            "p50": 335156477,
+            "p95": 550342612
+          },
+          "assisted_minus_explicit": {
+            "p50": -59461435,
+            "p95": 100147337
+          }
+        },
+        "tool_bytes": {
+          "explicit": {
+            "p50": 84734,
+            "p95": 84758
+          },
+          "assisted": {
+            "p50": 84734,
+            "p95": 84758
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hidden_tool_bytes": {
+          "explicit": {
+            "p50": 999479,
+            "p95": 1025681
+          },
+          "assisted": {
+            "p50": 999479,
+            "p95": 1025681
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "initial_bytes": {
+          "explicit": {
+            "p50": 3891,
+            "p95": 7144
+          },
+          "assisted": {
+            "p50": 5490,
+            "p95": 8269
+          },
+          "assisted_minus_explicit": {
+            "p50": 1565,
+            "p95": 1599
+          }
+        },
+        "more": {
+          "explicit": {
+            "p50": 0,
+            "p95": 1
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 1
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 2022
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 2022
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "explicit": {
+            "p50": 3919,
+            "p95": 9194
+          },
+          "assisted": {
+            "p50": 5518,
+            "p95": 10319
+          },
+          "assisted_minus_explicit": {
+            "p50": 1565,
+            "p95": 1599
+          }
+        },
+        "files": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": -0.13446827614085288,
+          "p95": 0.8021772199279403
+        },
+        "task_bootstrap": {
+          "tasks": 3,
+          "matched_tasks": 3,
+          "draws": 10000,
+          "nonempty": 10000,
+          "seed": 196,
+          "median_reduction_ci95": [
+            -0.40238337588969864,
+            0.10022082999217907
+          ]
+        }
+      }
+    },
+    "fix": {
+      "by_arm": {
+        "explicit": {
+          "sessions": 9,
+          "opened": 9,
+          "attempts": 9,
+          "corrections": 0,
+          "first_syntax_known": 9,
+          "first_syntax": 9,
+          "first_compile": 9,
+          "first_public": 9,
+          "first_independent": 9,
+          "first_verified": 9,
+          "first_on_time": 9,
+          "public": 9,
+          "completed": 9,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 9
+          },
+          "missed": {}
+        },
+        "assisted": {
+          "sessions": 9,
+          "opened": 9,
+          "attempts": 9,
+          "corrections": 0,
+          "first_syntax_known": 9,
+          "first_syntax": 9,
+          "first_compile": 9,
+          "first_public": 9,
+          "first_independent": 9,
+          "first_verified": 9,
+          "first_on_time": 9,
+          "public": 9,
+          "completed": 9,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 9
+          },
+          "missed": {}
+        }
+      },
+      "pairs": {
+        "n": 9,
+        "assisted_faster": 4,
+        "elapsed_ns": {
+          "explicit": {
+            "p50": 49774028686,
+            "p95": 81705690610
+          },
+          "assisted": {
+            "p50": 45566829675,
+            "p95": 76214660954
+          },
+          "assisted_minus_explicit": {
+            "p50": 2713031904,
+            "p95": 16609405036
+          }
+        },
+        "first_saved_ns": {
+          "explicit": {
+            "p50": 3922623786,
+            "p95": 5646975516
+          },
+          "assisted": {
+            "p50": 3628719228,
+            "p95": 4766528367
+          },
+          "assisted_minus_explicit": {
+            "p50": 9119698,
+            "p95": 266285536
+          }
+        },
+        "saved_ns": {
+          "explicit": {
+            "p50": 3922623786,
+            "p95": 5646975516
+          },
+          "assisted": {
+            "p50": 3628719228,
+            "p95": 4766528367
+          },
+          "assisted_minus_explicit": {
+            "p50": 9119698,
+            "p95": 266285536
+          }
+        },
+        "batch_wait_ns": {
+          "explicit": {
+            "p50": 7116807590,
+            "p95": 39833699374
+          },
+          "assisted": {
+            "p50": 5000775164,
+            "p95": 34678367055
+          },
+          "assisted_minus_explicit": {
+            "p50": -2116032426,
+            "p95": 4676122190
+          }
+        },
+        "remote_wait_ns": {
+          "explicit": {
+            "p50": 32999353788,
+            "p95": 64776422470
+          },
+          "assisted": {
+            "p50": 36769765532,
+            "p95": 45390572719
+          },
+          "assisted_minus_explicit": {
+            "p50": 4913535891,
+            "p95": 13242386446
+          }
+        },
+        "queue_ns": {
+          "explicit": {
+            "p50": 247400,
+            "p95": 334722
+          },
+          "assisted": {
+            "p50": 216843,
+            "p95": 286041
+          },
+          "assisted_minus_explicit": {
+            "p50": -12013,
+            "p95": 40381
+          }
+        },
+        "public_ns": {
+          "explicit": {
+            "p50": 41497370,
+            "p95": 77211283
+          },
+          "assisted": {
+            "p50": 43503345,
+            "p95": 111512052
+          },
+          "assisted_minus_explicit": {
+            "p50": 7357339,
+            "p95": 34300769
+          }
+        },
+        "oracle_ns": {
+          "explicit": {
+            "p50": 135141746,
+            "p95": 868549309
+          },
+          "assisted": {
+            "p50": 140242185,
+            "p95": 803491447
+          },
+          "assisted_minus_explicit": {
+            "p50": 5085543,
+            "p95": 94567553
+          }
+        },
+        "tool_ns": {
+          "explicit": {
+            "p50": 30727696,
+            "p95": 55940836
+          },
+          "assisted": {
+            "p50": 30298316,
+            "p95": 79933204
+          },
+          "assisted_minus_explicit": {
+            "p50": 6578980,
+            "p95": 26410448
+          }
+        },
+        "hidden_tool_ns": {
+          "explicit": {
+            "p50": 103182513,
+            "p95": 690951425
+          },
+          "assisted": {
+            "p50": 96540957,
+            "p95": 601836098
+          },
+          "assisted_minus_explicit": {
+            "p50": 807202,
+            "p95": 104002506
+          }
+        },
+        "tool_bytes": {
+          "explicit": {
+            "p50": 13715,
+            "p95": 84722
+          },
+          "assisted": {
+            "p50": 13715,
+            "p95": 84722
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hidden_tool_bytes": {
+          "explicit": {
+            "p50": 55311,
+            "p95": 1111916
+          },
+          "assisted": {
+            "p50": 55311,
+            "p95": 1111916
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "initial_bytes": {
+          "explicit": {
+            "p50": 6443,
+            "p95": 8460
+          },
+          "assisted": {
+            "p50": 7898,
+            "p95": 11426
+          },
+          "assisted_minus_explicit": {
+            "p50": 1574,
+            "p95": 2966
+          }
+        },
+        "more": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "explicit": {
+            "p50": 6471,
+            "p95": 8488
+          },
+          "assisted": {
+            "p50": 7926,
+            "p95": 11454
+          },
+          "assisted_minus_explicit": {
+            "p50": 1574,
+            "p95": 2966
+          }
+        },
+        "files": {
+          "explicit": {
+            "p50": 1,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 1,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": -0.03691118059647969,
+          "p95": 0.5491145519001202
+        },
+        "task_bootstrap": {
+          "tasks": 3,
+          "matched_tasks": 3,
+          "draws": 10000,
+          "nonempty": 10000,
+          "seed": 196,
+          "median_reduction_ci95": [
+            -0.13165904973479292,
+            0.1984498499688373
+          ]
+        }
+      }
+    },
+    "new": {
+      "by_arm": {
+        "explicit": {
+          "sessions": 9,
+          "opened": 9,
+          "attempts": 9,
+          "corrections": 0,
+          "first_syntax_known": 9,
+          "first_syntax": 9,
+          "first_compile": 9,
+          "first_public": 9,
+          "first_independent": 9,
+          "first_verified": 9,
+          "first_on_time": 9,
+          "public": 9,
+          "completed": 9,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 9
+          },
+          "missed": {}
+        },
+        "assisted": {
+          "sessions": 9,
+          "opened": 9,
+          "attempts": 9,
+          "corrections": 0,
+          "first_syntax_known": 9,
+          "first_syntax": 9,
+          "first_compile": 9,
+          "first_public": 9,
+          "first_independent": 9,
+          "first_verified": 9,
+          "first_on_time": 9,
+          "public": 9,
+          "completed": 9,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 9
+          },
+          "missed": {}
+        }
+      },
+      "pairs": {
+        "n": 9,
+        "assisted_faster": 5,
+        "elapsed_ns": {
+          "explicit": {
+            "p50": 67880411406,
+            "p95": 90554988541
+          },
+          "assisted": {
+            "p50": 62409354432,
+            "p95": 84807569517
+          },
+          "assisted_minus_explicit": {
+            "p50": -5471056974,
+            "p95": 7136224999
+          }
+        },
+        "first_saved_ns": {
+          "explicit": {
+            "p50": 18051178968,
+            "p95": 29599077633
+          },
+          "assisted": {
+            "p50": 20248448861,
+            "p95": 28128858207
+          },
+          "assisted_minus_explicit": {
+            "p50": 324235753,
+            "p95": 6803505896
+          }
+        },
+        "saved_ns": {
+          "explicit": {
+            "p50": 18051178968,
+            "p95": 29599077633
+          },
+          "assisted": {
+            "p50": 20248448861,
+            "p95": 28128858207
+          },
+          "assisted_minus_explicit": {
+            "p50": 324235753,
+            "p95": 6803505896
+          }
+        },
+        "batch_wait_ns": {
+          "explicit": {
+            "p50": 5742920882,
+            "p95": 31478197330
+          },
+          "assisted": {
+            "p50": 5000890472,
+            "p95": 34612749297
+          },
+          "assisted_minus_explicit": {
+            "p50": -866704339,
+            "p95": 18098244111
+          }
+        },
+        "remote_wait_ns": {
+          "explicit": {
+            "p50": 36849883168,
+            "p95": 59773678416
+          },
+          "assisted": {
+            "p50": 33210623746,
+            "p95": 41914518693
+          },
+          "assisted_minus_explicit": {
+            "p50": -98134194,
+            "p95": 3726939804
+          }
+        },
+        "queue_ns": {
+          "explicit": {
+            "p50": 193327,
+            "p95": 371795
+          },
+          "assisted": {
+            "p50": 180027,
+            "p95": 331725
+          },
+          "assisted_minus_explicit": {
+            "p50": 22858,
+            "p95": 146408
+          }
+        },
+        "public_ns": {
+          "explicit": {
+            "p50": 53662494,
+            "p95": 330949588
+          },
+          "assisted": {
+            "p50": 55101695,
+            "p95": 362361877
+          },
+          "assisted_minus_explicit": {
+            "p50": 633478,
+            "p95": 31412289
+          }
+        },
+        "oracle_ns": {
+          "explicit": {
+            "p50": 168168920,
+            "p95": 991935479
+          },
+          "assisted": {
+            "p50": 187849450,
+            "p95": 744083606
+          },
+          "assisted_minus_explicit": {
+            "p50": 13570408,
+            "p95": 166290454
+          }
+        },
+        "tool_ns": {
+          "explicit": {
+            "p50": 36059787,
+            "p95": 259674665
+          },
+          "assisted": {
+            "p50": 40700466,
+            "p95": 70081523
+          },
+          "assisted_minus_explicit": {
+            "p50": -1240063,
+            "p95": 13272665
+          }
+        },
+        "hidden_tool_ns": {
+          "explicit": {
+            "p50": 86692394,
+            "p95": 706078546
+          },
+          "assisted": {
+            "p50": 93214549,
+            "p95": 535415813
+          },
+          "assisted_minus_explicit": {
+            "p50": 3878628,
+            "p95": 56966513
+          }
+        },
+        "tool_bytes": {
+          "explicit": {
+            "p50": 14839,
+            "p95": 84743
+          },
+          "assisted": {
+            "p50": 14875,
+            "p95": 84743
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 36
+          }
+        },
+        "hidden_tool_bytes": {
+          "explicit": {
+            "p50": 36037,
+            "p95": 1028455
+          },
+          "assisted": {
+            "p50": 36037,
+            "p95": 1028455
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 90
+          }
+        },
+        "initial_bytes": {
+          "explicit": {
+            "p50": 5319,
+            "p95": 5892
+          },
+          "assisted": {
+            "p50": 6520,
+            "p95": 7469
+          },
+          "assisted_minus_explicit": {
+            "p50": 1577,
+            "p95": 1976
+          }
+        },
+        "more": {
+          "explicit": {
+            "p50": 3,
+            "p95": 4
+          },
+          "assisted": {
+            "p50": 3,
+            "p95": 3
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 1
+          }
+        },
+        "extra_bytes": {
+          "explicit": {
+            "p50": 9415,
+            "p95": 9928
+          },
+          "assisted": {
+            "p50": 9415,
+            "p95": 9928
+          },
+          "assisted_minus_explicit": {
+            "p50": -103,
+            "p95": 3446
+          }
+        },
+        "repeated_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "explicit": {
+            "p50": 14762,
+            "p95": 15438
+          },
+          "assisted": {
+            "p50": 15744,
+            "p95": 16912
+          },
+          "assisted_minus_explicit": {
+            "p50": 1474,
+            "p95": 5422
+          }
+        },
+        "files": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.08059846516363933,
+          "p95": 0.20953365969567583
+        },
+        "task_bootstrap": {
+          "tasks": 3,
+          "matched_tasks": 3,
+          "draws": 10000,
+          "nonempty": 10000,
+          "seed": 196,
+          "median_reduction_ci95": [
+            -0.09187719155996077,
+            0.14775615165469358
+          ]
+        }
+      }
+    },
+    "refactor": {
+      "by_arm": {
+        "explicit": {
+          "sessions": 9,
+          "opened": 9,
+          "attempts": 9,
+          "corrections": 0,
+          "first_syntax_known": 9,
+          "first_syntax": 9,
+          "first_compile": 9,
+          "first_public": 9,
+          "first_independent": 9,
+          "first_verified": 9,
+          "first_on_time": 9,
+          "public": 9,
+          "completed": 9,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 9
+          },
+          "missed": {}
+        },
+        "assisted": {
+          "sessions": 9,
+          "opened": 9,
+          "attempts": 9,
+          "corrections": 0,
+          "first_syntax_known": 9,
+          "first_syntax": 9,
+          "first_compile": 9,
+          "first_public": 9,
+          "first_independent": 9,
+          "first_verified": 9,
+          "first_on_time": 9,
+          "public": 9,
+          "completed": 9,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 9
+          },
+          "missed": {}
+        }
+      },
+      "pairs": {
+        "n": 9,
+        "assisted_faster": 5,
+        "elapsed_ns": {
+          "explicit": {
+            "p50": 63428050670,
+            "p95": 344528661851
+          },
+          "assisted": {
+            "p50": 55988856527,
+            "p95": 76317174299
+          },
+          "assisted_minus_explicit": {
+            "p50": -10636178117,
+            "p95": 30975595565
+          }
+        },
+        "first_saved_ns": {
+          "explicit": {
+            "p50": 4029417019,
+            "p95": 5176411806
+          },
+          "assisted": {
+            "p50": 4254326713,
+            "p95": 5804695074
+          },
+          "assisted_minus_explicit": {
+            "p50": 124082962,
+            "p95": 2090411216
+          }
+        },
+        "saved_ns": {
+          "explicit": {
+            "p50": 4029417019,
+            "p95": 5176411806
+          },
+          "assisted": {
+            "p50": 4254326713,
+            "p95": 5804695074
+          },
+          "assisted_minus_explicit": {
+            "p50": 124082962,
+            "p95": 2090411216
+          }
+        },
+        "batch_wait_ns": {
+          "explicit": {
+            "p50": 8059482645,
+            "p95": 45849815591
+          },
+          "assisted": {
+            "p50": 5000946596,
+            "p95": 37495752769
+          },
+          "assisted_minus_explicit": {
+            "p50": -1239412361,
+            "p95": 5416369301
+          }
+        },
+        "remote_wait_ns": {
+          "explicit": {
+            "p50": 37074119806,
+            "p95": 315943366695
+          },
+          "assisted": {
+            "p50": 38032487738,
+            "p95": 63679975560
+          },
+          "assisted_minus_explicit": {
+            "p50": -2651146071,
+            "p95": 31348978649
+          }
+        },
+        "queue_ns": {
+          "explicit": {
+            "p50": 198274,
+            "p95": 669415
+          },
+          "assisted": {
+            "p50": 283788,
+            "p95": 372365
+          },
+          "assisted_minus_explicit": {
+            "p50": 23836,
+            "p95": 203124
+          }
+        },
+        "public_ns": {
+          "explicit": {
+            "p50": 67117279,
+            "p95": 281272602
+          },
+          "assisted": {
+            "p50": 80618822,
+            "p95": 383526074
+          },
+          "assisted_minus_explicit": {
+            "p50": 5732323,
+            "p95": 252486539
+          }
+        },
+        "oracle_ns": {
+          "explicit": {
+            "p50": 718109419,
+            "p95": 910121873
+          },
+          "assisted": {
+            "p50": 716382477,
+            "p95": 1452799441
+          },
+          "assisted_minus_explicit": {
+            "p50": 41471654,
+            "p95": 563322025
+          }
+        },
+        "tool_ns": {
+          "explicit": {
+            "p50": 46431763,
+            "p95": 95663156
+          },
+          "assisted": {
+            "p50": 41530150,
+            "p95": 115282082
+          },
+          "assisted_minus_explicit": {
+            "p50": 218799,
+            "p95": 74431509
+          }
+        },
+        "hidden_tool_ns": {
+          "explicit": {
+            "p50": 522661076,
+            "p95": 703618762
+          },
+          "assisted": {
+            "p50": 532544429,
+            "p95": 957835812
+          },
+          "assisted_minus_explicit": {
+            "p50": 8725158,
+            "p95": 435174736
+          }
+        },
+        "tool_bytes": {
+          "explicit": {
+            "p50": 83564,
+            "p95": 111652
+          },
+          "assisted": {
+            "p50": 83564,
+            "p95": 111652
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hidden_tool_bytes": {
+          "explicit": {
+            "p50": 1386589,
+            "p95": 1670062
+          },
+          "assisted": {
+            "p50": 1386589,
+            "p95": 1670062
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "initial_bytes": {
+          "explicit": {
+            "p50": 4314,
+            "p95": 10107
+          },
+          "assisted": {
+            "p50": 7428,
+            "p95": 14437
+          },
+          "assisted_minus_explicit": {
+            "p50": 3114,
+            "p95": 4330
+          }
+        },
+        "more": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "explicit": {
+            "p50": 4342,
+            "p95": 10135
+          },
+          "assisted": {
+            "p50": 7456,
+            "p95": 14465
+          },
+          "assisted_minus_explicit": {
+            "p50": 3114,
+            "p95": 4330
+          }
+        },
+        "files": {
+          "explicit": {
+            "p50": 1,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 1,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "explicit": {
+            "p50": 4,
+            "p95": 6
+          },
+          "assisted": {
+            "p50": 4,
+            "p95": 6
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.12232050658742477,
+          "p95": 0.8090249864974797
+        },
+        "task_bootstrap": {
+          "tasks": 3,
+          "matched_tasks": 3,
+          "draws": 10000,
+          "nonempty": 10000,
+          "seed": 196,
+          "median_reduction_ci95": [
+            -0.10834242739691824,
+            0.218015603300583
+          ]
+        }
+      }
+    }
+  },
+  "by_task": {
+    "D1": {
+      "by_arm": {
+        "explicit": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        },
+        "assisted": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "assisted_faster": 0,
+        "elapsed_ns": {
+          "explicit": {
+            "p50": 64741801785,
+            "p95": 77671344518
+          },
+          "assisted": {
+            "p50": 71770094029,
+            "p95": 84807569517
+          },
+          "assisted_minus_explicit": {
+            "p50": 7028292244,
+            "p95": 7136224999
+          }
+        },
+        "first_saved_ns": {
+          "explicit": {
+            "p50": 18051178968,
+            "p95": 24882174133
+          },
+          "assisted": {
+            "p50": 20248448861,
+            "p95": 24854684864
+          },
+          "assisted_minus_explicit": {
+            "p50": 4001745628,
+            "p95": 6803505896
+          }
+        },
+        "saved_ns": {
+          "explicit": {
+            "p50": 18051178968,
+            "p95": 24882174133
+          },
+          "assisted": {
+            "p50": 20248448861,
+            "p95": 24854684864
+          },
+          "assisted_minus_explicit": {
+            "p50": 4001745628,
+            "p95": 6803505896
+          }
+        },
+        "batch_wait_ns": {
+          "explicit": {
+            "p50": 5000750940,
+            "p95": 31478197330
+          },
+          "assisted": {
+            "p50": 13946637030,
+            "p95": 34612749297
+          },
+          "assisted_minus_explicit": {
+            "p50": 3134551967,
+            "p95": 8945886090
+          }
+        },
+        "remote_wait_ns": {
+          "explicit": {
+            "p50": 29946443955,
+            "p95": 41914623811
+          },
+          "assisted": {
+            "p50": 29946371359,
+            "p95": 41914518693
+          },
+          "assisted_minus_explicit": {
+            "p50": -105118,
+            "p95": -72596
+          }
+        },
+        "queue_ns": {
+          "explicit": {
+            "p50": 185317,
+            "p95": 208080
+          },
+          "assisted": {
+            "p50": 230938,
+            "p95": 331725
+          },
+          "assisted_minus_explicit": {
+            "p50": 29594,
+            "p95": 146408
+          }
+        },
+        "public_ns": {
+          "explicit": {
+            "p50": 46154439,
+            "p95": 73492804
+          },
+          "assisted": {
+            "p50": 46722537,
+            "p95": 74126282
+          },
+          "assisted_minus_explicit": {
+            "p50": 568098,
+            "p95": 633478
+          }
+        },
+        "oracle_ns": {
+          "explicit": {
+            "p50": 168168920,
+            "p95": 168229869
+          },
+          "assisted": {
+            "p50": 187849450,
+            "p95": 263904063
+          },
+          "assisted_minus_explicit": {
+            "p50": 19680530,
+            "p95": 166290454
+          }
+        },
+        "tool_ns": {
+          "explicit": {
+            "p50": 33368954,
+            "p95": 51020984
+          },
+          "assisted": {
+            "p50": 34541808,
+            "p95": 49780921
+          },
+          "assisted_minus_explicit": {
+            "p50": -1240063,
+            "p95": 1172854
+          }
+        },
+        "hidden_tool_ns": {
+          "explicit": {
+            "p50": 86692394,
+            "p95": 110483297
+          },
+          "assisted": {
+            "p50": 93214549,
+            "p95": 114361925
+          },
+          "assisted_minus_explicit": {
+            "p50": 3878628,
+            "p95": 6522155
+          }
+        },
+        "tool_bytes": {
+          "explicit": {
+            "p50": 10394,
+            "p95": 10394
+          },
+          "assisted": {
+            "p50": 10394,
+            "p95": 10406
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 12
+          }
+        },
+        "hidden_tool_bytes": {
+          "explicit": {
+            "p50": 36037,
+            "p95": 36037
+          },
+          "assisted": {
+            "p50": 36037,
+            "p95": 36079
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 42
+          }
+        },
+        "initial_bytes": {
+          "explicit": {
+            "p50": 5319,
+            "p95": 5319
+          },
+          "assisted": {
+            "p50": 6520,
+            "p95": 6520
+          },
+          "assisted_minus_explicit": {
+            "p50": 1201,
+            "p95": 1201
+          }
+        },
+        "more": {
+          "explicit": {
+            "p50": 3,
+            "p95": 4
+          },
+          "assisted": {
+            "p50": 3,
+            "p95": 3
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "explicit": {
+            "p50": 9415,
+            "p95": 9486
+          },
+          "assisted": {
+            "p50": 5513,
+            "p95": 9415
+          },
+          "assisted_minus_explicit": {
+            "p50": -3902,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "explicit": {
+            "p50": 14762,
+            "p95": 14833
+          },
+          "assisted": {
+            "p50": 12061,
+            "p95": 15963
+          },
+          "assisted_minus_explicit": {
+            "p50": -2701,
+            "p95": 1201
+          }
+        },
+        "files": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": -0.09187719155996077,
+          "p95": -0.012640718496388814
+        }
+      }
+    },
+    "D2": {
+      "by_arm": {
+        "explicit": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        },
+        "assisted": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "assisted_faster": 3,
+        "elapsed_ns": {
+          "explicit": {
+            "p50": 80007782868,
+            "p95": 90554988541
+          },
+          "assisted": {
+            "p50": 68186140769,
+            "p95": 76919886461
+          },
+          "assisted_minus_explicit": {
+            "p50": -11821642099,
+            "p95": -5471056974
+          }
+        },
+        "first_saved_ns": {
+          "explicit": {
+            "p50": 27228837099,
+            "p95": 29599077633
+          },
+          "assisted": {
+            "p50": 26164188706,
+            "p95": 28128858207
+          },
+          "assisted_minus_explicit": {
+            "p50": 324235753,
+            "p95": 900021108
+          }
+        },
+        "saved_ns": {
+          "explicit": {
+            "p50": 27228837099,
+            "p95": 29599077633
+          },
+          "assisted": {
+            "p50": 26164188706,
+            "p95": 28128858207
+          },
+          "assisted_minus_explicit": {
+            "p50": 324235753,
+            "p95": 900021108
+          }
+        },
+        "batch_wait_ns": {
+          "explicit": {
+            "p50": 5742920882,
+            "p95": 14072087539
+          },
+          "assisted": {
+            "p50": 5000770396,
+            "p95": 23841164993
+          },
+          "assisted_minus_explicit": {
+            "p50": -2644288149,
+            "p95": 18098244111
+          }
+        },
+        "remote_wait_ns": {
+          "explicit": {
+            "p50": 36937413679,
+            "p95": 59773678416
+          },
+          "assisted": {
+            "p50": 33210623746,
+            "p95": 37021181667
+          },
+          "assisted_minus_explicit": {
+            "p50": -3726789933,
+            "p95": 684563971
+          }
+        },
+        "queue_ns": {
+          "explicit": {
+            "p50": 129371,
+            "p95": 371795
+          },
+          "assisted": {
+            "p50": 173683,
+            "p95": 224747
+          },
+          "assisted_minus_explicit": {
+            "p50": 37396,
+            "p95": 95376
+          }
+        },
+        "public_ns": {
+          "explicit": {
+            "p50": 51649802,
+            "p95": 53662494
+          },
+          "assisted": {
+            "p50": 43297339,
+            "p95": 55101695
+          },
+          "assisted_minus_explicit": {
+            "p50": 1439201,
+            "p95": 13861618
+          }
+        },
+        "oracle_ns": {
+          "explicit": {
+            "p50": 77650871,
+            "p95": 116237174
+          },
+          "assisted": {
+            "p50": 88564351,
+            "p95": 91221279
+          },
+          "assisted_minus_explicit": {
+            "p50": 13570408,
+            "p95": 32228500
+          }
+        },
+        "tool_ns": {
+          "explicit": {
+            "p50": 27427801,
+            "p95": 36059787
+          },
+          "assisted": {
+            "p50": 33641276,
+            "p95": 40700466
+          },
+          "assisted_minus_explicit": {
+            "p50": 8084621,
+            "p95": 13272665
+          }
+        },
+        "hidden_tool_ns": {
+          "explicit": {
+            "p50": 51229790,
+            "p95": 71561374
+          },
+          "assisted": {
+            "p50": 52612257,
+            "p95": 63733055
+          },
+          "assisted_minus_explicit": {
+            "p50": 7170757,
+            "p95": 12503265
+          }
+        },
+        "tool_bytes": {
+          "explicit": {
+            "p50": 14839,
+            "p95": 14863
+          },
+          "assisted": {
+            "p50": 14875,
+            "p95": 14887
+          },
+          "assisted_minus_explicit": {
+            "p50": 24,
+            "p95": 36
+          }
+        },
+        "hidden_tool_bytes": {
+          "explicit": {
+            "p50": 32136,
+            "p95": 32196
+          },
+          "assisted": {
+            "p50": 32226,
+            "p95": 32256
+          },
+          "assisted_minus_explicit": {
+            "p50": 60,
+            "p95": 90
+          }
+        },
+        "initial_bytes": {
+          "explicit": {
+            "p50": 5892,
+            "p95": 5892
+          },
+          "assisted": {
+            "p50": 7469,
+            "p95": 7469
+          },
+          "assisted_minus_explicit": {
+            "p50": 1577,
+            "p95": 1577
+          }
+        },
+        "more": {
+          "explicit": {
+            "p50": 4,
+            "p95": 4
+          },
+          "assisted": {
+            "p50": 3,
+            "p95": 3
+          },
+          "assisted_minus_explicit": {
+            "p50": -1,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "explicit": {
+            "p50": 9518,
+            "p95": 9518
+          },
+          "assisted": {
+            "p50": 9415,
+            "p95": 9415
+          },
+          "assisted_minus_explicit": {
+            "p50": -103,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "explicit": {
+            "p50": 15438,
+            "p95": 15438
+          },
+          "assisted": {
+            "p50": 16912,
+            "p95": 16912
+          },
+          "assisted_minus_explicit": {
+            "p50": 1474,
+            "p95": 1577
+          }
+        },
+        "files": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.14775615165469358,
+          "p95": 0.15057262222308743
+        }
+      }
+    },
+    "D3": {
+      "by_arm": {
+        "explicit": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        },
+        "assisted": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "assisted_faster": 2,
+        "elapsed_ns": {
+          "explicit": {
+            "p50": 64923531909,
+            "p95": 65724191523
+          },
+          "assisted": {
+            "p50": 59137258498,
+            "p95": 75704224130
+          },
+          "assisted_minus_explicit": {
+            "p50": -5890196617,
+            "p95": 10780692221
+          }
+        },
+        "first_saved_ns": {
+          "explicit": {
+            "p50": 13628589285,
+            "p95": 13800024710
+          },
+          "assisted": {
+            "p50": 13480620196,
+            "p95": 13846299142
+          },
+          "assisted_minus_explicit": {
+            "p50": 217709857,
+            "p95": 725251594
+          }
+        },
+        "saved_ns": {
+          "explicit": {
+            "p50": 13628589285,
+            "p95": 13800024710
+          },
+          "assisted": {
+            "p50": 13480620196,
+            "p95": 13846299142
+          },
+          "assisted_minus_explicit": {
+            "p50": 217709857,
+            "p95": 725251594
+          }
+        },
+        "batch_wait_ns": {
+          "explicit": {
+            "p50": 9452494277,
+            "p95": 18382376928
+          },
+          "assisted": {
+            "p50": 13217794526,
+            "p95": 31574802855
+          },
+          "assisted_minus_explicit": {
+            "p50": 3765300249,
+            "p95": 13192425927
+          }
+        },
+        "remote_wait_ns": {
+          "explicit": {
+            "p50": 38114874498,
+            "p95": 43601506758
+          },
+          "assisted": {
+            "p50": 32524021890,
+            "p95": 32544195297
+          },
+          "assisted_minus_explicit": {
+            "p50": -5570679201,
+            "p95": -2629443563
+          }
+        },
+        "queue_ns": {
+          "explicit": {
+            "p50": 192692,
+            "p95": 208751
+          },
+          "assisted": {
+            "p50": 226664,
+            "p95": 273426
+          },
+          "assisted_minus_explicit": {
+            "p50": 17913,
+            "p95": 81684
+          }
+        },
+        "public_ns": {
+          "explicit": {
+            "p50": 34785034,
+            "p95": 50328198
+          },
+          "assisted": {
+            "p50": 33571169,
+            "p95": 47776980
+          },
+          "assisted_minus_explicit": {
+            "p50": -1213865,
+            "p95": 1859628
+          }
+        },
+        "oracle_ns": {
+          "explicit": {
+            "p50": 109937345,
+            "p95": 158100744
+          },
+          "assisted": {
+            "p50": 136237427,
+            "p95": 166738738
+          },
+          "assisted_minus_explicit": {
+            "p50": -8450661,
+            "p95": 56801393
+          }
+        },
+        "tool_ns": {
+          "explicit": {
+            "p50": 25538785,
+            "p95": 30654795
+          },
+          "assisted": {
+            "p50": 23784951,
+            "p95": 34600488
+          },
+          "assisted_minus_explicit": {
+            "p50": 640692,
+            "p95": 3945693
+          }
+        },
+        "hidden_tool_ns": {
+          "explicit": {
+            "p50": 80696616,
+            "p95": 110435206
+          },
+          "assisted": {
+            "p50": 70687706,
+            "p95": 101097259
+          },
+          "assisted_minus_explicit": {
+            "p50": -9337947,
+            "p95": -7651762
+          }
+        },
+        "tool_bytes": {
+          "explicit": {
+            "p50": 15733,
+            "p95": 15733
+          },
+          "assisted": {
+            "p50": 15733,
+            "p95": 15733
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hidden_tool_bytes": {
+          "explicit": {
+            "p50": 74078,
+            "p95": 74078
+          },
+          "assisted": {
+            "p50": 74076,
+            "p95": 74076
+          },
+          "assisted_minus_explicit": {
+            "p50": -2,
+            "p95": 0
+          }
+        },
+        "initial_bytes": {
+          "explicit": {
+            "p50": 7144,
+            "p95": 7144
+          },
+          "assisted": {
+            "p50": 8269,
+            "p95": 8269
+          },
+          "assisted_minus_explicit": {
+            "p50": 1125,
+            "p95": 1125
+          }
+        },
+        "more": {
+          "explicit": {
+            "p50": 1,
+            "p95": 1
+          },
+          "assisted": {
+            "p50": 1,
+            "p95": 1
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "explicit": {
+            "p50": 2022,
+            "p95": 2022
+          },
+          "assisted": {
+            "p50": 2022,
+            "p95": 2022
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "explicit": {
+            "p50": 9194,
+            "p95": 9194
+          },
+          "assisted": {
+            "p50": 10319,
+            "p95": 10319
+          },
+          "assisted_minus_explicit": {
+            "p50": 1125,
+            "p95": 1125
+          }
+        },
+        "files": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.10022082999217907,
+          "p95": 0.10348971490026848
+        }
+      }
+    },
+    "D4": {
+      "by_arm": {
+        "explicit": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        },
+        "assisted": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "assisted_faster": 0,
+        "elapsed_ns": {
+          "explicit": {
+            "p50": 42062069175,
+            "p95": 73501629050
+          },
+          "assisted": {
+            "p50": 58671474211,
+            "p95": 76214660954
+          },
+          "assisted_minus_explicit": {
+            "p50": 3485421659,
+            "p95": 16609405036
+          }
+        },
+        "first_saved_ns": {
+          "explicit": {
+            "p50": 5064784925,
+            "p95": 5253250538
+          },
+          "assisted": {
+            "p50": 4164488311,
+            "p95": 4766528367
+          },
+          "assisted_minus_explicit": {
+            "p50": -748671724,
+            "p95": -298256558
+          }
+        },
+        "saved_ns": {
+          "explicit": {
+            "p50": 5064784925,
+            "p95": 5253250538
+          },
+          "assisted": {
+            "p50": 4164488311,
+            "p95": 4766528367
+          },
+          "assisted_minus_explicit": {
+            "p50": -748671724,
+            "p95": -298256558
+          }
+        },
+        "batch_wait_ns": {
+          "explicit": {
+            "p50": 5000758173,
+            "p95": 39833699374
+          },
+          "assisted": {
+            "p50": 9116413181,
+            "p95": 34678367055
+          },
+          "assisted_minus_explicit": {
+            "p50": 6001,
+            "p95": 4115690314
+          }
+        },
+        "remote_wait_ns": {
+          "explicit": {
+            "p50": 28603144751,
+            "p95": 32148186273
+          },
+          "assisted": {
+            "p50": 36769765532,
+            "p95": 45390572719
+          },
+          "assisted_minus_explicit": {
+            "p50": 8166620781,
+            "p95": 13242386446
+          }
+        },
+        "queue_ns": {
+          "explicit": {
+            "p50": 272265,
+            "p95": 273323
+          },
+          "assisted": {
+            "p50": 267511,
+            "p95": 286041
+          },
+          "assisted_minus_explicit": {
+            "p50": -5812,
+            "p95": 38641
+          }
+        },
+        "public_ns": {
+          "explicit": {
+            "p50": 27840339,
+            "p95": 31558136
+          },
+          "assisted": {
+            "p50": 34413691,
+            "p95": 38915475
+          },
+          "assisted_minus_explicit": {
+            "p50": 7273752,
+            "p95": 7357339
+          }
+        },
+        "oracle_ns": {
+          "explicit": {
+            "p50": 135141746,
+            "p95": 391522462
+          },
+          "assisted": {
+            "p50": 140242185,
+            "p95": 169471403
+          },
+          "assisted_minus_explicit": {
+            "p50": -7138039,
+            "p95": 48813965
+          }
+        },
+        "tool_ns": {
+          "explicit": {
+            "p50": 18318910,
+            "p95": 22362172
+          },
+          "assisted": {
+            "p50": 24090580,
+            "p95": 28941152
+          },
+          "assisted_minus_explicit": {
+            "p50": 6404057,
+            "p95": 6578980
+          }
+        },
+        "hidden_tool_ns": {
+          "explicit": {
+            "p50": 103182513,
+            "p95": 114107873
+          },
+          "assisted": {
+            "p50": 96540957,
+            "p95": 123575685
+          },
+          "assisted_minus_explicit": {
+            "p50": -8942100,
+            "p95": 37040955
+          }
+        },
+        "tool_bytes": {
+          "explicit": {
+            "p50": 10328,
+            "p95": 10328
+          },
+          "assisted": {
+            "p50": 10328,
+            "p95": 10328
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hidden_tool_bytes": {
+          "explicit": {
+            "p50": 55311,
+            "p95": 55311
+          },
+          "assisted": {
+            "p50": 55311,
+            "p95": 55311
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "initial_bytes": {
+          "explicit": {
+            "p50": 6443,
+            "p95": 6443
+          },
+          "assisted": {
+            "p50": 7898,
+            "p95": 7898
+          },
+          "assisted_minus_explicit": {
+            "p50": 1455,
+            "p95": 1455
+          }
+        },
+        "more": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "explicit": {
+            "p50": 6471,
+            "p95": 6471
+          },
+          "assisted": {
+            "p50": 7926,
+            "p95": 7926
+          },
+          "assisted_minus_explicit": {
+            "p50": 1455,
+            "p95": 1455
+          }
+        },
+        "files": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": -0.09100212759845405,
+          "p95": -0.03691118059647969
+        }
+      }
+    },
+    "D5": {
+      "by_arm": {
+        "explicit": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        },
+        "assisted": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "assisted_faster": 1,
+        "elapsed_ns": {
+          "explicit": {
+            "p50": 43952799353,
+            "p95": 81705690610
+          },
+          "assisted": {
+            "p50": 49739583149,
+            "p95": 51102035941
+          },
+          "assisted_minus_explicit": {
+            "p50": 5786783796,
+            "p95": 13255451360
+          }
+        },
+        "first_saved_ns": {
+          "explicit": {
+            "p50": 3922623786,
+            "p95": 5646975516
+          },
+          "assisted": {
+            "p50": 3620370227,
+            "p95": 3931743484
+          },
+          "assisted_minus_explicit": {
+            "p50": 9119698,
+            "p95": 255672805
+          }
+        },
+        "saved_ns": {
+          "explicit": {
+            "p50": 3922623786,
+            "p95": 5646975516
+          },
+          "assisted": {
+            "p50": 3620370227,
+            "p95": 3931743484
+          },
+          "assisted_minus_explicit": {
+            "p50": 9119698,
+            "p95": 255672805
+          }
+        },
+        "batch_wait_ns": {
+          "explicit": {
+            "p50": 6468880002,
+            "p95": 13006644354
+          },
+          "assisted": {
+            "p50": 5000886673,
+            "p95": 11145002192
+          },
+          "assisted_minus_explicit": {
+            "p50": -63209,
+            "p95": 4676122190
+          }
+        },
+        "remote_wait_ns": {
+          "explicit": {
+            "p50": 33304873955,
+            "p95": 64776422470
+          },
+          "assisted": {
+            "p50": 36336663522,
+            "p95": 41489441835
+          },
+          "assisted_minus_explicit": {
+            "p50": 8184567880,
+            "p95": 8323656365
+          }
+        },
+        "queue_ns": {
+          "explicit": {
+            "p50": 173646,
+            "p95": 246406
+          },
+          "assisted": {
+            "p50": 181421,
+            "p95": 214027
+          },
+          "assisted_minus_explicit": {
+            "p50": 3033,
+            "p95": 40381
+          }
+        },
+        "public_ns": {
+          "explicit": {
+            "p50": 41497370,
+            "p95": 42224442
+          },
+          "assisted": {
+            "p50": 43503345,
+            "p95": 50768925
+          },
+          "assisted_minus_explicit": {
+            "p50": 8544483,
+            "p95": 17591365
+          }
+        },
+        "oracle_ns": {
+          "explicit": {
+            "p50": 84300956,
+            "p95": 94345639
+          },
+          "assisted": {
+            "p50": 95043219,
+            "p95": 97454647
+          },
+          "assisted_minus_explicit": {
+            "p50": 13153691,
+            "p95": 17666315
+          }
+        },
+        "tool_ns": {
+          "explicit": {
+            "p50": 30727696,
+            "p95": 31677010
+          },
+          "assisted": {
+            "p50": 30298316,
+            "p95": 38784321
+          },
+          "assisted_minus_explicit": {
+            "p50": 8056625,
+            "p95": 11806088
+          }
+        },
+        "hidden_tool_ns": {
+          "explicit": {
+            "p50": 58327360,
+            "p95": 66380604
+          },
+          "assisted": {
+            "p50": 67187806,
+            "p95": 68876134
+          },
+          "assisted_minus_explicit": {
+            "p50": 5036189,
+            "p95": 10548774
+          }
+        },
+        "tool_bytes": {
+          "explicit": {
+            "p50": 13715,
+            "p95": 13715
+          },
+          "assisted": {
+            "p50": 13715,
+            "p95": 13715
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hidden_tool_bytes": {
+          "explicit": {
+            "p50": 45508,
+            "p95": 45508
+          },
+          "assisted": {
+            "p50": 45508,
+            "p95": 45508
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "initial_bytes": {
+          "explicit": {
+            "p50": 8460,
+            "p95": 8460
+          },
+          "assisted": {
+            "p50": 11426,
+            "p95": 11426
+          },
+          "assisted_minus_explicit": {
+            "p50": 2966,
+            "p95": 2966
+          }
+        },
+        "more": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "explicit": {
+            "p50": 8488,
+            "p95": 8488
+          },
+          "assisted": {
+            "p50": 11454,
+            "p95": 11454
+          },
+          "assisted_minus_explicit": {
+            "p50": 2966,
+            "p95": 2966
+          }
+        },
+        "files": {
+          "explicit": {
+            "p50": 1,
+            "p95": 1
+          },
+          "assisted": {
+            "p50": 1,
+            "p95": 1
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": -0.13165904973479292,
+          "p95": 0.5491145519001202
+        }
+      }
+    },
+    "D6": {
+      "by_arm": {
+        "explicit": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        },
+        "assisted": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "assisted_faster": 2,
+        "elapsed_ns": {
+          "explicit": {
+            "p50": 63428050670,
+            "p95": 344528661851
+          },
+          "assisted": {
+            "p50": 49599745937,
+            "p95": 65796365849
+          },
+          "assisted_minus_explicit": {
+            "p50": -13828304733,
+            "p95": 5914132836
+          }
+        },
+        "first_saved_ns": {
+          "explicit": {
+            "p50": 3263436158,
+            "p95": 4431108484
+          },
+          "assisted": {
+            "p50": 3387519120,
+            "p95": 3451044024
+          },
+          "assisted_minus_explicit": {
+            "p50": 124082962,
+            "p95": 417995316
+          }
+        },
+        "saved_ns": {
+          "explicit": {
+            "p50": 3263436158,
+            "p95": 4431108484
+          },
+          "assisted": {
+            "p50": 3387519120,
+            "p95": 3451044024
+          },
+          "assisted_minus_explicit": {
+            "p50": 124082962,
+            "p95": 417995316
+          }
+        },
+        "batch_wait_ns": {
+          "explicit": {
+            "p50": 22735924956,
+            "p95": 25552246448
+          },
+          "assisted": {
+            "p50": 18595876891,
+            "p95": 24312834087
+          },
+          "assisted_minus_explicit": {
+            "p50": -1239412361,
+            "p95": 219859851
+          }
+        },
+        "remote_wait_ns": {
+          "explicit": {
+            "p50": 36261017230,
+            "p95": 315943366695
+          },
+          "assisted": {
+            "p50": 38032487738,
+            "p95": 38114434753
+          },
+          "assisted_minus_explicit": {
+            "p50": -8642746969,
+            "p95": 5570190023
+          }
+        },
+        "queue_ns": {
+          "explicit": {
+            "p50": 174439,
+            "p95": 179350
+          },
+          "assisted": {
+            "p50": 170903,
+            "p95": 283788
+          },
+          "assisted_minus_explicit": {
+            "p50": 6701,
+            "p95": 104438
+          }
+        },
+        "public_ns": {
+          "explicit": {
+            "p50": 54972836,
+            "p95": 64994990
+          },
+          "assisted": {
+            "p50": 60705159,
+            "p95": 81064826
+          },
+          "assisted_minus_explicit": {
+            "p50": 5732323,
+            "p95": 45864651
+          }
+        },
+        "oracle_ns": {
+          "explicit": {
+            "p50": 122288938,
+            "p95": 144983359
+          },
+          "assisted": {
+            "p50": 142188575,
+            "p95": 146867774
+          },
+          "assisted_minus_explicit": {
+            "p50": 19899637,
+            "p95": 41471654
+          }
+        },
+        "tool_ns": {
+          "explicit": {
+            "p50": 41311351,
+            "p95": 46431763
+          },
+          "assisted": {
+            "p50": 24983311,
+            "p95": 41530150
+          },
+          "assisted_minus_explicit": {
+            "p50": 218799,
+            "p95": 610714
+          }
+        },
+        "hidden_tool_ns": {
+          "explicit": {
+            "p50": 87336584,
+            "p95": 97721745
+          },
+          "assisted": {
+            "p50": 70085974,
+            "p95": 96061742
+          },
+          "assisted_minus_explicit": {
+            "p50": -443228,
+            "p95": 8725158
+          }
+        },
+        "tool_bytes": {
+          "explicit": {
+            "p50": 30579,
+            "p95": 30579
+          },
+          "assisted": {
+            "p50": 30579,
+            "p95": 30579
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hidden_tool_bytes": {
+          "explicit": {
+            "p50": 90700,
+            "p95": 90700
+          },
+          "assisted": {
+            "p50": 90700,
+            "p95": 90700
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "initial_bytes": {
+          "explicit": {
+            "p50": 10107,
+            "p95": 10107
+          },
+          "assisted": {
+            "p50": 14437,
+            "p95": 14437
+          },
+          "assisted_minus_explicit": {
+            "p50": 4330,
+            "p95": 4330
+          }
+        },
+        "more": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "explicit": {
+            "p50": 10135,
+            "p95": 10135
+          },
+          "assisted": {
+            "p50": 14465,
+            "p95": 14465
+          },
+          "assisted_minus_explicit": {
+            "p50": 4330,
+            "p95": 4330
+          }
+        },
+        "files": {
+          "explicit": {
+            "p50": 1,
+            "p95": 1
+          },
+          "assisted": {
+            "p50": 1,
+            "p95": 1
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "explicit": {
+            "p50": 4,
+            "p95": 4
+          },
+          "assisted": {
+            "p50": 4,
+            "p95": 4
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.218015603300583,
+          "p95": 0.8090249864974797
+        }
+      }
+    },
+    "P1": {
+      "by_arm": {
+        "explicit": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        },
+        "assisted": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "assisted_faster": 2,
+        "elapsed_ns": {
+          "explicit": {
+            "p50": 58656125731,
+            "p95": 76095199216
+          },
+          "assisted": {
+            "p50": 52534377047,
+            "p95": 60150693639
+          },
+          "assisted_minus_explicit": {
+            "p50": -8416683233,
+            "p95": 4628298301
+          }
+        },
+        "first_saved_ns": {
+          "explicit": {
+            "p50": 9694677230,
+            "p95": 14213764666
+          },
+          "assisted": {
+            "p50": 11462740066,
+            "p95": 13094627093
+          },
+          "assisted_minus_explicit": {
+            "p50": -1119137573,
+            "p95": 1768062836
+          }
+        },
+        "saved_ns": {
+          "explicit": {
+            "p50": 9694677230,
+            "p95": 14213764666
+          },
+          "assisted": {
+            "p50": 11462740066,
+            "p95": 13094627093
+          },
+          "assisted_minus_explicit": {
+            "p50": -1119137573,
+            "p95": 1768062836
+          }
+        },
+        "batch_wait_ns": {
+          "explicit": {
+            "p50": 7592477897,
+            "p95": 28438962460
+          },
+          "assisted": {
+            "p50": 5000828265,
+            "p95": 19583876664
+          },
+          "assisted_minus_explicit": {
+            "p50": -2591649632,
+            "p95": -866704339
+          }
+        },
+        "remote_wait_ns": {
+          "explicit": {
+            "p50": 36849883168,
+            "p95": 41255744268
+          },
+          "assisted": {
+            "p50": 36937507595,
+            "p95": 37605570424
+          },
+          "assisted_minus_explicit": {
+            "p50": -3650173844,
+            "p95": 3726939804
+          }
+        },
+        "queue_ns": {
+          "explicit": {
+            "p50": 224082,
+            "p95": 228631
+          },
+          "assisted": {
+            "p50": 180027,
+            "p95": 205035
+          },
+          "assisted_minus_explicit": {
+            "p50": -44055,
+            "p95": 11708
+          }
+        },
+        "public_ns": {
+          "explicit": {
+            "p50": 86581241,
+            "p95": 330949588
+          },
+          "assisted": {
+            "p50": 105315844,
+            "p95": 362361877
+          },
+          "assisted_minus_explicit": {
+            "p50": 19678961,
+            "p95": 31412289
+          }
+        },
+        "oracle_ns": {
+          "explicit": {
+            "p50": 743239729,
+            "p95": 991935479
+          },
+          "assisted": {
+            "p50": 580078875,
+            "p95": 744083606
+          },
+          "assisted_minus_explicit": {
+            "p50": -163160854,
+            "p95": 141822036
+          }
+        },
+        "tool_ns": {
+          "explicit": {
+            "p50": 63294749,
+            "p95": 259674665
+          },
+          "assisted": {
+            "p50": 53790668,
+            "p95": 70081523
+          },
+          "assisted_minus_explicit": {
+            "p50": -20200289,
+            "p95": 6786774
+          }
+        },
+        "hidden_tool_ns": {
+          "explicit": {
+            "p50": 562242129,
+            "p95": 706078546
+          },
+          "assisted": {
+            "p50": 452725639,
+            "p95": 535415813
+          },
+          "assisted_minus_explicit": {
+            "p50": -109516490,
+            "p95": 56966513
+          }
+        },
+        "tool_bytes": {
+          "explicit": {
+            "p50": 84743,
+            "p95": 84743
+          },
+          "assisted": {
+            "p50": 84743,
+            "p95": 84743
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hidden_tool_bytes": {
+          "explicit": {
+            "p50": 1028455,
+            "p95": 1028455
+          },
+          "assisted": {
+            "p50": 1028455,
+            "p95": 1028455
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "initial_bytes": {
+          "explicit": {
+            "p50": 3812,
+            "p95": 3812
+          },
+          "assisted": {
+            "p50": 5788,
+            "p95": 5788
+          },
+          "assisted_minus_explicit": {
+            "p50": 1976,
+            "p95": 1976
+          }
+        },
+        "more": {
+          "explicit": {
+            "p50": 2,
+            "p95": 3
+          },
+          "assisted": {
+            "p50": 1,
+            "p95": 3
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 1
+          }
+        },
+        "extra_bytes": {
+          "explicit": {
+            "p50": 6482,
+            "p95": 9928
+          },
+          "assisted": {
+            "p50": 2509,
+            "p95": 9928
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 3446
+          }
+        },
+        "repeated_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "explicit": {
+            "p50": 10322,
+            "p95": 13768
+          },
+          "assisted": {
+            "p50": 8325,
+            "p95": 15744
+          },
+          "assisted_minus_explicit": {
+            "p50": 1976,
+            "p95": 5422
+          }
+        },
+        "files": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.1434919733976182,
+          "p95": 0.20953365969567583
+        }
+      }
+    },
+    "P2": {
+      "by_arm": {
+        "explicit": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        },
+        "assisted": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "assisted_faster": 1,
+        "elapsed_ns": {
+          "explicit": {
+            "p50": 51292596265,
+            "p95": 350664858429
+          },
+          "assisted": {
+            "p50": 69369497168,
+            "p95": 77038067813
+          },
+          "assisted_minus_explicit": {
+            "p50": 4722819625,
+            "p95": 26494958974
+          }
+        },
+        "first_saved_ns": {
+          "explicit": {
+            "p50": 4358645176,
+            "p95": 4875588490
+          },
+          "assisted": {
+            "p50": 3850068796,
+            "p95": 4690060972
+          },
+          "assisted_minus_explicit": {
+            "p50": -508576380,
+            "p95": -185527518
+          }
+        },
+        "saved_ns": {
+          "explicit": {
+            "p50": 4358645176,
+            "p95": 4875588490
+          },
+          "assisted": {
+            "p50": 3850068796,
+            "p95": 4690060972
+          },
+          "assisted_minus_explicit": {
+            "p50": -508576380,
+            "p95": -185527518
+          }
+        },
+        "batch_wait_ns": {
+          "explicit": {
+            "p50": 10084114298,
+            "p95": 29845958798
+          },
+          "assisted": {
+            "p50": 15593431789,
+            "p95": 34396277745
+          },
+          "assisted_minus_explicit": {
+            "p50": 4550318947,
+            "p95": 5509317491
+          }
+        },
+        "remote_wait_ns": {
+          "explicit": {
+            "p50": 36849836791,
+            "p95": 315943311141
+          },
+          "assisted": {
+            "p50": 36571915305,
+            "p95": 61788211326
+          },
+          "assisted_minus_explicit": {
+            "p50": -277921486,
+            "p95": 25097181295
+          }
+        },
+        "queue_ns": {
+          "explicit": {
+            "p50": 229848,
+            "p95": 242266
+          },
+          "assisted": {
+            "p50": 202702,
+            "p95": 222984
+          },
+          "assisted_minus_explicit": {
+            "p50": -27146,
+            "p95": 36311
+          }
+        },
+        "public_ns": {
+          "explicit": {
+            "p50": 105253223,
+            "p95": 331155592
+          },
+          "assisted": {
+            "p50": 80158104,
+            "p95": 201265945
+          },
+          "assisted_minus_explicit": {
+            "p50": -39129298,
+            "p95": 119620110
+          }
+        },
+        "oracle_ns": {
+          "explicit": {
+            "p50": 720426302,
+            "p95": 974750393
+          },
+          "assisted": {
+            "p50": 552204535,
+            "p95": 723593703
+          },
+          "assisted_minus_explicit": {
+            "p50": -251156690,
+            "p95": -168221767
+          }
+        },
+        "tool_ns": {
+          "explicit": {
+            "p50": 73733403,
+            "p95": 266232208
+          },
+          "assisted": {
+            "p50": 57760123,
+            "p95": 61187040
+          },
+          "assisted_minus_explicit": {
+            "p50": -33766820,
+            "p95": 2592484
+          }
+        },
+        "hidden_tool_ns": {
+          "explicit": {
+            "p50": 542465810,
+            "p95": 690243788
+          },
+          "assisted": {
+            "p50": 375799291,
+            "p95": 545852159
+          },
+          "assisted_minus_explicit": {
+            "p50": -166666519,
+            "p95": -144391629
+          }
+        },
+        "tool_bytes": {
+          "explicit": {
+            "p50": 84734,
+            "p95": 84734
+          },
+          "assisted": {
+            "p50": 84734,
+            "p95": 84734
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hidden_tool_bytes": {
+          "explicit": {
+            "p50": 999479,
+            "p95": 999479
+          },
+          "assisted": {
+            "p50": 999479,
+            "p95": 999479
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "initial_bytes": {
+          "explicit": {
+            "p50": 3706,
+            "p95": 3706
+          },
+          "assisted": {
+            "p50": 5271,
+            "p95": 5271
+          },
+          "assisted_minus_explicit": {
+            "p50": 1565,
+            "p95": 1565
+          }
+        },
+        "more": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "explicit": {
+            "p50": 3734,
+            "p95": 3734
+          },
+          "assisted": {
+            "p50": 5299,
+            "p95": 5299
+          },
+          "assisted_minus_explicit": {
+            "p50": 1565,
+            "p95": 1565
+          }
+        },
+        "files": {
+          "explicit": {
+            "p50": 1,
+            "p95": 1
+          },
+          "assisted": {
+            "p50": 1,
+            "p95": 1
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": -0.09207604935027747,
+          "p95": 0.8021772199279403
+        }
+      }
+    },
+    "P3": {
+      "by_arm": {
+        "explicit": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        },
+        "assisted": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "assisted_faster": 0,
+        "elapsed_ns": {
+          "explicit": {
+            "p50": 47334036415,
+            "p95": 69943469463
+          },
+          "assisted": {
+            "p50": 79348647229,
+            "p95": 80507704984
+          },
+          "assisted_minus_explicit": {
+            "p50": 17670112362,
+            "p95": 33173668569
+          }
+        },
+        "first_saved_ns": {
+          "explicit": {
+            "p50": 3977643752,
+            "p95": 4861223397
+          },
+          "assisted": {
+            "p50": 4032907315,
+            "p95": 4049121921
+          },
+          "assisted_minus_explicit": {
+            "p50": 55263563,
+            "p95": 258004201
+          }
+        },
+        "saved_ns": {
+          "explicit": {
+            "p50": 3977643752,
+            "p95": 4861223397
+          },
+          "assisted": {
+            "p50": 4032907315,
+            "p95": 4049121921
+          },
+          "assisted_minus_explicit": {
+            "p50": 55263563,
+            "p95": 258004201
+          }
+        },
+        "batch_wait_ns": {
+          "explicit": {
+            "p50": 11230993443,
+            "p95": 36252693313
+          },
+          "assisted": {
+            "p50": 24659238258,
+            "p95": 34451452201
+          },
+          "assisted_minus_explicit": {
+            "p50": -1801241112,
+            "p95": 16394951293
+          }
+        },
+        "remote_wait_ns": {
+          "explicit": {
+            "p50": 30788113860,
+            "p95": 32125399220
+          },
+          "assisted": {
+            "p50": 40895134029,
+            "p95": 68842454041
+          },
+          "assisted_minus_explicit": {
+            "p50": 10948414677,
+            "p95": 36717054821
+          }
+        },
+        "queue_ns": {
+          "explicit": {
+            "p50": 227550,
+            "p95": 238831
+          },
+          "assisted": {
+            "p50": 254284,
+            "p95": 340959
+          },
+          "assisted_minus_explicit": {
+            "p50": 15453,
+            "p95": 119983
+          }
+        },
+        "public_ns": {
+          "explicit": {
+            "p50": 70493152,
+            "p95": 108435982
+          },
+          "assisted": {
+            "p50": 82853263,
+            "p95": 222017525
+          },
+          "assisted_minus_explicit": {
+            "p50": 15995929,
+            "p95": 113581543
+          }
+        },
+        "oracle_ns": {
+          "explicit": {
+            "p50": 682356635,
+            "p95": 782508092
+          },
+          "assisted": {
+            "p50": 727315272,
+            "p95": 1211165892
+          },
+          "assisted_minus_explicit": {
+            "p50": 114103158,
+            "p95": 428657800
+          }
+        },
+        "tool_ns": {
+          "explicit": {
+            "p50": 49919668,
+            "p95": 70307925
+          },
+          "assisted": {
+            "p50": 59366407,
+            "p95": 62622525
+          },
+          "assisted_minus_explicit": {
+            "p50": 9446739,
+            "p95": 17736086
+          }
+        },
+        "hidden_tool_ns": {
+          "explicit": {
+            "p50": 450195275,
+            "p95": 543226121
+          },
+          "assisted": {
+            "p50": 483764686,
+            "p95": 550342612
+          },
+          "assisted_minus_explicit": {
+            "p50": -59461435,
+            "p95": 100147337
+          }
+        },
+        "tool_bytes": {
+          "explicit": {
+            "p50": 84758,
+            "p95": 84758
+          },
+          "assisted": {
+            "p50": 84758,
+            "p95": 84758
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hidden_tool_bytes": {
+          "explicit": {
+            "p50": 1025681,
+            "p95": 1025681
+          },
+          "assisted": {
+            "p50": 1025681,
+            "p95": 1025681
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "initial_bytes": {
+          "explicit": {
+            "p50": 3891,
+            "p95": 3891
+          },
+          "assisted": {
+            "p50": 5490,
+            "p95": 5490
+          },
+          "assisted_minus_explicit": {
+            "p50": 1599,
+            "p95": 1599
+          }
+        },
+        "more": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "explicit": {
+            "p50": 3919,
+            "p95": 3919
+          },
+          "assisted": {
+            "p50": 5518,
+            "p95": 5518
+          },
+          "assisted_minus_explicit": {
+            "p50": 1599,
+            "p95": 1599
+          }
+        },
+        "files": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": -0.40238337588969864,
+          "p95": -0.13446827614085288
+        }
+      }
+    },
+    "P4": {
+      "by_arm": {
+        "explicit": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        },
+        "assisted": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "assisted_faster": 3,
+        "elapsed_ns": {
+          "explicit": {
+            "p50": 56848382691,
+            "p95": 70219979401
+          },
+          "assisted": {
+            "p50": 42603565761,
+            "p95": 45566829675
+          },
+          "assisted_minus_explicit": {
+            "p50": -11281553016,
+            "p95": -8868849558
+          }
+        },
+        "first_saved_ns": {
+          "explicit": {
+            "p50": 3329552155,
+            "p95": 3571426846
+          },
+          "assisted": {
+            "p50": 3595837691,
+            "p95": 3628719228
+          },
+          "assisted_minus_explicit": {
+            "p50": 57292382,
+            "p95": 266285536
+          }
+        },
+        "saved_ns": {
+          "explicit": {
+            "p50": 3329552155,
+            "p95": 3571426846
+          },
+          "assisted": {
+            "p50": 3595837691,
+            "p95": 3628719228
+          },
+          "assisted_minus_explicit": {
+            "p50": 57292382,
+            "p95": 266285536
+          }
+        },
+        "batch_wait_ns": {
+          "explicit": {
+            "p50": 8735483822,
+            "p95": 20277602057
+          },
+          "assisted": {
+            "p50": 5000639240,
+            "p95": 5000775164
+          },
+          "assisted_minus_explicit": {
+            "p50": -8067444700,
+            "p95": -2116032426
+          }
+        },
+        "remote_wait_ns": {
+          "explicit": {
+            "p50": 37844551334,
+            "p95": 59773619656
+          },
+          "assisted": {
+            "p50": 36937471207,
+            "p95": 37020252613
+          },
+          "assisted_minus_explicit": {
+            "p50": -824298721,
+            "p95": 3938117419
+          }
+        },
+        "queue_ns": {
+          "explicit": {
+            "p50": 303650,
+            "p95": 334722
+          },
+          "assisted": {
+            "p50": 216843,
+            "p95": 247294
+          },
+          "assisted_minus_explicit": {
+            "p50": -56356,
+            "p95": -19257
+          }
+        },
+        "public_ns": {
+          "explicit": {
+            "p50": 74704527,
+            "p95": 77211283
+          },
+          "assisted": {
+            "p50": 105265008,
+            "p95": 111512052
+          },
+          "assisted_minus_explicit": {
+            "p50": 30560481,
+            "p95": 34300769
+          }
+        },
+        "oracle_ns": {
+          "explicit": {
+            "p50": 798405904,
+            "p95": 868549309
+          },
+          "assisted": {
+            "p50": 791927724,
+            "p95": 803491447
+          },
+          "assisted_minus_explicit": {
+            "p50": 5085543,
+            "p95": 94567553
+          }
+        },
+        "tool_ns": {
+          "explicit": {
+            "p50": 50560267,
+            "p95": 55940836
+          },
+          "assisted": {
+            "p50": 76970715,
+            "p95": 79933204
+          },
+          "assisted_minus_explicit": {
+            "p50": 23992368,
+            "p95": 26410448
+          }
+        },
+        "hidden_tool_ns": {
+          "explicit": {
+            "p50": 605545521,
+            "p95": 690951425
+          },
+          "assisted": {
+            "p50": 600014070,
+            "p95": 601836098
+          },
+          "assisted_minus_explicit": {
+            "p50": -5531451,
+            "p95": 104002506
+          }
+        },
+        "tool_bytes": {
+          "explicit": {
+            "p50": 84722,
+            "p95": 84722
+          },
+          "assisted": {
+            "p50": 84722,
+            "p95": 84722
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hidden_tool_bytes": {
+          "explicit": {
+            "p50": 1111916,
+            "p95": 1111916
+          },
+          "assisted": {
+            "p50": 1111916,
+            "p95": 1111916
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "initial_bytes": {
+          "explicit": {
+            "p50": 3829,
+            "p95": 3829
+          },
+          "assisted": {
+            "p50": 5403,
+            "p95": 5403
+          },
+          "assisted_minus_explicit": {
+            "p50": 1574,
+            "p95": 1574
+          }
+        },
+        "more": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "explicit": {
+            "p50": 3857,
+            "p95": 3857
+          },
+          "assisted": {
+            "p50": 5431,
+            "p95": 5431
+          },
+          "assisted_minus_explicit": {
+            "p50": 1574,
+            "p95": 1574
+          }
+        },
+        "files": {
+          "explicit": {
+            "p50": 1,
+            "p95": 1
+          },
+          "assisted": {
+            "p50": 1,
+            "p95": 1
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.1984498499688373,
+          "p95": 0.39328427429881463
+        }
+      }
+    },
+    "P5": {
+      "by_arm": {
+        "explicit": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        },
+        "assisted": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "assisted_faster": 1,
+        "elapsed_ns": {
+          "explicit": {
+            "p50": 50515847037,
+            "p95": 86953352416
+          },
+          "assisted": {
+            "p50": 72775812697,
+            "p95": 76317174299
+          },
+          "assisted_minus_explicit": {
+            "p50": 5473009490,
+            "p95": 30975595565
+          }
+        },
+        "first_saved_ns": {
+          "explicit": {
+            "p50": 4627673930,
+            "p95": 5134870450
+          },
+          "assisted": {
+            "p50": 4398447795,
+            "p95": 5067552701
+          },
+          "assisted_minus_explicit": {
+            "p50": -67317749,
+            "p95": 369030776
+          }
+        },
+        "saved_ns": {
+          "explicit": {
+            "p50": 4627673930,
+            "p95": 5134870450
+          },
+          "assisted": {
+            "p50": 4398447795,
+            "p95": 5067552701
+          },
+          "assisted_minus_explicit": {
+            "p50": -67317749,
+            "p95": 369030776
+          }
+        },
+        "batch_wait_ns": {
+          "explicit": {
+            "p50": 8059482645,
+            "p95": 45849815591
+          },
+          "assisted": {
+            "p50": 13475851946,
+            "p95": 37495752769
+          },
+          "assisted_minus_explicit": {
+            "p50": -35867,
+            "p95": 5416369301
+          }
+        },
+        "remote_wait_ns": {
+          "explicit": {
+            "p50": 37074119806,
+            "p95": 37321493942
+          },
+          "assisted": {
+            "p50": 37445451880,
+            "p95": 63520833259
+          },
+          "assisted_minus_explicit": {
+            "p50": 123957938,
+            "p95": 31348978649
+          }
+        },
+        "queue_ns": {
+          "explicit": {
+            "p50": 246126,
+            "p95": 669415
+          },
+          "assisted": {
+            "p50": 284752,
+            "p95": 293461
+          },
+          "assisted_minus_explicit": {
+            "p50": 38626,
+            "p95": 95187
+          }
+        },
+        "public_ns": {
+          "explicit": {
+            "p50": 131039535,
+            "p95": 146074331
+          },
+          "assisted": {
+            "p50": 80618822,
+            "p95": 383526074
+          },
+          "assisted_minus_explicit": {
+            "p50": 13501543,
+            "p95": 252486539
+          }
+        },
+        "oracle_ns": {
+          "explicit": {
+            "p50": 864410060,
+            "p95": 910121873
+          },
+          "assisted": {
+            "p50": 885841625,
+            "p95": 1452799441
+          },
+          "assisted_minus_explicit": {
+            "p50": 92832550,
+            "p95": 542677568
+          }
+        },
+        "tool_ns": {
+          "explicit": {
+            "p50": 56849831,
+            "p95": 95663156
+          },
+          "assisted": {
+            "p50": 46564532,
+            "p95": 57979156
+          },
+          "assisted_minus_explicit": {
+            "p50": -22959264,
+            "p95": 14886939
+          }
+        },
+        "hidden_tool_ns": {
+          "explicit": {
+            "p50": 659164061,
+            "p95": 670464612
+          },
+          "assisted": {
+            "p50": 568131876,
+            "p95": 663111178
+          },
+          "assisted_minus_explicit": {
+            "p50": -91032185,
+            "p95": 48688761
+          }
+        },
+        "tool_bytes": {
+          "explicit": {
+            "p50": 83564,
+            "p95": 83564
+          },
+          "assisted": {
+            "p50": 83564,
+            "p95": 83564
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hidden_tool_bytes": {
+          "explicit": {
+            "p50": 1386589,
+            "p95": 1386589
+          },
+          "assisted": {
+            "p50": 1386589,
+            "p95": 1386589
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "initial_bytes": {
+          "explicit": {
+            "p50": 3931,
+            "p95": 3931
+          },
+          "assisted": {
+            "p50": 5493,
+            "p95": 5493
+          },
+          "assisted_minus_explicit": {
+            "p50": 1562,
+            "p95": 1562
+          }
+        },
+        "more": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "explicit": {
+            "p50": 3959,
+            "p95": 3959
+          },
+          "assisted": {
+            "p50": 5521,
+            "p95": 5521
+          },
+          "assisted_minus_explicit": {
+            "p50": 1562,
+            "p95": 1562
+          }
+        },
+        "files": {
+          "explicit": {
+            "p50": 1,
+            "p95": 1
+          },
+          "assisted": {
+            "p50": 1,
+            "p95": 1
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "explicit": {
+            "p50": 4,
+            "p95": 4
+          },
+          "assisted": {
+            "p50": 4,
+            "p95": 4
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": -0.10834242739691824,
+          "p95": 0.12232050658742477
+        }
+      }
+    },
+    "P6": {
+      "by_arm": {
+        "explicit": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        },
+        "assisted": {
+          "sessions": 3,
+          "opened": 3,
+          "attempts": 3,
+          "corrections": 0,
+          "first_syntax_known": 3,
+          "first_syntax": 3,
+          "first_compile": 3,
+          "first_public": 3,
+          "first_independent": 3,
+          "first_verified": 3,
+          "first_on_time": 3,
+          "public": 3,
+          "completed": 3,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 3
+          },
+          "missed": {}
+        }
+      },
+      "pairs": {
+        "n": 3,
+        "assisted_faster": 2,
+        "elapsed_ns": {
+          "explicit": {
+            "p50": 72417922634,
+            "p95": 88012760828
+          },
+          "assisted": {
+            "p50": 50286570471,
+            "p95": 72606417587
+          },
+          "assisted_minus_explicit": {
+            "p50": -15406343241,
+            "p95": 5307549350
+          }
+        },
+        "first_saved_ns": {
+          "explicit": {
+            "p50": 3977625176,
+            "p95": 5176411806
+          },
+          "assisted": {
+            "p50": 4961440522,
+            "p95": 5804695074
+          },
+          "assisted_minus_explicit": {
+            "p50": 983815346,
+            "p95": 2090411216
+          }
+        },
+        "saved_ns": {
+          "explicit": {
+            "p50": 3977625176,
+            "p95": 5176411806
+          },
+          "assisted": {
+            "p50": 4961440522,
+            "p95": 5804695074
+          },
+          "assisted_minus_explicit": {
+            "p50": 983815346,
+            "p95": 2090411216
+          }
+        },
+        "batch_wait_ns": {
+          "explicit": {
+            "p50": 5000961454,
+            "p95": 9502851501
+          },
+          "assisted": {
+            "p50": 5000907263,
+            "p95": 5000946596
+          },
+          "assisted_minus_explicit": {
+            "p50": -2433460711,
+            "p95": -14858
+          }
+        },
+        "remote_wait_ns": {
+          "explicit": {
+            "p50": 63702863080,
+            "p95": 77835387568
+          },
+          "assisted": {
+            "p50": 41914560412,
+            "p95": 63679975560
+          },
+          "assisted_minus_explicit": {
+            "p50": -14155412008,
+            "p95": 8825678242
+          }
+        },
+        "queue_ns": {
+          "explicit": {
+            "p50": 348529,
+            "p95": 570431
+          },
+          "assisted": {
+            "p50": 331357,
+            "p95": 372365
+          },
+          "assisted_minus_explicit": {
+            "p50": 23836,
+            "p95": 203124
+          }
+        },
+        "public_ns": {
+          "explicit": {
+            "p50": 94696732,
+            "p95": 281272602
+          },
+          "assisted": {
+            "p50": 95718993,
+            "p95": 174034119
+          },
+          "assisted_minus_explicit": {
+            "p50": -35960307,
+            "p95": 114162662
+          }
+        },
+        "oracle_ns": {
+          "explicit": {
+            "p50": 718109419,
+            "p95": 893133868
+          },
+          "assisted": {
+            "p50": 1200456809,
+            "p95": 1281431444
+          },
+          "assisted_minus_explicit": {
+            "p50": 307322941,
+            "p95": 563322025
+          }
+        },
+        "tool_ns": {
+          "explicit": {
+            "p50": 58150361,
+            "p95": 76256931
+          },
+          "assisted": {
+            "p50": 60367580,
+            "p95": 115282082
+          },
+          "assisted_minus_explicit": {
+            "p50": 2217219,
+            "p95": 74431509
+          }
+        },
+        "hidden_tool_ns": {
+          "explicit": {
+            "p50": 522661076,
+            "p95": 703618762
+          },
+          "assisted": {
+            "p50": 890703691,
+            "p95": 957835812
+          },
+          "assisted_minus_explicit": {
+            "p50": 187084929,
+            "p95": 435174736
+          }
+        },
+        "tool_bytes": {
+          "explicit": {
+            "p50": 111652,
+            "p95": 111652
+          },
+          "assisted": {
+            "p50": 111652,
+            "p95": 111652
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hidden_tool_bytes": {
+          "explicit": {
+            "p50": 1670062,
+            "p95": 1670062
+          },
+          "assisted": {
+            "p50": 1670062,
+            "p95": 1670062
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "initial_bytes": {
+          "explicit": {
+            "p50": 4314,
+            "p95": 4314
+          },
+          "assisted": {
+            "p50": 7428,
+            "p95": 7428
+          },
+          "assisted_minus_explicit": {
+            "p50": 3114,
+            "p95": 3114
+          }
+        },
+        "more": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "explicit": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "explicit": {
+            "p50": 4342,
+            "p95": 4342
+          },
+          "assisted": {
+            "p50": 7456,
+            "p95": 7456
+          },
+          "assisted_minus_explicit": {
+            "p50": 3114,
+            "p95": 3114
+          }
+        },
+        "files": {
+          "explicit": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "explicit": {
+            "p50": 6,
+            "p95": 6
+          },
+          "assisted": {
+            "p50": 6,
+            "p95": 6
+          },
+          "assisted_minus_explicit": {
+            "p50": 0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.1750466988657251,
+          "p95": 0.30560600688384554
+        }
+      }
+    }
+  },
+  "by_direction": {
+    "F96": {
+      "by_arm": {
+        "explicit": {
+          "sessions": 18,
+          "opened": 18,
+          "attempts": 18,
+          "corrections": 0,
+          "first_syntax_known": 18,
+          "first_syntax": 18,
+          "first_compile": 18,
+          "first_public": 18,
+          "first_independent": 18,
+          "first_verified": 18,
+          "first_on_time": 18,
+          "public": 18,
+          "completed": 18,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 18
+          },
+          "missed": {}
+        },
+        "assisted": {
+          "sessions": 18,
+          "opened": 18,
+          "attempts": 18,
+          "corrections": 0,
+          "first_syntax_known": 18,
+          "first_syntax": 18,
+          "first_compile": 18,
+          "first_public": 18,
+          "first_independent": 18,
+          "first_verified": 18,
+          "first_on_time": 18,
+          "public": 18,
+          "completed": 18,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 18
+          },
+          "missed": {}
+        }
+      },
+      "pairs": {
+        "n": 18,
+        "assisted_faster": 8,
+        "elapsed_ns": {
+          "explicit": {
+            "p50": 64832666847.0,
+            "p95": 344528661851
+          },
+          "assisted": {
+            "p50": 58952963544.5,
+            "p95": 84807569517
+          },
+          "assisted_minus_explicit": {
+            "p50": 1723318403.5,
+            "p95": 16609405036
+          }
+        },
+        "first_saved_ns": {
+          "explicit": {
+            "p50": 9158583002.0,
+            "p95": 29599077633
+          },
+          "assisted": {
+            "p50": 9080985224.5,
+            "p95": 28128858207
+          },
+          "assisted_minus_explicit": {
+            "p50": 66601330.0,
+            "p95": 6803505896
+          }
+        },
+        "saved_ns": {
+          "explicit": {
+            "p50": 9158583002.0,
+            "p95": 29599077633
+          },
+          "assisted": {
+            "p50": 9080985224.5,
+            "p95": 28128858207
+          },
+          "assisted_minus_explicit": {
+            "p50": 66601330.0,
+            "p95": 6803505896
+          }
+        },
+        "batch_wait_ns": {
+          "explicit": {
+            "p50": 6105900442.0,
+            "p95": 39833699374
+          },
+          "assisted": {
+            "p50": 10130707686.5,
+            "p95": 34678367055
+          },
+          "assisted_minus_explicit": {
+            "p50": 109932926.0,
+            "p95": 18098244111
+          }
+        },
+        "remote_wait_ns": {
+          "explicit": {
+            "p50": 34782945592.5,
+            "p95": 315943366695
+          },
+          "assisted": {
+            "p50": 33085296183.0,
+            "p95": 45390572719
+          },
+          "assisted_minus_explicit": {
+            "p50": -49119656.0,
+            "p95": 13242386446
+          }
+        },
+        "queue_ns": {
+          "explicit": {
+            "p50": 188529.5,
+            "p95": 371795
+          },
+          "assisted": {
+            "p50": 219387.0,
+            "p95": 331725
+          },
+          "assisted_minus_explicit": {
+            "p50": 20385.5,
+            "p95": 146408
+          }
+        },
+        "public_ns": {
+          "explicit": {
+            "p50": 41860906.0,
+            "p95": 73492804
+          },
+          "assisted": {
+            "p50": 43269561.0,
+            "p95": 81064826
+          },
+          "assisted_minus_explicit": {
+            "p50": 1932801.5,
+            "p95": 45864651
+          }
+        },
+        "oracle_ns": {
+          "explicit": {
+            "p50": 113087259.5,
+            "p95": 391522462
+          },
+          "assisted": {
+            "p50": 132120567.0,
+            "p95": 263904063
+          },
+          "assisted_minus_explicit": {
+            "p50": 13362049.5,
+            "p95": 166290454
+          }
+        },
+        "tool_ns": {
+          "explicit": {
+            "p50": 28883348.5,
+            "p95": 51020984
+          },
+          "assisted": {
+            "p50": 28594515.5,
+            "p95": 49780921
+          },
+          "assisted_minus_explicit": {
+            "p50": 906773.0,
+            "p95": 13272665
+          }
+        },
+        "hidden_tool_ns": {
+          "explicit": {
+            "p50": 79090897.5,
+            "p95": 114107873
+          },
+          "assisted": {
+            "p50": 69959695.5,
+            "p95": 123575685
+          },
+          "assisted_minus_explicit": {
+            "p50": 181987.0,
+            "p95": 37040955
+          }
+        },
+        "tool_bytes": {
+          "explicit": {
+            "p50": 14271.0,
+            "p95": 30579
+          },
+          "assisted": {
+            "p50": 14283.0,
+            "p95": 30579
+          },
+          "assisted_minus_explicit": {
+            "p50": 0.0,
+            "p95": 36
+          }
+        },
+        "hidden_tool_bytes": {
+          "explicit": {
+            "p50": 50409.5,
+            "p95": 90700
+          },
+          "assisted": {
+            "p50": 50409.5,
+            "p95": 90700
+          },
+          "assisted_minus_explicit": {
+            "p50": 0.0,
+            "p95": 90
+          }
+        },
+        "initial_bytes": {
+          "explicit": {
+            "p50": 6793.5,
+            "p95": 10107
+          },
+          "assisted": {
+            "p50": 8083.5,
+            "p95": 14437
+          },
+          "assisted_minus_explicit": {
+            "p50": 1516.0,
+            "p95": 4330
+          }
+        },
+        "more": {
+          "explicit": {
+            "p50": 0.5,
+            "p95": 4
+          },
+          "assisted": {
+            "p50": 0.5,
+            "p95": 3
+          },
+          "assisted_minus_explicit": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "extra_bytes": {
+          "explicit": {
+            "p50": 1011.0,
+            "p95": 9518
+          },
+          "assisted": {
+            "p50": 1011.0,
+            "p95": 9415
+          },
+          "assisted_minus_explicit": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "repeated_bytes": {
+          "explicit": {
+            "p50": 0.0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0.0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "explicit": {
+            "p50": 9664.5,
+            "p95": 15438
+          },
+          "assisted": {
+            "p50": 11722.0,
+            "p95": 16912
+          },
+          "assisted_minus_explicit": {
+            "p50": 1464.5,
+            "p95": 4330
+          }
+        },
+        "files": {
+          "explicit": {
+            "p50": 2.0,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 2.0,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "explicit": {
+            "p50": 2.0,
+            "p95": 4
+          },
+          "assisted": {
+            "p50": 2.0,
+            "p95": 4
+          },
+          "assisted_minus_explicit": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": -0.02477594954643425,
+          "p95": 0.8090249864974797
+        },
+        "task_bootstrap": {
+          "tasks": 6,
+          "matched_tasks": 6,
+          "draws": 10000,
+          "nonempty": 10000,
+          "seed": 196,
+          "median_reduction_ci95": [
+            -0.10021799525777175,
+            0.12562293327748103
+          ]
+        }
+      }
+    },
+    "F97": {
+      "by_arm": {
+        "explicit": {
+          "sessions": 18,
+          "opened": 18,
+          "attempts": 18,
+          "corrections": 0,
+          "first_syntax_known": 18,
+          "first_syntax": 18,
+          "first_compile": 18,
+          "first_public": 18,
+          "first_independent": 18,
+          "first_verified": 18,
+          "first_on_time": 18,
+          "public": 18,
+          "completed": 18,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 18
+          },
+          "missed": {}
+        },
+        "assisted": {
+          "sessions": 18,
+          "opened": 18,
+          "attempts": 18,
+          "corrections": 0,
+          "first_syntax_known": 18,
+          "first_syntax": 18,
+          "first_compile": 18,
+          "first_public": 18,
+          "first_independent": 18,
+          "first_verified": 18,
+          "first_on_time": 18,
+          "public": 18,
+          "completed": 18,
+          "false_accept": 0,
+          "public_fail_hidden_pass": 0,
+          "scope_errors": 0,
+          "invalid_drafts": 0,
+          "tool_failures": 0,
+          "unsubmitted": 0,
+          "late": 0,
+          "within_seconds": {
+            "5": 0,
+            "10": 0,
+            "15": 0,
+            "900": 18
+          },
+          "missed": {}
+        }
+      },
+      "pairs": {
+        "n": 18,
+        "assisted_faster": 9,
+        "elapsed_ns": {
+          "explicit": {
+            "p50": 54070489478.0,
+            "p95": 350664858429
+          },
+          "assisted": {
+            "p50": 58083054764.5,
+            "p95": 80507704984
+          },
+          "assisted_minus_explicit": {
+            "p50": -1894192466.0,
+            "p95": 33173668569
+          }
+        },
+        "first_saved_ns": {
+          "explicit": {
+            "p50": 4287231743.5,
+            "p95": 14213764666
+          },
+          "assisted": {
+            "p50": 4041014618.0,
+            "p95": 13094627093
+          },
+          "assisted_minus_explicit": {
+            "p50": -22211943.0,
+            "p95": 2090411216
+          }
+        },
+        "saved_ns": {
+          "explicit": {
+            "p50": 4287231743.5,
+            "p95": 14213764666
+          },
+          "assisted": {
+            "p50": 4041014618.0,
+            "p95": 13094627093
+          },
+          "assisted_minus_explicit": {
+            "p50": -22211943.0,
+            "p95": 2090411216
+          }
+        },
+        "batch_wait_ns": {
+          "explicit": {
+            "p50": 9119167661.5,
+            "p95": 45849815591
+          },
+          "assisted": {
+            "p50": 6316645112.0,
+            "p95": 37495752769
+          },
+          "assisted_minus_explicit": {
+            "p50": -1958636769.0,
+            "p95": 16394951293
+          }
+        },
+        "remote_wait_ns": {
+          "explicit": {
+            "p50": 36849859979.5,
+            "p95": 315943311141
+          },
+          "assisted": {
+            "p50": 36978880104.0,
+            "p95": 68842454041
+          },
+          "assisted_minus_explicit": {
+            "p50": -76981774.0,
+            "p95": 36717054821
+          }
+        },
+        "queue_ns": {
+          "explicit": {
+            "p50": 229239.5,
+            "p95": 669415
+          },
+          "assisted": {
+            "p50": 219913.5,
+            "p95": 372365
+          },
+          "assisted_minus_explicit": {
+            "p50": -18618.5,
+            "p95": 203124
+          }
+        },
+        "public_ns": {
+          "explicit": {
+            "p50": 86109062.0,
+            "p95": 331155592
+          },
+          "assisted": {
+            "p50": 89286128.0,
+            "p95": 383526074
+          },
+          "assisted_minus_explicit": {
+            "p50": 14748736.0,
+            "p95": 252486539
+          }
+        },
+        "oracle_ns": {
+          "explicit": {
+            "p50": 762873910.5,
+            "p95": 991935479
+          },
+          "assisted": {
+            "p50": 725454487.5,
+            "p95": 1452799441
+          },
+          "assisted_minus_explicit": {
+            "p50": 14573718.0,
+            "p95": 563322025
+          }
+        },
+        "tool_ns": {
+          "explicit": {
+            "p50": 58372458.5,
+            "p95": 266232208
+          },
+          "assisted": {
+            "p50": 57869639.5,
+            "p95": 115282082
+          },
+          "assisted_minus_explicit": {
+            "p50": 2404851.5,
+            "p95": 74431509
+          }
+        },
+        "hidden_tool_ns": {
+          "explicit": {
+            "p50": 552734125.0,
+            "p95": 706078546
+          },
+          "assisted": {
+            "p50": 533980121.0,
+            "p95": 957835812
+          },
+          "assisted_minus_explicit": {
+            "p50": -74288381.0,
+            "p95": 435174736
+          }
+        },
+        "tool_bytes": {
+          "explicit": {
+            "p50": 84738.5,
+            "p95": 111652
+          },
+          "assisted": {
+            "p50": 84738.5,
+            "p95": 111652
+          },
+          "assisted_minus_explicit": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "hidden_tool_bytes": {
+          "explicit": {
+            "p50": 1070185.5,
+            "p95": 1670062
+          },
+          "assisted": {
+            "p50": 1070185.5,
+            "p95": 1670062
+          },
+          "assisted_minus_explicit": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "initial_bytes": {
+          "explicit": {
+            "p50": 3860.0,
+            "p95": 4314
+          },
+          "assisted": {
+            "p50": 5491.5,
+            "p95": 7428
+          },
+          "assisted_minus_explicit": {
+            "p50": 1586.5,
+            "p95": 3114
+          }
+        },
+        "more": {
+          "explicit": {
+            "p50": 0.0,
+            "p95": 3
+          },
+          "assisted": {
+            "p50": 0.0,
+            "p95": 3
+          },
+          "assisted_minus_explicit": {
+            "p50": 0.0,
+            "p95": 1
+          }
+        },
+        "extra_bytes": {
+          "explicit": {
+            "p50": 0.0,
+            "p95": 9928
+          },
+          "assisted": {
+            "p50": 0.0,
+            "p95": 9928
+          },
+          "assisted_minus_explicit": {
+            "p50": 0.0,
+            "p95": 3446
+          }
+        },
+        "repeated_bytes": {
+          "explicit": {
+            "p50": 0.0,
+            "p95": 0
+          },
+          "assisted": {
+            "p50": 0.0,
+            "p95": 0
+          },
+          "assisted_minus_explicit": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "visible_bytes": {
+          "explicit": {
+            "p50": 3919.0,
+            "p95": 13768
+          },
+          "assisted": {
+            "p50": 5519.5,
+            "p95": 15744
+          },
+          "assisted_minus_explicit": {
+            "p50": 1574.0,
+            "p95": 5422
+          }
+        },
+        "files": {
+          "explicit": {
+            "p50": 1.5,
+            "p95": 2
+          },
+          "assisted": {
+            "p50": 1.5,
+            "p95": 2
+          },
+          "assisted_minus_explicit": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "hunks": {
+          "explicit": {
+            "p50": 2.0,
+            "p95": 6
+          },
+          "assisted": {
+            "p50": 2.0,
+            "p95": 6
+          },
+          "assisted_minus_explicit": {
+            "p50": 0.0,
+            "p95": 0
+          }
+        },
+        "elapsed_reduction": {
+          "p50": 0.015122228618573652,
+          "p95": 0.8021772199279403
+        },
+        "task_bootstrap": {
+          "tasks": 6,
+          "matched_tasks": 6,
+          "draws": 10000,
+          "nonempty": 10000,
+          "seed": 196,
+          "median_reduction_ci95": [
+            -0.13446827614085288,
+            0.17818227280635113
+          ]
+        }
+      }
+    }
+  }
+}
