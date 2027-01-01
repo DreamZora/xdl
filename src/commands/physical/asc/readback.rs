@@ -395,7 +395,7 @@ pub(super) fn restore(
 mod tests {
     use super::*;
 
-    const LAYOUT: &str = include_str!("../../../experiments/stage135/tiles.toml");
+    const LAYOUT: &str = include_str!("../../../../experiments/stage135/tiles.toml");
 
     #[test]
     fn pin_permutation_is_taken_from_the_route() {
