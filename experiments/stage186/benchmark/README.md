@@ -25,3 +25,5 @@ python3 -B -m experiments.stage186.benchmark "$RUNNER_TEMP/pir186" \
 ## HX8K 单次整机回退的复测判据
 
 [53201740583](../../../docs/stage-186-bench.md#合并装载和寻路改动后再测--53201740583) 的 HX8K `original` 在种子 1 的单组交付比基线多等 21.47%。以 `8e6d23d3` 的采集入口和原始 `f2976c1e` 基线为准，在 iCE40 的完整测量结束后另开两窗，各对原审计稿按 1、7、41 三个种子交错九轮。复用同批两版 release 构建，另起进程，无产物复用。每窗种子 1 须分列三次原值，所有三种子按原判据计算，保留 P95。两窗中位均增加超过 5% 和同版波动才算持续退化。不凭一次尖峰或后续过线推断上次成因。新增 54 行不能混进原来的 252 行或 48 项，缺测或产物不一致均停止。
+
+复跑不加 `--screen-only`。独立的 `audit/rows.jsonl` 与 `audit/summary.json` 使用同级 `environment.json` 的程序、运行器和数据修订。各种子第一份产物在 `audit/products/hx8k/<seed>/original/chip`，其余同种子样本须交付相同的网表、布局和镜像。

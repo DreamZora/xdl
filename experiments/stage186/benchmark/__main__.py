@@ -13,7 +13,7 @@ from experiments.evidence_output import new_report, save_report
 from experiments.stage133bind.sandbox import libs
 from . import cases
 from .cases import PARTS, SEEDS, LUT, require
-from .summary import ROUNDS, summarize
+from .summary import METRICS, ROUNDS, paired, summarize
 
 
 def save(path, data):
@@ -78,7 +78,7 @@ def run_cli(prefix, source, data, tmp, row):
     row.update(cpu_ns=round((float(user) + float(system)) * 1e9),
                peak_kib=int(peak), resource_source="time:/xumi")
     require(int(status) == run.returncode and row["cpu_ns"] > 0, ("invalid CLI accounting", row))
-    # Both schema 1 loaders keep the two full buffers alive through Device::read.
+    # Both schema 1 loaders have both input buffers resident before parsing.
     size = sum((data / name).stat().st_size for name in ("device.json", "switches.bin"))
     require(row["peak_kib"] * 1024 >= size, ("peak below resident device buffers", size, row))
     return run.stdout
@@ -135,6 +135,23 @@ def trial(args, programs, inputs, rows, log, part, name, window, i):
         rows.append(row)
 
 
+def repeat_audit(args, programs, windows):
+    # Keep this follow-up outside the original coverage and single-LUT counts.
+    review = argparse.Namespace(**vars(args))
+    review.out = args.out / "audit"
+    review.out.mkdir()
+    inputs, rows, metrics = {}, [], []
+    with new_report(review.out / "rows.jsonl").open("x") as log:
+        for window, cpu in enumerate(windows):
+            os.sched_setaffinity(0, {cpu})
+            groups = []
+            for i in range(ROUNDS):
+                trial(review, programs, inputs, rows, log, "hx8k", "original", window, i)
+                groups.append({row["arm"]: row for row in rows[-3:]})
+            metrics.append({name: paired(groups, name) for name in METRICS})
+    save(review.out / "summary.json", dict(part="hx8k", workload="original", windows=metrics))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("build", type=Path)
@@ -166,8 +183,10 @@ def main():
                                 trial(args, programs, inputs, rows, log, part, name, window, i)
                         if part in cases.audit.TARGETS:
                             cases.audit.compare(args.out / "products" / part / str(seed))
-    report = summarize(rows, parts, args.screen_only)
-    save(args.out / "summary.json", report)
+        report = summarize(rows, parts, args.screen_only)
+        save(args.out / "summary.json", report)
+        if args.family == "ice40" and not args.screen_only:
+            repeat_audit(args, programs, windows)
 
 
 if __name__ == "__main__":
