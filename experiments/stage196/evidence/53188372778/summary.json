@@ -1,0 +1,595 @@
+{
+  "scope": "public_regression",
+  "revision": "561dd32bd8bb4be10ed6f116942f493c38937eda89e94257dd031a954f49d8e3",
+  "independent_trial": {
+    "frozen": "43051ffcd529a2b0762adc55377ea27983132b993e6634707b5b2936b585560f",
+    "sealed": "6e7099379bcc59ed38ec18f25044c715d3c164979f37fbdbfe9f304386e2a308",
+    "runs": [
+      "53183405584",
+      "53185119443"
+    ]
+  },
+  "run": "53188372778",
+  "host": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "seeds": [
+    1,
+    7,
+    41
+  ],
+  "builds": {
+    "default": {
+      "delta": {
+        "status": "passed",
+        "counts": {
+          "passed": 123
+        },
+        "first_failure": [],
+        "images": 63,
+        "images_seed_1": {
+          "delta/iris/1/base": "c3024018fe",
+          "delta/iris/1/packed": "c3024018fe",
+          "delta/iris/1/expand": "c3424018fe",
+          "delta/iris/1/revert": "c3024018fe",
+          "delta/iris/1/swap": "c3024018ff",
+          "delta/iris/1/pins-restored": "c3024018fe",
+          "delta/iris/1/equivalent": "c3024018fe",
+          "delta/iris/1/renamed": "c3024018fe",
+          "delta/iris/1/lock-restored": "c3024018fe",
+          "delta/iris/1/same-name": "c3100818fe",
+          "delta/iris/1/restored": "c3024018fe",
+          "delta/rye/1/base": "ad0401807f",
+          "delta/rye/1/packed": "ad0401807f",
+          "delta/rye/1/expand": "ad0441807f",
+          "delta/rye/1/revert": "ad0401807f",
+          "delta/rye/1/swap": "ad040180ff",
+          "delta/rye/1/pins-restored": "ad0401807f",
+          "delta/rye/1/equivalent": "ad0401807f",
+          "delta/rye/1/renamed": "ad0401807f",
+          "delta/rye/1/lock-restored": "ad0401807f",
+          "delta/rye/1/restored": "ad0401807f"
+        },
+        "collision": {
+          "rejected": "E_DEVICE_DATA: device.toml: line 74: mode \"shallow\": logical row 7: aliased parameter offset 5; declarations at configuration bit 5: site \"oat\" (line 22), table \"crop\" (mode line 74), physical row 2; site \"oat\" (line 22), table \"crop\" (mode line 74), physical row 7; site \"furrow\" (line 21), table \"crop\" (mode line 67), physical row 7;"
+        }
+      },
+      "relay": {
+        "status": "passed",
+        "counts": {
+          "passed": 344
+        },
+        "first_failure": [],
+        "images": 243,
+        "search_trials_distribution": [
+          {
+            "value": {
+              "edge": 75,
+              "site": 1821
+            },
+            "requests": 294
+          }
+        ],
+        "decided_by_distribution": [
+          {
+            "value": "score",
+            "requests": 186
+          },
+          {
+            "value": "only_eligible",
+            "requests": 27
+          },
+          {
+            "value": null,
+            "requests": 54
+          },
+          {
+            "value": "dominance",
+            "requests": 27
+          }
+        ],
+        "combinations_distribution": [
+          {
+            "value": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "requests": 294
+          }
+        ],
+        "counts_distribution": [
+          {
+            "value": {
+              "candidates": 4,
+              "dominated": 2,
+              "frontier": 2,
+              "rejected": 0
+            },
+            "requests": 186
+          },
+          {
+            "value": {
+              "candidates": 4,
+              "dominated": 0,
+              "frontier": 1,
+              "rejected": 3
+            },
+            "requests": 27
+          },
+          {
+            "value": {
+              "candidates": 4,
+              "dominated": 0,
+              "frontier": 0,
+              "rejected": 4
+            },
+            "requests": 54
+          },
+          {
+            "value": {
+              "candidates": 4,
+              "dominated": 1,
+              "frontier": 1,
+              "rejected": 2
+            },
+            "requests": 27
+          }
+        ],
+        "layouts_exhaustive_distribution": [
+          {
+            "value": false,
+            "requests": 294
+          }
+        ],
+        "profile_winners": {
+          "lark": {
+            "1": "CDDDDDDDD",
+            "7": "CDDDDDDDD",
+            "41": "CDDDDDDDD"
+          },
+          "moth": {
+            "1": "CCDDDDDDD",
+            "7": "CCDDDDDDD",
+            "41": "CCDDDDDDD"
+          },
+          "swift": {
+            "1": "CCCCDDDDD",
+            "7": "CCCCDDDDD",
+            "41": "CCCCDDDDD"
+          },
+          "finch": {
+            "1": "CCCCCDCDD",
+            "7": "CCCCCDCDD",
+            "41": "CCCCCDCDD"
+          },
+          "tern": {
+            "1": "CCCCCCCCD",
+            "7": "CCCCCCCCD",
+            "41": "CCCCCCCCD"
+          },
+          "tight": {
+            "1": "DDDDDDDDD",
+            "7": "DDDDDDDDD",
+            "41": "DDDDDDDDD"
+          },
+          "gap": {
+            "1": "CCCCCCCCC",
+            "7": "CCCCCCCCC",
+            "41": "CCCCCCCCC"
+          },
+          "complete": {
+            "1": "CCDDDDDDD",
+            "7": "CCDDDDDDD",
+            "41": "CCDDDDDDD"
+          }
+        },
+        "example": {
+          "inherited": "711400006819",
+          "overridden": "71001206687e",
+          "cli-reverted": "71001206687e",
+          "config-reverted": "711400006819",
+          "moth-timing-3": "71001206687e",
+          "tight-timing-3": "71001206687e",
+          "gap-timing-3": "711400006819",
+          "complete-timing-3": "71001206687e"
+        },
+        "swift_balanced_2": [
+          {
+            "mapping": "fixed",
+            "west_east": "00",
+            "positions": 3,
+            "slack_ps": {
+              "open_q": "30",
+              "tone_q": "30"
+            },
+            "score": [
+              "13009/10000"
+            ],
+            "dominated": false,
+            "winner": false
+          },
+          {
+            "mapping": "fixed-replicated",
+            "west_east": "11",
+            "positions": 4,
+            "slack_ps": {
+              "open_q": "210",
+              "tone_q": "210"
+            },
+            "score": [
+              "12641/10000"
+            ],
+            "dominated": false,
+            "winner": true
+          },
+          {
+            "mapping": "fixed-replicated",
+            "west_east": "10",
+            "positions": 4,
+            "slack_ps": {
+              "open_q": "210",
+              "tone_q": "30"
+            },
+            "score": [
+              "15809/10000"
+            ],
+            "dominated": true,
+            "winner": false
+          },
+          {
+            "mapping": "fixed-replicated",
+            "west_east": "01",
+            "positions": 4,
+            "slack_ps": {
+              "open_q": "30",
+              "tone_q": "210"
+            },
+            "score": [
+              "15809/10000"
+            ],
+            "dominated": true,
+            "winner": false
+          }
+        ],
+        "over": {
+          "counts": {
+            "candidates": 4,
+            "dominated": 0,
+            "frontier": 0,
+            "rejected": 4
+          },
+          "winner": null,
+          "witness": {
+            "mapping": "fixed-replicated",
+            "worst_slack_ps": "-30",
+            "rejected": [
+              "endpoint [\"single\",\"clk\",\"open_q\",\"D\",\"setup\",true,true]: negative slack -30 ps",
+              "endpoint [\"single\",\"clk\",\"tone_q\",\"D\",\"setup\",true,true]: negative slack -30 ps"
+            ]
+          }
+        },
+        "both-gaps": {
+          "counts": {
+            "candidates": 4,
+            "dominated": 0,
+            "frontier": 0,
+            "rejected": 4
+          },
+          "winner": null,
+          "witness": null
+        }
+      }
+    },
+    "static-orc": {
+      "delta": {
+        "status": "passed",
+        "counts": {
+          "passed": 123
+        },
+        "first_failure": [],
+        "images": 63,
+        "images_seed_1": {
+          "delta/iris/1/base": "c3024018fe",
+          "delta/iris/1/packed": "c3024018fe",
+          "delta/iris/1/expand": "c3424018fe",
+          "delta/iris/1/revert": "c3024018fe",
+          "delta/iris/1/swap": "c3024018ff",
+          "delta/iris/1/pins-restored": "c3024018fe",
+          "delta/iris/1/equivalent": "c3024018fe",
+          "delta/iris/1/renamed": "c3024018fe",
+          "delta/iris/1/lock-restored": "c3024018fe",
+          "delta/iris/1/same-name": "c3100818fe",
+          "delta/iris/1/restored": "c3024018fe",
+          "delta/rye/1/base": "ad0401807f",
+          "delta/rye/1/packed": "ad0401807f",
+          "delta/rye/1/expand": "ad0441807f",
+          "delta/rye/1/revert": "ad0401807f",
+          "delta/rye/1/swap": "ad040180ff",
+          "delta/rye/1/pins-restored": "ad0401807f",
+          "delta/rye/1/equivalent": "ad0401807f",
+          "delta/rye/1/renamed": "ad0401807f",
+          "delta/rye/1/lock-restored": "ad0401807f",
+          "delta/rye/1/restored": "ad0401807f"
+        },
+        "collision": {
+          "rejected": "E_DEVICE_DATA: device.toml: line 74: mode \"shallow\": logical row 7: aliased parameter offset 5; declarations at configuration bit 5: site \"oat\" (line 22), table \"crop\" (mode line 74), physical row 2; site \"oat\" (line 22), table \"crop\" (mode line 74), physical row 7; site \"furrow\" (line 21), table \"crop\" (mode line 67), physical row 7;"
+        }
+      },
+      "relay": {
+        "status": "passed",
+        "counts": {
+          "passed": 344
+        },
+        "first_failure": [],
+        "images": 243,
+        "search_trials_distribution": [
+          {
+            "value": {
+              "edge": 75,
+              "site": 1821
+            },
+            "requests": 294
+          }
+        ],
+        "decided_by_distribution": [
+          {
+            "value": "score",
+            "requests": 186
+          },
+          {
+            "value": "only_eligible",
+            "requests": 27
+          },
+          {
+            "value": null,
+            "requests": 54
+          },
+          {
+            "value": "dominance",
+            "requests": 27
+          }
+        ],
+        "combinations_distribution": [
+          {
+            "value": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "requests": 294
+          }
+        ],
+        "counts_distribution": [
+          {
+            "value": {
+              "candidates": 4,
+              "dominated": 2,
+              "frontier": 2,
+              "rejected": 0
+            },
+            "requests": 186
+          },
+          {
+            "value": {
+              "candidates": 4,
+              "dominated": 0,
+              "frontier": 1,
+              "rejected": 3
+            },
+            "requests": 27
+          },
+          {
+            "value": {
+              "candidates": 4,
+              "dominated": 0,
+              "frontier": 0,
+              "rejected": 4
+            },
+            "requests": 54
+          },
+          {
+            "value": {
+              "candidates": 4,
+              "dominated": 1,
+              "frontier": 1,
+              "rejected": 2
+            },
+            "requests": 27
+          }
+        ],
+        "layouts_exhaustive_distribution": [
+          {
+            "value": false,
+            "requests": 294
+          }
+        ],
+        "profile_winners": {
+          "lark": {
+            "1": "CDDDDDDDD",
+            "7": "CDDDDDDDD",
+            "41": "CDDDDDDDD"
+          },
+          "moth": {
+            "1": "CCDDDDDDD",
+            "7": "CCDDDDDDD",
+            "41": "CCDDDDDDD"
+          },
+          "swift": {
+            "1": "CCCCDDDDD",
+            "7": "CCCCDDDDD",
+            "41": "CCCCDDDDD"
+          },
+          "finch": {
+            "1": "CCCCCDCDD",
+            "7": "CCCCCDCDD",
+            "41": "CCCCCDCDD"
+          },
+          "tern": {
+            "1": "CCCCCCCCD",
+            "7": "CCCCCCCCD",
+            "41": "CCCCCCCCD"
+          },
+          "tight": {
+            "1": "DDDDDDDDD",
+            "7": "DDDDDDDDD",
+            "41": "DDDDDDDDD"
+          },
+          "gap": {
+            "1": "CCCCCCCCC",
+            "7": "CCCCCCCCC",
+            "41": "CCCCCCCCC"
+          },
+          "complete": {
+            "1": "CCDDDDDDD",
+            "7": "CCDDDDDDD",
+            "41": "CCDDDDDDD"
+          }
+        },
+        "example": {
+          "inherited": "711400006819",
+          "overridden": "71001206687e",
+          "cli-reverted": "71001206687e",
+          "config-reverted": "711400006819",
+          "moth-timing-3": "71001206687e",
+          "tight-timing-3": "71001206687e",
+          "gap-timing-3": "711400006819",
+          "complete-timing-3": "71001206687e"
+        },
+        "swift_balanced_2": [
+          {
+            "mapping": "fixed",
+            "west_east": "00",
+            "positions": 3,
+            "slack_ps": {
+              "open_q": "30",
+              "tone_q": "30"
+            },
+            "score": [
+              "13009/10000"
+            ],
+            "dominated": false,
+            "winner": false
+          },
+          {
+            "mapping": "fixed-replicated",
+            "west_east": "11",
+            "positions": 4,
+            "slack_ps": {
+              "open_q": "210",
+              "tone_q": "210"
+            },
+            "score": [
+              "12641/10000"
+            ],
+            "dominated": false,
+            "winner": true
+          },
+          {
+            "mapping": "fixed-replicated",
+            "west_east": "10",
+            "positions": 4,
+            "slack_ps": {
+              "open_q": "210",
+              "tone_q": "30"
+            },
+            "score": [
+              "15809/10000"
+            ],
+            "dominated": true,
+            "winner": false
+          },
+          {
+            "mapping": "fixed-replicated",
+            "west_east": "01",
+            "positions": 4,
+            "slack_ps": {
+              "open_q": "30",
+              "tone_q": "210"
+            },
+            "score": [
+              "15809/10000"
+            ],
+            "dominated": true,
+            "winner": false
+          }
+        ],
+        "over": {
+          "counts": {
+            "candidates": 4,
+            "dominated": 0,
+            "frontier": 0,
+            "rejected": 4
+          },
+          "winner": null,
+          "witness": {
+            "mapping": "fixed-replicated",
+            "worst_slack_ps": "-30",
+            "rejected": [
+              "endpoint [\"single\",\"clk\",\"open_q\",\"D\",\"setup\",true,true]: negative slack -30 ps",
+              "endpoint [\"single\",\"clk\",\"tone_q\",\"D\",\"setup\",true,true]: negative slack -30 ps"
+            ]
+          }
+        },
+        "both-gaps": {
+          "counts": {
+            "candidates": 4,
+            "dominated": 0,
+            "frontier": 0,
+            "rejected": 4
+          },
+          "winner": null,
+          "witness": null
+        }
+      }
+    }
+  },
+  "images": {
+    "decoded": {
+      "default": 306,
+      "static-orc": 306
+    },
+    "different": []
+  },
+  "status": "passed",
+  "profile_order": [
+    "area-3",
+    "area-2",
+    "area-1",
+    "balanced-1",
+    "balanced-2",
+    "balanced-3",
+    "timing-1",
+    "timing-2",
+    "timing-3"
+  ],
+  "symbols": {
+    "C": "00",
+    "D": "11"
+  }
+}
