@@ -176,10 +176,10 @@ fn lower(
     lower_plan(design, device, modes, bindings, plan, &[])
 }
 
-fn lower_plan(
+fn lower_plan<'d>(
     design: &Design,
-    device: &Device,
-    mut modes: HashMap<&str, usize>,
+    device: &'d Device,
+    mut modes: HashMap<&'d str, usize>,
     bindings: &HashMap<&str, usize>,
     plan: &products::Plan,
     memories: &[super::description::memory::Shape],
