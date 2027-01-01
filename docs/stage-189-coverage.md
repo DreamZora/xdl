@@ -33,6 +33,24 @@
 
 每个 `runs[].corners.<角>` 的 `cells` 对应交付电路的单元次序，`routes` 中的 `hops` 是该次路径从源到接收脚的有序开关。沿 `internal[].setup_routes`、`hold_routes` 或 `gap_routes` 可回到这些连接。相同接收脚允许同时有一条可计算路径和另一条不完整路径；数值只代表已知部分。报告的 `missing_setup`、`missing_hold` 和 `missing_steps` 必须一起查。
 
+## GateMate：为什么有脉宽记录，仍不能签核
+
+按[追加判据](../experiments/stage189/coverage/README.md#追加判据从原始时序列查到实际管脚)，[原始列检查](../experiments/stage189/coverage/gm_raw.py)将器件表与实际镜像分开读取。在新报告中查 `raw_timing` 和 `runs[].controls`。此前的 180 项只涉及建立和保持，不含这项检查。
+
+| [Peppercorn 1.15 原始文件](https://github.com/YosysHQ/prjpeppercorn/tree/c9fbd13c7d671a41285d2cc176842a601611ea3e/delay) | best_spd | typ_spd | worst_spd |
+| --- | ---: | ---: | ---: |
+| 非 ECC RAM 第 14 项 `time1`，每列 ps | 273 | 359 | 485 |
+| 同一项 `time2`，每列原值 | 0 | 0 | 0 |
+| 输入、输出延迟链每级 ps | 30 | 38 | 50 |
+
+典型角只核对字段，不计入双角 STA。第 197 阶段外部对照所用 [nextpnr 默认选择](https://github.com/YosysHQ/nextpnr/blob/4f840b1d7d5fddc0f15aebb8126e65423e70dfd6/himbaechel/uarch/gatemate/gatemate.cc#L79-L123)是 `worst_spd`；[DS1001 2026-12 表 4.2](https://colognechip.com/docs/ds1001-gatemate1-datasheet-latest.pdf#page=164)中 speed 对应 1.05～1.15 V 核心供电。它不指定每个 GPIO bank 的供电或板外时序窗口。
+
+**RAM 采样沿可以确定。** 两个设计的 [N14](https://colognechip.com/docs/ds1001-gatemate1-datasheet-latest.pdf#page=183) 复用为 CLK0。掩码 RAM 使用 [20K、TDP、2,048 × 10 位](https://www.colognechip.com/docs/ug1001-gatemate1-primitives-library-latest.pdf#page=77)。按[控制字段](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/libgm/src/TileBitDatabase.cpp#L684-L721)，A0 选钟字节 `0x23` [选择 CLOCK1](https://github.com/YosysHQ/nextpnr/blob/4f840b1d7d5fddc0f15aebb8126e65423e70dfd6/himbaechel/uarch/gatemate/pack_bram.cc#L47-L86)，[反相字段](https://github.com/YosysHQ/nextpnr/blob/4f840b1d7d5fddc0f15aebb8126e65423e70dfd6/himbaechel/uarch/gatemate/delay.cc#L778-L813)为零时在上升沿采样。[写时保持模式](https://colognechip.com/docs/ds1001-gatemate1-datasheet-latest.pdf#page=43)下，只有使能、写使能和相应掩码位均有效才改该位。解码后对照被选位置、真实时钟连线和 RAM 的使能、输出寄存与 ECC 配置。
+
+**原表并未分别给出可确认的高、低脉宽。** [原始时序记录](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/timing.py#L458-L490)中 1～8、329～332 共 12 个时钟号均指向 `(key,edge1,edge2)=(4,2,0)` 的同一项。A 口时钟到输出及五类建立保持项也都使用这 12 个时钟号。[展平转换](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/chip.py#L481-L492)只保留两组三列，丢掉了沿标签和时钟号。现有资料未说明沿编码如何对应脉宽极性，也没有时钟号到实体脚的对照。不能将 329 认作 CLOCK1，不能用已知的正沿采样补这个空白，更不能以第二组三个零免除另一侧检查。CPE 触发器仍缺高低脉宽要求。
+
+**输入延迟链与 IOES 是两处硬件。** [UG1001 2025-03 第 17 页](https://www.colognechip.com/docs/ug1001-gatemate1-primitives-library-latest.pdf#page=17)和[第 20 页](https://www.colognechip.com/docs/ug1001-gatemate1-primitives-library-latest.pdf#page=20)规定参数加一才是级数。[独热设置](https://github.com/YosysHQ/nextpnr/blob/4f840b1d7d5fddc0f15aebb8126e65423e70dfd6/himbaechel/uarch/gatemate/pack_io.cc#L258-L269)为 1 表示一级。逐脚从[镜像字段](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/libgm/src/TileBitDatabase.cpp#L241-L265)查延迟链，再按每个接收脚的首个开关核对 IOES 平面及 [IOSEL.IN1 或 IN2 驱动](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/die.py#L4218-L4223)。延迟链是否已计入缓冲器模型、IOES 是否有相邻覆盖依据都待核实，故不重复加时，也不消去缺项。另据 [nextpnr #1814](https://github.com/YosysHQ/nextpnr/pull/1814)，IOSEL 内的寄存器借用了 CPE 的近似约束；本轮引脚没有启用这些寄存器，不能靠换成寄存模式得到签核。
+
 ## iCE40：缺失的部位不是整个时钟入口
 
 [IceStorm 的时序边清单](https://github.com/YosysHQ/icestorm/blob/3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7/icefuzz/tmedges.txt#L166)和 [Lattice iCEcube2 时钟路径示例](https://www.latticesemi.com/-/media/LatticeSemi/Documents/UserManuals/EI/iCEcube2201602UserGuide.ashx?document_id=51567#page=146)表明专用输入与布线逻辑驱动的全局缓冲不同。下面按[原始记录](https://github.com/YosysHQ/icestorm/blob/3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7/icefuzz/timings_hx8k.txt)分别向外舍入，单位 ps。

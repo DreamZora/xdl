@@ -69,7 +69,7 @@ def switches(data, device, layouts, worst):
     require(len(clocks) == 1, "expected shared GLB0")
     header = Struct("<4I")
     counts = array("I", [0]) * device["wires"]
-    result = {}
+    result, ioes = {}, {}
     with (data / "switches.bin").open("rb") as f, mmap(f.fileno(), 0, access=ACCESS_READ) as raw:
         offset = 0
         while offset < len(raw):
@@ -87,10 +87,12 @@ def switches(data, device, layouts, worst):
                     require(stored == flags & 0x7fffffff,
                             ("incorrect timing class", wire, index, label, flags, stored))
                     result[wire, index] = dest, keys, step, label
+                    if label == "IOES":
+                        ioes[wire, index] = words[0]
             offset += n * 4
         require(offset == len(raw) and len(result) == sum(map(len, wanted.values())),
                 "missing or truncated selected switch")
-    return result
+    return result, ioes
 
 
 def resolve(hops, edges, table):

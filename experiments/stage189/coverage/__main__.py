@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 from experiments.evidence_output import new_report, save_report
-from . import cells, corners, ice, links
+from . import cells, corners, gm_raw, ice, links
 from .links import require
 
 SEEDS = (1, 7, 41)
@@ -110,7 +110,8 @@ def audit_gm(data, out):
     tables = {name: chip.get_timings(name) for name in ("best_spd", "worst_spd")}
     for name, table in tables.items():
         cells.verify(table, name)
-    edges = links.switches(folder, device, [inp[2] for inp in inputs], tables["worst_spd"])
+    raw = gm_raw.read_tables(database, tables)
+    edges, ioes = links.switches(folder, device, [inp[2] for inp in inputs], tables["worst_spd"])
     keys = {key for _, step_keys, _, _ in edges.values() for key in step_keys}
     keys.add("glbout_CLK_REF_OUT0_GLB0")
     reversed_entries = {name: {k: v for k, v in cells.reversed_bounds(table).items() if k in keys}
@@ -123,6 +124,10 @@ def audit_gm(data, out):
         clocks = [i for i, cell in enumerate(design) if cell["kind"] == "clock"]
         require(len(clocks) == 1 and sites[clocks[0]]["pad"] == "IO_SB_A8", "unexpected clock pad")
         record["sites"] = [s["name"] for s in sites]
+        record["controls"] = gm_raw.image_controls(
+            out / record["case"] / str(record["seed"]) / "image.bit",
+            record["case"], report["pins"], design, sites, routes, ioes,
+        )
         record["corners"] = {}
         for corner, table in tables.items():
             library = [cells.build(table, site) for site in sites]
@@ -149,7 +154,7 @@ def audit_gm(data, out):
         require("unresolved composite" in str(error), error)
     else:
         raise ValueError("dangling structural edge borrowed another sink's delay")
-    return dict(runs=runs, source="Peppercorn 1.15", reversed_entries=reversed_entries,
+    return dict(runs=runs, source="Peppercorn 1.15", reversed_entries=reversed_entries, raw_timing=raw,
                 unmatched_span="rejected")
 
 
