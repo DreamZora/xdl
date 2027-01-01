@@ -1,8 +1,34 @@
-# 第 181 阶段：在第二家 FPGA 上独立交叉核验
+# 第 181 阶段：为 GateMate 生成原生位流并独立核验
 
-[GateMate 参考包](../extensions/gatemate/ccgm1a1/package.toml)验证 **CCGM1A1、FBGA324、单个 10 MHz 上升沿时钟**。它只用于外部交叉核验，不是原生综合、布局、布线或位流生成的生产后端。原生交付还须对[实际输出字节](../experiments/through183/README.md#原生位流追加登记)独立核验。两条路径都无板卡，烧写、上电和电气行为为 `not_run`。
+目标为 **Cologne Chip GateMate CCGM1A1、FBGA324、单个 10 MHz 上升沿时钟**。原生生产使用单个 `xumi` 和[显式器件数据](../experiments/fabric/gm/README.md)。另有一条完全独立的外部参考链。两条路径均无板卡，烧写、上电和电气行为为 `not_run`。
 
-## 复验计数器或掩码 RAM
+## 先从 Xumi 工程生成镜像
+
+`DATA_ROOT` 为已解包的器件数据根。下列命令只读取设计、约束、初始化数据和指定器件目录内的 `device.json`、`switches.bin`，不安装或调用 EDA。引脚表用于数字核验，不代表具体板卡接线。
+
+```bash
+design=experiments/stage181
+device="$DATA_ROOT/ccgm1a1-fbga324"
+out=$(mktemp -d)
+for name in pulse_count masked_bank; do
+    xumi implement "$design/$name.toml" --device-data "$device" \
+        --pins "$design/native/$name.pins.json" --seed 1 --out "$out/$name"
+done
+```
+
+`image.bit` 是镜像。用 `report.json` 核对料号、封装、器件修订、端口分配、时钟和资源；`circuit.json` 与 `layout.json` 分别给出实际网表和放置、选路。路由时延权重不等于时序分析；`timing=not_verified`。
+
+## 从原生镜像恢复行为
+
+[独立复验](../experiments/stage181/native/README.md)在宿主使用 gmunpack 校验真实镜像与命令 CRC。依据 Peppercorn 1.15 [原始器件连线](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/die.py)和实际选择器逐级反查信号源、极性、时钟、LUT、寄存器及 RAM。仅用端口表连接测试台，不借用生产端的电路、布局或布线图生成回放。行为核对后，另按全局位地址复查生产网表、占用、互连、配置与缺失时延。
+
+独立恢复只覆盖[当前设备模式](../experiments/fabric/gm/README.md#设备数据的范围)。RAM 为一个上半块，2,048 × 10 位，写时保持，只接受同址读写互斥的设计；不推断 ECC、FIFO 或其他端口模式。实际全零初始化要有完整的 5,120 字节帧；解码工具省略全零块时检查原始命令和载荷，不能把缺失的 SRAM 数据解释为零。
+
+## 外部交叉核验
+
+[GateMate 参考包](../extensions/gatemate/ccgm1a1/package.toml)从同一工程另行构建镜像，借用参考布线图回放解码配置。它不参与原生生产，也不校验原生镜像。
+
+### 复验计数器或掩码 RAM
 
 从仓库根运行。Linux 主机预装 Xumi、Icarus Verilog 12、Yosys 0.52 及随附 ABC、C++17 编译器和 nlohmann-json。将 `XUMI_GM_ROOT` 指向锁定的[目标工具目录](../.github/targets/build.sh)，`XUMI` 指向可执行文件。命令使用 Bash，工程运行不需要 Python。
 
@@ -48,7 +74,7 @@ args=(gatemate.ccgm1a1:route --extension "$pkg" --locked "$tmp/task.lock"
 
 [验收器](../experiments/stage181/check.py)按位维护独立预期，核对 Xumi 解释器每个有效沿前后的值。另由[计数器测试台](../experiments/stage181/pulse_count_tb.v)和[RAM 测试台](../experiments/stage181/masked_bank_tb.v)分别驱动原始 Verilog、映射模型、布线模型和解码后模型。RAM 计数只含实际打开非空掩码的 13 个写沿、30 个启用位。原始模型的 `addra` 为位地址，宽 10 时将 `A_ADDR[15:7]` 和 `A_ADDR[5:4]` 拼接后乘以 10。按所选模式核验写入引脚与实际存储。另保留[双口同址读旧拒绝](stage-138-macro.md)；这类协议不允许用另一种模式补过。
 
-## 如何看结果
+### 如何看参考链结果
 
 - `physical.json` 的 `execution=external_only` 与 `task.json` 绑定工具、工程、模型、种子和产物。核对 `mapped.log`、`routed.log`、`restored.log` 的实际样本。静态输出成功不等于行为正确。
 - `route.txt` 是参考布线器的配置。`gmunpack` 从打包后的镜像读出 `unpacked.txt`；按裸片、坐标及字段双向逐一核对，允许省略全零项。重打包逐字节相同，与解码后的行为回放分开判定。
