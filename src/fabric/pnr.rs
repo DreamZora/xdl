@@ -13,6 +13,8 @@ use search::Search;
 use std::cell::OnceCell;
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, HashSet};
+use std::ops::{Index, IndexMut};
+use std::sync::Arc;
 
 type Hop = (Wire, usize);
 
@@ -54,7 +56,7 @@ struct Tree {
     route: Vec<Hop>,
 }
 
-#[derive(Default)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 struct Load {
     terminal: Option<Net>,
     users: u32,
@@ -63,9 +65,48 @@ struct Load {
     branch: u8,
 }
 
+// Most wires are only visited while exploring. Point their pages at one
+// empty row until a terminal, congestion charge or in-flight path writes
+// to it. Speculative workers borrow the same immutable snapshot as before.
+const PAGE: usize = 64;
+
+struct WireLoads {
+    len: usize,
+    pages: Vec<Arc<[Load; PAGE]>>,
+}
+
+impl WireLoads {
+    fn new(len: usize) -> Self {
+        Self {
+            len,
+            pages: vec![Arc::new([Load::default(); PAGE]); len.div_ceil(PAGE)],
+        }
+    }
+
+    fn len(&self) -> usize {
+        self.len
+    }
+}
+
+impl Index<usize> for WireLoads {
+    type Output = Load;
+
+    fn index(&self, wire: usize) -> &Load {
+        assert!(wire < self.len);
+        &self.pages[wire / PAGE][wire % PAGE]
+    }
+}
+
+impl IndexMut<usize> for WireLoads {
+    fn index_mut(&mut self, wire: usize) -> &mut Load {
+        assert!(wire < self.len);
+        &mut Arc::make_mut(&mut self.pages[wire / PAGE])[wire % PAGE]
+    }
+}
+
 struct Occupancy<'a> {
     graph: &'a Graph,
-    wires: Vec<Load>,
+    wires: WireLoads,
     // 0 = free, 1 = explicitly low, 2 = explicitly high.
     fixed: Vec<u8>,
     // Count all requests by address and value. Sharing identical settings
@@ -81,7 +122,7 @@ impl<'a> Occupancy<'a> {
         device: &Device,
         sites: &[usize],
     ) -> Result<(Self, Vec<Tree>), String> {
-        let mut wires: Vec<Load> = (0..device.wires).map(|_| Load::default()).collect();
+        let mut wires = WireLoads::new(device.wires as usize);
         let mut fixed = vec![0; device.bits as usize];
         let mut trees = BTreeMap::new();
         for (cell, &index) in circuit.cells.iter().zip(sites) {
@@ -329,4 +370,46 @@ fn solve(
         seed = place::mix(seed);
     }
     Err(failure)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_writes_separate_conductor_pages() {
+        let mut loads = WireLoads::new(8 * PAGE + 1);
+        let mut expected = vec![Load::default(); loads.len()];
+        let check = |loads: &WireLoads, rows: &[Load]| {
+            for (i, row) in rows.iter().enumerate() {
+                assert_eq!(loads[i], *row, "wire {i}");
+            }
+        };
+        check(&loads, &expected);
+        let empty = &loads.pages[2];
+        assert!(loads.pages.iter().all(|p| Arc::ptr_eq(p, empty)));
+
+        loads[63].terminal = Some(Net::MAX);
+        loads[64].terminal = Some(0);
+        loads[63].branch = 2;
+        loads[512].users = 3;
+        loads[63].branch = 0;
+        expected[63].terminal = Some(Net::MAX);
+        expected[64].terminal = Some(0);
+        expected[512].users = 3;
+        check(&loads, &expected);
+        let empty = &loads.pages[2];
+        for (i, p) in loads.pages.iter().enumerate() {
+            assert_eq!(Arc::ptr_eq(p, empty), (2..8).contains(&i));
+        }
+        let original = Arc::as_ptr(&loads.pages[0]);
+        for (i, row) in expected.iter_mut().enumerate() {
+            row.history = (i as u32) * 8;
+            row.branch = (i % 3) as u8;
+            loads[i].history = row.history;
+            loads[i].branch = row.branch;
+        }
+        assert_eq!(Arc::as_ptr(&loads.pages[0]), original);
+        check(&loads, &expected);
+    }
 }
