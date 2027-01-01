@@ -17,7 +17,7 @@ pub struct Synthesis<'a> {
 pub struct Fabric<'a> {
     pub device: &'a Device,
     pub graph: &'a Graph,
-    incoming: pnr::Incoming<'a>,
+    pub(super) incoming: pnr::Incoming<'a>,
 }
 
 impl<'a> Fabric<'a> {

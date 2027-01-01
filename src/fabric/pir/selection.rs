@@ -13,7 +13,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 // Propose a spatial copy of a purely combinational driver. Do not duplicate
 // state, ports, hard macros or synchronizers. Keep the original cover too.
-fn replicate(circuit: &Circuit) -> Option<Circuit> {
+pub(super) fn replicate(circuit: &Circuit) -> Option<Circuit> {
     let fresh = circuit
         .cells
         .iter()
