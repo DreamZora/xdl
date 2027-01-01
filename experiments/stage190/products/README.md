@@ -21,3 +21,33 @@ ICE40_DSP 合并后丢失移位寄存器高位；终态检查通过，结果却�
 本轮不复用其吸收规则，只匹配组合锥，检查反馈和在途状态。
 [PIR 反例](../../../docs/studies/pir-regressions.md)中的 FASM 配置义务适用于符号共享，
 RAM 读写判据另验。以上均为公开夹具，不用厂商数据猜测位地址，也不代替实际器件的独立反解、时序和保留工程。
+
+## 用单个程序重放双路与宽积
+
+在仓库根使用本次 Actions 构建的 `xumi`，各交付目录须不存在。器件包中仅需
+[device.toml](device.toml)，另传[引脚](examples/pins.json)和[电路](examples/lanes.xum)。
+
+```sh
+d=experiments/stage190/products
+lanes() {
+    xumi implement "$d/examples/lanes.xum" --device-data "$d" \
+        --pins "$d/examples/pins.json" "$@"
+}
+lanes --out pair
+lanes -P LEFT=true --out retry          # 拒绝；不得生成 retry
+lanes -P LEFT=true -P RIGHT=true --out retry
+lanes -P WIDE=true --out wide
+lanes -P WIDE=true -P LEFT=true --out wide_signed
+```
+
+四个成功目录的 `image.bit` 各应只有一个字节，按顺序为 `18`、`1e`、`19`、`1f`（十六进制）。
+固定导线从外部输入直达乘法器再到输出，无可选开关。第 0 位选择宽积，1、2 位分别控制
+A、B 补码解释，3、4 位开启两个半块。前 3 位初始全一，必须显式写零才能实现无符号双路。
+在 `a=131840, b=262143` 时，补码宽积为 `(-130304) × (-1) = 130304`；
+双路则分别为 `(-256) × (-1) = 256` 和 `(-255) × (-1) = 255`。
+[测试](../../../tests/fabric_dsp.rs)从交付字节取模式，并分别翻转控制位。
+夹具不提供时序表，`report.json` 应保留 `timing=not_verified`。
+
+[反馈累加](examples/running.xum)另用上述 Rust 测试提供的映射库。该库有三位预加、两位乘数、
+五位加数、普通门和五位状态，不是双路器件数据。按映射后引脚和真值逐沿复核每个候选，
+不把单元级检查记成已完成布线或镜像回放。

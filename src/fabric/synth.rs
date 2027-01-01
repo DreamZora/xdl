@@ -4,6 +4,7 @@
 mod heterogeneous;
 mod lut;
 mod memory;
+mod products;
 mod registered;
 mod tree;
 pub use tree::validate_tree;
@@ -120,6 +121,35 @@ pub fn alternatives(design: &Design, device: &Device) -> Result<Vec<(String, Cir
     for site in &device.sites {
         *modes.entry(site.kind.as_str()).or_insert(0usize) += 1;
     }
+    let bindings: HashMap<_, _> = design
+        .signals
+        .iter()
+        .filter_map(|s| match s.role {
+            Role::Let { bind } => Some((s.name.as_str(), bind)),
+            _ => None,
+        })
+        .collect();
+    if device.schema == 2
+        && modes.keys().any(|k| k.starts_with("product:"))
+        && design
+            .nodes
+            .iter()
+            .any(|n| matches!(n.op, Op::Binary(Bin::UMul | Bin::SMul, _, _)))
+    {
+        return products::covers(design, &bindings, &modes, |plan| {
+            lower(design, device, modes.clone(), &bindings, plan)
+        });
+    }
+    lower(design, device, modes, &bindings, &products::Plan::default())
+}
+
+fn lower(
+    design: &Design,
+    device: &Device,
+    mut modes: HashMap<&str, usize>,
+    bindings: &HashMap<&str, usize>,
+    plan: &products::Plan,
+) -> Result<Vec<(String, Circuit)>, String> {
     let mut logic = if device.schema == 2 {
         Network::gates()
     } else {
@@ -221,18 +251,20 @@ pub fn alternatives(design: &Design, device: &Device) -> Result<Vec<(String, Cir
         banks.push(bank);
     }
 
-    let bindings: HashMap<_, _> = design
-        .signals
-        .iter()
-        .filter_map(|s| match s.role {
-            Role::Let { bind } => Some((s.name.as_str(), bind)),
-            _ => None,
-        })
-        .collect();
     let mut values: Vec<Word> = Vec::with_capacity(design.nodes.len());
     for (id, node) in design.nodes.iter().enumerate() {
         let width = node.ty.width();
         charge(width, node.at.line)?;
+        if plan.needed.get(id) == Some(&false) {
+            values.push(Vec::new());
+            continue;
+        }
+        if let Some(binding) = plan.bindings.get(&id) {
+            let result = binding.emit(id, &values, &mut logic);
+            debug_assert_eq!(result.len(), width);
+            values.push(result);
+            continue;
+        }
         let bits = match &node.op {
             Op::Ref(name) => wires
                 .get(name.as_str())

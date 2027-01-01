@@ -1,0 +1,12 @@
+module running(in clk: clock, in rst: bit, in en: bit,
+               in a: uint[3], in d: uint[3], in b: uint[2],
+               out q: uint[5], out tap: uint[3]) {
+    sync rising(clk) reset high(rst) {
+        reg total: uint[5] = 0
+        let pair = a +% d
+        let term = smul(b, pair)
+        next total = en ? total +% term : total
+        drive q = total
+        drive tap = pair
+    }
+}

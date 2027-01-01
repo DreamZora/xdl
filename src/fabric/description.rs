@@ -3,6 +3,7 @@
 mod groups;
 mod logic;
 mod modes;
+pub(super) mod products;
 mod resources;
 
 use super::{encode, timing, Device, Graph};
@@ -79,7 +80,7 @@ impl Source {
         for capability in names("capability", &self.requires)?.keys() {
             match *capability {
                 "logic" | "routing" | "fixed" | "register" | "timing" | "scenarios" | "regions"
-                | "pools" | "groups" | "frames" => (),
+                | "pools" | "groups" | "frames" | "product" => (),
                 _ => return Err(format!("unknown required capability {capability:?}")),
             }
         }

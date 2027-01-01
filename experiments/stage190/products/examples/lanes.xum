@@ -1,0 +1,19 @@
+module lanes[WIDE: bool = false, LEFT: bool = false, RIGHT: bool = false](
+    in a: uint[18], in b: uint[18], out q: uint[36]
+) {
+    if WIDE {
+        if LEFT { let result = smul(a, b) }
+        else { let result = umul(a, b) }
+    } else {
+        let a0 = slice(a, 8, 0)
+        let b0 = slice(b, 8, 0)
+        let a1 = slice(a, 17, 9)
+        let b1 = slice(b, 17, 9)
+        if LEFT { let first = smul(a0, b0) }
+        else { let first = umul(a0, b0) }
+        if RIGHT { let second = smul(a1, b1) }
+        else { let second = umul(a1, b1) }
+        let result = cat(second, first)
+    }
+    drive q = result
+}

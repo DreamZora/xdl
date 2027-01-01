@@ -1,5 +1,6 @@
 //! Only this boundary knows both author pin names and logical cell roles.
 use super::logic::{self, Budget, Field, Node};
+use super::products::Product;
 use super::{check_name, timing};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -57,6 +58,7 @@ pub(super) enum Mode {
         #[serde(default)]
         arcs: Vec<Arc>,
     },
+    Product(Product),
     Fixed {
         inputs: Vec<String>,
         output: String,
@@ -123,6 +125,7 @@ impl Mode {
                 };
                 (kind.into(), arcs)
             }
+            Self::Product(product) => (product.bind(&mut ports)?, &product.arcs),
             Self::Logic {
                 inputs,
                 output,
@@ -230,6 +233,14 @@ impl Arc {
                 .or_default()
                 .insert(to.into(), propagation()?)
                 .is_some(),
+            ("comb", Mode::Product(_), _, _) if !from.starts_with('Q') && to.starts_with('Q') => {
+                table
+                    .comb
+                    .entry(from.into())
+                    .or_default()
+                    .insert(to.into(), propagation()?)
+                    .is_some()
+            }
             ("comb", Mode::Logic { .. } | Mode::Fixed { .. }, _, "O") if from != "O" => table
                 .comb
                 .entry(from.into())
