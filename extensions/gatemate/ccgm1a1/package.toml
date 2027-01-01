@@ -1,0 +1,108 @@
+schema = 2
+name = "gatemate.ccgm1a1"
+version = "1.0.0"
+
+[files]
+physical = "physical.toml"
+synth = "synth.ys"
+restore = "restore.cpp"
+logic = "cpe.hpp"
+memory = "ram.hpp"
+
+[tasks.route]
+physical = "physical"
+defaults = { seed = 1 }
+transient = ["route.log", "mapped.vvp", "routed.vvp", "restored.vvp"]
+
+[tasks.route.sha256]
+model = "0221c623883b57249e4594bd6e41bdf24a2c630ac23a755c9c94ff7d11c2d4ea"
+cpe = "6b1301ff92401b1f89f6d9380e643d2b483d14eb6d38632964588e2c5677a2d0"
+
+[[tasks.route.steps]]
+tool = "xumi"
+args = ["${input.source}", "--emit", "v", "--map", "-o", "design.v"]
+parameters = true
+libraries = true
+outputs = ["design.v", "design.v.map.json"]
+
+[[tasks.route.steps]]
+tool = "yosys"
+args = ["-q", "-s", "${file.synth}"]
+outputs = ["mapped.json", "mapped.v"]
+
+[[tasks.route.steps]]
+tool = "iverilog"
+args = ["-g2012", "-s", "bench", "-o", "mapped.vvp",
+        "mapped.v", "${input.model}", "${input.bench}"]
+outputs = ["mapped.vvp"]
+
+[[tasks.route.steps]]
+tool = "vvp"
+args = ["-N", "mapped.vvp"]
+stdout = "mapped.log"
+contains = { "mapped.log" = ["PASS "] }
+
+[[tasks.route.steps]]
+tool = "nextpnr"
+args = ["--device", "CCGM1A1", "--chipdb", "${input.db}", "--json", "mapped.json",
+        "--vopt", "ccf=${input.ccf}", "--vopt", "out=route.txt", "--router", "router2",
+        "--threads", "1", "--freq", "10", "--seed", "${param.seed}", "--write", "routed.json",
+        "--report", "report.json", "--sdf", "route.sdf", "--detailed-timing-report",
+        "--log", "route.log"]
+outputs = ["route.txt", "routed.json", "report.json", "route.sdf", "route.log"]
+
+[[tasks.route.steps]]
+tool = "gmpack"
+args = ["route.txt", "image.bit"]
+outputs = ["image.bit"]
+
+[[tasks.route.steps]]
+tool = "gmunpack"
+args = ["image.bit", "unpacked.txt"]
+outputs = ["unpacked.txt"]
+
+[[tasks.route.steps]]
+tool = "gmpack"
+args = ["unpacked.txt", "roundtrip.bit"]
+outputs = ["roundtrip.bit"]
+
+[[tasks.route.steps]]
+tool = "gmrestore"
+args = ["design.v.map.json", "mapped.json", "routed.json", "route.txt", "unpacked.txt",
+        "${input.ccf}", "routed-view.json", "restored.json"]
+outputs = ["routed-view.json", "restored.json"]
+stdout = "restore.json"
+
+[[tasks.route.steps]]
+tool = "yosys"
+args = ["-qp", "read_json routed-view.json; write_verilog -noattr -norename routed.v"]
+outputs = ["routed.v"]
+
+[[tasks.route.steps]]
+tool = "iverilog"
+args = ["-g2012", "-s", "bench", "-o", "routed.vvp",
+        "routed.v", "${input.model}", "${input.cpe}", "${input.bench}"]
+outputs = ["routed.vvp"]
+
+[[tasks.route.steps]]
+tool = "vvp"
+args = ["-N", "routed.vvp"]
+stdout = "routed.log"
+contains = { "routed.log" = ["PASS "] }
+
+[[tasks.route.steps]]
+tool = "yosys"
+args = ["-qp", "read_json restored.json; write_verilog -noattr -norename restored.v"]
+outputs = ["restored.v"]
+
+[[tasks.route.steps]]
+tool = "iverilog"
+args = ["-g2012", "-s", "bench", "-o", "restored.vvp",
+        "restored.v", "${input.model}", "${input.cpe}", "${input.bench}"]
+outputs = ["restored.vvp"]
+
+[[tasks.route.steps]]
+tool = "vvp"
+args = ["-N", "restored.vvp"]
+stdout = "restored.log"
+contains = { "restored.log" = ["PASS "] }
