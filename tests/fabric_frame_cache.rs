@@ -53,7 +53,7 @@ fn unmodified_packets_still_propagate_crc_until_a_reset() {
         .unwrap();
         let mut input = bits(b"123456789");
         if order == "msb" {
-            for byte in input.chunks_exact_mut(8) {
+            for byte in input.as_chunks_mut::<8>().0 {
                 byte.reverse();
             }
         }
