@@ -1,0 +1,261 @@
+{
+  "revision": "d5321c4832213b347a6fefb2f765e9328836042340a0a2ab4940cdc6e6601e3a",
+  "sample": "sx120f-SCLK-X15Y0-HCLK-Y18-window",
+  "inputs": [
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-r.txt.xz",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cv-rpats.cc",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-l.txt.xz",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-inv.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-d.txt.xz",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/driver-models.txt.xz"
+  ],
+  "rejected": [
+    {
+      "field": "RCLK.000.018.0021 -> SCLK.015.000.0001",
+      "actual": 2,
+      "expected": 4
+    },
+    {
+      "field": "SCLKB1.015.018.0000 -> SCLKB2.015.018.0002 invert",
+      "actual": false,
+      "expected": true
+    },
+    {
+      "field": "HCLK.000.018.0000 default connection",
+      "actual": [
+        "SCLKB2.015.018.0002"
+      ],
+      "expected": []
+    }
+  ],
+  "cram_xy": [
+    [
+      1472,
+      1156
+    ],
+    [
+      1473,
+      1156
+    ],
+    [
+      1474,
+      1156
+    ],
+    [
+      1475,
+      1156
+    ],
+    [
+      1476,
+      1156
+    ],
+    [
+      1472,
+      1070
+    ],
+    [
+      1473,
+      1070
+    ],
+    [
+      1474,
+      1070
+    ],
+    [
+      1475,
+      1070
+    ],
+    [
+      1476,
+      1070
+    ],
+    [
+      1472,
+      1631
+    ],
+    [
+      1472,
+      1632
+    ],
+    [
+      1472,
+      1633
+    ],
+    [
+      1472,
+      1634
+    ],
+    [
+      1472,
+      1635
+    ],
+    [
+      1473,
+      1630
+    ],
+    [
+      1473,
+      1631
+    ],
+    [
+      1473,
+      1632
+    ],
+    [
+      1473,
+      1633
+    ],
+    [
+      1473,
+      1634
+    ],
+    [
+      1473,
+      1635
+    ],
+    [
+      1474,
+      1631
+    ],
+    [
+      1474,
+      1632
+    ],
+    [
+      1474,
+      1633
+    ],
+    [
+      1474,
+      1634
+    ],
+    [
+      1474,
+      1635
+    ],
+    [
+      1475,
+      1630
+    ],
+    [
+      1475,
+      1631
+    ],
+    [
+      1475,
+      1632
+    ],
+    [
+      1475,
+      1633
+    ],
+    [
+      1475,
+      1634
+    ],
+    [
+      1475,
+      1635
+    ]
+  ],
+  "selectors": {
+    "SCLK.015.000.0000": {
+      "base": 0,
+      "width": 5,
+      "default": 16,
+      "sources": {
+        "GCLK.000.036.0004": 1,
+        "RCLK.000.018.0018": 2,
+        "GCLKFB.022.018.0000": 4
+      }
+    },
+    "SCLK.015.000.0001": {
+      "base": 5,
+      "width": 5,
+      "default": 16,
+      "sources": {
+        "GCLK.000.036.0012": 1,
+        "RCLK.000.018.0021": 4,
+        "RCLK.000.018.0016": 8
+      }
+    },
+    "HCLK.000.018.0000": {
+      "base": 10,
+      "width": 11,
+      "default": 544,
+      "sources": {
+        "SCLKB2.015.018.0092": 5,
+        "SCLKB2.015.018.0008": 6,
+        "SCLKB2.015.018.0104": 9,
+        "SCLKB2.015.018.0020": 10,
+        "SCLKB2.015.018.0122": 17,
+        "SCLKB2.015.018.0038": 18,
+        "SCLKB2.015.018.0134": 36,
+        "SCLKB2.015.018.0146": 40,
+        "SCLKB2.015.018.0050": 68,
+        "SCLKB2.015.018.0062": 72,
+        "SCLKB2.015.018.0080": 80,
+        "SCLKB2.015.018.0086": 129,
+        "SCLKB2.015.018.0002": 130,
+        "SCLKB2.015.018.0128": 160,
+        "SCLKB2.015.018.0044": 192,
+        "SCLKB2.015.018.0098": 257,
+        "SCLKB2.015.018.0014": 258,
+        "SCLKB2.015.018.0140": 288,
+        "SCLKB2.015.018.0056": 320,
+        "SCLKB2.015.018.0110": 513,
+        "SCLKB2.015.018.0026": 514,
+        "SCLKB2.015.018.0068": 576,
+        "SCLKB2.015.018.0116": 1025,
+        "SCLKB2.015.018.0032": 1026,
+        "SCLKB2.015.018.0074": 1088
+      }
+    },
+    "HCLK.016.018.0000": {
+      "base": 21,
+      "width": 11,
+      "default": 544,
+      "sources": {
+        "SCLKB2.015.018.0092": 5,
+        "SCLKB2.015.018.0008": 6,
+        "SCLKB2.015.018.0104": 9,
+        "SCLKB2.015.018.0020": 10,
+        "SCLKB2.015.018.0122": 17,
+        "SCLKB2.015.018.0038": 18,
+        "SCLKB2.015.018.0134": 36,
+        "SCLKB2.015.018.0146": 40,
+        "SCLKB2.015.018.0050": 68,
+        "SCLKB2.015.018.0062": 72,
+        "SCLKB2.015.018.0080": 80,
+        "SCLKB2.015.018.0086": 129,
+        "SCLKB2.015.018.0002": 130,
+        "SCLKB2.015.018.0128": 160,
+        "SCLKB2.015.018.0044": 192,
+        "SCLKB2.015.018.0098": 257,
+        "SCLKB2.015.018.0014": 258,
+        "SCLKB2.015.018.0140": 288,
+        "SCLKB2.015.018.0056": 320,
+        "SCLKB2.015.018.0110": 513,
+        "SCLKB2.015.018.0026": 514,
+        "SCLKB2.015.018.0068": 576,
+        "SCLKB2.015.018.0116": 1025,
+        "SCLKB2.015.018.0032": 1026,
+        "SCLKB2.015.018.0074": 1088
+      }
+    }
+  },
+  "driver_inverted": {
+    "SCLK.015.000.0000": true,
+    "SCLK.015.000.0001": true,
+    "HCLK.000.018.0000": true,
+    "HCLK.016.018.0000": true,
+    "SCLKB1.015.018.0000": false,
+    "SCLKB1.015.018.0006": false,
+    "SCLKB2.015.018.0002": true,
+    "SCLKB2.015.018.0008": true
+  },
+  "codes_checked": 4160,
+  "inverting_paths": 12,
+  "native_port": "not_run",
+  "image_replay": "not_run"
+}

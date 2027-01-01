@@ -40,7 +40,9 @@
 
 [第二个原生子图](../experiments/stage194/targets/cv-window/device.toml)选用 sx120f 的时钟分支。两路 SCLK 各有三个来源，第二路的实际槽号是 0、2、3。若按列表顺序重新编号，RCLK.000.018.0021 会从码 4 变成没有对应来源的码 2。水平时钟两侧各有 25 个源，经两个缓冲级可以追到其中两个。其余 23 个源只保留真实入口，不补画上游。
 
-[预登记](../experiments/stage194/targets/cv-plan.md)和[复跑入口](../experiments/stage194/targets/README.md#单独编制-cyclone-v-时钟子图)把四组选择和驱动反相分开核对。Mistral 的路由表、负载表、驱动表与物理选择码能支持这些检查。[ALM 表计算的上游实现](https://github.com/YosysHQ/nextpnr/blob/77c7f3e418a1ebae2cb3f4b45a6f496a13a747b8/himbaechel/uarch/mistral/lab.cc#L918-L939)仍标注输入及输出反相疑问；需要独立的逐脚、逐路真值对照，不能把 LAB 掩码的位置表直接当作逻辑函数。
+[Actions 53174196056](https://github.com/DreamZora/xumi/actions/runs/53174196056) 的 [Cyclone V 步骤（`d5321c48`）](https://github.com/DreamZora/xumi/blob/d5321c4832213b347a6fefb2f765e9328836042340a0a2ab4940cdc6e6601e3a/.github/workflows/ci.yml#L144-L154)完成原生检查、编制和重新检查。[独立核验原件](../experiments/stage194/evidence/actions-53174196056/cv-window.json)记录 32 个 CRAM 坐标，四个选择器分别穷举 32、32、2,048、2,048 个码，共 4,160 个。六个扇区源到两条水平输出的 12 条局部路径均为反相。三种故障均在[预登记](../experiments/stage194/targets/cv-plan.md)的位置检出：空槽导致错码 2、第二级反相丢失、左侧 HCLK 默认误接 SCLKB2.015.018.0002。恢复原图后通过。
+
+本轮后续的整机矩阵因实验读取器不识别具名开关键而失败。[时钟子图复跑](../experiments/stage194/targets/README.md#单独编制-cyclone-v-时钟子图)单独成立，未覆盖完整料号迁移、RBF 独立读回或时序签核。[ALM 表计算的上游实现](https://github.com/YosysHQ/nextpnr/blob/77c7f3e418a1ebae2cb3f4b45a6f496a13a747b8/himbaechel/uarch/mistral/lab.cc#L918-L939)仍标注输入及输出反相疑问；需要独立的逐脚、逐路真值对照，不能把 LAB 掩码的位置表直接当作逻辑函数。
 
 ## Titanium Ti60F225C4
 
