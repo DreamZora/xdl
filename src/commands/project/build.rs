@@ -51,19 +51,23 @@ fn replay(
     text: &str,
     events: bool,
 ) -> Result<Value> {
-    let mut output = Vec::new();
-    build
+    let (counts, digest) = build
         .simulation_plan()
-        .and_then(|plan| crate::vectors::planned_to(plan, events, text, &mut output))
+        .and_then(|plan| crate::vectors::project_trace(plan, events, text))
         .map_err(|e| diagnostic(unit, Some((name, text)), e))?;
-    let rows: Vec<Value> = serde_json::Deserializer::from_slice(&output)
-        .into_iter()
-        .collect::<std::result::Result<_, _>>()
-        .map_err(|e| Error::new("E_TRACE", e.to_string()))?;
-    let count = text.lines().count();
-    let mut end = json!({"status":"ok","checked":count,"engine":"interpreter"});
+    complete(unit, name, &counts)?;
+    let count = counts.count;
+    let mut end =
+        json!({"status":"ok","checked":count,"engine":"interpreter","sha256":hex(&digest)});
     end[if events { "events" } else { "samples" }] = count.into();
-    if rows.len() != count + 1 || rows.last() != Some(&end) {
+    Ok(end)
+}
+
+// Only project tests require an after expectation on every row. Check
+// completeness after execution so earlier mismatches keep their priority.
+pub(super) fn complete(unit: &Unit, name: &str, counts: &crate::vectors::Counts) -> Result<()> {
+    let count = counts.count;
+    if counts.checked != count {
         return Err(Error::at(
             "E_TRACE",
             &unit.tests[name],
@@ -72,8 +76,7 @@ fn replay(
         .with("unit", unit.name.clone())
         .with("test", name));
     }
-    end["sha256"] = hash(encoded(&Value::Array(rows)).as_bytes()).into();
-    Ok(end)
+    Ok(())
 }
 
 fn elaborate<'a>(inputs: &Closure<'_>, project: &'a mut Project) -> Result<(&'a Build, bool)> {

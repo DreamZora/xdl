@@ -29,14 +29,14 @@ pub(super) fn run<const STRUCTURED: bool>(
     let outputs = Outputs::new(sim.outputs());
     let mut before = vec![BigUint::ZERO; outputs.ports.len()];
     let mut after = before.clone();
-    let mut encoded = Vec::with_capacity(256);
+    let mut lines = out.lines();
     let mut count = 0;
     let mut checked = 0;
     let mut execute = |sim: &mut Orc<'_>,
                        batch: &OrcInputs<'_>,
                        mut rows: Samples<'_>,
                        count: &mut usize,
-                       out: &mut Trace<_>| {
+                       out: &mut JsonLines<'_, _>| {
         let (trace, failure) = sim
             .replay_prefix(batch)
             .map_err(|e| stream.fail(*count + 1, e, out))?;
@@ -53,10 +53,10 @@ pub(super) fn run<const STRUCTURED: bool>(
             });
             trace.copy_outputs(trace.after(i), &mut after);
             let compared = row
-                .report::<STRUCTURED>(design, *count, &outputs, old, &after, &mut encoded)
+                .report::<STRUCTURED>(design, *count, &outputs, old, &after, out)
                 .map_err(|e| stream.fail(*count, e, out))?;
             checked += usize::from(compared);
-            stream.record(*count, &encoded, out)?;
+            stream.record(*count, out)?;
         }
         if let Some(e) = failure {
             return Err(stream.fail(*count + 1, stream.at(*count + 1, e), out));
@@ -64,7 +64,7 @@ pub(super) fn run<const STRUCTURED: bool>(
         Ok(())
     };
 
-    let mut lines = reader.lines();
+    let mut records = reader.lines();
     let mut refresh = cache.map(|(state, text)| {
         (
             snapshot::Refresh::new(&mut state.samples, text),
@@ -91,7 +91,7 @@ pub(super) fn run<const STRUCTURED: bool>(
                     &saved.inputs,
                     Samples::FromCache(&mut saved.rows),
                     &mut count,
-                    out,
+                    &mut lines,
                 )?;
                 continue;
             }
@@ -105,7 +105,7 @@ pub(super) fn run<const STRUCTURED: bool>(
             let index = count + rows.len() + 1;
             let next = match &mut raw {
                 Some((lines, _)) => lines.next().map(|line| stream.parse::<Row>(index, line)),
-                None => lines.next().map(|line| stream.decode::<Row>(index, line)),
+                None => records.next().map(|line| stream.decode::<Row>(index, line)),
             };
             let Some(result) = next else { break };
             let result = result.and_then(|row| {
@@ -125,7 +125,13 @@ pub(super) fn run<const STRUCTURED: bool>(
         let partial = batch.len() < limit;
         // A mismatch in the accepted prefix precedes any later parse error.
         if !batch.is_empty() {
-            execute(&mut sim, &batch, Samples::FromFile(&rows), &mut count, out)?;
+            execute(
+                &mut sim,
+                &batch,
+                Samples::FromFile(&rows),
+                &mut count,
+                &mut lines,
+            )?;
             if let (Some((pages, _)), Some((_, bytes))) = (&mut refresh, raw) {
                 let mut saved = snapshot::Rows::<Row>::new(bytes);
                 for row in &rows {
@@ -139,13 +145,13 @@ pub(super) fn run<const STRUCTURED: bool>(
             rows.clear();
         }
         if let Some(e) = pending {
-            return Err(stream.fail(count + 1, e, out));
+            return Err(stream.fail(count + 1, e, &mut lines));
         }
         if partial {
             break;
         }
     }
-    stream.finish(count, checked, "orc", out)?;
+    stream.finish(count, checked, "orc", &mut lines)?;
     if let Some((pages, hit)) = refresh {
         *hit = pages.commit();
     }

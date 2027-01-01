@@ -221,6 +221,35 @@ fn encode(line: &mut Vec<u8>, value: &impl Serialize) {
     line.push(b'\n');
 }
 
+mod receipt;
+pub(crate) use receipt::project_trace;
+
+/// Each callback borrows settled slots for one row. Only the wire sink
+/// performs I/O, after all checks on this row have succeeded.
+trait Observations {
+    fn observe(&mut self, row: &impl Serialize);
+    fn commit(&mut self, _index: usize) -> io::Result<()> {
+        Ok(())
+    }
+    fn drain(&mut self) -> io::Result<()> {
+        Ok(())
+    }
+}
+
+struct CheckOnly;
+
+impl Observations for CheckOnly {
+    fn observe(&mut self, _: &impl Serialize) {}
+}
+
+#[derive(Debug)]
+pub(crate) struct Counts {
+    pub(crate) count: usize,
+    // Only rows with an after expectation contribute, as in CLI traces.
+    pub(crate) checked: usize,
+    pub(crate) ports: usize,
+}
+
 // Only complete observations are buffered. A huge batch size cannot
 // preallocate its declared count or retain an entire long-running trace.
 const FLUSH_BYTES: usize = 64 * 1024;
@@ -231,12 +260,38 @@ pub struct Trace<W> {
     pending: Vec<u8>,
 }
 
+struct JsonLines<'a, W> {
+    trace: &'a mut Trace<W>,
+    row: Vec<u8>,
+}
+
+impl<W: Write> Observations for JsonLines<'_, W> {
+    fn observe(&mut self, row: &impl Serialize) {
+        encode(&mut self.row, row);
+    }
+
+    fn commit(&mut self, index: usize) -> io::Result<()> {
+        self.trace.record(index, &self.row)
+    }
+
+    fn drain(&mut self) -> io::Result<()> {
+        self.trace.flush()
+    }
+}
+
 impl<W: Write> Trace<W> {
     pub fn new(dest: W, batch: NonZeroUsize) -> Self {
         Self {
             dest,
             batch,
             pending: Vec::new(),
+        }
+    }
+
+    fn lines(&mut self) -> JsonLines<'_, W> {
+        JsonLines {
+            trace: self,
+            row: Vec::with_capacity(256),
         }
     }
 
@@ -377,16 +432,16 @@ impl<const STRUCTURED: bool> Stream<'_, STRUCTURED> {
         }
         error
     }
-    fn fail(&self, index: usize, mut error: Error, out: &mut Trace<impl Write>) -> Error {
-        if let Err(e) = out.flush() {
+    fn fail(&self, index: usize, mut error: Error, out: &mut impl Observations) -> Error {
+        if let Err(e) = out.drain() {
             error
                 .message
                 .push_str(&format!(" (E_IO flushing earlier results: {e})"));
         }
         self.context(index, error)
     }
-    fn record(&self, index: usize, line: &[u8], out: &mut Trace<impl Write>) -> Result<()> {
-        out.record(index, line)
+    fn record(&self, index: usize, out: &mut impl Observations) -> Result<()> {
+        out.commit(index)
             .map_err(|e| self.context(index, self.io(e)))
     }
     fn finish(
@@ -394,7 +449,7 @@ impl<const STRUCTURED: bool> Stream<'_, STRUCTURED> {
         count: usize,
         checked: usize,
         engine: &str,
-        out: &mut Trace<impl Write>,
+        out: &mut impl Observations,
     ) -> Result<()> {
         if count == 0 {
             return Err(Error::new(
@@ -422,34 +477,38 @@ impl<const STRUCTURED: bool> Stream<'_, STRUCTURED> {
             samples: (self.kind == "sample").then_some(count),
             status: "ok",
         };
-        let mut line = Vec::with_capacity(96);
-        encode(&mut line, &end);
-        out.record(0, &line).map_err(|e| self.io(e))
+        out.observe(&end);
+        out.commit(0).map_err(|e| self.io(e))
     }
 }
 
-fn replay<const STRUCTURED: bool, R: DeserializeOwned>(
+fn replay<const STRUCTURED: bool, R: DeserializeOwned, O: Observations>(
     design: &Design,
     reader: impl BufRead,
-    out: &mut Trace<impl Write>,
+    out: &mut O,
     kind: &'static str,
     engine: &'static str,
-    mut step: impl FnMut(usize, R, &mut Vec<u8>) -> Result<bool>,
-) -> Result<()> {
+    ports: usize,
+    mut step: impl FnMut(usize, R, &mut O) -> Result<bool>,
+) -> Result<Counts> {
     let stream = Stream::<STRUCTURED> { design, kind };
     let mut count = 0;
     let mut checked = 0;
-    let mut encoded = Vec::with_capacity(256);
     for line in reader.lines() {
         count += 1;
         let compared = stream
             .decode(count, line)
-            .and_then(|row| step(count, row, &mut encoded).map_err(|e| stream.at(count, e)))
+            .and_then(|row| step(count, row, out).map_err(|e| stream.at(count, e)))
             .map_err(|e| stream.fail(count, e, out))?;
         checked += usize::from(compared);
-        stream.record(count, &encoded, out)?;
+        stream.record(count, out)?;
     }
-    stream.finish(count, checked, engine, out)
+    stream.finish(count, checked, engine, out)?;
+    Ok(Counts {
+        count,
+        checked,
+        ports,
+    })
 }
 
 /// Start a new replay, sharing only the immutable model. On failure the
@@ -485,12 +544,27 @@ pub(crate) fn planned_with_expectations(
     expectations: Expectations,
 ) -> Result<()> {
     let mut out = Trace::new(trace, NonZeroUsize::MIN);
+    planned_into(plan, events, text, &mut out.lines(), expectations).map(drop)
+}
+
+/// Count and check the same samples as a full trace, without encoding them.
+pub(crate) fn checked(plan: &SimulationPlan, events: bool, text: &str) -> Result<Counts> {
+    planned_into(plan, events, text, &mut CheckOnly, Expectations::Check)
+}
+
+fn planned_into(
+    plan: &SimulationPlan,
+    events: bool,
+    text: &str,
+    out: &mut impl Observations,
+    expectations: Expectations,
+) -> Result<Counts> {
     if events {
-        replay_events::<true>(
+        event_rows::<true>(
             plan.design(),
             plan.event_interpreter()?,
             text.as_bytes(),
-            &mut out,
+            out,
             expectations,
         )
     } else {
@@ -498,7 +572,7 @@ pub(crate) fn planned_with_expectations(
             plan.design(),
             plan.interpreter()?,
             text.as_bytes(),
-            &mut out,
+            out,
             expectations,
         )
     }
@@ -509,9 +583,10 @@ pub fn run(design: &Design, reader: impl BufRead, out: &mut Trace<impl Write>) -
         design,
         Interpreter::new(design)?,
         reader,
-        out,
+        &mut out.lines(),
         Expectations::Check,
     )
+    .map(drop)
 }
 
 impl Row {
@@ -541,7 +616,7 @@ impl Row {
         outputs: &Outputs<'_>,
         before: Option<&[BigUint]>,
         after: &[BigUint],
-        line: &mut Vec<u8>,
+        out: &mut impl Observations,
     ) -> Result<bool> {
         if let Some(Pins(expected)) = &self.before {
             outputs.compare::<STRUCTURED, _>(
@@ -563,14 +638,11 @@ impl Row {
                 expected,
             )?;
         }
-        encode(
-            line,
-            &SampleLine {
-                after: View(outputs, after),
-                before: before.map(|v| View(outputs, v)),
-                sample: index,
-            },
-        );
+        out.observe(&SampleLine {
+            after: View(outputs, after),
+            before: before.map(|v| View(outputs, v)),
+            sample: index,
+        });
         Ok(self.expect.is_some())
     }
 }
@@ -579,19 +651,20 @@ fn replay_samples<const STRUCTURED: bool>(
     design: &Design,
     mut sim: Interpreter<'_>,
     reader: impl BufRead,
-    out: &mut Trace<impl Write>,
+    out: &mut impl Observations,
     expectations: Expectations,
-) -> Result<()> {
+) -> Result<Counts> {
     let outputs = Outputs::new(sim.outputs());
     let mut before = vec![BigUint::ZERO; outputs.ports.len()];
     let mut after = before.clone();
-    replay::<STRUCTURED, _>(
+    replay::<STRUCTURED, _, _>(
         design,
         reader,
         out,
         "sample",
         "interpreter",
-        |index, mut row: Row, line| {
+        outputs.ports.len(),
+        |index, mut row: Row, sink| {
             row.validate(design, index, |v| sim.validate(v, true))?;
             if matches!(expectations, Expectations::Observe) {
                 row.before = None;
@@ -604,7 +677,7 @@ fn replay_samples<const STRUCTURED: bool>(
                 &outputs,
                 has_before.then_some(&before),
                 &after,
-                line,
+                sink,
             )
         },
     )
@@ -619,13 +692,14 @@ pub fn events_known(
     out: &mut Trace<impl Write>,
 ) -> Result<()> {
     let outputs = Outputs::new(sim.outputs());
-    replay::<false, _>(
+    replay::<false, _, _>(
         design,
         reader,
-        out,
+        &mut out.lines(),
         "event",
         sim.engine(),
-        |index, row: Event, line| {
+        outputs.ports.len(),
+        |index, row: Event, sink| {
             if let Some(Pins(expected)) = &row.expect {
                 sim.validate_expected(expected)?;
             }
@@ -646,28 +720,40 @@ pub fn events_known(
                 .into_iter()
                 .map(|(name, b)| (name, json!({"value":b.value.json(),"known":b.known.json()})))
                 .collect();
-            encode(line, &json!({"event":index, "after":after}));
+            sink.observe(&json!({"event":index, "after":after}));
             Ok(row.expect.is_some())
         },
     )
+    .map(drop)
 }
 
 pub fn replay_events<const STRUCTURED: bool>(
     design: &Design,
-    mut sim: EventInterpreter<'_>,
+    sim: EventInterpreter<'_>,
     reader: impl BufRead,
     out: &mut Trace<impl Write>,
     expectations: Expectations,
 ) -> Result<()> {
+    event_rows::<STRUCTURED>(design, sim, reader, &mut out.lines(), expectations).map(drop)
+}
+
+fn event_rows<const STRUCTURED: bool>(
+    design: &Design,
+    mut sim: EventInterpreter<'_>,
+    reader: impl BufRead,
+    out: &mut impl Observations,
+    expectations: Expectations,
+) -> Result<Counts> {
     let outputs = Outputs::new(sim.outputs());
-    replay::<STRUCTURED, _>(
+    replay::<STRUCTURED, _, _>(
         design,
         reader,
         out,
         "event",
         sim.engine(),
-        |index, row: Event, line| {
-            row.report::<STRUCTURED>(design, index, &mut sim, &outputs, expectations, line)
+        outputs.ports.len(),
+        |index, row: Event, sink| {
+            row.report::<STRUCTURED>(design, index, &mut sim, &outputs, expectations, sink)
         },
     )
 }
@@ -680,7 +766,7 @@ impl Event {
         sim: &mut EventInterpreter<'_>,
         outputs: &Outputs<'_>,
         expectations: Expectations,
-        line: &mut Vec<u8>,
+        out: &mut impl Observations,
     ) -> Result<bool> {
         if let Some(Pins(expected)) = &self.expect {
             sim.validate_expected(expected)?;
@@ -691,13 +777,10 @@ impl Event {
         if let (true, Some(Pins(expected))) = (check, &self.expect) {
             outputs.compare::<STRUCTURED, _>(design, index, None, inputs, after, expected)?;
         }
-        encode(
-            line,
-            &EventLine {
-                after: View(outputs, after),
-                event: index,
-            },
-        );
+        out.observe(&EventLine {
+            after: View(outputs, after),
+            event: index,
+        });
         Ok(check && self.expect.is_some())
     }
 }

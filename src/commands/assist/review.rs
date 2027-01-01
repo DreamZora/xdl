@@ -12,7 +12,6 @@ use crate::vectors;
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
-use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use xumi::project::Build;
@@ -294,25 +293,6 @@ impl Plan {
     }
 }
 
-// planned_to emits one complete JSONL record per flush. Keep only the
-// summary instead of parsing the input twice or retaining an unbounded log.
-#[derive(Default)]
-struct LastRecord(Vec<u8>);
-
-impl Write for LastRecord {
-    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
-        if self.0.ends_with(b"\n") {
-            self.0.clear();
-        }
-        self.0.extend_from_slice(bytes);
-        Ok(bytes.len())
-    }
-
-    fn flush(&mut self) -> io::Result<()> {
-        Ok(())
-    }
-}
-
 impl Test {
     fn outside(&self, focus: Option<&BTreeSet<String>>) -> bool {
         !self.outputs.is_empty() && focus.is_some_and(|pins| pins.is_disjoint(&self.outputs))
@@ -322,21 +302,18 @@ impl Test {
         if self.text.lines().nth(100_000).is_some() {
             return Err(invalid(format!("{}: too many rows", self.name)));
         }
-        let mut last = LastRecord::default();
         let plan = build
             .simulation_plan()
             .map_err(|e| error(e.code, e.message))?;
         let mut result = json!({"source":self.path,"mode":if self.events {"events"} else {"sim"}});
-        match vectors::planned_to(plan, self.events, &self.text, &mut last) {
-            Ok(()) => {
-                let summary: Value =
-                    serde_json::from_slice(&last.0).expect("successful replay summary");
-                if summary["checked"] == 0 {
+        match vectors::checked(plan, self.events, &self.text) {
+            Ok(summary) => {
+                if summary.checked == 0 {
                     return Err(invalid(format!("{}: no expected observations", self.name)));
                 }
                 result["status"] = json!("passed");
-                result["samples"] = summary[if self.events { "events" } else { "samples" }].clone();
-                result["checked"] = summary["checked"].clone();
+                result["samples"] = summary.count.into();
+                result["checked"] = summary.checked.into();
             }
             Err(e) => {
                 result["status"] = json!("failed");

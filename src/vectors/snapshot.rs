@@ -171,13 +171,13 @@ pub(crate) fn orc_snapshot(
     };
     let mut count = 0;
     let mut checked = 0;
-    let mut line = Vec::with_capacity(256);
-    let mut step = |row: &Event, count: usize, out: &mut Trace<_>| {
+    let mut lines = out.lines();
+    let mut step = |row: &Event, count: usize, out: &mut JsonLines<'_, _>| {
         let compared = row
-            .report::<true>(design, count, &mut sim, &outputs, expectations, &mut line)
+            .report::<true>(design, count, &mut sim, &outputs, expectations, out)
             .map_err(|e| stream.fail(count, stream.at(count, e), out))?;
         checked += usize::from(compared);
-        stream.record(count, &line, out)
+        stream.record(count, out)
     };
     // Event rows are names and numbers, never indices into the old graph.
     // Validate against the current ports on every call, even on a cache hit.
@@ -187,7 +187,7 @@ pub(crate) fn orc_snapshot(
             let mut cursor = 0;
             while cursor < rows.len() {
                 count += 1;
-                step(rows.next(&mut cursor), count, out)?;
+                step(rows.next(&mut cursor), count, &mut lines)?;
             }
         } else {
             let mut rows = Rows::<Event>::new(body.text.len());
@@ -195,14 +195,14 @@ pub(crate) fn orc_snapshot(
                 count += 1;
                 let row = stream
                     .parse(count, raw)
-                    .map_err(|e| stream.fail(count, e, out))?;
-                step(&row, count, out)?;
+                    .map_err(|e| stream.fail(count, e, &mut lines))?;
+                step(&row, count, &mut lines)?;
                 rows.push(&row);
             }
             refresh.replace(rows);
         }
     }
-    stream.finish(count, checked, "orc", out)?;
+    stream.finish(count, checked, "orc", &mut lines)?;
     cache.reused = refresh.commit();
     Ok(())
 }
