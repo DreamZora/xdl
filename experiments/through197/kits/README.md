@@ -47,3 +47,17 @@ bash experiments/through197/kits/images.sh gatemate
 | [定位和解释](../../../docs/stage-196-inspect.md) | 站点 cell 的第一脚 low 接 south，位 1 属参数 1，开关 a 延时 7 ps。越界位 8 拒绝，换回位 1 恢复。只给交付报告，1000 ps、面积三级的首选与次选分别占 15、17；伪造胜者拒绝。只给 339 ps 错误日志，最小违例见证为 −1 ps，不能算有胜者。 |
 
 每组必须在各自的隔离生产过程中通过；故障不得留下半包。与原验收不同的结果保留原始输入及首差，不改旧判据。此组不做任何厂商工具、实板或性能判胜。
+
+## 首次两套程序复验 · 53177619689
+
+[Actions 53177619689](https://github.com/DreamZora/xumi/actions/runs/53177619689/job/164673773418) 使用 [d6a99eff](evidence/53177619689/revision.txt) 的 [普通版](evidence/53177619689/kit-default.json)与[静态 ORC 版](evidence/53177619689/kit-static-orc.json)。**两套各从 48 份实际镜像恢复行为。** 同一题、同一种子的镜像、网表、布局和报告逐字节相同。两套合计 96 次回放、68,946 个引脚观测时刻，未计定向故障、重复恢复和技能分频灯。追加的 `features` 组不在此修订，单列验收。
+
+| 每套输入 | 镜像份数 | 引脚观测时刻 | 首差与恢复 |
+| --- | ---: | ---: | --- |
+| [三款 iCE40](evidence/53177619689/physical/ice40/default/evidence/native/summary.json) | 18 | 3 × (3 × 95 + 3079 + 1043 + 2399) = 20,418 | 反沿 RAM 写入、掩码、初始化和乘法模式独立检查；HX1K 每种子接受后复位 736 次仍落地 |
+| GateMate [计数器](evidence/53177619689/physical/gatemate/default/evidence/native/pulse_count/summary.json)与[掩码存储](evidence/53177619689/physical/gatemate/default/evidence/native/masked_bank/summary.json) | 6 | 3 × (24 + 4125) = 12,447 | 首个存储字错误在地址 0、交换写掩码在周期 2050 检出；恢复后重新交付原镜像 |
+| 审计叶 [HX8K](evidence/53177619689/physical/ice40/paired.json) 与 [CCGM1A1](evidence/53177619689/physical/gatemate/paired.json) | 24 | 2 × 4 × 3 × 67 = 1,608 | 每种子、每目标用错增量或错引脚预期均在第 5 拍暴露；原稿、换脚、撤回结束值为 2，改逻辑为 6 |
+
+- [普通版接收](evidence/53177619689/physical/models/default/report.json)与[静态版接收](evidence/53177619689/physical/models/static-orc/report.json)都重建出 `6e → 1e → 6e` 和 `4e → 2e`。两角十二项裕量与单字节预期一致，九档 59 项及三个坏镜像符合判据；2,847 字节帧另检出六种镜像损坏与四种设备声明错误。
+- [解释器](evidence/53177619689/skill-default.log)和 [ORC](evidence/53177619689/skill-static-orc.log)均通过技能八组示例。另查 HX1K 50 MHz → 2 Hz 分频灯为 25 个触发器、56 个 LUT，镜像 32,216 字节。[交付原件](evidence/53177619689/native.tar.gz)保留上述 96 套及两份分频灯的镜像、电路、布局与报告，不含工具或器件数据库。
+- [iCE40 时序](evidence/53177619689/physical/ice40/default/evidence/timing.json)与[GateMate 时序](evidence/53177619689/physical/gatemate/default/evidence/timing.json)仍为 `not_verified`。例如 GateMate 计数器种子 1 的四条同钟路径可估算，另八条路径缺少时延。无板复验不推断上电与电气行为。

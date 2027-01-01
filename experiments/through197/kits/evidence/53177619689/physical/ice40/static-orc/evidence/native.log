@@ -1,0 +1,18 @@
+hx1k counter 1 {'status': 'checked', 'pin_samples': 95, 'measured': ['PASS samples=95']}
+hx1k counter 7 {'status': 'checked', 'pin_samples': 95, 'measured': ['PASS samples=95']}
+hx1k counter 41 {'status': 'checked', 'pin_samples': 95, 'measured': ['PASS samples=95']}
+hx8k counter 1 {'status': 'checked', 'pin_samples': 95, 'measured': ['PASS samples=95']}
+hx8k counter 7 {'status': 'checked', 'pin_samples': 95, 'measured': ['PASS samples=95']}
+hx8k counter 41 {'status': 'checked', 'pin_samples': 95, 'measured': ['PASS samples=95']}
+up5k counter 1 {'status': 'checked', 'pin_samples': 95, 'measured': ['PASS samples=95']}
+up5k counter 7 {'status': 'checked', 'pin_samples': 95, 'measured': ['PASS samples=95']}
+up5k counter 41 {'status': 'checked', 'pin_samples': 95, 'measured': ['PASS samples=95']}
+hx1k workload 1 {'status': 'checked', 'pin_samples': 3079, 'measured': ['RAM edges=1540 writes=736 bits=5952 reads=1280 holds=257 falling=1540 reset_after_accept=736 paused=1', 'PASS samples=3079']}
+hx1k workload 7 {'status': 'checked', 'pin_samples': 3079, 'measured': ['RAM edges=1540 writes=736 bits=5952 reads=1280 holds=257 falling=1540 reset_after_accept=736 paused=1', 'PASS samples=3079']}
+hx1k workload 41 {'status': 'checked', 'pin_samples': 3079, 'measured': ['RAM edges=1540 writes=736 bits=5952 reads=1280 holds=257 falling=1540 reset_after_accept=736 paused=1', 'PASS samples=3079']}
+hx8k workload 1 {'status': 'checked', 'pin_samples': 1043, 'measured': ['PASS samples=1043']}
+hx8k workload 7 {'status': 'checked', 'pin_samples': 1043, 'measured': ['PASS samples=1043']}
+hx8k workload 41 {'status': 'checked', 'pin_samples': 1043, 'measured': ['PASS samples=1043']}
+up5k workload 1 {'status': 'checked', 'pin_samples': 2399, 'measured': ['RAM edges=800 writes=121 bits=1936 reads=756 holds=42 falling=800 reset_after_accept=121 paused=1', 'PASS samples=2399 writes=121']}
+up5k workload 7 {'status': 'checked', 'pin_samples': 2399, 'measured': ['RAM edges=800 writes=121 bits=1936 reads=756 holds=42 falling=800 reset_after_accept=121 paused=1', 'PASS samples=2399 writes=121']}
+up5k workload 41 {'status': 'checked', 'pin_samples': 2399, 'measured': ['RAM edges=800 writes=121 bits=1936 reads=756 holds=42 falling=800 reset_after_accept=121 paused=1', 'PASS samples=2399 writes=121']}

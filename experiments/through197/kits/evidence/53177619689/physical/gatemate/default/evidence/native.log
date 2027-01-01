@@ -1,0 +1,28 @@
+Implement pulse_count 1
+Verified pulse_count 1 {'clock': 1, 'dff': 4, 'input': 2, 'lut': 21, 'output': 4}
+Implement pulse_count 7
+Verified pulse_count 7 {'clock': 1, 'dff': 4, 'input': 2, 'lut': 21, 'output': 4}
+Implement pulse_count 41
+Verified pulse_count 41 {'clock': 1, 'dff': 4, 'input': 2, 'lut': 21, 'output': 4}
+Implement pulse_count moved-clock
+Verified pulse_count moved-clock {'clock': 1, 'dff': 4, 'input': 2, 'lut': 21, 'output': 4}
+Implement pulse_count swap
+Verified pulse_count swap {'clock': 1, 'dff': 4, 'input': 2, 'lut': 21, 'output': 4}
+Implement pulse_count stride
+Verified pulse_count stride {'clock': 1, 'dff': 4, 'input': 2, 'lut': 21, 'output': 4}
+Implement pulse_count recovered
+Verified pulse_count recovered {'clock': 1, 'dff': 4, 'input': 2, 'lut': 21, 'output': 4}
+Implement masked_bank 1
+Verified masked_bank 1 {'clock': 1, 'dff': 11, 'input': 34, 'lut': 26, 'output': 20, 'ram_hold_2048x10': 1}
+Implement masked_bank 7
+Verified masked_bank 7 {'clock': 1, 'dff': 11, 'input': 34, 'lut': 26, 'output': 20, 'ram_hold_2048x10': 1}
+Implement masked_bank 41
+Verified masked_bank 41 {'clock': 1, 'dff': 11, 'input': 34, 'lut': 26, 'output': 20, 'ram_hold_2048x10': 1}
+Implement masked_bank bit
+Verified masked_bank bit {'clock': 1, 'dff': 11, 'input': 34, 'lut': 26, 'output': 20, 'ram_hold_2048x10': 1}
+Implement masked_bank zero
+Verified masked_bank zero {'clock': 1, 'dff': 11, 'input': 34, 'lut': 26, 'output': 20, 'ram_hold_2048x10': 1}
+Implement masked_bank mask
+Verified masked_bank mask {'clock': 1, 'dff': 11, 'input': 34, 'lut': 26, 'output': 20, 'ram_hold_2048x10': 1}
+Implement masked_bank recovered
+Verified masked_bank recovered {'clock': 1, 'dff': 11, 'input': 34, 'lut': 26, 'output': 20, 'ram_hold_2048x10': 1}

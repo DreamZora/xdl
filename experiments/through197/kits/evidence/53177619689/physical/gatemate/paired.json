@@ -1,0 +1,862 @@
+{
+  "ordinary": [
+    "native/pulse_count/1",
+    "native/pulse_count/7",
+    "native/pulse_count/41",
+    "native/masked_bank/1",
+    "native/masked_bank/7",
+    "native/masked_bank/41"
+  ],
+  "audit": [
+    {
+      "seed": 1,
+      "variant": "original",
+      "bytes": 10325,
+      "image": "aa7f6ae137ad1556c54df6e893cf60aade5dea96d4adf2c970dda790db6790d1",
+      "device": "peppercorn-1.15-worst_spd-composite-1",
+      "default": {
+        "replay": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 474,
+            "switches": 440,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 68
+          },
+          "bits": 6166960,
+          "explicit_bits": 1837,
+          "image_bytes": 10325,
+          "image_sha256": "aa7f6ae137ad1556c54df6e893cf60aade5dea96d4adf2c970dda790db6790d1"
+        },
+        "control": {
+          "rejected_first": "cycle=5 clk=1 want=10011 got=10001"
+        }
+      },
+      "static-orc": {
+        "replay": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 474,
+            "switches": 440,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 68
+          },
+          "bits": 6166960,
+          "explicit_bits": 1837,
+          "image_bytes": 10325,
+          "image_sha256": "aa7f6ae137ad1556c54df6e893cf60aade5dea96d4adf2c970dda790db6790d1"
+        },
+        "control": {
+          "rejected_first": "cycle=5 clk=1 want=10011 got=10001"
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "variant": "triple",
+      "bytes": 10325,
+      "image": "41434b39a8fc45e36b9d015b98c7a074ef18e8061ad30377332984312a1b519b",
+      "device": "peppercorn-1.15-worst_spd-composite-1",
+      "default": {
+        "replay": {
+          "observations": 67,
+          "count": 6,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 474,
+            "switches": 440,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 68
+          },
+          "bits": 6166960,
+          "explicit_bits": 1837,
+          "image_bytes": 10325,
+          "image_sha256": "41434b39a8fc45e36b9d015b98c7a074ef18e8061ad30377332984312a1b519b"
+        },
+        "control": {
+          "rejected_first": "cycle=5 clk=1 want=10001 got=10011"
+        }
+      },
+      "static-orc": {
+        "replay": {
+          "observations": 67,
+          "count": 6,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 474,
+            "switches": 440,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 68
+          },
+          "bits": 6166960,
+          "explicit_bits": 1837,
+          "image_bytes": 10325,
+          "image_sha256": "41434b39a8fc45e36b9d015b98c7a074ef18e8061ad30377332984312a1b519b"
+        },
+        "control": {
+          "rejected_first": "cycle=5 clk=1 want=10001 got=10011"
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "variant": "repin",
+      "bytes": 10450,
+      "image": "e532e108414ae597061c7eb3ee33f37f878742fce7dd1fade13a344f5f550e15",
+      "device": "peppercorn-1.15-worst_spd-composite-1",
+      "default": {
+        "replay": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 492,
+            "switches": 458,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 68
+          },
+          "bits": 6166960,
+          "explicit_bits": 1882,
+          "image_bytes": 10450,
+          "image_sha256": "e532e108414ae597061c7eb3ee33f37f878742fce7dd1fade13a344f5f550e15"
+        },
+        "control": {
+          "rejected_first": "cycle=5 clk=1 want=10001 got=11000"
+        }
+      },
+      "static-orc": {
+        "replay": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 492,
+            "switches": 458,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 68
+          },
+          "bits": 6166960,
+          "explicit_bits": 1882,
+          "image_bytes": 10450,
+          "image_sha256": "e532e108414ae597061c7eb3ee33f37f878742fce7dd1fade13a344f5f550e15"
+        },
+        "control": {
+          "rejected_first": "cycle=5 clk=1 want=10001 got=11000"
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "variant": "restored",
+      "bytes": 10325,
+      "image": "aa7f6ae137ad1556c54df6e893cf60aade5dea96d4adf2c970dda790db6790d1",
+      "device": "peppercorn-1.15-worst_spd-composite-1",
+      "default": {
+        "replay": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 474,
+            "switches": 440,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 68
+          },
+          "bits": 6166960,
+          "explicit_bits": 1837,
+          "image_bytes": 10325,
+          "image_sha256": "aa7f6ae137ad1556c54df6e893cf60aade5dea96d4adf2c970dda790db6790d1"
+        },
+        "control": null
+      },
+      "static-orc": {
+        "replay": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 474,
+            "switches": 440,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 68
+          },
+          "bits": 6166960,
+          "explicit_bits": 1837,
+          "image_bytes": 10325,
+          "image_sha256": "aa7f6ae137ad1556c54df6e893cf60aade5dea96d4adf2c970dda790db6790d1"
+        },
+        "control": null
+      }
+    },
+    {
+      "seed": 7,
+      "variant": "original",
+      "bytes": 9735,
+      "image": "ee3666a52377db865d459beca347eec1672e60468da0b852e79142eccb389541",
+      "device": "peppercorn-1.15-worst_spd-composite-1",
+      "default": {
+        "replay": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 475,
+            "switches": 441,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 68
+          },
+          "bits": 6166960,
+          "explicit_bits": 1833,
+          "image_bytes": 9735,
+          "image_sha256": "ee3666a52377db865d459beca347eec1672e60468da0b852e79142eccb389541"
+        },
+        "control": {
+          "rejected_first": "cycle=5 clk=1 want=10011 got=10001"
+        }
+      },
+      "static-orc": {
+        "replay": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 475,
+            "switches": 441,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 68
+          },
+          "bits": 6166960,
+          "explicit_bits": 1833,
+          "image_bytes": 9735,
+          "image_sha256": "ee3666a52377db865d459beca347eec1672e60468da0b852e79142eccb389541"
+        },
+        "control": {
+          "rejected_first": "cycle=5 clk=1 want=10011 got=10001"
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "variant": "triple",
+      "bytes": 9735,
+      "image": "9c5caa46994fcdead072f1567cb1c3e47d6de6e1b3ad1b26feece1654861c122",
+      "device": "peppercorn-1.15-worst_spd-composite-1",
+      "default": {
+        "replay": {
+          "observations": 67,
+          "count": 6,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 475,
+            "switches": 441,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 68
+          },
+          "bits": 6166960,
+          "explicit_bits": 1833,
+          "image_bytes": 9735,
+          "image_sha256": "9c5caa46994fcdead072f1567cb1c3e47d6de6e1b3ad1b26feece1654861c122"
+        },
+        "control": {
+          "rejected_first": "cycle=5 clk=1 want=10001 got=10011"
+        }
+      },
+      "static-orc": {
+        "replay": {
+          "observations": 67,
+          "count": 6,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 475,
+            "switches": 441,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 68
+          },
+          "bits": 6166960,
+          "explicit_bits": 1833,
+          "image_bytes": 9735,
+          "image_sha256": "9c5caa46994fcdead072f1567cb1c3e47d6de6e1b3ad1b26feece1654861c122"
+        },
+        "control": {
+          "rejected_first": "cycle=5 clk=1 want=10001 got=10011"
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "variant": "repin",
+      "bytes": 10252,
+      "image": "2e04f4e6b3cf6585d4908c35917666bb5428e71e051e966aef2d3e02ed576424",
+      "device": "peppercorn-1.15-worst_spd-composite-1",
+      "default": {
+        "replay": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 475,
+            "switches": 441,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 64
+          },
+          "bits": 6166960,
+          "explicit_bits": 1851,
+          "image_bytes": 10252,
+          "image_sha256": "2e04f4e6b3cf6585d4908c35917666bb5428e71e051e966aef2d3e02ed576424"
+        },
+        "control": {
+          "rejected_first": "cycle=5 clk=1 want=10001 got=11000"
+        }
+      },
+      "static-orc": {
+        "replay": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 475,
+            "switches": 441,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 64
+          },
+          "bits": 6166960,
+          "explicit_bits": 1851,
+          "image_bytes": 10252,
+          "image_sha256": "2e04f4e6b3cf6585d4908c35917666bb5428e71e051e966aef2d3e02ed576424"
+        },
+        "control": {
+          "rejected_first": "cycle=5 clk=1 want=10001 got=11000"
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "variant": "restored",
+      "bytes": 9735,
+      "image": "ee3666a52377db865d459beca347eec1672e60468da0b852e79142eccb389541",
+      "device": "peppercorn-1.15-worst_spd-composite-1",
+      "default": {
+        "replay": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 475,
+            "switches": 441,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 68
+          },
+          "bits": 6166960,
+          "explicit_bits": 1833,
+          "image_bytes": 9735,
+          "image_sha256": "ee3666a52377db865d459beca347eec1672e60468da0b852e79142eccb389541"
+        },
+        "control": null
+      },
+      "static-orc": {
+        "replay": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 475,
+            "switches": 441,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 68
+          },
+          "bits": 6166960,
+          "explicit_bits": 1833,
+          "image_bytes": 9735,
+          "image_sha256": "ee3666a52377db865d459beca347eec1672e60468da0b852e79142eccb389541"
+        },
+        "control": null
+      }
+    },
+    {
+      "seed": 41,
+      "variant": "original",
+      "bytes": 10176,
+      "image": "7ffb3a6bfc950753648bd7743958d9a8caa06899b3fdc2e4d39c825cf78f1c23",
+      "device": "peppercorn-1.15-worst_spd-composite-1",
+      "default": {
+        "replay": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 483,
+            "switches": 449,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 58
+          },
+          "bits": 6166960,
+          "explicit_bits": 1891,
+          "image_bytes": 10176,
+          "image_sha256": "7ffb3a6bfc950753648bd7743958d9a8caa06899b3fdc2e4d39c825cf78f1c23"
+        },
+        "control": {
+          "rejected_first": "cycle=5 clk=1 want=10011 got=10001"
+        }
+      },
+      "static-orc": {
+        "replay": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 483,
+            "switches": 449,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 58
+          },
+          "bits": 6166960,
+          "explicit_bits": 1891,
+          "image_bytes": 10176,
+          "image_sha256": "7ffb3a6bfc950753648bd7743958d9a8caa06899b3fdc2e4d39c825cf78f1c23"
+        },
+        "control": {
+          "rejected_first": "cycle=5 clk=1 want=10011 got=10001"
+        }
+      }
+    },
+    {
+      "seed": 41,
+      "variant": "triple",
+      "bytes": 10176,
+      "image": "8713f41d8b11b546dc8dcdc2e3c407f8f458e7c7a6ad426506a7dee2a8d45430",
+      "device": "peppercorn-1.15-worst_spd-composite-1",
+      "default": {
+        "replay": {
+          "observations": 67,
+          "count": 6,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 483,
+            "switches": 449,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 58
+          },
+          "bits": 6166960,
+          "explicit_bits": 1891,
+          "image_bytes": 10176,
+          "image_sha256": "8713f41d8b11b546dc8dcdc2e3c407f8f458e7c7a6ad426506a7dee2a8d45430"
+        },
+        "control": {
+          "rejected_first": "cycle=5 clk=1 want=10001 got=10011"
+        }
+      },
+      "static-orc": {
+        "replay": {
+          "observations": 67,
+          "count": 6,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 483,
+            "switches": 449,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 58
+          },
+          "bits": 6166960,
+          "explicit_bits": 1891,
+          "image_bytes": 10176,
+          "image_sha256": "8713f41d8b11b546dc8dcdc2e3c407f8f458e7c7a6ad426506a7dee2a8d45430"
+        },
+        "control": {
+          "rejected_first": "cycle=5 clk=1 want=10001 got=10011"
+        }
+      }
+    },
+    {
+      "seed": 41,
+      "variant": "repin",
+      "bytes": 9881,
+      "image": "cf85f1035a236a0987916e40c5a436ad72007b7dd7b0db5e33dfc50a1d24178d",
+      "device": "peppercorn-1.15-worst_spd-composite-1",
+      "default": {
+        "replay": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 467,
+            "switches": 433,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 53
+          },
+          "bits": 6166960,
+          "explicit_bits": 1864,
+          "image_bytes": 9881,
+          "image_sha256": "cf85f1035a236a0987916e40c5a436ad72007b7dd7b0db5e33dfc50a1d24178d"
+        },
+        "control": {
+          "rejected_first": "cycle=5 clk=1 want=10001 got=11000"
+        }
+      },
+      "static-orc": {
+        "replay": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 467,
+            "switches": 433,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 53
+          },
+          "bits": 6166960,
+          "explicit_bits": 1864,
+          "image_bytes": 9881,
+          "image_sha256": "cf85f1035a236a0987916e40c5a436ad72007b7dd7b0db5e33dfc50a1d24178d"
+        },
+        "control": {
+          "rejected_first": "cycle=5 clk=1 want=10001 got=11000"
+        }
+      }
+    },
+    {
+      "seed": 41,
+      "variant": "restored",
+      "bytes": 10176,
+      "image": "7ffb3a6bfc950753648bd7743958d9a8caa06899b3fdc2e4d39c825cf78f1c23",
+      "device": "peppercorn-1.15-worst_spd-composite-1",
+      "default": {
+        "replay": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 483,
+            "switches": 449,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 58
+          },
+          "bits": 6166960,
+          "explicit_bits": 1891,
+          "image_bytes": 10176,
+          "image_sha256": "7ffb3a6bfc950753648bd7743958d9a8caa06899b3fdc2e4d39c825cf78f1c23"
+        },
+        "control": null
+      },
+      "static-orc": {
+        "replay": {
+          "observations": 67,
+          "count": 2,
+          "independent_routing": true
+        },
+        "graph": {
+          "resources": {
+            "clock": 1,
+            "input": 4,
+            "output": 5,
+            "dff": 5,
+            "lut": 24
+          },
+          "occupied": 74,
+          "paths": {
+            "wires": 483,
+            "switches": 449,
+            "records": 7003384,
+            "sinks": 63,
+            "other_active_inputs": 0,
+            "switches_without_delay": 58
+          },
+          "bits": 6166960,
+          "explicit_bits": 1891,
+          "image_bytes": 10176,
+          "image_sha256": "7ffb3a6bfc950753648bd7743958d9a8caa06899b3fdc2e4d39c825cf78f1c23"
+        },
+        "control": null
+      }
+    }
+  ],
+  "matched": [
+    "image.bit",
+    "circuit.json",
+    "layout.json",
+    "report.json"
+  ],
+  "images_per_kit": 18,
+  "prior_receipts": "01623d1bc6486cb121a1ab1f021a69780119ef03a92dc5497ac2506b7ca2ec39",
+  "board": "not_run",
+  "signoff": false
+}

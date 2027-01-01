@@ -1,0 +1,2408 @@
+{
+  "1": {
+    "graph": {
+      "bits": 6166960,
+      "explicit_bits": 26544,
+      "image_bytes": 49456,
+      "image_sha256": "679d42dc15944e89ea8711a0c5644ea5c2c4bf418b9656dcc4449154e897d9cf",
+      "occupied": 189,
+      "paths": {
+        "other_active_inputs": 0,
+        "records": 7003384,
+        "sinks": 128,
+        "switches": 1428,
+        "switches_without_delay": 365,
+        "wires": 1510
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 11,
+        "input": 34,
+        "lut": 26,
+        "output": 20,
+        "ram_hold_2048x10": 1
+      }
+    },
+    "image_bytes": 49456,
+    "image_sha256": "679d42dc15944e89ea8711a0c5644ea5c2c4bf418b9656dcc4449154e897d9cf",
+    "implementation": "native",
+    "readback": {
+      "board": "not_run",
+      "clock": "clk",
+      "counts": {
+        "clock": 1,
+        "dff": 11,
+        "input": 34,
+        "logic_lut": 26,
+        "lut": 95,
+        "output": 20,
+        "ram_hold_2048x10": 1
+      },
+      "log": "PASS samples=4125\nbench.v:94: $finish called at 412500000 (1ps)\n",
+      "observed_terminals": 193,
+      "pins": {
+        "addr[0]": "IO_NA_A0",
+        "addr[10]": "IO_NA_A5",
+        "addr[1]": "IO_NA_B0",
+        "addr[2]": "IO_NA_A1",
+        "addr[3]": "IO_NA_B1",
+        "addr[4]": "IO_NA_A2",
+        "addr[5]": "IO_NA_B2",
+        "addr[6]": "IO_NA_A3",
+        "addr[7]": "IO_NA_B3",
+        "addr[8]": "IO_NA_A4",
+        "addr[9]": "IO_NA_B4",
+        "clk": "IO_SB_A8",
+        "data[0]": "IO_EA_A0",
+        "data[1]": "IO_EA_B0",
+        "data[2]": "IO_EA_A1",
+        "data[3]": "IO_EA_B1",
+        "data[4]": "IO_EA_A2",
+        "data[5]": "IO_EA_B2",
+        "data[6]": "IO_EA_A3",
+        "data[7]": "IO_EA_B3",
+        "data[8]": "IO_EA_A4",
+        "data[9]": "IO_EA_B4",
+        "mask[0]": "IO_WB_A0",
+        "mask[1]": "IO_WB_B0",
+        "mask[2]": "IO_WB_A1",
+        "mask[3]": "IO_WB_B1",
+        "mask[4]": "IO_WB_A2",
+        "mask[5]": "IO_WB_B2",
+        "mask[6]": "IO_WB_A3",
+        "mask[7]": "IO_WB_B3",
+        "mask[8]": "IO_WB_A4",
+        "mask[9]": "IO_WB_B4",
+        "prev[0]": "IO_WC_A0",
+        "prev[1]": "IO_WC_B0",
+        "prev[2]": "IO_WC_A1",
+        "prev[3]": "IO_WC_B1",
+        "prev[4]": "IO_WC_A2",
+        "prev[5]": "IO_WC_B2",
+        "prev[6]": "IO_WC_A3",
+        "prev[7]": "IO_WC_B3",
+        "prev[8]": "IO_WC_A4",
+        "prev[9]": "IO_WC_B4",
+        "q[0]": "IO_SA_A0",
+        "q[1]": "IO_SA_B0",
+        "q[2]": "IO_SA_A1",
+        "q[3]": "IO_SA_B1",
+        "q[4]": "IO_SA_A2",
+        "q[5]": "IO_SA_B2",
+        "q[6]": "IO_SA_A3",
+        "q[7]": "IO_SA_B3",
+        "q[8]": "IO_SA_A4",
+        "q[9]": "IO_SA_B4",
+        "re": "IO_NB_A0",
+        "rst": "IO_EB_B0",
+        "we": "IO_NB_A1"
+      },
+      "recovered_wires": 3129,
+      "routing": "independent",
+      "sites": [
+        [
+          "dff",
+          84,
+          57,
+          1
+        ],
+        [
+          "dff",
+          94,
+          15,
+          1
+        ],
+        [
+          "dff",
+          95,
+          14,
+          1
+        ],
+        [
+          "dff",
+          97,
+          15,
+          2
+        ],
+        [
+          "dff",
+          98,
+          15,
+          1
+        ],
+        [
+          "dff",
+          100,
+          15,
+          1
+        ],
+        [
+          "dff",
+          101,
+          15,
+          2
+        ],
+        [
+          "dff",
+          103,
+          15,
+          2
+        ],
+        [
+          "dff",
+          105,
+          15,
+          2
+        ],
+        [
+          "dff",
+          106,
+          15,
+          1
+        ],
+        [
+          "dff",
+          107,
+          15,
+          2
+        ],
+        [
+          "lut",
+          70,
+          47,
+          1
+        ],
+        [
+          "lut",
+          70,
+          49,
+          1
+        ],
+        [
+          "lut",
+          71,
+          47,
+          2
+        ],
+        [
+          "lut",
+          71,
+          48,
+          1
+        ],
+        [
+          "lut",
+          71,
+          49,
+          2
+        ],
+        [
+          "lut",
+          71,
+          50,
+          1
+        ],
+        [
+          "lut",
+          72,
+          50,
+          2
+        ],
+        [
+          "lut",
+          72,
+          51,
+          1
+        ],
+        [
+          "lut",
+          73,
+          51,
+          2
+        ],
+        [
+          "lut",
+          73,
+          52,
+          1
+        ],
+        [
+          "lut",
+          87,
+          30,
+          1
+        ],
+        [
+          "lut",
+          88,
+          30,
+          2
+        ],
+        [
+          "lut",
+          89,
+          30,
+          1
+        ],
+        [
+          "lut",
+          90,
+          31,
+          1
+        ],
+        [
+          "lut",
+          91,
+          31,
+          2
+        ],
+        [
+          "lut",
+          93,
+          31,
+          2
+        ],
+        [
+          "lut",
+          93,
+          32,
+          1
+        ],
+        [
+          "lut",
+          94,
+          32,
+          2
+        ],
+        [
+          "lut",
+          94,
+          64,
+          2
+        ],
+        [
+          "lut",
+          96,
+          32,
+          2
+        ],
+        [
+          "lut",
+          96,
+          33,
+          1
+        ],
+        [
+          "lut",
+          104,
+          65,
+          1
+        ],
+        [
+          "lut",
+          111,
+          68,
+          1
+        ],
+        [
+          "lut",
+          122,
+          71,
+          1
+        ],
+        [
+          "lut",
+          127,
+          71,
+          2
+        ],
+        [
+          "lut",
+          149,
+          70,
+          1
+        ],
+        [
+          "ram_hold_2048x10",
+          97,
+          65,
+          0
+        ]
+      ]
+    },
+    "resources": {
+      "clock": 1,
+      "dff": 11,
+      "input": 34,
+      "lut": 26,
+      "output": 20,
+      "ram_hold_2048x10": 1
+    },
+    "revision": "peppercorn-1.15-worst_spd-composite-1",
+    "seed": 1,
+    "timing": "not_verified"
+  },
+  "41": {
+    "graph": {
+      "bits": 6166960,
+      "explicit_bits": 26536,
+      "image_bytes": 48904,
+      "image_sha256": "a4f3c4822c7725fe4435231edb012eb4faf2927595dd8e66445c95ede25c8166",
+      "occupied": 189,
+      "paths": {
+        "other_active_inputs": 0,
+        "records": 7003384,
+        "sinks": 128,
+        "switches": 1429,
+        "switches_without_delay": 368,
+        "wires": 1511
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 11,
+        "input": 34,
+        "lut": 26,
+        "output": 20,
+        "ram_hold_2048x10": 1
+      }
+    },
+    "image_bytes": 48904,
+    "image_sha256": "a4f3c4822c7725fe4435231edb012eb4faf2927595dd8e66445c95ede25c8166",
+    "implementation": "native",
+    "readback": {
+      "board": "not_run",
+      "clock": "clk",
+      "counts": {
+        "clock": 1,
+        "dff": 11,
+        "input": 34,
+        "logic_lut": 26,
+        "lut": 95,
+        "output": 20,
+        "ram_hold_2048x10": 1
+      },
+      "log": "PASS samples=4125\nbench.v:94: $finish called at 412500000 (1ps)\n",
+      "observed_terminals": 193,
+      "pins": {
+        "addr[0]": "IO_NA_A0",
+        "addr[10]": "IO_NA_A5",
+        "addr[1]": "IO_NA_B0",
+        "addr[2]": "IO_NA_A1",
+        "addr[3]": "IO_NA_B1",
+        "addr[4]": "IO_NA_A2",
+        "addr[5]": "IO_NA_B2",
+        "addr[6]": "IO_NA_A3",
+        "addr[7]": "IO_NA_B3",
+        "addr[8]": "IO_NA_A4",
+        "addr[9]": "IO_NA_B4",
+        "clk": "IO_SB_A8",
+        "data[0]": "IO_EA_A0",
+        "data[1]": "IO_EA_B0",
+        "data[2]": "IO_EA_A1",
+        "data[3]": "IO_EA_B1",
+        "data[4]": "IO_EA_A2",
+        "data[5]": "IO_EA_B2",
+        "data[6]": "IO_EA_A3",
+        "data[7]": "IO_EA_B3",
+        "data[8]": "IO_EA_A4",
+        "data[9]": "IO_EA_B4",
+        "mask[0]": "IO_WB_A0",
+        "mask[1]": "IO_WB_B0",
+        "mask[2]": "IO_WB_A1",
+        "mask[3]": "IO_WB_B1",
+        "mask[4]": "IO_WB_A2",
+        "mask[5]": "IO_WB_B2",
+        "mask[6]": "IO_WB_A3",
+        "mask[7]": "IO_WB_B3",
+        "mask[8]": "IO_WB_A4",
+        "mask[9]": "IO_WB_B4",
+        "prev[0]": "IO_WC_A0",
+        "prev[1]": "IO_WC_B0",
+        "prev[2]": "IO_WC_A1",
+        "prev[3]": "IO_WC_B1",
+        "prev[4]": "IO_WC_A2",
+        "prev[5]": "IO_WC_B2",
+        "prev[6]": "IO_WC_A3",
+        "prev[7]": "IO_WC_B3",
+        "prev[8]": "IO_WC_A4",
+        "prev[9]": "IO_WC_B4",
+        "q[0]": "IO_SA_A0",
+        "q[1]": "IO_SA_B0",
+        "q[2]": "IO_SA_A1",
+        "q[3]": "IO_SA_B1",
+        "q[4]": "IO_SA_A2",
+        "q[5]": "IO_SA_B2",
+        "q[6]": "IO_SA_A3",
+        "q[7]": "IO_SA_B3",
+        "q[8]": "IO_SA_A4",
+        "q[9]": "IO_SA_B4",
+        "re": "IO_NB_A0",
+        "rst": "IO_EB_B0",
+        "we": "IO_NB_A1"
+      },
+      "recovered_wires": 3137,
+      "routing": "independent",
+      "sites": [
+        [
+          "dff",
+          84,
+          57,
+          1
+        ],
+        [
+          "dff",
+          94,
+          14,
+          2
+        ],
+        [
+          "dff",
+          94,
+          15,
+          1
+        ],
+        [
+          "dff",
+          97,
+          15,
+          2
+        ],
+        [
+          "dff",
+          98,
+          15,
+          1
+        ],
+        [
+          "dff",
+          100,
+          15,
+          1
+        ],
+        [
+          "dff",
+          101,
+          15,
+          2
+        ],
+        [
+          "dff",
+          103,
+          15,
+          2
+        ],
+        [
+          "dff",
+          105,
+          15,
+          2
+        ],
+        [
+          "dff",
+          106,
+          15,
+          1
+        ],
+        [
+          "dff",
+          107,
+          15,
+          2
+        ],
+        [
+          "lut",
+          70,
+          47,
+          1
+        ],
+        [
+          "lut",
+          70,
+          48,
+          2
+        ],
+        [
+          "lut",
+          70,
+          49,
+          1
+        ],
+        [
+          "lut",
+          71,
+          48,
+          1
+        ],
+        [
+          "lut",
+          71,
+          49,
+          2
+        ],
+        [
+          "lut",
+          71,
+          50,
+          1
+        ],
+        [
+          "lut",
+          72,
+          47,
+          1
+        ],
+        [
+          "lut",
+          72,
+          51,
+          1
+        ],
+        [
+          "lut",
+          72,
+          52,
+          2
+        ],
+        [
+          "lut",
+          73,
+          50,
+          1
+        ],
+        [
+          "lut",
+          87,
+          30,
+          1
+        ],
+        [
+          "lut",
+          88,
+          30,
+          2
+        ],
+        [
+          "lut",
+          89,
+          31,
+          2
+        ],
+        [
+          "lut",
+          90,
+          31,
+          1
+        ],
+        [
+          "lut",
+          91,
+          31,
+          2
+        ],
+        [
+          "lut",
+          92,
+          31,
+          1
+        ],
+        [
+          "lut",
+          93,
+          31,
+          2
+        ],
+        [
+          "lut",
+          94,
+          63,
+          1
+        ],
+        [
+          "lut",
+          95,
+          32,
+          1
+        ],
+        [
+          "lut",
+          96,
+          32,
+          2
+        ],
+        [
+          "lut",
+          96,
+          33,
+          1
+        ],
+        [
+          "lut",
+          104,
+          66,
+          2
+        ],
+        [
+          "lut",
+          112,
+          68,
+          2
+        ],
+        [
+          "lut",
+          122,
+          72,
+          2
+        ],
+        [
+          "lut",
+          127,
+          70,
+          1
+        ],
+        [
+          "lut",
+          148,
+          71,
+          1
+        ],
+        [
+          "ram_hold_2048x10",
+          97,
+          65,
+          0
+        ]
+      ]
+    },
+    "resources": {
+      "clock": 1,
+      "dff": 11,
+      "input": 34,
+      "lut": 26,
+      "output": 20,
+      "ram_hold_2048x10": 1
+    },
+    "revision": "peppercorn-1.15-worst_spd-composite-1",
+    "seed": 41,
+    "timing": "not_verified"
+  },
+  "7": {
+    "graph": {
+      "bits": 6166960,
+      "explicit_bits": 26559,
+      "image_bytes": 48130,
+      "image_sha256": "b4a19245263face32d8c3c5e3107a62dc64ac42097cec0f4940814fe1491f0f7",
+      "occupied": 189,
+      "paths": {
+        "other_active_inputs": 0,
+        "records": 7003384,
+        "sinks": 128,
+        "switches": 1431,
+        "switches_without_delay": 363,
+        "wires": 1513
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 11,
+        "input": 34,
+        "lut": 26,
+        "output": 20,
+        "ram_hold_2048x10": 1
+      }
+    },
+    "image_bytes": 48130,
+    "image_sha256": "b4a19245263face32d8c3c5e3107a62dc64ac42097cec0f4940814fe1491f0f7",
+    "implementation": "native",
+    "readback": {
+      "board": "not_run",
+      "clock": "clk",
+      "counts": {
+        "clock": 1,
+        "dff": 11,
+        "input": 34,
+        "logic_lut": 26,
+        "lut": 95,
+        "output": 20,
+        "ram_hold_2048x10": 1
+      },
+      "log": "PASS samples=4125\nbench.v:94: $finish called at 412500000 (1ps)\n",
+      "observed_terminals": 193,
+      "pins": {
+        "addr[0]": "IO_NA_A0",
+        "addr[10]": "IO_NA_A5",
+        "addr[1]": "IO_NA_B0",
+        "addr[2]": "IO_NA_A1",
+        "addr[3]": "IO_NA_B1",
+        "addr[4]": "IO_NA_A2",
+        "addr[5]": "IO_NA_B2",
+        "addr[6]": "IO_NA_A3",
+        "addr[7]": "IO_NA_B3",
+        "addr[8]": "IO_NA_A4",
+        "addr[9]": "IO_NA_B4",
+        "clk": "IO_SB_A8",
+        "data[0]": "IO_EA_A0",
+        "data[1]": "IO_EA_B0",
+        "data[2]": "IO_EA_A1",
+        "data[3]": "IO_EA_B1",
+        "data[4]": "IO_EA_A2",
+        "data[5]": "IO_EA_B2",
+        "data[6]": "IO_EA_A3",
+        "data[7]": "IO_EA_B3",
+        "data[8]": "IO_EA_A4",
+        "data[9]": "IO_EA_B4",
+        "mask[0]": "IO_WB_A0",
+        "mask[1]": "IO_WB_B0",
+        "mask[2]": "IO_WB_A1",
+        "mask[3]": "IO_WB_B1",
+        "mask[4]": "IO_WB_A2",
+        "mask[5]": "IO_WB_B2",
+        "mask[6]": "IO_WB_A3",
+        "mask[7]": "IO_WB_B3",
+        "mask[8]": "IO_WB_A4",
+        "mask[9]": "IO_WB_B4",
+        "prev[0]": "IO_WC_A0",
+        "prev[1]": "IO_WC_B0",
+        "prev[2]": "IO_WC_A1",
+        "prev[3]": "IO_WC_B1",
+        "prev[4]": "IO_WC_A2",
+        "prev[5]": "IO_WC_B2",
+        "prev[6]": "IO_WC_A3",
+        "prev[7]": "IO_WC_B3",
+        "prev[8]": "IO_WC_A4",
+        "prev[9]": "IO_WC_B4",
+        "q[0]": "IO_SA_A0",
+        "q[1]": "IO_SA_B0",
+        "q[2]": "IO_SA_A1",
+        "q[3]": "IO_SA_B1",
+        "q[4]": "IO_SA_A2",
+        "q[5]": "IO_SA_B2",
+        "q[6]": "IO_SA_A3",
+        "q[7]": "IO_SA_B3",
+        "q[8]": "IO_SA_A4",
+        "q[9]": "IO_SA_B4",
+        "re": "IO_NB_A0",
+        "rst": "IO_EB_B0",
+        "we": "IO_NB_A1"
+      },
+      "recovered_wires": 3129,
+      "routing": "independent",
+      "sites": [
+        [
+          "dff",
+          85,
+          57,
+          2
+        ],
+        [
+          "dff",
+          94,
+          14,
+          2
+        ],
+        [
+          "dff",
+          96,
+          15,
+          1
+        ],
+        [
+          "dff",
+          97,
+          14,
+          1
+        ],
+        [
+          "dff",
+          98,
+          15,
+          1
+        ],
+        [
+          "dff",
+          100,
+          14,
+          2
+        ],
+        [
+          "dff",
+          102,
+          15,
+          1
+        ],
+        [
+          "dff",
+          103,
+          15,
+          2
+        ],
+        [
+          "dff",
+          105,
+          15,
+          2
+        ],
+        [
+          "dff",
+          105,
+          16,
+          1
+        ],
+        [
+          "dff",
+          108,
+          14,
+          2
+        ],
+        [
+          "lut",
+          70,
+          47,
+          1
+        ],
+        [
+          "lut",
+          71,
+          47,
+          2
+        ],
+        [
+          "lut",
+          71,
+          48,
+          1
+        ],
+        [
+          "lut",
+          71,
+          49,
+          2
+        ],
+        [
+          "lut",
+          71,
+          50,
+          1
+        ],
+        [
+          "lut",
+          72,
+          49,
+          1
+        ],
+        [
+          "lut",
+          72,
+          50,
+          2
+        ],
+        [
+          "lut",
+          72,
+          51,
+          1
+        ],
+        [
+          "lut",
+          73,
+          51,
+          2
+        ],
+        [
+          "lut",
+          73,
+          52,
+          1
+        ],
+        [
+          "lut",
+          87,
+          31,
+          2
+        ],
+        [
+          "lut",
+          88,
+          30,
+          2
+        ],
+        [
+          "lut",
+          88,
+          31,
+          1
+        ],
+        [
+          "lut",
+          90,
+          31,
+          1
+        ],
+        [
+          "lut",
+          91,
+          31,
+          2
+        ],
+        [
+          "lut",
+          92,
+          31,
+          1
+        ],
+        [
+          "lut",
+          93,
+          31,
+          2
+        ],
+        [
+          "lut",
+          94,
+          31,
+          1
+        ],
+        [
+          "lut",
+          94,
+          63,
+          1
+        ],
+        [
+          "lut",
+          95,
+          32,
+          1
+        ],
+        [
+          "lut",
+          97,
+          33,
+          2
+        ],
+        [
+          "lut",
+          104,
+          66,
+          2
+        ],
+        [
+          "lut",
+          111,
+          68,
+          1
+        ],
+        [
+          "lut",
+          122,
+          72,
+          2
+        ],
+        [
+          "lut",
+          126,
+          71,
+          1
+        ],
+        [
+          "lut",
+          149,
+          70,
+          1
+        ],
+        [
+          "ram_hold_2048x10",
+          97,
+          65,
+          0
+        ]
+      ]
+    },
+    "resources": {
+      "clock": 1,
+      "dff": 11,
+      "input": 34,
+      "lut": 26,
+      "output": 20,
+      "ram_hold_2048x10": 1
+    },
+    "revision": "peppercorn-1.15-worst_spd-composite-1",
+    "seed": 7,
+    "timing": "not_verified"
+  },
+  "bit": {
+    "graph": {
+      "bits": 6166960,
+      "explicit_bits": 26544,
+      "image_bytes": 49456,
+      "image_sha256": "ee2327b3f92aee6102377376a285a476124f8a46e2f5f6c847eb1793eb53166f",
+      "occupied": 189,
+      "paths": {
+        "other_active_inputs": 0,
+        "records": 7003384,
+        "sinks": 128,
+        "switches": 1428,
+        "switches_without_delay": 365,
+        "wires": 1510
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 11,
+        "input": 34,
+        "lut": 26,
+        "output": 20,
+        "ram_hold_2048x10": 1
+      }
+    },
+    "image_bytes": 49456,
+    "image_sha256": "ee2327b3f92aee6102377376a285a476124f8a46e2f5f6c847eb1793eb53166f",
+    "implementation": "native",
+    "original_oracle": "FATAL: bench.v:65: after 1: addr=   0 expected 00017, got 00016",
+    "readback": {
+      "board": "not_run",
+      "clock": "clk",
+      "counts": {
+        "clock": 1,
+        "dff": 11,
+        "input": 34,
+        "logic_lut": 26,
+        "lut": 95,
+        "output": 20,
+        "ram_hold_2048x10": 1
+      },
+      "log": "PASS samples=4125\nbench.v:94: $finish called at 412500000 (1ps)\n",
+      "observed_terminals": 193,
+      "pins": {
+        "addr[0]": "IO_NA_A0",
+        "addr[10]": "IO_NA_A5",
+        "addr[1]": "IO_NA_B0",
+        "addr[2]": "IO_NA_A1",
+        "addr[3]": "IO_NA_B1",
+        "addr[4]": "IO_NA_A2",
+        "addr[5]": "IO_NA_B2",
+        "addr[6]": "IO_NA_A3",
+        "addr[7]": "IO_NA_B3",
+        "addr[8]": "IO_NA_A4",
+        "addr[9]": "IO_NA_B4",
+        "clk": "IO_SB_A8",
+        "data[0]": "IO_EA_A0",
+        "data[1]": "IO_EA_B0",
+        "data[2]": "IO_EA_A1",
+        "data[3]": "IO_EA_B1",
+        "data[4]": "IO_EA_A2",
+        "data[5]": "IO_EA_B2",
+        "data[6]": "IO_EA_A3",
+        "data[7]": "IO_EA_B3",
+        "data[8]": "IO_EA_A4",
+        "data[9]": "IO_EA_B4",
+        "mask[0]": "IO_WB_A0",
+        "mask[1]": "IO_WB_B0",
+        "mask[2]": "IO_WB_A1",
+        "mask[3]": "IO_WB_B1",
+        "mask[4]": "IO_WB_A2",
+        "mask[5]": "IO_WB_B2",
+        "mask[6]": "IO_WB_A3",
+        "mask[7]": "IO_WB_B3",
+        "mask[8]": "IO_WB_A4",
+        "mask[9]": "IO_WB_B4",
+        "prev[0]": "IO_WC_A0",
+        "prev[1]": "IO_WC_B0",
+        "prev[2]": "IO_WC_A1",
+        "prev[3]": "IO_WC_B1",
+        "prev[4]": "IO_WC_A2",
+        "prev[5]": "IO_WC_B2",
+        "prev[6]": "IO_WC_A3",
+        "prev[7]": "IO_WC_B3",
+        "prev[8]": "IO_WC_A4",
+        "prev[9]": "IO_WC_B4",
+        "q[0]": "IO_SA_A0",
+        "q[1]": "IO_SA_B0",
+        "q[2]": "IO_SA_A1",
+        "q[3]": "IO_SA_B1",
+        "q[4]": "IO_SA_A2",
+        "q[5]": "IO_SA_B2",
+        "q[6]": "IO_SA_A3",
+        "q[7]": "IO_SA_B3",
+        "q[8]": "IO_SA_A4",
+        "q[9]": "IO_SA_B4",
+        "re": "IO_NB_A0",
+        "rst": "IO_EB_B0",
+        "we": "IO_NB_A1"
+      },
+      "recovered_wires": 3129,
+      "routing": "independent",
+      "sites": [
+        [
+          "dff",
+          84,
+          57,
+          1
+        ],
+        [
+          "dff",
+          94,
+          15,
+          1
+        ],
+        [
+          "dff",
+          95,
+          14,
+          1
+        ],
+        [
+          "dff",
+          97,
+          15,
+          2
+        ],
+        [
+          "dff",
+          98,
+          15,
+          1
+        ],
+        [
+          "dff",
+          100,
+          15,
+          1
+        ],
+        [
+          "dff",
+          101,
+          15,
+          2
+        ],
+        [
+          "dff",
+          103,
+          15,
+          2
+        ],
+        [
+          "dff",
+          105,
+          15,
+          2
+        ],
+        [
+          "dff",
+          106,
+          15,
+          1
+        ],
+        [
+          "dff",
+          107,
+          15,
+          2
+        ],
+        [
+          "lut",
+          70,
+          47,
+          1
+        ],
+        [
+          "lut",
+          70,
+          49,
+          1
+        ],
+        [
+          "lut",
+          71,
+          47,
+          2
+        ],
+        [
+          "lut",
+          71,
+          48,
+          1
+        ],
+        [
+          "lut",
+          71,
+          49,
+          2
+        ],
+        [
+          "lut",
+          71,
+          50,
+          1
+        ],
+        [
+          "lut",
+          72,
+          50,
+          2
+        ],
+        [
+          "lut",
+          72,
+          51,
+          1
+        ],
+        [
+          "lut",
+          73,
+          51,
+          2
+        ],
+        [
+          "lut",
+          73,
+          52,
+          1
+        ],
+        [
+          "lut",
+          87,
+          30,
+          1
+        ],
+        [
+          "lut",
+          88,
+          30,
+          2
+        ],
+        [
+          "lut",
+          89,
+          30,
+          1
+        ],
+        [
+          "lut",
+          90,
+          31,
+          1
+        ],
+        [
+          "lut",
+          91,
+          31,
+          2
+        ],
+        [
+          "lut",
+          93,
+          31,
+          2
+        ],
+        [
+          "lut",
+          93,
+          32,
+          1
+        ],
+        [
+          "lut",
+          94,
+          32,
+          2
+        ],
+        [
+          "lut",
+          94,
+          64,
+          2
+        ],
+        [
+          "lut",
+          96,
+          32,
+          2
+        ],
+        [
+          "lut",
+          96,
+          33,
+          1
+        ],
+        [
+          "lut",
+          104,
+          65,
+          1
+        ],
+        [
+          "lut",
+          111,
+          68,
+          1
+        ],
+        [
+          "lut",
+          122,
+          71,
+          1
+        ],
+        [
+          "lut",
+          127,
+          71,
+          2
+        ],
+        [
+          "lut",
+          149,
+          70,
+          1
+        ],
+        [
+          "ram_hold_2048x10",
+          97,
+          65,
+          0
+        ]
+      ]
+    },
+    "resources": {
+      "clock": 1,
+      "dff": 11,
+      "input": 34,
+      "lut": 26,
+      "output": 20,
+      "ram_hold_2048x10": 1
+    },
+    "revision": "peppercorn-1.15-worst_spd-composite-1",
+    "seed": 1,
+    "stored_word": "FATAL: bench.v:62: RAM word or missing clock at 0",
+    "timing": "not_verified"
+  },
+  "damaged": "bitstream size: 395648 bits\nFailed to process input bitstream: Bitstream Parse Error: crc fail, calculated 0xc7c4 but expecting 0xd64d",
+  "mask": {
+    "graph": {
+      "bits": 6166960,
+      "explicit_bits": 26547,
+      "image_bytes": 48924,
+      "image_sha256": "b0006221d5d6a8b3ed7efb43ee8d8c3c30d2e84c8e87612050696539f6c71b85",
+      "occupied": 189,
+      "paths": {
+        "other_active_inputs": 0,
+        "records": 7003384,
+        "sinks": 128,
+        "switches": 1429,
+        "switches_without_delay": 365,
+        "wires": 1511
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 11,
+        "input": 34,
+        "lut": 26,
+        "output": 20,
+        "ram_hold_2048x10": 1
+      }
+    },
+    "image_bytes": 48924,
+    "image_sha256": "b0006221d5d6a8b3ed7efb43ee8d8c3c30d2e84c8e87612050696539f6c71b85",
+    "implementation": "native",
+    "original_oracle": "FATAL: bench.v:24: RAM write mask at 2050",
+    "readback": {
+      "board": "not_run",
+      "clock": "clk",
+      "counts": {
+        "clock": 1,
+        "dff": 11,
+        "input": 34,
+        "logic_lut": 26,
+        "lut": 95,
+        "output": 20,
+        "ram_hold_2048x10": 1
+      },
+      "log": "PASS samples=4125\nbench.v:94: $finish called at 412500000 (1ps)\n",
+      "observed_terminals": 193,
+      "pins": {
+        "addr[0]": "IO_NA_A0",
+        "addr[10]": "IO_NA_A5",
+        "addr[1]": "IO_NA_B0",
+        "addr[2]": "IO_NA_A1",
+        "addr[3]": "IO_NA_B1",
+        "addr[4]": "IO_NA_A2",
+        "addr[5]": "IO_NA_B2",
+        "addr[6]": "IO_NA_A3",
+        "addr[7]": "IO_NA_B3",
+        "addr[8]": "IO_NA_A4",
+        "addr[9]": "IO_NA_B4",
+        "clk": "IO_SB_A8",
+        "data[0]": "IO_EA_A0",
+        "data[1]": "IO_EA_B0",
+        "data[2]": "IO_EA_A1",
+        "data[3]": "IO_EA_B1",
+        "data[4]": "IO_EA_A2",
+        "data[5]": "IO_EA_B2",
+        "data[6]": "IO_EA_A3",
+        "data[7]": "IO_EA_B3",
+        "data[8]": "IO_EA_A4",
+        "data[9]": "IO_EA_B4",
+        "mask[0]": "IO_WB_B0",
+        "mask[1]": "IO_WB_A0",
+        "mask[2]": "IO_WB_A1",
+        "mask[3]": "IO_WB_B1",
+        "mask[4]": "IO_WB_A2",
+        "mask[5]": "IO_WB_B2",
+        "mask[6]": "IO_WB_A3",
+        "mask[7]": "IO_WB_B3",
+        "mask[8]": "IO_WB_A4",
+        "mask[9]": "IO_WB_B4",
+        "prev[0]": "IO_WC_A0",
+        "prev[1]": "IO_WC_B0",
+        "prev[2]": "IO_WC_A1",
+        "prev[3]": "IO_WC_B1",
+        "prev[4]": "IO_WC_A2",
+        "prev[5]": "IO_WC_B2",
+        "prev[6]": "IO_WC_A3",
+        "prev[7]": "IO_WC_B3",
+        "prev[8]": "IO_WC_A4",
+        "prev[9]": "IO_WC_B4",
+        "q[0]": "IO_SA_A0",
+        "q[1]": "IO_SA_B0",
+        "q[2]": "IO_SA_A1",
+        "q[3]": "IO_SA_B1",
+        "q[4]": "IO_SA_A2",
+        "q[5]": "IO_SA_B2",
+        "q[6]": "IO_SA_A3",
+        "q[7]": "IO_SA_B3",
+        "q[8]": "IO_SA_A4",
+        "q[9]": "IO_SA_B4",
+        "re": "IO_NB_A0",
+        "rst": "IO_EB_B0",
+        "we": "IO_NB_A1"
+      },
+      "recovered_wires": 3131,
+      "routing": "independent",
+      "sites": [
+        [
+          "dff",
+          84,
+          57,
+          1
+        ],
+        [
+          "dff",
+          94,
+          15,
+          1
+        ],
+        [
+          "dff",
+          95,
+          14,
+          1
+        ],
+        [
+          "dff",
+          97,
+          15,
+          2
+        ],
+        [
+          "dff",
+          98,
+          15,
+          1
+        ],
+        [
+          "dff",
+          100,
+          15,
+          1
+        ],
+        [
+          "dff",
+          101,
+          15,
+          2
+        ],
+        [
+          "dff",
+          103,
+          15,
+          2
+        ],
+        [
+          "dff",
+          105,
+          15,
+          2
+        ],
+        [
+          "dff",
+          106,
+          15,
+          1
+        ],
+        [
+          "dff",
+          107,
+          15,
+          2
+        ],
+        [
+          "lut",
+          70,
+          47,
+          1
+        ],
+        [
+          "lut",
+          70,
+          49,
+          1
+        ],
+        [
+          "lut",
+          71,
+          47,
+          2
+        ],
+        [
+          "lut",
+          71,
+          48,
+          1
+        ],
+        [
+          "lut",
+          71,
+          49,
+          2
+        ],
+        [
+          "lut",
+          71,
+          50,
+          1
+        ],
+        [
+          "lut",
+          72,
+          50,
+          2
+        ],
+        [
+          "lut",
+          72,
+          51,
+          1
+        ],
+        [
+          "lut",
+          73,
+          51,
+          2
+        ],
+        [
+          "lut",
+          73,
+          52,
+          1
+        ],
+        [
+          "lut",
+          87,
+          30,
+          1
+        ],
+        [
+          "lut",
+          88,
+          30,
+          2
+        ],
+        [
+          "lut",
+          89,
+          30,
+          1
+        ],
+        [
+          "lut",
+          90,
+          31,
+          1
+        ],
+        [
+          "lut",
+          91,
+          31,
+          2
+        ],
+        [
+          "lut",
+          93,
+          31,
+          2
+        ],
+        [
+          "lut",
+          93,
+          32,
+          1
+        ],
+        [
+          "lut",
+          94,
+          32,
+          2
+        ],
+        [
+          "lut",
+          94,
+          64,
+          2
+        ],
+        [
+          "lut",
+          96,
+          32,
+          2
+        ],
+        [
+          "lut",
+          96,
+          33,
+          1
+        ],
+        [
+          "lut",
+          104,
+          65,
+          1
+        ],
+        [
+          "lut",
+          111,
+          68,
+          1
+        ],
+        [
+          "lut",
+          122,
+          71,
+          1
+        ],
+        [
+          "lut",
+          127,
+          71,
+          2
+        ],
+        [
+          "lut",
+          149,
+          70,
+          1
+        ],
+        [
+          "ram_hold_2048x10",
+          97,
+          65,
+          0
+        ]
+      ]
+    },
+    "resources": {
+      "clock": 1,
+      "dff": 11,
+      "input": 34,
+      "lut": 26,
+      "output": 20,
+      "ram_hold_2048x10": 1
+    },
+    "revision": "peppercorn-1.15-worst_spd-composite-1",
+    "seed": 1,
+    "timing": "not_verified"
+  },
+  "recovered": {
+    "graph": {
+      "bits": 6166960,
+      "explicit_bits": 26544,
+      "image_bytes": 49456,
+      "image_sha256": "679d42dc15944e89ea8711a0c5644ea5c2c4bf418b9656dcc4449154e897d9cf",
+      "occupied": 189,
+      "paths": {
+        "other_active_inputs": 0,
+        "records": 7003384,
+        "sinks": 128,
+        "switches": 1428,
+        "switches_without_delay": 365,
+        "wires": 1510
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 11,
+        "input": 34,
+        "lut": 26,
+        "output": 20,
+        "ram_hold_2048x10": 1
+      }
+    },
+    "image_bytes": 49456,
+    "image_sha256": "679d42dc15944e89ea8711a0c5644ea5c2c4bf418b9656dcc4449154e897d9cf",
+    "implementation": "native",
+    "readback": {
+      "board": "not_run",
+      "clock": "clk",
+      "counts": {
+        "clock": 1,
+        "dff": 11,
+        "input": 34,
+        "logic_lut": 26,
+        "lut": 95,
+        "output": 20,
+        "ram_hold_2048x10": 1
+      },
+      "log": "PASS samples=4125\nbench.v:94: $finish called at 412500000 (1ps)\n",
+      "observed_terminals": 193,
+      "pins": {
+        "addr[0]": "IO_NA_A0",
+        "addr[10]": "IO_NA_A5",
+        "addr[1]": "IO_NA_B0",
+        "addr[2]": "IO_NA_A1",
+        "addr[3]": "IO_NA_B1",
+        "addr[4]": "IO_NA_A2",
+        "addr[5]": "IO_NA_B2",
+        "addr[6]": "IO_NA_A3",
+        "addr[7]": "IO_NA_B3",
+        "addr[8]": "IO_NA_A4",
+        "addr[9]": "IO_NA_B4",
+        "clk": "IO_SB_A8",
+        "data[0]": "IO_EA_A0",
+        "data[1]": "IO_EA_B0",
+        "data[2]": "IO_EA_A1",
+        "data[3]": "IO_EA_B1",
+        "data[4]": "IO_EA_A2",
+        "data[5]": "IO_EA_B2",
+        "data[6]": "IO_EA_A3",
+        "data[7]": "IO_EA_B3",
+        "data[8]": "IO_EA_A4",
+        "data[9]": "IO_EA_B4",
+        "mask[0]": "IO_WB_A0",
+        "mask[1]": "IO_WB_B0",
+        "mask[2]": "IO_WB_A1",
+        "mask[3]": "IO_WB_B1",
+        "mask[4]": "IO_WB_A2",
+        "mask[5]": "IO_WB_B2",
+        "mask[6]": "IO_WB_A3",
+        "mask[7]": "IO_WB_B3",
+        "mask[8]": "IO_WB_A4",
+        "mask[9]": "IO_WB_B4",
+        "prev[0]": "IO_WC_A0",
+        "prev[1]": "IO_WC_B0",
+        "prev[2]": "IO_WC_A1",
+        "prev[3]": "IO_WC_B1",
+        "prev[4]": "IO_WC_A2",
+        "prev[5]": "IO_WC_B2",
+        "prev[6]": "IO_WC_A3",
+        "prev[7]": "IO_WC_B3",
+        "prev[8]": "IO_WC_A4",
+        "prev[9]": "IO_WC_B4",
+        "q[0]": "IO_SA_A0",
+        "q[1]": "IO_SA_B0",
+        "q[2]": "IO_SA_A1",
+        "q[3]": "IO_SA_B1",
+        "q[4]": "IO_SA_A2",
+        "q[5]": "IO_SA_B2",
+        "q[6]": "IO_SA_A3",
+        "q[7]": "IO_SA_B3",
+        "q[8]": "IO_SA_A4",
+        "q[9]": "IO_SA_B4",
+        "re": "IO_NB_A0",
+        "rst": "IO_EB_B0",
+        "we": "IO_NB_A1"
+      },
+      "recovered_wires": 3129,
+      "routing": "independent",
+      "sites": [
+        [
+          "dff",
+          84,
+          57,
+          1
+        ],
+        [
+          "dff",
+          94,
+          15,
+          1
+        ],
+        [
+          "dff",
+          95,
+          14,
+          1
+        ],
+        [
+          "dff",
+          97,
+          15,
+          2
+        ],
+        [
+          "dff",
+          98,
+          15,
+          1
+        ],
+        [
+          "dff",
+          100,
+          15,
+          1
+        ],
+        [
+          "dff",
+          101,
+          15,
+          2
+        ],
+        [
+          "dff",
+          103,
+          15,
+          2
+        ],
+        [
+          "dff",
+          105,
+          15,
+          2
+        ],
+        [
+          "dff",
+          106,
+          15,
+          1
+        ],
+        [
+          "dff",
+          107,
+          15,
+          2
+        ],
+        [
+          "lut",
+          70,
+          47,
+          1
+        ],
+        [
+          "lut",
+          70,
+          49,
+          1
+        ],
+        [
+          "lut",
+          71,
+          47,
+          2
+        ],
+        [
+          "lut",
+          71,
+          48,
+          1
+        ],
+        [
+          "lut",
+          71,
+          49,
+          2
+        ],
+        [
+          "lut",
+          71,
+          50,
+          1
+        ],
+        [
+          "lut",
+          72,
+          50,
+          2
+        ],
+        [
+          "lut",
+          72,
+          51,
+          1
+        ],
+        [
+          "lut",
+          73,
+          51,
+          2
+        ],
+        [
+          "lut",
+          73,
+          52,
+          1
+        ],
+        [
+          "lut",
+          87,
+          30,
+          1
+        ],
+        [
+          "lut",
+          88,
+          30,
+          2
+        ],
+        [
+          "lut",
+          89,
+          30,
+          1
+        ],
+        [
+          "lut",
+          90,
+          31,
+          1
+        ],
+        [
+          "lut",
+          91,
+          31,
+          2
+        ],
+        [
+          "lut",
+          93,
+          31,
+          2
+        ],
+        [
+          "lut",
+          93,
+          32,
+          1
+        ],
+        [
+          "lut",
+          94,
+          32,
+          2
+        ],
+        [
+          "lut",
+          94,
+          64,
+          2
+        ],
+        [
+          "lut",
+          96,
+          32,
+          2
+        ],
+        [
+          "lut",
+          96,
+          33,
+          1
+        ],
+        [
+          "lut",
+          104,
+          65,
+          1
+        ],
+        [
+          "lut",
+          111,
+          68,
+          1
+        ],
+        [
+          "lut",
+          122,
+          71,
+          1
+        ],
+        [
+          "lut",
+          127,
+          71,
+          2
+        ],
+        [
+          "lut",
+          149,
+          70,
+          1
+        ],
+        [
+          "ram_hold_2048x10",
+          97,
+          65,
+          0
+        ]
+      ]
+    },
+    "resources": {
+      "clock": 1,
+      "dff": 11,
+      "input": 34,
+      "lut": 26,
+      "output": 20,
+      "ram_hold_2048x10": 1
+    },
+    "revision": "peppercorn-1.15-worst_spd-composite-1",
+    "seed": 1,
+    "timing": "not_verified"
+  },
+  "zero": {
+    "graph": {
+      "bits": 6166960,
+      "explicit_bits": 26544,
+      "image_bytes": 49456,
+      "image_sha256": "a058a178c07004dd7466af4126574dabe6639307d755b6eac30541789c352b17",
+      "occupied": 189,
+      "paths": {
+        "other_active_inputs": 0,
+        "records": 7003384,
+        "sinks": 128,
+        "switches": 1428,
+        "switches_without_delay": 365,
+        "wires": 1510
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 11,
+        "input": 34,
+        "lut": 26,
+        "output": 20,
+        "ram_hold_2048x10": 1
+      }
+    },
+    "image_bytes": 49456,
+    "image_sha256": "a058a178c07004dd7466af4126574dabe6639307d755b6eac30541789c352b17",
+    "implementation": "native",
+    "original_oracle": "FATAL: bench.v:65: after 1: addr=   0 expected 00017, got 00000",
+    "readback": {
+      "board": "not_run",
+      "clock": "clk",
+      "counts": {
+        "clock": 1,
+        "dff": 11,
+        "input": 34,
+        "logic_lut": 26,
+        "lut": 95,
+        "output": 20,
+        "ram_hold_2048x10": 1
+      },
+      "log": "PASS samples=4125\nbench.v:94: $finish called at 412500000 (1ps)\n",
+      "observed_terminals": 193,
+      "pins": {
+        "addr[0]": "IO_NA_A0",
+        "addr[10]": "IO_NA_A5",
+        "addr[1]": "IO_NA_B0",
+        "addr[2]": "IO_NA_A1",
+        "addr[3]": "IO_NA_B1",
+        "addr[4]": "IO_NA_A2",
+        "addr[5]": "IO_NA_B2",
+        "addr[6]": "IO_NA_A3",
+        "addr[7]": "IO_NA_B3",
+        "addr[8]": "IO_NA_A4",
+        "addr[9]": "IO_NA_B4",
+        "clk": "IO_SB_A8",
+        "data[0]": "IO_EA_A0",
+        "data[1]": "IO_EA_B0",
+        "data[2]": "IO_EA_A1",
+        "data[3]": "IO_EA_B1",
+        "data[4]": "IO_EA_A2",
+        "data[5]": "IO_EA_B2",
+        "data[6]": "IO_EA_A3",
+        "data[7]": "IO_EA_B3",
+        "data[8]": "IO_EA_A4",
+        "data[9]": "IO_EA_B4",
+        "mask[0]": "IO_WB_A0",
+        "mask[1]": "IO_WB_B0",
+        "mask[2]": "IO_WB_A1",
+        "mask[3]": "IO_WB_B1",
+        "mask[4]": "IO_WB_A2",
+        "mask[5]": "IO_WB_B2",
+        "mask[6]": "IO_WB_A3",
+        "mask[7]": "IO_WB_B3",
+        "mask[8]": "IO_WB_A4",
+        "mask[9]": "IO_WB_B4",
+        "prev[0]": "IO_WC_A0",
+        "prev[1]": "IO_WC_B0",
+        "prev[2]": "IO_WC_A1",
+        "prev[3]": "IO_WC_B1",
+        "prev[4]": "IO_WC_A2",
+        "prev[5]": "IO_WC_B2",
+        "prev[6]": "IO_WC_A3",
+        "prev[7]": "IO_WC_B3",
+        "prev[8]": "IO_WC_A4",
+        "prev[9]": "IO_WC_B4",
+        "q[0]": "IO_SA_A0",
+        "q[1]": "IO_SA_B0",
+        "q[2]": "IO_SA_A1",
+        "q[3]": "IO_SA_B1",
+        "q[4]": "IO_SA_A2",
+        "q[5]": "IO_SA_B2",
+        "q[6]": "IO_SA_A3",
+        "q[7]": "IO_SA_B3",
+        "q[8]": "IO_SA_A4",
+        "q[9]": "IO_SA_B4",
+        "re": "IO_NB_A0",
+        "rst": "IO_EB_B0",
+        "we": "IO_NB_A1"
+      },
+      "recovered_wires": 3129,
+      "routing": "independent",
+      "sites": [
+        [
+          "dff",
+          84,
+          57,
+          1
+        ],
+        [
+          "dff",
+          94,
+          15,
+          1
+        ],
+        [
+          "dff",
+          95,
+          14,
+          1
+        ],
+        [
+          "dff",
+          97,
+          15,
+          2
+        ],
+        [
+          "dff",
+          98,
+          15,
+          1
+        ],
+        [
+          "dff",
+          100,
+          15,
+          1
+        ],
+        [
+          "dff",
+          101,
+          15,
+          2
+        ],
+        [
+          "dff",
+          103,
+          15,
+          2
+        ],
+        [
+          "dff",
+          105,
+          15,
+          2
+        ],
+        [
+          "dff",
+          106,
+          15,
+          1
+        ],
+        [
+          "dff",
+          107,
+          15,
+          2
+        ],
+        [
+          "lut",
+          70,
+          47,
+          1
+        ],
+        [
+          "lut",
+          70,
+          49,
+          1
+        ],
+        [
+          "lut",
+          71,
+          47,
+          2
+        ],
+        [
+          "lut",
+          71,
+          48,
+          1
+        ],
+        [
+          "lut",
+          71,
+          49,
+          2
+        ],
+        [
+          "lut",
+          71,
+          50,
+          1
+        ],
+        [
+          "lut",
+          72,
+          50,
+          2
+        ],
+        [
+          "lut",
+          72,
+          51,
+          1
+        ],
+        [
+          "lut",
+          73,
+          51,
+          2
+        ],
+        [
+          "lut",
+          73,
+          52,
+          1
+        ],
+        [
+          "lut",
+          87,
+          30,
+          1
+        ],
+        [
+          "lut",
+          88,
+          30,
+          2
+        ],
+        [
+          "lut",
+          89,
+          30,
+          1
+        ],
+        [
+          "lut",
+          90,
+          31,
+          1
+        ],
+        [
+          "lut",
+          91,
+          31,
+          2
+        ],
+        [
+          "lut",
+          93,
+          31,
+          2
+        ],
+        [
+          "lut",
+          93,
+          32,
+          1
+        ],
+        [
+          "lut",
+          94,
+          32,
+          2
+        ],
+        [
+          "lut",
+          94,
+          64,
+          2
+        ],
+        [
+          "lut",
+          96,
+          32,
+          2
+        ],
+        [
+          "lut",
+          96,
+          33,
+          1
+        ],
+        [
+          "lut",
+          104,
+          65,
+          1
+        ],
+        [
+          "lut",
+          111,
+          68,
+          1
+        ],
+        [
+          "lut",
+          122,
+          71,
+          1
+        ],
+        [
+          "lut",
+          127,
+          71,
+          2
+        ],
+        [
+          "lut",
+          149,
+          70,
+          1
+        ],
+        [
+          "ram_hold_2048x10",
+          97,
+          65,
+          0
+        ]
+      ]
+    },
+    "resources": {
+      "clock": 1,
+      "dff": 11,
+      "input": 34,
+      "lut": 26,
+      "output": 20,
+      "ram_hold_2048x10": 1
+    },
+    "revision": "peppercorn-1.15-worst_spd-composite-1",
+    "seed": 1,
+    "timing": "not_verified"
+  }
+}

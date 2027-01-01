@@ -1,0 +1,227 @@
+{
+  "verification": "routed_setup_crosscheck",
+  "signoff": "not_verified",
+  "targets": {
+    "ccgm1a1-fbga324": {
+      "source": "Peppercorn 1.15 worst_spd, per-arc maxima across CPE halves and clock pads, ps",
+      "cases": [
+        {
+          "case": "pulse_count",
+          "seed": 1,
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 54,
+            "missing_routes": 12,
+            "arcs": 57,
+            "missing_arcs": 0,
+            "paths": 20,
+            "missing_paths": 8,
+            "negative_slack": 0,
+            "unconstrained": 4,
+            "classes": {
+              "output": 4,
+              "clock": 4,
+              "input": 8,
+              "same_clock": 4
+            },
+            "covered_steps": 98
+          },
+          "statuses": {
+            "unconstrained": 4,
+            "clock_route": 4,
+            "missing_delay": 8,
+            "estimated": 4
+          },
+          "image_sha256": "dbf09d3bfe16154dc67d3bba73714865eb96eda9b51263f96c717b78a8d4011d",
+          "layout_sha256": "8bfc6b8db9b0a4d11584bdcaae54a1afee12b7a14d1469411d6ce803757d049b",
+          "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+          "same_clock_estimated": 4,
+          "same_clock_missing": 0,
+          "same_clock_negative_slack": 0,
+          "missing_arcs_by_type": {},
+          "worst_complete_same_clock_ps": 23581
+        },
+        {
+          "case": "pulse_count",
+          "seed": 7,
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 54,
+            "missing_routes": 12,
+            "arcs": 57,
+            "missing_arcs": 0,
+            "paths": 20,
+            "missing_paths": 8,
+            "negative_slack": 0,
+            "unconstrained": 4,
+            "classes": {
+              "output": 4,
+              "clock": 4,
+              "input": 8,
+              "same_clock": 4
+            },
+            "covered_steps": 98
+          },
+          "statuses": {
+            "unconstrained": 4,
+            "clock_route": 4,
+            "missing_delay": 8,
+            "estimated": 4
+          },
+          "image_sha256": "fc8051045e8204c7de573ccf26ca78c7ba603011c805b78ecc2cb0a7a6d488b2",
+          "layout_sha256": "338addaabc27928736663ed5122458607581b15a2021a07178066888e75f80f4",
+          "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+          "same_clock_estimated": 4,
+          "same_clock_missing": 0,
+          "same_clock_negative_slack": 0,
+          "missing_arcs_by_type": {},
+          "worst_complete_same_clock_ps": 20167
+        },
+        {
+          "case": "pulse_count",
+          "seed": 41,
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 54,
+            "missing_routes": 12,
+            "arcs": 57,
+            "missing_arcs": 0,
+            "paths": 20,
+            "missing_paths": 8,
+            "negative_slack": 0,
+            "unconstrained": 4,
+            "classes": {
+              "output": 4,
+              "clock": 4,
+              "input": 8,
+              "same_clock": 4
+            },
+            "covered_steps": 92
+          },
+          "statuses": {
+            "unconstrained": 4,
+            "clock_route": 4,
+            "missing_delay": 8,
+            "estimated": 4
+          },
+          "image_sha256": "2b121d143e4f50c1bb98274013b7aa85befd395999772ca788a6cdf771b353ef",
+          "layout_sha256": "81351ee14ad0c388fdbd74234621d52de885065c847913e7dd74b079a7ea089a",
+          "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+          "same_clock_estimated": 4,
+          "same_clock_missing": 0,
+          "same_clock_negative_slack": 0,
+          "missing_arcs_by_type": {},
+          "worst_complete_same_clock_ps": 19278
+        },
+        {
+          "case": "masked_bank",
+          "seed": 1,
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 128,
+            "missing_routes": 47,
+            "arcs": 172,
+            "missing_arcs": 0,
+            "paths": 92,
+            "missing_paths": 49,
+            "negative_slack": 0,
+            "unconstrained": 20,
+            "classes": {
+              "clock": 12,
+              "input": 49,
+              "same_clock": 11,
+              "output": 20
+            },
+            "covered_steps": 446
+          },
+          "statuses": {
+            "clock_route": 12,
+            "missing_delay": 49,
+            "estimated": 11,
+            "unconstrained": 20
+          },
+          "image_sha256": "679d42dc15944e89ea8711a0c5644ea5c2c4bf418b9656dcc4449154e897d9cf",
+          "layout_sha256": "af9379159f6ba69fbe8abc492e8255d80a9c7fd6058fbf0422f0ebb51f37f3d6",
+          "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+          "same_clock_estimated": 11,
+          "same_clock_missing": 0,
+          "same_clock_negative_slack": 0,
+          "missing_arcs_by_type": {},
+          "worst_complete_same_clock_ps": 14849
+        },
+        {
+          "case": "masked_bank",
+          "seed": 7,
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 128,
+            "missing_routes": 47,
+            "arcs": 172,
+            "missing_arcs": 0,
+            "paths": 92,
+            "missing_paths": 49,
+            "negative_slack": 0,
+            "unconstrained": 20,
+            "classes": {
+              "clock": 12,
+              "input": 49,
+              "same_clock": 11,
+              "output": 20
+            },
+            "covered_steps": 427
+          },
+          "statuses": {
+            "clock_route": 12,
+            "missing_delay": 49,
+            "estimated": 11,
+            "unconstrained": 20
+          },
+          "image_sha256": "b4a19245263face32d8c3c5e3107a62dc64ac42097cec0f4940814fe1491f0f7",
+          "layout_sha256": "c411a25f4068e4ec410668e49ade9af4da929f25ffbc70617227047986d28677",
+          "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+          "same_clock_estimated": 11,
+          "same_clock_missing": 0,
+          "same_clock_negative_slack": 0,
+          "missing_arcs_by_type": {},
+          "worst_complete_same_clock_ps": 14334
+        },
+        {
+          "case": "masked_bank",
+          "seed": 41,
+          "period_ps": 100000,
+          "coverage": {
+            "routes": 128,
+            "missing_routes": 47,
+            "arcs": 172,
+            "missing_arcs": 0,
+            "paths": 92,
+            "missing_paths": 49,
+            "negative_slack": 0,
+            "unconstrained": 20,
+            "classes": {
+              "clock": 12,
+              "input": 49,
+              "same_clock": 11,
+              "output": 20
+            },
+            "covered_steps": 446
+          },
+          "statuses": {
+            "clock_route": 12,
+            "missing_delay": 49,
+            "estimated": 11,
+            "unconstrained": 20
+          },
+          "image_sha256": "a4f3c4822c7725fe4435231edb012eb4faf2927595dd8e66445c95ede25c8166",
+          "layout_sha256": "2c4bd06e5895485f192924ff0a1b20166a6971eabcf7cd133ac43bf425e70d59",
+          "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+          "same_clock_estimated": 11,
+          "same_clock_missing": 0,
+          "same_clock_negative_slack": 0,
+          "missing_arcs_by_type": {},
+          "worst_complete_same_clock_ps": 15274
+        }
+      ]
+    }
+  }
+}

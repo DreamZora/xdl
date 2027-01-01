@@ -1,0 +1,1020 @@
+{
+  "revision": "d6a99eff659fb8f3a367d72d54a9f03e239aed9fc6531c39aa3983c4e5d5eca5",
+  "implementation": "native",
+  "signoff": false,
+  "timing": "not_verified",
+  "board": "not_run",
+  "cases": {
+    "hx1k/counter": {
+      "seeds": {
+        "1": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 2,
+              "output": 3,
+              "dff": 3,
+              "lut": 4
+            },
+            "occupied": 13,
+            "paths": {
+              "wires": 69,
+              "switches": 59,
+              "records": 319904,
+              "sinks": 22,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 256768,
+            "explicit_bits": 407,
+            "image_bytes": 32216,
+            "image_sha256": "c717f6b3146a6e7bdbc59f710e720ce4d3bb7649cf1f0450e69d23548368a76c",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 95,
+            "measured": [
+              "PASS samples=95"
+            ]
+          },
+          "pins": 6,
+          "lut_sites": 7,
+          "dff": 3,
+          "ram": null,
+          "memory": null,
+          "dsp": null
+        },
+        "7": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 2,
+              "output": 3,
+              "dff": 3,
+              "lut": 4
+            },
+            "occupied": 13,
+            "paths": {
+              "wires": 69,
+              "switches": 59,
+              "records": 319904,
+              "sinks": 22,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 256768,
+            "explicit_bits": 405,
+            "image_bytes": 32216,
+            "image_sha256": "d495b73825e00ebd2ec14b9f185d3cfe3ffddc70ed939b212db854a6f191161e",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 95,
+            "measured": [
+              "PASS samples=95"
+            ]
+          },
+          "pins": 6,
+          "lut_sites": 7,
+          "dff": 3,
+          "ram": null,
+          "memory": null,
+          "dsp": null
+        },
+        "41": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 2,
+              "output": 3,
+              "dff": 3,
+              "lut": 4
+            },
+            "occupied": 13,
+            "paths": {
+              "wires": 68,
+              "switches": 58,
+              "records": 319904,
+              "sinks": 22,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 256768,
+            "explicit_bits": 401,
+            "image_bytes": 32216,
+            "image_sha256": "8bc493d7cf93ab74f563bc8df47b4508bc8cd7649dd0692d384f2d6c826ed132",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 95,
+            "measured": [
+              "PASS samples=95"
+            ]
+          },
+          "pins": 6,
+          "lut_sites": 7,
+          "dff": 3,
+          "ram": null,
+          "memory": null,
+          "dsp": null
+        }
+      },
+      "faults": {
+        "bindings": {
+          "rejected": {
+            "circuit.json": "circuit_sha256 mismatch",
+            "layout.json": "layout_sha256 mismatch",
+            "device.json": "data_sha256 device.json mismatch",
+            "switches.bin": "data_sha256 switches.bin mismatch"
+          },
+          "recovered": true
+        },
+        "corrupt_image": "CRC",
+        "wrong_package": "E_DEVICE_DATA: target part/package mismatch: pins require hx1k-wrong, data describes hx1k-tq144",
+        "pins": {
+          "rejected": "FATAL: bench.v:11: tick=1 clk=1 expected=001 actual=010"
+        },
+        "mixed_image": "image_sha256 mismatch",
+        "clock_rebound": [
+          "20"
+        ],
+        "step": {
+          "rejected": "FATAL: bench.v:11: tick=1 clk=1 expected=001 actual=011"
+        },
+        "recovered": {
+          "status": "checked",
+          "pin_samples": 95,
+          "measured": [
+            "PASS samples=95"
+          ]
+        }
+      },
+      "failures": []
+    },
+    "hx8k/counter": {
+      "seeds": {
+        "1": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 2,
+              "output": 3,
+              "dff": 3,
+              "lut": 4
+            },
+            "occupied": 13,
+            "paths": {
+              "wires": 84,
+              "switches": 74,
+              "records": 1652480,
+              "sinks": 22,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 1079808,
+            "explicit_bits": 439,
+            "image_bytes": 135096,
+            "image_sha256": "0a831f267b6107a7754186e16bc9411a7f223506fab13be69788c717ff5e6126",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 95,
+            "measured": [
+              "PASS samples=95"
+            ]
+          },
+          "pins": 6,
+          "lut_sites": 7,
+          "dff": 3,
+          "ram": null,
+          "memory": null,
+          "dsp": null
+        },
+        "7": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 2,
+              "output": 3,
+              "dff": 3,
+              "lut": 4
+            },
+            "occupied": 13,
+            "paths": {
+              "wires": 84,
+              "switches": 74,
+              "records": 1652480,
+              "sinks": 22,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 1079808,
+            "explicit_bits": 436,
+            "image_bytes": 135096,
+            "image_sha256": "15bc6f2fb319aa8ed489049e1761161a3290c43c793ab6b905742953a8da9a25",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 95,
+            "measured": [
+              "PASS samples=95"
+            ]
+          },
+          "pins": 6,
+          "lut_sites": 7,
+          "dff": 3,
+          "ram": null,
+          "memory": null,
+          "dsp": null
+        },
+        "41": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 2,
+              "output": 3,
+              "dff": 3,
+              "lut": 4
+            },
+            "occupied": 13,
+            "paths": {
+              "wires": 78,
+              "switches": 68,
+              "records": 1652480,
+              "sinks": 22,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 1079808,
+            "explicit_bits": 430,
+            "image_bytes": 135096,
+            "image_sha256": "47971de1f6eb05143155d68cad4fb0b8dc35b37c7f97e7d65cdc728b3f77ac6a",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 95,
+            "measured": [
+              "PASS samples=95"
+            ]
+          },
+          "pins": 6,
+          "lut_sites": 7,
+          "dff": 3,
+          "ram": null,
+          "memory": null,
+          "dsp": null
+        }
+      },
+      "faults": {
+        "bindings": {
+          "rejected": {
+            "circuit.json": "circuit_sha256 mismatch",
+            "layout.json": "layout_sha256 mismatch",
+            "device.json": "data_sha256 device.json mismatch",
+            "switches.bin": "data_sha256 switches.bin mismatch"
+          },
+          "recovered": true
+        },
+        "corrupt_image": "CRC",
+        "wrong_package": "E_DEVICE_DATA: target part/package mismatch: pins require hx8k-wrong, data describes hx8k-ct256",
+        "pins": {
+          "rejected": "FATAL: bench.v:11: tick=1 clk=1 expected=001 actual=010"
+        },
+        "mixed_image": "image_sha256 mismatch",
+        "clock_rebound": [
+          "C8"
+        ],
+        "step": {
+          "rejected": "FATAL: bench.v:11: tick=1 clk=1 expected=001 actual=011"
+        },
+        "recovered": {
+          "status": "checked",
+          "pin_samples": 95,
+          "measured": [
+            "PASS samples=95"
+          ]
+        }
+      },
+      "failures": []
+    },
+    "up5k/counter": {
+      "seeds": {
+        "1": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 2,
+              "output": 3,
+              "dff": 3,
+              "lut": 4
+            },
+            "occupied": 13,
+            "paths": {
+              "wires": 96,
+              "switches": 86,
+              "records": 1219104,
+              "sinks": 22,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 831488,
+            "explicit_bits": 476,
+            "image_bytes": 104086,
+            "image_sha256": "3dad804d36734a96d5867a60e5ea9b934de047b0a33396e4026ef805f0fd02c9",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 95,
+            "measured": [
+              "PASS samples=95"
+            ]
+          },
+          "pins": 6,
+          "lut_sites": 7,
+          "dff": 3,
+          "ram": null,
+          "memory": null,
+          "dsp": null
+        },
+        "7": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 2,
+              "output": 3,
+              "dff": 3,
+              "lut": 4
+            },
+            "occupied": 13,
+            "paths": {
+              "wires": 91,
+              "switches": 81,
+              "records": 1219104,
+              "sinks": 22,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 831488,
+            "explicit_bits": 463,
+            "image_bytes": 104086,
+            "image_sha256": "e21c7455359c67e157ead5592431b6a106d1a5f9eecf1973bbd1b5fcb2fdfe43",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 95,
+            "measured": [
+              "PASS samples=95"
+            ]
+          },
+          "pins": 6,
+          "lut_sites": 7,
+          "dff": 3,
+          "ram": null,
+          "memory": null,
+          "dsp": null
+        },
+        "41": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 2,
+              "output": 3,
+              "dff": 3,
+              "lut": 4
+            },
+            "occupied": 13,
+            "paths": {
+              "wires": 91,
+              "switches": 81,
+              "records": 1219104,
+              "sinks": 22,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 831488,
+            "explicit_bits": 462,
+            "image_bytes": 104086,
+            "image_sha256": "bab74b7af217efa736566d38fe57795495fb9c39f50606544a173186719503a2",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 95,
+            "measured": [
+              "PASS samples=95"
+            ]
+          },
+          "pins": 6,
+          "lut_sites": 7,
+          "dff": 3,
+          "ram": null,
+          "memory": null,
+          "dsp": null
+        }
+      },
+      "faults": {
+        "bindings": {
+          "rejected": {
+            "circuit.json": "circuit_sha256 mismatch",
+            "layout.json": "layout_sha256 mismatch",
+            "device.json": "data_sha256 device.json mismatch",
+            "switches.bin": "data_sha256 switches.bin mismatch"
+          },
+          "recovered": true
+        },
+        "corrupt_image": "CRC",
+        "wrong_package": "E_DEVICE_DATA: target part/package mismatch: pins require up5k-wrong, data describes up5k-sg48",
+        "pins": {
+          "rejected": "FATAL: bench.v:11: tick=1 clk=1 expected=001 actual=010"
+        },
+        "mixed_image": "image_sha256 mismatch",
+        "clock_rebound": [
+          "23"
+        ],
+        "step": {
+          "rejected": "FATAL: bench.v:11: tick=1 clk=1 expected=001 actual=011"
+        },
+        "recovered": {
+          "status": "checked",
+          "pin_samples": 95,
+          "measured": [
+            "PASS samples=95"
+          ]
+        }
+      },
+      "failures": []
+    },
+    "hx1k/workload": {
+      "seeds": {
+        "1": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 51,
+              "dff": 90,
+              "ram_fall_256x16": 1,
+              "output": 32,
+              "lut": 109
+            },
+            "occupied": 285,
+            "paths": {
+              "wires": 1991,
+              "switches": 1724,
+              "records": 319904,
+              "sinks": 615,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 256768,
+            "explicit_bits": 14928,
+            "image_bytes": 32216,
+            "image_sha256": "a3c2ee55af302f965b8afd632b459cb6bebe5a13abf5f7a3aaae5fb0a2cf3e73",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 3079,
+            "measured": [
+              "RAM edges=1540 writes=736 bits=5952 reads=1280 holds=257 falling=1540 reset_after_accept=736 paused=1",
+              "PASS samples=3079"
+            ]
+          },
+          "pins": 84,
+          "lut_sites": 199,
+          "dff": 90,
+          "ram": "X10Y7/ram",
+          "memory": {
+            "clocks": {
+              "WCLK": {
+                "tile": "ramb",
+                "x": 10,
+                "y": 7,
+                "bit": "B0[0]",
+                "inverted": 1
+              },
+              "RCLK": {
+                "tile": "ramt",
+                "x": 10,
+                "y": 8,
+                "bit": "B0[0]",
+                "inverted": 0
+              }
+            },
+            "raw_model": "SB_RAM40_4KNW",
+            "model": "SB_RAM40_4KNW",
+            "clock_pad": "21",
+            "corrected": false,
+            "write_dff": 41
+          },
+          "dsp": null
+        },
+        "7": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 51,
+              "dff": 90,
+              "ram_fall_256x16": 1,
+              "output": 32,
+              "lut": 109
+            },
+            "occupied": 285,
+            "paths": {
+              "wires": 1995,
+              "switches": 1728,
+              "records": 319904,
+              "sinks": 615,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 256768,
+            "explicit_bits": 14938,
+            "image_bytes": 32216,
+            "image_sha256": "267395ec01ed7af68cdc3cbb2e40772ecdeec82a4fe383e83e30e8a00bd30347",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 3079,
+            "measured": [
+              "RAM edges=1540 writes=736 bits=5952 reads=1280 holds=257 falling=1540 reset_after_accept=736 paused=1",
+              "PASS samples=3079"
+            ]
+          },
+          "pins": 84,
+          "lut_sites": 199,
+          "dff": 90,
+          "ram": "X3Y7/ram",
+          "memory": {
+            "clocks": {
+              "WCLK": {
+                "tile": "ramb",
+                "x": 3,
+                "y": 7,
+                "bit": "B0[0]",
+                "inverted": 1
+              },
+              "RCLK": {
+                "tile": "ramt",
+                "x": 3,
+                "y": 8,
+                "bit": "B0[0]",
+                "inverted": 0
+              }
+            },
+            "raw_model": "SB_RAM40_4KNW",
+            "model": "SB_RAM40_4KNW",
+            "clock_pad": "21",
+            "corrected": false,
+            "write_dff": 41
+          },
+          "dsp": null
+        },
+        "41": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 51,
+              "dff": 90,
+              "ram_fall_256x16": 1,
+              "output": 32,
+              "lut": 109
+            },
+            "occupied": 285,
+            "paths": {
+              "wires": 1944,
+              "switches": 1677,
+              "records": 319904,
+              "sinks": 615,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 256768,
+            "explicit_bits": 14820,
+            "image_bytes": 32216,
+            "image_sha256": "b9a0bb278b48d71741b0a050df7721c10c7fcfa63d2b17e88be3cfe653af3c38",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 3079,
+            "measured": [
+              "RAM edges=1540 writes=736 bits=5952 reads=1280 holds=257 falling=1540 reset_after_accept=736 paused=1",
+              "PASS samples=3079"
+            ]
+          },
+          "pins": 84,
+          "lut_sites": 199,
+          "dff": 90,
+          "ram": "X3Y7/ram",
+          "memory": {
+            "clocks": {
+              "WCLK": {
+                "tile": "ramb",
+                "x": 3,
+                "y": 7,
+                "bit": "B0[0]",
+                "inverted": 1
+              },
+              "RCLK": {
+                "tile": "ramt",
+                "x": 3,
+                "y": 8,
+                "bit": "B0[0]",
+                "inverted": 0
+              }
+            },
+            "raw_model": "SB_RAM40_4KNW",
+            "model": "SB_RAM40_4KNW",
+            "clock_pad": "21",
+            "corrected": false,
+            "write_dff": 41
+          },
+          "dsp": null
+        }
+      },
+      "faults": {
+        "same_edge_ram": "RAM needs rising read and falling write",
+        "mask": {
+          "rejected": "FATAL: ram_probe.v:157: edge=258 WADDR/MASK/WDATA expected=00/ffff/a56e got=00/fffe/a56e"
+        },
+        "ram": {
+          "rejected": "FATAL: ram_probe.v:67: edge=0 RAM[173] expected=45bc got=4dbc"
+        },
+        "recovered": {
+          "status": "checked",
+          "pin_samples": 3079,
+          "measured": [
+            "RAM edges=1540 writes=736 bits=5952 reads=1280 holds=257 falling=1540 reset_after_accept=736 paused=1",
+            "PASS samples=3079"
+          ]
+        }
+      },
+      "failures": []
+    },
+    "hx8k/workload": {
+      "seeds": {
+        "1": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 17,
+              "output": 32,
+              "dff": 16,
+              "lut": 52
+            },
+            "occupied": 118,
+            "paths": {
+              "wires": 840,
+              "switches": 754,
+              "records": 1652480,
+              "sinks": 228,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 1079808,
+            "explicit_bits": 4366,
+            "image_bytes": 135096,
+            "image_sha256": "5823b28bb656ad138059275132c0c6fbcc393da7c4367ccc074a71ea0bf31c97",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 1043,
+            "measured": [
+              "PASS samples=1043"
+            ]
+          },
+          "pins": 50,
+          "lut_sites": 68,
+          "dff": 16,
+          "ram": null,
+          "memory": null,
+          "dsp": null
+        },
+        "7": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 17,
+              "output": 32,
+              "dff": 16,
+              "lut": 52
+            },
+            "occupied": 118,
+            "paths": {
+              "wires": 865,
+              "switches": 779,
+              "records": 1652480,
+              "sinks": 228,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 1079808,
+            "explicit_bits": 4440,
+            "image_bytes": 135096,
+            "image_sha256": "eb8904300f1003fd690682b1895d8fa469e37ffa5a04adc34fdb60fa77fa6d90",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 1043,
+            "measured": [
+              "PASS samples=1043"
+            ]
+          },
+          "pins": 50,
+          "lut_sites": 68,
+          "dff": 16,
+          "ram": null,
+          "memory": null,
+          "dsp": null
+        },
+        "41": {
+          "audit": {
+            "resources": {
+              "clock": 1,
+              "input": 17,
+              "output": 32,
+              "dff": 16,
+              "lut": 52
+            },
+            "occupied": 118,
+            "paths": {
+              "wires": 861,
+              "switches": 775,
+              "records": 1652480,
+              "sinks": 228,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 1079808,
+            "explicit_bits": 4421,
+            "image_bytes": 135096,
+            "image_sha256": "35263f87e1f5b35b0af824235c9a51c08e8012c375e454c169d40c0133c9df74",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 1043,
+            "measured": [
+              "PASS samples=1043"
+            ]
+          },
+          "pins": 50,
+          "lut_sites": 68,
+          "dff": 16,
+          "ram": null,
+          "memory": null,
+          "dsp": null
+        }
+      },
+      "faults": {
+        "shared": {
+          "rejected": "FATAL: bench.v:18: cycle=1 clk=1 expected=12/2d got=12/2b copies=12/2b"
+        },
+        "recovered": {
+          "status": "checked",
+          "pin_samples": 1043,
+          "measured": [
+            "PASS samples=1043"
+          ]
+        }
+      },
+      "failures": []
+    },
+    "up5k/workload": {
+      "seeds": {
+        "1": {
+          "audit": {
+            "resources": {
+              "clock": 2,
+              "input": 12,
+              "umul_8x8": 1,
+              "dff": 54,
+              "ram_fall_256x16": 1,
+              "output": 17,
+              "lut": 53
+            },
+            "occupied": 144,
+            "paths": {
+              "wires": 1106,
+              "switches": 953,
+              "records": 1219104,
+              "sinks": 321,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 831488,
+            "explicit_bits": 9904,
+            "image_bytes": 104086,
+            "image_sha256": "9e132800692a2e1f20509c4a683c5bbe26858868e80f49dd28080a28df453afd",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 2399,
+            "measured": [
+              "RAM edges=800 writes=121 bits=1936 reads=756 holds=42 falling=800 reset_after_accept=121 paused=1",
+              "PASS samples=2399 writes=121"
+            ]
+          },
+          "pins": 31,
+          "lut_sites": 107,
+          "dff": 54,
+          "ram": "X19Y13/ram",
+          "memory": {
+            "clocks": {
+              "RCLK": {
+                "tile": "ramb",
+                "x": 19,
+                "y": 13,
+                "bit": "B0[0]",
+                "inverted": 0
+              },
+              "WCLK": {
+                "tile": "ramt",
+                "x": 19,
+                "y": 14,
+                "bit": "B0[0]",
+                "inverted": 1
+              }
+            },
+            "raw_model": "SB_RAM40_4KNR",
+            "model": "SB_RAM40_4KNW",
+            "clock_pad": "20",
+            "corrected": true,
+            "write_dff": 25
+          },
+          "dsp": "X25Y15/mac0"
+        },
+        "7": {
+          "audit": {
+            "resources": {
+              "clock": 2,
+              "input": 12,
+              "umul_8x8": 1,
+              "dff": 54,
+              "ram_fall_256x16": 1,
+              "output": 17,
+              "lut": 53
+            },
+            "occupied": 144,
+            "paths": {
+              "wires": 1105,
+              "switches": 952,
+              "records": 1219104,
+              "sinks": 321,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 831488,
+            "explicit_bits": 9881,
+            "image_bytes": 104086,
+            "image_sha256": "2a2aeba6f51a3d7e91b181db7c9f41c025a8db205ddf9015b3d60ae7f2acd154",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 2399,
+            "measured": [
+              "RAM edges=800 writes=121 bits=1936 reads=756 holds=42 falling=800 reset_after_accept=121 paused=1",
+              "PASS samples=2399 writes=121"
+            ]
+          },
+          "pins": 31,
+          "lut_sites": 107,
+          "dff": 54,
+          "ram": "X19Y11/ram",
+          "memory": {
+            "clocks": {
+              "RCLK": {
+                "tile": "ramb",
+                "x": 19,
+                "y": 11,
+                "bit": "B0[0]",
+                "inverted": 0
+              },
+              "WCLK": {
+                "tile": "ramt",
+                "x": 19,
+                "y": 12,
+                "bit": "B0[0]",
+                "inverted": 1
+              }
+            },
+            "raw_model": "SB_RAM40_4KNR",
+            "model": "SB_RAM40_4KNW",
+            "clock_pad": "20",
+            "corrected": true,
+            "write_dff": 25
+          },
+          "dsp": "X25Y15/mac0"
+        },
+        "41": {
+          "audit": {
+            "resources": {
+              "clock": 2,
+              "input": 12,
+              "umul_8x8": 1,
+              "dff": 54,
+              "ram_fall_256x16": 1,
+              "output": 17,
+              "lut": 53
+            },
+            "occupied": 144,
+            "paths": {
+              "wires": 1099,
+              "switches": 946,
+              "records": 1219104,
+              "sinks": 321,
+              "other_active_inputs": 0,
+              "switches_without_delay": 0
+            },
+            "bits": 831488,
+            "explicit_bits": 9883,
+            "image_bytes": 104086,
+            "image_sha256": "302ff1d9880010d81bcb30b976dff5ce2225977ea4e1d65bb5de89590b91b81d",
+            "crc": "checked",
+            "readback_sites": "checked"
+          },
+          "behavior": {
+            "status": "checked",
+            "pin_samples": 2399,
+            "measured": [
+              "RAM edges=800 writes=121 bits=1936 reads=756 holds=42 falling=800 reset_after_accept=121 paused=1",
+              "PASS samples=2399 writes=121"
+            ]
+          },
+          "pins": 31,
+          "lut_sites": 107,
+          "dff": 54,
+          "ram": "X19Y13/ram",
+          "memory": {
+            "clocks": {
+              "RCLK": {
+                "tile": "ramb",
+                "x": 19,
+                "y": 13,
+                "bit": "B0[0]",
+                "inverted": 0
+              },
+              "WCLK": {
+                "tile": "ramt",
+                "x": 19,
+                "y": 14,
+                "bit": "B0[0]",
+                "inverted": 1
+              }
+            },
+            "raw_model": "SB_RAM40_4KNR",
+            "model": "SB_RAM40_4KNW",
+            "clock_pad": "20",
+            "corrected": true,
+            "write_dff": 25
+          },
+          "dsp": "X25Y15/mac0"
+        }
+      },
+      "faults": {
+        "same_edge_ram": "RAM needs rising read and falling write",
+        "changed_dsp_mode": "unsupported MAC16 configuration: MODE_8x8=1",
+        "recovered": {
+          "status": "checked",
+          "pin_samples": 2399,
+          "measured": [
+            "RAM edges=800 writes=121 bits=1936 reads=756 holds=42 falling=800 reset_after_accept=121 paused=1",
+            "PASS samples=2399 writes=121"
+          ]
+        }
+      },
+      "failures": []
+    }
+  },
+  "failed": []
+}
