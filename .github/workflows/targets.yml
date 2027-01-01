@@ -6,7 +6,7 @@ on:
       scope:
         type: choice
         description: Select target checks
-        options: [all, tools, probe, data, native, '175', '179', '181', '183', reference]
+        options: [all, tools, probe, data, native, '175', '179', '181', '183', reference, '186']
         default: all
   workflow_call:
     inputs:
@@ -43,7 +43,7 @@ jobs:
           fetch-depth: 0
       - name: Record candidate and target scope
         run: |
-          case "$SCOPE" in all|tools|probe|data|native|175|179|181|183|reference) ;; *) exit 2 ;; esac
+          case "$SCOPE" in all|tools|probe|data|native|175|179|181|183|reference|186) ;; *) exit 2 ;; esac
           mkdir "$RUNNER_TEMP/evidence"
           git rev-parse HEAD > "$RUNNER_TEMP/evidence/revision"
           echo "DATA_ROOT=$RUNNER_TEMP/device-data" >> "$GITHUB_ENV"
@@ -52,7 +52,7 @@ jobs:
           echo "$RUNNER_TEMP/eda-$FAMILY/bin" >> "$GITHUB_PATH"
       - name: Stage fixed database inputs
         id: sources
-        if: inputs.scope == 'data' || inputs.scope == 'native' || inputs.scope == '183'
+        if: inputs.scope == 'data' || inputs.scope == '186' || inputs.scope == 'native' || inputs.scope == '183'
         run: bash .github/targets/data.sh prepare
       - name: Restore data only for the exact converter and database versions
         if: steps.sources.outcome == 'success'
@@ -84,11 +84,22 @@ jobs:
           path: ${{ runner.temp }}/device-data/
           if-no-files-found: error
           compression-level: 3
+      - name: Compare native fixed costs and switch table layouts
+        if: inputs.scope == '186'
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          bash experiments/stage186/benchmark/build.sh "$RUNNER_TEMP/pir186"
+          python3 -B -m experiments.stage186.benchmark "$RUNNER_TEMP/pir186" "$FAMILY" \
+            "$DATA_ROOT" "$RUNNER_TEMP/evidence/bench"
+          for dir in "$DATA_ROOT"/*/; do
+            XUMI_FABRIC_DATA="$dir" cargo test --release --locked --test fabric_index_tables -- --ignored --nocapture \
+              | tee "$RUNNER_TEMP/evidence/$(basename "$dir").table.log"
+          done
       - name: Install independent hardware tools and model data
-        if: inputs.scope != 'data'
+        if: inputs.scope != 'data' && inputs.scope != '186'
         run: bash .github/targets/install.sh "$FAMILY"
       - name: Restore the selected third-party tools
-        if: inputs.scope != 'data' && inputs.scope != 'native'
+        if: inputs.scope != 'data' && inputs.scope != '186' && inputs.scope != 'native'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: tools
         with:
@@ -121,13 +132,13 @@ jobs:
         run: |
           jq -n --arg family "$FAMILY" --arg scope "$SCOPE" --arg source "$GITHUB_SHA" \
             '{family:$family,scope:$scope,revision:$source,reference_flow:"external_only",
-              verification:(if $scope == "data" then "device_data" elif $scope == "native" then "native_readback"
+              verification:(if $scope == "data" then "device_data" elif $scope == "186" then "native_measurement" elif $scope == "native" then "native_readback"
                             elif $scope == "183" then "independent_system" else "external_only" end),
               board:{programming:"not_run",power_on:"not_run",electrical:"not_run"}}' \
             > "$RUNNER_TEMP/evidence/scope.json"
           echo "External EDA: external_only. Board programming, power-on and electrical tests: not_run." >> "$GITHUB_STEP_SUMMARY"
       - name: Build Xumi for this revision
-        if: inputs.scope != 'data'
+        if: inputs.scope != 'data' && inputs.scope != '186'
         id: build
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
