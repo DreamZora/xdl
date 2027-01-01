@@ -6,7 +6,7 @@ on:
       scope:
         type: choice
         description: Select target checks
-        options: [all, tools, probe, data, native, '175', '179', '181', '183', reference, '186', '187', '192', synthesis, router, '193', series, '195']
+        options: [all, tools, probe, data, native, '175', '179', '181', '183', reference, quality, '186', '187', '192', synthesis, router, '193', series, '195']
         default: all
   workflow_call:
     inputs:
@@ -25,16 +25,16 @@ jobs:
   verify:
     name: ${{ matrix.family }} / ${{ inputs.scope }}
     runs-on: ubuntu-26.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        family: ${{ fromJSON((inputs.scope == '175' || inputs.scope == '179') && '["ice40"]' || (inputs.scope == '181' || inputs.scope == 'reference') && '["gatemate"]' || '["ice40","gatemate"]') }}
+        family: ${{ fromJSON((inputs.scope == '175' || inputs.scope == '179') && '["ice40"]' || (inputs.scope == '181' || inputs.scope == 'reference' || inputs.scope == 'quality') && '["gatemate"]' || '["ice40","gatemate"]') }}
     env:
       RUSTUP_TOOLCHAIN: '1.99.0'
       FAMILY: ${{ matrix.family }}
       SCOPE: ${{ inputs.scope }}
-      NATIVE_TOOLS: ${{ contains(fromJSON('["native","187","synthesis","router","193","series","195"]'), inputs.scope) }}
+      NATIVE_TOOLS: ${{ contains(fromJSON('["native","quality","187","synthesis","router","193","series","195"]'), inputs.scope) }}
       XUMI: ${{ github.workspace }}/target/release/xumi
       XUMI_ICE_ROOT: /usr
     steps:
@@ -44,7 +44,7 @@ jobs:
           fetch-depth: 0
       - name: Record candidate and target scope
         run: |
-          case "$SCOPE" in all|tools|probe|data|native|175|179|181|183|reference|186|187|192|synthesis|router|193|series|195) ;; *) exit 2 ;; esac
+          case "$SCOPE" in all|tools|probe|data|native|175|179|181|183|reference|quality|186|187|192|synthesis|router|193|series|195) ;; *) exit 2 ;; esac
           mkdir "$RUNNER_TEMP/evidence"
           git rev-parse HEAD > "$RUNNER_TEMP/evidence/revision"
           echo "DATA_ROOT=$RUNNER_TEMP/device-data" >> "$GITHUB_ENV"
@@ -148,7 +148,7 @@ jobs:
           jq -n --arg family "$FAMILY" --arg scope "$SCOPE" --arg source "$GITHUB_SHA" \
             '{family:$family,scope:$scope,revision:$source,reference_flow:"external_only",
               verification:(if $scope == "data" then "device_data" elif ($scope == "186" or $scope == "192") then "native_measurement" elif ($scope == "native" or $scope == "187" or $scope == "synthesis" or $scope == "router" or $scope == "193" or $scope == "series" or $scope == "195") then "native_readback"
-                            elif $scope == "183" then "independent_system" else "external_only" end),
+                            elif $scope == "quality" then "paired_readback" elif $scope == "183" then "independent_system" else "external_only" end),
               board:{programming:"not_run",power_on:"not_run",electrical:"not_run"}}' \
             > "$RUNNER_TEMP/evidence/scope.json"
           echo "External EDA: external_only. Board programming, power-on and electrical tests: not_run." >> "$GITHUB_STEP_SUMMARY"
@@ -174,6 +174,9 @@ jobs:
       - name: Time the pinned external GateMate reference with independent checks
         if: inputs.scope == 'reference'
         run: python3 -B -m experiments.stage197.gatemate "$XUMI" --out "$RUNNER_TEMP/evidence/stage197"
+      - name: Compare complete OSS CAD Suite releases with native GateMate output
+        if: inputs.scope == 'quality'
+        run: bash experiments/stage197/quality/run.sh "$XUMI" "$DATA_ROOT" "$RUNNER_TEMP/evidence/stage197-quality"
       - name: Probe the two GateMate designs before adapter integration
         if: "!cancelled() && matrix.family == 'gatemate' && inputs.scope == 'probe' && steps.build.outcome == 'success'"
         run: bash experiments/stage181/probe.sh "$XUMI" "$RUNNER_TEMP/evidence/stage181"
