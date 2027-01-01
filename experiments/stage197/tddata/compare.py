@@ -87,10 +87,12 @@ def audit():
     changes = {}
     rejected = []
 
-    def verify(native, vendor, locations):
-        for frame, bit in locations:
-            check(not ((native[frame][-1-bit//8] ^ vendor[frame][-1-bit//8]) &
-                       (1 << (bit % 8))), "row position")
+    def verify(native, vendor, locations, table):
+        for row, (frame, bit) in enumerate(locations):
+            expected = (table >> row) & 1
+            check((native[frame][-1-bit//8] >> (bit % 8)) & 1 == expected, "row position")
+            f, b = positions[row]
+            check((vendor[f][-1-b//8] >> (b % 8)) & 1 == expected, "reference position")
         check(sum(int.from_bytes(x, "big").bit_count() for x in native) == table.bit_count(),
               "unexpected field")
         diff = readback.delta(native, base)
@@ -110,13 +112,13 @@ def audit():
         if name == "single":
             swapped = positions.copy()
             swapped[9], swapped[10] = swapped[10], swapped[9]
-            rejected.append(readback.reject("row position", verify, native, vendor, swapped))
+            rejected.append(readback.reject("row position", verify, native, vendor, swapped, table))
             wrong = bytearray(raw)
             offset = next(i for i in range(8, 496)
                           if (0, 3903 - 8*(i-8) - 7) not in positions)
             wrong[offset] ^= 1
             wrong[496:498] = crc16(raw[2:6] + wrong[8:496]).to_bytes(2, "big")
-            rejected.append(readback.reject("unexpected field", verify, frames(wrong), vendor, positions))
+            rejected.append(readback.reject("unexpected field", verify, frames(wrong), vendor, positions, table))
             wrong = bytearray(raw)
             wrong[-6] ^= 1
             rejected.append(readback.reject("CRC 1258", frames, wrong))
@@ -124,7 +126,7 @@ def audit():
             b, c = [next(p for p in bad["paths"] if cells[p["from"]]["name"] == pin) for pin in "bc"]
             b["from"], c["from"] = c["from"], b["from"]
             rejected.append(readback.reject("path delays", paths, cells, bad))
-        changes[name] = verify(native, vendor, positions)
+        changes[name] = verify(native, vendor, positions, table)
     check(start == raw, "rollback")
     check(planes["held_out_bit_changes"].items() <= changes.items(), "observations")
     return dict(revision=REVISION, verified_networks=pnl["nets"], ordered_links=pnl["route_records"],
