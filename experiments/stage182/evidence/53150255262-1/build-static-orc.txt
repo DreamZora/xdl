@@ -1,0 +1,17 @@
+suite=182-static-orc
+baseline=2006bbf611ee7723cc9726d88fe56b2218eee9e78e02ef5fb9eb57fb9b7be6ef
+candidate=719d79aa19f9b24e1d4a1addc6aa44fe409b8956969e8435128d7a6713c4ba6c
+run=53150255262/1
+rustc 1.99.0 (b940084d7 2026-09-28)
+binary: rustc
+commit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4
+commit-date: 2026-09-28
+host: x86_64-unknown-linux-gnu
+release: 1.99.0
+LLVM version: 23.1.1
+cargo 1.99.0 (5f94df478 2026-08-27)
+cargo build --locked --release --bin xumi --example engine_reuse --target x86_64-unknown-linux-gnu --features llvm-orc
+RUSTFLAGS=-C target-feature=+crt-static
+21.1.8
+Static link verified: /home/runner/work/_temp/prior/target/x86_64-unknown-linux-gnu/release/{xumi,examples/engine_reuse}
+Static link verified: /home/runner/work/xumi/xumi/target/x86_64-unknown-linux-gnu/release/{xumi,examples/engine_reuse}
