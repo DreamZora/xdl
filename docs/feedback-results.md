@@ -4,7 +4,7 @@ F01～F65 的主复核点按[反馈分工](language-feedback.md#第-93-至-103-�
 
 ## 第 173 至 183 阶段
 
-- **F86、F87：用工程配置核对最后一帧。** `53e29863`、`0b0f2363` 复用[同一配置](stage-173.md)，`ca89fbff` 让[回放按需编码](stage-174.md)。[R8 联验](https://github.com/DreamZora/xumi/actions/runs/53141778051)在 `0b0f2363` 的[普通版](../experiments/through183/evidence/53141778051/verified-default/r8.json)和[静态 ORC 版](../experiments/through183/evidence/53141778051/verified-static-orc/r8.json)分别执行。直接逐事件轨迹为 1,150,069 / 1,150,061 字节；工程检查都用解释器，核对 12,485 个事件和 74,910 个沿后值，回执 287 字节。故意改坏完成位之后的串口末帧，两套程序均先报 `boot.jsonl:11386`，恢复后通过。四种输出的外部核验在普通版完成。回包大小不等于耗时。
+- **F86、F87：用工程配置核对最后一帧。** `53e29863`、`0b0f2363` 复用[同一配置](stage-173.md)，`ca89fbff` 让[回放按需编码](stage-174.md)。[R8 联验](https://github.com/DreamZora/xumi/actions/runs/53141778051)在 `0b0f2363` 的[普通版](../experiments/through183/evidence/53141778051/verified-default/r8.json)和[静态 ORC 版](../experiments/through183/evidence/53141778051/verified-static-orc/r8.json)分别执行。直接逐事件轨迹为 1,150,069 / 1,150,061 字节；工程检查都用解释器，核对 12,485 个事件和 74,910 个沿后值，回执 287 字节。故意改坏完成位之后的串口末帧，两套程序均先报 `boot.jsonl:11386`，恢复后通过。四种输出的外部核验在普通版完成。[配对复测](stage-174.md)分列保留原合同的完整回执与新简短回执。
 - **F88：独立对照。** [iCE40 三种目标](stage-175.md)和 [GateMate 两个设计](stage-181.md)各跑种子 1、7、41。15 份外部参考实现均有独立回放，配置恢复与时序的实际范围见各报告。它们不计入原生镜像。
 
 以下公开工程用 [`6bae1e72` 两套解包程序](https://github.com/DreamZora/xumi/actions/runs/53143115477)，[记录](../experiments/through183/evidence/53143115477/projects.tsv)中退出码 0 表示本组预期（包括故障与恢复）全部满足。
