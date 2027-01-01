@@ -139,3 +139,13 @@ bash experiments/through197/kits/images.sh gatemate
 [Actions 53208036695](https://github.com/DreamZora/xumi/actions/runs/53208036695/job/164770204903) 运行 [`25e8675e`](evidence/53208036695/revision.txt)。两套程序均在[故障注入](evidence/53208036695/physical/features/power_up.json)遇到 `ValueError: 15`。仅按位翻转快速读旧模式 `0e` 的最低位会得到 `0f`，器件没有快速读新模式，故不能把它当成另一个有效交付。仍严格要求合法字节和每档手算值；独立重放在解码后反转读值选择，必须在第一次同址操作检出。原轮未完成三种读写方式的核对。
 
 [同线换位](evidence/53208036695/physical/features/placement.json)已通过。两映射各保留四次路由调用；有可行树的映射另试八次同线位置，面积三级、均衡二级和时序三级分别选中 8、0、4。独立的 [30 份 iCE40](evidence/53208036695/physical/ice40/paired.json)和 [18 份 GateMate](evidence/53208036695/physical/gatemate/paired.json)每套均通过无板回放。[完整原件](evidence/53208036695/physical.tar.xz)保留失败和同时执行的成功项。
+
+## 片选、上电、跨帧与同线换位复验 · 53211732075
+
+[Actions 53211732075](https://github.com/DreamZora/xumi/actions/runs/53211732075/job/164781902640) 在 [`304b2493`](evidence/53211732075/revision.txt) 用普通程序和静态 ORC 程序分别交付，16 组特性全部通过。新增的目录对比命令不在这个修订内。
+
+- [未知上电](evidence/53211732075/physical/features/power_up.json)的三种控制字依次是 `06`、`0e`、`07`，显式全零仍是 `00 00 06`。前两种读旧在第一次局部写后 `known=0`，第二次取到上次结果 `known=10, value=2`；读新第一次就是后者，第二次得到全知的 7。错误的同址读选择在第一拍检出，仍不接受非法 `0f`。
+- [独立使能](evidence/53211732075/physical/features/enabled.json)只使用 48 个端口位和一个 RAM，16 个电平事件均符合预期。片选无效的写没有改变末字；有效写保持上次读数，再读才变成 3。另见[TD 原件对照](../../../docs/stage-197-init.md#把片选与写方向分开后仍按同一组字节交付)。
+- [四轴映射](evidence/53211732075/physical/features/frame_axes.json)将 146,347 字节的初值字段缩至 154 字节，编制后的 18,432 个位置均相同。交换组内最后两个偏移导致 4,096 处错位，首错为逻辑位 7。两种声明互相独立交付，镜像一致。只改最后一位，变化的三个字节是 63,496、63,630、63,631。
+- [同线换位](evidence/53211732075/physical/features/placement.json)重新验证两种配置规模、三档、显式求解器拒绝及撤回。普通版和静态版的[模型](evidence/53211732075/physical/models/default/report.json)[回放](evidence/53211732075/physical/models/static-orc/report.json)各自验证了 624,470 字节的独立多帧传输。
+- 每套分别核对 [iCE40 的 30 份](evidence/53211732075/physical/ice40/paired.json)和 [GateMate 的 18 份](evidence/53211732075/physical/gatemate/paired.json)，无板且未签核。详见[全部原件](evidence/53211732075/physical.tar.xz)、[解释器](evidence/53211732075/skill-default.log)与[静态 ORC](evidence/53211732075/skill-static-orc.log)技能复验。
