@@ -1,0 +1,58 @@
+version = 2
+seed = 178
+
+[clock.clk]
+period = 2
+high = 1
+first = 1
+
+# t=0 establishes low; t=1 samples the synchronous reset.
+[[phase]]
+ticks = 2
+drive = {rst=1}
+on = "rising(clk)"
+expect = {"after.led"=0}
+
+# 12,499,999 business edges, including the last edge before the first toggle.
+[[phase]]
+ticks = 24999998
+drive = {rst=0}
+on = "rising(clk)"
+expect = {"after.led"=0}
+
+# Rising edges 12,500,000 through 24,999,999.
+[[phase]]
+ticks = 25000000
+drive = {rst=0}
+on = "rising(clk)"
+expect = {"after.led"=1}
+
+[[phase]]
+ticks = 2
+drive = {rst=0}
+on = "rising(clk)"
+expect = {"after.led"=0}
+
+# Advance one half-period and 8 more clocks; resetting must clear
+# both the visible LED and the partially advanced divider.
+[[phase]]
+ticks = 25000016
+drive = {rst=0}
+
+[[phase]]
+ticks = 2
+drive = {rst=1}
+on = "rising(clk)"
+expect = {"before.led"=1,"after.led"=0}
+
+[[phase]]
+ticks = 24999998
+drive = {rst=0}
+on = "rising(clk)"
+expect = {"after.led"=0}
+
+[[phase]]
+ticks = 2
+drive = {rst=0}
+on = "rising(clk)"
+expect = {"after.led"=1}

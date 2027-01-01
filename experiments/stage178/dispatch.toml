@@ -1,0 +1,49 @@
+version = 2
+seed = 178
+trace = true
+[clock.clk]
+period = 2
+high = 1
+first = 1
+
+[[phase]]
+ticks = 2
+drive = {rst=1,flush=0,issue=0,lane=0,value=0,delay=0,ack=0,ticket=0}
+
+[[phase]]
+ticks = 8
+drive = {rst=0,flush=0,issue=0,lane=0,value=0,delay=0,ack=0,ticket=0}
+
+[[phase]]
+ticks = 2
+drive = {rst=0,flush=0,issue=1,lane=0,value=17,delay=3,ack=0,ticket=0}
+
+[[phase]]
+ticks = 2
+drive = {rst=0,flush=0,issue=1,lane=1,value=34,delay=0,ack=0,ticket=0}
+
+[[phase]]
+ticks = 12
+drive = {rst=0,flush=0,issue=0,lane=0,value=0,delay=0,ack="prev.done",ticket="prev.reply"}
+on = "rising(clk)"
+until = {"before.retired"=1,"before.reply"=17}
+
+[[phase]]
+ticks = 2
+drive = {rst=0,flush=0,issue=1,lane=1,value=99,delay=3,ack=0,ticket=0}
+
+[[phase]]
+ticks = 2
+drive = {rst=0,flush=1,issue=0,lane=1,value=0,delay=0,ack=0,ticket=0}
+
+[[score]]
+name = "work"
+order = "id"
+accept_on = "rising(clk)"
+accept = {"in.issue"=1,"before.ready"=1}
+deliver_on = "rising(clk)"
+deliver = {"before.retired"=1}
+expected = ["in.value"]
+actual = ["before.reply"]
+cancel = {"in.flush"=1}
+timeout = 8
