@@ -1,11 +1,43 @@
 """Check delivered bytes and replay the four variants of the audit circuit per kit."""
 from argparse import ArgumentParser
+import json
 from pathlib import Path
 
+from experiments.stage175.native.run import implement
 from experiments.stage183.physical import native_images as native
 from experiments.through183.images import FILES, RECEIPTS, verify
 
 SEEDS = (1, 7, 41)
+
+
+def profile_round_trip(exe, part, path):
+    """An explicit optimization request may not borrow the legacy estimate."""
+    data = native.device_data(part)
+    rejected = {}
+    dest = path / "rollback"
+    for goal in ("area", "balanced", "timing"):
+        for level in (1, 2, 3):
+            opt = f"{goal}-{level}"
+            error = implement(exe, data, path / "input", "physical/build.toml", dest, 1,
+                              "--opt", opt, reject=True)
+            marker = "E_IMPLEMENT: no eligible candidate: "
+            diagnostic = error.splitlines()[-1]
+            native.require(diagnostic.startswith(marker), (opt, error[:512]))
+            report = json.loads(diagnostic[len(marker):])
+            native.require(report["profile"] == opt and report["winner"] is None
+                           and report["witness"] is None, opt)
+            candidates = report["candidates"]
+            native.require(candidates and all(
+                row["score"] is None and any("no early/late timing scenarios" in reason
+                                             for reason in row["rejected"])
+                for row in candidates), (opt, error[:512]))
+            rejected[opt] = report
+    implement(exe, data, path / "input", "physical/build.toml", dest, 1)
+    for filename in FILES:
+        native.require((dest / filename).read_bytes() == (path / "chip" / filename).read_bytes(),
+                       (part, "profile rollback", filename))
+    native.record(path / "rejected.json", rejected)
+    return dict(rejected=list(rejected), restored=FILES)
 
 
 def compare(base, static, family):
@@ -46,6 +78,8 @@ def main():
             graph = native.graph(part, path, seed)
             control = native.replay(part, path, wrong=True) if variant in native.FIRST else None
             case[build] = dict(replay=replay, graph=graph, control=control)
+            if seed == 1 and variant == "repin":
+                case[build]["profiles"] = profile_round_trip(builds[build], part, path)
         native.record(work / build / "mixed.json", native.mixed_report(part, work / build / "41", 41))
     native.require(len(cases) == 12, part)
     native.record(root / "paired.json", dict(ordinary=ordinary, audit=cases, matched=FILES,
