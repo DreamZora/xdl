@@ -1,0 +1,39 @@
+// Evaluate one real or imaginary component of an eight-point real FFT.
+// Clear, then accept rows 0 and 1. Hold frame, bin and imag through both.
+// Signed four-bit samples are packed with sample zero in the low nibble.
+module fft_bin(
+    in clk: clock, in rst: reset, in en: bit @calc,
+    in frame: uint[32] @calc, in bin: uint[3] @calc,
+    in imag: bit @calc, in row: bit @calc,
+    out q: uint[10] @calc, out operands: uint[30] @calc
+) {
+    fn extend_sample(v: uint[4]) -> uint[5] {
+        return cat(bit_at(v, 3), v)
+    }
+
+    // round(8 cos(p pi / 4)); imaginary weights use a quarter-turn offset.
+    fn twiddle(p: uint[3]) -> uint[5] {
+        return p == 0 ? 8 : p == 1 ? 6 : p == 2 ? 0 : p == 3 ? 26 :
+               p == 4 ? 24 : p == 5 ? 26 : p == 6 ? 0 : 6
+    }
+
+    domain calc = rising(clk) reset sync high(rst)
+    sync calc {
+        let x = extend_sample(row ? slice(frame, 11, 8) : slice(frame, 3, 0))
+        let y = extend_sample(row ? slice(frame, 15, 12) : slice(frame, 7, 4))
+        let x4 = extend_sample(row ? slice(frame, 27, 24) : slice(frame, 19, 16))
+        let y4 = extend_sample(row ? slice(frame, 31, 28) : slice(frame, 23, 20))
+        let odd = bit_at(bin, 0)
+        let zero: uint[5] = 0
+        let dx = odd ? zero -% x4 : x4
+        let dy = odd ? zero -% y4 : y4
+        let base = row ? bin +% bin : 0
+        let phase = imag ? base +% 2 : base
+        let k = twiddle(phase)
+        let w = twiddle(phase +% bin)
+        inst pair = fft_pair(clk = clk, rst = rst, en = en,
+                            x = x, dx = dx, k = k, y = y, dy = dy, w = w)
+        drive q = pair.q
+        drive operands = cat(x, cat(dx, cat(k, cat(y, cat(dy, w)))))
+    }
+}

@@ -68,6 +68,9 @@ pub(super) struct Delays {
     pub hold: BTreeMap<String, i32>,
     pub recovery: BTreeMap<String, i32>,
     pub removal: BTreeMap<String, i32>,
+    /// Complete minimum clock-to-clock interval of a hard feedback path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub feedback_period_ps: Option<u32>,
     /// [minimum high width, minimum low width].
     pub pulse: BTreeMap<String, [u32; 2]>,
 }
@@ -111,6 +114,11 @@ impl Bindings {
 }
 
 impl Mode {
+    pub fn accumulates(&self) -> bool {
+        self.kind.starts_with("clocked_product:")
+            && self.kind.split('+').any(|field| field == "feedback")
+    }
+
     pub fn physical<'a>(&'a self, pin: &'a str) -> &'a str {
         if pin == "PAD" {
             pin
@@ -131,8 +139,15 @@ fn propagation(at: &str, delay: Range) -> Result<(), String> {
 
 impl Delays {
     fn validate(&self, at: &str, mode: &Mode) -> Result<(), String> {
+        if let Some(required) = self.feedback_period_ps {
+            if !mode.accumulates() || required == 0 {
+                return Err(format!(
+                    "{at}: feedback_period_ps requires a feedback register and a positive period"
+                ));
+            }
+        }
         let port = |pin: &str, role: &str| {
-            let valid = if ram(&mode.kind) {
+            let valid = if ram(&mode.kind) || mode.kind.starts_with("clocked_product:") {
                 mode.ports.iter().any(|(terminal, physical)| {
                     physical == pin
                         && match role {

@@ -252,7 +252,18 @@ impl Arc {
                 .or_default()
                 .insert(to.into(), propagation()?)
                 .is_some(),
-            ("comb", Mode::Product(_), _, _) if !from.starts_with('Q') && to.starts_with('Q') => {
+            ("setup", Mode::Product(mode), _, "CLK")
+                if mode.clocked() && from != "CLK" && !from.starts_with('Q') =>
+            {
+                let ps = i32::try_from(self.delay_ps).map_err(|_| "setup delay_ps out of range")?;
+                table.setup.insert(from.into(), ps).is_some()
+            }
+            ("tcq", Mode::Product(mode), "CLK", _) if mode.clocked() && to.starts_with('Q') => {
+                table.tcq.insert(to.into(), propagation()?).is_some()
+            }
+            ("comb", Mode::Product(mode), _, _)
+                if !mode.clocked() && !from.starts_with('Q') && to.starts_with('Q') =>
+            {
                 table
                     .comb
                     .entry(from.into())

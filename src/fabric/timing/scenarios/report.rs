@@ -237,22 +237,61 @@ impl Context<'_> {
             let endpoint = &self.circuit.cells[cell].name;
             let pin = mode.physical(route.to_pin);
             let minimum = table.and_then(|t| t.pulse.get(pin));
-            for (high, kind, start, end) in [
-                (true, "pulse_high", path.rise, path.fall),
-                (false, "pulse_low", path.fall, path.rise),
-            ] {
+            let widths = [
+                (
+                    "pulse_high",
+                    true,
+                    false,
+                    path.rise,
+                    path.fall,
+                    minimum.map(|p| p[0]),
+                ),
+                (
+                    "pulse_low",
+                    false,
+                    true,
+                    path.fall,
+                    path.rise,
+                    minimum.map(|p| p[1]),
+                ),
+            ];
+            // The state-to-state path is internal to the accumulator and
+            // never appears on a data wire. Compare successive rising edges.
+            let feedback = mode.accumulates().then(|| {
+                (
+                    "feedback_period",
+                    true,
+                    true,
+                    path.rise,
+                    path.rise,
+                    table.and_then(|t| t.feedback_period_ps),
+                )
+            });
+            for (kind, launch_rising, capture_rising, start, end, limit) in
+                widths.into_iter().chain(feedback)
+            {
                 let mut missing = BTreeSet::new();
-                let duration = clock.and_then(|name| gap(self.ir, name, high, !high));
+                let duration =
+                    clock.and_then(|name| gap(self.ir, name, launch_rising, capture_rising));
                 if duration.is_none() {
                     missing.insert("unconstrained clock".into());
                 }
                 if start.is_none() || end.is_none() {
                     missing.insert(format!("missing clock edge on route {id}"));
                 }
-                if minimum.is_none() {
-                    missing.insert(format!("missing pulse requirement at {endpoint}.{pin}"));
+                if limit.is_none() {
+                    let what = if launch_rising == capture_rising {
+                        "feedback_period_ps"
+                    } else {
+                        "pulse requirement"
+                    };
+                    missing.insert(format!("missing {what} at {endpoint}.{pin}"));
                 }
-                let limit = minimum.map(|pair| pair[usize::from(!high)]);
+                let reference = if launch_rising == capture_rising {
+                    duration.clone()
+                } else {
+                    Some(integer(self.model.pulse_scale_ps))
+                };
                 let slack =
                     duration
                         .zip(start)
@@ -267,9 +306,9 @@ impl Context<'_> {
                     endpoint,
                     pin: route.to_pin,
                     kind,
-                    launch_rising: high,
-                    capture_rising: !high,
-                    reference: Some(integer(self.model.pulse_scale_ps)),
+                    launch_rising,
+                    capture_rising,
+                    reference,
                     slack,
                     missing,
                     details: json!({"clock_route":id,"rise_ps":path.rise,

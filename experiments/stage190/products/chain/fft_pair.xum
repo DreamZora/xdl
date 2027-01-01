@@ -1,0 +1,21 @@
+// Two real radix-2 butterfly components per enabled edge.
+// The paired sample has the sign for the current output frequency.
+// The coefficients use three fractional bits.
+module fft_pair[ACCUMULATE: bool = true](
+    in clk: clock, in rst: reset, in en: bit @calc,
+    in x: uint[5] @calc, in dx: uint[5] @calc, in k: uint[5] @calc,
+    in y: uint[5] @calc, in dy: uint[5] @calc, in w: uint[5] @calc,
+    out q: uint[10] @calc
+) {
+    domain calc = rising(clk) reset sync high(rst)
+    sync calc {
+        reg total: uint[10] = 0
+        let first = smul(x +% dx, k)
+        let second = smul(y +% dy, w)
+        let term = first +% second
+        if ACCUMULATE { let update = total +% term }
+        else { let update = term }
+        next total = en ? update : total
+        drive q = total
+    }
+}

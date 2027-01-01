@@ -190,6 +190,8 @@ impl Source {
             switches.push(record);
         }
 
+        products::validate_links(&sites, &graph)?;
+
         // An all-set bank activates every condition and exercises the largest
         // payload in each frame. Do not defer malformed ranges to a design.
         encode::encode(&vec![1; self.bits as usize], &self.recipe)

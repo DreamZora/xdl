@@ -69,7 +69,9 @@ fn ram(kind: &str) -> bool {
 }
 
 fn register(kind: &str) -> bool {
-    matches!(kind, "dff" | "registered_table") || kind.starts_with("adff_")
+    matches!(kind, "dff" | "registered_table")
+        || kind.starts_with("adff_")
+        || kind.starts_with("clocked_product:")
 }
 
 fn logic(kind: &str) -> bool {

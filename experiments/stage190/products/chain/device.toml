@@ -1,0 +1,162 @@
+# 2 x (5+5) x 5 including one 10-bit accumulator. Fixed test wiring.
+schema = 2
+part = "pair"
+package = "straight"
+revision = "accumulator-r1"
+requires = ["product","scenarios"]
+bits = 8
+ones = [5]
+
+wires = [
+  "clk","rst","en","x0","x1","x2","x3","x4","dx0","dx1",
+  "dx2","dx3","dx4","k0","k1","k2","k3","k4","y0","y1",
+  "y2","y3","y4","dy0","dy1","dy2","dy3","dy4","w0","w1",
+  "w2","w3","w4","q0","q1","q2","q3","q4","q5","q6",
+  "q7","q8","q9","bus0","bus1","bus2","bus3","bus4","bus5","bus6",
+  "bus7","bus8","bus9",
+]
+
+resources = [
+  "clk","rst","en","x0","x1","x2","x3","x4","dx0","dx1",
+  "dx2","dx3","dx4","k0","k1","k2","k3","k4","y0","y1",
+  "y2","y3","y4","dy0","dy1","dy2","dy3","dy4","w0","w1",
+  "w2","w3","w4","q0","q1","q2","q3","q4","q5","q6",
+  "q7","q8","q9","lower","upper",
+]
+
+sites = [
+  {name="clk", mode="reference", pad="clk", resources=["clk"], x=0, y=1, pins={p="clk"}},
+  {name="rst", mode="receive", pad="rst", resources=["rst"], x=0, y=2, pins={p="rst"}},
+  {name="en", mode="receive", pad="en", resources=["en"], x=0, y=3, pins={p="en"}},
+  {name="x0", mode="receive", pad="x0", resources=["x0"], x=0, y=4, pins={p="x0"}},
+  {name="x1", mode="receive", pad="x1", resources=["x1"], x=0, y=5, pins={p="x1"}},
+  {name="x2", mode="receive", pad="x2", resources=["x2"], x=0, y=6, pins={p="x2"}},
+  {name="x3", mode="receive", pad="x3", resources=["x3"], x=0, y=7, pins={p="x3"}},
+  {name="x4", mode="receive", pad="x4", resources=["x4"], x=0, y=8, pins={p="x4"}},
+  {name="dx0", mode="receive", pad="dx0", resources=["dx0"], x=0, y=9, pins={p="dx0"}},
+  {name="dx1", mode="receive", pad="dx1", resources=["dx1"], x=0, y=10, pins={p="dx1"}},
+  {name="dx2", mode="receive", pad="dx2", resources=["dx2"], x=0, y=11, pins={p="dx2"}},
+  {name="dx3", mode="receive", pad="dx3", resources=["dx3"], x=0, y=12, pins={p="dx3"}},
+  {name="dx4", mode="receive", pad="dx4", resources=["dx4"], x=0, y=13, pins={p="dx4"}},
+  {name="k0", mode="receive", pad="k0", resources=["k0"], x=0, y=14, pins={p="k0"}},
+  {name="k1", mode="receive", pad="k1", resources=["k1"], x=0, y=15, pins={p="k1"}},
+  {name="k2", mode="receive", pad="k2", resources=["k2"], x=0, y=16, pins={p="k2"}},
+  {name="k3", mode="receive", pad="k3", resources=["k3"], x=0, y=17, pins={p="k3"}},
+  {name="k4", mode="receive", pad="k4", resources=["k4"], x=0, y=18, pins={p="k4"}},
+  {name="y0", mode="receive", pad="y0", resources=["y0"], x=0, y=19, pins={p="y0"}},
+  {name="y1", mode="receive", pad="y1", resources=["y1"], x=0, y=20, pins={p="y1"}},
+  {name="y2", mode="receive", pad="y2", resources=["y2"], x=0, y=21, pins={p="y2"}},
+  {name="y3", mode="receive", pad="y3", resources=["y3"], x=0, y=22, pins={p="y3"}},
+  {name="y4", mode="receive", pad="y4", resources=["y4"], x=0, y=23, pins={p="y4"}},
+  {name="dy0", mode="receive", pad="dy0", resources=["dy0"], x=0, y=24, pins={p="dy0"}},
+  {name="dy1", mode="receive", pad="dy1", resources=["dy1"], x=0, y=25, pins={p="dy1"}},
+  {name="dy2", mode="receive", pad="dy2", resources=["dy2"], x=0, y=26, pins={p="dy2"}},
+  {name="dy3", mode="receive", pad="dy3", resources=["dy3"], x=0, y=27, pins={p="dy3"}},
+  {name="dy4", mode="receive", pad="dy4", resources=["dy4"], x=0, y=28, pins={p="dy4"}},
+  {name="w0", mode="receive", pad="w0", resources=["w0"], x=0, y=29, pins={p="w0"}},
+  {name="w1", mode="receive", pad="w1", resources=["w1"], x=0, y=30, pins={p="w1"}},
+  {name="w2", mode="receive", pad="w2", resources=["w2"], x=0, y=31, pins={p="w2"}},
+  {name="w3", mode="receive", pad="w3", resources=["w3"], x=0, y=32, pins={p="w3"}},
+  {name="w4", mode="receive", pad="w4", resources=["w4"], x=0, y=33, pins={p="w4"}},
+  {name="q0", mode="transmit", pad="q0", resources=["q0"], x=0, y=34, pins={p="q0"}},
+  {name="q1", mode="transmit", pad="q1", resources=["q1"], x=0, y=35, pins={p="q1"}},
+  {name="q2", mode="transmit", pad="q2", resources=["q2"], x=0, y=36, pins={p="q2"}},
+  {name="q3", mode="transmit", pad="q3", resources=["q3"], x=0, y=37, pins={p="q3"}},
+  {name="q4", mode="transmit", pad="q4", resources=["q4"], x=0, y=38, pins={p="q4"}},
+  {name="q5", mode="transmit", pad="q5", resources=["q5"], x=0, y=39, pins={p="q5"}},
+  {name="q6", mode="transmit", pad="q6", resources=["q6"], x=0, y=40, pins={p="q6"}},
+  {name="q7", mode="transmit", pad="q7", resources=["q7"], x=0, y=41, pins={p="q7"}},
+  {name="q8", mode="transmit", pad="q8", resources=["q8"], x=0, y=42, pins={p="q8"}},
+  {name="q9", mode="transmit", pad="q9", resources=["q9"], x=0, y=43, pins={p="q9"}},
+  {name="front", mode="front", resources=["lower"], x=1, y=0, pins={a0="x0",a1="x1",a2="x2",a3="x3",a4="x4",d0="dx0",d1="dx1",d2="dx2",d3="dx3",d4="dx4",b0="k0",b1="k1",b2="k2",b3="k3",b4="k4",p0="bus0",p1="bus1",p2="bus2",p3="bus3",p4="bus4",p5="bus5",p6="bus6",p7="bus7",p8="bus8",p9="bus9"}, writes=[{bit=0,value=true}, {bit=1,value=true}, {bit=2,value=true}, {bit=3,value=true}]},
+  {name="acc", mode="acc", resources=["upper"], x=1, y=1, pins={a0="y0",a1="y1",a2="y2",a3="y3",a4="y4",d0="dy0",d1="dy1",d2="dy2",d3="dy3",d4="dy4",b0="w0",b1="w1",b2="w2",b3="w3",b4="w4",p0="q0",p1="q1",p2="q2",p3="q3",p4="q4",p5="q5",p6="q6",p7="q7",p8="q8",p9="q9",c0="bus0",c1="bus1",c2="bus2",c3="bus3",c4="bus4",c5="bus5",c6="bus6",c7="bus7",c8="bus8",c9="bus9",trigger="clk",ce="en",clr="rst"}, writes=[{bit=0,value=true}, {bit=1,value=true}, {bit=2,value=true}, {bit=3,value=true}, {bit=4,value=true}, {bit=5,value=true}, {bit=6,value=true}]},
+  {name="store", mode="store", resources=["upper"], x=1, y=1, pins={a0="y0",a1="y1",a2="y2",a3="y3",a4="y4",d0="dy0",d1="dy1",d2="dy2",d3="dy3",d4="dy4",b0="w0",b1="w1",b2="w2",b3="w3",b4="w4",p0="q0",p1="q1",p2="q2",p3="q3",p4="q4",p5="q5",p6="q6",p7="q7",p8="q8",p9="q9",c0="bus0",c1="bus1",c2="bus2",c3="bus3",c4="bus4",c5="bus5",c6="bus6",c7="bus7",c8="bus8",c9="bus9",trigger="clk",ce="en",clr="rst"}, writes=[{bit=0,value=true}, {bit=1,value=true}, {bit=2,value=true}, {bit=3,value=true}, {bit=4,value=true}, {bit=5,value=false}, {bit=6,value=true}]},
+]
+
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+frames = [{source = [0, 1]}]
+
+[modes.reference]
+role = "clock"
+output = "p"
+
+[modes.receive]
+role = "input"
+output = "p"
+
+[modes.transmit]
+role = "output"
+input = "p"
+
+[modes.front]
+role = "product"
+a = ["a0","a1","a2","a3","a4"]
+b = ["b0","b1","b2","b3","b4"]
+pre_add = ["d0","d1","d2","d3","d4"]
+output = ["p0","p1","p2","p3","p4","p5","p6","p7","p8","p9"]
+signed_a = true
+signed_b = true
+cascade = "direct_out"
+
+[modes.acc]
+role = "product"
+a = ["a0","a1","a2","a3","a4"]
+b = ["b0","b1","b2","b3","b4"]
+pre_add = ["d0","d1","d2","d3","d4"]
+output = ["p0","p1","p2","p3","p4","p5","p6","p7","p8","p9"]
+signed_a = true
+signed_b = true
+cascade = "direct_in"
+addend = ["c0","c1","c2","c3","c4","c5","c6","c7","c8","c9"]
+register = {clock="trigger", edge="rising", enable="ce", clear="clr", priority="clear", feedback=true}
+
+[modes.store]
+role = "product"
+a = ["a0","a1","a2","a3","a4"]
+b = ["b0","b1","b2","b3","b4"]
+pre_add = ["d0","d1","d2","d3","d4"]
+output = ["p0","p1","p2","p3","p4","p5","p6","p7","p8","p9"]
+signed_a = true
+signed_b = true
+cascade = "direct_in"
+addend = ["c0","c1","c2","c3","c4","c5","c6","c7","c8","c9"]
+register = {clock="trigger", edge="rising", enable="ce", clear="clr", priority="clear", feedback=false}
+
+[scenarios]
+source = "synthetic, integer ps"
+hold_scale_ps = 10
+pulse_scale_ps = 20
+
+[scenarios.corners.demo.cells]
+reference.comb.PAD.p = [10,20]
+receive.comb.PAD.p = [30,40]
+transmit.comb.p.PAD = [30,40]
+
+front.comb.a0 = {p0=[40,50], p1=[40,50], p2=[40,50], p3=[40,50], p4=[40,50], p5=[40,50], p6=[40,50], p7=[40,50], p8=[40,50], p9=[40,50]}
+front.comb.a1 = {p0=[40,50], p1=[40,50], p2=[40,50], p3=[40,50], p4=[40,50], p5=[40,50], p6=[40,50], p7=[40,50], p8=[40,50], p9=[40,50]}
+front.comb.a2 = {p0=[40,50], p1=[40,50], p2=[40,50], p3=[40,50], p4=[40,50], p5=[40,50], p6=[40,50], p7=[40,50], p8=[40,50], p9=[40,50]}
+front.comb.a3 = {p0=[40,50], p1=[40,50], p2=[40,50], p3=[40,50], p4=[40,50], p5=[40,50], p6=[40,50], p7=[40,50], p8=[40,50], p9=[40,50]}
+front.comb.a4 = {p0=[40,50], p1=[40,50], p2=[40,50], p3=[40,50], p4=[40,50], p5=[40,50], p6=[40,50], p7=[40,50], p8=[40,50], p9=[40,50]}
+front.comb.b0 = {p0=[40,50], p1=[40,50], p2=[40,50], p3=[40,50], p4=[40,50], p5=[40,50], p6=[40,50], p7=[40,50], p8=[40,50], p9=[40,50]}
+front.comb.b1 = {p0=[40,50], p1=[40,50], p2=[40,50], p3=[40,50], p4=[40,50], p5=[40,50], p6=[40,50], p7=[40,50], p8=[40,50], p9=[40,50]}
+front.comb.b2 = {p0=[40,50], p1=[40,50], p2=[40,50], p3=[40,50], p4=[40,50], p5=[40,50], p6=[40,50], p7=[40,50], p8=[40,50], p9=[40,50]}
+front.comb.b3 = {p0=[40,50], p1=[40,50], p2=[40,50], p3=[40,50], p4=[40,50], p5=[40,50], p6=[40,50], p7=[40,50], p8=[40,50], p9=[40,50]}
+front.comb.b4 = {p0=[40,50], p1=[40,50], p2=[40,50], p3=[40,50], p4=[40,50], p5=[40,50], p6=[40,50], p7=[40,50], p8=[40,50], p9=[40,50]}
+front.comb.d0 = {p0=[40,50], p1=[40,50], p2=[40,50], p3=[40,50], p4=[40,50], p5=[40,50], p6=[40,50], p7=[40,50], p8=[40,50], p9=[40,50]}
+front.comb.d1 = {p0=[40,50], p1=[40,50], p2=[40,50], p3=[40,50], p4=[40,50], p5=[40,50], p6=[40,50], p7=[40,50], p8=[40,50], p9=[40,50]}
+front.comb.d2 = {p0=[40,50], p1=[40,50], p2=[40,50], p3=[40,50], p4=[40,50], p5=[40,50], p6=[40,50], p7=[40,50], p8=[40,50], p9=[40,50]}
+front.comb.d3 = {p0=[40,50], p1=[40,50], p2=[40,50], p3=[40,50], p4=[40,50], p5=[40,50], p6=[40,50], p7=[40,50], p8=[40,50], p9=[40,50]}
+front.comb.d4 = {p0=[40,50], p1=[40,50], p2=[40,50], p3=[40,50], p4=[40,50], p5=[40,50], p6=[40,50], p7=[40,50], p8=[40,50], p9=[40,50]}
+
+acc.pulse.trigger = [20,20]
+acc.setup = {a0=20, a1=20, a2=20, a3=20, a4=20, b0=20, b1=20, b2=20, b3=20, b4=20, d0=20, d1=20, d2=20, d3=20, d4=20, c0=20, c1=20, c2=20, c3=20, c4=20, c5=20, c6=20, c7=20, c8=20, c9=20, ce=20, clr=20}
+acc.hold = {a0=5, a1=5, a2=5, a3=5, a4=5, b0=5, b1=5, b2=5, b3=5, b4=5, d0=5, d1=5, d2=5, d3=5, d4=5, c0=5, c1=5, c2=5, c3=5, c4=5, c5=5, c6=5, c7=5, c8=5, c9=5, ce=5, clr=5}
+acc.tcq = {p0=[30,40], p1=[30,40], p2=[30,40], p3=[30,40], p4=[30,40], p5=[30,40], p6=[30,40], p7=[30,40], p8=[30,40], p9=[30,40]}
+acc.feedback_period_ps = 7000
+
+store.pulse.trigger = [20,20]
+store.setup = {a0=20, a1=20, a2=20, a3=20, a4=20, b0=20, b1=20, b2=20, b3=20, b4=20, d0=20, d1=20, d2=20, d3=20, d4=20, c0=20, c1=20, c2=20, c3=20, c4=20, c5=20, c6=20, c7=20, c8=20, c9=20, ce=20, clr=20}
+store.hold = {a0=5, a1=5, a2=5, a3=5, a4=5, b0=5, b1=5, b2=5, b3=5, b4=5, d0=5, d1=5, d2=5, d3=5, d4=5, c0=5, c1=5, c2=5, c3=5, c4=5, c5=5, c6=5, c7=5, c8=5, c9=5, ce=5, clr=5}
+store.tcq = {p0=[30,40], p1=[30,40], p2=[30,40], p3=[30,40], p4=[30,40], p5=[30,40], p6=[30,40], p7=[30,40], p8=[30,40], p9=[30,40]}

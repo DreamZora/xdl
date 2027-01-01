@@ -1,9 +1,15 @@
 //! Match checked word operations before bit-level decomposition. A cover
 //! replaces a cone, not its users: a tapped product or pre-sum stays live.
-use super::{bus, Cell, Circuit, Network, Word};
-use crate::fabric::description::products::Shape;
-use crate::ir::{Bin, Design, Id, Op, Role};
+use super::{bus, Cell, Circuit, Clock, Net, Network, Word};
+use crate::fabric::description::products::{Cascade, Shape};
+use crate::ir::{Bin, Design, Edge, Id, Op, ResetMode, Role, Signal};
 use std::collections::{BTreeMap, HashMap};
+
+#[derive(PartialEq)]
+enum Addend {
+    Word(Id),
+    Direct(Box<Binding>),
+}
 
 #[derive(PartialEq)]
 pub(super) struct Binding {
@@ -11,36 +17,108 @@ pub(super) struct Binding {
     a: Id,
     b: Id,
     pre_add: Option<Id>,
-    addend: Option<Id>,
+    addend: Option<Addend>,
 }
 
 impl Binding {
-    pub fn emit(&self, id: Id, values: &[Word], logic: &mut Network) -> Word {
-        let result = logic.word(values[self.a].len() + values[self.b].len());
+    fn reserve(&self, available: &mut HashMap<&str, usize>, needed: &mut [bool]) {
+        *available.get_mut(self.kind.as_str()).unwrap() -= 1;
+        needed[self.a] = true;
+        needed[self.b] = true;
+        if let Some(d) = self.pre_add {
+            needed[d] = true;
+        }
+        match &self.addend {
+            Some(Addend::Word(c)) => needed[*c] = true,
+            Some(Addend::Direct(source)) => source.reserve(available, needed),
+            None => (),
+        }
+    }
+
+    fn cell(&self, name: String, values: &[Word], result: &[Net], logic: &mut Network) -> Cell {
         let mut inputs: BTreeMap<_, _> = bus("A", &values[self.a])
             .chain(bus("B", &values[self.b]))
             .collect();
         if let Some(d) = self.pre_add {
             inputs.extend(bus("D", &values[d]));
         }
-        if let Some(c) = self.addend {
-            inputs.extend(bus("C", &values[c]));
+        match &self.addend {
+            Some(Addend::Word(c)) => inputs.extend(bus("C", &values[*c])),
+            Some(Addend::Direct(source)) => {
+                let links = source.combinational(format!("{name}$link"), values, logic);
+                inputs.extend(bus("C", &links));
+            }
+            None => (),
         }
-        logic.cells.push(Cell {
-            name: format!("$product{id}"),
+        Cell {
+            name,
             kind: self.kind.clone(),
             inputs,
-            outputs: bus("Q", &result).collect(),
+            outputs: bus("Q", result).collect(),
             params: vec![],
-        });
+        }
+    }
+
+    fn combinational(&self, name: String, values: &[Word], logic: &mut Network) -> Word {
+        let result = logic.word(values[self.a].len() + values[self.b].len());
+        let cell = self.cell(name, values, &result, logic);
+        logic.cells.push(cell);
         result
+    }
+
+    pub fn emit(&self, id: Id, values: &[Word], logic: &mut Network) -> Word {
+        self.combinational(format!("$product{id}"), values, logic)
     }
 }
 
-#[derive(Default)]
+#[derive(PartialEq)]
+pub(super) struct State {
+    binding: Binding,
+    enable: Id,
+}
+
+impl State {
+    pub fn emit(&self, name: &str, clock: Clock, q: &[Net], values: &[Word], logic: &mut Network) {
+        // Q is the original state word, allocated before evaluating any
+        // fan-in. The hard register replaces the existing edge, not its D.
+        let mut cell = self.binding.cell(name.into(), values, q, logic);
+        cell.inputs.insert("CLK".into(), clock.pin);
+        cell.inputs.insert("EN".into(), values[self.enable][0]);
+        cell.inputs.insert(
+            "CLEAR".into(),
+            clock.reset.expect("matched synchronous clear"),
+        );
+        logic.cells.push(cell);
+    }
+}
+
+#[derive(Default, PartialEq)]
 pub(super) struct Plan {
     pub bindings: BTreeMap<Id, Binding>,
+    pub states: BTreeMap<String, State>,
     pub needed: Vec<bool>,
+}
+
+impl Plan {
+    fn empty(&self) -> bool {
+        self.bindings.is_empty() && self.states.is_empty()
+    }
+
+    fn lanes(&self) -> impl Iterator<Item = &Binding> {
+        self.bindings
+            .values()
+            .chain(self.states.values().map(|s| &s.binding))
+    }
+}
+
+#[derive(Clone, Copy)]
+struct Policy {
+    pre: bool,
+    post: bool,
+    only: Option<Bin>,
+    register: bool,
+    cascade: bool,
+    reverse: bool,
 }
 
 struct Matcher<'a> {
@@ -57,12 +135,6 @@ impl<'a> Matcher<'a> {
         for s in &design.signals {
             match &s.role {
                 Role::Output { drive } => roots[*drive] = true,
-                Role::Reg { next, reset } => {
-                    roots[*next] = true;
-                    if let Some(id) = reset {
-                        roots[*id] = true;
-                    }
-                }
                 Role::SyncLevel { source, .. } => {
                     if let Some(&bind) = lets.get(source.as_str()) {
                         roots[bind] = true;
@@ -121,22 +193,23 @@ impl<'a> Matcher<'a> {
         &self,
         id: Id,
         addend: Option<Id>,
-        pre: bool,
-        only: Option<Bin>,
+        feedback: Option<bool>,
+        cascade: Option<Cascade>,
+        policy: Policy,
         available: &HashMap<&str, usize>,
     ) -> Option<Binding> {
         let nodes = &self.design.nodes;
         let Op::Binary(op @ (Bin::UMul | Bin::SMul), x, y) = nodes[self.origin[id]].op else {
             return None;
         };
-        if only.is_some_and(|wanted| wanted != op) {
+        if policy.only.is_some_and(|wanted| wanted != op) {
             return None;
         }
         let signed = op == Bin::SMul;
         for fold in [true, false] {
             for (left, b) in [(x, y), (y, x)] {
                 let (a, pre_add) = if fold {
-                    let Some((a, d)) = self.sum(left).filter(|_| pre) else {
+                    let Some((a, d)) = self.sum(left).filter(|_| policy.pre) else {
                         continue;
                     };
                     (a, Some(d))
@@ -163,6 +236,8 @@ impl<'a> Matcher<'a> {
                         signed_b,
                         pre_add: pre_add.is_some(),
                         addend: addend.is_some(),
+                        feedback,
+                        cascade,
                     }
                     .kind();
                     if available.get(kind.as_str()).is_some_and(|&n| n > 0) {
@@ -171,7 +246,7 @@ impl<'a> Matcher<'a> {
                             a,
                             b,
                             pre_add,
-                            addend,
+                            addend: addend.map(Addend::Word),
                         });
                     }
                 }
@@ -180,33 +255,124 @@ impl<'a> Matcher<'a> {
         None
     }
 
-    fn plan(&self, modes: &HashMap<&str, usize>, pre: bool, post: bool, only: Option<Bin>) -> Plan {
+    fn arithmetic(
+        &self,
+        id: Id,
+        feedback: Option<bool>,
+        policy: Policy,
+        available: &HashMap<&str, usize>,
+    ) -> Option<Binding> {
+        if let Some((x, y)) = self.sum(id).filter(|_| policy.post) {
+            if policy.cascade {
+                let mut pairs = [(x, y), (y, x)];
+                if policy.reverse {
+                    pairs.reverse();
+                }
+                for (first, second) in pairs {
+                    // Reserve both distinct sites atomically, only after
+                    // both sides of this exact-width sum matched.
+                    let Some(source) = self.product(
+                        first,
+                        None,
+                        None,
+                        Some(Cascade::DirectOut),
+                        policy,
+                        available,
+                    ) else {
+                        continue;
+                    };
+                    if let Some(mut sink) = self.product(
+                        second,
+                        Some(first),
+                        feedback,
+                        Some(Cascade::DirectIn),
+                        policy,
+                        available,
+                    ) {
+                        sink.addend = Some(Addend::Direct(Box::new(source)));
+                        return Some(sink);
+                    }
+                }
+            }
+            return self
+                .product(x, Some(y), feedback, None, policy, available)
+                .or_else(|| self.product(y, Some(x), feedback, None, policy, available));
+        }
+        self.product(id, None, feedback, None, policy, available)
+    }
+
+    fn state(
+        &self,
+        signal: &Signal,
+        policy: Policy,
+        available: &HashMap<&str, usize>,
+    ) -> Option<State> {
+        let Role::Reg {
+            next,
+            reset: Some(reset),
+        } = signal.role
+        else {
+            return None;
+        };
+        let domain = &self.design.domains[signal.domain.as_deref()?];
+        let operation = |id: Id| &self.design.nodes[self.origin[id]].op;
+        if domain.edge != Edge::Rising
+            || domain.mode != ResetMode::Sync
+            || domain.reset.is_none()
+            || !matches!(operation(reset), Op::Const(n) if n.bits() == 0)
+        {
+            return None;
+        }
+        let &Op::Mux(enable, update, hold) = operation(next) else {
+            return None;
+        };
+        let previous = |id| matches!(operation(id), Op::Ref(name) if name == &signal.name);
+        if !previous(hold) {
+            return None;
+        }
+        let (term, feedback) = match self.sum(update) {
+            Some((a, b)) if previous(a) => (b, true),
+            Some((a, b)) if previous(b) => (a, true),
+            _ => (update, false),
+        };
+        let binding = self.arithmetic(term, Some(feedback), policy, available)?;
+        Some(State { binding, enable })
+    }
+
+    fn plan(&self, modes: &HashMap<&str, usize>, policy: Policy) -> Plan {
         let mut available = modes.clone();
         let mut needed = self.roots.clone();
         let mut bindings = BTreeMap::new();
+        let mut states = BTreeMap::new();
+        for signal in &self.design.signals {
+            let Role::Reg { next, reset } = signal.role else {
+                continue;
+            };
+            if policy.register {
+                if let Some(state) = self.state(signal, policy, &available) {
+                    state.binding.reserve(&mut available, &mut needed);
+                    needed[state.enable] = true;
+                    states.insert(signal.name.clone(), state);
+                    continue;
+                }
+            }
+            needed[next] = true;
+            if let Some(id) = reset {
+                needed[id] = true;
+            }
+        }
         for (id, node) in self.design.nodes.iter().enumerate().rev() {
             if !needed[id] {
                 continue;
             }
-            let selected = match &node.op {
-                Op::Binary(Bin::AddWrap, x, y) if post => self
-                    .product(*x, Some(*y), pre, only, &available)
-                    .or_else(|| self.product(*y, Some(*x), pre, only, &available)),
-                Op::Binary(Bin::UMul | Bin::SMul, _, _) => {
-                    self.product(id, None, pre, only, &available)
+            let selected = match node.op {
+                Op::Binary(Bin::AddWrap | Bin::UMul | Bin::SMul, _, _) => {
+                    self.arithmetic(id, None, policy, &available)
                 }
                 _ => None,
             };
             if let Some(binding) = selected {
-                *available.get_mut(binding.kind.as_str()).unwrap() -= 1;
-                needed[binding.a] = true;
-                needed[binding.b] = true;
-                if let Some(d) = binding.pre_add {
-                    needed[d] = true;
-                }
-                if let Some(c) = binding.addend {
-                    needed[c] = true;
-                }
+                binding.reserve(&mut available, &mut needed);
                 bindings.insert(id, binding);
             } else {
                 for input in node.op.operands() {
@@ -219,7 +385,11 @@ impl<'a> Matcher<'a> {
                 }
             }
         }
-        Plan { bindings, needed }
+        Plan {
+            bindings,
+            states,
+            needed,
+        }
     }
 }
 
@@ -230,20 +400,73 @@ pub(super) fn covers(
     mut lower: impl FnMut(&Plan) -> Result<Vec<(String, Circuit)>, String>,
 ) -> Result<Vec<(String, Circuit)>, String> {
     let matcher = Matcher::new(design, lets);
-    let hard = matcher.plan(modes, true, true, None);
-    if hard.bindings.is_empty() {
+    let full = Policy {
+        pre: true,
+        post: true,
+        only: None,
+        register: modes.keys().any(|k| k.starts_with("clocked_product:")),
+        cascade: modes.keys().any(|k| k.ends_with("+direct_in")),
+        reverse: false,
+    };
+    let hard = matcher.plan(modes, full);
+    if hard.empty() {
         return lower(&Plan::default());
     }
+    let fused = hard
+        .lanes()
+        .any(|b| b.pre_add.is_some() || b.addend.is_some());
+    let direct = hard
+        .lanes()
+        .any(|b| matches!(b.addend, Some(Addend::Direct(_))));
+    let clocked = !hard.states.is_empty();
     let mut plans = vec![("product", hard)];
-    let logic = modes.keys().any(|k| *k == "lut" || k.starts_with("truth:"));
+    let mut push = |label: &'static str, policy: Policy| {
+        let plan = matcher.plan(modes, policy);
+        if !plan.empty() && !plans.iter().any(|(_, p)| *p == plan) {
+            plans.push((label, plan));
+        }
+    };
+    if direct {
+        push(
+            "reverse",
+            Policy {
+                reverse: true,
+                ..full
+            },
+        );
+        push(
+            "parallel",
+            Policy {
+                cascade: false,
+                ..full
+            },
+        );
+    }
+    if clocked {
+        push(
+            "external",
+            Policy {
+                register: false,
+                ..full
+            },
+        );
+        if direct {
+            push(
+                "external-parallel",
+                Policy {
+                    register: false,
+                    cascade: false,
+                    ..full
+                },
+            );
+        }
+    }
+    let logic = modes
+        .keys()
+        .any(|k| *k == "lut" || k.starts_with("truth:") || k.starts_with("table_tree:"));
     if logic {
         // Each policy changes which cones are replaced, not the semantics
         // or routing constraints. Keep alternatives for contested modes.
-        let fused = plans[0]
-            .1
-            .bindings
-            .values()
-            .any(|b| b.pre_add.is_some() || b.addend.is_some());
         let mixed = [Bin::SMul, Bin::UMul].into_iter().all(|op| {
             design
                 .nodes
@@ -262,11 +485,15 @@ pub(super) fn covers(
             if only.is_some() && !mixed || only.is_none() && !fused {
                 continue;
             }
-            let plan = matcher.plan(modes, pre, post, only);
-            if !plan.bindings.is_empty() && !plans.iter().any(|(_, p)| p.bindings == plan.bindings)
-            {
-                plans.push((label, plan));
-            }
+            push(
+                label,
+                Policy {
+                    pre,
+                    post,
+                    only,
+                    ..full
+                },
+            );
         }
         plans.push(("logic", Plan::default()));
     }

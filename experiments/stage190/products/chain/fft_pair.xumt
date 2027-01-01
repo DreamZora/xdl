@@ -1,0 +1,12 @@
+timing for fft_pair {
+    clock clk = 100MHz
+    reset rst relative rising(clk) min 50ps max 100ps
+    input en relative rising(clk) min 50ps max 100ps
+    input x relative rising(clk) min 50ps max 100ps
+    input dx relative rising(clk) min 50ps max 100ps
+    input y relative rising(clk) min 50ps max 100ps
+    input dy relative rising(clk) min 50ps max 100ps
+    input k relative rising(clk) min 50ps max 100ps
+    input w relative rising(clk) min 50ps max 100ps
+    output q relative falling(clk) min -25ps max 100ps
+}

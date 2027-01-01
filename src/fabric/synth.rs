@@ -130,7 +130,9 @@ pub fn alternatives(design: &Design, device: &Device) -> Result<Vec<(String, Cir
         })
         .collect();
     if device.schema == 2
-        && modes.keys().any(|k| k.starts_with("product:"))
+        && modes
+            .keys()
+            .any(|k| k.starts_with("product:") || k.starts_with("clocked_product:"))
         && design
             .nodes
             .iter()
@@ -352,6 +354,10 @@ fn lower_plan(
             }
             Role::Reg { next, reset } => {
                 let clock = clocks[s.domain.as_deref().expect("checked register domain")];
+                if let Some(state) = plan.states.get(&s.name) {
+                    state.emit(&s.name, clock, &wires[s.name.as_str()], &values, &mut logic);
+                    continue;
+                }
                 for (i, &q) in wires[s.name.as_str()].iter().enumerate() {
                     let init = reset.map_or(LOW, |id| values[id][i]);
                     clock.sample(&mut logic, label(s, i), values[*next][i], q, init);
