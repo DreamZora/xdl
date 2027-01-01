@@ -6,6 +6,7 @@ import re
 import shutil
 import subprocess
 import sys
+import traceback
 from tempfile import TemporaryDirectory
 
 from experiments.evidence_output import new_report, save_report
@@ -120,7 +121,9 @@ def fixture(name, path):
         port, pad = re.fullmatch(r'Pin_(?:in|out) "([^"]+)" Loc = "([^"]+)";', line).groups()
         pins[port] = pad
     require(len(pins) == (55 if name == "masked_bank" else 7), pins)
-    save(path / "pins.json", dict(part=PART, package=PACKAGE, pins=pins))
+    source = HERE / f"{name}.pins.json"
+    require(signature(source) == pins, "native and CCF assignments differ")
+    shutil.copyfile(source, path / "pins.json")
 
 
 def audit(data, image, pins, seed, result):
@@ -170,7 +173,10 @@ def run_case(xumi, data, root, name):
                     image_sha256=report["image_sha256"], revision=report["revision"], graph=summary,
                     readback=result, implementation=report["implementation"], timing=report["timing"])
 
-    cases = {str(seed): replay(str(seed), seed) for seed in (1, 7, 41)}
+    cases = {}
+    for seed in (1, 7, 41):
+        cases[str(seed)] = replay(str(seed), seed)
+        save(folder / f"route-{seed}.json", cases[str(seed)])
     original = (folder / "1/image.bit").read_bytes()
 
     def first_difference(tag, reason):
@@ -240,8 +246,15 @@ def main():
     xumi, data_root, out = map(Path, sys.argv[1:])
     data = data_root / (PART + "-" + PACKAGE)
     out.mkdir()
+    failures = {}
     for name in ("pulse_count", "masked_bank"):
-        run_case(xumi, data, out, name)
+        try:
+            run_case(xumi, data, out, name)
+        except Exception as error:
+            failures[name] = str(error)
+            traceback.print_exc()
+    save(out / "result.json", dict(failures=failures, board="not_run", implementation="native"))
+    require(not failures, failures)
 
 
 if __name__ == "__main__":

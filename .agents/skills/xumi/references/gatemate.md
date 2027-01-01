@@ -1,4 +1,22 @@
-# CCGM1A1：外部交叉核验
+# GateMate CCGM1A1：原生实现与独立核验
+
+从 Xumi 仓库根开始，`DATA_ROOT` 指向已准备好的器件数据根，`x` 是独立可执行文件。运行下面两条命令时不用安装其他工具。
+
+```sh
+case_dir=experiments/stage181
+device="$DATA_ROOT/ccgm1a1-fbga324"
+out=$(mktemp -d)
+"$x" implement "$case_dir/pulse_count.toml" --device-data "$device" \
+    --pins "$case_dir/native/pulse_count.pins.json" --seed 1 --out "$out/counter"
+"$x" implement "$case_dir/masked_bank.toml" --device-data "$device" \
+    --pins "$case_dir/native/masked_bank.pins.json" --seed 1 --out "$out/ram"
+```
+
+- 设备目录只提供 `device.json`、`switches.bin`；引脚表用 `"part":"ccgm1a1","package":"fbga324"` 和 `pins` 对象。时钟可用 `"clk":"IO_SB_A8"`，每个总线位单独绑定，如 `"q[0]":"IO_EB_B1"`。
+- 核对 `report.json` 的 `implementation=native`、器件、种子、引脚和资源。原生 `image.bit` 由程序直接生成，`circuit.json` 和 `layout.json` 用于复核实际网表与布线。不要用这些解释镜像的行为，也不要把生成成功当作时序达标。
+- 在独立参考环境执行 `bash experiments/stage181/native/check.sh "$x" "$DATA_ROOT" "$out/native"`，检查计数器 24 拍和掩码存储 4,125 拍。切换引脚、改变步长或初始化后，须由旧判据检出、恢复后复验。实板行为未测。
+
+## 另跑外部参考链
 
 独立核对 Xumi 工程在 GateMate 上的行为时使用这个包。它调用已审阅的第三方综合、布线、打包和仿真程序。**它不读取或证明原生生产的镜像。** 原生结果须另取实际输出字节核对。
 
