@@ -60,6 +60,8 @@
 
 本轮后续的整机矩阵因实验读取器不识别具名开关键而失败。[时钟子图复跑](../experiments/stage194/targets/README.md#单独编制-cyclone-v-时钟子图)单独成立，未覆盖完整料号迁移、RBF 独立读回或时序签核。[ALM 表计算的上游实现](https://github.com/YosysHQ/nextpnr/blob/77c7f3e418a1ebae2cb3f4b45a6f496a13a747b8/himbaechel/uarch/mistral/lab.cc#L918-L939)仍标注输入及输出反相疑问；需要独立的逐脚、逐路真值对照，不能把 LAB 掩码的位置表直接当作逻辑函数。
 
+[后续实际配置](stage-194-cv.md)将原表中的六个片内来源接到两个水平输出。直接声明与编制包各交付 36 种组合并撤回，读取四字节就能恢复每条线和极性。逐一翻转 32 个选择位均被检出。上游 V11 还需要 PRAM 选源信息，不能把两个 RCLK 输入当作两个独立封装脚。
+
 ## Titanium Ti60F225C4
 
 [Efinix 型号表](https://www.efinixinc.com/shop/ti60.php)和[套件手册 v2.0](https://www.efinixinc.com/docs/ti60f225-devkit-ug-v2.0.pdf#page=17)支持选择 FBGA225、商规速度级 4。锁定的 [LiteX-Boards 平台](https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/efinix_ti60_f225_dev_kit.py)却声明 C3。其 B7/A7 是检查[差分时钟漏接](https://github.com/litex-hub/litex-boards/pull/932)的板级样本，不能替换目标料号、给 C4 提供时序或导入为器件默认接线。

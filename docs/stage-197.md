@@ -2,9 +2,14 @@
 
 [厂家比较合同](studies/fabric-benchmark.md) · [GateMate 预登记与复跑](../experiments/stage197/README.md) · [第 186、197 阶段判据](roadmap.md#从算法改进到厂家对照)
 
-**GateMate 的 28 次外部参考全部交付并通过回放，最耗时的是布局布线及同域时序分析。** 按每轮该段墙钟除以源码到镜像的实际等待，再取各窗中位数，计数器两窗均为 94.8%，掩码 RAM 两窗均为 85.7%。这是第 186 阶段的开源参考成本；第 197 阶段尚无同质量厂商胜负结论。
+**两组厂家对照已有实测，均未达到同等质量下的判胜条件。** [安路 TD](stage-197-td.md)已取得 EG4 实际镜像；[GateMate 推荐套件](stage-197-quality.md)与 Xumi 的计数器及掩码 RAM 已从输出字节独立恢复行为。两者不与下方 28 次开发工具参考混算。
 
-## 两窗实际等待
+- **安路。** TD 2026.2_SP1 在断网环境完成手写灯、导出灯、串口各 12 份。默认设置下导出灯与串口交付中位数为 2.985、3.181 秒。[36 份文件](stage-197-frames.md)的 45,324 个主帧逐一核过传输边界及校验。仍缺逐位物理含义和同料号原生交付。[双口存储对照](stage-197-tdram.md)另记录了推断时的 A/B 交换。
+- **GateMate。** [98 轮对照](stage-197-quality.md#表内寄存包与原包同轮复测)包含独立解包的两份推荐套件、原生包和计数器的[树形加表内寄存试用包](stage-197-trees.md)。三种子实占 14 槽，对照套件为 14、15、15。试用包相对原包多等约 172～198 ms、峰值多约 69 MiB；仍缺保持、时钟偏斜和完整 I/O 条件。
+
+## 开源参考的两窗实际等待
+
+第 186 阶段的 28 次参考全部交付并通过回放。按每轮布局布线及同域时序分析墙钟除以源码到镜像的实际等待，再取各窗中位数，计数器两窗均为 94.8%，掩码 RAM 两窗均为 85.7%。
 
 2027-01-01 UTC，[Actions 53167328097](https://github.com/DreamZora/xumi/actions/runs/53167328097) 的 `reference` 任务使用 Xumi 0.1.0-alpha.1 release，受测提交 [`952f18ee`](https://github.com/DreamZora/xumi/tree/952f18eea72ef5b24f2760a6d9853f137ddf7687ef2e20d108c3ea94e8a532cb)。[工具和主机](../experiments/stage197/evidence/53167328097/environment.json)：Yosys 与 ABC 0.52-2、nextpnr-himbaechel `4f840b1d`、Peppercorn `c9fbd13c`、Icarus 12.0-3；同一台 AMD EPYC 9V74 主机，依次绑定逻辑核 0、3。每窗每设计 7 次新进程串行交付，轮换设计顺序，不清磁盘缓存。
 
@@ -44,8 +49,8 @@
 
 | 目标 | 对照和缺项 |
 | --- | --- |
-| 安路 EG4S20NG88 | [TD 2026.2_SP1 与 YADAN](studies/fabric-eg4-yadan.md#td-对照与-yadan-实板分开验收)单独验收。按实际生效参数、最终 STA 和 bitgen 留证；实板另计 |
-| GateMate CCGM1A1-FBGA324 | 须核对 UG1002 推荐的整套版本与调用；下游还须独立恢复连接、补齐签核条件 |
+| 安路 EG4S20NG88 | [TD 的参数、最终 STA 与 bitgen](stage-197-td.md)已核。缺原生完整器件与独立解码。[YADAN 实板](studies/fabric-eg4-yadan.md#td-对照与-yadan-实板分开验收)另计 |
+| GateMate CCGM1A1-FBGA324 | [UG1002 流程](stage-197-quality.md)及独立恢复已核；仍缺时序对齐、九档标定、常驻与增量、正式配对样本 |
 | iCE40 HX1K-TQ144 | iCEcube2 对应料号与速度级未测 |
 | iCE40 HX8K-CT256 | iCEcube2 对应料号与速度级未测 |
 | iCE40 UP5K-SG48 | iCEcube2 与可用的 Radiant 分行核实和计时，均未测 |

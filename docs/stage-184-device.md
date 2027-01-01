@@ -49,7 +49,7 @@ nodes = [{name = "f", op = "table", address = ["high", "low"], offsets = [0, 2, 
 每条 `[[switches]]` 用唯一 `name`、`from`、`to` 声明一条有向边，反向另列。`invert` 缺省为假，`writes` 必填，元素如 `{bit=4,value=true}`，空数组表示无条件导通。相同端点可以有多条边，不能凭端点找回某一条边的反相、配置或延迟。若声明了 `pools={track=2}`，站点和开关可用 `claims={track=1}` 声明资源用量；同一 `share` 名的用量声明须相同。
 
 - 用 `timing_source` 标出时序来源。开关 `delay_ps` 和模式的 `arcs` 以整数 ps 表示。组合弧 `comb` 按实际端口连到输出，封装端名为 `PAD`。寄存器 `setup` 从数据脚到时钟脚，可有符号；`tcq` 从时钟脚到输出脚。传播延迟必须为正，开关的 0 表示未知。不同模式的时序分别保留。
-- 多时序角用 `[scenarios]` 的 `source`、正值 `hold_scale_ps/pulse_scale_ps` 和 `corners`。各角按开关名和模式的物理脚名给传播范围 `[min,max]`，不按图下标或归一化端口名填写。见[声明与错误角色对照](../tests/fabric_description.rs)。
+- 多时序角用 `[scenarios]` 的 `source`、正值 `hold_scale_ps/pulse_scale_ps` 和 `corners`。各角按开关名和模式的物理脚名给传播范围 `[min,max]`，不按图下标或归一化端口名填写。[只有一侧数据](stage-189.md)时写 `{min=6}` 或 `{max=17}`，不要用 `[17]`；未给出的界保持未知，涉及它的检查不通过。见[声明与错误角色对照](../tests/fabric_description.rs)。
 - `[recipe]` 指定字节内位序 `order`、校验算法 `crc` 和 `frames`。帧的 `source=[起始位,字节数]` 与条件 `when=[起始位,位数]` 单位不同。编制时用全置一的配置检查范围和覆盖，编码时再核对实际数据，见[帧与校验](stage-191.md)。
 
 ## 锁定项目与移交包
