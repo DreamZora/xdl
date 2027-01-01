@@ -123,3 +123,95 @@ claims = {A=2}
     bad["switches"][0]["claims"]["A"] = json!(2);
     assert!(Decisions::new(device, graph, &bad).is_err());
 }
+
+#[test]
+fn saturated_search_spends_the_same_budget_on_different_parallel_arcs() {
+    use std::fmt::Write;
+    let source = "module relay(in a:bit, in clk:clock, out q:bit) {
+        timing { clock clk = period(1000ps) }
+        drive q = a
+    }";
+    let top = crate::compile_with_timing("relay.xum", source, &Default::default(), &[]).unwrap();
+    let pins: PinMap = [
+        ("a".into(), "1".into()),
+        ("q".into(), "2".into()),
+        ("clk".into(), "3".into()),
+    ]
+    .into();
+    for reverse in [false, true] {
+        let wires = (1..13)
+            .map(|i| format!("'w{i}'"))
+            .collect::<Vec<_>>()
+            .join(",");
+        let base = include_str!("../../../experiments/stage188/selector.toml");
+        let mut raw = base
+            .split_once("[scenarios.corners.nominal.switches]")
+            .unwrap()
+            .0
+            .replace("bits = 16", "bits = 32")
+            .replace("source=[0,2]", "source=[0,4]")
+            .replace("wires = [", &format!("wires = [{wires},"));
+        let mut delays = String::from("[scenarios.corners.nominal.switches]\n");
+        for i in 0..13 {
+            let from = if i == 0 { "a".into() } else { format!("w{i}") };
+            let to = if i == 12 {
+                "q".into()
+            } else {
+                format!("w{}", i + 1)
+            };
+            for j in [usize::from(reverse), usize::from(!reverse)] {
+                let bit = i * 2 + j;
+                let (amount, delay) = if bit == 25 { (20, 10) } else { (1, 50) };
+                writeln!(
+                    raw,
+                    r#"
+[[switches]]
+name = "s{bit}"
+from = "{from}"
+to = "{to}"
+claims = {{tracks={amount}}}
+writes = [{{bit={bit},value=true}}]"#
+                )
+                .unwrap();
+                writeln!(delays, "s{bit} = [5,{delay}]").unwrap();
+            }
+        }
+        raw.push_str(&delays);
+        let desc = description::compile(&raw).unwrap();
+        let dev = &desc.device;
+        let c = synth::synthesize(&top.design, dev).unwrap();
+        let index = Incoming::new(&desc.graph);
+        let rules = Decisions::new(dev, &desc.graph, &desc.bindings).unwrap();
+        let timing = crate::fabric::timing::Prepared::read(&desc.bindings).unwrap();
+        for (profile, fast) in [
+            (None, reverse),
+            (Some(Profile::Area3), false),
+            (Some(Profile::Timing3), true),
+        ] {
+            let mut work = super::Trials::default();
+            if let Some(opt) = profile {
+                work.prioritize(&rules, &index, opt, &timing, &top.timing);
+            }
+            let report = rules
+                .solve_indexed(&c, &pins, 1, &index, &mut work)
+                .unwrap();
+            assert!(!report.exhaustive);
+            assert_eq!(report.layouts.len(), 4096);
+            assert_eq!(work.edge, 8191);
+            let mut choices = std::collections::BTreeSet::new();
+            for layout in report.layouts {
+                let bits = dev.configure(&desc.graph, &c, &pins, &layout).unwrap();
+                assert_eq!(bits[25], u8::from(fast));
+                assert!(bits[..26]
+                    .as_chunks::<2>()
+                    .0
+                    .iter()
+                    .all(|pair| pair[0] + pair[1] == 1));
+                assert_eq!(&bits[26..], &[0; 6]);
+                let occupied = rules.verify_bits(&c, &layout, &bits).unwrap();
+                assert_eq!(occupied["tracks"], if fast { 32 } else { 13 });
+                assert!(choices.insert(bits));
+            }
+        }
+    }
+}

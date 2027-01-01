@@ -1,0 +1,64 @@
+schema = 2
+part = "link"
+package = "three"
+revision = "route1"
+requires = ["routing", "pools", "scenarios"]
+bits = 16
+resources = ["in", "out", "ref"]
+wires = ["a", "q", "clk"]
+pools = { tracks = 100 }
+recipe = {order="lsb", crc="ccitt_false", frames=[{source=[0,2]}]}
+
+[modes.reference]
+role = "clock"
+output = "ref"
+[modes.source]
+role = "input"
+output = "drive"
+[modes.sink]
+role = "output"
+input = "receive"
+
+[[sites]]
+name = "in"
+mode = "source"
+pad = "1"
+x = 0
+y = 0
+resources = ["in"]
+pins = {drive="a"}
+[[sites]]
+name = "out"
+mode = "sink"
+pad = "2"
+x = 2
+y = 0
+resources = ["out"]
+pins = {receive="q"}
+[[sites]]
+name = "ref"
+mode = "reference"
+pad = "3"
+x = 1
+y = 1
+resources = ["ref"]
+pins = {ref="clk"}
+
+[scenarios]
+source = "synthetic, integer ps"
+hold_scale_ps = 5
+pulse_scale_ps = 5
+[scenarios.corners.nominal.cells]
+source.comb.PAD.drive = [5, 20]
+sink.comb.receive.PAD = [5, 20]
+reference.comb.PAD.ref = [5, 8]
+[scenarios.corners.nominal.switches]
+s0 = [5, 520]
+s1 = [5, 990]
+s2 = [5, 400]
+s3 = [5, 750]
+s4 = [5, 340]
+s5 = [5, 790]
+s6 = [5, 640]
+s7 = [5, 360]
+s8 = [5, 880]

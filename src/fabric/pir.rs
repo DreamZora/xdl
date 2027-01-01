@@ -290,6 +290,13 @@ impl<'a> Checks<'a> {
         })
     }
 
+    fn prepared(&self) -> Result<&timing::Prepared<'a>, String> {
+        self.timing
+            .get_or_init(|| timing::Prepared::read(self.bindings))
+            .as_ref()
+            .map_err(Clone::clone)
+    }
+
     fn physical<'p>(
         &self,
         problem: Mapping<'p>,
@@ -326,17 +333,13 @@ impl<'a> Checks<'a> {
         let (checked, occupied) = self.physical(problem, layout)?;
         let p = &checked.physical.problem;
         let analysis = if self.rules.is_some() {
-            self.timing
-                .get_or_init(|| timing::Prepared::read(self.bindings))
-                .as_ref()
-                .map_err(Clone::clone)?
-                .analyze(
-                    p.fabric.device,
-                    p.fabric.graph,
-                    p.circuit,
-                    checked.layout(),
-                    constraints,
-                )?
+            self.prepared()?.analyze(
+                p.fabric.device,
+                p.fabric.graph,
+                p.circuit,
+                checked.layout(),
+                constraints,
+            )?
         } else {
             timing::analyze(
                 p.fabric.device,

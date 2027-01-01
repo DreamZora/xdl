@@ -92,6 +92,34 @@ impl<'a> Prepared<'a> {
         })
     }
 
+    /// A candidate-order hint, never a replacement for the actual routed
+    /// clock and data checks. Keep conditional and partially known arcs out.
+    pub(in crate::fabric) fn switch_maxima(&self) -> BTreeMap<&str, u32> {
+        let mut maxima = BTreeMap::new();
+        let Some(model) = &self.bound.scenarios else {
+            return maxima;
+        };
+        for switch in &self.bound.switches {
+            let latest = model.corners.values().try_fold(0, |worst, corner| {
+                let Range::Both([_, late]) = *corner.switches.get(&switch.name)? else {
+                    return None;
+                };
+                Some(worst.max(late))
+            });
+            if let Some(delay) = latest {
+                maxima.insert(switch.name.as_str(), delay);
+            }
+        }
+        for edge in model
+            .corners
+            .values()
+            .flat_map(|corner| &corner.clock_edges)
+        {
+            maxima.remove(edge.switch.as_str());
+        }
+        maxima
+    }
+
     pub(in crate::fabric) fn analyze(
         &self,
         device: &Device,

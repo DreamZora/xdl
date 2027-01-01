@@ -1,6 +1,7 @@
 //! Joint placement and routing for physical candidates. Search proposes trees;
 //! configuration and resource checks rebuild the result without its undo log.
 mod claims;
+mod order;
 mod search;
 #[cfg(test)]
 mod tests;
@@ -18,8 +19,12 @@ type Signal = (Net, bool); // logical driver and inversion at this conductor
 pub(super) struct Trials {
     site: u64,
     edge: u64,
+    reordered_rows: usize,
+    pub first_checked: Option<String>,
     #[serde(skip)]
     pub sampled: bool,
+    #[serde(skip)]
+    order: order::Order,
 }
 
 #[derive(Debug, Default)]
@@ -212,7 +217,7 @@ impl<'a> Decisions<'a> {
         // independent of truth-table arity, mode names or optimization profile.
         let pairs = circuit.cells.len().saturating_mul(self.device.sites.len());
         if pairs > 262_144
-            || self.graph.edges.len() + index.len() > 65_536
+            || self.graph.edges.len() + index.len() > search::MAX_GRAPH
             || self.device.bits > 1 << 20
         {
             work.sampled = true;

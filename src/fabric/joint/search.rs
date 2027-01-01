@@ -6,6 +6,7 @@ use crate::fabric::{site_writes, Write};
 use std::collections::{BTreeMap, HashMap};
 
 const MAX_TRIALS: usize = 250_000;
+pub(super) const MAX_GRAPH: usize = 65_536;
 const MAX_WITNESSES: usize = 4096;
 // Also cap the aggregate size of retained sites, route maps and switches.
 const MAX_LAYOUT_UNITS: usize = 4_194_304;
@@ -302,10 +303,13 @@ impl<'a> Search<'a> {
         wire: Wire,
         negative: bool,
         choice: usize,
+        order: &super::order::Order,
     ) -> Result<Step, String> {
         let net = self.sinks[sink].0;
         let row = self.problem.index.at(wire);
-        let (from, ordinal) = row[row.len() - choice - 1];
+        let (from, ordinal) = order
+            .get(&wire)
+            .map_or_else(|| row[row.len() - choice - 1], |sorted| sorted[choice]);
         let hop: Hop = (from, ordinal as usize);
         let edge = self.problem.graph.edges[from as usize][hop.1];
         let phase = negative ^ edge.invert;
@@ -421,7 +425,7 @@ pub(super) fn enumerate(problem: &Problem<'_>, work: &mut Trials) -> SearchRepor
                 negative,
             } => {
                 work.edge += 1;
-                search.route(sink, wire, negative, choice)
+                search.route(sink, wire, negative, choice, &work.order)
             }
             Step::Done => unreachable!(),
         };

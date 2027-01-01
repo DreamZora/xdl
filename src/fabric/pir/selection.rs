@@ -196,6 +196,15 @@ pub(super) fn choose(
     let mut measurements = BTreeMap::new();
     let mut exhaustive = true;
     let mut work = joint::Trials::default();
+    if let (Some(policy), None, Some(rules)) = (profile, solver, rules) {
+        work.prioritize(
+            rules,
+            &fabric.incoming,
+            policy,
+            checks.prepared()?,
+            view.timing,
+        );
+    }
 
     // Generate copies lazily, including as recovery when no shared cover fits.
     let direct = covers.len();
@@ -264,6 +273,7 @@ pub(super) fn choose(
                 });
             }
             let key = key(name, device, rules, checked.layout());
+            work.first_checked.get_or_insert_with(|| key.clone());
             let Entry::Vacant(record) = measurements.entry(key.clone()) else {
                 continue;
             };

@@ -53,7 +53,7 @@ impl Profile {
 
     /// Components to minimize lexicographically. A design with no applicable
     /// timing endpoints has a single criterion, even under a timing profile.
-    fn score(self, a: &BigRational, timing: Option<&BigRational>) -> Vec<BigRational> {
+    pub(super) fn score(self, a: &BigRational, timing: Option<&BigRational>) -> Vec<BigRational> {
         let Some(t) = timing else {
             return vec![a.clone()];
         };
@@ -163,14 +163,36 @@ struct Metric<'a> {
     limiting: Option<&'a str>,
 }
 
+// Zero-use pools contribute to the mean, even when omitted from a local
+// switch claim. The final selection checks every key before using this.
+pub(super) fn pressure<'a>(
+    occupancy: impl Iterator<Item = (&'a str, u64, u64)>,
+    count: usize,
+) -> (BigRational, Option<&'a str>) {
+    let mut sum = BigRational::zero();
+    let mut max = BigRational::zero();
+    let mut limiting = None;
+    for (name, used, capacity) in occupancy {
+        let u = BigRational::new(used.into(), capacity.into());
+        sum += &u;
+        if u > max {
+            max = u;
+            limiting = Some(name);
+        }
+    }
+    let value = if count == 0 {
+        BigRational::zero()
+    } else {
+        (max + sum / BigInt::from(count)) / BigInt::from(2)
+    };
+    (value, limiting)
+}
+
 fn area<'a>(targets: &'a Targets, c: &Candidate, rejected: &mut Vec<String>) -> Metric<'a> {
     if !check_keys("pool", &targets.available, &c.occupied, rejected) {
         return Metric::default();
     }
-    let mut sum = BigRational::zero();
-    let mut max = BigRational::zero();
-    let mut count = 0usize;
-    let mut limiting = None;
+    let mut count = 0;
     for (name, &capacity) in &targets.available {
         let used = c.occupied[name];
         if used > capacity {
@@ -179,22 +201,14 @@ fn area<'a>(targets: &'a Targets, c: &Candidate, rejected: &mut Vec<String>) -> 
             ));
             return Metric::default();
         }
-        if capacity == 0 {
-            continue;
-        }
-        let u = BigRational::new(used.into(), capacity.into());
-        count += 1;
-        sum += &u;
-        if u > max {
-            max = u;
-            limiting = Some(name.as_str());
-        }
+        count += usize::from(capacity != 0);
     }
-    let value = if count == 0 {
-        BigRational::zero()
-    } else {
-        (max + sum / BigInt::from(count)) / BigInt::from(2)
-    };
+    let claims = targets
+        .available
+        .iter()
+        .filter(|(_, capacity)| **capacity != 0)
+        .map(|(name, &capacity)| (name.as_str(), c.occupied[name], capacity));
+    let (value, limiting) = pressure(claims, count);
     Metric {
         value: Some(value),
         limiting,
