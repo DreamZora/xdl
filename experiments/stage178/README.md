@@ -12,7 +12,7 @@
 
 ## 复跑入口
 
-从仓库根运行。需 GitHub Actions Linux 运行环境、release 版程序、Python 3.11+（宿主计数和独立参考）、Icarus、vvp、Yosys。对两个引擎分别执行，普通版用解释器，带 LLVM 版选 ORC。
+从仓库根运行。需 GitHub Actions Linux 运行环境、release 版程序、Python 3.11+（宿主计数和独立参考）、bubblewrap、ldd、readelf、Icarus、vvp、Yosys。对两个引擎分别执行，普通版用解释器，带 LLVM 版选 ORC。
 
 ```sh
 bash experiments/stage178/check.sh /path/to/xumi interpreter
@@ -20,3 +20,5 @@ bash experiments/stage178/check.sh /path/to/llvm/xumi orc
 ```
 
 `xumi bench SOURCE --plan PLAN.toml` 及候选 `xumi bench SOURCE --test SCRIPT.xumb` 直接运行，不加载 Python 或外部 HDL 模拟器。独立的外部核验只用于验收。
+
+[短测和原频验收](check.py)先注入提前一拍翻转的反例，再按原参数完整运行，记录实际 tick 数、观察点和整次运行墙钟时间。`max_child_rss_kib_so_far` 是宿主至该点已退出子进程的最大 RSS，包含隔离启动过程，不能当作某一内核的增量内存。随后检查脚本冲突、两种写法、乱序响应、缩减、重放、篡改拒绝及恢复。[跨域核验](domains/README.md)另输出异速互连和采集报告。每个引擎共四个 JSON 对象，一行一个，最后两个来自独立模型核对。

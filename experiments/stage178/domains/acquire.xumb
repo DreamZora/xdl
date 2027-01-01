@@ -1,0 +1,59 @@
+// Closed-loop acquisition; observe handshakes before each active edge.
+seed 178
+trace true
+clock clk_src period 2 high 1 first 1
+clock clk_dst period 5 high 2 first 1
+
+driver reset { drive rst_n=0 drive valid_in=0 drive ready_out=0 }
+driver offer { drive rst_n=1 drive valid_in=1 drive ready_out=0 }
+driver drain { drive rst_n=1 drive valid_in=0 drive ready_out=prev.valid_out }
+
+phase 6  { use reset drive data_in=0 }
+phase 24 { drive rst_n=1 drive valid_in=0 drive data_in=0 drive ready_out=0 }
+
+// Stop the reader, fill four slots, hold the fifth sample until accepted.
+phase 2 { stop clk_dst use offer drive data_in=11 }
+phase 2 { stop clk_dst use offer drive data_in=22 }
+phase 2 { stop clk_dst use offer drive data_in=33 }
+phase 2 { stop clk_dst use offer drive data_in=44 }
+phase 22 {
+    stop clk_dst
+    use offer drive data_in=55
+    expect before.ready_in == 0 & after.valid_out == 0
+}
+phase 20 {
+    drive rst_n=1 drive valid_in=1 drive data_in=55 drive ready_out=prev.valid_out
+    on rising(clk_src)
+    until before.ready_in == 1
+}
+phase 20 { use drain drive data_in=0 }
+
+// Reset with one sample in flight, then recover and deliver 77.
+phase 2  { use offer drive data_in=66 }
+phase 6  { use reset drive data_in=0 }
+phase 22 { use drain drive data_in=0 }
+phase 2  { use offer drive data_in=77 }
+phase 18 { use drain drive data_in=0 }
+
+score samples {
+    order fifo
+    accept (in.data_in) on rising(clk_src) when in.valid_in == 1 & before.ready_in == 1
+    deliver (before.data_out) on falling(clk_dst) when before.valid_out == 1 & in.ready_out == 1
+    cancel in.rst_n == 0
+    timeout 51
+}
+
+score tickets {
+    order id
+    accept (in.data_in) on rising(clk_src) when in.valid_in == 1 & before.ready_in == 1
+    deliver (before.data_out) on falling(clk_dst) when before.valid_out == 1 & in.ready_out == 1
+    cancel in.rst_n == 0
+    timeout 51
+}
+
+cross pressure {
+    on rising(clk_src)
+    when in.rst_n == 1
+    axes (in.valid_in, before.ready_in)
+    bins [(1,0),(1,1)]
+}

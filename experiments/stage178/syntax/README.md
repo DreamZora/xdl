@@ -28,11 +28,12 @@ cmp "$w/test.json" "$w/plan.json"
 - `seed 178`、`trace true` 分别设置种子与完整轨迹，默认 0 和 false。十进制数可用下划线分组，激励和预期位型可超过 64 位。
 - 每根时钟单独写 `clock clk period 4 high 2 first 1`。时钟从低电平开始，`first` 默认 1。单位是逻辑 tick，不从时序约束推断。
 - `phase 16 { ... }` 按声明顺序执行。段内各 `drive` 同时生效。用 `stop clk` 暂停指定时钟，多个时钟分别写一条。驱动可用常数、`prev.value`、`choose(1,2,3)`、`range(1,7)` 或 `prev.done == 1 ? prev.reply : 0`。反馈只能读取上一时刻的输入或沿后输出。
+- `driver idle { drive valid_in = 0 drive data_in = 0 }` 定义可复用驱动。段内 `use idle` 与其他赋值同时生效，不能覆盖已有驱动或把时钟当普通输入驱动。参考[采集测试](../domains/acquire.xumb)。
 - `expect after.q == 1` 要求每个观察点都满足条件；`until before.ready == 1` 在条件满足时提前结束该段，段长度变为期限。可用 `on rising(clk)` 或 `on falling(other)` 限制此段的观察点。多个相等条件用 `&` 连接。条件引用 `in.输入`、`before.输出` 和 `after.输出`。
 - `score` 中，`accept` 的元组是接收时保存的预期，`deliver` 的元组是交付时拿来比较的实际值，分别指定采样沿和 `when` 条件。按序、任意顺序和按首字段标识配对分别写 `order fifo`、`order any`、`order id`。取消和超时分别用 `cancel` 条件、`timeout` 的 tick 数声明。
 - `cross` 用 `axes` 列观测点、`bins` 列要覆盖的元组。可选 `on` 指定采样沿，`when` 指定采样条件。每段、每个计分器、每组覆盖各自绑定条件；不要把上一段的采样沿当作下一段的默认值。
 
-对[双槽反馈](../dispatch.toml)，下面的片段对应等待交付 17的那一段。两条反馈都使用同一时刻已完成的观察：
+对[双槽反馈](../dispatch.toml)，下面的片段对应等待交付 17 的那一段。两条反馈都使用同一时刻已完成的观察：
 
 ```text
 phase 12 {

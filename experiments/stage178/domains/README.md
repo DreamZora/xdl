@@ -13,3 +13,14 @@
 python3 -B experiments/stage178/domains/check.py "$x" interpreter
 python3 -B experiments/stage178/domains/check.py "$jit" orc
 ```
+
+## 直接运行采集流
+
+```sh
+xumi bench examples/storage/async_fifo.xum --plan experiments/stage178/domains/acquire.toml
+xumi bench examples/storage/async_fifo.xum --test experiments/stage178/domains/acquire.xumb
+```
+
+[显式计划](acquire.toml)与[测试语法](acquire.xumb)须给出相同的 150 步报告。第 55 号样本从 t=38 开始驱动，第一个可接收沿是 t=39，但此时已满；从 t=39 到 t=77 共 20 个发送沿受阻。t=79 沿前可接收时才结束等待段。把交付检查移到源时钟上升沿会在 t=69 过早读取 11，并在 t=71 再次读到 11 而非 22。把入队数据最低位反转，首错是 t=73 的 11→10，报告中原受理步骤为 32。对处于复位取消范围内的 66 伪造迟到响应时，t=113 检出无主交付。
+
+[完整验收](check.py)另用第 167 阶段的生成入口，在临时目录生成三窗互连和两种时钟比例的计划。测试全程不发写请求，闲置的 32 位写数据引脚承载独立版本读回预期，以便与响应的位宽完全一致。握手时刻、读值以及全部已定义的引脚均由独立模型逐时刻核对。外部硬件测试台在同刻更新所有时钟之前先稳定非时钟输入，避免把测试台调度竞争误判成电路错误。
