@@ -1,7 +1,7 @@
 //! Sampling and feedback: inputs for a step see only the preceding row.
 //! Seed each source step independently so reduction can skip rows without
 //! silently reassigning every subsequent draw.
-use super::plan::{literal, Condition, Observation, Pin, Ports};
+use super::plan::{literal, Condition, Pin, Ports, Read};
 use num_bigint::BigUint;
 use num_traits::ToPrimitive;
 use xumi::sim::Values;
@@ -36,13 +36,18 @@ impl Random {
 pub(super) struct Phase(pub Vec<(String, Drive)>);
 
 impl Phase {
-    pub fn inputs(&self, seed: u64, source_step: usize, last: Option<&Observation>) -> Values {
+    pub fn inputs(
+        &self,
+        seed: u64,
+        source_step: usize,
+        last: Option<&impl Read>,
+    ) -> Result<Values, String> {
         let mut sequence = Random(seed ^ ((source_step as u64) << 32));
         self.0
             .iter()
             .map(|(k, drive)| {
-                let value = drive.sample(last, &mut Random(sequence.next()));
-                (k.clone(), value)
+                let value = drive.sample(last, &mut Random(sequence.next()))?;
+                Ok((k.clone(), value))
             })
             .collect()
     }
@@ -134,23 +139,23 @@ impl Drive {
         Err("expected choose, range, or when/then/else".into())
     }
 
-    fn sample(&self, last: Option<&Observation>, rng: &mut Random) -> BigUint {
-        match self {
+    fn sample(&self, last: Option<&impl Read>, rng: &mut Random) -> Result<BigUint, String> {
+        Ok(match self {
             Self::Fixed(n) => n.clone(),
-            Self::Previous(pin) => pin.value(last.expect("previous observation")).clone(),
+            Self::Previous(pin) => last.expect("previous observation").value(pin)?.clone(),
             Self::Range(low, span) => low + rng.through(span),
             Self::Choice(values) => {
                 let index = rng.through(&BigUint::from(values.len() - 1));
                 values[index.to_usize().unwrap()].clone()
             }
             Self::If(cond, yes, no) => {
-                let branch = if cond.matches(last.expect("previous observation")) {
+                let branch = if cond.matches(last.expect("previous observation"))? {
                     yes
                 } else {
                     no
                 };
-                branch.sample(last, rng)
+                return branch.sample(last, rng);
             }
-        }
+        })
     }
 }

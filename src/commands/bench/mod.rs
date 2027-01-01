@@ -1,10 +1,12 @@
 //! A bounded native closed-loop testbench. Plans are data, not executable scripts.
 mod drive;
+mod events;
 mod measure;
 mod plan;
+mod syntax;
 
 use self::{
-    measure::{Board, Coverage},
+    measure::{Board, Coverage, SampleAt},
     plan::{Observation, Plan},
 };
 use super::verify::formal::values;
@@ -14,14 +16,24 @@ use serde_json::{json, Map, Value};
 use std::process::ExitCode;
 use xumi::sim::{Sample, SimulationPlan, Values};
 
-const HELP: &str = "Usage: xumi bench SOURCE --plan PLAN.toml [--shrink | --replay REPORT.json]
+const HELP: &str = "Usage: xumi bench SOURCE (--plan PLAN.toml | --test FILE.xumb) [--shrink | --replay REPORT.json]
        [--engine interpreter|orc] [-P NAME=VALUE] [--lib FILE] [--library-root DIR]
-Drive one synchronous design from a seeded TOML plan. The first row resets
-the design. A phase may read prev.PIN; score and cross use in.PIN, before.PIN
+Legacy --plan: synchronous cycles with a first reset. version=2 or --test:
+stream explicit clocks and feedback. First tick sets clocks low. A drive
+may read prev.PIN; score and cross use in.PIN, before.PIN
 and after.PIN. --shrink re-runs the closed loop to reduce a failing prefix.
 Replay checks both the original failure and any reduction from local inputs.";
 
 pub(super) struct Bench<'a> {
+    schedule: Schedule<'a>,
+}
+
+enum Schedule<'a> {
+    Cycles(Cycles<'a>),
+    Events(events::Run<'a>),
+}
+
+struct Cycles<'a> {
     files: &'a Files,
     sim: &'a SimulationPlan,
     plan: Plan,
@@ -72,15 +84,48 @@ impl<'a> Bench<'a> {
         orc: bool,
     ) -> Result<Self, String> {
         let sim = build.simulation_plan().map_err(|e| files.diagnostic(e))?;
-        let plan = Plan::bind(text, sim.design()).map_err(|e| format!("{path}: E_BENCH: {e}"))?;
+        let error = |e: String| format!("{path}: E_BENCH: {e}");
+        let data = toml::from_str::<toml::Table>(text).map_err(|e| error(e.to_string()))?;
+        if data.contains_key("version") {
+            return Self::events(files, sim, data, path, orc);
+        }
+        // Preserve the v1 typed deserializer and its source positions.
+        let plan = Plan::bind(text, sim.design()).map_err(error)?;
         Ok(Self {
-            files,
-            sim,
-            plan,
-            orc,
+            schedule: Schedule::Cycles(Cycles {
+                files,
+                sim,
+                plan,
+                orc,
+            }),
         })
     }
 
+    fn events(
+        files: &'a Files,
+        sim: &'a SimulationPlan,
+        mut data: toml::Table,
+        path: &str,
+        orc: bool,
+    ) -> Result<Self, String> {
+        data.entry("seed").or_insert(0.into());
+        data.entry("trace").or_insert(false.into());
+        let run = events::Run::bind(files, sim, data.into(), orc)
+            .map_err(|e| format!("{path}: E_BENCH: {e}"))?;
+        Ok(Self {
+            schedule: Schedule::Events(run),
+        })
+    }
+
+    pub(super) fn execute(&self, shrink: bool) -> Result<Value, String> {
+        match &self.schedule {
+            Schedule::Cycles(run) => run.execute(shrink),
+            Schedule::Events(run) => run.execute(shrink),
+        }
+    }
+}
+
+impl Cycles<'_> {
     fn run(&self, selected: &[usize], record: bool) -> Result<Outcome, String> {
         let diagnostic = |e| self.files.diagnostic(e);
         if self.orc {
@@ -111,12 +156,12 @@ impl<'a> Bench<'a> {
             boards: plan.scores.iter().map(|_| Board::default()).collect(),
             coverage: plan.crosses.iter().map(Coverage::new).collect(),
         };
-        let mut previous = None;
+        let mut previous: Option<Observation> = None;
         for &source in selected {
             result.steps += 1;
             let step = result.steps;
             let phase = &plan.phases[plan.rows[source - 1]];
-            let inputs = phase.inputs(plan.seed, source, previous.as_ref());
+            let inputs = phase.inputs(plan.seed, source, previous.as_ref())?;
             let reset = inputs[&plan.reset].is_one() == plan.active_high;
             if step == 1 && !reset {
                 return Err(format!(
@@ -150,11 +195,22 @@ impl<'a> Bench<'a> {
             let row = Observation { inputs, sample };
             if !reset {
                 for (cross, hits) in plan.crosses.iter().zip(&mut result.coverage) {
-                    hits.observe(cross, &row, step);
+                    hits.observe(cross, &row, step)?;
                 }
             }
             for (score, board) in plan.scores.iter().zip(&mut result.boards) {
-                if let Some(fault) = board.observe(score, &row, reset, source) {
+                if let Some(fault) = board.observe(
+                    score,
+                    &row,
+                    SampleAt {
+                        step,
+                        source,
+                        reset,
+                        accept: true,
+                        deliver: true,
+                        timeout: None,
+                    },
+                )? {
                     result.first = Some(fault);
                     result.status = "failed";
                     return Ok(result);
@@ -240,20 +296,30 @@ fn execute(top: String, mut args: impl Iterator<Item = String>) -> Result<Value,
             continue;
         }
         match arg.as_str() {
-            "--plan" if plan_path.is_none() => plan_path = Some(take()?),
+            "--plan" | "--test" if plan_path.is_none() => {
+                plan_path = Some((arg == "--test", take()?))
+            }
             "--engine" if engine.is_none() => engine = Some(take()?),
             "--shrink" if !shrink && replay.is_none() => shrink = true,
             "--replay" if !shrink && replay.is_none() => replay = Some(take()?),
             _ => return Err(format!("E_BENCH: unknown or conflicting option {arg}")),
         }
     }
-    let path = plan_path.ok_or("E_BENCH: expected --plan FILE.toml")?;
+    let (script, path) =
+        plan_path.ok_or("E_BENCH: expected --plan FILE.toml or --test FILE.xumb")?;
     let orc = vectors::select_engine(engine.as_deref(), true)?;
     let (files, build) = design.snapshot(top)?;
     for notice in build.notices() {
         eprintln!("{notice}");
     }
-    let bench = Bench::bind(&files, &build, &read_source(&path)?, &path, orc)?;
+    let text = read_source(&path)?;
+    let bench = if script {
+        let data = syntax::parse(&text).map_err(|e| format!("{path}:{e} (E_BENCH)"))?;
+        let sim = build.simulation_plan().map_err(|e| files.diagnostic(e))?;
+        Bench::events(&files, sim, data, &path, orc)?
+    } else {
+        Bench::bind(&files, &build, &text, &path, orc)?
+    };
     if let Some(saved) = replay {
         let expected = super::contracts::decode_report(&read_source(&saved)?)
             .map_err(|e| format!("{saved}: E_BENCH: {e}"))?;

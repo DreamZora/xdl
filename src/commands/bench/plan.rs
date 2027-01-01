@@ -26,7 +26,7 @@ struct RawPhase {
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct RawScore {
+pub(super) struct RawScore {
     name: String,
     accept: toml::Table,
     deliver: toml::Table,
@@ -43,11 +43,12 @@ pub(super) enum Order {
     #[default]
     Fifo,
     Any,
+    Id,
 }
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct RawCross {
+pub(super) struct RawCross {
     name: String,
     axes: Vec<String>,
     bins: Vec<Vec<toml::Value>>,
@@ -87,17 +88,17 @@ pub(super) struct Observation {
 }
 
 pub(super) struct Ports<'a> {
-    inputs: BTreeMap<&'a str, usize>,
-    outputs: BTreeMap<&'a str, usize>,
+    pub inputs: BTreeMap<&'a str, usize>,
+    pub outputs: BTreeMap<&'a str, usize>,
 }
 
 pub(super) struct Pin {
-    phase: Point,
-    name: String,
+    pub phase: Point,
+    pub name: String,
     pub width: usize,
 }
 
-enum Point {
+pub(super) enum Point {
     Input,
     Before,
     After,
@@ -126,14 +127,30 @@ impl Pin {
         })
     }
 
-    pub fn value<'a>(&self, row: &'a Observation) -> &'a BigUint {
-        let map = match self.phase {
-            Point::Input => &row.inputs,
-            // No checker runs during reset, including the mandatory first row.
-            Point::Before => row.sample.before.as_ref().expect("clocked observation"),
-            Point::After => &row.sample.after,
+    pub fn path(&self) -> String {
+        let phase = match self.phase {
+            Point::Input => "in",
+            Point::Before => "before",
+            Point::After => "after",
         };
-        &map[&self.name]
+        format!("{phase}.{}", self.name)
+    }
+}
+
+// The cycles engine never yields unknown outputs. Event monitors may
+// encounter them; only an actual read of an unresolved pin is an error.
+pub(super) trait Read {
+    fn value(&self, pin: &Pin) -> Result<&BigUint, String>;
+}
+
+impl Read for Observation {
+    fn value(&self, pin: &Pin) -> Result<&BigUint, String> {
+        let map = match pin.phase {
+            Point::Input => &self.inputs,
+            Point::Before => self.sample.before.as_ref().expect("clocked observation"),
+            Point::After => &self.sample.after,
+        };
+        Ok(&map[&pin.name])
     }
 }
 
@@ -150,7 +167,7 @@ pub(super) fn literal(raw: &toml::Value, width: usize) -> Result<BigUint, String
     Ok(value)
 }
 
-pub(super) struct Condition(Vec<(Pin, BigUint)>);
+pub(super) struct Condition(pub Vec<(Pin, BigUint)>);
 
 impl Condition {
     pub fn bind(ports: &Ports<'_>, table: &toml::Table, previous: bool) -> Result<Self, String> {
@@ -166,8 +183,16 @@ impl Condition {
         Ok(Self(tests))
     }
 
-    pub fn matches(&self, row: &Observation) -> bool {
-        self.0.iter().all(|(pin, value)| pin.value(row) == value)
+    pub fn matches(&self, row: &impl Read) -> Result<bool, String> {
+        let mut unknown = None;
+        for (pin, value) in &self.0 {
+            match row.value(pin) {
+                Ok(actual) if actual != value => return Ok(false),
+                Ok(_) => (),
+                Err(name) => unknown = Some(name),
+            }
+        }
+        unknown.map_or(Ok(true), Err)
     }
 }
 
@@ -179,7 +204,7 @@ fn pins(ports: &Ports<'_>, paths: &[String]) -> Result<Vec<Pin>, String> {
 }
 
 impl RawScore {
-    fn bind(&self, ports: &Ports<'_>) -> Result<Score, String> {
+    pub fn bind(&self, ports: &Ports<'_>) -> Result<Score, String> {
         let expected = pins(ports, &self.expected)?;
         let actual = pins(ports, &self.actual)?;
         if expected.is_empty() || expected.len() != actual.len() {
@@ -210,7 +235,7 @@ impl RawScore {
 }
 
 impl RawCross {
-    fn bind(&self, ports: &Ports<'_>) -> Result<Cross, String> {
+    pub fn bind(&self, ports: &Ports<'_>) -> Result<Cross, String> {
         if self.axes.len() < 2
             || self.axes.iter().collect::<BTreeSet<_>>().len() != self.axes.len()
             || self.bins.is_empty()
@@ -246,15 +271,8 @@ impl RawCross {
     }
 }
 
-impl Plan {
-    pub fn bind(text: &str, design: &Design) -> Result<Self, String> {
-        let file: File = toml::from_str(text).map_err(|e| e.to_string())?;
-        let mut domains = design.domains.values();
-        let domain = domains
-            .next()
-            .filter(|_| domains.next().is_none())
-            .ok_or("bench needs one clock domain")?;
-        let reset = domain.reset.clone().ok_or("bench requires a reset pin")?;
+impl<'a> Ports<'a> {
+    pub fn new(design: &'a Design) -> Self {
         let mut ports = Ports {
             inputs: BTreeMap::new(),
             outputs: BTreeMap::new(),
@@ -268,6 +286,20 @@ impl Plan {
                 _ => None,
             };
         }
+        ports
+    }
+}
+
+impl Plan {
+    pub fn bind(text: &str, design: &Design) -> Result<Self, String> {
+        let file: File = toml::from_str(text).map_err(|e| e.to_string())?;
+        let mut domains = design.domains.values();
+        let domain = domains
+            .next()
+            .filter(|_| domains.next().is_none())
+            .ok_or("bench needs one clock domain")?;
+        let reset = domain.reset.clone().ok_or("bench requires a reset pin")?;
+        let ports = Ports::new(design);
         if file.phase.is_empty() || file.score.is_empty() {
             return Err("expected phases and scoreboards".into());
         }
@@ -306,6 +338,9 @@ impl Plan {
         let mut names = BTreeSet::new();
         let mut scores = Vec::new();
         for raw in file.score {
+            if matches!(raw.order, Order::Id) {
+                return Err("order=id requires version=2".into());
+            }
             if raw.name.is_empty() || !names.insert(raw.name.clone()) {
                 return Err(format!("empty or duplicate scoreboard {:?}", raw.name));
             }
