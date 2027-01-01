@@ -630,6 +630,59 @@ def inspect(exe):
                 runner_up=selected["runner_up"], witness=witness["witness"])
 
 
+def frame_axes(exe):
+    from experiments.through197.kits.models import PACK
+
+    part = EXPERIMENTS / "stage194/targets/xc7-storage"
+    raw = inputs(part, "line_store.xum", extra=["sparse.hex"])
+    header, section = raw[DEVICE].split(b"[modes.store.init]\n")
+    original, rest = section.split(b"\n[recipe]")
+    axes = (b"start = 176\naxes = [\n"
+            b"    {offsets=[0,16,32,48,80,96,112,128,64]},\n"
+            b"    {count=2,stride=8},\n"
+            b"    {offsets=[0,4,1,5,2,6,3,7]},\n"
+            b"    {count=128,stride=3219},\n]\n")
+    compact = header + b"[modes.store.init]\n" + axes + b"\n[recipe]" + rest
+
+    def compile_part(data):
+        _, files = invoke(exe, {DEVICE: data}, "device", "compile", "data", "--out", "out")
+        sites = json.loads(files[PACK])["device"]["sites"]
+        ram, = [s for s in sites if s["name"] == "RAMB18_X0Y3"]
+        return files[PACK], ram["params"]
+
+    _, table = compile_part(raw[DEVICE])
+    pack, fields = compile_part(compact)
+    require(len(table) == 18432 and fields == table, "incorrect address expansion")
+    _, wrong = compile_part(compact.replace(b"128,64]},\n", b"64,128]},\n"))
+    mismatch = [i for i in range(len(table)) if wrong[i] != table[i]]
+    require(len(mismatch) == 4096 and mismatch[0] == 7, "missing parity fault")
+    restored, after = compile_part(compact)
+    require(fields == after and pack == restored, "inconsistent recovery")
+    # The output oracle uses only the original source. The compact side sees
+    # only the newly compiled package, never the original offset table.
+    variants = [raw["sparse.hex"], raw["sparse.hex"].removesuffix(b"30000\n") + b"10000\n"]
+    require(variants[0].endswith(b"30000\n"), "wrong final RAM word")
+    images = []
+    for rows in variants:
+        memory = {"sparse.hex": rows}
+        flags = ("--image", "DATA=sparse.hex", "--seed", "1")
+        _, reference = build(exe, {**raw, **memory}, *flags)
+        packed = {k: value for k, value in raw.items() if k != DEVICE}
+        _, actual = build(exe, {**packed, **memory, f"data/{PACK}": pack}, *flags)
+        for name in ("image.bit", "layout.json", "circuit.json"):
+            require(actual[name] == reference[name], name)
+        images.append(actual["image.bit"])
+    changed_bytes = [i for i,(a,b) in enumerate(zip(*images, strict=True)) if a != b]
+    # Last data frame has one DIP change in word 17 and correction in word 50.
+    at = 157 * 404
+    require(len(images[0]) == 64640 and changed_bytes[0] == at+68 and
+            (images[0][at+68] ^ images[1][at+68]) == 128 and
+            len(changed_bytes) >= 2 and all(at+200 <= i < at+204 for i in changed_bytes[1:]),
+            changed_bytes)
+    return dict(fields=len(fields), source_bytes=[len(original),len(axes)], image_bytes=len(images[0]),
+                changed_bytes=changed_bytes, swapped_fields=len(mismatch), first_wrong=mismatch[0])
+
+
 def placement(exe):
     d = EXPERIMENTS / "stage185/hardware/lanes"
     part = (EXPERIMENTS / "stage188/site-order/device.toml").read_bytes()
@@ -662,7 +715,7 @@ def main():
     args.out.mkdir(parents=True)
     errors = []
     for check in (fracture, pfb, reset, feedback, truncated, banks, enabled, power_up, asymmetric, noncolliding,
-                  interfaces, routing, edits, inspect, placement):
+                  interfaces, routing, edits, inspect, placement, frame_axes):
         results = {}
         for name, exe in (("default", args.default), ("static-orc", args.static)):
             print(check.__name__, name, flush=True)
