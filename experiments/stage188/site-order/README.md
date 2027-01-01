@@ -13,3 +13,15 @@
 - 用 16 位完整枚举与 1,048,592 位配置的同一问题对照。后者刚过抽样阈值，须保留四次原始试探，不多跑布线或根据档位改变预算。对同组可比较位置额外试局部前两名；去重后重验。显式算法、无档位不改；不许将抽样标为穷尽。
 - 调换声明顺序后结果相同。只把 4 号的一个角改慢或删掉一个早界，时序三级改用 7 号。让 4 号反写出口位，必须从独立配置检查中拒绝，并恢复到 7 号。换掉其一根逻辑输入导线，禁止沿用旧路。恢复后重得 4 号。若 7 号也不合法，不能漏掉原来的合格位置，否则必须明确拒绝。不能批量改变其他位置的占用、路径或参数。
 - 用 GitHub Actions `validation=pir` 核对 Rust 验收和原有整机压力；用 `physical-kits` 在无 Python 的生产环境验证两套独立程序的镜像、拒绝与恢复。公开压力题不计独立留题或商业芯片签核。
+
+## 用同一份输入检查实际选择
+
+```sh
+d=experiments/stage185/hardware/lanes
+xumi implement "$d/lanes.xum" --device-data experiments/stage188/site-order \
+    --pins "$d/pins.json" --seed 1 --opt area-3 --out target/site-area
+xumi device inspect --report target/site-area/report.json
+od -An -tx1 target/site-area/image.bit
+```
+
+输出目录须未占用。小图应为 `76 08`，换成 `timing-3` 应为 `76 04`。大图与反例由[集成测试](../../../tests/fabric_site_order.rs)从同一份声明生成；[双程序验收](../../through197/kits/README.md)同时核对完整的 131,074 字节及拒绝后的恢复。

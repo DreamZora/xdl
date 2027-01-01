@@ -25,6 +25,12 @@ pub(super) struct Trials {
     pub sampled: bool,
     #[serde(skip)]
     order: order::Order,
+    #[serde(skip)]
+    sites: BTreeMap<usize, order::SiteOrder>,
+    #[serde(skip)]
+    pub route_attempts: usize,
+    #[serde(skip)]
+    pub mode_attempts: usize,
 }
 
 #[derive(Debug, Default)]
@@ -76,11 +82,27 @@ impl Problem<'_> {
         Ok(())
     }
 
-    // Beyond the enumeration workspace, propose independent trees using
-    // the indexed negotiated router. Never relax the acceptance criteria.
-    fn sampled(&self, seed: u64) -> SearchReport {
+    fn submit(&self, result: &mut SearchReport, layout: Layout) {
+        if result
+            .layouts
+            .iter()
+            .any(|other| other.sites == layout.sites && other.routes == layout.routes)
+        {
+            return;
+        }
+        match self.check(&layout) {
+            Ok(()) => result.layouts.push(layout),
+            Err(reason) => result.reject(reason),
+        }
+    }
+
+    // Keep all four original route proposals. An identical terminal map
+    // lets us also propose different sites on these same trees. Their
+    // settings, occupancy and physical timing can still invalidate them.
+    fn sampled(&self, seed: u64, work: &mut Trials) -> SearchReport {
         let mut result = SearchReport::default();
         for i in 0..4 {
+            work.route_attempts += 1;
             match pnr::place_route_indexed(
                 self.circuit,
                 self.device,
@@ -90,17 +112,26 @@ impl Problem<'_> {
                 self.index,
             ) {
                 Ok(layout) => {
-                    if result
-                        .layouts
-                        .iter()
-                        .any(|other| other.sites == layout.sites && other.routes == layout.routes)
-                    {
-                        continue;
+                    for rank in 0..2 {
+                        if work.sites.is_empty()
+                            || !layout.sites.iter().any(|&id| {
+                                work.sites
+                                    .get(&id)
+                                    .is_some_and(|order| order.preferred[rank] != id)
+                            })
+                        {
+                            continue;
+                        }
+                        let mut proposal = layout.clone();
+                        for site in &mut proposal.sites {
+                            if let Some(order) = work.sites.get(site) {
+                                *site = order.preferred[rank];
+                            }
+                        }
+                        work.mode_attempts += 1;
+                        self.submit(&mut result, proposal);
                     }
-                    match self.check(&layout) {
-                        Ok(()) => result.layouts.push(layout),
-                        Err(reason) => result.reject(reason),
-                    }
+                    self.submit(&mut result, layout);
                 }
                 Err(reason) => result.reject(reason),
             }
@@ -222,7 +253,7 @@ impl<'a> Decisions<'a> {
             || self.device.bits > 1 << 20
         {
             work.sampled = true;
-            problem.sampled(seed)
+            problem.sampled(seed, work)
         } else {
             search::enumerate(&problem, work)
         }

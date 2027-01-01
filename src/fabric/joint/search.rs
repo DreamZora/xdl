@@ -87,7 +87,7 @@ struct Search<'a> {
 }
 
 impl<'a> Search<'a> {
-    fn new(problem: &'a Problem<'a>) -> Self {
+    fn new(problem: &'a Problem<'a>, work: &Trials) -> Self {
         let mut choices = Vec::new();
         let mut sinks = Vec::new();
         let mut routes = BTreeMap::new();
@@ -99,7 +99,10 @@ impl<'a> Search<'a> {
                     && site.pad.as_ref() == pad
                     && site.params.len() == cell.params.len()
                 {
-                    sites.push(index);
+                    // Only reorder within identical kind, geometry of the
+                    // parameter vector and named terminal map. All peers
+                    // pass the same compatibility test above.
+                    sites.push(work.sites.get(&index).map_or(index, |s| s.at_position));
                 }
             }
             choices.push((id, sites));
@@ -351,7 +354,7 @@ impl<'a> Search<'a> {
 
 pub(super) fn enumerate(problem: &Problem<'_>, work: &mut Trials) -> SearchReport {
     let mut result = SearchReport::default();
-    let mut search = Search::new(problem);
+    let mut search = Search::new(problem, work);
     let first = if search.choices.is_empty() {
         Step::Done
     } else {

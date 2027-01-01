@@ -1,0 +1,67 @@
+schema = 2
+part = "tracks_lanes"
+package = "pads_4"
+revision = "site-choice"
+requires = ["logic","pools","routing","scenarios"]
+bits = 16
+recipe = {order="lsb",crc="ccitt_false",frames=[{source=[0,2]}]}
+resources = ["a","b","clk","q","bank"]
+wires = ["a","b","clk","q","u","v","o","unused"]
+pools = {tracks=100}
+sites = [
+  { name="a", mode="input", x=0, y=0, pad="1", resources=["a"], pins={p="a"} },
+  { name="b", mode="input", x=0, y=1, pad="2", resources=["b"], pins={p="b"} },
+  { name="clk", mode="reference", x=0, y=2, pad="3", resources=["clk"], pins={p="clk"} },
+  { name="q", mode="output", x=2, y=0, pad="4", resources=["q"], pins={p="q"} },
+  { name="bank9", mode="table9", x=1, y=0, resources=["bank"], pins={l="u",r="v",out="o"}, claims={tracks=100}, base=0, writes=[{bit=8,value=true},{bit=9,value=false},{bit=10,value=false},{bit=11,value=true}] },
+  { name="bank0", mode="table0", x=100, y=0, resources=["bank"], pins={l="u",r="v",out="o"}, claims={tracks=52}, base=0, writes=[{bit=8,value=false},{bit=9,value=false},{bit=10,value=false},{bit=11,value=false}] },
+  { name="bank1", mode="table1", x=100, y=0, resources=["bank"], pins={l="u",r="v",out="o"}, claims={tracks=15}, base=0, writes=[{bit=8,value=true},{bit=9,value=false},{bit=10,value=false},{bit=11,value=false}] },
+  { name="bank2", mode="table2", x=100, y=0, resources=["bank"], pins={l="u",r="v",out="o"}, claims={tracks=72}, base=0, writes=[{bit=8,value=false},{bit=9,value=true},{bit=10,value=false},{bit=11,value=false}] },
+  { name="bank3", mode="table3", x=100, y=0, resources=["bank"], pins={l="u",r="v",out="o"}, claims={tracks=23}, base=0, writes=[{bit=8,value=true},{bit=9,value=true},{bit=10,value=false},{bit=11,value=false}] },
+  { name="bank4", mode="table4", x=100, y=0, resources=["bank"], pins={l="u",r="v",out="o"}, claims={tracks=99}, base=0, writes=[{bit=8,value=false},{bit=9,value=false},{bit=10,value=true},{bit=11,value=false}] },
+  { name="bank5", mode="table5", x=100, y=0, resources=["bank"], pins={l="u",r="v",out="o"}, claims={tracks=20}, base=0, writes=[{bit=8,value=true},{bit=9,value=false},{bit=10,value=true},{bit=11,value=false}] },
+  { name="bank6", mode="table6", x=100, y=0, resources=["bank"], pins={l="u",r="v",out="o"}, claims={tracks=35}, base=0, writes=[{bit=8,value=false},{bit=9,value=true},{bit=10,value=true},{bit=11,value=false}] },
+  { name="bank7", mode="table7", x=100, y=0, resources=["bank"], pins={l="u",r="v",out="o"}, claims={tracks=83}, base=0, writes=[{bit=8,value=true},{bit=9,value=true},{bit=10,value=true},{bit=11,value=false}] },
+  { name="bank8", mode="table8", x=100, y=0, resources=["bank"], pins={l="u",r="v",out="o"}, claims={tracks=17}, base=0, writes=[{bit=8,value=false},{bit=9,value=false},{bit=10,value=false},{bit=11,value=true}] },
+]
+switches = [
+  {name="in_a",from="a",to="u",writes=[{bit=4,value=true}]},
+  {name="in_b",from="b",to="v",writes=[{bit=5,value=true}]},
+  {name="out",from="o",to="q",writes=[{bit=6,value=true}]},
+]
+
+[modes]
+input = {role="input",output="p"}
+reference = {role="clock",output="p"}
+output = {role="output",input="p"}
+table0 = {role="logic",inputs=["l","r"],output="out",result="f",nodes=[{name="f",op="table",address=["l","r"],start=0}]}
+table1 = {role="logic",inputs=["l","r"],output="out",result="f",nodes=[{name="f",op="table",address=["l","r"],start=0}]}
+table2 = {role="logic",inputs=["l","r"],output="out",result="f",nodes=[{name="f",op="table",address=["l","r"],start=0}]}
+table3 = {role="logic",inputs=["l","r"],output="out",result="f",nodes=[{name="f",op="table",address=["l","r"],start=0}]}
+table4 = {role="logic",inputs=["l","r"],output="out",result="f",nodes=[{name="f",op="table",address=["l","r"],start=0}]}
+table5 = {role="logic",inputs=["l","r"],output="out",result="f",nodes=[{name="f",op="table",address=["l","r"],start=0}]}
+table6 = {role="logic",inputs=["l","r"],output="out",result="f",nodes=[{name="f",op="table",address=["l","r"],start=0}]}
+table7 = {role="logic",inputs=["l","r"],output="out",result="f",nodes=[{name="f",op="table",address=["l","r"],start=0}]}
+table8 = {role="logic",inputs=["l","r"],output="out",result="f",nodes=[{name="f",op="table",address=["l","r"],start=0}]}
+table9 = {role="logic",inputs=["l","r"],output="out",result="f",nodes=[{name="f",op="table",address=["l","r"],start=0}]}
+
+[scenarios]
+source = "synthetic, integer ps"
+hold_scale_ps = 5
+pulse_scale_ps = 5
+[scenarios.corners.nominal]
+switches = {in_a=[5,5], in_b=[5,5], out=[5,5]}
+[scenarios.corners.nominal.cells]
+input.comb.PAD.p = [5,20]
+output.comb.p.PAD = [5,20]
+reference.comb.PAD.p = [5,8]
+table0.comb = {l={out=[5,520]},r={out=[5,520]}}
+table1.comb = {l={out=[5,990]},r={out=[5,990]}}
+table2.comb = {l={out=[5,400]},r={out=[5,400]}}
+table3.comb = {l={out=[5,750]},r={out=[5,750]}}
+table4.comb = {l={out=[5,340]},r={out=[5,340]}}
+table5.comb = {l={out=[5,790]},r={out=[5,790]}}
+table6.comb = {l={out=[5,640]},r={out=[5,640]}}
+table7.comb = {l={out=[5,360]},r={out=[5,360]}}
+table8.comb = {l={out=[5,880]},r={out=[5,880]}}
+table9.comb = {l={out=[5,1200]},r={out=[5,1200]}}

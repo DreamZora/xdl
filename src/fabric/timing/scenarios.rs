@@ -120,6 +120,50 @@ impl<'a> Prepared<'a> {
         maxima
     }
 
+    /// Upper envelope of a single-output combinational mode, in physical
+    /// pin space. An unused input can become active in another cover.
+    pub(in crate::fabric) fn site_maxima(&self) -> Vec<Option<u32>> {
+        let Some(model) = &self.bound.scenarios else {
+            return Vec::new();
+        };
+        let mut maxima = BTreeMap::new();
+        for (name, mode) in &self.bound.modes {
+            let Some(output) = mode.ports.get("O") else {
+                continue;
+            };
+            if mode.ports.len() < 2
+                || mode
+                    .ports
+                    .keys()
+                    .any(|pin| pin != "O" && !pin.starts_with('I'))
+            {
+                continue;
+            }
+            let latest = model.corners.values().try_fold(0, |worst, corner| {
+                let arcs = &corner.cells.get(name)?.comb;
+                let mut latest = worst;
+                for (pin, from) in &mode.ports {
+                    if pin == "O" {
+                        continue;
+                    }
+                    let Range::Both([_, late]) = *arcs.get(from)?.get(output)? else {
+                        return None;
+                    };
+                    latest = latest.max(late);
+                }
+                Some(latest)
+            });
+            if let Some(delay) = latest {
+                maxima.insert(name, delay);
+            }
+        }
+        self.bound
+            .sites
+            .iter()
+            .map(|site| maxima.get(&site.mode).copied())
+            .collect()
+    }
+
     pub(in crate::fabric) fn analyze(
         &self,
         device: &Device,

@@ -18,3 +18,4 @@
 - `mapping_failures` 列出未通过的映射，`search_conflicts` 列出搜索得到解之前或期间遇到的典型冲突。具名包按站点名和开关名辨认同一个解；不要把局部开关序号当跨修订的身份。`layouts_exhaustive=false` 时没有穷尽其他布局。
 - `layouts_exhaustive=true` 指已枚举本次交给求解器的各个映射的布局，可能有映射穷尽后没有合法位置，仍见 `mapping_failures`。它不保证枚举了所有逻辑分解，也不是时序签核。
 - 若换档后看到不同的候选集，用 `"$x" device inspect --report build-area/report.json` 查 `selection.search_trials`。具名小图的默认搜索按偏好先尝试同端点同极性的并行开关，`reordered_rows` 数改变次序的入边行。`first_checked` 只是首个通过接线与配置复查的候选；它也可能因实际时序违例被拒。最终以 `winner` 和实交镜像为准。
+- 同一组导线可接不同组合站点时，选档会比较本站资源和最慢表弧。大图若复用原走线另试位置，查 `selection.sampled_trials`：`route_calls` 是路由调用数，`same_terminal_proposals` 是去重和复核前的换位次数。缺弧、换线或配置冲突不能靠换位豁免。[两字节示例](../../../../experiments/stage188/site-order/README.md)的面积三级先试 1 号站，但合格的是 8 号。

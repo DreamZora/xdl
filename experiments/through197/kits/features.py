@@ -494,6 +494,30 @@ def inspect(exe):
                 runner_up=selected["runner_up"], witness=witness["witness"])
 
 
+def placement(exe):
+    d = EXPERIMENTS / "stage185/hardware/lanes"
+    part = (EXPERIMENTS / "stage188/site-order/device.toml").read_bytes()
+    files = {**inputs(d, "lanes.xum"), DEVICE: part}
+    full = changed(changed(files, DEVICE, b"bits = 16", b"bits = 1048592"),
+                   DEVICE, b"source=[0,2]", b"source=[0,131074]")
+    winner = {}
+    for goal, expected in (("area-3", 8), ("balanced-2", 0), ("timing-3", 4)):
+        for board, size in ((files, 2), (full, 131074)):
+            report, products = build(exe, board, "--opt", goal)
+            image = products["image.bit"]
+            require(image == bytes([0x76, expected]) + bytes(size-2), (goal, image[:2]))
+            info = report["optimization"]
+            require(info["layouts_exhaustive"] is (size == 2), info)
+        trials = info["sampled_trials"]
+        require(trials["same_terminal_proposals"] == 8 and trials["route_calls"] % 4 == 0, trials)
+        winner[goal] = dict(selector=image[1], trials=trials)
+    error = build(exe, full, "--opt", "timing-3", "--solver", "negotiated", error="no eligible candidate")
+    require("-250" in error, error)
+    _, recovered = build(exe, full, "--opt", "timing-3")
+    require(recovered == products, "restored mode did not reproduce the original bundle")
+    return winner
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     for name in ("default", "static", "out"):
@@ -502,7 +526,7 @@ def main():
     args.out.mkdir(parents=True)
     errors = []
     for check in (fracture, pfb, reset, feedback, truncated, banks, asymmetric, noncolliding,
-                  interfaces, routing, edits, inspect):
+                  interfaces, routing, edits, inspect, placement):
         results = {}
         for name, exe in (("default", args.default), ("static-orc", args.static)):
             print(check.__name__, name, flush=True)

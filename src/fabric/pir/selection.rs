@@ -396,6 +396,13 @@ pub(super) fn search(
     if solver.is_none() && rules.is_some() && !work.sampled {
         result.report["search_trials"] = json!(work);
     }
+    if work.mode_attempts != 0 {
+        result.report["sampled_trials"] = json!({
+            "route_calls": work.route_attempts,
+            "same_terminal_proposals": work.mode_attempts,
+            "first_checked": work.first_checked,
+        });
+    }
     let Some(winner) = result.winner else {
         return Err(format!("no eligible candidate: {}", result.report));
     };
