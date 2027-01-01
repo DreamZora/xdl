@@ -1,0 +1,236 @@
+# X-Ray DB 0a0addedd73e7e4139d52a6d8db4258763e0f1f3 (CC0).
+# Internal observation only: two CLBLL_L and INT_L pairs, one BRKH_INT.
+schema = 2
+part = "xc7a50t-grid-X2Y49-Y50-O6-link"
+package = "internal-no-pads"
+revision = "xray-0a0added-link-1"
+requires = ["tiles", "logic", "routing", "frames", "pools"]
+pools = { xc7a35t_lut6=20800 }
+bits = 231768
+resources = [
+    "INT_L_X2Y49.IMUX_L7", "INT_L_X2Y49.IMUX_L2", "INT_L_X2Y49.IMUX_L1", "INT_L_X2Y49.IMUX_L11",
+    "INT_L_X2Y49.IMUX_L8", "INT_L_X2Y49.IMUX_L4", "INT_L_X2Y49.IMUX_L6", "INT_L_X2Y49.IMUX_L3",
+    "INT_L_X2Y49.IMUX_L0", "INT_L_X2Y49.IMUX_L10", "INT_L_X2Y49.IMUX_L9", "INT_L_X2Y49.IMUX_L5",
+    "INT_L_X2Y49.LOGIC_OUTS_L12", "INT_L_X2Y49.LOGIC_OUTS_L8", "INT_L_X2Y50.IMUX_L7", "INT_L_X2Y50.IMUX_L2",
+    "INT_L_X2Y50.IMUX_L1", "INT_L_X2Y50.IMUX_L11", "INT_L_X2Y50.IMUX_L8", "INT_L_X2Y50.IMUX_L4",
+    "INT_L_X2Y50.IMUX_L6", "INT_L_X2Y50.IMUX_L3", "INT_L_X2Y50.IMUX_L0", "INT_L_X2Y50.IMUX_L10",
+    "INT_L_X2Y50.IMUX_L9", "INT_L_X2Y50.IMUX_L5", "INT_L_X2Y50.LOGIC_OUTS_L12", "INT_L_X2Y50.LOGIC_OUTS_L8",
+]
+wires = [
+    "INT_L_X2Y49.IMUX_L7", "INT_L_X2Y49.IMUX_L2", "INT_L_X2Y49.IMUX_L1", "INT_L_X2Y49.IMUX_L11",
+    "INT_L_X2Y49.IMUX_L8", "INT_L_X2Y49.IMUX_L4", "INT_L_X2Y49.IMUX_L6", "INT_L_X2Y49.IMUX_L3",
+    "INT_L_X2Y49.IMUX_L0", "INT_L_X2Y49.IMUX_L10", "INT_L_X2Y49.IMUX_L9", "INT_L_X2Y49.IMUX_L5",
+    "INT_L_X2Y49.LOGIC_OUTS_L12", "INT_L_X2Y49.LOGIC_OUTS_L8", "INT_L_X2Y50.IMUX_L7", "INT_L_X2Y50.IMUX_L2",
+    "INT_L_X2Y50.IMUX_L1", "INT_L_X2Y50.IMUX_L11", "INT_L_X2Y50.IMUX_L8", "INT_L_X2Y50.IMUX_L4",
+    "INT_L_X2Y50.IMUX_L6", "INT_L_X2Y50.IMUX_L3", "INT_L_X2Y50.IMUX_L0", "INT_L_X2Y50.IMUX_L10",
+    "INT_L_X2Y50.IMUX_L9", "INT_L_X2Y50.IMUX_L5", "INT_L_X2Y50.LOGIC_OUTS_L12", "INT_L_X2Y50.LOGIC_OUTS_L8",
+    "INT_L_X2Y49.NR1BEG0", "INT_L_X2Y49.SL1END0", "INT_L_X2Y50.NR1END0", "INT_L_X2Y50.SL1BEG0",
+]
+
+# External probes end at internal conductors. No package I/O is present.
+sites = [
+    {name="INT_L_X2Y49.IMUX_L7", mode="src", pad="INT_L_X2Y49.IMUX_L7", x=11, y=105, resources=["INT_L_X2Y49.IMUX_L7"], pins={pin="INT_L_X2Y49.IMUX_L7"}},
+    {name="INT_L_X2Y49.IMUX_L2", mode="src", pad="INT_L_X2Y49.IMUX_L2", x=11, y=105, resources=["INT_L_X2Y49.IMUX_L2"], pins={pin="INT_L_X2Y49.IMUX_L2"}},
+    {name="INT_L_X2Y49.IMUX_L1", mode="src", pad="INT_L_X2Y49.IMUX_L1", x=11, y=105, resources=["INT_L_X2Y49.IMUX_L1"], pins={pin="INT_L_X2Y49.IMUX_L1"}},
+    {name="INT_L_X2Y49.IMUX_L11", mode="src", pad="INT_L_X2Y49.IMUX_L11", x=11, y=105, resources=["INT_L_X2Y49.IMUX_L11"], pins={pin="INT_L_X2Y49.IMUX_L11"}},
+    {name="INT_L_X2Y49.IMUX_L8", mode="src", pad="INT_L_X2Y49.IMUX_L8", x=11, y=105, resources=["INT_L_X2Y49.IMUX_L8"], pins={pin="INT_L_X2Y49.IMUX_L8"}},
+    {name="INT_L_X2Y49.IMUX_L4", mode="src", pad="INT_L_X2Y49.IMUX_L4", x=11, y=105, resources=["INT_L_X2Y49.IMUX_L4"], pins={pin="INT_L_X2Y49.IMUX_L4"}},
+    {name="INT_L_X2Y49.IMUX_L6", mode="src", pad="INT_L_X2Y49.IMUX_L6", x=11, y=105, resources=["INT_L_X2Y49.IMUX_L6"], pins={pin="INT_L_X2Y49.IMUX_L6"}},
+    {name="INT_L_X2Y49.IMUX_L3", mode="src", pad="INT_L_X2Y49.IMUX_L3", x=11, y=105, resources=["INT_L_X2Y49.IMUX_L3"], pins={pin="INT_L_X2Y49.IMUX_L3"}},
+    {name="INT_L_X2Y49.IMUX_L0", mode="src", pad="INT_L_X2Y49.IMUX_L0", x=11, y=105, resources=["INT_L_X2Y49.IMUX_L0"], pins={pin="INT_L_X2Y49.IMUX_L0"}},
+    {name="INT_L_X2Y49.IMUX_L10", mode="src", pad="INT_L_X2Y49.IMUX_L10", x=11, y=105, resources=["INT_L_X2Y49.IMUX_L10"], pins={pin="INT_L_X2Y49.IMUX_L10"}},
+    {name="INT_L_X2Y49.IMUX_L9", mode="src", pad="INT_L_X2Y49.IMUX_L9", x=11, y=105, resources=["INT_L_X2Y49.IMUX_L9"], pins={pin="INT_L_X2Y49.IMUX_L9"}},
+    {name="INT_L_X2Y49.IMUX_L5", mode="src", pad="INT_L_X2Y49.IMUX_L5", x=11, y=105, resources=["INT_L_X2Y49.IMUX_L5"], pins={pin="INT_L_X2Y49.IMUX_L5"}},
+    {name="INT_L_X2Y49.LOGIC_OUTS_L12", mode="sink", pad="INT_L_X2Y49.LOGIC_OUTS_L12", x=11, y=105, resources=["INT_L_X2Y49.LOGIC_OUTS_L12"], pins={pin="INT_L_X2Y49.LOGIC_OUTS_L12"}},
+    {name="INT_L_X2Y49.LOGIC_OUTS_L8", mode="sink", pad="INT_L_X2Y49.LOGIC_OUTS_L8", x=11, y=105, resources=["INT_L_X2Y49.LOGIC_OUTS_L8"], pins={pin="INT_L_X2Y49.LOGIC_OUTS_L8"}},
+    {name="INT_L_X2Y50.IMUX_L7", mode="src", pad="INT_L_X2Y50.IMUX_L7", x=11, y=103, resources=["INT_L_X2Y50.IMUX_L7"], pins={pin="INT_L_X2Y50.IMUX_L7"}},
+    {name="INT_L_X2Y50.IMUX_L2", mode="src", pad="INT_L_X2Y50.IMUX_L2", x=11, y=103, resources=["INT_L_X2Y50.IMUX_L2"], pins={pin="INT_L_X2Y50.IMUX_L2"}},
+    {name="INT_L_X2Y50.IMUX_L1", mode="src", pad="INT_L_X2Y50.IMUX_L1", x=11, y=103, resources=["INT_L_X2Y50.IMUX_L1"], pins={pin="INT_L_X2Y50.IMUX_L1"}},
+    {name="INT_L_X2Y50.IMUX_L11", mode="src", pad="INT_L_X2Y50.IMUX_L11", x=11, y=103, resources=["INT_L_X2Y50.IMUX_L11"], pins={pin="INT_L_X2Y50.IMUX_L11"}},
+    {name="INT_L_X2Y50.IMUX_L8", mode="src", pad="INT_L_X2Y50.IMUX_L8", x=11, y=103, resources=["INT_L_X2Y50.IMUX_L8"], pins={pin="INT_L_X2Y50.IMUX_L8"}},
+    {name="INT_L_X2Y50.IMUX_L4", mode="src", pad="INT_L_X2Y50.IMUX_L4", x=11, y=103, resources=["INT_L_X2Y50.IMUX_L4"], pins={pin="INT_L_X2Y50.IMUX_L4"}},
+    {name="INT_L_X2Y50.IMUX_L6", mode="src", pad="INT_L_X2Y50.IMUX_L6", x=11, y=103, resources=["INT_L_X2Y50.IMUX_L6"], pins={pin="INT_L_X2Y50.IMUX_L6"}},
+    {name="INT_L_X2Y50.IMUX_L3", mode="src", pad="INT_L_X2Y50.IMUX_L3", x=11, y=103, resources=["INT_L_X2Y50.IMUX_L3"], pins={pin="INT_L_X2Y50.IMUX_L3"}},
+    {name="INT_L_X2Y50.IMUX_L0", mode="src", pad="INT_L_X2Y50.IMUX_L0", x=11, y=103, resources=["INT_L_X2Y50.IMUX_L0"], pins={pin="INT_L_X2Y50.IMUX_L0"}},
+    {name="INT_L_X2Y50.IMUX_L10", mode="src", pad="INT_L_X2Y50.IMUX_L10", x=11, y=103, resources=["INT_L_X2Y50.IMUX_L10"], pins={pin="INT_L_X2Y50.IMUX_L10"}},
+    {name="INT_L_X2Y50.IMUX_L9", mode="src", pad="INT_L_X2Y50.IMUX_L9", x=11, y=103, resources=["INT_L_X2Y50.IMUX_L9"], pins={pin="INT_L_X2Y50.IMUX_L9"}},
+    {name="INT_L_X2Y50.IMUX_L5", mode="src", pad="INT_L_X2Y50.IMUX_L5", x=11, y=103, resources=["INT_L_X2Y50.IMUX_L5"], pins={pin="INT_L_X2Y50.IMUX_L5"}},
+    {name="INT_L_X2Y50.LOGIC_OUTS_L12", mode="sink", pad="INT_L_X2Y50.LOGIC_OUTS_L12", x=11, y=103, resources=["INT_L_X2Y50.LOGIC_OUTS_L12"], pins={pin="INT_L_X2Y50.LOGIC_OUTS_L12"}},
+    {name="INT_L_X2Y50.LOGIC_OUTS_L8", mode="sink", pad="INT_L_X2Y50.LOGIC_OUTS_L8", x=11, y=103, resources=["INT_L_X2Y50.LOGIC_OUTS_L8"], pins={pin="INT_L_X2Y50.LOGIC_OUTS_L8"}},
+]
+
+# One conductor has names in two tiles. Use the INT endpoint on both
+# sides of a BRKH_INT switch instead of introducing fictitious ports.
+switches = [
+    {name="BRKH_INT_X2Y49.NR1BEG0_SLOW.NR1BEG0", from="INT_L_X2Y49.NR1BEG0", to="INT_L_X2Y50.NR1END0", writes=[]},
+    {name="BRKH_INT_X2Y49.SL1END0.SL1END0_SLOW", from="INT_L_X2Y50.SL1BEG0", to="INT_L_X2Y49.SL1END0", writes=[]},
+    {name="INT_L_X2Y49.NR1BEG0.LOGIC_OUTS_L12", from="INT_L_X2Y49.LOGIC_OUTS_L12", to="INT_L_X2Y49.NR1BEG0", writes=[{bit=151236, value=true}, {bit=160893, value=true}]},
+    {name="INT_L_X2Y49.IMUX_L1.SL1END0", from="INT_L_X2Y49.SL1END0", to="INT_L_X2Y49.IMUX_L1", writes=[{bit=170552, value=true}, {bit=189866, value=true}, {bit=193085, value=false}, {bit=196304, value=true}, {bit=199523, value=true}]},
+    {name="INT_L_X2Y49.NR1BEG0.LOGIC_OUTS_L8", from="INT_L_X2Y49.LOGIC_OUTS_L8", to="INT_L_X2Y49.NR1BEG0", writes=[{bit=151236, value=true}, {bit=164112, value=true}]},
+    {name="INT_L_X2Y49.IMUX_L0.SL1END0", from="INT_L_X2Y49.SL1END0", to="INT_L_X2Y49.IMUX_L0", writes=[{bit=170544, value=true}, {bit=189858, value=true}, {bit=193077, value=false}, {bit=196296, value=true}, {bit=199515, value=true}]},
+    {name="INT_L_X2Y50.SL1BEG0.LOGIC_OUTS_L12", from="INT_L_X2Y50.LOGIC_OUTS_L12", to="INT_L_X2Y50.SL1BEG0", writes=[{bit=32199, value=true}, {bit=41856, value=true}]},
+    {name="INT_L_X2Y50.IMUX_L1.NR1END0", from="INT_L_X2Y50.NR1END0", to="INT_L_X2Y50.IMUX_L1", writes=[{bit=51513, value=true}, {bit=70827, value=false}, {bit=74046, value=true}, {bit=77265, value=true}, {bit=80484, value=true}]},
+    {name="INT_L_X2Y50.SL1BEG0.LOGIC_OUTS_L8", from="INT_L_X2Y50.LOGIC_OUTS_L8", to="INT_L_X2Y50.SL1BEG0", writes=[{bit=32199, value=true}, {bit=45075, value=true}]},
+    {name="INT_L_X2Y50.IMUX_L0.NR1END0", from="INT_L_X2Y50.NR1END0", to="INT_L_X2Y50.IMUX_L0", writes=[{bit=51505, value=true}, {bit=70819, value=false}, {bit=74038, value=true}, {bit=77257, value=true}, {bit=80476, value=true}]},
+]
+
+# Local base includes words before the tile, excluding the ECC bits in word 50.
+tiles = [
+    {name="CLBLL_L_X2Y49", kind="slices", x=10, y=105, base=119039, ports={IMUX_L7="INT_L_X2Y49.IMUX_L7", IMUX_L2="INT_L_X2Y49.IMUX_L2", IMUX_L1="INT_L_X2Y49.IMUX_L1", IMUX_L11="INT_L_X2Y49.IMUX_L11", IMUX_L8="INT_L_X2Y49.IMUX_L8", IMUX_L4="INT_L_X2Y49.IMUX_L4", IMUX_L6="INT_L_X2Y49.IMUX_L6", IMUX_L3="INT_L_X2Y49.IMUX_L3", IMUX_L0="INT_L_X2Y49.IMUX_L0", IMUX_L10="INT_L_X2Y49.IMUX_L10", IMUX_L9="INT_L_X2Y49.IMUX_L9", IMUX_L5="INT_L_X2Y49.IMUX_L5", LOGIC_OUTS_L12="INT_L_X2Y49.LOGIC_OUTS_L12", LOGIC_OUTS_L8="INT_L_X2Y49.LOGIC_OUTS_L8"}},
+    {name="CLBLL_L_X2Y50", kind="slices", x=10, y=103, base=0, ports={IMUX_L7="INT_L_X2Y50.IMUX_L7", IMUX_L2="INT_L_X2Y50.IMUX_L2", IMUX_L1="INT_L_X2Y50.IMUX_L1", IMUX_L11="INT_L_X2Y50.IMUX_L11", IMUX_L8="INT_L_X2Y50.IMUX_L8", IMUX_L4="INT_L_X2Y50.IMUX_L4", IMUX_L6="INT_L_X2Y50.IMUX_L6", IMUX_L3="INT_L_X2Y50.IMUX_L3", IMUX_L0="INT_L_X2Y50.IMUX_L0", IMUX_L10="INT_L_X2Y50.IMUX_L10", IMUX_L9="INT_L_X2Y50.IMUX_L9", IMUX_L5="INT_L_X2Y50.IMUX_L5", LOGIC_OUTS_L12="INT_L_X2Y50.LOGIC_OUTS_L12", LOGIC_OUTS_L8="INT_L_X2Y50.LOGIC_OUTS_L8"}},
+]
+
+[tile_types.slices]
+ports = [
+    "IMUX_L7", "IMUX_L2", "IMUX_L1", "IMUX_L11", "IMUX_L8", "IMUX_L4",
+    "IMUX_L6", "IMUX_L3", "IMUX_L0", "IMUX_L10", "IMUX_L9", "IMUX_L5",
+    "LOGIC_OUTS_L12", "LOGIC_OUTS_L8",
+]
+wires = [
+    "CLBLL_LL_A1", "CLBLL_LL_A2", "CLBLL_LL_A3", "CLBLL_LL_A4", "CLBLL_LL_A5", "CLBLL_LL_A6", "CLBLL_LL_A",
+    "CLBLL_L_A1", "CLBLL_L_A2", "CLBLL_L_A3", "CLBLL_L_A4", "CLBLL_L_A5", "CLBLL_L_A6", "CLBLL_L_A",
+]
+resources = ["X0.A6LUT", "X1.A6LUT"]
+sites = [
+    {name="X0.A6LUT", mode="lut6", x=0, y=0, resources=["X0.A6LUT"], claims={xc7a35t_lut6=1}, base=103008, pins={I0="CLBLL_LL_A1", I1="CLBLL_LL_A2", I2="CLBLL_LL_A3", I3="CLBLL_LL_A4", I4="CLBLL_LL_A5", I5="CLBLL_LL_A6", O6="CLBLL_LL_A"}},
+    {name="X1.A6LUT", mode="lut6", x=0, y=0, resources=["X1.A6LUT"], claims={xc7a35t_lut6=1}, base=83694, pins={I0="CLBLL_L_A1", I1="CLBLL_L_A2", I2="CLBLL_L_A3", I3="CLBLL_L_A4", I4="CLBLL_L_A5", I5="CLBLL_L_A6", O6="CLBLL_L_A"}},
+]
+switches = [
+    {name="CLBLL_LL_A1.IMUX_L7", from="IMUX_L7", to="CLBLL_LL_A1", writes=[]},
+    {name="CLBLL_LL_A2.IMUX_L2", from="IMUX_L2", to="CLBLL_LL_A2", writes=[]},
+    {name="CLBLL_LL_A3.IMUX_L1", from="IMUX_L1", to="CLBLL_LL_A3", writes=[]},
+    {name="CLBLL_LL_A4.IMUX_L11", from="IMUX_L11", to="CLBLL_LL_A4", writes=[]},
+    {name="CLBLL_LL_A5.IMUX_L8", from="IMUX_L8", to="CLBLL_LL_A5", writes=[]},
+    {name="CLBLL_LL_A6.IMUX_L4", from="IMUX_L4", to="CLBLL_LL_A6", writes=[]},
+    {name="LOGIC_OUTS_L12.CLBLL_LL_A", from="CLBLL_LL_A", to="LOGIC_OUTS_L12", writes=[]},
+    {name="CLBLL_L_A1.IMUX_L6", from="IMUX_L6", to="CLBLL_L_A1", writes=[]},
+    {name="CLBLL_L_A2.IMUX_L3", from="IMUX_L3", to="CLBLL_L_A2", writes=[]},
+    {name="CLBLL_L_A3.IMUX_L0", from="IMUX_L0", to="CLBLL_L_A3", writes=[]},
+    {name="CLBLL_L_A4.IMUX_L10", from="IMUX_L10", to="CLBLL_L_A4", writes=[]},
+    {name="CLBLL_L_A5.IMUX_L9", from="IMUX_L9", to="CLBLL_L_A5", writes=[]},
+    {name="CLBLL_L_A6.IMUX_L5", from="IMUX_L5", to="CLBLL_L_A6", writes=[]},
+    {name="LOGIC_OUTS_L8.CLBLL_L_A", from="CLBLL_L_A", to="LOGIC_OUTS_L8", writes=[]},
+]
+
+[modes.src]
+role = "input"
+output = "pin"
+
+[modes.sink]
+role = "output"
+input = "pin"
+
+[modes.lut6]
+role = "logic"
+inputs = ["I0", "I1", "I2", "I3", "I4", "I5"]
+output = "O6"
+result = "init"
+
+[[modes.lut6.nodes]]
+name = "init"
+op = "table"
+address = ["I0", "I1", "I2", "I3", "I4", "I5"]
+# Four minors in the order 0, 1, 3, 2; 3219 data bits per minor.
+offsets = [
+    15, 3234, 14, 3233, 13, 3232, 12, 3231,
+    9672, 6453, 9671, 6452, 9670, 6451, 9669, 6450,
+    11, 3230, 10, 3229, 9, 3228, 8, 3227,
+    9668, 6449, 9667, 6448, 9666, 6447, 9665, 6446,
+    7, 3226, 6, 3225, 5, 3224, 4, 3223,
+    9664, 6445, 9663, 6444, 9662, 6443, 9661, 6442,
+    3, 3222, 2, 3221, 1, 3220, 0, 3219,
+    9660, 6441, 9659, 6440, 9658, 6439, 9657, 6438,
+]
+
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+
+[[recipe.frames]]
+[recipe.frames.bank]
+frame_bytes = 404
+word_bytes = 4
+endian = "big"
+padding = 2
+records = [
+    {region=0, address=0x00000100, source=0},
+    {region=0, address=0x00000101, source=3219},
+    {region=0, address=0x00000102, source=6438},
+    {region=0, address=0x00000103, source=9657},
+    {region=0, address=0x00000104, source=12876},
+    {region=0, address=0x00000105, source=16095},
+    {region=0, address=0x00000106, source=19314},
+    {region=0, address=0x00000107, source=22533},
+    {region=0, address=0x00000108, source=25752},
+    {region=0, address=0x00000109, source=28971},
+    {region=0, address=0x0000010a, source=32190},
+    {region=0, address=0x0000010b, source=35409},
+    {region=0, address=0x0000010c, source=38628},
+    {region=0, address=0x0000010d, source=41847},
+    {region=0, address=0x0000010e, source=45066},
+    {region=0, address=0x0000010f, source=48285},
+    {region=0, address=0x00000110, source=51504},
+    {region=0, address=0x00000111, source=54723},
+    {region=0, address=0x00000112, source=57942},
+    {region=0, address=0x00000113, source=61161},
+    {region=0, address=0x00000114, source=64380},
+    {region=0, address=0x00000115, source=67599},
+    {region=0, address=0x00000116, source=70818},
+    {region=0, address=0x00000117, source=74037},
+    {region=0, address=0x00000118, source=77256},
+    {region=0, address=0x00000119, source=80475},
+    {region=0, address=0x0000011a, source=83694},
+    {region=0, address=0x0000011b, source=86913},
+    {region=0, address=0x0000011c, source=90132},
+    {region=0, address=0x0000011d, source=93351},
+    {region=0, address=0x0000011e, source=96570},
+    {region=0, address=0x0000011f, source=99789},
+    {region=0, address=0x00000120, source=103008},
+    {region=0, address=0x00000121, source=106227},
+    {region=0, address=0x00000122, source=109446},
+    {region=0, address=0x00000123, source=112665},
+    {region=1, address=0x00400100, source=115884},
+    {region=1, address=0x00400101, source=119103},
+    {region=1, address=0x00400102, source=122322},
+    {region=1, address=0x00400103, source=125541},
+    {region=1, address=0x00400104, source=128760},
+    {region=1, address=0x00400105, source=131979},
+    {region=1, address=0x00400106, source=135198},
+    {region=1, address=0x00400107, source=138417},
+    {region=1, address=0x00400108, source=141636},
+    {region=1, address=0x00400109, source=144855},
+    {region=1, address=0x0040010a, source=148074},
+    {region=1, address=0x0040010b, source=151293},
+    {region=1, address=0x0040010c, source=154512},
+    {region=1, address=0x0040010d, source=157731},
+    {region=1, address=0x0040010e, source=160950},
+    {region=1, address=0x0040010f, source=164169},
+    {region=1, address=0x00400110, source=167388},
+    {region=1, address=0x00400111, source=170607},
+    {region=1, address=0x00400112, source=173826},
+    {region=1, address=0x00400113, source=177045},
+    {region=1, address=0x00400114, source=180264},
+    {region=1, address=0x00400115, source=183483},
+    {region=1, address=0x00400116, source=186702},
+    {region=1, address=0x00400117, source=189921},
+    {region=1, address=0x00400118, source=193140},
+    {region=1, address=0x00400119, source=196359},
+    {region=1, address=0x0040011a, source=199578},
+    {region=1, address=0x0040011b, source=202797},
+    {region=1, address=0x0040011c, source=206016},
+    {region=1, address=0x0040011d, source=209235},
+    {region=1, address=0x0040011e, source=212454},
+    {region=1, address=0x0040011f, source=215673},
+    {region=1, address=0x00400120, source=218892},
+    {region=1, address=0x00400121, source=222111},
+    {region=1, address=0x00400122, source=225330},
+    {region=1, address=0x00400123, source=228549},
+]
+
+[recipe.frames.bank.ecc]
+at = 1600
+runs = [
+    {bits=224,  column=0x320},
+    {bits=992,  column=0x420},
+    {bits=2016, column=0x820},
+]
