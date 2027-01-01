@@ -254,3 +254,149 @@ fn project_configuration_and_unobserved_edits_are_bound_to_the_index() {
     f.put("rows.jsonl", rows);
     f.report(&verify, 0);
 }
+
+#[cfg(feature = "static-generate")]
+#[test]
+fn source_indices_resolve_generated_scopes_and_local_bindings() {
+    let f = Fixture::new("indices");
+    f.put(
+        "chain.xum",
+        "module chain(in x:bit,out y:bit){
+        for i in 2 {
+            if i==0 {let d[i]=x} else {let d[i]=u[i-1].q}
+            inst u[i]=invert(a=d[i])
+        }
+        drive y=u[1].q
+    }",
+    );
+    f.put(
+        "invert.xum",
+        "module invert(in a:bit,out q:bit){drive q=!a}",
+    );
+    f.put("input", r#"{"inputs":{"x":1},"expect":{"y":1}}"#);
+    let args = [
+        "chain.xum",
+        "--lib",
+        "invert.xum",
+        "--sim",
+        "input",
+        "--out",
+        "picked.vcd",
+    ];
+    f.reject(
+        &[&args[..], &["--probe", "chain.u[2].q"]].concat(),
+        "E_PROBE",
+    );
+    f.report(
+        &[
+            &args[..],
+            &[
+                "--probe",
+                "chain.u[0].q",
+                "--probe",
+                "chain.u[1].q",
+                "--probe",
+                "chain.d[1]",
+            ],
+        ]
+        .concat(),
+        0,
+    );
+    let vcd = f.get("picked.vcd");
+    assert!(vcd.ends_with("#1\n0v0\n1v1\n0v2\n"), "{vcd}");
+    let index: Value = serde_json::from_str(&f.get("picked.vcd.json")).unwrap();
+    let right = &index["signals"][1];
+    assert_eq!(right["instance"], "chain.u[1]");
+    assert_eq!(right["signal"], "chain.u$gen$1.q");
+    assert_eq!(right["source"]["file"], "invert.xum");
+}
+
+#[test]
+fn unchanged_selected_bits_are_not_proof_of_an_unchanged_source_snapshot() {
+    let f = Fixture::new("identity");
+    f.put(
+        "table.xum",
+        "module lookup[W:pos=8](in clk:clock,in rst:bit,out y:uint[W]){
+        sync rising(clk) reset high(rst){
+            rom words:uint[W] depth 2 init IMAGE
+            port value=read_now(words,0)
+            drive y=value
+        }
+    }",
+    );
+    f.put("input", r#"{"inputs":{"rst":1},"expect":{"y":1}}"#);
+    f.put("clock.xumt", "timing for lookup { clock clk = 20ns }");
+    f.put("data.hex", "01\n02\n");
+    let args = [
+        "table.xum",
+        "--timing",
+        "clock.xumt",
+        "--image",
+        "IMAGE=data.hex",
+        "--sim",
+        "input",
+        "--probe",
+        "y[1:0]",
+        "--out",
+        "part.vcd",
+    ];
+    let check = [&args[..], &["--check"]].concat();
+    f.report(&args, 0);
+    let vcd = f.get("part.vcd");
+    assert!(vcd.ends_with("#1\nb01 v0\n"), "{vcd}");
+    for (file, changed) in [
+        ("data.hex", "01\n03\n"),
+        ("clock.xumt", "timing for lookup { clock clk = 25ns }"),
+        ("part.vcd", vcd.strip_suffix("b01 v0\n").unwrap()),
+    ] {
+        let original = f.get(file);
+        f.put(file, changed);
+        f.reject(&check, "E_STALE");
+        f.put(file, &original);
+        f.report(&check, 0);
+    }
+    f.reject(&[&check[..], &["-P", "W=7"]].concat(), "E_STALE");
+    let mut index: Value = serde_json::from_str(&f.get("part.vcd.json")).unwrap();
+    index["signals"][0]["source"]["line"] = json!(27);
+    f.put("part.vcd.json", &index.to_string());
+    f.reject(&check, "E_STALE");
+}
+
+#[test]
+fn wave_cannot_create_a_second_library_or_block_its_path() {
+    let f = Fixture::new("library");
+    for name in ["first/common", "other/common", "empty"] {
+        fs::create_dir_all(f.0.join(name)).unwrap();
+    }
+    f.put(
+        "first/common/logic.xum",
+        r#"library logic { export wire_cell from "wire_cell.xum" }"#,
+    );
+    f.put(
+        "first/common/wire_cell.xum",
+        "module wire_cell(in d:bit,out q:bit){drive q=d}",
+    );
+    f.put(
+        "pass.xum",
+        "import common.logic as cells
+        module passthrough(in d:bit,out q:bit){inst u=cells.wire_cell(d=d) drive q=u.q}",
+    );
+    f.put("pins", r#"{"inputs":{"d":1},"expect":{"q":1}}"#);
+    let args = [
+        "pass.xum",
+        "--library-root",
+        "first",
+        "--library-root",
+        "other",
+        "--library-root",
+        "empty",
+        "--sim",
+        "pins",
+        "--out",
+    ];
+    for name in ["other/common/logic.xum", "empty/common"] {
+        f.reject(&[&args[..], &[name]].concat(), "library candidate");
+        assert!(!f.0.join(name).exists());
+    }
+    f.report(&[&args[..], &["ordinary.vcd"]].concat(), 0);
+}

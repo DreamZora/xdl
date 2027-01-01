@@ -37,7 +37,8 @@ impl<W: Write> Wave<'_, W> {
                 stack.pop();
             }
             for instance in probe.instance.split('.').skip(shared) {
-                writeln!(self.out, "$scope module {instance} $end")?;
+                let escape = if instance.contains('[') { "\\" } else { "" };
+                writeln!(self.out, "$scope module {escape}{instance} $end")?;
                 stack.push(instance);
             }
             let name = &probe.path[probe.instance.len() + 1..];

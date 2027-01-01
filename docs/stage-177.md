@@ -11,7 +11,7 @@ xumi wave "$@" --check
 ```
 
 - 显式指定源码和依赖，或给工程清单及可选的 `--config NAME`。使用所选配置的源码、实参、镜像、时序与库绑定；另外给激励路径，不代跑清单测试。波形使用原生解释器。
-- `--probe` 可重复。默认取顶层端口，省略隐式时钟。用 `--probe 'top.u.q[1].data[7:4]'` 依次选实例、数组元素、字段和字段内位段，包含两端。普通顶层信号可省顶层前缀。路径不存在、重复、越界或无法观察时拒绝。
+- `--probe` 可重复。默认取顶层端口，省略隐式时钟。用 `--probe 'top.u.q[1].data[7:4]'` 依次选实例、数组元素、字段和字段内位段，包含两端。普通顶层信号可省顶层前缀。生成实例可直接用源码下标，如 `chain.u[1].q`；索引的 `signal` 保存对应展开名 `chain.u$gen$1.q`，可交给 `trace --path`。路径不存在、重复、越界或无法观察时拒绝。
 - `--from`、`--to` 是一基行号，含两端。输出窗口不限制预期检查。想只看首差，换成 `--on-failure --history 2`，最多保留前两行及失败行，沿前失败就截到沿前。默认历史为一行。没有预期偏差时不写文件，输入或设计错误另行报告。
 
 ## 从波形追到两次独立写入
@@ -46,6 +46,6 @@ xumi wave locate "$@"
 xumi wave locate "$@" --instance TraceTop.right
 ```
 
-前一条查询命中两个共享定义的实例，后一条约束为右路。行和字节列从 1 起；`v`、`sv` 可带列，`rtlil`、`gates` 的网表映射按行解释。带回生成时使用的 `--no-source-comments` 或 `--sim-rtl`。先核对当前设计、映射与发生诊断的原文件；若报 `E_STALE_MAP` 或 `E_STALE_RTL`，应回到匹配的生成版本。查询成功仍须读 `status`：只有 `unique` 是唯一位置；`ambiguous` 保留多解，`unmapped` 表示没有记录，`needs_instance` 要求给出实际层次。
+前一条查询命中两个共享定义的实例，后一条约束为右路。生成实例的 `--instance` 接受源码下标或展开名，`instances` 始终返回映射中的展开路径。行和字节列从 1 起；`v`、`sv` 可带列，`rtlil`、`gates` 的网表映射按行解释。带回生成时使用的 `--no-source-comments` 或 `--sim-rtl`。先核对当前设计、映射与发生诊断的原文件；若报 `E_STALE_MAP` 或 `E_STALE_RTL`，应回到匹配的生成版本。查询成功仍须读 `status`：只有 `unique` 是唯一位置；`ambiguous` 保留多解，`unmapped` 表示没有记录，`needs_instance` 要求给出实际层次。
 
 [公开验收与反例](../experiments/stage177/README.md) · [独立逐点对照与开销测量](../experiments/stage177/MEASURE.md) · [反查判据](../experiments/stage177/locate.md)

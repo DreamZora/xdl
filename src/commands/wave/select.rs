@@ -2,6 +2,7 @@
 //! A scalar selection is relative to the current object, never a raw slot ID.
 use serde::Serialize;
 use serde_json::{json, Value};
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 use xumi::ir::{Design, Role, Signal, Type};
 use xumi::project::Build;
@@ -107,12 +108,22 @@ fn spelling<'a>(d: &'a Design, pin: &'a Signal) -> &'a str {
     &pin.name
 }
 
+// Only rewrite a binding that actually exists in this specialization.
+// User selectors with brackets may instead be packed fields or bit ranges.
+pub(super) fn logical(name: &str) -> Cow<'_, str> {
+    match name.split_once("$gen$") {
+        Some((base, indices)) => Cow::Owned(format!("{base}[{}]", indices.replace('$', "]["))),
+        None => Cow::Borrowed(name),
+    }
+}
+
 fn match_pin<'a>(d: &'a Design, tail: &str) -> Option<(&'a Signal, usize)> {
     d.signals
         .iter()
         .filter(|pin| !matches!(pin.role, Role::InstanceOutput))
         .filter_map(|pin| {
-            [spelling(d, pin), pin.name.as_str()]
+            let generated = logical(&pin.name);
+            [spelling(d, pin), pin.name.as_str(), generated.as_ref()]
                 .into_iter()
                 .find(|name| {
                     tail.strip_prefix(*name)
@@ -134,7 +145,11 @@ fn resolve(
     let mut d = &build.root().design;
     let mut calls = Vec::new();
     while let Some((name, rest)) = tail.split_once('.') {
-        let Some(call) = d.instances.iter().find(|c| c.name == name) else {
+        let Some(call) = d
+            .instances
+            .iter()
+            .find(|c| c.name == name || logical(&c.name) == name)
+        else {
             break;
         };
         calls.push(call);

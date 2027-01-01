@@ -22,7 +22,7 @@ set -- "$p/counter_pair.xum" --lib "$p/counter.xum" --sim "$p/test.jsonl" \
 "$x" wave "$@" --check
 ```
 
-- 指定完整层次，可重复选 `--probe 'top.u.q[1].data[7:4]'`。不给探针默认取顶层端口。也可用 `xumi wave xumi.toml --config NAME --events input.jsonl --out case.vcd`。
+- 指定完整层次，可重复选 `--probe 'top.u.q[1].data[7:4]'`。生成实例可用源码下标 `top.u[1].q`，从索引的 `signal` 读取展开路径。不给探针默认取顶层端口。也可用 `xumi wave xumi.toml --config NAME --events input.jsonl --out case.vcd`。
 - `--events` 显式输入时钟；第 n 行提交前为 `2(n−1)`，提交后为 `2(n−1)+1`，不是纳秒。`--sim` 不推断隐式时钟电平；组合样本和首个复位样本只有后相位。`x` 是未知位，不能补零。
 - `observed` 表示没有逐行核对全部沿后预期。检查故障原件时 `verified=true` 表示文件匹配，故障仍退出 1。输入变化或文件受损报 `E_STALE`，换新路径重采。
 
@@ -35,4 +35,4 @@ s=assets/blink/blink.xum
     --line 1 --column 8
 ```
 
-行和字节列从 1 起；`rtlil`、`gates` 只按行定位。仅 `unique` 是唯一答案。`ambiguous` 或 `needs_instance` 时用实际的 `--instance TOP.PATH` 缩小范围，`unmapped` 时不要猜相邻行。
+行和字节列从 1 起；`rtlil`、`gates` 只按行定位。仅 `unique` 是唯一答案。`ambiguous` 或 `needs_instance` 时用实际的 `--instance TOP.PATH` 缩小范围；生成实例可用 `--instance 'top.u[1]'`，返回映射中的展开路径。`unmapped` 时不要猜相邻行。
