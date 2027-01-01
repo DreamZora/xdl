@@ -217,13 +217,11 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 ## 继续探索
 
-[同宽错接示例](experiments/hdl_history/README.md)：输出第 4 拍才出错，`xumi diff` 在第 2 拍就能查到状态差异。用 [`xumi trace`](docs/stage-161.md) 追到写入源头。
-
-[时钟与复位](docs/clocking.md) · [存储与跨域](docs/storage.md) · [流式接口](stdlib/README.md#传递带类型的数据) · [多文件工程](docs/stage-153.md)<br>
-[静态 LLVM ORC](docs/stage-7d3.md#静态单文件构建) · [外部 RTL](docs/stage-133.md) · [编辑器](docs/stage-162.md) · [Xumi 技能](.agents/skills/xumi/SKILL.md)
+- **设计**　[时钟与复位](docs/clocking.md) · [存储与跨域](docs/storage.md)
+- **调试**　[同宽错接示例](experiments/hdl_history/README.md) · [追踪写入](docs/stage-161.md)
+- **交付**　[固定版 RTL](docs/stage-170.md) · [可改参 SV](docs/stage-171.md)
+- **工具**　[编辑器](docs/stage-162.md) · [Xumi 技能](.agents/skills/xumi/SKILL.md)
 
 ---
 
-[Xumi 0.1.0 Alpha 1 · Linux x86-64](docs/0.1.0-alpha.md) · [固定 RTL 包](docs/stage-170.md) · [可改参 SV](docs/stage-171.md) · [旧版迁移](docs/stage-103-delivery-upgrade.md)
-
-Xumi 自有材料采用 [NCRL 1.0 Draft 12](LICENSE)（源码可用） · [中文译本](LICENSE.zh-CN.md) · [许可范围](RIGHTS.md) · [修改版与编译产物](docs/licensing/README.md)
+[NCRL 1.0 Draft 12](LICENSE) · 源码可用 · [许可说明](docs/licensing/README.md)

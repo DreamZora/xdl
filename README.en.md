@@ -217,13 +217,11 @@ The [Xumi library](experiments/hdl_stream/README.md) (std) used one fewer logic 
 
 ## Explore Xumi
 
-[Swapped bits](experiments/hdl_history/README.md) corrupt the output in cycle 4. `xumi diff` reveals the state change in cycle 2. [`xumi trace`](docs/stage-161.md) follows it back to the write.
-
-[Clocks and resets](docs/clocking.md) · [Memory and CDC](docs/storage.md) · [Streams](stdlib/README.md#传递带类型的数据) · [Projects](docs/stage-153.md)<br>
-[Static LLVM ORC](docs/stage-7d3.md#静态单文件构建) · [External RTL](docs/stage-133.md) · [Editor](docs/stage-162.md) · [Xumi skill](.agents/skills/xumi/SKILL.md)
+- **Design**　[Clocks and resets](docs/clocking.md) · [Memory and CDC](docs/storage.md)
+- **Debug**　[Swapped bits](experiments/hdl_history/README.md) · [Trace a write](docs/stage-161.md)
+- **Export**　[Fixed RTL](docs/stage-170.md) · [Parametric SV](docs/stage-171.md)
+- **Tools**　[Editor](docs/stage-162.md) · [Xumi skill](.agents/skills/xumi/SKILL.md)
 
 ---
 
-[Xumi 0.1.0 Alpha 1 · Linux x86-64](docs/0.1.0-alpha.md) · [Fixed RTL bundles](docs/stage-170.md) · [Parameterized SV](docs/stage-171.md) · [Migrate older projects](docs/stage-103-delivery-upgrade.md)
-
-Xumi sources: [NCRL 1.0 Draft 12](LICENSE) (source-available) · [Scope and third-party notices](RIGHTS.md) · [Modifications and compiler output](docs/licensing/README.md)
+[NCRL 1.0 Draft 12](LICENSE) · Source available · [License guide](docs/licensing/README.md)
