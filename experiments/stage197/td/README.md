@@ -20,3 +20,19 @@
 - 头部必须写对设计顶层、架构、完整料号；单独核对二进制 ID 与高低位顺序。两份灯使用同一顶层名，身份按归档目录而非头部推断。文件内每个字段长度须与已记录布局吻合。
 - 结构与校验分别检查。主帧后是一块 15 字节零，随后依次为结束命令、两块 16 字节全一、四块 1,162 字节全零。原文档的 `78` 与 15 字节对应的是 0x78 位。零块也要核对，不能直接跳过；这里不为未使用的 RAM 或 PLL 模式作保证。
 - 用 [CRC-16/UMTS（BUYPASS）](https://reveng.sourceforge.io/crc-catalogue/16.htm#crc.cat.crc-16-umts)和 [CRC-32/MPEG-2](https://reveng.sourceforge.io/crc-catalogue/17plus.htm#crc.cat.crc-32-mpeg-2) 的公开检验值核对实现。两项文件头校验只用 #7 的定义，不能替代局部 CRC。
+
+## 在获准的 TD 对照主机上运行
+
+从仓库根运行。需要 Linux x86-64、Python 3.10+、bubblewrap 与可用的非特权用户命名空间。只适用于这组 TD 复验的文件布局；`batch` 是私有 `20270101-066b90fb` 原件根目录。每项位于 `<题名>/<预设>-<种子>/td/design.bit`。每次用新的结果目录。
+
+```sh
+umask 077
+mkdir -p .archives/through197/tdframes
+python3 -B -m experiments.stage197.td.frames --samples "$batch" \
+    --out .archives/through197/tdframes/first
+```
+
+[入口](frames.py)沿用 [TD 隔离选项](__main__.py)，只读挂载指定镜像、校验脚本与系统 Python 运行库。无宿主 HOME、授权、数据库、宿主设备和网络。三个设计各取 `default-1` 在内存中注错，依次验证全部故障并恢复。原件、逐项诊断和对照报告只在私有目录中留存。
+
+- 在 `audit.json` 核对 `accepted`、`frames` 和 `failures`。每份失败保留最早一项；不能只统计成功样本。主帧按序号从零开始。成功时 `rejected` 中每个破坏点应出现三次。执行环境错误查 `diagnostics.log`。
+- `deltas` 逐对记录仅换一个自变量时的帧数和逐位差异，不含传输头、校验与填充。若有任何失败，不输出差异比较。核对[适用边界](../../../docs/stage-197-td.md)后才可使用。
