@@ -164,6 +164,30 @@ fn simultaneous_edges_and_stopped_banks_preserve_independent_unknown_bits() {
 }
 
 #[test]
+fn a_reference_clock_neither_supplies_data_nor_extends_a_sampling_domain() {
+    let source = "module Root(in clk:clock,out q:bit){drive q=clk}";
+    assert_eq!(
+        xumi::compile("main", source, &Default::default())
+            .unwrap_err()
+            .code,
+        "E_CLOCK"
+    );
+
+    let b = build(
+        "module Root(in clk:clock,in extra:clock,in rst:reset,out y:bit @d){
+            domain d=rising(clk) reset sync high(rst)
+            sync d {reg v:bit=0 next v=!v drive y=v}
+        }",
+        "module Unused(in x:bit,out y:bit){drive y=x}",
+    );
+    let plan = b.simulation_plan().unwrap();
+    assert_eq!(plan.interpreter().err().unwrap().code, "E_TARGET");
+    #[cfg(feature = "llvm-orc")]
+    assert_eq!(plan.orc().unwrap_err().code, "E_TARGET");
+    plan.event_interpreter().unwrap();
+}
+
+#[test]
 fn explicit_events_required_for_pure_register_clock_domains() {
     let b = build(
         "module Root(in ca:clock,in cb:clock,out a:bit @x,out b:bit @y){

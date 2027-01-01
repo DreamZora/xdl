@@ -74,6 +74,40 @@ fn interpreter_is_the_default_and_selection_requires_one_valid_engine_and_vector
 }
 
 #[test]
+fn a_combinational_reference_clock_does_not_create_edges() {
+    let engine = if cfg!(feature = "llvm-orc") {
+        "orc"
+    } else {
+        "interpreter"
+    };
+    let out = xumi(&[
+        "experiments/stage185/hardware/lanes/lanes.xum",
+        "--sim",
+        "experiments/stage185/project/truth.jsonl",
+        "--engine",
+        engine,
+    ])
+    .output()
+    .unwrap();
+    assert!(out.status.success(), "{out:?}");
+    let mut rows = out
+        .stdout
+        .lines()
+        .map(|line| serde_json::from_str::<Value>(&line.unwrap()).unwrap());
+    for (i, q) in [0, 1, 1, 0].into_iter().enumerate() {
+        assert_eq!(
+            rows.next().unwrap(),
+            json!({"sample":i+1,"before":null,"after":{"q":q}})
+        );
+    }
+    assert_eq!(
+        rows.next().unwrap(),
+        json!({"engine":engine,"status":"ok","samples":4,"checked":4})
+    );
+    assert!(rows.next().is_none());
+}
+
+#[test]
 fn unsupported_orc_requests_fail_instead_of_running_another_engine() {
     let top = "examples/clocks/level.xum";
     let events = "examples/clocks/level.jsonl";

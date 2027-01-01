@@ -21,3 +21,23 @@ GitHub Actions 运行 `cargo test --locked --test project_profiles --test projec
 ```
 
 仅将 `fast` 的 `timing-3` 改为 `timing-2`，复跑第二条应失败于 `implementation / config / fast`；撤回后重跑第二、三条。物理候选、布线、镜像及独立解码另按[主判据](../../../docs/roadmap.md#第一批并行交付)验收。
+
+## 回归预登记：组合工程的 I/O 参考钟
+
+[Actions 53191409910](https://github.com/DreamZora/xumi/actions/runs/53191409910/job/164717434321)
+在冻结的 `a11470cf` 上执行独立工程（含验收入口的修订为 `48b8cf90`）。
+`count_pair.xum:2:30` 的 `clk` 只约束 I/O。两种引擎运行 `--sim` 均在第一行输入前报
+`E_TARGET`，工程新旧两份清单的 `project --write-lock` 也在同处失败，带锁矩阵未执行。
+修复后该题只能计公开回归。以下用已有异或设计复现，不改题目、时序或预期。
+
+- 将[组合电路](../hardware/lanes/lanes.xum)和[四行真值](truth.jsonl)交给解释器及 ORC。
+  `clk` 只定义 1000 ps 的 I/O 参考，不能凭空增加复位或状态；每行 `before` 为空，`q` 依次为 0、1、1、0。
+- 在临时工程中保留相同接口和约束，将异或交给 [demo](demo.xum) 子模块。工程写锁及带锁矩阵的九个配置各核对四行。
+  隐式输入中多给 `clk` 或漏给 `b` 都应报 `E_VECTOR`，定位到出错行，不能改写原锁。
+  `--events` 缺钟仍应报错，给齐电平后按同一真值通过。撤回改动后原锁仍可用。
+- 把时钟当作数据应报 `E_CLOCK`。有同步域时另加一个时钟输入，隐式引擎仍拒绝；
+  [已有异步与双沿用例](../../../tests/orc_semantics.rs)继续走显式事件。
+  [上游条件弧问题](../../../docs/studies/pir-regressions.md)涉及真实时钟路径，这里只检查仿真输入边界，不改时序分析。
+
+复跑：手动 Actions 选 `validation=pir` 检查工程和选档；`validation=standard` 同时运行
+`project_profiles`、`orc_cli` 和 `sim_expansion`，后两组还在 LLVM ORC 作业内执行。

@@ -20,3 +20,20 @@
 - [掩码 RAM](../assets/ram/masked_store.xum)：第 3 拍同址读写，`read_old` 返回 171，低半字写入后第 4 拍读出 166。停读保持，复位清读寄存器，不擦除 RAM。不要把未写存储当成零。若切到 `read_new`，同址结果及端口代价要重新验。
 - [双钟报警](../assets/crossing/alarm_bridge.xum)：源域上升沿锁存报警，目标域下降沿同步。低有效异步断言，各域独立同步释放。事件 7 的同时沿仍采旧值，事件 12 灯亮，事件 13 无沿复位熄灭。这里同步的是持续电平；脉冲、跨域多位数据须改用握手或异步队列，不能逐位套 `sync_level`。
 - `@period(20ns)` 是时序约束，不是仿真时钟发生器。具名域用 `@域名` 标注端口。多钟、异步复位、部分未知值按[显式事件](debug.md)验证。
+
+## 用参考钟约束组合路径
+
+以下电路没有采样沿。`clk` 只给输入、输出的时间预算提供参考，不增加寄存器。
+
+```xumi
+module io_reference[W: pos = 4](in clk: clock, in d: uint[W], out q: uint[W]) {
+    timing {
+        clock clk = period(10ns)
+        input d relative rising(clk) min 0ps max 1ns
+        output q relative rising(clk) min 0ps max 2ns
+    }
+    drive q = d
+}
+```
+
+`--sim` 和默认工程测试给 `{"inputs":{"d":9},"expect":{"q":9}}` 即可。每个样本直接得到结果，`before` 始终为 `null`。多给 `clk` 或漏给 `d` 都会报 `E_VECTOR`。换成 `--events` 时仍须给全电平，例如 `{"inputs":{"clk":0,"d":9},"expect":{"q":9}}`。
