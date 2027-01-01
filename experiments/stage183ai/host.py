@@ -13,7 +13,7 @@ from socketserver import StreamRequestHandler, ThreadingUnixStreamServer
 import subprocess
 from tempfile import TemporaryDirectory
 from threading import Lock, Thread
-from time import monotonic_ns, time_ns
+from time import monotonic_ns, sleep, time_ns
 import zlib
 
 from ..evidence_output import save_report
@@ -61,8 +61,20 @@ def gh(*args, body=None, timeout=60):
     return proc.stdout
 
 
+def fetch(*args):
+    """Retry transient read failures, never a dispatch or a failed evaluation."""
+    for delay in (1, 3, 8):
+        try:
+            return gh(*args)
+        except subprocess.CalledProcessError as ex:
+            if not re.search(rb"HTTP (404|5[0-9]{2})|timed out|connection reset", ex.stderr):
+                raise
+            sleep(delay)
+    return gh(*args)
+
+
 def run_info(run, ref, revision):
-    data = json.loads(gh("api", f"repos/{REPO}/actions/runs/{run}"))
+    data = json.loads(fetch("api", f"repos/{REPO}/actions/runs/{run}"))
     if (data["id"] != run or data["event"] != "workflow_dispatch" or data["head_branch"] != ref
             or data["head_sha"] != revision or data["head_repository"]["full_name"] != REPO
             or data["path"] != ".github/workflows/ci.yml" or data["conclusion"] != "success"):
@@ -81,7 +93,7 @@ def envelope(identity, batch):
 
 def artifact(run, name, filename):
     with TemporaryDirectory() as dest:
-        gh("run", "download", str(run), "-R", REPO, "-n", name, "-D", dest)
+        fetch("run", "download", str(run), "-R", REPO, "-n", name, "-D", dest)
         return (Path(dest) / filename).read_bytes()
 
 
@@ -121,17 +133,24 @@ class Batches:
                     dispatch_ns=monotonic_ns(), watch_ns=None)
         stage = "dispatch"
         try:
-            body = encode({"ai_action": "grade", "ai_payload": payload}).encode()
-            response = gh("workflow", "run", "ci.yml", "-R", REPO, "--ref", self.ref, "--json", body=body)
-            match = re.search(rf"https://github.com/{REPO}/actions/runs/(\d+)\b", response.decode())
-            if not match:
-                raise ValueError("gh did not return a run URL")
-            run = meta["run"] = int(match[1])
+            inputs = {"ai_action": "grade", "ai_payload": payload}
+            body = encode({"ref": self.ref, "inputs": inputs}).encode()
+            response = gh("api", "-X", "POST", "-H", "X-GitHub-Api-Version: 2026-03-10",
+                          f"repos/{REPO}/actions/workflows/ci.yml/dispatches", "--input", "-", body=body)
+            run = meta["run"] = json.loads(response)["workflow_run_id"]
+            if type(run) is not int or run < 1:
+                raise ValueError("invalid dispatch run ID")
             folder = Path("runs") / str(run)
             folder.mkdir()
             print(f"grading {len(batch)} drafts: run {run}", flush=True)
             stage = "watch"
-            gh("run", "watch", str(run), "-R", REPO, "--exit-status", "--compact", timeout=1920)
+            try:
+                gh("run", "watch", str(run), "-R", REPO, "--compact", timeout=1920)
+            except subprocess.CalledProcessError:
+                # Watch may see a newly issued ID before it is available.
+                remote = json.loads(fetch("api", f"repos/{REPO}/actions/runs/{run}"))
+                if remote["status"] != "completed":
+                    gh("run", "watch", str(run), "-R", REPO, "--compact", timeout=1920)
             meta["watch_ns"] = monotonic_ns()
             stage = "identity"
             remote = run_info(run, self.ref, self.identity["revision"])
@@ -140,12 +159,12 @@ class Batches:
             meta["remote"] = remote
             stage = "receipt"
             marks = results(folder, meta, batch)
-        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
+        except Exception as exc:
             # A lost response may still mean GitHub accepted a dispatch. Never
             # issue another run automatically or count transport loss as a miss.
-            print(f"failed {stage} (run {meta['run']}): {exc}", flush=True)
             for _, future in batch:
                 future.set_result((meta, None, stage))
+            print(f"failed {stage} (run {meta['run']}): {exc}", flush=True)
         else:
             for item, future in batch:
                 future.set_result((meta, marks[item["id"]], None))
@@ -224,8 +243,8 @@ class Session:
         sections = [self.public["skill"], p["prompt"], "原稿公开检查：" + p["public"]]
         if p["context"]:
             sections.append(p["context"])
-        if p["extra"]:
-            sections.append("可补读的固定资料：" + "、".join(p["extra"]))
+        names = list(p["extra"]) + list(self.public["references"])
+        sections.append("可补读的固定资料：" + "、".join(names))
         sections.append("仅可编辑 draft/ 下的标记区，保留边界及区外字节。全稿最多 32 KiB UTF-8。")
         sections += [self.numbered(event, name, text) for name, text in p["start"].items()]
         sections.append("补读：more 文件名 或 more public.jsonl；用法：explain 主题；整稿提交：submit。")
@@ -271,6 +290,9 @@ class Session:
                 return self.packet["inputs"]
             if name in self.packet["extra"]:
                 return self.numbered(event, name, self.packet["extra"][name])
+            if name in self.public["references"]:
+                text = self.public["references"][name]
+                return self.numbered(event, name, text) if name.endswith(".xum") else text
         if args == ["submit"] or (action == "more" and len(rest) == 1 and rest[0] in self.packet["start"]):
             try:
                 files = read_draft(self.draft, self.packet["start"])

@@ -32,7 +32,7 @@
 
 ## 主持与封卷
 
-实际会话开始前，冻结候选在同一分支的 `ci.yml` 上手动运行 `ai_action=prepare`。下载该次 `ai183-public` 中的 `packets.json`，用 GitHub CLI 的同一已授权账户主持。要求 `gh workflow run --json` 能返回本次运行 URL。不要在源码树中创建答题目录。
+实际会话开始前，冻结候选在同一分支的 `ci.yml` 上手动运行 `ai_action=prepare`。下载该次 `ai183-public` 中的 `packets.json`，用 GitHub CLI 的同一已授权账户主持。通过 `gh api` 以标准输入调用 [工作流派发 API](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event)，要求返回本次运行号。不要在源码树中创建答题目录。
 
 ```sh
 p=/tmp/paired-183-本次唯一编号

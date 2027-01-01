@@ -37,7 +37,7 @@ def check_assignments(packets):
             raise ValueError(f"repeated assignment: {slot}")
         ids.add(job["id"])
         slots.add(slot)
-        common = {key: job[key] for key in ("kind", "prompt", "start", "inputs", "extra")}
+        common = {key: job[key] for key in ("kind", "prompt", "start", "inputs", "extra", "public")}
         if tasks.setdefault(job["task"], common) != common:
             raise ValueError(f"different materials for {job['task']}")
         if bool(job["context"]) != (job["arm"] == "context"):
