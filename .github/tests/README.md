@@ -31,4 +31,6 @@ python3 -B -m experiments.alpha addon HEAD "$out/xumi-xmake-addon.tar.gz"
 
 ## 在 Actions 中核对两套隔离程序
 
+核对原生物理实现时用 `validation=pir` 检查 PIR、配置回读、两份真实器件子图和[整机压力](../../experiments/stage195/systems/README.md)。用 `physical-kits` 复验[两套解包程序](../../experiments/through197/kits/README.md)的技能、交接、时序与独立解码。用 `targets` 分开测量[无板卡任务](../targets/README.md#在-actions-运行)。`ai196` 仅在[独立题已开放](../../experiments/stage196ai/host/README.md)的固定分支上预检、评分。
+
 手动选择 CI 的 `validation=kits`。两个独立运行器分别构建默认版与静态 LLVM 21 ORC 版，用[隔离验收](../../experiments/stage136delivery/README.md)实际执行解包程序、标准库、宽字和硬件回放。每个作业归档实际修订和验收记录，不发布程序。未选专项时仍运行标准 CI；PR 与 Release 的检查不因手动入口而省略。

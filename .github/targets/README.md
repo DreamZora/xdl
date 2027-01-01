@@ -33,6 +33,9 @@ echo "$out"
 | --- | --- |
 | `187` | 在旧包之外制备试用模式，在 [HX8K](../../experiments/stage187/ice/README.md) 与 [CCGM1A1](../../experiments/stage187/gm/README.md) 独立解码和核对物理位置 |
 | `192` | [单独替换放置算法](../../experiments/stage192/placement/README.md)的两窗完整交付对照。使用原数据包，不计外部工具 |
+| `router` | [更换求解器及线程数](../../experiments/stage192/router/timing.md)，测完整交付和布局布线，另从各个种子的镜像回放 |
+| `193` | [改真值与单比特存储初始化](../../experiments/stage193/README.md)，复核常驻、恢复、全量及回本次数 |
+| `195` | 在两族原包运行[闸机与告警整机](../../experiments/stage195/systems/README.md)，验证副作用、缺时序拒绝和恢复 |
 | `tools` | 两种工具链、上述 HX / UP5K 独立回放和 GateMate 寄存器自检 |
 | `reference` | [GateMate 外部参考计时](../../experiments/stage197/README.md)，单独运行两窗共 28 轮。只测仓库固定的工具链，不能用来判定原生实现或厂商胜负 |
 | `186` | [四器件固定成本与 48 份物理实现](../../experiments/stage186/benchmark/README.md)，另测直接表与相对模板。按族计时，不执行外部 EDA |

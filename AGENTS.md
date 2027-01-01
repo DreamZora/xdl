@@ -96,7 +96,11 @@ Xumi 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 ## 当前入口
 
-[第 184～197 阶段规划](docs/roadmap.md#pir-的实施顺序)：184 先跑通最小 PIR 链路，185 同期准备九档判例，186 采集基线，再共同接入。现行命令仍按 [schema 1](experiments/fabric/contract.md) 和[已验证示例](.agents/skills/xumi/references/implement.md)使用。[安路 EG4S20NG88 与 YADAN](docs/studies/fabric-eg4-yadan.md)为首个新增器件和实板候选。维护者有板，实测未执行；核准连接、恢复方案和操作授权后才可单独上板。TD 只作外部对照，安装包和受限材料不进仓库。
+[第 184～197 阶段](docs/roadmap.md#第-184-至-197-阶段)：原 [schema 1](experiments/fabric/contract.md) 继续支持。新包用 [schema 2](docs/stage-184-description.md)，先 `xumi device check DIR`，再用 [`device inspect`](docs/stage-196-inspect.md) 定位站点、开关或位址。改物理选择须同时核对[九档镜像判据](docs/stage-185-hardware.md)、[时序缺项](docs/stage-189.md)、[硬接口](docs/stage-190-interfaces.md)、[求解器互换](docs/stage-192-routing.md)和[检查点恢复](docs/stage-193.md)。默认与显式求解器、常驻复用与全量交付都要过同一物理检查。
+
+手动 CI 选 `validation=pir` 跑接口、实际九档镜像和整机压力；`physical-kits` 跑[普通与静态 ORC 两套隔离交付](experiments/through197/kits/README.md)。选 `targets` 后按[专项范围](.github/targets/README.md#在-actions-运行)分测两族。独立题先按[预登记](experiments/stage196/README.md)冻结，再走[独立修改协议](experiments/stage196ai/host/README.md)，不得提前读取保留题。
+
+[安路 EG4S20NG88 与 YADAN](docs/studies/fabric-eg4-yadan.md)为首个新增器件和实板候选。维护者有板，实测未执行；核准连接、恢复方案和操作授权后才可单独上板。TD 只作外部对照，安装包和受限材料不进仓库。
 
 [第 173～183 阶段](docs/roadmap.md#第-173-至-183-阶段)的[联合验收](docs/stage-183.md)分开记录原生生产、独立镜像恢复、外部对照和[独立修改](docs/stage-183-ai.md)。**iCE40 和 GateMate 均按无板卡条件验收。** 不采购、不安排上板；实板烧写、上电启动与电气行为记为 `not_run`，不阻塞数字验收。按[分项判据](docs/roadmap.md#第-173-至-183-阶段的共同验收)分别核对模型、布线、时序和位流。[器件复验](.github/targets/README.md)用手动 CI 的 `validation=targets` 和 `target_scope` 选择，183 的保留题只在候选冻结后运行。文件解包成功不能代替解码后行为回放。
 

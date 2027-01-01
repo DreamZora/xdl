@@ -1,6 +1,6 @@
 # 不经过外部综合和布局布线，直接生成配置镜像
 
-用 `xumi device check DIR` 检查器件数据。目录可提供[具名描述](device-description.md) `device.toml`、[可搬移包](device-pack.md)或原 `device.json` 加 `switches.bin`，不能混用。工程设备的 `[config]` 用 `fabric_sha256` 固定原声明身份。引脚由工程指定。以下约束仅用于数字核验，**不是开发板引脚建议**。
+用 `xumi device check DIR` 检查器件数据。要查某一位由谁写、某个站点为何落选，用 [`device inspect`](device-inspect.md)。目录可提供[具名描述](device-description.md) `device.toml`、[可搬移包](device-pack.md)或原 `device.json` 加 `switches.bin`，不能混用。工程设备的 `[config]` 用 `fabric_sha256` 固定原声明身份。引脚由工程指定。以下约束仅用于数字核验，**不是开发板引脚建议**。
 
 要在完整时序约束和模型下比较实际硬件，使用[九档选择](profile.md)。在 `report.json` 看实际获选、备选和失效路径；没有合格方案时修改约束错误或器件数据后重试，不用删检查的办法取得成功。诊断表地址或局部资源冲突见[逻辑映射](logic-mapping.md)和[共享路由](shared-routing.md)。
 

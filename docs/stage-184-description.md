@@ -15,8 +15,8 @@ xumi implement "$d/examples/demo.xum" --device-data "$d" --pins "$d/examples/pin
 
 - `schema=2`，`part`、`package`、`revision` 是非空字符串。用工程设备声明的 `[config].fabric_sha256` 锁定原始 TOML 字节；内联开关也受同一锁约束。[schema 1](../experiments/fabric/contract.md) 仍用 `device.json` 和 `switches.bin`。
 - `wires`、`resources` 是两个具名列表，分别列出导体和排他资源。可选 `regions` 为区域名列表，`pools` 为名字到正整数容量的表。同一类名字不能重复，名字不能含控制字符或首尾空白。
-- `bits` 是配置位总数，地址从 0 开始。`ones` 可列默认置一位，其余为 0。初值可以被显式清零。传输次序见 `[recipe]`，沿用[原生帧规则](../experiments/fabric/encoding.md)。例中 `source=[0,1]` 从第 0 **位**取 1 **字节**，`order="msb"` 把地址 0 放到最高位。编制时令全部配置位为 1，检查最大载荷、条件范围及源覆盖；交付时仍须检查实际配置。
-- 可选 `requires` 是实现必须认识的能力名列表，支持 `logic`、`fixed`、`register`、`routing`、`pools`、`regions`、`timing`、`scenarios`。未知项、错拼字段和缺少必填项都会报错。未列入 `requires` 也不会跳过已写入的规则。
+- `bits` 是配置位总数，地址从 0 开始。`ones` 可列默认置一位，其余为 0。初值可以被显式清零。传输次序见 `[recipe]` 和[分区帧、条件省零与纠错](stage-191.md)。例中 `source=[0,1]` 从第 0 **位**取 1 **字节**，`order="msb"` 把地址 0 放到最高位。编制时令全部配置位为 1，检查最大载荷、条件范围及源覆盖；交付时仍须检查实际配置。
+- 可选 `requires` 是实现必须认识的能力名列表，支持 `logic`、`fixed`、`register`、`routing`、`pools`、`regions`、`timing`、`scenarios`、`groups`、`frames`、`product`、`memory`、`interfaces`。未知项、错拼字段和缺少必填项都会报错。未列入 `requires` 也不会跳过已写入的规则。
 
 ## 一个模式可以在多个位置实例化
 
@@ -26,13 +26,15 @@ xumi implement "$d/examples/demo.xum" --device-data "$d" --pins "$d/examples/pin
 | --- | --- | --- |
 | `input` / `clock` | `output`，分别为数据输入和时钟输入 | O |
 | `output` | `input` | I |
-| `register` | `input`、`clock`、`output`、`edge="rising"` | D、CLK、Q |
+| `register` | `input`、`clock`、`output`、`edge="rising"` | D、CLK、Q，可选 ARST |
+| [`product`](stage-190-dsp.md) | 操作数、符号、位宽与引脚 | 由算术模式决定 |
+| [`memory`](stage-190-storage.md) | 深度、位宽、读写行为、控制和数据端口 | 由端口与掩码合同决定 |
 | `fixed` | `inputs`、`output`、二态字符串 `truth` | I0 起、O |
 | `logic` | `inputs`、`output`、局部图 `nodes` 及其输出 `result` | I0 起、O |
 
-寄存器在上升沿采样，不含额外复位、使能或上电保证。把数据脚取名 `CLK` 不会使它变成时钟。固定函数的第一个输入为行号最低位，按行号递增给出 `truth`；两个输入的与门为 `"0001"`，第一个输入为 1 且第二个为 0 的函数为 `"0100"`。无输入常量写 `inputs=[]` 和一行真值。器件可以没有可编程表。
+寄存器在上升沿采样，默认没有复位脚；可声明 [`async_reset`](stage-190-reset.md) 的实际控制脚、极性和复位值。上电值没有保证。把数据脚取名 `CLK` 不会使它变成时钟。固定函数的第一个输入为行号最低位，按行号递增给出 `truth`；两个输入的与门为 `"0001"`，第一个输入为 1 且第二个为 0 的函数为 `"0100"`。无输入常量写 `inputs=[]` 和一行真值。器件可以没有可编程表。
 
-每个 `[[sites]]` 给出唯一 `name`、引用的 `mode`、整数 `x` 和 `y`、非空 `resources`、全部物理脚到导体的 `pins`。仅输入、输出、时钟模式填写封装脚 `pad`；仅可编程表填写基址 `base`。同一位置的互斥模式用不同站点记录并共用排他资源。可选的 `region` 必须已声明；它标出归属，不会自动产生跨区连线。
+每个 `[[sites]]` 给出唯一 `name`、引用的 `mode`、整数 `x` 和 `y`、非空 `resources`、全部物理脚到导体的 `pins`。仅输入、输出、时钟模式填写封装脚 `pad`；有可编程字段的模式填写基址 `base`。同一位置的互斥模式用不同站点记录并共用排他资源。可选的 `region` 必须已声明；它标出归属，不会自动产生跨区连线。
 
 ### 分表、地址顺序和反相
 

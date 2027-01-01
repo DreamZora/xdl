@@ -21,7 +21,7 @@ xumi implement "$d/examples/demo.xum" --device-data packed --pins "$d/examples/p
 
 ## 编写 schema 2 声明
 
-以[完整示例](../experiments/stage184/description/device.toml)为起点。顶层给出 `schema = 2`、`part`、`package`、`revision`，用 `wires`、`resources` 命名导线与互斥资源，`bits` 是配置位总数，`ones` 列出默认置一的位地址。名字按原文匹配，各自命名空间内不得重名。可用 `requires` 列明必须理解的能力：`logic`、`routing`、`fixed`、`register`、`timing`、`scenarios`、`regions`、`pools`。未知能力和拼错的字段都应在实现前报错。
+以[完整示例](../experiments/stage184/description/device.toml)为起点。顶层给出 `schema = 2`、`part`、`package`、`revision`，用 `wires`、`resources` 命名导线与互斥资源，`bits` 是配置位总数，`ones` 列出默认置一的位地址。名字按原文匹配，各自命名空间内不得重名。可用 `requires` 列明必须理解的能力：`logic`、`routing`、`fixed`、`register`、`timing`、`scenarios`、`regions`、`pools`、`groups`、`frames`、`product`、`memory`、`interfaces`。未知能力和拼错的字段都应在实现前报错。
 
 ### 功能和地址怎样对应
 
@@ -40,7 +40,7 @@ nodes = [{name = "f", op = "table", address = ["high", "low"], offsets = [0, 2, 
 
 - `table` 用连续起点 `start` 或逐行 `offsets` 二选一。`mux` 用 `select/low/high`，`not` 用 `input`，`xor` 用 `left/right`。节点可按名字前向引用，必须无环且通往 `result`。地址和选择不能依赖配置值；每个逻辑行必须归结为一个独立配置位或其反相。不能让两行复用同一位，即使当前设计两行相等。
 - 固定逻辑用 `role="fixed"`、`inputs`、`output` 和按逻辑行号递增的二态 `truth`；两输入与门写 `"0001"`，不设 `base`。同一器件可以有不同输入数的表。稠密真值表按展开行数及求值工作量限额，超限时拒绝，不截短高位。
-- `input` 和 `clock` 模式指定片内 `output`，`output` 模式指定片内 `input`；三者均用站点 `pad` 指明封装脚。寄存器用 `role="register"`，给出 `input/clock/output` 和 `edge="rising"`。当前声明不接受其他寄存器沿。
+- `input` 和 `clock` 模式指定片内 `output`，`output` 模式指定片内 `input`；三者均用站点 `pad` 指明封装脚。寄存器用 `role="register"`，给出 `input/clock/output` 和 `edge="rising"`。可选 [`async_reset`](stage-190-reset.md)；寄存器不接受其他采样沿。
 
 ### 位置、连接和时序按物理名绑定
 
@@ -50,7 +50,7 @@ nodes = [{name = "f", op = "table", address = ["high", "low"], offsets = [0, 2, 
 
 - 用 `timing_source` 标出时序来源。开关 `delay_ps` 和模式的 `arcs` 以整数 ps 表示。组合弧 `comb` 按实际端口连到输出，封装端名为 `PAD`。寄存器 `setup` 从数据脚到时钟脚，可有符号；`tcq` 从时钟脚到输出脚。传播延迟必须为正，开关的 0 表示未知。不同模式的时序分别保留。
 - 多时序角用 `[scenarios]` 的 `source`、正值 `hold_scale_ps/pulse_scale_ps` 和 `corners`。各角按开关名和模式的物理脚名给传播范围 `[min,max]`，不按图下标或归一化端口名填写。见[声明与错误角色对照](../tests/fabric_description.rs)。
-- `[recipe]` 指定字节内位序 `order`、校验算法 `crc` 和 `frames`。帧的 `source=[起始位,字节数]` 与条件 `when=[起始位,位数]` 单位不同。编制时用全置一的配置检查范围和覆盖，编码时再核对实际数据，见[帧与校验](../experiments/fabric/encoding.md)。
+- `[recipe]` 指定字节内位序 `order`、校验算法 `crc` 和 `frames`。帧的 `source=[起始位,字节数]` 与条件 `when=[起始位,位数]` 单位不同。编制时用全置一的配置检查范围和覆盖，编码时再核对实际数据，见[帧与校验](stage-191.md)。
 
 ## 锁定项目与移交包
 
