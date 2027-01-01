@@ -1,0 +1,49 @@
+schema = 2
+part = "fork"
+package = "five"
+revision = "1"
+requires = ["table_tree", "timing"]
+bits = 16
+wires = ["a", "b", "c", "d", "q"]
+resources = ["1", "2", "3", "4", "5", "core"]
+timing_source = "synthetic"
+sites = [
+  {name="a", mode="read", x=0, y=0, pad="1", resources=["1"], pins={out="a"}},
+  {name="b", mode="read", x=0, y=1, pad="2", resources=["2"], pins={out="b"}},
+  {name="c", mode="read", x=0, y=2, pad="3", resources=["3"], pins={out="c"}},
+  {name="d", mode="read", x=0, y=3, pad="4", resources=["4"], pins={out="d"}},
+  {name="q", mode="send", x=2, y=0, pad="5", resources=["5"], pins={sense="q"}},
+  {name="cell", mode="join", x=1, y=0, resources=["core"], pins={A="a",B="b",C="c",D="d",Z="q"}, base=0, writes=[{bit=15,value=true}]},
+]
+
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+frames = [{source=[0,2]}]
+
+[modes.read]
+role = "input"
+output = "out"
+arcs = [{kind="comb", from="PAD", to="out", delay_ps=1}]
+
+[modes.send]
+role = "output"
+input = "sense"
+arcs = [{kind="comb", from="sense", to="PAD", delay_ps=2}]
+
+[modes.join]
+role = "table_tree"
+inputs = ["A","B","C","D"]
+output = "Z"
+result = "root"
+nodes = [
+  {name="root", op="table", address=["right","left"], start=8},
+  {name="left", op="table", address=["B","A"], offsets=[3,0,1,2]},
+  {name="right", op="table", address=["C","D"], start=4},
+]
+arcs = [
+  {kind="comb", from="A", to="Z", delay_ps=3},
+  {kind="comb", from="B", to="Z", delay_ps=4},
+  {kind="comb", from="C", to="Z", delay_ps=5},
+  {kind="comb", from="D", to="Z", delay_ps=6},
+]

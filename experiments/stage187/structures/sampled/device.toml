@@ -1,0 +1,53 @@
+schema = 2
+part = "edge"
+package = "five"
+revision = "1"
+requires = ["registered_table", "timing"]
+bits = 16
+wires = ["a", "b", "c", "src", "clk", "q"]
+resources = ["1", "2", "3", "4", "5", "core"]
+timing_source = "synthetic"
+sites = [
+  {name="a", mode="read", x=0, y=0, pad="1", resources=["1"], pins={out="a"}},
+  {name="b", mode="read", x=0, y=1, pad="2", resources=["2"], pins={out="b"}},
+  {name="c", mode="read", x=0, y=2, pad="3", resources=["3"], pins={out="c"}},
+  {name="clock", mode="tick", x=0, y=3, pad="4", resources=["4"], pins={out="src"}},
+  {name="q", mode="send", x=2, y=0, pad="5", resources=["5"], pins={sense="q"}},
+  {name="cell", mode="hold", x=1, y=0, resources=["core"], pins={A="a",B="b",C="c",capture="clk",held="q"}, base=0, writes=[{bit=15,value=true}]},
+]
+switches = [{name="gate", from="src", to="clk", delay_ps=2, writes=[{bit=8,value=true}]}]
+
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+frames = [{source=[0,2]}]
+
+[modes.read]
+role = "input"
+output = "out"
+arcs = [{kind="comb", from="PAD", to="out", delay_ps=1}]
+
+[modes.tick]
+role = "clock"
+output = "out"
+arcs = [{kind="comb", from="PAD", to="out", delay_ps=1}]
+
+[modes.send]
+role = "output"
+input = "sense"
+arcs = [{kind="comb", from="sense", to="PAD", delay_ps=2}]
+
+[modes.hold]
+role = "registered_table"
+inputs = ["A","B","C"]
+output = "held"
+clock = "capture"
+edge = "rising"
+result = "data"
+nodes = [{name="data", op="table", address=["C","A","B"], offsets=[0,7,2,6,4,5,1,3]}]
+arcs = [
+  {kind="setup", from="A", to="capture", delay_ps=3},
+  {kind="setup", from="B", to="capture", delay_ps=4},
+  {kind="setup", from="C", to="capture", delay_ps=5},
+  {kind="tcq", from="capture", to="held", delay_ps=6},
+]

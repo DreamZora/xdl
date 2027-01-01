@@ -1,0 +1,8 @@
+module demo(in clk:clock, in a:bit @d, in b:bit @d, in c:bit @d, out q:bit @d) {
+    domain d = rising(clk) reset none
+    sync d {
+        reg saved:bit
+        next saved = (a & !b) ^ c
+        drive q = saved
+    }
+}

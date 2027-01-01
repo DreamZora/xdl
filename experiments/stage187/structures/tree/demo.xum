@@ -1,0 +1,3 @@
+module demo(in a:bit, in b:bit, in c:bit, in d:bit, out q:bit) {
+    drive q = (a & !b) & !(c & !d)
+}
