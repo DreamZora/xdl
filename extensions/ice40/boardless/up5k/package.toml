@@ -67,7 +67,7 @@ outputs = ["routed.v"]
 
 [[tasks.route.steps]]
 tool = "iverilog"
-args = ["-DNO_ICE40_DEFAULT_ASSIGNMENTS", "-g2005", "-s", "bench", "-o", "mapped.vvp",
+args = ["-DNO_ICE40_DEFAULT_ASSIGNMENTS", "-DMAPPED", "-g2005", "-s", "bench", "-o", "mapped.vvp",
         "${input.bench}", "map/mapped.v", "${input.model}"]
 outputs = ["mapped.vvp"]
 
@@ -75,7 +75,7 @@ outputs = ["mapped.vvp"]
 tool = "vvp"
 args = ["-N", "mapped.vvp"]
 stdout = "mapped.log"
-contains = { "mapped.log" = ["PASS samples=2399 writes=121"] }
+contains = { "mapped.log" = ["PASS samples=2399 writes=121", "RAM write_edges=800 writes=121 reads=756 holds=42"] }
 
 [[tasks.route.steps]]
 tool = "iverilog"

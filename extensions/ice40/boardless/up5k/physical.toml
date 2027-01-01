@@ -22,12 +22,12 @@ timing = "report.json"
 [[checks]]
 file = "routed.json"
 pointer = "/modules/top/settings/arch.type"
-equals = "up5k"
+selected = "part"
 
 [[checks]]
 file = "routed.json"
 pointer = "/modules/top/settings/arch.package"
-equals = "sg48"
+selected = "package"
 
 [[matches]]
 file = "map/mapped.json"
