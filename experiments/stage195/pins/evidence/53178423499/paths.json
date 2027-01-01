@@ -1,0 +1,998 @@
+{
+  "53175711569": {
+    "toll-2/1/timing-3": [
+      {
+        "check": {
+          "capture_rising": true,
+          "check": "setup",
+          "clock": "clk",
+          "endpoint": "ledger.earned[0]",
+          "launch_rising": true,
+          "missing": null,
+          "path": {
+            "arcs": [
+              {
+                "cell": 12,
+                "delay_ps": 100,
+                "from": "CLK",
+                "kind": "tcq",
+                "to": "Q"
+              },
+              {
+                "cell": 18,
+                "delay_ps": 4400,
+                "from": "I0",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 21,
+                "delay_ps": 2100,
+                "from": "I1",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 12,
+                "delay_ps": 12,
+                "from": "D",
+                "kind": "setup",
+                "to": "CLK"
+              }
+            ],
+            "capture": "clk",
+            "capture_ps": 10,
+            "class": "same_clock",
+            "external_ps": "0",
+            "from": 12,
+            "launch": "clk",
+            "launch_ps": 18,
+            "release_rising": null,
+            "routes": [
+              23,
+              35,
+              10
+            ],
+            "skew_ps": -8,
+            "to": 12
+          },
+          "pin": "D",
+          "reference_ps": "100000",
+          "slack_ps": "89680",
+          "target": "[\"grid\",\"clk\",\"ledger.earned[0]\",\"D\",\"setup\",true,true]"
+        },
+        "names": {
+          "12": "ledger.earned[0]",
+          "18": "$lut27",
+          "21": "$lut33"
+        },
+        "routes": {
+          "23": [
+            "s6034"
+          ],
+          "35": [
+            "s29559"
+          ],
+          "10": [
+            "s29900"
+          ]
+        },
+        "routes_ps": {
+          "23": [
+            20,
+            1400
+          ],
+          "35": [
+            20,
+            1000
+          ],
+          "10": [
+            20,
+            1300
+          ]
+        }
+      }
+    ],
+    "alarm-2/1/timing-3": [
+      {
+        "check": {
+          "capture_rising": true,
+          "check": "setup",
+          "clock": "clk",
+          "endpoint": "sensor.previous",
+          "launch_rising": true,
+          "missing": null,
+          "path": {
+            "arcs": [
+              {
+                "cell": 2,
+                "delay_ps": 20,
+                "from": "PAD",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 16,
+                "delay_ps": 4400,
+                "from": "I0",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 17,
+                "delay_ps": 500,
+                "from": "I3",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 10,
+                "delay_ps": 12,
+                "from": "D",
+                "kind": "setup",
+                "to": "CLK"
+              }
+            ],
+            "capture": "clk",
+            "capture_ps": 10,
+            "class": "input",
+            "external_ps": "100",
+            "from": 2,
+            "launch": "clk",
+            "launch_ps": 0,
+            "release_rising": null,
+            "routes": [
+              18,
+              24,
+              6
+            ],
+            "skew_ps": 10,
+            "to": 10
+          },
+          "pin": "D",
+          "reference_ps": "100000",
+          "slack_ps": "90578",
+          "target": "[\"grid\",\"clk\",\"sensor.previous\",\"D\",\"setup\",true,true]"
+        },
+        "names": {
+          "2": "valid",
+          "16": "$lut18",
+          "17": "$lut27",
+          "10": "sensor.previous"
+        },
+        "routes": {
+          "18": [
+            "s2540"
+          ],
+          "24": [
+            "s21713"
+          ],
+          "6": [
+            "s28929"
+          ]
+        },
+        "routes_ps": {
+          "18": [
+            20,
+            900
+          ],
+          "24": [
+            20,
+            2000
+          ],
+          "6": [
+            20,
+            1500
+          ]
+        }
+      }
+    ],
+    "alarm-10/1/timing-3": [
+      {
+        "check": {
+          "capture_rising": true,
+          "check": "setup",
+          "clock": "clk",
+          "endpoint": "recorder.samples[4]",
+          "launch_rising": true,
+          "missing": null,
+          "path": {
+            "arcs": [
+              {
+                "cell": 2,
+                "delay_ps": 20,
+                "from": "PAD",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 32,
+                "delay_ps": 4400,
+                "from": "I0",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 39,
+                "delay_ps": 500,
+                "from": "I3",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 24,
+                "delay_ps": 12,
+                "from": "D",
+                "kind": "setup",
+                "to": "CLK"
+              }
+            ],
+            "capture": "clk",
+            "capture_ps": 10,
+            "class": "input",
+            "external_ps": "100",
+            "from": 2,
+            "launch": "clk",
+            "launch_ps": 0,
+            "release_rising": null,
+            "routes": [
+              42,
+              72,
+              26
+            ],
+            "skew_ps": 10,
+            "to": 24
+          },
+          "pin": "D",
+          "reference_ps": "100000",
+          "slack_ps": "90678",
+          "target": "[\"grid\",\"clk\",\"recorder.samples[4]\",\"D\",\"setup\",true,true]"
+        },
+        "names": {
+          "2": "valid",
+          "32": "$lut26",
+          "39": "$lut65",
+          "24": "recorder.samples[4]"
+        },
+        "routes": {
+          "42": [
+            "s2604"
+          ],
+          "72": [
+            "s29685"
+          ],
+          "26": [
+            "s45105"
+          ]
+        },
+        "routes_ps": {
+          "42": [
+            20,
+            800
+          ],
+          "72": [
+            20,
+            1900
+          ],
+          "26": [
+            20,
+            1600
+          ]
+        }
+      },
+      {
+        "check": {
+          "capture_rising": true,
+          "check": "setup",
+          "clock": "clk",
+          "endpoint": "recorder.samples[5]",
+          "launch_rising": true,
+          "missing": null,
+          "path": {
+            "arcs": [
+              {
+                "cell": 2,
+                "delay_ps": 20,
+                "from": "PAD",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 32,
+                "delay_ps": 4400,
+                "from": "I0",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 40,
+                "delay_ps": 500,
+                "from": "I3",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 25,
+                "delay_ps": 12,
+                "from": "D",
+                "kind": "setup",
+                "to": "CLK"
+              }
+            ],
+            "capture": "clk",
+            "capture_ps": 10,
+            "class": "input",
+            "external_ps": "100",
+            "from": 2,
+            "launch": "clk",
+            "launch_ps": 0,
+            "release_rising": null,
+            "routes": [
+              42,
+              76,
+              28
+            ],
+            "skew_ps": 10,
+            "to": 25
+          },
+          "pin": "D",
+          "reference_ps": "100000",
+          "slack_ps": "90678",
+          "target": "[\"grid\",\"clk\",\"recorder.samples[5]\",\"D\",\"setup\",true,true]"
+        },
+        "names": {
+          "2": "valid",
+          "32": "$lut26",
+          "40": "$lut66",
+          "25": "recorder.samples[5]"
+        },
+        "routes": {
+          "42": [
+            "s2604"
+          ],
+          "76": [
+            "s29633"
+          ],
+          "28": [
+            "s38722"
+          ]
+        },
+        "routes_ps": {
+          "42": [
+            20,
+            800
+          ],
+          "76": [
+            20,
+            1900
+          ],
+          "28": [
+            20,
+            1600
+          ]
+        }
+      }
+    ],
+    "alarm-15/1/timing-3": [
+      {
+        "check": {
+          "capture_rising": true,
+          "check": "setup",
+          "clock": "clk",
+          "endpoint": "recorder.samples[10]",
+          "launch_rising": true,
+          "missing": null,
+          "path": {
+            "arcs": [
+              {
+                "cell": 2,
+                "delay_ps": 20,
+                "from": "PAD",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 60,
+                "delay_ps": 4400,
+                "from": "I0",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 55,
+                "delay_ps": 500,
+                "from": "I3",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 35,
+                "delay_ps": 12,
+                "from": "D",
+                "kind": "setup",
+                "to": "CLK"
+              }
+            ],
+            "capture": "clk",
+            "capture_ps": 10,
+            "class": "input",
+            "external_ps": "100",
+            "from": 2,
+            "launch": "clk",
+            "launch_ps": 0,
+            "release_rising": null,
+            "routes": [
+              128,
+              111,
+              43
+            ],
+            "skew_ps": 10,
+            "to": 35
+          },
+          "pin": "D",
+          "reference_ps": "100000",
+          "slack_ps": "90278",
+          "target": "[\"grid\",\"clk\",\"recorder.samples[10]\",\"D\",\"setup\",true,true]"
+        },
+        "names": {
+          "2": "valid",
+          "60": "$lut31$copy",
+          "55": "$lut91",
+          "35": "recorder.samples[10]"
+        },
+        "routes": {
+          "128": [
+            "s2612"
+          ],
+          "111": [
+            "s30673"
+          ],
+          "43": [
+            "s46084"
+          ]
+        },
+        "routes_ps": {
+          "128": [
+            20,
+            1600
+          ],
+          "111": [
+            20,
+            1200
+          ],
+          "43": [
+            20,
+            1900
+          ]
+        }
+      },
+      {
+        "check": {
+          "capture_rising": true,
+          "check": "setup",
+          "clock": "clk",
+          "endpoint": "recorder.samples[11]",
+          "launch_rising": true,
+          "missing": null,
+          "path": {
+            "arcs": [
+              {
+                "cell": 2,
+                "delay_ps": 20,
+                "from": "PAD",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 60,
+                "delay_ps": 4400,
+                "from": "I0",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 56,
+                "delay_ps": 500,
+                "from": "I3",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 36,
+                "delay_ps": 12,
+                "from": "D",
+                "kind": "setup",
+                "to": "CLK"
+              }
+            ],
+            "capture": "clk",
+            "capture_ps": 10,
+            "class": "input",
+            "external_ps": "100",
+            "from": 2,
+            "launch": "clk",
+            "launch_ps": 0,
+            "release_rising": null,
+            "routes": [
+              128,
+              115,
+              45
+            ],
+            "skew_ps": 10,
+            "to": 36
+          },
+          "pin": "D",
+          "reference_ps": "100000",
+          "slack_ps": "90278",
+          "target": "[\"grid\",\"clk\",\"recorder.samples[11]\",\"D\",\"setup\",true,true]"
+        },
+        "names": {
+          "2": "valid",
+          "60": "$lut31$copy",
+          "56": "$lut92",
+          "36": "recorder.samples[11]"
+        },
+        "routes": {
+          "128": [
+            "s2612"
+          ],
+          "115": [
+            "s30725"
+          ],
+          "45": [
+            "s52441"
+          ]
+        },
+        "routes_ps": {
+          "128": [
+            20,
+            1600
+          ],
+          "115": [
+            20,
+            1200
+          ],
+          "45": [
+            20,
+            1900
+          ]
+        }
+      }
+    ]
+  },
+  "53178423499": {
+    "toll-2/1/timing-3": [
+      {
+        "check": {
+          "capture_rising": true,
+          "check": "setup",
+          "clock": "clk",
+          "endpoint": "ledger.earned[0]",
+          "launch_rising": true,
+          "missing": null,
+          "path": {
+            "arcs": [
+              {
+                "cell": 12,
+                "delay_ps": 100,
+                "from": "CLK",
+                "kind": "tcq",
+                "to": "Q"
+              },
+              {
+                "cell": 18,
+                "delay_ps": 4400,
+                "from": "I0",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 21,
+                "delay_ps": 500,
+                "from": "I3",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 12,
+                "delay_ps": 12,
+                "from": "D",
+                "kind": "setup",
+                "to": "CLK"
+              }
+            ],
+            "capture": "clk",
+            "capture_ps": 10,
+            "class": "same_clock",
+            "external_ps": "0",
+            "from": 12,
+            "launch": "clk",
+            "launch_ps": 18,
+            "release_rising": null,
+            "routes": [
+              23,
+              36,
+              10
+            ],
+            "skew_ps": -8,
+            "to": 12
+          },
+          "pin": "D",
+          "reference_ps": "100000",
+          "slack_ps": "91280",
+          "target": "[\"grid\",\"clk\",\"ledger.earned[0]\",\"D\",\"setup\",true,true]"
+        },
+        "names": {
+          "12": "ledger.earned[0]",
+          "18": "$lut27",
+          "21": "$lut33"
+        },
+        "routes": {
+          "23": [
+            "s6524"
+          ],
+          "36": [
+            "s29561"
+          ],
+          "10": [
+            "s29901"
+          ]
+        },
+        "routes_ps": {
+          "23": [
+            20,
+            1300
+          ],
+          "36": [
+            20,
+            1200
+          ],
+          "10": [
+            20,
+            1200
+          ]
+        }
+      }
+    ],
+    "alarm-2/1/timing-3": [
+      {
+        "check": {
+          "capture_rising": true,
+          "check": "setup",
+          "clock": "clk",
+          "endpoint": "recorder.samples[0]",
+          "launch_rising": true,
+          "missing": null,
+          "path": {
+            "arcs": [
+              {
+                "cell": 4,
+                "delay_ps": 20,
+                "from": "PAD",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 16,
+                "delay_ps": 2100,
+                "from": "I1",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 19,
+                "delay_ps": 500,
+                "from": "I3",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 12,
+                "delay_ps": 12,
+                "from": "D",
+                "kind": "setup",
+                "to": "CLK"
+              }
+            ],
+            "capture": "clk",
+            "capture_ps": 10,
+            "class": "input",
+            "external_ps": "100",
+            "from": 4,
+            "launch": "clk",
+            "launch_ps": 0,
+            "release_rising": null,
+            "routes": [
+              18,
+              32,
+              10
+            ],
+            "skew_ps": 10,
+            "to": 12
+          },
+          "pin": "D",
+          "reference_ps": "100000",
+          "slack_ps": "92778",
+          "target": "[\"grid\",\"clk\",\"recorder.samples[0]\",\"D\",\"setup\",true,true]"
+        },
+        "names": {
+          "4": "go",
+          "16": "$lut18",
+          "19": "$lut29",
+          "12": "recorder.samples[0]"
+        },
+        "routes": {
+          "18": [
+            "s3633"
+          ],
+          "32": [
+            "s35433"
+          ],
+          "10": [
+            "s28920"
+          ]
+        },
+        "routes_ps": {
+          "18": [
+            20,
+            1600
+          ],
+          "32": [
+            20,
+            1800
+          ],
+          "10": [
+            20,
+            1100
+          ]
+        }
+      }
+    ],
+    "alarm-10/1/timing-3": [
+      {
+        "check": {
+          "capture_rising": true,
+          "check": "setup",
+          "clock": "clk",
+          "endpoint": "sensor.previous",
+          "launch_rising": true,
+          "missing": null,
+          "path": {
+            "arcs": [
+              {
+                "cell": 18,
+                "delay_ps": 100,
+                "from": "CLK",
+                "kind": "tcq",
+                "to": "Q"
+              },
+              {
+                "cell": 33,
+                "delay_ps": 4400,
+                "from": "I0",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 18,
+                "delay_ps": 12,
+                "from": "D",
+                "kind": "setup",
+                "to": "CLK"
+              }
+            ],
+            "capture": "clk",
+            "capture_ps": 10,
+            "class": "same_clock",
+            "external_ps": "0",
+            "from": 18,
+            "launch": "clk",
+            "launch_ps": 18,
+            "release_rising": null,
+            "routes": [
+              45,
+              14
+            ],
+            "skew_ps": -8,
+            "to": 18
+          },
+          "pin": "D",
+          "reference_ps": "100000",
+          "slack_ps": "91980",
+          "target": "[\"grid\",\"clk\",\"sensor.previous\",\"D\",\"setup\",true,true]"
+        },
+        "names": {
+          "18": "sensor.previous",
+          "33": "$lut59"
+        },
+        "routes": {
+          "45": [
+            "s5058"
+          ],
+          "14": [
+            "s29898"
+          ]
+        },
+        "routes_ps": {
+          "45": [
+            20,
+            2000
+          ],
+          "14": [
+            20,
+            1500
+          ]
+        }
+      },
+      {
+        "check": {
+          "capture_rising": true,
+          "check": "setup",
+          "clock": "clk",
+          "endpoint": "recorder.samples[5]",
+          "launch_rising": true,
+          "missing": null,
+          "path": {
+            "arcs": [
+              {
+                "cell": 25,
+                "delay_ps": 100,
+                "from": "CLK",
+                "kind": "tcq",
+                "to": "Q"
+              },
+              {
+                "cell": 40,
+                "delay_ps": 4400,
+                "from": "I0",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 25,
+                "delay_ps": 12,
+                "from": "D",
+                "kind": "setup",
+                "to": "CLK"
+              }
+            ],
+            "capture": "clk",
+            "capture_ps": 10,
+            "class": "same_clock",
+            "external_ps": "0",
+            "from": 25,
+            "launch": "clk",
+            "launch_ps": 18,
+            "release_rising": null,
+            "routes": [
+              73,
+              28
+            ],
+            "skew_ps": -8,
+            "to": 25
+          },
+          "pin": "D",
+          "reference_ps": "100000",
+          "slack_ps": "91980",
+          "target": "[\"grid\",\"clk\",\"recorder.samples[5]\",\"D\",\"setup\",true,true]"
+        },
+        "names": {
+          "25": "recorder.samples[5]",
+          "40": "$lut66"
+        },
+        "routes": {
+          "73": [
+            "s11878"
+          ],
+          "28": [
+            "s25012"
+          ]
+        },
+        "routes_ps": {
+          "73": [
+            20,
+            1800
+          ],
+          "28": [
+            20,
+            1700
+          ]
+        }
+      }
+    ],
+    "alarm-15/1/timing-3": [
+      {
+        "check": {
+          "capture_rising": true,
+          "check": "setup",
+          "clock": "clk",
+          "endpoint": "recorder.samples[5]",
+          "launch_rising": true,
+          "missing": null,
+          "path": {
+            "arcs": [
+              {
+                "cell": 24,
+                "delay_ps": 100,
+                "from": "CLK",
+                "kind": "tcq",
+                "to": "Q"
+              },
+              {
+                "cell": 42,
+                "delay_ps": 1800,
+                "from": "I2",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 50,
+                "delay_ps": 500,
+                "from": "I3",
+                "kind": "comb",
+                "to": "O"
+              },
+              {
+                "cell": 30,
+                "delay_ps": 12,
+                "from": "D",
+                "kind": "setup",
+                "to": "CLK"
+              }
+            ],
+            "capture": "clk",
+            "capture_ps": 10,
+            "class": "same_clock",
+            "external_ps": "0",
+            "from": 24,
+            "launch": "clk",
+            "launch_ps": 18,
+            "release_rising": null,
+            "routes": [
+              58,
+              91,
+              33
+            ],
+            "skew_ps": -8,
+            "to": 30
+          },
+          "pin": "D",
+          "reference_ps": "100000",
+          "slack_ps": "91980",
+          "target": "[\"grid\",\"clk\",\"recorder.samples[5]\",\"D\",\"setup\",true,true]"
+        },
+        "names": {
+          "24": "sensor.raised",
+          "42": "$lut31",
+          "50": "$lut86",
+          "30": "recorder.samples[5]"
+        },
+        "routes": {
+          "58": [
+            "s6040"
+          ],
+          "91": [
+            "s30135"
+          ],
+          "33": [
+            "s40192"
+          ]
+        },
+        "routes_ps": {
+          "58": [
+            20,
+            2000
+          ],
+          "91": [
+            20,
+            1700
+          ],
+          "33": [
+            20,
+            1900
+          ]
+        }
+      }
+    ]
+  }
+}

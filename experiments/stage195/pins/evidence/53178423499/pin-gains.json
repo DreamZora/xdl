@@ -1,0 +1,515 @@
+{
+  "toll-2/1/area-1": {
+    "original_candidates": 24,
+    "all_candidates": 48,
+    "before": "compact-swap",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 89680,
+    "new_setup_ps": 91280,
+    "gain_ps": 1600,
+    "old_tables": 9,
+    "new_tables": 9,
+    "limiting": [
+      "ledger.earned[0]"
+    ]
+  },
+  "toll-2/1/area-2": {
+    "original_candidates": 24,
+    "all_candidates": 48,
+    "before": "compact-swap",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 89680,
+    "new_setup_ps": 91280,
+    "gain_ps": 1600,
+    "old_tables": 9,
+    "new_tables": 9,
+    "limiting": [
+      "ledger.earned[0]"
+    ]
+  },
+  "toll-2/1/area-3": {
+    "original_candidates": 24,
+    "all_candidates": 48,
+    "before": "compact-swap",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 89680,
+    "new_setup_ps": 91280,
+    "gain_ps": 1600,
+    "old_tables": 9,
+    "new_tables": 9,
+    "limiting": [
+      "ledger.earned[0]"
+    ]
+  },
+  "toll-2/1/balanced-1": {
+    "original_candidates": 24,
+    "all_candidates": 48,
+    "before": "compact-swap",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 89680,
+    "new_setup_ps": 91280,
+    "gain_ps": 1600,
+    "old_tables": 9,
+    "new_tables": 9,
+    "limiting": [
+      "ledger.earned[0]"
+    ]
+  },
+  "toll-2/1/balanced-2": {
+    "original_candidates": 24,
+    "all_candidates": 48,
+    "before": "compact-swap",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 89680,
+    "new_setup_ps": 91280,
+    "gain_ps": 1600,
+    "old_tables": 9,
+    "new_tables": 9,
+    "limiting": [
+      "ledger.earned[0]"
+    ]
+  },
+  "toll-2/1/balanced-3": {
+    "original_candidates": 24,
+    "all_candidates": 48,
+    "before": "compact-swap",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 89680,
+    "new_setup_ps": 91280,
+    "gain_ps": 1600,
+    "old_tables": 9,
+    "new_tables": 9,
+    "limiting": [
+      "ledger.earned[0]"
+    ]
+  },
+  "toll-2/1/timing-1": {
+    "original_candidates": 24,
+    "all_candidates": 48,
+    "before": "compact-swap",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 89680,
+    "new_setup_ps": 91280,
+    "gain_ps": 1600,
+    "old_tables": 9,
+    "new_tables": 9,
+    "limiting": [
+      "ledger.earned[0]"
+    ]
+  },
+  "toll-2/1/timing-2": {
+    "original_candidates": 24,
+    "all_candidates": 48,
+    "before": "compact-swap",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 89680,
+    "new_setup_ps": 91280,
+    "gain_ps": 1600,
+    "old_tables": 9,
+    "new_tables": 9,
+    "limiting": [
+      "ledger.earned[0]"
+    ]
+  },
+  "toll-2/1/timing-3": {
+    "original_candidates": 24,
+    "all_candidates": 48,
+    "before": "compact-swap",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 89680,
+    "new_setup_ps": 91280,
+    "gain_ps": 1600,
+    "old_tables": 9,
+    "new_tables": 9,
+    "limiting": [
+      "ledger.earned[0]"
+    ]
+  },
+  "alarm-2/1/area-1": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 90578,
+    "new_setup_ps": 92778,
+    "gain_ps": 2200,
+    "old_tables": 7,
+    "new_tables": 7,
+    "limiting": [
+      "recorder.samples[0]"
+    ]
+  },
+  "alarm-2/1/area-2": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 90578,
+    "new_setup_ps": 92778,
+    "gain_ps": 2200,
+    "old_tables": 7,
+    "new_tables": 7,
+    "limiting": [
+      "recorder.samples[0]"
+    ]
+  },
+  "alarm-2/1/area-3": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 90578,
+    "new_setup_ps": 92778,
+    "gain_ps": 2200,
+    "old_tables": 7,
+    "new_tables": 7,
+    "limiting": [
+      "recorder.samples[0]"
+    ]
+  },
+  "alarm-2/1/balanced-1": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 90578,
+    "new_setup_ps": 92778,
+    "gain_ps": 2200,
+    "old_tables": 7,
+    "new_tables": 7,
+    "limiting": [
+      "recorder.samples[0]"
+    ]
+  },
+  "alarm-2/1/balanced-2": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 90578,
+    "new_setup_ps": 92778,
+    "gain_ps": 2200,
+    "old_tables": 7,
+    "new_tables": 7,
+    "limiting": [
+      "recorder.samples[0]"
+    ]
+  },
+  "alarm-2/1/balanced-3": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 90578,
+    "new_setup_ps": 92778,
+    "gain_ps": 2200,
+    "old_tables": 7,
+    "new_tables": 7,
+    "limiting": [
+      "recorder.samples[0]"
+    ]
+  },
+  "alarm-2/1/timing-1": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 90578,
+    "new_setup_ps": 92778,
+    "gain_ps": 2200,
+    "old_tables": 7,
+    "new_tables": 7,
+    "limiting": [
+      "recorder.samples[0]"
+    ]
+  },
+  "alarm-2/1/timing-2": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 90578,
+    "new_setup_ps": 92778,
+    "gain_ps": 2200,
+    "old_tables": 7,
+    "new_tables": 7,
+    "limiting": [
+      "recorder.samples[0]"
+    ]
+  },
+  "alarm-2/1/timing-3": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 90578,
+    "new_setup_ps": 92778,
+    "gain_ps": 2200,
+    "old_tables": 7,
+    "new_tables": 7,
+    "limiting": [
+      "recorder.samples[0]"
+    ]
+  },
+  "alarm-10/1/area-1": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-arrival",
+    "old_setup_ps": 90678,
+    "new_setup_ps": 91978,
+    "gain_ps": 1300,
+    "old_tables": 15,
+    "new_tables": 15,
+    "limiting": [
+      "recorder.samples[5]",
+      "recorder.samples[1]"
+    ]
+  },
+  "alarm-10/1/area-2": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-arrival",
+    "old_setup_ps": 90678,
+    "new_setup_ps": 91978,
+    "gain_ps": 1300,
+    "old_tables": 15,
+    "new_tables": 15,
+    "limiting": [
+      "recorder.samples[5]",
+      "recorder.samples[1]"
+    ]
+  },
+  "alarm-10/1/area-3": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-arrival",
+    "old_setup_ps": 90678,
+    "new_setup_ps": 91978,
+    "gain_ps": 1300,
+    "old_tables": 15,
+    "new_tables": 15,
+    "limiting": [
+      "recorder.samples[5]",
+      "recorder.samples[1]"
+    ]
+  },
+  "alarm-10/1/balanced-1": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-arrival",
+    "old_setup_ps": 90678,
+    "new_setup_ps": 91978,
+    "gain_ps": 1300,
+    "old_tables": 15,
+    "new_tables": 15,
+    "limiting": [
+      "recorder.samples[5]",
+      "recorder.samples[1]"
+    ]
+  },
+  "alarm-10/1/balanced-2": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-arrival",
+    "old_setup_ps": 90678,
+    "new_setup_ps": 91978,
+    "gain_ps": 1300,
+    "old_tables": 15,
+    "new_tables": 15,
+    "limiting": [
+      "recorder.samples[5]",
+      "recorder.samples[1]"
+    ]
+  },
+  "alarm-10/1/balanced-3": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-arrival",
+    "old_setup_ps": 90678,
+    "new_setup_ps": 91978,
+    "gain_ps": 1300,
+    "old_tables": 15,
+    "new_tables": 15,
+    "limiting": [
+      "recorder.samples[5]",
+      "recorder.samples[1]"
+    ]
+  },
+  "alarm-10/1/timing-1": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-arrival",
+    "old_setup_ps": 90678,
+    "new_setup_ps": 91978,
+    "gain_ps": 1300,
+    "old_tables": 15,
+    "new_tables": 15,
+    "limiting": [
+      "recorder.samples[5]",
+      "recorder.samples[1]"
+    ]
+  },
+  "alarm-10/1/timing-2": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-arrival",
+    "old_setup_ps": 90678,
+    "new_setup_ps": 91978,
+    "gain_ps": 1300,
+    "old_tables": 15,
+    "new_tables": 15,
+    "limiting": [
+      "recorder.samples[5]",
+      "recorder.samples[1]"
+    ]
+  },
+  "alarm-10/1/timing-3": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-swap-arrival-replicated",
+    "old_setup_ps": 90678,
+    "new_setup_ps": 91980,
+    "gain_ps": 1302,
+    "old_tables": 15,
+    "new_tables": 16,
+    "limiting": [
+      "sensor.previous",
+      "recorder.samples[5]"
+    ]
+  },
+  "alarm-15/1/area-1": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 90178,
+    "new_setup_ps": 91980,
+    "gain_ps": 1802,
+    "old_tables": 20,
+    "new_tables": 20,
+    "limiting": [
+      "recorder.samples[5]"
+    ]
+  },
+  "alarm-15/1/area-2": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 90178,
+    "new_setup_ps": 91980,
+    "gain_ps": 1802,
+    "old_tables": 20,
+    "new_tables": 20,
+    "limiting": [
+      "recorder.samples[5]"
+    ]
+  },
+  "alarm-15/1/area-3": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 90178,
+    "new_setup_ps": 91980,
+    "gain_ps": 1802,
+    "old_tables": 20,
+    "new_tables": 20,
+    "limiting": [
+      "recorder.samples[5]"
+    ]
+  },
+  "alarm-15/1/balanced-1": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 90178,
+    "new_setup_ps": 91980,
+    "gain_ps": 1802,
+    "old_tables": 20,
+    "new_tables": 20,
+    "limiting": [
+      "recorder.samples[5]"
+    ]
+  },
+  "alarm-15/1/balanced-2": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 90178,
+    "new_setup_ps": 91980,
+    "gain_ps": 1802,
+    "old_tables": 20,
+    "new_tables": 20,
+    "limiting": [
+      "recorder.samples[5]"
+    ]
+  },
+  "alarm-15/1/balanced-3": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 90178,
+    "new_setup_ps": 91980,
+    "gain_ps": 1802,
+    "old_tables": 20,
+    "new_tables": 20,
+    "limiting": [
+      "recorder.samples[5]"
+    ]
+  },
+  "alarm-15/1/timing-1": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 90178,
+    "new_setup_ps": 91980,
+    "gain_ps": 1802,
+    "old_tables": 20,
+    "new_tables": 20,
+    "limiting": [
+      "recorder.samples[5]"
+    ]
+  },
+  "alarm-15/1/timing-2": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact-replicated",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 90278,
+    "new_setup_ps": 91980,
+    "gain_ps": 1702,
+    "old_tables": 21,
+    "new_tables": 20,
+    "limiting": [
+      "recorder.samples[5]"
+    ]
+  },
+  "alarm-15/1/timing-3": {
+    "original_candidates": 32,
+    "all_candidates": 64,
+    "before": "compact-replicated",
+    "after": "compact-swap-arrival",
+    "old_setup_ps": 90278,
+    "new_setup_ps": 91980,
+    "gain_ps": 1702,
+    "old_tables": 21,
+    "new_tables": 20,
+    "limiting": [
+      "recorder.samples[5]"
+    ]
+  }
+}
