@@ -4,8 +4,8 @@
 pub mod incremental;
 mod selection;
 use super::{
-    description::Description, encode, pnr, profile::Profile, synth, timing, Circuit, Device, Graph,
-    Layout, PinMap, Wire,
+    description::Description, encode, joint::Decisions, pnr, profile::Profile, synth, timing,
+    Circuit, Device, Graph, Layout, PinMap, Wire,
 };
 use crate::{ir::Design, timing::TimingIr};
 use serde_json::Value;
@@ -168,49 +168,66 @@ pub struct Delivery {
 // the selected algorithm nor a cached report is evidence of feasibility.
 type Checked<'a> = (Configuration<'a>, Value, BTreeMap<String, u64>);
 
-fn check_layout<'a>(
-    problem: Mapping<'a>,
-    layout: Layout,
-    bindings: &Value,
-    constraints: &TimingIr,
-) -> Result<Checked<'a>, String> {
-    let checked = Physical { problem, layout }.verify()?;
-    let p = &checked.physical.problem;
-    let device = p.fabric.device;
-    let graph = p.fabric.graph;
-    super::interface::verify(device, bindings, p.circuit, checked.layout())?;
-    let mut occupied = if bindings.is_null() {
-        BTreeMap::new()
-    } else {
-        super::joint::verify_bits(
-            p.circuit,
-            device,
-            graph,
-            checked.layout(),
-            bindings,
-            &checked.bits,
-        )?
-    };
-    if occupied.is_empty() {
-        let units = checked
-            .layout()
-            .sites
-            .iter()
-            .map(|&i| &device.sites[i])
-            .filter(|s| s.pad.is_none())
-            .map(|s| s.resources.len() as u64)
-            .sum();
-        occupied.insert("core".into(), units);
+struct Checks<'a> {
+    bindings: &'a Value,
+    rules: Option<Decisions<'a>>,
+}
+
+impl<'a> Checks<'a> {
+    fn new(fabric: &Fabric<'a>, bindings: &'a Value) -> Result<Self, String> {
+        let rules = if bindings.is_null() {
+            None
+        } else {
+            Some(Decisions::new(fabric.device, fabric.graph, bindings)?)
+        };
+        Ok(Self { bindings, rules })
     }
-    let analysis = timing::analyze_bound(
-        device,
-        graph,
-        p.circuit,
-        checked.layout(),
-        constraints,
-        bindings,
-    )?;
-    Ok((checked, analysis, occupied))
+
+    fn physical<'p>(
+        &self,
+        problem: Mapping<'p>,
+        layout: Layout,
+    ) -> Result<(Configuration<'p>, BTreeMap<String, u64>), String> {
+        let checked = Physical { problem, layout }.verify()?;
+        let p = &checked.physical.problem;
+        let device = p.fabric.device;
+        super::interface::verify(device, self.bindings, p.circuit, checked.layout())?;
+        let mut occupied = match &self.rules {
+            Some(rules) => rules.verify_bits(p.circuit, checked.layout(), &checked.bits)?,
+            None => BTreeMap::new(),
+        };
+        if occupied.is_empty() {
+            let units = checked
+                .layout()
+                .sites
+                .iter()
+                .map(|&i| &device.sites[i])
+                .filter(|s| s.pad.is_none())
+                .map(|s| s.resources.len() as u64)
+                .sum();
+            occupied.insert("core".into(), units);
+        }
+        Ok((checked, occupied))
+    }
+
+    fn check<'p>(
+        &self,
+        problem: Mapping<'p>,
+        layout: Layout,
+        constraints: &TimingIr,
+    ) -> Result<Checked<'p>, String> {
+        let (checked, occupied) = self.physical(problem, layout)?;
+        let p = &checked.physical.problem;
+        let analysis = timing::analyze_bound(
+            p.fabric.device,
+            p.fabric.graph,
+            p.circuit,
+            checked.layout(),
+            constraints,
+            self.bindings,
+        )?;
+        Ok((checked, analysis, occupied))
+    }
 }
 
 impl Synthesis<'_> {

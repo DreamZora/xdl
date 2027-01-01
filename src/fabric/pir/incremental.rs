@@ -1,6 +1,6 @@
 //! Retain a proposal, never an authorization to encode. The current source
 //! owns the concrete cells, parameters and net IDs, including after restart.
-use super::{check_layout, selection, Algorithm, Delivery, Fabric, Mapping, Synthesis};
+use super::{selection, Algorithm, Checks, Delivery, Fabric, Mapping, Synthesis};
 use crate::fabric::{pnr::BranchRouter, Circuit, Layout, Net, PinMap, Wire, Write};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -207,7 +207,8 @@ impl Proposal {
             layout = repaired;
             router = Some(json!(stats));
         }
-        let (checked, analysis, _) = check_layout(problem, layout, bindings, view.timing)?;
+        let (checked, analysis, _) =
+            Checks::new(fabric, bindings)?.check(problem, layout, view.timing)?;
         let image = checked.encode()?;
         let layout = checked.physical.layout;
         let reuse = json!({
