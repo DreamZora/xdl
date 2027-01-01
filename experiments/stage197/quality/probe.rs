@@ -1,4 +1,4 @@
-//! Separate pass measurements for the two single-file schema-1 projects.
+//! Separate pass measurements for the two single-file GateMate projects.
 //! Run only after CLI delivery. No probe data is fed into either implementation.
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -48,9 +48,32 @@ fn main() -> Result<(), Box<dyn Error>> {
     )?;
     let fabric = pir::Fabric::new(&device, &graph);
     let device_ns = start.elapsed().as_nanos();
-    let start = Instant::now();
-    let circuit = synth::synthesize(&design, &device)?;
-    let map_ns = start.elapsed().as_nanos();
+    // On schema 2 the first logical cover need not route. Run the full
+    // default selection from source before looking at any CLI products.
+    let (circuit, map_ns, selection) = if device.schema == 2 {
+        let view = pir::Synthesis {
+            design: &design,
+            timing: &build.timing,
+        };
+        let start = Instant::now();
+        let chosen = view.run_indexed(&fabric, &Value::Null, &pins, seed, None, None)?;
+        let selection_ns = start.elapsed().as_nanos();
+        // Time candidate generation separately. The next measurements use
+        // the actual winner, including one synthesized only during search.
+        let start = Instant::now();
+        let covers = synth::alternatives(&design, &device)?;
+        let map_ns = start.elapsed().as_nanos();
+        let names: Vec<_> = covers.into_iter().map(|(name, _)| name).collect();
+        let record = json!({
+            "mapping": chosen.mapping, "direct_covers": names, "selection_encode_ns": selection_ns
+        });
+        let check = (record, chosen.layout, chosen.analysis, chosen.image);
+        (chosen.circuit, map_ns, Some(check))
+    } else {
+        let start = Instant::now();
+        let circuit = synth::synthesize(&design, &device)?;
+        (circuit, start.elapsed().as_nanos(), None)
+    };
     let start = Instant::now();
     let mapping = pir::Mapping {
         circuit: &circuit,
@@ -71,19 +94,27 @@ fn main() -> Result<(), Box<dyn Error>> {
     let pack_write_ns = start.elapsed().as_nanos();
 
     let report: Value = serde_json::from_slice(&fs::read(product.join("report.json"))?)?;
+    let layout_bytes = serde_json::to_vec(checked.layout())?;
     if serde_json::to_vec(&circuit)? != fs::read(product.join("circuit.json"))?
-        || serde_json::to_vec(checked.layout())? != fs::read(product.join("layout.json"))?
+        || layout_bytes != fs::read(product.join("layout.json"))?
         || analysis != report["timing_analysis"]
         || image != fs::read(product.join("image.bit"))?
         || image != fs::read("probe.bit")?
     {
         return Err("probe and CLI products differ".into());
     }
-    println!(
-        "{}",
-        json!({"frontend_ns":frontend_ns, "device_ns":device_ns, "map_ns":map_ns,
-               "pnr_ns":pnr_ns, "configure_ns":configure_ns, "timing_ns":timing_ns,
-               "pack_write_ns":pack_write_ns})
-    );
+    let mut result = json!({"frontend_ns":frontend_ns, "device_ns":device_ns, "map_ns":map_ns,
+                            "pnr_ns":pnr_ns, "configure_ns":configure_ns, "timing_ns":timing_ns,
+                            "pack_write_ns":pack_write_ns});
+    if let Some((record, layout, timing, encoded)) = selection {
+        if report["mapping"] != record["mapping"] {
+            return Err("probe and CLI mapping differ".into());
+        }
+        if serde_json::to_vec(&layout)? != layout_bytes || timing != analysis || encoded != image {
+            return Err("winner replay differs from full selection".into());
+        }
+        result["selection"] = record;
+    }
+    println!("{result}");
     Ok(())
 }

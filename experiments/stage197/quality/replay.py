@@ -207,6 +207,10 @@ def decode(image, pins, design, out, *, reject=None, sources=check.HERE.parent):
     require(view.clock == "clk" and view.counts["ram"] == CASES[design]["brams"]
             and view.counts["ff"] == CASES[design]["flops"], ("resource mismatch", view.counts))
     edge = sorted(key for key in view.used if key[2].startswith(("BES.CPE_", "LES.CPE_")))
+    # Count configured CPE slots, not logical functions. Bridges, pass-throughs
+    # and multiple functions sharing a slot must use the same physical basis.
+    slots = {(tile, key[:4]) for tile, fields in view.tiles.items()
+             for key, value in fields.items() if value and re.match(r"CPE[1-4]\.", key)}
     return dict(result=log.splitlines()[0], clock=view.clock, counts=view.counts, pins=len(view.pins),
-                edge_inputs=edge,
+                edge_inputs=edge, cpe_slots=len(slots),
                 terminals=len(view.requests), reached_wires=len(view.used), routing="independent")

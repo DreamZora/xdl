@@ -5,6 +5,7 @@ xumi=$(realpath -e "${1:?release xumi}")
 data=$(realpath -e "${2:?device data root}")
 out=$(realpath -m "${3:?new output directory}")
 mkdir "$out"
+bash experiments/stage187/gm/package.sh "$data" --sampled | tee "$out/sampled.json"
 tmp=$(mktemp -d "$RUNNER_TEMP/gm-ug1002.XXXXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT
 url=https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2027-01-01/oss-cad-suite-linux-x64-20270101.tgz

@@ -1,6 +1,6 @@
 # GateMate：从厂家推荐套件到独立回读
 
-**两窗 84 轮全部通过独立回放。两份设计的原生交付等待中位数都更短，但计数器用了更多 CPE，且时序质量尚未对齐，不能判定快过厂家。** 性能优化应先看 RAM 的放置布线，以及小电路每次都要承担的器件加载和建图；判断同等质量则应先补齐输入路径延时和时钟模型。
+**原包两窗 84 轮全部通过独立回放。两份设计的原生交付等待中位数都更短，但原包计数器用了更多 CPE，且时序质量尚未对齐，不能判定快过厂家。** 性能优化应先看 RAM 的放置布线，以及小电路每次都要承担的器件加载和建图；判断同等质量则应先补齐输入路径延时和时钟模型。
 
 **厂家推荐的是公开发行的 OSS CAD Suite，未指定唯一日构建。** [Cologne Chip 工具链页](https://www.colognechip.com/programmable-logic/gatemate/toolchain/)和 [UG1002，2026 年 5 月版第 7 页](https://www.colognechip.com/docs/ug1002-toolchain-install-latest.pdf#page=7)均指向 YosysHQ。按[厂家快速上手](https://colognechip.com/programmable-logic/gatemate/gatemate-toolchain-quickstart/)，Verilog 输入启用 LUT 树、禁用 MUX8，使用 nextpnr-himbaechel 的 router2，gmpack 生成配置。指南中的 Yosys 版本输出是示例，并非版本锁。
 
@@ -18,7 +18,13 @@
 
 [判胜条件](studies/fabric-benchmark.md#怎样才叫快过厂家)还要求同等物理质量。两边采用相同的时钟约束不等于采用相同的时序模型。原生同域估计使用理想时钟；仍需可对齐的建立与保持、I/O、时钟偏斜、未约束路径和资源限制。当前只筛查新进程全量流程，每窗 7 组；九档策略校准、独立手写 RTL、常驻与增量、完整系统和正式判胜样本另验。
 
-## 修复后复测：计时与质量分开看
+## 表内寄存包：与原包同轮复测
+
+[仅换器件数据的实验](stage-197-trees.md)已使计数器从 29 个配置槽减少到 14 个。这项观察没有同机套件计时。现在按[追加预登记](../experiments/stage197/quality/README.md#追加预登记同窗比较表内寄存与原包)用 `target_scope=quality` 重新运行，保留原三臂及相对顺序，仅在计数器中轮换加入试用包 P。P 和 B 使用同一程序、不同器件数据；RAM 的原生臂仍用 B。两窗共 98 轮。
+
+按同一扫描轮次、同一随机种子比较实际配置槽、开关数、镜像字节和等待，读取双方回放后的路径。P 的探针先从源码和器件数据完整重选，再复算所选方案，最后才读 CLI 产物核对。完整选择与单方案复算重叠，不累计耗时。用新包与 B 比较同域已知路径；对套件只确认是否处在同一配置槽预算内，仍须检查角、保持与 I/O 对齐才可判胜。下表只对应原包修订。
+
+## 原包修复后复测：计时与质量分开看
 
 [Actions 53181869091](https://github.com/DreamZora/xumi/actions/runs/53181869091) 的 `target_scope=quality`，受测提交 [`43051ffc`](https://github.com/DreamZora/xumi/tree/43051ffcd529a2b0762adc55377ea27983132b993e6634707b5b2936b585560f)。[运行环境](../experiments/stage197/evidence/53181869091/environment.json)为 Xumi 0.1.0-alpha.1 release，套件 Yosys 0.72+165（`890d93049`）、nextpnr 0.11.1-266（`4f840b1d`）。[宿主安装](../experiments/stage197/evidence/53181869091/packages.tsv)的 Yosys 0.52 模型用于独立验证，未代替套件综合。两窗依次绑定逻辑核 0、3，轮换两份独立解压的套件 A、R 和原生 B。
 

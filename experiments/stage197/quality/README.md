@@ -12,17 +12,18 @@
 
 ## 手动测量入口
 
-使用 Ubuntu 26.04 x86-64 Actions 主机，按 [native](../../../.github/targets/README.md) 的 GateMate 步骤准备数据、独立原始器件连接、gmunpack、Icarus 及数字模型，构建当前提交的 release Xumi。保持 `XUMI_GM_ROOT` 只供检查器使用。
+手动选择 `validation=targets`、`target_scope=quality`。使用 Ubuntu 26.04 x86-64 Actions 主机，按 [native](../../../.github/targets/README.md) 的 GateMate 步骤准备数据、独立原始器件连接、gmunpack、Icarus 及数字模型，构建当前提交的 release Xumi。保持 `XUMI_GM_ROOT` 只供检查器使用。保留 `$RUNNER_TEMP/database` 供试用包的独立制包器读取；开始前 `$DATA_ROOT/ccgm1a1-fbga324-tree-sampled` 必须不存在。
 
 ```sh
 bash experiments/stage197/quality/run.sh "$XUMI" "$DATA_ROOT" "$RUNNER_TEMP/evidence/stage197-quality"
 ```
 
-脚本从官方链接下载固定公开版本并校验，解包两次，在临时目录中从 HEAD 源码编译独立探针。下载、编译、解包不计入逐次交付。原生软件只收到原电路、约束与纯器件数据。每个外部样本显式选用本臂的绝对程序路径和套件优先的 PATH，未使用旧版综合脚本。每轮保留 `samples.jsonl` 的命令、质量和资源，附件每臂、设计、种子保留首次原始结果及首个失败结果。查看 `failed-*/error.log`、`decode-error.log` 和 `decoded/reference.log` 定位首差。工具失败、错误产物和独立回读失败均不能通过验收。
+脚本先隔离生成[表内寄存包](#追加预登记同窗比较表内寄存与原包)，再从官方链接下载固定公开版本并校验，解包两次，在临时目录中从 HEAD 源码编译独立探针。制包、下载、编译、解包不计入逐次交付。原生软件只收到原电路、约束与纯器件数据。每个外部样本显式选用本臂的绝对程序路径和套件优先的 PATH，未使用旧版综合脚本。每轮保留 `samples.jsonl` 的命令、质量和资源，附件每臂、设计、种子保留首次原始结果及首个失败结果。查看 `failed-*/error.log`、`decode-error.log` 和 `decoded/reference.log` 定位首差。工具失败、错误产物和独立回读失败均不能通过验收。
 
-- `wall_ns`：完整源码到镜像。A/R 含导出，另列 `rtl_to_image_ns`；各阶段由 Linux wait4 记录进程 CPU 与 RSS。B 按 [186 的隔离方式](../../stage186/benchmark/README.md)在沙箱内用 GNU time 直接量取 Xumi 进程资源，外层墙钟包含沙箱启动。两侧均以进程关闭文件为准，不强制刷新缓存。
+- `wall_ns`：完整源码到镜像。A/R 含导出，另列 `rtl_to_image_ns`；各阶段由 Linux wait4 记录进程 CPU 与 RSS。B/P 按 [186 的隔离方式](../../stage186/benchmark/README.md)在沙箱内用 GNU time 直接量取 Xumi 进程资源，外层墙钟包含沙箱启动。两侧均以进程关闭文件为准，不强制刷新缓存。
 - `through_replay_ns`：从交付开始至独立解码和逐拍验证完成；`decode_ns` 为后者自身耗时。完整报告的宿主核对、再次进行的探针与故障回放不计入这两个字段。
-- `probe`：原生独立复算的前端、建图和索引、映射、放置布线、配置复查、时序、打包写盘。执行顺序与原生 schema 1 一致；逐项和厂商过程的输入、输出、时序及序列化义务有差异，不是可判胜的分段比较。
+- `probe`：原生独立复算的前端、建图和索引、映射、放置布线、配置复查、时序、打包写盘。B 沿用 schema 1 的单覆盖。P 的 `selection.selection_encode_ns` 单列读包建图之后从生成候选到选出可交付镜像的完整 PIR 时间，含失败候选；`probe.map_ns` 单测生成初始候选，后续各段只复算所选网表。两组测量重叠，不能相加，也不能与套件的进程时间直接判胜。
+- `counter-audit.json`：计时结束后，按 B、P 和种子逐项核对独立解码的实际槽位、完整配置、原生布局与逐脚路径。`sampled-timing.json` 按独立延时记录核验 P 的两个输入。原先 84 轮的受测入口见 [43051ffc](https://github.com/DreamZora/xumi/tree/43051ffcd529a2b0762adc55377ea27983132b993e6634707b5b2936b585560f/experiments/stage197/quality)。
 - `summary.json`：每窗每设计分臂统计，保留失败计数；`faults.json`、`rejected.json` 分列镜像故障和记录故障。查看[适用范围](../../../docs/stage-197-quality.md)后再解释各段等待。
 
 ## 只复核首行 CPE 的边缘输入
