@@ -2,7 +2,7 @@
 
 **2027-01-01 · [让新器件靠数据接入，让同一工程能选九种硬件取舍](fabric-2027-01-01.md)**。从实际四份器件包核对现有结构与开关表冗余，规划同一程序接入新器件的独立验证。
 
-[三家厂商器件反例](fabric-vendors.md) · [开源格式](fabric-formats.md) · [三类九档](fabric-profiles.md) · [加速方法](fabric-speed.md) · [厂家对照判据](fabric-benchmark.md)
+[安路 EG4 与 YADAN 实板计划](fabric-eg4-yadan.md) · [AMD、Altera、Efinix 反例](fabric-vendors.md) · [开源格式](fabric-formats.md) · [三类九档](fabric-profiles.md) · [加速方法](fabric-speed.md) · [厂家对照判据](fabric-benchmark.md)
 
 **2027-01-01 · [Xumi 的定位：从一次电路修改到可核验的硬件交付](xumi-direction-2027-01-01.md)**。从 108 个独立会话复算正确交付时间，结合工程源码，评估单文件原生仿真、验证、波形调试和跨厂商位流扩展的投入顺序。
 
