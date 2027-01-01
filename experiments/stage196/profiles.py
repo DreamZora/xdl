@@ -45,21 +45,26 @@ def relay(kit):
         kit.run(root+"inspect", kit.command, {SOURCE: text}, "device", "inspect", "data",
                 "--bit", "37", "--bit", "38", "--switch", "ie", "--site", "ivy")
 
+    # Preserve both malformed inputs from the independent trial. A lone
+    # positional delay still cannot identify which bound is missing.
+    invalid = edit(devices["moth"], "ie = [350,350]", "ie = [350]")
+    for name, text in (("single", invalid), ("both", edit(invalid, "me = [830,830]", "me = [830]"))):
+        kit.run("relay/device/positional-"+name, kit.command, {SOURCE: text},
+                "device", "check", "data", reject=("E_DEVICE_DATA", "device.toml"))
+
     for seed in (1, 7, 41):
         root = f"relay/{seed}/"
 
         def run(label, opt, grade="swift", source="cli", config="plain", design=files,
                 period=1000, gap=0, **kwargs):
             text = devices[grade]
-            timing = edit(design["bench.xumt"], "clock clk = 1ns", f"clock clk = {period}ps")
-            if period == 1000:
-                timing = design["bench.xumt"]
+            timing = design["bench.xumt"]
+            if period != 1000:
+                timing = edit(timing, "clock clk = 1ns", f"clock clk = {period}ps")
             if gap:
-                # Do not remove the maximum too. Schema 2 cannot encode an
-                # absent minimum independently; preserve the rejected input.
-                text = edit(text, "ie = [350,350]", "ie = [350]")
+                text = edit(text, "ie = [350,350]", "ie = {max=350}")
                 if gap == 2:
-                    text = edit(text, "me = [830,830]", "me = [830]")
+                    text = edit(text, "me = [830,830]", "me = {max=830}")
             inputs = {**design, SOURCE: text, "pins.json": pins, "bench.xumt": timing}
             flags = ["--grade", grade, "--period", str(period)]
             if gap:
@@ -67,7 +72,7 @@ def relay(kit):
             if opt:
                 flags += ["--profile", opt]
             return kit.run(root+label, kit.produce, inputs, "bramble", seed, config,
-                           opt=opt, source=source, flags=flags, **kwargs)
+                           opt=opt, source=source, flags=flags, trial=(grade, period, gap), **kwargs)
 
         run("inherited", "area-3", source="project")
         run("config", "timing-3", source="config", config="diffuse")

@@ -1,5 +1,4 @@
 """Record every invocation, including failure and unreached checks, in fresh directories."""
-from fractions import Fraction
 import json
 from pathlib import Path
 import subprocess
@@ -8,7 +7,8 @@ import tomllib
 
 from experiments.evidence_output import new_report, save_report
 from experiments.stage133bind.sandbox import isolate
-from .relay.oracle import options, rank
+from experiments.stage175.native.verify import require
+from .ranking import check_ranking, check_timing
 from .replay import delta_vectors, relay_vectors
 
 HERE = Path(__file__).resolve().parent
@@ -18,11 +18,6 @@ PACK = "data/device.pir.json"
 
 def emit(path, obj):
     save_report(new_report(path), json.dumps(obj, ensure_ascii=False, indent=2) + "\n")
-
-
-def require(test, reason):
-    if not test:
-        raise ValueError(reason)
 
 
 def project(group):
@@ -135,7 +130,8 @@ class Kit:
         return "work/xumi.lock"
 
     def produce(self, dest, files, model, seed, config, *, opt=None, source="cli",
-                flags=(), extra=(), reject=(), same_as=None, different_bit=None):
+                flags=(), extra=(), reject=(), same_as=None, different_bit=None,
+                trial=None):
         args = ["implement", "xumi.toml", "--config", config, "--seed", str(seed),
                 "--device-data", "data", "--pins", "pins.json", "--out", "out"]
         if opt and source == "cli":
@@ -145,9 +141,9 @@ class Kit:
             if "no eligible candidate" in result:
                 view = self.command(dest / "explain", {"failure.log": result},
                                     "device", "inspect", "--report", "failure.log")
-                require(view["selection"]["winner"] is None, "failure with a winner")
-                if "-30" in reject:
-                    require(view["selection"]["witness"]["worst_slack_ps"] == "-30", view)
+                raw = result.splitlines()[-1].removeprefix("E_IMPLEMENT: no eligible candidate: ")
+                review = check_ranking(json.loads(raw), view["selection"], opt, *trial)
+                return dict(rejected="no eligible candidate", ranking=review)
             return dict(rejected=result)
 
         bundle = dest / "work/out"
@@ -182,6 +178,7 @@ class Kit:
         view = self.command(dest / "explain", {"receipt": result},
                             "device", "inspect", "--report", "receipt")
         timing = report["timing_analysis"]["scenarios"]
+        review = None
         if model == "bramble":
             w, e = decoded["select"]
             logic = {"silver", "kite", "cinder" if w else "mica", "ivy" if e else "mica"}
@@ -189,7 +186,10 @@ class Kit:
                     "placed logic disagrees with image")
             require(all(placed[f"r{i}"]["kind"] == "dff" for i in range(7)), "missing FF")
             if opt:
-                check_profile(report, view, opt, source, decoded, flags, placed)
+                info = report["optimization"]
+                require(info["source"] == source and info["opt"] == opt, (source, opt))
+                check_timing(timing, trial[1], decoded)
+                review = check_ranking(info, view["selection"], opt, *trial, decoded=decoded)
         else:
             require(len(placed) == 12 and report["resources"]["dff"] == 2
                     and report["resources"]["lut"] == 2, report["resources"])
@@ -199,38 +199,4 @@ class Kit:
         if not opt:
             require(view["selection"] is None, "implicit optimization policy")
         return dict(image=raw.hex(), decoded=decoded, timing=timing["status"],
-                    resources=report["resources"], mapping=report["mapping"])
-
-
-def check_profile(report, view, opt, source, decoded, flags, placed):
-    info = report["optimization"]
-    require((info["opt"], info["source"], info["revision"], info["available"]) ==
-            (opt, source, "xumi-profile-v1", {"positions": 5}), "wrong policy or pool")
-    grade = flags[flags.index("--grade")+1]
-    period = int(flags[flags.index("--period")+1])
-    feasible = sorted(options(grade, period, "--gap" in flags),
-                      key=lambda c: rank(opt, c[2], c[3]))
-    # Where both local and central are admissible, the mixed paths are dominated.
-    frontier = [c for c in feasible if c[0] in ((0, 0), (1, 1))]
-    for field, index in (("winner", 0), ("runner_up", 1)):
-        entry = view["selection"][field]
-        if index >= len(frontier):
-            require(entry is None, f"spurious {field}")
-            continue
-        _, used, area, timing, _ = frontier[index]
-        require(entry["occupied"]["positions"] == sum(used), (field, "occupation"))
-        row = next(r for r in info["candidates"] if r["key"] == info[field])
-        require(Fraction(row["area"]) == area and Fraction(row["timing"]) == timing,
-                (field, row["area"], row["timing"], area, timing))
-        score = rank(opt, area, timing)
-        require(tuple(map(Fraction, row["score"])) ==
-                (score if isinstance(score, tuple) else (score,)), (field, row["score"]))
-    scenarios = report["timing_analysis"]["scenarios"]
-    require(scenarios["status"] == "met", scenarios["status"])
-    rows = scenarios["corners"]["single"]["checks"]
-    for name, slack in zip(("r5", "r6"), decoded["slack_ps"]):
-        checks = [Fraction(r["slack_ps"]) for r in rows if r["check"] == "setup"
-                  and r["endpoint"] == placed[name]["name"]]
-        require(min(checks) == slack, (name, checks, slack))
-    require(all(not r["missing"] and Fraction(r["slack_ps"]) >= 0 for r in rows),
-            "incomplete timing evidence")
+                    resources=report["resources"], mapping=report["mapping"], ranking=review)
