@@ -103,7 +103,7 @@ def audit():
                 exact_pnl=True,bitgen_pips=32,changes=changes,rejected=rejected,restored=True)
 
 
-def planes():
+def calibration():
     wires = pads(Path("/package/td.log").read_text(errors="replace"))
     def load(case, rows, folder="/planes"):
         root = Path(folder)/case
@@ -151,6 +151,11 @@ def planes():
 
     locations = index(masks)
     inverted = [level(base,key) ^ int(i in control.FIRST) for i,key in enumerate(locations)]
+    return locations, inverted, values, changed, level, index, masks
+
+
+def planes():
+    locations, inverted, values, changed, level, index, masks = calibration()
     def verify(blocks, rows, positions, polarity):
         recovered = {i for i,key in enumerate(positions) if level(blocks,key) ^ polarity[i]}
         check(recovered==rows, "truth readback")

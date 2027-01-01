@@ -1,0 +1,7 @@
+module truth_probe[T: nat = 2402](
+    in a: bit, in b: bit, in c: bit, in d: bit, out y: bit
+) where T < 65536 {
+    let mask: uint[16] = T
+    let key = cat(cat(d, c), cat(b, a))
+    drive y = bit_at(shr(mask, key), 0)
+}

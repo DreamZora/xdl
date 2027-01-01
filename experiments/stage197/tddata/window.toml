@@ -1,0 +1,133 @@
+# Not a real device. Only the table has measured configuration fields.
+schema = 2
+part = "observed_table"
+package = "local_window"
+revision = "sdf-local-r1"
+requires = ["logic", "routing", "timing", "frames"]
+timing_source = "single fixed route, max column of local reference SDF (ps)"
+bits = 4915136
+ones = []
+resources = ["a", "b", "c", "d", "y", "table"]
+wires = ["a", "b", "c", "d", "y", "xa", "xb", "xc", "xd", "z"]
+
+[recipe]
+order = "msb"
+crc = "umts"
+block_length = 2
+frames = [
+    {data=[0xec, 0xf0, 4, 235]},
+    {source=[0,488], checksum=true, zero_pad=4},
+    {source=[3904,488], repeat={count=1258}, reset=true, checksum=true, zero_pad=4},
+]
+
+[modes.read]
+role = "input"
+output = "drive"
+arcs = [{kind="comb", from="PAD", to="drive", delay_ps="@input"}]
+
+[modes.send]
+role = "output"
+input = "sense"
+arcs = [{kind="comb", from="sense", to="PAD", delay_ps="@output"}]
+
+[modes.lookup]
+role = "logic"
+inputs = ["ia", "ib", "ic", "id"]
+output = "q"
+result = "f"
+nodes = [{name="f", op="table", address=["ia","ib","ic","id"], offsets="@rows"}]
+arcs = [
+    {kind="comb", from="ia", to="q", delay_ps="@lut_a"},
+    {kind="comb", from="ib", to="q", delay_ps="@lut_b"},
+    {kind="comb", from="ic", to="q", delay_ps="@lut_c"},
+    {kind="comb", from="id", to="q", delay_ps="@lut_d"},
+]
+
+[[sites]]
+name = "boundary_a"
+mode = "read"
+pad = "2"
+resources = ["a"]
+x = 0
+y = 0
+pins = {drive="a"}
+
+[[sites]]
+name = "boundary_b"
+mode = "read"
+pad = "3"
+resources = ["b"]
+x = 0
+y = 1
+pins = {drive="b"}
+
+[[sites]]
+name = "boundary_c"
+mode = "read"
+pad = "4"
+resources = ["c"]
+x = 0
+y = 2
+pins = {drive="c"}
+
+[[sites]]
+name = "boundary_d"
+mode = "read"
+pad = "5"
+resources = ["d"]
+x = 0
+y = 3
+pins = {drive="d"}
+
+[[sites]]
+name = "boundary_y"
+mode = "send"
+pad = "10"
+resources = ["y"]
+x = 2
+y = 4
+pins = {sense="y"}
+
+[[sites]]
+name = "function"
+mode = "lookup"
+resources = ["table"]
+x = 1
+y = 0
+base = 0
+pins = {ia="xa", ib="xb", ic="xc", id="xd", q="z"}
+
+[[switches]]
+name = "fixed_a"
+from = "a"
+to = "xa"
+writes = []
+delay_ps = "@net_a"
+
+[[switches]]
+name = "fixed_b"
+from = "b"
+to = "xb"
+writes = []
+delay_ps = "@net_b"
+
+[[switches]]
+name = "fixed_c"
+from = "c"
+to = "xc"
+writes = []
+delay_ps = "@net_c"
+
+[[switches]]
+name = "fixed_d"
+from = "d"
+to = "xd"
+writes = []
+delay_ps = "@net_d"
+
+[[switches]]
+name = "fixed_y"
+from = "z"
+to = "y"
+writes = []
+delay_ps = "@net_y"
