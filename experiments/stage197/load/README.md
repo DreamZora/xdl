@@ -8,3 +8,9 @@
 2. 沿用[上游反例](../../../docs/studies/pir-regressions.md)中的同端点开关换序、未消费配置、时序与计时边界。错序检查用[并行边和越界写](../../../tests/fabric_index.rs)。对同一站点检查固定写重复、固定写相反、与参数重合、参数内重复、跨参数及跨站点同址、首错优先、坏完整性与恢复。允许不同站点独立引用同一地址，禁止漏查未选中的站点或按输入顺序猜测无冲突。
 3. 同一 CCGM1A1-FBGA324、10 MHz、[四位计数器](../../stage181/pulse_count.xum)，按[原判据](../../../docs/stage-186-bench.md)在同机执行两个串行窗口，每窗每包九组。种子 1、7、41 各三次，独立基线副本 A/R 与候选 B 轮换；包名与程序标识分列。检查每次 `device check` 的回执、`implement` 的网表、布局、报告与位流；从字节与原引脚独立恢复真实逻辑和连线，逐拍核对，交换低位与破坏帧必须报错，撤回恢复。装包及独立读回不计入生产。
 4. 主项为 P 的 `device check` 隔离墙钟与生产峰值，另列 `implement` 整程与原包。指标各自判定：两窗配对节省均超过 5% 和同版波动、按种子重采样的 95% 区间下界为正、P95 不升才算该项改善。任一包整程或峰值两窗均增加超过 5% 和波动，或产物、错误、检查范围有差异，不能采用。保留所有缺失、失败或超时；这里只筛查新进程，不推算常驻、热编辑或厂家胜负。
+
+## Actions 分解入口
+
+手动 CI 选 `validation=targets` 与 `target_scope=load`。按[无板回读](../../../.github/targets/README.md#在-actions-运行)准备 CCGM1A1 的固定数据、主机工具及独立模型，运行 `bash experiments/stage197/load/run.sh`。需要完整历史、Linux x86-64、Rust 1.99.0、Python、Bubblewrap、GNU time、两个可用 CPU 及 Stage 181 的参考解码器。
+
+[探针](probe.rs)只追加到一次性基线存档中，调用同一 `Device` 的私有方法。在两窗分别做六对读包，交换两包顺序、每次新进程。取 `boardless-gatemate-1/probe.jsonl`，按 `window,package` 读取各段 `ns`、`rss` 和 `peak`（后两项单位 KiB）。`incoming` 只在实现时构造，不属于 `device check`。探针不模拟完整交付、没有候选成绩。
