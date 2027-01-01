@@ -1,0 +1,11 @@
+module pair(in clk:clock, in rst:bit, in pick:bit, in d:uint[8], in addr:uint[1],
+            out a:uint[8], out b:uint[8], out val:uint[8]) {
+    sync rising(clk) reset high(rst) {
+        inst first = arm(clk=clk, rst=rst, en=pick, d=d)
+        inst second = arm(clk=clk, rst=rst, en=!pick, d=d)
+        inst value = lookup(clk=clk, rst=rst, addr=addr)
+        drive a=first.q
+        drive b=second.q
+        drive val=value.q
+    }
+}

@@ -1,0 +1,7 @@
+module arm(in clk:clock, in rst:bit, in en:bit, in d:uint[8], out q:uint[8]) {
+    sync rising(clk) reset high(rst) {
+        reg state:uint[8] = 0
+        next state = en ? state +% d : state
+        drive q = state
+    }
+}
