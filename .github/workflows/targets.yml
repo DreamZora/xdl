@@ -205,7 +205,19 @@ jobs:
         run: python3 -B -m experiments.stage195.systems "$XUMI" "$FAMILY" "$RUNNER_TEMP/evidence/systems195"
       - name: Produce native images in isolation and verify by independent decoding
         if: inputs.scope == 'native'
+        id: native
         run: bash .github/targets/native.sh
+      - name: Recompute physical GateMate endpoints in the native timing analyzer
+        if: steps.native.outcome == 'success' && matrix.family == 'gatemate'
+        run: |
+          d="$RUNNER_TEMP/evidence"
+          bash experiments/stage189/coverage/check-bound.sh "$d/native" "$d/stage189-coverage.json" "$d/stage189-bound.json"
+      - name: Compare measured GateMate arcs with propagated clocks in OpenSTA
+        if: "!cancelled() && steps.native.outcome == 'success' && matrix.family == 'gatemate'"
+        run: |
+          sudo apt-get install -y --no-install-recommends opensta
+          d="$RUNNER_TEMP/evidence"
+          python3 -B -m experiments.stage189.coverage.sta "$d/native" "$d/stage189-coverage.json" "$d/stage189-sta.json"
       - name: Check isolated native delivery of the skill's frequency divider
         if: "!cancelled() && inputs.scope == 'native' && matrix.family == 'ice40' && steps.build.outcome == 'success'"
         run: python3 -B -m experiments.fabric.blink "$XUMI" "$DATA_ROOT" "$RUNNER_TEMP/evidence/blink"

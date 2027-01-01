@@ -27,3 +27,4 @@ for dir in "${cases[@]}"; do
     done
 done
 python3 -B -m experiments.fabric.audit_timing "$DATA_ROOT" "$out" "$FAMILY" "$evidence/timing.json"
+python3 -B -m experiments.stage189.coverage "$DATA_ROOT" "$out" "$FAMILY" "$evidence/stage189-coverage.json"
