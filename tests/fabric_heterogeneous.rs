@@ -205,6 +205,108 @@ fn mixed_covers_reserve_each_size_instead_of_padding_to_the_device_maximum() {
 }
 
 #[test]
+fn the_union_of_the_two_boundaries_fits_without_an_extra_address_pin() {
+    for terms in [
+        "let v = (a ^ c) | (b ^ d) let u = a | b",
+        "let u = a | b let v = (a ^ c) | (b ^ d)",
+    ] {
+        let d = design(&format!(
+            "module pair(in x:uint[4], out first:bit, out second:bit) {{
+                let a = bit_at(x,0) let b = bit_at(x,1)
+                let c = bit_at(x,2) let d = bit_at(x,3)
+                {terms}
+                drive first = u & v
+                drive second = b & !(a ^ c)
+            }}"
+        ));
+        for width in [4, 3, 4] {
+            let covers = alternatives(&d, &device(&[3, width], &[])).unwrap();
+            let direct = covers.iter().any(|(_, c)| table_rows(c).len() == 2);
+            assert_eq!(direct, width == 4);
+            if direct {
+                assert!(covers.iter().any(|(_, c)| table_rows(c) == [8, 16]));
+            }
+            for (_, c) in covers {
+                for x in 0..16 {
+                    let q = sample(&c, x);
+                    assert_eq!(q["first"], u8::from(x & 3 != 0 && x & 3 != x >> 2));
+                    assert_eq!(q["second"], u8::from(x & 2 != 0 && x & 1 == (x >> 2) & 1));
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn preserving_fixed_gate_boundaries_keeps_a_shared_combination_live() {
+    let d = design(
+        "module two(in x:uint[6], out gate:bit, out tone:bit) {
+            let clear = bit_at(x,0)
+            let pulse = (bit_at(x,1) ^ bit_at(x,2)) & !bit_at(x,3)
+            drive gate = !clear & (bit_at(x,4) & pulse)
+            drive tone = !clear & (bit_at(x,5) ^ pulse)
+        }",
+    );
+    for gates in [2, 1, 2] {
+        let dev = device(&[2, 2, 3, 3, 3], &["truth:0010"; 2][..gates]);
+        let mut found = false;
+        for (_, c) in alternatives(&d, &dev).unwrap() {
+            let fixed = c.cells.iter().filter(|c| c.kind == "truth:0010").count();
+            if table_rows(&c) == [4, 4, 8] && fixed == 2 {
+                found = true;
+                let shared = c
+                    .cells
+                    .iter()
+                    .find(|c| c.params.len() == 8)
+                    .unwrap()
+                    .outputs["O"];
+                assert!(c
+                    .cells
+                    .iter()
+                    .filter(|c| c.params.len() == 4)
+                    .all(|c| c.inputs.values().any(|&net| net == shared)));
+            }
+            for x in 0..64 {
+                let pulse = matches!(x & 14, 2 | 4);
+                let q = sample(&c, x);
+                assert_eq!(q["gate"], u8::from(x & 17 == 16 && pulse));
+                assert_eq!(q["tone"], u8::from(x & 1 == 0 && (pulse ^ (x & 32 != 0))));
+            }
+        }
+        assert_eq!(found, gates == 2);
+    }
+}
+
+#[test]
+fn a_fixed_function_can_exchange_inputs_but_not_truth_values() {
+    for (expression, gate, wrong, row) in [
+        ("a & !b", "truth:0010", "truth:0001", 1),
+        ("a & b & !c", "truth:00000010", "truth:00000011", 3),
+    ] {
+        let d = design(&format!(
+            "module test_gate(in x:uint[3], out q:bit) {{
+                let a = bit_at(x,0) let b = bit_at(x,1) let c = bit_at(x,2)
+                drive q = {expression}
+            }}"
+        ));
+        for mode in [gate, wrong, gate] {
+            let result = alternatives(&d, &device(&[], &[mode]));
+            if mode == wrong {
+                assert!(result.unwrap_err().contains("no matching"));
+                continue;
+            }
+            for (_, c) in result.unwrap() {
+                assert!(table_rows(&c).is_empty());
+                let mask = if row == 1 { 3 } else { 7 };
+                for x in 0..8 {
+                    assert_eq!(sample(&c, x)["q"], u8::from(x & mask == row));
+                }
+            }
+        }
+    }
+}
+
+#[test]
 fn one_input_and_fixed_only_devices_do_not_invent_binary_tables() {
     let inv = design("module negate(in x:bit, out q:bit) { drive q = !x }");
     let unary = device(&[1], &[]);
