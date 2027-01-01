@@ -230,7 +230,7 @@ base=5
 "#;
     let source = CLOCK
         .replace("\"stored\"]", "\"stored\",\"select\",\"extra\"]")
-        .replace("\"state\"]", "\"state\",\"select\",\"extra\"]")
+        .replacen("\"state\"]", "\"state\",\"select\",\"extra\"]", 1)
         .replace("rising = false, bit = 3", "rising = false, bit = 4");
     let mut part = compile(&format!("{source}\n{extra}")).unwrap();
     let mut pins: Value = serde_json::from_str(CLOCK_PINS).unwrap();
