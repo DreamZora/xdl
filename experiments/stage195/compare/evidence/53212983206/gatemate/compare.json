@@ -1,0 +1,926 @@
+{
+  "family": "gatemate",
+  "pairs": {
+    "toll-2/1": {
+      "inputs": [
+        "toll-2/1/default",
+        "toll-2/1/hand"
+      ],
+      "instance": "ledger",
+      "rejected_prefix": "E_DEVICE_DIFF: no named cells in instance \"ledge\"",
+      "diff": {
+        "after": {
+          "config": "hand",
+          "coverage": {
+            "arcs": 52,
+            "classes": {
+              "clock": 4,
+              "feedthrough": 1,
+              "input": 11,
+              "output": 5,
+              "same_clock": 4
+            },
+            "covered_steps": 41,
+            "missing_arcs": 0,
+            "missing_paths": 12,
+            "missing_routes": 9,
+            "negative_slack": 0,
+            "paths": 25,
+            "routes": 47,
+            "unconstrained": 0
+          },
+          "image_sha256": "6713d5e5732ec2b82f918a8abbaf1126bc38b995454f69bf0180595a6cd63ac3",
+          "mapping": null,
+          "package": "fbga324",
+          "part": "ccgm1a1",
+          "pins": {
+            "clk": "IO_SB_A8",
+            "data": "IO_EB_B2",
+            "go": "IO_EB_B3",
+            "pending": "IO_EB_B5",
+            "ready": "IO_EB_B4",
+            "rst": "IO_EB_B0",
+            "tag": "IO_EB_B6",
+            "total[0]": "IO_EB_B7",
+            "total[1]": "IO_EB_B8",
+            "valid": "IO_EB_B1"
+          },
+          "profile": null,
+          "resources": {
+            "clock": 1,
+            "dff": 4,
+            "input": 4,
+            "lut": 17,
+            "output": 5
+          },
+          "revision": "peppercorn-1.15-worst_spd-composite-1",
+          "scenarios": null,
+          "seed": 1,
+          "status": "implemented",
+          "switches": 318,
+          "timing": "not_verified",
+          "top": "toll",
+          "worst_known": null
+        },
+        "before": {
+          "config": null,
+          "coverage": {
+            "arcs": 62,
+            "classes": {
+              "clock": 4,
+              "feedthrough": 1,
+              "input": 11,
+              "output": 5,
+              "same_clock": 4
+            },
+            "covered_steps": 71,
+            "missing_arcs": 0,
+            "missing_paths": 12,
+            "missing_routes": 9,
+            "negative_slack": 0,
+            "paths": 25,
+            "routes": 57,
+            "unconstrained": 0
+          },
+          "image_sha256": "5e6e4ec1129bec3a412925b877d74aff0070c38650790099734ec2af6314a140",
+          "mapping": null,
+          "package": "fbga324",
+          "part": "ccgm1a1",
+          "pins": {
+            "clk": "IO_SB_A8",
+            "data": "IO_EB_B2",
+            "go": "IO_EB_B3",
+            "pending": "IO_EB_B5",
+            "ready": "IO_EB_B4",
+            "rst": "IO_EB_B0",
+            "tag": "IO_EB_B6",
+            "total[0]": "IO_EB_B7",
+            "total[1]": "IO_EB_B8",
+            "valid": "IO_EB_B1"
+          },
+          "profile": null,
+          "resources": {
+            "clock": 1,
+            "dff": 4,
+            "input": 4,
+            "lut": 22,
+            "output": 5
+          },
+          "revision": "peppercorn-1.15-worst_spd-composite-1",
+          "scenarios": null,
+          "seed": 1,
+          "status": "implemented",
+          "switches": 403,
+          "timing": "not_verified",
+          "top": "toll",
+          "worst_known": null
+        },
+        "cells": [
+          {
+            "after": {
+              "kind": "dff",
+              "site": "X106Y107/CPE_FF_L",
+              "site_id": 34459
+            },
+            "before": {
+              "kind": "dff",
+              "site": "X100Y97/CPE_FF_L",
+              "site_id": 31247
+            },
+            "changed": true,
+            "name": "ledger.earned[0]"
+          },
+          {
+            "after": {
+              "kind": "dff",
+              "site": "X112Y111/CPE_FF_L",
+              "site_id": 35751
+            },
+            "before": {
+              "kind": "dff",
+              "site": "X103Y100/CPE_FF_L",
+              "site_id": 32213
+            },
+            "changed": true,
+            "name": "ledger.earned[1]"
+          }
+        ],
+        "image": {
+          "after_bytes": 6805,
+          "before_bytes": 10221,
+          "changed_bytes": 5958
+        },
+        "instance": "ledger",
+        "scope": "physical",
+        "status": "ok"
+      }
+    },
+    "toll-2/7": {
+      "inputs": [
+        "toll-2/7/default",
+        "toll-2/7/hand"
+      ],
+      "instance": "ledger",
+      "diff": {
+        "after": {
+          "config": "hand",
+          "coverage": {
+            "arcs": 52,
+            "classes": {
+              "clock": 4,
+              "feedthrough": 1,
+              "input": 11,
+              "output": 5,
+              "same_clock": 4
+            },
+            "covered_steps": 51,
+            "missing_arcs": 0,
+            "missing_paths": 12,
+            "missing_routes": 9,
+            "negative_slack": 0,
+            "paths": 25,
+            "routes": 47,
+            "unconstrained": 0
+          },
+          "image_sha256": "1e750f1d3366e41173247ea0f8b191a48bbbb51f74805d628e20a04d7d78a169",
+          "mapping": null,
+          "package": "fbga324",
+          "part": "ccgm1a1",
+          "pins": {
+            "clk": "IO_SB_A8",
+            "data": "IO_EB_B2",
+            "go": "IO_EB_B3",
+            "pending": "IO_EB_B5",
+            "ready": "IO_EB_B4",
+            "rst": "IO_EB_B0",
+            "tag": "IO_EB_B6",
+            "total[0]": "IO_EB_B7",
+            "total[1]": "IO_EB_B8",
+            "valid": "IO_EB_B1"
+          },
+          "profile": null,
+          "resources": {
+            "clock": 1,
+            "dff": 4,
+            "input": 4,
+            "lut": 17,
+            "output": 5
+          },
+          "revision": "peppercorn-1.15-worst_spd-composite-1",
+          "scenarios": null,
+          "seed": 7,
+          "status": "implemented",
+          "switches": 333,
+          "timing": "not_verified",
+          "top": "toll",
+          "worst_known": null
+        },
+        "before": {
+          "config": null,
+          "coverage": {
+            "arcs": 62,
+            "classes": {
+              "clock": 4,
+              "feedthrough": 1,
+              "input": 11,
+              "output": 5,
+              "same_clock": 4
+            },
+            "covered_steps": 56,
+            "missing_arcs": 0,
+            "missing_paths": 12,
+            "missing_routes": 9,
+            "negative_slack": 0,
+            "paths": 25,
+            "routes": 57,
+            "unconstrained": 0
+          },
+          "image_sha256": "eed24117b138b17108133b1157654bb683fd256eaaa02a91329cec842bad3245",
+          "mapping": null,
+          "package": "fbga324",
+          "part": "ccgm1a1",
+          "pins": {
+            "clk": "IO_SB_A8",
+            "data": "IO_EB_B2",
+            "go": "IO_EB_B3",
+            "pending": "IO_EB_B5",
+            "ready": "IO_EB_B4",
+            "rst": "IO_EB_B0",
+            "tag": "IO_EB_B6",
+            "total[0]": "IO_EB_B7",
+            "total[1]": "IO_EB_B8",
+            "valid": "IO_EB_B1"
+          },
+          "profile": null,
+          "resources": {
+            "clock": 1,
+            "dff": 4,
+            "input": 4,
+            "lut": 22,
+            "output": 5
+          },
+          "revision": "peppercorn-1.15-worst_spd-composite-1",
+          "scenarios": null,
+          "seed": 7,
+          "status": "implemented",
+          "switches": 422,
+          "timing": "not_verified",
+          "top": "toll",
+          "worst_known": null
+        },
+        "cells": [
+          {
+            "after": {
+              "kind": "dff",
+              "site": "X106Y106/CPE_FF_U",
+              "site_id": 34139
+            },
+            "before": {
+              "kind": "dff",
+              "site": "X99Y96/CPE_FF_L",
+              "site_id": 30925
+            },
+            "changed": true,
+            "name": "ledger.earned[0]"
+          },
+          {
+            "after": {
+              "kind": "dff",
+              "site": "X113Y111/CPE_FF_U",
+              "site_id": 35753
+            },
+            "before": {
+              "kind": "dff",
+              "site": "X103Y99/CPE_FF_U",
+              "site_id": 31893
+            },
+            "changed": true,
+            "name": "ledger.earned[1]"
+          }
+        ],
+        "image": {
+          "after_bytes": 7060,
+          "before_bytes": 10063,
+          "changed_bytes": 5677
+        },
+        "instance": "ledger",
+        "scope": "physical",
+        "status": "ok"
+      }
+    },
+    "toll-2/41": {
+      "inputs": [
+        "toll-2/41/default",
+        "toll-2/41/hand"
+      ],
+      "instance": "ledger",
+      "diff": {
+        "after": {
+          "config": "hand",
+          "coverage": {
+            "arcs": 52,
+            "classes": {
+              "clock": 4,
+              "feedthrough": 1,
+              "input": 11,
+              "output": 5,
+              "same_clock": 4
+            },
+            "covered_steps": 41,
+            "missing_arcs": 0,
+            "missing_paths": 12,
+            "missing_routes": 9,
+            "negative_slack": 0,
+            "paths": 25,
+            "routes": 47,
+            "unconstrained": 0
+          },
+          "image_sha256": "f644559738a727c2abf233b7ced6ca0965e1fbbb8baf415c8541fba2499bf033",
+          "mapping": null,
+          "package": "fbga324",
+          "part": "ccgm1a1",
+          "pins": {
+            "clk": "IO_SB_A8",
+            "data": "IO_EB_B2",
+            "go": "IO_EB_B3",
+            "pending": "IO_EB_B5",
+            "ready": "IO_EB_B4",
+            "rst": "IO_EB_B0",
+            "tag": "IO_EB_B6",
+            "total[0]": "IO_EB_B7",
+            "total[1]": "IO_EB_B8",
+            "valid": "IO_EB_B1"
+          },
+          "profile": null,
+          "resources": {
+            "clock": 1,
+            "dff": 4,
+            "input": 4,
+            "lut": 17,
+            "output": 5
+          },
+          "revision": "peppercorn-1.15-worst_spd-composite-1",
+          "scenarios": null,
+          "seed": 41,
+          "status": "implemented",
+          "switches": 324,
+          "timing": "not_verified",
+          "top": "toll",
+          "worst_known": null
+        },
+        "before": {
+          "config": null,
+          "coverage": {
+            "arcs": 62,
+            "classes": {
+              "clock": 4,
+              "feedthrough": 1,
+              "input": 11,
+              "output": 5,
+              "same_clock": 4
+            },
+            "covered_steps": 72,
+            "missing_arcs": 0,
+            "missing_paths": 12,
+            "missing_routes": 9,
+            "negative_slack": 0,
+            "paths": 25,
+            "routes": 57,
+            "unconstrained": 0
+          },
+          "image_sha256": "7c6defb7bcea6d1bb1640105c1ffb794b300bcff0d95ff04270a6507258665ec",
+          "mapping": null,
+          "package": "fbga324",
+          "part": "ccgm1a1",
+          "pins": {
+            "clk": "IO_SB_A8",
+            "data": "IO_EB_B2",
+            "go": "IO_EB_B3",
+            "pending": "IO_EB_B5",
+            "ready": "IO_EB_B4",
+            "rst": "IO_EB_B0",
+            "tag": "IO_EB_B6",
+            "total[0]": "IO_EB_B7",
+            "total[1]": "IO_EB_B8",
+            "valid": "IO_EB_B1"
+          },
+          "profile": null,
+          "resources": {
+            "clock": 1,
+            "dff": 4,
+            "input": 4,
+            "lut": 22,
+            "output": 5
+          },
+          "revision": "peppercorn-1.15-worst_spd-composite-1",
+          "scenarios": null,
+          "seed": 41,
+          "status": "implemented",
+          "switches": 416,
+          "timing": "not_verified",
+          "top": "toll",
+          "worst_known": null
+        },
+        "cells": [
+          {
+            "after": {
+              "kind": "dff",
+              "site": "X106Y107/CPE_FF_L",
+              "site_id": 34459
+            },
+            "before": {
+              "kind": "dff",
+              "site": "X99Y97/CPE_FF_U",
+              "site_id": 31245
+            },
+            "changed": true,
+            "name": "ledger.earned[0]"
+          },
+          {
+            "after": {
+              "kind": "dff",
+              "site": "X113Y112/CPE_FF_L",
+              "site_id": 36073
+            },
+            "before": {
+              "kind": "dff",
+              "site": "X103Y100/CPE_FF_L",
+              "site_id": 32213
+            },
+            "changed": true,
+            "name": "ledger.earned[1]"
+          }
+        ],
+        "image": {
+          "after_bytes": 7028,
+          "before_bytes": 10603,
+          "changed_bytes": 6199
+        },
+        "instance": "ledger",
+        "scope": "physical",
+        "status": "ok"
+      }
+    },
+    "alarm-2/1": {
+      "inputs": [
+        "alarm-2/1/default",
+        "alarm-2/1/hand"
+      ],
+      "instance": "recorder",
+      "rejected_prefix": "E_DEVICE_DIFF: no named cells in instance \"recorde\"",
+      "diff": {
+        "after": {
+          "config": "hand",
+          "coverage": {
+            "arcs": 54,
+            "classes": {
+              "clock": 4,
+              "feedthrough": 1,
+              "input": 15,
+              "output": 5,
+              "same_clock": 4
+            },
+            "covered_steps": 60,
+            "missing_arcs": 0,
+            "missing_paths": 16,
+            "missing_routes": 10,
+            "negative_slack": 0,
+            "paths": 29,
+            "routes": 49,
+            "unconstrained": 0
+          },
+          "image_sha256": "5c0083b62ddd64ec3b5496bd935802aec19b2f4f7663e45c937b4303af5ef418",
+          "mapping": null,
+          "package": "fbga324",
+          "part": "ccgm1a1",
+          "pins": {
+            "clk": "IO_SB_A8",
+            "data": "IO_EB_B2",
+            "go": "IO_EB_B3",
+            "pending": "IO_EB_B5",
+            "ready": "IO_EB_B4",
+            "rst": "IO_EB_B0",
+            "tag": "IO_EB_B6",
+            "total[0]": "IO_EB_B7",
+            "total[1]": "IO_EB_B8",
+            "valid": "IO_EB_B1"
+          },
+          "profile": null,
+          "resources": {
+            "clock": 1,
+            "dff": 4,
+            "input": 4,
+            "lut": 18,
+            "output": 5
+          },
+          "revision": "peppercorn-1.15-worst_spd-composite-1",
+          "scenarios": null,
+          "seed": 1,
+          "status": "implemented",
+          "switches": 317,
+          "timing": "not_verified",
+          "top": "alarm",
+          "worst_known": null
+        },
+        "before": {
+          "config": null,
+          "coverage": {
+            "arcs": 56,
+            "classes": {
+              "clock": 4,
+              "feedthrough": 1,
+              "input": 15,
+              "output": 5,
+              "same_clock": 4
+            },
+            "covered_steps": 53,
+            "missing_arcs": 0,
+            "missing_paths": 16,
+            "missing_routes": 10,
+            "negative_slack": 0,
+            "paths": 29,
+            "routes": 51,
+            "unconstrained": 0
+          },
+          "image_sha256": "2965002bb3c7b123bc340cf913bc59bfbe122254acfb5b436f48641d1ae93ce4",
+          "mapping": null,
+          "package": "fbga324",
+          "part": "ccgm1a1",
+          "pins": {
+            "clk": "IO_SB_A8",
+            "data": "IO_EB_B2",
+            "go": "IO_EB_B3",
+            "pending": "IO_EB_B5",
+            "ready": "IO_EB_B4",
+            "rst": "IO_EB_B0",
+            "tag": "IO_EB_B6",
+            "total[0]": "IO_EB_B7",
+            "total[1]": "IO_EB_B8",
+            "valid": "IO_EB_B1"
+          },
+          "profile": null,
+          "resources": {
+            "clock": 1,
+            "dff": 4,
+            "input": 4,
+            "lut": 19,
+            "output": 5
+          },
+          "revision": "peppercorn-1.15-worst_spd-composite-1",
+          "scenarios": null,
+          "seed": 1,
+          "status": "implemented",
+          "switches": 336,
+          "timing": "not_verified",
+          "top": "alarm",
+          "worst_known": null
+        },
+        "cells": [
+          {
+            "after": {
+              "kind": "dff",
+              "site": "X106Y109/CPE_FF_L",
+              "site_id": 35099
+            },
+            "before": {
+              "kind": "dff",
+              "site": "X107Y109/CPE_FF_U",
+              "site_id": 35101
+            },
+            "changed": true,
+            "name": "recorder.samples[0]"
+          },
+          {
+            "after": {
+              "kind": "dff",
+              "site": "X112Y111/CPE_FF_L",
+              "site_id": 35751
+            },
+            "before": {
+              "kind": "dff",
+              "site": "X112Y113/CPE_FF_L",
+              "site_id": 36391
+            },
+            "changed": true,
+            "name": "recorder.samples[1]"
+          }
+        ],
+        "image": {
+          "after_bytes": 7230,
+          "before_bytes": 6924,
+          "changed_bytes": 3001
+        },
+        "instance": "recorder",
+        "scope": "physical",
+        "status": "ok"
+      }
+    },
+    "alarm-2/7": {
+      "inputs": [
+        "alarm-2/7/default",
+        "alarm-2/7/hand"
+      ],
+      "instance": "recorder",
+      "diff": {
+        "after": {
+          "config": "hand",
+          "coverage": {
+            "arcs": 54,
+            "classes": {
+              "clock": 4,
+              "feedthrough": 1,
+              "input": 15,
+              "output": 5,
+              "same_clock": 4
+            },
+            "covered_steps": 45,
+            "missing_arcs": 0,
+            "missing_paths": 16,
+            "missing_routes": 10,
+            "negative_slack": 0,
+            "paths": 29,
+            "routes": 49,
+            "unconstrained": 0
+          },
+          "image_sha256": "c64930cf506a69d235d9e7a9c970b6d5b1b6f13aa00cab62a7ac7b36a8970c8b",
+          "mapping": null,
+          "package": "fbga324",
+          "part": "ccgm1a1",
+          "pins": {
+            "clk": "IO_SB_A8",
+            "data": "IO_EB_B2",
+            "go": "IO_EB_B3",
+            "pending": "IO_EB_B5",
+            "ready": "IO_EB_B4",
+            "rst": "IO_EB_B0",
+            "tag": "IO_EB_B6",
+            "total[0]": "IO_EB_B7",
+            "total[1]": "IO_EB_B8",
+            "valid": "IO_EB_B1"
+          },
+          "profile": null,
+          "resources": {
+            "clock": 1,
+            "dff": 4,
+            "input": 4,
+            "lut": 18,
+            "output": 5
+          },
+          "revision": "peppercorn-1.15-worst_spd-composite-1",
+          "scenarios": null,
+          "seed": 7,
+          "status": "implemented",
+          "switches": 337,
+          "timing": "not_verified",
+          "top": "alarm",
+          "worst_known": null
+        },
+        "before": {
+          "config": null,
+          "coverage": {
+            "arcs": 56,
+            "classes": {
+              "clock": 4,
+              "feedthrough": 1,
+              "input": 15,
+              "output": 5,
+              "same_clock": 4
+            },
+            "covered_steps": 49,
+            "missing_arcs": 0,
+            "missing_paths": 16,
+            "missing_routes": 10,
+            "negative_slack": 0,
+            "paths": 29,
+            "routes": 51,
+            "unconstrained": 0
+          },
+          "image_sha256": "b4d9e7b05a9b2e984598376569d8d4219d5eec52274bec0fc97c68b782d663ad",
+          "mapping": null,
+          "package": "fbga324",
+          "part": "ccgm1a1",
+          "pins": {
+            "clk": "IO_SB_A8",
+            "data": "IO_EB_B2",
+            "go": "IO_EB_B3",
+            "pending": "IO_EB_B5",
+            "ready": "IO_EB_B4",
+            "rst": "IO_EB_B0",
+            "tag": "IO_EB_B6",
+            "total[0]": "IO_EB_B7",
+            "total[1]": "IO_EB_B8",
+            "valid": "IO_EB_B1"
+          },
+          "profile": null,
+          "resources": {
+            "clock": 1,
+            "dff": 4,
+            "input": 4,
+            "lut": 19,
+            "output": 5
+          },
+          "revision": "peppercorn-1.15-worst_spd-composite-1",
+          "scenarios": null,
+          "seed": 7,
+          "status": "implemented",
+          "switches": 343,
+          "timing": "not_verified",
+          "top": "alarm",
+          "worst_known": null
+        },
+        "cells": [
+          {
+            "after": {
+              "kind": "dff",
+              "site": "X106Y108/CPE_FF_U",
+              "site_id": 34779
+            },
+            "before": {
+              "kind": "dff",
+              "site": "X106Y108/CPE_FF_U",
+              "site_id": 34779
+            },
+            "changed": false,
+            "name": "recorder.samples[0]"
+          },
+          {
+            "after": {
+              "kind": "dff",
+              "site": "X111Y111/CPE_FF_U",
+              "site_id": 35749
+            },
+            "before": {
+              "kind": "dff",
+              "site": "X111Y111/CPE_FF_U",
+              "site_id": 35749
+            },
+            "changed": false,
+            "name": "recorder.samples[1]"
+          }
+        ],
+        "image": {
+          "after_bytes": 7527,
+          "before_bytes": 7173,
+          "changed_bytes": 3116
+        },
+        "instance": "recorder",
+        "scope": "physical",
+        "status": "ok"
+      }
+    },
+    "alarm-2/41": {
+      "inputs": [
+        "alarm-2/41/default",
+        "alarm-2/41/hand"
+      ],
+      "instance": "recorder",
+      "diff": {
+        "after": {
+          "config": "hand",
+          "coverage": {
+            "arcs": 54,
+            "classes": {
+              "clock": 4,
+              "feedthrough": 1,
+              "input": 15,
+              "output": 5,
+              "same_clock": 4
+            },
+            "covered_steps": 56,
+            "missing_arcs": 0,
+            "missing_paths": 16,
+            "missing_routes": 10,
+            "negative_slack": 0,
+            "paths": 29,
+            "routes": 49,
+            "unconstrained": 0
+          },
+          "image_sha256": "50d21e10dcd3ebfb171e6b540c740f0ea0b078b5734b9b10da169acd57c1413a",
+          "mapping": null,
+          "package": "fbga324",
+          "part": "ccgm1a1",
+          "pins": {
+            "clk": "IO_SB_A8",
+            "data": "IO_EB_B2",
+            "go": "IO_EB_B3",
+            "pending": "IO_EB_B5",
+            "ready": "IO_EB_B4",
+            "rst": "IO_EB_B0",
+            "tag": "IO_EB_B6",
+            "total[0]": "IO_EB_B7",
+            "total[1]": "IO_EB_B8",
+            "valid": "IO_EB_B1"
+          },
+          "profile": null,
+          "resources": {
+            "clock": 1,
+            "dff": 4,
+            "input": 4,
+            "lut": 18,
+            "output": 5
+          },
+          "revision": "peppercorn-1.15-worst_spd-composite-1",
+          "scenarios": null,
+          "seed": 41,
+          "status": "implemented",
+          "switches": 351,
+          "timing": "not_verified",
+          "top": "alarm",
+          "worst_known": null
+        },
+        "before": {
+          "config": null,
+          "coverage": {
+            "arcs": 56,
+            "classes": {
+              "clock": 4,
+              "feedthrough": 1,
+              "input": 15,
+              "output": 5,
+              "same_clock": 4
+            },
+            "covered_steps": 50,
+            "missing_arcs": 0,
+            "missing_paths": 16,
+            "missing_routes": 10,
+            "negative_slack": 0,
+            "paths": 29,
+            "routes": 51,
+            "unconstrained": 0
+          },
+          "image_sha256": "3e8de008857e6f4f17a22e5e2a1014027955f8f8c83913748ffd7c761091b093",
+          "mapping": null,
+          "package": "fbga324",
+          "part": "ccgm1a1",
+          "pins": {
+            "clk": "IO_SB_A8",
+            "data": "IO_EB_B2",
+            "go": "IO_EB_B3",
+            "pending": "IO_EB_B5",
+            "ready": "IO_EB_B4",
+            "rst": "IO_EB_B0",
+            "tag": "IO_EB_B6",
+            "total[0]": "IO_EB_B7",
+            "total[1]": "IO_EB_B8",
+            "valid": "IO_EB_B1"
+          },
+          "profile": null,
+          "resources": {
+            "clock": 1,
+            "dff": 4,
+            "input": 4,
+            "lut": 19,
+            "output": 5
+          },
+          "revision": "peppercorn-1.15-worst_spd-composite-1",
+          "scenarios": null,
+          "seed": 41,
+          "status": "implemented",
+          "switches": 348,
+          "timing": "not_verified",
+          "top": "alarm",
+          "worst_known": null
+        },
+        "cells": [
+          {
+            "after": {
+              "kind": "dff",
+              "site": "X105Y109/CPE_FF_U",
+              "site_id": 35097
+            },
+            "before": {
+              "kind": "dff",
+              "site": "X106Y109/CPE_FF_L",
+              "site_id": 35099
+            },
+            "changed": true,
+            "name": "recorder.samples[0]"
+          },
+          {
+            "after": {
+              "kind": "dff",
+              "site": "X113Y112/CPE_FF_L",
+              "site_id": 36073
+            },
+            "before": {
+              "kind": "dff",
+              "site": "X112Y112/CPE_FF_U",
+              "site_id": 36071
+            },
+            "changed": true,
+            "name": "recorder.samples[1]"
+          }
+        ],
+        "image": {
+          "after_bytes": 8161,
+          "before_bytes": 7929,
+          "changed_bytes": 3340
+        },
+        "instance": "recorder",
+        "scope": "physical",
+        "status": "ok"
+      }
+    }
+  },
+  "failures": []
+}

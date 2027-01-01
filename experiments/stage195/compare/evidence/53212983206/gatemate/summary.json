@@ -1,0 +1,1666 @@
+{
+  "family": "gatemate",
+  "board": "not_run",
+  "counts": {
+    "replayed": 14,
+    "rejected": 18,
+    "fault_detected": 2
+  },
+  "positive_cases": {
+    "toll-2": {
+      "scheduled": 6,
+      "published": 6,
+      "replayed": 6
+    },
+    "alarm-2": {
+      "scheduled": 6,
+      "published": 6,
+      "replayed": 6
+    }
+  },
+  "versus_same_seed_default": {
+    "toll-2/1/hand": {
+      "lut": -5,
+      "switches": -85,
+      "moved_registers": [
+        "box.kind",
+        "ledger.earned[0]",
+        "ledger.earned[1]"
+      ]
+    },
+    "toll-2/7/hand": {
+      "lut": -5,
+      "switches": -89,
+      "moved_registers": [
+        "box.full",
+        "box.kind",
+        "ledger.earned[0]",
+        "ledger.earned[1]"
+      ]
+    },
+    "toll-2/41/hand": {
+      "lut": -5,
+      "switches": -92,
+      "moved_registers": [
+        "box.full",
+        "box.kind",
+        "ledger.earned[0]",
+        "ledger.earned[1]"
+      ]
+    },
+    "alarm-2/1/hand": {
+      "lut": -1,
+      "switches": -19,
+      "moved_registers": [
+        "sensor.previous",
+        "sensor.raised",
+        "recorder.samples[0]",
+        "recorder.samples[1]"
+      ]
+    },
+    "alarm-2/7/hand": {
+      "lut": -1,
+      "switches": -6,
+      "moved_registers": [
+        "sensor.raised"
+      ]
+    },
+    "alarm-2/41/hand": {
+      "lut": -1,
+      "switches": 3,
+      "moved_registers": [
+        "sensor.previous",
+        "sensor.raised",
+        "recorder.samples[0]",
+        "recorder.samples[1]"
+      ]
+    }
+  },
+  "cases": {
+    "toll-2/1/default": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 22
+        },
+        "occupied": 68,
+        "paths": {
+          "wires": 434,
+          "switches": 403,
+          "records": 7003384,
+          "sinks": 57,
+          "other_active_inputs": 0,
+          "switches_without_delay": 56
+        },
+        "bits": 6166960,
+        "explicit_bits": 1716,
+        "image_bytes": 10221,
+        "image_sha256": "5e6e4ec1129bec3a412925b877d74aff0070c38650790099734ec2af6314a140"
+      },
+      "logic_sites": 26,
+      "logic_capacity": 20480,
+      "coverage": {
+        "arcs": 62,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 11,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 71,
+        "missing_arcs": 0,
+        "missing_paths": 12,
+        "missing_routes": 9,
+        "negative_slack": 0,
+        "paths": 25,
+        "routes": 57,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "81141",
+      "rejected_first": null,
+      "register_sites": {
+        "box.full": 37341,
+        "box.kind": 33489,
+        "ledger.earned[0]": 31247,
+        "ledger.earned[1]": 32213
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 22
+      },
+      "switches": 403,
+      "image_bytes": 10221,
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "published": true
+    },
+    "toll-2/1/hand": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 17
+        },
+        "occupied": 58,
+        "paths": {
+          "wires": 344,
+          "switches": 318,
+          "records": 7003384,
+          "sinks": 47,
+          "other_active_inputs": 0,
+          "switches_without_delay": 39
+        },
+        "bits": 6166960,
+        "explicit_bits": 1459,
+        "image_bytes": 6805,
+        "image_sha256": "6713d5e5732ec2b82f918a8abbaf1126bc38b995454f69bf0180595a6cd63ac3"
+      },
+      "logic_sites": 21,
+      "logic_capacity": 20480,
+      "coverage": {
+        "arcs": 52,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 11,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 41,
+        "missing_arcs": 0,
+        "missing_paths": 12,
+        "missing_routes": 9,
+        "negative_slack": 0,
+        "paths": 25,
+        "routes": 47,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "83916",
+      "rejected_first": null,
+      "register_sites": {
+        "box.full": 37341,
+        "box.kind": 35417,
+        "ledger.earned[0]": 34459,
+        "ledger.earned[1]": 35751
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 17
+      },
+      "switches": 318,
+      "image_bytes": 6805,
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "published": true
+    },
+    "toll-2/1/area-1": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "toll-2/1/area-2": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "toll-2/1/area-3": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "toll-2/1/balanced-1": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "toll-2/1/balanced-2": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "toll-2/1/balanced-3": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "toll-2/1/timing-1": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "toll-2/1/timing-2": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "toll-2/1/timing-3": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "toll-2/1/fault": {
+      "status": "fault_detected",
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 22
+        },
+        "occupied": 68,
+        "paths": {
+          "wires": 415,
+          "switches": 384,
+          "records": 7003384,
+          "sinks": 57,
+          "other_active_inputs": 0,
+          "switches_without_delay": 51
+        },
+        "bits": 6166960,
+        "explicit_bits": 1650,
+        "image_bytes": 7884,
+        "image_sha256": "fbbad0b8efaeba36b9ca84eec11fac24e48678931c9e47dd3d3afadd2c8968e8"
+      },
+      "logic_sites": 26,
+      "logic_capacity": 20480,
+      "coverage": {
+        "arcs": 62,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 13,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 69,
+        "missing_arcs": 0,
+        "missing_paths": 14,
+        "missing_routes": 12,
+        "negative_slack": 0,
+        "paths": 27,
+        "routes": 57,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "82401",
+      "rejected_first": "cycle=5 clk=1 want=11010 got=11001",
+      "register_sites": {
+        "box.full": 37341,
+        "box.kind": 37347,
+        "ledger.earned[0]": 33493,
+        "ledger.earned[1]": 33817
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 22
+      },
+      "switches": 384,
+      "image_bytes": 7884,
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "published": true
+    },
+    "toll-2/1/recovered": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 22
+        },
+        "occupied": 68,
+        "paths": {
+          "wires": 434,
+          "switches": 403,
+          "records": 7003384,
+          "sinks": 57,
+          "other_active_inputs": 0,
+          "switches_without_delay": 56
+        },
+        "bits": 6166960,
+        "explicit_bits": 1716,
+        "image_bytes": 10221,
+        "image_sha256": "5e6e4ec1129bec3a412925b877d74aff0070c38650790099734ec2af6314a140"
+      },
+      "logic_sites": 26,
+      "logic_capacity": 20480,
+      "coverage": {
+        "arcs": 62,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 11,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 71,
+        "missing_arcs": 0,
+        "missing_paths": 12,
+        "missing_routes": 9,
+        "negative_slack": 0,
+        "paths": 25,
+        "routes": 57,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "81141",
+      "rejected_first": null,
+      "register_sites": {
+        "box.full": 37341,
+        "box.kind": 33489,
+        "ledger.earned[0]": 31247,
+        "ledger.earned[1]": 32213
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 22
+      },
+      "switches": 403,
+      "image_bytes": 10221,
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "published": true
+    },
+    "toll-2/7/default": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 22
+        },
+        "occupied": 68,
+        "paths": {
+          "wires": 453,
+          "switches": 422,
+          "records": 7003384,
+          "sinks": 57,
+          "other_active_inputs": 0,
+          "switches_without_delay": 49
+        },
+        "bits": 6166960,
+        "explicit_bits": 1805,
+        "image_bytes": 10063,
+        "image_sha256": "eed24117b138b17108133b1157654bb683fd256eaaa02a91329cec842bad3245"
+      },
+      "logic_sites": 26,
+      "logic_capacity": 20480,
+      "coverage": {
+        "arcs": 62,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 11,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 56,
+        "missing_arcs": 0,
+        "missing_paths": 12,
+        "missing_routes": 9,
+        "negative_slack": 0,
+        "paths": 25,
+        "routes": 57,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "81620",
+      "rejected_first": null,
+      "register_sites": {
+        "box.full": 37021,
+        "box.kind": 33489,
+        "ledger.earned[0]": 30925,
+        "ledger.earned[1]": 31893
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 22
+      },
+      "switches": 422,
+      "image_bytes": 10063,
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "published": true
+    },
+    "toll-2/7/hand": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 17
+        },
+        "occupied": 58,
+        "paths": {
+          "wires": 359,
+          "switches": 333,
+          "records": 7003384,
+          "sinks": 47,
+          "other_active_inputs": 0,
+          "switches_without_delay": 39
+        },
+        "bits": 6166960,
+        "explicit_bits": 1501,
+        "image_bytes": 7060,
+        "image_sha256": "1e750f1d3366e41173247ea0f8b191a48bbbb51f74805d628e20a04d7d78a169"
+      },
+      "logic_sites": 21,
+      "logic_capacity": 20480,
+      "coverage": {
+        "arcs": 52,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 11,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 51,
+        "missing_arcs": 0,
+        "missing_paths": 12,
+        "missing_routes": 9,
+        "negative_slack": 0,
+        "paths": 25,
+        "routes": 47,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "83063",
+      "rejected_first": null,
+      "register_sites": {
+        "box.full": 37983,
+        "box.kind": 35097,
+        "ledger.earned[0]": 34139,
+        "ledger.earned[1]": 35753
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 17
+      },
+      "switches": 333,
+      "image_bytes": 7060,
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "published": true
+    },
+    "toll-2/41/default": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 22
+        },
+        "occupied": 68,
+        "paths": {
+          "wires": 447,
+          "switches": 416,
+          "records": 7003384,
+          "sinks": 57,
+          "other_active_inputs": 0,
+          "switches_without_delay": 60
+        },
+        "bits": 6166960,
+        "explicit_bits": 1738,
+        "image_bytes": 10603,
+        "image_sha256": "7c6defb7bcea6d1bb1640105c1ffb794b300bcff0d95ff04270a6507258665ec"
+      },
+      "logic_sites": 26,
+      "logic_capacity": 20480,
+      "coverage": {
+        "arcs": 62,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 11,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 72,
+        "missing_arcs": 0,
+        "missing_paths": 12,
+        "missing_routes": 9,
+        "negative_slack": 0,
+        "paths": 25,
+        "routes": 57,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "82086",
+      "rejected_first": null,
+      "register_sites": {
+        "box.full": 37023,
+        "box.kind": 33489,
+        "ledger.earned[0]": 31245,
+        "ledger.earned[1]": 32213
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 22
+      },
+      "switches": 416,
+      "image_bytes": 10603,
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "published": true
+    },
+    "toll-2/41/hand": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 17
+        },
+        "occupied": 58,
+        "paths": {
+          "wires": 350,
+          "switches": 324,
+          "records": 7003384,
+          "sinks": 47,
+          "other_active_inputs": 0,
+          "switches_without_delay": 41
+        },
+        "bits": 6166960,
+        "explicit_bits": 1469,
+        "image_bytes": 7028,
+        "image_sha256": "f644559738a727c2abf233b7ced6ca0965e1fbbb8baf415c8541fba2499bf033"
+      },
+      "logic_sites": 21,
+      "logic_capacity": 20480,
+      "coverage": {
+        "arcs": 52,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 11,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 41,
+        "missing_arcs": 0,
+        "missing_paths": 12,
+        "missing_routes": 9,
+        "negative_slack": 0,
+        "paths": 25,
+        "routes": 47,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "82744",
+      "rejected_first": null,
+      "register_sites": {
+        "box.full": 37663,
+        "box.kind": 35417,
+        "ledger.earned[0]": 34459,
+        "ledger.earned[1]": 36073
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 17
+      },
+      "switches": 324,
+      "image_bytes": 7028,
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "published": true
+    },
+    "alarm-2/1/default": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 19
+        },
+        "occupied": 62,
+        "paths": {
+          "wires": 364,
+          "switches": 336,
+          "records": 7003384,
+          "sinks": 51,
+          "other_active_inputs": 0,
+          "switches_without_delay": 41
+        },
+        "bits": 6166960,
+        "explicit_bits": 1522,
+        "image_bytes": 6924,
+        "image_sha256": "2965002bb3c7b123bc340cf913bc59bfbe122254acfb5b436f48641d1ae93ce4"
+      },
+      "logic_sites": 23,
+      "logic_capacity": 20480,
+      "coverage": {
+        "arcs": 56,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 15,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 53,
+        "missing_arcs": 0,
+        "missing_paths": 16,
+        "missing_routes": 10,
+        "negative_slack": 0,
+        "paths": 29,
+        "routes": 51,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "82722",
+      "rejected_first": null,
+      "register_sites": {
+        "sensor.previous": 36379,
+        "sensor.raised": 38305,
+        "recorder.samples[0]": 35101,
+        "recorder.samples[1]": 36391
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 19
+      },
+      "switches": 336,
+      "image_bytes": 6924,
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "published": true
+    },
+    "alarm-2/1/hand": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 18
+        },
+        "occupied": 60,
+        "paths": {
+          "wires": 344,
+          "switches": 317,
+          "records": 7003384,
+          "sinks": 49,
+          "other_active_inputs": 0,
+          "switches_without_delay": 41
+        },
+        "bits": 6166960,
+        "explicit_bits": 1457,
+        "image_bytes": 7230,
+        "image_sha256": "5c0083b62ddd64ec3b5496bd935802aec19b2f4f7663e45c937b4303af5ef418"
+      },
+      "logic_sites": 22,
+      "logic_capacity": 20480,
+      "coverage": {
+        "arcs": 54,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 15,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 60,
+        "missing_arcs": 0,
+        "missing_paths": 16,
+        "missing_routes": 10,
+        "negative_slack": 0,
+        "paths": 29,
+        "routes": 49,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "82335",
+      "rejected_first": null,
+      "register_sites": {
+        "sensor.previous": 36701,
+        "sensor.raised": 38627,
+        "recorder.samples[0]": 35099,
+        "recorder.samples[1]": 35751
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 18
+      },
+      "switches": 317,
+      "image_bytes": 7230,
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "published": true
+    },
+    "alarm-2/1/area-1": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "alarm-2/1/area-2": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "alarm-2/1/area-3": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "alarm-2/1/balanced-1": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "alarm-2/1/balanced-2": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "alarm-2/1/balanced-3": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "alarm-2/1/timing-1": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "alarm-2/1/timing-2": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "alarm-2/1/timing-3": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "alarm-2/1/fault": {
+      "status": "fault_detected",
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 18
+        },
+        "occupied": 60,
+        "paths": {
+          "wires": 351,
+          "switches": 324,
+          "records": 7003384,
+          "sinks": 49,
+          "other_active_inputs": 0,
+          "switches_without_delay": 46
+        },
+        "bits": 6166960,
+        "explicit_bits": 1440,
+        "image_bytes": 7350,
+        "image_sha256": "a49ce6d2ee85ca58e6458f094b4f26bb118c7cdaa7f0ad8be92b257625260738"
+      },
+      "logic_sites": 22,
+      "logic_capacity": 20480,
+      "coverage": {
+        "arcs": 54,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 15,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 50,
+        "missing_arcs": 0,
+        "missing_paths": 16,
+        "missing_routes": 10,
+        "negative_slack": 0,
+        "paths": 29,
+        "routes": 49,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "82826",
+      "rejected_first": "cycle=2 clk=1 want=10101 got=01101",
+      "register_sites": {
+        "sensor.previous": 36705,
+        "sensor.raised": 38627,
+        "recorder.samples[0]": 35099,
+        "recorder.samples[1]": 35751
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 18
+      },
+      "switches": 324,
+      "image_bytes": 7350,
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "published": true
+    },
+    "alarm-2/1/recovered": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 19
+        },
+        "occupied": 62,
+        "paths": {
+          "wires": 364,
+          "switches": 336,
+          "records": 7003384,
+          "sinks": 51,
+          "other_active_inputs": 0,
+          "switches_without_delay": 41
+        },
+        "bits": 6166960,
+        "explicit_bits": 1522,
+        "image_bytes": 6924,
+        "image_sha256": "2965002bb3c7b123bc340cf913bc59bfbe122254acfb5b436f48641d1ae93ce4"
+      },
+      "logic_sites": 23,
+      "logic_capacity": 20480,
+      "coverage": {
+        "arcs": 56,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 15,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 53,
+        "missing_arcs": 0,
+        "missing_paths": 16,
+        "missing_routes": 10,
+        "negative_slack": 0,
+        "paths": 29,
+        "routes": 51,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "82722",
+      "rejected_first": null,
+      "register_sites": {
+        "sensor.previous": 36379,
+        "sensor.raised": 38305,
+        "recorder.samples[0]": 35101,
+        "recorder.samples[1]": 36391
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 19
+      },
+      "switches": 336,
+      "image_bytes": 6924,
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "published": true
+    },
+    "alarm-2/7/default": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 19
+        },
+        "occupied": 62,
+        "paths": {
+          "wires": 371,
+          "switches": 343,
+          "records": 7003384,
+          "sinks": 51,
+          "other_active_inputs": 0,
+          "switches_without_delay": 43
+        },
+        "bits": 6166960,
+        "explicit_bits": 1523,
+        "image_bytes": 7173,
+        "image_sha256": "b4d9e7b05a9b2e984598376569d8d4219d5eec52274bec0fc97c68b782d663ad"
+      },
+      "logic_sites": 23,
+      "logic_capacity": 20480,
+      "coverage": {
+        "arcs": 56,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 15,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 49,
+        "missing_arcs": 0,
+        "missing_paths": 16,
+        "missing_routes": 10,
+        "negative_slack": 0,
+        "paths": 29,
+        "routes": 51,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "82667",
+      "rejected_first": null,
+      "register_sites": {
+        "sensor.previous": 37021,
+        "sensor.raised": 37985,
+        "recorder.samples[0]": 34779,
+        "recorder.samples[1]": 35749
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 19
+      },
+      "switches": 343,
+      "image_bytes": 7173,
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "published": true
+    },
+    "alarm-2/7/hand": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 18
+        },
+        "occupied": 60,
+        "paths": {
+          "wires": 364,
+          "switches": 337,
+          "records": 7003384,
+          "sinks": 49,
+          "other_active_inputs": 0,
+          "switches_without_delay": 42
+        },
+        "bits": 6166960,
+        "explicit_bits": 1501,
+        "image_bytes": 7527,
+        "image_sha256": "c64930cf506a69d235d9e7a9c970b6d5b1b6f13aa00cab62a7ac7b36a8970c8b"
+      },
+      "logic_sites": 22,
+      "logic_capacity": 20480,
+      "coverage": {
+        "arcs": 54,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 15,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 45,
+        "missing_arcs": 0,
+        "missing_paths": 16,
+        "missing_routes": 10,
+        "negative_slack": 0,
+        "paths": 29,
+        "routes": 49,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "80847",
+      "rejected_first": null,
+      "register_sites": {
+        "sensor.previous": 37021,
+        "sensor.raised": 38947,
+        "recorder.samples[0]": 34779,
+        "recorder.samples[1]": 35749
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 18
+      },
+      "switches": 337,
+      "image_bytes": 7527,
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "published": true
+    },
+    "alarm-2/41/default": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 19
+        },
+        "occupied": 62,
+        "paths": {
+          "wires": 376,
+          "switches": 348,
+          "records": 7003384,
+          "sinks": 51,
+          "other_active_inputs": 0,
+          "switches_without_delay": 40
+        },
+        "bits": 6166960,
+        "explicit_bits": 1552,
+        "image_bytes": 7929,
+        "image_sha256": "3e8de008857e6f4f17a22e5e2a1014027955f8f8c83913748ffd7c761091b093"
+      },
+      "logic_sites": 23,
+      "logic_capacity": 20480,
+      "coverage": {
+        "arcs": 56,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 15,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 50,
+        "missing_arcs": 0,
+        "missing_paths": 16,
+        "missing_routes": 10,
+        "negative_slack": 0,
+        "paths": 29,
+        "routes": 51,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "80800",
+      "rejected_first": null,
+      "register_sites": {
+        "sensor.previous": 36379,
+        "sensor.raised": 38305,
+        "recorder.samples[0]": 35099,
+        "recorder.samples[1]": 36071
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 19
+      },
+      "switches": 348,
+      "image_bytes": 7929,
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "published": true
+    },
+    "alarm-2/41/hand": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 18
+        },
+        "occupied": 60,
+        "paths": {
+          "wires": 378,
+          "switches": 351,
+          "records": 7003384,
+          "sinks": 49,
+          "other_active_inputs": 0,
+          "switches_without_delay": 49
+        },
+        "bits": 6166960,
+        "explicit_bits": 1509,
+        "image_bytes": 8161,
+        "image_sha256": "50d21e10dcd3ebfb171e6b540c740f0ea0b078b5734b9b10da169acd57c1413a"
+      },
+      "logic_sites": 22,
+      "logic_capacity": 20480,
+      "coverage": {
+        "arcs": 54,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 15,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 56,
+        "missing_arcs": 0,
+        "missing_paths": 16,
+        "missing_routes": 10,
+        "negative_slack": 0,
+        "paths": 29,
+        "routes": 49,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "79355",
+      "rejected_first": null,
+      "register_sites": {
+        "sensor.previous": 36701,
+        "sensor.raised": 38947,
+        "recorder.samples[0]": 35097,
+        "recorder.samples[1]": 36073
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 18
+      },
+      "switches": 351,
+      "image_bytes": 8161,
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "published": true
+    }
+  }
+}

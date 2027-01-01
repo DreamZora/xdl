@@ -1,0 +1,1689 @@
+{
+  "family": "ice40",
+  "board": "not_run",
+  "counts": {
+    "replayed": 14,
+    "rejected": 18,
+    "fault_detected": 2
+  },
+  "positive_cases": {
+    "toll-2": {
+      "scheduled": 6,
+      "published": 6,
+      "replayed": 6
+    },
+    "alarm-2": {
+      "scheduled": 6,
+      "published": 6,
+      "replayed": 6
+    }
+  },
+  "versus_same_seed_default": {
+    "toll-2/1/hand": {
+      "lut": -1,
+      "switches": 2,
+      "moved_registers": [
+        "ledger.earned[1]"
+      ]
+    },
+    "toll-2/7/hand": {
+      "lut": -1,
+      "switches": -3,
+      "moved_registers": [
+        "box.full",
+        "box.kind",
+        "ledger.earned[0]",
+        "ledger.earned[1]"
+      ]
+    },
+    "toll-2/41/hand": {
+      "lut": -1,
+      "switches": -1,
+      "moved_registers": [
+        "box.full",
+        "box.kind",
+        "ledger.earned[1]"
+      ]
+    },
+    "alarm-2/1/hand": {
+      "lut": 1,
+      "switches": 1,
+      "moved_registers": [
+        "recorder.samples[0]",
+        "recorder.samples[1]"
+      ]
+    },
+    "alarm-2/7/hand": {
+      "lut": 1,
+      "switches": -4,
+      "moved_registers": []
+    },
+    "alarm-2/41/hand": {
+      "lut": 1,
+      "switches": -1,
+      "moved_registers": [
+        "recorder.samples[0]",
+        "recorder.samples[1]"
+      ]
+    }
+  },
+  "cases": {
+    "toll-2/1/default": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 9
+        },
+        "occupied": 23,
+        "paths": {
+          "wires": 133,
+          "switches": 115,
+          "records": 1652480,
+          "sinks": 40,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 758,
+        "image_bytes": 135096,
+        "image_sha256": "8c42825f77dfbc639176dbfd1b1fe7756e493628fc342ae6b467e60625f259e2",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "logic_sites": 13,
+      "logic_capacity": 7680,
+      "coverage": {
+        "arcs": 45,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 11,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 0,
+        "missing_arcs": 1,
+        "missing_paths": 4,
+        "missing_routes": 0,
+        "negative_slack": 0,
+        "paths": 25,
+        "routes": 40,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "90541",
+      "rejected_first": null,
+      "register_sites": {
+        "box.full": 5521,
+        "box.kind": 4999,
+        "ledger.earned[0]": 4991,
+        "ledger.earned[1]": 5483
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 9
+      },
+      "switches": 115,
+      "image_bytes": 135096,
+      "revision": "icestorm-20250207-xumi-2",
+      "published": true
+    },
+    "toll-2/1/hand": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 8
+        },
+        "occupied": 22,
+        "paths": {
+          "wires": 134,
+          "switches": 117,
+          "records": 1652480,
+          "sinks": 39,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 736,
+        "image_bytes": 135096,
+        "image_sha256": "1292bd03166a39af731cd950e00028b98d5a45fa76eedbd25a3165394645b263",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "logic_sites": 12,
+      "logic_capacity": 7680,
+      "coverage": {
+        "arcs": 44,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 11,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 0,
+        "missing_arcs": 1,
+        "missing_paths": 4,
+        "missing_routes": 0,
+        "negative_slack": 0,
+        "paths": 25,
+        "routes": 39,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "90541",
+      "rejected_first": null,
+      "register_sites": {
+        "box.full": 5521,
+        "box.kind": 4999,
+        "ledger.earned[0]": 4991,
+        "ledger.earned[1]": 6545
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 8
+      },
+      "switches": 117,
+      "image_bytes": 135096,
+      "revision": "icestorm-20250207-xumi-2",
+      "published": true
+    },
+    "toll-2/1/area-1": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "toll-2/1/area-2": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "toll-2/1/area-3": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "toll-2/1/balanced-1": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "toll-2/1/balanced-2": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "toll-2/1/balanced-3": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "toll-2/1/timing-1": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "toll-2/1/timing-2": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "toll-2/1/timing-3": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "toll-2/1/fault": {
+      "status": "fault_detected",
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 9
+        },
+        "occupied": 23,
+        "paths": {
+          "wires": 132,
+          "switches": 114,
+          "records": 1652480,
+          "sinks": 40,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 749,
+        "image_bytes": 135096,
+        "image_sha256": "96fbd6862252ae2015e769f13ad64a7c4226b464319003d9516b797806255dc6",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "logic_sites": 13,
+      "logic_capacity": 7680,
+      "coverage": {
+        "arcs": 45,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 13,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 0,
+        "missing_arcs": 1,
+        "missing_paths": 4,
+        "missing_routes": 0,
+        "negative_slack": 0,
+        "paths": 27,
+        "routes": 40,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "90617",
+      "rejected_first": "cycle=5 clk=1 want=11010 got=11001",
+      "register_sites": {
+        "box.full": 6041,
+        "box.kind": 3999,
+        "ledger.earned[0]": 5517,
+        "ledger.earned[1]": 5003
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 9
+      },
+      "switches": 114,
+      "image_bytes": 135096,
+      "revision": "icestorm-20250207-xumi-2",
+      "published": true
+    },
+    "toll-2/1/recovered": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 9
+        },
+        "occupied": 23,
+        "paths": {
+          "wires": 133,
+          "switches": 115,
+          "records": 1652480,
+          "sinks": 40,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 758,
+        "image_bytes": 135096,
+        "image_sha256": "8c42825f77dfbc639176dbfd1b1fe7756e493628fc342ae6b467e60625f259e2",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "logic_sites": 13,
+      "logic_capacity": 7680,
+      "coverage": {
+        "arcs": 45,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 11,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 0,
+        "missing_arcs": 1,
+        "missing_paths": 4,
+        "missing_routes": 0,
+        "negative_slack": 0,
+        "paths": 25,
+        "routes": 40,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "90541",
+      "rejected_first": null,
+      "register_sites": {
+        "box.full": 5521,
+        "box.kind": 4999,
+        "ledger.earned[0]": 4991,
+        "ledger.earned[1]": 5483
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 9
+      },
+      "switches": 115,
+      "image_bytes": 135096,
+      "revision": "icestorm-20250207-xumi-2",
+      "published": true
+    },
+    "toll-2/7/default": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 9
+        },
+        "occupied": 23,
+        "paths": {
+          "wires": 139,
+          "switches": 121,
+          "records": 1652480,
+          "sinks": 40,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 773,
+        "image_bytes": 135096,
+        "image_sha256": "44c89fac9439f4fbb56469ec552072e4d9a824c42274ec931a231c37038ca935",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "logic_sites": 13,
+      "logic_capacity": 7680,
+      "coverage": {
+        "arcs": 45,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 11,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 0,
+        "missing_arcs": 1,
+        "missing_paths": 4,
+        "missing_routes": 0,
+        "negative_slack": 0,
+        "paths": 25,
+        "routes": 40,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "90989",
+      "rejected_first": null,
+      "register_sites": {
+        "box.full": 5517,
+        "box.kind": 5003,
+        "ledger.earned[0]": 4991,
+        "ledger.earned[1]": 5495
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 9
+      },
+      "switches": 121,
+      "image_bytes": 135096,
+      "revision": "icestorm-20250207-xumi-2",
+      "published": true
+    },
+    "toll-2/7/hand": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 8
+        },
+        "occupied": 22,
+        "paths": {
+          "wires": 135,
+          "switches": 118,
+          "records": 1652480,
+          "sinks": 39,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 738,
+        "image_bytes": 135096,
+        "image_sha256": "7476959a7599228859409895383bc721abbdbd52abef6de0264e6d28b18d30fc",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "logic_sites": 12,
+      "logic_capacity": 7680,
+      "coverage": {
+        "arcs": 44,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 11,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 0,
+        "missing_arcs": 1,
+        "missing_paths": 4,
+        "missing_routes": 0,
+        "negative_slack": 0,
+        "paths": 25,
+        "routes": 39,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "90989",
+      "rejected_first": null,
+      "register_sites": {
+        "box.full": 6549,
+        "box.kind": 4513,
+        "ledger.earned[0]": 5501,
+        "ledger.earned[1]": 4999
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 8
+      },
+      "switches": 118,
+      "image_bytes": 135096,
+      "revision": "icestorm-20250207-xumi-2",
+      "published": true
+    },
+    "toll-2/41/default": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 9
+        },
+        "occupied": 23,
+        "paths": {
+          "wires": 143,
+          "switches": 125,
+          "records": 1652480,
+          "sinks": 40,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 781,
+        "image_bytes": 135096,
+        "image_sha256": "ab0bda022fb79c1e2901c3f4e9c8b9a9b3c41bfe133a259c4baa6cbaecade7de",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "logic_sites": 13,
+      "logic_capacity": 7680,
+      "coverage": {
+        "arcs": 45,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 11,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 0,
+        "missing_arcs": 1,
+        "missing_paths": 4,
+        "missing_routes": 0,
+        "negative_slack": 0,
+        "paths": 25,
+        "routes": 40,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "90989",
+      "rejected_first": null,
+      "register_sites": {
+        "box.full": 5517,
+        "box.kind": 5005,
+        "ledger.earned[0]": 4989,
+        "ledger.earned[1]": 5497
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 9
+      },
+      "switches": 125,
+      "image_bytes": 135096,
+      "revision": "icestorm-20250207-xumi-2",
+      "published": true
+    },
+    "toll-2/41/hand": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 8
+        },
+        "occupied": 22,
+        "paths": {
+          "wires": 141,
+          "switches": 124,
+          "records": 1652480,
+          "sinks": 39,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 761,
+        "image_bytes": 135096,
+        "image_sha256": "a545ec0f06c81fb5161c8ae9ae25e291e242a14b0b6229c249ffbec9f1a837ad",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "logic_sites": 12,
+      "logic_capacity": 7680,
+      "coverage": {
+        "arcs": 44,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 11,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 0,
+        "missing_arcs": 1,
+        "missing_paths": 4,
+        "missing_routes": 0,
+        "negative_slack": 0,
+        "paths": 25,
+        "routes": 39,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "90864",
+      "rejected_first": null,
+      "register_sites": {
+        "box.full": 5005,
+        "box.kind": 4503,
+        "ledger.earned[0]": 4989,
+        "ledger.earned[1]": 5521
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 8
+      },
+      "switches": 124,
+      "image_bytes": 135096,
+      "revision": "icestorm-20250207-xumi-2",
+      "published": true
+    },
+    "alarm-2/1/default": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 7
+        },
+        "occupied": 21,
+        "paths": {
+          "wires": 124,
+          "switches": 108,
+          "records": 1652480,
+          "sinks": 37,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 686,
+        "image_bytes": 135096,
+        "image_sha256": "275544dce98bdbe4d65ecec2f19af1e31c2be6115e8be151c3e5ead033ee1497",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "logic_sites": 11,
+      "logic_capacity": 7680,
+      "coverage": {
+        "arcs": 42,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 15,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 0,
+        "missing_arcs": 1,
+        "missing_paths": 4,
+        "missing_routes": 0,
+        "negative_slack": 0,
+        "paths": 29,
+        "routes": 37,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "90821",
+      "rejected_first": null,
+      "register_sites": {
+        "sensor.previous": 3997,
+        "sensor.raised": 6025,
+        "recorder.samples[0]": 4511,
+        "recorder.samples[1]": 5003
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 7
+      },
+      "switches": 108,
+      "image_bytes": 135096,
+      "revision": "icestorm-20250207-xumi-2",
+      "published": true
+    },
+    "alarm-2/1/hand": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 8
+        },
+        "occupied": 22,
+        "paths": {
+          "wires": 126,
+          "switches": 109,
+          "records": 1652480,
+          "sinks": 38,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 712,
+        "image_bytes": 135096,
+        "image_sha256": "1eb7b261a6949c9f0576332d46649c619c4b8547b6846d0a009df77a2f6bc985",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "logic_sites": 12,
+      "logic_capacity": 7680,
+      "coverage": {
+        "arcs": 43,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 15,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 0,
+        "missing_arcs": 1,
+        "missing_paths": 4,
+        "missing_routes": 0,
+        "negative_slack": 0,
+        "paths": 29,
+        "routes": 38,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "90624",
+      "rejected_first": null,
+      "register_sites": {
+        "sensor.previous": 3997,
+        "sensor.raised": 6025,
+        "recorder.samples[0]": 4499,
+        "recorder.samples[1]": 4993
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 8
+      },
+      "switches": 109,
+      "image_bytes": 135096,
+      "revision": "icestorm-20250207-xumi-2",
+      "published": true
+    },
+    "alarm-2/1/area-1": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "alarm-2/1/area-2": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "alarm-2/1/area-3": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "alarm-2/1/balanced-1": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "alarm-2/1/balanced-2": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "alarm-2/1/balanced-3": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "alarm-2/1/timing-1": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "alarm-2/1/timing-2": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "alarm-2/1/timing-3": {
+      "status": "rejected",
+      "reason": "no early/late timing scenarios",
+      "published": false
+    },
+    "alarm-2/1/fault": {
+      "status": "fault_detected",
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 7
+        },
+        "occupied": 21,
+        "paths": {
+          "wires": 116,
+          "switches": 100,
+          "records": 1652480,
+          "sinks": 36,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 668,
+        "image_bytes": 135096,
+        "image_sha256": "91f55f3480ca98753f9707f598121b9022eb2eee9bece625fdfac1dafd3dbbc4",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "logic_sites": 11,
+      "logic_capacity": 7680,
+      "coverage": {
+        "arcs": 41,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 15,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 0,
+        "missing_arcs": 1,
+        "missing_paths": 4,
+        "missing_routes": 0,
+        "negative_slack": 0,
+        "paths": 29,
+        "routes": 36,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "90000",
+      "rejected_first": "cycle=2 clk=1 want=10101 got=01101",
+      "register_sites": {
+        "sensor.previous": 3487,
+        "sensor.raised": 5515,
+        "recorder.samples[0]": 4499,
+        "recorder.samples[1]": 5003
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 7
+      },
+      "switches": 100,
+      "image_bytes": 135096,
+      "revision": "icestorm-20250207-xumi-2",
+      "published": true
+    },
+    "alarm-2/1/recovered": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 7
+        },
+        "occupied": 21,
+        "paths": {
+          "wires": 124,
+          "switches": 108,
+          "records": 1652480,
+          "sinks": 37,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 686,
+        "image_bytes": 135096,
+        "image_sha256": "275544dce98bdbe4d65ecec2f19af1e31c2be6115e8be151c3e5ead033ee1497",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "logic_sites": 11,
+      "logic_capacity": 7680,
+      "coverage": {
+        "arcs": 42,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 15,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 0,
+        "missing_arcs": 1,
+        "missing_paths": 4,
+        "missing_routes": 0,
+        "negative_slack": 0,
+        "paths": 29,
+        "routes": 37,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "90821",
+      "rejected_first": null,
+      "register_sites": {
+        "sensor.previous": 3997,
+        "sensor.raised": 6025,
+        "recorder.samples[0]": 4511,
+        "recorder.samples[1]": 5003
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 7
+      },
+      "switches": 108,
+      "image_bytes": 135096,
+      "revision": "icestorm-20250207-xumi-2",
+      "published": true
+    },
+    "alarm-2/7/default": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 7
+        },
+        "occupied": 21,
+        "paths": {
+          "wires": 131,
+          "switches": 115,
+          "records": 1652480,
+          "sinks": 37,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 707,
+        "image_bytes": 135096,
+        "image_sha256": "eefea316113f2e64718a047af2433ab3d9cbdca4aee1a3dbe9889a36b4a32869",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "logic_sites": 11,
+      "logic_capacity": 7680,
+      "coverage": {
+        "arcs": 42,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 15,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 0,
+        "missing_arcs": 1,
+        "missing_paths": 4,
+        "missing_routes": 0,
+        "negative_slack": 0,
+        "paths": 29,
+        "routes": 37,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "91180",
+      "rejected_first": null,
+      "register_sites": {
+        "sensor.previous": 3999,
+        "sensor.raised": 6021,
+        "recorder.samples[0]": 4483,
+        "recorder.samples[1]": 4999
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 7
+      },
+      "switches": 115,
+      "image_bytes": 135096,
+      "revision": "icestorm-20250207-xumi-2",
+      "published": true
+    },
+    "alarm-2/7/hand": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 8
+        },
+        "occupied": 22,
+        "paths": {
+          "wires": 128,
+          "switches": 111,
+          "records": 1652480,
+          "sinks": 38,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 719,
+        "image_bytes": 135096,
+        "image_sha256": "eba40121f392a520c0243bf1afabc4fb8a5a36652db5c67d388213b90c3803ce",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "logic_sites": 12,
+      "logic_capacity": 7680,
+      "coverage": {
+        "arcs": 43,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 15,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 0,
+        "missing_arcs": 1,
+        "missing_paths": 4,
+        "missing_routes": 0,
+        "negative_slack": 0,
+        "paths": 29,
+        "routes": 38,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "91180",
+      "rejected_first": null,
+      "register_sites": {
+        "sensor.previous": 3999,
+        "sensor.raised": 6021,
+        "recorder.samples[0]": 4483,
+        "recorder.samples[1]": 4999
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 8
+      },
+      "switches": 111,
+      "image_bytes": 135096,
+      "revision": "icestorm-20250207-xumi-2",
+      "published": true
+    },
+    "alarm-2/41/default": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 7
+        },
+        "occupied": 21,
+        "paths": {
+          "wires": 128,
+          "switches": 112,
+          "records": 1652480,
+          "sinks": 37,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 694,
+        "image_bytes": 135096,
+        "image_sha256": "b7a344373883aafbef19ab464bb0fac9c3a1d036fb3595b8a7baa933515b5c42",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "logic_sites": 11,
+      "logic_capacity": 7680,
+      "coverage": {
+        "arcs": 42,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 15,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 0,
+        "missing_arcs": 1,
+        "missing_paths": 4,
+        "missing_routes": 0,
+        "negative_slack": 0,
+        "paths": 29,
+        "routes": 37,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "90680",
+      "rejected_first": null,
+      "register_sites": {
+        "sensor.previous": 4001,
+        "sensor.raised": 6023,
+        "recorder.samples[0]": 5003,
+        "recorder.samples[1]": 4999
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 7
+      },
+      "switches": 112,
+      "image_bytes": 135096,
+      "revision": "icestorm-20250207-xumi-2",
+      "published": true
+    },
+    "alarm-2/41/hand": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "graph": {
+        "resources": {
+          "clock": 1,
+          "input": 4,
+          "output": 5,
+          "dff": 4,
+          "lut": 8
+        },
+        "occupied": 22,
+        "paths": {
+          "wires": 128,
+          "switches": 111,
+          "records": 1652480,
+          "sinks": 38,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "bits": 1079808,
+        "explicit_bits": 715,
+        "image_bytes": 135096,
+        "image_sha256": "43004aa870ecc80bcfe7a6514503b0c138aee41832ba215bf5796751535b56a5",
+        "crc": "checked",
+        "readback_sites": "checked"
+      },
+      "logic_sites": 12,
+      "logic_capacity": 7680,
+      "coverage": {
+        "arcs": 43,
+        "classes": {
+          "clock": 4,
+          "feedthrough": 1,
+          "input": 15,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 0,
+        "missing_arcs": 1,
+        "missing_paths": 4,
+        "missing_routes": 0,
+        "negative_slack": 0,
+        "paths": 29,
+        "routes": 38,
+        "unconstrained": 0
+      },
+      "signoff": "not_verified",
+      "worst_known_ideal_setup_ps": "90680",
+      "rejected_first": null,
+      "register_sites": {
+        "sensor.previous": 4001,
+        "sensor.raised": 6023,
+        "recorder.samples[0]": 4491,
+        "recorder.samples[1]": 4989
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 8
+      },
+      "switches": 111,
+      "image_bytes": 135096,
+      "revision": "icestorm-20250207-xumi-2",
+      "published": true
+    }
+  }
+}

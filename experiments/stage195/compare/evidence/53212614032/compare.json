@@ -1,0 +1,330 @@
+{
+  "family": "model",
+  "pairs": {
+    "toll-2/1": {
+      "inputs": [
+        "toll-2/1/default",
+        "toll-2/1/timing-3"
+      ],
+      "instance": "ledger",
+      "rejected_prefix": "E_DEVICE_DIFF: no named cells in instance \"ledge\"",
+      "diff": {
+        "after": {
+          "config": null,
+          "coverage": {
+            "arcs": 46,
+            "classes": {
+              "clock": 4,
+              "feedthrough": 1,
+              "input": 11,
+              "output": 5,
+              "same_clock": 4
+            },
+            "covered_steps": 0,
+            "missing_arcs": 46,
+            "missing_paths": 25,
+            "missing_routes": 41,
+            "negative_slack": 0,
+            "paths": 25,
+            "routes": 41,
+            "unconstrained": 0
+          },
+          "image_sha256": "824219139ecf20b61778003935a2ec5724cec3612c42a72e627fcfd5d782b1c2",
+          "mapping": "compact-swap-arrival",
+          "package": "pads27",
+          "part": "crossbar",
+          "pins": {
+            "clk": "clk",
+            "data": "in2",
+            "go": "in3",
+            "pending": "out1",
+            "ready": "out0",
+            "rst": "in0",
+            "tag": "out2",
+            "total[0]": "out3",
+            "total[1]": "out4",
+            "valid": "in1"
+          },
+          "profile": "timing-3",
+          "resources": {
+            "clock": 1,
+            "dff": 4,
+            "input": 4,
+            "lut": 9,
+            "output": 5
+          },
+          "revision": "grid-1",
+          "scenarios": "met",
+          "seed": 1,
+          "status": "implemented",
+          "switches": 41,
+          "timing": "not_verified",
+          "top": "toll",
+          "worst_known": {
+            "corner": "grid",
+            "slack_ps": "50",
+            "target": "[\"grid\",\"clk\",\"pending\",\"I\",\"hold\",true,true]"
+          }
+        },
+        "before": {
+          "config": null,
+          "coverage": {
+            "arcs": 46,
+            "classes": {
+              "clock": 4,
+              "feedthrough": 1,
+              "input": 11,
+              "output": 5,
+              "same_clock": 4
+            },
+            "covered_steps": 0,
+            "missing_arcs": 46,
+            "missing_paths": 25,
+            "missing_routes": 41,
+            "negative_slack": 0,
+            "paths": 25,
+            "routes": 41,
+            "unconstrained": 0
+          },
+          "image_sha256": "2248d6d3a3444b4c55fc77f84b19a9f41e53a2d23721da49ae7ab7bf348807ac",
+          "mapping": "compact",
+          "package": "pads27",
+          "part": "crossbar",
+          "pins": {
+            "clk": "clk",
+            "data": "in2",
+            "go": "in3",
+            "pending": "out1",
+            "ready": "out0",
+            "rst": "in0",
+            "tag": "out2",
+            "total[0]": "out3",
+            "total[1]": "out4",
+            "valid": "in1"
+          },
+          "profile": null,
+          "resources": {
+            "clock": 1,
+            "dff": 4,
+            "input": 4,
+            "lut": 9,
+            "output": 5
+          },
+          "revision": "grid-1",
+          "scenarios": "met",
+          "seed": 1,
+          "status": "implemented",
+          "switches": 41,
+          "timing": "not_verified",
+          "top": "toll",
+          "worst_known": {
+            "corner": "grid",
+            "slack_ps": "50",
+            "target": "[\"grid\",\"clk\",\"pending\",\"I\",\"hold\",true,true]"
+          }
+        },
+        "cells": [
+          {
+            "after": {
+              "kind": "dff",
+              "site": "f5",
+              "site_id": 32
+            },
+            "before": {
+              "kind": "dff",
+              "site": "f5",
+              "site_id": 32
+            },
+            "changed": false,
+            "name": "ledger.earned[0]"
+          },
+          {
+            "after": {
+              "kind": "dff",
+              "site": "f15",
+              "site_id": 42
+            },
+            "before": {
+              "kind": "dff",
+              "site": "f15",
+              "site_id": 42
+            },
+            "changed": false,
+            "name": "ledger.earned[1]"
+          }
+        ],
+        "image": {
+          "after_bytes": 8573,
+          "before_bytes": 8573,
+          "changed_bytes": 76
+        },
+        "instance": "ledger",
+        "scope": "physical",
+        "status": "ok"
+      }
+    },
+    "alarm-2/1": {
+      "inputs": [
+        "alarm-2/1/default",
+        "alarm-2/1/timing-3"
+      ],
+      "instance": "recorder",
+      "rejected_prefix": "E_DEVICE_DIFF: no named cells in instance \"recorde\"",
+      "diff": {
+        "after": {
+          "config": null,
+          "coverage": {
+            "arcs": 42,
+            "classes": {
+              "clock": 4,
+              "feedthrough": 1,
+              "input": 15,
+              "output": 5,
+              "same_clock": 4
+            },
+            "covered_steps": 0,
+            "missing_arcs": 42,
+            "missing_paths": 29,
+            "missing_routes": 37,
+            "negative_slack": 0,
+            "paths": 29,
+            "routes": 37,
+            "unconstrained": 0
+          },
+          "image_sha256": "f88e613fc43356fdb3faeadb6113cd1e5c4d318ddb087e27c664f65d0cdff0c5",
+          "mapping": "compact-swap-arrival",
+          "package": "pads27",
+          "part": "crossbar",
+          "pins": {
+            "clk": "clk",
+            "data": "in2",
+            "go": "in3",
+            "pending": "out1",
+            "ready": "out0",
+            "rst": "in0",
+            "tag": "out2",
+            "total[0]": "out3",
+            "total[1]": "out4",
+            "valid": "in1"
+          },
+          "profile": "timing-3",
+          "resources": {
+            "clock": 1,
+            "dff": 4,
+            "input": 4,
+            "lut": 7,
+            "output": 5
+          },
+          "revision": "grid-1",
+          "scenarios": "met",
+          "seed": 1,
+          "status": "implemented",
+          "switches": 37,
+          "timing": "not_verified",
+          "top": "alarm",
+          "worst_known": {
+            "corner": "grid",
+            "slack_ps": "50",
+            "target": "[\"grid\",\"clk\",\"pending\",\"I\",\"hold\",true,true]"
+          }
+        },
+        "before": {
+          "config": null,
+          "coverage": {
+            "arcs": 42,
+            "classes": {
+              "clock": 4,
+              "feedthrough": 1,
+              "input": 15,
+              "output": 5,
+              "same_clock": 4
+            },
+            "covered_steps": 0,
+            "missing_arcs": 42,
+            "missing_paths": 29,
+            "missing_routes": 37,
+            "negative_slack": 0,
+            "paths": 29,
+            "routes": 37,
+            "unconstrained": 0
+          },
+          "image_sha256": "504f2dd6bdfd4206643e63823e4613bf5b1cbe783cf9ab15011ba0f20868cf1f",
+          "mapping": "compact",
+          "package": "pads27",
+          "part": "crossbar",
+          "pins": {
+            "clk": "clk",
+            "data": "in2",
+            "go": "in3",
+            "pending": "out1",
+            "ready": "out0",
+            "rst": "in0",
+            "tag": "out2",
+            "total[0]": "out3",
+            "total[1]": "out4",
+            "valid": "in1"
+          },
+          "profile": null,
+          "resources": {
+            "clock": 1,
+            "dff": 4,
+            "input": 4,
+            "lut": 7,
+            "output": 5
+          },
+          "revision": "grid-1",
+          "scenarios": "met",
+          "seed": 1,
+          "status": "implemented",
+          "switches": 37,
+          "timing": "not_verified",
+          "top": "alarm",
+          "worst_known": {
+            "corner": "grid",
+            "slack_ps": "50",
+            "target": "[\"grid\",\"clk\",\"pending\",\"I\",\"hold\",true,true]"
+          }
+        },
+        "cells": [
+          {
+            "after": {
+              "kind": "dff",
+              "site": "f4",
+              "site_id": 31
+            },
+            "before": {
+              "kind": "dff",
+              "site": "f4",
+              "site_id": 31
+            },
+            "changed": false,
+            "name": "recorder.samples[0]"
+          },
+          {
+            "after": {
+              "kind": "dff",
+              "site": "f6",
+              "site_id": 33
+            },
+            "before": {
+              "kind": "dff",
+              "site": "f6",
+              "site_id": 33
+            },
+            "changed": false,
+            "name": "recorder.samples[1]"
+          }
+        ],
+        "image": {
+          "after_bytes": 8573,
+          "before_bytes": 8573,
+          "changed_bytes": 32
+        },
+        "instance": "recorder",
+        "scope": "physical",
+        "status": "ok"
+      }
+    }
+  },
+  "failures": []
+}

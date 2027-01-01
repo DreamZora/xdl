@@ -77,3 +77,22 @@ GateMate 的手写费用方程三个种子都少占 5 处，已知最差裕量�
 | 告警（85%） | 89,978 → 90,278 | 20 → 21 | 128 → 131 |
 
 闸机交换表脚并移动两位账本状态，最小建立裕量增加 502 ps；告警基础宽度保留原覆盖，移动两位检测状态，增加 200 ps。85% 压力下选择组合复制，增加一个表、三个开关换取 300 ps。四组的保持余量仍为 50 ps，高、低脉宽余量分别为 49,972、49,962 ps。这是固定数字模型的单角比较；真实器件尚未提供可用于九档判定的完整场景。
+
+## 哪一位寄存器真的搬了？
+
+使用[原生目录比较](stage-196-inspect.md#比较两次物理交付)读取同一份器件数据和两个输出目录。只要器件数据相同，不需要源码、原宿主工具或之前的运行环境。例如，按上面的命令交付闸机默认稿，再用 `--config hand` 生成 `"$out/toll-hand"`：
+
+```sh
+xumi device diff "$DATA_ROOT/hx8k-ct256" "$out/toll" "$out/toll-hand" --instance ledger
+```
+
+[Actions 53212983206](https://github.com/DreamZora/xumi/actions/runs/53212983206) 在 `075ae7fb` 上按[同批回放判据](../experiments/stage195/compare/README.md)复核两个完整工程。两族旧包各 14 项原稿、手写及撤回交付通过；各拒绝 18 项缺场景请求并检出两项行为错误。六组实例比较分别读取两份原始交付及显式器件包，逐项核对原回放结果。以下为三种子 1、7、41 各自的两位状态中有多少位换了位置。
+
+| 实例 | [HX8K](../experiments/stage195/compare/evidence/53212983206/ice40/compare.json) | [CCGM1A1](../experiments/stage195/compare/evidence/53212983206/gatemate/compare.json) |
+| --- | ---: | ---: |
+| 闸机 `ledger` | 1 / 2 / 1 | 2 / 2 / 2 |
+| 告警 `recorder` | 2 / 0 / 2 | 2 / 0 / 2 |
+
+以 HX8K 种子 1 为例，`ledger.earned[0]` 仍在 `X10Y30/dff5`，`ledger.earned[1]` 从 `X11Y29/dff3` 搬到 `X13Y31/dff6`。同次整片镜像有 199 个字节不同，不应归因于这一个寄存器。两侧都还有 4 条路径缺时延。各组原件见 [HX8K](../experiments/stage195/compare/evidence/53212983206/ice40/deliveries.tar.xz) 和 [CCGM1A1](../experiments/stage195/compare/evidence/53212983206/gatemate/deliveries.tar.xz)。
+
+[Actions 53212614032](https://github.com/DreamZora/xumi/actions/runs/53212614032/job/164784762665) 用 `bd0eb9ba` 在[单角模型](../experiments/stage195/compare/evidence/53212614032/compare.json)对照默认稿和时序三级。两例的选中寄存器都未搬移，整机镜像却分别改变 76、32 字节。截短路径为 `ledge` 或 `recorde` 时，三种数据均明确拒绝；恢复后能查到正确实例和原名。
