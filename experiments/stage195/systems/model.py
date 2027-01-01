@@ -173,8 +173,17 @@ def check_selection(opt, report, layout, pools, margins):
     winner, = (c for c in choices if c["key"] == selected["winner"])
     mapping, sites, routes = json.loads(winner["key"])
     declarations = report["device_bindings"]["sites"]
+
+    # The key for a named device carries switch identities. Derive these
+    # from the independently checked image addresses, not the binding table.
+    def switch(source, index):
+        bit = 20 + index if source == 0 else 1944 + (source - 1) * 490 + index
+        return f"s{bit}"
+
+    expected = sorted([int(net), sorted(switch(*edge) for edge in path)]
+                      for net, path in layout["routes"].items())
     require(mapping == report["mapping"] and sites == [declarations[k]["name"] for k in layout["sites"]]
-            and dict(routes) == {int(k): sorted(path) for k, path in layout["routes"].items()},
+            and routes == expected,
             "winner and published layout differ")
     actual = {}
     for key, slack in winner["slack_ps"].items():
