@@ -1,31 +1,43 @@
 #!/usr/bin/env bash
 # Keep ordinary and static builds separate, even if run on a shared runner.
 set -euo pipefail
-flavor=$1
-work="${RUNNER_TEMP:?}/$flavor"
-target=x86_64-unknown-linux-gnu
 deps=(bubblewrap strace time iverilog yosys yosys-abc)
-build=(--locked --release --bin xumi)
-accept=()
-exe=target/release/xumi
-case "$flavor" in
-    default) ;;
-    static-orc)
-        deps+=(llvm-21-dev libzstd-dev libxml2-dev zlib1g-dev libedit-dev libffi-dev)
-        build+=(--target "$target" --features llvm-orc --target-dir target/static-orc)
-        export LLVM_CONFIG=llvm-config-21
-        export RUSTFLAGS="-C target-feature=+crt-static"
-        exe="target/static-orc/$target/release/xumi"
-        accept+=(--static-orc)
-        ;;
-    *) echo "unknown kit: $flavor" >&2; exit 2 ;;
+case "$1" in
+    default|static-orc) flavors=("$1") ;;
+    paired) flavors=(default static-orc); deps+=(jq) ;;
+    *) echo "unknown kit: $1" >&2; exit 2 ;;
 esac
+if [[ $1 != default ]]; then
+    deps+=(llvm-21-dev libzstd-dev libxml2-dev zlib1g-dev libedit-dev libffi-dev)
+fi
 
 rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
 sudo apt-get update -q
 sudo apt-get install -y --no-install-recommends "${deps[@]}"
-cargo build "${build[@]}"
-python3 -B -m experiments.stage136delivery --compiler "$exe" --out "$work" "${accept[@]}"
-mkdir -p "$RUNNER_TEMP/evidence"
-cp "$work/report.json" "$RUNNER_TEMP/evidence/kit.json"
-git rev-parse HEAD > "$RUNNER_TEMP/evidence/revision.txt"
+evidence="${RUNNER_TEMP:?}/evidence"
+mkdir -p "$evidence"
+git rev-parse HEAD > "$evidence/revision.txt"
+
+# Paired system checks consume both programs on this runner. Keep each build's
+# flags private and run the two linkers sequentially rather than publishing kits.
+for flavor in "${flavors[@]}"; do
+    (
+        work="$RUNNER_TEMP/$flavor"
+        build=(--locked --release --bin xumi)
+        accept=()
+        exe=target/release/xumi
+        if [[ $flavor == static-orc ]]; then
+            target=x86_64-unknown-linux-gnu
+            build+=(--target "$target" --features llvm-orc --target-dir target/static-orc)
+            export LLVM_CONFIG=llvm-config-21
+            export RUSTFLAGS="-C target-feature=+crt-static"
+            exe="target/static-orc/$target/release/xumi"
+            accept+=(--static-orc)
+        fi
+        cargo build "${build[@]}"
+        python3 -B -m experiments.stage136delivery --compiler "$exe" --out "$work" "${accept[@]}"
+        report=kit.json
+        if [[ $1 == paired ]]; then report="kit-$flavor.json"; fi
+        cp "$work/report.json" "$evidence/$report"
+    )
+done

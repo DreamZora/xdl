@@ -1,0 +1,98 @@
+name: Paired system checks
+
+on:
+  workflow_call:
+    inputs:
+      scope:
+        description: Public systems or the separately frozen acceptance suite
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Paired kits / ${{ inputs.scope }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 100
+    env:
+      RUSTUP_TOOLCHAIN: '1.99.0'
+      CARGO_INCREMENTAL: '0'
+      SCOPE: ${{ inputs.scope }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build, extract and independently exercise both kits
+        id: kits
+        run: |
+          case "$SCOPE" in systems|183) ;; *) exit 2 ;; esac
+          bash .github/tests/accept-kit.sh paired
+          for flavor in default static-orc; do
+            root="$RUNNER_TEMP/$flavor/kit/stdlib"
+            diff -r stdlib/std "$root/std"
+            cmp stdlib/catalog.toml "$root/catalog.toml"
+          done
+          echo "XUMI=$RUNNER_TEMP/default/kit/xumi" >> "$GITHUB_ENV"
+          echo "JIT=$RUNNER_TEMP/static-orc/kit/xumi" >> "$GITHUB_ENV"
+          echo "OUT=$RUNNER_TEMP/evidence" >> "$GITHUB_ENV"
+
+      - name: Check context, waveforms, feedback, payloads and downstream SV
+        if: inputs.scope == 'systems'
+        run: bash .github/tests/systems/parallel.sh projects
+      - name: Measure waveform overhead without concurrent test traffic
+        if: "!cancelled() && inputs.scope == 'systems' && steps.kits.outcome == 'success'"
+        run: python3 -B -m experiments.stage177.benchmark --compiler "$XUMI" --out "$OUT/177-perf.json"
+
+      - name: Prepare locked N5 inputs for this temporary runner only
+        if: "!cancelled() && inputs.scope == 'systems' && steps.kits.outcome == 'success'"
+        id: n5
+        run: |
+          sudo apt-get install -y --no-install-recommends build-essential clang curl \
+            openjdk-21-jdk-headless python-is-python3 libxml-parser-perl libxml-simple-perl \
+            libyaml-perl libcapture-tiny-perl
+          export PATH="/usr/lib/jvm/java-21-openjdk-amd64/bin:$PATH"
+          bash experiments/stage182/systems_inputs.sh
+      - name: Compare incremental and fresh replay on three full-size systems
+        if: "!cancelled() && steps.n5.outcome == 'success'"
+        run: bash .github/tests/systems/parallel.sh systems
+
+      - name: Run the independently frozen project and replay its failures
+        if: inputs.scope == '183'
+        timeout-minutes: 30
+        run: |
+          python3 -B -m experiments.stage183 "$XUMI" --jit "$JIT" --out "$OUT/183"
+          test -s "$OUT/183/summary.json"
+          for engine in interpreter orc; do
+            for file in checks.json fault.json fault.vcd fault.vcd.json fixed.vcd fixed.vcd.json; do
+              test -s "$OUT/183/$engine/$file"
+            done
+          done
+      - name: Cross-check independent editing cases under static ORC
+        if: "!cancelled() && inputs.scope == '183' && steps.kits.outcome == 'success'"
+        run: |
+          python3 -B -m experiments.stage183ai.replay "$JIT" "$OUT/ai183-orc.json"
+          test -s "$OUT/ai183-orc.json"
+
+      - name: Retain reports and failure witnesses, never upstream inputs or binaries
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: paired-${{ inputs.scope }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/evidence/revision.txt
+            ${{ runner.temp }}/evidence/*.json
+            ${{ runner.temp }}/evidence/*.jsonl
+            ${{ runner.temp }}/evidence/*.tsv
+            ${{ runner.temp }}/evidence/180/report.json
+            ${{ runner.temp }}/evidence/183/summary.json
+            ${{ runner.temp }}/evidence/183/*/checks.json
+            ${{ runner.temp }}/evidence/183/*/fault.json
+            ${{ runner.temp }}/evidence/183/*/fault.vcd*
+            ${{ runner.temp }}/evidence/183/*/fixed.vcd*
+          if-no-files-found: error
