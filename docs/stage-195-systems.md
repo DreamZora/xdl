@@ -33,11 +33,28 @@ xumi implement "$d/alarm/xumi.toml" --device-data "$DATA_ROOT/ccgm1a1-fbga324" \
 
 `summary.json` 中，`cases` 的键形如 `alarm-15/1/timing-3`。`register_sites` 按实例和位列出所选站点，`limiting` 记录压力模型各项最差端点。先比 `positive_cases` 中同一工程的实际交付和完整回放，再看 `versus_same_seed_default`：正的 `lut`、`switches` 表示多占用，正的 `slack_ps` 表示裕量增加。`rejected`、`fault_detected`、`failed` 各自计数；首差应和实际用例身份一起保留。
 
-预登记提交 `5634be09`。以下是 Actions 的**预期矩阵**，实测结果以候选修订对应的原始回执为准：
+[预登记](https://github.com/DreamZora/xumi/commit/effae7f02476e57daf2efb355c6577876a0494fe436dfcd2943b65b3e884dd87)固定以下矩阵。原包缺少时序场景，选档请求只计入拒绝检查。
 
 | 任务 | 正常交付与回放 | 必须拒绝或检出 |
 | --- | --- | --- |
 | 每族原包 | 2 项工程 × 手写与默认 × 3 种子，另各恢复一次 | 2 次真实错误镜像的行为首差；缺场景的 18 次选档请求 |
 | 单角压力模型 | 闸机与告警三种宽度各跑 11 项，另各自基础宽度恢复一次 | 2 次缺保持；告警宽 19 时需 21 个寄存器，11 项均不得交付 |
 
-只按各自输入判定。数字压力模型不能填补真实器件的时序表、新目标或大系统覆盖；两项业务的优化收益要看实测同条件差值。此处不判厂商速度、不操作板卡。
+## 两族实测：较少的表不一定换来较短的路径
+
+[Actions 53173444734](https://github.com/DreamZora/xumi/actions/runs/53173444734) 使用 [Xumi 修订 e53142d6](../experiments/stage195/systems/evidence/53173444734/ice40/revision)。[HX8K](../experiments/stage195/systems/evidence/53173444734/ice40/summary.json) 与 [CCGM1A1](../experiments/stage195/systems/evidence/53173444734/gatemate/summary.json) 各自的 12 个正例均布通并从镜像回放通过。每族的两次错误修改都在登记的首差处检出，撤回后重建的两份镜像与种子 1 原稿逐字节一致，复演仍通过。两族合计 28 份正确交付（含四次恢复）、4 份错误镜像。闸机看到最后一笔实收，告警看到第 180 拍的通知在第 182 拍确认；均核对至第 187 拍。
+
+表中数字按默认写法 → 手写方程列出，三元组依次为种子 1、7、41。位置只含业务 LUT 和 4 个 FF，HX8K 可选 7,680 处，CCGM1A1 可选 20,480 处；GateMate 每次另用 5 个输出桥。裕量只统计有数据的理想钟建立路径，不能跨器件比较。
+
+| 器件与整机 | 业务位置 | 布线开关 | 已知最差裕量（ps） |
+| --- | ---: | --- | --- |
+| HX8K 闸机 | 13 → 12 | 115 / 121 / 125 → 117 / 118 / 124 | 90541 / 90989 / 90989 → 90541 / 90989 / 90864 |
+| HX8K 告警 | 11 → 12 | 108 / 115 / 112 → 109 / 111 / 111 | 90821 / 91180 / 90680 → 90624 / 91180 / 90680 |
+| CCGM1A1 闸机 | 26 → 21 | 403 / 422 / 416 → 318 / 333 / 324 | 81141 / 81620 / 82086 → 83916 / 83063 / 82744 |
+| CCGM1A1 告警 | 23 → 22 | 336 / 343 / 348 → 317 / 337 / 351 | 82722 / 82667 / 80800 → 82335 / 80847 / 79355 |
+
+GateMate 的手写费用方程三个种子都少占 5 处，已知最差裕量分别增加 2,775、1,443、658 ps。种子 1 的最慢已知路径从 `ledger.earned[0] → ledger.earned[1]` 转至 `box.full → box.kind`。反过来，告警手写版虽少占 1 处，三个种子的已知最差裕量都下降。种子 7 的 `sensor.raised → recorder.samples[0]` 从 17,333 ps 延长至 19,153 ps。
+
+[IceStorm 原件](../experiments/stage195/systems/evidence/53173444734/ice40/native.tar.gz)中，时钟脚缺弧影响四条时钟路径。[Peppercorn 原件](../experiments/stage195/systems/evidence/53173444734/gatemate/native.tar.gz)中，闸机缺 11 条输入和 1 条直通路径的时延，告警缺 15 条输入和 1 条直通路径的时延。两包都缺早晚角场景，显式九档在两项工程上各拒绝 18 次且未发布。手写修改的差值不能当作编译器跨阶段优化收益。两包均未签核，不判厂商速度，不操作板卡。
+
+从各自归档中的 `systems195/工程-位宽/种子/变体/` 查原输入、镜像、布局、解码结果和逐沿回执；拒绝项查 `stderr`。第三方模型与工具版本见 [iCE40 清单](../experiments/stage195/systems/evidence/53173444734/ice40/packages.tsv)和 [GateMate 模型来源](../experiments/stage195/systems/evidence/53173444734/gatemate/model-source)。
