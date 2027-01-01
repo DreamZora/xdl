@@ -85,3 +85,33 @@ tar -xOf "$archive" stage187/7/reject-swap/replay.log
 按[软件包版本](evidence/53171974445/packages.tsv)、[原包来源](evidence/53171974445/SOURCES)
 及[单元模型修订](evidence/53171974445/model-source)另取。原附件的 `sources` 在此保存为
 `model-source`，避免和 `SOURCES` 在不区分大小写的文件系统上重名。
+
+## 第 197 阶段追加预登记：同一计数器上的树与表内寄存
+
+基线 `584511d4`。原 [GateMate 对照](../../../docs/stage-197-quality.md)用
+[相同的使能计数器](../../stage181/pulse_count.xum)时，原生配置占 29 个 CPE，
+套件为 14、15、15 个。这里检验不改电路、不改程序，只增加描述选择能否缩小差距。
+不修改前面的四输入公式、原包或树形包。
+
+- 在同一修订、器件、[7 个引脚](../../stage181/pulse_count.ccf)、10 MHz 和种子 1、7、41 下，
+  比较原包、现有整树包，以及整树包再提供两输入表内寄存。每处的第一张 LUT2 可直接送入本半树的 FF，
+  LUT 的旁出与单独寄存仍保留为其它模式。各模式独占原来的两个半块，不用虚构的完整 LUT4。
+- 每份从实际镜像独立恢复驱动、真值与正沿 FF，核对 [24 拍台架](../../stage181/pulse_count_tb.v)
+  中的复位优先、回绕、暂停和恢复。复用[低两位接反和 CRC 故障](../../stage197/quality/__main__.py)：
+  按错误表回放应在更新 1 读到 2 而非 1，恢复后通过。另改步长为 3、互换输出脚、撤回；
+  新预期要通过，旧预期分别在更新 1 读到 3 和 2。撤回重新生成与原候选相同的镜像。
+- **少占位置**按独立解包的块坐标和非零 CPE 槽号去重，不按生产报告加总。
+  同一种子若未少于 29 个，不能计作缩小差距；要称为达到该项参考，还须不超过同种子套件。
+  另查 4 个非直通寄存选择、各输出桥、所有开关和配置位，确认每次合并都确实出现在镜像。
+  不允许以少算桥、少算状态或增加一拍换取较小面积。
+- **路径**按实际开关、发射与捕获弧复算已知同域最大延迟，各种子的慢点或覆盖退化单列。
+  不得以配置槽减少推断时序改善。IOES、外部窗口、保持和偏斜按缺项记，禁止用小电路通过
+  代替同质量厂商判胜。
+
+[原始模型](https://github.com/YosysHQ/prjpeppercorn-test-cases/blob/d803f0b5b5578d0452d0db894e43ee31fb01ffa0/cpesim.v#L166-L205)
+对下半树另经 L20，`1100` 才能直接输出本侧结果。上半树须明确选择本侧 DIN2。
+[触发器控制](https://github.com/YosysHQ/prjpeppercorn-test-cases/blob/d803f0b5b5578d0452d0db894e43ee31fb01ffa0/cpesim.v#L289-L344)
+与[配置极性](https://github.com/YosysHQ/nextpnr/blob/4f840b1d7d5fddc0f15aebb8126e65423e70dfd6/himbaechel/uarch/gatemate/bitstream.cc#L378-L405)
+分别复核；[反相通路](https://github.com/YosysHQ/nextpnr/issues/1615)可能改变实际方程，
+本项不引入 MX8 或借用专用进位。用 [Peppercorn 原始弧名](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/chip.py#L339-L389)
+按每个地址脚求 `_SEQ_INn_FFh_D` 加 `del_Setup_D_L`，缺任一半块不能拿另一侧的值顶替。
