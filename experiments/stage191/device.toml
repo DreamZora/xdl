@@ -1,0 +1,164 @@
+schema = 2
+part = "demo"
+package = "three"
+revision = "partition-test-r1"
+requires = ["logic", "routing", "timing", "groups", "frames"]
+wires = ["east", "west", "south", "north", "source", "sink", "parked_a", "parked_b"]
+resources = ["a_pad", "b_pad", "core", "q_pad", "alternate_pad", "idle_a", "idle_b"]
+bits = 9657
+ones = [0, 7, 9]
+timing_source = "synthetic, integer ps"
+
+[[groups]]
+name = "A"
+triggers = ["first"]
+members = [
+    {site="first", bit=3219, value=true},
+    {site="idle_A", bit=7, value=false},
+    {site="idle_A", bit=8, value=true},
+]
+
+[[groups]]
+name = "B"
+triggers = ["alternate"]
+members = [
+    {site="alternate", bit=3219, value=true},
+    {site="idle_B", bit=9, value=false},
+]
+
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+
+[[recipe.frames]]
+prefix = [170, 85]
+checksum = true
+
+[recipe.frames.bank]
+frame_bytes = 404
+word_bytes = 4
+endian = "big"
+padding = 2
+fields = [
+    {field="region", bytes=1, endian="big"},
+    {field="address", bytes=2, endian="little"},
+    {field="words", bytes=2, endian="big"},
+]
+records = [
+    {region=0, address=0x1234, source=3219},
+    {region=0, address=0x1235, source=6438},
+    {region=1, address=0x2010, source=0},
+]
+
+[recipe.frames.bank.ecc]
+at = 1600
+runs = [
+    {bits=224,  column=0x320},
+    {bits=992,  column=0x420},
+    {bits=2016, column=0x820},
+]
+
+[modes.read]
+role = "input"
+output = "drive"
+arcs = [{kind = "comb", from = "PAD", to = "drive", delay_ps = 11}]
+
+[modes.send]
+role = "output"
+input = "sense"
+arcs = [{kind = "comb", from = "sense", to = "PAD", delay_ps = 13}]
+
+[modes.lookup]
+role = "logic"
+inputs = ["low", "high"]
+output = "z"
+result = "f"
+nodes = [{name = "f", op = "table", address = ["high", "low"], offsets = [0, 2, 1, 3]}]
+arcs = [
+  {kind = "comb", from = "low",  to = "z", delay_ps = 17},
+  {kind = "comb", from = "high", to = "z", delay_ps = 19},
+]
+
+[[sites]]
+name = "first"
+mode = "read"
+x = 0
+y = 0
+resources = ["a_pad"]
+pad = "1"
+pins = {drive = "east"}
+
+[[sites]]
+name = "second"
+mode = "read"
+x = 0
+y = 1
+resources = ["b_pad"]
+pad = "2"
+pins = {drive = "west"}
+
+[[sites]]
+name = "cell"
+mode = "lookup"
+x = 1
+y = 0
+resources = ["core"]
+pins = {low = "south", high = "north", z = "source"}
+base = 0
+
+[[sites]]
+name = "final"
+mode = "send"
+x = 2
+y = 0
+resources = ["q_pad"]
+pad = "3"
+pins = {sense = "sink"}
+
+[[switches]]
+name = "a"
+from = "east"
+to = "south"
+delay_ps = 7
+writes = [{bit = 4, value = true}]
+
+[[switches]]
+name = "b"
+from = "west"
+to = "north"
+delay_ps = 7
+writes = [{bit = 5, value = true}]
+
+[[switches]]
+name = "q"
+from = "source"
+to = "sink"
+delay_ps = 7
+writes = [{bit = 6, value = true}]
+
+[[sites]]
+name = "alternate"
+mode = "read"
+x = 0
+y = 0
+resources = ["alternate_pad"]
+pad = "4"
+pins = {drive = "east"}
+
+[[sites]]
+name = "idle_A"
+mode = "read"
+x = 0
+y = 2
+resources = ["idle_a"]
+pad = "5"
+pins = {drive = "parked_a"}
+
+[[sites]]
+name = "idle_B"
+mode = "read"
+x = 0
+y = 3
+resources = ["idle_b"]
+pad = "6"
+pins = {drive = "parked_b"}
