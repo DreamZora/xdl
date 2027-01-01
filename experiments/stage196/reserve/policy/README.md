@@ -11,3 +11,13 @@
 - **可追溯性。** 在 GitHub Actions 分别解包普通版与静态 ORC 版，分列种子 1、7、41。原生生产隔离于仓库、脚本、EDA 和预期；独立进程只凭实际镜像、物理定义和业务合同恢复，再与网表、布局、报告对账。保存修订、环境、命令、输入、原始输出、覆盖、首差与恢复过程；未调用、不支持、未测、超预算、失败分别记录。
 
 按[第三轮条件](../../../../docs/circuit-validation.md#四轮验证与收录条件)判定。若冻结接口不能表达原件，记录首次失败与缺口，不改题、不补物理关系、不用转换脚本补语义。失败题转公开回归，下一候选另行封题。数字模型不替代真实器件、实板或厂商速度验收。
+
+## 开封后在 Actions 验收
+
+[封存题与逐项独立推导](fleck/README.md)来自 `4a8d7232`，原样合入冻结修订 `9f16e7eb`。使用手动 CI 的 `validation=holdout`。两套程序分别来自该次 Actions 构建的解包目录，宿主依赖 Python 3.11+、bubblewrap、ldd，输出须用新目录：
+
+```sh
+python3 -B -m experiments.stage196.reserve.policy "$XUMI" --jit "$JIT" --out "$OUT/196-policy"
+```
+
+先看 `summary.json`，再按普通版 default、静态版 static-orc 的 `cases.json` 定位。每例的 `command.json` 和 `process.json` 保存调用及响应，`work` 留实际输入。实现的 `delivery/out` 保存四份交付物；拒绝后恢复复用空交付目录，实际位置见命令的 mount 字段。`reader.json` 是独立进程对实际字节的解码和回放。`inspect` 仅在解码后用于报告对账，拒绝时查询错误见证。

@@ -1,0 +1,16 @@
+module sample_pair(
+    in clk: clock, in pixel: bit @scan,
+    out newer: bit @scan, out older: bit @scan
+) {
+    domain scan = rising(clk) reset none
+
+    sync scan {
+        reg near_dot: bit
+        reg far_dot: bit
+
+        next near_dot = pixel
+        next far_dot = near_dot
+        drive newer = near_dot
+        drive older = far_dot
+    }
+}

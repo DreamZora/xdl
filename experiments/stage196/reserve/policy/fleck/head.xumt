@@ -1,0 +1,6 @@
+timing for line_head {
+    clock clk = 4ns
+    input ink relative rising(clk) min 80ps max 120ps
+    output echo relative rising(clk) min -25ps max 90ps
+    output solid relative falling(clk) min -30ps max 100ps
+}

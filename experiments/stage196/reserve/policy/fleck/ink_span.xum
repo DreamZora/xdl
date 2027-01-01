@@ -1,0 +1,3 @@
+module ink_span(in fresh: bit, in prior: bit, out covered: bit) {
+    drive covered = fresh & prior
+}
