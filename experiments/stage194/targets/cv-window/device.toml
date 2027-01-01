@@ -1,0 +1,708 @@
+# Internal clock projection. Mistral 665cb3c249458018d34f9edac6fdccd43fe797c4.
+# Includes public route facts and pattern values under the following license:
+# BSD 3-Clause License
+#
+# Copyright (c) 2020-2021, Olivier Galibert.
+# All rights reserved.
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions are met:
+#
+# 1. Redistributions of source code must retain the above copyright notice, this
+#    list of conditions and the following disclaimer.
+#
+# 2. Redistributions in binary form must reproduce the above copyright notice,
+#    this list of conditions and the following disclaimer in the documentation
+#    and/or other materials provided with the distribution.
+#
+# 3. Neither the name of the copyright holder nor the names of its
+#    contributors may be used to endorse or promote products derived from
+#    this software without specific prior written permission.
+#
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+# DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+# FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+# DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+# SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+# CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+# OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+# OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+schema = 2
+part = "sx120f-SCLK-X15Y0-HCLK-Y18-window"
+package = "internal-no-pads"
+revision = "mistral-665cb3c2-1"
+requires = ["fixed", "routing"]
+# SCLK0[4:0], SCLK1[9:5], HCLK0[20:10], HCLK16[31:21]. See ../cv-plan.md.
+bits = 32
+ones = [4, 9, 15, 19, 26, 30]
+resources = ["SCLKB1.015.018.0000", "SCLKB1.015.018.0006"]
+wires = [
+    "GCLK.000.036.0004", "RCLK.000.018.0018", "GCLKFB.022.018.0000",
+    "GCLK.000.036.0012", "RCLK.000.018.0021", "RCLK.000.018.0016",
+    "SCLKB2.015.018.0092", "SCLKB2.015.018.0008", "SCLKB2.015.018.0104",
+    "SCLKB2.015.018.0020", "SCLKB2.015.018.0122", "SCLKB2.015.018.0038",
+    "SCLKB2.015.018.0134", "SCLKB2.015.018.0146", "SCLKB2.015.018.0050",
+    "SCLKB2.015.018.0062", "SCLKB2.015.018.0080", "SCLKB2.015.018.0086",
+    "SCLKB2.015.018.0002", "SCLKB2.015.018.0128", "SCLKB2.015.018.0044",
+    "SCLKB2.015.018.0098", "SCLKB2.015.018.0014", "SCLKB2.015.018.0140",
+    "SCLKB2.015.018.0056", "SCLKB2.015.018.0110", "SCLKB2.015.018.0026",
+    "SCLKB2.015.018.0068", "SCLKB2.015.018.0116", "SCLKB2.015.018.0032",
+    "SCLKB2.015.018.0074", "SCLK.015.000.0000", "SCLK.015.000.0001",
+    "SCLKB1.015.018.0000", "SCLKB1.015.018.0006", "HCLK.000.018.0000",
+    "HCLK.016.018.0000",
+]
+
+# Observation word only. No RBF wrapper or checksums.
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+frames = [{source = [0, 4]}]
+
+[modes.sclkb1_a]
+role = "fixed"
+inputs = ["sense"]
+output = "drive"
+truth = "01"
+
+[[sites]]
+name = "SCLKB1.015.018.0000"
+mode = "sclkb1_a"
+resources = ["SCLKB1.015.018.0000"]
+x = 15
+y = 18
+pins = {sense = "SCLK.015.000.0000", drive = "SCLKB1.015.018.0000"}
+
+[[sites]]
+name = "SCLKB1.015.018.0006"
+mode = "sclkb1_a"
+resources = ["SCLKB1.015.018.0006"]
+x = 15
+y = 18
+pins = {sense = "SCLK.015.000.0001", drive = "SCLKB1.015.018.0006"}
+
+[[switches]]
+name = "GCLK.000.036.0004->SCLK.015.000.0000"
+from = "GCLK.000.036.0004"
+to = "SCLK.015.000.0000"
+invert = true
+writes = [
+    {bit = 0, value = true}, {bit = 1, value = false}, {bit = 2, value = false}, {bit = 3, value = false},
+    {bit = 4, value = false},
+]
+
+[[switches]]
+name = "RCLK.000.018.0018->SCLK.015.000.0000"
+from = "RCLK.000.018.0018"
+to = "SCLK.015.000.0000"
+invert = true
+writes = [
+    {bit = 0, value = false}, {bit = 1, value = true}, {bit = 2, value = false}, {bit = 3, value = false},
+    {bit = 4, value = false},
+]
+
+[[switches]]
+name = "GCLKFB.022.018.0000->SCLK.015.000.0000"
+from = "GCLKFB.022.018.0000"
+to = "SCLK.015.000.0000"
+invert = true
+writes = [
+    {bit = 0, value = false}, {bit = 1, value = false}, {bit = 2, value = true}, {bit = 3, value = false},
+    {bit = 4, value = false},
+]
+
+[[switches]]
+name = "GCLK.000.036.0012->SCLK.015.000.0001"
+from = "GCLK.000.036.0012"
+to = "SCLK.015.000.0001"
+invert = true
+writes = [
+    {bit = 5, value = true}, {bit = 6, value = false}, {bit = 7, value = false}, {bit = 8, value = false},
+    {bit = 9, value = false},
+]
+
+[[switches]]
+name = "RCLK.000.018.0021->SCLK.015.000.0001"
+from = "RCLK.000.018.0021"
+to = "SCLK.015.000.0001"
+invert = true
+writes = [
+    {bit = 5, value = false}, {bit = 6, value = false}, {bit = 7, value = true}, {bit = 8, value = false},
+    {bit = 9, value = false},
+]
+
+[[switches]]
+name = "RCLK.000.018.0016->SCLK.015.000.0001"
+from = "RCLK.000.018.0016"
+to = "SCLK.015.000.0001"
+invert = true
+writes = [
+    {bit = 5, value = false}, {bit = 6, value = false}, {bit = 7, value = false}, {bit = 8, value = true},
+    {bit = 9, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0092->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0092"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = true}, {bit = 11, value = false}, {bit = 12, value = true}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = false}, {bit = 17, value = false},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0008->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0008"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = true}, {bit = 12, value = true}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = false}, {bit = 17, value = false},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0104->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0104"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = true}, {bit = 11, value = false}, {bit = 12, value = false}, {bit = 13, value = true},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = false}, {bit = 17, value = false},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0020->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0020"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = true}, {bit = 12, value = false}, {bit = 13, value = true},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = false}, {bit = 17, value = false},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0122->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0122"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = true}, {bit = 11, value = false}, {bit = 12, value = false}, {bit = 13, value = false},
+    {bit = 14, value = true}, {bit = 15, value = false}, {bit = 16, value = false}, {bit = 17, value = false},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0038->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0038"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = true}, {bit = 12, value = false}, {bit = 13, value = false},
+    {bit = 14, value = true}, {bit = 15, value = false}, {bit = 16, value = false}, {bit = 17, value = false},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0134->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0134"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = false}, {bit = 12, value = true}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = true}, {bit = 16, value = false}, {bit = 17, value = false},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0146->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0146"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = false}, {bit = 12, value = false}, {bit = 13, value = true},
+    {bit = 14, value = false}, {bit = 15, value = true}, {bit = 16, value = false}, {bit = 17, value = false},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0050->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0050"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = false}, {bit = 12, value = true}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = true}, {bit = 17, value = false},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0062->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0062"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = false}, {bit = 12, value = false}, {bit = 13, value = true},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = true}, {bit = 17, value = false},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0080->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0080"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = false}, {bit = 12, value = false}, {bit = 13, value = false},
+    {bit = 14, value = true}, {bit = 15, value = false}, {bit = 16, value = true}, {bit = 17, value = false},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0086->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0086"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = true}, {bit = 11, value = false}, {bit = 12, value = false}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = false}, {bit = 17, value = true},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0002->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0002"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = true}, {bit = 12, value = false}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = false}, {bit = 17, value = true},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0128->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0128"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = false}, {bit = 12, value = false}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = true}, {bit = 16, value = false}, {bit = 17, value = true},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0044->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0044"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = false}, {bit = 12, value = false}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = true}, {bit = 17, value = true},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0098->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0098"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = true}, {bit = 11, value = false}, {bit = 12, value = false}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = false}, {bit = 17, value = false},
+    {bit = 18, value = true}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0014->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0014"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = true}, {bit = 12, value = false}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = false}, {bit = 17, value = false},
+    {bit = 18, value = true}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0140->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0140"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = false}, {bit = 12, value = false}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = true}, {bit = 16, value = false}, {bit = 17, value = false},
+    {bit = 18, value = true}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0056->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0056"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = false}, {bit = 12, value = false}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = true}, {bit = 17, value = false},
+    {bit = 18, value = true}, {bit = 19, value = false}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0110->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0110"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = true}, {bit = 11, value = false}, {bit = 12, value = false}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = false}, {bit = 17, value = false},
+    {bit = 18, value = false}, {bit = 19, value = true}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0026->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0026"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = true}, {bit = 12, value = false}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = false}, {bit = 17, value = false},
+    {bit = 18, value = false}, {bit = 19, value = true}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0068->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0068"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = false}, {bit = 12, value = false}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = true}, {bit = 17, value = false},
+    {bit = 18, value = false}, {bit = 19, value = true}, {bit = 20, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0116->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0116"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = true}, {bit = 11, value = false}, {bit = 12, value = false}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = false}, {bit = 17, value = false},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = true},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0032->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0032"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = true}, {bit = 12, value = false}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = false}, {bit = 17, value = false},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = true},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0074->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0074"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit = 10, value = false}, {bit = 11, value = false}, {bit = 12, value = false}, {bit = 13, value = false},
+    {bit = 14, value = false}, {bit = 15, value = false}, {bit = 16, value = true}, {bit = 17, value = false},
+    {bit = 18, value = false}, {bit = 19, value = false}, {bit = 20, value = true},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0092->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0092"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = true}, {bit = 22, value = false}, {bit = 23, value = true}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = false}, {bit = 28, value = false},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0008->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0008"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = true}, {bit = 23, value = true}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = false}, {bit = 28, value = false},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0104->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0104"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = true}, {bit = 22, value = false}, {bit = 23, value = false}, {bit = 24, value = true},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = false}, {bit = 28, value = false},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0020->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0020"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = true}, {bit = 23, value = false}, {bit = 24, value = true},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = false}, {bit = 28, value = false},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0122->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0122"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = true}, {bit = 22, value = false}, {bit = 23, value = false}, {bit = 24, value = false},
+    {bit = 25, value = true}, {bit = 26, value = false}, {bit = 27, value = false}, {bit = 28, value = false},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0038->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0038"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = true}, {bit = 23, value = false}, {bit = 24, value = false},
+    {bit = 25, value = true}, {bit = 26, value = false}, {bit = 27, value = false}, {bit = 28, value = false},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0134->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0134"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = false}, {bit = 23, value = true}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = true}, {bit = 27, value = false}, {bit = 28, value = false},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0146->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0146"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = false}, {bit = 23, value = false}, {bit = 24, value = true},
+    {bit = 25, value = false}, {bit = 26, value = true}, {bit = 27, value = false}, {bit = 28, value = false},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0050->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0050"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = false}, {bit = 23, value = true}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = true}, {bit = 28, value = false},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0062->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0062"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = false}, {bit = 23, value = false}, {bit = 24, value = true},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = true}, {bit = 28, value = false},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0080->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0080"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = false}, {bit = 23, value = false}, {bit = 24, value = false},
+    {bit = 25, value = true}, {bit = 26, value = false}, {bit = 27, value = true}, {bit = 28, value = false},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0086->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0086"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = true}, {bit = 22, value = false}, {bit = 23, value = false}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = false}, {bit = 28, value = true},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0002->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0002"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = true}, {bit = 23, value = false}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = false}, {bit = 28, value = true},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0128->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0128"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = false}, {bit = 23, value = false}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = true}, {bit = 27, value = false}, {bit = 28, value = true},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0044->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0044"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = false}, {bit = 23, value = false}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = true}, {bit = 28, value = true},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0098->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0098"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = true}, {bit = 22, value = false}, {bit = 23, value = false}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = false}, {bit = 28, value = false},
+    {bit = 29, value = true}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0014->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0014"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = true}, {bit = 23, value = false}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = false}, {bit = 28, value = false},
+    {bit = 29, value = true}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0140->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0140"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = false}, {bit = 23, value = false}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = true}, {bit = 27, value = false}, {bit = 28, value = false},
+    {bit = 29, value = true}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0056->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0056"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = false}, {bit = 23, value = false}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = true}, {bit = 28, value = false},
+    {bit = 29, value = true}, {bit = 30, value = false}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0110->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0110"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = true}, {bit = 22, value = false}, {bit = 23, value = false}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = false}, {bit = 28, value = false},
+    {bit = 29, value = false}, {bit = 30, value = true}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0026->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0026"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = true}, {bit = 23, value = false}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = false}, {bit = 28, value = false},
+    {bit = 29, value = false}, {bit = 30, value = true}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0068->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0068"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = false}, {bit = 23, value = false}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = true}, {bit = 28, value = false},
+    {bit = 29, value = false}, {bit = 30, value = true}, {bit = 31, value = false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0116->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0116"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = true}, {bit = 22, value = false}, {bit = 23, value = false}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = false}, {bit = 28, value = false},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = true},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0032->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0032"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = true}, {bit = 23, value = false}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = false}, {bit = 28, value = false},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = true},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0074->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0074"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit = 21, value = false}, {bit = 22, value = false}, {bit = 23, value = false}, {bit = 24, value = false},
+    {bit = 25, value = false}, {bit = 26, value = false}, {bit = 27, value = true}, {bit = 28, value = false},
+    {bit = 29, value = false}, {bit = 30, value = false}, {bit = 31, value = true},
+]
+
+[[switches]]
+name = "SCLKB1.015.018.0000->SCLKB2.015.018.0002"
+from = "SCLKB1.015.018.0000"
+to = "SCLKB2.015.018.0002"
+invert = true
+writes = []
+
+[[switches]]
+name = "SCLKB1.015.018.0006->SCLKB2.015.018.0008"
+from = "SCLKB1.015.018.0006"
+to = "SCLKB2.015.018.0008"
+invert = true
+writes = []

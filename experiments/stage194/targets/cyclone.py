@@ -81,18 +81,22 @@ def node(audit, suffix):
     return row
 
 
-def pattern6(audit):
+def route_pattern(tables, index, x0, y0):
     # Read integer literals in the three constant tables, never C++ expressions.
-    tables = audit.read("mistral", "libmistral/cv-rpats.cc")
-
     def numbers(name):
         body = tables.split("::rmux_" + name + "[")[1].split("= {")[1].split("};")[0]
         return [int(v, 0) for v in re.findall(r"0x[0-9a-fA-F]+|[0-9]+", body)]
 
-    width, count, _, default, xy, start, _ = numbers("patterns")[6 * 7:7 * 7]
+    width, count, _, default, xy, start, _ = numbers("patterns")[index * 7:(index + 1) * 7]
     codes = numbers("vals")[start:start + count]
     offsets = numbers("xy")[2 * xy:2 * (xy + width)]
-    positions = [(1472 + x, 1156 + y) for x, y in zip(offsets[::2], offsets[1::2])]
+    positions = [(x0 + x, y0 + y) for x, y in zip(offsets[::2], offsets[1::2])]
+    return codes, default, positions
+
+
+def pattern6(audit):
+    tables = audit.read("mistral", "libmistral/cv-rpats.cc")
+    codes, default, positions = route_pattern(tables, 6, 1472, 1156)
     check("pattern 6 codes", (codes, default), ([1, 2, 4, 8, 16], 16))
     check("pattern 6 positions", positions, [(1472 + i, 1156) for i in range(5)])
     return codes, default, positions

@@ -28,3 +28,19 @@ python3 -B -m experiments.stage194.targets.xc7_window \
 ```
 
 预期 8 个 O6 单元，112 根线，56 条固定边，48 条可编程边。核验端按原表逐项定位 512 个真值位和 240 个开关写入，保留第一处错位、反写与断路，复查未损坏的图。`src_to_dst_delay_raw` 只记录上游 INT 边的原始数组。子图不包含 pad；`recipe` 只用于按位序存储这 128 字节的内部观察窗，未请求校验字段。窗中未描述的位没有器件默认值依据。不能把它用于板级实现、时序签核或编程。
+
+## 单独编制 Cyclone V 时钟子图
+
+按[预登记](cv-plan.md)，这次从 [Mistral sx120f 资料](https://github.com/Ravenslofty/mistral/tree/665cb3c249458018d34f9edac6fdccd43fe797c4/data)取扇区选择、两级缓冲和两条水平时钟；[纯数据](cv-window/device.toml)保留上游 BSD-3-Clause 声明。由原生程序直接编制，再交给联网检查端，环境与上例相同。
+
+```sh
+run=$(mktemp -d)
+d=experiments/stage194/targets/cv-window
+xumi device check "$d"
+xumi device compile "$d" --out "$run/packed"
+xumi device check "$run/packed"
+python3 -B -m experiments.stage194.targets.cv_window \
+  --compiled "$run/packed/device.pir.json" --report "$run/cv-window.json"
+```
+
+预期 37 根导线、2 个缓冲和 58 条有向边。按 32 个 CRAM 坐标建立四个互不重叠的选择字段，逐字段穷举 `2×32 + 2×2,048 = 4,160` 个码。检查端须识别错误压缩空槽、丢反相、默认导通；恢复后逐一核对 12 条从扇区源输出到水平钟输出的局部路径。其他 23 个 SCLKB2 信号只提供水平选择的边界输入。四字节只表示内部观察字，不是 RBF 传输或 PLL、时钟时序的实测。

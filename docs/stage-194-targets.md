@@ -36,6 +36,12 @@
 - **可追踪到开关，尚不能签核时序。** 从 [sx120f 路由表](https://github.com/Ravenslofty/mistral/tree/665cb3c249458018d34f9edac6fdccd43fe797c4/data)的 SCLK.015.000.0000 追到[模式 6 表](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cv-rpats.cc)，五个位中只有三个选择码有实际源。驱动表按 7 级列出六组温度样本，不能代替触发器建立/保持、PLL、线路负载及合法角组合。[封装表](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-pkg.txt#L742)中 V11 没有 AH17 所带的 `d` 字段；报告保留原值和缺失，不猜时间单位。
 - **仍需补齐。** 裸片的列类型、有效行区间、PRAM 分段与例外区在[裸片常量](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cvd-sx120f.cc)，没有一张文本表可直接当成完整包。须独立核实 LAB/MLAB 可达模式、DSP 两层端口、时钟合法组合与片上存储语义。[RBF 读写](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cv-files.cc#L47-L118)可作外部参考；加载路径解压和重排位，不等于复核输入长度、帧校验、未识别位或恢复电路行为。
 
+### 从扇区时钟跟踪到水平分支
+
+[第二个原生子图](../experiments/stage194/targets/cv-window/device.toml)选用 sx120f 的时钟分支。两路 SCLK 各有三个来源，第二路的实际槽号是 0、2、3。若按列表顺序重新编号，RCLK.000.018.0021 会从码 4 变成没有对应来源的码 2。水平时钟两侧各有 25 个源，经两个缓冲级可以追到其中两个。其余 23 个源只保留真实入口，不补画上游。
+
+[预登记](../experiments/stage194/targets/cv-plan.md)和[复跑入口](../experiments/stage194/targets/README.md#单独编制-cyclone-v-时钟子图)把四组选择和驱动反相分开核对。Mistral 的路由表、负载表、驱动表与物理选择码能支持这些检查。[ALM 表计算的上游实现](https://github.com/YosysHQ/nextpnr/blob/77c7f3e418a1ebae2cb3f4b45a6f496a13a747b8/himbaechel/uarch/mistral/lab.cc#L918-L939)仍标注输入及输出反相疑问；需要独立的逐脚、逐路真值对照，不能把 LAB 掩码的位置表直接当作逻辑函数。
+
 ## Titanium Ti60F225C4
 
 [Efinix 型号表](https://www.efinixinc.com/shop/ti60.php)和[套件手册 v2.0](https://www.efinixinc.com/docs/ti60f225-devkit-ug-v2.0.pdf#page=17)支持选择 FBGA225、商规速度级 4。锁定的 [LiteX-Boards 平台](https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/efinix_ti60_f225_dev_kit.py)却声明 C3。其 B7/A7 是检查[差分时钟漏接](https://github.com/litex-hub/litex-boards/pull/932)的板级样本，不能替换目标料号、给 C4 提供时序或导入为器件默认接线。
