@@ -10,6 +10,7 @@ from experiments.evidence_output import save_report
 from experiments.stage133bind.sandbox import isolate
 from experiments.stage194.targets.common import Audit, check
 from .ballmap import HERE, review
+from .clock import exercise
 
 
 def run(*args, status=0, cwd=None):
@@ -160,6 +161,7 @@ def main():
                   native_image="not_run", independent_readback="not_run")
     report["wiring"] = review()
     report["clock_contract"] = clock_contract()
+    report["synthetic_clock"] = exercise(args.xumi, args.out)
     with TemporaryDirectory(prefix="ti60-") as tmp:
         work = Path(tmp)
         report["native"] = native(args.xumi, work)

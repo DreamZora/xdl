@@ -31,3 +31,14 @@ python3 -B -m experiments.stage194.ti60 target/release/xumi "$RUNNER_TEMP/ti60"
 ```
 
 按[判据](plan.md)查看 `report.json`：`wiring` 是板表与封装叠合，`native` 是两次独立 Xumi 源级测试和故障首差，`rtl` 记录两个故障和恢复。时序签核、厂家工具、原生器件镜像、独立镜像回读和上板均单列。控制器与分频核的合并验证发生在 RTL 台架，不能从两次独立仿真推断外部接线正确。
+
+## 只跑原生时钟检查
+
+[25 MHz 控制历史](clock.py)另测原生物理分析。上面命令的 `sample` 子目录保留本次受测的[合成器件](../../stage189/README.md#追加判据后分频和输出计数器反馈)、数字频率窗口、单寄存器与时钟事件。输入齐备时，单个 Xumi 就能重做完整检查，输出目录必须尚未占用：
+
+```sh
+s="$RUNNER_TEMP/ti60/sample"
+xumi implement "$s/one.xum" --device-data "$s" --pins "$s/pins.json" --opt timing-2 --out single
+```
+
+在 `single/report.json` 查 `timing_analysis.scenarios.network.controllers.unit`。这里的位流只编码合成器件的一条时钟线、两条数据线和一个寄存器，不含 PLL 设置。不要把 `single/image.bit` 交给任何下载工具。
