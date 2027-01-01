@@ -21,7 +21,7 @@ xumi implement "$d/examples/demo.xum" --device-data packed --pins "$d/examples/p
 
 ## 编写 schema 2 声明
 
-以[完整示例](../experiments/stage184/description/device.toml)为起点。顶层给出 `schema = 2`、`part`、`package`、`revision`，用 `wires`、`resources` 命名导线与互斥资源，`bits` 是配置位总数，`ones` 列出默认置一的位地址。名字按原文匹配，各自命名空间内不得重名。可用 `requires` 列明必须理解的能力：`logic`、`table_tree`、`registered_table`、`routing`、`fixed`、`register`、`timing`、`scenarios`、`regions`、`pools`、`channels`、`groups`、`frames`、`product`、`memory`、`interfaces`。未知能力和拼错的字段都应在实现前报错。
+以[完整示例](../experiments/stage184/description/device.toml)为起点。顶层给出 `schema = 2`、`part`、`package`、`revision`，用 `wires`、`resources` 命名导线与互斥资源，`bits` 是配置位总数，`ones` 列出默认置一的位地址。名字按原文匹配，各自命名空间内不得重名。可用 `requires` 列明必须理解的能力：`logic`、`table_tree`、`registered_table`、[`tiles`](stage-184-description.md#复用整块接线)、`routing`、`fixed`、`register`、`timing`、`scenarios`、`regions`、`pools`、`channels`、`groups`、`frames`、`product`、`memory`、`interfaces`。未知能力和拼错的字段都应在实现前报错。
 
 ### 功能和地址怎样对应
 

@@ -51,6 +51,10 @@ struct Source {
     zero_reset: Option<String>,
     timing_source: Option<String>,
     modes: BTreeMap<String, Spanned<Mode>>,
+    #[serde(default)]
+    tile_types: BTreeMap<String, Spanned<resources::Tile>>,
+    #[serde(default)]
+    tiles: Vec<Spanned<resources::Instance>>,
     sites: Vec<Spanned<Site>>,
     #[serde(default)]
     switches: Vec<Spanned<Switch>>,
@@ -87,7 +91,7 @@ impl Source {
             match *capability {
                 "logic" | "routing" | "fixed" | "register" | "timing" | "scenarios" | "regions"
                 | "pools" | "channels" | "groups" | "frames" | "product" | "memory"
-                | "interfaces" | "table_tree" | "registered_table" => (),
+                | "interfaces" | "table_tree" | "registered_table" | "tiles" => (),
                 _ => return Err(format!("unknown required capability {capability:?}")),
             }
         }
@@ -110,7 +114,9 @@ impl Source {
                 "recipe: frame {i}: omitting configuration bytes requires a zero_reset source"
             ));
         }
-        if self.sites.is_empty() || self.wires.is_empty() || self.bits == 0 {
+        if (self.tiles.is_empty() && (self.sites.is_empty() || self.wires.is_empty()))
+            || self.bits == 0
+        {
             return Err("expected nonempty sites, wires and configuration memory".into());
         }
         if self.bits > 128 * 1024 * 1024 || self.wires.len() > 16 * 1024 * 1024 {
@@ -131,10 +137,13 @@ impl Source {
         Ok(())
     }
 
-    fn lower(self, text: &str) -> Result<Description, String> {
+    fn lower(mut self, text: &str) -> Result<Description, String> {
         self.validate()?;
         let breaks: Vec<_> = text.match_indices('\n').map(|(i, _)| i).collect();
         let line = |at| breaks.partition_point(|&i| i < at) + 1;
+        if !self.tiles.is_empty() || !self.tile_types.is_empty() {
+            self.expand_tiles(line)?;
+        }
         let mut budget = Budget::new();
         let mut modes = BTreeMap::new();
         let mut records = serde_json::Map::new();

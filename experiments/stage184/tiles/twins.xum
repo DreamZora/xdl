@@ -1,0 +1,4 @@
+module twins(in a: bit, in b: bit, in c: bit, in d: bit, out q: bit, out r: bit) {
+    drive q = a ^ b
+    drive r = c & d
+}

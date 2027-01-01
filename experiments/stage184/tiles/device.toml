@@ -1,0 +1,53 @@
+schema = 2
+part = "twins"
+package = "six"
+revision = "1"
+requires = ["tiles","logic","routing"]
+bits = 16
+wires = ["a","b","c","d","q","r"]
+resources = ["a","b","c","d","q","r"]
+
+sites = [
+  {name="a", mode="input", x=0, y=0, resources=["a"], pad="1", pins={p="a"}},
+  {name="b", mode="input", x=0, y=1, resources=["b"], pad="2", pins={p="b"}},
+  {name="c", mode="input", x=0, y=2, resources=["c"], pad="3", pins={p="c"}},
+  {name="d", mode="input", x=0, y=3, resources=["d"], pad="4", pins={p="d"}},
+  {name="q", mode="output", x=5, y=0, resources=["q"], pad="5", pins={p="q"}},
+  {name="r", mode="output", x=5, y=3, resources=["r"], pad="6", pins={p="r"}},
+]
+
+tiles = [
+  {name="west", kind="pair", x=1, y=0, base=0, ports={a="a", b="b", q="q"}},
+  {name="east", kind="pair", x=3, y=2, base=8, ports={a="c", b="d", q="r"}},
+]
+
+[tile_types.pair]
+ports = ["a","b","q"]
+wires = ["u","v","z"]
+resources = ["logic"]
+sites = [
+  {name="cell", mode="lookup", x=1, y=1, base=0, resources=["logic"], pins={x="u", y="v", f="z"}, writes=[{bit=7,value=true}]},
+]
+switches = [
+  {name="left", from="a", to="u", writes=[{bit=4,value=true}]},
+  {name="right", from="b", to="v", writes=[{bit=5,value=true}]},
+  {name="exit", from="z", to="q", writes=[{bit=6,value=true}]},
+]
+
+[modes.input]
+role = "input"
+output = "p"
+[modes.output]
+role = "output"
+input = "p"
+[modes.lookup]
+role = "logic"
+inputs = ["x","y"]
+output = "f"
+result = "function"
+nodes = [{op="table", name="function", address=["x","y"], start=0}]
+
+[recipe]
+order = "msb"
+crc = "ccitt_false"
+frames = [{source=[0,2]}]

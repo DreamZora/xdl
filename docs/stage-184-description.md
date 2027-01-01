@@ -16,7 +16,22 @@ xumi implement "$d/examples/demo.xum" --device-data "$d" --pins "$d/examples/pin
 - `schema=2`，`part`、`package`、`revision` 是非空字符串。用工程设备声明的 `[config].fabric_sha256` 锁定原始 TOML 字节；内联开关也受同一锁约束。[schema 1](../experiments/fabric/contract.md) 仍用 `device.json` 和 `switches.bin`。
 - `wires`、`resources` 是两个具名列表，分别列出导体和排他资源。可选 `regions` 为区域名列表，`pools` 为名字到正整数容量的表。同一类名字不能重复，名字不能含控制字符或首尾空白。
 - `bits` 是配置位总数，地址从 0 开始。`ones` 可列默认置一位，其余为 0。初值可以被显式清零。传输次序见 `[recipe]` 和[分区帧、条件省零与纠错](stage-191.md)。例中 `source=[0,1]` 从第 0 **位**取 1 **字节**，`order="msb"` 把地址 0 放到最高位。编制时令全部配置位为 1，检查最大载荷、条件范围及源覆盖；交付时仍须检查实际配置。
-- 可选 `requires` 是实现必须认识的能力名列表，支持 `logic`、`table_tree`、`registered_table`、`fixed`、`register`、`routing`、`pools`、`regions`、`channels`、`timing`、`scenarios`、`groups`、`frames`、`product`、`memory`、`interfaces`。未知项、错拼字段和缺少必填项都会报错。未列入 `requires` 也不会跳过已写入的规则。
+- 可选 `requires` 是实现必须认识的能力名列表，支持 `logic`、`table_tree`、`registered_table`、`tiles`、`fixed`、`register`、`routing`、`pools`、`regions`、`channels`、`timing`、`scenarios`、`groups`、`frames`、`product`、`memory`、`interfaces`。未知项、错拼字段和缺少必填项都会报错。未列入 `requires` 也不会跳过已写入的规则。
+
+## 复用整块接线
+
+在 [双单元样例](../experiments/stage184/tiles/device.toml) 中，`[tile_types.pair]` 只写一次查找表、三个方向开关及其配置。顶层在 `requires` 中列 `"tiles"`。两处位置各写一行，坐标和配置起点可以独立改变：
+
+```toml
+tiles = [
+  {name="west", kind="pair", x=1, y=0, base=0, ports={a="a", b="b", q="q"}},
+  {name="east", kind="pair", x=3, y=2, base=8, ports={a="c", b="d", q="r"}},
+]
+```
+
+瓦片类型声明 `ports`、`wires`、`resources` 和局部 `sites` 或 `switches`。实例 `ports` 必须把每个端口接到显式列出的顶层导体。封装脚由顶层站点绑定。内部导体、独占资源、站点、开关与 `share` 用“实例名.局部名”区分；不同实例不会因同名共享。模式、池和区域引用顶层声明。顶层信号不得绕开端口接入内部导体。实例名不能含句点。
+
+站点坐标相对于实例，`base` 同时平移站点参数起点和站点、开关固定写位。实例按声明顺序追加到顶层记录后。右侧的 `east.cell` 位于 (4,3)，基址 8；`east.exit` 从 `east.z` 接到 `r`，写第 14 位。按全名查原始记录行；时序角、通道和组写同样可引用展开后的全名。全局配方与组内位地址仍为绝对值。模板仅一层，不能嵌套、包含命令或动态计算。单次展开按类型文本和实际展开的名字计费，上限 64 MiB；实体仍须满足原有字段、图规模与配置预算。坏引用和未例化的类型在编制时拒绝。
 
 ## 一个模式可以在多个位置实例化
 

@@ -31,6 +31,14 @@ d=experiments/stage187/structures/sampled
 
 要比较[同分布线的局部压力](profile.md)，在 `[channels.upper]` 中写 `region="north"`、`capacity=3` 和 `wires=["n","stub","n_spare"]`。区域和导体须在根表中声明，容量等于该通道内不同导体的数量。按[双通道示例](../../../../experiments/stage185/channels/README.md)运行 `--opt balanced-2`，应选局部峰值为 1/2 的南路，镜像为 `0c`。局部压力不代替 `pools` 的容量检查。
 
-更多写法见[器件描述](../../../../docs/stage-184-description.md)，包括分表、固定函数、容量池和寄存器时序。
+同一种局部接线重复出现时用 [`tile_types` 和 `tiles`](../../../../docs/stage-184-description.md#复用整块接线)。逐个绑定全局导线，`base` 平移局部写位；不要在每个实例重复写表和开关。
+
+```sh
+d=experiments/stage184/tiles
+"$x" device inspect "$d" --site east.cell --switch east.exit
+"$x" implement "$d/twins.xum" --device-data "$d" --pins "$d/pins.json" --out twins
+```
+
+样例镜像应为 `6f 1f`，东侧出口写第 14 位。调换基址后应为 `1f 6f`。更多写法见[器件描述](../../../../docs/stage-184-description.md)。
 
 同一互斥资源、同一组导线有不同功能时，给各站点写出互斥的选择位，例如一处要求 `{bit=7,value=true}`，另一处要求 `{bit=7,value=false}`。仅换站名、改表格内容或省略默认值，不能证明模式可区分。报 `multiple energized paths` 时核查默认导通和共用写位；同一信号分叉可以共享干线，但两条同时导通的路径再次汇到一根线上不能按单一路径核算时序。

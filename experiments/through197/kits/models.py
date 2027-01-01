@@ -181,6 +181,38 @@ def clock(exe):
                 rejected=dict(vco=vco, missing_hold=missing, missing_min=partial_error))
 
 
+def tiles(author, reader):
+    folder = EXPERIMENTS / "stage184/tiles"
+    raw = (folder / "device.toml").read_bytes()
+    top = (folder / "twins.xum").read_bytes()
+    pins = (folder / "pins.json").read_bytes()
+    omitted = raw.replace(b'a="c", ', b"")
+    missing = invoke(author, {"data/device.toml": omitted}, "device", "compile",
+                     "data", "--out", "out", error="missing tile port")
+    _, package = invoke(author, {"data/device.toml": raw}, "device", "compile", "data", "--out", "out")
+    report = invoke(reader, {f"data/{PACK}": package[PACK]}, "device", "inspect",
+                    "data", "--site", "east.cell", "--switch", "east.exit")
+    cell, edge = report["matches"]
+    require((cell["x"], cell["y"], cell["base"], cell["ports"]["I0"]["wire"]) ==
+            (4, 3, 8, "east.u") and edge["from"] == "east.z" and edge["to"] == "r"
+            and edge["writes"] == [dict(bit=14, value=True)], report)
+    for record, text in ((cell, b'name="cell"'), (edge, b'name="exit"')):
+        require(text in raw.splitlines()[record["line"] - 1], record)
+    first, _ = implement(reader, raw, "twins.xum", top, pins)
+    conflict = implement(reader, raw.replace(b"base=8, ports", b"base=0, ports"),
+                         "twins.xum", top, pins, error="configuration bit")
+    second, _ = implement(reader, package[PACK], "twins.xum", top.replace(b"c & d", b"c | d"), pins)
+    restored, _ = implement(reader, package[PACK], "twins.xum", top, pins)
+    require(first == restored == b"\x6f\x1f" and second == b"\x6f\x7f", "tile addressing")
+    for image, op in ((first, int.__and__), (second, int.__or__)):
+        for byte, gate in zip(image, (int.__xor__, op), strict=True):
+            require(byte & 15 == 15, "tile disabled or disconnected")
+            for i in range(4):
+                require((byte >> (7-i)) & 1 == gate(i & 1, i >> 1), "tile truth")
+    return dict(original=first.hex(), edit=second.hex(), restored=restored.hex(),
+                missing=missing, conflict=conflict, cell=cell, edge=edge)
+
+
 def divider(author, reader):
     fixture = (CLOCK / "device.toml").read_bytes()
     counters = (CLOCK.parent / "post-divider.toml").read_bytes()
@@ -236,6 +268,7 @@ def main():
         profiles = out / reader
         profiles.mkdir()
         report = dict(transfer=transfer(builds[author], exe), clock=clock(exe),
+                      tiles=tiles(builds[author], exe),
                       divider=divider(builds[author], exe),
                       cases=exercise(exe, profiles), faults=faults(profiles))
         with TemporaryDirectory() as work:

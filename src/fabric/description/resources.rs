@@ -3,17 +3,19 @@ use crate::fabric::{Edge, Site as PhysicalSite, Wire, Write};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, HashMap, HashSet};
+mod tiles;
+pub(super) use tiles::{Instance, Tile};
 
 pub(super) type Claims = BTreeMap<String, u32>;
 
-#[derive(Deserialize, Serialize)]
+#[derive(Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 struct Setting {
     bit: u32,
     value: bool,
 }
 
-#[derive(Deserialize, Serialize)]
+#[derive(Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Site {
     pub name: String,
@@ -32,7 +34,7 @@ pub(super) struct Site {
     share: Option<String>,
 }
 
-#[derive(Deserialize, Serialize)]
+#[derive(Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Switch {
     pub name: String,
