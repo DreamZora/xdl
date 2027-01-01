@@ -1,0 +1,2539 @@
+{
+  "dataset": {
+    "revision": "6a377abd04dac4ad99e9978bf84d0d518d2deef924a1a67ec3945939b0023490",
+    "job": {
+      "family": "ice40",
+      "scope": "183",
+      "revision": "6a377abd04dac4ad99e9978bf84d0d518d2deef924a1a67ec3945939b0023490",
+      "reference_flow": "external_only",
+      "verification": "independent_system",
+      "board": {
+        "programming": "not_run",
+        "power_on": "not_run",
+        "electrical": "not_run"
+      }
+    },
+    "target": "hx8k",
+    "sources": {
+      "revision": "icestorm-20250207-xumi-2",
+      "part": "hx8k",
+      "package": "ct256",
+      "data_sha256": {
+        "device.json": "cbfc157a9b42e0e56bfe2721ae0cf2f3d16feef101c1cefde1ce040fae036a25",
+        "switches.bin": "c1ec1abd081cfd2bfc43b47f851e1059c4a41a921919c61b379b4f163dd00382"
+      },
+      "top": "receipt_meter",
+      "constraints": {
+        "clock_bindings": [
+          {
+            "call": {
+              "column": 14,
+              "end_column": 20,
+              "file": "receipt_meter.xum",
+              "kind": "instance",
+              "line": 9
+            },
+            "declared_at": {
+              "column": 17,
+              "end_column": 20,
+              "line": 2
+            },
+            "definition": "audit",
+            "file": "../audit.xum",
+            "instance": "receipt_meter.ledger",
+            "port": "clk",
+            "root_port": "clk",
+            "sources": []
+          }
+        ],
+        "clock_relations": "unverified",
+        "clocks": [
+          {
+            "bit": 0,
+            "declared_at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 4
+            },
+            "default_waveform": true,
+            "direction": "input",
+            "fall_ns": "50",
+            "frequency_hz": "10000000",
+            "period_ns": "100",
+            "port": "clk",
+            "rise_ns": "0",
+            "sources": [
+              {
+                "column": 5,
+                "end_column": 10,
+                "file": "period.xumt",
+                "kind": "file",
+                "line": 2
+              }
+            ]
+          }
+        ],
+        "exceptions": [],
+        "format": "xumi-timing-v1",
+        "instance": "receipt_meter",
+        "io_budgets": [],
+        "level": "L0",
+        "module": "receipt_meter",
+        "parameters": {},
+        "requirements": [],
+        "scenario": "default",
+        "source": "receipt_meter.xum",
+        "sta": "not_run",
+        "unconstrained_clocks": [],
+        "unconstrained_io": [
+          "rst",
+          "valid",
+          "ready",
+          "last",
+          "pending",
+          "count"
+        ]
+      },
+      "timing_files": {
+        "period.xumt": "5c3f7662aee24f2b23f5b9ce7e13b8a74ccb5e1506a643442ff9bb879a5fd810"
+      },
+      "timing_source": "IceStorm 20250207 timings_hx8k.txt max, edge-specific, ps",
+      "signoff": "not_verified",
+      "hold": "not_run",
+      "clock_skew": "not_run",
+      "reference": "ideal_clock"
+    },
+    "device_data_source": [
+      "Ubuntu resolute fpga-icestorm-chipdb=0~20250207git7fbf8c0+dfsg1-1build1",
+      "Converter tree: 6d3e383636b50c17e112608afa3e27c75a9cd90d2cb75c29e25d16d1a6c8154e"
+    ],
+    "reference_sources": [
+      "ice40",
+      "https://github.com/YosysHQ/nextpnr/tree/9715a1d56580d0652b4a90d58eb4096ba537e3ce",
+      "https://github.com/YosysHQ/icestorm/tree/3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7"
+    ],
+    "tool_versions": {
+      "bubblewrap": "0.11.1-1ubuntu0.3",
+      "fpga-icestorm": "0~20250207git7fbf8c0+dfsg1-1build1",
+      "fpga-icestorm-chipdb": "0~20250207git7fbf8c0+dfsg1-1build1",
+      "iverilog": "12.0-3",
+      "nextpnr-ice40-chipdb": "0.9-3",
+      "yosys": "0.52-2",
+      "yosys-abc": "0.52-2"
+    }
+  },
+  "runs": [
+    {
+      "seed": 1,
+      "pins": {
+        "clk": "J3",
+        "count[0]": "B1",
+        "count[1]": "B3",
+        "count[2]": "B5",
+        "count[3]": "B7",
+        "last": "A10",
+        "pending": "A15",
+        "ready": "A7",
+        "rst": "A1",
+        "valid": "A5"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 7,
+        "output": 5
+      },
+      "switches": 117,
+      "unknown_switch_delays": 0,
+      "image_bytes": 135096,
+      "image_sha256": "18060196c308e5770cd02b4e5881253abcaa8ed5b29817102d442bb06542b057",
+      "layout_sha256": "e8d6a1cc80cf05f56950689de90ac26234af9da9aa9613beae42cc5a9f41ac19",
+      "circuit_sha256": "8119c308ab0d57c14b2411d0ab8512f2771eec3b9e454728f23cadd2c59b1006",
+      "project": "3c6781783395565229e04b1d2550aedf6829f12a2212dd5c302d0527402e3a28",
+      "sources": {
+        "../audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "original",
+      "timing": {
+        "coverage": {
+          "arcs": 45,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 1,
+          "missing_paths": 5,
+          "missing_routes": 0,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 40,
+          "unconstrained": 13
+        },
+        "incomplete_same_clock": [],
+        "missing_paths_by_class": {
+          "clock": 5
+        },
+        "missing_arcs_by_type": {
+          "clock.comb": 1
+        },
+        "worst_complete_same_clock": {
+          "launch": "posted",
+          "capture": "ledger.total[2]",
+          "delay_ps": 5547,
+          "slack_ps": 94453,
+          "cell_ps": [
+            541,
+            316,
+            400,
+            470
+          ],
+          "route_ps": [
+            2268,
+            962,
+            590
+          ]
+        },
+        "same_clock_path_ps": [
+          4002,
+          3567,
+          5547,
+          3869
+        ]
+      },
+      "graph": {
+        "occupied": 22,
+        "paths": {
+          "wires": 134,
+          "switches": 117,
+          "records": 1652480,
+          "sinks": 40,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "explicit_bits": 745,
+        "bits": 1079808
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 2,
+        "independent_routing": true
+      },
+      "first_difference": {
+        "rejected_first": "cycle=5 clk=1 want=10011 got=10001"
+      },
+      "recovered": {
+        "clock_pads": [
+          "J3"
+        ],
+        "lut": [
+          [
+            9,
+            27,
+            3
+          ],
+          [
+            9,
+            28,
+            5
+          ],
+          [
+            9,
+            29,
+            6
+          ],
+          [
+            9,
+            30,
+            6
+          ],
+          [
+            10,
+            27,
+            7
+          ],
+          [
+            10,
+            28,
+            1
+          ],
+          [
+            10,
+            29,
+            2
+          ],
+          [
+            10,
+            29,
+            3
+          ],
+          [
+            11,
+            28,
+            5
+          ],
+          [
+            11,
+            29,
+            3
+          ],
+          [
+            13,
+            31,
+            6
+          ],
+          [
+            14,
+            32,
+            7
+          ]
+        ],
+        "dff": [
+          [
+            9,
+            27,
+            3
+          ],
+          [
+            9,
+            30,
+            6
+          ],
+          [
+            10,
+            29,
+            3
+          ],
+          [
+            11,
+            29,
+            3
+          ],
+          [
+            13,
+            31,
+            6
+          ]
+        ],
+        "drivers_checked": true,
+        "pin_mode_checked": true,
+        "independent_routing": true
+      },
+      "measurements": "PASS samples=67 cycles=34 count=2",
+      "negative_observation": "FATAL: bench.v:19: cycle=5 clk=1 want=10011 got=10001"
+    },
+    {
+      "seed": 1,
+      "pins": {
+        "clk": "J3",
+        "count[0]": "B1",
+        "count[1]": "B3",
+        "count[2]": "B5",
+        "count[3]": "B7",
+        "last": "A10",
+        "pending": "A15",
+        "ready": "A7",
+        "rst": "A1",
+        "valid": "A5"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 7,
+        "output": 5
+      },
+      "switches": 117,
+      "unknown_switch_delays": 0,
+      "image_bytes": 135096,
+      "image_sha256": "07105ebde44016db3294529c1def02ffd1edba2816ce93701c68c6a3ed808f41",
+      "layout_sha256": "e8d6a1cc80cf05f56950689de90ac26234af9da9aa9613beae42cc5a9f41ac19",
+      "circuit_sha256": "35d376d1e3fe286bca3b3e378c08b95c4cbf10c8f5da686710c55d8b7ae69923",
+      "project": "d90cf055cf99f4f047c88f94fb6d6779d6a6c79182a7fa0db62f0a86fbc4bc33",
+      "sources": {
+        "../audit.xum": "2bc4dc87bffe5e8682a260649a60063adcbfcc32d6baac66c17b267375375698",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "triple",
+      "timing": {
+        "coverage": {
+          "arcs": 45,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 1,
+          "missing_paths": 5,
+          "missing_routes": 0,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 40,
+          "unconstrained": 13
+        },
+        "incomplete_same_clock": [],
+        "missing_paths_by_class": {
+          "clock": 5
+        },
+        "missing_arcs_by_type": {
+          "clock.comb": 1
+        },
+        "worst_complete_same_clock": {
+          "launch": "posted",
+          "capture": "ledger.total[2]",
+          "delay_ps": 5547,
+          "slack_ps": 94453,
+          "cell_ps": [
+            541,
+            316,
+            400,
+            470
+          ],
+          "route_ps": [
+            2268,
+            962,
+            590
+          ]
+        },
+        "same_clock_path_ps": [
+          4002,
+          3567,
+          5547,
+          3869
+        ]
+      },
+      "graph": {
+        "occupied": 22,
+        "paths": {
+          "wires": 134,
+          "switches": 117,
+          "records": 1652480,
+          "sinks": 40,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "explicit_bits": 745,
+        "bits": 1079808
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 6,
+        "independent_routing": true
+      },
+      "first_difference": {
+        "rejected_first": "cycle=5 clk=1 want=10001 got=10011"
+      },
+      "recovered": {
+        "clock_pads": [
+          "J3"
+        ],
+        "lut": [
+          [
+            9,
+            27,
+            3
+          ],
+          [
+            9,
+            28,
+            5
+          ],
+          [
+            9,
+            29,
+            6
+          ],
+          [
+            9,
+            30,
+            6
+          ],
+          [
+            10,
+            27,
+            7
+          ],
+          [
+            10,
+            28,
+            1
+          ],
+          [
+            10,
+            29,
+            2
+          ],
+          [
+            10,
+            29,
+            3
+          ],
+          [
+            11,
+            28,
+            5
+          ],
+          [
+            11,
+            29,
+            3
+          ],
+          [
+            13,
+            31,
+            6
+          ],
+          [
+            14,
+            32,
+            7
+          ]
+        ],
+        "dff": [
+          [
+            9,
+            27,
+            3
+          ],
+          [
+            9,
+            30,
+            6
+          ],
+          [
+            10,
+            29,
+            3
+          ],
+          [
+            11,
+            29,
+            3
+          ],
+          [
+            13,
+            31,
+            6
+          ]
+        ],
+        "drivers_checked": true,
+        "pin_mode_checked": true,
+        "independent_routing": true
+      },
+      "measurements": "PASS samples=67 cycles=34 count=6",
+      "negative_observation": "FATAL: bench.v:19: cycle=5 clk=1 want=10001 got=10011"
+    },
+    {
+      "seed": 1,
+      "pins": {
+        "clk": "J3",
+        "count[0]": "B7",
+        "count[1]": "B3",
+        "count[2]": "B5",
+        "count[3]": "B1",
+        "last": "A10",
+        "pending": "A15",
+        "ready": "A7",
+        "rst": "A1",
+        "valid": "A5"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 7,
+        "output": 5
+      },
+      "switches": 123,
+      "unknown_switch_delays": 0,
+      "image_bytes": 135096,
+      "image_sha256": "71d3babdfd5c9a804854becd9c0ac52722e98ca84c50abe400c4e4aa9477ff61",
+      "layout_sha256": "4538e22818d63660922698d1346d2ccf349792fdffe21bb1274189496fbaf73c",
+      "circuit_sha256": "8119c308ab0d57c14b2411d0ab8512f2771eec3b9e454728f23cadd2c59b1006",
+      "project": "3c6781783395565229e04b1d2550aedf6829f12a2212dd5c302d0527402e3a28",
+      "sources": {
+        "../audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "repin",
+      "timing": {
+        "coverage": {
+          "arcs": 45,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 1,
+          "missing_paths": 5,
+          "missing_routes": 0,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 40,
+          "unconstrained": 13
+        },
+        "incomplete_same_clock": [],
+        "missing_paths_by_class": {
+          "clock": 5
+        },
+        "missing_arcs_by_type": {
+          "clock.comb": 1
+        },
+        "worst_complete_same_clock": {
+          "launch": "ledger.total[1]",
+          "capture": "ledger.total[2]",
+          "delay_ps": 4957,
+          "slack_ps": 95043,
+          "cell_ps": [
+            541,
+            400,
+            400,
+            470
+          ],
+          "route_ps": [
+            1278,
+            590,
+            1278
+          ]
+        },
+        "same_clock_path_ps": [
+          3258,
+          3567,
+          4957,
+          4852
+        ]
+      },
+      "graph": {
+        "occupied": 22,
+        "paths": {
+          "wires": 140,
+          "switches": 123,
+          "records": 1652480,
+          "sinks": 40,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "explicit_bits": 761,
+        "bits": 1079808
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 2,
+        "independent_routing": true
+      },
+      "first_difference": {
+        "rejected_first": "cycle=5 clk=1 want=10001 got=11000"
+      },
+      "recovered": {
+        "clock_pads": [
+          "J3"
+        ],
+        "lut": [
+          [
+            7,
+            28,
+            1
+          ],
+          [
+            9,
+            27,
+            4
+          ],
+          [
+            9,
+            28,
+            0
+          ],
+          [
+            9,
+            29,
+            4
+          ],
+          [
+            9,
+            30,
+            3
+          ],
+          [
+            10,
+            27,
+            5
+          ],
+          [
+            10,
+            28,
+            7
+          ],
+          [
+            10,
+            29,
+            6
+          ],
+          [
+            11,
+            28,
+            7
+          ],
+          [
+            11,
+            29,
+            0
+          ],
+          [
+            13,
+            31,
+            6
+          ],
+          [
+            14,
+            32,
+            7
+          ]
+        ],
+        "dff": [
+          [
+            7,
+            28,
+            1
+          ],
+          [
+            9,
+            29,
+            4
+          ],
+          [
+            9,
+            30,
+            3
+          ],
+          [
+            11,
+            29,
+            0
+          ],
+          [
+            13,
+            31,
+            6
+          ]
+        ],
+        "drivers_checked": true,
+        "pin_mode_checked": true,
+        "independent_routing": true
+      },
+      "measurements": "PASS samples=67 cycles=34 count=2",
+      "negative_observation": "FATAL: bench.v:19: cycle=5 clk=1 want=10001 got=11000"
+    },
+    {
+      "seed": 1,
+      "pins": {
+        "clk": "J3",
+        "count[0]": "B1",
+        "count[1]": "B3",
+        "count[2]": "B5",
+        "count[3]": "B7",
+        "last": "A10",
+        "pending": "A15",
+        "ready": "A7",
+        "rst": "A1",
+        "valid": "A5"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 7,
+        "output": 5
+      },
+      "switches": 117,
+      "unknown_switch_delays": 0,
+      "image_bytes": 135096,
+      "image_sha256": "18060196c308e5770cd02b4e5881253abcaa8ed5b29817102d442bb06542b057",
+      "layout_sha256": "e8d6a1cc80cf05f56950689de90ac26234af9da9aa9613beae42cc5a9f41ac19",
+      "circuit_sha256": "8119c308ab0d57c14b2411d0ab8512f2771eec3b9e454728f23cadd2c59b1006",
+      "project": "3c6781783395565229e04b1d2550aedf6829f12a2212dd5c302d0527402e3a28",
+      "sources": {
+        "../audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "restored",
+      "timing": {
+        "coverage": {
+          "arcs": 45,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 1,
+          "missing_paths": 5,
+          "missing_routes": 0,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 40,
+          "unconstrained": 13
+        },
+        "incomplete_same_clock": [],
+        "missing_paths_by_class": {
+          "clock": 5
+        },
+        "missing_arcs_by_type": {
+          "clock.comb": 1
+        },
+        "worst_complete_same_clock": {
+          "launch": "posted",
+          "capture": "ledger.total[2]",
+          "delay_ps": 5547,
+          "slack_ps": 94453,
+          "cell_ps": [
+            541,
+            316,
+            400,
+            470
+          ],
+          "route_ps": [
+            2268,
+            962,
+            590
+          ]
+        },
+        "same_clock_path_ps": [
+          4002,
+          3567,
+          5547,
+          3869
+        ]
+      },
+      "graph": {
+        "occupied": 22,
+        "paths": {
+          "wires": 134,
+          "switches": 117,
+          "records": 1652480,
+          "sinks": 40,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "explicit_bits": 745,
+        "bits": 1079808
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 2,
+        "independent_routing": true
+      },
+      "recovered": {
+        "clock_pads": [
+          "J3"
+        ],
+        "lut": [
+          [
+            9,
+            27,
+            3
+          ],
+          [
+            9,
+            28,
+            5
+          ],
+          [
+            9,
+            29,
+            6
+          ],
+          [
+            9,
+            30,
+            6
+          ],
+          [
+            10,
+            27,
+            7
+          ],
+          [
+            10,
+            28,
+            1
+          ],
+          [
+            10,
+            29,
+            2
+          ],
+          [
+            10,
+            29,
+            3
+          ],
+          [
+            11,
+            28,
+            5
+          ],
+          [
+            11,
+            29,
+            3
+          ],
+          [
+            13,
+            31,
+            6
+          ],
+          [
+            14,
+            32,
+            7
+          ]
+        ],
+        "dff": [
+          [
+            9,
+            27,
+            3
+          ],
+          [
+            9,
+            30,
+            6
+          ],
+          [
+            10,
+            29,
+            3
+          ],
+          [
+            11,
+            29,
+            3
+          ],
+          [
+            13,
+            31,
+            6
+          ]
+        ],
+        "drivers_checked": true,
+        "pin_mode_checked": true,
+        "independent_routing": true
+      },
+      "measurements": "PASS samples=67 cycles=34 count=2"
+    },
+    {
+      "seed": 7,
+      "pins": {
+        "clk": "J3",
+        "count[0]": "B1",
+        "count[1]": "B3",
+        "count[2]": "B5",
+        "count[3]": "B7",
+        "last": "A10",
+        "pending": "A15",
+        "ready": "A7",
+        "rst": "A1",
+        "valid": "A5"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 7,
+        "output": 5
+      },
+      "switches": 121,
+      "unknown_switch_delays": 0,
+      "image_bytes": 135096,
+      "image_sha256": "e00287b68a3190f43d00415b518168dc07edcedf507201811c0bfd279f5a6cb1",
+      "layout_sha256": "fc799821f41f3ea987a00b5948ae0515f1ad186300094102a4df9a2b339fe9d2",
+      "circuit_sha256": "8119c308ab0d57c14b2411d0ab8512f2771eec3b9e454728f23cadd2c59b1006",
+      "project": "3c6781783395565229e04b1d2550aedf6829f12a2212dd5c302d0527402e3a28",
+      "sources": {
+        "../audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "original",
+      "timing": {
+        "coverage": {
+          "arcs": 45,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 1,
+          "missing_paths": 5,
+          "missing_routes": 0,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 40,
+          "unconstrained": 13
+        },
+        "incomplete_same_clock": [],
+        "missing_paths_by_class": {
+          "clock": 5
+        },
+        "missing_arcs_by_type": {
+          "clock.comb": 1
+        },
+        "worst_complete_same_clock": {
+          "launch": "ledger.total[0]",
+          "capture": "ledger.total[2]",
+          "delay_ps": 5533,
+          "slack_ps": 94467,
+          "cell_ps": [
+            541,
+            449,
+            400,
+            470
+          ],
+          "route_ps": [
+            1952,
+            1131,
+            590
+          ]
+        },
+        "same_clock_path_ps": [
+          3897,
+          3279,
+          5533,
+          4185
+        ]
+      },
+      "graph": {
+        "occupied": 22,
+        "paths": {
+          "wires": 138,
+          "switches": 121,
+          "records": 1652480,
+          "sinks": 40,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "explicit_bits": 756,
+        "bits": 1079808
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 2,
+        "independent_routing": true
+      },
+      "first_difference": {
+        "rejected_first": "cycle=5 clk=1 want=10011 got=10001"
+      },
+      "recovered": {
+        "clock_pads": [
+          "J3"
+        ],
+        "lut": [
+          [
+            7,
+            28,
+            0
+          ],
+          [
+            9,
+            28,
+            7
+          ],
+          [
+            9,
+            29,
+            5
+          ],
+          [
+            9,
+            30,
+            3
+          ],
+          [
+            10,
+            27,
+            2
+          ],
+          [
+            10,
+            28,
+            5
+          ],
+          [
+            10,
+            29,
+            1
+          ],
+          [
+            10,
+            29,
+            4
+          ],
+          [
+            11,
+            28,
+            1
+          ],
+          [
+            11,
+            29,
+            7
+          ],
+          [
+            13,
+            30,
+            2
+          ],
+          [
+            13,
+            32,
+            0
+          ]
+        ],
+        "dff": [
+          [
+            7,
+            28,
+            0
+          ],
+          [
+            9,
+            30,
+            3
+          ],
+          [
+            10,
+            29,
+            4
+          ],
+          [
+            11,
+            29,
+            7
+          ],
+          [
+            13,
+            30,
+            2
+          ]
+        ],
+        "drivers_checked": true,
+        "pin_mode_checked": true,
+        "independent_routing": true
+      },
+      "measurements": "PASS samples=67 cycles=34 count=2",
+      "negative_observation": "FATAL: bench.v:19: cycle=5 clk=1 want=10011 got=10001"
+    },
+    {
+      "seed": 7,
+      "pins": {
+        "clk": "J3",
+        "count[0]": "B1",
+        "count[1]": "B3",
+        "count[2]": "B5",
+        "count[3]": "B7",
+        "last": "A10",
+        "pending": "A15",
+        "ready": "A7",
+        "rst": "A1",
+        "valid": "A5"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 7,
+        "output": 5
+      },
+      "switches": 121,
+      "unknown_switch_delays": 0,
+      "image_bytes": 135096,
+      "image_sha256": "2535260339179010d869fcfd6805be295818d565518ec842e2341a9846c78305",
+      "layout_sha256": "fc799821f41f3ea987a00b5948ae0515f1ad186300094102a4df9a2b339fe9d2",
+      "circuit_sha256": "35d376d1e3fe286bca3b3e378c08b95c4cbf10c8f5da686710c55d8b7ae69923",
+      "project": "d90cf055cf99f4f047c88f94fb6d6779d6a6c79182a7fa0db62f0a86fbc4bc33",
+      "sources": {
+        "../audit.xum": "2bc4dc87bffe5e8682a260649a60063adcbfcc32d6baac66c17b267375375698",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "triple",
+      "timing": {
+        "coverage": {
+          "arcs": 45,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 1,
+          "missing_paths": 5,
+          "missing_routes": 0,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 40,
+          "unconstrained": 13
+        },
+        "incomplete_same_clock": [],
+        "missing_paths_by_class": {
+          "clock": 5
+        },
+        "missing_arcs_by_type": {
+          "clock.comb": 1
+        },
+        "worst_complete_same_clock": {
+          "launch": "ledger.total[0]",
+          "capture": "ledger.total[2]",
+          "delay_ps": 5533,
+          "slack_ps": 94467,
+          "cell_ps": [
+            541,
+            449,
+            400,
+            470
+          ],
+          "route_ps": [
+            1952,
+            1131,
+            590
+          ]
+        },
+        "same_clock_path_ps": [
+          3897,
+          3279,
+          5533,
+          4185
+        ]
+      },
+      "graph": {
+        "occupied": 22,
+        "paths": {
+          "wires": 138,
+          "switches": 121,
+          "records": 1652480,
+          "sinks": 40,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "explicit_bits": 756,
+        "bits": 1079808
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 6,
+        "independent_routing": true
+      },
+      "first_difference": {
+        "rejected_first": "cycle=5 clk=1 want=10001 got=10011"
+      },
+      "recovered": {
+        "clock_pads": [
+          "J3"
+        ],
+        "lut": [
+          [
+            7,
+            28,
+            0
+          ],
+          [
+            9,
+            28,
+            7
+          ],
+          [
+            9,
+            29,
+            5
+          ],
+          [
+            9,
+            30,
+            3
+          ],
+          [
+            10,
+            27,
+            2
+          ],
+          [
+            10,
+            28,
+            5
+          ],
+          [
+            10,
+            29,
+            1
+          ],
+          [
+            10,
+            29,
+            4
+          ],
+          [
+            11,
+            28,
+            1
+          ],
+          [
+            11,
+            29,
+            7
+          ],
+          [
+            13,
+            30,
+            2
+          ],
+          [
+            13,
+            32,
+            0
+          ]
+        ],
+        "dff": [
+          [
+            7,
+            28,
+            0
+          ],
+          [
+            9,
+            30,
+            3
+          ],
+          [
+            10,
+            29,
+            4
+          ],
+          [
+            11,
+            29,
+            7
+          ],
+          [
+            13,
+            30,
+            2
+          ]
+        ],
+        "drivers_checked": true,
+        "pin_mode_checked": true,
+        "independent_routing": true
+      },
+      "measurements": "PASS samples=67 cycles=34 count=6",
+      "negative_observation": "FATAL: bench.v:19: cycle=5 clk=1 want=10001 got=10011"
+    },
+    {
+      "seed": 7,
+      "pins": {
+        "clk": "J3",
+        "count[0]": "B7",
+        "count[1]": "B3",
+        "count[2]": "B5",
+        "count[3]": "B1",
+        "last": "A10",
+        "pending": "A15",
+        "ready": "A7",
+        "rst": "A1",
+        "valid": "A5"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 7,
+        "output": 5
+      },
+      "switches": 121,
+      "unknown_switch_delays": 0,
+      "image_bytes": 135096,
+      "image_sha256": "feed5e3c51110c07bc6b4eaee8492a90e9e4316770080cb37d8ffa7cb751d8aa",
+      "layout_sha256": "5db887324eddaaeb9e6d211f24b5178f4a8ddd45837b711226df8567dc6d66d7",
+      "circuit_sha256": "8119c308ab0d57c14b2411d0ab8512f2771eec3b9e454728f23cadd2c59b1006",
+      "project": "3c6781783395565229e04b1d2550aedf6829f12a2212dd5c302d0527402e3a28",
+      "sources": {
+        "../audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "repin",
+      "timing": {
+        "coverage": {
+          "arcs": 45,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 1,
+          "missing_paths": 5,
+          "missing_routes": 0,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 40,
+          "unconstrained": 13
+        },
+        "incomplete_same_clock": [],
+        "missing_paths_by_class": {
+          "clock": 5
+        },
+        "missing_arcs_by_type": {
+          "clock.comb": 1
+        },
+        "worst_complete_same_clock": {
+          "launch": "posted",
+          "capture": "ledger.total[2]",
+          "delay_ps": 4873,
+          "slack_ps": 95127,
+          "cell_ps": [
+            541,
+            316,
+            400,
+            470
+          ],
+          "route_ps": [
+            1278,
+            590,
+            1278
+          ]
+        },
+        "same_clock_path_ps": [
+          3258,
+          3195,
+          4873,
+          4550
+        ]
+      },
+      "graph": {
+        "occupied": 22,
+        "paths": {
+          "wires": 138,
+          "switches": 121,
+          "records": 1652480,
+          "sinks": 40,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "explicit_bits": 755,
+        "bits": 1079808
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 2,
+        "independent_routing": true
+      },
+      "first_difference": {
+        "rejected_first": "cycle=5 clk=1 want=10001 got=11000"
+      },
+      "recovered": {
+        "clock_pads": [
+          "J3"
+        ],
+        "lut": [
+          [
+            7,
+            28,
+            6
+          ],
+          [
+            9,
+            27,
+            7
+          ],
+          [
+            9,
+            28,
+            5
+          ],
+          [
+            9,
+            29,
+            3
+          ],
+          [
+            9,
+            29,
+            5
+          ],
+          [
+            9,
+            30,
+            7
+          ],
+          [
+            10,
+            28,
+            2
+          ],
+          [
+            10,
+            29,
+            3
+          ],
+          [
+            11,
+            28,
+            4
+          ],
+          [
+            11,
+            29,
+            6
+          ],
+          [
+            13,
+            30,
+            2
+          ],
+          [
+            13,
+            32,
+            0
+          ]
+        ],
+        "dff": [
+          [
+            7,
+            28,
+            6
+          ],
+          [
+            9,
+            29,
+            3
+          ],
+          [
+            9,
+            30,
+            7
+          ],
+          [
+            11,
+            29,
+            6
+          ],
+          [
+            13,
+            30,
+            2
+          ]
+        ],
+        "drivers_checked": true,
+        "pin_mode_checked": true,
+        "independent_routing": true
+      },
+      "measurements": "PASS samples=67 cycles=34 count=2",
+      "negative_observation": "FATAL: bench.v:19: cycle=5 clk=1 want=10001 got=11000"
+    },
+    {
+      "seed": 7,
+      "pins": {
+        "clk": "J3",
+        "count[0]": "B1",
+        "count[1]": "B3",
+        "count[2]": "B5",
+        "count[3]": "B7",
+        "last": "A10",
+        "pending": "A15",
+        "ready": "A7",
+        "rst": "A1",
+        "valid": "A5"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 7,
+        "output": 5
+      },
+      "switches": 121,
+      "unknown_switch_delays": 0,
+      "image_bytes": 135096,
+      "image_sha256": "e00287b68a3190f43d00415b518168dc07edcedf507201811c0bfd279f5a6cb1",
+      "layout_sha256": "fc799821f41f3ea987a00b5948ae0515f1ad186300094102a4df9a2b339fe9d2",
+      "circuit_sha256": "8119c308ab0d57c14b2411d0ab8512f2771eec3b9e454728f23cadd2c59b1006",
+      "project": "3c6781783395565229e04b1d2550aedf6829f12a2212dd5c302d0527402e3a28",
+      "sources": {
+        "../audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "restored",
+      "timing": {
+        "coverage": {
+          "arcs": 45,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 1,
+          "missing_paths": 5,
+          "missing_routes": 0,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 40,
+          "unconstrained": 13
+        },
+        "incomplete_same_clock": [],
+        "missing_paths_by_class": {
+          "clock": 5
+        },
+        "missing_arcs_by_type": {
+          "clock.comb": 1
+        },
+        "worst_complete_same_clock": {
+          "launch": "ledger.total[0]",
+          "capture": "ledger.total[2]",
+          "delay_ps": 5533,
+          "slack_ps": 94467,
+          "cell_ps": [
+            541,
+            449,
+            400,
+            470
+          ],
+          "route_ps": [
+            1952,
+            1131,
+            590
+          ]
+        },
+        "same_clock_path_ps": [
+          3897,
+          3279,
+          5533,
+          4185
+        ]
+      },
+      "graph": {
+        "occupied": 22,
+        "paths": {
+          "wires": 138,
+          "switches": 121,
+          "records": 1652480,
+          "sinks": 40,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "explicit_bits": 756,
+        "bits": 1079808
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 2,
+        "independent_routing": true
+      },
+      "recovered": {
+        "clock_pads": [
+          "J3"
+        ],
+        "lut": [
+          [
+            7,
+            28,
+            0
+          ],
+          [
+            9,
+            28,
+            7
+          ],
+          [
+            9,
+            29,
+            5
+          ],
+          [
+            9,
+            30,
+            3
+          ],
+          [
+            10,
+            27,
+            2
+          ],
+          [
+            10,
+            28,
+            5
+          ],
+          [
+            10,
+            29,
+            1
+          ],
+          [
+            10,
+            29,
+            4
+          ],
+          [
+            11,
+            28,
+            1
+          ],
+          [
+            11,
+            29,
+            7
+          ],
+          [
+            13,
+            30,
+            2
+          ],
+          [
+            13,
+            32,
+            0
+          ]
+        ],
+        "dff": [
+          [
+            7,
+            28,
+            0
+          ],
+          [
+            9,
+            30,
+            3
+          ],
+          [
+            10,
+            29,
+            4
+          ],
+          [
+            11,
+            29,
+            7
+          ],
+          [
+            13,
+            30,
+            2
+          ]
+        ],
+        "drivers_checked": true,
+        "pin_mode_checked": true,
+        "independent_routing": true
+      },
+      "measurements": "PASS samples=67 cycles=34 count=2"
+    },
+    {
+      "seed": 41,
+      "pins": {
+        "clk": "J3",
+        "count[0]": "B1",
+        "count[1]": "B3",
+        "count[2]": "B5",
+        "count[3]": "B7",
+        "last": "A10",
+        "pending": "A15",
+        "ready": "A7",
+        "rst": "A1",
+        "valid": "A5"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 7,
+        "output": 5
+      },
+      "switches": 122,
+      "unknown_switch_delays": 0,
+      "image_bytes": 135096,
+      "image_sha256": "3ed702a6f9007f1b849537a6b257fa734f2f2fe81d643aaff22ea4f8c1c2b6d3",
+      "layout_sha256": "303c7e83ef9e0647ec2f9552260330ecc4c88d38fc5a83a59458114057a10bce",
+      "circuit_sha256": "8119c308ab0d57c14b2411d0ab8512f2771eec3b9e454728f23cadd2c59b1006",
+      "project": "3c6781783395565229e04b1d2550aedf6829f12a2212dd5c302d0527402e3a28",
+      "sources": {
+        "../audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "original",
+      "timing": {
+        "coverage": {
+          "arcs": 45,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 1,
+          "missing_paths": 5,
+          "missing_routes": 0,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 40,
+          "unconstrained": 13
+        },
+        "incomplete_same_clock": [],
+        "missing_paths_by_class": {
+          "clock": 5
+        },
+        "missing_arcs_by_type": {
+          "clock.comb": 1
+        },
+        "worst_complete_same_clock": {
+          "launch": "posted",
+          "capture": "ledger.total[2]",
+          "delay_ps": 4873,
+          "slack_ps": 95127,
+          "cell_ps": [
+            541,
+            316,
+            400,
+            470
+          ],
+          "route_ps": [
+            1278,
+            590,
+            1278
+          ]
+        },
+        "same_clock_path_ps": [
+          3799,
+          3567,
+          4873,
+          4606
+        ]
+      },
+      "graph": {
+        "occupied": 22,
+        "paths": {
+          "wires": 139,
+          "switches": 122,
+          "records": 1652480,
+          "sinks": 40,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "explicit_bits": 754,
+        "bits": 1079808
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 2,
+        "independent_routing": true
+      },
+      "first_difference": {
+        "rejected_first": "cycle=5 clk=1 want=10011 got=10001"
+      },
+      "recovered": {
+        "clock_pads": [
+          "J3"
+        ],
+        "lut": [
+          [
+            7,
+            28,
+            5
+          ],
+          [
+            9,
+            27,
+            6
+          ],
+          [
+            9,
+            28,
+            1
+          ],
+          [
+            9,
+            29,
+            0
+          ],
+          [
+            10,
+            28,
+            3
+          ],
+          [
+            10,
+            29,
+            1
+          ],
+          [
+            11,
+            27,
+            4
+          ],
+          [
+            11,
+            28,
+            6
+          ],
+          [
+            11,
+            29,
+            4
+          ],
+          [
+            11,
+            30,
+            2
+          ],
+          [
+            13,
+            31,
+            1
+          ],
+          [
+            14,
+            32,
+            4
+          ]
+        ],
+        "dff": [
+          [
+            7,
+            28,
+            5
+          ],
+          [
+            10,
+            29,
+            1
+          ],
+          [
+            11,
+            29,
+            4
+          ],
+          [
+            11,
+            30,
+            2
+          ],
+          [
+            13,
+            31,
+            1
+          ]
+        ],
+        "drivers_checked": true,
+        "pin_mode_checked": true,
+        "independent_routing": true
+      },
+      "measurements": "PASS samples=67 cycles=34 count=2",
+      "negative_observation": "FATAL: bench.v:19: cycle=5 clk=1 want=10011 got=10001"
+    },
+    {
+      "seed": 41,
+      "pins": {
+        "clk": "J3",
+        "count[0]": "B1",
+        "count[1]": "B3",
+        "count[2]": "B5",
+        "count[3]": "B7",
+        "last": "A10",
+        "pending": "A15",
+        "ready": "A7",
+        "rst": "A1",
+        "valid": "A5"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 7,
+        "output": 5
+      },
+      "switches": 122,
+      "unknown_switch_delays": 0,
+      "image_bytes": 135096,
+      "image_sha256": "30fc4bda29f6ee3055b5d02f2984d98ff27815b253df220ed7e9cdc0beb4eb1d",
+      "layout_sha256": "303c7e83ef9e0647ec2f9552260330ecc4c88d38fc5a83a59458114057a10bce",
+      "circuit_sha256": "35d376d1e3fe286bca3b3e378c08b95c4cbf10c8f5da686710c55d8b7ae69923",
+      "project": "d90cf055cf99f4f047c88f94fb6d6779d6a6c79182a7fa0db62f0a86fbc4bc33",
+      "sources": {
+        "../audit.xum": "2bc4dc87bffe5e8682a260649a60063adcbfcc32d6baac66c17b267375375698",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "triple",
+      "timing": {
+        "coverage": {
+          "arcs": 45,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 1,
+          "missing_paths": 5,
+          "missing_routes": 0,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 40,
+          "unconstrained": 13
+        },
+        "incomplete_same_clock": [],
+        "missing_paths_by_class": {
+          "clock": 5
+        },
+        "missing_arcs_by_type": {
+          "clock.comb": 1
+        },
+        "worst_complete_same_clock": {
+          "launch": "posted",
+          "capture": "ledger.total[2]",
+          "delay_ps": 4873,
+          "slack_ps": 95127,
+          "cell_ps": [
+            541,
+            316,
+            400,
+            470
+          ],
+          "route_ps": [
+            1278,
+            590,
+            1278
+          ]
+        },
+        "same_clock_path_ps": [
+          3799,
+          3567,
+          4873,
+          4606
+        ]
+      },
+      "graph": {
+        "occupied": 22,
+        "paths": {
+          "wires": 139,
+          "switches": 122,
+          "records": 1652480,
+          "sinks": 40,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "explicit_bits": 754,
+        "bits": 1079808
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 6,
+        "independent_routing": true
+      },
+      "first_difference": {
+        "rejected_first": "cycle=5 clk=1 want=10001 got=10011"
+      },
+      "recovered": {
+        "clock_pads": [
+          "J3"
+        ],
+        "lut": [
+          [
+            7,
+            28,
+            5
+          ],
+          [
+            9,
+            27,
+            6
+          ],
+          [
+            9,
+            28,
+            1
+          ],
+          [
+            9,
+            29,
+            0
+          ],
+          [
+            10,
+            28,
+            3
+          ],
+          [
+            10,
+            29,
+            1
+          ],
+          [
+            11,
+            27,
+            4
+          ],
+          [
+            11,
+            28,
+            6
+          ],
+          [
+            11,
+            29,
+            4
+          ],
+          [
+            11,
+            30,
+            2
+          ],
+          [
+            13,
+            31,
+            1
+          ],
+          [
+            14,
+            32,
+            4
+          ]
+        ],
+        "dff": [
+          [
+            7,
+            28,
+            5
+          ],
+          [
+            10,
+            29,
+            1
+          ],
+          [
+            11,
+            29,
+            4
+          ],
+          [
+            11,
+            30,
+            2
+          ],
+          [
+            13,
+            31,
+            1
+          ]
+        ],
+        "drivers_checked": true,
+        "pin_mode_checked": true,
+        "independent_routing": true
+      },
+      "measurements": "PASS samples=67 cycles=34 count=6",
+      "negative_observation": "FATAL: bench.v:19: cycle=5 clk=1 want=10001 got=10011"
+    },
+    {
+      "seed": 41,
+      "pins": {
+        "clk": "J3",
+        "count[0]": "B7",
+        "count[1]": "B3",
+        "count[2]": "B5",
+        "count[3]": "B1",
+        "last": "A10",
+        "pending": "A15",
+        "ready": "A7",
+        "rst": "A1",
+        "valid": "A5"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 7,
+        "output": 5
+      },
+      "switches": 119,
+      "unknown_switch_delays": 0,
+      "image_bytes": 135096,
+      "image_sha256": "e579c951b9a1f3494e3f96946ef2368f35962636444d4dda609b3ca1ea2f32a2",
+      "layout_sha256": "31d6df1a2be405f9ce40c324ee9fdd89e5ae78bfaa4302e1de1a6a7b473cd52a",
+      "circuit_sha256": "8119c308ab0d57c14b2411d0ab8512f2771eec3b9e454728f23cadd2c59b1006",
+      "project": "3c6781783395565229e04b1d2550aedf6829f12a2212dd5c302d0527402e3a28",
+      "sources": {
+        "../audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "repin",
+      "timing": {
+        "coverage": {
+          "arcs": 45,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 1,
+          "missing_paths": 5,
+          "missing_routes": 0,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 40,
+          "unconstrained": 13
+        },
+        "incomplete_same_clock": [],
+        "missing_paths_by_class": {
+          "clock": 5
+        },
+        "missing_arcs_by_type": {
+          "clock.comb": 1
+        },
+        "worst_complete_same_clock": {
+          "launch": "ledger.total[0]",
+          "capture": "ledger.total[3]",
+          "delay_ps": 4922,
+          "slack_ps": 95078,
+          "cell_ps": [
+            541,
+            449,
+            316,
+            470
+          ],
+          "route_ps": [
+            1278,
+            590,
+            1278
+          ]
+        },
+        "same_clock_path_ps": [
+          3258,
+          3813,
+          4185,
+          4922
+        ]
+      },
+      "graph": {
+        "occupied": 22,
+        "paths": {
+          "wires": 136,
+          "switches": 119,
+          "records": 1652480,
+          "sinks": 40,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "explicit_bits": 751,
+        "bits": 1079808
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 2,
+        "independent_routing": true
+      },
+      "first_difference": {
+        "rejected_first": "cycle=5 clk=1 want=10001 got=11000"
+      },
+      "recovered": {
+        "clock_pads": [
+          "J3"
+        ],
+        "lut": [
+          [
+            7,
+            28,
+            1
+          ],
+          [
+            9,
+            27,
+            0
+          ],
+          [
+            9,
+            28,
+            5
+          ],
+          [
+            9,
+            29,
+            0
+          ],
+          [
+            9,
+            30,
+            4
+          ],
+          [
+            10,
+            27,
+            7
+          ],
+          [
+            10,
+            28,
+            3
+          ],
+          [
+            10,
+            29,
+            3
+          ],
+          [
+            11,
+            28,
+            1
+          ],
+          [
+            11,
+            29,
+            0
+          ],
+          [
+            13,
+            31,
+            1
+          ],
+          [
+            14,
+            32,
+            4
+          ]
+        ],
+        "dff": [
+          [
+            7,
+            28,
+            1
+          ],
+          [
+            9,
+            30,
+            4
+          ],
+          [
+            10,
+            27,
+            7
+          ],
+          [
+            11,
+            29,
+            0
+          ],
+          [
+            13,
+            31,
+            1
+          ]
+        ],
+        "drivers_checked": true,
+        "pin_mode_checked": true,
+        "independent_routing": true
+      },
+      "measurements": "PASS samples=67 cycles=34 count=2",
+      "negative_observation": "FATAL: bench.v:19: cycle=5 clk=1 want=10001 got=11000"
+    },
+    {
+      "seed": 41,
+      "pins": {
+        "clk": "J3",
+        "count[0]": "B1",
+        "count[1]": "B3",
+        "count[2]": "B5",
+        "count[3]": "B7",
+        "last": "A10",
+        "pending": "A15",
+        "ready": "A7",
+        "rst": "A1",
+        "valid": "A5"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 7,
+        "output": 5
+      },
+      "switches": 122,
+      "unknown_switch_delays": 0,
+      "image_bytes": 135096,
+      "image_sha256": "3ed702a6f9007f1b849537a6b257fa734f2f2fe81d643aaff22ea4f8c1c2b6d3",
+      "layout_sha256": "303c7e83ef9e0647ec2f9552260330ecc4c88d38fc5a83a59458114057a10bce",
+      "circuit_sha256": "8119c308ab0d57c14b2411d0ab8512f2771eec3b9e454728f23cadd2c59b1006",
+      "project": "3c6781783395565229e04b1d2550aedf6829f12a2212dd5c302d0527402e3a28",
+      "sources": {
+        "../audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "restored",
+      "timing": {
+        "coverage": {
+          "arcs": 45,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 1,
+          "missing_paths": 5,
+          "missing_routes": 0,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 40,
+          "unconstrained": 13
+        },
+        "incomplete_same_clock": [],
+        "missing_paths_by_class": {
+          "clock": 5
+        },
+        "missing_arcs_by_type": {
+          "clock.comb": 1
+        },
+        "worst_complete_same_clock": {
+          "launch": "posted",
+          "capture": "ledger.total[2]",
+          "delay_ps": 4873,
+          "slack_ps": 95127,
+          "cell_ps": [
+            541,
+            316,
+            400,
+            470
+          ],
+          "route_ps": [
+            1278,
+            590,
+            1278
+          ]
+        },
+        "same_clock_path_ps": [
+          3799,
+          3567,
+          4873,
+          4606
+        ]
+      },
+      "graph": {
+        "occupied": 22,
+        "paths": {
+          "wires": 139,
+          "switches": 122,
+          "records": 1652480,
+          "sinks": 40,
+          "other_active_inputs": 0,
+          "switches_without_delay": 0
+        },
+        "explicit_bits": 754,
+        "bits": 1079808
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 2,
+        "independent_routing": true
+      },
+      "recovered": {
+        "clock_pads": [
+          "J3"
+        ],
+        "lut": [
+          [
+            7,
+            28,
+            5
+          ],
+          [
+            9,
+            27,
+            6
+          ],
+          [
+            9,
+            28,
+            1
+          ],
+          [
+            9,
+            29,
+            0
+          ],
+          [
+            10,
+            28,
+            3
+          ],
+          [
+            10,
+            29,
+            1
+          ],
+          [
+            11,
+            27,
+            4
+          ],
+          [
+            11,
+            28,
+            6
+          ],
+          [
+            11,
+            29,
+            4
+          ],
+          [
+            11,
+            30,
+            2
+          ],
+          [
+            13,
+            31,
+            1
+          ],
+          [
+            14,
+            32,
+            4
+          ]
+        ],
+        "dff": [
+          [
+            7,
+            28,
+            5
+          ],
+          [
+            10,
+            29,
+            1
+          ],
+          [
+            11,
+            29,
+            4
+          ],
+          [
+            11,
+            30,
+            2
+          ],
+          [
+            13,
+            31,
+            1
+          ]
+        ],
+        "drivers_checked": true,
+        "pin_mode_checked": true,
+        "independent_routing": true
+      },
+      "measurements": "PASS samples=67 cycles=34 count=2"
+    }
+  ]
+}

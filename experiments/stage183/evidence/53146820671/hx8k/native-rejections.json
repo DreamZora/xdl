@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "result": {
+    "wrong_package": "E_DEVICE_DATA: target part/package mismatch: pins require hx8k-wrong, data describes hx8k-ct256",
+    "duplicate_pad": "E_IMPLEMENT: placement/routing: count[3]: pad B7 already used",
+    "missing_leaf": "{\"code\":\"E_INPUT\",\"message\":\"/input/physical/../audit.xum: No such file or directory (os error 2)\",\"status\":\"failed\"}"
+  },
+  "elapsed_seconds": 0.43535608299998785
+}

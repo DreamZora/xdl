@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "result": {
+    "new_logic": true,
+    "new_placement": true,
+    "exact_recovery": true
+  },
+  "elapsed_seconds": 0.0003591569999912281
+}

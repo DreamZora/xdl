@@ -1,0 +1,226 @@
+{
+  "scope": "receipt_meter",
+  "target": "ccgm1a1",
+  "layers": {
+    "interpreter": {
+      "status": "passed",
+      "elapsed_seconds": 0.012687944999925094
+    },
+    "native/rejections": {
+      "status": "passed",
+      "elapsed_seconds": 1.904408363000016
+    },
+    "native/1/original/production": {
+      "status": "passed",
+      "elapsed_seconds": 2.0112825520000115
+    },
+    "native/1/original/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.3749404420000246
+    },
+    "native/1/original/graph": {
+      "status": "passed",
+      "elapsed_seconds": 2.5237286039999844
+    },
+    "native/1/original/first_difference": {
+      "status": "passed",
+      "elapsed_seconds": 1.0796248919999698
+    },
+    "native/1/triple/production": {
+      "status": "passed",
+      "elapsed_seconds": 2.071042238000018
+    },
+    "native/1/triple/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.1252092160000302
+    },
+    "native/1/triple/graph": {
+      "status": "passed",
+      "elapsed_seconds": 2.5147483680000278
+    },
+    "native/1/triple/first_difference": {
+      "status": "passed",
+      "elapsed_seconds": 1.0709547729999258
+    },
+    "native/1/repin/production": {
+      "status": "passed",
+      "elapsed_seconds": 2.0538581069999964
+    },
+    "native/1/repin/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.0944979539999622
+    },
+    "native/1/repin/graph": {
+      "status": "passed",
+      "elapsed_seconds": 2.4650805740000123
+    },
+    "native/1/repin/first_difference": {
+      "status": "passed",
+      "elapsed_seconds": 1.1917381590000105
+    },
+    "native/1/restored/production": {
+      "status": "passed",
+      "elapsed_seconds": 2.0382336970000097
+    },
+    "native/1/restored/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.0833754839999301
+    },
+    "native/1/restored/graph": {
+      "status": "passed",
+      "elapsed_seconds": 2.5224634080000214
+    },
+    "native/1/changes": {
+      "status": "passed",
+      "elapsed_seconds": 0.00033902000006946764
+    },
+    "native/7/original/production": {
+      "status": "passed",
+      "elapsed_seconds": 2.0715105689999973
+    },
+    "native/7/original/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.129338463999943
+    },
+    "native/7/original/graph": {
+      "status": "passed",
+      "elapsed_seconds": 2.501901576000023
+    },
+    "native/7/original/first_difference": {
+      "status": "passed",
+      "elapsed_seconds": 1.1207047770000145
+    },
+    "native/7/triple/production": {
+      "status": "passed",
+      "elapsed_seconds": 2.0658869760000016
+    },
+    "native/7/triple/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.1550916580000603
+    },
+    "native/7/triple/graph": {
+      "status": "passed",
+      "elapsed_seconds": 2.5160122279999086
+    },
+    "native/7/triple/first_difference": {
+      "status": "passed",
+      "elapsed_seconds": 1.1058133119998956
+    },
+    "native/7/repin/production": {
+      "status": "passed",
+      "elapsed_seconds": 2.0256149849999474
+    },
+    "native/7/repin/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.0783726930000057
+    },
+    "native/7/repin/graph": {
+      "status": "passed",
+      "elapsed_seconds": 2.5115767050000386
+    },
+    "native/7/repin/first_difference": {
+      "status": "passed",
+      "elapsed_seconds": 1.0672479950000024
+    },
+    "native/7/restored/production": {
+      "status": "passed",
+      "elapsed_seconds": 2.0445567989999063
+    },
+    "native/7/restored/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.0889311139999336
+    },
+    "native/7/restored/graph": {
+      "status": "passed",
+      "elapsed_seconds": 2.539398128000016
+    },
+    "native/7/changes": {
+      "status": "passed",
+      "elapsed_seconds": 0.0004049219999160414
+    },
+    "native/41/original/production": {
+      "status": "passed",
+      "elapsed_seconds": 2.021307694999905
+    },
+    "native/41/original/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.0956680079999614
+    },
+    "native/41/original/graph": {
+      "status": "passed",
+      "elapsed_seconds": 2.458286732999909
+    },
+    "native/41/original/first_difference": {
+      "status": "passed",
+      "elapsed_seconds": 1.1110635029999685
+    },
+    "native/41/triple/production": {
+      "status": "passed",
+      "elapsed_seconds": 2.016263275999904
+    },
+    "native/41/triple/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.0918925049999189
+    },
+    "native/41/triple/graph": {
+      "status": "passed",
+      "elapsed_seconds": 2.5068355540000766
+    },
+    "native/41/triple/first_difference": {
+      "status": "passed",
+      "elapsed_seconds": 1.0588176679999606
+    },
+    "native/41/repin/production": {
+      "status": "passed",
+      "elapsed_seconds": 2.04788295700007
+    },
+    "native/41/repin/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.111497818000089
+    },
+    "native/41/repin/graph": {
+      "status": "passed",
+      "elapsed_seconds": 2.509392383999966
+    },
+    "native/41/repin/first_difference": {
+      "status": "passed",
+      "elapsed_seconds": 1.1063050159999648
+    },
+    "native/41/restored/production": {
+      "status": "passed",
+      "elapsed_seconds": 2.001371314000039
+    },
+    "native/41/restored/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.1211374290001004
+    },
+    "native/41/restored/graph": {
+      "status": "passed",
+      "elapsed_seconds": 2.5328396160000466
+    },
+    "native/41/changes": {
+      "status": "passed",
+      "elapsed_seconds": 0.00041952000003675494
+    },
+    "native/mixed_report": {
+      "status": "passed",
+      "elapsed_seconds": 0.0014108619999433358
+    },
+    "external": {
+      "status": "passed",
+      "elapsed_seconds": 27.012047774000052
+    }
+  },
+  "seeds": [
+    1,
+    7,
+    41
+  ],
+  "signoff": false,
+  "status": "passed",
+  "board": {
+    "programming": "not_run",
+    "power_on": "not_run",
+    "electrical": "not_run"
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "status": "passed",
+  "result": {
+    "execution": "external_only",
+    "crosschecks": [
+      {
+        "seed": 1,
+        "mapped": {
+          "SB_LUT4": 6,
+          "$scopeinfo": 1,
+          "SB_DFFESR": 4,
+          "SB_CARRY": 2,
+          "SB_DFFSR": 1
+        },
+        "clock": "clk$SB_IO_IN_$glb_clk",
+        "same_clock_estimate_ns": 3.1610000506043434,
+        "resources": {
+          "ICESTORM_LC": {
+            "available": 7680,
+            "used": 9
+          },
+          "ICESTORM_PLL": {
+            "available": 2,
+            "used": 0
+          },
+          "ICESTORM_RAM": {
+            "available": 32,
+            "used": 0
+          },
+          "SB_GB": {
+            "available": 8,
+            "used": 1
+          },
+          "SB_IO": {
+            "available": 256,
+            "used": 10
+          },
+          "SB_WARMBOOT": {
+            "available": 1,
+            "used": 0
+          }
+        },
+        "hold": "not_run",
+        "external_io": "not_run",
+        "pads": {
+          "ready": "X12/Y33/io0",
+          "pending": "X27/Y33/io0",
+          "count[3]": "X11/Y33/io0",
+          "count[2]": "X7/Y33/io1",
+          "count[1]": "X3/Y33/io0",
+          "count[0]": "X0/Y30/io0",
+          "clk": "X0/Y16/io1",
+          "last": "X22/Y33/io1",
+          "rst": "X4/Y33/io1",
+          "valid": "X8/Y33/io0"
+        },
+        "timing_pins": {
+          "ff_by_clock": {
+            "clk": 5
+          },
+          "buffers": {
+            "clk": 1
+          },
+          "checked_pins": 19,
+          "zero_hold_arcs": 38,
+          "synchronizers": []
+        },
+        "tool_seed": "0000100000011111110100000010000100001110101100100101111000000000",
+        "bytes": 135100,
+        "replay_samples": {
+          "mapped": 67,
+          "routed": 67,
+          "restored": 67
+        },
+        "configuration": "restored_on_router_graph"
+      },
+      {
+        "seed": 7,
+        "mapped": {
+          "SB_LUT4": 6,
+          "$scopeinfo": 1,
+          "SB_DFFESR": 4,
+          "SB_CARRY": 2,
+          "SB_DFFSR": 1
+        },
+        "clock": "clk$SB_IO_IN_$glb_clk",
+        "same_clock_estimate_ns": 2.475000001490116,
+        "resources": {
+          "ICESTORM_LC": {
+            "available": 7680,
+            "used": 9
+          },
+          "ICESTORM_PLL": {
+            "available": 2,
+            "used": 0
+          },
+          "ICESTORM_RAM": {
+            "available": 32,
+            "used": 0
+          },
+          "SB_GB": {
+            "available": 8,
+            "used": 1
+          },
+          "SB_IO": {
+            "available": 256,
+            "used": 10
+          },
+          "SB_WARMBOOT": {
+            "available": 1,
+            "used": 0
+          }
+        },
+        "hold": "not_run",
+        "external_io": "not_run",
+        "pads": {
+          "ready": "X12/Y33/io0",
+          "pending": "X27/Y33/io0",
+          "count[3]": "X11/Y33/io0",
+          "count[2]": "X7/Y33/io1",
+          "count[1]": "X3/Y33/io0",
+          "count[0]": "X0/Y30/io0",
+          "clk": "X0/Y16/io1",
+          "last": "X22/Y33/io1",
+          "rst": "X4/Y33/io1",
+          "valid": "X8/Y33/io0"
+        },
+        "timing_pins": {
+          "ff_by_clock": {
+            "clk": 5
+          },
+          "buffers": {
+            "clk": 1
+          },
+          "checked_pins": 19,
+          "zero_hold_arcs": 38,
+          "synchronizers": []
+        },
+        "tool_seed": "0001100001000011011100000000011100101000001101111011110010000101",
+        "bytes": 135100,
+        "replay_samples": {
+          "mapped": 67,
+          "routed": 67,
+          "restored": 67
+        },
+        "configuration": "restored_on_router_graph"
+      },
+      {
+        "seed": 41,
+        "mapped": {
+          "SB_LUT4": 6,
+          "$scopeinfo": 1,
+          "SB_DFFESR": 4,
+          "SB_CARRY": 2,
+          "SB_DFFSR": 1
+        },
+        "clock": "clk$SB_IO_IN_$glb_clk",
+        "same_clock_estimate_ns": 3.1610000506043434,
+        "resources": {
+          "ICESTORM_LC": {
+            "available": 7680,
+            "used": 9
+          },
+          "ICESTORM_PLL": {
+            "available": 2,
+            "used": 0
+          },
+          "ICESTORM_RAM": {
+            "available": 32,
+            "used": 0
+          },
+          "SB_GB": {
+            "available": 8,
+            "used": 1
+          },
+          "SB_IO": {
+            "available": 256,
+            "used": 10
+          },
+          "SB_WARMBOOT": {
+            "available": 1,
+            "used": 0
+          }
+        },
+        "hold": "not_run",
+        "external_io": "not_run",
+        "pads": {
+          "ready": "X12/Y33/io0",
+          "pending": "X27/Y33/io0",
+          "count[3]": "X11/Y33/io0",
+          "count[2]": "X7/Y33/io1",
+          "count[1]": "X3/Y33/io0",
+          "count[0]": "X0/Y30/io0",
+          "clk": "X0/Y16/io1",
+          "last": "X22/Y33/io1",
+          "rst": "X4/Y33/io1",
+          "valid": "X8/Y33/io0"
+        },
+        "timing_pins": {
+          "ff_by_clock": {
+            "clk": 5
+          },
+          "buffers": {
+            "clk": 1
+          },
+          "checked_pins": 19,
+          "zero_hold_arcs": 38,
+          "synchronizers": []
+        },
+        "tool_seed": "0100101111001101110100110110000010111001111110100000001100111101",
+        "rejected_missing_arc": "('ledger.total_SB_DFFESR_Q_2_D_SB_LUT4_O_LC', 'missing clock-to-Q arc')",
+        "bytes": 135100,
+        "replay_samples": {
+          "mapped": 67,
+          "routed": 67,
+          "restored": 67
+        },
+        "configuration": "restored_on_router_graph"
+      }
+    ],
+    "rejected": {
+      "wrong_package": "E_PHYSICAL_MISSING: [\"package:wrong\"]",
+      "absent_model": "E_PHYSICAL_MISSING: [\"input:model\"]",
+      "wrong_period": "E_PHYSICAL_TIMING: project clock clk differs from 10 MHz",
+      "damaged_image": "E_STALE_TASK: changed output: route.bin",
+      "earlier_receipt": "E_STALE_TASK: task, lock, tools, inputs or parameters changed",
+      "swapped_pads": "E_STALE_TASK: task, lock, tools, inputs or parameters changed"
+    },
+    "recovered_seed": 41,
+    "independent_routing": false,
+    "signoff": false
+  },
+  "elapsed_seconds": 4.086012617999984
+}

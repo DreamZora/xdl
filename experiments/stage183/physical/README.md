@@ -2,6 +2,8 @@
 
 [整机审计叶](../audit.xum)与[握手夹具](receipt_meter.xum)共 5 位寄存器。只核对这个子设计，不推断整机已布线。[原生位流](native-plan.md)和[外部对照](plan.md)独立验收。两家均无板卡，烧写、上电和电气行为为 `not_run`。
 
+[首次实测](results.md)：24 份原生镜像均通过独立解码和逐沿回放，18 次错配均在第 5 拍检出。GateMate 的路由时延不完整，不能据此判定频率达标。
+
 ## 单个 Xumi 生产镜像
 
 从仓库根运行，假设 `DATA_ROOT` 指向已解包的[器件数据根](../../../.github/targets/README.md#原生镜像的数据与解码判据)。每个器件目录只需 `device.json`、`switches.bin`。生产清单 [build.toml](build.toml) 与[仿真清单](xumi.toml)只差测试向量。

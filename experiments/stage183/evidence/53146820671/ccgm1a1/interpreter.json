@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "result": {
+    "checked": 34,
+    "engine": "interpreter",
+    "samples": 34,
+    "status": "ok"
+  },
+  "elapsed_seconds": 0.012687944999925094
+}

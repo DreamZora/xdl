@@ -1,0 +1,3965 @@
+{
+  "dataset": {
+    "revision": "6a377abd04dac4ad99e9978bf84d0d518d2deef924a1a67ec3945939b0023490",
+    "job": {
+      "family": "gatemate",
+      "scope": "183",
+      "revision": "6a377abd04dac4ad99e9978bf84d0d518d2deef924a1a67ec3945939b0023490",
+      "reference_flow": "external_only",
+      "verification": "independent_system",
+      "board": {
+        "programming": "not_run",
+        "power_on": "not_run",
+        "electrical": "not_run"
+      }
+    },
+    "target": "ccgm1a1",
+    "sources": {
+      "revision": "peppercorn-1.15-worst_spd",
+      "part": "ccgm1a1",
+      "package": "fbga324",
+      "data_sha256": {
+        "device.json": "515fc964e9094e0b4e6b2e4e9821b5a8ef616201176789a0aeaf5cdd8be4f983",
+        "switches.bin": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d"
+      },
+      "top": "receipt_meter",
+      "constraints": {
+        "clock_bindings": [
+          {
+            "call": {
+              "column": 14,
+              "end_column": 20,
+              "file": "receipt_meter.xum",
+              "kind": "instance",
+              "line": 9
+            },
+            "declared_at": {
+              "column": 17,
+              "end_column": 20,
+              "line": 2
+            },
+            "definition": "audit",
+            "file": "../audit.xum",
+            "instance": "receipt_meter.ledger",
+            "port": "clk",
+            "root_port": "clk",
+            "sources": []
+          }
+        ],
+        "clock_relations": "unverified",
+        "clocks": [
+          {
+            "bit": 0,
+            "declared_at": {
+              "column": 8,
+              "end_column": 11,
+              "line": 4
+            },
+            "default_waveform": true,
+            "direction": "input",
+            "fall_ns": "50",
+            "frequency_hz": "10000000",
+            "period_ns": "100",
+            "port": "clk",
+            "rise_ns": "0",
+            "sources": [
+              {
+                "column": 5,
+                "end_column": 10,
+                "file": "period.xumt",
+                "kind": "file",
+                "line": 2
+              }
+            ]
+          }
+        ],
+        "exceptions": [],
+        "format": "xumi-timing-v1",
+        "instance": "receipt_meter",
+        "io_budgets": [],
+        "level": "L0",
+        "module": "receipt_meter",
+        "parameters": {},
+        "requirements": [],
+        "scenario": "default",
+        "source": "receipt_meter.xum",
+        "sta": "not_run",
+        "unconstrained_clocks": [],
+        "unconstrained_io": [
+          "rst",
+          "valid",
+          "ready",
+          "last",
+          "pending",
+          "count"
+        ]
+      },
+      "timing_files": {
+        "period.xumt": "5c3f7662aee24f2b23f5b9ce7e13b8a74ccb5e1506a643442ff9bb879a5fd810"
+      },
+      "timing_source": "Peppercorn 1.15 worst_spd, per-arc maxima across CPE halves and clock pads, ps",
+      "signoff": "not_verified",
+      "hold": "not_run",
+      "clock_skew": "not_run",
+      "reference": "ideal_clock"
+    },
+    "device_data_source": [
+      "https://github.com/YosysHQ/prjpeppercorn/tree/c9fbd13c7d671a41285d2cc176842a601611ea3e",
+      "Converter tree: 85e8bbba4c11cab8cceb83d2a6345815526d89537e65338b9834deda59c7bfd2"
+    ],
+    "reference_sources": [
+      "gatemate",
+      "https://github.com/YosysHQ/nextpnr/tree/4f840b1d7d5fddc0f15aebb8126e65423e70dfd6",
+      "https://github.com/YosysHQ/prjpeppercorn/tree/c9fbd13c7d671a41285d2cc176842a601611ea3e",
+      "https://github.com/YosysHQ/prjpeppercorn-test-cases/tree/d803f0b5b5578d0452d0db894e43ee31fb01ffa0"
+    ],
+    "tool_versions": {
+      "bubblewrap": "0.11.1-1ubuntu0.3",
+      "iverilog": "12.0-3",
+      "yosys": "0.52-2",
+      "yosys-abc": "0.52-2"
+    }
+  },
+  "runs": [
+    {
+      "seed": 1,
+      "pins": {
+        "clk": "IO_SB_A8",
+        "count[0]": "IO_EB_B5",
+        "count[1]": "IO_EB_B6",
+        "count[2]": "IO_EB_B7",
+        "count[3]": "IO_EB_B8",
+        "last": "IO_EB_B3",
+        "pending": "IO_EB_B4",
+        "ready": "IO_EB_B2",
+        "rst": "IO_EB_B0",
+        "valid": "IO_EB_B1"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 24,
+        "output": 5
+      },
+      "switches": 440,
+      "unknown_switch_delays": 68,
+      "image_bytes": 10325,
+      "image_sha256": "aa7f6ae137ad1556c54df6e893cf60aade5dea96d4adf2c970dda790db6790d1",
+      "layout_sha256": "04a8d55cda40ef43943a366af754fa607fb03394095e9fe34f5af13eb7753ace",
+      "circuit_sha256": "a00d09556874d083b612b1a1a22bc13e4b61c343da81f9bce5bf97b468b98549",
+      "project": "3c6781783395565229e04b1d2550aedf6829f12a2212dd5c302d0527402e3a28",
+      "sources": {
+        "../audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "original",
+      "timing": {
+        "coverage": {
+          "arcs": 68,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 0,
+          "missing_paths": 22,
+          "missing_routes": 54,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 63,
+          "unconstrained": 0
+        },
+        "incomplete_same_clock": [
+          {
+            "launch": "ledger.total[0]",
+            "capture": "ledger.total[0]",
+            "missing_hops": 5,
+            "first_missing": [
+              "$lut18",
+              "I0",
+              1707166,
+              1
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[1]",
+            "missing_hops": 4,
+            "first_missing": [
+              "$lut21",
+              "I0",
+              1129872,
+              6
+            ]
+          },
+          {
+            "launch": "ledger.total[2]",
+            "capture": "ledger.total[2]",
+            "missing_hops": 3,
+            "first_missing": [
+              "$lut26",
+              "I0",
+              1696750,
+              1
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[3]",
+            "missing_hops": 5,
+            "first_missing": [
+              "$lut27",
+              "I0",
+              1129872,
+              6
+            ]
+          }
+        ],
+        "missing_paths_by_class": {
+          "output": 5,
+          "clock": 5,
+          "input": 8,
+          "same_clock": 4
+        },
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock": null,
+        "same_clock_path_ps": []
+      },
+      "graph": {
+        "occupied": 74,
+        "paths": {
+          "wires": 474,
+          "switches": 440,
+          "records": 7003384,
+          "sinks": 63,
+          "other_active_inputs": 0,
+          "switches_without_delay": 68
+        },
+        "explicit_bits": 1837,
+        "bits": 6166960
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 2,
+        "independent_routing": true
+      },
+      "first_difference": {
+        "rejected_first": "cycle=5 clk=1 want=10011 got=10001"
+      },
+      "recovered": {
+        "clock": "clk",
+        "counts": {
+          "input": 4,
+          "output": 5,
+          "clock": 1,
+          "ram_hold_2048x10": 0,
+          "lut": 34,
+          "logic_lut": 24,
+          "dff": 5
+        },
+        "recovered_wires": 983,
+        "observed_terminals": 74,
+        "routing": "independent",
+        "sites": [
+          [
+            "dff",
+            95,
+            90,
+            1
+          ],
+          [
+            "dff",
+            96,
+            92,
+            2
+          ],
+          [
+            "dff",
+            98,
+            92,
+            2
+          ],
+          [
+            "dff",
+            98,
+            101,
+            1
+          ],
+          [
+            "dff",
+            102,
+            97,
+            1
+          ],
+          [
+            "lut",
+            90,
+            82,
+            2
+          ],
+          [
+            "lut",
+            90,
+            83,
+            1
+          ],
+          [
+            "lut",
+            90,
+            85,
+            1
+          ],
+          [
+            "lut",
+            90,
+            87,
+            1
+          ],
+          [
+            "lut",
+            91,
+            84,
+            1
+          ],
+          [
+            "lut",
+            91,
+            86,
+            1
+          ],
+          [
+            "lut",
+            91,
+            87,
+            2
+          ],
+          [
+            "lut",
+            92,
+            84,
+            2
+          ],
+          [
+            "lut",
+            92,
+            85,
+            1
+          ],
+          [
+            "lut",
+            92,
+            86,
+            2
+          ],
+          [
+            "lut",
+            92,
+            87,
+            1
+          ],
+          [
+            "lut",
+            93,
+            84,
+            1
+          ],
+          [
+            "lut",
+            93,
+            85,
+            2
+          ],
+          [
+            "lut",
+            93,
+            86,
+            1
+          ],
+          [
+            "lut",
+            93,
+            87,
+            2
+          ],
+          [
+            "lut",
+            93,
+            91,
+            2
+          ],
+          [
+            "lut",
+            95,
+            88,
+            1
+          ],
+          [
+            "lut",
+            95,
+            92,
+            1
+          ],
+          [
+            "lut",
+            95,
+            93,
+            2
+          ],
+          [
+            "lut",
+            96,
+            90,
+            2
+          ],
+          [
+            "lut",
+            99,
+            95,
+            2
+          ],
+          [
+            "lut",
+            103,
+            113,
+            2
+          ],
+          [
+            "lut",
+            108,
+            125,
+            1
+          ],
+          [
+            "lut",
+            110,
+            128,
+            2
+          ]
+        ]
+      },
+      "measurements": "PASS samples=67 cycles=34 count=2",
+      "negative_observation": "FATAL: bench.v:19: cycle=5 clk=1 want=10011 got=10001"
+    },
+    {
+      "seed": 1,
+      "pins": {
+        "clk": "IO_SB_A8",
+        "count[0]": "IO_EB_B5",
+        "count[1]": "IO_EB_B6",
+        "count[2]": "IO_EB_B7",
+        "count[3]": "IO_EB_B8",
+        "last": "IO_EB_B3",
+        "pending": "IO_EB_B4",
+        "ready": "IO_EB_B2",
+        "rst": "IO_EB_B0",
+        "valid": "IO_EB_B1"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 24,
+        "output": 5
+      },
+      "switches": 440,
+      "unknown_switch_delays": 68,
+      "image_bytes": 10325,
+      "image_sha256": "41434b39a8fc45e36b9d015b98c7a074ef18e8061ad30377332984312a1b519b",
+      "layout_sha256": "04a8d55cda40ef43943a366af754fa607fb03394095e9fe34f5af13eb7753ace",
+      "circuit_sha256": "7409621ea9384cdad760c4d836725dd44124cb239028628f932030cadd3d6a5a",
+      "project": "d90cf055cf99f4f047c88f94fb6d6779d6a6c79182a7fa0db62f0a86fbc4bc33",
+      "sources": {
+        "../audit.xum": "2bc4dc87bffe5e8682a260649a60063adcbfcc32d6baac66c17b267375375698",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "triple",
+      "timing": {
+        "coverage": {
+          "arcs": 68,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 0,
+          "missing_paths": 22,
+          "missing_routes": 54,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 63,
+          "unconstrained": 0
+        },
+        "incomplete_same_clock": [
+          {
+            "launch": "ledger.total[0]",
+            "capture": "ledger.total[0]",
+            "missing_hops": 5,
+            "first_missing": [
+              "$lut20",
+              "I0",
+              1707166,
+              1
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[1]",
+            "missing_hops": 4,
+            "first_missing": [
+              "$lut23",
+              "I0",
+              1129872,
+              6
+            ]
+          },
+          {
+            "launch": "ledger.total[2]",
+            "capture": "ledger.total[2]",
+            "missing_hops": 3,
+            "first_missing": [
+              "$lut28",
+              "I0",
+              1696750,
+              1
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[3]",
+            "missing_hops": 5,
+            "first_missing": [
+              "$lut29",
+              "I0",
+              1129872,
+              6
+            ]
+          }
+        ],
+        "missing_paths_by_class": {
+          "output": 5,
+          "clock": 5,
+          "input": 8,
+          "same_clock": 4
+        },
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock": null,
+        "same_clock_path_ps": []
+      },
+      "graph": {
+        "occupied": 74,
+        "paths": {
+          "wires": 474,
+          "switches": 440,
+          "records": 7003384,
+          "sinks": 63,
+          "other_active_inputs": 0,
+          "switches_without_delay": 68
+        },
+        "explicit_bits": 1837,
+        "bits": 6166960
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 6,
+        "independent_routing": true
+      },
+      "first_difference": {
+        "rejected_first": "cycle=5 clk=1 want=10001 got=10011"
+      },
+      "recovered": {
+        "clock": "clk",
+        "counts": {
+          "input": 4,
+          "output": 5,
+          "clock": 1,
+          "ram_hold_2048x10": 0,
+          "lut": 34,
+          "logic_lut": 24,
+          "dff": 5
+        },
+        "recovered_wires": 983,
+        "observed_terminals": 74,
+        "routing": "independent",
+        "sites": [
+          [
+            "dff",
+            95,
+            90,
+            1
+          ],
+          [
+            "dff",
+            96,
+            92,
+            2
+          ],
+          [
+            "dff",
+            98,
+            92,
+            2
+          ],
+          [
+            "dff",
+            98,
+            101,
+            1
+          ],
+          [
+            "dff",
+            102,
+            97,
+            1
+          ],
+          [
+            "lut",
+            90,
+            82,
+            2
+          ],
+          [
+            "lut",
+            90,
+            83,
+            1
+          ],
+          [
+            "lut",
+            90,
+            85,
+            1
+          ],
+          [
+            "lut",
+            90,
+            87,
+            1
+          ],
+          [
+            "lut",
+            91,
+            84,
+            1
+          ],
+          [
+            "lut",
+            91,
+            86,
+            1
+          ],
+          [
+            "lut",
+            91,
+            87,
+            2
+          ],
+          [
+            "lut",
+            92,
+            84,
+            2
+          ],
+          [
+            "lut",
+            92,
+            85,
+            1
+          ],
+          [
+            "lut",
+            92,
+            86,
+            2
+          ],
+          [
+            "lut",
+            92,
+            87,
+            1
+          ],
+          [
+            "lut",
+            93,
+            84,
+            1
+          ],
+          [
+            "lut",
+            93,
+            85,
+            2
+          ],
+          [
+            "lut",
+            93,
+            86,
+            1
+          ],
+          [
+            "lut",
+            93,
+            87,
+            2
+          ],
+          [
+            "lut",
+            93,
+            91,
+            2
+          ],
+          [
+            "lut",
+            95,
+            88,
+            1
+          ],
+          [
+            "lut",
+            95,
+            92,
+            1
+          ],
+          [
+            "lut",
+            95,
+            93,
+            2
+          ],
+          [
+            "lut",
+            96,
+            90,
+            2
+          ],
+          [
+            "lut",
+            99,
+            95,
+            2
+          ],
+          [
+            "lut",
+            103,
+            113,
+            2
+          ],
+          [
+            "lut",
+            108,
+            125,
+            1
+          ],
+          [
+            "lut",
+            110,
+            128,
+            2
+          ]
+        ]
+      },
+      "measurements": "PASS samples=67 cycles=34 count=6",
+      "negative_observation": "FATAL: bench.v:19: cycle=5 clk=1 want=10001 got=10011"
+    },
+    {
+      "seed": 1,
+      "pins": {
+        "clk": "IO_SB_A8",
+        "count[0]": "IO_EB_B8",
+        "count[1]": "IO_EB_B6",
+        "count[2]": "IO_EB_B7",
+        "count[3]": "IO_EB_B5",
+        "last": "IO_EB_B3",
+        "pending": "IO_EB_B4",
+        "ready": "IO_EB_B2",
+        "rst": "IO_EB_B0",
+        "valid": "IO_EB_B1"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 24,
+        "output": 5
+      },
+      "switches": 458,
+      "unknown_switch_delays": 68,
+      "image_bytes": 10450,
+      "image_sha256": "e532e108414ae597061c7eb3ee33f37f878742fce7dd1fade13a344f5f550e15",
+      "layout_sha256": "9d6f018e5ae4a22edde85bcc7d16e2da245e35241815926c08d72330739a30fe",
+      "circuit_sha256": "a00d09556874d083b612b1a1a22bc13e4b61c343da81f9bce5bf97b468b98549",
+      "project": "3c6781783395565229e04b1d2550aedf6829f12a2212dd5c302d0527402e3a28",
+      "sources": {
+        "../audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "repin",
+      "timing": {
+        "coverage": {
+          "arcs": 68,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 0,
+          "missing_paths": 22,
+          "missing_routes": 51,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 63,
+          "unconstrained": 0
+        },
+        "incomplete_same_clock": [
+          {
+            "launch": "ledger.total[0]",
+            "capture": "ledger.total[0]",
+            "missing_hops": 4,
+            "first_missing": [
+              "$lut18",
+              "I0",
+              1712333,
+              1
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[1]",
+            "missing_hops": 5,
+            "first_missing": [
+              "$lut21",
+              "I0",
+              1129231,
+              6
+            ]
+          },
+          {
+            "launch": "ledger.total[2]",
+            "capture": "ledger.total[2]",
+            "missing_hops": 1,
+            "first_missing": [
+              "ledger.total[2]",
+              "D",
+              1717526,
+              1
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[3]",
+            "missing_hops": 3,
+            "first_missing": [
+              "$lut27",
+              "I0",
+              1129231,
+              6
+            ]
+          }
+        ],
+        "missing_paths_by_class": {
+          "output": 5,
+          "clock": 5,
+          "input": 8,
+          "same_clock": 4
+        },
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock": null,
+        "same_clock_path_ps": []
+      },
+      "graph": {
+        "occupied": 74,
+        "paths": {
+          "wires": 492,
+          "switches": 458,
+          "records": 7003384,
+          "sinks": 63,
+          "other_active_inputs": 0,
+          "switches_without_delay": 68
+        },
+        "explicit_bits": 1882,
+        "bits": 6166960
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 2,
+        "independent_routing": true
+      },
+      "first_difference": {
+        "rejected_first": "cycle=5 clk=1 want=10001 got=11000"
+      },
+      "recovered": {
+        "clock": "clk",
+        "counts": {
+          "input": 4,
+          "output": 5,
+          "clock": 1,
+          "ram_hold_2048x10": 0,
+          "lut": 34,
+          "logic_lut": 24,
+          "dff": 5
+        },
+        "recovered_wires": 995,
+        "observed_terminals": 74,
+        "routing": "independent",
+        "sites": [
+          [
+            "dff",
+            96,
+            92,
+            2
+          ],
+          [
+            "dff",
+            97,
+            91,
+            2
+          ],
+          [
+            "dff",
+            98,
+            92,
+            2
+          ],
+          [
+            "dff",
+            98,
+            97,
+            1
+          ],
+          [
+            "dff",
+            98,
+            101,
+            1
+          ],
+          [
+            "lut",
+            90,
+            82,
+            2
+          ],
+          [
+            "lut",
+            90,
+            83,
+            1
+          ],
+          [
+            "lut",
+            90,
+            85,
+            1
+          ],
+          [
+            "lut",
+            91,
+            83,
+            2
+          ],
+          [
+            "lut",
+            91,
+            84,
+            1
+          ],
+          [
+            "lut",
+            91,
+            85,
+            2
+          ],
+          [
+            "lut",
+            91,
+            86,
+            1
+          ],
+          [
+            "lut",
+            91,
+            87,
+            2
+          ],
+          [
+            "lut",
+            92,
+            83,
+            1
+          ],
+          [
+            "lut",
+            92,
+            85,
+            1
+          ],
+          [
+            "lut",
+            92,
+            86,
+            2
+          ],
+          [
+            "lut",
+            92,
+            87,
+            1
+          ],
+          [
+            "lut",
+            92,
+            88,
+            2
+          ],
+          [
+            "lut",
+            93,
+            86,
+            1
+          ],
+          [
+            "lut",
+            93,
+            87,
+            2
+          ],
+          [
+            "lut",
+            93,
+            89,
+            2
+          ],
+          [
+            "lut",
+            94,
+            90,
+            2
+          ],
+          [
+            "lut",
+            94,
+            91,
+            1
+          ],
+          [
+            "lut",
+            95,
+            92,
+            1
+          ],
+          [
+            "lut",
+            95,
+            93,
+            2
+          ],
+          [
+            "lut",
+            96,
+            94,
+            2
+          ],
+          [
+            "lut",
+            103,
+            113,
+            2
+          ],
+          [
+            "lut",
+            108,
+            125,
+            1
+          ],
+          [
+            "lut",
+            110,
+            128,
+            2
+          ]
+        ]
+      },
+      "measurements": "PASS samples=67 cycles=34 count=2",
+      "negative_observation": "FATAL: bench.v:19: cycle=5 clk=1 want=10001 got=11000"
+    },
+    {
+      "seed": 1,
+      "pins": {
+        "clk": "IO_SB_A8",
+        "count[0]": "IO_EB_B5",
+        "count[1]": "IO_EB_B6",
+        "count[2]": "IO_EB_B7",
+        "count[3]": "IO_EB_B8",
+        "last": "IO_EB_B3",
+        "pending": "IO_EB_B4",
+        "ready": "IO_EB_B2",
+        "rst": "IO_EB_B0",
+        "valid": "IO_EB_B1"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 24,
+        "output": 5
+      },
+      "switches": 440,
+      "unknown_switch_delays": 68,
+      "image_bytes": 10325,
+      "image_sha256": "aa7f6ae137ad1556c54df6e893cf60aade5dea96d4adf2c970dda790db6790d1",
+      "layout_sha256": "04a8d55cda40ef43943a366af754fa607fb03394095e9fe34f5af13eb7753ace",
+      "circuit_sha256": "a00d09556874d083b612b1a1a22bc13e4b61c343da81f9bce5bf97b468b98549",
+      "project": "3c6781783395565229e04b1d2550aedf6829f12a2212dd5c302d0527402e3a28",
+      "sources": {
+        "../audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "restored",
+      "timing": {
+        "coverage": {
+          "arcs": 68,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 0,
+          "missing_paths": 22,
+          "missing_routes": 54,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 63,
+          "unconstrained": 0
+        },
+        "incomplete_same_clock": [
+          {
+            "launch": "ledger.total[0]",
+            "capture": "ledger.total[0]",
+            "missing_hops": 5,
+            "first_missing": [
+              "$lut18",
+              "I0",
+              1707166,
+              1
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[1]",
+            "missing_hops": 4,
+            "first_missing": [
+              "$lut21",
+              "I0",
+              1129872,
+              6
+            ]
+          },
+          {
+            "launch": "ledger.total[2]",
+            "capture": "ledger.total[2]",
+            "missing_hops": 3,
+            "first_missing": [
+              "$lut26",
+              "I0",
+              1696750,
+              1
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[3]",
+            "missing_hops": 5,
+            "first_missing": [
+              "$lut27",
+              "I0",
+              1129872,
+              6
+            ]
+          }
+        ],
+        "missing_paths_by_class": {
+          "output": 5,
+          "clock": 5,
+          "input": 8,
+          "same_clock": 4
+        },
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock": null,
+        "same_clock_path_ps": []
+      },
+      "graph": {
+        "occupied": 74,
+        "paths": {
+          "wires": 474,
+          "switches": 440,
+          "records": 7003384,
+          "sinks": 63,
+          "other_active_inputs": 0,
+          "switches_without_delay": 68
+        },
+        "explicit_bits": 1837,
+        "bits": 6166960
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 2,
+        "independent_routing": true
+      },
+      "recovered": {
+        "clock": "clk",
+        "counts": {
+          "input": 4,
+          "output": 5,
+          "clock": 1,
+          "ram_hold_2048x10": 0,
+          "lut": 34,
+          "logic_lut": 24,
+          "dff": 5
+        },
+        "recovered_wires": 983,
+        "observed_terminals": 74,
+        "routing": "independent",
+        "sites": [
+          [
+            "dff",
+            95,
+            90,
+            1
+          ],
+          [
+            "dff",
+            96,
+            92,
+            2
+          ],
+          [
+            "dff",
+            98,
+            92,
+            2
+          ],
+          [
+            "dff",
+            98,
+            101,
+            1
+          ],
+          [
+            "dff",
+            102,
+            97,
+            1
+          ],
+          [
+            "lut",
+            90,
+            82,
+            2
+          ],
+          [
+            "lut",
+            90,
+            83,
+            1
+          ],
+          [
+            "lut",
+            90,
+            85,
+            1
+          ],
+          [
+            "lut",
+            90,
+            87,
+            1
+          ],
+          [
+            "lut",
+            91,
+            84,
+            1
+          ],
+          [
+            "lut",
+            91,
+            86,
+            1
+          ],
+          [
+            "lut",
+            91,
+            87,
+            2
+          ],
+          [
+            "lut",
+            92,
+            84,
+            2
+          ],
+          [
+            "lut",
+            92,
+            85,
+            1
+          ],
+          [
+            "lut",
+            92,
+            86,
+            2
+          ],
+          [
+            "lut",
+            92,
+            87,
+            1
+          ],
+          [
+            "lut",
+            93,
+            84,
+            1
+          ],
+          [
+            "lut",
+            93,
+            85,
+            2
+          ],
+          [
+            "lut",
+            93,
+            86,
+            1
+          ],
+          [
+            "lut",
+            93,
+            87,
+            2
+          ],
+          [
+            "lut",
+            93,
+            91,
+            2
+          ],
+          [
+            "lut",
+            95,
+            88,
+            1
+          ],
+          [
+            "lut",
+            95,
+            92,
+            1
+          ],
+          [
+            "lut",
+            95,
+            93,
+            2
+          ],
+          [
+            "lut",
+            96,
+            90,
+            2
+          ],
+          [
+            "lut",
+            99,
+            95,
+            2
+          ],
+          [
+            "lut",
+            103,
+            113,
+            2
+          ],
+          [
+            "lut",
+            108,
+            125,
+            1
+          ],
+          [
+            "lut",
+            110,
+            128,
+            2
+          ]
+        ]
+      },
+      "measurements": "PASS samples=67 cycles=34 count=2"
+    },
+    {
+      "seed": 7,
+      "pins": {
+        "clk": "IO_SB_A8",
+        "count[0]": "IO_EB_B5",
+        "count[1]": "IO_EB_B6",
+        "count[2]": "IO_EB_B7",
+        "count[3]": "IO_EB_B8",
+        "last": "IO_EB_B3",
+        "pending": "IO_EB_B4",
+        "ready": "IO_EB_B2",
+        "rst": "IO_EB_B0",
+        "valid": "IO_EB_B1"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 24,
+        "output": 5
+      },
+      "switches": 441,
+      "unknown_switch_delays": 68,
+      "image_bytes": 9735,
+      "image_sha256": "ee3666a52377db865d459beca347eec1672e60468da0b852e79142eccb389541",
+      "layout_sha256": "2b7ac1ea261eac67893365753197267d55f95cc4f20ebe6c6e580711204c8cbc",
+      "circuit_sha256": "a00d09556874d083b612b1a1a22bc13e4b61c343da81f9bce5bf97b468b98549",
+      "project": "3c6781783395565229e04b1d2550aedf6829f12a2212dd5c302d0527402e3a28",
+      "sources": {
+        "../audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "original",
+      "timing": {
+        "coverage": {
+          "arcs": 68,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 0,
+          "missing_paths": 22,
+          "missing_routes": 49,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 63,
+          "unconstrained": 0
+        },
+        "incomplete_same_clock": [
+          {
+            "launch": "ledger.total[0]",
+            "capture": "ledger.total[0]",
+            "missing_hops": 1,
+            "first_missing": [
+              "$lut32",
+              "I1",
+              1704552,
+              1
+            ]
+          },
+          {
+            "launch": "ledger.total[1]",
+            "capture": "ledger.total[1]",
+            "missing_hops": 1,
+            "first_missing": [
+              "$lut33",
+              "I1",
+              1714903,
+              4
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[2]",
+            "missing_hops": 6,
+            "first_missing": [
+              "$lut24",
+              "I0",
+              1738324,
+              1
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[3]",
+            "missing_hops": 4,
+            "first_missing": [
+              "$lut27",
+              "I0",
+              1738324,
+              1
+            ]
+          }
+        ],
+        "missing_paths_by_class": {
+          "output": 5,
+          "clock": 5,
+          "input": 8,
+          "same_clock": 4
+        },
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock": null,
+        "same_clock_path_ps": []
+      },
+      "graph": {
+        "occupied": 74,
+        "paths": {
+          "wires": 475,
+          "switches": 441,
+          "records": 7003384,
+          "sinks": 63,
+          "other_active_inputs": 0,
+          "switches_without_delay": 68
+        },
+        "explicit_bits": 1833,
+        "bits": 6166960
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 2,
+        "independent_routing": true
+      },
+      "first_difference": {
+        "rejected_first": "cycle=5 clk=1 want=10011 got=10001"
+      },
+      "recovered": {
+        "clock": "clk",
+        "counts": {
+          "input": 4,
+          "output": 5,
+          "clock": 1,
+          "ram_hold_2048x10": 0,
+          "lut": 34,
+          "logic_lut": 24,
+          "dff": 5
+        },
+        "recovered_wires": 976,
+        "observed_terminals": 74,
+        "routing": "independent",
+        "sites": [
+          [
+            "dff",
+            95,
+            92,
+            1
+          ],
+          [
+            "dff",
+            96,
+            93,
+            1
+          ],
+          [
+            "dff",
+            97,
+            92,
+            1
+          ],
+          [
+            "dff",
+            99,
+            101,
+            2
+          ],
+          [
+            "dff",
+            102,
+            96,
+            2
+          ],
+          [
+            "lut",
+            90,
+            84,
+            2
+          ],
+          [
+            "lut",
+            91,
+            85,
+            2
+          ],
+          [
+            "lut",
+            91,
+            86,
+            1
+          ],
+          [
+            "lut",
+            91,
+            87,
+            2
+          ],
+          [
+            "lut",
+            92,
+            83,
+            1
+          ],
+          [
+            "lut",
+            92,
+            84,
+            2
+          ],
+          [
+            "lut",
+            92,
+            85,
+            1
+          ],
+          [
+            "lut",
+            92,
+            86,
+            2
+          ],
+          [
+            "lut",
+            92,
+            87,
+            1
+          ],
+          [
+            "lut",
+            92,
+            88,
+            2
+          ],
+          [
+            "lut",
+            93,
+            84,
+            1
+          ],
+          [
+            "lut",
+            93,
+            86,
+            1
+          ],
+          [
+            "lut",
+            93,
+            87,
+            2
+          ],
+          [
+            "lut",
+            93,
+            92,
+            1
+          ],
+          [
+            "lut",
+            94,
+            86,
+            2
+          ],
+          [
+            "lut",
+            94,
+            88,
+            2
+          ],
+          [
+            "lut",
+            94,
+            91,
+            1
+          ],
+          [
+            "lut",
+            94,
+            93,
+            1
+          ],
+          [
+            "lut",
+            95,
+            89,
+            2
+          ],
+          [
+            "lut",
+            95,
+            90,
+            1
+          ],
+          [
+            "lut",
+            98,
+            94,
+            2
+          ],
+          [
+            "lut",
+            103,
+            113,
+            2
+          ],
+          [
+            "lut",
+            109,
+            124,
+            1
+          ],
+          [
+            "lut",
+            109,
+            128,
+            1
+          ]
+        ]
+      },
+      "measurements": "PASS samples=67 cycles=34 count=2",
+      "negative_observation": "FATAL: bench.v:19: cycle=5 clk=1 want=10011 got=10001"
+    },
+    {
+      "seed": 7,
+      "pins": {
+        "clk": "IO_SB_A8",
+        "count[0]": "IO_EB_B5",
+        "count[1]": "IO_EB_B6",
+        "count[2]": "IO_EB_B7",
+        "count[3]": "IO_EB_B8",
+        "last": "IO_EB_B3",
+        "pending": "IO_EB_B4",
+        "ready": "IO_EB_B2",
+        "rst": "IO_EB_B0",
+        "valid": "IO_EB_B1"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 24,
+        "output": 5
+      },
+      "switches": 441,
+      "unknown_switch_delays": 68,
+      "image_bytes": 9735,
+      "image_sha256": "9c5caa46994fcdead072f1567cb1c3e47d6de6e1b3ad1b26feece1654861c122",
+      "layout_sha256": "2b7ac1ea261eac67893365753197267d55f95cc4f20ebe6c6e580711204c8cbc",
+      "circuit_sha256": "7409621ea9384cdad760c4d836725dd44124cb239028628f932030cadd3d6a5a",
+      "project": "d90cf055cf99f4f047c88f94fb6d6779d6a6c79182a7fa0db62f0a86fbc4bc33",
+      "sources": {
+        "../audit.xum": "2bc4dc87bffe5e8682a260649a60063adcbfcc32d6baac66c17b267375375698",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "triple",
+      "timing": {
+        "coverage": {
+          "arcs": 68,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 0,
+          "missing_paths": 22,
+          "missing_routes": 49,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 63,
+          "unconstrained": 0
+        },
+        "incomplete_same_clock": [
+          {
+            "launch": "ledger.total[0]",
+            "capture": "ledger.total[0]",
+            "missing_hops": 1,
+            "first_missing": [
+              "$lut34",
+              "I1",
+              1704552,
+              1
+            ]
+          },
+          {
+            "launch": "ledger.total[1]",
+            "capture": "ledger.total[1]",
+            "missing_hops": 1,
+            "first_missing": [
+              "$lut35",
+              "I1",
+              1714903,
+              4
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[2]",
+            "missing_hops": 6,
+            "first_missing": [
+              "$lut26",
+              "I0",
+              1738324,
+              1
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[3]",
+            "missing_hops": 4,
+            "first_missing": [
+              "$lut29",
+              "I0",
+              1738324,
+              1
+            ]
+          }
+        ],
+        "missing_paths_by_class": {
+          "output": 5,
+          "clock": 5,
+          "input": 8,
+          "same_clock": 4
+        },
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock": null,
+        "same_clock_path_ps": []
+      },
+      "graph": {
+        "occupied": 74,
+        "paths": {
+          "wires": 475,
+          "switches": 441,
+          "records": 7003384,
+          "sinks": 63,
+          "other_active_inputs": 0,
+          "switches_without_delay": 68
+        },
+        "explicit_bits": 1833,
+        "bits": 6166960
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 6,
+        "independent_routing": true
+      },
+      "first_difference": {
+        "rejected_first": "cycle=5 clk=1 want=10001 got=10011"
+      },
+      "recovered": {
+        "clock": "clk",
+        "counts": {
+          "input": 4,
+          "output": 5,
+          "clock": 1,
+          "ram_hold_2048x10": 0,
+          "lut": 34,
+          "logic_lut": 24,
+          "dff": 5
+        },
+        "recovered_wires": 976,
+        "observed_terminals": 74,
+        "routing": "independent",
+        "sites": [
+          [
+            "dff",
+            95,
+            92,
+            1
+          ],
+          [
+            "dff",
+            96,
+            93,
+            1
+          ],
+          [
+            "dff",
+            97,
+            92,
+            1
+          ],
+          [
+            "dff",
+            99,
+            101,
+            2
+          ],
+          [
+            "dff",
+            102,
+            96,
+            2
+          ],
+          [
+            "lut",
+            90,
+            84,
+            2
+          ],
+          [
+            "lut",
+            91,
+            85,
+            2
+          ],
+          [
+            "lut",
+            91,
+            86,
+            1
+          ],
+          [
+            "lut",
+            91,
+            87,
+            2
+          ],
+          [
+            "lut",
+            92,
+            83,
+            1
+          ],
+          [
+            "lut",
+            92,
+            84,
+            2
+          ],
+          [
+            "lut",
+            92,
+            85,
+            1
+          ],
+          [
+            "lut",
+            92,
+            86,
+            2
+          ],
+          [
+            "lut",
+            92,
+            87,
+            1
+          ],
+          [
+            "lut",
+            92,
+            88,
+            2
+          ],
+          [
+            "lut",
+            93,
+            84,
+            1
+          ],
+          [
+            "lut",
+            93,
+            86,
+            1
+          ],
+          [
+            "lut",
+            93,
+            87,
+            2
+          ],
+          [
+            "lut",
+            93,
+            92,
+            1
+          ],
+          [
+            "lut",
+            94,
+            86,
+            2
+          ],
+          [
+            "lut",
+            94,
+            88,
+            2
+          ],
+          [
+            "lut",
+            94,
+            91,
+            1
+          ],
+          [
+            "lut",
+            94,
+            93,
+            1
+          ],
+          [
+            "lut",
+            95,
+            89,
+            2
+          ],
+          [
+            "lut",
+            95,
+            90,
+            1
+          ],
+          [
+            "lut",
+            98,
+            94,
+            2
+          ],
+          [
+            "lut",
+            103,
+            113,
+            2
+          ],
+          [
+            "lut",
+            109,
+            124,
+            1
+          ],
+          [
+            "lut",
+            109,
+            128,
+            1
+          ]
+        ]
+      },
+      "measurements": "PASS samples=67 cycles=34 count=6",
+      "negative_observation": "FATAL: bench.v:19: cycle=5 clk=1 want=10001 got=10011"
+    },
+    {
+      "seed": 7,
+      "pins": {
+        "clk": "IO_SB_A8",
+        "count[0]": "IO_EB_B8",
+        "count[1]": "IO_EB_B6",
+        "count[2]": "IO_EB_B7",
+        "count[3]": "IO_EB_B5",
+        "last": "IO_EB_B3",
+        "pending": "IO_EB_B4",
+        "ready": "IO_EB_B2",
+        "rst": "IO_EB_B0",
+        "valid": "IO_EB_B1"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 24,
+        "output": 5
+      },
+      "switches": 441,
+      "unknown_switch_delays": 64,
+      "image_bytes": 10252,
+      "image_sha256": "2e04f4e6b3cf6585d4908c35917666bb5428e71e051e966aef2d3e02ed576424",
+      "layout_sha256": "c0ea2b6ffebb8ddc47ac12aef6496b5fdac6f666dad33b9ec8ad862e03f7cade",
+      "circuit_sha256": "a00d09556874d083b612b1a1a22bc13e4b61c343da81f9bce5bf97b468b98549",
+      "project": "3c6781783395565229e04b1d2550aedf6829f12a2212dd5c302d0527402e3a28",
+      "sources": {
+        "../audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "repin",
+      "timing": {
+        "coverage": {
+          "arcs": 68,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 0,
+          "missing_paths": 22,
+          "missing_routes": 51,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 63,
+          "unconstrained": 0
+        },
+        "incomplete_same_clock": [
+          {
+            "launch": "ledger.total[0]",
+            "capture": "ledger.total[0]",
+            "missing_hops": 3,
+            "first_missing": [
+              "$lut18",
+              "I0",
+              1712309,
+              4
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[1]",
+            "missing_hops": 2,
+            "first_missing": [
+              "$lut21",
+              "I0",
+              1738225,
+              1
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[2]",
+            "missing_hops": 5,
+            "first_missing": [
+              "$lut24",
+              "I0",
+              1738225,
+              1
+            ]
+          },
+          {
+            "launch": "ledger.total[2]",
+            "capture": "ledger.total[3]",
+            "missing_hops": 4,
+            "first_missing": [
+              "$lut29",
+              "I0",
+              1704522,
+              1
+            ]
+          }
+        ],
+        "missing_paths_by_class": {
+          "output": 5,
+          "clock": 5,
+          "input": 8,
+          "same_clock": 4
+        },
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock": null,
+        "same_clock_path_ps": []
+      },
+      "graph": {
+        "occupied": 74,
+        "paths": {
+          "wires": 475,
+          "switches": 441,
+          "records": 7003384,
+          "sinks": 63,
+          "other_active_inputs": 0,
+          "switches_without_delay": 64
+        },
+        "explicit_bits": 1851,
+        "bits": 6166960
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 2,
+        "independent_routing": true
+      },
+      "first_difference": {
+        "rejected_first": "cycle=5 clk=1 want=10001 got=11000"
+      },
+      "recovered": {
+        "clock": "clk",
+        "counts": {
+          "input": 4,
+          "output": 5,
+          "clock": 1,
+          "ram_hold_2048x10": 0,
+          "lut": 34,
+          "logic_lut": 24,
+          "dff": 5
+        },
+        "recovered_wires": 975,
+        "observed_terminals": 74,
+        "routing": "independent",
+        "sites": [
+          [
+            "dff",
+            96,
+            92,
+            2
+          ],
+          [
+            "dff",
+            96,
+            93,
+            1
+          ],
+          [
+            "dff",
+            97,
+            92,
+            1
+          ],
+          [
+            "dff",
+            98,
+            96,
+            2
+          ],
+          [
+            "dff",
+            99,
+            101,
+            2
+          ],
+          [
+            "lut",
+            90,
+            84,
+            2
+          ],
+          [
+            "lut",
+            91,
+            85,
+            2
+          ],
+          [
+            "lut",
+            91,
+            87,
+            2
+          ],
+          [
+            "lut",
+            92,
+            83,
+            1
+          ],
+          [
+            "lut",
+            92,
+            84,
+            2
+          ],
+          [
+            "lut",
+            92,
+            85,
+            1
+          ],
+          [
+            "lut",
+            92,
+            86,
+            2
+          ],
+          [
+            "lut",
+            92,
+            87,
+            1
+          ],
+          [
+            "lut",
+            92,
+            88,
+            2
+          ],
+          [
+            "lut",
+            93,
+            84,
+            1
+          ],
+          [
+            "lut",
+            93,
+            85,
+            2
+          ],
+          [
+            "lut",
+            93,
+            86,
+            1
+          ],
+          [
+            "lut",
+            93,
+            87,
+            2
+          ],
+          [
+            "lut",
+            93,
+            88,
+            1
+          ],
+          [
+            "lut",
+            93,
+            90,
+            1
+          ],
+          [
+            "lut",
+            94,
+            86,
+            2
+          ],
+          [
+            "lut",
+            94,
+            88,
+            2
+          ],
+          [
+            "lut",
+            94,
+            91,
+            1
+          ],
+          [
+            "lut",
+            94,
+            93,
+            1
+          ],
+          [
+            "lut",
+            94,
+            95,
+            1
+          ],
+          [
+            "lut",
+            95,
+            93,
+            2
+          ],
+          [
+            "lut",
+            103,
+            113,
+            2
+          ],
+          [
+            "lut",
+            109,
+            124,
+            1
+          ],
+          [
+            "lut",
+            109,
+            128,
+            1
+          ]
+        ]
+      },
+      "measurements": "PASS samples=67 cycles=34 count=2",
+      "negative_observation": "FATAL: bench.v:19: cycle=5 clk=1 want=10001 got=11000"
+    },
+    {
+      "seed": 7,
+      "pins": {
+        "clk": "IO_SB_A8",
+        "count[0]": "IO_EB_B5",
+        "count[1]": "IO_EB_B6",
+        "count[2]": "IO_EB_B7",
+        "count[3]": "IO_EB_B8",
+        "last": "IO_EB_B3",
+        "pending": "IO_EB_B4",
+        "ready": "IO_EB_B2",
+        "rst": "IO_EB_B0",
+        "valid": "IO_EB_B1"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 24,
+        "output": 5
+      },
+      "switches": 441,
+      "unknown_switch_delays": 68,
+      "image_bytes": 9735,
+      "image_sha256": "ee3666a52377db865d459beca347eec1672e60468da0b852e79142eccb389541",
+      "layout_sha256": "2b7ac1ea261eac67893365753197267d55f95cc4f20ebe6c6e580711204c8cbc",
+      "circuit_sha256": "a00d09556874d083b612b1a1a22bc13e4b61c343da81f9bce5bf97b468b98549",
+      "project": "3c6781783395565229e04b1d2550aedf6829f12a2212dd5c302d0527402e3a28",
+      "sources": {
+        "../audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "restored",
+      "timing": {
+        "coverage": {
+          "arcs": 68,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 0,
+          "missing_paths": 22,
+          "missing_routes": 49,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 63,
+          "unconstrained": 0
+        },
+        "incomplete_same_clock": [
+          {
+            "launch": "ledger.total[0]",
+            "capture": "ledger.total[0]",
+            "missing_hops": 1,
+            "first_missing": [
+              "$lut32",
+              "I1",
+              1704552,
+              1
+            ]
+          },
+          {
+            "launch": "ledger.total[1]",
+            "capture": "ledger.total[1]",
+            "missing_hops": 1,
+            "first_missing": [
+              "$lut33",
+              "I1",
+              1714903,
+              4
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[2]",
+            "missing_hops": 6,
+            "first_missing": [
+              "$lut24",
+              "I0",
+              1738324,
+              1
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[3]",
+            "missing_hops": 4,
+            "first_missing": [
+              "$lut27",
+              "I0",
+              1738324,
+              1
+            ]
+          }
+        ],
+        "missing_paths_by_class": {
+          "output": 5,
+          "clock": 5,
+          "input": 8,
+          "same_clock": 4
+        },
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock": null,
+        "same_clock_path_ps": []
+      },
+      "graph": {
+        "occupied": 74,
+        "paths": {
+          "wires": 475,
+          "switches": 441,
+          "records": 7003384,
+          "sinks": 63,
+          "other_active_inputs": 0,
+          "switches_without_delay": 68
+        },
+        "explicit_bits": 1833,
+        "bits": 6166960
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 2,
+        "independent_routing": true
+      },
+      "recovered": {
+        "clock": "clk",
+        "counts": {
+          "input": 4,
+          "output": 5,
+          "clock": 1,
+          "ram_hold_2048x10": 0,
+          "lut": 34,
+          "logic_lut": 24,
+          "dff": 5
+        },
+        "recovered_wires": 976,
+        "observed_terminals": 74,
+        "routing": "independent",
+        "sites": [
+          [
+            "dff",
+            95,
+            92,
+            1
+          ],
+          [
+            "dff",
+            96,
+            93,
+            1
+          ],
+          [
+            "dff",
+            97,
+            92,
+            1
+          ],
+          [
+            "dff",
+            99,
+            101,
+            2
+          ],
+          [
+            "dff",
+            102,
+            96,
+            2
+          ],
+          [
+            "lut",
+            90,
+            84,
+            2
+          ],
+          [
+            "lut",
+            91,
+            85,
+            2
+          ],
+          [
+            "lut",
+            91,
+            86,
+            1
+          ],
+          [
+            "lut",
+            91,
+            87,
+            2
+          ],
+          [
+            "lut",
+            92,
+            83,
+            1
+          ],
+          [
+            "lut",
+            92,
+            84,
+            2
+          ],
+          [
+            "lut",
+            92,
+            85,
+            1
+          ],
+          [
+            "lut",
+            92,
+            86,
+            2
+          ],
+          [
+            "lut",
+            92,
+            87,
+            1
+          ],
+          [
+            "lut",
+            92,
+            88,
+            2
+          ],
+          [
+            "lut",
+            93,
+            84,
+            1
+          ],
+          [
+            "lut",
+            93,
+            86,
+            1
+          ],
+          [
+            "lut",
+            93,
+            87,
+            2
+          ],
+          [
+            "lut",
+            93,
+            92,
+            1
+          ],
+          [
+            "lut",
+            94,
+            86,
+            2
+          ],
+          [
+            "lut",
+            94,
+            88,
+            2
+          ],
+          [
+            "lut",
+            94,
+            91,
+            1
+          ],
+          [
+            "lut",
+            94,
+            93,
+            1
+          ],
+          [
+            "lut",
+            95,
+            89,
+            2
+          ],
+          [
+            "lut",
+            95,
+            90,
+            1
+          ],
+          [
+            "lut",
+            98,
+            94,
+            2
+          ],
+          [
+            "lut",
+            103,
+            113,
+            2
+          ],
+          [
+            "lut",
+            109,
+            124,
+            1
+          ],
+          [
+            "lut",
+            109,
+            128,
+            1
+          ]
+        ]
+      },
+      "measurements": "PASS samples=67 cycles=34 count=2"
+    },
+    {
+      "seed": 41,
+      "pins": {
+        "clk": "IO_SB_A8",
+        "count[0]": "IO_EB_B5",
+        "count[1]": "IO_EB_B6",
+        "count[2]": "IO_EB_B7",
+        "count[3]": "IO_EB_B8",
+        "last": "IO_EB_B3",
+        "pending": "IO_EB_B4",
+        "ready": "IO_EB_B2",
+        "rst": "IO_EB_B0",
+        "valid": "IO_EB_B1"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 24,
+        "output": 5
+      },
+      "switches": 449,
+      "unknown_switch_delays": 58,
+      "image_bytes": 10176,
+      "image_sha256": "7ffb3a6bfc950753648bd7743958d9a8caa06899b3fdc2e4d39c825cf78f1c23",
+      "layout_sha256": "f0008812028ce64338662da6650a08461f0eeaf2c806e14bda41e482697286c5",
+      "circuit_sha256": "a00d09556874d083b612b1a1a22bc13e4b61c343da81f9bce5bf97b468b98549",
+      "project": "3c6781783395565229e04b1d2550aedf6829f12a2212dd5c302d0527402e3a28",
+      "sources": {
+        "../audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "original",
+      "timing": {
+        "coverage": {
+          "arcs": 68,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 0,
+          "missing_paths": 22,
+          "missing_routes": 46,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 63,
+          "unconstrained": 0
+        },
+        "incomplete_same_clock": [
+          {
+            "launch": "ledger.total[0]",
+            "capture": "ledger.total[0]",
+            "missing_hops": 1,
+            "first_missing": [
+              "$lut32",
+              "I1",
+              1704552,
+              1
+            ]
+          },
+          {
+            "launch": "ledger.total[1]",
+            "capture": "ledger.total[1]",
+            "missing_hops": 1,
+            "first_missing": [
+              "$lut33",
+              "I1",
+              1712295,
+              1
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[2]",
+            "missing_hops": 4,
+            "first_missing": [
+              "$lut24",
+              "I0",
+              1738325,
+              1
+            ]
+          },
+          {
+            "launch": "ledger.total[3]",
+            "capture": "ledger.total[3]",
+            "missing_hops": 2,
+            "first_missing": [
+              "$lut35",
+              "I1",
+              1709689,
+              1
+            ]
+          }
+        ],
+        "missing_paths_by_class": {
+          "output": 5,
+          "clock": 5,
+          "input": 8,
+          "same_clock": 4
+        },
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock": null,
+        "same_clock_path_ps": []
+      },
+      "graph": {
+        "occupied": 74,
+        "paths": {
+          "wires": 483,
+          "switches": 449,
+          "records": 7003384,
+          "sinks": 63,
+          "other_active_inputs": 0,
+          "switches_without_delay": 58
+        },
+        "explicit_bits": 1891,
+        "bits": 6166960
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 2,
+        "independent_routing": true
+      },
+      "first_difference": {
+        "rejected_first": "cycle=5 clk=1 want=10011 got=10001"
+      },
+      "recovered": {
+        "clock": "clk",
+        "counts": {
+          "input": 4,
+          "output": 5,
+          "clock": 1,
+          "ram_hold_2048x10": 0,
+          "lut": 34,
+          "logic_lut": 24,
+          "dff": 5
+        },
+        "recovered_wires": 990,
+        "observed_terminals": 74,
+        "routing": "independent",
+        "sites": [
+          [
+            "dff",
+            95,
+            91,
+            2
+          ],
+          [
+            "dff",
+            96,
+            93,
+            1
+          ],
+          [
+            "dff",
+            98,
+            93,
+            1
+          ],
+          [
+            "dff",
+            99,
+            101,
+            2
+          ],
+          [
+            "dff",
+            101,
+            97,
+            2
+          ],
+          [
+            "lut",
+            90,
+            83,
+            1
+          ],
+          [
+            "lut",
+            90,
+            86,
+            2
+          ],
+          [
+            "lut",
+            91,
+            83,
+            2
+          ],
+          [
+            "lut",
+            91,
+            84,
+            1
+          ],
+          [
+            "lut",
+            91,
+            85,
+            2
+          ],
+          [
+            "lut",
+            91,
+            86,
+            1
+          ],
+          [
+            "lut",
+            91,
+            87,
+            2
+          ],
+          [
+            "lut",
+            92,
+            84,
+            2
+          ],
+          [
+            "lut",
+            92,
+            85,
+            1
+          ],
+          [
+            "lut",
+            92,
+            86,
+            2
+          ],
+          [
+            "lut",
+            92,
+            87,
+            1
+          ],
+          [
+            "lut",
+            93,
+            84,
+            1
+          ],
+          [
+            "lut",
+            93,
+            86,
+            1
+          ],
+          [
+            "lut",
+            93,
+            87,
+            2
+          ],
+          [
+            "lut",
+            93,
+            92,
+            1
+          ],
+          [
+            "lut",
+            94,
+            84,
+            2
+          ],
+          [
+            "lut",
+            94,
+            89,
+            1
+          ],
+          [
+            "lut",
+            94,
+            91,
+            1
+          ],
+          [
+            "lut",
+            95,
+            89,
+            2
+          ],
+          [
+            "lut",
+            96,
+            91,
+            1
+          ],
+          [
+            "lut",
+            98,
+            94,
+            2
+          ],
+          [
+            "lut",
+            103,
+            113,
+            2
+          ],
+          [
+            "lut",
+            108,
+            128,
+            2
+          ],
+          [
+            "lut",
+            109,
+            124,
+            1
+          ]
+        ]
+      },
+      "measurements": "PASS samples=67 cycles=34 count=2",
+      "negative_observation": "FATAL: bench.v:19: cycle=5 clk=1 want=10011 got=10001"
+    },
+    {
+      "seed": 41,
+      "pins": {
+        "clk": "IO_SB_A8",
+        "count[0]": "IO_EB_B5",
+        "count[1]": "IO_EB_B6",
+        "count[2]": "IO_EB_B7",
+        "count[3]": "IO_EB_B8",
+        "last": "IO_EB_B3",
+        "pending": "IO_EB_B4",
+        "ready": "IO_EB_B2",
+        "rst": "IO_EB_B0",
+        "valid": "IO_EB_B1"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 24,
+        "output": 5
+      },
+      "switches": 449,
+      "unknown_switch_delays": 58,
+      "image_bytes": 10176,
+      "image_sha256": "8713f41d8b11b546dc8dcdc2e3c407f8f458e7c7a6ad426506a7dee2a8d45430",
+      "layout_sha256": "f0008812028ce64338662da6650a08461f0eeaf2c806e14bda41e482697286c5",
+      "circuit_sha256": "7409621ea9384cdad760c4d836725dd44124cb239028628f932030cadd3d6a5a",
+      "project": "d90cf055cf99f4f047c88f94fb6d6779d6a6c79182a7fa0db62f0a86fbc4bc33",
+      "sources": {
+        "../audit.xum": "2bc4dc87bffe5e8682a260649a60063adcbfcc32d6baac66c17b267375375698",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "triple",
+      "timing": {
+        "coverage": {
+          "arcs": 68,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 0,
+          "missing_paths": 22,
+          "missing_routes": 46,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 63,
+          "unconstrained": 0
+        },
+        "incomplete_same_clock": [
+          {
+            "launch": "ledger.total[0]",
+            "capture": "ledger.total[0]",
+            "missing_hops": 1,
+            "first_missing": [
+              "$lut34",
+              "I1",
+              1704552,
+              1
+            ]
+          },
+          {
+            "launch": "ledger.total[1]",
+            "capture": "ledger.total[1]",
+            "missing_hops": 1,
+            "first_missing": [
+              "$lut35",
+              "I1",
+              1712295,
+              1
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[2]",
+            "missing_hops": 4,
+            "first_missing": [
+              "$lut26",
+              "I0",
+              1738325,
+              1
+            ]
+          },
+          {
+            "launch": "ledger.total[3]",
+            "capture": "ledger.total[3]",
+            "missing_hops": 2,
+            "first_missing": [
+              "$lut37",
+              "I1",
+              1709689,
+              1
+            ]
+          }
+        ],
+        "missing_paths_by_class": {
+          "output": 5,
+          "clock": 5,
+          "input": 8,
+          "same_clock": 4
+        },
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock": null,
+        "same_clock_path_ps": []
+      },
+      "graph": {
+        "occupied": 74,
+        "paths": {
+          "wires": 483,
+          "switches": 449,
+          "records": 7003384,
+          "sinks": 63,
+          "other_active_inputs": 0,
+          "switches_without_delay": 58
+        },
+        "explicit_bits": 1891,
+        "bits": 6166960
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 6,
+        "independent_routing": true
+      },
+      "first_difference": {
+        "rejected_first": "cycle=5 clk=1 want=10001 got=10011"
+      },
+      "recovered": {
+        "clock": "clk",
+        "counts": {
+          "input": 4,
+          "output": 5,
+          "clock": 1,
+          "ram_hold_2048x10": 0,
+          "lut": 34,
+          "logic_lut": 24,
+          "dff": 5
+        },
+        "recovered_wires": 990,
+        "observed_terminals": 74,
+        "routing": "independent",
+        "sites": [
+          [
+            "dff",
+            95,
+            91,
+            2
+          ],
+          [
+            "dff",
+            96,
+            93,
+            1
+          ],
+          [
+            "dff",
+            98,
+            93,
+            1
+          ],
+          [
+            "dff",
+            99,
+            101,
+            2
+          ],
+          [
+            "dff",
+            101,
+            97,
+            2
+          ],
+          [
+            "lut",
+            90,
+            83,
+            1
+          ],
+          [
+            "lut",
+            90,
+            86,
+            2
+          ],
+          [
+            "lut",
+            91,
+            83,
+            2
+          ],
+          [
+            "lut",
+            91,
+            84,
+            1
+          ],
+          [
+            "lut",
+            91,
+            85,
+            2
+          ],
+          [
+            "lut",
+            91,
+            86,
+            1
+          ],
+          [
+            "lut",
+            91,
+            87,
+            2
+          ],
+          [
+            "lut",
+            92,
+            84,
+            2
+          ],
+          [
+            "lut",
+            92,
+            85,
+            1
+          ],
+          [
+            "lut",
+            92,
+            86,
+            2
+          ],
+          [
+            "lut",
+            92,
+            87,
+            1
+          ],
+          [
+            "lut",
+            93,
+            84,
+            1
+          ],
+          [
+            "lut",
+            93,
+            86,
+            1
+          ],
+          [
+            "lut",
+            93,
+            87,
+            2
+          ],
+          [
+            "lut",
+            93,
+            92,
+            1
+          ],
+          [
+            "lut",
+            94,
+            84,
+            2
+          ],
+          [
+            "lut",
+            94,
+            89,
+            1
+          ],
+          [
+            "lut",
+            94,
+            91,
+            1
+          ],
+          [
+            "lut",
+            95,
+            89,
+            2
+          ],
+          [
+            "lut",
+            96,
+            91,
+            1
+          ],
+          [
+            "lut",
+            98,
+            94,
+            2
+          ],
+          [
+            "lut",
+            103,
+            113,
+            2
+          ],
+          [
+            "lut",
+            108,
+            128,
+            2
+          ],
+          [
+            "lut",
+            109,
+            124,
+            1
+          ]
+        ]
+      },
+      "measurements": "PASS samples=67 cycles=34 count=6",
+      "negative_observation": "FATAL: bench.v:19: cycle=5 clk=1 want=10001 got=10011"
+    },
+    {
+      "seed": 41,
+      "pins": {
+        "clk": "IO_SB_A8",
+        "count[0]": "IO_EB_B8",
+        "count[1]": "IO_EB_B6",
+        "count[2]": "IO_EB_B7",
+        "count[3]": "IO_EB_B5",
+        "last": "IO_EB_B3",
+        "pending": "IO_EB_B4",
+        "ready": "IO_EB_B2",
+        "rst": "IO_EB_B0",
+        "valid": "IO_EB_B1"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 24,
+        "output": 5
+      },
+      "switches": 433,
+      "unknown_switch_delays": 53,
+      "image_bytes": 9881,
+      "image_sha256": "cf85f1035a236a0987916e40c5a436ad72007b7dd7b0db5e33dfc50a1d24178d",
+      "layout_sha256": "61d47fc3fc30394cbe73897b8e7df0d5af22f3a580b5c5d680420477b561a733",
+      "circuit_sha256": "a00d09556874d083b612b1a1a22bc13e4b61c343da81f9bce5bf97b468b98549",
+      "project": "3c6781783395565229e04b1d2550aedf6829f12a2212dd5c302d0527402e3a28",
+      "sources": {
+        "../audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "repin",
+      "timing": {
+        "coverage": {
+          "arcs": 68,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 0,
+          "missing_paths": 22,
+          "missing_routes": 48,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 63,
+          "unconstrained": 0
+        },
+        "incomplete_same_clock": [
+          {
+            "launch": "ledger.total[0]",
+            "capture": "ledger.total[0]",
+            "missing_hops": 1,
+            "first_missing": [
+              "$lut18",
+              "I0",
+              1696834,
+              4
+            ]
+          },
+          {
+            "launch": "ledger.total[0]",
+            "capture": "ledger.total[1]",
+            "missing_hops": 2,
+            "first_missing": [
+              "$lut23",
+              "I0",
+              1694179,
+              1
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[2]",
+            "missing_hops": 5,
+            "first_missing": [
+              "$lut24",
+              "I0",
+              1141757,
+              6
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[3]",
+            "missing_hops": 4,
+            "first_missing": [
+              "$lut27",
+              "I0",
+              1141757,
+              6
+            ]
+          }
+        ],
+        "missing_paths_by_class": {
+          "output": 5,
+          "clock": 5,
+          "input": 8,
+          "same_clock": 4
+        },
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock": null,
+        "same_clock_path_ps": []
+      },
+      "graph": {
+        "occupied": 74,
+        "paths": {
+          "wires": 467,
+          "switches": 433,
+          "records": 7003384,
+          "sinks": 63,
+          "other_active_inputs": 0,
+          "switches_without_delay": 53
+        },
+        "explicit_bits": 1864,
+        "bits": 6166960
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 2,
+        "independent_routing": true
+      },
+      "first_difference": {
+        "rejected_first": "cycle=5 clk=1 want=10001 got=11000"
+      },
+      "recovered": {
+        "clock": "clk",
+        "counts": {
+          "input": 4,
+          "output": 5,
+          "clock": 1,
+          "ram_hold_2048x10": 0,
+          "lut": 34,
+          "logic_lut": 24,
+          "dff": 5
+        },
+        "recovered_wires": 963,
+        "observed_terminals": 74,
+        "routing": "independent",
+        "sites": [
+          [
+            "dff",
+            96,
+            91,
+            1
+          ],
+          [
+            "dff",
+            96,
+            93,
+            1
+          ],
+          [
+            "dff",
+            98,
+            93,
+            1
+          ],
+          [
+            "dff",
+            99,
+            97,
+            2
+          ],
+          [
+            "dff",
+            99,
+            101,
+            2
+          ],
+          [
+            "lut",
+            90,
+            83,
+            1
+          ],
+          [
+            "lut",
+            90,
+            84,
+            2
+          ],
+          [
+            "lut",
+            90,
+            85,
+            1
+          ],
+          [
+            "lut",
+            90,
+            86,
+            2
+          ],
+          [
+            "lut",
+            91,
+            83,
+            2
+          ],
+          [
+            "lut",
+            91,
+            84,
+            1
+          ],
+          [
+            "lut",
+            91,
+            86,
+            1
+          ],
+          [
+            "lut",
+            92,
+            84,
+            2
+          ],
+          [
+            "lut",
+            92,
+            85,
+            1
+          ],
+          [
+            "lut",
+            92,
+            86,
+            2
+          ],
+          [
+            "lut",
+            92,
+            87,
+            1
+          ],
+          [
+            "lut",
+            92,
+            88,
+            2
+          ],
+          [
+            "lut",
+            93,
+            85,
+            2
+          ],
+          [
+            "lut",
+            93,
+            86,
+            1
+          ],
+          [
+            "lut",
+            93,
+            87,
+            2
+          ],
+          [
+            "lut",
+            93,
+            88,
+            1
+          ],
+          [
+            "lut",
+            93,
+            89,
+            2
+          ],
+          [
+            "lut",
+            94,
+            91,
+            1
+          ],
+          [
+            "lut",
+            95,
+            91,
+            2
+          ],
+          [
+            "lut",
+            95,
+            92,
+            1
+          ],
+          [
+            "lut",
+            95,
+            94,
+            1
+          ],
+          [
+            "lut",
+            103,
+            113,
+            2
+          ],
+          [
+            "lut",
+            108,
+            128,
+            2
+          ],
+          [
+            "lut",
+            109,
+            124,
+            1
+          ]
+        ]
+      },
+      "measurements": "PASS samples=67 cycles=34 count=2",
+      "negative_observation": "FATAL: bench.v:19: cycle=5 clk=1 want=10001 got=11000"
+    },
+    {
+      "seed": 41,
+      "pins": {
+        "clk": "IO_SB_A8",
+        "count[0]": "IO_EB_B5",
+        "count[1]": "IO_EB_B6",
+        "count[2]": "IO_EB_B7",
+        "count[3]": "IO_EB_B8",
+        "last": "IO_EB_B3",
+        "pending": "IO_EB_B4",
+        "ready": "IO_EB_B2",
+        "rst": "IO_EB_B0",
+        "valid": "IO_EB_B1"
+      },
+      "resources": {
+        "clock": 1,
+        "dff": 5,
+        "input": 4,
+        "lut": 24,
+        "output": 5
+      },
+      "switches": 449,
+      "unknown_switch_delays": 58,
+      "image_bytes": 10176,
+      "image_sha256": "7ffb3a6bfc950753648bd7743958d9a8caa06899b3fdc2e4d39c825cf78f1c23",
+      "layout_sha256": "f0008812028ce64338662da6650a08461f0eeaf2c806e14bda41e482697286c5",
+      "circuit_sha256": "a00d09556874d083b612b1a1a22bc13e4b61c343da81f9bce5bf97b468b98549",
+      "project": "3c6781783395565229e04b1d2550aedf6829f12a2212dd5c302d0527402e3a28",
+      "sources": {
+        "../audit.xum": "fc2203c9f4d3bb0efd43507b6d47b34dbe043525278473a28ce07593655c67cb",
+        "receipt_meter.xum": "ae9a3ac2ef7520d38e5164e7f1de0f35d9a8ff5f7ddfa14617778aa0874367bf"
+      },
+      "variant": "restored",
+      "timing": {
+        "coverage": {
+          "arcs": 68,
+          "classes": {
+            "clock": 5,
+            "input": 8,
+            "output": 5,
+            "same_clock": 4
+          },
+          "missing_arcs": 0,
+          "missing_paths": 22,
+          "missing_routes": 46,
+          "negative_slack": 0,
+          "paths": 22,
+          "routes": 63,
+          "unconstrained": 0
+        },
+        "incomplete_same_clock": [
+          {
+            "launch": "ledger.total[0]",
+            "capture": "ledger.total[0]",
+            "missing_hops": 1,
+            "first_missing": [
+              "$lut32",
+              "I1",
+              1704552,
+              1
+            ]
+          },
+          {
+            "launch": "ledger.total[1]",
+            "capture": "ledger.total[1]",
+            "missing_hops": 1,
+            "first_missing": [
+              "$lut33",
+              "I1",
+              1712295,
+              1
+            ]
+          },
+          {
+            "launch": "posted",
+            "capture": "ledger.total[2]",
+            "missing_hops": 4,
+            "first_missing": [
+              "$lut24",
+              "I0",
+              1738325,
+              1
+            ]
+          },
+          {
+            "launch": "ledger.total[3]",
+            "capture": "ledger.total[3]",
+            "missing_hops": 2,
+            "first_missing": [
+              "$lut35",
+              "I1",
+              1709689,
+              1
+            ]
+          }
+        ],
+        "missing_paths_by_class": {
+          "output": 5,
+          "clock": 5,
+          "input": 8,
+          "same_clock": 4
+        },
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock": null,
+        "same_clock_path_ps": []
+      },
+      "graph": {
+        "occupied": 74,
+        "paths": {
+          "wires": 483,
+          "switches": 449,
+          "records": 7003384,
+          "sinks": 63,
+          "other_active_inputs": 0,
+          "switches_without_delay": 58
+        },
+        "explicit_bits": 1891,
+        "bits": 6166960
+      },
+      "image_replay": {
+        "observations": 67,
+        "count": 2,
+        "independent_routing": true
+      },
+      "recovered": {
+        "clock": "clk",
+        "counts": {
+          "input": 4,
+          "output": 5,
+          "clock": 1,
+          "ram_hold_2048x10": 0,
+          "lut": 34,
+          "logic_lut": 24,
+          "dff": 5
+        },
+        "recovered_wires": 990,
+        "observed_terminals": 74,
+        "routing": "independent",
+        "sites": [
+          [
+            "dff",
+            95,
+            91,
+            2
+          ],
+          [
+            "dff",
+            96,
+            93,
+            1
+          ],
+          [
+            "dff",
+            98,
+            93,
+            1
+          ],
+          [
+            "dff",
+            99,
+            101,
+            2
+          ],
+          [
+            "dff",
+            101,
+            97,
+            2
+          ],
+          [
+            "lut",
+            90,
+            83,
+            1
+          ],
+          [
+            "lut",
+            90,
+            86,
+            2
+          ],
+          [
+            "lut",
+            91,
+            83,
+            2
+          ],
+          [
+            "lut",
+            91,
+            84,
+            1
+          ],
+          [
+            "lut",
+            91,
+            85,
+            2
+          ],
+          [
+            "lut",
+            91,
+            86,
+            1
+          ],
+          [
+            "lut",
+            91,
+            87,
+            2
+          ],
+          [
+            "lut",
+            92,
+            84,
+            2
+          ],
+          [
+            "lut",
+            92,
+            85,
+            1
+          ],
+          [
+            "lut",
+            92,
+            86,
+            2
+          ],
+          [
+            "lut",
+            92,
+            87,
+            1
+          ],
+          [
+            "lut",
+            93,
+            84,
+            1
+          ],
+          [
+            "lut",
+            93,
+            86,
+            1
+          ],
+          [
+            "lut",
+            93,
+            87,
+            2
+          ],
+          [
+            "lut",
+            93,
+            92,
+            1
+          ],
+          [
+            "lut",
+            94,
+            84,
+            2
+          ],
+          [
+            "lut",
+            94,
+            89,
+            1
+          ],
+          [
+            "lut",
+            94,
+            91,
+            1
+          ],
+          [
+            "lut",
+            95,
+            89,
+            2
+          ],
+          [
+            "lut",
+            96,
+            91,
+            1
+          ],
+          [
+            "lut",
+            98,
+            94,
+            2
+          ],
+          [
+            "lut",
+            103,
+            113,
+            2
+          ],
+          [
+            "lut",
+            108,
+            128,
+            2
+          ],
+          [
+            "lut",
+            109,
+            124,
+            1
+          ]
+        ]
+      },
+      "measurements": "PASS samples=67 cycles=34 count=2"
+    }
+  ]
+}

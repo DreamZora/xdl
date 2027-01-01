@@ -1,0 +1,226 @@
+{
+  "scope": "receipt_meter",
+  "target": "hx8k",
+  "layers": {
+    "interpreter": {
+      "status": "passed",
+      "elapsed_seconds": 0.010837513000012677
+    },
+    "native/rejections": {
+      "status": "passed",
+      "elapsed_seconds": 0.43535608299998785
+    },
+    "native/1/original/production": {
+      "status": "passed",
+      "elapsed_seconds": 0.2913076609999621
+    },
+    "native/1/original/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.6202666209999848
+    },
+    "native/1/original/graph": {
+      "status": "passed",
+      "elapsed_seconds": 0.4981734859999847
+    },
+    "native/1/original/first_difference": {
+      "status": "passed",
+      "elapsed_seconds": 1.622661789999995
+    },
+    "native/1/triple/production": {
+      "status": "passed",
+      "elapsed_seconds": 0.28891951700001073
+    },
+    "native/1/triple/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.6232990210000366
+    },
+    "native/1/triple/graph": {
+      "status": "passed",
+      "elapsed_seconds": 0.4851545800000281
+    },
+    "native/1/triple/first_difference": {
+      "status": "passed",
+      "elapsed_seconds": 1.6188212499999963
+    },
+    "native/1/repin/production": {
+      "status": "passed",
+      "elapsed_seconds": 0.29666962200002445
+    },
+    "native/1/repin/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.6479577559999825
+    },
+    "native/1/repin/graph": {
+      "status": "passed",
+      "elapsed_seconds": 0.4897749040000008
+    },
+    "native/1/repin/first_difference": {
+      "status": "passed",
+      "elapsed_seconds": 1.6367044489999785
+    },
+    "native/1/restored/production": {
+      "status": "passed",
+      "elapsed_seconds": 0.2945706840000071
+    },
+    "native/1/restored/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.6352359389999833
+    },
+    "native/1/restored/graph": {
+      "status": "passed",
+      "elapsed_seconds": 0.4811811160000161
+    },
+    "native/1/changes": {
+      "status": "passed",
+      "elapsed_seconds": 0.0004083219999984067
+    },
+    "native/7/original/production": {
+      "status": "passed",
+      "elapsed_seconds": 0.28205705799996394
+    },
+    "native/7/original/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.6217233950000036
+    },
+    "native/7/original/graph": {
+      "status": "passed",
+      "elapsed_seconds": 0.4843949739999971
+    },
+    "native/7/original/first_difference": {
+      "status": "passed",
+      "elapsed_seconds": 1.640960167000003
+    },
+    "native/7/triple/production": {
+      "status": "passed",
+      "elapsed_seconds": 0.28838006500001256
+    },
+    "native/7/triple/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.6230867609999677
+    },
+    "native/7/triple/graph": {
+      "status": "passed",
+      "elapsed_seconds": 0.464027394000027
+    },
+    "native/7/triple/first_difference": {
+      "status": "passed",
+      "elapsed_seconds": 1.6663623850000135
+    },
+    "native/7/repin/production": {
+      "status": "passed",
+      "elapsed_seconds": 0.28816112200001953
+    },
+    "native/7/repin/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.6241782060000105
+    },
+    "native/7/repin/graph": {
+      "status": "passed",
+      "elapsed_seconds": 0.4749886519999791
+    },
+    "native/7/repin/first_difference": {
+      "status": "passed",
+      "elapsed_seconds": 1.615596475000018
+    },
+    "native/7/restored/production": {
+      "status": "passed",
+      "elapsed_seconds": 0.291462872000011
+    },
+    "native/7/restored/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.670889279999983
+    },
+    "native/7/restored/graph": {
+      "status": "passed",
+      "elapsed_seconds": 0.4765924929999983
+    },
+    "native/7/changes": {
+      "status": "passed",
+      "elapsed_seconds": 0.00038091100003612155
+    },
+    "native/41/original/production": {
+      "status": "passed",
+      "elapsed_seconds": 0.2919058059999884
+    },
+    "native/41/original/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.6295934839999973
+    },
+    "native/41/original/graph": {
+      "status": "passed",
+      "elapsed_seconds": 0.4762952180000184
+    },
+    "native/41/original/first_difference": {
+      "status": "passed",
+      "elapsed_seconds": 1.6520039900000256
+    },
+    "native/41/triple/production": {
+      "status": "passed",
+      "elapsed_seconds": 0.29776665499997534
+    },
+    "native/41/triple/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.6257458540000016
+    },
+    "native/41/triple/graph": {
+      "status": "passed",
+      "elapsed_seconds": 0.4753312050000318
+    },
+    "native/41/triple/first_difference": {
+      "status": "passed",
+      "elapsed_seconds": 1.6223652759999823
+    },
+    "native/41/repin/production": {
+      "status": "passed",
+      "elapsed_seconds": 0.29341688400000976
+    },
+    "native/41/repin/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.6488401959999806
+    },
+    "native/41/repin/graph": {
+      "status": "passed",
+      "elapsed_seconds": 0.47328890300002513
+    },
+    "native/41/repin/first_difference": {
+      "status": "passed",
+      "elapsed_seconds": 1.6261994989999948
+    },
+    "native/41/restored/production": {
+      "status": "passed",
+      "elapsed_seconds": 0.29770188800000597
+    },
+    "native/41/restored/image_replay": {
+      "status": "passed",
+      "elapsed_seconds": 1.6240318330000036
+    },
+    "native/41/restored/graph": {
+      "status": "passed",
+      "elapsed_seconds": 0.4754910149999887
+    },
+    "native/41/changes": {
+      "status": "passed",
+      "elapsed_seconds": 0.0003591569999912281
+    },
+    "native/mixed_report": {
+      "status": "passed",
+      "elapsed_seconds": 0.001090782999995099
+    },
+    "external": {
+      "status": "passed",
+      "elapsed_seconds": 4.086012617999984
+    }
+  },
+  "seeds": [
+    1,
+    7,
+    41
+  ],
+  "signoff": false,
+  "status": "passed",
+  "board": {
+    "programming": "not_run",
+    "power_on": "not_run",
+    "electrical": "not_run"
+  }
+}

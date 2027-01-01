@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "result": {
+    "wrong_package": "E_DEVICE_DATA: target part/package mismatch: pins require ccgm1a1-wrong, data describes ccgm1a1-fbga324",
+    "duplicate_pad": "E_IMPLEMENT: placement/routing: count[3]: pad IO_EB_B8 already used",
+    "missing_leaf": "{\"code\":\"E_INPUT\",\"message\":\"/input/physical/../audit.xum: No such file or directory (os error 2)\",\"status\":\"failed\"}"
+  },
+  "elapsed_seconds": 1.904408363000016
+}
