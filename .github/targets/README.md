@@ -60,6 +60,8 @@ echo "$out"
 
 ## 下载和复核原生数据
 
+当前已验证的[数据包与位流检查](https://github.com/DreamZora/xumi/actions/runs/53147965801)使用 `icestorm-20250207-xumi-2` 和 `peppercorn-1.15-worst_spd-composite-1`。可从该次运行取附件，或在目标源码修订上手动选择 `validation=targets`、`target_scope=data` 重新生成。请保留每个目录内配套的两份文件；早期制包实验没有开关文件身份或没有区分 RAM 写沿，不应用于当前设计。
+
 `data`、`native`、`183` 按同一[离线制包入口](data.sh)生成或恢复数据。iCE40 锁定 Ubuntu 的 `fpga-icestorm-chipdb=0~20250207git7fbf8c0+dfsg1-1build1`，GateMate 锁定上表的 Peppercorn 修订。缓存键含转换器源码树和制包脚本版本。[独立检查器](check_data.py)对新制和缓存数据执行相同检查，按器件导出 `devices.jsonl`；制包与传输只需一次，使用方不需要 Python。
 
 ```sh

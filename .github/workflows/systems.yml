@@ -79,6 +79,19 @@ jobs:
           python3 -B -m experiments.stage183ai.replay "$JIT" "$OUT/ai183-orc.json"
           test -s "$OUT/ai183-orc.json"
 
+      - name: Compare native delivery from both extracted programs with decoded images
+        if: "!cancelled() && inputs.scope == '183' && steps.kits.outcome == 'success'"
+        run: |
+          export DATA_ROOT="$RUNNER_TEMP/fabric"
+          for family in ice40 gatemate; do
+            export FAMILY="$family"
+            work="$DATA_ROOT/$family-work"
+            mkdir -p "$work/evidence"
+            RUNNER_TEMP="$work" bash .github/targets/data.sh prepare
+            RUNNER_TEMP="$work" DATA_ROOT="$DATA_ROOT/$family" bash .github/targets/data.sh generate
+          done
+          python3 -B -m experiments.through183.images "$XUMI" "$JIT" "$OUT/images.json"
+
       - name: Retain reports and failure witnesses, never upstream inputs or binaries
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
