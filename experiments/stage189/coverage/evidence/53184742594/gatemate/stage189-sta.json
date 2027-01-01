@@ -1,0 +1,3403 @@
+{
+  "revision": "c754cbb01ed38a5c9b26a5ef2e2d65457e01bcf37d4cb7f70a54ca820317ba65",
+  "version": "2.0.17",
+  "runs": [
+    {
+      "case": "pulse_count",
+      "seed": 1,
+      "corner": "best_spd",
+      "image_sha256": "dbf09d3bfe16154dc67d3bba73714865eb96eda9b51263f96c717b78a8d4011d",
+      "layout_sha256": "8bfc6b8db9b0a4d11584bdcaae54a1afee12b7a14d1469411d6ce803757d049b",
+      "measured": [
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": 94018,
+          "arrival_ps": 9829.999925159427,
+          "required_ps": 103847.99509211007,
+          "measured_ps": 94017.99161423696
+        },
+        {
+          "check": "hold",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": 4106,
+          "arrival_ps": 8456.999545103372,
+          "required_ps": 4351.000004731986,
+          "measured_ps": 4105.999540371386
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 8,
+          "expected_ps": 91116,
+          "arrival_ps": 12731.997678372409,
+          "required_ps": 103847.98798668271,
+          "measured_ps": 91115.99297284556
+        },
+        {
+          "check": "hold",
+          "launch": 8,
+          "capture": 8,
+          "expected_ps": 5264,
+          "arrival_ps": 9570.999104369093,
+          "required_ps": 4307.000089909252,
+          "measured_ps": 5263.999014459841
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 9,
+          "expected_ps": 89266,
+          "arrival_ps": 14727.997488250821,
+          "required_ps": 103993.9903080267,
+          "measured_ps": 89265.99548431113
+        },
+        {
+          "check": "hold",
+          "launch": 9,
+          "capture": 9,
+          "expected_ps": 4875,
+          "arrival_ps": 9424.999447560367,
+          "required_ps": 4549.999932379478,
+          "measured_ps": 4874.999515180889
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 10,
+          "expected_ps": 85273,
+          "arrival_ps": 18217.997777014716,
+          "required_ps": 103490.99710538212,
+          "measured_ps": 85273.00110472424
+        },
+        {
+          "check": "hold",
+          "launch": 10,
+          "capture": 10,
+          "expected_ps": 4880,
+          "arrival_ps": 8730.000722323439,
+          "required_ps": 3850.0003185504283,
+          "measured_ps": 4880.0004037730105
+        }
+      ],
+      "stressed": [
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": -4982,
+          "arrival_ps": 9829.999925159427,
+          "required_ps": 4847.999779400425,
+          "measured_ps": -4982.000145759002
+        },
+        {
+          "check": "hold",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": 4106,
+          "arrival_ps": 8456.999545103372,
+          "required_ps": 4351.000004731986,
+          "measured_ps": 4105.999540371386
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 8,
+          "expected_ps": -7884,
+          "arrival_ps": 12731.997678372409,
+          "required_ps": 4847.999779400425,
+          "measured_ps": -7883.997454882774
+        },
+        {
+          "check": "hold",
+          "launch": 8,
+          "capture": 8,
+          "expected_ps": 5264,
+          "arrival_ps": 9570.999104369093,
+          "required_ps": 4307.000089909252,
+          "measured_ps": 5263.999014459841
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 9,
+          "expected_ps": -9734,
+          "arrival_ps": 14727.997488250821,
+          "required_ps": 4993.999436209151,
+          "measured_ps": -9733.99849613088
+        },
+        {
+          "check": "hold",
+          "launch": 9,
+          "capture": 9,
+          "expected_ps": 4875,
+          "arrival_ps": 9424.999447560367,
+          "required_ps": 4549.999932379478,
+          "measured_ps": 4874.999515180889
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 10,
+          "expected_ps": -13727,
+          "arrival_ps": 18217.997777014716,
+          "required_ps": 4491.000016315638,
+          "measured_ps": -13726.998204788288
+        },
+        {
+          "check": "hold",
+          "launch": 10,
+          "capture": 10,
+          "expected_ps": 4880,
+          "arrival_ps": 8730.000722323439,
+          "required_ps": 3850.0003185504283,
+          "measured_ps": 4880.0004037730105
+        }
+      ],
+      "restored": true,
+      "incomplete_endpoints": 0
+    },
+    {
+      "case": "pulse_count",
+      "seed": 1,
+      "corner": "worst_spd",
+      "image_sha256": "dbf09d3bfe16154dc67d3bba73714865eb96eda9b51263f96c717b78a8d4011d",
+      "layout_sha256": "8bfc6b8db9b0a4d11584bdcaae54a1afee12b7a14d1469411d6ce803757d049b",
+      "measured": [
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": 88778,
+          "arrival_ps": 17688.99871024132,
+          "required_ps": 106466.99877270294,
+          "measured_ps": 88778.00183881845
+        },
+        {
+          "check": "hold",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": 7366,
+          "arrival_ps": 14745.999088461303,
+          "required_ps": 7379.999278356308,
+          "measured_ps": 7365.999810104995
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 8,
+          "expected_ps": 84051,
+          "arrival_ps": 22446.997149927483,
+          "required_ps": 106497.99264683679,
+          "measured_ps": 84050.99549690931
+        },
+        {
+          "check": "hold",
+          "launch": 8,
+          "capture": 8,
+          "expected_ps": 8973,
+          "arrival_ps": 16519.99959051409,
+          "required_ps": 7546.999469809634,
+          "measured_ps": 8973.000120704455
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 9,
+          "expected_ps": 81226,
+          "arrival_ps": 25462.997044201074,
+          "required_ps": 106688.99363963646,
+          "measured_ps": 81225.99837179223
+        },
+        {
+          "check": "hold",
+          "launch": 9,
+          "capture": 9,
+          "expected_ps": 8634,
+          "arrival_ps": 16422.99807258496,
+          "required_ps": 7788.999667468488,
+          "measured_ps": 8633.998405116472
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 10,
+          "expected_ps": 75692,
+          "arrival_ps": 30209.99628233767,
+          "required_ps": 105901.99650550858,
+          "measured_ps": 75692.00022317091
+        },
+        {
+          "check": "hold",
+          "launch": 10,
+          "capture": 10,
+          "expected_ps": 8404,
+          "arrival_ps": 15062.999736414895,
+          "required_ps": 6658.999573971869,
+          "measured_ps": 8404.000162443026
+        }
+      ],
+      "stressed": [
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": -10222,
+          "arrival_ps": 17688.99871024132,
+          "required_ps": 7466.999463190405,
+          "measured_ps": -10221.999247050917
+        },
+        {
+          "check": "hold",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": 7366,
+          "arrival_ps": 14745.999088461303,
+          "required_ps": 7379.999278356308,
+          "measured_ps": 7365.999810104995
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 8,
+          "expected_ps": -14949,
+          "arrival_ps": 22446.997149927483,
+          "required_ps": 7498.000442751618,
+          "measured_ps": -14948.996707175866
+        },
+        {
+          "check": "hold",
+          "launch": 8,
+          "capture": 8,
+          "expected_ps": 8973,
+          "arrival_ps": 16519.99959051409,
+          "required_ps": 7546.999469809634,
+          "measured_ps": 8973.000120704455
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 9,
+          "expected_ps": -17774,
+          "arrival_ps": 25462.997044201074,
+          "required_ps": 7688.999659194451,
+          "measured_ps": -17773.997385006624
+        },
+        {
+          "check": "hold",
+          "launch": 9,
+          "capture": 9,
+          "expected_ps": 8634,
+          "arrival_ps": 16422.99807258496,
+          "required_ps": 7788.999667468488,
+          "measured_ps": 8633.998405116472
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 10,
+          "expected_ps": -23308,
+          "arrival_ps": 30209.99628233767,
+          "required_ps": 6901.999860531305,
+          "measured_ps": -23307.997309984785
+        },
+        {
+          "check": "hold",
+          "launch": 10,
+          "capture": 10,
+          "expected_ps": 8404,
+          "arrival_ps": 15062.999736414895,
+          "required_ps": 6658.999573971869,
+          "measured_ps": 8404.000162443026
+        }
+      ],
+      "restored": true,
+      "incomplete_endpoints": 0
+    },
+    {
+      "case": "pulse_count",
+      "seed": 7,
+      "corner": "best_spd",
+      "image_sha256": "fc8051045e8204c7de573ccf26ca78c7ba603011c805b78ecc2cb0a7a6d488b2",
+      "layout_sha256": "338addaabc27928736663ed5122458607581b15a2021a07178066888e75f80f4",
+      "measured": [
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": 92130,
+          "arrival_ps": 11778.999109424149,
+          "required_ps": 103908.99518597507,
+          "measured_ps": 92129.99430019408
+        },
+        {
+          "check": "hold",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": 4779,
+          "arrival_ps": 9120.999955314346,
+          "required_ps": 4342.000092805165,
+          "measured_ps": 4778.999862509181
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 8,
+          "expected_ps": 91737,
+          "arrival_ps": 12227.999057756733,
+          "required_ps": 103965.00016440768,
+          "measured_ps": 91737.00021847253
+        },
+        {
+          "check": "hold",
+          "launch": 8,
+          "capture": 8,
+          "expected_ps": 4567,
+          "arrival_ps": 9060.999062171504,
+          "required_ps": 4494.000283017385,
+          "measured_ps": 4566.998779154119
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 9,
+          "expected_ps": 90499,
+          "arrival_ps": 13190.998515710817,
+          "required_ps": 103689.9917039591,
+          "measured_ps": 90498.99318824828
+        },
+        {
+          "check": "hold",
+          "launch": 9,
+          "capture": 9,
+          "expected_ps": 4874,
+          "arrival_ps": 9064.999417773834,
+          "required_ps": 4190.999991493527,
+          "measured_ps": 4873.999426280307
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 10,
+          "expected_ps": 88338,
+          "arrival_ps": 15678.997655754756,
+          "required_ps": 104016.99768181061,
+          "measured_ps": 88337.99824969901
+        },
+        {
+          "check": "hold",
+          "launch": 10,
+          "capture": 10,
+          "expected_ps": 5257,
+          "arrival_ps": 9737.99973991163,
+          "required_ps": 4481.000015488235,
+          "measured_ps": 5256.999724423395
+        }
+      ],
+      "stressed": [
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": -6870,
+          "arrival_ps": 11778.999109424149,
+          "required_ps": 4908.999873265429,
+          "measured_ps": -6869.999236158719
+        },
+        {
+          "check": "hold",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": 4779,
+          "arrival_ps": 9120.999955314346,
+          "required_ps": 4342.000092805165,
+          "measured_ps": 4778.999862509181
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 8,
+          "expected_ps": -7263,
+          "arrival_ps": 12227.999057756733,
+          "required_ps": 4964.999966716732,
+          "measured_ps": -7262.999091040001
+        },
+        {
+          "check": "hold",
+          "launch": 8,
+          "capture": 8,
+          "expected_ps": 4567,
+          "arrival_ps": 9060.999062171504,
+          "required_ps": 4494.000283017385,
+          "measured_ps": 4566.998779154119
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 9,
+          "expected_ps": -8501,
+          "arrival_ps": 13190.998515710817,
+          "required_ps": 4689.99994396313,
+          "measured_ps": -8500.999015836896
+        },
+        {
+          "check": "hold",
+          "launch": 9,
+          "capture": 9,
+          "expected_ps": 4874,
+          "arrival_ps": 9064.999417773834,
+          "required_ps": 4190.999991493527,
+          "measured_ps": 4873.999426280307
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 10,
+          "expected_ps": -10662,
+          "arrival_ps": 15678.997655754756,
+          "required_ps": 5016.9997045657055,
+          "measured_ps": -10661.99750709984
+        },
+        {
+          "check": "hold",
+          "launch": 10,
+          "capture": 10,
+          "expected_ps": 5257,
+          "arrival_ps": 9737.99973991163,
+          "required_ps": 4481.000015488235,
+          "measured_ps": 5256.999724423395
+        }
+      ],
+      "restored": true,
+      "incomplete_endpoints": 0
+    },
+    {
+      "case": "pulse_count",
+      "seed": 7,
+      "corner": "worst_spd",
+      "image_sha256": "fc8051045e8204c7de573ccf26ca78c7ba603011c805b78ecc2cb0a7a6d488b2",
+      "layout_sha256": "338addaabc27928736663ed5122458607581b15a2021a07178066888e75f80f4",
+      "measured": [
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": 86308,
+          "arrival_ps": 20385.998666938576,
+          "required_ps": 106693.99586049622,
+          "measured_ps": 86307.99896991448
+        },
+        {
+          "check": "hold",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": 8220,
+          "arrival_ps": 15831.998823045978,
+          "required_ps": 7611.999919276968,
+          "measured_ps": 8219.99890376901
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 8,
+          "expected_ps": 85248,
+          "arrival_ps": 21415.999640339578,
+          "required_ps": 106663.99674619242,
+          "measured_ps": 85247.99710585285
+        },
+        {
+          "check": "hold",
+          "launch": 8,
+          "capture": 8,
+          "expected_ps": 8035,
+          "arrival_ps": 15724.998192467865,
+          "required_ps": 7690.000636273453,
+          "measured_ps": 8034.997556194412
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 9,
+          "expected_ps": 82450,
+          "arrival_ps": 23820.99850706254,
+          "required_ps": 106270.99555904351,
+          "measured_ps": 82450.00060469465
+        },
+        {
+          "check": "hold",
+          "launch": 9,
+          "capture": 9,
+          "expected_ps": 8602,
+          "arrival_ps": 15812.00059774801,
+          "required_ps": 7209.999708379655,
+          "measured_ps": 8602.000889368355
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 10,
+          "expected_ps": 79718,
+          "arrival_ps": 27088.99593528713,
+          "required_ps": 106807.0005771915,
+          "measured_ps": 79718.00641826121
+        },
+        {
+          "check": "hold",
+          "launch": 10,
+          "capture": 10,
+          "expected_ps": 9029,
+          "arrival_ps": 16865.99837569247,
+          "required_ps": 7836.999493804342,
+          "measured_ps": 9028.998881888128
+        }
+      ],
+      "stressed": [
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": -12692,
+          "arrival_ps": 20385.998666938576,
+          "required_ps": 7693.999215518943,
+          "measured_ps": -12691.999451419633
+        },
+        {
+          "check": "hold",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": 8220,
+          "arrival_ps": 15831.998823045978,
+          "required_ps": 7611.999919276968,
+          "measured_ps": 8219.99890376901
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 8,
+          "expected_ps": -13752,
+          "arrival_ps": 21415.999640339578,
+          "required_ps": 7663.999213036732,
+          "measured_ps": -13752.000427302846
+        },
+        {
+          "check": "hold",
+          "launch": 8,
+          "capture": 8,
+          "expected_ps": 8035,
+          "arrival_ps": 15724.998192467865,
+          "required_ps": 7690.000636273453,
+          "measured_ps": 8034.997556194412
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 9,
+          "expected_ps": -16550,
+          "arrival_ps": 23820.99850706254,
+          "required_ps": 7270.99935815545,
+          "measured_ps": -16549.99870481788
+        },
+        {
+          "check": "hold",
+          "launch": 9,
+          "capture": 9,
+          "expected_ps": 8602,
+          "arrival_ps": 15812.00059774801,
+          "required_ps": 7209.999708379655,
+          "measured_ps": 8602.000889368355
+        },
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 10,
+          "expected_ps": -19282,
+          "arrival_ps": 27088.99593528713,
+          "required_ps": 7806.999491322131,
+          "measured_ps": -19281.996443965
+        },
+        {
+          "check": "hold",
+          "launch": 10,
+          "capture": 10,
+          "expected_ps": 9029,
+          "arrival_ps": 16865.99837569247,
+          "required_ps": 7836.999493804342,
+          "measured_ps": 9028.998881888128
+        }
+      ],
+      "restored": true,
+      "incomplete_endpoints": 0
+    },
+    {
+      "case": "pulse_count",
+      "seed": 41,
+      "corner": "best_spd",
+      "image_sha256": "2b121d143e4f50c1bb98274013b7aa85befd395999772ca788a6cdf771b353ef",
+      "layout_sha256": "81351ee14ad0c388fdbd74234621d52de885065c847913e7dd74b079a7ea089a",
+      "measured": [
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": 93033,
+          "arrival_ps": 10477.998912961084,
+          "required_ps": 103510.99888339377,
+          "measured_ps": 93033.00174678952
+        },
+        {
+          "check": "hold",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": 4743,
+          "arrival_ps": 8618.998847964576,
+          "required_ps": 3875.99996543031,
+          "measured_ps": 4742.998882534266
+        },
+        {
+          "check": "setup",
+          "launch": 8,
+          "capture": 8,
+          "expected_ps": 91353,
+          "arrival_ps": 12386.99809391619,
+          "required_ps": 103739.99259627453,
+          "measured_ps": 91352.99450235834
+        },
+        {
+          "check": "hold",
+          "launch": 8,
+          "capture": 8,
+          "expected_ps": 4839,
+          "arrival_ps": 9012.99834765723,
+          "required_ps": 4173.999812451257,
+          "measured_ps": 4838.998535205974
+        },
+        {
+          "check": "setup",
+          "launch": 8,
+          "capture": 9,
+          "expected_ps": 90517,
+          "arrival_ps": 12901.998580616691,
+          "required_ps": 103418.99070454019,
+          "measured_ps": 90516.99123574508
+        },
+        {
+          "check": "hold",
+          "launch": 9,
+          "capture": 9,
+          "expected_ps": 5285,
+          "arrival_ps": 9077.999685302984,
+          "required_ps": 3793.0001361985433,
+          "measured_ps": 5284.999549104441
+        },
+        {
+          "check": "setup",
+          "launch": 8,
+          "capture": 10,
+          "expected_ps": 89592,
+          "arrival_ps": 14400.998615826666,
+          "required_ps": 103992.99554819663,
+          "measured_ps": 89591.99959690523
+        },
+        {
+          "check": "hold",
+          "launch": 10,
+          "capture": 10,
+          "expected_ps": 4279,
+          "arrival_ps": 8873.000112430418,
+          "required_ps": 4593.999847202213,
+          "measured_ps": 4279.0002652282055
+        }
+      ],
+      "stressed": [
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": -5967,
+          "arrival_ps": 10477.998912961084,
+          "required_ps": 4511.000017970446,
+          "measured_ps": -5966.998894990638
+        },
+        {
+          "check": "hold",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": 4743,
+          "arrival_ps": 8618.998847964576,
+          "required_ps": 3875.99996543031,
+          "measured_ps": 4742.998882534266
+        },
+        {
+          "check": "setup",
+          "launch": 8,
+          "capture": 8,
+          "expected_ps": -7647,
+          "arrival_ps": 12386.99809391619,
+          "required_ps": 4739.999948100149,
+          "measured_ps": -7646.997701726832
+        },
+        {
+          "check": "hold",
+          "launch": 8,
+          "capture": 8,
+          "expected_ps": 4839,
+          "arrival_ps": 9012.99834765723,
+          "required_ps": 4173.999812451257,
+          "measured_ps": 4838.998535205974
+        },
+        {
+          "check": "setup",
+          "launch": 8,
+          "capture": 9,
+          "expected_ps": -8483,
+          "arrival_ps": 12901.998580616691,
+          "required_ps": 4418.999832722648,
+          "measured_ps": -8482.999191983254
+        },
+        {
+          "check": "hold",
+          "launch": 9,
+          "capture": 9,
+          "expected_ps": 5285,
+          "arrival_ps": 9077.999685302984,
+          "required_ps": 3793.0001361985433,
+          "measured_ps": 5284.999549104441
+        },
+        {
+          "check": "setup",
+          "launch": 8,
+          "capture": 10,
+          "expected_ps": -9408,
+          "arrival_ps": 14400.998615826666,
+          "required_ps": 4992.999791397779,
+          "measured_ps": -9407.998824428887
+        },
+        {
+          "check": "hold",
+          "launch": 10,
+          "capture": 10,
+          "expected_ps": 4279,
+          "arrival_ps": 8873.000112430418,
+          "required_ps": 4593.999847202213,
+          "measured_ps": 4279.0002652282055
+        }
+      ],
+      "restored": true,
+      "incomplete_endpoints": 0
+    },
+    {
+      "case": "pulse_count",
+      "seed": 41,
+      "corner": "worst_spd",
+      "image_sha256": "2b121d143e4f50c1bb98274013b7aa85befd395999772ca788a6cdf771b353ef",
+      "layout_sha256": "81351ee14ad0c388fdbd74234621d52de885065c847913e7dd74b079a7ea089a",
+      "measured": [
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": 87264,
+          "arrival_ps": 18691.000747139697,
+          "required_ps": 105954.99588816892,
+          "measured_ps": 87263.9986937429
+        },
+        {
+          "check": "hold",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": 8219,
+          "arrival_ps": 14933.000613837066,
+          "required_ps": 6713.999578522589,
+          "measured_ps": 8219.000591225267
+        },
+        {
+          "check": "setup",
+          "launch": 8,
+          "capture": 8,
+          "expected_ps": 84711,
+          "arrival_ps": 21667.998950647416,
+          "required_ps": 106378.99805487905,
+          "measured_ps": 84710.9973278748
+        },
+        {
+          "check": "hold",
+          "launch": 8,
+          "capture": 8,
+          "expected_ps": 8394,
+          "arrival_ps": 15699.999522666985,
+          "required_ps": 7305.999361051363,
+          "measured_ps": 8394.000161615622
+        },
+        {
+          "check": "setup",
+          "launch": 8,
+          "capture": 9,
+          "expected_ps": 82939,
+          "arrival_ps": 22828.99913552683,
+          "required_ps": 105767.99525097158,
+          "measured_ps": 82938.99611544475
+        },
+        {
+          "check": "hold",
+          "launch": 9,
+          "capture": 9,
+          "expected_ps": 9267,
+          "arrival_ps": 15831.000510502236,
+          "required_ps": 6563.999566111534,
+          "measured_ps": 9267.001388479912
+        },
+        {
+          "check": "setup",
+          "launch": 8,
+          "capture": 10,
+          "expected_ps": 80967,
+          "arrival_ps": 25834.998140794596,
+          "required_ps": 106801.99835633175,
+          "measured_ps": 80966.99843918032
+        },
+        {
+          "check": "hold",
+          "launch": 10,
+          "capture": 10,
+          "expected_ps": 7617,
+          "arrival_ps": 15457.999325008132,
+          "required_ps": 7840.999849406671,
+          "measured_ps": 7616.99947560146
+        }
+      ],
+      "stressed": [
+        {
+          "check": "setup",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": -11736,
+          "arrival_ps": 18691.000747139697,
+          "required_ps": 6954.999243191651,
+          "measured_ps": -11736.001503948046
+        },
+        {
+          "check": "hold",
+          "launch": 7,
+          "capture": 7,
+          "expected_ps": 8219,
+          "arrival_ps": 14933.000613837066,
+          "required_ps": 6713.999578522589,
+          "measured_ps": 8219.000591225267
+        },
+        {
+          "check": "setup",
+          "launch": 8,
+          "capture": 8,
+          "expected_ps": -14289,
+          "arrival_ps": 21667.998950647416,
+          "required_ps": 7378.999189455726,
+          "measured_ps": -14289.0002052809
+        },
+        {
+          "check": "hold",
+          "launch": 8,
+          "capture": 8,
+          "expected_ps": 8394,
+          "arrival_ps": 15699.999522666985,
+          "required_ps": 7305.999361051363,
+          "measured_ps": 8394.000161615622
+        },
+        {
+          "check": "setup",
+          "launch": 8,
+          "capture": 9,
+          "expected_ps": -16061,
+          "arrival_ps": 22828.99913552683,
+          "required_ps": 6767.999938261937,
+          "measured_ps": -16060.999641354101
+        },
+        {
+          "check": "hold",
+          "launch": 9,
+          "capture": 9,
+          "expected_ps": 9267,
+          "arrival_ps": 15831.000510502236,
+          "required_ps": 6563.999566111534,
+          "measured_ps": 9267.001388479912
+        },
+        {
+          "check": "setup",
+          "launch": 8,
+          "capture": 10,
+          "expected_ps": -18033,
+          "arrival_ps": 25834.998140794596,
+          "required_ps": 7801.999934997639,
+          "measured_ps": -18032.999093975377
+        },
+        {
+          "check": "hold",
+          "launch": 10,
+          "capture": 10,
+          "expected_ps": 7617,
+          "arrival_ps": 15457.999325008132,
+          "required_ps": 7840.999849406671,
+          "measured_ps": 7616.99947560146
+        }
+      ],
+      "restored": true,
+      "incomplete_endpoints": 0
+    },
+    {
+      "case": "masked_bank",
+      "seed": 1,
+      "corner": "best_spd",
+      "image_sha256": "679d42dc15944e89ea8711a0c5644ea5c2c4bf418b9656dcc4449154e897d9cf",
+      "layout_sha256": "af9379159f6ba69fbe8abc492e8255d80a9c7fd6058fbf0422f0ebb51f37f3d6",
+      "measured": [
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": 93444,
+          "arrival_ps": 10362.999347535151,
+          "required_ps": 103806.99677625671,
+          "measured_ps": 93444.00098143524
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": 4568,
+          "arrival_ps": 8788.999750208859,
+          "required_ps": 4220.999993975738,
+          "measured_ps": 4567.999756233121
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": 93794,
+          "arrival_ps": 9760.999120089764,
+          "required_ps": 103554.99568959203,
+          "measured_ps": 93794.00012221595
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": 4522,
+          "arrival_ps": 8543.999285848258,
+          "required_ps": 4022.0000663282462,
+          "measured_ps": 4521.999219520012
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": 94162,
+          "arrival_ps": 9587.999727500573,
+          "required_ps": 103749.99703799404,
+          "measured_ps": 94161.99731049346
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": 4165,
+          "arrival_ps": 8416.999541793757,
+          "required_ps": 4252.000085358532,
+          "measured_ps": 4164.9994564352255
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": 94390,
+          "arrival_ps": 9387.99882277408,
+          "required_ps": 103777.99242178298,
+          "measured_ps": 94389.99626354416
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": 3975,
+          "arrival_ps": 8204.999346617114,
+          "required_ps": 4229.9999059025595,
+          "measured_ps": 3974.999440714555
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": 93699,
+          "arrival_ps": 10150.999152358509,
+          "required_ps": 103849.99882262491,
+          "measured_ps": 93699.00055844482
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": 4528,
+          "arrival_ps": 8814.99939708874,
+          "required_ps": 4287.000088254445,
+          "measured_ps": 4527.999308834296
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": 94067,
+          "arrival_ps": 9593.000172003485,
+          "required_ps": 103659.99969508266,
+          "measured_ps": 94066.99774672234
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": 4244,
+          "arrival_ps": 8305.999443791734,
+          "required_ps": 4062.000069637861,
+          "measured_ps": 4243.999374153873
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": 93346,
+          "arrival_ps": 10241.999248705724,
+          "required_ps": 103587.99329424073,
+          "measured_ps": 93345.99582189185
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": 4962,
+          "arrival_ps": 8966.999587300961,
+          "required_ps": 4004.999887285976,
+          "measured_ps": 4961.999700014985
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": 93155,
+          "arrival_ps": 10892.998503209128,
+          "required_ps": 104047.99155594446,
+          "measured_ps": 93154.99482909217
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": 4882,
+          "arrival_ps": 9431.999181686024,
+          "required_ps": 4549.999932379478,
+          "measured_ps": 4881.999249306546
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": 93044,
+          "arrival_ps": 10811.000095145573,
+          "required_ps": 103854.9939380573,
+          "measured_ps": 93043.99384291173
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": 5046,
+          "arrival_ps": 9382.999266449588,
+          "required_ps": 4337.000092391463,
+          "measured_ps": 5045.9991740581245
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": 93703,
+          "arrival_ps": 10248.9998710098,
+          "required_ps": 103951.99723234327,
+          "measured_ps": 93702.9938086198
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": 4479,
+          "arrival_ps": 8887.999669582314,
+          "required_ps": 4409.000275984454,
+          "measured_ps": 4478.99939359786
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": 93610,
+          "arrival_ps": 10269.99907338677,
+          "required_ps": 103879.99083150135,
+          "measured_ps": 93609.99086993615
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": 4586,
+          "arrival_ps": 8937.999673719332,
+          "required_ps": 4352.000093632569,
+          "measured_ps": 4585.999580086764
+        }
+      ],
+      "stressed": [
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": -5556,
+          "arrival_ps": 10362.999347535151,
+          "required_ps": 4806.999687190228,
+          "measured_ps": -5555.9996603449235
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": 4568,
+          "arrival_ps": 8788.999750208859,
+          "required_ps": 4220.999993975738,
+          "measured_ps": 4567.999756233121
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": -5206,
+          "arrival_ps": 9760.999120089764,
+          "required_ps": 4554.99993279318,
+          "measured_ps": -5205.999187296584
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": 4522,
+          "arrival_ps": 8543.999285848258,
+          "required_ps": 4022.0000663282462,
+          "measured_ps": 4521.999219520012
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": -4838,
+          "arrival_ps": 9587.999727500573,
+          "required_ps": 4749.999948927552,
+          "measured_ps": -4837.999778573021
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": 4165,
+          "arrival_ps": 8416.999541793757,
+          "required_ps": 4252.000085358532,
+          "measured_ps": 4164.9994564352255
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": -4610,
+          "arrival_ps": 9387.99882277408,
+          "required_ps": 4777.999773608599,
+          "measured_ps": -4609.999049165481
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": 3975,
+          "arrival_ps": 8204.999346617114,
+          "required_ps": 4229.9999059025595,
+          "measured_ps": 3974.999440714555
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": -5301,
+          "arrival_ps": 10150.999152358509,
+          "required_ps": 4849.9999572015895,
+          "measured_ps": -5300.999195156919
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": 4528,
+          "arrival_ps": 8814.99939708874,
+          "required_ps": 4287.000088254445,
+          "measured_ps": 4527.999308834296
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": -4933,
+          "arrival_ps": 9593.000172003485,
+          "required_ps": 4659.999941480919,
+          "measured_ps": -4933.000230522566
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": 4244,
+          "arrival_ps": 8305.999443791734,
+          "required_ps": 4062.000069637861,
+          "measured_ps": 4243.999374153873
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": -5654,
+          "arrival_ps": 10241.999248705724,
+          "required_ps": 4587.999757887928,
+          "measured_ps": -5653.999490817796
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": 4962,
+          "arrival_ps": 8966.999587300961,
+          "required_ps": 4004.999887285976,
+          "measured_ps": 4961.999700014985
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": -5845,
+          "arrival_ps": 10892.998503209128,
+          "required_ps": 5047.999795948499,
+          "measured_ps": -5844.998707260629
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": 4882,
+          "arrival_ps": 9431.999181686024,
+          "required_ps": 4549.999932379478,
+          "measured_ps": 4881.999249306546
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": -5956,
+          "arrival_ps": 10811.000095145573,
+          "required_ps": 4854.9995135260815,
+          "measured_ps": -5956.000581619492
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": 5046,
+          "arrival_ps": 9382.999266449588,
+          "required_ps": 4337.000092391463,
+          "measured_ps": 5045.9991740581245
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": -5297,
+          "arrival_ps": 10248.9998710098,
+          "required_ps": 4952.000143276791,
+          "measured_ps": -5296.999727733009
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": 4479,
+          "arrival_ps": 8887.999669582314,
+          "required_ps": 4409.000275984454,
+          "measured_ps": 4478.99939359786
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": -5390,
+          "arrival_ps": 10269.99907338677,
+          "required_ps": 4879.999959683801,
+          "measured_ps": -5389.99911370297
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": 4586,
+          "arrival_ps": 8937.999673719332,
+          "required_ps": 4352.000093632569,
+          "measured_ps": 4585.999580086764
+        }
+      ],
+      "restored": true,
+      "incomplete_endpoints": 10
+    },
+    {
+      "case": "masked_bank",
+      "seed": 1,
+      "corner": "worst_spd",
+      "image_sha256": "679d42dc15944e89ea8711a0c5644ea5c2c4bf418b9656dcc4449154e897d9cf",
+      "layout_sha256": "af9379159f6ba69fbe8abc492e8255d80a9c7fd6058fbf0422f0ebb51f37f3d6",
+      "measured": [
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": 88524,
+          "arrival_ps": 18002.998203314746,
+          "required_ps": 106526.99700131052,
+          "measured_ps": 88523.99702163893
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": 7749,
+          "arrival_ps": 15157.99930018602,
+          "required_ps": 7408.999191937937,
+          "measured_ps": 7748.999664158873
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": 88212,
+          "arrival_ps": 17747.996849948322,
+          "required_ps": 105959.99810902867,
+          "measured_ps": 88212.00481179403
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": 8233,
+          "arrival_ps": 15024.998134549605,
+          "required_ps": 6791.999407340654,
+          "measured_ps": 8232.998283119741
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": 88731,
+          "arrival_ps": 17550.998876458834,
+          "required_ps": 106281.99476059308,
+          "measured_ps": 88730.99943684792
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": 7605,
+          "arrival_ps": 14870.99865471464,
+          "required_ps": 7265.999801830958,
+          "measured_ps": 7604.999296972892
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": 89262,
+          "arrival_ps": 17110.000527509328,
+          "required_ps": 106371.99920893181,
+          "measured_ps": 89262.00223413616
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": 6979,
+          "arrival_ps": 14441.999596215283,
+          "required_ps": 7462.999995766495,
+          "measured_ps": 6978.9996004487875
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": 88350,
+          "arrival_ps": 18155.99937060597,
+          "required_ps": 106506.00046346881,
+          "measured_ps": 88349.999316506
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": 7884,
+          "arrival_ps": 15441.997902598814,
+          "required_ps": 7558.00044771604,
+          "measured_ps": 7883.997454882774
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": 88957,
+          "arrival_ps": 17231.998938882498,
+          "required_ps": 106188.9989273368,
+          "measured_ps": 88957.00176481114
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": 7531,
+          "arrival_ps": 14635.999079359863,
+          "required_ps": 7104.999699691916,
+          "measured_ps": 7530.999823757156
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": 87401,
+          "arrival_ps": 18653.99923417499,
+          "required_ps": 106054.9976727998,
+          "measured_ps": 87400.99843862481
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": 8815,
+          "arrival_ps": 15824.998200741902,
+          "required_ps": 7009.999691831581,
+          "measured_ps": 8814.998508910321
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": 87140,
+          "arrival_ps": 19713.999321879783,
+          "required_ps": 106853.99587373468,
+          "measured_ps": 87139.99477549805
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": 8590,
+          "arrival_ps": 16609.998709782303,
+          "required_ps": 8019.999775399356,
+          "measured_ps": 8589.998934382947
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": 86924,
+          "arrival_ps": 19603.00011205618,
+          "required_ps": 106526.99700131052,
+          "measured_ps": 86923.99688925434
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": 8865,
+          "arrival_ps": 16478.999498303892,
+          "required_ps": 7614.000097078133,
+          "measured_ps": 8864.99940122576
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": 88211,
+          "arrival_ps": 18467.99868587823,
+          "required_ps": 106678.99630334432,
+          "measured_ps": 88210.99584110925
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": 7832,
+          "arrival_ps": 15573.998979334647,
+          "required_ps": 7741.9999300332165,
+          "measured_ps": 7831.99904930143
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": 87916,
+          "arrival_ps": 18628.99878801727,
+          "required_ps": 106544.99504880732,
+          "measured_ps": 87915.99270807637
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": 8066,
+          "arrival_ps": 15712.998902017716,
+          "required_ps": 7646.999478083671,
+          "measured_ps": 8065.999423934045
+        }
+      ],
+      "stressed": [
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": -10476,
+          "arrival_ps": 18002.998203314746,
+          "required_ps": 7526.999468154827,
+          "measured_ps": -10475.99873515992
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": 7749,
+          "arrival_ps": 15157.99930018602,
+          "required_ps": 7408.999191937937,
+          "measured_ps": 7748.999664158873
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": -10788,
+          "arrival_ps": 17747.996849948322,
+          "required_ps": 6959.999687694562,
+          "measured_ps": -10787.99716225376
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": 8233,
+          "arrival_ps": 15024.998134549605,
+          "required_ps": 6791.999407340654,
+          "measured_ps": 8232.998283119741
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": -10269,
+          "arrival_ps": 17550.998876458834,
+          "required_ps": 7281.999003794226,
+          "measured_ps": -10268.999872664608
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": 7605,
+          "arrival_ps": 14870.99865471464,
+          "required_ps": 7265.999801830958,
+          "measured_ps": 7604.999296972892
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": -9738,
+          "arrival_ps": 17110.000527509328,
+          "required_ps": 7371.999455330069,
+          "measured_ps": -9738.000628090049
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": 6979,
+          "arrival_ps": 14441.999596215283,
+          "required_ps": 7462.999995766495,
+          "measured_ps": 6978.9996004487875
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": -10650,
+          "arrival_ps": 18155.99937060597,
+          "required_ps": 7505.999377599437,
+          "measured_ps": -10649.999993006531
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": 7884,
+          "arrival_ps": 15441.997902598814,
+          "required_ps": 7558.00044771604,
+          "measured_ps": 7883.997454882774
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": -10043,
+          "arrival_ps": 17231.998938882498,
+          "required_ps": 7188.999617824265,
+          "measured_ps": -10042.999321058232
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": 7531,
+          "arrival_ps": 14635.999079359863,
+          "required_ps": 7104.999699691916,
+          "measured_ps": 7530.999823757156
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": -11599,
+          "arrival_ps": 18653.99923417499,
+          "required_ps": 7054.999695554898,
+          "measured_ps": -11598.999094530882
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": 8815,
+          "arrival_ps": 15824.998200741902,
+          "required_ps": 7009.999691831581,
+          "measured_ps": 8814.998508910321
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": -11860,
+          "arrival_ps": 19713.999321879783,
+          "required_ps": 7854.000116935822,
+          "measured_ps": -11859.99920494396
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": 8590,
+          "arrival_ps": 16609.998709782303,
+          "required_ps": 8019.999775399356,
+          "measured_ps": 8589.998934382947
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": -12076,
+          "arrival_ps": 19603.00011205618,
+          "required_ps": 7526.999468154827,
+          "measured_ps": -12076.000643901352
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": 8865,
+          "arrival_ps": 16478.999498303892,
+          "required_ps": 7614.000097078133,
+          "measured_ps": 8864.99940122576
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": -10789,
+          "arrival_ps": 18467.99868587823,
+          "required_ps": 7678.999658367047,
+          "measured_ps": -10788.999027511181
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": 7832,
+          "arrival_ps": 15573.998979334647,
+          "required_ps": 7741.9999300332165,
+          "measured_ps": 7831.99904930143
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": -11084,
+          "arrival_ps": 18628.99878801727,
+          "required_ps": 7544.99929200847,
+          "measured_ps": -11083.9994960088
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": 8066,
+          "arrival_ps": 15712.998902017716,
+          "required_ps": 7646.999478083671,
+          "measured_ps": 8065.999423934045
+        }
+      ],
+      "restored": true,
+      "incomplete_endpoints": 10
+    },
+    {
+      "case": "masked_bank",
+      "seed": 7,
+      "corner": "best_spd",
+      "image_sha256": "b4a19245263face32d8c3c5e3107a62dc64ac42097cec0f4940814fe1491f0f7",
+      "layout_sha256": "c411a25f4068e4ec410668e49ade9af4da929f25ffbc70617227047986d28677",
+      "measured": [
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": 93931,
+          "arrival_ps": 9952.99842543318,
+          "required_ps": 103883.99118710367,
+          "measured_ps": 93930.9927616705
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": 3998,
+          "arrival_ps": 8406.999540966353,
+          "required_ps": 4408.999831895244,
+          "measured_ps": 3997.9997090711095
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": 93546,
+          "arrival_ps": 10135.999595206613,
+          "required_ps": 103681.99099275444,
+          "measured_ps": 93545.99228572624
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": 4587,
+          "arrival_ps": 8708.99974358963,
+          "required_ps": 4122.000074602283,
+          "measured_ps": 4586.999668987346
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": 93425,
+          "arrival_ps": 10515.998738469534,
+          "required_ps": 103940.99803079371,
+          "measured_ps": 93425.00106868101
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": 4642,
+          "arrival_ps": 9057.998795469757,
+          "required_ps": 4416.00001011011,
+          "measured_ps": 4641.998785359647
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": 91978,
+          "arrival_ps": 11767.999019696163,
+          "required_ps": 103745.9966823917,
+          "measured_ps": 91977.99499816028
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": 5877,
+          "arrival_ps": 10054.998611508381,
+          "required_ps": 4178.000168053586,
+          "measured_ps": 5876.998443454795
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": 93165,
+          "arrival_ps": 10720.9983113421,
+          "required_ps": 103885.99491761852,
+          "measured_ps": 93164.99927081168
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": 4828,
+          "arrival_ps": 9185.99951660326,
+          "required_ps": 4358.000182946853,
+          "measured_ps": 4827.9993336564075
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": 93268,
+          "arrival_ps": 10217.999779627007,
+          "required_ps": 103485.98777909501,
+          "measured_ps": 93267.98533493275
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": 4862,
+          "arrival_ps": 8752.999214323154,
+          "required_ps": 3890.9999666714157,
+          "measured_ps": 4861.999247651738
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": 92820,
+          "arrival_ps": 10560.99918628206,
+          "required_ps": 103380.9979844591,
+          "measured_ps": 92820.00235089072
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": 5376,
+          "arrival_ps": 9120.999067135926,
+          "required_ps": 3744.9998657734795,
+          "measured_ps": 5375.999201362447
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": 93292,
+          "arrival_ps": 10165.999597688824,
+          "required_ps": 103457.99239530606,
+          "measured_ps": 93291.99457397408
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": 4919,
+          "arrival_ps": 8851.999133696609,
+          "required_ps": 3933.000147782195,
+          "measured_ps": 4918.998985914413
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": 94486,
+          "arrival_ps": 9545.999546389794,
+          "required_ps": 104031.9972389625,
+          "measured_ps": 94485.99769257271
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": 3676,
+          "arrival_ps": 8409.9998076681,
+          "required_ps": 4733.9998587858645,
+          "measured_ps": 3675.999948882236
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": 92574,
+          "arrival_ps": 10941.999306623984,
+          "required_ps": 103515.99399882616,
+          "measured_ps": 92573.99824491586
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": 5602,
+          "arrival_ps": 9522.99927803324,
+          "required_ps": 3920.999969153627,
+          "measured_ps": 5601.999308879613
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": 91630,
+          "arrival_ps": 11827.999024660585,
+          "required_ps": 103457.99239530606,
+          "measured_ps": 91629.99248246706
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": 6002,
+          "arrival_ps": 9934.998601579537,
+          "required_ps": 3933.000147782195,
+          "measured_ps": 6001.998453797341
+        }
+      ],
+      "stressed": [
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": -5069,
+          "arrival_ps": 9952.99842543318,
+          "required_ps": 4883.99942710771,
+          "measured_ps": -5068.998998325469
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": 3998,
+          "arrival_ps": 8406.999540966353,
+          "required_ps": 4408.999831895244,
+          "measured_ps": 3997.9997090711095
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": -5454,
+          "arrival_ps": 10135.999595206613,
+          "required_ps": 4681.999676847681,
+          "measured_ps": -5453.999918358932
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": 4587,
+          "arrival_ps": 8708.99974358963,
+          "required_ps": 4122.000074602283,
+          "measured_ps": 4586.999668987346
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": -5575,
+          "arrival_ps": 10515.998738469534,
+          "required_ps": 4941.000053548805,
+          "measured_ps": -5574.998684920729
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": 4642,
+          "arrival_ps": 9057.998795469757,
+          "required_ps": 4416.00001011011,
+          "measured_ps": 4641.998785359647
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": -7022,
+          "arrival_ps": 11767.999019696163,
+          "required_ps": 4746.000037414433,
+          "measured_ps": -7021.99898228173
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": 5877,
+          "arrival_ps": 10054.998611508381,
+          "required_ps": 4178.000168053586,
+          "measured_ps": 5876.998443454795
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": -5835,
+          "arrival_ps": 10720.9983113421,
+          "required_ps": 4886.000048998085,
+          "measured_ps": -5834.9982623440155
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": 4828,
+          "arrival_ps": 9185.99951660326,
+          "required_ps": 4358.000182946853,
+          "measured_ps": 4827.9993336564075
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": -5732,
+          "arrival_ps": 10217.999779627007,
+          "required_ps": 4485.999571812727,
+          "measured_ps": -5732.000207814281
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": 4862,
+          "arrival_ps": 8752.999214323154,
+          "required_ps": 3890.9999666714157,
+          "measured_ps": 4861.999247651738
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": -6180,
+          "arrival_ps": 10560.99918628206,
+          "required_ps": 4381.0000072141975,
+          "measured_ps": -6179.999179067863
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": 5376,
+          "arrival_ps": 9120.999067135926,
+          "required_ps": 3744.9998657734795,
+          "measured_ps": 5375.999201362447
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": -5708,
+          "arrival_ps": 10165.999597688824,
+          "required_ps": 4457.99974713168,
+          "measured_ps": -5707.999850557144
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": 4919,
+          "arrival_ps": 8851.999133696609,
+          "required_ps": 3933.000147782195,
+          "measured_ps": 4918.998985914413
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": -4514,
+          "arrival_ps": 9545.999546389794,
+          "required_ps": 5031.999705806811,
+          "measured_ps": -4513.999840582983
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": 3676,
+          "arrival_ps": 8409.9998076681,
+          "required_ps": 4733.9998587858645,
+          "measured_ps": 3675.999948882236
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": -6426,
+          "arrival_ps": 10941.999306623984,
+          "required_ps": 4515.999574294938,
+          "measured_ps": -6425.999732329046
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": 5602,
+          "arrival_ps": 9522.99927803324,
+          "required_ps": 3920.999969153627,
+          "measured_ps": 5601.999308879613
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": -7370,
+          "arrival_ps": 11827.999024660585,
+          "required_ps": 4457.99974713168,
+          "measured_ps": -7369.999277528905
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": 6002,
+          "arrival_ps": 9934.998601579537,
+          "required_ps": 3933.000147782195,
+          "measured_ps": 6001.998453797341
+        }
+      ],
+      "restored": true,
+      "incomplete_endpoints": 10
+    },
+    {
+      "case": "masked_bank",
+      "seed": 7,
+      "corner": "worst_spd",
+      "image_sha256": "b4a19245263face32d8c3c5e3107a62dc64ac42097cec0f4940814fe1491f0f7",
+      "layout_sha256": "c411a25f4068e4ec410668e49ade9af4da929f25ffbc70617227047986d28677",
+      "measured": [
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": 89319,
+          "arrival_ps": 17342.99992506294,
+          "required_ps": 106661.99301567758,
+          "measured_ps": 89318.99486697148
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": 6951,
+          "arrival_ps": 14608.000142857236,
+          "required_ps": 7656.999478911075,
+          "measured_ps": 6951.000663946161
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": 88209,
+          "arrival_ps": 18068.00042913892,
+          "required_ps": 106276.99964516069,
+          "measured_ps": 88208.99921602177
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": 7944,
+          "arrival_ps": 15177.999301840828,
+          "required_ps": 7234.000065636792,
+          "measured_ps": 7943.999236204036
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": 87747,
+          "arrival_ps": 18998.999706809627,
+          "required_ps": 106745.99337789914,
+          "measured_ps": 87746.99722380319
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": 8102,
+          "arrival_ps": 15902.999805916807,
+          "required_ps": 7800.999846097056,
+          "measured_ps": 8101.99995981975
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": 85274,
+          "arrival_ps": 21118.998105862374,
+          "required_ps": 106392.99574677352,
+          "measured_ps": 85273.99586455431
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": 10244,
+          "arrival_ps": 17579.997901862043,
+          "required_ps": 7335.999807622784,
+          "measured_ps": 10243.99765015005
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": 87449,
+          "arrival_ps": 19217.999636111927,
+          "required_ps": 106666.99523653733,
+          "measured_ps": 87448.9956004254
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": 8396,
+          "arrival_ps": 16066.998398400756,
+          "required_ps": 7670.999835340808,
+          "measured_ps": 8395.998563059948
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": 87745,
+          "arrival_ps": 18178.999638962523,
+          "required_ps": 105923.99490860771,
+          "measured_ps": 87744.99349328835
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": 8455,
+          "arrival_ps": 15268.00019746588,
+          "required_ps": 6812.999497896044,
+          "measured_ps": 8455.000255480627
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": 86654,
+          "arrival_ps": 19083.000069031186,
+          "required_ps": 105736.99427141037,
+          "measured_ps": 86653.99775509286
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": 9533,
+          "arrival_ps": 16050.000439804535,
+          "required_ps": 6516.999828676262,
+          "measured_ps": 9533.000167039063
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": 87394,
+          "arrival_ps": 18477.999574884052,
+          "required_ps": 105871.99739120479,
+          "measured_ps": 87393.99959267757
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": 8893,
+          "arrival_ps": 15657.999341556206,
+          "required_ps": 6764.99922747098,
+          "measured_ps": 8893.000114085226
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": 89422,
+          "arrival_ps": 17484.000025547175,
+          "required_ps": 106905.9933911376,
+          "measured_ps": 89421.99514194726
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": 6735,
+          "arrival_ps": 14776.999179844097,
+          "required_ps": 8041.999954855328,
+          "measured_ps": 6734.999224988769
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": 85924,
+          "arrival_ps": 20022.000057906553,
+          "required_ps": 105945.99331170684,
+          "measured_ps": 85923.99325380029
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": 9843,
+          "arrival_ps": 16728.998630810565,
+          "required_ps": 6885.999326300407,
+          "measured_ps": 9842.999304510158
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": 84994,
+          "arrival_ps": 20878.00154981778,
+          "required_ps": 105871.99739120479,
+          "measured_ps": 84993.99939410068
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": 10573,
+          "arrival_ps": 17337.99948056003,
+          "required_ps": 6764.99922747098,
+          "measured_ps": 10573.000253089049
+        }
+      ],
+      "stressed": [
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": -9681,
+          "arrival_ps": 17342.99992506294,
+          "required_ps": 7661.999035235567,
+          "measured_ps": -9681.000889827374
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": 6951,
+          "arrival_ps": 14608.000142857236,
+          "required_ps": 7656.999478911075,
+          "measured_ps": 6951.000663946161
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": -10791,
+          "arrival_ps": 18068.00042913892,
+          "required_ps": 7276.999891558944,
+          "measured_ps": -10791.000093490766
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": 7944,
+          "arrival_ps": 15177.999301840828,
+          "required_ps": 7234.000065636792,
+          "measured_ps": 7943.999236204036
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": -11253,
+          "arrival_ps": 18998.999706809627,
+          "required_ps": 7745.999397457126,
+          "measured_ps": -11253.000309352501
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": 8102,
+          "arrival_ps": 15902.999805916807,
+          "required_ps": 7800.999846097056,
+          "measured_ps": 8101.99995981975
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": -13726,
+          "arrival_ps": 21118.998105862374,
+          "required_ps": 7392.999101796249,
+          "measured_ps": -13725.999004066125
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": 10244,
+          "arrival_ps": 17579.997901862043,
+          "required_ps": 7335.999807622784,
+          "measured_ps": 10243.99765015005
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": -11551,
+          "arrival_ps": 19217.999636111927,
+          "required_ps": 7666.999479738479,
+          "measured_ps": -11551.000156373448
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": 8396,
+          "arrival_ps": 16066.998398400756,
+          "required_ps": 7670.999835340808,
+          "measured_ps": 8395.998563059948
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": -11255,
+          "arrival_ps": 18178.999638962523,
+          "required_ps": 6923.999595898067,
+          "measured_ps": -11255.000487153666
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": 8455,
+          "arrival_ps": 15268.00019746588,
+          "required_ps": 6812.999497896044,
+          "measured_ps": 8455.000255480627
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": -12346,
+          "arrival_ps": 19083.000069031186,
+          "required_ps": 6736.999402789934,
+          "measured_ps": -12346.000666241252
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": 9533,
+          "arrival_ps": 16050.000439804535,
+          "required_ps": 6516.999828676262,
+          "measured_ps": 9533.000167039063
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": -11606,
+          "arrival_ps": 18477.999574884052,
+          "required_ps": 6871.999413959884,
+          "measured_ps": -11605.999716834958
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": 8893,
+          "arrival_ps": 15657.999341556206,
+          "required_ps": 6764.99922747098,
+          "measured_ps": 8893.000114085226
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": -9578,
+          "arrival_ps": 17484.000025547175,
+          "required_ps": 7905.9994106955855,
+          "measured_ps": -9578.00061485159
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": 6735,
+          "arrival_ps": 14776.999179844097,
+          "required_ps": 8041.999954855328,
+          "measured_ps": 6734.999224988769
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": -13076,
+          "arrival_ps": 20022.000057906553,
+          "required_ps": 6945.999775354039,
+          "measured_ps": -13076.000726641723
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": 9843,
+          "arrival_ps": 16728.998630810565,
+          "required_ps": 6885.999326300407,
+          "measured_ps": 9842.999304510158
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": -14006,
+          "arrival_ps": 20878.00154981778,
+          "required_ps": 6871.999413959884,
+          "measured_ps": -14006.001691768688
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": 10573,
+          "arrival_ps": 17337.99948056003,
+          "required_ps": 6764.99922747098,
+          "measured_ps": 10573.000253089049
+        }
+      ],
+      "restored": true,
+      "incomplete_endpoints": 10
+    },
+    {
+      "case": "masked_bank",
+      "seed": 41,
+      "corner": "best_spd",
+      "image_sha256": "a4f3c4822c7725fe4435231edb012eb4faf2927595dd8e66445c95ede25c8166",
+      "layout_sha256": "2c4bd06e5895485f192924ff0a1b20166a6971eabcf7cd133ac43bf425e70d59",
+      "measured": [
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": 94022,
+          "arrival_ps": 9784.9994773469,
+          "required_ps": 103806.99677625671,
+          "measured_ps": 94021.99907526665
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": 4224,
+          "arrival_ps": 8444.999366474804,
+          "required_ps": 4220.999993975738,
+          "measured_ps": 4223.999372499065
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": 93559,
+          "arrival_ps": 10370.99917056139,
+          "required_ps": 103929.99882924414,
+          "measured_ps": 93559.00232321801
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": 4454,
+          "arrival_ps": 8867.998779749087,
+          "required_ps": 4413.999832308946,
+          "measured_ps": 4453.998947440141
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": 93644,
+          "arrival_ps": 9926.999666731717,
+          "required_ps": 103570.990006574,
+          "measured_ps": 93643.99033984228
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": 4687,
+          "arrival_ps": 8709.998944311792,
+          "required_ps": 4023.0001552288286,
+          "measured_ps": 4686.998789082963
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": 92186,
+          "arrival_ps": 11020.999224342631,
+          "required_ps": 103206.99317389881,
+          "measured_ps": 92185.99217319934
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": 5884,
+          "arrival_ps": 9444.998561036755,
+          "required_ps": 3560.9999393670932,
+          "measured_ps": 5883.998621669662
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": 94268,
+          "arrival_ps": 9780.999121744571,
+          "required_ps": 104049.00052662924,
+          "measured_ps": 94268.00318124151
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": 3824,
+          "arrival_ps": 8453.999278401625,
+          "required_ps": 4629.999938998708,
+          "measured_ps": 3823.999339402917
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": 93026,
+          "arrival_ps": 10252.99933843371,
+          "required_ps": 103278.99957474074,
+          "measured_ps": 93026.00290084229
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": 5110,
+          "arrival_ps": 8728.000544522274,
+          "required_ps": 3617.9998996743734,
+          "measured_ps": 5110.000422803296
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": 91716,
+          "arrival_ps": 11490.999263230606,
+          "required_ps": 103206.99317389881,
+          "measured_ps": 91715.99657520346
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": 6076,
+          "arrival_ps": 9636.99875455859,
+          "required_ps": 3560.9999393670932,
+          "measured_ps": 6075.998815191497
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": 94231,
+          "arrival_ps": 9635.998665658008,
+          "required_ps": 103866.98789943694,
+          "measured_ps": 94230.99101013577
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": 3940,
+          "arrival_ps": 8350.99900342584,
+          "required_ps": 4411.000009696409,
+          "measured_ps": 3939.998993729432
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": 93891,
+          "arrival_ps": 9315.998639181089,
+          "required_ps": 103206.99317389881,
+          "measured_ps": 93890.99631107456
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": 4569,
+          "arrival_ps": 8129.998896322377,
+          "required_ps": 3560.9999393670932,
+          "measured_ps": 4568.998956955284
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": 93426,
+          "arrival_ps": 10575.999631612376,
+          "required_ps": 104001.99812465871,
+          "measured_ps": 93425.99582851108
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": 4506,
+          "arrival_ps": 9027.998792987546,
+          "required_ps": 4522.000107698432,
+          "measured_ps": 4505.998685289114
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": 94033,
+          "arrival_ps": 9896.998776071086,
+          "required_ps": 103929.99172381678,
+          "measured_ps": 94032.99117138886
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": 4211,
+          "arrival_ps": 8675.999474405671,
+          "required_ps": 4464.999925346547,
+          "measured_ps": 4210.999549059125
+        }
+      ],
+      "stressed": [
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": -4978,
+          "arrival_ps": 9784.9994773469,
+          "required_ps": 4806.999687190228,
+          "measured_ps": -4977.999790156673
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": 4224,
+          "arrival_ps": 8444.999366474804,
+          "required_ps": 4220.999993975738,
+          "measured_ps": 4223.999372499065
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": -5441,
+          "arrival_ps": 10370.99917056139,
+          "required_ps": 4929.999963820819,
+          "measured_ps": -5440.999206740571
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": 4454,
+          "arrival_ps": 8867.998779749087,
+          "required_ps": 4413.999832308946,
+          "measured_ps": 4453.998947440141
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": -5356,
+          "arrival_ps": 9926.999666731717,
+          "required_ps": 4570.999578845658,
+          "measured_ps": -5356.000087886059
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": 4687,
+          "arrival_ps": 8709.998944311792,
+          "required_ps": 4023.0001552288286,
+          "measured_ps": 4686.998789082963
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": -6814,
+          "arrival_ps": 11020.999224342631,
+          "required_ps": 4206.999637546005,
+          "measured_ps": -6813.999586796626
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": 5884,
+          "arrival_ps": 9444.998561036755,
+          "required_ps": 3560.9999393670932,
+          "measured_ps": 5883.998621669662
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": -4732,
+          "arrival_ps": 9780.999121744571,
+          "required_ps": 5048.999884849081,
+          "measured_ps": -4731.99923689549
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": 3824,
+          "arrival_ps": 8453.999278401625,
+          "required_ps": 4629.999938998708,
+          "measured_ps": 3823.999339402917
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": -5974,
+          "arrival_ps": 10252.99933843371,
+          "required_ps": 4278.999821138996,
+          "measured_ps": -5973.999517294715
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": 5110,
+          "arrival_ps": 8728.000544522274,
+          "required_ps": 3617.9998996743734,
+          "measured_ps": 5110.000422803296
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": -7284,
+          "arrival_ps": 11490.999263230606,
+          "required_ps": 4206.999637546005,
+          "measured_ps": -7283.999625684601
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": 6076,
+          "arrival_ps": 9636.99875455859,
+          "required_ps": 3560.9999393670932,
+          "measured_ps": 6075.998815191497
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": -4769,
+          "arrival_ps": 9635.998665658008,
+          "required_ps": 4866.99969215465,
+          "measured_ps": -4768.998973503358
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": 3940,
+          "arrival_ps": 8350.99900342584,
+          "required_ps": 4411.000009696409,
+          "measured_ps": 3939.998993729432
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": -5109,
+          "arrival_ps": 9315.998639181089,
+          "required_ps": 4206.999637546005,
+          "measured_ps": -5108.999001635084
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": 4569,
+          "arrival_ps": 8129.998896322377,
+          "required_ps": 3560.9999393670932,
+          "measured_ps": 4568.998956955284
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": -5574,
+          "arrival_ps": 10575.999631612376,
+          "required_ps": 5002.00014741381,
+          "measured_ps": -5573.999484198566
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": 4506,
+          "arrival_ps": 9027.998792987546,
+          "required_ps": 4522.000107698432,
+          "measured_ps": 4505.998685289114
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": -4967,
+          "arrival_ps": 9896.998776071086,
+          "required_ps": 4929.999963820819,
+          "measured_ps": -4966.998812250267
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": 4211,
+          "arrival_ps": 8675.999474405671,
+          "required_ps": 4464.999925346547,
+          "measured_ps": 4210.999549059125
+        }
+      ],
+      "restored": true,
+      "incomplete_endpoints": 10
+    },
+    {
+      "case": "masked_bank",
+      "seed": 41,
+      "corner": "worst_spd",
+      "image_sha256": "a4f3c4822c7725fe4435231edb012eb4faf2927595dd8e66445c95ede25c8166",
+      "layout_sha256": "2c4bd06e5895485f192924ff0a1b20166a6971eabcf7cd133ac43bf425e70d59",
+      "measured": [
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": 89215,
+          "arrival_ps": 17311.998945501728,
+          "required_ps": 106526.99700131052,
+          "measured_ps": 89214.99983216563
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": 7244,
+          "arrival_ps": 14652.998814312923,
+          "required_ps": 7408.999191937937,
+          "measured_ps": 7243.999622374986
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": 88454,
+          "arrival_ps": 18268.998758230737,
+          "required_ps": 106723.00021496994,
+          "measured_ps": 88454.0014567392
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": 7597,
+          "arrival_ps": 15399.999497844874,
+          "required_ps": 7803.000023898221,
+          "measured_ps": 7596.999473946653
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": 87979,
+          "arrival_ps": 18075.9975876299,
+          "required_ps": 106054.9976727998,
+          "measured_ps": 87979.00363788358
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": 8258,
+          "arrival_ps": 15305.998246617492,
+          "required_ps": 7047.999517340031,
+          "measured_ps": 8257.99872927746
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": 85899,
+          "arrival_ps": 19522.99832908011,
+          "required_ps": 105421.9964657932,
+          "measured_ps": 85898.99636035625
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": 10263,
+          "arrival_ps": 16436.999317193113,
+          "required_ps": 6173.999533842789,
+          "measured_ps": 10262.999339261114
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": 89497,
+          "arrival_ps": 17413.99913157693,
+          "required_ps": 106910.99561199735,
+          "measured_ps": 89496.99292770674
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": 6673,
+          "arrival_ps": 14726.999175707078,
+          "required_ps": 8054.000133483896,
+          "measured_ps": 6672.999042223182
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": 87456,
+          "arrival_ps": 18099.999721243876,
+          "required_ps": 105555.9977203302,
+          "measured_ps": 87456.0015518
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": 8940,
+          "arrival_ps": 15208.998505045201,
+          "required_ps": 6268.999541703124,
+          "measured_ps": 8939.998963342077
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": 85614,
+          "arrival_ps": 19807.998796750326,
+          "required_ps": 105421.9964657932,
+          "measured_ps": 85613.99766904287
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": 10400,
+          "arrival_ps": 16573.999062075018,
+          "required_ps": 6173.999533842789,
+          "measured_ps": 10399.999084143019
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": 89345,
+          "arrival_ps": 17226.998494379586,
+          "required_ps": 106571.9956727662,
+          "measured_ps": 89344.99362567294
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": 6934,
+          "arrival_ps": 14612.998811003308,
+          "required_ps": 7678.999658367047,
+          "measured_ps": 6933.999152636261
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": 88580,
+          "arrival_ps": 16841.999794792173,
+          "required_ps": 105421.9964657932,
+          "measured_ps": 88579.99489464419
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": 8121,
+          "arrival_ps": 14294.998962327554,
+          "required_ps": 6173.999533842789,
+          "measured_ps": 8120.998984395555
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": 87962,
+          "arrival_ps": 18860.9980966703,
+          "required_ps": 106822.99489417346,
+          "measured_ps": 87961.99324478948
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": 7981,
+          "arrival_ps": 15861.99971370661,
+          "required_ps": 7880.999852716286,
+          "measured_ps": 7980.999860990323
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": 88728,
+          "arrival_ps": 17960.999798560806,
+          "required_ps": 106688.99363963646,
+          "measured_ps": 88727.99384107566
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": 7474,
+          "arrival_ps": 15259.999486261222,
+          "required_ps": 7785.999400766741,
+          "measured_ps": 7474.000085494481
+        }
+      ],
+      "stressed": [
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": -9785,
+          "arrival_ps": 17311.998945501728,
+          "required_ps": 7526.999468154827,
+          "measured_ps": -9784.9994773469
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 35,
+          "expected_ps": 7244,
+          "arrival_ps": 14652.998814312923,
+          "required_ps": 7408.999191937937,
+          "measured_ps": 7243.999622374986
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": -10546,
+          "arrival_ps": 18268.998758230737,
+          "required_ps": 7722.999129100572,
+          "measured_ps": -10545.999629130165
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 57,
+          "expected_ps": 7597,
+          "arrival_ps": 15399.999497844874,
+          "required_ps": 7803.000023898221,
+          "measured_ps": 7596.999473946653
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": -11021,
+          "arrival_ps": 18075.9975876299,
+          "required_ps": 7054.999695554898,
+          "measured_ps": -11020.997447985792
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 58,
+          "expected_ps": 8258,
+          "arrival_ps": 15305.998246617492,
+          "required_ps": 7047.999517340031,
+          "measured_ps": 8257.99872927746
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": -13101,
+          "arrival_ps": 19522.99832908011,
+          "required_ps": 6421.999376726717,
+          "measured_ps": -13100.999396442603
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 59,
+          "expected_ps": 10263,
+          "arrival_ps": 16436.999317193113,
+          "required_ps": 6173.999533842789,
+          "measured_ps": 10262.999339261114
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": -9503,
+          "arrival_ps": 17413.99913157693,
+          "required_ps": 7910.999855198497,
+          "measured_ps": -9502.999276378432
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 60,
+          "expected_ps": 6673,
+          "arrival_ps": 14726.999175707078,
+          "required_ps": 8054.000133483896,
+          "measured_ps": 6672.999042223182
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": -11544,
+          "arrival_ps": 18099.999721243876,
+          "required_ps": 6555.999298996085,
+          "measured_ps": -11544.000422247791
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 61,
+          "expected_ps": 8940,
+          "arrival_ps": 15208.998505045201,
+          "required_ps": 6268.999541703124,
+          "measured_ps": 8939.998963342077
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": -13386,
+          "arrival_ps": 19807.998796750326,
+          "required_ps": 6421.999376726717,
+          "measured_ps": -13385.999864112819
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 62,
+          "expected_ps": 10400,
+          "arrival_ps": 16573.999062075018,
+          "required_ps": 6173.999533842789,
+          "measured_ps": 10399.999084143019
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": -9655,
+          "arrival_ps": 17226.998494379586,
+          "required_ps": 7571.999915967353,
+          "measured_ps": -9654.998578412233
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 63,
+          "expected_ps": 6934,
+          "arrival_ps": 14612.998811003308,
+          "required_ps": 7678.999658367047,
+          "measured_ps": 6933.999152636261
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": -10420,
+          "arrival_ps": 16841.999794792173,
+          "required_ps": 6421.999376726717,
+          "measured_ps": -10420.000862154666
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 64,
+          "expected_ps": 8121,
+          "arrival_ps": 14294.998962327554,
+          "required_ps": 6173.999533842789,
+          "measured_ps": 8120.998984395555
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": -11038,
+          "arrival_ps": 18860.9980966703,
+          "required_ps": 7822.999137374609,
+          "measured_ps": -11037.998959295692
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 65,
+          "expected_ps": 7981,
+          "arrival_ps": 15861.99971370661,
+          "required_ps": 7880.999852716286,
+          "measured_ps": 7980.999860990323
+        },
+        {
+          "check": "setup",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": -10272,
+          "arrival_ps": 17960.999798560806,
+          "required_ps": 7688.999659194451,
+          "measured_ps": -10272.000139366355
+        },
+        {
+          "check": "hold",
+          "launch": 35,
+          "capture": 66,
+          "expected_ps": 7474,
+          "arrival_ps": 15259.999486261222,
+          "required_ps": 7785.999400766741,
+          "measured_ps": 7474.000085494481
+        }
+      ],
+      "restored": true,
+      "incomplete_endpoints": 10
+    }
+  ],
+  "signoff": "not_verified"
+}

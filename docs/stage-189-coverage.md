@@ -51,6 +51,25 @@
 
 **输入延迟链与 IOES 是两处硬件。** [UG1001 2025-03 第 17 页](https://www.colognechip.com/docs/ug1001-gatemate1-primitives-library-latest.pdf#page=17)和[第 20 页](https://www.colognechip.com/docs/ug1001-gatemate1-primitives-library-latest.pdf#page=20)规定参数加一才是级数。[独热设置](https://github.com/YosysHQ/nextpnr/blob/4f840b1d7d5fddc0f15aebb8126e65423e70dfd6/himbaechel/uarch/gatemate/pack_io.cc#L258-L269)为 1 表示一级。逐脚从[镜像字段](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/libgm/src/TileBitDatabase.cpp#L241-L265)查延迟链，再按每个接收脚的首个开关核对 IOES 平面及 [IOSEL.IN1 或 IN2 驱动](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/die.py#L4218-L4223)。延迟链是否已计入缓冲器模型、IOES 是否有相邻覆盖依据都待核实，故不重复加时，也不消去缺项。另据 [nextpnr #1814](https://github.com/YosysHQ/nextpnr/pull/1814)，IOSEL 内的寄存器借用了 CPE 的近似约束；本轮引脚没有启用这些寄存器，不能靠换成寄存模式得到签核。
 
+### 复测：同一引脚走了不同的输入支路
+
+2027-01-01 UTC，[Actions 53184742594](https://github.com/DreamZora/xumi/actions/runs/53184742594) 用 [`c754cbb0`](https://github.com/DreamZora/xumi/tree/c754cbb01ed38a5c9b26a5ef2e2d65457e01bcf37d4cb7f70a54ca820317ba65) 的 [GateMate 原生镜像](https://github.com/DreamZora/xumi/actions/runs/53184742594/job/164696298939)复核上述三份原表和控制位。[逐脚记录](../experiments/stage189/coverage/evidence/53184742594/gatemate/stage189-coverage.json)中计数器 7 个、掩码 RAM 55 个活动脚在三次布局里均为一级延迟。三份 RAM 均选 `RAM_X2Y4_H` 的 A0，由 GLB0 直送 CLOCK1。以下按接收脚计数，扇出共享同一选择位时不重复计位。
+
+| 设计 | 种子 | 来自 IN1 的接收脚 | 来自 IN2 的接收脚 | 不同 IOES 选择位 |
+| --- | ---: | ---: | ---: | ---: |
+| 计数器 | 1 | 12 | 0 | 2 |
+| 计数器 | 7 | 4 | 8 | 2 |
+| 计数器 | 41 | 12 | 0 | 3 |
+| 掩码 RAM | 1 | 43 | 4 | 34 |
+| 掩码 RAM | 7 | 43 | 4 | 34 |
+| 掩码 RAM | 41 | 30 | 17 | 34 |
+
+种子 7 的计数器中，`en` 从 `IO_NB_A0` 经平面 4 的 IN2 驱动 8 个接收脚。只反转解码后的配置位 2644171，驱动就变成 (161,69) 的 `SB_BIG.P04.Y1`。三份原表分别拒绝错沿标签和时钟号 329 错指；六份镜像的独热值和 IOES 来源反例、三份 RAM 将选钟改为 `0x33` 或置反相位的反例也都被检出，恢复后原值一致。不能因两路逻辑等价而只查 IN1。
+
+[原生分析](../experiments/stage189/coverage/evidence/53184742594/gatemate/stage189-bound.json)和 [OpenSTA 2.0.17](../experiments/stage189/coverage/evidence/53184742594/gatemate/stage189-sta.json)再次核对同一范围的 180 项，最大绝对差 0.01467 ps。两角时序仍为 `incomplete`。本轮 [iCE40 的 18 份回放](../experiments/stage189/coverage/evidence/53184742594/ice40/stage189-coverage.json)也保留原来的负沿写与主钟缺项。
+
+若要补齐时序，还需厂家说明 IOES 与前后段的计费边界、GLB0 到 RAM 的实际时延、各单元的脉宽要求，并由工程给出 I/O 环境及预算。[厂家 1.8 V IBIS Rev 1.0](https://colognechip.com/downloads/ibis/rio25_zg_gpio_lvds_1d80v.ibs)列出的是一对焊盘和供电，未给出 FBGA324 的逐脚封装参数；[回放模型的 I/O 缓冲](https://github.com/YosysHQ/prjpeppercorn-test-cases/blob/d803f0b5b5578d0452d0db894e43ee31fb01ffa0/cpesim.v#L104-L116)仅传递逻辑值。两者都不能补这些时延。
+
 ## iCE40：缺失的部位不是整个时钟入口
 
 [IceStorm 的时序边清单](https://github.com/YosysHQ/icestorm/blob/3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7/icefuzz/tmedges.txt#L166)和 [Lattice iCEcube2 时钟路径示例](https://www.latticesemi.com/-/media/LatticeSemi/Documents/UserManuals/EI/iCEcube2201602UserGuide.ashx?document_id=51567#page=146)表明专用输入与布线逻辑驱动的全局缓冲不同。下面按[原始记录](https://github.com/YosysHQ/icestorm/blob/3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7/icefuzz/timings_hx8k.txt)分别向外舍入，单位 ps。
