@@ -1,0 +1,1037 @@
+# CC0 X-Ray DB artix7, 0a0addedd73e7e4139d52a6d8db4258763e0f1f3
+# Internal projection only. No pads, timing qualification or configuration transport.
+# FAR 0x00400100 + minor 20..35, words 51..52, each in ascending bit order.
+schema = 2
+part = "xc7a50t-grid-X2Y25-O6-window"
+package = "internal-no-pads"
+revision = "xray-0a0added-1"
+requires = ["logic", "routing"]
+bits = 1024
+resources = [
+    "SLICE_X0Y25.A6LUT", "SLICE_X0Y25.B6LUT", "SLICE_X0Y25.C6LUT", "SLICE_X0Y25.D6LUT",
+    "SLICE_X1Y25.A6LUT", "SLICE_X1Y25.B6LUT", "SLICE_X1Y25.C6LUT", "SLICE_X1Y25.D6LUT",
+]
+wires = [
+    "CLBLL_LL_A1", "CLBLL_LL_A2", "CLBLL_LL_A3", "CLBLL_LL_A4", "CLBLL_LL_A5", "CLBLL_LL_A6", "CLBLL_LL_A",
+    "CLBLL_LL_B1", "CLBLL_LL_B2", "CLBLL_LL_B3", "CLBLL_LL_B4", "CLBLL_LL_B5", "CLBLL_LL_B6", "CLBLL_LL_B",
+    "CLBLL_LL_C1", "CLBLL_LL_C2", "CLBLL_LL_C3", "CLBLL_LL_C4", "CLBLL_LL_C5", "CLBLL_LL_C6", "CLBLL_LL_C",
+    "CLBLL_LL_D1", "CLBLL_LL_D2", "CLBLL_LL_D3", "CLBLL_LL_D4", "CLBLL_LL_D5", "CLBLL_LL_D6", "CLBLL_LL_D",
+    "CLBLL_L_A1", "CLBLL_L_A2", "CLBLL_L_A3", "CLBLL_L_A4", "CLBLL_L_A5", "CLBLL_L_A6", "CLBLL_L_A",
+    "CLBLL_L_B1", "CLBLL_L_B2", "CLBLL_L_B3", "CLBLL_L_B4", "CLBLL_L_B5", "CLBLL_L_B6", "CLBLL_L_B",
+    "CLBLL_L_C1", "CLBLL_L_C2", "CLBLL_L_C3", "CLBLL_L_C4", "CLBLL_L_C5", "CLBLL_L_C6", "CLBLL_L_C",
+    "CLBLL_L_D1", "CLBLL_L_D2", "CLBLL_L_D3", "CLBLL_L_D4", "CLBLL_L_D5", "CLBLL_L_D6", "CLBLL_L_D",
+    "LOGIC_OUTS_L8", "LOGIC_OUTS_L9", "LOGIC_OUTS_L10", "LOGIC_OUTS_L11", "LOGIC_OUTS_L12", "LOGIC_OUTS_L13", "LOGIC_OUTS_L14", "LOGIC_OUTS_L15",
+    "IMUX_L0", "IMUX_L1", "IMUX_L2", "IMUX_L3", "IMUX_L4", "IMUX_L5", "IMUX_L6", "IMUX_L7",
+    "IMUX_L8", "IMUX_L9", "IMUX_L10", "IMUX_L11", "IMUX_L12", "IMUX_L13", "IMUX_L14", "IMUX_L15",
+    "IMUX_L16", "IMUX_L17", "IMUX_L18", "IMUX_L19", "IMUX_L20", "IMUX_L21", "IMUX_L22", "IMUX_L23",
+    "IMUX_L24", "IMUX_L25", "IMUX_L26", "IMUX_L27", "IMUX_L28", "IMUX_L29", "IMUX_L30", "IMUX_L31",
+    "IMUX_L32", "IMUX_L33", "IMUX_L34", "IMUX_L35", "IMUX_L36", "IMUX_L37", "IMUX_L38", "IMUX_L39",
+    "IMUX_L40", "IMUX_L41", "IMUX_L42", "IMUX_L43", "IMUX_L44", "IMUX_L45", "IMUX_L46", "IMUX_L47",
+]
+
+# Internal snapshot only, not an XC7 bitstream.
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+frames = [{source = [0, 128]}]
+
+[modes.lut6]
+role = "logic"
+inputs = ["I0", "I1", "I2", "I3", "I4", "I5"]
+output = "O6"
+result = "init"
+
+[[modes.lut6.nodes]]
+name = "init"
+op = "table"
+address = ["I0", "I1", "I2", "I3", "I4", "I5"]
+offsets = [
+    15, 79, 14, 78, 13, 77, 12, 76, 207, 143, 206, 142, 205, 141, 204, 140,
+    11, 75, 10, 74, 9, 73, 8, 72, 203, 139, 202, 138, 201, 137, 200, 136,
+    7, 71, 6, 70, 5, 69, 4, 68, 199, 135, 198, 134, 197, 133, 196, 132,
+    3, 67, 2, 66, 1, 65, 0, 64, 195, 131, 194, 130, 193, 129, 192, 128,
+]
+
+[[sites]]
+name = "SLICE_X0Y25.A6LUT"
+mode = "lut6"
+x = 0
+y = 25
+resources = ["SLICE_X0Y25.A6LUT"]
+base = 768
+pins = {I0 = "CLBLL_LL_A1", I1 = "CLBLL_LL_A2", I2 = "CLBLL_LL_A3", I3 = "CLBLL_LL_A4", I4 = "CLBLL_LL_A5", I5 = "CLBLL_LL_A6", O6 = "CLBLL_LL_A"}
+
+[[sites]]
+name = "SLICE_X0Y25.B6LUT"
+mode = "lut6"
+x = 0
+y = 25
+resources = ["SLICE_X0Y25.B6LUT"]
+base = 784
+pins = {I0 = "CLBLL_LL_B1", I1 = "CLBLL_LL_B2", I2 = "CLBLL_LL_B3", I3 = "CLBLL_LL_B4", I4 = "CLBLL_LL_B5", I5 = "CLBLL_LL_B6", O6 = "CLBLL_LL_B"}
+
+[[sites]]
+name = "SLICE_X0Y25.C6LUT"
+mode = "lut6"
+x = 0
+y = 25
+resources = ["SLICE_X0Y25.C6LUT"]
+base = 800
+pins = {I0 = "CLBLL_LL_C1", I1 = "CLBLL_LL_C2", I2 = "CLBLL_LL_C3", I3 = "CLBLL_LL_C4", I4 = "CLBLL_LL_C5", I5 = "CLBLL_LL_C6", O6 = "CLBLL_LL_C"}
+
+[[sites]]
+name = "SLICE_X0Y25.D6LUT"
+mode = "lut6"
+x = 0
+y = 25
+resources = ["SLICE_X0Y25.D6LUT"]
+base = 816
+pins = {I0 = "CLBLL_LL_D1", I1 = "CLBLL_LL_D2", I2 = "CLBLL_LL_D3", I3 = "CLBLL_LL_D4", I4 = "CLBLL_LL_D5", I5 = "CLBLL_LL_D6", O6 = "CLBLL_LL_D"}
+
+[[sites]]
+name = "SLICE_X1Y25.A6LUT"
+mode = "lut6"
+x = 1
+y = 25
+resources = ["SLICE_X1Y25.A6LUT"]
+base = 384
+pins = {I0 = "CLBLL_L_A1", I1 = "CLBLL_L_A2", I2 = "CLBLL_L_A3", I3 = "CLBLL_L_A4", I4 = "CLBLL_L_A5", I5 = "CLBLL_L_A6", O6 = "CLBLL_L_A"}
+
+[[sites]]
+name = "SLICE_X1Y25.B6LUT"
+mode = "lut6"
+x = 1
+y = 25
+resources = ["SLICE_X1Y25.B6LUT"]
+base = 400
+pins = {I0 = "CLBLL_L_B1", I1 = "CLBLL_L_B2", I2 = "CLBLL_L_B3", I3 = "CLBLL_L_B4", I4 = "CLBLL_L_B5", I5 = "CLBLL_L_B6", O6 = "CLBLL_L_B"}
+
+[[sites]]
+name = "SLICE_X1Y25.C6LUT"
+mode = "lut6"
+x = 1
+y = 25
+resources = ["SLICE_X1Y25.C6LUT"]
+base = 416
+pins = {I0 = "CLBLL_L_C1", I1 = "CLBLL_L_C2", I2 = "CLBLL_L_C3", I3 = "CLBLL_L_C4", I4 = "CLBLL_L_C5", I5 = "CLBLL_L_C6", O6 = "CLBLL_L_C"}
+
+[[sites]]
+name = "SLICE_X1Y25.D6LUT"
+mode = "lut6"
+x = 1
+y = 25
+resources = ["SLICE_X1Y25.D6LUT"]
+base = 432
+pins = {I0 = "CLBLL_L_D1", I1 = "CLBLL_L_D2", I2 = "CLBLL_L_D3", I3 = "CLBLL_L_D4", I4 = "CLBLL_L_D5", I5 = "CLBLL_L_D6", O6 = "CLBLL_L_D"}
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_A1.CLBLL_IMUX6"
+from = "IMUX_L6"
+to = "CLBLL_L_A1"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_A2.CLBLL_IMUX3"
+from = "IMUX_L3"
+to = "CLBLL_L_A2"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_A3.CLBLL_IMUX0"
+from = "IMUX_L0"
+to = "CLBLL_L_A3"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_A4.CLBLL_IMUX10"
+from = "IMUX_L10"
+to = "CLBLL_L_A4"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_A5.CLBLL_IMUX9"
+from = "IMUX_L9"
+to = "CLBLL_L_A5"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_A6.CLBLL_IMUX5"
+from = "IMUX_L5"
+to = "CLBLL_L_A6"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_B1.CLBLL_IMUX14"
+from = "IMUX_L14"
+to = "CLBLL_L_B1"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_B2.CLBLL_IMUX19"
+from = "IMUX_L19"
+to = "CLBLL_L_B2"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_B3.CLBLL_IMUX16"
+from = "IMUX_L16"
+to = "CLBLL_L_B3"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_B4.CLBLL_IMUX26"
+from = "IMUX_L26"
+to = "CLBLL_L_B4"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_B5.CLBLL_IMUX25"
+from = "IMUX_L25"
+to = "CLBLL_L_B5"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_B6.CLBLL_IMUX13"
+from = "IMUX_L13"
+to = "CLBLL_L_B6"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_C1.CLBLL_IMUX33"
+from = "IMUX_L33"
+to = "CLBLL_L_C1"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_C2.CLBLL_IMUX20"
+from = "IMUX_L20"
+to = "CLBLL_L_C2"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_C3.CLBLL_IMUX23"
+from = "IMUX_L23"
+to = "CLBLL_L_C3"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_C4.CLBLL_IMUX21"
+from = "IMUX_L21"
+to = "CLBLL_L_C4"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_C5.CLBLL_IMUX30"
+from = "IMUX_L30"
+to = "CLBLL_L_C5"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_C6.CLBLL_IMUX34"
+from = "IMUX_L34"
+to = "CLBLL_L_C6"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_D1.CLBLL_IMUX41"
+from = "IMUX_L41"
+to = "CLBLL_L_D1"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_D2.CLBLL_IMUX36"
+from = "IMUX_L36"
+to = "CLBLL_L_D2"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_D3.CLBLL_IMUX39"
+from = "IMUX_L39"
+to = "CLBLL_L_D3"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_D4.CLBLL_IMUX37"
+from = "IMUX_L37"
+to = "CLBLL_L_D4"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_D5.CLBLL_IMUX46"
+from = "IMUX_L46"
+to = "CLBLL_L_D5"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_L_D6.CLBLL_IMUX42"
+from = "IMUX_L42"
+to = "CLBLL_L_D6"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_A1.CLBLL_IMUX7"
+from = "IMUX_L7"
+to = "CLBLL_LL_A1"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_A2.CLBLL_IMUX2"
+from = "IMUX_L2"
+to = "CLBLL_LL_A2"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_A3.CLBLL_IMUX1"
+from = "IMUX_L1"
+to = "CLBLL_LL_A3"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_A4.CLBLL_IMUX11"
+from = "IMUX_L11"
+to = "CLBLL_LL_A4"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_A5.CLBLL_IMUX8"
+from = "IMUX_L8"
+to = "CLBLL_LL_A5"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_A6.CLBLL_IMUX4"
+from = "IMUX_L4"
+to = "CLBLL_LL_A6"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_B1.CLBLL_IMUX15"
+from = "IMUX_L15"
+to = "CLBLL_LL_B1"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_B2.CLBLL_IMUX18"
+from = "IMUX_L18"
+to = "CLBLL_LL_B2"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_B3.CLBLL_IMUX17"
+from = "IMUX_L17"
+to = "CLBLL_LL_B3"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_B4.CLBLL_IMUX27"
+from = "IMUX_L27"
+to = "CLBLL_LL_B4"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_B5.CLBLL_IMUX24"
+from = "IMUX_L24"
+to = "CLBLL_LL_B5"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_B6.CLBLL_IMUX12"
+from = "IMUX_L12"
+to = "CLBLL_LL_B6"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_C1.CLBLL_IMUX32"
+from = "IMUX_L32"
+to = "CLBLL_LL_C1"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_C2.CLBLL_IMUX29"
+from = "IMUX_L29"
+to = "CLBLL_LL_C2"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_C3.CLBLL_IMUX22"
+from = "IMUX_L22"
+to = "CLBLL_LL_C3"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_C4.CLBLL_IMUX28"
+from = "IMUX_L28"
+to = "CLBLL_LL_C4"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_C5.CLBLL_IMUX31"
+from = "IMUX_L31"
+to = "CLBLL_LL_C5"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_C6.CLBLL_IMUX35"
+from = "IMUX_L35"
+to = "CLBLL_LL_C6"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_D1.CLBLL_IMUX40"
+from = "IMUX_L40"
+to = "CLBLL_LL_D1"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_D2.CLBLL_IMUX45"
+from = "IMUX_L45"
+to = "CLBLL_LL_D2"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_D3.CLBLL_IMUX38"
+from = "IMUX_L38"
+to = "CLBLL_LL_D3"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_D4.CLBLL_IMUX44"
+from = "IMUX_L44"
+to = "CLBLL_LL_D4"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_D5.CLBLL_IMUX47"
+from = "IMUX_L47"
+to = "CLBLL_LL_D5"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LL_D6.CLBLL_IMUX43"
+from = "IMUX_L43"
+to = "CLBLL_LL_D6"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LOGIC_OUTS8.CLBLL_L_A"
+from = "CLBLL_L_A"
+to = "LOGIC_OUTS_L8"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LOGIC_OUTS9.CLBLL_L_B"
+from = "CLBLL_L_B"
+to = "LOGIC_OUTS_L9"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LOGIC_OUTS10.CLBLL_L_C"
+from = "CLBLL_L_C"
+to = "LOGIC_OUTS_L10"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LOGIC_OUTS11.CLBLL_L_D"
+from = "CLBLL_L_D"
+to = "LOGIC_OUTS_L11"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LOGIC_OUTS12.CLBLL_LL_A"
+from = "CLBLL_LL_A"
+to = "LOGIC_OUTS_L12"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LOGIC_OUTS13.CLBLL_LL_B"
+from = "CLBLL_LL_B"
+to = "LOGIC_OUTS_L13"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LOGIC_OUTS14.CLBLL_LL_C"
+from = "CLBLL_LL_C"
+to = "LOGIC_OUTS_L14"
+writes = []
+
+[[switches]]
+name = "CLBLL_L.CLBLL_LOGIC_OUTS15.CLBLL_LL_D"
+from = "CLBLL_LL_D"
+to = "LOGIC_OUTS_L15"
+writes = []
+
+[[switches]]
+name = "INT_L.IMUX_L0.LOGIC_OUTS_L12"
+from = "LOGIC_OUTS_L12"
+to = "IMUX_L0"
+writes = [
+    {bit = 1, value = true},
+    {bit = 129, value = true},
+    {bit = 193, value = false},
+    {bit = 257, value = true},
+    {bit = 321, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L1.LOGIC_OUTS_L8"
+from = "LOGIC_OUTS_L8"
+to = "IMUX_L1"
+writes = [
+    {bit = 9, value = true},
+    {bit = 137, value = true},
+    {bit = 201, value = false},
+    {bit = 265, value = true},
+    {bit = 329, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L2.LOGIC_OUTS_L9"
+from = "LOGIC_OUTS_L9"
+to = "IMUX_L2"
+writes = [
+    {bit = 17, value = true},
+    {bit = 145, value = true},
+    {bit = 209, value = false},
+    {bit = 273, value = true},
+    {bit = 337, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L3.LOGIC_OUTS_L13"
+from = "LOGIC_OUTS_L13"
+to = "IMUX_L3"
+writes = [
+    {bit = 25, value = true},
+    {bit = 153, value = true},
+    {bit = 217, value = false},
+    {bit = 281, value = true},
+    {bit = 345, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L4.LOGIC_OUTS_L14"
+from = "LOGIC_OUTS_L14"
+to = "IMUX_L4"
+writes = [
+    {bit = 33, value = true},
+    {bit = 161, value = true},
+    {bit = 225, value = false},
+    {bit = 289, value = true},
+    {bit = 353, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L5.LOGIC_OUTS_L10"
+from = "LOGIC_OUTS_L10"
+to = "IMUX_L5"
+writes = [
+    {bit = 41, value = true},
+    {bit = 169, value = true},
+    {bit = 233, value = false},
+    {bit = 297, value = true},
+    {bit = 361, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L6.LOGIC_OUTS_L11"
+from = "LOGIC_OUTS_L11"
+to = "IMUX_L6"
+writes = [
+    {bit = 49, value = true},
+    {bit = 177, value = true},
+    {bit = 241, value = false},
+    {bit = 305, value = true},
+    {bit = 369, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L7.LOGIC_OUTS_L15"
+from = "LOGIC_OUTS_L15"
+to = "IMUX_L7"
+writes = [
+    {bit = 57, value = true},
+    {bit = 185, value = true},
+    {bit = 249, value = false},
+    {bit = 313, value = true},
+    {bit = 377, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L8.LOGIC_OUTS_L12"
+from = "LOGIC_OUTS_L12"
+to = "IMUX_L8"
+writes = [
+    {bit = 66, value = true},
+    {bit = 130, value = false},
+    {bit = 194, value = true},
+    {bit = 258, value = true},
+    {bit = 322, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L9.LOGIC_OUTS_L8"
+from = "LOGIC_OUTS_L8"
+to = "IMUX_L9"
+writes = [
+    {bit = 74, value = true},
+    {bit = 138, value = false},
+    {bit = 202, value = true},
+    {bit = 266, value = true},
+    {bit = 330, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L10.LOGIC_OUTS_L9"
+from = "LOGIC_OUTS_L9"
+to = "IMUX_L10"
+writes = [
+    {bit = 82, value = true},
+    {bit = 146, value = false},
+    {bit = 210, value = true},
+    {bit = 274, value = true},
+    {bit = 338, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L11.LOGIC_OUTS_L13"
+from = "LOGIC_OUTS_L13"
+to = "IMUX_L11"
+writes = [
+    {bit = 90, value = true},
+    {bit = 154, value = false},
+    {bit = 218, value = true},
+    {bit = 282, value = true},
+    {bit = 346, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L12.LOGIC_OUTS_L14"
+from = "LOGIC_OUTS_L14"
+to = "IMUX_L12"
+writes = [
+    {bit = 98, value = true},
+    {bit = 162, value = false},
+    {bit = 226, value = true},
+    {bit = 290, value = true},
+    {bit = 354, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L13.LOGIC_OUTS_L10"
+from = "LOGIC_OUTS_L10"
+to = "IMUX_L13"
+writes = [
+    {bit = 106, value = true},
+    {bit = 170, value = false},
+    {bit = 234, value = true},
+    {bit = 298, value = true},
+    {bit = 362, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L14.LOGIC_OUTS_L11"
+from = "LOGIC_OUTS_L11"
+to = "IMUX_L14"
+writes = [
+    {bit = 114, value = true},
+    {bit = 178, value = false},
+    {bit = 242, value = true},
+    {bit = 306, value = true},
+    {bit = 370, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L15.LOGIC_OUTS_L15"
+from = "LOGIC_OUTS_L15"
+to = "IMUX_L15"
+writes = [
+    {bit = 122, value = true},
+    {bit = 186, value = false},
+    {bit = 250, value = true},
+    {bit = 314, value = true},
+    {bit = 378, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L16.LOGIC_OUTS_L12"
+from = "LOGIC_OUTS_L12"
+to = "IMUX_L16"
+writes = [
+    {bit = 3, value = true},
+    {bit = 131, value = true},
+    {bit = 195, value = false},
+    {bit = 259, value = true},
+    {bit = 323, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L17.LOGIC_OUTS_L8"
+from = "LOGIC_OUTS_L8"
+to = "IMUX_L17"
+writes = [
+    {bit = 11, value = true},
+    {bit = 139, value = true},
+    {bit = 203, value = false},
+    {bit = 267, value = true},
+    {bit = 331, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L18.LOGIC_OUTS_L9"
+from = "LOGIC_OUTS_L9"
+to = "IMUX_L18"
+writes = [
+    {bit = 19, value = true},
+    {bit = 147, value = true},
+    {bit = 211, value = false},
+    {bit = 275, value = true},
+    {bit = 339, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L19.LOGIC_OUTS_L13"
+from = "LOGIC_OUTS_L13"
+to = "IMUX_L19"
+writes = [
+    {bit = 27, value = true},
+    {bit = 155, value = true},
+    {bit = 219, value = false},
+    {bit = 283, value = true},
+    {bit = 347, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L20.LOGIC_OUTS_L14"
+from = "LOGIC_OUTS_L14"
+to = "IMUX_L20"
+writes = [
+    {bit = 35, value = true},
+    {bit = 163, value = true},
+    {bit = 227, value = false},
+    {bit = 291, value = true},
+    {bit = 355, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L21.LOGIC_OUTS_L10"
+from = "LOGIC_OUTS_L10"
+to = "IMUX_L21"
+writes = [
+    {bit = 43, value = true},
+    {bit = 171, value = true},
+    {bit = 235, value = false},
+    {bit = 299, value = true},
+    {bit = 363, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L22.LOGIC_OUTS_L11"
+from = "LOGIC_OUTS_L11"
+to = "IMUX_L22"
+writes = [
+    {bit = 51, value = true},
+    {bit = 179, value = true},
+    {bit = 243, value = false},
+    {bit = 307, value = true},
+    {bit = 371, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L23.LOGIC_OUTS_L15"
+from = "LOGIC_OUTS_L15"
+to = "IMUX_L23"
+writes = [
+    {bit = 59, value = true},
+    {bit = 187, value = true},
+    {bit = 251, value = false},
+    {bit = 315, value = true},
+    {bit = 379, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L24.LOGIC_OUTS_L12"
+from = "LOGIC_OUTS_L12"
+to = "IMUX_L24"
+writes = [
+    {bit = 68, value = true},
+    {bit = 132, value = false},
+    {bit = 196, value = true},
+    {bit = 260, value = true},
+    {bit = 324, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L25.LOGIC_OUTS_L8"
+from = "LOGIC_OUTS_L8"
+to = "IMUX_L25"
+writes = [
+    {bit = 76, value = true},
+    {bit = 140, value = false},
+    {bit = 204, value = true},
+    {bit = 268, value = true},
+    {bit = 332, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L26.LOGIC_OUTS_L9"
+from = "LOGIC_OUTS_L9"
+to = "IMUX_L26"
+writes = [
+    {bit = 84, value = true},
+    {bit = 148, value = false},
+    {bit = 212, value = true},
+    {bit = 276, value = true},
+    {bit = 340, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L27.LOGIC_OUTS_L13"
+from = "LOGIC_OUTS_L13"
+to = "IMUX_L27"
+writes = [
+    {bit = 92, value = true},
+    {bit = 156, value = false},
+    {bit = 220, value = true},
+    {bit = 284, value = true},
+    {bit = 348, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L28.LOGIC_OUTS_L14"
+from = "LOGIC_OUTS_L14"
+to = "IMUX_L28"
+writes = [
+    {bit = 100, value = true},
+    {bit = 164, value = false},
+    {bit = 228, value = true},
+    {bit = 292, value = true},
+    {bit = 356, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L29.LOGIC_OUTS_L10"
+from = "LOGIC_OUTS_L10"
+to = "IMUX_L29"
+writes = [
+    {bit = 108, value = true},
+    {bit = 172, value = false},
+    {bit = 236, value = true},
+    {bit = 300, value = true},
+    {bit = 364, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L30.LOGIC_OUTS_L11"
+from = "LOGIC_OUTS_L11"
+to = "IMUX_L30"
+writes = [
+    {bit = 116, value = true},
+    {bit = 180, value = false},
+    {bit = 244, value = true},
+    {bit = 308, value = true},
+    {bit = 372, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L31.LOGIC_OUTS_L15"
+from = "LOGIC_OUTS_L15"
+to = "IMUX_L31"
+writes = [
+    {bit = 124, value = true},
+    {bit = 188, value = false},
+    {bit = 252, value = true},
+    {bit = 316, value = true},
+    {bit = 380, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L32.LOGIC_OUTS_L12"
+from = "LOGIC_OUTS_L12"
+to = "IMUX_L32"
+writes = [
+    {bit = 5, value = true},
+    {bit = 133, value = true},
+    {bit = 197, value = false},
+    {bit = 261, value = true},
+    {bit = 325, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L33.LOGIC_OUTS_L8"
+from = "LOGIC_OUTS_L8"
+to = "IMUX_L33"
+writes = [
+    {bit = 13, value = true},
+    {bit = 141, value = true},
+    {bit = 205, value = false},
+    {bit = 269, value = true},
+    {bit = 333, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L34.LOGIC_OUTS_L9"
+from = "LOGIC_OUTS_L9"
+to = "IMUX_L34"
+writes = [
+    {bit = 21, value = true},
+    {bit = 149, value = true},
+    {bit = 213, value = false},
+    {bit = 277, value = true},
+    {bit = 341, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L35.LOGIC_OUTS_L13"
+from = "LOGIC_OUTS_L13"
+to = "IMUX_L35"
+writes = [
+    {bit = 29, value = true},
+    {bit = 157, value = true},
+    {bit = 221, value = false},
+    {bit = 285, value = true},
+    {bit = 349, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L36.LOGIC_OUTS_L14"
+from = "LOGIC_OUTS_L14"
+to = "IMUX_L36"
+writes = [
+    {bit = 37, value = true},
+    {bit = 165, value = true},
+    {bit = 229, value = false},
+    {bit = 293, value = true},
+    {bit = 357, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L37.LOGIC_OUTS_L10"
+from = "LOGIC_OUTS_L10"
+to = "IMUX_L37"
+writes = [
+    {bit = 45, value = true},
+    {bit = 173, value = true},
+    {bit = 237, value = false},
+    {bit = 301, value = true},
+    {bit = 365, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L38.LOGIC_OUTS_L11"
+from = "LOGIC_OUTS_L11"
+to = "IMUX_L38"
+writes = [
+    {bit = 53, value = true},
+    {bit = 181, value = true},
+    {bit = 245, value = false},
+    {bit = 309, value = true},
+    {bit = 373, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L39.LOGIC_OUTS_L15"
+from = "LOGIC_OUTS_L15"
+to = "IMUX_L39"
+writes = [
+    {bit = 61, value = true},
+    {bit = 189, value = true},
+    {bit = 253, value = false},
+    {bit = 317, value = true},
+    {bit = 381, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L40.LOGIC_OUTS_L12"
+from = "LOGIC_OUTS_L12"
+to = "IMUX_L40"
+writes = [
+    {bit = 70, value = true},
+    {bit = 134, value = false},
+    {bit = 198, value = true},
+    {bit = 262, value = true},
+    {bit = 326, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L41.LOGIC_OUTS_L8"
+from = "LOGIC_OUTS_L8"
+to = "IMUX_L41"
+writes = [
+    {bit = 78, value = true},
+    {bit = 142, value = false},
+    {bit = 206, value = true},
+    {bit = 270, value = true},
+    {bit = 334, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L42.LOGIC_OUTS_L9"
+from = "LOGIC_OUTS_L9"
+to = "IMUX_L42"
+writes = [
+    {bit = 86, value = true},
+    {bit = 150, value = false},
+    {bit = 214, value = true},
+    {bit = 278, value = true},
+    {bit = 342, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L43.LOGIC_OUTS_L13"
+from = "LOGIC_OUTS_L13"
+to = "IMUX_L43"
+writes = [
+    {bit = 94, value = true},
+    {bit = 158, value = false},
+    {bit = 222, value = true},
+    {bit = 286, value = true},
+    {bit = 350, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L44.LOGIC_OUTS_L14"
+from = "LOGIC_OUTS_L14"
+to = "IMUX_L44"
+writes = [
+    {bit = 102, value = true},
+    {bit = 166, value = false},
+    {bit = 230, value = true},
+    {bit = 294, value = true},
+    {bit = 358, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L45.LOGIC_OUTS_L10"
+from = "LOGIC_OUTS_L10"
+to = "IMUX_L45"
+writes = [
+    {bit = 110, value = true},
+    {bit = 174, value = false},
+    {bit = 238, value = true},
+    {bit = 302, value = true},
+    {bit = 366, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L46.LOGIC_OUTS_L11"
+from = "LOGIC_OUTS_L11"
+to = "IMUX_L46"
+writes = [
+    {bit = 118, value = true},
+    {bit = 182, value = false},
+    {bit = 246, value = true},
+    {bit = 310, value = true},
+    {bit = 374, value = true},
+]
+
+[[switches]]
+name = "INT_L.IMUX_L47.LOGIC_OUTS_L15"
+from = "LOGIC_OUTS_L15"
+to = "IMUX_L47"
+writes = [
+    {bit = 126, value = true},
+    {bit = 190, value = false},
+    {bit = 254, value = true},
+    {bit = 318, value = true},
+    {bit = 382, value = true},
+]

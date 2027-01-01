@@ -20,6 +20,12 @@
 - **连接和时序。** [LIOI3 的四条有向边](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_LIOI3.json#L1-L182)的正向 delay 均为 null。[固定边表](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_lioi3.db)仅列 RC2/3，RC0/1 也不见于[配置表](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_lioi3.db)。[补齐提议](https://github.com/f4pga/prjxray-db/pull/16)不能作锁定版已经具备的证据。先查传输开关的模型和适用条件，不能把空延迟直接填为 0。
 - **仍需补齐。** 核实 35T 的位置差异、用到的全部直连、−1 角和时钟/进位/IO 的模式与控制关系。以 [bitread → bit2fasm](https://github.com/f4pga/prjxray/blob/c9f02d8576042325425824647ab5555b1bc77833/utils/bit2fasm.py)作外部读回候选，另核对列边界、行填充、ECC、组级 I/O 补写、默认导通和实际逐拍行为。仅得到一份 FASM 不能证明恢复成功；不得用 ROI harness 提供外围。
 
+### 两个实际瓦片可直接交给制包入口
+
+[局部描述](../experiments/stage194/targets/xc7-window/device.toml)取 CLBLL_L_X2Y25 和右邻 INT_L_X2Y25。两个 slice 各取 A…D 的 O6；[原表](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_clbll_l.db)中的固定连接和[线对](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tileconn.json#L101306)把输出接到相邻 INT，再由[可编程选择](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_int_l.db)送回输入。例如 X0 的 A 经 LOGIC_OUTS_L12、IMUX_L0 到 X1 的 A3，中间选择须清观察窗的位 193。若把 LUT 直通提示也视为固定边，会凭空增加一条路径。
+
+[追加预期](../experiments/stage194/targets/xc7-plan.md)与[复跑命令](../experiments/stage194/targets/README.md#单独编制-xc7-两瓦片子图)只检查 512 个真值位、48 条局部通路及其反例，另查实际编制结果。子图不提供外围、跨区连接、35T 变体可用性或可烧写镜像；不计入上轮三项样本。
+
 ## Cyclone V SE 5CSEBA6U23I7（仅 FPGA）
 
 **封装为 U672。** [PT-5CSEBA6 v1.5 第 6 页](https://docs.altera.com/api/khub/documents/TtkskHU7pd5qqLe6zRuaKQ/content#page=6)才是 U23；第 1 页的 U484 属 U19。同一个 V11 在 U23 属 3B，在 U19 属 4A。[Mistral 料号](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/data/models.txt)将目标绑定到 `se120b / sx120f / I7`，同封装的 5CSEBA4U23I7 却是 `se50b / sx50f`。HPS 引脚不作通用 FPGA IO，启动和系统桥另验。
