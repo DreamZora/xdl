@@ -38,9 +38,9 @@ def cell_timing(path, multiply):
         delay = arcs.get((cell, "IOPATH", src, dst))
         return delay if delay is not None and delay > 0 else None
 
-    def setup(cell, pin, clock):
+    def setup(cell, pin, clock, when="posedge"):
         # Both data transitions must be characterized for the active clock edge.
-        values = [arcs.get((cell, "SETUP", f"{edge}:{pin}", f"posedge:{clock}"))
+        values = [arcs.get((cell, "SETUP", f"{edge}:{pin}", f"{when}:{clock}"))
                   for edge in ("posedge", "negedge")]
         return None if None in values else max(values)
 
@@ -76,17 +76,16 @@ def cell_timing(path, multiply):
             cells[kind] = {"comb": {src: {dst: ceil(sum(delays))}}}
 
     ram = "SB_RAM40_4K"
-    captures = {pin: setup(ram, pin, pin[0] + "CLK") for pin in ("RE", "WE")}
-    for name, physical, width, clock in (
-        ("R", "RADDR", 8, "RCLK"), ("W", "WADDR", 8, "WCLK"),
-        ("D", "WDATA", 16, "WCLK"), ("N", "MASK", 16, "WCLK"),
-    ):
-        for i in range(width):
-            captures[f"{name}{i}"] = setup(ram, f"{physical}[{i}]", clock)
-    cells["ram_old_256x16"] = {
-        "setup": collect(captures.items()),
-        "tcq": collect((f"Q{i}", data(ram, "posedge:RCLK", f"RDATA[{i}]")) for i in range(16)),
-    }
+    # Do not reuse rising-edge checks for a falling-edge write strobe.
+    read = {"RE": setup(ram, "RE", "RCLK")}
+    read.update({f"R{i}": setup(ram, f"RADDR[{i}]", "RCLK") for i in range(8)})
+    tcq = collect((f"Q{i}", data(ram, "posedge:RCLK", f"RDATA[{i}]")) for i in range(16))
+    for mode, edge in (("old", "posedge"), ("fall", "negedge")):
+        captures = {**read, "WE": setup(ram, "WE", "WCLK", edge)}
+        for name, physical, width in (("W", "WADDR", 8), ("D", "WDATA", 16), ("N", "MASK", 16)):
+            for i in range(width):
+                captures[f"{name}{i}"] = setup(ram, f"{physical}[{i}]", "WCLK", edge)
+        cells[f"ram_{mode}_256x16"] = {"setup": collect(captures.items()), "tcq": tcq}
     if multiply:
         # Both output selects are 3; MODE_8x8 and all registers are off.
         # Preserve B[odd] -> O[odd-1] arcs present in the physical library.
@@ -95,4 +94,4 @@ def cell_timing(path, multiply):
             {f"{op}{i}": f"{op}[{i}]" for op in ("A", "B") for i in range(8)},
             {f"Q{i}": f"O[{i}]" for i in range(16)},
         )
-    return {"source": f"IceStorm 20250207 {path.name} max, rising clock, ps", "cells": cells}
+    return {"source": f"IceStorm 20250207 {path.name} max, edge-specific, ps", "cells": cells}
