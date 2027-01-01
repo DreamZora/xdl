@@ -1,0 +1,14 @@
+module line_head(
+    in clk: clock, in ink: bit @scan,
+    out echo: bit @scan, out solid: bit @scan
+) {
+    domain scan = rising(clk) reset none
+
+    sync scan {
+        inst strip = sample_pair(clk = clk, pixel = ink)
+        inst judge = ink_span(fresh = strip.newer, prior = strip.older)
+
+        drive echo = strip.older
+        drive solid = judge.covered
+    }
+}
