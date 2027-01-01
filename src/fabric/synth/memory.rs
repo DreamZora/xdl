@@ -3,7 +3,7 @@
 mod narrow;
 
 use super::lut::{Network, HIGH, LOW};
-use super::{bus, Cell, Circuit, Clock, Net, Word};
+use super::{bus, heterogeneous, Cell, Circuit, Clock, Device, Net, Word};
 use crate::fabric::description::memory::{PortMode, Shape};
 use crate::ir::{Bin, Design, Id, Memory, ReadMode};
 use crate::rtlil::bits::{binary, Logic};
@@ -224,6 +224,42 @@ pub(super) struct Bank<'a> {
     valid: Option<Net>,
 }
 
+pub(super) struct Direct {
+    banks: std::ops::Range<usize>,
+    enable: Net,
+    direction: Net,
+}
+
+// The original equations may be the only routable version. Keep their
+// existing identity and allow both mappings through physical verification.
+pub(super) fn control_covers(
+    logic: Network,
+    device: &Device,
+    controls: Vec<Direct>,
+) -> Result<Vec<(String, Circuit)>, String> {
+    if controls.is_empty() {
+        return heterogeneous::covers(logic, device);
+    }
+    let mut direct = logic.fork_for_cover();
+    for item in controls {
+        for cell in &mut direct.cells[item.banks] {
+            cell.inputs.insert("EN".into(), item.enable);
+            cell.inputs.insert("WE".into(), item.direction);
+        }
+    }
+    let original = heterogeneous::covers(logic, device);
+    let Ok(mut optimized) = heterogeneous::covers(direct, device) else {
+        return original;
+    };
+    for (name, _) in &mut optimized {
+        name.push_str("-shared-enable");
+    }
+    if let Ok(others) = original {
+        optimized.extend(others);
+    }
+    Ok(optimized)
+}
+
 impl<'a> Bank<'a> {
     pub fn allocate(
         memory: &'a Memory,
@@ -263,7 +299,7 @@ impl<'a> Bank<'a> {
         }
     }
 
-    pub fn connect(self, logic: &mut Network, values: &[Word]) -> Result<(), String> {
+    pub fn connect(self, logic: &mut Network, values: &[Word]) -> Result<Option<Direct>, String> {
         let m = self.memory;
         let write = m.write.as_ref().expect("checked write port");
         let read = &m.read;
@@ -364,6 +400,7 @@ impl<'a> Bank<'a> {
         };
         let width = self.shape.width;
         let mut captured = HashMap::new();
+        let first = logic.cells.len();
         for (bank, outputs) in self.raw.chunks_exact(self.shape.read_width).enumerate() {
             let offset = bank * width;
             let range = offset..offset + width;
@@ -420,7 +457,19 @@ impl<'a> Bank<'a> {
             }
             logic.cells.push(cell);
         }
-        Ok(())
+        // Analyze effective requests, after reset and bounds qualification.
+        if self.shape.mode == PortMode::SharedHold {
+            if let Some((enable, direction)) =
+                logic.shared_controls(read_enable, write_enable, self.shape.write_high)
+            {
+                return Ok(Some(Direct {
+                    banks: first..logic.cells.len(),
+                    enable,
+                    direction,
+                }));
+            }
+        }
+        Ok(None)
     }
 }
 

@@ -193,6 +193,55 @@ impl Network {
         self.function(&[a, b], 0b1110)
     }
 
+    // Prove the *pair* of control equations on the same two wires. Checking
+    // mutual exclusion alone would let independent read/write guards vanish.
+    pub fn shared_controls(&self, read: Net, write: Net, write_high: bool) -> Option<(Net, Net)> {
+        if !self.keep_gates {
+            return None;
+        }
+        let boundary = |net: Net| {
+            let mut cut = self.cuts[net].as_deref()?.clone();
+            let [a, b] = *cut.pins.as_slice() else {
+                return None;
+            };
+            // Fold local input inversions; don't expand an upstream
+            // condition which can itself drive the shared enable.
+            for input in [a, b] {
+                if let Some(inv) = self.cuts[input].as_deref().filter(|c| c.pins.len() == 1) {
+                    cut = cut.through(input, inv, 2, |_| true)?;
+                }
+            }
+            Some(cut)
+        };
+        let r = boundary(read)?;
+        let w = boundary(write)?;
+        if r.pins != w.pins || r.pins.len() != 2 {
+            return None;
+        }
+        for en in 0..2 {
+            let we = 1 - en;
+            if (0..4).all(|row| {
+                let enabled = row & (1 << en) != 0;
+                let writing = (row & (1 << we) != 0) == write_high;
+                r.table[row] == u8::from(enabled && !writing)
+                    && w.table[row] == u8::from(enabled && writing)
+            }) {
+                return Some((r.pins[en], r.pins[we]));
+            }
+        }
+        None
+    }
+
+    // Fork only for a second liveness/cover pass. Cuts are immutable;
+    // neither pass constructs new gates or needs the gate interning table.
+    pub fn fork_for_cover(&self) -> Self {
+        Self {
+            cuts: self.cuts.clone(),
+            cells: self.cells.clone(),
+            ..Self::gates()
+        }
+    }
+
     // A retained gate boundary can make an intermediate cut too large:
     // (request & !write) & write first exposes request, !write and write.
     // Prove exclusion independently of the physical cut size. A required

@@ -24,6 +24,17 @@ d=experiments/stage190/storage
 反沿写模式检查事务捕获寄存器和高电平半周期预算。共享单口要求同址且能证明读写互斥。
 缺数据文件、掩码、时序弧或配置映射时补齐原始数据，不把未核对项当作零。
 
+共享单口在 `en` 有效时按 `we` 选择读写，可写：
+
+```xumi
+port saved = read_old(rows, addr, en & !we)
+write rows(addr, data, en & we)
+```
+
+[独立使能示例](../../../../experiments/stage190/storage/enabled/README.md)不需要额外的表。
+检查 RAM 的 `EN` 接 `en`、高有效 `WE` 接 `we`；写入时和 `en=0` 时均保持上次读数。
+只把读条件改成 `en` 会允许读写同时发生，不可再用 `shared_hold`。
+
 没有初始化能力的 RAM 模式写 `init = {power_up="unknown"}`，站点不写 `base`。
 只匹配未指定初值的源 RAM（如 `ram rows: uint[4] depth 4`）。显式全零也必须选有位表的模式。
 用 `--events --known-bits` 查未写位：[示例](../../../../experiments/stage190/storage/power-up.md)首拍掩码 A 写 6，
