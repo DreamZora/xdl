@@ -145,12 +145,7 @@ impl<'a> Occupancy<'a> {
             }
             contested |= self.requests[addr][((w & 1) ^ 1) as usize] != 0;
         }
-        // Delay is a tie breaker for routing, not a timing analysis.
-        Some(
-            8 + (edge.delay_ps / 256).min(3)
-                + load.history
-                + if contested { self.penalty } else { 0 },
-        )
+        Some(minimum_cost(edge) + load.history + if contested { self.penalty } else { 0 })
     }
 
     fn account(&mut self, route: &[Hop], add: bool) {
@@ -259,6 +254,12 @@ impl<'a> Occupancy<'a> {
             pending.len(), trees[pending[0]].net
         ))
     }
+}
+
+// Delay is a tie breaker for routing, not a timing analysis. Congestion
+// charges can only increase this positive lower bound.
+fn minimum_cost(edge: Edge) -> u32 {
+    8 + (edge.delay_ps / 256).min(3)
 }
 
 fn setting(w: Write) -> u8 {
