@@ -1,0 +1,70 @@
+{
+  "frozen": "a11470cfad45f0865d86461130346f4b20b014429b4d3a60191d437d80aaae5e",
+  "sealed": "0dcd923d36d62158a45be1c6feffb149c21cabc5adc26b2e0abab918be2fd082",
+  "revision": "f8d40e3ea0196c9d8399e320874bbda5454387a3ae0dfd5261948a4d1cfa1457",
+  "run": "53193363625",
+  "attempt": "1",
+  "host": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "seeds": [
+    1,
+    7,
+    41
+  ],
+  "builds": {
+    "default": {
+      "F96": {
+        "status": "passed",
+        "counts": {
+          "passed": 316
+        },
+        "first_failure": [],
+        "delivered_images": 156
+      },
+      "F97": {
+        "status": "failed",
+        "counts": {
+          "failed": 3,
+          "not_run": 2,
+          "passed": 253
+        },
+        "first_failure": [
+          "tally/source"
+        ],
+        "diagnostic": "ValueError: (['count_pair.xum', '--sim', 'tally.jsonl', '--engine', 'interpreter', '--lib', 'odd_vote.xum', '--lib', 'both_votes.xum'], 1, 'count_pair.xum:2:30: E_TARGET: interpreter requires combinational logic or one edge with synchronous reset (end column 33)\\n')",
+        "delivered_images": 192
+      }
+    },
+    "static-orc": {
+      "F96": {
+        "status": "passed",
+        "counts": {
+          "passed": 316
+        },
+        "first_failure": [],
+        "delivered_images": 156
+      },
+      "F97": {
+        "status": "failed",
+        "counts": {
+          "failed": 3,
+          "not_run": 2,
+          "passed": 253
+        },
+        "first_failure": [
+          "tally/source"
+        ],
+        "diagnostic": "ValueError: (['count_pair.xum', '--sim', 'tally.jsonl', '--engine', 'orc', '--lib', 'odd_vote.xum', '--lib', 'both_votes.xum'], 1, 'count_pair.xum:2:30: E_TARGET: ORC requires combinational logic or one edge with synchronous reset (end column 33)\\n')",
+        "delivered_images": 192
+      }
+    }
+  },
+  "images": {
+    "decoded": {
+      "default": 348,
+      "static-orc": 348
+    },
+    "different": []
+  },
+  "status": "failed"
+}
