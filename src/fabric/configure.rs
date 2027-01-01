@@ -1,6 +1,8 @@
 //! Reconstruct the driven trees from the proposed placement and routes.
 //! A path search is not proof that the final switches implement those paths.
-use super::{pnr::Incoming, Cell, Circuit, Device, Graph, Layout, Net, PinMap, Site, Wire, Write};
+use super::{
+    pnr::Incoming, Cell, Circuit, Device, Edge, Graph, Layout, Net, PinMap, Site, Wire, Write,
+};
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 pub fn site_writes(cell: &Cell, site: &Site) -> Result<Vec<Write>, String> {
@@ -44,26 +46,47 @@ impl Configuration {
 
     // A default selector, shared field or enabled pass gate can connect
     // another driver to a reached wire even when the route omitted that arc.
-    fn check_incoming(
+    fn check_switches(
         &self,
         graph: &Graph,
-        incoming: &Incoming<'_>,
+        incoming: Option<&Incoming<'_>>,
         owner: &HashMap<Wire, (Net, bool)>,
     ) -> Result<usize, String> {
         let mut first = None;
         let mut visited = 0;
-        for (&to, &(net, negative)) in owner {
-            for &(from, id) in incoming.at(to) {
-                visited += 1;
-                let edge = graph.edges[from as usize][id as usize];
-                if self.enabled(graph.settings(edge))
-                    && owner.get(&from) != Some(&(net, negative ^ edge.invert))
-                {
-                    // Retain the source/ordinal priority of the full scan
-                    // regardless of owner map or reverse adjacency order.
-                    let fault = (from, id, net, to);
-                    if first.is_none_or(|prior| fault < prior) {
-                        first = Some(fault);
+        let mut inspect = |from: Wire, id: usize, edge: Edge, (net, negative): (Net, bool)| {
+            if self.enabled(graph.settings(edge))
+                && owner.get(&from) != Some(&(net, negative ^ edge.invert))
+            {
+                // Retain the source/ordinal priority of the full scan
+                // regardless of owner map or reverse adjacency order.
+                let fault = (from, id, net, edge.to);
+                if first.is_none_or(|prior| fault < prior) {
+                    first = Some(fault);
+                }
+                return true;
+            }
+            false
+        };
+        if let Some(index) = incoming {
+            for (&to, &target) in owner {
+                for &(from, id) in index.at(to) {
+                    visited += 1;
+                    let edge = graph.edges[from as usize][id as usize];
+                    inspect(from, id as usize, edge, target);
+                }
+            }
+        } else {
+            // A standalone check need not allocate an index or assume the
+            // caller supplied outgoing rows for wires with no successors.
+            'rows: for (from, row) in graph.edges.iter().enumerate() {
+                for (id, &edge) in row.iter().enumerate() {
+                    visited += 1;
+                    if owner
+                        .get(&edge.to)
+                        .is_some_and(|&target| inspect(from as Wire, id, edge, target))
+                    {
+                        break 'rows;
                     }
                 }
             }
@@ -140,7 +163,7 @@ impl Device {
         pins: &PinMap,
         layout: &Layout,
     ) -> Result<Vec<u8>, String> {
-        self.configure_indexed(graph, circuit, pins, layout, &Incoming::new(graph))
+        self.configure_layout(graph, circuit, pins, layout, None)
     }
 
     /// Check all incoming arcs to independently reconstructed owners,
@@ -154,6 +177,17 @@ impl Device {
         index: &Incoming<'_>,
     ) -> Result<Vec<u8>, String> {
         index.check_graph(graph)?;
+        self.configure_layout(graph, circuit, pins, layout, Some(index))
+    }
+
+    fn configure_layout(
+        &self,
+        graph: &Graph,
+        circuit: &Circuit,
+        pins: &PinMap,
+        layout: &Layout,
+        index: Option<&Incoming<'_>>,
+    ) -> Result<Vec<u8>, String> {
         let mut config = Configuration {
             bits: vec![0; self.bits as usize],
             assigned: vec![false; self.bits as usize],
@@ -201,7 +235,7 @@ impl Device {
                 ));
             }
         }
-        config.check_incoming(graph, index, &owner)?;
+        config.check_switches(graph, index, &owner)?;
         Ok(config.bits)
     }
 }
@@ -209,7 +243,6 @@ impl Device {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::fabric::Edge;
 
     #[test]
     fn inspect_only_the_incoming_rows_of_reached_wires() {
@@ -236,11 +269,14 @@ mod tests {
             bits: vec![0],
             assigned: vec![false],
         };
+        let count =
+            |owners: &HashMap<_, _>| config.check_switches(&graph, Some(&index), owners).unwrap();
         let mut owners = HashMap::from([(0, (7, false)), (1, (7, false))]);
-        assert_eq!(config.check_incoming(&graph, &index, &owners).unwrap(), 5);
+        assert_eq!(config.check_switches(&graph, None, &owners).unwrap(), 6);
+        assert_eq!(count(&owners), 5);
         owners.insert(5, (8, false));
-        assert_eq!(config.check_incoming(&graph, &index, &owners).unwrap(), 6);
+        assert_eq!(count(&owners), 6);
         owners.clear();
-        assert_eq!(config.check_incoming(&graph, &index, &owners).unwrap(), 0);
+        assert_eq!(count(&owners), 0);
     }
 }

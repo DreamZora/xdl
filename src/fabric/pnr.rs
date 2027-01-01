@@ -8,6 +8,7 @@ mod search;
 use super::{site_writes, Circuit, Device, Edge, Graph, Layout, Net, PinMap, Wire, Write};
 pub use index::Incoming;
 use search::Search;
+use std::cell::OnceCell;
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, HashSet};
 
@@ -265,7 +266,7 @@ pub fn place_route(
     pins: &PinMap,
     seed: u64,
 ) -> Result<Layout, String> {
-    place_route_indexed(circuit, device, graph, pins, seed, &Incoming::new(graph))
+    solve(circuit, device, graph, pins, seed, None)
 }
 
 /// Reuse the graph index, not a previous candidate's placement or occupancy.
@@ -274,14 +275,28 @@ pub fn place_route_indexed(
     device: &Device,
     graph: &Graph,
     pins: &PinMap,
-    mut seed: u64,
+    seed: u64,
     index: &Incoming<'_>,
 ) -> Result<Layout, String> {
-    check_bindings(circuit, pins)?;
     index.check_graph(graph)?;
+    solve(circuit, device, graph, pins, seed, Some(index))
+}
+
+fn solve(
+    circuit: &Circuit,
+    device: &Device,
+    graph: &Graph,
+    pins: &PinMap,
+    mut seed: u64,
+    index: Option<&Incoming<'_>>,
+) -> Result<Layout, String> {
+    check_bindings(circuit, pins)?;
     if graph.edges.len() != device.wires as usize {
         return Err("routing graph and device wire counts differ".into());
     }
+    // The standalone entry point builds its own index only after a
+    // successful placement. All attempts share it.
+    let local = OnceCell::new();
     let mut search = None;
     let mut failure = String::new();
     for _ in 0..6 {
@@ -294,7 +309,10 @@ pub fn place_route_indexed(
             }
         };
         let (usage, trees) = Occupancy::bind(graph, circuit, device, &sites)?;
-        let search = search.get_or_insert_with(|| Search::new(index, graph.edges.len()));
+        let search = search.get_or_insert_with(|| {
+            let incoming = index.unwrap_or_else(|| local.get_or_init(|| Incoming::new(graph)));
+            Search::new(incoming, graph.edges.len())
+        });
         match usage.route(trees, search, seed) {
             Ok(routes) => return Ok(Layout { sites, routes }),
             Err(reason) => failure = reason,

@@ -171,3 +171,27 @@ fn size_discovery_preserves_first_binary_error_on_unreachable_switch() {
     bytes.pop();
     read(&bytes).unwrap();
 }
+
+#[test]
+fn standalone_configuration_accepts_omitted_empty_rows() {
+    let (device, mut graph) = read(&switches(false)).unwrap();
+    let (circuit, pins) = circuit();
+    // As in a manually assembled single-net graph, only source 0 has edges.
+    graph.edges.truncate(1);
+    let layout = Layout {
+        sites: vec![0, 1],
+        routes: [(7, vec![(0, 0)])].into(),
+    };
+    assert_eq!(
+        device.configure(&graph, &circuit, &pins, &layout).unwrap(),
+        [1, 0, 0, 0, 0, 0, 0, 0]
+    );
+
+    // Routing requires the full graph and must reject a dimension mismatch
+    // before trying to build adjacency for a missing row.
+    graph.edges[0][1].to = 5;
+    assert_eq!(
+        place_route(&circuit, &device, &graph, &pins, 1).unwrap_err(),
+        "routing graph and device wire counts differ"
+    );
+}

@@ -18,7 +18,7 @@ let bits = device.configure_indexed(&graph, &circuit, &pins, &layout, &index)?;
 ```
 
 [索引](../src/fabric/pnr/index.rs)按目的线分段，每项只存源线号与源内序号，引用同一张只读图的正向表。
-旧 `place_route` 与 `Device::configure` 仍可单独使用，各自建立临时索引。
+旧 `place_route` 在放置成功后自行建索引，单独调用 `Device::configure` 则沿用原来的全图检查，无需再次建索引。
 换图即失效，哪怕线数和每条边的端点都相同。不能只按端点匹配并行开关；
 [时延和极性反例](../tests/fabric_index.rs)要求换序后选择新序号并复算 23 → 67 → 23 ps。
 
