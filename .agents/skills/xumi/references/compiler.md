@@ -73,13 +73,16 @@ target("pair")
 ```sh
 out=$(mktemp -d)
 "$x" assets/blink/blink.xum --emit v -o "$out/blink.v"
-"$x" assets/blink/blink.xum --emit sv -o "$out/blink.sv"
+"$x" assets/blink/blink.xum --emit sv --map -o "$out/blink.sv"
+"$x" assets/blink/blink.xum --verify-map "$out/blink.sv.map.json" --verify-sv "$out/blink.sv"
 "$x" assets/blink/blink.xum --emit rtlil -o "$out/blink.il"
 "$x" assets/blink/blink.xum --emit gates -o "$out/blink.gates.il"
 "$x" assets/blink/blink.xum --emit netmap
 ```
 
 `v` 为 Verilog，`sv` 为 SystemVerilog，`rtlil` 为字级 RTLIL，`gates` 为通用门级 RTLIL；后两者交给 Yosys 时常用 `.il` 后缀。门级直出不代表已做工艺映射。默认 RTL 注释保留来源；用 `--emit ir` 查逻辑，`--emit map` 查双 RTL 对应关系。输出文件与输入分开存放。需要交付 RTL 时，用对应语言模式解析，再用同一组独立预期验行为。
+
+需要一种 RTL 和对应位置时，`--map -o FILE` 新建 `FILE` 与 `FILE.map.json`（两者均须不存在）。选 `--emit v` 时用 `--verify-v` 核对文件；注释和仿真选项须与生成时一致。只给 `--verify-map` 不读 RTL 文件。旧版不认识 `--map` 时分开生成 RTL 和双格式 `--emit map`。
 
 用 [`xumi export`](export.md) 交付固定配置的 RTL、映射和独立测试台。要让下游自行改宽度，见[参数化 SV 和接收端例子](parametric.md)。
 

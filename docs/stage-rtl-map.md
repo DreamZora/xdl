@@ -4,6 +4,18 @@
 
 **[8a 与 9a 共用的映射前置](roadmap.md#映射前置验收)已通过。** Rust 可导出两个完整 RTL 文件共用的位置表。启用或关闭源码注释时，都能从 Xumi 的实例、位和驱动查到实际文件位置。[R4a](stage-r4a.md) 已将它用于跨模块接线检查。
 
+## 一次生成一种 RTL 及其映射
+
+开发版中，若只交付一种语言，用下面的写法。两个文件都必须是新文件，目录须已存在。跨格式核验会被拒绝；`--map` 不用于物理替换、直接网表或仿真向量。
+
+```sh
+out=$(mktemp -d)
+xumi examples/blink/compare/Blink.xum --emit sv --map -o "$out/Blink.sv"
+xumi examples/blink/compare/Blink.xum --verify-map "$out/Blink.sv.map.json" --verify-sv "$out/Blink.sv"
+```
+
+`xumi-rtl-target-map-v1` 的 `target` 是 `sv` 或 `v`。仅对应目标出现在 `outputs` 和位置字段中。要输出 Verilog，改用 `--emit v` 和 `--verify-v`。双语言消费者继续用 `--emit map`。固定配置 `export` 仍给双格式表，可改参 SV 仍用单独的参数化格式。详见[实现与验证](rtl-map-delivery.md)。
+
 ## 生成与核验
 
 在仓库根目录使用相同的源码路径、参数、约束和输出选项。以下命令也可整体加上 `--no-source-comments`，将它放在 `set --` 的参数末尾。
@@ -21,7 +33,7 @@ target/release/xumi "$@" --verify-map target/top.map.json \
 
 `--verify-map` 重建并比较整份 JSON，接受对象键顺序变化，拒绝重复键。仅指定映射文件时不读磁盘中的 RTL。指定 `--verify-sv` 或 `--verify-v` 才逐字节核对该文件。成功时 `verified` 列明检查范围。映射不符报 `E_STALE_MAP`，RTL 不符报 `E_STALE_RTL` 并指向首个不同的行和字节列。失败退出码为 1。单次生成行为双沿 RTL 及其映射需一致使用 `--sim-rtl`。
 
-[常驻请求](stage-7d2e.md#直接使用)用 `"emit":["sv","v","map"]` 同时得到三个产物。固定文件的 `--session` 接受 `{"emit":"map"}`。Rust 工程调用 [Build::rtl_map 与 verify_rtl_map](../src/rtl/mapping.rs)。只有请求映射时才重新渲染两种格式并记录位置，普通 RTL 仍按特化缓存，仿真热循环不访问位置表。映射本身包含源文件名和位置，交付无注释的 RTL 时按需单独保管。
+[常驻请求](stage-7d2e.md#直接使用)用 `"emit":["sv","v","map"]` 同时得到三个产物。固定文件的 `--session` 接受 `{"emit":"map"}`。Rust 工程调用 [Build::rtl_map 与 verify_rtl_map](../src/rtl/mapping.rs)。仅请求普通 RTL 时不收集位置。会话联合请求复用同一份文本和相对位置，单纯文本缓存首次升级为带位置缓存时仍须重新渲染。仿真热循环不访问位置表。映射本身包含源文件名和位置，交付无注释的 RTL 时按需单独保管。
 
 ## 从端口找到实例和源码
 

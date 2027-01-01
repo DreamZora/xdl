@@ -114,6 +114,7 @@ fn snapshot(top: &str, overlay: Option<&str>, mut design: DesignArgs) -> Result<
         &design.params,
         std::iter::empty(),
         overlay,
+        None,
     )?;
     let emit = |target| {
         Files::artifact(files.libs.is_empty(), &build, target, true, false)

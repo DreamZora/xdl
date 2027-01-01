@@ -18,6 +18,7 @@ use xumi::SavedMap;
 
 const USAGE: &str =
     "Usage: xumi FILE [OPTIONS] [--emit sv|v|rtlil|gates|ir|verification|signature|timing|map|netmap|sources|source-graph|extension-lock|binding] [--sim-rtl] [--no-source-comments] [-o FILE]
+       xumi FILE [OPTIONS] [--emit sv|v] --map -o FILE [--sim-rtl] [--no-source-comments]
        xumi catalog list|show|check|select [--catalog FILE] [--library KEY=FILE] [--json]
        xumi diff OLD NEW [--json] [OPTIONS] [--old OPTIONS] [--new OPTIONS]
        xumi FILE [OPTIONS] --verify-map MAP.json [--verify-sv FILE.sv] [--verify-v FILE.v]
@@ -50,6 +51,8 @@ Module values accept -P N=0 (nat), -P W=1 (pos) and -P ENABLE=true (bool).
 Use JSON booleans for bool overrides.
 Use images in session-v1 requests, e.g. {\"images\":{\"CODE\":\"program.hex\"}}.
 --emit map traces both RTL dialects. --emit netmap adds word and gate RTLIL.
+--map -o FILE writes one RTL dialect (sv by default, or --emit v) and its own
+FILE.map.json. Both files must be new. Check with --verify-map and --verify-sv or --verify-v.
 --emit verification prints the checked verification IR separately from the hardware.
 --verify runs in-design properties on input-only vectors, writing one JSON report.
 --probe adds a signal to the replay outputs; repeat for multiple full instance paths.
@@ -226,10 +229,14 @@ impl Files {
     }
 
     fn load(&self) -> Result<Loaded<'_>, String> {
-        self.load_with_overlay(None)
+        self.load_with_overlay(None, None)
     }
 
-    fn load_with_overlay(&self, top_text: Option<&str>) -> Result<Loaded<'_>, String> {
+    fn load_with_overlay(
+        &self,
+        top_text: Option<&str>,
+        sidecar: Option<&str>,
+    ) -> Result<Loaded<'_>, String> {
         let mut sources = BTreeMap::new();
         let top = match top_text {
             Some(text) => text.to_owned(),
@@ -261,7 +268,7 @@ impl Files {
         if let Some(e) = &selection.error {
             return Err(self.diagnostic(e.clone()));
         }
-        if let Some(dest) = self.output.as_ref() {
+        for dest in self.output.as_deref().into_iter().chain(sidecar) {
             for (path, present) in &selection.candidates {
                 if !present {
                     protect_candidate(path, dest)?;
@@ -286,7 +293,7 @@ impl Files {
         params: &xumi::Parameters,
         other_inputs: impl Iterator<Item = &'a String>,
     ) -> Result<(Build, Members), String> {
-        self.build_with_overlay(project, params, other_inputs, None)
+        self.build_with_overlay(project, params, other_inputs, None, None)
     }
 
     /// Resolve imports relative to the intended source, without publishing
@@ -297,13 +304,14 @@ impl Files {
         params: &xumi::Parameters,
         other_inputs: impl Iterator<Item = &'a String>,
         top_text: Option<&str>,
+        sidecar: Option<&str>,
     ) -> Result<(Build, Members), String> {
         images::distinct(
             &self.images,
             self.sources().chain(&self.timing).chain(other_inputs),
         )
         .map_err(|e| format!("E_IMAGE: {e}"))?;
-        let (sources, selection, members) = self.load_with_overlay(top_text)?;
+        let (sources, selection, members) = self.load_with_overlay(top_text, sidecar)?;
         if sources.len() > 1 + self.libs.len() {
             images::distinct(&self.images, sources.keys()).map_err(|e| format!("E_IMAGE: {e}"))?;
         }
@@ -377,14 +385,13 @@ impl Files {
                 "{map}: E_STALE_MAP: direct netlists require --emit netmap"
             ));
         }
-        saved
-            .verify(build, comments, simulation)
+        let targets: Vec<_> = rtl.keys().map(String::as_str).collect();
+        let mut texts = saved
+            .verify_with_outputs(build, comments, simulation, &targets)
             .map_err(|e| self.diagnostic(e))?;
         let mut verified = vec!["map"];
         for (target, path) in rtl {
-            let expected = build
-                .rtl(target, comments, simulation)
-                .map_err(|e| self.diagnostic(e))?;
+            let expected = texts.remove(target).expect("verified output");
             verify_rtl(target, path, expected.as_bytes())?;
             verified.push(target);
         }
@@ -653,6 +660,8 @@ fn run() -> Result<ExitCode, String> {
     }
     let mut source = None;
     let mut out = None;
+    let mut repeated_output = false;
+    let mut with_map = false;
     let mut target = None;
     let mut verify = BTreeMap::new();
     let mut observation = Observation::default();
@@ -683,7 +692,8 @@ fn run() -> Result<ExitCode, String> {
                 println!("xumi {}", env!("CARGO_PKG_VERSION"));
                 return Ok(ExitCode::SUCCESS);
             }
-            "-o" | "--output" => out = Some(take()?),
+            "-o" | "--output" => repeated_output = out.replace(take()?).is_some(),
+            "--map" if !with_map => with_map = true,
             "--emit" if target.is_none() => target = Some(take()?),
             "--verify" if !observation.verify => observation.verify = true,
             "--probe" => observation.probes.push(take()?),
@@ -745,6 +755,23 @@ fn run() -> Result<ExitCode, String> {
         lock_file,
         images,
     } = design;
+    let sidecar = if with_map {
+        if session
+            || vectors.is_some()
+            || device.is_some()
+            || !verify.is_empty()
+            || !matches!(target.as_deref(), None | Some("v" | "sv" | "rtl"))
+        {
+            return Err("--map requires a single logical RTL output (--emit sv or v)".into());
+        }
+        let dest = out
+            .as_deref()
+            .filter(|path| !repeated_output && !matches!(*path, "" | "-"))
+            .ok_or("--map requires exactly one named output: -o FILE")?;
+        Some(format!("{dest}.map.json"))
+    } else {
+        None
+    };
     let orc = vectors::select_engine(engine.as_deref(), vectors.is_some())?;
     if (observation.verify || !observation.probes.is_empty()) && vectors.is_none() {
         return Err("--verify and --probe require --sim or --events".into());
@@ -803,13 +830,14 @@ fn run() -> Result<ExitCode, String> {
         if let Some(lock) = &lock_file {
             registry.check_lock(lock)?;
             if out
-                .as_deref()
-                .is_some_and(|dest| source_id(Path::new(lock)) == source_id(Path::new(dest)))
+                .iter()
+                .chain(&sidecar)
+                .any(|dest| source_id(Path::new(lock)) == source_id(Path::new(dest)))
             {
                 return Err(format!("E_LOCK: output would overwrite input {lock}"));
             }
         }
-        if let Some(dest) = &out {
+        for dest in out.iter().chain(&sidecar) {
             registry.protect(dest)?;
         }
         if emit_lock && source.is_none() {
@@ -876,7 +904,11 @@ fn run() -> Result<ExitCode, String> {
     }
     // Unused entries are deliberately absent from the loaded source graph.
     // Do not let -o overwrite them, or require them to exist to emit elsewhere.
-    if let Some(dest) = out.as_deref().filter(|_| !files.libraries.is_empty()) {
+    for dest in out
+        .iter()
+        .chain(&sidecar)
+        .filter(|_| !files.libraries.is_empty())
+    {
         let output = source_id(Path::new(dest));
         for input in files.libraries.values() {
             let path = std::path::absolute(input).map_err(|e| format!("{input}: {e}"))?;
@@ -918,7 +950,13 @@ fn run() -> Result<ExitCode, String> {
             .map(|(_, file)| file)
             .filter(|file| file.as_str() != "-"),
     );
-    let (build, members) = files.build(&mut Project::default(), &params, other_inputs)?;
+    let (build, members) = files.build_with_overlay(
+        &mut Project::default(),
+        &params,
+        other_inputs,
+        None,
+        sidecar.as_deref(),
+    )?;
     // Wait for the complete operation, including the last vector or output write.
     let completed = |status| {
         for notice in build.notices() {
@@ -926,6 +964,16 @@ fn run() -> Result<ExitCode, String> {
         }
         status
     };
+    if let Some(path) = sidecar {
+        let target = if target == "rtl" { "sv" } else { target };
+        let (rtl, map) = build
+            .rtl_with_map(target, comments, sim_rtl)
+            .map_err(|e| files.diagnostic(e))?;
+        let dest = out.as_deref().expect("validated --map destination");
+        let metadata = pretty_json(&map)?;
+        publish_new([(dest, rtl.as_str()), (path.as_str(), metadata.as_str())])?;
+        return Ok(completed(ExitCode::SUCCESS));
+    }
     if let Some(map) = verify.remove("map") {
         let receipt = files.verify(&build, &map, &verify, comments, sim_rtl)?;
         writeln!(io::stdout().lock(), "{receipt}").map_err(|e| format!("E_IO: {e}"))?;
@@ -981,6 +1029,31 @@ fn run() -> Result<ExitCode, String> {
     .map(completed)
 }
 
+fn pretty_json(value: &Value) -> Result<String, String> {
+    let mut text = serde_json::to_string_pretty(value).map_err(|e| e.to_string())?;
+    text.push('\n');
+    Ok(text)
+}
+
+// Only remove files this invocation successfully created. Exclusive creation
+// also rejects links to inputs and dangling symlinks without following them.
+fn publish_new<'a>(products: impl IntoIterator<Item = (&'a str, &'a str)>) -> Result<(), String> {
+    let mut created = Vec::new();
+    for (path, data) in products {
+        let result = fs::File::create_new(path).and_then(|mut file| {
+            created.push(path);
+            file.write_all(data.as_bytes())
+        });
+        if let Err(e) = result {
+            for name in created {
+                let _ = fs::remove_file(name);
+            }
+            return Err(format!("{path}: E_IO: {e}"));
+        }
+    }
+    Ok(())
+}
+
 fn deliver<'a>(
     artifact: Value,
     out: Option<String>,
@@ -988,11 +1061,7 @@ fn deliver<'a>(
 ) -> Result<ExitCode, String> {
     let code = match artifact {
         Value::String(rtl) => rtl.into_bytes(),
-        json => {
-            let mut bytes = serde_json::to_vec_pretty(&json).map_err(|e| e.to_string())?;
-            bytes.push(b'\n');
-            bytes
-        }
+        json => pretty_json(&json)?.into_bytes(),
     };
     if let Some(dest) = out {
         if fs::exists(&dest).map_err(|e| format!("{dest}: {e}"))? {

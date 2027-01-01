@@ -87,6 +87,10 @@ for fmt in v sv rtlil gates; do
     test -s "$tmp/blink.$fmt"
 done
 
+"$x" blink/blink.xum --emit sv --map -o "$tmp/paired.sv"
+cmp "$tmp/blink.sv" "$tmp/paired.sv"
+"$x" blink/blink.xum --verify-map "$tmp/paired.sv.map.json" --verify-sv "$tmp/paired.sv"
+
 # The table and path used by readers are the fixtures for the native tools.
 sed -n '/^#param N$/,/^#end$/p' ../references/compiler.md > "$tmp/windows.in"
 printf 'N=2\nBASE=[32,128]\n' > "$tmp/values.toml"

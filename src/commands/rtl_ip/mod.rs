@@ -10,7 +10,7 @@ use model::{Interface, Model};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
-use std::{collections::BTreeMap, fs, io::Write, process::ExitCode};
+use std::{collections::BTreeMap, fs, process::ExitCode};
 use tools::Work;
 
 const USAGE: &str =
@@ -126,23 +126,6 @@ fn digest(bytes: impl AsRef<[u8]>) -> String {
     encoded
 }
 
-fn publish(out: Option<(&str, &str)>, lock: Option<(&str, &str)>) -> Result<(), String> {
-    let mut created = Vec::new();
-    for (path, data) in out.into_iter().chain(lock) {
-        let result = fs::File::create_new(path).and_then(|mut file| {
-            created.push(path);
-            file.write_all(data.as_bytes())
-        });
-        if let Err(e) = result {
-            for name in created {
-                let _ = fs::remove_file(name);
-            }
-            return Err(format!("{path}: E_IO: {e}"));
-        }
-    }
-    Ok(())
-}
-
 fn check(args: Args) -> Result<Value, String> {
     let manifest = args
         .manifest
@@ -252,12 +235,12 @@ fn check(args: Args) -> Result<Value, String> {
         }
     }
     if report["status"] != "mismatch" {
-        publish(
-            args.out.as_deref().zip(bound.as_deref()),
-            args.write_lock
-                .as_deref()
-                .map(|file| (file, lock_text.as_str())),
-        )?;
+        let out = args.out.as_deref().zip(bound.as_deref());
+        let lock = args
+            .write_lock
+            .as_deref()
+            .map(|file| (file, lock_text.as_str()));
+        crate::publish_new(out.into_iter().chain(lock))?;
     }
     Ok(report)
 }
