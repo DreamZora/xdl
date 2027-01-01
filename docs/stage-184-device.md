@@ -21,7 +21,7 @@ xumi implement "$d/examples/demo.xum" --device-data packed --pins "$d/examples/p
 
 ## 编写 schema 2 声明
 
-以[完整示例](../experiments/stage184/description/device.toml)为起点。顶层给出 `schema = 2`、`part`、`package`、`revision`，用 `wires`、`resources` 命名导线与互斥资源，`bits` 是配置位总数，`ones` 列出默认置一的位地址。名字按原文匹配，各自命名空间内不得重名。可用 `requires` 列明必须理解的能力：`logic`、`routing`、`fixed`、`register`、`timing`、`scenarios`、`regions`、`pools`、`groups`、`frames`、`product`、`memory`、`interfaces`。未知能力和拼错的字段都应在实现前报错。
+以[完整示例](../experiments/stage184/description/device.toml)为起点。顶层给出 `schema = 2`、`part`、`package`、`revision`，用 `wires`、`resources` 命名导线与互斥资源，`bits` 是配置位总数，`ones` 列出默认置一的位地址。名字按原文匹配，各自命名空间内不得重名。可用 `requires` 列明必须理解的能力：`logic`、`table_tree`、`registered_table`、`routing`、`fixed`、`register`、`timing`、`scenarios`、`regions`、`pools`、`channels`、`groups`、`frames`、`product`、`memory`、`interfaces`。未知能力和拼错的字段都应在实现前报错。
 
 ### 功能和地址怎样对应
 
@@ -67,3 +67,7 @@ nodes = [{name = "f", op = "table", address = ["high", "low"], offsets = [0, 2, 
 例如，在包的 `bindings.switches` 里按名字找到开关 `a`，用它的 `from` 和 `index` 取 `graph.edges[0][0]`。目标导线应为 2，延迟 7 ps；从 `graph.writes` 的 `start` 位置取 `count` 项，得到 `[9]`。表项按 `2 × 位地址 + 目标值` 编码，所以这条边要求地址 4 写 1。这里的下标只在该图有效，换版后要按名字重新查找。
 
 遇到 `E_DEVICE_DATA`，先按报出的文件、对象或编制段查错。不要重排编制包内字段、单改摘要或给旧图换一组下标。修正原声明后编制到新目录；若工程仍要求旧版本，恢复原数据。见[交接反例](../experiments/stage184/pack/README.md)和[命令行回归](../tests/fabric_device_cli.rs)。
+
+## Rust 中也要保留原始声明
+
+直接调用 `Synthesis::run` 或 `run_with`，传入完整的 `Description`。自行提供求解器时用 `Fabric::from_description(&desc)` 创建索引，提案的 `verify_with(&desc.bindings, &timing)` 复查配置、接口、容量和时钟网络，再允许编码。显式提供的工程时钟计划与硬接口分配不能替换原始器件的模式、端口或资源限制。裸图的 `verify()` 和旧 `implement` 入口用于紧凑数据，不能替具名包省去这些检查。时序违例与缺项的交付规则见[九档选择](stage-185-policy.md)。

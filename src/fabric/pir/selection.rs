@@ -170,6 +170,7 @@ pub(super) fn choose(
     solver: Option<Algorithm>,
 ) -> Result<Delivery, String> {
     let device = fabric.device;
+    let checks = Checks::new(fabric, bindings)?;
     let mut conflicts = Vec::new();
     let mut covers = alternatives(
         view,
@@ -178,7 +179,6 @@ pub(super) fn choose(
         &mut conflicts,
         profile.map(|_| bindings),
     )?;
-    let checks = Checks::new(fabric, bindings)?;
     let rules = checks.rules.as_ref();
     let mut targets = Targets::default();
     let channels = if profile.is_some() {

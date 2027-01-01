@@ -144,6 +144,7 @@ impl Proposal {
         pins: &PinMap,
         repair: Option<(Algorithm, u64)>,
     ) -> Result<Option<(Delivery, Value)>, String> {
+        let checks = Checks::new(fabric, bindings)?;
         let candidates = selection::alternatives(
             view,
             fabric,
@@ -226,7 +227,7 @@ impl Proposal {
             layout = repaired;
             router = Some(json!(stats));
         }
-        let (checked, _) = Checks::new(fabric, bindings)?.physical(problem, layout)?;
+        let (checked, _) = checks.physical(problem, layout)?;
         let (analysis, work) = timing::analyze_incremental(
             fabric.device,
             fabric.graph,

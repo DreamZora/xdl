@@ -6,6 +6,7 @@ use crate::{DesignArgs, Files};
 use checkpoint::State;
 use serde::Deserialize;
 use serde_json::{json, Value};
+use std::borrow::Cow;
 use std::cell::OnceCell;
 use std::collections::BTreeMap;
 use std::fs;
@@ -218,12 +219,16 @@ impl Request {
         }))
     }
 
-    fn bind(&self, plan: &Value, target: &Target<'_>) -> Result<(PinMap, Value), String> {
+    fn bind<'a>(
+        &self,
+        plan: &Value,
+        target: &Target<'a>,
+    ) -> Result<(PinMap, Cow<'a, Value>), String> {
         let bytes = fs::read(&self.pins).map_err(|e| format!("{}: {e}", self.pins.display()))?;
         let constraints: Constraints =
             serde_json::from_slice(&bytes).map_err(|e| format!("{}: {e}", self.pins.display()))?;
         let device = target.fabric.device;
-        let mut bindings = target.bindings.clone();
+        let mut bindings = Cow::Borrowed(target.bindings);
         if constraints.part != device.part || constraints.package != device.package {
             return Err(format!(
                 "target part/package mismatch: pins require {}-{}, data describes {}-{}",
@@ -234,10 +239,10 @@ impl Request {
             if bindings.is_null() {
                 return Err("clock_plan requires named device data with timing scenarios".into());
             }
-            bindings["clock_plan"] = json!(clock_plan);
+            bindings.to_mut()["clock_plan"] = json!(clock_plan);
         }
         if let Some(requests) = constraints.interfaces {
-            interface::bind(&mut bindings, &constraints.pins, requests)?;
+            interface::bind(bindings.to_mut(), &constraints.pins, requests)?;
         }
         let metadata_id = target.metadata_id;
         let target = &plan["lock"]["target"];
@@ -272,7 +277,7 @@ struct Target<'a> {
 impl<'a> Target<'a> {
     fn new((desc, identity, metadata_id): &'a (Description, Value, String)) -> Self {
         Self {
-            fabric: Fabric::new(&desc.device, &desc.graph),
+            fabric: Fabric::from_description(desc),
             bindings: &desc.bindings,
             identity,
             metadata_id,
@@ -494,7 +499,7 @@ impl Session {
         if device.schema != 1 {
             report["mapping"] = mapping.into();
             if !bindings.is_null() {
-                report["device_bindings"] = bindings;
+                report["device_bindings"] = bindings.into_owned();
             }
         }
         if let Some((opt, source)) = profile {

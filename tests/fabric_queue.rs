@@ -90,18 +90,29 @@ fn run(solver: &impl Solver) {
             },
         ],
     };
-    let mut desc = compile(PART).unwrap();
-    let lower = desc.graph.edges[3][0];
-    let upper = desc.graph.edges[4][0];
+    let (prefix, lower_exit) = PART
+        .split_once("[[switches]]\nname=\"lower_exit\"")
+        .unwrap();
+    let (start, upper_exit) = prefix
+        .split_once("[[switches]]\nname=\"upper_exit\"")
+        .unwrap();
     for (low, high, expected) in [
         (true, true, Some(0x54)),
         (false, true, Some(0xa8)),
         (false, false, None),
         (true, true, Some(0x54)),
     ] {
-        desc.graph.edges[3] = low.then_some(lower).into_iter().collect();
-        desc.graph.edges[4] = high.then_some(upper).into_iter().collect();
-        let fabric = Fabric::new(&desc.device, &desc.graph);
+        let mut data = start.to_owned();
+        if high {
+            data.push_str("[[switches]]\nname=\"upper_exit\"");
+            data.push_str(upper_exit);
+        }
+        if low {
+            data.push_str("[[switches]]\nname=\"lower_exit\"");
+            data.push_str(lower_exit);
+        }
+        let desc = compile(&data).unwrap();
+        let fabric = Fabric::from_description(&desc);
         for seed in [1, 7, 41] {
             let mapping = Mapping {
                 circuit: &circuit,
@@ -110,7 +121,15 @@ fn run(solver: &impl Solver) {
             };
             let result = mapping.solve(solver, seed);
             if let Some(byte) = expected {
-                assert_eq!(result.unwrap().verify().unwrap().encode().unwrap(), [byte]);
+                assert_eq!(
+                    result
+                        .unwrap()
+                        .verify_with(&desc.bindings, &Default::default())
+                        .unwrap()
+                        .encode()
+                        .unwrap(),
+                    [byte]
+                );
             } else {
                 let reason = result.err().expect("neither path can reach the sink");
                 assert!(reason.contains("no compatible path"), "{reason}");

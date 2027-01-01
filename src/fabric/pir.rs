@@ -28,6 +28,7 @@ pub struct Fabric<'a> {
     pub graph: &'a Graph,
     pub(super) incoming: pnr::Incoming<'a>,
     resident: bool,
+    declarations: Option<&'a Value>,
 }
 
 impl<'a> Fabric<'a> {
@@ -37,7 +38,55 @@ impl<'a> Fabric<'a> {
             graph,
             incoming: pnr::Incoming::new(graph),
             resident: false,
+            declarations: None,
         }
+    }
+
+    /// Keep the graph, resource contracts and timing declarations together.
+    /// Bare device/graph pairs cannot carry a named package's obligations.
+    pub fn from_description(desc: &'a Description) -> Self {
+        let mut fabric = Self::new(&desc.device, &desc.graph);
+        if !desc.bindings.is_null() {
+            fabric.declarations = Some(&desc.bindings);
+        }
+        fabric
+    }
+
+    fn check_bindings(&self, bindings: &Value) -> Result<(), String> {
+        let Some(original) = self.declarations else {
+            if self.device.schema == 2 && self.device.switches_sha256.is_empty() {
+                return Err(
+                    "named device requires Fabric::from_description and original bindings".into(),
+                );
+            }
+            return if bindings.is_null() {
+                Ok(())
+            } else {
+                Err("unexpected named bindings on compact device".into())
+            };
+        };
+        if std::ptr::eq(original, bindings) {
+            return Ok(());
+        }
+        // A board may add only its clock plan and hard-interface selections.
+        // It cannot replace device capacities, arc tables or any site records.
+        let fixed = |key: &str| !matches!(key, "clock_plan" | "interface_bindings");
+        let declared = original
+            .as_object()
+            .ok_or("expected named device bindings")?;
+        let proposed = bindings
+            .as_object()
+            .ok_or("missing original device bindings")?;
+        if declared
+            .iter()
+            .any(|(k, v)| fixed(k) && proposed.get(k) != Some(v))
+            || proposed
+                .keys()
+                .any(|k| fixed(k) && !declared.contains_key(k))
+        {
+            return Err("bindings differ from the indexed device description".into());
+        }
+        Ok(())
     }
 
     /// Retain transfer dependencies only for a live, device-pinned session.
@@ -97,7 +146,24 @@ pub struct Configuration<'a> {
 }
 
 impl<'a> Physical<'a> {
+    /// A compact graph carries no independent board clock plan. Named
+    /// proposals must be checked against the selected timing constraints.
     pub fn verify(self) -> Result<Configuration<'a>, String> {
+        self.problem.fabric.check_bindings(&Value::Null)?;
+        self.configure()
+    }
+
+    pub fn verify_with(
+        self,
+        bindings: &Value,
+        timing: &TimingIr,
+    ) -> Result<Configuration<'a>, String> {
+        let checks = Checks::new(self.problem.fabric, bindings)?;
+        let (verified, _, _) = checks.check(self.problem, self.layout, timing)?;
+        Ok(verified)
+    }
+
+    fn configure(self) -> Result<Configuration<'a>, String> {
         let p = &self.problem;
         let fabric = p.fabric;
         let bits = fabric.device.configure_indexed(
@@ -211,6 +277,7 @@ struct Checks<'a> {
 
 impl<'a> Checks<'a> {
     fn new(fabric: &Fabric<'a>, bindings: &'a Value) -> Result<Self, String> {
+        fabric.check_bindings(bindings)?;
         let rules = if bindings.is_null() {
             None
         } else {
@@ -228,7 +295,7 @@ impl<'a> Checks<'a> {
         problem: Mapping<'p>,
         layout: Layout,
     ) -> Result<(Configuration<'p>, BTreeMap<String, u64>), String> {
-        let checked = Physical { problem, layout }.verify()?;
+        let checked = Physical { problem, layout }.configure()?;
         let p = &checked.physical.problem;
         let device = p.fabric.device;
         super::interface::verify(device, self.bindings, p.circuit, checked.layout())?;
@@ -302,7 +369,7 @@ impl Synthesis<'_> {
         profile: Option<Profile>,
         solver: Option<Algorithm>,
     ) -> Result<Delivery, String> {
-        let fabric = Fabric::new(&desc.device, &desc.graph);
+        let fabric = Fabric::from_description(desc);
         self.run_indexed(&fabric, &desc.bindings, pins, seed, profile, solver)
     }
 
@@ -316,6 +383,7 @@ impl Synthesis<'_> {
         solver: Option<Algorithm>,
     ) -> Result<Delivery, String> {
         if fabric.device.schema == 1 && profile.is_none() && solver.is_none() {
+            fabric.check_bindings(bindings)?;
             return self.legacy(fabric, pins, seed);
         }
         selection::choose(self, fabric, bindings, pins, seed, profile, solver)
@@ -329,7 +397,14 @@ impl Synthesis<'_> {
         pins: &PinMap,
         seed: u64,
     ) -> Result<Delivery, String> {
-        self.legacy(&Fabric::new(target, graph), pins, seed)
+        self.run_indexed(
+            &Fabric::new(target, graph),
+            &Value::Null,
+            pins,
+            seed,
+            None,
+            None,
+        )
     }
 
     fn legacy(&self, fabric: &Fabric<'_>, pins: &PinMap, seed: u64) -> Result<Delivery, String> {

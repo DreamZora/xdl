@@ -251,7 +251,7 @@ fn legacy_checks_bind_the_switch_file_without_translating_the_device() {
 fn both_solvers_recheck_shared_claims_and_recover_from_a_capacity_error() {
     use xumi::fabric::{
         description,
-        pir::{Algorithm, Synthesis},
+        pir::{Algorithm, Fabric, Mapping, Negotiated, Synthesis},
     };
     let design = xumi::compile("demo.xum", TOP, &Default::default()).unwrap();
     let view = Synthesis {
@@ -267,6 +267,52 @@ fn both_solvers_recheck_shared_claims_and_recover_from_a_capacity_error() {
     let mut two = description::compile(&legal).unwrap();
     // This is only a placement hint, not the actual table capacity.
     two.device.lut_inputs = usize::MAX;
+    let bare = view
+        .implement(&one.device, &one.graph, &pins, 1)
+        .err()
+        .unwrap();
+    assert!(bare.contains("original bindings"), "{bare}");
+    let circuit = xumi::fabric::synth::synthesize(&design, &one.device).unwrap();
+    let indexed = Fabric::from_description(&one);
+    let proposed = || {
+        Mapping {
+            fabric: &indexed,
+            circuit: &circuit,
+            pins: &pins,
+        }
+        .solve(&Negotiated, 1)
+        .unwrap()
+    };
+    assert!(proposed().verify().is_err());
+    assert!(proposed()
+        .verify_with(&two.bindings, view.timing)
+        .err()
+        .unwrap()
+        .contains("differ"));
+    let over = proposed()
+        .verify_with(&one.bindings, view.timing)
+        .err()
+        .unwrap();
+    assert!(over.contains("pool bus"), "{over}");
+    assert!(view
+        .run_indexed(&indexed, &Value::Null, &pins, 1, None, None)
+        .is_err());
+    let accepted = Fabric::from_description(&two);
+    let layout = Mapping {
+        fabric: &accepted,
+        circuit: &circuit,
+        pins: &pins,
+    }
+    .solve(&Negotiated, 1)
+    .unwrap();
+    assert_eq!(
+        layout
+            .verify_with(&two.bindings, view.timing)
+            .unwrap()
+            .encode()
+            .unwrap(),
+        [0x6e]
+    );
     for solver in [Algorithm::Negotiated, Algorithm::Branch { threads: 2 }] {
         let run = |target| view.run_with(target, &pins, 1, None, Some(solver));
         let first = run(&two).unwrap();
