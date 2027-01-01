@@ -24,7 +24,9 @@
 
 [局部描述](../experiments/stage194/targets/xc7-window/device.toml)取 CLBLL_L_X2Y25 和右邻 INT_L_X2Y25。两个 slice 各取 A…D 的 O6；[原表](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_clbll_l.db)中的固定连接和[线对](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tileconn.json#L101306)把输出接到相邻 INT，再由[可编程选择](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_int_l.db)送回输入。例如 X0 的 A 经 LOGIC_OUTS_L12、IMUX_L0 到 X1 的 A3，中间选择须清观察窗的位 193。若把 LUT 直通提示也视为固定边，会凭空增加一条路径。
 
-[追加预期](../experiments/stage194/targets/xc7-plan.md)与[复跑命令](../experiments/stage194/targets/README.md#单独编制-xc7-两瓦片子图)只检查 512 个真值位、48 条局部通路及其反例，另查实际编制结果。子图不提供外围、跨区连接、35T 变体可用性或可烧写镜像；不计入上轮三项样本。
+[Actions 53170740429](https://github.com/DreamZora/xumi/actions/runs/53170740429) 在 [`78e594f1`](https://github.com/DreamZora/xumi/blob/78e594f105837a91ac458e6222c825e89c83bf636df7b00cb804d03f6b3dc937/.github/workflows/ci.yml#L136-L143) 直接检查、编制并重新检查此描述。对照[七张上游表](../experiments/stage194/evidence/actions-53170740429/xc7-window.json)，编制后的 512 个真值位、56 条固定边和 48 条可编程边符合[追加预期](../experiments/stage194/targets/xc7-plan.md)。独立检查器分别定位到第 8 行被换到 911（应为 975）、位 193 被置一（应清零）、IMUX_L0 到 CLBLL_L_A3 的固定边丢失；恢复原图后通过。
+
+[复跑](../experiments/stage194/targets/README.md#单独编制-xc7-两瓦片子图)只需给制包端该目录；公开表另交检查端。本次子图不提供外围、跨区连接、35T 变体可用性或可烧写镜像。
 
 ## Cyclone V SE 5CSEBA6U23I7（仅 FPGA）
 
