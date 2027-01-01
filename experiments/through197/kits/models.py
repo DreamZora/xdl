@@ -1,0 +1,187 @@
+"""Cross-build device handoff and isolated delivery on public, fully specified models."""
+from argparse import ArgumentParser
+import json
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
+from experiments.evidence_output import new_report, save_report
+from experiments.stage133bind.sandbox import isolate
+from experiments.stage175.native.verify import require
+from experiments.stage185.hardware.__main__ import exercise, faults
+from experiments.stage191.__main__ import run as check_frames
+from experiments.through183.images import FILES
+
+EXPERIMENTS = Path(__file__).resolve().parents[2]
+DEMO = EXPERIMENTS / "stage184/description"
+CLOCK = EXPERIMENTS / "stage189/sample"
+PACK = "device.pir.json"
+
+
+def invoke(exe, inputs, *args, error=None):
+    # Each call sees only its current inputs. In particular a receiving build
+    # cannot see the source device or any previous implementation.
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for name, value in inputs.items():
+            file = root / name
+            file.parent.mkdir(exist_ok=True)
+            file.write_bytes(value)
+        result = subprocess.run([*isolate(exe, root), "/xumi", *args],
+                                capture_output=True, text=True, timeout=60)
+        if error:
+            require(result.returncode == 1 and not result.stdout and error in result.stderr
+                    and not (root / "out").exists(), (args, error, result.returncode, result.stderr))
+            return result.stderr.strip()
+        require(result.returncode == 0, (args, result.returncode, result.stderr))
+        report = json.loads(result.stdout)
+        require(report["status"] == "ok", report)
+        if "--out" not in args:
+            return report
+        output = root / "out"
+        files = {p.name: p.read_bytes() for p in output.iterdir()}
+        require(all(files.values()), args)
+        return report, files
+
+
+def compile_pack(exe, data):
+    inputs = {"data/device.toml": data}
+    direct = invoke(exe, inputs, "device", "check", "data")
+    expected = dict(schema=2, part="demo", package="three", revision="named-r1",
+                    wires=6, sites=4, switches=3, bits=8)
+    require(expected.items() <= direct.items(), direct)
+    report, files = invoke(exe, inputs, "device", "compile", "data", "--out", "out")
+    require(files.keys() == {PACK} and direct["fabric_sha256"] == report["fabric_sha256"], report)
+    return report, files[PACK]
+
+
+def implement(exe, data, name, design, pins, *flags, error=None):
+    file = PACK if data.startswith(b"{") else "device.toml"
+    inputs = {f"data/{file}": data, name: design, "pins.json": pins}
+    result = invoke(exe, inputs, "implement", name, "--device-data", "data",
+                    "--pins", "pins.json", "--out", "out", *flags, error=error)
+    if error:
+        return result
+    report, files = result
+    require(files.keys() == set(FILES) and json.loads(files["report.json"]) == report
+            and report["implementation"] == "native" and report["board"] == "not_run"
+            and report["pins"] == json.loads(pins)["pins"], name)
+    return files["image.bit"], report
+
+
+def transfer(author, reader):
+    source = (DEMO / "device.toml").read_bytes()
+    design = (DEMO / "examples/demo.xum").read_bytes()
+    pins = (DEMO / "examples/pins.json").read_bytes()
+    rejected = {}
+    typo = source.replace(b"offsets", b"offests")
+    rejected["typo"] = invoke(author, {"data/device.toml": typo}, "device", "compile",
+                              "data", "--out", "out", error="offests")
+    receipt, package = compile_pack(author, source)
+    corrupted = package.replace(b'"index":0', b'"index":4294967295', 1)
+    rejected["binding"] = implement(reader, corrupted, "demo.xum", design, pins,
+                                    error="bindings: canonical")
+    rejected["package"] = implement(reader, package, "demo.xum", design,
+                                    pins.replace(b'"three"', b'"wrong"'), error="package mismatch")
+    received = invoke(reader, {f"data/{PACK}": package}, "device", "check", "data")
+    require(received == receipt, (received, receipt))
+    images = {}
+    for label, data in (("source", source), ("received", package)):
+        rows = []
+        for func, expected in ((b"a ^ b", 0x6e), (b"a & b", 0x1e), (b"a ^ b", 0x6e),
+                               (b"a & !b", 0x4e)):
+            image, result = implement(reader, data, "demo.xum", design.replace(b"a ^ b", func), pins)
+            require(image == bytes([expected]), (label, func, image.hex()))
+            if label == "received":
+                require(result["data_sha256"] == received["data_sha256"], label)
+            for a, b in ((0, 0), (0, 1), (1, 0), (1, 1)):
+                actual = image[0] >> (7 - a - 2*b) & 1
+                want = {b"a ^ b": a ^ b, b"a & b": a & b, b"a & !b": a & (1 - b)}[func]
+                require(actual == want, (label, func, a, b))
+            rows.append(image.hex())
+        images[label] = rows
+    other = source.replace(b'["high", "low"]', b'["low", "high"]')
+    _, swapped = compile_pack(author, other)
+    reverse, _ = implement(reader, swapped, "demo.xum", design.replace(b"a ^ b", b"a & !b"), pins)
+    require(reverse == b"\x2e", reverse.hex())
+    return dict(received=received, images=images, swapped=reverse.hex(), rejected=rejected)
+
+
+def replay(byte):
+    value = None
+    observed = []
+    for rising, datum in ((True, 1), (False, 0), (True, 0), (True, 1)):
+        if rising and byte & 1 and byte & 8:
+            value = datum if byte & 2 else None
+        observed.append(value if byte & 4 else None)
+    return observed
+
+
+def clock(exe):
+    fixture = (CLOCK / "device.toml").read_bytes()
+    design = (CLOCK / "one.xum").read_bytes()
+    pins = (CLOCK / "pins.json").read_bytes()
+    opt = ("--opt", "timing-2")
+    original, plain = implement(exe, fixture, "one.xum", design, pins)
+    bad = fixture.replace(b"multiply = 10", b"multiply = 5").replace(b"divide = 10", b"divide = 5")
+    vco = implement(exe, bad, "one.xum", design, pins, error="VCO")
+    gap = fixture.replace(b"store.hold.CLK = 7", b"")
+    missing = implement(exe, gap, "one.xum", design, pins, *opt, error="missing hold")
+    restored, report = implement(exe, fixture, "one.xum", design, pins, *opt)
+    require(restored == original == b"\x0f" and report["optimization"]["opt"] == opt[1], report)
+    samples = replay(restored[0])
+    require(samples == [1, 1, 0, 1] and all(replay(restored[0] ^ (1 << i)) != samples
+                                          for i in range(4)), samples)
+
+    # Fixed by stage 189's independent pin-time calculation, not the routed report.
+    corners = report["timing_analysis"]["scenarios"]
+    require(plain["timing_analysis"]["scenarios"] == corners and corners["status"] == "met"
+            and corners["checks"] == 12, corners)
+    controller = corners["network"]["controllers"]["unit"]
+    loss = controller["events"][1]
+    require(controller["sources"]["1"]["vco_hz"] == "1000000000" and loss["locked"]
+            and not loss["valid"], controller)
+    endpoints = ("sampled.setup", "sampled.hold", "q.setup", "q.hold",
+                 "sampled.pulse_high", "sampled.pulse_low")
+    margins = {}
+    for corner, expected in (("slow", (9869, 38, 4838, 4997, 4982, 4952)),
+                             ("fast", (9885, 41, 4874, 4985, 4977, 4967))):
+        rows = corners["corners"][corner]["checks"]
+        actual = {f"{r['endpoint']}.{r['check']}": int(r["slack_ps"]) for r in rows}
+        require(len(rows) == 6 and actual == dict(zip(endpoints, expected)), (corner, rows))
+        margins[corner] = actual
+    return dict(samples=samples, image=restored.hex(), margins_ps=margins, loss=loss,
+                rejected=dict(vco=vco, missing_hold=missing))
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    for name in ("default", "static", "out"):
+        parser.add_argument(name, type=Path)
+    args = parser.parse_args()
+    out = args.out.absolute()
+    out.mkdir(parents=True)
+    builds = {"default": args.default.resolve(strict=True), "static-orc": args.static.resolve(strict=True)}
+    reports = []
+    for reader, exe in builds.items():
+        author = "static-orc" if reader == "default" else "default"
+        print(f"{author} -> {reader}: package transfer, clocks, profiles, frames", flush=True)
+        profiles = out / reader
+        profiles.mkdir()
+        report = dict(transfer=transfer(builds[author], exe), clock=clock(exe),
+                      cases=exercise(exe, profiles), faults=faults(profiles))
+        with TemporaryDirectory() as work:
+            report["frames"] = check_frames(exe, Path(work))
+        require(len(report["cases"]) == 59 and len(report["faults"]) == 3, reader)
+        save_report(new_report(profiles / "report.json"), json.dumps(report, indent=2) + "\n")
+        reports.append(report)
+    require(reports[0] == reports[1], "paired device model reports differ")
+    for name, case in reports[0]["cases"].items():
+        if "image" in case:
+            for file in FILES:
+                pair = [(out / build / name / "delivery/bundle" / file).read_bytes() for build in builds]
+                require(pair[0] == pair[1], (name, file, "paired deliveries differ"))
+
+
+if __name__ == "__main__":
+    main()

@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       scope:
-        description: Public systems or the separately frozen acceptance suite
+        description: Public systems, paired physical deliveries or the separately frozen acceptance suite
         type: string
         required: true
 
@@ -31,7 +31,7 @@ jobs:
       - name: Build, extract and independently exercise both kits
         id: kits
         run: |
-          case "$SCOPE" in systems|183) ;; *) exit 2 ;; esac
+          case "$SCOPE" in systems|183|physical-kits) ;; *) exit 2 ;; esac
           bash .github/tests/accept-kit.sh paired
           for flavor in default static-orc; do
             root="$RUNNER_TEMP/$flavor/kit/stdlib"
@@ -41,6 +41,22 @@ jobs:
           echo "XUMI=$RUNNER_TEMP/default/kit/xumi" >> "$GITHUB_ENV"
           echo "JIT=$RUNNER_TEMP/static-orc/kit/xumi" >> "$GITHUB_ENV"
           echo "OUT=$RUNNER_TEMP/evidence" >> "$GITHUB_ENV"
+
+      - name: Check the skill with the extracted interpreter and library
+        if: inputs.scope == 'physical-kits'
+        run: sh .agents/skills/xumi/scripts/check-examples.sh "$XUMI" "${XUMI%/*}/stdlib" | tee "$OUT/skill-default.log"
+      - name: Check the skill with the extracted static ORC and library
+        if: "!cancelled() && inputs.scope == 'physical-kits' && steps.kits.outcome == 'success'"
+        run: sh .agents/skills/xumi/scripts/check-examples.sh "$JIT" "${JIT%/*}/stdlib" orc | tee "$OUT/skill-static-orc.log"
+      - name: Exchange device packages, decode profiles and verify timing and frames
+        if: "!cancelled() && inputs.scope == 'physical-kits' && steps.kits.outcome == 'success'"
+        run: python3 -B -m experiments.through197.kits.models "$XUMI" "$JIT" "$OUT/physical/models"
+      - name: Independently replay 30 iCE40 images per kit
+        if: "!cancelled() && inputs.scope == 'physical-kits' && steps.kits.outcome == 'success'"
+        run: bash experiments/through197/kits/images.sh ice40
+      - name: Independently replay 18 GateMate images per kit
+        if: "!cancelled() && inputs.scope == 'physical-kits' && steps.kits.outcome == 'success'"
+        run: bash experiments/through197/kits/images.sh gatemate
 
       - name: Check context, waveforms, feedback, payloads and downstream SV
         if: inputs.scope == 'systems'
@@ -102,6 +118,15 @@ jobs:
             ${{ runner.temp }}/evidence/*.json
             ${{ runner.temp }}/evidence/*.jsonl
             ${{ runner.temp }}/evidence/*.tsv
+            ${{ runner.temp }}/evidence/skill-*.log
+            ${{ runner.temp }}/evidence/physical/**/*.json
+            ${{ runner.temp }}/evidence/physical/**/*.jsonl
+            ${{ runner.temp }}/evidence/physical/**/*.tsv
+            ${{ runner.temp }}/evidence/physical/**/*-sources.txt
+            ${{ runner.temp }}/evidence/physical/**/image.bit
+            ${{ runner.temp }}/evidence/physical/**/native.log
+            ${{ runner.temp }}/evidence/physical/**/replay.log
+            ${{ runner.temp }}/evidence/physical/**/trace.log
             ${{ runner.temp }}/evidence/180/report.json
             ${{ runner.temp }}/evidence/183/summary.json
             ${{ runner.temp }}/evidence/183/*/checks.json
