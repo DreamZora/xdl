@@ -523,7 +523,16 @@ struct DesignArgs {
 impl DesignArgs {
     // Tools elaborate one snapshot. Multi-design comparisons retain the file
     // context so each diagnostic can be attributed to the right input.
-    fn snapshot(mut self, top: String) -> Result<(Files, Build), String> {
+    fn snapshot(self, top: String) -> Result<(Files, Build), String> {
+        self.snapshot_outputs(top, None, None)
+    }
+
+    fn snapshot_outputs(
+        mut self,
+        top: String,
+        output: Option<&str>,
+        sidecar: Option<&str>,
+    ) -> Result<(Files, Build), String> {
         let extensions = extensions::load(&self.package_dirs, &mut self.libraries)?;
         if let Some(registry) = &extensions {
             registry.check_sources(std::iter::once(&top).chain(&self.libs))?;
@@ -542,9 +551,15 @@ impl DesignArgs {
             timing: self.timing,
             images: self.images,
             extensions,
-            output: None,
+            output: output.map(str::to_owned),
         };
-        let (build, _) = files.build(&mut Project::default(), &self.params, std::iter::empty())?;
+        let (build, _) = files.build_with_overlay(
+            &mut Project::default(),
+            &self.params,
+            std::iter::empty(),
+            None,
+            sidecar,
+        )?;
         Ok((files, build))
     }
 

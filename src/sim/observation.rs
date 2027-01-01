@@ -231,7 +231,7 @@ impl SignalObserver<'_> {
     pub fn advance(&mut self, inputs: &Values) -> Result<()> {
         match &mut self.run {
             Run::Samples(sim) => sim.advance(inputs, |_, _| ()).map(drop),
-            Run::Events(sim) => sim.advance(inputs, |_, _, _| ()).map(drop),
+            Run::Events(sim) => sim.advance(inputs, |_, _, _| ()),
         }
     }
 

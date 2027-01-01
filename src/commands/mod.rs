@@ -37,6 +37,7 @@ mod topology;
 mod trace;
 mod vendor;
 pub(crate) mod verify;
+mod wave;
 mod wiring;
 
 pub(super) fn lookup(name: &str) -> Option<Handler> {
@@ -91,5 +92,6 @@ tools! {
     trace => "Trace bit dependencies through hierarchy and adjacent samples",
     vendor => "Install locked Xumi sources offline or explicitly fetch Git commits",
     verify => "Check equivalence and finite event calendars or score deterministic trials",
+    wave => "Capture selected native signals as VCD or resolve a verified external location",
     wiring => "Check endpoint intent and stream contracts; plan and emit adapters or layouts",
 }
