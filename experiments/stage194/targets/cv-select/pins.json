@@ -1,0 +1,10 @@
+{
+  "part": "sx120f-sector-observation",
+  "package": "internal-no-pads",
+  "pins": {
+    "a": "RCLK.000.018.0018",
+    "b": "RCLK.000.018.0021",
+    "x": "HCLK.000.018.0000",
+    "y": "HCLK.016.018.0000"
+  }
+}

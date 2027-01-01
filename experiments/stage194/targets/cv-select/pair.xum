@@ -1,0 +1,4 @@
+module pair(in a: bit, in b: bit, out x: bit, out y: bit) {
+    drive x = !a
+    drive y = !b
+}
