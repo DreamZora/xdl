@@ -1,4 +1,9 @@
-module tree_gate(in clk: clock, in a: bit, in b: bit, in c: bit, in d: bit, out q: bit) {
+module tree_gate(
+    in clk: clock,
+    in a: bit @sample, in b: bit @sample,
+    in c: bit @sample, in d: bit @sample,
+    out q: bit @sample
+) {
     domain sample = rising(clk) reset none
     sync sample {
         reg saved: bit

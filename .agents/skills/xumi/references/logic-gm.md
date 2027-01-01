@@ -13,6 +13,7 @@ for part in ccgm1a1-fbga324 ccgm1a1-fbga324-tree; do
 done
 ```
 
+- `sample` 是无复位的具名时钟域，数据输入和输出都要写 `@sample`。首次上升沿前没有已知值。
 - 观察 `report.json` 的 `resources`。同一条 `(a & c) ^ (b | d)` 在旧包用三个 `lut`，
   树形选择应为一个 `table_tree:2,2`，两者都只过一个 `dff`。
 - 从 `circuit.json` 查实际分组：`I0,I1` 和 `I2,I3` 各进一张二输入表，
@@ -20,5 +21,6 @@ done
   四输入函数未必可以这样分组；仍用普通表达式，不手写器件原语。
 - 要核验实际位置，另在准备好独立工具的宿主执行
   `python3 -B -m experiments.stage187.gm.check "$x" "$DATA_ROOT" "$out/replay"`。
-  查看 `replay/summary.json` 的 `locations`：包含寄存器和引脚桥接，预期从五个位置减为三个。
+  在 `replay/summary.json` 的 `seeds` 下分别查 1、7、41 的 `cases.baseline.locations` 与
+  `cases.tree.locations`：包含寄存器和引脚桥接，预期从五个位置减为三个。
   不以逻辑单元计数推断布线、时序或实板结果。

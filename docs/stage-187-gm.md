@@ -29,7 +29,8 @@
 ## 从镜像中数位置
 
 [制包命令、独立预期与失败条件](../experiments/stage187/gm/README.md#在-actions-中复跑)固定
-CCGM1A1 / FBGA324、10 MHz 和种子 1。制包时根据
+CCGM1A1 / FBGA324、10 MHz 和种子 1、7、41。
+[首次基线的端口归属错误与补测范围](../experiments/stage187/gm/README.md#扩展种子与首次偏差)单独记录。制包时根据
 [原始输入选择器](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/die.py#L3561-L3578)
 把上半树接到 IN1～4，下半树接到 IN5～8。上半用 L00、L01、L10，
 下半用 L02、L03、L11，L20 置为 `1100` 透传。原包的每个逻辑位置多一种选择，

@@ -102,15 +102,32 @@ def audit(data, folder, report, locations):
     return dict(bits=len(actual), assigned=len(assigned), resources=len(occupied), paths=paths)
 
 
-def run(xumi, root, out):
+def reject_missing_row(xumi, candidate, out):
+    # Remove one row at the far edge, not necessarily on the chosen path.
+    with TemporaryDirectory() as tmp:
+        bad = Path(tmp)
+        corrupt = read(candidate / "device.json")
+        site = corrupt["sites"][-1]
+        require(site["kind"] == TREE, site["kind"])
+        site["params"].pop()
+        with (bad / "device.json").open("x") as dest:
+            json.dump(corrupt, dest, separators=(",", ":"))
+        shutil.copyfile(candidate / "switches.bin", bad / "switches.bin")
+        error = implement(xumi, bad, PINS, PROJECT, 1, out / "invalid", reject=True)
+        require("E_DEVICE_DATA" in error and site["name"] in error
+                and "table tree needs 12 parameter rows" in error, error)
+        return error
+
+
+def run_seed(xumi, root, out, seed):
     out.mkdir()
     baseline = root / "ccgm1a1-fbga324"
     candidate = root / "ccgm1a1-fbga324-tree"
 
     def replay(tag, *, data=candidate, pins=PINS, project=PROJECT, bench=BENCH):
-        print(f"Implement and decode {tag}", flush=True)
+        print(f"Seed {seed}: implement and decode {tag}", flush=True)
         folder = out / tag
-        report = implement(xumi, data, pins, project, 1, folder)
+        report = implement(xumi, data, pins, project, seed, folder)
         decoded = out / f"decode-{tag}"
         observed = decode(folder / "image.bit", pins, "tree_gate", bench, decoded)
         require(observed["log"].splitlines()[0] == "PASS samples=16", observed)
@@ -157,24 +174,20 @@ def run(xumi, root, out):
     cases["swap"] = replay("swap", pins=edit / PINS.name)
     cases["swap"]["old_oracle"] = reject_old("swap", 1)
 
-    # Remove one row at the far edge, not necessarily on the chosen path.
-    with TemporaryDirectory() as tmp:
-        bad = Path(tmp)
-        corrupt = read(candidate / "device.json")
-        site = corrupt["sites"][-1]
-        require(site["kind"] == TREE, site["kind"])
-        site["params"].pop()
-        with (bad / "device.json").open("x") as dest:
-            json.dump(corrupt, dest, separators=(",", ":"))
-        shutil.copyfile(candidate / "switches.bin", bad / "switches.bin")
-        error = implement(xumi, bad, PINS, PROJECT, 1, out / "invalid", reject=True)
-        require("E_DEVICE_DATA" in error and site["name"] in error
-                and "table tree needs 12 parameter rows" in error, error)
-        cases["missing_row"] = error
+    if seed == 1:
+        cases["missing_row"] = reject_missing_row(xumi, candidate, out)
 
     cases["recovered"] = replay("recovered")
     require(original == (out / "recovered/image.bit").read_bytes(), "recovery changed image")
-    save(out / "summary.json", dict(cases=cases, saved_positions=saved, board="not_run"))
+    return dict(cases=cases, saved_positions=saved)
+
+
+def run(xumi, root, out):
+    out.mkdir()
+    seeds = {}
+    for seed in (1, 7, 41):
+        seeds[seed] = run_seed(xumi, root, out / str(seed), seed)
+    save(out / "summary.json", dict(seeds=seeds, board="not_run"))
 
 
 if __name__ == "__main__":
