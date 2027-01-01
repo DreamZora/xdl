@@ -13,3 +13,9 @@
 
 - [第三轮两份工程](stage-196-independent.md)没有通过独立接入。复位约束的主持错误已更正，冻结版仍未交付镜像；这两题转为公开回归。[新题](../experiments/stage196/fresh/README.md)另行预登记和封存。
 - [第四轮 72 次独立修改](stage-196-edits.md)在本冻结点完成，两组各 36 份首稿全部正确，未证明辅助信息可以稳定缩短等待。保留显式工作流，按需查询解释。
+
+## 第二次第三轮冻结
+
+为[预登记的新工程](../experiments/stage196/fresh/README.md)单独冻结 Xumi 0.1.0-alpha.1 的 [`a11470cfad45f0865d86461130346f4b20b014429b4d3a60191d437d80aaae5e`](https://github.com/DreamZora/xumi/tree/a11470cfad45f0865d86461130346f4b20b014429b4d3a60191d437d80aaae5e)。预登记为 `584511d4`，原件事前另行封存于 `0dcd923d36d62158a45be1c6feffb149c21cabc5adc26b2e0abab918be2fd082`。冻结对象与首次相同，包含程序、IR、运算、读包和制包、库、技能、搜索上限、策略、验证和工作流。开题后只接收独立作者的实物定义、工程、题面和验收，不针对新题更改程序。
+
+[两份公开工程复测](https://github.com/DreamZora/xumi/actions/runs/53188372778)在 `561dd32b` 的普通与静态 ORC 两套程序上分别通过 123 和 344 项，分别回读 306 份镜像。新冻结点相对该次实测未改程序；新增 GateMate 技能说明、对照、归档和独立验收入口。用 `validation=holdout` 检查新工程，`196` 另做公开回归。已开题的[独立编辑](stage-196-edits.md)只属于原受测程序；新程序复演已知答卷不计新一轮成绩。
