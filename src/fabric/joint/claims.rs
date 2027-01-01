@@ -48,6 +48,8 @@ pub(super) struct Rules {
 
 impl Rules {
     pub fn read(device: &Device, graph: &Graph, data: &Value) -> Result<Self, String> {
+        #[cfg(test)]
+        super::tests::READS.set(super::tests::READS.get() + 1);
         if graph.edges.len() != device.wires as usize {
             return Err("routing graph and device wire counts differ".into());
         }

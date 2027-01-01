@@ -2,6 +2,8 @@
 //! configuration and resource checks rebuild the result without its undo log.
 mod claims;
 mod search;
+#[cfg(test)]
+mod tests;
 
 use super::{pnr, Circuit, Device, Graph, Layout, Net, PinMap, Wire};
 use claims::Rules;
@@ -45,7 +47,7 @@ struct Problem<'a> {
     device: &'a Device,
     graph: &'a Graph,
     pins: &'a PinMap,
-    rules: Rules,
+    rules: &'a Rules,
     index: &'a pnr::Incoming<'a>,
 }
 
@@ -128,22 +130,90 @@ pub(super) fn solve_indexed(
 ) -> Result<SearchReport, String> {
     index.check_graph(graph)?;
     pnr::check_bindings(circuit, pins)?;
-    let problem = Problem {
-        circuit,
-        device,
-        graph,
-        pins,
-        rules: Rules::read(device, graph, bindings)?,
-        index,
-    };
-    // Limits on candidate lists, active graph and per-witness rechecks,
-    // independent of truth-table arity, mode names or optimization profile.
-    let pairs = circuit.cells.len().saturating_mul(device.sites.len());
-    if pairs > 262_144 || graph.edges.len() + problem.index.len() > 65_536 || device.bits > 1 << 20
-    {
-        problem.sampled(seed).finish()
-    } else {
-        search::enumerate(&problem).finish()
+    Decisions::new(device, graph, bindings)?.search(circuit, pins, seed, index)
+}
+
+/// Immutable declarations for one physical graph and binding revision. No
+/// placement, board pins, configuration bits or verifier state are retained.
+pub(super) struct Decisions<'a> {
+    device: &'a Device,
+    graph: &'a Graph,
+    rules: Rules,
+}
+
+impl<'a> Decisions<'a> {
+    pub(super) fn new(
+        device: &'a Device,
+        graph: &'a Graph,
+        bindings: &Value,
+    ) -> Result<Self, String> {
+        let rules = Rules::read(device, graph, bindings)?;
+        Ok(Self {
+            device,
+            graph,
+            rules,
+        })
+    }
+
+    pub(super) fn pools(&self) -> &BTreeMap<String, u64> {
+        &self.rules.pools
+    }
+
+    /// Only valid for a checked route on a named graph.
+    pub(super) fn switch_name(&self, hop: Hop) -> &str {
+        &self.rules.switches[&hop].name
+    }
+
+    pub(super) fn solve_indexed(
+        &self,
+        circuit: &Circuit,
+        pins: &PinMap,
+        seed: u64,
+        index: &pnr::Incoming<'_>,
+    ) -> Result<SearchReport, String> {
+        index.check_graph(self.graph)?;
+        pnr::check_bindings(circuit, pins)?;
+        self.search(circuit, pins, seed, index)
+    }
+
+    fn search(
+        &self,
+        circuit: &Circuit,
+        pins: &PinMap,
+        seed: u64,
+        index: &pnr::Incoming<'_>,
+    ) -> Result<SearchReport, String> {
+        let problem = Problem {
+            circuit,
+            device: self.device,
+            graph: self.graph,
+            pins,
+            rules: &self.rules,
+            index,
+        };
+        // Limits on candidate lists, active graph and per-witness rechecks,
+        // independent of truth-table arity, mode names or optimization profile.
+        let pairs = circuit.cells.len().saturating_mul(self.device.sites.len());
+        if pairs > 262_144
+            || self.graph.edges.len() + index.len() > 65_536
+            || self.device.bits > 1 << 20
+        {
+            problem.sampled(seed).finish()
+        } else {
+            search::enumerate(&problem).finish()
+        }
+    }
+
+    /// Reconstruct active conductors, phases and charges for these bits even
+    /// when the preceding layout used the same sites or logical nets.
+    pub(super) fn verify_bits(
+        &self,
+        circuit: &Circuit,
+        layout: &Layout,
+        bits: &[u8],
+    ) -> Result<BTreeMap<String, u64>, String> {
+        self.rules
+            .check(circuit, self.device, self.graph, layout, bits)
     }
 }
 
@@ -187,5 +257,5 @@ pub fn verify_bits(
     bindings: &Value,
     bits: &[u8],
 ) -> Result<BTreeMap<String, u64>, String> {
-    Rules::read(device, graph, bindings)?.check(circuit, device, graph, layout, bits)
+    Decisions::new(device, graph, bindings)?.verify_bits(circuit, layout, bits)
 }
