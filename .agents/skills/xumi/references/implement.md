@@ -18,6 +18,6 @@
 - `--out` 必须是新目录。核对 `report.json` 的 `implementation=native`、引脚、资源、约束和数据修订。50 MHz、2 Hz 时，计数器为 24 位，另有一位灯状态。用 `circuit.json` 查驱动，`layout.json` 查每个单元的物理位置和开关。交付的镜像是 `image.bit`。
 - 文件入口可用 `--lib`、`--image`、`-P`。清单入口用 `xumi implement xumi.toml --config NAME` 加相同的器件和输出选项；不要另传清单已定义的设计输入。需要核对测试时，先运行同配置的 [project --summary](project.md)。
 - 标量引脚用端口名，向量逐位写如 `"q[0]":"74"`。时钟须选择目标支持的时钟脚。不能用常量代替未知初值，或为适配硬块改变复位、读写冲突和延迟。错封装、缺脚、拥塞和缺能力应修正输入或数据，不调用外部工具兜底。
-- `timing=not_verified` 表示未签核，不能用种子、开关代价或生成成功推断频率。镜像要另行解码并逐沿核对；原生生产不会执行这些验证。参阅 [GateMate 计数器与掩码 RAM](gatemate.md)及[独立外部对照](physical.md)。
+- `timing=not_verified` 表示未签核，不能用种子、开关代价或生成成功推断频率。查看 `timing_analysis.coverage` 的 `negative_slack`、`missing_arcs`、`missing_routes` 和 `unconstrained`。按 `paths` 回查实际开关和单元，跨域、缺弧、保持时间与时钟偏斜要分开判定。镜像要另行解码并逐沿核对；原生生产不会执行这些验证。参阅 [GateMate 计数器与掩码 RAM](gatemate.md)及[独立外部对照](physical.md)。
 
 看 `resources` 中的 RAM 模式。`ram_fall` 用于同址冲突没有读旧保证、但有独立反沿写口的器件。时钟初始为低，先给上升复位沿。正沿采样一次写请求后，地址、数据、使能和掩码由寄存器保持到下降沿。复位不能取消已接受的写；检查高电平半周期而不是整周期。旧 iCE40 试验数据请换用 `icestorm-20250207-xumi-2`。

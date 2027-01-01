@@ -26,3 +26,4 @@ for dir in "${cases[@]}"; do
         fi
     done
 done
+python3 -B -m experiments.fabric.audit_timing "$DATA_ROOT" "$out" "$FAMILY" "$evidence/timing.json"

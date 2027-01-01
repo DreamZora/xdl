@@ -30,6 +30,7 @@ fn device(k: usize, macros: &[&str]) -> Device {
     Device {
         schema: 1,
         switches_sha256: String::new(),
+        timing: Default::default(),
         part: "logic".into(),
         package: "fixture".into(),
         revision: "1".into(),

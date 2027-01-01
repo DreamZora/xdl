@@ -10,6 +10,7 @@ pub use data::unique_pins;
 pub mod encode;
 pub mod pnr;
 pub mod synth;
+pub mod timing;
 
 pub type Net = usize;
 pub type Wire = u32;
@@ -47,6 +48,8 @@ pub struct Device {
     pub ones: Vec<u32>,
     pub sites: Vec<Site>,
     pub recipe: encode::Recipe,
+    #[serde(default)]
+    pub timing: timing::Model,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]

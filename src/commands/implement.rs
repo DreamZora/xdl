@@ -190,6 +190,8 @@ pub(super) fn run(args: impl Iterator<Item = String>) -> Result<ExitCode, String
     let bits = device
         .configure(&graph, &circuit, &pins, &layout)
         .map_err(|e| format!("E_IMPLEMENT: configuration: {e}"))?;
+    let analysis = xumi::fabric::timing::analyze(&device, &graph, &circuit, &layout, &build.timing)
+        .map_err(|e| format!("E_IMPLEMENT: routed timing: {e}"))?;
     let image =
         encode(&bits, &device.recipe).map_err(|e| format!("E_DEVICE_DATA: encoding: {e}"))?;
     let mut resources = BTreeMap::new();
@@ -207,7 +209,7 @@ pub(super) fn run(args: impl Iterator<Item = String>) -> Result<ExitCode, String
     let json_error = |e| format!("E_OUTPUT: {e}");
     let circuit_bytes = serde_json::to_vec(&circuit).map_err(json_error)?;
     let layout_bytes = serde_json::to_vec(&layout).map_err(json_error)?;
-    let report = json!({
+    let mut report = json!({
         "schema":1,"status":"ok","implementation":"native","top":build.top,
         "part":device.part,"package":device.package,"revision":device.revision,
         "data_sha256":data,"seed":req.seed,"pins":pins,"resources":resources,
@@ -220,6 +222,7 @@ pub(super) fn run(args: impl Iterator<Item = String>) -> Result<ExitCode, String
         "circuit_sha256":digest(&circuit_bytes),"layout_sha256":digest(&layout_bytes),
         "timing":"not_verified","board":"not_run","independent_readback":"not_run"
     });
+    report["timing_analysis"] = analysis;
     let receipt = serde_json::to_string(&report).map_err(json_error)?;
     let stage = Staging::new(&req.out)?;
     for (name, bytes) in [
