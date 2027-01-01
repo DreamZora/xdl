@@ -23,3 +23,14 @@
 ## 外部实现的适用范围
 
 按 [OpenSTA c018cb2 的早晚库示例](https://github.com/parallaxsw/OpenSTA/blob/c018cb2/examples/example3.tcl)、[工作条件](https://github.com/parallaxsw/OpenSTA/blob/c018cb2/tcl/Sdc.tcl#L2907-L2971)和[脉宽计算](https://github.com/parallaxsw/OpenSTA/blob/c018cb2/search/CheckMinPulseWidths.cc#L396-L435)设计。沿用[第 10 阶段控制项实验](../../../docs/stage-timing-controls.md)的实测限制：工程显式给最小脉宽，报告目标是 FF 时钟脚，不用默认查询代替，不推断库内脉宽表生效。未约束或误切路径可在工具正常退出时消失，按[已有漏测反例](../../sta_probe/README.md)固定预期端点，而不是只比 WNS。
+
+## 从仓库根复跑
+
+在 Linux Actions 中使用 Python 3.10+、Ubuntu 的 `opensta` 和 `bubblewrap`，并允许 bwrap 创建隔离命名空间。用待核对的同一版 `xumi`，指定全新输出目录。
+
+```sh
+python3 -B experiments/stage189/sta/check.py --xumi "$PWD/target/release/xumi" \
+  --sta "$(command -v sta)" --out "$PWD/target/sta189"
+```
+
+各次生产只挂入 `xumi`、运行库、输入与独立交付目录。先用 `timing-2` 生成正常镜像；两个故障必须分别拒绝该档，随后走不要求优化的原入口取得诊断用镜像；恢复在原拒绝位置重新交付。外部程序从字节复原线路，先运行两角 STA，再读取原生报告。每角 `sta.log` 保留原始路径与脉宽，`comparison.json` 按检查项给出手算、实测、原生值和时钟插入延迟。若有首差，检查对应角的 `decoded.v`、`early.lib`、`late.lib` 和 `run.tcl`。原始日志不覆盖。
