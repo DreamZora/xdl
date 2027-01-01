@@ -1,0 +1,13 @@
+// The sole editable type boundary of the generated route.
+module producer[W: pos = 4](
+    in offer: bit, in ticket: uint[5], in upper: bit, in tail: bit,
+    in lo: uint[4], in hi: uint[4], out ready: bit, source dst: Link
+) where W <= 5 {
+    array Nibbles[2]: uint[4]
+    struct Chunk { tag: uint[W], upper: bit, tail: bit, pieces: Nibbles }
+    interface Link { out data: Chunk, out valid: bit, in ready: bit }
+    drive dst.data = Chunk(tag = slice(ticket, W - 1, 0), upper = upper,
+                           tail = tail, pieces = array_of(Nibbles, lo, hi))
+    drive dst.valid = offer
+    drive ready = dst.ready
+}

@@ -1,0 +1,33 @@
+// Hold one complete opaque item until its acknowledgement has crossed back.
+// Both synchronous resets must cover their own clock edges together.
+module mailbox[T: type](
+    in clk_src: clock, in clk_dst: clock, in rst_src: reset, in rst_dst: reset,
+    sink src: Link @tx, source dst: Link @rx
+) {
+    interface Link { out data: T, out valid: bit, in ready: bit }
+    domain tx = rising(clk_src) reset sync high(rst_src)
+    domain rx = rising(clk_dst) reset sync high(rst_dst)
+
+    sync tx {
+        reg request: bit = 0
+        sync_level confirmed = acknowledge
+        ram slot: T depth 1
+        let room = request == confirmed
+        let putting = src.valid & room
+        write slot(0, src.data, putting)
+        next request = request ^ putting
+        drive src.ready = room
+    }
+    sync rx {
+        reg acknowledge: bit = 0
+        reg occupied: bit = 0
+        sync_level visible = request
+        let capture = !occupied & (visible != acknowledge)
+        let taking = occupied & dst.ready
+        port value = read_disjoint(slot, 0, capture)
+        next occupied = capture | (occupied & !taking)
+        next acknowledge = acknowledge ^ taking
+        drive dst.valid = occupied
+        drive dst.data = occupied ? value : T.zero
+    }
+}

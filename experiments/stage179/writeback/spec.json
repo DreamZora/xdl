@@ -1,0 +1,13 @@
+{
+  "top": "write_path",
+  "chain": {
+    "payload": {"source": "producer.xum", "port": "dst.data"},
+    "clock": "clk_src", "reset": "rst_src",
+    "output_clock": "clk_dst", "output_reset": "rst_dst",
+    "max_state": 53,
+    "steps": [
+      {"name": "mail", "component": "local.handoff.mailbox", "crossing": true, "max_state": 37},
+      {"name": "spill", "component": "std.stream.cut", "params": {"MODE": 2}, "max_state": 16}
+    ]
+  }
+}

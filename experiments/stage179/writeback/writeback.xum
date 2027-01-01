@@ -1,0 +1,42 @@
+// A write affects only the selected half of the word. Report completion
+// on the last *accepted* segment. The side register never leaves tx.
+module writeback(
+    in clk_src: clock, in clk_dst: clock, in rst_src: reset, in rst_dst: reset,
+    in offer: bit @tx, in ticket: uint[5] @tx, in upper: bit @tx, in tail: bit @tx,
+    in lo: uint[4] @tx, in hi: uint[4] @tx, in take: bit @rx, in side: uint[4] @tx,
+    out ready: bit @tx, out valid: bit @rx, out tag_out: uint[5] @rx,
+    out upper_out: bit @rx, out tail_out: bit @rx, out byte_out: uint[8] @rx,
+    out stored: uint[16] @rx, out committed: bit @rx, out echo: uint[4] @tx
+) {
+    domain tx = rising(clk_src) reset sync high(rst_src)
+    domain rx = rising(clk_dst) reset sync high(rst_dst)
+    sync tx {
+        reg saved: uint[4] = 0
+        inst create = producer(offer = offer, ticket = ticket, upper = upper, tail = tail,
+                               lo = lo, hi = hi)
+        inst route = write_path(clk_src = clk_src, clk_dst = clk_dst,
+                                rst_src = rst_src, rst_dst = rst_dst, dst.ready = take)
+        connect create.dst -> route.src
+        next saved = side
+        drive echo = saved
+        drive ready = create.ready
+    }
+    sync rx {
+        reg image: uint[16] = 0
+        reg done: bit = 0
+        let item = route.dst.data
+        let data = cat(item.pieces[1], item.pieces[0])
+        let fire = take & route.dst.valid
+        let zero: bit = 0
+        let merged = item.upper ? cat(data, slice(image, 7, 0)) : cat(slice(image, 15, 8), data)
+        next image = fire ? merged : image
+        next done = fire & item.tail
+        drive valid = route.dst.valid
+        drive tag_out = slice(cat(zero, item.tag), 4, 0)
+        drive upper_out = item.upper
+        drive tail_out = item.tail
+        drive byte_out = data
+        drive stored = image
+        drive committed = done
+    }
+}
