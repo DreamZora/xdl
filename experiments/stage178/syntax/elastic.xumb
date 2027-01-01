@@ -1,0 +1,52 @@
+// One item, one blocked rising edge, then acknowledgement.
+seed 178
+trace true
+clock clk period 2 high 1 first 1
+
+phase 2 {
+    drive rst = 1
+    drive valid_in = 0
+    drive data_in = 0
+    drive ready_out = 0
+    on rising(clk)
+    expect after.valid_out == 0
+}
+phase 2 {
+    drive rst = 0
+    drive valid_in = 1
+    drive data_in = 42
+    drive ready_out = 0
+    on rising(clk)
+    expect after.valid_out == 1 & after.data_out == 42
+}
+phase 2 {
+    drive rst = 0
+    drive valid_in = 0
+    drive data_in = 0
+    drive ready_out = 0
+    on rising(clk)
+    expect before.data_out == 42
+    expect after.valid_out == 1
+}
+phase 2 {
+    drive rst = 0
+    drive valid_in = 0
+    drive data_in = 0
+    drive ready_out = prev.valid_out
+    on rising(clk)
+    expect before.data_out == 42 & after.valid_out == 0
+}
+
+score payload {
+    accept (in.data_in) on rising(clk) when in.valid_in == 1 & before.ready_in == 1
+    deliver (before.data_out) on rising(clk) when before.valid_out == 1 & in.ready_out == 1
+    order fifo
+    timeout 4
+    cancel in.rst == 1
+}
+cross flow {
+    on rising(clk)
+    axes (in.valid_in, in.ready_out)
+    bins [(1, 0), (0, 0), (0, 1)]
+    when in.rst == 0
+}
