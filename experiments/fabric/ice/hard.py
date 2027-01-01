@@ -23,10 +23,17 @@ def _ram(db, x, y):
             pins[f"{name}{i}"] = wire(f"{port}_{i}")
 
     writes = [2 * db.bit(x, y, "RamConfig.PowerUp") + (db.device != "1k")]
-    writes.extend(2 * db.bit(x, row, "NegClk") for row in (y, y + 1))
+    # Invert only the physical write clock. The tile owning WCLK changes
+    # between dies; infer it from the actual port and verify its companion.
+    for row in (y, y + 1):
+        write_port = (x, row, "ram/WCLK") in db.wires
+        read_port = (x, row, "ram/RCLK") in db.wires
+        if write_port == read_port:
+            raise ValueError(f"ambiguous clock polarity at RAM tile {x},{row}")
+        writes.append(2 * db.bit(x, row, "NegClk") + write_port)
     writes.extend(2 * db.bit(x, y + 1, f"RamConfig.CBIT_{i}") for i in range(4))
     return dict(
-        name=f"X{x}Y{y}/ram", kind="ram_old_256x16", x=x, y=y,
+        name=f"X{x}Y{y}/ram", kind="ram_fall_256x16", x=x, y=y,
         resources=[db.resource(x, y), db.resource(x, y + 1)],
         pins=pins, writes=writes,
         params=[[2 * db.bram(x, y, addr, bit) + 1]

@@ -29,12 +29,12 @@ def prepare(chipdb, target, out):
     sites = [*io_sites(db), *logic_sites(db), *hard_sites(db)]
     counts = Counter(site["kind"] for site in sites)
     if (db.layout.bits != bits or db.count != wires or counts["lut"] != lcs
-            or counts["dff"] != lcs or counts["ram_old_256x16"] != rams
+            or counts["dff"] != lcs or counts["ram_fall_256x16"] != rams
             or counts["umul_8x8"] != macs or counts["input"] != pads
             or counts["output"] != pads or not counts["clock"]):
         raise ValueError(f"{target}: unexpected geometry ({db.layout.bits}, {db.count}, {counts})")
     data = dict(
-        schema=1, part=part, package=package, revision="icestorm-20250207-xumi-1",
+        schema=1, part=part, package=package, revision="icestorm-20250207-xumi-2",
         lut_inputs=4, wires=wires, bits=bits, ones=sorted(set(db.defaults())),
         sites=sites, recipe=db.layout.recipe,
         timing=cell_timing(chipdb / f"timings_{part}.txt", multiply=bool(macs)),
