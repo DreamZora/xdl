@@ -63,12 +63,15 @@ def inputs(args, sample, work, deadline):
         shutil.copyfile(HERE / "hand_blink.v", src / "top.v")
     else:
         board = args.source_root / "experiments/stage194/eg4"
-        for suffix in (".xum", ".xumt"):
+        for suffix in (".xum", ".xumt", ".pins.json"):
             shutil.copyfile(board / (top + suffix), src / (top + suffix))
         shutil.copyfile(board / "yadan.json", src / "yadan.json")
         spec = json.loads((src / "yadan.json").read_text())
         require(spec["part"] == "EG4S20NG88" and spec["package"] == "QFN88"
                 and spec["board"] == "YADAN v1.0.1" and spec["reserved"]["P8"] == "DONE", "board identity")
+        native = json.loads((src / (top + ".pins.json")).read_text())
+        require(native == dict(part=spec["part"], package=spec["package"],
+                               pins={name: pin for name, (_, pin) in pins.items()}), "native pin constraints")
         for port, (_, pin) in pins.items():
             binding = spec["bindings"][port]
             require(binding["pin"] == pin and spec["vccio_mv"][str(binding["bank"])] == 3300, "board pins")
