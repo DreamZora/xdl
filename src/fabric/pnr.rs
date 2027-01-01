@@ -14,7 +14,7 @@ use std::collections::{BTreeMap, HashSet};
 
 type Hop = (Wire, usize);
 
-fn check_bindings(circuit: &Circuit, pins: &PinMap) -> Result<(), String> {
+pub(super) fn check_bindings(circuit: &Circuit, pins: &PinMap) -> Result<(), String> {
     let mut bound = HashSet::new();
     let mut driven = HashSet::new();
     for cell in &circuit.cells {
