@@ -73,3 +73,14 @@ done
 从对应附件选择 `hx1k-tq144`、`hx8k-ct256`、`up5k-sg48` 或 `ccgm1a1-fbga324` 子目录传给 `xumi implement --device-data`，保留顶层 `SOURCES` 和许可。数据包不会包含 Python、外部工具或工程输入。
 
 [`native` 入口](native.sh)调用 `bash experiments/stage175/native/check.sh "$XUMI" "$DATA_ROOT" "$OUT"`，GateMate 将 175 换为 181。两族分别保留 `native.log`、`native.time`（含生产和独立验收的总墙钟秒、峰值 KiB、退出状态）及 `native/` 原始产物。必须逐个取得种子 1、7、41 的 `image.bit`、`circuit.json`、`layout.json` 和 `report.json`，且各阶段独立验收命令全部成功。第三方工具只供宿主核对；原生任务不构建或挂载 nextpnr。
+
+## 首次隔离制包
+
+[运行 53143111459](https://github.com/DreamZora/xumi/actions/runs/53143111459) 在 `6bae1e7263dbbeb8a6adba4fc7dce2143c08e75c10abd99a784bc1f2c05f52ef` 选择 `data`。两族均从锁定的数据库转换，完成结构检查、错封装和截断记录拒绝、传输完整性校验、缓存和上传。下表按各附件的 `devices.jsonl` 统计。开关是有向记录数，不能当作可同时启用的连接数。本轮不运行待测电路。
+
+| 数据包 | 物理线 | 有向开关 | 配置位 |
+| --- | ---: | ---: | ---: |
+| [HX1K-TQ144](https://github.com/DreamZora/xumi/actions/runs/53143111459/job/164565147292) | 27,682 | 319,904 | 256,768 |
+| [HX8K-CT256](https://github.com/DreamZora/xumi/actions/runs/53143111459/job/164565147292) | 135,174 | 1,652,480 | 1,079,808 |
+| [UP5K-SG48](https://github.com/DreamZora/xumi/actions/runs/53143111459/job/164565147292) | 103,383 | 1,219,104 | 831,488 |
+| [CCGM1A1-FBGA324](https://github.com/DreamZora/xumi/actions/runs/53143111459/job/164565148140) | 1,825,443 | 7,003,384 | 6,166,960 |
