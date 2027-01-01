@@ -153,6 +153,9 @@ jobs:
       - name: Produce native images in isolation and verify by independent decoding
         if: inputs.scope == 'native'
         run: bash .github/targets/native.sh
+      - name: Check isolated native delivery of the skill's frequency divider
+        if: "!cancelled() && inputs.scope == 'native' && matrix.family == 'ice40' && steps.build.outcome == 'success'"
+        run: python3 -B -m experiments.fabric.blink "$XUMI" "$DATA_ROOT" "$RUNNER_TEMP/evidence/blink"
       - name: Test the independent multi-file system after candidate freeze
         if: "!cancelled() && inputs.scope == '183' && steps.build.outcome == 'success'"
         run: |

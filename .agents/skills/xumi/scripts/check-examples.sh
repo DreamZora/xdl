@@ -82,6 +82,18 @@ check stream/pixel_pipe.xum --sim stream/pixel_pipe.jsonl --library-root "$std"
 check pair/counter_pair.xum --sim pair/test.jsonl --lib pair/counter.xum
 
 "$x" project lanes/xumi.toml --matrix > "$tmp/matrix"
+"$x" project lanes/xumi.toml --config direct --summary > "$tmp/check"
+for key in checked samples after_values; do
+    grep -Eq "\"$key\":[[:space:]]*3[,}]" "$tmp/check"
+done
+"$x" project lanes/xumi.toml --config reversed --summary --emit sv --map -o "$tmp/lanes.sv"
+"$x" project lanes/xumi.toml --config reversed --verify-map "$tmp/lanes.sv.map.json" --verify-sv "$tmp/lanes.sv"
+"$x" assist pair/counter_pair.xum --lib pair/counter.xum --context --path counter_pair.right.count --example sync > "$tmp/context"
+grep -Fq 'counter_pair.right.count' "$tmp/context"
+set -- pair/counter_pair.xum --lib pair/fault/counter.xum --sim pair/test.jsonl
+"$x" wave "$@" --probe counter_pair.left.count --probe counter_pair.left.take --on-failure --history 2 --out "$tmp/bad.vcd" > "$tmp/first.json" || test "$?" = 1
+test -s "$tmp/bad.vcd"
+"$x" trace "$@" --mismatch "$tmp/first.json" --history 3 --json > "$tmp/trace"
 for fmt in v sv rtlil gates; do
     "$x" blink/blink.xum --emit "$fmt" -o "$tmp/blink.$fmt"
     test -s "$tmp/blink.$fmt"

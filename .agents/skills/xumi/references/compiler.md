@@ -1,5 +1,7 @@
 # 编译、导入和输出
 
+用[同一工程配置](project.md)核对依赖和导出，纯检查用[简短回执](stream-check.md)。直接生成器件镜像见[原生实现](implement.md)。
+
 优先用工程指定的可信程序或 PATH 中的 `xumi`。在可信 Xumi 编译器源码根，可先运行 `cargo build --locked --release --bin xumi`，设 `x="$PWD/target/release/xumi"`、`std="$PWD/stdlib"`。不要求电路工程构建编译器，也不用 Python 原型。旧发行版与开发版可能同号，用实际的 `--help`、`explain` 和工程回放核对能力。
 
 按宿主系统与架构选择 Actions 程序包。Windows 使用 `xumi.exe`，其他平台使用 `xumi`；解包后以包内 `stdlib` 为库根。先按 START.md 验证 Blink，勿将 Linux 专用的进程监管和原子回滚用于 Windows 或 macOS。

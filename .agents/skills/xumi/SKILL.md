@@ -5,10 +5,10 @@ description: 编写、修改、调试 Xumi 硬件电路（.xum）与 xumi.toml �
 
 # Xumi
 
-用工程指定的 `xumi`。按任务选一条；已给的源码和首差足够时直接修改，不重读文件或整份激励。只解释时不改文件。
+用工程指定的 `xumi`。信息够用就直接修改；只解释时不改文件。
 
 - **新建**：先定端口、位宽、时钟、复位和延迟。普通子模块传 `--lib child.xum`。同步单钟用 `xumi top.xum --sim test.jsonl`；多钟用 `--events` 给全电平。
-- **扩展**：检查调用点，区分共享定义与单实例。按独立新预期验证，并保留未改支路。
+- **扩展**：查[调用范围](references/context.md)，区分共享定义和单实例。验证新预期和未改支路。
 - **修复**：从首个错误拍、相位和信号逆查驱动。优先修最早的偏差，重放原反例和正常输入。
 - **重构**：同一输入比较沿前交付、沿后状态与延迟。用 `xumi diff old.xum new.xum` 核对接线和状态预算，结构差异不证明行为等价。
 
@@ -25,4 +25,4 @@ module tag_word[W: pos = 4, MARK: bool = true](in d: uint[W], out q: uint[W + 1]
 
 避开保留字 `low`、`high`、`step`、`send`、`accept`。`!` 只反转 `bit`，多位字与全 1 掩码异或。同沿读旧值，每个寄存器一条 `next`。握手看沿前的 `valid & ready`。
 
-按需查 `xumi explain E_NAME`、[算术和生成](references/language.md)、[工程、库和 Xmake](references/compiler.md)、[流接线](references/chains.md)、[RTL 交付](references/export.md)、[调试](references/debug.md)、[时钟与存储](references/clocking.md)或[分频灯](assets/blink/blink.xum)。
+`xumi explain E_NAME` · [算术和生成](references/language.md)、[工程和库](references/compiler.md)、[流接线](references/chains.md)、[RTL 交付](references/export.md)、[位流](references/implement.md)、[调试](references/debug.md)、[时钟与存储](references/clocking.md)或[分频灯](assets/blink/blink.xum)。
