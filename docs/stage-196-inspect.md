@@ -1,0 +1,43 @@
+# 第 196 阶段 · 从配置位查到站点，从报告查到选择原因
+
+`xumi device inspect` 有两种输入。手里有[器件目录](stage-184-device.md)，可以查哪个参数、开关或站点会写某一位。手里只有已保存的[实现报告](stage-185-hardware.md)，可以查实际选用的方案、次选和淘汰原因。两种查询都只向标准输出写一份 JSON。
+
+## 器件作者：哪个端口对应这位配置？
+
+从仓库根使用[公开单字节夹具](../experiments/stage184/description/README.md)。一次可指定多个查询；器件只装入一次，`matches` 按参数顺序返回。省略查询条件时先看 `modes` 中的角色和起始行、`pools` 容量及 `requires`。
+
+```sh
+d=experiments/stage184/description
+xumi device inspect "$d" --site cell --bit 1 --switch a --bit 4
+```
+
+1. `cell` 的 `ports.I0` 把逻辑脚 I0、物理脚 low 和导线 south 连在一起。`line` 是站点位置，`mode_line` 是模式位置，行号从 1 开始。看 `function` 确认端口顺序、局部函数和时序弧，再查 `resources`、`claims` 与 `share` 区分互斥资源、用量和共享关系。
+2. 位 1 的 `owners` 指向站点 cell、逻辑参数 1。`value_if_one=true` 表示参数为 1 时写 1，为 0 时写 0；反相字段则相反。仅把示例的 `address` 改成 `["low","high"]`，同一位应对应参数 2。模式名不变，物理行序已经变了。
+3. 开关 a 的 `from/to` 是 east → south，`delay_ps=7`，不反相。两条边即使端点相同，也要按开关名分别查 `writes` 和各角的 `corners`，不能跨图复用 `index`。角表中的空延迟不表示零延迟。
+4. 开关 a 导通要求位 4 为 1。站点固定写入、参数和开关都可能指向同一位；组写入还会列出 `group`、`triggers` 与 `member`。`default` 是初值，`owners` 列出潜在用途，不说明哪几项在某次实现中同时生效。
+
+源目录和编制包的行号都对应原始 `device.toml`。旧版 schema 1 只有站点名、线号和开关序号；按位查开关用 `from_id/index` 回到该图，不能用 `--switch` 猜名字。未知对象和越界位号会使整条命令失败。查询仍要检查完整数据；例如，哪怕只查一个开关，缺一行必要的表偏移也会报错。
+
+## 工程作者：为什么没选占用最少的方案？
+
+用[九条路](../experiments/stage185/hardware/README.md)生成一份原生报告，输出目录须不存在。之后可把 `report.json` 单独交给审阅者。命令只读指定文件，不按记录中的路径加载工程、查找同目录的其他产物或重新运行优化。
+
+```sh
+d=experiments/stage185/hardware/lanes
+xumi implement "$d/lanes.xum" --device-data "$d" --pins "$d/pins.json" \
+    --opt area-3 --out choices
+xumi device inspect --report choices/report.json
+```
+
+先看顶层的 `config`、`seed`、`pins`、`resources` 和 `image_sha256`，确认是哪次交付。再看 `selection`：
+
+- `source` 和 `profile` 给出请求来源与生效档位。未请求优化时整个 `selection` 为 `null`，不推断默认档或锁定状态。
+- `counts` 区分候选数、硬拒绝数、被支配数和进入排序的数量。`mapping_failures` 列出未能形成可比较方案的错误；`layouts_exhaustive` 是原报告中的布局枚举标记。
+- `winner` 和 `runner_up` 列出映射方案名、按逻辑单元排列的站点以及各网络采用的开关，`routes` 中每项为 `[网号,开关列表]`。网号只在本电路内有效，开关列表按身份整理，不代表逐跳路径。查看[九档排序规则](stage-185-policy.md)时按 `criteria` 顺序比较 `score`，数值越小越优。`decided_by` 说明最先拉开差距的比较项。
+- 1000 ps 时，`area-3` 先比资源压力，首选 lane1，经 q1 输出，占 15 份；次选 lane8 占 17 份。`winner_minus_runner_up.occupied.tracks=-2` 表示少用 2 份。对应的 `slack_ps` 差值为正才表示多出裕量。分数与裕量保留原报告中的精确字符串。
+
+如果在副本中将周期改成 900 ps，再交付到新目录，lane1 的最长路径仍为 990 ps。有 90 ps 违例，即便它占用最少也要淘汰。看 `rejections` 中按原始原因分组的次数和一份物理示例；同一候选可能有多条原因，不能将次数之和当成淘汰数。
+
+如果所有方案都被淘汰，`implement` 不会发布报告。对末行为 `E_IMPLEMENT: no eligible candidate: …` 的原始标准错误，可用 `xumi device inspect --report failure.log`。此时 `status=no_eligible_candidate`，没有胜者。339 ps 时最小违例仍有 1 ps，`witness` 只帮助定位；若模型不完整，可能连这样的见证都没有。
+
+`--report` 解释原记录，不复算分数或核验交付文件。重复键、截断和失效的选择引用会报 `E_DEVICE_REPORT`。判断电路是否可交付仍需看完整时序覆盖、布局和独立镜像回读。[公开判据](../experiments/stage196/inspect/README.md)与[回归](../tests/fabric_device_inspect.rs)分别核对查询、拒绝和恢复。
