@@ -1,0 +1,8 @@
+{
+  "part":"harbor", "package":"eleven",
+  "pins":{"clk":"CP","rst_n":"R","d":"P","q":"Q"},
+  "interfaces":{"modes":{
+    "serial":{"reference":"clk","clear":"rst_n","data":"d","out":"q"}
+  }},
+  "clock_plan":{"releases":{"rst_n":{"clock":"clk","rising":true,"min_ps":50,"max_ps":100}}}
+}

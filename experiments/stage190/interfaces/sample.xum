@@ -1,0 +1,13 @@
+module sample(in clk: clock, in rst_n: reset, in d: bit @sys, out q: bit @sys) {
+    timing {
+        clock clk = 100MHz
+        input d relative rising(clk) min 50ps max 100ps
+        output q relative falling(clk) min -25ps max 100ps
+    }
+    domain sys = rising(clk) reset async low(rst_n)
+    sync sys {
+        reg captured: bit = 0
+        next captured = d
+        drive q = captured
+    }
+}

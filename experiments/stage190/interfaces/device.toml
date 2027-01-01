@@ -1,0 +1,379 @@
+# Synthetic package. REF and DQS are mutually exclusive clock routes.
+schema = 2
+part = "harbor"
+package = "eleven"
+revision = "1"
+requires = ["interfaces", "register", "fixed", "routing", "scenarios"]
+bits = 16
+wires = [
+    "reference", "strobe", "ext_reset", "tick", "clear",
+    "data", "status", "history0", "history1", "result",
+    "credit", "channel", "returned", "ref_n", "dqs_n", "data_n",
+]
+resources = [
+    "CP", "CN", "DP", "DN", "P", "N", "R", "S", "Q", "I", "G",
+    "lane", "stage", "qualifier", "memory", "return", "plain",
+]
+
+[recipe]
+order = "lsb"
+crc = "x25"
+frames = [{source=[0,2]}]
+
+[modes.source]
+role = "clock"
+output = "pulse"
+
+[modes.receive]
+role = "input"
+output = "drive"
+
+[modes.observe]
+role = "output"
+input = "sense"
+
+[modes.sample]
+role = "register"
+edge = "rising"
+clock = "trigger"
+async_reset = {pin="clear", active_high=false, value=false}
+input = "CLK"
+output = "state"
+
+[modes.qualify]
+role = "fixed"
+inputs = ["enable","token"]
+output = "granted"
+truth = "0001"
+
+[[sites]]
+name = "reference"
+mode = "source"
+resources = ["CP","CN"]
+x = 0
+y = 0
+pad = "CP"
+pins = {pulse="reference"}
+writes = [{bit=9, value=true}]
+
+[[sites]]
+name = "ref_gpio"
+mode = "receive"
+resources = ["CN"]
+x = 0
+y = 1
+pad = "CN"
+pins = {drive="ref_n"}
+
+[[sites]]
+name = "strobe"
+mode = "source"
+resources = ["DP","DN"]
+x = 0
+y = 2
+pad = "DP"
+pins = {pulse="strobe"}
+writes = [{bit=10, value=true}]
+
+[[sites]]
+name = "dqs_gpio"
+mode = "receive"
+resources = ["DN"]
+x = 0
+y = 3
+pad = "DN"
+pins = {drive="dqs_n"}
+
+[[sites]]
+name = "reset"
+mode = "receive"
+resources = ["R"]
+x = 0
+y = 4
+pad = "R"
+pins = {drive="ext_reset"}
+
+[[sites]]
+name = "parallel"
+mode = "receive"
+resources = ["P"]
+x = 0
+y = 5
+pad = "P"
+pins = {drive="data"}
+
+[[sites]]
+name = "pair"
+mode = "receive"
+resources = ["P","N"]
+x = 0
+y = 5
+pad = "P"
+pins = {drive="data"}
+writes = [{bit=11, value=true}]
+
+[[sites]]
+name = "data_gpio"
+mode = "receive"
+resources = ["N"]
+x = 0
+y = 6
+pad = "N"
+pins = {drive="data_n"}
+
+[[sites]]
+name = "state_pin"
+mode = "receive"
+resources = ["S"]
+x = 0
+y = 7
+pad = "S"
+pins = {drive="status"}
+
+[[sites]]
+name = "result"
+mode = "observe"
+resources = ["Q"]
+x = 4
+y = 0
+pad = "Q"
+pins = {sense="result"}
+
+[[sites]]
+name = "credit"
+mode = "receive"
+resources = ["I"]
+x = 0
+y = 8
+pad = "I"
+pins = {drive="credit"}
+
+[[sites]]
+name = "returned"
+mode = "observe"
+resources = ["G"]
+x = 4
+y = 1
+pad = "G"
+pins = {sense="returned"}
+
+# This soft register and the general clock route can realize the same logic.
+# Neither satisfies a hard binding.
+[[sites]]
+name = "ordinary"
+mode = "sample"
+resources = ["plain"]
+x = 1
+y = 0
+pins = {trigger="tick", clear="clear", CLK="data", state="result"}
+writes = [{bit=12, value=true}]
+
+[[sites]]
+name = "capture"
+mode = "sample"
+resources = ["lane"]
+x = 1
+y = 1
+pins = {trigger="tick", clear="clear", CLK="data", state="history0"}
+writes = [{bit=3, value=true}]
+
+[[sites]]
+name = "delay"
+mode = "sample"
+resources = ["stage"]
+x = 2
+y = 1
+pins = {trigger="tick", clear="clear", CLK="history0", state="history1"}
+writes = [{bit=4, value=true}]
+
+[[sites]]
+name = "qualifier"
+mode = "qualify"
+resources = ["qualifier"]
+x = 3
+y = 1
+pins = {enable="status", token="history1", granted="result"}
+writes = [{bit=5, value=true}]
+
+[[sites]]
+name = "receiver"
+mode = "sample"
+resources = ["lane"]
+x = 1
+y = 2
+pins = {trigger="tick", clear="clear", CLK="data", state="result"}
+writes = [{bit=6, value=true}]
+
+[[sites]]
+name = "sense"
+mode = "sample"
+resources = ["memory"]
+x = 1
+y = 3
+pins = {trigger="tick", clear="clear", CLK="data", state="result"}
+writes = [{bit=7, value=true}]
+
+[[sites]]
+name = "return"
+mode = "sample"
+resources = ["return"]
+x = 1
+y = 4
+pins = {trigger="tick", clear="clear", CLK="channel", state="returned"}
+writes = [{bit=8, value=true}]
+
+[[switches]]
+name = "general"
+from = "reference"
+to = "tick"
+writes = [{bit=13, value=true}]
+
+[[switches]]
+name = "spine"
+from = "reference"
+to = "tick"
+writes = [{bit=0, value=true}]
+
+[[switches]]
+name = "local"
+from = "strobe"
+to = "tick"
+writes = [{bit=1, value=true}]
+
+[[switches]]
+name = "release"
+from = "ext_reset"
+to = "clear"
+writes = [{bit=2, value=true}]
+
+[[switches]]
+name = "forward"
+from = "credit"
+to = "channel"
+writes = [{bit=8, value=true}]
+
+# Omitting an enabled packet-mode stage makes its dedicated bypass live.
+[[switches]]
+name = "early"
+from = "history0"
+to = "history1"
+writes = [{bit=3, value=true}, {bit=4, value=false}]
+
+[[switches]]
+name = "ungated"
+from = "history1"
+to = "result"
+writes = [{bit=3, value=true}, {bit=5, value=false}]
+
+[interfaces]
+banks = {CP="west", CN="west", R="west", DP="east", DN="east", P="east", N="east", S="east", Q="east", I="south", G="south"}
+pairs = {CP="CN", DP="DN", P="N"}
+blocked = {stacked="memory die not bonded", transceiver="missing independent digital model"}
+
+[interfaces.modes.packet]
+channels = ["lane"]
+model = ["capture", "delay", "qualifier"]
+paths = [
+    {from="reference", to="capture", pin="trigger", via=["spine"]},
+    {from="reference", to="delay", pin="trigger", via=["spine"]},
+    {from="reset", to="capture", pin="clear", via=["release"]},
+    {from="reset", to="delay", pin="clear", via=["release"]},
+    {from="parallel", to="capture", pin="CLK"},
+    {from="capture", to="delay", pin="CLK"},
+    {from="state_pin", to="qualifier", pin="enable"},
+    {from="delay", to="qualifier", pin="token"},
+    {from="qualifier", to="result", pin="sense"},
+]
+
+[interfaces.modes.packet.ports]
+reference = {site="reference", role="clock", bank="west", differential=true, shared=true}
+clear = {site="reset", role="reset", bank="west", shared=true}
+ready = {site="parallel", role="input", bank="east"}
+link = {site="state_pin", role="input", bank="east"}
+grant = {site="result", role="output", bank="east"}
+
+[interfaces.modes.serial]
+channels = ["lane"]
+model = ["receiver"]
+paths = [
+    {from="reference", to="receiver", pin="trigger", via=["spine"]},
+    {from="reset", to="receiver", pin="clear", via=["release"]},
+    {from="pair", to="receiver", pin="CLK"},
+    {from="receiver", to="result", pin="sense"},
+]
+
+[interfaces.modes.serial.ports]
+reference = {site="reference", role="clock", bank="west", differential=true, shared=true}
+clear = {site="reset", role="reset", bank="west", shared=true}
+data = {site="pair", role="input", bank="east", differential=true}
+out = {site="result", role="output", bank="east"}
+
+[interfaces.modes.memory]
+channels = ["memory"]
+model = ["sense"]
+paths = [
+    {from="strobe", to="sense", pin="trigger", via=["local"]},
+    {from="reset", to="sense", pin="clear", via=["release"]},
+    {from="parallel", to="sense", pin="CLK"},
+    {from="sense", to="result", pin="sense"},
+]
+
+[interfaces.modes.memory.ports]
+strobe = {site="strobe", role="clock", bank="east", differential=true}
+clear = {site="reset", role="reset", bank="west", shared=true}
+data = {site="parallel", role="input", bank="east"}
+out = {site="result", role="output", bank="east"}
+
+[interfaces.modes.network]
+channels = ["return"]
+model = ["return"]
+paths = [
+    {from="reference", to="return", pin="trigger", via=["spine"]},
+    {from="reset", to="return", pin="clear", via=["release"]},
+    {from="credit", to="return", pin="CLK", via=["forward"]},
+    {from="return", to="returned", pin="sense"},
+]
+
+[interfaces.modes.network.ports]
+reference = {site="reference", role="clock", bank="west", differential=true, shared=true}
+clear = {site="reset", role="reset", bank="west", shared=true}
+credit = {site="credit", role="input", bank="south"}
+response = {site="returned", role="output", bank="south"}
+
+[scenarios]
+source = "synthetic picosecond bounds"
+hold_scale_ps = 20
+pulse_scale_ps = 20
+
+[scenarios.network]
+banks = {CP="west", DP="east"}
+
+[scenarios.network.tracks.backbone]
+scope = "dedicated"
+switches = ["spine"]
+capacity = 1
+banks = ["west"]
+sinks = ["sample"]
+
+[scenarios.network.tracks.strobe]
+scope = "dedicated"
+switches = ["local"]
+capacity = 1
+banks = ["east"]
+sinks = ["sample"]
+
+[scenarios.corners.nominal]
+switches = {general=[2,3], spine=[4,6], local=[3,5], release=[4,8], forward=[5,7], early=[3,5], ungated=[2,4]}
+
+[scenarios.corners.nominal.cells]
+source.comb.PAD.pulse = [4,6]
+receive.comb.PAD.drive = [5,9]
+observe.comb.sense.PAD = [3,7]
+sample.setup.CLK = 12
+sample.hold.CLK = 5
+sample.tcq.state = [20,30]
+sample.pulse.trigger = [20,30]
+sample.recovery.clear = 12
+sample.removal.clear = 4
+qualify.comb.enable.granted = [10,20]
+qualify.comb.token.granted = [10,20]

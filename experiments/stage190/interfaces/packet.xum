@@ -1,0 +1,17 @@
+module packet(in clk: clock, in rst_n: reset, in offered: bit @sys,
+              in linked: bit @sys, out grant: bit @sys) {
+    timing {
+        clock clk = 100MHz
+        input offered relative rising(clk) min 50ps max 100ps
+        input linked relative rising(clk) min 50ps max 100ps
+        output grant relative falling(clk) min -25ps max 100ps
+    }
+    domain sys = rising(clk) reset async low(rst_n)
+    sync sys {
+        reg first: bit = 0
+        reg second: bit = 0
+        next first = offered
+        next second = first
+        drive grant = linked & second
+    }
+}

@@ -1,0 +1,8 @@
+{
+  "part":"harbor", "package":"eleven",
+  "pins":{"clk":"CP","rst_n":"R","offered":"P","linked":"S","grant":"Q"},
+  "interfaces":{"modes":{
+    "packet":{"reference":"clk","clear":"rst_n","ready":"offered","link":"linked","grant":"grant"}
+  }},
+  "clock_plan":{"releases":{"rst_n":{"clock":"clk","rising":true,"min_ps":50,"max_ps":100}}}
+}
