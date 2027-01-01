@@ -4,6 +4,8 @@
 
 [首次实测](results.md)：24 份原生镜像均通过独立解码和逐沿回放，18 次错配均在第 5 拍检出。GateMate 的路由时延不完整，不能据此判定频率达标。
 
+[复合弧复验](composite.md)：在镜像与布局均未改变的情况下，GateMate 的 4 条同钟数据路径都可估算，输入路径仍缺时延。
+
 ## 单个 Xumi 生产镜像
 
 从仓库根运行，假设 `DATA_ROOT` 指向已解包的[器件数据根](../../../.github/targets/README.md#原生镜像的数据与解码判据)。每个器件目录只需 `device.json`、`switches.bin`。生产清单 [build.toml](build.toml) 与[仿真清单](xumi.toml)只差测试向量。

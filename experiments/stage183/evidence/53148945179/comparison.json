@@ -1,0 +1,632 @@
+{
+  "previous_run": "53146820671",
+  "previous": "6a377abd04dac4ad99e9978bf84d0d518d2deef924a1a67ec3945939b0023490",
+  "run": "53148945179",
+  "revision": "f8c4807e7b1774ab6fa4f2f6a3a21a452dbec1f18aa7327d46c6b5846dda3a23",
+  "unit": "ps",
+  "period": 100000,
+  "targets": {
+    "hx8k": {
+      "layers": 52,
+      "variants": [
+        {
+          "seed": 1,
+          "variant": "original",
+          "covered_steps": 0,
+          "covered_edges": 0,
+          "remaining_edges": 0,
+          "missing_routes": 0,
+          "missing_paths": {
+            "clock": 5
+          },
+          "unconstrained": 13,
+          "same_clock": [
+            4002,
+            3567,
+            5547,
+            3869
+          ],
+          "min_slack": 94453,
+          "image_replay": 67
+        },
+        {
+          "seed": 1,
+          "variant": "triple",
+          "covered_steps": 0,
+          "covered_edges": 0,
+          "remaining_edges": 0,
+          "missing_routes": 0,
+          "missing_paths": {
+            "clock": 5
+          },
+          "unconstrained": 13,
+          "same_clock": [
+            4002,
+            3567,
+            5547,
+            3869
+          ],
+          "min_slack": 94453,
+          "image_replay": 67
+        },
+        {
+          "seed": 1,
+          "variant": "repin",
+          "covered_steps": 0,
+          "covered_edges": 0,
+          "remaining_edges": 0,
+          "missing_routes": 0,
+          "missing_paths": {
+            "clock": 5
+          },
+          "unconstrained": 13,
+          "same_clock": [
+            3258,
+            3567,
+            4957,
+            4852
+          ],
+          "min_slack": 95043,
+          "image_replay": 67
+        },
+        {
+          "seed": 1,
+          "variant": "restored",
+          "covered_steps": 0,
+          "covered_edges": 0,
+          "remaining_edges": 0,
+          "missing_routes": 0,
+          "missing_paths": {
+            "clock": 5
+          },
+          "unconstrained": 13,
+          "same_clock": [
+            4002,
+            3567,
+            5547,
+            3869
+          ],
+          "min_slack": 94453,
+          "image_replay": 67
+        },
+        {
+          "seed": 7,
+          "variant": "original",
+          "covered_steps": 0,
+          "covered_edges": 0,
+          "remaining_edges": 0,
+          "missing_routes": 0,
+          "missing_paths": {
+            "clock": 5
+          },
+          "unconstrained": 13,
+          "same_clock": [
+            3897,
+            3279,
+            5533,
+            4185
+          ],
+          "min_slack": 94467,
+          "image_replay": 67
+        },
+        {
+          "seed": 7,
+          "variant": "triple",
+          "covered_steps": 0,
+          "covered_edges": 0,
+          "remaining_edges": 0,
+          "missing_routes": 0,
+          "missing_paths": {
+            "clock": 5
+          },
+          "unconstrained": 13,
+          "same_clock": [
+            3897,
+            3279,
+            5533,
+            4185
+          ],
+          "min_slack": 94467,
+          "image_replay": 67
+        },
+        {
+          "seed": 7,
+          "variant": "repin",
+          "covered_steps": 0,
+          "covered_edges": 0,
+          "remaining_edges": 0,
+          "missing_routes": 0,
+          "missing_paths": {
+            "clock": 5
+          },
+          "unconstrained": 13,
+          "same_clock": [
+            3258,
+            3195,
+            4873,
+            4550
+          ],
+          "min_slack": 95127,
+          "image_replay": 67
+        },
+        {
+          "seed": 7,
+          "variant": "restored",
+          "covered_steps": 0,
+          "covered_edges": 0,
+          "remaining_edges": 0,
+          "missing_routes": 0,
+          "missing_paths": {
+            "clock": 5
+          },
+          "unconstrained": 13,
+          "same_clock": [
+            3897,
+            3279,
+            5533,
+            4185
+          ],
+          "min_slack": 94467,
+          "image_replay": 67
+        },
+        {
+          "seed": 41,
+          "variant": "original",
+          "covered_steps": 0,
+          "covered_edges": 0,
+          "remaining_edges": 0,
+          "missing_routes": 0,
+          "missing_paths": {
+            "clock": 5
+          },
+          "unconstrained": 13,
+          "same_clock": [
+            3799,
+            3567,
+            4873,
+            4606
+          ],
+          "min_slack": 95127,
+          "image_replay": 67
+        },
+        {
+          "seed": 41,
+          "variant": "triple",
+          "covered_steps": 0,
+          "covered_edges": 0,
+          "remaining_edges": 0,
+          "missing_routes": 0,
+          "missing_paths": {
+            "clock": 5
+          },
+          "unconstrained": 13,
+          "same_clock": [
+            3799,
+            3567,
+            4873,
+            4606
+          ],
+          "min_slack": 95127,
+          "image_replay": 67
+        },
+        {
+          "seed": 41,
+          "variant": "repin",
+          "covered_steps": 0,
+          "covered_edges": 0,
+          "remaining_edges": 0,
+          "missing_routes": 0,
+          "missing_paths": {
+            "clock": 5
+          },
+          "unconstrained": 13,
+          "same_clock": [
+            3258,
+            3813,
+            4185,
+            4922
+          ],
+          "min_slack": 95078,
+          "image_replay": 67
+        },
+        {
+          "seed": 41,
+          "variant": "restored",
+          "covered_steps": 0,
+          "covered_edges": 0,
+          "remaining_edges": 0,
+          "missing_routes": 0,
+          "missing_paths": {
+            "clock": 5
+          },
+          "unconstrained": 13,
+          "same_clock": [
+            3799,
+            3567,
+            4873,
+            4606
+          ],
+          "min_slack": 95127,
+          "image_replay": 67
+        }
+      ],
+      "versions": [
+        "icestorm-20250207-xumi-2",
+        "icestorm-20250207-xumi-2"
+      ],
+      "coverage": {
+        "arcs": 45,
+        "classes": {
+          "clock": 5,
+          "input": 8,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 0,
+        "missing_arcs": 1,
+        "missing_paths": 5,
+        "missing_routes": 0,
+        "negative_slack": 0,
+        "paths": 22,
+        "routes": 40,
+        "unconstrained": 13
+      },
+      "critical_path": {
+        "source": "posted",
+        "sink": "ledger.total[2]",
+        "cell": [
+          541,
+          316,
+          400,
+          470
+        ],
+        "route": [
+          2268,
+          962,
+          590
+        ]
+      },
+      "byte_identical": [
+        "image.bit",
+        "circuit.json",
+        "layout.json"
+      ],
+      "same_sources_pins_constraints": true
+    },
+    "ccgm1a1": {
+      "layers": 52,
+      "variants": [
+        {
+          "seed": 1,
+          "variant": "original",
+          "covered_steps": 94,
+          "covered_edges": 63,
+          "remaining_edges": 5,
+          "missing_routes": 8,
+          "missing_paths": {
+            "input": 8
+          },
+          "unconstrained": 5,
+          "same_clock": [
+            12665,
+            13379,
+            17446,
+            17045
+          ],
+          "min_slack": 82554,
+          "image_replay": 67
+        },
+        {
+          "seed": 1,
+          "variant": "triple",
+          "covered_steps": 94,
+          "covered_edges": 63,
+          "remaining_edges": 5,
+          "missing_routes": 8,
+          "missing_paths": {
+            "input": 8
+          },
+          "unconstrained": 5,
+          "same_clock": [
+            12665,
+            13379,
+            17446,
+            17045
+          ],
+          "min_slack": 82554,
+          "image_replay": 67
+        },
+        {
+          "seed": 1,
+          "variant": "repin",
+          "covered_steps": 93,
+          "covered_edges": 63,
+          "remaining_edges": 5,
+          "missing_routes": 8,
+          "missing_paths": {
+            "input": 8
+          },
+          "unconstrained": 5,
+          "same_clock": [
+            12737,
+            12920,
+            17760,
+            19689
+          ],
+          "min_slack": 80311,
+          "image_replay": 67
+        },
+        {
+          "seed": 1,
+          "variant": "restored",
+          "covered_steps": 94,
+          "covered_edges": 63,
+          "remaining_edges": 5,
+          "missing_routes": 8,
+          "missing_paths": {
+            "input": 8
+          },
+          "unconstrained": 5,
+          "same_clock": [
+            12665,
+            13379,
+            17446,
+            17045
+          ],
+          "min_slack": 82554,
+          "image_replay": 67
+        },
+        {
+          "seed": 7,
+          "variant": "original",
+          "covered_steps": 100,
+          "covered_edges": 64,
+          "remaining_edges": 4,
+          "missing_routes": 8,
+          "missing_paths": {
+            "input": 8
+          },
+          "unconstrained": 5,
+          "same_clock": [
+            13727,
+            13668,
+            15406,
+            22002
+          ],
+          "min_slack": 77998,
+          "image_replay": 67
+        },
+        {
+          "seed": 7,
+          "variant": "triple",
+          "covered_steps": 100,
+          "covered_edges": 64,
+          "remaining_edges": 4,
+          "missing_routes": 8,
+          "missing_paths": {
+            "input": 8
+          },
+          "unconstrained": 5,
+          "same_clock": [
+            13727,
+            13668,
+            15406,
+            22002
+          ],
+          "min_slack": 77998,
+          "image_replay": 67
+        },
+        {
+          "seed": 7,
+          "variant": "repin",
+          "covered_steps": 84,
+          "covered_edges": 59,
+          "remaining_edges": 5,
+          "missing_routes": 8,
+          "missing_paths": {
+            "input": 8
+          },
+          "unconstrained": 5,
+          "same_clock": [
+            9604,
+            15145,
+            18441,
+            18857
+          ],
+          "min_slack": 81143,
+          "image_replay": 67
+        },
+        {
+          "seed": 7,
+          "variant": "restored",
+          "covered_steps": 100,
+          "covered_edges": 64,
+          "remaining_edges": 4,
+          "missing_routes": 8,
+          "missing_paths": {
+            "input": 8
+          },
+          "unconstrained": 5,
+          "same_clock": [
+            13727,
+            13668,
+            15406,
+            22002
+          ],
+          "min_slack": 77998,
+          "image_replay": 67
+        },
+        {
+          "seed": 41,
+          "variant": "original",
+          "covered_steps": 85,
+          "covered_edges": 53,
+          "remaining_edges": 5,
+          "missing_routes": 8,
+          "missing_paths": {
+            "input": 8
+          },
+          "unconstrained": 5,
+          "same_clock": [
+            13670,
+            13639,
+            16983,
+            19489
+          ],
+          "min_slack": 80511,
+          "image_replay": 67
+        },
+        {
+          "seed": 41,
+          "variant": "triple",
+          "covered_steps": 85,
+          "covered_edges": 53,
+          "remaining_edges": 5,
+          "missing_routes": 8,
+          "missing_paths": {
+            "input": 8
+          },
+          "unconstrained": 5,
+          "same_clock": [
+            13670,
+            13639,
+            16983,
+            19489
+          ],
+          "min_slack": 80511,
+          "image_replay": 67
+        },
+        {
+          "seed": 41,
+          "variant": "repin",
+          "covered_steps": 75,
+          "covered_edges": 48,
+          "remaining_edges": 5,
+          "missing_routes": 8,
+          "missing_paths": {
+            "input": 8
+          },
+          "unconstrained": 5,
+          "same_clock": [
+            12087,
+            14643,
+            16607,
+            22437
+          ],
+          "min_slack": 77563,
+          "image_replay": 67
+        },
+        {
+          "seed": 41,
+          "variant": "restored",
+          "covered_steps": 85,
+          "covered_edges": 53,
+          "remaining_edges": 5,
+          "missing_routes": 8,
+          "missing_paths": {
+            "input": 8
+          },
+          "unconstrained": 5,
+          "same_clock": [
+            13670,
+            13639,
+            16983,
+            19489
+          ],
+          "min_slack": 80511,
+          "image_replay": 67
+        }
+      ],
+      "versions": [
+        "peppercorn-1.15-worst_spd",
+        "peppercorn-1.15-worst_spd-composite-1"
+      ],
+      "coverage": {
+        "arcs": 68,
+        "classes": {
+          "clock": 5,
+          "input": 8,
+          "output": 5,
+          "same_clock": 4
+        },
+        "covered_steps": 94,
+        "missing_arcs": 0,
+        "missing_paths": 8,
+        "missing_routes": 8,
+        "negative_slack": 0,
+        "paths": 22,
+        "routes": 63,
+        "unconstrained": 5
+      },
+      "critical_path": {
+        "source": "ledger.total[1]",
+        "sink": "ledger.total[2]",
+        "cell": [
+          475,
+          640,
+          640,
+          640,
+          609,
+          640,
+          654
+        ],
+        "route": [
+          3015,
+          1593,
+          2356,
+          1673,
+          3199,
+          1312
+        ]
+      },
+      "example": [
+        [
+          [
+            1707166,
+            1
+          ],
+          [
+            57634,
+            5
+          ]
+        ],
+        [
+          [
+            1707166,
+            1
+          ],
+          [
+            57634,
+            5
+          ]
+        ],
+        [
+          [
+            1707166,
+            1
+          ],
+          [
+            57634,
+            5
+          ]
+        ],
+        [
+          [
+            1707166,
+            1
+          ],
+          [
+            57634,
+            5
+          ]
+        ]
+      ],
+      "byte_identical": [
+        "image.bit",
+        "circuit.json",
+        "layout.json"
+      ],
+      "same_sources_pins_constraints": true
+    }
+  }
+}
