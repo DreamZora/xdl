@@ -64,3 +64,24 @@ python3 -B -m experiments.stage187.gm.check "$XUMI" "$DATA_ROOT" "$OUT"
 `$OUT/summary.json` 的 `seeds` 按种子对比坐标、表内容、独立回放、首次偏差、恢复与时序覆盖；
 `$OUT/<种子>/decode-*/` 下有解包文本、复原电路和回放日志。未提供早晚角和完整 I/O 时序，此处使用原命令，
 不以九档选择或时序签核验收。见[器件包与运行入口](../../../docs/stage-187-gm.md)。
+
+## 查看三种子原件
+
+[运行 53171974445](https://github.com/DreamZora/xumi/actions/runs/53171974445/job/164655982760)
+的 [GateMate 附件](https://github.com/DreamZora/xumi/actions/runs/53171974445/artifacts/18414059361)
+对应[本次程序修订](evidence/53171974445/revision)。[结果与边界](../../../docs/stage-187-gm.md)及
+[按种子汇总的原件](evidence/53171974445/summary.json)记录了三次 5 → 3 的位置变化、
+六个旧预期的首差和坏包拒绝。复核种子 7 的下半树及故障时：
+
+```sh
+archive=experiments/stage187/gm/evidence/53171974445/native.tar.gz
+tar -xOf "$archive" stage187/7/decode-tree/replay.v
+tar -xOf "$archive" stage187/7/reject-truth/replay.log
+tar -xOf "$archive" stage187/7/reject-swap/replay.log
+```
+
+[归档](evidence/53171974445/native.tar.gz)按附件原路径保留 15 组镜像、网表、布局与报告，
+解码文本、恢复的电路与日志，以及改动后的输入和旧预期的失败记录。第三方工具、模型和器件库
+按[软件包版本](evidence/53171974445/packages.tsv)、[原包来源](evidence/53171974445/SOURCES)
+及[单元模型修订](evidence/53171974445/model-source)另取。原附件的 `sources` 在此保存为
+`model-source`，避免和 `SOURCES` 在不区分大小写的文件系统上重名。
