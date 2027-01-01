@@ -1,0 +1,4229 @@
+{
+  "scope": "public_regression",
+  "revision": "a11470cfad45f0865d86461130346f4b20b014429b4d3a60191d437d80aaae5e",
+  "run": 53189893162,
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "original": {
+    "compiler": "43051ffcd529a2b0762adc55377ea27983132b993e6634707b5b2936b585560f",
+    "grader": "faa4f374e7253198114760d690d5607797a60b77c2dd2ed96738656b299cb11f",
+    "archive": "e0751398cd6ab78507774e72aa69ba9e415229fd2b24742fb195b777d4461842",
+    "prepare": 53183580064
+  },
+  "builds": {
+    "default": {
+      "version": "xumi 0.1.0-alpha.1",
+      "checks": {
+        "D1/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          }
+        },
+        "D1/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "D1/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "value.y",
+              "D1.row1"
+            ],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "value.y",
+              "logic.rows"
+            ],
+            "commands": 6
+          }
+        },
+        "D2/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          }
+        },
+        "D2/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          }
+        },
+        "D2/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "gate.6.open",
+              "value.z",
+              "D2.lee.missing6"
+            ],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "edge.wiring"
+            ],
+            "commands": 6
+          }
+        },
+        "D3/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 5
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          }
+        },
+        "D3/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "D3/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "value.z",
+              "D3.pool.row1"
+            ],
+            "commands": 6
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "value.z",
+              "logic.rows"
+            ],
+            "commands": 9
+          }
+        },
+        "D4/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "value.y"
+            ],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "value.y",
+              "D4.socket",
+              "path.delay",
+              "pad.identity"
+            ],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "value.y",
+              "path.delay",
+              "pad.identity",
+              "board.pins"
+            ],
+            "commands": 8
+          }
+        },
+        "D4/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 13
+          }
+        },
+        "D4/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "value.y",
+              "D4.socket",
+              "path.delay",
+              "pad.identity"
+            ],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "path.delay",
+              "pad.identity",
+              "value.y",
+              "board.pins"
+            ],
+            "commands": 8
+          }
+        },
+        "D5/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "gate.4.open",
+              "value.z",
+              "D5.salt.missing4"
+            ],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          }
+        },
+        "D5/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "D5/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "gate.4.open",
+              "value.z",
+              "D5.salt.missing4"
+            ],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "edge.wiring"
+            ],
+            "commands": 6
+          }
+        },
+        "D6/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "single.template"
+            ],
+            "commands": 4
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "single.template"
+            ],
+            "commands": 4
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "single.template",
+              "logic.inventory"
+            ],
+            "commands": 7
+          }
+        },
+        "D6/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "D6/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "value.y[1]",
+              "value.y[0]",
+              "D6.column0",
+              "rollback.bytes"
+            ],
+            "commands": 4
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "value.y[2]",
+              "value.y[1]",
+              "rollback.bytes",
+              "logic.rows"
+            ],
+            "commands": 7
+          }
+        },
+        "P1/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "dawn.alpha.occupied",
+              "dawn.alpha.drivers",
+              "dawn.alpha.profile",
+              "dawn.alpha.source"
+            ],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "dusk.alpha.profile",
+              "dusk.alpha.source",
+              "dawn.beta.occupied",
+              "dawn.beta.drivers",
+              "dawn.beta.profile",
+              "dawn.beta.source",
+              "dusk.beta.profile",
+              "dusk.beta.source"
+            ],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "dawn.beta.occupied",
+              "dawn.beta.drivers",
+              "dawn.beta.profile",
+              "dawn.beta.source",
+              "dawn.beta.lock"
+            ],
+            "commands": 48
+          }
+        },
+        "P1/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "P1/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "dusk.alpha.occupied",
+              "dusk.alpha.drivers",
+              "dusk.alpha.profile",
+              "dusk.beta.occupied",
+              "dusk.beta.drivers",
+              "dusk.beta.profile"
+            ],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "P2/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "saffron.rush.profile",
+              "saffron.rush.source"
+            ],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "saffron.reserve.occupied",
+              "saffron.reserve.drivers",
+              "saffron.reserve.profile",
+              "saffron.reserve.source"
+            ],
+            "commands": 7
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "saffron.reserve.occupied",
+              "saffron.reserve.drivers",
+              "saffron.reserve.profile",
+              "saffron.reserve.source",
+              "saffron.reserve.lock"
+            ],
+            "commands": 48
+          }
+        },
+        "P2/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "P2/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "saffron.reserve.occupied",
+              "saffron.reserve.drivers",
+              "saffron.reserve.profile"
+            ],
+            "commands": 7
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "saffron.reserve.occupied",
+              "saffron.reserve.drivers",
+              "saffron.reserve.profile",
+              "saffron.reserve.lock"
+            ],
+            "commands": 48
+          }
+        },
+        "P3/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "moss.field.profile",
+              "moss.field.source"
+            ],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "reed.field.occupied",
+              "reed.field.drivers",
+              "reed.field.profile",
+              "reed.field.source"
+            ],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "reed.field.occupied",
+              "reed.field.drivers",
+              "reed.field.profile",
+              "reed.field.source",
+              "reed.field.lock"
+            ],
+            "commands": 48
+          }
+        },
+        "P3/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "P3/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "reed.field.occupied",
+              "reed.field.drivers",
+              "reed.field.profile"
+            ],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "reed.field.occupied",
+              "reed.field.drivers",
+              "reed.field.profile",
+              "reed.field.lock"
+            ],
+            "commands": 48
+          }
+        },
+        "P4/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "estuary.relay.occupied",
+              "estuary.relay.drivers",
+              "estuary.relay.profile"
+            ],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "estuary.beacon.profile",
+              "estuary.ferry.profile",
+              "estuary.beacon.lock",
+              "estuary.ferry.lock"
+            ],
+            "commands": 10
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "estuary.relay.occupied",
+              "estuary.relay.drivers",
+              "estuary.relay.profile",
+              "estuary.relay.lock"
+            ],
+            "commands": 48
+          }
+        },
+        "P4/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 14
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "P4/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "estuary.beacon.profile",
+              "estuary.ferry.profile",
+              "estuary.beacon.lock",
+              "estuary.ferry.lock"
+            ],
+            "commands": 10
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "estuary.relay.lock"
+            ],
+            "commands": 48
+          }
+        },
+        "P5/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "jet.structure",
+              "jet.red.source"
+            ],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "jet.structure",
+              "jet.amber.source",
+              "jet.white.source"
+            ],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "jet.structure",
+              "jet.red.source",
+              "jet.amber.source",
+              "jet.white.source",
+              "jet.red.lock",
+              "jet.amber.lock",
+              "jet.white.lock",
+              "jet.blue.lock"
+            ],
+            "commands": 58
+          }
+        },
+        "P5/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 66
+          }
+        },
+        "P5/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "jet.white.occupied",
+              "jet.white.drivers",
+              "jet.white.profile",
+              "jet.white.source",
+              "jet.blue.occupied",
+              "jet.blue.drivers",
+              "jet.blue.profile",
+              "jet.blue.source"
+            ],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "jet.white.occupied",
+              "jet.white.drivers",
+              "jet.white.profile",
+              "jet.white.source",
+              "jet.blue.occupied",
+              "jet.blue.drivers",
+              "jet.blue.profile",
+              "jet.blue.source",
+              "jet.white.refactor",
+              "jet.blue.refactor",
+              "jet.red.lock",
+              "jet.amber.lock",
+              "jet.white.lock",
+              "jet.blue.lock"
+            ],
+            "commands": 58
+          }
+        },
+        "P6/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "coral.structure",
+              "pearl.structure",
+              "coral.inlet.source",
+              "pearl.inlet.source"
+            ],
+            "commands": 7
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "coral.structure",
+              "pearl.structure",
+              "coral.outlet.source",
+              "pearl.outlet.source"
+            ],
+            "commands": 9
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "coral.structure",
+              "pearl.structure",
+              "coral.inlet.source",
+              "pearl.inlet.source",
+              "coral.outlet.source",
+              "pearl.outlet.source",
+              "coral.inlet.lock",
+              "coral.outlet.lock",
+              "coral.spur.lock",
+              "pearl.inlet.lock",
+              "pearl.outlet.lock",
+              "pearl.spur.lock"
+            ],
+            "commands": 66
+          }
+        },
+        "P6/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 78
+          }
+        },
+        "P6/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "pearl.spur.occupied",
+              "pearl.spur.drivers",
+              "pearl.spur.profile"
+            ],
+            "commands": 9
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "pearl.spur.occupied",
+              "pearl.spur.drivers",
+              "pearl.spur.profile",
+              "pearl.spur.refactor",
+              "pearl.inlet.lock",
+              "pearl.outlet.lock",
+              "pearl.spur.lock"
+            ],
+            "commands": 72
+          }
+        },
+        "001": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "002": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "003": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 78
+          }
+        },
+        "004": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 78
+          }
+        },
+        "005": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          }
+        },
+        "006": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          }
+        },
+        "007": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 14
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "008": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 14
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "009": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "010": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "011": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "012": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "013": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "014": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "015": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "016": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "017": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 13
+          }
+        },
+        "018": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 13
+          }
+        },
+        "019": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "020": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "021": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "022": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "023": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 66
+          }
+        },
+        "024": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 66
+          }
+        },
+        "025": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "026": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "027": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 78
+          }
+        },
+        "028": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 78
+          }
+        },
+        "029": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 13
+          }
+        },
+        "030": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 13
+          }
+        },
+        "031": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "032": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "033": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "034": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "035": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "036": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "037": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 66
+          }
+        },
+        "038": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 66
+          }
+        },
+        "039": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "040": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "041": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          }
+        },
+        "042": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          }
+        },
+        "043": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 14
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "044": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 14
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "045": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "046": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "047": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "048": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "049": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "050": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "051": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "052": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "053": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 66
+          }
+        },
+        "054": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 66
+          }
+        },
+        "055": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 13
+          }
+        },
+        "056": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 13
+          }
+        },
+        "057": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "058": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "059": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "060": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "061": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 78
+          }
+        },
+        "062": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 78
+          }
+        },
+        "063": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "064": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "065": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "066": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "067": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          }
+        },
+        "068": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          }
+        },
+        "069": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "070": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "071": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 14
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "072": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 14
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        }
+      },
+      "failures": {},
+      "examples": {
+        "named": "6e",
+        "packed": "6e",
+        "balanced-1": "4f0000",
+        "balanced-2": "004e4d"
+      },
+      "first_failure": null
+    },
+    "static-orc": {
+      "version": "xumi 0.1.0-alpha.1",
+      "checks": {
+        "D1/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          }
+        },
+        "D1/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "D1/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "value.y",
+              "D1.row1"
+            ],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "value.y",
+              "logic.rows"
+            ],
+            "commands": 6
+          }
+        },
+        "D2/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          }
+        },
+        "D2/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          }
+        },
+        "D2/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "gate.6.open",
+              "value.z",
+              "D2.lee.missing6"
+            ],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "edge.wiring"
+            ],
+            "commands": 6
+          }
+        },
+        "D3/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 5
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          }
+        },
+        "D3/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "D3/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "value.z",
+              "D3.pool.row1"
+            ],
+            "commands": 6
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "value.z",
+              "logic.rows"
+            ],
+            "commands": 9
+          }
+        },
+        "D4/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "value.y"
+            ],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "value.y",
+              "D4.socket",
+              "path.delay",
+              "pad.identity"
+            ],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "value.y",
+              "path.delay",
+              "pad.identity",
+              "board.pins"
+            ],
+            "commands": 8
+          }
+        },
+        "D4/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 13
+          }
+        },
+        "D4/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "value.y",
+              "D4.socket",
+              "path.delay",
+              "pad.identity"
+            ],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "path.delay",
+              "pad.identity",
+              "value.y",
+              "board.pins"
+            ],
+            "commands": 8
+          }
+        },
+        "D5/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "gate.4.open",
+              "value.z",
+              "D5.salt.missing4"
+            ],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "native"
+            ],
+            "commands": 2
+          }
+        },
+        "D5/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "D5/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "gate.4.open",
+              "value.z",
+              "D5.salt.missing4"
+            ],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "edge.wiring"
+            ],
+            "commands": 6
+          }
+        },
+        "D6/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "single.template"
+            ],
+            "commands": 4
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "single.template"
+            ],
+            "commands": 4
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "single.template",
+              "logic.inventory"
+            ],
+            "commands": 7
+          }
+        },
+        "D6/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "D6/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "value.y[1]",
+              "value.y[0]",
+              "D6.column0",
+              "rollback.bytes"
+            ],
+            "commands": 4
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "value.y[2]",
+              "value.y[1]",
+              "rollback.bytes",
+              "logic.rows"
+            ],
+            "commands": 7
+          }
+        },
+        "P1/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "dawn.alpha.occupied",
+              "dawn.alpha.drivers",
+              "dawn.alpha.profile",
+              "dawn.alpha.source"
+            ],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "dusk.alpha.profile",
+              "dusk.alpha.source",
+              "dawn.beta.occupied",
+              "dawn.beta.drivers",
+              "dawn.beta.profile",
+              "dawn.beta.source",
+              "dusk.beta.profile",
+              "dusk.beta.source"
+            ],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "dawn.beta.occupied",
+              "dawn.beta.drivers",
+              "dawn.beta.profile",
+              "dawn.beta.source",
+              "dawn.beta.lock"
+            ],
+            "commands": 48
+          }
+        },
+        "P1/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "P1/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "dusk.alpha.occupied",
+              "dusk.alpha.drivers",
+              "dusk.alpha.profile",
+              "dusk.beta.occupied",
+              "dusk.beta.drivers",
+              "dusk.beta.profile"
+            ],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "P2/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "saffron.rush.profile",
+              "saffron.rush.source"
+            ],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "saffron.reserve.occupied",
+              "saffron.reserve.drivers",
+              "saffron.reserve.profile",
+              "saffron.reserve.source"
+            ],
+            "commands": 7
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "saffron.reserve.occupied",
+              "saffron.reserve.drivers",
+              "saffron.reserve.profile",
+              "saffron.reserve.source",
+              "saffron.reserve.lock"
+            ],
+            "commands": 48
+          }
+        },
+        "P2/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "P2/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "saffron.reserve.occupied",
+              "saffron.reserve.drivers",
+              "saffron.reserve.profile"
+            ],
+            "commands": 7
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "saffron.reserve.occupied",
+              "saffron.reserve.drivers",
+              "saffron.reserve.profile",
+              "saffron.reserve.lock"
+            ],
+            "commands": 48
+          }
+        },
+        "P3/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "moss.field.profile",
+              "moss.field.source"
+            ],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "reed.field.occupied",
+              "reed.field.drivers",
+              "reed.field.profile",
+              "reed.field.source"
+            ],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "reed.field.occupied",
+              "reed.field.drivers",
+              "reed.field.profile",
+              "reed.field.source",
+              "reed.field.lock"
+            ],
+            "commands": 48
+          }
+        },
+        "P3/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "P3/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "reed.field.occupied",
+              "reed.field.drivers",
+              "reed.field.profile"
+            ],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "reed.field.occupied",
+              "reed.field.drivers",
+              "reed.field.profile",
+              "reed.field.lock"
+            ],
+            "commands": 48
+          }
+        },
+        "P4/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "estuary.relay.occupied",
+              "estuary.relay.drivers",
+              "estuary.relay.profile"
+            ],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "estuary.beacon.profile",
+              "estuary.ferry.profile",
+              "estuary.beacon.lock",
+              "estuary.ferry.lock"
+            ],
+            "commands": 10
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "estuary.relay.occupied",
+              "estuary.relay.drivers",
+              "estuary.relay.profile",
+              "estuary.relay.lock"
+            ],
+            "commands": 48
+          }
+        },
+        "P4/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 14
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "P4/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "estuary.beacon.profile",
+              "estuary.ferry.profile",
+              "estuary.beacon.lock",
+              "estuary.ferry.lock"
+            ],
+            "commands": 10
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "estuary.relay.lock"
+            ],
+            "commands": 48
+          }
+        },
+        "P5/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "jet.structure",
+              "jet.red.source"
+            ],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "jet.structure",
+              "jet.amber.source",
+              "jet.white.source"
+            ],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "jet.structure",
+              "jet.red.source",
+              "jet.amber.source",
+              "jet.white.source",
+              "jet.red.lock",
+              "jet.amber.lock",
+              "jet.white.lock",
+              "jet.blue.lock"
+            ],
+            "commands": 58
+          }
+        },
+        "P5/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 66
+          }
+        },
+        "P5/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "jet.white.occupied",
+              "jet.white.drivers",
+              "jet.white.profile",
+              "jet.white.source",
+              "jet.blue.occupied",
+              "jet.blue.drivers",
+              "jet.blue.profile",
+              "jet.blue.source"
+            ],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "jet.white.occupied",
+              "jet.white.drivers",
+              "jet.white.profile",
+              "jet.white.source",
+              "jet.blue.occupied",
+              "jet.blue.drivers",
+              "jet.blue.profile",
+              "jet.blue.source",
+              "jet.white.refactor",
+              "jet.blue.refactor",
+              "jet.red.lock",
+              "jet.amber.lock",
+              "jet.white.lock",
+              "jet.blue.lock"
+            ],
+            "commands": 58
+          }
+        },
+        "P6/start": {
+          "public": {
+            "ok": false,
+            "failures": [
+              "coral.structure",
+              "pearl.structure",
+              "coral.inlet.source",
+              "pearl.inlet.source"
+            ],
+            "commands": 7
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "coral.structure",
+              "pearl.structure",
+              "coral.outlet.source",
+              "pearl.outlet.source"
+            ],
+            "commands": 9
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "coral.structure",
+              "pearl.structure",
+              "coral.inlet.source",
+              "pearl.inlet.source",
+              "coral.outlet.source",
+              "pearl.outlet.source",
+              "coral.inlet.lock",
+              "coral.outlet.lock",
+              "coral.spur.lock",
+              "pearl.inlet.lock",
+              "pearl.outlet.lock",
+              "pearl.spur.lock"
+            ],
+            "commands": 66
+          }
+        },
+        "P6/solution": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 78
+          }
+        },
+        "P6/mutant": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden1": {
+            "ok": false,
+            "failures": [
+              "pearl.spur.occupied",
+              "pearl.spur.drivers",
+              "pearl.spur.profile"
+            ],
+            "commands": 9
+          },
+          "hidden2": {
+            "ok": false,
+            "failures": [
+              "pearl.spur.occupied",
+              "pearl.spur.drivers",
+              "pearl.spur.profile",
+              "pearl.spur.refactor",
+              "pearl.inlet.lock",
+              "pearl.outlet.lock",
+              "pearl.spur.lock"
+            ],
+            "commands": 72
+          }
+        },
+        "001": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "002": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "003": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 78
+          }
+        },
+        "004": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 78
+          }
+        },
+        "005": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          }
+        },
+        "006": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          }
+        },
+        "007": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 14
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "008": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 14
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "009": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "010": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "011": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "012": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "013": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "014": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "015": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "016": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "017": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 13
+          }
+        },
+        "018": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 13
+          }
+        },
+        "019": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "020": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "021": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "022": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "023": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 66
+          }
+        },
+        "024": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 66
+          }
+        },
+        "025": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "026": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "027": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 78
+          }
+        },
+        "028": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 78
+          }
+        },
+        "029": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 13
+          }
+        },
+        "030": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 13
+          }
+        },
+        "031": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "032": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "033": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "034": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "035": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "036": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "037": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 66
+          }
+        },
+        "038": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 66
+          }
+        },
+        "039": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "040": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "041": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          }
+        },
+        "042": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          }
+        },
+        "043": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 14
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "044": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 14
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "045": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "046": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "047": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "048": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "049": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "050": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "051": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "052": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 4
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          }
+        },
+        "053": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 66
+          }
+        },
+        "054": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 66
+          }
+        },
+        "055": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 13
+          }
+        },
+        "056": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 13
+          }
+        },
+        "057": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "058": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "059": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "060": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "061": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 78
+          }
+        },
+        "062": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 9
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 78
+          }
+        },
+        "063": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "064": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          }
+        },
+        "065": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "066": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 7
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "067": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          }
+        },
+        "068": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 3
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          }
+        },
+        "069": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "070": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 8
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "071": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 14
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        },
+        "072": {
+          "public": {
+            "ok": true,
+            "failures": [],
+            "commands": 6
+          },
+          "hidden1": {
+            "ok": true,
+            "failures": [],
+            "commands": 14
+          },
+          "hidden2": {
+            "ok": true,
+            "failures": [],
+            "commands": 50
+          }
+        }
+      },
+      "failures": {},
+      "examples": {
+        "named": "6e",
+        "packed": "6e",
+        "balanced-1": "4f0000",
+        "balanced-2": "004e4d"
+      },
+      "first_failure": null
+    }
+  }
+}

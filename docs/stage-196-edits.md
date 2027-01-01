@@ -52,3 +52,9 @@
 | 049～072 | 19:12:48～19:15:44 | 19:13:00.833～19:16:44.247 | 9 |
 
 [预检原件](../experiments/stage196ai/evidence/53183580064/preflight.json.xz)含冻结范围、示例、起点、参考解、错稿和九种派发故障。[题包](../experiments/stage196ai/evidence/53183580064/packets.json.gz)按编号还原可见材料。[交付档案](../experiments/stage196ai/evidence/53183580064/records.tar.xz)保留 `编号/稿次/` 原文、`attempts.jsonl` 的逐次输入和反馈、`runs.jsonl` 的 55 次 Actions 评分及实际提交内容。所有编译、预检和评分均在 Actions 上执行；本机只主持会话和汇总。
+
+## 修复后的开发版能否保留这批结果？
+
+[Actions 53189893162](https://github.com/DreamZora/xumi/actions/runs/53189893162) 在[第二次冻结点 `a11470cf`](stage-196-freeze.md#第二次第三轮冻结) 用[普通版](../experiments/stage196ai/evidence/53189893162/kit-default.json)和[静态 ORC 版](../experiments/stage196ai/evidence/53189893162/kit-static-orc.json)分别重放原始题库。每套 72 份实稿、12 份起点、12 份参考解、12 份指定错稿的判定均与[原始判据](../experiments/stage196ai/REPLAY.md)一致。两份示例交接前后均为 `6e`，均衡一级和二级分别得到 `4f0000`、`004e4d`。两套都在 D1 错稿发现 `D1.row1`，P4 则在字节相同时仍检出公共档位与旧锁的错配。
+
+[逐稿结果](../experiments/stage196ai/evidence/53189893162/ai196-replay.json)中 `failures` 为空表示没有偏离原判据，错稿的指定隐藏项仍须失败。同次运行另按[原工程](stage-196-independent.md)核对[两组共 612 份镜像](../experiments/stage196ai/evidence/53189893162/published-projects.json.xz)。这些是兼容性回归，不增加独立作答数或计时样本。
