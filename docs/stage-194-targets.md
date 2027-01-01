@@ -44,6 +44,8 @@
 
 [复跑](../experiments/stage194/targets/README.md#单独编制-xc7-两瓦片子图)只需给制包端该目录；公开表另交检查端。本次子图不提供外围、跨区连接、35T 变体可用性或可烧写镜像。
 
+[键值过滤器的帧交付](stage-194-xc7.md)已经把上述八种位置对从可达性检查推进到字节读回：两张表的真值、选源和 ECC 均从二十个 101 字帧恢复。98 份交付覆盖换值、三种子、两种入口和撤回。133 处重新计算 ECC 的单比特故障仍能检出。
+
 ## Cyclone V SE 5CSEBA6U23I7（仅 FPGA）
 
 **封装为 U672。** [PT-5CSEBA6 v1.5 第 6 页](https://docs.altera.com/api/khub/documents/TtkskHU7pd5qqLe6zRuaKQ/content#page=6)才是 U23；第 1 页的 U484 属 U19。同一个 V11 在 U23 属 3B，在 U19 属 4A。[Mistral 料号](https://github.com/Ravenslofty/mistral/blob/665cb3c249458018d34f9edac6fdccd43fe797c4/data/models.txt)将目标绑定到 `se120b / sx120f / I7`，同封装的 5CSEBA4U23I7 却是 `se50b / sx50f`。HPS 引脚不作通用 FPGA IO，启动和系统桥另验。
@@ -67,6 +69,8 @@
 [Efinix 型号表](https://www.efinixinc.com/shop/ti60.php)和[套件手册 v2.0](https://www.efinixinc.com/docs/ti60f225-devkit-ug-v2.0.pdf#page=17)支持选择 FBGA225、商规速度级 4。锁定的 [LiteX-Boards 平台](https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/efinix_ti60_f225_dev_kit.py)却声明 C3。其 B7/A7 是检查[差分时钟漏接](https://github.com/litex-hub/litex-boards/pull/932)的板级样本，不能替换目标料号、给 C4 提供时序或导入为器件默认接线。
 
 [Ti60 v3.7 第 5–7 页](https://www.efinixinc.com/docs/titanium60-ds-v3.7.pdf#page=5)说明 60,800 个 XLR 中 14,720 个可作移位寄存器，也有 3+2 输入分裂模式；[第 61 页](https://www.efinixinc.com/docs/titanium60-ds-v3.7.pdf#page=61)说明配置通道。现有材料不能把这些数量还原为坐标和共用约束。仍需可用的 F225 逐球与时钟关系、逐站 XLR 模式和走线共存条件、逐开关 CRAM 位、C4 角、完整原语模型及独立镜像解码。不能把逻辑单元折算系数、开发套件连线或[自建压力图](studies/fabric-vendors.md#efinix逻辑占用后还能不能走线)当器件包。
+
+[共用后分频和反馈计数](stage-189.md#相同的输出频率不同的内部频率)已把 Ti60 公开频率窗口纳入数字模型。相同输出 100 MHz 不代表 VCO 和后分频输出都合格。实际计数器取值、连接关系和配置位需另验。
 
 ## 交给冻结入口的材料
 
