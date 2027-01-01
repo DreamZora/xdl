@@ -21,19 +21,30 @@ pub fn site_writes(cell: &Cell, site: &Site) -> Result<Vec<Write>, String> {
 
 struct Configuration {
     bits: Vec<u8>,
-    assigned: Vec<bool>,
+    // Explicit zero must still conflict with a later one. Keep the marker
+    // separate from the unpacked binary values returned to the encoder.
+    assigned: Vec<u64>,
 }
 
 impl Configuration {
+    fn new(len: usize) -> Self {
+        Self {
+            bits: vec![0; len],
+            assigned: vec![0; len.div_ceil(64)],
+        }
+    }
+
     fn set(&mut self, writes: &[Write]) -> Result<(), String> {
         for &write in writes {
             let addr = (write >> 1) as usize;
             let value = (write & 1) as u8;
-            if self.assigned[addr] && self.bits[addr] != value {
+            let word = &mut self.assigned[addr / 64];
+            let mask = 1u64 << (addr % 64);
+            if *word & mask != 0 && self.bits[addr] != value {
                 return Err(format!("conflicting configuration writes at bit {addr}"));
             }
             self.bits[addr] = value;
-            self.assigned[addr] = true;
+            *word |= mask;
         }
         Ok(())
     }
@@ -188,10 +199,7 @@ impl Device {
         layout: &Layout,
         index: Option<&Incoming<'_>>,
     ) -> Result<Vec<u8>, String> {
-        let mut config = Configuration {
-            bits: vec![0; self.bits as usize],
-            assigned: vec![false; self.bits as usize],
-        };
+        let mut config = Configuration::new(self.bits as usize);
         for &addr in &self.ones {
             config.bits[addr as usize] = 1;
         }
@@ -245,6 +253,17 @@ mod tests {
     use super::*;
 
     #[test]
+    fn one_marker_per_address_including_the_partial_last_word() {
+        for (len, bytes) in [(64, 8), (65, 16), (6_166_960, 770_872)] {
+            let mut config = Configuration::new(len);
+            assert_eq!(std::mem::size_of_val(&config.assigned[..]), bytes);
+            let first = ((len - 1) as u32) << 1;
+            config.set(&[first, first, 1]).unwrap();
+            assert!(config.set(&[first | 1]).is_err());
+        }
+    }
+
+    #[test]
     fn inspect_only_the_incoming_rows_of_reached_wires() {
         let disabled = |to| Edge {
             to,
@@ -265,10 +284,7 @@ mod tests {
             writes: vec![1],
         };
         let index = Incoming::new(&graph);
-        let config = Configuration {
-            bits: vec![0],
-            assigned: vec![false],
-        };
+        let config = Configuration::new(1);
         let count =
             |owners: &HashMap<_, _>| config.check_switches(&graph, Some(&index), owners).unwrap();
         let mut owners = HashMap::from([(0, (7, false)), (1, (7, false))]);

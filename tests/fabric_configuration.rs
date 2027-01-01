@@ -201,3 +201,51 @@ fn field_validation_is_local_to_each_site_and_keeps_the_first_error() {
     }
     check(&data).unwrap();
 }
+
+#[test]
+fn assignments_are_explicit_and_keep_request_order_across_word_boundaries() {
+    let (mut device, graph) =
+        Device::read(description(&graph()).to_string().as_bytes(), &graph()).unwrap();
+    device.bits = 129;
+    device.ones = vec![62, 63, 65, 128];
+    device.sites.truncate(2);
+    let mut circuit = Circuit::default();
+    for (site, name) in device.sites.iter_mut().zip(["p", "n"]) {
+        site.kind = "config".into();
+        site.pad = None;
+        circuit.cells.push(Cell {
+            name: name.into(),
+            kind: site.kind.clone(),
+            ..Cell::default()
+        });
+    }
+    let layout = Layout {
+        sites: vec![0, 1],
+        routes: Default::default(),
+    };
+    let pins = PinMap::new();
+    let index = xumi::fabric::pnr::Incoming::new(&graph);
+    let verify = |other: &[u32]| {
+        let mut dev = device.clone();
+        dev.sites[0].writes = vec![126, 129, 256]; // Clear 63 and 128, set 64.
+        dev.sites[1].writes = other.to_vec();
+        let result = dev.configure(&graph, &circuit, &pins, &layout);
+        assert_eq!(
+            dev.configure_indexed(&graph, &circuit, &pins, &layout, &index),
+            result
+        );
+        result
+    };
+    let mut expected = vec![0; 129];
+    for i in [62, 64, 65] {
+        expected[i] = 1;
+    }
+    assert_eq!(verify(&[129, 126, 256]).unwrap(), expected);
+    for (writes, addr) in [([257, 127], 128), ([127, 128], 63), ([128, 257], 64)] {
+        assert_eq!(
+            verify(&writes).unwrap_err(),
+            format!("conflicting configuration writes at bit {addr}")
+        );
+    }
+    assert_eq!(verify(&[126, 256, 129]).unwrap(), expected);
+}
