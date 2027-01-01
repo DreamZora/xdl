@@ -353,8 +353,11 @@ fn lower_plan<'d>(
         values.push(bits);
     }
 
+    let mut controls = Vec::new();
     for bank in banks {
-        bank.connect(&mut logic, &values)?;
+        if let Some(pins) = bank.connect(&mut logic, &values)? {
+            controls.push(pins);
+        }
     }
     for s in &design.signals {
         match &s.role {
@@ -401,7 +404,7 @@ fn lower_plan<'d>(
         }
     }
     let candidates = if device.schema == 2 {
-        heterogeneous::covers(logic, device)?
+        memory::control_covers(logic, device, controls)?
     } else {
         vec![("legacy".into(), logic.finish())]
     };

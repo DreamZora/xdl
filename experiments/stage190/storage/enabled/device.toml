@@ -1,0 +1,107 @@
+# Internal observation boundary. No package wiring or chip configuration.
+schema = 2
+part = "controlled"
+package = "internal"
+revision = "direct-1"
+requires = ["memory", "frames"]
+bits = 9216
+wires = [
+  "clk", "we", "a0", "a1", "a2", "a3", "a4", "a5", "a6",
+  "a7", "a8", "d0", "d1", "d2", "d3", "d4", "d5", "d6",
+  "d7", "d8", "d9", "d10", "d11", "d12", "d13", "d14", "d15",
+  "d16", "d17", "v0", "v1", "v2", "v3", "v4", "v5", "v6",
+  "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15",
+  "v16", "v17", "en",
+]
+resources = [
+  "clk", "we", "a0", "a1", "a2", "a3", "a4", "a5", "a6",
+  "a7", "a8", "d0", "d1", "d2", "d3", "d4", "d5", "d6",
+  "d7", "d8", "d9", "d10", "d11", "d12", "d13", "d14", "d15",
+  "d16", "d17", "v0", "v1", "v2", "v3", "v4", "v5", "v6",
+  "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15",
+  "v16", "v17", "en", "store",
+]
+sites = [
+  {name="clk", mode="clock", x=0, y=0, pad="clk", resources=["clk"], pins={p="clk"}},
+  {name="we", mode="input", x=0, y=1, pad="we", resources=["we"], pins={p="we"}},
+  {name="a0", mode="input", x=0, y=2, pad="a0", resources=["a0"], pins={p="a0"}},
+  {name="a1", mode="input", x=0, y=3, pad="a1", resources=["a1"], pins={p="a1"}},
+  {name="a2", mode="input", x=0, y=4, pad="a2", resources=["a2"], pins={p="a2"}},
+  {name="a3", mode="input", x=0, y=5, pad="a3", resources=["a3"], pins={p="a3"}},
+  {name="a4", mode="input", x=0, y=6, pad="a4", resources=["a4"], pins={p="a4"}},
+  {name="a5", mode="input", x=0, y=7, pad="a5", resources=["a5"], pins={p="a5"}},
+  {name="a6", mode="input", x=0, y=8, pad="a6", resources=["a6"], pins={p="a6"}},
+  {name="a7", mode="input", x=0, y=9, pad="a7", resources=["a7"], pins={p="a7"}},
+  {name="a8", mode="input", x=0, y=10, pad="a8", resources=["a8"], pins={p="a8"}},
+  {name="d0", mode="input", x=0, y=11, pad="d0", resources=["d0"], pins={p="d0"}},
+  {name="d1", mode="input", x=0, y=12, pad="d1", resources=["d1"], pins={p="d1"}},
+  {name="d2", mode="input", x=0, y=13, pad="d2", resources=["d2"], pins={p="d2"}},
+  {name="d3", mode="input", x=0, y=14, pad="d3", resources=["d3"], pins={p="d3"}},
+  {name="d4", mode="input", x=0, y=15, pad="d4", resources=["d4"], pins={p="d4"}},
+  {name="d5", mode="input", x=0, y=16, pad="d5", resources=["d5"], pins={p="d5"}},
+  {name="d6", mode="input", x=0, y=17, pad="d6", resources=["d6"], pins={p="d6"}},
+  {name="d7", mode="input", x=0, y=18, pad="d7", resources=["d7"], pins={p="d7"}},
+  {name="d8", mode="input", x=0, y=19, pad="d8", resources=["d8"], pins={p="d8"}},
+  {name="d9", mode="input", x=0, y=20, pad="d9", resources=["d9"], pins={p="d9"}},
+  {name="d10", mode="input", x=0, y=21, pad="d10", resources=["d10"], pins={p="d10"}},
+  {name="d11", mode="input", x=0, y=22, pad="d11", resources=["d11"], pins={p="d11"}},
+  {name="d12", mode="input", x=0, y=23, pad="d12", resources=["d12"], pins={p="d12"}},
+  {name="d13", mode="input", x=0, y=24, pad="d13", resources=["d13"], pins={p="d13"}},
+  {name="d14", mode="input", x=0, y=25, pad="d14", resources=["d14"], pins={p="d14"}},
+  {name="d15", mode="input", x=0, y=26, pad="d15", resources=["d15"], pins={p="d15"}},
+  {name="d16", mode="input", x=0, y=27, pad="d16", resources=["d16"], pins={p="d16"}},
+  {name="d17", mode="input", x=0, y=28, pad="d17", resources=["d17"], pins={p="d17"}},
+  {name="v0", mode="output", x=0, y=29, pad="v0", resources=["v0"], pins={p="v0"}},
+  {name="v1", mode="output", x=0, y=30, pad="v1", resources=["v1"], pins={p="v1"}},
+  {name="v2", mode="output", x=0, y=31, pad="v2", resources=["v2"], pins={p="v2"}},
+  {name="v3", mode="output", x=0, y=32, pad="v3", resources=["v3"], pins={p="v3"}},
+  {name="v4", mode="output", x=0, y=33, pad="v4", resources=["v4"], pins={p="v4"}},
+  {name="v5", mode="output", x=0, y=34, pad="v5", resources=["v5"], pins={p="v5"}},
+  {name="v6", mode="output", x=0, y=35, pad="v6", resources=["v6"], pins={p="v6"}},
+  {name="v7", mode="output", x=0, y=36, pad="v7", resources=["v7"], pins={p="v7"}},
+  {name="v8", mode="output", x=0, y=37, pad="v8", resources=["v8"], pins={p="v8"}},
+  {name="v9", mode="output", x=0, y=38, pad="v9", resources=["v9"], pins={p="v9"}},
+  {name="v10", mode="output", x=0, y=39, pad="v10", resources=["v10"], pins={p="v10"}},
+  {name="v11", mode="output", x=0, y=40, pad="v11", resources=["v11"], pins={p="v11"}},
+  {name="v12", mode="output", x=0, y=41, pad="v12", resources=["v12"], pins={p="v12"}},
+  {name="v13", mode="output", x=0, y=42, pad="v13", resources=["v13"], pins={p="v13"}},
+  {name="v14", mode="output", x=0, y=43, pad="v14", resources=["v14"], pins={p="v14"}},
+  {name="v15", mode="output", x=0, y=44, pad="v15", resources=["v15"], pins={p="v15"}},
+  {name="v16", mode="output", x=0, y=45, pad="v16", resources=["v16"], pins={p="v16"}},
+  {name="v17", mode="output", x=0, y=46, pad="v17", resources=["v17"], pins={p="v17"}},
+  {name="en", mode="input", x=0, y=47, pad="en", resources=["en"], pins={p="en"}},
+  {name = "row_buffer", mode = "words", x = 1, y = 1, resources = ["store"], base = 0, pins={clk="clk",we="we",en="en",a0="a0",a1="a1",a2="a2",a3="a3",a4="a4",a5="a5",a6="a6",a7="a7",a8="a8",d0="d0",d1="d1",d2="d2",d3="d3",d4="d4",d5="d5",d6="d6",d7="d7",d8="d8",d9="d9",d10="d10",d11="d11",d12="d12",d13="d13",d14="d14",d15="d15",d16="d16",d17="d17",v0="v0",v1="v1",v2="v2",v3="v3",v4="v4",v5="v5",v6="v6",v7="v7",v8="v8",v9="v9",v10="v10",v11="v11",v12="v12",v13="v13",v14="v14",v15="v15",v16="v16",v17="v17"}},
+]
+
+[modes.input]
+role = "input"
+output = "p"
+[modes.clock]
+role = "clock"
+output = "p"
+[modes.output]
+role = "output"
+input = "p"
+
+[modes.words]
+role = "memory"
+behavior = "shared_hold"
+width = 18
+depth = 512
+ports = {type="shared", clock="clk", enable="en", address=["a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8"]}
+data = ["d0", "d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8", "d9", "d10", "d11", "d12", "d13", "d14", "d15", "d16", "d17"]
+output = ["v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17"]
+write_enable = "we"
+write_active_high = true
+init = {start=0, repeat=[8,7,6,5,4,3,2,1,0]}
+
+[recipe]
+order = "msb"
+crc = "umts"
+block_length = 2
+[[recipe.frames]]
+reset = true
+prefix = [0xed,0,0,4]
+source = [0,1152]
+checksum = true
+zero_pad = 4

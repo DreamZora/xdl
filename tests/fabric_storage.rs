@@ -891,3 +891,228 @@ fn power_up_is_a_mode_requirement_not_an_implicit_zero_image() {
         }
     }
 }
+
+mod enabled_port {
+    use super::*;
+    use xumi::fabric::{
+        pir::{Delivery, Synthesis},
+        profile::Profile,
+    };
+
+    const SOURCE: &str = include_str!("../experiments/stage190/storage/enabled/enabled.xum");
+    const MODEL: &str = include_str!("../experiments/stage190/storage/enabled/device.toml");
+    const PADS: &str = include_str!("../experiments/stage190/storage/enabled/pins.json");
+    const ROWS: &str = include_str!("../experiments/stage190/storage/enabled/rows.hex");
+
+    fn deliver(source: &str, part: &str, opt: Option<Profile>) -> Result<Delivery, String> {
+        let desc = compile(part).unwrap();
+        let mut board: Value = serde_json::from_str(PADS).unwrap();
+        let pins = serde_json::from_value(board["pins"].take()).unwrap();
+        Synthesis {
+            design: &design(source, ROWS),
+            timing: &Default::default(),
+        }
+        .run(&desc, &pins, 1, opt)
+    }
+
+    fn check_direct(result: &Delivery, high: bool) {
+        assert_eq!(result.circuit.cells.len(), 49);
+        let cell = |name: &str| {
+            result
+                .circuit
+                .cells
+                .iter()
+                .find(|c| c.name == name)
+                .unwrap()
+        };
+        let ram = cell("rows");
+        let level = if high { "high" } else { "low" };
+        assert_eq!(ram.kind, format!("ram_hold_512x18:we-{level}:mask-none"));
+        assert_eq!(ram.inputs.len(), 30);
+        assert_eq!(ram.outputs.len(), 18);
+        assert!(result.layout.routes.values().all(Vec::is_empty));
+        for (pin, port) in [("CLK", "clk"), ("EN", "en"), ("WE", "we")] {
+            assert_eq!(ram.inputs[pin], cell(port).outputs["O"]);
+        }
+        for (prefix, bus, width) in [("A", "addr", 9), ("D", "data", 18)] {
+            for bit in 0..width {
+                assert_eq!(
+                    ram.inputs[&format!("{prefix}{bit}")],
+                    cell(&format!("{bus}[{bit}]")).outputs["O"]
+                );
+            }
+        }
+        for bit in 0..18 {
+            assert_eq!(
+                ram.outputs[&format!("Q{bit}")],
+                cell(&format!("value[{bit}]")).inputs["I"]
+            );
+        }
+
+        // A nine-bit group is serialized MSB first, low group first per word.
+        let image = &result.image;
+        assert_eq!(image.len(), 1164);
+        assert_eq!(image[..6], [0x24, 0x50, 0xed, 0, 0, 4]);
+        assert_eq!(image[1158..], [0xaf, 0x32, 0, 0, 0, 0]);
+        let mut words = [0u32; 512];
+        for (p, byte) in image[6..1158].iter().enumerate() {
+            for k in 0..8 {
+                let bit = 8 * p + k;
+                let logical = 9 * (bit / 9) + 8 - bit % 9;
+                words[logical / 18] |= u32::from((byte >> (7 - k)) & 1) << (logical % 18);
+            }
+        }
+        assert_eq!(words[..2], [1, 256]);
+        assert!(words[2..510].iter().all(|&w| w == 0));
+        assert_eq!(words[510..], [512, 131072]);
+        let mut q = None;
+        for line in include_str!("../experiments/stage190/storage/enabled/ticks.jsonl").lines() {
+            let row: Value = serde_json::from_str(line).unwrap();
+            let value = |name: &str| row["inputs"][name].as_u64().unwrap() as u32;
+            if value("clk") == 1 && value("en") == 1 {
+                let slot = &mut words[value("addr") as usize];
+                let direction = if high { value("we") } else { 1 - value("we") };
+                if (direction == 1) == high {
+                    *slot = value("data");
+                } else {
+                    q = Some(*slot);
+                }
+            }
+            assert_eq!(serde_json::json!(q), row["expect"]["value"]);
+        }
+    }
+
+    #[test]
+    fn exclusive_requests_can_use_two_direct_control_wires() {
+        let first = deliver(SOURCE, MODEL, None).unwrap();
+        check_direct(&first, true);
+        let reordered = SOURCE
+            .replace("en & !we", "!we & en")
+            .replace("en & we", "we & en");
+        let reversed = SOURCE
+            .replace("port saved =", "let store = we & en\n        port saved =")
+            .replace("data, en & we", "data, store")
+            .replace("read_old", "read_new");
+        for source in [reordered, reversed] {
+            let other = deliver(&source, MODEL, None).unwrap();
+            check_direct(&other, true);
+            assert_eq!(first.image, other.image);
+        }
+        let low = MODEL.replace("write_active_high = true", "write_active_high = false");
+        let inverted = SOURCE
+            .replace("addr, en & !we", "addr, en & we")
+            .replace("data, en & we", "data, en & !we");
+        let opposite = deliver(&inverted, &low, None).unwrap();
+        // Same observations after inverting the external direction pin.
+        assert_eq!(opposite.image, first.image);
+        check_direct(&opposite, false);
+
+        for (source, model, reason) in [
+            (
+                SOURCE.replace("en & !we", "en"),
+                MODEL.to_string(),
+                "cannot prove exclusive",
+            ),
+            (
+                SOURCE.replace("data, en & we", "data, bit_at(addr, 0) & we"),
+                MODEL.to_string(),
+                "no matching table",
+            ),
+            (SOURCE.to_string(), low, "no matching table"),
+            (
+                SOURCE.to_string(),
+                MODEL.replace("a0=\"a0\"", "a0=\"a1\""),
+                "no verified implementation",
+            ),
+            (
+                SOURCE.to_string(),
+                MODEL.replace("en=\"en\"", "en=\"we\""),
+                "no verified implementation",
+            ),
+        ] {
+            let error = deliver(&source, &model, None).err().unwrap();
+            assert!(error.contains(reason), "{error}");
+        }
+        assert!(deliver(SOURCE, MODEL, Some(Profile::Area3))
+            .err()
+            .unwrap()
+            .contains("no eligible candidate"));
+        assert_eq!(deliver(SOURCE, MODEL, None).unwrap().image, first.image);
+    }
+
+    #[test]
+    fn qualification_is_not_discarded_when_an_effective_request_has_three_inputs() {
+        let base = DEVICE.split_once("[modes.plain]").unwrap().0;
+        let dev = compile(&format!("{base}{CONTROLS}{SHARED}"))
+            .unwrap()
+            .device;
+        let source = TENSOR
+            .replace("in clk: clock", "in clk: clock, in rst: reset")
+            .replace("reset none", "reset sync high(rst)")
+            .replace("rd, re)", "rd, re & !we)")
+            .replace("weights(wr, d, we,", "weights(rd, d, re & we,");
+        for (_, mapped) in alternatives(&design(&source, DATA), &dev).unwrap() {
+            let bank = mapped
+                .cells
+                .iter()
+                .find(|c| c.kind.starts_with("ram_"))
+                .unwrap();
+            let mut nets = vec![0; mapped.cells.iter().map(|c| c.outputs.len()).sum()];
+            for flags in 0..8 {
+                let (re, we, rst) = (flags & 1, (flags >> 1) & 1, (flags >> 2) & 1);
+                for cell in &mapped.cells {
+                    let bit = match cell.name.as_str() {
+                        "re" => re,
+                        "we" => we,
+                        "rst" => rst,
+                        _ if cell.kind == "lut" => {
+                            let index = cell.inputs.iter().fold(0, |v, (pin, &net)| {
+                                v | (usize::from(nets[net]) << pin[1..].parse::<usize>().unwrap())
+                            });
+                            cell.params[index]
+                        }
+                        _ => continue,
+                    };
+                    nets[cell.outputs["O"]] = bit;
+                }
+                let en = nets[bank.inputs["EN"]];
+                assert_eq!(en, re & (1 - rst));
+                assert_eq!(en & nets[bank.inputs["WE"]], re & we & (1 - rst));
+            }
+        }
+    }
+
+    #[test]
+    fn unavailable_direct_paths_keep_the_decoded_enable_and_write_candidate() {
+        // Two LUTs are the only route to the enable and write pins.
+        let part = MODEL.replace("bits = 9216", "bits = 9224")
+            .replace("source = [0,1152]", "source = [0,1153]")
+            .replace("wires = [", "wires = [\"u\",\"v\",")
+            .replace("resources = [\n", "resources = [\n  \"u\",\"v\",\n")
+            .replace("we=\"we\",en=\"en\"", "we=\"v\",en=\"u\"")
+            .replace("sites = [", r#"sites = [
+  {name="read_or_write", mode="gate", x=1, y=2, resources=["u"], pins={a="en",b="we",q="u"}, base=9216},
+  {name="write", mode="gate", x=1, y=3, resources=["v"], pins={a="en",b="we",q="v"}, base=9220},"#)
+            + r#"
+[modes.gate]
+role = "logic"
+inputs = ["a","b"]
+output = "q"
+result = "f"
+nodes = [{name="f", op="table", address=["a","b"], start=0}]
+"#;
+        let delivered = deliver(SOURCE, &part, None).unwrap();
+        assert_eq!(
+            delivered
+                .circuit
+                .cells
+                .iter()
+                .filter(|c| c.kind == "lut")
+                .count(),
+            2
+        );
+        assert_eq!(delivered.image.len(), 1165);
+        // Both controls are programmed: EN is the first input, WE the conjunction.
+        assert_eq!(delivered.image[1158], 0x51);
+    }
+}

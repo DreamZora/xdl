@@ -1,0 +1,16 @@
+module enabled(
+    in clk: clock,
+    in en: bit @bank,
+    in we: bit @bank,
+    in addr: uint[9] @bank,
+    in data: uint[18] @bank,
+    out value: uint[18] @bank
+) {
+    domain bank = rising(clk) reset none
+    sync bank {
+        ram rows: uint[18] depth 512 init DATA
+        port saved = read_old(rows, addr, en & !we)
+        write rows(addr, data, en & we)
+        drive value = saved
+    }
+}
