@@ -69,6 +69,7 @@ impl Device {
             return Err("initial bit outside configuration memory".into());
         }
         let mut names = HashSet::new();
+        let mut fields = HashSet::new();
         for site in &self.sites {
             if site.name.is_empty()
                 || !names.insert(&site.name)
@@ -97,6 +98,28 @@ impl Device {
                 || site.params.iter().any(Vec::is_empty)
             {
                 return Err(format!("{}: incomplete parameter mapping", site.name));
+            }
+            // Validate field independence before looking at this design's
+            // values. Equal truth entries can otherwise hide an aliased bit.
+            fields.clear();
+            for &write in &site.writes {
+                if fields.contains(&(write ^ 1)) {
+                    return Err(format!(
+                        "{}: contradictory fixed bit {}",
+                        site.name,
+                        write >> 1
+                    ));
+                }
+                fields.insert(write);
+            }
+            for &write in site.params.iter().flatten() {
+                if fields.contains(&(write ^ 1)) || !fields.insert(write) {
+                    return Err(format!(
+                        "{}: aliased parameter bit {}",
+                        site.name,
+                        write >> 1
+                    ));
+                }
             }
         }
         Ok(())

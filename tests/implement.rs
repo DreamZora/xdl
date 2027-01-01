@@ -71,6 +71,19 @@ fn editing_logic_changes_real_configuration_and_failures_never_publish() {
     .unwrap();
     let source = "module demo(in a: bit, in b: bit, out q: bit) { drive q = a ^ b }\n";
     fs::write(root.join("demo.xum"), source).unwrap();
+    // XOR assigns the same value to rows 01 and 10. A duplicate physical
+    // address must fail independently of the requested truth values.
+    for (field, value) in [
+        ("params", json!([[1], [3], [3], [7]])),
+        ("writes", json!([3])),
+    ] {
+        let mut aliased = device.clone();
+        aliased["sites"][2][field] = value;
+        fs::write(root.join("parts/device.json"), aliased.to_string()).unwrap();
+        implement(root, "demo.xum", "first", Some("aliased parameter bit"));
+        assert!(!root.join("first").exists());
+    }
+    fs::write(root.join("parts/device.json"), device.to_string()).unwrap();
     implement(root, "demo.xum", "first", None);
     assert_eq!(fs::read(root.join("first/image.bit")).unwrap(), [0x6e]);
     fs::write(root.join("demo.xum"), source.replace('^', "&")).unwrap();
