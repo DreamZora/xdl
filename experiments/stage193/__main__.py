@@ -72,6 +72,7 @@ def reply(child, start):
 
 
 def inspect(chip, receipt, source, products, part, row):
+    require(json.loads(receipt).get("status") == "ok", receipt[:2048])
     report = cases.inspect(chip, receipt, source, "truth_edit", row["seed"])
     truth = [0, 1, 1, 0] if row["logic"] == "xor" else [0, 0, 0, 1]
     cells = json.loads((chip / "circuit.json").read_bytes())["cells"]

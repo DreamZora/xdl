@@ -30,3 +30,13 @@ python3 -B -m experiments.stage193 target/release/xumi "$FAMILY" "$DATA_ROOT" "$
 ## 单比特初始化：增量路径补充预登记
 
 沿用 [175](../stage175/native/check.py) 和 [181](../stage181/native/check.py) 的公开输入及故障。HX1K 的 256×16 掩码 RAM 将地址 173 的第 11 位取反，GateMate 的 2048×10 掩码 RAM 将地址 0 由 `017` 改为 `016`。种子 41，各提交原版、修改、撤回；修改时不能重布，只有一个物理站点的一个参数位改变，镜像必须改变。独立进程从检查点改稿、全量改稿、常驻改稿三者的电路、布局、镜像与时序结果应一致。用旧参考核修改稿，必须分别报 `RAM[173]` 和 `RAM word or missing clock at 0`；用新参考核对输出、实际写沿及落地。撤回后按原参考复验。
+
+## Actions：两族 RAM 逐位与逐沿复查
+
+在[原生解码环境](../../.github/targets/README.md#原生镜像的数据与解码判据)执行；前置制包、工具、环境变量和当前 release 构建与上述计时相同，另需对应器件的独立解码工具及 Icarus。iCE40 使用 `XUMI_ICE_ROOT`，GateMate 使用 `XUMI_GM_ROOT`。生产进程只见程序、运行库、当前输入、目标数据和新输出目录。
+
+```sh
+python3 -B -m experiments.stage193.ram target/release/xumi "$FAMILY" "$DATA_ROOT" "$RUNNER_TEMP/ram-edits"
+```
+
+`session/` 保存连续提交的原版、修改和撤回；`full/` 和 `resume/` 保存新进程直接改稿、显式恢复检查点改稿的结果。只用实际镜像、器件参考和引脚还原连接与行为，再核对交付图。记录修改前后参考分别观察到的首错与完整回放、实际路由和初始位变化，汇总在 `summary.json`。该组是功能验证，不计入单表时间。

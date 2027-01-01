@@ -19,4 +19,4 @@
 
 ## 验收范围
 
-[CLI 回归](../tests/fabric_incremental.rs)包括三脚真值、传输前缀、重排和删边、改角、换档、时钟预算、分支恢复及重新封装的损坏检查点。两族单表对照只衡量固定成本与改真值；完整算术、初始化、换脚、拥塞和连续改稿序列仍按[整程判据](studies/fabric-benchmark.md)分别取证。构建、隔离回放和性能结果以 Actions 原件为准。
+[CLI 回归](../tests/fabric_incremental.rs)包括三脚真值、传输前缀、重排和删边、改角、换档、时钟预算、分支恢复及重新封装的损坏检查点。[两族 RAM 复查](../experiments/stage193/README.md#actions两族-ram-逐位与逐沿复查)逐位修改初始化并从实际镜像运行原始、修改与撤回的预期。两族单表对照只衡量固定成本与改真值；完整算术、换脚、拥塞和连续改稿序列仍按[整程判据](studies/fabric-benchmark.md)分别取证。构建、隔离回放和性能结果以 Actions 原件为准。
