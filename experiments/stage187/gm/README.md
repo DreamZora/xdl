@@ -164,3 +164,11 @@ bash experiments/stage187/gm/counter.sh "$XUMI" "$DATA_ROOT" "$RUNNER_TEMP/evide
 在 I1 上，转发高估 42 ps，建立项低估 47 ps，故合计恰少 5 ps。
 复验须从独立原件解析所有表项和两路时钟至 Q，显式拒绝原 614 ps 后核对真实包，
 复跑三种子、故障与全部路径。不能把正常解码或原生报告用作时间预期。
+
+### 更正后复验
+
+[Actions 53187122904](https://github.com/DreamZora/xumi/actions/runs/53187122904/job/164703833470)
+在 [`ae0c7775`](evidence/53187122904/revision) 完成三种子及恢复。
+[原列复核](evidence/53187122904/sampled-timing.json)拒绝了错误的 614 ps，
+[全部结果](evidence/53187122904/summary.json)保留 12 份原生实现的占用、读回与逐项时序覆盖。
+对照和原件读取方法见[计数器实测](../../../docs/stage-197-trees.md)。

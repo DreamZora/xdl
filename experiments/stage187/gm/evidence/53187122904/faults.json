@@ -1,0 +1,19 @@
+{
+  "moved": "FATAL: bench.v:22: after 1: expected 1, got 2",
+  "original": {
+    "crc": "rejected",
+    "recovery": "PASS samples=24",
+    "swapped": "FATAL: bench.v:22: after 1: expected 1, got 2"
+  },
+  "sampled": {
+    "crc": "rejected",
+    "recovery": "PASS samples=24",
+    "swapped": "FATAL: bench.v:22: after 1: expected 1, got 2"
+  },
+  "stride": "FATAL: bench.v:22: after 1: expected 1, got 3",
+  "tree": {
+    "crc": "rejected",
+    "recovery": "PASS samples=24",
+    "swapped": "FATAL: bench.v:22: after 1: expected 1, got 2"
+  }
+}

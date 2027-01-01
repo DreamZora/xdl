@@ -1,0 +1,3417 @@
+{
+  "board": "not_run",
+  "cases": {
+    "moved": {
+      "cells": [
+        {
+          "half": 1,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 98,
+          "y": 85
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            6
+          ],
+          "x": 100,
+          "y": 82
+        },
+        {
+          "half": 1,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 84
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            6
+          ],
+          "x": 100,
+          "y": 84
+        },
+        {
+          "half": 2,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 85
+        },
+        {
+          "half": 1,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            8
+          ],
+          "x": 100,
+          "y": 85
+        },
+        {
+          "half": 2,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 89
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            8,
+            10,
+            6
+          ],
+          "x": 101,
+          "y": 81
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 83
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 107,
+          "y": 128
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            6,
+            0,
+            10
+          ],
+          "x": 109,
+          "y": 81
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 111,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 115,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 119,
+          "y": 128
+        }
+      ],
+      "graph": {
+        "assigned": 976,
+        "bits": 6166960,
+        "paths": {
+          "other_active_inputs": 0,
+          "records": 7003384,
+          "sinks": 32,
+          "switches": 227,
+          "switches_without_delay": 45,
+          "wires": 240
+        },
+        "resources": 32
+      },
+      "image_bytes": 5861,
+      "positions": 14,
+      "replay": {
+        "clock": "clk",
+        "counts": {
+          "clock": 1,
+          "ff": 4,
+          "input": 2,
+          "output": 4,
+          "ram": 0,
+          "trees": 14
+        },
+        "edge_inputs": [],
+        "pins": 7,
+        "reached_wires": 506,
+        "result": "PASS samples=24",
+        "routing": "independent",
+        "terminals": 41
+      },
+      "revision": "peppercorn-1.15-worst_spd-tree-sampled-1",
+      "roles": {
+        "bridge": 4,
+        "lut": 2,
+        "registered_table": 4,
+        "table_tree:2,2": 4
+      },
+      "seed": 1,
+      "timing": {
+        "case": "pulse_count",
+        "coverage": {
+          "arcs": 35,
+          "classes": {
+            "clock": 4,
+            "input": 8,
+            "output": 4,
+            "same_clock": 4
+          },
+          "covered_steps": 80,
+          "missing_arcs": 0,
+          "missing_paths": 8,
+          "missing_routes": 8,
+          "negative_slack": 0,
+          "paths": 20,
+          "routes": 32,
+          "unconstrained": 4
+        },
+        "image_sha256": "7fee42700af40e8aaab315222525187da4b85477591865cf724149faf5198cd0",
+        "layout_sha256": "548b280d5d3fb30ea00906f1ed044dfea9d6d95dc7d5a18982e2abbf00749ce8",
+        "missing_arcs_by_type": {},
+        "period_ps": 100000,
+        "same_clock_estimated": 4,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "seed": 1,
+        "statuses": {
+          "clock_route": 4,
+          "estimated": 4,
+          "missing_delay": 8,
+          "unconstrained": 4
+        },
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "worst_complete_same_clock_ps": 8112
+      },
+      "variant": "sampled"
+    },
+    "original-1": {
+      "cells": [
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 98,
+          "y": 83
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            6,
+            0,
+            10
+          ],
+          "x": 100,
+          "y": 82
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 100,
+          "y": 85
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            6,
+            0,
+            10
+          ],
+          "x": 102,
+          "y": 82
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            6,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 83
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 92
+        },
+        {
+          "half": 2,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 102,
+          "y": 92
+        },
+        {
+          "half": 2,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 93
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 102,
+          "y": 93
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 104,
+          "y": 81
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            14,
+            0,
+            10
+          ],
+          "x": 103,
+          "y": 83
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            14,
+            0,
+            10
+          ],
+          "x": 103,
+          "y": 84
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 104,
+          "y": 83
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 103,
+          "y": 91
+        },
+        {
+          "half": 1,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 104,
+          "y": 91
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 104,
+          "y": 95
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 105,
+          "y": 81
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 106,
+          "y": 82
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            14,
+            0,
+            10
+          ],
+          "x": 106,
+          "y": 84
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            14,
+            0,
+            10
+          ],
+          "x": 105,
+          "y": 88
+        },
+        {
+          "half": 1,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 105,
+          "y": 96
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 108,
+          "y": 83
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 107,
+          "y": 86
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 107,
+          "y": 128
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            2,
+            0,
+            10
+          ],
+          "x": 109,
+          "y": 81
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 109,
+          "y": 82
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 111,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 115,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 119,
+          "y": 128
+        }
+      ],
+      "graph": {
+        "assigned": 1553,
+        "bits": 6166960,
+        "paths": {
+          "other_active_inputs": 0,
+          "records": 7003384,
+          "sinks": 54,
+          "switches": 376,
+          "switches_without_delay": 54,
+          "wires": 404
+        },
+        "resources": 62
+      },
+      "image_bytes": 8030,
+      "positions": 29,
+      "replay": {
+        "clock": "clk",
+        "counts": {
+          "clock": 1,
+          "ff": 4,
+          "input": 2,
+          "output": 4,
+          "ram": 0,
+          "trees": 29
+        },
+        "edge_inputs": [],
+        "pins": 7,
+        "reached_wires": 867,
+        "result": "PASS samples=24",
+        "routing": "independent",
+        "terminals": 63
+      },
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "roles": {
+        "bridge": 4,
+        "dff": 4,
+        "lut": 21
+      },
+      "seed": 1,
+      "timing": {
+        "case": "pulse_count",
+        "coverage": {
+          "arcs": 57,
+          "classes": {
+            "clock": 4,
+            "input": 8,
+            "output": 4,
+            "same_clock": 4
+          },
+          "covered_steps": 98,
+          "missing_arcs": 0,
+          "missing_paths": 8,
+          "missing_routes": 12,
+          "negative_slack": 0,
+          "paths": 20,
+          "routes": 54,
+          "unconstrained": 4
+        },
+        "image_sha256": "dbf09d3bfe16154dc67d3bba73714865eb96eda9b51263f96c717b78a8d4011d",
+        "layout_sha256": "8bfc6b8db9b0a4d11584bdcaae54a1afee12b7a14d1469411d6ce803757d049b",
+        "missing_arcs_by_type": {},
+        "period_ps": 100000,
+        "same_clock_estimated": 4,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "seed": 1,
+        "statuses": {
+          "clock_route": 4,
+          "estimated": 4,
+          "missing_delay": 8,
+          "unconstrained": 4
+        },
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "worst_complete_same_clock_ps": 23581
+      },
+      "variant": "original"
+    },
+    "original-41": {
+      "cells": [
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 98,
+          "y": 83
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 84
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            6,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 82
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            6,
+            0,
+            10
+          ],
+          "x": 102,
+          "y": 83
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            6,
+            0,
+            10
+          ],
+          "x": 102,
+          "y": 85
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 92
+        },
+        {
+          "half": 2,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 102,
+          "y": 92
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 102,
+          "y": 93
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 104,
+          "y": 80
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 104,
+          "y": 81
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            14,
+            0,
+            10
+          ],
+          "x": 103,
+          "y": 83
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            14,
+            0,
+            10
+          ],
+          "x": 103,
+          "y": 84
+        },
+        {
+          "half": 1,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 103,
+          "y": 90
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 103,
+          "y": 92
+        },
+        {
+          "half": 2,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 103,
+          "y": 93
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 104,
+          "y": 96
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 105,
+          "y": 82
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            14,
+            0,
+            10
+          ],
+          "x": 106,
+          "y": 84
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            14,
+            0,
+            10
+          ],
+          "x": 105,
+          "y": 87
+        },
+        {
+          "half": 1,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 105,
+          "y": 96
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 107,
+          "y": 82
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            2,
+            0,
+            10
+          ],
+          "x": 108,
+          "y": 81
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 107,
+          "y": 83
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 108,
+          "y": 85
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 107,
+          "y": 128
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 110,
+          "y": 82
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 111,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 115,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 119,
+          "y": 128
+        }
+      ],
+      "graph": {
+        "assigned": 1546,
+        "bits": 6166960,
+        "paths": {
+          "other_active_inputs": 0,
+          "records": 7003384,
+          "sinks": 54,
+          "switches": 372,
+          "switches_without_delay": 57,
+          "wires": 400
+        },
+        "resources": 62
+      },
+      "image_bytes": 8135,
+      "positions": 29,
+      "replay": {
+        "clock": "clk",
+        "counts": {
+          "clock": 1,
+          "ff": 4,
+          "input": 2,
+          "output": 4,
+          "ram": 0,
+          "trees": 29
+        },
+        "edge_inputs": [],
+        "pins": 7,
+        "reached_wires": 851,
+        "result": "PASS samples=24",
+        "routing": "independent",
+        "terminals": 63
+      },
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "roles": {
+        "bridge": 4,
+        "dff": 4,
+        "lut": 21
+      },
+      "seed": 41,
+      "timing": {
+        "case": "pulse_count",
+        "coverage": {
+          "arcs": 57,
+          "classes": {
+            "clock": 4,
+            "input": 8,
+            "output": 4,
+            "same_clock": 4
+          },
+          "covered_steps": 92,
+          "missing_arcs": 0,
+          "missing_paths": 8,
+          "missing_routes": 12,
+          "negative_slack": 0,
+          "paths": 20,
+          "routes": 54,
+          "unconstrained": 4
+        },
+        "image_sha256": "2b121d143e4f50c1bb98274013b7aa85befd395999772ca788a6cdf771b353ef",
+        "layout_sha256": "81351ee14ad0c388fdbd74234621d52de885065c847913e7dd74b079a7ea089a",
+        "missing_arcs_by_type": {},
+        "period_ps": 100000,
+        "same_clock_estimated": 4,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "seed": 41,
+        "statuses": {
+          "clock_route": 4,
+          "estimated": 4,
+          "missing_delay": 8,
+          "unconstrained": 4
+        },
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "worst_complete_same_clock_ps": 19278
+      },
+      "variant": "original"
+    },
+    "original-7": {
+      "cells": [
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 98,
+          "y": 83
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            6,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 81
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 83
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            6,
+            0,
+            10
+          ],
+          "x": 100,
+          "y": 83
+        },
+        {
+          "half": 1,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 92
+        },
+        {
+          "half": 1,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 102,
+          "y": 91
+        },
+        {
+          "half": 2,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 102,
+          "y": 92
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 93
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 104,
+          "y": 80
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            14,
+            0,
+            10
+          ],
+          "x": 103,
+          "y": 84
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 104,
+          "y": 83
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            6,
+            0,
+            10
+          ],
+          "x": 103,
+          "y": 85
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            14,
+            0,
+            10
+          ],
+          "x": 104,
+          "y": 85
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            14,
+            0,
+            10
+          ],
+          "x": 104,
+          "y": 86
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 103,
+          "y": 91
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 103,
+          "y": 92
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 103,
+          "y": 94
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 105,
+          "y": 82
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            14,
+            0,
+            10
+          ],
+          "x": 105,
+          "y": 84
+        },
+        {
+          "half": 1,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 106,
+          "y": 97
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 107,
+          "y": 82
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            2,
+            0,
+            10
+          ],
+          "x": 108,
+          "y": 82
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 107,
+          "y": 83
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 108,
+          "y": 86
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 107,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 109,
+          "y": 82
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 111,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 115,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 119,
+          "y": 128
+        }
+      ],
+      "graph": {
+        "assigned": 1570,
+        "bits": 6166960,
+        "paths": {
+          "other_active_inputs": 0,
+          "records": 7003384,
+          "sinks": 54,
+          "switches": 371,
+          "switches_without_delay": 45,
+          "wires": 399
+        },
+        "resources": 62
+      },
+      "image_bytes": 7517,
+      "positions": 29,
+      "replay": {
+        "clock": "clk",
+        "counts": {
+          "clock": 1,
+          "ff": 4,
+          "input": 2,
+          "output": 4,
+          "ram": 0,
+          "trees": 29
+        },
+        "edge_inputs": [],
+        "pins": 7,
+        "reached_wires": 857,
+        "result": "PASS samples=24",
+        "routing": "independent",
+        "terminals": 63
+      },
+      "revision": "peppercorn-1.15-worst_spd-composite-1",
+      "roles": {
+        "bridge": 4,
+        "dff": 4,
+        "lut": 21
+      },
+      "seed": 7,
+      "timing": {
+        "case": "pulse_count",
+        "coverage": {
+          "arcs": 57,
+          "classes": {
+            "clock": 4,
+            "input": 8,
+            "output": 4,
+            "same_clock": 4
+          },
+          "covered_steps": 98,
+          "missing_arcs": 0,
+          "missing_paths": 8,
+          "missing_routes": 12,
+          "negative_slack": 0,
+          "paths": 20,
+          "routes": 54,
+          "unconstrained": 4
+        },
+        "image_sha256": "fc8051045e8204c7de573ccf26ca78c7ba603011c805b78ecc2cb0a7a6d488b2",
+        "layout_sha256": "338addaabc27928736663ed5122458607581b15a2021a07178066888e75f80f4",
+        "missing_arcs_by_type": {},
+        "period_ps": 100000,
+        "same_clock_estimated": 4,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "seed": 7,
+        "statuses": {
+          "clock_route": 4,
+          "estimated": 4,
+          "missing_delay": 8,
+          "unconstrained": 4
+        },
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "worst_complete_same_clock_ps": 20167
+      },
+      "variant": "original"
+    },
+    "recovered": {
+      "cells": [
+        {
+          "half": 1,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 98,
+          "y": 85
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            6
+          ],
+          "x": 100,
+          "y": 82
+        },
+        {
+          "half": 1,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 84
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            6
+          ],
+          "x": 100,
+          "y": 84
+        },
+        {
+          "half": 2,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 85
+        },
+        {
+          "half": 1,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            8
+          ],
+          "x": 100,
+          "y": 85
+        },
+        {
+          "half": 2,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 89
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            8,
+            10,
+            6
+          ],
+          "x": 101,
+          "y": 81
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 83
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 107,
+          "y": 128
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            6,
+            0,
+            10
+          ],
+          "x": 109,
+          "y": 81
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 111,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 115,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 119,
+          "y": 128
+        }
+      ],
+      "graph": {
+        "assigned": 975,
+        "bits": 6166960,
+        "paths": {
+          "other_active_inputs": 0,
+          "records": 7003384,
+          "sinks": 32,
+          "switches": 225,
+          "switches_without_delay": 44,
+          "wires": 238
+        },
+        "resources": 32
+      },
+      "image_bytes": 5750,
+      "positions": 14,
+      "replay": {
+        "clock": "clk",
+        "counts": {
+          "clock": 1,
+          "ff": 4,
+          "input": 2,
+          "output": 4,
+          "ram": 0,
+          "trees": 14
+        },
+        "edge_inputs": [],
+        "pins": 7,
+        "reached_wires": 504,
+        "result": "PASS samples=24",
+        "routing": "independent",
+        "terminals": 41
+      },
+      "revision": "peppercorn-1.15-worst_spd-tree-sampled-1",
+      "roles": {
+        "bridge": 4,
+        "lut": 2,
+        "registered_table": 4,
+        "table_tree:2,2": 4
+      },
+      "seed": 1,
+      "timing": {
+        "case": "pulse_count",
+        "coverage": {
+          "arcs": 35,
+          "classes": {
+            "clock": 4,
+            "input": 8,
+            "output": 4,
+            "same_clock": 4
+          },
+          "covered_steps": 79,
+          "missing_arcs": 0,
+          "missing_paths": 8,
+          "missing_routes": 8,
+          "negative_slack": 0,
+          "paths": 20,
+          "routes": 32,
+          "unconstrained": 4
+        },
+        "image_sha256": "dc0c5f3c9a2a70d8d1050267f28b2ca384d49efd7b396da2c81e7c69983111a4",
+        "layout_sha256": "cdb090b4c12cf6ca77b50f730e37ed60f59ad332be2fc02320dc39bdf4887627",
+        "missing_arcs_by_type": {},
+        "period_ps": 100000,
+        "same_clock_estimated": 4,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "seed": 1,
+        "statuses": {
+          "clock_route": 4,
+          "estimated": 4,
+          "missing_delay": 8,
+          "unconstrained": 4
+        },
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "worst_complete_same_clock_ps": 8112
+      },
+      "variant": "sampled"
+    },
+    "sampled-1": {
+      "cells": [
+        {
+          "half": 1,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 98,
+          "y": 85
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            6
+          ],
+          "x": 100,
+          "y": 82
+        },
+        {
+          "half": 1,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 84
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            6
+          ],
+          "x": 100,
+          "y": 84
+        },
+        {
+          "half": 2,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 85
+        },
+        {
+          "half": 1,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            8
+          ],
+          "x": 100,
+          "y": 85
+        },
+        {
+          "half": 2,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 89
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            8,
+            10,
+            6
+          ],
+          "x": 101,
+          "y": 81
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 83
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 107,
+          "y": 128
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            6,
+            0,
+            10
+          ],
+          "x": 109,
+          "y": 81
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 111,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 115,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 119,
+          "y": 128
+        }
+      ],
+      "graph": {
+        "assigned": 975,
+        "bits": 6166960,
+        "paths": {
+          "other_active_inputs": 0,
+          "records": 7003384,
+          "sinks": 32,
+          "switches": 225,
+          "switches_without_delay": 44,
+          "wires": 238
+        },
+        "resources": 32
+      },
+      "image_bytes": 5750,
+      "positions": 14,
+      "replay": {
+        "clock": "clk",
+        "counts": {
+          "clock": 1,
+          "ff": 4,
+          "input": 2,
+          "output": 4,
+          "ram": 0,
+          "trees": 14
+        },
+        "edge_inputs": [],
+        "pins": 7,
+        "reached_wires": 504,
+        "result": "PASS samples=24",
+        "routing": "independent",
+        "terminals": 41
+      },
+      "revision": "peppercorn-1.15-worst_spd-tree-sampled-1",
+      "roles": {
+        "bridge": 4,
+        "lut": 2,
+        "registered_table": 4,
+        "table_tree:2,2": 4
+      },
+      "seed": 1,
+      "timing": {
+        "case": "pulse_count",
+        "coverage": {
+          "arcs": 35,
+          "classes": {
+            "clock": 4,
+            "input": 8,
+            "output": 4,
+            "same_clock": 4
+          },
+          "covered_steps": 79,
+          "missing_arcs": 0,
+          "missing_paths": 8,
+          "missing_routes": 8,
+          "negative_slack": 0,
+          "paths": 20,
+          "routes": 32,
+          "unconstrained": 4
+        },
+        "image_sha256": "dc0c5f3c9a2a70d8d1050267f28b2ca384d49efd7b396da2c81e7c69983111a4",
+        "layout_sha256": "cdb090b4c12cf6ca77b50f730e37ed60f59ad332be2fc02320dc39bdf4887627",
+        "missing_arcs_by_type": {},
+        "period_ps": 100000,
+        "same_clock_estimated": 4,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "seed": 1,
+        "statuses": {
+          "clock_route": 4,
+          "estimated": 4,
+          "missing_delay": 8,
+          "unconstrained": 4
+        },
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "worst_complete_same_clock_ps": 8112
+      },
+      "variant": "sampled"
+    },
+    "sampled-41": {
+      "cells": [
+        {
+          "half": 2,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 98,
+          "y": 86
+        },
+        {
+          "half": 1,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 84
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            6
+          ],
+          "x": 100,
+          "y": 84
+        },
+        {
+          "half": 2,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 85
+        },
+        {
+          "half": 1,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            8
+          ],
+          "x": 100,
+          "y": 85
+        },
+        {
+          "half": 2,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 89
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            6
+          ],
+          "x": 101,
+          "y": 81
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 82
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            8,
+            10,
+            6
+          ],
+          "x": 102,
+          "y": 82
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 107,
+          "y": 128
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            6,
+            0,
+            10
+          ],
+          "x": 110,
+          "y": 82
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 111,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 115,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 119,
+          "y": 128
+        }
+      ],
+      "graph": {
+        "assigned": 991,
+        "bits": 6166960,
+        "paths": {
+          "other_active_inputs": 0,
+          "records": 7003384,
+          "sinks": 32,
+          "switches": 219,
+          "switches_without_delay": 37,
+          "wires": 232
+        },
+        "resources": 32
+      },
+      "image_bytes": 5958,
+      "positions": 14,
+      "replay": {
+        "clock": "clk",
+        "counts": {
+          "clock": 1,
+          "ff": 4,
+          "input": 2,
+          "output": 4,
+          "ram": 0,
+          "trees": 14
+        },
+        "edge_inputs": [],
+        "pins": 7,
+        "reached_wires": 503,
+        "result": "PASS samples=24",
+        "routing": "independent",
+        "terminals": 41
+      },
+      "revision": "peppercorn-1.15-worst_spd-tree-sampled-1",
+      "roles": {
+        "bridge": 4,
+        "lut": 2,
+        "registered_table": 4,
+        "table_tree:2,2": 4
+      },
+      "seed": 41,
+      "timing": {
+        "case": "pulse_count",
+        "coverage": {
+          "arcs": 35,
+          "classes": {
+            "clock": 4,
+            "input": 8,
+            "output": 4,
+            "same_clock": 4
+          },
+          "covered_steps": 61,
+          "missing_arcs": 0,
+          "missing_paths": 8,
+          "missing_routes": 8,
+          "negative_slack": 0,
+          "paths": 20,
+          "routes": 32,
+          "unconstrained": 4
+        },
+        "image_sha256": "58162b3dd6c442ac18e3186f353b9a651333c1e044d2ff654bf50ab064cae235",
+        "layout_sha256": "365b1782170337c8eb3c5df9a48f30aad7dd006bf8974a1d8142fe0ad3c94f57",
+        "missing_arcs_by_type": {},
+        "period_ps": 100000,
+        "same_clock_estimated": 4,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "seed": 41,
+        "statuses": {
+          "clock_route": 4,
+          "estimated": 4,
+          "missing_delay": 8,
+          "unconstrained": 4
+        },
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "worst_complete_same_clock_ps": 9124
+      },
+      "variant": "sampled"
+    },
+    "sampled-7": {
+      "cells": [
+        {
+          "half": 1,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 98,
+          "y": 85
+        },
+        {
+          "half": 2,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 98,
+          "y": 86
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            6
+          ],
+          "x": 100,
+          "y": 82
+        },
+        {
+          "half": 1,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 84
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 100,
+          "y": 83
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            8
+          ],
+          "x": 99,
+          "y": 85
+        },
+        {
+          "half": 1,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 88
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            8,
+            10,
+            6
+          ],
+          "x": 102,
+          "y": 82
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            6
+          ],
+          "x": 101,
+          "y": 85
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 107,
+          "y": 128
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            6,
+            0,
+            10
+          ],
+          "x": 110,
+          "y": 82
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 111,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 115,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 119,
+          "y": 128
+        }
+      ],
+      "graph": {
+        "assigned": 999,
+        "bits": 6166960,
+        "paths": {
+          "other_active_inputs": 0,
+          "records": 7003384,
+          "sinks": 32,
+          "switches": 222,
+          "switches_without_delay": 37,
+          "wires": 235
+        },
+        "resources": 32
+      },
+      "image_bytes": 5135,
+      "positions": 14,
+      "replay": {
+        "clock": "clk",
+        "counts": {
+          "clock": 1,
+          "ff": 4,
+          "input": 2,
+          "output": 4,
+          "ram": 0,
+          "trees": 14
+        },
+        "edge_inputs": [],
+        "pins": 7,
+        "reached_wires": 506,
+        "result": "PASS samples=24",
+        "routing": "independent",
+        "terminals": 41
+      },
+      "revision": "peppercorn-1.15-worst_spd-tree-sampled-1",
+      "roles": {
+        "bridge": 4,
+        "lut": 2,
+        "registered_table": 4,
+        "table_tree:2,2": 4
+      },
+      "seed": 7,
+      "timing": {
+        "case": "pulse_count",
+        "coverage": {
+          "arcs": 35,
+          "classes": {
+            "clock": 4,
+            "input": 8,
+            "output": 4,
+            "same_clock": 4
+          },
+          "covered_steps": 61,
+          "missing_arcs": 0,
+          "missing_paths": 8,
+          "missing_routes": 8,
+          "negative_slack": 0,
+          "paths": 20,
+          "routes": 32,
+          "unconstrained": 4
+        },
+        "image_sha256": "8ee2033602e0c5449bc99c4fbbaa7c29ad742cb146b8c030f8b883053d766457",
+        "layout_sha256": "1333dc84956732e8215069556faf7fb355ad25c549facb3c809023a63f36baf4",
+        "missing_arcs_by_type": {},
+        "period_ps": 100000,
+        "same_clock_estimated": 4,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "seed": 7,
+        "statuses": {
+          "clock_route": 4,
+          "estimated": 4,
+          "missing_delay": 8,
+          "unconstrained": 4
+        },
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "worst_complete_same_clock_ps": 8332
+      },
+      "variant": "sampled"
+    },
+    "stride": {
+      "cells": [
+        {
+          "half": 1,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 98,
+          "y": 85
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            6
+          ],
+          "x": 100,
+          "y": 82
+        },
+        {
+          "half": 1,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 84
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            6
+          ],
+          "x": 100,
+          "y": 84
+        },
+        {
+          "half": 2,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 85
+        },
+        {
+          "half": 1,
+          "role": "table_tree:2,2",
+          "tables": [
+            14,
+            10,
+            8
+          ],
+          "x": 100,
+          "y": 85
+        },
+        {
+          "half": 2,
+          "role": "registered_table",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 89
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            2,
+            10,
+            6
+          ],
+          "x": 101,
+          "y": 81
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            14,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 83
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 107,
+          "y": 128
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            6,
+            0,
+            10
+          ],
+          "x": 109,
+          "y": 81
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 111,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 115,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 119,
+          "y": 128
+        }
+      ],
+      "graph": {
+        "assigned": 977,
+        "bits": 6166960,
+        "paths": {
+          "other_active_inputs": 0,
+          "records": 7003384,
+          "sinks": 32,
+          "switches": 226,
+          "switches_without_delay": 44,
+          "wires": 239
+        },
+        "resources": 32
+      },
+      "image_bytes": 5750,
+      "positions": 14,
+      "replay": {
+        "clock": "clk",
+        "counts": {
+          "clock": 1,
+          "ff": 4,
+          "input": 2,
+          "output": 4,
+          "ram": 0,
+          "trees": 14
+        },
+        "edge_inputs": [],
+        "pins": 7,
+        "reached_wires": 507,
+        "result": "PASS samples=24",
+        "routing": "independent",
+        "terminals": 41
+      },
+      "revision": "peppercorn-1.15-worst_spd-tree-sampled-1",
+      "roles": {
+        "bridge": 4,
+        "lut": 2,
+        "registered_table": 4,
+        "table_tree:2,2": 4
+      },
+      "seed": 1,
+      "timing": {
+        "case": "pulse_count",
+        "coverage": {
+          "arcs": 35,
+          "classes": {
+            "clock": 4,
+            "input": 8,
+            "output": 4,
+            "same_clock": 4
+          },
+          "covered_steps": 78,
+          "missing_arcs": 0,
+          "missing_paths": 8,
+          "missing_routes": 8,
+          "negative_slack": 0,
+          "paths": 20,
+          "routes": 32,
+          "unconstrained": 4
+        },
+        "image_sha256": "21ed2610c53abd6ebd9130d0ff9ac5b7ef4464e48aa6e3115ca7d47a7fe311af",
+        "layout_sha256": "15083f2c8de150d2e2206d4dc67add1798668de5350ba3e5518eb2ae2b0b1932",
+        "missing_arcs_by_type": {},
+        "period_ps": 100000,
+        "same_clock_estimated": 4,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "seed": 1,
+        "statuses": {
+          "clock_route": 4,
+          "estimated": 4,
+          "missing_delay": 8,
+          "unconstrained": 4
+        },
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "worst_complete_same_clock_ps": 8112
+      },
+      "variant": "sampled"
+    },
+    "tree-1": {
+      "cells": [
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            8
+          ],
+          "x": 97,
+          "y": 81
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            6
+          ],
+          "x": 98,
+          "y": 82
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            6
+          ],
+          "x": 99,
+          "y": 79
+        },
+        {
+          "half": 1,
+          "role": "table_tree:2,2",
+          "tables": [
+            8,
+            10,
+            6
+          ],
+          "x": 100,
+          "y": 79
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 81
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            6,
+            4
+          ],
+          "x": 100,
+          "y": 82
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 100,
+          "y": 91
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 100,
+          "y": 92
+        },
+        {
+          "half": 2,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 87
+        },
+        {
+          "half": 2,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 91
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 102,
+          "y": 96
+        },
+        {
+          "half": 2,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 103,
+          "y": 95
+        },
+        {
+          "half": 2,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 105,
+          "y": 101
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 107,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 111,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 115,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 119,
+          "y": 128
+        }
+      ],
+      "graph": {
+        "assigned": 1140,
+        "bits": 6166960,
+        "paths": {
+          "other_active_inputs": 0,
+          "records": 7003384,
+          "sinks": 35,
+          "switches": 261,
+          "switches_without_delay": 41,
+          "wires": 277
+        },
+        "resources": 38
+      },
+      "image_bytes": 6911,
+      "positions": 17,
+      "replay": {
+        "clock": "clk",
+        "counts": {
+          "clock": 1,
+          "ff": 4,
+          "input": 2,
+          "output": 4,
+          "ram": 0,
+          "trees": 17
+        },
+        "edge_inputs": [],
+        "pins": 7,
+        "reached_wires": 591,
+        "result": "PASS samples=24",
+        "routing": "independent",
+        "terminals": 44
+      },
+      "revision": "peppercorn-1.15-worst_spd-tree-1",
+      "roles": {
+        "bridge": 4,
+        "dff": 4,
+        "lut": 4,
+        "table_tree:2,2": 5
+      },
+      "seed": 1,
+      "timing": {
+        "case": "pulse_count",
+        "coverage": {
+          "arcs": 38,
+          "classes": {
+            "clock": 4,
+            "input": 8,
+            "output": 4,
+            "same_clock": 4
+          },
+          "covered_steps": 66,
+          "missing_arcs": 0,
+          "missing_paths": 8,
+          "missing_routes": 8,
+          "negative_slack": 0,
+          "paths": 20,
+          "routes": 35,
+          "unconstrained": 4
+        },
+        "image_sha256": "42d642f261ee10d0fed7e440be234a5f2c7773f90ea945fa7aa8358eae4e73f2",
+        "layout_sha256": "86bbc4b1f0636f444ea3e11201f8f3f1f42cee0752230f343ee0669da952a2ed",
+        "missing_arcs_by_type": {},
+        "period_ps": 100000,
+        "same_clock_estimated": 4,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "seed": 1,
+        "statuses": {
+          "clock_route": 4,
+          "estimated": 4,
+          "missing_delay": 8,
+          "unconstrained": 4
+        },
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "worst_complete_same_clock_ps": 13596
+      },
+      "variant": "tree"
+    },
+    "tree-41": {
+      "cells": [
+        {
+          "half": 1,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            6
+          ],
+          "x": 98,
+          "y": 79
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            8
+          ],
+          "x": 97,
+          "y": 81
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            6
+          ],
+          "x": 98,
+          "y": 82
+        },
+        {
+          "half": 1,
+          "role": "table_tree:2,2",
+          "tables": [
+            8,
+            10,
+            6
+          ],
+          "x": 100,
+          "y": 79
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 82
+        },
+        {
+          "half": 1,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            6,
+            4
+          ],
+          "x": 100,
+          "y": 81
+        },
+        {
+          "half": 2,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 100,
+          "y": 86
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 90
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 91
+        },
+        {
+          "half": 1,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 92
+        },
+        {
+          "half": 1,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 94
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 102,
+          "y": 96
+        },
+        {
+          "half": 2,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 105,
+          "y": 101
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 107,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 111,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 115,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 119,
+          "y": 128
+        }
+      ],
+      "graph": {
+        "assigned": 1162,
+        "bits": 6166960,
+        "paths": {
+          "other_active_inputs": 0,
+          "records": 7003384,
+          "sinks": 35,
+          "switches": 265,
+          "switches_without_delay": 43,
+          "wires": 281
+        },
+        "resources": 38
+      },
+      "image_bytes": 6608,
+      "positions": 17,
+      "replay": {
+        "clock": "clk",
+        "counts": {
+          "clock": 1,
+          "ff": 4,
+          "input": 2,
+          "output": 4,
+          "ram": 0,
+          "trees": 17
+        },
+        "edge_inputs": [],
+        "pins": 7,
+        "reached_wires": 599,
+        "result": "PASS samples=24",
+        "routing": "independent",
+        "terminals": 44
+      },
+      "revision": "peppercorn-1.15-worst_spd-tree-1",
+      "roles": {
+        "bridge": 4,
+        "dff": 4,
+        "lut": 4,
+        "table_tree:2,2": 5
+      },
+      "seed": 41,
+      "timing": {
+        "case": "pulse_count",
+        "coverage": {
+          "arcs": 38,
+          "classes": {
+            "clock": 4,
+            "input": 8,
+            "output": 4,
+            "same_clock": 4
+          },
+          "covered_steps": 66,
+          "missing_arcs": 0,
+          "missing_paths": 8,
+          "missing_routes": 8,
+          "negative_slack": 0,
+          "paths": 20,
+          "routes": 35,
+          "unconstrained": 4
+        },
+        "image_sha256": "31fa6fd4cd19d3864b3b565438bbede7254edbe73fb9b4d644a93be06b53dcf4",
+        "layout_sha256": "820dc5d024290b47dfbdeaa466f68e3bc378007fd4b385cdb8af43793b4abbb1",
+        "missing_arcs_by_type": {},
+        "period_ps": 100000,
+        "same_clock_estimated": 4,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "seed": 41,
+        "statuses": {
+          "clock_route": 4,
+          "estimated": 4,
+          "missing_delay": 8,
+          "unconstrained": 4
+        },
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "worst_complete_same_clock_ps": 12956
+      },
+      "variant": "tree"
+    },
+    "tree-7": {
+      "cells": [
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            6
+          ],
+          "x": 98,
+          "y": 80
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            8
+          ],
+          "x": 97,
+          "y": 81
+        },
+        {
+          "half": 1,
+          "role": "table_tree:2,2",
+          "tables": [
+            8,
+            10,
+            6
+          ],
+          "x": 100,
+          "y": 79
+        },
+        {
+          "half": 1,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            8,
+            6
+          ],
+          "x": 99,
+          "y": 82
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            8,
+            0,
+            10
+          ],
+          "x": 99,
+          "y": 83
+        },
+        {
+          "half": 2,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 100,
+          "y": 86
+        },
+        {
+          "half": 2,
+          "role": "table_tree:2,2",
+          "tables": [
+            10,
+            6,
+            4
+          ],
+          "x": 101,
+          "y": 81
+        },
+        {
+          "half": 1,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 90
+        },
+        {
+          "half": 2,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 102,
+          "y": 92
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 93
+        },
+        {
+          "half": 2,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 101,
+          "y": 95
+        },
+        {
+          "half": 2,
+          "role": "lut",
+          "tables": [
+            4,
+            0,
+            10
+          ],
+          "x": 102,
+          "y": 96
+        },
+        {
+          "half": 1,
+          "role": "dff",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 106,
+          "y": 101
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 107,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 111,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 115,
+          "y": 128
+        },
+        {
+          "half": 1,
+          "role": "bridge",
+          "tables": [
+            10,
+            0,
+            10
+          ],
+          "x": 119,
+          "y": 128
+        }
+      ],
+      "graph": {
+        "assigned": 1142,
+        "bits": 6166960,
+        "paths": {
+          "other_active_inputs": 0,
+          "records": 7003384,
+          "sinks": 35,
+          "switches": 255,
+          "switches_without_delay": 39,
+          "wires": 271
+        },
+        "resources": 38
+      },
+      "image_bytes": 7089,
+      "positions": 17,
+      "replay": {
+        "clock": "clk",
+        "counts": {
+          "clock": 1,
+          "ff": 4,
+          "input": 2,
+          "output": 4,
+          "ram": 0,
+          "trees": 17
+        },
+        "edge_inputs": [],
+        "pins": 7,
+        "reached_wires": 586,
+        "result": "PASS samples=24",
+        "routing": "independent",
+        "terminals": 44
+      },
+      "revision": "peppercorn-1.15-worst_spd-tree-1",
+      "roles": {
+        "bridge": 4,
+        "dff": 4,
+        "lut": 4,
+        "table_tree:2,2": 5
+      },
+      "seed": 7,
+      "timing": {
+        "case": "pulse_count",
+        "coverage": {
+          "arcs": 38,
+          "classes": {
+            "clock": 4,
+            "input": 8,
+            "output": 4,
+            "same_clock": 4
+          },
+          "covered_steps": 63,
+          "missing_arcs": 0,
+          "missing_paths": 8,
+          "missing_routes": 8,
+          "negative_slack": 0,
+          "paths": 20,
+          "routes": 35,
+          "unconstrained": 4
+        },
+        "image_sha256": "bd5540796d726aad4ed093da8e5dca5abcda8307ace89ac1d57336bcaa70e142",
+        "layout_sha256": "5217a58fac0d61f95adc0ca0858a85d1652731af9ae8fbe1bafae6d9189c6fed",
+        "missing_arcs_by_type": {},
+        "period_ps": 100000,
+        "same_clock_estimated": 4,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "seed": 7,
+        "statuses": {
+          "clock_route": 4,
+          "estimated": 4,
+          "missing_delay": 8,
+          "unconstrained": 4
+        },
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "worst_complete_same_clock_ps": 13473
+      },
+      "variant": "tree"
+    }
+  },
+  "signoff": "not_verified"
+}
