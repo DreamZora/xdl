@@ -143,6 +143,9 @@ jobs:
         env:
           SCOPE: ${{ env.NATIVE_TOOLS == 'true' && 'native' || inputs.scope }}
         run: bash .github/targets/data.sh reference
+      - name: Recover the original three failed GateMate images and reject a disconnected selector
+        if: inputs.scope == 'quality'
+        run: python3 -B -m experiments.stage197.quality.edge "$RUNNER_TEMP/evidence/edge"
       - name: Record reference and board boundaries
         run: |
           jq -n --arg family "$FAMILY" --arg scope "$SCOPE" --arg source "$GITHUB_SHA" \
