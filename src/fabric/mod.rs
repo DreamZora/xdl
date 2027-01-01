@@ -3,8 +3,11 @@
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
+mod configure;
+pub use configure::site_writes;
+mod data;
+pub use data::unique_pins;
 pub mod encode;
-pub mod pnr;
 pub mod synth;
 
 pub type Net = usize;
@@ -55,6 +58,7 @@ pub struct Site {
     pub resources: Vec<u32>,
     #[serde(default)]
     pub pad: Option<String>,
+    #[serde(deserialize_with = "unique_pins")]
     pub pins: BTreeMap<String, Wire>,
     #[serde(default)]
     pub writes: Vec<Write>,

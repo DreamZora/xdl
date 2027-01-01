@@ -1,0 +1,143 @@
+//! Read a design-independent resource graph. No file names, executable steps
+//! or paths to additional inputs come from the device description.
+use super::{Device, Edge, Graph, Wire};
+use serde::de::{self, MapAccess, Visitor};
+use serde::{Deserialize, Deserializer};
+use std::collections::{BTreeMap, HashSet};
+use std::fmt;
+use std::marker::PhantomData;
+
+// A second assignment must not silently replace the first pin binding.
+pub fn unique_pins<'de, D, T>(decoder: D) -> Result<BTreeMap<String, T>, D::Error>
+where
+    D: Deserializer<'de>,
+    T: Deserialize<'de>,
+{
+    struct Pins<T>(PhantomData<T>);
+    impl<'de, T: Deserialize<'de>> Visitor<'de> for Pins<T> {
+        type Value = BTreeMap<String, T>;
+        fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
+            f.write_str("unique pin bindings")
+        }
+        fn visit_map<A: MapAccess<'de>>(self, mut fields: A) -> Result<Self::Value, A::Error> {
+            let mut pins = BTreeMap::new();
+            while let Some((name, value)) = fields.next_entry::<String, T>()? {
+                if name.is_empty() || pins.insert(name.clone(), value).is_some() {
+                    return Err(de::Error::custom(format!(
+                        "empty or duplicate pin {name:?}"
+                    )));
+                }
+            }
+            Ok(pins)
+        }
+    }
+    decoder.deserialize_map(Pins(PhantomData))
+}
+
+impl Device {
+    /// Decode once, before site selection. Bounds apply even to unreachable
+    /// switches and sites so a different seed cannot expose invalid indices.
+    pub fn read(metadata: &[u8], switches: &[u8]) -> Result<(Self, Graph), String> {
+        let device: Self =
+            serde_json::from_slice(metadata).map_err(|e| format!("device.json: {e}"))?;
+        device.validate()?;
+        let graph = device.switches(switches)?;
+        Ok((device, graph))
+    }
+
+    fn validate(&self) -> Result<(), String> {
+        if self.schema != 1
+            || self.part.trim().is_empty()
+            || self.package.trim().is_empty()
+            || self.revision.trim().is_empty()
+            || self.sites.is_empty()
+        {
+            return Err("expected schema 1, part, package, revision and physical sites".into());
+        }
+        if !(2..=8).contains(&self.lut_inputs) {
+            return Err("schema 1 requires 2..8 LUT inputs".into());
+        }
+        // Storage budgets cover indexing, configuration and encoding scratch.
+        if self.bits == 0
+            || self.bits > 128 * 1024 * 1024
+            || self.wires == 0
+            || self.wires > 16 * 1024 * 1024
+        {
+            return Err("empty device or resource graph exceeds allocation budget".into());
+        }
+        if self.ones.iter().any(|&addr| addr >= self.bits) {
+            return Err("initial bit outside configuration memory".into());
+        }
+        let mut names = HashSet::new();
+        for site in &self.sites {
+            if site.name.is_empty()
+                || !names.insert(&site.name)
+                || site.kind.is_empty()
+                || site.resources.is_empty()
+                || site.pins.is_empty()
+                || site.pad.as_ref().is_some_and(String::is_empty)
+                || site.x.unsigned_abs() > 1_000_000
+                || site.y.unsigned_abs() > 1_000_000
+            {
+                return Err(format!("invalid or duplicate site {:?}", site.name));
+            }
+            if site.pins.values().any(|&pin| pin >= self.wires)
+                || site
+                    .writes
+                    .iter()
+                    .chain(site.params.iter().flatten())
+                    .any(|v| v >> 1 >= self.bits)
+            {
+                return Err(format!(
+                    "{}: wire or configuration address out of range",
+                    site.name
+                ));
+            }
+            if site.kind == "lut" && site.params.len() != 1usize << self.lut_inputs
+                || site.params.iter().any(Vec::is_empty)
+            {
+                return Err(format!("{}: incomplete parameter mapping", site.name));
+            }
+        }
+        Ok(())
+    }
+
+    fn switches(&self, mut bytes: &[u8]) -> Result<Graph, String> {
+        let mut edges = vec![Vec::new(); self.wires as usize];
+        let mut writes = Vec::new();
+        while !bytes.is_empty() {
+            let Some((header, rest)) = bytes.split_first_chunk::<16>() else {
+                return Err("switches.bin: truncated switch header".into());
+            };
+            let word = |at| Wire::from_le_bytes(header[at..at + 4].try_into().unwrap());
+            let (from, to, flags, count) = (word(0), word(4), word(8), word(12));
+            if from >= self.wires || to >= self.wires || from == to {
+                return Err(format!("switches.bin: invalid wire {from} -> {to}"));
+            }
+            if count as usize > rest.len() / 4 {
+                return Err("switches.bin: truncated configuration".into());
+            }
+            let (settings, tail) = rest.split_at(count as usize * 4);
+            bytes = tail;
+            let start = u32::try_from(writes.len()).map_err(|_| "too many switch settings")?;
+            for chunk in settings.chunks_exact(4) {
+                let v = u32::from_le_bytes(chunk.try_into().unwrap());
+                if v >> 1 >= self.bits {
+                    return Err(format!(
+                        "switch {from} -> {to}: bit {} out of range",
+                        v >> 1
+                    ));
+                }
+                writes.push(v);
+            }
+            edges[from as usize].push(Edge {
+                to,
+                start,
+                count,
+                invert: flags >> 31 != 0,
+                delay_ps: flags & 0x7fff_ffff,
+            });
+        }
+        Ok(Graph { edges, writes })
+    }
+}

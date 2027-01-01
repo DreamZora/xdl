@@ -1,3 +1,4 @@
+pub mod fabric;
 pub mod ir;
 mod parameters;
 pub use parameters::{Parameter, Parameters};
