@@ -117,9 +117,25 @@ pub fn alternatives(design: &Design, device: &Device) -> Result<Vec<(String, Cir
         return Err("fabric requires LUT arity in 2..=8".into());
     }
 
+    // The named mapper needs the complete supply for alternative covers.
+    // Schema 1 only consults hard modes before the live circuit is known.
     let mut modes = HashMap::new();
-    for site in &device.sites {
-        *modes.entry(site.kind.as_str()).or_insert(0usize) += 1;
+    let memories = !design.memories.is_empty();
+    let products = device.schema == 1
+        && design
+            .nodes
+            .iter()
+            .any(|n| matches!(n.op, Op::Binary(Bin::UMul, _, _)));
+    if device.schema != 1 || memories || products {
+        for site in &device.sites {
+            let kind = site.kind.as_str();
+            if device.schema != 1
+                || memories && kind.starts_with("ram_")
+                || products && kind.starts_with("umul_")
+            {
+                *modes.entry(kind).or_insert(0usize) += 1;
+            }
+        }
     }
     let bindings: HashMap<_, _> = design
         .signals
@@ -386,12 +402,18 @@ fn lower_plan(
     } else {
         vec![("legacy".into(), logic.finish())]
     };
-    if let Some(cell) = candidates[0]
-        .1
-        .cells
-        .iter()
-        .find(|cell| !modes.contains_key(cell.kind.as_str()))
-    {
+    // Presence, not remaining capacity: the last multiplier can have been
+    // consumed. Resolve each live mode once and preserve first-error order.
+    for cell in &candidates[0].1.cells {
+        if modes.contains_key(cell.kind.as_str()) {
+            continue;
+        }
+        if device.schema == 1 {
+            if let Some(site) = device.sites.iter().find(|site| site.kind == cell.kind) {
+                modes.insert(site.kind.as_str(), 1);
+                continue;
+            }
+        }
         return Err(format!(
             "{}: no {} mode for {}",
             design.module, cell.kind, cell.name
