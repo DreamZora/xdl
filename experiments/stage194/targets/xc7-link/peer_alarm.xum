@@ -1,0 +1,8 @@
+module peer_alarm[SOUTH_OK: nat = 9](
+    in south_enable: bit, in south_ack: bit, in south: uint[6],
+    in north_enable: bit, in north_ack: bit, in north: uint[6],
+    out south_alarm: bit, out north_alarm: bit
+) where SOUTH_OK < 64 {
+    drive north_alarm = (north_enable & !north_ack) & (south != SOUTH_OK)
+    drive south_alarm = (south_enable & !south_ack) & (north != 21)
+}

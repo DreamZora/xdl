@@ -221,6 +221,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiled", type=Path, required=True)
     parser.add_argument("--xumi", type=Path, help="also deliver and decode the 101-word frame projection")
+    parser.add_argument("--local-only", action="store_true", help="omit the cross-region replay")
     parser.add_argument("--report", type=new_report, required=True)
     args = parser.parse_args()
     package = json.loads(args.compiled.read_bytes())
@@ -264,6 +265,10 @@ def main():
         try:
             exercise(args.xumi, audit, args.report.parent / "xc7-transfer",
                      ports, reference, paths, selectors, sample)
+            if not args.local_only:
+                from . import xc7_link
+                sample = report["cross_region"] = {"status": "failed"}
+                xc7_link.exercise(args.xumi, args.report.parent / "xc7-link", sample)
         except Exception as exc:
             sample["failure"] = str(exc)
             save_report(args.report, json.dumps(report, indent=2) + "\n")
