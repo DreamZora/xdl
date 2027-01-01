@@ -1,0 +1,171 @@
+schema = 2
+part = "pressure"
+package = "five"
+revision = "fanout-r1"
+requires = ["logic", "routing", "pools", "timing", "scenarios"]
+wires = ["clk_pad", "a_pad", "b_pad", "x", "x_load", "tap", "y_load", "result", "q_pad"]
+resources = ["clk_in", "a_in", "b_in", "logic_a", "logic_b", "q_out", "tap_out"]
+pools = {A = 2, B = 1}
+bits = 8
+ones = []
+timing_source = "synthetic, integer ps"
+
+[recipe]
+order = "msb"
+crc = "ccitt_false"
+frames = [{source = [0, 1]}]
+
+[modes.reference]
+role = "clock"
+output = "pulse"
+arcs = [{kind = "comb", from = "PAD", to = "pulse", delay_ps = 9}]
+
+[modes.read]
+role = "input"
+output = "drive"
+arcs = [{kind = "comb", from = "PAD", to = "drive", delay_ps = 11}]
+
+[modes.send]
+role = "output"
+input = "sense"
+arcs = [{kind = "comb", from = "sense", to = "PAD", delay_ps = 13}]
+
+[modes.lookup]
+role = "logic"
+inputs = ["low", "high"]
+output = "z"
+result = "f"
+nodes = [{name = "f", op = "table", address = ["low", "high"], offsets = [0, 1, 2, 3]}]
+arcs = [
+  {kind = "comb", from = "low",  to = "z", delay_ps = 17},
+  {kind = "comb", from = "high", to = "z", delay_ps = 19},
+]
+
+[[sites]]
+name = "ref"
+mode = "reference"
+x = 0
+y = 2
+resources = ["clk_in"]
+pad = "5"
+pins = {pulse = "clk_pad"}
+
+[[sites]]
+name = "input_a"
+mode = "read"
+x = 0
+y = 0
+resources = ["a_in"]
+pad = "1"
+pins = {drive = "a_pad"}
+
+[[sites]]
+name = "input_b"
+mode = "read"
+x = 0
+y = 1
+resources = ["b_in"]
+pad = "2"
+pins = {drive = "b_pad"}
+
+[[sites]]
+name = "first"
+mode = "lookup"
+x = 1
+y = 0
+resources = ["logic_a"]
+claims = {A = 1}
+pins = {low = "x_load", high = "y_load", z = "result"}
+base = 0
+writes = [{bit = 7, value = false}]
+
+[[sites]]
+name = "second"
+mode = "lookup"
+x = 1
+y = 1
+resources = ["logic_b"]
+claims = {B = 1}
+pins = {low = "x_load", high = "y_load", z = "result"}
+base = 0
+writes = [{bit = 7, value = true}]
+
+[[sites]]
+name = "output_q"
+mode = "send"
+x = 2
+y = 0
+resources = ["q_out"]
+pad = "3"
+pins = {sense = "q_pad"}
+
+[[sites]]
+name = "output_tap"
+mode = "send"
+x = 2
+y = 1
+resources = ["tap_out"]
+pad = "4"
+pins = {sense = "tap"}
+
+[[switches]]
+name = "trunk"
+from = "a_pad"
+to = "x"
+delay_ps = 7
+writes = [{bit = 4, value = true}]
+claims = {A = 1}
+share = "X"
+
+[[switches]]
+name = "load"
+from = "x"
+to = "x_load"
+delay_ps = 3
+writes = [{bit = 4, value = true}]
+claims = {A = 1}
+share = "X"
+
+[[switches]]
+name = "branch"
+from = "x"
+to = "tap"
+delay_ps = 5
+writes = [{bit = 4, value = true}]
+claims = {A = 1}
+share = "X"
+
+[[switches]]
+name = "channel_y"
+from = "b_pad"
+to = "y_load"
+delay_ps = 7
+writes = [{bit = 5, value = true}]
+claims = {A = 1}
+
+[[switches]]
+name = "result_q"
+from = "result"
+to = "q_pad"
+delay_ps = 7
+writes = [{bit = 6, value = true}]
+
+[scenarios]
+source = "synthetic min/max in ps"
+hold_scale_ps = 5
+pulse_scale_ps = 5
+
+[scenarios.corners.bench]
+switches = {trunk = [4, 7], load = [2, 3], branch = [3, 5], channel_y = [4, 7], result_q = [4, 7]}
+
+[scenarios.corners.bench.cells.reference]
+comb = {PAD = {pulse = [5, 9]}}
+
+[scenarios.corners.bench.cells.read]
+comb = {PAD = {drive = [6, 11]}}
+
+[scenarios.corners.bench.cells.lookup]
+comb = {low = {z = [8, 17]}, high = {z = [9, 19]}}
+
+[scenarios.corners.bench.cells.send]
+comb = {sense = {PAD = [7, 13]}}

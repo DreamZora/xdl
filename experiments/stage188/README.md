@@ -21,3 +21,23 @@
 - [FPGA Interchange #76](https://github.com/chipsalliance/python-fpga-interchange/issues/76) 报告站内和全局直通方程的低位相撞。[nextpnr 428b565](https://github.com/YosysHQ/nextpnr/pull/706/files) 在站内记录直通，在全局选路检查方程；该补丁只改代码。本题把低半表的每一行作为普通配置写入。先验兼容、只改一行使直接路冲突、保留绕路，再封死绕路并撤回。两条异地开关争同一位另测，交换处理顺序不得同时写成相反值。
 - 未选开关由默认位导通并短接另一网时必须拒绝。改回默认、显式断开、删一条必要边、反转一个开关分别重算。独立检查器须从原始图、选址和连线复算，不能读取试探缓存。
 - [RapidWright #1412](https://github.com/Xilinx/RapidWright/pull/1412) 的恢复范围取决于树路径。本题撤回后继支路，检查早先负载仍占用的资源；不涉及该工具的分区固定弧。搜索步骤耗尽不是无解。九档基于相同的合法候选比较，不得接受超占或少接负载的方案。
+
+## 单字节镜像的独立预期
+
+[接线](pins.json)、[逻辑](pressure.xum)和[器件](pressure/device.toml)分开。仓库根执行，输出目录必须不存在：
+
+```sh
+d=experiments/stage188
+xumi implement "$d/pressure.xum" --pins "$d/pins.json" --device-data "$d/pressure" --opt balanced-2 --out pressure-build
+```
+
+按线序从最高位读。前四位以 `a + 2b` 寻址，异或为 `0110`；随后三位分别开启 X 干线及两支、Y 和结果开关；末位选择 A（0）或 B（1）。X、Y 各占 A 一份。解码不得借用生产布局或报告。四组输入均须得到 `tap=a`、`q=a^b`。
+
+| 在副本中仅改这些约束 | 预期 |
+| --- | --- |
+| 原图 A=2、B=1 | L 只能放 B，镜像 `6f` |
+| A 改为 1 | 只走 X、Y 就超额，拒绝且无输出目录 |
+| A 改为 3，Y 另占 B 一份 | L 只能放 A，镜像 `6e` |
+| 撤回到原图 | 恢复 `6f` |
+
+九档各自执行同一组正反例。这里只比较只有一个合法解或无合法解的情况；有多个合法解时的排序见[第 185 阶段](../stage185/hardware/README.md)。参考钟只用于 I/O 窗口，不改变组合行为。独立最小/最大路径为 a 到 q 31/58 ps、b 到 q 30/57 ps、a 到 tap 20/36 ps。周期 1000 ps，板级最小/最大值均为 0 ps。

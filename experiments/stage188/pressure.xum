@@ -1,0 +1,9 @@
+module pressure(in clk: clock, in a: bit, in b: bit, out q: bit, out tap: bit) {
+    timing clock clk = period(1000ps)
+    timing input a relative rising(clk) min 0ps max 0ps
+    timing input b relative rising(clk) min 0ps max 0ps
+    timing output q relative rising(clk) min 0ps max 0ps
+    timing output tap relative rising(clk) min 0ps max 0ps
+    drive q = a ^ b
+    drive tap = a
+}
