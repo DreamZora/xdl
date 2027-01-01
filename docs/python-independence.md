@@ -24,6 +24,8 @@ xumi implement "$p/pulse_count.toml" --device-data "$DATA_ROOT/ccgm1a1-fbga324" 
 
 工程方不运行制包器，也不安装 EDA 或 Python。数据包制作和镜像的独立核验是另外两个任务。生产入口没有执行工具或获取依赖的权限开关。只做设计和仿真则连这个数据包也不需要。
 
+用 `xumi device check DIR` 检查[具名器件](stage-184-device.md)，`xumi device compile DIR --out packed` 交出可搬移包。用 [`device inspect`](stage-196-inspect.md) 按位、开关或站点查源。模型齐全时可在 `implement` 加 [`--opt timing-2`](stage-185-hardware.md) 等九档选项，查获选、次选及淘汰理由。连续修改同一器件用 [`implement --session --device-data DIR`](stage-193.md)；每次指定新输出目录，跨进程复用另传 `--resume`。见[两套解包程序的物理复验](../experiments/through197/kits/README.md)。
+
 [工程配置](stage-173.md)可以只取[简短回执](stage-174.md)，进一步查询[草稿影响](stage-176.md)、[采集波形](stage-177.md)、[多钟反馈](stage-178.md)、[类型化接线](stage-179.md)及[层次参数交付](stage-180.md)。常驻进程可请求[特化片段复用](stage-182.md)。核验入口见[两套解包程序](../.github/tests/systems/README.md)。
 
 [用两版解包程序联验](../experiments/through172/README.md#用解包程序复验-166172)：`expand --config` 从同一张表生成硬件与 C 头，`wiring emit … chain` 生成显式连接，`export` 交付固定 RTL 或参数化 SV。下游可只用自己的仿真器和综合器。示例在宿主做独立对照，运行这些命令不需要脚本。

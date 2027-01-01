@@ -4,21 +4,22 @@ F01～F65 的主复核点按[反馈分工](language-feedback.md#第-93-至-103-�
 
 ## 第 184 至 197 阶段
 
-2027-01-01 · [原始反馈](language-feedback.md#第-184-至-197-阶段的原始问题) · [阶段判据](roadmap.md#第-184-至-197-阶段)。开发起点 `f2976c1e`。以下按已执行的任务记账，保留题与厂商对照单独判断。
+2027-01-01 · [原始反馈](language-feedback.md#第-184-至-197-阶段的原始问题) · [阶段判据](roadmap.md#第-184-至-197-阶段) · [候选冻结点](stage-196-freeze.md)。开发起点 `f2976c1e`。各项实测对应链接内的程序、模型和输入。独立接入、独立修改与厂商速度分别判定。
 
 | 反馈 | 已改变的工程操作 | 证据与边界 |
 | --- | --- | --- |
-| F96、F107 | `device check`、`compile` 及 `implement` 共用[具名声明](stage-184-device.md)。换求解器和[重用布局](stage-193.md)都要复查原约束 | [公开回归](https://github.com/DreamZora/xumi/actions/runs/53170740429)核对了引脚、表地址和交接包。独立作者只换数据的[预登记](../experiments/stage196/README.md)另行验收 |
-| F97 | [工程偏好和命令行](stage-185-project.md)驱动实际网表和位置选择 | [59 项](stage-185-hardware.md)中 44 项获选、14 项按预期拒绝、1 项保留估计。双输出逻辑用两份副本多占 20/100，最长路径从 800 降到 650 ps。真实整机模型覆盖、独立修改另计 |
-| F98 | 复用入边索引，检查所有可能接入的开关；[相对模板](stage-186-index.md)未采纳 | [首轮四款单 LUT](stage-186-bench.md)配置复查节省 98.96%～99.92%。计入模板构建反而变慢。首轮峰值来自错误进程，不能用来判断内存变化 |
-| F99 | [异构逻辑割](stage-187-logic.md)配合真实器件试用包 | 三个种子均从镜像恢复 [HX8K 9→7](stage-187-ice.md) 和 [GateMate 5→3](stage-187-gm.md) 个位置。两题工作量不同，不互比数量；时序仍未签核 |
-| F100 | [放置和布线](stage-188.md)共用占用与配置检查 | [48 组小图](../tests/fabric_joint.rs)对比完整合法集合。另用[双 M 存储与写控制](stage-188-eg4.md)检验重选，小图不计作 EG4 迁移 |
-| F101 | [双角时序](stage-189.md)区分时钟支路、沿及条件弧，单列未覆盖路径 | 样例逐接收脚复算。真实包仍有[未计时的输入与时钟弧](../experiments/fabric/timing.md) |
-| F102 | [复位](stage-190-reset.md)、[乘积](stage-190-dsp.md)、[存储](stage-190-storage.md)与[封装绑定](stage-190-interfaces.md)按声明核对 | [首轮组合](https://github.com/DreamZora/xumi/actions/runs/53172948862/job/164659025820)发现单口互斥被误拒和反沿写样例复位语法错误，修复见 `98ac70f3`。接口数字模型不能替代完整硬核 |
-| F103 | [组级补写、分区帧与纠错](stage-191.md) | [原生回读](https://github.com/DreamZora/xumi/actions/runs/53170740429)覆盖 101 字帧、跨区填充、坏镜像和恢复。编码性能按完整写盘另测 |
-| F104 | [支路协商](stage-192-routing.md)、常驻改稿和显式检查点 | [两族对照](../experiments/stage193/README.md)区分保存、重启和连续修改；目前仍重验完整时序与配置 |
-| F105 | [TD](stage-197-td.md)按实际策略、同步链与 IO 记录；[GateMate](stage-197.md)另跑开源对照 | TD 导出灯和串口默认整程中位数分别为 2.985 和 3.181 秒。缺外部预算和同条件原生镜像，不判胜负 |
-| F106 | [YADAN](stage-194-eg4.md)的灯与串口完成数字核对；[其他目标](stage-194-targets.md)按料号复查 | 47 段和四类数字输出符合预期。EG4 缺逐站开关、物理位表与可独立恢复的镜像。TD 结果不等于已上板 |
+| F96 | 通过[具名声明](stage-184-device.md)换引脚、表序、模式与时序角色；用 [`device inspect`](stage-196-inspect.md) 从配置位反查来源 | [两套解包程序](../experiments/through197/kits/README.md)均可交接编制包。改非对称表的地址序使镜像由 `4e` 变为 `2e`。[新料号](stage-194-targets.md)仅完成局部图或公开输入核对 |
+| F97 | [九档](stage-185-project.md)实际改变映射、布局和接脚 | [59 项](stage-185-hardware.md)中 44 项获选、14 项按预期拒绝、1 项保留估计。按到达时间[重排表脚](stage-195-pins.md)后，单角模型的闸机和告警基础配置在 `timing-3` 分别增加 1.6、2.2 ns 建立裕量，未增表。[两族旧包](stage-195-systems.md)缺完整场景，显式选档拒绝 |
+| F98 | 复用入边索引，按需查站点，用[距离桶](stage-192-queue.md)保持原出队次序 | [四款单 LUT](stage-186-bench.md)修正进程计量后，配置复查节省 99.02%～99.92%，UP5K 第二窗整程 P95 上升。[相对模板](stage-186-index.md)未采纳。[单测映射](stage-192-synthesis.md)与整程分列；队列改动让 HX8K 计数、GateMate RAM 的默认整程分别节省 8.82%～9.05%、24.54%～24.55% |
+| F99 | [异构逻辑割、表树与固定门](stage-187-logic.md)支持不同尺寸和[共享真值位](stage-187-fracture.md) | 三个种子均从镜像恢复 [HX8K 9→7](stage-187-ice.md) 和 [GateMate 5→3](stage-187-gm.md) 个位置。两题工作量不同，不互比数量；时序仍未签核 |
+| F100 | [放置和布线](stage-188.md)共用占用与配置检查 | [48 组小图](../tests/fabric_joint.rs)对比完整合法集合。[双 M 存储与写控制](stage-188-eg4.md)迫使六输入函数换到剩下的 L。封出口后九档均须拒绝，小图不计作 EG4 迁移 |
+| F101 | [多角时序](stage-189.md)按支路、沿和条件弧检查 | 数字例检出 −12 ps 半周期违例。[GateMate 已知部分](stage-189-coverage.md)的 180 项与 OpenSTA 最大差 0.01467 ps；IOES、RAM 时钟抽头等未覆盖，不签核 |
+| F102 | [复位](stage-190-reset.md)、[预加乘积、级联和反馈](stage-190-dsp.md)、[存储](stage-190-storage.md)与[封装接口](stage-190-interfaces.md)按实际引脚核对 | [首次组合](https://github.com/DreamZora/xumi/actions/runs/53172948862/job/164659025820)发现单口互斥误拒和反沿写样例复位语法错误，修复见 `98ac70f3`。专用通道必须能走通声明的数字模型，不能推断完整协议或电气行为 |
+| F103 | [组级补写、分区帧与纠错](stage-191.md) | 九档各交付 2,847 字节，独立核对 101 字帧、跨区填充、坏镜像和恢复。旧协议四包单 LUT 从编码到完整文件关闭节省 40.58%～59.33% |
+| F104 | [常驻改稿](stage-193.md)复用特化、支路、受检路径与帧，支持显式检查点 | [两窗改单表](stage-193-results.md)最新一轮 HX8K 为 1.688～1.704 ms，GateMate 为 5.795～5.878 ms；跨进程读检查点 12 次中 10 次较慢。[整机改接](stage-193-series.md)两族都只重算 25 条路径中的 1 条；HX8K 该输出延迟增加 1.207 ns |
+| F105 | [TD](stage-197-td.md)按实际策略、同步链与 I/O 记录；[GateMate 推荐流程](stage-197-quality.md)与[旧参考](stage-197.md)分开 | TD 导出灯和串口默认整程中位数分别为 2.985 和 3.181 秒。缺同质量原生镜像与[正式配对](studies/fabric-benchmark.md)，不判胜负 |
+| F106 | [YADAN](stage-194-eg4.md)灯与串口通过数字核对；[公开位置图](stage-194-eg4-public.md)核对逻辑占用 | 47 段和四类数字输出符合预期。[TD 双口 RAM](stage-197-tdram.md)推断时交换 A/B，写反相跟随实际端口。裸 WEB 有效电平仍未定。缺逐站开关与位表，未产出原生 EG4 镜像、未上板 |
+| F107 | [PIR](architecture.md#分层物理实现-ir)保留多种覆盖，换算法与重用检查点都要复核原约束 | [整网和支路](stage-192-routing.md)同种子跨线程可复现。支路未达到默认采用线。换输入见 F104，独立换器件与[修改实验](stage-196-freeze.md)另计 |
 
 ## 第 173 至 183 阶段
 

@@ -5,7 +5,7 @@
 基线 `31237d12` 的 schema 1 可直接选定宽无符号乘法；schema 2 尚无字级乘法声明。
 在 `066a4f58`，一个组合站点可以同时完成预加、乘法和积后加法，寄存器、复位和使能仍单独实现。
 本轮在器件明确提供寄存模式时匹配电路已有的状态；不能为了使用硬块增加流水级。
-以下为实现合同和复验预期，运行结论以集成后的 Actions 为准。
+[冻结候选 `43051ffc` 的复验](https://github.com/DreamZora/xumi/actions/runs/53181873570/job/164687222706)通过了直接级联顺序、反馈沿和暂停、九档八点 FFT 以及缺反馈时序拒绝检查。
 
 ## 描述位宽和引脚
 
@@ -99,10 +99,10 @@ register = {clock="trigger", edge="rising", enable="ce", clear="clr", priority="
 
 ## 复验边界
 
-[预登记](../experiments/stage190/products/README.md)提交 `260202b2`。
+[预登记](../experiments/stage190/products/README.md)提交 `41a8253e`。
 [回归](../tests/fabric_dsp.rs)分开核对一字节双路镜像、25×18 补码反例、跨 64 位全积、
 组合候选的逐沿反馈，以及 [F39](stage-59packed.md) 中打包历史的高位。
 [反馈与专线预登记](../experiments/stage190/products/README.md#内部寄存反馈与专线的预登记)
-提交 `d7b89c9f`。[回归](../tests/fabric_products.rs)分开检查描述拒绝、状态吸收、九档交付、
+提交 `91cccd3c`。[回归](../tests/fabric_products.rs)分开检查描述拒绝、状态吸收、九档交付、
 字节反解和完整八点频谱的数值。物理实现限于内核和公开合成夹具，未覆盖整个 FFT 的布局、
 真实器件时序与镜像、其他硬核或封装接口。

@@ -20,6 +20,12 @@
 
 [板级检查器](../experiments/stage194/evidence/actions-53167709465/yadan.json#L173-L249)拒绝了 13 个错误声明，包括 P35 冒充晶振脚、P8 冒充用户灯、串口收发互换和供电不符。Xumi 在默认 50 MHz 与板频冲突时报 `E_TIMING_CONFLICT`，删去外置约束时列出未约束的 `clk`。将板图目录误当器件数据时，两次 `implement` 均因缺 `device.json` 报 `E_DEVICE_DATA`，没有发布产物。
 
+## 后续核对：能否保留停钟复位和串口同步链
+
+[冻结程序 `43051ffc`](https://github.com/DreamZora/xumi/actions/runs/53181873570/job/164687222706) 已能按[具名寄存器声明](stage-190-reset.md)映射异步断言和两级同步释放。板级原稿的分频状态转移、停高复位、串口子模块共用释放链和独立 RX 同步器均通过映射电路回放。这消除了下表 `4bfa49e7` 的综合限制。
+
+[公开位置图](stage-194-eg4-public.md)另验 M 与 L 的互斥关系。[TD 对照](stage-197-td.md)复查了实际同步寄存器；[双口 RAM 试验](stage-197-tdram.md)发现逻辑 B 口在推断后可能落到物理 A。以上结果仍缺 EG4 逐站配置数据，不能生成经独立回读的原生镜像。
+
 ## 哪些信号可以直接比
 
 - **分频灯。** [原版 Blink](../examples/blink/compare/Blink.xum) 保留默认 50 MHz，只在本题传 24 MHz、2 Hz。它使用高有效同步复位；[板级顶层](../experiments/stage194/eg4/yadan_blink.xum)以低有效按键异步断言、两级同步释放。[层次复位规则](clocking.md#单钟层次复位)不允许把复位极性或方式不同的子模块直接嵌入，因此两者各自与同一工作拍预期比较。23 位计数和 1 位灯状态之外，板级还有两级释放寄存器。每次释放后的第 3 沿为工作拍 1；第 6,000,000、12,000,000 拍分别亮、灭。

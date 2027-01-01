@@ -20,7 +20,7 @@
 
 ## TD 实际把信号接到哪里
 
-采集修订 `894a0e45`，输入与上述 Actions 相同。TD 2026.2_SP1（6.2.3.218141），EG4S20NG88、速度档 `NA`。每种写法做直接和取反两份；例化采用 UG301 v1.5 §18 的 `EG_LOGIC_BRAM`，推断采用 SWUG106 的 `bram_32k` 属性。[采集器](../experiments/stage197/tdram/__main__.py)将规范化后的 `report_cells -connection` 和 `report_property` 与 TD 导出的本题网表核对，按输入输出缓冲器的实际连接回溯 60 个顶层信号。写控制、片选、地址、数据、时钟和读回位必须一致指向同一组端口。
+采集工作树修订 `894a0e45`（同一采集器已合入 `60a91fa5`），输入与上述 Actions 相同。TD 2026.2_SP1（6.2.3.218141），EG4S20NG88、速度档 `NA`。每种写法做直接和取反两份；例化采用 UG301 v1.5 §18 的 `EG_LOGIC_BRAM`，推断采用 SWUG106 的 `bram_32k` 属性。[采集器](../experiments/stage197/tdram/__main__.py)将规范化后的 `report_cells -connection` 和 `report_property` 与 TD 导出的本题网表核对，按输入输出缓冲器的实际连接回溯 60 个顶层信号。写控制、片选、地址、数据、时钟和读回位必须一致指向同一组端口。
 
 | 输入 | 逻辑 A → 物理 | 逻辑 B → 物理 | 直接写条件 | 仅逻辑 B 取反 |
 | --- | --- | --- | --- | --- |

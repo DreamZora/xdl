@@ -1,6 +1,6 @@
 # 第 187 阶段：GateMate 树形映射在三个种子中都省下两个 CPE 位置
 
-[预登记 2ef264c1](../experiments/stage187/gm/README.md) · [原生镜像回放](stage-181.md#从原生镜像恢复行为) · [第 187 阶段合同](roadmap.md#让描述覆盖异构资源)
+[预登记 fe78aa7b](../experiments/stage187/gm/README.md) · [原生镜像回放](stage-181.md#从原生镜像恢复行为) · [第 187 阶段合同](roadmap.md#让描述覆盖异构资源)
 
 **原包占五个 CPE 位置，树形包占三个，减少 40%。**
 [示例电路](../experiments/stage187/gm/tree_gate.xum)在上升沿寄存 `(a & c) ^ (b | d)`。
