@@ -178,6 +178,8 @@ def audit_row(row, point, opt):
 
 def audit(task, opt, info, view, image=None):
     points, front = rank(task, opt)
+    check(info["layouts_exhaustive"] is True and view["layouts_exhaustive"] is True,
+          "an exhausted, infeasible alternative is not a search cutoff")
     check(info["profile"] == view["profile"] == opt and info["revision"] == REVISION
           and info["available"] == {"fins": task.capacity} and info["timing_applicable"], "policy mismatch")
     refs = {key: scale(key) for _, key in task.paths((0, 0))}

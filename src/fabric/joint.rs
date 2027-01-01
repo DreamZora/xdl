@@ -43,16 +43,13 @@ impl SearchReport {
         }
     }
 
-    fn finish(self) -> Result<Self, String> {
-        if !self.layouts.is_empty() {
-            return Ok(self);
-        }
+    pub(super) fn empty_reason(&self) -> String {
         let reason = if self.exhaustive {
             "no feasible placement and routing for this mapping"
         } else {
             "joint search budget exhausted"
         };
-        Err(format!("{reason}: {}", self.conflicts.join("; ")))
+        format!("{reason}: {}", self.conflicts.join("; "))
     }
 }
 
@@ -144,13 +141,17 @@ pub(super) fn solve_indexed(
 ) -> Result<SearchReport, String> {
     index.check_graph(graph)?;
     pnr::check_bindings(circuit, pins)?;
-    Decisions::new(device, graph, bindings)?.search(
+    let result = Decisions::new(device, graph, bindings)?.search(
         circuit,
         pins,
         seed,
         index,
         &mut Trials::default(),
-    )
+    );
+    if result.layouts.is_empty() {
+        return Err(result.empty_reason());
+    }
+    Ok(result)
 }
 
 /// Immutable declarations for one physical graph and binding revision. No
@@ -194,7 +195,7 @@ impl<'a> Decisions<'a> {
     ) -> Result<SearchReport, String> {
         index.check_graph(self.graph)?;
         pnr::check_bindings(circuit, pins)?;
-        self.search(circuit, pins, seed, index, work)
+        Ok(self.search(circuit, pins, seed, index, work))
     }
 
     fn search(
@@ -204,7 +205,7 @@ impl<'a> Decisions<'a> {
         seed: u64,
         index: &pnr::Incoming<'_>,
         work: &mut Trials,
-    ) -> Result<SearchReport, String> {
+    ) -> SearchReport {
         let problem = Problem {
             circuit,
             device: self.device,
@@ -221,9 +222,9 @@ impl<'a> Decisions<'a> {
             || self.device.bits > 1 << 20
         {
             work.sampled = true;
-            problem.sampled(seed).finish()
+            problem.sampled(seed)
         } else {
-            search::enumerate(&problem, work).finish()
+            search::enumerate(&problem, work)
         }
     }
 

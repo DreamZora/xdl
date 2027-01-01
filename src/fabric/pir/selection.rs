@@ -244,6 +244,12 @@ pub(super) fn choose(
             }
         };
         exhaustive &= found.exhaustive;
+        // An empty *complete* search rules out this cover. It does not
+        // make a fully enumerated sibling layout heuristic.
+        if found.layouts.is_empty() {
+            conflicts.push(format!("{name}: {}", found.empty_reason()));
+            continue;
+        }
         if profile.is_some() {
             for reason in found
                 .conflicts

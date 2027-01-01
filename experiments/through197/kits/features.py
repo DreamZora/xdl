@@ -439,6 +439,10 @@ def inspect(exe):
     regular["optimization"]["winner"] = "absent"
     rejected = invoke(exe, {"receipt": json.dumps(regular).encode()}, *explain, error="winner not found")
     selected = invoke(exe, {"receipt": products["report.json"]}, *explain, status="implemented")["selection"]
+    for outcome in (selected, witness):
+        require(outcome["layouts_exhaustive"] is True and outcome["counts"]["candidates"] == 9
+                and any("compact-swap: no feasible placement" in m for m in outcome["mapping_failures"]),
+                outcome)
     require(selected["criteria"] == ["area", "timing"] and selected["source"] == "cli"
             and selected["winner"]["occupied"]["tracks"] == 15
             and selected["runner_up"]["occupied"]["tracks"] == 17

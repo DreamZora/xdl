@@ -238,7 +238,7 @@ fn saved_reports_distinguish_hard_failures_from_a_runner_up_or_witness() {
     assert_eq!(failed["selection"]["witness"]["worst_slack_ps"], "-1");
     for output in [&failed, &report] {
         let selected = &output["selection"];
-        assert!(selected["layouts_exhaustive"].is_boolean());
+        assert_eq!(selected["layouts_exhaustive"], true);
         assert!(selected["search_trials"]["site"].as_u64().unwrap() >= 26);
         assert!(selected["search_trials"]["edge"].as_u64().unwrap() >= 27);
         assert!(selected["mapping_failures"]

@@ -16,4 +16,5 @@
 - 若同分后由 `peak` 决胜，先看 `optimization.peak_basis`。`local_channels` 时用 `candidates[].channels.used` 对照 `device_bindings.channels` 的各通道容量，检查 `limiting`、`coverage` 和默认导通支线。`legacy_pool` 是旧式全局池峰值，不能推断局部拥塞。
 - 若候选没有分数，先查 `rejected` 中的缺项、超限和负裕量。不能删去保持检查或把半周期预算改成整周期来换结果。`witness` 仅用于定位违例。没有适用路径时只比资源；缺少模型不能按无路径处理。检查原始时序覆盖和独立镜像回放后再判断是否满足工程要求。
 - `mapping_failures` 列出未通过的映射，`search_conflicts` 列出搜索得到解之前或期间遇到的典型冲突。具名包按站点名和开关名辨认同一个解；不要把局部开关序号当跨修订的身份。`layouts_exhaustive=false` 时没有穷尽其他布局。
+- `layouts_exhaustive=true` 指已枚举本次交给求解器的各个映射的布局，可能有映射穷尽后没有合法位置，仍见 `mapping_failures`。它不保证枚举了所有逻辑分解，也不是时序签核。
 - 若换档后看到不同的候选集，用 `"$x" device inspect --report build-area/report.json` 查 `selection.search_trials`。具名小图的默认搜索按偏好先尝试同端点同极性的并行开关，`reordered_rows` 数改变次序的入边行。`first_checked` 只是首个通过接线与配置复查的候选；它也可能因实际时序违例被拒。最终以 `winner` 和实交镜像为准。
