@@ -34,3 +34,27 @@
 从附件 `paired-holdout-<尝试号>` 的 `196-fresh/summary.json` 按构建和案例查首错。案例下的 `command.json`、`work/`、`process.json` 分别保存参数、输入和原始响应。成功交付在该构建下 `mount` 对应的 `out/`，读回记录为 `reader.json`，报告解释见 `explain/`。按同一修订重放单项时，用全新目录挂载该份输入，按记录重发同一命令。拒绝后检查发布目录为空，改用恢复稿输入并挂回同一个发布目录。读回故障使用其单独保存的 `image.bit` 副本，按 `reader.json` 更换镜像路径即可。缺少前置产物的项目单列未运行。
 
 这两题只覆盖自建数字模型。若需要修改候选程序或制包机制，记录首个失败，转为公开回归；后续修复不追补独立通过。
+
+## 首次开封运行：F96 对照输入错配，F97 工程测试拒绝
+
+[Actions 53191409910](https://github.com/DreamZora/xumi/actions/runs/53191409910) 实际检出 `48b8cf900ae594f744e49b303897ed92754934601fa1fe04fb3e3f90983eadd0`，受测程序为冻结点 `a11470cf`。Linux x86-64，宿主 Python 3.14.4。见[首差摘要](../experiments/stage196/fresh/evidence/53191409910/summary.json)与[完整原件](../experiments/stage196/fresh/evidence/53191409910/paired.tar.xz)（含两份解包记录、修订、原始汇总、实际输入、命令、诊断、镜像和读回）。本次两题均未通过。
+
+| 每套构建，含种子 1、7、41 | 原记录通过 / 失败 / 未运行 | 首差 |
+| --- | --- | --- |
+| F96 | 298 / 18 / 0 | `passage/reed/1/function-packed` 交付 `75 ee`，而作为对照的直接实现交付 `d5 ee` |
+| F97 | 253 / 3 / 2 | `tally/source` 在 `count_pair.xum:2:30` 以 `E_TARGET` 拒绝参考时钟 clk |
+
+普通版与静态 ORC 版的计数相同。每套程序各有 348 份通过独立读回的镜像，两套之间未见字节差异。读回发生在同版入口比较之前，故这些镜像包含 F96 后续比较失败的 18 份，不能用总数判断接入成功。
+
+### F96：交接包及更新锁后的字节符合原稿，直接实现没换声明
+
+[首轮主持入口](https://github.com/DreamZora/xumi/blob/48b8cf900ae594f744e49b303897ed92754934601fa1fe04fb3e3f90983eadd0/experiments/stage196/fresh/migrate.py)调用 `run(v)` 时只设置案例名，器件和读回模型仍取默认的 base。原件中 `passage/reed/1/function/work/data/device.toml` 的地址次序仍是 far、near，`reader.json` 末项也是 base。kelp 的同名改动同样未进入直接实现。两套程序、三个种子均出现相同问题。
+
+- **报错的 18 项。** 每个目标、每个种子的 `function-packed`、`lock-source-new` 和 `lock-packed-new` 均与错选的直接版本比较。reed 三项均给出改序后的 `75 ee`，对照却是原版 `d5 ee`；kelp 三项均给出换真值后的 `f8 fb`，对照却是原版 `d8 fb`。这些差异不能归因于交接包或锁。
+- **未报错的漏测。** 每套另有 18 次直接运行被记为通过，实际均重复原版：改名、重排各 6 次，同名改功能 6 次。改名和重排本应不改变镜像，故对应的交接比较也没能暴露这项输入错误。首次结果不能证明三项直接路径与编制包一致。
+
+### F97：九档已实测，原工程建锁仍失败
+
+[原工程](../experiments/stage196/fresh/tally/xumi.toml)只有组合逻辑，clk 仅定义 I/O 窗口。[四行测试](../experiments/stage196/fresh/tally/tally.jsonl)只有 x、y。两套程序分别用解释器、ORC 直接运行 `--sim` 均拒绝；原始和改档两份清单的 `project --write-lock` 也都在执行 tally 测试时由解释器拒绝。两次带锁矩阵因此记为未运行，依赖建锁的配置计划也未发起。冻结版[隐式仿真](https://github.com/DreamZora/xumi/blob/a11470cfad45f0865d86461130346f4b20b014429b4d3a60191d437d80aaae5e/src/sim.rs#L206-L214)拒绝没有对应时钟域的时钟输入；显式事件会[把时钟列入输入](https://github.com/DreamZora/xumi/blob/a11470cfad45f0865d86461130346f4b20b014429b4d3a60191d437d80aaae5e/src/sim.rs#L428-L431)并要求每行完整，不能只换参数就让原稿通过。此项是冻结程序兼容缺口，不修改测试向量。
+
+物理生产另建不带测试的锁，不能代替以上失败。两套、三种子都完成原周期九种不同的硬件选择和 1580 ps 的重选，首选、次选及两角逐路径结果符合[预登记手算表](../experiments/stage196/fresh/tally/spec.md#独立解码枚举与排名)。570 ps 仅余 S4 C4，569 ps 全拒绝。保持超限或 S4 改真值后，timing-3 均选 S3 C3；缺 C4z 弧或容量降至 60 后选 S4 C3；整个 cold 输入弧缺失、容量 60 且周期 570 ps 两案均拒绝。上述物理结果不补记为 F97 整项通过。
