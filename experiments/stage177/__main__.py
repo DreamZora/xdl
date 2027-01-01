@@ -43,6 +43,41 @@ def external(work, cli, source, target, phases):
         compare(observed, state, (target, event))
 
 
+def locate(work, cli, source, periods):
+    """Take coordinates from the SV file actually simulated, never from the sidecar."""
+    run(work, *cli, *source, "--emit", "map", "-o", "capture.map.json")
+    design = work / "design.sv"
+    raw = design.read_bytes()
+
+    def query(prefix, token):
+        hits = [(str(n), str(line.index(prefix + token) + len(prefix) + 1))
+                for n, line in enumerate(raw.splitlines(), 1) if prefix + token in line]
+        require(len(hits) == 1, (token, hits))
+        line, column = hits[0]
+        return [*cli, "wave", "locate", *source, "--map", "capture.map.json", "--target", "sv",
+                "--rtl", "design.sv", "--line", line, "--column", column]
+
+    short = "left" if periods[0] == 3 else "right"
+    leaf = query(b"module ", b"frame_mark$N$3(")
+    instance = json.loads(run(work, *leaf).stdout)
+    require(instance["status"] == "unique" and instance["instances"] == ["Capture." + short]
+            and instance["matches"][0]["source"]["file"] == LEAF, instance)
+    top = query(b"assign mark_a = ", b"left$mark;")
+    result = run(work, *top)
+    report = json.loads(result.stdout)
+    site = report["matches"][0]
+    require(report["status"] == "unique" and report["instances"] == ["Capture"]
+            and site["object"] == ["signals", "mark_a", "drivers", "drive"]
+            and site["precision"] == "bytes" and site["source"]["file"] == TOP
+            and site["source"]["line"] == 8, report)
+    design.write_bytes(raw[:-1])
+    stale = run(work, *top, code=1)
+    require(not stale.stdout and "E_STALE_RTL" in stale.stderr and "found EOF" in stale.stderr, stale)
+    design.write_bytes(raw)
+    require(run(work, *top).stdout == result.stdout, "restored RTL gave a different location")
+    return dict(instance=instance["instances"][0], source=site["source"], stale="E_STALE_RTL")
+
+
 def capture(work, cli, periods):
     prepare(work)
     source = arguments_for(periods)
@@ -53,6 +88,7 @@ def capture(work, cli, periods):
     args = ["wave", *source, "--events", "events.jsonl", *probes(names)]
     on_failure = [*args, "--on-failure", "--history", "2", "--out", "fault.vcd"]
     formats = ["v", "sv", "rtlil", "gates"]
+    locations = {}
     for faulty in [True, False]:
         if faulty:
             require(good.count("valid & last") == 1, "missing fault site")
@@ -72,6 +108,7 @@ def capture(work, cli, periods):
             compare(samples[2 * i - 1], state, ("wave", i))
         for target in formats:
             external(work, cli, source, target, phases)
+        locations[output] = locate(work, cli, source, periods)
 
         index = work / (output + ".json")
         original = index.read_bytes()
@@ -97,7 +134,8 @@ def capture(work, cli, periods):
             run(work, *cli, *on_failure[:-1], "unexpected.vcd")
             require(not list(work.glob("unexpected.vcd*")), "failure-only mode published on success")
     return dict(periods=periods, signals=len(names), observations=len(rows) - 1,
-                designs=["fault", "repair"], external=formats, first=diff, failure_window=[6, 8])
+                designs=["fault", "repair"], external=formats, first=diff, failure_window=[6, 8],
+                locations=locations)
 
 
 def ram(work, cli):
