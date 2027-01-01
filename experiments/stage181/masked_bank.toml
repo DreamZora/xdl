@@ -1,0 +1,4 @@
+version = 1
+top = "masked_bank"
+source = "masked_bank.xum"
+images = { DATA = "table.hex" }

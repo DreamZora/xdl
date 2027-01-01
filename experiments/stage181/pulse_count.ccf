@@ -1,0 +1,7 @@
+Pin_in "clk" Loc = "IO_SB_A8";
+Pin_in "rst" Loc = "IO_EB_B0";
+Pin_in "en" Loc = "IO_NB_A0";
+Pin_out "q[0]" Loc = "IO_EB_B1";
+Pin_out "q[1]" Loc = "IO_EB_B2";
+Pin_out "q[2]" Loc = "IO_EB_B3";
+Pin_out "q[3]" Loc = "IO_EB_B4";

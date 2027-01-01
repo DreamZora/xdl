@@ -1,0 +1,4 @@
+# Preserve memory operations until the GateMate memory library has matched them.
+read_verilog design.v
+synth_gatemate -luttree -noaddf -nomx4 -nomx8 -nomult -json mapped.json
+write_verilog -noattr -norename mapped.v
