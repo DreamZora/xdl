@@ -1,0 +1,10 @@
+module delta_probe[EARLY: bool = false](
+    in clk: clock, in rst: bit, in a: bit, in b: bit, out pulse: bit, out warning: bit
+) {
+    sync rising(clk) reset high(rst) {
+        inst hist = sample_pair(clk = clk, rst = rst, a = a, b = b)
+        inst edges = phase_marks[EARLY = EARLY](a = a, b = b, x = hist.x, y = hist.y)
+        drive pulse = edges.mark
+        drive warning = edges.skew
+    }
+}

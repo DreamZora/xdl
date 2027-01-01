@@ -1,0 +1,11 @@
+version = 1
+top = "beam_relay"
+source = "beam_relay.xum"
+libs = ["aperture.xum", "steering.xum"]
+timing = ["bench.xumt"]
+
+[[config]]
+name = "plain"
+
+[[config]]
+name = "diffuse"
