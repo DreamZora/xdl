@@ -8,7 +8,7 @@ on:
         description: 'Select the full CI or a manual acceptance group'
         type: choice
         default: standard
-        options: [standard, kits, delivery, targets, systems, measure, '183', replay-edits, pir, devices, physical-kits, '196', ai196]
+        options: [standard, kits, delivery, targets, systems, measure, '183', replay-edits, pir, devices, physical-kits, '196', holdout, ai196]
       target_scope:
         description: 'Boardless checks when validation is targets'
         type: choice
@@ -409,7 +409,7 @@ jobs:
       scope: ${{ inputs.target_scope }}
 
   systems:
-    if: github.event_name == 'workflow_dispatch' && (inputs.validation == 'systems' || inputs.validation == '183' || inputs.validation == 'physical-kits' || inputs.validation == '196')
+    if: github.event_name == 'workflow_dispatch' && (inputs.validation == 'systems' || inputs.validation == '183' || inputs.validation == 'physical-kits' || inputs.validation == '196' || inputs.validation == 'holdout')
     uses: ./.github/workflows/systems.yml
     with:
       scope: ${{ inputs.validation }}

@@ -15,3 +15,8 @@
 Actions 仅保存本次验收的修订、两套解包记录、分组小报告和独立题指定的故障证据，不上传程序包。执行失败时可以下载已产生的部分结果，须结合对应步骤的退出状态判断；缺件、未执行和步骤失败均不能按成功签收。
 
 在 `scope=183` 中，两套解包程序还分别执行[原生镜像对照](../../../experiments/through183/delivery.md#两套实际解包程序的原生位流)。宿主从相同数据修订独立制包后，在隔离目录重新生成并逐字节核对 24 对交付。查看 `images.json`。这一步检查两个程序及已解码基准的一致性；实际独立反解在 [targets 工作流](../../targets/README.md)。
+
+## 物理实现回归与保留题
+
+- `validation=196` 对照[已公开的原始两题](../../../docs/stage-196-independent.md)复跑普通版、静态 ORC 版，查看附件 `paired-196-<尝试号>` 中的 `196/summary.json`。首次失败原件单列。
+- `validation=holdout` 专给[新一轮独立接入](../../../experiments/stage196/fresh/README.md)。在候选冻结后，由独立作者在受测分支加入 `experiments.stage196.fresh`，参数同公开题，输出到 `196-fresh/`。用该分支手动派发。检查 `paired-holdout-<尝试号>` 内的实际修订、两套解包记录和 `196-fresh/summary.json`。不提供题库时此项会失败，不回退到公开题。

@@ -31,7 +31,7 @@ jobs:
       - name: Build, extract and independently exercise both kits
         id: kits
         run: |
-          case "$SCOPE" in systems|183|physical-kits|196) ;; *) exit 2 ;; esac
+          case "$SCOPE" in systems|183|physical-kits|196|holdout) ;; *) exit 2 ;; esac
           bash .github/tests/accept-kit.sh paired
           for flavor in default static-orc; do
             root="$RUNNER_TEMP/$flavor/kit/stdlib"
@@ -81,11 +81,17 @@ jobs:
         if: "!cancelled() && steps.n5.outcome == 'success'"
         run: bash .github/tests/systems/parallel.sh systems
 
-      - name: Check independent physical projects with both unpacked programs
+      - name: Replay the two published physical projects with both unpacked programs
         if: inputs.scope == '196'
         run: |
           python3 -B -m experiments.stage196 "$XUMI" --jit "$JIT" --out "$OUT/196"
           test -s "$OUT/196/summary.json"
+
+      - name: Check newly opened device and optimization holdouts separately
+        if: inputs.scope == 'holdout'
+        run: |
+          python3 -B -m experiments.stage196.fresh "$XUMI" --jit "$JIT" --out "$OUT/196-fresh"
+          test -s "$OUT/196-fresh/summary.json"
 
       - name: Run the independently frozen project and replay its failures
         if: inputs.scope == '183'
@@ -137,6 +143,7 @@ jobs:
             ${{ runner.temp }}/evidence/physical/**/replay.log
             ${{ runner.temp }}/evidence/physical/**/trace.log
             ${{ runner.temp }}/evidence/196/
+            ${{ runner.temp }}/evidence/196-fresh/
             ${{ runner.temp }}/evidence/180/report.json
             ${{ runner.temp }}/evidence/183/summary.json
             ${{ runner.temp }}/evidence/183/*/checks.json
