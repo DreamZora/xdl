@@ -180,7 +180,7 @@ jobs:
           target/release/xumi device compile "$d" --out "$RUNNER_TEMP/xc7pack"
           target/release/xumi device check "$RUNNER_TEMP/xc7pack"
           python3 -B -m experiments.stage194.targets.xc7_window \
-            --compiled "$RUNNER_TEMP/xc7pack/device.pir.json" --report "$RUNNER_TEMP/hardware/xc7-window.json"
+            --xumi target/release/xumi --compiled "$RUNNER_TEMP/xc7pack/device.pir.json" --report "$RUNNER_TEMP/hardware/xc7-window.json"
       - name: Check the two-stage Cyclone V sector clock selectors
         run: |
           d=experiments/stage194/targets/cv-window
