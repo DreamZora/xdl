@@ -110,6 +110,12 @@ xumi implement "$d/initial.xum" --image DATA=experiments/stage190/storage/asymme
 
 图只含内部观察点和固定直连。输出应为 1,164 字节，起始六字节为 `24 50 ed 00 00 04`。[独立判据](../experiments/stage191/initialization/README.md)另用位置标签排除跨字、跨字节错序。这个块没有配置整片器件所需的命令和主帧，不能用于下载。
 
+## 从已复查的位表到传输
+
+原生路径把配置值按八位一字节保存，位址 0 放在最低位。提交前的实际导通、默认开关、共享池和通道检查直接查看这份值表，写入标记与值表分开。只有编码器按传输配置调整字节和位序，修改 `order` 不改变器件的位址。常驻缓存保留同一张只读位表，而非再展开一份位值。
+
+外部 Rust 调用 `Device::configure` 和 `configure_indexed` 仍得到每位一个字节的 0、1 数组。`encode` 和 `encode_incremental` 仍要求此格式，首个非二值项会报错。用 [PIR 配置对照](../experiments/stage186/packed/README.md)分别测量两条路径，不用兼容接口的转换开销估算 CLI。
+
 ## 独立回读和性能判据
 
 GitHub Actions 中执行[预登记命令](../experiments/stage191/README.md#复跑)。另在 Linux 宿主分别给普通版、静态 ORC 版运行：

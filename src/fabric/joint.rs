@@ -6,7 +6,10 @@ mod search;
 #[cfg(test)]
 mod tests;
 
-use super::{pnr, Circuit, Device, Graph, Layout, Net, PinMap, Wire};
+use super::{
+    configure::{Packed, Values},
+    pnr, Circuit, Device, Graph, Layout, Net, PinMap, Wire,
+};
 use claims::Rules;
 use serde_json::Value;
 use std::collections::BTreeMap;
@@ -70,7 +73,7 @@ struct Problem<'a> {
 
 impl Problem<'_> {
     fn check(&self, layout: &Layout) -> Result<(), String> {
-        let bits = self.device.configure_indexed(
+        let bits = self.device.configure_packed(
             self.graph,
             self.circuit,
             self.pins,
@@ -78,7 +81,9 @@ impl Problem<'_> {
             self.index,
         )?;
         self.rules
-            .check(self.circuit, self.device, self.graph, layout, &bits)?;
+            .check(self.circuit, self.device, self.graph, layout, |addr| {
+                bits.bit(addr)
+            })?;
         Ok(())
     }
 
@@ -267,8 +272,23 @@ impl<'a> Decisions<'a> {
         layout: &Layout,
         bits: &[u8],
     ) -> Result<BTreeMap<String, u64>, String> {
+        if bits.len() != self.device.bits as usize {
+            return Err("incomplete configuration or placement".into());
+        }
         self.rules
-            .check(circuit, self.device, self.graph, layout, bits)
+            .check(circuit, self.device, self.graph, layout, |addr| bits[addr])
+    }
+
+    pub(super) fn verify_packed(
+        &self,
+        circuit: &Circuit,
+        layout: &Layout,
+        bits: &Packed,
+    ) -> Result<BTreeMap<String, u64>, String> {
+        self.rules
+            .check(circuit, self.device, self.graph, layout, |addr| {
+                bits.bit(addr)
+            })
     }
 }
 

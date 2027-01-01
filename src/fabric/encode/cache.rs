@@ -1,6 +1,6 @@
 //! In-process only. A hit authorizes reuse of wire bytes, never skipping
 //! validation of the current configuration or of its transmission coverage.
-use super::{Config, Frame, Order, Recipe, Stream};
+use super::{Config, Frame, Order, Packed, Recipe, Stream};
 use serde::Serialize;
 use serde_json::Value;
 use std::sync::Arc;
@@ -10,8 +10,7 @@ use std::sync::Arc;
 #[derive(Debug, Clone)]
 pub struct FrameCache {
     recipe: Arc<Recipe>,
-    size: usize,
-    packed: Arc<Vec<u8>>,
+    packed: Arc<Packed>,
     packets: Vec<Option<Packet>>,
 }
 
@@ -88,7 +87,7 @@ impl Transfer {
         let old = prior.and_then(|cache| {
             cache.packets[index]
                 .as_ref()
-                .map(|packet| (packet, cache.packed.as_slice()))
+                .map(|packet| (packet, cache.packed.bytes()))
         });
         let mut same = old.is_some_and(|(_, bits)| {
             frame
@@ -175,11 +174,18 @@ pub fn encode_incremental(
     recipe: &Recipe,
     prior: Option<&FrameCache>,
 ) -> Result<(Vec<u8>, FrameCache, Value), String> {
-    let mut config = Config::new(bits)?;
+    transfer(Config::new(bits)?, recipe, prior)
+}
+
+pub(super) fn transfer(
+    mut config: Config,
+    recipe: &Recipe,
+    prior: Option<&FrameCache>,
+) -> Result<(Vec<u8>, FrameCache, Value), String> {
     let invalidated = match prior {
         None => Some("cold"),
         Some(cache) if cache.recipe.as_ref() != recipe => Some("recipe"),
-        Some(cache) if cache.size != bits.len() => Some("size"),
+        Some(cache) if cache.packed.len() != config.bits.len() => Some("size"),
         Some(_) => None,
     };
     let prior = prior.filter(|_| invalidated.is_none());
@@ -205,8 +211,7 @@ pub fn encode_incremental(
             || Arc::new(recipe.clone()),
             |previous| Arc::clone(&previous.recipe),
         ),
-        size: bits.len(),
-        packed: Arc::new(config.into_packed()),
+        packed: config.bits,
         packets,
     };
     transfer.report.rebuilt_bytes += transfer.stream.overhead;

@@ -123,9 +123,9 @@ impl Rules {
         device: &Device,
         graph: &Graph,
         layout: &Layout,
-        bits: &[u8],
+        bit: impl Fn(usize) -> u8,
     ) -> Result<BTreeMap<String, u64>, String> {
-        if bits.len() != device.bits as usize || layout.sites.len() != circuit.cells.len() {
+        if layout.sites.len() != circuit.cells.len() {
             return Err("incomplete configuration or placement".into());
         }
         let mut used = self
@@ -193,7 +193,7 @@ impl Rules {
                 if graph
                     .settings(edge)
                     .iter()
-                    .all(|&w| bits[(w >> 1) as usize] == (w & 1) as u8)
+                    .all(|&w| bit((w >> 1) as usize) == (w & 1) as u8)
                 {
                     let next = (signal.0, signal.1 ^ edge.invert);
                     if let Some(item) = self.switches.get(&(wire, index)) {

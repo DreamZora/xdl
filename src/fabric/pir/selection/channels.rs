@@ -1,7 +1,9 @@
 //! Reconstruct energized conductors from the final bit values after the
 //! independent legality checks. A dangling default branch need not occur in
 //! the route proposal, but still occupies every channel it traverses.
-use crate::fabric::{description::channels::Channel, pir::Configuration, Device, Wire};
+use crate::fabric::{
+    configure::Values, description::channels::Channel, pir::Configuration, Device, Wire,
+};
 use num_rational::BigRational;
 use num_traits::Zero;
 use serde::Deserialize;
@@ -73,7 +75,7 @@ impl Channels {
                 if graph
                     .settings(edge)
                     .iter()
-                    .all(|&w| checked.bits[(w >> 1) as usize] == (w & 1) as u8)
+                    .all(|&w| checked.bits.bit((w >> 1) as usize) == (w & 1) as u8)
                 {
                     todo.push(edge.to);
                 }

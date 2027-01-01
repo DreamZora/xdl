@@ -6,9 +6,11 @@ mod bank;
 mod cache;
 mod packed;
 mod transport;
+use super::configure::Packed;
 pub use bank::Bank;
 pub use cache::{encode_incremental, FrameCache};
 use packed::Config;
+use std::sync::Arc;
 pub use transport::{Header, Scope};
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -279,7 +281,22 @@ impl Config {
 /// Encode one complete, binary configuration. All offsets are bit addresses,
 /// independent of host byte order. Never return a prefix on an invalid frame.
 pub fn encode(bits: &[u8], recipe: &Recipe) -> Result<Vec<u8>, String> {
-    let mut config = Config::new(bits)?;
+    emit(Config::new(bits)?, recipe)
+}
+
+pub(super) fn encode_packed(bits: &Arc<Packed>, recipe: &Recipe) -> Result<Vec<u8>, String> {
+    emit(Config::from_packed(Arc::clone(bits)), recipe)
+}
+
+pub(super) fn transfer_packed(
+    bits: &Arc<Packed>,
+    recipe: &Recipe,
+    prior: Option<&FrameCache>,
+) -> Result<(Vec<u8>, FrameCache, serde_json::Value), String> {
+    cache::transfer(Config::from_packed(Arc::clone(bits)), recipe, prior)
+}
+
+fn emit(mut config: Config, recipe: &Recipe) -> Result<Vec<u8>, String> {
     let mut stream = Stream::new(recipe)?;
     let mut payload = Vec::new();
     for (index, frame) in recipe.frames.iter().enumerate() {

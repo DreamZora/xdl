@@ -1,9 +1,9 @@
 //! Address i is bit (i % 8) of byte (i / 8), irrespective of transport order.
-use std::ops::Range;
+use super::Packed;
+use std::{ops::Range, sync::Arc};
 
 pub(super) struct Config {
-    len: usize,
-    bits: Vec<u8>,
+    pub(super) bits: Arc<Packed>,
     source: Vec<u8>,
     sent: Vec<u8>,
     remaining: usize,
@@ -54,13 +54,20 @@ impl Config {
             }
             bits.push(last);
         }
-        Ok(Self {
-            len: input.len(),
-            source: vec![0; bits.len()],
-            sent: vec![0; bits.len()],
+        Ok(Self::from_packed(Arc::new(Packed::from_bytes(
+            input.len(),
             bits,
-            remaining: input.len().saturating_mul(64).max(65_536),
-        })
+        ))))
+    }
+
+    pub(super) fn from_packed(bits: Arc<Packed>) -> Self {
+        let len = bits.len();
+        Self {
+            source: vec![0; bits.bytes().len()],
+            sent: vec![0; bits.bytes().len()],
+            bits,
+            remaining: len.saturating_mul(64).max(65_536),
+        }
     }
 
     pub fn charge(&mut self, size: usize) -> Result<(), String> {
@@ -74,7 +81,7 @@ impl Config {
     fn select(&mut self, start: usize, size: usize) -> Result<Range<usize>, String> {
         let end = start
             .checked_add(size)
-            .filter(|&end| end <= self.len && end > start)
+            .filter(|&end| end <= self.bits.len() && end > start)
             .ok_or_else(|| format!("invalid configuration range: {size} bits at {start}"))?;
         self.charge(size)?;
         Ok(start..end)
@@ -82,7 +89,7 @@ impl Config {
 
     pub fn any(&mut self, start: usize, size: usize) -> Result<bool, String> {
         let (bytes, left, right) = masks(self.select(start, size)?);
-        let row = &self.bits[bytes];
+        let row = &self.bits.bytes()[bytes];
         let last = row.len() - 1;
         if last == 0 {
             Ok(row[0] & left & right != 0)
@@ -106,7 +113,7 @@ impl Config {
 
     // The caller has already checked that all of these bytes are in bounds.
     pub fn append(&self, start: usize, size: usize, out: &mut Vec<u8>) {
-        let source = &self.bits[start / 8..];
+        let source = &self.bits.bytes()[start / 8..];
         let shift = start % 8;
         if shift == 0 {
             out.extend_from_slice(&source[..size]);
@@ -122,7 +129,7 @@ impl Config {
     // Enumerate set bits of a checked slice in ascending local coordinates.
     pub fn for_ones(&self, start: usize, size: usize, mut visit: impl FnMut(usize)) {
         let (bytes, left, right) = masks(start..start + size);
-        let row = &self.bits[bytes];
+        let row = &self.bits.bytes()[bytes];
         for (i, &byte) in row.iter().enumerate() {
             let mut ones = byte;
             if i == 0 {
@@ -138,16 +145,12 @@ impl Config {
         }
     }
 
-    pub fn into_packed(self) -> Vec<u8> {
-        self.bits
-    }
-
     // Compare only the requested physical bits. Adjacent records can share
     // both boundary bytes without depending on any of the same bits.
     pub fn unchanged(&self, prior: &[u8], range: Range<usize>) -> bool {
         let (bytes, left, right) = masks(range);
         let old = &prior[bytes.clone()];
-        let new = &self.bits[bytes];
+        let new = &self.bits.bytes()[bytes];
         let last = old.len() - 1;
         if last == 0 {
             (old[0] ^ new[0]) & left & right == 0
@@ -161,9 +164,9 @@ impl Config {
     pub fn verify(&self) -> Result<bool, String> {
         let mut active = false;
         for (i, &source) in self.source.iter().enumerate() {
-            let valid = u8::MAX >> 8usize.saturating_sub(self.len - i * 8);
+            let valid = u8::MAX >> 8usize.saturating_sub(self.bits.len() - i * 8);
             let missing = !source & valid;
-            let omitted = self.bits[i] & !self.sent[i];
+            let omitted = self.bits.bytes()[i] & !self.sent[i];
             let bad = missing | omitted;
             if bad != 0 {
                 let offset = bad.trailing_zeros() as usize;

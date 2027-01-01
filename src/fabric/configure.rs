@@ -19,17 +19,78 @@ pub fn site_writes(cell: &Cell, site: &Site) -> Result<Vec<Write>, String> {
     Ok(settings)
 }
 
-struct Configuration {
-    bits: Vec<u8>,
-    // Explicit zero must still conflict with a later one. Keep the marker
-    // separate from the unpacked binary values returned to the encoder.
+// The public byte-per-bit view and the packed production path share the
+// exact same driver, conflict, topology and default-switch checks.
+pub(super) trait Values {
+    fn zeroed(len: usize) -> Self;
+    fn bit(&self, addr: usize) -> u8;
+    fn put(&mut self, addr: usize, value: u8);
+}
+
+impl Values for Vec<u8> {
+    fn zeroed(len: usize) -> Self {
+        vec![0; len]
+    }
+
+    fn bit(&self, addr: usize) -> u8 {
+        self[addr]
+    }
+
+    fn put(&mut self, addr: usize, value: u8) {
+        self[addr] = value;
+    }
+}
+
+#[derive(Debug)]
+pub(super) struct Packed {
+    bytes: Vec<u8>,
+    len: usize,
+}
+
+impl Packed {
+    pub(super) fn from_bytes(len: usize, bytes: Vec<u8>) -> Self {
+        debug_assert_eq!(bytes.len(), len.div_ceil(8));
+        Self { bytes, len }
+    }
+
+    pub(super) fn bytes(&self) -> &[u8] {
+        &self.bytes
+    }
+
+    pub(super) fn len(&self) -> usize {
+        self.len
+    }
+}
+
+impl Values for Packed {
+    fn zeroed(len: usize) -> Self {
+        Self {
+            bytes: vec![0; len.div_ceil(8)],
+            len,
+        }
+    }
+
+    fn bit(&self, addr: usize) -> u8 {
+        (self.bytes[addr / 8] >> (addr % 8)) & 1
+    }
+
+    fn put(&mut self, addr: usize, value: u8) {
+        let byte = &mut self.bytes[addr / 8];
+        let shift = addr % 8;
+        *byte = (*byte & !(1 << shift)) | (value << shift);
+    }
+}
+
+struct Configuration<B> {
+    bits: B,
+    // An explicit zero conflicts with a later one, unlike an initial zero.
     assigned: Vec<u64>,
 }
 
-impl Configuration {
+impl<B: Values> Configuration<B> {
     fn new(len: usize) -> Self {
         Self {
-            bits: vec![0; len],
+            bits: B::zeroed(len),
             assigned: vec![0; len.div_ceil(64)],
         }
     }
@@ -40,10 +101,10 @@ impl Configuration {
             let value = (write & 1) as u8;
             let word = &mut self.assigned[addr / 64];
             let mask = 1u64 << (addr % 64);
-            if *word & mask != 0 && self.bits[addr] != value {
+            if *word & mask != 0 && self.bits.bit(addr) != value {
                 return Err(format!("conflicting configuration writes at bit {addr}"));
             }
-            self.bits[addr] = value;
+            self.bits.put(addr, value);
             *word |= mask;
         }
         Ok(())
@@ -52,7 +113,7 @@ impl Configuration {
     fn enabled(&self, writes: &[Write]) -> bool {
         writes
             .iter()
-            .all(|&w| self.bits[(w >> 1) as usize] == (w & 1) as u8)
+            .all(|&w| self.bits.bit((w >> 1) as usize) == (w & 1) as u8)
     }
 
     // A default selector, shared field or enabled pass gate can connect
@@ -121,7 +182,7 @@ impl Connections {
         device: &Device,
         pins: &PinMap,
         layout: &Layout,
-        config: &mut Configuration,
+        config: &mut Configuration<impl Values>,
     ) -> Result<Self, String> {
         if layout.sites.len() != circuit.cells.len() {
             return Err("incomplete placement".into());
@@ -191,17 +252,29 @@ impl Device {
         self.configure_layout(graph, circuit, pins, layout, Some(index))
     }
 
-    fn configure_layout(
+    pub(super) fn configure_packed(
+        &self,
+        graph: &Graph,
+        circuit: &Circuit,
+        pins: &PinMap,
+        layout: &Layout,
+        index: &Incoming<'_>,
+    ) -> Result<Packed, String> {
+        index.check_graph(graph)?;
+        self.configure_layout(graph, circuit, pins, layout, Some(index))
+    }
+
+    fn configure_layout<B: Values>(
         &self,
         graph: &Graph,
         circuit: &Circuit,
         pins: &PinMap,
         layout: &Layout,
         index: Option<&Incoming<'_>>,
-    ) -> Result<Vec<u8>, String> {
-        let mut config = Configuration::new(self.bits as usize);
+    ) -> Result<B, String> {
+        let mut config = Configuration::<B>::new(self.bits as usize);
         for &addr in &self.ones {
-            config.bits[addr as usize] = 1;
+            config.bits.put(addr as usize, 1);
         }
         let nets = Connections::place(circuit, self, pins, layout, &mut config)?;
         if !layout.routes.keys().eq(nets.drivers.keys()) {
@@ -253,9 +326,36 @@ mod tests {
     use super::*;
 
     #[test]
+    fn packed_assignments_and_public_bits_observe_identical_writes() {
+        for len in [1, 7, 8, 9, 63, 64, 65, 131] {
+            let mut packed = Configuration::<Packed>::new(len);
+            let mut public = Configuration::<Vec<u8>>::new(len);
+            for index in 0..len {
+                packed.bits.put(index, 1);
+                public.bits.put(index, 1);
+            }
+            for i in (0..len as u32).rev() {
+                let write = 2 * i + u32::from(i % 3 == 1);
+                for writes in [&[write, write][..], &[write ^ 1][..]] {
+                    assert_eq!(packed.set(writes), public.set(writes));
+                    assert_eq!(packed.enabled(writes), public.enabled(writes));
+                }
+            }
+            for (id, &expected) in public.bits.iter().enumerate() {
+                assert_eq!(expected, u8::from(id % 3 == 1));
+                assert_eq!(packed.bits.bit(id), expected);
+            }
+            if !len.is_multiple_of(8) {
+                assert_eq!(packed.bits.bytes().last().unwrap() >> (len % 8), 0);
+            }
+        }
+    }
+
+    #[test]
     fn one_marker_per_address_including_the_partial_last_word() {
         for (len, bytes) in [(64, 8), (65, 16), (6_166_960, 770_872)] {
-            let mut config = Configuration::new(len);
+            let mut config = Configuration::<Packed>::new(len);
+            assert_eq!(config.bits.bytes().len(), len.div_ceil(8));
             assert_eq!(std::mem::size_of_val(&config.assigned[..]), bytes);
             let first = ((len - 1) as u32) << 1;
             config.set(&[first, first, 1]).unwrap();
@@ -284,7 +384,7 @@ mod tests {
             writes: vec![1],
         };
         let index = Incoming::new(&graph);
-        let config = Configuration::new(1);
+        let config = Configuration::<Packed>::new(1);
         let count =
             |owners: &HashMap<_, _>| config.check_switches(&graph, Some(&index), owners).unwrap();
         let mut owners = HashMap::from([(0, (7, false)), (1, (7, false))]);

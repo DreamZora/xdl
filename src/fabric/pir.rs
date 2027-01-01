@@ -142,7 +142,7 @@ impl<'a> Mapping<'a> {
 /// allocating a second owner array for every bit of a large device.
 pub struct Configuration<'a> {
     physical: Physical<'a>,
-    bits: Vec<u8>,
+    bits: std::sync::Arc<super::configure::Packed>,
 }
 
 impl<'a> Physical<'a> {
@@ -166,7 +166,7 @@ impl<'a> Physical<'a> {
     fn configure(self) -> Result<Configuration<'a>, String> {
         let p = &self.problem;
         let fabric = p.fabric;
-        let bits = fabric.device.configure_indexed(
+        let bits = fabric.device.configure_packed(
             fabric.graph,
             p.circuit,
             p.pins,
@@ -175,7 +175,7 @@ impl<'a> Physical<'a> {
         )?;
         Ok(Configuration {
             physical: self,
-            bits,
+            bits: std::sync::Arc::new(bits),
         })
     }
 }
@@ -220,14 +220,14 @@ impl Configuration<'_> {
     }
 
     pub fn encode(&self) -> Result<Vec<u8>, String> {
-        encode::encode(&self.bits, &self.physical.problem.fabric.device.recipe)
+        encode::encode_packed(&self.bits, &self.physical.problem.fabric.device.recipe)
     }
 
     fn transmit(&self, prior: Option<&encode::FrameCache>) -> Result<Transfer, String> {
         let fabric = self.physical.problem.fabric;
         if fabric.resident {
             let (image, cache, report) =
-                encode::encode_incremental(&self.bits, &fabric.device.recipe, prior)?;
+                encode::transfer_packed(&self.bits, &fabric.device.recipe, prior)?;
             Ok(Transfer {
                 image,
                 frames: Some(cache),
@@ -308,7 +308,7 @@ impl<'a> Checks<'a> {
         let device = p.fabric.device;
         super::interface::verify(device, self.bindings, p.circuit, checked.layout())?;
         let mut occupied = match &self.rules {
-            Some(rules) => rules.verify_bits(p.circuit, checked.layout(), &checked.bits)?,
+            Some(rules) => rules.verify_packed(p.circuit, checked.layout(), &checked.bits)?,
             None => BTreeMap::new(),
         };
         if occupied.is_empty() {
