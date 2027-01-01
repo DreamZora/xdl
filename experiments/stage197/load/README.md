@@ -14,3 +14,11 @@
 手动 CI 选 `validation=targets` 与 `target_scope=load`。按[无板回读](../../../.github/targets/README.md#在-actions-运行)准备 CCGM1A1 的固定数据、主机工具及独立模型，运行 `bash experiments/stage197/load/run.sh`。需要完整历史、Linux x86-64、Rust 1.99.0、Python、Bubblewrap、GNU time、两个可用 CPU 及 Stage 181 的参考解码器。
 
 [探针](probe.rs)只追加到一次性基线存档中，调用同一 `Device` 的私有方法。在两窗分别做六对读包，交换两包顺序、每次新进程。取 `boardless-gatemate-1/probe.jsonl`，按 `window,package` 读取各段 `ns`、`rss` 和 `peak`（后两项单位 KiB）。`incoming` 只在实现时构造，不属于 `device check`。探针不模拟完整交付、没有候选成绩。
+
+## 无探针生产路径
+
+基线程序与候选的 `cargo build --locked --release --bin xumi` 各自从源码存档构建。使用相同依赖锁；额外工作仅为[A/R/B 两窗入口](__main__.py)提供独立可执行文件。首次分解运行 `53192779290` 仅采集基线探针。后续 `load` 范围默认执行候选对比，不重测没有改动的基线探针；若要复查分解，给 `run.sh` 追加 `probe`。
+
+- 每次分别测 `xumi device check /data` 和 `xumi implement pulse_count.toml --device-data /data --pins pins.json --seed N --out /out/design`。两条命令交替先后，每次为独立隔离进程，用 GNU time 对实际 Xumi 进程计峰值。按每次进入沙箱到进程结束计墙钟；不清除操作系统页缓存。
+- 从 `boardless-gatemate-1/load/` 读取 `environment.json`、`rows.jsonl`、`summary.json`。例如 `P.windows[0].check_wall_ns` 是 P 包第一窗的装载命令，`P.windows[0].wall_ns` 是完整交付。时间单位 ns，峰值 KiB。`arms.baseline` 是 A/R 逐对几何均值；`change` 为负表示候选降低。
+- `checks/{B,P}.json` 是实际装载回执；`products/<包>/<种子>/design` 保存每组首次交付，其余按四文件逐字节比对；`decoded` 为独立解码，`faults.json` 为两类故障及恢复。原始反例和验证入口见[首批开关与站点检查](../../../tests/fabric_configuration.rs)。

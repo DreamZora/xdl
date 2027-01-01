@@ -150,7 +150,7 @@ jobs:
         run: |
           jq -n --arg family "$FAMILY" --arg scope "$SCOPE" --arg source "$GITHUB_SHA" \
             '{family:$family,scope:$scope,revision:$source,reference_flow:"external_only",
-              verification:(if $scope == "data" then "device_data" elif ($scope == "186" or $scope == "192" or $scope == "load") then "native_measurement" elif ($scope == "native" or $scope == "187" or $scope == "synthesis" or $scope == "queue" or $scope == "workspace" or $scope == "router" or $scope == "193" or $scope == "series" or $scope == "195") then "native_readback"
+              verification:(if $scope == "data" then "device_data" elif ($scope == "186" or $scope == "192") then "native_measurement" elif ($scope == "native" or $scope == "187" or $scope == "synthesis" or $scope == "queue" or $scope == "workspace" or $scope == "load" or $scope == "router" or $scope == "193" or $scope == "series" or $scope == "195") then "native_readback"
                             elif $scope == "quality" then "paired_readback" elif $scope == "183" then "independent_system" else "external_only" end),
               board:{programming:"not_run",power_on:"not_run",electrical:"not_run"}}' \
             > "$RUNNER_TEMP/evidence/scope.json"
@@ -171,7 +171,7 @@ jobs:
           bash experiments/stage192/queue/build.sh "$RUNNER_TEMP/pir192-queue" "$SCOPE"
           python3 -B -m experiments.stage192.queue --build "$RUNNER_TEMP/pir192-queue" \
             --family "$FAMILY" --data-root "$DATA_ROOT" --out "$RUNNER_TEMP/evidence/$SCOPE" "${flags[@]}"
-      - name: Measure native GateMate device loading
+      - name: Measure native GateMate device loading and replay counter images
         if: inputs.scope == 'load'
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
