@@ -1,5 +1,7 @@
 # 从相近项目到 Xumi 的设计取舍
 
+**2027-01-01 · [PIR 实现前要排除的上游故障](pir-regressions.md)**。按[物理后端的各层职责](../architecture.md#分层物理实现-ir)列出故障触发条件、历史修复和 Xumi 判别题。实现时按所用版本补查并回写证据。
+
 **2027-01-01 · [让新器件靠数据接入，让同一工程能选九种硬件取舍](fabric-2027-01-01.md)**。从实际四份器件包核对现有结构与开关表冗余，规划同一程序接入新器件的独立验证。
 
 [安路 EG4 与 YADAN 实板计划](fabric-eg4-yadan.md) · [AMD、Altera、Efinix 反例](fabric-vendors.md) · [开源格式](fabric-formats.md) · [三类九档](fabric-profiles.md) · [加速方法](fabric-speed.md) · [厂家对照判据](fabric-benchmark.md)
