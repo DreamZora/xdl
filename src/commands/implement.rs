@@ -301,6 +301,11 @@ impl Attempt<'_> {
     fn choose(&self, prior: Option<&State>) -> Result<(Delivery, Value), String> {
         let req = self.req;
         let fabric = &self.target.fabric;
+        let rebuilt = |reason: Value| {
+            json!({"action":"rebuild","invalidated":reason,
+                "timing":{"action":"recompute", "reason":"rebuild", "reused_paths":0, "reused_corners":[]},
+                "reused_edges":0,"reused_sites":0})
+        };
         let rebuild = |reason: Value| {
             let delivery = self.view.run_indexed(
                 fabric,
@@ -310,12 +315,7 @@ impl Attempt<'_> {
                 self.profile,
                 req.solver,
             )?;
-            Ok((
-                delivery,
-                json!({"action":"rebuild","invalidated":reason,
-                "timing":{"action":"recompute", "reason":"rebuild", "reused_paths":0, "reused_corners":[]},
-                "reused_edges":0,"reused_sites":0}),
-            ))
+            Ok((delivery, rebuilt(reason)))
         };
         let saved;
         let prior = if let Some(path) = &req.resume {
@@ -342,12 +342,29 @@ impl Attempt<'_> {
         }
         // A saved winner cannot stand in for a comparison against all current
         // covers. Do not import scores or stale timing coverage from disk.
-        let ranking = prior.ranking.as_ref().filter(|_| {
-            self.design["parameters"] == prior.design["parameters"]
-                && self.design["images"] == prior.design["images"]
-        });
-        if self.profile.is_some() && ranking.is_none() {
-            return rebuild(json!(["ranking"]));
+        if let Some(profile) = self.profile {
+            let Some(ranking) = prior.ranking.as_ref().filter(|_| {
+                self.design["parameters"] == prior.design["parameters"]
+                    && self.design["images"] == prior.design["images"]
+            }) else {
+                return rebuild(json!(["ranking"]));
+            };
+            let (mut delivery, reuse) = prior
+                .proposal
+                .rerank(
+                    &self.view,
+                    fabric,
+                    self.bindings,
+                    self.pins,
+                    profile,
+                    (req.seed, req.solver),
+                )
+                .map_err(|e| format!("E_IMPLEMENT: {e}"))?;
+            if let Some(work) = reuse {
+                delivery.optimization = ranking.clone();
+                return Ok((delivery, work));
+            }
+            return Ok((delivery, rebuilt(json!(["ranking"]))));
         }
         let repair = req
             .solver
@@ -358,13 +375,7 @@ impl Attempt<'_> {
             .proposal
             .reconsider(&self.view, fabric, self.bindings, self.pins, repair)
         {
-            Ok(Some((mut delivery, reuse))) => {
-                if let Some(report) = ranking {
-                    delivery.optimization = report.clone();
-                }
-                Ok((delivery, reuse))
-            }
-            Ok(None) if ranking.is_some() => rebuild(json!(["ranking"])),
+            Ok(Some(result)) => Ok(result),
             Ok(None) if strict => Err("E_CHECKPOINT: stale mapping or endpoints".into()),
             Err(e) if strict => Err(format!("E_CHECKPOINT: {e}")),
             Ok(None) => rebuild(json!(["topology"])),
