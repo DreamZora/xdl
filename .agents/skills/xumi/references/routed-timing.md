@@ -1,0 +1,21 @@
+# 布线后怎样查时序
+
+`xumi implement` 需要[器件与引脚文件](implement.md)。设计里的 `timing` 或 `--timing board.xumt` 给出逻辑时钟和 I/O 到达窗口。例如：
+
+```xumi
+timing {
+    clock clk = 100MHz
+    input d relative rising(clk) min 50ps max 100ps
+    output q relative falling(clk) min -25ps max 100ps
+}
+```
+
+若寄存器在上升沿发射，检查输出建立时只有 5000 ps。先在 `report.json` 查 `timing_analysis.scenarios.status`。没有该项时只有旧的理想参考估计，不能据此确认保持和偏斜。
+
+- `violated`：在 `corners.<角名>.checks` 找负的 `slack_ps`。核对发射/捕获沿、接收脚、时钟到达和路径中的单元与开关。改线后必须重新实现。
+- `incomplete`：按 `missing` 补约束或该器件、该模式、该角的时延；不要把缺项改成零或切掉路径。路径全是常量才可能为 `not_applicable`。
+- `met` 只表示所给模型下的检查达标。另行解码镜像并回放实际电路；`signoff=not_verified` 不是板级签核。
+
+若器件声明 PLL，板级 `pins.json` 的 `clock_plan.references_hz` 按物理脚给参考频率，例如 `{"1":100000000}`。逻辑主钟仍写设计要求的频率。出现 VCO、反馈、时钟轨或 bank 错误时，先核对真实接线、允许的输出模式和接收区域。参考钟中断后，即使锁定位保持，也不能继续认定时钟有效。
+
+异步复位的释放窗口放在 `clock_plan.releases`，如 `{"rst":{"clock":"clk","rising":true,"min_ps":10,"max_ps":30}}`。查实际异步脚的 `recovery` 和 `removal`；同步复位的 `timing reset` 不代替这两项。
