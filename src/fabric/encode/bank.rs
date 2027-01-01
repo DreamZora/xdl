@@ -1,0 +1,233 @@
+//! One transfer contains an ordered list of physical frames. Region changes
+//! and the end of the transfer are the only places to insert pad frames.
+use super::{Config, Order};
+use serde::{Deserialize, Serialize};
+use std::collections::HashSet;
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Bank {
+    frame_bytes: usize,
+    word_bytes: usize,
+    endian: Endian,
+    padding: usize,
+    #[serde(default)]
+    fields: Vec<Field>,
+    records: Vec<Record>,
+    ecc: Option<Ecc>,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+enum Endian {
+    Big,
+    Little,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Record {
+    region: u32,
+    address: u32,
+    source: usize,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Field {
+    field: Value,
+    bytes: usize,
+    endian: Endian,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+enum Value {
+    Region,
+    Address,
+    Length,
+    Words,
+}
+
+impl Field {
+    fn append(&self, bank: &Bank, record: &Record, out: &mut Vec<u8>) -> Result<(), String> {
+        let mut value = match self.field {
+            Value::Region => record.region as u64,
+            Value::Address => record.address as u64,
+            Value::Length => bank.frame_bytes as u64,
+            Value::Words => (bank.frame_bytes / bank.word_bytes) as u64,
+        };
+        let start = out.len();
+        for _ in 0..self.bytes {
+            out.push(value as u8);
+            value >>= 8;
+        }
+        if value != 0 {
+            return Err(format!(
+                "{:?} does not fit {} bytes",
+                self.field, self.bytes
+            ));
+        }
+        if matches!(self.endian, Endian::Big) {
+            out[start..].reverse();
+        }
+        Ok(())
+    }
+}
+
+/// Extended Hamming code. Supply parity-check column labels in physical
+/// bit order, including the gap where the check bits themselves will go.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Ecc {
+    at: usize,
+    runs: Vec<Run>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Run {
+    bits: u32,
+    column: u32,
+}
+
+impl Ecc {
+    fn width(&self, frame_bits: usize) -> Result<usize, String> {
+        let mut last = 0;
+        let mut count = 0usize;
+        for run in &self.runs {
+            // Column 0 and powers of two belong to parity bits. Consecutive
+            // labels in one run cannot cross a power of two.
+            let end = run
+                .bits
+                .checked_sub(1)
+                .and_then(|n| run.column.checked_add(n))
+                .ok_or("empty or overflowing ECC run")?;
+            if run.column <= last
+                || run.column.is_power_of_two()
+                || end.leading_zeros() != run.column.leading_zeros()
+            {
+                return Err(format!(
+                    "reserved or repeated ECC column in run at {}",
+                    run.column
+                ));
+            }
+            count = count
+                .checked_add(run.bits as usize)
+                .ok_or("ECC size overflow")?;
+            last = end;
+        }
+        if count != frame_bits {
+            return Err(format!("ECC covers {count} bits, expected {frame_bits}"));
+        }
+        let width = (u32::BITS - last.leading_zeros()) as usize + 1;
+        if width >= frame_bits || self.at > frame_bits - width {
+            return Err("ECC field outside frame or no data bits".into());
+        }
+        Ok(width)
+    }
+
+    fn fill(&self, config: &Config, start: usize, width: usize, frame: &mut [u8]) {
+        let data = frame.len() * 8 - width;
+        let mut run = 0;
+        let mut base = 0;
+        let mut syndrome = 0u32;
+        let mut parity = false;
+        config.for_ones(start, data, |bit| {
+            let pos = if bit < self.at { bit } else { bit + width };
+            frame[pos / 8] |= 1 << (pos % 8);
+            while pos - base >= self.runs[run].bits as usize {
+                base += self.runs[run].bits as usize;
+                run += 1;
+            }
+            syndrome ^= self.runs[run].column + (pos - base) as u32;
+            parity = !parity;
+        });
+        parity ^= syndrome.count_ones() % 2 == 1;
+        let code = u64::from(syndrome) | (u64::from(parity) << (width - 1));
+        for i in 0..width {
+            let pos = self.at + i;
+            frame[pos / 8] |= (((code >> i) & 1) as u8) << (pos % 8);
+        }
+    }
+}
+
+impl Bank {
+    pub(super) fn append(
+        &self,
+        config: &mut Config,
+        order: Order,
+        out: &mut Vec<u8>,
+    ) -> Result<(), String> {
+        if self.records.is_empty()
+            || self.frame_bytes == 0
+            || self.word_bytes == 0
+            || !self.frame_bytes.is_multiple_of(self.word_bytes)
+        {
+            return Err("expected nonempty bank and whole words in each frame".into());
+        }
+        let bits = self
+            .frame_bytes
+            .checked_mul(8)
+            .ok_or("frame size overflow")?;
+        let pad = self
+            .padding
+            .checked_mul(bits)
+            .ok_or("padding size overflow")?;
+        let width = match &self.ecc {
+            Some(ecc) => ecc.width(bits)?,
+            None => 0,
+        };
+        let mut header = 0;
+        for field in &self.fields {
+            if field.bytes == 0 || field.bytes > 256 - header {
+                return Err("expected nonempty fields and at most 256 header bytes".into());
+            }
+            header += field.bytes;
+        }
+        let mut seen = HashSet::new();
+        for (i, record) in self.records.iter().enumerate() {
+            if !seen.insert((record.region, record.address)) {
+                return Err(format!(
+                    "duplicate frame address {} in region {}",
+                    record.address, record.region
+                ));
+            }
+            config
+                .cover(record.source, bits - width, true)
+                .map_err(|e| format!("record {i}: {e}"))?;
+            config.charge(header * 8 + width)?;
+            for field in &self.fields {
+                field
+                    .append(self, record, out)
+                    .map_err(|e| format!("record {i}: {e}"))?;
+            }
+            let start = out.len();
+            if let Some(ecc) = &self.ecc {
+                out.resize(start + self.frame_bytes, 0);
+                ecc.fill(config, record.source, width, &mut out[start..]);
+            } else {
+                config.append(record.source, self.frame_bytes, out);
+            }
+            if matches!(order, Order::Msb) {
+                for byte in &mut out[start..] {
+                    *byte = byte.reverse_bits();
+                }
+            }
+            if matches!(self.endian, Endian::Big) {
+                for word in out[start..].chunks_exact_mut(self.word_bytes) {
+                    word.reverse();
+                }
+            }
+            if self
+                .records
+                .get(i + 1)
+                .is_none_or(|next| next.region != record.region)
+            {
+                config.charge(pad)?;
+                out.resize(out.len() + pad / 8, 0);
+            }
+        }
+        Ok(())
+    }
+}

@@ -1,5 +1,6 @@
 //! Schema 2: a self-contained, named fabric. Only data enters this compiler;
 //! board pins, designs, solver state and search policy are not device facts.
+mod groups;
 mod logic;
 mod modes;
 mod resources;
@@ -39,6 +40,9 @@ struct Source {
     bits: u32,
     #[serde(default)]
     ones: Vec<u32>,
+    #[serde(default)]
+    groups: Vec<groups::Group>,
+    zero_reset: Option<String>,
     timing_source: Option<String>,
     modes: BTreeMap<String, Spanned<Mode>>,
     sites: Vec<Spanned<Site>>,
@@ -75,7 +79,7 @@ impl Source {
         for capability in names("capability", &self.requires)?.keys() {
             match *capability {
                 "logic" | "routing" | "fixed" | "register" | "timing" | "scenarios" | "regions"
-                | "pools" => (),
+                | "pools" | "groups" | "frames" => (),
                 _ => return Err(format!("unknown required capability {capability:?}")),
             }
         }
@@ -85,6 +89,18 @@ impl Source {
         check_name("revision", &self.revision)?;
         if let Some(source) = &self.timing_source {
             check_name("timing_source", source)?;
+        }
+        if let Some(source) = &self.zero_reset {
+            check_name("zero_reset", source)?;
+        } else if let Some(i) = self
+            .recipe
+            .frames
+            .iter()
+            .position(|frame| frame.source.is_some() && (frame.when.is_some() || frame.trim))
+        {
+            return Err(format!(
+                "recipe: frame {i}: omitting configuration bytes requires a zero_reset source"
+            ));
         }
         if self.sites.is_empty() || self.wires.is_empty() || self.bits == 0 {
             return Err("expected nonempty sites, wires and configuration memory".into());
@@ -155,6 +171,7 @@ impl Source {
             record["line"] = json!(n);
             site_bindings.push(record);
         }
+        self.expand_groups(&mut sites, &mut budget)?;
         let mut graph = Graph {
             edges: vec![vec![]; self.wires.len()],
             writes: vec![],
@@ -179,6 +196,12 @@ impl Source {
             "wires": self.wires, "resources": self.resources, "regions": self.regions,
             "pools": self.pools, "modes": records, "sites": site_bindings, "switches": switches,
         });
+        if !self.groups.is_empty() {
+            bindings["groups"] = json!(self.groups);
+        }
+        if let Some(source) = self.zero_reset {
+            bindings["zero_reset"] = json!(source);
+        }
         let timing = common_timing(&modes, &self.sites, self.timing_source.unwrap_or_default());
         let device = Device {
             schema: self.schema,

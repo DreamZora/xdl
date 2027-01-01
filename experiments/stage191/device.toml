@@ -2,9 +2,9 @@ schema = 2
 part = "demo"
 package = "three"
 revision = "partition-test-r1"
-requires = ["logic", "routing", "timing", "groups", "frames"]
-wires = ["east", "west", "south", "north", "source", "sink", "parked_a", "parked_b"]
-resources = ["a_pad", "b_pad", "core", "q_pad", "alternate_pad", "idle_a", "idle_b"]
+requires = ["logic", "routing", "timing", "groups", "frames", "scenarios"]
+wires = ["east", "west", "south", "north", "source", "sink", "parked_a", "parked_b", "reference"]
+resources = ["a_pad", "b_pad", "core", "q_pad", "alternate_pad", "idle_a", "idle_b", "clk_pad"]
 bits = 9657
 ones = [0, 7, 9]
 timing_source = "synthetic, integer ps"
@@ -162,3 +162,37 @@ y = 3
 resources = ["idle_b"]
 pad = "6"
 pins = {drive = "parked_b"}
+
+[modes.ref]
+role = "clock"
+output = "tick"
+arcs = [{kind = "comb", from = "PAD", to = "tick", delay_ps = 9}]
+
+[[sites]]
+name = "timer"
+mode = "ref"
+x = 1
+y = 2
+resources = ["clk_pad"]
+pad = "7"
+pins = {tick = "reference"}
+
+[scenarios]
+source = "synthetic min/max in ps"
+hold_scale_ps = 5
+pulse_scale_ps = 5
+
+[scenarios.corners.model]
+switches = {a = [4, 7], b = [4, 7], q = [4, 7]}
+
+[scenarios.corners.model.cells.ref]
+comb = {PAD = {tick = [5, 9]}}
+
+[scenarios.corners.model.cells.read]
+comb = {PAD = {drive = [6, 11]}}
+
+[scenarios.corners.model.cells.lookup]
+comb = {low = {z = [8, 17]}, high = {z = [9, 19]}}
+
+[scenarios.corners.model.cells.send]
+comb = {sense = {PAD = [7, 13]}}

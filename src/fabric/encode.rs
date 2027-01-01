@@ -2,7 +2,10 @@
 //! configuration bits assigned by the implementation and address ranges in the
 //! device data. CRC fields cover every byte since reset, including prior CRCs.
 use serde::{Deserialize, Serialize};
-use std::ops::Range;
+mod bank;
+mod packed;
+pub use bank::Bank;
+use packed::Config;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -39,10 +42,38 @@ pub struct Frame {
     pub data: Vec<u8>,
     /// (First bit, byte count). This follows any fixed data in the payload.
     pub source: Option<(usize, usize)>,
+    /// Complete addressed frames; an alternative to a single source range.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bank: Option<Bank>,
     pub trim: bool,
     pub checksum: bool,
     pub suffix: Vec<u8>,
 }
+
+// Both protocols use x^16+x^12+x^5+1. Keep the X25 register in
+// reflected form so the inner loop does not have to reverse each byte.
+const fn crc_table(reflected: bool) -> [u16; 256] {
+    let mut table = [0; 256];
+    let mut i = 0;
+    while i < 256 {
+        let mut word = (i as u16) << 8;
+        let mut n = 0;
+        while n < 8 {
+            word = (word << 1) ^ if word & 0x8000 != 0 { 0x1021 } else { 0 };
+            n += 1;
+        }
+        if reflected {
+            table[(i as u8).reverse_bits() as usize] = word.reverse_bits();
+        } else {
+            table[i] = word;
+        }
+        i += 1;
+    }
+    table
+}
+
+static NORMAL: [u16; 256] = crc_table(false);
+static REFLECTED: [u16; 256] = crc_table(true);
 
 struct Stream {
     bytes: Vec<u8>,
@@ -53,26 +84,28 @@ struct Stream {
 impl Stream {
     fn write(&mut self, bytes: &[u8]) {
         self.bytes.extend_from_slice(bytes);
-        for &byte in bytes {
-            let input = match self.crc {
-                Crc::CcittFalse => byte,
-                Crc::X25 => byte.reverse_bits(),
-            };
-            self.register ^= u16::from(input) << 8;
-            for _ in 0..8 {
-                let reduce = self.register & 0x8000 != 0;
-                self.register <<= 1;
-                if reduce {
-                    self.register ^= 0x1021;
+        let mut reg = self.register;
+        match self.crc {
+            Crc::CcittFalse => {
+                for &byte in bytes {
+                    let index = (reg >> 8) as u8 ^ byte;
+                    reg = (reg << 8) ^ NORMAL[index as usize];
+                }
+            }
+            Crc::X25 => {
+                for &byte in bytes {
+                    let index = reg as u8 ^ byte;
+                    reg = (reg >> 8) ^ REFLECTED[index as usize];
                 }
             }
         }
+        self.register = reg;
     }
 
     fn checksum(&mut self) {
         self.write(&match self.crc {
             Crc::CcittFalse => self.register.to_be_bytes(),
-            Crc::X25 => (!self.register.reverse_bits()).to_le_bytes(),
+            Crc::X25 => (!self.register).to_le_bytes(),
         });
     }
 
@@ -107,28 +140,7 @@ impl Stream {
     }
 }
 
-const SOURCE: u8 = 1;
-const SENT: u8 = 2;
-
-struct Config<'a> {
-    bits: &'a [u8],
-    coverage: Vec<u8>,
-    remaining: usize,
-}
-
-impl Config<'_> {
-    fn select(&mut self, start: usize, size: usize) -> Result<Range<usize>, String> {
-        let end = start
-            .checked_add(size)
-            .filter(|&end| end <= self.bits.len() && end > start)
-            .ok_or_else(|| format!("invalid configuration range: {size} bits at {start}"))?;
-        self.remaining = self
-            .remaining
-            .checked_sub(size)
-            .ok_or("configuration scan budget exceeded")?;
-        Ok(start..end)
-    }
-
+impl Config {
     fn frame(
         &mut self,
         stream: &mut Stream,
@@ -142,38 +154,32 @@ impl Config<'_> {
         if frame.length > 2 {
             return Err("length field must occupy zero, one or two bytes".into());
         }
+        if frame.bank.is_some() && (frame.when.is_some() || frame.trim || frame.source.is_some()) {
+            return Err("bank cannot be combined with when, trim or source".into());
+        }
         let enabled = match frame.when {
-            Some((start, size)) => {
-                let range = self.select(start, size)?;
-                self.bits[range].contains(&1)
-            }
+            Some((start, size)) => self.any(start, size)?,
             None => true,
         };
-        let source = match frame.source {
-            Some((start, bytes)) => {
-                let size = bytes.checked_mul(8).ok_or("source bit count overflow")?;
-                let range = self.select(start, size)?;
-                let flags = if enabled { SOURCE | SENT } else { SOURCE };
-                for covered in &mut self.coverage[range.clone()] {
-                    *covered |= flags;
-                }
-                Some(range)
-            }
-            None => None,
-        };
+        if let Some((start, bytes)) = frame.source {
+            let size = bytes.checked_mul(8).ok_or("source bit count overflow")?;
+            self.cover(start, size, enabled)?;
+        }
         if !enabled {
             return Ok(());
         }
         payload.clear();
         payload.extend_from_slice(&frame.data);
-        if let Some(range) = source {
-            payload.extend(self.bits[range].as_chunks::<8>().0.iter().map(|chunk| {
-                let byte = chunk.iter().fold(0u8, |packed, &bit| (packed << 1) | bit);
-                match order {
-                    Order::Msb => byte,
-                    Order::Lsb => byte.reverse_bits(),
+        if let Some((start, bytes)) = frame.source {
+            self.append(start, bytes, payload);
+            if matches!(order, Order::Msb) {
+                for byte in &mut payload[frame.data.len()..] {
+                    *byte = byte.reverse_bits();
                 }
-            }));
+            }
+        }
+        if let Some(bank) = &frame.bank {
+            bank.append(self, order, payload)?;
         }
         if frame.trim {
             while payload.last() == Some(&0) {
@@ -187,15 +193,7 @@ impl Config<'_> {
 /// Encode one complete, binary configuration. All offsets are bit addresses,
 /// independent of host byte order. Never return a prefix on an invalid frame.
 pub fn encode(bits: &[u8], recipe: &Recipe) -> Result<Vec<u8>, String> {
-    if let Some(at) = bits.iter().position(|&bit| bit > 1) {
-        return Err(format!("non-binary configuration bit at {at}"));
-    }
-    let mut config = Config {
-        bits,
-        coverage: vec![0; bits.len()],
-        // Prevent a small description from repeatedly expanding a large bank.
-        remaining: bits.len().saturating_mul(64).max(65_536),
-    };
+    let mut config = Config::new(bits)?;
     let mut stream = Stream {
         bytes: Vec::new(),
         crc: recipe.crc,
@@ -207,17 +205,7 @@ pub fn encode(bits: &[u8], recipe: &Recipe) -> Result<Vec<u8>, String> {
             .frame(&mut stream, frame, recipe.order, &mut payload)
             .map_err(|message| format!("frame {index}: {message}"))?;
     }
-    let mut sent = false;
-    for (at, &flags) in config.coverage.iter().enumerate() {
-        if flags & SOURCE == 0 {
-            return Err(format!("unreferenced configuration bit at {at}"));
-        }
-        if flags & SENT == 0 && bits[at] != 0 {
-            return Err(format!("omitted nonzero source bit at {at}"));
-        }
-        sent |= flags & SENT != 0;
-    }
-    if !sent || stream.bytes.is_empty() {
+    if !config.verify()? || stream.bytes.is_empty() {
         return Err("no active configuration payload".into());
     }
     Ok(stream.bytes)
