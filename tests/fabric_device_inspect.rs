@@ -277,3 +277,123 @@ fn saved_reports_distinguish_hard_failures_from_a_runner_up_or_witness() {
     assert_eq!(inspect("regular.json"), report);
     fs::remove_dir_all(root).unwrap();
 }
+
+#[test]
+fn compare_published_positions_switches_and_actual_bytes_on_one_graph() {
+    let root = directory("physical-diff");
+    let input = Path::new("experiments/stage185/hardware/lanes");
+    for name in ["device.toml", "pins.json"] {
+        fs::copy(input.join(name), root.join("part").join(name)).unwrap();
+    }
+    cli(&root, &["device", "compile", "part", "--out", "compiled"]);
+    for (out, source, device, policy) in [
+        ("area", LANES.to_owned(), "part", "area-3"),
+        ("time", LANES.to_owned(), "compiled", "timing-3"),
+        ("truth", LANES.replace("a ^ b", "a & b"), "part", "area-3"),
+        (
+            "other",
+            LANES.replace("module lanes", "module other"),
+            "part",
+            "area-3",
+        ),
+    ] {
+        fs::write(root.join("lanes.xum"), source).unwrap();
+        cli(
+            &root,
+            &[
+                "implement",
+                "lanes.xum",
+                "--device-data",
+                device,
+                "--pins",
+                "part/pins.json",
+                "--opt",
+                policy,
+                "--out",
+                out,
+            ],
+        );
+    }
+    fs::remove_file(root.join("lanes.xum")).unwrap();
+    fs::remove_file(root.join("part/pins.json")).unwrap();
+    let args = ["device", "diff", "part", "area", "time"];
+    let first = cli(&root, &args);
+    assert_eq!(first["before"]["profile"], "area-3");
+    assert_eq!(first["after"]["profile"], "timing-3");
+    assert_eq!(first["image"]["changed_bytes"], 2);
+    assert_eq!(first["sites"][0]["site"], "lane1");
+    assert!(first["sites"][0]["after"].is_null());
+    assert_eq!(first["sites"][1]["site"], "lane4");
+    assert!(first["sites"][1]["before"].is_null());
+    assert_eq!(first["switches"]["removed"], json!(["a1", "b1", "q1"]));
+    assert_eq!(first["switches"]["added"], json!(["a4", "b4", "q4"]));
+    let reverse = cli(&root, &["device", "diff", "compiled", "time", "area"]);
+    assert_eq!(reverse["switches"]["added"], first["switches"]["removed"]);
+    let same = cli(&root, &["device", "diff", "part", "time", "time"]);
+    assert_eq!(same["sites"], json!([]));
+    assert_eq!(same["image"]["changed_bytes"], 0);
+    let truth = cli(&root, &["device", "diff", "part", "area", "truth"]);
+    assert_eq!(truth["sites"][0]["changed_parameter_bits"], 3);
+    assert_eq!(truth["image"]["changed_bytes"], 1);
+    reject(
+        &root,
+        &["device", "diff", "part", "area", "other"],
+        "different top",
+    );
+    reject(
+        &root,
+        &[
+            "device",
+            "diff",
+            "part",
+            "area",
+            "time",
+            "--instance",
+            "lan",
+        ],
+        "lan",
+    );
+    for name in ["layout.json", "image.bit"] {
+        let path = root.join("time").join(name);
+        let restored = fs::read(&path).unwrap();
+        fs::copy(root.join("area").join(name), &path).unwrap();
+        reject(&root, &args, "does not match");
+        fs::write(&path, &restored[..restored.len() - 1]).unwrap();
+        reject(&root, &args, "does not match");
+        fs::write(&path, restored).unwrap();
+    }
+    let report = root.join("time/report.json");
+    let original = fs::read_to_string(&report).unwrap();
+    fs::write(&report, original.replacen('{', r#"{"schema":1,"#, 1)).unwrap();
+    reject(&root, &args, "duplicate JSON key");
+    // A matching manifest digest is insufficient: re-encoding the
+    // submitted placement must yield these bytes on the original graph.
+    let mut altered: Value = serde_json::from_str(&original).unwrap();
+    let other: Value =
+        serde_json::from_slice(&fs::read(root.join("area/report.json")).unwrap()).unwrap();
+    for (file, key, reason) in [
+        ("image.bit", "image_sha256", "reconstructed configuration"),
+        (
+            "layout.json",
+            "layout_sha256",
+            "reconstructed configuration",
+        ),
+    ] {
+        let path = root.join("time").join(file);
+        let data = fs::read(&path).unwrap();
+        fs::copy(root.join("area").join(file), &path).unwrap();
+        altered[key] = other[key].clone();
+        fs::write(&report, altered.to_string()).unwrap();
+        reject(&root, &args, reason);
+        fs::write(&path, data).unwrap();
+        altered = serde_json::from_str(&original).unwrap();
+    }
+    fs::write(&report, original).unwrap();
+    let part = root.join("part/device.toml");
+    let text = fs::read_to_string(&part).unwrap();
+    fs::write(&part, text.replace("q1 = [15, 890]", "q1 = [15, 891]")).unwrap();
+    reject(&root, &args, "different device data");
+    fs::write(&part, text).unwrap();
+    assert_eq!(first, cli(&root, &args));
+    fs::remove_dir_all(root).unwrap();
+}

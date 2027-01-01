@@ -1,11 +1,11 @@
 //! Read-only device queries. Use the checked declaration, not a second parser.
-mod report;
+pub(super) mod report;
 
 use super::{load, receipt, Description, HELP};
 use serde_json::{json, Value};
 use std::{collections::BTreeMap, path::Path};
 
-fn entries(value: &Value) -> &[Value] {
+pub(super) fn entries(value: &Value) -> &[Value] {
     value.as_array().map_or(&[], Vec::as_slice)
 }
 

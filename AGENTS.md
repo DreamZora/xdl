@@ -96,7 +96,7 @@ Xumi 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 ## 当前入口
 
-[第 184～197 阶段](docs/roadmap.md#第-184-至-197-阶段)的[交付边界](docs/stage-184-197.md)：原 [schema 1](experiments/fabric/contract.md) 继续支持。新包用 [schema 2](docs/stage-184-description.md)，先 `xumi device check DIR`，再用 [`device inspect`](docs/stage-196-inspect.md) 定位站点、开关或位址。改物理选择须同时核对[九档镜像判据](docs/stage-185-hardware.md)、[双输出共享](docs/stage-187-fracture.md)、[时序缺项](docs/stage-189.md)、[硬接口](docs/stage-190-interfaces.md)、[求解器互换](docs/stage-192-routing.md)和[检查点恢复](docs/stage-193.md)。具名包用 [`Fabric::from_description` 和 `Physical::verify_with`](src/fabric/pir.rs) 携带原始声明和实际约束。默认与显式求解器、常驻复用与全量交付都要过同一物理检查。
+[第 184～197 阶段](docs/roadmap.md#第-184-至-197-阶段)的[交付边界](docs/stage-184-197.md)：原 [schema 1](experiments/fabric/contract.md) 继续支持。新包用 [schema 2](docs/stage-184-description.md)，先 `xumi device check DIR`，再用 [`device inspect`](docs/stage-196-inspect.md) 定位站点、开关或位址。对比完整交付用 [`device diff DIR BEFORE AFTER`](docs/stage-196-inspect.md#比较两次物理交付)，按实例核对具名状态，不按局部网号推断等价。改物理选择须同时核对[九档镜像判据](docs/stage-185-hardware.md)、[双输出共享](docs/stage-187-fracture.md)、[时序缺项](docs/stage-189.md)、[硬接口](docs/stage-190-interfaces.md)、[求解器互换](docs/stage-192-routing.md)和[检查点恢复](docs/stage-193.md)。具名包用 [`Fabric::from_description` 和 `Physical::verify_with`](src/fabric/pir.rs) 携带原始声明和实际约束。默认与显式求解器、常驻复用与全量交付都要过同一物理检查。
 
 改具名器件 RAM 时，分别检查[显式全零、未知上电与初值丢失](experiments/stage190/storage/power-up.md)。换位选档须保留[原来的可行走线](experiments/stage188/site-order/README.md)，从镜像核对实际位置和全角结论。大图抽样不能声明穷尽。
 

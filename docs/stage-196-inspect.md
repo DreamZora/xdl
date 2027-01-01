@@ -41,3 +41,22 @@ xumi device inspect --report choices/report.json
 如果所有方案都被淘汰，`implement` 不会发布报告。对末行为 `E_IMPLEMENT: no eligible candidate: …` 的原始标准错误，可用 `xumi device inspect --report failure.log`。此时 `status=no_eligible_candidate`，没有胜者。339 ps 时最小违例仍有 1 ps，`witness` 只帮助定位；若模型不完整，可能连这样的见证都没有。
 
 `--report` 解释原记录，不复算分数或核验交付文件。重复键、截断和失效的选择引用会报 `E_DEVICE_REPORT`。判断电路是否可交付仍需看完整时序覆盖、布局和独立镜像回读。[公开判据](../experiments/stage196/inspect/README.md)与[回归](../tests/fabric_device_inspect.rs)分别核对查询、拒绝和恢复。
+
+## 比较两次物理交付
+
+```sh
+d=experiments/stage185/hardware/lanes
+for goal in area-3 timing-3; do
+    xumi implement "$d/lanes.xum" --device-data "$d" --pins "$d/pins.json" \
+        --opt "$goal" --seed 1 --out "target/$goal"
+done
+xumi device diff "$d" target/area-3 target/timing-3
+```
+
+以下是[九站独立预期](../experiments/stage195/compare/README.md)。`sites` 应显示释放 lane1、启用 lane4；`switches.removed` 含 a1、b1、q1，`added` 含 a4、b4、q4。两份镜像的非零字节都是 `6e`，位置不同，`image.changed_bytes` 为 2。若只是同位置的真值改变，看 `changed_parameter_bits`，按站点上的逻辑参数位计。它不是物理写入数，镜像字节还可能受填充、裁剪和校验影响。
+
+有层次的工程可按具名状态路径缩小范围。例如在两份[闸机交付](stage-195-systems.md)上，执行 `xumi device diff "$DEVICE" old new --instance ledger`。按 `cells[].name` 对齐两个 `earned` 位，分别看 `before`、`after` 的单元类型和位置。只在一边存在时，另一侧为空。该范围不含同前缀的兄弟实例，也不把共享组合表归属于某一个调用者。资源、时序覆盖、镜像的变化仍是整机值。
+
+- 全局查询按同一图的站点和选中开关集合比较，不把临时表号当成稳定名字。紧凑包的开关返回 `[起始导线, 出边序号]`，具名图返回开关名。开关差值不是逐网时序分析。
+- 比较要求两边都保留 `report.json`、`circuit.json`、`layout.json`、`image.bit`。工具核对器件及交付物身份，按报告引脚和给定器件重建配置，复查共享资源和镜像。不会从报告中的路径启动程序或重跑布局。单独的 `inspect --report` 不需要这些伴随文件。
+- `before` 和 `after` 中的覆盖与时序结论来自原报告，不会因比较成功而变为签核通过。结果说明物理差异，不能证明两个设计行为等价，也不能代替独立的位流解码。

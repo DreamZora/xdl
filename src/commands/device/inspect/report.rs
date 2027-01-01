@@ -179,6 +179,10 @@ pub(super) fn read(path: &Path) -> Result<Value, String> {
         return Ok(json!({"status":"no_eligible_candidate","selection":selection}));
     }
     let report = decode_report(&text)?;
+    implemented(&report)
+}
+
+pub(in crate::commands::device) fn implemented(report: &Value) -> Result<Value, String> {
     if report["schema"] != 1 || report["status"] != "ok" || report["implementation"] != "native" {
         return Err("expected a native schema 1 implementation report".into());
     }

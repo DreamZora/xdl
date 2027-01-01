@@ -15,3 +15,16 @@ xumi device inspect experiments/stage184/description --site cell --bit 1 --switc
 已有[原生实现](implement.md)交付时，直接用 `xumi device inspect --report build/report.json`，不必重跑。核对 `selection.source` 和 `profile`，再按[九档规则](profile.md)看 `criteria`、`decided_by`、`winner` 与 `runner_up`。差值是首选减次选；`occupied` 为负表示省资源，`slack_ps` 为负表示余量变少。`selection=null` 表示没有请求排序。
 
 如果所有候选都被淘汰，把以 `E_IMPLEMENT: no eligible candidate: …` 结尾的标准错误保存为 `failure.log`，执行 `xumi device inspect --report failure.log`。用 `mapping_failures` 查未能布通的映射，`search_conflicts` 查局部尝试，`rejections` 查形成候选后的硬失败。`witness` 只能用于诊断。解释报告不代替独立镜像回读或时序签核。
+
+## 换档后哪一处动了？
+
+有同一设备、同一顶层的两份完整原生交付时，直接比较目录，无需原工程：
+
+```sh
+xumi device diff "$DEVICE" build-area build-timing
+xumi device diff "$DEVICE" build-area build-timing --instance ledger
+```
+
+[九站例子](../../../../docs/stage-196-inspect.md#比较两次物理交付)中面积三级换时序三级，`sites` 应释放 lane1、启用 lane4，`image.changed_bytes` 为 2。
+第二条适用于有 `ledger` 子实例的整机。查 `cells` 中具名对象的前后位置，未移动的也会列出。局部查询的镜像差值、资源和时序覆盖仍属整机。
+换器件数据后分开审阅。文件混用或损坏时先找回原交付，不要改报告摘要。

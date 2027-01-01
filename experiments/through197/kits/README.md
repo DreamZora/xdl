@@ -29,7 +29,7 @@ bash experiments/through197/kits/images.sh gatemate
 下载 `paired-physical-kits-<运行次数>`，从 `revision.txt` 和两份 `kit-*.json` 确认实际程序。查看 `physical/` 下的结果：
 
 - `models/{default,static-orc}/report.json`：按**接收者**记录交接镜像、必拒诊断、时钟和九档判定、帧故障。该组以两份报告和成功交付件一致为最终检查。
-- `features/*.json`：下列九组、[异宽存储](#异宽存储)、[互斥读写](#互斥读写)、[四路乘积](../../stage190/products/quad/README.md)（`truncated.json`）、[独立使能](../../stage197/tdinit/README.md#独立片选和写条件的同机对照)（`enabled.json`）、[未知上电](../../stage190/storage/power-up.md)（`power_up.json`）、[分散初始位](../../stage191/initialization/axes.md)（`frame_axes.json`）及[同线换位](../../stage188/site-order/README.md)（`placement.json`）分别保留两套工具的镜像字节、时序、复用范围或拒绝原因。失败时记录对应异常并继续独立项，最终有失败或两套结果不同均返回非零。
+- `features/*.json`：下列九组、[异宽存储](#异宽存储)、[互斥读写](#互斥读写)、[四路乘积](../../stage190/products/quad/README.md)（`truncated.json`）、[独立使能](../../stage197/tdinit/README.md#独立片选和写条件的同机对照)（`enabled.json`）、[未知上电](../../stage190/storage/power-up.md)（`power_up.json`）、[分散初始位](../../stage191/initialization/axes.md)（`frame_axes.json`）、[物理比较](../../stage195/compare/README.md)（`comparison.json`）及[同线换位](../../stage188/site-order/README.md)（`placement.json`）分别保留两套工具的镜像字节、时序、复用范围或拒绝原因。失败时记录对应异常并继续独立项，最终有失败或两套结果不同均返回非零。
 - `{ice40,gatemate}/paired.json`：各 30、18 份每套。先用[既有配对入口](../../through183/images.py)核对审计稿的旧回执，再用本次的每份镜像重新解码和回放。首次错配在第 5 拍检出。独立观测与生产图对账分列。
 - 两族各自的 `{default,static-orc}/evidence/`：`native/多级路径` 下有交付和故障摘要，`timing.json` 保留旧包缺弧与未签核项。单项失败看对应步骤的首个异常与已上传材料；缺报告不能按通过处理。
 

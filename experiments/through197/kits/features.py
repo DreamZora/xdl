@@ -710,6 +710,24 @@ def placement(exe):
     return winner
 
 
+def comparison(exe):
+    d = EXPERIMENTS / "stage185/hardware/lanes"
+    files = inputs(d, "lanes.xum")
+    _, before = build(exe, files, "--opt", "area-3")
+    _, after = build(exe, files, "--opt", "timing-3")
+    bundle = {DEVICE: files[DEVICE]}
+    for path, output in (("before", before), ("after", after)):
+        bundle.update({f"{path}/{key}": value for key, value in output.items()})
+    args = ("device", "diff", "data", "before", "after")
+    bad = invoke(exe, {**bundle, "before/layout.json": after["layout.json"]},
+                 *args, error="layout.json does not match")
+    result = invoke(exe, bundle, *args)
+    require(result["image"]["changed_bytes"] == 2 and
+            [s["site"] for s in result["sites"]] == ["lane1", "lane4"] and
+            result["switches"] == dict(removed=["a1","b1","q1"], added=["a4","b4","q4"]), result)
+    return dict(changes=result, rejected=bad)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     for name in ("default", "static", "out"):
@@ -718,7 +736,7 @@ def main():
     args.out.mkdir(parents=True)
     errors = []
     for check in (fracture, pfb, reset, feedback, truncated, banks, enabled, power_up, asymmetric, noncolliding,
-                  interfaces, routing, edits, inspect, placement, frame_axes):
+                  interfaces, routing, edits, inspect, placement, frame_axes, comparison):
         results = {}
         for name, exe in (("default", args.default), ("static-orc", args.static)):
             print(check.__name__, name, flush=True)

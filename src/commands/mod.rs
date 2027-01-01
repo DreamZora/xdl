@@ -69,7 +69,7 @@ tools! {
     compat => "Negotiate interface versions, inspect tasks or migrate a locked project",
     contracts => "Check and replay stream contracts, transfers, stalls and cancellation",
     coverage => "Audit mapped models, routed connectivity and timing coverage",
-    device => "Check device data or compile a named device package",
+    device => "Check or compile device data and compare native implementation results",
     editor => "Format files, preview checked edits or serve LSP with xumi editor fmt|edit|lsp",
     enums => "Generate or verify a decoder and its line map from an encoding table",
     expand => "Expand a bounded Xumi template and check its source map",
