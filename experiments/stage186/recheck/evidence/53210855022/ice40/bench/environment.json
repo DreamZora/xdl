@@ -1,0 +1,51 @@
+{
+  "programs": {
+    "A": {
+      "revision": "f2976c1e3f6f32b6db91119f777f2a2f0891092a5832df428eb4f3a1aabbf91c",
+      "version": "xumi 0.1.0-alpha.1",
+      "executable_bytes": 18838208,
+      "probe_bytes": 1029800
+    },
+    "R": {
+      "revision": "f2976c1e3f6f32b6db91119f777f2a2f0891092a5832df428eb4f3a1aabbf91c",
+      "version": "xumi 0.1.0-alpha.1",
+      "executable_bytes": 18838208,
+      "probe_bytes": 1029800
+    },
+    "B": {
+      "revision": "a5daf42f489e012ad89ac29f690904c5abd442f81325eb19045da3396fce0352",
+      "version": "xumi 0.1.0-alpha.1",
+      "executable_bytes": 23110040,
+      "probe_bytes": 1196880
+    }
+  },
+  "family": "ice40",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "windows": [
+    0,
+    3
+  ],
+  "uname": [
+    "Linux",
+    "runnervmtxfie",
+    "7.0.0-1024-azure",
+    "#25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026",
+    "x86_64",
+    ""
+  ],
+  "python": "3.14.4",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\nLLVM version: 23.1.1",
+  "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+  "bwrap": "bubblewrap 0.11.1",
+  "time": "time (GNU Time) UNKNOWN",
+  "data_sources": "Ubuntu resolute fpga-icestorm-chipdb=0~20250207git7fbf8c0+dfsg1-1build1\nConverter tree: 6d3e383636b50c17e112608afa3e27c75a9cd90d2cb75c29e25d16d1a6c8154e\n",
+  "screen_only": false,
+  "rounds": 9,
+  "seeds": [
+    1,
+    7,
+    41
+  ],
+  "resident": "not_run",
+  "board": "not_run"
+}
