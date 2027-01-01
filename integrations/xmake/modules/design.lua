@@ -36,9 +36,16 @@ function load(target)
     local project = target:rule("@addon/xumi/project")
     local rule = project and "@addon/xumi/project" or "@addon/xumi/build"
     local format = target:extraconf("rules", rule, "format") or "sv"
+    local paired = target:extraconf("rules", rule, "map")
+    if paired then
+        assert(project and (format == "sv" or format == "verilog"),
+               "map = true needs a Xumi project with sv or verilog output")
+        target:data_set("xumi.map", true)
+    end
     if project then
-        local formats = {"sv", "verilog", "rtlil", "gates", "ir", "signature", "timing"}
+        local formats = {"sv", "verilog", "rtlil", "gates", "ir", "signature", "timing", "map", "netmap"}
         assert(table.contains(formats, format), "unsupported Xumi project format: %s", format)
+        target:data_set("xumi.plan", paired or format == "map" or format == "netmap")
     end
     assert(extensions[format], "unknown Xumi output format: %s", format)
     assert(target:is_binary(), "use the default binary kind and select the output with {format = '%s'}", format)
@@ -93,9 +100,25 @@ function _values(program, argv, files, mtime)
     return values
 end
 
+-- Track both outputs, using the same coarse-time disambiguation as for inputs.
+function _pair_stamp(file)
+    local mtime = os.mtime(file)
+    if mtime % 1 == 0 then
+        return hash.xxhash128(file)
+    end
+    return string.format("%.9f:%d", mtime, os.filesize(file))
+end
+
 function _changed(info, targetfile, program, argv)
     if not info or not os.isfile(targetfile) then
         return true
+    end
+    if info.pair then
+        local mapfile = targetfile .. ".map.json"
+        if not os.isfile(mapfile) or os.islink(mapfile) or os.islink(targetfile)
+            or _pair_stamp(mapfile) ~= info.pair.map or _pair_stamp(targetfile) ~= info.pair.rtl then
+            return true
+        end
     end
     local mtime = os.mtime(targetfile)
     local values = _values(program, argv, info.files, mtime)
@@ -143,26 +166,49 @@ function _dependencies(target, linker, files, roots, info)
     end
 end
 
-function _project_dependencies(target, linker, files, info)
+function _project_dependencies(target, linker, files, info, paired)
     -- Each package reports files relative to the root manifest, including
     -- subordinate manifests, tests, memory images and extension data.
     local program, argv = linker:linkargv(files, nil, {inputs = true})
     local report = json.decode((os.iorunv(program, argv)))
+    if target:data("xumi.plan") then
+        local emit = target:data("xumi.emit")
+        assert(report.format == "xumi-project-plan-v1" and type(report.identity) == "string"
+               and table.contains(report.artifacts, emit), "unsupported Xumi project plan for %s", emit)
+    end
     local base = path.directory(path.absolute(files[1]))
     for _, unit in pairs(report.inputs) do
         for file in pairs(unit.sha256) do
             table.insert(info.files, path.absolute(file, base))
         end
     end
-    for _, scope in ipairs(report.design.scopes) do
-        for key in pairs(scope.libraries) do
-            _watch_library(info, scope.library_roots, key)
+    if report.absent then
+        for _, file in ipairs(report.absent) do
+            _watch(info, file)
+        end
+    else
+        for _, scope in ipairs(report.design.scopes) do
+            for key in pairs(scope.libraries) do
+                _watch_library(info, scope.library_roots, key)
+            end
         end
     end
     _watch(info, report.design.lockfile)
     local output = path.absolute(target:targetfile())
+    local sidecar = paired and (output .. ".map.json")
     for _, file in ipairs(table.join(info.files, info.missing)) do
-        assert(path.absolute(file) ~= output, "Xumi output would overwrite project input: %s", file)
+        local input = path.absolute(file)
+        assert(input ~= output and input ~= sidecar, "Xumi output would overwrite project input: %s", file)
+    end
+    return report.identity
+end
+
+-- Only remove a sidecar produced by a successful build of this target.
+function _remove_map(rtl, pair)
+    local map = rtl .. ".map.json"
+    if pair and pair.path == path.absolute(map) and os.isfile(map)
+        and not os.islink(map) and _pair_stamp(map) == pair.map then
+        os.rm(map)
     end
 end
 
@@ -174,7 +220,8 @@ function build(target, opt)
     local options = {roots = _roots(target)}
     local program, argv = linker:linkargv(files, targetfile, options)
     local dryrun = option.get("dry-run")
-    if not dryrun and not target:is_rebuilt() and not _changed(depend.load(dependfile), targetfile, program, argv) then
+    local previous = not dryrun and depend.load(dependfile)
+    if not dryrun and not target:is_rebuilt() and not _changed(previous, targetfile, program, argv) then
         return
     end
     progress.show(opt.progress, "${color.build.target}compiling.xumi %s", path.filename(targetfile))
@@ -184,8 +231,9 @@ function build(target, opt)
     end
     local info = {files = table.join(program, files), missing = {}}
     local project = target:rule("@addon/xumi/project")
+    local oldpair = previous and previous.pair
     if project then
-        _project_dependencies(target, linker, files, info)
+        options.identity = _project_dependencies(target, linker, files, info, target:data("xumi.map") or oldpair)
     end
     assert(linker:link(files, targetfile, options))
     if not project then
@@ -193,8 +241,20 @@ function build(target, opt)
     end
     info.files = table.unique(info.files)
     info.missing = table.unique(info.missing)
+    if target:data("xumi.map") then
+        local map = targetfile .. ".map.json"
+        info.pair = {path = path.absolute(map), rtl = _pair_stamp(targetfile), map = _pair_stamp(map)}
+    elseif oldpair then
+        _remove_map(targetfile, oldpair)
+    end
     info.values = _values(program, argv, info.files, os.mtime(targetfile))
     depend.save(info, dependfile)
+end
+
+function clean(target)
+    local rtl = target:targetfile()
+    local info = depend.load(path.normalize(target:dependfile(rtl)))
+    _remove_map(rtl, info and info.pair)
 end
 
 function run(target)

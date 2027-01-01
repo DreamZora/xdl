@@ -153,6 +153,74 @@ module echo[N: pos = 8](in a: uint[N], out y: uint[N]) {
     assert(_fails({}, opt))
 end
 
+function _test_project_maps(dir, opt, xumi)
+    io.writefile(path.join(dir, "xmake.lua"), [[
+set_targetdir("my outputs")
+for _, mode in ipairs({"sv", "verilog", "map", "netmap"}) do
+    target(mode)
+        add_rules("@addon/xumi/project", {format = mode, map = mode == "sv" or mode == "verilog"})
+        add_files("xumi.toml")
+        set_values("xumi.config", "wide")
+end
+]])
+    local manifest = path.join(dir, "xumi.toml")
+    local vectors = path.join(dir, "wide.jsonl")
+    local source = path.join(dir, "echo.xum")
+    io.writefile(manifest, [=[
+version = 1
+top = "echo"
+source = "echo.xum"
+tests = { smoke = "narrow.jsonl" }
+
+[[config]]
+name = "wide"
+params = { N = 16 }
+tests = { smoke = "wide.jsonl" }
+]=])
+    local text = "module echo[N: pos = 8](in a: uint[N], out y: uint[N]) { drive y = a }"
+    io.writefile(source, text)
+    io.writefile(path.join(dir, "narrow.jsonl"), '{"inputs":{"a":3},"expect":{"y":3}}\n')
+    local expected = '{"inputs":{"a":1024},"expect":{"y":1024}}\n'
+    io.writefile(vectors, expected)
+    os.runv(os.programfile(), {"build", "-y"}, opt)
+    local out = path.join(dir, "my outputs")
+    local dual = json.loadfile(path.join(out, "map.map.json"))
+    local net = json.loadfile(path.join(out, "netmap.netmap.json"))
+    assert(dual.format == "xumi-rtl-map-v1" and net.format == "xumi-netmap-v1")
+    assert(net.outputs.gates and net.outputs.rtlil)
+    for mode, name in pairs({sv = "sv.sv", v = "verilog.v"}) do
+        local rtl = path.join(out, name)
+        local sidecar = rtl .. ".map.json"
+        local map = json.loadfile(sidecar)
+        assert(io.readfile(rtl):find("[15:0] a", 1, true))
+        assert(map.format == "xumi-rtl-target-map-v1" and map.target == mode)
+        assert(map.outputs[mode].sha256 == dual.outputs[mode].sha256)
+        os.runv(xumi, {"project", manifest, "--config", "wide", "--verify-map", sidecar,
+                       "--verify-" .. mode, rtl}, opt)
+    end
+    assert(not os.iorunv(os.programfile(), {"-v"}, opt):find("--emit", 1, true))
+    local rtl = path.join(out, "sv.sv")
+    local sidecar = rtl .. ".map.json"
+    local before, locations = io.readfile(rtl), io.readfile(sidecar)
+    os.rm(sidecar)
+    os.runv(os.programfile(), {"build", "sv"}, opt)
+    assert(io.readfile(rtl) == before and io.readfile(sidecar) == locations)
+    io.writefile(sidecar, "{}\n")
+    os.runv(os.programfile(), {"build", "sv"}, opt)
+    assert(io.readfile(sidecar) == locations)
+    io.writefile(source, "// moved\n" .. text)
+    io.writefile(vectors, '{"inputs":{"a":1024},"expect":{"y":0}}\n')
+    assert(_fails({"build", "sv"}, opt))
+    assert(io.readfile(rtl) == before and io.readfile(sidecar) == locations)
+    io.writefile(vectors, expected)
+    os.runv(os.programfile(), {"build", "sv"}, opt)
+    assert(io.readfile(rtl) ~= before and io.readfile(sidecar) ~= locations)
+    os.runv(xumi, {"project", manifest, "--config", "wide", "--verify-map", sidecar, "--verify-sv", rtl}, opt)
+    os.runv(os.programfile(), {"clean"}, opt)
+    assert(not os.isfile(rtl) and not os.isfile(sidecar))
+    assert(not os.isfile(path.join(out, "verilog.v.map.json")))
+end
+
 function _test_create(dir, opt)
     os.runv(os.programfile(), {"create", "-l", "xumi", "led-blink"}, opt)
     opt.curdir = path.join(dir, "led-blink")
@@ -195,8 +263,9 @@ function main(addon)
     os.execv(os.programfile(), {"addon", "--install", source}, {
         curdir = root, setenvs = {XMAKE_GLOBALDIR = registry, XMAKE_CONFIGDIR = root}
     })
-    local tests = {outputs = _test_outputs, roots = _test_roots, project = _test_project, create = _test_create}
-    for _, case in ipairs({"outputs", "roots", "project", "create"}) do
+    local tests = {outputs = _test_outputs, roots = _test_roots, project = _test_project,
+                   project_maps = _test_project_maps, create = _test_create}
+    for _, case in ipairs({"outputs", "roots", "project", "project_maps", "create"}) do
         local dir = path.join(root, case)
         os.mkdir(dir)
         local opt = {curdir = dir, setenvs = {XMAKE_GLOBALDIR = registry, XMAKE_CONFIGDIR = dir, XUMI = xumi}}

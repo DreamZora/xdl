@@ -55,9 +55,27 @@ target("board")
 ```
 
 Keep sources, parameters, library roots and tests in the manifest. Enable
-`xumi.events` for explicit clock levels. Project outputs are `sv`, `verilog`,
-`rtlil`, `gates`, `ir`, `signature` and `timing`. Each changed project must
-pass its declared tests before Xmake publishes the new artifact.
+`xumi.events` for explicit clock levels. Each changed project must pass its
+declared tests before Xmake publishes the new artifact. The existing `sv`,
+`verilog`, `rtlil`, `gates`, `ir`, `signature` and `timing` targets still use
+`project --inputs` for dependency discovery.
+
+To build the RTL and its single-language map together, use a compiler with
+`project --plan` and `project --map`:
+
+```lua
+target("trace")
+    add_rules("@addon/xumi/project", {format = "sv", map = true})
+    add_files("hardware/xumi.toml")
+    set_values("xumi.config", "wide")
+```
+
+This target produces `trace.sv` and `trace.sv.map.json`. Select `verilog` for
+the corresponding `.v` pair. Removing either file rebuilds the pair; a
+failed test keeps the previous files. To request only a complete mapping,
+use `format = "map"` for both RTL dialects or `format = "netmap"` to also
+include both direct netlists. All three modes use the selected configuration's
+project plan.
 
 ## Run a simulation
 

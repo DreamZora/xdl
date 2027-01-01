@@ -19,6 +19,8 @@
 -- @file        xumi.lua
 --
 
+import("core.base.json")
+
 -- Xumi takes a single top followed by explicit module inputs. A glob never
 -- determines which module is the root of a multi-file design.
 function _sources(target, files)
@@ -50,7 +52,7 @@ function _sources(target, files)
     return argv, timings
 end
 
-function _project_argv(target, files, opt)
+function _project_argv(target, files, targetfile, opt)
     assert(#files == 1 and path.extension(files[1]) == ".toml",
            "target %s needs one Xumi manifest; declare its sources in the manifest", target:name())
     local argv = {"project", files[1]}
@@ -65,13 +67,16 @@ function _project_argv(target, files, opt)
         table.join2(argv, {"--extension", dir})
     end
     if opt.inputs then
-        table.insert(argv, "--inputs")
+        table.insert(argv, target:data("xumi.plan") and "--plan" or "--inputs")
     else
         if target:values("xumi.events") then
             table.insert(argv, "--events")
         end
         if not opt.run then
             table.join2(argv, {"--emit", target:data("xumi.emit")})
+            if target:data("xumi.map") then
+                table.join2(argv, {"--map", "-o", targetfile})
+            end
         end
     end
     return argv
@@ -80,7 +85,7 @@ end
 function linkargv(self, files, targetkind, targetfile, flags, opt)
     local target = opt.target
     if target:rule("@addon/xumi/project") then
-        return self:program(), _project_argv(target, files, opt)
+        return self:program(), _project_argv(target, files, targetfile, opt)
     end
     local emit = opt.emit or target:data("xumi.emit")
     local argv, timings = {}, {}
@@ -119,9 +124,56 @@ function linkargv(self, files, targetkind, targetfile, flags, opt)
     return self:program(), argv
 end
 
+-- Xumi creates a new pair or returns an error without publishing one.
+-- Replace the RTL last so a failed final rename only needs to undo the map.
+function _link_pair(self, files, targetfile, opt)
+    local map = targetfile .. ".map.json"
+    for _, file in ipairs({targetfile, map}) do
+        assert(not os.islink(file) and (not os.exists(file) or os.isfile(file)),
+               "expected a regular Xumi output: %s", file)
+    end
+    local tmp = path.join(path.directory(targetfile), path.filename(os.tmpfile()))
+    local argv = _project_argv(opt.target, files, tmp, opt)
+    local backup = tmp .. ".previous"
+    local replaced = false
+    try {
+        function ()
+            os.vexecv(self:program(), argv, {stdout = tmp .. ".receipt"})
+            local receipt = json.loadfile(tmp .. ".receipt")
+            assert(receipt.identity == opt.identity, "Xumi project changed during build: %s", files[1])
+            if os.isfile(map) then
+                os.mv(map, backup)
+            end
+            os.mv(tmp .. ".map.json", map)
+            replaced = true
+            os.mv(tmp, targetfile)
+        end,
+        finally {
+            function (ok, errors)
+                os.tryrm(tmp .. ".receipt")
+                if not ok then
+                    os.tryrm(tmp)
+                    os.tryrm(tmp .. ".map.json")
+                    if replaced then
+                        os.rm(map)
+                    end
+                    if os.isfile(backup) then
+                        os.mv(backup, map)
+                    end
+                    raise(errors)
+                end
+                os.tryrm(backup)
+            end
+        }
+    }
+end
+
 function link(self, files, targetkind, targetfile, flags, opt)
-    local program, argv = linkargv(self, files, targetkind, targetfile, flags, opt)
     os.mkdir(path.directory(targetfile))
+    if opt.target:data("xumi.map") then
+        return _link_pair(self, files, targetfile, opt)
+    end
+    local program, argv = linkargv(self, files, targetkind, targetfile, flags, opt)
     if opt.target:rule("@addon/xumi/project") then
         -- Project mode streams its artifact to stdout. Never replace a working
         -- output when one of the declared tests or a lock check fails.
