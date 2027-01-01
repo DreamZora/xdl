@@ -1,0 +1,263 @@
+{
+  "scope": "public_regression",
+  "revision": "133e66d22b32e7685220f9f910b10290645f6641fcdd2929a77cf2461174f15e",
+  "run": "53194164866",
+  "attempt": "1",
+  "independent_trial": {
+    "frozen": "a11470cfad45f0865d86461130346f4b20b014429b4d3a60191d437d80aaae5e",
+    "sealed": "0dcd923d36d62158a45be1c6feffb149c21cabc5adc26b2e0abab918be2fd082",
+    "runs": [
+      "53191409910",
+      "53193363625"
+    ]
+  },
+  "host": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "seeds": [
+    1,
+    7,
+    41
+  ],
+  "status": "passed",
+  "images": {
+    "decoded": {
+      "default": 348,
+      "static-orc": 348
+    },
+    "different": []
+  },
+  "builds": {
+    "default": {
+      "F96": {
+        "counts": {
+          "passed": 316
+        },
+        "status": "passed",
+        "first_failure": []
+      },
+      "F97": {
+        "counts": {
+          "passed": 266
+        },
+        "status": "passed",
+        "first_failure": []
+      }
+    },
+    "static-orc": {
+      "F96": {
+        "counts": {
+          "passed": 316
+        },
+        "status": "passed",
+        "first_failure": []
+      },
+      "F97": {
+        "counts": {
+          "passed": 266
+        },
+        "status": "passed",
+        "first_failure": []
+      }
+    }
+  },
+  "clock": {
+    "default": {
+      "tally/source": {
+        "status": "passed",
+        "result": {
+          "checked": 4,
+          "engine": "interpreter",
+          "samples": 4,
+          "status": "ok"
+        }
+      },
+      "tally/initial/project": {
+        "status": "passed",
+        "result": "work/xumi.lock"
+      },
+      "tally/initial/matrix": {
+        "status": "passed",
+        "result": [
+          "usual",
+          "compact",
+          "quick"
+        ]
+      },
+      "tally/initial/plan-root": {
+        "status": "passed",
+        "result": {
+          "opt": "balanced-3",
+          "revision": "xumi-profile-v1",
+          "source": "project"
+        }
+      },
+      "tally/initial/plan-usual": {
+        "status": "passed",
+        "result": {
+          "opt": "balanced-3",
+          "revision": "xumi-profile-v1",
+          "source": "project"
+        }
+      },
+      "tally/initial/plan-compact": {
+        "status": "passed",
+        "result": {
+          "opt": "area-1",
+          "revision": "xumi-profile-v1",
+          "source": "config"
+        }
+      },
+      "tally/initial/plan-quick": {
+        "status": "passed",
+        "result": {
+          "opt": "timing-2",
+          "revision": "xumi-profile-v1",
+          "source": "config"
+        }
+      },
+      "tally/revised/project": {
+        "status": "passed",
+        "result": "work/xumi.lock"
+      },
+      "tally/revised/matrix": {
+        "status": "passed",
+        "result": [
+          "usual",
+          "compact",
+          "quick"
+        ]
+      },
+      "tally/revised/plan-root": {
+        "status": "passed",
+        "result": {
+          "opt": "balanced-3",
+          "revision": "xumi-profile-v1",
+          "source": "project"
+        }
+      },
+      "tally/revised/plan-usual": {
+        "status": "passed",
+        "result": {
+          "opt": "balanced-3",
+          "revision": "xumi-profile-v1",
+          "source": "project"
+        }
+      },
+      "tally/revised/plan-compact": {
+        "status": "passed",
+        "result": {
+          "opt": "area-1",
+          "revision": "xumi-profile-v1",
+          "source": "config"
+        }
+      },
+      "tally/revised/plan-quick": {
+        "status": "passed",
+        "result": {
+          "opt": "timing-3",
+          "revision": "xumi-profile-v1",
+          "source": "config"
+        }
+      }
+    },
+    "static-orc": {
+      "tally/source": {
+        "status": "passed",
+        "result": {
+          "checked": 4,
+          "engine": "orc",
+          "samples": 4,
+          "status": "ok"
+        }
+      },
+      "tally/initial/project": {
+        "status": "passed",
+        "result": "work/xumi.lock"
+      },
+      "tally/initial/matrix": {
+        "status": "passed",
+        "result": [
+          "usual",
+          "compact",
+          "quick"
+        ]
+      },
+      "tally/initial/plan-root": {
+        "status": "passed",
+        "result": {
+          "opt": "balanced-3",
+          "revision": "xumi-profile-v1",
+          "source": "project"
+        }
+      },
+      "tally/initial/plan-usual": {
+        "status": "passed",
+        "result": {
+          "opt": "balanced-3",
+          "revision": "xumi-profile-v1",
+          "source": "project"
+        }
+      },
+      "tally/initial/plan-compact": {
+        "status": "passed",
+        "result": {
+          "opt": "area-1",
+          "revision": "xumi-profile-v1",
+          "source": "config"
+        }
+      },
+      "tally/initial/plan-quick": {
+        "status": "passed",
+        "result": {
+          "opt": "timing-2",
+          "revision": "xumi-profile-v1",
+          "source": "config"
+        }
+      },
+      "tally/revised/project": {
+        "status": "passed",
+        "result": "work/xumi.lock"
+      },
+      "tally/revised/matrix": {
+        "status": "passed",
+        "result": [
+          "usual",
+          "compact",
+          "quick"
+        ]
+      },
+      "tally/revised/plan-root": {
+        "status": "passed",
+        "result": {
+          "opt": "balanced-3",
+          "revision": "xumi-profile-v1",
+          "source": "project"
+        }
+      },
+      "tally/revised/plan-usual": {
+        "status": "passed",
+        "result": {
+          "opt": "balanced-3",
+          "revision": "xumi-profile-v1",
+          "source": "project"
+        }
+      },
+      "tally/revised/plan-compact": {
+        "status": "passed",
+        "result": {
+          "opt": "area-1",
+          "revision": "xumi-profile-v1",
+          "source": "config"
+        }
+      },
+      "tally/revised/plan-quick": {
+        "status": "passed",
+        "result": {
+          "opt": "timing-3",
+          "revision": "xumi-profile-v1",
+          "source": "config"
+        }
+      }
+    }
+  }
+}
