@@ -11,6 +11,7 @@ from ..td.__main__ import execute
 
 HERE = Path(__file__).resolve().parent
 CASES = ("sparse", "dense", "zero", "none", "missing", "restore")
+LABELS = tuple(f"bit{k:02}" for k in range(14))
 
 
 def inputs(out, case):
@@ -32,7 +33,11 @@ def inputs(out, case):
     names = ["sample.v", "top.adc", "top.sdc", "flow.tcl"]
     if case not in ("none", "missing"):
         words = [0] * 512
-        if case in ("sparse", "restore"):
+        if case in LABELS:
+            plane = LABELS.index(case)
+            for i in range(len(words)):
+                words[i] = sum((((18 * i + b + 1) >> plane) & 1) << b for b in range(18))
+        elif case in ("sparse", "restore"):
             words[0], words[1], words[510], words[511] = 1, 256, 512, 131072
         elif case == "dense":
             state = 73
@@ -71,12 +76,13 @@ def main():
     cli.add_argument("--td-root", type=Path, required=True)
     cli.add_argument("--license-dir", type=Path, required=True)
     cli.add_argument("--out", type=Path, required=True)
+    cli.add_argument("--labels", action="store_true", help="collect the 14 fixed location planes")
     args = cli.parse_args()
     if any(args.out.resolve().is_relative_to(p.resolve()) for p in (args.td_root, args.license_dir)):
         cli.error("keep outputs separate from the installation and authorization")
     os.umask(0o077)
     args.out.mkdir()
-    for case in CASES:
+    for case in (LABELS if args.labels else CASES):
         code = collect(args, case)
         if code and (case != "missing" or code != 1):
             return 1
