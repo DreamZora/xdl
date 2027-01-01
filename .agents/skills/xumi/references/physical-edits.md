@@ -16,7 +16,7 @@ xumi implement --session --device-data "$PART"
 - 返回值就是该次的 `report.json`。`incremental.action` 为 `reuse` 表示重用布局布线，`repair` 表示局部重搜，`rebuild` 时看 `invalidated`。`changed_parameter_bits` 按站点统计改变的参数位数。仍应独立解码镜像并验证改动和未变部分。
 - `status:"failed"` 时查看 `error`。成功发布的上一稿仍可用；修正后重发完整参数。输入 EOF 结束。器件在启动时固定；换器件、速度级或封装描述要重启。
 - 默认沿用当前器件的求解方式。要在同一批位置上尝试保留未变支路，每次传 `--solver branch`，可加 `--threads 2`（默认 1）。`--solver negotiated` 显式选择原协商路由，不接收线程数。显式求解器不改变约束或时序判据。
-- 每次指定相同的 `--opt area-3`，在第一稿后只给设计增加注释，再发第二稿。若约束、绑定和全部映射候选一致，应看到 `incremental.action="reuse"`，即使 `definitions_rebuilt` 非空。检查新稿的声明行、排名和镜像；`optimization.search_trials` 是原排名的工作量。改真值或读入磁盘检查点时，`invalidated=["ranking"]` 表示重新比较。
+- 每次指定相同的 `--opt area-3`，在第一稿后只给设计增加注释，再发第二稿。若约束、绑定和全部映射候选一致，应看到 `incremental.action="reuse"`，即使 `definitions_rebuilt` 非空。检查新稿的声明行、排名和镜像；`optimization.search_trials` 是原排名的工作量。改真值或读入磁盘检查点时，`invalidated=["ranking"]` 表示重新比较。逻辑修改导致清单变化时，重搜使用当次已生成的候选，不重复生成。
 
 跨进程只需要显式保存的 `checkpoint.json` 和本次的完整设计、约束、器件输入。单次调用也可加 `--checkpoint`。检查点可以移动；不要编辑或重新格式化。
 

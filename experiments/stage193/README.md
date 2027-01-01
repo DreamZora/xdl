@@ -70,3 +70,7 @@ python3 -B -m experiments.stage193.ram target/release/xumi "$FAMILY" "$DATA_ROOT
 - [VPR 的索引变更与 RapidWright 的保留路径修复](../../docs/studies/pir-regressions.md)说明只查端点可能丢失中间选择。此次器件固定，不跨版本推测导体。保持全部站点、开关、占用、时序与配置检查；坏时限或发布碰撞后从上一份成功结果恢复。保留原来不选档时的按拓扑复用范围。
 
 Actions `validation=pir` 跑 `cargo test --locked --test fabric_incremental` 和 `cargo test --locked --lib fabric::`。解包复核用 `physical-kits` 的 [edits 组](../through197/kits/README.md)，独立检查镜像、拒绝及恢复。复用判据不代替等待时间测量。
+
+### 改真值后不重复生成整组候选
+
+`08219121` 在选档会话中先生成候选核对，改真值后因排序失效又从头生成候选。将上述测试加入调用次数检查：在选择模式、约束、参数和引脚相同的会话中，移动行号和改逻辑两次请求都只允许一次候选生成；后者必须按改过的候选重搜，不能因首选名字没变而跳过。以九站数据中 `6e → 1e` 和新进程的完整排名为独立预期，复验仍走 `validation=pir`。

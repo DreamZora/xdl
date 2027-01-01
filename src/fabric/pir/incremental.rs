@@ -4,6 +4,7 @@ use super::{selection, Algorithm, Checks, Delivery, Fabric, Mapping, Synthesis};
 use crate::fabric::{
     encode::FrameCache,
     pnr::BranchRouter,
+    profile::Profile,
     timing::{self, TimingCache},
     Circuit, Layout, Net, PinMap, Wire, Write,
 };
@@ -137,6 +138,41 @@ impl Proposal {
         })
     }
 
+    /// The caller must have checked the pinned device, board, clock, solver
+    /// and profile identity against this resident proposal. On a miss, the
+    /// exact candidates that failed comparison go straight into search.
+    /// Only a rechecked hit returns reuse evidence for the prior ranking.
+    pub fn rerank(
+        &self,
+        view: &Synthesis<'_>,
+        fabric: &Fabric<'_>,
+        bindings: &Value,
+        pins: &PinMap,
+        profile: Profile,
+        search: (u64, Option<Algorithm>),
+    ) -> Result<(Delivery, Option<Value>), String> {
+        let checks = Checks::new(fabric, bindings)?;
+        let mut candidates = selection::alternatives(view, fabric, pins, Some(bindings))?;
+        if self.ranked.as_ref() == Some(&candidates) {
+            if let Some((mut delivery, work)) =
+                self.rebind(view, fabric, &checks, pins, None, &mut candidates.direct)?
+            {
+                delivery.ranked = Some(candidates);
+                return Ok((delivery, Some(work)));
+            }
+        }
+        let delivery = selection::search(
+            view,
+            fabric,
+            &checks,
+            pins,
+            search,
+            Some(profile),
+            candidates,
+        )?;
+        Ok((delivery, None))
+    }
+
     /// Only let an in-memory, checked tree enter the branch repair workspace.
     /// Deserialized trees always go straight to the independent verifier.
     pub fn reconsider(
@@ -161,7 +197,23 @@ impl Proposal {
         {
             return Ok(None);
         }
-        let direct = &mut candidates.direct;
+        let mut outcome =
+            self.rebind(view, fabric, &checks, pins, repair, &mut candidates.direct)?;
+        if let Some((delivery, _)) = &mut outcome {
+            delivery.ranked = self.ranked.is_some().then_some(candidates);
+        }
+        Ok(outcome)
+    }
+
+    fn rebind(
+        &self,
+        view: &Synthesis<'_>,
+        fabric: &Fabric<'_>,
+        checks: &Checks<'_>,
+        pins: &PinMap,
+        repair: Option<(Algorithm, u64)>,
+        direct: &mut Vec<(String, Circuit)>,
+    ) -> Result<Option<(Delivery, Value)>, String> {
         let circuit = if let Some(id) = direct.iter().position(|(name, _)| *name == self.mapping) {
             if self.ranked.is_some() {
                 direct[id].1.clone()
@@ -249,7 +301,7 @@ impl Proposal {
             &circuit,
             checked.layout(),
             view.timing,
-            bindings,
+            checks.bindings,
             self.timing.as_ref(),
         )?;
         let transfer = checked.transmit(self.frames.as_ref())?;
@@ -273,7 +325,7 @@ impl Proposal {
             transfer: transfer.report,
             mapping: self.mapping.clone(),
             optimization: Value::Null,
-            ranked: self.ranked.is_some().then_some(candidates),
+            ranked: None,
             router,
         };
         Ok(Some((delivery, reuse)))
@@ -285,9 +337,73 @@ mod tests {
     use super::Proposal;
     use crate::fabric::{
         description,
-        pir::{Fabric, Synthesis},
+        pir::{selection::PASSES, Fabric, Synthesis},
         profile::Profile,
     };
+
+    #[test]
+    fn ranking_misses_search_the_current_covers_without_regenerating_them() {
+        let model = include_str!("../../../experiments/stage185/hardware/lanes/device.toml");
+        let desc = description::compile(model).unwrap();
+        let fabric = Fabric::from_description(&desc).for_session();
+        let board: serde_json::Value = serde_json::from_str(include_str!(
+            "../../../experiments/stage185/hardware/lanes/pins.json"
+        ))
+        .unwrap();
+        let pins = serde_json::from_value(board["pins"].clone()).unwrap();
+        let source = include_str!("../../../experiments/stage185/hardware/lanes/lanes.xum");
+        let compile = |text: &str| {
+            crate::compile_with_timing("lanes.xum", text, &Default::default(), &[]).unwrap()
+        };
+        let initial = compile(source);
+        let mut delivery = Synthesis {
+            design: &initial.design,
+            timing: &initial.timing,
+        }
+        .run_indexed(
+            &fabric,
+            &desc.bindings,
+            &pins,
+            1,
+            Some(Profile::Area3),
+            None,
+        )
+        .unwrap();
+        let prior = Proposal::capture(&fabric, &mut delivery).unwrap();
+        for (text, expected, hit) in [
+            (format!("\n{source}"), 0x6e, true),
+            (source.replace("a ^ b", "a & b"), 0x1e, false),
+        ] {
+            let next = compile(&text);
+            let view = Synthesis {
+                design: &next.design,
+                timing: &next.timing,
+            };
+            PASSES.set(0);
+            let (delivery, reuse) = prior
+                .rerank(
+                    &view,
+                    &fabric,
+                    &desc.bindings,
+                    &pins,
+                    Profile::Area3,
+                    (1, None),
+                )
+                .unwrap();
+            assert_eq!(PASSES.get(), 1);
+            assert_eq!(reuse.is_some(), hit);
+            assert_eq!(delivery.image, [0, expected, 0, 0, 0, 0, 0, 0, 0]);
+            if !hit {
+                assert_eq!(
+                    delivery.optimization["candidates"]
+                        .as_array()
+                        .unwrap()
+                        .len(),
+                    9
+                );
+            }
+        }
+    }
 
     #[test]
     fn changes_outside_the_winner_must_reopen_the_selection() {

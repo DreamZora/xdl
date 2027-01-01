@@ -155,12 +155,19 @@ pub(super) struct Covers {
     pub conflicts: Vec<String>,
 }
 
+#[cfg(test)]
+thread_local! {
+    pub(super) static PASSES: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
 pub(super) fn alternatives(
     view: &Synthesis<'_>,
     fabric: &Fabric<'_>,
     pins: &PinMap,
     timing_bindings: Option<&Value>,
 ) -> Result<Covers, String> {
+    #[cfg(test)]
+    PASSES.set(PASSES.get() + 1);
     let mut conflicts = Vec::new();
     let mut covers = synth::alternatives(view.design, fabric.device)?;
     fracture::extend(&mut covers, fabric.device, pins, &mut conflicts);
@@ -182,18 +189,39 @@ pub(super) fn choose(
     profile: Option<Profile>,
     solver: Option<Algorithm>,
 ) -> Result<Delivery, String> {
-    let device = fabric.device;
     let checks = Checks::new(fabric, bindings)?;
+    let candidates = alternatives(view, fabric, pins, profile.map(|_| bindings))?;
+    search(
+        view,
+        fabric,
+        &checks,
+        pins,
+        (seed, solver),
+        profile,
+        candidates,
+    )
+}
+
+pub(super) fn search(
+    view: &Synthesis<'_>,
+    fabric: &Fabric<'_>,
+    checks: &Checks<'_>,
+    pins: &PinMap,
+    (seed, solver): (u64, Option<Algorithm>),
+    profile: Option<Profile>,
+    candidates: Covers,
+) -> Result<Delivery, String> {
+    let device = fabric.device;
     let Covers {
         direct: mut covers,
         mut conflicts,
-    } = alternatives(view, fabric, pins, profile.map(|_| bindings))?;
+    } = candidates;
     let initial_conflicts = conflicts.len();
     let rules = checks.rules.as_ref();
     let mut targets = Targets::default();
     let channels = if profile.is_some() {
         targets.available = counts(device, rules);
-        channels::Channels::read(device, bindings)?
+        channels::Channels::read(device, checks.bindings)?
     } else {
         None
     };
