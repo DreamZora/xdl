@@ -1,0 +1,33 @@
+{
+  "revision": "4c71811fc5240db55c70f1efae7a2d4a03fca59db96cd8dd5d351258d2973deb",
+  "matched": {
+    "sparse": 1164,
+    "dense": 1164,
+    "zero": 1164,
+    "bit00": 1164,
+    "bit01": 1164,
+    "bit02": 1164,
+    "bit03": 1164,
+    "bit04": 1164,
+    "bit05": 1164,
+    "bit06": 1164,
+    "bit07": 1164,
+    "bit08": 1164,
+    "bit09": 1164,
+    "bit10": 1164,
+    "bit11": 1164,
+    "bit12": 1164,
+    "bit13": 1164,
+    "restore": 1164
+  },
+  "bytes": 20952,
+  "first_bad_byte": 7,
+  "restored": true,
+  "td_absent": true,
+  "independent_controls": {
+    "inputs": 30,
+    "outputs": 18,
+    "banks": 1,
+    "luts": 0
+  }
+}

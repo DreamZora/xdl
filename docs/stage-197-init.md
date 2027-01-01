@@ -85,3 +85,11 @@ ED 的局部校验不计外层长度和尾零；两个全文件校验均包含 E
 在 [Actions 53197770395](https://github.com/DreamZora/xumi/actions/runs/53197770395/job/164737657633) 中，Xumi 0.1.0-alpha.1 `e582e1ae` 已从自己的输出恢复全部位号和数据，并核对错误位序仍能生成校验正确但内容错误的镜像。再取同次 `pir-linux-x86_64` 构建，在获准的 TD 主机离线运行[同机对照](../experiments/stage197/tdinit/compare.py) `cf3924fe`。另一个进程从 TD 交付物提取初始化块并检查整个文件，才与原生输出配对。
 
 [对照摘要](../experiments/stage197/tdinit/evidence/compare-cf3924fe/report.json)显示，稀疏、稠密、全零、14 组位号和撤回共 18 份，**20,952 字节全部相同**。刻意把稀疏稿对照全零稿时，首差位于块偏移 7（从 0 起）；恢复后相同。Xumi 遇到未初始化的数组拒绝生成已知值，TD 的 NONE 无 ED，未把它算作第 19 对。只在这一块上知道位序和传输，不知道其他位置的块号与全部 PFB 开关。
+
+## 把片选与写方向分开后，仍按同一组字节交付
+
+[独立使能电路](../experiments/stage190/storage/enabled/enabled.xum)的 `en`、`we` 分别对应 TD 逻辑端的 `enable`、`write`。读条件为 `en & !we`，写条件为 `en & we`。按[四行端口真值](stage-190-storage.md#共用使能与独立方向)判定后，可以用两个独立的端口直接表达，不再需要把片选固定为有效。
+
+使用 [Actions 53210252021](https://github.com/DreamZora/xumi/actions/runs/53210252021/job/164777214820) 的 `4c71811f` 程序，在获准的断网主机上由 `723451a8` 的[检查器](../experiments/stage197/tdinit/compare.py)运行同一组输入。[逐项结果](../experiments/stage197/tdinit/evidence/enabled-723451a8/report.json)：18 份原生交付各一块 RAM、零 LUT；核对 30 个输入和 18 个输出后，全部 20,952 字节仍与原 TD 样本相同。错配全零与稀疏稿仍在偏移 7 检出。这是同一组 TD 对照的两次不同原生实现，不是 36 份独立厂商样本。
+
+本轮比较的是逻辑端口和初始化传输。TD 把单口放在两侧配合的 `PDPW8K` 模式，原生对照的观察边界在单口外侧，未将实际控制扇出、片选反相、时序或封装布线当作已复原。
