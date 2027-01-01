@@ -161,6 +161,19 @@ fn index() -> String {
     text
 }
 
+pub(super) fn checked(key: &str) -> Result<(&'static str, String), String> {
+    let topic = TOPICS
+        .iter()
+        .find(|item| item.name == key || item.searches.contains(&key))
+        .ok_or_else(|| {
+            format!(
+                "E_REQUEST: unknown or unavailable topic {key:?} in this build\n{}",
+                index()
+            )
+        })?;
+    Ok((topic.name, topic.checked()?))
+}
+
 pub(super) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
     let name = args.next();
     if args.next().is_some() {
@@ -168,18 +181,7 @@ pub(super) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
     }
     let text = match name.as_deref() {
         None | Some("--help" | "-h") => index(),
-        Some(key) => {
-            let topic = TOPICS
-                .iter()
-                .find(|item| item.name == key || item.searches.contains(&key))
-                .ok_or_else(|| {
-                    format!(
-                        "E_REQUEST: unknown or unavailable topic {key:?} in this build\n{}",
-                        index()
-                    )
-                })?;
-            topic.checked()?
-        }
+        Some(key) => checked(key)?.1,
     };
     io::stdout()
         .write_all(text.as_bytes())

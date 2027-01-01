@@ -17,7 +17,7 @@ enum Kind {
     Refactor,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Spec {
     kind: Kind,
@@ -96,6 +96,10 @@ struct Campaign {
 }
 
 impl Policy {
+    pub(super) fn requirements(&self) -> Value {
+        json!(self.spec)
+    }
+
     // Use mutation history only to ADD obligations, never as evidence that
     // today's candidate is correct. Always run the actual checks again.
     fn pin_detectors(

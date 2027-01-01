@@ -1,7 +1,7 @@
 //! Use the union of both static fanouts. A driver removed in the edit
 //! may still have influenced the old outputs. Keep display limits out of
 //! this computation: the excerpt is never the test-selection boundary.
-use super::{compact, invalid, Config, Graph, Inspection};
+use super::{brief, compact, invalid, Config, Graph, Inspection};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
@@ -42,24 +42,39 @@ pub(super) fn affected(old: &Graph, new: &Graph, diff: &Value) -> Option<BTreeSe
     }
     let mut pins = BTreeSet::new();
     for graph in [old, new] {
-        let mut pending: Vec<_> = changed
+        let roots = changed
             .iter()
             .copied()
-            .filter(|p| graph.info.contains_key(*p))
-            .collect();
-        let mut visited = BTreeSet::new();
-        while let Some(path) = pending.pop() {
-            if !visited.insert(path) {
-                continue;
-            }
-            let (scope, pin) = path.rsplit_once('.')?;
-            if scope == graph.top && graph.info[path]["role"] == "output" {
-                pins.insert(pin.to_owned());
-            }
-            pending.extend(graph.neighbors(path, true));
+            .filter(|p| graph.info.contains_key(*p));
+        for path in fanout(graph, roots) {
+            let (_, pin) = path.rsplit_once('.')?;
+            pins.insert(pin.to_owned());
         }
     }
     (!pins.is_empty()).then_some(pins)
+}
+
+pub(super) fn fanout<'a>(
+    graph: &'a Graph,
+    roots: impl IntoIterator<Item = &'a str>,
+) -> BTreeSet<&'a str> {
+    let mut pending: Vec<_> = roots.into_iter().collect();
+    let mut visited = BTreeSet::new();
+    let mut outputs = BTreeSet::new();
+    while let Some(path) = pending.pop() {
+        if !visited.insert(path) {
+            continue;
+        }
+        if graph.info[path]["role"] == "output"
+            && path
+                .rsplit_once('.')
+                .is_some_and(|(scope, _)| scope == graph.top)
+        {
+            outputs.insert(path);
+        }
+        pending.extend(graph.neighbors(path, true));
+    }
+    outputs
 }
 
 pub(super) fn excerpt(
@@ -126,6 +141,10 @@ pub(super) fn excerpt(
                 sites.insert((file, line.as_u64().unwrap()));
             }
         }
+        if cfg.context {
+            signals.insert(path, brief::signal(graph, base, path));
+            continue;
+        }
         if cfg.compact {
             signals.insert(path, compact::signal(graph, path, &visible));
             continue;
@@ -136,6 +155,13 @@ pub(super) fn excerpt(
             point["parameters"] = unit["parameters"].clone();
         }
         signals.insert(path, point);
+    }
+    if cfg.context {
+        let mut lines = BTreeMap::<_, Vec<_>>::new();
+        for (file, line) in sites {
+            lines.entry(file).or_default().push(line);
+        }
+        return Ok(json!({"roots":roots, "signals":signals, "lines":lines, "truncated":truncated}));
     }
     let mut lines = Vec::new();
     let mut files = BTreeMap::<_, Vec<_>>::new();

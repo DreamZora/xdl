@@ -28,7 +28,12 @@ const HELP: &str =
        [--phase before|after]] [--history 0..32] [--limit 1..4096] [--witnesses 1..32]
        xumi assist TOP.xum|xumi.toml [design options] --review PLAN.json [--path SIGNAL]
        [--compact [--history 0..32]] [--limit N] [--baseline BASE.json [--replace SOURCE=DRAFT ... [--full]]]
+       xumi assist TOP.xum|xumi.toml [design options] --context [--config NAME]
+       [--example TOPIC] [--path SIGNAL] [--limit N] [--review PLAN.json [review options]]
 Review a bounded source context, then select replay tests by affected outputs.
+--context reports actual specializations, call sites, source text and a checked example.
+Use --config to select one workspace configuration and --example to pick an explain topic.
+With --review, context follows the current draft and includes the plan's checks.
 --compact shows numbered lines, the first mismatch and static sources (default limit 64).
 Query the original until its first failure or show selected draft failures. Raise --limit
 or --history with the same --baseline to expand; omit --compact for full JSON.
@@ -84,6 +89,9 @@ struct Config {
     review: Option<String>,
     full: bool,
     compact: bool,
+    context: bool,
+    example: Option<String>,
+    config: Option<String>,
 }
 
 impl Config {
@@ -104,6 +112,9 @@ impl Config {
             review: None,
             full: false,
             compact: false,
+            context: false,
+            example: None,
+            config: None,
         }
     }
 
@@ -147,6 +158,9 @@ impl Config {
                 "--review" => cfg.review = Some(take()?),
                 "--full" => cfg.full = true,
                 "--compact" => cfg.compact = true,
+                "--context" => cfg.context = true,
+                "--example" => cfg.example = Some(take()?),
+                "--config" => cfg.config = Some(take()?),
                 "--capture" => cfg.capture = Some(take()?),
                 "--replace" => {
                     let item = take()?;
@@ -181,15 +195,25 @@ impl Config {
         {
             return Err("sample, phase and bit require --path".into());
         }
-        if cfg.compact {
-            if cfg.review.is_none() {
-                return Err("--compact requires --review".into());
-            }
-            if !seen.contains("--limit") {
-                cfg.limit = COMPACT_LIMIT;
-            }
+        if cfg.compact && cfg.review.is_none() {
+            return Err("--compact requires --review".into());
         }
-        if cfg.review.is_some() {
+        if cfg.config.is_some() && !top.ends_with(".toml") {
+            return Err("--config requires a workspace".into());
+        }
+        if !cfg.context && (cfg.example.is_some() || cfg.config.is_some()) {
+            return Err("--example and --config require --context".into());
+        }
+        cfg.compact |= cfg.context;
+        if cfg.compact && !seen.contains("--limit") {
+            cfg.limit = COMPACT_LIMIT;
+        }
+        if cfg.review.is_some() || cfg.context {
+            if cfg.review.is_none()
+                && (!cfg.changes.is_empty() || cfg.full || seen.contains("--history"))
+            {
+                return Err("drafts, --full and --history require a review plan".into());
+            }
             if [
                 "stimulus",
                 "sample",
@@ -326,7 +350,8 @@ fn capture(path: &str, bundle: &Value) -> Result<(), Value> {
 }
 
 fn assess(mut cfg: Config, session: Option<&mut session::Session>) -> Result<Value, Value> {
-    let workspace = workspace::Workspace::resolve(&mut cfg.request)?;
+    let workspace =
+        workspace::Workspace::resolve(&mut cfg.request, cfg.context, cfg.config.as_deref())?;
     let mut local = session::Session::default();
     let resident = session.is_some();
     let session = session.unwrap_or(&mut local);
@@ -405,6 +430,9 @@ fn assess(mut cfg: Config, session: Option<&mut session::Session>) -> Result<Val
     )?;
     if let Some(ws) = &workspace {
         ws.check(&original.ir)?;
+        if cfg.context {
+            report["project"] = ws.selection.clone();
+        }
     }
     let check_wiring = review.as_ref().is_some_and(|p| p.wiring.is_some());
     let mut draft = |project: &mut Project, sources: &Value| {
@@ -451,7 +479,7 @@ fn assess(mut cfg: Config, session: Option<&mut session::Session>) -> Result<Val
             let fork = preview.insert(previous.unwrap_or(&project).clone());
             Some(draft(fork, &original.sources)?)
         };
-        let result = plan.compare(&cfg, &original, candidate)?;
+        let result = plan.compare(&cfg, &original, candidate, &mut report)?;
         if resident {
             let reason = match &session.snapshot {
                 None => "first",
@@ -483,6 +511,10 @@ fn assess(mut cfg: Config, session: Option<&mut session::Session>) -> Result<Val
             }
         }
         report["review"] = result;
+        return Ok(report);
+    }
+    if cfg.context {
+        report["context"] = review::brief::standalone(&cfg, &original)?;
         return Ok(report);
     }
     report["sources"] = original.sources.clone();

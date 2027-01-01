@@ -4,7 +4,7 @@ use super::{error, invalid, Build, Test};
 use crate::vectors::{Event, Row};
 use num_bigint::BigUint;
 use num_traits::One;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{json, Number, Value};
 use std::collections::BTreeMap;
 use xumi::ir::Role;
@@ -14,7 +14,7 @@ fn simulation_error(e: xumi::Error) -> Value {
     error(e.code, e.message)
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Trigger {
     inputs: BTreeMap<String, Number>,

@@ -12,6 +12,7 @@ pub(super) struct Workspace {
     module: String,
     files: BTreeMap<PathBuf, String>,
     pub identity: Value,
+    pub selection: Value,
     pub images: Value,
 }
 
@@ -20,7 +21,11 @@ fn diagnostic(text: String) -> Value {
 }
 
 impl Workspace {
-    pub fn resolve(request: &mut Value) -> Result<Option<Self>, Value> {
+    pub fn resolve(
+        request: &mut Value,
+        context: bool,
+        config: Option<&str>,
+    ) -> Result<Option<Self>, Value> {
         let name = Path::new(request["top"].as_str().unwrap());
         if name.extension().is_none_or(|ext| ext != "toml") {
             return Ok(None);
@@ -28,7 +33,17 @@ impl Workspace {
         let manifest = fs::canonicalize(name).map_err(io_error)?;
         let lock = manifest.with_extension("lock");
         let locked = lock.try_exists().map_err(io_error)?;
-        let resolved = project::inputs(&manifest, locked).map_err(diagnostic)?;
+        let resolved = if context {
+            project::plan(&manifest, config, &[], locked)
+        } else {
+            project::inputs(&manifest, locked)
+        }
+        .map_err(diagnostic)?;
+        let selection = if context {
+            json!({"identity":resolved["identity"],"config":resolved["config"],"manifest":manifest})
+        } else {
+            Value::Null
+        };
         let base = manifest.parent().expect("resolved manifest file");
         let design = &resolved["design"];
         if !locked && design["dependencies"] == true {
@@ -64,9 +79,13 @@ impl Workspace {
             }
         }
         // The project verifier requires byte-for-byte canonical locks.
-        let identity = json!({"manifest":manifest,"inputs":resolved["inputs"],"locked":locked,"lock":resolved["lock"]});
+        let mut identity = json!({"manifest":manifest,"inputs":resolved["inputs"],"locked":locked,"lock":resolved["lock"]});
+        if config.is_some() {
+            identity["selection"] = selection.clone();
+        }
         Ok(Some(Self {
             manifest,
+            selection,
             module: design["module"].as_str().unwrap().to_owned(),
             files,
             identity,
@@ -109,6 +128,7 @@ impl Workspace {
                 format!("expected {}, got {top}", self.module),
             ));
         }
-        project::check_boundaries(&self.manifest, ir).map_err(diagnostic)
+        project::check_configured_boundaries(&self.manifest, self.selection["config"].as_str(), ir)
+            .map_err(diagnostic)
     }
 }

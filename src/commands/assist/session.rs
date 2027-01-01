@@ -23,6 +23,10 @@ pub(crate) struct Session {
 pub(crate) struct Review {
     plan: String,
     path: Option<String>,
+    #[serde(default)]
+    context: bool,
+    config: Option<String>,
+    example: Option<String>,
     baseline: Option<String>,
     limit: Option<usize>,
     history: Option<usize>,
@@ -72,7 +76,18 @@ impl Session {
         if !buffers.is_empty() && review.baseline.is_none() {
             return Err(invalid("review.baseline is required for overlays"));
         }
-        config.compact = review.compact;
+        if !review.context && (review.example.is_some() || review.config.is_some()) {
+            return Err(invalid(
+                "review.example and review.config require review.context",
+            ));
+        }
+        if review.config.is_some() && !top.ends_with(".toml") {
+            return Err(invalid("review.config requires a workspace"));
+        }
+        config.context = review.context;
+        config.config = review.config;
+        config.example = review.example;
+        config.compact = review.compact || review.context;
         if config.compact {
             config.limit = super::COMPACT_LIMIT;
         }

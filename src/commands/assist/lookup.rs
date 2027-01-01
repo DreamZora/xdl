@@ -3,7 +3,7 @@ use crate::session::v1::Inspection;
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
 
-fn unit<'a>(ir: &'a Value, name: &str) -> &'a Value {
+pub(super) fn unit<'a>(ir: &'a Value, name: &str) -> &'a Value {
     ir.get("definitions").map_or(ir, |table| &table[name])
 }
 

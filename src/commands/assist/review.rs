@@ -1,6 +1,7 @@
 //! Bind a review plan and its actual test inputs to the source snapshot.
 //! A draft only ever exists in a local Project; compare and check precisely
 //! that elaboration, without asking another process to reread sources.
+pub(super) mod brief;
 mod compact;
 mod context;
 mod intent;
@@ -154,6 +155,7 @@ impl Plan {
         cfg: &Config,
         original: &Inspection,
         candidate: Option<(Inspection, Value)>,
+        report: &mut Value,
     ) -> Result<Value, Value> {
         let old = Graph::dependencies(&original.ir).map_err(invalid)?;
         let mut context = if cfg.compact {
@@ -164,6 +166,9 @@ impl Plan {
         let Some((mut next, changes)) = candidate else {
             if cfg.compact {
                 context = compact::baseline(cfg, &old, original, &self.tests)?;
+            }
+            if cfg.context {
+                report["context"] = brief::describe(cfg, &old, original, &mut context, Some(self))?;
             }
             return Ok(json!({"status":"context", "context":context,
                     "tests":self.tests.iter().map(|t| &t.name).collect::<Vec<_>>(),
@@ -273,6 +278,9 @@ impl Plan {
                     .map(|d| (test, d))
             });
             context = compact::view(cfg, &graph, &next, failure)?;
+        }
+        if cfg.context {
+            report["context"] = brief::describe(cfg, &graph, &next, &mut context, Some(self))?;
         }
         let mut report = json!({
             "status":if failed {"rejected"} else {"checked"},
