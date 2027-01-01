@@ -1,0 +1,420 @@
+{
+  "acquisition": {
+    "events": 150,
+    "first_bad_event": 73,
+    "score": {
+      "accepted": 7,
+      "cancelled": 1,
+      "delivered": 6,
+      "pending": 0
+    },
+    "wrong_handoff_tick": 73
+  },
+  "configurations": {
+    "after_values": 28,
+    "artifacts": [
+      "v",
+      "sv",
+      "rtlil",
+      "gates",
+      "map",
+      "netmap"
+    ],
+    "checked": 7,
+    "fault": {
+      "actual": 1,
+      "expected": 255,
+      "index": 2,
+      "inputs": {
+        "data_a": 255,
+        "data_b": 254,
+        "rst": 0
+      },
+      "kind": "sample",
+      "phase": "after",
+      "signal": "b"
+    },
+    "split": {
+      "compiled": [
+        "TraceLane$STEP$3",
+        "TraceTop"
+      ],
+      "instances": {
+        "TraceLane$STEP$1": 1,
+        "TraceLane$STEP$3": 1,
+        "TraceTop": 1
+      },
+      "jit": "compiled",
+      "linked": true,
+      "reason": "parameter",
+      "reused": [
+        "TraceLane$STEP$1"
+      ]
+    }
+  },
+  "engine": "orc",
+  "history_window": {
+    "base": {
+      "fragments": {
+        "compiled": [
+          "history",
+          "hold_bit"
+        ],
+        "instances": {
+          "history": 1,
+          "hold_bit": 1024
+        },
+        "jit": "compiled",
+        "linked": true,
+        "reason": "cold",
+        "reused": []
+      },
+      "plan": "compiled",
+      "trace": {
+        "checked": 16384,
+        "engine": "orc",
+        "samples": 16384,
+        "status": "ok"
+      }
+    },
+    "fault": {
+      "actual": 2,
+      "expected": 1,
+      "index": 33,
+      "prefix": 32,
+      "signal": "delayed"
+    },
+    "leaf": {
+      "fragments": {
+        "compiled": [
+          "history",
+          "hold_bit"
+        ],
+        "instances": {
+          "history": 1,
+          "hold_bit": 1024
+        },
+        "jit": "compiled",
+        "linked": true,
+        "reason": "source",
+        "reused": []
+      },
+      "plan": "compiled",
+      "trace": {
+        "checked": 16384,
+        "engine": "orc",
+        "samples": 16384,
+        "status": "ok"
+      }
+    },
+    "restore": {
+      "fragments": {
+        "compiled": [],
+        "instances": {
+          "history": 1,
+          "hold_bit": 1024
+        },
+        "jit": "reused",
+        "linked": false,
+        "reason": "undo",
+        "reused": [
+          "hold_bit",
+          "history"
+        ]
+      },
+      "plan": "undo",
+      "trace": {
+        "checked": 16384,
+        "engine": "orc",
+        "samples": 16384,
+        "status": "ok"
+      }
+    },
+    "stimulus": {
+      "fragments": {
+        "compiled": [],
+        "instances": {
+          "history": 1,
+          "hold_bit": 1024
+        },
+        "jit": "reused",
+        "linked": false,
+        "reason": "whole_plan",
+        "reused": [
+          "hold_bit",
+          "history"
+        ]
+      },
+      "plan": "current",
+      "trace": {
+        "checked": 16384,
+        "engine": "orc",
+        "samples": 16384,
+        "status": "ok"
+      }
+    }
+  },
+  "nvdla": "1a65f1f5b48268accaa47c95f95c2601918be095",
+  "telemetry": {
+    "requests": {
+      "base": {
+        "fragments": {
+          "compiled": [
+            "framing$codec$$encoder$T$8",
+            "framing$codec$$escape_byte",
+            "monitor",
+            "telemetry$capture$$bucket$T$8",
+            "telemetry$capture$$sampler$BINS$64$D$16$T$8",
+            "transit$queue$$crossing$W$32$D$16"
+          ],
+          "instances": {
+            "framing$codec$$encoder$T$8": 1,
+            "framing$codec$$escape_byte": 1,
+            "monitor": 1,
+            "telemetry$capture$$bucket$T$8": 128,
+            "telemetry$capture$$sampler$BINS$64$D$16$T$8": 2,
+            "transit$queue$$crossing$W$32$D$16": 2
+          },
+          "jit": "compiled",
+          "linked": true,
+          "reason": "cold",
+          "reused": []
+        },
+        "plan": "compiled",
+        "trace": {
+          "checked": 24576,
+          "engine": "orc",
+          "events": 24576,
+          "status": "ok"
+        }
+      },
+      "fault": {
+        "actual": 1,
+        "expected": 0,
+        "index": 29,
+        "prefix": 28,
+        "signal": "last_tx"
+      },
+      "leaf": {
+        "fragments": {
+          "compiled": [
+            "framing$codec$$encoder$T$8",
+            "framing$codec$$escape_byte",
+            "monitor"
+          ],
+          "instances": {
+            "framing$codec$$encoder$T$8": 1,
+            "framing$codec$$escape_byte": 1,
+            "monitor": 1,
+            "telemetry$capture$$bucket$T$8": 128,
+            "telemetry$capture$$sampler$BINS$64$D$16$T$8": 2,
+            "transit$queue$$crossing$W$32$D$16": 2
+          },
+          "jit": "compiled",
+          "linked": true,
+          "reason": "source",
+          "reused": [
+            "telemetry$capture$$bucket$T$8",
+            "telemetry$capture$$sampler$BINS$64$D$16$T$8",
+            "transit$queue$$crossing$W$32$D$16"
+          ]
+        },
+        "plan": "compiled",
+        "trace": {
+          "checked": 24576,
+          "engine": "orc",
+          "events": 24576,
+          "status": "ok"
+        }
+      },
+      "restore": {
+        "fragments": {
+          "compiled": [],
+          "instances": {
+            "framing$codec$$encoder$T$8": 1,
+            "framing$codec$$escape_byte": 1,
+            "monitor": 1,
+            "telemetry$capture$$bucket$T$8": 128,
+            "telemetry$capture$$sampler$BINS$64$D$16$T$8": 2,
+            "transit$queue$$crossing$W$32$D$16": 2
+          },
+          "jit": "reused",
+          "linked": false,
+          "reason": "undo",
+          "reused": [
+            "telemetry$capture$$bucket$T$8",
+            "transit$queue$$crossing$W$32$D$16",
+            "telemetry$capture$$sampler$BINS$64$D$16$T$8",
+            "framing$codec$$escape_byte",
+            "framing$codec$$encoder$T$8",
+            "monitor"
+          ]
+        },
+        "plan": "undo",
+        "trace": {
+          "checked": 24576,
+          "engine": "orc",
+          "events": 24576,
+          "status": "ok"
+        }
+      }
+    },
+    "transactions": {
+      "extra": {
+        "accepted": 3366,
+        "cancelled": 32,
+        "delivered": 3334
+      },
+      "usual": {
+        "accepted": 3376,
+        "cancelled": 32,
+        "delivered": 3344
+      }
+    }
+  },
+  "tensor": {
+    "base": {
+      "fragments": {
+        "compiled": [
+          "engine",
+          "std$queues$$delay$W$122$N$4",
+          "tensor$compute$$column$R$8",
+          "tensor$compute$$mac",
+          "tensor$compute$$panel$R$8$C$7$HR$4$HC$4",
+          "tensor$compute$$product",
+          "tensor$results$$bank$D$275$U$1",
+          "tensor$results$$image$B$8$U$1$D$275"
+        ],
+        "instances": {
+          "engine": 1,
+          "std$queues$$delay$W$122$N$4": 1,
+          "tensor$compute$$column$R$8": 7,
+          "tensor$compute$$mac": 56,
+          "tensor$compute$$panel$R$8$C$7$HR$4$HC$4": 1,
+          "tensor$compute$$product": 56,
+          "tensor$results$$bank$D$275$U$1": 8,
+          "tensor$results$$image$B$8$U$1$D$275": 1
+        },
+        "jit": "compiled",
+        "linked": true,
+        "reason": "cold",
+        "reused": []
+      },
+      "plan": "compiled",
+      "trace": {
+        "accepted": 60500,
+        "checked": 66309,
+        "coordinates": 2100,
+        "engine": "orc",
+        "final_write": 66034,
+        "image": {
+          "bytes": 24576,
+          "crc32": "3d870ff3"
+        },
+        "samples": 66309,
+        "scans": 275,
+        "stalls": 7,
+        "status": "ok",
+        "writes": 275
+      }
+    },
+    "fault": {
+      "actual": 1,
+      "expected": 0,
+      "index": 66027,
+      "prefix": 66026,
+      "signal": "finished"
+    },
+    "leaf": {
+      "fragments": {
+        "compiled": [
+          "engine",
+          "tensor$compute$$column$R$8",
+          "tensor$compute$$mac",
+          "tensor$compute$$panel$R$8$C$7$HR$4$HC$4",
+          "tensor$compute$$product"
+        ],
+        "instances": {
+          "engine": 1,
+          "std$queues$$delay$W$122$N$4": 1,
+          "tensor$compute$$column$R$8": 7,
+          "tensor$compute$$mac": 56,
+          "tensor$compute$$panel$R$8$C$7$HR$4$HC$4": 1,
+          "tensor$compute$$product": 56,
+          "tensor$results$$bank$D$275$U$1": 8,
+          "tensor$results$$image$B$8$U$1$D$275": 1
+        },
+        "jit": "compiled",
+        "linked": true,
+        "reason": "source",
+        "reused": [
+          "std$queues$$delay$W$122$N$4",
+          "tensor$results$$bank$D$275$U$1",
+          "tensor$results$$image$B$8$U$1$D$275"
+        ]
+      },
+      "plan": "compiled",
+      "trace": {
+        "accepted": 60500,
+        "checked": 66309,
+        "coordinates": 2100,
+        "engine": "orc",
+        "final_write": 66034,
+        "image": {
+          "bytes": 24576,
+          "crc32": "3d870ff3"
+        },
+        "samples": 66309,
+        "scans": 275,
+        "stalls": 7,
+        "status": "ok",
+        "writes": 275
+      }
+    },
+    "restore": {
+      "fragments": {
+        "compiled": [],
+        "instances": {
+          "engine": 1,
+          "std$queues$$delay$W$122$N$4": 1,
+          "tensor$compute$$column$R$8": 7,
+          "tensor$compute$$mac": 56,
+          "tensor$compute$$panel$R$8$C$7$HR$4$HC$4": 1,
+          "tensor$compute$$product": 56,
+          "tensor$results$$bank$D$275$U$1": 8,
+          "tensor$results$$image$B$8$U$1$D$275": 1
+        },
+        "jit": "reused",
+        "linked": false,
+        "reason": "undo",
+        "reused": [
+          "std$queues$$delay$W$122$N$4",
+          "tensor$compute$$product",
+          "tensor$compute$$mac",
+          "tensor$compute$$column$R$8",
+          "tensor$compute$$panel$R$8$C$7$HR$4$HC$4",
+          "tensor$results$$bank$D$275$U$1",
+          "tensor$results$$image$B$8$U$1$D$275",
+          "engine"
+        ]
+      },
+      "plan": "undo",
+      "trace": {
+        "accepted": 60500,
+        "checked": 66309,
+        "coordinates": 2100,
+        "engine": "orc",
+        "final_write": 66034,
+        "image": {
+          "bytes": 24576,
+          "crc32": "3d870ff3"
+        },
+        "samples": 66309,
+        "scans": 275,
+        "stalls": 7,
+        "status": "ok",
+        "writes": 275
+      }
+    }
+  }
+}
