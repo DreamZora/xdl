@@ -2,6 +2,21 @@
 
 先看[旧包的最大延迟与缺口](../experiments/fabric/timing.md)，再看本轮对实际接收脚的早晚复核。旧命令、器件包和位流保持原合同；附加资料是独立实验输入，不参与生产或九档选优。若要用原生多角选优，见[第 189 阶段的具名器件描述](stage-189.md)。
 
+## 受测参考周期 100 ns，能复算的同域结果
+
+[Actions 53176295648](https://github.com/DreamZora/xumi/actions/runs/53176295648) 对应 Xumi `9994ff0be10236d43b6b77e3cca93555e48a9162b4a365e072463564987abe63`。GateMate 两个设计、三个种子、两个速度角的已知同域路径，共有 180 项端点建立或保持检查（计数器 48，掩码 RAM 工程 132）。[原生时序器](../experiments/stage189/coverage/evidence/53176295648/gatemate/stage189-bound.json)和[独立穷举](../experiments/stage189/coverage/evidence/53176295648/gatemate/stage189-coverage.json)逐项相同；[OpenSTA 2.0.17](../experiments/stage189/coverage/evidence/53176295648/gatemate/stage189-sta.json) 的最大绝对差为 0.01467 ps，低于预登记 0.1 ps。下面是**已知部分**的最差裕量，三个值依次对应种子 1、7、41。
+
+| CCGM1A1 设计 | 速度角 | 建立余量 ns | 保持余量 ns |
+| --- | --- | ---: | ---: |
+| 计数器 | best_spd | 85.273 / 88.338 / 89.592 | 4.106 / 4.567 / 4.279 |
+| 计数器 | worst_spd | 75.692 / 79.718 / 80.967 | 7.366 / 8.035 / 7.617 |
+| 掩码 RAM | best_spd | 93.044 / 91.630 / 91.716 | 3.975 / 3.676 / 3.824 |
+| 掩码 RAM | worst_spd | 86.924 / 84.994 / 85.614 | 6.979 / 6.735 / 6.673 |
+
+- 在 OpenSTA 将周期缩至 1 ns 后，90 项建立均出现负裕量，每项相对 100 ns 减少 99 ns；90 项保持不随周期变化。恢复 100 ns 后数值复现。原生时序器每次删除一条最佳角保持弧，都能保留最坏角的结果并报告缺项，恢复后与原表相同。
+- **两例的整体结论都是 `incomplete`。** 计数器 4 个同域端点全部可估计；RAM 工程 11 个同域端点都有可计算的寄存器路径，其中 10 个还收到无法核实 RAM 发射时钟的分支。已知的最坏裕量不能给这些端点兜底。每个种子分别有 12、47 个输入接收脚经过 `IOES`，输出无板级窗口，触发器和 RAM 均缺完整脉宽依据。
+- [iCE40 的 18 份逐脚追溯](../experiments/stage189/coverage/evidence/53176295648/ice40/stage189-coverage.json)确认了专用主钟链和两组 RAM 写脚的资料边界，不能据此提交传播时钟下的全路径余量。两家均未进行实板验证。
+
 ## 同一布局分三次核验
 
 1. `validation=targets`、`target_scope=native` 的 [原生生产](../.github/targets/native.sh)先在隔离环境生成实际位流，交由外部程序独立解码并回放。随后从锁定资料读取实际模式、引脚和时延，沿所选开关链复算并输出 `stage189-coverage.json`。两套解包程序也可接受这项检查；后续两步只供独立核验，不要求解包环境安装 Rust 或 OpenSTA。
