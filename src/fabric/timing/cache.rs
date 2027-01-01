@@ -24,6 +24,42 @@ impl TimingCache {
         }
     }
 
+    /// For placement only. A changed anonymous table name is harmless if
+    /// every driver, load and pin of the ordered circuit still corresponds.
+    /// This does not authorize reuse of timing paths named in the report.
+    pub(in crate::fabric) fn lut_renames<'a>(
+        &'a self,
+        current: &'a Circuit,
+    ) -> Option<BTreeMap<&'a str, &'a str>> {
+        let prior = &self.circuit.cells;
+        let cells = &current.cells;
+        if prior.len() != cells.len() {
+            return None;
+        }
+        let anonymous = |name: &str| {
+            name.strip_prefix("$lut").is_some_and(|suffix| {
+                !suffix.is_empty() && suffix.bytes().all(|c| c.is_ascii_digit())
+            })
+        };
+        let mut renamed = BTreeMap::new();
+        for (a, b) in prior.iter().zip(cells) {
+            if a.kind != b.kind
+                || a.inputs != b.inputs
+                || a.outputs != b.outputs
+                || a.params.len() != b.params.len()
+            {
+                return None;
+            }
+            if a.name != b.name {
+                if a.kind != "lut" || !anonymous(&a.name) || !anonymous(&b.name) {
+                    return None;
+                }
+                renamed.insert(b.name.as_str(), a.name.as_str());
+            }
+        }
+        Some(renamed)
+    }
+
     // Path and arc indices in the report refer to this exact ordered circuit.
     // Swapping data sources at a terminal does not reorder combinational
     // cells. Rewiring a gate or changing a clock can, so rebuild in full.
@@ -253,4 +289,61 @@ pub fn analyze_incremental(
     };
     let work = stats(&result, reason, reuse.reused_paths, &reuse.reused_corners);
     Ok((result, work))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Circuit, TimingCache};
+    use crate::fabric::{Cell, Layout};
+    use serde_json::Value;
+    use std::collections::BTreeMap;
+
+    #[test]
+    fn table_numbers_may_change_but_the_driver_load_bijection_may_not() {
+        let port = |name: &str, net| Cell {
+            kind: "input".into(),
+            name: name.into(),
+            outputs: [("O".into(), net)].into(),
+            ..Cell::default()
+        };
+        let source = Circuit {
+            cells: vec![
+                port("a", 0),
+                port("b", 1),
+                Cell {
+                    kind: "lut".into(),
+                    name: "$lut5".into(),
+                    params: vec![0, 1, 1, 0],
+                    inputs: [("I0".into(), 0), ("I1".into(), 1)].into(),
+                    outputs: [("O".into(), 2)].into(),
+                },
+                Cell {
+                    kind: "output".into(),
+                    name: "q".into(),
+                    inputs: [("I".into(), 2)].into(),
+                    ..Cell::default()
+                },
+            ],
+        };
+        let cache = TimingCache::capture(
+            &source,
+            &Layout {
+                sites: vec![0, 1, 2, 3],
+                routes: BTreeMap::new(),
+            },
+            &Value::Null,
+        );
+        let mut changed = source.clone();
+        changed.cells[2].params[2] = 0;
+        changed.cells[2].name = "$lut6".into();
+        assert_eq!(cache.lut_renames(&changed).unwrap()["$lut6"], "$lut5");
+        assert!(!cache.same_graph(&changed));
+        for (index, name) in [(0, "b"), (2, "$lut6$copy"), (2, "source"), (3, "result")] {
+            let mut bad = changed.clone();
+            bad.cells[index].name = name.into();
+            assert!(cache.lut_renames(&bad).is_none());
+        }
+        changed.cells[2].inputs.insert("I0".into(), 1);
+        assert!(cache.lut_renames(&changed).is_none());
+    }
 }

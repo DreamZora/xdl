@@ -32,3 +32,5 @@ xumi implement xumi.toml --device-data "$PART" --pins pins.json \
 `incremental.timing` 分列 `reused_paths` 与 `reused_corners`。这两个值分别指理想参考下的端点路径数、未重算的传播角名称。改动条件开关时检查 `recomputed_corners`，不要只看单元和布线是否变更。时序签核状态仍以本次完整报告为准。
 
 如果时钟控制器切换过备用源，即使只改参数也要核对实际开关是否仍然导通。遇到配置冲突，先查该位的表内容和备用控制写入，再用上一份成功输入复验。
+
+[具名器件的连续帧](../../../../experiments/stage191/span/README.md)中，改一行真值可能改变内部 `$lut` 编号。接线与所有具名对象不变时，常驻命令可重绑这个匿名站点；查看本次网表和 `changed_parameter_bits`，不要按旧编号对接。即使 `action="reuse"`，改名仍要重算时序。传输另按实际字节判断；首个重组项从零起，含先行命令，按展开后的帧数计算。
