@@ -1,0 +1,5 @@
+module key_filter[CODE: nat = 8](
+    in x: bit, in y: bit, in key: uint[6], out valid: bit
+) where CODE < 64 {
+    drive valid = (x ^ y) & (key != CODE)
+}

@@ -145,10 +145,16 @@ def oracle(audit, package):
     imux = {src for src, dst in expected if dst in pins}
     pips = json.loads(read("tile_type_INT_L.json"))["pips"]
     delay = {}
+    selectors = []
     for row in read("segbits_int_l.db").splitlines():
         key, *tokens = row.split()
         _, dst, src = key.split(".")
-        if src in signals and dst in imux:
+        if dst not in imux:
+            continue
+        locations = [artix.address(right["bits"]["CLB_IO_CLK"], token) for token in tokens]
+        selectors.append((src, dst, [(far - 0x00400100, 32 * (word - 51) + bit, value)
+                                     for far, word, bit, value in locations]))
+        if src in signals:
             pip = pips[f"INT_L.{src}->>{dst}"]
             check(key, (pip["is_directional"], pip["can_invert"]), ("1", "0"))
             delay[dst] = pip["src_to_dst"]["delay"]
@@ -162,7 +168,7 @@ def oracle(audit, package):
     check("IMUX_L0", expected[WITNESS[1:3]], {1: 1, 129: 1, 193: 0, 257: 1, 321: 1})
     limits = quota(audit, read, grid, package)
     clocks = clock_nodes(audit, read, grid, connections)
-    return ports, tables, expected, delay, limits, clocks
+    return ports, tables, expected, delay, limits, clocks, selectors
 
 
 def unpack(package, ports):
@@ -214,6 +220,7 @@ def compare(tables, edges, reference, paths):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiled", type=Path, required=True)
+    parser.add_argument("--xumi", type=Path, help="also deliver and decode the 101-word frame projection")
     parser.add_argument("--report", type=new_report, required=True)
     args = parser.parse_args()
     package = json.loads(args.compiled.read_bytes())
@@ -221,7 +228,7 @@ def main():
     if package["source"] != source.read_text(encoding="utf-8"):
         raise ValueError("compiled source differs from the checked-in XC7 window")
     audit = Audit()
-    ports, reference, paths, delay, limits, clocks = oracle(audit, package)
+    ports, reference, paths, delay, limits, clocks, selectors = oracle(audit, package)
     tables, edges = unpack(package, ports)
     first = "SLICE_X0Y25.A6LUT"
     rows = tables[first].copy()
@@ -251,6 +258,16 @@ def main():
         "native_port": "not_run",
         "image_replay": "not_run",
     }
+    if args.xumi:
+        from .xc7_transfer import exercise
+        sample = report["frame_projection"] = {"status": "failed"}
+        try:
+            exercise(args.xumi, audit, args.report.parent / "xc7-transfer",
+                     ports, reference, paths, selectors, sample)
+        except Exception as exc:
+            sample["failure"] = str(exc)
+            save_report(args.report, json.dumps(report, indent=2) + "\n")
+            raise
     save_report(args.report, json.dumps(report, indent=2) + "\n")
 
 
