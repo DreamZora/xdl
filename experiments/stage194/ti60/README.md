@@ -37,7 +37,7 @@ python3 -B -m experiments.stage194.ti60 target/release/xumi "$RUNNER_TEMP/ti60"
 [25 MHz 控制历史](clock.py)另测原生物理分析。上面命令的 `sample` 子目录保留本次受测的[合成器件](../../stage189/README.md#追加判据后分频和输出计数器反馈)、数字频率窗口、单寄存器与时钟事件。输入齐备时，单个 Xumi 就能重做完整检查，输出目录必须尚未占用：
 
 ```sh
-s="$RUNNER_TEMP/ti60/sample"
+s=experiments/stage194/ti60/evidence/53208555666/sample
 xumi implement "$s/one.xum" --device-data "$s" --pins "$s/pins.json" --opt timing-2 --out single
 ```
 

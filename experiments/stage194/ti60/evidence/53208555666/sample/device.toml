@@ -1,0 +1,154 @@
+schema = 2
+part = "sample"
+package = "three"
+revision = "clock-r1"
+requires = ["routing", "register", "scenarios", "regions"]
+wires = ["c", "in", "out", "terminal", "data", "stored"]
+resources = ["source", "entry", "output", "state"]
+regions = ["east"]
+bits = 8
+
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+frames = [{source = [0, 1]}]
+
+[modes.reference]
+role = "clock"
+output = "pulse"
+
+[modes.receive]
+role = "input"
+output = "drive"
+
+[modes.transmit]
+role = "output"
+input = "sense"
+
+[modes.store]
+role = "register"
+clock = "trigger"
+input = "CLK"
+output = "state"
+edge = "rising"
+
+[[sites]]
+name = "osc"
+mode = "reference"
+x = 0
+y = 0
+resources = ["source"]
+pad = "1"
+pins = {pulse = "c"}
+
+[[sites]]
+name = "din"
+mode = "receive"
+x = 0
+y = 1
+resources = ["entry"]
+pad = "2"
+pins = {drive = "in"}
+
+[[sites]]
+name = "dout"
+mode = "transmit"
+x = 2
+y = 1
+resources = ["output"]
+pad = "3"
+pins = {sense = "out"}
+
+[[sites]]
+name = "bitcell"
+mode = "store"
+x = 1
+y = 1
+resources = ["state"]
+region = "east"
+pins = {trigger = "terminal", CLK = "data", state = "stored"}
+writes = [{bit = 3, value = true}]
+
+[[switches]]
+name = "tree"
+from = "c"
+to = "terminal"
+writes = [{bit = 0, value = true}]
+
+[[switches]]
+name = "entry"
+from = "in"
+to = "data"
+writes = [{bit = 1, value = true}]
+
+[[switches]]
+name = "exit"
+from = "stored"
+to = "out"
+writes = [{bit = 2, value = true}]
+
+[scenarios]
+source = "hand-characterized sample, picoseconds"
+hold_scale_ps = 20
+pulse_scale_ps = 20
+
+[scenarios.network]
+banks = {"1" = "west"}
+
+[scenarios.network.tracks.horizontal]
+scope = "regional"
+switches = ["tree"]
+regions = ["east"]
+banks = ["west"]
+sinks = ["store"]
+capacity = 1
+
+[scenarios.network.controllers.unit]
+sources = ["1"]
+dynamic = false
+same_bank = true
+gated = true
+min_reset_ps = 10000
+# Replace the outputs and PLL of sample/device.toml, before the first corner.
+# Frequency windows use the Ti60 v3.7 table 62 subset. Divider ranges belong
+# to this synthetic model. There is no programmable divider in the image.
+outputs = {tree = {divide = 64, rise = [0, 1], fall = [1, 2]}}
+
+[scenarios.network.controllers.unit.pll]
+input_divide = 1
+multiply = 1
+input_range = [1, 128]
+multiply_range = [1, 128]
+divide_range = [1, 128]
+reference_hz = [16000000, 800000000]
+pfd_hz = [16000000, 800000000]
+vco_hz = [2200000000, 5500000000]
+output_hz = [134200, 1000000000]
+feedback = {counter = "tree"}
+loss = "clear"
+post_divider = {divide = 2, divide_range = [1, 4], max_hz = 4000000000}
+
+[scenarios.corners.slow]
+switches = {tree = [2, 6], entry = [6, 17], exit = [3, 10]}
+clock_edges = [{switch = "tree", rising = false, bit = 3, value = true, delay_ps = [12, 16]}]
+
+[scenarios.corners.slow.cells]
+reference.comb.PAD.pulse = [8, 12]
+receive.comb.PAD.drive = [5, 12]
+transmit.comb.sense.PAD = [4, 9]
+store.setup.CLK = 12
+store.hold.CLK = 5
+store.tcq.state = [5, 25]
+store.pulse.trigger = [20, 30]
+
+[scenarios.corners.fast]
+switches = {tree = [1, 3], entry = [3, 8], exit = [1, 4]}
+
+[scenarios.corners.fast.cells]
+reference.comb.PAD.pulse = [4, 5]
+receive.comb.PAD.drive = [3, 6]
+transmit.comb.sense.PAD = [2, 4]
+store.setup.CLK = 6
+store.hold.CLK = 7
+store.tcq.state = [2, 10]
+store.pulse.trigger = [20, 30]

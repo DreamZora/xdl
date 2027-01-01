@@ -1,0 +1,413 @@
+{
+  "checkout": "936e8cec615632726e229bb50f27b222cdc1da0ab0415d2960503f85aa6bf526",
+  "compiler": "xumi 0.1.0-alpha.1",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "board_test": "not_run",
+  "efinity": "not_run",
+  "sta": "not_run",
+  "native_image": "not_run",
+  "independent_readback": "not_run",
+  "wiring": {
+    "url": "https://www.efinixinc.com/docs/ti60_pinout-v1.1.xlsx",
+    "counts": {
+      "F225": 225,
+      "F256": 256
+    },
+    "selected": {
+      "B2": [
+        "GPIOL_P_18_PLLIN0",
+        "BANK1B",
+        "L7",
+        null
+      ],
+      "K13": [
+        "GPIOR_P_06_CDI20",
+        "BANK3B",
+        "R2",
+        "CDI20"
+      ],
+      "K14": [
+        "GPIOR_P_07",
+        "BANK3B",
+        "R3",
+        null
+      ],
+      "J14": [
+        "GPIOR_N_07",
+        "BANK3B",
+        "R3",
+        null
+      ],
+      "B7": [
+        "GPIOT_P_06",
+        "BANK2A",
+        "T0",
+        null
+      ],
+      "A7": [
+        "GPIOT_N_06",
+        "BANK2A",
+        "T0",
+        null
+      ]
+    },
+    "edits": [
+      {
+        "reference": "B2",
+        "button_n": "K13",
+        "led": "K14"
+      },
+      {
+        "reference": "B2",
+        "button_n": "K13",
+        "led": "J14"
+      },
+      {
+        "reference": "B2",
+        "button_n": "K13",
+        "led": "K14"
+      }
+    ],
+    "rejected": [
+      {
+        "field": "CK#",
+        "actual": null,
+        "expected": [
+          "GPIOT_N_06",
+          "BANK2A",
+          "T0",
+          null
+        ]
+      },
+      {
+        "field": "D16",
+        "actual": [
+          "GPIOR_P_06_CDI20",
+          "BANK3B",
+          "R2",
+          "CDI20"
+        ],
+        "expected": [
+          "GPIOR_P_07",
+          "BANK3B",
+          "R3",
+          null
+        ]
+      },
+      {
+        "field": "part",
+        "actual": "Ti60F225C3",
+        "expected": "Ti60F225C4"
+      },
+      {
+        "field": "package",
+        "actual": "FBGA256",
+        "expected": "FBGA225"
+      },
+      {
+        "field": "CDI20 phase",
+        "actual": "configuration",
+        "expected": "user"
+      },
+      {
+        "field": "25 MHz",
+        "actual": [
+          "GPIOL_P_00_PLLIN0",
+          "BANK1A",
+          "L0",
+          null
+        ],
+        "expected": [
+          "GPIOL_P_18_PLLIN0",
+          "BANK1B",
+          "L7",
+          null
+        ]
+      },
+      {
+        "field": "D16",
+        "actual": [
+          "GPIOR_N_07",
+          "BANK3B",
+          "R3",
+          null
+        ],
+        "expected": [
+          "GPIOR_P_07",
+          "BANK3B",
+          "R3",
+          null
+        ]
+      },
+      {
+        "field": "occupied",
+        "actual": 2,
+        "expected": 3
+      },
+      {
+        "field": "LED active",
+        "actual": 0,
+        "expected": 1
+      },
+      {
+        "field": "key pull",
+        "actual": "none",
+        "expected": "up"
+      },
+      {
+        "field": "millivolts",
+        "actual": {
+          "BANK1B": 1800,
+          "BANK3B": 1800
+        },
+        "expected": {
+          "BANK1B": 1800,
+          "BANK3B": 1200
+        }
+      }
+    ]
+  },
+  "clock_contract": {
+    "example": {
+      "reference_mhz": 25,
+      "pfd_mhz": 25,
+      "vco_mhz": 3200,
+      "pll_mhz": 1600,
+      "output_mhz": 25
+    },
+    "rejected": [
+      {
+        "field": "VCO MHz",
+        "actual": 1600,
+        "expected": "2200..5500"
+      },
+      {
+        "field": "SDC",
+        "actual": [
+          "create_clock -name clk -period 40"
+        ],
+        "expected": [
+          "create_clock -name clk -period 40 [get_ports clk]"
+        ]
+      }
+    ]
+  },
+  "synthetic_clock": {
+    "part": "sample",
+    "counters": {
+      "events": [
+        {
+          "at_ps": 0,
+          "locked": false,
+          "source": "1",
+          "valid": false
+        },
+        {
+          "at_ps": 10000,
+          "locked": false,
+          "source": "1",
+          "valid": false
+        },
+        {
+          "at_ps": 12010000,
+          "locked": true,
+          "source": "1",
+          "valid": true
+        },
+        {
+          "at_ps": 13000000,
+          "locked": false,
+          "source": "1",
+          "valid": false
+        },
+        {
+          "at_ps": 13100000,
+          "locked": false,
+          "source": "1",
+          "valid": false
+        },
+        {
+          "at_ps": 25100000,
+          "locked": true,
+          "source": "1",
+          "valid": true
+        }
+      ],
+      "initial_source": "1",
+      "sources": {
+        "1": {
+          "feedback": {
+            "counter": "tree"
+          },
+          "feedback_divide": 64,
+          "outputs": {
+            "tree": {
+              "clock": "clk",
+              "divide": 64,
+              "fall": [
+                1,
+                2
+              ],
+              "hz": "25000000",
+              "rise": [
+                0,
+                1
+              ]
+            }
+          },
+          "pfd_hz": "25000000",
+          "post_divide": 2,
+          "post_hz": "1600000000",
+          "reference_hz": 25000000,
+          "vco_hz": "3200000000"
+        }
+      }
+    },
+    "checks": 12,
+    "image": "0f",
+    "rejected": {
+      "short": "E_IMPLEMENT: no verified implementation: compact: unit: 9999 ps: reset too short or reference unstable",
+      "unstable": "E_IMPLEMENT: no verified implementation: compact: unit: 10000 ps: reset too short or reference unstable",
+      "during_reset": "E_IMPLEMENT: no verified implementation: compact: unit: 0 ps: impossible lock acquisition",
+      "hold": "E_IMPLEMENT: no verified implementation: compact: unit: 13000000 ps: observed locked=Some(true), valid=false, expected locked=Some(false), valid=false",
+      "low_vco": "E_IMPLEMENT: no verified implementation: compact: unit: VCO 1600000000 Hz outside 2200000000..5500000000 Hz"
+    },
+    "restored": "0f"
+  },
+  "native": {
+    "negative": {
+      "wrong_clock": "ti60/core.xumt:3:5: E_TIMING_CONFLICT: yadan_blink.clk: hz(CLK_HZ) = 24000000Hz (125/3ns) at eg4/yadan_blink.xum:2:20 conflicts with 40ns (25000000Hz, rise 0ns, fall 20ns) at ti60/core.xumt:2:5 (clock/required = 25/24, parameters {\"BLINK_HZ\": 2, \"CLK_HZ\": 24000000}) (end column 12)",
+      "board_only": "E_DEVICE_DATA: ti60: expected device.toml, device.pir.json or device.json and switches.bin",
+      "inverted": {
+        "actual": 1,
+        "expected": 0,
+        "kind": "expect",
+        "phase": 1,
+        "pin": "after.led",
+        "source_step": 1,
+        "step": 1,
+        "tick": 0
+      },
+      "early": {
+        "actual": 1,
+        "expected": 0,
+        "kind": "expect",
+        "phase": 3,
+        "pin": "after.led",
+        "source_step": 12500004,
+        "step": 12500004,
+        "tick": 12500003
+      }
+    },
+    "startup": [
+      {
+        "after": {
+          "pll_rst_n": 0,
+          "run_n": 0
+        },
+        "before": null,
+        "sample": 1
+      },
+      {
+        "after": {
+          "pll_rst_n": 1,
+          "run_n": 0
+        },
+        "before": null,
+        "sample": 2
+      },
+      {
+        "after": {
+          "pll_rst_n": 1,
+          "run_n": 1
+        },
+        "before": null,
+        "sample": 3
+      },
+      {
+        "after": {
+          "pll_rst_n": 0,
+          "run_n": 0
+        },
+        "before": null,
+        "sample": 4
+      },
+      {
+        "checked": 4,
+        "engine": "interpreter",
+        "samples": 4,
+        "status": "ok"
+      }
+    ],
+    "clock": {
+      "bit": 0,
+      "declared_at": {
+        "column": 8,
+        "end_column": 11,
+        "line": 3
+      },
+      "default_waveform": true,
+      "direction": "input",
+      "fall_ns": "20",
+      "frequency_hz": "25000000",
+      "period_ns": "40",
+      "port": "clk",
+      "rise_ns": "0",
+      "sources": [
+        {
+          "column": 5,
+          "end_column": 10,
+          "file": "core.xumt",
+          "kind": "file",
+          "line": 2
+        }
+      ]
+    },
+    "unconstrained_io": [
+      "key_n",
+      "led"
+    ],
+    "reset": {
+      "active_high": false,
+      "mode": "async_sync",
+      "priority": "before_update",
+      "release_stages": 2,
+      "signal": "key_n"
+    },
+    "steps": 37500011,
+    "checks": [
+      2,
+      2,
+      6249999,
+      1,
+      1,
+      2,
+      6249999,
+      6250000,
+      1
+    ],
+    "engine": "interpreter",
+    "verified": [
+      "map",
+      "v"
+    ]
+  },
+  "rtl": {
+    "ignore_lock": [
+      "FATAL: /home/runner/work/xumi/xumi/experiments/stage194/ti60/tb.sv:19: edge 6249997: want 0 got 1, RSTN=1",
+      "       Time: 250000102000  Scope: tb.epoch"
+    ],
+    "ignore_button": [
+      "PASS 6250000 working edges",
+      "PASS 18750000 working edges",
+      "FATAL: /home/runner/work/xumi/xumi/experiments/stage194/ti60/tb.sv:43: button ignored",
+      "       Time: 1000000423000  Scope: tb"
+    ],
+    "restored": [
+      "PASS 6250000 working edges",
+      "PASS 18750000 working edges",
+      "PASS stopped-clock resets",
+      "/home/runner/work/xumi/xumi/experiments/stage194/ti60/tb.sv:45: $finish called at 1000000423000 (1ps)"
+    ]
+  }
+}
