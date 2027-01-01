@@ -77,8 +77,22 @@ enum Loss {
 #[serde(rename_all = "snake_case")]
 enum Feedback {
     Internal,
-    /// Dedicated feedback connected to a specific output switch.
+    /// Dedicated tap; the output counter does not set the feedback ratio.
     Tap(String),
+    /// Return path through the shared divider, before the output counters.
+    PostDivider,
+    /// Return path through an active output, including its counter.
+    Counter(String),
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct PostDivider {
+    divide: u32,
+    divide_range: [u32; 2],
+    #[serde(skip_serializing_if = "Option::is_none")]
+    min_hz: Option<u64>,
+    max_hz: u64,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -92,6 +106,8 @@ struct Pll {
     reference_hz: [u64; 2],
     pfd_hz: [u64; 2],
     vco_hz: [u64; 2],
+    #[serde(skip_serializing_if = "Option::is_none")]
+    post_divider: Option<PostDivider>,
     output_hz: [u64; 2],
     feedback: Feedback,
     loss: Loss,
@@ -134,7 +150,21 @@ impl Controller {
                     return Err(format!("{id}: invalid frequency range {min}..{max} Hz"));
                 }
             }
-            if let Feedback::Tap(switch) = &pll.feedback {
+            if let Some(post) = &pll.post_divider {
+                let [min, max] = post.divide_range;
+                if min == 0 || !(min..=max).contains(&post.divide) {
+                    return Err(format!(
+                        "{id}: invalid PLL post-divider {} for {min}..{max}",
+                        post.divide
+                    ));
+                }
+                if post.max_hz == 0 || post.min_hz.is_some_and(|v| v == 0 || v > post.max_hz) {
+                    return Err(format!("{id}: invalid post-divider frequency limits"));
+                }
+            } else if matches!(pll.feedback, Feedback::PostDivider) {
+                return Err(format!("{id}: post-divider feedback requires post_divider"));
+            }
+            if let Feedback::Tap(switch) | Feedback::Counter(switch) = &pll.feedback {
                 if !self.outputs.contains_key(switch) {
                     return Err(format!("{id}: unknown feedback tap {switch}"));
                 }
@@ -177,8 +207,38 @@ impl Controller {
             check("PFD", &carrier, pll.pfd_hz)?;
             result["pfd_hz"] = json!(carrier.to_string());
             carrier *= BigInt::from(pll.multiply);
+            // Only dividers on the physical return path raise the required
+            // VCO frequency. Each active output then uses the same carrier.
+            if let Feedback::Counter(switch) = &pll.feedback {
+                if !outputs.contains_key(switch.as_str()) {
+                    return Err(format!(
+                        "feedback counter {switch} is not on an active branch"
+                    ));
+                }
+                let divide = self.outputs[switch].divide;
+                carrier *= BigInt::from(divide);
+                result["feedback_divide"] = json!(divide);
+            }
+            if matches!(pll.feedback, Feedback::PostDivider | Feedback::Counter(_)) {
+                if let Some(post) = &pll.post_divider {
+                    carrier *= BigInt::from(post.divide);
+                }
+            }
             check("VCO", &carrier, pll.vco_hz)?;
             result["vco_hz"] = json!(carrier.to_string());
+            if let Some(post) = &pll.post_divider {
+                carrier /= BigInt::from(post.divide);
+                if let Some(min) = post.min_hz {
+                    check("post-divider", &carrier, [min, post.max_hz])?;
+                } else if carrier > Ratio::from_integer(BigInt::from(post.max_hz)) {
+                    return Err(format!(
+                        "post-divider {carrier} Hz exceeds {} Hz",
+                        post.max_hz
+                    ));
+                }
+                result["post_divide"] = json!(post.divide);
+                result["post_hz"] = json!(carrier.to_string());
+            }
             if let Feedback::Tap(switch) = &pll.feedback {
                 if !outputs.contains_key(switch.as_str()) {
                     return Err(format!("feedback tap {switch} is not on an active branch"));

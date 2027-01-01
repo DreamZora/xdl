@@ -119,11 +119,18 @@ fn inspect(dir: &Path, dest: &str, output: Output) {
     }
     let report: Value =
         serde_json::from_slice(&fs::read(bundle.join("report.json")).unwrap()).unwrap();
+    assert!(
+        report["device_bindings"]["scenarios"]["network"]["controllers"]["unit"]["pll"]
+            .get("post_divider")
+            .is_none()
+    );
     let scenarios = &report["timing_analysis"]["scenarios"];
     assert_eq!(scenarios["status"], "met");
     assert_eq!(scenarios["checks"], 12);
     let controller = &scenarios["network"]["controllers"]["unit"];
-    assert_eq!(controller["sources"]["1"]["vco_hz"], "1000000000");
+    let original = &controller["sources"]["1"];
+    assert_eq!(original["vco_hz"], "1000000000");
+    assert!(original.get("post_hz").is_none() && original.get("feedback_divide").is_none());
     assert_eq!(controller["events"][1]["locked"], true);
     assert_eq!(controller["events"][1]["valid"], false);
     let identities = [
@@ -186,6 +193,75 @@ fn one_byte_implementation_and_failures_are_checked_without_ideal_clock_fallback
     assert!(!dir.join("retry").exists());
     fs::write(&device, DEVICE).unwrap();
     inspect(&dir, "retry", run(&dir, Some("timing-2"), "retry"));
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn post_divider_limits_are_not_output_or_vco_limits() {
+    let dir = std::env::temp_dir().join(format!("xumi-post-divider-{}", std::process::id()));
+    fs::create_dir_all(dir.join("fabric")).unwrap();
+    fs::write(dir.join("one.xum"), DESIGN).unwrap();
+    fs::write(dir.join("pins.json"), PINS).unwrap();
+    let device = dir.join("fabric/device.toml");
+    let (base, _) = DEVICE.split_once("outputs =").unwrap();
+    let (_, corners) = DEVICE.split_once("[scenarios.corners.slow]").unwrap();
+    let counters = include_str!("../experiments/stage189/post-divider.toml");
+    let fixture = format!("{base}{counters}\n[scenarios.corners.slow]{corners}");
+    let run_pll = |o: u32, c: u32, dest: &str, profile: Option<&str>| {
+        let data = fixture
+            .replace("tree = {divide = 20,", &format!("tree = {{divide = {c},"))
+            .replace(
+                "post_divider = {divide = 2,",
+                &format!("post_divider = {{divide = {o},"),
+            );
+        fs::write(&device, data).unwrap();
+        run(&dir, profile, dest)
+    };
+    let good = |o: u32, c: u32, dest: &str, profile: Option<&str>, post: &str| {
+        let output = run_pll(o, c, dest, profile);
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        let report: Value = serde_json::from_slice(&output.stdout).unwrap();
+        let model = &report["timing_analysis"]["scenarios"];
+        let src = &model["network"]["controllers"]["unit"]["sources"]["1"];
+        assert_eq!(src["pfd_hz"], "100000000");
+        assert_eq!(src["vco_hz"], "4000000000");
+        assert_eq!(src["post_divide"], o);
+        assert_eq!(src["post_hz"], post);
+        assert_eq!(src["feedback_divide"], c);
+        assert_eq!(src["outputs"]["tree"]["hz"], "100000000");
+        assert_eq!(model["status"], "met");
+        assert_eq!(model["checks"], 12);
+        let image = fs::read(dir.join(dest).join("image.bit")).unwrap();
+        assert_eq!(image, [0x0f]);
+        assert_eq!(
+            replay(image[0]),
+            [Some(true), Some(true), Some(false), Some(true)]
+        );
+        report
+    };
+    let baseline = good(2, 20, "original", Some("timing-2"), "2000000000");
+    good(1, 40, "limit", None, "4000000000");
+    for (o, c, why) in [
+        (1, 20, "VCO 2000000000 Hz"),
+        (3, 20, "VCO 6000000000 Hz"),
+        (1, 41, "post-divider 4100000000 Hz exceeds 4000000000 Hz"),
+    ] {
+        for profile in [None, Some("area-3"), Some("balanced-2"), Some("timing-1")] {
+            let out = run_pll(o, c, "retry", profile);
+            let diagnostic = String::from_utf8_lossy(&out.stderr);
+            assert!(
+                !out.status.success() && diagnostic.contains(why),
+                "{diagnostic}"
+            );
+            assert!(!dir.join("retry").exists());
+        }
+    }
+    let restored = good(2, 20, "retry", Some("timing-2"), "2000000000");
+    assert_eq!(restored, baseline);
     fs::remove_dir_all(dir).unwrap();
 }
 

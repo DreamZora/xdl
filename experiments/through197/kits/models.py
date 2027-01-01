@@ -181,6 +181,46 @@ def clock(exe):
                 rejected=dict(vco=vco, missing_hold=missing, missing_min=partial_error))
 
 
+def divider(author, reader):
+    fixture = (CLOCK / "device.toml").read_bytes()
+    counters = (CLOCK.parent / "post-divider.toml").read_bytes()
+    header = b"[scenarios.corners.slow]"
+    data = fixture.split(b"outputs =", 1)[0] + counters + b"\n" + header + fixture.split(header, 1)[1]
+    pins = (CLOCK / "pins.json").read_bytes()
+    design = (CLOCK / "one.xum").read_bytes()
+    opt = ("--opt", "timing-2")
+    _, package = invoke(author, {"data/device.toml": data}, "device", "compile", "data", "--out", "out")
+    original, plain = implement(reader, data, "one.xum", design, pins, *opt)
+    # Damage the derived value only. The source uses TOML, not JSON syntax.
+    packed = package[PACK]
+    stale = packed.replace(b'"post_divider":{"divide":2', b'"post_divider":{"divide":3', 1)
+    rejected = {"binding": implement(reader, stale, "one.xum", design, pins, error="bindings: canonical")}
+    for name, broken, reason in (
+        ("low", data.replace(b"divide = 2,", b"divide = 1,"), "VCO 2000000000 Hz"),
+        ("high", data.replace(b"divide = 2,", b"divide = 3,"), "VCO 6000000000 Hz"),
+        ("post", data.replace(b"divide = 2,", b"divide = 1,").replace(
+            b"divide = 20,", b"divide = 41,"), "post-divider 4100000000 Hz"),
+        ("inactive", data.replace(b'counter = "tree"', b'counter = "idle"').replace(
+            b"outputs = {tree", b"outputs = {idle = {divide=20,rise=[0,1],fall=[1,2]},tree").replace(
+            b'"stored"]', b'"stored", "unused"]') +
+            b'\n[[switches]]\nname="idle"\nfrom="c"\nto="unused"\nwrites=[{bit=4,value=true}]\n',
+         "feedback counter idle is not on an active branch"),
+    ):
+        rejected[name] = implement(reader, broken, "one.xum", design, pins, error=reason)
+    image, restored = implement(reader, packed, "one.xum", design, pins, *opt)
+    scenarios = restored["timing_analysis"]["scenarios"]
+    require(image == original == b"\x0f" and replay(image[0]) == [1, 1, 0, 1] and
+            scenarios == plain["timing_analysis"]["scenarios"], "post-divider transfer")
+    source = scenarios["network"]["controllers"]["unit"]["sources"]["1"]
+    require(source["outputs"]["tree"]["hz"] == "100000000" and source["feedback_divide"] == 20
+            and source["post_divide"] == 2 and source["post_hz"] == "2000000000"
+            and source["pfd_hz"] == "100000000" and source["vco_hz"] == "4000000000", source)
+    _, old = implement(reader, fixture, "one.xum", design, pins, *opt)
+    require(scenarios["corners"] == old["timing_analysis"]["scenarios"]["corners"]
+            and scenarios["checks"] == 12, "post-divider endpoint coverage")
+    return dict(source=source, image=image.hex(), checks=scenarios["checks"], rejected=rejected)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     for name in ("default", "static", "out"):
@@ -196,6 +236,7 @@ def main():
         profiles = out / reader
         profiles.mkdir()
         report = dict(transfer=transfer(builds[author], exe), clock=clock(exe),
+                      divider=divider(builds[author], exe),
                       cases=exercise(exe, profiles), faults=faults(profiles))
         with TemporaryDirectory() as work:
             report["frames"] = check_frames(exe, Path(work))
