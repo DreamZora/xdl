@@ -48,165 +48,214 @@ pub(super) fn analyze_with_reuse(
         }
         return analyze(device, graph, circuit, layout, constraints);
     }
-    if bindings["schema"] != 2 {
-        return Err("unknown timing binding schema".into());
-    }
-    let bound = Bindings::read(bindings)?;
-    analyze_named(device, graph, circuit, layout, constraints, &bound, reuse)
+    Prepared::read(bindings)?.evaluate(device, graph, circuit, layout, constraints, reuse)
 }
 
-fn analyze_named(
-    device: &Device,
-    graph: &Graph,
-    circuit: &Circuit,
-    layout: &Layout,
-    constraints: &TimingIr,
-    bound: &Bindings,
-    mut reuse: Option<&mut Reuse<'_>>,
-) -> Result<Value, String> {
-    if layout.sites.len() != circuit.cells.len() {
-        return Err("timing requires a complete placement".into());
-    }
-    let mut modes = Vec::new();
-    for (cell, &id) in circuit.cells.iter().zip(&layout.sites) {
-        let name = &bound.sites.get(id).ok_or("missing site binding")?.mode;
-        let mode = bound.modes.get(name).ok_or("missing mode binding")?;
-        if mode.kind != cell.kind {
-            return Err(format!(
-                "{}: mode {name} does not implement {}",
-                cell.name, cell.kind
-            ));
+#[cfg(test)]
+thread_local! {
+    pub(in crate::fabric) static PREPARATIONS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+/// Prepared once for one immutable graph and board plan. Placements, route
+/// delays, clock selections and propagated results remain per candidate.
+pub(in crate::fabric) struct Prepared {
+    bound: Bindings,
+    names: BTreeMap<(super::Wire, usize), usize>,
+    validated: std::cell::OnceCell<Result<(), String>>,
+}
+
+impl Prepared {
+    pub(in crate::fabric) fn read(bindings: &Value) -> Result<Self, String> {
+        if bindings["schema"] != 2 {
+            return Err("unknown timing binding schema".into());
         }
-        for pin in cell.inputs.keys().chain(cell.outputs.keys()) {
-            if !mode.ports.contains_key(pin) {
+        #[cfg(test)]
+        PREPARATIONS.set(PREPARATIONS.get() + 1);
+        let bound = Bindings::read(bindings)?;
+        let names = if bound.scenarios.is_some() {
+            bound
+                .switches
+                .iter()
+                .enumerate()
+                .map(|(idx, s)| ((s.from, s.index), idx))
+                .collect()
+        } else {
+            BTreeMap::new()
+        };
+        Ok(Self {
+            bound,
+            names,
+            validated: std::cell::OnceCell::new(),
+        })
+    }
+
+    pub(in crate::fabric) fn analyze(
+        &self,
+        device: &Device,
+        graph: &Graph,
+        circuit: &Circuit,
+        layout: &Layout,
+        constraints: &TimingIr,
+    ) -> Result<Value, String> {
+        self.evaluate(device, graph, circuit, layout, constraints, None)
+    }
+
+    fn evaluate(
+        &self,
+        device: &Device,
+        graph: &Graph,
+        circuit: &Circuit,
+        layout: &Layout,
+        constraints: &TimingIr,
+        mut reuse: Option<&mut Reuse<'_>>,
+    ) -> Result<Value, String> {
+        let bound = &self.bound;
+        if layout.sites.len() != circuit.cells.len() {
+            return Err("timing requires a complete placement".into());
+        }
+        let mut modes = Vec::new();
+        for (cell, &id) in circuit.cells.iter().zip(&layout.sites) {
+            let name = &bound.sites.get(id).ok_or("missing site binding")?.mode;
+            let mode = bound.modes.get(name).ok_or("missing mode binding")?;
+            if mode.kind != cell.kind {
                 return Err(format!(
-                    "{}: mode {name} has no binding for {pin}",
-                    cell.name
+                    "{}: mode {name} does not implement {}",
+                    cell.name, cell.kind
                 ));
             }
-        }
-        modes.push((name, mode));
-    }
-    let tables: Vec<_> = modes.iter().map(|(_, mode)| &mode.timing).collect();
-    let wiring = Wiring::read(
-        device,
-        graph,
-        circuit,
-        layout,
-        bound.scenarios.is_some() || reuse.is_some(),
-    )?;
-    let base = Analysis::new(Pass::Placed(&tables), circuit, &wiring);
-    let mut result = estimate(&device.timing, base, constraints, reuse.as_deref_mut())?;
-    let Some(model) = &bound.scenarios else {
-        if bound.clock_plan.is_some() {
-            return Err("clock_plan requires timing scenarios".into());
-        }
-        return Ok(result);
-    };
-    let no_plan = ClockPlan::default();
-    let plan = bound.clock_plan.as_ref().unwrap_or(&no_plan);
-    for (name, release) in &plan.releases {
-        if release.min_ps > release.max_ps
-            || !constraints.clocks.contains_key(&release.clock)
-            || constraints.io.contains_key(name)
-        {
-            return Err(format!("{name}: invalid or conflicting release budget"));
-        }
-        if !wiring.routes.iter().any(|r| {
-            r.to_pin == "ARST"
-                && circuit.cells[r.from].kind == "input"
-                && circuit.cells[r.from].name == *name
-        }) {
-            return Err(format!("{name}: no direct asynchronous reset load"));
-        }
-    }
-    model.check(device, bound)?;
-    let names: BTreeMap<_, _> = bound
-        .switches
-        .iter()
-        .map(|switch| ((switch.from, switch.index), switch))
-        .collect();
-    let mut routes = Vec::new();
-    for hops in &wiring.paths {
-        let mut path = Vec::with_capacity(hops.len());
-        for &(from, index) in hops {
-            let switch = names.get(&(from, index)).ok_or("missing switch binding")?;
-            let edge = graph.edges[from as usize][index];
-            if edge.to != switch.to {
-                return Err(format!("{}: stale switch binding", switch.name));
+            for pin in cell.inputs.keys().chain(cell.outputs.keys()) {
+                if !mode.ports.contains_key(pin) {
+                    return Err(format!(
+                        "{}: mode {name} has no binding for {pin}",
+                        cell.name
+                    ));
+                }
             }
-            path.push((switch.name.as_str(), edge.invert));
+            modes.push((name, mode));
         }
-        routes.push(path);
-    }
-    let network = if let Some(network) = &model.network {
-        let inputs = network::Routes {
-            bindings: bound,
-            wiring: &wiring,
-            paths: &routes,
+        let tables: Vec<_> = modes.iter().map(|(_, mode)| &mode.timing).collect();
+        let wiring = Wiring::read(
             device,
+            graph,
+            circuit,
             layout,
-            ir: constraints,
+            bound.scenarios.is_some() || reuse.is_some(),
+        )?;
+        let base = Analysis::new(Pass::Placed(&tables), circuit, &wiring);
+        let mut result = estimate(&device.timing, base, constraints, reuse.as_deref_mut())?;
+        let Some(model) = &bound.scenarios else {
+            if bound.clock_plan.is_some() {
+                return Err("clock_plan requires timing scenarios".into());
+            }
+            return Ok(result);
         };
-        Some(network.analyze(inputs, plan)?)
-    } else if !plan.references_hz.is_empty() || !plan.events.is_empty() {
-        return Err("board clock sources require a device clock network".into());
-    } else {
-        None
-    };
-    let mut bits = BTreeMap::new();
-    if model.corners.values().any(|c| !c.clock_edges.is_empty()) {
-        // Configuration has already passed Device::configure. Reconstruct the
-        // actual bit values; presence on one branch is not a gate condition.
-        bits.extend(device.ones.iter().map(|&bit| (bit, true)));
-        let mut set = |write| {
-            bits.insert(write >> 1, write & 1 != 0);
-        };
-        for (cell, &id) in circuit.cells.iter().zip(&layout.sites) {
-            for write in site_writes(cell, &device.sites[id])? {
-                set(write);
+        let no_plan = ClockPlan::default();
+        let plan = bound.clock_plan.as_ref().unwrap_or(&no_plan);
+        for (name, release) in &plan.releases {
+            if release.min_ps > release.max_ps
+                || !constraints.clocks.contains_key(&release.clock)
+                || constraints.io.contains_key(name)
+            {
+                return Err(format!("{name}: invalid or conflicting release budget"));
+            }
+            if !wiring.routes.iter().any(|r| {
+                r.to_pin == "ARST"
+                    && circuit.cells[r.from].kind == "input"
+                    && circuit.cells[r.from].name == *name
+            }) {
+                return Err(format!("{name}: no direct asynchronous reset load"));
             }
         }
-        for &(from, index) in layout.routes.values().flatten() {
-            for &write in graph.settings(graph.edges[from as usize][index]) {
-                set(write);
+        self.validated
+            .get_or_init(|| model.check(device, bound))
+            .as_ref()
+            .map_err(Clone::clone)?;
+        let mut routes = Vec::new();
+        for hops in &wiring.paths {
+            let mut path = Vec::with_capacity(hops.len());
+            for &(from, index) in hops {
+                let id = self
+                    .names
+                    .get(&(from, index))
+                    .ok_or("missing switch binding")?;
+                let switch = &bound.switches[*id];
+                let edge = graph.edges[from as usize][index];
+                if edge.to != switch.to {
+                    return Err(format!("{}: stale switch binding", switch.name));
+                }
+                path.push((switch.name.as_str(), edge.invert));
             }
+            routes.push(path);
         }
-    }
-    let mut summary = report::Summary::default();
-    for (name, corner) in &model.corners {
-        let mut view = View {
-            cells: modes
-                .iter()
-                .map(|&(name, mode)| (mode, corner.cells.get(name)))
-                .collect(),
-            routes: Vec::new(),
-            clocks: BTreeMap::new(),
+        let network = if let Some(network) = &model.network {
+            let inputs = network::Routes {
+                bindings: bound,
+                wiring: &wiring,
+                paths: &routes,
+                device,
+                layout,
+                ir: constraints,
+            };
+            Some(network.analyze(inputs, plan)?)
+        } else if !plan.references_hz.is_empty() || !plan.events.is_empty() {
+            return Err("board clock sources require a device clock network".into());
+        } else {
+            None
         };
-        view.bind_routes(&wiring, &routes, corner, &bits);
-        if let Some(cache) = reuse.as_deref_mut().filter(|cache| !cache.rerouted) {
-            let old = &cache.report()["scenarios"]["corners"][name];
-            if view.same_clock_paths(old) {
-                summary.retain(name, old)?;
-                cache.reused_corners.push(name.clone());
-                continue;
+        let mut bits = BTreeMap::new();
+        if model.corners.values().any(|c| !c.clock_edges.is_empty()) {
+            // Configuration has already passed Device::configure. Reconstruct the
+            // actual bit values; presence on one branch is not a gate condition.
+            bits.extend(device.ones.iter().map(|&bit| (bit, true)));
+            let mut set = |write| {
+                bits.insert(write >> 1, write & 1 != 0);
+            };
+            for (cell, &id) in circuit.cells.iter().zip(&layout.sites) {
+                for write in site_writes(cell, &device.sites[id])? {
+                    set(write);
+                }
+            }
+            for &(from, index) in layout.routes.values().flatten() {
+                for &write in graph.settings(graph.edges[from as usize][index]) {
+                    set(write);
+                }
             }
         }
-        let corner_report =
-            report::evaluate(name, model, &view, circuit, &wiring, constraints, plan)?;
-        summary.add(name, corner_report);
+        let mut summary = report::Summary::default();
+        for (name, corner) in &model.corners {
+            let mut view = View {
+                cells: modes
+                    .iter()
+                    .map(|&(name, mode)| (mode, corner.cells.get(name)))
+                    .collect(),
+                routes: Vec::new(),
+                clocks: BTreeMap::new(),
+            };
+            view.bind_routes(&wiring, &routes, corner, &bits);
+            if let Some(cache) = reuse.as_deref_mut().filter(|cache| !cache.rerouted) {
+                let old = &cache.report()["scenarios"]["corners"][name];
+                if view.same_clock_paths(old) {
+                    summary.retain(name, old)?;
+                    cache.reused_corners.push(name.clone());
+                    continue;
+                }
+            }
+            let corner_report =
+                report::evaluate(name, model, &view, circuit, &wiring, constraints, plan)?;
+            summary.add(name, corner_report);
+        }
+        let mut checks = summary.finish();
+        if let Some(network) = network {
+            checks["network"] = network;
+        }
+        checks["source"] = json!(model.source);
+        checks["routes"] = json!(routes
+            .iter()
+            .map(|path| path.iter().map(|&(name, _)| name).collect::<Vec<_>>())
+            .collect::<Vec<_>>());
+        result["scenarios"] = checks;
+        Ok(result)
     }
-    let mut checks = summary.finish();
-    if let Some(network) = network {
-        checks["network"] = network;
-    }
-    checks["source"] = json!(model.source);
-    checks["routes"] = json!(routes
-        .iter()
-        .map(|path| path.iter().map(|&(name, _)| name).collect::<Vec<_>>())
-        .collect::<Vec<_>>());
-    result["scenarios"] = checks;
-    Ok(result)
 }
 
 type Window = Option<[i64; 2]>;

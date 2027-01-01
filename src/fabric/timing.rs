@@ -7,6 +7,9 @@ pub use composite::Composite;
 mod paths;
 mod routing;
 mod scenarios;
+pub(super) use scenarios::Prepared;
+#[cfg(test)]
+pub(super) use scenarios::PREPARATIONS;
 pub use scenarios::{analyze_bound, objectives, ClockPlan, Objectives, Scenarios};
 
 use super::{Cell, Circuit, Device, Graph, Layout, Net, Wire};

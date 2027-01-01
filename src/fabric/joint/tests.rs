@@ -32,10 +32,12 @@ fn selection_and_winner_verification_read_the_physical_rules_once() {
             > 1
     );
     READS.set(0);
+    crate::fabric::timing::PREPARATIONS.set(0);
     let winner = view
         .run(&desc, &pads(), 1, Some(Profile::Balanced2))
         .unwrap();
     assert_eq!(winner.image, [0x6f]);
+    assert_eq!(crate::fabric::timing::PREPARATIONS.get(), 1);
     assert_eq!(READS.get(), 1);
 }
 

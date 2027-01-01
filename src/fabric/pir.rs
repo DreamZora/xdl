@@ -206,6 +206,7 @@ type Checked<'a> = (Configuration<'a>, Value, BTreeMap<String, u64>);
 struct Checks<'a> {
     bindings: &'a Value,
     rules: Option<Decisions<'a>>,
+    timing: std::cell::OnceCell<Result<timing::Prepared, String>>,
 }
 
 impl<'a> Checks<'a> {
@@ -215,7 +216,11 @@ impl<'a> Checks<'a> {
         } else {
             Some(Decisions::new(fabric.device, fabric.graph, bindings)?)
         };
-        Ok(Self { bindings, rules })
+        Ok(Self {
+            bindings,
+            rules,
+            timing: std::cell::OnceCell::new(),
+        })
     }
 
     fn physical<'p>(
@@ -253,14 +258,27 @@ impl<'a> Checks<'a> {
     ) -> Result<Checked<'p>, String> {
         let (checked, occupied) = self.physical(problem, layout)?;
         let p = &checked.physical.problem;
-        let analysis = timing::analyze_bound(
-            p.fabric.device,
-            p.fabric.graph,
-            p.circuit,
-            checked.layout(),
-            constraints,
-            self.bindings,
-        )?;
+        let analysis = if self.rules.is_some() {
+            self.timing
+                .get_or_init(|| timing::Prepared::read(self.bindings))
+                .as_ref()
+                .map_err(Clone::clone)?
+                .analyze(
+                    p.fabric.device,
+                    p.fabric.graph,
+                    p.circuit,
+                    checked.layout(),
+                    constraints,
+                )?
+        } else {
+            timing::analyze(
+                p.fabric.device,
+                p.fabric.graph,
+                p.circuit,
+                checked.layout(),
+                constraints,
+            )?
+        };
         Ok((checked, analysis, occupied))
     }
 }
