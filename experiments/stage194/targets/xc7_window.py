@@ -269,6 +269,9 @@ def main():
                 from . import xc7_link
                 sample = report["cross_region"] = {"status": "failed"}
                 xc7_link.exercise(args.xumi, args.report.parent / "xc7-link", sample)
+                from . import xc7_storage
+                sample = report["storage"] = {"status": "failed"}
+                xc7_storage.exercise(args.xumi, args.report.parent / "xc7-storage", sample)
         except Exception as exc:
             sample["failure"] = str(exc)
             save_report(args.report, json.dumps(report, indent=2) + "\n")

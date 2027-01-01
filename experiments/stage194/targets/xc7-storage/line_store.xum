@@ -1,0 +1,13 @@
+module line_store(
+    in clk: clock, in we: bit @store,
+    in addr: uint[10] @store, in data: uint[18] @store,
+    out value: uint[18] @store
+) {
+    domain store = rising(clk) reset none
+    sync store {
+        ram rows: uint[18] depth 1024 init DATA
+        port held = read_old(rows, addr, !we)
+        write rows(addr, data, we)
+        drive value = held
+    }
+}
