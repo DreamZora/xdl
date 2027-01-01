@@ -312,3 +312,82 @@ fn falling_ram_writes_use_the_high_pulse_and_only_matching_arcs() {
     assert_eq!(path(&report, 4, "WE")["budget_ps"], "90");
     assert_eq!(path(&report, 4, "RE")["slack_ps"], "180");
 }
+
+/// All data steps are in net 1. Their global ordinals are 1..=n:
+/// the clock uses the first ordinal, and its delay cannot be borrowed.
+fn chain(delays: &[u32]) -> Example {
+    let mut d = Example::new();
+    d.cell("clock", "clk", &[], &[("O", 0, 0)]);
+    d.cell("dff", "src", &[("CLK", 0, 1)], &[("Q", 1, 2)]);
+    d.cell(
+        "dff",
+        "dst",
+        &[("CLK", 0, 1), ("D", 1, delays.len() as u32 + 2)],
+        &[],
+    );
+    d.edge(0, 0, 1, 33);
+    for (index, &ps) in delays.iter().enumerate() {
+        d.edge(1, index as u32 + 2, index as u32 + 3, ps);
+    }
+    d
+}
+
+#[test]
+fn adjacent_ownership_is_per_sink_and_charged_exactly_once() {
+    let limits = ir(250);
+    let mut d = chain(&[0, 40, 35, 0]);
+    d.cell("dff", "tap", &[("CLK", 0, 1), ("D", 1, 3)], &[]);
+    let original = d.analyze(&limits);
+    d.device.timing.composite.next.push((1, 1));
+    d.device.timing.composite.previous.push((4, 1));
+    let report = d.analyze(&limits);
+    assert_eq!(path(&report, 2, "D")["delay_ps"], 135);
+    assert_eq!(path(&report, 3, "D")["status"], "missing_delay");
+    let wires = report["routes"].as_array().unwrap();
+    let data = wires
+        .iter()
+        .find(|r| r["to"] == 2 && r["to_pin"] == "D")
+        .unwrap();
+    assert_eq!(data["covered"], json!([[[2, 0], [3, 0]], [[5, 0], [4, 0]]]));
+    assert_eq!(report["coverage"]["covered_steps"], 2);
+    d.device.timing.composite = Default::default();
+    assert_eq!(d.analyze(&limits), original);
+}
+
+#[test]
+fn zero_cycles_and_contested_owners_remain_missing() {
+    for steps in [&[0, 0][..], &[0, 12, 0][..]] {
+        let mut d = chain(steps);
+        d.device.timing.composite.next.push((1, 1));
+        d.device
+            .timing
+            .composite
+            .previous
+            .push((steps.len() as u32, 1));
+        let report = d.analyze(&ir(250));
+        let route = report["routes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|r| r["to_pin"] == "D")
+            .unwrap();
+        assert_eq!(route["missing"].as_array().unwrap().len(), 2);
+        assert_eq!(route["covered"], json!([]));
+        assert!(path(&report, 2, "D")["slack_ps"].is_null());
+    }
+}
+
+#[test]
+fn malformed_composite_declarations_are_rejected_before_analysis() {
+    let mut d = chain(&[0, 25]);
+    for ranges in [
+        json!({"next":[[1,0]]}),
+        json!({"next":[[1,1],[1,1]]}),
+        json!({"next":[[1,1]],"previous":[[1,1]]}),
+        json!({"previous":[[1,4294967295u32]]}),
+        json!({"next":[[2,1]]}),
+    ] {
+        d.device.timing.composite = serde_json::from_value(ranges).unwrap();
+        assert!(analyze(&d.device, &d.graph, &d.circuit, &d.layout, &ir(250)).is_err());
+    }
+}

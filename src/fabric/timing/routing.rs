@@ -1,6 +1,41 @@
+use super::composite::{Index, Owner};
 use super::{Circuit, Device, Graph, Layout, Net, Wire};
 use serde::Serialize;
 use std::collections::{BTreeMap, HashMap};
+
+type Hop = (Wire, usize);
+
+#[derive(Clone, Copy)]
+struct Step {
+    hop: Hop,
+    ps: u32,
+    owner: Owner,
+}
+
+// The neighboring timing arc must occur in this very path, not just on
+// another branch of the tree. Reject chains and ambiguous sharing.
+fn charged_to(steps: &[Step], index: usize) -> Option<Hop> {
+    let adjacent = match steps[index].owner {
+        Owner::Independent => return None,
+        Owner::Previous => {
+            let before = index.checked_sub(1)?;
+            if before > 0 && steps[before - 1].owner == Owner::Next {
+                return None;
+            }
+            before
+        }
+        Owner::Next => {
+            if steps
+                .get(index + 2)
+                .is_some_and(|s| s.owner == Owner::Previous)
+            {
+                return None;
+            }
+            index + 1
+        }
+    };
+    steps.get(adjacent).filter(|s| s.ps != 0).map(|s| s.hop)
+}
 
 #[derive(Serialize)]
 pub(super) struct Route<'a> {
@@ -12,7 +47,8 @@ pub(super) struct Route<'a> {
     pub wire: Wire,
     pub delay_ps: Option<i64>,
     pub switches: usize,
-    pub missing: Vec<(Wire, usize)>,
+    pub missing: Vec<Hop>,
+    pub covered: Vec<(Hop, Hop)>,
 }
 
 pub(super) struct Wiring<'a> {
@@ -28,6 +64,7 @@ impl<'a> Wiring<'a> {
         circuit: &'a Circuit,
         layout: &Layout,
     ) -> Result<Self, String> {
+        let index = Index::read(graph, &device.timing.composite)?;
         let mut clocks = BTreeMap::new();
         let mut drivers = BTreeMap::new();
         let mut previous = HashMap::new();
@@ -59,9 +96,17 @@ impl<'a> Wiring<'a> {
                     .get(from as usize)
                     .and_then(|list| list.get(id))
                     .ok_or_else(|| format!("net {net}: missing switch {from}:{id}"))?;
-                previous.insert((net, edge.to), (from, id, edge.delay_ps));
+                previous.insert(
+                    (net, edge.to),
+                    Step {
+                        hop: (from, id),
+                        ps: edge.delay_ps,
+                        owner: index.get(from, id),
+                    },
+                );
             }
         }
+        let mut steps = Vec::new();
         for (index, cell) in circuit.cells.iter().enumerate() {
             for (pin, &net) in &cell.inputs {
                 let &(from, from_pin, driver) = drivers
@@ -69,24 +114,30 @@ impl<'a> Wiring<'a> {
                     .ok_or_else(|| format!("net {net}: missing driver"))?;
                 let wire = wire_at(index, pin)?;
                 let mut cursor = wire;
-                let mut switches = 0;
-                let mut missing = Vec::new();
-                let mut delay = 0i64;
+                steps.clear();
                 while cursor != driver {
-                    let &(parent, id, ps) = previous.get(&(net, cursor)).ok_or_else(|| {
+                    let &step = previous.get(&(net, cursor)).ok_or_else(|| {
                         format!("net {net}: missing timing route to {index}.{pin}")
                     })?;
-                    switches += 1;
-                    if switches > previous.len() {
+                    steps.push(step);
+                    if steps.len() > previous.len() {
                         return Err(format!("net {net}: cyclic route"));
                     }
-                    if ps == 0 {
-                        missing.push((parent, id));
-                    }
-                    delay += i64::from(ps);
-                    cursor = parent;
+                    cursor = step.hop.0;
                 }
-                missing.reverse();
+                steps.reverse();
+                let mut delay = 0i64;
+                let mut covered = Vec::new();
+                let mut missing = Vec::new();
+                for (n, step) in steps.iter().enumerate() {
+                    if step.ps > 0 {
+                        delay += i64::from(step.ps);
+                    } else if let Some(owner) = charged_to(&steps, n) {
+                        covered.push((step.hop, owner));
+                    } else {
+                        missing.push(step.hop);
+                    }
+                }
                 sinks[index].insert(pin.as_str(), routes.len());
                 routes.push(Route {
                     net,
@@ -96,8 +147,9 @@ impl<'a> Wiring<'a> {
                     to_pin: pin,
                     wire,
                     delay_ps: missing.is_empty().then_some(delay),
-                    switches,
+                    switches: steps.len(),
                     missing,
+                    covered,
                 });
             }
         }

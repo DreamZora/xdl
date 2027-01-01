@@ -1,5 +1,7 @@
 //! Maximum data delay on the routed design. The clock network is inventoried
 //! separately: a common ideal reference is not a measured clock skew.
+mod composite;
+pub use composite::Composite;
 mod paths;
 mod routing;
 
@@ -17,6 +19,8 @@ use std::collections::{BTreeMap, VecDeque};
 pub struct Model {
     pub source: String,
     pub cells: BTreeMap<String, CellDelays>,
+    #[serde(default)]
+    pub composite: Composite,
 }
 
 /// Per-mode device data in integer ps. Setup is signed; propagation is positive.
@@ -288,7 +292,11 @@ pub fn analyze(
     constraints: &TimingIr,
 ) -> Result<Value, String> {
     let model = &device.timing;
-    if !model.cells.is_empty() && model.source.trim().is_empty() {
+    if (!model.cells.is_empty()
+        || !model.composite.previous.is_empty()
+        || !model.composite.next.is_empty())
+        && model.source.trim().is_empty()
+    {
         return Err("device timing table lacks a source".into());
     }
     let mut analysis = Analysis {
@@ -309,6 +317,7 @@ pub fn analyze(
     }
     let coverage = json!({
         "routes":routes.len(),"missing_routes":routes.iter().filter(|r|r.delay_ps.is_none()).count(),
+        "covered_steps":routes.iter().map(|r|r.covered.len()).sum::<usize>(),
         "arcs":arcs.len(),"missing_arcs":arcs.iter().filter(|a|a.delay_ps.is_none()).count(),
         "paths":paths.len(),"missing_paths":paths.iter().filter(|p|p.delay_ps.is_none()).count(),
         "negative_slack":paths.iter().filter(|p|p.status=="negative_slack").count(),
