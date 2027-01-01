@@ -120,8 +120,8 @@ impl Device {
             let (settings, tail) = rest.split_at(count as usize * 4);
             bytes = tail;
             let start = u32::try_from(writes.len()).map_err(|_| "too many switch settings")?;
-            for chunk in settings.chunks_exact(4) {
-                let v = u32::from_le_bytes(chunk.try_into().unwrap());
+            for chunk in settings.as_chunks::<4>().0 {
+                let v = u32::from_le_bytes(*chunk);
                 if v >> 1 >= self.bits {
                     return Err(format!(
                         "switch {from} -> {to}: bit {} out of range",
