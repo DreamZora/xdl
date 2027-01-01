@@ -1,0 +1,9 @@
+{
+  "part":"restricted_pfb","package":"logic_model",
+  "pins":{
+    "clk":"clk", "we":"we", "f":"f",
+    "x[0]":"x0", "x[1]":"x1", "x[2]":"x2", "x[3]":"x3", "x[4]":"x4", "x[5]":"x5",
+    "data[0]":"d0", "data[1]":"d1", "data[2]":"d2", "data[3]":"d3",
+    "q[0]":"q0", "q[1]":"q1", "q[2]":"q2", "q[3]":"q3"
+  }
+}

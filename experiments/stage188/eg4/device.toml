@@ -1,0 +1,434 @@
+# Synthetic one-block model. Addresses and timing are local to this test.
+schema = 2
+part = "restricted_pfb"
+package = "logic_model"
+revision = "pair-r1"
+requires = ["memory", "register", "logic", "routing", "pools", "timing", "scenarios"]
+timing_source = "synthetic bracketed delays, ps"
+bits = 208
+pools = {M=2, L=2, ff=8, trunk=1, writer=1}
+resources = [
+    "M0", "M1", "L0", "L1", "control", "ff0", "ff1", "ff2", "ff3", "ff4", "ff5", "ff6", "ff7",
+    "clk", "we", "x0", "x1", "x2", "x3", "x4", "x5", "d0", "d1", "d2", "d3", "q0", "q1", "q2", "q3", "f"
+]
+wires = [
+    "clk", "we", "x0", "x1", "x2", "x3", "x4", "x5", "d0", "d1", "d2", "d3", "q0", "q1", "q2", "q3", "f",
+    "previous", "permit", "write", "enable", "shared", "logic", "address",
+    "pair", "first", "last", "saved0", "saved1", "saved2", "saved3"
+]
+
+[recipe]
+order = "msb"
+crc = "ccitt_false"
+frames = [{source=[0,26]}]
+
+[modes.source]
+role = "input"
+output = "p"
+
+[modes.sink]
+role = "output"
+input = "p"
+
+[modes.reference]
+role = "clock"
+output = "p"
+
+[modes.history]
+role = "register"
+clock = "c"
+edge = "rising"
+input = "d"
+output = "q"
+
+# The external register bank samples the asynchronous output only during a
+# read. A write or a pending write suppresses sampling in this experiment.
+[modes.bank]
+role = "memory"
+depth = 16
+width = 4
+behavior = "shared_hold"
+ports = {type="shared", clock="beat", enable="open", address=["a0","a1","a2","a3"]}
+write_enable = "save"
+write_active_high = true
+data = ["d0","d1","d2","d3"]
+output = ["q0","q1","q2","q3"]
+init = {start=0}
+
+[modes.qualify]
+role = "logic"
+inputs = ["request","previous"]
+output = "out"
+result = "permit"
+nodes = [{name="permit", op="table", address=["request","previous"], start=0}]
+
+[modes.pair]
+role = "logic"
+inputs = ["a","b","c","d","e","f"]
+output = "out"
+result = "value"
+nodes = [
+    {name="m00", op="table", address=["a","b","c","d"], start=0},
+    {name="m01", op="table", address=["a","b","c","d"], start=16},
+    {name="m10", op="table", address=["a","b","c","d"], start=32},
+    {name="m11", op="table", address=["a","b","c","d"], start=48},
+    {name="m0", op="mux", low="m00", high="m01", select="e"},
+    {name="m1", op="mux", low="m10", high="m11", select="e"},
+    {name="value", op="mux", low="m0", high="m1", select="f"}
+]
+
+[modes.single]
+role = "logic"
+inputs = ["a","b","c","d","e","f"]
+output = "out"
+result = "value"
+nodes = [
+    {name="lower", op="table", address=["a","b","c","d","e"], start=0},
+    {name="upper", op="table", address=["a","b","c","d","e"], start=32},
+    {name="value", op="mux", low="lower", high="upper", select="f"}
+]
+
+[[sites]]
+name = "both_m"
+mode = "pair"
+x = 1
+y = 0
+resources = ["M0","M1"]
+claims = {M=2}
+pins = {a="logic",b="x1",c="x2",d="x3",e="x4",f="x5",out="pair"}
+base = 0
+
+[[sites]]
+name = "first_l"
+mode = "single"
+x = 1
+y = 2
+resources = ["L0"]
+claims = {L=1}
+pins = {a="logic",b="x1",c="x2",d="x3",e="x4",f="x5",out="first"}
+base = 64
+
+[[sites]]
+name = "last_l"
+mode = "single"
+x = 1
+y = 3
+resources = ["L1"]
+claims = {L=1}
+pins = {a="logic",b="x1",c="x2",d="x3",e="x4",f="x5",out="last"}
+base = 128
+
+[[sites]]
+name = "storage"
+mode = "bank"
+x = 1
+y = 0
+resources = ["M0","M1","control","ff0","ff1","ff2","ff3"]
+claims = {M=2,ff=4}
+pins = {beat="clk", open="enable", save="write", a0="address", a1="x1", a2="x2", a3="x3", d0="d0", d1="d1", d2="d2", d3="d3", q0="saved0", q1="saved1", q2="saved2", q3="saved3"}
+base = 0
+writes = [{bit=192,value=true}, {bit=199,value=true}]
+
+[[sites]]
+name = "write_control"
+mode = "qualify"
+x = 1
+y = 2
+resources = ["L0"]
+claims = {L=1}
+pins = {request="we",previous="previous",out="permit"}
+base = 64
+
+[[sites]]
+name = "write_history"
+mode = "history"
+x = 1
+y = 2
+resources = ["ff4"]
+claims = {ff=1}
+pins = {c="clk",d="we",q="previous"}
+writes = [{bit=193,value=true}]
+
+[[sites]]
+name = "pin_clk"
+mode = "reference"
+x = 0
+y = 0
+resources = ["clk"]
+pad = "clk"
+pins = {p="clk"}
+
+[[sites]]
+name = "pin_we"
+mode = "source"
+x = 0
+y = 1
+resources = ["we"]
+pad = "we"
+pins = {p="we"}
+
+[[sites]]
+name = "pin_f"
+mode = "sink"
+x = 2
+y = 2
+resources = ["f"]
+pad = "f"
+pins = {p="f"}
+
+[[sites]]
+name = "pin_x0"
+mode = "source"
+x = 0
+y = 3
+resources = ["x0"]
+pad = "x0"
+pins = {p="x0"}
+
+[[sites]]
+name = "pin_x1"
+mode = "source"
+x = 0
+y = 4
+resources = ["x1"]
+pad = "x1"
+pins = {p="x1"}
+
+[[sites]]
+name = "pin_x2"
+mode = "source"
+x = 0
+y = 5
+resources = ["x2"]
+pad = "x2"
+pins = {p="x2"}
+
+[[sites]]
+name = "pin_x3"
+mode = "source"
+x = 0
+y = 6
+resources = ["x3"]
+pad = "x3"
+pins = {p="x3"}
+
+[[sites]]
+name = "pin_x4"
+mode = "source"
+x = 0
+y = 7
+resources = ["x4"]
+pad = "x4"
+pins = {p="x4"}
+
+[[sites]]
+name = "pin_x5"
+mode = "source"
+x = 0
+y = 8
+resources = ["x5"]
+pad = "x5"
+pins = {p="x5"}
+
+[[sites]]
+name = "pin_d0"
+mode = "source"
+x = 0
+y = 9
+resources = ["d0"]
+pad = "d0"
+pins = {p="d0"}
+
+[[sites]]
+name = "pin_d1"
+mode = "source"
+x = 0
+y = 10
+resources = ["d1"]
+pad = "d1"
+pins = {p="d1"}
+
+[[sites]]
+name = "pin_d2"
+mode = "source"
+x = 0
+y = 11
+resources = ["d2"]
+pad = "d2"
+pins = {p="d2"}
+
+[[sites]]
+name = "pin_d3"
+mode = "source"
+x = 0
+y = 12
+resources = ["d3"]
+pad = "d3"
+pins = {p="d3"}
+
+[[sites]]
+name = "pin_q0"
+mode = "sink"
+x = 2
+y = 13
+resources = ["q0"]
+pad = "q0"
+pins = {p="q0"}
+
+[[sites]]
+name = "pin_q1"
+mode = "sink"
+x = 2
+y = 14
+resources = ["q1"]
+pad = "q1"
+pins = {p="q1"}
+
+[[sites]]
+name = "pin_q2"
+mode = "sink"
+x = 2
+y = 15
+resources = ["q2"]
+pad = "q2"
+pins = {p="q2"}
+
+[[sites]]
+name = "pin_q3"
+mode = "sink"
+x = 2
+y = 16
+resources = ["q3"]
+pad = "q3"
+pins = {p="q3"}
+
+[[switches]]
+name = "allow"
+from = "permit"
+to = "enable"
+writes = [{bit=194,value=true}]
+claims = {writer=1}
+
+[[switches]]
+name = "store"
+from = "we"
+to = "write"
+writes = [{bit=195,value=true}]
+
+[[switches]]
+name = "trunk"
+from = "x0"
+to = "shared"
+writes = [{bit=196,value=true}]
+claims = {trunk=1}
+share = "address_low"
+
+[[switches]]
+name = "logic"
+from = "shared"
+to = "logic"
+writes = [{bit=197,value=true}]
+claims = {trunk=1}
+share = "address_low"
+
+[[switches]]
+name = "address"
+from = "shared"
+to = "address"
+writes = [{bit=198,value=true}]
+claims = {trunk=1}
+share = "address_low"
+
+[[switches]]
+name = "exit_m"
+from = "pair"
+to = "f"
+writes = [{bit=200,value=true}]
+
+[[switches]]
+name = "exit_l0"
+from = "first"
+to = "f"
+writes = [{bit=201,value=true}]
+
+[[switches]]
+name = "exit_l1"
+from = "last"
+to = "f"
+writes = [{bit=202,value=true}]
+
+[[switches]]
+name = "read0"
+from = "saved0"
+to = "q0"
+writes = [{bit=203,value=true}]
+
+[[switches]]
+name = "read1"
+from = "saved1"
+to = "q1"
+writes = [{bit=204,value=true}]
+
+[[switches]]
+name = "read2"
+from = "saved2"
+to = "q2"
+writes = [{bit=205,value=true}]
+
+[[switches]]
+name = "read3"
+from = "saved3"
+to = "q3"
+writes = [{bit=206,value=true}]
+
+[scenarios]
+source = "synthetic min/max fixture, ps"
+hold_scale_ps = 5
+pulse_scale_ps = 5
+
+[scenarios.corners.bench.switches]
+allow = [3,7]
+store = [3,7]
+trunk = [3,7]
+logic = [3,7]
+address = [3,7]
+exit_m = [3,7]
+exit_l0 = [3,7]
+exit_l1 = [3,7]
+read0 = [3,7]
+read1 = [3,7]
+read2 = [3,7]
+read3 = [3,7]
+
+[scenarios.corners.bench.cells]
+reference.comb.PAD.p = [5,10]
+source.comb.PAD.p = [5,10]
+sink.comb.p.PAD = [5,10]
+history.setup.d = 10
+history.hold.d = 2
+history.tcq.q = [20,40]
+history.pulse.c = [20,20]
+qualify.comb.request.out = [10,20]
+qualify.comb.previous.out = [10,20]
+
+[scenarios.corners.bench.cells.pair.comb]
+a.out = [12,35]
+b.out = [12,35]
+c.out = [12,35]
+d.out = [12,35]
+e.out = [12,35]
+f.out = [12,35]
+
+[scenarios.corners.bench.cells.single.comb]
+a.out = [10,30]
+b.out = [10,30]
+c.out = [10,30]
+d.out = [10,30]
+e.out = [10,30]
+f.out = [10,30]
+
+[scenarios.corners.bench.cells.bank]
+pulse = {beat=[20,20]}
+tcq = {q0=[20,40], q1=[20,40], q2=[20,40], q3=[20,40]}
+setup = {open=10, save=10, a0=10, a1=10, a2=10, a3=10, d0=10, d1=10, d2=10, d3=10}
+hold = {open=2, save=2, a0=2, a1=2, a2=2, a3=2, d0=2, d1=2, d2=2, d3=2}

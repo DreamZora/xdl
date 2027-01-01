@@ -1,0 +1,24 @@
+module pair(in clk: clock, in x: uint[6] @core, in we: bit @core,
+            in data: uint[4] @core, out f: bit @core, out q: uint[4] @core) {
+    timing {
+        clock clk = period(1000ps)
+        input x relative rising(clk) min 30ps max 50ps
+        input we relative rising(clk) min 30ps max 50ps
+        input data relative rising(clk) min 30ps max 50ps
+        output f relative rising(clk) min 10ps max 50ps
+        output q relative rising(clk) min 10ps max 50ps
+    }
+    domain core = rising(clk) reset none
+    sync core {
+        reg previous: bit
+        ram words: uint[4] depth 16 init DATA
+        let address = slice(x, 3, 0)
+        let fetch = !(we | previous)
+        port saved = read_old(words, address, fetch)
+        write words(address, data, we)
+        next previous = we
+        drive q = saved
+        drive f = (bit_at(x, 0) & bit_at(x, 1)) ^ bit_at(x, 2)
+                ^ bit_at(x, 3) ^ bit_at(x, 4) ^ bit_at(x, 5)
+    }
+}
