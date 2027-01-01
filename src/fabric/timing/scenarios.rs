@@ -2,7 +2,7 @@
 //! endpoint contract and constraints; a missing bound is never a zero delay.
 mod model;
 mod report;
-pub use model::Scenarios;
+pub use model::{ClockPlan, Scenarios};
 pub use report::{objectives, Objectives};
 
 use super::{
@@ -23,7 +23,10 @@ pub fn analyze_bound(
     constraints: &TimingIr,
     bindings: &Value,
 ) -> Result<Value, String> {
-    if bindings["schema"] == 1 || bindings.is_null() {
+    if bindings.is_null() || bindings["schema"] == 1 {
+        if !bindings["clock_plan"].is_null() {
+            return Err("clock_plan requires schema 2 timing scenarios".into());
+        }
         return analyze(device, graph, circuit, layout, constraints);
     }
     if bindings["schema"] != 2 {
@@ -58,8 +61,28 @@ pub fn analyze_bound(
     let base = Analysis::new(Pass::Placed(&tables), circuit, &wiring);
     let mut result = estimate(&device.timing, base, constraints)?;
     let Some(model) = &bound.scenarios else {
+        if bound.clock_plan.is_some() {
+            return Err("clock_plan requires timing scenarios".into());
+        }
         return Ok(result);
     };
+    let no_plan = ClockPlan::default();
+    let plan = bound.clock_plan.as_ref().unwrap_or(&no_plan);
+    for (name, release) in &plan.releases {
+        if release.min_ps > release.max_ps
+            || !constraints.clocks.contains_key(&release.clock)
+            || constraints.io.contains_key(name)
+        {
+            return Err(format!("{name}: invalid or conflicting release budget"));
+        }
+        if !wiring.routes.iter().any(|r| {
+            r.to_pin == "ARST"
+                && circuit.cells[r.from].kind == "input"
+                && circuit.cells[r.from].name == *name
+        }) {
+            return Err(format!("{name}: no direct asynchronous reset load"));
+        }
+    }
     model.check(device, &bound)?;
     let names: BTreeMap<_, _> = bound
         .switches
@@ -109,7 +132,8 @@ pub fn analyze_bound(
             clocks: BTreeMap::new(),
         };
         view.bind_routes(&wiring, &routes, corner, &bits);
-        let corner_report = report::evaluate(name, model, &view, circuit, &wiring, constraints)?;
+        let corner_report =
+            report::evaluate(name, model, &view, circuit, &wiring, constraints, plan)?;
         summary.add(name, corner_report);
     }
     let mut checks = summary.finish();
@@ -209,6 +233,8 @@ impl View<'_> {
         let table = table?;
         let side = usize::from(!early);
         match kind {
+            "recovery" if early => Some(-i64::from(*table.removal.get(mode.physical(from))?)),
+            "recovery" => Some(i64::from(*table.recovery.get(mode.physical(from))?)),
             "setup" if early => Some(-i64::from(*table.hold.get(mode.physical(from))?)),
             "setup" => Some(i64::from(*table.setup.get(mode.physical(from))?)),
             "tcq" => Some(i64::from(table.tcq.get(mode.physical(to))?[side])),

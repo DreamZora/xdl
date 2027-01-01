@@ -409,3 +409,38 @@ fn earliest_and_latest_may_follow_different_branches() {
     assert_eq!(metrics.slacks.len(), 6);
     assert_eq!(metrics.missing.len(), 2);
 }
+
+#[test]
+fn asynchronous_release_is_not_a_data_setup_arc() {
+    let mut design = Fixture::sequential();
+    design.cell("receive", "rst", &[], &[("O", 5, 11)]);
+    let modes = &mut design.bindings["modes"];
+    modes["reset"] = modes["register"].clone();
+    modes["reset"]["ports"]["ARST"] = json!("clear");
+    design.bindings["sites"][4]["mode"] = json!("reset");
+    design.device.sites[4].pins.insert("ARST".into(), 12);
+    design.circuit.cells[4].inputs.insert("ARST".into(), 5);
+    let cells = &mut design.bindings["scenarios"]["corners"]["slow"]["cells"];
+    cells["reset"] = cells["register"].clone();
+    cells["reset"]["recovery"] = json!({"clear":11});
+    cells["reset"]["removal"] = json!({"clear":4});
+    design.route(5, 11, 12, "reset_arrival", [6, 17]);
+    design.bindings["clock_plan"] =
+        json!({"releases":{"rst":{"clock":"clk","rising":true,"min_ps":10,"max_ps":30}}});
+    for (kind, rising) in [("adff_high_0", false), ("adff_low_1", true)] {
+        design.bindings["modes"]["reset"]["kind"] = json!(kind);
+        design.device.sites[4].kind = kind.into();
+        design.circuit.cells[4].kind = kind.into();
+        let report = design.report();
+        let recovery = row(&report, "slow", "end", "recovery");
+        assert_eq!(recovery["slack_ps"], "144");
+        assert_eq!(recovery["path"]["release_rising"], rising);
+        assert_eq!(row(&report, "slow", "end", "removal")["slack_ps"], "-5");
+        assert_eq!(row(&report, "slow", "end", "setup")["slack_ps"], "84");
+    }
+    let removal = &mut design.bindings["scenarios"]["corners"]["slow"]["cells"]["reset"]["removal"];
+    *removal = json!({});
+    assert!(row(&design.report(), "slow", "end", "removal")["slack_ps"].is_null());
+    design.bindings["clock_plan"] = Value::Null;
+    assert!(row(&design.report(), "slow", "end", "recovery")["slack_ps"].is_null());
+}

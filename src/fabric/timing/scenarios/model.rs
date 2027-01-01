@@ -1,11 +1,27 @@
 //! Device facts are keyed by mode and physical terminal. Logical names only
 //! occur at the boundary to the normalized circuit and route graph.
-use super::super::{CellDelays, Device, Wire};
+use super::super::{register, CellDelays, Device, Wire};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 
 pub(super) type Range = [u32; 2];
+
+/// Explicit board constraints; device tables may not decide project timing.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct ClockPlan {
+    pub(super) releases: BTreeMap<String, Release>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct Release {
+    pub clock: String,
+    pub rising: bool,
+    pub min_ps: i64,
+    pub max_ps: i64,
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -43,6 +59,8 @@ pub(super) struct Delays {
     pub tcq: BTreeMap<String, Range>,
     pub setup: BTreeMap<String, i32>,
     pub hold: BTreeMap<String, i32>,
+    pub recovery: BTreeMap<String, i32>,
+    pub removal: BTreeMap<String, i32>,
     /// [minimum high width, minimum low width].
     pub pulse: BTreeMap<String, [u32; 2]>,
 }
@@ -53,6 +71,7 @@ pub(super) struct Bindings {
     pub sites: Vec<Site>,
     pub switches: Vec<Switch>,
     pub scenarios: Option<Scenarios>,
+    pub clock_plan: Option<ClockPlan>,
 }
 
 #[derive(Deserialize)]
@@ -103,7 +122,7 @@ fn propagation(at: &str, delay: Range) -> Result<(), String> {
 impl Delays {
     fn validate(&self, at: &str, mode: &Mode) -> Result<(), String> {
         let port = |pin: &str, role: &str| {
-            if mode.kind == "dff" && mode.ports.get(role).is_some_and(|p| p == pin) {
+            if register(&mode.kind) && mode.ports.get(role).is_some_and(|p| p == pin) {
                 Ok(())
             } else {
                 Err(format!("{at}: invalid {role} timing pin {pin}"))
@@ -116,6 +135,9 @@ impl Delays {
         for pin in self.setup.keys().chain(self.hold.keys()) {
             port(pin, "D")?;
         }
+        for pin in self.recovery.keys().chain(self.removal.keys()) {
+            port(pin, "ARST")?;
+        }
         for pin in self.pulse.keys() {
             port(pin, "CLK")?;
         }
@@ -123,7 +145,11 @@ impl Delays {
             let valid = match mode.kind.as_str() {
                 "output" => from == mode.physical("I"),
                 "clock" | "input" => from == "PAD",
-                "dff" => false,
+                kind if register(kind) => false,
+                kind if kind.starts_with("product:") => mode
+                    .ports
+                    .iter()
+                    .any(|(pin, name)| !pin.starts_with('Q') && name == from),
                 _ => mode
                     .ports
                     .iter()
@@ -132,13 +158,16 @@ impl Delays {
             if !valid || outputs.is_empty() {
                 return Err(format!("{at}: invalid combinational source {from}"));
             }
-            let destination = if mode.kind == "output" {
-                "PAD"
-            } else {
-                mode.physical("O")
-            };
             for (to, delay) in outputs {
-                if to != destination {
+                let valid_output = match mode.kind.as_str() {
+                    "output" => to == "PAD",
+                    kind if kind.starts_with("product:") => mode
+                        .ports
+                        .iter()
+                        .any(|(pin, name)| pin.starts_with('Q') && name == to),
+                    _ => to == mode.physical("O"),
+                };
+                if !valid_output {
                     return Err(format!("{at}: invalid combinational destination {to}"));
                 }
                 propagation(&format!("{at}.{from}->{to}"), *delay)?;

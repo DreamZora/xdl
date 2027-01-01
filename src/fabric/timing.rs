@@ -5,7 +5,7 @@ pub use composite::Composite;
 mod paths;
 mod routing;
 mod scenarios;
-pub use scenarios::{analyze_bound, objectives, Objectives, Scenarios};
+pub use scenarios::{analyze_bound, objectives, ClockPlan, Objectives, Scenarios};
 
 use super::{Cell, Circuit, Device, Graph, Layout, Net, Wire};
 use crate::timing::TimingIr;
@@ -51,7 +51,7 @@ fn base_port(name: &str) -> &str {
 // A read-old RAM launches on the read clock, even with a shared clock net.
 fn clock_pin(cell: &Cell, pin: &str) -> Option<&'static str> {
     match cell.kind.as_str() {
-        "dff" => Some("CLK"),
+        kind if register(kind) => Some("CLK"),
         kind if kind.starts_with("ram_hold_") => Some("CLK"),
         kind if kind.starts_with("ram_old_") || kind.starts_with("ram_fall_") => {
             Some(if pin.starts_with(['R', 'Q']) {
@@ -62,6 +62,10 @@ fn clock_pin(cell: &Cell, pin: &str) -> Option<&'static str> {
         }
         _ => None,
     }
+}
+
+fn register(kind: &str) -> bool {
+    kind == "dff" || kind.starts_with("adff_")
 }
 
 fn logic(kind: &str) -> bool {
@@ -106,6 +110,7 @@ impl<'a> Analysis<'a> {
             Pass::Corner(view, early) => return view.arc(cell, kind, from, to, early),
         };
         match kind {
+            "recovery" => None,
             "setup" => table.setup.get(from).copied().map(i64::from),
             "tcq" => table
                 .tcq
@@ -255,7 +260,11 @@ impl<'a> Analysis<'a> {
         let mut next = vec![Vec::new(); pending.len()];
         let mut queue = VecDeque::new();
         for (index, cell) in self.circuit.cells.iter().enumerate() {
-            if (logic(&cell.kind) || cell.kind.starts_with("umul_")) && !cell.inputs.is_empty() {
+            if (logic(&cell.kind)
+                || cell.kind.starts_with("umul_")
+                || cell.kind.starts_with("product:"))
+                && !cell.inputs.is_empty()
+            {
                 pending[index] = cell.inputs.len();
                 for &route in self.wiring.sinks[index].values() {
                     next[self.wiring.routes[route].from].push(index);
@@ -294,9 +303,10 @@ impl<'a> Analysis<'a> {
                 } else if is_clock(pin) {
                     (Some(self.primary(cell, pin)?), None)
                 } else if let Some(clock) = clock_pin(cell, pin) {
+                    let check = if pin == "ARST" { "recovery" } else { "setup" };
                     (
                         Some(self.primary(cell, clock)?),
-                        Some(self.arc(index, "setup", pin, clock)),
+                        Some(self.arc(index, check, pin, clock)),
                     )
                 } else {
                     continue;

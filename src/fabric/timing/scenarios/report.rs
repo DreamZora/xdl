@@ -1,5 +1,5 @@
 use super::super::{base_port, Arc, Path};
-use super::{Analysis, Circuit, Pass, Scenarios, TimingIr, View, Wiring};
+use super::{Analysis, Circuit, ClockPlan, Pass, Scenarios, TimingIr, View, Wiring};
 use num_bigint::BigInt;
 use num_rational::BigRational as Ps;
 use num_traits::{Signed, Zero};
@@ -213,6 +213,7 @@ struct Context<'a> {
     circuit: &'a Circuit,
     wiring: &'a Wiring<'a>,
     ir: &'a TimingIr,
+    plan: &'a ClockPlan,
 }
 
 impl Context<'_> {
@@ -269,24 +270,46 @@ impl Context<'_> {
     fn data(&self, path: &Path<'_>, arcs: &[Arc<'_>], early: bool, evidence: &mut Evidence) {
         let from = &self.circuit.cells[path.from];
         let to = &self.circuit.cells[path.to];
-        let kind = if early { "hold" } else { "setup" };
+        let reset = path.to_pin == "ARST";
+        let kind = match (reset, early) {
+            (true, false) => "recovery",
+            (true, true) => "removal",
+            (false, false) => "setup",
+            (false, true) => "hold",
+        };
+        let mut launch_name = path.launch;
+        let mut launch_rising = path.launch_rising;
         let mut missing = BTreeSet::new();
         let mut external = Ps::zero();
         for (cell, port_kind) in [(from, "input"), (to, "output")] {
             if cell.kind == port_kind {
-                if let Some(io) = self.ir.io.get(base_port(&cell.name)) {
+                if let Some(release) = self.plan.releases.get(&cell.name).filter(|_| reset) {
+                    launch_name = Some(&release.clock);
+                    launch_rising = release.rising;
+                    external += integer(if early {
+                        release.min_ps
+                    } else {
+                        release.max_ps
+                    });
+                } else if reset {
+                    launch_name = None;
+                    missing.insert(format!(
+                        "missing asynchronous release budget for {}",
+                        cell.name
+                    ));
+                } else if let Some(io) = self.ir.io.get(base_port(&cell.name)) {
                     external += ps(if early { &io.min } else { &io.max });
                 } else {
                     missing.insert(format!("unconstrained {port_kind} {}", cell.name));
                 }
             }
         }
-        let clock = path.launch.filter(|_| path.launch == path.capture);
+        let clock = launch_name.filter(|_| launch_name == path.capture);
         let interval =
-            clock.and_then(|name| gap(self.ir, name, path.launch_rising, path.capture_rising));
+            clock.and_then(|name| gap(self.ir, name, launch_rising, path.capture_rising));
         if interval.is_none() {
             missing.insert(
-                if path.launch.is_some() && path.capture.is_some() && path.launch != path.capture {
+                if launch_name.is_some() && path.capture.is_some() && launch_name != path.capture {
                     "unrelated clocks".into()
                 } else {
                     "unconstrained timing reference".into()
@@ -306,7 +329,7 @@ impl Context<'_> {
         let mut segments = Vec::new();
         for &id in &path.arcs {
             let arc = &arcs[id];
-            let terminal = arc.kind == "setup";
+            let terminal = matches!(arc.kind, "setup" | "recovery");
             let role = if terminal { kind } else { arc.kind };
             let delay = arc.delay_ps.map(|v| if early && terminal { -v } else { v });
             if delay.is_none() {
@@ -346,13 +369,14 @@ impl Context<'_> {
             endpoint: &to.name,
             pin: path.to_pin,
             kind,
-            launch_rising: path.launch_rising,
+            launch_rising,
             capture_rising: path.capture_rising,
             reference,
             slack,
             missing,
             details: json!({"class":path.class,"from":path.from,"to":path.to,
-                "launch":path.launch,"capture":path.capture,"launch_ps":launch,"capture_ps":capture,
+                "launch":launch_name,"capture":path.capture,"launch_ps":launch,"capture_ps":capture,
+                "release_rising":reset.then(|| to.kind.starts_with("adff_low_")),
                 "skew_ps":capture.zip(launch).map(|(c,l)| c-l),
                 "external_ps":external.to_string(),"routes":path.routes,"arcs":segments}),
         });
@@ -366,6 +390,7 @@ pub(super) fn evaluate<'a>(
     circuit: &'a Circuit,
     wiring: &'a Wiring<'a>,
     ir: &'a TimingIr,
+    plan: &'a ClockPlan,
 ) -> Result<Evidence, String> {
     let context = Context {
         name,
@@ -374,6 +399,7 @@ pub(super) fn evaluate<'a>(
         circuit,
         wiring,
         ir,
+        plan,
     };
     let mut evidence = Evidence {
         routes: view.routes.clone(),
