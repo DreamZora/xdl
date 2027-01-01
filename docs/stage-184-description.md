@@ -16,7 +16,7 @@ xumi implement "$d/examples/demo.xum" --device-data "$d" --pins "$d/examples/pin
 - `schema=2`，`part`、`package`、`revision` 是非空字符串。用工程设备声明的 `[config].fabric_sha256` 锁定原始 TOML 字节；内联开关也受同一锁约束。[schema 1](../experiments/fabric/contract.md) 仍用 `device.json` 和 `switches.bin`。
 - `wires`、`resources` 是两个具名列表，分别列出导体和排他资源。可选 `regions` 为区域名列表，`pools` 为名字到正整数容量的表。同一类名字不能重复，名字不能含控制字符或首尾空白。
 - `bits` 是配置位总数，地址从 0 开始。`ones` 可列默认置一位，其余为 0。初值可以被显式清零。传输次序见 `[recipe]` 和[分区帧、条件省零与纠错](stage-191.md)。例中 `source=[0,1]` 从第 0 **位**取 1 **字节**，`order="msb"` 把地址 0 放到最高位。编制时令全部配置位为 1，检查最大载荷、条件范围及源覆盖；交付时仍须检查实际配置。
-- 可选 `requires` 是实现必须认识的能力名列表，支持 `logic`、`fixed`、`register`、`routing`、`pools`、`regions`、`timing`、`scenarios`、`groups`、`frames`、`product`、`memory`、`interfaces`。未知项、错拼字段和缺少必填项都会报错。未列入 `requires` 也不会跳过已写入的规则。
+- 可选 `requires` 是实现必须认识的能力名列表，支持 `logic`、`table_tree`、`registered_table`、`fixed`、`register`、`routing`、`pools`、`regions`、`timing`、`scenarios`、`groups`、`frames`、`product`、`memory`、`interfaces`。未知项、错拼字段和缺少必填项都会报错。未列入 `requires` 也不会跳过已写入的规则。
 
 ## 一个模式可以在多个位置实例化
 
@@ -31,6 +31,8 @@ xumi implement "$d/examples/demo.xum" --device-data "$d" --pins "$d/examples/pin
 | [`memory`](stage-190-storage.md) | 深度、位宽、读写行为、控制和数据端口 | 由端口与掩码合同决定 |
 | `fixed` | `inputs`、`output`、二态字符串 `truth` | I0 起、O |
 | `logic` | `inputs`、`output`、局部图 `nodes` 及其输出 `result` | I0 起、O |
+| [`table_tree`](stage-187-logic.md#具名表树和表内寄存) | `inputs`、`output`、表节点 `nodes` 和根表 `result` | 按叶分组的 I0 起、O |
+| [`registered_table`](stage-187-logic.md#具名表树和表内寄存) | `logic` 的字段加 `clock`、`edge="rising"` | I0 起、CLK、Q |
 
 寄存器在上升沿采样，默认没有复位脚；可声明 [`async_reset`](stage-190-reset.md) 的实际控制脚、极性和复位值。上电值没有保证。把数据脚取名 `CLK` 不会使它变成时钟。固定函数的第一个输入为行号最低位，按行号递增给出 `truth`；两个输入的与门为 `"0001"`，第一个输入为 1 且第二个为 0 的函数为 `"0100"`。无输入常量写 `inputs=[]` 和一行真值。器件可以没有可编程表。
 
@@ -65,7 +67,7 @@ nodes = [
 
 设根表 `pools={lane=2}`。站点或开关的 `claims={lane=1}` 表示占一份。需要共享同一物理通道时添加 `share="east"`。同名通道必须申请相同的非空资源组，且只有同网同极性才能共用。容量池与站点的排他资源分别检查。
 
-给出非零开关延迟或模式弧时，在根表填写 `timing_source`。时间单位为整数 ps。开关 `delay_ps=0` 或缺省表示延迟不详。模式 `arcs` 使用物理脚名，外部虚拟端点 `PAD` 保留给 I/O。输入和时钟为 PAD 到输出，输出为输入到 PAD，逻辑为输入到输出，三者都用 `kind="comb"`。寄存器示例：
+给出非零开关延迟或模式弧时，在根表填写 `timing_source`。时间单位为整数 ps。开关 `delay_ps=0` 或缺省表示延迟不详。模式 `arcs` 使用物理脚名，外部虚拟端点 `PAD` 保留给 I/O。输入和时钟为 PAD 到输出，输出为输入到 PAD，逻辑为输入到输出，三者都用 `kind="comb"`。表树使用实际输入脚到最终输出的组合弧。表内寄存使用每个地址脚到时钟的 `setup` 和时钟到寄存输出的 `tcq`，不另加组合延迟。寄存器示例：
 
 ```toml
 [modes.storage]

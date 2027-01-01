@@ -22,6 +22,20 @@ schema 2 在同一次降级中保留二元门的边界；这不要求器件提�
 - 先输出直接覆盖，再给出交换每张表最低和最高地址脚的候选。换脚与换真值行同时进行；
   闲置脚也可参与。模型须按实际引脚编号寻址，不能把输入字典依次压成连续地址。
 
+## 具名表树和表内寄存
+
+[具名描述](stage-184-description.md)也可声明紧凑包的两种结构。按实际接线选择：
+
+- [双层表树](../experiments/stage187/structures/tree/device.toml)用 `role="table_tree"`。每个叶表只输出一位供根表寻址。根与叶都用 `op="table"`，各自填写 `address` 与 `start` 或 `offsets`。`result` 指向根表，其地址位必须把每个叶表列一次。叶地址只接物理输入，所有输入恰好使用一次。表之间不能重复分配配置位。
+- [表内寄存](../experiments/stage187/structures/sampled/device.toml)用 `role="registered_table"`。局部图采用普通 `logic` 的写法，但 `output` 输出上升沿采样的状态，只有 `Q`，没有组合旁路。时钟脚和数据脚独立。输出的时钟到数据延迟与各输入的建立弧分别计量。
+
+以两张二输入叶表为例，`inputs=["A","B","C","D"]`。叶地址分别为 `["B","A"]` 和 `["C","D"]`，根地址为 `["right","left"]`。
+[编制器](../src/fabric/description/tree.rs)先按输入出现的先后次序分组，再按每张表自己的地址次序重排配置位。逻辑侧依次为 A、B、C、D，根表以左叶为最低位；物理侧左叶与根表均交换两个地址脚。共需 4+4+4=12 行，不能把它当作拥有 16 个独立配置位的任意四输入函数。[余函数约束](stage-187-gm.md#一棵树不是一张任意四输入表)仍须匹配。
+
+[寄存表选择](../src/fabric/synth/registered.rs)先在上升沿寄存器的输入锥查找能放入真实表的割，优先满足没有独立驱动或独立寄存器的需求。其余组合锥再独立覆盖。直接采样输入时可编制恒等表；需要组合抽头时，必须另有组合驱动，不得把寄存输出提前一拍使用。可行的分离候选仍保留给布局与路由。状态不跨沿移动。
+
+[两个公开器件](../experiments/stage187/structures/README.md)各只有一个逻辑位置。[镜像回放](../tests/fabric_structures.rs)按固定接线从实际字节恢复 16 行组合函数和 8 行采样函数，核对高电平改输入、下降沿保持、单行改坏和撤回。两例的手算预期分别是 `22 84` 和 `ac 81`。这些是数字判例，真实器件的资源数仍分别看 [HX8K](stage-187-ice.md) 与 [GateMate](stage-187-gm.md)。
+
 ## 搜索边界与复跑
 
 每条网至多保留 12 种割，其中保留基本门；一次调用至多返回 16 个覆盖。中间展开和物化覆盖
@@ -29,7 +43,7 @@ schema 2 在同一次降级中保留二元门的边界；这不要求器件提�
 搜索预算、物化预算与没有匹配方程。数量和行预算不限制设计总输入位数，也不构成全局无解证明。
 此搜索不枚举所有引脚排列，也不保证找到最优打包。
 
-在 GitHub Actions 从仓库根运行 `cargo test --locked --test fabric_heterogeneous --test fabric_synth`。
+在 GitHub Actions 从仓库根运行 `cargo test --locked --test fabric_heterogeneous --test fabric_synth --test fabric_registered --test fabric_structures`。
 [测试](../tests/fabric_heterogeneous.rs)逐单元重建真值地址，穷举七、九输入函数；
 对 65 位分层异或，除单热点、双热点、全一外，逐表证明函数为已接输入的异或并检查最终叶集合。
 [移位裁切对照](../experiments/stage187/logic/shift_slice.xum)只使用已有切片和选择器。

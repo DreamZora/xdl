@@ -17,4 +17,15 @@ d=experiments/stage184/description
 - `inputs` 和表的 `address` 各自低位在前。`base` 加表内偏移得到物理位址；站点和开关的 `writes` 则用绝对位址。表的每一行要有独立映射。
 - 先按诊断定位 `device.toml` 中的名字或行，再对照 `report.json` 的 `device_bindings`、`layout.json` 和实际镜像。错封装要改板级绑定，缺少物理弧要补器件数据。不要用空延迟当作零延迟。
 
+[表树](../../../../experiments/stage187/structures/tree/device.toml)用 `role="table_tree"`。每个输入只进一个叶表，根表 `address` 列出叶名。检查各表独立的行序，不能按整张大表计位。
+
+[表内寄存](../../../../experiments/stage187/structures/sampled/device.toml)用 `role="registered_table"`。沿用 `logic` 的局部图，另给 `clock` 和 `edge="rising"`。输出只在上升沿更新。若同时需要组合结果，须另有组合出口。即使器件没有独立的表和触发器，也能从仓库根运行：
+
+```sh
+d=experiments/stage187/structures/sampled
+"$x" implement "$d/demo.xum" --device-data "$d" --pins "$d/pins.json" --out sampled
+```
+
+预期 `image.bit` 为 `ac 81`。按[物理接线](../../../../experiments/stage187/structures/README.md)核对 8 行输入，检查时钟开关和高电平保持。
+
 更多写法见[器件描述](../../../../docs/stage-184-description.md)，包括分表、固定函数、容量池和寄存器时序。
