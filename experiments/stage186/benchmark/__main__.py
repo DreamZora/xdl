@@ -4,10 +4,9 @@ import json
 import os
 from pathlib import Path
 import platform
-import select
 import shutil
 import subprocess
-from tempfile import TemporaryDirectory, TemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 from time import perf_counter_ns
 
 from experiments.evidence_output import new_report, save_report
@@ -25,6 +24,12 @@ def version(*args):
     return subprocess.check_output(args, text=True).strip()
 
 
+def measurement_prefix(exe):
+    timer = Path("/usr/bin/time")
+    return ["bwrap", "--die-with-parent", "--unshare-all", "--clearenv", "--tmpfs", "/tmp",
+            "--ro-bind", exe, "/xumi", "--ro-bind", timer, "/time", *libs([exe, timer])]
+
+
 def prepare(args, work, cpus):
     revisions = {r: (args.build / r / "revision").read_text().strip()
                  for r in ("baseline", "candidate")}
@@ -38,55 +43,52 @@ def prepare(args, work, cpus):
         probe = shutil.copy(release / "examples/fabric_measure", work / f"{arm}-probe")
         versions[arm] = dict(revision=revisions[role], version=version(exe, "--version"),
                              executable_bytes=exe.stat().st_size, probe_bytes=probe.stat().st_size)
-        # Only the CLI is a production measurement. Do not expose host tools,
-        # the probe or other arms' outputs to it.
-        prefix = ["bwrap", "--die-with-parent", "--unshare-all", "--clearenv", "--tmpfs", "/tmp",
-                  "--ro-bind", exe, "/xumi", *libs([exe])]
-        programs[arm] = prefix, probe
+        programs[arm] = measurement_prefix(exe), probe
     cpu = next(line.split(":", 1)[1].strip() for line in Path("/proc/cpuinfo").read_text().splitlines()
                if line.startswith("model name"))
     save(args.out / "environment.json",
          dict(programs=versions, family=args.family, cpu=cpu, windows=cpus, uname=list(platform.uname()),
               python=platform.python_version(), rustc=version("rustc", "-Vv"),
               cargo=version("cargo", "-V"), bwrap=version("bwrap", "--version"),
+              time=version("/usr/bin/time", "--version").splitlines()[0],
               data_sources=(args.data / "SOURCES").read_text(), screen_only=args.screen_only,
               rounds=ROUNDS, seeds=SEEDS, resident="not_run", board="not_run"))
     return programs
 
 
-def run_cli(command, row):
-    # wait4 returns this invocation's high-water mark, unlike cumulative
-    # RUSAGE_CHILDREN. A pidfd lets us time out without polling the process.
-    with TemporaryFile() as output, TemporaryFile() as errors:
+def run_cli(prefix, source, data, tmp, row):
+    # wait4 on the outer bwrap monitor misses the producer. Give time one
+    # direct child and a separate output file outside the delivery directory.
+    with NamedTemporaryFile() as usage:
+        command = [*prefix, "--ro-bind", source, "/input", "--chdir", "/input",
+                   "--ro-bind", data, "/data", "--bind", tmp, "/out",
+                   "--bind", usage.name, "/usage",
+                   "/time", "-f", "%U %S %M %x", "-o", "/usage", "/xumi",
+                   "implement", *row["design"], "--device-data", "/data", "--pins", "pins.json",
+                   "--seed", str(row["seed"]), "--out", "/out/design"]
         start = perf_counter_ns()
-        with subprocess.Popen(command, stdout=output, stderr=errors) as proc:
-            fd = os.pidfd_open(proc.pid)
-            try:
-                ready, _, _ = select.select([fd], [], [], 240)
-            finally:
-                os.close(fd)
-            if not ready:
-                proc.kill()
-            _, status, usage = os.wait4(proc.pid, 0)
-            wall_ns = perf_counter_ns() - start
-            proc.returncode = os.waitstatus_to_exitcode(status)
-        row.update(wall_ns=wall_ns, cpu_ns=round((usage.ru_utime + usage.ru_stime) * 1e9),
-                   peak_kib=usage.ru_maxrss, exit=proc.returncode, timed_out=not ready)
-        errors.seek(0)
-        require(ready and proc.returncode == 0, (row, errors.read()[-2048:]))
-        output.seek(0)
-        return output.read()
+        try:
+            run = subprocess.run(command, capture_output=True, timeout=240)
+        except subprocess.TimeoutExpired:
+            row.update(timed_out=True, wall_ns=perf_counter_ns() - start)
+            raise
+        row.update(wall_ns=perf_counter_ns() - start, exit=run.returncode, timed_out=False)
+        require(run.returncode == 0, (row, run.stderr[-2048:]))
+        user, system, peak, status = usage.read().split()
+    row.update(cpu_ns=round((float(user) + float(system)) * 1e9),
+               peak_kib=int(peak), resource_source="time:/xumi")
+    require(int(status) == run.returncode and row["cpu_ns"] > 0, ("invalid CLI accounting", row))
+    # Both schema 1 loaders keep the two full buffers alive through Device::read.
+    size = sum((data / name).stat().st_size for name in ("device.json", "switches.bin"))
+    require(row["peak_kib"] * 1024 >= size, ("peak below resident device buffers", size, row))
+    return run.stdout
 
 
 def measure(program, source, data, result, row):
     prefix, probe = program
     seed = str(row["seed"])
     with TemporaryDirectory() as tmp:
-        command = [*prefix, "--ro-bind", source, "/input", "--chdir", "/input",
-                   "--ro-bind", data, "/data", "--bind", tmp, "/out", "/xumi",
-                   "implement", *row["design"], "--device-data", "/data", "--pins", "pins.json",
-                   "--seed", seed, "--out", "/out/design"]
-        receipt = run_cli(command, row)
+        receipt = run_cli(prefix, source, data, tmp, row)
         chip = Path(tmp) / "design"
         report = cases.inspect(chip, receipt, source, row["workload"], row["seed"])
         for key in ("revision", "resources", "switches", "image_bytes"):
