@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/runner/work/xumi/xumi/experiments/stage197/quality/__main__.py", line 114, in run_one
+    row["recovery"] = decode(image, pins, name, work / "decoded")
+                      ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/xumi/xumi/experiments/stage197/quality/replay.py", line 190, in decode
+    source = view.recover(design)
+  File "/home/runner/work/xumi/xumi/experiments/stage197/quality/replay.py", line 174, in recover
+    self.lines.append(f"assign {self.requests[key]} = {self.trace(key)};")
+                                                       ~~~~~~~~~~^^^^^
+  File "/home/runner/work/xumi/xumi/experiments/stage197/quality/replay.py", line 156, in trace
+    node, invert = self._origin(node)
+                   ~~~~~~~~~~~~^^^^^^
+  File "/home/runner/work/xumi/xumi/experiments/stage181/native/connect.py", line 197, in _origin
+    raise ValueError(f"{key}: expected one selected driver, got {choices}")
+ValueError: (101, 1, 'CPE.PINY1'): expected one selected driver, got []

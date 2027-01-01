@@ -1,0 +1,588 @@
+{
+  "groups": [
+    {
+      "window": 1,
+      "design": "pulse_count",
+      "arm": "A",
+      "attempts": 7,
+      "verified": 7,
+      "delivery": {
+        "wall_ns": {
+          "p50": 2555451333,
+          "p95": 2750144452,
+          "maximum": 2750144452
+        },
+        "cpu_ns": {
+          "p50": 2553918000,
+          "p95": 2748469000,
+          "maximum": 2748469000
+        },
+        "peak_kib": {
+          "p50": 1025032,
+          "p95": 1025444,
+          "maximum": 1025444
+        },
+        "decode_ns": {
+          "p50": 1059840590,
+          "p95": 1200358417,
+          "maximum": 1200358417
+        },
+        "through_replay_ns": {
+          "p50": 3643180985,
+          "p95": 3854277340,
+          "maximum": 3854277340
+        },
+        "image_bytes": {
+          "p50": 2540,
+          "p95": 2564,
+          "maximum": 2564
+        }
+      },
+      "tool_wall_ns": {
+        "export": {
+          "p50": 2085331,
+          "p95": 2686557,
+          "maximum": 2686557
+        },
+        "synthesis": {
+          "p50": 188247120,
+          "p95": 192035385,
+          "maximum": 192035385
+        },
+        "pnr_sta": {
+          "p50": 2359275601,
+          "p95": 2548533317,
+          "maximum": 2548533317
+        },
+        "image": {
+          "p50": 8016241,
+          "p95": 8241937,
+          "maximum": 8241937
+        }
+      }
+    },
+    {
+      "window": 1,
+      "design": "pulse_count",
+      "arm": "R",
+      "attempts": 7,
+      "verified": 7,
+      "delivery": {
+        "wall_ns": {
+          "p50": 2558351424,
+          "p95": 2752322475,
+          "maximum": 2752322475
+        },
+        "cpu_ns": {
+          "p50": 2556584000,
+          "p95": 2750708000,
+          "maximum": 2750708000
+        },
+        "peak_kib": {
+          "p50": 1024992,
+          "p95": 1025168,
+          "maximum": 1025168
+        },
+        "decode_ns": {
+          "p50": 1064299366,
+          "p95": 1123951111,
+          "maximum": 1123951111
+        },
+        "through_replay_ns": {
+          "p50": 3613455189,
+          "p95": 3806579073,
+          "maximum": 3806579073
+        },
+        "image_bytes": {
+          "p50": 2540,
+          "p95": 2564,
+          "maximum": 2564
+        }
+      },
+      "tool_wall_ns": {
+        "export": {
+          "p50": 1872373,
+          "p95": 2062629,
+          "maximum": 2062629
+        },
+        "synthesis": {
+          "p50": 187741165,
+          "p95": 191490323,
+          "maximum": 191490323
+        },
+        "pnr_sta": {
+          "p50": 2360289099,
+          "p95": 2551040629,
+          "maximum": 2551040629
+        },
+        "image": {
+          "p50": 8048436,
+          "p95": 8171586,
+          "maximum": 8171586
+        }
+      }
+    },
+    {
+      "window": 1,
+      "design": "pulse_count",
+      "arm": "B",
+      "attempts": 7,
+      "verified": 7,
+      "delivery": {
+        "wall_ns": {
+          "p50": 1629027818,
+          "p95": 1739666504,
+          "maximum": 1739666504
+        },
+        "cpu_ns": {
+          "p50": 1610000000,
+          "p95": 1720000000,
+          "maximum": 1720000000
+        },
+        "peak_kib": {
+          "p50": 576332,
+          "p95": 576456,
+          "maximum": 576456
+        },
+        "decode_ns": {
+          "p50": 1089942172,
+          "p95": 1149197595,
+          "maximum": 1149197595
+        },
+        "through_replay_ns": {
+          "p50": 2733111649,
+          "p95": 2851401409,
+          "maximum": 2851401409
+        },
+        "image_bytes": {
+          "p50": 8030,
+          "p95": 8135,
+          "maximum": 8135
+        }
+      },
+      "separate_probe": {
+        "configure_ns": {
+          "p50": 535852,
+          "p95": 622044,
+          "maximum": 622044
+        },
+        "device_ns": {
+          "p50": 880122095,
+          "p95": 888599578,
+          "maximum": 888599578
+        },
+        "frontend_ns": {
+          "p50": 168466,
+          "p95": 181900,
+          "maximum": 181900
+        },
+        "map_ns": {
+          "p50": 83917,
+          "p95": 92322,
+          "maximum": 92322
+        },
+        "pack_write_ns": {
+          "p50": 4459412,
+          "p95": 4558670,
+          "maximum": 4558670
+        },
+        "pnr_ns": {
+          "p50": 579464932,
+          "p95": 694786645,
+          "maximum": 694786645
+        },
+        "timing_ns": {
+          "p50": 39067934,
+          "p95": 39898906,
+          "maximum": 39898906
+        }
+      }
+    },
+    {
+      "window": 1,
+      "design": "masked_bank",
+      "arm": "A",
+      "attempts": 7,
+      "verified": 0
+    },
+    {
+      "window": 1,
+      "design": "masked_bank",
+      "arm": "R",
+      "attempts": 7,
+      "verified": 0
+    },
+    {
+      "window": 1,
+      "design": "masked_bank",
+      "arm": "B",
+      "attempts": 7,
+      "verified": 7,
+      "delivery": {
+        "wall_ns": {
+          "p50": 4129553266,
+          "p95": 4224931920,
+          "maximum": 4224931920
+        },
+        "cpu_ns": {
+          "p50": 4110000000,
+          "p95": 4200000000,
+          "maximum": 4200000000
+        },
+        "peak_kib": {
+          "p50": 622012,
+          "p95": 622936,
+          "maximum": 622936
+        },
+        "decode_ns": {
+          "p50": 1474647061,
+          "p95": 1658787920,
+          "maximum": 1658787920
+        },
+        "through_replay_ns": {
+          "p50": 5569551157,
+          "p95": 5884106112,
+          "maximum": 5884106112
+        },
+        "image_bytes": {
+          "p50": 48904,
+          "p95": 49456,
+          "maximum": 49456
+        }
+      },
+      "separate_probe": {
+        "configure_ns": {
+          "p50": 2907127,
+          "p95": 3003739,
+          "maximum": 3003739
+        },
+        "device_ns": {
+          "p50": 876182011,
+          "p95": 888889128,
+          "maximum": 888889128
+        },
+        "frontend_ns": {
+          "p50": 456835,
+          "p95": 470360,
+          "maximum": 470360
+        },
+        "map_ns": {
+          "p50": 436416,
+          "p95": 460030,
+          "maximum": 460030
+        },
+        "pack_write_ns": {
+          "p50": 4568908,
+          "p95": 4591229,
+          "maximum": 4591229
+        },
+        "pnr_ns": {
+          "p50": 3035728250,
+          "p95": 3371839599,
+          "maximum": 3371839599
+        },
+        "timing_ns": {
+          "p50": 39232366,
+          "p95": 45199959,
+          "maximum": 45199959
+        }
+      }
+    },
+    {
+      "window": 2,
+      "design": "masked_bank",
+      "arm": "R",
+      "attempts": 7,
+      "verified": 0
+    },
+    {
+      "window": 2,
+      "design": "masked_bank",
+      "arm": "B",
+      "attempts": 7,
+      "verified": 7,
+      "delivery": {
+        "wall_ns": {
+          "p50": 5530753060,
+          "p95": 5771650385,
+          "maximum": 5771650385
+        },
+        "cpu_ns": {
+          "p50": 5510000000,
+          "p95": 5750000000,
+          "maximum": 5750000000
+        },
+        "peak_kib": {
+          "p50": 621776,
+          "p95": 623324,
+          "maximum": 623324
+        },
+        "decode_ns": {
+          "p50": 1457347702,
+          "p95": 1481872478,
+          "maximum": 1481872478
+        },
+        "through_replay_ns": {
+          "p50": 6961085146,
+          "p95": 7238349639,
+          "maximum": 7238349639
+        },
+        "image_bytes": {
+          "p50": 48904,
+          "p95": 49456,
+          "maximum": 49456
+        }
+      },
+      "separate_probe": {
+        "configure_ns": {
+          "p50": 3352674,
+          "p95": 3934492,
+          "maximum": 3934492
+        },
+        "device_ns": {
+          "p50": 910571672,
+          "p95": 941675878,
+          "maximum": 941675878
+        },
+        "frontend_ns": {
+          "p50": 468771,
+          "p95": 484109,
+          "maximum": 484109
+        },
+        "map_ns": {
+          "p50": 418845,
+          "p95": 447188,
+          "maximum": 447188
+        },
+        "pack_write_ns": {
+          "p50": 4592950,
+          "p95": 4679728,
+          "maximum": 4679728
+        },
+        "pnr_ns": {
+          "p50": 4209244480,
+          "p95": 4734451309,
+          "maximum": 4734451309
+        },
+        "timing_ns": {
+          "p50": 40367925,
+          "p95": 41863977,
+          "maximum": 41863977
+        }
+      }
+    },
+    {
+      "window": 2,
+      "design": "masked_bank",
+      "arm": "A",
+      "attempts": 7,
+      "verified": 0
+    },
+    {
+      "window": 2,
+      "design": "pulse_count",
+      "arm": "R",
+      "attempts": 7,
+      "verified": 7,
+      "delivery": {
+        "wall_ns": {
+          "p50": 2705431021,
+          "p95": 3211036511,
+          "maximum": 3211036511
+        },
+        "cpu_ns": {
+          "p50": 2703640000,
+          "p95": 3209157000,
+          "maximum": 3209157000
+        },
+        "peak_kib": {
+          "p50": 1024952,
+          "p95": 1025212,
+          "maximum": 1025212
+        },
+        "decode_ns": {
+          "p50": 1108278634,
+          "p95": 1153284473,
+          "maximum": 1153284473
+        },
+        "through_replay_ns": {
+          "p50": 3823927686,
+          "p95": 4364416243,
+          "maximum": 4364416243
+        },
+        "image_bytes": {
+          "p50": 2540,
+          "p95": 2564,
+          "maximum": 2564
+        }
+      },
+      "tool_wall_ns": {
+        "export": {
+          "p50": 2029302,
+          "p95": 2265810,
+          "maximum": 2265810
+        },
+        "synthesis": {
+          "p50": 191423002,
+          "p95": 205047690,
+          "maximum": 205047690
+        },
+        "pnr_sta": {
+          "p50": 2500757895,
+          "p95": 2995139165,
+          "maximum": 2995139165
+        },
+        "image": {
+          "p50": 8366225,
+          "p95": 8829644,
+          "maximum": 8829644
+        }
+      }
+    },
+    {
+      "window": 2,
+      "design": "pulse_count",
+      "arm": "B",
+      "attempts": 7,
+      "verified": 7,
+      "delivery": {
+        "wall_ns": {
+          "p50": 1665921301,
+          "p95": 1850095647,
+          "maximum": 1850095647
+        },
+        "cpu_ns": {
+          "p50": 1650000000,
+          "p95": 1830000000,
+          "maximum": 1830000000
+        },
+        "peak_kib": {
+          "p50": 576268,
+          "p95": 576464,
+          "maximum": 576464
+        },
+        "decode_ns": {
+          "p50": 1085568008,
+          "p95": 1160327359,
+          "maximum": 1160327359
+        },
+        "through_replay_ns": {
+          "p50": 2801029338,
+          "p95": 2941456004,
+          "maximum": 2941456004
+        },
+        "image_bytes": {
+          "p50": 8030,
+          "p95": 8135,
+          "maximum": 8135
+        }
+      },
+      "separate_probe": {
+        "configure_ns": {
+          "p50": 609872,
+          "p95": 774049,
+          "maximum": 774049
+        },
+        "device_ns": {
+          "p50": 879697958,
+          "p95": 944662006,
+          "maximum": 944662006
+        },
+        "frontend_ns": {
+          "p50": 168075,
+          "p95": 197350,
+          "maximum": 197350
+        },
+        "map_ns": {
+          "p50": 88295,
+          "p95": 93084,
+          "maximum": 93084
+        },
+        "pack_write_ns": {
+          "p50": 4456467,
+          "p95": 4492780,
+          "maximum": 4492780
+        },
+        "pnr_ns": {
+          "p50": 632218874,
+          "p95": 796736684,
+          "maximum": 796736684
+        },
+        "timing_ns": {
+          "p50": 38850133,
+          "p95": 40843720,
+          "maximum": 40843720
+        }
+      }
+    },
+    {
+      "window": 2,
+      "design": "pulse_count",
+      "arm": "A",
+      "attempts": 7,
+      "verified": 7,
+      "delivery": {
+        "wall_ns": {
+          "p50": 2660582251,
+          "p95": 2962688643,
+          "maximum": 2962688643
+        },
+        "cpu_ns": {
+          "p50": 2658821000,
+          "p95": 2960953000,
+          "maximum": 2960953000
+        },
+        "peak_kib": {
+          "p50": 1024956,
+          "p95": 1025092,
+          "maximum": 1025092
+        },
+        "decode_ns": {
+          "p50": 1081848590,
+          "p95": 1150584631,
+          "maximum": 1150584631
+        },
+        "through_replay_ns": {
+          "p50": 3746605983,
+          "p95": 4033678318,
+          "maximum": 4033678318
+        },
+        "image_bytes": {
+          "p50": 2540,
+          "p95": 2564,
+          "maximum": 2564
+        }
+      },
+      "tool_wall_ns": {
+        "export": {
+          "p50": 2068452,
+          "p95": 2242480,
+          "maximum": 2242480
+        },
+        "synthesis": {
+          "p50": 191864506,
+          "p95": 213103397,
+          "maximum": 213103397
+        },
+        "pnr_sta": {
+          "p50": 2458157860,
+          "p95": 2758175502,
+          "maximum": 2758175502
+        },
+        "image": {
+          "p50": 8232933,
+          "p95": 8874756,
+          "maximum": 8874756
+        }
+      }
+    }
+  ],
+  "verdict": "not_comparable",
+  "gaps": [
+    "no_hold_or_external_io_signoff",
+    "native_ideal_clock",
+    "no_nine_profile_calibration",
+    "separate_native_phase_probe",
+    "seven_pairs_per_window"
+  ]
+}

@@ -15,3 +15,11 @@
 两侧从原始 Xumi 到镜像、到独立回放后的等待直接计时。外部综合含 RTL 读取及映射文件写入，布局布线含芯片数据库、打包、时序和配置文本写盘。原生生产为一次完整 CLI；[分段探针](../experiments/stage197/quality/probe.rs)另进程使用同一 PIR 接口复算，以网表、布局、时序和镜像核对实际 CLI。探针成本不能直接与工具进程时间相除。
 
 [判胜条件](studies/fabric-benchmark.md#怎样才叫快过厂家)还要求同等物理质量。两边采用相同的时钟约束不等于采用相同的时序模型。原生同域估计使用理想时钟；仍需可对齐的建立与保持、I/O、时钟偏斜、未约束路径和资源限制。当前只筛查新进程全量流程，每窗 7 组；九档策略校准、独立手写 RTL、常驻与增量、完整系统和正式判胜样本另验。
+
+## 首次运行：独立读回漏了边缘选择器
+
+[运行 53179155572](https://github.com/DreamZora/xumi/actions/runs/53179155572)，受测 [`7ecc6964`](https://github.com/DreamZora/xumi/tree/7ecc696481a4ee67366abedc12fc72d2a3db3a110e67de41b397809c92d26a64)，实际套件为 [Yosys 0.72+165 与 nextpnr 0.11.1-266-g4f840b1d](../experiments/stage197/evidence/53179155572/environment.json)。[两窗 84 轮](../experiments/stage197/evidence/53179155572/samples.jsonl)中，计数器三臂 42 轮及原生 RAM 14 轮通过；外部 RAM 28 轮均已写出镜像，独立读回在 [`(101, 1, CPE.PINY1)` 找不到驱动](../experiments/stage197/evidence/53179155572/failed-masked_bank-A-1/decode-error.log)。保留失败及三种子 A 臂的实际镜像，不将已生成的文件计作合格交付。
+
+[内部邻接](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/die.py#L3922-L3930)只会连接阵列内的前一个 CPE，第一行的上游则是[底边选择器](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/gatemate/die.py#L4158-L4189)。首份镜像在配置块 (51,1) 置 `CPE1.C_I3`，应沿 PINY1 继续检查 (51,0) 的 `BES1.P_PINY1` 与前列选择，而不能把缺少相邻 CPE 解释为输入悬空。
+
+修复判据：用上述三个 RAM 镜像，不提供布线图、映射网表或配置文本，独立追到边缘选择器，核对全部 4,125 拍和真实 RAM 写沿。删掉该边缘选择器的有效输入后必须定位到驱动缺项，复原后回放应继续通过。单独复查这些镜像不能补算首轮计时或替代新修订两窗。
