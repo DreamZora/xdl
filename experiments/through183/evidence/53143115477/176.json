@@ -1,0 +1,216 @@
+[
+  {
+    "engine": "interpreter",
+    "edit": "local",
+    "files": [
+      "/work/panel.xum"
+    ],
+    "outside_rejected": true,
+    "source_bytes": [
+      872,
+      951
+    ],
+    "signal_rows": [
+      1,
+      13
+    ],
+    "supplement_requests": 1,
+    "rerun": {
+      "deferred": [],
+      "scope": "full",
+      "selected": [
+        "lanes"
+      ]
+    },
+    "checked": 4,
+    "recovered": true
+  },
+  {
+    "engine": "interpreter",
+    "edit": "shared",
+    "files": [
+      "/work/capture.xum",
+      "/work/panel.xum"
+    ],
+    "outside_rejected": true,
+    "source_bytes": [
+      872,
+      951
+    ],
+    "signal_rows": [
+      1,
+      13
+    ],
+    "supplement_requests": 1,
+    "rerun": {
+      "deferred": [],
+      "scope": "full",
+      "selected": [
+        "lanes"
+      ]
+    },
+    "checked": 4,
+    "recovered": true
+  },
+  {
+    "engine": "interpreter",
+    "edit": "start",
+    "files": [
+      "/work/panel.xum"
+    ],
+    "outside_rejected": true,
+    "source_bytes": [
+      872,
+      951
+    ],
+    "signal_rows": [
+      1,
+      13
+    ],
+    "supplement_requests": 1,
+    "rerun": {
+      "deferred": [],
+      "scope": "full",
+      "selected": [
+        "lanes"
+      ]
+    },
+    "checked": 4,
+    "recovered": true
+  },
+  {
+    "engine": "interpreter",
+    "edit": "skill-fix",
+    "witness": {
+      "actual": 1,
+      "bits": "0x1",
+      "expected": 0,
+      "index": 4,
+      "inputs": {
+        "clear": 1,
+        "rst": 0,
+        "take_a": 0,
+        "take_b": 1
+      },
+      "kind": "sample",
+      "phase": "after",
+      "signal": "a",
+      "test": "paused"
+    },
+    "rerun": {
+      "deferred": [],
+      "scope": "full",
+      "selected": [
+        "basic",
+        "paused"
+      ]
+    }
+  },
+  {
+    "engine": "orc",
+    "edit": "local",
+    "files": [
+      "/work/panel.xum"
+    ],
+    "outside_rejected": true,
+    "source_bytes": [
+      872,
+      951
+    ],
+    "signal_rows": [
+      1,
+      13
+    ],
+    "supplement_requests": 1,
+    "rerun": {
+      "deferred": [],
+      "scope": "full",
+      "selected": [
+        "lanes"
+      ]
+    },
+    "checked": 4,
+    "recovered": true
+  },
+  {
+    "engine": "orc",
+    "edit": "shared",
+    "files": [
+      "/work/capture.xum",
+      "/work/panel.xum"
+    ],
+    "outside_rejected": true,
+    "source_bytes": [
+      872,
+      951
+    ],
+    "signal_rows": [
+      1,
+      13
+    ],
+    "supplement_requests": 1,
+    "rerun": {
+      "deferred": [],
+      "scope": "full",
+      "selected": [
+        "lanes"
+      ]
+    },
+    "checked": 4,
+    "recovered": true
+  },
+  {
+    "engine": "orc",
+    "edit": "start",
+    "files": [
+      "/work/panel.xum"
+    ],
+    "outside_rejected": true,
+    "source_bytes": [
+      872,
+      951
+    ],
+    "signal_rows": [
+      1,
+      13
+    ],
+    "supplement_requests": 1,
+    "rerun": {
+      "deferred": [],
+      "scope": "full",
+      "selected": [
+        "lanes"
+      ]
+    },
+    "checked": 4,
+    "recovered": true
+  },
+  {
+    "engine": "orc",
+    "edit": "skill-fix",
+    "witness": {
+      "actual": 1,
+      "bits": "0x1",
+      "expected": 0,
+      "index": 4,
+      "inputs": {
+        "clear": 1,
+        "rst": 0,
+        "take_a": 0,
+        "take_b": 1
+      },
+      "kind": "sample",
+      "phase": "after",
+      "signal": "a",
+      "test": "paused"
+    },
+    "rerun": {
+      "deferred": [],
+      "scope": "full",
+      "selected": [
+        "basic",
+        "paused"
+      ]
+    }
+  }
+]

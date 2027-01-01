@@ -1,0 +1,434 @@
+{
+  "engines": [
+    "interpreter",
+    "orc"
+  ],
+  "samples": {
+    "4": {
+      "events": 736,
+      "stages": {
+        "mail": 35,
+        "spill": 15
+      },
+      "structure": {
+        "layout": {
+          "fields": [
+            {
+              "low": 10,
+              "name": "tag",
+              "type": "uint[4]",
+              "width": 4
+            },
+            {
+              "low": 9,
+              "name": "upper",
+              "type": "bit",
+              "width": 1
+            },
+            {
+              "low": 8,
+              "name": "tail",
+              "type": "bit",
+              "width": 1
+            },
+            {
+              "layout": {
+                "element": "uint[4]",
+                "name": "Nibbles",
+                "shape": [
+                  2
+                ],
+                "width": 8
+              },
+              "low": 0,
+              "name": "pieces",
+              "type": "uint[8]",
+              "width": 8
+            }
+          ],
+          "name": "Chunk",
+          "width": 14
+        },
+        "state_bits": 71
+      },
+      "history": {
+        "free": {
+          "sent_src_edges": [
+            0,
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49
+          ],
+          "delivered_dst_edges": [
+            4,
+            11,
+            18,
+            25,
+            32,
+            39,
+            46,
+            53
+          ],
+          "committed_words": [
+            15525,
+            61464,
+            65289,
+            641
+          ],
+          "held": 0,
+          "latency": 4,
+          "interval": 7
+        },
+        "cancelled": {
+          "sent_src_edges": [
+            0,
+            7
+          ],
+          "delivered_dst_edges": [],
+          "committed_words": [],
+          "held": 2
+        },
+        "blocked": {
+          "sent_src_edges": [
+            0,
+            7,
+            24,
+            31,
+            38,
+            45,
+            52,
+            59
+          ],
+          "delivered_dst_edges": [
+            20,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56,
+            63
+          ],
+          "committed_words": [
+            15525,
+            61464,
+            65289,
+            641
+          ],
+          "held": 2
+        },
+        "fast_src": {
+          "sent_src_edges": [
+            0,
+            9,
+            34,
+            42,
+            51,
+            60,
+            69,
+            78
+          ],
+          "delivered_dst_edges": [
+            20,
+            21,
+            26,
+            32,
+            38,
+            44,
+            50,
+            56
+          ],
+          "committed_words": [
+            15525,
+            61464,
+            65289,
+            641
+          ],
+          "held": 2
+        },
+        "slow_src": {
+          "sent_src_edges": [
+            0,
+            5,
+            17,
+            22,
+            27,
+            32,
+            37,
+            42
+          ],
+          "delivered_dst_edges": [
+            20,
+            21,
+            29,
+            37,
+            44,
+            52,
+            59,
+            67
+          ],
+          "committed_words": [
+            15525,
+            61464,
+            65289,
+            641
+          ],
+          "held": 2
+        }
+      },
+      "first_tag": 1,
+      "faults": {
+        "bypass": {
+          "sent_src_edges": [
+            0,
+            23,
+            30,
+            37,
+            44,
+            51,
+            58,
+            65
+          ],
+          "delivered_dst_edges": [
+            20,
+            27,
+            34,
+            41,
+            48,
+            55,
+            62,
+            69
+          ],
+          "committed_words": [
+            15525,
+            61464,
+            65289,
+            641
+          ],
+          "held": 1
+        },
+        "missing_slot": "E_MISMATCH: event 16 signal=ready expected=1 actual=0",
+        "swapped": "E_MISMATCH: event 10 signal=byte_out expected=165 actual=90",
+        "crossing": "E_CDC",
+        "stale_type": null
+      }
+    },
+    "5": {
+      "events": 736,
+      "stages": {
+        "mail": 37,
+        "spill": 16
+      },
+      "structure": {
+        "layout": {
+          "fields": [
+            {
+              "low": 10,
+              "name": "tag",
+              "type": "uint[5]",
+              "width": 5
+            },
+            {
+              "low": 9,
+              "name": "upper",
+              "type": "bit",
+              "width": 1
+            },
+            {
+              "low": 8,
+              "name": "tail",
+              "type": "bit",
+              "width": 1
+            },
+            {
+              "layout": {
+                "element": "uint[4]",
+                "name": "Nibbles",
+                "shape": [
+                  2
+                ],
+                "width": 8
+              },
+              "low": 0,
+              "name": "pieces",
+              "type": "uint[8]",
+              "width": 8
+            }
+          ],
+          "name": "Chunk",
+          "width": 15
+        },
+        "state_bits": 74
+      },
+      "history": {
+        "free": {
+          "sent_src_edges": [
+            0,
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49
+          ],
+          "delivered_dst_edges": [
+            4,
+            11,
+            18,
+            25,
+            32,
+            39,
+            46,
+            53
+          ],
+          "committed_words": [
+            15525,
+            61464,
+            65289,
+            641
+          ],
+          "held": 0,
+          "latency": 4,
+          "interval": 7
+        },
+        "cancelled": {
+          "sent_src_edges": [
+            0,
+            7
+          ],
+          "delivered_dst_edges": [],
+          "committed_words": [],
+          "held": 2
+        },
+        "blocked": {
+          "sent_src_edges": [
+            0,
+            7,
+            24,
+            31,
+            38,
+            45,
+            52,
+            59
+          ],
+          "delivered_dst_edges": [
+            20,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56,
+            63
+          ],
+          "committed_words": [
+            15525,
+            61464,
+            65289,
+            641
+          ],
+          "held": 2
+        },
+        "fast_src": {
+          "sent_src_edges": [
+            0,
+            9,
+            34,
+            42,
+            51,
+            60,
+            69,
+            78
+          ],
+          "delivered_dst_edges": [
+            20,
+            21,
+            26,
+            32,
+            38,
+            44,
+            50,
+            56
+          ],
+          "committed_words": [
+            15525,
+            61464,
+            65289,
+            641
+          ],
+          "held": 2
+        },
+        "slow_src": {
+          "sent_src_edges": [
+            0,
+            5,
+            17,
+            22,
+            27,
+            32,
+            37,
+            42
+          ],
+          "delivered_dst_edges": [
+            20,
+            21,
+            29,
+            37,
+            44,
+            52,
+            59,
+            67
+          ],
+          "committed_words": [
+            15525,
+            61464,
+            65289,
+            641
+          ],
+          "held": 2
+        }
+      },
+      "first_tag": 17,
+      "faults": {
+        "bypass": {
+          "sent_src_edges": [
+            0,
+            23,
+            30,
+            37,
+            44,
+            51,
+            58,
+            65
+          ],
+          "delivered_dst_edges": [
+            20,
+            27,
+            34,
+            41,
+            48,
+            55,
+            62,
+            69
+          ],
+          "committed_words": [
+            15525,
+            61464,
+            65289,
+            641
+          ],
+          "held": 1
+        },
+        "missing_slot": "E_MISMATCH: event 16 signal=ready expected=1 actual=0",
+        "swapped": "E_MISMATCH: event 10 signal=byte_out expected=165 actual=90",
+        "crossing": "E_CDC",
+        "stale_type": "E_TYPE"
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "config": "red",
+    "engine": "interpreter",
+    "rejected": {
+      "test": "readings",
+      "index": 34,
+      "phase": "after",
+      "signal": "payload",
+      "expected": 16,
+      "actual": 201
+    },
+    "matched": 2,
+    "checked": 979,
+    "prefix": 33,
+    "stale": true
+  },
+  {
+    "config": "blue",
+    "engine": "interpreter",
+    "rejected": {
+      "test": "readings",
+      "index": 34,
+      "phase": "after",
+      "signal": "payload",
+      "expected": 16,
+      "actual": 201
+    },
+    "matched": 2,
+    "checked": 1119,
+    "prefix": 33,
+    "stale": true
+  },
+  {
+    "config": "red",
+    "engine": "orc",
+    "rejected": {
+      "test": "readings",
+      "index": 34,
+      "phase": "after",
+      "signal": "payload",
+      "expected": 16,
+      "actual": 201
+    },
+    "matched": 2,
+    "checked": 979,
+    "prefix": 33,
+    "stale": true
+  },
+  {
+    "config": "blue",
+    "engine": "orc",
+    "rejected": {
+      "test": "readings",
+      "index": 34,
+      "phase": "after",
+      "signal": "payload",
+      "expected": 16,
+      "actual": 201
+    },
+    "matched": 2,
+    "checked": 1119,
+    "prefix": 33,
+    "stale": true
+  }
+]

@@ -1,0 +1,156 @@
+{
+  "checkout": "6bae1e7263dbbeb8a6adba4fc7dce2143c08e75c10abd99a784bc1f2c05f52ef",
+  "fixtures": "2006bbf611ee7723cc9726d88fe56b2218eee9e78e02ef5fb9eb57fb9b7be6ef",
+  "compiler": "/home/runner/work/_temp/static-orc/kit/xumi",
+  "version": "xumi 0.1.0-alpha.1",
+  "capture": [
+    {
+      "periods": [
+        3,
+        5
+      ],
+      "signals": 14,
+      "observations": 321,
+      "designs": [
+        "fault",
+        "repair"
+      ],
+      "external": [
+        "v",
+        "sv",
+        "rtlil",
+        "gates"
+      ],
+      "first": {
+        "actual": 1,
+        "expected": 0,
+        "index": 8,
+        "inputs": {
+          "clk": 1,
+          "rst": 0,
+          "valid_a": 0,
+          "valid_b": 0
+        },
+        "kind": "event",
+        "phase": "after",
+        "signal": "mark_a"
+      },
+      "failure_window": [
+        6,
+        8
+      ],
+      "locations": {
+        "bad.vcd": {
+          "instance": "Capture.left",
+          "source": {
+            "column": 29,
+            "end_column": 33,
+            "file": "Capture.xum",
+            "line": 8
+          },
+          "stale": "E_STALE_RTL"
+        },
+        "fixed.vcd": {
+          "instance": "Capture.left",
+          "source": {
+            "column": 29,
+            "end_column": 33,
+            "file": "Capture.xum",
+            "line": 8
+          },
+          "stale": "E_STALE_RTL"
+        }
+      }
+    },
+    {
+      "periods": [
+        5,
+        3
+      ],
+      "signals": 14,
+      "observations": 321,
+      "designs": [
+        "fault",
+        "repair"
+      ],
+      "external": [
+        "v",
+        "sv",
+        "rtlil",
+        "gates"
+      ],
+      "first": {
+        "actual": 1,
+        "expected": 0,
+        "index": 8,
+        "inputs": {
+          "clk": 1,
+          "rst": 0,
+          "valid_a": 0,
+          "valid_b": 0
+        },
+        "kind": "event",
+        "phase": "after",
+        "signal": "mark_b"
+      },
+      "failure_window": [
+        6,
+        8
+      ],
+      "locations": {
+        "bad.vcd": {
+          "instance": "Capture.right",
+          "source": {
+            "column": 29,
+            "end_column": 33,
+            "file": "Capture.xum",
+            "line": 8
+          },
+          "stale": "E_STALE_RTL"
+        },
+        "fixed.vcd": {
+          "instance": "Capture.right",
+          "source": {
+            "column": 29,
+            "end_column": 33,
+            "file": "Capture.xum",
+            "line": 8
+          },
+          "stale": "E_STALE_RTL"
+        }
+      }
+    }
+  ],
+  "ram": {
+    "after": [
+      "xxxxxxxx",
+      "00000000",
+      "00000000",
+      "00000000",
+      "1010xxxx",
+      "1010xxxx",
+      "1010xxxx",
+      "10100101",
+      "10100101",
+      "10100101"
+    ],
+    "read_at": 8,
+    "writes": [
+      [
+        6,
+        "0xf",
+        2
+      ],
+      [
+        4,
+        "0xf0",
+        1
+      ]
+    ]
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  }
+}

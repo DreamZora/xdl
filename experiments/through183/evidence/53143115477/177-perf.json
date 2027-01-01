@@ -1,0 +1,5200 @@
+{
+  "checkout": "6bae1e7263dbbeb8a6adba4fc7dce2143c08e75c10abd99a784bc1f2c05f52ef",
+  "fixtures": "2006bbf611ee7723cc9726d88fe56b2218eee9e78e02ef5fb9eb57fb9b7be6ef",
+  "compiler": "/home/runner/work/_temp/default/kit/xumi",
+  "version": "xumi 0.1.0-alpha.1",
+  "host": [
+    "Linux",
+    "runnervmtxfie",
+    "7.0.0-1024-azure",
+    "#25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026",
+    "x86_64",
+    ""
+  ],
+  "python": "3.14.4",
+  "rounds": 12,
+  "summary": [
+    {
+      "window": 0,
+      "events": 322,
+      "action": "startup",
+      "median_ms": 2.0299050000000003,
+      "p95_ms": 2.467015,
+      "cpu_ms": 0.8175,
+      "peak_kib": 3856,
+      "stdout_bytes": 19,
+      "file_bytes": {}
+    },
+    {
+      "window": 0,
+      "events": 322,
+      "action": "plain_a",
+      "median_ms": 3.2320390000000003,
+      "p95_ms": 4.061643,
+      "cpu_ms": 1.8305,
+      "peak_kib": 8704,
+      "stdout_bytes": 14776,
+      "file_bytes": {}
+    },
+    {
+      "window": 0,
+      "events": 322,
+      "action": "all",
+      "median_ms": 3.7025555,
+      "p95_ms": 4.86761,
+      "cpu_ms": 2.4845,
+      "peak_kib": 10924,
+      "stdout_bytes": 362,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "writes": {
+        "capture.vcd": {
+          "calls": 1,
+          "bytes": 9530,
+          "us": 20
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 6230,
+          "us": 16
+        }
+      }
+    },
+    {
+      "window": 0,
+      "events": 322,
+      "action": "single",
+      "median_ms": 3.090899,
+      "p95_ms": 4.007503,
+      "cpu_ms": 1.869,
+      "peak_kib": 10752,
+      "stdout_bytes": 362,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "writes": {
+        "capture.vcd": {
+          "calls": 1,
+          "bytes": 3552,
+          "us": 14
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 1424,
+          "us": 13
+        }
+      }
+    },
+    {
+      "window": 0,
+      "events": 322,
+      "action": "no_failure",
+      "median_ms": 2.672698,
+      "p95_ms": 3.291259,
+      "cpu_ms": 1.454,
+      "peak_kib": 9632,
+      "stdout_bytes": 136,
+      "file_bytes": {}
+    },
+    {
+      "window": 0,
+      "events": 322,
+      "action": "failure",
+      "median_ms": 2.972203,
+      "p95_ms": 3.937297,
+      "cpu_ms": 1.759,
+      "peak_kib": 10784,
+      "stdout_bytes": 734,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "writes": {
+        "capture.vcd": {
+          "calls": 1,
+          "bytes": 228,
+          "us": 15
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 1637,
+          "us": 13
+        }
+      }
+    },
+    {
+      "window": 0,
+      "events": 322,
+      "action": "plain_r",
+      "median_ms": 3.2320855,
+      "p95_ms": 4.204498,
+      "cpu_ms": 1.8285,
+      "peak_kib": 8868,
+      "stdout_bytes": 14776,
+      "file_bytes": {}
+    },
+    {
+      "window": 0,
+      "events": 20608,
+      "action": "startup",
+      "median_ms": 2.327826,
+      "p95_ms": 2.519983,
+      "cpu_ms": 1.053,
+      "peak_kib": 3904,
+      "stdout_bytes": 19,
+      "file_bytes": {}
+    },
+    {
+      "window": 0,
+      "events": 20608,
+      "action": "plain_a",
+      "median_ms": 89.7860895,
+      "p95_ms": 93.608885,
+      "cpu_ms": 56.925,
+      "peak_kib": 9124,
+      "stdout_bytes": 978154,
+      "file_bytes": {}
+    },
+    {
+      "window": 0,
+      "events": 20608,
+      "action": "all",
+      "median_ms": 70.3223415,
+      "p95_ms": 71.438253,
+      "cpu_ms": 68.957,
+      "peak_kib": 12236,
+      "stdout_bytes": 374,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "writes": {
+        "capture.vcd": {
+          "calls": 10,
+          "bytes": 646072,
+          "us": 334
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 6238,
+          "us": 20
+        }
+      }
+    },
+    {
+      "window": 0,
+      "events": 20608,
+      "action": "single",
+      "median_ms": 37.4358645,
+      "p95_ms": 37.963012,
+      "cpu_ms": 36.119,
+      "peak_kib": 12236,
+      "stdout_bytes": 374,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "writes": {
+        "capture.vcd": {
+          "calls": 5,
+          "bytes": 293468,
+          "us": 155
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 1432,
+          "us": 16
+        }
+      }
+    },
+    {
+      "window": 0,
+      "events": 20608,
+      "action": "no_failure",
+      "median_ms": 18.932482,
+      "p95_ms": 19.06442,
+      "cpu_ms": 17.6655,
+      "peak_kib": 11176,
+      "stdout_bytes": 140,
+      "file_bytes": {}
+    },
+    {
+      "window": 0,
+      "events": 20608,
+      "action": "failure",
+      "median_ms": 31.480213499999998,
+      "p95_ms": 31.847253,
+      "cpu_ms": 30.181,
+      "peak_kib": 12328,
+      "stdout_bytes": 746,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "writes": {
+        "capture.vcd": {
+          "calls": 1,
+          "bytes": 240,
+          "us": 18
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 1647,
+          "us": 13
+        }
+      }
+    },
+    {
+      "window": 0,
+      "events": 20608,
+      "action": "plain_r",
+      "median_ms": 89.26514449999999,
+      "p95_ms": 91.903982,
+      "cpu_ms": 56.212,
+      "peak_kib": 9064,
+      "stdout_bytes": 978154,
+      "file_bytes": {}
+    },
+    {
+      "window": 1,
+      "events": 20608,
+      "action": "plain_r",
+      "median_ms": 87.81578400000001,
+      "p95_ms": 89.61094,
+      "cpu_ms": 55.627,
+      "peak_kib": 8804,
+      "stdout_bytes": 978154,
+      "file_bytes": {}
+    },
+    {
+      "window": 1,
+      "events": 20608,
+      "action": "failure",
+      "median_ms": 31.4603985,
+      "p95_ms": 32.406932,
+      "cpu_ms": 30.1825,
+      "peak_kib": 12352,
+      "stdout_bytes": 746,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "writes": {
+        "capture.vcd": {
+          "calls": 1,
+          "bytes": 240,
+          "us": 18
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 1647,
+          "us": 14
+        }
+      }
+    },
+    {
+      "window": 1,
+      "events": 20608,
+      "action": "no_failure",
+      "median_ms": 18.858362,
+      "p95_ms": 19.359133,
+      "cpu_ms": 17.6045,
+      "peak_kib": 11160,
+      "stdout_bytes": 140,
+      "file_bytes": {}
+    },
+    {
+      "window": 1,
+      "events": 20608,
+      "action": "single",
+      "median_ms": 37.2094315,
+      "p95_ms": 37.618359,
+      "cpu_ms": 35.925,
+      "peak_kib": 12384,
+      "stdout_bytes": 374,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "writes": {
+        "capture.vcd": {
+          "calls": 5,
+          "bytes": 293468,
+          "us": 151
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 1432,
+          "us": 15
+        }
+      }
+    },
+    {
+      "window": 1,
+      "events": 20608,
+      "action": "all",
+      "median_ms": 70.194068,
+      "p95_ms": 71.244016,
+      "cpu_ms": 68.848,
+      "peak_kib": 12280,
+      "stdout_bytes": 374,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "writes": {
+        "capture.vcd": {
+          "calls": 10,
+          "bytes": 646072,
+          "us": 319
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 6238,
+          "us": 19
+        }
+      }
+    },
+    {
+      "window": 1,
+      "events": 20608,
+      "action": "plain_a",
+      "median_ms": 89.258262,
+      "p95_ms": 90.701607,
+      "cpu_ms": 56.7355,
+      "peak_kib": 8972,
+      "stdout_bytes": 978154,
+      "file_bytes": {}
+    },
+    {
+      "window": 1,
+      "events": 20608,
+      "action": "startup",
+      "median_ms": 2.324087,
+      "p95_ms": 2.347276,
+      "cpu_ms": 1.0485,
+      "peak_kib": 3836,
+      "stdout_bytes": 19,
+      "file_bytes": {}
+    },
+    {
+      "window": 1,
+      "events": 322,
+      "action": "plain_r",
+      "median_ms": 3.1339705,
+      "p95_ms": 3.970749,
+      "cpu_ms": 1.7565,
+      "peak_kib": 8748,
+      "stdout_bytes": 14776,
+      "file_bytes": {}
+    },
+    {
+      "window": 1,
+      "events": 322,
+      "action": "failure",
+      "median_ms": 2.9346265000000002,
+      "p95_ms": 3.107225,
+      "cpu_ms": 1.708,
+      "peak_kib": 10528,
+      "stdout_bytes": 734,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "writes": {
+        "capture.vcd": {
+          "calls": 1,
+          "bytes": 228,
+          "us": 15
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 1637,
+          "us": 13
+        }
+      }
+    },
+    {
+      "window": 1,
+      "events": 322,
+      "action": "no_failure",
+      "median_ms": 2.597371,
+      "p95_ms": 2.749609,
+      "cpu_ms": 1.3915,
+      "peak_kib": 9536,
+      "stdout_bytes": 136,
+      "file_bytes": {}
+    },
+    {
+      "window": 1,
+      "events": 322,
+      "action": "single",
+      "median_ms": 3.0052275,
+      "p95_ms": 3.127986,
+      "cpu_ms": 1.7995,
+      "peak_kib": 10652,
+      "stdout_bytes": 362,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "writes": {
+        "capture.vcd": {
+          "calls": 1,
+          "bytes": 3552,
+          "us": 15
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 1424,
+          "us": 14
+        }
+      }
+    },
+    {
+      "window": 1,
+      "events": 322,
+      "action": "all",
+      "median_ms": 3.6280805000000003,
+      "p95_ms": 3.770218,
+      "cpu_ms": 2.4195,
+      "peak_kib": 10612,
+      "stdout_bytes": 362,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "writes": {
+        "capture.vcd": {
+          "calls": 1,
+          "bytes": 9530,
+          "us": 20
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 6230,
+          "us": 17
+        }
+      }
+    },
+    {
+      "window": 1,
+      "events": 322,
+      "action": "plain_a",
+      "median_ms": 3.134256,
+      "p95_ms": 3.264591,
+      "cpu_ms": 1.7515,
+      "peak_kib": 8796,
+      "stdout_bytes": 14776,
+      "file_bytes": {}
+    },
+    {
+      "window": 1,
+      "events": 322,
+      "action": "startup",
+      "median_ms": 1.979786,
+      "p95_ms": 2.039235,
+      "cpu_ms": 0.7735,
+      "peak_kib": 3904,
+      "stdout_bytes": 19,
+      "file_bytes": {}
+    }
+  ],
+  "rows": [
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "startup",
+      "round": 1,
+      "pos": 0,
+      "wall_ns": 2467015,
+      "cpu_ns": 1137000,
+      "file_bytes": {},
+      "stdout_bytes": 19,
+      "peak_kib": 3804
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_a",
+      "round": 1,
+      "pos": 1,
+      "wall_ns": 3387203,
+      "cpu_ns": 1952000,
+      "file_bytes": {},
+      "stdout_bytes": 14776,
+      "peak_kib": 7692
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "all",
+      "round": 1,
+      "pos": 2,
+      "wall_ns": 3797367,
+      "cpu_ns": 2579000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362,
+      "peak_kib": 10352,
+      "writes": {
+        "capture.vcd": {
+          "calls": 1,
+          "bytes": 9530,
+          "us": 20
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 6230,
+          "us": 16
+        }
+      }
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "single",
+      "round": 1,
+      "pos": 3,
+      "wall_ns": 3152872,
+      "cpu_ns": 1942000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362,
+      "peak_kib": 10684,
+      "writes": {
+        "capture.vcd": {
+          "calls": 1,
+          "bytes": 3552,
+          "us": 14
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 1424,
+          "us": 13
+        }
+      }
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "no_failure",
+      "round": 1,
+      "pos": 4,
+      "wall_ns": 2766404,
+      "cpu_ns": 1530000,
+      "file_bytes": {},
+      "stdout_bytes": 136,
+      "peak_kib": 9564
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "failure",
+      "round": 1,
+      "pos": 5,
+      "wall_ns": 3083047,
+      "cpu_ns": 1868000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734,
+      "peak_kib": 10480,
+      "writes": {
+        "capture.vcd": {
+          "calls": 1,
+          "bytes": 228,
+          "us": 15
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 1637,
+          "us": 13
+        }
+      }
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_r",
+      "round": 1,
+      "pos": 6,
+      "wall_ns": 3338781,
+      "cpu_ns": 1930000,
+      "file_bytes": {},
+      "stdout_bytes": 14776,
+      "peak_kib": 8624
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "startup",
+      "round": 2,
+      "pos": 0,
+      "wall_ns": 2047306,
+      "cpu_ns": 831000,
+      "file_bytes": {},
+      "stdout_bytes": 19,
+      "peak_kib": 3856
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_r",
+      "round": 2,
+      "pos": 1,
+      "wall_ns": 3176848,
+      "cpu_ns": 1797000,
+      "file_bytes": {},
+      "stdout_bytes": 14776,
+      "peak_kib": 8828
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "failure",
+      "round": 2,
+      "pos": 2,
+      "wall_ns": 2988035,
+      "cpu_ns": 1775000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734,
+      "peak_kib": 10600
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "no_failure",
+      "round": 2,
+      "pos": 3,
+      "wall_ns": 2671551,
+      "cpu_ns": 1449000,
+      "file_bytes": {},
+      "stdout_bytes": 136,
+      "peak_kib": 9512
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "single",
+      "round": 2,
+      "pos": 4,
+      "wall_ns": 3094654,
+      "cpu_ns": 1884000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362,
+      "peak_kib": 10752
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "all",
+      "round": 2,
+      "pos": 5,
+      "wall_ns": 3834002,
+      "cpu_ns": 2613000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362,
+      "peak_kib": 10924
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_a",
+      "round": 2,
+      "pos": 6,
+      "wall_ns": 3320854,
+      "cpu_ns": 1924000,
+      "file_bytes": {},
+      "stdout_bytes": 14776,
+      "peak_kib": 8548
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "all",
+      "round": 3,
+      "pos": 0,
+      "wall_ns": 3645971,
+      "cpu_ns": 2436000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362,
+      "peak_kib": 10460
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "single",
+      "round": 3,
+      "pos": 1,
+      "wall_ns": 3094184,
+      "cpu_ns": 1858000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362,
+      "peak_kib": 10520
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "no_failure",
+      "round": 3,
+      "pos": 2,
+      "wall_ns": 2691831,
+      "cpu_ns": 1484000,
+      "file_bytes": {},
+      "stdout_bytes": 136,
+      "peak_kib": 9632
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "failure",
+      "round": 3,
+      "pos": 3,
+      "wall_ns": 3028165,
+      "cpu_ns": 1796000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734,
+      "peak_kib": 10784
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_r",
+      "round": 3,
+      "pos": 4,
+      "wall_ns": 3286943,
+      "cpu_ns": 1861000,
+      "file_bytes": {},
+      "stdout_bytes": 14776,
+      "peak_kib": 8868
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "startup",
+      "round": 3,
+      "pos": 5,
+      "wall_ns": 2051693,
+      "cpu_ns": 836000,
+      "file_bytes": {},
+      "stdout_bytes": 19,
+      "peak_kib": 3744
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_a",
+      "round": 3,
+      "pos": 6,
+      "wall_ns": 3243748,
+      "cpu_ns": 1854000,
+      "file_bytes": {},
+      "stdout_bytes": 14776,
+      "peak_kib": 8704
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "all",
+      "round": 4,
+      "pos": 0,
+      "wall_ns": 3709896,
+      "cpu_ns": 2493000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_a",
+      "round": 4,
+      "pos": 1,
+      "wall_ns": 3192962,
+      "cpu_ns": 1800000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "startup",
+      "round": 4,
+      "pos": 2,
+      "wall_ns": 1996069,
+      "cpu_ns": 785000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_r",
+      "round": 4,
+      "pos": 3,
+      "wall_ns": 3097158,
+      "cpu_ns": 1724000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "failure",
+      "round": 4,
+      "pos": 4,
+      "wall_ns": 2968896,
+      "cpu_ns": 1754000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "no_failure",
+      "round": 4,
+      "pos": 5,
+      "wall_ns": 2677410,
+      "cpu_ns": 1456000,
+      "file_bytes": {},
+      "stdout_bytes": 136
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "single",
+      "round": 4,
+      "pos": 6,
+      "wall_ns": 3087614,
+      "cpu_ns": 1880000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "no_failure",
+      "round": 5,
+      "pos": 0,
+      "wall_ns": 2615527,
+      "cpu_ns": 1406000,
+      "file_bytes": {},
+      "stdout_bytes": 136
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "failure",
+      "round": 5,
+      "pos": 1,
+      "wall_ns": 2913303,
+      "cpu_ns": 1706000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_r",
+      "round": 5,
+      "pos": 2,
+      "wall_ns": 3151079,
+      "cpu_ns": 1774000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "startup",
+      "round": 5,
+      "pos": 3,
+      "wall_ns": 2028839,
+      "cpu_ns": 784000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_a",
+      "round": 5,
+      "pos": 4,
+      "wall_ns": 3728244,
+      "cpu_ns": 2349000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "all",
+      "round": 5,
+      "pos": 5,
+      "wall_ns": 4867610,
+      "cpu_ns": 3600000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "single",
+      "round": 5,
+      "pos": 6,
+      "wall_ns": 4007503,
+      "cpu_ns": 2726000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "no_failure",
+      "round": 6,
+      "pos": 0,
+      "wall_ns": 3291259,
+      "cpu_ns": 2047000,
+      "file_bytes": {},
+      "stdout_bytes": 136
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "single",
+      "round": 6,
+      "pos": 1,
+      "wall_ns": 3917948,
+      "cpu_ns": 2633000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "all",
+      "round": 6,
+      "pos": 2,
+      "wall_ns": 4767891,
+      "cpu_ns": 3484000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_a",
+      "round": 6,
+      "pos": 3,
+      "wall_ns": 4061643,
+      "cpu_ns": 2493000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "startup",
+      "round": 6,
+      "pos": 4,
+      "wall_ns": 2376469,
+      "cpu_ns": 1092000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_r",
+      "round": 6,
+      "pos": 5,
+      "wall_ns": 4204498,
+      "cpu_ns": 2647000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "failure",
+      "round": 6,
+      "pos": 6,
+      "wall_ns": 3937297,
+      "cpu_ns": 2622000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_r",
+      "round": 7,
+      "pos": 0,
+      "wall_ns": 4011858,
+      "cpu_ns": 2491000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "startup",
+      "round": 7,
+      "pos": 1,
+      "wall_ns": 2030971,
+      "cpu_ns": 818000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_a",
+      "round": 7,
+      "pos": 2,
+      "wall_ns": 3252241,
+      "cpu_ns": 1850000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "all",
+      "round": 7,
+      "pos": 3,
+      "wall_ns": 3756866,
+      "cpu_ns": 2538000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "single",
+      "round": 7,
+      "pos": 4,
+      "wall_ns": 3095496,
+      "cpu_ns": 1880000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "no_failure",
+      "round": 7,
+      "pos": 5,
+      "wall_ns": 2669288,
+      "cpu_ns": 1452000,
+      "file_bytes": {},
+      "stdout_bytes": 136
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "failure",
+      "round": 7,
+      "pos": 6,
+      "wall_ns": 2944610,
+      "cpu_ns": 1733000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_r",
+      "round": 8,
+      "pos": 0,
+      "wall_ns": 3232571,
+      "cpu_ns": 1834000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "failure",
+      "round": 8,
+      "pos": 1,
+      "wall_ns": 2962377,
+      "cpu_ns": 1750000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "no_failure",
+      "round": 8,
+      "pos": 2,
+      "wall_ns": 2625372,
+      "cpu_ns": 1413000,
+      "file_bytes": {},
+      "stdout_bytes": 136
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "single",
+      "round": 8,
+      "pos": 3,
+      "wall_ns": 3005751,
+      "cpu_ns": 1792000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "all",
+      "round": 8,
+      "pos": 4,
+      "wall_ns": 3678860,
+      "cpu_ns": 2450000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_a",
+      "round": 8,
+      "pos": 5,
+      "wall_ns": 3199773,
+      "cpu_ns": 1811000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "startup",
+      "round": 8,
+      "pos": 6,
+      "wall_ns": 2013535,
+      "cpu_ns": 810000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_a",
+      "round": 9,
+      "pos": 0,
+      "wall_ns": 3192060,
+      "cpu_ns": 1794000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "all",
+      "round": 9,
+      "pos": 1,
+      "wall_ns": 3691969,
+      "cpu_ns": 2446000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "single",
+      "round": 9,
+      "pos": 2,
+      "wall_ns": 3050278,
+      "cpu_ns": 1838000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "no_failure",
+      "round": 9,
+      "pos": 3,
+      "wall_ns": 2677701,
+      "cpu_ns": 1462000,
+      "file_bytes": {},
+      "stdout_bytes": 136
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "failure",
+      "round": 9,
+      "pos": 4,
+      "wall_ns": 3054644,
+      "cpu_ns": 1814000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_r",
+      "round": 9,
+      "pos": 5,
+      "wall_ns": 4041313,
+      "cpu_ns": 2571000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "startup",
+      "round": 9,
+      "pos": 6,
+      "wall_ns": 2047356,
+      "cpu_ns": 838000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_a",
+      "round": 10,
+      "pos": 0,
+      "wall_ns": 3175256,
+      "cpu_ns": 1790000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "startup",
+      "round": 10,
+      "pos": 1,
+      "wall_ns": 2003400,
+      "cpu_ns": 789000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_r",
+      "round": 10,
+      "pos": 2,
+      "wall_ns": 3231600,
+      "cpu_ns": 1821000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "failure",
+      "round": 10,
+      "pos": 3,
+      "wall_ns": 2970569,
+      "cpu_ns": 1753000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "no_failure",
+      "round": 10,
+      "pos": 4,
+      "wall_ns": 2603289,
+      "cpu_ns": 1401000,
+      "file_bytes": {},
+      "stdout_bytes": 136
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "single",
+      "round": 10,
+      "pos": 5,
+      "wall_ns": 3052421,
+      "cpu_ns": 1824000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "all",
+      "round": 10,
+      "pos": 6,
+      "wall_ns": 3695215,
+      "cpu_ns": 2476000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "single",
+      "round": 11,
+      "pos": 0,
+      "wall_ns": 3018390,
+      "cpu_ns": 1788000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "no_failure",
+      "round": 11,
+      "pos": 1,
+      "wall_ns": 2606864,
+      "cpu_ns": 1398000,
+      "file_bytes": {},
+      "stdout_bytes": 136
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "failure",
+      "round": 11,
+      "pos": 2,
+      "wall_ns": 2967755,
+      "cpu_ns": 1751000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_r",
+      "round": 11,
+      "pos": 3,
+      "wall_ns": 3127855,
+      "cpu_ns": 1769000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "startup",
+      "round": 11,
+      "pos": 4,
+      "wall_ns": 2022008,
+      "cpu_ns": 790000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_a",
+      "round": 11,
+      "pos": 5,
+      "wall_ns": 3198620,
+      "cpu_ns": 1808000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "all",
+      "round": 11,
+      "pos": 6,
+      "wall_ns": 3675465,
+      "cpu_ns": 2436000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "single",
+      "round": 12,
+      "pos": 0,
+      "wall_ns": 3002567,
+      "cpu_ns": 1785000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "all",
+      "round": 12,
+      "pos": 1,
+      "wall_ns": 3613532,
+      "cpu_ns": 2400000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_a",
+      "round": 12,
+      "pos": 2,
+      "wall_ns": 3220330,
+      "cpu_ns": 1796000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "startup",
+      "round": 12,
+      "pos": 3,
+      "wall_ns": 2019720,
+      "cpu_ns": 817000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "plain_r",
+      "round": 12,
+      "pos": 4,
+      "wall_ns": 3212407,
+      "cpu_ns": 1823000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "failure",
+      "round": 12,
+      "pos": 5,
+      "wall_ns": 2973837,
+      "cpu_ns": 1764000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 322,
+      "action": "no_failure",
+      "round": 12,
+      "pos": 6,
+      "wall_ns": 2673845,
+      "cpu_ns": 1463000,
+      "file_bytes": {},
+      "stdout_bytes": 136
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "startup",
+      "round": 1,
+      "pos": 0,
+      "wall_ns": 2519983,
+      "cpu_ns": 1143000,
+      "file_bytes": {},
+      "stdout_bytes": 19,
+      "peak_kib": 3888
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 1,
+      "pos": 1,
+      "wall_ns": 88850698,
+      "cpu_ns": 55772000,
+      "file_bytes": {},
+      "stdout_bytes": 978154,
+      "peak_kib": 9124
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "all",
+      "round": 1,
+      "pos": 2,
+      "wall_ns": 70442006,
+      "cpu_ns": 69017000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374,
+      "peak_kib": 12236,
+      "writes": {
+        "capture.vcd": {
+          "calls": 10,
+          "bytes": 646072,
+          "us": 334
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 6238,
+          "us": 20
+        }
+      }
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "single",
+      "round": 1,
+      "pos": 3,
+      "wall_ns": 37430689,
+      "cpu_ns": 36126000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374,
+      "peak_kib": 12236,
+      "writes": {
+        "capture.vcd": {
+          "calls": 5,
+          "bytes": 293468,
+          "us": 155
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 1432,
+          "us": 16
+        }
+      }
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 1,
+      "pos": 4,
+      "wall_ns": 19023398,
+      "cpu_ns": 17769000,
+      "file_bytes": {},
+      "stdout_bytes": 140,
+      "peak_kib": 11176
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "failure",
+      "round": 1,
+      "pos": 5,
+      "wall_ns": 31291287,
+      "cpu_ns": 30008000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746,
+      "peak_kib": 12328,
+      "writes": {
+        "capture.vcd": {
+          "calls": 1,
+          "bytes": 240,
+          "us": 18
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 1647,
+          "us": 13
+        }
+      }
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 1,
+      "pos": 6,
+      "wall_ns": 89717664,
+      "cpu_ns": 56708000,
+      "file_bytes": {},
+      "stdout_bytes": 978154,
+      "peak_kib": 9064
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "startup",
+      "round": 2,
+      "pos": 0,
+      "wall_ns": 2314064,
+      "cpu_ns": 1048000,
+      "file_bytes": {},
+      "stdout_bytes": 19,
+      "peak_kib": 3904
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 2,
+      "pos": 1,
+      "wall_ns": 86703165,
+      "cpu_ns": 54963000,
+      "file_bytes": {},
+      "stdout_bytes": 978154,
+      "peak_kib": 8864
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "failure",
+      "round": 2,
+      "pos": 2,
+      "wall_ns": 31718130,
+      "cpu_ns": 30378000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746,
+      "peak_kib": 12144
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 2,
+      "pos": 3,
+      "wall_ns": 18945992,
+      "cpu_ns": 17697000,
+      "file_bytes": {},
+      "stdout_bytes": 140,
+      "peak_kib": 11120
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "single",
+      "round": 2,
+      "pos": 4,
+      "wall_ns": 37461636,
+      "cpu_ns": 36196000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374,
+      "peak_kib": 11080
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "all",
+      "round": 2,
+      "pos": 5,
+      "wall_ns": 70033020,
+      "cpu_ns": 68726000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374,
+      "peak_kib": 12228
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 2,
+      "pos": 6,
+      "wall_ns": 88120479,
+      "cpu_ns": 56272000,
+      "file_bytes": {},
+      "stdout_bytes": 978154,
+      "peak_kib": 8584
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "all",
+      "round": 3,
+      "pos": 0,
+      "wall_ns": 71438253,
+      "cpu_ns": 69872000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374,
+      "peak_kib": 11064
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "single",
+      "round": 3,
+      "pos": 1,
+      "wall_ns": 37352488,
+      "cpu_ns": 36056000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374,
+      "peak_kib": 12096
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 3,
+      "pos": 2,
+      "wall_ns": 18954806,
+      "cpu_ns": 17692000,
+      "file_bytes": {},
+      "stdout_bytes": 140,
+      "peak_kib": 10980
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "failure",
+      "round": 3,
+      "pos": 3,
+      "wall_ns": 31258231,
+      "cpu_ns": 29989000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746,
+      "peak_kib": 12248
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 3,
+      "pos": 4,
+      "wall_ns": 87288841,
+      "cpu_ns": 54906000,
+      "file_bytes": {},
+      "stdout_bytes": 978154,
+      "peak_kib": 8884
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "startup",
+      "round": 3,
+      "pos": 5,
+      "wall_ns": 2300265,
+      "cpu_ns": 1036000,
+      "file_bytes": {},
+      "stdout_bytes": 19,
+      "peak_kib": 3904
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 3,
+      "pos": 6,
+      "wall_ns": 93608885,
+      "cpu_ns": 59453000,
+      "file_bytes": {},
+      "stdout_bytes": 978154,
+      "peak_kib": 8916
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "all",
+      "round": 4,
+      "pos": 0,
+      "wall_ns": 70221761,
+      "cpu_ns": 68884000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 4,
+      "pos": 1,
+      "wall_ns": 90290686,
+      "cpu_ns": 57346000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "startup",
+      "round": 4,
+      "pos": 2,
+      "wall_ns": 2338121,
+      "cpu_ns": 1046000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 4,
+      "pos": 3,
+      "wall_ns": 89171199,
+      "cpu_ns": 56137000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "failure",
+      "round": 4,
+      "pos": 4,
+      "wall_ns": 31707053,
+      "cpu_ns": 30387000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 4,
+      "pos": 5,
+      "wall_ns": 18925512,
+      "cpu_ns": 17653000,
+      "file_bytes": {},
+      "stdout_bytes": 140
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "single",
+      "round": 4,
+      "pos": 6,
+      "wall_ns": 37147281,
+      "cpu_ns": 35877000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 5,
+      "pos": 0,
+      "wall_ns": 18824871,
+      "cpu_ns": 17556000,
+      "file_bytes": {},
+      "stdout_bytes": 140
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "failure",
+      "round": 5,
+      "pos": 1,
+      "wall_ns": 31292923,
+      "cpu_ns": 30051000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 5,
+      "pos": 2,
+      "wall_ns": 89752490,
+      "cpu_ns": 57116000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "startup",
+      "round": 5,
+      "pos": 3,
+      "wall_ns": 2326484,
+      "cpu_ns": 1049000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 5,
+      "pos": 4,
+      "wall_ns": 88763639,
+      "cpu_ns": 56152000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "all",
+      "round": 5,
+      "pos": 5,
+      "wall_ns": 70457414,
+      "cpu_ns": 69090000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "single",
+      "round": 5,
+      "pos": 6,
+      "wall_ns": 37400869,
+      "cpu_ns": 36083000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 6,
+      "pos": 0,
+      "wall_ns": 18868496,
+      "cpu_ns": 17594000,
+      "file_bytes": {},
+      "stdout_bytes": 140
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "single",
+      "round": 6,
+      "pos": 1,
+      "wall_ns": 37627059,
+      "cpu_ns": 36371000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "all",
+      "round": 6,
+      "pos": 2,
+      "wall_ns": 70064015,
+      "cpu_ns": 68747000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 6,
+      "pos": 3,
+      "wall_ns": 91070684,
+      "cpu_ns": 57919000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "startup",
+      "round": 6,
+      "pos": 4,
+      "wall_ns": 2328197,
+      "cpu_ns": 1055000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 6,
+      "pos": 5,
+      "wall_ns": 89359090,
+      "cpu_ns": 56120000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "failure",
+      "round": 6,
+      "pos": 6,
+      "wall_ns": 31624179,
+      "cpu_ns": 30270000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 7,
+      "pos": 0,
+      "wall_ns": 89796766,
+      "cpu_ns": 56941000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "startup",
+      "round": 7,
+      "pos": 1,
+      "wall_ns": 2343068,
+      "cpu_ns": 1063000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 7,
+      "pos": 2,
+      "wall_ns": 86503734,
+      "cpu_ns": 55021000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "all",
+      "round": 7,
+      "pos": 3,
+      "wall_ns": 70717364,
+      "cpu_ns": 69353000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "single",
+      "round": 7,
+      "pos": 4,
+      "wall_ns": 37441040,
+      "cpu_ns": 36112000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 7,
+      "pos": 5,
+      "wall_ns": 18841186,
+      "cpu_ns": 17570000,
+      "file_bytes": {},
+      "stdout_bytes": 140
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "failure",
+      "round": 7,
+      "pos": 6,
+      "wall_ns": 31453032,
+      "cpu_ns": 30182000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 8,
+      "pos": 0,
+      "wall_ns": 90655512,
+      "cpu_ns": 57291000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "failure",
+      "round": 8,
+      "pos": 1,
+      "wall_ns": 31552251,
+      "cpu_ns": 30222000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 8,
+      "pos": 2,
+      "wall_ns": 18939452,
+      "cpu_ns": 17678000,
+      "file_bytes": {},
+      "stdout_bytes": 140
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "single",
+      "round": 8,
+      "pos": 3,
+      "wall_ns": 37016224,
+      "cpu_ns": 35749000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "all",
+      "round": 8,
+      "pos": 4,
+      "wall_ns": 70257074,
+      "cpu_ns": 68925000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 8,
+      "pos": 5,
+      "wall_ns": 89330477,
+      "cpu_ns": 56179000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "startup",
+      "round": 8,
+      "pos": 6,
+      "wall_ns": 2322068,
+      "cpu_ns": 1043000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 9,
+      "pos": 0,
+      "wall_ns": 90241702,
+      "cpu_ns": 57191000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "all",
+      "round": 9,
+      "pos": 1,
+      "wall_ns": 70277895,
+      "cpu_ns": 68931000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "single",
+      "round": 9,
+      "pos": 2,
+      "wall_ns": 37509933,
+      "cpu_ns": 36215000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 9,
+      "pos": 3,
+      "wall_ns": 19064420,
+      "cpu_ns": 17801000,
+      "file_bytes": {},
+      "stdout_bytes": 140
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "failure",
+      "round": 9,
+      "pos": 4,
+      "wall_ns": 31323940,
+      "cpu_ns": 30054000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 9,
+      "pos": 5,
+      "wall_ns": 88539964,
+      "cpu_ns": 56287000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "startup",
+      "round": 9,
+      "pos": 6,
+      "wall_ns": 2351482,
+      "cpu_ns": 1072000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 10,
+      "pos": 0,
+      "wall_ns": 90659377,
+      "cpu_ns": 57220000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "startup",
+      "round": 10,
+      "pos": 1,
+      "wall_ns": 2327455,
+      "cpu_ns": 1051000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 10,
+      "pos": 2,
+      "wall_ns": 84794875,
+      "cpu_ns": 53872000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "failure",
+      "round": 10,
+      "pos": 3,
+      "wall_ns": 31847253,
+      "cpu_ns": 30543000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 10,
+      "pos": 4,
+      "wall_ns": 19029237,
+      "cpu_ns": 17757000,
+      "file_bytes": {},
+      "stdout_bytes": 140
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "single",
+      "round": 10,
+      "pos": 5,
+      "wall_ns": 37180810,
+      "cpu_ns": 35902000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "all",
+      "round": 10,
+      "pos": 6,
+      "wall_ns": 70479627,
+      "cpu_ns": 69158000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "single",
+      "round": 11,
+      "pos": 0,
+      "wall_ns": 37739477,
+      "cpu_ns": 36420000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 11,
+      "pos": 1,
+      "wall_ns": 18902237,
+      "cpu_ns": 17624000,
+      "file_bytes": {},
+      "stdout_bytes": 140
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "failure",
+      "round": 11,
+      "pos": 2,
+      "wall_ns": 31390158,
+      "cpu_ns": 30127000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 11,
+      "pos": 3,
+      "wall_ns": 88660243,
+      "cpu_ns": 55807000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "startup",
+      "round": 11,
+      "pos": 4,
+      "wall_ns": 2352833,
+      "cpu_ns": 1075000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 11,
+      "pos": 5,
+      "wall_ns": 89211039,
+      "cpu_ns": 56768000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "all",
+      "round": 11,
+      "pos": 6,
+      "wall_ns": 70366788,
+      "cpu_ns": 68983000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "single",
+      "round": 12,
+      "pos": 0,
+      "wall_ns": 37963012,
+      "cpu_ns": 36660000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "all",
+      "round": 12,
+      "pos": 1,
+      "wall_ns": 70018827,
+      "cpu_ns": 68705000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 12,
+      "pos": 2,
+      "wall_ns": 90374881,
+      "cpu_ns": 57082000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "startup",
+      "round": 12,
+      "pos": 3,
+      "wall_ns": 2325503,
+      "cpu_ns": 1055000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 12,
+      "pos": 4,
+      "wall_ns": 91903982,
+      "cpu_ns": 57919000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "failure",
+      "round": 12,
+      "pos": 5,
+      "wall_ns": 31507395,
+      "cpu_ns": 30180000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746
+    },
+    {
+      "window": 0,
+      "cpu": 0,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 12,
+      "pos": 6,
+      "wall_ns": 18873754,
+      "cpu_ns": 17614000,
+      "file_bytes": {},
+      "stdout_bytes": 140
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 1,
+      "pos": 0,
+      "wall_ns": 88660765,
+      "cpu_ns": 56291000,
+      "file_bytes": {},
+      "stdout_bytes": 978154,
+      "peak_kib": 8756
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "failure",
+      "round": 1,
+      "pos": 1,
+      "wall_ns": 32406932,
+      "cpu_ns": 31085000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746,
+      "peak_kib": 12352,
+      "writes": {
+        "capture.vcd": {
+          "calls": 1,
+          "bytes": 240,
+          "us": 18
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 1647,
+          "us": 14
+        }
+      }
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 1,
+      "pos": 2,
+      "wall_ns": 18861906,
+      "cpu_ns": 17610000,
+      "file_bytes": {},
+      "stdout_bytes": 140,
+      "peak_kib": 11040
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "single",
+      "round": 1,
+      "pos": 3,
+      "wall_ns": 37579688,
+      "cpu_ns": 36322000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374,
+      "peak_kib": 12112,
+      "writes": {
+        "capture.vcd": {
+          "calls": 5,
+          "bytes": 293468,
+          "us": 151
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 1432,
+          "us": 15
+        }
+      }
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "all",
+      "round": 1,
+      "pos": 4,
+      "wall_ns": 69773530,
+      "cpu_ns": 68443000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374,
+      "peak_kib": 12180,
+      "writes": {
+        "capture.vcd": {
+          "calls": 10,
+          "bytes": 646072,
+          "us": 319
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 6238,
+          "us": 19
+        }
+      }
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 1,
+      "pos": 5,
+      "wall_ns": 88193324,
+      "cpu_ns": 56192000,
+      "file_bytes": {},
+      "stdout_bytes": 978154,
+      "peak_kib": 8584
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "startup",
+      "round": 1,
+      "pos": 6,
+      "wall_ns": 2309369,
+      "cpu_ns": 1047000,
+      "file_bytes": {},
+      "stdout_bytes": 19,
+      "peak_kib": 3836
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 2,
+      "pos": 0,
+      "wall_ns": 89113583,
+      "cpu_ns": 56416000,
+      "file_bytes": {},
+      "stdout_bytes": 978154,
+      "peak_kib": 8972
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "all",
+      "round": 2,
+      "pos": 1,
+      "wall_ns": 70216784,
+      "cpu_ns": 68860000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374,
+      "peak_kib": 12272
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "single",
+      "round": 2,
+      "pos": 2,
+      "wall_ns": 37541040,
+      "cpu_ns": 36237000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374,
+      "peak_kib": 12384
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 2,
+      "pos": 3,
+      "wall_ns": 18918671,
+      "cpu_ns": 17657000,
+      "file_bytes": {},
+      "stdout_bytes": 140,
+      "peak_kib": 11160
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "failure",
+      "round": 2,
+      "pos": 4,
+      "wall_ns": 31637459,
+      "cpu_ns": 30373000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746,
+      "peak_kib": 12024
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 2,
+      "pos": 5,
+      "wall_ns": 89610940,
+      "cpu_ns": 56951000,
+      "file_bytes": {},
+      "stdout_bytes": 978154,
+      "peak_kib": 7984
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "startup",
+      "round": 2,
+      "pos": 6,
+      "wall_ns": 2308218,
+      "cpu_ns": 1047000,
+      "file_bytes": {},
+      "stdout_bytes": 19,
+      "peak_kib": 3404
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 3,
+      "pos": 0,
+      "wall_ns": 90375308,
+      "cpu_ns": 57489000,
+      "file_bytes": {},
+      "stdout_bytes": 978154,
+      "peak_kib": 8820
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "startup",
+      "round": 3,
+      "pos": 1,
+      "wall_ns": 2322019,
+      "cpu_ns": 1061000,
+      "file_bytes": {},
+      "stdout_bytes": 19,
+      "peak_kib": 3724
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 3,
+      "pos": 2,
+      "wall_ns": 87247293,
+      "cpu_ns": 55450000,
+      "file_bytes": {},
+      "stdout_bytes": 978154,
+      "peak_kib": 8804
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "failure",
+      "round": 3,
+      "pos": 3,
+      "wall_ns": 31442176,
+      "cpu_ns": 30149000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746,
+      "peak_kib": 12004
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 3,
+      "pos": 4,
+      "wall_ns": 18816231,
+      "cpu_ns": 17557000,
+      "file_bytes": {},
+      "stdout_bytes": 140,
+      "peak_kib": 11076
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "single",
+      "round": 3,
+      "pos": 5,
+      "wall_ns": 37115146,
+      "cpu_ns": 35869000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374,
+      "peak_kib": 11040
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "all",
+      "round": 3,
+      "pos": 6,
+      "wall_ns": 69959522,
+      "cpu_ns": 68639000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374,
+      "peak_kib": 12280
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "single",
+      "round": 4,
+      "pos": 0,
+      "wall_ns": 37222136,
+      "cpu_ns": 35921000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 4,
+      "pos": 1,
+      "wall_ns": 18851964,
+      "cpu_ns": 17599000,
+      "file_bytes": {},
+      "stdout_bytes": 140
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "failure",
+      "round": 4,
+      "pos": 2,
+      "wall_ns": 31380113,
+      "cpu_ns": 30115000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 4,
+      "pos": 3,
+      "wall_ns": 88074051,
+      "cpu_ns": 56012000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "startup",
+      "round": 4,
+      "pos": 4,
+      "wall_ns": 2331543,
+      "cpu_ns": 1054000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 4,
+      "pos": 5,
+      "wall_ns": 85642798,
+      "cpu_ns": 54154000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "all",
+      "round": 4,
+      "pos": 6,
+      "wall_ns": 71244016,
+      "cpu_ns": 69875000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "single",
+      "round": 5,
+      "pos": 0,
+      "wall_ns": 37168195,
+      "cpu_ns": 35873000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "all",
+      "round": 5,
+      "pos": 1,
+      "wall_ns": 70403057,
+      "cpu_ns": 69067000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 5,
+      "pos": 2,
+      "wall_ns": 88504786,
+      "cpu_ns": 56169000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "startup",
+      "round": 5,
+      "pos": 3,
+      "wall_ns": 2320307,
+      "cpu_ns": 1044000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 5,
+      "pos": 4,
+      "wall_ns": 87971197,
+      "cpu_ns": 55505000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "failure",
+      "round": 5,
+      "pos": 5,
+      "wall_ns": 31508956,
+      "cpu_ns": 30216000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 5,
+      "pos": 6,
+      "wall_ns": 18854818,
+      "cpu_ns": 17593000,
+      "file_bytes": {},
+      "stdout_bytes": 140
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "failure",
+      "round": 6,
+      "pos": 0,
+      "wall_ns": 31085922,
+      "cpu_ns": 29817000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 6,
+      "pos": 1,
+      "wall_ns": 85620685,
+      "cpu_ns": 54327000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "startup",
+      "round": 6,
+      "pos": 2,
+      "wall_ns": 2318193,
+      "cpu_ns": 1046000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 6,
+      "pos": 3,
+      "wall_ns": 90084653,
+      "cpu_ns": 57122000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "all",
+      "round": 6,
+      "pos": 4,
+      "wall_ns": 70179762,
+      "cpu_ns": 68818000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "single",
+      "round": 6,
+      "pos": 5,
+      "wall_ns": 37618359,
+      "cpu_ns": 36311000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 6,
+      "pos": 6,
+      "wall_ns": 18941097,
+      "cpu_ns": 17681000,
+      "file_bytes": {},
+      "stdout_bytes": 140
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "failure",
+      "round": 7,
+      "pos": 0,
+      "wall_ns": 31126573,
+      "cpu_ns": 29868000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 7,
+      "pos": 1,
+      "wall_ns": 18656000,
+      "cpu_ns": 17418000,
+      "file_bytes": {},
+      "stdout_bytes": 140
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "single",
+      "round": 7,
+      "pos": 2,
+      "wall_ns": 37196727,
+      "cpu_ns": 35929000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "all",
+      "round": 7,
+      "pos": 3,
+      "wall_ns": 69927463,
+      "cpu_ns": 68580000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 7,
+      "pos": 4,
+      "wall_ns": 87967922,
+      "cpu_ns": 55232000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "startup",
+      "round": 7,
+      "pos": 5,
+      "wall_ns": 2327737,
+      "cpu_ns": 1048000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 7,
+      "pos": 6,
+      "wall_ns": 87660371,
+      "cpu_ns": 56014000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "startup",
+      "round": 8,
+      "pos": 0,
+      "wall_ns": 2326155,
+      "cpu_ns": 1053000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 8,
+      "pos": 1,
+      "wall_ns": 88795512,
+      "cpu_ns": 56661000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "all",
+      "round": 8,
+      "pos": 2,
+      "wall_ns": 70261724,
+      "cpu_ns": 68896000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "single",
+      "round": 8,
+      "pos": 3,
+      "wall_ns": 37147354,
+      "cpu_ns": 35836000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 8,
+      "pos": 4,
+      "wall_ns": 18813826,
+      "cpu_ns": 17559000,
+      "file_bytes": {},
+      "stdout_bytes": 140
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "failure",
+      "round": 8,
+      "pos": 5,
+      "wall_ns": 31478621,
+      "cpu_ns": 30219000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 8,
+      "pos": 6,
+      "wall_ns": 88111237,
+      "cpu_ns": 56357000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "startup",
+      "round": 9,
+      "pos": 0,
+      "wall_ns": 2332825,
+      "cpu_ns": 1058000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 9,
+      "pos": 1,
+      "wall_ns": 86053955,
+      "cpu_ns": 54393000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "failure",
+      "round": 9,
+      "pos": 2,
+      "wall_ns": 31697889,
+      "cpu_ns": 30377000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 9,
+      "pos": 3,
+      "wall_ns": 19359133,
+      "cpu_ns": 18109000,
+      "file_bytes": {},
+      "stdout_bytes": 140
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "single",
+      "round": 9,
+      "pos": 4,
+      "wall_ns": 37062346,
+      "cpu_ns": 35769000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "all",
+      "round": 9,
+      "pos": 5,
+      "wall_ns": 70205009,
+      "cpu_ns": 68885000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 9,
+      "pos": 6,
+      "wall_ns": 90701607,
+      "cpu_ns": 57415000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "all",
+      "round": 10,
+      "pos": 0,
+      "wall_ns": 70214774,
+      "cpu_ns": 68861000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "single",
+      "round": 10,
+      "pos": 1,
+      "wall_ns": 37530438,
+      "cpu_ns": 36219000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 10,
+      "pos": 2,
+      "wall_ns": 19234417,
+      "cpu_ns": 17974000,
+      "file_bytes": {},
+      "stdout_bytes": 140
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "failure",
+      "round": 10,
+      "pos": 3,
+      "wall_ns": 31160764,
+      "cpu_ns": 29874000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 10,
+      "pos": 4,
+      "wall_ns": 85702347,
+      "cpu_ns": 54107000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "startup",
+      "round": 10,
+      "pos": 5,
+      "wall_ns": 2315670,
+      "cpu_ns": 1039000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 10,
+      "pos": 6,
+      "wall_ns": 89511074,
+      "cpu_ns": 56977000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "all",
+      "round": 11,
+      "pos": 0,
+      "wall_ns": 70183127,
+      "cpu_ns": 68836000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 11,
+      "pos": 1,
+      "wall_ns": 89402941,
+      "cpu_ns": 56810000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "startup",
+      "round": 11,
+      "pos": 2,
+      "wall_ns": 2347276,
+      "cpu_ns": 1065000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 11,
+      "pos": 3,
+      "wall_ns": 85773083,
+      "cpu_ns": 54533000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "failure",
+      "round": 11,
+      "pos": 4,
+      "wall_ns": 31834143,
+      "cpu_ns": 30505000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 11,
+      "pos": 5,
+      "wall_ns": 18941358,
+      "cpu_ns": 17690000,
+      "file_bytes": {},
+      "stdout_bytes": 140
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "single",
+      "round": 11,
+      "pos": 6,
+      "wall_ns": 36941776,
+      "cpu_ns": 35678000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "no_failure",
+      "round": 12,
+      "pos": 0,
+      "wall_ns": 18704272,
+      "cpu_ns": 17425000,
+      "file_bytes": {},
+      "stdout_bytes": 140
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "failure",
+      "round": 12,
+      "pos": 1,
+      "wall_ns": 31131590,
+      "cpu_ns": 29875000,
+      "file_bytes": {
+        "capture.vcd": 240,
+        "capture.vcd.json": 1647
+      },
+      "stdout_bytes": 746
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_r",
+      "round": 12,
+      "pos": 2,
+      "wall_ns": 88060961,
+      "cpu_ns": 55749000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "startup",
+      "round": 12,
+      "pos": 3,
+      "wall_ns": 2337151,
+      "cpu_ns": 1049000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "plain_a",
+      "round": 12,
+      "pos": 4,
+      "wall_ns": 89908099,
+      "cpu_ns": 57020000,
+      "file_bytes": {},
+      "stdout_bytes": 978154
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "all",
+      "round": 12,
+      "pos": 5,
+      "wall_ns": 70132090,
+      "cpu_ns": 68774000,
+      "file_bytes": {
+        "capture.vcd": 646072,
+        "capture.vcd.json": 6238
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 20608,
+      "action": "single",
+      "round": 12,
+      "pos": 6,
+      "wall_ns": 37284288,
+      "cpu_ns": 35973000,
+      "file_bytes": {
+        "capture.vcd": 293468,
+        "capture.vcd.json": 1432
+      },
+      "stdout_bytes": 374
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_r",
+      "round": 1,
+      "pos": 0,
+      "wall_ns": 3970749,
+      "cpu_ns": 2286000,
+      "file_bytes": {},
+      "stdout_bytes": 14776,
+      "peak_kib": 8748
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "failure",
+      "round": 1,
+      "pos": 1,
+      "wall_ns": 3107225,
+      "cpu_ns": 1888000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734,
+      "peak_kib": 10528,
+      "writes": {
+        "capture.vcd": {
+          "calls": 1,
+          "bytes": 228,
+          "us": 15
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 1637,
+          "us": 13
+        }
+      }
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "no_failure",
+      "round": 1,
+      "pos": 2,
+      "wall_ns": 2749609,
+      "cpu_ns": 1535000,
+      "file_bytes": {},
+      "stdout_bytes": 136,
+      "peak_kib": 9356
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "single",
+      "round": 1,
+      "pos": 3,
+      "wall_ns": 3127986,
+      "cpu_ns": 1912000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362,
+      "peak_kib": 10436,
+      "writes": {
+        "capture.vcd": {
+          "calls": 1,
+          "bytes": 3552,
+          "us": 15
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 1424,
+          "us": 14
+        }
+      }
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "all",
+      "round": 1,
+      "pos": 4,
+      "wall_ns": 3770218,
+      "cpu_ns": 2552000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362,
+      "peak_kib": 10480,
+      "writes": {
+        "capture.vcd": {
+          "calls": 1,
+          "bytes": 9530,
+          "us": 20
+        },
+        "capture.vcd.json": {
+          "calls": 1,
+          "bytes": 6230,
+          "us": 17
+        }
+      }
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_a",
+      "round": 1,
+      "pos": 5,
+      "wall_ns": 3264591,
+      "cpu_ns": 1876000,
+      "file_bytes": {},
+      "stdout_bytes": 14776,
+      "peak_kib": 8724
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "startup",
+      "round": 1,
+      "pos": 6,
+      "wall_ns": 2039235,
+      "cpu_ns": 831000,
+      "file_bytes": {},
+      "stdout_bytes": 19,
+      "peak_kib": 3716
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_a",
+      "round": 2,
+      "pos": 0,
+      "wall_ns": 3155066,
+      "cpu_ns": 1766000,
+      "file_bytes": {},
+      "stdout_bytes": 14776,
+      "peak_kib": 7808
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "all",
+      "round": 2,
+      "pos": 1,
+      "wall_ns": 3666543,
+      "cpu_ns": 2440000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362,
+      "peak_kib": 10612
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "single",
+      "round": 2,
+      "pos": 2,
+      "wall_ns": 3122008,
+      "cpu_ns": 1860000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362,
+      "peak_kib": 10652
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "no_failure",
+      "round": 2,
+      "pos": 3,
+      "wall_ns": 2705102,
+      "cpu_ns": 1486000,
+      "file_bytes": {},
+      "stdout_bytes": 136,
+      "peak_kib": 9536
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "failure",
+      "round": 2,
+      "pos": 4,
+      "wall_ns": 3062738,
+      "cpu_ns": 1857000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734,
+      "peak_kib": 10432
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_r",
+      "round": 2,
+      "pos": 5,
+      "wall_ns": 3189799,
+      "cpu_ns": 1818000,
+      "file_bytes": {},
+      "stdout_bytes": 14776,
+      "peak_kib": 7664
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "startup",
+      "round": 2,
+      "pos": 6,
+      "wall_ns": 1981038,
+      "cpu_ns": 777000,
+      "file_bytes": {},
+      "stdout_bytes": 19,
+      "peak_kib": 3904
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_a",
+      "round": 3,
+      "pos": 0,
+      "wall_ns": 3100576,
+      "cpu_ns": 1737000,
+      "file_bytes": {},
+      "stdout_bytes": 14776,
+      "peak_kib": 8796
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "startup",
+      "round": 3,
+      "pos": 1,
+      "wall_ns": 1943962,
+      "cpu_ns": 747000,
+      "file_bytes": {},
+      "stdout_bytes": 19,
+      "peak_kib": 3792
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_r",
+      "round": 3,
+      "pos": 2,
+      "wall_ns": 3031291,
+      "cpu_ns": 1704000,
+      "file_bytes": {},
+      "stdout_bytes": 14776,
+      "peak_kib": 7732
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "failure",
+      "round": 3,
+      "pos": 3,
+      "wall_ns": 2957250,
+      "cpu_ns": 1743000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734,
+      "peak_kib": 9384
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "no_failure",
+      "round": 3,
+      "pos": 4,
+      "wall_ns": 2658172,
+      "cpu_ns": 1450000,
+      "file_bytes": {},
+      "stdout_bytes": 136,
+      "peak_kib": 9452
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "single",
+      "round": 3,
+      "pos": 5,
+      "wall_ns": 3079063,
+      "cpu_ns": 1874000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362,
+      "peak_kib": 10448
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "all",
+      "round": 3,
+      "pos": 6,
+      "wall_ns": 3730799,
+      "cpu_ns": 2520000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362,
+      "peak_kib": 10596
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "single",
+      "round": 4,
+      "pos": 0,
+      "wall_ns": 2962579,
+      "cpu_ns": 1746000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "no_failure",
+      "round": 4,
+      "pos": 1,
+      "wall_ns": 2581908,
+      "cpu_ns": 1357000,
+      "file_bytes": {},
+      "stdout_bytes": 136
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "failure",
+      "round": 4,
+      "pos": 2,
+      "wall_ns": 2952564,
+      "cpu_ns": 1742000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_r",
+      "round": 4,
+      "pos": 3,
+      "wall_ns": 3105583,
+      "cpu_ns": 1726000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "startup",
+      "round": 4,
+      "pos": 4,
+      "wall_ns": 2019947,
+      "cpu_ns": 807000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_a",
+      "round": 4,
+      "pos": 5,
+      "wall_ns": 3218282,
+      "cpu_ns": 1813000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "all",
+      "round": 4,
+      "pos": 6,
+      "wall_ns": 3606544,
+      "cpu_ns": 2398000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "single",
+      "round": 5,
+      "pos": 0,
+      "wall_ns": 2983540,
+      "cpu_ns": 1770000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "all",
+      "round": 5,
+      "pos": 1,
+      "wall_ns": 3600144,
+      "cpu_ns": 2378000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_a",
+      "round": 5,
+      "pos": 2,
+      "wall_ns": 3114175,
+      "cpu_ns": 1714000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "startup",
+      "round": 5,
+      "pos": 3,
+      "wall_ns": 1985464,
+      "cpu_ns": 780000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_r",
+      "round": 5,
+      "pos": 4,
+      "wall_ns": 3024912,
+      "cpu_ns": 1714000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "failure",
+      "round": 5,
+      "pos": 5,
+      "wall_ns": 2942999,
+      "cpu_ns": 1714000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "no_failure",
+      "round": 5,
+      "pos": 6,
+      "wall_ns": 2624502,
+      "cpu_ns": 1405000,
+      "file_bytes": {},
+      "stdout_bytes": 136
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "failure",
+      "round": 6,
+      "pos": 0,
+      "wall_ns": 2869149,
+      "cpu_ns": 1665000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_r",
+      "round": 6,
+      "pos": 1,
+      "wall_ns": 3134827,
+      "cpu_ns": 1757000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "startup",
+      "round": 6,
+      "pos": 2,
+      "wall_ns": 1968549,
+      "cpu_ns": 769000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_a",
+      "round": 6,
+      "pos": 3,
+      "wall_ns": 3115177,
+      "cpu_ns": 1731000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "all",
+      "round": 6,
+      "pos": 4,
+      "wall_ns": 3654455,
+      "cpu_ns": 2429000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "single",
+      "round": 6,
+      "pos": 5,
+      "wall_ns": 3012814,
+      "cpu_ns": 1805000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "no_failure",
+      "round": 6,
+      "pos": 6,
+      "wall_ns": 2602799,
+      "cpu_ns": 1394000,
+      "file_bytes": {},
+      "stdout_bytes": 136
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "failure",
+      "round": 7,
+      "pos": 0,
+      "wall_ns": 2934386,
+      "cpu_ns": 1727000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "no_failure",
+      "round": 7,
+      "pos": 1,
+      "wall_ns": 2598453,
+      "cpu_ns": 1393000,
+      "file_bytes": {},
+      "stdout_bytes": 136
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "single",
+      "round": 7,
+      "pos": 2,
+      "wall_ns": 2989669,
+      "cpu_ns": 1782000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "all",
+      "round": 7,
+      "pos": 3,
+      "wall_ns": 3579583,
+      "cpu_ns": 2374000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_a",
+      "round": 7,
+      "pos": 4,
+      "wall_ns": 3072553,
+      "cpu_ns": 1721000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "startup",
+      "round": 7,
+      "pos": 5,
+      "wall_ns": 1959315,
+      "cpu_ns": 753000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_r",
+      "round": 7,
+      "pos": 6,
+      "wall_ns": 3152363,
+      "cpu_ns": 1781000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "startup",
+      "round": 8,
+      "pos": 0,
+      "wall_ns": 1954969,
+      "cpu_ns": 756000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_a",
+      "round": 8,
+      "pos": 1,
+      "wall_ns": 3088017,
+      "cpu_ns": 1724000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "all",
+      "round": 8,
+      "pos": 2,
+      "wall_ns": 3693914,
+      "cpu_ns": 2472000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "single",
+      "round": 8,
+      "pos": 3,
+      "wall_ns": 3018993,
+      "cpu_ns": 1804000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "no_failure",
+      "round": 8,
+      "pos": 4,
+      "wall_ns": 2585303,
+      "cpu_ns": 1377000,
+      "file_bytes": {},
+      "stdout_bytes": 136
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "failure",
+      "round": 8,
+      "pos": 5,
+      "wall_ns": 2934867,
+      "cpu_ns": 1702000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_r",
+      "round": 8,
+      "pos": 6,
+      "wall_ns": 3133114,
+      "cpu_ns": 1756000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "startup",
+      "round": 9,
+      "pos": 0,
+      "wall_ns": 1970201,
+      "cpu_ns": 766000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_r",
+      "round": 9,
+      "pos": 1,
+      "wall_ns": 3076949,
+      "cpu_ns": 1699000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "failure",
+      "round": 9,
+      "pos": 2,
+      "wall_ns": 2907126,
+      "cpu_ns": 1700000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "no_failure",
+      "round": 9,
+      "pos": 3,
+      "wall_ns": 2573185,
+      "cpu_ns": 1365000,
+      "file_bytes": {},
+      "stdout_bytes": 136
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "single",
+      "round": 9,
+      "pos": 4,
+      "wall_ns": 2965904,
+      "cpu_ns": 1750000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "all",
+      "round": 9,
+      "pos": 5,
+      "wall_ns": 3584340,
+      "cpu_ns": 2370000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_a",
+      "round": 9,
+      "pos": 6,
+      "wall_ns": 3184942,
+      "cpu_ns": 1787000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "all",
+      "round": 10,
+      "pos": 0,
+      "wall_ns": 3608727,
+      "cpu_ns": 2385000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "single",
+      "round": 10,
+      "pos": 1,
+      "wall_ns": 2959334,
+      "cpu_ns": 1754000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "no_failure",
+      "round": 10,
+      "pos": 2,
+      "wall_ns": 2565503,
+      "cpu_ns": 1364000,
+      "file_bytes": {},
+      "stdout_bytes": 136
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "failure",
+      "round": 10,
+      "pos": 3,
+      "wall_ns": 2903930,
+      "cpu_ns": 1699000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_r",
+      "round": 10,
+      "pos": 4,
+      "wall_ns": 3156959,
+      "cpu_ns": 1776000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "startup",
+      "round": 10,
+      "pos": 5,
+      "wall_ns": 1978534,
+      "cpu_ns": 778000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_a",
+      "round": 10,
+      "pos": 6,
+      "wall_ns": 3100986,
+      "cpu_ns": 1736000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "all",
+      "round": 11,
+      "pos": 0,
+      "wall_ns": 3619733,
+      "cpu_ns": 2411000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_a",
+      "round": 11,
+      "pos": 1,
+      "wall_ns": 3153335,
+      "cpu_ns": 1766000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "startup",
+      "round": 11,
+      "pos": 2,
+      "wall_ns": 1989611,
+      "cpu_ns": 781000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_r",
+      "round": 11,
+      "pos": 3,
+      "wall_ns": 3097681,
+      "cpu_ns": 1718000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "failure",
+      "round": 11,
+      "pos": 4,
+      "wall_ns": 2919945,
+      "cpu_ns": 1700000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "no_failure",
+      "round": 11,
+      "pos": 5,
+      "wall_ns": 2596289,
+      "cpu_ns": 1390000,
+      "file_bytes": {},
+      "stdout_bytes": 136
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "single",
+      "round": 11,
+      "pos": 6,
+      "wall_ns": 3020816,
+      "cpu_ns": 1813000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "no_failure",
+      "round": 12,
+      "pos": 0,
+      "wall_ns": 2556610,
+      "cpu_ns": 1347000,
+      "file_bytes": {},
+      "stdout_bytes": 136
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "failure",
+      "round": 12,
+      "pos": 1,
+      "wall_ns": 2905543,
+      "cpu_ns": 1694000,
+      "file_bytes": {
+        "capture.vcd": 228,
+        "capture.vcd.json": 1637
+      },
+      "stdout_bytes": 734
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_r",
+      "round": 12,
+      "pos": 2,
+      "wall_ns": 3144120,
+      "cpu_ns": 1758000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "startup",
+      "round": 12,
+      "pos": 3,
+      "wall_ns": 1982009,
+      "cpu_ns": 770000,
+      "file_bytes": {},
+      "stdout_bytes": 19
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "plain_a",
+      "round": 12,
+      "pos": 4,
+      "wall_ns": 3154997,
+      "cpu_ns": 1775000,
+      "file_bytes": {},
+      "stdout_bytes": 14776
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "all",
+      "round": 12,
+      "pos": 5,
+      "wall_ns": 3636428,
+      "cpu_ns": 2428000,
+      "file_bytes": {
+        "capture.vcd": 9530,
+        "capture.vcd.json": 6230
+      },
+      "stdout_bytes": 362
+    },
+    {
+      "window": 1,
+      "cpu": 3,
+      "events": 322,
+      "action": "single",
+      "round": 12,
+      "pos": 6,
+      "wall_ns": 2997641,
+      "cpu_ns": 1795000,
+      "file_bytes": {
+        "capture.vcd": 3552,
+        "capture.vcd.json": 1424
+      },
+      "stdout_bytes": 362
+    }
+  ]
+}

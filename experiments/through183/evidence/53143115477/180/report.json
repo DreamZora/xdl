@@ -1,0 +1,291 @@
+{
+  "revision": "6bae1e7263dbbeb8a6adba4fc7dce2143c08e75c10abd99a784bc1f2c05f52ef",
+  "orc": {
+    "compiler": "xumi 0.1.0-alpha.1",
+    "locations": {
+      "files": [
+        "delay_word",
+        "relay"
+      ],
+      "sv_lines": 59,
+      "checker_lines": 44
+    },
+    "checks": {
+      "bypass": {
+        "status": "failed",
+        "checked": 47,
+        "failures": 47
+      },
+      "disabled": {
+        "status": "untriggered",
+        "checked": 0,
+        "failures": 0
+      },
+      "bits8": {
+        "status": "bounded_pass",
+        "checked": 47,
+        "failures": 0
+      },
+      "bits16": {
+        "status": "bounded_pass",
+        "checked": 47,
+        "failures": 0
+      },
+      "bits129": {
+        "status": "bounded_pass",
+        "checked": 47,
+        "failures": 0
+      }
+    },
+    "rejected": {
+      "input_width": "relay.xum:6:72: E_TYPE: expected Uint(8), got Uint(9) for first.d at delay_word.xum:2:36 binding relay.first to delay_word$BITS$7 (delay_word.xum:1:8) in relay {\"IN_W\": 9, \"OUT_W\": 8, \"W\": 6} (end column 73)",
+      "output_width": "relay.xum:8:26: E_TYPE: expected Uint(7), got Uint(8) in relay {\"IN_W\": 8, \"OUT_W\": 7, \"W\": 6} (end column 27)",
+      "child_limit": "delay_word.xum:3:3: E_CONSTRAINT: SIZE <= 129 failed (130 <= 129) in delay_word {\"BITS\": 129} at relay.first (relay.xum:6:14) (end column 8)",
+      "high_bits": "delay_word.xum:3:3: E_CONSTRAINT: SIZE <= 129 failed (18446744073709551624 <= 129) in delay_word {\"BITS\": 18446744073709551623} at relay.first (relay.xum:6:14) (end column 8)"
+    },
+    "missing_rule": "relay.xum:1:8: E_EXPORT_RULE: missing top-level rules {\"absent\"}",
+    "restored": [
+      "checks.sv",
+      "map.json"
+    ]
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+  },
+  "interpreter": {
+    "compiler": "xumi 0.1.0-alpha.1",
+    "locations": {
+      "files": [
+        "delay_word",
+        "relay"
+      ],
+      "sv_lines": 59,
+      "checker_lines": 44
+    },
+    "checks": {
+      "bypass": {
+        "status": "failed",
+        "checked": 47,
+        "failures": 47
+      },
+      "disabled": {
+        "status": "untriggered",
+        "checked": 0,
+        "failures": 0
+      },
+      "bits8": {
+        "status": "bounded_pass",
+        "checked": 47,
+        "failures": 0
+      },
+      "bits16": {
+        "status": "bounded_pass",
+        "checked": 47,
+        "failures": 0
+      },
+      "bits129": {
+        "status": "bounded_pass",
+        "checked": 47,
+        "failures": 0
+      }
+    },
+    "rejected": {
+      "input_width": "relay.xum:6:72: E_TYPE: expected Uint(8), got Uint(9) for first.d at delay_word.xum:2:36 binding relay.first to delay_word$BITS$7 (delay_word.xum:1:8) in relay {\"IN_W\": 9, \"OUT_W\": 8, \"W\": 6} (end column 73)",
+      "output_width": "relay.xum:8:26: E_TYPE: expected Uint(7), got Uint(8) in relay {\"IN_W\": 8, \"OUT_W\": 7, \"W\": 6} (end column 27)",
+      "child_limit": "delay_word.xum:3:3: E_CONSTRAINT: SIZE <= 129 failed (130 <= 129) in delay_word {\"BITS\": 129} at relay.first (relay.xum:6:14) (end column 8)",
+      "high_bits": "delay_word.xum:3:3: E_CONSTRAINT: SIZE <= 129 failed (18446744073709551624 <= 129) in delay_word {\"BITS\": 18446744073709551623} at relay.first (relay.xum:6:14) (end column 8)"
+    },
+    "missing_rule": "relay.xum:1:8: E_EXPORT_RULE: missing top-level rules {\"absent\"}",
+    "restored": [
+      "checks.sv",
+      "map.json"
+    ]
+  },
+  "receiver": {
+    "input_width": {
+      "arguments": {
+        "IN_W": 9
+      },
+      "icarus": "XUMI_INVALID_CONNECTION_L6_C72",
+      "yosys": "XUMI_INVALID_CONNECTION_L6_C72"
+    },
+    "output_width": {
+      "arguments": {
+        "OUT_W": 7
+      },
+      "icarus": "XUMI_INVALID_CONNECTION_L8_C26",
+      "yosys": "XUMI_INVALID_CONNECTION_L8_C26"
+    },
+    "child_limit": {
+      "arguments": {
+        "W": 128
+      },
+      "icarus": "XUMI_INVALID_WHERE_L3_C3",
+      "yosys": "XUMI_INVALID_WHERE_L3_C3"
+    },
+    "high_bits": {
+      "arguments": {
+        "W": 18446744073709551622,
+        "IN_W": 8,
+        "OUT_W": 8
+      },
+      "icarus": "XUMI_INVALID_WIDTH_L6_C14",
+      "yosys": "XUMI_INVALID_CONNECTION_L8_C26"
+    },
+    "bits8": {
+      "rows": 65,
+      "observations": 129,
+      "v": {
+        "flops": 16,
+        "combinational": 0,
+        "depth": 0
+      },
+      "sv": {
+        "flops": 16,
+        "combinational": 0,
+        "depth": 0
+      },
+      "rtlil": {
+        "flops": 16,
+        "combinational": 0,
+        "depth": 0
+      },
+      "gates": {
+        "flops": 16,
+        "combinational": 0,
+        "depth": 0
+      },
+      "receiver": {
+        "flops": 16,
+        "combinational": 0,
+        "depth": 0
+      },
+      "monitors": [
+        {
+          "checked": 47,
+          "failures": 0
+        }
+      ]
+    },
+    "bits16": {
+      "rows": 65,
+      "observations": 129,
+      "v": {
+        "flops": 32,
+        "combinational": 0,
+        "depth": 0
+      },
+      "sv": {
+        "flops": 32,
+        "combinational": 0,
+        "depth": 0
+      },
+      "rtlil": {
+        "flops": 32,
+        "combinational": 0,
+        "depth": 0
+      },
+      "gates": {
+        "flops": 32,
+        "combinational": 0,
+        "depth": 0
+      },
+      "receiver": {
+        "flops": 32,
+        "combinational": 0,
+        "depth": 0
+      },
+      "monitors": [
+        {
+          "checked": 47,
+          "failures": 0
+        }
+      ]
+    },
+    "bits129": {
+      "rows": 65,
+      "observations": 129,
+      "v": {
+        "flops": 258,
+        "combinational": 0,
+        "depth": 0
+      },
+      "sv": {
+        "flops": 258,
+        "combinational": 0,
+        "depth": 0
+      },
+      "rtlil": {
+        "flops": 258,
+        "combinational": 0,
+        "depth": 0
+      },
+      "gates": {
+        "flops": 258,
+        "combinational": 0,
+        "depth": 0
+      },
+      "receiver": {
+        "flops": 258,
+        "combinational": 0,
+        "depth": 0
+      },
+      "monitors": [
+        {
+          "checked": 47,
+          "failures": 0
+        }
+      ]
+    },
+    "pair": {
+      "rows": 65,
+      "observations": 129,
+      "receiver": {
+        "flops": 274,
+        "combinational": 0,
+        "depth": 0
+      },
+      "monitors": [
+        {
+          "checked": 47,
+          "failures": 0
+        },
+        {
+          "checked": 47,
+          "failures": 0
+        }
+      ]
+    },
+    "disabled": "untriggered",
+    "bypass": {
+      "first_pin_after": 2,
+      "first_rule_before": 4,
+      "counts": {
+        "flops": 8,
+        "combinational": 0,
+        "depth": 0
+      },
+      "monitors": [
+        {
+          "checked": 47,
+          "failures": 47
+        }
+      ]
+    },
+    "restored": {
+      "receiver": {
+        "flops": 16,
+        "combinational": 0,
+        "depth": 0
+      },
+      "monitors": [
+        {
+          "checked": 47,
+          "failures": 0
+        }
+      ]
+    }
+  }
+}
