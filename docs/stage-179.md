@@ -68,4 +68,4 @@ xumi wiring check "$p" "$work/frame_path.xum" --library-root stdlib
 
 每次映射后、布线后和位流独立反解后均按引脚核验，采集每版 179 个采样点、写回每版 735 个，首次复位前不判定。24 份反解结果合计核对 10,968 个采样点。两档采集生成版调换接收方两根授权引脚，在第 3 个采样点均发现 `grant` 期望 `01`、实得 `10`；恢复引脚后各重放 179 点通过。
 
-[外部器件对照](../experiments/stage179/hardware/README.md)使用 nextpnr-ice40 0.9、[IceStorm](https://github.com/YosysHQ/icestorm/tree/3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7) 和 Icarus 12.0。小容量存储均映射为逻辑单元，未验证硬 RAM 模式。保持、外部 I/O、复位恢复移除、跨域可靠性以及实板烧录、上电和电气行为均为 `not_run`。原生解释器和静态 ORC 的逐笔结果待独立复验。
+[外部器件对照](../experiments/stage179/hardware/README.md)使用 nextpnr-ice40 0.9、[IceStorm](https://github.com/YosysHQ/icestorm/tree/3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7) 和 Icarus 12.0。小容量存储均映射为逻辑单元，未验证硬 RAM 模式。保持、外部 I/O、复位恢复移除、跨域可靠性以及实板烧录、上电和电气行为均为 `not_run`。[两套解包程序](https://github.com/DreamZora/xumi/actions/runs/53143115477)在 `6bae1e72` 分别通过[采集帧](../experiments/through183/evidence/53143115477/179.frame.json)和[分段写回](../experiments/through183/evidence/53143115477/179.writeback.json)的逐笔核验。

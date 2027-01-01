@@ -13,6 +13,7 @@ F01～F65 的主复核点按[反馈分工](language-feedback.md#第-93-至-103-�
 - **F91：多钟反馈。** [解释器](../experiments/through183/evidence/53143115477/178-default.jsonl)和[静态 ORC](../experiments/through183/evidence/53143115477/178-static.jsonl)分别完成 100,000,020 个 tick 的分频、复位和提前翻转反例，以及反馈、异速互连和采集流。分频灯第一次翻转前的业务沿 12,499,999 必须灭；错稿在 tick 24,999,999 被检出。试用测试语法与显式计划共用运行时。
 - **F92：多段通路。** [采集帧](../experiments/through183/evidence/53143115477/179.frame.json)两档各 180 个事件，[跨域写回](../experiments/through183/evidence/53143115477/179.writeback.json)两档各 736 个事件。写回字段从 4 位变为 5 位后，邮箱状态 35→37 位，缓冲 15→16 位。 `3b8c650a` 将端点类型保留到各段。对照[24 次 HX8K 实现](stage-179.md)和 10,968 个解码样本，窄采集版比手写多 1 个 LUT4 和 1 个逻辑单元。
 - **F93：可改参的层次 SV。** [隔离接收方](../experiments/through183/evidence/53143115477/180/report.json)核对 8、16、129 位三档及两档共存。旁路故障令 47 次检查全部失败；关闭触发时返回未触发。Icarus 和 Yosys 均拒绝父子宽度冲突和非法实参。关闭监测后实际触发器数为 16、32、258，均无额外组合单元。
+- **F94：重编未改的特化。** [大工程热编辑](stage-182.md#两种引擎的实测结果)复用指令，逐实例重建状态。三钟系统重新编译 3/6 个特化，N5 重新编译 5/8 个，两个引擎都在第 66,027 拍检出提前完成。ORC 对新图仍需整图编译。首轮热回放超线，`bf6a6a07` 改为复用计划内的端口索引和实例计数。
 - **F95：器件数据与工程解耦。** [隔离制包](https://github.com/DreamZora/xumi/actions/runs/53143111459)只读取公开器件资料，不挂载设计。[三份 iCE40 数据](../experiments/through183/evidence/53143111459/boardless-ice40-1/devices.jsonl)和[一份 CCGM1A1 数据](../experiments/through183/evidence/53143111459/boardless-gatemate-1/devices.jsonl)已通过结构与错误输入检查。原生生产和独立镜像行为另验。
 
 ## 第 166 至 172 阶段
