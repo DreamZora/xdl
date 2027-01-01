@@ -21,3 +21,9 @@
 [两份公开工程复测](https://github.com/DreamZora/xumi/actions/runs/53188372778)在 `561dd32b` 的普通与静态 ORC 两套程序上分别通过 123 和 344 项，分别回读 306 份镜像。新冻结点相对该次实测未改程序；新增 GateMate 技能说明、对照、归档和独立验收入口。用 `validation=holdout` 检查新工程，`196` 另做公开回归。已开题的[独立编辑](stage-196-edits.md)只属于原受测程序；新程序复演已知答卷不计新一轮成绩。
 
 - 第二次开题的[逐项结果](stage-196-fresh.md)：首轮主持误用基准声明。修正后 `a11470cf` 的 F96 通过独立接入；F97 的物理判据满足，但原工程隐式仿真与建锁失败。修复后在 `133e66d2` 重放四项工程全部通过，只算公开回归。九档独立接入另行封题。
+
+## 九档工程再次冻结
+
+仅 F97。采用 Xumi 0.1.0-alpha.1 [`9f16e7eb1901a6826a808f753ea971db57f4e80c436a05d2d6306ac09f725f31`](https://github.com/DreamZora/xumi/tree/9f16e7eb1901a6826a808f753ea971db57f4e80c436a05d2d6306ac09f725f31)。程序、IR、运算、制包、技能、库根、锁、策略、并行支路尝试顺序、搜索和验证预算、工作流均按此提交。在 `133e66d2` 通过[原工程回归](stage-196-fresh.md#原工程再次写锁不需要补入时钟电平)后，此修订另含并行开关的候选顺序；[原生测试](https://github.com/DreamZora/xumi/actions/runs/53196063272)的受测程序为 `507e3e5c`，两者程序相同。
+
+[预登记](../experiments/stage196/reserve/policy/README.md)为 `cf0cd5e8`，独立分支的原件封存于 `4a8d7232615f86818b7031b66689aa549529e3d9a04a937db5b01a778a19cc4a`。原件和验收由独立作者在冻结修订上开封。手动运行 [`validation=holdout`](../.github/tests/systems/README.md#物理实现回归与保留题)，从两套实际解包程序核对原始工程与独立预期。F96 的独立接入和 72 份修改按各自受测程序计。
