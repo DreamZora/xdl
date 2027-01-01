@@ -1,0 +1,1419 @@
+{
+  "transfer": {
+    "received": {
+      "bits": 8,
+      "data_sha256": {
+        "device.pir.json": "9370c925c4eebd0b8546e684521e6a3f91687bc3364a77a85db9f86e0d038630",
+        "device.toml": "a89c964f302b83bac6ba4660827a3bf15b30e8a32dda4da66ca71c54436c8f05"
+      },
+      "fabric_sha256": "a89c964f302b83bac6ba4660827a3bf15b30e8a32dda4da66ca71c54436c8f05",
+      "package": "three",
+      "part": "demo",
+      "revision": "named-r1",
+      "schema": 2,
+      "sites": 4,
+      "status": "ok",
+      "switches": 3,
+      "wires": 6
+    },
+    "images": {
+      "source": [
+        "6e",
+        "1e",
+        "6e",
+        "4e"
+      ],
+      "received": [
+        "6e",
+        "1e",
+        "6e",
+        "4e"
+      ]
+    },
+    "swapped": "2e",
+    "rejected": {
+      "typo": "E_DEVICE_DATA: device.toml: TOML parse error at line 27, column 1\n   |\n27 | [modes.lookup]\n   | ^^^^^^^^^^^^^^\nunknown field `offests`, expected one of `name`, `address`, `offsets`, `start`",
+      "binding": "E_DEVICE_DATA: device.pir.json: bindings: canonical data differs from compiled device.toml; recompile the package",
+      "package": "E_DEVICE_DATA: target part/package mismatch: pins require demo-wrong, data describes demo-three"
+    }
+  },
+  "clock": {
+    "samples": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "image": "0f",
+    "margins_ps": {
+      "slow": {
+        "sampled.pulse_high": 4982,
+        "sampled.pulse_low": 4952,
+        "q.setup": 4838,
+        "sampled.setup": 9869,
+        "q.hold": 4997,
+        "sampled.hold": 38
+      },
+      "fast": {
+        "sampled.pulse_high": 4977,
+        "sampled.pulse_low": 4967,
+        "q.setup": 4874,
+        "sampled.setup": 9885,
+        "q.hold": 4985,
+        "sampled.hold": 41
+      }
+    },
+    "loss": {
+      "at_ps": 11000,
+      "locked": true,
+      "source": "1",
+      "valid": false
+    },
+    "max_only": {
+      "sampled.pulse_high": "4982",
+      "sampled.pulse_low": "4952",
+      "q.setup": "4838",
+      "sampled.setup": "9869",
+      "q.hold": "4997",
+      "sampled.hold": null
+    },
+    "rejected": {
+      "vco": "E_IMPLEMENT: no verified implementation: compact: unit: VCO 500000000 Hz outside 800000000..1600000000 Hz",
+      "missing_hold": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"core\":1},\"candidates\":[{\"area\":\"1\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"osc\\\",\\\"din\\\",\\\"dout\\\",\\\"bitcell\\\"],[[0,[\\\"tree\\\"]],[1,[\\\"entry\\\"]],[2,[\\\"exit\\\"]]]]\",\"limiting_endpoint\":null,\"limiting_pool\":\"core\",\"occupied\":{\"core\":1},\"peak\":\"1\",\"rejected\":[\"fast: [\\\"fast\\\",\\\"clk\\\",\\\"sampled\\\",\\\"D\\\",\\\"hold\\\",true,true]: missing hold sampled.D->CLK\",\"missing endpoint [\\\"fast\\\",\\\"clk\\\",\\\"sampled\\\",\\\"D\\\",\\\"hold\\\",true,true]\"],\"score\":null,\"slack_ps\":{\"[\\\"fast\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,false]\":\"4985\",\"[\\\"fast\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,false]\":\"4874\",\"[\\\"fast\\\",\\\"clk\\\",\\\"sampled\\\",\\\"CLK\\\",\\\"pulse_high\\\",true,false]\":\"4977\",\"[\\\"fast\\\",\\\"clk\\\",\\\"sampled\\\",\\\"CLK\\\",\\\"pulse_low\\\",false,true]\":\"4967\",\"[\\\"fast\\\",\\\"clk\\\",\\\"sampled\\\",\\\"D\\\",\\\"setup\\\",true,true]\":\"9885\",\"[\\\"slow\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,false]\":\"4997\",\"[\\\"slow\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,false]\":\"4838\",\"[\\\"slow\\\",\\\"clk\\\",\\\"sampled\\\",\\\"CLK\\\",\\\"pulse_high\\\",true,false]\":\"4982\",\"[\\\"slow\\\",\\\"clk\\\",\\\"sampled\\\",\\\"CLK\\\",\\\"pulse_low\\\",false,true]\":\"4952\",\"[\\\"slow\\\",\\\"clk\\\",\\\"sampled\\\",\\\"D\\\",\\\"hold\\\",true,true]\":\"38\",\"[\\\"slow\\\",\\\"clk\\\",\\\"sampled\\\",\\\"D\\\",\\\"setup\\\",true,true]\":\"9869\"},\"timing\":null,\"total_negative_slack_ps\":null,\"worst_slack_ps\":\"38\"}],\"decided_by\":null,\"layouts_exhaustive\":true,\"mapping_failures\":[],\"peak_basis\":\"legacy_pool\",\"profile\":\"timing-2\",\"reference_ps\":{\"[\\\"fast\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,false]\":\"20\",\"[\\\"fast\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,false]\":\"5000\",\"[\\\"fast\\\",\\\"clk\\\",\\\"sampled\\\",\\\"CLK\\\",\\\"pulse_high\\\",true,false]\":\"20\",\"[\\\"fast\\\",\\\"clk\\\",\\\"sampled\\\",\\\"CLK\\\",\\\"pulse_low\\\",false,true]\":\"20\",\"[\\\"fast\\\",\\\"clk\\\",\\\"sampled\\\",\\\"D\\\",\\\"hold\\\",true,true]\":\"20\",\"[\\\"fast\\\",\\\"clk\\\",\\\"sampled\\\",\\\"D\\\",\\\"setup\\\",true,true]\":\"10000\",\"[\\\"slow\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,false]\":\"20\",\"[\\\"slow\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,false]\":\"5000\",\"[\\\"slow\\\",\\\"clk\\\",\\\"sampled\\\",\\\"CLK\\\",\\\"pulse_high\\\",true,false]\":\"20\",\"[\\\"slow\\\",\\\"clk\\\",\\\"sampled\\\",\\\"CLK\\\",\\\"pulse_low\\\",false,true]\":\"20\",\"[\\\"slow\\\",\\\"clk\\\",\\\"sampled\\\",\\\"D\\\",\\\"hold\\\",true,true]\":\"20\",\"[\\\"slow\\\",\\\"clk\\\",\\\"sampled\\\",\\\"D\\\",\\\"setup\\\",true,true]\":\"10000\"},\"revision\":\"xumi-profile-v1\",\"runner_up\":null,\"search_conflicts\":[],\"search_trials\":{\"edge\":3,\"first_checked\":\"[\\\"compact\\\",[\\\"osc\\\",\\\"din\\\",\\\"dout\\\",\\\"bitcell\\\"],[[0,[\\\"tree\\\"]],[1,[\\\"entry\\\"]],[2,[\\\"exit\\\"]]]]\",\"reordered_rows\":0,\"site\":4},\"timing_applicable\":true,\"winner\":null,\"winner_minus_runner_up\":null,\"witness\":null}",
+      "missing_min": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"core\":1},\"candidates\":[{\"area\":\"1\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"osc\\\",\\\"din\\\",\\\"dout\\\",\\\"bitcell\\\"],[[0,[\\\"tree\\\"]],[1,[\\\"entry\\\"]],[2,[\\\"exit\\\"]]]]\",\"limiting_endpoint\":null,\"limiting_pool\":\"core\",\"occupied\":{\"core\":1},\"peak\":\"1\",\"rejected\":[\"slow: [\\\"slow\\\",\\\"clk\\\",\\\"sampled\\\",\\\"D\\\",\\\"hold\\\",true,true]: missing delay on route 2 (min)\",\"missing endpoint [\\\"slow\\\",\\\"clk\\\",\\\"sampled\\\",\\\"D\\\",\\\"hold\\\",true,true]\"],\"score\":null,\"slack_ps\":{\"[\\\"fast\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,false]\":\"4985\",\"[\\\"fast\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,false]\":\"4874\",\"[\\\"fast\\\",\\\"clk\\\",\\\"sampled\\\",\\\"CLK\\\",\\\"pulse_high\\\",true,false]\":\"4977\",\"[\\\"fast\\\",\\\"clk\\\",\\\"sampled\\\",\\\"CLK\\\",\\\"pulse_low\\\",false,true]\":\"4967\",\"[\\\"fast\\\",\\\"clk\\\",\\\"sampled\\\",\\\"D\\\",\\\"hold\\\",true,true]\":\"41\",\"[\\\"fast\\\",\\\"clk\\\",\\\"sampled\\\",\\\"D\\\",\\\"setup\\\",true,true]\":\"9885\",\"[\\\"slow\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,false]\":\"4997\",\"[\\\"slow\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,false]\":\"4838\",\"[\\\"slow\\\",\\\"clk\\\",\\\"sampled\\\",\\\"CLK\\\",\\\"pulse_high\\\",true,false]\":\"4982\",\"[\\\"slow\\\",\\\"clk\\\",\\\"sampled\\\",\\\"CLK\\\",\\\"pulse_low\\\",false,true]\":\"4952\",\"[\\\"slow\\\",\\\"clk\\\",\\\"sampled\\\",\\\"D\\\",\\\"setup\\\",true,true]\":\"9869\"},\"timing\":null,\"total_negative_slack_ps\":null,\"worst_slack_ps\":\"41\"}],\"decided_by\":null,\"layouts_exhaustive\":true,\"mapping_failures\":[],\"peak_basis\":\"legacy_pool\",\"profile\":\"timing-2\",\"reference_ps\":{\"[\\\"fast\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,false]\":\"20\",\"[\\\"fast\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,false]\":\"5000\",\"[\\\"fast\\\",\\\"clk\\\",\\\"sampled\\\",\\\"CLK\\\",\\\"pulse_high\\\",true,false]\":\"20\",\"[\\\"fast\\\",\\\"clk\\\",\\\"sampled\\\",\\\"CLK\\\",\\\"pulse_low\\\",false,true]\":\"20\",\"[\\\"fast\\\",\\\"clk\\\",\\\"sampled\\\",\\\"D\\\",\\\"hold\\\",true,true]\":\"20\",\"[\\\"fast\\\",\\\"clk\\\",\\\"sampled\\\",\\\"D\\\",\\\"setup\\\",true,true]\":\"10000\",\"[\\\"slow\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,false]\":\"20\",\"[\\\"slow\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,false]\":\"5000\",\"[\\\"slow\\\",\\\"clk\\\",\\\"sampled\\\",\\\"CLK\\\",\\\"pulse_high\\\",true,false]\":\"20\",\"[\\\"slow\\\",\\\"clk\\\",\\\"sampled\\\",\\\"CLK\\\",\\\"pulse_low\\\",false,true]\":\"20\",\"[\\\"slow\\\",\\\"clk\\\",\\\"sampled\\\",\\\"D\\\",\\\"hold\\\",true,true]\":\"20\",\"[\\\"slow\\\",\\\"clk\\\",\\\"sampled\\\",\\\"D\\\",\\\"setup\\\",true,true]\":\"10000\"},\"revision\":\"xumi-profile-v1\",\"runner_up\":null,\"search_conflicts\":[],\"search_trials\":{\"edge\":3,\"first_checked\":\"[\\\"compact\\\",[\\\"osc\\\",\\\"din\\\",\\\"dout\\\",\\\"bitcell\\\"],[[0,[\\\"tree\\\"]],[1,[\\\"entry\\\"]],[2,[\\\"exit\\\"]]]]\",\"reordered_rows\":0,\"site\":4},\"timing_applicable\":true,\"winner\":null,\"winner_minus_runner_up\":null,\"witness\":null}"
+    }
+  },
+  "tiles": {
+    "original": "6f1f",
+    "edit": "6f7f",
+    "restored": "6f1f",
+    "missing": "E_DEVICE_DATA: device.toml: line 21: tile \"east\" (pair): missing tile port \"a\"",
+    "conflict": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: west.cell: resource 6 occupied by west.cell; east.cell conflicts with west.cell at configuration bit 1; net 0: no path between wire 0 and east.cell.I0 on wire 9; compact-swap: no feasible placement and routing for this mapping: net 1: no path between wire 1 and west.cell.I0 on wire 6; net 1: no path between wire 1 and east.cell.I0 on wire 9",
+    "cell": {
+      "base": 8,
+      "claims": {},
+      "function": {
+        "arcs": [],
+        "inputs": [
+          "x",
+          "y"
+        ],
+        "nodes": [
+          {
+            "address": [
+              "x",
+              "y"
+            ],
+            "name": "function",
+            "offsets": null,
+            "op": "table",
+            "start": 0
+          }
+        ],
+        "output": "f",
+        "result": "function",
+        "role": "logic"
+      },
+      "kind": "lut",
+      "line": 29,
+      "mode": "lookup",
+      "mode_line": 43,
+      "pad": null,
+      "parameters": 4,
+      "ports": {
+        "I0": {
+          "pin": "x",
+          "wire": "east.u",
+          "wire_id": 9
+        },
+        "I1": {
+          "pin": "y",
+          "wire": "east.v",
+          "wire_id": 10
+        },
+        "O": {
+          "pin": "f",
+          "wire": "east.z",
+          "wire_id": 11
+        }
+      },
+      "region": null,
+      "resources": [
+        "east.logic"
+      ],
+      "share": null,
+      "site": "east.cell",
+      "site_id": 7,
+      "writes": [
+        {
+          "bit": 15,
+          "value": true
+        }
+      ],
+      "x": 4,
+      "y": 3
+    },
+    "edge": {
+      "claims": {},
+      "corners": {},
+      "delay_ps": 0,
+      "from": "east.z",
+      "from_id": 11,
+      "index": 0,
+      "invert": false,
+      "line": 34,
+      "share": null,
+      "switch": "east.exit",
+      "to": "r",
+      "to_id": 5,
+      "writes": [
+        {
+          "bit": 14,
+          "value": true
+        }
+      ]
+    }
+  },
+  "divider": {
+    "source": {
+      "feedback": {
+        "counter": "tree"
+      },
+      "feedback_divide": 20,
+      "outputs": {
+        "tree": {
+          "clock": "clk",
+          "divide": 20,
+          "fall": [
+            1,
+            2
+          ],
+          "hz": "100000000",
+          "rise": [
+            0,
+            1
+          ]
+        }
+      },
+      "pfd_hz": "100000000",
+      "post_divide": 2,
+      "post_hz": "2000000000",
+      "reference_hz": 100000000,
+      "vco_hz": "4000000000"
+    },
+    "image": "0f",
+    "checks": 12,
+    "rejected": {
+      "binding": "E_DEVICE_DATA: device.pir.json: bindings: canonical data differs from compiled device.toml; recompile the package",
+      "low": "E_IMPLEMENT: no verified implementation: compact: unit: VCO 2000000000 Hz outside 2200000000..5500000000 Hz",
+      "high": "E_IMPLEMENT: no verified implementation: compact: unit: VCO 6000000000 Hz outside 2200000000..5500000000 Hz",
+      "post": "E_IMPLEMENT: no verified implementation: compact: unit: post-divider 4100000000 Hz exceeds 4000000000 Hz",
+      "inactive": "E_IMPLEMENT: no verified implementation: compact: unit: feedback counter idle is not on an active branch"
+    }
+  },
+  "cases": {
+    "area-3": {
+      "opt": "area-3",
+      "source": "cli",
+      "image": "006e00000000000000",
+      "drivers": {
+        "q": 1
+      },
+      "tracks": 15,
+      "runner_tracks": 17,
+      "longest_ps": 990,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 10,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 12,
+          "hold": 35
+        }
+      }
+    },
+    "fanout-area-3": {
+      "opt": "area-3",
+      "source": "cli",
+      "image": "4f0000",
+      "drivers": {
+        "q": 0,
+        "r": 0
+      },
+      "tracks": 40,
+      "runner_tracks": 60,
+      "longest_ps": 800,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 200,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 202,
+          "hold": 35
+        },
+        "a->r": {
+          "setup": 200,
+          "hold": 35
+        },
+        "b->r": {
+          "setup": 202,
+          "hold": 35
+        }
+      }
+    },
+    "tight-area-3": {
+      "opt": "area-3",
+      "source": "cli",
+      "image": "00000000000000006e",
+      "drivers": {
+        "q": 8
+      },
+      "tracks": 17,
+      "runner_tracks": 20,
+      "longest_ps": 880,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 20,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 22,
+          "hold": 35
+        }
+      }
+    },
+    "sole-area-3": {
+      "opt": "area-3",
+      "source": "cli",
+      "image": "000000006e00000000",
+      "drivers": {
+        "q": 4
+      },
+      "tracks": 99,
+      "runner_tracks": null,
+      "longest_ps": 340,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 0,
+          "hold": 25
+        },
+        "b->q": {
+          "setup": 2,
+          "hold": 25
+        }
+      }
+    },
+    "violated-area-3": {
+      "rejected": "E_IMPLEMENT",
+      "diagnostic": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"tracks\":100},\"candidates\":[{\"area\":\"13/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":52},\"peak\":\"13/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -181 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-181\"},\"timing\":\"520/339\",\"total_negative_slack_ps\":\"-181\",\"worst_slack_ps\":\"-181\"},{\"area\":\"3/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane1\\\"],[[0,[\\\"a1\\\"]],[1,[\\\"b1\\\"]],[2,[]],[3,[\\\"q1\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":15},\"peak\":\"3/20\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -651 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-651\"},\"timing\":\"330/113\",\"total_negative_slack_ps\":\"-651\",\"worst_slack_ps\":\"-651\"},{\"area\":\"18/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane2\\\"],[[0,[\\\"a2\\\"]],[1,[\\\"b2\\\"]],[2,[]],[3,[\\\"q2\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":72},\"peak\":\"18/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -61 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-61\"},\"timing\":\"400/339\",\"total_negative_slack_ps\":\"-61\",\"worst_slack_ps\":\"-61\"},{\"area\":\"23/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane3\\\"],[[0,[\\\"a3\\\"]],[1,[\\\"b3\\\"]],[2,[]],[3,[\\\"q3\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":23},\"peak\":\"23/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -411 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-411\"},\"timing\":\"250/113\",\"total_negative_slack_ps\":\"-411\",\"worst_slack_ps\":\"-411\"},{\"area\":\"99/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":99},\"peak\":\"99/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -1 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"25\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-1\"},\"timing\":\"340/339\",\"total_negative_slack_ps\":\"-1\",\"worst_slack_ps\":\"-1\"},{\"area\":\"1/5\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane5\\\"],[[0,[\\\"a5\\\"]],[1,[\\\"b5\\\"]],[2,[]],[3,[\\\"q5\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":20},\"peak\":\"1/5\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -451 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-451\"},\"timing\":\"790/339\",\"total_negative_slack_ps\":\"-451\",\"worst_slack_ps\":\"-451\"},{\"area\":\"7/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane6\\\"],[[0,[\\\"a6\\\"]],[1,[\\\"b6\\\"]],[2,[]],[3,[\\\"q6\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":35},\"peak\":\"7/20\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -301 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-301\"},\"timing\":\"640/339\",\"total_negative_slack_ps\":\"-301\",\"worst_slack_ps\":\"-301\"},{\"area\":\"83/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane7\\\"],[[0,[\\\"a7\\\"]],[1,[\\\"b7\\\"]],[2,[]],[3,[\\\"q7\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":83},\"peak\":\"83/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -21 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-21\"},\"timing\":\"120/113\",\"total_negative_slack_ps\":\"-21\",\"worst_slack_ps\":\"-21\"},{\"area\":\"17/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane8\\\"],[[0,[\\\"a8\\\"]],[1,[\\\"b8\\\"]],[2,[]],[3,[\\\"q8\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":17},\"peak\":\"17/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -541 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-541\"},\"timing\":\"880/339\",\"total_negative_slack_ps\":\"-541\",\"worst_slack_ps\":\"-541\"}],\"decided_by\":null,\"layouts_exhaustive\":true,\"mapping_failures\":[\"compact-swap: no feasible placement and routing for this mapping: net 1: no path between wire 1 and lane0.I0 on wire 4; net 1: no path between wire 1 and lane1.I0 on wire 7; net 1: no path between wire 1 and lane2.I0 on wire 10; net 1: no path between wire 1 and lane3.I0 on wire 13; net 1: no path between wire 1 and lane4.I0 on wire 16; net 1: no path between wire 1 and lane5.I0 on wire 19; net 1: no path between wire 1 and lane6.I0 on wire 22; net 1: no path between wire 1 and lane7.I0 on wire 25; net 1: no path between wire 1 and lane8.I0 on wire 28\"],\"peak_basis\":\"legacy_pool\",\"profile\":\"area-3\",\"reference_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"5\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"339\"},\"revision\":\"xumi-profile-v1\",\"runner_up\":null,\"search_conflicts\":[{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 9\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 12\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 15\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 18\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 21\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 24\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 27\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 30\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 6\"}],\"search_trials\":{\"edge\":99,\"first_checked\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"reordered_rows\":0,\"site\":26},\"timing_applicable\":true,\"winner\":null,\"winner_minus_runner_up\":null,\"witness\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\"}"
+    },
+    "area-2": {
+      "opt": "area-2",
+      "source": "cli",
+      "image": "00000000000000006e",
+      "drivers": {
+        "q": 8
+      },
+      "tracks": 17,
+      "runner_tracks": 20,
+      "longest_ps": 880,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 120,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 122,
+          "hold": 35
+        }
+      }
+    },
+    "fanout-area-2": {
+      "opt": "area-2",
+      "source": "cli",
+      "image": "4f0000",
+      "drivers": {
+        "q": 0,
+        "r": 0
+      },
+      "tracks": 40,
+      "runner_tracks": 60,
+      "longest_ps": 800,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 200,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 202,
+          "hold": 35
+        },
+        "a->r": {
+          "setup": 200,
+          "hold": 35
+        },
+        "b->r": {
+          "setup": 202,
+          "hold": 35
+        }
+      }
+    },
+    "tight-area-2": {
+      "opt": "area-2",
+      "source": "cli",
+      "image": "00000000000000006e",
+      "drivers": {
+        "q": 8
+      },
+      "tracks": 17,
+      "runner_tracks": 20,
+      "longest_ps": 880,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 20,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 22,
+          "hold": 35
+        }
+      }
+    },
+    "sole-area-2": {
+      "opt": "area-2",
+      "source": "cli",
+      "image": "000000006e00000000",
+      "drivers": {
+        "q": 4
+      },
+      "tracks": 99,
+      "runner_tracks": null,
+      "longest_ps": 340,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 0,
+          "hold": 25
+        },
+        "b->q": {
+          "setup": 2,
+          "hold": 25
+        }
+      }
+    },
+    "violated-area-2": {
+      "rejected": "E_IMPLEMENT",
+      "diagnostic": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"tracks\":100},\"candidates\":[{\"area\":\"13/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":52},\"peak\":\"13/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -181 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-181\"},\"timing\":\"520/339\",\"total_negative_slack_ps\":\"-181\",\"worst_slack_ps\":\"-181\"},{\"area\":\"3/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane1\\\"],[[0,[\\\"a1\\\"]],[1,[\\\"b1\\\"]],[2,[]],[3,[\\\"q1\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":15},\"peak\":\"3/20\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -651 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-651\"},\"timing\":\"330/113\",\"total_negative_slack_ps\":\"-651\",\"worst_slack_ps\":\"-651\"},{\"area\":\"18/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane2\\\"],[[0,[\\\"a2\\\"]],[1,[\\\"b2\\\"]],[2,[]],[3,[\\\"q2\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":72},\"peak\":\"18/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -61 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-61\"},\"timing\":\"400/339\",\"total_negative_slack_ps\":\"-61\",\"worst_slack_ps\":\"-61\"},{\"area\":\"23/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane3\\\"],[[0,[\\\"a3\\\"]],[1,[\\\"b3\\\"]],[2,[]],[3,[\\\"q3\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":23},\"peak\":\"23/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -411 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-411\"},\"timing\":\"250/113\",\"total_negative_slack_ps\":\"-411\",\"worst_slack_ps\":\"-411\"},{\"area\":\"99/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":99},\"peak\":\"99/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -1 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"25\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-1\"},\"timing\":\"340/339\",\"total_negative_slack_ps\":\"-1\",\"worst_slack_ps\":\"-1\"},{\"area\":\"1/5\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane5\\\"],[[0,[\\\"a5\\\"]],[1,[\\\"b5\\\"]],[2,[]],[3,[\\\"q5\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":20},\"peak\":\"1/5\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -451 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-451\"},\"timing\":\"790/339\",\"total_negative_slack_ps\":\"-451\",\"worst_slack_ps\":\"-451\"},{\"area\":\"7/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane6\\\"],[[0,[\\\"a6\\\"]],[1,[\\\"b6\\\"]],[2,[]],[3,[\\\"q6\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":35},\"peak\":\"7/20\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -301 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-301\"},\"timing\":\"640/339\",\"total_negative_slack_ps\":\"-301\",\"worst_slack_ps\":\"-301\"},{\"area\":\"83/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane7\\\"],[[0,[\\\"a7\\\"]],[1,[\\\"b7\\\"]],[2,[]],[3,[\\\"q7\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":83},\"peak\":\"83/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -21 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-21\"},\"timing\":\"120/113\",\"total_negative_slack_ps\":\"-21\",\"worst_slack_ps\":\"-21\"},{\"area\":\"17/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane8\\\"],[[0,[\\\"a8\\\"]],[1,[\\\"b8\\\"]],[2,[]],[3,[\\\"q8\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":17},\"peak\":\"17/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -541 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-541\"},\"timing\":\"880/339\",\"total_negative_slack_ps\":\"-541\",\"worst_slack_ps\":\"-541\"}],\"decided_by\":null,\"layouts_exhaustive\":true,\"mapping_failures\":[\"compact-swap: no feasible placement and routing for this mapping: net 1: no path between wire 1 and lane0.I0 on wire 4; net 1: no path between wire 1 and lane1.I0 on wire 7; net 1: no path between wire 1 and lane2.I0 on wire 10; net 1: no path between wire 1 and lane3.I0 on wire 13; net 1: no path between wire 1 and lane4.I0 on wire 16; net 1: no path between wire 1 and lane5.I0 on wire 19; net 1: no path between wire 1 and lane6.I0 on wire 22; net 1: no path between wire 1 and lane7.I0 on wire 25; net 1: no path between wire 1 and lane8.I0 on wire 28\"],\"peak_basis\":\"legacy_pool\",\"profile\":\"area-2\",\"reference_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"5\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"339\"},\"revision\":\"xumi-profile-v1\",\"runner_up\":null,\"search_conflicts\":[{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 9\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 12\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 15\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 18\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 21\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 24\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 27\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 30\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 6\"}],\"search_trials\":{\"edge\":99,\"first_checked\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"reordered_rows\":0,\"site\":26},\"timing_applicable\":true,\"winner\":null,\"winner_minus_runner_up\":null,\"witness\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\"}"
+    },
+    "area-1": {
+      "opt": "area-1",
+      "source": "cli",
+      "image": "00000000006e000000",
+      "drivers": {
+        "q": 5
+      },
+      "tracks": 20,
+      "runner_tracks": 23,
+      "longest_ps": 790,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 210,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 212,
+          "hold": 35
+        }
+      }
+    },
+    "fanout-area-1": {
+      "opt": "area-1",
+      "source": "cli",
+      "image": "4f0000",
+      "drivers": {
+        "q": 0,
+        "r": 0
+      },
+      "tracks": 40,
+      "runner_tracks": 60,
+      "longest_ps": 800,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 200,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 202,
+          "hold": 35
+        },
+        "a->r": {
+          "setup": 200,
+          "hold": 35
+        },
+        "b->r": {
+          "setup": 202,
+          "hold": 35
+        }
+      }
+    },
+    "tight-area-1": {
+      "opt": "area-1",
+      "source": "cli",
+      "image": "00000000006e000000",
+      "drivers": {
+        "q": 5
+      },
+      "tracks": 20,
+      "runner_tracks": 23,
+      "longest_ps": 790,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 110,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 112,
+          "hold": 35
+        }
+      }
+    },
+    "sole-area-1": {
+      "opt": "area-1",
+      "source": "cli",
+      "image": "000000006e00000000",
+      "drivers": {
+        "q": 4
+      },
+      "tracks": 99,
+      "runner_tracks": null,
+      "longest_ps": 340,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 0,
+          "hold": 25
+        },
+        "b->q": {
+          "setup": 2,
+          "hold": 25
+        }
+      }
+    },
+    "violated-area-1": {
+      "rejected": "E_IMPLEMENT",
+      "diagnostic": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"tracks\":100},\"candidates\":[{\"area\":\"13/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":52},\"peak\":\"13/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -181 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-181\"},\"timing\":\"520/339\",\"total_negative_slack_ps\":\"-181\",\"worst_slack_ps\":\"-181\"},{\"area\":\"3/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane1\\\"],[[0,[\\\"a1\\\"]],[1,[\\\"b1\\\"]],[2,[]],[3,[\\\"q1\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":15},\"peak\":\"3/20\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -651 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-651\"},\"timing\":\"330/113\",\"total_negative_slack_ps\":\"-651\",\"worst_slack_ps\":\"-651\"},{\"area\":\"18/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane2\\\"],[[0,[\\\"a2\\\"]],[1,[\\\"b2\\\"]],[2,[]],[3,[\\\"q2\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":72},\"peak\":\"18/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -61 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-61\"},\"timing\":\"400/339\",\"total_negative_slack_ps\":\"-61\",\"worst_slack_ps\":\"-61\"},{\"area\":\"23/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane3\\\"],[[0,[\\\"a3\\\"]],[1,[\\\"b3\\\"]],[2,[]],[3,[\\\"q3\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":23},\"peak\":\"23/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -411 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-411\"},\"timing\":\"250/113\",\"total_negative_slack_ps\":\"-411\",\"worst_slack_ps\":\"-411\"},{\"area\":\"99/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":99},\"peak\":\"99/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -1 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"25\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-1\"},\"timing\":\"340/339\",\"total_negative_slack_ps\":\"-1\",\"worst_slack_ps\":\"-1\"},{\"area\":\"1/5\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane5\\\"],[[0,[\\\"a5\\\"]],[1,[\\\"b5\\\"]],[2,[]],[3,[\\\"q5\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":20},\"peak\":\"1/5\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -451 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-451\"},\"timing\":\"790/339\",\"total_negative_slack_ps\":\"-451\",\"worst_slack_ps\":\"-451\"},{\"area\":\"7/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane6\\\"],[[0,[\\\"a6\\\"]],[1,[\\\"b6\\\"]],[2,[]],[3,[\\\"q6\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":35},\"peak\":\"7/20\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -301 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-301\"},\"timing\":\"640/339\",\"total_negative_slack_ps\":\"-301\",\"worst_slack_ps\":\"-301\"},{\"area\":\"83/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane7\\\"],[[0,[\\\"a7\\\"]],[1,[\\\"b7\\\"]],[2,[]],[3,[\\\"q7\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":83},\"peak\":\"83/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -21 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-21\"},\"timing\":\"120/113\",\"total_negative_slack_ps\":\"-21\",\"worst_slack_ps\":\"-21\"},{\"area\":\"17/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane8\\\"],[[0,[\\\"a8\\\"]],[1,[\\\"b8\\\"]],[2,[]],[3,[\\\"q8\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":17},\"peak\":\"17/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -541 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-541\"},\"timing\":\"880/339\",\"total_negative_slack_ps\":\"-541\",\"worst_slack_ps\":\"-541\"}],\"decided_by\":null,\"layouts_exhaustive\":true,\"mapping_failures\":[\"compact-swap: no feasible placement and routing for this mapping: net 1: no path between wire 1 and lane0.I0 on wire 4; net 1: no path between wire 1 and lane1.I0 on wire 7; net 1: no path between wire 1 and lane2.I0 on wire 10; net 1: no path between wire 1 and lane3.I0 on wire 13; net 1: no path between wire 1 and lane4.I0 on wire 16; net 1: no path between wire 1 and lane5.I0 on wire 19; net 1: no path between wire 1 and lane6.I0 on wire 22; net 1: no path between wire 1 and lane7.I0 on wire 25; net 1: no path between wire 1 and lane8.I0 on wire 28\"],\"peak_basis\":\"legacy_pool\",\"profile\":\"area-1\",\"reference_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"5\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"339\"},\"revision\":\"xumi-profile-v1\",\"runner_up\":null,\"search_conflicts\":[{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 9\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 12\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 15\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 18\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 21\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 24\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 27\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 30\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 6\"}],\"search_trials\":{\"edge\":99,\"first_checked\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"reordered_rows\":0,\"site\":26},\"timing_applicable\":true,\"winner\":null,\"winner_minus_runner_up\":null,\"witness\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\"}"
+    },
+    "balanced-1": {
+      "opt": "balanced-1",
+      "source": "cli",
+      "image": "0000006e0000000000",
+      "drivers": {
+        "q": 3
+      },
+      "tracks": 23,
+      "runner_tracks": 35,
+      "longest_ps": 750,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 250,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 252,
+          "hold": 35
+        }
+      }
+    },
+    "fanout-balanced-1": {
+      "opt": "balanced-1",
+      "source": "cli",
+      "image": "4f0000",
+      "drivers": {
+        "q": 0,
+        "r": 0
+      },
+      "tracks": 40,
+      "runner_tracks": 60,
+      "longest_ps": 800,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 200,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 202,
+          "hold": 35
+        },
+        "a->r": {
+          "setup": 200,
+          "hold": 35
+        },
+        "b->r": {
+          "setup": 202,
+          "hold": 35
+        }
+      }
+    },
+    "tight-balanced-1": {
+      "opt": "balanced-1",
+      "source": "cli",
+      "image": "0000000000006e0000",
+      "drivers": {
+        "q": 6
+      },
+      "tracks": 35,
+      "runner_tracks": 23,
+      "longest_ps": 640,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 260,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 262,
+          "hold": 35
+        }
+      }
+    },
+    "sole-balanced-1": {
+      "opt": "balanced-1",
+      "source": "cli",
+      "image": "000000006e00000000",
+      "drivers": {
+        "q": 4
+      },
+      "tracks": 99,
+      "runner_tracks": null,
+      "longest_ps": 340,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 0,
+          "hold": 25
+        },
+        "b->q": {
+          "setup": 2,
+          "hold": 25
+        }
+      }
+    },
+    "violated-balanced-1": {
+      "rejected": "E_IMPLEMENT",
+      "diagnostic": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"tracks\":100},\"candidates\":[{\"area\":\"13/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":52},\"peak\":\"13/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -181 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-181\"},\"timing\":\"520/339\",\"total_negative_slack_ps\":\"-181\",\"worst_slack_ps\":\"-181\"},{\"area\":\"3/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane1\\\"],[[0,[\\\"a1\\\"]],[1,[\\\"b1\\\"]],[2,[]],[3,[\\\"q1\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":15},\"peak\":\"3/20\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -651 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-651\"},\"timing\":\"330/113\",\"total_negative_slack_ps\":\"-651\",\"worst_slack_ps\":\"-651\"},{\"area\":\"18/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane2\\\"],[[0,[\\\"a2\\\"]],[1,[\\\"b2\\\"]],[2,[]],[3,[\\\"q2\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":72},\"peak\":\"18/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -61 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-61\"},\"timing\":\"400/339\",\"total_negative_slack_ps\":\"-61\",\"worst_slack_ps\":\"-61\"},{\"area\":\"23/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane3\\\"],[[0,[\\\"a3\\\"]],[1,[\\\"b3\\\"]],[2,[]],[3,[\\\"q3\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":23},\"peak\":\"23/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -411 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-411\"},\"timing\":\"250/113\",\"total_negative_slack_ps\":\"-411\",\"worst_slack_ps\":\"-411\"},{\"area\":\"99/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":99},\"peak\":\"99/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -1 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"25\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-1\"},\"timing\":\"340/339\",\"total_negative_slack_ps\":\"-1\",\"worst_slack_ps\":\"-1\"},{\"area\":\"1/5\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane5\\\"],[[0,[\\\"a5\\\"]],[1,[\\\"b5\\\"]],[2,[]],[3,[\\\"q5\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":20},\"peak\":\"1/5\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -451 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-451\"},\"timing\":\"790/339\",\"total_negative_slack_ps\":\"-451\",\"worst_slack_ps\":\"-451\"},{\"area\":\"7/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane6\\\"],[[0,[\\\"a6\\\"]],[1,[\\\"b6\\\"]],[2,[]],[3,[\\\"q6\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":35},\"peak\":\"7/20\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -301 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-301\"},\"timing\":\"640/339\",\"total_negative_slack_ps\":\"-301\",\"worst_slack_ps\":\"-301\"},{\"area\":\"83/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane7\\\"],[[0,[\\\"a7\\\"]],[1,[\\\"b7\\\"]],[2,[]],[3,[\\\"q7\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":83},\"peak\":\"83/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -21 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-21\"},\"timing\":\"120/113\",\"total_negative_slack_ps\":\"-21\",\"worst_slack_ps\":\"-21\"},{\"area\":\"17/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane8\\\"],[[0,[\\\"a8\\\"]],[1,[\\\"b8\\\"]],[2,[]],[3,[\\\"q8\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":17},\"peak\":\"17/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -541 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-541\"},\"timing\":\"880/339\",\"total_negative_slack_ps\":\"-541\",\"worst_slack_ps\":\"-541\"}],\"decided_by\":null,\"layouts_exhaustive\":true,\"mapping_failures\":[\"compact-swap: no feasible placement and routing for this mapping: net 1: no path between wire 1 and lane0.I0 on wire 4; net 1: no path between wire 1 and lane1.I0 on wire 7; net 1: no path between wire 1 and lane2.I0 on wire 10; net 1: no path between wire 1 and lane3.I0 on wire 13; net 1: no path between wire 1 and lane4.I0 on wire 16; net 1: no path between wire 1 and lane5.I0 on wire 19; net 1: no path between wire 1 and lane6.I0 on wire 22; net 1: no path between wire 1 and lane7.I0 on wire 25; net 1: no path between wire 1 and lane8.I0 on wire 28\"],\"peak_basis\":\"legacy_pool\",\"profile\":\"balanced-1\",\"reference_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"5\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"339\"},\"revision\":\"xumi-profile-v1\",\"runner_up\":null,\"search_conflicts\":[{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 9\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 12\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 15\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 18\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 21\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 24\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 27\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 30\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 6\"}],\"search_trials\":{\"edge\":99,\"first_checked\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"reordered_rows\":0,\"site\":26},\"timing_applicable\":true,\"winner\":null,\"winner_minus_runner_up\":null,\"witness\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\"}"
+    },
+    "balanced-2": {
+      "opt": "balanced-2",
+      "source": "cli",
+      "image": "0000000000006e0000",
+      "drivers": {
+        "q": 6
+      },
+      "tracks": 35,
+      "runner_tracks": 52,
+      "longest_ps": 640,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 360,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 362,
+          "hold": 35
+        }
+      }
+    },
+    "fanout-balanced-2": {
+      "opt": "balanced-2",
+      "source": "cli",
+      "image": "004e4d",
+      "drivers": {
+        "q": 1,
+        "r": 2
+      },
+      "tracks": 60,
+      "runner_tracks": 40,
+      "longest_ps": 650,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 350,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 352,
+          "hold": 35
+        },
+        "a->r": {
+          "setup": 350,
+          "hold": 35
+        },
+        "b->r": {
+          "setup": 352,
+          "hold": 35
+        }
+      }
+    },
+    "tight-balanced-2": {
+      "opt": "balanced-2",
+      "source": "cli",
+      "image": "6e0000000000000000",
+      "drivers": {
+        "q": 0
+      },
+      "tracks": 52,
+      "runner_tracks": 35,
+      "longest_ps": 520,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 380,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 382,
+          "hold": 35
+        }
+      }
+    },
+    "sole-balanced-2": {
+      "opt": "balanced-2",
+      "source": "cli",
+      "image": "000000006e00000000",
+      "drivers": {
+        "q": 4
+      },
+      "tracks": 99,
+      "runner_tracks": null,
+      "longest_ps": 340,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 0,
+          "hold": 25
+        },
+        "b->q": {
+          "setup": 2,
+          "hold": 25
+        }
+      }
+    },
+    "violated-balanced-2": {
+      "rejected": "E_IMPLEMENT",
+      "diagnostic": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"tracks\":100},\"candidates\":[{\"area\":\"13/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":52},\"peak\":\"13/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -181 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-181\"},\"timing\":\"520/339\",\"total_negative_slack_ps\":\"-181\",\"worst_slack_ps\":\"-181\"},{\"area\":\"3/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane1\\\"],[[0,[\\\"a1\\\"]],[1,[\\\"b1\\\"]],[2,[]],[3,[\\\"q1\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":15},\"peak\":\"3/20\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -651 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-651\"},\"timing\":\"330/113\",\"total_negative_slack_ps\":\"-651\",\"worst_slack_ps\":\"-651\"},{\"area\":\"18/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane2\\\"],[[0,[\\\"a2\\\"]],[1,[\\\"b2\\\"]],[2,[]],[3,[\\\"q2\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":72},\"peak\":\"18/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -61 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-61\"},\"timing\":\"400/339\",\"total_negative_slack_ps\":\"-61\",\"worst_slack_ps\":\"-61\"},{\"area\":\"23/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane3\\\"],[[0,[\\\"a3\\\"]],[1,[\\\"b3\\\"]],[2,[]],[3,[\\\"q3\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":23},\"peak\":\"23/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -411 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-411\"},\"timing\":\"250/113\",\"total_negative_slack_ps\":\"-411\",\"worst_slack_ps\":\"-411\"},{\"area\":\"99/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":99},\"peak\":\"99/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -1 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"25\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-1\"},\"timing\":\"340/339\",\"total_negative_slack_ps\":\"-1\",\"worst_slack_ps\":\"-1\"},{\"area\":\"1/5\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane5\\\"],[[0,[\\\"a5\\\"]],[1,[\\\"b5\\\"]],[2,[]],[3,[\\\"q5\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":20},\"peak\":\"1/5\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -451 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-451\"},\"timing\":\"790/339\",\"total_negative_slack_ps\":\"-451\",\"worst_slack_ps\":\"-451\"},{\"area\":\"7/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane6\\\"],[[0,[\\\"a6\\\"]],[1,[\\\"b6\\\"]],[2,[]],[3,[\\\"q6\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":35},\"peak\":\"7/20\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -301 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-301\"},\"timing\":\"640/339\",\"total_negative_slack_ps\":\"-301\",\"worst_slack_ps\":\"-301\"},{\"area\":\"83/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane7\\\"],[[0,[\\\"a7\\\"]],[1,[\\\"b7\\\"]],[2,[]],[3,[\\\"q7\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":83},\"peak\":\"83/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -21 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-21\"},\"timing\":\"120/113\",\"total_negative_slack_ps\":\"-21\",\"worst_slack_ps\":\"-21\"},{\"area\":\"17/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane8\\\"],[[0,[\\\"a8\\\"]],[1,[\\\"b8\\\"]],[2,[]],[3,[\\\"q8\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":17},\"peak\":\"17/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -541 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-541\"},\"timing\":\"880/339\",\"total_negative_slack_ps\":\"-541\",\"worst_slack_ps\":\"-541\"}],\"decided_by\":null,\"layouts_exhaustive\":true,\"mapping_failures\":[\"compact-swap: no feasible placement and routing for this mapping: net 1: no path between wire 1 and lane0.I0 on wire 4; net 1: no path between wire 1 and lane1.I0 on wire 7; net 1: no path between wire 1 and lane2.I0 on wire 10; net 1: no path between wire 1 and lane3.I0 on wire 13; net 1: no path between wire 1 and lane4.I0 on wire 16; net 1: no path between wire 1 and lane5.I0 on wire 19; net 1: no path between wire 1 and lane6.I0 on wire 22; net 1: no path between wire 1 and lane7.I0 on wire 25; net 1: no path between wire 1 and lane8.I0 on wire 28\"],\"peak_basis\":\"legacy_pool\",\"profile\":\"balanced-2\",\"reference_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"5\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"339\"},\"revision\":\"xumi-profile-v1\",\"runner_up\":null,\"search_conflicts\":[{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 9\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 12\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 15\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 18\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 21\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 24\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 27\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 30\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 6\"}],\"search_trials\":{\"edge\":99,\"first_checked\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"reordered_rows\":0,\"site\":26},\"timing_applicable\":true,\"winner\":null,\"winner_minus_runner_up\":null,\"witness\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\"}"
+    },
+    "balanced-3": {
+      "opt": "balanced-3",
+      "source": "cli",
+      "image": "6e0000000000000000",
+      "drivers": {
+        "q": 0
+      },
+      "tracks": 52,
+      "runner_tracks": 35,
+      "longest_ps": 520,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 480,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 482,
+          "hold": 35
+        }
+      }
+    },
+    "fanout-balanced-3": {
+      "opt": "balanced-3",
+      "source": "cli",
+      "image": "004e4d",
+      "drivers": {
+        "q": 1,
+        "r": 2
+      },
+      "tracks": 60,
+      "runner_tracks": 40,
+      "longest_ps": 650,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 350,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 352,
+          "hold": 35
+        },
+        "a->r": {
+          "setup": 350,
+          "hold": 35
+        },
+        "b->r": {
+          "setup": 352,
+          "hold": 35
+        }
+      }
+    },
+    "tight-balanced-3": {
+      "opt": "balanced-3",
+      "source": "cli",
+      "image": "6e0000000000000000",
+      "drivers": {
+        "q": 0
+      },
+      "tracks": 52,
+      "runner_tracks": 35,
+      "longest_ps": 520,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 380,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 382,
+          "hold": 35
+        }
+      }
+    },
+    "sole-balanced-3": {
+      "opt": "balanced-3",
+      "source": "cli",
+      "image": "000000006e00000000",
+      "drivers": {
+        "q": 4
+      },
+      "tracks": 99,
+      "runner_tracks": null,
+      "longest_ps": 340,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 0,
+          "hold": 25
+        },
+        "b->q": {
+          "setup": 2,
+          "hold": 25
+        }
+      }
+    },
+    "violated-balanced-3": {
+      "rejected": "E_IMPLEMENT",
+      "diagnostic": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"tracks\":100},\"candidates\":[{\"area\":\"13/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":52},\"peak\":\"13/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -181 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-181\"},\"timing\":\"520/339\",\"total_negative_slack_ps\":\"-181\",\"worst_slack_ps\":\"-181\"},{\"area\":\"3/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane1\\\"],[[0,[\\\"a1\\\"]],[1,[\\\"b1\\\"]],[2,[]],[3,[\\\"q1\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":15},\"peak\":\"3/20\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -651 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-651\"},\"timing\":\"330/113\",\"total_negative_slack_ps\":\"-651\",\"worst_slack_ps\":\"-651\"},{\"area\":\"18/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane2\\\"],[[0,[\\\"a2\\\"]],[1,[\\\"b2\\\"]],[2,[]],[3,[\\\"q2\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":72},\"peak\":\"18/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -61 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-61\"},\"timing\":\"400/339\",\"total_negative_slack_ps\":\"-61\",\"worst_slack_ps\":\"-61\"},{\"area\":\"23/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane3\\\"],[[0,[\\\"a3\\\"]],[1,[\\\"b3\\\"]],[2,[]],[3,[\\\"q3\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":23},\"peak\":\"23/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -411 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-411\"},\"timing\":\"250/113\",\"total_negative_slack_ps\":\"-411\",\"worst_slack_ps\":\"-411\"},{\"area\":\"99/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":99},\"peak\":\"99/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -1 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"25\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-1\"},\"timing\":\"340/339\",\"total_negative_slack_ps\":\"-1\",\"worst_slack_ps\":\"-1\"},{\"area\":\"1/5\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane5\\\"],[[0,[\\\"a5\\\"]],[1,[\\\"b5\\\"]],[2,[]],[3,[\\\"q5\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":20},\"peak\":\"1/5\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -451 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-451\"},\"timing\":\"790/339\",\"total_negative_slack_ps\":\"-451\",\"worst_slack_ps\":\"-451\"},{\"area\":\"7/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane6\\\"],[[0,[\\\"a6\\\"]],[1,[\\\"b6\\\"]],[2,[]],[3,[\\\"q6\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":35},\"peak\":\"7/20\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -301 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-301\"},\"timing\":\"640/339\",\"total_negative_slack_ps\":\"-301\",\"worst_slack_ps\":\"-301\"},{\"area\":\"83/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane7\\\"],[[0,[\\\"a7\\\"]],[1,[\\\"b7\\\"]],[2,[]],[3,[\\\"q7\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":83},\"peak\":\"83/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -21 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-21\"},\"timing\":\"120/113\",\"total_negative_slack_ps\":\"-21\",\"worst_slack_ps\":\"-21\"},{\"area\":\"17/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane8\\\"],[[0,[\\\"a8\\\"]],[1,[\\\"b8\\\"]],[2,[]],[3,[\\\"q8\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":17},\"peak\":\"17/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -541 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-541\"},\"timing\":\"880/339\",\"total_negative_slack_ps\":\"-541\",\"worst_slack_ps\":\"-541\"}],\"decided_by\":null,\"layouts_exhaustive\":true,\"mapping_failures\":[\"compact-swap: no feasible placement and routing for this mapping: net 1: no path between wire 1 and lane0.I0 on wire 4; net 1: no path between wire 1 and lane1.I0 on wire 7; net 1: no path between wire 1 and lane2.I0 on wire 10; net 1: no path between wire 1 and lane3.I0 on wire 13; net 1: no path between wire 1 and lane4.I0 on wire 16; net 1: no path between wire 1 and lane5.I0 on wire 19; net 1: no path between wire 1 and lane6.I0 on wire 22; net 1: no path between wire 1 and lane7.I0 on wire 25; net 1: no path between wire 1 and lane8.I0 on wire 28\"],\"peak_basis\":\"legacy_pool\",\"profile\":\"balanced-3\",\"reference_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"5\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"339\"},\"revision\":\"xumi-profile-v1\",\"runner_up\":null,\"search_conflicts\":[{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 9\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 12\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 15\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 18\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 21\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 24\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 27\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 30\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 6\"}],\"search_trials\":{\"edge\":99,\"first_checked\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"reordered_rows\":0,\"site\":26},\"timing_applicable\":true,\"winner\":null,\"winner_minus_runner_up\":null,\"witness\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\"}"
+    },
+    "timing-1": {
+      "opt": "timing-1",
+      "source": "cli",
+      "image": "00006e000000000000",
+      "drivers": {
+        "q": 2
+      },
+      "tracks": 72,
+      "runner_tracks": 83,
+      "longest_ps": 400,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 600,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 602,
+          "hold": 35
+        }
+      }
+    },
+    "fanout-timing-1": {
+      "opt": "timing-1",
+      "source": "cli",
+      "image": "004e4d",
+      "drivers": {
+        "q": 1,
+        "r": 2
+      },
+      "tracks": 60,
+      "runner_tracks": 40,
+      "longest_ps": 650,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 350,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 352,
+          "hold": 35
+        },
+        "a->r": {
+          "setup": 350,
+          "hold": 35
+        },
+        "b->r": {
+          "setup": 352,
+          "hold": 35
+        }
+      }
+    },
+    "tight-timing-1": {
+      "opt": "timing-1",
+      "source": "cli",
+      "image": "00006e000000000000",
+      "drivers": {
+        "q": 2
+      },
+      "tracks": 72,
+      "runner_tracks": 83,
+      "longest_ps": 400,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 500,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 502,
+          "hold": 35
+        }
+      }
+    },
+    "sole-timing-1": {
+      "opt": "timing-1",
+      "source": "cli",
+      "image": "000000006e00000000",
+      "drivers": {
+        "q": 4
+      },
+      "tracks": 99,
+      "runner_tracks": null,
+      "longest_ps": 340,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 0,
+          "hold": 25
+        },
+        "b->q": {
+          "setup": 2,
+          "hold": 25
+        }
+      }
+    },
+    "violated-timing-1": {
+      "rejected": "E_IMPLEMENT",
+      "diagnostic": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"tracks\":100},\"candidates\":[{\"area\":\"13/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":52},\"peak\":\"13/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -181 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-181\"},\"timing\":\"520/339\",\"total_negative_slack_ps\":\"-181\",\"worst_slack_ps\":\"-181\"},{\"area\":\"3/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane1\\\"],[[0,[\\\"a1\\\"]],[1,[\\\"b1\\\"]],[2,[]],[3,[\\\"q1\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":15},\"peak\":\"3/20\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -651 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-651\"},\"timing\":\"330/113\",\"total_negative_slack_ps\":\"-651\",\"worst_slack_ps\":\"-651\"},{\"area\":\"18/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane2\\\"],[[0,[\\\"a2\\\"]],[1,[\\\"b2\\\"]],[2,[]],[3,[\\\"q2\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":72},\"peak\":\"18/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -61 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-61\"},\"timing\":\"400/339\",\"total_negative_slack_ps\":\"-61\",\"worst_slack_ps\":\"-61\"},{\"area\":\"23/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane3\\\"],[[0,[\\\"a3\\\"]],[1,[\\\"b3\\\"]],[2,[]],[3,[\\\"q3\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":23},\"peak\":\"23/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -411 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-411\"},\"timing\":\"250/113\",\"total_negative_slack_ps\":\"-411\",\"worst_slack_ps\":\"-411\"},{\"area\":\"99/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":99},\"peak\":\"99/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -1 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"25\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-1\"},\"timing\":\"340/339\",\"total_negative_slack_ps\":\"-1\",\"worst_slack_ps\":\"-1\"},{\"area\":\"1/5\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane5\\\"],[[0,[\\\"a5\\\"]],[1,[\\\"b5\\\"]],[2,[]],[3,[\\\"q5\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":20},\"peak\":\"1/5\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -451 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-451\"},\"timing\":\"790/339\",\"total_negative_slack_ps\":\"-451\",\"worst_slack_ps\":\"-451\"},{\"area\":\"7/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane6\\\"],[[0,[\\\"a6\\\"]],[1,[\\\"b6\\\"]],[2,[]],[3,[\\\"q6\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":35},\"peak\":\"7/20\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -301 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-301\"},\"timing\":\"640/339\",\"total_negative_slack_ps\":\"-301\",\"worst_slack_ps\":\"-301\"},{\"area\":\"83/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane7\\\"],[[0,[\\\"a7\\\"]],[1,[\\\"b7\\\"]],[2,[]],[3,[\\\"q7\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":83},\"peak\":\"83/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -21 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-21\"},\"timing\":\"120/113\",\"total_negative_slack_ps\":\"-21\",\"worst_slack_ps\":\"-21\"},{\"area\":\"17/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane8\\\"],[[0,[\\\"a8\\\"]],[1,[\\\"b8\\\"]],[2,[]],[3,[\\\"q8\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":17},\"peak\":\"17/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -541 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-541\"},\"timing\":\"880/339\",\"total_negative_slack_ps\":\"-541\",\"worst_slack_ps\":\"-541\"}],\"decided_by\":null,\"layouts_exhaustive\":true,\"mapping_failures\":[\"compact-swap: no feasible placement and routing for this mapping: net 1: no path between wire 1 and lane0.I0 on wire 4; net 1: no path between wire 1 and lane1.I0 on wire 7; net 1: no path between wire 1 and lane2.I0 on wire 10; net 1: no path between wire 1 and lane3.I0 on wire 13; net 1: no path between wire 1 and lane4.I0 on wire 16; net 1: no path between wire 1 and lane5.I0 on wire 19; net 1: no path between wire 1 and lane6.I0 on wire 22; net 1: no path between wire 1 and lane7.I0 on wire 25; net 1: no path between wire 1 and lane8.I0 on wire 28\"],\"peak_basis\":\"legacy_pool\",\"profile\":\"timing-1\",\"reference_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"5\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"339\"},\"revision\":\"xumi-profile-v1\",\"runner_up\":null,\"search_conflicts\":[{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 9\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 12\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 15\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 18\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 21\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 24\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 27\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 30\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 6\"}],\"search_trials\":{\"edge\":99,\"first_checked\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"reordered_rows\":0,\"site\":26},\"timing_applicable\":true,\"winner\":null,\"winner_minus_runner_up\":null,\"witness\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\"}"
+    },
+    "timing-2": {
+      "opt": "timing-2",
+      "source": "cli",
+      "image": "000000000000006e00",
+      "drivers": {
+        "q": 7
+      },
+      "tracks": 83,
+      "runner_tracks": 72,
+      "longest_ps": 360,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 640,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 642,
+          "hold": 35
+        }
+      }
+    },
+    "fanout-timing-2": {
+      "opt": "timing-2",
+      "source": "cli",
+      "image": "004e4d",
+      "drivers": {
+        "q": 1,
+        "r": 2
+      },
+      "tracks": 60,
+      "runner_tracks": 40,
+      "longest_ps": 650,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 350,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 352,
+          "hold": 35
+        },
+        "a->r": {
+          "setup": 350,
+          "hold": 35
+        },
+        "b->r": {
+          "setup": 352,
+          "hold": 35
+        }
+      }
+    },
+    "tight-timing-2": {
+      "opt": "timing-2",
+      "source": "cli",
+      "image": "000000000000006e00",
+      "drivers": {
+        "q": 7
+      },
+      "tracks": 83,
+      "runner_tracks": 72,
+      "longest_ps": 360,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 540,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 542,
+          "hold": 35
+        }
+      }
+    },
+    "sole-timing-2": {
+      "opt": "timing-2",
+      "source": "cli",
+      "image": "000000006e00000000",
+      "drivers": {
+        "q": 4
+      },
+      "tracks": 99,
+      "runner_tracks": null,
+      "longest_ps": 340,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 0,
+          "hold": 25
+        },
+        "b->q": {
+          "setup": 2,
+          "hold": 25
+        }
+      }
+    },
+    "violated-timing-2": {
+      "rejected": "E_IMPLEMENT",
+      "diagnostic": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"tracks\":100},\"candidates\":[{\"area\":\"13/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":52},\"peak\":\"13/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -181 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-181\"},\"timing\":\"520/339\",\"total_negative_slack_ps\":\"-181\",\"worst_slack_ps\":\"-181\"},{\"area\":\"3/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane1\\\"],[[0,[\\\"a1\\\"]],[1,[\\\"b1\\\"]],[2,[]],[3,[\\\"q1\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":15},\"peak\":\"3/20\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -651 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-651\"},\"timing\":\"330/113\",\"total_negative_slack_ps\":\"-651\",\"worst_slack_ps\":\"-651\"},{\"area\":\"18/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane2\\\"],[[0,[\\\"a2\\\"]],[1,[\\\"b2\\\"]],[2,[]],[3,[\\\"q2\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":72},\"peak\":\"18/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -61 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-61\"},\"timing\":\"400/339\",\"total_negative_slack_ps\":\"-61\",\"worst_slack_ps\":\"-61\"},{\"area\":\"23/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane3\\\"],[[0,[\\\"a3\\\"]],[1,[\\\"b3\\\"]],[2,[]],[3,[\\\"q3\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":23},\"peak\":\"23/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -411 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-411\"},\"timing\":\"250/113\",\"total_negative_slack_ps\":\"-411\",\"worst_slack_ps\":\"-411\"},{\"area\":\"99/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":99},\"peak\":\"99/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -1 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"25\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-1\"},\"timing\":\"340/339\",\"total_negative_slack_ps\":\"-1\",\"worst_slack_ps\":\"-1\"},{\"area\":\"1/5\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane5\\\"],[[0,[\\\"a5\\\"]],[1,[\\\"b5\\\"]],[2,[]],[3,[\\\"q5\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":20},\"peak\":\"1/5\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -451 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-451\"},\"timing\":\"790/339\",\"total_negative_slack_ps\":\"-451\",\"worst_slack_ps\":\"-451\"},{\"area\":\"7/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane6\\\"],[[0,[\\\"a6\\\"]],[1,[\\\"b6\\\"]],[2,[]],[3,[\\\"q6\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":35},\"peak\":\"7/20\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -301 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-301\"},\"timing\":\"640/339\",\"total_negative_slack_ps\":\"-301\",\"worst_slack_ps\":\"-301\"},{\"area\":\"83/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane7\\\"],[[0,[\\\"a7\\\"]],[1,[\\\"b7\\\"]],[2,[]],[3,[\\\"q7\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":83},\"peak\":\"83/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -21 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-21\"},\"timing\":\"120/113\",\"total_negative_slack_ps\":\"-21\",\"worst_slack_ps\":\"-21\"},{\"area\":\"17/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane8\\\"],[[0,[\\\"a8\\\"]],[1,[\\\"b8\\\"]],[2,[]],[3,[\\\"q8\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":17},\"peak\":\"17/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -541 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-541\"},\"timing\":\"880/339\",\"total_negative_slack_ps\":\"-541\",\"worst_slack_ps\":\"-541\"}],\"decided_by\":null,\"layouts_exhaustive\":true,\"mapping_failures\":[\"compact-swap: no feasible placement and routing for this mapping: net 1: no path between wire 1 and lane0.I0 on wire 4; net 1: no path between wire 1 and lane1.I0 on wire 7; net 1: no path between wire 1 and lane2.I0 on wire 10; net 1: no path between wire 1 and lane3.I0 on wire 13; net 1: no path between wire 1 and lane4.I0 on wire 16; net 1: no path between wire 1 and lane5.I0 on wire 19; net 1: no path between wire 1 and lane6.I0 on wire 22; net 1: no path between wire 1 and lane7.I0 on wire 25; net 1: no path between wire 1 and lane8.I0 on wire 28\"],\"peak_basis\":\"legacy_pool\",\"profile\":\"timing-2\",\"reference_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"5\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"339\"},\"revision\":\"xumi-profile-v1\",\"runner_up\":null,\"search_conflicts\":[{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 9\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 12\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 15\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 18\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 21\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 24\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 27\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 30\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 6\"}],\"search_trials\":{\"edge\":99,\"first_checked\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"reordered_rows\":0,\"site\":26},\"timing_applicable\":true,\"winner\":null,\"winner_minus_runner_up\":null,\"witness\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\"}"
+    },
+    "timing-3": {
+      "opt": "timing-3",
+      "source": "cli",
+      "image": "000000006e00000000",
+      "drivers": {
+        "q": 4
+      },
+      "tracks": 99,
+      "runner_tracks": 83,
+      "longest_ps": 340,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 660,
+          "hold": 25
+        },
+        "b->q": {
+          "setup": 662,
+          "hold": 25
+        }
+      }
+    },
+    "fanout-timing-3": {
+      "opt": "timing-3",
+      "source": "cli",
+      "image": "004e4d",
+      "drivers": {
+        "q": 1,
+        "r": 2
+      },
+      "tracks": 60,
+      "runner_tracks": 40,
+      "longest_ps": 650,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 350,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 352,
+          "hold": 35
+        },
+        "a->r": {
+          "setup": 350,
+          "hold": 35
+        },
+        "b->r": {
+          "setup": 352,
+          "hold": 35
+        }
+      }
+    },
+    "tight-timing-3": {
+      "opt": "timing-3",
+      "source": "cli",
+      "image": "000000006e00000000",
+      "drivers": {
+        "q": 4
+      },
+      "tracks": 99,
+      "runner_tracks": 83,
+      "longest_ps": 340,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 560,
+          "hold": 25
+        },
+        "b->q": {
+          "setup": 562,
+          "hold": 25
+        }
+      }
+    },
+    "sole-timing-3": {
+      "opt": "timing-3",
+      "source": "cli",
+      "image": "000000006e00000000",
+      "drivers": {
+        "q": 4
+      },
+      "tracks": 99,
+      "runner_tracks": null,
+      "longest_ps": 340,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 0,
+          "hold": 25
+        },
+        "b->q": {
+          "setup": 2,
+          "hold": 25
+        }
+      }
+    },
+    "violated-timing-3": {
+      "rejected": "E_IMPLEMENT",
+      "diagnostic": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"tracks\":100},\"candidates\":[{\"area\":\"13/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":52},\"peak\":\"13/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -181 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-181\"},\"timing\":\"520/339\",\"total_negative_slack_ps\":\"-181\",\"worst_slack_ps\":\"-181\"},{\"area\":\"3/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane1\\\"],[[0,[\\\"a1\\\"]],[1,[\\\"b1\\\"]],[2,[]],[3,[\\\"q1\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":15},\"peak\":\"3/20\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -651 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-651\"},\"timing\":\"330/113\",\"total_negative_slack_ps\":\"-651\",\"worst_slack_ps\":\"-651\"},{\"area\":\"18/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane2\\\"],[[0,[\\\"a2\\\"]],[1,[\\\"b2\\\"]],[2,[]],[3,[\\\"q2\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":72},\"peak\":\"18/25\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -61 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-61\"},\"timing\":\"400/339\",\"total_negative_slack_ps\":\"-61\",\"worst_slack_ps\":\"-61\"},{\"area\":\"23/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane3\\\"],[[0,[\\\"a3\\\"]],[1,[\\\"b3\\\"]],[2,[]],[3,[\\\"q3\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":23},\"peak\":\"23/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -411 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-411\"},\"timing\":\"250/113\",\"total_negative_slack_ps\":\"-411\",\"worst_slack_ps\":\"-411\"},{\"area\":\"99/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":99},\"peak\":\"99/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -1 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"25\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-1\"},\"timing\":\"340/339\",\"total_negative_slack_ps\":\"-1\",\"worst_slack_ps\":\"-1\"},{\"area\":\"1/5\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane5\\\"],[[0,[\\\"a5\\\"]],[1,[\\\"b5\\\"]],[2,[]],[3,[\\\"q5\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":20},\"peak\":\"1/5\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -451 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-451\"},\"timing\":\"790/339\",\"total_negative_slack_ps\":\"-451\",\"worst_slack_ps\":\"-451\"},{\"area\":\"7/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane6\\\"],[[0,[\\\"a6\\\"]],[1,[\\\"b6\\\"]],[2,[]],[3,[\\\"q6\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":35},\"peak\":\"7/20\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -301 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-301\"},\"timing\":\"640/339\",\"total_negative_slack_ps\":\"-301\",\"worst_slack_ps\":\"-301\"},{\"area\":\"83/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane7\\\"],[[0,[\\\"a7\\\"]],[1,[\\\"b7\\\"]],[2,[]],[3,[\\\"q7\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":83},\"peak\":\"83/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -21 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-21\"},\"timing\":\"120/113\",\"total_negative_slack_ps\":\"-21\",\"worst_slack_ps\":\"-21\"},{\"area\":\"17/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane8\\\"],[[0,[\\\"a8\\\"]],[1,[\\\"b8\\\"]],[2,[]],[3,[\\\"q8\\\"]]]]\",\"limiting_endpoint\":\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\",\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":17},\"peak\":\"17/100\",\"rejected\":[\"endpoint [\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]: negative slack -541 ps\"],\"score\":null,\"slack_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"35\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"-541\"},\"timing\":\"880/339\",\"total_negative_slack_ps\":\"-541\",\"worst_slack_ps\":\"-541\"}],\"decided_by\":null,\"layouts_exhaustive\":true,\"mapping_failures\":[\"compact-swap: no feasible placement and routing for this mapping: net 1: no path between wire 1 and lane0.I0 on wire 4; net 1: no path between wire 1 and lane1.I0 on wire 7; net 1: no path between wire 1 and lane2.I0 on wire 10; net 1: no path between wire 1 and lane3.I0 on wire 13; net 1: no path between wire 1 and lane4.I0 on wire 16; net 1: no path between wire 1 and lane5.I0 on wire 19; net 1: no path between wire 1 and lane6.I0 on wire 22; net 1: no path between wire 1 and lane7.I0 on wire 25; net 1: no path between wire 1 and lane8.I0 on wire 28\"],\"peak_basis\":\"legacy_pool\",\"profile\":\"timing-3\",\"reference_ps\":{\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"hold\\\",true,true]\":\"5\",\"[\\\"bench\\\",\\\"clk\\\",\\\"q\\\",\\\"I\\\",\\\"setup\\\",true,true]\":\"339\"},\"revision\":\"xumi-profile-v1\",\"runner_up\":null,\"search_conflicts\":[{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 9\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 12\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 15\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 18\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 21\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 24\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 27\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 30\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 6\"}],\"search_trials\":{\"edge\":99,\"first_checked\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"reordered_rows\":0,\"site\":26},\"timing_applicable\":true,\"winner\":null,\"winner_minus_runner_up\":null,\"witness\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\"}"
+    },
+    "hold": {
+      "opt": "timing-3",
+      "source": "cli",
+      "image": "000000000000006e00",
+      "drivers": {
+        "q": 7
+      },
+      "tracks": 83,
+      "runner_tracks": 72,
+      "longest_ps": 360,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 640,
+          "hold": 9
+        },
+        "b->q": {
+          "setup": 642,
+          "hold": 9
+        }
+      }
+    },
+    "gap": {
+      "opt": "timing-3",
+      "source": "cli",
+      "image": "000000000000006e00",
+      "drivers": {
+        "q": 7
+      },
+      "tracks": 83,
+      "runner_tracks": 72,
+      "longest_ps": 360,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 640,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 642,
+          "hold": 35
+        }
+      }
+    },
+    "no-model": {
+      "rejected": "E_IMPLEMENT",
+      "diagnostic": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"tracks\":100},\"candidates\":[{\"area\":\"13/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"limiting_endpoint\":null,\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":52},\"peak\":\"13/25\",\"rejected\":[\"no early/late timing scenarios; ideal-clock estimates are not comparable\"],\"score\":null,\"slack_ps\":{},\"timing\":null,\"total_negative_slack_ps\":null,\"worst_slack_ps\":null},{\"area\":\"3/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane1\\\"],[[0,[\\\"a1\\\"]],[1,[\\\"b1\\\"]],[2,[]],[3,[\\\"q1\\\"]]]]\",\"limiting_endpoint\":null,\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":15},\"peak\":\"3/20\",\"rejected\":[\"no early/late timing scenarios; ideal-clock estimates are not comparable\"],\"score\":null,\"slack_ps\":{},\"timing\":null,\"total_negative_slack_ps\":null,\"worst_slack_ps\":null},{\"area\":\"18/25\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane2\\\"],[[0,[\\\"a2\\\"]],[1,[\\\"b2\\\"]],[2,[]],[3,[\\\"q2\\\"]]]]\",\"limiting_endpoint\":null,\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":72},\"peak\":\"18/25\",\"rejected\":[\"no early/late timing scenarios; ideal-clock estimates are not comparable\"],\"score\":null,\"slack_ps\":{},\"timing\":null,\"total_negative_slack_ps\":null,\"worst_slack_ps\":null},{\"area\":\"23/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane3\\\"],[[0,[\\\"a3\\\"]],[1,[\\\"b3\\\"]],[2,[]],[3,[\\\"q3\\\"]]]]\",\"limiting_endpoint\":null,\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":23},\"peak\":\"23/100\",\"rejected\":[\"no early/late timing scenarios; ideal-clock estimates are not comparable\"],\"score\":null,\"slack_ps\":{},\"timing\":null,\"total_negative_slack_ps\":null,\"worst_slack_ps\":null},{\"area\":\"99/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane4\\\"],[[0,[\\\"a4\\\"]],[1,[\\\"b4\\\"]],[2,[]],[3,[\\\"q4\\\"]]]]\",\"limiting_endpoint\":null,\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":99},\"peak\":\"99/100\",\"rejected\":[\"no early/late timing scenarios; ideal-clock estimates are not comparable\"],\"score\":null,\"slack_ps\":{},\"timing\":null,\"total_negative_slack_ps\":null,\"worst_slack_ps\":null},{\"area\":\"1/5\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane5\\\"],[[0,[\\\"a5\\\"]],[1,[\\\"b5\\\"]],[2,[]],[3,[\\\"q5\\\"]]]]\",\"limiting_endpoint\":null,\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":20},\"peak\":\"1/5\",\"rejected\":[\"no early/late timing scenarios; ideal-clock estimates are not comparable\"],\"score\":null,\"slack_ps\":{},\"timing\":null,\"total_negative_slack_ps\":null,\"worst_slack_ps\":null},{\"area\":\"7/20\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane6\\\"],[[0,[\\\"a6\\\"]],[1,[\\\"b6\\\"]],[2,[]],[3,[\\\"q6\\\"]]]]\",\"limiting_endpoint\":null,\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":35},\"peak\":\"7/20\",\"rejected\":[\"no early/late timing scenarios; ideal-clock estimates are not comparable\"],\"score\":null,\"slack_ps\":{},\"timing\":null,\"total_negative_slack_ps\":null,\"worst_slack_ps\":null},{\"area\":\"83/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane7\\\"],[[0,[\\\"a7\\\"]],[1,[\\\"b7\\\"]],[2,[]],[3,[\\\"q7\\\"]]]]\",\"limiting_endpoint\":null,\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":83},\"peak\":\"83/100\",\"rejected\":[\"no early/late timing scenarios; ideal-clock estimates are not comparable\"],\"score\":null,\"slack_ps\":{},\"timing\":null,\"total_negative_slack_ps\":null,\"worst_slack_ps\":null},{\"area\":\"17/100\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane8\\\"],[[0,[\\\"a8\\\"]],[1,[\\\"b8\\\"]],[2,[]],[3,[\\\"q8\\\"]]]]\",\"limiting_endpoint\":null,\"limiting_pool\":\"tracks\",\"occupied\":{\"tracks\":17},\"peak\":\"17/100\",\"rejected\":[\"no early/late timing scenarios; ideal-clock estimates are not comparable\"],\"score\":null,\"slack_ps\":{},\"timing\":null,\"total_negative_slack_ps\":null,\"worst_slack_ps\":null}],\"decided_by\":null,\"layouts_exhaustive\":true,\"mapping_failures\":[\"compact-swap: no feasible placement and routing for this mapping: net 1: no path between wire 1 and lane0.I0 on wire 4; net 1: no path between wire 1 and lane1.I0 on wire 7; net 1: no path between wire 1 and lane2.I0 on wire 10; net 1: no path between wire 1 and lane3.I0 on wire 13; net 1: no path between wire 1 and lane4.I0 on wire 16; net 1: no path between wire 1 and lane5.I0 on wire 19; net 1: no path between wire 1 and lane6.I0 on wire 22; net 1: no path between wire 1 and lane7.I0 on wire 25; net 1: no path between wire 1 and lane8.I0 on wire 28\"],\"peak_basis\":\"legacy_pool\",\"profile\":\"timing-3\",\"reference_ps\":{},\"revision\":\"xumi-profile-v1\",\"runner_up\":null,\"search_conflicts\":[{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 9\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 12\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 15\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 18\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 21\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 24\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 27\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 30\"},{\"mapping\":\"compact\",\"reason\":\"net 3: no path to wire 6\"}],\"search_trials\":{\"edge\":99,\"first_checked\":\"[\\\"compact\\\",[\\\"pad_a\\\",\\\"pad_b\\\",\\\"pad_clk\\\",\\\"pad_q\\\",\\\"lane0\\\"],[[0,[\\\"a0\\\"]],[1,[\\\"b0\\\"]],[2,[]],[3,[\\\"q0\\\"]]]]\",\"reordered_rows\":0,\"site\":26},\"timing_applicable\":false,\"winner\":null,\"winner_minus_runner_up\":null,\"witness\":null}"
+    },
+    "unverified": {
+      "image": "6e0000000000000000",
+      "timing": "not_verified"
+    },
+    "recovered": {
+      "opt": "timing-3",
+      "source": "cli",
+      "image": "000000006e00000000",
+      "drivers": {
+        "q": 4
+      },
+      "tracks": 99,
+      "runner_tracks": 83,
+      "longest_ps": 340,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 660,
+          "hold": 25
+        },
+        "b->q": {
+          "setup": 662,
+          "hold": 25
+        }
+      }
+    },
+    "invalid": {
+      "rejected": "E_IMPLEMENT",
+      "diagnostic": "E_IMPLEMENT: invalid optimization profile \"area-4\"; expected area-1..3, balanced-1..3 or timing-1..3"
+    },
+    "duplicate": {
+      "rejected": "E_IMPLEMENT",
+      "diagnostic": "E_IMPLEMENT: unexpected --opt\nUsage: xumi implement TOP.xum [design options] | MANIFEST.toml [--config NAME] [--locked]\n       --device-data DIR --pins PINS.json [--seed N] [--opt PROFILE] --out NEW_DIR\n       [--solver negotiated | --solver branch [--threads N]] [--checkpoint] [--resume FILE]\n       xumi implement --session --device-data DIR\nSession: one JSON array of arguments per line, omitting implement and --device-data.\nThe checked device stays fixed until EOF. Only a published result replaces the last\ncandidate. Save checkpoint.json alongside the image with --checkpoint.\nProfiles: area-1..3, balanced-1..3, timing-1..3. Explicit optimization requires\ncomplete models for applicable paths. Check device data with xumi device check DIR.\nRead named, compiled or legacy device data. The pin file names the part, package\nand every port bit's pad. No external tool or package command is executed.\nWrites image.bit, circuit.json, layout.json and report.json together.\nA generated image is not timing sign-off, independent readback or board validation."
+    },
+    "root": {
+      "opt": "area-2",
+      "source": "project",
+      "image": "00000000000000006e",
+      "drivers": {
+        "q": 8
+      },
+      "tracks": 17,
+      "runner_tracks": 20,
+      "longest_ps": 880,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 120,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 122,
+          "hold": 35
+        }
+      }
+    },
+    "configured": {
+      "opt": "timing-3",
+      "source": "config",
+      "image": "000000006e00000000",
+      "drivers": {
+        "q": 4
+      },
+      "tracks": 99,
+      "runner_tracks": 83,
+      "longest_ps": 340,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 660,
+          "hold": 25
+        },
+        "b->q": {
+          "setup": 662,
+          "hold": 25
+        }
+      }
+    },
+    "override": {
+      "opt": "balanced-1",
+      "source": "cli",
+      "image": "0000006e0000000000",
+      "drivers": {
+        "q": 3
+      },
+      "tracks": 23,
+      "runner_tracks": 35,
+      "longest_ps": 750,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 250,
+          "hold": 35
+        },
+        "b->q": {
+          "setup": 252,
+          "hold": 35
+        }
+      }
+    },
+    "reverted": {
+      "opt": "timing-3",
+      "source": "config",
+      "image": "000000006e00000000",
+      "drivers": {
+        "q": 4
+      },
+      "tracks": 99,
+      "runner_tracks": 83,
+      "longest_ps": 340,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 660,
+          "hold": 25
+        },
+        "b->q": {
+          "setup": 662,
+          "hold": 25
+        }
+      }
+    },
+    "conflict": {
+      "rejected": "E_LOCK",
+      "diagnostic": "E_LOCK: --opt area-2 differs from the locked implementation"
+    },
+    "stale": {
+      "rejected": "E_LOCK",
+      "diagnostic": "{\"actual\":\"9838276c74752559a6bb05e15e2a20cc5d88c64ddcdd8dcfe9ab4a5b0c07840a\",\"changed\":[\"implementation\",\"config\",\"fast\"],\"code\":\"E_LOCK\",\"expected\":\"215d8f8211cac1febf24c0a9c25f2da6f48b462a6c8602234320fbbf1baeb26a\",\"message\":\"/input/xumi.lock: stale or invalid dependency lock (implementation / config / fast)\",\"status\":\"failed\"}"
+    },
+    "relocked": {
+      "opt": "timing-3",
+      "source": "config",
+      "image": "000000006e00000000",
+      "drivers": {
+        "q": 4
+      },
+      "tracks": 99,
+      "runner_tracks": 83,
+      "longest_ps": 340,
+      "slacks_ps": {
+        "a->q": {
+          "setup": 660,
+          "hold": 25
+        },
+        "b->q": {
+          "setup": 662,
+          "hold": 25
+        }
+      }
+    }
+  },
+  "faults": {
+    "open": {
+      "image": "004e4c",
+      "reason": "('r', 'drivers', [])"
+    },
+    "truth": {
+      "image": "000e4d",
+      "reason": "('q', 1, 1, 0, 0, 1)"
+    },
+    "short": {
+      "image": "024e4d",
+      "reason": "('q', 'drivers', [0, 1])"
+    }
+  },
+  "frames": {
+    "bytes": 2847,
+    "profiles": [
+      "area-1",
+      "area-2",
+      "area-3",
+      "balanced-1",
+      "balanced-2",
+      "balanced-3",
+      "timing-1",
+      "timing-2",
+      "timing-3"
+    ],
+    "image_controls": [
+      "image length",
+      "record 0: address",
+      "record 0: ECC",
+      "record 1: data",
+      "record 1: padding",
+      "stream CRC"
+    ],
+    "device_controls": [
+      "conflicting writes at bit 8",
+      "does not fit",
+      "unreferenced configuration bit at 9656",
+      "zero_reset"
+    ],
+    "restored": true,
+    "blocks": {
+      "bytes": 1260,
+      "image_controls": [
+        "bit length",
+        "continued CRC",
+        "reset CRC",
+        "missing block",
+        "tail",
+        "lane:",
+        "wire:",
+        "truth"
+      ],
+      "device_controls": [
+        "9296 bits",
+        "scan budget",
+        "header"
+      ],
+      "restored": true
+    },
+    "initialization": {
+      "labels": 9216,
+      "bytes": 1164,
+      "crc": {
+        "sparse": "af32",
+        "dense": "b981",
+        "zero": "4db0",
+        "bit00": "795c",
+        "bit01": "931c",
+        "bit02": "1b26",
+        "bit03": "2a99",
+        "bit04": "adf5",
+        "bit05": "555b",
+        "bit06": "ac8f",
+        "bit07": "ad81",
+        "bit08": "fbb1",
+        "bit09": "6b87",
+        "bit10": "98f4",
+        "bit11": "f1a6",
+        "bit12": "3d50",
+        "bit13": "6102",
+        "restore": "af32"
+      },
+      "rejected": [
+        "group size 0",
+        "duplicate offset 1",
+        "outside group",
+        "group size 5",
+        "requires start",
+        "offset overflow",
+        "init.axes: duplicate offset"
+      ],
+      "axes": {
+        "crc": "b981",
+        "words": 512,
+        "wrong_order": "detected"
+      },
+      "missing_initial": "rejected",
+      "valid_but_wrong": "detected",
+      "restored": true
+    },
+    "span": {
+      "main_frames": 1259,
+      "total_bytes": 624470,
+      "first": {
+        "logic": "6e",
+        "local_crc": "7bd5"
+      },
+      "edited": {
+        "logic": "4e",
+        "local_crc": "151a"
+      },
+      "changed_bytes": [
+        312233,
+        312480,
+        312481
+      ],
+      "rejected": [
+        "size",
+        "length 629",
+        "crc 0",
+        "crc 1258",
+        "padding 1258",
+        "payload 1",
+        "truth"
+      ],
+      "declarations": [
+        "must be positive",
+        "unreferenced configuration bit at 4911232",
+        "source end",
+        "stride_btis",
+        "3952 bits",
+        "zero_reset"
+      ],
+      "restored": true
+    }
+  }
+}
