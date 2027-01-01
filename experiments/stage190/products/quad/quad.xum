@@ -1,0 +1,26 @@
+module quad[MAIN: bool = false, SMALL: bool = false](
+    in a: uint[19], in b: uint[18], out q: uint[36]
+) {
+    let a3 = slice(a, 18, 12)
+    let b3 = slice(b, 17, 12)
+    if MAIN { let product = smul(a3, b3) }
+    else { let product = umul(a3, b3) }
+
+    let a2 = slice(a, 11, 8)
+    let b2 = slice(b, 11, 8)
+    let a1 = slice(a, 7, 4)
+    let b1 = slice(b, 7, 4)
+    let a0 = slice(a, 3, 0)
+    let b0 = slice(b, 3, 0)
+    if SMALL {
+        let p2 = smul(a2, b2)
+        let p1 = smul(a1, b1)
+        let p0 = smul(a0, b0)
+    } else {
+        let p2 = umul(a2, b2)
+        let p1 = umul(a1, b1)
+        let p0 = umul(a0, b0)
+    }
+
+    drive q = cat(slice(product, 11, 0), cat(p2, cat(p1, p0)))
+}

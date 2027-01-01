@@ -16,6 +16,7 @@ pub(super) struct Binding {
     kind: String,
     a: Id,
     b: Id,
+    low_bits: Option<usize>,
     pre_add: Option<Id>,
     addend: Option<Addend>,
 }
@@ -60,7 +61,10 @@ impl Binding {
     }
 
     fn combinational(&self, name: String, values: &[Word], logic: &mut Network) -> Word {
-        let result = logic.word(values[self.a].len() + values[self.b].len());
+        let width = self
+            .low_bits
+            .unwrap_or(values[self.a].len() + values[self.b].len());
+        let result = logic.word(width);
         let cell = self.cell(name, values, &result, logic);
         logic.cells.push(cell);
         result
@@ -116,6 +120,7 @@ impl Plan {
 struct Policy {
     pre: bool,
     post: bool,
+    low_bits: bool,
     only: Option<Bin>,
     register: bool,
     cascade: bool,
@@ -254,7 +259,21 @@ impl<'a> Matcher<'a> {
         available: &HashMap<&str, usize>,
     ) -> Option<Binding> {
         let nodes = &self.design.nodes;
-        let Op::Binary(op @ (Bin::UMul | Bin::SMul), x, y) = nodes[self.origin[id]].op else {
+        // Bind only the slice node, not its producer. Any additional use
+        // of the full word still traverses and reserves its own driver.
+        let node = &nodes[self.origin[id]];
+        let (product, low_bits) = match node.op {
+            Op::Slice { value, low: 0 }
+                if policy.low_bits
+                    && feedback.is_none()
+                    && addend.is_none()
+                    && cascade.is_none() =>
+            {
+                (&nodes[self.origin[value]], Some(node.ty.width()))
+            }
+            _ => (node, None),
+        };
+        let Op::Binary(op @ (Bin::UMul | Bin::SMul), x, y) = product.op else {
             return None;
         };
         if policy.only.is_some_and(|wanted| wanted != op) {
@@ -264,7 +283,8 @@ impl<'a> Matcher<'a> {
         for fold in [true, false] {
             for (left, b) in [(x, y), (y, x)] {
                 let (a, pre_add) = if fold {
-                    let Some((a, d)) = self.sum(left).filter(|_| policy.pre) else {
+                    let Some((a, d)) = self.sum(left).filter(|_| policy.pre && low_bits.is_none())
+                    else {
                         continue;
                     };
                     (a, Some(d))
@@ -289,6 +309,7 @@ impl<'a> Matcher<'a> {
                         b: nodes[b].ty.width(),
                         signed_a,
                         signed_b,
+                        low_bits,
                         pre_add: pre_add.is_some(),
                         addend: addend.is_some(),
                         feedback,
@@ -300,6 +321,7 @@ impl<'a> Matcher<'a> {
                             kind,
                             a,
                             b,
+                            low_bits,
                             pre_add,
                             addend: addend.map(Addend::Word),
                         });
@@ -424,6 +446,9 @@ impl<'a> Matcher<'a> {
                 continue;
             }
             let selected = match node.op {
+                Op::Slice { low: 0, .. } if policy.low_bits && policy.defer != Some(id) => {
+                    self.product(id, None, None, None, policy, &available)
+                }
                 Op::Binary(Bin::AddWrap | Bin::UMul | Bin::SMul, _, _)
                     if policy.defer != Some(id) =>
                 {
@@ -464,6 +489,9 @@ pub(super) fn covers(
     let full = Policy {
         pre: true,
         post: true,
+        low_bits: modes
+            .keys()
+            .any(|k| k.starts_with("product:") && k.contains("+low")),
         only: None,
         register: modes.keys().any(|k| k.starts_with("clocked_product:")),
         cascade: modes.keys().any(|k| k.ends_with("+direct_in")),
@@ -481,12 +509,14 @@ pub(super) fn covers(
         .lanes()
         .any(|b| matches!(b.addend, Some(Addend::Direct(_))));
     let clocked = !hard.states.is_empty();
+    let sliced = hard.lanes().any(|b| b.low_bits.is_some());
     // Offer one bounded swap when a later and earlier product can use
     // the same scarce mode. Look at each uncovered product at most once.
     let mut competing = BTreeSet::new();
     for (id, node) in design.nodes.iter().enumerate() {
         if hard.needed[id]
-            && matches!(node.op, Op::Binary(Bin::UMul | Bin::SMul, _, _))
+            && (matches!(node.op, Op::Binary(Bin::UMul | Bin::SMul, _, _))
+                || full.low_bits && matches!(node.op, Op::Slice { low: 0, .. }))
             && !hard.bindings.contains_key(&id)
         {
             if let Some(b) = matcher.product(id, None, None, None, full, modes) {
@@ -506,6 +536,17 @@ pub(super) fn covers(
             plans.push((label, plan));
         }
     };
+    if sliced {
+        // A narrow site may be unreachable or share a selector with
+        // another lane. Preserve the original full-word alternative.
+        push(
+            "full",
+            Policy {
+                low_bits: false,
+                ..full
+            },
+        );
+    }
     if direct {
         push(
             "reverse",
