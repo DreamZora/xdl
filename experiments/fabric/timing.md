@@ -12,3 +12,26 @@
 - 在 `validation=targets`、`target_scope=native` 检查两家实际位流同一组种子 1、7、41。按 `layout.json` 与器件表回查实际布线；HX8K 与两家计数器要能找出同域触发器路径，HX1K 掩码存储与 CCGM1A1 读出要有 RAM 端点，UP5K 查表乘积要区分跨域、RAM 与组合乘法。缺失弧、缺时钟、无约束引脚和黑盒必须留在不完整项。原有外部综合时序只作另一种实现的对照，两家上板仍为 `not_run`。
 
 - 同步读、下降沿写的 RAM 用同一主钟的实际波形：周期 250 ps、上升 10 ps、下降 100 ps，正沿触发器到负沿写口的预算必须是 90 ps。只有正沿建立弧时不能借用，报告缺失和该口预算。读口和普通正沿 RAM 仍用正沿。
+
+## 怎样定位一条路径
+
+运行同一个 [`xumi implement`](contract.md)，读 `report.json` 的 `timing_analysis`。程序只读当前工程的 `TimingIr` 和本次布线，不另运行外部程序。先看 `coverage.negative_slack` 和 `coverage.missing_paths`，再查 `paths`：
+
+1. `from`、`to` 是 `circuit.json` 的单元下标，`to_pin` 给出捕获引脚。用 `layout.json` 的 `sites` 找出相应的器件站点。报告按捕获引脚和发射组（主钟、输入总线或常量）记录最慢的完整路径；同组有缺弧再保留一条缺失见证。`coverage.paths` 是见证数，不是所有逻辑路径数。
+2. 每条见证的 `routes`、`arcs` 是按发射端到捕获端排列的两组索引。顶层 `routes` 的每项是一根具体接收脚的互连，`missing` 给出缺少时延的开关 `[源线号, 邻接表下标]`。同线直连没有开关，只记 0 ps 开关代价；不能据此认定物理连线延迟为零。顶层 `arcs` 的每项给出具体单元号、输入与输出引脚及用途。没有数据时 `delay_ps=null`，不能按零延迟计算。
+3. 主钟相同且约束齐全时，`budget_ps` 是两个参考有效沿之间的时间减去适用的外部最大延迟，`slack_ps` 再减数据路径延迟。两项使用精确有理数字符串。`negative_slack` 表示潜在违约，`estimated` 只表示理想时钟模型下该行的估计。时钟路径另列 `clock_route`，不从单角最大时延推断偏斜。跨域、常量、无约束和缺弧分别标示，不给整机通过结论。
+
+## 给制包者
+
+在 `device.json` 可选追加 `timing`。缺省仍可生成镜像，单元弧均显示缺失。单位 ps，`tcq` 与 `comb` 取正整数最坏传播延迟，`setup` 为有符号建立要求。键对应模式和数据引脚，时钟按模式决定，写沿不同须分开提供。下例只描述手算夹具的 LUT 和触发器：
+
+```json
+{"source":"fixture, maximum delays in ps","cells":{
+  "dff":{"setup":{"D":10},"tcq":{"Q":50}},
+  "lut":{"comb":{"I0":{"O":70}}}
+}}
+```
+
+- [iCE40](ice/timing.py) 从同版 `timings_*.txt` 提取两种转移、上界向上取整。透传触发器的 `in0` 建立已经包括 LUT。读旧模式的上升沿资料不能移给 [下降沿写口](ice/hard.py)，该模式缺负沿建立记录。专用时钟脚没有完整 PAD 弧。组合乘法除 A/B 位号不超过输出位号的必需弧外，也保留表中额外物理弧。
+- [CCGM1A1](gm/timing.py) 取 [Peppercorn 1.15](gm/README.md) 的 `worst_spd`，每条逻辑弧按支持的上下半块取大，计及对应桥接。RAM 的 `SETUPHOLD` 两个值分别是建立和保持，只取建立。没有最小角或时钟偏斜核验。
+- [宿主独立复算](audit_timing.py)在 `target_scope=native` 产出 `timing.json`。依据各公开输入、布线、器件表及独立数值锚点核对具体引脚、互连、组合锥、各捕获端的最长完整路径与缺项；此项不是另一套硅后时序模型。解码后的行为和时序证据分开判定。
