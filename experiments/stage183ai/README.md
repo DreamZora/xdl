@@ -63,3 +63,11 @@ python3 -B -m experiments.stage183ai.report "$p" /path/to/evidence/本次唯一�
 ```sh
 python3 -B -m experiments.stage183ai.rehearse /path/to/packets.json /tmp/rehearsal-唯一编号 --ref 冻结分支名
 ```
+
+## 静态 ORC 独立复跑
+
+在 Actions 上使用同修订解包的静态 ORC 程序，宿主另需 readelf。先复跑全部原稿、正确解与反例；有正式答卷时可追加 `--archive experiments/stage183ai/evidence/运行标识`。后者逐稿对齐派发内容、收件原文和公开/独立检查结果，复核实际硬件，不更改首次交付时刻或样本数。切换了编译器、库或题库时须用原修订复跑。
+
+```sh
+python3 -B -m experiments.stage183ai.replay "$RUNNER_TEMP/static-orc/kit/xumi" "$RUNNER_TEMP/evidence/ai183-orc.json"
+```
