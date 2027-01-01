@@ -1,0 +1,323 @@
+{
+  "implementation": "external_only",
+  "board": "not_run",
+  "signoff": false,
+  "readback": "configuration",
+  "independent_routing": false,
+  "pulse_count": {
+    "native": {
+      "samples": 24,
+      "checked": 24,
+      "engine": "interpreter",
+      "status": "ok"
+    },
+    "rtl_samples": 24,
+    "routes": [
+      {
+        "seed": 1,
+        "tool_seed": "0000100000011111110100000010000100001110101100100101111000000000",
+        "pins": 7,
+        "setup_endpoints": 4,
+        "physical_writes": 0,
+        "written_bits": 0,
+        "mapped": {
+          "CC_L2T4": 3,
+          "CC_L2T5": 2,
+          "CC_BUFG": 1,
+          "CC_DFF": 4,
+          "CC_IBUF": 3,
+          "CC_OBUF": 4
+        },
+        "placed": {
+          "CPE_CPLINES": 3,
+          "CPE_BRIDGE": 4,
+          "CPE_RAMO": 4,
+          "CPE_L2T4": 11,
+          "CLKIN": 1,
+          "IOSEL": 7,
+          "CPE_IBUF": 3,
+          "CPE_FF": 4,
+          "CPE_OBUF": 4,
+          "GLBOUT": 1
+        },
+        "samples_per_view": 24,
+        "fmax": {
+          "$iopadmap$clk": {
+            "achieved": 221.43490600585938,
+            "constraint": 10
+          }
+        },
+        "critical_ns": 4.516000010073185,
+        "hold": "not_checked",
+        "external_io": "not_checked",
+        "signoff": false,
+        "image_bytes": 2185,
+        "configuration_fields": 170,
+        "ram_init_bits": 0,
+        "board": "not_run"
+      },
+      {
+        "seed": 7,
+        "tool_seed": "0001100001000011011100000000011100101000001101111011110010000101",
+        "pins": 7,
+        "setup_endpoints": 4,
+        "physical_writes": 0,
+        "written_bits": 0,
+        "mapped": {
+          "CC_L2T4": 3,
+          "CC_L2T5": 2,
+          "CC_BUFG": 1,
+          "CC_DFF": 4,
+          "CC_IBUF": 3,
+          "CC_OBUF": 4
+        },
+        "placed": {
+          "CPE_CPLINES": 4,
+          "CPE_BRIDGE": 2,
+          "CPE_RAMO": 4,
+          "CPE_L2T4": 11,
+          "CLKIN": 1,
+          "IOSEL": 7,
+          "CPE_IBUF": 3,
+          "CPE_FF": 4,
+          "CPE_OBUF": 4,
+          "GLBOUT": 1
+        },
+        "samples_per_view": 24,
+        "fmax": {
+          "$iopadmap$clk": {
+            "achieved": 280.26904296875,
+            "constraint": 10
+          }
+        },
+        "critical_ns": 3.568000055849552,
+        "hold": "not_checked",
+        "external_io": "not_checked",
+        "signoff": false,
+        "image_bytes": 1850,
+        "configuration_fields": 157,
+        "ram_init_bits": 0,
+        "board": "not_run"
+      },
+      {
+        "seed": 41,
+        "tool_seed": "0100101111001101110100110110000010111001111110100000001100111101",
+        "pins": 7,
+        "setup_endpoints": 4,
+        "physical_writes": 0,
+        "written_bits": 0,
+        "mapped": {
+          "CC_L2T4": 3,
+          "CC_L2T5": 2,
+          "CC_BUFG": 1,
+          "CC_DFF": 4,
+          "CC_IBUF": 3,
+          "CC_OBUF": 4
+        },
+        "placed": {
+          "CPE_CPLINES": 7,
+          "CPE_BRIDGE": 3,
+          "CPE_RAMO": 4,
+          "CPE_L2T4": 11,
+          "CLKIN": 1,
+          "IOSEL": 7,
+          "CPE_IBUF": 3,
+          "CPE_FF": 4,
+          "CPE_OBUF": 4,
+          "GLBOUT": 1
+        },
+        "samples_per_view": 24,
+        "fmax": {
+          "$iopadmap$clk": {
+            "achieved": 209.1612548828125,
+            "constraint": 10
+          }
+        },
+        "critical_ns": 4.7809999361634254,
+        "hold": "not_checked",
+        "external_io": "not_checked",
+        "signoff": false,
+        "image_bytes": 1930,
+        "configuration_fields": 170,
+        "ram_init_bits": 0,
+        "board": "not_run"
+      }
+    ],
+    "rejected": [
+      "missing_trust",
+      "wrong_database",
+      "wrong_image",
+      "wrong_decode",
+      "wrong_wiring",
+      "wrong_model",
+      "wrong_cpe",
+      "swapped_low_bits",
+      "missing_reset"
+    ],
+    "recovery": "verified"
+  },
+  "masked_bank": {
+    "native": {
+      "samples": 4125,
+      "checked": 4125,
+      "engine": "interpreter",
+      "status": "ok"
+    },
+    "rtl_samples": 4125,
+    "routes": [
+      {
+        "seed": 1,
+        "tool_seed": "0000100000011111110100000010000100001110101100100101111000000000",
+        "pins": 55,
+        "setup_endpoints": 44,
+        "physical_writes": 13,
+        "written_bits": 30,
+        "mapped": {
+          "CC_LUT2": 21,
+          "CC_L2T5": 2,
+          "CC_L2T4": 16,
+          "CC_BUFG": 1,
+          "CC_DFF": 11,
+          "CC_IBUF": 35,
+          "CC_OBUF": 20,
+          "CC_BRAM_20K": 1
+        },
+        "placed": {
+          "CPE_CPLINES": 17,
+          "CPE_BRIDGE": 9,
+          "CPE_RAMO": 74,
+          "CPE_L2T4": 116,
+          "CPE_RAMIO": 10,
+          "CLKIN": 1,
+          "IOSEL": 55,
+          "CPE_OBUF": 20,
+          "CPE_IBUF": 35,
+          "CPE_FF": 11,
+          "RAM": 1,
+          "GLBOUT": 1
+        },
+        "samples_per_view": 4125,
+        "fmax": {
+          "$iopadmap$clk": {
+            "achieved": 199.20318603515625,
+            "constraint": 10
+          }
+        },
+        "critical_ns": 5.0200000405311584,
+        "hold": "not_checked",
+        "external_io": "not_checked",
+        "signoff": false,
+        "image_bytes": 35191,
+        "configuration_fields": 1853,
+        "ram_init_bits": 20480,
+        "board": "not_run"
+      },
+      {
+        "seed": 7,
+        "tool_seed": "0001100001000011011100000000011100101000001101111011110010000101",
+        "pins": 55,
+        "setup_endpoints": 44,
+        "physical_writes": 13,
+        "written_bits": 30,
+        "mapped": {
+          "CC_LUT2": 21,
+          "CC_L2T5": 2,
+          "CC_L2T4": 16,
+          "CC_BUFG": 1,
+          "CC_DFF": 11,
+          "CC_IBUF": 35,
+          "CC_OBUF": 20,
+          "CC_BRAM_20K": 1
+        },
+        "placed": {
+          "CPE_CPLINES": 8,
+          "CPE_BRIDGE": 9,
+          "CPE_RAMO": 74,
+          "CPE_L2T4": 116,
+          "CPE_RAMIO": 10,
+          "CLKIN": 1,
+          "IOSEL": 55,
+          "CPE_OBUF": 20,
+          "CPE_IBUF": 35,
+          "CPE_FF": 11,
+          "RAM": 1,
+          "GLBOUT": 1
+        },
+        "samples_per_view": 4125,
+        "fmax": {
+          "$iopadmap$clk": {
+            "achieved": 207.1680145263672,
+            "constraint": 10
+          }
+        },
+        "critical_ns": 4.827000051736832,
+        "hold": "not_checked",
+        "external_io": "not_checked",
+        "signoff": false,
+        "image_bytes": 35268,
+        "configuration_fields": 1899,
+        "ram_init_bits": 20480,
+        "board": "not_run"
+      },
+      {
+        "seed": 41,
+        "tool_seed": "0100101111001101110100110110000010111001111110100000001100111101",
+        "pins": 55,
+        "setup_endpoints": 44,
+        "physical_writes": 13,
+        "written_bits": 30,
+        "mapped": {
+          "CC_LUT2": 21,
+          "CC_L2T5": 2,
+          "CC_L2T4": 16,
+          "CC_BUFG": 1,
+          "CC_DFF": 11,
+          "CC_IBUF": 35,
+          "CC_OBUF": 20,
+          "CC_BRAM_20K": 1
+        },
+        "placed": {
+          "CPE_CPLINES": 16,
+          "CPE_BRIDGE": 10,
+          "CPE_RAMO": 74,
+          "CPE_L2T4": 116,
+          "CPE_RAMIO": 10,
+          "CLKIN": 1,
+          "IOSEL": 55,
+          "CPE_OBUF": 20,
+          "CPE_IBUF": 35,
+          "CPE_FF": 11,
+          "RAM": 1,
+          "GLBOUT": 1
+        },
+        "samples_per_view": 4125,
+        "fmax": {
+          "$iopadmap$clk": {
+            "achieved": 200.80320739746094,
+            "constraint": 10
+          }
+        },
+        "critical_ns": 4.979999870061874,
+        "hold": "not_checked",
+        "external_io": "not_checked",
+        "signoff": false,
+        "image_bytes": 37801,
+        "configuration_fields": 1951,
+        "ram_init_bits": 20480,
+        "board": "not_run"
+      }
+    ],
+    "rejected": [
+      "missing_trust",
+      "wrong_database",
+      "wrong_image",
+      "wrong_decode",
+      "wrong_wiring",
+      "wrong_model",
+      "wrong_cpe",
+      "changed_active_ram_init",
+      "unsupported_read_old"
+    ],
+    "recovery": "verified"
+  }
+}

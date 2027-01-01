@@ -1,0 +1,459 @@
+{
+  "data": {},
+  "executables": {
+    "gmpack": "03570d72f676b08a6b542ae453a8ac6483b313f98c804b3336af87b24a58c96e",
+    "gmrestore": "2511695aa1e8874dc29d991c22feda080eda1a7cfb88642a843f0a580fe77d27",
+    "gmunpack": "6a1c666fa5b894db850a4c59c3e1f2ef2d02a53ea31bef82985c03790c1531ff",
+    "iverilog": "f5036494e3adabe20f064adbcf1717f6de65c4688773899ae08534d09dd80bf1",
+    "nextpnr": "f5d594be2361e6d262ccb2f458d0db66e0e482ec2c193bbdf802e4abde060634",
+    "vvp": "2c7fc73b524a3f08958a0ddffc0578771620fd2e9d7a92d83ca2a9c19579367f",
+    "xumi": "8555a2e468ee17dc2babd08ea8d9f231b7ba38bf4148829e518f75650e4301f3",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+  },
+  "format": "xumi-task-v1",
+  "images": {
+    "DATA": {
+      "path": "/tmp/tmpddb6icqe/masked_bank/table.hex",
+      "sha256": "46332efecee9cff81df811cedbeee07f8406ce5cdbe111c652b5767dddf21640"
+    }
+  },
+  "inputs": {
+    "bench": {
+      "path": "/tmp/tmpddb6icqe/masked_bank/bench.v",
+      "sha256": "daff0217cc7b08c4ed23727d410d288f4a0aeb1bd94e35ef13ece979f5b0ed7f"
+    },
+    "ccf": {
+      "path": "/tmp/tmpddb6icqe/masked_bank/pins.ccf",
+      "sha256": "3a6d8f0bd32634823d0ccd0598cb3cf034683c15b27cf47a33b4d8bd803b147f"
+    },
+    "cpe": {
+      "path": "/tmp/tmpddb6icqe/masked_bank/cpesim.v",
+      "sha256": "6b1301ff92401b1f89f6d9380e643d2b483d14eb6d38632964588e2c5677a2d0"
+    },
+    "db": {
+      "path": "/tmp/tmpddb6icqe/masked_bank/chipdb-CCGM1A1.bin",
+      "sha256": "1a06a3107d189e8b22f55723870239ec54510c935b45831aa486b10c79db837d"
+    },
+    "model": {
+      "path": "/tmp/tmpddb6icqe/masked_bank/cells_sim.v",
+      "sha256": "0221c623883b57249e4594bd6e41bdf24a2c630ac23a755c9c94ff7d11c2d4ea"
+    },
+    "source": {
+      "path": "/tmp/tmpddb6icqe/masked_bank/masked_bank.xum",
+      "sha256": "eccd76fb8caa45d31d68f28db58095a04430cec4e6b5aa27b8b15bab91e42eca"
+    }
+  },
+  "libraries": [],
+  "libraries_by_key": {},
+  "lock": {
+    "format": "xumi-extensions-v2",
+    "packages": {
+      "gatemate.ccgm1a1": {
+        "dependencies": [],
+        "files": {
+          "cpe.hpp": "785a4a18f40bf0b35f78fe3c89e146162ca685e738787a6a57410d7e427b9132",
+          "package.toml": "e2fb24bddc21b06a27a88053117005d2ff361e8b5f05d55a3f6df9367cf34e02",
+          "physical.toml": "19674c65f9021654e3ae9235f02e973034f8666d648d3adcc8b658eadf0ff251",
+          "ram.hpp": "29dcff7fc89fcb27cff5c0f82edbb6fc72890e459e30e3a833f54ac63274a032",
+          "restore.cpp": "1acf5c76775b849b54ed756ca4f4a889a385f48dcd7a137b8b0325cdcb5abc79",
+          "synth.ys": "2985cd0aaae420ffbfcaa3556178051715e7eb9e2ad0d251fff772fa911becbc"
+        },
+        "path": "package",
+        "schema": 2,
+        "tasks": [
+          "route"
+        ],
+        "version": "1.0.0"
+      }
+    },
+    "roots": {
+      "gatemate.ccgm1a1": "gatemate.ccgm1a1"
+    }
+  },
+  "parameters": {},
+  "params": {
+    "seed": 7
+  },
+  "project": {
+    "absent": [],
+    "artifacts": [
+      "ir",
+      "signature",
+      "sv",
+      "v",
+      "timing",
+      "rtlil",
+      "gates",
+      "map",
+      "netmap"
+    ],
+    "config": null,
+    "design": {
+      "dependencies": false,
+      "images": {
+        "DATA": "/tmp/tmpddb6icqe/masked_bank/table.hex"
+      },
+      "libraries": {},
+      "library_roots": [],
+      "libs": [],
+      "local_libs": [],
+      "lockfile": "/tmp/tmpddb6icqe/masked_bank/masked_bank.lock",
+      "manifests": [
+        "/tmp/tmpddb6icqe/masked_bank/masked_bank.toml"
+      ],
+      "module": "masked_bank",
+      "params": {},
+      "scopes": [
+        {
+          "dependencies": [],
+          "images": {
+            "DATA": "/tmp/tmpddb6icqe/masked_bank/table.hex"
+          },
+          "libraries": {},
+          "library_roots": [],
+          "libs": [],
+          "top": "/tmp/tmpddb6icqe/masked_bank/masked_bank.xum"
+        }
+      ],
+      "target_files": [],
+      "tests": {},
+      "timing": [
+        "/tmp/tmpddb6icqe/masked_bank/masked_bank.xumt"
+      ],
+      "top": "/tmp/tmpddb6icqe/masked_bank/masked_bank.xum"
+    },
+    "format": "xumi-project-plan-v1",
+    "identity": "cfc810db98c84e1e7ec894479b3dc554830eb27b5dff5a5ecd9ea9f02f62a048",
+    "inputs": {
+      "@root": {
+        "dependencies": [],
+        "images": {
+          "DATA": {
+            "path": "table.hex",
+            "sha256": "46332efecee9cff81df811cedbeee07f8406ce5cdbe111c652b5767dddf21640"
+          }
+        },
+        "path": "masked_bank.toml",
+        "sha256": {
+          "masked_bank.toml": "a7420cc5308f8b70a7fe4d586c0ea0f52e48f1a9d800ca3acf04824bbbbc784c",
+          "masked_bank.xum": "eccd76fb8caa45d31d68f28db58095a04430cec4e6b5aa27b8b15bab91e42eca",
+          "masked_bank.xumt": "483a12f904fee61f1cc1e2fab35845b2e9d9706c9215b780ee6a00740ae8d637",
+          "table.hex": "46332efecee9cff81df811cedbeee07f8406ce5cdbe111c652b5767dddf21640"
+        },
+        "top": "masked_bank",
+        "version": null
+      }
+    },
+    "lock": {
+      "dependencies": [],
+      "format": "xumi-lock-v1",
+      "images": {
+        "DATA": {
+          "path": "table.hex",
+          "sha256": "46332efecee9cff81df811cedbeee07f8406ce5cdbe111c652b5767dddf21640"
+        }
+      },
+      "packages": {},
+      "target": null
+    },
+    "status": "not_run"
+  },
+  "steps": [
+    {
+      "args": [
+        "/tmp/tmpddb6icqe/masked_bank/masked_bank.xum",
+        "--emit",
+        "v",
+        "--map",
+        "-o",
+        "design.v",
+        "--image",
+        "DATA=/tmp/tmpddb6icqe/masked_bank/table.hex",
+        "--timing",
+        "/tmp/tmpddb6icqe/masked_bank/masked_bank.xumt"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "design.v": "c09ecaa9086da75d9182740ce94bd7153d492870ba1c89e6909e3e318022b6e7",
+        "design.v.map.json": "03118c5f9bc79c97144a1dafab69c0b6227b6f2e334afb144210ad6c1edf1027"
+      },
+      "program": "/home/runner/work/xumi/xumi/target/release/xumi",
+      "stderr": "",
+      "tool": "xumi"
+    },
+    {
+      "args": [
+        "-q",
+        "-s",
+        "/tmp/tmpddb6icqe/masked_bank/package/synth.ys"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "mapped.json": "d92a6a021e7e02b53f996c8ca2d72745d441ae3bd12310d729b96d9e06b11b96",
+        "mapped.v": "4ea8b496d1bad953a666938b683a1898af247ec9975617f961119687f4966533"
+      },
+      "program": "/usr/bin/yosys",
+      "stderr": "Warning: Resizing cell port masked_bank.cells.0.0.A_BM from 10 bits to 20 bits.\nWarning: Resizing cell port masked_bank.cells.0.0.A_DI from 10 bits to 20 bits.\nWarning: Resizing cell port masked_bank.cells.0.0.A_DO from 10 bits to 20 bits.\n",
+      "tool": "yosys"
+    },
+    {
+      "args": [
+        "-g2012",
+        "-DMAPPED",
+        "-s",
+        "bench",
+        "-o",
+        "mapped.vvp",
+        "mapped.v",
+        "/tmp/tmpddb6icqe/masked_bank/cells_sim.v",
+        "/tmp/tmpddb6icqe/masked_bank/bench.v"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "mapped.vvp": "073c007c478db8260f2f231d8b7b70a62e56752e17d8129f011608c52d35fa18"
+      },
+      "program": "/usr/bin/iverilog",
+      "stderr": "",
+      "tool": "iverilog"
+    },
+    {
+      "args": [
+        "-N",
+        "mapped.vvp"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "mapped.log": "6b86ae373ab29b5a3aa07853a0835c75e7fd7613a93123f48d4adcc41067003b"
+      },
+      "program": "/usr/bin/vvp",
+      "stderr": "",
+      "tool": "vvp"
+    },
+    {
+      "args": [
+        "--device",
+        "CCGM1A1",
+        "--chipdb",
+        "/tmp/tmpddb6icqe/masked_bank/chipdb-CCGM1A1.bin",
+        "--json",
+        "mapped.json",
+        "--vopt",
+        "ccf=/tmp/tmpddb6icqe/masked_bank/pins.ccf",
+        "--vopt",
+        "out=route.txt",
+        "--router",
+        "router2",
+        "--threads",
+        "1",
+        "--freq",
+        "10",
+        "--seed",
+        "7",
+        "--write",
+        "routed.json",
+        "--report",
+        "report.json",
+        "--sdf",
+        "route.sdf",
+        "--detailed-timing-report",
+        "--log",
+        "route.log"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "report.json": "482a9b9d56b74428bd23ec8f871e1ec656182ae3a817f5a3fa074c1f007a7a09",
+        "route.log": "bf258d72bd41c71ff13dacc13ea03a9b52fca3bdde8c1efb9c53361f6ec78979",
+        "route.sdf": "a808fd44ca8f2fb4076567caa64d6be8a955c41a0890575db654d0dd033925cb",
+        "route.txt": "36e2f8d816add1efb8b7df25e752e2e3bd9d46efdc1291849d36515d08caae5c",
+        "routed.json": "d8270e240c232666f0f904748c73abcea8801e66b39620d05db64aecaa9ab222"
+      },
+      "program": "/home/runner/work/_temp/eda-gatemate/bin/nextpnr-himbaechel",
+      "stderr": "Info: Using uarch 'gatemate' for device 'CCGM1A1'\nInfo: Using timing mode 'WORST'.\nInfo: Using performance mode 'SPEED'.\n\nInfo: Parsing CCF file..\nInfo: Assign cell region based on attributes..\nInfo: Packing constants..\nInfo: Running cleanups..\nInfo: Packing IOs..\nInfo:     Constraining '$iopadmap$masked_bank.prev_3' to pad 'IO_WC_B1'.\nInfo:     Constraining '$iopadmap$masked_bank.prev_2' to pad 'IO_WC_A1'.\nInfo:     Constraining '$iopadmap$masked_bank.prev_1' to pad 'IO_WC_B0'.\nInfo:     Constraining '$iopadmap$masked_bank.prev' to pad 'IO_WC_A0'.\nInfo:     Constraining '$iopadmap$masked_bank.mask_9' to pad 'IO_WB_B4'.\nInfo:     Constraining '$iopadmap$masked_bank.mask_8' to pad 'IO_WB_A4'.\nInfo:     Constraining '$iopadmap$masked_bank.mask_7' to pad 'IO_WB_B3'.\nInfo:     Constraining '$iopadmap$masked_bank.mask_6' to pad 'IO_WB_A3'.\nInfo:     Constraining '$iopadmap$masked_bank.mask_5' to pad 'IO_WB_B2'.\nInfo:     Constraining '$iopadmap$masked_bank.mask_4' to pad 'IO_WB_A2'.\nInfo:     Constraining '$iopadmap$masked_bank.mask_3' to pad 'IO_WB_B1'.\nInfo:     Constraining '$iopadmap$masked_bank.mask_2' to pad 'IO_WB_A1'.\nInfo:     Constraining '$iopadmap$masked_bank.mask_1' to pad 'IO_WB_B0'.\nInfo:     Constraining '$iopadmap$masked_bank.mask' to pad 'IO_WB_A0'.\nInfo:     Constraining '$iopadmap$masked_bank.data_9' to pad 'IO_EA_B4'.\nInfo:     Constraining '$iopadmap$masked_bank.data_8' to pad 'IO_EA_A4'.\nInfo:     Constraining '$iopadmap$masked_bank.data_7' to pad 'IO_EA_B3'.\nInfo:     Constraining '$iopadmap$masked_bank.data_6' to pad 'IO_EA_A3'.\nInfo:     Constraining '$iopadmap$masked_bank.data_5' to pad 'IO_EA_B2'.\nInfo:     Constraining '$iopadmap$masked_bank.data_4' to pad 'IO_EA_A2'.\nInfo:     Constraining '$iopadmap$masked_bank.data_3' to pad 'IO_EA_B1'.\nInfo:     Constraining '$iopadmap$masked_bank.data_2' to pad 'IO_EA_A1'.\nInfo:     Constraining '$iopadmap$masked_bank.data_1' to pad 'IO_EA_B0'.\nInfo:     Constraining '$iopadmap$masked_bank.data' to pad 'IO_EA_A0'.\nInfo:     Constraining '$iopadmap$masked_bank.clk' to pad 'IO_SB_A8'.\nInfo:     Constraining '$iopadmap$masked_bank.addr_9' to pad 'IO_NA_B4'.\nInfo:     Constraining '$iopadmap$masked_bank.addr_8' to pad 'IO_NA_A4'.\nInfo:     Constraining '$iopadmap$masked_bank.addr_7' to pad 'IO_NA_B3'.\nInfo:     Constraining '$iopadmap$masked_bank.addr_6' to pad 'IO_NA_A3'.\nInfo:     Constraining '$iopadmap$masked_bank.addr_5' to pad 'IO_NA_B2'.\nInfo:     Constraining '$iopadmap$masked_bank.addr_4' to pad 'IO_NA_A2'.\nInfo:     Constraining '$iopadmap$masked_bank.addr_3' to pad 'IO_NA_B1'.\nInfo:     Constraining '$iopadmap$masked_bank.addr_2' to pad 'IO_NA_A1'.\nInfo:     Constraining '$iopadmap$masked_bank.addr_10' to pad 'IO_NA_A5'.\nInfo:     Constraining '$iopadmap$masked_bank.addr_1' to pad 'IO_NA_B0'.\nInfo:     Constraining '$iopadmap$masked_bank.addr' to pad 'IO_NA_A0'.\nInfo:     Constraining '$iopadmap$masked_bank.prev_6' to pad 'IO_WC_A3'.\nInfo:     Constraining '$iopadmap$masked_bank.prev_5' to pad 'IO_WC_B2'.\nInfo:     Constraining '$iopadmap$masked_bank.prev_4' to pad 'IO_WC_A2'.\nInfo:     Constraining '$iopadmap$masked_bank.prev_7' to pad 'IO_WC_B3'.\nInfo:     Constraining '$iopadmap$masked_bank.we' to pad 'IO_NB_A1'.\nInfo:     Constraining '$iopadmap$masked_bank.rst' to pad 'IO_EB_B0'.\nInfo:     Constraining '$iopadmap$masked_bank.re' to pad 'IO_NB_A0'.\nInfo:     Constraining '$iopadmap$masked_bank.q_9' to pad 'IO_SA_B4'.\nInfo:     Constraining '$iopadmap$masked_bank.q_8' to pad 'IO_SA_A4'.\nInfo:     Constraining '$iopadmap$masked_bank.q_7' to pad 'IO_SA_B3'.\nInfo:     Constraining '$iopadmap$masked_bank.q_6' to pad 'IO_SA_A3'.\nInfo:     Constraining '$iopadmap$masked_bank.q_5' to pad 'IO_SA_B2'.\nInfo:     Constraining '$iopadmap$masked_bank.q_4' to pad 'IO_SA_A2'.\nInfo:     Constraining '$iopadmap$masked_bank.q_3' to pad 'IO_SA_B1'.\nInfo:     Constraining '$iopadmap$masked_bank.q_2' to pad 'IO_SA_A1'.\nInfo:     Constraining '$iopadmap$masked_bank.q_1' to pad 'IO_SA_B0'.\nInfo:     Constraining '$iopadmap$masked_bank.q' to pad 'IO_SA_A0'.\nInfo:     Constraining '$iopadmap$masked_bank.prev_9' to pad 'IO_WC_B4'.\nInfo:     Constraining '$iopadmap$masked_bank.prev_8' to pad 'IO_WC_A4'.\nInfo: Insert clocking cells..\nInfo: Packing PLLs..\nInfo: Sort BUFGs..\nInfo: Packing BUFGs..\nInfo: Packing IO SELs..\nInfo: Packing misc..\nInfo: Packing RAMs..\nInfo: Packing SERDES..\nInfo: Packing multipliers...\nInfo: Packing ADDFs..\nInfo: Packing CPEs..\nInfo: Removing unused constants..\nInfo:     Removed unused VCC cell.\nInfo:     Removed unused GND cell.\nInfo: Fix cell assigned regions..\nInfo: Checksum: 0x2674a10b\n\nInfo: Device utilisation:\nInfo: \t            USR_RSTN:       0/      1     0%\nInfo: \t            CPE_COMP:       0/  20480     0%\nInfo: \t         CPE_CPLINES:       0/  20480     0%\nInfo: \t               IOSEL:      55/    162    33%\nInfo: \t                GPIO:      55/    162    33%\nInfo: \t               CLKIN:       1/      1   100%\nInfo: \t              GLBOUT:       1/      1   100%\nInfo: \t                 PLL:       0/      4     0%\nInfo: \t            CFG_CTRL:       0/      1     0%\nInfo: \t              SERDES:       0/      1     0%\nInfo: \t              CPE_LT:     116/  40960     0%\nInfo: \t              CPE_FF:      11/  40960     0%\nInfo: \t           CPE_RAMIO:      84/  40960     0%\nInfo: \t            RAM_HALF:       1/     64     1%\n\nInfo: Placed 0 cells based on constraints.\nInfo: Creating initial analytic placement for 31 cells, random placement wirelen = 9897.\nInfo:     at initial placer iter 0, wirelen = 5218\nInfo:     at initial placer iter 1, wirelen = 4890\nInfo:     at initial placer iter 2, wirelen = 4806\nInfo:     at initial placer iter 3, wirelen = 4817\nInfo: Running main analytical placer, max placement attempts per cell = 13122.\nInfo:     at iteration #1, type ALL: wirelen solved = 4843, spread = 4868, legal = 4883; time = 0.01s\nInfo: HeAP Placer Time: 0.14s\nInfo:   of which solving equations: 0.00s\nInfo:   of which spreading cells: 0.00s\nInfo:   of which strict legalisation: 0.00s\n\nInfo: Running simulated annealing placer for refinement.\nInfo:   at iteration #1: temp = 0.000000, timing cost = 58, wirelen = 5359\nInfo:   at iteration #5: temp = 0.000000, timing cost = 59, wirelen = 5284\nInfo:   at iteration #5: temp = 0.000000, timing cost = 59, wirelen = 5285 \nInfo: SA placement time 0.01s\n\nInfo: Estimated post-place max frequency for clock '$iopadmap$clk': 81.29 MHz (PASS at 10.00 MHz)\n\nInfo: Estimated post-place max delay <async> -> posedge $iopadmap$clk: 34.43 ns\n\nInfo: Slack histogram:\nInfo:  legend: times are in ps\nInfo:          * represents 1 endpoint(s)\nInfo:          + represents [1,1) endpoint(s)\nInfo: [ 87698,  88118) |*** \nInfo: [ 88118,  88538) |**** \nInfo: [ 88538,  88958) |** \nInfo: [ 88958,  89378) | \nInfo: [ 89378,  89798) |* \nInfo: [ 89798,  90218) | \nInfo: [ 90218,  90638) | \nInfo: [ 90638,  91058) | \nInfo: [ 91058,  91478) | \nInfo: [ 91478,  91898) | \nInfo: [ 91898,  92318) | \nInfo: [ 92318,  92738) | \nInfo: [ 92738,  93158) | \nInfo: [ 93158,  93578) | \nInfo: [ 93578,  93998) | \nInfo: [ 93998,  94418) | \nInfo: [ 94418,  94838) | \nInfo: [ 94838,  95258) | \nInfo: [ 95258,  95678) | \nInfo: [ 95678,  96098) |* \nInfo: Checksum: 0x1ac4b241\nInfo: Repacking RAMs..\nInfo: Repacking CPEs..\nInfo: Remove unused clocking cells..\nInfo: Routing multipliers...\nInfo: Routing clock nets...\nInfo:     routing net '$iopadmap$clk' to 12 users\nInfo: Clock router time 4.69s.\nInfo: Running router2...\nInfo: Setting up routing resources...\nInfo: Running main router loop...\nInfo:     iter=1 wires=3723 overused=94 overuse=101 resources=31 overused=2 overuse=2 archfail=NA\nInfo:     iter=2 wires=3774 overused=6 overuse=6 resources=28 overused=0 overuse=0 archfail=NA\nInfo:     iter=3 wires=3705 overused=3 overuse=3 resources=28 overused=0 overuse=0 archfail=NA\nInfo:     iter=4 wires=3699 overused=2 overuse=2 resources=23 overused=0 overuse=0 archfail=NA\nInfo:     iter=5 wires=3698 overused=0 overuse=0 resources=23 overused=0 overuse=0 archfail=0\nInfo: Checksum: 0x40c71d1e\nInfo: Router2 time 1.46s\n\nInfo: Critical path report for clock '$iopadmap$clk' (posedge -> posedge):\nInfo:       type curr  total name\nInfo:   clk-skew -2.18 -2.18 Net $iopadmap$clk (67,35) -> (63,35)\nInfo:                          Sink $auto$ff.cc:266:slice$6545.CLK_INT\nInfo:   clk-to-q  3.02  0.84 Source cells.0.0$full.DOA[2]\nInfo:    routing  0.20  1.04 Net cells.0.0$DIA[2]_cpe$ram_i (67,35) -> (66,36)\nInfo:                          Sink cells.0.0$DIA[2]_ramo.RAM_I\nInfo:      logic  0.10  1.15 Source cells.0.0$DIA[2]_ramo.OUT\nInfo:    routing  1.15  2.30 Net $abc$6610$auto$mem.cc:1520:emulate_reset$6416[2] (66,36) -> (63,36)\nInfo:                          Sink $abc$6610$auto$blifparse.cc:396:parse_blif$6615.D1_10\nInfo:      logic  0.56  2.86 Source $abc$6610$auto$blifparse.cc:396:parse_blif$6615.OUT\nInfo:    routing  1.31  4.17 Net word[2] (63,36) -> (63,35)\nInfo:                          Sink $abc$6610$auto$blifparse.cc:396:parse_blif$6629.D1_10\nInfo:                          Defined in:\nInfo:                               design.v:14.15-14.19\nInfo:      logic  0.56  4.73 Source $abc$6610$auto$blifparse.cc:396:parse_blif$6629.OUT\nInfo:    routing  0.00  4.73 Net $abc$6610$auto$rtlil.cc:3025:MuxGate$6562 (63,35) -> (63,35)\nInfo:                          Sink $auto$ff.cc:266:slice$6545.DIN\nInfo:      setup  0.10  4.83 Source $auto$ff.cc:266:slice$6545.DIN\nInfo: 4.34 ns logic, 0.48 ns routing\n\nInfo: Critical path report for cross-domain path '<async>' -> 'posedge $iopadmap$clk':\nInfo:       type curr  total name\nInfo:     source  0.00  0.00 Source $iopadmap$masked_bank.rst.Y\nInfo:    routing  0.00  0.00 Net $iopadmap$masked_bank.rst$conn$Y (105,133) -> (105,133)\nInfo:                          Sink $iopadmap$masked_bank.rst$iosel.GPIO_IN\nInfo:      logic  0.38  0.38 Source $iopadmap$masked_bank.rst$iosel.IN1\nInfo:    routing  7.93  8.31 Net $abc$6610$iopadmap$rst (105,133) -> (73,33)\nInfo:                          Sink $abc$6610$auto$blifparse.cc:396:parse_blif$6641.D0_00\nInfo:      logic  0.55  8.85 Source $abc$6610$auto$blifparse.cc:396:parse_blif$6641.OUT\nInfo:    routing  1.49  10.34 Net $0$memwr$\\cells$design.v:2077$2057_EN[9:0]$2090[7] (73,33) -> (64,33)\nInfo:                          Sink $abc$6610$auto$blifparse.cc:396:parse_blif$6649.D0_00\nInfo:      logic  0.61  10.95 Source $abc$6610$auto$blifparse.cc:396:parse_blif$6649.OUT\nInfo:    routing  1.37  12.32 Net $abc$6610$new_n96 (64,33) -> (60,35)\nInfo:                          Sink $abc$6610$auto$blifparse.cc:396:parse_blif$6651$upper.D0_10\nInfo:      logic  0.61  12.93 Source $abc$6610$auto$blifparse.cc:396:parse_blif$6651$upper.OUT\nInfo:    routing  0.00  12.93 Net $abc$6610$auto$blifparse.cc:396:parse_blif$6651$combin (60,35) -> (60,35)\nInfo:                          Sink $abc$6610$auto$blifparse.cc:396:parse_blif$6651.COMBIN\nInfo:      logic  0.00  12.93 Source $abc$6610$auto$blifparse.cc:396:parse_blif$6651.OUT\nInfo:    routing  0.59  13.52 Net $abc$6610$auto$rtlil.cc:2827:Or$6421 (60,35) -> (61,36)\nInfo:                          Sink cells.0.0$ENA[0]_cpe.D0_10\nInfo:      logic  0.55  14.07 Source cells.0.0$ENA[0]_cpe.OUT\nInfo:    routing  0.00  14.07 Net cells.0.0$ENA[0]_cpe$out (61,36) -> (61,36)\nInfo:                          Sink cells.0.0$ENA[0]_ramo.I\nInfo:      logic  0.19  14.26 Source cells.0.0$ENA[0]_ramo.RAM_O\nInfo:    routing  0.00  14.26 Net cells.0.0$ENA[0]_cpe$ram_o (61,36) -> (67,35)\nInfo:                          Sink cells.0.0$full.ENA[0]\nInfo:      setup  0.97  15.23 Source cells.0.0$full.ENA[0]\nInfo: 3.85 ns logic, 11.38 ns routing\n\nInfo: Max frequency for clock '$iopadmap$clk': 207.17 MHz (PASS at 10.00 MHz)\n\nInfo: Max delay <async> -> posedge $iopadmap$clk: 15.23 ns\n\nInfo: Slack histogram:\nInfo:  legend: times are in ps\nInfo:          * represents 1 endpoint(s)\nInfo:          + represents [1,1) endpoint(s)\nInfo: [ 95173,  95299) |* \nInfo: [ 95299,  95425) | \nInfo: [ 95425,  95551) |* \nInfo: [ 95551,  95677) | \nInfo: [ 95677,  95803) |* \nInfo: [ 95803,  95929) |* \nInfo: [ 95929,  96055) |* \nInfo: [ 96055,  96181) |* \nInfo: [ 96181,  96307) |** \nInfo: [ 96307,  96433) |* \nInfo: [ 96433,  96559) |* \nInfo: [ 96559,  96685) | \nInfo: [ 96685,  96811) | \nInfo: [ 96811,  96937) | \nInfo: [ 96937,  97063) | \nInfo: [ 97063,  97189) | \nInfo: [ 97189,  97315) | \nInfo: [ 97315,  97441) | \nInfo: [ 97441,  97567) | \nInfo: [ 97567,  97693) |* \nInfo: Update configuration based on routing..\n\nInfo: Program finished normally.\n",
+      "tool": "nextpnr"
+    },
+    {
+      "args": [
+        "route.txt",
+        "image.bit"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "image.bit": "08dbfd062f28dc08ce18856dee909efc131ae1ceca2fc107b4b4b0b1b8f76e03"
+      },
+      "program": "/home/runner/work/_temp/eda-gatemate/bin/gmpack",
+      "stderr": "",
+      "tool": "gmpack"
+    },
+    {
+      "args": [
+        "image.bit",
+        "unpacked.txt"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "unpacked.txt": "1234dcca262878867880c52035c97e19bb79c92b15f3b58399d1adee7f67507d"
+      },
+      "program": "/home/runner/work/_temp/eda-gatemate/bin/gmunpack",
+      "stderr": "bitstream size: 282144 bits\nbitstream: CMD_PATH\nbitstream: CMD_SPLL\nbitstream: CMD_PLL\nbitstream: CMD_RXRYS\nbitstream: CMD_DLCU\nbitstream: CMD_CHG_STATUS\nbitstream: CMD_RXRYS\nbitstream: CMD_ACLCU\nbitstream: CMD_FRAM\nbitstream: CMD_CHG_STATUS\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_CHG_STATUS\n",
+      "tool": "gmunpack"
+    },
+    {
+      "args": [
+        "unpacked.txt",
+        "roundtrip.bit"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "roundtrip.bit": "08dbfd062f28dc08ce18856dee909efc131ae1ceca2fc107b4b4b0b1b8f76e03"
+      },
+      "program": "/home/runner/work/_temp/eda-gatemate/bin/gmpack",
+      "stderr": "",
+      "tool": "gmpack"
+    },
+    {
+      "args": [
+        "design.v.map.json",
+        "mapped.json",
+        "routed.json",
+        "route.txt",
+        "unpacked.txt",
+        "/tmp/tmpddb6icqe/masked_bank/pins.ccf",
+        "routed-view.json",
+        "restored.json"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "restore.json": "3625cf90d4c46e446b43b6e71f8c2186b2fda8ef1f4be1783f29c4d9d30e78d6",
+        "restored.json": "49149b683acc5bb05870a160a78329f814cb9c4dd160ed34944ca7c2e4daa0c3",
+        "routed-view.json": "bbbfaa39ad98ed155f2d0a822da11679227c4df2b7b4f26de2d0ccfbd2e00fd5"
+      },
+      "program": "/tmp/tmpddb6icqe/gmrestore",
+      "stderr": "",
+      "tool": "gmrestore"
+    },
+    {
+      "args": [
+        "-qp",
+        "read_json routed-view.json; write_verilog -noattr -norename routed.v"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "routed.v": "686325b347fc8fb06aea8cdd9f61bf7c9b2c04d19969f704ebc688406c9ada7a"
+      },
+      "program": "/usr/bin/yosys",
+      "stderr": "",
+      "tool": "yosys"
+    },
+    {
+      "args": [
+        "-g2012",
+        "-s",
+        "bench",
+        "-o",
+        "routed.vvp",
+        "routed.v",
+        "/tmp/tmpddb6icqe/masked_bank/cells_sim.v",
+        "/tmp/tmpddb6icqe/masked_bank/cpesim.v",
+        "/tmp/tmpddb6icqe/masked_bank/bench.v"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "routed.vvp": "78314a30bb7b526f0679a2271c889896d2ecef6d25b70f4c46247c0951514285"
+      },
+      "program": "/usr/bin/iverilog",
+      "stderr": "",
+      "tool": "iverilog"
+    },
+    {
+      "args": [
+        "-N",
+        "routed.vvp"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "routed.log": "6b86ae373ab29b5a3aa07853a0835c75e7fd7613a93123f48d4adcc41067003b"
+      },
+      "program": "/usr/bin/vvp",
+      "stderr": "",
+      "tool": "vvp"
+    },
+    {
+      "args": [
+        "-qp",
+        "read_json restored.json; write_verilog -noattr -norename restored.v"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "restored.v": "a121d4c2f0d9916369090bd67acd0dc26653870626ecf14a4ab701c6e1e3b464"
+      },
+      "program": "/usr/bin/yosys",
+      "stderr": "",
+      "tool": "yosys"
+    },
+    {
+      "args": [
+        "-g2012",
+        "-s",
+        "bench",
+        "-o",
+        "restored.vvp",
+        "restored.v",
+        "/tmp/tmpddb6icqe/masked_bank/cells_sim.v",
+        "/tmp/tmpddb6icqe/masked_bank/cpesim.v",
+        "/tmp/tmpddb6icqe/masked_bank/bench.v"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "restored.vvp": "5f140a0a590091657e88ba626f01a3b3e7767312715785080ac9f787751757f2"
+      },
+      "program": "/usr/bin/iverilog",
+      "stderr": "",
+      "tool": "iverilog"
+    },
+    {
+      "args": [
+        "-N",
+        "restored.vvp"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "restored.log": "6b86ae373ab29b5a3aa07853a0835c75e7fd7613a93123f48d4adcc41067003b"
+      },
+      "program": "/usr/bin/vvp",
+      "stderr": "",
+      "tool": "vvp"
+    }
+  ],
+  "task": "gatemate.ccgm1a1:route",
+  "timing": [
+    {
+      "path": "/tmp/tmpddb6icqe/masked_bank/masked_bank.xumt",
+      "sha256": "483a12f904fee61f1cc1e2fab35845b2e9d9706c9215b780ee6a00740ae8d637"
+    }
+  ],
+  "tools": {
+    "gmpack": "/home/runner/work/_temp/eda-gatemate/bin/gmpack",
+    "gmrestore": "/tmp/tmpddb6icqe/gmrestore",
+    "gmunpack": "/home/runner/work/_temp/eda-gatemate/bin/gmunpack",
+    "iverilog": "/usr/bin/iverilog",
+    "nextpnr": "/home/runner/work/_temp/eda-gatemate/bin/nextpnr-himbaechel",
+    "vvp": "/usr/bin/vvp",
+    "xumi": "/home/runner/work/xumi/xumi/target/release/xumi",
+    "yosys": "/usr/bin/yosys"
+  }
+}

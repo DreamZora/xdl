@@ -1,0 +1,13 @@
+bubblewrap	0.11.1-1ubuntu0.3
+build-essential	12.12ubuntu2.26.04.2
+cmake	4.2.3-2ubuntu2
+iverilog	12.0-3
+jq	1.8.1-4ubuntu2.2
+libboost-iostreams-dev:amd64	1.90.0.1ubuntu3
+libboost-program-options-dev:amd64	1.90.0.1ubuntu3
+libeigen3-dev	3.4.0-5
+ninja-build	1.13.2-1
+nlohmann-json3-dev	3.12.0.really.3.12.0.really.3.11.3-3build1
+tcl8.6	8.6.17+dfsg-1build1
+yosys	0.52-2
+yosys-abc	0.52-2

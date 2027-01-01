@@ -1,0 +1,1 @@
+{"decoded_fields":170,"flip_flops":4,"lut_trees":11,"package":"FBGA324","pins":{"clk":"X0Y103/GPIO","en":"X165Y71/GPIO","q[0]":"X109Y133/GPIO","q[1]":"X113Y133/GPIO","q[2]":"X117Y133/GPIO","q[3]":"X121Y133/GPIO","rst":"X105Y133/GPIO"},"ram_init_bits":0,"readback":"configuration","top":"pulse_count"}

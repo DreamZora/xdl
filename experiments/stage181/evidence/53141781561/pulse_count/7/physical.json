@@ -1,0 +1,210 @@
+{
+  "board": "not_run",
+  "execution": "external_only",
+  "external_io": "not_checked",
+  "format": "xumi-physical-crosscheck-v1",
+  "hold": "not_checked",
+  "missing": [],
+  "observed": {
+    "coverage": {
+      "status": "not_run"
+    },
+    "decode": {
+      "file": "unpacked.txt",
+      "sha256": "6da95d4aece9965780db924309e6ab44641c6d64c7cd055a0e370f8cec5d474a",
+      "status": "produced"
+    },
+    "decoded_replay": {
+      "file": "restored.log",
+      "sha256": "dd8b92ae33ad02e3975a1c26e02dea6a1356e73d0adb8a9ff6d93cf61a532f72",
+      "status": "checked"
+    },
+    "image": {
+      "file": "image.bit",
+      "sha256": "8bf4fd431a45d6cc84abe1cf7f0aebfe9e39b187c3b28e23917a7615c97e5af4",
+      "status": "produced"
+    },
+    "mapped_replay": {
+      "file": "mapped.log",
+      "sha256": "dd8b92ae33ad02e3975a1c26e02dea6a1356e73d0adb8a9ff6d93cf61a532f72",
+      "status": "checked"
+    },
+    "restoration": {
+      "file": "restore.json",
+      "scope": "configuration",
+      "sha256": "3f415202db0b0c8460ca01891e7c8ad8fdce382820a7434b44b3638f0e98f7f7",
+      "status": "produced"
+    },
+    "roundtrip": {
+      "file": "roundtrip.bit",
+      "sha256": "8bf4fd431a45d6cc84abe1cf7f0aebfe9e39b187c3b28e23917a7615c97e5af4",
+      "status": "identical"
+    },
+    "route": {
+      "file": "route.txt",
+      "sha256": "5abe0d5d312c702c582ef43df0f6faea2b3b7958a717a167a7587b7c2cb8aa70",
+      "status": "produced"
+    },
+    "routed_replay": {
+      "file": "routed.log",
+      "sha256": "dd8b92ae33ad02e3975a1c26e02dea6a1356e73d0adb8a9ff6d93cf61a532f72",
+      "status": "checked"
+    },
+    "routing": {
+      "file": "routed.json",
+      "sha256": "5f80f714a98de2bfa4aea8dfabce65c7f9422823c09d3dfa0f47384798b3bb10",
+      "status": "produced"
+    },
+    "synthesis": {
+      "file": "mapped.json",
+      "sha256": "30c7e5a1dc0f470a27dad3956caaed9f1939ac4b54af55318387a1eb1b7b05d7",
+      "status": "produced"
+    },
+    "timing": {
+      "file": "report.json",
+      "fmax": {
+        "$iopadmap$clk": {
+          "achieved": 280.26904296875,
+          "constraint": 10
+        }
+      },
+      "sha256": "c7c62f2fbe4a87a2be38c239aeeb6d497f62aab7c5457526ee92a267802ad04e",
+      "status": "setup_estimate"
+    }
+  },
+  "params": {
+    "seed": 7
+  },
+  "project": {
+    "absent": [],
+    "artifacts": [
+      "ir",
+      "signature",
+      "sv",
+      "v",
+      "timing",
+      "rtlil",
+      "gates",
+      "map",
+      "netmap"
+    ],
+    "config": null,
+    "design": {
+      "dependencies": false,
+      "images": {},
+      "libraries": {},
+      "library_roots": [],
+      "libs": [],
+      "local_libs": [],
+      "lockfile": "/tmp/tmpddb6icqe/pulse_count/pulse_count.lock",
+      "manifests": [
+        "/tmp/tmpddb6icqe/pulse_count/pulse_count.toml"
+      ],
+      "module": "pulse_count",
+      "params": {},
+      "scopes": [
+        {
+          "dependencies": [],
+          "images": {},
+          "libraries": {},
+          "library_roots": [],
+          "libs": [],
+          "top": "/tmp/tmpddb6icqe/pulse_count/pulse_count.xum"
+        }
+      ],
+      "target_files": [],
+      "tests": {},
+      "timing": [
+        "/tmp/tmpddb6icqe/pulse_count/pulse_count.xumt"
+      ],
+      "top": "/tmp/tmpddb6icqe/pulse_count/pulse_count.xum"
+    },
+    "format": "xumi-project-plan-v1",
+    "identity": "99a6b4b84585eb5c4a392bc278d3363964b42a69ff4162368add73df7040b7b9",
+    "inputs": {
+      "@root": {
+        "dependencies": [],
+        "path": "pulse_count.toml",
+        "sha256": {
+          "pulse_count.toml": "cb0812dad57d95cd150dae19bea594e5f3d4fb844412edeb5e8dac5184235055",
+          "pulse_count.xum": "2d92c594bf83f5ba71a4667e054e43e4154aafb2bf4d180f6490e1b63a505444",
+          "pulse_count.xumt": "51d89360faa2a8513b4c1da01e68193c1b6248da22168e7539e630524c2af226"
+        },
+        "top": "pulse_count",
+        "version": null
+      }
+    },
+    "lock": {
+      "dependencies": [],
+      "format": "xumi-lock-v1",
+      "packages": {},
+      "target": null
+    },
+    "status": "not_run"
+  },
+  "provides": {
+    "decode": "unpacked.txt",
+    "decoded_replay": "restored.log",
+    "image": "image.bit",
+    "mapped_replay": "mapped.log",
+    "restoration": "restore.json",
+    "roundtrip": "roundtrip.bit",
+    "route": "route.txt",
+    "routed_replay": "routed.log",
+    "routing": "routed.json",
+    "synthesis": "mapped.json",
+    "timing": "report.json"
+  },
+  "requires": {
+    "artifacts": [
+      "decoded_replay",
+      "mapped_replay",
+      "roundtrip",
+      "routed_replay",
+      "timing"
+    ],
+    "package": "FBGA324",
+    "part": "CCGM1A1",
+    "references": [
+      "input.bench",
+      "input.ccf",
+      "input.cpe",
+      "input.db",
+      "input.model",
+      "input.source",
+      "param.seed",
+      "tool.gmpack",
+      "tool.gmrestore",
+      "tool.gmunpack",
+      "tool.iverilog",
+      "tool.nextpnr",
+      "tool.vvp",
+      "tool.yosys"
+    ]
+  },
+  "selected": {
+    "clocks": 1,
+    "coverage": null,
+    "device": "cologne.gatemate",
+    "frequency_mhz": 10,
+    "package": "FBGA324",
+    "part": "CCGM1A1",
+    "primitive": "gatemate.ccgm1a1",
+    "readback": "configuration",
+    "task": "gatemate.ccgm1a1:route",
+    "toolchain": "yosys.nextpnr.peppercorn"
+  },
+  "signoff": false,
+  "status": "checked",
+  "task_sha256": "c32a97d65a4e70bb86e1e0a3d1bf2956f2ac05d0feee970579a118fbb6db92c5",
+  "tools": {
+    "gmpack": "/home/runner/work/_temp/eda-gatemate/bin/gmpack",
+    "gmrestore": "/tmp/tmpddb6icqe/gmrestore",
+    "gmunpack": "/home/runner/work/_temp/eda-gatemate/bin/gmunpack",
+    "iverilog": "/usr/bin/iverilog",
+    "nextpnr": "/home/runner/work/_temp/eda-gatemate/bin/nextpnr-himbaechel",
+    "vvp": "/usr/bin/vvp",
+    "xumi": "/home/runner/work/xumi/xumi/target/release/xumi",
+    "yosys": "/usr/bin/yosys"
+  }
+}

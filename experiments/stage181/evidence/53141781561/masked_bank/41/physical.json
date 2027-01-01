@@ -1,0 +1,227 @@
+{
+  "board": "not_run",
+  "execution": "external_only",
+  "external_io": "not_checked",
+  "format": "xumi-physical-crosscheck-v1",
+  "hold": "not_checked",
+  "missing": [],
+  "observed": {
+    "coverage": {
+      "status": "not_run"
+    },
+    "decode": {
+      "file": "unpacked.txt",
+      "sha256": "58e98de30583ad7dfdf0e9b6731e936d86a98ada661f0c95f4eaab87d5f45515",
+      "status": "produced"
+    },
+    "decoded_replay": {
+      "file": "restored.log",
+      "sha256": "6b86ae373ab29b5a3aa07853a0835c75e7fd7613a93123f48d4adcc41067003b",
+      "status": "checked"
+    },
+    "image": {
+      "file": "image.bit",
+      "sha256": "7bea1ad90dba8c59fa08b561dbbe94741fa514430e15c36a204b21ec560553e9",
+      "status": "produced"
+    },
+    "mapped_replay": {
+      "file": "mapped.log",
+      "sha256": "6b86ae373ab29b5a3aa07853a0835c75e7fd7613a93123f48d4adcc41067003b",
+      "status": "checked"
+    },
+    "restoration": {
+      "file": "restore.json",
+      "scope": "configuration",
+      "sha256": "2f3a2e28602d79eb8500eb8b3ab1d808f5011ef00501f30b17e625886953eee9",
+      "status": "produced"
+    },
+    "roundtrip": {
+      "file": "roundtrip.bit",
+      "sha256": "7bea1ad90dba8c59fa08b561dbbe94741fa514430e15c36a204b21ec560553e9",
+      "status": "identical"
+    },
+    "route": {
+      "file": "route.txt",
+      "sha256": "a02b25bda805c7a3e4b126535af0ba5ecdbe4bcdd7e3e32f6b23c2ee98b62635",
+      "status": "produced"
+    },
+    "routed_replay": {
+      "file": "routed.log",
+      "sha256": "6b86ae373ab29b5a3aa07853a0835c75e7fd7613a93123f48d4adcc41067003b",
+      "status": "checked"
+    },
+    "routing": {
+      "file": "routed.json",
+      "sha256": "8df1c64cee8789409cba111d476292e6ce96dbc9a6bb9793c4053ee1ee1c4f36",
+      "status": "produced"
+    },
+    "synthesis": {
+      "file": "mapped.json",
+      "sha256": "d92a6a021e7e02b53f996c8ca2d72745d441ae3bd12310d729b96d9e06b11b96",
+      "status": "produced"
+    },
+    "timing": {
+      "file": "report.json",
+      "fmax": {
+        "$iopadmap$clk": {
+          "achieved": 200.80320739746094,
+          "constraint": 10
+        }
+      },
+      "sha256": "63e7f41133518990d387908e937bdd2d2fe0cb8a3f60e6e4d24992170992b7a7",
+      "status": "setup_estimate"
+    }
+  },
+  "params": {
+    "seed": 41
+  },
+  "project": {
+    "absent": [],
+    "artifacts": [
+      "ir",
+      "signature",
+      "sv",
+      "v",
+      "timing",
+      "rtlil",
+      "gates",
+      "map",
+      "netmap"
+    ],
+    "config": null,
+    "design": {
+      "dependencies": false,
+      "images": {
+        "DATA": "/tmp/tmpddb6icqe/masked_bank/table.hex"
+      },
+      "libraries": {},
+      "library_roots": [],
+      "libs": [],
+      "local_libs": [],
+      "lockfile": "/tmp/tmpddb6icqe/masked_bank/masked_bank.lock",
+      "manifests": [
+        "/tmp/tmpddb6icqe/masked_bank/masked_bank.toml"
+      ],
+      "module": "masked_bank",
+      "params": {},
+      "scopes": [
+        {
+          "dependencies": [],
+          "images": {
+            "DATA": "/tmp/tmpddb6icqe/masked_bank/table.hex"
+          },
+          "libraries": {},
+          "library_roots": [],
+          "libs": [],
+          "top": "/tmp/tmpddb6icqe/masked_bank/masked_bank.xum"
+        }
+      ],
+      "target_files": [],
+      "tests": {},
+      "timing": [
+        "/tmp/tmpddb6icqe/masked_bank/masked_bank.xumt"
+      ],
+      "top": "/tmp/tmpddb6icqe/masked_bank/masked_bank.xum"
+    },
+    "format": "xumi-project-plan-v1",
+    "identity": "cfc810db98c84e1e7ec894479b3dc554830eb27b5dff5a5ecd9ea9f02f62a048",
+    "inputs": {
+      "@root": {
+        "dependencies": [],
+        "images": {
+          "DATA": {
+            "path": "table.hex",
+            "sha256": "46332efecee9cff81df811cedbeee07f8406ce5cdbe111c652b5767dddf21640"
+          }
+        },
+        "path": "masked_bank.toml",
+        "sha256": {
+          "masked_bank.toml": "a7420cc5308f8b70a7fe4d586c0ea0f52e48f1a9d800ca3acf04824bbbbc784c",
+          "masked_bank.xum": "eccd76fb8caa45d31d68f28db58095a04430cec4e6b5aa27b8b15bab91e42eca",
+          "masked_bank.xumt": "483a12f904fee61f1cc1e2fab35845b2e9d9706c9215b780ee6a00740ae8d637",
+          "table.hex": "46332efecee9cff81df811cedbeee07f8406ce5cdbe111c652b5767dddf21640"
+        },
+        "top": "masked_bank",
+        "version": null
+      }
+    },
+    "lock": {
+      "dependencies": [],
+      "format": "xumi-lock-v1",
+      "images": {
+        "DATA": {
+          "path": "table.hex",
+          "sha256": "46332efecee9cff81df811cedbeee07f8406ce5cdbe111c652b5767dddf21640"
+        }
+      },
+      "packages": {},
+      "target": null
+    },
+    "status": "not_run"
+  },
+  "provides": {
+    "decode": "unpacked.txt",
+    "decoded_replay": "restored.log",
+    "image": "image.bit",
+    "mapped_replay": "mapped.log",
+    "restoration": "restore.json",
+    "roundtrip": "roundtrip.bit",
+    "route": "route.txt",
+    "routed_replay": "routed.log",
+    "routing": "routed.json",
+    "synthesis": "mapped.json",
+    "timing": "report.json"
+  },
+  "requires": {
+    "artifacts": [
+      "decoded_replay",
+      "mapped_replay",
+      "roundtrip",
+      "routed_replay",
+      "timing"
+    ],
+    "package": "FBGA324",
+    "part": "CCGM1A1",
+    "references": [
+      "input.bench",
+      "input.ccf",
+      "input.cpe",
+      "input.db",
+      "input.model",
+      "input.source",
+      "param.seed",
+      "tool.gmpack",
+      "tool.gmrestore",
+      "tool.gmunpack",
+      "tool.iverilog",
+      "tool.nextpnr",
+      "tool.vvp",
+      "tool.yosys"
+    ]
+  },
+  "selected": {
+    "clocks": 1,
+    "coverage": null,
+    "device": "cologne.gatemate",
+    "frequency_mhz": 10,
+    "package": "FBGA324",
+    "part": "CCGM1A1",
+    "primitive": "gatemate.ccgm1a1",
+    "readback": "configuration",
+    "task": "gatemate.ccgm1a1:route",
+    "toolchain": "yosys.nextpnr.peppercorn"
+  },
+  "signoff": false,
+  "status": "checked",
+  "task_sha256": "a6051f3e4bb2a431cf9e80907fba58f612be3eafc4d441cdfcd9ceba0d8ac4c2",
+  "tools": {
+    "gmpack": "/home/runner/work/_temp/eda-gatemate/bin/gmpack",
+    "gmrestore": "/tmp/tmpddb6icqe/gmrestore",
+    "gmunpack": "/home/runner/work/_temp/eda-gatemate/bin/gmunpack",
+    "iverilog": "/usr/bin/iverilog",
+    "nextpnr": "/home/runner/work/_temp/eda-gatemate/bin/nextpnr-himbaechel",
+    "vvp": "/usr/bin/vvp",
+    "xumi": "/home/runner/work/xumi/xumi/target/release/xumi",
+    "yosys": "/usr/bin/yosys"
+  }
+}

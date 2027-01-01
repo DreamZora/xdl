@@ -1,0 +1,435 @@
+{
+  "data": {},
+  "executables": {
+    "gmpack": "03570d72f676b08a6b542ae453a8ac6483b313f98c804b3336af87b24a58c96e",
+    "gmrestore": "2511695aa1e8874dc29d991c22feda080eda1a7cfb88642a843f0a580fe77d27",
+    "gmunpack": "6a1c666fa5b894db850a4c59c3e1f2ef2d02a53ea31bef82985c03790c1531ff",
+    "iverilog": "f5036494e3adabe20f064adbcf1717f6de65c4688773899ae08534d09dd80bf1",
+    "nextpnr": "f5d594be2361e6d262ccb2f458d0db66e0e482ec2c193bbdf802e4abde060634",
+    "vvp": "2c7fc73b524a3f08958a0ddffc0578771620fd2e9d7a92d83ca2a9c19579367f",
+    "xumi": "8555a2e468ee17dc2babd08ea8d9f231b7ba38bf4148829e518f75650e4301f3",
+    "yosys": "30aa795bec7533dac08bad56309edb6ac70dd33f017c28082d3c1dae1012112f"
+  },
+  "format": "xumi-task-v1",
+  "images": {},
+  "inputs": {
+    "bench": {
+      "path": "/tmp/tmpddb6icqe/pulse_count/bench.v",
+      "sha256": "836c2eb533eab40cbb18313f6efea806e6c7fc98c8688efa239707aed1b220d3"
+    },
+    "ccf": {
+      "path": "/tmp/tmpddb6icqe/pulse_count/pins.ccf",
+      "sha256": "b51743c3651427124695741b206eeffa762f5ddb73756ad4f2293af890f64ae9"
+    },
+    "cpe": {
+      "path": "/tmp/tmpddb6icqe/pulse_count/cpesim.v",
+      "sha256": "6b1301ff92401b1f89f6d9380e643d2b483d14eb6d38632964588e2c5677a2d0"
+    },
+    "db": {
+      "path": "/tmp/tmpddb6icqe/pulse_count/chipdb-CCGM1A1.bin",
+      "sha256": "1a06a3107d189e8b22f55723870239ec54510c935b45831aa486b10c79db837d"
+    },
+    "model": {
+      "path": "/tmp/tmpddb6icqe/pulse_count/cells_sim.v",
+      "sha256": "0221c623883b57249e4594bd6e41bdf24a2c630ac23a755c9c94ff7d11c2d4ea"
+    },
+    "source": {
+      "path": "/tmp/tmpddb6icqe/pulse_count/pulse_count.xum",
+      "sha256": "2d92c594bf83f5ba71a4667e054e43e4154aafb2bf4d180f6490e1b63a505444"
+    }
+  },
+  "libraries": [],
+  "libraries_by_key": {},
+  "lock": {
+    "format": "xumi-extensions-v2",
+    "packages": {
+      "gatemate.ccgm1a1": {
+        "dependencies": [],
+        "files": {
+          "cpe.hpp": "785a4a18f40bf0b35f78fe3c89e146162ca685e738787a6a57410d7e427b9132",
+          "package.toml": "e2fb24bddc21b06a27a88053117005d2ff361e8b5f05d55a3f6df9367cf34e02",
+          "physical.toml": "19674c65f9021654e3ae9235f02e973034f8666d648d3adcc8b658eadf0ff251",
+          "ram.hpp": "29dcff7fc89fcb27cff5c0f82edbb6fc72890e459e30e3a833f54ac63274a032",
+          "restore.cpp": "1acf5c76775b849b54ed756ca4f4a889a385f48dcd7a137b8b0325cdcb5abc79",
+          "synth.ys": "2985cd0aaae420ffbfcaa3556178051715e7eb9e2ad0d251fff772fa911becbc"
+        },
+        "path": "package",
+        "schema": 2,
+        "tasks": [
+          "route"
+        ],
+        "version": "1.0.0"
+      }
+    },
+    "roots": {
+      "gatemate.ccgm1a1": "gatemate.ccgm1a1"
+    }
+  },
+  "parameters": {},
+  "params": {
+    "seed": 7
+  },
+  "project": {
+    "absent": [],
+    "artifacts": [
+      "ir",
+      "signature",
+      "sv",
+      "v",
+      "timing",
+      "rtlil",
+      "gates",
+      "map",
+      "netmap"
+    ],
+    "config": null,
+    "design": {
+      "dependencies": false,
+      "images": {},
+      "libraries": {},
+      "library_roots": [],
+      "libs": [],
+      "local_libs": [],
+      "lockfile": "/tmp/tmpddb6icqe/pulse_count/pulse_count.lock",
+      "manifests": [
+        "/tmp/tmpddb6icqe/pulse_count/pulse_count.toml"
+      ],
+      "module": "pulse_count",
+      "params": {},
+      "scopes": [
+        {
+          "dependencies": [],
+          "images": {},
+          "libraries": {},
+          "library_roots": [],
+          "libs": [],
+          "top": "/tmp/tmpddb6icqe/pulse_count/pulse_count.xum"
+        }
+      ],
+      "target_files": [],
+      "tests": {},
+      "timing": [
+        "/tmp/tmpddb6icqe/pulse_count/pulse_count.xumt"
+      ],
+      "top": "/tmp/tmpddb6icqe/pulse_count/pulse_count.xum"
+    },
+    "format": "xumi-project-plan-v1",
+    "identity": "99a6b4b84585eb5c4a392bc278d3363964b42a69ff4162368add73df7040b7b9",
+    "inputs": {
+      "@root": {
+        "dependencies": [],
+        "path": "pulse_count.toml",
+        "sha256": {
+          "pulse_count.toml": "cb0812dad57d95cd150dae19bea594e5f3d4fb844412edeb5e8dac5184235055",
+          "pulse_count.xum": "2d92c594bf83f5ba71a4667e054e43e4154aafb2bf4d180f6490e1b63a505444",
+          "pulse_count.xumt": "51d89360faa2a8513b4c1da01e68193c1b6248da22168e7539e630524c2af226"
+        },
+        "top": "pulse_count",
+        "version": null
+      }
+    },
+    "lock": {
+      "dependencies": [],
+      "format": "xumi-lock-v1",
+      "packages": {},
+      "target": null
+    },
+    "status": "not_run"
+  },
+  "steps": [
+    {
+      "args": [
+        "/tmp/tmpddb6icqe/pulse_count/pulse_count.xum",
+        "--emit",
+        "v",
+        "--map",
+        "-o",
+        "design.v",
+        "--timing",
+        "/tmp/tmpddb6icqe/pulse_count/pulse_count.xumt"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "design.v": "90a9f016b2d288fdc206640a64f0f3019cead81b791d3df665c2db833d6a46cf",
+        "design.v.map.json": "f31e80a70ff216c907be81adf73671da06605e21fd11a8b0300d896d5218b457"
+      },
+      "program": "/home/runner/work/xumi/xumi/target/release/xumi",
+      "stderr": "",
+      "tool": "xumi"
+    },
+    {
+      "args": [
+        "-q",
+        "-s",
+        "/tmp/tmpddb6icqe/pulse_count/package/synth.ys"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "mapped.json": "30c7e5a1dc0f470a27dad3956caaed9f1939ac4b54af55318387a1eb1b7b05d7",
+        "mapped.v": "8a85c9e063a0c5130e4c8d66036b740b9e67592f82fbd46fcbf92cd7ff9d7e34"
+      },
+      "program": "/usr/bin/yosys",
+      "stderr": "",
+      "tool": "yosys"
+    },
+    {
+      "args": [
+        "-g2012",
+        "-DMAPPED",
+        "-s",
+        "bench",
+        "-o",
+        "mapped.vvp",
+        "mapped.v",
+        "/tmp/tmpddb6icqe/pulse_count/cells_sim.v",
+        "/tmp/tmpddb6icqe/pulse_count/bench.v"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "mapped.vvp": "b0297abfad930d0cdd7bad85fc88c3ca9f5016c6c2d3f12c8a41d98cfae649f3"
+      },
+      "program": "/usr/bin/iverilog",
+      "stderr": "",
+      "tool": "iverilog"
+    },
+    {
+      "args": [
+        "-N",
+        "mapped.vvp"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "mapped.log": "dd8b92ae33ad02e3975a1c26e02dea6a1356e73d0adb8a9ff6d93cf61a532f72"
+      },
+      "program": "/usr/bin/vvp",
+      "stderr": "",
+      "tool": "vvp"
+    },
+    {
+      "args": [
+        "--device",
+        "CCGM1A1",
+        "--chipdb",
+        "/tmp/tmpddb6icqe/pulse_count/chipdb-CCGM1A1.bin",
+        "--json",
+        "mapped.json",
+        "--vopt",
+        "ccf=/tmp/tmpddb6icqe/pulse_count/pins.ccf",
+        "--vopt",
+        "out=route.txt",
+        "--router",
+        "router2",
+        "--threads",
+        "1",
+        "--freq",
+        "10",
+        "--seed",
+        "7",
+        "--write",
+        "routed.json",
+        "--report",
+        "report.json",
+        "--sdf",
+        "route.sdf",
+        "--detailed-timing-report",
+        "--log",
+        "route.log"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "report.json": "c7c62f2fbe4a87a2be38c239aeeb6d497f62aab7c5457526ee92a267802ad04e",
+        "route.log": "4fba225858038d13ba3fe5d1c46b549dfc8e0d3fdba5d243a8b9945f6b8e56d8",
+        "route.sdf": "0c8c9eb30403900e32008ac8b012f3d86b07c6a559d9446fff0c93a6f2a9619d",
+        "route.txt": "5abe0d5d312c702c582ef43df0f6faea2b3b7958a717a167a7587b7c2cb8aa70",
+        "routed.json": "5f80f714a98de2bfa4aea8dfabce65c7f9422823c09d3dfa0f47384798b3bb10"
+      },
+      "program": "/home/runner/work/_temp/eda-gatemate/bin/nextpnr-himbaechel",
+      "stderr": "Info: Using uarch 'gatemate' for device 'CCGM1A1'\nInfo: Using timing mode 'WORST'.\nInfo: Using performance mode 'SPEED'.\n\nInfo: Parsing CCF file..\nInfo: Assign cell region based on attributes..\nInfo: Packing constants..\nInfo: Running cleanups..\nInfo: Packing IOs..\nInfo:     Constraining '$iopadmap$pulse_count.clk' to pad 'IO_SB_A8'.\nInfo:     Constraining '$iopadmap$pulse_count.en' to pad 'IO_NB_A0'.\nInfo:     Constraining '$iopadmap$pulse_count.rst' to pad 'IO_EB_B0'.\nInfo:     Constraining '$iopadmap$pulse_count.q_3' to pad 'IO_EB_B4'.\nInfo:     Constraining '$iopadmap$pulse_count.q_2' to pad 'IO_EB_B3'.\nInfo:     Constraining '$iopadmap$pulse_count.q_1' to pad 'IO_EB_B2'.\nInfo:     Constraining '$iopadmap$pulse_count.q' to pad 'IO_EB_B1'.\nInfo: Insert clocking cells..\nInfo: Packing PLLs..\nInfo: Sort BUFGs..\nInfo: Packing BUFGs..\nInfo: Packing IO SELs..\nInfo: Packing misc..\nInfo: Packing RAMs..\nInfo: Packing SERDES..\nInfo: Packing multipliers...\nInfo: Packing ADDFs..\nInfo: Packing CPEs..\nInfo: Removing unused constants..\nInfo:     Removed unused VCC cell.\nInfo:     Removed unused GND cell.\nInfo: Fix cell assigned regions..\nInfo: Checksum: 0x1cbb9e32\n\nInfo: Device utilisation:\nInfo: \t            USR_RSTN:       0/      1     0%\nInfo: \t            CPE_COMP:       0/  20480     0%\nInfo: \t         CPE_CPLINES:       0/  20480     0%\nInfo: \t               IOSEL:       7/    162     4%\nInfo: \t                GPIO:       7/    162     4%\nInfo: \t               CLKIN:       1/      1   100%\nInfo: \t              GLBOUT:       1/      1   100%\nInfo: \t                 PLL:       0/      4     0%\nInfo: \t            CFG_CTRL:       0/      1     0%\nInfo: \t              SERDES:       0/      1     0%\nInfo: \t              CPE_LT:      11/  40960     0%\nInfo: \t              CPE_FF:       4/  40960     0%\nInfo: \t           CPE_RAMIO:       4/  40960     0%\nInfo: \t            RAM_HALF:       0/     64     0%\n\nInfo: Placed 0 cells based on constraints.\nInfo: Creating initial analytic placement for 5 cells, random placement wirelen = 1524.\nInfo:     at initial placer iter 0, wirelen = 305\nInfo:     at initial placer iter 1, wirelen = 299\nInfo:     at initial placer iter 2, wirelen = 299\nInfo:     at initial placer iter 3, wirelen = 299\nInfo: Running main analytical placer, max placement attempts per cell = 10000.\nInfo:     at iteration #1, type CPE_LT: wirelen solved = 299, spread = 307, legal = 310; time = 0.00s\nInfo: HeAP Placer Time: 0.12s\nInfo:   of which solving equations: 0.00s\nInfo:   of which spreading cells: 0.00s\nInfo:   of which strict legalisation: 0.00s\n\nInfo: Running simulated annealing placer for refinement.\nInfo:   at iteration #1: temp = 0.000000, timing cost = 9, wirelen = 310\nInfo:   at iteration #2: temp = 0.000000, timing cost = 9, wirelen = 308 \nInfo: SA placement time 0.00s\n\nInfo: Estimated post-place max frequency for clock '$iopadmap$clk': 152.16 MHz (PASS at 10.00 MHz)\n\nInfo: Estimated post-place max delay <async> -> posedge $iopadmap$clk: 21.03 ns\n\nInfo: Slack histogram:\nInfo:  legend: times are in ps\nInfo:          * represents 1 endpoint(s)\nInfo:          + represents [1,1) endpoint(s)\nInfo: [ 93428,  93558) |* \nInfo: [ 93558,  93688) | \nInfo: [ 93688,  93818) |* \nInfo: [ 93818,  93948) | \nInfo: [ 93948,  94078) | \nInfo: [ 94078,  94208) | \nInfo: [ 94208,  94338) | \nInfo: [ 94338,  94468) | \nInfo: [ 94468,  94598) | \nInfo: [ 94598,  94728) | \nInfo: [ 94728,  94858) | \nInfo: [ 94858,  94988) | \nInfo: [ 94988,  95118) | \nInfo: [ 95118,  95248) | \nInfo: [ 95248,  95378) | \nInfo: [ 95378,  95508) | \nInfo: [ 95508,  95638) | \nInfo: [ 95638,  95768) | \nInfo: [ 95768,  95898) | \nInfo: [ 95898,  96028) |** \nInfo: Checksum: 0x46dc2f57\nInfo: Repacking RAMs..\nInfo: Repacking CPEs..\nInfo: Remove unused clocking cells..\nInfo: Routing multipliers...\nInfo: Routing clock nets...\nInfo:     routing net '$iopadmap$clk' to 4 users\nInfo: Clock router time 0.05s.\nInfo: Running router2...\nInfo: Setting up routing resources...\nInfo: Running main router loop...\nInfo:     iter=1 wires=344 overused=0 overuse=0 resources=13 overused=0 overuse=0 archfail=0\nInfo: Checksum: 0xa32eafc4\nInfo: Router2 time 0.97s\n\nInfo: Critical path report for clock '$iopadmap$clk' (posedge -> posedge):\nInfo:       type curr  total name\nInfo:   clk-to-q  0.47  0.47 Source $auto$ff.cc:266:slice$109.DOUT\nInfo:    routing  0.71  1.18 Net count[0] (111,129) -> (112,130)\nInfo:                          Sink $abc$190$auto$blifparse.cc:396:parse_blif$192.D0_01\nInfo:                          Defined in:\nInfo:                               design.v:7.15-7.20\nInfo:      logic  0.56  1.74 Source $abc$190$auto$blifparse.cc:396:parse_blif$192.OUT\nInfo:    routing  1.16  2.89 Net $abc$190$new_n12 (112,130) -> (111,130)\nInfo:                          Sink $abc$190$auto$blifparse.cc:396:parse_blif$194.D1_00\nInfo:      logic  0.57  3.47 Source $abc$190$auto$blifparse.cc:396:parse_blif$194.OUT\nInfo:    routing  0.00  3.47 Net $abc$190$auto$rtlil.cc:3025:MuxGate$173 (111,130) -> (111,130)\nInfo:                          Sink $auto$ff.cc:266:slice$111.DIN\nInfo:      setup  0.10  3.57 Source $auto$ff.cc:266:slice$111.DIN\nInfo: 1.70 ns logic, 1.87 ns routing\n\nInfo: Critical path report for cross-domain path '<async>' -> 'posedge $iopadmap$clk':\nInfo:       type curr  total name\nInfo:     source  0.00  0.00 Source $iopadmap$pulse_count.en.Y\nInfo:    routing  0.00  0.00 Net $iopadmap$pulse_count.en$conn$Y (165,71) -> (165,71)\nInfo:                          Sink $iopadmap$pulse_count.en$iosel.GPIO_IN\nInfo:      logic  0.38  0.38 Source $iopadmap$pulse_count.en$iosel.IN1\nInfo:    routing  3.95  4.33 Net $abc$190$iopadmap$en (165,71) -> (112,130)\nInfo:                          Sink $abc$190$auto$blifparse.cc:396:parse_blif$192.D0_00\nInfo:      logic  0.61  4.94 Source $abc$190$auto$blifparse.cc:396:parse_blif$192.OUT\nInfo:    routing  1.16  6.09 Net $abc$190$new_n12 (112,130) -> (111,130)\nInfo:                          Sink $abc$190$auto$blifparse.cc:396:parse_blif$194.D1_00\nInfo:      logic  0.57  6.67 Source $abc$190$auto$blifparse.cc:396:parse_blif$194.OUT\nInfo:    routing  0.00  6.67 Net $abc$190$auto$rtlil.cc:3025:MuxGate$173 (111,130) -> (111,130)\nInfo:                          Sink $auto$ff.cc:266:slice$111.DIN\nInfo:      setup  0.10  6.77 Source $auto$ff.cc:266:slice$111.DIN\nInfo: 1.66 ns logic, 5.10 ns routing\n\nInfo: Max frequency for clock '$iopadmap$clk': 280.27 MHz (PASS at 10.00 MHz)\n\nInfo: Max delay <async> -> posedge $iopadmap$clk: 6.77 ns\n\nInfo: Slack histogram:\nInfo:  legend: times are in ps\nInfo:          * represents 1 endpoint(s)\nInfo:          + represents [1,1) endpoint(s)\nInfo: [ 96432,  96532) |** \nInfo: [ 96532,  96632) | \nInfo: [ 96632,  96732) | \nInfo: [ 96732,  96832) | \nInfo: [ 96832,  96932) | \nInfo: [ 96932,  97032) | \nInfo: [ 97032,  97132) | \nInfo: [ 97132,  97232) | \nInfo: [ 97232,  97332) | \nInfo: [ 97332,  97432) | \nInfo: [ 97432,  97532) | \nInfo: [ 97532,  97632) | \nInfo: [ 97632,  97732) | \nInfo: [ 97732,  97832) | \nInfo: [ 97832,  97932) | \nInfo: [ 97932,  98032) | \nInfo: [ 98032,  98132) | \nInfo: [ 98132,  98232) |* \nInfo: [ 98232,  98332) | \nInfo: [ 98332,  98432) |* \nInfo: Update configuration based on routing..\n\nInfo: Program finished normally.\n",
+      "tool": "nextpnr"
+    },
+    {
+      "args": [
+        "route.txt",
+        "image.bit"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "image.bit": "8bf4fd431a45d6cc84abe1cf7f0aebfe9e39b187c3b28e23917a7615c97e5af4"
+      },
+      "program": "/home/runner/work/_temp/eda-gatemate/bin/gmpack",
+      "stderr": "",
+      "tool": "gmpack"
+    },
+    {
+      "args": [
+        "image.bit",
+        "unpacked.txt"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "unpacked.txt": "6da95d4aece9965780db924309e6ab44641c6d64c7cd055a0e370f8cec5d474a"
+      },
+      "program": "/home/runner/work/_temp/eda-gatemate/bin/gmunpack",
+      "stderr": "bitstream size: 14800 bits\nbitstream: CMD_PATH\nbitstream: CMD_SPLL\nbitstream: CMD_PLL\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: iteration 2\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_LXLYS\nbitstream: CMD_DLCU\nbitstream: CMD_CHG_STATUS\n",
+      "tool": "gmunpack"
+    },
+    {
+      "args": [
+        "unpacked.txt",
+        "roundtrip.bit"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "roundtrip.bit": "8bf4fd431a45d6cc84abe1cf7f0aebfe9e39b187c3b28e23917a7615c97e5af4"
+      },
+      "program": "/home/runner/work/_temp/eda-gatemate/bin/gmpack",
+      "stderr": "",
+      "tool": "gmpack"
+    },
+    {
+      "args": [
+        "design.v.map.json",
+        "mapped.json",
+        "routed.json",
+        "route.txt",
+        "unpacked.txt",
+        "/tmp/tmpddb6icqe/pulse_count/pins.ccf",
+        "routed-view.json",
+        "restored.json"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "restore.json": "3f415202db0b0c8460ca01891e7c8ad8fdce382820a7434b44b3638f0e98f7f7",
+        "restored.json": "ec20719f739ecb5bc3b88e3938a58f4dbddc7dbcd9752f220507d17bbbfcd00a",
+        "routed-view.json": "f81103c4efeaef11b40d3f04d7dcfb7cb826816c64c483a1fa76771fab3499e5"
+      },
+      "program": "/tmp/tmpddb6icqe/gmrestore",
+      "stderr": "",
+      "tool": "gmrestore"
+    },
+    {
+      "args": [
+        "-qp",
+        "read_json routed-view.json; write_verilog -noattr -norename routed.v"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "routed.v": "8335dbb392dcadb4c97036c07772ab7238916f60f0d95e357f422e8ace08c8a7"
+      },
+      "program": "/usr/bin/yosys",
+      "stderr": "",
+      "tool": "yosys"
+    },
+    {
+      "args": [
+        "-g2012",
+        "-s",
+        "bench",
+        "-o",
+        "routed.vvp",
+        "routed.v",
+        "/tmp/tmpddb6icqe/pulse_count/cells_sim.v",
+        "/tmp/tmpddb6icqe/pulse_count/cpesim.v",
+        "/tmp/tmpddb6icqe/pulse_count/bench.v"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "routed.vvp": "6f5da0cf84f4ec63391ae72ec4a53860dc2e299528c485c4afce9368111af67f"
+      },
+      "program": "/usr/bin/iverilog",
+      "stderr": "",
+      "tool": "iverilog"
+    },
+    {
+      "args": [
+        "-N",
+        "routed.vvp"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "routed.log": "dd8b92ae33ad02e3975a1c26e02dea6a1356e73d0adb8a9ff6d93cf61a532f72"
+      },
+      "program": "/usr/bin/vvp",
+      "stderr": "",
+      "tool": "vvp"
+    },
+    {
+      "args": [
+        "-qp",
+        "read_json restored.json; write_verilog -noattr -norename restored.v"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "restored.v": "c00f3f4142f9c2532f04644380d4b6b071388ea049f5476843e681a90bdc5a99"
+      },
+      "program": "/usr/bin/yosys",
+      "stderr": "",
+      "tool": "yosys"
+    },
+    {
+      "args": [
+        "-g2012",
+        "-s",
+        "bench",
+        "-o",
+        "restored.vvp",
+        "restored.v",
+        "/tmp/tmpddb6icqe/pulse_count/cells_sim.v",
+        "/tmp/tmpddb6icqe/pulse_count/cpesim.v",
+        "/tmp/tmpddb6icqe/pulse_count/bench.v"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "restored.vvp": "32cf64d1fa294e5bf3dc726fdb746fca3cb38f339e7175bd56bcf6df6d44466e"
+      },
+      "program": "/usr/bin/iverilog",
+      "stderr": "",
+      "tool": "iverilog"
+    },
+    {
+      "args": [
+        "-N",
+        "restored.vvp"
+      ],
+      "env": {},
+      "expect": null,
+      "outputs": {
+        "restored.log": "dd8b92ae33ad02e3975a1c26e02dea6a1356e73d0adb8a9ff6d93cf61a532f72"
+      },
+      "program": "/usr/bin/vvp",
+      "stderr": "",
+      "tool": "vvp"
+    }
+  ],
+  "task": "gatemate.ccgm1a1:route",
+  "timing": [
+    {
+      "path": "/tmp/tmpddb6icqe/pulse_count/pulse_count.xumt",
+      "sha256": "51d89360faa2a8513b4c1da01e68193c1b6248da22168e7539e630524c2af226"
+    }
+  ],
+  "tools": {
+    "gmpack": "/home/runner/work/_temp/eda-gatemate/bin/gmpack",
+    "gmrestore": "/tmp/tmpddb6icqe/gmrestore",
+    "gmunpack": "/home/runner/work/_temp/eda-gatemate/bin/gmunpack",
+    "iverilog": "/usr/bin/iverilog",
+    "nextpnr": "/home/runner/work/_temp/eda-gatemate/bin/nextpnr-himbaechel",
+    "vvp": "/usr/bin/vvp",
+    "xumi": "/home/runner/work/xumi/xumi/target/release/xumi",
+    "yosys": "/usr/bin/yosys"
+  }
+}
