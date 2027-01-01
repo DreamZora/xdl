@@ -7,3 +7,25 @@
 - 同相同频满载，以首个非复位上升沿为 0，首项延迟 4 拍，此后每 7 拍一项。堵住前 20 个接收沿，邮箱与反压槽合计接收 2 项，发送沿为 0、7；撤掉槽换成 MODE=4，接收容量降到 1，第二项推迟到第 23 沿。单跑阻塞输入应在第 16 个电平事件首次出现 ready 期望 1 实得 0。另跑发送、接收周期比 2:3 与 3:2；各组排空后再观察空闲端口。
 - 只把生产者的 W 从 4 改为 5。手写路径另须改一次 tag 宽度，生成路径重建不改计划、顶层、邮箱、标准库或另一支路。第一个标签从 1 变为 17；数据、握手、独立支路和完成字不变。逻辑载荷 14→15 位，邮箱占 2×载荷位宽+7，切断级占载荷位宽+1；路径状态 50→53 位，顶层另有 21 位。手写与生成的同档逻辑状态必须相同；另用同器件同约束比较综合和布线。
 - 将 `dst.valid` 改接发送域 `src.valid` 应拒绝跨域旁路；保持宽度却交换高低半字节，编译可通过，首个字节应从 0xa5 错为 0x5a。恢复原版再跑全部日历。两种实现、两档宽度用相同输入，分别核对解释器、静态 ORC、双 RTL 与两级 RTLIL 综合前后及无板卡器件流程。实板行为为 `not_run`。
+
+## 复验
+
+从仓库根只用 Xumi 生成并检查当前配置：
+
+```sh
+p=experiments/stage179/writeback
+work=$(mktemp -d)
+set -- --library-root stdlib --library-root experiments/stage179/lib
+xumi wiring plan "$p/spec.json" "$@"
+xumi wiring emit "$p/spec.json" chain "$@" > "$work/write_path.xum"
+xumi wiring check "$p/spec.json" "$work/write_path.xum" "$@"
+xumi resources "$p/writeback.xum" --lib "$p/producer.xum" --lib "$work/write_path.xum" "$@"
+```
+
+完整验收在 Linux 主机上执行，宿主另需 Python、Bubblewrap、ldd、readelf。以下传入普通版与静态 ORC 版可执行文件路径：
+
+```sh
+python3 -B -m experiments.stage179.writeback "$XUMI" --jit "$JIT"
+```
+
+[独立日历](oracle.py)按绝对时间计算每次发送、可见、移交和确认的最早时刻，用两个字节模拟存储，未读 DUT 状态。除上述四组完整传输，再在两槽均满时复位，验证撤销后可重新提交。JSON 输出中的发送、接收拍号分别按本地时钟计；只在同频组直接相减。测量脚本在无仓库、无 Python 的隔离环境中调用 Xumi，分别检查原始端口、各段实参布局及展开后的跨时钟存储。综合、布线与位流回放使用[同一套日历](../hardware/README.md)。
