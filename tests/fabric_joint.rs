@@ -214,6 +214,7 @@ fn every_capacity_location_and_channel_combination_matches_the_oracle() {
 fn checker_recounts_the_original_problem_and_all_energized_switches() {
     let mut c = pressure(3, true, true, false, false);
     let layout = c.solve().unwrap().layouts.pop().unwrap();
+    assert!(verify(&c.circuit, &c.device, &c.graph, &layout, &Value::Null).is_err());
     c.bindings["pools"]["A"] = json!(2);
     assert!(c.used(&layout).unwrap_err().contains("pool A"));
     c.bindings["pools"]["A"] = json!(3);
@@ -259,7 +260,10 @@ fn rolling_back_a_branch_preserves_trunk_ownership_and_configuration() {
     c.bindings["sites"][2]["claims"] = json!({"A":1});
     let alternatives = c.solve().unwrap();
     assert!(alternatives.exhaustive);
-    assert!(alternatives.conflicts.iter().any(|s| s.contains("pool A")));
+    assert!(alternatives
+        .conflicts
+        .iter()
+        .any(|s| s.contains("pool A capacity 1, used 1")));
     assert!(alternatives.conflicts.iter().any(|s| s.contains("bit 0")));
     assert_eq!(alternatives.layouts.len(), 2);
     for (layout, exit) in alternatives.layouts.iter().zip([6, 7]) {
@@ -343,4 +347,96 @@ fn a_larger_search_budgets_trials_without_claiming_infeasibility() {
     let result = c.solve().unwrap();
     assert!(!result.exhaustive);
     assert_eq!(c.used(&result.layouts[0]).unwrap(), 3);
+}
+
+// The wire contract here is independent of the search, layout and report.
+// Read the selected location, check each pass gate and exercise every row.
+fn replay(image: &[u8], expected_b: bool) {
+    let &[byte] = image else {
+        panic!("expected one complete byte")
+    };
+    assert_eq!(byte & 1 != 0, expected_b);
+    let x = byte & 8 != 0;
+    let y = byte & 4 != 0;
+    let q = byte & 2 != 0;
+    for a in 0u8..=1 {
+        for b in 0u8..=1 {
+            let tap = x.then_some(a);
+            let row = tap.zip(y.then_some(b)).map(|(i, j)| i + 2 * j);
+            let result = row.filter(|_| q).map(|r| (byte >> (7 - r)) & 1);
+            assert_eq!((tap, result), (Some(a), Some(a ^ b)));
+        }
+    }
+}
+
+#[test]
+fn every_profile_preserves_fanout_and_changes_location_only_when_legal() {
+    use std::{fs, process::Command};
+    let root = std::env::temp_dir().join(format!("xumi-joint-{}", std::process::id()));
+    fs::create_dir(&root).unwrap();
+    fs::create_dir(root.join("part")).unwrap();
+    fs::write(
+        root.join("pressure.xum"),
+        include_str!("../experiments/stage188/pressure.xum"),
+    )
+    .unwrap();
+    fs::write(
+        root.join("pins.json"),
+        include_str!("../experiments/stage188/pins.json"),
+    )
+    .unwrap();
+    let original = include_str!("../experiments/stage188/pressure/device.toml");
+    let overfull = original.replace("A = 2", "A = 1");
+    let (before, channel_y) = original.split_once("name = \"channel_y\"").unwrap();
+    let relocated = format!(
+        "{}name = \"channel_y\"{}",
+        before.replace("A = 2", "A = 3"),
+        channel_y.replacen("claims = {A = 1}", "claims = {A = 1, B = 1}", 1)
+    );
+    for (step, data, selected_b) in [
+        ("initial", original, Some(true)),
+        ("overfull", overfull.as_str(), None),
+        ("relocated", relocated.as_str(), Some(false)),
+        ("recovered", original, Some(true)),
+    ] {
+        fs::write(root.join("part/device.toml"), data).unwrap();
+        for goal in ["area", "balanced", "timing"] {
+            for level in 1..=3 {
+                let opt = format!("{goal}-{level}");
+                let out = format!("{step}-{opt}");
+                let run = Command::new(env!("CARGO_BIN_EXE_xumi"))
+                    .current_dir(&root)
+                    .args([
+                        "implement",
+                        "pressure.xum",
+                        "--pins",
+                        "pins.json",
+                        "--device-data",
+                        "part",
+                        "--opt",
+                        &opt,
+                        "--out",
+                        &out,
+                    ])
+                    .output()
+                    .unwrap();
+                let stderr = String::from_utf8_lossy(&run.stderr);
+                assert_eq!(
+                    run.status.success(),
+                    selected_b.is_some(),
+                    "{out}: {stderr}"
+                );
+                if let Some(expected_b) = selected_b {
+                    replay(
+                        &fs::read(root.join(out).join("image.bit")).unwrap(),
+                        expected_b,
+                    );
+                } else {
+                    assert!(stderr.contains("pool A"), "{out}: {stderr}");
+                    assert!(!root.join(out).exists());
+                }
+            }
+        }
+    }
+    fs::remove_dir_all(root).unwrap();
 }

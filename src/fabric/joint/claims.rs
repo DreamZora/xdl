@@ -51,7 +51,7 @@ impl Rules {
         if graph.edges.len() != device.wires as usize {
             return Err("routing graph and device wire counts differ".into());
         }
-        if data.is_null() {
+        if device.schema == 1 && data.is_null() {
             return Ok(Self::default()); // schema 1, no joint claims
         }
         let pools = BTreeMap::deserialize(&data["pools"]).map_err(|e| format!("pools: {e}"))?;
