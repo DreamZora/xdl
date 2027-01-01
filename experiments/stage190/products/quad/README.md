@@ -21,3 +21,18 @@ xumi implement "$d/quad.xum" --device-data "$d" --pins "$d/pins.json" -P MAIN=tr
 ```
 
 GitHub Actions 手动选择 `validation=pir` 跑 `cargo test --locked --test fabric_dsp` 与全部物理映射反例。两份解包程序的独立验收用 `validation=physical-kits`，查 `physical/features/truncated.json`。数据无时序角，不能进行九档签核；显式选档应拒绝。
+
+## 2027-01-01 · PIR 交付与反例
+
+预登记 `a5a431cc`；[Actions 53204363880](https://github.com/DreamZora/xumi/actions/runs/53204363880/job/164758535438)
+实测 `7ccc99bf0340d74e581ebde842bcd51e0341fb9880b83454d6648adaba9d01e5`，Ubuntu 26.04 x86-64、Rust 1.99.0。
+[作业日志摘录](evidence/53204363880/products.log)保留两组乘法测试、程序身份和调用命令，去除终端色码及行尾空白。
+
+- [四路实现](../../../../tests/fabric_dsp.rs)分别交付 `0f`、`1f`。两种符号下逐路穷举共
+  `2 × (8192 + 3 × 256) = 17920` 组；其他路输入置零。逐组核对整数预期、字节解码、实际网表，
+  另用四路同时非零的输入检出每个单比特翻转。
+- 只改大乘法口符号，因共用位 4 冲突拒绝；交换 Q10、Q11 后，旧锁拒绝，解除锁仍无合法连线。
+  恢复原声明后按原锁交付 `0f`。显式 `area-2` 因缺时序依据不能胜出。
+- 无全积驱动时，高位、异宽和完整抽头均遭拒绝；给出全积口后，最高位及跨拍观察值正确。
+  另核对 65×2 取低 66 位的乘数交换。[原级联和反馈回归](../../../../tests/fabric_products.rs)同时通过。
+  双程序隔离交付另按上节入口验收。

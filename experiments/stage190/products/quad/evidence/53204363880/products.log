@@ -1,0 +1,36 @@
+2027-01-01T21:45:37.2576291Z Image: ubuntu-26.04
+2027-01-01T21:45:37.2576655Z Version: 20261220.41.1
+2027-01-01T21:45:40.4828851Z 7ccc99bf0340d74e581ebde842bcd51e0341fb9880b83454d6648adaba9d01e5
+2027-01-01T21:45:41.3169071Z 7ccc99bf0340d74e581ebde842bcd51e0341fb9880b83454d6648adaba9d01e5
+2027-01-01T21:45:41.4519704Z cargo fmt --check
+2027-01-01T21:45:41.4519865Z cargo test --locked --lib fabric::
+2027-01-01T21:45:41.4520215Z cargo test --locked --test implement --test project_profiles --test project_matrix --test native_project --test 'fabric_*' --no-fail-fast
+2027-01-01T21:45:41.4520600Z cargo clippy --locked --all-targets -- -D warnings
+2027-01-01T21:45:41.7371204Z Evidence preserved since f2976c1e, including index and worktree.
+2027-01-01T21:45:49.8874608Z   1.99.0-x86_64-unknown-linux-gnu installed - rustc 1.99.0 (b940084d7 2026-09-28)
+2027-01-01T21:46:44.7917406Z      Running tests/fabric_dsp.rs (target/debug/deps/fabric_dsp-4ee1dac7486b7e55)
+2027-01-01T21:46:44.7932147Z
+2027-01-01T21:46:44.7932240Z running 13 tests
+2027-01-01T21:46:44.7980231Z test a_zero_leading_bit_permits_only_that_operands_sign_to_change ... ok
+2027-01-01T21:46:44.8019714Z test complementary_signs_unequal_widths_and_bits_above_the_machine_word ... ok
+2027-01-01T21:46:44.8149870Z test high_bits_are_not_discarded_when_another_user_reads_the_original_word ... ok
+2027-01-01T21:46:44.8203287Z test mixed_signs_can_leave_one_product_in_logic ... ok
+2027-01-01T21:46:44.8239418Z test operand_swapping_preserves_the_lane_width_across_a_machine_word ... ok
+2027-01-01T21:46:44.8299025Z test packed_history_keeps_high_bits_and_in_flight_results_when_ends_clear ... ok
+2027-01-01T21:46:44.9764492Z test every_cover_preserves_the_pre_sum_tap_pause_and_reset_priority ... ok
+2027-01-01T21:46:45.0269610Z test shared_sign_controls_reject_mixed_lanes_and_recover_from_the_image ... ok
+2027-01-01T21:46:45.0319313Z test validate_shape_before_matching_and_bind_arcs_by_physical_pin ... ok
+2027-01-01T21:46:45.0349374Z test wide_add_is_not_a_wrapping_pre_add_and_a_tapped_product_survives ... ok
+2027-01-01T21:46:45.0429620Z test short_output_requires_an_explicit_unfused_product ... ok
+2027-01-01T21:46:45.2584045Z test a_single_sign_bit_drives_all_four_products_in_the_delivered_byte ... ok
+2027-01-01T21:46:46.4299077Z test a_low_slice_is_bound_to_ordered_pins_and_the_device_lock ... ok
+2027-01-01T21:46:46.4299657Z
+2027-01-01T21:46:46.4300331Z test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.64s
+2027-01-01T21:46:48.6490711Z      Running tests/fabric_products.rs (target/debug/deps/fabric_products-1309236300e041ee)
+2027-01-01T21:46:48.6502598Z
+2027-01-01T21:46:48.6502697Z running 3 tests
+2027-01-01T21:46:48.6824619Z test only_the_original_edge_clear_value_and_hold_can_be_absorbed ... ok
+2027-01-01T21:46:48.7482206Z test direct_cascade_is_an_ordered_exclusive_word_not_a_routing_preference ... ok
+2027-01-01T21:46:49.4145257Z test all_profiles_preserve_fft_results_and_reject_missing_feedback_timing ... ok
+2027-01-01T21:46:49.4145593Z
+2027-01-01T21:46:49.4145852Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
