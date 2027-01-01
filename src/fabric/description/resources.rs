@@ -246,3 +246,32 @@ impl<'a> Resources<'a> {
         Ok(binding)
     }
 }
+
+// Two modes on the same exclusive terminals must have disjoint selector
+// settings. Data bits are free variables, not proof that a mode was selected.
+pub(super) fn check_selectors(sites: &[PhysicalSite], records: &[Value]) -> Result<(), String> {
+    let mut groups = BTreeMap::<_, Vec<usize>>::new();
+    for (index, site) in sites.iter().enumerate() {
+        let mut resources = site.resources.clone();
+        resources.sort_unstable();
+        let mut wires: Vec<_> = site.pins.values().copied().collect();
+        wires.sort_unstable();
+        let peers = groups
+            .entry((resources, wires, site.pad.as_deref()))
+            .or_default();
+        for &prior in peers.iter() {
+            let other = &sites[prior];
+            if site.kind == other.kind && site.pins == other.pins && site.params == other.params {
+                continue;
+            }
+            if !site.writes.iter().any(|w| other.writes.contains(&(w ^ 1))) {
+                return Err(format!(
+                    "line {}: site {:?} has no distinguishing selector from {:?} (line {})",
+                    records[index]["line"], site.name, other.name, records[prior]["line"]
+                ));
+            }
+        }
+        peers.push(index);
+    }
+    Ok(())
+}

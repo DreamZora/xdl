@@ -324,3 +324,82 @@ fn named_choice_identity_survives_switch_renumbering() {
     assert!(before["winner"].as_str().unwrap().contains("a6"));
     fs::remove_dir_all(root).unwrap();
 }
+
+#[test]
+fn exclusive_functions_need_a_distinguishing_selector_even_without_parameters() {
+    let root = directory("ambiguous");
+    let (pads, _) = SOURCE.split_once("[modes.lookup]").unwrap();
+    let (_, sites) = SOURCE.split_once("[[sites]]").unwrap();
+    let sites = sites.replace("base = 0", "writes = [{bit=7,value=false}]");
+    let modes = r#"
+[modes.lookup]
+role = "fixed"
+inputs = ["low","high"]
+output = "z"
+truth = "0110"
+[modes.fixed_and]
+role = "fixed"
+inputs = ["low","high"]
+output = "z"
+truth = "0001"
+[[sites]]
+name = "second_function"
+mode = "fixed_and"
+x=1
+y=0
+resources=["core"]
+pins={low="south",high="north",z="source"}
+writes = [{bit=7,value=true}]
+"#;
+    let part = format!("{pads}{modes}\n[[sites]]{sites}");
+    let path = root.join("part/device.toml");
+    for bad in [
+        part.replace("writes = [{bit=7,value=true}]", ""),
+        part.replace("bit=7,value=true", "bit=7,value=false"),
+        part.replace("bit=7,value=true", "bit=3,value=true"),
+    ] {
+        fs::write(&path, bad).unwrap();
+        cli(
+            &root,
+            &["device", "check", "part"],
+            Some("no distinguishing selector"),
+        );
+    }
+    fs::write(&path, part).unwrap();
+    fs::write(root.join("pins.json"), PINS).unwrap();
+    for (label, op, expected) in [
+        ("xor", "^", 0x8e),
+        ("and", "&", 0x8f),
+        ("restored", "^", 0x8e),
+    ] {
+        fs::write(root.join("demo.xum"), TOP.replace('^', op)).unwrap();
+        cli(
+            &root,
+            &[
+                "implement",
+                "demo.xum",
+                "--device-data",
+                "part",
+                "--pins",
+                "pins.json",
+                "--out",
+                label,
+            ],
+            None,
+        );
+        let image = fs::read(root.join(label).join("image.bit")).unwrap();
+        assert_eq!(image, [expected]);
+        for (a, b) in [(0, 0), (0, 1), (1, 0), (1, 1)] {
+            let recovered = if image[0] & 1 == 0 { a ^ b } else { a & b };
+            assert_eq!(recovered, if op == "^" { a ^ b } else { a & b });
+        }
+    }
+    let memory = include_str!("../experiments/stage190/storage/device.toml");
+    let bad = memory.replace("bit=16,value=true", "bit=16,value=false");
+    let error = xumi::fabric::description::compile(&bad).unwrap_err();
+    assert!(
+        error.contains("lower_forward") && error.contains("lower_plain"),
+        "{error}"
+    );
+    fs::remove_dir_all(root).unwrap();
+}

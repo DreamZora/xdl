@@ -176,6 +176,15 @@ impl Rules {
                 if prior != signal {
                     return Err(format!("short or conflicting polarity at wire {wire}"));
                 }
+                if !self.switches.is_empty() {
+                    // Timing and clock/control verification require a tree.
+                    // A second energized path can have a different delay or
+                    // consume a dedicated clock track despite equal polarity.
+                    return Err(format!(
+                        "multiple energized paths to wire {wire} on net {}",
+                        signal.0
+                    ));
+                }
                 continue;
             }
             // Include enabled but unrequested parallel arcs and default paths

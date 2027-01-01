@@ -64,3 +64,36 @@ fn profiles_choose_different_routed_cells_and_replicate_only_when_worthwhile() {
     assert_eq!(copies["resources"]["lut"], 2);
     fs::remove_dir_all(root).unwrap();
 }
+
+#[test]
+fn parallel_switch_not_in_the_proposed_tree_cannot_escape_timing() {
+    use xumi::fabric::{description, pir::Synthesis, profile::Profile};
+    let source = include_str!("../experiments/stage185/hardware/lanes/lanes.xum");
+    let part = include_str!("../experiments/stage185/hardware/lanes/device.toml");
+    let pins: Value = serde_json::from_str(include_str!(
+        "../experiments/stage185/hardware/lanes/pins.json"
+    ))
+    .unwrap();
+    let pins = serde_json::from_value(pins["pins"].clone()).unwrap();
+    let top = xumi::compile_with_timing("lanes.xum", source, &Default::default(), &[]).unwrap();
+    let view = Synthesis {
+        design: &top.design,
+        timing: &top.timing,
+    };
+    let parallel = format!(
+        r#"{part}
+[[switches]]
+name = "implicit"
+from = "z4"
+to = "q"
+writes = [{{bit=38,value=true}}]
+"#
+    );
+    for (data, lane) in [(part, 4), (parallel.as_str(), 7), (part, 4)] {
+        let desc = description::compile(data).unwrap();
+        let result = view.run(&desc, &pins, 1, Some(Profile::Timing3)).unwrap();
+        let mut bytes = [0; 9];
+        bytes[lane] = 0x6e;
+        assert_eq!(result.image, bytes);
+    }
+}

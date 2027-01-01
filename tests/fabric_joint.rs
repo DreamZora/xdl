@@ -440,3 +440,20 @@ fn every_profile_preserves_fanout_and_changes_location_only_when_legal() {
     }
     fs::remove_dir_all(root).unwrap();
 }
+
+#[test]
+fn an_enabled_loop_is_not_a_tree_even_when_the_polarity_matches() {
+    let mut c = Case::new(json!({"A":1}));
+    c.pad("d", "input", 0, 0);
+    c.pad("y", "output", 1, 0);
+    c.arc(0, 1, &[1], json!({}));
+    c.arc(1, 0, &[3], json!({}));
+    let good = c.solve().unwrap().layouts.pop().unwrap();
+    c.device.ones.push(1);
+    assert!(c
+        .used(&good)
+        .unwrap_err()
+        .contains("multiple energized paths"));
+    c.device.ones.clear();
+    assert_eq!(c.solve().unwrap().layouts[0].routes, good.routes);
+}
