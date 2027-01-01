@@ -1,6 +1,9 @@
 //! Elaborate the exact path selected by the project. Component names are
 //! ordinary imports; only the explicitly requested port conventions matter.
+mod payload;
 mod render;
+
+use payload::{Endpoint, Payload};
 
 use super::{identifier, snapshot, verify, DesignArgs, Snapshot};
 use crate::commands::resources;
@@ -18,7 +21,10 @@ struct Path {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Chain {
-    width: usize,
+    width: Option<usize>,
+    payload: Option<Endpoint>,
+    #[serde(default)]
+    mode: ResetMode,
     clock: String,
     reset: String,
     output_clock: Option<String>,
@@ -43,7 +49,26 @@ struct Step {
     zero: BTreeMap<String, usize>,
 }
 
+#[derive(Deserialize, Default, PartialEq)]
+#[serde(rename_all = "snake_case")]
+enum ResetMode {
+    #[default]
+    Sync,
+    AsyncSync,
+}
+
+impl ResetMode {
+    fn name(&self) -> &'static str {
+        match self {
+            Self::Sync => "sync",
+            Self::AsyncSync => "async_sync",
+        }
+    }
+}
+
 struct Layout {
+    word: usize,
+    named: Option<Payload>,
     merge: Option<usize>,
     crossing: Option<usize>,
     lanes: usize,
@@ -63,11 +88,19 @@ impl Layout {
         }
     }
 
-    fn width(&self, chain: &Chain, i: usize) -> usize {
+    fn width(&self, i: usize) -> usize {
         if self.merge == Some(i) {
-            chain.width
+            self.word
         } else {
             self.payload
+        }
+    }
+
+    fn type_name(&self, i: usize) -> String {
+        match &self.named {
+            None => format!("uint[{}]", self.width(i)),
+            Some(_) if self.merge.is_some() && self.merge != Some(i) => "Beat".into(),
+            Some(payload) => payload.name().into(),
         }
     }
 
@@ -98,6 +131,14 @@ impl Path {
         {
             return Err("expected chain with an array of step objects".into());
         }
+        let chain = &spec["chain"];
+        if chain.get("width").is_some() == chain.get("payload").is_some()
+            || chain.get("payload").is_some_and(|p| !p.is_object())
+        {
+            return Err(
+                "expected exactly one of chain.width or chain.payload (an endpoint)".into(),
+            );
+        }
         let path: Path = serde_json::from_value(spec).map_err(|e| format!("chain: {e}"))?;
         if !identifier(&path.top) {
             return Err(format!("invalid top {:?}", path.top));
@@ -111,7 +152,7 @@ impl Path {
 }
 
 impl Chain {
-    fn layout(&self) -> Result<Layout, String> {
+    fn layout(&self, file: &str) -> Result<Layout, String> {
         let mut names = BTreeSet::from([
             "src",
             "dst",
@@ -137,7 +178,7 @@ impl Chain {
                 return Err(format!("invalid or duplicate clock/reset {name:?}"));
             }
         }
-        if self.steps.is_empty() || self.width == 0 {
+        if self.steps.is_empty() || self.width == Some(0) {
             return Err("expected positive width and at least one explicit step".into());
         }
         let mut merge = None;
@@ -152,6 +193,11 @@ impl Chain {
             {
                 return Err(format!(
                     "{here}: expected unique name and library.component"
+                ));
+            }
+            if self.payload.is_some() && step.width_param.is_some() {
+                return Err(format!(
+                    "{here}: width_param would erase the named payload; use a T parameter"
                 ));
             }
             let width_key = step.width_param.as_deref().unwrap_or("T");
@@ -181,7 +227,13 @@ impl Chain {
                 return Err(format!("{here}: expected one crossing between domains"));
             }
         }
-        if self.output_clock.is_some() != crossing.is_some()
+        if self.mode == ResetMode::AsyncSync {
+            if crossing.is_none() || self.output_clock.is_none() || self.output_reset.is_some() {
+                return Err(
+                    "async_sync requires a crossing, output_clock and one shared reset".into(),
+                );
+            }
+        } else if self.output_clock.is_some() != crossing.is_some()
             || self.output_reset.is_some() != crossing.is_some()
         {
             return Err(
@@ -189,7 +241,18 @@ impl Chain {
                     .into(),
             );
         }
-        let payload = self.width.saturating_add(usize::from(merge.is_some()));
+        let named = self
+            .payload
+            .as_ref()
+            .map(|p| p.resolve(file))
+            .transpose()
+            .map_err(|e| format!("chain/payload: {e}"))?;
+        let word = match (&named, self.width) {
+            (Some(p), None) => p.width(),
+            (None, Some(w)) => w,
+            _ => return Err("expected a positive width or named payload".into()),
+        };
+        let payload = word.saturating_add(usize::from(merge.is_some()));
         let instances = self
             .steps
             .len()
@@ -198,6 +261,8 @@ impl Chain {
             return Err("chain exceeds 16384 instances or 64 Mbit wiring workload".into());
         }
         Ok(Layout {
+            named,
+            word,
             merge,
             crossing,
             lanes,
@@ -242,11 +307,12 @@ fn evaluate(
             if actual["clock"] != *clock
                 || actual["edge"] != "rising"
                 || actual["reset"]["signal"] != *reset
-                || actual["reset"]["mode"] != "sync"
+                || actual["reset"]["mode"] != chain.mode.name()
                 || actual["reset"]["active_high"] != true
             {
                 return Err(format!(
-                    "{top}.{name}: expected rising({clock}) reset sync high({reset}), got {actual}"
+                    "{top}.{name}: expected rising({clock}) reset {} high({reset}), got {actual}",
+                    chain.mode.name()
                 ));
             }
         }
@@ -294,14 +360,25 @@ fn evaluate(
                     step.component
                 ));
             }
-            for (key, num) in step.values(layout.width(chain, i)) {
+            for (key, num) in step.values(layout.width(i)) {
                 let actual = &unit["parameters"][&key];
                 if *actual != num {
                     return Err(format!("{point}.{key}: expected {num}, got {actual}"));
                 }
             }
-            if step.width_param.is_none() {
-                let expected = format!("uint[{}]", layout.width(chain, i));
+            if layout.named.is_some() {
+                let kind = if layout.merge.is_some() && layout.merge != Some(i) {
+                    "beat"
+                } else {
+                    "item"
+                };
+                let ty = &unit["type_parameters"]["T"];
+                let expected = &contract["payloads"]["types"][kind];
+                if ty != expected {
+                    return Err(format!("{point}.T: expected {expected}, got {ty}"));
+                }
+            } else if step.width_param.is_none() {
+                let expected = layout.type_name(i);
                 let ty = &unit["type_parameters"]["T"]["type"];
                 if *ty != expected {
                     return Err(format!("{point}.T: expected {expected}, got {ty}"));
@@ -332,6 +409,9 @@ fn evaluate(
     }
     report["chain"] =
         json!({"steps":stages,"max_state":chain.max_state,"estimate":inventory["estimate"]});
+    if let Some(payload) = &layout.named {
+        report["chain"]["payload"] = payload.metadata.clone();
+    }
     Ok(report)
 }
 
@@ -348,18 +428,23 @@ impl Step {
     }
 }
 
-pub(super) fn check(spec: Value, file: &str, snapshot: &Snapshot) -> Result<Value, String> {
+pub(super) fn check(spec: Value, file: &str, snapshot: &mut Snapshot) -> Result<Value, String> {
     let path = Path::parse(spec)?;
-    let check = || {
-        let layout = path.chain.layout()?;
+    let mut check = || {
+        let layout = path.chain.layout(file)?;
         let (_, contract) = render::generate(&path, &layout)?;
-        evaluate(&path, &layout, &contract, file, snapshot)
+        let report = evaluate(&path, &layout, &contract, file, snapshot)?;
+        if let Some(payload) = layout.named {
+            snapshot.notices.extend(payload.notices);
+        }
+        Ok::<_, String>(report)
     };
     check().map_err(|e| format!("{}: {e}", path.label()))
 }
 
 pub(super) fn plan(
     spec: Value,
+    file: &str,
     choice: Option<&str>,
     design: DesignArgs,
 ) -> Result<(Value, Vec<String>), String> {
@@ -368,15 +453,21 @@ pub(super) fn plan(
         if choice.is_some_and(|name| name != "chain") {
             return Err("expected explicit choice chain".to_owned());
         }
-        let layout = path.chain.layout()?;
+        let layout = path.chain.layout(file)?;
         let (source, contract) = render::generate(&path, &layout)?;
-        let snap = snapshot(&format!("{}.xum", path.top), Some(&source), design)?;
+        let mut snap = snapshot(&format!("{}.xum", path.top), Some(&source), design)?;
         let report = evaluate(&path, &layout, &contract, "<chain>", &snap)?;
+        if let Some(payload) = layout.named {
+            snap.notices.extend(payload.notices);
+        }
         if choice.is_some() {
             return Ok((Value::String(source), snap.notices));
         }
-        let result = json!({"top":path.top,"candidates":[{"choice":"chain","estimate":report["chain"]["estimate"],
+        let mut result = json!({"top":path.top,"candidates":[{"choice":"chain","estimate":report["chain"]["estimate"],
             "steps":report["chain"]["steps"],"contract":contract}],"rejected":[]});
+        if let Some(payload) = report["chain"].get("payload") {
+            result["candidates"][0]["payload"] = payload.clone();
+        }
         Ok((result, snap.notices))
     };
     plan().map_err(|e| format!("{}: no matching chain: {e}", path.label()))

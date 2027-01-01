@@ -49,15 +49,54 @@ fn collect(n: usize, flag: bool, item: impl Fn(usize) -> Expr) -> Expr {
     expr
 }
 
+// array_of receives low lane first. The elaborator concatenates high to
+// low in adjacent pairs. Keep this independent of the user's driver graph,
+// including when the number of lanes is odd or the array is a singleton.
+fn lane_array(n: usize, width: usize, prev: impl Fn(usize) -> String) -> Expr {
+    let fields = (0..n)
+        .map(|i| format!("{}.data", prev(i)))
+        .collect::<Vec<_>>();
+    let mut rules = (0..n)
+        .rev()
+        .map(|i| json!(["slice", width - 1, 0, prev(i)]))
+        .collect::<Vec<_>>();
+    while rules.len() > 1 {
+        let mut iter = rules.into_iter();
+        rules = std::iter::from_fn(|| {
+            let high = iter.next()?;
+            Some(match iter.next() {
+                Some(low) => json!(["cat", high, low]),
+                None => high,
+            })
+        })
+        .collect();
+    }
+    Expr {
+        text: format!("array_of(Lanes, {})", fields.join(", ")),
+        rule: rules.pop().unwrap(),
+    }
+}
+
 struct Connections<'a> {
     c: &'a Chain,
     l: &'a Layout,
 }
 
 impl Connections<'_> {
+    fn beat(&self, last: Expr, data: Expr) -> Expr {
+        if self.l.named.is_some() {
+            Expr {
+                text: format!("Beat(last = {}, data = {})", last.text, data.text),
+                rule: json!(["cat", last.rule, data.rule]),
+            }
+        } else {
+            cat(last, data)
+        }
+    }
+
     fn data(&self, i: usize, lane: usize) -> Expr {
         let (c, l) = (self.c, self.l);
-        let w = c.width;
+        let w = l.word;
         if i == 0 {
             if l.before_merge(i) {
                 let word = Expr {
@@ -68,12 +107,15 @@ impl Connections<'_> {
                         json!(["slice", (lane + 1) * w - 1, lane * w, "src.data"])
                     },
                 };
-                return cat(bit("last", lane), word);
+                return self.beat(bit("last", lane), word);
             }
             return pin("src.data");
         }
         let prev = |j| format!("{}.dst.data", l.instance(c, i - 1, j));
         if l.merge == Some(i) {
+            if l.named.is_some() {
+                return lane_array(l.lanes, w, prev);
+            }
             let mut words = collect(l.lanes, false, |j| {
                 let name = prev(j);
                 Expr {
@@ -86,7 +128,7 @@ impl Connections<'_> {
         }
         let data = pin(prev(lane));
         if l.merge == Some(i - 1) {
-            cat(pin(format!("{}.final_item", c.steps[i - 1].name)), data)
+            self.beat(pin(format!("{}.final_item", c.steps[i - 1].name)), data)
         } else {
             data
         }
@@ -115,7 +157,12 @@ impl Connections<'_> {
             return pin("last");
         }
         collect(l.lanes, true, |j| {
-            bit(&format!("{}.dst.data", l.instance(c, i - 1, j)), c.width)
+            let name = format!("{}.dst.data", l.instance(c, i - 1, j));
+            let mut flag = bit(&name, l.word);
+            if l.named.is_some() {
+                flag.text = format!("{name}.last");
+            }
+            flag
         })
     }
 
@@ -168,10 +215,10 @@ impl Generator<'_> {
         let (c, l) = (links.c, links.l);
         let step = &c.steps[i];
         let name = l.instance(c, i, lane);
-        let width = l.width(c, i);
+        let width = l.width(i);
         let mut params = Vec::new();
         if step.width_param.is_none() {
-            params.push(format!("T = uint[{width}]"));
+            params.push(format!("T = {}", l.type_name(i)));
         }
         for (k, v) in step.values(width) {
             params.push(format!("{k} = {v}"));
@@ -205,15 +252,19 @@ impl Generator<'_> {
         if step.crossing {
             add("clk_src", 1, pin(&c.clock), true);
             add("clk_dst", 1, pin(c.output_clock.as_ref().unwrap()), true);
-            add("rst_src", 1, pin(&c.reset), true);
-            add("rst_dst", 1, pin(c.output_reset.as_ref().unwrap()), true);
+            if let Some(reset) = &c.output_reset {
+                add("rst_src", 1, pin(&c.reset), true);
+                add("rst_dst", 1, pin(reset), true);
+            } else {
+                add("rst", 1, pin(&c.reset), true);
+            }
         } else {
             let (clk, rst) = if domain == "tx" {
                 (&c.clock, &c.reset)
             } else {
                 (
                     c.output_clock.as_ref().unwrap(),
-                    c.output_reset.as_ref().unwrap(),
+                    c.output_reset.as_ref().unwrap_or(&c.reset),
                 )
             };
             add("clk", 1, pin(clk), true);
@@ -268,16 +319,18 @@ pub(super) fn generate(path: &Path, l: &Layout) -> Result<(String, Value), Strin
         modules.push(format!("{alias}.{member}"));
     }
     writeln!(src, "\nmodule {top}(").unwrap();
-    let mut domains = format!("    domain tx = rising({tx}) reset sync high({rst})\n");
-    if let (Some(clk), Some(reset)) = (&c.output_clock, &c.output_reset) {
-        writeln!(
-            src,
-            "    in {tx}: clock, in {clk}: clock, in {rst}: reset, in {reset}: reset,"
-        )
-        .unwrap();
+    let mode = c.mode.name();
+    let mut domains = format!("    domain tx = rising({tx}) reset {mode} high({rst})\n");
+    if let Some(clk) = &c.output_clock {
+        let reset = c.output_reset.as_ref().unwrap_or(rst);
+        write!(src, "    in {tx}: clock, in {clk}: clock, in {rst}: reset,").unwrap();
+        if c.output_reset.is_some() {
+            write!(src, " in {reset}: reset,").unwrap();
+        }
+        src.push('\n');
         writeln!(
             domains,
-            "    domain rx = rising({clk}) reset sync high({reset})"
+            "    domain rx = rising({clk}) reset {mode} high({reset})"
         )
         .unwrap();
     } else {
@@ -300,8 +353,19 @@ pub(super) fn generate(path: &Path, l: &Layout) -> Result<(String, Value), Strin
         l.domain(c.steps.len())
     )
     .unwrap();
-    if l.merge.is_some() {
-        writeln!(src, "    array Lanes[{n}]: uint[{}]", c.width).unwrap();
+    if let Some(payload) = &l.named {
+        src.push_str(&payload.declarations);
+        if l.merge.is_some() {
+            writeln!(
+                src,
+                "    struct Beat {{ last: bit, data: {} }}",
+                payload.name()
+            )
+            .unwrap();
+        }
+    }
+    if let Some(merge) = l.merge {
+        writeln!(src, "    array Lanes[{n}]: {}", l.type_name(merge)).unwrap();
         writeln!(
             src,
             "    interface Ports {{ out data: Lanes, out valid: uint[{n}], in ready: uint[{n}] }}"
@@ -310,8 +374,8 @@ pub(super) fn generate(path: &Path, l: &Layout) -> Result<(String, Value), Strin
     }
     writeln!(
         src,
-        "    interface Link {{ out data: uint[{}], out valid: bit, in ready: bit }}",
-        l.payload
+        "    interface Link {{ out data: {}, out valid: bit, in ready: bit }}",
+        l.type_name(c.steps.len())
     )
     .unwrap();
     src.push_str(&domains);
@@ -325,7 +389,7 @@ pub(super) fn generate(path: &Path, l: &Layout) -> Result<(String, Value), Strin
     for (i, module) in modules.iter().enumerate() {
         for lane in 0..l.copies(i) {
             writer.stage(&links, i, lane, module);
-            if writer.tx.len() + writer.rx.len() > 4 << 20 {
+            if src.len() + writer.tx.len() + writer.rx.len() > 4 << 20 {
                 return Err("chain exceeded 4 MiB generated source".into());
             }
         }
@@ -347,5 +411,9 @@ pub(super) fn generate(path: &Path, l: &Layout) -> Result<(String, Value), Strin
         writeln!(src, "    sync rx {{\n{}    }}", writer.rx).unwrap();
     }
     src.push_str("}\n");
-    Ok((src, json!({"top":top,"checks":writer.checks})))
+    let mut contract = json!({"top":top,"checks":writer.checks});
+    if let Some(payload) = &l.named {
+        contract["payloads"] = payload.contract(path, l);
+    }
+    Ok((src, contract))
 }

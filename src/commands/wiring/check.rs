@@ -105,6 +105,48 @@ impl<'a> Design<'a> {
         Ok((path.into(), pin.into()))
     }
 
+    // A check may be run without the original producer (review/assist).
+    // Compare compiler layouts at actual pins, never names inferred from RTL.
+    fn payloads(&self, spec: &Value) -> Result<(), String> {
+        let Some(payloads) = spec.get("payloads") else {
+            return Ok(());
+        };
+        let types = object(payloads, "types")?;
+        let pins = object(payloads, "pins")?;
+        if payloads.as_object().is_none_or(|v| v.len() != 2) || types.is_empty() || pins.is_empty()
+        {
+            return Err("payloads: expected nonempty types and pins".into());
+        }
+        let mut used = BTreeSet::new();
+        for (target, key) in pins {
+            let key = key
+                .as_str()
+                .ok_or_else(|| format!("{target}: expected a payload key"))?;
+            let expected = types
+                .get(key)
+                .filter(|t| t["name"].is_string() && t["width"].is_u64())
+                .ok_or_else(|| format!("{target}: missing named layout {key}"))?;
+            let (path, pin) = self.endpoint(target)?;
+            let (unit, _) = self.unit(&path)?;
+            let signal = &unit["signals"][&pin];
+            if !matches!(signal["direction"].as_str(), Some("input" | "output")) {
+                return Err(format!("{target}: expected a public payload port"));
+            }
+            let actual = &signal["layout"];
+            if expected != actual {
+                return Err(format!(
+                    "{target} at {}: payload layout mismatch: expected {expected}, got {actual}",
+                    location(unit, &signal["at"])
+                ));
+            }
+            used.insert(key);
+        }
+        if let Some(extra) = types.keys().find(|key| !used.contains(key.as_str())) {
+            return Err(format!("payloads: unused type {extra}"));
+        }
+        Ok(())
+    }
+
     fn describe(&self, scope: &str, name: &str) -> Result<String, String> {
         let (path, pin) = self.endpoint(&format!("{scope}.{name}"))?;
         let (unit, _) = self.unit(&path)?;
@@ -322,6 +364,7 @@ pub(crate) fn verify(
         }
     }
 
+    design.payloads(spec)?;
     let instances = object(spec, "instances")?;
     let mut declared = BTreeSet::new();
     for (item, want) in instances {

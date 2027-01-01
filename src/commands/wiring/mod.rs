@@ -19,6 +19,7 @@ const HELP: &str = "Usage: xumi wiring check CONTRACT.json TOP.xum [OPTIONS]
 check reports drivers and links; stream adds clock, capacity and latency probes.
 plan compares stream adapters or checks an explicit chain and its state budgets.
 Use choice chain to emit the specified sequence, including each input branch.
+For named chain payloads specify payload.source and payload.port instead of width.
 emit checks an explicit choice and writes its ordinary Xumi source to stdout.
 layout writes an ordinary combinational Xumi module to stdout.
 OPTIONS: [--lib FILE]... [--library KEY=FILE]... [--library-root DIR]...
@@ -61,7 +62,15 @@ fn object<'a>(spec: &'a Value, key: &str) -> Result<&'a Map<String, Value>, Stri
 }
 
 fn layouts(spec: &Value, path: &str) -> Result<Layouts, String> {
-    let keys = ["top", "instances", "checks", "complete", "layouts", "links"];
+    let keys = [
+        "top",
+        "instances",
+        "checks",
+        "complete",
+        "layouts",
+        "links",
+        "payloads",
+    ];
     if !spec
         .as_object()
         .is_some_and(|obj| obj.keys().all(|k| keys.contains(&k.as_str())))
@@ -141,7 +150,7 @@ fn snapshot(top: &str, overlay: Option<&str>, mut design: DesignArgs) -> Result<
 }
 
 impl Snapshot {
-    fn check(&self, mut spec: Value, path: &str) -> Result<Value, String> {
+    fn check(&mut self, mut spec: Value, path: &str) -> Result<Value, String> {
         if spec.get("chain").is_some() {
             return chain::check(spec, path, self);
         }
@@ -159,7 +168,13 @@ pub(super) fn review(
     spec: Value,
     path: &str,
 ) -> Result<(Value, std::collections::BTreeSet<String>), String> {
-    let snapshot = Snapshot {
+    if spec["chain"].get("payload").is_some() {
+        return Err(
+            "review requires the frozen candidates[0].contract from wiring plan for named payloads"
+                .into(),
+        );
+    }
+    let mut snapshot = Snapshot {
         mapping: build.rtl_map(true, false).map_err(|e| e.message)?,
         ir: build.dump(),
         notices: Vec::new(),
@@ -221,7 +236,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
                 Value::String(generate(name, fields, None)?)
             }
             ("check", Some(name)) => {
-                let snapshot = snapshot(name, None, design)?;
+                let mut snapshot = snapshot(name, None, design)?;
                 let mut report = snapshot.check(spec, contract)?;
                 notices = snapshot.notices;
                 report["contract"] = Value::from(contract.clone());
@@ -229,7 +244,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
             }
             ("plan" | "emit", choice) => {
                 let (out, advisories) = if spec.get("chain").is_some() {
-                    chain::plan(spec, choice, design)?
+                    chain::plan(spec, contract, choice, design)?
                 } else {
                     stream::plan(spec, choice, design)?
                 };

@@ -29,6 +29,25 @@
 - 在一个多路仲裁段上给 `lanes` 时，入口多出逐路 `last`，仲裁段给出即时 `grant`。其他步骤把尾标放在数据最高位一起传送，仲裁前的每一步按路复制，状态上限按整步合计。
 - 两域时在换钟步骤写 `"crossing": true`，同时在 `chain` 给出独立 `output_clock` 和 `output_reset`。两侧均为上升沿、同步高复位，复位释放须由工程协调。声明不能证明同步电路正确。
 
+## 用端口的实际类型代替位宽
+
+把上例 `"width": 8` 换成 `"payload": {"source":"producer.xum","port":"dst.data"}`。在合同旁放独立的 `producer.xum`：
+
+```xumi
+module producer(in sample: Reading, source dst: Sample) {
+    struct Reading { ok: bit, delta: sint[7] }
+    interface Sample { out data: Reading }
+    drive dst.data = sample
+}
+```
+
+重新运行上面三条命令。两段实参都是 `T = Reading`，仍有 27 位状态；把生成结果的 `sint[7]` 改为 `uint[7]`，原合同应报端点布局不符。注意：
+
+- `source` 相对合同解析。工程用 `{"source":"xumi.toml","config":"wide","port":"dst.data"}`，按配置展开顶层，不执行测试。用逻辑端口名，不猜 `dst_data`。只支持具名记录、枚举、数组，不能再给 `width_param`。
+- 有仲裁时输入是 `Lanes` 数组；仲裁器接收原类型，其余各段和输出传 `Beat { last: bit, data: Reading }`。用 `wiring check` 查同型换源、就绪和尾标反接；类型一致不能证明来源正确。
+- 单个共用复位的换钟段（如 `std.stream.crossing`）在 `chain` 写 `"mode":"async_sync"` 与 `output_clock`，不写 `output_reset`。两侧异步置位、同步释放，不能擅自切换复位方式。
+- 离线审阅用 `plan` 返回的 `candidates[0].contract` 核对固定布局和逐端驱动。源端口、段参数、时钟和状态预算变更请用原步骤表重新检查。正确交付另用独立输入和预期验证。
+
 ## 交完一组才切换来源
 
 逐项轮询用 `stream.arbitrate`。如果帧内有空拍且不能插入其他来源，用 `stream.group_arbiter`。每路分别接尾标，不能让空闲或未选中的路提前释放。例中低 W 位是第 0 路，第 1 路先交付一个非尾项；下一拍只有第 0 路请求时，输出仍无效。第 1 路交付尾项才允许第 0 路继续。
