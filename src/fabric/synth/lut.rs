@@ -74,6 +74,25 @@ impl Cut {
             })]
         }))
     }
+
+    // The upper child already uses the entire address budget. Substituting
+    // it while the lower child still occupies a pin would require a spurious
+    // extra input. Combine both equations on the same boundary instead.
+    pub(super) fn on_shared_boundary(
+        &self,
+        lower: &Self,
+        upper: &Self,
+        reserve: impl FnOnce(usize) -> bool,
+    ) -> Option<Self> {
+        if !lower.pins.iter().all(|p| upper.pins.contains(p)) || !reserve(upper.table.len()) {
+            return None;
+        }
+        Some(Self::build(upper.pins.clone(), |pins, row| {
+            let lower_row = address(&lower.pins, |net| pin_value(pins, row, net));
+            let index = lower.table[lower_row] | (upper.table[row] << 1);
+            self.table[usize::from(index)]
+        }))
+    }
 }
 
 fn pin_value(pins: &[Net], index: usize, net: Net) -> usize {

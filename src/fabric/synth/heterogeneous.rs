@@ -3,7 +3,7 @@
 //! reachability and configuration conflicts are checked on the physical graph.
 use super::lut::{repack, Cut, Network};
 use super::{registered, tree, Cell, Circuit, Device, Net};
-use std::collections::{btree_map::Entry, BTreeMap, HashMap};
+use std::collections::{btree_map::Entry, BTreeMap, BTreeSet, HashMap};
 use std::rc::Rc;
 
 // Search and storage budgets, not bounds on device or design arity.
@@ -31,6 +31,7 @@ impl Mode<'_> {
 struct Library<'d> {
     supply: BTreeMap<Mode<'d>, usize>,
     fixed: HashMap<Vec<u8>, &'d str>,
+    fixed_sizes: BTreeSet<usize>,
     trees: BTreeMap<Mode<'d>, tree::Shape>,
     arity: usize,
     registers: registered::Inventory,
@@ -77,6 +78,7 @@ impl<'d> Library<'d> {
                     return Err(format!("{}: invalid fixed truth", site.name));
                 }
                 let name = site.kind.as_str();
+                library.fixed_sizes.insert(bits.len());
                 library
                     .fixed
                     .entry(bits.bytes().map(|b| b - b'0').collect())
@@ -94,18 +96,49 @@ impl<'d> Library<'d> {
         Ok(library)
     }
 
-    fn modes(&self, cut: &Cut) -> impl Iterator<Item = Mode<'d>> + '_ {
-        self.fixed
-            .get(&cut.table)
-            .copied()
-            .map(Mode::Fixed)
-            .into_iter()
-            .chain(
-                self.supply
-                    .range(Mode::Table(cut.table.len())..)
-                    .map(|(&mode, _)| mode),
-            )
+    fn tables(&self, cut: &Cut) -> impl Iterator<Item = Mode<'d>> + '_ {
+        self.supply
+            .range(Mode::Table(cut.table.len())..)
+            .map(|(&mode, _)| mode)
     }
+
+    fn fixed_match(&self, cut: &Cut, mut reserve: impl FnMut(usize) -> bool) -> Option<Fixed<'d>> {
+        if !self.fixed_sizes.contains(&cut.table.len()) {
+            return None;
+        }
+        if let Some(&name) = self.fixed.get(&cut.table) {
+            return Some(Fixed { name, swap: None });
+        }
+        // Match each distinct transposition against the complete truth table.
+        // Rewire the selected inputs only; the physical truth never changes.
+        let mut swapped = Vec::new();
+        for a in 0..cut.pins.len() {
+            for b in a + 1..cut.pins.len() {
+                if !reserve(cut.table.len()) {
+                    return None;
+                }
+                swapped.clone_from(&cut.table);
+                let (low, high) = (1usize << a, 1usize << b);
+                for row in 0..swapped.len() {
+                    if row & (low | high) == low {
+                        swapped.swap(row, row ^ low ^ high);
+                    }
+                }
+                if let Some(&name) = self.fixed.get(&swapped) {
+                    return Some(Fixed {
+                        name,
+                        swap: Some((a, b)),
+                    });
+                }
+            }
+        }
+        None
+    }
+}
+
+struct Fixed<'d> {
+    name: &'d str,
+    swap: Option<(usize, usize)>,
 }
 
 // Tree estimates do not count sharing; each final cover visits a net only once.
@@ -118,6 +151,7 @@ struct Estimate {
 
 struct Choice<'d> {
     trees: BTreeMap<Mode<'d>, tree::Plan>,
+    fixed: Option<Fixed<'d>>,
     cut: Rc<Cut>,
     estimate: Estimate,
 }
@@ -149,6 +183,20 @@ impl<'d> Search<'d> {
 
     fn expand(&mut self, gate: Rc<Cut>, library: &Library<'d>) -> Vec<Choice<'d>> {
         let mut cuts = vec![Rc::clone(&gate)];
+        let mut truncated = false;
+        let mut reserve = |rows: usize| {
+            if rows > self.rows {
+                truncated = true;
+                return false;
+            }
+            self.rows -= rows;
+            true
+        };
+        let add = |cuts: &mut Vec<Rc<Cut>>, cut: Cut| {
+            if !cuts.iter().any(|old| **old == cut) {
+                cuts.push(Rc::new(cut));
+            }
+        };
         // For each direct child, either stop at that wire or cross one of
         // its cuts. Intermediate equations need not have a matching site:
         // a fixed NAND can absorb an AND that is not available separately.
@@ -158,18 +206,25 @@ impl<'d> Search<'d> {
                     continue;
                 }
                 for child in &self.choices[input] {
-                    let merged = cuts[i].through(input, &child.cut, library.arity, |rows| {
-                        if rows > self.rows {
-                            self.truncated = true;
-                            return false;
-                        }
-                        self.rows -= rows;
-                        true
-                    });
+                    let merged = cuts[i].through(input, &child.cut, library.arity, &mut reserve);
                     if let Some(cut) = merged {
-                        if !cuts.iter().any(|old| **old == cut) {
-                            cuts.push(Rc::new(cut));
-                        }
+                        add(&mut cuts, cut);
+                    }
+                }
+            }
+        }
+        // The two-input basis crosses the higher net first. If it fits
+        // alongside the lower one, the loop above has already tried the
+        // pair. Otherwise the lower cut must be a subset of the upper one.
+        if let [lo, hi] = gate.pins[..] {
+            for upper in &self.choices[hi] {
+                if upper.cut.pins.len() != library.arity || upper.cut.pins.contains(&lo) {
+                    continue;
+                }
+                for lower in &self.choices[lo] {
+                    if let Some(cut) = gate.on_shared_boundary(&lower.cut, &upper.cut, &mut reserve)
+                    {
+                        add(&mut cuts, cut);
                     }
                 }
             }
@@ -187,8 +242,11 @@ impl<'d> Search<'d> {
                         break;
                     }
                 }
+                let fixed = library.fixed_match(&cut, &mut reserve);
                 let mut estimate = Estimate {
-                    blocked: trees.is_empty() && library.modes(&cut).next().is_none(),
+                    blocked: trees.is_empty()
+                        && fixed.is_none()
+                        && library.tables(&cut).next().is_none(),
                     cells: 1,
                     depth: 1,
                 };
@@ -203,9 +261,11 @@ impl<'d> Search<'d> {
                     cut,
                     estimate,
                     trees,
+                    fixed,
                 }
             })
             .collect();
+        self.truncated |= truncated;
         options.sort_by_key(|c| (c.estimate, c.cut.pins.len()));
         if options.len() > CUTS_PER_NET {
             self.truncated = true;
@@ -228,6 +288,7 @@ impl<'d> Search<'d> {
 enum Preference {
     Compact,
     Shallow,
+    Fixed,
     Target(usize),
 }
 
@@ -236,6 +297,7 @@ impl Preference {
         match self {
             Self::Compact => "compact".into(),
             Self::Shallow => "shallow".into(),
+            Self::Fixed => "fixed".into(),
             Self::Target(rows) => format!("cut-{}", rows.ilog2()),
         }
     }
@@ -244,6 +306,7 @@ impl Preference {
         let Estimate { cells, depth, .. } = choice.estimate;
         match self {
             Self::Compact => (false, cells, depth, rows),
+            Self::Fixed => (rows != 0, cells, depth, rows),
             Self::Shallow => (false, depth, cells, rows),
             Self::Target(goal) => (
                 choice.cut.table.len() > goal,
@@ -284,12 +347,21 @@ impl<'d> Search<'d> {
                 if option.estimate.blocked {
                     continue;
                 }
-                for mode in library
-                    .modes(&option.cut)
+                for mode in option
+                    .fixed
+                    .as_ref()
+                    .map(|f| Mode::Fixed(f.name))
+                    .into_iter()
+                    .chain(library.tables(&option.cut))
                     .chain(option.trees.keys().copied())
                 {
+                    // A new fixed-pin permutation must not evict an existing
+                    // programmable cover when only the latter can be routed.
+                    let swapped = matches!(mode, Mode::Fixed(_))
+                        && option.fixed.as_ref().is_some_and(|f| f.swap.is_some());
                     let key = (
                         supply[&mode] == 0,
+                        swapped && !matches!(pref, Preference::Fixed),
                         pref.rank(option, mode.rows()),
                         index,
                         mode,
@@ -297,7 +369,7 @@ impl<'d> Search<'d> {
                     best = Some(best.map_or(key, |old| key.min(old)));
                 }
             }
-            let Some((_, _, index, mode)) = best else {
+            let Some((_, _, _, index, mode)) = best else {
                 let reason = if self.truncated {
                     "cut search budget reached"
                 } else if library.trees.is_empty() {
@@ -325,7 +397,14 @@ impl<'d> Search<'d> {
             let cut = &choice.cut;
             let cell = match pick.mode {
                 Mode::Tree(name, _) => choice.trees[&pick.mode].cell(cut, pick.net, name),
-                Mode::Fixed(name) => cut.cell(pick.net, name, Vec::new()),
+                Mode::Fixed(name) => {
+                    let mut cell = cut.cell(pick.net, name, Vec::new());
+                    if let Some((a, b)) = choice.fixed.as_ref().unwrap().swap {
+                        cell.inputs.insert(format!("I{a}"), cut.pins[b]);
+                        cell.inputs.insert(format!("I{b}"), cut.pins[a]);
+                    }
+                    cell
+                }
                 Mode::Table(rows) => {
                     cut.cell(pick.net, "lut", cut.table.repeat(rows / cut.table.len()))
                 }
@@ -351,6 +430,9 @@ pub(super) fn covers(logic: Network, device: &Device) -> Result<Vec<(String, Cir
                 preferences.push(Preference::Target(rows));
             }
         }
+    }
+    if !library.fixed.is_empty() {
+        preferences.push(Preference::Fixed);
     }
     let mut covers = Vec::new();
     let mut remaining = ROW_BUDGET;
