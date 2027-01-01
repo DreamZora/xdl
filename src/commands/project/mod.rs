@@ -157,6 +157,8 @@ Plan, summary, maps and verification also accept --locked and --extension DIR.
 Inspect local inputs or build packages and replay all declared tests.
 --matrix compares each [[config]] to the first after checking the selected tests.
 --config selects one named configuration (also available with --inputs).
+Set [implementation] opt in the project or override implementation.opt in
+a named configuration. --plan shows the selected physical profile and origin.
 A dependency or existing lock requires a matching lock. --write-lock replaces
 it only after a full successful build. --cache selects a trusted local directory.
 --events supplies explicit clock levels for every test in this build.";
@@ -285,7 +287,10 @@ fn execute_one(manifest: &manifest::Root, opts: &Options) -> Result<Value> {
     let lockfile = root.manifest.with_extension("lock");
     let all = ws.closure(root);
     if opts.inputs {
-        return Ok(json!({"status":"not_run","inputs":inputs,"lock":lock,"design":all.design()}));
+        let mut report =
+            json!({"status":"not_run","inputs":inputs,"lock":lock,"design":all.design()});
+        ws.report_implementation(&mut report);
+        return Ok(report);
     }
     if opts.write_lock && ws.hashes.contains_key(&lockfile) {
         return Err(Error::at("E_LOCK", &lockfile, "cannot replace an input"));
@@ -305,6 +310,9 @@ fn execute_one(manifest: &manifest::Root, opts: &Options) -> Result<Value> {
             .then_some((lockfile.as_path(), &lock, "E_LOCK")),
     )?;
     if opts.emit.is_none() {
+        if selected.name == root.name {
+            ws.report_implementation(&mut report);
+        }
         report["design"] = ws.closure(selected).design();
         report["inputs"] = inputs;
         report["lock"] = lock;

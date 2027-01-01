@@ -72,14 +72,25 @@ impl Selection {
         let (inputs, lock) = check_lock(&ws, opts)?;
         let all = ws.closure(ws.root());
         // The CLI, editor and build system must agree even across checkouts.
-        // Exclude unrelated sibling configurations, retain the full lock and
-        // effective root file list, named parameters, timing and test choices.
+        // Verify the complete lock but identify only this selection. A
+        // sibling's physical preference cannot change this plan's identity.
+        let mut selected_lock: BTreeMap<_, _> = lock
+            .as_object()
+            .unwrap()
+            .iter()
+            .map(|(k, v)| (k.as_str(), v))
+            .collect();
+        if let Some(settings) = &ws.implementation {
+            selected_lock.insert("implementation", settings);
+        } else {
+            selected_lock.remove("implementation");
+        }
         let identity = hash(
             &serde_json::to_vec(&(
                 "xumi-project-plan-v1",
                 &opts.config,
                 all.compiler_inputs(true),
-                &lock,
+                selected_lock,
             ))
             .expect("project identity"),
         );
@@ -101,6 +112,7 @@ impl Selection {
         });
         report["inputs"] = self.inputs;
         report["lock"] = self.lock;
+        self.ws.report_implementation(&mut report);
         report
     }
 
@@ -242,6 +254,7 @@ impl Summary {
             "after_values":self.after_values
         });
         report[if opts.events { "events" } else { "samples" }] = self.checked.into();
+        selection.ws.report_implementation(&mut report);
         report
     }
 }

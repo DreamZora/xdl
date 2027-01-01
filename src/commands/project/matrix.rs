@@ -25,7 +25,7 @@ fn history(path: Option<&Path>) -> Result<Value> {
 // index is diagnostic only. Reuse itself requires a valid unit cache entry.
 fn changes(old: &Value, new: &Value) -> Value {
     let mut causes = json!({});
-    for field in ["compiler", "events"] {
+    for field in ["compiler", "events", "implementation"] {
         if old[field] != new[field] {
             causes[field] = true.into();
         }
@@ -102,8 +102,12 @@ pub(super) fn run(manifest: &manifest::Root, opts: &Options) -> Result<Value> {
             }
             let inputs = ws.closure(root);
             let mut report = batch.build(&inputs, opts)?;
-            let record = json!({"manifest":root.manifest,"compiler":batch.identity,"events":opts.events,
+            let mut record = json!({"manifest":root.manifest,"compiler":batch.identity,"events":opts.events,
                 "inputs":inputs.compiler_inputs(true)});
+            // A preference change belongs in selection history, not the
+            // front-end cache key or the hardware comparison.
+            ws.report_implementation(&mut record);
+            ws.report_implementation(&mut report);
             report["params"] = json!(root.params);
             report["source"] = json!(relative(root.base(), &root.source));
             report["config"] = name.into();

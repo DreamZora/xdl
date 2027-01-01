@@ -2,6 +2,7 @@
 //! All subsequent compilation uses these bytes, never a second disk lookup.
 use super::*;
 use serde::Deserialize;
+use xumi::fabric::profile::{Profile, REVISION};
 use xumi::project::valid_library_key;
 
 #[derive(Clone, Deserialize)]
@@ -18,6 +19,12 @@ struct Pin {
     version: String,
 }
 
+#[derive(Clone, Copy, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Implementation {
+    opt: Profile,
+}
+
 #[derive(Clone, Deserialize, Default)]
 #[serde(default, deny_unknown_fields)]
 struct Config {
@@ -27,6 +34,7 @@ struct Config {
     libs: Option<Vec<String>>,
     tests: Option<BTreeMap<String, String>>,
     params: xumi::Parameters,
+    implementation: Option<Implementation>,
 }
 
 #[derive(Clone, Deserialize, Default)]
@@ -47,6 +55,7 @@ struct Manifest {
     library_roots: Vec<String>,
     extensions: Option<toml::Value>,
     target: Option<BTreeMap<String, String>>,
+    implementation: Option<Implementation>,
 }
 
 // Freeze the root manifest once. Every requested entry starts from its
@@ -56,6 +65,7 @@ pub(super) struct Root {
     doc: Manifest,
     entries: Vec<Config>,
     checksum: String,
+    implementation_lock: Value,
 }
 
 impl Root {
@@ -64,6 +74,12 @@ impl Root {
         let text = fs::read_to_string(&path).map_err(|e| Error::at("E_INPUT", &path, e))?;
         let mut doc: Manifest =
             toml::from_str(&text).map_err(|e| Error::at("E_MANIFEST", &path, e))?;
+        // Only the original root can write a lock. Include its default and
+        // all explicit overrides so that every selection verifies the same file.
+        let mut implementation_lock = Value::Null;
+        if let Some(settings) = doc.implementation {
+            implementation_lock["opt"] = json!(settings.opt);
+        }
         let mut seen = BTreeSet::new();
         for item in &doc.config {
             if !identifier(&item.name) || !seen.insert(&item.name) {
@@ -73,12 +89,19 @@ impl Root {
                     format!("expected unique config name, got {:?}", item.name),
                 ));
             }
+            if let Some(settings) = item.implementation {
+                implementation_lock["config"][&item.name] = json!(settings.opt);
+            }
+        }
+        if !implementation_lock.is_null() {
+            implementation_lock["revision"] = REVISION.into();
         }
         Ok(Self {
             path,
             entries: std::mem::take(&mut doc.config),
             doc,
             checksum: hash(text.as_bytes()),
+            implementation_lock,
         })
     }
 
@@ -86,8 +109,9 @@ impl Root {
         self.entries.iter().map(|item| item.name.as_str())
     }
 
-    fn select(&self, name: Option<&str>) -> Result<Manifest> {
+    fn select(&self, name: Option<&str>) -> Result<(Manifest, Option<Value>)> {
         let mut doc = self.doc.clone();
+        let mut source = "project";
         if let Some(name) = name {
             let item = self
                 .entries
@@ -102,8 +126,15 @@ impl Root {
             doc.libs = item.libs.unwrap_or(doc.libs);
             doc.tests = item.tests.unwrap_or(doc.tests);
             doc.params.extend(item.params);
+            if let Some(settings) = item.implementation {
+                doc.implementation = Some(settings);
+                source = "config";
+            }
         }
-        Ok(doc)
+        let implementation = doc
+            .implementation
+            .map(|settings| json!({"opt":settings.opt,"source":source,"revision":REVISION}));
+        Ok((doc, implementation))
     }
 }
 
@@ -255,6 +286,8 @@ pub(super) struct Workspace {
     pub texts: BTreeMap<PathBuf, String>,
     pub absent: BTreeSet<String>,
     order: Vec<String>,
+    pub implementation: Option<Value>,
+    implementation_lock: Value,
 }
 
 #[derive(Default)]
@@ -290,9 +323,21 @@ impl Loader {
         let base = path.parent().unwrap();
         let is_root = self.visiting.is_empty();
         let (doc, checksum) = match root {
-            Some((root, name)) => (root.select(name)?, root.checksum.clone()),
+            Some((root, name)) => {
+                let (doc, implementation) = root.select(name)?;
+                self.ws.implementation = implementation;
+                self.ws.implementation_lock = root.implementation_lock.clone();
+                (doc, root.checksum.clone())
+            }
             None => {
                 let root = Root::read(&path)?;
+                if !root.implementation_lock.is_null() {
+                    return Err(Error::at(
+                        "E_MANIFEST",
+                        &path,
+                        "only the root project and its configurations may select an implementation profile",
+                    ));
+                }
                 (root.doc, root.checksum)
             }
         };
@@ -473,6 +518,12 @@ impl Loader {
 }
 
 impl Workspace {
+    pub fn report_implementation(&self, report: &mut Value) {
+        if let Some(settings) = &self.implementation {
+            report["implementation"] = settings.clone();
+        }
+    }
+
     pub fn configured(root: &Root, extra: &[PathBuf], name: Option<&str>) -> Result<Self> {
         let mut loader = Loader::default();
         loader.visit(root.path.clone(), extra, Some((root, name)))?;
@@ -639,6 +690,9 @@ impl Closure<'_> {
             .remove(&self.root.name)
             .unwrap();
         let mut lock = json!({"format":"xumi-lock-v1","dependencies":self.root.dependencies,"packages":packages,"target":self.root.target});
+        if !self.ws.implementation_lock.is_null() {
+            lock["implementation"] = self.ws.implementation_lock.clone();
+        }
         for key in ["images", "libraries", "library_roots", "extensions"] {
             if let Some(value) = root.get(key) {
                 lock[key] = value.clone();
