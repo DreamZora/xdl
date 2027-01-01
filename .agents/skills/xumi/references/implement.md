@@ -21,3 +21,5 @@
 - `timing=not_verified` 表示未签核，不能用种子、开关代价或生成成功推断频率。查看 `timing_analysis.coverage` 的 `negative_slack`、`missing_arcs`、`missing_routes` 和 `unconstrained`。按 `paths` 回查实际开关和单元，跨域、缺弧、保持时间与时钟偏斜要分开判定。镜像要另行解码并逐沿核对；原生生产不会执行这些验证。参阅 [GateMate 计数器与掩码 RAM](gatemate.md)及[独立外部对照](physical.md)。
 
 看 `resources` 中的 RAM 模式。`ram_fall` 用于同址冲突没有读旧保证、但有独立反沿写口的器件。时钟初始为低，先给上升复位沿。正沿采样一次写请求后，地址、数据、使能和掩码由寄存器保持到下降沿。复位不能取消已接受的写；检查高电平半周期而不是整周期。旧 iCE40 试验数据请换用 `icestorm-20250207-xumi-2`。
+
+若时序表把一个实测延迟分成相邻的两段，`timing_analysis.routes[].covered` 指出结构段与同一路径上实际计时的开关。没有有效归属的段仍在 `missing`，不可直接补零。比较两次时序报告前先核对数据包修订、布线和镜像。
