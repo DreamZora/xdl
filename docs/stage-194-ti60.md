@@ -4,6 +4,16 @@
 
 **不要从开发板名字推定速度级或直接照抄 C3 工程。** [套件指南 v2.4](https://www.efinixinc.com/docs/ti60f225-devkit-ug-v2.4.pdf#page=7)和 [v2.6](https://www.efinixinc.com/docs/ti60f225-devkit-ug-v2.6.pdf#page=7)都提到速度级会变。独立比较选 Ti60F225C4，公开 [Pinout v1.1](https://www.efinixinc.com/docs/ti60_pinout-v1.1.xlsx) 提供封装事实，不提供这个速度级的时序模型。
 
+## 核先跑实拍，再跑接好线的 RTL
+
+[Actions 53207302180](https://github.com/DreamZora/xumi/actions/runs/53207302180/job/164767853850) · [受测修订 a905e18d](../experiments/stage194/ti60/evidence/53207302180/report.json) · Xumi 0.1.0-alpha.1 release，Rust 1.99.0，Icarus Verilog 12.0，Ubuntu 26.04。[预登记](../experiments/stage194/ti60/plan.md)的分频和复位检查通过。没有厂商实现、器件位流、STA 或上板结果。
+
+- **封装。** [独立核对](../experiments/stage194/ti60/ballmap.py)了 F225 和 F256 的全部 225、256 个球位坐标，并把所用脚的信号、bank、时钟区和复用角色逐一对应。只改板级灯绑定 K14 → J14 → K14，B2 与 K13 保持。11 个错误全部检出，包括只把 F256 表的 K14 搬入 F225：这个球在 F256 是按键信号所在的 CDI20，并非蓝灯输出。没有将其余未用球的功能逐项与原理图比对。
+- **Xumi。** 同一份 [YADAN 源码](../experiments/stage194/eg4/yadan_blink.xum)改参数即可在 25 MHz 工作。复位控制器四组输入全验，分频核 37,500,011 tick、18,750,007 次灯检查。每 6,250,000 个工作拍翻转一次。反相在 tick 0 报错，提前一拍在 tick 12,500,003 报错；参数未改仍是 24 MHz 时，在约束第 3 行报告冲突。单独的板级目录不能当作原生器件包。
+- **合并 RTL。** 从 [Verilog](../experiments/stage194/ti60/evidence/53207302180/divider.v)和[源码映射](../experiments/stage194/ti60/evidence/53207302180/divider.v.map.json)可见 23 位计数、1 位灯状态和 2 位释放链。[复位控制](../experiments/stage194/ti60/evidence/53207302180/startup.v)在失锁时保留 PLL 启动请求，让分频核异步复位。[外部台架](../experiments/stage194/ti60/tb.sv)先给 5 个未锁定时钟，去除锁定条件后灯在报告锁定后的第 6,249,997 沿提前亮；去除按键对核心的作用后，最后一次停高按键未能熄灯。恢复原稿后共通过 6,250,000 + 18,750,000 个工作沿；两次停高分别用 2 ns 的低 LOCKED 和单独按键复位。
+
+这里给定了锁定状态，没有从模拟模型预测何时锁定。2 ns 是数字故障输入，不是硅上可捕获最小脉宽。约束中只有主钟，不能用 Verilog 上的同步器标记证明工具保留了释放链，仍需核对综合后两个实际触发器、连接、复位极性以及恢复和移除时序。
+
 ## 原理图交叉检查
 
 [官方原理图 v1.4 第 9 页](https://www.efinixinc.com/docs/ti60f225-dev-board-schematics-v1.4.pdf#page=9)显示 K14 和 J14 分别通过 Q2、Q3 驱动两颗蓝灯，K13 的 SW5 按下接地，另有 R63 上拉至 VCCIO3B。检查里删去的是套件指南要求的**内部**上拉，不能据此推断原板输入会悬空。[第 10 页](https://www.efinixinc.com/docs/ti60f225-dev-board-schematics-v1.4.pdf#page=10)的 X2 通过 R86 将 25 MHz 送往 GPIOL_P_18_PLLIN0，[第 12 页](https://www.efinixinc.com/docs/ti60f225-dev-board-schematics-v1.4.pdf#page=12)可追到 B2。板上另有 33.3333 MHz 的 X3，换接到其 P2 不能继续用 40 ns 约束。

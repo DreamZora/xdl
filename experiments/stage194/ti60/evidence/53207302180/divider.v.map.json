@@ -1,0 +1,374 @@
+{
+  "definitions": {
+    "yadan_blink": {
+      "at": {
+        "column": 8,
+        "end_column": 19,
+        "line": 2
+      },
+      "generated": {
+        "count$add": {
+          "lsb": 0,
+          "msb": 22,
+          "role": "add",
+          "source": {
+            "column": 39,
+            "end_column": 41,
+            "line": 12
+          },
+          "v": {
+            "column": 17,
+            "end_column": 26,
+            "line": 15,
+            "name": "count$add"
+          }
+        },
+        "xumi$sys$release": {
+          "lsb": 0,
+          "msb": 1,
+          "role": "release",
+          "source": {
+            "column": 18,
+            "end_column": 24,
+            "line": 6
+          },
+          "v": {
+            "column": 40,
+            "end_column": 56,
+            "line": 8,
+            "name": "xumi$sys$release"
+          }
+        },
+        "xumi$sys$reset": {
+          "lsb": 0,
+          "msb": 0,
+          "role": "reset",
+          "source": {
+            "column": 18,
+            "end_column": 24,
+            "line": 6
+          },
+          "v": {
+            "column": 10,
+            "end_column": 24,
+            "line": 13,
+            "name": "xumi$sys$reset"
+          }
+        }
+      },
+      "instances": {},
+      "module": "yadan_blink",
+      "parameters": {
+        "BLINK_HZ": 2,
+        "CLK_HZ": 25000000
+      },
+      "signals": {
+        "clk": {
+          "domain": null,
+          "lsb": 0,
+          "msb": 0,
+          "role": "input",
+          "source": {
+            "column": 8,
+            "end_column": 11,
+            "line": 3
+          },
+          "usage": "clock",
+          "v": {
+            "column": 16,
+            "end_column": 19,
+            "line": 2,
+            "name": "clk"
+          }
+        },
+        "count": {
+          "domain": "sys",
+          "drivers": {
+            "next": {
+              "references": [
+                "tick",
+                "count"
+              ],
+              "source": {
+                "column": 27,
+                "end_column": 28,
+                "line": 12
+              },
+              "v": {
+                "column": 22,
+                "end_column": 48,
+                "line": 23
+              }
+            },
+            "reset": {
+              "references": [],
+              "source": {
+                "column": 49,
+                "end_column": 50,
+                "line": 9
+              },
+              "v": {
+                "column": 22,
+                "end_column": 27,
+                "line": 20
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 22,
+          "role": "reg",
+          "source": {
+            "column": 13,
+            "end_column": 18,
+            "line": 9
+          },
+          "usage": "data",
+          "v": {
+            "column": 16,
+            "end_column": 21,
+            "line": 6,
+            "name": "count"
+          }
+        },
+        "key_n": {
+          "domain": null,
+          "lsb": 0,
+          "msb": 0,
+          "role": "input",
+          "source": {
+            "column": 23,
+            "end_column": 28,
+            "line": 3
+          },
+          "usage": "reset",
+          "v": {
+            "column": 16,
+            "end_column": 21,
+            "line": 3,
+            "name": "key_n"
+          }
+        },
+        "led": {
+          "domain": "sys",
+          "drivers": {
+            "drive": {
+              "references": [
+                "lit"
+              ],
+              "source": {
+                "column": 21,
+                "end_column": 24,
+                "line": 14
+              },
+              "v": {
+                "column": 18,
+                "end_column": 21,
+                "line": 17
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "output",
+          "source": {
+            "column": 41,
+            "end_column": 44,
+            "line": 3
+          },
+          "usage": "data",
+          "v": {
+            "column": 17,
+            "end_column": 20,
+            "line": 4,
+            "name": "led"
+          }
+        },
+        "lit": {
+          "domain": "sys",
+          "drivers": {
+            "next": {
+              "references": [
+                "tick",
+                "lit",
+                "lit"
+              ],
+              "source": {
+                "column": 25,
+                "end_column": 26,
+                "line": 13
+              },
+              "v": {
+                "column": 20,
+                "end_column": 41,
+                "line": 24
+              }
+            },
+            "reset": {
+              "references": [],
+              "source": {
+                "column": 24,
+                "end_column": 25,
+                "line": 10
+              },
+              "v": {
+                "column": 20,
+                "end_column": 24,
+                "line": 21
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "reg",
+          "source": {
+            "column": 13,
+            "end_column": 16,
+            "line": 10
+          },
+          "usage": "data",
+          "v": {
+            "column": 9,
+            "end_column": 12,
+            "line": 7,
+            "name": "lit"
+          }
+        },
+        "tick": {
+          "domain": "sys",
+          "drivers": {
+            "bind": {
+              "references": [
+                "count"
+              ],
+              "source": {
+                "column": 26,
+                "end_column": 28,
+                "line": 11
+              },
+              "v": {
+                "column": 19,
+                "end_column": 41,
+                "line": 16
+              }
+            }
+          },
+          "lsb": 0,
+          "msb": 0,
+          "role": "let",
+          "source": {
+            "column": 13,
+            "end_column": 17,
+            "line": 11
+          },
+          "usage": "data",
+          "v": {
+            "column": 10,
+            "end_column": 14,
+            "line": 14,
+            "name": "tick"
+          }
+        }
+      },
+      "source": "../eg4/yadan_blink.xum",
+      "v": {
+        "column": 8,
+        "end_column": 19,
+        "line": 1,
+        "name": "yadan_blink"
+      }
+    }
+  },
+  "format": "xumi-rtl-target-map-v1",
+  "options": {
+    "sim_rtl": false,
+    "source_comments": true
+  },
+  "outputs": {
+    "v": {
+      "lines": 27,
+      "sha256": "c94ed9889f05a1c65388319afd32b9f528aaec79f199d32d16e1bb74c1aa63b5"
+    }
+  },
+  "paths": {
+    "yadan_blink": "yadan_blink"
+  },
+  "sources": {
+    "../eg4/yadan_blink.xum": "132416090a155830c9ec8d8d761e804b24da53241f15f7989c7e4b45305573ed"
+  },
+  "target": "v",
+  "timing": {
+    "clock_bindings": [],
+    "clock_relations": "unverified",
+    "clocks": [
+      {
+        "bit": 0,
+        "declared_at": {
+          "column": 8,
+          "end_column": 11,
+          "line": 3
+        },
+        "default_waveform": true,
+        "direction": "input",
+        "fall_ns": "20",
+        "frequency_hz": "25000000",
+        "period_ns": "40",
+        "port": "clk",
+        "rise_ns": "0",
+        "sources": [
+          {
+            "column": 5,
+            "end_column": 10,
+            "file": "core.xumt",
+            "kind": "file",
+            "line": 2
+          }
+        ]
+      }
+    ],
+    "exceptions": [],
+    "format": "xumi-timing-v1",
+    "instance": "yadan_blink",
+    "io_budgets": [],
+    "level": "L0",
+    "module": "yadan_blink",
+    "parameters": {
+      "BLINK_HZ": 2,
+      "CLK_HZ": 25000000
+    },
+    "requirements": [
+      {
+        "defined_at": {
+          "column": 20,
+          "end_column": 26,
+          "line": 2
+        },
+        "expected_hz": "25000000",
+        "kind": "frequency_equal",
+        "operand": "CLK_HZ",
+        "port": "clk",
+        "source": {
+          "column": 5,
+          "end_column": 12,
+          "file": "core.xumt",
+          "kind": "file",
+          "line": 3
+        }
+      }
+    ],
+    "scenario": "default",
+    "source": "../eg4/yadan_blink.xum",
+    "sta": "not_run",
+    "unconstrained_clocks": [],
+    "unconstrained_io": [
+      "key_n",
+      "led"
+    ]
+  },
+  "timing_files": [
+    {
+      "file": "core.xumt",
+      "sha256": "2cceb66742912e628f5af260032d5f78ca5f848eac1b63fce05f0c81cd93267b"
+    }
+  ],
+  "top": "yadan_blink"
+}
