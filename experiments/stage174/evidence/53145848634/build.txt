@@ -1,0 +1,14 @@
+suite=174-default
+baseline=2006bbf611ee7723cc9726d88fe56b2218eee9e78e02ef5fb9eb57fb9b7be6ef
+candidate=e2dc457365f91896c62c1bc51d64aff0e8930c64dea46927ddc0268158ec242d
+run=53145848634/1
+rustc 1.99.0 (b940084d7 2026-09-28)
+binary: rustc
+commit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4
+commit-date: 2026-09-28
+host: x86_64-unknown-linux-gnu
+release: 1.99.0
+LLVM version: 23.1.1
+cargo 1.99.0 (5f94df478 2026-08-27)
+cargo build --locked --release --bin xumi
+RUSTFLAGS=
