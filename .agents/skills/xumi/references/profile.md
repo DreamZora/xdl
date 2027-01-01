@@ -1,0 +1,15 @@
+# 为同一电路选择面积或时序
+
+在已有可用器件数据、引脚表和完整约束的 [implement 工程](implement.md)中，将 `CONFIG`、`DEVICE`、`PINS` 分别设为配置名、器件目录和引脚表路径。固定输入和种子，只换档位和输出目录：
+
+```sh
+"$x" implement xumi.toml --config "$CONFIG" --device-data "$DEVICE" \
+  --pins "$PINS" --seed 1 --opt area-2 --out build-area
+"$x" implement xumi.toml --config "$CONFIG" --device-data "$DEVICE" \
+  --pins "$PINS" --seed 1 --opt timing-2 --out build-timing
+```
+
+- `area-1`、`area-2`、`area-3` 越往后越优先省资源，三级先比资源压力。时序紧时用 `timing-1`、`timing-2`、`timing-3`，三级先保最紧端点的相对余量。
+- `balanced-1` 比两项之和，`balanced-2` 比平方和，`balanced-3` 先比最紧一项。换档不会增加流水级，也不会放宽硬约束。只有一个合格方案时，九档应选同一个。
+- 在 `report.json` 的 `optimization` 中核对生效档位、来源和修订。用 `winner` 与 `runner_up` 对应到 `candidates[].key`。`winner_minus_runner_up` 只列变化项：`occupied` 为正表示多占资源，`slack_ps` 为正表示该项多出余量。再查 `layout.json` 的实际位置与开关。
+- 若候选没有分数，先查 `rejected` 中的缺项、超限和负裕量。不能删去保持检查或把半周期预算改成整周期来换结果。`witness` 仅用于定位违例。没有适用路径时只比资源；缺少模型不能按无路径处理。检查原始时序覆盖和独立镜像回放后再判断是否满足工程要求。
