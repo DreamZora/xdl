@@ -296,6 +296,97 @@ writes = [{bit = 7, value = true}]
 }
 
 #[test]
+fn ranked_relocation_rechecks_every_cover_and_keeps_new_provenance() {
+    let root = fixture("ranked-lines");
+    let lanes = Path::new("experiments/stage185/hardware/lanes");
+    fs::copy(lanes.join("device.toml"), root.join("part/device.toml")).unwrap();
+    fs::copy(lanes.join("pins.json"), root.join("pins.json")).unwrap();
+    let source = fs::read_to_string(lanes.join("lanes.xum")).unwrap();
+    let moved = format!("// moved\n\n{source}");
+    for (file, code) in [
+        ("old.xum", source.clone()),
+        ("note.xum", moved.clone()),
+        ("edit.xum", moved.replace("a ^ b", "a & b")),
+        ("bad.xum", moved.replace("1000ps", "339ps")),
+    ] {
+        fs::write(root.join(file), code).unwrap();
+    }
+    let flags = ["--opt", "area-3"];
+    let replies = session(
+        &root,
+        &[
+            request("old.xum", "one", &["--opt", "area-3", "--checkpoint"]),
+            request("note.xum", "two", &flags),
+            request("bad.xum", "bad", &flags),
+            request("old.xum", "undo", &flags),
+            request("edit.xum", "and", &flags),
+            request("old.xum", "again", &flags),
+            request(
+                "note.xum",
+                "reloaded",
+                &["--opt", "area-3", "--resume", "one/checkpoint.json"],
+            ),
+        ],
+    );
+    assert_eq!(replies[2]["status"], "failed");
+    assert!(!root.join("bad").exists());
+    for (i, file, dir, byte) in [
+        (0, "old.xum", "one", 0x6e),
+        (1, "note.xum", "two", 0x6e),
+        (3, "old.xum", "undo", 0x6e),
+        (4, "edit.xum", "and", 0x1e),
+        (5, "old.xum", "again", 0x6e),
+        (6, "note.xum", "reloaded", 0x6e),
+    ] {
+        let fresh = once(&root, request(file, &format!("fresh-{dir}"), &flags), None);
+        let reply = &replies[i];
+        assert_eq!(reply["status"], "ok", "{reply}");
+        for key in [
+            "optimization",
+            "sources",
+            "constraints",
+            "timing_analysis",
+            "resources",
+            "pins",
+        ] {
+            assert_eq!(reply[key], fresh[key], "{dir}: {key}");
+        }
+        assert_eq!(
+            reply["optimization"]["candidates"]
+                .as_array()
+                .unwrap()
+                .len(),
+            9
+        );
+        let mut bits = [0; 9];
+        bits[1] = byte;
+        assert_eq!(fs::read(root.join(dir).join("image.bit")).unwrap(), bits);
+        let work = &reply["incremental"];
+        if matches!(i, 1 | 3) {
+            assert_eq!(work["action"], "reuse", "{work}");
+            assert_eq!(work["definitions_rebuilt"], json!(["lanes"]));
+            assert_eq!(work["timing"]["reused_corners"], json!(["bench"]));
+            assert_eq!(work["transfer"]["reused_frames"], 1);
+        } else if i != 0 {
+            assert_eq!(work["action"], "rebuild", "{work}");
+            assert_eq!(work["invalidated"], json!(["ranking"]));
+        }
+    }
+    let line = |i: usize| {
+        replies[i]["constraints"]["clocks"][0]["declared_at"]["line"]
+            .as_u64()
+            .unwrap()
+    };
+    assert_eq!(line(1), line(0) + 2);
+    let saved: Value =
+        serde_json::from_slice(&fs::read(root.join("one/checkpoint.json")).unwrap()).unwrap();
+    assert!(saved["payload"]["state"]["proposal"]
+        .get("ranked")
+        .is_none());
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
 fn rerank_profiles_and_change_timing_requirements() {
     let root = fixture("profiles");
     let lanes = Path::new("experiments/stage185/hardware/lanes");

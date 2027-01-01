@@ -295,7 +295,6 @@ struct Attempt<'a> {
     profile: Option<Profile>,
     controls: Value,
     design: Value,
-    same_build: bool,
 }
 
 impl Attempt<'_> {
@@ -343,7 +342,10 @@ impl Attempt<'_> {
         }
         // A saved winner cannot stand in for a comparison against all current
         // covers. Do not import scores or stale timing coverage from disk.
-        let ranking = prior.ranking.as_ref().filter(|_| self.same_build);
+        let ranking = prior.ranking.as_ref().filter(|_| {
+            self.design["parameters"] == prior.design["parameters"]
+                && self.design["images"] == prior.design["images"]
+        });
         if self.profile.is_some() && ranking.is_none() {
             return rebuild(json!(["ranking"]));
         }
@@ -362,6 +364,7 @@ impl Attempt<'_> {
                 }
                 Ok((delivery, reuse))
             }
+            Ok(None) if ranking.is_some() => rebuild(json!(["ranking"])),
             Ok(None) if strict => Err("E_CHECKPOINT: stale mapping or endpoints".into()),
             Err(e) if strict => Err(format!("E_CHECKPOINT: {e}")),
             Ok(None) => rebuild(json!(["topology"])),
@@ -415,9 +418,6 @@ impl Session {
                 timing: &build.timing,
             },
             target,
-            // Project marks a timing hit only when the entire top definition
-            // and its transitive dependencies and constraints were reused.
-            same_build: !build.timing_rebound && build.rebuilt.is_empty(),
             bindings: &bindings,
             pins: &pins,
             profile: opt,
@@ -442,7 +442,9 @@ impl Session {
             Some(State {
                 controls: attempt.controls,
                 design: attempt.design,
-                ranking: opt.map(|_| delivery.optimization.clone()),
+                ranking: opt
+                    .filter(|_| pinned.is_some())
+                    .map(|_| delivery.optimization.clone()),
                 proposal: Proposal::capture(&target.fabric, &mut delivery)
                     .map_err(|e| format!("E_CHECKPOINT: {e}"))?,
             })

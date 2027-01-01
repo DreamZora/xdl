@@ -21,6 +21,8 @@ pub struct Proposal {
     frames: Option<FrameCache>,
     #[serde(skip)]
     timing: Option<TimingCache>,
+    #[serde(skip)]
+    ranked: Option<selection::Covers>,
 }
 
 // A net's key is its driving cell and formal output. A cell's inputs refer to
@@ -127,6 +129,7 @@ impl Proposal {
         Ok(Self {
             mapping: delivery.mapping.clone(),
             frames: delivery.frames.take(),
+            ranked: delivery.ranked.take(),
             timing: fabric
                 .resident
                 .then(|| TimingCache::capture(circuit, layout, &delivery.analysis)),
@@ -145,22 +148,34 @@ impl Proposal {
         repair: Option<(Algorithm, u64)>,
     ) -> Result<Option<(Delivery, Value)>, String> {
         let checks = Checks::new(fabric, bindings)?;
-        let candidates = selection::alternatives(
+        let mut candidates = selection::alternatives(
             view,
             fabric,
             pins,
-            &mut Vec::new(),
-            self.mapping.contains("-arrival").then_some(bindings),
+            (self.ranked.is_some() || self.mapping.contains("-arrival")).then_some(bindings),
         )?;
-        let Some(circuit) = candidates.into_iter().find_map(|(name, circuit)| {
-            if self.mapping == name {
-                Some(circuit)
-            } else if self.mapping.strip_suffix("-replicated") == Some(name.as_str()) {
-                selection::replicate(&circuit)
+        if self
+            .ranked
+            .as_ref()
+            .is_some_and(|prior| prior != &candidates)
+        {
+            return Ok(None);
+        }
+        let direct = &mut candidates.direct;
+        let circuit = if let Some(id) = direct.iter().position(|(name, _)| *name == self.mapping) {
+            if self.ranked.is_some() {
+                direct[id].1.clone()
             } else {
-                None
+                direct.swap_remove(id).1
             }
-        }) else {
+        } else if let Some(circuit) = self
+            .mapping
+            .strip_suffix("-replicated")
+            .and_then(|base| direct.iter().find(|(name, _)| name == base))
+            .and_then(|(_, source)| selection::replicate(source))
+        {
+            circuit
+        } else {
             return Ok(None);
         };
         if circuit.cells.len() != self.cells.len() {
@@ -258,8 +273,94 @@ impl Proposal {
             transfer: transfer.report,
             mapping: self.mapping.clone(),
             optimization: Value::Null,
+            ranked: self.ranked.is_some().then_some(candidates),
             router,
         };
         Ok(Some((delivery, reuse)))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Proposal;
+    use crate::fabric::{
+        description,
+        pir::{Fabric, Synthesis},
+        profile::Profile,
+    };
+
+    #[test]
+    fn changes_outside_the_winner_must_reopen_the_selection() {
+        let part = include_str!("../../../experiments/stage195/pins/device.toml");
+        let source = include_str!("../../../experiments/stage195/pins/mask.xum");
+        let board: serde_json::Value =
+            serde_json::from_str(include_str!("../../../experiments/stage195/pins/pins.json"))
+                .unwrap();
+        let pins = serde_json::from_value(board["pins"].clone()).unwrap();
+        let desc = description::compile(part).unwrap();
+        let fabric = Fabric::from_description(&desc).for_session();
+        let top = crate::compile_with_timing("mask.xum", source, &Default::default(), &[]).unwrap();
+        let view = Synthesis {
+            design: &top.design,
+            timing: &top.timing,
+        };
+        let mut delivery = view
+            .run_indexed(
+                &fabric,
+                &desc.bindings,
+                &pins,
+                1,
+                Some(Profile::Timing3),
+                None,
+            )
+            .unwrap();
+        assert_eq!(delivery.mapping, "compact-arrival");
+        let mut prior = Proposal::capture(&fabric, &mut delivery).unwrap();
+        let hit = |p: &Proposal| {
+            p.reconsider(&view, &fabric, &desc.bindings, &pins, None)
+                .unwrap()
+                .is_some()
+        };
+        assert!(hit(&prior));
+        {
+            let covers = prior.ranked.as_mut().unwrap();
+            let losing = covers
+                .direct
+                .iter_mut()
+                .find(|(name, _)| name == "compact")
+                .unwrap();
+            let cell = losing
+                .1
+                .cells
+                .iter_mut()
+                .find(|cell| cell.kind == "lut")
+                .unwrap();
+            cell.params[0] ^= 1;
+        }
+        assert!(!hit(&prior));
+        let direct = &mut prior.ranked.as_mut().unwrap().direct;
+        let losing = direct
+            .iter_mut()
+            .find(|(name, _)| name == "compact")
+            .unwrap();
+        losing
+            .1
+            .cells
+            .iter_mut()
+            .find(|cell| cell.kind == "lut")
+            .unwrap()
+            .params[0] ^= 1;
+        direct.reverse();
+        assert!(!hit(&prior));
+        prior.ranked.as_mut().unwrap().direct.reverse();
+        prior
+            .ranked
+            .as_mut()
+            .unwrap()
+            .conflicts
+            .push("obsolete route".into());
+        assert!(!hit(&prior));
+        prior.ranked.as_mut().unwrap().conflicts.clear();
+        assert!(hit(&prior));
     }
 }

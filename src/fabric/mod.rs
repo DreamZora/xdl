@@ -23,12 +23,12 @@ pub type Wire = u32;
 pub type Write = u32;
 pub type PinMap = BTreeMap<String, String>;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq)]
 pub struct Circuit {
     pub cells: Vec<Cell>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq)]
 pub struct Cell {
     pub name: String,
     pub kind: String,

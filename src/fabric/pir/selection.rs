@@ -53,8 +53,8 @@ pub(super) fn replicate(circuit: &Circuit) -> Option<Circuit> {
     Some(variant)
 }
 
-// Only the selected layout and its cover need survive selection. Never retain
-// a full configuration image or an expanded timing report per trial.
+// Only the selected layout survives selection. Never retain a full
+// configuration image or an expanded timing report per trial.
 struct Choice {
     cover: usize,
     layout: Layout,
@@ -147,19 +147,30 @@ fn legacy_pool_peak(occupied: &BTreeMap<String, u64>, targets: &Targets) -> BigR
         .unwrap_or_else(BigRational::zero)
 }
 
+/// Full ordered inputs to physical search, including failed alternatives.
+/// Replicas are derived deterministically from these direct covers.
+#[derive(PartialEq, Eq)]
+pub(super) struct Covers {
+    pub direct: Vec<(String, Circuit)>,
+    pub conflicts: Vec<String>,
+}
+
 pub(super) fn alternatives(
     view: &Synthesis<'_>,
     fabric: &Fabric<'_>,
     pins: &PinMap,
-    conflicts: &mut Vec<String>,
     timing_bindings: Option<&Value>,
-) -> Result<Vec<(String, Circuit)>, String> {
+) -> Result<Covers, String> {
+    let mut conflicts = Vec::new();
     let mut covers = synth::alternatives(view.design, fabric.device)?;
-    fracture::extend(&mut covers, fabric.device, pins, conflicts);
+    fracture::extend(&mut covers, fabric.device, pins, &mut conflicts);
     if let Some(bindings) = timing_bindings {
         pins::extend(&mut covers, bindings);
     }
-    Ok(covers)
+    Ok(Covers {
+        direct: covers,
+        conflicts,
+    })
 }
 
 pub(super) fn choose(
@@ -173,14 +184,11 @@ pub(super) fn choose(
 ) -> Result<Delivery, String> {
     let device = fabric.device;
     let checks = Checks::new(fabric, bindings)?;
-    let mut conflicts = Vec::new();
-    let mut covers = alternatives(
-        view,
-        fabric,
-        pins,
-        &mut conflicts,
-        profile.map(|_| bindings),
-    )?;
+    let Covers {
+        direct: mut covers,
+        mut conflicts,
+    } = alternatives(view, fabric, pins, profile.map(|_| bindings))?;
+    let initial_conflicts = conflicts.len();
     let rules = checks.rules.as_ref();
     let mut targets = Targets::default();
     let channels = if profile.is_some() {
@@ -269,6 +277,7 @@ pub(super) fn choose(
                     transfer: transfer.report,
                     mapping,
                     optimization: Value::Null,
+                    ranked: None,
                     router,
                 });
             }
@@ -361,7 +370,19 @@ pub(super) fn choose(
         layout,
         router,
     } = choices.swap_remove(winner);
-    let (mapping, circuit) = covers.swap_remove(cover);
+    let (mapping, circuit) = if fabric.resident && cover < direct {
+        covers[cover].clone()
+    } else {
+        covers.swap_remove(cover)
+    };
+    let ranked = fabric.resident.then(|| {
+        covers.truncate(direct);
+        conflicts.truncate(initial_conflicts);
+        Covers {
+            direct: covers,
+            conflicts,
+        }
+    });
     let (checked, analysis, _) = checks.check(
         Mapping {
             fabric,
@@ -382,6 +403,7 @@ pub(super) fn choose(
         transfer: transfer.report,
         mapping,
         optimization: result.report,
+        ranked,
         router,
     })
 }

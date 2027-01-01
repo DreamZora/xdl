@@ -302,6 +302,49 @@ def routing(exe):
     return dict(image=full["image.bit"].hex(), threads=stats, invalid=error, blocked=blocked)
 
 
+def ranked_edits(exe):
+    files = inputs(EXPERIMENTS / "stage185/hardware/fanout", "fanout.xum")
+    original = files.pop("fanout.xum")
+    moved = b"// relocated\n\n" + original
+    flags = ("--opt", "balanced-2")
+    steps = [("first", original), ("note", moved),
+             ("tight", moved.replace(b"1000ps", b"600ps")), ("undo", original)]
+    results = []
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "data").mkdir()
+        for key, data in files.items():
+            (root / key).write_bytes(data)
+        requests = []
+        for name, design in steps:
+            (root / f"{name}.xum").write_bytes(design)
+            requests.append(json.dumps([f"{name}.xum", "--pins", "pins.json", *flags, "--out", name]))
+        run = subprocess.run([*isolate(exe, root), "/xumi", "implement", "--session",
+                              "--device-data", "data"], text=True, capture_output=True,
+                             input="\n".join(requests) + "\n", timeout=60)
+        require(run.returncode == 0, run.stderr)
+        for line, (name, design) in zip(run.stdout.splitlines(), steps, strict=True):
+            report = json.loads(line)
+            if name == "tight":
+                require(report["status"] == "failed" and "no eligible candidate" in report["error"]
+                        and not (root / name).exists(), report)
+                results.append(dict(path=name, rejected="no eligible candidate"))
+                continue
+            fresh, products = build(exe, {**files, f"{name}.xum": design}, *flags)
+            require(products["image.bit"].hex() == "004e4d", name)
+            for item in ("image.bit", "layout.json", "circuit.json"):
+                require((root / name / item).read_bytes() == products[item], (name, item))
+            for key in ("sources", "constraints", "optimization", "timing_analysis"):
+                require(report[key] == fresh[key], (name, key))
+            work = report["incremental"]
+            if name != "first":
+                require(work["action"] == "reuse" and work["timing"]["action"] == "reuse"
+                        and work["transfer"]["reused_frames"] == 1, work)
+            results.append(dict(path=name, incremental=work, image=products["image.bit"].hex(),
+                                ranking=report["optimization"]["winner"]))
+    return results
+
+
 def edits(exe):
     files = inputs(DEMO, "examples/demo.xum", pins="examples/pins.json")
     files = changed(files, DEVICE, b"bits = 8", b"bits = 16")
@@ -370,7 +413,7 @@ def edits(exe):
     for item in ("image.bit", "layout.json", "circuit.json"):
         require(restored[item] == fresh[item], ("moved checkpoint", item))
     require(report["timing_analysis"] == reference["timing_analysis"], "moved checkpoint timing")
-    return dict(session=results, truncated=denied, recovered=state)
+    return dict(session=results, truncated=denied, recovered=state, ranked=ranked_edits(exe))
 
 
 def inspect(exe):
