@@ -1,0 +1,4 @@
+version = 1
+top = "tree_gate"
+source = "tree_gate.xum"
+timing = ["tree_gate.xumt"]

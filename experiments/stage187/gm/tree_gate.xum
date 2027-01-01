@@ -1,0 +1,8 @@
+module tree_gate(in clk: clock, in a: bit, in b: bit, in c: bit, in d: bit, out q: bit) {
+    domain sample = rising(clk) reset none
+    sync sample {
+        reg saved: bit
+        next saved = (a & c) ^ (b | d)
+        drive q = saved
+    }
+}
