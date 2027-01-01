@@ -1,0 +1,26 @@
+{
+  "default": {
+    "image": "084c2a6e195d3b7fd0000000000000001ee1e11ee11e1ee1ff3e",
+    "ram": "ram_hold_16x4:we-high:mask-none",
+    "conflicts": [
+      "both_m: resource 0 occupied by storage",
+      "first_l: resource 2 occupied by write_control",
+      "net 17: no path to wire 24",
+      "net 17: no path to wire 25"
+    ],
+    "blocked": "E_IMPLEMENT: no verified implementation: memory-0-cut-6: $lut25 + $lut26 need 8 distinct signals; both_m + first_l have 6 input wires; memory-0-cut-6: $lut25 + $lut26 need 8 distinct signals; both_m + last_l have 6 input wires; memory-0-cut-6: $lut25 + $lut26 need 8 distinct signals; first_l + both_m have 6 input wires; memory-0-cut-6: $lut25 + $lut26 need 8 distinct signals; first_l + last_l have 6 input wires; memory-0-compact: no feasible placement and routing for this mapping: both_m: resource 0 occupied by storage; first_l: resource 2 occupied by write_control; net 17: no path to wire 24; net 17: no path to wire 25; allow conflicts with exit_l1 at configuration bit 194; memory-0-cut-2: no feasible placement and routing for this mapping: net 1: no path between wire 2 and write_control.I0 on wire 1; memory-0-cut-6: no feasible placement and routing for this mapping: both_m: resource 0 occupied by storage; first_l: resource 2 occupied by first_l; net 7: no path between wire 1 and last_l.I0 on wire 22; net 7: no path between wire 1 and first_l.I0 on wire 22; last_l: resource 3 occupied by last_l; memory-0-compact-swap: no feasible placement and routing for this mapping: net 16: no path between wire 17 and write_control.I0 on wire 1; memory-0-cut-2-swap: no feasible placement and routing for this mapping: net 2: no path between wire 3 and write_control.I0 on wire 1; memory-0-cut-6-swap: no feasible placement and routing for this mapping: both_m: resource 0 occupied by storage; net 6: no path between wire 7 and first_l.I0 on wire 22; net 6: no path between wire 7 and last_l.I0 on wire 22",
+    "overlap": "E_IMPLEMENT: pair.xum:14: words (16x4): cannot prove exclusive read/write; hold mode is not read_old"
+  },
+  "static-orc": {
+    "image": "084c2a6e195d3b7fd0000000000000001ee1e11ee11e1ee1ff3e",
+    "ram": "ram_hold_16x4:we-high:mask-none",
+    "conflicts": [
+      "both_m: resource 0 occupied by storage",
+      "first_l: resource 2 occupied by write_control",
+      "net 17: no path to wire 24",
+      "net 17: no path to wire 25"
+    ],
+    "blocked": "E_IMPLEMENT: no verified implementation: memory-0-cut-6: $lut25 + $lut26 need 8 distinct signals; both_m + first_l have 6 input wires; memory-0-cut-6: $lut25 + $lut26 need 8 distinct signals; both_m + last_l have 6 input wires; memory-0-cut-6: $lut25 + $lut26 need 8 distinct signals; first_l + both_m have 6 input wires; memory-0-cut-6: $lut25 + $lut26 need 8 distinct signals; first_l + last_l have 6 input wires; memory-0-compact: no feasible placement and routing for this mapping: both_m: resource 0 occupied by storage; first_l: resource 2 occupied by write_control; net 17: no path to wire 24; net 17: no path to wire 25; allow conflicts with exit_l1 at configuration bit 194; memory-0-cut-2: no feasible placement and routing for this mapping: net 1: no path between wire 2 and write_control.I0 on wire 1; memory-0-cut-6: no feasible placement and routing for this mapping: both_m: resource 0 occupied by storage; first_l: resource 2 occupied by first_l; net 7: no path between wire 1 and last_l.I0 on wire 22; net 7: no path between wire 1 and first_l.I0 on wire 22; last_l: resource 3 occupied by last_l; memory-0-compact-swap: no feasible placement and routing for this mapping: net 16: no path between wire 17 and write_control.I0 on wire 1; memory-0-cut-2-swap: no feasible placement and routing for this mapping: net 2: no path between wire 3 and write_control.I0 on wire 1; memory-0-cut-6-swap: no feasible placement and routing for this mapping: both_m: resource 0 occupied by storage; net 6: no path between wire 7 and first_l.I0 on wire 22; net 6: no path between wire 7 and last_l.I0 on wire 22",
+    "overlap": "E_IMPLEMENT: pair.xum:14: words (16x4): cannot prove exclusive read/write; hold mode is not read_old"
+  }
+}

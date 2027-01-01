@@ -1,0 +1,62 @@
+{
+  "default": {
+    "image": "6e",
+    "threads": [
+      {
+        "conflict_rounds": 0,
+        "queue_pops": 3,
+        "retained_edges": 0,
+        "reused_edges": 0,
+        "reused_sinks": 0,
+        "searched_sinks": 3,
+        "visited_edges": 3,
+        "whole_retries": 0
+      },
+      {
+        "conflict_rounds": 0,
+        "queue_pops": 3,
+        "retained_edges": 0,
+        "reused_edges": 0,
+        "reused_sinks": 0,
+        "searched_sinks": 3,
+        "visited_edges": 3,
+        "whole_retries": 0
+      }
+    ],
+    "invalid": "E_IMPLEMENT: --threads requires --solver branch",
+    "blocked": {
+      "negotiated": "E_IMPLEMENT: no verified implementation: compact: a: pool bus exceeds capacity 1; compact-swap: net 0: no compatible path from wire 0 to wire 3 with positive polarity",
+      "branch": "E_IMPLEMENT: no verified implementation: compact: a: pool bus exceeds capacity 1; compact-swap: branch search budget exhausted: net 0: no compatible path from wire 0 to wire 3 with positive polarity"
+    }
+  },
+  "static-orc": {
+    "image": "6e",
+    "threads": [
+      {
+        "conflict_rounds": 0,
+        "queue_pops": 3,
+        "retained_edges": 0,
+        "reused_edges": 0,
+        "reused_sinks": 0,
+        "searched_sinks": 3,
+        "visited_edges": 3,
+        "whole_retries": 0
+      },
+      {
+        "conflict_rounds": 0,
+        "queue_pops": 3,
+        "retained_edges": 0,
+        "reused_edges": 0,
+        "reused_sinks": 0,
+        "searched_sinks": 3,
+        "visited_edges": 3,
+        "whole_retries": 0
+      }
+    ],
+    "invalid": "E_IMPLEMENT: --threads requires --solver branch",
+    "blocked": {
+      "negotiated": "E_IMPLEMENT: no verified implementation: compact: a: pool bus exceeds capacity 1; compact-swap: net 0: no compatible path from wire 0 to wire 3 with positive polarity",
+      "branch": "E_IMPLEMENT: no verified implementation: compact: a: pool bus exceeds capacity 1; compact-swap: branch search budget exhausted: net 0: no compatible path from wire 0 to wire 3 with positive polarity"
+    }
+  }
+}

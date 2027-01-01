@@ -1,0 +1,498 @@
+{
+  "default": {
+    "session": [
+      {
+        "path": "start",
+        "image": "6e80",
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": true,
+          "definitions_rebuilt": [
+            "demo"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": false,
+          "from": "none",
+          "invalidated": [
+            "initial"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 2,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 2,
+            "rebuilt_frames": 2,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        }
+      },
+      {
+        "path": "same",
+        "image": "6e80",
+        "incremental": {
+          "action": "reuse",
+          "changed_parameter_bits": {},
+          "checkpoint_written": false,
+          "definitions_rebuilt": [
+            "demo"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": true,
+          "from": "session",
+          "reused_edges": 3,
+          "reused_sites": 4,
+          "rewired_sinks": [],
+          "timing": {
+            "action": "reuse",
+            "reason": "unchanged",
+            "recomputed_corners": [],
+            "recomputed_paths": 0,
+            "reused_corners": [],
+            "reused_paths": 2
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": null,
+            "frames": 2,
+            "invalidated": null,
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 0,
+            "rebuilt_frames": 0,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 2,
+            "reused_frames": 2,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        }
+      },
+      {
+        "path": "changed",
+        "image": "1e80",
+        "incremental": {
+          "action": "reuse",
+          "changed_parameter_bits": {
+            "cell": 3
+          },
+          "checkpoint_written": false,
+          "definitions_rebuilt": [
+            "demo"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": true,
+          "from": "session",
+          "reused_edges": 3,
+          "reused_sites": 4,
+          "rewired_sinks": [],
+          "timing": {
+            "action": "reuse",
+            "reason": "unchanged",
+            "recomputed_corners": [],
+            "recomputed_paths": 0,
+            "reused_corners": [],
+            "reused_paths": 2
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 1,
+            "first_rebuilt_frame": 0,
+            "frames": 2,
+            "invalidated": null,
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 1,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 1,
+            "reused_frames": 1,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        }
+      },
+      {
+        "error": "E_OUTPUT: expected a new named directory: same",
+        "status": "failed"
+      },
+      {
+        "path": "restored",
+        "image": "6e80",
+        "incremental": {
+          "action": "reuse",
+          "changed_parameter_bits": {
+            "cell": 3
+          },
+          "checkpoint_written": false,
+          "definitions_rebuilt": [
+            "demo"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": true,
+          "from": "session",
+          "reused_edges": 3,
+          "reused_sites": 4,
+          "rewired_sinks": [],
+          "timing": {
+            "action": "reuse",
+            "reason": "unchanged",
+            "recomputed_corners": [],
+            "recomputed_paths": 0,
+            "reused_corners": [],
+            "reused_paths": 2
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 1,
+            "first_rebuilt_frame": 0,
+            "frames": 2,
+            "invalidated": null,
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 1,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 1,
+            "reused_frames": 1,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        }
+      },
+      {
+        "path": "resume",
+        "image": "1e80",
+        "incremental": {
+          "action": "reuse",
+          "changed_parameter_bits": {
+            "cell": 3
+          },
+          "checkpoint_written": false,
+          "definitions_rebuilt": [
+            "demo"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": true,
+          "from": "checkpoint",
+          "reused_edges": 3,
+          "reused_sites": 4,
+          "rewired_sinks": [],
+          "timing": {
+            "action": "recompute",
+            "reason": "initial",
+            "recomputed_corners": [],
+            "recomputed_paths": 2,
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 2,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 2,
+            "rebuilt_frames": 2,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        }
+      }
+    ],
+    "truncated": "E_CHECKPOINT: moved.json: EOF while parsing an object at line 1 column 1199",
+    "recovered": {
+      "action": "reuse",
+      "changed_parameter_bits": {
+        "cell": 3
+      },
+      "checkpoint_written": false,
+      "definitions_rebuilt": [
+        "demo"
+      ],
+      "definitions_reused": [],
+      "device_index_reused": false,
+      "from": "checkpoint",
+      "reused_edges": 3,
+      "reused_sites": 4,
+      "rewired_sinks": [],
+      "timing": {
+        "action": "recompute",
+        "reason": "initial",
+        "recomputed_corners": [],
+        "recomputed_paths": 2,
+        "reused_corners": [],
+        "reused_paths": 0
+      }
+    }
+  },
+  "static-orc": {
+    "session": [
+      {
+        "path": "start",
+        "image": "6e80",
+        "incremental": {
+          "action": "rebuild",
+          "checkpoint_written": true,
+          "definitions_rebuilt": [
+            "demo"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": false,
+          "from": "none",
+          "invalidated": [
+            "initial"
+          ],
+          "reused_edges": 0,
+          "reused_sites": 0,
+          "timing": {
+            "action": "recompute",
+            "reason": "rebuild",
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 2,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 2,
+            "rebuilt_frames": 2,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        }
+      },
+      {
+        "path": "same",
+        "image": "6e80",
+        "incremental": {
+          "action": "reuse",
+          "changed_parameter_bits": {},
+          "checkpoint_written": false,
+          "definitions_rebuilt": [
+            "demo"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": true,
+          "from": "session",
+          "reused_edges": 3,
+          "reused_sites": 4,
+          "rewired_sinks": [],
+          "timing": {
+            "action": "reuse",
+            "reason": "unchanged",
+            "recomputed_corners": [],
+            "recomputed_paths": 0,
+            "reused_corners": [],
+            "reused_paths": 2
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": null,
+            "frames": 2,
+            "invalidated": null,
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 0,
+            "rebuilt_frames": 0,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 2,
+            "reused_frames": 2,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        }
+      },
+      {
+        "path": "changed",
+        "image": "1e80",
+        "incremental": {
+          "action": "reuse",
+          "changed_parameter_bits": {
+            "cell": 3
+          },
+          "checkpoint_written": false,
+          "definitions_rebuilt": [
+            "demo"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": true,
+          "from": "session",
+          "reused_edges": 3,
+          "reused_sites": 4,
+          "rewired_sinks": [],
+          "timing": {
+            "action": "reuse",
+            "reason": "unchanged",
+            "recomputed_corners": [],
+            "recomputed_paths": 0,
+            "reused_corners": [],
+            "reused_paths": 2
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 1,
+            "first_rebuilt_frame": 0,
+            "frames": 2,
+            "invalidated": null,
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 1,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 1,
+            "reused_frames": 1,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        }
+      },
+      {
+        "error": "E_OUTPUT: expected a new named directory: same",
+        "status": "failed"
+      },
+      {
+        "path": "restored",
+        "image": "6e80",
+        "incremental": {
+          "action": "reuse",
+          "changed_parameter_bits": {
+            "cell": 3
+          },
+          "checkpoint_written": false,
+          "definitions_rebuilt": [
+            "demo"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": true,
+          "from": "session",
+          "reused_edges": 3,
+          "reused_sites": 4,
+          "rewired_sinks": [],
+          "timing": {
+            "action": "reuse",
+            "reason": "unchanged",
+            "recomputed_corners": [],
+            "recomputed_paths": 0,
+            "reused_corners": [],
+            "reused_paths": 2
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 1,
+            "first_rebuilt_frame": 0,
+            "frames": 2,
+            "invalidated": null,
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 1,
+            "rebuilt_frames": 1,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 1,
+            "reused_frames": 1,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        }
+      },
+      {
+        "path": "resume",
+        "image": "1e80",
+        "incremental": {
+          "action": "reuse",
+          "changed_parameter_bits": {
+            "cell": 3
+          },
+          "checkpoint_written": false,
+          "definitions_rebuilt": [
+            "demo"
+          ],
+          "definitions_reused": [],
+          "device_index_reused": true,
+          "from": "checkpoint",
+          "reused_edges": 3,
+          "reused_sites": 4,
+          "rewired_sinks": [],
+          "timing": {
+            "action": "recompute",
+            "reason": "initial",
+            "recomputed_corners": [],
+            "recomputed_paths": 2,
+            "reused_corners": [],
+            "reused_paths": 0
+          },
+          "transfer": {
+            "changed_crc_frames": 0,
+            "changed_payload_frames": 0,
+            "first_rebuilt_frame": 0,
+            "frames": 2,
+            "invalidated": "cold",
+            "newly_enabled_frames": 0,
+            "rebuilt_bytes": 2,
+            "rebuilt_frames": 2,
+            "rebuilt_records": 0,
+            "replayed_crc_frames": 0,
+            "reused_bytes": 0,
+            "reused_frames": 0,
+            "reused_records": 0,
+            "skipped_frames": 0
+          }
+        }
+      }
+    ],
+    "truncated": "E_CHECKPOINT: moved.json: EOF while parsing an object at line 1 column 1199",
+    "recovered": {
+      "action": "reuse",
+      "changed_parameter_bits": {
+        "cell": 3
+      },
+      "checkpoint_written": false,
+      "definitions_rebuilt": [
+        "demo"
+      ],
+      "definitions_reused": [],
+      "device_index_reused": false,
+      "from": "checkpoint",
+      "reused_edges": 3,
+      "reused_sites": 4,
+      "rewired_sinks": [],
+      "timing": {
+        "action": "recompute",
+        "reason": "initial",
+        "recomputed_corners": [],
+        "recomputed_paths": 2,
+        "reused_corners": [],
+        "reused_paths": 0
+      }
+    }
+  }
+}

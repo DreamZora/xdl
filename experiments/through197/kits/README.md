@@ -98,3 +98,11 @@ bash experiments/through197/kits/images.sh gatemate
 [Actions 53189897422](https://github.com/DreamZora/xumi/actions/runs/53189897422/job/164712613568) 在 [a11470cf](evidence/53189897422/revision.txt) 运行。当慢角入口只声明 `{max = 17}` 时，[普通版](evidence/53189897422/physical/models/default/report.json)与[静态 ORC 版](evidence/53189897422/physical/models/static-orc/report.json)在 12 项中均只缺 `sampled.hold`。建立余量仍为 9869 ps；不能把 17 ps 同时当作最小延迟。选档拒绝，恢复原始双界后保持余量为 38 ps，镜像回到 `0f`。直接读声明与编制包交接的结果一致。
 
 每套另通过九组实际交付，独立读回 [iCE40 30 份](evidence/53189897422/physical/ice40/paired.json)和 [GateMate 18 份](evidence/53189897422/physical/gatemate/paired.json)。[两套原件](evidence/53189897422/physical.tar.xz)与技能的[解释器](evidence/53189897422/skill-default.log)、[静态 ORC](evidence/53189897422/skill-static-orc.log)结果分别留存。受测修订还没有上述换脚后换档的新增检查。
+
+## 换脚后换档、窄读和传输块 · 53194172077
+
+[Actions 53194172077](https://github.com/DreamZora/xumi/actions/runs/53194172077/job/164726201715) 在 [`133e66d2`](evidence/53194172077/revision.txt) 的普通版和静态 ORC 版均通过。每套对四包各自的 48 份镜像重复独立读回。下面的新增验证不扩张原分母：
+
+- [HX8K](evidence/53194172077/physical/ice40/paired.json) 与 [CCGM1A1](evidence/53194172077/physical/gatemate/paired.json) 的 `repin` 稿各自逐档报告无早晚场景，没有胜者和最小违例见证；撤回后电路、布局、镜像和报告逐字节恢复。两器件、两构建共 36 次预期拒绝、4 次恢复。
+- [异宽分量选择](evidence/53194172077/physical/features/asymmetric.json)每套一块 512 × 18 写、1024 × 9 读，镜像恢复、2,060 次显式事件和 136 项合成时序检查符合预期。最后六个样本是 210、73、211、211、256、0；错误几何与不同步选择分别被拒。
+- 1,260 字节[分块传输](../../../docs/stage-191.md)在[两套程序](evidence/53194172077/physical.tar.xz)中分别检出 8 种坏镜像和 3 种错误声明。此前的 2,847 字节九档帧仍逐项核对。另见[普通版](evidence/53194172077/physical/models/default/report.json)、[静态版](evidence/53194172077/physical/models/static-orc/report.json)及[两套](evidence/53194172077/skill-default.log)[技能记录](evidence/53194172077/skill-static-orc.log)。
