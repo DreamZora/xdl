@@ -1,0 +1,19 @@
+version = 1
+top = "line_head"
+source = "line_head.xum"
+libs = ["sample_pair.xum", "ink_span.xum"]
+timing = ["head.xumt"]
+
+[implementation]
+opt = "balanced-2"
+
+[[config]]
+name = "print"
+
+[[config]]
+name = "preview"
+implementation = { opt = "area-1" }
+
+[[config]]
+name = "inspection"
+implementation = { opt = "timing-2" }

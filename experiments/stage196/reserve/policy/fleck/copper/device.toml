@@ -1,0 +1,356 @@
+schema = 2
+part = "sedge"
+package = "card_four"
+revision = "reed_bank_1"
+requires = ["register", "logic", "routing", "scenarios", "pools"]
+bits = 56
+wires = [
+  "rim", "dock", "spur", "pond", "bus",
+  "k_in", "a_in", "a_out", "k_lag", "b_in", "b_out",
+  "f0", "b0", "z0", "f1", "b1", "z1", "f2", "b2", "z2",
+  "f3", "b3", "z3", "f4", "b4", "z4"
+]
+resources = [
+  "west", "north", "east", "south", "dip", "curl",
+  "bank0", "bank1", "bank2", "bank3", "bank4"
+]
+pools = { fins = 50 }
+
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+frames = [{source = [0, 7]}]
+
+[modes.bell]
+role = "clock"
+output = "chime"
+
+[modes.pore]
+role = "input"
+output = "drip"
+
+[modes.lip]
+role = "output"
+input = "dew"
+
+[modes.cup]
+role = "register"
+input = "sip"
+clock = "tilt"
+output = "spill"
+edge = "rising"
+
+[modes.leaf]
+role = "logic"
+inputs = ["rib", "vein"]
+output = "tip"
+result = "blade"
+nodes = [{name = "blade", op = "table", address = ["vein", "rib"], offsets = [2, 5, 0, 1]}]
+
+[[sites]]
+name = "whistle"
+mode = "bell"
+x = 0
+y = 2
+pad = "13"
+resources = ["west"]
+pins = {chime = "rim"}
+
+[[sites]]
+name = "intake"
+mode = "pore"
+x = 1
+y = 4
+pad = "8"
+resources = ["north"]
+pins = {drip = "dock"}
+
+[[sites]]
+name = "vent"
+mode = "lip"
+x = 3
+y = 0
+pad = "5"
+resources = ["south"]
+pins = {dew = "spur"}
+
+[[sites]]
+name = "bay"
+mode = "lip"
+x = 7
+y = 2
+pad = "2"
+resources = ["east"]
+pins = {dew = "pond"}
+writes = [{bit = 55, value = true}]
+
+[[sites]]
+name = "cistern"
+mode = "cup"
+x = 1
+y = 3
+resources = ["dip"]
+pins = {sip = "a_in", tilt = "k_in", spill = "a_out"}
+writes = [{bit = 53, value = true}]
+
+[[sites]]
+name = "well"
+mode = "cup"
+x = 1
+y = 1
+resources = ["curl"]
+pins = {sip = "b_in", tilt = "k_lag", spill = "b_out"}
+writes = [{bit = 54, value = true}]
+
+[[sites]]
+name = "peat"
+mode = "leaf"
+x = 2
+y = 2
+resources = ["bank0"]
+pins = {rib = "f0", vein = "b0", tip = "z0"}
+base = 0
+claims = {fins = 2}
+writes = [{bit = 3, value = true}]
+
+[[sites]]
+name = "marl"
+mode = "leaf"
+x = 3
+y = 2
+resources = ["bank1"]
+pins = {rib = "f1", vein = "b1", tip = "z1"}
+base = 8
+claims = {fins = 5}
+writes = [{bit = 11, value = true}]
+
+[[sites]]
+name = "silt"
+mode = "leaf"
+x = 4
+y = 2
+resources = ["bank2"]
+pins = {rib = "f2", vein = "b2", tip = "z2"}
+base = 16
+claims = {fins = 8}
+writes = [{bit = 19, value = true}]
+
+[[sites]]
+name = "sand"
+mode = "leaf"
+x = 5
+y = 2
+resources = ["bank3"]
+pins = {rib = "f3", vein = "b3", tip = "z3"}
+base = 24
+claims = {fins = 11}
+writes = [{bit = 27, value = true}]
+
+[[sites]]
+name = "chalk"
+mode = "leaf"
+x = 6
+y = 2
+resources = ["bank4"]
+pins = {rib = "f4", vein = "b4", tip = "z4"}
+base = 32
+claims = {fins = 14}
+writes = [{bit = 35, value = true}]
+
+[[switches]]
+name = "strike"
+from = "rim"
+to = "k_in"
+writes = [{bit = 48, value = true}]
+
+[[switches]]
+name = "roll"
+from = "rim"
+to = "k_lag"
+writes = [{bit = 49, value = true}]
+
+[[switches]]
+name = "draw"
+from = "dock"
+to = "a_in"
+writes = [{bit = 50, value = true}]
+
+[[switches]]
+name = "pour"
+from = "a_out"
+to = "b_in"
+writes = [{bit = 51, value = true}]
+
+[[switches]]
+name = "vent_out"
+from = "b_out"
+to = "spur"
+writes = [{bit = 52, value = true}]
+
+[[switches]]
+name = "rib0"
+from = "a_out"
+to = "f0"
+writes = [{bit = 4, value = true}]
+
+[[switches]]
+name = "vein0"
+from = "b_out"
+to = "b0"
+writes = [{bit = 6, value = true}]
+
+[[switches]]
+name = "tip0"
+from = "z0"
+to = "bus"
+writes = [{bit = 7, value = true}]
+
+[[switches]]
+name = "rib1"
+from = "a_out"
+to = "f1"
+writes = [{bit = 12, value = true}]
+
+[[switches]]
+name = "vein1"
+from = "b_out"
+to = "b1"
+writes = [{bit = 14, value = true}]
+
+[[switches]]
+name = "tip1"
+from = "z1"
+to = "bus"
+writes = [{bit = 15, value = true}]
+
+[[switches]]
+name = "rib2"
+from = "a_out"
+to = "f2"
+writes = [{bit = 20, value = true}]
+
+[[switches]]
+name = "vein2"
+from = "b_out"
+to = "b2"
+writes = [{bit = 22, value = true}]
+
+[[switches]]
+name = "tip2"
+from = "z2"
+to = "bus"
+writes = [{bit = 23, value = true}]
+
+[[switches]]
+name = "rib3"
+from = "a_out"
+to = "f3"
+writes = [{bit = 28, value = true}]
+
+[[switches]]
+name = "vein3"
+from = "b_out"
+to = "b3"
+writes = [{bit = 30, value = true}]
+
+[[switches]]
+name = "tip3"
+from = "z3"
+to = "bus"
+writes = [{bit = 31, value = true}]
+
+[[switches]]
+name = "rib4"
+from = "a_out"
+to = "f4"
+writes = [{bit = 36, value = true}]
+
+[[switches]]
+name = "vein4"
+from = "b_out"
+to = "b4"
+writes = [{bit = 38, value = true}]
+
+[[switches]]
+name = "tip4"
+from = "z4"
+to = "bus"
+writes = [{bit = 39, value = true}]
+
+[[switches]]
+name = "creek"
+from = "bus"
+to = "pond"
+claims = {fins = 1}
+writes = [{bit = 43, value = true}]
+
+[[switches]]
+name = "reach"
+from = "bus"
+to = "pond"
+claims = {fins = 4}
+writes = [{bit = 40, value = true}]
+
+[[switches]]
+name = "cut"
+from = "bus"
+to = "pond"
+claims = {fins = 7}
+writes = [{bit = 44, value = true}]
+
+[[switches]]
+name = "weir"
+from = "bus"
+to = "pond"
+claims = {fins = 10}
+writes = [{bit = 42, value = true}]
+
+[[switches]]
+name = "chute"
+from = "bus"
+to = "pond"
+claims = {fins = 13}
+writes = [{bit = 41, value = true}]
+
+[scenarios]
+source = "Sedge reed bank 1 / single digital envelope / ps"
+hold_scale_ps = 20
+pulse_scale_ps = 1000
+
+[scenarios.corners.fog.cells]
+bell.comb.PAD.chime = [10, 15]
+pore.comb.PAD.drip = [15, 25]
+lip.comb.dew.PAD = [25, 60]
+cup.tcq.spill = [22, 45]
+cup.setup.sip = 20
+cup.hold.sip = 7
+cup.pulse.tilt = [90, 110]
+leaf.comb.rib.tip = [25, 45]
+leaf.comb.vein.tip = [19, 40]
+
+[scenarios.corners.fog.switches]
+strike = [10, 15]
+roll = [14, 20]
+draw = [17, 30]
+pour = [28, 50]
+vent_out = [30, 60]
+rib0 = [20, 30]
+rib1 = [20, 30]
+rib2 = [20, 30]
+rib3 = [20, 30]
+rib4 = [20, 30]
+vein0 = [16, 20]
+vein1 = [16, 20]
+vein2 = [16, 20]
+vein3 = [16, 20]
+vein4 = [16, 20]
+tip0 = [25, 630]
+tip1 = [25, 290]
+tip2 = [25, 186]
+tip3 = [25, 116]
+tip4 = [25, 100]
+creek = [35, 980]
+reach = [35, 420]
+cut = [35, 240]
+weir = [35, 160]
+chute = [35, 120]
