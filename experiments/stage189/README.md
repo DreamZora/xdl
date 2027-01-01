@@ -15,3 +15,8 @@
 [OpenROAD #11751](https://github.com/The-OpenROAD-Project/OpenROAD/issues/11751) 在 OpenSTA 80fbbb29 报告了条件下降弧屏蔽默认上升弧；[OpenSTA #431](https://github.com/The-OpenROAD-Project/OpenSTA/pull/431) 新增 `search_icg_tied_enable`，[OpenROAD #11791](https://github.com/The-OpenROAD-Project/OpenROAD/pull/11791) 更新到 [f7febae3](https://github.com/The-OpenROAD-Project/OpenSTA/blob/f7febae3/search/Sim.cc)。原修订按输出沿集合决定整组是否停用；Xumi 应逐沿选择，不借用该项目源码。固定使能为高，仅给下降沿加条件时延，上升沿仍按默认值到达两端，且能算出建立和保持；拿走默认弧应检出缺少上升沿。关门与时延未知分开。
 
 另按[厂商判据](../../docs/studies/fabric-vendors.md#时钟先决定能到哪再核对频率与失锁)核验共享区域轨满、错 bank、同频但 500 MHz VCO 越界、失钟后保留或撤销锁定、切换复位和反馈；用 [EG4 判据](../../docs/studies/fabric-eg4-yadan.md)核验 24 MHz 除 3 后的 8 MHz 鉴相输入。异步控制脚必须按实际边沿分别查恢复和移除。未贯通的真实模式、独立 STA、图像恢复或实例实验证据按未验登记。旧包仍按[各自的缺项](../fabric/timing.md)处理。
+
+## 追加判据：物理控制和硬乘法
+
+- 同一时钟 200，上升 10，下降 90。异步高有效复位的释放预算相对上升沿为 10..30；输入 PAD 为 5..12，至异步脚 6..17，捕获时钟 14..22；恢复 11，移除 4。预期恢复 `200 + 14 − 30 − 12 − 17 − 11 = 144`，移除 `10 + 5 + 6 − 22 − 4 = −5`。释放是下降沿，参考时钟仍是上升沿；改为低有效只改变释放极性。删除移除、改错控制脚或省略外部释放预算时不能签收。同步复位预算不得拿来替换它。
+- 多输出组合硬块按每个输入到每个输出查表；仅删一条高位输出所需的弧时低位结果不得变化，高位必须保留缺项。不得从乘法位权推定另一个物理模式不存在该弧。
