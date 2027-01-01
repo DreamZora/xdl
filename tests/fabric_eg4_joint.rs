@@ -187,9 +187,9 @@ fn check_initial_placements(desc: &Description, original: &Circuit, pads: &PinMa
         let mask = bytes[25] >> 5;
         assert_eq!(bytes[25] & 31, 0);
         assert!(truth(&bytes, mask));
-        for (position, block) in bytes[..24].chunks_exact(8).enumerate() {
+        for (position, block) in bytes[..24].as_chunks::<8>().0.iter().enumerate() {
             if mask != 4 >> position {
-                assert_eq!(block, [0; 8]);
+                assert_eq!(*block, [0; 8]);
             }
         }
         actual.push(mask);
