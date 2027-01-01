@@ -1,0 +1,414 @@
+//! Physical edits through the actual driver. The three-pad byte is read as a
+//! truth table and three selectors, independently of the placement report.
+use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
+use std::{
+    fmt::Write as _,
+    fs,
+    io::Write as _,
+    path::{Path, PathBuf},
+    process::{Command, Stdio},
+};
+
+const DEVICE: &str = include_str!("../experiments/stage184/description/device.toml");
+const PINS: &str = include_str!("../experiments/stage184/description/examples/pins.json");
+const XOR: &str = include_str!("../experiments/stage184/description/examples/demo.xum");
+
+fn fixture(name: &str) -> PathBuf {
+    let root = std::env::temp_dir().join(format!("xumi-edits-{name}-{}", std::process::id()));
+    fs::create_dir(&root).unwrap();
+    fs::create_dir(root.join("part")).unwrap();
+    fs::write(root.join("part/device.toml"), DEVICE).unwrap();
+    fs::write(root.join("pins.json"), PINS).unwrap();
+    fs::write(root.join("demo.xum"), XOR).unwrap();
+    fs::write(root.join("and.xum"), XOR.replace('^', "&")).unwrap();
+    root
+}
+
+fn request(top: &str, out: &str, flags: &[&str]) -> Vec<String> {
+    [top, "--pins", "pins.json", "--out", out]
+        .into_iter()
+        .chain(flags.iter().copied())
+        .map(str::to_owned)
+        .collect()
+}
+
+fn once(root: &Path, args: Vec<String>, error: Option<&str>) -> Value {
+    let output = Command::new(env!("CARGO_BIN_EXE_xumi"))
+        .env_clear()
+        .current_dir(root)
+        .args(["implement", "--device-data", "part"])
+        .args(&args)
+        .output()
+        .unwrap();
+    let message = String::from_utf8_lossy(&output.stderr);
+    assert_eq!(
+        output.status.success(),
+        error.is_none(),
+        "{args:?}: {message}"
+    );
+    if let Some(error) = error {
+        assert!(message.contains(error), "{message}");
+        assert!(output.stdout.is_empty());
+        assert!(!root.join(&args[4]).exists());
+        Value::Null
+    } else {
+        serde_json::from_slice(&output.stdout).unwrap()
+    }
+}
+
+fn session(root: &Path, requests: &[Vec<String>]) -> Vec<Value> {
+    let mut child = Command::new(env!("CARGO_BIN_EXE_xumi"))
+        .env_clear()
+        .current_dir(root)
+        .args(["implement", "--session", "--device-data", "part"])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let mut input = child.stdin.take().unwrap();
+    writeln!(input, "not JSON").unwrap();
+    for args in requests {
+        writeln!(input, "{}", json!(args)).unwrap();
+    }
+    drop(input);
+    let output = child.wait_with_output().unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let mut replies = serde_json::Deserializer::from_slice(&output.stdout).into_iter::<Value>();
+    assert_eq!(replies.next().unwrap().unwrap()["status"], "failed");
+    let results = replies.map(Result::unwrap).collect::<Vec<_>>();
+    assert_eq!(results.len(), requests.len(), "{results:?}");
+    results
+}
+
+fn checksum(bytes: impl AsRef<[u8]>) -> String {
+    let mut result = String::new();
+    for b in Sha256::digest(bytes) {
+        write!(result, "{b:02x}").unwrap();
+    }
+    result
+}
+
+#[test]
+fn edits_rebind_sources_and_recover_the_last_publication() {
+    let root = fixture("truth");
+    fs::write(root.join("lines.xum"), format!("\n\n{XOR}")).unwrap();
+    fs::write(root.join("invalid.xum"), "module demo(").unwrap();
+    fs::write(
+        root.join("xumi.toml"),
+        "version=1\ntop='demo'\nsource='demo.xum'\n",
+    )
+    .unwrap();
+    let replies = session(
+        &root,
+        &[
+            request("xumi.toml", "one", &["--checkpoint"]),
+            request("lines.xum", "two", &[]),
+            request("and.xum", "three", &[]),
+            request("invalid.xum", "retry", &[]),
+            request("demo.xum", "three", &[]),
+            request("and.xum", "retry", &[]),
+            request("demo.xum", "four", &[]),
+            request("demo.xum", "newseed", &["--seed", "2"]),
+            request("demo.xum", "bad", &["--threads", "2"]),
+            request("demo.xum", "still", &["--seed", "2"]),
+        ],
+    );
+    for (i, top, out, expected) in [
+        (0, "xumi.toml", "one", 0x6e),
+        (1, "lines.xum", "two", 0x6e),
+        (2, "and.xum", "three", 0x1e),
+        (5, "and.xum", "retry", 0x1e),
+        (6, "demo.xum", "four", 0x6e),
+    ] {
+        let receipt = &replies[i];
+        assert_eq!(receipt["status"], "ok", "{receipt}");
+        assert_eq!(receipt["incremental"]["device_index_reused"], i != 0);
+        if i != 0 {
+            assert_eq!(receipt["incremental"]["action"], "reuse", "{receipt}");
+            assert_eq!(receipt["incremental"]["reused_edges"], 3);
+        }
+        let path = root.join(out);
+        assert_eq!(path.join("checkpoint.json").exists(), i == 0);
+        assert_eq!(fs::read(path.join("image.bit")).unwrap(), [expected]);
+        let clean = format!("{out}-clean");
+        let reference = once(&root, request(top, &clean, &[]), None);
+        for file in ["layout.json", "circuit.json", "image.bit"] {
+            assert_eq!(
+                fs::read(path.join(file)).unwrap(),
+                fs::read(root.join(&clean).join(file)).unwrap()
+            );
+        }
+        for key in [
+            "timing_analysis",
+            "sources",
+            "constraints",
+            "pins",
+            "resources",
+        ] {
+            assert_eq!(receipt[key], reference[key], "{out}: {key}");
+        }
+    }
+    for i in [3, 4, 8] {
+        assert_eq!(replies[i]["status"], "failed");
+    }
+    assert_eq!(
+        replies[2]["incremental"]["changed_parameter_bits"]["cell"],
+        3
+    );
+    assert_eq!(
+        replies[5]["incremental"]["definitions_reused"],
+        json!(["demo"])
+    );
+    assert_eq!(
+        replies[6]["incremental"]["changed_parameter_bits"]["cell"],
+        3
+    );
+    assert_eq!(replies[7]["incremental"]["invalidated"], json!(["seed"]));
+    assert_eq!(replies[9]["incremental"]["action"], "reuse");
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+fn checkpoint_is_a_proposal_not_a_trusted_answer() {
+    let root = fixture("resume");
+    once(&root, request("demo.xum", "first", &["--checkpoint"]), None);
+    let saved = fs::read(root.join("first/checkpoint.json")).unwrap();
+    let good: Value = serde_json::from_slice(&saved).unwrap();
+    let path = root.join("moved.json");
+    let resume = ["--resume", "moved.json"];
+    let bad = || {
+        once(
+            &root,
+            request("demo.xum", "again", &resume),
+            Some("E_CHECKPOINT"),
+        );
+    };
+    fs::write(&path, &saved[..saved.len() / 2]).unwrap();
+    bad();
+    for key in ["version", "sha256"] {
+        let mut altered = good.clone();
+        altered[key] = if key == "version" {
+            json!(99)
+        } else {
+            json!("bad")
+        };
+        fs::write(&path, altered.to_string()).unwrap();
+        bad();
+    }
+    for field in ["index", "outputs", "edge"] {
+        let mut altered = good.clone();
+        let input = &mut altered["payload"]["state"]["proposal"]["cells"]["a"];
+        match field {
+            "index" => input["index"] = json!(4_000_000u32),
+            "outputs" => input["outputs"]["O"] = json!([]),
+            _ => input["outputs"]["O"][0]["invert"] = json!(true),
+        }
+        // Deliberately supply a matching transport checksum for a bad route.
+        altered["sha256"] = json!(checksum(altered["payload"].to_string()));
+        fs::write(&path, altered.to_string()).unwrap();
+        let reply = session(
+            &root,
+            &[
+                request("demo.xum", "start", &[]),
+                request("demo.xum", "again", &resume),
+                request("and.xum", "after", &[]),
+            ],
+        );
+        assert_eq!(reply[1]["status"], "failed");
+        let message = reply[1]["error"].as_str().unwrap();
+        assert!(
+            message.contains("E_CHECKPOINT") && !message.contains("integrity"),
+            "{message}"
+        );
+        assert_eq!(reply[2]["incremental"]["action"], "reuse");
+        assert!(!root.join("again").exists());
+        for out in ["start", "after"] {
+            fs::remove_dir_all(root.join(out)).unwrap();
+        }
+    }
+    fs::write(&path, saved).unwrap();
+    let packet = DEVICE.replace("frames = [{source", "frames = [\n{prefix = [165], source");
+    fs::write(root.join("part/device.toml"), packet).unwrap();
+    let result = once(&root, request("and.xum", "again", &resume), None);
+    assert_eq!(result["incremental"]["action"], "reuse");
+    assert_eq!(
+        fs::read(root.join("again/image.bit")).unwrap(),
+        [0xa5, 0x1e]
+    );
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+fn parallel_switch_order_delay_and_missing_edge_invalidate_the_old_path() {
+    let root = fixture("switches");
+    let dev = root.join("part/device.toml");
+    let negative = r#"
+[[switches]]
+name = "opposite"
+from = "east"
+to = "south"
+invert = true
+delay_ps = 3
+writes = [{bit = 7, value = true}]
+"#;
+    let original = format!("{DEVICE}{negative}");
+    fs::write(&dev, &original).unwrap();
+    once(&root, request("demo.xum", "one", &["--checkpoint"]), None);
+    let resume = ["--resume", "one/checkpoint.json"];
+    let (declarations, switches) = DEVICE.split_once("[[switches]]").unwrap();
+    let reordered = format!("{declarations}{negative}\n[[switches]]{switches}");
+    let delayed = DEVICE.replacen("delay_ps = 7", "delay_ps = 110", 1);
+    for (output, replacement) in [("moved", reordered), ("corner", delayed)] {
+        fs::write(&dev, replacement).unwrap();
+        let receipt = once(&root, request("demo.xum", output, &resume), None);
+        assert_eq!(receipt["incremental"]["invalidated"], json!(["device"]));
+        let reference = once(
+            &root,
+            request("demo.xum", &format!("{output}-full"), &[]),
+            None,
+        );
+        assert_eq!(receipt["timing_analysis"], reference["timing_analysis"]);
+        assert_eq!(
+            fs::read(root.join(output).join("image.bit")).unwrap(),
+            [0x6e]
+        );
+    }
+    let missing = format!(
+        "{declarations}{negative}\n[[switches]]{}",
+        switches.split_once("[[switches]]").unwrap().1
+    );
+    fs::write(&dev, missing).unwrap();
+    once(
+        &root,
+        request("demo.xum", "retry", &resume),
+        Some("E_IMPLEMENT"),
+    );
+    fs::write(&dev, original).unwrap();
+    let receipt = once(&root, request("demo.xum", "retry", &resume), None);
+    assert_eq!(receipt["incremental"]["action"], "reuse");
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+fn rerank_profiles_and_change_timing_requirements() {
+    let root = fixture("profiles");
+    let lanes = Path::new("experiments/stage185/hardware/lanes");
+    for file in ["device.toml", "lanes.xum", "pins.json"] {
+        fs::copy(
+            lanes.join(file),
+            root.join(if file == "device.toml" {
+                "part/device.toml"
+            } else {
+                file
+            }),
+        )
+        .unwrap();
+    }
+    let source = fs::read_to_string(root.join("lanes.xum")).unwrap();
+    fs::write(root.join("relaxed.xum"), source.replace("1000ps", "2000ps")).unwrap();
+    let replies = session(
+        &root,
+        &[
+            request("lanes.xum", "one", &["--opt", "area-3"]),
+            request("lanes.xum", "two", &["--opt", "timing-3"]),
+            request("relaxed.xum", "three", &["--opt", "timing-3"]),
+            request("relaxed.xum", "repeat", &["--opt", "timing-3"]),
+        ],
+    );
+    assert_eq!(
+        replies[1]["incremental"]["invalidated"],
+        json!(["opt"]),
+        "{replies:?}"
+    );
+    assert_eq!(replies[2]["incremental"]["invalidated"], json!(["timing"]));
+    assert_eq!(replies[3]["incremental"]["action"], "reuse");
+    assert_eq!(replies[3]["optimization"], replies[2]["optimization"]);
+    for (dir, index) in [("one", 1), ("two", 4)] {
+        let mut bytes = [0; 9];
+        bytes[index] = 0x6e;
+        assert_eq!(fs::read(root.join(dir).join("image.bit")).unwrap(), bytes);
+    }
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+fn branch_solver_preserves_a_trunk_and_rolls_back_an_unreachable_load() {
+    let root = fixture("branches");
+    fs::remove_file(root.join("part/device.toml")).unwrap();
+    // The first two bits select a -> trunk -> q. s can either take b
+    // (third bit) or the trunk (fourth). No branch leads from b to q.
+    let graph = [
+        0u32, 4, 3, 1, 1, 4, 2, 3, 1, 3, 1, 3, 3, 1, 5, 4, 3, 3, 1, 7,
+    ]
+    .into_iter()
+    .flat_map(u32::to_le_bytes)
+    .collect::<Vec<_>>();
+    let device = json!({
+        "schema":1,"part":"fan","package":"four","revision":"1",
+        "wires":5,"bits":8,"ones":[], "lut_inputs":2, "switches_sha256":checksum(&graph),
+        "recipe":{"order":"msb","crc":"ccitt_false","frames":[{"source":[0,1]}]},
+        "sites":[
+            {"name":"A","kind":"input","x":0,"y":0,"pad":"1","resources":[1],"pins":{"O":0}},
+            {"name":"B","kind":"input","x":0,"y":1,"pad":"2","resources":[2],"pins":{"O":1}},
+            {"name":"Q","kind":"output","x":2,"y":0,"pad":"3","resources":[3],"pins":{"I":2}},
+            {"name":"S","kind":"output","x":2,"y":1,"pad":"4","resources":[4],"pins":{"I":3}}
+        ]
+    });
+    let pins = json!({"part":"fan","package":"four","pins":{"a":"1","b":"2","q":"3","s":"4"}});
+    fs::write(root.join("part/device.json"), device.to_string()).unwrap();
+    fs::write(root.join("part/switches.bin"), graph).unwrap();
+    fs::write(root.join("pins.json"), pins.to_string()).unwrap();
+    let mut swapped = pins;
+    swapped["pins"]["q"] = json!("4");
+    swapped["pins"]["s"] = json!("3");
+    fs::write(root.join("swapped.json"), swapped.to_string()).unwrap();
+    for (name, q, s) in [("begin", "a", "b"), ("fan", "a", "a"), ("fail", "b", "b")] {
+        fs::write(root.join(format!("{name}.xum")),format!(
+            "module fan(in a: bit, in b: bit, out q: bit, out s: bit) {{\n drive q = {q}\n drive s = {s}\n}}\n"
+        )).unwrap();
+    }
+    let branch = ["--solver", "branch", "--threads", "2"];
+    let mut other = request("fan.xum", "swapped", &branch);
+    other[2] = "swapped.json".into();
+    let replies = session(
+        &root,
+        &[
+            request("begin.xum", "first", &branch),
+            request("fan.xum", "edited", &branch),
+            request("fail.xum", "fault", &branch),
+            request("fan.xum", "recovered", &branch),
+            other,
+            request("fan.xum", "solver", &["--solver", "negotiated"]),
+        ],
+    );
+    assert_eq!(replies[1]["incremental"]["action"], "repair", "{replies:?}");
+    assert_eq!(replies[1]["router"]["reused_edges"], 2);
+    assert_eq!(replies[1]["router"]["reused_sinks"], 1);
+    assert_eq!(replies[1]["router"]["searched_sinks"], 1);
+    assert_eq!(replies[2]["status"], "failed");
+    assert!(!root.join("fault").exists());
+    assert_eq!(replies[3]["incremental"]["action"], "reuse");
+    assert_eq!(replies[4]["incremental"]["invalidated"], json!(["pins"]));
+    assert_eq!(
+        replies[5]["incremental"]["invalidated"],
+        json!(["pins", "solver"])
+    );
+    for (dir, byte) in [
+        ("first", 0xe0),
+        ("edited", 0xd0),
+        ("recovered", 0xd0),
+        ("swapped", 0xd0),
+        ("solver", 0xd0),
+    ] {
+        assert_eq!(fs::read(root.join(dir).join("image.bit")).unwrap(), [byte]);
+    }
+    let reference = once(&root, request("fan.xum", "full", &branch), None);
+    assert_eq!(replies[1]["timing_analysis"], reference["timing_analysis"]);
+    fs::remove_dir_all(root).unwrap();
+}

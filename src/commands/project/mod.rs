@@ -2,7 +2,7 @@
 mod boundaries;
 mod build;
 mod delivery;
-pub(crate) use delivery::{plan, protect_output, snapshot, Request};
+pub(crate) use delivery::{plan, protect_output, snapshot, snapshot_in, Request};
 mod imports;
 mod manifest;
 mod matrix;

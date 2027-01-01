@@ -349,11 +349,28 @@ pub(crate) fn snapshot(
     locked: bool,
     tests: Option<bool>,
 ) -> std::result::Result<(Files, Build, Value), String> {
+    snapshot_in(
+        manifest,
+        config,
+        extensions,
+        locked,
+        tests,
+        &mut Project::default(),
+    )
+}
+
+pub(crate) fn snapshot_in(
+    manifest: &Path,
+    config: Option<&str>,
+    extensions: &[PathBuf],
+    locked: bool,
+    tests: Option<bool>,
+    project: &mut Project,
+) -> std::result::Result<(Files, Build, Value), String> {
     let opts = options(manifest, config, extensions, locked);
     let selected = Selection::read(&opts).map_err(|e| e.0.to_string())?;
-    let mut project = Project::default();
     let (build, summary) = selected
-        .prepare(&mut project, tests)
+        .prepare(project, tests)
         .map_err(|e| e.0.to_string())?;
     let files = selected.files();
     let mut result = selected.into_plan(config);

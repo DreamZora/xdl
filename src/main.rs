@@ -535,10 +535,20 @@ impl DesignArgs {
     }
 
     fn snapshot_outputs(
+        self,
+        top: String,
+        output: Option<&str>,
+        sidecar: Option<&str>,
+    ) -> Result<(Files, Build), String> {
+        self.snapshot_in(top, output, sidecar, &mut Project::default())
+    }
+
+    fn snapshot_in(
         mut self,
         top: String,
         output: Option<&str>,
         sidecar: Option<&str>,
+        project: &mut Project,
     ) -> Result<(Files, Build), String> {
         let extensions = extensions::load(&self.package_dirs, &mut self.libraries)?;
         if let Some(registry) = &extensions {
@@ -560,13 +570,8 @@ impl DesignArgs {
             extensions,
             output: output.map(str::to_owned),
         };
-        let (build, _) = files.build_with_overlay(
-            &mut Project::default(),
-            &self.params,
-            std::iter::empty(),
-            None,
-            sidecar,
-        )?;
+        let (build, _) =
+            files.build_with_overlay(project, &self.params, std::iter::empty(), None, sidecar)?;
         Ok((files, build))
     }
 

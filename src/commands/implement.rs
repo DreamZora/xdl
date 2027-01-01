@@ -1,25 +1,35 @@
 //! Native physical delivery: no subprocess, script, or external intermediate.
-use super::{digest, project};
+mod checkpoint;
+use super::{device, digest, project};
 use crate::extensions::output::{output_error, Staging};
 use crate::{DesignArgs, Files};
+use checkpoint::State;
 use serde::Deserialize;
 use serde_json::{json, Value};
+use std::cell::OnceCell;
 use std::collections::BTreeMap;
 use std::fs;
+use std::io::{self, BufRead, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use xumi::fabric::{
     description::Description,
-    pir::{Delivery, Synthesis},
+    interface,
+    pir::{incremental::Proposal, Algorithm, Delivery, Fabric, Synthesis},
     profile::Profile,
     timing::ClockPlan,
     PinMap,
 };
-use xumi::project::Build;
+use xumi::project::{Build, Project};
 
 const HELP: &str =
     "Usage: xumi implement TOP.xum [design options] | MANIFEST.toml [--config NAME] [--locked]
        --device-data DIR --pins PINS.json [--seed N] [--opt PROFILE] --out NEW_DIR
+       [--solver negotiated | --solver branch [--threads N]] [--checkpoint] [--resume FILE]
+       xumi implement --session --device-data DIR
+Session: one JSON array of arguments per line, omitting implement and --device-data.
+The checked device stays fixed until EOF. Only a published result replaces the last
+candidate. Save checkpoint.json alongside the image with --checkpoint.
 Profiles: area-1..3, balanced-1..3, timing-1..3. Explicit optimization requires
 complete models for applicable paths. Check device data with xumi device check DIR.
 Read named, compiled or legacy device data. The pin file names the part, package
@@ -35,6 +45,7 @@ struct Constraints {
     #[serde(deserialize_with = "xumi::fabric::unique_pins")]
     pins: PinMap,
     clock_plan: Option<ClockPlan>,
+    interfaces: Option<interface::Bindings>,
 }
 
 struct Request {
@@ -47,15 +58,23 @@ struct Request {
     out: PathBuf,
     seed: u64,
     opt: Option<Profile>,
+    solver: Option<Algorithm>,
+    checkpoint: bool,
+    resume: Option<PathBuf>,
 }
 
 impl Request {
-    fn parse(mut args: impl Iterator<Item = String>) -> Result<Self, String> {
+    fn parse(
+        mut args: impl Iterator<Item = String>,
+        pinned: Option<&Path>,
+    ) -> Result<Self, String> {
         let mut design = DesignArgs::default();
         let (mut top, mut config, mut data, mut pins, mut out, mut seed) =
-            (None, None, None, None, None, None);
+            (None, None, pinned.map(Path::to_owned), None, None, None);
         let mut locked = false;
         let mut opt = None;
+        let (mut solver, mut threads, mut resume) = (None, None, None);
+        let mut checkpoint = false;
         while let Some(arg) = args.next() {
             let mut take = || {
                 args.next()
@@ -69,6 +88,18 @@ impl Request {
                         take()?
                             .parse()
                             .map_err(|e: String| format!("E_IMPLEMENT: {e}"))?,
+                    );
+                }
+                "--checkpoint" if !checkpoint => checkpoint = true,
+                "--resume" if resume.is_none() => resume = Some(PathBuf::from(take()?)),
+                "--solver" if solver.is_none() => solver = Some(take()?),
+                "--threads" if threads.is_none() => {
+                    threads = Some(
+                        take()?
+                            .parse::<usize>()
+                            .ok()
+                            .filter(|&n| n > 0)
+                            .ok_or("E_IMPLEMENT: --threads requires a positive count")?,
                     );
                 }
                 "--device-data" if data.is_none() => data = Some(PathBuf::from(take()?)),
@@ -97,7 +128,21 @@ impl Request {
                 out.display()
             ));
         }
+        let solver = match solver.as_deref() {
+            Some("branch") => Some(Algorithm::Branch {
+                threads: threads.unwrap_or(1),
+            }),
+            _ if threads.is_some() => {
+                return Err("E_IMPLEMENT: --threads requires --solver branch".into())
+            }
+            Some("negotiated") => Some(Algorithm::Negotiated),
+            None => None,
+            _ => return Err("E_IMPLEMENT: expected --solver negotiated or branch".into()),
+        };
         Ok(Self {
+            solver,
+            resume,
+            checkpoint,
             top,
             design,
             config,
@@ -110,7 +155,7 @@ impl Request {
         })
     }
 
-    fn snapshot(&self) -> Result<(Files, Build, Value), String> {
+    fn snapshot(&self, cache: &mut Project) -> Result<(Files, Build, Value), String> {
         let first = self
             .out
             .ancestors()
@@ -126,7 +171,7 @@ impl Request {
             let (files, build) =
                 design
                     .clone()
-                    .snapshot_outputs(self.top.clone(), Some(dest), None)?;
+                    .snapshot_in(self.top.clone(), Some(dest), None, cache)?;
             return Ok((files, build, Value::Null));
         }
         if !design.params.is_empty()
@@ -140,12 +185,13 @@ impl Request {
             return Err("E_IMPLEMENT: declare design inputs in the project".into());
         }
         let dirs: Vec<_> = design.package_dirs.iter().map(PathBuf::from).collect();
-        let (files, build, plan) = project::snapshot(
+        let (files, build, plan) = project::snapshot_in(
             Path::new(&self.top),
             self.config.as_deref(),
             &dirs,
             self.locked,
             None,
+            cache,
         )?;
         project::protect_output(&plan, dest).map_err(|e| format!("E_OUTPUT: {e}"))?;
         Ok((files, build, plan))
@@ -172,12 +218,12 @@ impl Request {
         }))
     }
 
-    fn load(&self, plan: &Value) -> Result<(Description, PinMap, Value), String> {
-        let read = |path: &Path| fs::read(path).map_err(|e| format!("{}: {e}", path.display()));
-        let constraints: Constraints = serde_json::from_slice(&read(&self.pins)?)
-            .map_err(|e| format!("{}: {e}", self.pins.display()))?;
-        let (mut desc, identity, metadata_id) = super::device::load(&self.data)?;
-        let device = &desc.device;
+    fn bind(&self, plan: &Value, target: &Target<'_>) -> Result<(PinMap, Value), String> {
+        let bytes = fs::read(&self.pins).map_err(|e| format!("{}: {e}", self.pins.display()))?;
+        let constraints: Constraints =
+            serde_json::from_slice(&bytes).map_err(|e| format!("{}: {e}", self.pins.display()))?;
+        let device = target.fabric.device;
+        let mut bindings = target.bindings.clone();
         if constraints.part != device.part || constraints.package != device.package {
             return Err(format!(
                 "target part/package mismatch: pins require {}-{}, data describes {}-{}",
@@ -185,18 +231,22 @@ impl Request {
             ));
         }
         if let Some(clock_plan) = constraints.clock_plan {
-            if desc.bindings.is_null() {
+            if bindings.is_null() {
                 return Err("clock_plan requires named device data with timing scenarios".into());
             }
-            desc.bindings["clock_plan"] = json!(clock_plan);
+            bindings["clock_plan"] = json!(clock_plan);
         }
+        if let Some(requests) = constraints.interfaces {
+            interface::bind(&mut bindings, &constraints.pins, requests)?;
+        }
+        let metadata_id = target.metadata_id;
         let target = &plan["lock"]["target"];
         if let Some(name) = target["selected"]["device"].as_str() {
             let config = &target["packages"][name]["config"];
             for (key, actual) in [
                 ("part", &device.part),
                 ("package", &device.package),
-                ("fabric_sha256", &metadata_id),
+                ("fabric_sha256", metadata_id),
             ] {
                 if let Some(expected) = config.get(key) {
                     if expected.as_str() != Some(actual.as_str()) {
@@ -207,8 +257,301 @@ impl Request {
                 }
             }
         }
-        Ok((desc, constraints.pins, identity))
+        Ok((constraints.pins, bindings))
     }
+}
+
+struct Target<'a> {
+    fabric: Fabric<'a>,
+    bindings: &'a Value,
+    identity: &'a Value,
+    metadata_id: &'a String,
+    physical_id: OnceCell<String>,
+}
+
+impl<'a> Target<'a> {
+    fn new((desc, identity, metadata_id): &'a (Description, Value, String)) -> Self {
+        Self {
+            fabric: Fabric::new(&desc.device, &desc.graph),
+            bindings: &desc.bindings,
+            identity,
+            metadata_id,
+            physical_id: OnceCell::new(),
+        }
+    }
+}
+
+struct Attempt<'a> {
+    req: &'a Request,
+    view: Synthesis<'a>,
+    target: &'a Target<'a>,
+    bindings: &'a Value,
+    pins: &'a PinMap,
+    profile: Option<Profile>,
+    controls: Value,
+    design: Value,
+    same_build: bool,
+}
+
+impl Attempt<'_> {
+    fn choose(&self, prior: Option<&State>) -> Result<(Delivery, Value), String> {
+        let req = self.req;
+        let fabric = &self.target.fabric;
+        let rebuild = |reason: Value| {
+            let delivery = self.view.run_indexed(
+                fabric,
+                self.bindings,
+                self.pins,
+                req.seed,
+                self.profile,
+                req.solver,
+            )?;
+            Ok((
+                delivery,
+                json!({"action":"rebuild","invalidated":reason,
+                "reused_edges":0,"reused_sites":0}),
+            ))
+        };
+        let saved;
+        let prior = if let Some(path) = &req.resume {
+            let (state, matches) = self.target.resume(path)?;
+            if !matches {
+                return rebuild(json!(["device"]));
+            }
+            saved = state;
+            &saved
+        } else if let Some(prior) = prior {
+            prior
+        } else {
+            return rebuild(json!(["initial"]));
+        };
+        let changed = self
+            .controls
+            .as_object()
+            .expect("physical controls")
+            .keys()
+            .filter(|key| self.controls[*key] != prior.controls[*key])
+            .collect::<Vec<_>>();
+        if !changed.is_empty() {
+            return rebuild(json!(changed));
+        }
+        // A saved winner cannot stand in for a comparison against all current
+        // covers. Do not import scores or stale timing coverage from disk.
+        let ranking = prior.ranking.as_ref().filter(|_| self.same_build);
+        if self.profile.is_some() && ranking.is_none() {
+            return rebuild(json!(["ranking"]));
+        }
+        let repair = req
+            .solver
+            .filter(|_| req.resume.is_none())
+            .map(|s| (s, req.seed));
+        let strict = req.resume.is_some() && prior.design == self.design;
+        match prior
+            .proposal
+            .reconsider(&self.view, fabric, self.bindings, self.pins, repair)
+        {
+            Ok(Some((mut delivery, reuse))) => {
+                if let Some(report) = ranking {
+                    delivery.optimization = report.clone();
+                }
+                Ok((delivery, reuse))
+            }
+            Ok(None) if strict => Err("E_CHECKPOINT: stale mapping or endpoints".into()),
+            Err(e) if strict => Err(format!("E_CHECKPOINT: {e}")),
+            Ok(None) => rebuild(json!(["topology"])),
+            Err(e) => rebuild(json!(["proposal", e])),
+        }
+    }
+}
+
+#[derive(Default)]
+struct Session {
+    project: Project,
+    previous: Option<State>,
+}
+
+impl Session {
+    fn deliver(&mut self, req: Request, pinned: Option<&Target<'_>>) -> Result<String, String> {
+        let mut draft = self.project.clone();
+        let (files, build, project) = req.snapshot(&mut draft)?;
+        for notice in build.notices() {
+            eprintln!("{notice}");
+        }
+        let design = build.simulation_design().map_err(|e| files.diagnostic(e))?;
+        let profile = req.profile(&project)?;
+        let data_error = |e| format!("E_DEVICE_DATA: {e}");
+        let loaded;
+        let local;
+        let target = if let Some(target) = pinned {
+            target
+        } else {
+            loaded = device::load(&req.data).map_err(data_error)?;
+            local = Target::new(&loaded);
+            &local
+        };
+        let (pins, bindings) = req.bind(&project, target).map_err(data_error)?;
+        let constraints = build.timing_json();
+        let sources = build
+            .source_files()
+            .map(|(p, s)| (p, digest(s)))
+            .collect::<BTreeMap<_, _>>();
+        let images = build
+            .images()
+            .iter()
+            .map(|(p, s)| (p, digest(s)))
+            .collect::<BTreeMap<_, _>>();
+        let opt = profile.map(|p| p.0);
+        let incremental = pinned.is_some() || req.checkpoint || req.resume.is_some();
+        let attempt = Attempt {
+            req: &req,
+            view: Synthesis {
+                design: &design,
+                timing: &build.timing,
+            },
+            target,
+            // Project marks a timing hit only when the entire top definition
+            // and its transitive dependencies and constraints were reused.
+            same_build: !build.timing_rebound && build.rebuilt.is_empty(),
+            bindings: &bindings,
+            pins: &pins,
+            profile: opt,
+            controls: if incremental {
+                json!({
+                    "top":build.top, "pins":pins, "clock_plan":bindings["clock_plan"],
+                    "interfaces":bindings["interface_bindings"], "timing":checkpoint::timing_key(&constraints),
+                    "seed":req.seed, "solver":req.solver, "opt":opt
+                })
+            } else {
+                Value::Null
+            },
+            design: if incremental {
+                json!({"sources":sources.values().collect::<Vec<_>>(), "images":images,
+                    "parameters":constraints["parameters"]})
+            } else {
+                Value::Null
+            },
+        };
+        let (delivery, mut reuse) = attempt.choose(self.previous.as_ref())?;
+        let next = if pinned.is_some() || req.checkpoint {
+            Some(State {
+                controls: attempt.controls,
+                design: attempt.design,
+                ranking: opt.map(|_| delivery.optimization.clone()),
+                proposal: Proposal::capture(&target.fabric, &delivery)
+                    .map_err(|e| format!("E_CHECKPOINT: {e}"))?,
+            })
+        } else {
+            None
+        };
+        let Delivery {
+            circuit,
+            layout,
+            analysis,
+            image,
+            mapping,
+            optimization,
+            router,
+        } = delivery;
+        let device = target.fabric.device;
+        let graph = target.fabric.graph;
+        let mut resources = BTreeMap::new();
+        for cell in &circuit.cells {
+            *resources.entry(&cell.kind).or_insert(0usize) += 1;
+        }
+        let mut unknown = 0usize;
+        let mut switches = 0usize;
+        for &(wire, index) in layout.routes.values().flatten() {
+            switches += 1;
+            if graph.edges[wire as usize][index].delay_ps == 0 {
+                unknown += 1;
+            }
+        }
+        let json_error = |e| format!("E_OUTPUT: {e}");
+        let circuit_bytes = serde_json::to_vec(&circuit).map_err(json_error)?;
+        let layout_bytes = serde_json::to_vec(&layout).map_err(json_error)?;
+        let mut report = json!({
+            "schema":1,"status":"ok","implementation":"native","top":build.top,
+            "part":device.part,"package":device.package,"revision":device.revision,
+            "data_sha256":target.identity,"seed":req.seed,"pins":pins,"resources":resources,
+            "project":project["identity"],"config":req.config,"constraints":constraints,
+            "sources":sources,"images":images,
+            "timing_files":build.timing_files().iter().map(|(p,s)|(p,digest(s))).collect::<BTreeMap<_,_>>(),
+            "switches":switches,"unknown_switch_delays":unknown,
+            "image_bytes":image.len(),"image_sha256":digest(&image),
+            "circuit_sha256":digest(&circuit_bytes),"layout_sha256":digest(&layout_bytes),
+            "timing":"not_verified","board":"not_run","independent_readback":"not_run"
+        });
+        report["timing_analysis"] = analysis;
+        if let Some(router) = router {
+            report["router"] = router;
+        }
+        if let Some(solver) = req.solver {
+            report["solver"] = json!(solver);
+        }
+        if device.schema != 1 {
+            report["mapping"] = mapping.into();
+            if !bindings.is_null() {
+                report["device_bindings"] = bindings;
+            }
+        }
+        if let Some((opt, source)) = profile {
+            report["optimization"] = optimization;
+            report["optimization"]["opt"] = json!(opt);
+            report["optimization"]["source"] = source.into();
+        }
+        if incremental {
+            reuse["from"] = json!(if req.resume.is_some() {
+                "checkpoint"
+            } else if self.previous.is_some() {
+                "session"
+            } else {
+                "none"
+            });
+            reuse["device_index_reused"] = json!(self.previous.is_some());
+            reuse["definitions_reused"] = json!(build.reused);
+            reuse["definitions_rebuilt"] = json!(build.rebuilt);
+            reuse["checkpoint_written"] = json!(req.checkpoint);
+            report["incremental"] = reuse;
+        }
+        let receipt = serde_json::to_string(&report).map_err(json_error)?;
+        let stage = Staging::new(&req.out)?;
+        if req.checkpoint {
+            let bytes = target.checkpoint(next.as_ref().expect("checkpoint requested"))?;
+            fs::write(stage.products.join("checkpoint.json"), bytes).map_err(output_error)?;
+        }
+        for (name, bytes) in [
+            ("image.bit", image.as_slice()),
+            ("layout.json", &layout_bytes),
+            ("circuit.json", &circuit_bytes),
+            ("report.json", receipt.as_bytes()),
+        ] {
+            fs::write(stage.products.join(name), bytes).map_err(output_error)?;
+        }
+        stage.publish()?;
+        self.project = draft;
+        self.previous = next;
+        Ok(receipt)
+    }
+}
+
+fn session(data: &Path) -> Result<ExitCode, String> {
+    let loaded = device::load(data).map_err(|e| format!("E_DEVICE_DATA: {e}"))?;
+    let target = Target::new(&loaded);
+    let mut session = Session::default();
+    let mut output = io::stdout().lock();
+    let io_error = |e| format!("E_IO: {e}");
+    for line in io::stdin().lock().split(b'\n') {
+        let bytes = line.map_err(io_error)?;
+        let reply = serde_json::from_slice::<Vec<String>>(&bytes)
+            .map_err(|e| format!("E_REQUEST: {e}"))
+            .and_then(|args| Request::parse(args.into_iter(), Some(data)))
+            .and_then(|req| session.deliver(req, Some(&target)))
+            .unwrap_or_else(|e| json!({"status":"failed","error":e}).to_string());
+        writeln!(output, "{reply}")
+            .and_then(|()| output.flush())
+            .map_err(io_error)?;
+    }
+    Ok(ExitCode::SUCCESS)
 }
 
 pub(super) fn run(args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
@@ -217,81 +560,19 @@ pub(super) fn run(args: impl Iterator<Item = String>) -> Result<ExitCode, String
         println!("{HELP}");
         return Ok(ExitCode::SUCCESS);
     }
-    let req = Request::parse(args)?;
-    let (files, build, project) = req.snapshot()?;
-    for notice in build.notices() {
-        eprintln!("{notice}");
-    }
-    let design = build.simulation_design().map_err(|e| files.diagnostic(e))?;
-    let profile = req.profile(&project)?;
-    let (desc, pins, data) = req
-        .load(&project)
-        .map_err(|e| format!("E_DEVICE_DATA: {e}"))?;
-    let synthesis = Synthesis {
-        design: &design,
-        timing: &build.timing,
-    };
-    let device = &desc.device;
-    let graph = &desc.graph;
-    let Delivery {
-        circuit,
-        layout,
-        analysis,
-        image,
-        mapping,
-        optimization,
-    } = synthesis.run(&desc, &pins, req.seed, profile.map(|p| p.0))?;
-    let mut resources = BTreeMap::new();
-    for cell in &circuit.cells {
-        *resources.entry(&cell.kind).or_insert(0usize) += 1;
-    }
-    let mut unknown = 0usize;
-    let mut switches = 0usize;
-    for &(wire, index) in layout.routes.values().flatten() {
-        switches += 1;
-        if graph.edges[wire as usize][index].delay_ps == 0 {
-            unknown += 1;
+    if args.peek().is_some_and(|arg| arg == "--session") {
+        args.next();
+        if let (Some(flag), Some(dir), None) = (args.next(), args.next(), args.next()) {
+            if flag == "--device-data" {
+                return session(Path::new(&dir));
+            }
         }
+        return Err(format!(
+            "E_IMPLEMENT: expected --session --device-data DIR\n{HELP}"
+        ));
     }
-    let json_error = |e| format!("E_OUTPUT: {e}");
-    let circuit_bytes = serde_json::to_vec(&circuit).map_err(json_error)?;
-    let layout_bytes = serde_json::to_vec(&layout).map_err(json_error)?;
-    let mut report = json!({
-        "schema":1,"status":"ok","implementation":"native","top":build.top,
-        "part":device.part,"package":device.package,"revision":device.revision,
-        "data_sha256":data,"seed":req.seed,"pins":pins,"resources":resources,
-        "project":project["identity"],"config":req.config,"constraints":build.timing_json(),
-        "sources":build.source_files().map(|(p,s)|(p,digest(s))).collect::<BTreeMap<_,_>>(),
-        "images":build.images().iter().map(|(p,s)|(p,digest(s))).collect::<BTreeMap<_,_>>(),
-        "timing_files":build.timing_files().iter().map(|(p,s)|(p,digest(s))).collect::<BTreeMap<_,_>>(),
-        "switches":switches,"unknown_switch_delays":unknown,
-        "image_bytes":image.len(),"image_sha256":digest(&image),
-        "circuit_sha256":digest(&circuit_bytes),"layout_sha256":digest(&layout_bytes),
-        "timing":"not_verified","board":"not_run","independent_readback":"not_run"
-    });
-    report["timing_analysis"] = analysis;
-    if device.schema != 1 {
-        report["mapping"] = mapping.into();
-        if !desc.bindings.is_null() {
-            report["device_bindings"] = desc.bindings;
-        }
-    }
-    if let Some((opt, source)) = profile {
-        report["optimization"] = optimization;
-        report["optimization"]["opt"] = json!(opt);
-        report["optimization"]["source"] = source.into();
-    }
-    let receipt = serde_json::to_string(&report).map_err(json_error)?;
-    let stage = Staging::new(&req.out)?;
-    for (name, bytes) in [
-        ("image.bit", image.as_slice()),
-        ("layout.json", &layout_bytes),
-        ("circuit.json", &circuit_bytes),
-        ("report.json", receipt.as_bytes()),
-    ] {
-        fs::write(stage.products.join(name), bytes).map_err(output_error)?;
-    }
-    stage.publish()?;
+    let req = Request::parse(args, None)?;
+    let receipt = Session::default().deliver(req, None)?;
     println!("{receipt}");
     Ok(ExitCode::SUCCESS)
 }
