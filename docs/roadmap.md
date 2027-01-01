@@ -6,7 +6,7 @@
 
 **两项 P0 并列：冻结程序后只换数据接入新器件；同一电路能按面积、均衡、时序各三级选出更合适的实现。** 第三项硬目标从第一天计量：同等质量下，综合、布局布线、位流生成及完整交付分别快过对应厂家工具。原始方案的对照基线为 [`252ec078`](https://github.com/DreamZora/xumi/tree/252ec078408c053c7e5d897b1291f139a1052c523cfc1aa77fd6dd58c174f4ce)。实施从 `f2976c1e` 起步，保留各实验指定的比较修订。
 
-**[逐阶段验收、复跑命令与缺项](stage-184-197.md)。**  用[具名描述](stage-184-description.md)定义器件，按[工程配置](stage-185-project.md)或 `--opt` 选档，用[独立读回](stage-185-hardware.md)核对实际选择。[实测结果](feedback-results.md#第-184-至-197-阶段)分开列出两族[热改稿](stage-193-results.md)、[整机选档](stage-195-pins.md)、[新料号迁移](stage-194-targets.md)与[厂商对照](stage-197.md)。[独立接入](stage-196-freeze.md)的两方向已分别通过，使用不同冻结点；[72 份修改](stage-196-edits.md)未证明辅助流程提速。真实新增器件、整机九档与厂家同条件判胜尚未完成。以下表格保留原始验收条件。
+**[逐阶段验收、复跑命令与缺项](stage-184-197.md)。**  用[具名描述](stage-184-description.md)定义器件，按[工程配置](stage-185-project.md)或 `--opt` 选档，用[独立读回](stage-185-hardware.md)核对实际选择。[实测结果](feedback-results.md#第-184-至-197-阶段)分开列出两族[热改稿](stage-193-results.md)、[整机选档](stage-195-pins.md)、[新料号迁移](stage-194-targets.md)与[厂商对照](stage-197.md)。[独立接入](stage-196-freeze.md)的两方向已分别通过，使用不同冻结点；[72 份修改](stage-196-edits.md)未证明辅助流程提速。真实新增器件、整机九档与厂家同条件判胜尚未完成。维护者决定本轮[跳过 Efinity 厂商对照](stage-197-efinity.md)，保留 Ti60 的工程、公开验收和复跑说明。该行不计通过。以下表格保留原始验收条件。
 
 [分层物理实现 IR](architecture.md#分层物理实现-ir) · [上游故障与反例](studies/pir-regressions.md) · [架构调研与四包统计](studies/fabric-2027-01-01.md) · [EG4 与 YADAN](studies/fabric-eg4-yadan.md) · [九档判据](studies/fabric-profiles.md) · [厂家比较合同](studies/fabric-benchmark.md) · [F96～F107](language-feedback.md#第-184-至-197-阶段的原始问题)
 

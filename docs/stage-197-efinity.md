@@ -1,6 +1,6 @@
 # Ti60F225C4：设计核验与 Efinity 基准分开
 
-**厂商实现和性能对照均为 `not_run`。** 已有 Efinity 2026.2.305 的安装介质和使用许可；本次在许可范围核对处停止，未启动厂商编译。这不是编译失败、无解或缺少许可证文件的判定。[Xumi 的 25 MHz → 2 Hz 电路](stage-194-ti60.md)已在 Actions 独立复验，从顶层驱动的 RTL 仍不等于厂家已完成布线的芯片。
+**维护者确认没有书面例外，决定跳过 Efinity 2026.2.305 厂商对照。** 该行标记为 `not_run`，保留工程和复跑方法，不计入厂商速度结论。[Xumi 的 25 MHz → 2 Hz 电路](stage-194-ti60.md)已在 Actions 独立复验，从顶层驱动的 RTL 仍不等于厂家已完成布线的芯片。
 
 [公开 Efinity 软件许可](https://www.efinixinc.com/software-license.html)第 2.1 条限定 Efinix 器件设计用途；第 2.3(d) 条限制基准结果的发布、披露及用于其他软件开发。第 2.3(c) 条另有限制，包括逆向分析工具生成的数据；第 1.12、10 条还涉及授权用户和代理接触保密材料的条件。即使是[免费且长期有效的许可](https://www.efinixinc.com/support/sw-maintenance.php)，也不能据此推定可将基准结果用于 Xumi 开发。继续[第 197 阶段对照](../experiments/stage197/efinity/plan.md)前，需由维护者确认是否有适用的另行书面授权，覆盖执行主体、比较、使用及披露范围。授权文件和受限资料留在私有环境。
 

@@ -58,6 +58,6 @@
 | iCE40 UP5K-SG48 | iCEcube2 与可用的 Radiant 分行核实和计时，均未测 |
 | AMD/Xilinx Artix-7 | Vivado 同档 DRC、写位流和增量检查点未测 |
 | Altera Cyclone V | Quartus Prime Standard 的 Fitter、TimeQuest、Assembler、SOF 和分区保留未测 |
-| Efinix Titanium Ti60 | [F225 分频与复位对照输入](stage-194-ti60.md)已验。Efinity 全流程与可独立观测的分段未测，不能从总时间相减推断编码 |
+| Efinix Titanium Ti60 | [F225 分频与复位对照输入](stage-194-ti60.md)已验。按维护者决定[跳过 Efinity 厂商对照](stage-197-efinity.md)，保留工程和普通验证步骤，不计判胜 |
 
 判胜仍按[原始门槛](studies/fabric-benchmark.md#怎样才叫快过厂家)逐厂家、料号、工程、档位、冷暖和分段判断。没有同质量、同机两窗完整配对及无新增失败的证据，就不能判快过厂家。

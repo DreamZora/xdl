@@ -102,7 +102,7 @@ Xumi 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 手动 CI 选 `validation=pir` 跑接口、实际九档镜像和整机压力；`physical-kits` 跑[普通与静态 ORC 两套隔离交付](experiments/through197/kits/README.md)。选 `targets` 后按[专项范围](.github/targets/README.md#在-actions-运行)分测两族。`196` 复跑[首批工程](docs/stage-196-independent.md)、[第二批工程](docs/stage-196-fresh.md)、[扫描线工程](docs/stage-196-policy.md)和[原始答卷及错稿](experiments/stage196ai/REPLAY.md)。`holdout` 可单跑扫描线工程；公开回归不计独立样本。`ai196` 按[独立修改协议](experiments/stage196ai/host/README.md)先预检再派题，答卷评分期间不移动受测分支。
 
-[安路 EG4S20NG88 与 YADAN](docs/studies/fabric-eg4-yadan.md)为首个新增器件和实板候选。维护者有板，实测未执行；核准连接、恢复方案和操作授权后才可单独上板。获准的本机例外限断网隔离的 TD 数据研究、TD 与 Efinity 厂商对照和各自的同机比较，Xumi 仍取自对应修订的 Actions 构建。只用正常工具入口和可读数据，隔离环境不挂实物设备。安装、许可、受限数据及原始报告不进入仓库或公开 CI。按[对照入口](experiments/stage197/tdinit/README.md)隔离两份输入，禁止把厂商位流用作原生生产的预制外围。
+[安路 EG4S20NG88 与 YADAN](docs/studies/fabric-eg4-yadan.md)为首个新增器件和实板候选。维护者有板，实测未执行；核准连接、恢复方案和操作授权后才可单独上板。获准的本机例外限断网隔离的 TD 数据研究与同机对照，Xumi 仍取自对应修订的 Actions 构建。按维护者决定跳过 [Efinity 厂商对照](docs/stage-197-efinity.md)，保留 Ti60 工程与公开验证。只用正常工具入口和可读数据，隔离环境不挂实物设备。安装、许可、受限数据及原始报告不进入仓库或公开 CI。按[对照入口](experiments/stage197/tdinit/README.md)隔离两份输入，禁止把厂商位流用作原生生产的预制外围。
 
 [第 173～183 阶段](docs/roadmap.md#第-173-至-183-阶段)的[联合验收](docs/stage-183.md)分开记录原生生产、独立镜像恢复、外部对照和[独立修改](docs/stage-183-ai.md)。**iCE40 和 GateMate 均按无板卡条件验收。** 不采购、不安排上板；实板烧写、上电启动与电气行为记为 `not_run`，不阻塞数字验收。按[分项判据](docs/roadmap.md#第-173-至-183-阶段的共同验收)分别核对模型、布线、时序和位流。[器件复验](.github/targets/README.md)用手动 CI 的 `validation=targets` 和 `target_scope` 选择，183 的保留题只在候选冻结后运行。文件解包成功不能代替解码后行为回放。
 
