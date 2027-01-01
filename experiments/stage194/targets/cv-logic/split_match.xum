@@ -1,0 +1,7 @@
+module split_match[KEY: nat = 9](
+    in tag: uint[2], in first: uint[3], in second: uint[3],
+    out hit: bit, out reject: bit
+) where KEY < 32 {
+    drive hit = cat(first, tag) == KEY
+    drive reject = cat(second, tag) != 11
+}
