@@ -77,6 +77,21 @@ fn omit_unused_coordinates_and_trim_only_trailing_zeros() {
 }
 
 #[test]
+fn a_frame_condition_does_not_transmit_the_selected_bits() {
+    let missing = msb(json!([{"when":[0,8]}, {"source":[8,1]}]));
+    for byte in [0, 0x80] {
+        assert_eq!(
+            encode(&bits(&[byte, 42]), &missing).unwrap_err(),
+            "unreferenced configuration bit at 0"
+        );
+    }
+
+    let fixed = msb(json!([{"when":[0,8],"source":[0,1]}, {"source":[8,1]}]));
+    assert_eq!(encode(&bits(&[0, 42]), &fixed).unwrap(), [42]);
+    assert_eq!(encode(&bits(&[0x80, 42]), &fixed).unwrap(), [0x80, 42]);
+}
+
+#[test]
 fn lengths_are_byte_counts_without_truncation() {
     let recipe = |n, len| msb(json!([{"length":len, "source":[0,n]}]));
     assert_eq!(encode(&[1; 255 * 8], &recipe(255, 1)).unwrap()[0], 255);
@@ -115,12 +130,17 @@ fn reject_missing_and_invalid_sources_even_in_disabled_records() {
         (json!([{"source":[0,2],"length":3}]), "length field"),
         (
             json!([{"when":[0,16],"data":[0]}]),
-            "no active configuration payload",
+            "unreferenced configuration bit at 0",
         ),
     ] {
         let reason = encode(&config, &msb(frames)).unwrap_err();
         assert!(reason.contains(message), "{reason}");
     }
+    let inactive = msb(json!([{"when":[0,16],"source":[0,2]}]));
+    assert_eq!(
+        encode(&[0; 16], &inactive).unwrap_err(),
+        "no active configuration payload"
+    );
     assert!(serde_json::from_value::<Recipe>(json!({
         "order":"msb", "crc":"ccitt_false", "frames":[{"source":[0,2], "execute":"tool"}]
     }))

@@ -107,9 +107,8 @@ impl Stream {
     }
 }
 
-const CONDITION: u8 = 1;
-const SOURCE: u8 = 2;
-const SENT: u8 = 4;
+const SOURCE: u8 = 1;
+const SENT: u8 = 2;
 
 struct Config<'a> {
     bits: &'a [u8],
@@ -118,7 +117,7 @@ struct Config<'a> {
 }
 
 impl Config<'_> {
-    fn select(&mut self, start: usize, size: usize, usage: u8) -> Result<Range<usize>, String> {
+    fn select(&mut self, start: usize, size: usize) -> Result<Range<usize>, String> {
         let end = start
             .checked_add(size)
             .filter(|&end| end <= self.bits.len() && end > start)
@@ -127,9 +126,6 @@ impl Config<'_> {
             .remaining
             .checked_sub(size)
             .ok_or("configuration scan budget exceeded")?;
-        for flags in &mut self.coverage[start..end] {
-            *flags |= usage;
-        }
         Ok(start..end)
     }
 
@@ -148,7 +144,7 @@ impl Config<'_> {
         }
         let enabled = match frame.when {
             Some((start, size)) => {
-                let range = self.select(start, size, CONDITION)?;
+                let range = self.select(start, size)?;
                 self.bits[range].contains(&1)
             }
             None => true,
@@ -156,8 +152,12 @@ impl Config<'_> {
         let source = match frame.source {
             Some((start, bytes)) => {
                 let size = bytes.checked_mul(8).ok_or("source bit count overflow")?;
+                let range = self.select(start, size)?;
                 let flags = if enabled { SOURCE | SENT } else { SOURCE };
-                Some(self.select(start, size, flags)?)
+                for covered in &mut self.coverage[range.clone()] {
+                    *covered |= flags;
+                }
+                Some(range)
             }
             None => None,
         };
@@ -209,10 +209,10 @@ pub fn encode(bits: &[u8], recipe: &Recipe) -> Result<Vec<u8>, String> {
     }
     let mut sent = false;
     for (at, &flags) in config.coverage.iter().enumerate() {
-        if flags == 0 {
+        if flags & SOURCE == 0 {
             return Err(format!("unreferenced configuration bit at {at}"));
         }
-        if flags & SOURCE != 0 && flags & SENT == 0 && bits[at] != 0 {
+        if flags & SENT == 0 && bits[at] != 0 {
             return Err(format!("omitted nonzero source bit at {at}"));
         }
         sent |= flags & SENT != 0;
