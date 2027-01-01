@@ -49,7 +49,7 @@ def main():
         package = Path(work) / "data"
         package.mkdir()
         with (package / "switches.bin").open("xb") as output:
-            db.write(output, connections)
+            composite = db.write(output, connections)
         with (package / "switches.bin").open("rb") as stream:
             checksum = sha256()
             while chunk := stream.read(1 << 20):
@@ -57,10 +57,10 @@ def main():
         info = {
             "switches_sha256": checksum.hexdigest(),
             "schema": 1, "part": "ccgm1a1", "package": "fbga324",
-            "revision": "peppercorn-1.15-worst_spd", "lut_inputs": 2,
+            "revision": "peppercorn-1.15-worst_spd-composite-1", "lut_inputs": 2,
             "wires": db.count, "bits": layout.BITS, "ones": [],
             "sites": sites, "recipe": layout.recipe(),
-            "timing": cell_timing(timings),
+            "timing": {**cell_timing(timings), "composite": composite},
         }
         with (package / "device.json").open("x", encoding="utf-8") as out:
             json.dump(info, out, separators=(",", ":"))

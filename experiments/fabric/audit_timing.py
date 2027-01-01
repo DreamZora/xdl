@@ -1,5 +1,6 @@
 """Recompute native timing from the selected conductors and real physical pins."""
 from argparse import ArgumentParser
+from array import array
 from collections import Counter, defaultdict
 from functools import cache
 import json
@@ -30,7 +31,30 @@ def add(*values):
     return None if None in values else sum(values)
 
 
-def selected_switches(path, layouts):
+def check_composite(model, degree, structural, unknown):
+    """Check every range against the physical fields, including unused switches."""
+    size = 0
+    for src, count in enumerate(degree):
+        degree[src] = size
+        size += count
+    owners = bytearray(size)
+    check(unknown == 7776, ("uncharacterized IOES arcs", unknown))
+    for label, step, total in (("previous", -1, 324720), ("next", 1, 519552)):
+        check(len(structural[step]) == total, ("unexpected structural arc count", label))
+        for src, n in structural[step]:
+            owners[degree[src] + n] = step + 2
+        last = 0
+        for start, count in model[label]:
+            end = start + count
+            check(start >= last and count > 0 and end <= size and
+                  owners.count(step + 2, start, end) == count,
+                  ("wrong or repeated structural range", label, start, count))
+            owners[start:end] = bytes(count)
+            last = end
+        check(not any(owners), ("missing structural arcs", label))
+
+
+def selected_switches(path, layouts, device):
     """Scan each database once. Retain only edges selected by any workload/seed."""
     wanted = defaultdict(set)
     for layout in layouts:
@@ -38,20 +62,58 @@ def selected_switches(path, layouts):
             for wire, ordinal in tree:
                 wanted[wire].add(ordinal)
     header = Struct("<4I")
-    edges, index = {}, Counter()
+    word = Struct("<I")
+    model = device["timing"].get("composite")
+    if device["revision"] == "peppercorn-1.15-worst_spd-composite-1":
+        check(model is not None, "missing composite timing data")
+    degree = array("I", [0]) * device["wires"]
+    structural = {-1: [], 1: []}
+    unknown = 0
+    edges = {}
     with path.open("rb") as fd, mmap(fd.fileno(), 0, access=ACCESS_READ) as data:
         pos = 0
         while pos < len(data):
             src, dst, flags, count = header.unpack_from(data, pos)
             pos += header.size + count * 4
-            if src in wanted:
-                n = index[src]
-                index[src] += 1
-                if n in wanted[src]:
-                    edges[src, n] = dst, flags & 0x7fffffff
+            n = degree[src]
+            degree[src] += 1
+            ps, step = flags & 0x7fffffff, 0
+            if model is not None and not ps:
+                # CCGM1A1: independently identify fixed SB_SML inversion and
+                # SB_DRIVE by their actual bit fields, not converter labels.
+                if count == 0 and flags >> 31:
+                    step = -1
+                elif count == 1 and 512 <= (word.unpack_from(data, pos - 4)[0] >> 1) % 896 < 752:
+                    step = 1
+                if step:
+                    structural[step].append((src, n))
+                else:
+                    unknown += 1
+            if src in wanted and n in wanted[src]:
+                edges[src, n] = dst, ps, step
         check(pos == len(data) and len(edges) == sum(map(len, wanted.values())),
               "truncated database or missing selection")
+    if model is not None:
+        check(device["part"] == "ccgm1a1", "unexpected composite timing data")
+        check_composite(model, degree, structural, unknown)
     return edges
+
+
+def attribution(path):
+    """Each selected sink must own the full pair on its own branch."""
+    claims = {i: i + step for i, (_, _, step) in enumerate(path) if step}
+    demand = Counter(claims.values())
+    covered, missing = [], []
+    for i, (hop, ps, _) in enumerate(path):
+        if ps:
+            continue
+        owner = claims.get(i)
+        if (owner is not None and 0 <= owner < len(path)
+                and path[owner][1] > 0 and demand[owner] == 1):
+            covered.append([hop, path[owner][0]])
+        else:
+            missing.append(hop)
+    return covered, missing
 
 
 def routes(cells, sites, layout, edges, drivers):
@@ -61,27 +123,28 @@ def routes(cells, sites, layout, edges, drivers):
         i, pin = drivers[int(net)]
         fanout = defaultdict(list)
         for hop in tree:
-            dst, delay = edges[tuple(hop)]
-            fanout[hop[0]].append((dst, delay, hop))
-        todo = [(sites[i]["pins"][pin], 0, 0, [])]
+            dst, delay, step = edges[tuple(hop)]
+            fanout[hop[0]].append((dst, hop, delay, step))
+        todo = [(sites[i]["pins"][pin], 0, [])]
         while todo:
-            wire, ps, count, missing = todo.pop()
+            wire, ps, path = todo.pop()
             check(wire not in totals, ("multiple drivers", wire))
-            totals[wire] = int(net), ps, count, missing
-            for dst, delay, hop in fanout.pop(wire, []):
-                todo.append((dst, ps + delay, count + 1, missing if delay else missing + [hop]))
+            totals[wire] = int(net), ps, path
+            for dst, hop, delay, step in fanout.pop(wire, []):
+                todo.append((dst, ps + delay, path + [(hop, delay, step)]))
         check(not fanout, ("disconnected switches", net))
     result = {}
     for i, cell in enumerate(cells):
         for pin, net in cell["inputs"].items():
             j, source = drivers[net]
             wire = sites[i]["pins"][pin]
-            owner, delay, count, missing = totals[wire]
+            owner, delay, path = totals[wire]
             check(owner == net, ("wrong driver", net, wire))
+            covered, missing = attribution(path)
             result[i, pin] = {
                 "net": net, "from": j, "from_pin": source, "to": i, "to_pin": pin,
                 "wire": wire, "delay_ps": None if missing else delay,
-                "switches": count, "missing": missing,
+                "switches": len(path), "missing": missing, "covered": covered,
             }
     return result
 
@@ -116,10 +179,12 @@ def cell_arcs(cells, library):
     return expected
 
 
-def verify_rows(analysis, wires, arcs):
+def verify_rows(analysis, wires, arcs, composite):
     for row in analysis["routes"]:
         key = row["to"], row["to_pin"]
         expected = wires[key]
+        if not composite and "covered_steps" not in analysis["coverage"]:
+            row = {"covered": [], **row}
         check(all(row[k] == v for k, v in expected.items()), ("route", row, expected))
     check(Counter((r["to"], r["to_pin"]) for r in analysis["routes"]) == Counter(wires.keys()),
           "duplicate or omitted sink")
@@ -189,7 +254,7 @@ def verify_paths(cells, drivers, wires, arcs, analysis, period):
             total = add(delay, wire["delay_ps"], final)
             expected[i, pin, group, total is None] = total
 
-    counts, statuses = Counter(), Counter()
+    counts, statuses, same_clock = Counter(), Counter(), Counter()
     worst = None
     for path in analysis["paths"]:
         i, pin = path["to"], path["to_pin"]
@@ -253,10 +318,12 @@ def verify_paths(cells, drivers, wires, arcs, analysis, period):
               ("incorrect path class or budget", category, values, path))
         counts[category] += 1
         statuses[status] += 1
-        if category == "same_clock" and total is not None:
-            worst = total if worst is None else max(worst, total)
+        if category == "same_clock":
+            same_clock[status] += 1
+            if total is not None:
+                worst = total if worst is None else max(worst, total)
     check(not expected, ("unreported path", list(expected.items())[:4]))
-    return counts, statuses, worst
+    return counts, statuses, same_clock, worst
 
 
 def check_library(part, lib):
@@ -294,7 +361,8 @@ def audit(root, name, seed, device, layout, edges):
     drivers = {net: (i, pin) for i, cell in enumerate(cells) for pin, net in cell["outputs"].items()}
     wires = routes(cells, sites, layout, edges, drivers)
     arcs = cell_arcs(cells, device["timing"]["cells"])
-    verify_rows(summary, wires, arcs)
+    composite = "composite" in device["timing"]
+    verify_rows(summary, wires, arcs, composite)
     # Keep these anchor periods independent of the design report. The two
     # clocks on the product fixture have equal periods but unrelated domains.
     period = {"ccgm1a1": 100_000, "hx1k": 40_000, "hx8k": 10_000, "up5k": 50_000}[part]
@@ -303,12 +371,16 @@ def audit(root, name, seed, device, layout, edges):
               for r in report["constraints"]["clocks"]}
     interval = (str(period // 1000), "0", str(period // 2000))
     check(actual == dict.fromkeys(ports, interval), ("incorrect primary timing", name, actual))
-    classes, statuses, worst = verify_paths(cells, drivers, wires, arcs, summary, period)
+    classes, statuses, same_clock, worst = verify_paths(cells, drivers, wires, arcs, summary, period)
     counts = dict(routes=len(wires), missing_routes=sum(w["delay_ps"] is None for w in wires.values()),
                   arcs=len(arcs), missing_arcs=sum(delay is None for delay in arcs.values()),
                   paths=sum(classes.values()), missing_paths=sum(p["delay_ps"] is None for p in summary["paths"]),
                   negative_slack=statuses["negative_slack"], unconstrained=statuses["unconstrained"],
                   classes=dict(classes))
+    if composite or "covered_steps" in summary["coverage"]:
+        counts["covered_steps"] = sum(len(w["covered"]) for w in wires.values())
+    if composite:
+        check(worst is not None, ("no complete same-clock path", name, seed))
     check(all(summary["coverage"][k] == v for k, v in counts.items()), ("wrong coverage", counts))
     check(classes["same_clock"] and classes["input"] and classes["output"] and classes["clock"],
           ("no registered, port or clock witness", name, classes))
@@ -319,6 +391,10 @@ def audit(root, name, seed, device, layout, edges):
         check(kinds[PRODUCT] == 1 and classes["cross_clock"], "missing DSP or clock crossing")
     missing = Counter(cells[i]["kind"] + "." + arc for (i, arc, _, _), ps in arcs.items() if ps is None)
     return dict(case=name, seed=seed, period_ps=period, coverage=counts, statuses=dict(statuses),
+                image_sha256=report["image_sha256"], layout_sha256=report["layout_sha256"],
+                switches_sha256=report["data_sha256"]["switches.bin"],
+                same_clock_estimated=same_clock["estimated"], same_clock_missing=same_clock["missing_delay"],
+                same_clock_negative_slack=same_clock["negative_slack"],
                 missing_arcs_by_type=dict(missing), worst_complete_same_clock_ps=worst)
 
 
@@ -332,7 +408,7 @@ def check_part(data, out, target, names):
             if target != "ccgm1a1-fbga324":
                 root /= "native"
             layouts[root, name, seed] = read(root / "layout.json")
-    edges = selected_switches(data / target / "switches.bin", layouts.values())
+    edges = selected_switches(data / target / "switches.bin", layouts.values(), device)
     cases = []
     for (root, name, seed), layout in layouts.items():
         try:

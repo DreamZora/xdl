@@ -1,5 +1,6 @@
 """Project the routing planes of the 1.15 database into directed selectors."""
 
+from array import array
 from functools import cache
 from struct import Struct
 from sys import intern
@@ -134,6 +135,11 @@ class Database:
         return incoming
 
     def write(self, output, connections):
+        # Keep the raw graph identical. Only the separate timing index records
+        # which structural steps are already charged in a neighboring span.
+        degree = array("I")
+        previous = array("Q")
+        following = array("Q")
         incoming = self._links(connections)
         for y in range(-2, self.device.max_row() + 1):
             for x in range(-2, self.device.max_col() + 1):
@@ -168,6 +174,37 @@ class Database:
                     dst = wires[mux.dst]
                     if wire == dst:
                         raise ValueError(f"self-loop at {x},{y} on {mux.dst}")
+                    if wire >= len(degree):
+                        degree.extend(array("I", [0]) * (self.count - len(degree)))
+                    if delay == 0 and mux.delay == "del_dummy":
+                        # Long-wire enable/phase precedes the measured span.
+                        # The fixed output inverter follows an SB_SML mux.
+                        if mux.dst.startswith("SB_DRIVE.") and mux.visible and len(writes) == 1:
+                            following.append((wire << 32) | degree[wire])
+                        elif (mux.dst.startswith("SB_SML.") and not mux.visible and mux.invert
+                              and mux.src == mux.dst + "_int"):
+                            previous.append((wire << 32) | degree[wire])
+                    degree[wire] += 1
                     n = len(writes)
                     output.write(_RECORDS[n].pack(wire, dst, flags, n, *writes))
                     self.switches += 1
+
+        start = 0
+        for i, count in enumerate(degree):
+            degree[i] = start
+            start += count
+        if start != self.switches or (len(previous), len(following)) != (324720, 519552):
+            raise ValueError("incomplete span or fixed inversion metadata")
+        return {"previous": _ranges(previous, degree), "next": _ranges(following, degree)}
+
+
+def _ranges(steps, offsets):
+    """Coalesce runs in the graph's source-wire and adjacency order."""
+    ranges = []
+    for step in sorted(steps):
+        edge = offsets[step >> 32] + (step & 0xffffffff)
+        if ranges and edge == ranges[-1][0] + ranges[-1][1]:
+            ranges[-1][1] += 1
+        else:
+            ranges.append([edge, 1])
+    return ranges
