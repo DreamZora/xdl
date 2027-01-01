@@ -37,7 +37,7 @@
 
 1. 若指定 `when: [起始位, 位数]`，只在区间有 1 时发出此帧。未发出时连 CRC 也不重置。相邻帧用相同范围即可成组选择。
 2. `reset` 从初值开始校验，然后发出 `prefix`，再按 `length` 写负载的实际字节数（0 表示无长度字段，1 或 2 表示相应数量的大端字节）；`header_checksum` 在此处写 CRC。
-3. 负载是 `data` 字节串与 `source: [起始位, 字节数]` 依次拼接，`trim` 只裁掉尾部连续零字节。所有配置位都要计入来源或条件区间，位值只能是 0 和 1。
+3. 负载是 `data` 字节串与 `source: [起始位, 字节数]` 依次拼接，`trim` 只裁掉尾部连续零字节。所有配置位都要计入来源或条件区间，位值只能是 0 和 1。若某来源含 1，不得用条件帧漏发该位。为限制小包反复展开整库的代价，来源和条件区间累计扫描位数不得超过配置位数的 64 倍（小包保底 65,536 位）。
 4. `checksum` 在负载之后写 CRC；最后发出 `suffix`。三段静态字节串每帧合计不超过 256 字节，器件有效负载来自配置位，不能只指定静态字节。
 
 格式依据：[连续块与校验边界](https://github.com/YosysHQ/icestorm/blob/3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7/icepack/icepack.cc#L432-L608)、[分帧长度与校验边界](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/libgm/src/Bitstream.cpp)、[可选区段](https://github.com/YosysHQ/prjpeppercorn/blob/c9fbd13c7d671a41285d2cc176842a601611ea3e/libgm/src/Die.cpp)。这些程序不参与生产。
