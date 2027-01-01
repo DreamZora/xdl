@@ -1,0 +1,7 @@
+module counter(in clk: clock, in rst: bit, in enable: bit, out q: uint[3]) {
+    sync rising(clk) reset high(rst) {
+        reg count: uint[3] = 0
+        next count = enable ? count +% 1 : count
+        drive q = count
+    }
+}
