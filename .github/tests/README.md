@@ -11,10 +11,11 @@ python3 -B -m experiments.stage5.check_extra --compiler "$x"
 python3 -B -m experiments.stage8a.small --compiler "$x"
 ```
 
-- [工程回放](examples.py)只在宿主读取清单和核对执行计数。每次启动的隔离环境仅有待测程序、系统运行库和只读的 `examples/`、`extensions/`、`stdlib/`；没有 Python、PATH 或网络。系统须允许 bubblewrap 创建用户命名空间。
+- [工程回放](examples.py)在宿主读取清单和核对执行计数。隔离环境仅有待测程序、系统运行库和只读的 `examples/`、`extensions/`、`stdlib/`；没有 Python、PATH 或网络。检查 Blink 的 `--map` 时另挂载临时输出目录，核对 RTL 字节、篡改拒绝与恢复。系统须允许 bubblewrap 创建用户命名空间。
 - 自动发现[示例工程](../../examples/README.md)并运行全部配置；有同名锁则验锁。当前 70 个工程、181 种配置、15,762 行自检，另有两个包只编译。新增显式时钟工程时在脚本中登记事件模式。调整覆盖下限前先查清删掉的用例。
 - [技能检查](../../.agents/skills/xumi/scripts/check-examples.sh)验证内联示例、八个工程、故障定位和恢复。可指定带 LLVM 的程序并在末尾加 `orc`。
 - 后两条命令分别对照双 RTL 和两种直接网表。使用的是当前电路，原始设计只提供端口、时钟和状态预算。实际比对 14 个电路的 36 组配置及嵌套位宽探针。
+- CI 还会运行[映射回读和行为对照](../../experiments/rtl_map/README.md#完整复测)，并用 `resources --verify-map` 核对深度为 3 的 RAM 的四路综合结果。跨修订[配对计时](../../experiments/rtl_map/README.md#复测联合生成耗时)只在手动指定基线时运行。
 
 ## 验证 Xmake 插件归档
 
