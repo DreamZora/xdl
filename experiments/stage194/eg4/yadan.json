@@ -1,0 +1,14 @@
+{
+  "board": "YADAN v1.0.1",
+  "part": "EG4S20NG88",
+  "package": "QFN88",
+  "vccio_mv": {"3": 3300, "5": 3300},
+  "reserved": {"P8": "DONE"},
+  "bindings": {
+    "clk":   {"pin": "P34", "bank": 3, "frequency_hz": 24000000},
+    "key_n": {"pin": "P50", "bank": 5, "active_level": 0},
+    "led":   {"pin": "P23", "bank": 3, "active_level": 1},
+    "rx":    {"pin": "P54", "bank": 5, "idle_level": 1},
+    "tx":    {"pin": "P52", "bank": 5, "idle_level": 1}
+  }
+}

@@ -1,0 +1,16 @@
+// P50 can be pressed between clock edges. Release takes two rising edges.
+module yadan_blink[CLK_HZ: pos = 24_000_000, BLINK_HZ: pos = 2](
+    in clk: clock, in key_n: reset, out led: bit @sys
+) {
+    const HALF = CLK_HZ / (2 * BLINK_HZ)
+    domain sys = rising(clk) reset async_sync low(key_n)
+
+    sync sys {
+        reg count: uint[$uint_bits(HALF - 1)] = 0
+        reg lit: bit = 0
+        let tick = count == HALF - 1
+        next count = tick ? 0 : count +% 1
+        next lit = tick ? !lit : lit
+        drive led = lit
+    }
+}

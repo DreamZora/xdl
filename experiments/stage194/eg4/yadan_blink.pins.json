@@ -1,0 +1,5 @@
+{
+  "part": "EG4S20NG88",
+  "package": "QFN88",
+  "pins": {"clk": "P34", "key_n": "P50", "led": "P23"}
+}

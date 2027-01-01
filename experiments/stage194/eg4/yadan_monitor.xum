@@ -1,0 +1,38 @@
+// Send an index and an RX idle-line alarm once per millisecond.
+module yadan_monitor[CLK_HZ: pos = 24_000_000](
+    in clk: clock, in key_n: reset, in rx: bit @async, out tx: bit @sys
+) {
+    const INTERVAL = CLK_HZ / 1_000
+    const DIV = CLK_HZ / 38_400
+    domain sys = rising(clk) reset async_sync low(key_n)
+
+    sync sys {
+        reg elapsed: uint[$uint_bits(INTERVAL - 1)] = 0
+        reg index: uint[8] = 0
+        reg primed: bit = 0
+        reg observing: bit = 0
+        reg saw_low: bit = 0
+        reg alarm: bit = 0
+        reg second: bit = 0
+        sync_level sampled = rx
+
+        // Ignore reset values in the two RX stages, not the first actual sample.
+        let trouble = saw_low | (observing & !sampled)
+        let due = elapsed == INTERVAL - 1
+        let status_byte: uint[8] = alarm ? 225 : 0
+
+        // SerialTx buffers two bytes; 20 symbols take 12,500 of 24,000 clocks.
+        inst sender = SerialTx[DIV = DIV](
+            clk = clk, rst_n = key_n, valid_in = due | second,
+            data_in = second ? status_byte : index
+        )
+        next elapsed = due ? 0 : elapsed +% 1
+        next index = due ? index +% 1 : index
+        next primed = 1
+        next observing = primed
+        next saw_low = due ? 0 : trouble
+        next alarm = due ? trouble : alarm
+        next second = due
+        drive tx = sender.tx
+    }
+}
