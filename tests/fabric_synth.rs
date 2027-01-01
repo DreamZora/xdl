@@ -27,6 +27,7 @@ fn device(k: usize, macros: &[&str]) -> Device {
         .collect();
     Device {
         schema: 1,
+        switches_sha256: String::new(),
         part: "logic".into(),
         package: "fixture".into(),
         revision: "1".into(),

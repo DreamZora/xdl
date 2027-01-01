@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from hashlib import sha256
 from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -33,7 +34,12 @@ def prepare(chipdb, target, out):
             or counts["umul_8x8"] != macs or counts["input"] != pads
             or counts["output"] != pads or not counts["clock"]):
         raise ValueError(f"{target}: unexpected geometry ({db.layout.bits}, {db.count}, {counts})")
+    with (out / "switches.bin").open("rb") as stream:
+        checksum = sha256()
+        while chunk := stream.read(1 << 20):
+            checksum.update(chunk)
     data = dict(
+        switches_sha256=checksum.hexdigest(),
         schema=1, part=part, package=package, revision="icestorm-20250207-xumi-2",
         lut_inputs=4, wires=wires, bits=bits, ones=sorted(set(db.defaults())),
         sites=sites, recipe=db.layout.recipe,

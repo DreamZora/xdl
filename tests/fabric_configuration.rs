@@ -1,11 +1,12 @@
 //! A two-output graph: the unused selector must stay off even when the
 //! router did not explicitly ask to drive its destination.
 use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
 use xumi::fabric::{Cell, Circuit, Device, Layout, PinMap};
 
-fn description() -> Value {
+fn description(switches: &[u8]) -> Value {
     json!({
-        "schema":1,"part":"crossbar","package":"p3","revision":"1",
+        "schema":1,"switches_sha256":format!("{:x}",Sha256::digest(switches)),"part":"crossbar","package":"p3","revision":"1",
         "lut_inputs":2,"wires":5,"bits":8,"ones":[5],
         "sites":[
             {"name":"in","kind":"input","x":0,"y":0,"resources":[1],"pad":"A","pins":{"O":0}},
@@ -60,7 +61,7 @@ fn configure(data: Value, switches: &[u8]) -> Result<Vec<u8>, String> {
 
 #[test]
 fn final_configuration_includes_defaults_and_unrequested_switches() {
-    let mut data = description();
+    let mut data = description(&graph());
     assert_eq!(
         configure(data.clone(), &graph()).unwrap(),
         [1, 1, 0, 0, 0, 1, 0, 0]
@@ -80,19 +81,23 @@ fn final_configuration_includes_defaults_and_unrequested_switches() {
 #[test]
 fn malformed_unused_arcs_and_unknown_fields_fail_before_selection() {
     for end in 41..60 {
-        assert!(Device::read(description().to_string().as_bytes(), &graph()[..end]).is_err());
+        assert!(Device::read(
+            description(&graph()[..end]).to_string().as_bytes(),
+            &graph()[..end]
+        )
+        .is_err());
     }
     let mut bytes = graph();
     bytes[56] = 16;
-    assert!(configure(description(), &bytes)
+    assert!(configure(description(&bytes), &bytes)
         .unwrap_err()
         .contains("out of range"));
-    let mut data = description();
+    let mut data = description(&graph());
     data["command"] = json!("external");
     assert!(configure(data, &graph())
         .unwrap_err()
         .contains("unknown field"));
-    let text = description()
+    let text = description(&graph())
         .to_string()
         .replace("\"O\":0", "\"O\":1,\"O\":0");
     assert!(Device::read(text.as_bytes(), &graph())
@@ -104,10 +109,10 @@ fn malformed_unused_arcs_and_unknown_fields_fail_before_selection() {
 fn wrong_polarity_pad_or_shared_site_is_not_a_delivery() {
     let mut bytes = graph();
     bytes[11] = 0;
-    assert!(configure(description(), &bytes)
+    assert!(configure(description(&bytes), &bytes)
         .unwrap_err()
         .contains("inverted"));
-    let mut data = description();
+    let mut data = description(&graph());
     data["sites"][0]["pad"] = json!("C");
     assert!(configure(data.clone(), &graph())
         .unwrap_err()

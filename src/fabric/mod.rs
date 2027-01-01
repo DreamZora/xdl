@@ -39,6 +39,7 @@ pub struct Device {
     pub part: String,
     pub package: String,
     pub revision: String,
+    pub switches_sha256: String,
     pub lut_inputs: usize,
     pub wires: u32,
     pub bits: u32,

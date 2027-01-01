@@ -2,7 +2,9 @@
 
 [预登记](../through183/README.md#原生位流追加登记)的生产端仅接收电路、约束和显式器件数据。
 数据目录只有 `device.json`（[Device](../../src/fabric/mod.rs)，schema=1）与 `switches.bin`。
-后者是连续记录，无文件头：小端 u32 的 from, to, delay_flags, count，紧跟 count 个小端
+`device.json` 必须用 `switches_sha256` 绑定本包开关文件的确切内容。设备包互换同尺寸但不同版本的文件也必须拒绝。工程的设备描述可在 `[config]` 固定 `part`、`package` 与 `fabric_sha256`（原始 `device.json` 的 SHA-256，小写十六进制），均须匹配。
+
+`switches.bin` 是连续记录，无文件头：小端 u32 的 from, to, delay_flags, count，紧跟 count 个小端
 u32 的 write。delay_flags 的最高位为逻辑反相标志，低 31 位为 delay_ps，端到端极性必须为正。线号从 0 起；同一金属导体只有一个线号。双向开关列两个方向；没有隐含连接。
 write = 2 × 全局位地址 + 目标值，位地址范围 [0,bits)。上电默认全零，ones 列置一地址；
 选中的站点、参数及开关覆写默认值，显式写入相互矛盾时禁止生成。时延 0 表示无数据，不能用作达标依据。

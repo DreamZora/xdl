@@ -16,6 +16,7 @@ impl Case {
             circuit: Circuit::default(),
             device: Device {
                 schema: 1,
+                switches_sha256: String::new(),
                 part: "mesh".into(),
                 package: "pads".into(),
                 revision: "1".into(),

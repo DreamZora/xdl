@@ -4,6 +4,7 @@ from argparse import ArgumentParser
 from collections import Counter
 import gc
 import json
+from hashlib import sha256
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -49,7 +50,12 @@ def main():
         package.mkdir()
         with (package / "switches.bin").open("xb") as output:
             db.write(output, connections)
+        with (package / "switches.bin").open("rb") as stream:
+            checksum = sha256()
+            while chunk := stream.read(1 << 20):
+                checksum.update(chunk)
         info = {
+            "switches_sha256": checksum.hexdigest(),
             "schema": 1, "part": "ccgm1a1", "package": "fbga324",
             "revision": "peppercorn-1.15-worst_spd", "lut_inputs": 2,
             "wires": db.count, "bits": layout.BITS, "ones": [],

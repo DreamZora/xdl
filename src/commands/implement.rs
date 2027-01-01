@@ -129,10 +129,10 @@ impl Request {
             None,
         )?;
         project::protect_output(&plan, dest).map_err(|e| format!("E_OUTPUT: {e}"))?;
-        Ok((files, build, plan["identity"].clone()))
+        Ok((files, build, plan))
     }
 
-    fn load(&self) -> Result<(Device, Graph, PinMap, Value), String> {
+    fn load(&self, plan: &Value) -> Result<(Device, Graph, PinMap, Value), String> {
         let read = |path: &Path| fs::read(path).map_err(|e| format!("{}: {e}", path.display()));
         let constraints: Constraints = serde_json::from_slice(&read(&self.pins)?)
             .map_err(|e| format!("{}: {e}", self.pins.display()))?;
@@ -145,7 +145,25 @@ impl Request {
                 constraints.part, constraints.package, device.part, device.package
             ));
         }
-        let identity = json!({"device.json":digest(&metadata),"switches.bin":digest(&switches)});
+        let metadata_id = digest(&metadata);
+        let target = &plan["lock"]["target"];
+        if let Some(name) = target["selected"]["device"].as_str() {
+            let config = &target["packages"][name]["config"];
+            for (key, actual) in [
+                ("part", &device.part),
+                ("package", &device.package),
+                ("fabric_sha256", &metadata_id),
+            ] {
+                if let Some(expected) = config.get(key) {
+                    if expected.as_str() != Some(actual.as_str()) {
+                        return Err(format!(
+                            "project target {name}.{key}: expected {expected}, got {actual}"
+                        ));
+                    }
+                }
+            }
+        }
+        let identity = json!({"device.json":metadata_id,"switches.bin":device.switches_sha256});
         Ok((device, graph, constraints.pins, identity))
     }
 }
@@ -162,7 +180,9 @@ pub(super) fn run(args: impl Iterator<Item = String>) -> Result<ExitCode, String
         eprintln!("{notice}");
     }
     let design = build.simulation_design().map_err(|e| files.diagnostic(e))?;
-    let (device, graph, pins, data) = req.load().map_err(|e| format!("E_DEVICE_DATA: {e}"))?;
+    let (device, graph, pins, data) = req
+        .load(&project)
+        .map_err(|e| format!("E_DEVICE_DATA: {e}"))?;
     let circuit =
         synthesize(&design, &device).map_err(|e| format!("E_IMPLEMENT: synthesis: {e}"))?;
     let layout = place_route(&circuit, &device, &graph, &pins, req.seed)
@@ -191,7 +211,7 @@ pub(super) fn run(args: impl Iterator<Item = String>) -> Result<ExitCode, String
         "schema":1,"status":"ok","implementation":"native","top":build.top,
         "part":device.part,"package":device.package,"revision":device.revision,
         "data_sha256":data,"seed":req.seed,"pins":pins,"resources":resources,
-        "project":project,"config":req.config,"constraints":build.timing_json(),
+        "project":project["identity"],"config":req.config,"constraints":build.timing_json(),
         "sources":build.source_files().map(|(p,s)|(p,digest(s))).collect::<BTreeMap<_,_>>(),
         "images":build.images().iter().map(|(p,s)|(p,digest(s))).collect::<BTreeMap<_,_>>(),
         "timing_files":build.timing_files().iter().map(|(p,s)|(p,digest(s))).collect::<BTreeMap<_,_>>(),

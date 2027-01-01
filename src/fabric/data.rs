@@ -3,6 +3,7 @@
 use super::{Device, Edge, Graph, Wire};
 use serde::de::{self, MapAccess, Visitor};
 use serde::{Deserialize, Deserializer};
+use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, HashSet};
 use std::fmt;
 use std::marker::PhantomData;
@@ -40,6 +41,9 @@ impl Device {
     pub fn read(metadata: &[u8], switches: &[u8]) -> Result<(Self, Graph), String> {
         let device: Self =
             serde_json::from_slice(metadata).map_err(|e| format!("device.json: {e}"))?;
+        if device.switches_sha256 != format!("{:x}", Sha256::digest(switches)) {
+            return Err("switches.bin: integrity mismatch with device.json".into());
+        }
         device.validate()?;
         let graph = device.switches(switches)?;
         Ok((device, graph))

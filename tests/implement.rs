@@ -1,6 +1,7 @@
 //! End-to-end wiring and encoding on a one-byte physical test fixture.
 //! High nibble = LUT truth table; low nibble = three switches and one spare.
 use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
 use std::{fs, path::Path, process::Command};
 
 fn implement(root: &Path, top: &str, dest: &str, error: Option<&str>) {
@@ -44,7 +45,7 @@ fn editing_logic_changes_real_configuration_and_failures_never_publish() {
     fs::create_dir(&temp).unwrap();
     let root = temp.as_path();
     fs::create_dir(root.join("parts")).unwrap();
-    let device = json!({
+    let mut device = json!({
         "schema":1, "part":"demo","package":"three","revision":"1",
         "wires":6,"bits":8,"ones":[], "lut_inputs":2,
         "recipe":{"order":"msb","crc":"ccitt_false","frames":[{"source":[0,1]}]},
@@ -61,7 +62,7 @@ fn editing_logic_changes_real_configuration_and_failures_never_publish() {
         .into_iter()
         .flat_map(u32::to_le_bytes)
         .collect();
-    fs::write(root.join("parts/device.json"), device.to_string()).unwrap();
+    device["switches_sha256"] = json!(format!("{:x}", Sha256::digest(&graph)));
     fs::write(root.join("parts/switches.bin"), &graph).unwrap();
     fs::write(root.join("pins.json"), pins.to_string()).unwrap();
     fs::write(
@@ -101,10 +102,44 @@ fn editing_logic_changes_real_configuration_and_failures_never_publish() {
         Some("E_DEVICE_DATA: target part/package mismatch"),
     );
     fs::write(root.join("pins.json"), pins.to_string()).unwrap();
+    let mut other = graph.clone();
+    other[16] = 11;
+    fs::write(root.join("parts/switches.bin"), other).unwrap();
+    implement(root, "demo.xum", "retry", Some("integrity mismatch"));
+    let mut incomplete = device.clone();
+    incomplete["switches_sha256"] = json!(format!("{:x}", Sha256::digest(&graph[..40])));
+    fs::write(root.join("parts/device.json"), incomplete.to_string()).unwrap();
     fs::write(root.join("parts/switches.bin"), &graph[..40]).unwrap();
     implement(root, "demo.xum", "retry", Some("E_IMPLEMENT"));
     assert!(!root.join("retry").exists());
     fs::write(root.join("parts/switches.bin"), graph).unwrap();
+    fs::write(root.join("parts/device.json"), device.to_string()).unwrap();
+    let mut manifest = fs::read_to_string(root.join("xumi.toml")).unwrap();
+    manifest.push_str("[target]\n");
+    for role in ["device", "primitive", "toolchain"] {
+        manifest.push_str(&format!("{role} = '{role}.toml'\n"));
+        fs::write(
+            root.join(format!("{role}.toml")),
+            format!("schema = 1\nkind = '{role}'\nname = '{role}'\nversion = '1.0.0'\n"),
+        )
+        .unwrap();
+    }
+    fs::write(root.join("xumi.toml"), manifest).unwrap();
+    let descriptor = fs::read_to_string(root.join("device.toml")).unwrap();
+    for (key, value) in [
+        ("part", "other"),
+        ("package", "other"),
+        ("fabric_sha256", "stale"),
+    ] {
+        fs::write(
+            root.join("device.toml"),
+            format!("{descriptor}[config]\n{key} = '{value}'\n"),
+        )
+        .unwrap();
+        implement(root, "xumi.toml", "retry", Some("project target"));
+    }
+    let identity = format!("{:x}", Sha256::digest(device.to_string()));
+    fs::write(root.join("device.toml"),format!("{descriptor}[config]\npart = 'demo'\npackage = 'three'\nfabric_sha256 = '{identity}'\n")).unwrap();
     fs::write(root.join("demo.xum"), source).unwrap();
     implement(root, "xumi.toml", "retry", None);
     assert_eq!(fs::read(root.join("retry/image.bit")).unwrap(), [0x6e]);
