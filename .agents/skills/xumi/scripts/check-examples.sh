@@ -104,6 +104,27 @@ grep -Fq 'i=1' "$tmp/error"
 sed -n '/^{$/,/^}$/p' ../references/chains.md > "$tmp/path.json"
 "$x" wiring emit "$tmp/path.json" chain --library-root "$std" > "$tmp/relay.xum"
 "$x" wiring check "$tmp/path.json" "$tmp/relay.xum" --library-root "$std" > "$tmp/path-check"
+
+# Keep the same link width but infer its type from the documented endpoint.
+sed -n '/^module producer(/,/^}/p' ../references/chains.md > "$tmp/producer.xum"
+sed 's/"width": 8/"payload": {"source":"producer.xum","port":"dst.data"}/' \
+    "$tmp/path.json" > "$tmp/typed.json"
+"$x" wiring plan "$tmp/typed.json" --library-root "$std" > "$tmp/plan"
+"$x" wiring emit "$tmp/typed.json" chain --library-root "$std" > "$tmp/typed.xum"
+grep -Fq 'T = Reading' "$tmp/typed.xum"
+sed 's/sint\[7\]/uint[7]/' "$tmp/typed.xum" > "$tmp/wrong-sign.xum"
+if "$x" wiring check "$tmp/typed.json" "$tmp/wrong-sign.xum" --library-root "$std" \
+    > "$tmp/sign-check" 2>"$tmp/error"; then exit 1; fi
+grep -Fq 'payload layout mismatch' "$tmp/error"
+"$x" wiring check "$tmp/typed.json" "$tmp/typed.xum" --library-root "$std" > "$tmp/sign-check"
+cat > "$tmp/typed.jsonl" <<'JSONL'
+{"inputs":{"rst":1,"src_valid":0,"src_data":0,"dst_ready":0},"expect":{"src_ready":1,"dst_valid":0,"dst_data":0}}
+{"inputs":{"rst":0,"src_valid":1,"src_data":253,"dst_ready":0},"expect":{"src_ready":1,"dst_valid":0,"dst_data":0}}
+{"inputs":{"rst":0,"src_valid":0,"src_data":0,"dst_ready":0},"expect":{"src_ready":1,"dst_valid":1,"dst_data":253}}
+{"inputs":{"rst":0,"src_valid":0,"src_data":0,"dst_ready":1},"before":{"src_ready":1,"dst_valid":1,"dst_data":253},"expect":{"src_ready":1,"dst_valid":0,"dst_data":0}}
+JSONL
+check "$tmp/typed.xum" --sim "$tmp/typed.jsonl" --library-root "$std"
+
 sed -n '/^module framer\[/,/^}/p' ../references/parametric.md > "$tmp/framer.xum"
 set -- export "$tmp/framer.xum" --format sv --parametric --out "$tmp/ip"
 "$x" "$@" > "$tmp/export"

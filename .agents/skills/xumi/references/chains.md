@@ -41,7 +41,7 @@ module producer(in sample: Reading, source dst: Sample) {
 }
 ```
 
-重新运行上面三条命令。两段实参都是 `T = Reading`，仍有 27 位状态；把生成结果的 `sint[7]` 改为 `uint[7]`，原合同应报端点布局不符。注意：
+重新运行上面三条命令。两段实参都是 `T = Reading`，仍有 27 位状态。复位后停住下游，只送一项 253（`ok=1, delta=-3`），第二个上升沿后应看到 `dst_valid=1, dst_data=253`。把生成结果的 `sint[7]` 改为 `uint[7]`，原合同应报端点布局不符。注意：
 
 - `source` 相对合同解析。工程用 `{"source":"xumi.toml","config":"wide","port":"dst.data"}`，按配置展开顶层，不执行测试。用逻辑端口名，不猜 `dst_data`。只支持具名记录、枚举、数组，不能再给 `width_param`。
 - 有仲裁时输入是 `Lanes` 数组；仲裁器接收原类型，其余各段和输出传 `Beat { last: bit, data: Reading }`。用 `wiring check` 查同型换源、就绪和尾标反接；类型一致不能证明来源正确。
