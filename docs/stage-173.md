@@ -37,3 +37,7 @@ xumi export "$p" --config split --format v --out "$out/portable" --check
 [技能示例](../.agents/skills/xumi/references/project.md)给出 V1 的 `project.plan` 与 `project.summary`、编辑器选配置和令牌边界。V1 每次重新读取清单和测试，复用编译状态，不复用上次的验证结论。[Xmake 插件](../integrations/xmake/README.md#existing-xumi-projects)用同一计划选择联合输出，跟踪 RTL 和伴随表，缺一份就重建。
 
 旧的默认完整回执、缓存、`--unit`、`--inputs`、`--matrix` 和源码入口保持各自合同。新操作一次选一个工程根，不与缓存、矩阵和写锁混用。参见[冻结的基线判据和复跑入口](../experiments/stage173/README.md)、[工程交付反例](../tests/project_delivery.rs)及[编辑器反例](../tests/editor_config.rs)。
+
+## 双构建交付结果
+
+[工程复验](https://github.com/DreamZora/xumi/actions/runs/53151463059)基于 `ac8472d0`。在[普通构建](../experiments/through183/evidence/53151463059/verified-default/r8.json)和[静态 ORC 构建](../experiments/through183/evidence/53151463059/verified-static-orc/r8.json)中，工程纯检查均由解释器完成，回执 287 字节。直接文件入口分别指定两种引擎。完成位之后的第 11,386 行串口错误和恢复均按预期检出。普通程序交付的 V、SV、字级及门级 RTLIL 各自通过综合前后 24,001 个观测点的外部核对。

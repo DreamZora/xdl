@@ -1,0 +1,184 @@
+{
+  "revision": "ac8472d0968982ddc523381e28da33e972b684be0037bdcee77741a9c6317480",
+  "receipts": "01623d1bc6486cb121a1ab1f021a69780119ef03a92dc5497ac2506b7ca2ec39",
+  "matched": [
+    "image.bit",
+    "circuit.json",
+    "layout.json",
+    "report.json"
+  ],
+  "cases": {
+    "hx8k": [
+      {
+        "seed": 1,
+        "variant": "original",
+        "bytes": 135096,
+        "image": "18060196c308e5770cd02b4e5881253abcaa8ed5b29817102d442bb06542b057",
+        "device": "icestorm-20250207-xumi-2"
+      },
+      {
+        "seed": 1,
+        "variant": "triple",
+        "bytes": 135096,
+        "image": "07105ebde44016db3294529c1def02ffd1edba2816ce93701c68c6a3ed808f41",
+        "device": "icestorm-20250207-xumi-2"
+      },
+      {
+        "seed": 1,
+        "variant": "repin",
+        "bytes": 135096,
+        "image": "71d3babdfd5c9a804854becd9c0ac52722e98ca84c50abe400c4e4aa9477ff61",
+        "device": "icestorm-20250207-xumi-2"
+      },
+      {
+        "seed": 1,
+        "variant": "restored",
+        "bytes": 135096,
+        "image": "18060196c308e5770cd02b4e5881253abcaa8ed5b29817102d442bb06542b057",
+        "device": "icestorm-20250207-xumi-2"
+      },
+      {
+        "seed": 7,
+        "variant": "original",
+        "bytes": 135096,
+        "image": "e00287b68a3190f43d00415b518168dc07edcedf507201811c0bfd279f5a6cb1",
+        "device": "icestorm-20250207-xumi-2"
+      },
+      {
+        "seed": 7,
+        "variant": "triple",
+        "bytes": 135096,
+        "image": "2535260339179010d869fcfd6805be295818d565518ec842e2341a9846c78305",
+        "device": "icestorm-20250207-xumi-2"
+      },
+      {
+        "seed": 7,
+        "variant": "repin",
+        "bytes": 135096,
+        "image": "feed5e3c51110c07bc6b4eaee8492a90e9e4316770080cb37d8ffa7cb751d8aa",
+        "device": "icestorm-20250207-xumi-2"
+      },
+      {
+        "seed": 7,
+        "variant": "restored",
+        "bytes": 135096,
+        "image": "e00287b68a3190f43d00415b518168dc07edcedf507201811c0bfd279f5a6cb1",
+        "device": "icestorm-20250207-xumi-2"
+      },
+      {
+        "seed": 41,
+        "variant": "original",
+        "bytes": 135096,
+        "image": "3ed702a6f9007f1b849537a6b257fa734f2f2fe81d643aaff22ea4f8c1c2b6d3",
+        "device": "icestorm-20250207-xumi-2"
+      },
+      {
+        "seed": 41,
+        "variant": "triple",
+        "bytes": 135096,
+        "image": "30fc4bda29f6ee3055b5d02f2984d98ff27815b253df220ed7e9cdc0beb4eb1d",
+        "device": "icestorm-20250207-xumi-2"
+      },
+      {
+        "seed": 41,
+        "variant": "repin",
+        "bytes": 135096,
+        "image": "e579c951b9a1f3494e3f96946ef2368f35962636444d4dda609b3ca1ea2f32a2",
+        "device": "icestorm-20250207-xumi-2"
+      },
+      {
+        "seed": 41,
+        "variant": "restored",
+        "bytes": 135096,
+        "image": "3ed702a6f9007f1b849537a6b257fa734f2f2fe81d643aaff22ea4f8c1c2b6d3",
+        "device": "icestorm-20250207-xumi-2"
+      }
+    ],
+    "ccgm1a1": [
+      {
+        "seed": 1,
+        "variant": "original",
+        "bytes": 10325,
+        "image": "aa7f6ae137ad1556c54df6e893cf60aade5dea96d4adf2c970dda790db6790d1",
+        "device": "peppercorn-1.15-worst_spd-composite-1"
+      },
+      {
+        "seed": 1,
+        "variant": "triple",
+        "bytes": 10325,
+        "image": "41434b39a8fc45e36b9d015b98c7a074ef18e8061ad30377332984312a1b519b",
+        "device": "peppercorn-1.15-worst_spd-composite-1"
+      },
+      {
+        "seed": 1,
+        "variant": "repin",
+        "bytes": 10450,
+        "image": "e532e108414ae597061c7eb3ee33f37f878742fce7dd1fade13a344f5f550e15",
+        "device": "peppercorn-1.15-worst_spd-composite-1"
+      },
+      {
+        "seed": 1,
+        "variant": "restored",
+        "bytes": 10325,
+        "image": "aa7f6ae137ad1556c54df6e893cf60aade5dea96d4adf2c970dda790db6790d1",
+        "device": "peppercorn-1.15-worst_spd-composite-1"
+      },
+      {
+        "seed": 7,
+        "variant": "original",
+        "bytes": 9735,
+        "image": "ee3666a52377db865d459beca347eec1672e60468da0b852e79142eccb389541",
+        "device": "peppercorn-1.15-worst_spd-composite-1"
+      },
+      {
+        "seed": 7,
+        "variant": "triple",
+        "bytes": 9735,
+        "image": "9c5caa46994fcdead072f1567cb1c3e47d6de6e1b3ad1b26feece1654861c122",
+        "device": "peppercorn-1.15-worst_spd-composite-1"
+      },
+      {
+        "seed": 7,
+        "variant": "repin",
+        "bytes": 10252,
+        "image": "2e04f4e6b3cf6585d4908c35917666bb5428e71e051e966aef2d3e02ed576424",
+        "device": "peppercorn-1.15-worst_spd-composite-1"
+      },
+      {
+        "seed": 7,
+        "variant": "restored",
+        "bytes": 9735,
+        "image": "ee3666a52377db865d459beca347eec1672e60468da0b852e79142eccb389541",
+        "device": "peppercorn-1.15-worst_spd-composite-1"
+      },
+      {
+        "seed": 41,
+        "variant": "original",
+        "bytes": 10176,
+        "image": "7ffb3a6bfc950753648bd7743958d9a8caa06899b3fdc2e4d39c825cf78f1c23",
+        "device": "peppercorn-1.15-worst_spd-composite-1"
+      },
+      {
+        "seed": 41,
+        "variant": "triple",
+        "bytes": 10176,
+        "image": "8713f41d8b11b546dc8dcdc2e3c407f8f458e7c7a6ad426506a7dee2a8d45430",
+        "device": "peppercorn-1.15-worst_spd-composite-1"
+      },
+      {
+        "seed": 41,
+        "variant": "repin",
+        "bytes": 9881,
+        "image": "cf85f1035a236a0987916e40c5a436ad72007b7dd7b0db5e33dfc50a1d24178d",
+        "device": "peppercorn-1.15-worst_spd-composite-1"
+      },
+      {
+        "seed": 41,
+        "variant": "restored",
+        "bytes": 10176,
+        "image": "7ffb3a6bfc950753648bd7743958d9a8caa06899b3fdc2e4d39c825cf78f1c23",
+        "device": "peppercorn-1.15-worst_spd-composite-1"
+      }
+    ]
+  }
+}

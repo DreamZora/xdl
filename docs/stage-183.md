@@ -17,6 +17,10 @@ xumi implement "$d/build.toml" --device-data "$GM_DATA/ccgm1a1-fbga324" \
 
 每条实现命令要求新的输出目录。读 `report.json` 核对输入、约束、器件、资源及时间估计，`circuit.json` 与 `layout.json` 解释实际用了哪些单元和连接，`image.bit` 是配置镜像。计数逻辑和引脚变更如何影响输出，见[原生回放与错配反例](../experiments/stage183/physical/results.md)。
 
+[解包复验](https://github.com/DreamZora/xumi/actions/runs/53151458446)使用 `ac8472d0` 的[普通程序](../experiments/through183/evidence/53151458446/kit-default.json)和[静态 LLVM ORC 程序](../experiments/through183/evidence/53151458446/kit-static-orc.json)。两种构建在隔离环境中分别生成原稿、改逻辑、换脚、撤回四种变体，每种用种子 1、7、41，两个目标共 [24 对输出](../experiments/through183/evidence/53151458446/images.json)。各对四份文件逐字节一致，且都与先前独立解码的电路、布局和镜像身份一致。LLVM 不参与位流生成。
+
+如果想从分频灯开始，使用[技能中的 HX1K 示例](../.agents/skills/xumi/references/implement.md)。[实际报告](../experiments/through183/evidence/53147965801/blink.json)中 50 MHz → 2 Hz 使用 56 个 LUT 和 25 个触发器，镜像 32,216 字节。种子 1 的最长同域数据路径估计 15.946 ns，20 ns 预算下余量 4.054 ns；专用时钟输入弧和外部 I/O 约束不完整。这条检查验生成与资源，不等同于上板点灯。
+
 ## 哪一步证明了什么
 
 | 阶段 | 实际能力和证据 |

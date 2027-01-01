@@ -1,0 +1,124 @@
+{
+  "revision": "ac8472d0968982ddc523381e28da33e972b684be0037bdcee77741a9c6317480",
+  "icarus": "Icarus Verilog version 12.0 (stable) ()",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "status": "passed",
+  "engines": [
+    "interpreter",
+    "orc"
+  ],
+  "scope": "system_and_receivers",
+  "checks": {
+    "interpreter": "interpreter/checks.json",
+    "orc": "orc/checks.json"
+  },
+  "accounting": {
+    "gross": {
+      "events": 468,
+      "delivered": [
+        [
+          1,
+          2,
+          9
+        ],
+        [
+          1,
+          2,
+          7,
+          3,
+          8,
+          9,
+          4,
+          5,
+          6,
+          10
+        ]
+      ],
+      "cancelled": [
+        3,
+        4,
+        5
+      ],
+      "occupied": 3,
+      "held_edges": 15,
+      "peaks": [
+        7,
+        140,
+        19,
+        241,
+        222,
+        220
+      ],
+      "publications": [
+        170,
+        200,
+        230,
+        308,
+        398,
+        458
+      ],
+      "receipts": [
+        176,
+        206,
+        236,
+        314,
+        404,
+        460
+      ]
+    },
+    "net": {
+      "events": 376,
+      "delivered": [
+        [
+          1,
+          2,
+          9
+        ],
+        [
+          1,
+          2,
+          7,
+          3,
+          8,
+          9,
+          4,
+          5,
+          6,
+          10
+        ]
+      ],
+      "cancelled": [
+        3,
+        4,
+        5
+      ],
+      "occupied": 3,
+      "held_edges": 15,
+      "peaks": [
+        3,
+        136,
+        0,
+        188,
+        211,
+        129
+      ],
+      "publications": [
+        152,
+        178,
+        202,
+        258,
+        330,
+        366
+      ],
+      "receipts": [
+        154,
+        180,
+        204,
+        260,
+        332,
+        368
+      ]
+    }
+  },
+  "evidence": "boardless implementation runs separately"
+}
