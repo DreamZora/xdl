@@ -70,6 +70,7 @@ pub struct Edge {
     pub start: u32,
     pub count: u32,
     pub delay_ps: u32,
+    pub invert: bool,
 }
 
 #[derive(Debug, Default)]
