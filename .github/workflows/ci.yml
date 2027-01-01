@@ -221,3 +221,85 @@ jobs:
   measure:
     if: github.event_name == 'workflow_dispatch' && inputs.validation == 'measure'
     uses: ./.github/workflows/measure.yml
+
+  ai183:
+    if: github.event_name == 'workflow_dispatch' && inputs.validation == 'standard' && (inputs.ai_action == 'prepare' || inputs.ai_action == 'grade')
+    name: Independent paired editing workload
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: ${{ inputs.ai_action == 'prepare' && '0' || '1' }}
+          persist-credentials: false
+      - name: Prepare verification tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends bubblewrap iverilog yosys
+      - name: Build candidate and verify reference cases in both workflows
+        if: inputs.ai_action == 'prepare'
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          cargo build --release --locked --bin xumi
+          python3 -B -m experiments.stage183ai.runner prepare target/release/xumi "$RUNNER_TEMP/ai183"
+      - name: Save the checked binary
+        if: inputs.ai_action == 'prepare'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ai183-compiler
+          retention-days: 7
+          path: target/release/xumi
+          if-no-files-found: error
+      - name: Save public packets
+        if: inputs.ai_action == 'prepare'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ai183-public
+          path: ${{ runner.temp }}/ai183/packets.json
+          if-no-files-found: error
+      - name: Save preflight observations
+        if: always() && inputs.ai_action == 'prepare'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ai183-preflight
+          path: ${{ runner.temp }}/ai183/preflight.json
+          if-no-files-found: warn
+      - name: Require a successful preflight on this exact workflow revision
+        if: inputs.ai_action == 'grade'
+        id: auth
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          rid=$(python3 -B -m experiments.stage183ai.transport)
+          gh api "repos/$REPOSITORY/actions/runs/$rid" > "$RUNNER_TEMP/prepare.json"
+          jq -e --arg sha "$GITHUB_SHA" --arg branch "$GITHUB_REF_NAME" --arg repo "$REPOSITORY" '
+            .head_sha == $sha and .head_branch == $branch and .head_repository.full_name == $repo
+            and .event == "workflow_dispatch" and .conclusion == "success"
+            and .path == ".github/workflows/ci.yml"' "$RUNNER_TEMP/prepare.json"
+          echo "prepare=$rid" >> "$GITHUB_OUTPUT"
+      - name: Restore the exact preflight compiler
+        if: inputs.ai_action == 'grade'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ai183-compiler
+          retention-days: 7
+          run-id: ${{ steps.auth.outputs.prepare }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/candidate
+          digest-mismatch: error
+      - name: Judge frozen drafts without exposing hidden feedback
+        if: inputs.ai_action == 'grade'
+        run: |
+          chmod 500 "$RUNNER_TEMP/candidate/xumi"
+          python3 -B -m experiments.stage183ai.runner grade "$RUNNER_TEMP/candidate/xumi" "$RUNNER_TEMP/ai183"
+      - name: Return marks to the session host
+        if: inputs.ai_action == 'grade'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ai183-score
+          path: ${{ runner.temp }}/ai183/scores.json
+          if-no-files-found: error
