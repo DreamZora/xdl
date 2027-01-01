@@ -36,3 +36,5 @@ python3 -B -m experiments.stage197.td.frames --samples "$batch" \
 
 - 在 `audit.json` 核对 `accepted`、`frames` 和 `failures`。每份失败保留最早一项；不能只统计成功样本。主帧按序号从零开始。成功时 `rejected` 中每个破坏点应出现三次。执行环境错误查 `diagnostics.log`。
 - `deltas` 逐对记录仅换一个自变量时的帧数和逐位差异，不含传输头、校验与填充。若有任何失败，不输出差异比较。核对[适用边界](../../../docs/stage-197-td.md)后才可使用。
+
+当前 36 份镜像的[实测范围与差异](../../../docs/stage-197-frames.md)按原始输入单列，不将 TD 镜像的校验通过计作原生实现。
