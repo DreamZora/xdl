@@ -14,7 +14,7 @@ CASES = ("sparse", "dense", "zero", "none", "missing", "restore")
 
 
 def inputs(out, case):
-    init = "NONE" if case == "none" else "words.dat"
+    init = "NONE" if case == "none" else "words.mif"
     save_report(out / "sample.v", f'`define INIT_SOURCE "{init}"\n' + (HERE / "sample.v").read_text())
     save_report(out / "top.adc", "set_pin_assignment {clk} {LOCATION=P34; IOSTANDARD=LVCMOS33;}\n")
     save_report(out / "top.sdc", "create_clock -name clk -period 41.666666 [get_ports {clk}]\n")
@@ -29,8 +29,10 @@ def inputs(out, case):
             for i in range(len(words)):
                 state = (1664525 * state + 1013904223) & 0xffffffff
                 words[i] = state >> 14
-        save_report(out / "words.dat", "".join(f"{n:05x}\n" for n in words))
-        names.append("words.dat")
+        entries = "".join(f"{i:03X} : {n:05X};\n" for i, n in enumerate(words))
+        save_report(out / "words.mif", "DEPTH = 512;\nWIDTH = 18;\nADDRESS_RADIX = HEX;\n"
+                    "DATA_RADIX = HEX;\nCONTENT BEGIN\n" + entries + "END;\n")
+        names.append("words.mif")
     return names
 
 
