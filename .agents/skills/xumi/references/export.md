@@ -24,4 +24,4 @@ vvp ../sim
 
 独立模块可试 `xumi export assets/blink/blink.xum --format sv --parametric --out ip`。在 SV 中用 `blink #(.CLK_HZ(12), .BLINK_HZ(2)) u(.clk(clk), .rst(rst), .led(led));`，释放同步复位后三拍翻转一次。改为 13 则除不尽，下游展开时应拒绝并标出除法位置。用能检查未知模块的模式，不允许把 `XUMI_INVALID_...` 当黑盒。
 
-查 `params.json` 的公开参数、派生尺寸、约束及验证样本。`manifest.json` 的 `signature_scope: "default"` 表示端口宽度仅对默认实例成立。不要把参数先传给更窄的 SV 变量再覆盖。此方式不能和 `-P`、`--require` 混用；构造不支持时回到固定配置，按每组实际参数重新导出。
+查 `params.json` 的公开参数、派生尺寸、约束及验证样本。`manifest.json` 的 `signature_scope: "default"` 表示端口宽度仅对默认实例成立。不要把参数先传给更窄的 SV 变量再覆盖。此方式不能和 `-P` 混用。固定层次可加 `--lib child.xum --require 规则名`，把 `checks.sv` 中的检查器与 DUT 同参例化，见[层次改参与断言](parametric.md#在固定层次中保留必需断言)。

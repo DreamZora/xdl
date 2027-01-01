@@ -133,6 +133,22 @@ cmp "$tmp/export" "$tmp/recheck"
 test -s "$tmp/ip/params.json"
 test -s "$tmp/ip/design.sv"
 
+# Verify the two-module example independently of the chain generated above.
+sed -n '/^module delay_word\[/,/^}/p' ../references/parametric.md > "$tmp/delay_word.xum"
+sed -n '/^module relay\[/,/^}/p' ../references/parametric.md > "$tmp/pipeline.xum"
+set -- "$tmp/pipeline.xum" --lib "$tmp/delay_word.xum"
+"$x" export "$@" --format sv --parametric --require copied --out "$tmp/kit" > "$tmp/hierarchy"
+grep -Fq 'module XumiCheck_copied' "$tmp/kit/checks.sv"
+grep -Fq 'xumi-parameters-v2' "$tmp/kit/params.json"
+cat > "$tmp/copied.jsonl" <<'JSONL'
+{"inputs":{"rst":1,"d":0},"expect":{"q":0}}
+{"inputs":{"rst":0,"d":32768},"expect":{"q":32768}}
+{"inputs":{"rst":0,"d":0},"before":{"q":32768},"expect":{"q":0}}
+JSONL
+check "$tmp/pipeline.xum" --sim "$tmp/copied.jsonl" --lib "$tmp/delay_word.xum" -P N=15
+if "$x" "$@" -P N=129 --emit sv >"$tmp/bad.sv" 2>"$tmp/error"; then exit 1; fi
+grep -Fq 'E_CONSTRAINT' "$tmp/error"
+
 # Keep source 1 across an empty cycle and a stalled tail. Observe the
 # combinational grant on each side of the edge that transfers ownership.
 sed -n '/^import std.stream$/,/^}/p' ../references/chains.md > "$tmp/grouped.xum"
