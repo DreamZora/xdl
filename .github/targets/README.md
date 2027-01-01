@@ -20,17 +20,20 @@
 
 ```sh
 gh workflow run targets.yml --ref "$branch" -f scope=all
-gh run download "$run_id" --pattern 'boardless-*' --dir "$(mktemp -d)"
+out=$(mktemp -d)
+gh run download "$run_id" --pattern 'boardless-*' --dir "$out"
+echo "$out"
 ```
 
 | scope | 实际执行 |
 | --- | --- |
 | `tools` | 两种工具链、上述 HX / UP5K 独立回放和 GateMate 寄存器自检 |
-| `probe` | GateMate 自检及 181 的两组独立工具探针。仅用于调试适配器 |
+| `probe` | 两种工具链自检、iCE40 基线及 181 的两组独立工具探针。仅用于调试适配器 |
 | `175` | iCE40 基线和 `bash experiments/stage175/check.sh "$XUMI" "$RUNNER_TEMP/evidence/stage175"` |
 | `179` | `python3 -B -m experiments.stage179.hardware "$XUMI" "$RUNNER_TEMP/evidence/stage179"`，以 HX8K 对照类型化通路 |
 | `181` | GateMate 自检和 `bash experiments/stage181/check.sh "$XUMI" "$RUNNER_TEMP/evidence/stage181"` |
 | `all` | 175、179、181 两家并行。阶段结果分开，单项失败不算全轮通过 |
+| `183` | 仅在独立验收开题后显式选择，不含在 `all` 中。两家分别运行 `python3 -B -m experiments.stage183.physical "$XUMI" "$part" --out "$RUNNER_TEMP/evidence/stage183"`，`part` 为 `hx8k` 或 `ccgm1a1` |
 
 仅缓存由固定源修订构建的第三方程序和数据。Xumi 每次从实际 Git 修订重新构建，原始结果不复用。每个 `boardless-器件族-运行次数` 附件有 `revision`、Ubuntu 软件包版本、外部工具来源、运行依赖及本次生成的报告。失败也上传已有文件供核查；以对应步骤的退出状态为准。正式收录时按[证据归档](../../experiments/evidence_guard/README.md)写入新目录。
 

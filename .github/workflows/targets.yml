@@ -6,7 +6,7 @@ on:
       scope:
         type: choice
         description: Select target checks
-        options: [all, tools, probe, '175', '179', '181']
+        options: [all, tools, probe, '175', '179', '181', '183']
         default: all
   workflow_call:
     inputs:
@@ -43,7 +43,7 @@ jobs:
           fetch-depth: 0
       - name: Install matching hardware tools and model data
         run: |
-          case "$SCOPE" in all|tools|probe|175|179|181) ;; *) exit 2 ;; esac
+          case "$SCOPE" in all|tools|probe|175|179|181|183) ;; *) exit 2 ;; esac
           mkdir "$RUNNER_TEMP/evidence"
           git rev-parse HEAD > "$RUNNER_TEMP/evidence/revision"
           bash .github/targets/install.sh "$FAMILY"
@@ -99,6 +99,14 @@ jobs:
       - name: Verify stage 181 GateMate package
         if: "!cancelled() && matrix.family == 'gatemate' && (inputs.scope == 'all' || inputs.scope == '181') && steps.build.outcome == 'success'"
         run: bash experiments/stage181/check.sh "$XUMI" "$RUNNER_TEMP/evidence/stage181"
+      - name: Test the independent multi-file system after candidate freeze
+        if: "!cancelled() && inputs.scope == '183' && steps.build.outcome == 'success'"
+        run: |
+          case "$FAMILY" in
+            ice40) part=hx8k ;;
+            gatemate) part=ccgm1a1 ;;
+          esac
+          python3 -B -m experiments.stage183.physical "$XUMI" "$part" --out "$RUNNER_TEMP/evidence/stage183"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
