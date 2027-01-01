@@ -70,3 +70,10 @@ bash experiments/through197/kits/images.sh gatemate
 - [异步复位](evidence/53182318353/physical/features/reset.json)的 `e556 → e576 → e556`、[乘加反馈](evidence/53182318353/physical/features/feedback.json)的 `5f → 7f` 和 2990 ps 裕量、[双银行](evidence/53182318353/physical/features/banks.json)的 56 项检查及[五种接口绑定](evidence/53182318353/physical/features/interfaces.json)均符合登记值。
 - [整网与支路](evidence/53182318353/physical/features/routing.json)都交付 `6e`；[连续改稿](evidence/53182318353/physical/features/edits.json)在输出冲突后仍能回到 `6e80`；[报告查询](evidence/53182318353/physical/features/inspect.json)检出越界配置位和伪造胜者。
 - [完整物理附件](evidence/53182318353/physical.tar.xz)含两套程序交接记录、镜像、实测路径和反例。本次尚未支持单侧延迟声明；该能力须在新修订另验。
+
+## 审计工程的换档拒绝与撤回
+
+原来的[审计工程](../../stage183/physical/native-plan.md)覆盖改步长、换接脚、撤回，但没有在同一份已改脚工程上换档。[第一批合同](../../../docs/roadmap.md#第一批并行交付)要求单独验证。以 `a11470cf` 的 `physical-kits` 为基线，原四稿和固定回执不变；追加以下检查，不增加 48 份回放的分母：
+
+1. 在 HX8K 和 CCGM1A1 上，两种解包程序各自取种子 1 的 `repin` 输入。旧包没有早晚场景；逐一指定三方向、三级偏好，必须以 `no eligible candidate` 拒绝，每次报告实际请求的档位、无胜者、无可数值排序的最小违例见证和缺场景原因。不得退回未选档模式、取消原约束或留下半份交付。
+2. 撤回 `--opt`，其余输入不动，向同一目录交付。四个文件必须与刚才独立读回的换脚稿逐字节相同。这样能区分旧工程被错误地强制选档和必要的拒绝。全量换回原脚后的恢复仍由原来的 `restored` 验收。
