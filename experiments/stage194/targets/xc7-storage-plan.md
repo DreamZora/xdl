@@ -1,0 +1,17 @@
+# 从片内地址级联到 RAMB18E1 的 18,432 个初始位
+
+第 194 阶段公开题，冻结入口 `95c5cc45`。沿用 [X-Ray DB 0a0addedd73e7e4139d52a6d8db4258763e0f1f3](https://github.com/f4pga/prjxray-db/tree/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7) 的 35T 料号和共享网格，使用原生 `device compile` 与 `implement`，不能给核心增加器件语义。固定目标是 [BRAM_L_X6Y5 的 RAMB18_X0Y3](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tilegrid.json#L3377-L3457)。另取同列 X6Y0 和 X6Y10 的地址开关，不声称有两个用户 RAM、深度级联或整片装载。
+
+## 上游失效与资料边界
+
+- [X-Ray #1285](https://github.com/f4pga/prjxray/issues/1285) 的右侧 BRAM 曾漏掉 `INIT_3F` 高半等内容。[#1335](https://github.com/f4pga/prjxray/pull/1335/files) 提议避免用后续填充覆盖末帧，并增加末帧回归。不能当作已合入修复。本题为左侧块，复现风险而非复现原型号位置：显式全一时单独核对最后 128 个数据位、最后 128 个 DIP 位及末帧；用有正确 ECC 的全零末帧替换，必须在第 1016 行发现首差。
+- 按 [UG473 第 29 页](https://docs.amd.com/api/khub/documents/9gZGbqBxtlKXxBfkBt~lAg/content#page=29)，18 位宽用 `ADDRARDADDR[13:4]`、16 位 DI/DO 和 2 位 DIP/DOP。[内容初值和输出初值](https://docs.amd.com/api/khub/documents/9gZGbqBxtlKXxBfkBt~lAg/content#page=33)互不替代。逻辑 18 位用两个九位组，逻辑位 8、17 分别接 DIP0、DIP1，另 16 位按低到高接 DI，对应 [Yosys v0.52 的两种分片](https://github.com/YosysHQ/yosys/blob/v0.52/techlibs/xilinx/brams_defs.vh#L549-L561)。DIP 可以是普通数据，不作自动奇偶校验。核对 [026 初值位号](https://github.com/f4pga/prjxray/blob/c9f02d8576042325425824647ab5555b1bc77833/fuzzers/026-bram-data/generate.py#L31-L51)和[完整位表](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_bram_l.block_ram.db#L18433-L36864)。
+- 单 A 口、上升沿、常开、整字写、[写时保持输出](https://docs.amd.com/api/khub/documents/9gZGbqBxtlKXxBfkBt~lAg/content#page=18)，B 口和复位不动作。按 [025 模式含义](https://github.com/f4pga/prjxray/blob/c9f02d8576042325425824647ab5555b1bc77833/fuzzers/025-bram-config/generate.py#L20-L119)及[配置表](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_bram_l.db#L329-L410)查 `IN_USE`、非 FIFO、读写 18、非 36 位 SDP、`DOA_REG=0`、`NO_CHANGE`、`ZINV` 时钟和使能。按[库原语](https://docs.amd.com/r/2025.1-English/ug953-vivado-7series-libraries/RAMB18E1)把整字写作为 `WEA[1:0]` 同值的观察条件；公开瓦片还有 WEA2、3，不能猜内部复制、控制扇出或复位接线。使能常量、整字写、未用脚、B 口和复位都是边界条件，未声称从位流恢复这些连接或首次读前输出。
+- [地址开关](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_bram_l.db#L61-L90)每位选择本地、下邻或上邻。核对[跨块导体](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tileconn.json#L12530-L12746)、[常通边](https://github.com/f4pga/prjxray-db/blob/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_bram_l.db#L719-L728)和 [060 的共享激活条件](https://github.com/f4pga/prjxray/blob/c9f02d8576042325425824647ab5555b1bc77833/fuzzers/060-bram-cascades/generate.py#L94-L103)。第 0 位从 U5 接到原语地址脚 4，最高位从 U14 接地址脚 13，不能把 U 编号直接当作原语脚。下邻、上邻分别要求激活发送侧的 `CASCOUT_ARD_ACTIVE`，多条线只置一次。
+
+## 胜负条件
+
+1. 纯数据编制保留两段帧，FAR 分别从 `0x00400300` 和 `0x00c00000` 起，28 + 128 帧，段末各 2 帧零，101 个大端 32 位字，合计 64,640 字节。逐帧检查 ECC。未投影位只留白，不能以 0 替代真实全片默认值。
+2. 1,024 × 18 存储。稀疏稿在（行，位）(0,0)、(0,8)、(7,9)、(8,17)、(1016,0)、(1023,16)、(1023,17) 置一，改稿只清最后一位。最后一行数据位 16 和 DIP 位 17 应分别落到次帧 127 字 19 位 31 和字 17 位 31。换成本地、下邻、上邻、低五位下邻与高五位上邻四种地址接法，各跑种子 1、7、41 和两种初值，直接声明及编制包各自交付。改址来源不改 RAM 内容，改初值不改模式或连接。两版用源级事件及恢复出的数组遍历每个地址，逐沿查写时不变、下次读出新数据。
+3. 另跑显式全零、全一和 15 份标签图，第 i 个逻辑位（从 0 计）应能唯一重建标签 i+1。按当地声明检查标签公式和上游位表，不能从生产布局推导预期。逐一破坏被查的模式位、十路地址选择位及共享激活位，修好 ECC 仍要报错。另验错向但有效的地址来源、少填充、坏帧和末行两类数据丢失。
+4. 生产侧应拒绝互斥失效、初值漏位或缺失、地址错脚以及无完整早晚场景的指定档位；拒绝不得留下半包，原样撤回须恢复镜像。用 Actions 的 `validation=pir` 和隔离程序执行。另记录不改本次冻结的跨帧位序压缩机会与例外条件。
