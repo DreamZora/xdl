@@ -24,7 +24,7 @@ mod mutants;
 pub(crate) mod physical;
 mod placement;
 mod process;
-mod project;
+pub(crate) mod project;
 mod properties;
 mod ranges;
 mod records;

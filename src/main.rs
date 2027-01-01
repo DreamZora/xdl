@@ -66,6 +66,8 @@ Only version and top are required. Use events instead of sim for explicit clock 
 edit_history=true keeps one undo point with sim or events and reports plan and input reuse in edit.
 stream_trace=true writes the trace array first with sim or events. Wait for the complete line.
 overlays maps source paths to unsaved Xumi text and cannot be used with capture.
+For a project set top to the manifest and project={\"config\":\"wide\",\"plan\":true}.
+Replace plan with summary for checked tests; use project.events=true for clock levels.
 Use review={\"plan\":\"review.json\"} for a resident assist snapshot. To preview edits
 send its snapshot token as review.baseline along with absolute-path overlays.
 capture=true embeds source, timing, image and stimulus files on failure. seed records a u64.
@@ -484,6 +486,10 @@ impl Files {
 // the end of the shorter prefix, including a missing final newline.
 fn verify_rtl(target: &str, path: &str, expected: &[u8]) -> Result<(), String> {
     let actual = fs::read(path).map_err(|e| format!("{path}: E_IO: {e}"))?;
+    compare_rtl(target, path, &actual, expected)
+}
+
+fn compare_rtl(target: &str, path: &str, actual: &[u8], expected: &[u8]) -> Result<(), String> {
     if actual == expected {
         return Ok(());
     }
@@ -502,7 +508,7 @@ fn verify_rtl(target: &str, path: &str, expected: &[u8]) -> Result<(), String> {
     Err(format!(
         "{path}:{line}:{column}: E_STALE_RTL: {target} expected {}, found {}",
         byte(expected),
-        byte(&actual)
+        byte(actual)
     ))
 }
 

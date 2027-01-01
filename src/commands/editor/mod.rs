@@ -14,9 +14,12 @@ use workspace::Workspace;
 
 const LIMIT: usize = 16 * 1024 * 1024;
 const HELP: &str = "Usage: xumi editor fmt [FILE|-] [--check | --write [OPTIONS]]
-       xumi editor edit --project xumi.toml [PLAN.json|-] [--library KEY=FILE]...
+       xumi editor edit --project xumi.toml [--config NAME] [PLAN.json|-] [--library KEY=FILE]...
+       xumi editor edit --project xumi.toml [--config NAME] --plan
        xumi editor lsp [OPTIONS]
-OPTIONS: [--project xumi.toml] [--library KEY=FILE]...
+OPTIONS: [--project xumi.toml [--config NAME]] [--library KEY=FILE]...
+--config selects one named configuration. Omit it to use the original root.
+edit --plan prints the on-disk project plan instead of a source snapshot.
 fmt previews to stdout. --check exits 1 when formatting would change the source.
 --write checks both layouts before replacing one named file. Errors exit 2.
 edit without a plan returns a snapshot. Supply baseline, edits and optional wiring
@@ -36,6 +39,8 @@ fn execute(mut args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
     let fmt = command == "fmt";
     let edit = command == "edit";
     let mut manifest = None;
+    let mut config = None;
+    let mut plan = false;
     let mut bindings = libraries::Paths::new();
     let mut file = None;
     let (mut check, mut write) = (false, false);
@@ -57,6 +62,10 @@ fn execute(mut args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
             "--project" if manifest.is_none() => {
                 manifest = Some(args.next().ok_or("missing manifest")?)
             }
+            "--config" if config.is_none() => {
+                config = Some(args.next().ok_or("missing configuration name")?)
+            }
+            "--plan" if edit && !plan => plan = true,
             "--library" => {
                 let mapping = args.next().ok_or("expected KEY=FILE")?;
                 let (key, value) = mapping.split_once('=').ok_or("expected KEY=FILE")?;
@@ -71,7 +80,20 @@ fn execute(mut args: impl Iterator<Item = String>) -> Result<ExitCode, String> {
     if fmt && !write && (manifest.is_some() || !bindings.is_empty()) {
         return Err("project and library options require --write".into());
     }
-    let workspace = Workspace::new(manifest.as_deref(), bindings)?;
+    if config.is_some() && manifest.is_none() {
+        return Err("--config requires --project".into());
+    }
+    if plan {
+        if file.is_some() || !bindings.is_empty() {
+            return Err("--plan cannot be combined with an edit file or --library".into());
+        }
+        let path = manifest.as_deref().ok_or("--plan requires --project")?;
+        let report =
+            crate::commands::project::plan(Path::new(path), config.as_deref(), &[], false)?;
+        println!("{report:#}");
+        return Ok(ExitCode::SUCCESS);
+    }
+    let workspace = Workspace::new(manifest.as_deref(), config, bindings)?;
     if edit {
         edit::run(workspace, file.as_deref())
     } else if fmt {

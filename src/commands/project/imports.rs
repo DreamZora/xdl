@@ -181,6 +181,7 @@ fn snapshot<'a>(texts: &'a mut BTreeMap<PathBuf, String>, path: &Path) -> Result
 fn inventory(
     unit: &Unit,
     texts: &mut BTreeMap<PathBuf, String>,
+    absent: &mut BTreeSet<String>,
     extensions: Option<&Extensions>,
     is_root: bool,
 ) -> Result<Option<Value>> {
@@ -263,6 +264,12 @@ fn inventory(
     if let Some(ext) = extensions {
         ext.check(&graph, is_root)?;
     }
+    absent.extend(
+        selected
+            .candidates
+            .into_iter()
+            .filter_map(|(p, present)| (!present).then_some(p)),
+    );
     Ok(Some(graph))
 }
 
@@ -292,7 +299,13 @@ pub(super) fn discover(ws: &mut Workspace, extensions: Option<&Extensions>) -> R
         {
             snapshot(&mut ws.texts, file)?;
         }
-        if let Some(mut graph) = inventory(unit, &mut ws.texts, extensions, unit.name == root)? {
+        if let Some(mut graph) = inventory(
+            unit,
+            &mut ws.texts,
+            &mut ws.absent,
+            extensions,
+            unit.name == root,
+        )? {
             for row in graph["files"].as_array_mut().unwrap() {
                 let path = PathBuf::from(row["path"].as_str().unwrap());
                 let physical = id(&path)?;

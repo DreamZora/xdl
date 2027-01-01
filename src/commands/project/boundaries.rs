@@ -8,6 +8,26 @@ fn site(file: &Value, span: &Value) -> Value {
     location
 }
 
+// Inspect live builds through the same policy as saved IR and overlays.
+// No need to dump nodes, memory contents, signatures or timing for this walk.
+pub(super) fn check_build(unit: &Closure<'_>, build: &xumi::project::Build) -> Result<()> {
+    let mut ir = json!({"top":build.top,"definitions":{}});
+    for (symbol, definition) in &build.definitions {
+        let design = &definition.design;
+        let mut node = json!({"source":design.source});
+        for edge in &design.instances {
+            node["instances"][&edge.name] = json!({"definition":edge.definition,"at":edge.at});
+        }
+        for bank in &design.memories {
+            if let Some(image) = &bank.image {
+                node["memories"][&bank.name] = json!({"image":image,"init_at":bank.init_at});
+            }
+        }
+        ir["definitions"][symbol] = node;
+    }
+    check(unit, &ir)
+}
+
 pub(super) fn check(unit: &Closure<'_>, ir: &Value) -> Result<()> {
     let Some(defs) = ir["definitions"].as_object() else {
         return Ok(());

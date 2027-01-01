@@ -4,7 +4,7 @@ use super::*;
 use std::io::Write;
 use xumi::project::{Build, Project};
 
-fn diagnostic(unit: &Unit, test: Option<(&str, &str)>, error: xumi::Error) -> Error {
+pub(super) fn diagnostic(unit: &Unit, test: Option<(&str, &str)>, error: xumi::Error) -> Error {
     let mut location = json!(error.at);
     let source = error
         .source
@@ -79,7 +79,10 @@ pub(super) fn complete(unit: &Unit, name: &str, counts: &crate::vectors::Counts)
     Ok(())
 }
 
-fn elaborate<'a>(inputs: &Closure<'_>, project: &'a mut Project) -> Result<(&'a Build, bool)> {
+pub(super) fn elaborate<'a>(
+    inputs: &Closure<'_>,
+    project: &'a mut Project,
+) -> Result<(&'a Build, bool)> {
     let unit = inputs.root;
     let base = unit.base();
     let texts = &inputs.ws.texts;

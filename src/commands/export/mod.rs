@@ -18,7 +18,10 @@ const HELP: &str = "Usage: xumi export TOP.xum --out DIR --format v|sv [OPTIONS]
   --example TB.v|TB.sv     include a self-contained consumer testbench, without running it
   --require NAME           require an exportable top-level verify assertion (repeatable)
   --check                  compare the whole directory with a fresh export; never write
-  -P NAME=VALUE  --lib FILE  --library KEY=FILE  --library-root DIR  --image KEY=FILE
+  -P NAME=VALUE  --lib FILE  --library KEY=FILE  --library-root DIR  --image KEY=FILE  --timing FILE
+       xumi export MANIFEST.toml --out DIR --format v|sv [--events] [--config NAME]
+                   [--extension DIR]... [--locked] [--check] [--require NAME]... [--example FILE]
+A manifest selects one fixed configuration; declared tests run before publication.
 Creates a new directory with independent RTL, map, manifest and integrity list.
 Eligible port assertions live in checks.v (checks.sv for --parametric).";
 
@@ -27,6 +30,10 @@ type Products = BTreeMap<String, Vec<u8>>;
 #[derive(Default)]
 struct Options {
     design: DesignArgs,
+    config: Option<String>,
+    events: bool,
+    locked: bool,
+    extensions: Vec<PathBuf>,
     required: BTreeSet<String>,
     example: Option<String>,
     check: bool,
@@ -39,11 +46,73 @@ fn pretty(value: &Value) -> Vec<u8> {
     bytes
 }
 
-fn package(top: String, language: &str, options: Options) -> Result<(Products, Value), String> {
+fn package(
+    top: String,
+    language: &str,
+    out: &Path,
+    options: Options,
+) -> Result<(Products, Value), String> {
     if options.parametric && (language != "sv" || !options.design.params.is_empty()) {
         return Err("E_PARAMETRIC: --parametric requires --format sv without -P".into());
     }
-    let (sources, build) = options.design.snapshot(top)?;
+    let mut project = None;
+    let (sources, build) = if top.ends_with(".toml") {
+        if options.parametric
+            || !options.design.params.is_empty()
+            || !options.design.libs.is_empty()
+            || !options.design.libraries.is_empty()
+            || !options.design.library_roots.is_empty()
+            || !options.design.timing.is_empty()
+            || !options.design.images.is_empty()
+        {
+            return Err("E_EXPORT: a project export requires one fixed manifest configuration; declare design inputs in the manifest".into());
+        }
+        let (files, build, selection) = super::project::snapshot(
+            Path::new(&top),
+            options.config.as_deref(),
+            &options.extensions,
+            options.locked,
+            Some(options.events),
+        )?;
+        if !options.check {
+            // Staging creates missing parent directories. Protect the first
+            // missing component too, before touching any project input path.
+            let dest = out
+                .ancestors()
+                .take_while(|p| !p.as_os_str().is_empty() && !p.exists())
+                .last()
+                .unwrap_or(out);
+            let lock = &selection["design"]["lockfile"];
+            for path in
+                selection["absent"].as_array().unwrap().iter().chain(
+                    std::iter::once(lock).filter(|p| !Path::new(p.as_str().unwrap()).exists()),
+                )
+            {
+                crate::protect_candidate(path.as_str().unwrap(), dest.to_str().unwrap())
+                    .map_err(|e| format!("E_OUTPUT: {e}"))?;
+            }
+        }
+        project = Some(json!({
+            "identity":selection["identity"],"config":options.config,
+            "verification":selection["verification"]
+        }));
+        (files, build)
+    } else {
+        if options.parametric && !options.design.timing.is_empty() {
+            return Err("E_PARAMETRIC: external timing requires a fixed export".into());
+        }
+        if options.config.is_some()
+            || options.events
+            || options.locked
+            || !options.extensions.is_empty()
+        {
+            return Err(
+                "E_EXPORT: --config, --events, --locked and --extension require a project manifest"
+                    .into(),
+            );
+        }
+        options.design.snapshot(top)?
+    };
     for notice in build.notices() {
         eprintln!("{notice}");
     }
@@ -99,7 +168,7 @@ fn package(top: String, language: &str, options: Options) -> Result<(Products, V
     } else {
         None
     };
-    let manifest = json!({
+    let mut manifest = json!({
         "format":"xumi-rtl-export-v1", "compiler":env!("CARGO_PKG_VERSION"),
         "top":build.top, "language":language,
         "mode":if options.parametric {"parametric"} else {"fixed"},
@@ -108,6 +177,9 @@ fn package(top: String, language: &str, options: Options) -> Result<(Products, V
         "map":"map.json", "parameters_file":options.parametric.then_some("params.json"),
         "verification":verification, "example":example
     });
+    if let Some(project) = project {
+        manifest["project"] = project;
+    }
     files.insert("manifest.json".into(), pretty(&manifest));
     // A consumer without Xumi must be able to reject mixed or damaged files,
     // including a line map copied from an earlier revision of the same design.
@@ -175,7 +247,11 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
             }
             "--parametric" if !options.parametric => options.parametric = true,
             "--check" if !options.check => options.check = true,
-            "-P" | "--lib" | "--library" | "--library-root" | "--image" => {
+            "--config" if options.config.is_none() => options.config = Some(take()?),
+            "--locked" if !options.locked => options.locked = true,
+            "--events" if !options.events => options.events = true,
+            "--extension" => options.extensions.push(take()?.into()),
+            "-P" | "--lib" | "--library" | "--library-root" | "--image" | "--timing" => {
                 options.design.option(&arg, take)?;
             }
             _ if !arg.starts_with('-') && top.is_none() => top = Some(arg),
@@ -195,7 +271,7 @@ pub(crate) fn run(mut args: impl Iterator<Item = String>) -> Result<ExitCode, St
         ));
     }
     let check = options.check;
-    let (files, manifest) = package(top, language, options)?;
+    let (files, manifest) = package(top, language, &dir, options)?;
     if check {
         compare(&dir, &files)?;
     } else {

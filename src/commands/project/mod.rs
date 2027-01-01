@@ -1,6 +1,8 @@
 //! Build a closed, relocatable set of local packages. Inputs are data, not commands.
 mod boundaries;
 mod build;
+mod delivery;
+pub(crate) use delivery::{plan, snapshot, Request};
 mod imports;
 mod manifest;
 mod matrix;
@@ -114,6 +116,11 @@ struct Options {
     manifest: PathBuf,
     extensions: Vec<PathBuf>,
     inputs: bool,
+    plan: bool,
+    summary: bool,
+    map: bool,
+    output: Option<String>,
+    verify: BTreeMap<String, String>,
     locked: bool,
     write_lock: bool,
     cache: Option<PathBuf>,
@@ -129,7 +136,16 @@ const HELP: &str = "Usage: xumi project MANIFEST [--extension DIR]... [--locked 
                      [--unit NAME | --config NAME] [--cache DIR] [--events]
                      [--emit ir|signature|sv|v|timing|rtlil|gates]
        xumi project MANIFEST --matrix [--cache DIR] [--events] [--locked] [--extension DIR]...
-       xumi project MANIFEST --inputs [--locked] [--extension DIR]...
+       xumi project MANIFEST --inputs [--config NAME] [--locked] [--extension DIR]...
+       xumi project MANIFEST [--config NAME] [--locked] [--extension DIR]... --plan
+       xumi project MANIFEST [--config NAME] [--events] [--summary] --emit sv|v --map -o FILE
+       xumi project MANIFEST [--config NAME] [--events] --summary | --emit map|netmap
+       xumi project MANIFEST [--config NAME] [--events] --verify-map MAP [--verify-sv FILE] [--verify-v FILE]
+                     [--verify-rtlil FILE] [--verify-gates FILE]
+--plan resolves one locked input snapshot and lists output kinds without running tests.
+--summary checks every test without emitting RTL unless paired with --map.
+--map creates FILE plus FILE.map.json after all tests pass. Both files must be new.
+Plan, summary, maps and verification also accept --locked and --extension DIR.
 Inspect local inputs or build packages and replay all declared tests.
 --matrix compares each [[config]] to the first after checking the selected tests.
 --config selects one named configuration (also available with --inputs).
@@ -150,6 +166,17 @@ impl Options {
             };
             match arg.as_str() {
                 "--inputs" => opts.inputs = true,
+                "--plan" if !opts.plan => opts.plan = true,
+                "--summary" if !opts.summary => opts.summary = true,
+                "--map" if !opts.map => opts.map = true,
+                "-o" | "--output" if opts.output.is_none() => opts.output = Some(take()?),
+                "--verify-map" | "--verify-sv" | "--verify-v" | "--verify-rtlil"
+                | "--verify-gates" => {
+                    let kind = arg.trim_start_matches("--verify-");
+                    if opts.verify.insert(kind.to_owned(), take()?).is_some() {
+                        return Err(Error::new("E_REQUEST", format!("specify {arg} only once")));
+                    }
+                }
                 "--matrix" if !opts.matrix => opts.matrix = true,
                 "--config" if opts.config.is_none() => opts.config = Some(take()?),
                 "--extension" => opts.extensions.push(take()?.into()),
@@ -161,7 +188,7 @@ impl Options {
                 "--emit" if opts.emit.is_none() => {
                     let emit = take()?;
                     if !EMITS.contains(&emit.as_str())
-                        && !matches!(emit.as_str(), "rtlil" | "gates")
+                        && !matches!(emit.as_str(), "rtlil" | "gates" | "map" | "netmap")
                     {
                         return Err(Error::new("E_REQUEST", format!("unknown --emit {emit}")));
                     }
@@ -180,6 +207,9 @@ impl Options {
         }
         if opts.manifest.as_os_str().is_empty() {
             return Err(Error::new("E_REQUEST", "expected project manifest"));
+        }
+        if opts.delivery() {
+            opts.validate_delivery()?;
         }
         if opts.matrix && (opts.config.is_some() || opts.emit.is_some() || opts.inputs)
             || (opts.config.is_some() || opts.matrix) && opts.unit.is_some()
@@ -230,6 +260,9 @@ fn check_lock(ws: &Workspace, opts: &Options) -> Result<(Value, Value)> {
 }
 
 fn execute(opts: Options) -> Result<Value> {
+    if opts.delivery() {
+        return delivery::execute(&opts, &mut xumi::project::Project::default());
+    }
     let manifest = manifest::Root::read(&opts.manifest)?;
     if opts.matrix {
         return matrix::run(&manifest, &opts);
@@ -303,15 +336,27 @@ pub(crate) fn run(args: impl Iterator<Item = String>) -> std::result::Result<Exi
 
 /// Recheck an editor or assist overlay against the on-disk package graph.
 pub(crate) fn check_boundaries(manifest: &Path, ir: &Value) -> std::result::Result<(), String> {
-    Workspace::resolve(manifest, &[])
+    check_configured_boundaries(manifest, None, ir)
+}
+
+pub(crate) fn check_configured_boundaries(
+    manifest: &Path,
+    config: Option<&str>,
+    ir: &Value,
+) -> std::result::Result<(), String> {
+    manifest::Root::read(manifest)
+        .and_then(|root| Workspace::configured(&root, &[], config))
         .and_then(|ws| boundaries::check(&ws.closure(ws.root()), ir))
         .map_err(|e| e.0.to_string())
 }
 
 /// Do not resolve imports before overlays are applied, or fixable edits
 /// such as a currently unbound logical key would prevent opening the editor.
-pub(crate) fn editor_design(manifest: &Path) -> std::result::Result<Value, String> {
-    manifest::editor_design(manifest).map_err(|e| e.0.to_string())
+pub(crate) fn editor_design(
+    manifest: &Path,
+    config: Option<&str>,
+) -> std::result::Result<Value, String> {
+    manifest::editor_design(manifest, config).map_err(|e| e.0.to_string())
 }
 
 /// Run the same lock, build and test checks for downstream native tools.

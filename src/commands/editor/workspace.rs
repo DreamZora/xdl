@@ -49,6 +49,7 @@ struct Design {
 
 pub(super) struct Workspace {
     manifest: Option<String>,
+    config: Option<String>,
     design: Option<Design>,
     libraries: Paths,
     manifests: Paths,
@@ -91,6 +92,7 @@ fn error(path: &str, at: Span, code: &'static str, message: impl Into<String>) -
 #[derive(Default, Clone)]
 pub(super) struct Group {
     pub root: String,
+    pub config: Option<String>,
     pub members: Files,
     pub sources: Paths,
     pub bindings: Paths,
@@ -275,11 +277,16 @@ impl Group {
 }
 
 impl Workspace {
-    pub fn new(manifest: Option<&str>, libraries: Paths) -> Result<Self, String> {
+    pub fn new(
+        manifest: Option<&str>,
+        config: Option<String>,
+        libraries: Paths,
+    ) -> Result<Self, String> {
         let mut manifests = Paths::new();
         let design = if let Some(path) = manifest {
-            let config = crate::commands::project::editor_design(Path::new(path))?;
-            let design: Design = serde_json::from_value(config)
+            let selected =
+                crate::commands::project::editor_design(Path::new(path), config.as_deref())?;
+            let design: Design = serde_json::from_value(selected)
                 .map_err(|e| format!("invalid project inputs: {e}"))?;
             // Manifest-only loading leaves the linked input checks to us.
             // Distinct packages may reuse one binding, never redefine it.
@@ -302,6 +309,7 @@ impl Workspace {
         };
         Ok(Self {
             manifest: manifest.map(str::to_owned),
+            config,
             design,
             libraries,
             manifests,
@@ -312,6 +320,7 @@ impl Workspace {
         let design = self.design.as_ref().ok_or("edit requires --project")?;
         let mut group = Group {
             root: design.top.clone(),
+            config: self.config.clone(),
             ..Group::default()
         };
         group
@@ -383,7 +392,12 @@ impl Workspace {
             return Err("cannot rename target package inputs".into());
         }
         if d.dependencies || Path::new(&d.lockfile).exists() {
-            crate::commands::project::inputs(Path::new(self.manifest.as_ref().unwrap()), true)?;
+            crate::commands::project::plan(
+                Path::new(self.manifest.as_ref().unwrap()),
+                self.config.as_deref(),
+                &[],
+                true,
+            )?;
             let local = |p: &String| *p == d.top || d.local_libs.contains(p);
             if files.iter().any(|p| !local(p)) {
                 return Err("E_LOCK: cannot rename a pinned source".into());
@@ -418,6 +432,7 @@ impl Workspace {
         if let Some(d) = &self.design {
             let mut group = Group {
                 root: d.top.clone(),
+                config: self.config.clone(),
                 ..Group::default()
             };
             group.load_error = group.project(docs, d, &self.libraries).err();

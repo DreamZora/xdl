@@ -63,7 +63,13 @@ pub(super) fn version(group: &Group, tracked: &Disk) -> String {
             (path, text.map(digest))
         })
         .collect();
-    digest(serde_json::to_vec(&(&group.root, &group.bindings, hashes)).unwrap())
+    // Identical file inventories may select different parameters or tests.
+    // Retain the original encoding for unconfigured roots and loose files.
+    let snapshot = (&group.root, &group.bindings, hashes);
+    match &group.config {
+        Some(name) => digest(serde_json::to_vec(&(name, snapshot)).unwrap()),
+        None => digest(serde_json::to_vec(&snapshot).unwrap()),
+    }
 }
 
 fn check(workspace: &Workspace, group: &Group, project: &mut Project) -> Result<Build, String> {

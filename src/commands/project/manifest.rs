@@ -253,6 +253,7 @@ pub(super) struct Workspace {
     pub units: BTreeMap<String, Unit>,
     pub hashes: BTreeMap<PathBuf, String>,
     pub texts: BTreeMap<PathBuf, String>,
+    pub absent: BTreeSet<String>,
     order: Vec<String>,
 }
 
@@ -472,10 +473,6 @@ impl Loader {
 }
 
 impl Workspace {
-    pub fn resolve(path: &Path, extra: &[PathBuf]) -> Result<Self> {
-        Self::configured(&Root::read(path)?, extra, None)
-    }
-
     pub fn configured(root: &Root, extra: &[PathBuf], name: Option<&str>) -> Result<Self> {
         let mut loader = Loader::default();
         loader.visit(root.path.clone(), extra, Some((root, name)))?;
@@ -695,9 +692,10 @@ pub(super) fn verify(path: &Path, lock: &Value) -> Result<()> {
     Ok(())
 }
 
-pub(super) fn editor_design(path: &Path) -> Result<Value> {
+pub(super) fn editor_design(path: &Path, config: Option<&str>) -> Result<Value> {
+    let root = Root::read(path)?;
     let mut loader = Loader::default();
-    loader.visit(file(path)?, &[], None)?;
+    loader.visit(root.path.clone(), &[], Some((&root, config)))?;
     let ws = loader.ws;
     Ok(ws.closure(ws.root()).design())
 }

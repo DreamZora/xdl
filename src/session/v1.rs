@@ -25,6 +25,8 @@ struct Request {
     version: u32,
     #[serde(default, deserialize_with = "review")]
     review: Option<Box<Review>>,
+    #[serde(default, deserialize_with = "project_request")]
+    project: Option<Box<crate::commands::project::Request>>,
     #[serde(default)]
     capture: bool,
     #[serde(default)]
@@ -77,6 +79,18 @@ fn review<'de, D: Deserializer<'de>>(d: D) -> Result<Option<Box<Review>>, D::Err
         .map_err(serde::de::Error::custom)
 }
 
+fn project_request<'de, D: Deserializer<'de>>(
+    d: D,
+) -> Result<Option<Box<crate::commands::project::Request>>, D::Error> {
+    let raw = <&serde_json::value::RawValue>::deserialize(d)?;
+    if !raw.get().starts_with('{') {
+        return Err(serde::de::Error::custom("expected a project object"));
+    }
+    serde_json::from_str(raw.get())
+        .map(Some)
+        .map_err(serde::de::Error::custom)
+}
+
 // Unlike Option's default decoder, accept omission but not explicit null.
 fn path<'de, D: Deserializer<'de>>(d: D) -> Result<Option<String>, D::Error> {
     String::deserialize(d).map(Some)
@@ -122,6 +136,26 @@ impl Request {
         let req: Self = serde_json::from_slice(line).map_err(|e| e.to_string())?;
         if req.version != VERSION {
             return Err(format!("unsupported session version {}", req.version));
+        }
+        if req.project.is_some()
+            && (req.review.is_some()
+                || req.stimulus().is_some()
+                || req.capture
+                || req.stream_trace
+                || req.edit_history
+                || req.engine.is_some()
+                || req.overlays.is_some()
+                || req.extension_lock.is_some()
+                || req.no_source_comments
+                || !req.emit.is_empty()
+                || !req.params.is_empty()
+                || !req.timing.is_empty()
+                || !req.images.is_empty()
+                || !req.libs.is_empty()
+                || !req.libraries.is_empty()
+                || !req.library_roots.is_empty())
+        {
+            return Err("project takes its design and tests from the manifest".into());
         }
         if req.review.is_some()
             && (req.stimulus().is_some()
@@ -643,6 +677,7 @@ fn request(
     project: &mut Project,
     cache: &mut history::Cache,
     reviews: &mut Option<Box<Session>>,
+    workspace: &mut Option<Box<Project>>,
     line: &[u8],
     out: &mut impl Write,
 ) -> io::Result<bool> {
@@ -653,6 +688,37 @@ fn request(
             return Ok(false);
         }
     };
+    if let Some(selection) = req.project.take() {
+        // Do not evict the last ordinary source build or a review draft.
+        let response = selection.execute(
+            &req.top,
+            &req.extensions,
+            workspace.get_or_insert_with(Box::default),
+        );
+        let reply = match response {
+            Ok(project) => json!({"version":VERSION,"ok":true,"project":project}),
+            Err(mut error) => {
+                let mut reply = failure(
+                    error["code"].as_str().unwrap(),
+                    error["message"].as_str().unwrap(),
+                );
+                if let Some(diagnostic) = error["diagnostic"].as_object_mut() {
+                    reply["diagnostic"]
+                        .as_object_mut()
+                        .unwrap()
+                        .append(diagnostic);
+                }
+                for key in ["unit", "test", "changed"] {
+                    if let Some(value) = error.get_mut(key) {
+                        reply["diagnostic"][key] = value.take();
+                    }
+                }
+                reply
+            }
+        };
+        stream::buffered(out, &reply, None)?;
+        return Ok(reply["ok"] == true);
+    }
     if let Some(review) = req.review.take() {
         let design = crate::DesignArgs {
             libs: req.libs,
@@ -806,13 +872,21 @@ pub fn run() -> io::Result<ExitCode> {
     let mut project = Project::default();
     let mut cache = history::Cache::default();
     let mut reviews = None;
+    let mut workspace = None;
     let mut out = io::stdout().lock();
     let mut status = ExitCode::SUCCESS;
     let mut input = io::stdin().lock();
     let mut line = Vec::new();
     while input.read_until(b'\n', &mut line)? != 0 {
         let bytes = line.strip_suffix(b"\n").unwrap_or(&line);
-        if !request(&mut project, &mut cache, &mut reviews, bytes, &mut out)? {
+        if !request(
+            &mut project,
+            &mut cache,
+            &mut reviews,
+            &mut workspace,
+            bytes,
+            &mut out,
+        )? {
             status = ExitCode::FAILURE;
         }
         writeln!(out)?;
@@ -848,6 +922,9 @@ pub(crate) fn inspect(
     let line = payload.to_string();
     let request_error = |e: String| failure("E_REQUEST", &e)["diagnostic"].take();
     let req = Request::parse(line.as_bytes()).map_err(request_error)?;
+    if req.project.is_some() {
+        return Err(request_error("inspection expects a source request".into()));
+    }
     req.check_image_paths().map_err(request_error)?;
     let snapshot =
         Snapshot::read(&req, &mut String::new()).map_err(|mut e| e["diagnostic"].take())?;
