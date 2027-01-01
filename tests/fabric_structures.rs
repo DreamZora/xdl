@@ -154,7 +154,6 @@ fn declarations_validate_topology_and_timing_before_mapping() {
             "[\"C\",\"A\"]",
             "repeated leaf input",
         ),
-        (TREE, "start=8", "start=7", "aliased tree offset"),
         (TREE, "offsets=[3,0,1,2]", "offsets=[3,0,1]", "4 offsets"),
         (
             TREE,
@@ -169,6 +168,23 @@ fn declarations_validate_topology_and_timing_before_mapping() {
     ] {
         let message = compile(&device.replace(from, to)).unwrap_err();
         assert!(message.contains(expected), "{message}");
+    }
+    for (device, alias, expected) in [
+        (
+            TREE.replace("start=8", "start=7"),
+            "aliased tree offset 7",
+            ["configuration bit 7:", "physical row 0;", "physical row 3;"],
+        ),
+        (
+            SAMPLED.replace("[0,7,2,6", "[0,6,2,6"),
+            "aliased parameter offset 6",
+            ["configuration bit 6:", "physical row 1;", "physical row 3;"],
+        ),
+    ] {
+        let msg = compile(&device).unwrap_err();
+        for text in [alias].into_iter().chain(expected) {
+            assert!(msg.contains(text), "expected {text:?} in {msg}");
+        }
     }
     let permuted = TREE.replace("[\"A\",\"B\",\"C\",\"D\"]", "[\"A\",\"C\",\"B\",\"D\"]");
     let tree = compile(&permuted).unwrap();

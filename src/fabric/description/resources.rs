@@ -1,4 +1,4 @@
-use super::{check_name, names, Budget, Compiled, Graph, Source};
+use super::{check_name, logic, names, Budget, Compiled, Graph, Mode, Source};
 use crate::fabric::{Edge, Site as PhysicalSite, Wire, Write};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -244,6 +244,90 @@ impl<'a> Resources<'a> {
         binding["to"] = json!(to);
         binding["index"] = json!(index);
         Ok(binding)
+    }
+}
+
+impl Source {
+    // On an invalid mode, there is no compiled graph to inspect. Relate its
+    // first in-range instance to the declared rows, not to inferred writes.
+    pub(super) fn table_alias(
+        &self,
+        mode: &str,
+        offset: u32,
+        line: impl Fn(usize) -> usize,
+    ) -> String {
+        use std::fmt::Write;
+        let Some((first, bit)) = self.sites.iter().enumerate().find_map(|(i, span)| {
+            let site = span.get_ref();
+            let bit = site.base?.checked_add(offset)?;
+            (site.mode == mode && bit < self.bits).then_some((i, bit))
+        }) else {
+            return String::new();
+        };
+        let mut note = format!("; declarations at configuration bit {bit}:");
+        let mut budget = Budget::new();
+        // Visit the failing instance before any unrelated or invalid modes.
+        for span in self.sites[first..].iter().chain(&self.sites[..first]) {
+            let site = span.get_ref();
+            let Some(local) = site.base.and_then(|b| bit.checked_sub(b)) else {
+                continue;
+            };
+            let Some(decl) = self.modes.get(&site.mode) else {
+                continue;
+            };
+            let nodes = match decl.get_ref() {
+                Mode::Logic { nodes, .. }
+                | Mode::RegisteredTable { nodes, .. }
+                | Mode::TableTree { nodes, .. } => nodes,
+                _ => continue,
+            };
+            // Charge at least one operation per node. Even invalid,
+            // uncompiled modes may be referenced at many sites.
+            if budget.charge(nodes.len()).is_err() {
+                note.push_str(" ... (diagnostic budget exhausted)");
+                break;
+            }
+            for node in nodes {
+                let logic::Node::Table {
+                    name,
+                    address,
+                    offsets,
+                    start,
+                } = node
+                else {
+                    continue;
+                };
+                let Ok(count) = logic::rows(address.len()) else {
+                    continue;
+                };
+                if budget.charge(count - 1).is_err() {
+                    note.push_str(" ... (diagnostic budget exhausted)");
+                    return note;
+                }
+                let Ok(positions) = logic::table_offsets(address, offsets.as_deref(), *start)
+                else {
+                    continue;
+                };
+                for (row, &position) in positions.iter().enumerate() {
+                    if position != local {
+                        continue;
+                    }
+                    if note.len() + site.name.len() + name.len() > 2048 {
+                        note.push_str(" ... (more declarations)");
+                        return note;
+                    }
+                    write!(
+                        note,
+                        " site {:?} (line {}), table {name:?} (mode line {}), physical row {row};",
+                        site.name,
+                        line(span.span().start),
+                        line(decl.span().start)
+                    )
+                    .unwrap();
+                }
+            }
+        }
+        note
     }
 }
 

@@ -64,6 +64,7 @@ pub(super) fn lower(
     result: &str,
     ports: &mut BTreeMap<String, String>,
     budget: &mut Budget,
+    alias: &dyn Fn(u32) -> String,
 ) -> Result<(String, Vec<Field>), String> {
     let pins = names("tree input", inputs)?;
     let mut tables = BTreeMap::new();
@@ -123,7 +124,11 @@ pub(super) fn lower(
     let mut offsets = HashSet::new();
     for field in &fields {
         if !offsets.insert(field.offset) {
-            return Err(format!("aliased tree offset {}", field.offset));
+            return Err(format!(
+                "aliased tree offset {}{}",
+                field.offset,
+                alias(field.offset)
+            ));
         }
     }
     ports.insert("O".into(), output.into());

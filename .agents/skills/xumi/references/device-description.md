@@ -15,6 +15,7 @@ d=experiments/stage184/description
 
 - 定义模式时用 `role` 指定行为。站点 `pins` 以物理脚名引用导体。不要从模式名、脚名或坐标推断功能、连线或时序。
 - `inputs` 和表的 `address` 各自低位在前。`base` 加表内偏移得到物理位址；站点和开关的 `writes` 则用绝对位址。表的每一行要有独立映射。
+- 报 `aliased parameter offset` 或 `aliased tree offset` 时先修表内重复。例中 `offsets=[0,2,2,3]` 会让物理行 1、2 同指位 2；按 `physical row` 查表的 `address`，不是按逻辑脚顺序。恢复 `[0,2,1,3]` 再跑 `device check`。其他站点同位不一定有错，只有同时生效的反向写入才冲突。
 - 先按诊断定位 `device.toml` 中的名字或行，再对照 `report.json` 的 `device_bindings`、`layout.json` 和实际镜像。错封装要改板级绑定，缺少物理弧要补器件数据。不要用空延迟当作零延迟。
 
 [表树](../../../../experiments/stage187/structures/tree/device.toml)用 `role="table_tree"`。每个输入只进一个叶表，根表 `address` 列出叶名。检查各表独立的行序，不能按整张大表计位。

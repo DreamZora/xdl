@@ -180,6 +180,7 @@ pub(super) fn lower(
     nodes: &[Node],
     result: &str,
     budget: &mut Budget,
+    alias: &dyn Fn(u32) -> String,
 ) -> Result<Vec<Field>, String> {
     let count = rows(inputs.len())?;
     budget.charge(count)?;
@@ -292,8 +293,9 @@ pub(super) fn lower(
         };
         if !seen.insert(field.offset) {
             return Err(format!(
-                "row {row}: aliased parameter offset {}",
-                field.offset
+                "logical row {row}: aliased parameter offset {}{}",
+                field.offset,
+                alias(field.offset)
             ));
         }
         fields.push(field);

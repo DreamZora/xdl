@@ -101,7 +101,12 @@ pub(super) struct Compiled {
 }
 
 impl Mode {
-    pub fn compile(&self, budget: &mut Budget, has_source: bool) -> Result<Compiled, String> {
+    pub fn compile(
+        &self,
+        budget: &mut Budget,
+        has_source: bool,
+        alias: &dyn Fn(u32) -> String,
+    ) -> Result<Compiled, String> {
         let mut ports = BTreeMap::<String, String>::new();
         let mut fields = Vec::new();
         let mut rows = 0;
@@ -155,7 +160,7 @@ impl Mode {
                 arcs,
             } => {
                 let (kind, tables) =
-                    super::tree::lower(inputs, output, nodes, result, &mut ports, budget)?;
+                    super::tree::lower(inputs, output, nodes, result, &mut ports, budget, alias)?;
                 fields = tables;
                 rows = fields.len();
                 (kind, arcs)
@@ -247,7 +252,7 @@ impl Mode {
             ..
         } = self
         {
-            fields = logic::lower(inputs, output, nodes, result, budget)?;
+            fields = logic::lower(inputs, output, nodes, result, budget, alias)?;
             rows = fields.len();
         }
         if !arcs.is_empty() && !has_source {

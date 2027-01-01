@@ -143,7 +143,9 @@ impl Source {
             check_name("mode", name)?;
             let source = span.get_ref();
             let mode = source
-                .compile(&mut budget, self.timing_source.is_some())
+                .compile(&mut budget, self.timing_source.is_some(), &|offset| {
+                    self.table_alias(name, offset, line)
+                })
                 .map_err(|e| format!("line {n}: mode {name:?}: {e}"))?;
             records.insert(
                 name.clone(),

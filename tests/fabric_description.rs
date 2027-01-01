@@ -76,7 +76,13 @@ fn local_functions_select_physical_rows_instead_of_trusting_mode_names() {
         &text.replace("select=\"high\"", "select=\"upper\""),
         "depends on configuration",
     );
-    reject(&text.replace("start=2", "start=1"), "aliased parameter");
+    let alias = text.replace("start=2", "start=1");
+    reject(&alias, "aliased parameter");
+    reject(&alias.replace("high=\"flipped\"", "high=\"f\""), "cycle");
+    let bad_base = alias.replace("base = 0", "base = 4294967295");
+    let err = compile(&bad_base).unwrap_err();
+    assert!(err.contains("aliased parameter offset 1"), "{err}");
+    assert!(!err.contains("configuration bit"), "{err}");
     let scrambled = DEVICE.replace(
         TABLE,
         r#"nodes = [

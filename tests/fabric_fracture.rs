@@ -179,6 +179,39 @@ fn shared_field_conflicts_and_board_pin_changes() {
 }
 
 #[test]
+fn an_invalid_mode_points_back_to_the_physical_rows_of_every_view() {
+    let board = Board::new("alias");
+    let data = board.0.join("part/device.toml");
+    let mut offsets: Vec<_> = (0..32).collect();
+    let table = |rows: &[usize]| {
+        let (before, upper) = PART.split_once("[modes.upper]").unwrap();
+        let upper = upper.replacen("start = 0", &format!("offsets = {rows:?}"), 1);
+        format!("{before}[modes.upper]{upper}")
+    };
+    offsets[16] = 1;
+    fs::write(&data, table(&offsets)).unwrap();
+    // SHARED does not select upper. Even an unused declaration must be checked.
+    let err = board.run("retry", SHARED, &[]).unwrap_err();
+    for text in [
+        "E_DEVICE_DATA: device.toml: line ",
+        "logical row 8: aliased parameter offset 1",
+        "configuration bit 33:",
+        "site \"upper\" (line ",
+        "table \"value\" (mode line ",
+        "physical row 1;",
+        "physical row 16;",
+        "site \"wide\" (line ",
+        "physical row 33;",
+    ] {
+        assert!(err.contains(text), "expected {text:?} in {err}");
+    }
+    assert!(!err.contains("site \"tap\""), "{err}");
+    offsets[16] = 16;
+    fs::write(&data, table(&offsets)).unwrap();
+    check_split(&board.run("retry", SPLIT, &[]).unwrap(), false);
+}
+
+#[test]
 fn a_shared_input_must_carry_one_net_and_both_outputs_need_exits() {
     let board = Board::new("exits");
     let initial = board.run("initial", SPLIT, &[]).unwrap();
