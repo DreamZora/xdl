@@ -1,5 +1,10 @@
 //! Anchor constrained sites first. Relax the remaining cells toward connected
 //! logic, then legalize in order of scarcity, spreading local input demand.
+mod spatial;
+#[cfg(test)]
+mod tests;
+
+use self::spatial::Candidates;
 use crate::fabric::{site_writes, Cell, Circuit, Device, Graph, Net, PinMap, Site, Wire, Write};
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -146,26 +151,35 @@ impl Occupied {
         &self,
         cell: &Cell,
         device: &Device,
-        candidates: &[usize],
+        candidates: &Candidates,
         goal: Point,
         seed: u64,
     ) -> Result<(usize, Vec<Write>), String> {
         let mut best = None;
-        let mut limit = f64::INFINITY;
-        for &index in candidates {
-            let site = &device.sites[index];
-            let (x, y) = position(site);
-            let load = self.pressure.get(&(site.x, site.y)).copied().unwrap_or(0);
-            let jitter = (mix(seed ^ index as u64) >> 48) as f64 / 32768.0;
-            let cost = (x - goal.0).abs() + (y - goal.1).abs() + load as f64 / 3.0 + jitter;
-            if cost >= limit {
-                continue;
+        let mut limit = (f64::INFINITY, usize::MAX);
+        candidates.visit(&device.sites, goal, |indices, distance| {
+            let tile = &device.sites[indices[0]];
+            let load = self.pressure.get(&(tile.x, tile.y)).copied().unwrap_or(0);
+            let base = distance + load as f64 / 3.0;
+            #[cfg(test)]
+            tests::count(|work| work.evaluated += indices.len());
+            for &index in indices {
+                let jitter = (mix(seed ^ index as u64) >> 48) as f64 / 32768.0;
+                let score = (base + jitter, index);
+                if score >= limit {
+                    continue;
+                }
+                #[cfg(test)]
+                tests::count(|work| work.checks += 1);
+                if let Some(writes) = self.compatible(cell, &device.sites[index]) {
+                    best = Some((index, writes));
+                    limit = score;
+                }
             }
-            if let Some(writes) = self.compatible(cell, site) {
-                best = Some((index, writes));
-                limit = cost;
-            }
-        }
+            limit.0
+        });
+        #[cfg(test)]
+        tests::compare(self, cell, device, candidates, goal, seed, &best);
         best.ok_or_else(|| {
             format!(
                 "{}: no available {} site with compatible pins, clocks, resources and settings",
@@ -182,12 +196,15 @@ pub(super) fn place(
     pins: &PinMap,
     seed: u64,
 ) -> Result<Vec<usize>, String> {
-    let mut groups = BTreeMap::<_, Vec<usize>>::new();
+    #[cfg(test)]
+    tests::count(|work| work.attempts += 1);
+    let mut groups = BTreeMap::<_, Candidates>::new();
     let mut center = (0.0, 0.0);
     for (i, site) in device.sites.iter().enumerate() {
         groups
             .entry((&site.kind, site.pad.as_ref()))
             .or_default()
+            .indices
             .push(i);
         center.0 += f64::from(site.x);
         center.1 += f64::from(site.y);
@@ -210,12 +227,18 @@ pub(super) fn place(
             movable.push(i);
             None
         };
-        let slots = groups.get(&(&cell.kind, pad)).ok_or_else(|| {
+        let key = (&cell.kind, pad);
+        let slots = groups.get_mut(&key).ok_or_else(|| {
             let detail = pad.map(|p| format!(" on pad {p}")).unwrap_or_default();
             format!("{}: no {} site{detail}", cell.name, cell.kind)
         })?;
-        choices.push(slots);
+        slots.demand += 1;
+        choices.push(key);
     }
+    for group in groups.values_mut() {
+        group.prepare(&device.sites);
+    }
+    let choices: Vec<_> = choices.into_iter().map(|key| &groups[&key]).collect();
 
     // Resolve all clocks before any consumer. Recompute targets after fixing
     // large macros so surrounding logic clusters around their legal positions.
@@ -225,7 +248,7 @@ pub(super) fn place(
     movable.sort_by_key(|&i| {
         (
             ordinary(i),
-            choices[i].len(),
+            choices[i].indices.len(),
             Reverse(degree(i)),
             mix(seed ^ i as u64),
         )
@@ -240,7 +263,11 @@ pub(super) fn place(
         if step >= fixed {
             // Once a scarce macro has snapped to a site, its actual position
             // matters more to linked cells than the initial continuous target.
-            let group = if ordinary(i) { 0 } else { choices[i].len() };
+            let group = if ordinary(i) {
+                0
+            } else {
+                choices[i].indices.len()
+            };
             if previous_group != Some(group) {
                 relax(&mut points, &links, &order[step..]);
                 previous_group = Some(group);
