@@ -1,0 +1,42 @@
+name: Paired replay measurements
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  compare:
+    name: Replay / ${{ matrix.suite }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [174-default, 182-default, 182-static-orc]
+    env:
+      BASE: 2006bbf611ee7723cc9726d88fe56b2218eee9e78e02ef5fb9eb57fb9b7be6ef
+      SUITE: ${{ matrix.suite }}
+      RUSTUP_TOOLCHAIN: '1.99.0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build paired programs and execute both windows
+        run: bash .github/tests/measure/run.sh
+      - name: Flag changes beyond baseline variation
+        run: python3 -B .github/tests/measure/summary.py "$RUNNER_TEMP/measure/$SUITE.json"
+      - name: Preserve samples or the first failed check
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: measure-${{ matrix.suite }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/measure/
+          if-no-files-found: error
