@@ -1,9 +1,11 @@
 //! Map exact memory geometry and port behavior. Holds and clears belong
 //! to the visible read result, never to the initialized storage array.
+mod narrow;
+
 use super::lut::{Network, HIGH, LOW};
 use super::{bus, Cell, Circuit, Clock, Net, Word};
 use crate::fabric::description::memory::{PortMode, Shape};
-use crate::ir::{Bin, Design, Memory, ReadMode};
+use crate::ir::{Bin, Design, Id, Memory, ReadMode};
 use crate::rtlil::bits::{binary, Logic};
 use std::collections::HashMap;
 
@@ -30,9 +32,20 @@ fn check(memory: &Memory, named: bool) -> Result<(), String> {
     Ok(())
 }
 
+#[derive(Clone, Copy)]
+pub(super) struct Plan {
+    shape: Shape,
+    // D, not Q: the hard read port samples these low bits at the read edge.
+    lane: Option<Id>,
+}
+
 // Enumerate exact width partitions. Test canonical signatures, never the
 // device author's names. A shared port still needs a proof at connection time.
-fn choices(memory: &Memory, modes: &HashMap<&str, usize>) -> Result<Vec<Shape>, String> {
+fn choices(
+    memory: &Memory,
+    modes: &HashMap<&str, usize>,
+    narrow: Option<narrow::Read>,
+) -> Result<Vec<Plan>, String> {
     check(memory, true)?;
     let masked = memory.write.as_ref().unwrap().mask.is_some();
     let mut widths = Vec::new();
@@ -65,6 +78,7 @@ fn choices(memory: &Memory, modes: &HashMap<&str, usize>) -> Result<Vec<Shape>, 
                     let shape = Shape {
                         mode,
                         width,
+                        read_width: width,
                         write_high,
                         mask_high,
                     };
@@ -72,7 +86,23 @@ fn choices(memory: &Memory, modes: &HashMap<&str, usize>) -> Result<Vec<Shape>, 
                         .get(shape.kind(memory.depth).as_str())
                         .is_some_and(|&n| n >= memory.width / width)
                     {
-                        choices.push(shape);
+                        choices.push(Plan { shape, lane: None });
+                    }
+                    // Splitting the write word across independent banks would
+                    // also split its lanes. Only a full-word bank fits here.
+                    if width == memory.width && mode == PortMode::ReadOld {
+                        if let Some(read) = narrow {
+                            let shape = Shape {
+                                read_width: read.width,
+                                ..shape
+                            };
+                            if modes.contains_key(shape.kind(memory.depth).as_str()) {
+                                choices.push(Plan {
+                                    shape,
+                                    lane: Some(read.input),
+                                });
+                            }
+                        }
                     }
                 }
             }
@@ -96,13 +126,18 @@ fn choices(memory: &Memory, modes: &HashMap<&str, usize>) -> Result<Vec<Shape>, 
 /// particular, a cheaper single block may have no access to an address bus.
 pub(super) fn covers(
     design: &Design,
+    bindings: &HashMap<&str, Id>,
     modes: &HashMap<&str, usize>,
-    mut lower: impl FnMut(&[Shape]) -> Result<Vec<(String, Circuit)>, String>,
+    mut lower: impl FnMut(&[Plan]) -> Result<Vec<(String, Circuit)>, String>,
 ) -> Result<Vec<(String, Circuit)>, String> {
     let mut options = Vec::new();
     let mut count = 1usize;
-    for memory in &design.memories {
-        let variants = choices(memory, modes)?;
+    let narrow = modes
+        .keys()
+        .any(|m| m.starts_with("ram_old_") && m.contains(":read-"))
+        .then(|| narrow::find(design, bindings));
+    for (i, memory) in design.memories.iter().enumerate() {
+        let variants = choices(memory, modes, narrow.as_ref().and_then(|reads| reads[i]))?;
         count = count
             .checked_mul(variants.len())
             .filter(|&n| n <= 64)
@@ -156,6 +191,7 @@ fn legacy(memory: &Memory, modes: &HashMap<&str, usize>) -> Result<(Shape, Strin
         Shape {
             mode,
             width: memory.width,
+            read_width: memory.width,
             write_high: true,
             mask_high: Some(mode == PortMode::SharedHold),
         },
@@ -168,6 +204,7 @@ pub(super) struct Bank<'a> {
     clock: Clock,
     kind: String,
     shape: Shape,
+    lane: Option<Id>,
     raw: Word,
     valid: Option<Net>,
 }
@@ -178,10 +215,10 @@ impl<'a> Bank<'a> {
         clock: Clock,
         logic: &mut Network,
         modes: &HashMap<&str, usize>,
-        shape: Option<Shape>,
+        plan: Option<Plan>,
     ) -> Result<Self, String> {
-        let (shape, kind) = match shape {
-            Some(shape) => (shape, shape.kind(memory.depth)),
+        let (shape, kind) = match plan {
+            Some(Plan { shape, .. }) => (shape, shape.kind(memory.depth)),
             None => legacy(memory, modes)?,
         };
         Ok(Self {
@@ -189,16 +226,26 @@ impl<'a> Bank<'a> {
             clock,
             kind,
             shape,
-            raw: logic.word(memory.width),
+            lane: plan.and_then(|p| p.lane),
+            raw: logic.word(memory.width / (shape.width / shape.read_width)),
             valid: (clock.reset.is_some() || has_spare_address(memory.depth)).then(|| logic.net()),
         })
     }
 
     pub fn result(&self, logic: &mut Network) -> Word {
-        self.raw
+        let bits: Word = self
+            .raw
             .iter()
             .map(|&bit| self.valid.map_or(bit, |v| logic.and(v, bit)))
-            .collect()
+            .collect();
+        if self.lane.is_some() {
+            // The only observable use is the proven selection tree. Alias
+            // all its leaves to Q so ordinary gate reduction drops the muxes.
+            // A tapped selector register remains live through its other uses.
+            bits.repeat(self.shape.width / self.shape.read_width)
+        } else {
+            bits
+        }
     }
 
     pub fn connect(self, logic: &mut Network, values: &[Word]) -> Result<(), String> {
@@ -265,9 +312,29 @@ impl<'a> Bank<'a> {
             (if active_high { "M" } else { "N" }, bits)
         });
 
+        let mut narrow_address = Vec::new();
+        let read_address = if let Some(lane) = self.lane {
+            let bits = (self.shape.width / self.shape.read_width).ilog2() as usize;
+            if values[lane].len() != bits {
+                return Err(failure(
+                    m,
+                    "narrow read selector input unavailable in this cover",
+                ));
+            }
+            narrow_address.reserve(bits + ra.len());
+            narrow_address.extend_from_slice(&values[lane]);
+            // A one-row memory's logical address is still checked above,
+            // but there is no row bit in the physical narrow address.
+            if m.depth > 1 {
+                narrow_address.extend_from_slice(ra);
+            }
+            &narrow_address
+        } else {
+            ra
+        };
         let width = self.shape.width;
         let mut captured = HashMap::new();
-        for (bank, outputs) in self.raw.chunks_exact(width).enumerate() {
+        for (bank, outputs) in self.raw.chunks_exact(self.shape.read_width).enumerate() {
             let offset = bank * width;
             let range = offset..offset + width;
             let mut cell = Cell {
@@ -319,7 +386,7 @@ impl<'a> Bank<'a> {
                 pins.insert("RCLK".into(), clk);
                 pins.insert("WCLK".into(), clk);
                 pins.insert("RE".into(), read_enable);
-                pins.extend(bus("R", ra));
+                pins.extend(bus("R", read_address));
             }
             logic.cells.push(cell);
         }

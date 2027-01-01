@@ -137,6 +137,82 @@ def banks(exe):
     return dict(images=images, rejected=rejected)
 
 
+def split_events(image):
+    # Fixed wires: the only mode bit enables the bank. Read and write offsets
+    # address one flat bit string, independently of the source's lane mux.
+    require(len(image) == 1153 and image[-1] == 1, (len(image), image[-1:]))
+    bits = int.from_bytes(image[:-1], "little")
+    # re, rd, we, wr, data, mask, expected output after the rising edge
+    cycles = [(1, rd, 0, 511, 0, 0x3ffff, (rd // 2) ^ (0x12d if rd % 2 else 0x0b6))
+              for rd in reversed(range(1024))]
+    cycles.extend([
+        (1, 1023, 1, 511, 0x00200, 0x00300, 0x0d2),
+        (1, 1022, 0, 511, 0x00000, 0x3ffff, 0x049),
+        (1, 1023, 0, 511, 0x00000, 0x3ffff, 0x0d3),
+        (0,    0, 1, 511, 0x20000, 0x3ffff, 0x0d3),
+        (1, 1023, 1, 511, 0x3ffff, 0x00000, 0x100),
+        (1, 1022, 0, 511, 0x00000, 0x3ffff, 0x000),
+    ])
+    held = None
+    events = []
+    for cycle, (re, rd, we, wr, d, mask, expected) in enumerate(cycles, 1):
+        pins = dict(re=re, rd=rd, we=we, wr=wr, d=d, mask=mask)
+        events.append(dict(inputs=dict(clk=0, **pins), expect=dict(q=held)))
+        if re:
+            held = (bits >> (9 * rd)) & 0x1ff
+        if we:
+            bits = (bits & ~(mask << (18 * wr))) | ((d & mask) << (18 * wr))
+        require(held == expected, ("image readback", cycle, pins, expected, held))
+        events.append(dict(inputs=dict(clk=1, **pins), expect=dict(q=expected)))
+    return events
+
+
+def asymmetric(exe):
+    source = inputs(EXPERIMENTS / "stage190/storage/asymmetric", "split.xum", extra=["rows.hex"])
+    flags = ("--image", "DATA=rows.hex", "--opt", "area-3")
+    _, first = build(exe, source, *flags)
+    width = changed(source, DEVICE, b"read_width = 9", b"read_width = 8")
+    rejected = build(exe, width, *flags, error="read_width")
+    wrong = changed(source, "split.xum", b"next lane = re", b"next lane = we")
+    unsynced = build(exe, wrong, *flags, error="no matching memory geometry")
+    report, restored = build(exe, source, *flags)
+    image = restored["image.bit"]
+    require(image == first["image.bit"], "narrow read image changed after recovery")
+    events = split_events(image)
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for name in ("split.xum", "rows.hex"):
+            (root / name).write_bytes(source[name])
+        result = subprocess.run([*isolate(exe, root), "/xumi", "split.xum", "--image", "DATA=rows.hex",
+                                 "--events", "-"], capture_output=True, text=True, timeout=60,
+                                input="".join(json.dumps(e) + "\n" for e in events))
+    require(result.returncode == 0, result.stderr)
+    samples = list(map(json.loads, result.stdout.splitlines()))
+    summary = samples.pop()
+    require(summary == dict(engine="interpreter", events=2060, checked=2060, status="ok"), summary)
+    for i, (stimulus, sample) in enumerate(zip(events, samples, strict=True), 1):
+        require(sample == dict(event=i, after=stimulus["expect"]), (i, stimulus, sample))
+    # Cross-check the delivered circuit only after decoding the independent image.
+    cells = json.loads(restored["circuit.json"])["cells"]
+    ram, = [c for c in cells if c["kind"] not in ("input", "output", "clock")]
+    require(ram["kind"].startswith("ram_") and len(cells) == 68 and report["switches"] == 0,
+            report["resources"])
+    pads = {c["name"]: c["outputs"]["O"] for c in cells if c["kind"] in ("input", "clock")}
+    sinks = {c["name"]: c["inputs"]["I"] for c in cells if c["kind"] == "output"}
+    incoming = dict(RCLK=pads["clk"], WCLK=pads["clk"], RE=pads["re"], WE=pads["we"])
+    for bus, port, width in (("R", "rd", 10), ("W", "wr", 9), ("D", "d", 18), ("M", "mask", 18)):
+        incoming.update({f"{bus}{i}": pads[f"{port}[{i}]"] for i in range(width)})
+    require(ram["inputs"] == incoming, ram["inputs"])
+    require(ram["outputs"] == {f"Q{i}": sinks[f"q[{i}]"] for i in range(9)}, ram["outputs"])
+    timing = report["timing_analysis"]["scenarios"]
+    outputs = [r["slack_ps"] for r in timing["corners"]["bench"]["checks"]
+               if r["check"] == "setup" and r["path"]["class"] == "output"]
+    require(timing["checks"] == 136 and outputs == ["280"] * 9, (timing["checks"], outputs))
+    return dict(image=image.hex(), memory=ram["kind"], replay=summary,
+                tail=[s["after"]["q"] for s in samples[1::2][-6:]],
+                checks=timing["checks"], output_setup_ps=outputs, bad_width=rejected, bad_lane=unsynced)
+
+
 def interfaces(exe):
     d = EXPERIMENTS / "stage190/interfaces"
     serial = inputs(d, "sample.xum", pins="serial.json")
@@ -290,7 +366,7 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True)
     errors = []
-    for check in (fracture, pfb, reset, feedback, banks, interfaces, routing, edits, inspect):
+    for check in (fracture, pfb, reset, feedback, banks, asymmetric, interfaces, routing, edits, inspect):
         results = {}
         for name, exe in (("default", args.default), ("static-orc", args.static)):
             print(check.__name__, name, flush=True)

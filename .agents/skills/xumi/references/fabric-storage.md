@@ -23,3 +23,25 @@ d=experiments/stage190/storage
 指定同沿读旧、读新、反沿写或互斥单口。必须显式给出写使能极性、精确几何、初始位映射和各个物理脚。
 反沿写模式检查事务捕获寄存器和高电平半周期预算。共享单口要求同址且能证明读写互斥。
 缺初值、掩码、时序弧或配置映射时补齐原始数据，不把未核对项当作零。
+
+## 宽写窄读
+
+[完整例子](../../../../experiments/stage190/storage/asymmetric/split.xum)每行 18 位，同沿按 `re` 锁存行和选择位。
+偶地址取低 9 位，奇地址取高 9 位；停读时两者都保持。不要直接用当前的 `rd` 选择上一拍的读结果。
+
+```xumi
+port sample = read_old(rows, slice(rd, 9, 1), re)
+next lane = re ? bit_at(rd, 0) : lane
+drive q = lane ? slice(sample, 17, 9) : slice(sample, 8, 0)
+```
+
+```sh
+d=experiments/stage190/storage/asymmetric
+"$x" implement "$d/split.xum" --device-data "$d" --image "DATA=$d/rows.hex" \
+  --pins "$d/pins.json" --opt area-3 --out narrow-build
+```
+
+`circuit.json` 除 I/O 外应只有一个块，`image.bit` 应为 1,153 字节，末字节为 `01`。
+[物理模式](../../../../docs/stage-190-storage.md#宽写窄读)用 `width = 18`、`read_width = 9`。
+只对整比为 2 的幂、同域 `split` 读旧且没有额外宽字消费者的图尝试折叠。
+改读宽为 8 或用 `we` 更新选择位，此合成器件必须拒绝。实际器件另查跨口冲突保证。

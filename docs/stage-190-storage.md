@@ -58,6 +58,37 @@ init = {offsets=[7,3,6,2,5,1,4,0]}
   多场景表还需保持时间和每个接收时钟脚的脉宽。完整写法见
   [器件夹具](../experiments/stage190/storage/device.toml)。
 
+## 宽写窄读
+
+给 `split`、`read_old` 的存储块加可选的 `read_width`。不填时读写等宽，原有地址、签名和初值不变。
+[512×18 写、1024×9 读](../experiments/stage190/storage/asymmetric/device.toml)的声明用
+`width = 18`、`depth = 512`、`read_width = 9`。读口有 10 位地址，写口只有 9 位；
+数据和掩码仍各 18 位。无需新语法，[电路](../experiments/stage190/storage/asymmetric/split.xum)保留原来的
+18 位读结果和选择寄存器：
+
+```xumi
+reg lane: bit
+ram rows: uint[18] depth 512 init DATA
+port sample = read_old(rows, slice(rd, 9, 1), re)
+write rows(wr, d, we, mask)
+next lane = re ? bit_at(rd, 0) : lane
+drive q = lane ? slice(sample, 17, 9) : slice(sample, 8, 0)
+```
+
+- 写宽必须是读宽的 2 的幂倍。每行的分量按最低位到最高位排列，读地址最低几位选分量，
+  其余位选行。读地址脚数按 `depth × width / read_width` 个窄字计算；不补齐、不丢位。
+  不能把 18→9 的声明改成 18→8。写字的掩码、初始化和复位优先级与等宽实现相同。
+- 映射器逐层核对相邻等长切片、低位先选、同域同沿及使能和停读保持。
+  四分量时，第一级用寄存器位 0 在相邻两字间选，第二级用位 1 在两组间选。
+  硬块在读沿采样选择寄存器的更新值，不取旧寄存器值。另有消费者的选择寄存器仍保留。
+- 若原始宽读结果或选择树中间值还有其他用途、两侧使能不一致、切片换序，不能用窄读块替代。
+  可用等宽实现仍参与选取。窄读要求整行对应一个块，不与等宽分银行组合。
+  这只是物理映射候选，不改变解释器或 RTL 的读写模型。
+
+[公开题](../experiments/stage190/storage/asymmetric/README.md)和[隔离交付检查](../experiments/through197/kits/README.md#异宽存储)
+使用合成器件。DS300 v3.9.8 第 12 页指出跨两口同址一写一读时读值未知；
+第 18 页的异宽组合表不能证明同址读旧，也不能代替逐位写掩码的证据。
+
 ## 证据边界
 
 上述夹具使用合成时序和固定连线。字节回放验证银行初始化、同址冲突和路径选择，不证明
