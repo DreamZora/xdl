@@ -1,0 +1,268 @@
+{
+  "purpose": "public_input_checks",
+  "revision": "4bfa49e7faaea1857c523a912c7eda316569f1c60b09ae7fb6b8f4a50299ca6e",
+  "python": "3.14.4",
+  "targets": {
+    "xc7a35tcpg236-1": {
+      "inputs": [
+        "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/parts.yaml",
+        "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/mapping/devices.yaml",
+        "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/part.json",
+        "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50tcpg236-1/part.json",
+        "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a50t/tilegrid.json",
+        "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/xc7a35tcpg236-1/package_pins.csv",
+        "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_clbll_l.db",
+        "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_liob33.db",
+        "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/tile_type_LIOI3.json",
+        "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/ppips_lioi3.db",
+        "https://raw.githubusercontent.com/f4pga/prjxray-db/0a0addedd73e7e4139d52a6d8db4258763e0f1f3/artix7/segbits_lioi3.db"
+      ],
+      "rejected": [
+        {
+          "field": "IDCODE",
+          "actual": 56803475,
+          "expected": 56807571
+        },
+        {
+          "field": "CLBLL_L.SLICEL_X0.ALUT.INIT[63]",
+          "actual": [],
+          "expected": [
+            [
+              4194594,
+              51,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "field": "local word",
+          "actual": -1,
+          "expected": "0..1"
+        }
+      ],
+      "native_port": "not_run",
+      "image_replay": "not_run",
+      "sample": {
+        "idcode": 56807571,
+        "grid_slices": 8150,
+        "pins": [
+          {
+            "pin": "W5",
+            "bank": "34",
+            "site": "IOB_X1Y26",
+            "tile": "RIOB33_X43Y25",
+            "pin_function": "IO_L12P_T1_MRCC_34"
+          },
+          {
+            "pin": "U16",
+            "bank": "14",
+            "site": "IOB_X0Y3",
+            "tile": "LIOB33_X0Y3",
+            "pin_function": "IO_L23N_T3_A02_D18_14"
+          }
+        ],
+        "lut_bits": 64,
+        "init63": [
+          4194594,
+          51,
+          0,
+          1
+        ],
+        "pullup": [
+          [
+            4194342,
+            0,
+            28,
+            0
+          ],
+          [
+            4194342,
+            0,
+            30,
+            1
+          ],
+          [
+            4194343,
+            0,
+            29,
+            1
+          ]
+        ],
+        "lioi3": {
+          "missing_mapping": [
+            "IOI_IMUX_RC0",
+            "IOI_IMUX_RC1"
+          ],
+          "delay_null": [
+            "IOI_IMUX_RC0",
+            "IOI_IMUX_RC1",
+            "IOI_IMUX_RC2",
+            "IOI_IMUX_RC3"
+          ]
+        }
+      },
+      "input_check": "pass"
+    },
+    "5CSEBA6U23I7": {
+      "inputs": [
+        "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/models.txt",
+        "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-pkg.txt",
+        "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-iob.txt",
+        "https://raw.githubusercontent.com/Ravenslofty/mistral/e8616717ba758d7515a77fdeb8d7ef53f3ac5471/data/lab-mux.txt",
+        "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/lab-mux.txt",
+        "https://raw.githubusercontent.com/Ravenslofty/mistral/e8616717ba758d7515a77fdeb8d7ef53f3ac5471/data/mlab-mux.txt",
+        "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/mlab-mux.txt",
+        "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-r.txt.xz",
+        "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cv-rpats.cc",
+        "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-d.txt.xz",
+        "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-l.txt.xz",
+        "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/driver-models.txt.xz"
+      ],
+      "rejected": [
+        {
+          "field": "U23 variant",
+          "actual": "se50b",
+          "expected": "se120b"
+        },
+        {
+          "field": "lab.clk0_sel",
+          "actual": "10.44",
+          "expected": "6.45"
+        },
+        {
+          "field": "mlab.clk0_sel",
+          "actual": "3.44",
+          "expected": "2.45"
+        },
+        {
+          "field": "SCLK slot 1",
+          "actual": null,
+          "expected": "RCLK.000.018.0018"
+        }
+      ],
+      "native_port": "not_run",
+      "image_replay": "not_run",
+      "sample": {
+        "package": {
+          "model": {
+            "v": "se120b",
+            "pkg": "u23",
+            "io": "314",
+            "gpio": "314",
+            "pcie": "0",
+            "gxb": "0",
+            "hmc": "1",
+            "temp": "I",
+            "speed": "7",
+            "sg": "7"
+          },
+          "variant": {
+            "die": "sx120f",
+            "idcode": "2d02",
+            "alut": "83820",
+            "alm": "41910",
+            "memory": "5662720",
+            "dsp": "112",
+            "fpll": "6",
+            "dll": "4",
+            "hps": "2"
+          },
+          "balls": 672,
+          "pin_d": {
+            "V11": null,
+            "AH17": "76"
+          }
+        },
+        "clocks": {
+          "lab": {
+            "clk0_sel": "6.45",
+            "clk0_inv": "10.44",
+            "clk1_sel": "6.43",
+            "clk1_inv": "10.43",
+            "clk2_sel": "6.41",
+            "clk2_inv": "10.41"
+          },
+          "mlab": {
+            "clk0_sel": "2.45",
+            "clk0_inv": "3.44",
+            "clk1_sel": "2.43",
+            "clk1_inv": "3.43",
+            "clk2_sel": "2.41",
+            "clk2_inv": "3.41"
+          }
+        },
+        "regional": {
+          "node": "SCLK.015.000.0000",
+          "positions": [
+            [
+              1472,
+              1156
+            ],
+            [
+              1473,
+              1156
+            ],
+            [
+              1474,
+              1156
+            ],
+            [
+              1475,
+              1156
+            ],
+            [
+              1476,
+              1156
+            ]
+          ],
+          "sources": {
+            "1": "GCLK.000.036.0004",
+            "2": "RCLK.000.018.0018",
+            "4": "GCLKFB.022.018.0000"
+          },
+          "default": 16,
+          "table2_temps": [
+            "n55",
+            "n40",
+            "0",
+            "85",
+            "100",
+            "125"
+          ]
+        }
+      },
+      "input_check": "pass"
+    },
+    "Ti60F225C4": {
+      "inputs": [
+        "https://raw.githubusercontent.com/litex-hub/litex-boards/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/efinix_ti60_f225_dev_kit.py"
+      ],
+      "rejected": [
+        {
+          "field": "device",
+          "actual": "Ti60F225C3",
+          "expected": "Ti60F225C4"
+        },
+        {
+          "field": "HyperRAM CK#",
+          "actual": null,
+          "expected": "A7"
+        }
+      ],
+      "native_port": "not_run",
+      "image_replay": "not_run",
+      "sample": {
+        "board_model": "Ti60F225C3",
+        "board_clock_pair": {
+          "clk_p": "B7",
+          "clk_n": "A7"
+        },
+        "required_model": "Ti60F225C4",
+        "device_data": "missing",
+        "bit_mapping": "missing"
+      },
+      "input_check": "pass"
+    }
+  }
+}

@@ -2,7 +2,15 @@
 
 2027-01-01 · [迁移合同](roadmap.md#从算法改进到厂家对照) · [公开判据](../experiments/stage194/targets/plan.md) · [Actions 复跑](../experiments/stage194/targets/README.md)
 
-**三个目标均未完成迁移。** 按原顺序在 [EG4S20NG88](studies/fabric-eg4-yadan.md) 之后，先用 Artix-7 检查“共用网格但可售资源不同”，再用 Cyclone V 检查“同一个时钟字段换修订后落到不同位”。Titanium 已可确定真实料号和部分约束，仍缺可用于生产与独立读回的逐项配置资料。以下为锁定上游的资料核对，运行结果由复跑命令另存。
+**三个目标均未完成迁移。** 按原顺序在 [EG4S20NG88](studies/fabric-eg4-yadan.md) 之后，先用 Artix-7 检查“共用网格但可售资源不同”，再用 Cyclone V 检查“同一个时钟字段换修订后落到不同位”。Titanium 已可确定真实料号和部分约束，仍缺可用于生产与独立读回的逐项配置资料。
+
+[Actions 53167709465](https://github.com/DreamZora/xumi/actions/runs/53167709465) 用 [Xumi 仓库修订 `4bfa49e7`](https://github.com/DreamZora/xumi/tree/4bfa49e7faaea1857c523a912c7eda316569f1c60b09ae7fb6b8f4a50299ca6e) 的[公开输入检查](https://github.com/DreamZora/xumi/blob/4bfa49e7faaea1857c523a912c7eda316569f1c60b09ae7fb6b8f4a50299ca6e/.github/workflows/ci.yml#L50-L65)，Python 3.14.4。三个样本与预登记一致，包括以下拒绝与缺口。[原始报告](../experiments/stage194/evidence/actions-53167709465/targets.json)中的 `native_port` 和 `image_replay` 均为 `not_run`。
+
+| 报告分项 | 实测及反例 | 恢复条件 |
+| --- | --- | --- |
+| [xc7a35tcpg236-1](../experiments/stage194/evidence/actions-53167709465/targets.json#L6-L105) | 共享网格数到 8,150 个 slice；错 IDCODE、缺 INIT[63]、别名落到字 −1 均被拒绝。原表 64 位完整，末项为帧 0x00400122、字 51、位 0 | 用 35T 的可售位置清单逐站排除不可用项；RC0/1 取得实际固定或可编程证据，再逐边补全所选角的传输模型 |
+| [5CSEBA6U23I7](../experiments/stage194/evidence/actions-53167709465/targets.json#L107-L235) | 672 球；拒绝 se50b、两份旧时钟表和删掉的槽 1。新表中区域时钟码 2 恢复为 RCLK.000.018.0018 | 从有使用权限的 I7 封装模型补 V11 延迟，另用独立时钟边沿和 DSP 跨行端口样本核实位义，不能移用 U19 的 V11 |
+| [Ti60F225C4](../experiments/stage194/evidence/actions-53167709465/targets.json#L237-L265) | 拒绝 C3 冒充 C4；删 CK# 报缺 A7，原板表恢复 B7/A7，C4 模型仍缺 | 从器件资料提供方取得可用于独立核验的 C4 站点、条件开关与 CRAM 表，再以真值和穿越路由分别改动同一 XLR，验证共存与冲突 |
 
 ## Artix-7 xc7a35tcpg236-1
 
