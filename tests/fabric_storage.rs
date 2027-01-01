@@ -783,3 +783,111 @@ fn for_narrow_reads_compare_write_rows_not_lane_bits_or_masked_subwords() {
         }
     }
 }
+
+const MAPPED: &str = "init = {offsets=[7,3,6,2,5,1,4,0]}";
+const UNKNOWN: &str = "init = {power_up=\"unknown\"}";
+
+#[test]
+fn power_up_is_a_mode_requirement_not_an_implicit_zero_image() {
+    use xumi::fabric::pir::Synthesis;
+    use xumi::fabric::profile::Profile;
+
+    let raw = DEVICE
+        .replace(MAPPED, UNKNOWN)
+        .replace("base = 0\n", "")
+        .replace("base = 8\n", "")
+        .replace("bits = 24", "bits = 8")
+        .replace("[0, 3]", "[0, 1]")
+        .replace("ones = [16]", "ones = [0]")
+        .replace("bit=16", "bit=0")
+        .replace("bit=17", "bit=1")
+        .replace("bit=18", "bit=2")
+        .replace("bit=19", "bit=3");
+    for invalid in [
+        "",
+        "init = {power_up=\"zero\"}",
+        "init = {power_up=\"unknown\",start=0}",
+        "init = {power_up=\"unknown\",invert=false}",
+        "init = {power_up=\"unknown\",offsets=[]}",
+        "init = {power_up=\"unknown\",repeat=[0]}",
+    ] {
+        assert!(
+            compile(&raw.replacen(UNKNOWN, invalid, 1)).is_err(),
+            "{invalid}"
+        );
+    }
+    assert!(compile(&DEVICE.replace(MAPPED, UNKNOWN))
+        .unwrap_err()
+        .contains("base without"));
+    let old = TENSOR.replace(" init DATA", "");
+    let mut board: Value = serde_json::from_str(PINS).unwrap();
+    let pins = serde_json::from_value(board["pins"].take()).unwrap();
+    let plain = xumi::compile("test.xum", &old, &Default::default()).unwrap();
+    let original = compile(DEVICE).unwrap();
+    assert!(synthesize(&plain, &original.device)
+        .unwrap_err()
+        .contains("uninitialized bits"));
+    let part = compile(&raw).unwrap();
+    let zero = design(TENSOR, "0\n0\n0\n0\n");
+    for known in [&zero, &design(TENSOR, DATA)] {
+        assert!(synthesize(known, &part.device)
+            .unwrap_err()
+            .contains("no matching memory"));
+    }
+    for (behavior, profile, expected) in [
+        ("read_old", Profile::Area3, 6),
+        ("read_old", Profile::Timing3, 14),
+        ("read_new", Profile::Area3, 7),
+    ] {
+        let top = xumi::compile_with_timing(
+            "test.xum",
+            &old.replace("read_old", behavior),
+            &Default::default(),
+            &[],
+        )
+        .unwrap();
+        let view = Synthesis {
+            design: &top.design,
+            timing: &top.timing,
+        };
+        let result = view.run(&part, &pins, 1, Some(profile)).unwrap();
+        assert_eq!(result.image, [expected]);
+        assert_eq!(result.analysis["scenarios"]["checks"], 56);
+        let banks: Vec<_> = result
+            .circuit
+            .cells
+            .iter()
+            .filter(|cell| cell.kind.starts_with("ram_"))
+            .collect();
+        assert_eq!(banks.len(), 2);
+        assert!(banks
+            .iter()
+            .all(|b| b.params.is_empty() && b.kind.ends_with(":power-up-unknown")));
+    }
+
+    // Reuse the quick mode for unconfigured arrays and the plain mode
+    // for preloaded data. All other pins and address widths are identical.
+    let (before, quick) = DEVICE.split_once("[modes.quick]").unwrap();
+    let (quick, after) = quick.split_once("[modes.forward]").unwrap();
+    let mixed = format!(
+        "{before}[modes.quick]{}[modes.forward]{after}",
+        quick
+            .replace(MAPPED, UNKNOWN)
+            .replace("base = 0\n", "")
+            .replace("base = 8\n", "")
+    );
+    let dev = compile(&mixed).unwrap().device;
+    for (source, count) in [(&zero, 8), (&plain, 0)] {
+        let mapped = synthesize(source, &dev).unwrap();
+        let banks: Vec<_> = mapped
+            .cells
+            .iter()
+            .filter(|c| c.kind.starts_with("ram_"))
+            .collect();
+        assert_eq!(banks.len(), 2);
+        for bank in banks {
+            assert_eq!(bank.params, vec![0; count]);
+            assert_eq!(bank.kind.ends_with(":power-up-unknown"), count == 0);
+        }
+    }
+}

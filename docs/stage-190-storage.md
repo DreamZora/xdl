@@ -65,9 +65,14 @@ init = {offsets=[7,3,6,2,5,1,4,0]}
   的脚序均从最低位开始。物理脚名在模式内唯一；站点按脚名连接导体。
 - `write_active_high` 必填。`mask.active_high` 表示该电平允许写入对应位；无 `mask` 的块只能整字写。
   物理低有效控制产生实际反相代价。声明低有效而器件没有足够逻辑资源时，不能仍按高有效接线。
-- 初值按地址升序、字内低位在前；`init.start` 给出连续位起点，`init.offsets` 允许任意独立排列，
+- 有初值的模式按地址升序、字内低位在前；`init.start` 给出连续位起点，`init.offsets` 允许任意独立排列，
   两者恰选一个。`init.invert = true` 表示配置位与数据位相反。物理位址为站点 `base` 加偏移。
   缺初值、重复位址、与固定设置重合或越界不能出图。
+- 不写入数组初值的模式显式给 `init = {power_up="unknown"}`，不能再设 `base`、
+  `start`、`offsets`、`repeat` 或 `invert`。存储单元不携带初值位，固定模式写入和接线仍须验证。
+  仅在源 RAM 没有声明初值时匹配，`circuit.json` 中模式以 `:power-up-unknown` 结尾。
+  引用的文件缺失仍是错误，不能换成未知模式。[两银行回放](../experiments/stage190/storage/power-up.md)
+  按位保留局部写后仍未确定的部分，区分单字节控制字和显式全零的三字节配置。
 - 位序重复时只写一组。例如 `init = {start=0, repeat=[8,7,6,5,4,3,2,1,0]}`
   把连续九位倒排，下一组起点加九。对[512 × 18 位初值](../experiments/stage191/initialization/README.md)，
   只需九个偏移而非 9,216 个。长度为 n 的排列必须恰好包含 0 到 n−1；n 必须整除总位数。

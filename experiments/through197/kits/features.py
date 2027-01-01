@@ -180,6 +180,77 @@ def banks(exe):
     return dict(images=images, rejected=rejected)
 
 
+def power_up(exe):
+    d = EXPERIMENTS / "stage190/storage"
+    known = inputs(d, "examples/tensor.xum", pins="examples/pins.json")
+    unknown = changed(known, "tensor.xum", b" init DATA", b"")
+    errors = [build(exe, unknown, error="uninitialized bits")]
+    zeros = {**known, "zeros.hex": b"0\n0\n0\n0\n"}
+    flags = ("--image", "DATA=zeros.hex", "--opt", "area-3")
+    _, first = build(exe, zeros, *flags)
+    require(first["image.bit"] == bytes.fromhex("00 00 06"), "missing zero initialization")
+    raw = known[DEVICE].replace(b"bits = 24", b"bits = 8").replace(b"[0, 3]", b"[0, 1]")
+    raw = raw.replace(b"ones = [16]", b"ones = [0]").replace(b"base = 0\n", b"").replace(b"base = 8\n", b"")
+    raw = raw.replace(b"init = {offsets=[7,3,6,2,5,1,4,0]}", b'init = {power_up="unknown"}')
+    for i in range(4):
+        raw = raw.replace(f"bit={16+i}".encode(), f"bit={i}".encode())
+    errors.append(build(exe, {**zeros, DEVICE: raw}, *flags, error="no matching memory"))
+    unconfigured = {**unknown, DEVICE: raw}
+    errors.append(build(exe, changed(unconfigured, DEVICE, b",s=3,t=3}", b",s=3}", -1),
+                        "--opt", "area-3", error="missing hold"))
+    # Read and write row zero twice, then sample another row before and
+    # after a full write. A disabled read keeps the previous observation.
+    cycles = [(1,0,1,0,6,10), (1,0,1,0,5,5), (1,0,1,0,0,0),
+              (1,3,0,0,0,0), (0,0,1,3,3,15), (1,3,0,0,0,0)]
+    def replay(mode):
+        require(mode in (6,7,14), mode)
+        words = [(0,0)] * 4
+        q = (0,0)
+        trace = []
+        for re, rd, we, wr, data, mask in cycles:
+            prior = words[rd]
+            if we:
+                value, valid = words[wr]
+                words[wr] = (value & ~mask | data & mask, valid | mask)
+            if re:
+                q = words[rd] if mode & 1 else prior
+            trace.append(q)
+        return trace
+
+    results = []
+    for name, opt, control in (("read_old","area-3",6), ("read_old","timing-3",14), ("read_new","area-3",7)):
+        files = unconfigured if name == "read_old" else changed(unconfigured, "tensor.xum", b"read_old", b"read_new")
+        report, delivery = build(exe, files, "--opt", opt)
+        mode, = delivery["image.bit"]
+        trace = replay(mode)
+        expected = [(0,0),(2,10)] if name == "read_old" else [(2,10),(7,15)]
+        require(mode == control and trace == expected + [(7,15),(0,0),(0,0),(3,15)]
+                and replay(mode ^ 1)[0] != trace[0], trace)
+        events = []
+        for re, rd, we, wr, data, mask in cycles:
+            events.extend(dict(inputs=dict(clk=c, re=re, rd=rd, we=we, wr=wr, d=data, mask=mask))
+                          for c in (0, 1))
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "tensor.xum").write_bytes(files["tensor.xum"])
+            run = subprocess.run([*isolate(exe, root), "/xumi", "tensor.xum", "--events", "-", "--known-bits"],
+                                 capture_output=True, text=True, timeout=60,
+                                 input="".join(json.dumps(row) + "\n" for row in events))
+        require(run.returncode == 0, run.stderr)
+        rows = list(map(json.loads, run.stdout.splitlines()))
+        require(rows.pop()["events"] == len(events), rows)
+        observed = [sample["after"]["q"] for sample in rows]
+        ticks = [dict(value=v, known=k) for v,k in trace]
+        require(observed[1::2] == ticks and observed[::2] == [dict(value=0, known=0)] + ticks[:-1], observed)
+        banks = [c for c in json.loads(delivery["circuit.json"])["cells"] if c["kind"].startswith("ram_")]
+        require(len(banks) == 2 and all(c["kind"].endswith(":power-up-unknown") and not c["params"] for c in banks)
+                and report["timing_analysis"]["scenarios"]["checks"] == 56, banks)
+        results.append(dict(behavior=name, profile=opt, image=delivery["image.bit"].hex(), observed=observed))
+    _, restored = build(exe, zeros, *flags)
+    require(restored == first, "zero image was not restored")
+    return dict(runs=results, explicit_zero=restored["image.bit"].hex(), rejected=errors)
+
+
 def split_events(image):
     # Fixed wires: the only mode bit enables the bank. Read and write offsets
     # address one flat bit string, independently of the source's lane mux.
@@ -525,7 +596,7 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True)
     errors = []
-    for check in (fracture, pfb, reset, feedback, truncated, banks, asymmetric, noncolliding,
+    for check in (fracture, pfb, reset, feedback, truncated, banks, power_up, asymmetric, noncolliding,
                   interfaces, routing, edits, inspect, placement):
         results = {}
         for name, exe in (("default", args.default), ("static-orc", args.static)):

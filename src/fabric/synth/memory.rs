@@ -20,7 +20,7 @@ fn check(memory: &Memory, named: bool) -> Result<(), String> {
         };
         return Err(failure(memory, reason));
     }
-    if memory.initial.is_none() {
+    if !named && memory.initial.is_none() {
         return Err(failure(
             memory,
             "cannot encode uninitialized bits as known data",
@@ -86,6 +86,7 @@ fn choices(
                         read_width: width,
                         write_high,
                         mask_high,
+                        initialized: memory.initial.is_some(),
                     };
                     if modes
                         .get(shape.kind(memory.depth).as_str())
@@ -116,6 +117,12 @@ fn choices(
         }
     }
     if choices.is_empty() {
+        if memory.initial.is_none() {
+            return Err(failure(
+                memory,
+                "no matching memory geometry and behavior for uninitialized bits; require an explicit unknown power-up mode",
+            ));
+        }
         let behavior = if memory.read.mode == ReadMode::Old {
             "read_old"
         } else {
@@ -201,6 +208,7 @@ fn legacy(memory: &Memory, modes: &HashMap<&str, usize>) -> Result<(Shape, Strin
             read_width: memory.width,
             write_high: true,
             mask_high: Some(mode == PortMode::SharedHold),
+            initialized: true,
         },
         kind,
     ))
@@ -370,8 +378,8 @@ impl<'a> Bank<'a> {
                 outputs: bus("Q", outputs).collect(),
                 params: m
                     .initial
-                    .as_ref()
-                    .expect("complete image")
+                    .as_deref()
+                    .unwrap_or_default()
                     .iter()
                     .flat_map(|word| range.clone().map(move |i| u8::from(word.bit(i as u64))))
                     .collect(),

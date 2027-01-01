@@ -1,5 +1,5 @@
 //! A synchronous array has one write port, one registered read result,
-//! and an explicit bit map for the contents, not the output register.
+//! and a power-up contract for its contents, not the output register.
 use super::logic::{Budget, Field};
 use super::modes::Arc;
 use serde::{Deserialize, Serialize};
@@ -24,6 +24,7 @@ pub(in crate::fabric) struct Shape {
     pub read_width: usize,
     pub write_high: bool,
     pub mask_high: Option<bool>,
+    pub initialized: bool,
 }
 
 impl Shape {
@@ -44,6 +45,9 @@ impl Shape {
         );
         if self.read_width != self.width {
             kind.push_str(&format!(":read-{}", self.read_width));
+        }
+        if !self.initialized {
+            kind.push_str(":power-up-unknown");
         }
         kind
     }
@@ -94,8 +98,21 @@ struct Mask {
 }
 
 #[derive(Deserialize, Serialize)]
+#[serde(untagged, deny_unknown_fields)]
+enum Initialization {
+    Mapped(Fields),
+    Unconfigured { power_up: PowerUp },
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum PowerUp {
+    Unknown,
+}
+
+#[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
-struct Initialization {
+struct Fields {
     start: Option<u32>,
     offsets: Option<Vec<u32>>,
     /// Local offsets repeated over consecutive groups of logical bits.
@@ -105,7 +122,7 @@ struct Initialization {
     invert: bool,
 }
 
-impl Initialization {
+impl Fields {
     fn fields(&self, count: usize) -> Result<Vec<Field>, String> {
         let field = |offset| Field {
             offset,
@@ -208,7 +225,9 @@ impl Memory {
             .width
             .checked_mul(self.depth)
             .ok_or("memory size overflow")?;
-        budget.charge(count)?;
+        if matches!(self.init, Initialization::Mapped(_)) {
+            budget.charge(count)?;
+        }
         let read_width = self.read_width.unwrap_or(self.width);
         if read_width == 0
             || !self.width.is_multiple_of(read_width)
@@ -286,8 +305,13 @@ impl Memory {
             read_width,
             write_high: self.write_active_high,
             mask_high: self.mask.as_ref().map(|m| m.active_high),
+            initialized: matches!(self.init, Initialization::Mapped(_)),
         };
-        Ok((shape.kind(self.depth), self.init.fields(count)?))
+        let fields = match &self.init {
+            Initialization::Mapped(map) => map.fields(count)?,
+            Initialization::Unconfigured { .. } => Vec::new(),
+        };
+        Ok((shape.kind(self.depth), fields))
     }
 
     pub fn clock(&self, pin: &str) -> Option<&'static str> {
