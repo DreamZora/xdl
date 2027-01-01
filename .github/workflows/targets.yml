@@ -84,6 +84,9 @@ jobs:
           path: ${{ runner.temp }}/device-data/
           if-no-files-found: error
           compression-level: 3
+      - name: Measure the producer inside the isolated environment
+        if: inputs.scope == '186' || inputs.scope == '192'
+        run: sudo apt-get install -y --no-install-recommends time
       - name: Compare native fixed costs and switch table layouts
         if: inputs.scope == '186'
         run: |
