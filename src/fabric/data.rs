@@ -50,15 +50,17 @@ impl Device {
     }
 
     fn validate(&self) -> Result<(), String> {
-        if self.schema != 1
+        if !matches!(self.schema, 1 | 2)
             || self.part.trim().is_empty()
             || self.package.trim().is_empty()
             || self.revision.trim().is_empty()
             || self.sites.is_empty()
         {
-            return Err("expected schema 1, part, package, revision and physical sites".into());
+            return Err(
+                "expected schema 1 or 2, part, package, revision and physical sites".into(),
+            );
         }
-        if !(2..=8).contains(&self.lut_inputs) {
+        if self.schema == 1 && !(2..=8).contains(&self.lut_inputs) {
             return Err("schema 1 requires 2..8 LUT inputs".into());
         }
         // Storage budgets cover indexing, configuration and encoding scratch.
@@ -98,7 +100,12 @@ impl Device {
                     site.name
                 ));
             }
-            if site.kind == "lut" && site.params.len() != 1usize << self.lut_inputs
+            if self.schema == 2 {
+                check_compact_mode(site)?;
+            }
+            if self.schema == 1
+                && site.kind == "lut"
+                && site.params.len() != 1usize << self.lut_inputs
                 || site.params.iter().any(Vec::is_empty)
             {
                 return Err(format!("{}: incomplete parameter mapping", site.name));
@@ -188,4 +195,38 @@ impl Device {
         }
         Ok(Graph { edges, writes })
     }
+}
+
+// Compact packs put normalized cells next to a separate large switch table.
+// Derive address arity from the actual fields, not the legacy chip-wide hint.
+fn check_compact_mode(site: &super::Site) -> Result<(), String> {
+    if site.kind.starts_with("table_tree:") {
+        return super::synth::validate_tree(site);
+    }
+    let registered = site.kind == "registered_table";
+    let rows = if let Some(table) = site.kind.strip_prefix("truth:") {
+        if !site.params.is_empty() || !table.bytes().all(|c| matches!(c, b'0' | b'1')) {
+            return Err(format!("{}: invalid fixed function", site.name));
+        }
+        table.len()
+    } else if registered || site.kind == "lut" {
+        site.params.len()
+    } else {
+        return Ok(());
+    };
+    if !rows.is_power_of_two() {
+        return Err(format!("{}: incomplete parameter mapping", site.name));
+    }
+    let n = rows.ilog2() as usize;
+    if site.pins.len() != n + 1 + usize::from(registered)
+        || !(0..n).all(|i| site.pins.contains_key(&format!("I{i}")))
+        || !site.pins.contains_key(if registered { "Q" } else { "O" })
+        || (registered && !site.pins.contains_key("CLK"))
+    {
+        return Err(format!(
+            "{}: incompatible table pins for {rows} rows",
+            site.name
+        ));
+    }
+    Ok(())
 }
