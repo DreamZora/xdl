@@ -234,7 +234,7 @@ def verify_paths(cells, drivers, wires, arcs, analysis, period):
             category = "same_clock" if launch == capture else "cross_clock"
         capture_rising = not (cells[i]["kind"] == FALL and clock_pin(cells[i], pin) == "WCLK")
         budget = None
-        if period and category in ("same_clock", "input") and launch == capture:
+        if category in ("same_clock", "input") and launch == capture:
             budget = (period if capture_rising else period // 2) - (1100 if category == "input" else 0)
         slack = budget - total if budget is not None and total is not None else None
         if category in ("clock", "constant", "cross_clock"):
@@ -295,8 +295,14 @@ def audit(root, name, seed, device, layout, edges):
     wires = routes(cells, sites, layout, edges, drivers)
     arcs = cell_arcs(cells, device["timing"]["cells"])
     verify_rows(summary, wires, arcs)
-    # Only these fixtures pass a primary clock constraint to native production.
-    period = {"pulse_count": 100_000, "masked_bank": 100_000, "hx8k/workload": 10_000}.get(name)
+    # Keep these anchor periods independent of the design report. The two
+    # clocks on the product fixture have equal periods but unrelated domains.
+    period = {"ccgm1a1": 100_000, "hx1k": 40_000, "hx8k": 10_000, "up5k": 50_000}[part]
+    ports = {"clk", "probe"} if name == "up5k/workload" else {"clk"}
+    actual = {r["port"]: (r["period_ns"], r["rise_ns"], r["fall_ns"])
+              for r in report["constraints"]["clocks"]}
+    interval = (str(period // 1000), "0", str(period // 2000))
+    check(actual == dict.fromkeys(ports, interval), ("incorrect primary timing", name, actual))
     classes, statuses, worst = verify_paths(cells, drivers, wires, arcs, summary, period)
     counts = dict(routes=len(wires), missing_routes=sum(w["delay_ps"] is None for w in wires.values()),
                   arcs=len(arcs), missing_arcs=sum(delay is None for delay in arcs.values()),
