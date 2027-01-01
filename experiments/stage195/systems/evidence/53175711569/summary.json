@@ -1,0 +1,6111 @@
+{
+  "family": "model",
+  "board": "not_run",
+  "counts": {
+    "replayed": 46,
+    "rejected": 13
+  },
+  "positive_cases": {
+    "toll-2": {
+      "scheduled": 11,
+      "published": 11,
+      "replayed": 11
+    },
+    "alarm-2": {
+      "scheduled": 11,
+      "published": 11,
+      "replayed": 11
+    },
+    "alarm-10": {
+      "scheduled": 11,
+      "published": 11,
+      "replayed": 11
+    },
+    "alarm-15": {
+      "scheduled": 11,
+      "published": 11,
+      "replayed": 11
+    }
+  },
+  "versus_same_seed_default": {
+    "toll-2/1/hand": {
+      "lut": -1,
+      "switches": -2,
+      "moved_registers": [
+        "ledger.earned[1]"
+      ],
+      "slack_ps": {
+        "setup": -900,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "toll-2/1/area-1": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "ledger.earned[0]",
+        "ledger.earned[1]"
+      ],
+      "slack_ps": {
+        "setup": 502,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "toll-2/1/area-2": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "ledger.earned[0]",
+        "ledger.earned[1]"
+      ],
+      "slack_ps": {
+        "setup": 502,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "toll-2/1/area-3": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "ledger.earned[0]",
+        "ledger.earned[1]"
+      ],
+      "slack_ps": {
+        "setup": 502,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "toll-2/1/balanced-1": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "ledger.earned[0]",
+        "ledger.earned[1]"
+      ],
+      "slack_ps": {
+        "setup": 502,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "toll-2/1/balanced-2": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "ledger.earned[0]",
+        "ledger.earned[1]"
+      ],
+      "slack_ps": {
+        "setup": 502,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "toll-2/1/balanced-3": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "ledger.earned[0]",
+        "ledger.earned[1]"
+      ],
+      "slack_ps": {
+        "setup": 502,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "toll-2/1/timing-1": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "ledger.earned[0]",
+        "ledger.earned[1]"
+      ],
+      "slack_ps": {
+        "setup": 502,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "toll-2/1/timing-2": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "ledger.earned[0]",
+        "ledger.earned[1]"
+      ],
+      "slack_ps": {
+        "setup": 502,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "toll-2/1/timing-3": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "ledger.earned[0]",
+        "ledger.earned[1]"
+      ],
+      "slack_ps": {
+        "setup": 502,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-2/1/hand": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [],
+      "slack_ps": {
+        "setup": 0,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-2/1/area-1": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "sensor.previous",
+        "sensor.raised"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-2/1/area-2": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "sensor.previous",
+        "sensor.raised"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-2/1/area-3": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "sensor.previous",
+        "sensor.raised"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-2/1/balanced-1": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "sensor.previous",
+        "sensor.raised"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-2/1/balanced-2": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "sensor.previous",
+        "sensor.raised"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-2/1/balanced-3": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "sensor.previous",
+        "sensor.raised"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-2/1/timing-1": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "sensor.previous",
+        "sensor.raised"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-2/1/timing-2": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "sensor.previous",
+        "sensor.raised"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-2/1/timing-3": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "sensor.previous",
+        "sensor.raised"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-10/1/hand": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [],
+      "slack_ps": {
+        "setup": 0,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-10/1/area-1": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "recorder.samples[0]",
+        "recorder.samples[1]",
+        "recorder.samples[2]",
+        "recorder.samples[3]",
+        "recorder.samples[4]",
+        "recorder.samples[6]",
+        "recorder.samples[7]",
+        "recorder.samples[8]",
+        "recorder.samples[9]"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-10/1/area-2": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "recorder.samples[0]",
+        "recorder.samples[1]",
+        "recorder.samples[2]",
+        "recorder.samples[3]",
+        "recorder.samples[4]",
+        "recorder.samples[6]",
+        "recorder.samples[7]",
+        "recorder.samples[8]",
+        "recorder.samples[9]"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-10/1/area-3": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "recorder.samples[0]",
+        "recorder.samples[1]",
+        "recorder.samples[2]",
+        "recorder.samples[3]",
+        "recorder.samples[4]",
+        "recorder.samples[6]",
+        "recorder.samples[7]",
+        "recorder.samples[8]",
+        "recorder.samples[9]"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-10/1/balanced-1": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "recorder.samples[0]",
+        "recorder.samples[1]",
+        "recorder.samples[2]",
+        "recorder.samples[3]",
+        "recorder.samples[4]",
+        "recorder.samples[6]",
+        "recorder.samples[7]",
+        "recorder.samples[8]",
+        "recorder.samples[9]"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-10/1/balanced-2": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "recorder.samples[0]",
+        "recorder.samples[1]",
+        "recorder.samples[2]",
+        "recorder.samples[3]",
+        "recorder.samples[4]",
+        "recorder.samples[6]",
+        "recorder.samples[7]",
+        "recorder.samples[8]",
+        "recorder.samples[9]"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-10/1/balanced-3": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "recorder.samples[0]",
+        "recorder.samples[1]",
+        "recorder.samples[2]",
+        "recorder.samples[3]",
+        "recorder.samples[4]",
+        "recorder.samples[6]",
+        "recorder.samples[7]",
+        "recorder.samples[8]",
+        "recorder.samples[9]"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-10/1/timing-1": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "recorder.samples[0]",
+        "recorder.samples[1]",
+        "recorder.samples[2]",
+        "recorder.samples[3]",
+        "recorder.samples[4]",
+        "recorder.samples[6]",
+        "recorder.samples[7]",
+        "recorder.samples[8]",
+        "recorder.samples[9]"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-10/1/timing-2": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "recorder.samples[0]",
+        "recorder.samples[1]",
+        "recorder.samples[2]",
+        "recorder.samples[3]",
+        "recorder.samples[4]",
+        "recorder.samples[6]",
+        "recorder.samples[7]",
+        "recorder.samples[8]",
+        "recorder.samples[9]"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-10/1/timing-3": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "recorder.samples[0]",
+        "recorder.samples[1]",
+        "recorder.samples[2]",
+        "recorder.samples[3]",
+        "recorder.samples[4]",
+        "recorder.samples[6]",
+        "recorder.samples[7]",
+        "recorder.samples[8]",
+        "recorder.samples[9]"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-15/1/hand": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [],
+      "slack_ps": {
+        "setup": 0,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-15/1/area-1": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "sensor.previous",
+        "recorder.samples[0]",
+        "recorder.samples[1]",
+        "recorder.samples[2]",
+        "recorder.samples[3]",
+        "recorder.samples[4]",
+        "recorder.samples[5]",
+        "recorder.samples[6]",
+        "recorder.samples[7]",
+        "recorder.samples[8]",
+        "recorder.samples[9]",
+        "recorder.samples[10]",
+        "recorder.samples[11]",
+        "recorder.samples[12]",
+        "recorder.samples[13]",
+        "recorder.samples[14]"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-15/1/area-2": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "sensor.previous",
+        "recorder.samples[0]",
+        "recorder.samples[1]",
+        "recorder.samples[2]",
+        "recorder.samples[3]",
+        "recorder.samples[4]",
+        "recorder.samples[5]",
+        "recorder.samples[6]",
+        "recorder.samples[7]",
+        "recorder.samples[8]",
+        "recorder.samples[9]",
+        "recorder.samples[10]",
+        "recorder.samples[11]",
+        "recorder.samples[12]",
+        "recorder.samples[13]",
+        "recorder.samples[14]"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-15/1/area-3": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "sensor.previous",
+        "recorder.samples[0]",
+        "recorder.samples[1]",
+        "recorder.samples[2]",
+        "recorder.samples[3]",
+        "recorder.samples[4]",
+        "recorder.samples[5]",
+        "recorder.samples[6]",
+        "recorder.samples[7]",
+        "recorder.samples[8]",
+        "recorder.samples[9]",
+        "recorder.samples[10]",
+        "recorder.samples[11]",
+        "recorder.samples[12]",
+        "recorder.samples[13]",
+        "recorder.samples[14]"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-15/1/balanced-1": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "sensor.previous",
+        "recorder.samples[0]",
+        "recorder.samples[1]",
+        "recorder.samples[2]",
+        "recorder.samples[3]",
+        "recorder.samples[4]",
+        "recorder.samples[5]",
+        "recorder.samples[6]",
+        "recorder.samples[7]",
+        "recorder.samples[8]",
+        "recorder.samples[9]",
+        "recorder.samples[10]",
+        "recorder.samples[11]",
+        "recorder.samples[12]",
+        "recorder.samples[13]",
+        "recorder.samples[14]"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-15/1/balanced-2": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "sensor.previous",
+        "recorder.samples[0]",
+        "recorder.samples[1]",
+        "recorder.samples[2]",
+        "recorder.samples[3]",
+        "recorder.samples[4]",
+        "recorder.samples[5]",
+        "recorder.samples[6]",
+        "recorder.samples[7]",
+        "recorder.samples[8]",
+        "recorder.samples[9]",
+        "recorder.samples[10]",
+        "recorder.samples[11]",
+        "recorder.samples[12]",
+        "recorder.samples[13]",
+        "recorder.samples[14]"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-15/1/balanced-3": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "sensor.previous",
+        "recorder.samples[0]",
+        "recorder.samples[1]",
+        "recorder.samples[2]",
+        "recorder.samples[3]",
+        "recorder.samples[4]",
+        "recorder.samples[5]",
+        "recorder.samples[6]",
+        "recorder.samples[7]",
+        "recorder.samples[8]",
+        "recorder.samples[9]",
+        "recorder.samples[10]",
+        "recorder.samples[11]",
+        "recorder.samples[12]",
+        "recorder.samples[13]",
+        "recorder.samples[14]"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-15/1/timing-1": {
+      "lut": 0,
+      "switches": 0,
+      "moved_registers": [
+        "sensor.previous",
+        "recorder.samples[0]",
+        "recorder.samples[1]",
+        "recorder.samples[2]",
+        "recorder.samples[3]",
+        "recorder.samples[4]",
+        "recorder.samples[5]",
+        "recorder.samples[6]",
+        "recorder.samples[7]",
+        "recorder.samples[8]",
+        "recorder.samples[9]",
+        "recorder.samples[10]",
+        "recorder.samples[11]",
+        "recorder.samples[12]",
+        "recorder.samples[13]",
+        "recorder.samples[14]"
+      ],
+      "slack_ps": {
+        "setup": 200,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-15/1/timing-2": {
+      "lut": 1,
+      "switches": 3,
+      "moved_registers": [
+        "recorder.samples[0]",
+        "recorder.samples[2]",
+        "recorder.samples[3]",
+        "recorder.samples[4]",
+        "recorder.samples[6]",
+        "recorder.samples[10]"
+      ],
+      "slack_ps": {
+        "setup": 300,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    },
+    "alarm-15/1/timing-3": {
+      "lut": 1,
+      "switches": 3,
+      "moved_registers": [
+        "recorder.samples[0]",
+        "recorder.samples[2]",
+        "recorder.samples[3]",
+        "recorder.samples[4]",
+        "recorder.samples[6]",
+        "recorder.samples[10]"
+      ],
+      "slack_ps": {
+        "setup": 300,
+        "hold": 0,
+        "pulse_high": 0,
+        "pulse_low": 0
+      }
+    }
+  },
+  "cases": {
+    "toll-2/1/default": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "limiting": {
+        "setup": [
+          "ledger.earned[1]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ],
+        "pulse_low": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 9
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 89178,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": null,
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "box.full": 28,
+        "box.kind": 29,
+        "ledger.earned[0]": 32,
+        "ledger.earned[1]": 42
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 9
+      },
+      "switches": 41,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "toll-2/1/hand": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "limiting": {
+        "setup": [
+          "ledger.earned[0]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ],
+        "pulse_low": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 8
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 88278,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": null,
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "box.full": 28,
+        "box.kind": 29,
+        "ledger.earned[0]": 32,
+        "ledger.earned[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 8
+      },
+      "switches": 39,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "toll-2/1/area-1": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "limiting": {
+        "setup": [
+          "ledger.earned[0]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ],
+        "pulse_low": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 9
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 89680,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 24,
+        "candidates": 24,
+        "area": "381/2240",
+        "timing": "129/1250",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact-swap",
+      "register_sites": {
+        "box.full": 28,
+        "box.kind": 29,
+        "ledger.earned[0]": 31,
+        "ledger.earned[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 9
+      },
+      "switches": 41,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "toll-2/1/area-2": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "limiting": {
+        "setup": [
+          "ledger.earned[0]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ],
+        "pulse_low": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 9
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 89680,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 24,
+        "candidates": 24,
+        "area": "381/2240",
+        "timing": "129/1250",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact-swap",
+      "register_sites": {
+        "box.full": 28,
+        "box.kind": 29,
+        "ledger.earned[0]": 31,
+        "ledger.earned[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 9
+      },
+      "switches": 41,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "toll-2/1/area-3": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "limiting": {
+        "setup": [
+          "ledger.earned[0]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ],
+        "pulse_low": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 9
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 89680,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 24,
+        "candidates": 24,
+        "area": "381/2240",
+        "timing": "129/1250",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact-swap",
+      "register_sites": {
+        "box.full": 28,
+        "box.kind": 29,
+        "ledger.earned[0]": 31,
+        "ledger.earned[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 9
+      },
+      "switches": 41,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "toll-2/1/balanced-1": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "limiting": {
+        "setup": [
+          "ledger.earned[0]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ],
+        "pulse_low": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 9
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 89680,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 24,
+        "candidates": 24,
+        "area": "381/2240",
+        "timing": "129/1250",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact-swap",
+      "register_sites": {
+        "box.full": 28,
+        "box.kind": 29,
+        "ledger.earned[0]": 31,
+        "ledger.earned[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 9
+      },
+      "switches": 41,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "toll-2/1/balanced-2": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "limiting": {
+        "setup": [
+          "ledger.earned[0]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ],
+        "pulse_low": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 9
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 89680,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 24,
+        "candidates": 24,
+        "area": "381/2240",
+        "timing": "129/1250",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact-swap",
+      "register_sites": {
+        "box.full": 28,
+        "box.kind": 29,
+        "ledger.earned[0]": 31,
+        "ledger.earned[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 9
+      },
+      "switches": 41,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "toll-2/1/balanced-3": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "limiting": {
+        "setup": [
+          "ledger.earned[0]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ],
+        "pulse_low": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 9
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 89680,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 24,
+        "candidates": 24,
+        "area": "381/2240",
+        "timing": "129/1250",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact-swap",
+      "register_sites": {
+        "box.full": 28,
+        "box.kind": 29,
+        "ledger.earned[0]": 31,
+        "ledger.earned[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 9
+      },
+      "switches": 41,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "toll-2/1/timing-1": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "limiting": {
+        "setup": [
+          "ledger.earned[0]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ],
+        "pulse_low": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 9
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 89680,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 24,
+        "candidates": 24,
+        "area": "381/2240",
+        "timing": "129/1250",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact-swap",
+      "register_sites": {
+        "box.full": 28,
+        "box.kind": 29,
+        "ledger.earned[0]": 31,
+        "ledger.earned[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 9
+      },
+      "switches": 41,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "toll-2/1/timing-2": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "limiting": {
+        "setup": [
+          "ledger.earned[0]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ],
+        "pulse_low": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 9
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 89680,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 24,
+        "candidates": 24,
+        "area": "381/2240",
+        "timing": "129/1250",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact-swap",
+      "register_sites": {
+        "box.full": 28,
+        "box.kind": 29,
+        "ledger.earned[0]": 31,
+        "ledger.earned[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 9
+      },
+      "switches": 41,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "toll-2/1/timing-3": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "limiting": {
+        "setup": [
+          "ledger.earned[0]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ],
+        "pulse_low": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 9
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 89680,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 24,
+        "candidates": 24,
+        "area": "381/2240",
+        "timing": "129/1250",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact-swap",
+      "register_sites": {
+        "box.full": 28,
+        "box.kind": 29,
+        "ledger.earned[0]": 31,
+        "ledger.earned[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 9
+      },
+      "switches": 41,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "toll-2/1/gap": {
+      "status": "rejected",
+      "reason": "missing hold",
+      "published": false
+    },
+    "toll-2/1/recovered": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 183,
+        "pins": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          3
+        ],
+        "effect": {
+          "charged": 1
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "limiting": {
+        "setup": [
+          "ledger.earned[0]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ],
+        "pulse_low": [
+          "box.full",
+          "box.kind",
+          "ledger.earned[0]",
+          "ledger.earned[1]"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 9
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 89680,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 24,
+        "candidates": 24,
+        "area": "381/2240",
+        "timing": "129/1250",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact-swap",
+      "register_sites": {
+        "box.full": 28,
+        "box.kind": 29,
+        "ledger.earned[0]": 31,
+        "ledger.earned[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 9
+      },
+      "switches": 41,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-2/1/default": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[0]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 7
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 90378,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": null,
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 28,
+        "sensor.raised": 29,
+        "recorder.samples[0]": 31,
+        "recorder.samples[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 7
+      },
+      "switches": 37,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-2/1/hand": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[0]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 7
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 90378,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": null,
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 28,
+        "sensor.raised": 29,
+        "recorder.samples[0]": 31,
+        "recorder.samples[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 7
+      },
+      "switches": 37,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-2/1/area-1": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "limiting": {
+        "setup": [
+          "sensor.previous"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ],
+        "pulse_low": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 7
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 90578,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "53/320",
+        "timing": "4711/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 40,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 31,
+        "recorder.samples[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 7
+      },
+      "switches": 37,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-2/1/area-2": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "limiting": {
+        "setup": [
+          "sensor.previous"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ],
+        "pulse_low": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 7
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 90578,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "53/320",
+        "timing": "4711/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 40,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 31,
+        "recorder.samples[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 7
+      },
+      "switches": 37,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-2/1/area-3": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "limiting": {
+        "setup": [
+          "sensor.previous"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ],
+        "pulse_low": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 7
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 90578,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "53/320",
+        "timing": "4711/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 40,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 31,
+        "recorder.samples[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 7
+      },
+      "switches": 37,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-2/1/balanced-1": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "limiting": {
+        "setup": [
+          "sensor.previous"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ],
+        "pulse_low": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 7
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 90578,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "53/320",
+        "timing": "4711/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 40,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 31,
+        "recorder.samples[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 7
+      },
+      "switches": 37,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-2/1/balanced-2": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "limiting": {
+        "setup": [
+          "sensor.previous"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ],
+        "pulse_low": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 7
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 90578,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "53/320",
+        "timing": "4711/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 40,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 31,
+        "recorder.samples[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 7
+      },
+      "switches": 37,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-2/1/balanced-3": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "limiting": {
+        "setup": [
+          "sensor.previous"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ],
+        "pulse_low": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 7
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 90578,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "53/320",
+        "timing": "4711/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 40,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 31,
+        "recorder.samples[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 7
+      },
+      "switches": 37,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-2/1/timing-1": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "limiting": {
+        "setup": [
+          "sensor.previous"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ],
+        "pulse_low": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 7
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 90578,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "53/320",
+        "timing": "4711/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 40,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 31,
+        "recorder.samples[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 7
+      },
+      "switches": 37,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-2/1/timing-2": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "limiting": {
+        "setup": [
+          "sensor.previous"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ],
+        "pulse_low": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 7
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 90578,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "53/320",
+        "timing": "4711/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 40,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 31,
+        "recorder.samples[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 7
+      },
+      "switches": 37,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-2/1/timing-3": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "limiting": {
+        "setup": [
+          "sensor.previous"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ],
+        "pulse_low": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 7
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 90578,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "53/320",
+        "timing": "4711/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 40,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 31,
+        "recorder.samples[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 7
+      },
+      "switches": 37,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-2/1/gap": {
+      "status": "rejected",
+      "reason": "missing hold",
+      "published": false
+    },
+    "alarm-2/1/recovered": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "limiting": {
+        "setup": [
+          "sensor.previous"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]"
+        ],
+        "pulse_high": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ],
+        "pulse_low": [
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "sensor.previous"
+        ]
+      },
+      "pools": {
+        "registers": 4,
+        "tables": 7
+      },
+      "register_pressure": "20%",
+      "worst_ps": {
+        "setup": 90578,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "53/320",
+        "timing": "4711/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 40,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 31,
+        "recorder.samples[1]": 33
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 5,
+        "dff": 4,
+        "lut": 7
+      },
+      "switches": 37,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-10/1/default": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[8]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[5]",
+          "recorder.samples[1]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[8]",
+          "recorder.samples[4]",
+          "recorder.samples[7]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[5]",
+          "recorder.samples[1]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[8]",
+          "recorder.samples[4]",
+          "recorder.samples[7]"
+        ]
+      },
+      "pools": {
+        "registers": 12,
+        "tables": 15
+      },
+      "register_pressure": "60%",
+      "worst_ps": {
+        "setup": 90478,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": null,
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 30,
+        "sensor.raised": 31,
+        "recorder.samples[0]": 32,
+        "recorder.samples[1]": 34,
+        "recorder.samples[2]": 42,
+        "recorder.samples[3]": 43,
+        "recorder.samples[4]": 45,
+        "recorder.samples[5]": 33,
+        "recorder.samples[6]": 35,
+        "recorder.samples[7]": 46,
+        "recorder.samples[8]": 44,
+        "recorder.samples[9]": 36
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 13,
+        "dff": 12,
+        "lut": 15
+      },
+      "switches": 93,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-10/1/hand": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[8]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[5]",
+          "recorder.samples[1]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[8]",
+          "recorder.samples[4]",
+          "recorder.samples[7]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[0]",
+          "recorder.samples[5]",
+          "recorder.samples[1]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[8]",
+          "recorder.samples[4]",
+          "recorder.samples[7]"
+        ]
+      },
+      "pools": {
+        "registers": 12,
+        "tables": 15
+      },
+      "register_pressure": "60%",
+      "worst_ps": {
+        "setup": 90478,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": null,
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 30,
+        "sensor.raised": 31,
+        "recorder.samples[0]": 32,
+        "recorder.samples[1]": 34,
+        "recorder.samples[2]": 42,
+        "recorder.samples[3]": 43,
+        "recorder.samples[4]": 45,
+        "recorder.samples[5]": 33,
+        "recorder.samples[6]": 35,
+        "recorder.samples[7]": 46,
+        "recorder.samples[8]": 44,
+        "recorder.samples[9]": 36
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 13,
+        "dff": 12,
+        "lut": 15
+      },
+      "switches": 93,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-10/1/area-1": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[5]",
+          "recorder.samples[4]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[8]",
+          "recorder.samples[5]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[7]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[4]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[8]",
+          "recorder.samples[5]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[7]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[4]"
+        ]
+      },
+      "pools": {
+        "registers": 12,
+        "tables": 15
+      },
+      "register_pressure": "60%",
+      "worst_ps": {
+        "setup": 90678,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "1083/2240",
+        "timing": "4661/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 30,
+        "sensor.raised": 31,
+        "recorder.samples[0]": 42,
+        "recorder.samples[1]": 43,
+        "recorder.samples[2]": 44,
+        "recorder.samples[3]": 45,
+        "recorder.samples[4]": 46,
+        "recorder.samples[5]": 33,
+        "recorder.samples[6]": 34,
+        "recorder.samples[7]": 36,
+        "recorder.samples[8]": 32,
+        "recorder.samples[9]": 35
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 13,
+        "dff": 12,
+        "lut": 15
+      },
+      "switches": 93,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-10/1/area-2": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[5]",
+          "recorder.samples[4]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[8]",
+          "recorder.samples[5]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[7]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[4]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[8]",
+          "recorder.samples[5]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[7]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[4]"
+        ]
+      },
+      "pools": {
+        "registers": 12,
+        "tables": 15
+      },
+      "register_pressure": "60%",
+      "worst_ps": {
+        "setup": 90678,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "1083/2240",
+        "timing": "4661/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 30,
+        "sensor.raised": 31,
+        "recorder.samples[0]": 42,
+        "recorder.samples[1]": 43,
+        "recorder.samples[2]": 44,
+        "recorder.samples[3]": 45,
+        "recorder.samples[4]": 46,
+        "recorder.samples[5]": 33,
+        "recorder.samples[6]": 34,
+        "recorder.samples[7]": 36,
+        "recorder.samples[8]": 32,
+        "recorder.samples[9]": 35
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 13,
+        "dff": 12,
+        "lut": 15
+      },
+      "switches": 93,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-10/1/area-3": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[5]",
+          "recorder.samples[4]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[8]",
+          "recorder.samples[5]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[7]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[4]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[8]",
+          "recorder.samples[5]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[7]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[4]"
+        ]
+      },
+      "pools": {
+        "registers": 12,
+        "tables": 15
+      },
+      "register_pressure": "60%",
+      "worst_ps": {
+        "setup": 90678,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "1083/2240",
+        "timing": "4661/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 30,
+        "sensor.raised": 31,
+        "recorder.samples[0]": 42,
+        "recorder.samples[1]": 43,
+        "recorder.samples[2]": 44,
+        "recorder.samples[3]": 45,
+        "recorder.samples[4]": 46,
+        "recorder.samples[5]": 33,
+        "recorder.samples[6]": 34,
+        "recorder.samples[7]": 36,
+        "recorder.samples[8]": 32,
+        "recorder.samples[9]": 35
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 13,
+        "dff": 12,
+        "lut": 15
+      },
+      "switches": 93,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-10/1/balanced-1": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[5]",
+          "recorder.samples[4]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[8]",
+          "recorder.samples[5]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[7]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[4]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[8]",
+          "recorder.samples[5]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[7]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[4]"
+        ]
+      },
+      "pools": {
+        "registers": 12,
+        "tables": 15
+      },
+      "register_pressure": "60%",
+      "worst_ps": {
+        "setup": 90678,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "1083/2240",
+        "timing": "4661/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 30,
+        "sensor.raised": 31,
+        "recorder.samples[0]": 42,
+        "recorder.samples[1]": 43,
+        "recorder.samples[2]": 44,
+        "recorder.samples[3]": 45,
+        "recorder.samples[4]": 46,
+        "recorder.samples[5]": 33,
+        "recorder.samples[6]": 34,
+        "recorder.samples[7]": 36,
+        "recorder.samples[8]": 32,
+        "recorder.samples[9]": 35
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 13,
+        "dff": 12,
+        "lut": 15
+      },
+      "switches": 93,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-10/1/balanced-2": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[5]",
+          "recorder.samples[4]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[8]",
+          "recorder.samples[5]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[7]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[4]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[8]",
+          "recorder.samples[5]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[7]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[4]"
+        ]
+      },
+      "pools": {
+        "registers": 12,
+        "tables": 15
+      },
+      "register_pressure": "60%",
+      "worst_ps": {
+        "setup": 90678,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "1083/2240",
+        "timing": "4661/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 30,
+        "sensor.raised": 31,
+        "recorder.samples[0]": 42,
+        "recorder.samples[1]": 43,
+        "recorder.samples[2]": 44,
+        "recorder.samples[3]": 45,
+        "recorder.samples[4]": 46,
+        "recorder.samples[5]": 33,
+        "recorder.samples[6]": 34,
+        "recorder.samples[7]": 36,
+        "recorder.samples[8]": 32,
+        "recorder.samples[9]": 35
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 13,
+        "dff": 12,
+        "lut": 15
+      },
+      "switches": 93,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-10/1/balanced-3": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[5]",
+          "recorder.samples[4]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[8]",
+          "recorder.samples[5]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[7]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[4]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[8]",
+          "recorder.samples[5]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[7]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[4]"
+        ]
+      },
+      "pools": {
+        "registers": 12,
+        "tables": 15
+      },
+      "register_pressure": "60%",
+      "worst_ps": {
+        "setup": 90678,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "1083/2240",
+        "timing": "4661/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 30,
+        "sensor.raised": 31,
+        "recorder.samples[0]": 42,
+        "recorder.samples[1]": 43,
+        "recorder.samples[2]": 44,
+        "recorder.samples[3]": 45,
+        "recorder.samples[4]": 46,
+        "recorder.samples[5]": 33,
+        "recorder.samples[6]": 34,
+        "recorder.samples[7]": 36,
+        "recorder.samples[8]": 32,
+        "recorder.samples[9]": 35
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 13,
+        "dff": 12,
+        "lut": 15
+      },
+      "switches": 93,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-10/1/timing-1": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[5]",
+          "recorder.samples[4]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[8]",
+          "recorder.samples[5]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[7]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[4]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[8]",
+          "recorder.samples[5]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[7]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[4]"
+        ]
+      },
+      "pools": {
+        "registers": 12,
+        "tables": 15
+      },
+      "register_pressure": "60%",
+      "worst_ps": {
+        "setup": 90678,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "1083/2240",
+        "timing": "4661/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 30,
+        "sensor.raised": 31,
+        "recorder.samples[0]": 42,
+        "recorder.samples[1]": 43,
+        "recorder.samples[2]": 44,
+        "recorder.samples[3]": 45,
+        "recorder.samples[4]": 46,
+        "recorder.samples[5]": 33,
+        "recorder.samples[6]": 34,
+        "recorder.samples[7]": 36,
+        "recorder.samples[8]": 32,
+        "recorder.samples[9]": 35
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 13,
+        "dff": 12,
+        "lut": 15
+      },
+      "switches": 93,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-10/1/timing-2": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[5]",
+          "recorder.samples[4]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[8]",
+          "recorder.samples[5]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[7]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[4]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[8]",
+          "recorder.samples[5]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[7]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[4]"
+        ]
+      },
+      "pools": {
+        "registers": 12,
+        "tables": 15
+      },
+      "register_pressure": "60%",
+      "worst_ps": {
+        "setup": 90678,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "1083/2240",
+        "timing": "4661/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 30,
+        "sensor.raised": 31,
+        "recorder.samples[0]": 42,
+        "recorder.samples[1]": 43,
+        "recorder.samples[2]": 44,
+        "recorder.samples[3]": 45,
+        "recorder.samples[4]": 46,
+        "recorder.samples[5]": 33,
+        "recorder.samples[6]": 34,
+        "recorder.samples[7]": 36,
+        "recorder.samples[8]": 32,
+        "recorder.samples[9]": 35
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 13,
+        "dff": 12,
+        "lut": 15
+      },
+      "switches": 93,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-10/1/timing-3": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[5]",
+          "recorder.samples[4]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[8]",
+          "recorder.samples[5]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[7]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[4]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[8]",
+          "recorder.samples[5]",
+          "recorder.samples[6]",
+          "recorder.samples[9]",
+          "recorder.samples[7]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[4]"
+        ]
+      },
+      "pools": {
+        "registers": 12,
+        "tables": 15
+      },
+      "register_pressure": "60%",
+      "worst_ps": {
+        "setup": 90678,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "1083/2240",
+        "timing": "4661/50000",
+        "decisive": "dominance"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 30,
+        "sensor.raised": 31,
+        "recorder.samples[0]": 42,
+        "recorder.samples[1]": 43,
+        "recorder.samples[2]": 44,
+        "recorder.samples[3]": 45,
+        "recorder.samples[4]": 46,
+        "recorder.samples[5]": 33,
+        "recorder.samples[6]": 34,
+        "recorder.samples[7]": 36,
+        "recorder.samples[8]": 32,
+        "recorder.samples[9]": 35
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 13,
+        "dff": 12,
+        "lut": 15
+      },
+      "switches": 93,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-15/1/default": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[5]",
+          "recorder.samples[2]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]",
+          "total[10]",
+          "total[11]",
+          "total[12]",
+          "total[13]",
+          "total[14]"
+        ],
+        "pulse_high": [
+          "recorder.samples[14]",
+          "recorder.samples[5]",
+          "sensor.raised",
+          "sensor.previous",
+          "recorder.samples[11]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[7]",
+          "recorder.samples[6]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[13]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[9]",
+          "recorder.samples[4]",
+          "recorder.samples[10]"
+        ],
+        "pulse_low": [
+          "recorder.samples[14]",
+          "recorder.samples[5]",
+          "sensor.raised",
+          "sensor.previous",
+          "recorder.samples[11]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[7]",
+          "recorder.samples[6]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[13]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[9]",
+          "recorder.samples[4]",
+          "recorder.samples[10]"
+        ]
+      },
+      "pools": {
+        "registers": 17,
+        "tables": 20
+      },
+      "register_pressure": "85%",
+      "worst_ps": {
+        "setup": 89978,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": null,
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 31,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 33,
+        "recorder.samples[1]": 34,
+        "recorder.samples[2]": 42,
+        "recorder.samples[3]": 43,
+        "recorder.samples[4]": 45,
+        "recorder.samples[5]": 29,
+        "recorder.samples[6]": 36,
+        "recorder.samples[7]": 35,
+        "recorder.samples[8]": 39,
+        "recorder.samples[9]": 44,
+        "recorder.samples[10]": 46,
+        "recorder.samples[11]": 32,
+        "recorder.samples[12]": 40,
+        "recorder.samples[13]": 41,
+        "recorder.samples[14]": 28
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 18,
+        "dff": 17,
+        "lut": 20
+      },
+      "switches": 128,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-15/1/hand": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[5]",
+          "recorder.samples[2]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]",
+          "total[10]",
+          "total[11]",
+          "total[12]",
+          "total[13]",
+          "total[14]"
+        ],
+        "pulse_high": [
+          "recorder.samples[14]",
+          "recorder.samples[5]",
+          "sensor.raised",
+          "sensor.previous",
+          "recorder.samples[11]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[7]",
+          "recorder.samples[6]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[13]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[9]",
+          "recorder.samples[4]",
+          "recorder.samples[10]"
+        ],
+        "pulse_low": [
+          "recorder.samples[14]",
+          "recorder.samples[5]",
+          "sensor.raised",
+          "sensor.previous",
+          "recorder.samples[11]",
+          "recorder.samples[0]",
+          "recorder.samples[1]",
+          "recorder.samples[7]",
+          "recorder.samples[6]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[13]",
+          "recorder.samples[2]",
+          "recorder.samples[3]",
+          "recorder.samples[9]",
+          "recorder.samples[4]",
+          "recorder.samples[10]"
+        ]
+      },
+      "pools": {
+        "registers": 17,
+        "tables": 20
+      },
+      "register_pressure": "85%",
+      "worst_ps": {
+        "setup": 89978,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": null,
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 31,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 33,
+        "recorder.samples[1]": 34,
+        "recorder.samples[2]": 42,
+        "recorder.samples[3]": 43,
+        "recorder.samples[4]": 45,
+        "recorder.samples[5]": 29,
+        "recorder.samples[6]": 36,
+        "recorder.samples[7]": 35,
+        "recorder.samples[8]": 39,
+        "recorder.samples[9]": 44,
+        "recorder.samples[10]": 46,
+        "recorder.samples[11]": 32,
+        "recorder.samples[12]": 40,
+        "recorder.samples[13]": 41,
+        "recorder.samples[14]": 28
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 18,
+        "dff": 17,
+        "lut": 20
+      },
+      "switches": 128,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-15/1/area-1": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[1]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]",
+          "total[10]",
+          "total[11]",
+          "total[12]",
+          "total[13]",
+          "total[14]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[3]",
+          "recorder.samples[13]",
+          "recorder.samples[5]",
+          "recorder.samples[7]",
+          "recorder.samples[9]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[10]",
+          "recorder.samples[14]",
+          "recorder.samples[11]",
+          "recorder.samples[0]",
+          "recorder.samples[2]",
+          "recorder.samples[1]",
+          "recorder.samples[6]",
+          "recorder.samples[4]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[3]",
+          "recorder.samples[13]",
+          "recorder.samples[5]",
+          "recorder.samples[7]",
+          "recorder.samples[9]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[10]",
+          "recorder.samples[14]",
+          "recorder.samples[11]",
+          "recorder.samples[0]",
+          "recorder.samples[2]",
+          "recorder.samples[1]",
+          "recorder.samples[6]",
+          "recorder.samples[4]"
+        ]
+      },
+      "pools": {
+        "registers": 17,
+        "tables": 20
+      },
+      "register_pressure": "85%",
+      "worst_ps": {
+        "setup": 90178,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "191/280",
+        "timing": "4911/50000",
+        "decisive": "key"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 29,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 42,
+        "recorder.samples[1]": 44,
+        "recorder.samples[2]": 43,
+        "recorder.samples[3]": 31,
+        "recorder.samples[4]": 46,
+        "recorder.samples[5]": 33,
+        "recorder.samples[6]": 45,
+        "recorder.samples[7]": 34,
+        "recorder.samples[8]": 36,
+        "recorder.samples[9]": 35,
+        "recorder.samples[10]": 39,
+        "recorder.samples[11]": 41,
+        "recorder.samples[12]": 37,
+        "recorder.samples[13]": 32,
+        "recorder.samples[14]": 40
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 18,
+        "dff": 17,
+        "lut": 20
+      },
+      "switches": 128,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-15/1/area-2": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[1]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]",
+          "total[10]",
+          "total[11]",
+          "total[12]",
+          "total[13]",
+          "total[14]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[3]",
+          "recorder.samples[13]",
+          "recorder.samples[5]",
+          "recorder.samples[7]",
+          "recorder.samples[9]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[10]",
+          "recorder.samples[14]",
+          "recorder.samples[11]",
+          "recorder.samples[0]",
+          "recorder.samples[2]",
+          "recorder.samples[1]",
+          "recorder.samples[6]",
+          "recorder.samples[4]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[3]",
+          "recorder.samples[13]",
+          "recorder.samples[5]",
+          "recorder.samples[7]",
+          "recorder.samples[9]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[10]",
+          "recorder.samples[14]",
+          "recorder.samples[11]",
+          "recorder.samples[0]",
+          "recorder.samples[2]",
+          "recorder.samples[1]",
+          "recorder.samples[6]",
+          "recorder.samples[4]"
+        ]
+      },
+      "pools": {
+        "registers": 17,
+        "tables": 20
+      },
+      "register_pressure": "85%",
+      "worst_ps": {
+        "setup": 90178,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "191/280",
+        "timing": "4911/50000",
+        "decisive": "key"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 29,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 42,
+        "recorder.samples[1]": 44,
+        "recorder.samples[2]": 43,
+        "recorder.samples[3]": 31,
+        "recorder.samples[4]": 46,
+        "recorder.samples[5]": 33,
+        "recorder.samples[6]": 45,
+        "recorder.samples[7]": 34,
+        "recorder.samples[8]": 36,
+        "recorder.samples[9]": 35,
+        "recorder.samples[10]": 39,
+        "recorder.samples[11]": 41,
+        "recorder.samples[12]": 37,
+        "recorder.samples[13]": 32,
+        "recorder.samples[14]": 40
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 18,
+        "dff": 17,
+        "lut": 20
+      },
+      "switches": 128,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-15/1/area-3": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[1]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]",
+          "total[10]",
+          "total[11]",
+          "total[12]",
+          "total[13]",
+          "total[14]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[3]",
+          "recorder.samples[13]",
+          "recorder.samples[5]",
+          "recorder.samples[7]",
+          "recorder.samples[9]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[10]",
+          "recorder.samples[14]",
+          "recorder.samples[11]",
+          "recorder.samples[0]",
+          "recorder.samples[2]",
+          "recorder.samples[1]",
+          "recorder.samples[6]",
+          "recorder.samples[4]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[3]",
+          "recorder.samples[13]",
+          "recorder.samples[5]",
+          "recorder.samples[7]",
+          "recorder.samples[9]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[10]",
+          "recorder.samples[14]",
+          "recorder.samples[11]",
+          "recorder.samples[0]",
+          "recorder.samples[2]",
+          "recorder.samples[1]",
+          "recorder.samples[6]",
+          "recorder.samples[4]"
+        ]
+      },
+      "pools": {
+        "registers": 17,
+        "tables": 20
+      },
+      "register_pressure": "85%",
+      "worst_ps": {
+        "setup": 90178,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "191/280",
+        "timing": "4911/50000",
+        "decisive": "key"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 29,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 42,
+        "recorder.samples[1]": 44,
+        "recorder.samples[2]": 43,
+        "recorder.samples[3]": 31,
+        "recorder.samples[4]": 46,
+        "recorder.samples[5]": 33,
+        "recorder.samples[6]": 45,
+        "recorder.samples[7]": 34,
+        "recorder.samples[8]": 36,
+        "recorder.samples[9]": 35,
+        "recorder.samples[10]": 39,
+        "recorder.samples[11]": 41,
+        "recorder.samples[12]": 37,
+        "recorder.samples[13]": 32,
+        "recorder.samples[14]": 40
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 18,
+        "dff": 17,
+        "lut": 20
+      },
+      "switches": 128,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-15/1/balanced-1": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[1]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]",
+          "total[10]",
+          "total[11]",
+          "total[12]",
+          "total[13]",
+          "total[14]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[3]",
+          "recorder.samples[13]",
+          "recorder.samples[5]",
+          "recorder.samples[7]",
+          "recorder.samples[9]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[10]",
+          "recorder.samples[14]",
+          "recorder.samples[11]",
+          "recorder.samples[0]",
+          "recorder.samples[2]",
+          "recorder.samples[1]",
+          "recorder.samples[6]",
+          "recorder.samples[4]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[3]",
+          "recorder.samples[13]",
+          "recorder.samples[5]",
+          "recorder.samples[7]",
+          "recorder.samples[9]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[10]",
+          "recorder.samples[14]",
+          "recorder.samples[11]",
+          "recorder.samples[0]",
+          "recorder.samples[2]",
+          "recorder.samples[1]",
+          "recorder.samples[6]",
+          "recorder.samples[4]"
+        ]
+      },
+      "pools": {
+        "registers": 17,
+        "tables": 20
+      },
+      "register_pressure": "85%",
+      "worst_ps": {
+        "setup": 90178,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "191/280",
+        "timing": "4911/50000",
+        "decisive": "key"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 29,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 42,
+        "recorder.samples[1]": 44,
+        "recorder.samples[2]": 43,
+        "recorder.samples[3]": 31,
+        "recorder.samples[4]": 46,
+        "recorder.samples[5]": 33,
+        "recorder.samples[6]": 45,
+        "recorder.samples[7]": 34,
+        "recorder.samples[8]": 36,
+        "recorder.samples[9]": 35,
+        "recorder.samples[10]": 39,
+        "recorder.samples[11]": 41,
+        "recorder.samples[12]": 37,
+        "recorder.samples[13]": 32,
+        "recorder.samples[14]": 40
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 18,
+        "dff": 17,
+        "lut": 20
+      },
+      "switches": 128,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-15/1/balanced-2": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[1]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]",
+          "total[10]",
+          "total[11]",
+          "total[12]",
+          "total[13]",
+          "total[14]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[3]",
+          "recorder.samples[13]",
+          "recorder.samples[5]",
+          "recorder.samples[7]",
+          "recorder.samples[9]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[10]",
+          "recorder.samples[14]",
+          "recorder.samples[11]",
+          "recorder.samples[0]",
+          "recorder.samples[2]",
+          "recorder.samples[1]",
+          "recorder.samples[6]",
+          "recorder.samples[4]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[3]",
+          "recorder.samples[13]",
+          "recorder.samples[5]",
+          "recorder.samples[7]",
+          "recorder.samples[9]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[10]",
+          "recorder.samples[14]",
+          "recorder.samples[11]",
+          "recorder.samples[0]",
+          "recorder.samples[2]",
+          "recorder.samples[1]",
+          "recorder.samples[6]",
+          "recorder.samples[4]"
+        ]
+      },
+      "pools": {
+        "registers": 17,
+        "tables": 20
+      },
+      "register_pressure": "85%",
+      "worst_ps": {
+        "setup": 90178,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "191/280",
+        "timing": "4911/50000",
+        "decisive": "key"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 29,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 42,
+        "recorder.samples[1]": 44,
+        "recorder.samples[2]": 43,
+        "recorder.samples[3]": 31,
+        "recorder.samples[4]": 46,
+        "recorder.samples[5]": 33,
+        "recorder.samples[6]": 45,
+        "recorder.samples[7]": 34,
+        "recorder.samples[8]": 36,
+        "recorder.samples[9]": 35,
+        "recorder.samples[10]": 39,
+        "recorder.samples[11]": 41,
+        "recorder.samples[12]": 37,
+        "recorder.samples[13]": 32,
+        "recorder.samples[14]": 40
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 18,
+        "dff": 17,
+        "lut": 20
+      },
+      "switches": 128,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-15/1/balanced-3": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[1]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]",
+          "total[10]",
+          "total[11]",
+          "total[12]",
+          "total[13]",
+          "total[14]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[3]",
+          "recorder.samples[13]",
+          "recorder.samples[5]",
+          "recorder.samples[7]",
+          "recorder.samples[9]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[10]",
+          "recorder.samples[14]",
+          "recorder.samples[11]",
+          "recorder.samples[0]",
+          "recorder.samples[2]",
+          "recorder.samples[1]",
+          "recorder.samples[6]",
+          "recorder.samples[4]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[3]",
+          "recorder.samples[13]",
+          "recorder.samples[5]",
+          "recorder.samples[7]",
+          "recorder.samples[9]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[10]",
+          "recorder.samples[14]",
+          "recorder.samples[11]",
+          "recorder.samples[0]",
+          "recorder.samples[2]",
+          "recorder.samples[1]",
+          "recorder.samples[6]",
+          "recorder.samples[4]"
+        ]
+      },
+      "pools": {
+        "registers": 17,
+        "tables": 20
+      },
+      "register_pressure": "85%",
+      "worst_ps": {
+        "setup": 90178,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "191/280",
+        "timing": "4911/50000",
+        "decisive": "key"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 29,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 42,
+        "recorder.samples[1]": 44,
+        "recorder.samples[2]": 43,
+        "recorder.samples[3]": 31,
+        "recorder.samples[4]": 46,
+        "recorder.samples[5]": 33,
+        "recorder.samples[6]": 45,
+        "recorder.samples[7]": 34,
+        "recorder.samples[8]": 36,
+        "recorder.samples[9]": 35,
+        "recorder.samples[10]": 39,
+        "recorder.samples[11]": 41,
+        "recorder.samples[12]": 37,
+        "recorder.samples[13]": 32,
+        "recorder.samples[14]": 40
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 18,
+        "dff": 17,
+        "lut": 20
+      },
+      "switches": 128,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-15/1/timing-1": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[1]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]",
+          "total[10]",
+          "total[11]",
+          "total[12]",
+          "total[13]",
+          "total[14]"
+        ],
+        "pulse_high": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[3]",
+          "recorder.samples[13]",
+          "recorder.samples[5]",
+          "recorder.samples[7]",
+          "recorder.samples[9]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[10]",
+          "recorder.samples[14]",
+          "recorder.samples[11]",
+          "recorder.samples[0]",
+          "recorder.samples[2]",
+          "recorder.samples[1]",
+          "recorder.samples[6]",
+          "recorder.samples[4]"
+        ],
+        "pulse_low": [
+          "sensor.previous",
+          "sensor.raised",
+          "recorder.samples[3]",
+          "recorder.samples[13]",
+          "recorder.samples[5]",
+          "recorder.samples[7]",
+          "recorder.samples[9]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[10]",
+          "recorder.samples[14]",
+          "recorder.samples[11]",
+          "recorder.samples[0]",
+          "recorder.samples[2]",
+          "recorder.samples[1]",
+          "recorder.samples[6]",
+          "recorder.samples[4]"
+        ]
+      },
+      "pools": {
+        "registers": 17,
+        "tables": 20
+      },
+      "register_pressure": "85%",
+      "worst_ps": {
+        "setup": 90178,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "191/280",
+        "timing": "4911/50000",
+        "decisive": "key"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact",
+      "register_sites": {
+        "sensor.previous": 29,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 42,
+        "recorder.samples[1]": 44,
+        "recorder.samples[2]": 43,
+        "recorder.samples[3]": 31,
+        "recorder.samples[4]": 46,
+        "recorder.samples[5]": 33,
+        "recorder.samples[6]": 45,
+        "recorder.samples[7]": 34,
+        "recorder.samples[8]": 36,
+        "recorder.samples[9]": 35,
+        "recorder.samples[10]": 39,
+        "recorder.samples[11]": 41,
+        "recorder.samples[12]": 37,
+        "recorder.samples[13]": 32,
+        "recorder.samples[14]": 40
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 18,
+        "dff": 17,
+        "lut": 20
+      },
+      "switches": 128,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-15/1/timing-2": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[11]",
+          "recorder.samples[10]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]",
+          "total[10]",
+          "total[11]",
+          "total[12]",
+          "total[13]",
+          "total[14]"
+        ],
+        "pulse_high": [
+          "recorder.samples[14]",
+          "recorder.samples[5]",
+          "sensor.raised",
+          "sensor.previous",
+          "recorder.samples[11]",
+          "recorder.samples[6]",
+          "recorder.samples[1]",
+          "recorder.samples[7]",
+          "recorder.samples[4]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[13]",
+          "recorder.samples[0]",
+          "recorder.samples[2]",
+          "recorder.samples[9]",
+          "recorder.samples[10]",
+          "recorder.samples[3]"
+        ],
+        "pulse_low": [
+          "recorder.samples[14]",
+          "recorder.samples[5]",
+          "sensor.raised",
+          "sensor.previous",
+          "recorder.samples[11]",
+          "recorder.samples[6]",
+          "recorder.samples[1]",
+          "recorder.samples[7]",
+          "recorder.samples[4]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[13]",
+          "recorder.samples[0]",
+          "recorder.samples[2]",
+          "recorder.samples[9]",
+          "recorder.samples[10]",
+          "recorder.samples[3]"
+        ]
+      },
+      "pools": {
+        "registers": 17,
+        "tables": 21
+      },
+      "register_pressure": "85%",
+      "worst_ps": {
+        "setup": 90278,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "219/320",
+        "timing": "4861/50000",
+        "decisive": "score"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact-replicated",
+      "register_sites": {
+        "sensor.previous": 31,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 42,
+        "recorder.samples[1]": 34,
+        "recorder.samples[2]": 43,
+        "recorder.samples[3]": 46,
+        "recorder.samples[4]": 36,
+        "recorder.samples[5]": 29,
+        "recorder.samples[6]": 33,
+        "recorder.samples[7]": 35,
+        "recorder.samples[8]": 39,
+        "recorder.samples[9]": 44,
+        "recorder.samples[10]": 45,
+        "recorder.samples[11]": 32,
+        "recorder.samples[12]": 40,
+        "recorder.samples[13]": 41,
+        "recorder.samples[14]": 28
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 18,
+        "dff": 17,
+        "lut": 21
+      },
+      "switches": 131,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-15/1/timing-3": {
+      "status": "replayed",
+      "cycles": 187,
+      "observations": 373,
+      "last_effect": {
+        "cycle": 182,
+        "pins": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          6
+        ],
+        "effect": {
+          "acknowledged": 180,
+          "received": 0
+        }
+      },
+      "final": [
+        1,
+        0,
+        0,
+        6
+      ],
+      "limiting": {
+        "setup": [
+          "recorder.samples[11]",
+          "recorder.samples[10]"
+        ],
+        "hold": [
+          "pending",
+          "tag",
+          "total[0]",
+          "total[1]",
+          "total[2]",
+          "total[3]",
+          "total[4]",
+          "total[5]",
+          "total[6]",
+          "total[7]",
+          "total[8]",
+          "total[9]",
+          "total[10]",
+          "total[11]",
+          "total[12]",
+          "total[13]",
+          "total[14]"
+        ],
+        "pulse_high": [
+          "recorder.samples[14]",
+          "recorder.samples[5]",
+          "sensor.raised",
+          "sensor.previous",
+          "recorder.samples[11]",
+          "recorder.samples[6]",
+          "recorder.samples[1]",
+          "recorder.samples[7]",
+          "recorder.samples[4]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[13]",
+          "recorder.samples[0]",
+          "recorder.samples[2]",
+          "recorder.samples[9]",
+          "recorder.samples[10]",
+          "recorder.samples[3]"
+        ],
+        "pulse_low": [
+          "recorder.samples[14]",
+          "recorder.samples[5]",
+          "sensor.raised",
+          "sensor.previous",
+          "recorder.samples[11]",
+          "recorder.samples[6]",
+          "recorder.samples[1]",
+          "recorder.samples[7]",
+          "recorder.samples[4]",
+          "recorder.samples[8]",
+          "recorder.samples[12]",
+          "recorder.samples[13]",
+          "recorder.samples[0]",
+          "recorder.samples[2]",
+          "recorder.samples[9]",
+          "recorder.samples[10]",
+          "recorder.samples[3]"
+        ]
+      },
+      "pools": {
+        "registers": 17,
+        "tables": 21
+      },
+      "register_pressure": "85%",
+      "worst_ps": {
+        "setup": 90278,
+        "hold": 50,
+        "pulse_high": 49972,
+        "pulse_low": 49962
+      },
+      "selection": {
+        "eligible": 32,
+        "candidates": 32,
+        "area": "219/320",
+        "timing": "4861/50000",
+        "decisive": "score"
+      },
+      "signoff": "synthetic_grid",
+      "mapping": "compact-replicated",
+      "register_sites": {
+        "sensor.previous": 31,
+        "sensor.raised": 30,
+        "recorder.samples[0]": 42,
+        "recorder.samples[1]": 34,
+        "recorder.samples[2]": 43,
+        "recorder.samples[3]": 46,
+        "recorder.samples[4]": 36,
+        "recorder.samples[5]": 29,
+        "recorder.samples[6]": 33,
+        "recorder.samples[7]": 35,
+        "recorder.samples[8]": 39,
+        "recorder.samples[9]": 44,
+        "recorder.samples[10]": 45,
+        "recorder.samples[11]": 32,
+        "recorder.samples[12]": 40,
+        "recorder.samples[13]": 41,
+        "recorder.samples[14]": 28
+      },
+      "resources": {
+        "clock": 1,
+        "input": 4,
+        "output": 18,
+        "dff": 17,
+        "lut": 21
+      },
+      "switches": 131,
+      "image_bytes": 8573,
+      "revision": "grid-1",
+      "published": true
+    },
+    "alarm-19/1/default": {
+      "status": "rejected",
+      "reason": "no available dff site",
+      "published": false
+    },
+    "alarm-19/1/hand": {
+      "status": "rejected",
+      "reason": "no available dff site",
+      "published": false
+    },
+    "alarm-19/1/area-1": {
+      "status": "rejected",
+      "reason": "no available dff site",
+      "published": false
+    },
+    "alarm-19/1/area-2": {
+      "status": "rejected",
+      "reason": "no available dff site",
+      "published": false
+    },
+    "alarm-19/1/area-3": {
+      "status": "rejected",
+      "reason": "no available dff site",
+      "published": false
+    },
+    "alarm-19/1/balanced-1": {
+      "status": "rejected",
+      "reason": "no available dff site",
+      "published": false
+    },
+    "alarm-19/1/balanced-2": {
+      "status": "rejected",
+      "reason": "no available dff site",
+      "published": false
+    },
+    "alarm-19/1/balanced-3": {
+      "status": "rejected",
+      "reason": "no available dff site",
+      "published": false
+    },
+    "alarm-19/1/timing-1": {
+      "status": "rejected",
+      "reason": "no available dff site",
+      "published": false
+    },
+    "alarm-19/1/timing-2": {
+      "status": "rejected",
+      "reason": "no available dff site",
+      "published": false
+    },
+    "alarm-19/1/timing-3": {
+      "status": "rejected",
+      "reason": "no available dff site",
+      "published": false
+    }
+  }
+}

@@ -64,3 +64,16 @@ GateMate 的手写费用方程三个种子都少占 5 处，已知最差裕量�
 [Actions 53174196056](https://github.com/DreamZora/xumi/actions/runs/53174196056) 的修订 `d5321c4832213b347a6fefb2f765e9328836042340a0a2ab4940cdc6e6601e3a` 在[原始汇总](../experiments/stage195/systems/evidence/53174196056/summary.json)中留下 8 项回放通过、13 项受控拒绝、38 项失败。36 项显式选档和两次恢复都在获选键核对时失败，不能计为通过。
 
 [首错](../experiments/stage195/systems/evidence/53174196056/toll-2/1/area-1/failure.log)是闸机、种子 1、`area-1`。[原布局](../experiments/stage195/systems/evidence/53174196056/toll-2/1/area-1/chip/layout.json)中时钟网 0 的四条边是 `[0,4]、[0,1]、[0,6]、[0,2]`；[获选键](../experiments/stage195/systems/evidence/53174196056/toll-2/1/area-1/winner-key.json)（摘自 `chip/report.json` 的 `optimization.winner`）则使用按名称排序的 `s21、s22、s24、s26`。[核验器](../experiments/stage195/systems/model.py)改用配置位地址独立还原名称：时钟开关为 `20 + 分支`，数据开关为 `1944 + 490 × 数据源序号 + 接收脚序号`。布线与字节仍先按实际连接检查。
+
+## 压力模型复测：相同状态与引脚，允许重新选择表和位置
+
+[Actions 53175711569](https://github.com/DreamZora/xumi/actions/runs/53175711569) 在 `a84bf3c4` 复验更正后的具名开关核对。[逐项结果](../experiments/stage195/systems/evidence/53175711569/summary.json)为 44 项正常交付、2 次撤回恢复、13 次预期拒绝。四组均有默认、手写和九档的完整逐拍回放，38 项旧失败均重新执行。两次缺保持弧及全部 11 次超容量请求都拒绝，未交付半包。[原始镜像和对应电路、布局及请求](../experiments/stage195/systems/evidence/53175711569/deliveries.tar.gz)按工程、宽度、种子、选项存放。原始状态与路径由独立检查器从字节重建。
+
+| 工程（寄存器压力） | 默认 → timing-3 最小建立裕量，ps | 表数 | 选中开关 |
+| --- | ---: | ---: | ---: |
+| 闸机（20%） | 89,178 → 89,680 | 9 → 9 | 41 → 41 |
+| 告警（20%） | 90,378 → 90,578 | 7 → 7 | 37 → 37 |
+| 告警（60%） | 90,478 → 90,678 | 15 → 15 | 93 → 93 |
+| 告警（85%） | 89,978 → 90,278 | 20 → 21 | 128 → 131 |
+
+闸机交换表脚并移动两位账本状态，最小建立裕量增加 502 ps；告警基础宽度保留原覆盖，移动两位检测状态，增加 200 ps。85% 压力下选择组合复制，增加一个表、三个开关换取 300 ps。四组的保持余量仍为 50 ps，高、低脉宽余量分别为 49,972、49,962 ps。这是固定数字模型的单角比较；真实器件尚未提供可用于九档判定的完整场景。

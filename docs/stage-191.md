@@ -48,3 +48,9 @@ python3 -B -m experiments.stage191 "$xumi"
 [宿主校验器](../experiments/stage191/__main__.py)只把程序、运行库、设计和数据复制或挂载到隔离环境，按固定格式从实际 `image.bit` 恢复三帧，检查两处填充、每帧全部 101 字、逐项逻辑和流校验。用带正确流校验的坏镜像检验地址、填充、数据和纠错；单独翻转流校验。九档在本例具有相同的合法硬件和报文；另按[九档硬件判据](studies/fabric-profiles.md)检验取舍。
 
 [位集和查表校验](../src/fabric/encode.rs)取代逐位搬运，仍分别核对来源覆盖和实际发送覆盖。实际协议对照用[四包两窗](../experiments/stage186/benchmark/README.md)，固定基线 `f2976c1e`，先核对布局、字节和旧协议独立回放。分看 `pack_write_ns`、`configure_write_ns` 与整程 `wall_ns`；前两者是同一探针到文件关闭的不同起点。保留 `encode_ns` 只作定位。没有两窗原始样本和独立解码，不认定提速或阶段通过。
+
+## 公开判据复验
+
+[校验记录](../experiments/stage191/evidence/53175711569/frames.json)来自 [Actions 53175711569](https://github.com/DreamZora/xumi/actions/runs/53175711569)，程序修订 `a84bf3c4`。九档均交付 2,847 字节。独立检查器分别拒绝长度、地址、纠错、数据、填充和流校验错误；器件侧检出第 8 位反写、字段溢出、第 9,656 位失去来源及省零缺少依据，恢复后通过。
+
+[四款器件两窗对照](stage-186-bench.md)在 `066a4f58` 相对 `f2976c1e`，单 LUT 的编码至完整文件关闭节省 40.58%～59.33%。计入配置复查则节省 92.82%～97.97%。两项时间互相包含；这些旧协议结果不推断新协议、厂商或上板性能。
