@@ -37,3 +37,24 @@
 不能据用量 2 认定出现了第二个逻辑输出。`HDL-5317` 报未连接的使能脚；后续将未用输入固定为 0。
 `report_nets {*}` 实际未找到名字为星号的网，改传 `[get_nets *]` 并另按 SWUG105 §4.3.8 保留最终 SDF。
 即使实测同址、相同连接和 SDF 中逐段端点延迟一致，不能据此推出开关序列相同。
+
+## 在获准的 TD 对照机上复跑
+
+按[离线环境要求](../../../docs/stage-197-td.md#一次只收一个样本)准备安装根 `td`、授权目录 `license_dir` 和可用逻辑核 `cpu`。
+本组使用受信任 Linux x86-64、Python 3.14.4、TD 2026.2_SP1、bubblewrap、GNU time、timeout 和 taskset。
+保持一次只运行一个样本；不在公开运行器运行，不公开原始日志、工程和位流。父目录须为私有、新建。
+
+```sh
+umask 077
+mkdir -p .archives/through197/tdtruth
+run=$(mktemp -d .archives/through197/tdtruth/tables.XXXXXXXX)
+taskset -c "$cpu" python3 -B -m experiments.stage197.tdtruth \
+  --td-root "$td" --license-dir "$license_dir" --out "$run/samples"
+taskset -c "$cpu" python3 -B -m experiments.stage197.tdtruth.readback \
+  --samples "$run/samples" --out "$run/results"
+```
+
+[采集入口](__main__.py)每个样本在 120 秒内完成[整套命令](flow.tcl)。`--inspect` 只收第一份，不能替代完整结果。
+[独立读取器](readback.py)只读实交文件和日志，另起隔离进程，不挂载 TD 或许可。
+查看 `results/report.json` 的 `samples`、`same_net_reports`、`same_delays`、`exact_route`、`rejected` 和 `restored`。
+失败看 `results/diagnostics.log` 和对应目录的 `sample.json`、`td.log`。依据及未测边界见[报告](../../../docs/stage-197-truth.md)。
