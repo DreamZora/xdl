@@ -319,9 +319,11 @@ fn four_lanes_keep_the_tapped_selector_and_reset_the_result_not_the_array() {
             nets[lut.outputs["O"]] = lut.params[row].into();
         }
     };
-    let mut storage: Vec<u32> = bank
-        .params
-        .chunks_exact(12)
+    let (words, remainder) = bank.params.as_chunks::<12>();
+    assert!(remainder.is_empty());
+    assert_eq!(words.len(), 4);
+    let mut storage: Vec<u32> = words
+        .iter()
         .map(|bits| bits.iter().rev().fold(0, |x, &b| (x << 1) | u32::from(b)))
         .collect();
     // Reset suppresses a write. A later reset must not undo a committed word.
