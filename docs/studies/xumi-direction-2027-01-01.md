@@ -11,7 +11,7 @@
 | AI 能快多少 | 若只将首稿提交后的其余耗时减半，保持末次独立验收用时不变，两组成功样本的总耗时中位降幅仅 **0.06% 和 1.23%**。若首稿前省 5%～10%、其余可改部分省 25%～50%，整个任务有望省约 **5%～10%**。这是条件推算，未测得新版 AI 提速。 |
 | 能少做哪些事 | 让不同命令共用一份工程清单；正常回归只取回执，失败才读局部证据。以 R8 为例，为同一配置生成映射时可避免重列 **19 项**依赖和约束；相对直接仿真的完整事件轨迹，成功回包有 **99.91%** 的字节缩减空间。两者都不是人时降幅。 |
 | 何时值得跑外部工具 | 修改过程中直接执行 Xumi 硬件语义。提交 RTL、改变生成器、触及原语或时序时，分别用外部仿真、综合和实现工具独立核验。不能为追求速度取消交付检查。 |
-| 能否支持任意 FPGA | **建议开放任意厂商、任意系列的接入接口，逐项声明经过验证的料号、封装、速度级、配置模式和工具版本。** 开放器件可走原生算法或显式开源工具；专有器件允许厂商完成实现和编码。能生成文件、能反解、时序通过、上板通过分别报告。 |
+| 能否支持任意 FPGA | **建议开放任意厂商、任意系列的接入接口，逐项声明经过验证的料号、封装、速度级、配置模式和工具版本。** 生产要求仅靠器件数据和 Xumi 自研算法完成；不公开配置数据的器件不推断支持。能生成文件、能反解、时序通过、上板通过分别报告。 |
 
 阅读路线：[交付时间](#ai-真正等在哪里) · [开发体验](#工程师和-ai-怎样用) · [原生仿真](#原生仿真和验证先解决什么) · [器件与位流](#如何接入任意厂商和系列) · [执行顺序](#先交付什么)
 
@@ -219,14 +219,14 @@ xumi examples/blink/compare/Blink.xum -P CLK_HZ=12 --sim examples/blink/cycle.js
 | [Quartus Pro 25.3](https://docs.altera.com/r/docs/683432/25.3/quartus-prime-pro-edition-user-guide-scripting/compilation-with-quartus_sh-flow?contentId=oYN9otf0WpKjHIur1Ws7FQ)可以一次调用完成编译；[25.3.1 编程文件生成器](https://docs.altera.com/r/docs/683039/25.3.1/quartus-prime-pro-edition-user-guide/output-files-tab-settings-programming-file-generator)可将 SOF 转为用于闪存的 JIC | 允许一个工具节点满足多项输出；区分易失配置、启动介质镜像、部署与烧写 |
 | [VTR 9.0.0-dev 架构描述](https://docs.verilogtorouting.org/en/latest/arch/)与 [FPGA Interchange 资源模型](https://github.com/chipsalliance/fpga-interchange-schema/blob/main/docs/device_resources.md)描述资源和互连；[OpenFPGA 1.3.67](https://openfpga.readthedocs.io/en/master/manual/openfpga_shell/openfpga_commands/fpga_bitstream_commands/)区分架构配置与具体结构编码 | 有资源图不等于有配置位定义。允许同一逻辑映射接不同编码器，不能从布局图猜测专有位流格式 |
 
-**推荐两种实现共存。** 有可用数据且规则能准确表达时，单个 `xumi` 可内置通用映射、约束检查、配置字段编码和解码算法，由包提供器件表与独立测试；这部分原生位流生成是长期方向。对复杂布局、专用打包或不公开的数据库，优先通过显式选定的原生 EDA 工具或厂商批处理接口完成。允许只导出可拷走的工程，再导入经核对的实现结果。两条路都必须说明实际由谁执行了什么。普通 Xumi 工程不要求安装 Python、Scala、C++ 编译器或厂商工具。
+**调研后决策：原生生产，外部对照。** 早期建议并列原生和外部实现，仍然需要各家工具才能获得完整交付。按[更新后的路线图](../roadmap.md#第-173-至-183-阶段)，两种器件都要用同一个原生实现器完成综合、映射、布局、布线和编码。作者可以从公开资料离线整理器件数据，但不得依赖特定工程、引入可执行扩展或预生成用户设计。下面的外部任务接口只用于既有流程、工程导出和独立核验；不能当作原生生成。
 
 ### 现有包是起点，最先要改的是物理协议
 
 当前存在三处不同边界，不能简单把包版本号加一：
 
 - [工程目标解析器](../../src/commands/project/targets.rs#L175-L201)按 `[target]` 的 device、primitive、toolchain 三个角色读取 schema 1 描述和依赖。[扩展任务](../stage-133-packages.md)的 schema 2 登记步骤、工具 ID、参数、输入和产物；外部工具路径由调用者用 [`--tool`](../../src/commands/extensions.rs#L226-L273) 显式绑定。前者声明选择，后者执行任务；保留各自的文件含义和旧锁，统一到内部已解析的能力表，而非互相强制改名。
-- [物理比较](../../src/commands/physical/flow.rs#L145-L181)仍按指定七个工具或模型键、PCF、nextpnr 参数、ASC 和打包回读工作；[回读实现](../../src/commands/physical/readback.rs)依赖具体布线图。应把这一套作为首个适配器，数据和特有转换归包，通用驱动只调度、验证与归档。原有 [`physical check` 和 `diff --target`](../stage-135.md) 用法继续有效。
+- [物理比较](../../src/commands/physical/asc/flow.rs#L145-L181)仍按指定七个工具或模型键、PCF、nextpnr 参数、ASC 和打包回读工作；[回读实现](../../src/commands/physical/asc/readback.rs)依赖具体布线图。应把这一套作为首个适配器，数据和特有转换归包，通用驱动只调度、验证与归档。原有 [`physical check` 和 `diff --target`](../stage-135.md) 用法继续有效。
 - [原生工具检查](../../src/extensions/tool.rs)拒绝脚本，Linux 要求 ELF；[进程监督](../../src/commands/process/mod.rs)依赖 Linux 和 procfs。不能假设提供厂商启动脚本路径就能工作。不能直接受监督执行时先支持导出、人工在授权环境运行、导回结果；确需直连时验证厂商正式支持的原生入口。保持显式信任，不把 shell、Python 或任意生成的 Tcl 当作内核插件运行。
 
 ### 建议的包合同

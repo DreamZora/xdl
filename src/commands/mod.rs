@@ -76,7 +76,7 @@ tools! {
     mapping => "Map direct gates or required word operations to an explicit target",
     memory => "Inspect banks and generate, compare or lock storage implementations",
     mutants => "Find which tests, wiring rules and budgets expose or miss a hardware mutation",
-    physical => "Check physical comparison inputs for xumi diff --target",
+    physical => "Plan, cross-check or compare external device results",
     placement => "Place and audit a registered arithmetic block against an explicit target",
     process => "Run or replay an explicitly authorized tool in a fresh directory",
     project => "Build and test workspaces or configuration matrices and inspect project locks",
