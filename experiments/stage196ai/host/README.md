@@ -27,3 +27,32 @@
 - 三轮共用一个种子 196 的随机序列，每轮从 D1～D6、P1～P6 洗牌。同题两组相邻，轮内与轮间交错显式组和辅助组先后。共 72 个编号。变更分组、漏编号、两组共用内容不一致、辅助材料为空、同一手稿被重复计分，都须拒绝。未答、超时、传输失败不减分母。
 - 复用原有 GitHub Actions 的有界压缩传输，按实际载荷拆批，预检逐稿核对可完整往返，不额外规定 32 KiB 或平铺目录。拒绝绝对路径、越级路径、链接、目录外写入、重名及非预定文件集合。核对远端修订、预检运行、批次、编号、稿次、原文字节和时序，旧答卷不混入。
 - 从开题到本地取回核验结果限 900 秒。公开通过或第三稿收卷，不回传隐藏结果。首稿独立验收、预算内交付、越界、公开漏检与公开失败但隐藏通过分列；后一项只提示可能误拒，须复核。按方向、类别和题目报告，耗时只比较双方均按时成功的配对。另看合批、远端等待和实际工具执行；按整题重采样，不能用同题三轮假装三道独立题。
+
+## 派发与收卷
+
+**主持人只运行会话和汇总，编译、预检、逐稿评分均在 Actions。** 在添加了独立题库的冻结分支手动派发 `ci.yml`，选 `validation=ai196`、`ai_action=prepare`。保留 `ai196-preflight/preflight.json`；其中 `rejected` 列出实际材料上的调包、漏派、串组、错误修订、截断及错误放行等反例。预检失败不能派题。每个评分批次从本次预检运行下载 `ai196-compiler`，不重新构建。此后不要更改分支指向。
+
+从仓库根执行，`prepare` 是预检运行号、`branch` 是该运行的分支名。使用已获授权的 GitHub CLI。答卷、本轮题面和工具记录均须允许上传该仓库。会话目录按编号分配；同账户下的目录隔离依赖参与者遵守读取约定。
+
+```sh
+work=$(mktemp -d)
+gh run download "$prepare" -n ai196-public -D "$work/public"
+p=$work/sessions
+python3 -B -m experiments.stage196ai.host create "$work/public/packets.json" "$p"
+python3 -B -m experiments.stage196ai.host serve "$p" --ref "$branch"
+```
+
+看到 `ready 72` 后，只将 [instructions.txt](instructions.txt) 中的 PATH 换成对应编号的绝对目录，逐一交给无历史独立会话。按 001～024、025～048、049～072 三轮依序成对派发，每轮 24 份；两组同模型、设置、权限及并发预算。另存实际派发顺序、时间、并发与环境；具体模型修订和 token 无法观测时记未测。保留 `submit` 正在等待的会话，勿重复交同一稿。
+
+主持器复用[第 183 阶段](../../stage183ai/host.py)的套接字、事件记录、排队与有界压缩。最多等待 5 秒合批，每批 1～16 稿，最多四个并发作业。每批通过标准输入派发 `validation=ai196`、`ai_action=grade` 和 `ai_payload`，仅对取回同一运行结果的只读请求重试，不重派可能已接受的批次。单批上限 60,000 个编码字符，解压后最多 1 MiB；单稿过大单列，不截断、不跳过。
+
+全部会话结束后另开终端，设置同一个 `p`，运行第一行；待主持器退出再运行第二行。输出目录须不存在，收录时将原件追加到 `experiments/stage196ai/evidence/<运行标识>/`。
+
+```sh
+python3 -B -m experiments.stage196ai.host finish "$p"
+python3 -B -m experiments.stage196ai.host.report "$p" "$work/archive"
+```
+
+- `summary.json` 按方向、类别、任务分列；`samples.csv` 始终保留 72 行，`first_syntax` 以 `first_syntax_known` 区分未测与失败。`first_independent` 只统计首稿隐藏组；`first_verified` 还须公开通过；`first_on_time` 再要求预算内返回。`completed` 允许修正后通过。用 `missed` 核对公开漏检的具体判据。
+- `first_saved_ns` 为首稿提交请求到达，`elapsed_ns` 为首次正确核验返回。合批时间、Actions 排队与工作、回传在内，不扣除远端等待。对成功配对计算 `1 − 辅助 / 显式` 的中位数及按题重采样区间。输入仅统计可见 UTF-8 字节；重复源码是相同文件、行号、内容再次显示，未裁切的工具字节另列。
+- `attempts.jsonl` 保留逐次补读、诊断、修正和时刻，`runs.jsonl` 保存远端运行与每份得分；按编号和稿次存原文。`packets.json.gz` 保留预检给出的实际派发材料，不能在会话中向作答者提供整份归档。
