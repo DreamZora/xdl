@@ -25,3 +25,9 @@
 看 `resources` 中的 RAM 模式。`ram_fall` 用于同址冲突没有读旧保证、但有独立反沿写口的器件。时钟初始为低，先给上升复位沿。正沿采样一次写请求后，地址、数据、使能和掩码由寄存器保持到下降沿。复位不能取消已接受的写；检查高电平半周期而不是整周期。旧 iCE40 试验数据请换用 `icestorm-20250207-xumi-2`。
 
 若时序表把一个实测延迟分成相邻的两段，`timing_analysis.routes[].covered` 指出结构段与同一路径上实际计时的开关。没有有效归属的段仍在 `missing`，不可直接补零。比较两次时序报告前先核对数据包修订、布线和镜像。
+
+## 改动后在哪里核对
+
+- 只改组合真值或换接收端：用[常驻实现和检查点](physical-edits.md)，看实际重用的站点和开关；比较[整网与支路重布](routing.md)时固定输入和种子。
+- 核对[时钟和多角预算](routed-timing.md)、[异步断言和同步释放](fabric-reset.md)、[分银行存储](fabric-storage.md)、[乘积与预加](fabric-products.md)、[封装与专用接口](fabric-interfaces.md)。不要把模型缺项折算为零延迟。
+- 对照[寄存表与进位](logic-ice.md)、[表树模式](logic-gm.md)和[帧编码](fabric-encoding.md)。先核对交付字节，不能只数综合后的单元。

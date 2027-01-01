@@ -1,6 +1,7 @@
 //! Solver-independent physical implementation. A proposed route is not an
 //! encoding input. Only the checks against the original problem can turn it
 //! into one. Indices are local to the borrowed device and circuit.
+pub mod incremental;
 mod selection;
 use super::{
     description::Description, encode, pnr, profile::Profile, synth, timing, Circuit, Device, Graph,
@@ -8,6 +9,14 @@ use super::{
 };
 use crate::{ir::Design, timing::TimingIr};
 use serde_json::Value;
+use std::collections::BTreeMap;
+
+#[derive(Clone, Copy, Debug, serde::Serialize, serde::Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum Algorithm {
+    Negotiated,
+    Branch { threads: usize },
+}
 
 pub struct Synthesis<'a> {
     pub design: &'a Design,
@@ -152,6 +161,56 @@ pub struct Delivery {
     pub image: Vec<u8>,
     pub mapping: String,
     pub optimization: Value,
+    pub router: Option<Value>,
+}
+
+// All fresh, repaired and restored proposals cross the same boundary. Neither
+// the selected algorithm nor a cached report is evidence of feasibility.
+type Checked<'a> = (Configuration<'a>, Value, BTreeMap<String, u64>);
+
+fn check_layout<'a>(
+    problem: Mapping<'a>,
+    layout: Layout,
+    bindings: &Value,
+    constraints: &TimingIr,
+) -> Result<Checked<'a>, String> {
+    let checked = Physical { problem, layout }.verify()?;
+    let p = &checked.physical.problem;
+    let device = p.fabric.device;
+    let graph = p.fabric.graph;
+    super::interface::verify(device, bindings, p.circuit, checked.layout())?;
+    let mut occupied = if bindings.is_null() {
+        BTreeMap::new()
+    } else {
+        super::joint::verify_bits(
+            p.circuit,
+            device,
+            graph,
+            checked.layout(),
+            bindings,
+            &checked.bits,
+        )?
+    };
+    if occupied.is_empty() {
+        let units = checked
+            .layout()
+            .sites
+            .iter()
+            .map(|&i| &device.sites[i])
+            .filter(|s| s.pad.is_none())
+            .map(|s| s.resources.len() as u64)
+            .sum();
+        occupied.insert("core".into(), units);
+    }
+    let analysis = timing::analyze_bound(
+        device,
+        graph,
+        p.circuit,
+        checked.layout(),
+        constraints,
+        bindings,
+    )?;
+    Ok((checked, analysis, occupied))
 }
 
 impl Synthesis<'_> {
@@ -162,10 +221,35 @@ impl Synthesis<'_> {
         seed: u64,
         profile: Option<Profile>,
     ) -> Result<Delivery, String> {
-        if desc.device.schema == 1 && profile.is_none() {
-            return self.implement(&desc.device, &desc.graph, pins, seed);
+        self.run_with(desc, pins, seed, profile, None)
+    }
+
+    pub fn run_with(
+        &self,
+        desc: &Description,
+        pins: &PinMap,
+        seed: u64,
+        profile: Option<Profile>,
+        solver: Option<Algorithm>,
+    ) -> Result<Delivery, String> {
+        let fabric = Fabric::new(&desc.device, &desc.graph);
+        self.run_indexed(&fabric, &desc.bindings, pins, seed, profile, solver)
+    }
+
+    pub fn run_indexed(
+        &self,
+        fabric: &Fabric<'_>,
+        bindings: &Value,
+        pins: &PinMap,
+        seed: u64,
+        profile: Option<Profile>,
+        solver: Option<Algorithm>,
+    ) -> Result<Delivery, String> {
+        if fabric.device.schema == 1 && profile.is_none() && solver.is_none() {
+            return self.legacy(fabric, pins, seed);
         }
-        selection::choose(self, desc, pins, seed, profile).map_err(|e| format!("E_IMPLEMENT: {e}"))
+        selection::choose(self, fabric, bindings, pins, seed, profile, solver)
+            .map_err(|e| format!("E_IMPLEMENT: {e}"))
     }
 
     pub fn implement(
@@ -175,12 +259,17 @@ impl Synthesis<'_> {
         pins: &PinMap,
         seed: u64,
     ) -> Result<Delivery, String> {
+        self.legacy(&Fabric::new(target, graph), pins, seed)
+    }
+
+    fn legacy(&self, fabric: &Fabric<'_>, pins: &PinMap, seed: u64) -> Result<Delivery, String> {
+        let target = fabric.device;
+        let graph = fabric.graph;
         let circuit = synth::synthesize(self.design, target)
             .map_err(|e| format!("E_IMPLEMENT: synthesis: {e}"))?;
-        let fabric = Fabric::new(target, graph);
         let mapping = Mapping {
             circuit: &circuit,
-            fabric: &fabric,
+            fabric,
             pins,
         };
         let physical = mapping
@@ -202,6 +291,7 @@ impl Synthesis<'_> {
             image,
             mapping: "legacy".into(),
             optimization: Value::Null,
+            router: None,
         })
     }
 }

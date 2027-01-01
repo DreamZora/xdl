@@ -52,6 +52,7 @@ struct Source {
     switches: Vec<Spanned<Switch>>,
     recipe: encode::Recipe,
     scenarios: Option<timing::Scenarios>,
+    interfaces: Option<super::interface::Interfaces>,
 }
 
 fn check_name(kind: &str, name: &str) -> Result<(), String> {
@@ -81,7 +82,7 @@ impl Source {
         for capability in names("capability", &self.requires)?.keys() {
             match *capability {
                 "logic" | "routing" | "fixed" | "register" | "timing" | "scenarios" | "regions"
-                | "pools" | "groups" | "frames" | "product" | "memory" => (),
+                | "pools" | "groups" | "frames" | "product" | "memory" | "interfaces" => (),
                 _ => return Err(format!("unknown required capability {capability:?}")),
             }
         }
@@ -223,6 +224,9 @@ impl Source {
         if let Some(scenarios) = self.scenarios {
             bindings["scenarios"] = serde_json::to_value(&scenarios).map_err(|e| e.to_string())?;
             scenarios.validate(&device, &bindings)?;
+        }
+        if let Some(interfaces) = self.interfaces {
+            interfaces.install(&device, &mut bindings)?;
         }
         Ok(Description {
             device,

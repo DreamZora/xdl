@@ -244,7 +244,7 @@ pub(super) fn place(
     // large macros so surrounding logic clusters around their legal positions.
     ports.sort_by_key(|&i| circuit.cells[i].kind != "clock");
     let degree = |i: usize| circuit.cells[i].inputs.len() + circuit.cells[i].outputs.len();
-    let ordinary = |i| degree(i) <= device.lut_inputs + 1;
+    let ordinary = |i| degree(i) <= device.lut_inputs.saturating_add(1);
     movable.sort_by_key(|&i| {
         (
             ordinary(i),

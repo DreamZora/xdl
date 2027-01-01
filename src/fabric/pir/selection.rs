@@ -1,10 +1,9 @@
 //! Keep speculative occupancy private. Only the validated winner is encoded.
-use super::{Delivery, Fabric, Mapping, Negotiated, Physical, Synthesis};
+use super::{check_layout, Algorithm, Delivery, Fabric, Mapping, Negotiated, Solver, Synthesis};
 use crate::fabric::{
-    description::Description,
-    joint,
+    joint, pnr,
     profile::{self, Candidate, Profile, Targets},
-    synth, timing, Circuit, Layout, PinMap,
+    synth, timing, Circuit, Device, Layout, PinMap, Wire,
 };
 use num_rational::BigRational;
 use num_traits::Zero;
@@ -56,17 +55,17 @@ pub(super) fn replicate(circuit: &Circuit) -> Option<Circuit> {
 struct Choice {
     cover: usize,
     layout: Layout,
+    router: Option<Value>,
 }
 
-fn counts(desc: &Description) -> BTreeMap<String, u64> {
-    if let Some(pools) = desc.bindings["pools"].as_object().filter(|p| !p.is_empty()) {
+fn counts(device: &Device, bindings: &Value) -> BTreeMap<String, u64> {
+    if let Some(pools) = bindings["pools"].as_object().filter(|p| !p.is_empty()) {
         return pools
             .iter()
             .map(|(name, value)| (name.clone(), value.as_u64().expect("validated capacity")))
             .collect();
     }
-    let supply = desc
-        .device
+    let supply = device
         .sites
         .iter()
         .filter(|s| s.pad.is_none())
@@ -75,51 +74,81 @@ fn counts(desc: &Description) -> BTreeMap<String, u64> {
     BTreeMap::from([("core".to_owned(), supply.len() as u64)])
 }
 
-fn key(name: &str, desc: &Description, layout: &Layout) -> String {
+// Resolve each named edge once per request, outside the ranking loop. Two
+// switches joining the same wires may implement different configurations.
+type Names<'a> = BTreeMap<(Wire, usize), &'a str>;
+
+fn switch_names(bindings: &Value) -> Names<'_> {
+    bindings["switches"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|s| {
+            let hop = (
+                s["from"].as_u64().unwrap() as Wire,
+                s["index"].as_u64().unwrap() as usize,
+            );
+            (hop, s["name"].as_str().unwrap())
+        })
+        .collect()
+}
+
+fn key(name: &str, device: &Device, switches: &Names<'_>, layout: &Layout) -> String {
     let sites = layout
         .sites
         .iter()
-        .map(|&i| desc.device.sites[i].name.as_str())
+        .map(|&i| device.sites[i].name.as_str())
         .collect::<Vec<_>>();
     let mut routes = Vec::new();
     for (&net, hops) in &layout.routes {
-        let mut path = hops.clone();
-        path.sort_unstable();
+        let path = if switches.is_empty() {
+            let mut path = hops.clone();
+            path.sort_unstable();
+            json!(path)
+        } else {
+            let mut path = hops.iter().map(|edge| switches[edge]).collect::<Vec<_>>();
+            path.sort_unstable();
+            json!(path)
+        };
         routes.push((net, path));
     }
     json!([name, sites, routes]).to_string()
 }
 
-fn usage(
-    desc: &Description,
-    circuit: &Circuit,
-    layout: &Layout,
-    bits: &[u8],
-) -> Result<BTreeMap<String, u64>, String> {
-    let mut used = if desc.bindings.is_null() {
-        BTreeMap::new()
-    } else {
-        joint::verify_bits(
-            circuit,
-            &desc.device,
-            &desc.graph,
-            layout,
-            &desc.bindings,
-            bits,
-        )?
+fn propose(
+    problem: &Mapping<'_>,
+    bindings: &Value,
+    seed: u64,
+    solver: Option<Algorithm>,
+) -> Result<(joint::SearchReport, Option<Value>), String> {
+    let fabric = problem.fabric;
+    let (layout, stats) = match solver {
+        None if !bindings.is_null() => {
+            let search = joint::solve_indexed(
+                problem.circuit,
+                fabric.device,
+                fabric.graph,
+                problem.pins,
+                bindings,
+                seed,
+                &fabric.incoming,
+            )?;
+            return Ok((search, None));
+        }
+        Some(Algorithm::Branch { threads }) => {
+            let (layout, stats) =
+                pnr::BranchRouter { threads }.propose_with_stats(problem, seed)?;
+            (layout, Some(json!(stats)))
+        }
+        _ => (Negotiated.propose(problem, seed)?, None),
     };
-    if used.is_empty() {
-        // configure_indexed has independently ruled out shared exclusive IDs.
-        let units = layout
-            .sites
-            .iter()
-            .map(|&i| &desc.device.sites[i])
-            .filter(|s| s.pad.is_none())
-            .map(|s| s.resources.len() as u64)
-            .sum();
-        used.insert("core".into(), units);
-    }
-    Ok(used)
+    Ok((
+        joint::SearchReport {
+            layouts: vec![layout],
+            ..Default::default()
+        },
+        stats,
+    ))
 }
 
 fn peak(occupied: &BTreeMap<String, u64>, targets: &Targets) -> BigRational {
@@ -133,22 +162,25 @@ fn peak(occupied: &BTreeMap<String, u64>, targets: &Targets) -> BigRational {
 
 pub(super) fn choose(
     view: &Synthesis<'_>,
-    desc: &Description,
+    fabric: &Fabric<'_>,
+    bindings: &Value,
     pins: &PinMap,
     seed: u64,
     profile: Option<Profile>,
+    solver: Option<Algorithm>,
 ) -> Result<Delivery, String> {
-    let device = &desc.device;
-    let graph = &desc.graph;
+    let device = fabric.device;
     let mut covers = synth::alternatives(view.design, device)?;
-    let fabric = Fabric::new(device, graph);
+    let names = profile.map(|_| switch_names(bindings)).unwrap_or_default();
     let mut targets = Targets::default();
     if profile.is_some() {
-        targets.available = counts(desc);
+        targets.available = counts(device, bindings);
     }
     let mut scores = Vec::new();
+    let mut required = Vec::new();
     let mut choices = Vec::new();
     let mut conflicts = Vec::new();
+    let mut search_conflicts = Vec::new();
     let mut seen = BTreeSet::new();
     let mut exhaustive = true;
 
@@ -168,64 +200,40 @@ pub(super) fn choose(
             covers.len() - 1
         };
         let (name, circuit) = &covers[id];
-        let proposals = if desc.bindings.is_null() {
-            let problem = Mapping {
-                fabric: &fabric,
-                circuit,
-                pins,
-            };
-            problem
-                .solve(&Negotiated, seed)
-                .map(|p| joint::SearchReport {
-                    layouts: vec![p.layout],
-                    ..Default::default()
-                })
-        } else {
-            joint::solve_indexed(
-                circuit,
-                device,
-                graph,
-                pins,
-                &desc.bindings,
-                seed,
-                &fabric.incoming,
-            )
+        let problem = || Mapping {
+            fabric,
+            circuit,
+            pins,
         };
-        let found = match proposals {
+        let (found, router) = match propose(&problem(), bindings, seed, solver) {
             Ok(found) => found,
             Err(e) => {
                 conflicts.push(format!("{name}: {e}"));
+                exhaustive = false;
                 continue;
             }
         };
         exhaustive &= found.exhaustive;
-        for layout in found.layouts {
-            let checked = Physical {
-                problem: Mapping {
-                    fabric: &fabric,
-                    circuit,
-                    pins,
-                },
-                layout,
+        if profile.is_some() {
+            for reason in found
+                .conflicts
+                .into_iter()
+                .take(32 - search_conflicts.len())
+            {
+                search_conflicts.push(json!({"mapping":name, "reason":reason}));
             }
-            .verify()?;
-            let occupied = usage(desc, circuit, checked.layout(), &checked.bits)?;
-            let analysis = match timing::analyze_bound(
-                device,
-                graph,
-                circuit,
-                checked.layout(),
-                view.timing,
-                &desc.bindings,
-            ) {
-                Ok(analysis) => analysis,
-                Err(e) => {
-                    if conflicts.len() < 32 {
-                        conflicts.push(format!("{name}: {e}"));
+        }
+        for layout in found.layouts {
+            let (checked, analysis, occupied) =
+                match check_layout(problem(), layout, bindings, view.timing) {
+                    Ok(result) => result,
+                    Err(e) => {
+                        if conflicts.len() < 32 {
+                            conflicts.push(format!("{name}: {e}"));
+                        }
+                        continue;
                     }
-                    continue;
-                }
-            };
+                };
             if profile.is_none() {
                 let image = checked.encode()?;
                 let layout = checked.physical.layout;
@@ -237,21 +245,23 @@ pub(super) fn choose(
                     image,
                     mapping,
                     optimization: Value::Null,
+                    router,
                 });
             }
-            let key = key(name, desc, checked.layout());
+            let key = key(name, device, &names, checked.layout());
             if !seen.insert(key.clone()) {
                 continue;
             }
             let objectives = timing::objectives(&analysis)?;
-            for (endpoint, scale) in objectives.required {
+            for (endpoint, scale) in &objectives.required {
                 if let Some(earlier) = targets.reference_ps.insert(endpoint.clone(), scale.clone())
                 {
-                    if earlier != scale {
+                    if &earlier != scale {
                         return Err(format!("inconsistent timing budget at {endpoint}"));
                     }
                 }
             }
+            required.push(objectives.required);
             let peak = peak(&occupied, &targets);
             scores.push(Candidate {
                 key,
@@ -262,6 +272,7 @@ pub(super) fn choose(
             });
             choices.push(Choice {
                 cover: id,
+                router: router.clone(),
                 layout: checked.physical.layout,
             });
         }
@@ -272,32 +283,35 @@ pub(super) fn choose(
             conflicts.join("; ")
         ));
     }
-    let mut result = profile::select(profile.expect("ranking requested"), &targets, &scores)?;
+    let mut result = profile::select_mapped(
+        profile.expect("ranking requested"),
+        &targets,
+        &scores,
+        &required,
+    )?;
     let Some(winner) = result.winner else {
         return Err(format!("no eligible candidate: {}", result.report));
     };
-    let Choice { cover, layout } = choices.swap_remove(winner);
+    let Choice {
+        cover,
+        layout,
+        router,
+    } = choices.swap_remove(winner);
     let (mapping, circuit) = covers.swap_remove(cover);
-    let checked = Physical {
-        problem: Mapping {
-            fabric: &fabric,
+    let (checked, analysis, _) = check_layout(
+        Mapping {
+            fabric,
             circuit: &circuit,
             pins,
         },
         layout,
-    }
-    .verify()?;
-    let analysis = timing::analyze_bound(
-        device,
-        graph,
-        &circuit,
-        checked.layout(),
+        bindings,
         view.timing,
-        &desc.bindings,
     )?;
     let image = checked.encode()?;
     let layout = checked.physical.layout;
     result.report["mapping_failures"] = json!(conflicts);
+    result.report["search_conflicts"] = Value::Array(search_conflicts);
     result.report["layouts_exhaustive"] = json!(exhaustive);
     Ok(Delivery {
         circuit,
@@ -306,5 +320,6 @@ pub(super) fn choose(
         image,
         mapping,
         optimization: result.report,
+        router,
     })
 }

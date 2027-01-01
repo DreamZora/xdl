@@ -246,3 +246,81 @@ fn legacy_checks_bind_the_switch_file_without_translating_the_device() {
     assert!(!root.join("packed").exists());
     fs::remove_dir_all(root).unwrap();
 }
+
+#[test]
+fn both_solvers_recheck_shared_claims_and_recover_from_a_capacity_error() {
+    use xumi::fabric::{
+        description,
+        pir::{Algorithm, Synthesis},
+    };
+    let design = xumi::compile("demo.xum", TOP, &Default::default()).unwrap();
+    let view = Synthesis {
+        design: &design,
+        timing: &Default::default(),
+    };
+    let pins = serde_json::from_value(serde_json::from_str::<Value>(PINS).unwrap()["pins"].take())
+        .unwrap();
+    let legal = SOURCE
+        .replace("bits = 8", "bits = 8\npools = { bus = 2 }")
+        .replacen("[[switches]]", "[[switches]]\nclaims = { bus = 1 }", 2);
+    let one = description::compile(&legal.replace("bus = 2", "bus = 1")).unwrap();
+    let mut two = description::compile(&legal).unwrap();
+    // This is only a placement hint, not the actual table capacity.
+    two.device.lut_inputs = usize::MAX;
+    for solver in [Algorithm::Negotiated, Algorithm::Branch { threads: 2 }] {
+        let run = |target| view.run_with(target, &pins, 1, None, Some(solver));
+        let first = run(&two).unwrap();
+        assert_eq!(first.image, [0x6e]);
+        let error = run(&one).err().expect("both inputs consume one bus slot");
+        assert!(error.contains("pool bus"), "{error}");
+        assert_eq!(run(&two).unwrap().image, first.image);
+    }
+}
+
+#[test]
+fn named_choice_identity_survives_switch_renumbering() {
+    let root = directory("renumber");
+    let lanes = Path::new("experiments/stage185/hardware/lanes");
+    for file in ["pins.json", "lanes.xum"] {
+        fs::copy(lanes.join(file), root.join(file)).unwrap();
+    }
+    let original = fs::read_to_string(lanes.join("device.toml")).unwrap();
+    let (device, timing) = original.split_once("[scenarios]").unwrap();
+    let mut sections = device.split("[[switches]]");
+    let mut reversed = String::from(sections.next().unwrap());
+    for switch in sections.collect::<Vec<_>>().into_iter().rev() {
+        reversed.push_str("[[switches]]");
+        reversed.push_str(switch);
+    }
+    reversed.push_str("[scenarios]");
+    reversed.push_str(timing);
+    let choose = |out: &str, source: &str| {
+        fs::write(root.join("part/device.toml"), source).unwrap();
+        let result = cli(
+            &root,
+            &[
+                "implement",
+                "lanes.xum",
+                "--device-data",
+                "part",
+                "--pins",
+                "pins.json",
+                "--opt",
+                "balanced-2",
+                "--out",
+                out,
+            ],
+            None,
+        );
+        let image = fs::read(root.join(out).join("image.bit")).unwrap();
+        assert_eq!(image, [0, 0, 0, 0, 0, 0, 0x6e, 0, 0]);
+        result["optimization"].clone()
+    };
+    let before = choose("before", &original);
+    let after = choose("after", &reversed);
+    for key in ["winner", "runner_up", "candidates"] {
+        assert_eq!(before[key], after[key]);
+    }
+    assert!(before["winner"].as_str().unwrap().contains("a6"));
+    fs::remove_dir_all(root).unwrap();
+}

@@ -9,6 +9,7 @@ mod data;
 pub use data::unique_pins;
 pub mod description;
 pub mod encode;
+pub mod interface;
 pub mod joint;
 pub mod pir;
 pub mod pnr;
