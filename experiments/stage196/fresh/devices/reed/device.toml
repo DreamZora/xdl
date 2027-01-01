@@ -1,0 +1,61 @@
+schema = 2
+part = "reed"
+package = "tuft6"
+revision = "field-1"
+requires = ["logic", "routing", "pools", "timing"]
+timing_source = "reed field-1 (ps)"
+bits = 16
+ones = [2,15]
+wires = ["red","blue","gray","pink","star","dot","iris","thorn","bloom","stalk","root","ear"]
+resources = ["pad_U","pad_V","pad_X","pad_W","pad_R","pad_T","rush","sedge"]
+pools = {tap=1}
+
+sites = [
+  {name="pad_U",mode="inlet",pad="U",x=0,y=0,resources=["pad_U"],pins={flow="red"}},
+  {name="pad_V",mode="inlet",pad="V",x=0,y=1,resources=["pad_V"],pins={flow="blue"}},
+  {name="pad_X",mode="inlet",pad="X",x=0,y=2,resources=["pad_X"],pins={flow="gray"}},
+  {name="pad_W",mode="inlet",pad="W",x=0,y=3,resources=["pad_W"],pins={flow="pink"}},
+  {name="pad_R",mode="outlet",pad="R",x=2,y=0,resources=["pad_R"],pins={mouth="star"}},
+  {name="pad_T",mode="outlet",pad="T",x=2,y=1,resources=["pad_T"],pins={mouth="dot"}},
+  {name="rush",mode="braid",x=1,y=0,resources=["rush"],pins={near="iris",far="thorn",bud="bloom"},base=0},
+  {name="sedge",mode="braid",x=1,y=1,resources=["sedge"],pins={near="stalk",far="root",bud="ear"},base=4},
+]
+
+switches = [
+  {name="rod",from="red",to="iris",delay_ps=11,writes=[{bit=8,value=true}],claims={tap=1},share="north"},
+  {name="sail",from="red",to="stalk",delay_ps=13,writes=[{bit=9,value=true}],claims={tap=1},share="north"},
+  {name="ridge",from="blue",to="thorn",delay_ps=17,writes=[{bit=10,value=true}]},
+  {name="hollow",from="gray",to="thorn",delay_ps=19,writes=[{bit=11,value=true}]},
+  {name="reedbed",from="pink",to="root",delay_ps=21,writes=[{bit=12,value=true}]},
+  {name="plume",from="bloom",to="star",delay_ps=31,writes=[{bit=13,value=true},{bit=15,value=false}]},
+  {name="tuft",from="ear",to="dot",delay_ps=37,writes=[{bit=14,value=true},{bit=15,value=false}]},
+]
+
+[recipe]
+order = "msb"
+crc = "ccitt_false"
+frames = [{source=[0,2]}]
+
+[modes.inlet]
+role = "input"
+output = "flow"
+arcs = [{kind="comb",from="PAD",to="flow",delay_ps=17}]
+
+[modes.outlet]
+role = "output"
+input = "mouth"
+arcs = [{kind="comb",from="mouth",to="PAD",delay_ps=23}]
+
+[modes.braid]
+role = "logic"
+inputs = ["near","far"]
+output = "bud"
+result = "flip"
+nodes = [
+  {name="vein",op="table",address=["far","near"],offsets=[3,0,2,1]},
+  {name="flip",op="not",input="vein"},
+]
+arcs = [
+  {kind="comb",from="near",to="bud",delay_ps=41},
+  {kind="comb",from="far",to="bud",delay_ps=47},
+]

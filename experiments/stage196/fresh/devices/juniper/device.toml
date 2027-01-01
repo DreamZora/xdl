@@ -1,0 +1,195 @@
+schema = 2
+part = "juniper"
+package = "row5"
+revision = "bank-1"
+requires = ["fixed", "routing", "pools", "timing", "scenarios"]
+timing_source = "juniper bank-1 warm (ps)"
+bits = 40
+resources = ["padD","padB","padA","padE","padC","S0","C0","S1","C1","S2","C2","S3","C3","S4","C4"]
+wires = [
+  "dx","by","ref","eu","cp",
+  "S0w","S0s","S0b","C0w","C0s","C0b",
+  "S1w","S1s","S1b","C1w","C1s","C1b",
+  "S2w","S2s","S2b","C2w","C2s","C2b",
+  "S3w","S3s","S3b","C3w","C3s","C3b",
+  "S4w","S4s","S4b","C4w","C4s","C4b",
+]
+pools = {fingers=64}
+
+sites = [
+  {name="padD",mode="leaf",x=0,y=0,pad="D",resources=["padD"],pins={root="dx"}},
+  {name="padB",mode="leaf",x=0,y=1,pad="B",resources=["padB"],pins={root="by"}},
+  {name="padA",mode="twig",x=0,y=2,pad="A",resources=["padA"],pins={tip="ref"}},
+  {name="padE",mode="nut",x=6,y=0,pad="E",resources=["padE"],pins={shell="eu"}},
+  {name="padC",mode="nut",x=6,y=1,pad="C",resources=["padC"],pins={shell="cp"}},
+  {name="S0",mode="sprig",x=1,y=0,resources=["S0"],pins={west="S0w",south="S0s",bud="S0b"},writes=[{bit=0,value=true}],claims={fingers=1}},
+  {name="C0",mode="cone",x=1,y=1,resources=["C0"],pins={west="C0w",south="C0s",bud="C0b"},writes=[{bit=4,value=true}],claims={fingers=1}},
+  {name="S1",mode="sprig",x=2,y=0,resources=["S1"],pins={west="S1w",south="S1s",bud="S1b"},writes=[{bit=8,value=true}],claims={fingers=1}},
+  {name="C1",mode="cone",x=2,y=1,resources=["C1"],pins={west="C1w",south="C1s",bud="C1b"},writes=[{bit=12,value=true}],claims={fingers=1}},
+  {name="S2",mode="sprig",x=3,y=0,resources=["S2"],pins={west="S2w",south="S2s",bud="S2b"},writes=[{bit=16,value=true}],claims={fingers=1}},
+  {name="C2",mode="cone",x=3,y=1,resources=["C2"],pins={west="C2w",south="C2s",bud="C2b"},writes=[{bit=20,value=true}],claims={fingers=1}},
+  {name="S3",mode="sprig",x=4,y=0,resources=["S3"],pins={west="S3w",south="S3s",bud="S3b"},writes=[{bit=24,value=true}],claims={fingers=1}},
+  {name="C3",mode="cone",x=4,y=1,resources=["C3"],pins={west="C3w",south="C3s",bud="C3b"},writes=[{bit=28,value=true}],claims={fingers=1}},
+  {name="S4",mode="sprig",x=5,y=0,resources=["S4"],pins={west="S4w",south="S4s",bud="S4b"},writes=[{bit=32,value=true}],claims={fingers=1}},
+  {name="C4",mode="cone",x=5,y=1,resources=["C4"],pins={west="C4w",south="C4s",bud="C4b"},writes=[{bit=36,value=true}],claims={fingers=1}},
+]
+
+switches = [
+  {name="S0x",from="dx",to="S0w",delay_ps=29,writes=[{bit=1,value=true}]},
+  {name="S0y",from="by",to="S0s",delay_ps=22,writes=[{bit=2,value=true}]},
+  {name="S0z",from="S0b",to="eu",delay_ps=1810,writes=[{bit=3,value=true}],claims={fingers=4}},
+  {name="C0x",from="dx",to="C0w",delay_ps=29,writes=[{bit=5,value=true}]},
+  {name="C0y",from="by",to="C0s",delay_ps=22,writes=[{bit=6,value=true}]},
+  {name="C0z",from="C0b",to="cp",delay_ps=1490,writes=[{bit=7,value=true}],claims={fingers=4}},
+  {name="S1x",from="dx",to="S1w",delay_ps=29,writes=[{bit=9,value=true}]},
+  {name="S1y",from="by",to="S1s",delay_ps=22,writes=[{bit=10,value=true}]},
+  {name="S1z",from="S1b",to="eu",delay_ps=1220,writes=[{bit=11,value=true}],claims={fingers=6}},
+  {name="C1x",from="dx",to="C1w",delay_ps=29,writes=[{bit=13,value=true}]},
+  {name="C1y",from="by",to="C1s",delay_ps=22,writes=[{bit=14,value=true}]},
+  {name="C1z",from="C1b",to="cp",delay_ps=1090,writes=[{bit=15,value=true}],claims={fingers=7}},
+  {name="S2x",from="dx",to="S2w",delay_ps=29,writes=[{bit=17,value=true}]},
+  {name="S2y",from="by",to="S2s",delay_ps=22,writes=[{bit=18,value=true}]},
+  {name="S2z",from="S2b",to="eu",delay_ps=960,writes=[{bit=19,value=true}],claims={fingers=9}},
+  {name="C2x",from="dx",to="C2w",delay_ps=29,writes=[{bit=21,value=true}]},
+  {name="C2y",from="by",to="C2s",delay_ps=22,writes=[{bit=22,value=true}]},
+  {name="C2z",from="C2b",to="cp",delay_ps=780,writes=[{bit=23,value=true}],claims={fingers=13}},
+  {name="S3x",from="dx",to="S3w",delay_ps=29,writes=[{bit=25,value=true}]},
+  {name="S3y",from="by",to="S3s",delay_ps=22,writes=[{bit=26,value=true}]},
+  {name="S3z",from="S3b",to="eu",delay_ps=560,writes=[{bit=27,value=true}],claims={fingers=18}},
+  {name="C3x",from="dx",to="C3w",delay_ps=29,writes=[{bit=29,value=true}]},
+  {name="C3y",from="by",to="C3s",delay_ps=22,writes=[{bit=30,value=true}]},
+  {name="C3z",from="C3b",to="cp",delay_ps=480,writes=[{bit=31,value=true}],claims={fingers=24}},
+  {name="S4x",from="dx",to="S4w",delay_ps=29,writes=[{bit=33,value=true}]},
+  {name="S4y",from="by",to="S4s",delay_ps=22,writes=[{bit=34,value=true}]},
+  {name="S4z",from="S4b",to="eu",delay_ps=440,writes=[{bit=35,value=true}],claims={fingers=26}},
+  {name="C4x",from="dx",to="C4w",delay_ps=29,writes=[{bit=37,value=true}]},
+  {name="C4y",from="by",to="C4s",delay_ps=22,writes=[{bit=38,value=true}]},
+  {name="C4z",from="C4b",to="cp",delay_ps=410,writes=[{bit=39,value=true}],claims={fingers=33}},
+]
+
+[recipe]
+order = "msb"
+crc = "ccitt_false"
+frames = [{source=[0,5]}]
+
+[modes.leaf]
+role = "input"
+output = "root"
+arcs = [{kind="comb",from="PAD",to="root",delay_ps=19}]
+
+[modes.twig]
+role = "clock"
+output = "tip"
+arcs = [{kind="comb",from="PAD",to="tip",delay_ps=16}]
+
+[modes.nut]
+role = "output"
+input = "shell"
+arcs = [{kind="comb",from="shell",to="PAD",delay_ps=30}]
+
+[modes.sprig]
+role = "fixed"
+inputs = ["west","south"]
+output = "bud"
+truth = "0110"
+arcs = [
+  {kind="comb",from="west",to="bud",delay_ps=52},
+  {kind="comb",from="south",to="bud",delay_ps=35},
+]
+
+[modes.cone]
+role = "fixed"
+inputs = ["west","south"]
+output = "bud"
+truth = "0001"
+arcs = [
+  {kind="comb",from="west",to="bud",delay_ps=52},
+  {kind="comb",from="south",to="bud",delay_ps=35},
+]
+
+[scenarios]
+source = "juniper bank-1, dual corner digital model (ps)"
+hold_scale_ps = 10
+pulse_scale_ps = 10
+
+[scenarios.corners.warm.cells]
+leaf.comb.PAD.root = [11,19]
+twig.comb.PAD.tip = [7,16]
+nut.comb.shell.PAD = [20,30]
+sprig.comb.west.bud = [23,52]
+sprig.comb.south.bud = [22,35]
+cone.comb.west.bud = [23,52]
+cone.comb.south.bud = [22,35]
+
+[scenarios.corners.cold.cells]
+leaf.comb.PAD.root = [5,14]
+twig.comb.PAD.tip = [4,11]
+nut.comb.shell.PAD = [11,21]
+sprig.comb.west.bud = [14,31]
+sprig.comb.south.bud = [10,27]
+cone.comb.west.bud = [14,31]
+cone.comb.south.bud = [10,27]
+
+[scenarios.corners.warm.switches]
+S0x = [15,29]
+S0y = [14,22]
+S0z = [255,1810]
+C0x = [15,29]
+C0y = [14,22]
+C0z = [237,1490]
+S1x = [15,29]
+S1y = [14,22]
+S1z = [210,1220]
+C1x = [15,29]
+C1y = [14,22]
+C1z = [183,1090]
+S2x = [15,29]
+S2y = [14,22]
+S2z = [175,960]
+C2x = [15,29]
+C2y = [14,22]
+C2z = [130,780]
+S3x = [15,29]
+S3y = [14,22]
+S3z = [114,560]
+C3x = [15,29]
+C3y = [14,22]
+C3z = [107,480]
+S4x = [15,29]
+S4y = [14,22]
+S4z = [92,440]
+C4x = [15,29]
+C4y = [14,22]
+C4z = [79,410]
+
+[scenarios.corners.cold.switches]
+S0x = [10,19]
+S0y = [9,17]
+S0z = [174,1448]
+C0x = [10,19]
+C0y = [9,17]
+C0z = [143,1192]
+S1x = [10,19]
+S1y = [9,17]
+S1z = [132,976]
+C1x = [10,19]
+C1y = [9,17]
+C1z = [117,872]
+S2x = [10,19]
+S2y = [9,17]
+S2z = [108,768]
+C2x = [10,19]
+C2y = [9,17]
+C2z = [84,624]
+S3x = [10,19]
+S3y = [9,17]
+S3z = [80,448]
+C3x = [10,19]
+C3y = [9,17]
+C3z = [72,384]
+S4x = [10,19]
+S4y = [9,17]
+S4z = [66,352]
+C4x = [10,19]
+C4y = [9,17]
+C4z = [55,328]
