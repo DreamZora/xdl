@@ -283,6 +283,7 @@ pub(super) fn render(
     let mut count = 0;
     let mut line = 1;
     let mut seen = BTreeSet::new();
+    let names = design_names(build);
     let assertions: BTreeMap<_, _> = module
         .verification
         .iter()
@@ -309,7 +310,7 @@ pub(super) fn render(
                 let top = symbol == &build.top;
                 let result = if !top {
                     Err(unsupported(rule.at, "rule belongs to a child definition"))
-                } else if build.definitions.values().any(|d| d.design.module == name) {
+                } else if names.contains(name.as_str()) {
                     Err(unsupported(
                         rule.at,
                         format!("monitor name {name} conflicts with a design module"),
@@ -322,8 +323,12 @@ pub(super) fn render(
                 match result {
                     Ok(emitter) => {
                         missing.remove(&rule.name);
-                        let (text, sites, checks) =
-                            emitter.emit_module(&name, module, &source_path(&unit.design.source));
+                        let (text, sites, checks) = emitter.emit_module(
+                            &name,
+                            module,
+                            &source_path(&unit.design.source),
+                            &names,
+                        );
                         row["status"] = json!("exported");
                         row["module"] = json!(name);
                         row["first_line"] = json!(line);

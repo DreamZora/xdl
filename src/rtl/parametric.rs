@@ -44,6 +44,9 @@ struct Emitter {
     constants: BTreeMap<String, (ConstType, String)>,
     locals: BTreeMap<String, String>,
     signals: BTreeMap<String, Kind>,
+    // If a static branch can change dependency edges, the default build's
+    // feedback proof no longer covers all receiver configurations.
+    pending: BTreeSet<String>,
     arrays: BTreeMap<String, Array>,
     families: BTreeMap<String, Family>,
     // A loop index may select an array lane, not size a module-level net.
@@ -170,6 +173,7 @@ impl Emitter {
         for binding in &block.bindings {
             if let Binding::Instance(call) = binding {
                 self.connect_instance(call, &instances[&call.name.text])?;
+                self.pending.remove(&call.name.text);
             } else {
                 self.binding(binding)?;
             }
@@ -245,6 +249,7 @@ impl Emitter {
         name: &str,
         m: &Module,
         source: &str,
+        design_names: &BTreeSet<&str>,
     ) -> (String, Vec<Value>, Vec<Value>) {
         let mut text = String::new();
         let mut lines = Vec::new();
@@ -285,7 +290,11 @@ impl Emitter {
             if !guards.insert((reason, condition)) {
                 continue;
             }
-            let error = format!("XUMI_INVALID_{reason}_L{}_C{}", at.line, at.column);
+            let mut error = format!("XUMI_INVALID_{reason}_L{}_C{}", at.line, at.column);
+            if design_names.contains(error.as_str()) {
+                // Source modules cannot end in a dollar sign.
+                error.push('$');
+            }
             push(
                 *at,
                 &format!("  if (({condition}) !== 1'b1) {error} xumi$guard{i}();"),
@@ -329,6 +338,14 @@ fn contract(m: &Module, source: &str, requirements: Vec<Value>) -> Value {
     })
 }
 
+fn design_names(build: &Build) -> BTreeSet<&str> {
+    build
+        .definitions
+        .values()
+        .map(|unit| unit.design.module.as_str())
+        .collect()
+}
+
 /// Emit one definition per reachable module. A receiver may instantiate it
 /// at many parameter values, including ones absent from the default build.
 pub fn emit(build: &Build) -> Result<(String, Value, Value)> {
@@ -341,6 +358,8 @@ pub fn emit(build: &Build) -> Result<(String, Value, Value)> {
     let mut lines = Vec::new();
     let mut modules = serde_json::Map::new();
     let mut order = Vec::new();
+    let names = design_names(build);
+    let mut variable_edges = BTreeSet::new();
     for symbol in &build.order {
         let module = build.source_module(symbol);
         let name = &module.name.text;
@@ -350,11 +369,29 @@ pub fn emit(build: &Build) -> Result<(String, Value, Value)> {
         let design = &build.definitions[symbol].design;
         let source = source_path(&design.source);
         let mut emitter = Emitter::default();
+        // Without generated bindings the existing pin-level cycle analysis
+        // still applies. Otherwise require source-order wiring in this cone,
+        // including references in branches inactive in the default build.
+        let changed = module
+            .blocks
+            .iter()
+            .flat_map(|b| &b.bindings)
+            .any(|b| matches!(b, Binding::Generate(_)))
+            || design
+                .instances
+                .iter()
+                .any(|i| variable_edges.contains(&build.definitions[&i.definition].design.module));
+        if changed {
+            variable_edges.insert(name.clone());
+            emitter
+                .pending
+                .extend(design.instances.iter().map(|i| i.name.clone()));
+        }
         emitter.module(module, build, symbol).map_err(|mut error| {
             error.source.get_or_insert_with(|| design.source.clone());
             error
         })?;
-        let (rtl, mut sites, checks) = emitter.emit_module(name, module, &source);
+        let (rtl, mut sites, checks) = emitter.emit_module(name, module, &source, &names);
         text.push_str(&rtl);
         let mut info = contract(module, &source, checks);
         if hierarchical {

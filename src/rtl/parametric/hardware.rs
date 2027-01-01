@@ -145,7 +145,16 @@ impl Emitter {
         let at = e.at;
         let (sv, kind) = match &e.kind {
             ExprKind::Ref(name) if self.signals.contains_key(name) => {
-                (ident(name).into_owned(), self.signals[name].clone())
+                if name
+                    .split_once('.')
+                    .is_some_and(|(instance, _)| self.pending.contains(instance))
+                {
+                    return Err(unsupported(at, "cannot prove feedback through static generation; connect each instance before using its outputs"));
+                }
+                (
+                    hierarchy::signal(name).into_owned(),
+                    self.signals[name].clone(),
+                )
             }
             ExprKind::Ref(name) if name.ends_with(".zero") => {
                 let array = self

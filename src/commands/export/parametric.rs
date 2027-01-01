@@ -2,7 +2,6 @@
 use std::collections::BTreeSet;
 use xumi::project::Build;
 
-#[cfg(all(feature = "named-data", feature = "static-generate"))]
 pub(super) fn generate(
     build: &Build,
     required: &BTreeSet<String>,

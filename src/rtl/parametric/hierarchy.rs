@@ -3,6 +3,15 @@
 use super::*;
 use crate::syntax::Instance;
 
+// The default instance$pin convention shares a namespace with generated
+// xumi$sizeN, xumi$guardN, etc. Keep a user instance named xumi distinct.
+pub(super) fn signal(name: &str) -> std::borrow::Cow<'_, str> {
+    match name.strip_prefix("xumi.") {
+        Some(pin) => format!("xumi$pin${pin}").into(),
+        None => ident(name),
+    }
+}
+
 pub(super) struct Call {
     target: String,
     overrides: Vec<String>,
@@ -105,9 +114,9 @@ impl Emitter {
             } else {
                 let wire = format!("{}.{pin}", instance.name.text);
                 self.body
-                    .push((at, format!("  wire {}{};", kind.range(), ident(&wire))));
+                    .push((at, format!("  wire {}{};", kind.range(), signal(&wire))));
                 site.outputs
-                    .push(format!(".{}({})", ident(pin), ident(&wire)));
+                    .push(format!(".{}({})", ident(pin), signal(&wire)));
                 self.signals.insert(wire, kind);
             }
         }
