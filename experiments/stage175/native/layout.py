@@ -7,7 +7,9 @@ import json
 from mmap import ACCESS_READ, mmap
 from pathlib import Path
 import re
+from shutil import copyfile
 from struct import Struct, unpack_from
+from tempfile import TemporaryDirectory
 
 
 def require(ok, problem):
@@ -25,7 +27,17 @@ def load(data, delivery, part, package, pins, seed):
     report = json.loads((delivery / "report.json").read_bytes(), object_pairs_hook=unique)
     image = (delivery / "image.bit").read_bytes()
     require(sha256(image).hexdigest() == report["image_sha256"], "image_sha256 mismatch")
-    device = json.loads((data / "device.json").read_bytes())
+    for stem in ("circuit", "layout"):
+        key = f"{stem}_sha256"
+        require(sha256((delivery / f"{stem}.json").read_bytes()).hexdigest() == report[key],
+                f"{key} mismatch")
+    identity = report["data_sha256"]
+    require(identity.keys() == {"device.json", "switches.bin"}, "data_sha256 file set mismatch")
+    metadata = (data / "device.json").read_bytes()
+    require(sha256(metadata).hexdigest() == identity["device.json"], "data_sha256 device.json mismatch")
+    with (data / "switches.bin").open("rb") as stream, mmap(stream.fileno(), 0, access=ACCESS_READ) as edges:
+        require(sha256(edges).hexdigest() == identity["switches.bin"], "data_sha256 switches.bin mismatch")
+    device = json.loads(metadata)
     expected = dict(schema=1, part=part, package=package)
     for key, value in expected.items():
         require(device[key] == value, f"device {key} mismatch")
@@ -34,6 +46,60 @@ def load(data, delivery, part, package, pins, seed):
     for key, value in expected.items():
         require(report[key] == value, f"report {key} mismatch")
     return device, report, image
+
+
+def reject_bindings(data: Path, delivery: Path, part: str, package: str,
+                    pins: dict[str, str], seed: int) -> dict:
+    """Change one binding per disposable copy, keeping image and report intact."""
+    rejected = {}
+    cells = json.loads((delivery / "circuit.json").read_bytes())["cells"]
+    i, j = [k for k, cell in enumerate(cells) if cell["kind"] == "dff"][:2]
+    for name, expected in (
+        ("circuit.json", "circuit_sha256 mismatch"),
+        ("layout.json", "layout_sha256 mismatch"),
+        ("device.json", "data_sha256 device.json mismatch"),
+        ("switches.bin", "data_sha256 switches.bin mismatch"),
+    ):
+        with TemporaryDirectory() as tmp:
+            inputs, outputs = Path(tmp) / "data", Path(tmp) / "delivery"
+            inputs.mkdir()
+            outputs.mkdir()
+            for filename in ("device.json", "switches.bin"):
+                copyfile(data / filename, inputs / filename)
+            for filename in ("circuit.json", "layout.json", "report.json", "image.bit"):
+                copyfile(delivery / filename, outputs / filename)
+
+            if name in ("device.json", "switches.bin"):
+                original, target = data / name, inputs / name
+            else:
+                original, target = delivery / name, outputs / name
+            if name == "switches.bin":
+                # Change only a delay bit in the first complete switch record.
+                with target.open("r+b") as stream:
+                    stream.seek(8)
+                    delay = stream.read(1)[0]
+                    stream.seek(8)
+                    stream.write(bytes([delay ^ 1]))
+            else:
+                obj = json.loads(target.read_bytes())
+                if name == "circuit.json":
+                    obj["cells"][i]["name"] += "_renamed"
+                elif name == "layout.json":
+                    sites = obj["sites"]
+                    sites[i], sites[j] = sites[j], sites[i]
+                else:
+                    obj["revision"] += "-changed"
+                target.write_text(json.dumps(obj, separators=(",", ":")))
+            try:
+                load(inputs, outputs, part, package, pins, seed)
+            except ValueError as error:
+                require(str(error) == expected, f"{name}: unexpected rejection: {error}")
+                rejected[name] = str(error)
+            else:
+                raise ValueError(f"accepted changed {name}")
+            copyfile(original, target)
+            load(inputs, outputs, part, package, pins, seed)
+    return dict(rejected=rejected, recovered=True)
 
 
 def ice_bits(device, image):
@@ -81,8 +147,8 @@ PORTS = {
     "output": ({"I"}, set(), 0),
     "dff": ({"D", "CLK"}, {"Q"}, 0),
     "umul_8x8": (bus("A", 8) | bus("B", 8), bus("Q", 16), 0),
-    "ram_old_256x16": ({"RCLK", "WCLK", "RE", "WE"} | bus("R", 8) | bus("W", 8)
-                       | bus("D", 16) | bus("N", 16), bus("Q", 16), 4096),
+    "ram_fall_256x16": ({"RCLK", "WCLK", "RE", "WE"} | bus("R", 8) | bus("W", 8)
+                        | bus("D", 16) | bus("N", 16), bus("Q", 16), 4096),
     "ram_hold_2048x10": ({"CLK", "EN", "WE"} | bus("A", 11) | bus("D", 10)
                          | bus("M", 10), bus("Q", 10), 20480),
 }
@@ -273,7 +339,7 @@ def audit(data: Path, delivery: Path, part: str, package: str, pins: dict[str, s
     for role, positions in (("lut", logic), ("dff", registers)):
         require(sorted(positions) == sorted(decoded[role]),
                 f"{role}: placed {sorted(positions)}, decoded {decoded[role]}")
-    for role, kind in (("ram", "ram_old_256x16"), ("dsp", "umul_8x8")):
+    for role, kind in (("ram", "ram_fall_256x16"), ("dsp", "umul_8x8")):
         names = [site["name"] for site in placed if site["kind"] == kind]
         require(names == ([] if decoded[role] is None else [decoded[role]]),
                 f"{role}: placed {names}, decoded {decoded[role]}")
