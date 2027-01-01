@@ -31,66 +31,109 @@ impl TreeView for Occupancy<'_> {
     }
 }
 
+// Common case: one 64-bit record per state instead of two independent
+// 64-bit arrays. A live label with distance WIDE indexes the exception
+// table by state. The table is private to this front and this search.
+const WIDE: u32 = u16::MAX as u32;
+const ROUND: u32 = WIDE + 1;
+const ORDINAL_BITS: u32 = 8;
+const ORDINAL_MASK: u32 = (1 << ORDINAL_BITS) - 1;
+
+#[derive(Clone, Copy, Default)]
+struct Record {
+    label: u32,
+    via: u32,
+}
+
 struct Front {
-    // Each search uses a fresh interval of distances. Larger labels mean
-    // shorter paths; old intervals and zero-filled pages are always worse.
-    labels: Vec<u64>,
-    origin: u64,
-    stride: u64,
-    via: Vec<Switch>,
+    records: Vec<Record>,
+    origin: u32,
+    wide: HashMap<usize, (u64, Switch)>,
     queue: Frontier,
 }
 
 impl Front {
     fn new(wires: usize) -> Self {
-        let states = 2 * wires;
-        // A strictly improving walk never revisits a state. Include one
-        // more step for the attempted relaxation of its last outgoing edge.
-        let stride = (states as u64).saturating_mul(u64::from(u32::MAX));
         Self {
-            labels: vec![0; states],
+            records: vec![Record::default(); 2 * wires],
             origin: 0,
-            stride,
-            via: vec![(0, 0); states],
+            wide: HashMap::new(),
             queue: Frontier::default(),
         }
     }
 
+    #[inline]
     fn cost(&self, state: usize) -> u64 {
-        let distance = self.origin - self.labels[state];
-        if distance < self.stride {
-            distance
+        let distance = self.origin - self.records[state].label;
+        if distance == WIDE {
+            return self.exception(state).0;
+        }
+        if distance < WIDE {
+            u64::from(distance)
         } else {
             u64::MAX
         }
     }
 
+    #[cold]
+    fn exception(&self, state: usize) -> (u64, Switch) {
+        self.wide[&state]
+    }
+
+    #[cold]
+    fn spill(&mut self, state: usize, cost: u64, via: Switch) -> Record {
+        self.wide.insert(state, (cost, via));
+        Record {
+            label: self.origin - WIDE,
+            via: 0,
+        }
+    }
+
     fn clear(&mut self) {
-        if let Some(origin) = self.origin.checked_add(self.stride) {
+        // All earlier labels are now at least ROUND away. Only a
+        // current label can have distance WIDE and access the spill table.
+        if let Some(origin) = self.origin.checked_add(ROUND) {
             self.origin = origin;
         } else {
-            self.labels.fill(0);
-            self.origin = self.stride;
+            self.records.fill(Record::default());
+            self.origin = ROUND;
         }
+        self.wide.clear();
         self.queue.clear();
     }
 
+    #[inline]
     fn record(&mut self, state: usize, cost: u64, via: Switch) {
-        debug_assert!(cost < self.stride && cost < self.cost(state));
-        self.labels[state] = self.origin - cost;
-        self.via[state] = via;
+        debug_assert!(cost < self.cost(state));
+        let (from, index) = via;
+        let entry =
+            if cost < u64::from(WIDE) && index <= ORDINAL_MASK && from <= Wire::MAX >> ORDINAL_BITS
+            {
+                Record {
+                    label: self.origin - cost as u32,
+                    via: (from << ORDINAL_BITS) | index,
+                }
+            } else {
+                self.spill(state, cost, via)
+            };
+        self.records[state] = entry;
         self.queue.push(cost, state);
     }
 
     fn root(&mut self, state: usize) {
-        if self.labels[state] != self.origin {
+        if self.records[state].label != self.origin {
             self.record(state, 0, (0, 0));
         }
     }
 
     fn follow(&self, graph: &Graph, mut state: usize, reverse: bool, path: &mut Vec<Hop>) {
         while self.cost(state) != 0 {
-            let (from, index) = self.via[state];
+            let record = self.records[state];
+            let (from, index) = if self.origin - record.label == WIDE {
+                self.exception(state).1
+            } else {
+                (record.via >> ORDINAL_BITS, record.via & ORDINAL_MASK)
+            };
             let edge = graph.edges[from as usize][index as usize];
             path.push((from, index as usize));
             let previous = if reverse { edge.to } else { from };
@@ -182,7 +225,7 @@ impl<'a> Search<'a> {
                 // alone cannot improve this label, no selector, history or
                 // occupancy lookup can make the edge win.
                 let code = 2 * next as usize + usize::from(phase);
-                let prior = front.origin - front.labels[code];
+                let prior = front.cost(code);
                 if cost + u64::from(minimum_cost(edge)) >= prior {
                     return;
                 }
@@ -282,7 +325,8 @@ fn conflict(graph: &Graph, path: &[Hop]) -> Option<(Hop, Hop)> {
 
 #[cfg(test)]
 mod tests {
-    use super::Front;
+    use super::{Edge, Front, Graph, Record, WIDE};
+
     #[test]
     fn each_search_forgets_even_a_cheaper_old_label() {
         let mut front = Front::new(3);
@@ -293,7 +337,8 @@ mod tests {
         assert_eq!(front.cost(1), u64::MAX);
         assert_eq!(front.cost(4), u64::MAX);
         front.record(4, 2 * u64::from(u32::MAX), (1, 1));
-        front.origin = u64::MAX;
+        assert_eq!(front.cost(4), 2 * u64::from(u32::MAX));
+        front.origin = u32::MAX;
         front.record(2, 11, (0, 2));
         front.clear();
         assert_eq!(front.cost(2), u64::MAX);
@@ -301,5 +346,75 @@ mod tests {
         assert_eq!(front.queue.next_cost(), None);
         front.root(2);
         assert_eq!(front.cost(2), 0);
+    }
+
+    #[test]
+    fn short_and_long_costs_keep_distinct_phases_and_full_predecessors() {
+        assert_eq!(std::mem::size_of::<Record>(), 8);
+        let mut front = Front::new(3);
+        let limit = u64::from(WIDE);
+        front.clear();
+        front.record(2, limit - 1, (0x00ff_ffff, 255));
+        assert_eq!(front.records[2].via, u32::MAX);
+        assert_eq!(front.cost(2), limit - 1);
+        assert!(front.wide.is_empty());
+        front.record(3, limit, (1, 1));
+        assert_eq!(front.cost(3), limit);
+        assert_eq!(front.cost(2), limit - 1);
+        front.record(3, 33, (1, u32::MAX));
+        assert_eq!(front.exception(3), (33, (1, u32::MAX)));
+        front.record(3, 31, (1, 0));
+        assert_eq!(front.cost(3), 31);
+        // Both stale entries must still be queued and counted.
+        for (cost, state) in [(31, 3), (33, 3), (limit - 1, 2), (limit, 3)] {
+            assert_eq!(front.queue.next_cost(), Some(cost));
+            assert_eq!(front.queue.pop_at(cost), state);
+        }
+        front.record(5, limit + 1, (u32::MAX, 2));
+        assert_eq!(front.exception(5), (limit + 1, (u32::MAX, 2)));
+        front.clear();
+        assert_eq!(front.cost(5), u64::MAX);
+        assert!(front.wide.is_empty());
+    }
+
+    #[test]
+    fn recover_the_exact_parallel_switch_in_both_directions() {
+        let row = |to| {
+            let mut edges = vec![
+                Edge {
+                    to,
+                    invert: false,
+                    start: 0,
+                    count: 0,
+                    delay_ps: 1
+                };
+                258
+            ];
+            edges[255].invert = true;
+            edges[256].invert = true;
+            edges
+        };
+        let graph = Graph {
+            edges: vec![row(1), row(2), vec![]],
+            writes: vec![],
+        };
+        let mut front = Front::new(3);
+        for reverse in [false, true] {
+            let (root, end) = if reverse { (4, 0) } else { (0, 4) };
+            let mut via = [(0, 255), (1, 256)];
+            if reverse {
+                via.reverse();
+            }
+            front.clear();
+            front.root(root);
+            front.record(3, 9, via[0]);
+            front.record(end, 2 * u64::from(u32::MAX), via[1]);
+            let mut path = Vec::new();
+            front.follow(&graph, end, reverse, &mut path);
+            if !reverse {
+                path.reverse();
+            }
+            assert_eq!(path, [(0, 255), (1, 256)]);
+        }
     }
 }
