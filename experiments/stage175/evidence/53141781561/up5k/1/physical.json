@@ -1,0 +1,138 @@
+{
+  "board": "not_run",
+  "execution": "external_only",
+  "external_io": "not_checked",
+  "format": "xumi-physical-crosscheck-v1",
+  "hold": "not_checked",
+  "missing": [],
+  "observed": {
+    "coverage": {
+      "file": "coverage.json",
+      "sha256": "48bd4036a224ab3bdebec2b9e0e7a6e4e12383275040349cceea44df1c91f2c7",
+      "status": "checked"
+    },
+    "decode": {
+      "file": "unpacked.asc",
+      "sha256": "65fc7a12a8fd875a76a738449c30977c9f4e8672aada0bdb191f768d5cbf4971",
+      "status": "produced"
+    },
+    "decoded_replay": {
+      "status": "not_run"
+    },
+    "image": {
+      "file": "route.bin",
+      "sha256": "fd33058adbf75ac32b8b239f5d1397a39afd6c1e85c6bcfac18b2435b03dfa17",
+      "status": "produced"
+    },
+    "mapped_replay": {
+      "file": "mapped.log",
+      "sha256": "113f6ef66dcb82d6f634513c12e46402929b5854eab8d64fad6ad7e89bd1d7b8",
+      "status": "checked"
+    },
+    "restoration": {
+      "status": "not_run"
+    },
+    "roundtrip": {
+      "file": "roundtrip.bin",
+      "sha256": "fd33058adbf75ac32b8b239f5d1397a39afd6c1e85c6bcfac18b2435b03dfa17",
+      "status": "identical"
+    },
+    "route": {
+      "file": "route.asc",
+      "sha256": "e9be185c333fbc9efc6b6919f3aa735a70e727fb72ea79f64e07215f678c050c",
+      "status": "produced"
+    },
+    "routed_replay": {
+      "file": "packed.log",
+      "sha256": "0fe4a9925ba93410a9a61dbede6000b0139919a5966b5621d5b4cf9b3eee5b40",
+      "status": "checked"
+    },
+    "routing": {
+      "file": "routed.json",
+      "sha256": "5994e70bb7deff71ca93f4599f61b9237e91f17ecc2139488153c0828eed605e",
+      "status": "produced"
+    },
+    "synthesis": {
+      "file": "map/mapped.json",
+      "sha256": "570c956d84d4e45fcc33ee257290ba0671cfd83fb062ec6b8c95c9be22eb3624",
+      "status": "produced"
+    },
+    "timing": {
+      "file": "report.json",
+      "fmax": {
+        "clk$SB_IO_IN_$glb_clk": {
+          "achieved": 48.276527404785156,
+          "constraint": 20
+        },
+        "probe$SB_IO_IN_$glb_clk": {
+          "achieved": 228.05015563964844,
+          "constraint": 20
+        }
+      },
+      "sha256": "20b7adc9bf298e0c914849a72c4b7c8b8a4d21aeccffda888504e4a41ef22bb6",
+      "status": "setup_estimate"
+    }
+  },
+  "params": {
+    "seed": 1
+  },
+  "project": null,
+  "provides": {
+    "decode": "unpacked.asc",
+    "image": "route.bin",
+    "mapped_replay": "mapped.log",
+    "roundtrip": "roundtrip.bin",
+    "route": "route.asc",
+    "routed_replay": "packed.log",
+    "routing": "routed.json",
+    "synthesis": "map/mapped.json",
+    "timing": "report.json"
+  },
+  "requires": {
+    "artifacts": [
+      "mapped_replay",
+      "roundtrip",
+      "routed_replay",
+      "timing"
+    ],
+    "package": "sg48",
+    "part": "up5k",
+    "references": [
+      "input.bench",
+      "input.image",
+      "input.model",
+      "input.source",
+      "param.seed",
+      "tool.abc",
+      "tool.icepack",
+      "tool.iverilog",
+      "tool.nextpnr",
+      "tool.vvp",
+      "tool.yosys"
+    ]
+  },
+  "selected": {
+    "clocks": 2,
+    "coverage": "coverage",
+    "device": "lattice.ice40",
+    "frequency_mhz": 20,
+    "package": "sg48",
+    "part": "up5k",
+    "primitive": "ice40.telemetry",
+    "readback": "not_run",
+    "task": "ice40.up5k:route",
+    "toolchain": "yosys.nextpnr.icestorm"
+  },
+  "signoff": false,
+  "status": "checked",
+  "task_sha256": "590ee7115c008f18b573827661105bbe460dd1abc14074558a9914b71a47eda6",
+  "tools": {
+    "abc": "/usr/bin/yosys-abc",
+    "icepack": "/usr/bin/icepack",
+    "iverilog": "/usr/bin/iverilog",
+    "nextpnr": "/home/runner/work/_temp/eda-ice40/bin/nextpnr-ice40",
+    "vvp": "/usr/bin/vvp",
+    "xumi": "/home/runner/work/xumi/xumi/target/release/xumi",
+    "yosys": "/usr/bin/yosys"
+  }
+}

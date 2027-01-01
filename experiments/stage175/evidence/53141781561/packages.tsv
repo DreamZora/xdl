@@ -1,0 +1,17 @@
+bubblewrap	0.11.1-1ubuntu0.3
+build-essential	12.12ubuntu2.26.04.2
+cmake	4.2.3-2ubuntu2
+fpga-icestorm	0~20250207git7fbf8c0+dfsg1-1build1
+fpga-icestorm-chipdb	0~20250207git7fbf8c0+dfsg1-1build1
+iverilog	12.0-3
+jq	1.8.1-4ubuntu2.2
+libboost-filesystem-dev:amd64	1.90.0.1ubuntu3
+libboost-iostreams-dev:amd64	1.90.0.1ubuntu3
+libboost-program-options-dev:amd64	1.90.0.1ubuntu3
+libboost-thread-dev:amd64	1.90.0.1ubuntu3
+libeigen3-dev	3.4.0-5
+nextpnr-ice40-chipdb	0.9-3
+ninja-build	1.13.2-1
+tcl8.6	8.6.17+dfsg-1build1
+yosys	0.52-2
+yosys-abc	0.52-2

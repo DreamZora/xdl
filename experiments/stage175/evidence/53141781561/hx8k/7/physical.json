@@ -1,0 +1,218 @@
+{
+  "board": "not_run",
+  "execution": "external_only",
+  "external_io": "not_checked",
+  "format": "xumi-physical-crosscheck-v1",
+  "hold": "not_checked",
+  "missing": [],
+  "observed": {
+    "coverage": {
+      "status": "not_run"
+    },
+    "decode": {
+      "file": "unpacked.asc",
+      "sha256": "d891b2149134029f4f315af6db05f77ff4ecc39b8ffd1129027caa3faa5cca9e",
+      "status": "produced"
+    },
+    "decoded_replay": {
+      "file": "restored.log",
+      "sha256": "639d04560980c66035a9b1e83f7d302e669430e5128239905177c26fc94c809e",
+      "status": "checked"
+    },
+    "image": {
+      "file": "route.bin",
+      "sha256": "3c010b51e543ea44e531ec6e3f9439028430b3692a8bf795c8c6354725a5a1f9",
+      "status": "produced"
+    },
+    "mapped_replay": {
+      "file": "mapped.log",
+      "sha256": "639d04560980c66035a9b1e83f7d302e669430e5128239905177c26fc94c809e",
+      "status": "checked"
+    },
+    "restoration": {
+      "file": "restore.json",
+      "scope": "configuration",
+      "sha256": "ef8fd2077bd4913f421918db7d071d89a89bcd8df218030db2167c737abb85d5",
+      "status": "produced"
+    },
+    "roundtrip": {
+      "file": "roundtrip.bin",
+      "sha256": "3c010b51e543ea44e531ec6e3f9439028430b3692a8bf795c8c6354725a5a1f9",
+      "status": "identical"
+    },
+    "route": {
+      "file": "route.asc",
+      "sha256": "92b62f84635f02d927ec9e9796108e22fbf30d88749ef0ff2466d6bf59a644e6",
+      "status": "produced"
+    },
+    "routed_replay": {
+      "file": "routed.log",
+      "sha256": "639d04560980c66035a9b1e83f7d302e669430e5128239905177c26fc94c809e",
+      "status": "checked"
+    },
+    "routing": {
+      "file": "routed.json",
+      "sha256": "36f300042b227e7b68e2683fa590206163baa0369ed245bd3d79e9351c3a79be",
+      "status": "produced"
+    },
+    "synthesis": {
+      "file": "mapped.json",
+      "sha256": "b2fd34be8e034bcfac82da8ab4893b9b2364b49e09ec93816cad24bc48c56a90",
+      "status": "produced"
+    },
+    "timing": {
+      "file": "report.json",
+      "fmax": {
+        "clk$SB_IO_IN_$glb_clk": {
+          "achieved": 365.363525390625,
+          "constraint": 100
+        }
+      },
+      "sha256": "2050b686a4a4afe4476645122a4fafa2e35d3e00d851c61ae2149c94949d0020",
+      "status": "setup_estimate"
+    }
+  },
+  "params": {
+    "seed": 7
+  },
+  "project": {
+    "absent": [],
+    "artifacts": [
+      "ir",
+      "signature",
+      "sv",
+      "v",
+      "timing",
+      "rtlil",
+      "gates",
+      "map",
+      "netmap"
+    ],
+    "config": "split",
+    "design": {
+      "dependencies": false,
+      "images": {},
+      "libraries": {},
+      "library_roots": [],
+      "libs": [
+        "/tmp/tmpqq8jbo4a/TraceLane.xum"
+      ],
+      "local_libs": [
+        "/tmp/tmpqq8jbo4a/TraceLane.xum"
+      ],
+      "lockfile": "/tmp/tmpqq8jbo4a/xumi.lock",
+      "manifests": [
+        "/tmp/tmpqq8jbo4a/xumi.toml"
+      ],
+      "module": "TraceTop",
+      "params": {
+        "RIGHT_STEP": 3
+      },
+      "scopes": [
+        {
+          "dependencies": [],
+          "images": {},
+          "libraries": {},
+          "library_roots": [],
+          "libs": [
+            "/tmp/tmpqq8jbo4a/TraceLane.xum"
+          ],
+          "top": "/tmp/tmpqq8jbo4a/TraceTop.xum"
+        }
+      ],
+      "target_files": [],
+      "tests": {
+        "copies": "/tmp/tmpqq8jbo4a/split.jsonl"
+      },
+      "timing": [
+        "/tmp/tmpqq8jbo4a/board.xumt",
+        "/tmp/tmpqq8jbo4a/right.xumt"
+      ],
+      "top": "/tmp/tmpqq8jbo4a/TraceTop.xum"
+    },
+    "format": "xumi-project-plan-v1",
+    "identity": "cd181f9b787002cc6fa814170905715876094c5e05acc081318dfc3d41168c76",
+    "inputs": {
+      "@root": {
+        "dependencies": [],
+        "path": "xumi.toml",
+        "sha256": {
+          "TraceLane.xum": "b49351d332b718532ca0a264aefe010d828d04b98d9e240e8111cc0086741e84",
+          "TraceTop.xum": "63fe3ce7c1f239e8a0d9c4475bd07d18c474c410842d1c42a72dc0782797b86b",
+          "board.xumt": "19cf65403efc1bb34e9d29cd83778b7687b9134f138f9760420bf49d4dc9e94e",
+          "right.xumt": "369659dcffee2cd11548232a0e043bd5c72f43708180125ea40db00687f14040",
+          "split.jsonl": "a9a564db4440fa6500610a5634ca9b3cd43a484c7362544fe9fa6f27b9483902",
+          "xumi.toml": "6149d911834fdbb76005613461c912bc666c41b9dce123170c31f40ab5f4b32d"
+        },
+        "top": "TraceTop",
+        "version": null
+      }
+    },
+    "lock": {
+      "dependencies": [],
+      "format": "xumi-lock-v1",
+      "packages": {},
+      "target": null
+    },
+    "status": "not_run"
+  },
+  "provides": {
+    "decode": "unpacked.asc",
+    "decoded_replay": "restored.log",
+    "image": "route.bin",
+    "mapped_replay": "mapped.log",
+    "restoration": "restore.json",
+    "roundtrip": "roundtrip.bin",
+    "route": "route.asc",
+    "routed_replay": "routed.log",
+    "routing": "routed.json",
+    "synthesis": "mapped.json",
+    "timing": "report.json"
+  },
+  "requires": {
+    "artifacts": [
+      "decoded_replay",
+      "mapped_replay",
+      "roundtrip",
+      "routed_replay",
+      "timing"
+    ],
+    "package": "ct256",
+    "part": "hx8k",
+    "references": [
+      "input.bench",
+      "input.model",
+      "input.source",
+      "input.tiles",
+      "param.seed",
+      "tool.icepack",
+      "tool.iverilog",
+      "tool.nextpnr",
+      "tool.vvp",
+      "tool.yosys"
+    ]
+  },
+  "selected": {
+    "clocks": 1,
+    "coverage": null,
+    "device": "lattice.ice40",
+    "frequency_mhz": 100,
+    "package": "ct256",
+    "part": "hx8k",
+    "primitive": "ice40.hx",
+    "readback": "configuration",
+    "task": "ice40.hx8k:route",
+    "toolchain": "yosys.nextpnr.icestorm"
+  },
+  "signoff": false,
+  "status": "checked",
+  "task_sha256": "77e6536f099d2aa2c5ad244de3ae1606f988d04bae85557faa375a813122b475",
+  "tools": {
+    "icepack": "/usr/bin/icepack",
+    "iverilog": "/usr/bin/iverilog",
+    "nextpnr": "/home/runner/work/_temp/eda-ice40/bin/nextpnr-ice40",
+    "vvp": "/usr/bin/vvp",
+    "xumi": "/home/runner/work/xumi/xumi/target/release/xumi",
+    "yosys": "/usr/bin/yosys"
+  }
+}

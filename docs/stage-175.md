@@ -46,3 +46,15 @@ xumi physical plan ice40.hx8k:route --extension extensions/ice40/boardless/hx8k 
 ## 无板卡验收
 
 按[冻结判据](../experiments/stage175/plan.md)运行 [GitHub Actions 复验入口](../experiments/stage175/README.md#从新目录复验全部条件)。HX1K 验初始化和掩码写，HX8K 验层次工程与配置，UP5K 验双钟 RAM 与组合乘法。三者均测布局种子 1、7、41。两组 HX 用 `physical restore` 在原布线图上恢复 ASC 配置并回放，UP5K 仅核对位流往返。完整结果以同一修订的 `summary.json` 与各任务目录为准。第二家器件独立核对，不能用本组覆盖替代。
+
+### 外部对照实测 · 2027-01-01
+
+[GitHub Actions 53141781561](https://github.com/DreamZora/xumi/actions/runs/53141781561/job/164560994638) 测试修订 `0b0f236382943ecae510237835075ddde50eb871001bd55c313e8cdda4de296d`，Ubuntu 26.04 x86-64、[Yosys 0.52、Icarus 12 与 IceStorm](../experiments/stage175/evidence/53141781561/packages.tsv)、nextpnr 0.9 加 UP5K 组合乘法时序补丁。下表数值按种子 1、7、41 排列，行为次数是**单个种子、每个视图**的观测数。原始 [summary.json](../experiments/stage175/evidence/53141781561/summary.json) 中的 `native` 是 Xumi 解释仿真，物理实现均为 `external_only`。
+
+| 目标 | LC / RAM / DSP | 引脚 | 映射、布线各自回放 | 同域建立估计 fmax（MHz） | 位流读回 |
+| --- | --- | ---: | ---: | --- | --- |
+| [HX1K-TQ144](../experiments/stage175/evidence/53141781561/hx1k/41/physical.json) | 211 / 1 / 0 | 84 | 3,079 | 184.47、193.72、201.21 | 配置恢复后再回放 3,079 次 |
+| [HX8K-CT256](../experiments/stage175/evidence/53141781561/hx8k/41/physical.json) | 36 / 0 / 0 | 50 | 1,043 | 365.36、365.36、365.36 | 配置恢复后再回放 1,043 次 |
+| [UP5K-SG48](../experiments/stage175/evidence/53141781561/up5k/41/physical.json) | 93 / 1 / 1 | 31 | 2,399 | 主钟 48.28、51.58、49.56；探测钟均为 228.05 | 位流往返相同，解码后行为未测 |
+
+HX1K 每次核对了 4,096 位初值、736 次非空写和 5,952 个写入位。UP5K 每次观测到 121 次写入；[时序覆盖](../experiments/stage175/evidence/53141781561/up5k/41/coverage.json)包括 RAM 的 16 条输出弧、50 个输入端点、100 项检查和组合乘法的 204 条弧。删掉 `A_0→O_0`、混入其他种子的报告、改 RAM 初值或活动块数据、指定错误封装、换工程配置及篡改回执或位流均被检出。三组都在恢复后重建并复核了种子 41。保持、外部 I/O 与板级证据不在此结果内。

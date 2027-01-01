@@ -1,0 +1,543 @@
+{
+  "revision": "0b0f236382943ecae510237835075ddde50eb871001bd55c313e8cdda4de296d",
+  "versions": {
+    "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version nextpnr-0.9-9715a1d56580d0652b4a90d58eb4096ba537e3ce+xumi-up5k)",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()"
+  },
+  "cases": {
+    "hx1k": {
+      "native": {
+        "samples": 1540,
+        "checked": 1540,
+        "engine": "interpreter",
+        "status": "ok"
+      },
+      "routes": [
+        {
+          "seed": 1,
+          "tool_seed": "0000100000011111110100000010000100001110101100100101111000000000",
+          "pins": 84,
+          "bitstream_bytes": 32220,
+          "cells": {
+            "SB_GB": 5,
+            "ICESTORM_RAM": 1,
+            "ICESTORM_LC": 211,
+            "SB_IO": 84
+          },
+          "fmax": {
+            "clk$SB_IO_IN_$glb_clk": {
+              "achieved": 184.46780395507812,
+              "constraint": 25
+            }
+          },
+          "mapped_samples": 3079,
+          "routed_samples": 3079,
+          "board": "not_run",
+          "hold": "not_checked",
+          "external_io": "not_checked",
+          "signoff": false,
+          "restore": {
+            "board": "not_run",
+            "functional_replay": "not_run",
+            "independent_routing": false,
+            "logic_cells": 211,
+            "lut_bits": 3376,
+            "ram_blocks": 1,
+            "ram_init_bits": 4096,
+            "routing": "nextpnr"
+          },
+          "restored_samples": 3079,
+          "register_coverage": {
+            "ff_by_clock": {
+              "clk": 121
+            },
+            "buffers": {
+              "ce": 2,
+              "sr": 2,
+              "clk": 1
+            },
+            "checked_pins": 347,
+            "zero_hold_arcs": 694,
+            "synchronizers": [],
+            "constant_inputs": {
+              "cells.0.0_WDATA_9_SB_DFFE_D_Q_SB_DFFESR_Q_DFFLC/I0": {
+                "source": "$PACKER_VCC",
+                "value": 1
+              }
+            }
+          },
+          "physical_writes": 736,
+          "written_bits": 5952
+        },
+        {
+          "seed": 7,
+          "tool_seed": "0001100001000011011100000000011100101000001101111011110010000101",
+          "pins": 84,
+          "bitstream_bytes": 32220,
+          "cells": {
+            "SB_GB": 5,
+            "ICESTORM_RAM": 1,
+            "ICESTORM_LC": 211,
+            "SB_IO": 84
+          },
+          "fmax": {
+            "clk$SB_IO_IN_$glb_clk": {
+              "achieved": 193.72335815429688,
+              "constraint": 25
+            }
+          },
+          "mapped_samples": 3079,
+          "routed_samples": 3079,
+          "board": "not_run",
+          "hold": "not_checked",
+          "external_io": "not_checked",
+          "signoff": false,
+          "restore": {
+            "board": "not_run",
+            "functional_replay": "not_run",
+            "independent_routing": false,
+            "logic_cells": 211,
+            "lut_bits": 3376,
+            "ram_blocks": 1,
+            "ram_init_bits": 4096,
+            "routing": "nextpnr"
+          },
+          "restored_samples": 3079,
+          "register_coverage": {
+            "ff_by_clock": {
+              "clk": 121
+            },
+            "buffers": {
+              "ce": 2,
+              "sr": 2,
+              "clk": 1
+            },
+            "checked_pins": 347,
+            "zero_hold_arcs": 694,
+            "synchronizers": [],
+            "constant_inputs": {
+              "cells.0.0_WDATA_9_SB_DFFE_D_Q_SB_DFFESR_Q_DFFLC/I0": {
+                "source": "$PACKER_VCC",
+                "value": 1
+              }
+            }
+          },
+          "physical_writes": 736,
+          "written_bits": 5952
+        },
+        {
+          "seed": 41,
+          "tool_seed": "0100101111001101110100110110000010111001111110100000001100111101",
+          "pins": 84,
+          "bitstream_bytes": 32220,
+          "cells": {
+            "SB_GB": 5,
+            "ICESTORM_RAM": 1,
+            "ICESTORM_LC": 211,
+            "SB_IO": 84
+          },
+          "fmax": {
+            "clk$SB_IO_IN_$glb_clk": {
+              "achieved": 201.20724487304688,
+              "constraint": 25
+            }
+          },
+          "mapped_samples": 3079,
+          "routed_samples": 3079,
+          "board": "not_run",
+          "hold": "not_checked",
+          "external_io": "not_checked",
+          "signoff": false,
+          "restore": {
+            "board": "not_run",
+            "functional_replay": "not_run",
+            "independent_routing": false,
+            "logic_cells": 211,
+            "lut_bits": 3376,
+            "ram_blocks": 1,
+            "ram_init_bits": 4096,
+            "routing": "nextpnr"
+          },
+          "restored_samples": 3079,
+          "register_coverage": {
+            "ff_by_clock": {
+              "clk": 121
+            },
+            "buffers": {
+              "ce": 2,
+              "sr": 2,
+              "clk": 1
+            },
+            "checked_pins": 347,
+            "zero_hold_arcs": 694,
+            "synchronizers": [],
+            "constant_inputs": {
+              "cells.0.0_WDATA_9_SB_DFFE_D_Q_SB_DFFESR_Q_DFFLC/I0": {
+                "source": "$PACKER_VCC",
+                "value": 1
+              }
+            }
+          },
+          "physical_writes": 736,
+          "written_bits": 5952
+        }
+      ],
+      "rejected": [
+        "missing_model",
+        "changed_model",
+        "word_173_bit_11",
+        "changed_active_ram_data",
+        "changed_receipt",
+        "changed_bitstream"
+      ],
+      "recovered_and_rebuilt": 41
+    },
+    "hx8k": {
+      "native": {
+        "samples": 522,
+        "checked": 522,
+        "engine": "interpreter",
+        "status": "ok"
+      },
+      "routes": [
+        {
+          "seed": 1,
+          "tool_seed": "0000100000011111110100000010000100001110101100100101111000000000",
+          "pins": 50,
+          "bitstream_bytes": 135100,
+          "cells": {
+            "ICESTORM_LC": 36,
+            "SB_GB": 2,
+            "SB_IO": 50
+          },
+          "fmax": {
+            "clk$SB_IO_IN_$glb_clk": {
+              "achieved": 365.363525390625,
+              "constraint": 100
+            }
+          },
+          "mapped_samples": 1043,
+          "routed_samples": 1043,
+          "board": "not_run",
+          "hold": "not_checked",
+          "external_io": "not_checked",
+          "signoff": false,
+          "restore": {
+            "board": "not_run",
+            "functional_replay": "not_run",
+            "independent_routing": false,
+            "logic_cells": 36,
+            "lut_bits": 576,
+            "ram_blocks": 0,
+            "ram_init_bits": 0,
+            "routing": "nextpnr"
+          },
+          "restored_samples": 1043,
+          "register_coverage": {
+            "ff_by_clock": {
+              "clk": 16
+            },
+            "buffers": {
+              "sr": 1,
+              "clk": 1
+            },
+            "checked_pins": 47,
+            "zero_hold_arcs": 94,
+            "synchronizers": [],
+            "constant_inputs": {
+              "right.count_SB_DFFSR_Q_6_D_SB_LUT4_O_LC/I1": {
+                "source": "$PACKER_VCC",
+                "value": 1
+              }
+            }
+          }
+        },
+        {
+          "seed": 7,
+          "tool_seed": "0001100001000011011100000000011100101000001101111011110010000101",
+          "pins": 50,
+          "bitstream_bytes": 135100,
+          "cells": {
+            "ICESTORM_LC": 36,
+            "SB_GB": 2,
+            "SB_IO": 50
+          },
+          "fmax": {
+            "clk$SB_IO_IN_$glb_clk": {
+              "achieved": 365.363525390625,
+              "constraint": 100
+            }
+          },
+          "mapped_samples": 1043,
+          "routed_samples": 1043,
+          "board": "not_run",
+          "hold": "not_checked",
+          "external_io": "not_checked",
+          "signoff": false,
+          "restore": {
+            "board": "not_run",
+            "functional_replay": "not_run",
+            "independent_routing": false,
+            "logic_cells": 36,
+            "lut_bits": 576,
+            "ram_blocks": 0,
+            "ram_init_bits": 0,
+            "routing": "nextpnr"
+          },
+          "restored_samples": 1043,
+          "register_coverage": {
+            "ff_by_clock": {
+              "clk": 16
+            },
+            "buffers": {
+              "sr": 1,
+              "clk": 1
+            },
+            "checked_pins": 47,
+            "zero_hold_arcs": 94,
+            "synchronizers": [],
+            "constant_inputs": {
+              "right.count_SB_DFFSR_Q_6_D_SB_LUT4_O_LC/I1": {
+                "source": "$PACKER_VCC",
+                "value": 1
+              }
+            }
+          }
+        },
+        {
+          "seed": 41,
+          "tool_seed": "0100101111001101110100110110000010111001111110100000001100111101",
+          "pins": 50,
+          "bitstream_bytes": 135100,
+          "cells": {
+            "ICESTORM_LC": 36,
+            "SB_GB": 2,
+            "SB_IO": 50
+          },
+          "fmax": {
+            "clk$SB_IO_IN_$glb_clk": {
+              "achieved": 365.363525390625,
+              "constraint": 100
+            }
+          },
+          "mapped_samples": 1043,
+          "routed_samples": 1043,
+          "board": "not_run",
+          "hold": "not_checked",
+          "external_io": "not_checked",
+          "signoff": false,
+          "restore": {
+            "board": "not_run",
+            "functional_replay": "not_run",
+            "independent_routing": false,
+            "logic_cells": 36,
+            "lut_bits": 576,
+            "ram_blocks": 0,
+            "ram_init_bits": 0,
+            "routing": "nextpnr"
+          },
+          "restored_samples": 1043,
+          "register_coverage": {
+            "ff_by_clock": {
+              "clk": 16
+            },
+            "buffers": {
+              "sr": 1,
+              "clk": 1
+            },
+            "checked_pins": 47,
+            "zero_hold_arcs": 94,
+            "synchronizers": [],
+            "constant_inputs": {
+              "right.count_SB_DFFSR_Q_6_D_SB_LUT4_O_LC/I1": {
+                "source": "$PACKER_VCC",
+                "value": 1
+              }
+            }
+          }
+        }
+      ],
+      "rejected": [
+        "wrong_package",
+        "changed_receipt",
+        "changed_bitstream",
+        "changed_configuration"
+      ],
+      "recovered_and_rebuilt": 41
+    },
+    "up5k": {
+      "native": {
+        "events": 1600,
+        "checked": 1600,
+        "engine": "interpreter",
+        "status": "ok"
+      },
+      "routes": [
+        {
+          "seed": 1,
+          "tool_seed": "0000100000011111110100000010000100001110101100100101111000000000",
+          "pins": 31,
+          "bitstream_bytes": 104090,
+          "cells": {
+            "ICESTORM_LC": 93,
+            "SB_GB": 4,
+            "ICESTORM_DSP": 1,
+            "ICESTORM_RAM": 1,
+            "SB_IO": 31
+          },
+          "fmax": {
+            "clk$SB_IO_IN_$glb_clk": {
+              "achieved": 48.276527404785156,
+              "constraint": 20
+            },
+            "probe$SB_IO_IN_$glb_clk": {
+              "achieved": 228.05015563964844,
+              "constraint": 20
+            }
+          },
+          "mapped_samples": 2399,
+          "routed_samples": 2399,
+          "board": "not_run",
+          "hold": "not_checked",
+          "external_io": "not_checked",
+          "signoff": false,
+          "decoded_replay": "not_run",
+          "physical_writes": 121,
+          "reads": 756,
+          "holds": 42
+        },
+        {
+          "seed": 7,
+          "tool_seed": "0001100001000011011100000000011100101000001101111011110010000101",
+          "pins": 31,
+          "bitstream_bytes": 104090,
+          "cells": {
+            "ICESTORM_LC": 93,
+            "SB_GB": 4,
+            "ICESTORM_DSP": 1,
+            "ICESTORM_RAM": 1,
+            "SB_IO": 31
+          },
+          "fmax": {
+            "clk$SB_IO_IN_$glb_clk": {
+              "achieved": 51.57829284667969,
+              "constraint": 20
+            },
+            "probe$SB_IO_IN_$glb_clk": {
+              "achieved": 228.05015563964844,
+              "constraint": 20
+            }
+          },
+          "mapped_samples": 2399,
+          "routed_samples": 2399,
+          "board": "not_run",
+          "hold": "not_checked",
+          "external_io": "not_checked",
+          "signoff": false,
+          "decoded_replay": "not_run",
+          "physical_writes": 121,
+          "reads": 756,
+          "holds": 42
+        },
+        {
+          "seed": 41,
+          "tool_seed": "0100101111001101110100110110000010111001111110100000001100111101",
+          "pins": 31,
+          "bitstream_bytes": 104090,
+          "cells": {
+            "ICESTORM_LC": 93,
+            "SB_GB": 4,
+            "ICESTORM_DSP": 1,
+            "ICESTORM_RAM": 1,
+            "SB_IO": 31
+          },
+          "fmax": {
+            "clk$SB_IO_IN_$glb_clk": {
+              "achieved": 49.55646896362305,
+              "constraint": 20
+            },
+            "probe$SB_IO_IN_$glb_clk": {
+              "achieved": 228.05015563964844,
+              "constraint": 20
+            }
+          },
+          "mapped_samples": 2399,
+          "routed_samples": 2399,
+          "board": "not_run",
+          "hold": "not_checked",
+          "external_io": "not_checked",
+          "signoff": false,
+          "decoded_replay": "not_run",
+          "physical_writes": 121,
+          "reads": 756,
+          "holds": 42
+        }
+      ],
+      "rejected": [
+        "unsupported_decoded_replay",
+        "changed_receipt",
+        "changed_bitstream"
+      ],
+      "joint": {
+        "routes": {
+          "1": {
+            "critical_ps": {
+              "posedge clk$SB_IO_IN_$glb_clk": 20714,
+              "posedge probe$SB_IO_IN_$glb_clk": 4385
+            },
+            "hold": "not_checked",
+            "external_io": "not_checked",
+            "dsp_arcs": 204,
+            "ram_arcs": 16,
+            "ram_pins": 50,
+            "ram_checks": 100,
+            "mapped_samples": 2399,
+            "routed_samples": 2399,
+            "decoded_replay": "not_run"
+          },
+          "7": {
+            "critical_ps": {
+              "posedge clk$SB_IO_IN_$glb_clk": 19388,
+              "posedge probe$SB_IO_IN_$glb_clk": 4385
+            },
+            "hold": "not_checked",
+            "external_io": "not_checked",
+            "dsp_arcs": 204,
+            "ram_arcs": 16,
+            "ram_pins": 50,
+            "ram_checks": 100,
+            "mapped_samples": 2399,
+            "routed_samples": 2399,
+            "decoded_replay": "not_run"
+          },
+          "41": {
+            "critical_ps": {
+              "posedge clk$SB_IO_IN_$glb_clk": 20179,
+              "posedge probe$SB_IO_IN_$glb_clk": 4385
+            },
+            "hold": "not_checked",
+            "external_io": "not_checked",
+            "dsp_arcs": 204,
+            "ram_arcs": 16,
+            "ram_pins": 50,
+            "ram_checks": 100,
+            "mapped_samples": 2399,
+            "routed_samples": 2399,
+            "decoded_replay": "not_run"
+          }
+        },
+        "rejected": [
+          "mixed_seed_report",
+          "pair_SB_MAC16_A_DSP.A_0->O_0"
+        ],
+        "recovered": true
+      },
+      "recovered_and_rebuilt": 41
+    }
+  },
+  "execution": "external_only",
+  "board": "not_run",
+  "signoff": false
+}

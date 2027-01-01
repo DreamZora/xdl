@@ -1,0 +1,255 @@
+{
+  "binding": "checked",
+  "cells": {
+    "SB_CARRY": 6,
+    "SB_DFF": 17,
+    "SB_DFFE": 17,
+    "SB_DFFESR": 9,
+    "SB_DFFSR": 20,
+    "SB_LUT4": 37,
+    "SB_MAC16": 1,
+    "SB_RAM40_4K": 1
+  },
+  "format": "xumi-coverage-v2",
+  "functional_replay": "not_run",
+  "inputs": {
+    "contract": "f077c28705ee02bc28cbf686f7307f61cacc935880cbb895ae904d495e3e42de",
+    "mapping": "63edf299b3c6b780d59731119d6581ca70f54d2f1b6d439c0c8db7d840680955",
+    "netlist": "570c956d84d4e45fcc33ee257290ba0671cfd83fb062ec6b8c95c9be22eb3624",
+    "report": "20b7adc9bf298e0c914849a72c4b7c8b8a4d21aeccffda888504e4a41ef22bb6",
+    "routed": "5994e70bb7deff71ca93f4599f61b9237e91f17ecc2139488153c0828eed605e",
+    "sdf": "1a098db94bbd530a38994e31cbdc9cbf40b5969b7e305eac082aa5644cd2b7ca",
+    "source": "3040155d7250e60e097e0348d545ec0709d071e16f5cae771e201e66232ed50f"
+  },
+  "model": {
+    "blackboxes": [],
+    "files": {
+      "cells_sim.v": "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+    },
+    "status": "elaborated"
+  },
+  "selected_checks_passed": true,
+  "timing": {
+    "achieved_mhz": 48.276527,
+    "critical_end": "value_SB_DFFSR_Q_1_DFFLC",
+    "critical_ps": 20714,
+    "critical_start": "table.0.0_RAM",
+    "event": "posedge clk$SB_IO_IN_$glb_clk",
+    "frequency_hz": 20000000,
+    "joint": {
+      "blocks": {
+        "product": {
+          "live_bits": 16,
+          "mapped": "pair_SB_MAC16_A",
+          "observed_arcs": 204,
+          "observed_checks": 0,
+          "observed_pins": 0,
+          "packed": "pair_SB_MAC16_A_DSP",
+          "required_arcs": 204,
+          "required_checks": 0,
+          "required_pins": 0,
+          "source": {
+            "at": {
+              "column": 22,
+              "end_column": 26,
+              "line": 16
+            },
+            "instance": "lookup",
+            "op": "umul",
+            "shape": [
+              8,
+              8
+            ],
+            "source": "/tmp/tmp4zjoucc4/source.xum"
+          }
+        },
+        "ram": {
+          "live_bits": 16,
+          "mapped": "table.0.0",
+          "observed_arcs": 16,
+          "observed_checks": 100,
+          "observed_pins": 50,
+          "packed": "table.0.0_RAM",
+          "required_arcs": 16,
+          "required_checks": 100,
+          "required_pins": 50,
+          "source": {
+            "at": {
+              "column": 13,
+              "end_column": 18,
+              "line": 12
+            },
+            "bank": "table",
+            "instance": "lookup",
+            "op": "read_old",
+            "shape": [
+              16,
+              256
+            ],
+            "source": "/tmp/tmp4zjoucc4/source.xum"
+          }
+        }
+      },
+      "critical_sources": {
+        "posedge clk$SB_IO_IN_$glb_clk": {
+          "end": {
+            "cell": "value_SB_DFFSR_Q_1_DFFLC",
+            "port": "I0",
+            "sources": [
+              {
+                "bits": [
+                  14
+                ],
+                "column": 13,
+                "end_column": 18,
+                "line": 10,
+                "next": {
+                  "column": 22,
+                  "end_column": 26,
+                  "line": 16
+                },
+                "path": "lookup.value",
+                "role": "reg",
+                "source": "/tmp/tmp4zjoucc4/source.xum"
+              }
+            ],
+            "status": "direct"
+          },
+          "start": {
+            "cell": "table.0.0_RAM",
+            "port": "RDATA_4",
+            "sources": [
+              {
+                "bits": [
+                  2
+                ],
+                "column": 14,
+                "end_column": 18,
+                "line": 13,
+                "memory": {
+                  "column": 13,
+                  "end_column": 18,
+                  "line": 12,
+                  "path": "lookup.table"
+                },
+                "path": "lookup.pair",
+                "role": "read_port",
+                "source": "/tmp/tmp4zjoucc4/source.xum"
+              }
+            ],
+            "status": "cone"
+          }
+        },
+        "posedge probe$SB_IO_IN_$glb_clk": {
+          "end": {
+            "cell": "ack_SB_DFFSR_Q_DFFLC",
+            "port": "I0",
+            "sources": [
+              {
+                "bits": [
+                  0
+                ],
+                "column": 20,
+                "end_column": 23,
+                "line": 22,
+                "path": "lookup.ack",
+                "role": "sync_level",
+                "source": "/tmp/tmp4zjoucc4/source.xum"
+              }
+            ],
+            "status": "direct"
+          },
+          "start": {
+            "cell": "xumi$ack$meta_SB_DFFSR_Q_DFFLC",
+            "port": "O",
+            "sources": [
+              {
+                "bits": [
+                  0
+                ],
+                "column": 13,
+                "end_column": 19,
+                "line": 11,
+                "next": {
+                  "column": 23,
+                  "end_column": 25,
+                  "line": 17
+                },
+                "path": "lookup.active",
+                "role": "reg",
+                "source": "/tmp/tmp4zjoucc4/source.xum"
+              },
+              {
+                "bits": [
+                  0
+                ],
+                "column": 20,
+                "end_column": 23,
+                "line": 22,
+                "path": "lookup.xumi$ack$meta",
+                "role": "sync_level",
+                "source": "/tmp/tmp4zjoucc4/source.xum",
+                "stage": 1
+              }
+            ],
+            "status": "cone"
+          }
+        }
+      },
+      "crossings": [
+        {
+          "declaration": {
+            "column": 20,
+            "end_column": 23,
+            "line": 22
+          },
+          "name": "ack",
+          "source": "/tmp/tmp4zjoucc4/source.xum",
+          "stages": [
+            {
+              "event": "posedge clk$SB_IO_IN_$glb_clk",
+              "net": "active",
+              "register": "active_SB_DFFSR_Q_DFFLC"
+            },
+            {
+              "event": "posedge probe$SB_IO_IN_$glb_clk",
+              "net": "xumi$ack$meta",
+              "register": "xumi$ack$meta_SB_DFFSR_Q_DFFLC"
+            },
+            {
+              "event": "posedge probe$SB_IO_IN_$glb_clk",
+              "net": "ack",
+              "register": "ack_SB_DFFSR_Q_DFFLC"
+            }
+          ]
+        }
+      ],
+      "external_io": "not_checked",
+      "hold": "not_checked",
+      "missing": [],
+      "secondary": {
+        "achieved_mhz": 228.050156,
+        "critical_end": "ack_SB_DFFSR_Q_DFFLC",
+        "critical_ps": 4385,
+        "critical_start": "xumi$ack$meta_SB_DFFSR_Q_DFFLC",
+        "event": "posedge probe$SB_IO_IN_$glb_clk",
+        "frequency_hz": 20000000,
+        "measured_pins": 1,
+        "missing": [],
+        "registers": 1,
+        "registers_with_paths": 1,
+        "required_pins": 1,
+        "slack_ps": 45615.0,
+        "status": "met"
+      }
+    },
+    "measured_pins": 16,
+    "missing": [],
+    "registers": 16,
+    "registers_with_paths": 16,
+    "required_pins": 16,
+    "slack_ps": 29286.0,
+    "status": "met"
+  },
+  "top": "lookup"
+}
