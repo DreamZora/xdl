@@ -1,0 +1,13 @@
+module relay[W: pos = 6, IN_W: pos = W + 2, OUT_W: pos = W + 2, const BASE = W + 1](
+    in clk: clock, in rst: bit, in watch: bit,
+    in d: uint[IN_W], out q: uint[OUT_W]
+) @verified(W == 6) {
+    sync rising(clk) reset high(rst) {
+        inst first = delay_word[BITS = BASE](clk = clk, rst = rst, d = d)
+        inst second = delay_word[BITS = W + 1](clk = clk, rst = rst, d = first.q)
+        drive q = second.q
+    }
+    verify rising(clk) before reset high(rst) {
+        assert pipeline: q == past(d, 2) when watch
+    }
+}

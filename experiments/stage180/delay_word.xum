@@ -1,0 +1,9 @@
+module delay_word[BITS: pos = 7, const SIZE = BITS + 1](
+    in clk: clock, in rst: bit, in d: uint[SIZE], out q: uint[SIZE]
+) where SIZE <= 129 {
+    sync rising(clk) reset high(rst) {
+        reg saved: uint[SIZE] = 0
+        next saved = d
+        drive q = saved
+    }
+}
