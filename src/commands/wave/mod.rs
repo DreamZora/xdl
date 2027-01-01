@@ -119,21 +119,8 @@ impl Request {
         let (files, build, project) = if source.ends_with(".toml") {
             let snapshot = snapshot(source, self.config.as_deref(), design)?;
             if !self.check {
-                let plan = &snapshot.2;
-                for file in plan["absent"]
-                    .as_array()
-                    .into_iter()
-                    .flatten()
-                    .filter_map(Value::as_str)
-                    .chain(
-                        plan["design"]["lockfile"]
-                            .as_str()
-                            .filter(|path| !Path::new(path).exists()),
-                    )
-                {
-                    for dest in [&output, &index] {
-                        crate::protect_candidate(file, dest)?;
-                    }
+                for dest in [&output, &index] {
+                    project::protect_output(&snapshot.2, dest)?;
                 }
             }
             snapshot

@@ -308,6 +308,25 @@ pub(crate) fn plan(
         .map_err(|e| e.0.to_string())
 }
 
+/// Publishing a directory also creates any missing parents. The first
+/// created component must not change resolution of this project's inputs.
+pub(crate) fn protect_output(plan: &Value, dest: &str) -> std::result::Result<(), String> {
+    for candidate in plan["absent"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_str)
+        .chain(
+            plan["design"]["lockfile"]
+                .as_str()
+                .filter(|path| !Path::new(path).exists()),
+        )
+    {
+        crate::protect_candidate(candidate, dest)?;
+    }
+    Ok(())
+}
+
 /// Pass None for compile-only consumers and Some(events) when the selected
 /// unit hierarchy must also pass every declared test before export.
 pub(crate) fn snapshot(

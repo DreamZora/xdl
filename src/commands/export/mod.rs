@@ -82,15 +82,8 @@ fn package(
                 .take_while(|p| !p.as_os_str().is_empty() && !p.exists())
                 .last()
                 .unwrap_or(out);
-            let lock = &selection["design"]["lockfile"];
-            for path in
-                selection["absent"].as_array().unwrap().iter().chain(
-                    std::iter::once(lock).filter(|p| !Path::new(p.as_str().unwrap()).exists()),
-                )
-            {
-                crate::protect_candidate(path.as_str().unwrap(), dest.to_str().unwrap())
-                    .map_err(|e| format!("E_OUTPUT: {e}"))?;
-            }
+            super::project::protect_output(&selection, dest.to_str().unwrap())
+                .map_err(|e| format!("E_OUTPUT: {e}"))?;
         }
         project = Some(json!({
             "identity":selection["identity"],"config":options.config,
