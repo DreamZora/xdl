@@ -40,7 +40,7 @@
 
 ## 复跑单字节样例
 
-在仓库根使用本次构建，先运行 `cargo test --locked --test fabric_timing --test fabric_scenarios --test fabric_scenarios_cli`。最后一个测试单独启动 `xumi`，清空子进程环境，直接读取样例的三个文件，再从实际镜像字节检查四个开关与状态位的作用。若要在无仓库、无 Python 的隔离环境复测，只复制本次构建的 `xumi` 和 [sample](sample/) 下三个输入；在其父目录运行：
+在仓库根使用本次构建，先运行 `cargo test --locked --test fabric_timing --test fabric_scenarios --test fabric_scenarios_cli`。最后一个测试单独启动 `xumi`，清空子进程环境，直接读取样例的三个文件，再从实际镜像字节检查三条开关与寄存器使能的作用。独立观察者从输入 TOML 和镜像取得单寄存器的物理参数，每角穷举 13 处早晚选择共 8192 种，按绝对事件时刻求最小裕量。先与上表人工预期比对，再查报告中的每一个端点，不使用生产布局或到达时间。若要在无仓库、无 Python 的隔离环境复测，只复制本次构建的 `xumi` 和 [sample](sample/) 下三个输入；在其父目录运行：
 
 ```sh
 ./xumi implement sample/one.xum --device-data sample --pins sample/pins.json --out plain
@@ -48,3 +48,7 @@
 ```
 
 两个输出目录必须是新路径。[报告字段与约束单位](../../docs/stage-189.md)适用于具名描述，旧包不自动转换。
+
+## 追加判据：两个独立主钟同时变化
+
+同一设计使用两套独立参考及控制器，分别为 100 MHz 与 50 MHz。第 0 ps 同时观测锁定，第 100 ps 同时失去参考。第一路撤锁，第二路保持，两路输出都不再有效。不同源允许同刻，单路时间倒退或重复、伪造未接入的源、无对应实体的控制器、重复释放预算均须拒绝。保持未复位的电平不等于再次触发释放事件。

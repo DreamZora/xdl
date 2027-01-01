@@ -41,6 +41,68 @@ fn replay(byte: u8) -> Vec<Option<bool>> {
     result
 }
 
+/// Enumerate independent early/late choices at absolute pin times. Read the
+/// physical fixture, not the producer's clock arrivals, graph or layout.
+fn margins(byte: u8, name: &str) -> Option<[i64; 6]> {
+    if byte & 0x0f != 0x0f {
+        return None;
+    }
+    let device: toml::Value = toml::from_str(DEVICE).unwrap();
+    let corner = &device["scenarios"]["corners"][name];
+    let cells = &corner["cells"];
+    let switches = &corner["switches"];
+    let register = &cells["store"];
+    let pair = |v: &toml::Value| [v[0].as_integer().unwrap(), v[1].as_integer().unwrap()];
+    let pad = pair(&cells["reference"]["comb"]["PAD"]["pulse"]);
+    let rise = pair(&switches["tree"]);
+    let fall = if let Some(edges) = corner.get("clock_edges") {
+        let edge = &edges[0];
+        assert_eq!(edge["switch"].as_str(), Some("tree"));
+        assert_eq!(edge["rising"].as_bool(), Some(false));
+        let set = byte & (1 << edge["bit"].as_integer().unwrap()) != 0;
+        if set == edge["value"].as_bool().unwrap() {
+            pair(&edge["delay_ps"])
+        } else {
+            rise
+        }
+    } else {
+        rise
+    };
+    let receive = pair(&cells["receive"]["comb"]["PAD"]["drive"]);
+    let transmit = pair(&cells["transmit"]["comb"]["sense"]["PAD"]);
+    let entry = pair(&switches["entry"]);
+    let exit = pair(&switches["exit"]);
+    let tcq = pair(&register["tcq"]["state"]);
+    let setup = register["setup"]["CLK"].as_integer().unwrap();
+    let hold = register["hold"]["CLK"].as_integer().unwrap();
+    let [high, low] = pair(&register["pulse"]["trigger"]);
+    let mut worst = [i64::MAX; 6];
+    for state in 0usize..1 << 13 {
+        let choose = |range: [i64; 2], bit: usize| range[(state >> bit) & 1];
+        let first = choose(pad, 0) + choose(rise, 1);
+        let falling = 5000 + choose(pad, 2) + choose(fall, 3);
+        let next = 10000 + choose(pad, 4) + choose(rise, 5);
+        let d = choose([50, 100], 6) + choose(receive, 7) + choose(entry, 8);
+        let q = first
+            + choose(tcq, 9)
+            + choose(exit, 10)
+            + choose(transmit, 11)
+            + choose([-25, 100], 12);
+        let observed = [
+            next - setup - d,
+            d - first - hold,
+            5000 - q,
+            q - (-5000),
+            falling - first - high,
+            next - falling - low,
+        ];
+        for (minimum, value) in worst.iter_mut().zip(observed) {
+            *minimum = (*minimum).min(value);
+        }
+    }
+    Some(worst)
+}
+
 fn inspect(dir: &Path, dest: &str, output: Output) {
     assert!(
         output.status.success(),
@@ -76,9 +138,11 @@ fn inspect(dir: &Path, dest: &str, output: Output) {
         ("slow", [9869, 38, 4838, 4997, 4982, 4952]),
         ("fast", [9885, 41, 4874, 4985, 4977, 4967]),
     ] {
+        let measured = margins(bytes[0], corner).unwrap();
+        assert_eq!(measured, expected, "independent STA for {corner}");
         let rows = scenarios["corners"][corner]["checks"].as_array().unwrap();
         assert_eq!(rows.len(), 6);
-        for ((endpoint, kind), margin) in identities.into_iter().zip(expected) {
+        for ((endpoint, kind), margin) in identities.into_iter().zip(measured) {
             let row = rows
                 .iter()
                 .find(|r| r["endpoint"] == endpoint && r["check"] == kind)
