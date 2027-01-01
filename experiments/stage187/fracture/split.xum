@@ -1,0 +1,21 @@
+module pair(
+    in clk: clock, in a: bit, in b: bit, in c: bit, in d: bit, in e: bit,
+    in f: bit, in g: bit, in h: bit, in i: bit, out p: bit, out q: bit
+) {
+    timing {
+        clock clk = period(1000ps)
+        input a relative rising(clk) min 0ps max 0ps
+        input b relative rising(clk) min 0ps max 0ps
+        input c relative rising(clk) min 0ps max 0ps
+        input d relative rising(clk) min 0ps max 0ps
+        input e relative rising(clk) min 0ps max 0ps
+        input f relative rising(clk) min 0ps max 0ps
+        input g relative rising(clk) min 0ps max 0ps
+        input h relative rising(clk) min 0ps max 0ps
+        input i relative rising(clk) min 0ps max 0ps
+        output p relative rising(clk) min 0ps max 0ps
+        output q relative rising(clk) min 0ps max 0ps
+    }
+    drive p = a ^ b ^ c ^ d ^ e
+    drive q = a & b & f & g & h
+}

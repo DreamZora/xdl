@@ -1,4 +1,5 @@
 //! Keep speculative occupancy private. Only the validated winner is encoded.
+mod fracture;
 use super::{check_layout, Algorithm, Delivery, Fabric, Mapping, Negotiated, Solver, Synthesis};
 use crate::fabric::{
     joint, pnr,
@@ -160,6 +161,17 @@ fn peak(occupied: &BTreeMap<String, u64>, targets: &Targets) -> BigRational {
         .unwrap_or_else(BigRational::zero)
 }
 
+pub(super) fn alternatives(
+    view: &Synthesis<'_>,
+    fabric: &Fabric<'_>,
+    pins: &PinMap,
+    conflicts: &mut Vec<String>,
+) -> Result<Vec<(String, Circuit)>, String> {
+    let mut covers = synth::alternatives(view.design, fabric.device)?;
+    fracture::extend(&mut covers, fabric.device, pins, conflicts);
+    Ok(covers)
+}
+
 pub(super) fn choose(
     view: &Synthesis<'_>,
     fabric: &Fabric<'_>,
@@ -170,7 +182,8 @@ pub(super) fn choose(
     solver: Option<Algorithm>,
 ) -> Result<Delivery, String> {
     let device = fabric.device;
-    let mut covers = synth::alternatives(view.design, device)?;
+    let mut conflicts = Vec::new();
+    let mut covers = alternatives(view, fabric, pins, &mut conflicts)?;
     let names = profile.map(|_| switch_names(bindings)).unwrap_or_default();
     let mut targets = Targets::default();
     if profile.is_some() {
@@ -179,7 +192,6 @@ pub(super) fn choose(
     let mut scores = Vec::new();
     let mut required = Vec::new();
     let mut choices = Vec::new();
-    let mut conflicts = Vec::new();
     let mut search_conflicts = Vec::new();
     let mut seen = BTreeSet::new();
     let mut exhaustive = true;

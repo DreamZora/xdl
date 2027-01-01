@@ -1,0 +1,265 @@
+# One 64-bit bank. The tap reads its low half. The other outlet can
+# read the full bank or address the upper half with separate private pins.
+schema = 2
+part = "paired"
+package = "dozen"
+revision = "public-1"
+requires = ["logic", "routing", "timing", "scenarios"]
+wires = ["clk", "a", "b", "c", "d", "e", "f", "g", "h", "i", "sel", "tap", "main", "p", "q"]
+resources = ["clk", "a", "b", "c", "d", "e", "f", "g", "h", "i", "port_p", "port_q", "p", "q"]
+bits = 72
+timing_source = "synthetic pin delays, ps"
+
+[recipe]
+order = "msb"
+crc = "ccitt_false"
+frames = [{source = [0, 9]}]
+
+[modes.reference]
+role = "clock"
+output = "pulse"
+arcs = [{kind = "comb", from = "PAD", to = "pulse", delay_ps = 9}]
+
+[modes.read]
+role = "input"
+output = "drive"
+arcs = [{kind = "comb", from = "PAD", to = "drive", delay_ps = 11}]
+
+[modes.send]
+role = "output"
+input = "sense"
+arcs = [{kind = "comb", from = "sense", to = "PAD", delay_ps = 13}]
+
+[modes.tap]
+role = "logic"
+inputs = ["c", "a", "d", "b", "e"]
+output = "z"
+result = "value"
+nodes = [{name = "value", op = "table", address = ["a", "b", "c", "d", "e"], start = 0}]
+arcs = [
+  {kind = "comb", from = "c", to = "z", delay_ps = 17},
+  {kind = "comb", from = "a", to = "z", delay_ps = 18},
+  {kind = "comb", from = "d", to = "z", delay_ps = 19},
+  {kind = "comb", from = "b", to = "z", delay_ps = 20},
+  {kind = "comb", from = "e", to = "z", delay_ps = 21},
+]
+
+[modes.wide]
+role = "logic"
+inputs = ["b", "e", "c", "a", "d", "f"]
+output = "z"
+result = "value"
+nodes = [{name = "value", op = "table", address = ["a", "b", "c", "d", "e", "f"], start = 0}]
+arcs = [
+  {kind = "comb", from = "b", to = "z", delay_ps = 17},
+  {kind = "comb", from = "e", to = "z", delay_ps = 18},
+  {kind = "comb", from = "c", to = "z", delay_ps = 19},
+  {kind = "comb", from = "a", to = "z", delay_ps = 20},
+  {kind = "comb", from = "d", to = "z", delay_ps = 21},
+  {kind = "comb", from = "f", to = "z", delay_ps = 22},
+]
+
+[modes.upper]
+role = "logic"
+inputs = ["f", "b", "a", "h", "g"]
+output = "z"
+result = "value"
+nodes = [{name = "value", op = "table", address = ["a", "b", "f", "g", "h"], start = 0}]
+arcs = [
+  {kind = "comb", from = "f", to = "z", delay_ps = 17},
+  {kind = "comb", from = "b", to = "z", delay_ps = 18},
+  {kind = "comb", from = "a", to = "z", delay_ps = 19},
+  {kind = "comb", from = "h", to = "z", delay_ps = 20},
+  {kind = "comb", from = "g", to = "z", delay_ps = 21},
+]
+
+[[sites]]
+name = "pad_clk"
+mode = "reference"
+x = 0
+y = 0
+resources = ["clk"]
+pad = "1"
+pins = {pulse = "clk"}
+
+[[sites]]
+name = "pad_a"
+mode = "read"
+x = 0
+y = 1
+resources = ["a"]
+pad = "2"
+pins = {drive = "a"}
+
+[[sites]]
+name = "pad_b"
+mode = "read"
+x = 0
+y = 2
+resources = ["b"]
+pad = "3"
+pins = {drive = "b"}
+
+[[sites]]
+name = "pad_c"
+mode = "read"
+x = 0
+y = 3
+resources = ["c"]
+pad = "4"
+pins = {drive = "c"}
+
+[[sites]]
+name = "pad_d"
+mode = "read"
+x = 0
+y = 4
+resources = ["d"]
+pad = "5"
+pins = {drive = "d"}
+
+[[sites]]
+name = "pad_e"
+mode = "read"
+x = 0
+y = 5
+resources = ["e"]
+pad = "6"
+pins = {drive = "e"}
+
+[[sites]]
+name = "pad_f"
+mode = "read"
+x = 0
+y = 6
+resources = ["f"]
+pad = "7"
+pins = {drive = "f"}
+
+[[sites]]
+name = "pad_g"
+mode = "read"
+x = 0
+y = 7
+resources = ["g"]
+pad = "8"
+pins = {drive = "g"}
+
+[[sites]]
+name = "pad_h"
+mode = "read"
+x = 0
+y = 8
+resources = ["h"]
+pad = "9"
+pins = {drive = "h"}
+
+[[sites]]
+name = "pad_i"
+mode = "read"
+x = 0
+y = 9
+resources = ["i"]
+pad = "10"
+pins = {drive = "i"}
+
+[[sites]]
+name = "pad_p"
+mode = "send"
+x = 2
+y = 10
+resources = ["p"]
+pad = "11"
+pins = {sense = "p"}
+
+[[sites]]
+name = "pad_q"
+mode = "send"
+x = 2
+y = 11
+resources = ["q"]
+pad = "12"
+pins = {sense = "q"}
+
+[[sites]]
+name = "tap"
+mode = "tap"
+x = 1
+y = 0
+resources = ["port_p"]
+pins = {c = "c", a = "a", d = "d", b = "sel", e = "e", z = "tap"}
+base = 0
+
+[[sites]]
+name = "wide"
+mode = "wide"
+x = 1
+y = 0
+resources = ["port_q"]
+pins = {b = "sel", e = "e", c = "c", a = "a", d = "d", f = "f", z = "main"}
+base = 0
+writes = [{bit = 67, value = false}]
+
+[[sites]]
+name = "upper"
+mode = "upper"
+x = 1
+y = 0
+resources = ["port_q"]
+pins = {f = "f", b = "sel", a = "a", h = "h", g = "g", z = "main"}
+base = 32
+writes = [{bit = 67, value = true}]
+
+[[switches]]
+name = "pick_b"
+from = "b"
+to = "sel"
+delay_ps = 5
+writes = [{bit = 66, value = false}]
+
+[[switches]]
+name = "pick_i"
+from = "i"
+to = "sel"
+delay_ps = 6
+writes = [{bit = 66, value = true}]
+
+[[switches]]
+name = "exit_p"
+from = "tap"
+to = "p"
+delay_ps = 8
+writes = [{bit = 64, value = true}]
+
+[[switches]]
+name = "exit_q"
+from = "main"
+to = "q"
+delay_ps = 9
+writes = [{bit = 65, value = true}]
+
+[scenarios]
+source = "synthetic min/max in ps"
+hold_scale_ps = 5
+pulse_scale_ps = 5
+
+[scenarios.corners.bench]
+switches = {pick_b = [2, 5], pick_i = [3, 6], exit_p = [4, 8], exit_q = [5, 9]}
+
+[scenarios.corners.bench.cells.reference]
+comb = {PAD = {pulse = [5, 9]}}
+
+[scenarios.corners.bench.cells.read]
+comb = {PAD = {drive = [6, 11]}}
+
+[scenarios.corners.bench.cells.send]
+comb = {sense = {PAD = [7, 13]}}
+
+[scenarios.corners.bench.cells.tap]
+comb = {c = {z = [8, 17]}, a = {z = [9, 18]}, d = {z = [10, 19]}, b = {z = [11, 20]}, e = {z = [12, 21]}}
+
+[scenarios.corners.bench.cells.wide]
+comb = {b = {z = [8, 17]}, e = {z = [9, 18]}, c = {z = [10, 19]}, a = {z = [11, 20]}, d = {z = [12, 21]}, f = {z = [13, 22]}}
+
+[scenarios.corners.bench.cells.upper]
+comb = {f = {z = [8, 17]}, b = {z = [9, 18]}, a = {z = [10, 19]}, h = {z = [11, 20]}, g = {z = [12, 21]}}

@@ -1,7 +1,7 @@
 //! Retain a proposal, never an authorization to encode. The current source
 //! owns the concrete cells, parameters and net IDs, including after restart.
 use super::{check_layout, selection, Algorithm, Delivery, Fabric, Mapping, Synthesis};
-use crate::fabric::{pnr::BranchRouter, synth, Circuit, Layout, Net, PinMap, Wire, Write};
+use crate::fabric::{pnr::BranchRouter, Circuit, Layout, Net, PinMap, Wire, Write};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -131,7 +131,7 @@ impl Proposal {
         pins: &PinMap,
         repair: Option<(Algorithm, u64)>,
     ) -> Result<Option<(Delivery, Value)>, String> {
-        let candidates = synth::alternatives(view.design, fabric.device)?;
+        let candidates = selection::alternatives(view, fabric, pins, &mut Vec::new())?;
         let Some(circuit) = candidates.into_iter().find_map(|(name, circuit)| {
             if self.mapping == name {
                 Some(circuit)
