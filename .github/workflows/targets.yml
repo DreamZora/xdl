@@ -236,7 +236,7 @@ jobs:
         run: python3 -B -m experiments.stage193.series "$XUMI" "$FAMILY" "$RUNNER_TEMP/evidence/edit-series"
       - name: Replay full systems on original device data
         if: inputs.scope == '195'
-        run: python3 -B -m experiments.stage195.systems "$XUMI" "$FAMILY" "$RUNNER_TEMP/evidence/systems195"
+        run: python3 -B -m experiments.stage195.systems "$XUMI" "$FAMILY" "$RUNNER_TEMP/evidence/systems195" --compare
       - name: Produce native images in isolation and verify by independent decoding
         if: inputs.scope == 'native'
         id: native

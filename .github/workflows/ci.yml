@@ -207,7 +207,7 @@ jobs:
       - name: Exercise the system matrix on the fixed pressure model
         if: "!cancelled() && steps.profiles.outcome == 'success'"
         run: |
-          python3 -B -m experiments.stage195.systems target/release/xumi model "$RUNNER_TEMP/hardware/systems195"
+          python3 -B -m experiments.stage195.systems target/release/xumi model "$RUNNER_TEMP/hardware/systems195" --compare
           python3 -B -m experiments.stage195.pins "$RUNNER_TEMP/hardware/systems195"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
