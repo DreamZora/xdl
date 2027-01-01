@@ -1,0 +1,19 @@
+module top(
+    in clk: clock, in rst: bit, in clear: bit, in take: bit, in code: uint[3],
+    out opener: bit, out closer: bit
+) {
+    sync rising(clk) reset high(rst) {
+        // BEGIN close_storage
+        reg close_len: uint[2] = 0
+        // END close_storage
+        inst prefix = open_marker(clk = clk, rst = rst, clear = clear, take = take, code = code)
+        // BEGIN close_detect
+        let ends_five = (close_len == 1) | (close_len == 2)
+        next close_len = clear ? 0 : !take ? close_len :
+            (code == 5) ? (ends_five ? 2 : 1) :
+            ((code == 7) & (close_len == 2)) ? 3 : 0
+        drive closer = close_len == 3
+        // END close_detect
+        drive opener = prefix.found
+    }
+}

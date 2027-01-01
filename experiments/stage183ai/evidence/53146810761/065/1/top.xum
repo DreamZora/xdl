@@ -1,0 +1,26 @@
+module top(in clk: clock, in rst: bit, in clear: bit, in valid: bit,
+           in bearing: uint[8], in first: uint[8], in last: uint[8],
+           out in_arc: bit, out alarm: bit, out entries: uint[4]) {
+    sync rising(clk) reset high(rst) {
+        reg history: uint[4] = 0
+        reg count: uint[4] = 0
+        inst arc = sector_hit(bearing = bearing, first = first, last = last)
+        // BEGIN update
+        let h0 = bit_at(history, 0)
+        let h1 = bit_at(history, 1)
+        let h2 = bit_at(history, 2)
+        let oldest = bit_at(history, 3)
+        let at_least_two = (h0 & h1) | (h2 & (h0 | h1))
+        let all_three = h0 & h1 & h2
+        let active = all_three | (at_least_two & oldest)
+        let sampled_alarm = all_three | (at_least_two & arc.hit)
+        let entering = valid & !active & sampled_alarm
+        let one: uint[4] = 1
+        next history = clear ? 0 : (valid ? cat(slice(history, 2, 0), arc.hit) : history)
+        next count = clear ? 0 : (entering ? (count +% one) : count)
+        drive alarm = active
+        // END update
+        drive in_arc = arc.hit
+        drive entries = count
+    }
+}

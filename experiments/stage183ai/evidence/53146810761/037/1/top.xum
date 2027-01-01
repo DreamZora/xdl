@@ -1,0 +1,11 @@
+module top(in clk: clock, in rst: bit, in update: bit, in command: uint[4],
+           in inhibit: bit, in clear: bit, out value: uint[4]) {
+    sync rising(clk) reset high(rst) {
+        reg held: uint[4] = 0
+        inst filter = permit(request = update, inhibited = inhibit)
+        // BEGIN update
+        next held = clear ? 0 : (filter.allowed ? command : held)
+        // END update
+        drive value = held
+    }
+}

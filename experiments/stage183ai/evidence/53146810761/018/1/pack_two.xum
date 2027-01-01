@@ -1,0 +1,27 @@
+module pack_two(
+    in clk: clock, in rst: bit, in put: bit, in pixel: uint[4], in tail: bit,
+    out word: uint[8], out valid: bit, out last: bit, out partial: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg have: bit = 0
+        reg saved: uint[4] = 0
+        reg result: uint[8] = 0
+        reg ready_q: bit = 0
+        reg end_q: bit = 0
+        // BEGIN packing
+        let complete = put & (have | tail)
+        let keep_pixel = !have & !tail
+        let pad: uint[4] = 0
+        let packed_byte = have ? cat(pixel, saved) : cat(pad, pixel)
+        next have = put ? keep_pixel : have
+        next saved = (put & keep_pixel) ? pixel : saved
+        next result = complete ? packed_byte : result
+        next ready_q = complete
+        next end_q = put & tail
+        // END packing
+        drive word = result
+        drive valid = ready_q
+        drive last = end_q
+        drive partial = have
+    }
+}

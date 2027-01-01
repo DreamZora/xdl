@@ -1,0 +1,18 @@
+module top(
+    in clk: clock, in rst: bit, in take: bit, in calibrate: bit,
+    in raw_a: uint[9], in raw_b: uint[9], in dark_a: uint[9], in dark_b: uint[9],
+    out value_a: uint[9], out value_b: uint[9], out clip_a: bit, out clip_b: bit
+) {
+    sync rising(clk) reset high(rst) {
+        // BEGIN sensors
+        inst left = pedestal(clk = clk, rst = rst, take = take,
+                             reading = raw_a, offset = dark_a, active = calibrate)
+        inst right = pedestal(clk = clk, rst = rst, take = take,
+                              reading = raw_b, offset = dark_b, active = calibrate)
+        // END sensors
+        drive value_a = left.q
+        drive value_b = right.q
+        drive clip_a = left.clipped
+        drive clip_b = right.clipped
+    }
+}

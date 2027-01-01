@@ -1,0 +1,6 @@
+module credit_cap(in funds: uint[7], in refill: uint[7], out total: uint[7]) {
+    // BEGIN decode
+    let replenished = funds +& refill
+    drive total = (replenished > 100) ? 100 : slice(replenished, 6, 0)
+    // END decode
+}

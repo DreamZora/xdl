@@ -1,0 +1,19 @@
+module top(
+    in clk: clock, in rst: bit, in flush: bit, in take: bit, in sample: uint[12],
+    out ceiling: uint[4], out floor_q: uint[4], out spread: uint[4]
+) {
+    sync rising(clk) reset high(rst) {
+        // BEGIN upper_storage
+        reg best: uint[4] = 0
+        // END upper_storage
+        inst valley = minimum(clk = clk, rst = rst, flush = flush, take = take, sample = sample)
+        // BEGIN upper_update
+        let bucket = best
+        let sample_bin = slice(sample, 11, 8)
+        next best = flush ? 0 : (take & (sample_bin > best)) ? sample_bin : best
+        // END upper_update
+        drive ceiling = bucket
+        drive floor_q = valley.level
+        drive spread = bucket < valley.level ? 0 : bucket -% valley.level
+    }
+}

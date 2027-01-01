@@ -1,0 +1,33 @@
+seed 183
+trace true
+clock clk period 2 high 1 first 1
+driver cancel_all { drive rst = 1 drive offer = 0 drive token = 0 drive grant = 0 }
+driver reply {
+    // BEGIN respond
+    drive grant = prev.busy
+    // END respond
+}
+phase 2 { use cancel_all }
+phase 2 { drive rst = 0 drive offer = 1 drive token = 91 drive grant = 0 }
+phase 2 { drive rst = 0 drive offer = 0 drive token = 9 drive grant = 0 }
+phase 2 {
+    drive rst = 0 drive offer = 0 drive token = 3
+    use reply
+    on rising(clk)
+    expect before.code == 91 & after.busy == 0
+}
+phase 2 { drive rst = 0 drive offer = 1 drive token = 14 drive grant = 0 }
+phase 2 { use cancel_all }
+score orders {
+    accept (in.token) on rising(clk) when in.offer == 1 & before.ready == 1
+    deliver (before.code) on rising(clk) when before.busy == 1 & in.grant == 1
+    order fifo
+    timeout 4
+    cancel in.rst == 1
+}
+cross response {
+    on rising(clk)
+    axes (before.busy, in.grant)
+    bins [(0,0), (1,0), (1,1)]
+    when in.rst == 0
+}

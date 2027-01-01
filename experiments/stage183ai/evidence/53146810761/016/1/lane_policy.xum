@@ -1,0 +1,12 @@
+module lane_policy(
+    in a: uint[4], in b: uint[4], in exclusive: bit,
+    out ga: uint[4], out gb: uint[4], out clash: uint[4]
+) {
+    let ones: uint[4] = 15
+    // BEGIN grants
+    let collision: uint[4] = exclusive ? (a & b) : 0
+    drive ga = a & (collision ^ ones)
+    drive gb = b & (a ^ ones)
+    drive clash = collision
+    // END grants
+}

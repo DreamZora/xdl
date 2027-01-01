@@ -1,0 +1,25 @@
+module top(in clk: clock, in rst: bit, in rebase: bit, in take: bit, in ab: uint[2],
+           out phase_code: uint[2], out position: uint[6], out slip: bit) {
+    sync rising(clk) reset high(rst) {
+        reg primed: bit = 0
+        reg previous: uint[2] = 0
+        reg ticks: uint[6] = 0
+        reg bad: bit = 0
+        inst disk = shaft_phase(ab = ab)
+        // BEGIN update
+        let delta = disk.code -% previous
+        let compare = take & primed
+        let advance = compare & (delta == 1)
+        let retreat = compare & (delta == 3)
+        let skipped = compare & (delta == 2)
+        let unit: uint[6] = 1
+        next primed = rebase ? 0 : (primed | take)
+        next previous = rebase ? 0 : (take ? disk.code : previous)
+        next ticks = rebase ? 0 : (advance ? (ticks +% unit) : (retreat ? (ticks -% unit) : ticks))
+        next bad = rebase ? 0 : (bad | skipped)
+        // END update
+        drive phase_code = disk.code
+        drive position = ticks
+        drive slip = bad
+    }
+}

@@ -1,0 +1,5 @@
+module response(in valid: bit, in data: uint[7], out code: uint[7]) {
+    // BEGIN output
+    drive code = valid ? data : 0
+    // END output
+}

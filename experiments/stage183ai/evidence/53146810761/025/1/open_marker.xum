@@ -1,0 +1,17 @@
+module open_marker(
+    in clk: clock, in rst: bit, in clear: bit, in take: bit, in code: uint[3],
+    out found: bit
+) {
+    sync rising(clk) reset high(rst) {
+        // BEGIN open_detect
+        reg matched: uint[2] = 0
+        // The final 2 of 2,5,2 can start the next match.
+        let ends_two = (matched == 1) | (matched == 3)
+        let on_two: uint[2] = (matched == 2) ? 3 : 1
+        let pair = ends_two & (code == 5)
+        let progress: uint[2] = (code == 2) ? on_two : pair ? 2 : 0
+        next matched = clear ? 0 : take ? progress : matched
+        drive found = matched == 3
+        // END open_detect
+    }
+}

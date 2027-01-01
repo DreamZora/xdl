@@ -1,0 +1,9 @@
+module sector_hit(in bearing: uint[8], in first: uint[8], in last: uint[8],
+                  out hit: bit) {
+    // BEGIN decode
+    let wraps = last < first
+    let from_first = !(bearing < first)
+    let through_last = !(last < bearing)
+    drive hit = wraps ? (from_first | through_last) : (from_first & through_last)
+    // END decode
+}

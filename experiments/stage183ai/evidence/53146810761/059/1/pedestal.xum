@@ -1,0 +1,18 @@
+module pedestal(
+    in clk: clock, in rst: bit, in take: bit,
+    in reading: uint[9], in offset: uint[9], in active: bit,
+    out q: uint[9], out clipped: bit
+) {
+    sync rising(clk) reset high(rst) {
+        reg held: uint[9] = 0
+        reg flag: bit = 0
+        // BEGIN compensate
+        let underflow = active & (reading < offset)
+        let corrected = active ? (reading -% offset) : reading
+        next held = take ? (underflow ? 0 : corrected) : held
+        next flag = take ? underflow : flag
+        // END compensate
+        drive q = held
+        drive clipped = flag
+    }
+}

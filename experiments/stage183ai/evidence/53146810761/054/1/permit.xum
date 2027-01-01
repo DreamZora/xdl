@@ -1,0 +1,5 @@
+module permit(in request: bit, in inhibited: bit, out allowed: bit) {
+    // BEGIN guard
+    drive allowed = request & !inhibited
+    // END guard
+}

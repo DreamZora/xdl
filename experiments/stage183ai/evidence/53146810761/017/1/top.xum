@@ -1,0 +1,14 @@
+module top(
+    in clk: clock, in rst: bit, in put: bit, in pixel: uint[4], in eol: bit,
+    out data_out: uint[8], out valid_out: bit, out last_out: bit, out pending: bit
+) {
+    sync rising(clk) reset high(rst) {
+        // BEGIN scan
+        inst writer = pack_two(clk = clk, rst = rst, put = put, pixel = pixel, tail = eol)
+        // END scan
+        drive data_out = writer.word
+        drive valid_out = writer.valid
+        drive last_out = writer.last
+        drive pending = writer.partial
+    }
+}
