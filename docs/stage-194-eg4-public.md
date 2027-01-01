@@ -2,7 +2,11 @@
 
 2027-01-01 · [预登记判据](../experiments/stage194/eg4public/plan.md) · [制包与核对入口](../experiments/stage194/eg4public/README.md) · [YADAN 数字回放](stage-194-eg4.md)
 
-**Project Tang 有一张容易漏看的公开位置图。** 它在 [`gh-pages` 修订 9c14c7bf](https://github.com/mmicko/prjtang/tree/9c14c7bfc7cf155355cf5bbc2401c93a3a11a23a)，并非主分支中的器件包。[索引](https://github.com/mmicko/prjtang/blob/9c14c7bfc7cf155355cf5bbc2401c93a3a11a23a/index.html)注明 2020-01-26 由 `ffce0134` 生成。[eagle_s20 图中的相邻两格](https://github.com/mmicko/prjtang/blob/9c14c7bfc7cf155355cf5bbc2401c93a3a11a23a/eagle_s20.html#L2420-L2429)正适合检查错误落点：
+**首轮通过的是单个 PFB 的局部逻辑与资源核对。** [Actions 53175711569](https://github.com/DreamZora/xumi/actions/runs/53175711569) 使用 [Xumi 0.1.0-alpha.1，修订 `a84bf3c4`](https://github.com/DreamZora/xumi/tree/a84bf3c427f1fe512565ce5ab7a563bcdc8211f808b6efceff894fe8c35f15ca)，[Ubuntu 26.04、Rust 1.99.0、默认 release](https://github.com/DreamZora/xumi/blob/a84bf3c427f1fe512565ce5ab7a563bcdc8211f808b6efceff894fe8c35f15ca/.github/workflows/ci.yml#L100-L156)。[原始报告](../experiments/stage194/evidence/actions-53175711569/eg4-public.json)中的物理地址仍为 `unknown`，未执行布线、器件迁移、镜像回放或实板测试。
+
+## 公开图的坐标能排除错误落点
+
+Project Tang 的位置图在 [`gh-pages` 修订 9c14c7bf](https://github.com/mmicko/prjtang/tree/9c14c7bfc7cf155355cf5bbc2401c93a3a11a23a)，并非主分支中的器件包。[索引](https://github.com/mmicko/prjtang/blob/9c14c7bfc7cf155355cf5bbc2401c93a3a11a23a/index.html)注明 2020-01-26 由 `ffce0134` 生成。[eagle_s20 图中的相邻两格](https://github.com/mmicko/prjtang/blob/9c14c7bfc7cf155355cf5bbc2401c93a3a11a23a/eagle_s20.html#L2420-L2429)正适合检查错误落点：
 
 | 公开图坐标 | 同址标签 | 对应检查 |
 | --- | --- | --- |
@@ -16,6 +20,14 @@
 [局部描述](../experiments/stage194/eg4public/pfb/device.toml)使用六个可选模式实例，按功能给出 M0、M1、L2、L3 四个资源。两个 M 合成一张 LUT6 会同时占用 M0 与 M1；一个 L 就能实现同一张表。两片 L 合成一张 LUT7 后，唯一不与其争用的六输入方案是双 M。如果两个 M 也被占用，就不能在这里再放一张 LUT6。[Yosys #752](https://github.com/YosysHQ/yosys/pull/752)调整了不同输入数的综合估价；一个标量代价不能替代上述共用约束。
 
 独立检查器从[公开原语模型](https://github.com/YosysHQ/yosys/blob/890d930490ade901aa9cd5f9406ac8a476d7964f/techlibs/anlogic/cells_sim.v#L130-L156)读取 LUT5、LUT6 的输入序，另以布尔方程逐行核对编制包。七输入按两张 LUT6 加一位选择验证；没有把七输入模型归给 Yosys。配置字段按**逻辑 INIT** 排成 24 字节的观察区。二选一关系用于验证逻辑分解，不声称这是器件内部的实际脚名、位序或实片地址。只检查互斥；未推定相容集合一定能引出信号、布通或满足时序。异步读分布式 RAM 模式另需写控制、数据通路和同址约束。
+
+## 首轮核对：相同真值有三种占用方式
+
+按[实现前登记的预期](https://github.com/DreamZora/xumi/blob/bd0c7069850177dd15ef18f9a9de5034fd6210216344fc5f0e9ef683a71953e1/experiments/stage194/eg4public/plan.md)，原生程序检查源图、编制并重新检查包。独立检查器对照编制后的六种选择，得到以下结果：
+
+- [384 行逻辑真值](../experiments/stage194/evidence/actions-53175711569/eg4-public.json#L62-L80)全部相符。M01、L2、L3 的六输入函数均为 `0x0ffff00077778888`。L23 的高半表逐位取反。原生按位查询显示，逻辑位 32 对应 M1 第 0 行和 M01 第 32 行；位 128 对应 L3 第 0 行和 L23 第 64 行。
+- [64 个模式子集](../experiments/stage194/evidence/actions-53175711569/eg4-public.json#L81-L125)中，25 个没有重复占用，含空集。占住两个 M 后，六输入选择从三个减至 L2、L3；再占 L2 后只剩 L3，最后占 L3 后没有可用选项。
+- [五个故障](../experiments/stage194/evidence/actions-53175711569/eg4-public.json#L28-L61)均在预定位置被检出：QFN88 换错器件、M0 移到无 `plb` 的 x16y18、L2 第 30 行落到 96 而非 94、L23 第 127 行极性翻转、M01 漏占 M1。另将 YADAN 实际约束交给这个无引脚子图，`xumi implement` 按料号和封装不符报 `E_DEVICE_DATA`，未发布产物。
 
 ## 仍缺哪些可用数据
 

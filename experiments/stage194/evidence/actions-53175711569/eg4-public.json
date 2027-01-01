@@ -1,0 +1,131 @@
+{
+  "revision": "a84bf3c427f1fe512565ce5ab7a563bcdc8211f808b6efceff894fe8c35f15ca",
+  "compiler": "xumi 0.1.0-alpha.1",
+  "inputs": [
+    "https://raw.githubusercontent.com/mmicko/prjtang/1d8b3c90aa2edb3fc53eec679f51a434a81a5cf4/devices.json",
+    "https://raw.githubusercontent.com/mmicko/prjtang/9c14c7bfc7cf155355cf5bbc2401c93a3a11a23a/eagle_s20.html",
+    "https://raw.githubusercontent.com/YosysHQ/yosys/890d930490ade901aa9cd5f9406ac8a476d7964f/techlibs/anlogic/cells_sim.v"
+  ],
+  "reference": {
+    "QFN88": {
+      "part": "EG4S20NG88",
+      "idcode": "0x06014c35"
+    },
+    "plb": 2450,
+    "pib": 502,
+    "x15y18": [
+      "gclk_spine_x15y18",
+      "plb"
+    ],
+    "x16y18": [
+      "dsp",
+      "gclk_ctmux_ll",
+      "gclk_spine_x16y18",
+      "pib"
+    ]
+  },
+  "sample": "eg4-pfb-x15y18-init-window",
+  "rejected": [
+    {
+      "field": "QFN88 identity",
+      "actual": {
+        "part": "EG4A20NG88",
+        "idcode": "0x0c014c35"
+      },
+      "expected": {
+        "part": "EG4S20NG88",
+        "idcode": "0x06014c35"
+      }
+    },
+    {
+      "field": "M0 PLB",
+      "actual": false,
+      "expected": true
+    },
+    {
+      "field": "L2[30] INIT",
+      "actual": 96,
+      "expected": 94
+    },
+    {
+      "field": "L23[127] sense",
+      "actual": 0,
+      "expected": 1
+    },
+    {
+      "field": "coexist M1+M01",
+      "actual": true,
+      "expected": false
+    }
+  ],
+  "board_rejected": "E_DEVICE_DATA: target part/package mismatch: pins require EG4S20NG88-QFN88, data describes eg4-pfb-x15y18-init-window-internal-no-pads",
+  "init_owners": {
+    "32": {
+      "M1": 0,
+      "M01": 32
+    },
+    "128": {
+      "L3": 0,
+      "L23": 64
+    }
+  },
+  "mode_rows": 384,
+  "truth": {
+    "M0": "0x77778888",
+    "M1": "0x0ffff000",
+    "M01": "0x0ffff00077778888",
+    "L2": "0x0ffff00077778888",
+    "L3": "0x0ffff00077778888",
+    "L23": "0xf0000fff888877770ffff00077778888"
+  },
+  "occupancy": {
+    "claims": {
+      "M0": [
+        "MSLICE0"
+      ],
+      "M1": [
+        "MSLICE1"
+      ],
+      "M01": [
+        "MSLICE0",
+        "MSLICE1"
+      ],
+      "L2": [
+        "LSLICE2"
+      ],
+      "L3": [
+        "LSLICE3"
+      ],
+      "L23": [
+        "LSLICE2",
+        "LSLICE3"
+      ]
+    },
+    "subsets": 64,
+    "compatible": 25,
+    "available_lut6": [
+      [
+        "M01",
+        "L2",
+        "L3"
+      ],
+      [
+        "L2",
+        "L3"
+      ],
+      [
+        "L2",
+        "L3"
+      ],
+      [
+        "L3"
+      ],
+      []
+    ]
+  },
+  "physical_addresses": "unknown",
+  "routing": "not_run",
+  "image_replay": "not_run",
+  "native_port": "not_run",
+  "board_test": "not_run"
+}
