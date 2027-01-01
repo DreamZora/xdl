@@ -77,12 +77,13 @@ claims = {A=2}
     READS.set(0);
     let decisions = Decisions::new(device, graph, &desc.bindings).unwrap();
     assert_eq!(decisions.pools()["A"], 3);
+    let mut trials = super::Trials::default();
     assert!(decisions
-        .solve_indexed(&c, &pins, 1, &Incoming::new(&other.graph))
+        .solve_indexed(&c, &pins, 1, &Incoming::new(&other.graph), &mut trials)
         .unwrap_err()
         .contains("different graph"));
     assert!(decisions
-        .solve_indexed(&c, &PinMap::new(), 1, &index)
+        .solve_indexed(&c, &PinMap::new(), 1, &index, &mut trials)
         .unwrap_err()
         .contains("missing pad"));
     let check = |c, layout| {
@@ -97,10 +98,14 @@ claims = {A=2}
         .unwrap_err()
         .contains("spill: pool A"));
     assert_eq!(check(&edited, first).unwrap()["A"], 3);
-    let moved = decisions.solve_indexed(&edited, &pins, 1, &index).unwrap();
+    let moved = decisions
+        .solve_indexed(&edited, &pins, 1, &index, &mut trials)
+        .unwrap();
     assert_eq!(moved.layouts.len(), 1);
     assert_eq!(moved.layouts[0].sites, first.sites);
-    let restored = decisions.solve_indexed(&c, &pins, 1, &index).unwrap();
+    let restored = decisions
+        .solve_indexed(&c, &pins, 1, &index, &mut trials)
+        .unwrap();
     assert_eq!(restored.conflicts, fresh.conflicts);
     assert_eq!(restored.layouts.len(), fresh.layouts.len());
     for (a, b) in restored.layouts.iter().zip(&fresh.layouts) {

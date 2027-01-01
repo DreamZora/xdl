@@ -13,6 +13,15 @@ use std::collections::BTreeMap;
 type Hop = (Wire, usize);
 type Signal = (Net, bool); // logical driver and inversion at this conductor
 
+/// Accumulate attempts across covers, including those with no accepted layout.
+#[derive(Default, serde::Serialize)]
+pub(super) struct Trials {
+    site: u64,
+    edge: u64,
+    #[serde(skip)]
+    pub sampled: bool,
+}
+
 #[derive(Debug, Default)]
 pub struct SearchReport {
     pub layouts: Vec<Layout>,
@@ -130,7 +139,13 @@ pub(super) fn solve_indexed(
 ) -> Result<SearchReport, String> {
     index.check_graph(graph)?;
     pnr::check_bindings(circuit, pins)?;
-    Decisions::new(device, graph, bindings)?.search(circuit, pins, seed, index)
+    Decisions::new(device, graph, bindings)?.search(
+        circuit,
+        pins,
+        seed,
+        index,
+        &mut Trials::default(),
+    )
 }
 
 /// Immutable declarations for one physical graph and binding revision. No
@@ -170,10 +185,11 @@ impl<'a> Decisions<'a> {
         pins: &PinMap,
         seed: u64,
         index: &pnr::Incoming<'_>,
+        work: &mut Trials,
     ) -> Result<SearchReport, String> {
         index.check_graph(self.graph)?;
         pnr::check_bindings(circuit, pins)?;
-        self.search(circuit, pins, seed, index)
+        self.search(circuit, pins, seed, index, work)
     }
 
     fn search(
@@ -182,6 +198,7 @@ impl<'a> Decisions<'a> {
         pins: &PinMap,
         seed: u64,
         index: &pnr::Incoming<'_>,
+        work: &mut Trials,
     ) -> Result<SearchReport, String> {
         let problem = Problem {
             circuit,
@@ -198,9 +215,10 @@ impl<'a> Decisions<'a> {
             || self.graph.edges.len() + index.len() > 65_536
             || self.device.bits > 1 << 20
         {
+            work.sampled = true;
             problem.sampled(seed).finish()
         } else {
-            search::enumerate(&problem).finish()
+            search::enumerate(&problem, work).finish()
         }
     }
 

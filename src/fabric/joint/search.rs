@@ -1,7 +1,7 @@
 //! Grow a tree backwards from each still-unconnected sink to the existing
 //! tree. A fixed sink order gives one construction per irredundant tree. The
 //! stack holds only cursors and undo marks, not a graph copy per branch.
-use super::{claims::Demand, Hop, Layout, Net, Problem, SearchReport, Signal, Wire};
+use super::{claims::Demand, Hop, Layout, Net, Problem, SearchReport, Signal, Trials, Wire};
 use crate::fabric::{site_writes, Write};
 use std::collections::{BTreeMap, HashMap};
 
@@ -34,8 +34,37 @@ enum Undo<'a> {
     Setting(u32),
     Capacity(&'a Demand),
     Terminal(Wire),
+    Island(Net),
     Root(Wire),
     Edge(Net, Wire),
+}
+
+// Disconnectivity is a sound lower bound even with selectable, shared or
+// inverting edges. Never use the converse to infer a legal route.
+fn islands(problem: &Problem<'_>) -> Vec<Wire> {
+    let rows = &problem.graph.edges;
+    let mut labels = vec![Wire::MAX; rows.len()];
+    let mut stack = Vec::new();
+    for root in 0..rows.len() {
+        if labels[root] != Wire::MAX {
+            continue;
+        }
+        let label = root as Wire;
+        labels[root] = label;
+        stack.push(label);
+        while let Some(wire) = stack.pop() {
+            let successors = rows[wire as usize].iter().map(|e| e.to);
+            let predecessors = problem.index.at(wire).iter().map(|&(from, _)| from);
+            for next in successors.chain(predecessors) {
+                let entry = &mut labels[next as usize];
+                if *entry == Wire::MAX {
+                    *entry = label;
+                    stack.push(next);
+                }
+            }
+        }
+    }
+    labels
 }
 
 struct Search<'a> {
@@ -49,6 +78,8 @@ struct Search<'a> {
     used: BTreeMap<&'a str, u64>,
     shared: BTreeMap<&'a str, Signal>,
     terminals: HashMap<Wire, Net>,
+    island: Vec<Wire>,
+    anchored: HashMap<Net, Wire>,
     // A root has depth 0. A wire added for sink i has depth i+1. Meeting an
     // earlier depth reuses a trunk; meeting the same depth creates a cycle.
     wires: HashMap<Wire, (Signal, usize)>,
@@ -94,6 +125,8 @@ impl<'a> Search<'a> {
             used: BTreeMap::new(),
             shared: BTreeMap::new(),
             terminals: HashMap::new(),
+            island: islands(problem),
+            anchored: HashMap::new(),
             wires: HashMap::new(),
         }
     }
@@ -117,6 +150,9 @@ impl<'a> Search<'a> {
                 }
                 Undo::Terminal(wire) => {
                     self.terminals.remove(&wire);
+                }
+                Undo::Island(net) => {
+                    self.anchored.remove(&net);
                 }
                 Undo::Root(wire) => {
                     self.wires.remove(&wire);
@@ -206,6 +242,21 @@ impl<'a> Search<'a> {
                 .pins
                 .get(pin)
                 .ok_or_else(|| format!("{}: missing pin {pin}", site.name))?;
+            let island = *self
+                .island
+                .get(wire as usize)
+                .ok_or_else(|| format!("{}: pin {pin} outside the routing graph", site.name))?;
+            if let Some(&first) = self.anchored.get(&net) {
+                if island != self.island[first as usize] {
+                    return Err(format!(
+                        "net {net}: no path between wire {first} and {}.{pin} on wire {wire}",
+                        site.name
+                    ));
+                }
+            } else {
+                self.anchored.insert(net, wire);
+                self.trail.push(Undo::Island(net));
+            }
             if let Some(&owner) = self.terminals.get(&wire) {
                 if net != owner {
                     return Err(format!(
@@ -294,7 +345,7 @@ impl<'a> Search<'a> {
     }
 }
 
-pub(super) fn enumerate(problem: &Problem<'_>) -> SearchReport {
+pub(super) fn enumerate(problem: &Problem<'_>, work: &mut Trials) -> SearchReport {
     let mut result = SearchReport::default();
     let mut search = Search::new(problem);
     let first = if search.choices.is_empty() {
@@ -360,12 +411,18 @@ pub(super) fn enumerate(problem: &Problem<'_>) -> SearchReport {
         let choice = frame.next;
         frame.next += 1;
         let next = match frame.step {
-            Step::Site(rank) => search.place(rank, choice),
+            Step::Site(rank) => {
+                work.site += 1;
+                search.place(rank, choice)
+            }
             Step::Edge {
                 sink,
                 wire,
                 negative,
-            } => search.route(sink, wire, negative, choice),
+            } => {
+                work.edge += 1;
+                search.route(sink, wire, negative, choice)
+            }
             Step::Done => unreachable!(),
         };
         match next {

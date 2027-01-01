@@ -109,6 +109,7 @@ fn propose(
     rules: Option<&joint::Decisions<'_>>,
     seed: u64,
     solver: Option<Algorithm>,
+    work: &mut joint::Trials,
 ) -> Result<(joint::SearchReport, Option<Value>), String> {
     let (layout, stats) = match (solver, rules) {
         (None, Some(rules)) => {
@@ -117,6 +118,7 @@ fn propose(
                 problem.pins,
                 seed,
                 &problem.fabric.incoming,
+                work,
             )?;
             return Ok((search, None));
         }
@@ -193,6 +195,7 @@ pub(super) fn choose(
     let mut search_conflicts = Vec::new();
     let mut measurements = BTreeMap::new();
     let mut exhaustive = true;
+    let mut work = joint::Trials::default();
 
     // Generate copies lazily, including as recovery when no shared cover fits.
     let direct = covers.len();
@@ -215,7 +218,7 @@ pub(super) fn choose(
             circuit,
             pins,
         };
-        let (found, router) = match propose(&problem(), rules, seed, solver) {
+        let (found, router) = match propose(&problem(), rules, seed, solver, &mut work) {
             Ok(found) => found,
             Err(e) => {
                 conflicts.push(format!("{name}: {e}"));
@@ -337,6 +340,9 @@ pub(super) fn choose(
     result.report["mapping_failures"] = json!(conflicts);
     result.report["search_conflicts"] = Value::Array(search_conflicts);
     result.report["layouts_exhaustive"] = json!(exhaustive);
+    if solver.is_none() && rules.is_some() && !work.sampled {
+        result.report["search_trials"] = json!(work);
+    }
     let Some(winner) = result.winner else {
         return Err(format!("no eligible candidate: {}", result.report));
     };
