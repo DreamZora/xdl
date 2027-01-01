@@ -130,11 +130,17 @@ impl<'a> Occupancy<'a> {
     }
 
     fn step_cost(&self, edge: Edge) -> Option<u32> {
+        self.step_cost_with(edge, &self.fixed)
+    }
+
+    // A worker's table includes the same site commitments plus that
+    // tree's temporary switch settings. Walk the edge writes only once.
+    fn step_cost_with(&self, edge: Edge, fixed: &[u8]) -> Option<u32> {
         let load = &self.wires[edge.to as usize];
         let mut contested = load.users > 0;
         for &w in self.graph.settings(edge) {
             let addr = (w >> 1) as usize;
-            if self.fixed[addr] != 0 && self.fixed[addr] != setting(w) {
+            if fixed[addr] != 0 && fixed[addr] != setting(w) {
                 return None;
             }
             contested |= self.requests[addr][((w & 1) ^ 1) as usize] != 0;

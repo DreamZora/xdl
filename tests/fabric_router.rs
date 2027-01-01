@@ -316,3 +316,63 @@ fn adding_one_sink_can_require_reopening_a_previously_legal_selector() {
     assert_eq!(work.searched_sinks, 3);
     assert_eq!(c.image(&layout).unwrap(), [0x40]);
 }
+
+#[test]
+fn a_committed_selector_prevents_a_later_wave_of_avoidable_repairs() {
+    let mut c = Example::new(48);
+    for net in 0..16 {
+        let source = (3 * net) as Wire;
+        c.port(source, net, true);
+        c.port(source + 2, net, false);
+        if net < 8 {
+            c.switch(source, source + 2, false, &[1]);
+        } else {
+            c.switch(source, source + 2, false, &[0]);
+            c.switch(source, source + 1, false, &[1]);
+            c.switch(source + 1, source + 2, false, &[1]);
+        }
+    }
+    let fabric = Fabric::new(&c.device, &c.graph);
+    let problem = c.mapping(&fabric);
+    let mut reference = None;
+    for threads in [1, 2, 4, 8] {
+        let (layout, work) = BranchRouter { threads }
+            .propose_with_stats(&problem, 41)
+            .unwrap();
+        assert_eq!((work.searched_sinks, work.conflict_rounds), (16, 0));
+        for net in 0..16 {
+            assert_eq!(layout.routes[&net].len(), if net < 8 { 1 } else { 2 });
+        }
+        assert_eq!(c.image(&layout).unwrap(), [0x80]);
+        let result = (layout.routes, work);
+        if let Some(first) = &reference {
+            assert_eq!(&result, first);
+        } else {
+            reference = Some(result);
+        }
+    }
+}
+
+#[test]
+fn clearing_a_private_tree_does_not_clear_a_matching_site_write() {
+    let mut c = Example::new(5);
+    for net in 0..2 {
+        let source = (2 * net) as Wire;
+        c.port(source, net, true);
+        c.port(source + 1, net, false);
+    }
+    c.device.sites[0].writes.push(3);
+    c.switch(0, 1, false, &[3]);
+    c.switch(2, 3, false, &[2]);
+    c.switch(2, 4, false, &[5]);
+    c.switch(4, 3, false, &[5]);
+    let fabric = Fabric::new(&c.device, &c.graph);
+    for threads in [1, 2] {
+        let (layout, work) = BranchRouter { threads }
+            .propose_with_stats(&c.mapping(&fabric), 1)
+            .unwrap();
+        assert_eq!(layout.routes[&1], [(2, 1), (4, 0)]);
+        assert_eq!(work.conflict_rounds, 0);
+        assert_eq!(c.image(&layout).unwrap(), [0x60]);
+    }
+}

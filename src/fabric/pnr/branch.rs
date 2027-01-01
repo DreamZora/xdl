@@ -8,6 +8,7 @@ use crate::fabric::{
     Edge, Layout, Wire,
 };
 use std::collections::{HashMap, HashSet};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::thread;
 
 pub struct BranchRouter {
@@ -153,21 +154,32 @@ impl BranchRouter {
         }
         if !jobs.is_empty() || trees.iter().any(|tree| has_conflict(&usage, tree)) {
             let mut worker = Worker::new(&fabric.incoming, &usage);
-            if !jobs.is_empty() {
-                let salt = place::mix(seed);
-                for &i in &jobs {
-                    sort_sinks(&mut trees[i], salt);
-                }
-                let plans = speculate(&mut worker, &usage, &trees, &jobs, self.threads, stats)?;
+            let salt = place::mix(seed);
+            for &i in &jobs {
+                sort_sinks(&mut trees[i], salt);
+            }
+            // A small publication interval limits stale proposals. It is
+            // independent of thread count, including the single-thread run.
+            const BATCH: usize = 8;
+            let mut helpers: Vec<_> = (1..self.threads.min(jobs.len()).min(BATCH))
+                .map(|_| Worker::new(&fabric.incoming, &usage))
+                .collect();
+            let result = jobs.chunks(BATCH).try_for_each(|batch| {
+                let plans = speculate(&mut worker, &mut helpers, &usage, &trees, batch)?;
                 for (i, plan) in plans {
                     let tree = &mut trees[i];
-                    let route = plan.inspect_err(|_| worker.record(stats))?;
+                    let route = plan?;
                     usage.account(&tree.route, false);
                     tree.route = route;
                     usage.account(&tree.route, true);
                 }
+                Ok(())
+            });
+            for helper in helpers {
+                helper.record(stats);
             }
-            let result = negotiate(&mut worker, &mut usage, &mut trees, seed, stats);
+            let result =
+                result.and_then(|_| negotiate(&mut worker, &mut usage, &mut trees, seed, stats));
             worker.record(stats);
             result?;
         }
@@ -304,49 +316,41 @@ fn negotiate(
 
 type Plan = (usize, Result<Vec<Hop>, String>);
 
-// Trees are in decreasing fanout order. Stripe that order across workers,
-// then merge in original order, including failures. Geometry alone cannot
-// prove disjointness: distant switches can require opposite values of a bit.
+// Start the largest trees first, then let each worker take the next
+// available net. Only dispatch is dynamic: every plan reads the same
+// snapshot and the coordinator commits in original order, including errors.
 fn speculate(
     main: &mut Worker<'_>,
+    helpers: &mut [Worker<'_>],
     usage: &Occupancy<'_>,
     trees: &[Tree],
     jobs: &[usize],
-    threads: usize,
-    stats: &mut RouteStats,
 ) -> Result<Vec<Plan>, String> {
-    let count = threads.min(jobs.len());
-    let partition = |worker: &mut Worker<'_>, rank: usize| {
-        jobs.iter()
-            .skip(rank)
-            .step_by(count)
-            .map(|&i| {
-                let tree = &trees[i];
-                (i, worker.connect(usage, tree, &tree.route))
-            })
-            .collect::<Vec<_>>()
+    let count = jobs.len().min(helpers.len() + 1);
+    let next = AtomicUsize::new(count);
+    let partition = |worker: &mut Worker<'_>, mut rank: usize| {
+        let mut plans = Vec::new();
+        while let Some(&i) = jobs.get(rank) {
+            let tree = &trees[i];
+            plans.push((i, worker.connect(usage, tree, &tree.route)));
+            rank = next.fetch_add(1, Ordering::Relaxed);
+        }
+        plans
     };
     if count == 1 {
         return Ok(partition(main, 0));
     }
-    let index = main.incoming;
     thread::scope(|scope| {
         let mut tasks = Vec::new();
-        for rank in 1..count {
+        for (i, worker) in helpers[..count - 1].iter_mut().enumerate() {
             let task = thread::Builder::new()
-                .spawn_scoped(scope, move || {
-                    let mut worker = Worker::new(index, usage);
-                    let plans = partition(&mut worker, rank);
-                    (plans, worker)
-                })
+                .spawn_scoped(scope, move || partition(worker, i + 1))
                 .map_err(|e| format!("routing worker: {e}"))?;
             tasks.push(task);
         }
         let mut plans = partition(main, 0);
         for task in tasks {
-            let (other, worker) = task.join().map_err(|_| "routing worker panicked")?;
-            worker.record(stats);
-            plans.extend(other);
+            plans.extend(task.join().map_err(|_| "routing worker panicked")?);
         }
         plans.sort_unstable_by_key(|&(i, _)| i);
         Ok(plans)
@@ -354,7 +358,6 @@ fn speculate(
 }
 
 struct Worker<'a> {
-    incoming: &'a Incoming<'a>,
     search: Search<'a>,
     phases: Vec<u8>,
     trunk: Vec<Wire>,
@@ -382,12 +385,7 @@ impl TreeView for PrivateTree<'_> {
     }
 
     fn cost(&self, edge: Edge) -> Option<u32> {
-        for &w in self.usage.graph.settings(edge) {
-            if self.writes[(w >> 1) as usize] == setting(w ^ 1) {
-                return None;
-            }
-        }
-        self.usage.step_cost(edge)
+        self.usage.step_cost_with(edge, self.writes)
     }
 }
 
@@ -395,11 +393,10 @@ impl<'a> Worker<'a> {
     fn new(incoming: &'a Incoming<'a>, usage: &Occupancy<'_>) -> Self {
         let wires = usage.wires.len();
         Self {
-            incoming,
             search: Search::new(incoming, wires),
             phases: vec![0; wires],
             trunk: Vec::new(),
-            writes: vec![0; usage.fixed.len()],
+            writes: usage.fixed.clone(),
             touched: Vec::new(),
             searched: 0,
             retries: 0,
@@ -421,8 +418,10 @@ impl<'a> Worker<'a> {
             self.trunk.push(edge.to);
             for &w in usage.graph.settings(edge) {
                 let addr = (w >> 1) as usize;
-                self.writes[addr] = setting(w);
-                self.touched.push(addr);
+                if self.writes[addr] == 0 {
+                    self.writes[addr] = setting(w);
+                    self.touched.push(addr);
+                }
             }
         }
     }
