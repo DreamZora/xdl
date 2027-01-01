@@ -1,0 +1,7 @@
+{
+  "top": "capture",
+  "checks": {
+    "capture.held": ["next", 8, ["origin", "side"]],
+    "capture.echo": ["drive", 8, ["origin", "held"]]
+  }
+}

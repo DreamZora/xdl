@@ -1,0 +1,36 @@
+import std.stream
+
+module frame_path(
+    in clk: clock, in rst: reset,
+    sink src: Ports @tx, in last: uint[2] @tx, out grant: uint[2] @tx,
+    source dst: Link @tx
+) {
+    array Patch[2, 3]: uint[2]
+    struct Reading { mark: uint[2], cells: Patch }
+    struct Beat { last: bit, data: Reading }
+    array Lanes[2]: Reading
+    interface Ports { out data: Lanes, out valid: uint[2], in ready: uint[2] }
+    interface Link { out data: Beat, out valid: bit, in ready: bit }
+    domain tx = rising(clk) reset sync high(rst)
+
+    sync tx {
+        for i in 2 {
+            let offer[i] = Beat(last = bit_at(last, i), data = src.data[i])
+            inst slot[i] = stream.cut[T = Beat, MODE = 2](
+                clk = clk, rst = rst, src.data = offer[i], src.valid = bit_at(src.valid, i),
+                dst.ready = bit_at(pick.src.ready, i))
+            let held[i] = slot[i].dst.data.data
+            let tail[i] = slot[i].dst.data.last
+        }
+        inst pick = stream.group_arbiter[T = Reading, N = 2](
+            clk = clk, rst = rst, src.data = array_collect(Lanes, held),
+            src.valid = cat(slot[1].dst.valid, slot[0].dst.valid),
+            last = cat(tail[1], tail[0]), dst.ready = store.src.ready)
+        let selected = Beat(last = pick.final_item, data = pick.dst.data)
+        inst store = stream.ram_fifo[T = Beat, D = 3](
+            clk = clk, rst = rst, src.data = selected, src.valid = pick.dst.valid)
+        connect store.dst -> dst
+        drive grant = pick.grant
+        drive src.ready = cat(slot[1].src.ready, slot[0].src.ready)
+    }
+}

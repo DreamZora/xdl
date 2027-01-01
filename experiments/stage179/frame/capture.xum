@@ -1,0 +1,38 @@
+module capture[M: pos = 2](
+    in clk: clock, in rst: reset,
+    in samples: Lanes @tx, in valid: uint[2] @tx, in last: uint[2] @tx,
+    in take: bit @tx, in side: uint[8] @tx,
+    out ready: uint[2] @tx, out grant: uint[2] @tx,
+    out word: uint[$packed_width(Reading)] @tx, out active: bit @tx, out final_item: bit @tx,
+    out mark: uint[M] @tx, out corner: uint[2] @tx, out frame_sum: uint[8] @tx, out echo: uint[8] @tx
+) {
+    array Patch[2, 3]: uint[2]
+    struct Reading { mark: uint[M], cells: Patch }
+    array Lanes[2]: Reading
+    domain tx = rising(clk) reset sync high(rst)
+
+    sync tx {
+        reg partial: uint[8] = 0
+        reg held: uint[8] = 0
+        inst left = producer(value = samples[0])
+        inst right = producer(value = samples[1])
+        let offers = array_of(Lanes, left.dst.data, right.dst.data)
+        inst path = frame_path(clk = clk, rst = rst, src.data = offers,
+            src.valid = valid, last = last, dst.ready = take)
+        let item = path.dst.data
+        let pixels = item.data.cells
+        let raw = pack(item.data)
+        let total = partial +% slice(raw, 7, 0)
+        next held = side
+        next partial = (path.dst.valid & take) ? (item.last ? 0 : total) : partial
+        drive ready = path.src.ready
+        drive grant = path.grant
+        drive word = raw
+        drive active = path.dst.valid
+        drive final_item = item.last
+        drive mark = item.data.mark
+        drive corner = pixels[1][0]
+        drive frame_sum = item.last ? total : 0
+        drive echo = held
+    }
+}

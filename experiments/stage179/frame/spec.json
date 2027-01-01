@@ -1,0 +1,12 @@
+{
+  "top": "frame_path",
+  "chain": {
+    "payload": {"source": "producer.xum", "port": "dst.data"},
+    "clock": "clk", "reset": "rst", "max_state": 113,
+    "steps": [
+      {"name": "spill", "component": "std.stream.cut", "params": {"MODE": 2}, "max_state": 36},
+      {"name": "pick", "component": "std.stream.group_arbiter", "lanes": 2, "max_state": 3},
+      {"name": "store", "component": "std.stream.ram_fifo", "params": {"D": 3}, "max_state": 74}
+    ]
+  }
+}

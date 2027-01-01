@@ -1,0 +1,6 @@
+module producer(in value: Reading, source dst: Sample) {
+    array Patch[2, 3]: uint[2]
+    struct Reading { mark: uint[2], cells: Patch }
+    interface Sample { out data: Reading }
+    drive dst.data = value
+}
