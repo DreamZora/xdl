@@ -18,6 +18,8 @@
 
 ## 在 Actions 运行
 
+在 CI 手动选 `validation=devices` 并行检查[三个新目标的公开输入](../../experiments/stage194/targets/README.md)和 [YADAN 数字接口](../../experiments/stage194/eg4/README.md)。两个作业不运行 TD，不连接板卡。保留同修订的 Linux 程序七天，供受控的同机对照使用。仅检查物理后端接口时用 `validation=pir`。
+
 [Boardless FPGA cross-checks](../workflows/targets.yml) 只接受手动触发和其他工作流的显式调用。选定已审阅的分支和范围：
 
 ```sh
