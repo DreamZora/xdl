@@ -1,0 +1,386 @@
+{
+  "part": "ccgm1a1",
+  "workload": "masked_bank",
+  "checks": [
+    {
+      "solver": "negotiated",
+      "seed": 1,
+      "physical": {
+        "resources": {
+          "clock": 1,
+          "input": 34,
+          "dff": 11,
+          "ram_hold_2048x10": 1,
+          "output": 20,
+          "lut": 26
+        },
+        "occupied": 189,
+        "paths": {
+          "wires": 1510,
+          "switches": 1428,
+          "records": 7003384,
+          "sinks": 128,
+          "other_active_inputs": 0,
+          "switches_without_delay": 365
+        },
+        "bits": 6166960,
+        "explicit_bits": 26544,
+        "image_bytes": 49456,
+        "image_sha256": "679d42dc15944e89ea8711a0c5644ea5c2c4bf418b9656dcc4449154e897d9cf"
+      },
+      "timing": {
+        "case": "masked_bank",
+        "seed": 1,
+        "period_ps": 100000,
+        "coverage": {
+          "routes": 128,
+          "missing_routes": 47,
+          "arcs": 172,
+          "missing_arcs": 0,
+          "paths": 92,
+          "missing_paths": 49,
+          "negative_slack": 0,
+          "unconstrained": 20,
+          "classes": {
+            "clock": 12,
+            "input": 49,
+            "same_clock": 11,
+            "output": 20
+          },
+          "covered_steps": 446
+        },
+        "statuses": {
+          "clock_route": 12,
+          "missing_delay": 49,
+          "estimated": 11,
+          "unconstrained": 20
+        },
+        "image_sha256": "679d42dc15944e89ea8711a0c5644ea5c2c4bf418b9656dcc4449154e897d9cf",
+        "layout_sha256": "af9379159f6ba69fbe8abc492e8255d80a9c7fd6058fbf0422f0ebb51f37f3d6",
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "same_clock_estimated": 11,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock_ps": 14849
+      }
+    },
+    {
+      "solver": "negotiated",
+      "seed": 7,
+      "physical": {
+        "resources": {
+          "clock": 1,
+          "input": 34,
+          "dff": 11,
+          "ram_hold_2048x10": 1,
+          "output": 20,
+          "lut": 26
+        },
+        "occupied": 189,
+        "paths": {
+          "wires": 1513,
+          "switches": 1431,
+          "records": 7003384,
+          "sinks": 128,
+          "other_active_inputs": 0,
+          "switches_without_delay": 363
+        },
+        "bits": 6166960,
+        "explicit_bits": 26559,
+        "image_bytes": 48130,
+        "image_sha256": "b4a19245263face32d8c3c5e3107a62dc64ac42097cec0f4940814fe1491f0f7"
+      },
+      "timing": {
+        "case": "masked_bank",
+        "seed": 7,
+        "period_ps": 100000,
+        "coverage": {
+          "routes": 128,
+          "missing_routes": 47,
+          "arcs": 172,
+          "missing_arcs": 0,
+          "paths": 92,
+          "missing_paths": 49,
+          "negative_slack": 0,
+          "unconstrained": 20,
+          "classes": {
+            "clock": 12,
+            "input": 49,
+            "same_clock": 11,
+            "output": 20
+          },
+          "covered_steps": 427
+        },
+        "statuses": {
+          "clock_route": 12,
+          "missing_delay": 49,
+          "estimated": 11,
+          "unconstrained": 20
+        },
+        "image_sha256": "b4a19245263face32d8c3c5e3107a62dc64ac42097cec0f4940814fe1491f0f7",
+        "layout_sha256": "c411a25f4068e4ec410668e49ade9af4da929f25ffbc70617227047986d28677",
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "same_clock_estimated": 11,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock_ps": 14334
+      }
+    },
+    {
+      "solver": "negotiated",
+      "seed": 41,
+      "physical": {
+        "resources": {
+          "clock": 1,
+          "input": 34,
+          "dff": 11,
+          "ram_hold_2048x10": 1,
+          "output": 20,
+          "lut": 26
+        },
+        "occupied": 189,
+        "paths": {
+          "wires": 1511,
+          "switches": 1429,
+          "records": 7003384,
+          "sinks": 128,
+          "other_active_inputs": 0,
+          "switches_without_delay": 368
+        },
+        "bits": 6166960,
+        "explicit_bits": 26536,
+        "image_bytes": 48904,
+        "image_sha256": "a4f3c4822c7725fe4435231edb012eb4faf2927595dd8e66445c95ede25c8166"
+      },
+      "timing": {
+        "case": "masked_bank",
+        "seed": 41,
+        "period_ps": 100000,
+        "coverage": {
+          "routes": 128,
+          "missing_routes": 47,
+          "arcs": 172,
+          "missing_arcs": 0,
+          "paths": 92,
+          "missing_paths": 49,
+          "negative_slack": 0,
+          "unconstrained": 20,
+          "classes": {
+            "clock": 12,
+            "input": 49,
+            "same_clock": 11,
+            "output": 20
+          },
+          "covered_steps": 446
+        },
+        "statuses": {
+          "clock_route": 12,
+          "missing_delay": 49,
+          "estimated": 11,
+          "unconstrained": 20
+        },
+        "image_sha256": "a4f3c4822c7725fe4435231edb012eb4faf2927595dd8e66445c95ede25c8166",
+        "layout_sha256": "2c4bd06e5895485f192924ff0a1b20166a6971eabcf7cd133ac43bf425e70d59",
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "same_clock_estimated": 11,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock_ps": 15274
+      }
+    },
+    {
+      "solver": "branch",
+      "seed": 1,
+      "physical": {
+        "resources": {
+          "clock": 1,
+          "input": 34,
+          "dff": 11,
+          "ram_hold_2048x10": 1,
+          "output": 20,
+          "lut": 26
+        },
+        "occupied": 189,
+        "paths": {
+          "wires": 1515,
+          "switches": 1433,
+          "records": 7003384,
+          "sinks": 128,
+          "other_active_inputs": 0,
+          "switches_without_delay": 364
+        },
+        "bits": 6166960,
+        "explicit_bits": 26556,
+        "image_bytes": 47807,
+        "image_sha256": "02b8e4181f94a5fa25e6de4ab6c7b0c33971aaafbf41296b493e640dce366669"
+      },
+      "timing": {
+        "case": "masked_bank",
+        "seed": 1,
+        "period_ps": 100000,
+        "coverage": {
+          "routes": 128,
+          "missing_routes": 47,
+          "arcs": 172,
+          "missing_arcs": 0,
+          "paths": 92,
+          "missing_paths": 49,
+          "negative_slack": 0,
+          "unconstrained": 20,
+          "classes": {
+            "clock": 12,
+            "input": 49,
+            "same_clock": 11,
+            "output": 20
+          },
+          "covered_steps": 453
+        },
+        "statuses": {
+          "clock_route": 12,
+          "missing_delay": 49,
+          "estimated": 11,
+          "unconstrained": 20
+        },
+        "image_sha256": "02b8e4181f94a5fa25e6de4ab6c7b0c33971aaafbf41296b493e640dce366669",
+        "layout_sha256": "f40a96727ccde34ddc33262d1fa2d1d3c7cb39ff5e876f0960a19ebd276fc677",
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "same_clock_estimated": 11,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock_ps": 15185
+      }
+    },
+    {
+      "solver": "branch",
+      "seed": 7,
+      "physical": {
+        "resources": {
+          "clock": 1,
+          "input": 34,
+          "dff": 11,
+          "ram_hold_2048x10": 1,
+          "output": 20,
+          "lut": 26
+        },
+        "occupied": 189,
+        "paths": {
+          "wires": 1506,
+          "switches": 1424,
+          "records": 7003384,
+          "sinks": 128,
+          "other_active_inputs": 0,
+          "switches_without_delay": 359
+        },
+        "bits": 6166960,
+        "explicit_bits": 26549,
+        "image_bytes": 48370,
+        "image_sha256": "4c8e773ee8cbb53b388f2f9e737030f1fad8134cb14e129adefb7aa0d16f534b"
+      },
+      "timing": {
+        "case": "masked_bank",
+        "seed": 7,
+        "period_ps": 100000,
+        "coverage": {
+          "routes": 128,
+          "missing_routes": 47,
+          "arcs": 172,
+          "missing_arcs": 0,
+          "paths": 92,
+          "missing_paths": 49,
+          "negative_slack": 0,
+          "unconstrained": 20,
+          "classes": {
+            "clock": 12,
+            "input": 49,
+            "same_clock": 11,
+            "output": 20
+          },
+          "covered_steps": 425
+        },
+        "statuses": {
+          "clock_route": 12,
+          "missing_delay": 49,
+          "estimated": 11,
+          "unconstrained": 20
+        },
+        "image_sha256": "4c8e773ee8cbb53b388f2f9e737030f1fad8134cb14e129adefb7aa0d16f534b",
+        "layout_sha256": "fa484815eebc9adb90378206a3cbdfc517e9c595bc3aafde57291fbcbf282ac4",
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "same_clock_estimated": 11,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock_ps": 14688
+      }
+    },
+    {
+      "solver": "branch",
+      "seed": 41,
+      "physical": {
+        "resources": {
+          "clock": 1,
+          "input": 34,
+          "dff": 11,
+          "ram_hold_2048x10": 1,
+          "output": 20,
+          "lut": 26
+        },
+        "occupied": 189,
+        "paths": {
+          "wires": 1516,
+          "switches": 1434,
+          "records": 7003384,
+          "sinks": 128,
+          "other_active_inputs": 0,
+          "switches_without_delay": 370
+        },
+        "bits": 6166960,
+        "explicit_bits": 26543,
+        "image_bytes": 48451,
+        "image_sha256": "bf195bed8ad8dfadb5972e1b8eff5f9da11fbfea5e4775eae3b04ec83ca699e0"
+      },
+      "timing": {
+        "case": "masked_bank",
+        "seed": 41,
+        "period_ps": 100000,
+        "coverage": {
+          "routes": 128,
+          "missing_routes": 47,
+          "arcs": 172,
+          "missing_arcs": 0,
+          "paths": 92,
+          "missing_paths": 49,
+          "negative_slack": 0,
+          "unconstrained": 20,
+          "classes": {
+            "clock": 12,
+            "input": 49,
+            "same_clock": 11,
+            "output": 20
+          },
+          "covered_steps": 448
+        },
+        "statuses": {
+          "clock_route": 12,
+          "missing_delay": 49,
+          "estimated": 11,
+          "unconstrained": 20
+        },
+        "image_sha256": "bf195bed8ad8dfadb5972e1b8eff5f9da11fbfea5e4775eae3b04ec83ca699e0",
+        "layout_sha256": "570049adec9caf7d21e8ef5f877a3a68bef0855ac0677d3d855c540a0b427930",
+        "switches_sha256": "3161efd108acb528ac59939a8dc2675e087fddad97e279f3387159aa56b7ae7d",
+        "same_clock_estimated": 11,
+        "same_clock_missing": 0,
+        "same_clock_negative_slack": 0,
+        "missing_arcs_by_type": {},
+        "worst_complete_same_clock_ps": 15421
+      }
+    }
+  ],
+  "signoff": "not_verified",
+  "board": "not_run"
+}

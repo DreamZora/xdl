@@ -1,0 +1,2 @@
+PASS samples=4125
+bench.v:94: $finish called at 412500000 (1ps)
