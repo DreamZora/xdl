@@ -219,7 +219,7 @@ class Blink(clkHz: Int = 50000000, blinkHz: Int = 2) extends Component {
 
 - **設計**　[時脈與重設](docs/clocking.md) · [記憶體與跨域](docs/storage.md)
 - **除錯**　[等寬誤接範例](experiments/hdl_history/README.md) · [追蹤寫入](docs/stage-161.md)
-- **交付**　[固定版 RTL](docs/stage-170.md) · [可調參數 SV](docs/stage-171.md)
+- **交付**　[固定版 RTL](docs/stage-170.md) · [可調參數 SV](docs/stage-180.md) · [原生位元流](docs/stage-183.md#对同一份电路换目标)
 - **工具**　[編輯器](docs/stage-162.md) · [Xumi 技能](.agents/skills/xumi/SKILL.md)
 
 ---

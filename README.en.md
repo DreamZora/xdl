@@ -219,7 +219,7 @@ The [Xumi library](experiments/hdl_stream/README.md) (std) used one fewer logic 
 
 - **Design**　[Clocks and resets](docs/clocking.md) · [Memory and CDC](docs/storage.md)
 - **Debug**　[Swapped bits](experiments/hdl_history/README.md) · [Trace a write](docs/stage-161.md)
-- **Export**　[Fixed RTL](docs/stage-170.md) · [Parametric SV](docs/stage-171.md)
+- **Export**　[Fixed RTL](docs/stage-170.md) · [Parametric SV](docs/stage-180.md) · [Native bitstreams](docs/stage-183.md#对同一份电路换目标)
 - **Tools**　[Editor](docs/stage-162.md) · [Xumi skill](.agents/skills/xumi/SKILL.md)
 
 ---
