@@ -12,8 +12,11 @@ pub(super) type Range = [u32; 2];
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct ClockPlan {
+    #[serde(default, deserialize_with = "crate::fabric::unique_pins")]
     pub(super) releases: BTreeMap<String, Release>,
+    #[serde(default, deserialize_with = "crate::fabric::unique_pins")]
     pub(super) references_hz: BTreeMap<String, u64>,
+    #[serde(default, deserialize_with = "crate::fabric::unique_pins")]
     pub(super) events: BTreeMap<String, Vec<Event>>,
 }
 

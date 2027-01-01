@@ -214,6 +214,8 @@ fn independent_min_max_and_pulse_checks_are_required_in_every_corner() {
     let both = design.report();
     assert_eq!(both["scenarios"]["status"], "violated");
     assert_eq!(both["scenarios"]["negative_slack"], 1);
+    assert_eq!(both["scenarios"]["worst_known"]["slack_ps"], "-1");
+    assert_eq!(both["scenarios"]["worst_known"]["corner"], "fast");
     assert_eq!(row(&both, "fast", "end", "setup")["slack_ps"], "104");
     assert_eq!(row(&both, "fast", "end", "hold")["slack_ps"], "-1");
     let metrics = objectives(&both).unwrap();
@@ -618,6 +620,8 @@ fn pll_checks_every_physical_output_pfd_vco_and_feedback() {
 
 #[test]
 fn stop_switch_gate_and_reset_use_independent_time() {
+    let duplicate = r#"{"references_hz":{"A":100000000,"A":200000000}}"#;
+    assert!(serde_json::from_str::<xumi::fabric::timing::ClockPlan>(duplicate).is_err());
     let (mut design, ir) = controller();
     design.bindings["clock_plan"]["references_hz"]["alt"] = json!(100000000);
     design.bindings["clock_plan"]["events"] = json!({"unit":[
@@ -652,4 +656,68 @@ fn stop_switch_gate_and_reset_use_independent_time() {
     design.bindings["scenarios"]["network"]["banks"]["alt"] = json!("a");
     design.bindings["scenarios"]["network"]["controllers"]["unit"]["dynamic"] = json!(false);
     assert!(design.run(&ir).unwrap_err().contains("cannot switch"));
+}
+
+#[test]
+fn product_missing_high_bit_arc_does_not_hide_the_other_outputs() {
+    let mut design = Fixture::new();
+    design.bindings["modes"]["product"] = json!({
+        "kind":"product:u2xu2","ports":{"A0":"a","A1":"b","B0":"c","B1":"d",
+            "Q0":"z0","Q1":"z1","Q2":"z2","Q3":"z3"},"timing":{}
+    });
+    for pin in ["a", "b", "c", "d"] {
+        design.bindings["scenarios"]["corners"]["slow"]["cells"]["product"]["comb"][pin] =
+            json!({"z0":[2,8],"z1":[3,9],"z2":[4,10],"z3":[5,11]});
+    }
+    for index in 0..4 {
+        design.cell(
+            "receive",
+            &format!("d[{index}]"),
+            &[],
+            &[("O", index, index as u32)],
+        );
+        design.cell(
+            "send",
+            &format!("q[{index}]"),
+            &[("I", index + 4, index as u32 + 4)],
+            &[],
+        );
+    }
+    design.cell(
+        "product",
+        "multiply",
+        &[("A0", 0, 0), ("A1", 1, 1), ("B0", 2, 2), ("B1", 3, 3)],
+        &[("Q0", 4, 4), ("Q1", 5, 5), ("Q2", 6, 6), ("Q3", 7, 7)],
+    );
+    let ir = xumi::compile_with_timing(
+        "ports.xum",
+        "module ports(in clk: clock, in d: uint[4], out q: uint[4]) { drive q = d }",
+        &Default::default(),
+        &[(
+            "ports.xumt",
+            "timing for ports {
+           clock clk = 100MHz
+           input d relative rising(clk) min 0ps max 0ps
+           output q relative rising(clk) min 0ps max 0ps
+        }",
+        )],
+    )
+    .unwrap()
+    .timing;
+    let ok = design.run(&ir).unwrap();
+    assert_eq!(row(&ok, "slow", "q[0]", "setup")["slack_ps"], "9971");
+    assert_eq!(row(&ok, "slow", "q[3]", "setup")["slack_ps"], "9968");
+    design.bindings["scenarios"]["corners"]["slow"]["cells"]["product"]["comb"]["b"]
+        .as_object_mut()
+        .unwrap()
+        .remove("z3");
+    let bad = design.run(&ir).unwrap();
+    assert_eq!(
+        row(&bad, "slow", "q[0]", "setup"),
+        row(&ok, "slow", "q[0]", "setup")
+    );
+    assert_eq!(bad["scenarios"]["status"], "incomplete");
+    let missing = objectives(&bad).unwrap().missing;
+    assert_eq!(missing.len(), 2);
+    assert!(missing.iter().all(|message| message.contains("A1->Q3")));
 }

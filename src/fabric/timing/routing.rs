@@ -49,12 +49,12 @@ pub(super) struct Route<'a> {
     pub switches: usize,
     pub missing: Vec<Hop>,
     pub covered: Vec<(Hop, Hop)>,
-    #[serde(skip)]
-    pub hops: Vec<Hop>,
 }
 
 pub(super) struct Wiring<'a> {
     pub routes: Vec<Route<'a>>,
+    /// Only requested when binding per-corner switch tables.
+    pub paths: Vec<Vec<Hop>>,
     pub clocks: BTreeMap<Net, &'a str>,
     pub sinks: Vec<BTreeMap<&'a str, usize>>,
 }
@@ -72,6 +72,7 @@ impl<'a> Wiring<'a> {
         let mut drivers = BTreeMap::new();
         let mut previous = HashMap::new();
         let mut routes = Vec::new();
+        let mut paths = Vec::new();
         let mut sinks = vec![BTreeMap::new(); circuit.cells.len()];
         let wire_at = |index: usize, pin: &str| {
             layout
@@ -142,6 +143,9 @@ impl<'a> Wiring<'a> {
                     }
                 }
                 sinks[index].insert(pin.as_str(), routes.len());
+                if keep_hops {
+                    paths.push(steps.iter().map(|s| s.hop).collect());
+                }
                 routes.push(Route {
                     net,
                     from,
@@ -151,11 +155,6 @@ impl<'a> Wiring<'a> {
                     wire,
                     delay_ps: missing.is_empty().then_some(delay),
                     switches: steps.len(),
-                    hops: if keep_hops {
-                        steps.iter().map(|s| s.hop).collect()
-                    } else {
-                        Vec::new()
-                    },
                     missing,
                     covered,
                 });
@@ -163,6 +162,7 @@ impl<'a> Wiring<'a> {
         }
         Ok(Self {
             routes,
+            paths,
             clocks,
             sinks,
         })

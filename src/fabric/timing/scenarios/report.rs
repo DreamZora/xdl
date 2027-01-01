@@ -102,6 +102,7 @@ pub(super) struct Summary {
     count: usize,
     negative: usize,
     missing: usize,
+    worst: Option<(Ps, String, String)>,
 }
 
 impl Summary {
@@ -111,11 +112,14 @@ impl Summary {
         self.negative += evidence.negative;
         let mut domains = Vec::new();
         for ((clock, check), endpoints) in evidence.domains {
-            let (target, worst) = endpoints.iter().min_by_key(|(_, s)| *s).unwrap();
+            let (worst, target) = endpoints.values().min().unwrap();
+            if self.worst.as_ref().is_none_or(|(old, _, _)| worst < old) {
+                self.worst = Some((worst.clone(), name.into(), target.clone()));
+            }
             let tns: Ps = endpoints
                 .values()
+                .map(|(value, _)| value)
                 .filter(|s| s.is_negative())
-                .cloned()
                 .sum();
             domains.push(json!({"clock": clock,"check":check,"endpoints":endpoints.len(),
                 "worst_ps":worst.to_string(),"total_negative_ps":tns.to_string(),"limiting_target":target}));
@@ -137,17 +141,24 @@ impl Summary {
         } else {
             "met"
         };
-        json!({"status":status,"reference":"propagated_clock","checks":self.count,
+        let limiting = self.worst.map(|(value, corner, target)| {
+            json!({"slack_ps":value.to_string(),"corner":corner,"target":target})
+        });
+        json!({"status":status,"reference":"propagated_clock","checks":self.count,"worst_known":limiting,
             "negative_slack":self.negative,"missing":self.missing,"corners":self.corners})
     }
 }
+
+// A receiver has one contribution to TNS per check and clock, even when
+// two different launch edges require two optimization targets.
+type Endpoints = BTreeMap<(String, String), (Ps, String)>;
 
 #[derive(Default)]
 pub(super) struct Evidence {
     rows: Vec<Value>,
     missing: usize,
     negative: usize,
-    domains: BTreeMap<(String, &'static str), BTreeMap<String, Ps>>,
+    domains: BTreeMap<(String, &'static str), Endpoints>,
     routes: Vec<super::Window>,
 }
 
@@ -185,10 +196,10 @@ impl Evidence {
                 .domains
                 .entry((row.clock.unwrap().into(), row.kind))
                 .or_default()
-                .entry(target.clone())
-                .or_insert_with(|| slack.clone());
-            if slack < worst {
-                *worst = slack.clone();
+                .entry((row.endpoint.into(), row.pin.into()))
+                .or_insert_with(|| (slack.clone(), target.clone()));
+            if slack < &worst.0 {
+                *worst = (slack.clone(), target.clone());
             }
         }
         let missing = if row.missing.is_empty() {

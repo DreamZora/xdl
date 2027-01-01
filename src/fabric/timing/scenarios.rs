@@ -91,9 +91,9 @@ pub fn analyze_bound(
         .map(|switch| ((switch.from, switch.index), switch))
         .collect();
     let mut routes = Vec::new();
-    for route in &wiring.routes {
-        let mut path = Vec::new();
-        for &(from, index) in &route.hops {
+    for hops in &wiring.paths {
+        let mut path = Vec::with_capacity(hops.len());
+        for &(from, index) in hops {
             let switch = names.get(&(from, index)).ok_or("missing switch binding")?;
             let edge = graph.edges[from as usize][index];
             if edge.to != switch.to {
