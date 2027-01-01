@@ -1,0 +1,45 @@
+{
+  "revision": "b8ab4de228d66c9a0e567cd8a65fa599132eaa0a687b9497fcff4b13867651ed",
+  "family": "ice40",
+  "modes": {
+    "A": "negotiated",
+    "R": "negotiated",
+    "B": "branch-1",
+    "S": "branch-1",
+    "P": "branch-2"
+  },
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "windows": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "uname": [
+    "Linux",
+    "runnervmtxfie",
+    "7.0.0-1024-azure",
+    "#25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026",
+    "x86_64",
+    ""
+  ],
+  "python": "3.14.4",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\nLLVM version: 23.1.1",
+  "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+  "xumi": "xumi 0.1.0-alpha.1",
+  "bwrap": "bubblewrap 0.11.1",
+  "time": "time (GNU Time) UNKNOWN",
+  "data_sources": "Ubuntu resolute fpga-icestorm-chipdb=0~20250207git7fbf8c0+dfsg1-1build1\nConverter tree: 6d3e383636b50c17e112608afa3e27c75a9cd90d2cb75c29e25d16d1a6c8154e\n",
+  "rounds": 9,
+  "seeds": [
+    1,
+    7,
+    41
+  ],
+  "resident": "not_run",
+  "board": "not_run"
+}
