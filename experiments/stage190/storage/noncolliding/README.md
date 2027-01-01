@@ -50,3 +50,12 @@ xumi implement "$d/split.xum" --device-data "$d" --image "DATA=$d/rows.hex" \
 [映射和隔离输入回归](../../../../tests/fabric_storage.rs)：Actions 选 `validation=pir`。
 [两套隔离交付](../../../through197/kits/README.md#互斥读写)：选 `validation=physical-kits`，
 检查 `physical/features/noncolliding.json`。两种读法都要确认 RE、WE 分别计时。
+
+## 首次实现复验
+
+[Actions 53197271154](https://github.com/DreamZora/xumi/actions/runs/53197271154/job/164736060100)
+在 `c2b4f7f7` 通过三项新增回归。读旧、读新各自拒绝可能同时有效的写法与全零掩码反例，
+恢复后均读回 `a9 74 01`，两使能各有建立、保持检查，共 38 项。等宽分银行允许不同行并行，
+同一工程有读旧保证的候选不会因另一个模式不保证读值而被淘汰；18→9 在加入同步复位后
+仍能证明以写行号排除冲突的写法，误比较窄地址低 9 位或只写另一半字均被拒绝。
+18→9 的本项检查只到映射；完整镜像回放使用上面的 4→2 直连器件。
