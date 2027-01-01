@@ -49,6 +49,8 @@ pub(super) struct Route<'a> {
     pub switches: usize,
     pub missing: Vec<Hop>,
     pub covered: Vec<(Hop, Hop)>,
+    #[serde(skip)]
+    pub hops: Vec<Hop>,
 }
 
 pub(super) struct Wiring<'a> {
@@ -63,6 +65,7 @@ impl<'a> Wiring<'a> {
         graph: &Graph,
         circuit: &'a Circuit,
         layout: &Layout,
+        keep_hops: bool,
     ) -> Result<Self, String> {
         let index = Index::read(graph, &device.timing.composite)?;
         let mut clocks = BTreeMap::new();
@@ -148,6 +151,11 @@ impl<'a> Wiring<'a> {
                     wire,
                     delay_ps: missing.is_empty().then_some(delay),
                     switches: steps.len(),
+                    hops: if keep_hops {
+                        steps.iter().map(|s| s.hop).collect()
+                    } else {
+                        Vec::new()
+                    },
                     missing,
                     covered,
                 });

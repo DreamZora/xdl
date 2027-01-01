@@ -1,9 +1,11 @@
-//! Maximum data delay on the routed design. The clock network is inventoried
-//! separately: a common ideal reference is not a measured clock skew.
+//! Routed timing. The v1 report uses an ideal reference. Optional device
+//! scenarios add independent early/late propagation and actual clock paths.
 mod composite;
 pub use composite::Composite;
 mod paths;
 mod routing;
+mod scenarios;
+pub use scenarios::{analyze_bound, objectives, Objectives, Scenarios};
 
 use super::{Cell, Circuit, Device, Graph, Layout, Net, Wire};
 use crate::timing::TimingIr;
@@ -62,41 +64,67 @@ fn clock_pin(cell: &Cell, pin: &str) -> Option<&'static str> {
     }
 }
 
+fn logic(kind: &str) -> bool {
+    kind == "lut" || kind.starts_with("truth:")
+}
+
 fn is_clock(pin: &str) -> bool {
     matches!(pin, "CLK" | "RCLK" | "WCLK")
 }
 
+enum Pass<'a> {
+    Legacy(&'a Model),
+    Placed(&'a [&'a CellDelays]),
+    Corner(&'a scenarios::View<'a>, bool),
+}
+
 struct Analysis<'a> {
-    model: &'a Model,
+    pass: Pass<'a>,
     circuit: &'a Circuit,
-    wiring: Wiring<'a>,
+    wiring: &'a Wiring<'a>,
     arcs: Vec<Arc<'a>>,
     trace: Trace,
     arrivals: BTreeMap<Net, Group<'a>>,
 }
 
 impl<'a> Analysis<'a> {
+    fn new(pass: Pass<'a>, circuit: &'a Circuit, wiring: &'a Wiring<'a>) -> Self {
+        Self {
+            pass,
+            circuit,
+            wiring,
+            arcs: vec![],
+            trace: Trace::default(),
+            arrivals: BTreeMap::new(),
+        }
+    }
+
+    fn delay(&self, cell: usize, kind: &str, from: &str, to: &str) -> Option<i64> {
+        let table = match self.pass {
+            Pass::Legacy(model) => model.cells.get(&self.circuit.cells[cell].kind)?,
+            Pass::Placed(tables) => tables[cell],
+            Pass::Corner(view, early) => return view.arc(cell, kind, from, to, early),
+        };
+        match kind {
+            "setup" => table.setup.get(from).copied().map(i64::from),
+            "tcq" => table
+                .tcq
+                .get(to)
+                .filter(|&&ps| ps > 0)
+                .copied()
+                .map(i64::from),
+            _ => table
+                .comb
+                .get(from)?
+                .get(to)
+                .filter(|&&ps| ps > 0)
+                .copied()
+                .map(i64::from),
+        }
+    }
+
     fn arc(&mut self, cell: usize, kind: &'static str, from: &'a str, to: &'a str) -> usize {
-        let delay_ps = self
-            .model
-            .cells
-            .get(&self.circuit.cells[cell].kind)
-            .and_then(|table| match kind {
-                "setup" => table.setup.get(from).copied().map(i64::from),
-                "tcq" => table
-                    .tcq
-                    .get(to)
-                    .filter(|&&ps| ps > 0)
-                    .copied()
-                    .map(i64::from),
-                _ => table
-                    .comb
-                    .get(from)?
-                    .get(to)
-                    .filter(|&&ps| ps > 0)
-                    .copied()
-                    .map(i64::from),
-            });
+        let delay_ps = self.delay(cell, kind, from, to);
         let id = self.arcs.len();
         self.arcs.push(Arc {
             cell,
@@ -131,7 +159,7 @@ impl<'a> Analysis<'a> {
                 Launch::PadClock(&cell.name),
                 Some(self.arc(index, "comb", "PAD", pin)),
             ),
-            "lut" if cell.inputs.is_empty() => (Launch::Constant, None),
+            kind if logic(kind) && cell.inputs.is_empty() => (Launch::Constant, None),
             _ => {
                 let clock = clock_pin(cell, pin)
                     .ok_or_else(|| format!("{}: unknown timing boundary", cell.name))?;
@@ -142,9 +170,15 @@ impl<'a> Analysis<'a> {
                 )
             }
         };
-        let arrival = self
+        let mut arrival = self
             .trace
             .start(index, arc.map(|i| (i, self.arcs[i].delay_ps)));
+        if let (Launch::Clock(_), Pass::Corner(view, early)) = (launch, &self.pass) {
+            arrival.delay_ps = arrival
+                .delay_ps
+                .zip(view.insertion(index, *early))
+                .map(|(data, clock)| data + clock);
+        }
         self.arrivals
             .entry(net)
             .or_default()
@@ -154,17 +188,21 @@ impl<'a> Analysis<'a> {
 
     fn extend(&mut self, route: usize, arc: Option<usize>, result: &mut Group<'a>) {
         let segment = &self.wiring.routes[route];
+        let wire = match self.pass {
+            Pass::Corner(view, early) => view.route(route, early),
+            _ => segment.delay_ps,
+        };
         let delay = match arc {
-            Some(i) => segment
-                .delay_ps
-                .zip(self.arcs[i].delay_ps)
-                .map(|(a, b)| a + b),
-            None => segment.delay_ps,
+            Some(i) => wire.zip(self.arcs[i].delay_ps).map(|(a, b)| a + b),
+            None => wire,
         };
         for (&(launch, _), &source) in &self.arrivals[&segment.net] {
             let delay_ps = source.delay_ps.zip(delay).map(|(a, b)| a + b);
             let key = (launch, delay_ps.is_none());
-            if result.get(&key).is_some_and(|old| old.delay_ps >= delay_ps) {
+            if result.get(&key).is_some_and(|old| match self.pass {
+                Pass::Corner(_, true) => old.delay_ps <= delay_ps,
+                _ => old.delay_ps >= delay_ps,
+            }) {
                 continue;
             }
             let tail = self.trace.step(source.tail, route, arc);
@@ -217,7 +255,7 @@ impl<'a> Analysis<'a> {
         let mut next = vec![Vec::new(); pending.len()];
         let mut queue = VecDeque::new();
         for (index, cell) in self.circuit.cells.iter().enumerate() {
-            if (cell.kind == "lut" || cell.kind.starts_with("umul_")) && !cell.inputs.is_empty() {
+            if (logic(&cell.kind) || cell.kind.starts_with("umul_")) && !cell.inputs.is_empty() {
                 pending[index] = cell.inputs.len();
                 for &route in self.wiring.sinks[index].values() {
                     next[self.wiring.routes[route].from].push(index);
@@ -291,7 +329,19 @@ pub fn analyze(
     layout: &Layout,
     constraints: &TimingIr,
 ) -> Result<Value, String> {
-    let model = &device.timing;
+    let wiring = Wiring::read(device, graph, circuit, layout, false)?;
+    estimate(
+        &device.timing,
+        Analysis::new(Pass::Legacy(&device.timing), circuit, &wiring),
+        constraints,
+    )
+}
+
+fn estimate<'a>(
+    model: &Model,
+    mut analysis: Analysis<'a>,
+    constraints: &'a TimingIr,
+) -> Result<Value, String> {
     if (!model.cells.is_empty()
         || !model.composite.previous.is_empty()
         || !model.composite.next.is_empty())
@@ -299,17 +349,9 @@ pub fn analyze(
     {
         return Err("device timing table lacks a source".into());
     }
-    let mut analysis = Analysis {
-        model,
-        circuit,
-        wiring: Wiring::read(device, graph, circuit, layout)?,
-        arcs: vec![],
-        trace: Trace::default(),
-        arrivals: BTreeMap::new(),
-    };
     analysis.propagate()?;
     let paths = analysis.endpoints(constraints)?;
-    let routes = analysis.wiring.routes;
+    let routes = &analysis.wiring.routes;
     let arcs = analysis.arcs;
     let mut classes = BTreeMap::new();
     for path in &paths {

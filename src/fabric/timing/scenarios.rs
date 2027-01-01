@@ -1,0 +1,226 @@
+//! Early and late passes over one physical design. All corners use the same
+//! endpoint contract and constraints; a missing bound is never a zero delay.
+mod model;
+mod report;
+pub use model::Scenarios;
+pub use report::{objectives, Objectives};
+
+use super::{
+    analyze, estimate, is_clock, Analysis, Circuit, Device, Graph, Layout, Pass, TimingIr, Wiring,
+};
+use crate::fabric::site_writes;
+use model::{Bindings, Corner, Delays, Mode, Range};
+use serde_json::{json, Value};
+use std::collections::BTreeMap;
+
+/// Rebind every arc to the placed site's mode, not just the logical function.
+/// The v1 estimate remains separate from the optional propagated-clock checks.
+pub fn analyze_bound(
+    device: &Device,
+    graph: &Graph,
+    circuit: &Circuit,
+    layout: &Layout,
+    constraints: &TimingIr,
+    bindings: &Value,
+) -> Result<Value, String> {
+    if bindings["schema"] == 1 || bindings.is_null() {
+        return analyze(device, graph, circuit, layout, constraints);
+    }
+    if bindings["schema"] != 2 {
+        return Err("unknown timing binding schema".into());
+    }
+    let bound = Bindings::read(bindings)?;
+    if layout.sites.len() != circuit.cells.len() {
+        return Err("timing requires a complete placement".into());
+    }
+    let mut modes = Vec::new();
+    for (cell, &id) in circuit.cells.iter().zip(&layout.sites) {
+        let name = &bound.sites.get(id).ok_or("missing site binding")?.mode;
+        let mode = bound.modes.get(name).ok_or("missing mode binding")?;
+        if mode.kind != cell.kind {
+            return Err(format!(
+                "{}: mode {name} does not implement {}",
+                cell.name, cell.kind
+            ));
+        }
+        for pin in cell.inputs.keys().chain(cell.outputs.keys()) {
+            if !mode.ports.contains_key(pin) {
+                return Err(format!(
+                    "{}: mode {name} has no binding for {pin}",
+                    cell.name
+                ));
+            }
+        }
+        modes.push((name, mode));
+    }
+    let tables: Vec<_> = modes.iter().map(|(_, mode)| &mode.timing).collect();
+    let wiring = Wiring::read(device, graph, circuit, layout, bound.scenarios.is_some())?;
+    let base = Analysis::new(Pass::Placed(&tables), circuit, &wiring);
+    let mut result = estimate(&device.timing, base, constraints)?;
+    let Some(model) = &bound.scenarios else {
+        return Ok(result);
+    };
+    model.check(device, &bound)?;
+    let names: BTreeMap<_, _> = bound
+        .switches
+        .iter()
+        .map(|switch| ((switch.from, switch.index), switch))
+        .collect();
+    let mut routes = Vec::new();
+    for route in &wiring.routes {
+        let mut path = Vec::new();
+        for &(from, index) in &route.hops {
+            let switch = names.get(&(from, index)).ok_or("missing switch binding")?;
+            let edge = graph.edges[from as usize][index];
+            if edge.to != switch.to {
+                return Err(format!("{}: stale switch binding", switch.name));
+            }
+            path.push((switch.name.as_str(), edge.invert));
+        }
+        routes.push(path);
+    }
+    let mut bits = BTreeMap::new();
+    if model.corners.values().any(|c| !c.clock_edges.is_empty()) {
+        // Configuration has already passed Device::configure. Reconstruct the
+        // actual bit values; presence on one branch is not a gate condition.
+        bits.extend(device.ones.iter().map(|&bit| (bit, true)));
+        let mut set = |write| {
+            bits.insert(write >> 1, write & 1 != 0);
+        };
+        for (cell, &id) in circuit.cells.iter().zip(&layout.sites) {
+            for write in site_writes(cell, &device.sites[id])? {
+                set(write);
+            }
+        }
+        for &(from, index) in layout.routes.values().flatten() {
+            for &write in graph.settings(graph.edges[from as usize][index]) {
+                set(write);
+            }
+        }
+    }
+    let mut summary = report::Summary::default();
+    for (name, corner) in &model.corners {
+        let mut view = View {
+            cells: modes
+                .iter()
+                .map(|&(name, mode)| (mode, corner.cells.get(name)))
+                .collect(),
+            routes: Vec::new(),
+            clocks: BTreeMap::new(),
+        };
+        view.bind_routes(&wiring, &routes, corner, &bits);
+        let corner_report = report::evaluate(name, model, &view, circuit, &wiring, constraints)?;
+        summary.add(name, corner_report);
+    }
+    let mut checks = summary.finish();
+    checks["source"] = json!(model.source);
+    checks["routes"] = json!(routes
+        .iter()
+        .map(|path| path.iter().map(|&(name, _)| name).collect::<Vec<_>>())
+        .collect::<Vec<_>>());
+    result["scenarios"] = checks;
+    Ok(result)
+}
+
+type Window = Option<[i64; 2]>;
+
+fn sum(left: Window, right: Window) -> Window {
+    left.zip(right).map(|([a, b], [c, d])| [a + c, b + d])
+}
+
+struct ClockPath {
+    rise: Window,
+    fall: Window,
+    route: usize,
+}
+
+pub(super) struct View<'a> {
+    cells: Vec<(&'a Mode, Option<&'a Delays>)>,
+    routes: Vec<Window>,
+    clocks: BTreeMap<usize, ClockPath>,
+}
+
+impl View<'_> {
+    fn bind_routes(
+        &mut self,
+        wiring: &Wiring<'_>,
+        paths: &[Vec<(&str, bool)>],
+        corner: &Corner,
+        bits: &BTreeMap<u32, bool>,
+    ) {
+        let mut selected = BTreeMap::new();
+        for edge in &corner.clock_edges {
+            if bits.get(&edge.bit).copied().unwrap_or(false) == edge.value {
+                selected.insert((edge.switch.as_str(), edge.rising), edge.delay_ps);
+            }
+        }
+        for (id, route) in wiring.routes.iter().enumerate() {
+            let clock = is_clock(route.to_pin);
+            let delay = |mut rising| {
+                let mut ps = Some([0, 0]);
+                for &(name, invert) in &paths[id] {
+                    rising ^= invert;
+                    let value = if clock {
+                        selected.get(&(name, rising))
+                    } else {
+                        None
+                    };
+                    let range = value.or_else(|| corner.switches.get(name));
+                    ps = sum(ps, range.map(|d| d.map(i64::from)));
+                }
+                ps
+            };
+            let rise = delay(true);
+            self.routes.push(rise);
+            if clock {
+                let pad = self
+                    .comb(route.from, "PAD", route.from_pin)
+                    .map(|r| r.map(i64::from));
+                self.clocks.insert(
+                    route.to,
+                    ClockPath {
+                        rise: sum(pad, rise),
+                        fall: sum(pad, delay(false)),
+                        route: id,
+                    },
+                );
+            }
+        }
+    }
+
+    fn comb(&self, cell: usize, from: &str, to: &str) -> Option<Range> {
+        let (mode, table) = self.cells[cell];
+        table?
+            .comb
+            .get(mode.physical(from))?
+            .get(mode.physical(to))
+            .copied()
+    }
+
+    pub(super) fn arc(
+        &self,
+        cell: usize,
+        kind: &str,
+        from: &str,
+        to: &str,
+        early: bool,
+    ) -> Option<i64> {
+        let (mode, table) = self.cells[cell];
+        let table = table?;
+        let side = usize::from(!early);
+        match kind {
+            "setup" if early => Some(-i64::from(*table.hold.get(mode.physical(from))?)),
+            "setup" => Some(i64::from(*table.setup.get(mode.physical(from))?)),
+            "tcq" => Some(i64::from(table.tcq.get(mode.physical(to))?[side])),
+            _ => Some(i64::from(self.comb(cell, from, to)?[side])),
+        }
+    }
+
+    pub(super) fn insertion(&self, cell: usize, early: bool) -> Option<i64> {
+        self.clocks.get(&cell)?.rise.map(|r| r[usize::from(!early)])
+    }
+
+    pub(super) fn route(&self, id: usize, early: bool) -> Option<i64> {
+        self.routes[id].map(|r| r[usize::from(!early)])
+    }
+}

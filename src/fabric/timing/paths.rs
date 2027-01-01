@@ -38,18 +38,18 @@ pub(super) struct Trace(Vec<Step>);
 pub(super) struct Path<'a> {
     pub class: &'static str,
     pub status: &'static str,
-    from: usize,
-    to: usize,
-    to_pin: &'a str,
-    launch: Option<&'a str>,
-    capture: Option<&'a str>,
-    launch_rising: bool,
-    capture_rising: bool,
+    pub from: usize,
+    pub to: usize,
+    pub to_pin: &'a str,
+    pub launch: Option<&'a str>,
+    pub capture: Option<&'a str>,
+    pub launch_rising: bool,
+    pub capture_rising: bool,
     pub delay_ps: Option<i64>,
     budget_ps: Option<String>,
     slack_ps: Option<String>,
-    routes: Vec<usize>,
-    arcs: Vec<usize>,
+    pub routes: Vec<usize>,
+    pub arcs: Vec<usize>,
 }
 
 struct Reference<'a> {

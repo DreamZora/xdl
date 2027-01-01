@@ -1,0 +1,397 @@
+use super::super::{base_port, Arc, Path};
+use super::{Analysis, Circuit, Pass, Scenarios, TimingIr, View, Wiring};
+use num_bigint::BigInt;
+use num_rational::BigRational as Ps;
+use num_traits::{Signed, Zero};
+use serde_json::{json, Value};
+use std::collections::{BTreeMap, BTreeSet};
+
+/// Stable targets in ps. Missing coverage is not a numeric violation; a
+/// negative margin is not missing coverage. Both are ineligible for selection.
+#[derive(Debug, Default)]
+pub struct Objectives {
+    pub required: BTreeMap<String, Ps>,
+    pub slacks: BTreeMap<String, Ps>,
+    pub missing: Vec<String>,
+}
+
+fn rational(value: &Value) -> Result<Ps, String> {
+    value
+        .as_str()
+        .and_then(|s| s.parse().ok())
+        .ok_or_else(|| format!("invalid timing value {value}"))
+}
+
+/// Consume the same evidence that goes into the implementation report.
+/// Collapse reconvergent paths only after all individual gaps are recorded.
+pub fn objectives(report: &Value) -> Result<Objectives, String> {
+    let mut out = Objectives::default();
+    let Some(scenarios) = report.get("scenarios") else {
+        let paths = report["paths"]
+            .as_array()
+            .ok_or("missing routed timing paths")?;
+        if paths.iter().any(|path| path["class"] != "constant") {
+            out.missing.push(
+                "no early/late timing scenarios; ideal-clock estimates are not comparable".into(),
+            );
+        }
+        return Ok(out);
+    };
+    let corners = scenarios["corners"]
+        .as_object()
+        .filter(|m| !m.is_empty())
+        .ok_or("missing timing corners")?;
+    for (name, corner) in corners {
+        for row in corner["checks"].as_array().ok_or("missing timing checks")? {
+            let target = row["target"].as_str().ok_or("missing timing target")?;
+            if let Some(issue) = row["missing"].as_str() {
+                out.missing.push(format!("{name}: {target}: {issue}"));
+            }
+            if !row["reference_ps"].is_null() {
+                let reference = rational(&row["reference_ps"])?;
+                if !reference.is_positive() {
+                    return Err(format!("nonpositive reference at {target}"));
+                }
+                if let Some(old) = out.required.insert(target.into(), reference.clone()) {
+                    if old != reference {
+                        return Err(format!("inconsistent references at {target}"));
+                    }
+                }
+            }
+            if !row["slack_ps"].is_null() {
+                if !out.required.contains_key(target) {
+                    return Err(format!("missing reference at {target}"));
+                }
+                let slack = rational(&row["slack_ps"])?;
+                let worst = out
+                    .slacks
+                    .entry(target.into())
+                    .or_insert_with(|| slack.clone());
+                if slack < *worst {
+                    *worst = slack;
+                }
+            } else if !row["missing"].is_string() {
+                return Err(format!("missing margin at {target}"));
+            }
+        }
+    }
+    Ok(out)
+}
+
+fn ps(value: &Ps) -> Ps {
+    value * BigInt::from(1_000_000_000_000u64)
+}
+
+fn integer(value: impl Into<BigInt>) -> Ps {
+    Ps::from_integer(value.into())
+}
+
+fn gap(ir: &TimingIr, name: &str, launch: bool, capture: bool) -> Option<Ps> {
+    let wave = &ir.clocks.get(name)?.waveform;
+    let high = &wave.fall - &wave.rise;
+    Some(ps(&match (launch, capture) {
+        (true, false) => high,
+        (false, true) => wave.period.seconds() - high,
+        _ => wave.period.seconds().clone(),
+    }))
+}
+
+#[derive(Default)]
+pub(super) struct Summary {
+    corners: BTreeMap<String, Value>,
+    count: usize,
+    negative: usize,
+    missing: usize,
+}
+
+impl Summary {
+    pub(super) fn add(&mut self, name: &str, evidence: Evidence) {
+        self.count += evidence.rows.len();
+        self.missing += evidence.missing;
+        self.negative += evidence.negative;
+        let mut domains = Vec::new();
+        for ((clock, check), endpoints) in evidence.domains {
+            let (target, worst) = endpoints.iter().min_by_key(|(_, s)| *s).unwrap();
+            let tns: Ps = endpoints
+                .values()
+                .filter(|s| s.is_negative())
+                .cloned()
+                .sum();
+            domains.push(json!({"clock": clock,"check":check,"endpoints":endpoints.len(),
+                "worst_ps":worst.to_string(),"total_negative_ps":tns.to_string(),"limiting_target":target}));
+        }
+        self.corners.insert(
+            name.into(),
+            json!({"checks":evidence.rows,"missing":evidence.missing,
+            "negative_slack":evidence.negative,"domains":domains,"routes_ps":evidence.routes}),
+        );
+    }
+
+    pub(super) fn finish(self) -> Value {
+        let status = if self.missing > 0 {
+            "incomplete"
+        } else if self.negative > 0 {
+            "violated"
+        } else if self.count == 0 {
+            "not_applicable"
+        } else {
+            "met"
+        };
+        json!({"status":status,"reference":"propagated_clock","checks":self.count,
+            "negative_slack":self.negative,"missing":self.missing,"corners":self.corners})
+    }
+}
+
+#[derive(Default)]
+pub(super) struct Evidence {
+    rows: Vec<Value>,
+    missing: usize,
+    negative: usize,
+    domains: BTreeMap<(String, &'static str), BTreeMap<String, Ps>>,
+    routes: Vec<super::Window>,
+}
+
+struct Check<'a> {
+    corner: &'a str,
+    clock: Option<&'a str>,
+    endpoint: &'a str,
+    pin: &'a str,
+    kind: &'static str,
+    launch_rising: bool,
+    capture_rising: bool,
+    reference: Option<Ps>,
+    slack: Option<Ps>,
+    missing: BTreeSet<String>,
+    details: Value,
+}
+
+impl Evidence {
+    fn add(&mut self, row: Check<'_>) {
+        // Cell name and logical pin are independent of mode, placement,
+        // route indices and replication of upstream combinational logic.
+        let target = json!([
+            row.corner,
+            row.clock,
+            row.endpoint,
+            row.pin,
+            row.kind,
+            row.launch_rising,
+            row.capture_rising
+        ])
+        .to_string();
+        if let Some(slack) = &row.slack {
+            self.negative += usize::from(slack.is_negative());
+            let worst = self
+                .domains
+                .entry((row.clock.unwrap().into(), row.kind))
+                .or_default()
+                .entry(target.clone())
+                .or_insert_with(|| slack.clone());
+            if slack < worst {
+                *worst = slack.clone();
+            }
+        }
+        let missing = if row.missing.is_empty() {
+            None
+        } else {
+            self.missing += 1;
+            Some(row.missing.into_iter().collect::<Vec<_>>().join("; "))
+        };
+        self.rows.push(
+            json!({"target":target,"clock":row.clock,"endpoint":row.endpoint,
+            "pin":row.pin,"check":row.kind,"launch_rising":row.launch_rising,
+            "capture_rising":row.capture_rising,"reference_ps":row.reference.map(|p| p.to_string()),
+            "slack_ps":row.slack.map(|p| p.to_string()),"missing":missing,"path":row.details}),
+        );
+    }
+}
+
+struct Context<'a> {
+    name: &'a str,
+    model: &'a Scenarios,
+    view: &'a View<'a>,
+    circuit: &'a Circuit,
+    wiring: &'a Wiring<'a>,
+    ir: &'a TimingIr,
+}
+
+impl Context<'_> {
+    fn pulses(&self, evidence: &mut Evidence) {
+        for (&cell, path) in &self.view.clocks {
+            let route = &self.wiring.routes[path.route];
+            let clock = self.wiring.clocks.get(&route.net).copied();
+            let (mode, table) = self.view.cells[cell];
+            let endpoint = &self.circuit.cells[cell].name;
+            let pin = mode.physical(route.to_pin);
+            let minimum = table.and_then(|t| t.pulse.get(pin));
+            for (high, kind, start, end) in [
+                (true, "pulse_high", path.rise, path.fall),
+                (false, "pulse_low", path.fall, path.rise),
+            ] {
+                let mut missing = BTreeSet::new();
+                let duration = clock.and_then(|name| gap(self.ir, name, high, !high));
+                if duration.is_none() {
+                    missing.insert("unconstrained clock".into());
+                }
+                if start.is_none() || end.is_none() {
+                    missing.insert(format!("missing clock edge on route {}", path.route));
+                }
+                if minimum.is_none() {
+                    missing.insert(format!("missing pulse requirement at {endpoint}.{pin}"));
+                }
+                let limit = minimum.map(|pair| pair[usize::from(!high)]);
+                let slack =
+                    duration
+                        .zip(start)
+                        .zip(end)
+                        .zip(limit)
+                        .map(|(((width, a), b), min)| {
+                            width + integer(b[0]) - integer(a[1]) - integer(min)
+                        });
+                evidence.add(Check {
+                    corner: self.name,
+                    clock,
+                    endpoint,
+                    pin: route.to_pin,
+                    kind,
+                    launch_rising: high,
+                    capture_rising: !high,
+                    reference: Some(integer(self.model.pulse_scale_ps)),
+                    slack,
+                    missing,
+                    details: json!({"clock_route":path.route,"rise_ps":path.rise,
+                        "fall_ps":path.fall,"minimum_ps":limit}),
+                });
+            }
+        }
+    }
+
+    fn data(&self, path: &Path<'_>, arcs: &[Arc<'_>], early: bool, evidence: &mut Evidence) {
+        let from = &self.circuit.cells[path.from];
+        let to = &self.circuit.cells[path.to];
+        let kind = if early { "hold" } else { "setup" };
+        let mut missing = BTreeSet::new();
+        let mut external = Ps::zero();
+        for (cell, port_kind) in [(from, "input"), (to, "output")] {
+            if cell.kind == port_kind {
+                if let Some(io) = self.ir.io.get(base_port(&cell.name)) {
+                    external += ps(if early { &io.min } else { &io.max });
+                } else {
+                    missing.insert(format!("unconstrained {port_kind} {}", cell.name));
+                }
+            }
+        }
+        let clock = path.launch.filter(|_| path.launch == path.capture);
+        let interval =
+            clock.and_then(|name| gap(self.ir, name, path.launch_rising, path.capture_rising));
+        if interval.is_none() {
+            missing.insert(
+                if path.launch.is_some() && path.capture.is_some() && path.launch != path.capture {
+                    "unrelated clocks".into()
+                } else {
+                    "unconstrained timing reference".into()
+                },
+            );
+        }
+        let reference = if early {
+            Some(integer(self.model.hold_scale_ps))
+        } else {
+            interval.clone()
+        };
+        for &id in &path.routes {
+            if self.view.routes[id].is_none() {
+                missing.insert(format!("missing delay on route {id}"));
+            }
+        }
+        let mut segments = Vec::new();
+        for &id in &path.arcs {
+            let arc = &arcs[id];
+            let terminal = arc.kind == "setup";
+            let role = if terminal { kind } else { arc.kind };
+            let delay = arc.delay_ps.map(|v| if early && terminal { -v } else { v });
+            if delay.is_none() {
+                missing.insert(format!(
+                    "missing {role} {}.{}->{}",
+                    self.circuit.cells[arc.cell].name, arc.from, arc.to
+                ));
+            }
+            segments.push(json!({"cell":arc.cell,"from":arc.from,"to":arc.to,
+                "kind":role,"delay_ps":delay}));
+        }
+        let insertion = |index: usize, min: bool| match self.circuit.cells[index].kind.as_str() {
+            "input" | "output" => Some(0),
+            _ => self.view.insertion(index, min),
+        };
+        let launch = insertion(path.from, early);
+        let capture = insertion(path.to, !early);
+        if launch.is_none() || capture.is_none() {
+            missing.insert("missing clock insertion delay".into());
+        }
+        // The arrival already includes launch insertion and setup (or
+        // negative hold). Hold compares against the previous capture edge.
+        let slack = interval
+            .zip(path.delay_ps)
+            .zip(capture)
+            .map(|((dt, d), c)| {
+                if early {
+                    let period = ps(self.ir.clocks[clock.unwrap()].waveform.period.seconds());
+                    period - dt + integer(d) + &external - integer(c)
+                } else {
+                    dt + integer(c) - integer(d) - &external
+                }
+            });
+        evidence.add(Check {
+            corner: self.name,
+            clock,
+            endpoint: &to.name,
+            pin: path.to_pin,
+            kind,
+            launch_rising: path.launch_rising,
+            capture_rising: path.capture_rising,
+            reference,
+            slack,
+            missing,
+            details: json!({"class":path.class,"from":path.from,"to":path.to,
+                "launch":path.launch,"capture":path.capture,"launch_ps":launch,"capture_ps":capture,
+                "skew_ps":capture.zip(launch).map(|(c,l)| c-l),
+                "external_ps":external.to_string(),"routes":path.routes,"arcs":segments}),
+        });
+    }
+}
+
+pub(super) fn evaluate<'a>(
+    name: &'a str,
+    model: &'a Scenarios,
+    view: &'a View<'a>,
+    circuit: &'a Circuit,
+    wiring: &'a Wiring<'a>,
+    ir: &'a TimingIr,
+) -> Result<Evidence, String> {
+    let context = Context {
+        name,
+        model,
+        view,
+        circuit,
+        wiring,
+        ir,
+    };
+    let mut evidence = Evidence {
+        routes: view.routes.clone(),
+        ..Default::default()
+    };
+    context.pulses(&mut evidence);
+    for early in [false, true] {
+        let mut analysis = Analysis::new(Pass::Corner(view, early), circuit, wiring);
+        analysis.propagate()?;
+        for path in analysis.endpoints(ir)? {
+            if path.class == "constant" || (path.class == "clock" && super::is_clock(path.to_pin)) {
+                continue;
+            }
+            if path.class == "clock" {
+                return Err("clock source used as data without a launch constraint".into());
+            }
+            context.data(&path, &analysis.arcs, early, &mut evidence);
+        }
+    }
+    Ok(evidence)
+}

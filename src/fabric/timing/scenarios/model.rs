@@ -1,0 +1,209 @@
+//! Device facts are keyed by mode and physical terminal. Logical names only
+//! occur at the boundary to the normalized circuit and route graph.
+use super::super::{CellDelays, Device, Wire};
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use std::collections::{BTreeMap, BTreeSet};
+
+pub(super) type Range = [u32; 2];
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Scenarios {
+    pub(super) source: String,
+    pub(super) hold_scale_ps: u32,
+    pub(super) pulse_scale_ps: u32,
+    pub(super) corners: BTreeMap<String, Corner>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub(super) struct Corner {
+    pub switches: BTreeMap<String, Range>,
+    pub cells: BTreeMap<String, Delays>,
+    pub clock_edges: Vec<ClockEdge>,
+}
+
+/// A switch's edge-specific delay replaces only the matching transition.
+/// A configuration bit is a static physical condition, not a runtime enable.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct ClockEdge {
+    pub switch: String,
+    pub rising: bool,
+    pub bit: u32,
+    pub value: bool,
+    pub delay_ps: Range,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub(super) struct Delays {
+    pub comb: BTreeMap<String, BTreeMap<String, Range>>,
+    pub tcq: BTreeMap<String, Range>,
+    pub setup: BTreeMap<String, i32>,
+    pub hold: BTreeMap<String, i32>,
+    /// [minimum high width, minimum low width].
+    pub pulse: BTreeMap<String, [u32; 2]>,
+}
+
+#[derive(Deserialize)]
+pub(super) struct Bindings {
+    pub modes: BTreeMap<String, Mode>,
+    pub sites: Vec<Site>,
+    pub switches: Vec<Switch>,
+    pub scenarios: Option<Scenarios>,
+}
+
+#[derive(Deserialize)]
+pub(super) struct Site {
+    pub mode: String,
+}
+
+#[derive(Deserialize)]
+pub(super) struct Switch {
+    pub name: String,
+    pub from: Wire,
+    pub index: usize,
+    pub to: Wire,
+}
+
+#[derive(Deserialize)]
+pub(super) struct Mode {
+    pub kind: String,
+    pub ports: BTreeMap<String, String>,
+    pub timing: CellDelays,
+}
+
+impl Bindings {
+    pub fn read(raw: &Value) -> Result<Self, String> {
+        Self::deserialize(raw).map_err(|e| format!("timing bindings: {e}"))
+    }
+}
+
+impl Mode {
+    pub fn physical<'a>(&'a self, pin: &'a str) -> &'a str {
+        if pin == "PAD" {
+            pin
+        } else {
+            &self.ports[pin]
+        }
+    }
+}
+
+fn propagation(at: &str, delay: Range) -> Result<(), String> {
+    if delay[0] == 0 || delay[0] > delay[1] {
+        return Err(format!(
+            "{at}: expected 0 < min <= max in ps, got {delay:?}"
+        ));
+    }
+    Ok(())
+}
+
+impl Delays {
+    fn validate(&self, at: &str, mode: &Mode) -> Result<(), String> {
+        let port = |pin: &str, role: &str| {
+            if mode.kind == "dff" && mode.ports.get(role).is_some_and(|p| p == pin) {
+                Ok(())
+            } else {
+                Err(format!("{at}: invalid {role} timing pin {pin}"))
+            }
+        };
+        for (pin, delay) in &self.tcq {
+            port(pin, "Q")?;
+            propagation(&format!("{at}.{pin}"), *delay)?;
+        }
+        for pin in self.setup.keys().chain(self.hold.keys()) {
+            port(pin, "D")?;
+        }
+        for pin in self.pulse.keys() {
+            port(pin, "CLK")?;
+        }
+        for (from, outputs) in &self.comb {
+            let valid = match mode.kind.as_str() {
+                "output" => from == mode.physical("I"),
+                "clock" | "input" => from == "PAD",
+                "dff" => false,
+                _ => mode
+                    .ports
+                    .iter()
+                    .any(|(p, name)| p.starts_with('I') && name == from),
+            };
+            if !valid || outputs.is_empty() {
+                return Err(format!("{at}: invalid combinational source {from}"));
+            }
+            let destination = if mode.kind == "output" {
+                "PAD"
+            } else {
+                mode.physical("O")
+            };
+            for (to, delay) in outputs {
+                if to != destination {
+                    return Err(format!("{at}: invalid combinational destination {to}"));
+                }
+                propagation(&format!("{at}.{from}->{to}"), *delay)?;
+            }
+        }
+        Ok(())
+    }
+}
+
+impl Scenarios {
+    /// Validate names and units at device preparation. Missing measurements
+    /// remain representable and are reported at the loads that require them.
+    pub fn validate(&self, device: &Device, bindings: &Value) -> Result<(), String> {
+        self.check(device, &Bindings::read(bindings)?)
+    }
+
+    pub(super) fn check(&self, device: &Device, bindings: &Bindings) -> Result<(), String> {
+        if self.source.trim().is_empty() || self.corners.is_empty() {
+            return Err("timing scenarios require a source and at least one corner".into());
+        }
+        if self.hold_scale_ps == 0 || self.pulse_scale_ps == 0 {
+            return Err("hold_scale_ps and pulse_scale_ps must be positive".into());
+        }
+        let names: BTreeSet<_> = bindings.switches.iter().map(|s| s.name.as_str()).collect();
+        for (name, corner) in &self.corners {
+            if name.trim().is_empty() {
+                return Err("empty timing corner name".into());
+            }
+            let switch = |id: &str, delay| {
+                if !names.contains(id) {
+                    return Err(format!("{name}: unknown timing switch {id}"));
+                }
+                propagation(&format!("{name}.{id}"), delay)
+            };
+            for (id, delay) in &corner.switches {
+                switch(id, *delay)?;
+            }
+            let mut conditions = BTreeMap::new();
+            let mut assigned = BTreeSet::new();
+            for edge in &corner.clock_edges {
+                switch(&edge.switch, edge.delay_ps)?;
+                if edge.bit >= device.bits {
+                    return Err(format!(
+                        "{name}: clock condition bit {} out of range",
+                        edge.bit
+                    ));
+                }
+                let key = (&edge.switch, edge.rising);
+                if *conditions.entry(key).or_insert(edge.bit) != edge.bit
+                    || !assigned.insert((key, edge.value))
+                {
+                    return Err(format!(
+                        "{name}: overlapping clock edge conditions on {}",
+                        edge.switch
+                    ));
+                }
+            }
+            for (mode, delays) in &corner.cells {
+                let ports = bindings
+                    .modes
+                    .get(mode)
+                    .ok_or_else(|| format!("{name}: unknown timing mode {mode}"))?;
+                delays.validate(&format!("{name}.{mode}"), ports)?;
+            }
+        }
+        Ok(())
+    }
+}
