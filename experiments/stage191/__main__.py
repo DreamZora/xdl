@@ -12,6 +12,7 @@ from experiments.stage133bind.sandbox import isolate
 
 
 HERE = Path(__file__).resolve().parent
+ORIGINAL = HERE.parent / "stage184/description/examples"
 PART = (HERE / "device.toml").read_text()
 DESIGN = (HERE / "timed.xum").read_text()
 PINS = (HERE / "pins.json").read_text()
@@ -81,17 +82,17 @@ def controls(image):
 
 
 def run(binary, root):
-    prefix = isolate(binary, root) + ["/xumi", "implement", "timed.xum",
-                                     "--pins", "pins.json", "--device-data", "part"]
+    prefix = isolate(binary, root) + ["/xumi", "implement"]
     (root / "part").mkdir()
 
-    def deliver(name, *, opt=None, device=PART, design=DESIGN, pins=PINS, error=None):
+    def deliver(name, *, opt=None, device=PART, design=DESIGN, pins=PINS, error=None,
+                source="timed.xum"):
         (root / "part/device.toml").write_text(device)
-        (root / "timed.xum").write_text(design)
+        (root / source).write_text(design)
         (root / "pins.json").write_text(pins)
         args = [] if opt is None else ["--opt", opt]
-        p = subprocess.run([*prefix, *args, "--out", name], capture_output=True,
-                           text=True, timeout=30)
+        p = subprocess.run([*prefix, source, "--pins", "pins.json", "--device-data", "part",
+                            *args, "--out", name], capture_output=True, text=True, timeout=30)
         bundle = root / name
         if error is not None:
             require(p.returncode != 0 and error in p.stderr,
@@ -105,8 +106,10 @@ def run(binary, root):
             require(receipt["optimization"]["opt"] == opt, f"{name}: wrong profile")
         return (bundle / "image.bit").read_bytes()
 
-    reference = deliver("base")
+    reference = deliver("base", source="demo.xum", design=(ORIGINAL / "demo.xum").read_text(),
+                        pins=(ORIGINAL / "pins.json").read_text())
     decode(reference, 0x376)
+    require(deliver("timed") == reference, "adding the timing reference changed the payload")
     detected = controls(reference)
     decode(deliver("other", pins=PINS.replace('"a":"1"', '"a":"4"')), 0x0f6)
     decode(deliver("edit", design=DESIGN.replace("a ^ b", "a & b")), 0x378)

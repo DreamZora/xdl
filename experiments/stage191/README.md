@@ -36,3 +36,8 @@
 
 在 GitHub Actions 用当前构建执行 `cargo test --locked --test fabric_frames --test fabric_encode --test fabric_configuration --test fabric_description --test implement`。
 普通版和静态 ORC 版再分别在宿主调用隔离读取器；具体命令见[阶段说明](../../docs/stage-191.md)。
+
+在 Linux Actions 宿主运行 `python3 -B -m experiments.stage191 "$xumi"`，需要 Python 3.11+、bubblewrap 和 ldd。
+[带时序设计](timed.xum)给原逻辑加参考钟和输入输出约束，[引脚表](pins.json)增加第 7 脚；
+用同一组位预期检查九档、改逻辑、换脚和撤回。失败不应留下输出目录，恢复复用失败路径。
+两族实际协议按[固定成本入口](../stage186/benchmark/README.md)再核对 `pack_write_ns` 和 `configure_write_ns`。
