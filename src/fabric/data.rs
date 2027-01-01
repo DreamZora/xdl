@@ -4,7 +4,7 @@ use super::{Device, Edge, Graph, Wire};
 use serde::de::{self, MapAccess, Visitor};
 use serde::{Deserialize, Deserializer};
 use sha2::{Digest, Sha256};
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{btree_map::Entry, BTreeMap, HashSet};
 use std::fmt;
 use std::marker::PhantomData;
 
@@ -23,10 +23,16 @@ where
         fn visit_map<A: MapAccess<'de>>(self, mut fields: A) -> Result<Self::Value, A::Error> {
             let mut pins = BTreeMap::new();
             while let Some((name, value)) = fields.next_entry::<String, T>()? {
-                if name.is_empty() || pins.insert(name.clone(), value).is_some() {
-                    return Err(de::Error::custom(format!(
-                        "empty or duplicate pin {name:?}"
-                    )));
+                match pins.entry(name) {
+                    Entry::Vacant(slot) if !slot.key().is_empty() => {
+                        slot.insert(value);
+                    }
+                    slot => {
+                        return Err(de::Error::custom(format!(
+                            "empty or duplicate pin {:?}",
+                            slot.key()
+                        )));
+                    }
                 }
             }
             Ok(pins)
@@ -39,14 +45,34 @@ impl Device {
     /// Decode once, before site selection. Bounds apply even to unreachable
     /// switches and sites so a different seed cannot expose invalid indices.
     pub fn read(metadata: &[u8], switches: &[u8]) -> Result<(Self, Graph), String> {
-        let device: Self =
-            serde_json::from_slice(metadata).map_err(|e| format!("device.json: {e}"))?;
-        if device.switches_sha256 != crate::dump::hex(Sha256::digest(switches)) {
+        let device = Self::parse(metadata)?;
+        let graph = device.checked_graph(switches)?;
+        Ok((device, graph))
+    }
+
+    /// Like `read`, but bind the metadata identity and release the original
+    /// bytes before expanding the switches into their in-memory graph.
+    pub fn read_package(
+        metadata: Vec<u8>,
+        switches: &[u8],
+    ) -> Result<(Self, Graph, String), String> {
+        let device = Self::parse(&metadata)?;
+        let id = crate::dump::hex(Sha256::digest(&metadata));
+        drop(metadata);
+        let graph = device.checked_graph(switches)?;
+        Ok((device, graph, id))
+    }
+
+    fn parse(metadata: &[u8]) -> Result<Self, String> {
+        serde_json::from_slice(metadata).map_err(|e| format!("device.json: {e}"))
+    }
+
+    fn checked_graph(&self, switches: &[u8]) -> Result<Graph, String> {
+        if self.switches_sha256 != crate::dump::hex(Sha256::digest(switches)) {
             return Err("switches.bin: integrity mismatch with device.json".into());
         }
-        device.validate()?;
-        let graph = device.switches(switches)?;
-        Ok((device, graph))
+        self.validate()?;
+        self.switches(switches)
     }
 
     fn validate(&self) -> Result<(), String> {
@@ -75,7 +101,10 @@ impl Device {
             return Err("initial bit outside configuration memory".into());
         }
         let mut names = HashSet::with_capacity(self.sites.len());
-        let mut fields = HashSet::new();
+        // Two bits per physical address, one for each write polarity. Clear
+        // only the words touched by this site; most modes span very few.
+        let mut fields = vec![0u64; (self.bits as usize).div_ceil(32)];
+        let mut touched = Vec::new();
         for site in &self.sites {
             if site.name.is_empty()
                 || !names.insert(&site.name)
@@ -112,25 +141,43 @@ impl Device {
             }
             // Validate field independence before looking at this design's
             // values. Equal truth entries can otherwise hide an aliased bit.
-            fields.clear();
+            let mut mark = |write: u32, fixed: bool| {
+                let word = (write >> 6) as usize;
+                let field = &mut fields[word];
+                if *field == 0 {
+                    touched.push(word);
+                }
+                // Identical fixed writes may repeat. Parameter bits must
+                // never share an address, even when both polarities agree.
+                let conflict = if fixed {
+                    1u64 << ((write & 63) ^ 1)
+                } else {
+                    3u64 << (write & 62)
+                };
+                let valid = *field & conflict == 0;
+                *field |= 1u64 << (write & 63);
+                valid
+            };
             for &write in &site.writes {
-                if fields.contains(&(write ^ 1)) {
+                if !mark(write, true) {
                     return Err(format!(
                         "{}: contradictory fixed bit {}",
                         site.name,
                         write >> 1
                     ));
                 }
-                fields.insert(write);
             }
             for &write in site.params.iter().flatten() {
-                if fields.contains(&(write ^ 1)) || !fields.insert(write) {
+                if !mark(write, false) {
                     return Err(format!(
                         "{}: aliased parameter bit {}",
                         site.name,
                         write >> 1
                     ));
                 }
+            }
+            for word in touched.drain(..) {
+                fields[word] = 0;
             }
         }
         Ok(())

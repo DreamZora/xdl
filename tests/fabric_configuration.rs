@@ -161,3 +161,43 @@ fn wrong_polarity_pad_or_shared_site_is_not_a_delivery() {
     data["sites"][1]["resources"] = json!([1]);
     assert!(configure(data, &graph()).unwrap_err().contains("resource"));
 }
+
+#[test]
+fn field_validation_is_local_to_each_site_and_keeps_the_first_error() {
+    let switches = graph();
+    let mut data = description(&switches);
+    data["bits"] = json!(65);
+    data["sites"][0]["writes"] = json!([0, 0, 63, 64, 129]);
+    data["sites"][1]["params"] = json!([[1, 62], [65, 128]]);
+    data["sites"][2]["writes"] = json!([1, 62, 62]);
+    data["sites"][2]["params"] = json!([[64], [129]]);
+    let check = |input: &Value| Device::read(input.to_string().as_bytes(), &switches);
+    check(&data).unwrap();
+
+    for (field, writes, first) in [
+        (
+            "writes",
+            json!([0, 0, 1, 63, 62]),
+            "contradictory fixed bit 0",
+        ),
+        ("params", json!([[62], [1]]), "aliased parameter bit 31"),
+        ("params", json!([[0]]), "aliased parameter bit 0"),
+        ("params", json!([[64, 64]]), "aliased parameter bit 32"),
+        ("params", json!([[128], [129]]), "aliased parameter bit 64"),
+        (
+            "params",
+            json!([[62], [130]]),
+            "wire or configuration address out of range",
+        ),
+    ] {
+        let mut bad = data.clone();
+        bad["sites"][2][field] = writes;
+        assert_eq!(check(&bad).unwrap_err(), format!("other: {first}"));
+        bad["switches_sha256"] = json!("stale");
+        assert_eq!(
+            check(&bad).unwrap_err(),
+            "switches.bin: integrity mismatch with device.json"
+        );
+    }
+    check(&data).unwrap();
+}

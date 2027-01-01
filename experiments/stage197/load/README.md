@@ -1,0 +1,24 @@
+# 同一器件数据下，区分读包成本与硬件取舍
+
+## 预登记 · 2027-01-01
+
+[首轮计数器](../../../docs/stage-197-quality.md)用表内寄存与树形包 P，较原包 B 少 15 个槽，但两窗分别多等约 198、172 ms，生产进程峰值增加约 69 MiB。先分解重复成本，再决定是否修改装载路径。数据中的物理位置、引脚、模式和时序不准裁剪，不引入编译缓存。P 与 B 的切换不是代码改进，两个包各比自己的基线。
+
+1. 用 `9db860b7c9559f03eecd5a0a1e846dcead946b1da08564731f61d3f5d81e121d` 的真实两份包，先测读取、元数据解析、完整性、站点校验、开关建图、入边索引及释放。各段在独立探针中用原函数和相同输入测量；记录常驻内存及进程高水位，不能把观测点之间的差值当成分配跟踪。两包的导线、开关数必须分别保持 1,825,443、7,003,384。P 增加 20,480 棵树与 20,480 个表内寄存模式，原始开关记录不变。确认开销后才确定优化点。
+2. 沿用[上游反例](../../../docs/studies/pir-regressions.md)中的同端点开关换序、未消费配置、时序与计时边界。错序检查用[并行边和越界写](../../../tests/fabric_index.rs)。对同一站点检查固定写重复、固定写相反、与参数重合、参数内重复、跨参数及跨站点同址、首错优先、坏完整性与恢复。允许不同站点独立引用同一地址，禁止漏查未选中的站点或按输入顺序猜测无冲突。
+3. 同一 CCGM1A1-FBGA324、10 MHz、[四位计数器](../../stage181/pulse_count.xum)，按[原判据](../../../docs/stage-186-bench.md)在同机执行两个串行窗口，每窗每包九组。种子 1、7、41 各三次，独立基线副本 A/R 与候选 B 轮换；包名与程序标识分列。检查每次 `device check` 的回执、`implement` 的网表、布局、报告与位流；从字节与原引脚独立恢复真实逻辑和连线，逐拍核对，交换低位与破坏帧必须报错，撤回恢复。装包及独立读回不计入生产。
+4. 主项为 P 的 `device check` 隔离墙钟与生产峰值，另列 `implement` 整程与原包。指标各自判定：两窗配对节省均超过 5% 和同版波动、按种子重采样的 95% 区间下界为正、P95 不升才算该项改善。任一包整程或峰值两窗均增加超过 5% 和波动，或产物、错误、检查范围有差异，不能采用。保留所有缺失、失败或超时；这里只筛查新进程，不推算常驻、热编辑或厂家胜负。
+
+## Actions 分解入口
+
+手动 CI 选 `validation=targets` 与 `target_scope=load`。按[无板回读](../../../.github/targets/README.md#在-actions-运行)准备 CCGM1A1 的固定数据、主机工具及独立模型，运行 `bash experiments/stage197/load/run.sh`。需要完整历史、Linux x86-64、Rust 1.99.0、Python、Bubblewrap、GNU time、两个可用 CPU 及 Stage 181 的参考解码器。
+
+[探针](probe.rs)只追加到一次性基线存档中，调用同一 `Device` 的私有方法。在两窗分别做六对读包，交换两包顺序、每次新进程。取 `boardless-gatemate-1/probe.jsonl`，按 `window,package` 读取各段 `ns`、`rss` 和 `peak`（后两项单位 KiB）。`incoming` 只在实现时构造，不属于 `device check`。探针不模拟完整交付、没有候选成绩。
+
+## 无探针生产路径
+
+基线程序与候选的 `cargo build --locked --release --bin xumi` 各自从源码存档构建。使用相同依赖锁；额外工作仅为[A/R/B 两窗入口](__main__.py)提供独立可执行文件。首次分解运行 `53192779290` 仅采集基线探针。后续 `load` 范围默认执行候选对比，不重测没有改动的基线探针；若要复查分解，给 `run.sh` 追加 `probe`。
+
+- 每次分别测 `xumi device check /data` 和 `xumi implement pulse_count.toml --device-data /data --pins pins.json --seed N --out /out/design`。两条命令交替先后，每次为独立隔离进程，用 GNU time 对实际 Xumi 进程计峰值。按每次进入沙箱到进程结束计墙钟；不清除操作系统页缓存。
+- 从 `boardless-gatemate-1/load/` 读取 `environment.json`、`rows.jsonl`、`summary.json`。例如 `P.windows[0].check_wall_ns` 是 P 包第一窗的装载命令，`P.windows[0].wall_ns` 是完整交付。时间单位 ns，峰值 KiB。`arms.baseline` 是 A/R 逐对几何均值；`change` 为负表示候选降低。
+- `checks/{B,P}.json` 是实际装载回执；`products/<包>/<种子>/design` 保存每组首次交付，其余按四文件逐字节比对；`decoded` 为独立解码，`faults.json` 为两类故障及恢复。原始反例和验证入口见[首批开关与站点检查](../../../tests/fabric_configuration.rs)。
