@@ -1,0 +1,4 @@
+{"inputs":{"rst":1,"pick":0,"d":77,"addr":0},"expect":{"a":0,"b":0,"val":21}}
+{"inputs":{"rst":0,"pick":1,"d":251,"addr":1},"before":{"a":0,"b":0,"val":160},"expect":{"a":5,"b":0,"val":160}}
+{"inputs":{"rst":0,"pick":0,"d":5,"addr":0},"before":{"a":5,"b":0,"val":21},"expect":{"a":5,"b":251,"val":21}}
+{"inputs":{"rst":0,"pick":1,"d":7,"addr":1},"before":{"a":5,"b":251,"val":160},"expect":{"a":254,"b":251,"val":160}}

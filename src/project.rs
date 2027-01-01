@@ -112,6 +112,9 @@ pub struct Definition {
     // Each new specialization starts empty. Only a reused definition with
     // unchanged transitive children carries a simulation plan across builds.
     pub(crate) simulation: OnceLock<Box<crate::sim::SimulationPlan>>,
+    // A relocatable program belongs to the checked definition, never to a
+    // filename or a particular instance of the current root.
+    pub(crate) fragment: OnceLock<Box<crate::sim::Fragment>>,
 }
 
 #[derive(Debug, Default)]
@@ -1239,6 +1242,7 @@ impl Walk<'_> {
                 forward,
                 release_domains,
                 simulation: OnceLock::new(),
+                fragment: OnceLock::new(),
             }),
         );
         self.next

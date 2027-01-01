@@ -33,6 +33,8 @@ struct Request {
     stream_trace: bool,
     #[serde(default)]
     edit_history: bool,
+    #[serde(default)]
+    incremental: bool,
     // Metadata for deterministic generators. Replay uses the actual recorded rows.
     #[serde(default, rename = "seed")]
     _seed: u64,
@@ -133,7 +135,8 @@ impl Request {
         if line.iter().find(|c| !c.is_ascii_whitespace()) != Some(&b'{') {
             return Err("expected a request object".into());
         }
-        let req: Self = serde_json::from_slice(line).map_err(|e| e.to_string())?;
+        let mut req: Self = serde_json::from_slice(line).map_err(|e| e.to_string())?;
+        req.edit_history |= req.incremental;
         if req.version != VERSION {
             return Err(format!("unsupported session version {}", req.version));
         }
@@ -182,6 +185,9 @@ impl Request {
         }
         if req.stream_trace && req.stimulus().is_none() {
             return Err("stream_trace requires sim or events".into());
+        }
+        if req.incremental && req.stimulus().is_none() {
+            return Err("incremental requires sim or events".into());
         }
         if req.edit_history && req.stimulus().is_none() {
             return Err("edit_history requires sim or events".into());
@@ -502,9 +508,16 @@ impl<'a> Snapshot<'a> {
             }
             if let Some(text) = &self.stimulus {
                 let events = req.events.is_some();
+                let mut fragments = None;
                 let run = |selected: &xumi::project::Build,
                            inputs: Option<&mut vectors::ReplayCache>| {
-                    let plan = selected.simulation_plan()?;
+                    let plan = if req.incremental {
+                        let (plan, stats) = selected.incremental_simulation_plan(events)?;
+                        fragments = Some(stats);
+                        plan
+                    } else {
+                        selected.simulation_plan()?
+                    };
                     let bytes = begin();
                     if req.engine.as_deref() == Some("orc") {
                         let hit = vectors::has_orc(plan, events);
@@ -512,7 +525,9 @@ impl<'a> Snapshot<'a> {
                         vectors::orc_snapshot(plan, events, text, &mut out, expectations, inputs)?;
                         Ok(hit)
                     } else {
-                        let hit = plan.has_program(events);
+                        let hit = fragments
+                            .as_ref()
+                            .map_or_else(|| plan.has_program(events), |s| !s.linked);
                         vectors::planned_with_expectations(
                             plan,
                             events,
@@ -525,7 +540,11 @@ impl<'a> Snapshot<'a> {
                 };
                 match cache {
                     Some(c) if req.edit_history => {
-                        let (hit, report) = c.replay(build, &self.selection.bindings, req, run)?;
+                        let (hit, mut report) =
+                            c.replay(build, &self.selection.bindings, req, run)?;
+                        if let Some(stats) = fragments {
+                            report.add_fragments(stats, hit);
+                        }
                         plan_reused = hit;
                         edit = Some(report);
                     }

@@ -33,6 +33,78 @@ pub(super) enum Instruction {
     SMul(Id, Id, u32, u32),
 }
 
+impl Instruction {
+    // Choose the operation and widths once. A fragment keeps its operands
+    // local until expansion; one-shot compilation binds straight to slots.
+    pub(super) fn lower(design: &Design, id: Id, slot: impl Fn(Id) -> Id) -> Self {
+        let node = &design.nodes[id];
+        let width = node.ty.width();
+        match &node.op {
+            Op::Ref(_) | Op::Const(_) => unreachable!("wired at link time"),
+            Op::Not(a) => Instruction::Not(slot(*a)),
+            Op::Mux(c, a, b) => Instruction::Mux(slot(*c), slot(*a), slot(*b)),
+            Op::Slice { value, low } => Instruction::Slice(slot(*value), *low, width),
+            Op::Binary(kind, a, b) => {
+                let (left, right) = (slot(*a), slot(*b));
+                match kind {
+                    Bin::AddWrap => Instruction::AddWrap(left, right, width),
+                    Bin::SubWrap => Instruction::SubWrap(left, right, width),
+                    Bin::AddWide => Instruction::AddWide(left, right, width),
+                    Bin::UMul => Instruction::UMul(left, right, width),
+                    Bin::SMul => Instruction::SMul(
+                        left,
+                        right,
+                        design.nodes[*a].ty.width() as u32,
+                        design.nodes[*b].ty.width() as u32,
+                    ),
+                    Bin::And => Instruction::And(left, right),
+                    Bin::Or => Instruction::Or(left, right, width),
+                    Bin::Xor => Instruction::Xor(left, right),
+                    Bin::Eq => Instruction::Eq(left, right),
+                    Bin::Ne => Instruction::Ne(left, right),
+                    Bin::Lt => Instruction::Lt(left, right),
+                    Bin::Le => Instruction::Le(left, right),
+                    Bin::Gt => Instruction::Gt(left, right),
+                    Bin::Ge => Instruction::Ge(left, right),
+                    Bin::Cat => Instruction::Cat(left, right, design.nodes[*b].ty.width()),
+                }
+            }
+        }
+    }
+
+    pub(super) fn relocate(mut self, ids: &[Id]) -> Self {
+        use Instruction::*;
+        match &mut self {
+            Not(a) | Slice(a, ..) => *a = ids[*a],
+            Mux(c, a, b) => {
+                *c = ids[*c];
+                *a = ids[*a];
+                *b = ids[*b];
+            }
+            AddWide(a, b, _)
+            | AddWrap(a, b, _)
+            | SubWrap(a, b, _)
+            | UMul(a, b, _)
+            | SMul(a, b, ..)
+            | Cat(a, b, _)
+            | And(a, b)
+            | Or(a, b, _)
+            | Xor(a, b)
+            | Eq(a, b)
+            | Ne(a, b)
+            | Lt(a, b)
+            | Le(a, b)
+            | Gt(a, b)
+            | Ge(a, b) => {
+                *a = ids[*a];
+                *b = ids[*b];
+            }
+            Read(..) | Copy(..) => unreachable!("allocated at link time"),
+        }
+        self
+    }
+}
+
 #[derive(Clone, Debug)]
 pub(super) struct Program {
     pub code: Vec<Instruction>,
@@ -45,6 +117,15 @@ pub(super) struct Program {
 
 impl Program {
     pub(super) fn compile(design: &Design, explicit: bool) -> Result<Self> {
+        Self::assemble(design, explicit, None)
+    }
+
+    pub(super) fn assemble(
+        design: &Design,
+        explicit: bool,
+        instructions: Option<Vec<(Id, Instruction)>>,
+    ) -> Result<Self> {
+        let mut linked = instructions.map(Vec::into_iter);
         if let Some(instance) = design.instances.first() {
             return Err(Error::new(
                 instance.at,
@@ -167,38 +248,22 @@ impl Program {
                     }
                     Instruction::Copy(slot)
                 }
-                Op::Not(a) => Instruction::Not(nodes[*a]),
                 Op::Mux(..) if nodes[id] != id => {
+                    if let Some(ops) = &mut linked {
+                        let (dest, _) = ops.next().expect("missing fragment mux");
+                        debug_assert_eq!(dest, id);
+                    }
                     nodes[id] = nodes[nodes[id]];
                     continue;
                 }
-                Op::Mux(c, a, b) => Instruction::Mux(nodes[*c], nodes[*a], nodes[*b]),
-                Op::Slice { value, low } => Instruction::Slice(nodes[*value], *low, width),
-                Op::Binary(kind, a, b) => {
-                    let (left, right) = (nodes[*a], nodes[*b]);
-                    match kind {
-                        Bin::AddWrap => Instruction::AddWrap(left, right, width),
-                        Bin::SubWrap => Instruction::SubWrap(left, right, width),
-                        Bin::AddWide => Instruction::AddWide(left, right, width),
-                        Bin::UMul => Instruction::UMul(left, right, width),
-                        Bin::SMul => Instruction::SMul(
-                            left,
-                            right,
-                            design.nodes[*a].ty.width() as u32,
-                            design.nodes[*b].ty.width() as u32,
-                        ),
-                        Bin::And => Instruction::And(left, right),
-                        Bin::Or => Instruction::Or(left, right, width),
-                        Bin::Xor => Instruction::Xor(left, right),
-                        Bin::Eq => Instruction::Eq(left, right),
-                        Bin::Ne => Instruction::Ne(left, right),
-                        Bin::Lt => Instruction::Lt(left, right),
-                        Bin::Le => Instruction::Le(left, right),
-                        Bin::Gt => Instruction::Gt(left, right),
-                        Bin::Ge => Instruction::Ge(left, right),
-                        Bin::Cat => Instruction::Cat(left, right, design.nodes[*b].ty.width()),
+                _ => match &mut linked {
+                    Some(ops) => {
+                        let (dest, op) = ops.next().expect("missing fragment instruction");
+                        debug_assert_eq!(dest, id);
+                        op.relocate(&nodes)
                     }
-                }
+                    None => Instruction::lower(design, id, |a| nodes[a]),
+                },
             };
             nodes[id] = code.len();
             code.push(operation);
@@ -211,6 +276,7 @@ impl Program {
             ));
         }
         debug_assert_eq!(code.len(), ops);
+        debug_assert!(linked.is_none_or(|ops| ops.as_slice().is_empty()));
         Ok(Self {
             code,
             nodes,

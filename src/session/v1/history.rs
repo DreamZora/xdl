@@ -29,6 +29,43 @@ pub(super) struct Report {
     inputs: &'static str,
     changes: Option<Changes>,
     advice: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    fragments: Option<Fragments>,
+}
+
+#[derive(Serialize)]
+struct Fragments {
+    #[serde(flatten)]
+    stats: xumi::sim::FragmentStats,
+    reason: &'static str,
+    jit: &'static str,
+}
+
+impl Report {
+    pub(super) fn add_fragments(&mut self, stats: xumi::sim::FragmentStats, hit: bool) {
+        // Keep all simultaneous changes in edit.changes. Name the leading
+        // cause here and separate whole-kernel JIT work from slot linking.
+        let reason = match self.changes.as_ref() {
+            _ if self.plan == "undo" => "undo",
+            Some(c) if c.mode => "mode",
+            Some(c) if c.engine => "engine",
+            _ if !stats.linked => "whole_plan",
+            None => "cold",
+            Some(c) if c.top => "top",
+            Some(c) if !c.images.is_empty() => "image",
+            Some(c) if !c.bindings.is_empty() => "binding",
+            Some(c) if !c.params.is_empty() => "parameter",
+            Some(c) if !c.layouts.is_empty() => "layout",
+            Some(c) if !c.specializations.is_empty() => "specialization",
+            _ => "source",
+        };
+        let jit = match (self.engine, hit) {
+            ("orc", true) => "reused",
+            ("orc", false) => "compiled",
+            _ => "not_requested",
+        };
+        self.fragments = Some(Fragments { stats, reason, jit });
+    }
 }
 
 #[derive(Default, Serialize)]
@@ -229,6 +266,7 @@ impl Cache {
                 },
                 changes,
                 advice,
+                fragments: None,
             }),
         ))
     }

@@ -58,6 +58,7 @@ impl Definition {
             forward: self.forward,
             release_domains: self.release_domains.clone(),
             simulation: OnceLock::new(),
+            fragment: OnceLock::new(),
         }
     }
 }

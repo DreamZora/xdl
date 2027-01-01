@@ -64,6 +64,7 @@ Use libraries for logical imports, e.g. {\"libraries\":{\"common.math\":\"lib/ma
 Use library_roots for explicit source roots, e.g. {\"library_roots\":[\"libs\"]}.
 Only version and top are required. Use events instead of sim for explicit clock levels.
 edit_history=true keeps one undo point with sim or events and reports plan and input reuse in edit.
+incremental=true also reuses unchanged specialization instructions; see edit.fragments.
 stream_trace=true writes the trace array first with sim or events. Wait for the complete line.
 overlays maps source paths to unsaved Xumi text and cannot be used with capture.
 For a project set top to the manifest and project={\"config\":\"wide\",\"plan\":true}.

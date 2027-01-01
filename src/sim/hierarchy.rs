@@ -1,22 +1,127 @@
 //! Lower a checked project to the two interpreters' common graph.
 //! Only the execution model expands. The project retains shared definitions.
 
+use super::plan::{Instruction, Program};
 use super::SimulationPlan;
 use crate::ir::{Design, Id, Instance, Node, Op, ReadMode, Role, Signal};
 use crate::project::Build;
 use crate::{Error, Result};
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
+
+/// One entry per used specialization, regardless of instance multiplicity.
+/// A whole-plan hit reuses all its definitions without touching the linker.
+#[derive(Debug, Default, serde::Serialize)]
+pub struct FragmentStats {
+    pub compiled: Vec<String>,
+    pub reused: Vec<String>,
+    pub instances: BTreeMap<String, usize>,
+    pub linked: bool,
+}
+
+#[derive(Debug)]
+pub(crate) struct Fragment {
+    reads: Vec<Id>,
+    literals: Vec<Id>,
+    operations: Vec<(Id, Instruction)>,
+}
+
+impl Fragment {
+    fn compile(design: &Design) -> Self {
+        let mut literals = Vec::new();
+        let reads = read_aliases(design, |id| literals.push(id));
+        let mut operations = Vec::new();
+        for (id, node) in design.nodes.iter().enumerate() {
+            if !matches!(node.op, Op::Ref(_) | Op::Const(_)) {
+                operations.push((id, Instruction::lower(design, id, |a| a)));
+            }
+        }
+        Self {
+            reads,
+            literals,
+            operations,
+        }
+    }
+}
+
+#[derive(Default)]
+struct Linker {
+    stats: FragmentStats,
+    operations: Vec<(Id, Instruction)>,
+}
+
+impl Linker {
+    fn fragment<'a>(&mut self, build: &'a Build, key: &str) -> &'a Fragment {
+        let definition = &build.definitions[key];
+        let mut compiled = false;
+        let fragment = definition.fragment.get_or_init(|| {
+            compiled = true;
+            Box::new(Fragment::compile(&definition.design))
+        });
+        if compiled {
+            self.stats.compiled.push(key.to_owned());
+        } else {
+            self.stats.reused.push(key.to_owned());
+        }
+        fragment
+    }
+}
 
 impl Build {
     /// Prepare one immutable model. Interpreter instances created from it each
     /// own a fresh register bank, even across a cache hit on the entire project.
     pub fn simulation_design(&self) -> Result<Design> {
-        self.expand(&self.top)
+        self.expand(&self.top, None)
     }
 
     /// Reuse the root's immutable model and compiled instructions across runs.
     pub fn simulation_plan(&self) -> Result<&SimulationPlan> {
         self.specialization_plan(&self.top)
+    }
+
+    /// Reuse relocatable instructions across edits. Keep separate final slot
+    /// layouts for explicit events and implicit steps, as for simulation_plan.
+    pub fn incremental_simulation_plan(
+        &self,
+        explicit: bool,
+    ) -> Result<(&SimulationPlan, FragmentStats)> {
+        let definition = self.root();
+        let cache = &definition.simulation;
+        let mut linker = Linker::default();
+        let plan = if let Some(plan) = cache.get().filter(|p| p.has_program(explicit)) {
+            linker.stats.reused.clone_from(&self.order);
+            plan.as_ref()
+        } else {
+            let plan = if definition.design.instances.is_empty() {
+                let fragment = linker.fragment(self, &self.top);
+                linker.operations.clone_from(&fragment.operations);
+                self.simulation_plan()?
+            } else {
+                let model = self.expand(&self.top, Some(&mut linker))?;
+                cache
+                    .get_or_init(|| Box::new(SimulationPlan::new(model)))
+                    .as_ref()
+            };
+            // Store any error as for the ordinary lazy compiler. The engine
+            // still validates eligibility before observing the program.
+            let program = if explicit { &plan.events } else { &plan.steps };
+            let _ = program.get_or_init(|| {
+                linker.stats.linked = true;
+                Program::assemble(plan.design(), explicit, Some(linker.operations))
+            });
+            plan
+        };
+        // Charge each call site by its caller's actual multiplicity. Traverse
+        // definitions only after the expansion budget has been checked.
+        let mut counts = BTreeMap::from([(self.top.as_str(), 1)]);
+        for key in self.order.iter().rev() {
+            let count = counts[key.as_str()];
+            for call in &self.definitions[key].design.instances {
+                *counts.entry(call.definition.as_str()).or_default() += count;
+            }
+        }
+        linker.stats.instances = counts.into_iter().map(|(k, n)| (k.to_owned(), n)).collect();
+        Ok((plan, linker.stats))
     }
 
     /// Run a checked specialization independently, with its own port boundary.
@@ -66,14 +171,14 @@ impl Build {
     fn expanded_plan(&self, symbol: &str, paths: &[String]) -> Result<SimulationPlan> {
         // Top and child exports can share a definition but have different
         // symbols in expansion diagnostics. Only cache successful expansions.
-        let mut design = self.expand(symbol)?;
+        let mut design = self.expand(symbol, None)?;
         if !paths.is_empty() {
             add_probes(&mut design, paths)?;
         }
         Ok(SimulationPlan::new(design))
     }
 
-    fn expand(&self, symbol: &str) -> Result<Design> {
+    fn expand(&self, symbol: &str, mut linker: Option<&mut Linker>) -> Result<Design> {
         let top = &self.definitions[symbol].design;
         if top.instances.is_empty() {
             return Ok(top.clone());
@@ -101,15 +206,18 @@ impl Build {
             .into_iter()
             .map(|key| {
                 let design = &self.definitions[key].design;
-                (key, Layout::new(design, &mut model.nodes))
+                let fragment = linker.as_deref_mut().map(|l| l.fragment(self, key));
+                (key, Layout::new(design, &mut model.nodes, fragment))
             })
             .collect();
+        let mut empty = Vec::new();
+        let operations = linker.map_or(&mut empty, |l| &mut l.operations);
         let mut stack = vec![Frame::new(top, String::new(), None, &layouts[symbol])];
         while let Some(frame) = stack.last_mut() {
             if let Some(call) = frame.calls.next() {
                 // The parent IDs must exist when wiring the child's inputs.
                 // A forward use of an output is scheduled after all calls.
-                frame.emit(&mut model.nodes, call.node_start);
+                frame.emit(&mut model.nodes, operations, call.node_start);
                 let child = &self.definitions[&call.definition].design;
                 let path = format!("{}{}.", frame.prefix, call.name);
                 let layout = &layouts[call.definition.as_str()];
@@ -117,7 +225,7 @@ impl Build {
                 stack.push(next);
                 continue;
             }
-            frame.emit(&mut model.nodes, frame.design.nodes.len());
+            frame.emit(&mut model.nodes, operations, frame.design.nodes.len());
             let done = stack.pop().unwrap();
             done.connect(stack.last(), &mut model, &mut registers);
         }
@@ -125,7 +233,7 @@ impl Build {
         // mode have already been checked on every connection by elaboration.
         model.signals.extend(registers);
         if forward {
-            schedule(&mut model)?;
+            schedule(&mut model, operations)?;
         }
         Ok(model)
     }
@@ -234,63 +342,79 @@ struct Size {
 
 // Literal slots belong to a specialization. Read aliases are LOCAL node
 // indices and must pass through each instance's own relocation table.
-struct Layout {
+struct Layout<'a> {
     first_literal: Id,
-    reads: Vec<Id>,
+    reads: Cow<'a, [Id]>,
+    operations: &'a [(Id, Instruction)],
 }
 
-impl Layout {
-    fn new(design: &Design, nodes: &mut Vec<Node>) -> Self {
+impl<'a> Layout<'a> {
+    fn new(design: &Design, nodes: &mut Vec<Node>, fragment: Option<&'a Fragment>) -> Self {
         let first_literal = nodes.len();
-        let mut reads: Vec<_> = (0..design.nodes.len()).collect();
-        let mut first = HashMap::new();
-        for (id, node) in design.nodes.iter().enumerate() {
-            match &node.op {
-                Op::Const(_) => nodes.push(node.clone()),
-                Op::Ref(name) => reads[id] = *first.entry(name.as_str()).or_insert(id),
-                _ => (),
+        if let Some(program) = fragment {
+            nodes.extend(program.literals.iter().map(|&id| design.nodes[id].clone()));
+            Self {
+                first_literal,
+                reads: Cow::Borrowed(&program.reads),
+                operations: &program.operations,
+            }
+        } else {
+            let reads = read_aliases(design, |id| nodes.push(design.nodes[id].clone()));
+            Self {
+                first_literal,
+                reads: Cow::Owned(reads),
+                operations: &[],
             }
         }
-        // Only internal expression operands can be folded. Preserve the
-        // exact source spans of drivers, instance pins and memory operations.
-        let mut keep = |id: Id| reads[id] = id;
-        for signal in &design.signals {
-            match signal.role {
-                Role::Output { drive } => keep(drive),
-                Role::Let { bind } => keep(bind),
-                Role::Reg { next, reset } => {
-                    keep(next);
-                    if let Some(id) = reset {
-                        keep(id);
-                    }
-                }
-                _ => (),
-            }
+    }
+}
+
+fn read_aliases(design: &Design, mut literal: impl FnMut(Id)) -> Vec<Id> {
+    let mut reads: Vec<_> = (0..design.nodes.len()).collect();
+    let mut first = HashMap::new();
+    for (id, node) in design.nodes.iter().enumerate() {
+        match &node.op {
+            Op::Const(_) => literal(id),
+            Op::Ref(name) => reads[id] = *first.entry(name.as_str()).or_insert(id),
+            _ => (),
         }
-        for call in &design.instances {
-            for &input in call.inputs.values() {
-                keep(input);
-            }
-        }
-        for memory in &design.memories {
-            keep(memory.read.address);
-            if let Some(id) = memory.read.enable {
-                keep(id);
-            }
-            if let Some(w) = &memory.write {
-                keep(w.address);
-                keep(w.data);
-                keep(w.enable);
-                if let Some(id) = w.mask {
+    }
+    // Only internal expression operands can be folded. Preserve the
+    // exact source spans of drivers, instance pins and memory operations.
+    let mut keep = |id: Id| reads[id] = id;
+    for signal in &design.signals {
+        match signal.role {
+            Role::Output { drive } => keep(drive),
+            Role::Let { bind } => keep(bind),
+            Role::Reg { next, reset } => {
+                keep(next);
+                if let Some(id) = reset {
                     keep(id);
                 }
             }
-        }
-        Self {
-            first_literal,
-            reads,
+            _ => (),
         }
     }
+    for call in &design.instances {
+        for &input in call.inputs.values() {
+            keep(input);
+        }
+    }
+    for memory in &design.memories {
+        keep(memory.read.address);
+        if let Some(id) = memory.read.enable {
+            keep(id);
+        }
+        if let Some(w) = &memory.write {
+            keep(w.address);
+            keep(w.data);
+            keep(w.enable);
+            if let Some(id) = w.mask {
+                keep(id);
+            }
+        }
+    }
+    reads
 }
 
 struct Frame<'a> {
@@ -306,6 +430,7 @@ struct Frame<'a> {
     ids: Vec<Id>,
     next_literal: Id,
     reads: &'a [Id],
+    operations: &'a [(Id, Instruction)],
 }
 
 impl<'a> Frame<'a> {
@@ -313,7 +438,7 @@ impl<'a> Frame<'a> {
         design: &'a Design,
         prefix: String,
         caller: Option<(&'a Instance, &Frame<'a>)>,
-        layout: &'a Layout,
+        layout: &'a Layout<'_>,
     ) -> Self {
         let (roots, inherited) = match caller {
             None => (
@@ -345,10 +470,11 @@ impl<'a> Frame<'a> {
             ids: Vec::with_capacity(design.nodes.len()),
             next_literal: layout.first_literal,
             reads: &layout.reads,
+            operations: layout.operations,
         }
     }
 
-    fn emit(&mut self, nodes: &mut Vec<Node>, end: Id) {
+    fn emit(&mut self, nodes: &mut Vec<Node>, operations: &mut Vec<(Id, Instruction)>, end: Id) {
         for n in &self.design.nodes[self.ids.len()..end] {
             let op = match &n.op {
                 Op::Ref(name) => {
@@ -378,6 +504,15 @@ impl<'a> Frame<'a> {
                 ty: n.ty,
                 op,
             });
+        }
+        // Flush before descending into a child. The local read aliases and
+        // literal pool are already reflected in this frame's current IDs.
+        while let Some((&(id, op), rest)) = self.operations.split_first() {
+            if id >= end {
+                break;
+            }
+            operations.push((self.ids[id], op.relocate(&self.ids)));
+            self.operations = rest;
         }
     }
 
@@ -466,7 +601,7 @@ impl<'a> Frame<'a> {
 /// Order the flattened expressions, including aliases for child data ports.
 /// The original design, instance names and per-instance register order are
 /// unchanged. Both clock modes use the resulting dependency-first model.
-fn schedule(model: &mut Design) -> Result<()> {
+fn schedule(model: &mut Design, operations: &mut [(Id, Instruction)]) -> Result<()> {
     let wires: HashMap<_, _> = model
         .signals
         .iter()
@@ -506,6 +641,11 @@ fn schedule(model: &mut Design) -> Result<()> {
     for node in &mut model.nodes {
         node.op.remap(&target);
     }
+    for (id, op) in operations.iter_mut() {
+        *id = target[*id];
+        *op = op.relocate(&target);
+    }
+    operations.sort_unstable_by_key(|&(id, _)| id);
     // Apply the permutation in place, without cloning constants or path strings.
     for i in 0..target.len() {
         while target[i] != i {

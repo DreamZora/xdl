@@ -11,6 +11,8 @@ use std::{borrow::Cow, collections::BTreeMap, sync::OnceLock};
 
 mod events;
 mod hierarchy;
+pub(crate) use hierarchy::Fragment;
+pub use hierarchy::FragmentStats;
 mod observation;
 pub use observation::{SignalObserver, SignalSample, Snapshot};
 pub mod memory;
