@@ -15,7 +15,7 @@ const HELP: &str = "Usage: xumi device check DIR
        xumi device compile DIR --out NEW_DIR
        xumi device inspect DIR [--site NAME | --switch NAME | --bit N]...
        xumi device inspect --report FILE
-Check a named device.toml, a compiled device.pir.json or a schema 1 device.json
+Check a named device.toml, a compiled device.pir.json or a compact device.json
 and switches.bin pair. Compile a schema 2 device.toml into a standalone package.
 Use the directory directly with xumi implement --device-data DIR.
 Inspect physical declarations or explain a saved native report or rejection.

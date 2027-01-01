@@ -296,6 +296,9 @@ pub(super) fn choose(
         &scores,
         &required,
     )?;
+    result.report["mapping_failures"] = json!(conflicts);
+    result.report["search_conflicts"] = Value::Array(search_conflicts);
+    result.report["layouts_exhaustive"] = json!(exhaustive);
     let Some(winner) = result.winner else {
         return Err(format!("no eligible candidate: {}", result.report));
     };
@@ -316,9 +319,6 @@ pub(super) fn choose(
     )?;
     let transfer = checked.transmit(None)?;
     let layout = checked.physical.layout;
-    result.report["mapping_failures"] = json!(conflicts);
-    result.report["search_conflicts"] = Value::Array(search_conflicts);
-    result.report["layouts_exhaustive"] = json!(exhaustive);
     Ok(Delivery {
         circuit,
         layout,

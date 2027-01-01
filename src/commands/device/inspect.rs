@@ -50,7 +50,7 @@ fn site(desc: &Description, name: &str) -> Result<Value, String> {
 fn switch(desc: &Description, name: &str) -> Result<Value, String> {
     let bindings = &desc.bindings;
     if bindings.is_null() {
-        return Err("schema 1 switches have no names; query a configuration bit instead".into());
+        return Err("compact switches have no names; query a configuration bit instead".into());
     }
     let edge = entries(&bindings["switches"])
         .iter()

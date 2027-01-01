@@ -14,4 +14,4 @@ xumi device inspect experiments/stage184/description --site cell --bit 1 --switc
 
 已有[原生实现](implement.md)交付时，直接用 `xumi device inspect --report build/report.json`，不必重跑。核对 `selection.source` 和 `profile`，再按[九档规则](profile.md)看 `criteria`、`decided_by`、`winner` 与 `runner_up`。差值是首选减次选；`occupied` 为负表示省资源，`slack_ps` 为负表示余量变少。`selection=null` 表示没有请求排序。
 
-如果所有候选都被淘汰，把以 `E_IMPLEMENT: no eligible candidate: …` 结尾的标准错误保存为 `failure.log`，执行 `xumi device inspect --report failure.log`。查 `rejections` 定位硬失败，`witness` 只能用于诊断。解释报告不代替独立镜像回读或时序签核。
+如果所有候选都被淘汰，把以 `E_IMPLEMENT: no eligible candidate: …` 结尾的标准错误保存为 `failure.log`，执行 `xumi device inspect --report failure.log`。用 `mapping_failures` 查未能布通的映射，`search_conflicts` 查局部尝试，`rejections` 查形成候选后的硬失败。`witness` 只能用于诊断。解释报告不代替独立镜像回读或时序签核。

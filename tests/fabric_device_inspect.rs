@@ -236,6 +236,21 @@ fn saved_reports_distinguish_hard_failures_from_a_runner_up_or_witness() {
     assert_eq!(failed["status"], "no_eligible_candidate");
     assert!(failed["selection"]["winner"].is_null());
     assert_eq!(failed["selection"]["witness"]["worst_slack_ps"], "-1");
+    for output in [&failed, &report] {
+        let selected = &output["selection"];
+        assert!(selected["layouts_exhaustive"].is_boolean());
+        assert!(selected["mapping_failures"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|e| e.as_str().unwrap().contains("compact-swap")));
+        assert!(selected["search_conflicts"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|row| row["mapping"] == "compact"
+                && row["reason"].as_str().unwrap().contains("no path")));
+    }
     let unranked = inspect("plain/report.json");
     assert!(unranked["selection"].is_null());
     assert_eq!(unranked["timing"], "not_verified");

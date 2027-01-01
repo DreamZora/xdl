@@ -16,7 +16,7 @@ xumi device inspect "$d" --site cell --bit 1 --switch a --bit 4
 3. 开关 a 的 `from/to` 是 east → south，`delay_ps=7`，不反相。两条边即使端点相同，也要按开关名分别查 `writes` 和各角的 `corners`，不能跨图复用 `index`。角表中的空延迟不表示零延迟。
 4. 开关 a 导通要求位 4 为 1。站点固定写入、参数和开关都可能指向同一位；组写入还会列出 `group`、`triggers` 与 `member`。`default` 是初值，`owners` 列出潜在用途，不说明哪几项在某次实现中同时生效。
 
-源目录和编制包的行号都对应原始 `device.toml`。旧版 schema 1 只有站点名、线号和开关序号；按位查开关用 `from_id/index` 回到该图，不能用 `--switch` 猜名字。未知对象和越界位号会使整条命令失败。查询仍要检查完整数据；例如，哪怕只查一个开关，缺一行必要的表偏移也会报错。
+源目录和编制包的行号都对应原始 `device.toml`。紧凑的 `device.json` 加 `switches.bin` 只有站点名、线号和开关序号；按位查开关用 `from_id/index` 回到该图，不能用 `--switch` 猜名字。未知对象和越界位号会使整条命令失败。查询仍要检查完整数据；例如，哪怕只查一个开关，缺一行必要的表偏移也会报错。
 
 ## 工程作者：为什么没选占用最少的方案？
 
@@ -32,7 +32,7 @@ xumi device inspect --report choices/report.json
 先看顶层的 `config`、`seed`、`pins`、`resources` 和 `image_sha256`，确认是哪次交付。再看 `selection`：
 
 - `source` 和 `profile` 给出请求来源与生效档位。未请求优化时整个 `selection` 为 `null`，不推断默认档或锁定状态。
-- `counts` 区分候选数、硬拒绝数、被支配数和进入排序的数量。`mapping_failures` 列出未能形成可比较方案的错误；`layouts_exhaustive` 是原报告中的布局枚举标记。
+- `counts` 区分候选数、硬拒绝数、被支配数和进入排序的数量。`mapping_failures` 列出未能形成可比较方案的错误；`search_conflicts` 是已产生方案的搜索中仍遇到的典型冲突，不能把冲突数当作淘汰的候选数。`layouts_exhaustive` 是原报告中的布局枚举标记。
 - `winner` 和 `runner_up` 列出映射方案名、按逻辑单元排列的站点以及各网络采用的开关，`routes` 中每项为 `[网号,开关列表]`。网号只在本电路内有效，开关列表按身份整理，不代表逐跳路径。查看[九档排序规则](stage-185-policy.md)时按 `criteria` 顺序比较 `score`，数值越小越优。`decided_by` 说明最先拉开差距的比较项。
 - 1000 ps 时，`area-3` 先比资源压力，首选 lane1，经 q1 输出，占 15 份；次选 lane8 占 17 份。`winner_minus_runner_up.occupied.tracks=-2` 表示少用 2 份。对应的 `slack_ps` 差值为正才表示多出裕量。分数与裕量保留原报告中的精确字符串。
 

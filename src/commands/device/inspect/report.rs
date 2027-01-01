@@ -159,7 +159,7 @@ fn explain(opt: &Value, failed: bool) -> Result<Value, String> {
         "winner":winner, "runner_up":runner_up, "witness":witness,
         "winner_minus_runner_up":opt["winner_minus_runner_up"],
         "rejections":failures,"mapping_failures":opt["mapping_failures"],
-        "layouts_exhaustive":opt["layouts_exhaustive"],
+        "search_conflicts":opt["search_conflicts"], "layouts_exhaustive":opt["layouts_exhaustive"],
     }))
 }
 
