@@ -1,0 +1,5 @@
+// No clock is available when the lock indication falls.
+module startup(in button_n: bit, in pll_locked: bit, out pll_rst_n: bit, out run_n: bit) {
+    drive pll_rst_n = button_n
+    drive run_n = button_n & pll_locked
+}

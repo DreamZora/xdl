@@ -193,6 +193,11 @@ jobs:
         if: "!cancelled() && steps.profiles.outcome == 'success'"
         run: |
           python3 -B -m experiments.stage194.eg4public target/release/xumi --report "$RUNNER_TEMP/hardware/eg4-public.json"
+      - name: Check Ti60 F225 bindings, full-rate divider and stopped-clock resets
+        if: "!cancelled() && steps.profiles.outcome == 'success'"
+        run: |
+          sudo apt-get install -y --no-install-recommends iverilog
+          python3 -B -m experiments.stage194.ti60 target/release/xumi "$RUNNER_TEMP/hardware/ti60"
       - name: Cross-check propagated endpoints against OpenSTA
         if: "!cancelled() && steps.profiles.outcome == 'success'"
         run: |
