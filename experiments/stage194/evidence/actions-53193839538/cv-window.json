@@ -1,0 +1,1590 @@
+{
+  "revision": "4760f57888783693edaaee9c65649a2c393da4162f5944a34fd3da179ad4188d",
+  "sample": "sx120f-SCLK-X15Y0-HCLK-Y18-window",
+  "inputs": [
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-r.txt.xz",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/libmistral/cv-rpats.cc",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-l.txt.xz",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-inv.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-d.txt.xz",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/driver-models.txt.xz",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/models.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-pkg.txt",
+    "https://raw.githubusercontent.com/Ravenslofty/mistral/665cb3c249458018d34f9edac6fdccd43fe797c4/data/sx120f-iob.txt"
+  ],
+  "rejected": [
+    {
+      "field": "RCLK.000.018.0021 -> SCLK.015.000.0001",
+      "actual": 2,
+      "expected": 4
+    },
+    {
+      "field": "SCLKB1.015.018.0000 -> SCLKB2.015.018.0002 invert",
+      "actual": false,
+      "expected": true
+    },
+    {
+      "field": "HCLK.000.018.0000 default connection",
+      "actual": [
+        "SCLKB2.015.018.0002"
+      ],
+      "expected": []
+    },
+    {
+      "field": "U23 variant",
+      "actual": "se50b",
+      "expected": "se120b"
+    },
+    {
+      "field": "bytes",
+      "actual": 3,
+      "expected": 4
+    },
+    {
+      "field": "SCLK.015.000.0001 code",
+      "actual": 2,
+      "expected": "one connected source or default"
+    },
+    {
+      "field": "HCLK.000.018.0000 branch",
+      "actual": "SCLKB2.015.018.0092",
+      "expected": [
+        "SCLKB2.015.018.0002",
+        "SCLKB2.015.018.0008"
+      ]
+    },
+    {
+      "field": "SCLK.015.000.0001 code",
+      "actual": 0,
+      "expected": "one connected source or default"
+    },
+    {
+      "field": "HCLK.000.018.0000 row 16",
+      "actual": 1,
+      "expected": 0
+    }
+  ],
+  "cram_xy": [
+    [
+      1472,
+      1156
+    ],
+    [
+      1473,
+      1156
+    ],
+    [
+      1474,
+      1156
+    ],
+    [
+      1475,
+      1156
+    ],
+    [
+      1476,
+      1156
+    ],
+    [
+      1472,
+      1070
+    ],
+    [
+      1473,
+      1070
+    ],
+    [
+      1474,
+      1070
+    ],
+    [
+      1475,
+      1070
+    ],
+    [
+      1476,
+      1070
+    ],
+    [
+      1472,
+      1631
+    ],
+    [
+      1472,
+      1632
+    ],
+    [
+      1472,
+      1633
+    ],
+    [
+      1472,
+      1634
+    ],
+    [
+      1472,
+      1635
+    ],
+    [
+      1473,
+      1630
+    ],
+    [
+      1473,
+      1631
+    ],
+    [
+      1473,
+      1632
+    ],
+    [
+      1473,
+      1633
+    ],
+    [
+      1473,
+      1634
+    ],
+    [
+      1473,
+      1635
+    ],
+    [
+      1474,
+      1631
+    ],
+    [
+      1474,
+      1632
+    ],
+    [
+      1474,
+      1633
+    ],
+    [
+      1474,
+      1634
+    ],
+    [
+      1474,
+      1635
+    ],
+    [
+      1475,
+      1630
+    ],
+    [
+      1475,
+      1631
+    ],
+    [
+      1475,
+      1632
+    ],
+    [
+      1475,
+      1633
+    ],
+    [
+      1475,
+      1634
+    ],
+    [
+      1475,
+      1635
+    ]
+  ],
+  "selectors": {
+    "SCLK.015.000.0000": {
+      "base": 0,
+      "width": 5,
+      "default": 16,
+      "sources": {
+        "GCLK.000.036.0004": 1,
+        "RCLK.000.018.0018": 2,
+        "GCLKFB.022.018.0000": 4
+      }
+    },
+    "SCLK.015.000.0001": {
+      "base": 5,
+      "width": 5,
+      "default": 16,
+      "sources": {
+        "GCLK.000.036.0012": 1,
+        "RCLK.000.018.0021": 4,
+        "RCLK.000.018.0016": 8
+      }
+    },
+    "HCLK.000.018.0000": {
+      "base": 10,
+      "width": 11,
+      "default": 544,
+      "sources": {
+        "SCLKB2.015.018.0092": 5,
+        "SCLKB2.015.018.0008": 6,
+        "SCLKB2.015.018.0104": 9,
+        "SCLKB2.015.018.0020": 10,
+        "SCLKB2.015.018.0122": 17,
+        "SCLKB2.015.018.0038": 18,
+        "SCLKB2.015.018.0134": 36,
+        "SCLKB2.015.018.0146": 40,
+        "SCLKB2.015.018.0050": 68,
+        "SCLKB2.015.018.0062": 72,
+        "SCLKB2.015.018.0080": 80,
+        "SCLKB2.015.018.0086": 129,
+        "SCLKB2.015.018.0002": 130,
+        "SCLKB2.015.018.0128": 160,
+        "SCLKB2.015.018.0044": 192,
+        "SCLKB2.015.018.0098": 257,
+        "SCLKB2.015.018.0014": 258,
+        "SCLKB2.015.018.0140": 288,
+        "SCLKB2.015.018.0056": 320,
+        "SCLKB2.015.018.0110": 513,
+        "SCLKB2.015.018.0026": 514,
+        "SCLKB2.015.018.0068": 576,
+        "SCLKB2.015.018.0116": 1025,
+        "SCLKB2.015.018.0032": 1026,
+        "SCLKB2.015.018.0074": 1088
+      }
+    },
+    "HCLK.016.018.0000": {
+      "base": 21,
+      "width": 11,
+      "default": 544,
+      "sources": {
+        "SCLKB2.015.018.0092": 5,
+        "SCLKB2.015.018.0008": 6,
+        "SCLKB2.015.018.0104": 9,
+        "SCLKB2.015.018.0020": 10,
+        "SCLKB2.015.018.0122": 17,
+        "SCLKB2.015.018.0038": 18,
+        "SCLKB2.015.018.0134": 36,
+        "SCLKB2.015.018.0146": 40,
+        "SCLKB2.015.018.0050": 68,
+        "SCLKB2.015.018.0062": 72,
+        "SCLKB2.015.018.0080": 80,
+        "SCLKB2.015.018.0086": 129,
+        "SCLKB2.015.018.0002": 130,
+        "SCLKB2.015.018.0128": 160,
+        "SCLKB2.015.018.0044": 192,
+        "SCLKB2.015.018.0098": 257,
+        "SCLKB2.015.018.0014": 258,
+        "SCLKB2.015.018.0140": 288,
+        "SCLKB2.015.018.0056": 320,
+        "SCLKB2.015.018.0110": 513,
+        "SCLKB2.015.018.0026": 514,
+        "SCLKB2.015.018.0068": 576,
+        "SCLKB2.015.018.0116": 1025,
+        "SCLKB2.015.018.0032": 1026,
+        "SCLKB2.015.018.0074": 1088
+      }
+    }
+  },
+  "driver_inverted": {
+    "SCLK.015.000.0000": true,
+    "SCLK.015.000.0001": true,
+    "HCLK.000.018.0000": true,
+    "HCLK.016.018.0000": true,
+    "SCLKB1.015.018.0000": false,
+    "SCLKB1.015.018.0006": false,
+    "SCLKB2.015.018.0002": true,
+    "SCLKB2.015.018.0008": true
+  },
+  "codes_checked": 4160,
+  "inverting_paths": 12,
+  "native_port": "not_run",
+  "image_replay": "not_run",
+  "selector_projection": {
+    "status": "pass",
+    "model": "5CSEBA6U23I7",
+    "identity": {
+      "model": {
+        "v": "se120b",
+        "pkg": "u23",
+        "io": "314",
+        "gpio": "314",
+        "pcie": "0",
+        "gxb": "0",
+        "hmc": "1",
+        "temp": "I",
+        "speed": "7",
+        "sg": "7"
+      },
+      "variant": {
+        "die": "sx120f",
+        "idcode": "2d02",
+        "alut": "83820",
+        "alm": "41910",
+        "memory": "5662720",
+        "dsp": "112",
+        "fpll": "6",
+        "dll": "4",
+        "hps": "2"
+      },
+      "balls": 672,
+      "pin_d": {
+        "V11": null,
+        "AH17": "76"
+      }
+    },
+    "compile": {
+      "bits": 32,
+      "data_sha256": {
+        "device.pir.json": "5ef8308ab02b2d40cf37bf01276b05cb34714954be2bb323e6c67fb90ad77a9b",
+        "device.toml": "65fa4aa136130605d43eacb6794958b658c0a41322843e10b6b366496e95ffdc"
+      },
+      "fabric_sha256": "65fa4aa136130605d43eacb6794958b658c0a41322843e10b6b366496e95ffdc",
+      "package": "internal-no-pads",
+      "part": "sx120f-sector-observation",
+      "revision": "mistral-665cb3c2-select-1",
+      "schema": 2,
+      "sites": 14,
+      "status": "ok",
+      "switches": 8,
+      "wires": 14
+    },
+    "order": [
+      "GCLK.000.036.0004",
+      "GCLK.000.036.0012",
+      "GCLKFB.022.018.0000",
+      "RCLK.000.018.0016",
+      "RCLK.000.018.0018",
+      "RCLK.000.018.0021"
+    ],
+    "deliveries": [
+      {
+        "design": "single",
+        "pins": {
+          "a": "GCLK.000.036.0004",
+          "x": "HCLK.000.018.0000"
+        },
+        "bytes": "010a0244",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "GCLK.000.036.0004",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.000.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 3
+      },
+      {
+        "design": "single",
+        "pins": {
+          "a": "GCLK.000.036.0004",
+          "x": "HCLK.016.018.0000"
+        },
+        "bytes": "01824810",
+        "paths": {
+          "HCLK.016.018.0000": [
+            "GCLK.000.036.0004",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 3
+      },
+      {
+        "design": "fork_pair",
+        "pins": {
+          "a": "GCLK.000.036.0004",
+          "x": "HCLK.000.018.0000",
+          "y": "HCLK.016.018.0000"
+        },
+        "bytes": "010a4210",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "GCLK.000.036.0004",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "GCLK.000.036.0004",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 4
+      },
+      {
+        "design": "single",
+        "pins": {
+          "a": "RCLK.000.018.0018",
+          "x": "HCLK.000.018.0000"
+        },
+        "bytes": "020a0244",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "RCLK.000.018.0018",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.000.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 3
+      },
+      {
+        "design": "single",
+        "pins": {
+          "a": "RCLK.000.018.0018",
+          "x": "HCLK.016.018.0000"
+        },
+        "bytes": "02824810",
+        "paths": {
+          "HCLK.016.018.0000": [
+            "RCLK.000.018.0018",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 3
+      },
+      {
+        "design": "fork_pair",
+        "pins": {
+          "a": "RCLK.000.018.0018",
+          "x": "HCLK.000.018.0000",
+          "y": "HCLK.016.018.0000"
+        },
+        "bytes": "020a4210",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "RCLK.000.018.0018",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "RCLK.000.018.0018",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 4
+      },
+      {
+        "design": "single",
+        "pins": {
+          "a": "GCLKFB.022.018.0000",
+          "x": "HCLK.000.018.0000"
+        },
+        "bytes": "040a0244",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "GCLKFB.022.018.0000",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.000.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 3
+      },
+      {
+        "design": "single",
+        "pins": {
+          "a": "GCLKFB.022.018.0000",
+          "x": "HCLK.016.018.0000"
+        },
+        "bytes": "04824810",
+        "paths": {
+          "HCLK.016.018.0000": [
+            "GCLKFB.022.018.0000",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 3
+      },
+      {
+        "design": "fork_pair",
+        "pins": {
+          "a": "GCLKFB.022.018.0000",
+          "x": "HCLK.000.018.0000",
+          "y": "HCLK.016.018.0000"
+        },
+        "bytes": "040a4210",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "GCLKFB.022.018.0000",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "GCLKFB.022.018.0000",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 4
+      },
+      {
+        "design": "single",
+        "pins": {
+          "a": "GCLK.000.036.0012",
+          "x": "HCLK.000.018.0000"
+        },
+        "bytes": "30180044",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "GCLK.000.036.0012",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.000.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 3
+      },
+      {
+        "design": "single",
+        "pins": {
+          "a": "GCLK.000.036.0012",
+          "x": "HCLK.016.018.0000"
+        },
+        "bytes": "3080c800",
+        "paths": {
+          "HCLK.016.018.0000": [
+            "GCLK.000.036.0012",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 3
+      },
+      {
+        "design": "fork_pair",
+        "pins": {
+          "a": "GCLK.000.036.0012",
+          "x": "HCLK.000.018.0000",
+          "y": "HCLK.016.018.0000"
+        },
+        "bytes": "3018c000",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "GCLK.000.036.0012",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "GCLK.000.036.0012",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 4
+      },
+      {
+        "design": "single",
+        "pins": {
+          "a": "RCLK.000.018.0021",
+          "x": "HCLK.000.018.0000"
+        },
+        "bytes": "90180044",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "RCLK.000.018.0021",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.000.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 3
+      },
+      {
+        "design": "single",
+        "pins": {
+          "a": "RCLK.000.018.0021",
+          "x": "HCLK.016.018.0000"
+        },
+        "bytes": "9080c800",
+        "paths": {
+          "HCLK.016.018.0000": [
+            "RCLK.000.018.0021",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 3
+      },
+      {
+        "design": "fork_pair",
+        "pins": {
+          "a": "RCLK.000.018.0021",
+          "x": "HCLK.000.018.0000",
+          "y": "HCLK.016.018.0000"
+        },
+        "bytes": "9018c000",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "RCLK.000.018.0021",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "RCLK.000.018.0021",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 4
+      },
+      {
+        "design": "single",
+        "pins": {
+          "a": "RCLK.000.018.0016",
+          "x": "HCLK.000.018.0000"
+        },
+        "bytes": "10190044",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "RCLK.000.018.0016",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.000.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 3
+      },
+      {
+        "design": "single",
+        "pins": {
+          "a": "RCLK.000.018.0016",
+          "x": "HCLK.016.018.0000"
+        },
+        "bytes": "1081c800",
+        "paths": {
+          "HCLK.016.018.0000": [
+            "RCLK.000.018.0016",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 3
+      },
+      {
+        "design": "fork_pair",
+        "pins": {
+          "a": "RCLK.000.018.0016",
+          "x": "HCLK.000.018.0000",
+          "y": "HCLK.016.018.0000"
+        },
+        "bytes": "1019c000",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "RCLK.000.018.0016",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "RCLK.000.018.0016",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 4
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "GCLK.000.036.0004",
+          "b": "GCLK.000.036.0012",
+          "x": "HCLK.000.018.0000",
+          "y": "HCLK.016.018.0000"
+        },
+        "bytes": "2108c200",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "GCLK.000.036.0004",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "GCLK.000.036.0012",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "GCLK.000.036.0004",
+          "b": "GCLK.000.036.0012",
+          "x": "HCLK.016.018.0000",
+          "y": "HCLK.000.018.0000"
+        },
+        "bytes": "21184010",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "GCLK.000.036.0012",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "GCLK.000.036.0004",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "GCLK.000.036.0004",
+          "b": "RCLK.000.018.0021",
+          "x": "HCLK.000.018.0000",
+          "y": "HCLK.016.018.0000"
+        },
+        "bytes": "8108c200",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "GCLK.000.036.0004",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "RCLK.000.018.0021",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "GCLK.000.036.0004",
+          "b": "RCLK.000.018.0021",
+          "x": "HCLK.016.018.0000",
+          "y": "HCLK.000.018.0000"
+        },
+        "bytes": "81184010",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "RCLK.000.018.0021",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "GCLK.000.036.0004",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "GCLK.000.036.0004",
+          "b": "RCLK.000.018.0016",
+          "x": "HCLK.000.018.0000",
+          "y": "HCLK.016.018.0000"
+        },
+        "bytes": "0109c200",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "GCLK.000.036.0004",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "RCLK.000.018.0016",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "GCLK.000.036.0004",
+          "b": "RCLK.000.018.0016",
+          "x": "HCLK.016.018.0000",
+          "y": "HCLK.000.018.0000"
+        },
+        "bytes": "01194010",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "RCLK.000.018.0016",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "GCLK.000.036.0004",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "RCLK.000.018.0018",
+          "b": "GCLK.000.036.0012",
+          "x": "HCLK.000.018.0000",
+          "y": "HCLK.016.018.0000"
+        },
+        "bytes": "2208c200",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "RCLK.000.018.0018",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "GCLK.000.036.0012",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "RCLK.000.018.0018",
+          "b": "GCLK.000.036.0012",
+          "x": "HCLK.016.018.0000",
+          "y": "HCLK.000.018.0000"
+        },
+        "bytes": "22184010",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "GCLK.000.036.0012",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "RCLK.000.018.0018",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "RCLK.000.018.0018",
+          "b": "RCLK.000.018.0021",
+          "x": "HCLK.000.018.0000",
+          "y": "HCLK.016.018.0000"
+        },
+        "bytes": "8208c200",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "RCLK.000.018.0018",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "RCLK.000.018.0021",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "RCLK.000.018.0018",
+          "b": "RCLK.000.018.0021",
+          "x": "HCLK.016.018.0000",
+          "y": "HCLK.000.018.0000"
+        },
+        "bytes": "82184010",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "RCLK.000.018.0021",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "RCLK.000.018.0018",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "RCLK.000.018.0018",
+          "b": "RCLK.000.018.0016",
+          "x": "HCLK.000.018.0000",
+          "y": "HCLK.016.018.0000"
+        },
+        "bytes": "0209c200",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "RCLK.000.018.0018",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "RCLK.000.018.0016",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "RCLK.000.018.0018",
+          "b": "RCLK.000.018.0016",
+          "x": "HCLK.016.018.0000",
+          "y": "HCLK.000.018.0000"
+        },
+        "bytes": "02194010",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "RCLK.000.018.0016",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "RCLK.000.018.0018",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "GCLKFB.022.018.0000",
+          "b": "GCLK.000.036.0012",
+          "x": "HCLK.000.018.0000",
+          "y": "HCLK.016.018.0000"
+        },
+        "bytes": "2408c200",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "GCLKFB.022.018.0000",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "GCLK.000.036.0012",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "GCLKFB.022.018.0000",
+          "b": "GCLK.000.036.0012",
+          "x": "HCLK.016.018.0000",
+          "y": "HCLK.000.018.0000"
+        },
+        "bytes": "24184010",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "GCLK.000.036.0012",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "GCLKFB.022.018.0000",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "GCLKFB.022.018.0000",
+          "b": "RCLK.000.018.0021",
+          "x": "HCLK.000.018.0000",
+          "y": "HCLK.016.018.0000"
+        },
+        "bytes": "8408c200",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "GCLKFB.022.018.0000",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "RCLK.000.018.0021",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "GCLKFB.022.018.0000",
+          "b": "RCLK.000.018.0021",
+          "x": "HCLK.016.018.0000",
+          "y": "HCLK.000.018.0000"
+        },
+        "bytes": "84184010",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "RCLK.000.018.0021",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "GCLKFB.022.018.0000",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "GCLKFB.022.018.0000",
+          "b": "RCLK.000.018.0016",
+          "x": "HCLK.000.018.0000",
+          "y": "HCLK.016.018.0000"
+        },
+        "bytes": "0409c200",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "GCLKFB.022.018.0000",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "RCLK.000.018.0016",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "GCLKFB.022.018.0000",
+          "b": "RCLK.000.018.0016",
+          "x": "HCLK.016.018.0000",
+          "y": "HCLK.000.018.0000"
+        },
+        "bytes": "04194010",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "RCLK.000.018.0016",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "GCLKFB.022.018.0000",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      },
+      {
+        "design": "pair",
+        "pins": {
+          "a": "RCLK.000.018.0018",
+          "b": "RCLK.000.018.0021",
+          "x": "HCLK.000.018.0000",
+          "y": "HCLK.016.018.0000"
+        },
+        "bytes": "8208c200",
+        "paths": {
+          "HCLK.000.018.0000": [
+            "RCLK.000.018.0018",
+            "SCLK.015.000.0000",
+            "SCLKB1.015.018.0000",
+            "SCLKB2.015.018.0002",
+            "HCLK.000.018.0000"
+          ],
+          "HCLK.016.018.0000": [
+            "RCLK.000.018.0021",
+            "SCLK.015.000.0001",
+            "SCLKB1.015.018.0006",
+            "SCLKB2.015.018.0008",
+            "HCLK.016.018.0000"
+          ]
+        },
+        "vectors_per_delivery": 64,
+        "unknown_switch_delays": 6
+      }
+    ],
+    "example": {
+      "layout.json": {
+        "sites": [
+          1,
+          4,
+          6,
+          7,
+          9,
+          12
+        ],
+        "routes": {
+          "0": [],
+          "1": [],
+          "2": [
+            [
+              10,
+              0
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "3": [
+            [
+              11,
+              1
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              7,
+              0
+            ]
+          ]
+        }
+      },
+      "circuit.json": {
+        "cells": [
+          {
+            "name": "a",
+            "kind": "input",
+            "inputs": {},
+            "outputs": {
+              "O": 0
+            },
+            "params": []
+          },
+          {
+            "name": "b",
+            "kind": "input",
+            "inputs": {},
+            "outputs": {
+              "O": 1
+            },
+            "params": []
+          },
+          {
+            "name": "x",
+            "kind": "output",
+            "inputs": {
+              "I": 2
+            },
+            "outputs": {},
+            "params": []
+          },
+          {
+            "name": "y",
+            "kind": "output",
+            "inputs": {
+              "I": 3
+            },
+            "outputs": {},
+            "params": []
+          },
+          {
+            "name": "$lut4",
+            "kind": "truth:10",
+            "inputs": {
+              "I0": 0
+            },
+            "outputs": {
+              "O": 2
+            },
+            "params": []
+          },
+          {
+            "name": "$lut5",
+            "kind": "truth:10",
+            "inputs": {
+              "I0": 1
+            },
+            "outputs": {
+              "O": 3
+            },
+            "params": []
+          }
+        ]
+      }
+    },
+    "bit_flips": [
+      {
+        "bit": 0,
+        "field": "SCLK.015.000.0000 code",
+        "actual": 3,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 1,
+        "field": "SCLK.015.000.0000 code",
+        "actual": 0,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 2,
+        "field": "SCLK.015.000.0000 code",
+        "actual": 6,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 3,
+        "field": "SCLK.015.000.0000 code",
+        "actual": 10,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 4,
+        "field": "SCLK.015.000.0000 code",
+        "actual": 18,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 5,
+        "field": "SCLK.015.000.0001 code",
+        "actual": 5,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 6,
+        "field": "SCLK.015.000.0001 code",
+        "actual": 6,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 7,
+        "field": "SCLK.015.000.0001 code",
+        "actual": 0,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 8,
+        "field": "SCLK.015.000.0001 code",
+        "actual": 12,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 9,
+        "field": "SCLK.015.000.0001 code",
+        "actual": 20,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 10,
+        "field": "HCLK.000.018.0000 code",
+        "actual": 131,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 11,
+        "field": "HCLK.000.018.0000 code",
+        "actual": 128,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 12,
+        "field": "HCLK.000.018.0000 code",
+        "actual": 134,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 13,
+        "field": "HCLK.000.018.0000 code",
+        "actual": 138,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 14,
+        "field": "HCLK.000.018.0000 code",
+        "actual": 146,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 15,
+        "field": "HCLK.000.018.0000 code",
+        "actual": 162,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 16,
+        "field": "HCLK.000.018.0000 code",
+        "actual": 194,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 17,
+        "field": "HCLK.000.018.0000 code",
+        "actual": 2,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 18,
+        "field": "HCLK.000.018.0000 code",
+        "actual": 386,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 19,
+        "field": "HCLK.000.018.0000 code",
+        "actual": 642,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 20,
+        "field": "HCLK.000.018.0000 code",
+        "actual": 1154,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 21,
+        "field": "HCLK.016.018.0000 code",
+        "actual": 7,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 22,
+        "field": "HCLK.016.018.0000 code",
+        "actual": 4,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 23,
+        "field": "HCLK.016.018.0000 code",
+        "actual": 2,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 24,
+        "field": "HCLK.016.018.0000 code",
+        "actual": 14,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 25,
+        "field": "HCLK.016.018.0000 code",
+        "actual": 22,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 26,
+        "field": "HCLK.016.018.0000 code",
+        "actual": 38,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 27,
+        "field": "HCLK.016.018.0000 code",
+        "actual": 70,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 28,
+        "field": "HCLK.016.018.0000 code",
+        "actual": 134,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 29,
+        "field": "HCLK.016.018.0000 code",
+        "actual": 262,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 30,
+        "field": "HCLK.016.018.0000 code",
+        "actual": 518,
+        "expected": "one connected source or default"
+      },
+      {
+        "bit": 31,
+        "field": "HCLK.016.018.0000 code",
+        "actual": 1030,
+        "expected": "one connected source or default"
+      }
+    ],
+    "producer_errors": {
+      "SCLK.015.000.0000": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: GCLK.000.036.0004->SCLK.015.000.0000: resource 6 occupied by GCLK.000.036.0004->SCLK.015.000.0000; RCLK.000.018.0018->SCLK.015.000.0000: resource 6 occupied by GCLK.000.036.0004->SCLK.015.000.0000; GCLKFB.022.018.0000->SCLK.015.000.0000: resource 6 occupied by GCLK.000.036.0004->SCLK.015.000.0000; net 1: no path between wire 1 and GCLK.000.036.0012->SCLK.015.000.0001.I0 on wire 3; net 1: no path between wire 1 and RCLK.000.018.0021->SCLK.015.000.0001.I0 on wire 4; net 1: no path between wire 1 and RCLK.000.018.0016->SCLK.015.000.0001.I0 on wire 5; net 0: no path between wire 0 and RCLK.000.018.0018->SCLK.015.000.0000.I0 on wire 1; net 0: no path between wire 0 and GCLKFB.022.018.0000->SCLK.015.000.0000.I0 on wire 2; net 0: no path between wire 0 and GCLK.000.036.0012->SCLK.015.000.0001.I0 on wire 3; net 0: no path between wire 0 and RCLK.000.018.0021->SCLK.015.000.0001.I0 on wire 4; net 0: no path between wire 0 and RCLK.000.018.0016->SCLK.015.000.0001.I0 on wire 5",
+      "SCLK.015.000.0001": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: net 0: no path between wire 3 and GCLK.000.036.0004->SCLK.015.000.0000.I0 on wire 0; net 0: no path between wire 3 and RCLK.000.018.0018->SCLK.015.000.0000.I0 on wire 1; net 0: no path between wire 3 and GCLKFB.022.018.0000->SCLK.015.000.0000.I0 on wire 2; net 1: no path between wire 4 and GCLK.000.036.0004->SCLK.015.000.0000.I0 on wire 0; net 1: no path between wire 4 and RCLK.000.018.0018->SCLK.015.000.0000.I0 on wire 1; net 1: no path between wire 4 and GCLKFB.022.018.0000->SCLK.015.000.0000.I0 on wire 2; GCLK.000.036.0012->SCLK.015.000.0001: resource 7 occupied by GCLK.000.036.0012->SCLK.015.000.0001; RCLK.000.018.0021->SCLK.015.000.0001: resource 7 occupied by GCLK.000.036.0012->SCLK.015.000.0001; RCLK.000.018.0016->SCLK.015.000.0001: resource 7 occupied by GCLK.000.036.0012->SCLK.015.000.0001; net 0: no path between wire 3 and RCLK.000.018.0021->SCLK.015.000.0001.I0 on wire 4; net 0: no path between wire 3 and RCLK.000.018.0016->SCLK.015.000.0001.I0 on wire 5",
+      "polarity": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: net 0: no path between wire 1 and GCLK.000.036.0004->SCLK.015.000.0000.I0 on wire 0; GCLK.000.036.0004->SCLK.015.000.0000: resource 6 occupied by RCLK.000.018.0018->SCLK.015.000.0000; RCLK.000.018.0018->SCLK.015.000.0000: resource 6 occupied by RCLK.000.018.0018->SCLK.015.000.0000; GCLKFB.022.018.0000->SCLK.015.000.0000: resource 6 occupied by RCLK.000.018.0018->SCLK.015.000.0000; net 1: no path between wire 4 and GCLK.000.036.0012->SCLK.015.000.0001.I0 on wire 3; net 2: incompatible driver or polarity at terminal 6; net 2: incompatible driver or polarity at terminal 7; net 1: no path between wire 4 and RCLK.000.018.0016->SCLK.015.000.0001.I0 on wire 5; net 0: no path between wire 1 and GCLKFB.022.018.0000->SCLK.015.000.0000.I0 on wire 2; net 0: no path between wire 1 and GCLK.000.036.0012->SCLK.015.000.0001.I0 on wire 3; net 0: no path between wire 1 and RCLK.000.018.0021->SCLK.015.000.0001.I0 on wire 4; net 0: no path between wire 1 and RCLK.000.018.0016->SCLK.015.000.0001.I0 on wire 5",
+      "open": "E_IMPLEMENT: no verified implementation: compact: no feasible placement and routing for this mapping: net 0: no path between wire 1 and GCLK.000.036.0004->SCLK.015.000.0000.I0 on wire 0; GCLK.000.036.0004->SCLK.015.000.0000: resource 6 occupied by RCLK.000.018.0018->SCLK.015.000.0000; RCLK.000.018.0018->SCLK.015.000.0000: resource 6 occupied by RCLK.000.018.0018->SCLK.015.000.0000; GCLKFB.022.018.0000->SCLK.015.000.0000: resource 6 occupied by RCLK.000.018.0018->SCLK.015.000.0000; net 1: no path between wire 4 and GCLK.000.036.0012->SCLK.015.000.0001.I0 on wire 3; net 2: incompatible driver or polarity at terminal 7; net 1: no path between wire 4 and RCLK.000.018.0016->SCLK.015.000.0001.I0 on wire 5; net 0: no path between wire 1 and GCLKFB.022.018.0000->SCLK.015.000.0000.I0 on wire 2; net 0: no path between wire 1 and GCLK.000.036.0012->SCLK.015.000.0001.I0 on wire 3; net 0: no path between wire 1 and RCLK.000.018.0021->SCLK.015.000.0001.I0 on wire 4; net 0: no path between wire 1 and RCLK.000.018.0016->SCLK.015.000.0001.I0 on wire 5",
+      "package": "E_DEVICE_DATA: target part/package mismatch: pins require sx120f-sector-observation-U23, data describes sx120f-sector-observation-internal-no-pads",
+      "timing": "E_IMPLEMENT: no eligible candidate: {\"available\":{\"core\":2},\"candidates\":[{\"area\":\"1\",\"dominated_by\":null,\"key\":\"[\\\"compact\\\",[\\\"RCLK.000.018.0018\\\",\\\"RCLK.000.018.0021\\\",\\\"HCLK.000.018.0000\\\",\\\"HCLK.016.018.0000\\\",\\\"RCLK.000.018.0018->SCLK.015.000.0000\\\",\\\"RCLK.000.018.0021->SCLK.015.000.0001\\\"],[[0,[]],[1,[]],[2,[\\\"SCLK.015.000.0000->SCLKB1.015.018.0000\\\",\\\"SCLKB1.015.018.0000->SCLKB2.015.018.0002\\\",\\\"SCLKB2.015.018.0002->HCLK.000.018.0000\\\"]],[3,[\\\"SCLK.015.000.0001->SCLKB1.015.018.0006\\\",\\\"SCLKB1.015.018.0006->SCLKB2.015.018.0008\\\",\\\"SCLKB2.015.018.0008->HCLK.016.018.0000\\\"]]]]\",\"limiting_endpoint\":null,\"limiting_pool\":\"core\",\"occupied\":{\"core\":2},\"peak\":\"1\",\"rejected\":[\"no early/late timing scenarios; ideal-clock estimates are not comparable\"],\"score\":null,\"slack_ps\":{},\"timing\":null,\"total_negative_slack_ps\":null,\"worst_slack_ps\":null}],\"decided_by\":null,\"layouts_exhaustive\":true,\"mapping_failures\":[],\"peak_basis\":\"legacy_pool\",\"profile\":\"timing-2\",\"reference_ps\":{},\"revision\":\"xumi-profile-v1\",\"runner_up\":null,\"search_conflicts\":[{\"mapping\":\"compact\",\"reason\":\"net 0: no path between wire 1 and GCLK.000.036.0004->SCLK.015.000.0000.I0 on wire 0\"},{\"mapping\":\"compact\",\"reason\":\"GCLK.000.036.0004->SCLK.015.000.0000: resource 6 occupied by RCLK.000.018.0018->SCLK.015.000.0000\"},{\"mapping\":\"compact\",\"reason\":\"RCLK.000.018.0018->SCLK.015.000.0000: resource 6 occupied by RCLK.000.018.0018->SCLK.015.000.0000\"},{\"mapping\":\"compact\",\"reason\":\"GCLKFB.022.018.0000->SCLK.015.000.0000: resource 6 occupied by RCLK.000.018.0018->SCLK.015.000.0000\"},{\"mapping\":\"compact\",\"reason\":\"net 1: no path between wire 4 and GCLK.000.036.0012->SCLK.015.000.0001.I0 on wire 3\"},{\"mapping\":\"compact\",\"reason\":\"net 3: wire 10 already driven or cyclic\"},{\"mapping\":\"compact\",\"reason\":\"net 2: incompatible driver or polarity at terminal 7\"},{\"mapping\":\"compact\",\"reason\":\"net 1: no path between wire 4 and RCLK.000.018.0016->SCLK.015.000.0001.I0 on wire 5\"},{\"mapping\":\"compact\",\"reason\":\"net 0: no path between wire 1 and GCLKFB.022.018.0000->SCLK.015.000.0000.I0 on wire 2\"},{\"mapping\":\"compact\",\"reason\":\"net 0: no path between wire 1 and GCLK.000.036.0012->SCLK.015.000.0001.I0 on wire 3\"},{\"mapping\":\"compact\",\"reason\":\"net 0: no path between wire 1 and RCLK.000.018.0021->SCLK.015.000.0001.I0 on wire 4\"},{\"mapping\":\"compact\",\"reason\":\"net 0: no path between wire 1 and RCLK.000.018.0016->SCLK.015.000.0001.I0 on wire 5\"}],\"search_trials\":{\"edge\":10,\"site\":16},\"timing_applicable\":false,\"winner\":null,\"winner_minus_runner_up\":null,\"witness\":null}"
+    },
+    "restored": "8208c200",
+    "rbf": "not_run",
+    "board": "not_run"
+  }
+}
