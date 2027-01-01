@@ -18,7 +18,7 @@ CLOCK = EXPERIMENTS / "stage189/sample"
 PACK = "device.pir.json"
 
 
-def invoke(exe, inputs, *args, error=None):
+def invoke(exe, inputs, *args, error=None, status="ok"):
     # Each call sees only its current inputs. In particular a receiving build
     # cannot see the source device or any previous implementation.
     with TemporaryDirectory() as tmp:
@@ -35,7 +35,7 @@ def invoke(exe, inputs, *args, error=None):
             return result.stderr.strip()
         require(result.returncode == 0, (args, result.returncode, result.stderr))
         report = json.loads(result.stdout)
-        require(report["status"] == "ok", report)
+        require(report["status"] == status, report)
         if "--out" not in args:
             return report
         output = root / "out"
@@ -55,6 +55,12 @@ def compile_pack(exe, data):
     return report, files[PACK]
 
 
+def check_bundle(report, files, pins):
+    require(files.keys() == set(FILES) and json.loads(files["report.json"]) == report
+            and report["implementation"] == "native" and report["board"] == "not_run"
+            and report["pins"] == json.loads(pins)["pins"], report["top"])
+
+
 def implement(exe, data, name, design, pins, *flags, error=None):
     file = PACK if data.startswith(b"{") else "device.toml"
     inputs = {f"data/{file}": data, name: design, "pins.json": pins}
@@ -63,9 +69,7 @@ def implement(exe, data, name, design, pins, *flags, error=None):
     if error:
         return result
     report, files = result
-    require(files.keys() == set(FILES) and json.loads(files["report.json"]) == report
-            and report["implementation"] == "native" and report["board"] == "not_run"
-            and report["pins"] == json.loads(pins)["pins"], name)
+    check_bundle(report, files, pins)
     return files["image.bit"], report
 
 

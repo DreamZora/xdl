@@ -1,0 +1,311 @@
+"""Exercise public physical features on both extracted kits, using only explicit inputs."""
+from argparse import ArgumentParser
+import json
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+import traceback
+
+from experiments.evidence_output import new_report, save_report
+from experiments.stage133bind.sandbox import isolate
+from experiments.stage175.native.verify import require
+from .models import DEMO, EXPERIMENTS, check_bundle, invoke
+
+DEVICE = "data/device.toml"
+
+
+def inputs(folder, top, *, part="device.toml", pins="pins.json", extra=()):
+    return {DEVICE: (folder / part).read_bytes(), "pins.json": (folder / pins).read_bytes(),
+            **{Path(p).name: (folder / p).read_bytes() for p in (top, *extra)}}
+
+
+def changed(files, key, before, after, count=1):
+    original = files[key]
+    require(before in original and before != after, (key, before))
+    return {**files, key: original.replace(before, after, count)}
+
+
+def build(exe, files, *flags, error=None):
+    (top,) = [name for name in files if name.endswith(".xum")]
+    result = invoke(exe, files, "implement", top, "--device-data", "data", "--pins", "pins.json",
+                    *flags, "--out", "out", error=error)
+    if error:
+        return result
+    receipt, products = result
+    check_bundle(receipt, products, files["pins.json"])
+    if "--opt" in flags:
+        require(receipt["optimization"]["opt"] == flags[flags.index("--opt") + 1]
+                and receipt["timing_analysis"]["scenarios"]["status"] == "met", top)
+    return receipt, products
+
+
+def fracture(exe):
+    d = EXPERIMENTS / "stage187/fracture"
+    shared = inputs(d, "shared.xum", part="part/device.toml")
+    split = inputs(d, "split.xum", part="part/device.toml")
+    _, first = build(exe, split, "--opt", "balanced-2")
+    bad = changed(split, "split.xum", b"a & b", b"a & i")
+    rejected = build(exe, bad, error="need 9 distinct signals")
+    require("8 input wires" in rejected, rejected)
+    # Low bank: parity of the five input bits. Upper bank: complement for
+    # parity of six, or only its last row set for the split AND function.
+    result = {}
+    for label, files, expected in (("shared", shared, "6996966996696996c0"),
+                                   ("split", split, "6996966900000001d0")):
+        report, products = build(exe, files, "--opt", "balanced-2")
+        require(report["resources"]["lut"] == 2 and "-paired-" in report["mapping"], label)
+        result[label] = products["image.bit"].hex()
+        require(result[label] == expected, result)
+    require(products == first, "split mode did not recover")
+    return dict(images=result, rejected=rejected)
+
+
+def pfb(exe):
+    d = EXPERIMENTS / "stage188/eg4"
+    original = inputs(d, "pair.xum", extra=["rows.hex"])
+    flags = ("--image", "DATA=rows.hex", "--opt", "area-3")
+    shut = changed(original, DEVICE, b"[{bit=202,value=true}]",
+                   b"[{bit=202,value=true},{bit=194,value=false}]")
+    denied = build(exe, shut, *flags, error="bit 194")
+    overlap = changed(original, "pair.xum", b"!(we | previous)", b"we | previous")
+    collision = build(exe, overlap, *flags, error="exclusive")
+    report, delivery = build(exe, original, *flags)
+    expected = "084c2a6e195d3b7f d000000000000000 1ee1e11ee11e1ee1 ff3e"
+    image = delivery["image.bit"]
+    require(image == bytes.fromhex(expected), image.hex())
+    reasons = [r["reason"] for r in report["optimization"]["search_conflicts"]
+               if r["mapping"] == report["mapping"]]
+    require(all(any(owner in r for r in reasons) for owner in ("storage", "write_control")), reasons)
+    ram = "ram_hold_16x4:we-high:mask-none"
+    require(report["resources"][ram] == 1, report["resources"])
+    return dict(image=image.hex(), ram=ram, conflicts=reasons, blocked=denied, overlap=collision)
+
+
+def reset(exe):
+    source = inputs(EXPERIMENTS / "stage190/reset", "toggle.xum")
+    wrong = changed(source, DEVICE, b"active_high=false", b"active_high=true")
+    rejected = build(exe, wrong, error="adff_low_1")
+    high = changed(source, "toggle.xum", b"bit = 0", b"bit = 1")
+    images = []
+    for files, control in ((source, 0x56), (high, 0x76), (source, 0x56)):
+        report, delivery = build(exe, files)
+        image = delivery["image.bit"]
+        require(image in (bytes([0xe5, control]), bytes([0xda, control]))
+                and report["resources"]["adff_low_1"] == 2, image.hex())
+        images.append(image.hex())
+    require(images[0] == images[-1], images)
+    return dict(images=images, rejected=rejected)
+
+
+def feedback(exe):
+    original = inputs(EXPERIMENTS / "stage190/products/chain", "fft_pair.xum",
+                      extra=["fft_pair.xumt"])
+    period = b"acc.feedback_period_ps = 7000"
+    bad = changed(original, DEVICE, period, b"acc.feedback_period_ps = 9991")
+    flags = ("--timing", "fft_pair.xumt", "--opt", "timing-2")
+    rejected = build(exe, bad, *flags, error="feedback_period")
+    images = []
+    for accumulate, expected, margins in (("false", "5f", []), ("true", "7f", ["2990"])):
+        report, delivery = build(exe, original, *flags, "-P", f"ACCUMULATE={accumulate}")
+        image = delivery["image.bit"].hex()
+        checks = report["timing_analysis"]["scenarios"]["corners"]["demo"]["checks"]
+        observed = [r["slack_ps"] for r in checks if r["check"] == "feedback_period"]
+        require(image == expected and observed == margins, (image, observed))
+        images.append(dict(bytes=image, feedback_ps=observed))
+    return dict(images=images, rejected=rejected)
+
+
+def banks(exe):
+    d = EXPERIMENTS / "stage190/storage"
+    old = inputs(d, "examples/tensor.xum", pins="examples/pins.json", extra=["examples/weights.hex"])
+    new = changed(old, "tensor.xum", b"read_old", b"read_new")
+    gap = changed(old, DEVICE, b",s=3,t=3}", b",s=3}", -1)
+    flags = ("--image", "DATA=weights.hex", "--opt")
+    rejected = build(exe, gap, *flags, "timing-3", error="missing hold")
+    images = []
+    for source, opt, expected in ((old, "timing-3", "953c0e"), (new, "area-3", "953c07"),
+                                  (old, "area-3", "953c06")):
+        report, delivery = build(exe, source, *flags, opt)
+        image = delivery["image.bit"].hex()
+        timing = report["timing_analysis"]["scenarios"]
+        outputs = [r["slack_ps"] for r in timing["corners"]["bench"]["checks"]
+                   if r["check"] == "setup" and r["path"]["class"] == "output"]
+        require(image == expected and timing["checks"] == 56
+                and outputs == (["880"] if image.endswith("0e") else ["280"]) * 4,
+                (image, timing["checks"], outputs))
+        images.append(dict(bytes=image, opt=opt, output_setup_ps=outputs, checks=timing["checks"]))
+    return dict(images=images, rejected=rejected)
+
+
+def interfaces(exe):
+    d = EXPERIMENTS / "stage190/interfaces"
+    serial = inputs(d, "sample.xum", pins="serial.json")
+    conflict = changed(serial, "pins.json", b'"modes":', b'"reserved":["N"],"modes":')
+    rejected = build(exe, conflict, error="differential partner")
+    images = {}
+    for target, top, expected in (("packet", "packet", "3d02"), ("serial", "sample", "450a"),
+                                   ("memory", "sample", "8604"), ("network", "sample", "0503"),
+                                   ("shared", "shared", "3d03")):
+        files = inputs(d, f"{top}.xum", pins=f"{target}.json")
+        flags = ("--opt", "timing-3") if target in ("packet", "shared") else ()
+        report, delivery = build(exe, files, *flags)
+        modes = report["device_bindings"]["interface_bindings"]["modes"]
+        images[target] = delivery["image.bit"].hex()
+        require(images[target] == expected and modes == json.loads(files["pins.json"])["interfaces"]["modes"]
+                and report["timing_analysis"]["scenarios"]["status"] == "met", target)
+    return dict(images=images, rejected=rejected)
+
+
+def routing(exe):
+    original = inputs(DEMO, "examples/demo.xum", pins="examples/pins.json")
+    flags = ("--seed", "7", "--solver")
+    error = build(exe, original, *flags, "negotiated", "--threads", "2",
+                  error="--threads requires --solver branch")
+    negotiated, full = build(exe, original, *flags, "negotiated")
+    require(full["image.bit"] == b"\x6e" and negotiated["solver"] == "negotiated", negotiated)
+    pressure = changed(original, DEVICE, b"bits = 8", b"bits = 8\npools = {bus=1}")
+    pressure = changed(pressure, DEVICE, b"[[switches]]", b"[[switches]]\nclaims={bus=1}", 2)
+    blocked = {solver: build(exe, pressure, *flags, solver, error="pool bus")
+               for solver in ("negotiated", "branch")}
+    stats = []
+    for threads in (1, 2):
+        report, products = build(exe, original, *flags, "branch", "--threads", str(threads))
+        require(report["solver"] == {"branch": {"threads": threads}}, report["solver"])
+        require(products["image.bit"] == b"\x6e" and report["router"]["searched_sinks"] >= 3,
+                report["router"])
+        if threads == 1:
+            first = products
+        else:
+            require(first["layout.json"] == products["layout.json"], "branch placement or route changed")
+        stats.append(report["router"])
+    return dict(image=full["image.bit"].hex(), threads=stats, invalid=error, blocked=blocked)
+
+
+def edits(exe):
+    files = inputs(DEMO, "examples/demo.xum", pins="examples/pins.json")
+    files = changed(files, DEVICE, b"bits = 8", b"bits = 16")
+    files = changed(files, DEVICE, b"ones = [0]", b"ones = [0, 8]")
+    files = changed(files, DEVICE, b"{source = [0, 1]}",
+                    b"{reset=true,source=[0,1]}, {reset=true,source=[8,1]}")
+    designs = {"demo.xum": files.pop("demo.xum")}
+    designs["blank.xum"] = b"\n" + designs["demo.xum"]
+    designs["and.xum"] = designs["demo.xum"].replace(b"a ^ b", b"a & b")
+    steps = [
+        ("demo.xum", "start", "6e80", 0, ["--checkpoint"]),
+        ("blank.xum", "same", "6e80", 2, []),
+        ("and.xum", "changed", "1e80", 1, []),
+        ("demo.xum", "same", None, None, []),  # Existing output: must not advance the session.
+        ("demo.xum", "restored", "6e80", 1, []),
+        ("and.xum", "resume", "1e80", 0, ["--resume", "start/checkpoint.json"]),
+    ]
+    results = []
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "data").mkdir()
+        for name, value in {**files, **designs}.items():
+            (root / name).write_bytes(value)
+        requests = [json.dumps([top, "--pins", "pins.json", "--out", target, *flags])
+                    for top, target, _, _, flags in steps]
+        run = subprocess.run([*isolate(exe, root), "/xumi", "implement", "--session",
+                              "--device-data", "data"], text=True, capture_output=True,
+                             input="\n".join(requests) + "\n", timeout=60)
+        require(run.returncode == 0, run.stderr)
+        for line, (name, dest, image, hits, _) in zip(run.stdout.splitlines(), steps, strict=True):
+            report = json.loads(line)
+            if image is None:
+                require(report["status"] == "failed" and "E_OUTPUT" in report["error"], report)
+                results.append(report)
+                continue
+            require(report["status"] == "ok", report)
+            reference, fresh = build(exe, {**files, name: designs[name]})
+            require(fresh["image.bit"].hex() == image, dest)
+            for item in ("image.bit", "layout.json", "circuit.json"):
+                require((root / dest / item).read_bytes() == fresh[item], (dest, item))
+            require(json.loads((root / dest / "report.json").read_bytes()) == report, dest)
+            for key in ("timing_analysis", "sources", "constraints", "resources", "pins"):
+                require(reference[key] == report[key], (dest, key))
+            state = report["incremental"]
+            timing, frames = state["timing"], state["transfer"]
+            require(frames["reused_frames"] == hits and frames["rebuilt_frames"] == 2 - hits, frames)
+            count = len(reference["timing_analysis"]["paths"])
+            require(count > 0 and timing["reused_paths"] == (count if hits else 0), timing)
+            if hits:
+                require(state["action"] == "reuse" and timing["action"] == "reuse"
+                        and timing["recomputed_paths"] == 0, state)
+            else:
+                require(timing["action"] == "recompute", timing)
+            if hits == 1:
+                require(state["changed_parameter_bits"] == {"cell": 3}, state)
+            results.append(dict(path=dest, image=image, incremental=state))
+        checkpoint = (root / "start/checkpoint.json").read_bytes()
+    # Only the checkpoint crosses this boundary. No session outputs are mounted.
+    resume = ("--resume", "moved.json")
+    source = {**files, "and.xum": designs["and.xum"]}
+    denied = build(exe, {**source, "moved.json": checkpoint[:-1]}, *resume, error="E_CHECKPOINT")
+    report, restored = build(exe, {**source, "moved.json": checkpoint}, *resume)
+    state = report["incremental"]
+    require(state["from"] == "checkpoint" and state["action"] == "reuse"
+            and state["timing"]["reused_paths"] == 0, state)
+    for item in ("image.bit", "layout.json", "circuit.json"):
+        require(restored[item] == fresh[item], ("moved checkpoint", item))
+    require(report["timing_analysis"] == reference["timing_analysis"], "moved checkpoint timing")
+    return dict(session=results, truncated=denied, recovered=state)
+
+
+def inspect(exe):
+    device = {DEVICE: (DEMO / "device.toml").read_bytes()}
+    query = ("device", "inspect", "data")
+    outside = invoke(exe, device, *query, "--bit", "8", error="bit 8 outside")
+    site, bit, edge = invoke(exe, device, *query, "--site", "cell", "--bit", "1",
+                             "--switch", "a")["matches"]
+    owner, = bit["owners"]
+    require(site["ports"]["I0"] == {"pin": "low", "wire": "south", "wire_id": 2}
+            and owner["site"] == "cell" and owner["line"] == site["line"]
+            and owner["parameter"] == 1 and owner["value_if_one"]
+            and (edge["from"], edge["to"], edge["delay_ps"]) == ("east", "south", 7),
+            (site, bit, edge))
+    files = inputs(EXPERIMENTS / "stage185/hardware/lanes", "lanes.xum")
+    args = ("--opt", "area-3")
+    regular, products = build(exe, files, *args)
+    tight = changed(files, "lanes.xum", b"1000ps", b"339ps")
+    log = build(exe, tight, *args, error="no eligible candidate")
+    explain = ("device", "inspect", "--report", "receipt")
+    witness = invoke(exe, {"receipt": log.encode()}, *explain, status="no_eligible_candidate")["selection"]
+    require(witness["winner"] is None and witness["witness"]["worst_slack_ps"] == "-1", witness)
+    regular["optimization"]["winner"] = "absent"
+    rejected = invoke(exe, {"receipt": json.dumps(regular).encode()}, *explain, error="winner not found")
+    selected = invoke(exe, {"receipt": products["report.json"]}, *explain, status="implemented")["selection"]
+    require(selected["criteria"] == ["area", "timing"] and selected["source"] == "cli"
+            and selected["winner"]["occupied"]["tracks"] == 15
+            and selected["runner_up"]["occupied"]["tracks"] == 17
+            and selected["winner_minus_runner_up"]["occupied"]["tracks"] == -2, selected)
+    return dict(bit=owner, invalid_bit=outside, invalid_winner=rejected, winner=selected["winner"],
+                runner_up=selected["runner_up"], witness=witness["witness"])
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    for name in ("default", "static", "out"):
+        parser.add_argument(name, type=Path)
+    args = parser.parse_args()
+    args.out.mkdir(parents=True)
+    errors = []
+    for check in (fracture, pfb, reset, feedback, banks, interfaces, routing, edits, inspect):
+        results = {}
+        for name, exe in (("default", args.default), ("static-orc", args.static)):
+            print(check.__name__, name, flush=True)
+            try:
+                results[name] = check(exe)
+            except Exception as error:
+                errors.append(error)
+                results[name] = dict(failure=traceback.format_exc())
+                traceback.print_exc()
+        if results["default"] != results["static-orc"]:
+            errors.append(ValueError(f"{check.__name__}: paired results differ"))
+        save_report(new_report(args.out / f"{check.__name__}.json"), json.dumps(results, indent=2) + "\n")
+    if errors:
+        raise ExceptionGroup("physical feature verification failed", errors)
+
+
+if __name__ == "__main__":
+    main()
