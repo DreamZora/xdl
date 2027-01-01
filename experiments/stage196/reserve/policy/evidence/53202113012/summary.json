@@ -1,0 +1,42 @@
+{
+  "scope": "public_regression",
+  "revision": "1385929f3a09f7a46accbfb64f7d3385f7769ba122aef51cd99415bf7789080a",
+  "independent_trial": {
+    "frozen": "9f16e7eb1901a6826a808f753ea971db57f4e80c436a05d2d6306ac09f725f31",
+    "sealed": "4a8d7232615f86818b7031b66689aa549529e3d9a04a937db5b01a778a19cc4a",
+    "runs": [
+      "53197065018"
+    ]
+  },
+  "run": "53202113012",
+  "attempt": "1",
+  "host": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "seeds": [
+    1,
+    7,
+    41
+  ],
+  "builds": {
+    "default": {
+      "status": "passed",
+      "counts": {
+        "passed": 272
+      },
+      "first_failure": null,
+      "decoded": 195,
+      "diagnostic": null
+    },
+    "static-orc": {
+      "status": "passed",
+      "counts": {
+        "passed": 272
+      },
+      "first_failure": null,
+      "decoded": 195,
+      "diagnostic": null
+    }
+  },
+  "different": [],
+  "status": "passed"
+}

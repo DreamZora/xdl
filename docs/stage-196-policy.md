@@ -45,3 +45,9 @@
 ## 复跑与原件
 
 按[Actions 入口](../experiments/stage196/reserve/policy/README.md#开封后在-actions-验收)运行。原生实现仅挂载解包程序及运行库、必要输入、临时目录和交付目录。使用[生产清单](../experiments/stage196/reserve/policy/fleck/xumi.toml)建锁，另用仅增加测试行的[测试清单](../experiments/stage196/reserve/policy/fleck/checks.toml)跑源级矩阵。两个构建各跑种子 1、7、41，默认求解器和预算不变。此处的面积是驱动单元占用压力，时序限单个数字包络；不代表实片签核、上板或厂商速度对照。
+
+## 为什么这次可以报告布局已穷尽
+
+[Actions 53202113012](https://github.com/DreamZora/xumi/actions/runs/53202113012/job/164751420708) 的 [`1385929f` 公开回归](../experiments/stage196/reserve/policy/evidence/53202113012/summary.json)在两个构建和三个种子上都保留了 25 个实际解、26 次站点尝试、185 次入边尝试和相同首选。检查 `balanced-2` 的 `optimization.mapping_failures` 可知，引脚互换后的 `compact-swap` 没有可达位置。物理搜索已排除这组接法，故 `layouts_exhaustive=true`；不再把完整排除误报成预算截断。另一个[8,192 条路径的反例](../experiments/stage188/profile-order.md)仍报告未穷尽。后者在 [PIR 复验](https://github.com/DreamZora/xumi/actions/runs/53202121967/job/164751449140)实际截在 4,096 份布局。
+
+同一[回归归档](../experiments/stage196/reserve/policy/evidence/53202113012/paired.tar.xz)还含前四个工程的摘要及原答卷复演。每套程序通过 123 + 344 + 316 + 266 + 272 = **1,321 项**，分别从 306 + 348 + 195 = **849 份交付镜像**重建行为。这是五个工程在不同种子、故障和恢复步骤中的交付次数，不能当作独立设计数。另复演 108 项冻结答卷与指定反例，无新增作答。
