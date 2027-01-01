@@ -1,5 +1,6 @@
 //! Only this boundary knows both author pin names and logical cell roles.
 use super::logic::{self, Budget, Field, Node};
+use super::memory::Memory;
 use super::products::Product;
 use super::{check_name, timing};
 use serde::{Deserialize, Serialize};
@@ -59,6 +60,7 @@ pub(super) enum Mode {
         arcs: Vec<Arc>,
     },
     Product(Product),
+    Memory(Box<Memory>),
     Fixed {
         inputs: Vec<String>,
         output: String,
@@ -124,6 +126,12 @@ impl Mode {
                     "dff"
                 };
                 (kind.into(), arcs)
+            }
+            Self::Memory(memory) => {
+                let (kind, init) = memory.bind(&mut ports, budget)?;
+                fields = init;
+                rows = fields.len();
+                (kind, &memory.arcs)
             }
             Self::Product(product) => (product.bind(&mut ports)?, &product.arcs),
             Self::Logic {
@@ -219,6 +227,17 @@ impl Arc {
                 .ok_or("expected positive propagation delay_ps")
         };
         let duplicate = match (self.kind.as_str(), role, from, to) {
+            ("setup", Mode::Memory(memory), _, _)
+                if !from.starts_with('Q') && memory.clock(from) == Some(to) =>
+            {
+                let ps = i32::try_from(self.delay_ps).map_err(|_| "setup delay_ps out of range")?;
+                table.setup.insert(from.into(), ps).is_some()
+            }
+            ("tcq", Mode::Memory(memory), _, _)
+                if to.starts_with('Q') && memory.clock(to) == Some(from) =>
+            {
+                table.tcq.insert(to.into(), propagation()?).is_some()
+            }
             ("setup", Mode::Register { .. }, "D", "CLK") => {
                 let ps = i32::try_from(self.delay_ps).map_err(|_| "setup delay_ps out of range")?;
                 table.setup.insert(from.into(), ps).is_some()

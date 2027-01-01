@@ -1,0 +1,65 @@
+# 190 · 从同钟 RAM 合同选择物理模式
+
+[公开题和复跑入口](../experiments/stage190/storage/README.md) · [器件描述](stage-184-description.md) · [读写语义](storage.md#ram-端口与冲突)
+
+在 `device.toml` 的 schema 2 中使用 `role = "memory"`。下面的例子用两个 4 行 × 2 位的物理银行，
+共同保存 [4 行 × 4 位有符号字](../experiments/stage190/storage/examples/tensor.xum)。
+每个银行有自己的初始内容和数据线；两个银行使用同一个读地址、写地址、时钟和使能。
+硬块传递的是位，补码符号位与其余位接受相同的掩码规则，不作算术扩展。
+
+```toml
+[modes.plain]
+role = "memory"
+depth = 4
+width = 2
+behavior = "read_old"
+ports = {type="split", read_clock="tick", write_clock="commit", read_enable="fetch", read_address=["row","col"], write_address=["left","right"]}
+write_enable = "store"
+write_active_high = true
+data = ["u","v"]
+output = ["x","y"]
+mask = {active_high=true, pins=["s","t"]}
+init = {offsets=[7,3,6,2,5,1,4,0]}
+```
+
+## 同址时交付什么
+
+| `behavior` | 端口 | 时钟和冲突保证 |
+| --- | --- | --- |
+| `read_old` | `split` | 同一上升沿读写，同址读出写前数据 |
+| `read_new` | `split` | 同一上升沿读写，同址读出掩码合并后的完整字，零掩码不改数据 |
+| `falling_write` | `split` | 上升沿读旧并由外部触发器采样写事务，下降沿才写入。不能用作读新 |
+| `shared_hold` | `shared` | 共享地址和时钟，写入时保持上一次读结果。只有可证明地址相同、读写请求互斥，才能代替同步读旧或读新 |
+
+`shared` 使用 `ports = {type="shared", clock="beat", address=["a","b"], enable="open"}`。
+此时 `enable` 是读或写请求，`write_enable` 选择写操作。可用 `read_old(weights, addr, re & !we)`
+配 `write weights(addr, d, we, mask)`；如果读条件改成 `re`，单口不再适用。
+`split` 有两个物理时钟脚，必须都接到同一逻辑时钟。所有模式禁止读时保持输出；复位不改数组，
+由可见输出的有效位清零并抑制新写。深度不是二次幂或为 1 时，越界写无效，发起的越界读返回零。
+
+反沿写要求时钟从低开始。接受后改变输入或复位、停在高电平，都不能取消该次写入。
+动态地址、使能、数据和掩码各位都要捕获；位宽切片间共用写地址和使能的捕获结果。
+物理写侧建立预算只到下一下降沿，缺少负沿数据不能拿正沿替代。见
+[原始读回偏差](stage-175.md#回读必须从镜像开始)。
+
+## 描述和代价
+
+- `depth`、`width` 为正数。地址宽度为 `max(1, ceil(log2(depth)))`。地址、数据、输出和逐位掩码
+  的脚序均从最低位开始。物理脚名在模式内唯一；站点按脚名连接导体。
+- `write_active_high` 必填。`mask.active_high` 表示该电平允许写入对应位；无 `mask` 的块只能整字写。
+  物理低有效控制产生实际反相代价。声明低有效而器件没有足够逻辑资源时，不能仍按高有效接线。
+- 初值按地址升序、字内低位在前；`init.start` 给出连续位起点，`init.offsets` 允许任意独立排列，
+  两者恰选一个。`init.invert = true` 表示配置位与数据位相反。物理位址为站点 `base` 加偏移。
+  缺初值、重复位址、与固定设置重合或越界不能出图。
+- 综合只按相同深度、相同字宽或等宽精确分片构造候选。例如 66 位可拆成两个 33 位，
+  65 位不能借此补一位。同一签名的不同站点仍由布局按资源、布线、共享配置和时序重选。
+  多个 RAM 的模式组合最多搜索 64 份，超过时报搜索预算不足。没有自动跨时钟、深度级联或 ROM 映射。
+- `arcs` 的 `setup` 从物理输入脚连到采样该脚的时钟，`tcq` 从读钟连到数据输出；
+  多场景表还需保持时间和每个接收时钟脚的脉宽。完整写法见
+  [器件夹具](../experiments/stage190/storage/device.toml)。
+
+## 证据边界
+
+上述夹具使用合成时序和固定连线。字节回放验证银行初始化、同址冲突和路径选择，不证明
+[EG4](studies/fabric-eg4-yadan.md#让真实物理结构决定选择) 的 32 Kbit B 口写极性、
+异步读分布式 RAM 或异宽 18 位写、9 位读的器件模型。缺独立模型或实测依据时不启用争议模式。

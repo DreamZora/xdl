@@ -1,0 +1,23 @@
+module tensor(
+    in clk: clock, in re: bit @tile, in we: bit @tile,
+    in rd: uint[2] @tile, in wr: uint[2] @tile,
+    in d: sint[4] @tile, in mask: uint[4] @tile, out q: sint[4] @tile
+) {
+    timing {
+        clock clk = period(1000ps)
+        input re relative rising(clk) min 30ps max 50ps
+        input we relative rising(clk) min 30ps max 50ps
+        input rd relative rising(clk) min 30ps max 50ps
+        input wr relative rising(clk) min 30ps max 50ps
+        input d relative rising(clk) min 30ps max 50ps
+        input mask relative rising(clk) min 30ps max 50ps
+        output q relative rising(clk) min 10ps max 50ps
+    }
+    domain tile = rising(clk) reset none
+    sync tile {
+        ram weights: sint[4] depth 4 init DATA
+        port sample = read_old(weights, rd, re)
+        write weights(wr, d, we, mask)
+        drive q = sample
+    }
+}

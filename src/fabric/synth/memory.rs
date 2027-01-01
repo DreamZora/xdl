@@ -1,23 +1,173 @@
 //! Map exact memory geometry and port behavior. Holds and clears belong
 //! to the visible read result, never to the initialized storage array.
 use super::lut::{Network, HIGH, LOW};
-use super::{bus, Cell, Clock, Net, Word};
-use crate::ir::{Bin, Memory, ReadMode};
+use super::{bus, Cell, Circuit, Clock, Net, Word};
+use crate::fabric::description::memory::{PortMode, Shape};
+use crate::ir::{Bin, Design, Memory, ReadMode};
 use crate::rtlil::bits::{binary, Logic};
 use std::collections::HashMap;
 
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum PortMode {
-    ReadOld,
-    FallingWrite,
-    SharedHold,
+fn check(memory: &Memory, named: bool) -> Result<(), String> {
+    if memory.read.domain != memory.domain
+        || !(memory.read.mode == ReadMode::Old || named && memory.read.mode == ReadMode::New)
+    {
+        let reason = if named {
+            "requires synchronous same-domain read_old or read_new"
+        } else {
+            "requires synchronous same-domain read_old"
+        };
+        return Err(failure(memory, reason));
+    }
+    if memory.initial.is_none() {
+        return Err(failure(
+            memory,
+            "cannot encode uninitialized bits as known data",
+        ));
+    }
+    if memory.write.is_none() {
+        return Err(failure(memory, "no ROM mapping"));
+    }
+    Ok(())
+}
+
+// Enumerate exact width partitions. Test canonical signatures, never the
+// device author's names. A shared port still needs a proof at connection time.
+fn choices(memory: &Memory, modes: &HashMap<&str, usize>) -> Result<Vec<Shape>, String> {
+    check(memory, true)?;
+    let masked = memory.write.as_ref().unwrap().mask.is_some();
+    let mut widths = Vec::new();
+    for i in 1..=memory.width.isqrt() {
+        if memory.width.is_multiple_of(i) {
+            widths.push(i);
+            if i != memory.width / i {
+                widths.push(memory.width / i);
+            }
+        }
+    }
+    widths.sort_unstable_by(|a, b| b.cmp(a));
+    let behaviors: &[_] = if memory.read.mode == ReadMode::New {
+        &[PortMode::ReadNew, PortMode::SharedHold]
+    } else {
+        &[
+            PortMode::ReadOld,
+            PortMode::FallingWrite,
+            PortMode::SharedHold,
+        ]
+    };
+    let mut choices = Vec::new();
+    for width in widths {
+        for &mode in behaviors {
+            for write_high in [true, false] {
+                for mask_high in [None, Some(true), Some(false)] {
+                    if masked && mask_high.is_none() {
+                        continue;
+                    }
+                    let shape = Shape {
+                        mode,
+                        width,
+                        write_high,
+                        mask_high,
+                    };
+                    if modes
+                        .get(shape.kind(memory.depth).as_str())
+                        .is_some_and(|&n| n >= memory.width / width)
+                    {
+                        choices.push(shape);
+                    }
+                }
+            }
+        }
+    }
+    if choices.is_empty() {
+        let behavior = if memory.read.mode == ReadMode::Old {
+            "read_old"
+        } else {
+            "read_new"
+        };
+        return Err(failure(
+            memory,
+            &format!("no matching memory geometry, {behavior} behavior and write mask"),
+        ));
+    }
+    Ok(choices)
+}
+
+/// Keep alternative modes and banking choices until actual placement. In
+/// particular, a cheaper single block may have no access to an address bus.
+pub(super) fn covers(
+    design: &Design,
+    modes: &HashMap<&str, usize>,
+    mut lower: impl FnMut(&[Shape]) -> Result<Vec<(String, Circuit)>, String>,
+) -> Result<Vec<(String, Circuit)>, String> {
+    let mut options = Vec::new();
+    let mut count = 1usize;
+    for memory in &design.memories {
+        let variants = choices(memory, modes)?;
+        count = count
+            .checked_mul(variants.len())
+            .filter(|&n| n <= 64)
+            .ok_or_else(|| failure(memory, "memory mapping search budget exceeded (64 plans)"))?;
+        options.push(variants);
+    }
+    let mut covers = Vec::new();
+    let mut failure = None;
+    for index in 0..count {
+        let mut position = index;
+        let plan: Vec<_> = options
+            .iter()
+            .map(|modes| {
+                let selected = modes[position % modes.len()];
+                position /= modes.len();
+                selected
+            })
+            .collect();
+        match lower(&plan) {
+            Ok(variants) => covers.extend(
+                variants
+                    .into_iter()
+                    .map(|(label, circuit)| (format!("memory-{index}-{label}"), circuit)),
+            ),
+            Err(message) => {
+                failure.get_or_insert(message);
+            }
+        }
+    }
+    if covers.is_empty() {
+        Err(failure.expect("at least one memory plan"))
+    } else {
+        Ok(covers)
+    }
+}
+
+// Keep the three schema 1 signatures, matching order and pin polarities.
+fn legacy(memory: &Memory, modes: &HashMap<&str, usize>) -> Result<(Shape, String), String> {
+    check(memory, false)?;
+    let geometry = format!("{}x{}", memory.depth, memory.width);
+    let (mode, kind) = [
+        (PortMode::ReadOld, "old"),
+        (PortMode::FallingWrite, "fall"),
+        (PortMode::SharedHold, "hold"),
+    ]
+    .into_iter()
+    .map(|(mode, name)| (mode, format!("ram_{name}_{geometry}")))
+    .find(|(_, kind)| modes.contains_key(kind.as_str()))
+    .ok_or_else(|| failure(memory, "no matching memory geometry and port mode"))?;
+    Ok((
+        Shape {
+            mode,
+            width: memory.width,
+            write_high: true,
+            mask_high: Some(mode == PortMode::SharedHold),
+        },
+        kind,
+    ))
 }
 
 pub(super) struct Bank<'a> {
     memory: &'a Memory,
     clock: Clock,
     kind: String,
-    mode: PortMode,
+    shape: Shape,
     raw: Word,
     valid: Option<Net>,
 }
@@ -28,32 +178,17 @@ impl<'a> Bank<'a> {
         clock: Clock,
         logic: &mut Network,
         modes: &HashMap<&str, usize>,
+        shape: Option<Shape>,
     ) -> Result<Self, String> {
-        let error = |why| failure(memory, why);
-        if memory.read.mode != ReadMode::Old || memory.read.domain != memory.domain {
-            return Err(error("requires synchronous same-domain read_old"));
-        }
-        if memory.initial.is_none() {
-            return Err(error("cannot encode uninitialized bits as known data"));
-        }
-        if memory.write.is_none() {
-            return Err(error("no ROM mapping"));
-        }
-        let geometry = format!("{}x{}", memory.depth, memory.width);
-        let (mode, kind) = [
-            (PortMode::ReadOld, "old"),
-            (PortMode::FallingWrite, "fall"),
-            (PortMode::SharedHold, "hold"),
-        ]
-        .into_iter()
-        .map(|(mode, name)| (mode, format!("ram_{name}_{geometry}")))
-        .find(|(_, kind)| modes.contains_key(kind.as_str()))
-        .ok_or_else(|| error("no matching memory geometry and port mode"))?;
+        let (shape, kind) = match shape {
+            Some(shape) => (shape, shape.kind(memory.depth)),
+            None => legacy(memory, modes)?,
+        };
         Ok(Self {
             memory,
             clock,
             kind,
-            mode,
+            shape,
             raw: logic.word(memory.width),
             valid: (clock.reset.is_some() || has_spare_address(memory.depth)).then(|| logic.net()),
         })
@@ -74,7 +209,7 @@ impl<'a> Bank<'a> {
         let we = values[write.enable][0];
         let ra = &values[read.address];
         let wa = &values[write.address];
-        if self.mode == PortMode::SharedHold {
+        if self.shape.mode == PortMode::SharedHold {
             if ra != wa {
                 return Err(failure(
                     m,
@@ -86,7 +221,11 @@ impl<'a> Bank<'a> {
             if logic.and(re, we) != LOW {
                 return Err(failure(
                     m,
-                    "cannot prove exclusive read/write; hold mode is not read_old",
+                    if read.mode == ReadMode::Old {
+                        "cannot prove exclusive read/write; hold mode is not read_old"
+                    } else {
+                        "cannot prove exclusive read/write; hold mode is not read_new"
+                    },
                 ));
             }
         }
@@ -109,51 +248,81 @@ impl<'a> Bank<'a> {
             self.clock
                 .sample(logic, format!("{}$valid", m.name), next, q, LOW);
         }
-        let mask = write
-            .mask
-            .map_or_else(|| vec![HIGH; m.width], |id| values[id].clone());
-        let mut cell = Cell {
-            name: m.name.clone(),
-            kind: self.kind,
-            inputs: bus("D", &values[write.data]).collect(),
-            outputs: bus("Q", &self.raw).collect(),
-            params: m
-                .initial
-                .as_ref()
-                .expect("complete image")
-                .iter()
-                .flat_map(|word| (0..m.width).map(move |i| u8::from(word.bit(i as u64))))
-                .collect(),
-        };
-        let pins = &mut cell.inputs;
-        pins.insert("WE".into(), write_enable);
-        if self.mode == PortMode::SharedHold {
-            pins.insert("CLK".into(), clk);
-            pins.insert("EN".into(), logic.or(read_enable, write_enable));
-            pins.extend(bus("A", ra));
-            pins.extend(bus("M", &mask));
+        let write_pin = if self.shape.write_high {
+            write_enable
         } else {
-            pins.extend(bus("W", wa));
-            let disable: Word = mask.into_iter().map(|n| logic.invert(n)).collect();
-            pins.extend(bus("N", &disable));
-            if self.mode == PortMode::FallingWrite {
-                // Only write pins are in the map here. Capture the whole
-                // transaction, including reset-qualified enable. A later
-                // reset or input change cannot revoke a sampled write.
-                for (pin, net) in pins.iter_mut() {
-                    if *net > HIGH {
-                        let q = logic.net();
-                        logic.dff(format!("{}$write${pin}", m.name), clk, *net, q);
-                        *net = q;
-                    }
+            logic.invert(write_enable)
+        };
+        let mask = self.shape.mask_high.map(|active_high| {
+            let mut bits = write
+                .mask
+                .map_or_else(|| vec![HIGH; m.width], |id| values[id].clone());
+            if !active_high {
+                for bit in &mut bits {
+                    *bit = logic.invert(*bit);
                 }
             }
-            pins.insert("RCLK".into(), clk);
-            pins.insert("WCLK".into(), clk);
-            pins.insert("RE".into(), read_enable);
-            pins.extend(bus("R", ra));
+            (if active_high { "M" } else { "N" }, bits)
+        });
+
+        let width = self.shape.width;
+        let mut captured = HashMap::new();
+        for (bank, outputs) in self.raw.chunks_exact(width).enumerate() {
+            let offset = bank * width;
+            let range = offset..offset + width;
+            let mut cell = Cell {
+                name: if width == m.width {
+                    m.name.clone()
+                } else {
+                    format!("{}$bank{bank}", m.name)
+                },
+                kind: self.kind.clone(),
+                inputs: bus("D", &values[write.data][range.clone()]).collect(),
+                outputs: bus("Q", outputs).collect(),
+                params: m
+                    .initial
+                    .as_ref()
+                    .expect("complete image")
+                    .iter()
+                    .flat_map(|word| range.clone().map(move |i| u8::from(word.bit(i as u64))))
+                    .collect(),
+            };
+            let pins = &mut cell.inputs;
+            pins.insert("WE".into(), write_pin);
+            if let Some((prefix, bits)) = &mask {
+                pins.extend(bus(prefix, &bits[range]));
+            }
+            if self.shape.mode == PortMode::SharedHold {
+                pins.insert("CLK".into(), clk);
+                pins.insert("EN".into(), logic.or(read_enable, write_enable));
+                pins.extend(bus("A", ra));
+            } else {
+                pins.extend(bus("W", wa));
+                if self.shape.mode == PortMode::FallingWrite {
+                    // Capture the whole accepted transaction. The write
+                    // address and enable are common to all width slices.
+                    for (pin, net) in pins.iter_mut() {
+                        if *net > HIGH {
+                            if let Some(&q) = captured.get(pin) {
+                                *net = q;
+                                continue;
+                            }
+                            let q = logic.net();
+                            logic.dff(format!("{}$write${pin}", cell.name), clk, *net, q);
+                            *net = q;
+                            if pin.starts_with('W') {
+                                captured.insert(pin.clone(), q);
+                            }
+                        }
+                    }
+                }
+                pins.insert("RCLK".into(), clk);
+                pins.insert("WCLK".into(), clk);
+                pins.insert("RE".into(), read_enable);
+                pins.extend(bus("R", ra));
+            }
+            logic.cells.push(cell);
         }
-        logic.cells.push(cell);
         Ok(())
     }
 }

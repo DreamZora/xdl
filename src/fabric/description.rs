@@ -2,6 +2,7 @@
 //! board pins, designs, solver state and search policy are not device facts.
 mod groups;
 mod logic;
+pub(super) mod memory;
 mod modes;
 pub(super) mod products;
 mod resources;
@@ -80,7 +81,7 @@ impl Source {
         for capability in names("capability", &self.requires)?.keys() {
             match *capability {
                 "logic" | "routing" | "fixed" | "register" | "timing" | "scenarios" | "regions"
-                | "pools" | "groups" | "frames" | "product" => (),
+                | "pools" | "groups" | "frames" | "product" | "memory" => (),
                 _ => return Err(format!("unknown required capability {capability:?}")),
             }
         }
@@ -164,7 +165,7 @@ impl Source {
             let placed = resources
                 .site(site, mode, &mut budget)
                 .map_err(|e| format!("line {n}: site {:?}: {e}", site.name))?;
-            if !mode.fields.is_empty() {
+            if mode.kind == "lut" {
                 lut_inputs = lut_inputs.max(mode.ports.len() - 1);
             }
             sites.push(placed);

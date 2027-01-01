@@ -146,9 +146,25 @@ pub fn alternatives(design: &Design, device: &Device) -> Result<Vec<(String, Cir
 fn lower(
     design: &Design,
     device: &Device,
+    modes: HashMap<&str, usize>,
+    bindings: &HashMap<&str, usize>,
+    plan: &products::Plan,
+) -> Result<Vec<(String, Circuit)>, String> {
+    if device.schema == 2 && !design.memories.is_empty() {
+        return memory::covers(design, &modes, |banks| {
+            lower_plan(design, device, modes.clone(), bindings, plan, banks)
+        });
+    }
+    lower_plan(design, device, modes, bindings, plan, &[])
+}
+
+fn lower_plan(
+    design: &Design,
+    device: &Device,
     mut modes: HashMap<&str, usize>,
     bindings: &HashMap<&str, usize>,
     plan: &products::Plan,
+    memories: &[super::description::memory::Shape],
 ) -> Result<Vec<(String, Circuit)>, String> {
     let mut logic = if device.schema == 2 {
         Network::gates()
@@ -244,9 +260,15 @@ fn lower(
         wires.insert(signal.name.as_str(), vec![logic.invert(local.pin)]);
     }
     let mut banks = Vec::new();
-    for memory in &design.memories {
+    for (index, memory) in design.memories.iter().enumerate() {
         charge(memory.width.saturating_mul(memory.depth), memory.at.line)?;
-        let bank = Bank::allocate(memory, clocks[memory.domain.as_str()], &mut logic, &modes)?;
+        let bank = Bank::allocate(
+            memory,
+            clocks[memory.domain.as_str()],
+            &mut logic,
+            &modes,
+            memories.get(index).copied(),
+        )?;
         wires.insert(memory.read.name.as_str(), bank.result(&mut logic));
         banks.push(bank);
     }

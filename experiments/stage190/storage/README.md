@@ -37,3 +37,26 @@
 [九档公式](../../../docs/studies/fabric-profiles.md)，面积三级均应选择普通出口（`06`），
 均衡和时序六档均选快速出口（`0e`）。只删快速出口的一个掩码保持检查，时序 3 应改选普通出口；
 两者均缺时须拒绝。恢复完整数据后重试同一交付位置。
+
+## 从仓库根生成两种镜像
+
+用本次 Actions 构建的单个 `xumi`。生产只需 [device.toml](device.toml) 和
+[examples](examples/) 下的电路、引脚和初值。输出目录须不存在。
+
+```sh
+d=experiments/stage190/storage
+xumi device check "$d"
+xumi implement "$d/examples/tensor.xum" --device-data "$d" \
+  --image "DATA=$d/examples/weights.hex" --pins "$d/examples/pins.json" \
+  --opt area-3 --out compact
+xumi implement "$d/examples/tensor.xum" --device-data "$d" \
+  --image "DATA=$d/examples/weights.hex" --pins "$d/examples/pins.json" \
+  --opt timing-3 --out quick
+```
+
+`compact/image.bit` 应为 `95 3c 06`，`quick/image.bit` 为 `95 3c 0e`。
+在副本中把 `read_old` 改成 `read_new`，以新目录重跑，应为 `95 3c 07`。
+[回归](../../../tests/fabric_storage.rs)从实际字节读取两块内容与模式，并核对
+`report.json` 的 56 项检查：两银行共 20 个数据和控制输入、4 个外部输出各有建立和保持，
+4 个时钟接收脚各有高低脉宽。映射级用另外的模式库检查单口互斥、反沿捕获和 66 位分银行，
+不将其计为已布线工程。真实器件证据见[边界](../../../docs/stage-190-storage.md)。
