@@ -34,12 +34,14 @@ echo "$out"
 | `175` | iCE40 基线和 `bash experiments/stage175/check.sh "$XUMI" "$RUNNER_TEMP/evidence/stage175"` |
 | `179` | `python3 -B -m experiments.stage179.hardware "$XUMI" "$RUNNER_TEMP/evidence/stage179"`，以 HX8K 对照类型化通路 |
 | `181` | GateMate 自检和 `bash experiments/stage181/check.sh "$XUMI" "$RUNNER_TEMP/evidence/stage181"` |
-| `all` | 175、179、181 两家并行。阶段结果分开，单项失败不算全轮通过 |
-| `183` | 仅在独立验收开题后显式选择，不含在 `all` 中。两家分别运行 `python3 -B -m experiments.stage183.physical "$XUMI" "$part" --out "$RUNNER_TEMP/evidence/stage183"`，`part` 为 `hx8k` 或 `ccgm1a1` |
+| `all` | 175、179、181 的外部对照，两家并行。阶段结果分开，单项失败不算全轮通过 |
+| `data` | 隔离制包、结构检查、缓存与上传。不构建 Xumi，不做物理设计 |
+| `native` | 准备并检查同一套数据，分两家运行原生生产、独立解码和行为回放，不调用外部布局布线 |
+| `183` | 仅在独立验收开题后显式选择，不含在 `all` 中。准备器件数据和完整外部对照环境，两家分别运行 `python3 -B -m experiments.stage183.physical "$XUMI" "$part" --out "$RUNNER_TEMP/evidence/stage183"`，`part` 为 `hx8k` 或 `ccgm1a1` |
 
-仅缓存由固定源修订构建的第三方程序和数据。Xumi 每次从实际 Git 修订重新构建，原始结果不复用。每个 `boardless-器件族-运行次数` 附件有 `revision`、Ubuntu 软件包版本、外部工具来源、运行依赖及本次生成的报告。失败也上传已有文件供核查；以对应步骤的退出状态为准。正式收录时按[证据归档](../../experiments/evidence_guard/README.md)写入新目录。
+只缓存由固定源修订构建的第三方程序和独立器件数据库。需要 Xumi 时每次从实际 Git 修订重新构建，不复用旧实现或结果。`boardless-器件族-运行次数` 附件记录 `revision`、Ubuntu 软件包版本、选用的工具和本次报告。失败也上传已有文件供核查；以对应步骤的退出状态为准。正式收录时按[证据归档](../../experiments/evidence_guard/README.md)写入新目录。
 
-[准备器](install.sh)只用于一次性 CI 运行器。iCE40 任务使用 `XUMI_ICE_ROOT=/usr`、显式 `XUMI_PNR`，官方工具及模型在 `/usr/bin` 和 `/usr/share/yosys/ice40`。GateMate 在 `XUMI_GM_ROOT/bin` 使用 nextpnr-himbaechel、gmpack 和 gmunpack，数据库为 `$XUMI_GM_ROOT/share/nextpnr/himbaechel/gatemate/chipdb-CCGM1A1.bin`，上游模型和许可在同前缀下的 `cpesim.v` 与 `COPYING`。不向开发机安装这些依赖。
+[准备器](install.sh)只用于一次性 CI 运行器。外部工具对照的 iCE40 任务使用 `XUMI_ICE_ROOT=/usr`、显式 `XUMI_PNR`，官方工具及模型在 `/usr/bin` 和 `/usr/share/yosys/ice40`。GateMate 在 `XUMI_GM_ROOT/bin` 使用 nextpnr-himbaechel、gmpack 和 gmunpack，数据库为 `$XUMI_GM_ROOT/share/nextpnr/himbaechel/gatemate/chipdb-CCGM1A1.bin`，上游模型和许可在同前缀下的 `cpesim.v` 与 `COPYING`。不向开发机安装这些依赖。
 
 ## 工具环境首次复测
 
@@ -55,3 +57,19 @@ echo "$out"
 - **数据检查。** 逐份检查料号、封装、签名版本、资源非空、引脚及开关端点范围、配置位地址与变长记录边界；错封装与截断开关必须拒绝。只有整族通过才能形成可下载包。通过结构检查不表示布线可达或模型行为正确。
 - **隔离生产。** 分别用单个 `xumi implement` 读取 HX1K-TQ144、HX8K-CT256、UP5K-SG48 和 CCGM1A1-FBGA324 的数据。生产进程不挂载第三方程序和源码，输出目录新建；保留本次电路、布局、原生位流及报告。逻辑变更或实际换脚应影响实现，撤回后恢复。
 - **独立回读。** 外部检查器从实际原生镜像解码，以独立输入和期望核对行为。若仅核对文件往返、借用原布线图或有未测引脚，须明确标记，不能判为完整独立行为通过。报告保留宿主总等待及首错；板卡依然为 `not_run`。
+
+## 下载和复核原生数据
+
+`data`、`native`、`183` 按同一[离线制包入口](data.sh)生成或恢复数据。iCE40 锁定 Ubuntu 的 `fpga-icestorm-chipdb=0~20250207git7fbf8c0+dfsg1-1build1`，GateMate 锁定上表的 Peppercorn 修订。缓存键含转换器源码树和制包脚本版本。[独立检查器](check_data.py)对新制和缓存数据执行相同检查，按器件导出 `devices.jsonl`；制包与传输只需一次，使用方不需要 Python。
+
+```sh
+out=$(mktemp -d)
+gh run download "$run_id" --pattern 'device-data-*' --dir "$out"
+for dir in "$out"/device-data-*; do
+    (cd "$dir" && sha256sum --check --strict SHA256SUMS)
+done
+```
+
+从对应附件选择 `hx1k-tq144`、`hx8k-ct256`、`up5k-sg48` 或 `ccgm1a1-fbga324` 子目录传给 `xumi implement --device-data`，保留顶层 `SOURCES` 和许可。数据包不会包含 Python、外部工具或工程输入。
+
+[`native` 入口](native.sh)调用 `bash experiments/stage175/native/check.sh "$XUMI" "$DATA_ROOT" "$OUT"`，GateMate 将 175 换为 181。两族分别保留 `native.log`、`native.time`（含生产和独立验收的总墙钟秒、峰值 KiB、退出状态）及 `native/` 原始产物。必须逐个取得种子 1、7、41 的 `image.bit`、`circuit.json`、`layout.json` 和 `report.json`，且各阶段独立验收命令全部成功。第三方工具只供宿主核对；原生任务不构建或挂载 nextpnr。

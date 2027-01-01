@@ -6,7 +6,7 @@ on:
       scope:
         type: choice
         description: Select target checks
-        options: [all, tools, probe, '175', '179', '181', '183']
+        options: [all, tools, probe, data, native, '175', '179', '181', '183']
         default: all
   workflow_call:
     inputs:
@@ -41,25 +41,64 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Install matching hardware tools and model data
+      - name: Record candidate and target scope
         run: |
-          case "$SCOPE" in all|tools|probe|175|179|181|183) ;; *) exit 2 ;; esac
+          case "$SCOPE" in all|tools|probe|data|native|175|179|181|183) ;; *) exit 2 ;; esac
           mkdir "$RUNNER_TEMP/evidence"
           git rev-parse HEAD > "$RUNNER_TEMP/evidence/revision"
-          bash .github/targets/install.sh "$FAMILY"
+          echo "DATA_ROOT=$RUNNER_TEMP/device-data" >> "$GITHUB_ENV"
           echo "XUMI_PNR=$RUNNER_TEMP/eda-ice40/bin/nextpnr-ice40" >> "$GITHUB_ENV"
           echo "XUMI_GM_ROOT=$RUNNER_TEMP/eda-gatemate" >> "$GITHUB_ENV"
           echo "$RUNNER_TEMP/eda-$FAMILY/bin" >> "$GITHUB_PATH"
+      - name: Stage fixed database inputs
+        id: sources
+        if: inputs.scope == 'data' || inputs.scope == 'native' || inputs.scope == '183'
+        run: bash .github/targets/data.sh prepare
+      - name: Restore data only for the exact converter and database versions
+        if: steps.sources.outcome == 'success'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: device
+        with:
+          path: ${{ runner.temp }}/device-data
+          key: device-${{ matrix.family }}-${{ steps.sources.outputs.converter }}-${{ hashFiles('.github/targets/data.sh') }}
+      - name: Convert the database without mounting any designs
+        if: steps.sources.outcome == 'success' && steps.device.outputs.cache-hit != 'true'
+        run: bash .github/targets/data.sh generate
+      - name: Check the device bundle and reject malformed records
+        if: steps.sources.outcome == 'success'
+        run: |
+          python3 -B .github/targets/check_data.py "$FAMILY" "$DATA_ROOT" | tee "$RUNNER_TEMP/evidence/devices.jsonl"
+          (cd "$DATA_ROOT" && sha256sum --check --strict SHA256SUMS)
+          cp "$DATA_ROOT"/{SOURCES,SHA256SUMS} "$RUNNER_TEMP/evidence/"
+      - name: Store validated, design-independent device data
+        if: steps.sources.outcome == 'success' && steps.device.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/device-data
+          key: ${{ steps.device.outputs.cache-primary-key }}
+      - name: Export standalone data with source and license notices
+        if: steps.sources.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: device-data-${{ matrix.family }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/device-data/
+          if-no-files-found: error
+          compression-level: 3
+      - name: Install independent hardware tools and model data
+        if: inputs.scope != 'data'
+        run: bash .github/targets/install.sh "$FAMILY"
       - name: Restore the selected third-party tools
+        if: inputs.scope != 'data' && inputs.scope != 'native'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: tools
         with:
           path: ${{ runner.temp }}/eda-${{ matrix.family }}
           key: resolute-${{ runner.arch }}-${{ matrix.family }}-${{ hashFiles('.github/targets/build.sh', '.github/targets/install.sh', 'extensions/ice40/product/nextpnr/**') }}
       - name: Build the selected tools and database
-        if: steps.tools.outputs.cache-hit != 'true'
+        if: steps.tools.outcome == 'success' && steps.tools.outputs.cache-hit != 'true'
         run: bash .github/targets/build.sh "$FAMILY" "$RUNNER_TEMP/eda-$FAMILY"
       - name: Verify independent EDA dependencies
+        if: steps.tools.outcome == 'success'
         run: |
           prefix="$RUNNER_TEMP/eda-$FAMILY"
           cp "$prefix/sources" "$RUNNER_TEMP/evidence/"
@@ -69,27 +108,35 @@ jobs:
           if grep -Ei 'libpython|not found' "$RUNNER_TEMP/evidence/libraries"; then exit 1; fi
           "$prefix"/bin/nextpnr-* --version
           /usr/bin/yosys -V
-          jq -n --arg family "$FAMILY" --arg scope "$SCOPE" --arg source "$GITHUB_SHA" \
-            '{family:$family,scope:$scope,revision:$source,reference_flow:"external_only",
-              board:{programming:"not_run",power_on:"not_run",electrical:"not_run"}}' \
-            > "$RUNNER_TEMP/evidence/scope.json"
-          echo "External EDA: external_only. Board programming, power-on and electrical tests: not_run." >> "$GITHUB_STEP_SUMMARY"
       - name: Cache only the third-party tools
-        if: steps.tools.outputs.cache-hit != 'true'
+        if: steps.tools.outcome == 'success' && steps.tools.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/eda-${{ matrix.family }}
           key: ${{ steps.tools.outputs.cache-primary-key }}
+      - name: Prepare independent GateMate decoder and reference model
+        if: matrix.family == 'gatemate' && (inputs.scope == 'native' || inputs.scope == '183')
+        run: bash .github/targets/data.sh reference
+      - name: Record reference and board boundaries
+        run: |
+          jq -n --arg family "$FAMILY" --arg scope "$SCOPE" --arg source "$GITHUB_SHA" \
+            '{family:$family,scope:$scope,revision:$source,reference_flow:"external_only",
+              verification:(if $scope == "data" then "device_data" elif $scope == "native" then "native_readback"
+                            elif $scope == "183" then "independent_system" else "external_only" end),
+              board:{programming:"not_run",power_on:"not_run",electrical:"not_run"}}' \
+            > "$RUNNER_TEMP/evidence/scope.json"
+          echo "External EDA: external_only. Board programming, power-on and electrical tests: not_run." >> "$GITHUB_STEP_SUMMARY"
       - name: Build Xumi for this revision
+        if: inputs.scope != 'data'
         id: build
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           cargo build --release --locked --bin xumi
       - name: Replay HX readback and UP5K DSP timing with independent checks
-        if: matrix.family == 'ice40' && inputs.scope != '179'
+        if: steps.tools.outcome == 'success' && matrix.family == 'ice40' && inputs.scope != '179'
         run: bash .github/targets/ice40.sh
       - name: Exercise GateMate capture, hold, missing DB and image decoding
-        if: matrix.family == 'gatemate'
+        if: steps.tools.outcome == 'success' && matrix.family == 'gatemate'
         run: bash .github/targets/gatemate.sh
       - name: Probe the two GateMate designs before adapter integration
         if: "!cancelled() && matrix.family == 'gatemate' && inputs.scope == 'probe' && steps.build.outcome == 'success'"
@@ -103,6 +150,9 @@ jobs:
       - name: Cross-check stage 181 GateMate package
         if: "!cancelled() && matrix.family == 'gatemate' && (inputs.scope == 'all' || inputs.scope == '181') && steps.build.outcome == 'success'"
         run: bash experiments/stage181/check.sh "$XUMI" "$RUNNER_TEMP/evidence/stage181"
+      - name: Produce native images in isolation and verify by independent decoding
+        if: inputs.scope == 'native'
+        run: bash .github/targets/native.sh
       - name: Test the independent multi-file system after candidate freeze
         if: "!cancelled() && inputs.scope == '183' && steps.build.outcome == 'success'"
         run: |

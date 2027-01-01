@@ -2,18 +2,26 @@
 # Ubuntu 26.04 x86-64, in an ephemeral GitHub Actions runner.
 set -euo pipefail
 family=$1
-packages=(build-essential cmake ninja-build bubblewrap tcl8.6 jq iverilog=12.0-3
-          yosys=0.52-2 yosys-abc=0.52-2 libeigen3-dev libboost-program-options-dev libboost-iostreams-dev)
+scope=${SCOPE:-tools}
+packages=(build-essential cmake ninja-build bubblewrap tcl8.6 time jq iverilog=12.0-3
+          yosys=0.52-2 yosys-abc=0.52-2)
+if [[ $scope != native ]]; then
+    packages+=(libeigen3-dev libboost-iostreams-dev)
+fi
 case $family in
     ice40)
-        packages+=(libboost-filesystem-dev libboost-thread-dev nextpnr-ice40-chipdb=0.9-3
-                   fpga-icestorm=0~20250207git7fbf8c0+dfsg1-1build1
+        if [[ $scope != native ]]; then
+            packages+=(libboost-filesystem-dev libboost-program-options-dev libboost-thread-dev nextpnr-ice40-chipdb=0.9-3)
+        fi
+        packages+=(fpga-icestorm=0~20250207git7fbf8c0+dfsg1-1build1
                    fpga-icestorm-chipdb=0~20250207git7fbf8c0+dfsg1-1build1)
         ;;
-    gatemate) packages+=(nlohmann-json3-dev) ;;
+    gatemate) packages+=(nlohmann-json3-dev libboost-program-options-dev) ;;
     *) echo "Unknown target family: $family" >&2; exit 2 ;;
 esac
-sudo apt-get update -q
+if [[ $scope != native && $scope != 183 ]]; then
+    sudo apt-get update -q
+fi
 sudo apt-get install -y --no-install-recommends "${packages[@]}"
 dpkg-query -W "${packages[@]%%=*}" > "$RUNNER_TEMP/evidence/packages.tsv"
 
@@ -26,7 +34,7 @@ if [[ ! -e /usr/x86_64-linux-gnu/ivl ]]; then
     sudo ln -s "$ivl" /usr/x86_64-linux-gnu/ivl
 fi
 test "$ivl" -ef /usr/x86_64-linux-gnu/ivl
-if [[ $family == ice40 ]]; then
+if [[ $family == ice40 && $scope != native ]]; then
     python3 -B - <<'PY'
 from extensions.ice40.product.nextpnr import library
 
