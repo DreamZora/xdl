@@ -1,4 +1,4 @@
-// Controlled offline implementation only; only the clock has a fixed pad.
+// Controlled offline implementation only; all 48 pads use the comparison ADC, not a board pinout.
 module init_probe(
     input clk, enable, write,
     input [8:0] addr,

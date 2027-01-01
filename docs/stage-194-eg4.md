@@ -39,7 +39,7 @@
 | --- | --- |
 | 器件身份 | [Project Tang 1d8b3c90](https://github.com/mmicko/prjtang/blob/1d8b3c90aa2edb3fc53eec679f51a434a81a5cf4/devices.json#L18-L45)中 EG4S20NG88 为 `eagle_s20/QFN88`、`0x06014c35`，EG4A20NG88 为 `eagle_20/QFN88`、`0x0c014c35`。两者主帧均为 1,259 × 3,904 位，即 614,392 字节主帧载荷。每帧数据库为 3,892 位。帧长不能区分型号或证明其余 12 位的语义。 |
 | 可生产的数据 | 固定修订的[数据库读取器](https://github.com/mmicko/prjtang/blob/1d8b3c90aa2edb3fc53eec679f51a434a81a5cf4/libtang/src/Database.cpp#L101-L157)依赖器件的 `tilegrid.json` 和各类型的 `bits.db`。[该源码树](https://github.com/mmicko/prjtang/tree/1d8b3c90aa2edb3fc53eec679f51a434a81a5cf4)未附这些表。还需明确来源与使用范围的逐位置资源、方向开关、时钟可达性、实际速度角延迟、配置默认值和帧地址关系。[公开结构说明](studies/fabric-eg4-yadan.md#让真实物理结构决定选择)能用来审查规则，不能据此补齐缺表。 |
-| 复位和布线 | 本次修订 `4bfa49e7` 的[物理综合](https://github.com/DreamZora/xumi/blob/4bfa49e7faaea1857c523a912c7eda316569f1c60b09ae7fb6b8f4a50299ca6e/src/fabric/synth.rs#L112-L118)只接收上升沿同步或无复位的域。即使取得器件数据，也要保证异步断言、释放链及 RX 同步器从描述映射到真实寄存器，复核时钟、恢复移除和同步路径。改成普通同步复位将违反停钟反例。 |
+| 复位和布线 | 本次修订 `4bfa49e7` 的[物理综合](https://github.com/DreamZora/xumi/blob/4bfa49e7faaea1857c523a912c7eda316569f1c60b09ae7fb6b8f4a50299ca6e/src/fabric/synth.rs#L112-L118)只接收上升沿同步或无复位的域。开发版已能[按声明映射异步复位与释放链](stage-190-reset.md)；仍要核对这些状态及 RX 同步器是否落在真实寄存器上，复核时钟、恢复移除和同步路径。改成普通同步复位将违反停钟反例。 |
 | 原生镜像和独立反解 | `not_run`。按逻辑、换钟或硬块、跨区通路三类实际电路，从原生生成的完整字节独立恢复引脚、开关、单元方程、寄存器和控制极性，回放原预期。再验同封装换错器件、删实际使用的位映射、错数据修订、修改真值和换脚后撤回。单纯读取帧或厂商自己的镜像不能代替。 |
 | 厂商比较 | 维护者已确认本机已有许可。第 197 阶段须另按[同等质量和计时口径](studies/fabric-benchmark.md)核对两端的实际时序覆盖、有效配置、可隔离的阶段和整程。这里的主机回放时间不计入厂家比较。 |
 | 实板 | `not_run`。先补原生镜像与反解，确认实物修订、电气条件、P23 排针负载、操作窗口和原程序恢复方法，另获授权后方可做易失配置。按键需实际按下以建立初态；两级释放不等于机械去抖。 |

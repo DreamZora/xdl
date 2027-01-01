@@ -70,7 +70,9 @@
 
 [Efinix 型号表](https://www.efinixinc.com/shop/ti60.php)和[套件手册 v2.0](https://www.efinixinc.com/docs/ti60f225-devkit-ug-v2.0.pdf#page=17)支持选择 FBGA225、商规速度级 4。锁定的 [LiteX-Boards 平台](https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/efinix_ti60_f225_dev_kit.py)却声明 C3。其 B7/A7 是检查[差分时钟漏接](https://github.com/litex-hub/litex-boards/pull/932)的板级样本，不能替换目标料号、给 C4 提供时序或导入为器件默认接线。
 
-[Ti60 v3.7 第 5–7 页](https://www.efinixinc.com/docs/titanium60-ds-v3.7.pdf#page=5)说明 60,800 个 XLR 中 14,720 个可作移位寄存器，也有 3+2 输入分裂模式；[第 61 页](https://www.efinixinc.com/docs/titanium60-ds-v3.7.pdf#page=61)说明配置通道。现有材料不能把这些数量还原为坐标和共用约束。仍需可用的 F225 逐球与时钟关系、逐站 XLR 模式和走线共存条件、逐开关 CRAM 位、C4 角、完整原语模型及独立镜像解码。不能把逻辑单元折算系数、开发套件连线或[自建压力图](studies/fabric-vendors.md#efinix逻辑占用后还能不能走线)当器件包。
+[Ti60 v3.7 第 5–7 页](https://www.efinixinc.com/docs/titanium60-ds-v3.7.pdf#page=5)说明 60,800 个 XLR 中 14,720 个可作移位寄存器，也有 3+2 输入分裂模式；[第 61 页](https://www.efinixinc.com/docs/titanium60-ds-v3.7.pdf#page=61)说明配置通道。现有材料不能把这些数量还原为坐标和共用约束。仍需核实内部时钟可达性、逐站 XLR 模式和走线共存条件、逐开关 CRAM 位、C4 角、完整原语模型及独立镜像解码。不能把逻辑单元折算系数、开发套件连线或[自建压力图](studies/fabric-vendors.md#efinix逻辑占用后还能不能走线)当器件包。
+
+[完整封装表与分频灯](stage-194-ti60.md)已逐个核对 F225、F256 的 225、256 个坐标和设计所用信号。F225 板上参考 B2、低有效按键 K13 与两个蓝灯 K14/J14 已有依据。单独把 F256 的 K14 用在这里会把输出接到 CDI20。合并 RTL 已按 25 MHz 核验分频、换脚与停高时的异步复位；厂商布局与片内时序没有实测。
 
 [共用后分频和反馈计数](stage-189.md#相同的输出频率不同的内部频率)已把 Ti60 公开频率窗口纳入数字模型。相同输出 100 MHz 不代表 VCO 和后分频输出都合格。实际计数器取值、连接关系和配置位需另验。
 
