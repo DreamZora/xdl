@@ -1,4 +1,5 @@
 //! Keep speculative occupancy private. Only the validated winner is encoded.
+mod channels;
 mod fracture;
 mod pins;
 use super::{Algorithm, Checks, Delivery, Fabric, Mapping, Negotiated, Solver, Synthesis};
@@ -10,7 +11,7 @@ use crate::fabric::{
 use num_rational::BigRational;
 use num_traits::Zero;
 use serde_json::{json, Value};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{btree_map::Entry, BTreeMap, BTreeSet};
 
 // Propose a spatial copy of a purely combinational driver. Do not duplicate
 // state, ports, hard macros or synchronizers. Keep the original cover too.
@@ -135,7 +136,7 @@ fn propose(
     ))
 }
 
-fn peak(occupied: &BTreeMap<String, u64>, targets: &Targets) -> BigRational {
+fn legacy_pool_peak(occupied: &BTreeMap<String, u64>, targets: &Targets) -> BigRational {
     occupied
         .iter()
         .filter(|(name, _)| targets.available[*name] != 0)
@@ -180,14 +181,17 @@ pub(super) fn choose(
     let checks = Checks::new(fabric, bindings)?;
     let rules = checks.rules.as_ref();
     let mut targets = Targets::default();
-    if profile.is_some() {
+    let channels = if profile.is_some() {
         targets.available = counts(device, rules);
-    }
+        channels::Channels::read(device, bindings)?
+    } else {
+        None
+    };
     let mut scores = Vec::new();
     let mut required = Vec::new();
     let mut choices = Vec::new();
     let mut search_conflicts = Vec::new();
-    let mut seen = BTreeSet::new();
+    let mut measurements = BTreeMap::new();
     let mut exhaustive = true;
 
     // Generate copies lazily, including as recovery when no shared cover fits.
@@ -256,9 +260,9 @@ pub(super) fn choose(
                 });
             }
             let key = key(name, device, rules, checked.layout());
-            if !seen.insert(key.clone()) {
+            let Entry::Vacant(record) = measurements.entry(key.clone()) else {
                 continue;
-            }
+            };
             let objectives = timing::objectives(&analysis)?;
             for (endpoint, scale) in &objectives.required {
                 if let Some(earlier) = targets.reference_ps.insert(endpoint.clone(), scale.clone())
@@ -269,7 +273,11 @@ pub(super) fn choose(
                 }
             }
             required.push(objectives.required);
-            let peak = peak(&occupied, &targets);
+            let (peak, local) = match &channels {
+                Some(channels) => channels.measure(&checked, &[]),
+                None => (legacy_pool_peak(&occupied, &targets), Value::Null),
+            };
+            record.insert(local);
             scores.push(Candidate {
                 key,
                 occupied,
@@ -296,6 +304,18 @@ pub(super) fn choose(
         &scores,
         &required,
     )?;
+    if channels.is_some() {
+        result.report["peak_basis"] = json!("local_channels");
+        for row in result.report["candidates"]
+            .as_array_mut()
+            .expect("ranked candidates")
+        {
+            let key = row["key"].as_str().expect("physical key");
+            row["channels"] = measurements.remove(key).expect("checked local usage");
+        }
+    } else {
+        result.report["peak_basis"] = json!("legacy_pool");
+    }
     result.report["mapping_failures"] = json!(conflicts);
     result.report["search_conflicts"] = Value::Array(search_conflicts);
     result.report["layouts_exhaustive"] = json!(exhaustive);

@@ -1,5 +1,6 @@
 //! Schema 2: a self-contained, named fabric. Only data enters this compiler;
 //! board pins, designs, solver state and search policy are not device facts.
+pub(super) mod channels;
 mod groups;
 mod logic;
 pub(super) mod memory;
@@ -40,6 +41,8 @@ struct Source {
     regions: Vec<String>,
     #[serde(default)]
     pools: Claims,
+    #[serde(default)]
+    channels: BTreeMap<String, channels::Channel<String>>,
     bits: u32,
     #[serde(default)]
     ones: Vec<u32>,
@@ -83,8 +86,8 @@ impl Source {
         for capability in names("capability", &self.requires)?.keys() {
             match *capability {
                 "logic" | "routing" | "fixed" | "register" | "timing" | "scenarios" | "regions"
-                | "pools" | "groups" | "frames" | "product" | "memory" | "interfaces"
-                | "table_tree" | "registered_table" => (),
+                | "pools" | "channels" | "groups" | "frames" | "product" | "memory"
+                | "interfaces" | "table_tree" | "registered_table" => (),
                 _ => return Err(format!("unknown required capability {capability:?}")),
             }
         }
@@ -204,6 +207,9 @@ impl Source {
             "wires": self.wires, "resources": self.resources, "regions": self.regions,
             "pools": self.pools, "modes": records, "sites": site_bindings, "switches": switches,
         });
+        if !self.channels.is_empty() {
+            bindings["channels"] = json!(self.lower_channels()?);
+        }
         if !self.groups.is_empty() {
             bindings["groups"] = json!(self.groups);
         }

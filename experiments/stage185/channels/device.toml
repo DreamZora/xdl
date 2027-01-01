@@ -1,0 +1,111 @@
+schema = 2
+part = "fork"
+package = "pads"
+revision = "channels-1"
+requires = ["routing", "scenarios", "pools", "regions", "channels"]
+regions = ["north", "south"]
+wires = ["a", "clk", "q", "n", "stub", "n_spare", "s", "s_spare"]
+resources = ["pad_a", "pad_q", "pad_clk"]
+bits = 8
+pools = {tracks=8}
+
+[channels.upper]
+region = "north"
+capacity = 3
+wires = ["n", "stub", "n_spare"]
+
+[channels.lower]
+region = "south"
+capacity = 2
+wires = ["s", "s_spare"]
+
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+frames = [{source=[0,1]}]
+
+[modes.source]
+role = "input"
+output = "drive"
+
+[modes.sink]
+role = "output"
+input = "receive"
+
+[modes.reference]
+role = "clock"
+output = "ref"
+
+[[sites]]
+name = "inlet"
+mode = "source"
+x = 0
+y = 1
+pad = "A"
+resources = ["pad_a"]
+pins = {drive="a"}
+
+[[sites]]
+name = "outlet"
+mode = "sink"
+x = 2
+y = 1
+pad = "Q"
+resources = ["pad_q"]
+pins = {receive="q"}
+
+[[sites]]
+name = "reference"
+mode = "reference"
+x = 1
+y = 0
+pad = "C"
+resources = ["pad_clk"]
+pins = {ref="clk"}
+
+[[switches]]
+name = "a_in"
+from = "a"
+to = "n"
+writes = [{bit=0,value=true}]
+claims = {tracks=1}
+
+[[switches]]
+name = "a_out"
+from = "n"
+to = "q"
+writes = [{bit=1,value=true}]
+claims = {tracks=1}
+
+[[switches]]
+name = "z_in"
+from = "a"
+to = "s"
+writes = [{bit=2,value=true}]
+claims = {tracks=1}
+
+[[switches]]
+name = "z_out"
+from = "s"
+to = "q"
+writes = [{bit=3,value=true}]
+claims = {tracks=1}
+
+[[switches]]
+name = "tap"
+from = "n"
+to = "stub"
+writes = [{bit=4,value=false}]
+
+[scenarios]
+source = "synthetic, integer ps"
+hold_scale_ps = 10
+pulse_scale_ps = 10
+
+[scenarios.corners.nominal]
+switches = {a_in=[10,20],a_out=[10,20],z_in=[10,20],z_out=[10,20],tap=[10,20]}
+
+[scenarios.corners.nominal.cells]
+source.comb.PAD.drive = [10,20]
+sink.comb.receive.PAD = [10,20]
+reference.comb.PAD.ref = [10,20]
