@@ -1,0 +1,165 @@
+schema = 2
+part = "bramble"
+package = "cellar9"
+revision = "moth"
+requires = ["logic", "routing", "fixed", "register", "scenarios", "pools", "frames"]
+bits = 40
+pools = {positions=5}
+resources = [
+  "z5","d1","g2","m7","a8","i6","f4","s3","p9",
+  "r0","r1","r2","r3","r4","r5","r6","c0","c1","c2","c3","c4","c5","c6",
+  "mica","cinder","ivy","silver","kite",
+]
+wires = [
+  "z5","d1","g2","m7","a8","i6","f4",
+  "r0","r1","r2","r3","r4","r5","r6","c0","c1","c2","c3","c4","c5","c6",
+  "u0","u1","u2","u3","u4","mica","cinder","ivy","silver","kite","west","east",
+]
+
+sites = [
+  {name="z5",mode="reference",x=0,y=-2,pad="z5",resources=["z5"],pins={periodic="z5"}},
+  {name="d1",mode="entry",x=0,y=-2,pad="d1",resources=["d1"],pins={launch="d1"}},
+  {name="g2",mode="entry",x=0,y=-2,pad="g2",resources=["g2"],pins={launch="g2"}},
+  {name="m7",mode="entry",x=0,y=-2,pad="m7",resources=["m7"],pins={launch="m7"}},
+  {name="a8",mode="entry",x=0,y=-2,pad="a8",resources=["a8"],pins={launch="a8"}},
+  {name="i6",mode="entry",x=2,y=-2,pad="i6",resources=["i6"],pins={launch="i6"}},
+  {name="f4",mode="entry",x=-2,y=-2,pad="f4",resources=["f4"],pins={launch="f4"}},
+  {name="s3",mode="exit",x=-2,y=3,pad="s3",resources=["s3"],pins={take="r5"}},
+  {name="p9",mode="exit",x=2,y=3,pad="p9",resources=["p9"],pins={take="r6"}},
+
+  {name="clear0",mode="clear",x=0,y=-1,resources=["c0"],pins={wipe="d1",datum="g2",result="c0"}},
+  {name="clear1",mode="clear",x=0,y=-1,resources=["c1"],pins={wipe="d1",datum="m7",result="c1"}},
+  {name="clear2",mode="clear",x=0,y=-1,resources=["c2"],pins={wipe="d1",datum="a8",result="c2"}},
+  {name="clear3",mode="clear",x=2,y=-1,resources=["c3"],pins={wipe="d1",datum="i6",result="c3"}},
+  {name="clear4",mode="clear",x=-2,y=-1,resources=["c4"],pins={wipe="d1",datum="f4",result="c4"}},
+  {name="clear5",mode="clear_out",x=-2,y=2,resources=["c5"],pins={wipe="d1",datum="silver",result="c5"}},
+  {name="clear6",mode="clear_out",x=2,y=2,resources=["c6"],pins={wipe="d1",datum="kite",result="c6"}},
+
+  {name="r0",mode="sample",x=0,y=-1,resources=["r0"],pins={tick="z5",d="c0",q="r0"}},
+  {name="r1",mode="sample",x=0,y=-1,resources=["r1"],pins={tick="z5",d="c1",q="r1"}},
+  {name="r2",mode="sample",x=0,y=-1,resources=["r2"],pins={tick="z5",d="c2",q="r2"}},
+  {name="r3",mode="sample",x=2,y=-1,resources=["r3"],pins={tick="z5",d="c3",q="r3"}},
+  {name="r4",mode="sample",x=-2,y=-1,resources=["r4"],pins={tick="z5",d="c4",q="r4"}},
+  {name="r5",mode="sample",x=-2,y=2,resources=["r5"],pins={tick="z5",d="c5",q="r5"}},
+  {name="r6",mode="sample",x=2,y=2,resources=["r6"],pins={tick="z5",d="c6",q="r6"}},
+
+  {name="mica",mode="north",x=0,y=0,resources=["mica"],base=0,claims={positions=1},pins={x="u0",y="u1",z="u2",o="mica"},writes=[{bit=32,value=true}]},
+  {name="cinder",mode="left",x=-2,y=0,resources=["cinder"],base=8,claims={positions=1},pins={x="u0",y="u1",z="u2",o="cinder"},writes=[{bit=33,value=true}]},
+  {name="ivy",mode="right",x=2,y=0,resources=["ivy"],base=16,claims={positions=1},pins={x="u0",y="u1",z="u2",o="ivy"},writes=[{bit=34,value=true}]},
+  {name="silver",mode="lower",x=-2,y=1,resources=["silver"],base=24,claims={positions=1},pins={x="u4",y="west",o="silver"},writes=[{bit=35,value=true}]},
+  {name="kite",mode="upper",x=2,y=1,resources=["kite"],base=28,claims={positions=1},pins={x="u3",y="east",o="kite"},writes=[{bit=36,value=true}]},
+]
+
+switches = [
+  {name="s0",from="r0",to="u0",writes=[]},
+  {name="s1",from="r1",to="u1",writes=[]},
+  {name="s2",from="r2",to="u2",writes=[]},
+  {name="s3",from="r3",to="u3",writes=[]},
+  {name="s4",from="r4",to="u4",writes=[]},
+  {name="mw",from="mica",to="west",writes=[{bit=37,value=false}]},
+  {name="cw",from="cinder",to="west",writes=[{bit=37,value=true}]},
+  {name="me",from="mica",to="east",writes=[{bit=38,value=false}]},
+  {name="ie",from="ivy",to="east",writes=[{bit=38,value=true}]},
+]
+
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+frames = [{prefix=[113],source=[0,5]}]
+
+[modes.reference]
+role = "clock"
+output = "periodic"
+[modes.entry]
+role = "input"
+output = "launch"
+[modes.exit]
+role = "output"
+input = "take"
+[modes.clear]
+role = "fixed"
+inputs = ["wipe","datum"]
+output = "result"
+truth = "0010"
+[modes.clear_out]
+role = "fixed"
+inputs = ["wipe","datum"]
+output = "result"
+truth = "0010"
+[modes.sample]
+role = "register"
+edge = "rising"
+clock = "tick"
+input = "d"
+output = "q"
+
+[modes.north]
+role = "logic"
+inputs = ["x","y","z"]
+output = "o"
+result = "table"
+nodes = [{name="table",op="table",address=["z","x","y"],start=0}]
+[modes.left]
+role = "logic"
+inputs = ["x","y","z"]
+output = "o"
+result = "table"
+nodes = [{name="table",op="table",address=["y","z","x"],start=0}]
+[modes.right]
+role = "logic"
+inputs = ["x","y","z"]
+output = "o"
+result = "table"
+nodes = [{name="table",op="table",address=["x","y","z"],start=0}]
+[modes.lower]
+role = "logic"
+inputs = ["x","y"]
+output = "o"
+result = "table"
+nodes = [{name="table",op="table",address=["y","x"],start=0}]
+[modes.upper]
+role = "logic"
+inputs = ["x","y"]
+output = "o"
+result = "table"
+nodes = [{name="table",op="table",address=["x","y"],start=0}]
+
+[scenarios]
+source = "P1, bramble (ps)"
+hold_scale_ps = 2
+pulse_scale_ps = 2
+[scenarios.corners.single.switches]
+s0 = [10,10]
+s1 = [10,10]
+s2 = [10,10]
+s3 = [10,10]
+s4 = [10,10]
+mw = [830,830]
+cw = [350,350]
+me = [830,830]
+ie = [350,350]
+[scenarios.corners.single.cells]
+reference.comb.PAD.periodic = [1,1]
+entry.comb.PAD.launch = [10,10]
+exit.comb.take.PAD = [10,10]
+clear.comb.wipe.result = [2,2]
+clear.comb.datum.result = [2,2]
+clear_out.comb.wipe.result = [2,2]
+clear_out.comb.datum.result = [12,12]
+sample.tcq.q = [9,9]
+sample.setup.d = 9
+sample.hold.d = 3
+sample.pulse.tick = [20,20]
+north.comb.x.o = [20,20]
+north.comb.y.o = [20,20]
+north.comb.z.o = [20,20]
+left.comb.x.o = [20,20]
+left.comb.y.o = [20,20]
+left.comb.z.o = [20,20]
+right.comb.x.o = [20,20]
+right.comb.y.o = [20,20]
+right.comb.z.o = [20,20]
+lower.comb.x.o = [20,20]
+lower.comb.y.o = [20,20]
+upper.comb.x.o = [20,20]
+upper.comb.y.o = [20,20]

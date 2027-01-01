@@ -1,0 +1,113 @@
+schema = 2
+part = "r01"
+package = "twig"
+revision = "husk"
+requires = ["logic", "routing", "fixed", "register", "scenarios", "frames"]
+bits = 32
+resources = ["v2","n7","j6","a8","e3","u1","root_gate","cane_gate","root","cane","furrow","oat"]
+wires = ["v2","n7","j6","a8","e3","u1","root_d","cane_d","root.grass","cane.grass","opal","corn","clay","sedge","flare","ash","lake","furrow.grain","oat.grain"]
+
+sites = [
+  {name="v2",mode="sun",x=0,y=-1,pad="v2",resources=["v2"],pins={day="v2"}},
+  {name="n7",mode="seed",x=1,y=-1,pad="n7",resources=["n7"],pins={carry="n7"}},
+  {name="j6",mode="seed",x=0,y=-1,pad="j6",resources=["j6"],pins={carry="j6"}},
+  {name="a8",mode="seed",x=1,y=-1,pad="a8",resources=["a8"],pins={carry="a8"}},
+  {name="e3",mode="hull",x=0,y=2,pad="e3",resources=["e3"],pins={chaff="e3"},writes=[{bit=31,value=true}]},
+  {name="u1",mode="hull",x=1,y=2,pad="u1",resources=["u1"],pins={chaff="u1"},writes=[{bit=31,value=true}]},
+  {name="root_gate",mode="clear",x=0,y=0,resources=["root_gate"],pins={thaw="n7",ember="j6",inner="root_d"}},
+  {name="cane_gate",mode="clear",x=1,y=0,resources=["cane_gate"],pins={thaw="n7",ember="a8",inner="cane_d"}},
+  {name="root",mode="sample",x=0,y=0,resources=["root"],pins={winter="v2",ember="root_d",grass="root.grass"},writes=[{bit=25,value=true}]},
+  {name="cane",mode="sample",x=1,y=0,resources=["cane"],pins={winter="v2",ember="cane_d",grass="cane.grass"},writes=[{bit=26,value=true}]},
+  {name="furrow",mode="deep",x=0,y=1,resources=["furrow"],base=0,pins={opal="opal",corn="corn",clay="clay",sedge="sedge",grain="furrow.grain"},writes=[{bit=27,value=true}]},
+  {name="oat",mode="shallow",x=1,y=1,resources=["oat"],base=0,pins={flare="flare",ash="ash",lake="lake",grain="oat.grain"},writes=[{bit=28,value=true}]},
+]
+
+switches = [
+  {name="a0",from="cane.grass",to="opal",writes=[{bit=29,value=true}]},
+  {name="a1",from="j6",to="corn",writes=[]},
+  {name="a2",from="a8",to="clay",writes=[]},
+  {name="a3",from="root.grass",to="sedge",writes=[]},
+  {name="b0",from="root.grass",to="flare",writes=[{bit=30,value=true}]},
+  {name="b1",from="j6",to="ash",writes=[]},
+  {name="b2",from="a8",to="lake",writes=[]},
+  {name="first",from="furrow.grain",to="e3",writes=[{bit=24,value=false}]},
+  {name="second",from="oat.grain",to="u1",writes=[{bit=24,value=false}]},
+  {name="across",from="furrow.grain",to="u1",writes=[{bit=24,value=true}]},
+  {name="back",from="oat.grain",to="e3",writes=[{bit=24,value=true}]},
+]
+
+[recipe]
+order = "msb"
+crc = "ccitt_false"
+frames = [{prefix=[173],source=[0,4]}]
+
+[modes.sun]
+role = "clock"
+output = "day"
+[modes.seed]
+role = "input"
+output = "carry"
+[modes.hull]
+role = "output"
+input = "chaff"
+
+[modes.clear]
+role = "fixed"
+inputs = ["thaw","ember"]
+output = "inner"
+truth = "0010"
+
+[modes.sample]
+role = "register"
+edge = "rising"
+clock = "winter"
+input = "ember"
+output = "grass"
+
+[modes.deep]
+role = "logic"
+inputs = ["corn","clay","sedge","opal"]
+output = "grain"
+result = "crop"
+nodes = [{name="crop",op="table",address=["opal","corn","clay","sedge"],offsets=[3,12,4,7,14,2,9,5,15,6,0,10,13,8,1,11]}]
+
+[modes.shallow]
+role = "logic"
+inputs = ["ash","lake","flare"]
+output = "grain"
+result = "crop"
+nodes = [{name="crop",op="table",address=["flare","ash","lake"],offsets=[20,21,5,22,19,16,18,6]}]
+
+[scenarios]
+source = "D1, husk (ps)"
+hold_scale_ps = 2
+pulse_scale_ps = 2
+[scenarios.corners.husk.switches]
+a0 = [5,10]
+a1 = [4,9]
+a2 = [4,9]
+a3 = [5,10]
+b0 = [5,10]
+b1 = [4,9]
+b2 = [4,9]
+first = [4,9]
+second = [4,9]
+across = [4,9]
+back = [4,9]
+[scenarios.corners.husk.cells]
+sun.comb.PAD.day = [1,1]
+seed.comb.PAD.carry = [1,1]
+hull.comb.chaff.PAD = [1,1]
+clear.comb.thaw.inner = [6,11]
+clear.comb.ember.inner = [6,11]
+sample.tcq.grass = [7,14]
+sample.setup.ember = 11
+sample.hold.ember = 3
+sample.pulse.winter = [20,20]
+deep.comb.opal.grain = [20,40]
+deep.comb.corn.grain = [20,40]
+deep.comb.clay.grain = [20,40]
+deep.comb.sedge.grain = [20,40]
+shallow.comb.flare.grain = [20,40]
+shallow.comb.ash.grain = [20,40]
+shallow.comb.lake.grain = [20,40]

@@ -1,0 +1,113 @@
+schema = 2
+part = "ir17"
+package = "twig"
+revision = "pollen"
+requires = ["logic", "routing", "fixed", "register", "scenarios", "frames"]
+bits = 32
+resources = ["k7","m1","q4","b2","h8","d3","rib_gate","fern_gate","rib","fern","palm","reedbed"]
+wires = ["k7","m1","q4","b2","h8","d3","rib_d","fern_d","rib.flower","fern.flower","dew","reed","sap","sand","tusk","sprig","bark","palm.grain","reedbed.grain"]
+
+sites = [
+  {name="k7",mode="sun",x=0,y=-1,pad="k7",resources=["k7"],pins={day="k7"}},
+  {name="m1",mode="seed",x=1,y=-1,pad="m1",resources=["m1"],pins={carry="m1"}},
+  {name="q4",mode="seed",x=0,y=-1,pad="q4",resources=["q4"],pins={carry="q4"}},
+  {name="b2",mode="seed",x=1,y=-1,pad="b2",resources=["b2"],pins={carry="b2"}},
+  {name="h8",mode="hull",x=0,y=2,pad="h8",resources=["h8"],pins={chaff="h8"},writes=[{bit=31,value=true}]},
+  {name="d3",mode="hull",x=1,y=2,pad="d3",resources=["d3"],pins={chaff="d3"},writes=[{bit=31,value=true}]},
+  {name="rib_gate",mode="clear",x=0,y=0,resources=["rib_gate"],pins={clip="m1",bud="q4",inner="rib_d"}},
+  {name="fern_gate",mode="clear",x=1,y=0,resources=["fern_gate"],pins={clip="m1",bud="b2",inner="fern_d"}},
+  {name="rib",mode="sample",x=0,y=0,resources=["rib"],pins={shoot="k7",bud="rib_d",flower="rib.flower"},writes=[{bit=25,value=true}]},
+  {name="fern",mode="sample",x=1,y=0,resources=["fern"],pins={shoot="k7",bud="fern_d",flower="fern.flower"},writes=[{bit=26,value=true}]},
+  {name="palm",mode="deep",x=0,y=1,resources=["palm"],base=0,pins={dew="dew",sprig="sprig",tusk="tusk",reed="reed",grain="palm.grain"},writes=[{bit=27,value=true}]},
+  {name="reedbed",mode="shallow",x=1,y=1,resources=["reedbed"],base=16,pins={sand="sand",sap="sap",bark="bark",grain="reedbed.grain"},writes=[{bit=28,value=true}]},
+]
+
+switches = [
+  {name="a0",from="rib.flower",to="dew",writes=[{bit=29,value=true}]},
+  {name="a1",from="b2",to="sprig",writes=[]},
+  {name="a2",from="q4",to="tusk",writes=[]},
+  {name="a3",from="fern.flower",to="reed",writes=[]},
+  {name="b0",from="b2",to="sand",writes=[{bit=30,value=true}]},
+  {name="b1",from="rib.flower",to="sap",writes=[]},
+  {name="b2",from="q4",to="bark",writes=[]},
+  {name="first",from="palm.grain",to="h8",writes=[{bit=24,value=false}]},
+  {name="second",from="reedbed.grain",to="d3",writes=[{bit=24,value=false}]},
+  {name="across",from="palm.grain",to="d3",writes=[{bit=24,value=true}]},
+  {name="back",from="reedbed.grain",to="h8",writes=[{bit=24,value=true}]},
+]
+
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+frames = [{prefix=[195],source=[0,4]}]
+
+[modes.sun]
+role = "clock"
+output = "day"
+[modes.seed]
+role = "input"
+output = "carry"
+[modes.hull]
+role = "output"
+input = "chaff"
+
+[modes.clear]
+role = "fixed"
+inputs = ["clip","bud"]
+output = "inner"
+truth = "0010"
+
+[modes.sample]
+role = "register"
+edge = "rising"
+clock = "shoot"
+input = "bud"
+output = "flower"
+
+[modes.deep]
+role = "logic"
+inputs = ["tusk","sprig","dew","reed"]
+output = "grain"
+result = "crop"
+nodes = [{name="crop",op="table",address=["dew","sprig","tusk","reed"],start=0}]
+
+[modes.shallow]
+role = "logic"
+inputs = ["bark","sand","sap"]
+output = "grain"
+result = "crop"
+nodes = [{name="crop",op="table",address=["sand","sap","bark"],start=0}]
+
+[scenarios]
+source = "D1, pollen (ps)"
+hold_scale_ps = 2
+pulse_scale_ps = 2
+[scenarios.corners.pollen.switches]
+a0 = [5,10]
+a1 = [4,9]
+a2 = [4,9]
+a3 = [5,10]
+b0 = [4,9]
+b1 = [5,10]
+b2 = [4,9]
+first = [4,9]
+second = [4,9]
+across = [4,9]
+back = [4,9]
+[scenarios.corners.pollen.cells]
+sun.comb.PAD.day = [1,1]
+seed.comb.PAD.carry = [1,1]
+hull.comb.chaff.PAD = [1,1]
+clear.comb.clip.inner = [6,11]
+clear.comb.bud.inner = [6,11]
+sample.tcq.flower = [7,14]
+sample.setup.bud = 11
+sample.hold.bud = 3
+sample.pulse.shoot = [20,20]
+deep.comb.dew.grain = [20,40]
+deep.comb.sprig.grain = [20,40]
+deep.comb.tusk.grain = [20,40]
+deep.comb.reed.grain = [20,40]
+shallow.comb.sand.grain = [20,40]
+shallow.comb.sap.grain = [20,40]
+shallow.comb.bark.grain = [20,40]
