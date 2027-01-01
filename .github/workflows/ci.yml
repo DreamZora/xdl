@@ -128,6 +128,7 @@ jobs:
             target/release/revision.txt
           if-no-files-found: error
       - name: Decode the selected physical profile independently
+        id: profiles
         run: |
           sudo apt-get update -q
           sudo apt-get install -y --no-install-recommends bubblewrap
@@ -149,7 +150,18 @@ jobs:
           target/release/xumi device check "$RUNNER_TEMP/cvpack"
           python3 -B -m experiments.stage194.targets.cv_window \
             --compiled "$RUNNER_TEMP/cvpack/device.pir.json" --report "$RUNNER_TEMP/hardware/cv-window.json"
+      - name: Verify the public EG4 local resource graph
+        if: "!cancelled() && steps.profiles.outcome == 'success'"
+        run: |
+          python3 -B -m experiments.stage194.eg4public target/release/xumi --report "$RUNNER_TEMP/hardware/eg4-public.json"
+      - name: Cross-check propagated endpoints against OpenSTA
+        if: "!cancelled() && steps.profiles.outcome == 'success'"
+        run: |
+          sudo apt-get install -y --no-install-recommends opensta
+          python3 -B experiments/stage189/sta/check.py --xumi "$PWD/target/release/xumi" \
+            --sta "$(command -v sta)" --out "$RUNNER_TEMP/hardware/sta189"
       - name: Exercise the system matrix on the fixed pressure model
+        if: "!cancelled() && steps.profiles.outcome == 'success'"
         run: |
           python3 -B -m experiments.stage195.systems target/release/xumi model "$RUNNER_TEMP/hardware/systems195"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
