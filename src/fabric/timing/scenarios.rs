@@ -7,7 +7,8 @@ pub use model::{ClockPlan, Scenarios};
 pub use report::{objectives, Objectives};
 
 use super::{
-    analyze, estimate, is_clock, Analysis, Circuit, Device, Graph, Layout, Pass, TimingIr, Wiring,
+    analyze, cache::Reuse, estimate, is_clock, Analysis, Circuit, Device, Graph, Layout, Pass,
+    TimingIr, Wiring,
 };
 use crate::fabric::site_writes;
 use model::{Bindings, Corner, Delays, Mode, Range};
@@ -24,9 +25,26 @@ pub fn analyze_bound(
     constraints: &TimingIr,
     bindings: &Value,
 ) -> Result<Value, String> {
+    analyze_with_reuse(device, graph, circuit, layout, constraints, bindings, None)
+}
+
+pub(super) fn analyze_with_reuse(
+    device: &Device,
+    graph: &Graph,
+    circuit: &Circuit,
+    layout: &Layout,
+    constraints: &TimingIr,
+    bindings: &Value,
+    reuse: Option<&mut Reuse<'_>>,
+) -> Result<Value, String> {
     if bindings.is_null() || bindings["schema"] == 1 {
         if !bindings["clock_plan"].is_null() {
             return Err("clock_plan requires schema 2 timing scenarios".into());
+        }
+        if let Some(cache) = reuse {
+            let wiring = Wiring::read(device, graph, circuit, layout, true)?;
+            let analysis = Analysis::new(Pass::Legacy(&device.timing), circuit, &wiring);
+            return estimate(&device.timing, analysis, constraints, Some(cache));
         }
         return analyze(device, graph, circuit, layout, constraints);
     }
@@ -34,6 +52,18 @@ pub fn analyze_bound(
         return Err("unknown timing binding schema".into());
     }
     let bound = Bindings::read(bindings)?;
+    analyze_named(device, graph, circuit, layout, constraints, &bound, reuse)
+}
+
+fn analyze_named(
+    device: &Device,
+    graph: &Graph,
+    circuit: &Circuit,
+    layout: &Layout,
+    constraints: &TimingIr,
+    bound: &Bindings,
+    mut reuse: Option<&mut Reuse<'_>>,
+) -> Result<Value, String> {
     if layout.sites.len() != circuit.cells.len() {
         return Err("timing requires a complete placement".into());
     }
@@ -58,9 +88,15 @@ pub fn analyze_bound(
         modes.push((name, mode));
     }
     let tables: Vec<_> = modes.iter().map(|(_, mode)| &mode.timing).collect();
-    let wiring = Wiring::read(device, graph, circuit, layout, bound.scenarios.is_some())?;
+    let wiring = Wiring::read(
+        device,
+        graph,
+        circuit,
+        layout,
+        bound.scenarios.is_some() || reuse.is_some(),
+    )?;
     let base = Analysis::new(Pass::Placed(&tables), circuit, &wiring);
-    let mut result = estimate(&device.timing, base, constraints)?;
+    let mut result = estimate(&device.timing, base, constraints, reuse.as_deref_mut())?;
     let Some(model) = &bound.scenarios else {
         if bound.clock_plan.is_some() {
             return Err("clock_plan requires timing scenarios".into());
@@ -84,7 +120,7 @@ pub fn analyze_bound(
             return Err(format!("{name}: no direct asynchronous reset load"));
         }
     }
-    model.check(device, &bound)?;
+    model.check(device, bound)?;
     let names: BTreeMap<_, _> = bound
         .switches
         .iter()
@@ -105,7 +141,7 @@ pub fn analyze_bound(
     }
     let network = if let Some(network) = &model.network {
         let inputs = network::Routes {
-            bindings: &bound,
+            bindings: bound,
             wiring: &wiring,
             paths: &routes,
             device,
@@ -148,6 +184,14 @@ pub fn analyze_bound(
             clocks: BTreeMap::new(),
         };
         view.bind_routes(&wiring, &routes, corner, &bits);
+        if let Some(cache) = reuse.as_deref_mut().filter(|cache| !cache.rerouted) {
+            let old = &cache.report()["scenarios"]["corners"][name];
+            if view.same_clock_paths(old) {
+                summary.retain(name, old)?;
+                cache.reused_corners.push(name.clone());
+                continue;
+            }
+        }
         let corner_report =
             report::evaluate(name, model, &view, circuit, &wiring, constraints, plan)?;
         summary.add(name, corner_report);
@@ -183,6 +227,36 @@ pub(super) struct View<'a> {
 }
 
 impl View<'_> {
+    // Data-only parameter edits cannot change the physical cell or wire
+    // delays. Compare both propagated transitions for every clock receiver,
+    // including missing paths, after selecting all actual conditional arcs.
+    fn same_clock_paths(&self, old: &Value) -> bool {
+        let Some(checks) = old["checks"].as_array() else {
+            return false;
+        };
+        // Even a missing source arc can mask a changed wire delay. The wire
+        // table is reported independently of complete clock insertions.
+        if old["routes_ps"] != json!(self.routes) {
+            return false;
+        }
+        let pulses = checks.iter().filter(|row| row["check"] == "pulse_high");
+        let mut observed = 0;
+        for row in pulses {
+            let path = &row["path"];
+            let Some(index) = path["clock_route"].as_u64() else {
+                return false;
+            };
+            let Some(current) = self.clocks.get(&(index as usize)) else {
+                return false;
+            };
+            if json!(current.rise) != path["rise_ps"] || json!(current.fall) != path["fall_ps"] {
+                return false;
+            }
+            observed += 1;
+        }
+        observed == self.clocks.len()
+    }
+
     fn bind_routes(
         &mut self,
         wiring: &Wiring<'_>,

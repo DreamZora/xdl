@@ -131,6 +131,35 @@ impl Summary {
         );
     }
 
+    // Rebuild the cross-corner total and worst witness in the original
+    // domain order. The old global minimum may belong to a changed corner.
+    pub(super) fn retain(&mut self, name: &str, corner: &Value) -> Result<(), String> {
+        self.count += corner["checks"]
+            .as_array()
+            .ok_or("missing saved timing checks")?
+            .len();
+        self.negative += corner["negative_slack"]
+            .as_u64()
+            .ok_or("missing saved timing count")? as usize;
+        self.missing += corner["missing"]
+            .as_u64()
+            .ok_or("missing saved coverage count")? as usize;
+        for domain in corner["domains"]
+            .as_array()
+            .ok_or("missing saved timing domains")?
+        {
+            let worst = rational(&domain["worst_ps"])?;
+            if self.worst.as_ref().is_none_or(|(old, _, _)| worst < *old) {
+                let target = domain["limiting_target"]
+                    .as_str()
+                    .ok_or("missing saved limiting target")?;
+                self.worst = Some((worst, name.into(), target.into()));
+            }
+        }
+        self.corners.insert(name.into(), corner.clone());
+        Ok(())
+    }
+
     pub(super) fn finish(self) -> Value {
         let status = if self.missing > 0 {
             "incomplete"
@@ -466,7 +495,7 @@ pub(super) fn evaluate<'a>(
     for early in [false, true] {
         let mut analysis = Analysis::new(Pass::Corner(view, early), circuit, wiring);
         analysis.propagate()?;
-        for path in analysis.endpoints(ir)? {
+        for path in analysis.endpoints(ir, BTreeMap::new())? {
             if path.class == "constant" || (path.class == "clock" && super::is_clock(path.to_pin)) {
                 continue;
             }

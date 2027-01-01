@@ -1,5 +1,7 @@
 //! Routed timing. The v1 report uses an ideal reference. Optional device
 //! scenarios add independent early/late propagation and actual clock paths.
+mod cache;
+pub use cache::{analyze_incremental, TimingCache};
 mod composite;
 pub use composite::Composite;
 mod paths;
@@ -76,6 +78,11 @@ fn register(kind: &str) -> bool {
 
 fn logic(kind: &str) -> bool {
     kind == "lut" || kind.starts_with("truth:") || kind.starts_with("table_tree:")
+}
+
+fn combinational(cell: &Cell) -> bool {
+    (logic(&cell.kind) || cell.kind.starts_with("umul_") || cell.kind.starts_with("product:"))
+        && !cell.inputs.is_empty()
 }
 
 fn is_clock(pin: &str) -> bool {
@@ -267,11 +274,7 @@ impl<'a> Analysis<'a> {
         let mut next = vec![Vec::new(); pending.len()];
         let mut queue = VecDeque::new();
         for (index, cell) in self.circuit.cells.iter().enumerate() {
-            if (logic(&cell.kind)
-                || cell.kind.starts_with("umul_")
-                || cell.kind.starts_with("product:"))
-                && !cell.inputs.is_empty()
-            {
+            if combinational(cell) {
                 pending[index] = cell.inputs.len();
                 for &route in self.wiring.sinks[index].values() {
                     next[self.wiring.routes[route].from].push(index);
@@ -301,7 +304,11 @@ impl<'a> Analysis<'a> {
         Ok(())
     }
 
-    fn endpoints(&mut self, ir: &'a TimingIr) -> Result<Vec<Path<'a>>, String> {
+    fn endpoints(
+        &mut self,
+        ir: &'a TimingIr,
+        mut prior: cache::SavedPaths<'a>,
+    ) -> Result<Vec<Path<'a>>, String> {
         let mut paths = Vec::new();
         for (index, cell) in self.circuit.cells.iter().enumerate() {
             for pin in cell.inputs.keys() {
@@ -318,6 +325,12 @@ impl<'a> Analysis<'a> {
                 } else {
                     continue;
                 };
+                // Allocate the terminal arc above even on a hit: its ordinal is
+                // part of the path report and must match a clean traversal.
+                if let Some(saved) = prior.remove(&(index, pin.as_str())) {
+                    paths.extend(saved);
+                    continue;
+                }
                 let route = self.wiring.sinks[index][pin.as_str()];
                 let mut group = Group::new();
                 self.extend(route, arc, &mut group);
@@ -351,13 +364,15 @@ pub fn analyze(
         &device.timing,
         Analysis::new(Pass::Legacy(&device.timing), circuit, &wiring),
         constraints,
+        None,
     )
 }
 
-fn estimate<'a>(
+fn estimate<'a, 'prior: 'a>(
     model: &Model,
     mut analysis: Analysis<'a>,
     constraints: &'a TimingIr,
+    reuse: Option<&mut cache::Reuse<'prior>>,
 ) -> Result<Value, String> {
     if (!model.cells.is_empty()
         || !model.composite.previous.is_empty()
@@ -366,8 +381,21 @@ fn estimate<'a>(
     {
         return Err("device timing table lacks a source".into());
     }
+    let saved = if let Some(cache) = reuse {
+        if !cache.rerouted {
+            let mut result = cache.report().clone();
+            result
+                .as_object_mut()
+                .expect("timing analysis")
+                .remove("scenarios");
+            return Ok(result);
+        }
+        cache.unaffected(analysis.circuit, analysis.wiring)?
+    } else {
+        BTreeMap::new()
+    };
     analysis.propagate()?;
-    let paths = analysis.endpoints(constraints)?;
+    let paths = analysis.endpoints(constraints, saved)?;
     let routes = &analysis.wiring.routes;
     let arcs = analysis.arcs;
     let mut classes = BTreeMap::new();

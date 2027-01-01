@@ -3,7 +3,7 @@ use crate::timing::IoBudget;
 use num_bigint::BigInt;
 use num_rational::BigRational;
 use num_traits::Signed;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
 #[derive(Clone, Copy, Eq, PartialEq, Ord, PartialOrd)]
@@ -34,10 +34,10 @@ struct Step {
 #[derive(Default)]
 pub(super) struct Trace(Vec<Step>);
 
-#[derive(Serialize)]
+#[derive(Deserialize, Serialize)]
 pub(super) struct Path<'a> {
-    pub class: &'static str,
-    pub status: &'static str,
+    pub class: &'a str,
+    pub status: &'a str,
     pub from: usize,
     pub to: usize,
     pub to_pin: &'a str,
