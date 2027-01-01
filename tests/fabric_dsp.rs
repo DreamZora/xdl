@@ -216,6 +216,11 @@ fn evaluate(cell: &Cell, nets: &[Option<u8>]) -> u128 {
         match field {
             "pre" => left += value('D'),
             "post" => add = value('C'),
+            low if low.starts_with("low") => {
+                let width: usize = low[3..].parse().unwrap();
+                assert_eq!(cell.outputs.len(), width);
+                assert!(width < a + b);
+            }
             other => panic!("unknown product operation {other}"),
         }
     }
@@ -477,4 +482,309 @@ fn packed_history_keeps_high_bits_and_in_flight_results_when_ends_clear() {
         input = if reset { 0 } else { a * b };
     }
     assert_eq!(first_nonzero, Some((9, 0x1ee1)));
+}
+
+const QUAD_PART: &str = include_str!("../experiments/stage190/products/quad/device.toml");
+const QUAD_TOP: &str = include_str!("../experiments/stage190/products/quad/quad.xum");
+const QUAD_PINS: &str = include_str!("../experiments/stage190/products/quad/pins.json");
+
+#[test]
+fn short_output_requires_an_explicit_unfused_product() {
+    for (change, why) in [
+        ("", "output: expected 13 pins"),
+        ("low_bits = 13", "low_bits"),
+        ("low_bits = 0", "low_bits"),
+        ("low_bits = 11", "output: expected 11 pins"),
+        ("low_bits = 12\npre_add = []", "plain combinational"),
+        ("low_bits = 12\naddend = []", "plain combinational"),
+        ("low_bits = 12\ncascade = 'direct_out'", "plain combinational"),
+        ("low_bits = 12\nregister = {clock='c', enable='e', clear='r', edge='rising', priority='clear', feedback=true}", "plain combinational"),
+    ] {
+        let bad = QUAD_PART.replace("low_bits = 12", change);
+        let msg = compile(&bad).unwrap_err();
+        assert!(msg.contains(why), "{msg}");
+    }
+    let desc = compile(QUAD_PART).unwrap();
+    assert_eq!(desc.bindings["modes"]["u7"]["kind"], "product:u7xu6+low12");
+    assert_eq!(desc.bindings["modes"]["s7"]["kind"], "product:s7xs6+low12");
+    assert!(desc.bindings["modes"]["u4"]["declaration"]
+        .get("low_bits")
+        .is_none());
+    assert_eq!(desc.bindings["modes"]["u4"]["kind"], "product:u4xu4");
+}
+
+#[test]
+fn high_bits_are_not_discarded_when_another_user_reads_the_original_word() {
+    let source = "module tapped(in a:uint[7], in b:uint[6], out q:uint[12], out msb:bit, out full:uint[13]) {
+        let p = umul(a,b)
+        drive q = slice(p,11,0)
+        drive msb = bit_at(p,12)
+        drive full = p
+    }";
+    let tap = design(source);
+    let short = "product:u7xu6+low12";
+    let word = "product:u7xu6";
+    let dev = library(&[short], false);
+    assert!(synthesize(&tap, &dev).is_err());
+    for change in ["slice(p,12,1)", "slice(p,10,0)", "p"] {
+        let width = match change {
+            "p" => 13,
+            "slice(p,10,0)" => 11,
+            _ => 12,
+        };
+        let wrong = design(&format!(
+            "module shifted(in a:uint[7],in b:uint[6],out q:uint[{width}]) {{
+            let p = umul(a,b) drive q = {change}
+        }}"
+        ));
+        assert!(synthesize(&wrong, &dev).is_err());
+    }
+    let both = library(&[short, word], false);
+    let plans = alternatives(&tap, &both).unwrap();
+    assert!(plans
+        .iter()
+        .any(|(_, c)| c.cells.iter().any(|s| s.kind == short)));
+    assert!(plans
+        .iter()
+        .any(|(_, c)| c.cells.iter().all(|s| s.kind != short)));
+    for (_, circuit) in plans {
+        assert!(circuit.cells.iter().any(|s| s.kind == word));
+        let out = Model::new(&circuit).tick(&[("a", 127), ("b", 63)]);
+        assert_eq!((out["full"], out["msb"], out["q"]), (8001, 1, 3905));
+    }
+
+    let captured = design(
+        "module capture(in clk:clock, in rst:bit, in a:uint[7], in b:uint[6],
+                                            out q:uint[12], out saved:bit) {
+        sync rising(clk) reset high(rst) {
+            reg top:bit = 0
+            let p = smul(a,b)
+            next top = bit_at(p,12)
+            drive saved = top
+            drive q = slice(p,11,0)
+        }
+    }",
+    );
+    let device = library(&["product:s7xs6+low12", "product:s7xs6"], true);
+    let mapped = synthesize(&captured, &device).unwrap();
+    assert_eq!(mapped.cells.iter().filter(|c| c.kind == "dff").count(), 1);
+    let mut model = Model::new(&mapped);
+    for (rst, a, expected, q) in [(1, 0, 1, 0), (0, 127, 0, 4095), (0, 0, 1, 0), (0, 1, 0, 1)] {
+        let out = model.tick(&[("a", a), ("b", 1), ("rst", rst)]);
+        assert_eq!((out["saved"], out["q"]), (expected, q));
+    }
+}
+
+#[test]
+fn operand_swapping_preserves_the_lane_width_across_a_machine_word() {
+    let wide = design(
+        "module wide(in a:uint[65],in b:uint[2],out q:uint[66]) {
+        drive q = slice(umul(b,a),65,0)
+    }",
+    );
+    let c = synthesize(&wide, &library(&["product:u65xu2+low66"], false)).unwrap();
+    let out = Model::new(&c).tick(&[("a", (1 << 65) - 1), ("b", 3)]);
+    assert_eq!(out["q"], (1 << 65) - 3);
+}
+
+#[test]
+fn a_low_slice_is_bound_to_ordered_pins_and_the_device_lock() {
+    let root = std::env::temp_dir().join(format!("xumi-low-product-{}", std::process::id()));
+    fs::create_dir(&root).unwrap();
+    fs::create_dir(root.join("part")).unwrap();
+    fs::write(root.join("quad.xum"), QUAD_TOP).unwrap();
+    fs::write(root.join("pins.json"), QUAD_PINS).unwrap();
+    let cli = |args: &[&str], expected: Option<&str>| {
+        let output = Command::new(env!("CARGO_BIN_EXE_xumi"))
+            .current_dir(&root)
+            .env_clear()
+            .args(args)
+            .output()
+            .unwrap();
+        let log = String::from_utf8_lossy(&output.stderr);
+        assert_eq!(
+            output.status.success(),
+            expected.is_none(),
+            "{args:?}: {log}"
+        );
+        if let Some(msg) = expected {
+            assert!(log.contains(msg), "{log}");
+            assert!(!root.join("retry").exists());
+            return Value::Null;
+        }
+        serde_json::from_slice::<Value>(&output.stdout).unwrap()
+    };
+    let input = root.join("part/device.toml");
+    fs::write(&input, QUAD_PART).unwrap();
+    let package = cli(&["device", "compile", "part", "--out", "packed"], None);
+    let description =
+        |kind: &str| format!("schema=1\nkind='{kind}'\nname='{kind}'\nversion='1.0.0'\n");
+    for kind in ["primitive", "toolchain"] {
+        fs::write(root.join(format!("{kind}.toml")), description(kind)).unwrap();
+    }
+    fs::write(
+        root.join("device.toml"),
+        format!(
+            "{}[config]\npart='segments'\npackage='direct'\nfabric_sha256='{}'\n",
+            description("device"),
+            package["fabric_sha256"].as_str().unwrap()
+        ),
+    )
+    .unwrap();
+    let manifest = "version=1\ntop='quad'\nsource='quad.xum'\n[target]\n\
+                    device='device.toml'\nprimitive='primitive.toml'\ntoolchain='toolchain.toml'\n";
+    fs::write(root.join("xumi.toml"), manifest).unwrap();
+    cli(&["project", "xumi.toml", "--write-lock"], None);
+    let implement = |dir: &str, dest: &str, extra: &[&str], expected: Option<&str>| {
+        let mut args = vec![
+            "implement",
+            "quad.xum",
+            "--device-data",
+            dir,
+            "--pins",
+            "pins.json",
+            "--out",
+            dest,
+        ];
+        args.extend_from_slice(extra);
+        let receipt = cli(&args, expected);
+        if expected.is_none() {
+            assert_eq!(receipt["implementation"], "native");
+            assert_eq!(receipt["timing"], "not_verified");
+            let circuit: Circuit =
+                serde_json::from_slice(&fs::read(root.join(dest).join("circuit.json")).unwrap())
+                    .unwrap();
+            let image = fs::read(root.join(dest).join("image.bit")).unwrap();
+            let [byte] = image[..] else {
+                panic!("expected one byte")
+            };
+            let signed = !extra.is_empty();
+            assert_eq!(byte, if signed { 0x1f } else { 0x0f });
+            let mut model = Model::new(&circuit);
+            let a = (127 << 12) | 0xf82;
+            let b = (63 << 12) | 0xf33;
+            let value = model.tick(&[("a", a), ("b", b)])["q"];
+            assert_eq!(
+                value,
+                if signed {
+                    0x0000_0101_e806
+                } else {
+                    0x000f_41e1_1806
+                }
+            );
+        }
+    };
+    implement("part", "original", &[], None);
+    implement(
+        "part",
+        "retry",
+        &["-P", "MAIN=true"],
+        Some("configuration bit 4"),
+    );
+    implement(
+        "part",
+        "retry",
+        &["--opt", "area-2"],
+        Some("no eligible candidate"),
+    );
+    implement(
+        "packed",
+        "signed",
+        &["-P", "MAIN=true", "-P", "SMALL=true"],
+        None,
+    );
+    let locked = [
+        "implement",
+        "xumi.toml",
+        "--locked",
+        "--device-data",
+        "part",
+        "--pins",
+        "pins.json",
+        "--out",
+        "retry",
+    ];
+    let swapped = QUAD_PART.replace("\"z10\",\"z11\"", "\"z11\",\"z10\"");
+    fs::write(&input, swapped).unwrap();
+    cli(&locked, Some("fabric_sha256"));
+    implement("part", "retry", &[], Some("E_IMPLEMENT"));
+    fs::write(&input, QUAD_PART).unwrap();
+    cli(&locked, None);
+    assert_eq!(fs::read(root.join("retry/image.bit")).unwrap(), [0x0f]);
+    fs::remove_dir_all(root).unwrap();
+}
+
+// This fixture has fixed pad wiring. The byte, not the chosen cell kind,
+// determines whether all four lanes are active and how to extend the inputs.
+fn quad_readback(byte: u8, a: u128, b: u128) -> Option<u128> {
+    if byte & 0xef != 0x0f {
+        return None;
+    }
+    let signed = byte & 16 != 0;
+    let mut q = 0;
+    for (start, offset, aw, bw, width) in [
+        (0, 0, 4, 4, 8),
+        (4, 8, 4, 4, 8),
+        (8, 16, 4, 4, 8),
+        (12, 24, 7, 6, 12),
+    ] {
+        let p = integer(a >> start, aw, signed) * integer(b >> start, bw, signed);
+        q |= (p.rem_euclid(1 << width) as u128) << offset;
+    }
+    Some(q)
+}
+
+#[test]
+fn a_single_sign_bit_drives_all_four_products_in_the_delivered_byte() {
+    for signed in [false, true] {
+        let source = QUAD_TOP.replace("bool = false", &format!("bool = {signed}"));
+        let design = design(&source);
+        let desc = compile(QUAD_PART).unwrap();
+        let board: Value = serde_json::from_str(QUAD_PINS).unwrap();
+        let pins = serde_json::from_value(board["pins"].clone()).unwrap();
+        let view = xumi::fabric::pir::Synthesis {
+            design: &design,
+            timing: &Default::default(),
+        };
+        let result = view.run(&desc, &pins, 1, None).unwrap();
+        let [byte] = result.image[..] else {
+            panic!("expected a single configuration byte")
+        };
+        let pattern = ((127 << 12) | 0xf82, (63 << 12) | 0xf33);
+        let expected = if signed {
+            0x0000_0101_e806
+        } else {
+            0x000f_41e1_1806
+        };
+        assert_eq!(quad_readback(byte, pattern.0, pattern.1), Some(expected));
+        for i in 0..8 {
+            assert_ne!(
+                quad_readback(byte ^ (1 << i), pattern.0, pattern.1),
+                Some(expected)
+            );
+        }
+        let mut model = Model::new(&result.circuit);
+        for (shift, place, lw, rw, bits) in [
+            (0, 0, 4, 4, 8),
+            (4, 8, 4, 4, 8),
+            (8, 16, 4, 4, 8),
+            (12, 24, 7, 6, 12),
+        ] {
+            let mask = (1u128 << bits) - 1;
+            for a in 0..1u128 << lw {
+                for b in 0..1u128 << rw {
+                    let extend = |x: u128, width| {
+                        let sign = if signed { 1i128 << (width - 1) } else { 0 };
+                        (x as i128 ^ sign) - sign
+                    };
+                    let expected = (extend(a, lw) * extend(b, rw)) as u128 & mask;
+                    let (a, b) = (a << shift, b << shift);
+                    let decoded = quad_readback(byte, a, b).unwrap();
+                    assert_eq!(decoded, expected << place);
+                    let observed = model.tick(&[("a", a), ("b", b)])["q"];
+                    assert_eq!(observed, decoded);
+                }
+            }
+        }
+    }
 }

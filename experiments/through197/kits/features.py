@@ -115,6 +115,49 @@ def feedback(exe):
     return dict(images=images, rejected=rejected)
 
 
+def truncated(exe):
+    source = inputs(EXPERIMENTS / "stage190/products/quad", "quad.xum")
+    _, first = build(exe, source)
+    shifted = changed(source, "quad.xum", b"slice(product, 11, 0)", b"slice(product, 12, 1)")
+    rejected = dict(mixed=build(exe, source, "-P", "MAIN=true", error="configuration bit 4"),
+                    shifted=build(exe, shifted, error="E_IMPLEMENT"),
+                    timing=build(exe, source, "--opt", "area-2", error="no eligible candidate"))
+    images = []
+    for sign, expected, flags in (("s", 0x101e806, ("-P", "MAIN=true", "-P", "SMALL=true")),
+                                  ("u", 0xf41e11806, ())):
+        report, delivery = build(exe, source, *flags)
+        # Fixed wiring. Recover all four results without looking at the netlist.
+        byte, = delivery["image.bit"]
+        require(byte & 0xef == 0x0f, byte)
+
+        def operand(bits, width):
+            return bits - (1 << width) if byte & 16 and bits >> (width - 1) else bits
+
+        value = 0
+        for lane, (a, b) in enumerate(((2, 3), (8, 3), (15, 15), (127, 63))):
+            aw, bw, width = (7, 6, 12) if lane == 3 else (4, 4, 8)
+            product = operand(a, aw) * operand(b, bw)
+            value |= product % (1 << width) << (8 * lane)
+        require(value == expected, (byte, value, expected))
+        cells = json.loads(delivery["circuit.json"])["cells"]
+        pads = {c["name"]: c["outputs"]["O"] for c in cells if c["kind"] == "input"}
+        sinks = {c["name"]: c["inputs"]["I"] for c in cells if c["kind"] == "output"}
+        lanes = [c for c in cells if c["kind"].startswith("product:")]
+        require(len(cells) == 77 and len(lanes) == 4 and report["timing"] == "not_verified", report)
+        for i in range(4):
+            aw, bw, width = (7, 6, 12) if i == 3 else (4, 4, 8)
+            kind = f"product:{sign}{aw}x{sign}{bw}" + ("+low12" if i == 3 else "")
+            require(report["resources"][kind] == (1 if i == 3 else 3), kind)
+            inputs_by_pin = {f"{port.upper()}{j}": pads[f"{port}[{4*i+j}]"]
+                             for port, size in (("a", aw), ("b", bw)) for j in range(size)}
+            outputs = {f"Q{j}": sinks[f"q[{8*i+j}]"] for j in range(width)}
+            lane, = [c for c in lanes if c["outputs"] == outputs]
+            require(lane["kind"] == kind and lane["inputs"] == inputs_by_pin, lane)
+        images.append(dict(image=delivery["image.bit"].hex(), result=hex(value)))
+    require(delivery["image.bit"] == first["image.bit"], "unsigned lanes did not recover")
+    return dict(images=images, rejected=rejected)
+
+
 def banks(exe):
     d = EXPERIMENTS / "stage190/storage"
     old = inputs(d, "examples/tensor.xum", pins="examples/pins.json", extra=["examples/weights.hex"])
@@ -458,7 +501,7 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True)
     errors = []
-    for check in (fracture, pfb, reset, feedback, banks, asymmetric, noncolliding,
+    for check in (fracture, pfb, reset, feedback, truncated, banks, asymmetric, noncolliding,
                   interfaces, routing, edits, inspect):
         results = {}
         for name, exe in (("default", args.default), ("static-orc", args.static)):

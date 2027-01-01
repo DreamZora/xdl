@@ -32,6 +32,8 @@ pub(super) struct Product {
     signed_b: bool,
     output: Vec<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    low_bits: Option<usize>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pre_add: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     addend: Option<Vec<String>>,
@@ -51,6 +53,7 @@ pub(in crate::fabric) struct Shape {
     pub b: usize,
     pub signed_a: bool,
     pub signed_b: bool,
+    pub low_bits: Option<usize>,
     pub pre_add: bool,
     pub addend: bool,
     /// None: bypass. Some(false): register. Some(true): accumulate.
@@ -61,7 +64,7 @@ pub(in crate::fabric) struct Shape {
 impl Shape {
     pub fn kind(&self) -> String {
         let sign = |signed| if signed { 's' } else { 'u' };
-        format!(
+        let mut kind = format!(
             "{}product:{}{}x{}{}{}{}{}{}",
             if self.feedback.is_some() {
                 "clocked_"
@@ -84,7 +87,11 @@ impl Shape {
                 Some(Cascade::DirectOut) => "+direct_out",
                 None => "",
             }
-        )
+        );
+        if let Some(width) = self.low_bits {
+            kind.push_str(&format!("+low{width}"));
+        }
+        kind
     }
 }
 
@@ -98,6 +105,19 @@ impl Product {
         let b = self.b.len();
         if a == 0 || b == 0 {
             return Err("product requires nonempty a and b operands".into());
+        }
+        let width = a + b;
+        if let Some(n) = self.low_bits {
+            if n == 0 || n >= width {
+                return Err(format!("product low_bits: expected 1..{width}, got {n}"));
+            }
+            if self.pre_add.is_some()
+                || self.addend.is_some()
+                || self.clocked()
+                || self.cascade.is_some()
+            {
+                return Err("low_bits requires a plain combinational product".into());
+            }
         }
         if self.cascade == Some(Cascade::DirectIn) && self.addend.is_none() {
             return Err("direct_in requires a full-width addend".into());
@@ -113,9 +133,8 @@ impl Product {
             ports.insert("EN".into(), r.enable.clone());
             ports.insert("CLEAR".into(), r.clear.clone());
         }
-        let width = a + b;
         for (field, pins, expected) in [
-            ("output", Some(&self.output), width),
+            ("output", Some(&self.output), self.low_bits.unwrap_or(width)),
             ("pre_add", self.pre_add.as_ref(), a),
             ("addend", self.addend.as_ref(), width),
         ] {
@@ -141,6 +160,7 @@ impl Product {
             b,
             signed_a: self.signed_a,
             signed_b: self.signed_b,
+            low_bits: self.low_bits,
             pre_add: self.pre_add.is_some(),
             addend: self.addend.is_some(),
             feedback: self.register.as_ref().map(|r| r.feedback),
