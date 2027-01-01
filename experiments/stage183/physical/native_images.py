@@ -113,12 +113,23 @@ def produce(xumi, part, row, seed):
                            seed=seed, board="not_run", timing="not_verified").items():
         require(report[key] == value, (seed, row.name, key, value, report.get(key)))
     require(report["revision"] and report["image_bytes"] == (chip / "image.bit").stat().st_size, report)
+    constraints = report["constraints"]
+    clock, = constraints["clocks"]
+    require(report["project"] and report["top"] == TOP and report["independent_readback"] == "not_run"
+            and set(report["sources"]) == {"receipt_meter.xum", "../audit.xum"}
+            and set(report["timing_files"]) == {"period.xumt"}
+            and set(report["data_sha256"]) == {"device.json", "switches.bin"}, report)
+    require(clock["port"] == "clk" and clock["period_ns"] == "100"
+            and len(constraints["clock_bindings"]) == 1
+            and constraints["clock_bindings"][0]["instance"] == "receipt_meter.ledger"
+            and constraints["clock_bindings"][0]["root_port"] == "clk", constraints)
     cells = read(chip / "circuit.json")["cells"]
     count = Counter(cell["kind"] for cell in cells)
     require(count["clock"] == 1 and count["input"] == 4 and count["output"] == 5
             and count["lut"] > 0 and count["dff"] == 5 and count == report["resources"], count)
     return dict(seed=seed, variant=row.name, revision=report["revision"], timing=report["timing"],
-                resources=count, image_bytes=report["image_bytes"])
+                resources=count, image_bytes=report["image_bytes"], project=report["project"],
+                period_ns=clock["period_ns"], unknown_switch_delays=report["unknown_switch_delays"])
 
 
 def compare(seed_dir):

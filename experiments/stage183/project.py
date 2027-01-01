@@ -5,7 +5,7 @@ import subprocess
 from experiments.stage78lang import require
 from experiments.stage92.mask.clients import edit
 from experiments.stage141events.__main__ import expected
-from .oracle import OUTPUTS, encoded
+from .oracle import INPUTS, OUTPUTS, encoded
 from .system import LIBS, SANDBOX, design, invoke, json_result, replace, request, session
 
 
@@ -35,6 +35,25 @@ def short(cmd, config, identity, count):
         identity=identity, engine="interpreter", events=count, checked=count, tests=1,
         after_values=count * len(OUTPUTS)), summary)
     return summary
+
+
+def clocks(cmd, config):
+    timing = json_result(cmd, *project(config), "--emit", "timing")
+    pins = {clock["port"]: int(clock["period_ns"]) for clock in timing["clocks"]}
+    require(pins == {"belt_clk": 20, "gate_clk": 50} and not timing["unconstrained_clocks"], pins)
+    require(set(timing["unconstrained_io"]) == (INPUTS.keys() | OUTPUTS.keys()) - pins.keys()
+            and timing["sta"] == "not_run", "unbudgeted I/O was marked checked")
+    actual = {f'{b["instance"]}.{b["port"]}': b["root_port"] for b in timing["clock_bindings"]}
+    expected = {f"{instance}.{name}": name for instance in ("sorter.decks", "sorter.decks.path")
+                for name in pins}
+    for child in ("choose", "staging"):
+        expected[f"sorter.decks.path.{child}.clk"] = "belt_clk"
+    expected.update({"sorter.decks.path.cross_gate.clk_src": "belt_clk",
+                     "sorter.decks.path.cross_gate.clk_dst": "gate_clk",
+                     "sorter.report.clk": "gate_clk", "sorter.report.batch.clk": "gate_clk",
+                     "sorter.ledger.clk": "gate_clk"})
+    require(len(actual) == len(timing["clock_bindings"]) and actual == expected, actual)
+    return dict(period_ns=pins, bindings=actual, sta=timing["sta"], io="unbudgeted")
 
 
 def bindings(case, cmd, config, summary, artifacts):
@@ -133,8 +152,8 @@ def check(case, cmd, rows, engine, designs):
         require(legacy["status"] == "passed" and trace["events"] == trace["checked"]
                 == summary["checked"] and trace["status"] == "ok", trace)
         report[config] = dict(summary=summary, compiler=legacy["compiler_sha256"],
-                              trace=trace, published=bindings(case, cmd, config, summary,
-                                                             designs[config]["sorter"]),
+                              trace=trace, clocks=clocks(cmd, config),
+                              published=bindings(case, cmd, config, summary, designs[config]["sorter"]),
                               late=late(case, cmd, config, entries, engine, summary))
         for operation, result in (({"plan": True}, selection), ({"summary": True, "events": True}, summary)):
             exchange.append(dict(version=1, top="xumi.toml", project={"config": config} | operation))
