@@ -132,13 +132,36 @@ fn bad_requests_and_corrupt_ir_are_input_errors() {
     for args in [
         &["x"][..],
         &["y", "--assume", "x=0:8"],
-        &["y", "--assume", "x=1:1", "--assume", "x=2:2"],
         &["y", "--intentional-wrap", "--bits", "2"],
         &["y", "--round-even", "z:1"],
         &["y", "--unsigned", "typo"],
-        &["y", "--limit", "0"],
     ] {
         run(&graph, args, 2);
+    }
+    // These options fail before stdin is opened. Supplying a graph races
+    // the child's exit and can turn a correct rejection into BrokenPipe.
+    for (args, expected) in [
+        (
+            &["y", "--assume", "x=1:1", "--assume", "x=2:2"][..],
+            "duplicate assumption for x",
+        ),
+        (
+            &["y", "--limit", "0"][..],
+            "expected positive enumeration limit",
+        ),
+    ] {
+        let output = Command::new(env!("CARGO_BIN_EXE_xumi"))
+            .args(["ranges", "-"])
+            .args(args)
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(2));
+        assert!(output.stdout.is_empty());
+        assert_eq!(
+            String::from_utf8(output.stderr).unwrap().trim(),
+            format!("E_RANGE_INPUT: {expected}")
+        );
     }
     let id = graph["signals"]["y"]["drive"].as_u64().unwrap() as usize;
     graph["nodes"][id]["args"][0] = json!(id);
