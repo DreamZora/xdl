@@ -1,0 +1,6 @@
+2027-01-01T14:15:56.4744164Z test changing_the_shared_parameter_compiles_once_and_keeps_the_other_branch ... ok
+2027-01-01T14:15:56.4745246Z test relink_forward_inputs_while_an_older_runner_is_still_live ... ok
+2027-01-01T14:15:56.4756542Z test replay_metadata_follows_the_actual_plan_including_probe_ports ... ok
+2027-01-01T14:15:56.4845740Z test simultaneous_collision_does_not_consume_the_edge_or_write_unknown_lanes ... ok
+2027-01-01T14:15:56.4917119Z test a_checked_but_uncompiled_definition_is_not_a_fragment_hit ... ok
+2027-01-01T14:15:56.9937539Z test link_real_edits_then_restore_without_reusing_registers_or_old_slot_numbers ... ok
