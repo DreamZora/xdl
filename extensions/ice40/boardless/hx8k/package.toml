@@ -1,0 +1,112 @@
+schema = 2
+name = "ice40.hx8k"
+version = "1.0.0"
+
+[files]
+physical = "physical.toml"
+pcf = "pins.pcf"
+expected = "expected.txt"
+
+[tasks.route]
+physical = "physical"
+defaults = { seed = 41 }
+transient = ["route.log", "mapped.vvp", "routed.vvp", "restored.vvp"]
+
+[tasks.route.sha256]
+model = "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+
+[[tasks.route.steps]]
+tool = "xumi"
+args = ["${input.source}", "--emit", "rtlil", "-o", "design.il"]
+libraries = true
+parameters = true
+outputs = ["design.il"]
+
+[[tasks.route.steps]]
+tool = "yosys"
+args = ["-qp", """
+read_rtlil design.il;
+hierarchy -check -top TraceTop;
+synth_ice40 -top TraceTop -device hx -json mapped.json;
+check -assert; scc -expect 0;
+write_verilog -noattr mapped.v
+"""]
+outputs = ["mapped.json", "mapped.v"]
+
+[[tasks.route.steps]]
+tool = "iverilog"
+args = ["-g2005", "-DNO_ICE40_DEFAULT_ASSIGNMENTS", "-s", "bench",
+        "-o", "mapped.vvp", "mapped.v", "${input.model}", "${input.bench}"]
+outputs = ["mapped.vvp"]
+
+[[tasks.route.steps]]
+tool = "vvp"
+args = ["-N", "mapped.vvp"]
+stdout = "mapped.log"
+expect = "${file.expected}"
+
+[[tasks.route.steps]]
+tool = "nextpnr"
+args = ["--hx8k", "--package", "ct256", "--freq", "100", "--seed", "${param.seed}",
+        "--pcf", "${file.pcf}", "--threads", "1", "--placer", "heap", "--router", "router1",
+        "--json", "mapped.json", "--asc", "route.asc", "--write", "routed.json",
+        "--report", "report.json", "--sdf", "routing.sdf", "--detailed-timing-report",
+        "--log", "route.log"]
+outputs = ["route.asc", "routed.json", "report.json", "routing.sdf", "route.log"]
+
+[[tasks.route.steps]]
+tool = "icepack"
+args = ["route.asc", "route.bin"]
+outputs = ["route.bin"]
+
+[[tasks.route.steps]]
+tool = "icepack"
+args = ["-u", "route.bin", "unpacked.asc"]
+outputs = ["unpacked.asc"]
+
+[[tasks.route.steps]]
+tool = "icepack"
+args = ["unpacked.asc", "roundtrip.bin"]
+outputs = ["roundtrip.bin"]
+
+# Restore settings from the unpacked configuration on the original routing graph.
+[[tasks.route.steps]]
+tool = "xumi"
+args = ["physical", "restore", "${input.tiles}", "routed.json", "route.asc",
+        "unpacked.asc", "-o", "restored.json"]
+outputs = ["restored.json"]
+stdout = "restore.json"
+
+[[tasks.route.steps]]
+tool = "yosys"
+args = ["-qp", "read_json routed.json; rename top TraceTop; write_verilog -noattr routed.v"]
+outputs = ["routed.v"]
+
+[[tasks.route.steps]]
+tool = "iverilog"
+args = ["-g2005", "-DNO_ICE40_DEFAULT_ASSIGNMENTS", "-s", "bench",
+        "-o", "routed.vvp", "routed.v", "${input.model}", "${input.bench}"]
+outputs = ["routed.vvp"]
+
+[[tasks.route.steps]]
+tool = "vvp"
+args = ["-N", "routed.vvp"]
+stdout = "routed.log"
+expect = "${file.expected}"
+
+[[tasks.route.steps]]
+tool = "yosys"
+args = ["-qp", "read_json restored.json; rename top TraceTop; write_verilog -noattr restored.v"]
+outputs = ["restored.v"]
+
+[[tasks.route.steps]]
+tool = "iverilog"
+args = ["-g2005", "-DNO_ICE40_DEFAULT_ASSIGNMENTS", "-s", "bench",
+        "-o", "restored.vvp", "restored.v", "${input.model}", "${input.bench}"]
+outputs = ["restored.vvp"]
+
+[[tasks.route.steps]]
+tool = "vvp"
+args = ["-N", "restored.vvp"]
+stdout = "restored.log"
+expect = "${file.expected}"

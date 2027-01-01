@@ -1,0 +1,44 @@
+format = "xumi-physical-task-v1"
+part = "hx8k"
+package = "ct256"
+device = "lattice.ice40"
+primitive = "ice40.hx"
+toolchain = "yosys.nextpnr.icestorm"
+frequency_mhz = 100
+clocks = 1
+readback = "configuration"
+
+[artifacts]
+synthesis = "mapped.json"
+route = "route.asc"
+routing = "routed.json"
+image = "route.bin"
+decode = "unpacked.asc"
+roundtrip = "roundtrip.bin"
+restoration = "restore.json"
+mapped_replay = "mapped.log"
+routed_replay = "routed.log"
+decoded_replay = "restored.log"
+timing = "report.json"
+
+[[checks]]
+file = "routed.json"
+pointer = "/modules/top/settings/arch.type"
+equals = "hx8k"
+
+[[checks]]
+file = "routed.json"
+pointer = "/modules/top/settings/arch.package"
+equals = "ct256"
+
+[[checks]]
+file = "restore.json"
+pointer = "/ram_init_bits"
+equals = 0
+
+[[matches]]
+file = "mapped.json"
+pointer = "/modules/TraceTop/cells"
+field = "type"
+value = "SB_RAM40_4K"
+count = 0

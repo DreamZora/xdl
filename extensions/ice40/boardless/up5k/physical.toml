@@ -1,0 +1,44 @@
+format = "xumi-physical-task-v1"
+part = "up5k"
+package = "sg48"
+device = "lattice.ice40"
+primitive = "ice40.telemetry"
+toolchain = "yosys.nextpnr.icestorm"
+frequency_mhz = 20
+clocks = 2
+coverage = "coverage"
+
+[artifacts]
+synthesis = "map/mapped.json"
+route = "route.asc"
+routing = "routed.json"
+image = "route.bin"
+decode = "unpacked.asc"
+roundtrip = "roundtrip.bin"
+mapped_replay = "mapped.log"
+routed_replay = "packed.log"
+timing = "report.json"
+
+[[checks]]
+file = "routed.json"
+pointer = "/modules/top/settings/arch.type"
+equals = "up5k"
+
+[[checks]]
+file = "routed.json"
+pointer = "/modules/top/settings/arch.package"
+equals = "sg48"
+
+[[matches]]
+file = "map/mapped.json"
+pointer = "/modules/lookup/cells"
+field = "type"
+value = "SB_MAC16"
+count = 1
+
+[[matches]]
+file = "map/mapped.json"
+pointer = "/modules/lookup/cells"
+field = "type"
+value = "SB_RAM40_4K"
+count = 1

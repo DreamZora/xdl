@@ -1,0 +1,90 @@
+schema = 2
+name = "ice40.up5k"
+version = "1.0.0"
+
+[files]
+physical = "physical.toml"
+pcf = "pins.pcf"
+profile = "profile.toml"
+pins = "dsp_pins.v"
+coverage = "coverage.toml"
+
+[tasks.route]
+physical = "physical"
+defaults = { seed = 41 }
+transient = ["route.log", "mapped.vvp", "packed.vvp"]
+
+[tasks.route.sha256]
+model = "b5b2bcd86c0d6eea269015aaebff1d5fb66e7ec3f7eded0bde07406e5ac99527"
+
+[[tasks.route.steps]]
+tool = "xumi"
+args = ["mapping", "${input.source}", "--image", "DATA=${input.image}",
+        "--target", "${file.profile}", "--require", "product", "--require", "ram",
+        "--yosys", "${tool.yosys}", "--abc", "${tool.abc}", "--out", "map"]
+outputs = ["map/design.il", "map/ir.json", "map/raw.json", "map/mapped.json",
+           "map/mapped.v", "map/report.json", "map/sources.json"]
+
+[[tasks.route.steps]]
+tool = "xumi"
+args = ["${input.source}", "--image", "DATA=${input.image}", "--emit", "map"]
+stdout = "source.json"
+
+[[tasks.route.steps]]
+tool = "nextpnr"
+args = ["--up5k", "--package", "sg48", "--freq", "20", "--seed", "${param.seed}",
+        "--pcf", "${file.pcf}", "--threads", "1", "--placer", "heap", "--router", "router1",
+        "--json", "map/mapped.json", "--asc", "route.asc", "--write", "routed.json",
+        "--report", "report.json", "--sdf", "routing.sdf", "--detailed-timing-report",
+        "--log", "route.log"]
+outputs = ["route.asc", "routed.json", "report.json", "routing.sdf", "route.log"]
+
+[[tasks.route.steps]]
+tool = "icepack"
+args = ["route.asc", "route.bin"]
+outputs = ["route.bin"]
+
+[[tasks.route.steps]]
+tool = "icepack"
+args = ["-u", "route.bin", "unpacked.asc"]
+outputs = ["unpacked.asc"]
+
+[[tasks.route.steps]]
+tool = "icepack"
+args = ["unpacked.asc", "roundtrip.bin"]
+outputs = ["roundtrip.bin"]
+
+[[tasks.route.steps]]
+tool = "yosys"
+args = ["-qp", """
+read_json routed.json;
+select -assert-count 1 t:ICESTORM_RAM;
+select -assert-count 1 t:ICESTORM_DSP;
+rename top lookup;
+write_verilog -noattr routed.v
+"""]
+outputs = ["routed.v"]
+
+[[tasks.route.steps]]
+tool = "iverilog"
+args = ["-DNO_ICE40_DEFAULT_ASSIGNMENTS", "-g2005", "-s", "bench", "-o", "mapped.vvp",
+        "${input.bench}", "map/mapped.v", "${input.model}"]
+outputs = ["mapped.vvp"]
+
+[[tasks.route.steps]]
+tool = "vvp"
+args = ["-N", "mapped.vvp"]
+stdout = "mapped.log"
+contains = { "mapped.log" = ["PASS samples=2399 writes=121"] }
+
+[[tasks.route.steps]]
+tool = "iverilog"
+args = ["-DNO_ICE40_DEFAULT_ASSIGNMENTS", "-g2005", "-s", "bench", "-o", "packed.vvp",
+        "${input.bench}", "routed.v", "${input.model}", "${file.pins}"]
+outputs = ["packed.vvp"]
+
+[[tasks.route.steps]]
+tool = "vvp"
+args = ["-N", "packed.vvp"]
+stdout = "packed.log"
+contains = { "packed.log" = ["PASS samples=2399 writes=121"] }
