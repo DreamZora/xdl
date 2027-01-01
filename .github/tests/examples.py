@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
+from tempfile import TemporaryDirectory
 import tomllib
 
 
@@ -14,7 +15,7 @@ EVENTS = {
 }
 
 
-def sandbox(executable):
+def sandbox(executable, output=None):
     command = ["bwrap", "--die-with-parent", "--unshare-all", "--clearenv"]
     for name in ("libc.so.6", "libm.so.6", "libgcc_s.so.1", "ld-linux-x86-64.so.2"):
         folder = "/lib64" if name.startswith("ld-") else "/lib/x86_64-linux-gnu"
@@ -22,7 +23,28 @@ def sandbox(executable):
         command.extend(("--ro-bind", library.resolve(strict=True), library))
     for folder in ("examples", "extensions", "stdlib"):
         command.extend(("--ro-bind", folder, "/project/" + folder))
+    if output:
+        command.extend(("--bind", output, "/out"))
     return [*command, "--ro-bind", executable, "/xumi", "--chdir", "/project", "/xumi"]
+
+
+def check_sidecar(executable):
+    with TemporaryDirectory() as folder:
+        cmd = [*sandbox(executable, folder), "examples/blink/next.xum"]
+        emit = [*cmd, "--emit", "sv", "--map", "-o", "/out/blink.sv"]
+        verify = [*cmd, "--verify-map", "/out/blink.sv.map.json", "--verify-sv", "/out/blink.sv"]
+        subprocess.run(emit, check=True, timeout=30)
+        rtl = Path(folder, "blink.sv")
+        original = rtl.read_bytes()
+        if original != subprocess.check_output([*cmd, "--emit", "sv"], timeout=30):
+            raise ValueError("single-target delivery changed the RTL")
+        rtl.write_bytes(original + b"\n")
+        stale = subprocess.run(verify, capture_output=True, timeout=30)
+        if stale.returncode != 1 or stale.stdout or b"E_STALE_RTL" not in stale.stderr:
+            raise ValueError("altered RTL was not rejected")
+        rtl.write_bytes(original)
+        if json.loads(subprocess.check_output(verify, timeout=30))["verified"] != ["map", "sv"]:
+            raise ValueError("missing sidecar or RTL verification after recovery")
 
 
 def check_project(command, path, manifest):
@@ -68,7 +90,9 @@ def check_project(command, path, manifest):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiler", type=Path)
-    command = sandbox(parser.parse_args().compiler.resolve(strict=True))
+    executable = parser.parse_args().compiler.resolve(strict=True)
+    check_sidecar(executable)
+    command = sandbox(executable)
     projects = configurations = checked = 0
     for path in sorted(Path("examples").rglob("*.toml")):
         manifest = tomllib.loads(path.read_text())
