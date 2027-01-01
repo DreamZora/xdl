@@ -1,0 +1,470 @@
+{
+  "ice40": {
+    "before": "9f094062d944c1987ce241889ef31299331e0fb5750f850f7181fc7b34fb94e4",
+    "after": "0a03c1d6067d37a26114c601986ed2fd4e2883531b09e10ac1f7c4c4a8ed7d3d",
+    "artifacts": [
+      {
+        "target": "hx1k-tq144",
+        "case": "hx1k/counter",
+        "seed": 1,
+        "files": {
+          "layout.json": {
+            "bytes": 754,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 32216,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 1219,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "hx1k-tq144",
+        "case": "hx1k/counter",
+        "seed": 7,
+        "files": {
+          "layout.json": {
+            "bytes": 755,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 32216,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 1219,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "hx1k-tq144",
+        "case": "hx1k/counter",
+        "seed": 41,
+        "files": {
+          "layout.json": {
+            "bytes": 747,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 32216,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 1219,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "hx1k-tq144",
+        "case": "hx1k/workload",
+        "seed": 1,
+        "files": {
+          "layout.json": {
+            "bytes": 20980,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 32216,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 38446,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "hx1k-tq144",
+        "case": "hx1k/workload",
+        "seed": 7,
+        "files": {
+          "layout.json": {
+            "bytes": 20502,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 32216,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 38446,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "hx1k-tq144",
+        "case": "hx1k/workload",
+        "seed": 41,
+        "files": {
+          "layout.json": {
+            "bytes": 20021,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 32216,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 38446,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "hx8k-ct256",
+        "case": "hx8k/counter",
+        "seed": 1,
+        "files": {
+          "layout.json": {
+            "bytes": 915,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 135096,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 1219,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "hx8k-ct256",
+        "case": "hx8k/counter",
+        "seed": 7,
+        "files": {
+          "layout.json": {
+            "bytes": 928,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 135096,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 1219,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "hx8k-ct256",
+        "case": "hx8k/counter",
+        "seed": 41,
+        "files": {
+          "layout.json": {
+            "bytes": 855,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 135096,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 1219,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "hx8k-ct256",
+        "case": "hx8k/workload",
+        "seed": 1,
+        "files": {
+          "layout.json": {
+            "bytes": 9074,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 135096,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 12127,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "hx8k-ct256",
+        "case": "hx8k/workload",
+        "seed": 7,
+        "files": {
+          "layout.json": {
+            "bytes": 9328,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 135096,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 12127,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "hx8k-ct256",
+        "case": "hx8k/workload",
+        "seed": 41,
+        "files": {
+          "layout.json": {
+            "bytes": 9295,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 135096,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 12127,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "up5k-sg48",
+        "case": "up5k/counter",
+        "seed": 1,
+        "files": {
+          "layout.json": {
+            "bytes": 1049,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 104086,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 1219,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "up5k-sg48",
+        "case": "up5k/counter",
+        "seed": 7,
+        "files": {
+          "layout.json": {
+            "bytes": 991,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 104086,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 1219,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "up5k-sg48",
+        "case": "up5k/counter",
+        "seed": 41,
+        "files": {
+          "layout.json": {
+            "bytes": 994,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 104086,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 1219,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "up5k-sg48",
+        "case": "up5k/workload",
+        "seed": 1,
+        "files": {
+          "layout.json": {
+            "bytes": 11811,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 104086,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 23268,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "up5k-sg48",
+        "case": "up5k/workload",
+        "seed": 7,
+        "files": {
+          "layout.json": {
+            "bytes": 11826,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 104086,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 23268,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "up5k-sg48",
+        "case": "up5k/workload",
+        "seed": 41,
+        "files": {
+          "layout.json": {
+            "bytes": 11720,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 104086,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 23268,
+            "identical": true
+          }
+        }
+      }
+    ]
+  },
+  "gatemate": {
+    "before": "9f094062d944c1987ce241889ef31299331e0fb5750f850f7181fc7b34fb94e4",
+    "after": "0a03c1d6067d37a26114c601986ed2fd4e2883531b09e10ac1f7c4c4a8ed7d3d",
+    "artifacts": [
+      {
+        "target": "ccgm1a1-fbga324",
+        "case": "pulse_count",
+        "seed": 1,
+        "files": {
+          "layout.json": {
+            "bytes": 4618,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 8030,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 2863,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "ccgm1a1-fbga324",
+        "case": "pulse_count",
+        "seed": 7,
+        "files": {
+          "layout.json": {
+            "bytes": 4564,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 7517,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 2863,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "ccgm1a1-fbga324",
+        "case": "pulse_count",
+        "seed": 41,
+        "files": {
+          "layout.json": {
+            "bytes": 4583,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 8135,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 2863,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "ccgm1a1-fbga324",
+        "case": "masked_bank",
+        "seed": 1,
+        "files": {
+          "layout.json": {
+            "bytes": 16582,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 49456,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 49086,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "ccgm1a1-fbga324",
+        "case": "masked_bank",
+        "seed": 7,
+        "files": {
+          "layout.json": {
+            "bytes": 16615,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 48130,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 49086,
+            "identical": true
+          }
+        }
+      },
+      {
+        "target": "ccgm1a1-fbga324",
+        "case": "masked_bank",
+        "seed": 41,
+        "files": {
+          "layout.json": {
+            "bytes": 16592,
+            "identical": true
+          },
+          "image.bit": {
+            "bytes": 48904,
+            "identical": true
+          },
+          "circuit.json": {
+            "bytes": 49086,
+            "identical": true
+          }
+        }
+      }
+    ]
+  }
+}
