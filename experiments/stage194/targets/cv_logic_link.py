@@ -304,7 +304,24 @@ def exercise(exe, out, previous, report):
     where = 'to = "XCLKB1.017.018.0000"\ninvert = true'
     broken = edit(direct[SOURCE].decode(), where, where.replace("true", "false"))
     errors["polarity"] = produce(kit, "polarity", {SOURCE: broken}, PINS, 1, error=conflict)
+    text = direct[SOURCE].decode()
+    tight = edit(text, "h3=2", "h3=1")
+    errors["capacity"] = produce(kit, "capacity", {SOURCE: tight}, PINS, 1,
+                                 error="pool h3 capacity 1, used 1, requested 1")
+    empty = edit(text, "pools = { h3=2 }\n", "").replace("claims = { h3=1 }\n", "")
+    errors["empty"] = produce(kit, "empty", {SOURCE: empty}, PINS, 1, "--opt", "timing-3",
+                              error="no available resource pool or applicable timing target")
     errors["timing"] = produce(kit, "timing", packed, PINS, 1, "--opt", "timing-3",
                                error="no early/late timing scenarios")
+    ranking = json.loads(errors["timing"].splitlines()[-1].removeprefix(
+        "E_IMPLEMENT: no eligible candidate: "))
+    check("unscored", (ranking["winner"], ranking["witness"], ranking["available"]),
+          (None, None, {"h3": 2}))
+    check("verified routes", len(ranking["candidates"]), 1)
+    for candidate in ranking["candidates"]:
+        check("both H3 tracks", candidate["occupied"], {"h3": 2})
+        check("no score", candidate["score"], None)
+        check("missing corners", any("no early/late timing scenarios" in r
+                                     for r in candidate["rejected"]), True)
     check("restored", deliver("restored", PINS, 1) == original, True)
     report["status"] = "pass"

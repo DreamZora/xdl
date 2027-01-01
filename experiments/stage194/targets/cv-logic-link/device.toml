@@ -34,8 +34,9 @@
 schema = 2
 part = "sx120f-HCLK-boundary-Y18"
 package = "internal-no-pads"
-revision = "mistral-665cb3c2-h3-1"
+revision = "mistral-665cb3c2-h3-2"
 requires = ["routing"]
+pools = { h3=2 }
 bits = 152
 ones = [4,9,15,19,26,30]
 resources = [
@@ -265,6 +266,7 @@ writes = [
 name = "GIN.013.018.0000->H3.014.018.0000"
 from = "GIN.013.018.0000"
 to = "H3.014.018.0000"
+claims = { h3=1 }
 writes = [
     {bit=56,value=false}, {bit=57,value=false}, {bit=58,value=false}, {bit=59,value=false},
     {bit=60,value=false}, {bit=61,value=false}, {bit=62,value=false}, {bit=63,value=true},
@@ -274,6 +276,7 @@ writes = [
 name = "GIN.013.018.0002->H3.014.018.0000"
 from = "GIN.013.018.0002"
 to = "H3.014.018.0000"
+claims = { h3=1 }
 writes = [
     {bit=56,value=false}, {bit=57,value=false}, {bit=58,value=true}, {bit=59,value=false},
     {bit=60,value=true}, {bit=61,value=false}, {bit=62,value=false}, {bit=63,value=false},
@@ -292,6 +295,7 @@ writes = [
 name = "GIN.016.018.0000->H3.014.018.0017"
 from = "GIN.016.018.0000"
 to = "H3.014.018.0017"
+claims = { h3=1 }
 writes = [
     {bit=72,value=false}, {bit=73,value=true}, {bit=74,value=false}, {bit=75,value=false},
     {bit=76,value=true}, {bit=77,value=false}, {bit=78,value=false}, {bit=79,value=false},
@@ -301,6 +305,7 @@ writes = [
 name = "GIN.016.018.0002->H3.014.018.0017"
 from = "GIN.016.018.0002"
 to = "H3.014.018.0017"
+claims = { h3=1 }
 writes = [
     {bit=72,value=false}, {bit=73,value=false}, {bit=74,value=true}, {bit=75,value=false},
     {bit=76,value=true}, {bit=77,value=false}, {bit=78,value=false}, {bit=79,value=false},
