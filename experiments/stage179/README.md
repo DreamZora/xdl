@@ -12,3 +12,13 @@
 ## 复查
 
 从仓库根运行 `cargo test --locked --test wiring_typed --test wiring_chain --test wiring_cli --test wiring_stream`。构建和验证由 GitHub Actions 承担。端点的类型与接线合同不能代替独立的事务、时钟与硬件验证。
+
+复验两类工程时传入普通版和静态 ORC 版绝对路径，硬件报告目录必须不存在：
+
+```sh
+python3 -B -m experiments.stage179.frame "$XUMI" --jit "$JIT"
+python3 -B -m experiments.stage179.writeback "$XUMI" --jit "$JIT"
+python3 -B -m experiments.stage179.hardware "$XUMI" "$RUNNER_TEMP/evidence/stage179"
+```
+
+前两项在隔离环境中使用原生命令，宿主只负责准备对照和核对事务。最后一项另需[外部 EDA 工具与器件模型](hardware/README.md)。[用户示例](../../docs/stage-179.md)只需要 Xumi、原输入和显式库根。
