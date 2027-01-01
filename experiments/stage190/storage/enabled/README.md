@@ -33,3 +33,13 @@ xumi implement "$d/enabled.xum" --device-data "$d" --pins "$d/pins.json" \
   --image "DATA=$d/rows.hex" --out target/enabled-bank
 xumi "$d/enabled.xum" --image "DATA=$d/rows.hex" --events "$d/ticks.jsonl"
 ```
+
+## 2027-01-01 · 原生交付结果
+
+[Actions 53210252021](https://github.com/DreamZora/xumi/actions/runs/53210252021/job/164777214820) 在 Ubuntu 26.04、Rust 1.99.0 上复验预登记 `991947a7`。
+受测程序为 Xumi 0.1.0-alpha.1 `4c71811fc5240db55c70f1efae7a2d4a03fca59db96cd8dd5d351258d2973deb`。
+[日志摘录](evidence/53210252021/shared.log)保留程序身份、命令及两组测试的完整结果，去除终端色码和行尾空格。
+
+- [直连与反例](../../../../tests/fabric_storage.rs)在原稿、对调与门输入、交换求值先后并改读新、反转写方向和写脚有效电平四种写法中，各用一个存储块，EN 和 WE 均为直连。每份报文 1,164 字节，校验 AF32，对应的 512 个字和 18 次电平观察一致。
+- 读写重叠、两个请求的使能不同、只变更写脚极性、同址引脚错接和使能脚错接均被拒绝。显式选档因时序数据不足拒绝。恢复后原报文逐字节重现。带复位的另一个四行例子保留有效条件，八组复位、读、写输入均核对实际门输出。
+- 断开直连，只提供经两张表进入 EN、WE 的通路，原门控接法仍能由同一程序交付。报文增加一个字节 `51`，分别编码使能和带使能的写请求。旧包的掩码、反沿与同址保持测试均通过。解包程序、显式全零与 TD 同机对照分别记录，不计入本次接口测试。

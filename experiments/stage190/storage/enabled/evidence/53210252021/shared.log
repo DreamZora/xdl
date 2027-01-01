@@ -1,0 +1,40 @@
+2027-01-01T22:35:42.1296977Z Image: ubuntu-26.04
+2027-01-01T22:35:42.1297384Z Version: 20261214.36.1
+2027-01-01T22:35:47.0262577Z 4c71811fc5240db55c70f1efae7a2d4a03fca59db96cd8dd5d351258d2973deb
+2027-01-01T22:35:47.6947913Z 4c71811fc5240db55c70f1efae7a2d4a03fca59db96cd8dd5d351258d2973deb
+2027-01-01T22:35:47.7955133Z cargo fmt --check
+2027-01-01T22:35:47.7955410Z cargo test --locked --lib fabric::
+2027-01-01T22:35:47.7955922Z cargo test --locked --test implement --test project_profiles --test project_matrix --test native_project --test 'fabric_*' --no-fail-fast
+2027-01-01T22:35:47.7956451Z cargo clippy --locked --all-targets -- -D warnings
+2027-01-01T22:35:48.5778219Z Evidence preserved since f2976c1e, including index and worktree.
+2027-01-01T22:35:56.9967661Z   1.99.0-x86_64-unknown-linux-gnu installed - rustc 1.99.0 (b940084d7 2026-09-28)
+2027-01-01T22:36:57.3160838Z      Running tests/fabric_storage.rs (target/debug/deps/fabric_storage-602add3889c327e3)
+2027-01-01T22:36:57.3174286Z
+2027-01-01T22:36:57.3174383Z running 12 tests
+2027-01-01T22:36:57.3641568Z test disjoint_rows_allow_parallel_access_but_a_mask_is_not_an_interlock ... ok
+2027-01-01T22:36:57.4211254Z test an_unknown_cross_port_read_is_not_a_read_first_or_write_first_guarantee ... ok
+2027-01-01T22:36:57.4271812Z test enabled_port::qualification_is_not_discarded_when_an_effective_request_has_three_inputs ... ok
+2027-01-01T22:36:57.4344547Z test device_compiler_binds_named_pins_and_initialization_before_search ... ok
+2027-01-01T22:36:57.4456400Z test exact_width_slices_keep_signed_payload_and_both_sides_of_the_word_boundary ... ok
+2027-01-01T22:36:57.4681616Z test enabled_port::unavailable_direct_paths_keep_the_decoded_enable_and_write_candidate ... ok
+2027-01-01T22:36:57.4951147Z test one_port_needs_proof_and_cannot_silently_drop_a_mask ... ok
+2027-01-01T22:36:57.5011902Z test for_narrow_reads_compare_write_rows_not_lane_bits_or_masked_subwords ... ok
+2027-01-01T22:36:57.5018914Z test opposite_edge_keeps_the_accepted_transaction_not_the_live_inputs ... ok
+2027-01-01T22:36:57.5542134Z test enabled_port::exclusive_requests_can_use_two_direct_control_wires ... ok
+2027-01-01T22:36:57.6164876Z test power_up_is_a_mode_requirement_not_an_implicit_zero_image ... ok
+2027-01-01T22:36:57.9483679Z test actual_images_preserve_collisions_across_profiles_and_recovery ... ok
+2027-01-01T22:36:57.9484105Z
+2027-01-01T22:36:57.9484447Z test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+2027-01-01T22:36:57.9711150Z      Running tests/fabric_synth.rs (target/debug/deps/fabric_synth-0834198b43f97563)
+2027-01-01T22:36:57.9720040Z
+2027-01-01T22:36:57.9720206Z running 8 tests
+2027-01-01T22:36:57.9781057Z test enable_reset_wrap_and_absent_edge ... ok
+2027-01-01T22:36:57.9797286Z test active_low_masks_bypass_and_read_recovery ... ok
+2027-01-01T22:36:57.9798015Z test lut_index_order_and_full_carry_are_independent_of_site_arity ... ok
+2027-01-01T22:36:57.9820738Z test opposite_edge_captures_a_whole_transaction_and_returns_the_old_word ... ok
+2027-01-01T22:36:57.9821821Z test spare_addresses_never_reach_the_array_and_clear_only_on_enabled_reads ... ok
+2027-01-01T22:36:57.9826601Z test product_sees_the_previous_pair_and_only_probe_edges_move_the_synchronizer ... ok
+2027-01-01T22:36:57.9830859Z test hold_mode_requires_exclusive_access_and_preserves_the_last_word ... ok
+2027-01-01T22:36:57.9882077Z test specialization_shares_only_combinational_logic ... ok
+2027-01-01T22:36:57.9882361Z
+2027-01-01T22:36:57.9882600Z test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
