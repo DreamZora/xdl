@@ -18,7 +18,10 @@ def unique(pairs):
 
 def load():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
-    encoded = event["inputs"]["ai_payload"]
+    return decode(event["inputs"]["ai_payload"], os.environ["GITHUB_SHA"])
+
+
+def decode(encoded, revision):
     if not 1 <= len(encoded) <= 60_000:
         raise ValueError("invalid transport size")
     zipped = base64.b64decode(encoded, validate=True)
@@ -27,7 +30,7 @@ def load():
     if not decoder.eof or decoder.unused_data or len(raw) > 1_048_576:
         raise ValueError("invalid dispatch envelope")
     data = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
-    if set(data) != {"revision", "prepare", "submissions"} or data["revision"] != os.environ["GITHUB_SHA"]:
+    if set(data) != {"revision", "prepare", "submissions"} or data["revision"] != revision:
         raise ValueError("submission for a different revision")
     if type(data["prepare"]) is not int or data["prepare"] <= 0:
         raise ValueError("expected positive preflight run ID")
