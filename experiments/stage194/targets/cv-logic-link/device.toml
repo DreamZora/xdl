@@ -1,0 +1,365 @@
+# Internal data and clock projection. Mistral 665cb3c249458018d34f9edac6fdccd43fe797c4.
+# Includes public route facts and pattern values under the following license:
+# BSD 3-Clause License
+#
+# Copyright (c) 2020-2021, Olivier Galibert.
+# All rights reserved.
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions are met:
+#
+# 1. Redistributions of source code must retain the above copyright notice, this
+#    list of conditions and the following disclaimer.
+#
+# 2. Redistributions in binary form must reproduce the above copyright notice,
+#    this list of conditions and the following disclaimer in the documentation
+#    and/or other materials provided with the distribution.
+#
+# 3. Neither the name of the copyright holder nor the names of its
+#    contributors may be used to endorse or promote products derived from
+#    this software without specific prior written permission.
+#
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+# DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+# FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+# DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+# SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+# CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+# OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+# OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+# Cross two horizontal clock branches at Y18. Internal signal levels only.
+schema = 2
+part = "sx120f-HCLK-boundary-Y18"
+package = "internal-no-pads"
+revision = "mistral-665cb3c2-h3-2"
+requires = ["routing"]
+pools = { h3=2 }
+bits = 152
+ones = [4,9,15,19,26,30]
+resources = [
+    "RCLK.000.018.0018", "RCLK.000.018.0021",
+    "TCLK.013.018.0000", "TCLK.016.018.0000", "TCLK.017.018.0000",
+    "GIN.013.018.0000", "GIN.013.018.0002", "GIN.016.018.0000", "GIN.016.018.0002",
+    "GOUT.013.018.0002", "GOUT.013.018.0004", "GOUT.017.018.0003", "GOUT.017.018.0005",
+]
+wires = [
+    "RCLK.000.018.0018", "RCLK.000.018.0021",
+    "SCLK.015.000.0000", "SCLK.015.000.0001",
+    "SCLKB1.015.018.0000", "SCLKB1.015.018.0006",
+    "SCLKB2.015.018.0002", "SCLKB2.015.018.0008",
+    "HCLK.000.018.0000", "HCLK.016.018.0000",
+    "HCLKB.000.018.0000", "HCLKB.016.018.0000",
+    "XCLKB1.013.018.0000", "XCLKB1.016.018.0000", "XCLKB1.017.018.0000",
+    "XCLKB2A.013.018.0000", "XCLKB2A.016.018.0000", "XCLKB2A.017.018.0000",
+    "TCLK.013.018.0000", "TCLK.016.018.0000", "TCLK.017.018.0000",
+    "GIN.013.018.0000", "GIN.013.018.0002", "GIN.016.018.0000", "GIN.016.018.0002",
+    "H3.014.018.0000", "H3.014.018.0017", "TD.017.018.0033", "TD.013.018.0007",
+    "GOUT.013.018.0002", "GOUT.013.018.0004", "GOUT.017.018.0003", "GOUT.017.018.0005",
+]
+sites = [
+    {name="RCLK.000.018.0018", mode="source", pad="RCLK.000.018.0018", x=0, y=18, resources=["RCLK.000.018.0018"], pins={pin="RCLK.000.018.0018"}},
+    {name="RCLK.000.018.0021", mode="source", pad="RCLK.000.018.0021", x=0, y=18, resources=["RCLK.000.018.0021"], pins={pin="RCLK.000.018.0021"}},
+    {name="TCLK.013.018.0000", mode="observe", pad="TCLK.013.018.0000", x=13, y=18, resources=["TCLK.013.018.0000"], pins={pin="TCLK.013.018.0000"}},
+    {name="TCLK.016.018.0000", mode="observe", pad="TCLK.016.018.0000", x=16, y=18, resources=["TCLK.016.018.0000"], pins={pin="TCLK.016.018.0000"}},
+    {name="TCLK.017.018.0000", mode="observe", pad="TCLK.017.018.0000", x=17, y=18, resources=["TCLK.017.018.0000"], pins={pin="TCLK.017.018.0000"}},
+    {name="GIN.013.018.0000", mode="source", pad="GIN.013.018.0000", x=13, y=18, resources=["GIN.013.018.0000"], pins={pin="GIN.013.018.0000"}},
+    {name="GIN.013.018.0002", mode="source", pad="GIN.013.018.0002", x=13, y=18, resources=["GIN.013.018.0002"], pins={pin="GIN.013.018.0002"}},
+    {name="GIN.016.018.0000", mode="source", pad="GIN.016.018.0000", x=16, y=18, resources=["GIN.016.018.0000"], pins={pin="GIN.016.018.0000"}},
+    {name="GIN.016.018.0002", mode="source", pad="GIN.016.018.0002", x=16, y=18, resources=["GIN.016.018.0002"], pins={pin="GIN.016.018.0002"}},
+    {name="GOUT.013.018.0002", mode="observe", pad="GOUT.013.018.0002", x=13, y=18, resources=["GOUT.013.018.0002"], pins={pin="GOUT.013.018.0002"}},
+    {name="GOUT.013.018.0004", mode="observe", pad="GOUT.013.018.0004", x=13, y=18, resources=["GOUT.013.018.0004"], pins={pin="GOUT.013.018.0004"}},
+    {name="GOUT.017.018.0003", mode="observe", pad="GOUT.017.018.0003", x=17, y=18, resources=["GOUT.017.018.0003"], pins={pin="GOUT.017.018.0003"}},
+    {name="GOUT.017.018.0005", mode="observe", pad="GOUT.017.018.0005", x=17, y=18, resources=["GOUT.017.018.0005"], pins={pin="GOUT.017.018.0005"}},
+]
+
+[modes.source]
+role = "input"
+output = "pin"
+
+[modes.observe]
+role = "output"
+input = "pin"
+
+[recipe]
+order = "lsb"
+crc = "ccitt_false"
+frames = [{source=[0,19]}]
+
+[[switches]]
+name = "RCLK.000.018.0018->SCLK.015.000.0000"
+from = "RCLK.000.018.0018"
+to = "SCLK.015.000.0000"
+invert = true
+writes = [
+    {bit=0,value=false}, {bit=1,value=true}, {bit=2,value=false}, {bit=3,value=false},
+    {bit=4,value=false},
+]
+
+[[switches]]
+name = "SCLK.015.000.0000->SCLKB1.015.018.0000"
+from = "SCLK.015.000.0000"
+to = "SCLKB1.015.018.0000"
+writes = []
+
+[[switches]]
+name = "SCLKB1.015.018.0000->SCLKB2.015.018.0002"
+from = "SCLKB1.015.018.0000"
+to = "SCLKB2.015.018.0002"
+invert = true
+writes = []
+
+[[switches]]
+name = "SCLKB2.015.018.0002->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0002"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit=10,value=false}, {bit=11,value=true}, {bit=12,value=false}, {bit=13,value=false},
+    {bit=14,value=false}, {bit=15,value=false}, {bit=16,value=false}, {bit=17,value=true},
+    {bit=18,value=false}, {bit=19,value=false}, {bit=20,value=false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0002->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0002"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit=21,value=false}, {bit=22,value=true}, {bit=23,value=false}, {bit=24,value=false},
+    {bit=25,value=false}, {bit=26,value=false}, {bit=27,value=false}, {bit=28,value=true},
+    {bit=29,value=false}, {bit=30,value=false}, {bit=31,value=false},
+]
+
+[[switches]]
+name = "RCLK.000.018.0021->SCLK.015.000.0001"
+from = "RCLK.000.018.0021"
+to = "SCLK.015.000.0001"
+invert = true
+writes = [
+    {bit=5,value=false}, {bit=6,value=false}, {bit=7,value=true}, {bit=8,value=false},
+    {bit=9,value=false},
+]
+
+[[switches]]
+name = "SCLK.015.000.0001->SCLKB1.015.018.0006"
+from = "SCLK.015.000.0001"
+to = "SCLKB1.015.018.0006"
+writes = []
+
+[[switches]]
+name = "SCLKB1.015.018.0006->SCLKB2.015.018.0008"
+from = "SCLKB1.015.018.0006"
+to = "SCLKB2.015.018.0008"
+invert = true
+writes = []
+
+[[switches]]
+name = "SCLKB2.015.018.0008->HCLK.000.018.0000"
+from = "SCLKB2.015.018.0008"
+to = "HCLK.000.018.0000"
+invert = true
+writes = [
+    {bit=10,value=false}, {bit=11,value=true}, {bit=12,value=true}, {bit=13,value=false},
+    {bit=14,value=false}, {bit=15,value=false}, {bit=16,value=false}, {bit=17,value=false},
+    {bit=18,value=false}, {bit=19,value=false}, {bit=20,value=false},
+]
+
+[[switches]]
+name = "SCLKB2.015.018.0008->HCLK.016.018.0000"
+from = "SCLKB2.015.018.0008"
+to = "HCLK.016.018.0000"
+invert = true
+writes = [
+    {bit=21,value=false}, {bit=22,value=true}, {bit=23,value=true}, {bit=24,value=false},
+    {bit=25,value=false}, {bit=26,value=false}, {bit=27,value=false}, {bit=28,value=false},
+    {bit=29,value=false}, {bit=30,value=false}, {bit=31,value=false},
+]
+
+[[switches]]
+name = "HCLK.000.018.0000->HCLKB.000.018.0000"
+from = "HCLK.000.018.0000"
+to = "HCLKB.000.018.0000"
+writes = []
+
+[[switches]]
+name = "HCLK.016.018.0000->HCLKB.016.018.0000"
+from = "HCLK.016.018.0000"
+to = "HCLKB.016.018.0000"
+writes = []
+
+[[switches]]
+name = "HCLKB.000.018.0000->XCLKB1.013.018.0000"
+from = "HCLKB.000.018.0000"
+to = "XCLKB1.013.018.0000"
+invert = true
+writes = []
+
+[[switches]]
+name = "XCLKB1.013.018.0000->XCLKB2A.013.018.0000"
+from = "XCLKB1.013.018.0000"
+to = "XCLKB2A.013.018.0000"
+invert = true
+writes = []
+
+[[switches]]
+name = "XCLKB2A.013.018.0000->TCLK.013.018.0000"
+from = "XCLKB2A.013.018.0000"
+to = "TCLK.013.018.0000"
+invert = true
+writes = [
+    {bit=32,value=false}, {bit=33,value=false}, {bit=34,value=false}, {bit=35,value=false},
+    {bit=36,value=false}, {bit=37,value=true},
+]
+
+[[switches]]
+name = "HCLKB.016.018.0000->XCLKB1.016.018.0000"
+from = "HCLKB.016.018.0000"
+to = "XCLKB1.016.018.0000"
+invert = true
+writes = []
+
+[[switches]]
+name = "XCLKB1.016.018.0000->XCLKB2A.016.018.0000"
+from = "XCLKB1.016.018.0000"
+to = "XCLKB2A.016.018.0000"
+invert = true
+writes = []
+
+[[switches]]
+name = "XCLKB2A.016.018.0000->TCLK.016.018.0000"
+from = "XCLKB2A.016.018.0000"
+to = "TCLK.016.018.0000"
+invert = true
+writes = [
+    {bit=40,value=false}, {bit=41,value=false}, {bit=42,value=false}, {bit=43,value=false},
+    {bit=44,value=false}, {bit=45,value=true},
+]
+
+[[switches]]
+name = "HCLKB.016.018.0000->XCLKB1.017.018.0000"
+from = "HCLKB.016.018.0000"
+to = "XCLKB1.017.018.0000"
+invert = true
+writes = []
+
+[[switches]]
+name = "XCLKB1.017.018.0000->XCLKB2A.017.018.0000"
+from = "XCLKB1.017.018.0000"
+to = "XCLKB2A.017.018.0000"
+invert = true
+writes = []
+
+[[switches]]
+name = "XCLKB2A.017.018.0000->TCLK.017.018.0000"
+from = "XCLKB2A.017.018.0000"
+to = "TCLK.017.018.0000"
+invert = true
+writes = [
+    {bit=48,value=false}, {bit=49,value=false}, {bit=50,value=false}, {bit=51,value=false},
+    {bit=52,value=false}, {bit=53,value=true},
+]
+
+[[switches]]
+name = "GIN.013.018.0000->H3.014.018.0000"
+from = "GIN.013.018.0000"
+to = "H3.014.018.0000"
+claims = { h3=1 }
+writes = [
+    {bit=56,value=false}, {bit=57,value=false}, {bit=58,value=false}, {bit=59,value=false},
+    {bit=60,value=false}, {bit=61,value=false}, {bit=62,value=false}, {bit=63,value=true},
+]
+
+[[switches]]
+name = "GIN.013.018.0002->H3.014.018.0000"
+from = "GIN.013.018.0002"
+to = "H3.014.018.0000"
+claims = { h3=1 }
+writes = [
+    {bit=56,value=false}, {bit=57,value=false}, {bit=58,value=true}, {bit=59,value=false},
+    {bit=60,value=true}, {bit=61,value=false}, {bit=62,value=false}, {bit=63,value=false},
+]
+
+[[switches]]
+name = "H3.014.018.0000->TD.017.018.0033"
+from = "H3.014.018.0000"
+to = "TD.017.018.0033"
+writes = [
+    {bit=64,value=false}, {bit=65,value=true}, {bit=66,value=false}, {bit=67,value=true},
+    {bit=68,value=false}, {bit=69,value=false}, {bit=70,value=false}, {bit=71,value=false},
+]
+
+[[switches]]
+name = "GIN.016.018.0000->H3.014.018.0017"
+from = "GIN.016.018.0000"
+to = "H3.014.018.0017"
+claims = { h3=1 }
+writes = [
+    {bit=72,value=false}, {bit=73,value=true}, {bit=74,value=false}, {bit=75,value=false},
+    {bit=76,value=true}, {bit=77,value=false}, {bit=78,value=false}, {bit=79,value=false},
+]
+
+[[switches]]
+name = "GIN.016.018.0002->H3.014.018.0017"
+from = "GIN.016.018.0002"
+to = "H3.014.018.0017"
+claims = { h3=1 }
+writes = [
+    {bit=72,value=false}, {bit=73,value=false}, {bit=74,value=true}, {bit=75,value=false},
+    {bit=76,value=true}, {bit=77,value=false}, {bit=78,value=false}, {bit=79,value=false},
+]
+
+[[switches]]
+name = "H3.014.018.0017->TD.013.018.0007"
+from = "H3.014.018.0017"
+to = "TD.013.018.0007"
+writes = [
+    {bit=80,value=false}, {bit=81,value=false}, {bit=82,value=true}, {bit=83,value=false},
+    {bit=84,value=true}, {bit=85,value=false}, {bit=86,value=false}, {bit=87,value=false},
+]
+
+[[switches]]
+name = "TD.017.018.0033->GOUT.017.018.0003"
+from = "TD.017.018.0033"
+to = "GOUT.017.018.0003"
+writes = [
+    {bit=88,value=false}, {bit=89,value=false}, {bit=90,value=false}, {bit=91,value=false},
+    {bit=92,value=false}, {bit=93,value=false}, {bit=94,value=false}, {bit=95,value=false},
+    {bit=96,value=false}, {bit=97,value=true}, {bit=98,value=true}, {bit=99,value=false},
+    {bit=100,value=false},
+]
+
+[[switches]]
+name = "TD.017.018.0033->GOUT.017.018.0005"
+from = "TD.017.018.0033"
+to = "GOUT.017.018.0005"
+writes = [
+    {bit=104,value=false}, {bit=105,value=false}, {bit=106,value=false}, {bit=107,value=false},
+    {bit=108,value=false}, {bit=109,value=false}, {bit=110,value=false}, {bit=111,value=false},
+    {bit=112,value=false}, {bit=113,value=true}, {bit=114,value=true}, {bit=115,value=false},
+    {bit=116,value=false},
+]
+
+[[switches]]
+name = "TD.013.018.0007->GOUT.013.018.0002"
+from = "TD.013.018.0007"
+to = "GOUT.013.018.0002"
+writes = [
+    {bit=120,value=false}, {bit=121,value=false}, {bit=122,value=false}, {bit=123,value=true},
+    {bit=124,value=false}, {bit=125,value=false}, {bit=126,value=false}, {bit=127,value=false},
+    {bit=128,value=false}, {bit=129,value=false}, {bit=130,value=false}, {bit=131,value=false},
+    {bit=132,value=false}, {bit=133,value=true}, {bit=134,value=false},
+]
+
+[[switches]]
+name = "TD.013.018.0007->GOUT.013.018.0004"
+from = "TD.013.018.0007"
+to = "GOUT.013.018.0004"
+writes = [
+    {bit=136,value=false}, {bit=137,value=false}, {bit=138,value=false}, {bit=139,value=true},
+    {bit=140,value=false}, {bit=141,value=false}, {bit=142,value=false}, {bit=143,value=false},
+    {bit=144,value=false}, {bit=145,value=false}, {bit=146,value=false}, {bit=147,value=false},
+    {bit=148,value=false}, {bit=149,value=true}, {bit=150,value=false},
+]

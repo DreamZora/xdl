@@ -182,6 +182,12 @@ def main():
         sample = report["selector_projection"] = {"status": "failed"}
         try:
             exercise(args.xumi, audit, groups, polarity, sample)
+            from . import cv_logic
+            sample = report["alm_projection"] = {"status": "failed"}
+            cv_logic.exercise(args.xumi, args.report.parent / "cv-logic", sample)
+            from . import cv_logic_link
+            sample = report["h3_projection"] = {"status": "failed"}
+            cv_logic_link.exercise(args.xumi, args.report.parent / "cv-logic-link", groups, sample)
         except Exception as exc:
             sample["failure"] = str(exc)
             save_report(args.report, json.dumps(report, indent=2) + "\n")
