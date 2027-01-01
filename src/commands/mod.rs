@@ -18,6 +18,7 @@ mod expand;
 mod explain;
 mod export;
 mod extensions;
+mod implement;
 mod mapping;
 mod memory;
 mod mutants;
@@ -73,6 +74,7 @@ tools! {
     explain => "Show a checked, runnable circuit for a syntax topic or diagnostic code",
     export => "Package portable Verilog or SystemVerilog, source maps and passive assertions",
     extensions => "Inspect or lock package roots and run a trusted declarative task",
+    implement => "Synthesize, place, route and encode an image using only explicit device data",
     mapping => "Map direct gates or required word operations to an explicit target",
     memory => "Inspect banks and generate, compare or lock storage implementations",
     mutants => "Find which tests, wiring rules and budgets expose or miss a hardware mutation",
