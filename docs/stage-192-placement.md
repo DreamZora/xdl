@@ -67,3 +67,14 @@
 完整命令均未达到双窗提速线。CCGM1A1 两窗 P95 都上升，分别多 269.89 和 201.09 ms；HX8K 的峰值配对中位分别增加 0.18% 和 0.17%。整程和峰值的中位变化均未触发预登记的跨窗退化线。峰值由沙箱内 GNU time 直接采集 `/xumi`，墙钟含启动和落盘。常驻、热编辑与实板未测。
 
 [双路计数](../experiments/stage192/placement/evidence/53171838912/ice40/products/1/report.json)仍用 52 个 LUT 和 16 个触发器；三个种子都缺 1 条时序弧、16 条路径，80 条未约束。[掩码 RAM](../experiments/stage192/placement/evidence/53171838912/gatemate/products/1/report.json)仍用 26 个 LUT、11 个触发器和 1 个 RAM；三个种子都缺 47 条路由时延、49 条路径，20 条未约束。相同布局没有补齐这些模型，时序仍为 `not_verified`。本轮支持保留等价剪枝以减少访问量；不能据此签收第 192 阶段的提速目标。
+
+## 在优化后的寻路器上只更换放置器
+
+[Actions 53204898659](https://github.com/DreamZora/xumi/actions/runs/53204898659) 以 [`5d7d4154`](../experiments/stage192/placement/evidence/53204898659/ice40/revision) 的独立归档构建，A/R 仍只替换为 `31237d12` 的放置器。原脚本缺少后来加入的库测试输入，[修正](../experiments/stage192/placement/build.sh)后从同一修订取齐样例。两族各 54 份交付保持原种子、布局、网表、镜像与检查强度；逐步对照的评估次数、兼容检查次数和上表一致。两机用 Rust 1.99.0，窗口分别绑定核 0、3。
+
+| 输入 | 已建索引后的放置与布线 P50，ms | 配对节省 / 同版波动 | 整程节省 |
+| --- | ---: | ---: | ---: |
+| [HX8K 双路计数](../experiments/stage192/placement/evidence/53204898659/ice40/summary.json) · EPYC 9V45 | 75.90 → 63.72 / 75.19 → 66.14 | 15.54% / 2.47%，14.10% / 8.64% | 4.10% / 3.74% |
+| [CCGM1A1 掩码 RAM](../experiments/stage192/placement/evidence/53204898659/gatemate/summary.json) · Xeon 6975P-C | 1556.47 → 1552.84 / 1548.94 → 1535.53 | 0.23% / 2.10%，1.93% / 1.99% | 2.10% / 0.70% |
+
+本轮 HX8K 的搜索过线，P95 从 82.23 / 93.97 降至 68.84 / 69.76 ms。GateMate 搜索未过线，首窗 P95 反而由 1631.58 增至 1723.70 ms。两族完整交付均未过线，HX8K 第一窗和 GateMate 第二窗整程 P95 分别增加 34.69 和 44.29 ms。没有整程或峰值的跨窗中位退化。单看少查站点的次数仍不能推断整体加速；[寻路队列的影响](stage-192-queue.md)另计。
