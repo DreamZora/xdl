@@ -15,7 +15,7 @@ class Task:
     mutant: dict[str, str]
     vectors: Callable[[int], list[dict]]  # 0 = public; 1 and 2 = hidden.
     max_state: int  # Sum of the logical register bits of all instances.
-    wiring: dict[str, tuple[str, int, str]] = field(default_factory=dict)
+    wiring: dict[str, tuple[str, int, str | tuple]] = field(default_factory=dict)
     target: dict[str, str] = field(default_factory=dict)  # Explicit, read-only project data.
     typed: bool = False
     feedback: bool = False

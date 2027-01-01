@@ -177,6 +177,8 @@ def metrics(row, job, copies, batches):
         **{k: row[k] for k in JOB},
         opened=int(any(e["action"] == "open" for e in events)),
         attempts=len(drafts), corrections=max(0, len(drafts) - 1),
+        first_elaboration=int(bool(first_result and first_result["public"]["cases"]
+                                    and first_result["public"]["cases"][0]["elaborated"])),
         first_compile=int(bool(first_result and first_result["public"]["compiled"])),
         first_public=int(bool(first_result and first_result["public"]["ok"])),
         first_verified=int(completed and len(drafts) == 1),
@@ -217,7 +219,7 @@ def quantiles(values):
 
 
 def arm_summary(rows):
-    counts = ("opened", "attempts", "corrections", "first_compile", "first_public",
+    counts = ("opened", "attempts", "corrections", "first_elaboration", "first_compile", "first_public",
               "first_verified", "public", "completed", "false_accept", "public_fail_hidden_pass",
               "scope_errors", "invalid_drafts", "tool_failures", "unsubmitted", "late")
     totals = {field: sum(r[field] for r in rows) for field in counts}

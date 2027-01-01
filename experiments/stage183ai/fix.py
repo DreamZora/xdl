@@ -90,6 +90,8 @@ magnitude 必须直接读缓冲后记录的 tag、value 字段，不可读正在
         mutant={**solution, "producer.xum": solution["producer.xum"].replace(
             "value = value", "value = value & 63")},
         vectors=meter_vectors, max_state=9, typed=True,
+        wiring={"top.seen": ("drive", 1, ("bit_at", 7, "restored")),
+                "top.magnitude": ("drive", 7, ("slice", 6, 0, "restored"))},
     )
 
 
