@@ -59,16 +59,30 @@ def fixture(folder, part, mode):
     if part == "hx1k":
         shutil.copyfile(ROOT / "experiments/stage39b/Manual.xum", folder / "ram.xum")
         return pins, Case("ram.xum", args, "Ram", HERE.parent / "ram_tb.v", {"q", "delayed"}, 3079,
-                          "RAM edges=1540 writes=736 bits=5952 reads=1280 holds=257")
+                          "RAM edges=1540 writes=736 bits=5952 reads=1280 holds=257 falling=1540 reset_after_accept=736 paused=1")
     shutil.copyfile(ROOT / "experiments/stage154/lookup.xum", folder / "lookup.xum")
     return pins, Case("lookup.xum", args, "lookup", HERE.parent / "lookup_tb.v", {"product", "seen"}, 2399,
-                      "RAM edges=800 writes=121 bits=1936 reads=756 holds=42", True)
+                      "RAM edges=800 writes=121 bits=1936 reads=756 holds=42 falling=800 reset_after_accept=121 paused=1", True)
 
 
 def replay(folder, case, record, *, rejection=None):
     args = ["-g2005", "-DNO_ICE40_DEFAULT_ASSIGNMENTS", "-s", "bench", "-o", "playback.vvp",
             "chip.v", "cells_sim.v", "bench.v"]
-    shutil.copyfile(case.bench, folder / "bench.v")
+    bench = case.bench.read_text()
+    if case.module == "Ram":
+        # The old socket finishes exactly on the final negative edge.
+        # Keep the original 40 ns cadence except one high pause. Don't
+        # replace inputs or exit before storage has settled after the write.
+        end = "#10 clk = 0;"
+        before = "#10;\n            if (cycle > 1)"
+        require(bench.count(end) == bench.count(before) == 1, "missing clock phase")
+        bench = bench.replace(end, "if (cycle == 259) #80; " + end + " #2;")
+        bench = bench.replace(before, "#8;\n            if (cycle > 1)")
+    if case.multiply:
+        end = "{clk,probe}=2'b00;"
+        require(bench.count(end) == 1, "missing clock phase")
+        bench = bench.replace(end, "if (i == 288) #80; " + end)
+    save_report(new_report(folder / "bench.v"), bench)
     lines = []
     if case.memory:
         row = re.fullmatch(r"X(\d+)Y(\d+)/ram", record["ram"])
@@ -82,7 +96,8 @@ def replay(folder, case, record, *, rejection=None):
     lines.append(f"PASS samples={case.samples}" + (" writes=121" if case.multiply else ""))
     command(folder, "iverilog", *args)
     simulation = (folder / "playback.vvp").read_text()
-    for model, required in (("SB_RAM40_4K", bool(case.memory)), ("SB_MAC16", case.multiply)):
+    for model, required in (("SB_RAM40_4KNW", bool(case.memory)), ("SB_RAM40_4K", bool(case.memory)),
+                            ("SB_MAC16", case.multiply)):
         count = len(re.findall(rf'\.scope module, "[^"]+" "{model}"', simulation))
         require(count == int(required), ("missing or extra model", model, count))
     text = command(folder, "vvp", "-N", "playback.vvp", fail=rejection is not None)
@@ -110,13 +125,18 @@ def inspect(folder, case, part, pins, *, rejection=None):
 
 def faults(folder, case, part, pins, produce, data):
     good = folder / "41/native/image.bit"
+    rejected = {}
+    if case.memory:
+        from .ram import reject_same_edge
+        rejected["same_edge_ram"] = reject_same_edge(folder / "41/reference", part)
     if case.multiply:
         from .dsp import reject_fault
         work = folder / "41/reference"
         fault = reject_fault(work / "recovered.asc", (work / "raw.v").read_text(), CHIPDB / "chipdb-5k.txt")
-        return dict(changed_dsp_mode=fault, recovered=replay_after_mode_fault(folder, case, part, pins))
-    rejected = {}
+        return dict(rejected, changed_dsp_mode=fault, recovered=replay_after_mode_fault(folder, case, part, pins))
     if case.module == "counter":
+        from .layout import reject_bindings
+        rejected["bindings"] = reject_bindings(data, folder / "41/native", part, PACKAGES[part], pins, 41)
         # An actual corrupt bit must fail the independent unpacker's CRC check.
         corrupt = folder / "corrupt"
         corrupt.mkdir()
@@ -191,6 +211,12 @@ def run_case(xumi, data, folder, part, mode):
     inputs.mkdir(parents=True)
     pins, case = fixture(inputs, part, mode)
     write(inputs / "pins.json", dict(part=part, package=package, pins=pins))
+    if case.module != "TraceTop":  # both project timing files are already in the manifest
+        mhz = {"hx1k": 25, "hx8k": 100, "up5k": 20}[part]
+        clocks = ("clk", "probe") if case.multiply else ("clk",)
+        timing = "".join(f"    clock {clk} = {mhz}MHz\n" for clk in clocks)
+        save_report(new_report(inputs / "board.xumt"), f"timing for {case.module} {{\n{timing}}}\n")
+        case.args += ("--timing", "board.xumt")
 
     def produce(name, seed, *, mutation=None, pads=pins, package=package, reject=False):
         run = folder / name
@@ -224,7 +250,7 @@ def run_case(xumi, data, folder, part, mode):
             write(run / "audit.json", actual)
             records[seed] = dict(audit=actual, behavior=observed["behavior"], pins=len(pins),
                                  lut_sites=len(observed["lut"]), dff=len(observed["dff"]),
-                                 ram=observed["ram"], dsp=observed["dsp"])
+                                 ram=observed["ram"], memory=observed["memory"], dsp=observed["dsp"])
             print(part, mode, seed, records[seed]["behavior"], flush=True)
         except Exception:
             failures.append(f"seed {seed}: {traceback.format_exc()}")

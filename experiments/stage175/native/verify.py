@@ -136,12 +136,12 @@ def decode(work, image, part, package, pins, top, outputs, *, ram=False, dsp=Fal
     require(not sites("CARRY"), "unmodeled carry")
     ram_tiles = re.findall(r"^// RAM TILE (\d+) (\d+)$", raw, re.M)
     require(len(ram_tiles) == int(ram) == raw.count("SB_RAM40_4K"), ("RAM count", ram_tiles))
-    ram_site = None
+    ram_site = memory = None
     if ram:
         x, y = ram_tiles[0]
         ram_site = f"X{x}Y{y}/ram"
-        require("SB_RAM40_4K #(" in raw and ".READ_MODE(0)" in raw and ".WRITE_MODE(0)" in raw,
-                "unexpected RAM mode or edge")
+        from .ram import restore as restore_ram
+        raw, memory = restore_ram(asc, raw, part, int(x), int(y), pins["clk"], mask=not dsp)
     mac = None
     if dsp:
         from .dsp import restore
@@ -154,5 +154,5 @@ def decode(work, image, part, package, pins, top, outputs, *, ram=False, dsp=Fal
     command(work, "yosys", "-qp", "read_verilog -lib -DNO_ICE40_DEFAULT_ASSIGNMENTS cells_sim.v; "
             "read_verilog chip.v; hierarchy -check -top " + top + "; proc; check -assert; scc -expect 0")
     return dict(lut=luts, dff=sorted(flops), ram=ram_site, dsp=mac["site"] if mac else None,
-                multiplier=mac, pads=actual, clock_pads=clocks, independent_routing=True,
+                memory=memory, multiplier=mac, pads=actual, clock_pads=clocks, independent_routing=True,
                 pin_mode_checked=True, drivers_checked=True, behavior="not_run")
