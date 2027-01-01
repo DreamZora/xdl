@@ -8,6 +8,7 @@ pub use configure::site_writes;
 mod data;
 pub use data::unique_pins;
 pub mod encode;
+pub mod pir;
 pub mod pnr;
 pub mod synth;
 pub mod timing;

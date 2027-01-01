@@ -8,7 +8,10 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
-use xumi::fabric::{encode::encode, pnr::place_route, synth::synthesize, Device, Graph, PinMap};
+use xumi::fabric::{
+    pir::{Delivery, Synthesis},
+    Device, Graph, PinMap,
+};
 use xumi::project::Build;
 
 const HELP: &str =
@@ -183,17 +186,16 @@ pub(super) fn run(args: impl Iterator<Item = String>) -> Result<ExitCode, String
     let (device, graph, pins, data) = req
         .load(&project)
         .map_err(|e| format!("E_DEVICE_DATA: {e}"))?;
-    let circuit =
-        synthesize(&design, &device).map_err(|e| format!("E_IMPLEMENT: synthesis: {e}"))?;
-    let layout = place_route(&circuit, &device, &graph, &pins, req.seed)
-        .map_err(|e| format!("E_IMPLEMENT: placement/routing: {e}"))?;
-    let bits = device
-        .configure(&graph, &circuit, &pins, &layout)
-        .map_err(|e| format!("E_IMPLEMENT: configuration: {e}"))?;
-    let analysis = xumi::fabric::timing::analyze(&device, &graph, &circuit, &layout, &build.timing)
-        .map_err(|e| format!("E_IMPLEMENT: routed timing: {e}"))?;
-    let image =
-        encode(&bits, &device.recipe).map_err(|e| format!("E_DEVICE_DATA: encoding: {e}"))?;
+    let synthesis = Synthesis {
+        design: &design,
+        timing: &build.timing,
+    };
+    let Delivery {
+        circuit,
+        layout,
+        analysis,
+        image,
+    } = synthesis.implement(&device, &graph, &pins, req.seed)?;
     let mut resources = BTreeMap::new();
     for cell in &circuit.cells {
         *resources.entry(&cell.kind).or_insert(0usize) += 1;

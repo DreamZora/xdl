@@ -2,6 +2,7 @@
 //! router did not explicitly ask to drive its destination.
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
+use xumi::fabric::pir::{Fabric, Mapping, Origin, Solver};
 use xumi::fabric::{Cell, Circuit, Device, Layout, PinMap};
 
 fn checksum(bytes: &[u8]) -> String {
@@ -65,7 +66,37 @@ fn configure(data: Value, switches: &[u8]) -> Result<Vec<u8>, String> {
         ("q".into(), "B".into()),
         ("en".into(), "C".into()),
     ]);
-    device.configure(&graph, &circuit, &pins, &layout)
+    // These independent proposals deliberately omit any switches set by
+    // default and don't check the pad requirements. The checker must do so.
+    struct Proposed(Layout);
+    impl Solver for Proposed {
+        fn propose(&self, _: &Mapping<'_>, _: u64) -> Result<Layout, String> {
+            Ok(self.0.clone())
+        }
+    }
+    let expected = device.configure(&graph, &circuit, &pins, &layout);
+    let fabric = Fabric::new(&device, &graph);
+    let problem = Mapping {
+        fabric: &fabric,
+        circuit: &circuit,
+        pins: &pins,
+    };
+    let proposal = problem.solve(&Proposed(layout), 1)?;
+    match proposal.verify() {
+        Ok(config) => {
+            let bits = expected?;
+            assert_eq!(config.origin(0)?, [Origin::Switch { from: 0, index: 0 }]);
+            assert_eq!(config.origin(5)?, [Origin::Default]);
+            assert!(config.origin(8).is_err());
+            let byte = bits.iter().fold(0u8, |value, bit| (value << 1) | bit);
+            assert_eq!(config.encode()?, [byte]);
+            Ok(bits)
+        }
+        Err(reason) => {
+            assert_eq!(reason, expected.unwrap_err());
+            Err(reason)
+        }
+    }
 }
 
 #[test]
