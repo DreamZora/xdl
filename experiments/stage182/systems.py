@@ -3,7 +3,7 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
-from shutil import copytree
+from shutil import copyfile, copytree
 import subprocess
 from tempfile import TemporaryDirectory, TemporaryFile
 
@@ -14,6 +14,7 @@ from ..stage102.stream.oracle import generate
 from ..stage102.tensor import project, reference, workloads
 from ..stage111.cases import history
 from ..stage141events.__main__ import require, sandbox
+from ..stage178.domains import check as feedback
 from ..stage6a.oracle import _unique_object
 
 EXPERIMENTS = Path(__file__).resolve().parents[1]
@@ -111,6 +112,98 @@ def check(root, exe, engine, base, cases, expected, instances, leaf, independent
             del data
         require(not session.read(1), "extra resident reply")
     return result
+
+
+def short_session(cmd, requests, code=0):
+    with TemporaryFile() as out:
+        replay([*cmd, "--session-v1"], requests, out, code)
+        rows = [json.loads(line, object_pairs_hook=_unique_object) for line in out]
+    require(len(rows) == len(requests), "wrong reply count")
+    return rows
+
+
+def configurations(root, exe, engine):
+    """A project check must not replace the neighboring source replay."""
+    copytree(EXPERIMENTS.parent / "examples/mapping", root)
+    cmd = sandbox(exe, root)
+    common = dict(version=1, top="TraceTop.xum", libs=["TraceLane.xum"],
+                  timing=["board.xumt", "right.xumt"], engine=engine, incremental=True,
+                  emit=["v", "sv", "rtlil", "gates", "map", "netmap"])
+    shared = dict(common, sim="shared.jsonl")
+    split = dict(common, sim="split.jsonl", params={"RIGHT_STEP": 3})
+    receipt = dict(version=1, top="xumi.toml", project=dict(config="split", summary=True))
+    fault = split | {"sim": "shared.jsonl"}
+    initial, edited, summary, wrong, restored = short_session(
+        cmd, [shared, split, receipt, fault, shared], 1)
+    require(summary["ok"], summary)
+    report = summary["project"]
+    require((report["config"], report["status"], report["checked"], report["after_values"])
+            == ("split", "passed", 7, 28), report)
+    require(report["engine"] == "interpreter", report)
+    require(not wrong["ok"] and wrong["diagnostic"]["code"] == "E_MISMATCH", "bad split")
+    event = wrong["diagnostic"]["event"]
+    require((event["index"], event["phase"], event["signal"], event["expected"], event["actual"])
+            == (2, "after", "b", 255, 1), event)
+    for req, hot in [(shared, initial), (split, edited), (shared, restored)]:
+        plain = dict(req)
+        del plain["incremental"]
+        cold, = short_session(cmd, [plain])
+        require(hot["ok"] and cold["ok"] and hot["trace"] == cold["trace"]
+                and hot["artifacts"] == cold["artifacts"], "hardware or replay changed")
+        require(set(hot["artifacts"]) == set(common["emit"]), "missing mapped artifact")
+        require(hot["trace"][-1]["checked"] == 7, "short trace")
+    first = initial["edit"]["fragments"]
+    second = edited["edit"]["fragments"]
+    require(first["instances"] == {"TraceTop": 1, "TraceLane$STEP$1": 2}, first)
+    require(second["reason"] == "parameter" and second["reused"] == ["TraceLane$STEP$1"]
+            and Counter(second["compiled"]) == Counter(["TraceTop", "TraceLane$STEP$3"]), second)
+    require(restored["edit"]["plan"] == "undo" and restored["trace"] == initial["trace"],
+            "project check or mismatch evicted the undo point")
+    return dict(artifacts=common["emit"], checked=report["checked"],
+                after_values=report["after_values"], fault=event, split=second)
+
+
+def acquisition(root, exe, engine):
+    """Cross-check both the feedback and resident paths against the ordinal queue."""
+    root.mkdir()
+    copyfile(EXPERIMENTS.parent / "examples/storage/async_fifo.xum", root / "async_fifo.xum")
+    cmd = sandbox(exe, root)
+    script = (feedback.HERE / "acquire.xumb").read_text()
+    report = feedback.bench(root, cmd, ["async_fifo.xum"], engine, script, script=True)
+    # Flip bit 0 in the actual enqueued item. The FIFO and ticket monitors
+    # must observe the error on the destination handoff, not on presentation.
+    path = root / "async_fifo.xum"
+    good = path.read_text()
+    path.write_text(feedback.edit(good, "valid_in, data_in)", "valid_in, data_in ^ 1)"))
+    failure = feedback.bench(root, cmd, [path.name], engine, script, "failed", script=True)
+    first = failure["first"]
+    require((first["tick"], first["accepted_at"], first["expected"], first["actual"])
+            == (73, 32, [11], [10]), first)
+    path.write_text(good)
+    expected = feedback.acquisition()
+    rows = [dict(inputs=pins, expect=after) for pins, _, after in expected]
+    write_inputs(root, "all", rows)
+    # Score the actual handoff on t=73 before the falling edge by sampling
+    # the preceding stable level (ready and data have not changed).
+    require(rows[72]["expect"]["data_out"] == 11 and rows[73]["inputs"]["ready_out"] == 1,
+            "first delivery not offered")
+    bad = list(rows)
+    bad[72] = rows[72] | {"expect": rows[72]["expect"] | {"data_out": 10}}
+    write_inputs(root, "bad", bad)
+    req = dict(version=1, top="async_fifo.xum", engine=engine, events="all", incremental=True)
+    initial, fault, restored = short_session(cmd, [req, req | {"events": "bad"}, req], 1)
+    observations(rows, initial, True, None, engine)
+    observations(bad, fault, True, (73, "data_out", 10, 11), engine)
+    require(restored["trace"] == initial["trace"] and restored["edit"]["plan"] == "current",
+            "stale feedback state")
+    for (pins, before, after), event, actual in zip(expected, report["trace"], initial["trace"][:-1],
+                                                   strict=True):
+        require(pins == event["inputs"] and after == event["after"] == actual["after"]
+                and (before is None or before == event["before"]), ("acquisition", event["step"]))
+    score = report["scores"]["samples"]
+    require(score == dict(accepted=7, delivered=6, cancelled=1, pending=0), score)
+    return dict(events=len(rows), score=score, wrong_handoff_tick=first["tick"],
+                first_bad_event=fault["diagnostic"]["event"]["index"])
 
 
 def history_window(root, exe, engine):
@@ -238,7 +331,7 @@ def main():
     verify_n5()
     result = dict(engine=engine, nvdla=REV)
     with TemporaryDirectory() as temp:
-        for case in (history_window, telemetry, tensor):
+        for case in (configurations, acquisition, history_window, telemetry, tensor):
             result[case.__name__] = case(Path(temp) / case.__name__, exe, engine)
             print(engine, case.__name__, "passed", flush=True)
     save_report(args.out, json.dumps(result, indent=2, sort_keys=True) + "\n")

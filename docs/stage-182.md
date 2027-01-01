@@ -37,4 +37,4 @@ cargo test --locked --test incremental_sim --test session_v1 --test sim_expansio
 cargo test --locked --features llvm-orc --test incremental_sim --test session_v1 --test sim_expansion --test storage_ports
 ```
 
-[大工程逐拍复验](../experiments/stage182/systems.md)核对千实例、三钟遥测和 N5 实际写入。[计时](../experiments/stage182/perf.md)另测新进程、常驻首次、连续新稿、内核与完整回包。不能从减少编译次数直接推算提速或回本次数。
+[大工程逐拍复验](../experiments/stage182/systems.md)核对千实例、三钟遥测和 N5 实际写入，并用同一程序联验 173、174 的清单摘要与四种硬件输出，以及 178 的双钟反馈日历。[计时](../experiments/stage182/perf.md)另测新进程、常驻首次、连续新稿、内核与完整回包。不能从减少编译次数直接推算提速或回本次数。

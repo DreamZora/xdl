@@ -251,3 +251,52 @@ fn relink_forward_inputs_while_an_older_runner_is_still_live() {
         );
     }
 }
+
+#[test]
+fn changing_the_shared_parameter_compiles_once_and_keeps_the_other_branch() {
+    let top = "module paths[STEP:pos=1](in clk:clock, in rst:bit, in d:uint[8],
+        out a:uint[8], out b:uint[8], out mark:uint[8]) {
+        sync rising(clk) reset high(rst) {
+            inst left=TraceLane[STEP=STEP](clk=clk,rst=rst,data=d)
+            inst right=TraceLane[STEP=STEP](clk=clk,rst=rst,data=d +% 1)
+            inst other=arm(clk=clk,rst=rst,en=1,d=d)
+            drive a=left.value drive b=right.value drive mark=other.q
+        }
+    }";
+    let sources = BTreeMap::from([
+        ("top".into(), top.into()),
+        ("arm".into(), ARM.into()),
+        (
+            "lane".into(),
+            include_str!("../examples/mapping/TraceLane.xum").into(),
+        ),
+    ]);
+    let mut project = Project::default();
+    for step in [1u32, 2] {
+        let build = project
+            .build(
+                &sources,
+                "top",
+                &Values::from([("STEP".into(), step.into())]),
+            )
+            .unwrap();
+        let (plan, stats) = build.incremental_simulation_plan(false).unwrap();
+        let key = format!("TraceLane$STEP${step}");
+        assert_eq!(stats.instances[&key], 2);
+        assert_eq!(stats.compiled.iter().filter(|&k| k == &key).count(), 1);
+        if step == 2 {
+            assert_eq!(stats.reused, ["arm"]);
+        }
+        let mut sim = plan.interpreter().unwrap();
+        for tick in 0..4u32 {
+            let pins = Values::from([
+                ("rst".into(), u32::from(tick == 0).into()),
+                ("d".into(), 9u32.into()),
+            ]);
+            let outputs = sim.step(&pins).unwrap().after;
+            assert_eq!(outputs["a"], (9 + step * tick).into());
+            assert_eq!(outputs["b"], (10 + step * tick).into());
+            assert_eq!(outputs["mark"], (9 * tick).into());
+        }
+    }
+}
