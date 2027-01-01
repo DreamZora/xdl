@@ -1,0 +1,15 @@
+version = 1
+top = "sorter"
+source = "sorter.xum"
+libs = ["dispatch.xum", "weigh.xum", "hand/conveyor.xum", "receiver/peak_port.xum", "receiver/peak_fold.xum", "audit.xum"]
+library_roots = ["../../stdlib", "../stage179/lib"]
+timing = ["periods.xumt"]
+tests = { deliveries = "gross.jsonl" }
+
+[[config]]
+name = "gross"
+
+[[config]]
+name = "net"
+params = { NET = true }
+tests = { deliveries = "net.jsonl" }

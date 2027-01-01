@@ -1,0 +1,4 @@
+timing for sorter {
+    clock belt_clk = 20ns
+    clock gate_clk = 50ns
+}

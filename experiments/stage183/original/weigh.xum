@@ -1,0 +1,7 @@
+// The original plant bills gross weight regardless of the tare pins.
+module weigh[NET: bool = false](
+    in ticket: uint[4], in mass: uint[8], in tare: uint[8], out parcel: Parcel
+) {
+    struct Parcel { ticket: uint[4], charge: uint[8] }
+    drive parcel = Parcel(ticket = ticket, charge = mass)
+}

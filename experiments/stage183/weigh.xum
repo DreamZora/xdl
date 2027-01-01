@@ -1,0 +1,12 @@
+// Keep the identity of the accepted item, even when its charge is zero.
+module weigh[NET: bool = false](
+    in ticket: uint[4], in mass: uint[8], in tare: uint[8], out parcel: Parcel
+) {
+    struct Parcel { ticket: uint[4], charge: uint[8] }
+    if NET {
+        let charge = mass > tare ? mass -% tare : 0
+    } else {
+        let charge = mass
+    }
+    drive parcel = Parcel(ticket = ticket, charge = charge)
+}

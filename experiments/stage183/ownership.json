@@ -1,0 +1,7 @@
+{
+  "top": "dispatch",
+  "checks": {
+    "dispatch.scale_a.tare": ["input", 8, ["origin", "tare_a"]],
+    "dispatch.scale_b.tare": ["input", 8, ["origin", "tare_b"]]
+  }
+}

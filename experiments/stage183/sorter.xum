@@ -1,0 +1,37 @@
+// The audit register must record the publication, one gate edge after the final transfer.
+module sorter[NET: bool = false](
+    in belt_clk: clock, in gate_clk: clock, in belt_rst: reset, in gate_rst: reset,
+    in valid: uint[2] @belt, in last: uint[2] @belt,
+    in tag_a: uint[4] @belt, in tag_b: uint[4] @belt,
+    in mass_a: uint[8] @belt, in mass_b: uint[8] @belt,
+    in tare_a: uint[8] @belt, in tare_b: uint[8] @belt,
+    in take: bit @gate,
+    out ready: uint[2] @belt, out grant: uint[2] @belt,
+    out active: bit @gate, out at_end: bit @gate,
+    out ticket: uint[4] @gate, out amount: uint[8] @gate,
+    out peak: uint[8] @gate, out posted: bit @gate, out count: uint[4] @gate
+) {
+    domain belt = rising(belt_clk) reset sync high(belt_rst)
+    domain gate = rising(gate_clk) reset sync high(gate_rst)
+    sync belt {
+        inst decks = dispatch[NET = NET](
+            belt_clk = belt_clk, gate_clk = gate_clk, belt_rst = belt_rst, gate_rst = gate_rst,
+            valid = valid, last = last, take = take, tag_a = tag_a, tag_b = tag_b,
+            mass_a = mass_a, mass_b = mass_b, tare_a = tare_a, tare_b = tare_b)
+        drive ready = decks.ready
+        drive grant = decks.grant
+    }
+    sync gate {
+        inst report = peak_port[W = 8](
+            clk = gate_clk, rst = gate_rst, valid = decks.active, ready = take,
+            last = decks.at_end, amount = decks.amount)
+        inst ledger = audit(clk = gate_clk, rst = gate_rst, posted = report.pulse)
+        drive active = decks.active
+        drive at_end = decks.at_end
+        drive ticket = decks.ticket
+        drive amount = decks.amount
+        drive peak = report.q
+        drive posted = report.pulse
+        drive count = ledger.count
+    }
+}

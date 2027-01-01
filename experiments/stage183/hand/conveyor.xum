@@ -1,0 +1,32 @@
+import std.stream
+import local.handoff
+
+module conveyor(
+    in belt_clk: clock, in gate_clk: clock, in belt_rst: reset, in gate_rst: reset,
+    sink src: Ports @tx, in last: uint[2] @tx, out grant: uint[2] @tx,
+    source dst: Link @rx
+) {
+    struct Parcel { ticket: uint[4], charge: uint[8] }
+    struct Beat { last: bit, data: Parcel }
+    array Lanes[2]: Parcel
+    interface Ports { out data: Lanes, out valid: uint[2], in ready: uint[2] }
+    interface Link { out data: Beat, out valid: bit, in ready: bit }
+    domain tx = rising(belt_clk) reset sync high(belt_rst)
+    domain rx = rising(gate_clk) reset sync high(gate_rst)
+
+    sync tx {
+        inst choose = stream.group_arbiter[T = Parcel, N = 2](
+            clk = belt_clk, rst = belt_rst, last = last, dst.ready = staging.src.ready)
+        let item = Beat(last = choose.final_item, data = choose.dst.data)
+        inst staging = stream.ram_fifo[T = Beat, D = 2](
+            clk = belt_clk, rst = belt_rst, src.data = item, src.valid = choose.dst.valid)
+        inst cross_gate = handoff.mailbox[T = Beat](
+            clk_src = belt_clk, clk_dst = gate_clk, rst_src = belt_rst, rst_dst = gate_rst)
+        connect src -> choose.src
+        connect staging.dst -> cross_gate.src
+        drive grant = choose.grant
+    }
+    sync rx {
+        connect cross_gate.dst -> dst
+    }
+}

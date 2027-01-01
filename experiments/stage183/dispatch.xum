@@ -1,0 +1,34 @@
+// Both belts can offer an item. A chosen belt retains its group across gaps.
+module dispatch[NET: bool = false](
+    in belt_clk: clock, in gate_clk: clock, in belt_rst: reset, in gate_rst: reset,
+    in valid: uint[2] @belt, in last: uint[2] @belt,
+    in tag_a: uint[4] @belt, in tag_b: uint[4] @belt,
+    in mass_a: uint[8] @belt, in mass_b: uint[8] @belt,
+    in tare_a: uint[8] @belt, in tare_b: uint[8] @belt,
+    in take: bit @gate,
+    out ready: uint[2] @belt, out grant: uint[2] @belt,
+    out active: bit @gate, out at_end: bit @gate,
+    out ticket: uint[4] @gate, out amount: uint[8] @gate
+) {
+    struct Parcel { ticket: uint[4], charge: uint[8] }
+    array Lanes[2]: Parcel
+    domain belt = rising(belt_clk) reset sync high(belt_rst)
+    domain gate = rising(gate_clk) reset sync high(gate_rst)
+    sync belt {
+        inst scale_a = weigh[NET = NET](ticket = tag_a, mass = mass_a, tare = tare_a)
+        inst scale_b = weigh[NET = NET](ticket = tag_b, mass = mass_b, tare = tare_b)
+        let lanes = array_of(Lanes, scale_a.parcel, scale_b.parcel)
+        inst path = conveyor(
+            belt_clk = belt_clk, gate_clk = gate_clk, belt_rst = belt_rst, gate_rst = gate_rst,
+            src.valid = valid, src.data = lanes, last = last, dst.ready = take)
+        drive ready = path.src.ready
+        drive grant = path.grant
+    }
+    sync gate {
+        let item = path.dst.data
+        drive active = path.dst.valid
+        drive at_end = item.last
+        drive ticket = item.data.ticket
+        drive amount = item.data.charge
+    }
+}

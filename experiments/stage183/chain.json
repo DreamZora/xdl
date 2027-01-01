@@ -1,0 +1,14 @@
+{
+  "top": "conveyor",
+  "chain": {
+    "payload": {"source":"weigh.xum","port":"parcel"},
+    "clock": "belt_clk", "reset": "belt_rst",
+    "output_clock": "gate_clk", "output_reset": "gate_rst",
+    "max_state": 79,
+    "steps": [
+      {"name": "choose", "component": "std.stream.group_arbiter", "lanes": 2, "max_state": 3},
+      {"name": "staging", "component": "std.stream.ram_fifo", "params": {"D": 2}, "max_state": 43},
+      {"name": "cross_gate", "component": "local.handoff.mailbox", "crossing": true, "max_state": 33}
+    ]
+  }
+}
