@@ -1,0 +1,22 @@
+
+running 1 test
+{"build_ns":19761392,"bytes":47874080,"edges":1652480,"enabled":0,"entries":1652480,"forward_ns":11623919,"incoming_ns":25605872,"package":"ct256","part":"hx8k","relative":false,"revision":"icestorm-20250207-xumi-2","round":0,"writes":6875904}
+{"build_ns":64418837,"bytes":17088976,"edges":1652480,"enabled":0,"entries":908,"forward_ns":9079544,"incoming_ns":15871161,"package":"ct256","part":"hx8k","relative":true,"revision":"icestorm-20250207-xumi-2","round":0,"writes":4052}
+{"build_ns":61845400,"bytes":17088976,"edges":1652480,"enabled":0,"entries":908,"forward_ns":9148143,"incoming_ns":15796178,"package":"ct256","part":"hx8k","relative":true,"revision":"icestorm-20250207-xumi-2","round":1,"writes":4052}
+{"build_ns":17394272,"bytes":47874080,"edges":1652480,"enabled":0,"entries":1652480,"forward_ns":11453943,"incoming_ns":25545117,"package":"ct256","part":"hx8k","relative":false,"revision":"icestorm-20250207-xumi-2","round":1,"writes":6875904}
+{"build_ns":15025733,"bytes":47874080,"edges":1652480,"enabled":0,"entries":1652480,"forward_ns":9046174,"incoming_ns":21376862,"package":"ct256","part":"hx8k","relative":false,"revision":"icestorm-20250207-xumi-2","round":2,"writes":6875904}
+{"build_ns":61488307,"bytes":17088976,"edges":1652480,"enabled":0,"entries":908,"forward_ns":9130868,"incoming_ns":13810663,"package":"ct256","part":"hx8k","relative":true,"revision":"icestorm-20250207-xumi-2","round":2,"writes":4052}
+{"build_ns":61259687,"bytes":17088976,"edges":1652480,"enabled":0,"entries":908,"forward_ns":9063871,"incoming_ns":16758498,"package":"ct256","part":"hx8k","relative":true,"revision":"icestorm-20250207-xumi-2","round":3,"writes":4052}
+{"build_ns":18568564,"bytes":47874080,"edges":1652480,"enabled":0,"entries":1652480,"forward_ns":11370918,"incoming_ns":25953109,"package":"ct256","part":"hx8k","relative":false,"revision":"icestorm-20250207-xumi-2","round":3,"writes":6875904}
+{"build_ns":19848183,"bytes":47874080,"edges":1652480,"enabled":0,"entries":1652480,"forward_ns":10160006,"incoming_ns":22125255,"package":"ct256","part":"hx8k","relative":false,"revision":"icestorm-20250207-xumi-2","round":4,"writes":6875904}
+{"build_ns":64701697,"bytes":17088976,"edges":1652480,"enabled":0,"entries":908,"forward_ns":9143270,"incoming_ns":17562641,"package":"ct256","part":"hx8k","relative":true,"revision":"icestorm-20250207-xumi-2","round":4,"writes":4052}
+{"build_ns":64392383,"bytes":17088976,"edges":1652480,"enabled":0,"entries":908,"forward_ns":9108394,"incoming_ns":14019156,"package":"ct256","part":"hx8k","relative":true,"revision":"icestorm-20250207-xumi-2","round":5,"writes":4052}
+{"build_ns":18633981,"bytes":47874080,"edges":1652480,"enabled":0,"entries":1652480,"forward_ns":11638069,"incoming_ns":25574583,"package":"ct256","part":"hx8k","relative":false,"revision":"icestorm-20250207-xumi-2","round":5,"writes":6875904}
+{"build_ns":19755289,"bytes":47874080,"edges":1652480,"enabled":0,"entries":1652480,"forward_ns":9565408,"incoming_ns":20909947,"package":"ct256","part":"hx8k","relative":false,"revision":"icestorm-20250207-xumi-2","round":6,"writes":6875904}
+{"build_ns":64527292,"bytes":17088976,"edges":1652480,"enabled":0,"entries":908,"forward_ns":9139004,"incoming_ns":17583976,"package":"ct256","part":"hx8k","relative":true,"revision":"icestorm-20250207-xumi-2","round":6,"writes":4052}
+{"build_ns":64444984,"bytes":17088976,"edges":1652480,"enabled":0,"entries":908,"forward_ns":9079562,"incoming_ns":17674386,"package":"ct256","part":"hx8k","relative":true,"revision":"icestorm-20250207-xumi-2","round":7,"writes":4052}
+{"build_ns":18899911,"bytes":47874080,"edges":1652480,"enabled":0,"entries":1652480,"forward_ns":11486793,"incoming_ns":25598195,"package":"ct256","part":"hx8k","relative":false,"revision":"icestorm-20250207-xumi-2","round":7,"writes":6875904}
+test compare_device_tables ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 1.46s
+

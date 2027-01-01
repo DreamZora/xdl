@@ -1,0 +1,22 @@
+
+running 1 test
+{"build_ns":2113449,"bytes":9257104,"edges":319904,"enabled":0,"entries":319904,"forward_ns":1689990,"incoming_ns":3067744,"package":"tq144","part":"hx1k","relative":false,"revision":"icestorm-20250207-xumi-2","round":0,"writes":1326880}
+{"build_ns":11226216,"bytes":3333248,"edges":319904,"enabled":0,"entries":908,"forward_ns":1777473,"incoming_ns":2338275,"package":"tq144","part":"hx1k","relative":true,"revision":"icestorm-20250207-xumi-2","round":0,"writes":4052}
+{"build_ns":11075919,"bytes":3333248,"edges":319904,"enabled":0,"entries":908,"forward_ns":1788964,"incoming_ns":2318232,"package":"tq144","part":"hx1k","relative":true,"revision":"icestorm-20250207-xumi-2","round":1,"writes":4052}
+{"build_ns":2142822,"bytes":9257104,"edges":319904,"enabled":0,"entries":319904,"forward_ns":1695790,"incoming_ns":3056404,"package":"tq144","part":"hx1k","relative":false,"revision":"icestorm-20250207-xumi-2","round":1,"writes":1326880}
+{"build_ns":2214395,"bytes":9257104,"edges":319904,"enabled":0,"entries":319904,"forward_ns":1727760,"incoming_ns":3045988,"package":"tq144","part":"hx1k","relative":false,"revision":"icestorm-20250207-xumi-2","round":2,"writes":1326880}
+{"build_ns":11127879,"bytes":3333248,"edges":319904,"enabled":0,"entries":908,"forward_ns":1782054,"incoming_ns":2325341,"package":"tq144","part":"hx1k","relative":true,"revision":"icestorm-20250207-xumi-2","round":2,"writes":4052}
+{"build_ns":11001682,"bytes":3333248,"edges":319904,"enabled":0,"entries":908,"forward_ns":1793059,"incoming_ns":2319774,"package":"tq144","part":"hx1k","relative":true,"revision":"icestorm-20250207-xumi-2","round":3,"writes":4052}
+{"build_ns":2271781,"bytes":9257104,"edges":319904,"enabled":0,"entries":319904,"forward_ns":1660899,"incoming_ns":3047166,"package":"tq144","part":"hx1k","relative":false,"revision":"icestorm-20250207-xumi-2","round":3,"writes":1326880}
+{"build_ns":2219251,"bytes":9257104,"edges":319904,"enabled":0,"entries":319904,"forward_ns":1727279,"incoming_ns":3099921,"package":"tq144","part":"hx1k","relative":false,"revision":"icestorm-20250207-xumi-2","round":4,"writes":1326880}
+{"build_ns":11187817,"bytes":3333248,"edges":319904,"enabled":0,"entries":908,"forward_ns":1865758,"incoming_ns":2343053,"package":"tq144","part":"hx1k","relative":true,"revision":"icestorm-20250207-xumi-2","round":4,"writes":4052}
+{"build_ns":11020436,"bytes":3333248,"edges":319904,"enabled":0,"entries":908,"forward_ns":1798491,"incoming_ns":2325234,"package":"tq144","part":"hx1k","relative":true,"revision":"icestorm-20250207-xumi-2","round":5,"writes":4052}
+{"build_ns":2233691,"bytes":9257104,"edges":319904,"enabled":0,"entries":319904,"forward_ns":1682226,"incoming_ns":3125562,"package":"tq144","part":"hx1k","relative":false,"revision":"icestorm-20250207-xumi-2","round":5,"writes":1326880}
+{"build_ns":2219194,"bytes":9257104,"edges":319904,"enabled":0,"entries":319904,"forward_ns":1715590,"incoming_ns":3091896,"package":"tq144","part":"hx1k","relative":false,"revision":"icestorm-20250207-xumi-2","round":6,"writes":1326880}
+{"build_ns":11212341,"bytes":3333248,"edges":319904,"enabled":0,"entries":908,"forward_ns":1794799,"incoming_ns":2230715,"package":"tq144","part":"hx1k","relative":true,"revision":"icestorm-20250207-xumi-2","round":6,"writes":4052}
+{"build_ns":10966268,"bytes":3333248,"edges":319904,"enabled":0,"entries":908,"forward_ns":1806495,"incoming_ns":2299951,"package":"tq144","part":"hx1k","relative":true,"revision":"icestorm-20250207-xumi-2","round":7,"writes":4052}
+{"build_ns":2141656,"bytes":9257104,"edges":319904,"enabled":0,"entries":319904,"forward_ns":1714483,"incoming_ns":3076774,"package":"tq144","part":"hx1k","relative":false,"revision":"icestorm-20250207-xumi-2","round":7,"writes":1326880}
+test compare_device_tables ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.24s
+

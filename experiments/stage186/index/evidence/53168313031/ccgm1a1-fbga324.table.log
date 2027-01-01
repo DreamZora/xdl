@@ -1,0 +1,22 @@
+
+running 1 test
+{"build_ns":113724607,"bytes":162523540,"edges":7003384,"enabled":1252288,"entries":7003384,"forward_ns":33222244,"incoming_ns":248681802,"package":"fbga324","part":"ccgm1a1","relative":false,"revision":"peppercorn-1.15-worst_spd-composite-1","round":0,"writes":17795288}
+{"build_ns":288254147,"bytes":77346472,"edges":7003384,"enabled":1252288,"entries":562,"forward_ns":38741037,"incoming_ns":144289417,"package":"fbga324","part":"ccgm1a1","relative":true,"revision":"peppercorn-1.15-worst_spd-composite-1","round":0,"writes":1589}
+{"build_ns":284278247,"bytes":77346472,"edges":7003384,"enabled":1252288,"entries":562,"forward_ns":38665363,"incoming_ns":154385609,"package":"fbga324","part":"ccgm1a1","relative":true,"revision":"peppercorn-1.15-worst_spd-composite-1","round":1,"writes":1589}
+{"build_ns":118938488,"bytes":162523540,"edges":7003384,"enabled":1252288,"entries":7003384,"forward_ns":32305513,"incoming_ns":267659189,"package":"fbga324","part":"ccgm1a1","relative":false,"revision":"peppercorn-1.15-worst_spd-composite-1","round":1,"writes":17795288}
+{"build_ns":113342705,"bytes":162523540,"edges":7003384,"enabled":1252288,"entries":7003384,"forward_ns":32606334,"incoming_ns":249146249,"package":"fbga324","part":"ccgm1a1","relative":false,"revision":"peppercorn-1.15-worst_spd-composite-1","round":2,"writes":17795288}
+{"build_ns":286919162,"bytes":77346472,"edges":7003384,"enabled":1252288,"entries":562,"forward_ns":38640596,"incoming_ns":146875290,"package":"fbga324","part":"ccgm1a1","relative":true,"revision":"peppercorn-1.15-worst_spd-composite-1","round":2,"writes":1589}
+{"build_ns":283106837,"bytes":77346472,"edges":7003384,"enabled":1252288,"entries":562,"forward_ns":38694898,"incoming_ns":160229474,"package":"fbga324","part":"ccgm1a1","relative":true,"revision":"peppercorn-1.15-worst_spd-composite-1","round":3,"writes":1589}
+{"build_ns":117843424,"bytes":162523540,"edges":7003384,"enabled":1252288,"entries":7003384,"forward_ns":32381176,"incoming_ns":265375410,"package":"fbga324","part":"ccgm1a1","relative":false,"revision":"peppercorn-1.15-worst_spd-composite-1","round":3,"writes":17795288}
+{"build_ns":113716817,"bytes":162523540,"edges":7003384,"enabled":1252288,"entries":7003384,"forward_ns":32285713,"incoming_ns":249283194,"package":"fbga324","part":"ccgm1a1","relative":false,"revision":"peppercorn-1.15-worst_spd-composite-1","round":4,"writes":17795288}
+{"build_ns":285080451,"bytes":77346472,"edges":7003384,"enabled":1252288,"entries":562,"forward_ns":38644011,"incoming_ns":145016188,"package":"fbga324","part":"ccgm1a1","relative":true,"revision":"peppercorn-1.15-worst_spd-composite-1","round":4,"writes":1589}
+{"build_ns":284550925,"bytes":77346472,"edges":7003384,"enabled":1252288,"entries":562,"forward_ns":37811501,"incoming_ns":162819724,"package":"fbga324","part":"ccgm1a1","relative":true,"revision":"peppercorn-1.15-worst_spd-composite-1","round":5,"writes":1589}
+{"build_ns":115248206,"bytes":162523540,"edges":7003384,"enabled":1252288,"entries":7003384,"forward_ns":32326854,"incoming_ns":252206735,"package":"fbga324","part":"ccgm1a1","relative":false,"revision":"peppercorn-1.15-worst_spd-composite-1","round":5,"writes":17795288}
+{"build_ns":112667551,"bytes":162523540,"edges":7003384,"enabled":1252288,"entries":7003384,"forward_ns":32866065,"incoming_ns":251329467,"package":"fbga324","part":"ccgm1a1","relative":false,"revision":"peppercorn-1.15-worst_spd-composite-1","round":6,"writes":17795288}
+{"build_ns":284793961,"bytes":77346472,"edges":7003384,"enabled":1252288,"entries":562,"forward_ns":37361234,"incoming_ns":147012697,"package":"fbga324","part":"ccgm1a1","relative":true,"revision":"peppercorn-1.15-worst_spd-composite-1","round":6,"writes":1589}
+{"build_ns":283818676,"bytes":77346472,"edges":7003384,"enabled":1252288,"entries":562,"forward_ns":37819160,"incoming_ns":163290552,"package":"fbga324","part":"ccgm1a1","relative":true,"revision":"peppercorn-1.15-worst_spd-composite-1","round":7,"writes":1589}
+{"build_ns":115599647,"bytes":162523540,"edges":7003384,"enabled":1252288,"entries":7003384,"forward_ns":32358855,"incoming_ns":251037089,"package":"fbga324","part":"ccgm1a1","relative":false,"revision":"peppercorn-1.15-worst_spd-composite-1","round":7,"writes":17795288}
+test compare_device_tables ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 8.63s
+
