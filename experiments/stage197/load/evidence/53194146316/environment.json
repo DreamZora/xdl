@@ -1,0 +1,58 @@
+{
+  "revision": "3c8f29b53665ebbd47f931da0aa2096a348cabe684033a1bd0cbbc8176f576bb",
+  "run": "53194146316",
+  "programs": {
+    "A": {
+      "revision": "9db860b7c9559f03eecd5a0a1e846dcead946b1da08564731f61d3f5d81e121d",
+      "version": "xumi 0.1.0-alpha.1",
+      "bytes": 22825008
+    },
+    "R": {
+      "revision": "9db860b7c9559f03eecd5a0a1e846dcead946b1da08564731f61d3f5d81e121d",
+      "version": "xumi 0.1.0-alpha.1",
+      "bytes": 22825008
+    },
+    "B": {
+      "revision": "3c8f29b53665ebbd47f931da0aa2096a348cabe684033a1bd0cbbc8176f576bb",
+      "version": "xumi 0.1.0-alpha.1",
+      "bytes": 22834376
+    }
+  },
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "windows": [
+    0,
+    3
+  ],
+  "uname": [
+    "Linux",
+    "runnervmtxfie",
+    "7.0.0-1024-azure",
+    "#25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026",
+    "x86_64",
+    ""
+  ],
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\nLLVM version: 23.1.1",
+  "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+  "python": "3.14.4",
+  "time": "time (GNU Time) UNKNOWN",
+  "bwrap": "bubblewrap 0.11.1",
+  "data_sources": "https://github.com/YosysHQ/prjpeppercorn/tree/c9fbd13c7d671a41285d2cc176842a601611ea3e\nConverter tree: dab7441281b3adc4e5ebc7054dab28dea0ad2cf6cc74bddbadcf8d4f447530e8\n",
+  "packs": {
+    "B": [
+      "ccgm1a1-fbga324",
+      "peppercorn-1.15-worst_spd-composite-1"
+    ],
+    "P": [
+      "ccgm1a1-fbga324-tree-sampled",
+      "peppercorn-1.15-worst_spd-tree-sampled-1"
+    ]
+  },
+  "seeds": [
+    1,
+    7,
+    41
+  ],
+  "rounds": 9,
+  "board": "not_run",
+  "resident": "not_run"
+}
