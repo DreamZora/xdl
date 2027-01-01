@@ -51,6 +51,9 @@ jobs:
       - name: Exchange device packages, decode profiles and verify timing and frames
         if: "!cancelled() && inputs.scope == 'physical-kits' && steps.kits.outcome == 'success'"
         run: python3 -B -m experiments.through197.kits.models "$XUMI" "$JIT" "$OUT/physical/models"
+      - name: Check hard blocks, shared logic, sessions and inspection with both kits
+        if: "!cancelled() && inputs.scope == 'physical-kits' && steps.kits.outcome == 'success'"
+        run: python3 -B -m experiments.through197.kits.features "$XUMI" "$JIT" "$OUT/physical/features"
       - name: Independently replay 30 iCE40 images per kit
         if: "!cancelled() && inputs.scope == 'physical-kits' && steps.kits.outcome == 'success'"
         run: bash experiments/through197/kits/images.sh ice40

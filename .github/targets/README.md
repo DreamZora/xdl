@@ -36,6 +36,7 @@ echo "$out"
 | `synthesis` | [双族技术映射计时](../../experiments/stage192/synthesis/README.md)，单独替换模式查询并核对真实网表和解码 |
 | `router` | [更换求解器及线程数](../../experiments/stage192/router/timing.md)，测完整交付和布局布线，另从各个种子的镜像回放 |
 | `193` | [改真值与单比特存储初始化](../../experiments/stage193/README.md)，复核常驻、恢复、全量及回本次数 |
+| `series` | [连续多文件改稿](../../experiments/stage193/series/README.md)逐稿与全量实现比对，独立恢复实际接线、改价和换角结果 |
 | `195` | 在两族原包运行[闸机与告警整机](../../experiments/stage195/systems/README.md)，验证副作用、缺时序拒绝和恢复 |
 | `tools` | 两种工具链、上述 HX / UP5K 独立回放和 GateMate 寄存器自检 |
 | `reference` | [GateMate 外部参考计时](../../experiments/stage197/README.md)，单独运行两窗共 28 轮。只测仓库固定的工具链，不能用来判定原生实现或厂商胜负 |

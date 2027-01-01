@@ -6,7 +6,7 @@ on:
       scope:
         type: choice
         description: Select target checks
-        options: [all, tools, probe, data, native, '175', '179', '181', '183', reference, '186', '187', '192', synthesis, router, '193', '195']
+        options: [all, tools, probe, data, native, '175', '179', '181', '183', reference, '186', '187', '192', synthesis, router, '193', series, '195']
         default: all
   workflow_call:
     inputs:
@@ -34,7 +34,7 @@ jobs:
       RUSTUP_TOOLCHAIN: '1.99.0'
       FAMILY: ${{ matrix.family }}
       SCOPE: ${{ inputs.scope }}
-      NATIVE_TOOLS: ${{ contains(fromJSON('["native","187","synthesis","router","193","195"]'), inputs.scope) }}
+      NATIVE_TOOLS: ${{ contains(fromJSON('["native","187","synthesis","router","193","series","195"]'), inputs.scope) }}
       XUMI: ${{ github.workspace }}/target/release/xumi
       XUMI_ICE_ROOT: /usr
     steps:
@@ -44,7 +44,7 @@ jobs:
           fetch-depth: 0
       - name: Record candidate and target scope
         run: |
-          case "$SCOPE" in all|tools|probe|data|native|175|179|181|183|reference|186|187|192|synthesis|router|193|195) ;; *) exit 2 ;; esac
+          case "$SCOPE" in all|tools|probe|data|native|175|179|181|183|reference|186|187|192|synthesis|router|193|series|195) ;; *) exit 2 ;; esac
           mkdir "$RUNNER_TEMP/evidence"
           git rev-parse HEAD > "$RUNNER_TEMP/evidence/revision"
           echo "DATA_ROOT=$RUNNER_TEMP/device-data" >> "$GITHUB_ENV"
@@ -147,7 +147,7 @@ jobs:
         run: |
           jq -n --arg family "$FAMILY" --arg scope "$SCOPE" --arg source "$GITHUB_SHA" \
             '{family:$family,scope:$scope,revision:$source,reference_flow:"external_only",
-              verification:(if $scope == "data" then "device_data" elif ($scope == "186" or $scope == "192") then "native_measurement" elif ($scope == "native" or $scope == "187" or $scope == "synthesis" or $scope == "router" or $scope == "193" or $scope == "195") then "native_readback"
+              verification:(if $scope == "data" then "device_data" elif ($scope == "186" or $scope == "192") then "native_measurement" elif ($scope == "native" or $scope == "187" or $scope == "synthesis" or $scope == "router" or $scope == "193" or $scope == "series" or $scope == "195") then "native_readback"
                             elif $scope == "183" then "independent_system" else "external_only" end),
               board:{programming:"not_run",power_on:"not_run",electrical:"not_run"}}' \
             > "$RUNNER_TEMP/evidence/scope.json"
@@ -207,6 +207,9 @@ jobs:
       - name: Measure two windows of physical edits and restarts
         if: "!cancelled() && inputs.scope == '193' && steps.build.outcome == 'success'"
         run: python3 -B -m experiments.stage193 "$XUMI" "$FAMILY" "$DATA_ROOT" "$RUNNER_TEMP/evidence/edits"
+      - name: Rebind cumulative system edits against clean independent deliveries
+        if: inputs.scope == 'series'
+        run: python3 -B -m experiments.stage193.series "$XUMI" "$FAMILY" "$RUNNER_TEMP/evidence/edit-series"
       - name: Replay full systems on original device data
         if: inputs.scope == '195'
         run: python3 -B -m experiments.stage195.systems "$XUMI" "$FAMILY" "$RUNNER_TEMP/evidence/systems195"
