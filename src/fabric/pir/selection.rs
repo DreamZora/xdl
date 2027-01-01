@@ -234,15 +234,16 @@ pub(super) fn choose(
             }
         }
         for layout in found.layouts {
-            let (checked, analysis, occupied) = match checks.check(problem(), layout, view.timing) {
-                Ok(result) => result,
-                Err(e) => {
-                    if conflicts.len() < 32 {
-                        conflicts.push(format!("{name}: {e}"));
+            let (checked, analysis, mut occupied) =
+                match checks.check(problem(), layout, view.timing) {
+                    Ok(result) => result,
+                    Err(e) => {
+                        if conflicts.len() < 32 {
+                            conflicts.push(format!("{name}: {e}"));
+                        }
+                        continue;
                     }
-                    continue;
-                }
-            };
+                };
             if profile.is_none() {
                 let transfer = checked.transmit(None)?;
                 let layout = checked.physical.layout;
@@ -273,8 +274,25 @@ pub(super) fn choose(
                 }
             }
             required.push(objectives.required);
+            // The board can select an additional reference not driven by
+            // the user circuit. Account for the verified union, not the sum
+            // of two independently charged trees.
+            let network = &analysis["scenarios"]["network"];
+            if let Some(total) = network["occupied"].as_object().filter(|m| !m.is_empty()) {
+                for (pool, count) in total {
+                    occupied.insert(pool.clone(), count.as_u64().expect("verified pool count"));
+                }
+            }
             let (peak, local) = match &channels {
-                Some(channels) => channels.measure(&checked, &[]),
+                Some(channels) => {
+                    let roots: Vec<_> = network["backup_roots"]
+                        .as_array()
+                        .into_iter()
+                        .flatten()
+                        .map(|wire| wire.as_u64().expect("verified reference wire") as u32)
+                        .collect();
+                    channels.measure(&checked, &roots)
+                }
                 None => (legacy_pool_peak(&occupied, &targets), Value::Null),
             };
             record.insert(local);

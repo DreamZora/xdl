@@ -39,6 +39,9 @@ fn choice(row: &Value) -> Result<Value, String> {
             .ok_or_else(|| format!("missing candidate {field}"))?
             .clone();
     }
+    if let Some(channels) = row.get("channels") {
+        result["channels"] = channels.clone();
+    }
     if let Some(endpoint) = row["limiting_endpoint"].as_str() {
         result["limiting_slack_ps"] = row["slack_ps"][endpoint].clone();
     }
@@ -154,6 +157,7 @@ fn explain(opt: &Value, failed: bool) -> Result<Value, String> {
     Ok(json!({
         "profile":profile,"source":opt["source"],"revision":REVISION,
         "criteria":criteria(profile,timing),"timing_applicable":timing,
+        "peak_basis":opt["peak_basis"],
         "decided_by":opt["decided_by"],"available":opt["available"],
         "counts":{"candidates":rows.len(),"rejected":rejected,"dominated":dominated,"frontier":frontier},
         "winner":winner, "runner_up":runner_up, "witness":witness,

@@ -23,3 +23,5 @@ timing {
 存储的读写脚即使同源也要各查时钟插入延迟。反沿写入要查写时钟的下降沿，不能套读口的上升沿或整周期预算。
 
 异步复位的释放窗口放在 `clock_plan.releases`，如 `{"rst":{"clock":"clk","rising":true,"min_ps":10,"max_ps":30}}`。查实际异步脚的 `recovery` 和 `removal`；同步复位的 `timing reset` 不代替这两项。
+
+备用源也会占用实际资源。用 `device inspect --report` 查 `selection.peak_basis` 和首选的 `channels.used`，并核对原报告 `timing_analysis.scenarios.network.occupied` 的主备联合用量。已计入的共享通路不要再加一次。

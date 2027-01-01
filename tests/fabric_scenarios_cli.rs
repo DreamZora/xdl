@@ -245,6 +245,14 @@ writes = [{bit = 4, value = true}]
 claims = {selector = 1}
 "#,
     );
+    data.push_str(
+        r#"
+[channels.input_route]
+region = "east"
+capacity = 2
+wires = ["spare", "mux_b"]
+"#,
+    );
     for (bad, why) in [
         (
             data.replace(", {bit = 4, value = true}", ""),
@@ -279,6 +287,15 @@ claims = {selector = 1}
     let report: Value =
         serde_json::from_slice(&fs::read(dir.join("retry/report.json")).unwrap()).unwrap();
     let scenarios = &report["timing_analysis"]["scenarios"];
+    let winner = report["optimization"]["candidates"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|row| row["key"] == report["optimization"]["winner"])
+        .unwrap();
+    assert_eq!(winner["occupied"]["selector"], 2);
+    assert_eq!(winner["channels"]["used"]["input_route"], 2);
+    assert_eq!(winner["peak"], "1");
     assert_eq!(scenarios["network"]["occupied"]["selector"], 2);
     assert_eq!(scenarios["network"]["backup_roots"], serde_json::json!([6]));
     let checks = scenarios["corners"]["slow"]["checks"].as_array().unwrap();
