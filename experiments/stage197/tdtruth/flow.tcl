@@ -15,6 +15,7 @@ write_verilog ./route.v
 set block [get_cells -filter {REF_NAME == EG_PHY_MSLICE} -verbose]
 report_property $block
 report_cells $block -connection -pin_loc
-report_nets {*} -connection
+report_nets [get_nets *] -connection
 report_property [get_nets *]
+write_sdf -check_corner SLOW_FAST -file route.sdf
 bitgen -bit ./design.bit
