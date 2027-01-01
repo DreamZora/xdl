@@ -48,7 +48,7 @@ target/release/xumi examples/stage62mul/Product.xum --lib examples/stage62mul/St
   -P MODE=2 -P STAGES=3 --emit ir
 work=$(mktemp -d)
 python3 -m experiments.stage62mul --out "$work/logic" --compare
-d=target/p53/db
+ice=.worktrees/upstream/icestorm-3e2956fe
 python3 -m experiments.stage62mul.device --out "$work/device" --compare \
-  --patched "$d/rebuild/build/nextpnr-ice40" --icestorm "$d/icestorm"
+  --patched ".tools/nextpnr-up5k-0.9/bin/nextpnr-ice40" --icestorm "$ice"
 ```

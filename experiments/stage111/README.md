@@ -16,7 +16,7 @@
 
 ## 构建与复测
 
-以下命令复测更名前的历史结果。请先用 `git worktree add --detach ../replay-111 7eaade15` 检出迁移前的脚本与输入，在该独立目录中按原修订执行。
+以下命令复测更名前的历史结果。请先用 `git worktree add --detach .worktrees/replay/111-7eaade15 7eaade15` 检出迁移前的脚本与输入，在该独立目录中按原修订执行。
 
 从仓库根运行。Python 3.11+、Linux `/proc`、Rust 离线依赖、LLVM 21 和 `taskset`。下例从各自冻结的源码构建。每个输出目录须尚不存在。使用一颗空闲的物理核心；不要与大型构建并行。第一次 `check` 只走一轮完整序列，验证数据和诊断，不能并入正式测量。
 

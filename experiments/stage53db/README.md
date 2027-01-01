@@ -8,17 +8,25 @@
 
 ## 复测
 
-离线运行 `python3 -m unittest discover -s experiments/stage53db -t .`。完整核验需要 Python 3.11+、Git、CMake、Ninja、C++、Eigen3、Boost 和 [51 的 UP5K 工具环境](../../docs/stage-51timing.md)。实测 GCC 15、Eigen 3.4 和 Boost 1.90。补丁移除了 Boost 1.90 中已无需独立链接的 system 组件。使用本地依赖前缀时给 build 增加 `--prefix "$d/deps/usr"`。安装在标准搜索路径下可省略。
+离线运行 `python3 -m unittest discover -s experiments/stage53db -t .`。完整核验需要 Python 3.11+、Git、CMake、Ninja、C++、Eigen3、Boost 和 [51 的 UP5K 工具环境](../../docs/stage-51timing.md)。实测 GCC 15、Eigen 3.4 和 Boost 1.90。补丁移除了 Boost 1.90 中已无需独立链接的 system 组件。使用本地依赖前缀时给 build 增加 `--prefix "$PWD/.tools/boost-1.90/usr"`。安装在标准搜索路径下可省略。
 
-准备前述两个上游修订的本地 Git 工作树。构建只在新目录复制并修改 nextpnr。通过 `XUMI_ICE_ROOT` 指向已有的 iCE40 工具前缀，默认 `/usr`。覆盖工具会检查 5k 数据库、时序表和 Icarus 所用模型。实验读取可信输入并运行外部工具。
+在主工作树的 `.worktrees/upstream/` 准备前述两个固定修订。构建器只修改仓库外的临时克隆。验证通过后将程序单独安装到 `.tools/`，不要替换 PATH 中的原版。覆盖工具会检查 5k 数据库、时序表和 Icarus 所用模型。
+
+**先固定数据库位置，再构建。** 将 `XUMI_ICE_ROOT` 指向[稳定的工具前缀](../../docs/stage-11.md#本机工具目录)，系统安装默认用 `/usr`。[构建器](../../extensions/ice40/product/nextpnr/build.py)把 `share/nextpnr` 的绝对路径写入程序。若旧构建指向 `target/`，必须用新前缀重新构建并通过下面的实际布线复测，不能只复制二进制或改环境变量。
 
 ```bash
-d=target/p53/db
-python3 -m experiments.stage53db.build --nextpnr "$d/nextpnr" \
-  --icestorm "$d/icestorm" --out "$d/rebuild" --jobs 10
-python3 -m experiments.stage53db --icestorm "$d/icestorm" \
+set -eu
+upstream=.worktrees/upstream
+ice="$upstream/icestorm-3e2956fe"
+d=$(mktemp -d)
+python3 -m experiments.stage53db.build --nextpnr "$upstream/nextpnr-9715a1d5" \
+  --icestorm "$ice" --out "$d/rebuild" --jobs 10
+python3 -m experiments.stage53db --icestorm "$ice" \
   --patched "$d/rebuild/build/nextpnr-ice40" \
   --compiler target/release/xumi --out "$d/check" --compare
+mkdir -p .tools
+mkdir .tools/nextpnr-up5k-0.9
+install -D "$d/rebuild/build/nextpnr-ice40" .tools/nextpnr-up5k-0.9/bin/nextpnr-ice40
 ```
 
 输出目录须尚未创建。每个模式保留映射网表、回放程序、三套 ASC、SDF、实际布线、报告和日志。跨构建核验只允许编译器与补丁版可执行文件的二进制摘要变化，补丁、生成器、源数据及测量结果仍须匹配。参见[实测和覆盖边界](../../docs/stage-53db.md)。

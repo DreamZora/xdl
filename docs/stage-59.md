@@ -50,10 +50,10 @@ cmp "$out/first.json" "$out/rebuilt.json"
 
 ```sh
 python3 -m unittest discover -s experiments/stage59external -t .
-d=target/p53/db
+ice=.worktrees/upstream/icestorm-3e2956fe
 work=$(mktemp -d)
 python3 -m experiments.stage59external --compiler target/release/xumi \
-    --icestorm "$d/icestorm" --patched "$d/rebuild/build/nextpnr-ice40" \
+    --icestorm "$ice" --patched ".tools/nextpnr-up5k-0.9/bin/nextpnr-ice40" \
     --out "$work/replay" --compare
 ```
 

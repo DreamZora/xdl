@@ -41,7 +41,7 @@
 ```sh
 python3 -m unittest discover -s experiments/stage66paths -t .
 cargo build --release --locked
-. target/p38/env.sh
+. .tools/env.sh
 work=$(mktemp -d)
 python3 -m experiments.stage66route --compiler target/release/xumi --out "$work" --compare
 python3 -m experiments.stage66paths --routes "$work" \

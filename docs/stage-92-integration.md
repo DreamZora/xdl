@@ -78,7 +78,7 @@ V1 在正式根的绝对成员路径上分别覆盖旧掩码和旧延迟线。�
 
 下列命令按[第 92 阶段的独立检出步骤](stage-92.md#复测)在 `b661e4ba` 中运行，使用当时的 XDL 程序和 `.xdl` 库索引。
 
-需要含上述两次修订的 Git 历史、Python 3.11+、Rust 和可用的 [LLVM 21 构建环境](stage-7d3.md)。本机可先用 `source target/p38/env.sh` 选择工具链。先核验离线档案，再用分目录程序重放。
+需要含上述两次修订的 Git 历史、Python 3.11+、Rust 和可用的 [LLVM 21 构建环境](stage-7d3.md)。本机可先用 `. .tools/env.sh` 选择工具链。先核验离线档案，再用分目录程序重放。
 
 ```sh
 python3 -m unittest experiments.stage92.integration.test_integration

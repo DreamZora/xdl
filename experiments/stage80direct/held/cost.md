@@ -24,7 +24,7 @@
 
 ```sh
 python3 -B -m experiments.stage80direct.held.measure
-source target/p38/env.sh
+. .tools/env.sh
 timeout 90s taskset -c 5 python3 -B -m experiments.stage80direct.held.measure \
   --compiler target/p83build/one/dist/kit/xdl --file target/exposure-cost.json.gz
 ```

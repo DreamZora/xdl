@@ -20,7 +20,7 @@ set -eu
 unset XDL XDL_COMPILER XDL_EDITOR_COMPILER CARGO_TARGET_DIR
 export CARGO_NET_OFFLINE=true
 rev=$(python3 -c 'import json; print(json.load(open("experiments/release/build.json"))["package"]["commit"])')
-work=$PWD/target/rebuild-1.0
+work=$(mktemp -d)/rebuild-1.0
 mkdir "$work"
 launcher=$PWD/experiments/stage83systems/matrix.sh
 for slot in one two

@@ -45,7 +45,7 @@ W/T 分别为 5/3、1/2、13/4、33/1。每档 110 拍，包含两级均占用�
 python3 -m experiments.stage120.hold --compiler target/release/xumi
 ```
 
-以下命令复测更名前的历史结果。请先用 `git worktree add --detach ../replay-120-hold 7eaade15` 检出迁移前的脚本与输入，在该独立目录中按原修订执行。
+以下命令复测更名前的历史结果。请先用 `git worktree add --detach .worktrees/replay/120-hold-7eaade15 7eaade15` 检出迁移前的脚本与输入，在该独立目录中按原修订执行。
 
 原答卷的公开回放脚本使用当时的基线路径 `target/engineering/base`。把脚本和题目放在同一临时目录；两次旧模型预期退出 1，两次首稿预期退出 0：
 

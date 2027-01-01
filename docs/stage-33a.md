@@ -48,9 +48,9 @@
 在仓库根目录使用[原板级环境](stage-r8-board.md)的 Yosys 和 yosys-abc 0.52、Icarus 和 vvp 12.0、nextpnr-ecp5 和数据库 0.9-3。工具装在系统路径时省略下面的三个环境变量。使用本地解包目录时须让 PATH 也能找到 Icarus 和 vvp，并安装 bwrap。完整命令要求新的工作目录。
 
 ```sh
-export XUMI_ECP_ROOT="$PWD/target/r8-tools/usr"
-export PATH="$XUMI_ECP_ROOT/bin:$PWD/target/stage11-tools/usr/bin:$PATH"
-export LD_LIBRARY_PATH="$PWD/target/stage11-tools/usr/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}"
+export XUMI_ECP_ROOT="$PWD/.tools/ecp5-0.9/usr"
+export PATH="$XUMI_ECP_ROOT/bin:$PWD/.tools/ice40-0.9/usr/bin:$PATH"
+export LD_LIBRARY_PATH="$PWD/.tools/ice40-0.9/usr/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}"
 python3 -m experiments.stage33a --compiler target/release/xumi --work target/stage33a-repeat
 python3 -m unittest discover -s experiments/stage33a -t .
 ```

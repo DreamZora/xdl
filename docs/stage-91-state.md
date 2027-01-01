@@ -57,7 +57,7 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage91/state -t .
-source target/p38/env.sh
+. .tools/env.sh
 python3 -m experiments.stage91.state --compare
 ```
 

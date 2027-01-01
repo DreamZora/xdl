@@ -57,7 +57,7 @@ Yosys 转为 Verilog，再用 Icarus 回放。仅覆盖二态输入。
 
 从仓库根复核，需 Python 3.10+、Icarus 12.0、Yosys 0.52。旧程序见
 [第 94 阶段准备](../../../stage94/xumi/README.md)，探针见[构建脚本](../build.sh)。
-本机先 `source target/p38/env.sh`。对照两稿用同一探针；旧程序只用于额外对照。
+本机先 `. .tools/env.sh`。对照两稿用同一探针；旧程序只用于额外对照。
 
 ```sh
 set -e

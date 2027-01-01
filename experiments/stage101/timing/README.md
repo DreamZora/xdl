@@ -14,7 +14,7 @@
 从仓库根执行，使用 Python 3.11+ 和[三份固定 Liberty](../../sta_probe/ihp/README.md)。还需 Yosys 0.52、ABC、OpenSTA 2.0.17 和 Icarus 12.0。
 
 ```sh
-source target/p38/env.sh
+. .tools/env.sh
 python3 -m unittest discover -s experiments/stage101/timing -t .
 work=$(mktemp -d)
 python3 -m experiments.stage101.timing --compiler target/release/xumi \

@@ -60,7 +60,7 @@
 [脚本和归档](../experiments/stage92/sharing/results.json)见提交 `609c0faa`。在仓库根使用 Python 3.11、Icarus 12 和 Yosys 0.52。实跑按归档核对编译器摘要，默认选择 `target/release/xumi`。更换编译器后只改变程序摘要，增加映射自校验后仅映射摘要改变。60 次回放与各项诊断均一致。换程序需要单独保存新结果。
 
 ```sh
-source target/p38/env.sh
+. .tools/env.sh
 python3 -m unittest discover -s experiments/stage92/sharing -t .
 python3 -m experiments.stage92.sharing
 python3 -m experiments.stage92.sharing.ownership

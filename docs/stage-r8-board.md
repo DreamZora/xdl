@@ -68,10 +68,10 @@ python3 -m experiments.r8.board --case mcu --check experiments/r8/board/before-r
 python3 -m experiments.r8.board --case mcu --seed 67 --check experiments/r8/board/before-reset/seed67
 ```
 
-工具需要 Yosys 和 yosys-abc 0.52、Icarus 12.0、nextpnr-ecp5 与 chipdb 0.9-3。Yosys 模型及 ECP5 数据库摘要由包固定。系统装在 /usr 时无需额外配置。若沿用[阶段 11](stage-11.md)的本地解包环境，另把 nextpnr-ecp5 及 nextpnr-ecp5-chipdb 解包到 target/r8-tools，并设置下列环境。bwrap 只在该子进程的视图中提供固定路径的数据库。
+工具需要 Yosys 和 yosys-abc 0.52、Icarus 12.0、nextpnr-ecp5 与 chipdb 0.9-3。Yosys 模型及 ECP5 数据库摘要由包固定。系统装在 /usr 时无需额外配置。若沿用[阶段 11](stage-11.md)的本地解包环境，另把 nextpnr-ecp5 及 nextpnr-ecp5-chipdb 解包到 `.tools/ecp5-0.9/`，并设置下列环境。bwrap 只在该子进程的视图中提供固定路径的数据库。
 
 ```sh
-export XUMI_ECP_ROOT="$PWD/target/r8-tools/usr"
+export XUMI_ECP_ROOT="$PWD/.tools/ecp5-0.9/usr"
 export PATH="$XUMI_ECP_ROOT/bin:$PATH"
 cargo build --release --locked --bin xumi --target-dir target/r8
 python3 -m experiments.r8.board --compiler target/r8/release/xumi --out target/r8/board

@@ -20,7 +20,7 @@
 
 离线检查需 Python 3.10+。全量另需 P43 默认、LLVM ORC 两份程序，Icarus 12、
 Yosys 0.52 与随包 iCE40 模型。另一个目录的二进制可用 `--compiler` 和 `--jit` 指定。
-本机外部工具环境由 `. target/p38/env.sh` 装入。
+本机外部工具环境由 `. .tools/env.sh` 装入。
 
 ```bash
 python3 -m unittest discover -s experiments/stage47a -t .

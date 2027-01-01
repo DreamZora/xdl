@@ -36,8 +36,8 @@ python3 -m experiments.stage45a.measure --summary
 
 重建需 Linux、Git、Rust、LLVM 21、Icarus 12 及[阶段 11 工具](../../docs/stage-11.md)。
 调用 `stage11.flow.tools` 检查 HX1K 数据库、原语模型与工具版本。
-重定位的工具包需先设好 `XUMI_ICE_ROOT` 和 `PATH`。本次本机从
-`. target/p38/env.sh` 装入环境。仅用 target 下的独立临时目录构建冻结修订。
+重定位的工具包需先设好 `XUMI_ICE_ROOT` 和 `PATH`。本机复测可从
+`. .tools/env.sh` 装入环境。仅用 target 下的独立临时目录构建冻结修订。
 
 ```bash
 set -eu

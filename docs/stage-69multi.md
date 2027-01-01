@@ -40,7 +40,7 @@
 ```sh
 python3 -m unittest discover -s experiments/stage69multi -t .
 cargo build --locked --release --bin xumi
-. target/p38/env.sh
+. .tools/env.sh
 work=$(mktemp -d)
 python3 -m experiments.stage69multi --compiler target/release/xumi \
     --liberty "$XUMI_LIBERTY" --out "$work/multi" --compare

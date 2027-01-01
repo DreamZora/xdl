@@ -33,10 +33,16 @@ python3 -m experiments.stage11 --out target/stage11
 python3 -m experiments.stage11 --check target/stage11
 ```
 
-工具使用 Yosys 和 yosys-abc 0.52、nextpnr-ice40 和 chipdb 0.9-3、Icarus 12.0、fpga-icestorm 和 fpga-icestorm-chipdb 20250207。放在系统路径时，nextpnr 查找 /usr/share/nextpnr。此处使用本地解包的 Ubuntu 软件包，设置如下。bwrap 仅覆盖 nextpnr 子进程看到的共享目录。版本、模型或数据库不符合时停止。
+## 本机工具目录
+
+工具使用 Yosys 和 yosys-abc 0.52、nextpnr-ice40 和 chipdb 0.9-3、Icarus 12.0、fpga-icestorm 和 fpga-icestorm-chipdb 20250207。系统安装的 nextpnr 查找 `/usr/share/nextpnr`。本地解包时，bwrap 仅覆盖 nextpnr 子进程看到的共享目录。版本、模型或数据库不符合时停止。
+
+复测示例中的 `. .tools/env.sh` 加载自己准备的本机配置。已配置系统工具时可跳过。下面以主工作树根为当前目录：把 iCE40 工具和数据库解包到 `.tools/ice40-0.9/`，Icarus 解包到 `.tools/iverilog-12.0/`，保留各自的 `usr/` 布局。按需将以下内容存入 `.tools/env.sh`，在进入其他工作树前加载。
 
 ```sh
-export XUMI_ICE_ROOT="$PWD/target/stage11-tools/usr"
-export PATH="$XUMI_ICE_ROOT/bin:$PATH"
-export LD_LIBRARY_PATH="$XUMI_ICE_ROOT/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}"
+export XUMI_ICE_ROOT="$PWD/.tools/ice40-0.9/usr"
+export PATH="$PWD/.tools/iverilog-12.0/usr/bin:$XUMI_ICE_ROOT/bin:$PATH"
+export LD_LIBRARY_PATH="$XUMI_ICE_ROOT/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 ```
+
+其他实验可另配 [ECP5 工具](stage-r8-board.md)的 `XUMI_ECP_ROOT` 和 [SG13G2 三角库](../experiments/sta_probe/ihp/README.md#复现)的 `XUMI_LIBERTY`。历史记录里的 `target/p38/env.sh` 是当时的本机脚本，不随仓库分发。

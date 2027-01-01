@@ -59,7 +59,7 @@
 从仓库根使用 `7348fd8b` 的 Linux x86-64 候选包，直接运行解包后的静态程序。
 
 ```sh
-source target/p38/env.sh
+. .tools/env.sh
 python3 -u -m experiments.stage102.stream --compiler target/stage103/final/kit/xdl --json target/stream-103.json
 ```
 

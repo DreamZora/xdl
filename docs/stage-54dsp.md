@@ -70,13 +70,13 @@ python3 -m experiments.stage52mapping --compiler target/release/xumi --compare
 在已准备 53db 源码和依赖的环境中继续。若使用系统 Boost，可去掉 `--prefix`。历史比较命令允许替换编译器与重新构建的布线器二进制摘要，仍核对归档中的结果。原实验数据保持不变。
 
 ```bash
-old=target/p53/db
-"${pkg[@]}" --run ice40.product:build -- --nextpnr "$old/nextpnr" \
-  --icestorm "$old/icestorm" --prefix "$old/deps/usr" --out "$work/rebuild" --jobs 6
+upstream=.worktrees/upstream
+"${pkg[@]}" --run ice40.product:build -- --nextpnr "$upstream/nextpnr-9715a1d5" \
+  --icestorm "$upstream/icestorm-3e2956fe" --prefix "$PWD/.tools/boost-1.90/usr" --out "$work/rebuild" --jobs 6
 patched="$work/rebuild/build/nextpnr-ice40"
-python3 -m experiments.stage54dsp.automatic --build "$work/replay" --icestorm "$old/icestorm" \
+python3 -m experiments.stage54dsp.automatic --build "$work/replay" --icestorm "$upstream/icestorm-3e2956fe" \
   --patched "$patched" --out "$work/automatic" --compare
-python3 -m experiments.stage53db --compiler target/release/xumi --icestorm "$old/icestorm" \
+python3 -m experiments.stage53db --compiler target/release/xumi --icestorm "$upstream/icestorm-3e2956fe" \
   --patched "$patched" --out "$work/db" --compare
 python3 -m experiments.stage53dsp --compiler target/release/xumi --patched "$patched" \
   --out "$work/dsp" --compare

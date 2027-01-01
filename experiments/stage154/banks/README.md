@@ -26,7 +26,7 @@ work=$(mktemp -d)
 完整复测在 Linux x86-64 上另用 Python 3.10+ 标准库、Bash、bubblewrap、jq、GNU coreutils、ldd、awk、Icarus/vvp 12.0 和[带组合乘法时序弧的 nextpnr](../../stage53db/README.md)。`XUMI_ICE_ROOT` 指向 Yosys 安装前缀；nextpnr 编译时指定的外置数据库应在其 `share/nextpnr/ice40` 下。可传第三参另选第 153 阶段源码目录。宿主仅准备独立预期、检查报告和编排外部工具，隔离环境不挂载 Python 或源码仓库。
 
 ```bash
-bash "$d/recheck.sh" "$x" target/p53/db/rebuild/build/nextpnr-ice40
+bash "$d/recheck.sh" "$x" .tools/nextpnr-up5k-0.9/bin/nextpnr-ice40
 ```
 
 ## 共享样本不能代替银行身份

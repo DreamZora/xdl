@@ -31,7 +31,7 @@
 
 ```bash
 set -eu
-source target/p38/env.sh
+. .tools/env.sh
 work=$(mktemp -d "$PWD/target/pins101.XXXXXXXX")
 exe=target/release/xumi
 lib="$XUMI_ICE_ROOT/share/fpga-icestorm/chipdb/timings_hx1k.txt"
@@ -43,15 +43,15 @@ python3 -m experiments.stage68models --routes "$work/route" --sources target/p68
 python3 -m experiments.stage101.timing.pins.thresholds "$work/route" "$lib" > "$work/thresholds.csv"
 cmp "$work/thresholds.csv" docs/measurements/stage-101/timing/pins/thresholds.csv
 
-db=target/p53/db
-patched="$db/rebuild/build/nextpnr-ice40"
-python3 -m experiments.stage59dsp --compiler "$exe" --icestorm "$db/icestorm" \
+ice=.worktrees/upstream/icestorm-3e2956fe
+patched=".tools/nextpnr-up5k-0.9/bin/nextpnr-ice40"
+python3 -m experiments.stage59dsp --compiler "$exe" --icestorm "$ice" \
   --patched "$patched" --out "$work/stages" --jobs 2 --compare
 python3 -m experiments.stage54dsp --compiler "$exe" --out "$work/dsp" --compare
-python3 -m experiments.stage54dsp.automatic --build "$work/dsp" --icestorm "$db/icestorm" \
+python3 -m experiments.stage54dsp.automatic --build "$work/dsp" --icestorm "$ice" \
   --patched "$patched" --out "$work/auto" --compare
 
-export XUMI_ECP_ROOT="$PWD/target/r8-tools/usr"
+export XUMI_ECP_ROOT="$PWD/.tools/ecp5-0.9/usr"
 export PATH="$XUMI_ECP_ROOT/bin:$PATH"
 for f in ram rtlil; do
     cargo build --locked --release --bin xumi --features experimental-$f-forwarding --target-dir "$work/cargo"

@@ -16,7 +16,7 @@
 
 ```bash
 x=target/release/xumi
-pnr=$PWD/target/p53/db/rebuild/build/nextpnr-ice40
+pnr=$PWD/.tools/nextpnr-up5k-0.9/bin/nextpnr-ice40
 pkg=extensions/ice40/telemetry_native
 models=$XUMI_ICE_ROOT/share/yosys/ice40
 work=$(mktemp -d)

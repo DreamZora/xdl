@@ -60,7 +60,7 @@ UP5K-SG48，20,000 ps。先试验后[固定验收条件](../experiments/stage53d
 ```sh
 python3 -m unittest discover -s experiments/stage53dsp -t .
 work=$(mktemp -d)
-patched=target/p53/db/rebuild/build/nextpnr-ice40
+patched=.tools/nextpnr-up5k-0.9/bin/nextpnr-ice40
 model="${XUMI_ICE_ROOT:-/usr}/share/yosys/ice40/cells_sim.v"
 python3 -m experiments.stage53dsp --compiler target/release/xumi --patched "$patched" \
   --jobs 6 --out "$work/dsp" --compare

@@ -3,11 +3,11 @@
 从仓库根运行。先按安装位置写一份受信的 `tools.toml`。本机的工具是 Yosys 0.52（含同目录的 yosys-abc）、nextpnr-0.9（编译时 `BUILD_PYTHON=OFF`）、Icarus/vvp 12.0 和 IceStorm 的 icepack、iceunpack。nextpnr 需自己的芯片数据库，Icarus 需配套的 ivl 和 vvp 模块。模型使用 Yosys 原版 `ice40/cells_sim.v`。以下为本地工具目录示例，普通安装可直接填各文件的绝对路径。
 
 ```sh
-source target/p38/env.sh
+. .tools/env.sh
 work=$(mktemp -d)
 cat > "$work/tools.toml" <<EOF
 yosys = "$(command -v yosys)"
-nextpnr = "$PWD/target/p54dsp/binary/build/nextpnr-ice40"
+nextpnr = "$PWD/.tools/nextpnr-ice40-0.9/bin/nextpnr-ice40"
 iverilog = "$(command -v iverilog)"
 vvp = "$(command -v vvp)"
 pack = "$(command -v icepack)"

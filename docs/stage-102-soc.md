@@ -63,7 +63,7 @@ F22 短测的六组工程轨迹、两项注错及八份输出均匹配[重建记
 set -e
 compiler=target/stage103/final/kit/xdl
 python3 -m experiments.stage102.soc --compiler "$compiler" \
-    --uart target/stage102/verilog-uart --pico target/stage102/picorv32 \
+    --uart .worktrees/upstream/verilog-uart-1b867e53 --pico .worktrees/upstream/picorv32-ef203c2b \
     > target/stage103/soc.json
 diff -u docs/measurements/stage-102/soc/results.json target/stage103/soc.json
 python3 -m experiments.reset_review --compiler "$compiler" --quick \

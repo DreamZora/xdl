@@ -9,7 +9,7 @@
 下面从仓库根选择新版。使用 [SG13G2 三角 Liberty](../experiments/sta_probe/ihp/README.md)、Yosys 0.52、ABC 和 OpenSTA 2.0.17。Python 3.11+ 用于可选的包任务。工程检查与解释仿真仍由单个 `xumi` 完成。
 
 ```sh
-source target/p38/env.sh
+. .tools/env.sh
 x=target/release/xumi
 pkg=extensions/ihp/sg13g2_v131
 work=$(mktemp -d)
@@ -64,7 +64,7 @@ set -- python3 -m xumi_tools extensions --extension "$pkg" --locked "$work/sg.lo
 还需 Icarus 12.0。[复测入口](../experiments/stage101/timing/__main__.py)为 `980d4dea`。归档中编译器为普通 release 构建 `b2cb48346dbc`。对其他二进制运行时以本次工具身份为准。
 
 ```sh
-source target/p38/env.sh
+. .tools/env.sh
 python3 -m unittest discover -s experiments/stage101/timing -t .
 work=$(mktemp -d)
 python3 -m experiments.stage101.timing --compiler target/release/xumi \

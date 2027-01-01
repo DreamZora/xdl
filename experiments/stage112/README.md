@@ -10,9 +10,9 @@
 
 ## 从仓库根复查
 
-以下命令复测更名前的历史结果。请先用 `git worktree add --detach ../replay-112 7eaade15` 检出迁移前的脚本与输入，在该独立目录中按原修订执行。
+以下命令复测更名前的历史结果。请先用 `git worktree add --detach .worktrees/replay/112-7eaade15 7eaade15` 检出迁移前的脚本与输入，在该独立目录中按原修订执行。
 
-先构建 `b9e43c1a` 的默认 release 作为基线。复测用第 104 阶段冻结程序 `b2a5c61f`，测量脚本与显式包使用当前仓库。下列命令需要 [iCE40 工具链](../../docs/stage-11.md)和 Python 3.11+。本机用 `source target/p38/env.sh` 设置路径；非重定位安装可设 `XUMI_ICE_ROOT=/usr`，重定位需要 bubblewrap。
+先构建 `b9e43c1a` 的默认 release 作为基线。复测用第 104 阶段冻结程序 `b2a5c61f`，测量脚本与显式包使用当前仓库。下列命令需要 [iCE40 工具链](../../docs/stage-11.md)和 Python 3.11+。可在进入历史工作树前从主工作树根用 `. .tools/env.sh` 设置路径；非重定位安装可设 `XUMI_ICE_ROOT=/usr`，重定位需要 bubblewrap。
 
 ```sh
 work=$(mktemp -d)

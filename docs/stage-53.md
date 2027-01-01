@@ -32,7 +32,7 @@
 ```sh
 cargo build --release --locked --bin xumi
 sh experiments/stage53/recheck.sh target/release/xumi target/p52/rebuild \
-  target/p53/db/icestorm target/p53/db/rebuild/build/nextpnr-ice40
+  .worktrees/upstream/icestorm-3e2956fe .tools/nextpnr-up5k-0.9/bin/nextpnr-ice40
 ```
 
 在 `c517756` 的干净副本运行 `python3 -m experiments.stage34 --jobs 6`，显式设置 `XUMI_COMPILER`、`Xumi`、`XUMI_EDITOR_COMPILER` 指向同一 release 程序，[536 个模块的 2,244 项测试](../experiments/stage53/results.json)全部通过。Rust 默认 release 全目标通过 420 项，另将 10 项默认忽略的规模与存储专项独立运行，均通过。编译器与[52 的归档](../experiments/stage52/results.json)摘要相同。

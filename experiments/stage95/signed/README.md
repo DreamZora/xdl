@@ -28,7 +28,7 @@ target/release/xumi "$d/library/Control.xum" --lib "$d/plain/multiply.xum" \
     --library-root stdlib --library-root experiments/stage97/components/lib --emit sv
 ```
 
-使用 Git 完整历史、Rust 1.99、已缓存的 Cargo 依赖、GNU patch、Python 3.10+、Icarus 12 和 Yosys 0.52。首次安装见[编译器对照](../../stage94/xumi/README.md)。本机可先 `source target/p38/env.sh`。旧探针只识别原库索引。逐字节复核旧报告时，请先单独检出 `7eaade15`，从该修订的本页运行历史脚本及其原始 `.xdl` 输入；开发版用上面的 `.xum` 调用。重放保留原修订，`728c782b` 和 `cedfa971` 的 Rust 编译代码相同。标准根为当前小写命名版，实验比较器见 [trial.math](../../stage97/components/lib/trial/math.xum)。
+使用 Git 完整历史、Rust 1.99、已缓存的 Cargo 依赖、GNU patch、Python 3.10+、Icarus 12 和 Yosys 0.52。首次安装见[编译器对照](../../stage94/xumi/README.md)。本机可先 `. .tools/env.sh`。旧探针只识别原库索引。逐字节复核旧报告时，请先单独检出 `7eaade15`，从该修订的本页运行历史脚本及其原始 `.xdl` 输入；开发版用上面的 `.xum` 调用。重放保留原修订，`728c782b` 和 `cedfa971` 的 Rust 编译代码相同。标准根为当前小写命名版，实验比较器见 [trial.math](../../stage97/components/lib/trial/math.xum)。
 
 ```sh
 set -e

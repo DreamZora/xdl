@@ -17,7 +17,7 @@
 
 ## 从仓库根复测
 
-按[冻结版本](../experiments/stage94/spinal/README.md)装好 JDK 和 20 个 JAR。另需 Python 3.10+、Icarus 的 `iverilog`、`vvp`、`iverilog-vpi` 及开发文件、G++、Boost.Interprocess 头文件和可用的共享内存。本机为 Linux x86-64、Python 3.14.4、Temurin 21.0.12.1+1、G++ 15.2.0、Boost 1.90。已安装依赖后全程离线。如果使用本机的 `target/p38`，先按文末配置 VPI 路径。
+按[冻结版本](../experiments/stage94/spinal/README.md)装好 JDK 和 20 个 JAR。另需 Python 3.10+、Icarus 的 `iverilog`、`vvp`、`iverilog-vpi` 及开发文件、G++、Boost.Interprocess 头文件和可用的共享内存。本机为 Linux x86-64、Python 3.14.4、Temurin 21.0.12.1+1、G++ 15.2.0、Boost 1.90。已安装依赖后全程离线。如果使用本地解包的 Icarus，先按文末配置 VPI 路径。
 
 ```sh
 python3 -m experiments.stage94.spinal.native
@@ -39,15 +39,15 @@ done
 
 ### 本机非系统安装的 Icarus
 
-本机 `target/p38` 中的 `iverilog-vpi --cflags` 额外输出孤立的 `0-3`，并指向系统目录。仅在此布局下，先在临时目录修正参数，显式传入现有的 Boost 和 VPI 路径：
+本次使用的 `iverilog-vpi --cflags` 额外输出孤立的 `0-3`，并指向系统目录。仅在此布局下，先在临时目录修正参数，显式传入现有的 Boost 和 VPI 路径：
 
 ```bash
-source target/p38/env.sh
+. .tools/env.sh
 bin="$PWD/target/stage94/spinal/vpi-bin"
 mkdir -p "$bin"
-sed 's/ 0-3 / /g' "$PWD/target/p38/usr/bin/iverilog-vpi" > "$bin/iverilog-vpi"
+sed 's/ 0-3 / /g' "$PWD/.tools/iverilog-12.0/usr/bin/iverilog-vpi" > "$bin/iverilog-vpi"
 chmod +x "$bin/iverilog-vpi"
-export CPLUS_INCLUDE_PATH="$PWD/target/p53/db/deps/usr/include:$PWD/target/p38/usr/include/iverilog"
-export LIBRARY_PATH="$PWD/target/p38/usr/lib/x86_64-linux-gnu"
+export CPLUS_INCLUDE_PATH="$PWD/.tools/boost-1.90/usr/include:$PWD/.tools/iverilog-12.0/usr/include/iverilog"
+export LIBRARY_PATH="$PWD/.tools/iverilog-12.0/usr/lib/x86_64-linux-gnu"
 export PATH="$bin:$PATH"
 ```

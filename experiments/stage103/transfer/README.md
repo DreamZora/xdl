@@ -24,7 +24,7 @@
 
 ```sh
 python3 -B experiments/stage103/transfer/sealed/seal.py
-source target/p38/env.sh
+. .tools/env.sh
 python3 -B -m experiments.stage103.transfer --compiler target/stage103/final/kit/xdl
 ```
 

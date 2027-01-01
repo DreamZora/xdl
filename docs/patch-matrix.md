@@ -29,7 +29,7 @@
 
 ```sh
 set -eu
-work=$PWD/target/patch-rebuild
+work=$(mktemp -d)/patch-rebuild
 mkdir "$work"
 git clone --local --no-hardlinks --quiet . "$work/source"
 git -C "$work/source" checkout --quiet --detach "$rev"

@@ -40,12 +40,13 @@ xmake addon --install "$out/xumi-xmake-addon"
 
 ## 重建冻结版
 
-使用发布标签的程序、库根和打包脚本。复现发布物时，从仓库根进入独立检出目录；准备发布候选时则从待验提交的干净工作区直接构建。
+使用原始提交的程序、库根和打包脚本。复现发布物时，从仓库根进入独立检出目录；准备发布候选时则从待验提交的干净工作区直接构建。
 
 ```sh
-work=$(mktemp -d)
-git worktree add --detach "$work/alpha1" 612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89
-cd "$work/alpha1"
+set -e
+work=.worktrees/replay/alpha1-612db20c
+git worktree add --detach "$work" 612db20c4a040b8078845cdc2399c5bb83d36a22a62a5f0c1e3da98d6d652c89
+cd "$work"
 ```
 
 `v0.1.0a1` 已用于 Xumi 重发。`612db20c` 对应更名前的 XDL，尚未引入插件。核验器根据该提交的包名读取 `xdl-*.tar.gz`、`xdl` 和 `.xdl`，按原来的四件附件核对，不补包。重建历史发行物须在相应修订的工作树中运行当时的构建程序。`de0d78c8` 是未发布的 39 组件本地候选。若需复验该历史输入，按原提交检出，不要用本版验收器。
@@ -73,7 +74,7 @@ ls "$out/release/assets"
 
 ## 核对下载物
 
-分别保留受信源码提交 ID 和独立取到的 `SHA256SUMS`（例如上述本地验收目录中的原件）。不要用下载目录内的校验表作为信任依据。设 `download` 为重新下载的全部附件所在目录。
+分别保留受信源码提交 ID 和独立取到的 `SHA256SUMS`（例如上述本地验收目录中的原件）。不要用下载目录内的校验表作为信任依据。设 `download` 为重新下载的全部附件所在目录。需要留存时用主工作树的 `.archives/releases/<标签>/<源码提交>/<运行标识>/`，同名标签重发也不覆盖旧附件。
 
 ```sh
 python3 -B -m experiments.alpha verify "$rev" "$out/release/assets/SHA256SUMS" "$download"

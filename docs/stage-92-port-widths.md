@@ -45,7 +45,7 @@ yosys -q -p 'read_verilog -sv top.sv; hierarchy -check -top Top; proc; check -as
 从仓库根运行，使用 Icarus 12.0、`vvp` 和上述 Yosys。外部工具测试需显式启用，缺工具时不能计入通过。
 
 ```sh
-source target/p38/env.sh
+. .tools/env.sh
 export CARGO_TARGET_DIR=target/stage92/port
 cargo test --locked --test port_widths -- --include-ignored
 cargo test --locked --lib rtl::

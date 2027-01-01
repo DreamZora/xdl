@@ -12,13 +12,13 @@
 ## 从仓库根运行
 
 ```sh
-. target/p38/env.sh
+. .tools/env.sh
 dist="$PWD/target/deliver/preview/dist"
 work=$(mktemp -d)
 python3 -m unittest discover -s experiments/stage72fpga -t .
 python3 -m experiments.stage72fpga --compiler "$dist/kit/xumi" --report "$dist/report.json" --quick --out "$work/short"
 python3 -m experiments.stage72fpga --compiler "$dist/kit/xumi" --report "$dist/report.json" \
-    --ecp-root "$PWD/target/r8-tools/usr" --out "$work/full"
+    --ecp-root "$PWD/.tools/ecp5-0.9/usr" --out "$work/full"
 ```
 
 使用 77 候选时更新 `dist`。每次使用空目录。完整运行会重新跑短测。使用未打包程序可省略 `--report`，动态开发版另加 `--development`。无对应包的结果不能作为交付记录。`--sha256` 可再指定预期的程序摘要。

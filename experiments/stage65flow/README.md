@@ -9,7 +9,7 @@
 
 ## 从仓库根复测
 
-需要 Python 3.11+、Icarus、Yosys 及 ABC。归档使用 Icarus 12.0、Yosys 0.52。选用本机已解包工具时先执行 `. target/p38/env.sh`。
+需要 Python 3.11+、Icarus、Yosys 及 ABC。归档使用 Icarus 12.0、Yosys 0.52。选用本机已解包工具时先执行 `. .tools/env.sh`。
 
 ```sh
 cargo build --release --locked --bin xumi

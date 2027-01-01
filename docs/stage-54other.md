@@ -28,7 +28,7 @@ E_BIND: E_COMPILE: examples/stage54other/StatusMux.xum:3:40: E_NAME: expected an
 
 ## 从仓库根复测
 
-使用 Python 3.11+、Icarus、Yosys 0.52 和显式指定的可信模型。归档环境用 `. target/p38/env.sh` 提供工具和 `XUMI_ICE_ROOT`。其他安装可直接设置 `cells`，摘要须与包声明一致。
+使用 Python 3.11+、Icarus、Yosys 0.52 和显式指定的可信模型。复测可用 `. .tools/env.sh` 提供工具和 `XUMI_ICE_ROOT`。其他安装可直接设置 `cells`，摘要须与包声明一致。
 
 ```sh
 cargo build --release --locked --bin xumi

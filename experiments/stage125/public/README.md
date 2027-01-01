@@ -7,7 +7,7 @@
 
 ## 开发机复测
 
-以下命令复测更名前的历史结果。请先用 `git worktree add --detach ../replay-125-public 7eaade15` 检出迁移前的脚本与输入，在该独立目录中按原修订执行。
+以下命令复测更名前的历史结果。请先用 `git worktree add --detach .worktrees/replay/125-public-7eaade15 7eaade15` 检出迁移前的脚本与输入，在该独立目录中按原修订执行。
 
 基线 `cf147b92` 与候选 `a1d354ef` 各用默认 release；另从候选建立[静态 ORC](../../../docs/stage-7d3.md#静态单文件构建)。按下列方式保留这三个文件，`old`、`candidate` 和 `jit` 均为可执行程序路径。开发机外部核对使用 Python 3.11+、Yosys、Icarus 和 vvp。
 

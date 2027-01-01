@@ -2,11 +2,12 @@
 
 把整机输出的 Verilog 模块 `station` 直接接到独立的 [verilog-uart 接收器](https://github.com/alexforencich/verilog-uart/blob/1b867e53af738e4a8bc7c839ca2f1c07f40382dc/rtl/uart_rx.v)。源文件与 [COPYING](https://github.com/alexforencich/verilog-uart/blob/1b867e53af738e4a8bc7c839ca2f1c07f40382dc/COPYING) 都采用 MIT 许可，版权归 Alex Forencich。此处仅用固定修订作外部对照，源码单独取得，保留原版权和许可。上游已[停止维护](https://github.com/alexforencich/verilog-uart/tree/1b867e53af738e4a8bc7c839ca2f1c07f40382dc)。
 
-在仓库根准备一次检出，后续可离线复测。需要 Git、Icarus Verilog 和 vvp。
+在主工作树根准备一次检出，与[双核联调](../README.md)共用，后续可离线复测。需要 Git、Icarus Verilog 和 vvp。
 
 ```sh
-git clone https://github.com/alexforencich/verilog-uart.git target/stage102/verilog-uart
-git -C target/stage102/verilog-uart checkout --detach 1b867e53af738e4a8bc7c839ca2f1c07f40382dc
+set -e
+git clone https://github.com/alexforencich/verilog-uart.git .worktrees/upstream/verilog-uart-1b867e53
+git -C .worktrees/upstream/verilog-uart-1b867e53 checkout --detach 1b867e53af738e4a8bc7c839ca2f1c07f40382dc
 ```
 
 ## 预登记

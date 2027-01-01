@@ -18,14 +18,16 @@
 ```sh
 set -e
 work=$(mktemp -d)
-git clone https://github.com/YosysHQ/picorv32.git "$work/picorv32"
-git -C "$work/picorv32" checkout --detach ef203c2b0a3fb793280f5114941416c425c5b461
+pico=.worktrees/upstream/picorv32-ef203c2b
+# 已按双核联调说明准备此修订时，跳过下面两条命令。
+git clone https://github.com/YosysHQ/picorv32.git "$pico"
+git -C "$pico" checkout --detach ef203c2b0a3fb793280f5114941416c425c5b461
 curl -fL https://github.com/riscv/sail-riscv/releases/download/0.17.1/sail-riscv-Linux-x86_64.tar.gz -o "$work/sail.tgz"
 echo "840cc6e51834ad9ef2906bb96f948aee6d5e18ddbe6d40fc30310c58b9d8893d  $work/sail.tgz" | sha256sum -c -
 tar -xzf "$work/sail.tgz" -C "$work"
 export PATH="$work/sail-riscv-Linux-x86_64/bin:$PATH"
 python3 -m unittest discover -s experiments/rv32 -t .
-python3 -m experiments.rv32 --pico "$work/picorv32" --keep "$work/run" --json "$work/result.json"
+python3 -m experiments.rv32 --pico "$pico" --keep "$work/run" --json "$work/result.json"
 cmp docs/measurements/rv32-r0.json "$work/result.json"
 ```
 

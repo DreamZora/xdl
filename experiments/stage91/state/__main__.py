@@ -1,4 +1,4 @@
-"""Run from the repository root after sourcing target/p38/env.sh."""
+"""Run from the repository root with the EDA environment configured (see docs/stage-91-state.md)."""
 
 import argparse
 import hashlib

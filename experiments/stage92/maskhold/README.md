@@ -21,7 +21,7 @@ python3 -m experiments.stage92.maskhold
 python3 -m unittest discover -s experiments/stage92/maskhold -t .
 ```
 
-真实回放另需两份 XDL 程序、Icarus 12、Yosys 0.52 和 ABC。使用有写入权限的工作树及全新输出文件。本机先执行 `source target/p38/env.sh`。长测试每个进程独立建立工作目录。
+真实回放另需两份 XDL 程序、Icarus 12、Yosys 0.52 和 ABC。使用有写入权限的工作树及全新输出文件。本机先执行 `. .tools/env.sh`。长测试每个进程独立建立工作目录。
 
 ```sh
 python3 -m experiments.stage92.maskhold \

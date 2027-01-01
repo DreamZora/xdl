@@ -33,7 +33,7 @@
 使用[原始工具环境](verified-system.md#在仓库根重建)，另需 Python 3.10+。Icarus 分别以 Verilog-2005、SystemVerilog-2012 解析设计，再加测试台。器件模型统一用 Verilog-2005。工作目录应尚不存在。
 
 ```sh
-source target/p38/env.sh
+. .tools/env.sh
 python3 -m experiments.stage101.devices.boot --compiler target/release/xumi --work target/stage101/boot
 ```
 

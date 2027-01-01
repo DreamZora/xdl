@@ -55,7 +55,7 @@
 从仓库根执行下列[复验程序](../experiments/stage101/devices/candidate.py)。后三个参数依次为[原始重建](../experiments/stage101/devices/README.md)保留的 HX1K、HX8K 和来源工作目录。缺少原始文件或比对有差异时，须对受影响的设计用候选重建。
 
 ```sh
-source target/p38/env.sh
+. .tools/env.sh
 python3 -m experiments.stage101.devices.candidate target/stage103/final/kit \
   target/stage101/hx target/stage101/boot target/stage101/origin-final
 ```

@@ -20,7 +20,7 @@
 
 ## 从仓库根复测
 
-采用组件 `51604fff` 与开发基线 `90e451d3`。需要 Linux、Python 3.11+、Yosys 0.52、Icarus 12.0、nextpnr-ice40 0.9-3 与 IceStorm。使用[既有 HX8K 工具环境](../../../docs/verified-system.md)。默认从 `/usr/share` 读取模型和器件数据。重定位安装需 bubblewrap，仓库本机可先运行 `source target/p38/env.sh`。
+采用组件 `51604fff` 与开发基线 `90e451d3`。需要 Linux、Python 3.11+、Yosys 0.52、Icarus 12.0、nextpnr-ice40 0.9-3 与 IceStorm。使用[既有 HX8K 工具环境](../../../docs/verified-system.md)。默认从 `/usr/share` 读取模型和器件数据。重定位安装需 bubblewrap，仓库本机可先运行 `. .tools/env.sh`。
 
 ```sh
 cargo build --release --locked --bin xumi

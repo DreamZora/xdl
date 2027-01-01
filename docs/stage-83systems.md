@@ -19,7 +19,7 @@
 ```sh
 set -eu
 run=experiments/stage83systems/check.sh
-work="$PWD/target/systems-new"
+work=$(mktemp -d)/systems
 python3 -m unittest discover -s experiments/stage83systems -t .
 sh "$run" init "$work" "$rev" "$build/one" "$build/two" "$rc1" "$preview"
 for job in matrix language mcu npu fpga scale timing forward banked edits; do

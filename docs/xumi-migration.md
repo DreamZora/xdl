@@ -30,7 +30,7 @@ target/release/xumi project examples/xumi.toml --matrix
 `v0.1.0a1` 已重新发布为 Xumi。复现旧 XDL 发行物请取提交 `612db20c`；要查看改名前最后一份开发树，运行：
 
 ```sh
-git worktree add --detach ../xdl-before-xumi 7eaade1561958400400f575d9ec6ba538c078b1ab2cece05d7929679ddc88bf1
+git worktree add --detach .worktrees/replay/xdl-before-xumi-7eaade15 7eaade1561958400400f575d9ec6ba538c078b1ab2cece05d7929679ddc88bf1
 ```
 
 历史重放使用报告指定修订的程序、源码、清单和锁。封存答卷保留原始文件名和内容；[开发版复测](../experiments/holdout.py)在临时副本中转换后缀，不回写原件。README 图表显示现名，原测试的版本与提交以链接的报告为准。

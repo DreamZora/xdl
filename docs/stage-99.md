@@ -41,7 +41,7 @@
 判据 `3a962398`，APB 库 `b9c5dff8`，两套工程 `36d8e06f` 和 `23429126`，验收 `ab8d0a31`。外部工程结果使用开发版 `target/release/xumi`，另以静态预演包 `a3092d35` 通过同一核对。实跑要求 Linux、Python 3.11+、GNU Make、jq、cmp、readelf、bubblewrap、Icarus 与 Yosys。这里的 Python 驱动用于独立验收。
 
 ```sh
-source target/p38/env.sh
+. .tools/env.sh
 x="$PWD/target/release/xumi"
 python3 -m experiments.stage99 --compiler "$x" --check
 python3 -m experiments.stage99.wave --compiler "$x" --check
@@ -55,7 +55,7 @@ XUMI_EDITOR_COMPILER="$x" python3 -m unittest experiments.stage90editor.test_pac
 
 ```bash
 set -eu
-source target/p38/env.sh
+. .tools/env.sh
 x="$PWD/target/stage103/final/kit/xdl"
 python3 -m experiments.stage99 --compiler "$x" --check
 python3 -m experiments.stage99.wave --compiler "$x" --check

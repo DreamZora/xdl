@@ -51,7 +51,7 @@
 
 ## 从仓库根复测
 
-Python 3.10+ 可离线重算期望与检查归档。完整回放另需 Git、Rust、Linux x86-64、共享版 LLVM 21、Icarus 和 Yosys。本次使用旧版默认程序 `d7c506d0`，冻结修订 `5f665641` 的候选程序 `a385123b` 与 ORC 版 `515bf3af`。本机工具环境可由 `. target/p38/env.sh` 载入。以下在临时目录构建，保留现有二进制。
+Python 3.10+ 可离线重算期望与检查归档。完整回放另需 Git、Rust、Linux x86-64、共享版 LLVM 21、Icarus 和 Yosys。本次使用旧版默认程序 `d7c506d0`，冻结修订 `5f665641` 的候选程序 `a385123b` 与 ORC 版 `515bf3af`。本机工具环境可由 `. .tools/env.sh` 载入。以下在临时目录构建，保留现有二进制。
 
 ```bash
 set -eu

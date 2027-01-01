@@ -38,9 +38,9 @@
 python3 -m unittest discover -s experiments/stage59source -t .
 cargo build --release --locked --bin xumi
 target/release/xumi examples/stage59/Product.xum -P MODE=2 -P STAGES=3 --emit sv
-d=target/p53/db
+ice=.worktrees/upstream/icestorm-3e2956fe
 work=$(mktemp -d)
 python3 -m experiments.stage59source --compiler target/release/xumi \
-    --icestorm "$d/icestorm" --patched "$d/rebuild/build/nextpnr-ice40" \
+    --icestorm "$ice" --patched ".tools/nextpnr-up5k-0.9/bin/nextpnr-ice40" \
     --out "$work/replay" --compare
 ```

@@ -48,7 +48,7 @@ d=experiments/stage91/composition/fixture
 
 ## 复测
 
-以下命令复核 **XDL 历史结果**，请先用 `git worktree add --detach ../stage92 b661e4ba` 创建独立检出，在该目录运行。该版的 `.xdl` 库索引、生成名称与诊断是原判据的一部分，不能改用当前程序。现行 Xumi 用本页开头的工程和接线示例。
+以下命令复核 **XDL 历史结果**，请先用 `git worktree add --detach .worktrees/replay/stage92-b661e4ba b661e4ba` 创建独立检出，在该目录运行。该版的 `.xdl` 库索引、生成名称与诊断是原判据的一部分，不能改用当前程序。现行 Xumi 用本页开头的工程和接线示例。
 
 使用完整 Git 历史。重放已冻结的接口时，从收录修订 `e7146ae8` 提取当时的库，避免与当前入口混用。工程回放需 Icarus、Yosys 与 ABC，ORC 需 LLVM 21。各专项报告给出固定输入、程序摘要和完整复现方法。可从根目录运行下列检查。
 

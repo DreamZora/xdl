@@ -35,7 +35,7 @@
 ```sh
 python3 -m unittest discover -s experiments/stage64ram -t .
 cargo build --release --locked
-. target/p38/env.sh
+. .tools/env.sh
 python3 -m experiments.stage64ram --compare
 ```
 

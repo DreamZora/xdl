@@ -1,19 +1,20 @@
 # 双核 DMA 报告复测
 
-从仓库根运行。需 Python 3.11+、Git、Clang 与 LLVM（含 `ld.lld-21`、`llvm-objcopy`）、Icarus Verilog、vvp 和本次要验的 `xumi`。外部 [UART RTL](external/README.md) 和 [PicoRV32](../../rv32/README.md) 仅在首次准备时下载，保留各自的许可文件。使用原修订的干净检出。
+从主工作树根运行。需 Python 3.11+、Git、Clang 与 LLVM（含 `ld.lld-21`、`llvm-objcopy`）、Icarus Verilog、vvp 和本次要验的 `xumi`。外部 [UART RTL](external/README.md) 和 [PicoRV32](../../rv32/README.md) 仅在首次准备时下载，保留各自的许可文件。已有对应修订的干净副本时，跳过该项目的准备步骤。
 
 ```sh
-git clone https://github.com/alexforencich/verilog-uart.git target/stage102/verilog-uart
-git -C target/stage102/verilog-uart checkout --detach 1b867e53af738e4a8bc7c839ca2f1c07f40382dc
-git clone https://github.com/YosysHQ/picorv32.git target/stage102/picorv32
-git -C target/stage102/picorv32 checkout --detach ef203c2b0a3fb793280f5114941416c425c5b461
+set -e
+git clone https://github.com/alexforencich/verilog-uart.git .worktrees/upstream/verilog-uart-1b867e53
+git -C .worktrees/upstream/verilog-uart-1b867e53 checkout --detach 1b867e53af738e4a8bc7c839ca2f1c07f40382dc
+git clone https://github.com/YosysHQ/picorv32.git .worktrees/upstream/picorv32-ef203c2b
+git -C .worktrees/upstream/picorv32-ef203c2b checkout --detach ef203c2b0a3fb793280f5114941416c425c5b461
 ```
 
 每次验收生成两份独立 ELF。解释器使用整机调试口，导出 Verilog 时关闭调试口，直接接外部 UART 和接收端 CPU。回放在临时目录中完成。
 
 ```sh
 python3 -m experiments.stage102.soc --compiler target/release/xumi \
-    --uart target/stage102/verilog-uart --pico target/stage102/picorv32
+    --uart .worktrees/upstream/verilog-uart-1b867e53 --pico .worktrees/upstream/picorv32-ef203c2b
 ```
 
 ## 单独拿出发送端

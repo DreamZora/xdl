@@ -54,7 +54,7 @@ probe_output target/p78output/release/xumi
 在 Linux x86-64 上另用最小工程实跑 12 种 `--emit`，包括 `v`、`sv`、`ir`、`rtlil`、`gates`、`netmap`、`map`、`sources`、`source-graph`、`timing`、`signature` 和带源文件的 `extension-lock`。最后一种将 [本地扩展](../examples/stage54bind/local)复制到工程内的 `ext` 并加 `--extension ext`。两版均先取得标准输出，再连续两次写冲突路径。旧版在确认失败后移走试验产物。两版接着各连续两次写合法路径，均与标准输出逐字节相同，版本间合法产物也相同。
 
 ```sh
-. target/p38/env.sh
+. .tools/env.sh
 export CARGO_TARGET_DIR="$PWD/target/p78output" CARGO_BUILD_JOBS=3 RUST_TEST_THREADS=2
 cargo build --release --locked --bin xumi
 cargo test --locked --test library_roots

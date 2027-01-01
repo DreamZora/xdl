@@ -1,6 +1,6 @@
 # 拆开模型准备和两次执行
 
-以下命令复测更名前的历史结果。请先用 `git worktree add --detach ../replay-111-kernel 7eaade15` 检出迁移前的脚本与输入，在该独立目录中按原修订执行。
+以下命令复测更名前的历史结果。请先用 `git worktree add --detach .worktrees/replay/111-kernel-7eaade15 7eaade15` 检出迁移前的脚本与输入，在该独立目录中按原修订执行。
 
 在仓库根目录运行，指定冻结的编译器修订与尚不存在的输出目录。需离线 Cargo 依赖和 LLVM 21。构建脚本将当前目录里的探针放进该修订的独立副本，保留默认 release 优化设置，分别构建普通版和带 LLVM 的 CLI 与探针。
 

@@ -15,7 +15,7 @@ python3 -m unittest discover -s experiments/tiny_tpu -t .
 ```sh
 set -e
 work=$(mktemp -d)
-export TINY_TPU="$work/tiny-tpu"
+export TINY_TPU="$PWD/.worktrees/upstream/tiny-tpu-910063ac"
 git clone --no-checkout https://github.com/tinycomputers/tiny-tpu.git "$TINY_TPU"
 git -C "$TINY_TPU" checkout --detach 910063ac2019e1ac8646d64ad176afd2c22a5d91
 python3.12 -m venv "$work/env"

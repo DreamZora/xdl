@@ -13,7 +13,8 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage77matrix -t .
-XDL_MATRIX_JOBS=3 RUST_TEST_THREADS=4 sh experiments/stage77matrix/recheck.sh ef9672ee "$dist" target/fresh-rc
+base=$(mktemp -d)/fresh-rc
+XDL_MATRIX_JOBS=3 RUST_TEST_THREADS=4 sh experiments/stage77matrix/recheck.sh ef9672ee "$dist" "$base"
 ```
 
 每份配置的特性、目录和命令见[重建脚本](../stage51/rebuild.sh)。默认顺序执行，可用 `XDL_MATRIX_JOBS` 选择 1、2、3、6 个配置并发。并发只影响复测耗时，此处不采集性能结论。初次构建需要可用的 Cargo 依赖。失败保留 `rc.log` 首行所列目录下每种配置的构建、测试、长测和 Clippy 日志，两个 Python 汇总日志的首行指向各自的模块清单与分组记录。

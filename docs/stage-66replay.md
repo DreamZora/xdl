@@ -39,7 +39,7 @@
 
 ```sh
 python3 -m unittest discover -s experiments/stage66replay -t .
-. target/p38/env.sh
+. .tools/env.sh
 work=$(mktemp -d)
 python3 -m experiments.stage66replay --archive --out "$work/archive"
 cargo build --release --locked

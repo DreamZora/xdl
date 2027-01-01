@@ -13,7 +13,7 @@
 工具与路径设置见 [第 11 阶段](../../../docs/stage-11.md)。从仓库根使用 Python 3.11+；输出目录必须尚未存在。原始硬件文件与日志留在 `target/`，各项目实测摘要归档到 [devices](../../../docs/measurements/stage-101/devices/)。
 
 ```sh
-source target/p38/env.sh
+. .tools/env.sh
 p=$(mktemp -d)
 x=target/release/xumi
 python3 -m experiments.stage101.devices.memory --compiler "$x" --work "$p/hx"

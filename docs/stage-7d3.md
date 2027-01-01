@@ -25,10 +25,10 @@ bin=target/static-orc/x86_64-unknown-linux-gnu/release/xumi
 [构建脚本](../build.rs)按 `llvm-config-21 --link-static --libs --system-libs orcjit x86codegen irreader passes` 指定的顺序链接组件和依赖。Ubuntu 本次还需要 `libz.a`、`libzstd.a` 和 `libxml2.a`，只有对应的 `.so` 不够。若提示找不到 `-lzstd`，可安装 `libzstd-dev`，或在无管理员权限时用以下命令准备本地库目录，再执行上面的构建命令：
 
 ```sh
-mkdir -p target/static-orc/deps
-(cd target/static-orc/deps && apt-get download libzstd-dev:amd64 &&
+mkdir -p .tools/static-orc/deps
+(cd .tools/static-orc/deps && apt-get download libzstd-dev:amd64 &&
   dpkg-deb -x libzstd-dev_*.deb extracted)
-export LIBRARY_PATH="$PWD/target/static-orc/deps/extracted/usr/lib/x86_64-linux-gnu${LIBRARY_PATH:+:$LIBRARY_PATH}"
+export LIBRARY_PATH="$PWD/.tools/static-orc/deps/extracted/usr/lib/x86_64-linux-gnu${LIBRARY_PATH:+:$LIBRARY_PATH}"
 ```
 
 ### 动态构建

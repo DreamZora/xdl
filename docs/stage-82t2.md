@@ -45,7 +45,7 @@
 
 ```sh
 python3 -m unittest experiments.stage82t2.test_archive
-. target/p38/env.sh
+. .tools/env.sh
 work=$(mktemp -d)
 python3 -m experiments.stage82t2 --compiler target/release/xumi \
     --libs "$XUMI_LIBERTY" --out "$work" --compare

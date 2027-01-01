@@ -22,6 +22,6 @@
 [验收脚本](../experiments/stage99/wave/__main__.py)在临时副本内注错、修复和重放。运行环境为 Linux、Python 3.14.4、Icarus 12.0、Yosys 0.52。使用相同的 [VCD 采样器](../experiments/stage90debug/wave.py)和时钟节拍。按下列命令核对[原始结果](measurements/stage-99/wave/results.json)，临时 VCD 和包含完整输入的错误包随副本清理。
 
 ```sh
-source target/p38/env.sh
+. .tools/env.sh
 python3 -m experiments.stage99.wave --compiler target/release/xumi --check
 ```
