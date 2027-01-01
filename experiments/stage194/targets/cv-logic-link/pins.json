@@ -1,0 +1,15 @@
+{
+  "part": "sx120f-HCLK-boundary-Y18",
+  "package": "internal-no-pads",
+  "pins": {
+    "west": "GIN.013.018.0000",
+    "east": "GIN.016.018.0000",
+    "left_ref": "RCLK.000.018.0018",
+    "right_ref": "RCLK.000.018.0021",
+    "west_rx": "GOUT.013.018.0002",
+    "east_rx": "GOUT.017.018.0003",
+    "left_tick": "TCLK.013.018.0000",
+    "right_tick": "TCLK.016.018.0000",
+    "peer_tick": "TCLK.017.018.0000"
+  }
+}

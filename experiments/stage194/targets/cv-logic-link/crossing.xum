@@ -1,0 +1,11 @@
+module crossing(
+    in west: bit, in east: bit, in left_ref: bit, in right_ref: bit,
+    out west_rx: bit, out east_rx: bit,
+    out left_tick: bit, out right_tick: bit, out peer_tick: bit
+) {
+    drive west_rx = east
+    drive east_rx = west
+    drive left_tick = left_ref
+    drive right_tick = right_ref
+    drive peer_tick = right_ref
+}
