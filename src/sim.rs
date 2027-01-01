@@ -12,7 +12,7 @@ use std::{borrow::Cow, collections::BTreeMap, sync::OnceLock};
 mod events;
 mod hierarchy;
 mod observation;
-pub use observation::Snapshot;
+pub use observation::{SignalObserver, SignalSample, Snapshot};
 pub mod memory;
 #[cfg(feature = "llvm-orc")]
 mod orc;
