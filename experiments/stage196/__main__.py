@@ -1,4 +1,4 @@
-"""Exercise both independent physical tasks with the paired Actions kits."""
+"""Replay the two public physical regressions with the paired Actions kits."""
 from argparse import ArgumentParser
 from collections import Counter
 import os
@@ -22,7 +22,9 @@ def main():
     cli.add_argument("--out", type=Path, required=True)
     args = cli.parse_args()
     args.out.mkdir(parents=True)
-    summary = dict(frozen=FREEZE, sealed=SEALED, revision=os.environ.get("GITHUB_SHA"),
+    summary = dict(scope="public_regression", revision=os.environ["GITHUB_SHA"],
+                   independent_trial=dict(frozen=FREEZE, sealed=SEALED,
+                                          runs=["53183405584", "53185119443"]),
                    run=os.environ.get("GITHUB_RUN_ID"), host=platform.platform(),
                    python=sys.version, seeds=[1, 7, 41], builds={})
     images = {}
@@ -53,7 +55,7 @@ def main():
     summary["status"] = "passed" if success and not different else "failed"
     emit(args.out / "summary.json", summary)
     if summary["status"] != "passed":
-        raise SystemExit("Independent acceptance incomplete; see summary.json and case diagnostics")
+        raise SystemExit("Public physical regression incomplete; see summary.json and case diagnostics")
 
 
 if __name__ == "__main__":
