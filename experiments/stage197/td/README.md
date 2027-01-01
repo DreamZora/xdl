@@ -1,0 +1,14 @@
+# EG4S20NG88 原厂对照：从每个传输块验到最后一帧
+
+基线 `a11470cf`。只核对[上一轮离线 TD 复验](../../../docs/stage-197-td.md#启用同步器保护后的复验)中已归档的自有 `design.bit`。只读原件，工作结果单独放在私有目录中。此处不是 Xumi 的位流生成器，不提供下载或烧写功能。
+
+## 复查前登记
+
+- 原件标识 `20270101-066b90fb`。TD 2026.2_SP1（6.2.3.218141）、EG4S20NG88、NA，手写灯、导出灯、串口各四种策略、种子 1/7/41，预期共 36 份。按原目录逐份核对，不能用一个成功样本代替整组。灯应为 629,639 字节，串口应为 629,641 字节。分开核算头部、块长字、命令、主帧、校验和填充，不能从文件长度推出帧数。
+- 按 Project Tang [格式说明](https://github.com/mmicko/prjtang/blob/1d8b3c90aa2edb3fc53eec679f51a434a81a5cf4/docs/architecture/bitstream_format.rst#L5-L66)与[读取实现](https://github.com/mmicko/prjtang/blob/1d8b3c90aa2edb3fc53eec679f51a434a81a5cf4/libtang/src/Bitstream.cpp#L291-L368)独立检查起始标记和逐块大端位长。只在块边界解析命令，不在数据内搜索标记。先做只读清点；旧文档与新工具的差异逐项留下，不用未知块补齐预测长度。
+- [料号表](https://github.com/mmicko/prjtang/blob/1d8b3c90aa2edb3fc53eec679f51a434a81a5cf4/devices.json#L32-L45)给定 ID `06014c35`；[寄存器与帧结构](https://github.com/mmicko/prjtang/blob/1d8b3c90aa2edb3fc53eec679f51a434a81a5cf4/libtang/src/Bitstream.cpp#L421-L539)给出 C7 的帧数与每帧字节数、C8 的存储帧尺寸、EC 的实际主帧数。主帧 1,259 × 488 字节；按从 0 开始的序号，末帧应为 1,258。首帧校验覆盖 EC 头和负载，后续帧逐份重置。普通命令按内部长度、两字节校验与固定字段核对。设备 ID 不得只看明文头。保留 3,904 位中 3,892 位以外的 12 位的语义缺口。
+- [#3](https://github.com/mmicko/prjtang/pull/3)及主线不能证明当期头部校验。[未合入的 #7](https://github.com/mmicko/prjtang/pull/7)针对同料号、TD 5.6.5 提出[双 CRC-32/MPEG-2 与存储块解释](https://github.com/mmicko/prjtang/blob/ea17efdd105075a686df0dd9c3144986e2c52929/docs/architecture/bitstream_format.rst#L68-L104)。这里将其作为待检验假说，单列两种计算范围，分别验证含、不含大端位长字。不试配多项式或未知映射。若与新工具不符，保留偏差并标明未确定的规则。按[主线写入器](https://github.com/mmicko/prjtang/blob/1d8b3c90aa2edb3fc53eec679f51a434a81a5cf4/libtang/src/Bitstream.cpp#L842-L894)复查主帧之后的空块与结束位置；#7 指出直接照抄写入器可能丢失存储数据，尾块也不能直接代表 PLL 数量。
+- 在原件的内存副本逐项试错。改同封装器件 ID，改 C7 帧宽，改 EC 数量，翻首帧和末帧各一个负载位，检查对应错误；命令级改动另用合法的命令校验，确保型号与几何检查不是只靠校验报错。独立改变位长、截断最后一块、移动帧边界、变更主帧尾部填充，均应定位到本层。若公开头部校验适用，两项分别损坏也应拒绝。恢复原输入重验。故障不写回文件，不能以读写往返或只查头部掩盖失效。
+- 比较三个设计、四种预设和三个种子的主帧负载差异，只报告帧数和总位数。零差异不能证明时序或功能等价。仍需真实开关、单元配置位、时序与独立电路重建才能按[迁移和厂家比较条件](../../../docs/studies/fabric-benchmark.md)继续验收。
+
+授权仅适用于本机隔离的 TD 对照。断网、无硬件，限读取上述 36 份自有镜像；不挂载 TD、器件库、授权或工程目录。禁用外部命令作为解码器。公开报告只发布汇总事实、方法与边界。
