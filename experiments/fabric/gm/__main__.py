@@ -27,11 +27,13 @@ def main():
     import chip
     from . import cpe, io, layout, ram
     from .switches import Database
+    from .timing import cell_timing
 
     if chip.get_version() != 1.15 or not chip.check_dly_available():
         parser.error("expected Peppercorn 1.15 and worst_spd delay data")
     device = chip.get_device("CCGM1A1")
-    db = Database(device, chip.get_timings("worst_spd"))
+    timings = chip.get_timings("worst_spd")
+    db = Database(device, timings)
     # The database builds millions of short-lived connection objects. They
     # are acyclic and released together when the offline command finishes.
     gc.disable()
@@ -52,6 +54,7 @@ def main():
             "revision": "peppercorn-1.15-worst_spd", "lut_inputs": 2,
             "wires": db.count, "bits": layout.BITS, "ones": [],
             "sites": sites, "recipe": layout.recipe(),
+            "timing": cell_timing(timings),
         }
         with (package / "device.json").open("x", encoding="utf-8") as out:
             json.dump(info, out, separators=(",", ":"))

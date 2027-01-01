@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from .database import Database, timing_table
 from .hard import hard_sites
 from .sites import io_sites, logic_sites
+from .timing import cell_timing
 
 
 # Chip ID, physical wires, LCs, 4K RAMs, MAC16s, package pads, CRAM + BRAM bits.
@@ -36,6 +37,7 @@ def prepare(chipdb, target, out):
         schema=1, part=part, package=package, revision="icestorm-20250207-xumi-1",
         lut_inputs=4, wires=wires, bits=bits, ones=sorted(set(db.defaults())),
         sites=sites, recipe=db.layout.recipe,
+        timing=cell_timing(chipdb / f"timings_{part}.txt", multiply=bool(macs)),
     )
     with (out / "device.json").open("x", encoding="ascii") as stream:
         json.dump(data, stream, separators=(",", ":"))
