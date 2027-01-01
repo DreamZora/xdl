@@ -18,5 +18,5 @@ Actions 仅保存本次验收的修订、两套解包记录、分组小报告和
 
 ## 物理实现回归与保留题
 
-- `validation=196` 对照[已公开的原始两题](../../../docs/stage-196-independent.md)复跑普通版、静态 ORC 版，查看附件 `paired-196-<尝试号>` 中的 `196/summary.json`。首次失败原件单列。
+- `validation=196` 对照[已公开的原始两题](../../../docs/stage-196-independent.md)复跑普通版、静态 ORC 版，查看附件 `paired-196-<尝试号>` 中的 `196/summary.json`。另一步[复跑已收卷的 72 份修改和原始错稿](../../../experiments/stage196ai/REPLAY.md)，查 `ai196-replay.json`。首次失败原件单列，重放不计新样本。
 - `validation=holdout` 专给[新一轮独立接入](../../../experiments/stage196/fresh/README.md)。在候选冻结后，由独立作者在受测分支加入 `experiments.stage196.fresh`，参数同公开题，输出到 `196-fresh/`。用该分支手动派发。检查 `paired-holdout-<尝试号>` 内的实际修订、两套解包记录和 `196-fresh/summary.json`。不提供题库时此项会失败，不回退到公开题。

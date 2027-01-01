@@ -98,7 +98,7 @@ Xumi 是一门独立的参数化硬件描述语言。**让工程师能直接读�
 
 [第 184～197 阶段](docs/roadmap.md#第-184-至-197-阶段)：原 [schema 1](experiments/fabric/contract.md) 继续支持。新包用 [schema 2](docs/stage-184-description.md)，先 `xumi device check DIR`，再用 [`device inspect`](docs/stage-196-inspect.md) 定位站点、开关或位址。改物理选择须同时核对[九档镜像判据](docs/stage-185-hardware.md)、[双输出共享](docs/stage-187-fracture.md)、[时序缺项](docs/stage-189.md)、[硬接口](docs/stage-190-interfaces.md)、[求解器互换](docs/stage-192-routing.md)和[检查点恢复](docs/stage-193.md)。具名包用 [`Fabric::from_description` 和 `Physical::verify_with`](src/fabric/pir.rs) 携带原始声明和实际约束。默认与显式求解器、常驻复用与全量交付都要过同一物理检查。
 
-手动 CI 选 `validation=pir` 跑接口、实际九档镜像和整机压力；`physical-kits` 跑[普通与静态 ORC 两套隔离交付](experiments/through197/kits/README.md)。选 `targets` 后按[专项范围](.github/targets/README.md#在-actions-运行)分测两族。`196` 复跑[已公开工程](docs/stage-196-independent.md)。`holdout` 只在[新题](experiments/stage196/fresh/README.md)按冻结点开封的分支运行，不能用旧题复跑替代；`ai196` 按[独立修改协议](experiments/stage196ai/host/README.md)先预检再派题，答卷评分期间不移动受测分支。
+手动 CI 选 `validation=pir` 跑接口、实际九档镜像和整机压力；`physical-kits` 跑[普通与静态 ORC 两套隔离交付](experiments/through197/kits/README.md)。选 `targets` 后按[专项范围](.github/targets/README.md#在-actions-运行)分测两族。`196` 复跑[已公开工程](docs/stage-196-independent.md)和[原始答卷及错稿](experiments/stage196ai/REPLAY.md)。`holdout` 只在[新题](experiments/stage196/fresh/README.md)按冻结点开封的分支运行，不能用旧题复跑替代；`ai196` 按[独立修改协议](experiments/stage196ai/host/README.md)先预检再派题，答卷评分期间不移动受测分支。
 
 [安路 EG4S20NG88 与 YADAN](docs/studies/fabric-eg4-yadan.md)为首个新增器件和实板候选。维护者有板，实测未执行；核准连接、恢复方案和操作授权后才可单独上板。TD 只作外部对照，安装包和受限材料不进仓库。
 

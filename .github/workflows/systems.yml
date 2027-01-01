@@ -87,6 +87,12 @@ jobs:
           python3 -B -m experiments.stage196 "$XUMI" --jit "$JIT" --out "$OUT/196"
           test -s "$OUT/196/summary.json"
 
+      - name: Replay the archived edits and original fault checks on both programs
+        if: "!cancelled() && inputs.scope == '196' && steps.kits.outcome == 'success'"
+        run: |
+          python3 -B -m experiments.stage196ai.replay "$XUMI" --jit "$JIT" --out "$OUT/ai196-replay.json"
+          test -s "$OUT/ai196-replay.json"
+
       - name: Check newly opened device and optimization holdouts separately
         if: inputs.scope == 'holdout'
         run: |
