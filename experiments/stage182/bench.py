@@ -209,6 +209,13 @@ def request(work, proc, arm, name, hit, index=0, launch=None):
                  peak_kib=peak, reply_bytes=len(raw))
     if launch is not None:
         stats["launch_to_reply"] = end - launch
+    if launch is not None or index == work.edits:
+        # Already collected above, outside the timed request. A current
+        # resident breakdown is not the historical high-water mark.
+        stats["resident_kib"] = {
+            line.split(":")[0]: int(line.split()[1])
+            for line in lines if line.startswith(("RssAnon:", "RssFile:", "RssShmem:"))
+        }
     detail = work.check(arm, name, raw, hit)
     if detail:
         stats["fragments"] = detail
@@ -334,6 +341,7 @@ def main():
             kernel_exe = copy(source.parent / "examples" / probe, root / f"{arm}-{probe}")
             programs[arm] = exe, kernel_exe
             versions[arm] = subprocess.check_output([exe, "--version"], text=True).strip()
+        binary_bytes = {arm: Path(exe).stat().st_size for arm, (exe, _) in programs.items()}
         work = [Work(root, 32, "interpreter", EDITS)]
         if args.orc:
             work.extend((Work(root, 32, "orc", ROUNDS), Work(root, 1, "orc", EDITS)))
@@ -343,7 +351,8 @@ def main():
                 records.extend(measure(case, programs, i, args.orc))
     result = dict(baseline=args.base_rev, candidate=args.candidate_rev, versions=versions,
                   probe=probe, cpus=[cpus[0], cpus[-1]], uname=list(platform.uname()),
-                  python=platform.python_version(), units="ns, except peak_kib and reply_bytes",
+                  python=platform.python_version(), binary_bytes=binary_bytes,
+                  units="ns, except *_kib and *_bytes",
                   rustc=subprocess.check_output(["rustc", "-V"], text=True).strip(),
                   short_samples=SHORT, long_samples=LONG, rows=records, **report(records))
     save_report(args.out, json.dumps(result, sort_keys=True, separators=(",", ":")) + "\n")

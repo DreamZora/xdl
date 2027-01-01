@@ -22,3 +22,7 @@ python3 -B -m experiments.stage182.bench "$OLD" "$NEW" \
 ```
 
 用带 LLVM 的构建时将两个程序的构建选项换成 `--features llvm-orc --bin xumi --example engine_reuse`，采集命令增加 `--orc` 并换用新的输出文件。该组使用同一份带 LLVM 的程序分别运行解释器和 ORC。只对同一窗口、同一程序计算两种引擎的交点。依赖见[现有 ORC 入口](../../docs/stage-7d3.md#静态单文件构建)。
+
+## 峰值诊断
+
+`e2dc4573` 的普通构建超线后，保留原样的执行顺序、预算、输出、首错、完整时间和 `VmHWM` 判据。另记录各程序的文件字节数，并从**同一次**计时外读取的 `/proc/PID/status` 中摘出首次、末次新稿的 `RssAnon`、`RssFile`、`RssShmem`（KiB）。三项是回包时的当下驻留量，不能相加代替进程峰值；文件映射还包含程序外的系统库页。不得用压缩镜像、去符号或删功能改变比较条件。

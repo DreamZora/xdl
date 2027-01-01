@@ -23,7 +23,11 @@ pub struct FragmentStats {
 pub(crate) struct Fragment {
     reads: Vec<Id>,
     literals: Vec<Id>,
-    operations: Vec<(Id, Instruction)>,
+    operations: Box<[(Id, Instruction)]>,
+    instance_nodes: usize,
+    instance_signals: usize,
+    registers: usize,
+    child_controls: usize,
 }
 
 impl Fragment {
@@ -31,15 +35,36 @@ impl Fragment {
         let mut literals = Vec::new();
         let reads = read_aliases(design, |id| literals.push(id));
         let mut operations = Vec::new();
+        let mut instance_nodes = 0;
         for (id, node) in design.nodes.iter().enumerate() {
-            if !matches!(node.op, Op::Ref(_) | Op::Const(_)) {
-                operations.push((id, Instruction::lower(design, id, |a| a)));
+            if reads[id] == id && !matches!(node.op, Op::Const(_)) {
+                instance_nodes += 1;
+                if !matches!(node.op, Op::Ref(_)) {
+                    operations.push((id, Instruction::lower(design, id, |a| a)));
+                }
             }
         }
+        let mut instance_signals = 0;
+        let mut registers = 0;
+        for signal in &design.signals {
+            if !matches!(signal.role, Role::InstanceOutput) {
+                instance_signals += 1;
+            }
+            registers += usize::from(matches!(signal.role, Role::Reg { .. }));
+        }
+        let child_controls = design
+            .instances
+            .iter()
+            .map(|call| call.controls.len())
+            .sum();
         Self {
             reads,
             literals,
-            operations,
+            operations: operations.into_boxed_slice(),
+            instance_nodes,
+            instance_signals,
+            registers,
+            child_controls,
         }
     }
 }
@@ -94,7 +119,7 @@ impl Build {
         } else {
             let plan = if definition.design.instances.is_empty() {
                 let fragment = linker.fragment(self, &self.top);
-                linker.operations.clone_from(&fragment.operations);
+                linker.operations.extend_from_slice(&fragment.operations);
                 self.simulation_plan()?
             } else {
                 let model = self.expand(&self.top, Some(&mut linker))?;
@@ -113,10 +138,15 @@ impl Build {
         };
         // The immutable root owns a fixed transitive hierarchy. Do not walk
         // every instance on a hit merely to describe this identical plan.
-        linker.stats.instances = plan
-            .instances
-            .get_or_init(|| self.instance_counts())
-            .clone();
+        if linker.stats.instances.is_empty() {
+            linker.stats.instances = plan
+                .instances
+                .get_or_init(|| self.instance_counts())
+                .clone();
+        } else {
+            plan.instances
+                .get_or_init(|| linker.stats.instances.clone());
+        }
         Ok((plan, linker.stats))
     }
 
@@ -211,16 +241,43 @@ impl Build {
             memories: vec![],
         };
         let mut registers = vec![];
+        // Expansion has passed the resource limits. Count the slots actually
+        // emitted, not the conservative budget which also charges aliases.
+        let (mut nodes, mut signals, mut state, mut controls, mut ops) = (0, 0usize, 0, 0, 0);
+        if let Some(link) = linker.as_deref_mut() {
+            link.stats.instances = self.instance_counts();
+        }
         let layouts: BTreeMap<_, _> = keys
             .into_iter()
             .map(|key| {
                 let design = &self.definitions[key].design;
-                let fragment = linker.as_deref_mut().map(|l| l.fragment(self, key));
+                let fragment = linker.as_deref_mut().map(|link| {
+                    let f = link.fragment(self, key);
+                    let count = link.stats.instances[key];
+                    nodes += count * f.instance_nodes;
+                    signals += count * f.instance_signals;
+                    state += count * f.registers;
+                    controls += count * f.child_controls;
+                    ops += count * f.operations.len();
+                    f
+                });
                 (key, Layout::new(design, &mut model.nodes, fragment))
             })
             .collect();
         let mut empty = Vec::new();
-        let operations = linker.map_or(&mut empty, |l| &mut l.operations);
+        let operations = if let Some(link) = linker {
+            // Layout has already emitted the shared literals. Child clocks
+            // and resets bind to their parent rather than allocating pins.
+            model.nodes.reserve_exact(nodes);
+            model
+                .signals
+                .reserve_exact(signals.saturating_sub(controls));
+            registers.reserve_exact(state);
+            link.operations.reserve_exact(ops);
+            &mut link.operations
+        } else {
+            &mut empty
+        };
         let mut stack = vec![Frame::new(top, String::new(), None, &layouts[symbol])];
         while let Some(frame) = stack.last_mut() {
             if let Some(call) = frame.calls.next() {
@@ -228,7 +285,7 @@ impl Build {
                 // A forward use of an output is scheduled after all calls.
                 frame.emit(&mut model.nodes, operations, call.node_start);
                 let child = &self.definitions[&call.definition].design;
-                let path = format!("{}{}.", frame.prefix, call.name);
+                let path = [frame.prefix.as_str(), call.name.as_str(), "."].concat();
                 let layout = &layouts[call.definition.as_str()];
                 let next = Frame::new(child, path, Some((call, frame)), layout);
                 stack.push(next);
@@ -492,7 +549,7 @@ impl<'a> Frame<'a> {
                         self.ids.push(self.ids[first]);
                         continue;
                     }
-                    Op::Ref(format!("{}{name}", self.prefix))
+                    Op::Ref([self.prefix.as_str(), name.as_str()].concat())
                 }
                 Op::Const(_) => {
                     self.ids.push(self.next_literal);
@@ -578,7 +635,7 @@ impl<'a> Frame<'a> {
                     next: self.ids[*next],
                 },
                 Role::SyncLevel { source, source_at } => Role::SyncLevel {
-                    source: format!("{}{source}", self.prefix),
+                    source: [self.prefix.as_str(), source.as_str()].concat(),
                     source_at: *source_at,
                 },
             };
@@ -588,7 +645,7 @@ impl<'a> Frame<'a> {
                 &mut model.signals
             };
             target.push(Signal {
-                name: format!("{}{}", self.prefix, s.name),
+                name: [self.prefix.as_str(), s.name.as_str()].concat(),
                 ty: s.ty,
                 at: s.at,
                 domain: if self.caller.is_none() {
