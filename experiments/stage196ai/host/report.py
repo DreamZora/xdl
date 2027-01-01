@@ -230,7 +230,8 @@ def report(root, out):
     if receipts:
         raise ValueError(f"unmatched remote scores: {list(receipts)}")
     rows = [metrics(row, job, copies, batches) for row, job in zip(records, jobs, strict=True)]
-    summary = dict(**identity, budget_ns=BUDGET_NS, runs=list(batches), **summarize(rows))
+    summary = dict(**identity, candidate=manifest["candidate"], budget_ns=BUDGET_NS,
+                   runs=list(batches), **summarize(rows))
     for field in ("kind", "task", "direction"):
         summary[f"by_{field}"] = {
             value: summarize([r for r in rows if r[field] == value])

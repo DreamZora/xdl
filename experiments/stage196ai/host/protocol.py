@@ -29,7 +29,7 @@ def assignments():
 
 def packets(raw):
     data = json.loads(raw, object_pairs_hook=unique)
-    if (not re.fullmatch("[0-9a-f]{64}", data["revision"])
+    if (not all(re.fullmatch("[0-9a-f]{64}", data[k]) for k in ("revision", "candidate"))
             or type(data["prepare"]) is not int or data["prepare"] <= 0):
         raise ValueError("invalid preflight identity")
     common, contexts = {}, {}

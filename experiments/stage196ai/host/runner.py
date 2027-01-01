@@ -5,6 +5,7 @@ from difflib import SequenceMatcher
 import os
 from pathlib import Path
 import platform
+import re
 import subprocess
 from time import monotonic_ns
 import traceback
@@ -75,10 +76,26 @@ def preflight(suite, exe, task, records):
     return dict(info, start=task.start, public=verdict["error"] or "通过")
 
 
+def frozen_inputs(candidate, revision):
+    if not isinstance(candidate, str) or not re.fullmatch("[0-9a-f]{64}", candidate):
+        raise ValueError("suite.FROZEN must identify the complete candidate commit")
+    subprocess.run(["git", "merge-base", "--is-ancestor", candidate, revision], check=True)
+    # The suite itself is recorded after freeze; neither its author nor a CI
+    # change may substitute a new compiler, grading protocol or public skill.
+    paths = [
+        "Cargo.toml", "Cargo.lock", "build.rs", "src", "stdlib", "extensions", ".agents/skills/xumi",
+        ".github/workflows/ci.yml", "experiments/stage196ai/host", "experiments/stage196ai/README.md",
+        "experiments/stage183ai", "experiments/evidence_output.py", "experiments/stage133bind/sandbox.py",
+    ]
+    subprocess.run(["git", "diff", "--exit-code", "--stat", candidate, revision, "--", *paths], check=True)
+    return dict(candidate=candidate, paths=paths)
+
+
 def prepare(suite, exe, out, revision, run):
     identity = dict(revision=revision, prepare=run)
     report = dict(identity, passed=False, tasks={})
     try:
+        report["freeze"] = frozen_inputs(suite.FROZEN, revision)
         report["environment"] = dict(
             platform=platform.platform(), python=platform.python_version(),
             xumi=subprocess.check_output([exe, "--version"], text=True, timeout=20).strip(),
@@ -118,7 +135,8 @@ def prepare(suite, exe, out, revision, run):
                 if transport.decode(payload, revision) != dict(identity, submissions=[item]):
                     raise ValueError("submission changed in transit")
         refs = {p.name: p.read_text() for p in sorted((SKILL / "references").glob("*.md"))}
-        public = dict(identity, packets=packets, skill=(SKILL / "SKILL.md").read_text(), references=refs)
+        public = dict(identity, candidate=suite.FROZEN, packets=packets,
+                      skill=(SKILL / "SKILL.md").read_text(), references=refs)
         raw = encode(public) + "\n"
         protocol.packets(raw)
         report["rejected"] = audit(public, report)
