@@ -62,3 +62,18 @@ taskset -c "$cpu" python3 -B -m experiments.stage197.tdinit.readback \
 
 - [六种对照和十四组标签](__main__.py)按种子 1 分别启动新的 TD。每次最多 180 秒，按[固定流程](flow.tcl)从本题 [RTL](sample.v) 生成网表和镜像；没有上传、下载到板或外部仿真。退出码 1 只在 `missing` 的特定缺文件诊断下可接受，不能靠采集器的总返回码下结论。
 - [读取器](readback.py)另建隔离空间，只读本题原件，不挂载 TD 或许可。查看 `replay/report.json` 的 `samples`、`unique_labels`、`range`、`rejected`、`recovered`。失败时先查 `replay/diagnostics.log` 和相应样本的 `sample.json`、`td.log`。所有变体共用固定绑定、模式和这次实测块号；换器件或版次不能静默跳过检查。
+
+## Xumi 与 TD 的同机逐字节对照
+
+预登记于 `aa80d9e1`。原生[初始化报文](../../stage191/initialization/README.md)已在 [Actions 53197770395](https://github.com/DreamZora/xumi/actions/runs/53197770395) 独立核对 14 组位号、稀疏、稠密与显式零。追加本机隔离对照：保存该次 Actions 的程序与修订，实际生产不挂入任何 TD 结果。独立进程只读先前 19 份 TD 原件与本次自有输出。按块长度提取偏移 624,635 处完整报文，逐份比较非空的 18 × 1,164 = 20,952 字节。CRC 相等不替代字节比较。
+
+- 逻辑位按字地址和字内低位编号，核对每个对应位置。对照题的所有输入均由公开规则产生，不由 TD 输出产生。
+- 显式全零必须保留整个初始化块；缺初值的原生请求拒绝，TD 的 NONE 例没有该报文，不作为成功字节对。
+- 把全零报文和稀疏报文错配，虽有各自正确校验，首差也应在块偏移 7（负载偏移 1，最高位）。恢复同输入逐字节一致。不能转用 TD 生成的主帧作为原生外围，该块不含地址选择的物理布线证据。
+
+在已授权的 TD 对照机上用新的输出目录运行，`kit` 指向已核对受测提交的同次 Actions 解包目录：
+
+```sh
+python3 -B -m experiments.stage197.tdinit.compare --kit "$kit" \
+  --samples "$run/samples" --planes "$run/planes" --out "$run/comparison"
+```
