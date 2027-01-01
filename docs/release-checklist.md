@@ -2,7 +2,7 @@
 
 ## GitHub Actions：从提交到发布
 
-[CI](../.github/workflows/ci.yml) 仅手动启动或由 Release 调用。普通分支推送和拉取请求不触发工作流；推送新的 `v*` 版本标签由 Release 统一调度。三个任务分别检查 Rust 与验收规则、[电路与硬件输出](../.github/tests/README.md)、LLVM 21 ORC。测试使用只读仓库权限。
+[CI](../.github/workflows/ci.yml) 在拉取请求创建、重新打开或更新代码时运行，也可手动启动或由 Release 调用。同一请求只保留最新一轮检查。普通分支推送不单独触发；推送新的 `v*` 版本标签由 Release 统一调度。三个任务分别检查 Rust 与验收规则、[电路与硬件输出](../.github/tests/README.md)、LLVM 21 ORC。测试使用只读仓库权限。
 
 [Release](../.github/workflows/release.yml) 复用这三组测试，并用[固定 Ubuntu 环境](../.github/release-env/README.md)构建 Linux x86-64 静态解释器。先确认本次交付范围、许可和第三方材料符合下文要求。需要保留完整 SHA-256 Git 历史；自动化只使用 GitHub 提供的 `GITHUB_TOKEN`。
 

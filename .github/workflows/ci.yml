@@ -1,6 +1,7 @@
 name: CI
 
 on:
+  pull_request:
   workflow_dispatch:
   workflow_call:
 
@@ -9,6 +10,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   RUSTUP_TOOLCHAIN: '1.99.0'
@@ -31,6 +33,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Check archived evidence against the PR base
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 -B -m experiments.evidence_guard "$BASE"
       - name: Check history and release metadata
         run: |
           test "$(git rev-parse --show-object-format)" = sha256
