@@ -1,0 +1,1 @@
+PASS samples=67 cycles=34 count=2

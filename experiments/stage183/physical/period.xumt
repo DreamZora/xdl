@@ -1,0 +1,3 @@
+timing for receipt_meter {
+    clock clk = 100ns
+}

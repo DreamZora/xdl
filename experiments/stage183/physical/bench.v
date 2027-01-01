@@ -27,15 +27,14 @@ module bench;
         begin
             cycle = cycle + 1;
             {rst, valid, ready, last} = pins;
-            #20;
+            #25;
             if (cycle > 1)
                 compare(previous);
-            clk = 1;
+            #25 clk = 1;
             #25;
             compare(expected);
             previous = expected;
-            clk = 0;
-            #15;
+            #25 clk = 0;
         end
     endtask
 
@@ -66,6 +65,6 @@ module bench;
         if (cycle != 34 || observations != 67)
             $fatal(1, "incomplete playback");
         $display("PASS samples=%0d cycles=%0d count=%0d", observations, cycle, count);
-        $finish;
+        $finish(0);
     end
 endmodule
